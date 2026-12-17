@@ -1,0 +1,604 @@
+{
+ "fichiers": {
+  "src/modules/lohn/azkFolgemonat.js": {
+   "lignes": 106,
+   "tranches": [
+    [
+     1,
+     59,
+     "Kopfkommentar (Folgemonat-Regel ab Stichtag, Brutto nie < 0) und reine Funktion azkFolgemonat: rechnet Abbau nur aus Saldo, Auszahlung des Vormonats-Aufbaus, Ausgleich negativer Saldo auf 0, bezahlbaren Rest; schreibt nichts (kein Magazin, kein Netz), kein Profil, kein Ereignis."
+    ],
+    [
+     60,
+     87,
+     "azkEinbehaltGedeckelt deckelt den Einbehalt in Hundertstel-Stunden am Brutto ohne Einbehalt (Schleife geldLinie), azkFolgemonatGeld liefert die Geldzeilen (Aufbau einbehalten, Abbau bezahlt, Vormonat ausgezahlt) mit Begruendungstexten; reine Rechnung."
+    ],
+    [
+     88,
+     106,
+     "azkSchlussauszahlung: beim Austritt wird der bezahlbare Saldo als Abbau ausgezahlt; mutiert das uebergebene azk-Objekt (abbau, abbauBezahlt, neu, bezahlbar=0) und gibt {stunden} zurueck. Rein, kein Schreiben in DB, wird vom Monatslauf aufgerufen."
+    ]
+   ]
+  },
+  "src/modules/lohn/azkJournalTag.js": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "azkKorrekturTag: Tag einer AZK-Korrektur aus dem Zeitstempel, unter Schalter lohn:azk_journal_berlintag_1117 (lohnEntscheidAn) Berliner Tag statt UTC-Praefix; nur Anzeige, schreibt nichts. Der Schalter ist ein Lohn-Entscheid (app_config), kein Autonomie-Regler."
+    ]
+   ]
+  },
+  "src/modules/lohn/azkMonatsentscheidRegel.js": {
+   "lignes": 165,
+   "tranches": [
+    [
+     1,
+     63,
+     "Kopf und Konstanten des AZK-Monatsentscheids (Lohnmanager entscheidet je MA und Wirkungsmonat Aufbau-Auszahlung/Abbau); Magazin state:azkeinstellungen append-only mit Recht lohn laut Kommentar; azkVorschlagText waehlt den Vorschlagstext ueber azkImKontoGilt (lnOptimierung). Kein Schreiben in dieser Datei."
+    ],
+    [
+     64,
+     120,
+     "monatVerschieben, istEntscheid, entscheidWertPruefen/entscheidPruefen (Validierung 0..999 h, Wahlwoerter), azkMonatsentscheidAm (juengste Zeile je Feld, zurueckgenommene ignoriert), ohneEntscheideDesMonats; reine Lesefunktionen, keine Autonomiestufe."
+    ],
+    [
+     121,
+     165,
+     "aufbauAuszahlungStunden, abbauStunden, azkEntscheidAnwenden (mutiert azk.abbau vor azkFolgemonat, Vorschlag 0 wenn imKonto), entscheidAbschliessen (gedeckelte Zahlen in die Info). Ohne Entscheid gilt automatisch die Regel: das ist heute die einzige 'Autonomie' (Vorschlag = Ausfuehrung im Monatslauf)."
+    ]
+   ]
+  },
+  "src/modules/lohn/azkVormonatGrund.js": {
+   "lignes": 120,
+   "tranches": [
+    [
+     1,
+     60,
+     "Pflichtgrund fuer von Hand gesetzten AZK-Vormonat: azkVormonatAendert, azkVormonatIstGeldquelle (azkBrauchtGuthaben oder Schalter lohn:azk_vormonat_grund_folgemonat via schalterAn plus lnAbgleichGilt azkFolgemonatAb), azkVormonatGrundNoetig. Reine Logik, schreibt nichts."
+    ],
+    [
+     61,
+     120,
+     "azkVormonatGrundFragen oeffnet den Dialog frage() mit Pflichtfeld Grund (Abbruch = kein Schreiben), azkVormonatVerlaufGrund baut den Verlaufstext, azkVormonateOhneGrund listet alte Hand-Vormonate aus state:nachweis ohne Grund (nur Hinweis, aendert nichts). Menschliche Bestaetigung ist hier zwingend: Schutz fuer Geldquelle."
+    ]
+   ]
+  },
+  "src/modules/lohn/bestaetigtRichter.js": {
+   "lignes": 54,
+   "tranches": [
+    [
+     1,
+     54,
+     "Schalter lohn:bestaetigt_ein_richter (schalterAn aus schalterKarte, Standard AUS) entscheidet, ob die Lohnberechnung die normalisierten Bestaetigungskarten wie die TOR-Pforte liest; Modul-Seiteneffekt registriert die Quelle in lib/woche.js; zweiRichterAbweichung meldet Einsaetze, die die Pforte bestaetigt, der Lohn aber nicht zaehlt. Nur Lesen, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/lohn/bruttoHinweis.js": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "Konstanter Hinweistext 'Berechnetes Brutto: interne Grundlage' und bruttoHinweisAn() ueber Schalter lohn:brutto_hinweis (backendFlag.schalterAn, Standard AUS); reine Anzeige-Steuerung fuer Schirm, PDF und Excel, keine Rechnung, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/lohn/buero.js": {
+   "lignes": 1535,
+   "tranches": [
+    [
+     1,
+     78,
+     "Kopf und Importe des Buero-Repositorys (storage sGet/sSet, sperrLesung, torWache, notifications, roles darfSchreiben, lohnsaetze); Schluessel state:buero, state:buerokonfig, state:bueroabschluss; Buerolohn ist reine Eingabe des Lohnmanagers, kein Ereignis aus dem Plan."
+    ],
+    [
+     79,
+     178,
+     "BUERO_QUELLEN (nach_vertrag, ausnahme, manuell), rid, monatFehler, rolleFehler (darfSchreiben Bereich abschluss mit Ueberschreibung), laufenderMonat in Europe/Berlin, monatGeschlossen und wennOffen (wirft bei geschlossenem Buero-Monat; unter lohn:sperre_failclosed auch bei unsicherer Lesung, meldet sperreUnbekanntMelden)."
+    ],
+    [
+     179,
+     317,
+     "_roh.alle/liste/papierkorb und eintragen: Schreibgeste buero.eintragen schreibt state:buero (sSet) und Verlauf buero_erfasst; Garden: Pflichtfelder, echtes Datum, Quelle, wennOffen, lohnRepository.freigabeSperre, Beginn=Ende unter Lohn-Entscheid, Stundengrenze, Idempotenz per clientRequestId oder Inhaltsgleichheit in 60 s, Ueberlappung. Selbst keine Rollenpruefung, nur die torWache des seriellen Repositorys. Sammel-Pfad unter buero:monat_uebernehmen_sammel."
+    ],
+    [
+     318,
+     370,
+     "loeschen (Papierkorb mit Pflichtgrund, Rolle optional geprueft, wennOffen, freigabeTuer bei geprueften Zeilen, Halbtag-Urlaub zurueck bei Quelle ausnahme via bueroUrlaubHalbtag, Verlauf buero_geloescht) und wiederherstellen (Rolle optional, Ueberlappung, Verlauf buero_wiederhergestellt); beide schreiben state:buero."
+    ],
+    [
+     371,
+     463,
+     "bearbeiten: Pflicht-Rolle und darfSchreiben buero, Pflichtgrund, beide Monate wennOffen und freigabeSperre, Uhr-Korrektur unter lohn:buero_korrektur_uhr, entfernt den Haken geprueft, schreibt state:buero, Verlauf buero_bearbeitet und Glocke ma:<id> typ buero_pruefung (Ziel tab stunden)."
+    ],
+    [
+     464,
+     563,
+     "pruefen (Haken setzen: Rolle optional, wennOffen, freigabeSperre, Vier-Augen-Pruefung, Verlauf buero_geprueft, Glocke an MA) und monatPruefen (alle offenen Eintraege des Monats auf einmal pruefen, ohne Rollenparameter, Freigabe-Ausnahme nur unter lohn:buero_freigabe_tueren, Glocke je MA). Validierung ist der Geldschritt des Buerolohns; heute nur manuell, keine Autonomiestufe."
+    ],
+    [
+     564,
+     621,
+     "pruefungAufheben: Pflicht-Rolle, Pflichtgrund, wennOffen, freigabeTuer, entfernt geprueft und schreibt gepruefetZurueck, Verlauf buero_pruefung_aufgehoben, Glocke typ buero_pruefung an den MA. Rueckweg zu pruefen, schreibt state:buero."
+    ],
+    [
+     622,
+     703,
+     "konfigListe, konditionSetzen (Fixgehalt/Soll je MA in state:buerokonfig, wennOffen fuer den Wirkungsmonat, Datierung unter bueroDatiert, Verlauf buero_kondition, Nebenweg-Journal) und konditionEntfernen (Pflichtgrund, Verlauf buero_kondition_entfernt); Recht nur ueber torWache(buero)."
+    ],
+    [
+     704,
+     827,
+     "monatSchliessen: Rolle Pflicht (darfSchreiben abschluss), Monatsformat, verweigert leeren Monat im Team-Modus, zaehlt offene Eintraege (offenBeimAbschluss), Photo bueroSchnappschuss aus bueroLohnMonat mit Abwesenheiten, schreibt state:bueroabschluss, Verlauf buero_monat_geschlossen und Glocke buero_monat_geschlossen an dispo:lohn (plus dispo:chefin ohne lohn:glocken_nur_lohn). Endsignal des Buero-Monats."
+    ],
+    [
+     828,
+     905,
+     "monatOeffnen (Rolle abschluss, Pflichtgrund, status offen, Verlauf buero_monat_geoeffnet, Glocke an dispo:lohn/chefin), seedeDemoBuero (Demo-Saat in state:buero) und bueroRepository = seriellesRepository mit wache torWache(buero) und Leseausnahmen."
+    ],
+    [
+     906,
+     1055,
+     "Reine Rechnung: bueroMonat (Stunden x Grundlohn am Tag), bueroLohnMonat (nur gepruefte Eintraege zaehlen, Fixgehalt ueberschreibt anteilig nach Kalendertagen, nichtAbrechnen ausgenommen, Abwesenheiten und VMA Aussendienst dazu), fr2, bueroSchnappschuss (Photo mit null statt 0 bei unlesbarem Satz), bueroSoll."
+    ],
+    [
+     1056,
+     1171,
+     "ventilation (Baustelle/Buero/gesamt), bueroDatevZeilen (Lohnart 1010/1011 und Ausgleich, DATEV-Personalnummer), bueroCsvDatev mit Abschluss-Vermerk-Spalten und csvDeutsch, bueroOffeneEintraege und Texte fuer offene Eintraege beim Abschluss. Reine Funktionen, schreiben nichts."
+    ],
+    [
+     1172,
+     1273,
+     "Bezahlte Abwesenheiten des Buero-Personals: BUERO_ABWESENHEIT_STUNDEN soll_tag, bueroStundenJeAbwesenheitstag, bueroImArbeitsverhaeltnis, bueroKrankInWartezeit (EFZG Wartezeit), bueroKategorienJeMa (kategorienAusDaten), bueroNichtAbrechnen, bueroAbwesenheitDazu (kategorienLohn, Krank im Buero immer bezahlt). Rein."
+    ],
+    [
+     1274,
+     1418,
+     "Fixgehalt und unbezahlte Tage (bueroArbeitstage, bueroFixAbzug, bueroFixAbzugHinweis unter lohn:buero_fixgehalt_unbezahlt via lohnMineurAn), bueroKategorienGelesen (liest state:antraege, state:verwaltung, Einsaetze), bueroLohnMonatVoll, bueroFixAnteil, bueroSollTag, bueroStundenkonto (nur Anzeige, 24 Monate), bueroMitFoto (geschlossener Monat liest seine Photo)."
+    ],
+    [
+     1419,
+     1535,
+     "vierAugenFehler (QCM B6), Schalter lohn:buero_freigabe_tueren und lohn:buero_korrektur_uhr (backendFlag), freigabeTuer, fh, Sammel-Pfad eintragenVieleRoh unter buero:monat_uebernehmen_sammel: eine Schreibung state:buero, ein Verlauf; Befund: der Sammelpfad prueft Beginn=Ende (Lohn-Entscheid G) nicht und der Verlauf-ref nennt nur den ersten MA."
+    ]
+   ]
+  },
+  "src/modules/lohn/bueroAusgleich.js": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     68,
+     "Buero-Ausgleich nach LN-Abgleich: bueroLohnVoll (wie der Schirm), bueroStandAlt (neu gegen alt mit sdOhneAbgleich fuer Monate aus bereitsAusgezahltAltMonate), bueroAusgleich (Reihe ausgezahlter Vormonate bis 24, Summe je MA), bueroMitAusgleich (Betrag += Ausgleich, nie < 0, Rest ausgleichOffen, DATEV-Lohnart 1014). Rein, schreibt nichts, kein Ereignis."
+    ]
+   ]
+  },
+  "src/modules/lohn/bueroAussendienst.js": {
+   "lignes": 51,
+   "tranches": [
+    [
+     1,
+     51,
+     "VMA Aussendienst fuer gepruefte Buero-Eintraege an markierten Tagen: bueroAussendienstDazu (Satz vmaAussendienstSatz, nur wenn Vertrag VMA erlaubt und Regime auszahlung, einmal je Tag) und bueroAussendienstDatev (eigene DATEV-Zeile mit VMA-Lohnart). Rein, Buerolohn-Betrag bleibt unberuehrt."
+    ]
+   ]
+  },
+  "src/modules/lohn/bueroDatiert.js": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "Schalter lohn:buero_kondition_datiert (backendFlag, AUS): bueroKonditionAm waehlt die zum Monat geltende Kondition aus frueher, konfigAm, konditionDatieren (setzt abMonat und frueher, mutiert neu), bueroEchtesDatum prueft echten Kalendertag. Reine Hilfen fuer buero.js-Schreibgesten."
+    ]
+   ]
+  },
+  "src/modules/lohn/bueroEinsaetze.js": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "bueroEinsaetzeGelesen: nur unter lohn:buero_arbeit_vor_urlaub_1117 liest es plan:index, state:lohnkonfig, state:conf, state:conf2, state:ist (sGetStand, wirft bei gefallener Lesung) und liefert die zaehlenden Einsaetze und das Ist fuer die Buero-Photo; nur Lesen, AUS = leeres Objekt."
+    ]
+   ]
+  },
+  "src/modules/lohn/bueroExportVermerk.js": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     45,
+     "Schalter buero:datev_vermerk_monat und lohn:buero_satz_ein_ort (backendFlag); bueroExportVermerk baut den Vermerk aus dem Buero-Abschluss, bueroExportOffenBestaetigt fragt vor dem DATEV-Export eines offenen Buero-Monats (frage-Dialog, menschliche Bestaetigung); schreibt nichts."
+    ]
+   ]
+  },
+  "src/modules/lohn/bueroKalender.js": {
+   "lignes": 396,
+   "tranches": [
+    [
+     1,
+     137,
+     "Kopf des Buero-Kalenders (Erfassung per Ausnahme: der Kalender schlaegt vor, die Porte buero.eintragen schreibt), Konstanten AUSNAHME_ARTEN, GRUND_PFLICHT (unbezahlt, sonstiges), TAG_ARTEN, TAG_QUELLEN, EINTRAG_QUELLEN = BUERO_QUELLEN, Labels, tageDesMonats, sollProTag aus bueroSoll (null statt erfundener 8 h). Reine Logik, kein Magazin."
+    ],
+    [
+     138,
+     238,
+     "antragTage (genehmigte Urlaub/Krank-Antraege in Kraft, Abgleich per gleicherName, Krank schlaegt Urlaub) und kalenderVorschlag: je Tag erfasst/frei/ausserhalb_vertrag/feiertag (feiertageFuerJahr)/antrag/nach_vertrag mit Soll-Stunden; fehlt nennt fehlendes Soll. Das ist die Stufe-2-Vorschlagsrechnung des Buero-Monats, rein."
+    ],
+    [
+     239,
+     343,
+     "ausnahmeSetzen (Klick setzt oder nimmt eine Ausnahme zurueck, Pflichtgrund fuer unbezahlt/sonstiges, Halbtag nur mit Soll, von Hand erfasste Tage unantastbar), tastaturZiel, eintraegeAus (welche state:buero-Zeilen Monat uebernehmen schreiben wuerde: nach_vertrag, ausnahme-Halbtag, bestehende als manuell; wirft bei fehlendem Soll). Rein."
+    ],
+    [
+     344,
+     396,
+     "klicksNachUebernahme (nur geschriebene Tage verlieren ihren Klick, damit Krank-Tage nicht als nach_vertrag nachrutschen) und kalenderBilanz (Zaehlung nach_vertrag, Ausnahmen, Halbtage, erfasst, stundenNeu null bei Luecken). Reine Anzeigehilfen."
+    ]
+   ]
+  },
+  "src/modules/lohn/bueroNachweisExcel.js": {
+   "lignes": 163,
+   "tranches": [
+    [
+     1,
+     98,
+     "Nachweis Buero als Excel nach der Firmenvorlage: Konstanten (Raster der Funktionscodes mit 999 = Buero, Kategorien-Farben, AZK gruen), bueroTagesZeile (Tageszeile mit Pause nach ArbZG, 8:00 als Beginn ohne Uhrzeit) und bueroNachweisModell (reines Zellmodell: Kopf mit fest kodiertem Firmennamen, Codes, Abwesenheiten, AZK, Tageszeilen, Formeln, Gesamtzeile)."
+    ],
+    [
+     99,
+     163,
+     "bueroNachweisMappe (ExcelJS-Arbeitsmappe, ein Blatt je Dokument, Formatierung wie Vorlage) und bueroNachweisExcelHerunterladen (laedt ExcelJS beim Klick, gibt Datei ueber dateiAusgeben aus); RASTER_CODES und KATALOG_OHNE_ZELLE fuer die Bank. Nur Ausgabe, kein Schreiben in den Speicher."
+    ]
+   ]
+  },
+  "src/modules/lohn/bueroNachweisPdf.js": {
+   "lignes": 111,
+   "tranches": [
+    [
+     1,
+     111,
+     "Nachweis Buero als PDF auf dem Zellmodell der Excel-Vorlage: bueroNachweisPdfZellen (Formeln ausgewertet, deutsche Zahlen), bueroNachweisSeite (jsPDF-Zeichnung mit Verbindungen, Farben, Rahmen), bueroNachweisPdfDok (eine Seite je Monat, wirft ohne Nachweis), bueroNachweisPdfHerunterladen (Speichern oder Bytes). Reine Ausgabe, kein Ereignis, keine Stufe."
+    ]
+   ]
+  },
+  "src/modules/lohn/bueroNetz.js": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "bueroOhneNetzMelden: ohne Netz (istOhneNetz aus freigabeNetz) ein Warn-Toast, dass die Buero-Stunden spaeter gesendet werden; reine Rueckmeldung am Schirm, aendert weder Porte noch Sendeschluessel."
+    ]
+   ]
+  },
+  "src/modules/lohn/bueroPersonal.js": {
+   "lignes": 489,
+   "tranches": [
+    [
+     1,
+     132,
+     "Buero-Personal-Fiche (EXT-15): Felder, bueroFicheFehler (Name, Daten, Urlaub 0-60, E-Mail, DATEV-PNr. ueber datevPnrSpeichern), bueroFicheFelder (Arbeitstage nur unter urlaubRegelTageAn), bueroFicheNeu (einsatzbereich buero), dispoProfile und bueroPersonalListe aus state:dispoprofiles, ficheAnhaengen-Mutation. Rein."
+    ],
+    [
+     133,
+     246,
+     "Rechte: BUERO_PERSONAL_ROLLEN (master, chefin, lohn, verwaltung), ficheRechtVoll (mitarbeiter.write), ficheRechtLohn (lohn.write via hatRecht), darfBueroKonditionen (darfSchreiben buero plus darfLohnsaetzePflegen), geschlosseneLohnmonate, einsatzbereichSetzen (Umstellung Baustelle/Buero mit Verlauf), bueroKonditionenSetzen (Grundlohn via lohnRepository.konditionenSetzen ab erstem offenen Monat, dann bueroRepository.konditionSetzen), bueroStundenlohnAnzeige."
+    ],
+    [
+     247,
+     346,
+     "bueroPersonAnlegen (Fiche zuerst via mutiere auf app:stammdaten, Verlauf mitarbeiter_angelegt im Nebenweg, Konditionen danach mit 20-s-Frist, Waise-Wiederverwendung) und bueroFicheAendern (nur geaenderte Felder, Arbeitstage datiert, Urlaubsanspruch auch ins Urlaubskonto unter verwaltung:urlaub_saisie_fest, Verlauf je Feld, Ab-/Einschalten der Abrechnung); istAusgetreten. Austritt setzen loest heute kein Ereignis zur Schlussabrechnung aus."
+    ],
+    [
+     347,
+     420,
+     "Weiches Loeschen der Buero-Fiche (Marke geloescht mit Pflichtgrund, Rechte darfBueroLoeschen) und Wiederherstellen nur master/chefin (markeAbnehmen); Verlauf buero_fiche_geloescht / buero_fiche_wiederhergestellt in Domaene stammdaten."
+    ],
+    [
+     421,
+     489,
+     "bueroMitFrist (20 s), bueroKonditionAb (erster Tag nach dem letzten geschlossenen Lohnmonat), bueroGrundlohnVorpruefen (konditionFehler), darfGeloeschteSehen, Waisen-Grundlohn per Notiz finden (bueroWaiseFinden liest lohnRepository.konditionen, nie mehrdeutig). Reine Hilfen ohne Autonomiestufe."
+    ]
+   ]
+  },
+  "src/modules/lohn/bueroPlausi.js": {
+   "lignes": 203,
+   "tranches": [
+    [
+     1,
+     115,
+     "Plausibilitaet vor dem Geld (rein): Grenzen 10 h Rueckfrage / 12 h hart, bueroNetto wie die Porte (Pausenregel unter lohn:algo_okt_1114), bueroKeineStundenText, bueroBeginnGleichEnde (Entscheid G), bueroStundenGrenze wirft ueber 12 h, bueroRueckfragen (Mitternacht, ueber 10 h, doppelter Tag, Ueberlappung, Einsatz am Tag) fuer den Dialog des Schirms."
+    ],
+    [
+     116,
+     203,
+     "bueroOhneSatzPruefliste (validierte Stunden ohne Grundlohn am Tag) und bueroOhneSatzVerweigern (DATEV-Export wird verweigert, Frage mit Sprung zu den Stundenloehnen, gibt immer false), bueroUeberlappung/bueroUeberlappungGrenze (wirft nur unter lohn:buero_ueberlappung_server), bueroEinsaetzeAmTag und bueroEinsatzFrage (unter lohn:buero_einsatz_rueckfrage_1114). Schutz vor Export ohne Satz."
+    ]
+   ]
+  },
+  "src/modules/lohn/bueroUrlaubHalbtag.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Halber Urlaubstag aus dem Buero-Kalender: halbeUrlaubTage (rein), halbtageVerbuchen (nach Monat uebernehmen bucht verwaltungRepository.urlaubVerbuchen mit halb=true je geschriebenem Tag) und halbtagZurueck (urlaubStornieren beim Papierkorb); nur unter verwaltung:urlaub_saisie_fest, sonst nichts. Verkettung Lohn-Buero zu Verwaltung-Urlaubskonto."
+    ]
+   ]
+  },
+  "src/modules/lohn/components/AbwesenheitHinweise.jsx": {
+   "lignes": 50,
+   "tranches": [
+    [
+     1,
+     50,
+     "Nur-Lese-Hinweis im Lohn-Monat: Krank ab der 7. Woche (krankAbSiebterWoche, keine automatische Kuerzung) und anteilige Urlaubskuerzung wegen unbezahlter Abwesenheit; unter lohn:urlaub_kuerzung_entscheidung wird die Kuerzung zum Vorschlag (UrlaubKuerzungEntscheidung) nur fuer den entscheidenden Profil (darfKuerzungEntscheiden). Heute Stufe 1/2 (informieren/vorschlagen), nie automatisch."
+    ]
+   ]
+  },
+  "src/modules/lohn/components/ArbeitstageKaesten.jsx": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "Sechs Kontrollkaestchen Mo bis Sa fuer die Arbeitstage der Buero-Fiche (arbeitstageUmschalten), Hinweis dass sie den Urlaubsdecompte steuern; reine Eingabe-Komponente, schreibt nur ueber onChange des Elternformulars, kein eigenes Recht."
+    ]
+   ]
+  },
+  "src/modules/lohn/components/AzkAuszahlungFelder.jsx": {
+   "lignes": 88,
+   "tranches": [
+    [
+     1,
+     88,
+     "Lohn-Panel AZK-Auszahlung: drei Schalter (abbauBezahlt, abbauOhneGuthaben, aufbauAusgezahlt) und das Ab-Datum, geschrieben via azkAuszahlungSetzen in die Stammdaten (setStammdaten, Journal); OhneGrundHinweis listet alte Hand-Vormonate ohne Grund (liest state:nachweis via azkAuszahlungKetteLesen). Lohnregel-Einstellungen, keine Autonomie-Regler."
+    ]
+   ]
+  },
+  "src/modules/lohn/components/AzkEinstellungen.jsx": {
+   "lignes": 187,
+   "tranches": [
+    [
+     1,
+     91,
+     "Schirm AZK-Einstellungen: Recht darfSchreiben lohn (ohne Profil entscheidet die Porte torWache lohn), liest state:azkeinstellungen, berechnet die geltende Einstellung (azkEinstellungAm, Rangfolge MA > Vertrag > Standard), speichern ruft azkEinstellungenRepository.setzen (append-only Zeile), zuruecknehmen mit Pflichtgrund ueber frage(); Felder als Zahl- und Wahlfelder mit Lesbarkeitspruefung."
+    ],
+    [
+     92,
+     187,
+     "Rendering: Abschnitte Grundlohn (Monatslohn nur gespeichert, Abrechnung bleibt Stundenlohn), Sollstunden mit Tagesreferenz aus der UEZ-Regel, Konto (Startsaldo, Ober-/Untergrenze nur angezeigt, nicht gekappt), Uebertrag/Ueberstunden, Speichern-Knopf; Tabelle 'Gilt im Monat' und Verlauf mit Zuruecknehmen-Knopf. Rein menschliche Eingabe, keine Stufe."
+    ]
+   ]
+  },
+  "src/modules/lohn/components/AzkModusJeMa.jsx": {
+   "lignes": 62,
+   "tranches": [
+    [
+     1,
+     62,
+     "AZK-Aufbau je Baustellen-MA vortragen oder auszahlen: schreibt sd.azkModus[maId] via setStammdaten(azkModusSetzen), Verlauf azk_modus_geaendert, Rueckpruefung stammdatenRueckpruefen mit Toast verloren/unpruefbar; Recht darfSchreiben lohn. Befund: der Verlauf wird geschrieben, bevor die Rueckpruefung bestaetigt, dass die Aenderung gespeichert wurde."
+    ]
+   ]
+  },
+  "src/modules/lohn/components/AzkMonatsentscheid.jsx": {
+   "lignes": 120,
+   "tranches": [
+    [
+     1,
+     53,
+     "Komponente Wahl: Auswahlliste mit markiertem Vorschlag, Teilweise-Stunden mit OK (gedeckelt an max), Anzeige von Akteur/Datum des Entscheids und Knopf 'Zurueck zum Vorschlag' (onWahl(null)); nur aktiv mit darf."
+    ],
+    [
+     54,
+     120,
+     "AZK-Monatsentscheid im Lohn-Monat: liest state:azkeinstellungen und die AZK-Kette, rechnet azkEntscheidUebersicht, zeigt je MA Vorschlag der Regel und Wirkung in Stunden/Euro; speichern ruft azkEinstellungenRepository.entscheiden (Zeile art monatsentscheid, Recht lohn) fuer den Wirkungsmonat (Vormonat-Aufbau, Abbau, Aufbau Folgemonat). Nur lesend ohne Recht oder im geschlossenen Monat. Klassische Stufe 2 (Vorschlag) mit Stufe 3 (menschlicher Entscheid); ohne Entscheid gilt der Vorschlag im Monatslauf."
+    ]
+   ]
+  },
+  "src/modules/lohn/components/BueroKalender.jsx": {
+   "lignes": 436,
+   "tranches": [
+    [
+     1,
+     128,
+     "Kopf und Zustand des Buero-Kalenderschirms: liest state:antraege (null bis gelesen), Liste state:buero vom Elternteil (null bis gelesen), MA-Wahl (automatisch nur bei genau einer Kondition), Klick-Sitzung, Wahl der Ausnahme, Halbtag, Fokus; uebernahmeRufRef haelt den Sendeschluessel des Monatsloses."
+    ],
+    [
+     129,
+     221,
+     "Kalender aus kalenderVorschlag plus Klicks (verworfene Klicks benannt), Bilanz, neue Eintraege (eintraegeAus ohne bestehende), Sperrgrund (darfBuchen, geschlossen) und Uebernahmegrund (Antraege/Eintraege ungelesen, fehlendes Soll, nichts Neues); klick mit Probe, Pflichtgrund-Dialog frage() fuer unbezahlt/sonstiges; Tastatursteuerung."
+    ],
+    [
+     222,
+     269,
+     "uebernehmen: Bestaetigungsdialog (Stufe 3: nach Ja), Losschluessel je Tag, Sammelpfad buero:monat_uebernehmen_sammel (eine eintragen-Sendung) oder Schleife bueroRepository.eintragen je Tag mit quelle nach_vertrag/ausnahme; danach halbtageVerbuchen (Urlaubskonto), klicksNachUebernahme, Toast mit Teilfehlern. Schreibt state:buero ungeprueft; Pruefung bleibt separater Schritt."
+    ],
+    [
+     270,
+     436,
+     "Rendering: Kopf mit MA-Wahl, Werkzeugleiste der Ausnahmen und Halbtag, Leerzustaende (Antraege/Eintraege werden gelesen), Warnungen, Monatsgitter mit Tageskacheln (gesperrt mit Grund), Legende, Bilanz, Hinweis dass ein Abwesenheitsklick nichts speichert, Knopf Monat uebernehmen mit Grund im title."
+    ]
+   ]
+  },
+  "src/modules/lohn/components/BueroPersonal.jsx": {
+   "lignes": 305,
+   "tranches": [
+    [
+     1,
+     120,
+     "Schirm Buero-Personal: Importe, Formfelder, Liste aus state:buerokonfig und state:dispoprofiles (nur fuer siehtBueroPersonal), Rechte kRecht/pnr/mail/umstellen aus bueroPersonal.js, Konditionen-Sperre solange nicht gelesen (konditionenSperre), oeffnen fuellt das Formular inkl. Stundenlohn-Anzeige, ficheFelder nur geaenderte Felder."
+    ],
+    [
+     121,
+     184,
+     "Gesten: speichern (neu -> bueroPersonAnlegen, sonst bueroFicheAendern und bueroKonditionenSetzen mit Frist, Toast mit Gueltig-ab), austreten (setzt nur das Austrittsdatum ueber bueroFicheAendern; loest keine Schlussabrechnung und kein Signal aus), loeschen (weich mit Grund) und wiederherstellen; Liste wird im finally neu gelesen."
+    ],
+    [
+     185,
+     305,
+     "Rendering: Hinweise zu fehlenden Rechten und Lesefehlern, Umstellen Baustelle -> Buero (EinsatzbereichFeld), Tabelle des Personals (Konditionen, Soll, Urlaub/J., Arbeitstage), Formular mit Fiche-Feldern, Arbeitstage, nicht-abrechnen-Schalter, Konditionen (Modus, Fixgehalt/Stundenlohn, Soll), Knoepfe Speichern/Austreten/Loeschen mit Pflichtgrund. Nur menschliche Eingabe."
+    ]
+   ]
+  },
+  "src/modules/lohn/components/BueroTab.jsx": {
+   "lignes": 1044,
+   "tranches": [
+    [
+     1,
+     150,
+     "Buero-Tab: Importe (buero.js, Plausi, Ausgleich, DATEV-Pruefungen, Abschluss-Vermerk, Verlauf), Zustand (Monat geteilt unter lohn:monat_geteilt, Formulare Erfassung/Kondition/Korrektur/Aufheben/Oeffnen), Rechte darfBuchen = darfSchreiben buero, darfSchliessen = darfBuchen und rechteDienst abschluss, darfExportieren = darfLohn lohn_export; Kommentarblock zu Satz-Lesbarkeit."
+    ],
+    [
+     151,
+     300,
+     "Satz- und Euro-Sichtbarkeit: saetzeLesbar (darfLohnsaetze), euroJePerson (siehtLohnJePerson), Strich statt 0 bei unlesbarem Satz, Lesung des Baustellen-Monatsabschlusses (abschlussRepository.fuerMonat) und dessen Photo je MA; Rundungshinweis. Nur Anzeige, kein Schreiben."
+    ],
+    [
+     301,
+     362,
+     "Akteur wer, Query BUERO_QK liest liste/papierkorb/konfig/abschluesse parallel, Buero-Photo des geschlossenen Monats, Eintraege des Monats, offene Eintraege (sperren den Abschluss), Papierkorb; Baustellenlohn ueber berechneLohnMonat plus Ausgleich, Buerolohn ueber bueroLohnMonat mit Abwesenheiten, Photo und Ausgleich; Stundenkonto je Buero-MA (nur Anzeige)."
+    ],
+    [
+     363,
+     505,
+     "zeilen: Zusammenfuehrung Baustelle/Buero je MA (auch nur erfasste, Waisen per Name), speichern (Ueberlappungsgrenze, Rueckfragen-Dialog, Offline-Hinweis, bueroRepository.eintragen mit clientRequestId), konditionSpeichern (konditionSetzen fuer den angezeigten Monat), konditionEntfernenKlick (frage mit Pflichtgrund, konditionEntfernen), kWahl."
+    ],
+    [
+     506,
+     649,
+     "Rendering Kopf: BueroPersonal-Abschnitt, DATEV-Buero-Export (Vermerk aus Buero- oder Baustellenabschluss je Schalter buero:datev_vermerk_monat, Prueflisten DATEV-PNr. und ohne Stundenlohn verweigern, Datei ueber dateiAusgeben, Verlauf export_datev erst nach Erzeugung), Ausgleichs-Hinweise, Konditionen-Karte, Wahl Tag fuer Tag / Monatskalender, BueroKalender-Einbindung, Beginn des Tageserfassungsformulars."
+    ],
+    [
+     650,
+     780,
+     "Tageserfassung (Erfassen-Knopf) und Tabelle der Monats-Eintraege: Validieren-Knopf (pruefen mit Rolle, Vier-Augen-Sperre vorab), Entscheidung zuruecknehmen mit Pflichtgrund (pruefungAufheben), Korrigieren-Formular, Papierkorb-Knopf mit frage() und Pflichtgrund (loeschen). Jede Geldgeste ist menschlich (Stufe 3), keine Automatik."
+    ],
+    [
+     781,
+     910,
+     "Korrektur speichern (Rueckfragen, bearbeiten mit Rolle), Papierkorb-Liste mit Wiederherstellen, Block geschlossener Monat: offene Eintraege nach Abschluss, Monat wieder oeffnen mit Pflichtgrund und frage() (monatOeffnen mit Rolle), Verlaufszaehlung."
+    ],
+    [
+     911,
+     1044,
+     "Monat pruefen und schliessen: 'Alle Eintraege validieren' ruft monatPruefen(monat, wer) OHNE Rolle (Rechtspruefung nur ueber torWache); 'Monat schliessen' gesperrt bei offenen Eintraegen, frage() mit Wort SCHLIESSEN, monatSchliessen mit Rolle. Ventilationstabelle Baustelle/Buero mit Photo-Kaskade, AZK-Chip, Fixgehalt-Abzug, Stundenkonto-Anzeige, Buero-Soll."
+    ]
+   ]
+  },
+  "src/modules/lohn/components/DatevPnrFeld.jsx": {
+   "lignes": 38,
+   "tranches": [
+    [
+     1,
+     38,
+     "Eingabefeld DATEV-Personalnummer (bis 5 Ziffern): speichert beim Verlassen ueber datevPnrSpeichern (Pruefung gueltig und eindeutig) und ruft onSetzen des Elternteils; mit sperrGrund (kein lohn.write) nur lesend. Menschliche Eingabe, kein Ereignis."
+    ]
+   ]
+  },
+  "src/modules/lohn/components/DatevPnrUebernahme.jsx": {
+   "lignes": 104,
+   "tranches": [
+    [
+     1,
+     104,
+     "DATEV-PNr. aus eingefuegter Liste uebernehmen: pnrVorschau zeigt je Zeile Status (eindeutig vorangekreuzt, ueberschreiben nicht, mehrdeutig mit Personenwahl), erst 'Uebernehmen (n)' schreibt via uebernahmeAusfuehren (setStammdaten und Journal datev_personalnr_geaendert); sichtbar nur ohne uebernahmeSperre. Stufe-2-Vorschlag mit Stufe-3-Ausfuehrung nach Ja."
+    ]
+   ]
+  },
+  "src/modules/lohn/components/EinsatzbereichFeld.jsx": {
+   "lignes": 82,
+   "tranches": [
+    [
+     1,
+     82,
+     "EinsatzbereichFeld: Wahl Baustelle/Buero oeffnet die Frage mit Ab-Datum, erst Umstellen schreibt ueber einsatzbereichSetzen (Fiche plus Verlauf, verweigert bei geschlossenem Lohnmonat); BueroHinweis erkennt MA mit Buero-Stunden, die als Baustelle gefuehrt werden (bueroHinweisKandidaten), und bietet je Person einen Knopf 'als Buero-Personal fuehren' an - Erkennung plus Vorschlag, keine automatische Umstellung."
+    ]
+   ]
+  },
+  "src/modules/lohn/components/FeiertageListe.jsx": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     68,
+     "Feiertagsliste je Jahr (Grundlage des FZ): Hinzufuegen, Entfernen, Zurueck zum Kalender ueber lib/feiertagListe.js, schreibt die Stammdaten via setStammdaten und Journal feiertag_liste_geaendert; nur mit darf (lohn.zuschlaege_bearbeiten) bearbeitbar. Menschliche Pflege einer Lohnregel, keine Autonomiestufe."
+    ]
+   ]
+  },
+  "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx": {
+   "lignes": 106,
+   "tranches": [
+    [
+     1,
+     106,
+     "Fuhrpark-Abzuege im Lohn (nur unter fuhrpark:bussgeld_abzug): liest fuhrparkAbzugRepository.uebersicht, Bestaetigen mit frage() (Gefahr) -> abzugBestaetigenMitAusweg / fuhrparkAbzugRepository.bestaetigen (bei geschlossenem Monat Frage nach Folgemonat), Ablehnen mit Pflichtgrund; Recht darfAbzug, Porte torWache lohn. Vorschlag vom Fuhrpark, Entscheidung nur durch den Menschen (Stufe 3); entschiedeneZeigen filtert unter lohn:audit_fix_1208."
+    ]
+   ]
+  },
+  "src/modules/lohn/components/IstzeitFehltHinweis.jsx": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     61,
+     "tageOhneIstzeit: Tage ab ISTZEIT_PFLICHT_AB, deren Lohn auf dem Plan statt auf erfasster Istzeit beruht; IstzeitFehltHinweis zeigt die Liste unter dem Nachweis. Reine Information (Stufe 1), aendert keinen Betrag, loest keine Nachforderung der Istzeit aus."
+    ]
+   ]
+  },
+  "src/modules/lohn/components/KlaerungTab.jsx": {
+   "lignes": 597,
+   "tranches": [
+    [
+     1,
+     122,
+     "Klaerung-Tab (Lohn-Faelle): Importe (klaerung.js, klaerungSchirm, Monatssperre), Statusfarben, verantwortlichFuer (Ball bei Einsatzleitung nur im Status Frage gesendet), Fakt-Komponente, Zustaende der Formulare, Ein-Geste-Sperre einmal() gegen Doppelklick."
+    ],
+    [
+     123,
+     247,
+     "Rechte: darfZuruecknehmen ueber rechteDienst abschluss, Schreibrecht ueber useSchreibWache(lohn) wie die Porte torWache lohn; Lesen lohnKlaerungRepository.liste, Kandidaten aus dem Plan (klaerungsKandidaten: Ausfall offen, nicht bestaetigt) ohne bereits offene Faelle, anlegen (lohnKlaerungRepository.anlegen, gesperrt im geschlossenen Monat), Zaehler, Sperrhinweis 'Lohn-Freigabe wartet auf Klaerung'."
+    ],
+    [
+     248,
+     400,
+     "Rendering: Kandidatenliste mit Knopf Fall anlegen (Erkennung heute ohne automatische Anlage: Stufe 2), Formular Fall von Hand mit optionaler Frist (nur Anzeige ueberfaellig, keine Erinnerung, keine Automatik), Lesestand-Hinweise, Fallkarte mit Fakten und Gespraechsfaden (Frage, Antwort, Entscheidung, Ruecknahme)."
+    ],
+    [
+     401,
+     597,
+     "Gesten je Fall: Frage an Einsatzleitung (lohnKlaerungRepository.fragen mit Sendeschluessel, Glocke an Einsatzleitung im Repository), Entscheidung festhalten (geklaert), fuer Lohn freigeben mit frage() (freigeben, entsperrt den Monatsabschluss), Fall verwerfen mit Pflichtgrund (fallVerwerfen mit Rolle), wieder oeffnen (verwerfenZuruecknehmen), Freigabe zuruecknehmen (freigabeZuruecknehmen). Alles menschlich, Stufe 3."
+    ]
+   ]
+  },
+  "src/modules/lohn/components/KonditionenGueltigAb.jsx": {
+   "lignes": 363,
+   "tranches": [
+    [
+     1,
+     122,
+     "Kopf und Zustand des Schirms Konditionen mit Gueltig-ab: Recht darfLohnsaetzePflegen und useSchreibWache(lohn, konditionenSetzen), Lesen lohnRepository.konditionen mit konditionenBefund (null ungleich leer), Entwurf, Ruecknahme, Serien, konditionFehler, Sperre fuer geschlossene Monate (useGeschlosseneMonate, lohnMonatZuText)."
+    ],
+    [
+     123,
+     201,
+     "Mutationen setzen (lohnRepository.konditionenSetzen mit drole, Kollision benannt und Liste neu gelesen) und zurueck (konditionenZuruecknehmen mit Grund), Knopfgrund, Probe des Satzes am Stichtag (satzAm) und des Funktionszusatzes fuer alle; Rendering Kopf, Rechte-Hinweis, Lese-/Leer-/Verworfen-Hinweise."
+    ],
+    [
+     202,
+     293,
+     "Entwurfsformular: Mitarbeiter (entfaellt beim Zusatz fuer alle), Art, Funktion, Betrag je Stunde (GeduldigesFeld mit Pruefung), Gueltig ab, Notiz, Proben-Karte, Speichern-Knopf gesperrt ohne Recht, mit Fehler oder im geschlossenen Monat. Menschliche Satzpflege, wirkt datiert auf die Lohnrechnung."
+    ],
+    [
+     294,
+     363,
+     "Serien und Verlauf je Kondition (Status gilt/kuenftig/abgeloest, Spanne, Notiz) mit Zuruecknehmen-Knopf je Version (gesperrt im geschlossenen Monat) und Ruecknahme-Karte mit Pflichtgrund; schreibt nur ueber die Porte des Repositorys (torWache lohn)."
+    ]
+   ]
+  }
+ }
+}

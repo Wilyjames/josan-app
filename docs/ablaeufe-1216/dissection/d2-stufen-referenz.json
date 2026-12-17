@@ -1,0 +1,479 @@
+{
+ "_zweck": "DISSECTION-2bis (16.12) — la référence COMMUNE des niveaux d'autonomie 1–5 (STUFEN, src/modules/zwillingRegler/etape7/stand.js:95-101) pour le périmètre D2. Un geste cite une entrée par `stufen.ref` et ne détaille que ses écarts. Chaque niveau dit ce que le jumeau fait (`tut`) et le chemin de code qui l'EXÉCUTE (`pfad`), ou « Regler ohne Wirkung » avec le cas et le branchement. Source : code lu (lignes citées), jamais un texte.",
+ "stufen": {
+  "1": "Informieren — Der Zwilling meldet (stand.js:96)",
+  "2": "Vorschlagen — Der Zwilling schlägt Optionen vor (stand.js:97)",
+  "3": "Nach Ja ausführen — Der Zwilling führt nach deinem Ja aus (stand.js:98)",
+  "4": "Selbst in Grenzen — Der Zwilling führt selbst aus, mit Einspruch (stand.js:99)",
+  "5": "Lernt selbst — Noch nicht verfügbar (stand.js:100)"
+ },
+ "regler": {
+  "selbststaendigkeit_bereich": {
+   "wo": "zwilling_selbststaendigkeit_setzen(p_stufe, p_domaene, p_grund) — supabase/migrations/20261214120200_autopilot_autonomie.sql:32 (table versionnée zwilling_selbststaendigkeit :40)",
+   "granularitaet": "domaine (bereich : global, ablaeufe, geld, kommunikation, konformitaet, leistung, planung, ressourcen, terrain, zentral, projekte)",
+   "lu_par": "autopilot_stufe(domaine) supabase/migrations/20261214120200_autopilot_autonomie.sql:182 ; client autopilot_stufen_lesen supabase/migrations/20261214120400_autopilot_lecteur.sql:28 → src/lib/autopilot/autopilot.js:42-60 (autopilotStufe / autopilotDarf)",
+   "regel": "≤ 2 propose · 3 prépare et attend un Ja · ≥ 4 agit seul (autopilot.js:33, AUTOPILOT_REGEL :37)"
+  },
+  "zeile": {
+   "wo": "zwilling_autonomie_setzen(p_id, p_stufe) — supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (Geschäftsführung seule, 42501) ; client src/modules/zwillingRegler/etape7/stand.js:63",
+   "granularitaet": "ligne du catalogue serveur zwilling_katalog (≈ un pas / un geste rattaché par zwilling_anker)",
+   "lu_par": "zwilling_autonomie_stufe supabase/migrations/20261214120200_autopilot_autonomie.sql:129 → zwilling_autonomie_darf supabase/migrations/20261213090000_zwilling_regler.sql:493 (service_role) → zwilling_eine_hand_netz supabase/migrations/20261213120000_zwilling_alle_sinne.sql:141-148 (Netz : « selbstständig erst ab Stufe 4 »)"
+  },
+  "netz_funktion": {
+   "wo": "netz_steuerung_anwenden(p_werte, p_stufen, …) — supabase/migrations/20261205100800_netz_steuerung_anwenden_zu.sql:28 ; écran src/modules/tagesbericht/components/NetzSteuerung.jsx ; geste src/modules/planspiel1215/gesten/netzSteuerung.js:59-75",
+   "granularitaet": "fonction du Netz (échelle 0–3 par Funktion, p_stufen) — détail rendu par les lots tagesbericht",
+   "lu_par": "moteur du Netz (netz_motor_*), sous autopilot_an('netz') supabase/migrations/20261214120100_autopilot_netz.sql:63-115"
+  }
+ },
+ "domaenen": {
+  "ln": {
+   "1": {
+    "tut": "Cloche au profil lnb quand une LN attend (cloches existantes du module ln)",
+    "pfad": "à remplir par les lots ln (cloche citée)"
+   },
+   "2": {
+    "tut": "Proposition : brouillon de geste prêt dans Mein Zwilling",
+    "pfad": "Regler ohne Wirkung (niveau lu, aucun lecteur) — à confirmer"
+   },
+   "3": {
+    "tut": "Préparer le geste et l'exécuter après un Ja",
+    "pfad": "Regler ohne Wirkung — à confirmer"
+   },
+   "4": {
+    "tut": "Exécuter seul dans les bornes, avec Einspruch",
+    "pfad": "Regler ohne Wirkung — à confirmer"
+   },
+   "5": {
+    "tut": "Apprendre les seuils des corrections mesurées",
+    "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+   },
+   "regler": "selbststaendigkeit_bereich « leistung » (autopilot_bereich('ln') = 'leistung', supabase/migrations/20261214120200_autopilot_autonomie.sql:177)",
+   "schalter": "zwilling:autopilot_1214 + autopilot:ln_1214 (src/lib/autopilot/autopilot.js:25-29)",
+   "befund_start": "Aucun appel autopilotDarf(\"ln\") côté client ni autopilot_darf('ln') / autopilot_tx('ln') côté serveur trouvé au départ (git grep, 16.12) : le niveau « leistung » est lu (autopilot_stufen_lesen) mais rien ne l'applique. À confirmer ou corriger par les lots ln (zeitbefundLn1214.js, zeitbefundLnRegel1214.js, managementRepository.js:1141 « AUTO-GELD … ohneGlocke »)."
+  },
+  "projekte": {
+   "1": {
+    "tut": "Signal (cloche / Mein Zwilling) au profil projektmanager",
+    "pfad": "à remplir par les lots (cloche citée)"
+   },
+   "2": {
+    "tut": "Proposition dans Mein Zwilling",
+    "pfad": "à remplir / Regler ohne Wirkung"
+   },
+   "3": {
+    "tut": "Exécution après Ja",
+    "pfad": "à remplir / Regler ohne Wirkung"
+   },
+   "4": {
+    "tut": "Exécution seule en bornes, Einspruch",
+    "pfad": "zwilling_eine_hand_netz supabase/migrations/20261213120000_zwilling_alle_sinne.sql:141-148 pour un modèle d'Ablauf rattaché ; sinon Regler ohne Wirkung"
+   },
+   "5": {
+    "tut": "Apprentissage",
+    "pfad": "Regler ohne Wirkung (stand.js:100)"
+   },
+   "regler": "selbststaendigkeit_bereich « projekte » — départ 2 « Projekte laufen nicht automatisch » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62) ; les lignes du catalogue des modules projekte, projektierung, dokumentation, bautagebuch et les ancres ^(nachtrag|lv_|abruf|projekt|baustellen_register|neue_baustelle) y tombent (zwilling_autopilot_projekte :66-73)",
+   "befund_start": "Le niveau d'une ligne Projekte est lu par zwilling_autonomie_stufe / zwilling_autonomie_darf ; le seul exécuteur trouvé est le Netz (zwilling_eine_hand_netz, niveau 4 requis). Aucun exécuteur propre aux gestes projekte/projektierung trouvé au départ — à confirmer par les lots."
+  },
+  "netz": {
+   "1": {
+    "tut": "Cloche / ligne Mein Zwilling",
+    "pfad": "à remplir par les lots tagesbericht"
+   },
+   "2": {
+    "tut": "Vorschlag (NetzVorschlaege)",
+    "pfad": "à remplir par les lots tagesbericht"
+   },
+   "3": {
+    "tut": "Ja dans la carte Stufe 3 (Stufe3VorschlagKarte)",
+    "pfad": "à remplir par les lots tagesbericht"
+   },
+   "4": {
+    "tut": "Moteur du Netz agit seul (autopilot_tx('netz'))",
+    "pfad": "supabase/migrations/20261214120100_autopilot_netz.sql:266 (à préciser)"
+   },
+   "5": {
+    "tut": "Apprentissage",
+    "pfad": "Regler ohne Wirkung (stand.js:100) — sauf ligne à seuil zwilling_stufe5 (supabase/migrations/20261213775000_zwilling_stufe5.sql:295)"
+   },
+   "regler": "selbststaendigkeit_bereich « ablaeufe » (autopilot_bereich('netz')) + clé maîtresse seule (src/lib/autopilot/autopilot.js:27) + échelle 0–3 par Funktion (netz_funktion)",
+   "befund_start": "Le Netz (moteur des Abläufe, cloches, Mein Zwilling) lit autopilot_an('netz') / autopilot_tx('netz') : supabase/migrations/20261214120100_autopilot_netz.sql:63, 83, 115, 266, 298, 326, 453 ; 20261214120300_autopilot_mein_zwilling.sql:42 ; 20261214120500_autopilot_glocken.sql:48. Détail par les lots tagesbericht (NetzSteuerung, NetzCockpit, AutopilotKarte, MeinZwilling)."
+  },
+  "terrain": {
+   "regler": "selbststaendigkeit_bereich « terrain » ; règles autopilot_terrain_1214_regel supabase/migrations/20261214140000_autopilot_terrain.sql:81-95",
+   "befund_start": "Concerne les Anforderungen (Disposition → Mitarbeiter) ; ln_anfordern est renvoyé à « AUTO-LN » (20261214140000_autopilot_terrain.sql:17) — aucun AUTO-LN serveur trouvé au départ."
+  },
+  "keiner": {
+   "regler": "aucun",
+   "befund_start": "Le geste ne lit aucun niveau : 1 = ce que le code fait aujourd'hui (signal éventuel cité), 2–5 = « Regler ohne Wirkung » (cas : réglage du domaine existant mais non lu par ce geste) avec le branchement à poser."
+  },
+  "komm": {
+   "1": {
+    "tut": "Cloche",
+    "pfad": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:107-113 (niveau requis par geste)"
+   },
+   "2": {
+    "tut": "Vorschlag",
+    "pfad": "Regler ohne Wirkung — aucun chemin de proposition dans komm"
+   },
+   "3": {
+    "tut": "Nach Ja ausführen",
+    "pfad": "Regler ohne Wirkung — le niveau 3 ne fait que sonner (weitergabe_erinnern, 20261214190000_komm_autopilot_1214.sql:110), aucun Ja attendu"
+   },
+   "4": {
+    "tut": "Agit seul",
+    "pfad": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:120-131"
+   },
+   "5": {
+    "tut": "Apprentissage",
+    "pfad": "Regler ohne Wirkung (stand.js:100)"
+   },
+   "regler": "selbststaendigkeit_bereich « kommunikation » (autopilot_bereich('komm'), supabase/migrations/20261214120200_autopilot_autonomie.sql:178)",
+   "schalter": "komm_autopilot_1214 (tic pg_cron '11,41 * * * *', supabase/migrations/20261214190000_komm_autopilot_1214.sql:523)",
+   "befund_start": "Seul domaine du périmètre D2 avec un EXÉCUTEUR réel : komm_autopilot_1214_regel_an(p_id) lit autopilot_darf('komm', noetig) avec un niveau requis par geste (supabase/migrations/20261214190000_komm_autopilot_1214.sql:107-131). Les lignes anschlaege portent pourtant la domaene « leistung » et le Sakra-Kanal ni le Zielgespräch n'y sont branchés (constats ci-dessous)."
+  }
+ },
+ "schutz": [
+  {
+   "was": "Plafond d'une ligne (clé maîtresse AN) : module lohn → 1 ; ancres de paie/absence → 2 ; ligne à seuil zwilling_stufe5 → 5 ; sinon 4",
+   "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:107-116"
+  },
+  {
+   "was": "Plafond d'une ligne (clé AUS) : lohn 1, ancres de paie 2, domaine geld 3, sinon 4",
+   "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:117-124 (et 20261213090000_zwilling_regler.sql:228-237)"
+  },
+  {
+   "was": "Réglage refusé au-dessus du plafond (23514)",
+   "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:160"
+  },
+  {
+   "was": "Niveau 5 refusé (0A000) hors ligne à seuil",
+   "beleg": "supabase/migrations/20261213090000_zwilling_regler.sql:475 ; stand.js:100"
+  },
+  {
+   "was": "Domaine lohn/paie inexistant pour l'autopilote : toujours faux",
+   "beleg": "src/lib/autopilot/autopilot.js:24-26 ; supabase/migrations/20261214120400_autopilot_lecteur.sql:9"
+  },
+  {
+   "was": "Bereich projekte démarre à 2 (Projekte ne laufen pas seuls)",
+   "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:62"
+  },
+  {
+   "was": "Lignes eig/herkunft inhaberin et lignes non-aktion gardent leur niveau d'hier (1 ou 2)",
+   "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:75-80, 99"
+  },
+  {
+   "was": "Seule la Geschäftsführung règle (42501)",
+   "beleg": "supabase/migrations/20261213090000_zwilling_regler.sql:467-469"
+  }
+ ],
+ "schutz_als_regler": "Vœu de la Chefin : chaque plafond ci-dessus devient un réglage (défaut = valeur d'aujourd'hui), montable jusqu'à 5, paie comprise. Branchement : une table zwilling_grenze_regler(bereich|modul|anker, grenze) lue par zwilling_autonomie_grenze au lieu des constantes 1/2/3/4, réglée par la Geschäftsführung avec trace zwilling_regler_verlauf.",
+ "netz_skalen": {
+  "befund": "Le Netz a DEUX échelles qui ne se parlent pas : la Steuerung 0–3 par élément (signal, Ablauf, pas, fonction ; 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch — src/modules/tagesbericht/netzSteuerung.js:22, plafonds paie 0 / protégé 1 / sinon 3 schrittSteuerung.js:181-191) et le curseur 1–5 « Selbstständigkeit » (bereich ablaeufe). Le 3 du Netz est « automatique », le 3 de la référence est « nach Ja » (stand.js:98).",
+  "belege": [
+   "src/modules/tagesbericht/netzSteuerung.js:22",
+   "src/modules/tagesbericht/schrittSteuerung.js:56, 181-191",
+   "src/modules/tagesbericht/stufe3Vorschlag.js:2-10, 107",
+   "src/modules/zwillingRegler/etape7/stand.js:95-101"
+  ]
+ },
+ "stufen_befunde": {
+  "keiner": [
+   {
+    "lot": "notation1",
+    "text": "Les lignes du catalogue notation sont dans le domaine « konformitaet » (supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:86, ids 4ce18e1d5b, cb93cc4a05, a4591e374e…), domaine absent de d2-stufen-referenz.json : notation se range sous « keiner » (aucun lecteur de niveau dans src/modules/notation, git grep autopilotDarf/zwilling_autonomie 16.12)."
+   },
+   {
+    "lot": "notation1",
+    "text": "Le seul niveau 1 réel côté jumeau est le constat « Notenvorschläge offen » / « Stellungnahmen offen » envoyé par useSinnMelden (src/modules/notation/components/StellungnahmeBereich.jsx:658 → src/modules/zwillingZustand/assistenten.js:297-308, clé zwilling:alle_sinne_1213) — seulement quand l'écran Notation est ouvert."
+   },
+   {
+    "lot": "notation1",
+    "text": "Le bloc NotationFakten (src/modules/zwillingRegler/q2/NotationFakten.jsx:43, src/modules/zwillingRegler/verhalten/NotationZwilling.jsx:13) est un niveau 2 « proposer » sous clé (q2 ou modul_verhalten), sans lecture de niveau : il ne fait que créer des propositions sur clic."
+   },
+   {
+    "lot": "notation1",
+    "text": "Les décisions du propriétaire (08.08 Schuldfrage manuelle, src/modules/notation/logic.js:10-17 ; n°20 ponctualité proposée, src/modules/notation/repository.js:434-461) interdisent aujourd'hui tout niveau ≥ 3 qui pose un point : le plafond de fait de la notation est 2 tant que la Chefin ne les lève pas."
+   },
+   {
+    "lot": "notation1",
+    "text": "Exception : la Durchführung pose seule un −5 (src/modules/durchfuehrung/repository.js:428, bewertungEinmalig) sans proposition — un niveau 4 de fait, hors de tout réglage."
+   }
+  ],
+  "komm": [
+   {
+    "lot": "anschlaege1",
+    "text": "Les lignes anschlaege portent domaene « leistung » alors que autopilot_bereich('komm') rend 'kommunikation' (supabase/migrations/20261214120200_autopilot_autonomie.sql:178) : deux bereiche pour un même Brett, aucun lu."
+   },
+   {
+    "lot": "ln2",
+    "text": "Le bereich « kommunikation » (autopilot_bereich('komm'), supabase/migrations/20261214120200_autopilot_autonomie.sql:178) n'a aucun lecteur : le Sakra-Kanal n'a pas de niveau."
+   },
+   {
+    "lot": "tagesbericht3",
+    "text": "Domaine « kommunikation » (komm) : il a un EXÉCUTEUR réel côté serveur. komm_autopilot_1214_regel_an(p_id) lit autopilot_darf('komm', noetig) (supabase/migrations/20261214190000_komm_autopilot_1214.sql:120-131) avec un niveau requis PAR GESTE (:107-113 : vertretung_glocke 2, glocke_erloeschen 2, weitergabe_abwesend 4, weitergabe_erinnern 3, weitergabe_uebernehmen 4/72 Std., quittung_erinnern 2, rueckgabe_erinnern 2/168 Std.) ; tic cron « komm-autopilot-1214 » 11,41 * * * * (:523). Granularité : domaine (un seul curseur « kommunikation ») mais seuil par geste figé dans le code. d2-stufen-referenz.json n'a pas d'entrée « komm » : à ajouter (2 = cloche Vertretung, 3 = rappels de Weitergabe, 4 = Weitergabe acceptée seule après 72 Std. avec Einspruch)."
+   },
+   {
+    "lot": "tagesbericht3",
+    "text": "Niveau 3 « nach Ja ausführen » dans komm : le niveau 3 n'attend aucun Ja — il ne fait que sonner (weitergabe_erinnern, supabase/migrations/20261214190000_komm_autopilot_1214.sql:110). Aucun chemin « prépare et attend un Ja » dans ce domaine."
+   },
+   {
+    "lot": "tagesbericht4",
+    "text": "Un domaine « komm » (bereich kommunikation) existe et est réellement lu : komm_autopilot_1214_regel_an(id) appelle autopilot_darf('komm', niveau requis) (supabase/migrations/20261214190000_komm_autopilot_1214.sql:120-131) ; niveaux requis fixés par geste : vertretung_glocke 2, glocke_erloeschen 2, weitergabe_erinnern 3, weitergabe_abwesend 4, weitergabe_uebernehmen 4, quittung_erinnern 2, rueckgabe_erinnern 2 (supabase/migrations/20261214190000_komm_autopilot_1214.sql:101-112). Il manque à d2-stufen-referenz.json › domaenen."
+   },
+   {
+    "lot": "tagesbericht4",
+    "text": "Le tic komm-autopilot-1214 (pg_cron '11,41 * * * *', supabase/migrations/20261214190000_komm_autopilot_1214.sql:523) appelle enfin tagesbericht_uebergabe_glocken(true), qu'aucun cron n'appelait (supabase/migrations/20261214190000_komm_autopilot_1214.sql:18) : la cloche « Funktion heute zu vertreten » et « ungedeckt » à la Leitung partent seules à niveau ≥ 2."
+   },
+   {
+    "lot": "tagesbericht4",
+    "text": "Le Zielgespräch (supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql) ne lit aucun niveau : ses cloches partent au geste (468, 507, 555, 586, 629), et rien ne tourne sur échéance. Il relève du bereich « kommunikation » sans y être branché."
+   }
+  ],
+  "ln": [
+   {
+    "lot": "ln1",
+    "text": "Aucun lecteur du niveau « leistung » : autopilotDarf('ln'), autopilot_darf('ln') et autopilot_tx('ln') n'apparaissent nulle part (git grep) ; le curseur est lu par autopilot_stufen_lesen et affiché, sans effet (supabase/migrations/20261214120200_autopilot_autonomie.sql:177)."
+   },
+   {
+    "lot": "ln1",
+    "text": "Leistungszeitraum et Kosten-Zuordnung sont retirés du Geld-Autopilot et marqués RESTE HUMAIN (supabase/migrations/20261214160100_geld_autopilot_lot2.sql:9-10,35-36)."
+   },
+   {
+    "lot": "ln1",
+    "text": "Détections du Zwilling existantes, sans action : ln_postfach_radar (src/modules/ln/components/LnPostfach.jsx:235), ln_pruefscore et lnAbgelehntEreignisse (src/modules/ln/components/LnPruefPanel.jsx:75-76), bandKontextSetzen (src/modules/ln/components/LnPostfach.jsx:516)."
+   },
+   {
+    "lot": "ln1",
+    "text": "Seules automatisations réelles du lot : fermeture de la demande au dépôt (src/modules/ln/hooks.js:827), cloches abrechenbar (abrechenbarGlocke.js) et fermeture de l'entrée Koordination (abgelehntSchliesst.js:45)."
+   },
+   {
+    "lot": "ln2",
+    "text": "La relance des Klärungen en retard existe côté serveur : job pg_cron l3-klaerung-fristen '47 * * * *' (supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:207) qui pose ln_klaerung_ueberfaellig et ln-klaerung-abschliessen (l.181) entre 7 h et 19 h, sous read_from ln:klaerung_frist_1130 (l.162) et waechter_uhr.aktiv (l.158) — corrige le trou « aucune Frist ne relance » de ln1 (D2.ln.klaerung) : ce n'est pas un niveau d'autonomie, c'est un interrupteur."
+   },
+   {
+    "lot": "ln2",
+    "text": "Le numéro de LN Büro est tiré sans humain à la naissance d'un LN par planFolger (src/lib/dokument/planFolger.js:306) : automatique, indépendant du curseur « leistung »."
+   },
+   {
+    "lot": "ln2",
+    "text": "Détections existantes sans action automatique dans ce lot : zuPruefenFile / kopfSchritt (src/modules/ln/lnStruktur.js:127, :236) calculent la file « à décider » et le prochain pas ; tankbelegeTeilen (lnStruktur.js:266) isole les Vorschläge machine non libérés ; lnQrRueckgabeVersuchen (src/modules/ln/lnQr.js:145) rattache seul un retour signé par QR — aucun ne lit le niveau « leistung »."
+   },
+   {
+    "lot": "ln2",
+    "text": "Confirmé : aucun lecteur du niveau « leistung » dans ce lot ni ailleurs (git grep autopilotDarf : seuls plan, res, geld, verw) ; tous les gestes LN restent au niveau 1 réel."
+   },
+   {
+    "lot": "ln2",
+    "text": "Seul exécuteur de niveau 4 touchant le lot : la Freigabe d'une Zuordnung de Tankbeleg par le Geld-Autopilot (src/modules/kraftstoff/geldAutopilotLauf1214.js:94, appelé par src/modules/kraftstoff/repository.js:199, sous geldAutopilotDarf(4) src/modules/kraftstoff/geldAutopilot1214.js:22), qui passe ohneGlocke (src/modules/ln/managementRepository.js:1141) — domaine geld, pas leistung."
+   },
+   {
+    "lot": "ln2",
+    "text": "Le niveau 1 « cloche au profil lnb quand une LN attend » de la référence est réel : ln-eingereicht à dispo:lnb (src/modules/ln/repository.js:401), réponse de Klärung (src/modules/ln/klaerung.js:137) ; les refus sonnent ailleurs (Sakra l.579, Teamleiter l.592, einsatzleiter/projektmanager l.290 de managementRepository.js)."
+   },
+   {
+    "lot": "ln2",
+    "text": "bandKontextSetzen('ln','ln_fehlt') (src/modules/ln/hooks.js:1353) prépare la porte « LN anfordern » pour la bande du Zwilling — premier point d'accroche existant pour un niveau 3 (Ja dans la bande), éteint sous zwilling:band_handeln_1213."
+   },
+   {
+    "lot": "ln3",
+    "text": "La clôture documentaire d'une KW est déclarée « AUCUN AUTOMATISME … un humain ferme, un humain rouvre » (src/modules/ln/postfachRepository.js:13-14) et kwNachpruefung « ne ROUVRE rien » (src/modules/ln/postfachRadar.js:250-251) : aucun niveau du bereich « leistung » n'est lu dans ces portes ; les niveaux 2–4 y sont Regler ohne Wirkung (nicht gelesen)."
+   },
+   {
+    "lot": "ln3",
+    "text": "Le domaine ln A un exécuteur réel, au niveau ZEILE et non au bereich « leistung » : l'action de bande « Unterschrift anfordern » (catalogue ebf8ef5cfe) part seule quand sa ligne est ≥ 3 (src/modules/zwillingRegler/verhalten/bandHandeln.js:43, 132-135 → src/modules/zwillingRegler/verhalten/bandHandlungLn.js:60), de même « LN anfordern » (ba5bb34441, bandHandlungLn.js:94-107 → mgmt.lnAnfordern) ; conditions : clé zwilling:band_handeln_1213 AN, écran LN ouvert, hors Übung. La référence (« Regler ohne Wirkung » aux niveaux 2–4) est donc à corriger pour ces deux pas : 3 et 4 = exécution seule avec Rückgängig."
+   },
+   {
+    "lot": "ln3",
+    "text": "La Rechnungs-Zuordnung (Vorschlag 1:1) n'est lue par aucun niveau : ni leistung, ni geld (RESTE HUMAIN, supabase/migrations/20261214160100_geld_autopilot_lot2.sql:36) ; le seul automatisme réel est le retour arrière quand le plan refuse (src/modules/ln/rechnungInsPlan.js:51-56)."
+   },
+   {
+    "lot": "ln3",
+    "text": "La cloche « zur Unterschrift » suit toujours la libération, sans niveau (src/modules/ln/zurUnterschrift.js:71-80)."
+   }
+  ],
+  "netz": [
+   {
+    "lot": "tagesbericht1",
+    "text": "Netz niveau 4 : netz_motor_stufe relève le niveau au réglage du domaine Abläufe sous autopilot_tx('netz') (supabase/migrations/20261214120100_autopilot_netz.sql:266-272), plafonné à 2 pour unumkehrbar/kunde et jamais pour paie/neu ; mais l'exécution dépend de netz_motor_ticken / netz_vorschlaege_folgen dont le pg_cron n'est pas versionné (20261201001100_netz_motor_lauf.sql:10, 20261202000900_netz_vorschlaege_folgen.sql:25)."
+   },
+   {
+    "lot": "tagesbericht1",
+    "text": "Netz : une ligne de catalogue rattachée (zwilling_eine_hand_netz) ramène le niveau à 1 si son darf est faux (20261214120100_autopilot_netz.sql:274-277) — la ligne zwilling_katalog prime sur le domaine."
+   },
+   {
+    "lot": "tagesbericht1",
+    "text": "La Frist d'une étape de chaîne lit le réglage zwilling:fristen_wirken_1213 (src/modules/tagesbericht/ablauf.js:361) : un réglage qui agit vraiment."
+   },
+   {
+    "lot": "tagesbericht1",
+    "text": "Höchstlast par fonction (netz_funktion_last) : écrite par la Leitung mais lue par personne (netz_funktion_last_wert « pour un lecteur futur », 20261204200900_netz_funktion_last.sql:115 ; l'écran le dit, FunktionReglerKarte via funktionRegler.js:57)."
+   },
+   {
+    "lot": "tagesbericht1",
+    "text": "La chaîne d'Eskalation réglée est lue par le moteur à la fin d'étape (20261204200400_netz_schritt_ende.sql:632) : réglage avec effet, si le moteur tourne."
+   },
+   {
+    "lot": "tagesbericht1",
+    "text": "Niveau 5 « Lernt selbst » : les cartes LernKarte (src/modules/tagesbericht/components/LernKarte.jsx:77) et LernVorschlaege ne font que PROPOSER (brouillon au lot R ou décision GF) ; aucun seuil appris n'est appliqué seul — conforme à stand.js:100 « Noch nicht verfügbar »."
+   },
+   {
+    "lot": "tagesbericht2",
+    "text": "Les réglages de signal ont un lecteur réel : canal lu par le moteur (20261204201950_netz_verantwortung_motor.sql:612-614, une escalade palier ≥ 3 sonne toujours), Schwellen par les einstellungen du moteur (20261204100050_netz_eskalation.sql:1019), paliers en jours par les gardiens TÜV/Führerschein (20261204201960_fuhrpark_signal_regler_waechter.sql:57, :224) — chacun sous sa propre clé, aucun ne lit selbststaendigkeit_bereich."
+   },
+   {
+    "lot": "tagesbericht3",
+    "text": "Le Netz a DEUX échelles : la Steuerung 0–3 par élément (signal, Ablauf, étape, fonction : src/modules/tagesbericht/netzSteuerung.js:22 — 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch) et le curseur 1–5 « Selbstständigkeit » (bereich ablaeufe). Correspondance lue dans le code du Cockpit : Stufe 1 = « fragt vorher » (src/modules/tagesbericht/netzCockpit.js:72), Pause = tout ramené à « fragt vorher » (netzCockpit.js:100). La référence d2-stufen-referenz.json devrait dire comment 1–5 se projette sur 0–3 : 1–2 → 1, 3 → 1 avec Ja (carte Stufe 3), 4 → 2 (Einspruch, einspruch_stunden 1–168 : netzSteuerung.js:225), 5 → 3 ?"
+   },
+   {
+    "lot": "tagesbericht3",
+    "text": "Le lot R (rejeuReglage.js:193-211) refait côté client l'échelle 0–3 et ses plafonds (paie 0 / schutz ≤ 1) de la Steuerung : une seconde copie de la règle de netzSteuerung.js:22/64 ; le serveur reste juge (22023).",
+    "beleg": "src/modules/tagesbericht/rejeuReglage.js:207",
+    "ref": "netz"
+   },
+   {
+    "lot": "tagesbericht4",
+    "text": "Le pas d'un Ablauf porte son propre niveau par action (Automatik 0–3) réglé par SchrittSteuerung via netz_steuerung_anwenden, plafonné paie 0 / protégé 1 / sinon 3 (schrittSteuerung.js:181-191) : granularité « pas » sous le domaine netz, en plus de selbststaendigkeit_bereich « ablaeufe »."
+   },
+   {
+    "lot": "tagesbericht4",
+    "text": "L'Einstufung « frei » d'un élément le fait courir à Stufe 3 sans proposition ni question (schrittSteuerung.js:56) : c'est un 3 « automatique » côté Netz, différent du 3 « nach Ja » de la référence (stand.js:98)."
+   },
+   {
+    "lot": "tagesbericht4",
+    "text": "La Schwelle d'un signal ne vaut que pour un départ automatique (niveau ≥ 2) du moteur (signalSchwelle.js:3-6, 150) : le niveau 2 du Netz démarre déjà seul sous Schwelle, ce qui corrige la référence netz « 2 = Vorschlag »."
+   },
+   {
+    "lot": "tagesbericht4",
+    "text": "Le Netz a une échelle 0–3 par ligne (ablauf / schritt / signal × aktion) dans netz_motor_stufen ; la décision « Stufe 3 für alle Abläufe, Lohn Stufe 1 » se pose par netz_stufe3_vorschlag_uebernehmen (stufe3Vorschlag.js:2-10, 107) : c'est un second curseur, distinct de selbststaendigkeit_bereich « ablaeufe »."
+   },
+   {
+    "lot": "tagesbericht4",
+    "text": "Le texte de la carte (stufe3Vorschlag.js:40, 75-77) met Geld et Kunde à Stufe 1 côté Netz, alors que le plafond de la référence pour le domaine geld (clé AUS) est 3 (autopilot_autonomie.sql:117-124) : deux plafonds différents pour l'argent selon le curseur."
+   },
+   {
+    "lot": "tagesbericht4",
+    "text": "Le repos des cloches C4 (vorratRuhe.js:39-49) est un réglage de signal par clé, appliqué dans le navigateur seulement : il ne lit aucun niveau d'autonomie (domaine keiner) et ne touche pas les familles menées par le serveur (vorratRuhe.js:17)."
+   },
+   {
+    "lot": "tagesbericht4",
+    "text": "Le jumeau sait déjà calculer, pour une absence, les étapes bloquées faute de titulaire et de Vertretung (wasWaereKomplett.js:84-129, 449-535), mais seulement dans la carte « Was wäre, wenn? » au clic : aucun niveau ne le fait tourner seul. Branchement : appel quotidien côté serveur sur les fenêtres d'absence posées, cloche Leitung à niveau 1, proposition de Vertretung à 2."
+   },
+   {
+    "lot": "tagesbericht4",
+    "text": "Le niveau 2 « Vorschlagen » du Netz a un vrai chemin pour les réglages : entwurfNeu / entwurfOeffnen (zwillingEntwurf.js:35-57) tend un brouillon chiffré (frist, traeger, stufe, eskalation, signal_schwelle) à la carte de rejeu ; le niveau 3 (« nach Ja ») est l'Übernehmen de la Leitung ; aucun niveau 4 n'applique un réglage seul."
+   },
+   {
+    "lot": "tagesbericht4",
+    "text": "netzSchrittErledigt : la fermeture sur condition de fin est réellement automatique côté serveur (supabase/migrations/20261204201990_netz_schritt_ende_greffe.sql:298), ce qui donne un vrai niveau 4 « agit seul » au domaine netz pour la fin d'étape ; le niveau 1 est le clic « Erledigt » (zwillingSchrittEnde.js:71)."
+   },
+   {
+    "lot": "tagesbericht4",
+    "text": "Le jumeau détecte les écarts mesurés (zwillingLernen.js:115-153, zwillingLernenKomplett.js:358-423) mais seulement au rendu de la carte Leitung : la référence netz « 2 = Vorschlag » n'a pas de déclencheur autonome."
+   }
+  ],
+  "projekte": [
+   {
+    "lot": "anschlaege1",
+    "text": "Aucune des 15 lignes du catalogue de mon domaine (supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:87) n'a d'ancre zwilling_anker ni d'entrée BAND_HANDLUNGEN : les niveaux sont lus (zwilling_autonomie_stufe) et ne commandent rien."
+   },
+   {
+    "lot": "anschlaege1",
+    "text": "bautagebuch et dokumentation tombent dans le bereich « projekte » (départ 2, supabase/migrations/20261214120200_autopilot_autonomie.sql:62-68) et non dans terrain/konformitaet comme leur domaene du catalogue le laisse croire."
+   },
+   {
+    "lot": "anschlaege1",
+    "text": "Les lignes d'art entscheidung (14ea195683, 1fdeddccb5, d5dbb5a417) gardent le niveau d'hier 1/2 (supabase/migrations/20261214120200_autopilot_autonomie.sql:98-99)."
+   },
+   {
+    "lot": "anschlaege1",
+    "text": "Seuls automatismes réels du lot : rejeu hors ligne du Bautagebuch (src/modules/bautagebuch/repository.js:117-122), fermeture de l'Anforderung à la quittance (src/modules/anschlaege/hooks.js:205), archivage du mois au Monatsabschluss (src/modules/abschluss/repository.js:290) — aucun ne lit un niveau."
+   },
+   {
+    "lot": "anschlaege1",
+    "text": "Le jumeau aushangVorSchicht (clé zwilling:modul_verhalten_1213) détecte le manque d'Aushang avant une Schicht mais ne lit aucun niveau et ne propose rien."
+   },
+   {
+    "lot": "anschlaege1",
+    "text": "Les Auffälligkeiten des 15 livres (seuils doku_regeln) sont des détecteurs d'événements qui ne sortent jamais de la pièce : matière prête pour des signaux par Abteilung."
+   },
+   {
+    "lot": "projekte1",
+    "text": "Aucun geste du domaine projekte ne lit un niveau : la colonne « niveau 4 » ne peut être servie que par un nouvel exécuteur (Wächter/serveur), le Netz (zwilling_eine_hand_netz, 20261213120000_zwilling_alle_sinne.sql:141-148) n'a aucun branchement projekte vu ici.",
+    "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:62"
+   },
+   {
+    "lot": "projekte1",
+    "text": "Trois automatismes tournent SANS niveau : LvWaechter (cloches), Kontrolle auto-Nachführung, ln_mail_ticken (envoi au Termin) ; plus antragDatum au 1er PDF. Ils ne s'arrêtent pas à un niveau 1.",
+    "ou": "src/modules/projekte/components/LvWaechter.jsx:40 ; supabase/migrations/20261203001200_ln_mail.sql:593"
+   },
+   {
+    "lot": "projekte1",
+    "text": "La détection la plus complète (Entwürfe Nachtrag ln_stand_1211, candidats nachtragKandidaten, unbekannteNummern) est calculée et jamais écrite ni sonnée : niveau 2 (proposition) serait atteignable sans risque.",
+    "ou": "src/modules/projekte/lnStandMassgeblich.js:362 ; src/modules/projekte/logic.js:414,639"
+   },
+   {
+    "lot": "projekte1",
+    "text": "La réponse du client à un Nachtrag n'est détectée nulle part : le circuit s'arrête à « eingereicht » jusqu'à une saisie humaine.",
+    "ou": "src/modules/projekte/repository.js:731"
+   },
+   {
+    "lot": "projekte2",
+    "text": "Domaine projekte (lot projekte2) : 0 lecteur de niveau dans les 36 fichiers (aucun autopilotStufe / autopilotDarf / zwilling_autonomie) — confirme le befund_start de d2-stufen-referenz.json pour les portes (repository.js, nachtragTerrainRepository.js, qmFreigabe.js, projektDokuRepository.js)."
+   },
+   {
+    "lot": "projekte2",
+    "text": "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:156-162, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte."
+   },
+   {
+    "lot": "projekte2",
+    "text": "Le seuil d'alarme par projet (projekt.tracker.alarm, sinon lvSchwelle — src/modules/projekte/trackerEinstellungen.js:43) est un vrai réglage qui agit : il commande les cloches lv-alarm et lv-verbrauch (lvVerbrauch1213.js:51, lvLose.js:186) et le job serveur (20261213200000:11). Il règle le QUAND du niveau 1, pas le niveau."
+   },
+   {
+    "lot": "projekte2",
+    "text": "Deux automatismes de niveau 1 tournent sans niveau : la cloche lv-verbrauch (navigateur LvWaechter.jsx:45 ou cron n3-lv-verbrauch 05:23) et l'événement jumeau neuer_auftrag à la création d'un projet (repository.js:365). Ils ne s'arrêtent pas sous un niveau « 0 » et ne montent pas au-delà de 1."
+   },
+   {
+    "lot": "projekte2",
+    "text": "Les propositions de niveau 2 sont déjà calculées sans être écrites : nachtragVorschlagAusLos (lvLose.js:220), ntVorschlag / ntBedarf (nachtragModell.js:240-242, tracker.js:169-174), ntAntrag (ntAntrag.js:60), nachtragAusMehrleistung (nachtragTerrain.js:102), sollKandidatenLv (sollLvGruppen1212.js:151), stundenOhneLvPosition (ohneLvPosition1213.js:19, seul branché aux Entscheidungen : src/lib/entscheidungen.js:1751)."
+   },
+   {
+    "lot": "projekte2",
+    "text": "Plafond argent : les gestes Nachtrag entscheiden, Machbarkeit annehmen, Preiskatalog, Zahlung, Nachtrag ändern touchent l'argent — si leurs lignes tombent dans le domaine geld, plafond 3 (20261214120200_autopilot_autonomie.sql:117-124) ; aujourd'hui ils tombent dans « projekte » par l'ancre ^nachtrag (:66-73), plafond 4 : à trancher."
+   },
+   {
+    "lot": "projektierung1",
+    "text": "Aucun fichier du lot projektierung1 ne lit le niveau « projekte » : tous les gestes restent au niveau 1 (écran + clic)."
+   },
+   {
+    "lot": "projektierung1",
+    "text": "Les verdicts (planKontrolle, besetzungAbgleich, neueFassung, abgleichStand) ne sont calculés qu'au rendu d'un écran ouvert : sans session, aucune règle ne tourne."
+   },
+   {
+    "lot": "projektierung2",
+    "text": "Aucun fichier de src/modules/projektierung ne lit le niveau « projekte » (git grep autonomie/autopilot : 0) ; seuls ProjektierungZwillingPanel (src/modules/projektierung/components/ProjektierungBereich.jsx:639, nur Schirm) et useSinnMelden('projektierung_besetzung') (src/modules/projektierung/components/SchichtProjektierung.jsx:222, clé zwilling:alle_sinne_1213) touchent le jumeau."
+   },
+   {
+    "lot": "projektierung2",
+    "text": "Le niveau 1 réel du domaine pour la projektierung est la cloche du gardien côté navigateur (src/modules/projektierung/components/SchichtProjektierung.jsx:244), adressée aux profils plan (einsatzleiter) ou au compte Prüfer nommé, pas au projektmanager comme le dit la référence."
+   },
+   {
+    "lot": "projektierung3",
+    "text": "Lot projektierung3 = Rechen- und Portenschicht : kein Geste eigener Art ; alle Schreibzeilen (repository.js) gehören zu Gesten des Lots projektierung2."
+   },
+   {
+    "lot": "projektierung3",
+    "text": "Kein Katalog-Eintrag der Projektierung ist an zwilling:band_handeln_1213 gebunden : einzige Handlungen mit katalog_id sind die des LN (src/modules/zwillingRegler/verhalten/bandHandlungLn.js:40, :100) ; Anker sicherungsplan/projektierung_erinnerung (src/modules/zwillingRegler/anker.js:105, :267) ohne Handlung → bandHandeln.js:133 grund ohne_zeile."
+   },
+   {
+    "lot": "projektierung3",
+    "text": "Kein Lesen von autopilot/autonomie in den 50 Dateien ; die Schalter in schalter.js sind Bildschirm-Schlüssel (alle AUS), keine Stufen."
+   },
+   {
+    "lot": "projektierung3",
+    "text": "Regel-Daten für eine Automatisierung liegen bereit : tafel().zeilen[].aufgabe/dringlichkeit (wochenplanBindung.js:481-489), prueflisteAuswerten.abschliessbar, lesebericht-Zähler, bindung().zaehler (wochenplanBindung.js:365)."
+   }
+  ]
+ },
+ "_stufen_befunde": "Versés par d2-referenz-befunde.mjs depuis D2.json (constats des 14 lots sur les niveaux), rangés par domaine."
+}

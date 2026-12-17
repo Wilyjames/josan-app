@@ -1,0 +1,1879 @@
+{
+ "lot": 6,
+ "ablaeufe": [
+  {
+   "id": "DL.lohn.stundensatzAendern",
+   "titel_de": "Stundenlohn, Funktionssatz oder Funktionszusatz aendern",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Lohnbuero speichert Saetze in der Lohnansicht; Client ruft RPC lohnsatz_schreiben bzw. lohnsaetze_zeile_setzen.",
+    "beleg": "src/data/repositories/stammdatenTabellen.js:789"
+   },
+   "erkennung": {
+    "heute": "Spiegel-Ausloeser auf state:lohnsaetze (kv_spiegel_quellen) supabase/migrations/20261026231200_kvs_lohnsaetze.sql:151",
+    "fehlt_de": "Kein Zwilling-Signal 'Satz geaendert'; anschliessen am Ende von lohnsatz_schreiben (zwilling_signal mit ref, art, alt/neu ohne Betrag fuer Nicht-Lohnrollen) oder als Ausloeser auf lohn_stundensaetze."
+   },
+   "signal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.satzSchreiben",
+     "titel_de": "Saetze in lohn_stundensaetze/lohn_funktionszusaetze schreiben (CAS je Satz)",
+     "beleg": "supabase/migrations/20261021225500_cpu_2110_kein_40001_mehr.sql:96",
+     "schreibt": "lohn_stundensaetze, lohn_funktionszusaetze (RPC lohnsatz_schreiben)",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "supabase/migrations/20261021225500_cpu_2110_kein_40001_mehr.sql:107",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Satz geaendert' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (lohnsatz_schreiben).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Satz geaendert' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an lohnsatz_schreiben.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "lohn.satzZeileSetzen",
+     "titel_de": "Saetze und KV-Zeile state:lohnsaetze in einer Transaktion (Schalter schreib_zeile.lohnsaetze)",
+     "beleg": "supabase/migrations/20261031560110_r3637_u3l_lohnsaetze_zeile_sperrfolge.sql:28",
+     "schreibt": "lohn_stundensaetze + kv_zeilen/app_state state:lohnsaetze (RPC lohnsaetze_zeile_setzen)",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "supabase/migrations/20261021225500_cpu_2110_kein_40001_mehr.sql:107",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Satz geaendert' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (lohnsaetze_zeile_setzen).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Satz geaendert' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an lohnsaetze_zeile_setzen.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 3,
+     "geste": "lohn.satzSpiegeln",
+     "titel_de": "KV-Schreibung state:lohnsaetze in die Satztabellen spiegeln (Garde >20 Entfernungen)",
+     "beleg": "supabase/migrations/20261031560100_r3637_u3l_kvs_lohnsaetze_geaendert_von.sql:23",
+     "schreibt": "lohn_stundensaetze, lohn_funktionszusaetze, kv_spiegel_fehler",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261031560100_r3637_u3l_kvs_lohnsaetze_geaendert_von.sql:109",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Spiegelfehler/Garde PKV02' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (kv_spiegel_fehler).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Spiegelfehler/Garde PKV02' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an kv_spiegel_fehler.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": "lohnsaetze_massenloeschung"
+    },
+    {
+     "nr": 4,
+     "geste": "lohn.loehneAusStammdatenEntfernen",
+     "titel_de": "Schluessel loehne aus app:stammdaten entfernen (Schalter stammdaten.loehne_entfernen_lohn)",
+     "beleg": "supabase/migrations/20261111428900_m2_loehne_entfernen_durch_lohn.sql:82",
+     "schreibt": "app_state app:stammdaten (ohne loehne)",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "supabase/migrations/20261111428900_m2_loehne_entfernen_durch_lohn.sql:93",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Stammdaten-Bereinigung' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (app_state_feldprojektion_garde).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Stammdaten-Bereinigung' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an app_state_feldprojektion_garde.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Neuberechnung der offenen Lohnmonate (lohnauto)",
+     "anschluss_de": "Nach erfolgreichem Satz-Schreiben offene Monate der Person als 'neu zu rechnen' markieren und Lohnbuero informieren (Stufe 1)."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.zuschlagSaetzeAendern",
+   "titel_de": "Zuschlagssaetze und Verpflegung (zuschlaege, vma) aendern",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Schreibung von state:lohnsaetze, deren Teil zuschlaege oder vma sich aendert.",
+    "beleg": "supabase/migrations/20261031099700_lohn_zuschlaege_bearbeiten_recht.sql:98"
+   },
+   "erkennung": {
+    "heute": "Trigger trg_12_lohn_zuschlaege_recht supabase/migrations/20261031099700_lohn_zuschlaege_bearbeiten_recht.sql:98 prueft nur das Recht",
+    "fehlt_de": "Kein Signal; anschliessen im selben Ausloeser nach bestandener Pruefung (zwilling_signal 'zuschlagssatz_geaendert' mit gueltig ab)."
+   },
+   "signal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.zuschlaegeSchreiben",
+     "titel_de": "Zuschlagssaetze/VMA mit 'gueltig ab' eintragen",
+     "beleg": "supabase/migrations/20261031099700_lohn_zuschlaege_bearbeiten_recht.sql:62",
+     "schreibt": "app_state state:lohnsaetze (zuschlaege, vma)",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "supabase/migrations/20261031099700_lohn_zuschlaege_bearbeiten_recht.sql:83",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Zuschlagssatz geaendert' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (trg_12_lohn_zuschlaege_recht).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Zuschlagssatz geaendert' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an trg_12_lohn_zuschlaege_recht.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": "zuschlaege_recht"
+    },
+    {
+     "nr": 2,
+     "geste": "lohn.zuschlaegeSpiegeln",
+     "titel_de": "Formtabelle lohnsatz_kv_eintraege nachfuehren",
+     "beleg": "supabase/migrations/20261031070000_ext_e_lohnsaetze_form.sql:68",
+     "schreibt": "lohnsatz_kv_eintraege, kv_spiegel_fehler",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261031070000_ext_e_lohnsaetze_form.sql:96",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Spiegel' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (kvs_lohnsaetze_voll).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Spiegel' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an kvs_lohnsaetze_voll.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Neuberechnung ab 'gueltig ab'",
+     "anschluss_de": "Monate ab gueltigAb als betroffen melden; geschlossene Monate bleiben (Kommentar Rechte-Katalog), nur Hinweis."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.vorschussEntscheiden",
+   "titel_de": "Vorschuss entscheiden und vom Lohn abziehen",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Statuswechsel eines Vorschusses in state:sonstige_antraege (beantragt -> genehmigt/abgelehnt, genehmigt -> abgezogen).",
+    "beleg": "supabase/migrations/20261027040785_vorschuss_entscheiden_recht.sql:75"
+   },
+   "erkennung": {
+    "heute": "Garde app_state_vorschuss_garde supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:25 (nur Rechte, kein Signal)",
+    "fehlt_de": "Server-Signal 'vorschuss_beantragt' fuer den Zwilling fehlt; heute nur Client-Glocke nach Entscheidung."
+   },
+   "signal": {
+    "name": "vorschuss_genehmigt (Client-Glocke)",
+    "beleg": "src/modules/antraege/repository.js:657"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "antraege.vorschussEntscheiden",
+     "titel_de": "Vorschuss genehmigen oder ablehnen",
+     "beleg": "supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:85",
+     "schreibt": "app_state state:sonstige_antraege (status genehmigt|abgelehnt)",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:44",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Vorschuss beantragt' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (app_state_vorschuss_garde).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Vorschuss beantragt' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an app_state_vorschuss_garde.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "katalog",
+      "ebene": "ablauf",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": "vorschuss_entscheiden_recht"
+    },
+    {
+     "nr": 2,
+     "geste": "antraege.vorschussAbziehen",
+     "titel_de": "Genehmigten Vorschuss als abgezogen buchen",
+     "beleg": "supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:89",
+     "schreibt": "app_state state:sonstige_antraege (status abgezogen, abzuege)",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:89",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Vorschuss abzuziehen' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (app_state_vorschuss_garde).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Vorschuss abzuziehen' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an app_state_vorschuss_garde.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "katalog",
+      "ebene": "ablauf",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": "vorschuss_abzug_monat"
+    },
+    {
+     "nr": 3,
+     "geste": "lohn.vorschussAbzugMonatPruefen",
+     "titel_de": "Abzugssumme je Monat gegen geschlossenen Lohnmonat pruefen (Schalter lohn.abzug_vorschuss_monat)",
+     "beleg": "supabase/migrations/20261111429940_vorschuss_abzug_monat_garde.sql:117",
+     "schreibt": "nichts (Ablehnung 42501)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261111429940_vorschuss_abzug_monat_garde.sql:154",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Abzug in geschlossenem Monat verweigert' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (vorschuss_abzug_monat_pruefen).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Abzug in geschlossenem Monat verweigert' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an vorschuss_abzug_monat_pruefen.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins (Server)",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.monatsabschlussSchliessen",
+     "anschluss_de": "Abgezogene Vorschuesse des Monats als Pruefpunkt der Abschlusspruefung melden."
+    },
+    {
+     "nach": "D4.antraege.vorschuss",
+     "anschluss_de": "Server-Signal beim Beantragen, damit der Zwilling Stufe 1 (Lohn informieren) ausloesen kann."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "vorschuss"
+   ]
+  },
+  {
+   "id": "DL.lohn.kraftstoffAbzugBestaetigen",
+   "titel_de": "Kraftstoff-Lohnabzug vorschlagen, bestaetigen, auf Folgemonat buchen",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Neue oder geaenderte Retenue in state:fuelreq.lohnabzuege (vorgeschlagen -> bestaetigt/abgelehnt).",
+    "beleg": "supabase/migrations/20261107152900_lohndroits_d6_lohnabzug_monat_sperre.sql:122"
+   },
+   "erkennung": {
+    "heute": "Monatsgarde trg_17_lohndroits_lohnabzug_monat supabase/migrations/20261107152900_lohndroits_d6_lohnabzug_monat_sperre.sql:122 (nur Sperre)",
+    "fehlt_de": "Kein Signal 'Abzug vorgeschlagen' an das Lohnbuero; anschliessen in derselben Garde nach Durchlass."
+   },
+   "signal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "kraftstoff.abzugVorschlagen",
+     "titel_de": "Abzug fuer offenen Monat vorschlagen",
+     "beleg": "supabase/migrations/20261107152900_lohndroits_d6_lohnabzug_monat_sperre.sql:86",
+     "schreibt": "app_state state:fuelreq.lohnabzuege",
+     "profil": "kraftstoff",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "supabase/migrations/20261107152700_lohndroits_d3_kraftstoff_konto.sql:41",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Abzug vorgeschlagen' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (lohndroits_lohnabzug_monat_garde).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Abzug vorgeschlagen' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an lohndroits_lohnabzug_monat_garde.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": "lohnabzug_monat"
+    },
+    {
+     "nr": 2,
+     "geste": "lohn.abzugBestaetigen",
+     "titel_de": "Vorgeschlagenen Abzug bestaetigen (nie automatisch)",
+     "beleg": "supabase/migrations/20261111429430_m2_lohnabzug_folgemonat_buchen.sql:88",
+     "schreibt": "app_state state:fuelreq.lohnabzuege (status bestaetigt) + bewegung lohnabzug",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "supabase/migrations/20261107152700_lohndroits_d3_kraftstoff_konto.sql:41",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Abzug zu bestaetigen' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (lohnabzug_folgemonat_ok).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Abzug zu bestaetigen' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an lohnabzug_folgemonat_ok.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": "lohnabzug_nie_automatisch"
+    },
+    {
+     "nr": 3,
+     "geste": "lohn.abzugFolgemonat",
+     "titel_de": "Abzug eines geschlossenen Monats auf offenen Folgemonat buchen (Schalter lohn.abzug_folgemonat)",
+     "beleg": "supabase/migrations/20261111429430_m2_lohnabzug_folgemonat_buchen.sql:112",
+     "schreibt": "app_state state:fuelreq.lohnabzuege (monat, verschobenVon)",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "supabase/migrations/20261107152700_lohndroits_d3_kraftstoff_konto.sql:41",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Abzug blockiert durch Monatsabschluss' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (lohnabzug_folgemonat_ok).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Abzug blockiert durch Monatsabschluss' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an lohnabzug_folgemonat_ok.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": "lohnabzug_monat"
+    }
+   ],
+   "endSignal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.monatsabschlussSchliessen",
+     "anschluss_de": "Offene vorgeschlagene Abzuege als Abschlusshindernis melden."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.kraftstoffNachreichenGutschrift",
+   "titel_de": "Nachgereichter Tankbeleg: Gutschrift auf das Kraftstoff-Konto",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Mitarbeiter reicht Beleg nach; neue Bewegung grund korrektur mit refId auf den Beleg.",
+    "beleg": "supabase/migrations/20261107152700_lohndroits_d3_kraftstoff_konto.sql:124"
+   },
+   "erkennung": {
+    "heute": "Garde lohndroits_kraftstoff_konto_garde supabase/migrations/20261107152700_lohndroits_d3_kraftstoff_konto.sql:24",
+    "fehlt_de": "Kein Signal an Kraftstoff-Verwaltung/Lohn, dass sich die Abzugsgrundlage geaendert hat."
+   },
+   "signal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "mitarbeiter.belegNachreichen",
+     "titel_de": "Gutschrift als exakte Umbuchung des Nachreichens",
+     "beleg": "supabase/migrations/20261107152700_lohndroits_d3_kraftstoff_konto.sql:61",
+     "schreibt": "app_state state:fuelreq (bewegungen, belege.verbuchtDifferenz)",
+     "profil": "mitarbeiter",
+     "auch": [
+      "kraftstoff",
+      "lohn"
+     ],
+     "rechtZeile": "supabase/migrations/20261107152700_lohndroits_d3_kraftstoff_konto.sql:41",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Gutschrift gebucht' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (lohndroits_kraftstoff_konto_garde).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Gutschrift gebucht' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an lohndroits_kraftstoff_konto_garde.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": "kraftstoff_konto_gutschrift"
+    }
+   ],
+   "endSignal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.kraftstoffAbzugBestaetigen",
+     "anschluss_de": "Vorgeschlagenen Abzug desselben Mitarbeiters neu bewerten (Betrag <= Schuld)."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.monatsabschlussSchliessen",
+   "titel_de": "Lohnmonat (Baustelle) schliessen",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "state:monatsabschluss[monat].status wird geschlossen.",
+    "beleg": "supabase/migrations/20261029190000_r35_kvs_monatsabschluss.sql:85"
+   },
+   "erkennung": {
+    "heute": "Spiegel kvs_monatsabschluss_voll supabase/migrations/20261031091000_ext_f1_monatsabschluss_lesen.sql:72 (nur wenn kv_spiegel.monatsabschluss an) und Garde supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:78 (nur Schalter lohn.monatsabschluss_garde)",
+    "fehlt_de": "Zuverlaessiges Signal unabhaengig von Schaltern fehlt; Vorschlag: log_event-Spur aus monatsabschluss_oeffnen_pruefen ohne Schalter und als zwilling_signal weiterreichen."
+   },
+   "signal": {
+    "name": "monatsabschluss.geschlossen (event_log, nur Schalter EIN)",
+    "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:172"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "abschluss.monatSchliessen",
+     "titel_de": "Monat schliessen (Schnappschuss, geschlossenVon/Am)",
+     "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:144",
+     "schreibt": "app_state state:monatsabschluss",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": null,
+     "schirm": "src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+     "stufen": {
+      "1": "Stufe 1 nur als Verlaufsspur: bei Schalter lohn.monatsabschluss_garde schreibt die Garde event_log monatsabschluss.geschlossen; kein Zwilling liest es.",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Monat schliessbar/geschlossen' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an monatsabschluss_oeffnen_pruefen.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:171",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "katalog",
+      "ebene": "ablauf",
+      "beleg": "src/lib/zwilling/katalog.js:153"
+     },
+     "schutz": "monatsabschluss_oeffnen"
+    },
+    {
+     "nr": 2,
+     "geste": "lohn.monatsabschlussSpiegeln",
+     "titel_de": "Monat in monatsabschluesse (Kanal baustelle) spiegeln",
+     "beleg": "supabase/migrations/20261029190000_r35_kvs_monatsabschluss.sql:80",
+     "schreibt": "monatsabschluesse, monatsabschluss_kv_eintraege, kv_spiegel_fehler",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261029190000_r35_kvs_monatsabschluss.sql:114",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Spiegel' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (kvs_monatsabschluss).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Spiegel' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an kvs_monatsabschluss.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 3,
+     "geste": "lohn.monatsabschlussOhnePersonen",
+     "titel_de": "Euro je Person aus monatsabschluesse.daten entfernen",
+     "beleg": "supabase/migrations/20261107152600_lohndroits_d2_monatsabschluesse_daten.sql:65",
+     "schreibt": "monatsabschluesse.daten",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261107152600_lohndroits_d2_monatsabschluesse_daten.sql:62",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Datenschutz-Filter' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (trg_05_monatsabschluesse_ohne_personen).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Datenschutz-Filter' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an trg_05_monatsabschluesse_ohne_personen.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 4,
+     "geste": "lohn.monatsabschlussSpur",
+     "titel_de": "Wechsel offen->geschlossen in event_log schreiben",
+     "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:171",
+     "schreibt": "event_log (log_event monatsabschluss.geschlossen)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:184",
+     "schirm": null,
+     "stufen": {
+      "1": "Stufe 1 (Verlaufseintrag) bei Schalter EIN.",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Monat geschlossen' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an log_event.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:171",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "monatsabschluss.geschlossen",
+    "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:172"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.freigabe",
+     "anschluss_de": "Nach Schliessen Lohnfreigaben des Monats als abgeschlossen markieren/pruefen."
+    },
+    {
+     "nach": "DL.lohn.abrechnungAblegen",
+     "anschluss_de": "Lohnabrechnungen des Monats zur Ablage anstossen (Stufe 1: Lohnbuero erinnern)."
+    },
+    {
+     "nach": "D4.abschluss.monatSchliessen",
+     "anschluss_de": "Cron zum Monatsersten mit Glocke 'Monat schliessbar' (Einstieg D4)."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "monatsabschluss_lohn"
+   ]
+  },
+  {
+   "id": "DL.lohn.monatsabschlussOeffnen",
+   "titel_de": "Geschlossenen Lohnmonat wieder oeffnen",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "state:monatsabschluss[monat] wechselt von geschlossen auf offen.",
+    "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:154"
+   },
+   "erkennung": {
+    "heute": "monatsabschluss_oeffnen_pruefen supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:78 (Schalter)",
+    "fehlt_de": "Ohne Schalter weder Grundpflicht noch Spur; Signal an Lohn/GF fehlt."
+   },
+   "signal": {
+    "name": "monatsabschluss.geoeffnet (event_log, nur Schalter EIN)",
+    "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:172"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "abschluss.monatOeffnen",
+     "titel_de": "Monat mit Grund und Verlaufseintrag wieder oeffnen",
+     "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:154",
+     "schreibt": "app_state state:monatsabschluss (status, wiedergeoeffnetGrund, verlauf)",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": null,
+     "schirm": "src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+     "stufen": {
+      "1": "Stufe 1 nur als Verlaufsspur monatsabschluss.geoeffnet bei Schalter EIN.",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Monat wiedergeoeffnet' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an monatsabschluss_oeffnen_pruefen.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:171",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "katalog",
+      "ebene": "ablauf",
+      "beleg": "src/lib/zwilling/katalog.js:153"
+     },
+     "schutz": "monatsabschluss_oeffnen"
+    },
+    {
+     "nr": 2,
+     "geste": "lohn.monatSchluesselZuerst",
+     "titel_de": "Monatsgarden folgen dem KV statt der veralteten Tabelle (Schalter lohn.monat_schluessel_zuerst)",
+     "beleg": "supabase/migrations/20261111429944_lohnmonat_geschlossen_schluessel_zuerst.sql:85",
+     "schreibt": "nichts (Lesefunktion lohnmonat_geschlossen)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261111429944_lohnmonat_geschlossen_schluessel_zuerst.sql:75",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Monat gilt wieder als offen' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (lohnmonat_geschlossen).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Monat gilt wieder als offen' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an lohnmonat_geschlossen.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "monatsabschluss.geoeffnet",
+    "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:172"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.monatsabschlussSchliessen",
+     "anschluss_de": "Nach Korrektur Erinnerung zum erneuten Schliessen (Frist)."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.freigabe",
+   "titel_de": "Lohnfreigabe je Monat und Mitarbeiter erteilen oder zuruecknehmen",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Eintrag 'monat|mitarbeiterId' in state:lohnfreigabe kommt hinzu, aendert sich oder faellt weg.",
+    "beleg": "supabase/migrations/20261111420900_s_lohn_freigabe_monat_garde_schalter.sql:91"
+   },
+   "erkennung": {
+    "heute": "Monatsgarde supabase/migrations/20261111420900_s_lohn_freigabe_monat_garde_schalter.sql:48 (Schalter) und Spiegel kvs_lohnfreigabe supabase/migrations/20261031098000_ext_f2_lohn_buero_form.sql:119 (Schalter)",
+    "fehlt_de": "Signal 'Lohn freigegeben' fuer Abrechnung/Export fehlt."
+   },
+   "signal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.freigeben",
+     "titel_de": "Freigabe/Ruecknahme schreiben, abgewiesen in geschlossenem Monat (Schalter lohn:freigabe_monat_garde)",
+     "beleg": "supabase/migrations/20261111420900_s_lohn_freigabe_monat_garde_schalter.sql:79",
+     "schreibt": "app_state state:lohnfreigabe",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": null,
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Freigabe erteilt' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (lohn_freigabe_monat_garde).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Freigabe erteilt' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an lohn_freigabe_monat_garde.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": "lohnfreigabe_monat"
+    },
+    {
+     "nr": 2,
+     "geste": "lohn.freigabeSpiegeln",
+     "titel_de": "Freigabe in lohn_kv_eintraege spiegeln",
+     "beleg": "supabase/migrations/20261031098000_ext_f2_lohn_buero_form.sql:125",
+     "schreibt": "lohn_kv_eintraege",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261031098000_ext_f2_lohn_buero_form.sql:129",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Spiegel' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (kvs_lohnfreigabe).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Spiegel' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an kvs_lohnfreigabe.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.abrechnungAblegen",
+     "anschluss_de": "Nach Freigabe Abrechnungsdatei erzeugen/ablegen und Mitarbeiter benachrichtigen."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.klaerungsfallAnlegen",
+   "titel_de": "Lohn-Klaerungsfall anlegen und beantworten",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Lohnbuero legt Klaerungsfall an; Client holt Nummer K-AAAA-MM-NNN vom Server.",
+    "beleg": "src/modules/lohn/klaerungNummer.js:49"
+   },
+   "erkennung": {
+    "heute": "Spiegel kvs_lohnklaerung supabase/migrations/20261027011100_kvs_lohn.sql:251 (Schalter kv_spiegel) und Antwort-Garde supabase/migrations/20261103176000_perf_app_state_ausloeser_when.sql:163",
+    "fehlt_de": "Kein Signal 'Klaerung erforderlich' mit Frist an den Zwilling; Frist (frist) wird nirgends serverseitig ueberwacht."
+   },
+   "signal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.klaerungNummerVergeben",
+     "titel_de": "Fallnummer je Monat vergeben (idempotent, Advisory-Lock)",
+     "beleg": "supabase/migrations/20261110121000_paie_lohn_klaerung_nummer.sql:53",
+     "schreibt": "lohn_klaerung_nummern",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "supabase/migrations/20261110121000_paie_lohn_klaerung_nummer.sql:72",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Klaerungsfall angelegt' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (lohn_klaerung_nummer_vergeben).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Klaerungsfall angelegt' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an lohn_klaerung_nummer_vergeben.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "lohn.klaerungSpiegeln",
+     "titel_de": "Klaerungsfall in lohn_klaerungsfaelle spiegeln",
+     "beleg": "supabase/migrations/20261027011100_kvs_lohn.sql:284",
+     "schreibt": "lohn_klaerungsfaelle, kv_spiegel_fehler",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261027011100_kvs_lohn.sql:333",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Spiegel' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (kvs_lohnklaerung).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Spiegel' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an kvs_lohnklaerung.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 3,
+     "geste": "lohn.klaerungAntworten",
+     "titel_de": "Antwort auf Klaerungsfrage (Garde: nur die Antwort)",
+     "beleg": "supabase/migrations/20261103176000_perf_app_state_ausloeser_when.sql:155",
+     "schreibt": "app_state state:lohnklaerung",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": null,
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Antwort eingegangen' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (lohnklaerung_nur_die_antwort).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Antwort eingegangen' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an lohnklaerung_nur_die_antwort.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Frist-Cron Klaerung",
+     "anschluss_de": "frist_cron auf lohn_klaerungsfaelle.frist mit Glocke an Befragten und Lohnbuero (Stufe 1)."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.stundenAbrechnen",
+   "titel_de": "Stunden eines Zeitbefunds abrechnen (Abrechnungseintrag)",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Eintrag art=abrechnung in korrekturen eines Zeitbefunds von state:zeitbefunde wird neu, geaendert oder entfernt.",
+    "beleg": "supabase/migrations/20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql:138"
+   },
+   "erkennung": {
+    "heute": "Garde trg_19z_zb_abrechnung_nur_lohn supabase/migrations/20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql:138 (Schalter lohn:abrechnung_nur_lohn)",
+    "fehlt_de": "Kein Signal an Lohnmonat/Nachweis, dass eine Abrechnung den Monat aendert."
+   },
+   "signal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "zeitbefund.abrechnen",
+     "titel_de": "Abrechnungseintrag setzen/zuruecknehmen",
+     "beleg": "supabase/migrations/20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql:116",
+     "schreibt": "app_state state:zeitbefunde (korrekturen art abrechnung)",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master",
+      "teamleiter"
+     ],
+     "rechtZeile": "supabase/migrations/20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql:101",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Abrechnung gesetzt' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (zeitbefund_abrechnung_nur_lohn_garde).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Abrechnung gesetzt' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an zeitbefund_abrechnung_nur_lohn_garde.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": "abrechnung_nur_lohn"
+    }
+   ],
+   "endSignal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.monatsabschlussSchliessen",
+     "anschluss_de": "Offene Zeitbefunde ohne Abrechnung als Abschlusshindernis melden."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.abrechnungAblegen",
+   "titel_de": "Lohnabrechnung ablegen, abhaken und vom Mitarbeiter lesen",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Neue Abrechnungsdatei in state:lohn bzw. Haken 'abgerechnet' in state:lohnabschluss.",
+    "beleg": "supabase/migrations/20261031098000_ext_f2_lohn_buero_form.sql:67"
+   },
+   "erkennung": {
+    "heute": "Spiegel kvs_lohn supabase/migrations/20261031098000_ext_f2_lohn_buero_form.sql:67 und kvs_lohnabschluss supabase/migrations/20261027011100_kvs_lohn.sql:150 (beide hinter kv_spiegel)",
+    "fehlt_de": "Mitarbeiter wird serverseitig nicht benachrichtigt; Signal 'Abrechnung bereit' fehlt."
+   },
+   "signal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.abgerechnetHaken",
+     "titel_de": "Haken abgerechnet je Monat|Person spiegeln",
+     "beleg": "supabase/migrations/20261027011100_kvs_lohn.sql:183",
+     "schreibt": "lohn_abrechnungsstand",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261027011100_kvs_lohn.sql:213",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Mitarbeiter abgerechnet' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (kvs_lohnabschluss).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Mitarbeiter abgerechnet' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an kvs_lohnabschluss.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "mitarbeiter.abrechnungLesen",
+     "titel_de": "Eigene Abrechnungen lesen (parameterlos)",
+     "beleg": "supabase/migrations/20260924100000_jeder_sieht_seine_eigene_lohnabrechnung.sql:70",
+     "schreibt": "nichts (liest state:lohn gefiltert)",
+     "profil": "mitarbeiter",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20260924100000_jeder_sieht_seine_eigene_lohnabrechnung.sql:115",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Abrechnung bereit' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (meine_lohnabrechnungen).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Abrechnung bereit' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an meine_lohnabrechnungen.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Glocke an Mitarbeiter",
+     "anschluss_de": "Bei neuer Zeile in state:lohn fuer maId eine Glocke ma:<id> 'Lohnabrechnung bereit' (ohne Betrag)."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.monatsgrundlagenKorrigieren",
+   "titel_de": "AZK-Vormonat, AZK-Korrektur, AZK-Einstellungen, Buero-Zeiten, Sonderfaelle in offenem Monat korrigieren",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Schreibung von state:nachweis, state:azkkorrektur, state:azkeinstellungen, state:buero oder state:lohnsonderfall.",
+    "beleg": "supabase/migrations/20261111429820_m2_lohn_monat_azk_buero_sonderfall_garde_schalter.sql:201"
+   },
+   "erkennung": {
+    "heute": "Garden supabase/migrations/20261111429810_m2_lohn_monat_nachweis_garde_schalter.sql:105 und supabase/migrations/20261111429820_m2_lohn_monat_azk_buero_sonderfall_garde_schalter.sql:201 (Schalter lohn.monat_geschlossen_serveur)",
+    "fehlt_de": "Kein Signal; Korrekturen in offenen Monaten sind fuer den Zwilling unsichtbar."
+   },
+   "signal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.azkVormonatSetzen",
+     "titel_de": "AZK Vormonat im Nachweis setzen",
+     "beleg": "supabase/migrations/20261111429810_m2_lohn_monat_nachweis_garde_schalter.sql:63",
+     "schreibt": "app_state state:nachweis",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": null,
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'AZK-Vormonat geaendert' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (lohn_monat_nachweis_garde).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'AZK-Vormonat geaendert' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an lohn_monat_nachweis_garde.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": "nachweis_monat"
+    },
+    {
+     "nr": 2,
+     "geste": "lohn.monatslistenSchreiben",
+     "titel_de": "AZK-Korrektur/Einstellung, Buero-Zeit, Sonderfall schreiben",
+     "beleg": "supabase/migrations/20261111429820_m2_lohn_monat_azk_buero_sonderfall_garde_schalter.sql:109",
+     "schreibt": "app_state state:azkkorrektur|azkeinstellungen|buero|lohnsonderfall",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": null,
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Monatsgrundlage geaendert' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (lohn_monat_listen_garde).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Monatsgrundlage geaendert' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an lohn_monat_listen_garde.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": "monatslisten"
+    }
+   ],
+   "endSignal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.baustelleLoeschenLohnmonatSperre",
+   "titel_de": "Baustelle loeschen nur ohne geschlossenen Lohnmonat",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Loeschlauf einer Baustelle (Vorschau, dann echt).",
+    "beleg": "src/lib/baustelleCascade.js:2234"
+   },
+   "erkennung": {
+    "heute": "baustelle_lohnmonate_gesperrt supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:29",
+    "fehlt_de": "Verlust offener Lohn-Klaerungsfaelle (abhaengige Zeilen) wird dem Lohnbuero nicht gemeldet."
+   },
+   "signal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "stamm.baustelleLoeschen",
+     "titel_de": "Baustelle samt Betriebstabellen loeschen, Abbruch bei geschlossenem Lohnmonat",
+     "beleg": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64",
+     "schreibt": "Betriebstabellen, baustellen, notifications.zurueckgezogen_am, baustellen_loeschungen",
+     "profil": "chefin",
+     "auch": [
+      "master"
+     ],
+     "rechtZeile": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:75",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code meldet 'Baustelle geloescht' an den Zwilling; anschliessen: nach dem Schreiben ein Signal bzw. Glocke an dispo:lohn ausloesen (baustelle_tabellen_loeschen).",
+      "2": "Regler ohne Wirkung: der Zwilling koennte 'Baustelle geloescht' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an baustelle_tabellen_loeschen.",
+      "3": "Regler ohne Wirkung: Ausfuehren nach Ja waere der Aufruf derselben Geste mit der Sitzung des Bestaetigenden (Recht bleibt beim Menschen); kein Code dafuer.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist durch die Lohn-Obergrenze 1 (supabase/migrations/20261214120200_autopilot_autonomie.sql:110) gesperrt; eine Serverfunktion als service_role wuerde zudem alle Garden dieses Lots umgehen.",
+      "5": "Regler ohne Wirkung: Lernen nicht vorhanden (STUFEN n=5 'Noch nicht verfuegbar')."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+     },
+     "schutz": "baustelle_lohnmonat"
+    }
+   ],
+   "endSignal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.klaerungsfallAnlegen",
+     "anschluss_de": "Vor dem Loeschen offene Klaerungsfaelle der Baustelle dem Lohnbuero melden."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "id": "lohn_stufe_2_bis_5",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "zwilling_autonomie_setzen fuer modul lohn (Stufen 2-5)",
+   "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110",
+   "anschluss_de": "Obergrenze je Lohn-Ablauf aus Reglerzeile; Stufe 2 (Vorschlag) fuer Vorschuss, Abzug, Abschlusspruefung freigeben."
+  },
+  {
+   "id": "paie_garden_ohne_stufe",
+   "art": "nie_gelesen",
+   "regler": "Stufe des Zwillings (STUFEN) in den Server-Garden der Paie",
+   "beleg": "supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:42",
+   "anschluss_de": "Alle Garden dieses Lots lassen service_role und Aufrufe ohne JWT ungeprueft passieren und lesen keine Stufe; ein Server-Zwilling muesste mit eigener Kennung (claims role zwilling) gefuehrt und dort an die Stufe gebunden werden."
+  },
+  {
+   "id": "klaerung_nummer_service_role",
+   "art": "server_ignoriert",
+   "regler": "Zwilling als system bei Klaerungsfall-Anlage",
+   "beleg": "supabase/migrations/20261110121000_paie_lohn_klaerung_nummer.sql:99",
+   "anschluss_de": "lohn_klaerung_nummer_vergeben ist fuer service_role entzogen und liefert ohne Sitzung NULL (69); ein autonomer Ablauf braeuchte einen Systemzweig."
+  }
+ ],
+ "schutz": [
+  {
+   "id": "lohn_obergrenze_1",
+   "art": "lohn_1",
+   "deckel": 1,
+   "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110",
+   "text_de": "Ausserhalb dieses Lots, als Bezug: zwilling_autonomie_grenze setzt fuer modul lohn die Obergrenze 1; jede Lohnstufe 2-5 bleibt wirkungslos.",
+   "als_regler_de": "Obergrenze je Lohn-Ablauf aus einer Reglerzeile lesen (Standard 1 = heute); Stufe 2 waere ohne Risiko (nur Vorschlag)."
+  },
+  {
+   "id": "katalog_paie",
+   "art": "lohn_1",
+   "deckel": 1,
+   "beleg": "src/lib/zwilling/katalog.js:153",
+   "text_de": "Ausserhalb dieses Lots: SCHUTZ_ABLAUF paie fuer monatsabschluss_lohn.",
+   "als_regler_de": "Schutz als Regler im Katalog je Ablauf (Standard = paie)."
+  },
+  {
+   "id": "lohnsatz_recht",
+   "art": "garde_recht",
+   "deckel": 3,
+   "beleg": "supabase/migrations/20261021225500_cpu_2110_kein_40001_mehr.sql:107",
+   "text_de": "lohnsatz_schreiben verlangt lohn.write und lohnsatz.select der Sitzung; ohne Sitzung 'Nicht angemeldet' (104-106): ein Server-Zwilling koennte nicht schreiben.",
+   "als_regler_de": "Stufe 3: Zwilling bereitet p_liste vor, Mensch bestaetigt, Aufruf mit dessen Sitzung."
+  },
+  {
+   "id": "lohnsaetze_massenloeschung",
+   "art": "garde_menge",
+   "deckel": 3,
+   "beleg": "supabase/migrations/20261031560100_r3637_u3l_kvs_lohnsaetze_geaendert_von.sql:93",
+   "text_de": "Mehr als 20 entfernte Saetze in einer KV-Schreibung -> nichts geloescht, PKV02.",
+   "als_regler_de": "Schwelle 20 als Regler; bei Ueberschreitung Stufe 1 (Lohnbuero informieren) statt stiller Fehlerzeile."
+  },
+  {
+   "id": "zuschlaege_recht",
+   "art": "garde_recht",
+   "deckel": 3,
+   "beleg": "supabase/migrations/20261031099700_lohn_zuschlaege_bearbeiten_recht.sql:83",
+   "text_de": "Aenderung zuschlaege/vma ohne lohn.zuschlaege_bearbeiten -> insufficient_privilege; service_role/ohne JWT ungeprueft (72).",
+   "als_regler_de": "Recht bleibt; Zwilling hoechstens Stufe 2 (Vorschlag neuer Satz mit gueltig ab)."
+  },
+  {
+   "id": "vorschuss_entscheiden_recht",
+   "art": "garde_recht",
+   "deckel": 3,
+   "beleg": "supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:44",
+   "text_de": "Vorschuss entscheiden/aendern nur mit antraege.vorschuss_entscheiden; service_role/ohne JWT frei (42).",
+   "als_regler_de": "Regler 'Vorschuss: Stufe' mit Standard 1; Stufe 3 = Entscheidung nach Ja des Lohnbueros mit dessen Sitzung."
+  },
+  {
+   "id": "vorschuss_vier_augen",
+   "art": "vier_augen",
+   "deckel": 3,
+   "beleg": "supabase/migrations/20261111429100_s2_vorschuss_nicht_selbst.sql:110",
+   "text_de": "Schalter antraege.vorschuss_nicht_selbst: Entscheider wird fuer eigene Vorschuesse wie ohne Recht beurteilt.",
+   "als_regler_de": "Bleibt Pflicht auch fuer jeden Zwilling: nie Stufe 4 auf eigenen Vorschuss des Bestaetigenden."
+  },
+  {
+   "id": "vorschuss_abzug_monat",
+   "art": "garde_monat",
+   "deckel": 3,
+   "beleg": "supabase/migrations/20261111429940_vorschuss_abzug_monat_garde.sql:131",
+   "text_de": "Schalter lohn.abzug_vorschuss_monat: Abzugssumme in geschlossenem Monat unveraenderlich.",
+   "als_regler_de": "Monatssperre als harte Grenze jeder Stufe (auch 4)."
+  },
+  {
+   "id": "lohnabzug_monat",
+   "art": "garde_monat",
+   "deckel": 3,
+   "beleg": "supabase/migrations/20261107152900_lohndroits_d6_lohnabzug_monat_sperre.sql:86",
+   "text_de": "Neuer/geaenderter Kraftstoff-Abzug in geschlossenem Monat -> 42501; service_role/ohne JWT frei (57).",
+   "als_regler_de": "Monatssperre als harte Grenze; Zwilling darf Folgemonat vorschlagen (Stufe 2)."
+  },
+  {
+   "id": "lohnabzug_nie_automatisch",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "supabase/migrations/20261111429430_m2_lohnabzug_folgemonat_buchen.sql:88",
+   "text_de": "Nur die Statusfolge vorgeschlagen -> bestaetigt wird zugelassen; die Regel 'nie automatisch' steht nur im Kommentar (43-46), kein Code verhindert einen Server-Schreiber.",
+   "als_regler_de": "Regler 'Lohnabzug bestaetigen' mit Standard 0 (nur Mensch); Stufe 3 = Bestaetigung nach Ja; Stufe 4 nur mit expliziter Freigabe des Inhabers."
+  },
+  {
+   "id": "kraftstoff_konto_gutschrift",
+   "art": "garde_recht",
+   "deckel": 3,
+   "beleg": "supabase/migrations/20261107152700_lohndroits_d3_kraftstoff_konto.sql:41",
+   "text_de": "Positive Kontobewegung ohne schreiben.kraftstoff/schreiben.lohn_abzuege nur als exakte Nachreichungs-Umbuchung.",
+   "als_regler_de": "Bleibt Pruefregel; Zwilling koennte die Umbuchung berechnen (Stufe 2)."
+  },
+  {
+   "id": "lohnfreigabe_monat",
+   "art": "garde_monat",
+   "deckel": 3,
+   "beleg": "supabase/migrations/20261111420900_s_lohn_freigabe_monat_garde_schalter.sql:62",
+   "text_de": "Schalter lohn:freigabe_monat_garde: Freigabe in geschlossenem Monat abgelehnt.",
+   "als_regler_de": "Harte Grenze jeder Stufe."
+  },
+  {
+   "id": "nachweis_monat",
+   "art": "garde_monat",
+   "deckel": 3,
+   "beleg": "supabase/migrations/20261111429810_m2_lohn_monat_nachweis_garde_schalter.sql:77",
+   "text_de": "Schalter lohn.monat_geschlossen_serveur: state:nachweis in geschlossenem Monat unveraenderlich.",
+   "als_regler_de": "Harte Grenze jeder Stufe."
+  },
+  {
+   "id": "monatslisten",
+   "art": "garde_monat",
+   "deckel": 3,
+   "beleg": "supabase/migrations/20261111429820_m2_lohn_monat_azk_buero_sonderfall_garde_schalter.sql:126",
+   "text_de": "Gleicher Schalter: azkkorrektur, azkeinstellungen, buero, lohnsonderfall in geschlossenem Monat unveraenderlich.",
+   "als_regler_de": "Harte Grenze jeder Stufe."
+  },
+  {
+   "id": "monatsabschluss_oeffnen",
+   "art": "garde_monat",
+   "deckel": 3,
+   "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:98",
+   "text_de": "Schalter lohn.monatsabschluss_garde: Wiedereroeffnung nur mit Grund und Verlauf, Spur in event_log.",
+   "als_regler_de": "Regler 'Monat schliessen/oeffnen' Standard 1; Schliessen hoechstens Stufe 3, Oeffnen nur Mensch."
+  },
+  {
+   "id": "abrechnung_nur_lohn",
+   "art": "garde_recht",
+   "deckel": 3,
+   "beleg": "supabase/migrations/20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql:98",
+   "text_de": "Schalter lohn:abrechnung_nur_lohn: Abrechnungseintrag nur mit sonder.zeit_abrechnen.",
+   "als_regler_de": "Zwilling hoechstens Vorschlag des Abrechnungseintrags (Stufe 2)."
+  },
+  {
+   "id": "baustelle_lohnmonat",
+   "art": "garde_monat",
+   "deckel": 3,
+   "beleg": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:93",
+   "text_de": "Baustelle mit geschlossenem Lohnmonat wird nicht geloescht (23514).",
+   "als_regler_de": "Harte Grenze; keine Stufe darf sie aufheben."
+  }
+ ],
+ "einstiege": [
+  {
+   "quelle": "D4",
+   "eintrag": "zeitbefund.abrechnungNachtragen (Nachtrag nach Monatsabschluss)",
+   "ablauf": "DL.lohn.stundenAbrechnen",
+   "beleg": "supabase/migrations/20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql:116"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "antraege.vorschussEntscheiden: Glocke vorschuss_genehmigt",
+   "ablauf": "DL.lohn.vorschussEntscheiden",
+   "beleg": "supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:85"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "antraege.vorschussAbziehen (Vorschuss vom Lohn abziehen)",
+   "ablauf": "DL.lohn.vorschussEntscheiden",
+   "beleg": "supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:89"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "antraege.abzugStornieren (Lohnabzug zurueckgenommen)",
+   "ablauf": "DL.lohn.vorschussEntscheiden",
+   "beleg": "supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:88"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "D4.antraege.entfallenKaskade: genehmigter Vorschuss ausgenommen",
+   "ablauf": "DL.lohn.vorschussEntscheiden",
+   "beleg": "supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:95"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "D4.antraege.vorschuss: Obergrenze paie 1",
+   "ablauf": "DL.lohn.vorschussEntscheiden",
+   "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:110"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "D4.antraege.vorschuss: geste vorschussEntscheiden, profil lohn",
+   "ablauf": "DL.lohn.vorschussEntscheiden",
+   "beleg": "supabase/migrations/20261027040785_vorschuss_entscheiden_recht.sql:75"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "vorschuss (Katalog): ersetzt, Verrechnung in der Paie",
+   "ablauf": "DL.lohn.vorschussEntscheiden",
+   "beleg": "supabase/migrations/20261111429940_vorschuss_abzug_monat_garde.sql:77"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "abschluss.monatSchliessen (Verlauf lohn_ausgleich_vorgemerkt)",
+   "ablauf": "DL.lohn.monatsabschlussSchliessen",
+   "beleg": "supabase/migrations/20261029190000_r35_kvs_monatsabschluss.sql:85"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "D4.abschluss.monatSchliessen: geste, profil lohn",
+   "ablauf": "DL.lohn.monatsabschlussSchliessen",
+   "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:144"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "D4.abschluss.monatSchliessen: Cron zum Monatsersten vorgeschlagen",
+   "ablauf": "DL.lohn.monatsabschlussSchliessen",
+   "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:171"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "abschluss.monatsbuecherArchivieren (automatisch beim Schliessen)",
+   "ablauf": "DL.lohn.monatsabschlussSchliessen",
+   "beleg": "supabase/migrations/20261031091000_ext_f1_monatsabschluss_lesen.sql:72"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "monatsabschluss_lohn: ausserhalb D4",
+   "ablauf": "DL.lohn.monatsabschlussSchliessen",
+   "beleg": "supabase/migrations/20261029190000_r35_kvs_monatsabschluss.sql:53"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "D4.abschluss.monatOeffnen: geste, profil lohn",
+   "ablauf": "DL.lohn.monatsabschlussOeffnen",
+   "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:154"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "drahtVorschlaege.js:71 kalender:monatlich -> monatsabschluss_lohn, Stufe 1",
+   "ablauf": "DL.lohn.monatsabschlussSchliessen",
+   "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:172"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "katalog.js:153 SCHUTZ_ABLAUF paie fuer monatsabschluss_lohn",
+   "ablauf": "DL.lohn.monatsabschlussSchliessen",
+   "beleg": "src/lib/zwilling/katalog.js:153"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "zwillingMa/quellen.js:144 istGeschlossen der letzten 3 Monate",
+   "ablauf": "DL.lohn.monatsabschlussSchliessen",
+   "beleg": "supabase/migrations/20261107152900_lohndroits_d6_lohnabzug_monat_sperre.sql:27"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "leitstand/laden.js:113 und stundenKetteLaden.js:103 lesen state:monatsabschluss",
+   "ablauf": "DL.lohn.monatsabschlussSchliessen",
+   "beleg": "supabase/migrations/20261031091000_ext_f1_monatsabschluss_lesen.sql:59"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "wiederherstellungRueckfrage.js:49 Backup oeffnet geschlossene Monate",
+   "ablauf": "DL.lohn.monatsabschlussOeffnen",
+   "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:99"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "DiagnoseView.jsx:1091 Werksreset oeffnet geschlossene Monate",
+   "ablauf": "DL.lohn.monatsabschlussOeffnen",
+   "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:104"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "zwillingMa/quellen.js:200 Kraftstoff-Lohnabzuege als Faden",
+   "ablauf": "DL.lohn.kraftstoffAbzugBestaetigen",
+   "beleg": "supabase/migrations/20261107152900_lohndroits_d6_lohnabzug_monat_sperre.sql:122"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "leitstand/laden.js:181, ziele.js:211, HebelRejeu.jsx:27 lesen Vorschuss ohne Betrag",
+   "ablauf": "DL.lohn.vorschussEntscheiden",
+   "beleg": "supabase/migrations/20261111109100_geld_sicht_schalter.sql:181"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "n5_sicherung_schlank.sql:63/232/271 Sicherung und Wiederherstellung von lohn_freigaben",
+   "ablauf": "DL.lohn.freigabe",
+   "beleg": "supabase/migrations/20261008100000_w477_fuenf_reprisen_folgen_dem_depot.sql:633"
+  }
+ ],
+ "katalog_alt": [
+  {
+   "id": "monatsabschluss_lohn",
+   "urteil": "ersetzt",
+   "durch": null,
+   "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:144"
+  },
+  {
+   "id": "vorschuss",
+   "urteil": "ersetzt",
+   "durch": null,
+   "beleg": "supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:85"
+  }
+ ],
+ "schreibgesten": [
+  {
+   "id": "lohn.satzSchreiben",
+   "beleg": "supabase/migrations/20261021225500_cpu_2110_kein_40001_mehr.sql:96",
+   "schreibt": "lohn_stundensaetze, lohn_funktionszusaetze",
+   "profil": "lohn",
+   "rechtZeile": "supabase/migrations/20261021225500_cpu_2110_kein_40001_mehr.sql:107"
+  },
+  {
+   "id": "lohn.satzZeileSetzen",
+   "beleg": "supabase/migrations/20261031560110_r3637_u3l_lohnsaetze_zeile_sperrfolge.sql:28",
+   "schreibt": "lohn_stundensaetze + app_state state:lohnsaetze (kv_zeilen)",
+   "profil": "lohn",
+   "rechtZeile": "supabase/migrations/20261021225500_cpu_2110_kein_40001_mehr.sql:107"
+  },
+  {
+   "id": "lohn.loehneAusStammdatenEntfernen",
+   "beleg": "supabase/migrations/20261111428900_m2_loehne_entfernen_durch_lohn.sql:82",
+   "schreibt": "app_state app:stammdaten",
+   "profil": "lohn",
+   "rechtZeile": "supabase/migrations/20261111428900_m2_loehne_entfernen_durch_lohn.sql:93"
+  },
+  {
+   "id": "lohn.zuschlaegeSchreiben",
+   "beleg": "supabase/migrations/20261031099700_lohn_zuschlaege_bearbeiten_recht.sql:62",
+   "schreibt": "app_state state:lohnsaetze (zuschlaege, vma)",
+   "profil": "lohn",
+   "rechtZeile": "supabase/migrations/20261031099700_lohn_zuschlaege_bearbeiten_recht.sql:83"
+  },
+  {
+   "id": "antraege.vorschussEntscheiden",
+   "beleg": "supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:85",
+   "schreibt": "app_state state:sonstige_antraege",
+   "profil": "lohn",
+   "rechtZeile": "supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:44"
+  },
+  {
+   "id": "antraege.vorschussAbziehen",
+   "beleg": "supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:89",
+   "schreibt": "app_state state:sonstige_antraege (abgezogen)",
+   "profil": "lohn",
+   "rechtZeile": "supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:89"
+  },
+  {
+   "id": "lohn.abzugBestaetigen",
+   "beleg": "supabase/migrations/20261111429430_m2_lohnabzug_folgemonat_buchen.sql:88",
+   "schreibt": "app_state state:fuelreq.lohnabzuege",
+   "profil": "lohn",
+   "rechtZeile": "supabase/migrations/20261107152700_lohndroits_d3_kraftstoff_konto.sql:41"
+  },
+  {
+   "id": "mitarbeiter.belegNachreichen",
+   "beleg": "supabase/migrations/20261107152700_lohndroits_d3_kraftstoff_konto.sql:61",
+   "schreibt": "app_state state:fuelreq.bewegungen/belege",
+   "profil": "mitarbeiter",
+   "rechtZeile": "supabase/migrations/20261107152700_lohndroits_d3_kraftstoff_konto.sql:41"
+  },
+  {
+   "id": "lohn.klaerungNummerVergeben",
+   "beleg": "supabase/migrations/20261110121000_paie_lohn_klaerung_nummer.sql:53",
+   "schreibt": "lohn_klaerung_nummern",
+   "profil": "lohn",
+   "rechtZeile": "supabase/migrations/20261110121000_paie_lohn_klaerung_nummer.sql:72"
+  },
+  {
+   "id": "zeitbefund.abrechnen",
+   "beleg": "supabase/migrations/20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql:116",
+   "schreibt": "app_state state:zeitbefunde",
+   "profil": "lohn",
+   "rechtZeile": "supabase/migrations/20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql:101"
+  },
+  {
+   "id": "stamm.baustelleLoeschen",
+   "beleg": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:64",
+   "schreibt": "Betriebstabellen, baustellen, notifications",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql:75"
+  },
+  {
+   "id": "lohn.saetzeUebernehmen",
+   "beleg": "supabase/migrations/20261010150000_w532_lohnsaetze.sql:83",
+   "schreibt": "lohn_stundensaetze, lohn_funktionszusaetze",
+   "profil": "system",
+   "rechtZeile": "supabase/migrations/20261010150000_w532_lohnsaetze.sql:131"
+  },
+  {
+   "id": "lohn.repriseLohnBuero",
+   "beleg": "supabase/migrations/20261008100000_w477_fuenf_reprisen_folgen_dem_depot.sql:479",
+   "schreibt": "11 Lohn/Buero-Tabellen (einmalig)",
+   "profil": "system",
+   "rechtZeile": "supabase/migrations/20261008100000_w477_fuenf_reprisen_folgen_dem_depot.sql:848"
+  }
+ ],
+ "zweifel": [
+  "katalog_alt: monatsabschluss_lohn (7 Schritte ueber einsatzleitung, ln_ausgang, tank_ln, personal_lohn, buchhaltung, steuer) ist im Server dieses Lots nur ein einziger Statuswechsel state:monatsabschluss plus Garden; ersetzt durch DL.lohn.monatsabschlussSchliessen (kein D5-Ablauf vorhanden, daher durch=null). vorschuss: ersetzt durch DL.lohn.vorschussEntscheiden.",
+  "Alle Server-Garden des Lots lassen service_role und Aufrufe ohne JWT passieren (z. B. 20261107152900_lohndroits_d6_lohnabzug_monat_sperre.sql:57, 20261111429942_monatsabschluss_oeffnen_garde.sql:99). Ein autonomer Lohn-Zwilling als Serverfunktion wuerde damit jede Monatssperre und jede Vier-Augen-Regel umgehen.",
+  "Fast alle Garden stehen hinter read_from-Schaltern mit Standard AUS (lohn:freigabe_monat_garde, lohn.monat_geschlossen_serveur, lohn.abzug_vorschuss_monat, lohn.monatsabschluss_garde, lohn:abrechnung_nur_lohn, antraege.vorschuss_nicht_selbst, lohn.monat_schluessel_zuerst, lohn.abzug_folgemonat); ihr tatsaechlicher Stand in Prod ist aus dem Code nicht ablesbar.",
+  "Das einzige Server-Signal des Lots (event_log monatsabschluss.geschlossen/geoeffnet, 20261111429942_monatsabschluss_oeffnen_garde.sql:171) entsteht nur bei Schalter lohn.monatsabschluss_garde = ein.",
+  "Spiegel monatsabschluss ist laut Kommentar ohne app_config.kv_spiegel-Eintrag aus; lohnmonat_geschlossen liest trotzdem monatsabschluesse (20261107152900_lohndroits_d6_lohnabzug_monat_sperre.sql:35) - wiedergeoeffnete Monate koennen dort geschlossen bleiben (b-3).",
+  "rechtZeile fuer Schreibungen ueber app_state (Monat schliessen/oeffnen, Lohnfreigabe, Nachweis, Monatslisten, Klaerungsantwort) liegt in app_state_schreibbar/Schreibmatrix ausserhalb dieses Lots; daher null.",
+  "Die Saat von lohn.saetze_lesen gibt einsatzleiter und qualitaetsmanagement Lesezugriff auf Stundensaetze (20261027040600_verlauf_betraege_lohn_saetze.sql:27), entgegen der in roles.js notierten Entscheidung, dass die Einsatzleitung keine Gehaelter sieht.",
+  "reprise_lohn_buero_pruefen ist fuer authenticated ausfuehrbar ohne Rechtepruefung (20261008100000_w477_fuenf_reprisen_folgen_dem_depot.sql:914): Zeilenzahlen der Lohntabellen sind fuer jeden Angemeldeten sichtbar.",
+  "baustelle_tabellen_loeschen loescht abhaengige Zeilen mit NO-ACTION-Schluessel (laut Kommentar u. a. lohn_klaerungsfaelle.schicht_id) ohne Meldung an das Lohnbuero (20261029165400_r34_kaskade_vorschau_name_glocke.sql:161).",
+  "Bei aktivem Schalter verlauf:lohn_verdeckt waeren Lohn-Verlaufseintraege eines Zwillings fuer TL/QM/EL unsichtbar (20261112431350_m2_verlauf_lohn_verdeckt.sql:84); Stufe-1-Meldungen muessten die Glocke nutzen.",
+  "Ausfuehrung Stufe 1 ist nur dort belegt, wo dieser Lot selbst eine Spur schreibt; Client-Glocken (z. B. src/modules/antraege/repository.js:657) gehoeren zu anderen Lots."
+ ]
+}

@@ -1,0 +1,2671 @@
+{
+ "lot": "ln1",
+ "fichiers": {
+  "src/modules/ln/abgelehntSchliesst.js": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Sous la clé ln:abgelehnt_schliesst_1121 (AUS par défaut), lnAbgelehntEintragSchliessen(key) ferme en tâche de fond l'entrée Koordination 'ln-abgelehnt:<key>' : lit koordinationRepository.uebersicht() (l.42, lecture) puis todoStatus geprueft au titre de rolle 'lnb' (l.45, écriture) + nachGesteFrisch ; appelé après akzeptieren/alsErhalten (hooks.js hors lot). Pas de garde de droit propre : le contrôle est celui de la porte todoStatus."
+    ]
+   ]
+  },
+  "src/modules/ln/abrechenbarGlocke.js": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     53,
+     "Cloche ln_abrechenbar (prioritaet wichtig) vers dispo:lnb, id stable ln-abrechenbar:<key>, sous la clé ln:abrechenbar_glocke_1130 : lnAbrechenbarMelden envoie via notificationsRepository.sende (l.43) quand une LN sans RE est acceptée ; lnAbrechenbarErledigt retire via zurueckziehen (l.51) quand la RE est posée/refus/reprise. Mécanisme partagé : le geste est chez l'appelant (hooks.js akzeptieren)."
+    ]
+   ]
+  },
+  "src/modules/ln/anfordernEinmal.js": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "Garde pure anti-double-tap pour « LN anfordern » : einmalJeSchluessel(wache, schluessel, fn) ne rejoue pas fn tant qu'un envoi est en route ou pendant ANFORDERN_RUHE_MS=1000 ms ; aucune écriture, état porté par un useRef du hook."
+    ]
+   ]
+  },
+  "src/modules/ln/anforderungSchliessen.js": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "Sous read_from ln:anforderung_schliessen='ein' (AUS par défaut), après un dépôt réussi du Mitarbeiter, ferme la plus ancienne Anforderung 'ln_anfordern' ouverte en répondant {beleg:fileId} via anforderungenRepository.antworten (import dynamique, l.32 — non vu par l'extracteur). Geste du Mitarbeiter sur lui-même, best-effort."
+    ]
+   ]
+  },
+  "src/modules/ln/anfrageErfuellt.js": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "Règle pure lnAnfrageErfuellt(anfrage, lnState) : une demande est servie si un Nachweis de la box (<key>|<jour>) avec fichier/dateien/digital non refusé, comptant (lnRecZaehltNicht), est daté après createdAt/letzteMahnung ; clé ln:anfrage_ma_erfuellt_1121. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ln/anfrageErinnern.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "Sous ln:erinnern_nur_offen_1121 : lnAnfrageNochOffen ne compte plus une demande servie ; lnAnfragenVorAnfordern lit state:ln (sGet) et rend une liste où la demande servie de la box passe 'erledigt' (motif eingereicht) — l'écriture se fait chez l'appelant anfordern (anfrageRepository.js:88) ; retire les cloches via lnAnfrageGlockenAus."
+    ]
+   ]
+  },
+  "src/modules/ln/anfrageGlocke.js": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     72,
+     "Retraits de cloches ln-anfrage:<id>:<ma> sous ln:anfrage_ma_erfuellt_1121 : lnAnfrageGlockenAus (clôture, tâche de fond zurueckziehenAlle l.27), lnAnfrageGlockeNachUpload (le Mitarbeiter retire SA copie après dépôt, lit state:lnanfragen, zurueckziehenAlle l.58), lnAnfrageAlteEmpfaengerAus (relance vers d'autres destinataires). Mécanisme partagé appelé par anfrageRepository/hooks."
+    ]
+   ]
+  },
+  "src/modules/ln/anfrageRepository.js": {
+   "lignes": 184,
+   "tranches": [
+    [
+     1,
+     184,
+     "Repository sérialisé state:lnanfragen (porte torWache('ln', je: anfordern/erledigen → ln_anforderung), l.183) : anfordern crée ou relance (mahnungen+1) une réclamation de LN, garde 60 s et clientRequestId, sSet l.88, spure → logEreignis ln_angefordert/ln_anfrage_erinnert (l.41), cloche ln_angefordert à chaque destinataire ma:<id> (melde l.27, kritisch si relance, ziel antr/ln) ; erledigen ferme les demandes ouvertes de la box (sSet l.135, cloches retirées, Verlauf ln_anfrage_erledigt) ; fuerMitarbeiter lit les demandes du MA (id prioritaire sur le nom)."
+    ]
+   ]
+  },
+  "src/modules/ln/anmahnenBestaetigen.js": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Sous ln:anmahnen_bestaetigen_1122 (AUS), anmahnenFreigegeben({total, orte}) demande « Fehlende LN anmahnen? » via lib/frage avant que useLnManagement.anmahnen écrive N App-Mitteilungen aux Sakras/équipes ; AUS ou zéro lettre → true. Aucune écriture ici."
+    ]
+   ]
+  },
+  "src/modules/ln/anschreibenSperre.js": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     31,
+     "Clé ln:anschreiben_sperre (AUS) : anschreibenGesperrt(nurLesen) refuse « Sakra anschreiben » (message de LNView) seulement pour une session en lecture seule stricte (nurLesen===true) ; garde pure, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ln/arZentrale.js": {
+   "lignes": 110,
+   "tranches": [
+    [
+     1,
+     110,
+     "Fichier pur de la LN-Zentrale : boxArt classe chaque Baustellenbox (vorbereitet/papier, zuPruefen, abgelehnt, angenommen, eingegangen, zuordnungOffen) ; LN_ZENTRALE_MENUES (Ausgabe, Eingang, Bearbeitung, Zuordnung) ; lnZentrale compte et filtre (baustelle/suche), lnZentraleStart choisit le premier sous-menu qui demande du travail, boxStandChip. Rien n'est écrit."
+    ]
+   ]
+  },
+  "src/modules/ln/auditFix1208.js": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "Clé ln:audit_fix_1208 (AUS) : archivRecht ajoute au droit du Postfach le droit étroit dokument_archivieren (via darf passé par l'écran) ; archivGeste choisit ablage.archivieren (motif, Verlauf) sous AN ou ablage.zustand('archiviert') sous AUS — mécanisme dont le geste est chez l'appelant (Postfach). Non vu par l'extracteur."
+    ]
+   ]
+  },
+  "src/modules/ln/ausgabeRueckgabe.js": {
+   "lignes": 139,
+   "tranches": [
+    [
+     1,
+     139,
+     "Lecture pure Ausgabe/Rückgabe des LN par KW : lnStand (offen/zurueck/erledigt), LN_AR_STAND, lnArWorte, lnAusgabeRueckgabe parcourt data.weeks via lnBaustellenboxen (nachweisPflichtig) et construit les listes ausgabe, rueckgabe, maAnfragen ; rueckgabeZuPruefen compte les 'zurueck' de la semaine affichée vs autres. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ln/components/BoxKarte.jsx": {
+   "lignes": 357,
+   "tranches": [
+    [
+     1,
+     300,
+     "Fonction de rendu boxKarte(box, ctx) extraite de LnManagementView (aucun hook, aucune écriture propre) : en-tête de la Baustellenbox (statut, ohne LN/RE), Sakra/équipe via sakraZiele (n°196), panneau du LN dérivé du plan (phaseCOeffnen, l.103), « Wartet auf LN » avec boutons Sakra/Team anschreiben → mgmt.sakraAnschreiben (l.117, droit drole + schreibrechte passé), LN anfordern / Erneut erinnern → mgmt.lnAnfordern (l.127/146/183), LN selbst hochladen ; Vorschlag akzeptieren → mgmt.boxAkzeptieren (l.141/175, garde boxLaeuft anti-double) ; panneaux A-Nummer (anrSenden), Zeitraum auf alle Baustellen (alleSenden), manuell (zeitraumManuellSenden) — tous les gestes vivent dans les hooks de la vue (hors lot). Aucun événement automatique : tout part d'un clic de lnb."
+    ],
+    [
+     301,
+     357,
+     "Fin de la carte : « Zeitraum-Zuordnung aufheben » (darfEntscheidungZurueck, motif obligatoire) → mgmt.boxZuordnungAufheben(box, grund, drole, schreibrechte) l.324 ; panneau de réassignation vers une autre box zaehlt → boxZuordnenSenden l.351. Pas de signal ici : la cloche éventuelle est chez le hook."
+    ]
+   ]
+  },
+  "src/modules/ln/components/EintragKarte.jsx": {
+   "lignes": 311,
+   "tranches": [
+    [
+     1,
+     160,
+     "Rendu eintragKarte(e, ctx) d'un Baustellen-Tag : bandeau d'Ablehnung avec Eskalation ≥2 (l.72), fichiers à ouvrir avant décision (mussOeffnen), boutons Akzeptieren / Ablehnen / Neu zuordnen / Datei löschen (gestes du hook, zeigLn/zeigDateien), Sakra anschreiben, « per WhatsApp erhalten » → mgmt.alsErhalten (l.115), Entscheidung zurücknehmen (lnRecAkzeptiert), entkoppeln (rec.st geprueft), RE setzen → mgmt.reSetzen (l.147, darfLnSchreiben), Einsatzleitung fragen (ouvre le panneau), et sous lnPapierAn le choix LN Papier/Vorbereitet → lnArtSetzen (l.159, managementRepository hors lot) + upload papier."
+    ],
+    [
+     161,
+     311,
+     "Panneaux : akzeptanzZurueck et entkoppeln (motif obligatoire, l.171/190), Ablehnen avec ABLEHNUNG_GRUENDE, Neu zuordnen ; fil de Klärung sur la Schicht : « Abschließen » → klaerungRepository.abschliessen(k.id, txt, akteur) l.267 (décision finale, aussi correction d'un fil clos sous darfEntscheidungZurueck), « Fragen » → klaerungRepository.fragen({ref, baustelle, frage, dateien}) l.287 avec toast « die Einsatzleitung ist benachrichtigt » ; KlaerungFristChip (ln:klaerung_frist_1130) ; panneau Sakra anschreiben → schreibenSenden (hook)."
+    ]
+   ]
+  },
+  "src/modules/ln/components/ErloesMehrfach.jsx": {
+   "lignes": 119,
+   "tranches": [
+    [
+     1,
+     119,
+     "Sous rechnung.register_v5 : tableau des Schichten avec plusieurs numéros de facture (puces retirables si darf → onEntfernen), champ NummerFeld (saisie + datalist du Rechnungsausgang, fiche rechnungFelder, vorschlaegeFuerSchicht par A-Nr.) → onZuordnen([s.key], nr) ; second tableau « Rechnung für alle Schichten der Baustelle » (onZuordnen de toutes les keys). Aucune écriture propre : les callbacks sont ceux d'ErloesSchirm.setzen."
+    ]
+   ]
+  },
+  "src/modules/ln/components/ErloesSchirm.jsx": {
+   "lignes": 136,
+   "tranches": [
+    [
+     1,
+     136,
+     "Écran Erlös je Schicht (LN-Management › Rechnungen, LnManagementView.jsx:811, et Statistik › Wirtschaft, StatistikBereich.jsx:2156) : lit erloesSchichtRepository.list (l.46, lecture) et state:finanzen ; darf = darfSchreiben('erloes_zuordnung', drole, schreibRechte) l.50 ; setzen → erloesSchichtRepository.zuordnen (l.66, keys d'une Schicht ou d'une Baustelle, mehrere sous register_v5) ou, numéro vide, frage() avec Begründung obligatoire puis erloesSchichtRepository.entfernen (l.73) ; toast seulement ; Geldeingang par Baustelle calculé (geldeingangJeBaustelle). Aucune cloche, aucun niveau d'autonomie lu."
+    ]
+   ]
+  },
+  "src/modules/ln/components/IstNachAblageHinweis.jsx": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "Composant d'affichage pur : istNachAblage/istNachAblageHinweis (planzeitStand.js) disent qu'une Vorbereitung déjà déposée garde ses Planzeiten alors que des Ist-Zeiten confirmées par le Sakra existent ; rend une ligne d'avertissement, aucune écriture ni signal (l'événement « Ist bestätigt après dépôt » n'est détecté qu'à l'affichage)."
+    ]
+   ]
+  },
+  "src/modules/ln/components/KlaerungFristChip.jsx": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Puce « überfällig / Frist » d'une Klärung offen/beantwortet sous ln:klaerung_frist_1130 (AUS : rien) ; règle klaerungUeberfaellig identique au serveur (migration 20261130121000). Signal visuel seul : la Frist dépassée est détectée à l'affichage, aucune cloche n'en part ici."
+    ]
+   ]
+  },
+  "src/modules/ln/components/KorrekturGrundFeld.jsx": {
+   "lignes": 58,
+   "tranches": [
+    [
+     1,
+     58,
+     "Champ « Korrektur anfordern » du Postfach : motif obligatoire choisi dans ABLEHNUNG_GRUENDE + note (proposition de l'écran), « Sonstiges » exige la note ; onSenden(text, korrekturGrundCode) — l'écriture est chez l'appelant (LnPostfach / LnPruefDialog). Aucune écriture ici."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnBereiche.jsx": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     31,
+     "Barre de cartes des Bereiche du module LN (LN_BEREICHE ou groupes lnOrdre sous AN) avec pastille de compte « offen » ; clic → onWahl(ersterReiter) ; navigation pure, aucune écriture ni signal."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnDossier.jsx": {
+   "lignes": 581,
+   "tranches": [
+    [
+     1,
+     300,
+     "Écran LN-Dossier (E3, une file à gauche, un dossier par Baustelle) : lnWarteschlange/warteschlangeBilanz (dossier.js) calculent la file et le statut ; null ≠ [] (« nicht gemessen ») ; monatSperreFuerDossier + useGeschlosseneMonate + entscheidungSperre (darfSchreiben passé par l'hôte, fichiers non lus, mois clos) ; oeffne() lit le PDF (pdfAnsehen) et signale onDateiOeffnen ; phaseSetzen → phaseAufAlleTage(dossier, ziel, onPhaseSetzen) sur TOUS les jours dus (sous ln:in_korrektur_glocke_1130 : Frist + einreicher pour une cloche), phaseZurueck → onPhaseZuruecknehmen sur les mêmes jours ; filtres par statut."
+    ],
+    [
+     301,
+     581,
+     "Rendu du dossier : champs (Leistungszeitraum, Kunde, A-Nr., Muster, Empfänger, Frist, Rechnung + Gutschriften, Monate), checklist sperrt/hinweis, jours et pièces (planXOhneEntscheidung), versions, lecteur PDF à trois zooms et « Plan neben Ist » ; bloc Décision : choix de phase (entwurf, rueckgabe_erhalten, in_korrektur, archiviert), Korrekturfrist sous AN, Grund (GeduldigesFeld ≥3), boutons Phase setzen / zurücknehmen grisés avec leur raison ; table SCHRITT_STATUS avec les étapes « noch kein Tor ». Les écritures vivent dans dossierRepository via les props."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnDrehAnsicht.jsx": {
+   "lignes": 160,
+   "tranches": [
+    [
+     1,
+     160,
+     "Outil « LN drehen » (HF22, clé ln:drehen + lnDrehenDarf) : aperçu PDF/image, rotation par page (pdfDrehen/bildDrehen en mémoire), « Drehung speichern » → lnDrehen({fileId, schritte, baustelle}) (lnDrehen.js, hors lot : nouvelle Fassung, ancienne gardée) puis setLnState + invalidateQueries(['ln']) + toast ; LnDateiVorschau ne monte l'outil que si lnDrehZielLesen trouve le Nachweis, sinon DateiVorschau ; LnDrehKnopf idem derrière un bouton. Écriture non vue par l'extracteur, portée par lnDrehen.js (autre lot)."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnEingangTafel.jsx": {
+   "lignes": 497,
+   "tranches": [
+    [
+     1,
+     300,
+     "Tafel du Eingang du LN-Postfach (K3-LN-NAVI) : rien n'est calculé ici, tout vient de eingangNavigation.js ; lignes Zeile / Zeile1212 (sous ln:postfach_design_1212) avec Quelle, Zustand, Leistungszeitraum, KW (nach Empfang), personne, fichier, bouton « Prüfen/Öffnen » via le contexte onOeffnen (ln:ordre_zutun) ; groupes Baustelle → Periode, Zustandslisten, LueckenBlock (« ohne LN » par Baustelle et KW, non mesuré ≠ 0), vues NachBaustelle/NachZeitraum. Lecture seule."
+    ],
+    [
+     301,
+     497,
+     "Fin : PRUEFER (zustand, quelle, baustelle avec gebuendeltPasst), baustellenOptionen, composant principal : vorFilter de l'appelant, recherche/filtre/KW par ModulNavigation (useModulNavigation 'ln-eingang', préférence d'affichage), filtre KW sur tout le Leistungszeitraum, compte « außerhalb dieser Woche … offen », compteurs par Quelle, lesung.teilweise signalée, Lücken. « Geschrieben wird hier nichts » (l.359) : les Lücken ohne LN sont l'événement que rien ne pousse ici vers une Anforderung."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnEinreichungen.jsx": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Liste des remises d'une box (lnEinreichungen de lnTafelStand) : la plus récente d'abord avec source (icône), déposant, date et bouton « PDF öffnen » ; dit laquelle « Vorschlag akzeptieren » accepte. Affichage pur."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnErledigt.jsx": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "ErledigtHuelle : sous ln:struktur_1203 (AUS → enfants tels quels) range ce qui est réglé dans la semaine dans un <details> « Erledigt (n) · diese Woche », non paresseux pour garder les gestes de reprise ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnIkon.jsx": {
+   "lignes": 50,
+   "tranches": [
+    [
+     1,
+     50,
+     "Jeu d'icônes SVG du module (kalender, uhr, person, team, mail, senden…) et mitQuelleIkon qui remplace l'emoji de la source par l'icône à l'affichage ; décoratif, aucune écriture ni logique métier."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnKopf.jsx": {
+   "lignes": 52,
+   "tranches": [
+    [
+     1,
+     52,
+     "En-tête du module LN : phrase d'état (Schichten ohne LN, Rückgaben zu prüfen, ohne RE sous mitRe, Tage komplett), anneau %, bouton du prochain pas (seg ar ou zeitraum) et « Fehlende anmahnen » → onAnmahnen (geste anmahnen du hook, grisé si anmahnenGesperrt) ; « laedt » supprime les comptes pendant la lecture. Aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnManagementView.jsx": {
+   "lignes": 1282,
+   "tranches": [
+    [
+     1,
+     300,
+     "Écran LN-Management (lnb ; ouvert par roles.js:356 « ln ») : imports, QuelleChip, ContactActions ; état des onglets (ln:ordre_reiter, ln:struktur_1203), lnFehltGesamt toutes semaines (n°110b), useLnManagement (hooks.js hors lot) qui porte TOUS les gestes ; mois clos des boxes (useGeschlosseneMonate), lnPapierAn + lecture state:ln ; droits : darfSchreiben('ln') l.207, zeigLn/zeigDateien (ln:ordre_profil), darfEntscheidungZurueck = lnEntscheider l.210 ; dateiLoeschenFragen (frage danger + motif) → mgmt.dateiLoeschen ; états Klärung ; lectures klaerungRepository.liste (l.265) et projekteRepository.liste (l.276) via useQuery ; offeneAnfrage(box) via lnAnfrageNochOffen."
+    ],
+    [
+     301,
+     600,
+     "Deep-link de cloche lnZiel → onglet + fokusKey (S-082) ; klaerNachzuegler (fils ouverts d'une Schicht déjà complète) ; oeffnen marque le FICHIER lu (garde « ouvrir avant de juger ») ; akzeptieren : frage() « Nachweis akzeptieren? » puis lauf(mgmt.akzeptieren) ; ablehnenSenden : motif + note obligatoire → mgmt.ablehnen ; zuordnenSenden → mgmt.neuZuordnen ; schreibenSenden → mgmt.sakraAnschreiben ; boxManuellZuordnen, zeitraumAufAlleAnwenden, lnAnrAnwenden, boxNeuZuordnen ; lnUploadStart/onFilePicked → lnPapierMehrfachHochladen ou lnSelbstHochladen ; rendu : LnStrukturKopf ou LnKopf (onAnmahnen → mgmt.anmahnen, grisé sans lnSchreibTor), LnDateiVorschau, bannières « ohne LN » (cette semaine et autres), LnPlanLuecken, LnPruefPanel, bloc Zurückgemeldete LN."
+    ],
+    [
+     601,
+     900,
+     "Suite du rendu : MaAnfragen, KPI, SucheKopf, LnBereiche ou LnStrukturReiter, bandeau d'onglets (ar, zeitraum, offen, praesenz, rechnung, tankbelege, lnw, postfach, kanal, qualitaet, dateien, verlauf, dossier, klassisch), bouton « Fehlende anmahnen » (l.657) ; LnZentrale avec BoxCard/EintragCard ; LnStrukturSicht ; file des boxes ; PflichtListe + LnwTab (darfSchreiben dateien) ; LnPostfach ; file par jour + Klärungen tardives ; Präsenz (PraesenzKontrolle + Zeiterfassung sicht ln) ; Rechnung : RechnungsausgangImport (module lohn, sous ln:offenbach_signal_1208 — paie, non ouvert), NachtraegeAbrechenbar, RechnungAbgleich, ErloesSchirm ; TankbelegZuordnung ; Sakra-Kanal renvoyé vers Team ; Sakra-Qualität ; Dateien."
+    ],
+    [
+     901,
+     1100,
+     "Papierkorb des Nachweise (mgmt.dateiWiederherstellen), Tankbelege (supprimer/restaurer la pièce, grisé sans lnSchreibTor), Verlauf « wer hat was getan » (verlaufMeta, motifs, relances groupées), onglets dossier/klassisch rendus tels quels, DokumentWaehler pour la pièce jointe de Klärung et pour « LN aus dem Datencenter » (mgmt.lnAusDatencenter) ; début de TankbelegZuordnung : trois modes (manuell, zeitraum, anr), start() reprend la période stockée (S154-5), senden → mgmt.tankbelegZuordnen / tankbelegZeitraumZuordnen / tankbelegAnrZuordnen."
+    ],
+    [
+     1101,
+     1282,
+     "PickPanel des trois modes avec Baustellen couvertes et note ; carte du Tankbeleg (zuordnen, aufheben, öffnen, Datei löschen, grisés sans droit ln) ; Vorschläge machine non libérés (freigeben/verwerfen sous darfEntscheidungZurueck) ; regroupement par Kasten dans ErledigtHuelle ; LnPapierZeitraumDialog (von/bis obligatoires avant le choix du fichier). Aucune écriture directe : tout passe par mgmt (hooks.js) ; aucun niveau d'autonomie lu, aucune Frist automatique — anmahnen reste un clic."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnMenagePanel.jsx": {
+   "lignes": 80,
+   "tranches": [
+    [
+     1,
+     80,
+     "Panneau « Nie benutzte Vorbereitungen » (ln:menage + menageSichtbar : Verwaltung/master) : lit dokumentAblage.liste à l'ouverture, menageInventar compte les pièces nées du Wochenplan jamais servies, frage() danger puis menageArchivieren (lib/dokument/menage.js, archivage logique avec motif et Verlauf, hors lot) ; écriture non vue par l'extracteur, portée par menage.js."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnNachweisListe.jsx": {
+   "lignes": 126,
+   "tranches": [
+    [
+     1,
+     126,
+     "Liste lecture seule des LN rendus/zugeordnet (en tête du LN-Management « Zurückgemeldete » et au pied du Kasten du Wochenplan via KastenLeistungsnachweise/useLnDossiers/fuerKasten) : puces de lageTeile, retour (von, am), signatures par zone, PDF ansehen/herunterladen (getFile), Öffnen via phaseCOeffnen ; « Rien n'est écrit ici » — l'acceptation reste au Postfach (dokumentAblage.akzeptieren)."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnPlanLuecken.jsx": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "Bandeau « Baustelle(n) ohne Leistungsnachweis aus dem Wochenplan » : planLuecken (lnwPlanEingaben.js) calculé au repos (imLeerlauf) donne pour chaque Baustelle la raison (Kunde « LN mit Istzeiten », préparation refusée) ; lecture seule, l'événement « Plan ohne LN » n'est que montré à lnb."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnPostfach.jsx": {
+   "lignes": 1307,
+   "tranches": [
+    [
+     1,
+     300,
+     "LN-Postfach (Wortlaut 266) : trois lectures Zu tun / Nach Zeitraum / Deckung (+ Eingang, Projekte sous ln:postfach_design_1212) ; droits geste par geste postfachRechte (postfachFile.js:383, domaine dateien, + ln sous ln:ordre_entscheid) et archivRecht (ln:audit_fix_1208) ; lectures dokumenteListeAbfrage, lnPostfachRepository.list/stand (l.175-176), registerRepository.zeiger (l.177) ; postfachRechnen ; useAssistentMelden('ln_postfach_radar') l.235 annonce au Zwilling les prestations confirmées sans LN (événement détecté, sous zwilling:ein_zustand_1213) ; filtres, postfachAufgaben (file unique, priorités), tri par période, deck de la vue."
+    ],
+    [
+     301,
+     600,
+     "abschlussDeck sur la semaine ISO entière (S155-5/6) et kwSchliessbar ; aperçu de la pièce (getFile) ; mitPorte (un geste à la fois, refus de la porte affiché) ; zuordnenSenden → dokumentAblage.zuordnen (période complète exigée) ; papierAnlegen → QR de retour (ln:projekt_buero_1203) ou dokumentAblage.papierLnAnlegen ; kwSchliessen → lnPostfachRepository.kwSchliessen l.445 ; erwartungBestaetigen/Zuruecknehmen, ausnahmeSetzen/Zuruecknehmen, kwOeffnen (l.478-490), prioritaetSetzen l.494 ; archivieren via archivGeste, annahmeZuruecknehmen et archivierenMitGrund (frage + motif) ; anfrageVon prépare le texte ; bandKontextSetzen pour la bande du Zwilling (zwilling:band_handeln_1213) ; barre des comptes."
+    ],
+    [
+     601,
+     900,
+     "Ligne d'un dossier : signatures par zone, tâche et « Priorität ändern » (formulaire avec Grund) ; boutons Öffnen, Zuordnen, Freigeben (dokumentAblage.freigeben + zurUnterschriftMelden → cloche aux destinataires), Annehmen (LnPruefDialog si points ouverts, dokumentAblage.akzeptieren), Korrektur anfordern (dokumentAblage.korrekturAnfordern avec grundCode, liste de motifs réglable), Annahme zurücknehmen, Nummer ziehen (lnNummerZiehen), Archivieren (proposition seulement) ; formulaire de Zuordnung (Baustelle, von/bis, Vorlage, Grund) ; korrekturGrund déduit ; VorschlagListe (Übernehmen ne confirme rien) ; Referenz d'une pièce à cheval ; onglets et filtres."
+    ],
+    [
+     901,
+     1100,
+     "Filtres (dates, MaEingangFilter) ; bloc refus ; confirmation du retour QR (dokumentAblage.zustand unterschrieben) ; « Papier-Leistungsnachweis erfassen » (lnFotosAlsPdf, nurPdfPruefen, prepFile → papierAnlegen) ; Zu tun : dossiers triés par heures (lnNachStunden) et tâches ln_fehlt:<sid> sans dossier (« KEINE_FRIST ») ; passerelle du flux classique ; Nach Zeitraum par axe ; Deckung : compteurs, chevauchements, champ Grund commun, par attente bestätigen / zurücknehmen / Ausnahme nennen."
+    ],
+    [
+     1101,
+     1307,
+     "Fin Deckung : Ausnahme zurücknehmen, Schichten entfallen, demande de réexamen d'une KW close, « Woche wieder öffnen » et « Woche dokumentarisch abschließen » (grisé avec motif) ; aperçu à côté (PdfSeiten, Herunterladen, LnDrehKnopf), pruefHinweise, « Anfrage vorbereiten » : Kopieren ou « An die Empfänger senden » → unterschriftAnfordern (cloche aux destinataires de la Fassung) ; helpers signZeit, traegerWort, PRIO_WORT, STAND_WORT, standFarbe ; MaEingangFilter. Aucune Frist ni relance automatique : chaque attente non couverte attend un clic."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnProjektTafel.jsx": {
+   "lignes": 114,
+   "tranches": [
+    [
+     1,
+     114,
+     "Onglet « Projekte » du Postfach (ln:postfach_design_1212) : LN des projets Büro groupés par projet (Projekt-Nr, série, Kunde, sites, comptes par zustand) puis par KW, archivés repliés ; Reihen ouvre la carte complète du Postfach (detail). Lecture pure (projektGruppen, projektZustand)."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnPruefDialog.jsx": {
+   "lignes": 97,
+   "tranches": [
+    [
+     1,
+     97,
+     "Dialogue de Prüfung du Postfach : « Trotzdem annehmen » avec la liste offenVorAnnahme (motif au Verlauf) ; « Korrektur anfordern » avec le manque nommé (champ vide refusé, KORREKTUR_OHNE_MANGEL) ou KorrekturGrundFeld sous sd.lnKorrekturGrundListe, case de réglage grisée avec motif si non écrivable. N'écrit rien : onAnnehmen/onKorrektur/onGrundListeSetzen sont chez LnPostfach."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnPruefPanel.jsx": {
+   "lignes": 210,
+   "tranches": [
+    [
+     1,
+     210,
+     "Panneau « Womit anfangen » : lnPriorisieren (argent bloqué, ancienneté, refus) sur les Schichten nachweisPflichtig sans LN, lnPruefscore des LN eingereicht (différences personnes/heures/Baustelle/A-Nr./signature), mehrerloesPotenzial (heures faites non couvertes, estimation) avec boîte de lecture ; useAssistentMelden('ln_pruefscore') et useEreignisseMelden(lnAbgelehntEreignisse) l.75-76 envoient score et refus à la file du Zwilling (zwilling:ein_zustand_1213) ; LnZwillingPanel (zwilling:modul_verhalten_1213). Détection d'événements, aucune écriture métier."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnSec.jsx": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Section de l'écran LN : variante premium (ui:ln_zentrale_premium, aide repliée « Mehr »), variante ln:struktur_1203 (première phrase + ⓘ), sinon rendu d'origine ; présentation pure."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnStrukturKopf.jsx": {
+   "lignes": 62,
+   "tranches": [
+    [
+     1,
+     62,
+     "En-tête et sous-onglets de la structure ln:struktur_1203 : ModulKopf (phrase « zu prüfen · fehlend · in der Abrechnung offen ») et ModulBereiche (zones avec compteurs), LnStrukturReiter avec badges et ancres ; rien si la bande du Ressort (ui:entete_alle) porte les zones. Navigation, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnStrukturSicht.jsx": {
+   "lignes": 211,
+   "tranches": [
+    [
+     1,
+     211,
+     "Les quatre sous-onglets de ln:struktur_1203 (pruefen, fehlend, re, entscheidungen) : range les MÊMES cartes (karte/boxKarte de la vue) — file « Zu prüfen » par Baustelle → jour (zuPruefenFile), envois MA, retours signés, Eingang du Postfach replié et lu à l'ouverture, Klärungen tardives, « Womit anfangen » ; « Fehlend » : boxes sans LN avec jours en puces et bouton « Fehlende anmahnen » (onAnmahnen, grisé sans droit) ; « RE setzen » ; « Entscheidungen » ; ErledigtHuelle pour ce qui est réglé ; KontaktZu. Aucune écriture propre ; « jamais Nichts zu prüfen » tant que le Postfach n'est pas lu."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnZeitraumEinstellung.jsx": {
+   "lignes": 79,
+   "tranches": [
+    [
+     1,
+     79,
+     "Réglage « LN-Zeitraum » d'une Baustelle (jour, Baustelle entière, semaine, 2 semaines, mois, 2 mois, libre) dans l'onglet LNW : compte les LN qui en découlent (lnZeitraumAnzahl) et enregistre via mutiereStammdaten(mitLnZeitraum) sous stammdaten.lnZeitraeume (écriture de l'hôte, non vue par l'extracteur) ; bouton grisé avec motif (lnzMotiv) ; sans droit, lecture seule."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnZentrale.jsx": {
+   "lignes": 154,
+   "tranches": [
+    [
+     1,
+     154,
+     "LN-Zentrale (onglet ar) : quatre menus Ausgabe/Eingang/Bearbeitung/Zuordnung (arZentrale.js), filtre KW/Baustelle/recherche, tuiles KPI cliquables, liste des boxes du sous-menu avec état (boxStandChip), App/Papier, sources, einreichungen (ouvrir le PDF) ; « Details & Aktionen » déplie boxKarte et les cartes de Schicht de la vue. Aucune écriture propre : les gestes sont ceux de LnManagementView."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnwBearbeiten.jsx": {
+   "lignes": 315,
+   "tranches": [
+    [
+     1,
+     160,
+     "Éditeur manuel d'un LN vorbereitet avant envoi (Wortlaut 263) : n'écrit rien lui-même, compose un lot de modifications (champs de tête, cellules par table/rang/colonne) d'après korrekturPlan (lib/dokument/korrektur.js, même règle que la porte) ; refus de la règle affiché tel quel ; retour à « zu ergänzen » seulement si une valeur existe (S156-6/7) ; speichern → onKorrigieren(dokument.id, aenderungen, {von}) de l'hôte (dokumentAblage.korrigieren), refus montré, toast « Von Hand korrigiert »."
+    ],
+    [
+     160,
+     315,
+     "Rendu : pastille d'origine « von Hand » (LN_MANAGER_HERKUNFT), groupes de champs, tables (null ≠ [] : jamais befüllt / keine Zeilen), lignes vides du Vordruck, colonnes réservées au donneur d'ordre avec leur motif, boutons ↺, « Änderungen speichern (n) », « Verwerfen », « Schließen » avec question si changements ouverts (schliessenMitFrage). Aucun signal propre : le Verlauf est chez la porte."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnwTab.jsx": {
+   "lignes": 527,
+   "tranches": [
+    [
+     1,
+     150,
+     "Onglet LNW-Vorbereitung : choix d'une Baustelle de la semaine (postfachBaustellen, cases vides du plan écartées, doublons de libellé fusionnés) ; droits : kannSenden = darfSchreiben('dokument-senden') l.112, darfSchreiben (dateien) passé par l'hôte ; rohKasten/kastenHatPersonal/kastenLeer ; useBueroProjekte (ln:projekt_buero_1203)."
+    ],
+    [
+     150,
+     340,
+     "gruppeAusBaustelleKey, lnwPlanGrundlage (même routine que le planFolger), einsaetze ISO, dokumenteListeAbfrage ; bloc de commentaires réservé (lignes figées) ; personalnummern ; akte via checklisteAbgleich ; akteAnlegen → aktenRepository.konsolidieren({gruppe, kunde}, {drole, schreibRechte, akteur}) l.292 sous darfBereich('akte') l.285, toasts (refus, mehrdeutig : « ein Mensch entscheidet », sans nom/A-Nr.) ; kaestenDerGruppe, useVolleDokumente ; quittierenGeste → quittungSpeichern ; entwurfAnlegen → dokumentAblage.nachfuehren (idempotent, un LN par Baustelle, numéro Büro à la naissance)."
+    ],
+    [
+     340,
+     527,
+     "sendenGeste → vollesDokument + gabaritFuerDokument + dokumentEmpfaenger puis zurUnterschriftSenden (libère et versenden : cloche aux destinataires avec PDF, sous ln:ordre_unterschrift) ; kopf, contexte Erfahrung ; rendu : Leitfaden en quatre pas, états vides motivés, « Akte anlegen » (ou motif sans droit), LnZeitraumEinstellung (ln:zeitraum_baustelle), LnwVorbereitung avec onEntwurfAnlegen/onSenden/onQuittieren selon les droits, ErfahrungAbschnitt, VerbundenKnopf. Les écritures dokumentAblage ne sont pas vues par l'extracteur ; seule konsolidieren l'est."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnwVorbereitung.jsx": {
+   "lignes": 527,
+   "tranches": [
+    [
+     1,
+     140,
+     "Écran de préparation LNW (par Kunde, un LN par Baustelle) : principes (rien n'est envoyé hors app, « gesendet » ≠ « unterschrieben », aucun destinataire choisi à la place, blocage visible) ; standSatz, unterschreitungen (Décision 39) ; kundeEntscheidung/kundeFuerPlan (non réglé = gabarit standard provisoire) ; lnwVorbereiten (même fassung que le planFolger, lnwPlanErgaenztAlle) ; staende : abgelegteVorbereitung + fassungInhaltlichVeraltet par période."
+    ],
+    [
+     140,
+     300,
+     "empfaenger : responsabilité nommée sinon dokumentEmpfaenger (Sakra de chaque Schicht, sinon l'équipe ; quelle sakra/team/gemischt) ; melde (refus en toast et dans la carte de la période) ; anlegen → onEntwurfAnlegen (nachfuehren chez l'hôte) ; nachziehen (dernier état du plan) ; senden : refus sans destinataire, Pflichtangaben ouvertes bloquent, frage() avec avertissement Planzeiten (Wortlaut 514) et écarts de quantités, puis onSenden(dok.id, {ziele}) ; en-tête Kunde + pastille de la Vorlage (« aus dem Kundennamen », « vorläufig »)."
+    ],
+    [
+     299,
+     527,
+     "Rendu : refus, Kunde non réglé avec lien vers les Kundenstammdaten, destinataires et leur provenance, refus de lage (choix du projet Büro, jamais automatique), Periodizität sans effet affichée, cartes par période : état (Pflicht rouge, ohne Original/geplant ambre, bereit), source du dernier état, « veraltet » + nachziehen, avertissement Planzeiten, IstNachAblageHinweis, écarts de quantités, PflichtOffen (quittance), « Noch zu ergänzen », boutons Vorbereitung anlegen / Öffnen / An den Sakra senden. Aucune préparation ne se dépose seule ici : le planFolger (lib) le fait côté plan."
+    ]
+   ]
+  },
+  "src/modules/ln/components/NachtraegeAbrechenbar.jsx": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     61,
+     "Onglet Rechnungen : liste les Nachträge genehmigt sans facture (lecture projekteRepository.nachtraege + liste, l.22, abrechenbareNachtraege) ; « abrechnen … » sous darfSchreiben('ln') l.27 → frage() avec Rechnungs-Nr. obligatoire puis projekteRepository.nachtragAbrechnen(id, nr, akteur) l.38 (porte torWache('ln'), statut genehmigt → abgerechnet, final) ; toast. Arrive par la cloche nachtrag_abrechenbar posée par le module projekte."
+    ]
+   ]
+  },
+  "src/modules/ln/components/PflichtListe.jsx": {
+   "lignes": 109,
+   "tranches": [
+    [
+     1,
+     109,
+     "« Pflichtangaben nachtragen » (ln:pflicht_liste) : liste des documents « zu ergänzen » par Kasten (pflichtListe.js), filtre par art, gestes de navigation (Dokument öffnen, → Kundenstammdaten, → Wochenplan) ; sous ln:pflicht_liste_typ + darfBetriebsregeln, confirmation du LNW-Typ d'un Kunde en deux temps → kundenTypSetzen puis setStammdaten (écriture de l'hôte, non vue par l'extracteur) ; toast."
+    ]
+   ]
+  },
+  "src/modules/ln/components/PflichtOffen.jsx": {
+   "lignes": 104,
+   "tranches": [
+    [
+     1,
+     104,
+     "Pflichtangaben d'une période et comment les lever : groupes avec anleitung, quittance d'un point de la pièce déposée (frage avec Begründung → onQuittieren, quittungSpeichern chez LnwTab) et retrait de quittance, liste des points quittancés (qui, quand, motif, source encore ouverte), « übernehmen/aktualisieren » quand le plan a levé ou ajouté des points (letzterStandInhalt). Aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/ln/components/RechnungAbgleich.jsx": {
+   "lignes": 530,
+   "tranches": [
+    [
+     1,
+     180,
+     "Rapprochement Rechnung ↔ Baustelle (onglet Rechnungen ; darfSchreiben = droit ln passé par la vue) : les gestes viennent tous de mgmt (hooks.js → rechnungRepository, hors lot) : rechnungBestaetigen, ManuellZuordnen, Aufheben, ZeitraumZuordnen, AnrZuordnen, VorschlagAblehnen/Wiederherstellen, ReNachsetzen ; trois modes (manuell 1:1, A-Nummer, Leistungszeitraum) avec préremplissage de la période depuis le registre (rechnungZeitraum) et revalidation des défauts à chaque semaine (S157-5) ; sendPick/sendZeitraum/sendManuell/sendAnr avec gardes et toasts."
+    ],
+    [
+     180,
+     360,
+     "Rendu du panneau de Zuordnung en tête (Nr. toujours prise du Rechnungsausgang, avertissement « Liegt schon auf … Erlös wird geteilt »), sélecteur de mode, boutons grisés avec motif (S38), Baustellen couvertes ; KPI (zugeordnet, Vorschläge 1:1, manuell, abgelehnt, ohne Rechnung) ; début de la liste des Vorschläge automatiques (détection A-Nr./Kunde faite par rechnung.js : le Vorschlag est calculé, la confirmation reste un clic)."
+    ],
+    [
+     360,
+     530,
+     "Vorschläge 1:1 : « Bestätigen & RE setzen », autre facture, ablehnen ; Vorschläge d'autres semaines nommés avec lien (S66) ; abgelehnt (wiederherstellen) ; file manuelle (Storno, Sammel, Gutschrift, mehrdeutig) ; Zugeordnet dans ErledigtHuelle avec montant, encaissé/offen, doublon pro-rata, Erlös du Kasten, « RE setzen » si manquant, ZahlungseingangFeld, aufheben ; « Ohne Rechnung im Register » ; renderPick (candidats puis tout le registre). Aucune confirmation automatique des Vorschläge haute confiance."
+    ]
+   ]
+  },
+  "src/modules/ln/components/SakraKanal.jsx": {
+   "lignes": 220,
+   "tranches": [
+    [
+     1,
+     220,
+     "Ancien canal Sakra (state:sakrakanal via useSakraKanal, hooks.js) monté seulement sans fil Team : envoi avec clé clientRequestId (anti-double), destinataires par chips, rattachement à une Baustelle, texte gardé jusqu'à la réponse ; épingles (darfPinnen, pinUmschalten), retrait d'un message avec motif (frage) ; marquage lu à l'ouverture (alsGelesenLeise) ; membres avec ContactActions. Les écritures sont dans hooks.js/kanalGesten.js (hors lot)."
+    ]
+   ]
+  },
+  "src/modules/ln/components/SakraLnBereich.jsx": {
+   "lignes": 281,
+   "tranches": [
+    [
+     1,
+     281,
+     "Bereich LN du Konto Sakra (profil mitarbeiter, Schichten où il est Sakra) : useSakraLn (hooks.js) donne eintraege, nichtMoeglich, bilanz, einreichen, entfernen ; eingabeBeginnt bloque la bascule de build pendant un dépôt ; toast récapitulatif à l'ouverture (abgelehnt / angefordert) ; dateiWaehlen : photos→PDF (ln:foto_pdf), nurPdfPruefen, einreichen(ziel, pdfs, Zeitraum) avec avertissement mois de paie clos (lnLohnWirkungText) ; zuruecknehmen : frage danger + mot LÖSCHEN + Grund → entfernen ; nurLesen (vue MA) bloque tout ; rendu groupé par période ou SakraLnSuivi (ui:ma_ln_suivi_v2). Écritures dans hooks.js (autre lot)."
+    ]
+   ]
+  },
+  "src/modules/ln/components/SakraLnSuivi.jsx": {
+   "lignes": 128,
+   "tranches": [
+    [
+     1,
+     128,
+     "Suivi v2 des LN du Mitarbeiter (ui:ma_ln_suivi_v2) : hero avec tuiles (zu tun, in Prüfung, akzeptiert, nicht möglich), cartes par statut avec Zeitraum modifiable, hochladen / neu hochladen / entfernen (callbacks de SakraLnBereich), listes erledigt et nicht möglich, règles. Pur affichage, aucune écriture neuve."
+    ]
+   ]
+  },
+  "src/modules/ln/components/ZahlungseingangFeld.jsx": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "Sous rechnung:bezahlt_1130 : sur une Rechnung confirmée, saisie de la date de Zahlungseingang → rechnungRepository.bezahltSetzen({nr, datum, akteur, baustelle}) l.21 (vide = retrait ↩) ; pastille « bezahlt <date> » ou « nicht bezahlt » sans droit ; toast. Le LV-Tracker lit cette vérité."
+    ]
+   ]
+  },
+  "src/modules/ln/digitalOhneDokument.js": {
+   "lignes": 56,
+   "tranches": [
+    [
+     1,
+     56,
+     "Règle M3 du 08.12 : un rec state:ln « digital » sans fichier ne compte plus comme LN (lnRecZaehltNicht) sous ln:digital_ohne_dokument_zaehlt_nicht_1208 (livrée AN) ; la coquille de la migration 20261208025500 (korrektur_1208) se lit toujours comme absente ; banc peut forcer. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ln/dossier.js": {
+   "lignes": 696,
+   "tranches": [
+    [
+     1,
+     300,
+     "Module pur du dossier LN (update 11) : 8 états (4 neufs entwurf/rueckgabe_erhalten/in_korrektur/archiviert), méta et phrase par état, table SCHRITT_STATUS étapes↔statuts avec la porte de chaque transition (phaseSetzen, anfordern, einreichen, akzeptieren, ablehnen, akzeptanzZuruecknehmen, phaseZuruecknehmen), uebergangErlaubt, dossierStatusVonRec (planX ne fabrique plus d'akzeptiert, phase périmée cède devant une acceptation), dossierGesamtStatus (pire état). Imports de lib/lohn.js et lib/woche.js notés, non ouverts (paie)."
+    ],
+    [
+     300,
+     599,
+     "lnTagGedeckt (croix, rec accepté, box, LN dérivé du document), dossierStatusMitBox, lnDossier (Baustelle + Leistungszeitraum via lnwPerioden, Kunde, Muster, destinataire = Sakra via weekEinsaetze/isSakraFn, Frist seulement si fristTage connu, checklist d'erreurs sperrt/hinweis, versions), dossierDarfRaus, rechnungAbgleich (stand offen/teilweise/zugeordnet, Gutschriften à part, montant absent ≠ 0, Teilrechnungen contiguës couvrent)."
+    ],
+    [
+     600,
+     600,
+     "Relu par la coordination (tranche > 300 coupée) : l.600 ferme l'objet rendu (Betrag unbekannt / Rechnung deckt nicht den Leistungszeitraum). Pur, aucune écriture."
+    ],
+    [
+     600,
+     696,
+     "lnWarteschlange (file triée par gravité puis période), warteschlangeBilanz (inconnu compté à part), klassischNurLesen (Klassisch = lecture seule, lien vers le dossier), sichtenVergleich (file/Postfach/Klassisch doivent dire le même statut et nombre de pièces). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ln/dossierPhase.js": {
+   "lignes": 63,
+   "tranches": [
+    [
+     1,
+     63,
+     "Une phase posée sur un dossier part sur TOUS les jours pflichtig (phaseAufAlleTage, le premier d'abord : refus = rien écrit ; refus en route dit combien) ; monatSperreFuerDossier interroge le mois de chaque jour avant le clic ; entscheidungSperre rend la phrase de refus (pas de droit, mois clos, fichiers non ouverts, checklist sperrt). Pur."
+    ]
+   ]
+  },
+  "src/modules/ln/dossierRepository.js": {
+   "lignes": 257,
+   "tranches": [
+    [
+     1,
+     160,
+     "Deux portes du dossier sur state:ln (champ phase seul), onze contrôles nommés : torWache('ln'), mois clos via lnMonatAusKey + abschlussRepository.istGeschlossen l.123 (mois illisible = clos), Grund obligatoire pour archiviert/in_korrektur, relecture dans la file sérialisée, idempotence, Verlauf, cloche ln-phase:<key> à dispo:lnb ; monatSperre (ln:dossier_monatssperre, AUS) ; invalidation attendue."
+    ],
+    [
+     160,
+     257,
+     "phaseSetzen : Frist lisible (ln:in_korrektur_glocke_1130), phase connue, Grund, mois ouvert, rejeu sans écriture, uebergangErlaubt, sSet l.191, logEreignis ln_phase_gesetzt l.193, cloche dispo:lnb l.201 (wichtig si rueckgabe_erhalten) et cloche à l'émetteur l.208 sous AN ; phaseZuruecknehmen : Grund obligatoire, retire phase/Frist l.238, Verlauf ln_phase_zurueck l.240, retire les cloches l.244 ; wache torWache('ln') l.256."
+    ]
+   ]
+  },
+  "src/modules/ln/eingangNavigation.js": {
+   "lignes": 628,
+   "tranches": [
+    [
+     1,
+     300,
+     "Lecture pure des LN reçus (K3-LN-NAVI) : clé de semaine 2026-W40 à la frontière, quatre sources (Sakra, MA, Büro, digital) lues sans repli muet (unbekannt), quelleGeerbt pour la compatibilité v1 ; un zustand par dossier (eingegangen, zuzuordnen, in_korrektur, abgelehnt, akzeptiert, archiviert, vorbereitet sous ln:postfach_design_1212) ; listes et compteurs, null = nicht gemessen ; KW du dossier par Leistungszeitraum confirmé ou jour de Berlin du Empfang."
+    ],
+    [
+     300,
+     599,
+     "Identité de Baustelle (nom + A-Nr., sinon repère de projet sous 1212, sinon clé de position et identGenau false) ; regroupements Baustelle→période et période→Baustelle via nachZeitraum ; recherche étendue (personne, fichier, date, KW) ; luecken : seule une Erwartung CONFIRMÉE non couverte est une lacune, pas de quote inventée ; eingangsTafel en un objet. Aucune écriture."
+    ],
+    [
+     600,
+     628,
+     "Relu par la coordination (tranche > 300 coupée) : eingangsTafel — la lecture unique de l'écran Eingang (filtre, listes par état, groupes Baustelle/Woche, compteurs, kwAuswahl, Lücken) ; lecture absente → gemessen false, « nicht gemessen ». Pur, aucune écriture ni signal."
+    ]
+   ]
+  },
+  "src/modules/ln/einreicher.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "lnEinreicherName : le destinataire des cloches de décision est l'auteur du dépôt terrain (quelle sakra/mitarbeiter, wer connu des Stammdaten), sinon l'ordre d'hier (e.sakra, rec.wer, team[0]). Pur."
+    ]
+   ]
+  },
+  "src/modules/ln/entscheidungLauf.js": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     31,
+     "entscheidungMitLauf : un seul geste de décision par carte à la fois (marque « läuft »), avertissement hors ligne, la marque tombe toujours. Garde d'UI, aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/ln/erloesSchicht.js": {
+   "lignes": 146,
+   "tranches": [
+    [
+     1,
+     146,
+     "Logique pure Erlös je Schicht (Inhaber A1) : magasin state:erloeszuordnung, domaine erloes_zuordnung ; schichtenDerWoche, schichtRechnungKarte (plusieurs Nr. sous rechnung.register_v5), zuordnungPruefen (Nr. du Rechnungsausgang seulement, ni Storno ni Gutschrift), geldeingangJeBaustelle via buildGeld (lib/geld.js) avec arrondi par ligne."
+    ]
+   ]
+  },
+  "src/modules/ln/erloesSchichtRepository.js": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     68,
+     "Porte zuordnen : Nr. validée, rejeu sans écriture, sSet l.38, Verlauf erloes_schicht_zugeordnet l.39 (ersetzt, geldeingang) ; porte entfernen : Begründung obligatoire, retire une Nr. ou toutes, sSet l.56, Verlauf l.57 ; aucune cloche ; wache torWache('erloes_zuordnung') l.67."
+    ]
+   ]
+  },
+  "src/modules/ln/eskalationZiel.js": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "lnEskalationZiel : la cible de la cloche d'escalade LN abgelehnt suit le menu du destinataire (ansichtenVon) : ln si au menu, sinon todos pour l'Einsatzleitung, projekte ou todos pour le Projektmanager. Pur, aucun droit modifié."
+    ]
+   ]
+  }
+ },
+ "gestes": [
+  {
+   "id": "ln.klaerungFragen",
+   "titre_de": "Klärung an die Einsatzleitung stellen",
+   "fichier_ligne": "src/modules/ln/components/EintragKarte.jsx:287",
+   "appels": [
+    "src/modules/ln/components/EintragKarte.jsx:287"
+   ],
+   "autres_lieux": [],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:lnklaerung (KLAERUNG_KEY) via klaerungRepository.fragen"
+    },
+    {
+     "art": "cloche",
+     "cible": "dispo:einsatzleiter ln_klaerung (klaerung.js:108)"
+    }
+   ],
+   "ecran": "eintragKarte src/modules/ln/components/EintragKarte.jsx:278 (LnManagementView.jsx:556)",
+   "bouton": "« Einsatzleitung fragen » puis « Fragen »",
+   "declencheur": "clic",
+   "suivants": [
+    "durchfuehrung.klaerungAntworten",
+    "ln.klaerungAbschliessen"
+   ],
+   "profil": "lnb",
+   "droit": "src/modules/ln/klaerung.js:177 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/ln/klaerung.js:108",
+     "quoi": "« Klärung zur Schicht … » à dispo:einsatzleiter, wichtig, ziel durchfuehrung",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/ln/klaerung.js:87",
+     "quoi": "ln/klaerung_gefragt",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le doublon (même question ouverte sur la même Schicht) est rendu sans écrire (klaerung.js:81-85).",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "écart entre le LN reçu (Personen/Stunden) et le plan de la Schicht, constaté par lnb ; aujourd'hui : clic « Fragen »",
+    "erkannt": "src/modules/ln/components/EintragKarte.jsx:285 (clic seulement)",
+    "brancher": "comparateur LN ↔ Plan (nombre de personnes, heures) à l'arrivée d'un LN eingereicht qui ouvre la Klärung avec un texte type"
+   },
+   "signal_aus": "cloche ln_klaerung à dispo:einsatzleiter (src/modules/ln/klaerung.js:108) + Verlauf klaerung_gefragt (klaerung.js:87)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/ln/klaerung.js:67 (fragen)",
+      "src/modules/ln/components/EintragKarte.jsx:237 (klaerungenFuer, fil existant)"
+     ],
+     "schwelle": "LN eingereicht dont l'effectif ou les heures diffèrent du plan de la Schicht, sans fil ouvert sur la même ref",
+     "sichtbar": "la cloche de l'Einsatzleitung et le fil sur la carte (« wartet auf die Einsatzleitung »)",
+     "zurueck": "klaerungRepository.abschliessen avec « gegenstandslos »",
+     "brancher": "règle de comparaison + appel de klaerungRepository.fragen au niveau ≥ 4 du bereich leistung"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "lnb pose la question à la main ; l'Einsatzleitung reçoit la cloche",
+     "pfad": "src/modules/ln/klaerung.js:108"
+    },
+    "ref": "ln",
+    "regler": "selbststaendigkeit_bereich « leistung » (domaine) — lu (autopilot_stufen_lesen) mais aucun lecteur ln"
+   }
+  },
+  {
+   "id": "ln.klaerungAbschliessen",
+   "titre_de": "Klärung mit finaler Entscheidung abschließen",
+   "fichier_ligne": "src/modules/ln/components/EintragKarte.jsx:267",
+   "appels": [
+    "src/modules/ln/components/EintragKarte.jsx:267"
+   ],
+   "autres_lieux": [],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:lnklaerung (status abgeschlossen, entscheidung)"
+    },
+    {
+     "art": "cloche",
+     "cible": "dispo:einsatzleiter ln-klaerung-zu:<id> (klaerung.js:156)"
+    }
+   ],
+   "ecran": "eintragKarte src/modules/ln/components/EintragKarte.jsx:254",
+   "bouton": "« Abschließen » (aussi « ↩ Korrigieren » d'un fil clos)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "lnb",
+   "droit": "src/modules/ln/klaerung.js:177 torWache('ln') → src/lib/roles.js:1159",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/ln/klaerung.js:156",
+     "quoi": "« Klärung abgeschlossen » à dispo:einsatzleiter ; question/réponse retirées (zieheZurueck)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/ln/klaerung.js:155",
+     "quoi": "ln/klaerung_abgeschlossen vorher/nachher",
+     "devrait": false
+    }
+   ],
+   "doutes": "La correction d'un fil clos réécrit la décision (klaerung.js:149-152) ; aucun statut gardé côté repository.",
+   "ereignis": {
+    "art": "db",
+    "was": "state:lnklaerung status beantwortet (réponse de l'Einsatzleitung)",
+    "erkannt": null,
+    "brancher": "lecture des fils beantwortet à l'ouverture du LN-Management (klaerungRepository.liste, LnManagementView.jsx:265) et cloche à lnb si la réponse attend sa clôture"
+   },
+   "signal_aus": "cloche ln_klaerung « Klärung abgeschlossen » (src/modules/ln/klaerung.js:156) + Verlauf klaerung_abgeschlossen",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/ln/klaerung.js:146",
+      "src/modules/ln/components/EintragKarte.jsx:243 (antwort)"
+     ],
+     "schwelle": "fil beantwortet depuis plus de 2 jours ouvrés sans clôture : clore avec la réponse comme décision (« übernommen »)",
+     "sichtbar": "Verlauf klaerung_abgeschlossen et cloche à l'Einsatzleitung",
+     "zurueck": "« ↩ Korrigieren » (EintragKarte.jsx:273) sous darfEntscheidungZurueck"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "lnb clôt à la main ; l'Einsatzleitung est prévenue",
+     "pfad": "src/modules/ln/klaerung.js:156"
+    },
+    "ref": "ln",
+    "regler": "selbststaendigkeit_bereich « leistung » (domaine), non appliqué"
+   }
+  },
+  {
+   "id": "ln.erloesZuordnen",
+   "titre_de": "Rechnungsnummer der Schicht zuordnen (Erlös)",
+   "fichier_ligne": "src/modules/ln/components/ErloesSchirm.jsx:66",
+   "appels": [
+    "src/modules/ln/components/ErloesSchirm.jsx:66",
+    "src/modules/ln/erloesSchichtRepository.js:38",
+    "src/modules/ln/erloesSchichtRepository.js:39"
+   ],
+   "autres_lieux": [],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:erloeszuordnung via erloesSchichtRepository.zuordnen"
+    }
+   ],
+   "ecran": "ErloesSchirm src/modules/ln/components/ErloesSchirm.jsx:94 (LnManagementView.jsx:811 seg rechnung ; StatistikBereich.jsx:2156)",
+   "bouton": "sélecteur « Rechnung (Schicht) » ou « Zuordnen » (ErloesMehrfach.jsx:52)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "lnb",
+   "droit": "src/modules/ln/components/ErloesSchirm.jsx:50 darfSchreiben('erloes_zuordnung') → src/lib/roles.js:1374 (master, chefin, statistiker, lnb) ; porte src/modules/ln/erloesSchichtRepository.js:67 torWache('erloes_zuordnung')",
+   "peutAussi": [
+    "statistiker",
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "toast",
+     "ou": "src/modules/ln/components/ErloesSchirm.jsx:67",
+     "quoi": "« Rechnung der Schicht zugeordnet »",
+     "devrait": false
+    }
+   ],
+   "doutes": "Profil : statistiker et lnb sont tous deux dans la liste ; lnb retenu car l'écran est ici celui du LN-Management.",
+   "ereignis": {
+    "art": "db",
+    "was": "nouvelle ligne du Rechnungsausgang (rechnreg) dont l'Objekt porte l'A-Nr. d'une Schicht sans numéro",
+    "erkannt": null,
+    "brancher": "vorschlaegeFuerSchicht (registerV5.js) appelé à l'import du registre, et pas seulement à l'écran"
+   },
+   "signal_aus": "aucun (toast local) ; Verlauf au repository (erloesSchichtRepository.js)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/ln/components/ErloesMehrfach.jsx:97 (vorschlaegeFuerSchicht)",
+      "src/modules/ln/components/ErloesSchirm.jsx:51 (ausgangNummern)"
+     ],
+     "schwelle": "une seule facture du Rechnungsausgang porte l'A-Nr. de la Schicht et la Schicht n'a pas encore de numéro",
+     "sichtbar": "la puce Nr. sur la Schicht et une cloche groupée par jour à lnb/statistiker",
+     "zurueck": "× sur la puce → entfernen avec Begründung (ErloesSchirm.jsx:69-73)",
+     "brancher": "même schéma que geldAutopilotLauf1214 (porte existante exécutée seule, réservation serveur geld_autopilot_vormerken) ; supabase/migrations/20261214160100_geld_autopilot_lot2.sql:9-10 exclut aujourd'hui cette Zuordnung"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "l'écran propose les numéros de même A-Nr., l'humain pose",
+     "pfad": "src/modules/ln/components/ErloesMehrfach.jsx:97"
+    },
+    "2": {
+     "tut": "proposition prête",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "poser après Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "poser seul",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "apprendre",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "ref": "keiner",
+    "regler": "aucun pour ce geste (le bereich « geld » existe, lu par geld_autopilot_darf, supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:80, mais pas pour l'Erlös) — granularité domaine"
+   }
+  },
+  {
+   "id": "ln.erloesEntfernen",
+   "titre_de": "Rechnungsnummer von der Schicht entfernen",
+   "fichier_ligne": "src/modules/ln/components/ErloesSchirm.jsx:73",
+   "appels": [
+    "src/modules/ln/components/ErloesSchirm.jsx:73",
+    "src/modules/ln/erloesSchichtRepository.js:56",
+    "src/modules/ln/erloesSchichtRepository.js:57"
+   ],
+   "autres_lieux": [],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:erloeszuordnung via erloesSchichtRepository.entfernen"
+    }
+   ],
+   "ecran": "ErloesSchirm src/modules/ln/components/ErloesSchirm.jsx:69",
+   "bouton": "« — keine — » ou × sur la puce, puis « Entfernen » avec Begründung",
+   "declencheur": "clic",
+   "suivants": [
+    "ln.erloesZuordnen"
+   ],
+   "profil": "lnb",
+   "droit": "src/modules/ln/components/ErloesSchirm.jsx:50 → src/lib/roles.js:1374 ; porte src/modules/ln/erloesSchichtRepository.js:67 torWache('erloes_zuordnung')",
+   "peutAussi": [
+    "statistiker",
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "toast",
+     "ou": "src/modules/ln/components/ErloesSchirm.jsx:74",
+     "quoi": "« Rechnung von der Schicht entfernt »",
+     "devrait": false
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "db",
+    "was": "facture stornée dans le Rechnungsausgang (isRegStorno) encore posée sur une Schicht",
+    "erkannt": "src/modules/ln/components/ErloesMehrfach.jsx:72 (affichage « storniert » seulement)",
+    "brancher": "à l'import du registre, détecter les numéros storniert posés et prévenir lnb"
+   },
+   "signal_aus": "aucun (toast) ; Verlauf au repository",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/ln/components/ErloesMehrfach.jsx:72"
+     ],
+     "schwelle": "numéro storniert dans le registre",
+     "sichtbar": "puce retirée et ligne au Verlauf avec la raison « storniert »",
+     "zurueck": "ln.erloesZuordnen du même numéro"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "affiche « storniert » sur la puce",
+     "pfad": "src/modules/ln/components/ErloesMehrfach.jsx:75"
+    },
+    "2": {
+     "tut": "proposer le retrait",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "retirer après Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "retirer seul",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "apprendre",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   }
+  },
+  {
+   "autres_lieux": [],
+   "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré)",
+   "declencheur": "clic",
+   "profil": "lnb",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "peutAussi": [
+    "teamleiter",
+    "einsatzleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "master",
+    "chefin"
+   ],
+   "doutes": "Clôture purement documentaire (ni Freigabe ni Monatsabschluss, l.1159) ; le compte envoyé est celui de la semaine ISO entière (abschlussDeck l.320).",
+   "id": "ln.postfachKwSchliessen",
+   "titre_de": "Woche dokumentarisch abschließen (LN-Postfach)",
+   "fichier_ligne": "src/modules/ln/components/LnPostfach.jsx:445",
+   "appels": [
+    "src/modules/ln/components/LnPostfach.jsx:445"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:lnpostfach.kwAbschluesse (lnPostfachRepository.kwSchliessen)"
+    },
+    {
+     "art": "cloche",
+     "cible": "dispo:<profil avec vue ln> ln_kw_geschlossen"
+    }
+   ],
+   "bouton": "« Woche dokumentarisch abschließen »",
+   "suivants": [
+    "ln.postfachKwOeffnen"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/ln/postfachRepository.js:219",
+     "quoi": "ln_kw_dokumentarisch_geschlossen",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/ln/postfachRepository.js:224",
+     "quoi": "« Woche dokumentarisch abgeschlossen » à chaque profil qui voit ln",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "frist",
+    "was": "fin de la KW (dimanche) avec kwSchliessbar(abschlussDeck).moeglich — toutes les attentes couvertes ou exceptées",
+    "erkannt": "src/modules/ln/components/LnPostfach.jsx:324 (kwSchliessbar, à l'écran seulement)",
+    "brancher": "cron hebdomadaire (lundi matin) qui calcule kwSchliessbar sur la semaine passée et appelle kwSchliessen"
+   },
+   "signal_aus": "Verlauf ln_kw_dokumentarisch_geschlossen (postfachRepository.js:219) + cloche ln_kw_geschlossen (postfachRepository.js:224)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "cron",
+     "liest": [
+      "src/modules/ln/components/LnPostfach.jsx:320 (abschlussDeck)",
+      "src/modules/ln/components/LnPostfach.jsx:324 (kwSchliessbar)",
+      "src/modules/ln/postfachRepository.js:177"
+     ],
+     "schwelle": "KW écoulée et schliessbar.moeglich === true (offen = 0 hors ausnahmen)",
+     "sichtbar": "la cloche ln_kw_geschlossen aux profils ln et le Verlauf",
+     "zurueck": "ln.postfachKwOeffnen (« Woche wieder öffnen » avec Grund)",
+     "brancher": "job pg_cron ou passage au chargement du Postfach sous niveau ≥ 4 du bereich leistung"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la clôture se fait à la main ; la cloche part ensuite",
+     "pfad": "src/modules/ln/postfachRepository.js:224"
+    },
+    "ref": "ln",
+    "regler": "selbststaendigkeit_bereich « leistung » (domaine) — lu (autopilot_stufen_lesen) mais aucun lecteur ln : niveaux 2–4 sans effet (référence ln)"
+   }
+  },
+  {
+   "autres_lieux": [],
+   "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré)",
+   "declencheur": "clic",
+   "profil": "lnb",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "peutAussi": [
+    "teamleiter",
+    "einsatzleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "master",
+    "chefin"
+   ],
+   "doutes": "",
+   "id": "ln.postfachKwOeffnen",
+   "titre_de": "Wochenabschluss wieder öffnen",
+   "fichier_ligne": "src/modules/ln/components/LnPostfach.jsx:490",
+   "appels": [
+    "src/modules/ln/components/LnPostfach.jsx:490"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:lnpostfach.kwAbschluesse[].wiedereroeffnetAm"
+    },
+    {
+     "art": "cloche",
+     "cible": "dispo:<profil ln> (postfachRepository.js:273)"
+    }
+   ],
+   "bouton": "« Woche wieder öffnen » (Grund obligatoire)",
+   "suivants": [
+    "ln.postfachKwSchliessen"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/ln/postfachRepository.js:268",
+     "quoi": "ln_kw_wieder_geoeffnet",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/ln/postfachRepository.js:273",
+     "quoi": "réouverture annoncée aux profils ln",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "pièce tardive, réaffectation ou correction sur une KW close (kwNachpruefung.noetig)",
+    "erkannt": "src/modules/ln/components/LnPostfach.jsx:473 (kwNachpruefung, affiché l.1130)",
+    "brancher": "même calcul hors écran, à chaque dépôt/Zuordnung, qui pose une cloche « erneut zu prüfen »"
+   },
+   "signal_aus": "Verlauf ln_kw_wieder_geoeffnet + cloche (postfachRepository.js:273)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/ln/components/LnPostfach.jsx:473 (kwNachpruefung)"
+     ],
+     "schwelle": "nachpruefung.noetig === true sur une KW close",
+     "sichtbar": "cloche aux profils ln avec les raisons (gruende)",
+     "zurueck": "ln.postfachKwSchliessen de nouveau"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "l'écran montre « Nach dem Abschluss erneut zu prüfen » ; lnb rouvre",
+     "pfad": "src/modules/ln/components/LnPostfach.jsx:1130"
+    },
+    "ref": "ln",
+    "regler": "selbststaendigkeit_bereich « leistung » (domaine) — lu (autopilot_stufen_lesen) mais aucun lecteur ln : niveaux 2–4 sans effet (référence ln)"
+   }
+  },
+  {
+   "autres_lieux": [],
+   "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré)",
+   "declencheur": "clic",
+   "profil": "lnb",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "peutAussi": [
+    "teamleiter",
+    "einsatzleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "master",
+    "chefin"
+   ],
+   "doutes": "La cloche va aux profils qui voient ln, pas au Sakra qui doit fournir le LN : la réclamation (anfrageRepository.anfordern) reste un geste séparé.",
+   "id": "ln.postfachErwartungBestaetigen",
+   "titre_de": "Erwartung (bestätigte Leistung) bestätigen",
+   "fichier_ligne": "src/modules/ln/components/LnPostfach.jsx:478",
+   "appels": [
+    "src/modules/ln/components/LnPostfach.jsx:478"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:lnpostfach.erwartungen (managerEntscheidung bestaetigt)"
+    },
+    {
+     "art": "cloche",
+     "cible": "dispo:<profil ln> ln_erwartung_bestaetigt"
+    }
+   ],
+   "bouton": "« Erwartung bestätigen »",
+   "suivants": [
+    "ln.postfachKwSchliessen",
+    "ln.postfachAusnahmeSetzen"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/ln/postfachRepository.js:316",
+     "quoi": "ln_erwartung_bestaetigt",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/ln/postfachRepository.js:321",
+     "quoi": "« Leistungsnachweis erwartet »",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "Schicht planifiée passée sans constat de Durchführung (stand ZU_BESTAETIGEN)",
+    "erkannt": "src/modules/ln/components/LnPostfach.jsx:235 (useAssistentMelden ln_postfach_radar → file du Zwilling, sous zwilling:ein_zustand_1213)",
+    "brancher": ""
+   },
+   "signal_aus": "Verlauf ln_erwartung_bestaetigt (postfachRepository.js:316) + cloche (postfachRepository.js:321)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/ln/components/LnPostfach.jsx:227 (postfachRechnen : erwartungen, BESTAETIGT_DURCH)",
+      "src/modules/ln/components/LnPostfach.jsx:1080"
+     ],
+     "schwelle": "Schicht non stornée dont la date est passée et dont un Zeitbefund/Ist existe → attendre un LN",
+     "sichtbar": "« Vom Manager bestätigt » remplacé par « automatisch bestätigt » + cloche",
+     "zurueck": "ln.postfachErwartungZuruecknehmen (Grund)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la file du Zwilling reçoit le constat « prestation confirmée sans LN » ; lnb confirme",
+     "pfad": "src/modules/ln/components/LnPostfach.jsx:235"
+    },
+    "ref": "ln",
+    "regler": "selbststaendigkeit_bereich « leistung » (domaine) — lu (autopilot_stufen_lesen) mais aucun lecteur ln : niveaux 2–4 sans effet (référence ln)"
+   }
+  },
+  {
+   "autres_lieux": [],
+   "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré)",
+   "declencheur": "clic",
+   "profil": "lnb",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "peutAussi": [
+    "teamleiter",
+    "einsatzleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "master",
+    "chefin"
+   ],
+   "doutes": "",
+   "id": "ln.postfachErwartungZuruecknehmen",
+   "titre_de": "Bestätigung einer Erwartung zurücknehmen",
+   "fichier_ligne": "src/modules/ln/components/LnPostfach.jsx:481",
+   "appels": [
+    "src/modules/ln/components/LnPostfach.jsx:481"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:lnpostfach.erwartungen (retrait)"
+    },
+    {
+     "art": "cloche",
+     "cible": "postfachRepository.js:368"
+    }
+   ],
+   "bouton": "« Bestätigung zurücknehmen »",
+   "suivants": [],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/ln/postfachRepository.js:360",
+     "quoi": "ln_erwartung_zurueckgenommen",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/ln/postfachRepository.js:368",
+     "quoi": "retrait annoncé aux profils ln",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "Schicht confirmée puis annulée ou sortie du plan (rechnung.erw.entfallen)",
+    "erkannt": "src/modules/ln/components/LnPostfach.jsx:1118 (liste « entfallen », affichage)",
+    "brancher": "à la lecture du plan, retirer d'office la confirmation d'une Schicht entfallen"
+   },
+   "signal_aus": "Verlauf ln_erwartung_zurueckgenommen + cloche (postfachRepository.js:368)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/ln/components/LnPostfach.jsx:1118 (rechnung.erw.entfallen)"
+     ],
+     "schwelle": "Schicht storniert ou disparue du plan après confirmation",
+     "sichtbar": "ligne « entfallen » et Verlauf",
+     "zurueck": "ln.postfachErwartungBestaetigen"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "affiche les confirmations entfallen ; lnb retire",
+     "pfad": "src/modules/ln/components/LnPostfach.jsx:1118"
+    },
+    "ref": "ln",
+    "regler": "selbststaendigkeit_bereich « leistung » (domaine) — lu (autopilot_stufen_lesen) mais aucun lecteur ln : niveaux 2–4 sans effet (référence ln)"
+   }
+  },
+  {
+   "autres_lieux": [],
+   "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré)",
+   "declencheur": "clic",
+   "profil": "lnb",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "peutAussi": [
+    "teamleiter",
+    "einsatzleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "master",
+    "chefin"
+   ],
+   "doutes": "Une Ausnahme permet de clore la semaine sans LN : la Geschäftsführung n'en est pas prévenue (devrait : cloche chefin).",
+   "id": "ln.postfachAusnahmeSetzen",
+   "titre_de": "Ausnahme für eine Erwartung nennen",
+   "fichier_ligne": "src/modules/ln/components/LnPostfach.jsx:484",
+   "appels": [
+    "src/modules/ln/components/LnPostfach.jsx:484"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:lnpostfach.ausnahmen"
+    }
+   ],
+   "bouton": "« Ausnahme nennen »",
+   "suivants": [
+    "ln.postfachKwSchliessen"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/ln/postfachRepository.js:404",
+     "quoi": "ln_ausnahme_gesetzt",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/ln/components/LnPostfach.jsx:1106",
+     "quoi": "aucune cloche : l'exception n'est vue que par lnb",
+     "devrait": true
+    }
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "attente bestätigt non couverte en fin de KW (stand LN_FEHLT)",
+    "erkannt": "src/modules/ln/components/LnPostfach.jsx:1079 (stand affiché)",
+    "brancher": "règle par Kunde (nachweisPflichtig faux, Periodizität) qui propose l'Ausnahme"
+   },
+   "signal_aus": "Verlauf ln_ausnahme_gesetzt (postfachRepository.js:404) ; aucune cloche",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/ln/components/LnPostfach.jsx:1079",
+      "src/modules/ln/components/LnPostfach.jsx:1052 (LN_EINHEIT_REGEL)"
+     ],
+     "schwelle": "Kunde dont la règle d'unité ne demande pas de LN pour cette Schicht",
+     "sichtbar": "puce « Ausnahme » avec le motif automatique + cloche à chefin",
+     "zurueck": "ln.postfachAusnahmeZuruecknehmen"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "aucun signal ; seule la puce Ausnahme",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "ref": "ln",
+    "regler": "selbststaendigkeit_bereich « leistung » (domaine) — lu (autopilot_stufen_lesen) mais aucun lecteur ln : niveaux 2–4 sans effet (référence ln)"
+   }
+  },
+  {
+   "autres_lieux": [],
+   "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré)",
+   "declencheur": "clic",
+   "profil": "lnb",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "peutAussi": [
+    "teamleiter",
+    "einsatzleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "master",
+    "chefin"
+   ],
+   "doutes": "",
+   "id": "ln.postfachAusnahmeZuruecknehmen",
+   "titre_de": "Ausnahme zurücknehmen",
+   "fichier_ligne": "src/modules/ln/components/LnPostfach.jsx:487",
+   "appels": [
+    "src/modules/ln/components/LnPostfach.jsx:487"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:lnpostfach.ausnahmen (retrait)"
+    }
+   ],
+   "bouton": "« Ausnahme zurücknehmen »",
+   "suivants": [],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/ln/postfachRepository.js:434",
+     "quoi": "ln_ausnahme_zurueckgenommen",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "un LN arrive et couvre une attente exceptée",
+    "erkannt": null,
+    "brancher": "à la Zuordnung d'un LN, retirer l'Ausnahme devenue inutile"
+   },
+   "signal_aus": "Verlauf ln_ausnahme_zurueckgenommen (postfachRepository.js:434)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/ln/components/LnPostfach.jsx:1090 (e.deckende)"
+     ],
+     "schwelle": "e.ausnahme et e.deckende.length > 0",
+     "sichtbar": "Verlauf",
+     "zurueck": "ln.postfachAusnahmeSetzen"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "lnb retire à la main ; Verlauf seulement",
+     "pfad": "src/modules/ln/postfachRepository.js:434"
+    },
+    "ref": "ln",
+    "regler": "selbststaendigkeit_bereich « leistung » (domaine) — lu (autopilot_stufen_lesen) mais aucun lecteur ln : niveaux 2–4 sans effet (référence ln)"
+   }
+  },
+  {
+   "autres_lieux": [],
+   "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:614 (ligne d'un dossier, onglet Zu tun)",
+   "declencheur": "clic",
+   "profil": "lnb",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "peutAussi": [
+    "teamleiter",
+    "einsatzleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "master",
+    "chefin"
+   ],
+   "doutes": "Les tâches n'ont aucune échéance (KEINE_FRIST, l.621) : la priorité calculée ne s'élève jamais seule avec le temps.",
+   "id": "ln.postfachPrioritaetSetzen",
+   "titre_de": "Priorität einer Postfach-Aufgabe setzen",
+   "fichier_ligne": "src/modules/ln/components/LnPostfach.jsx:494",
+   "appels": [
+    "src/modules/ln/components/LnPostfach.jsx:494"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:lnpostfach.prioritaeten"
+    }
+   ],
+   "bouton": "« Priorität ändern » → « Priorität setzen »",
+   "suivants": [],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/ln/postfachRepository.js:469",
+     "quoi": "ln_prioritaet_gesetzt",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "frist",
+    "was": "tâche de la file unique ouverte depuis N jours",
+    "erkannt": null,
+    "brancher": "postfachAufgaben (postfachFile.js) avec une Frist et une montée de priorité datée"
+   },
+   "signal_aus": "Verlauf ln_prioritaet_gesetzt (postfachRepository.js:469)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/ln/components/LnPostfach.jsx:257 (postfachAufgaben)"
+     ],
+     "schwelle": "tâche normal ouverte depuis plus de 5 jours ouvrés → hoch",
+     "sichtbar": "puce « Priorität hoch » avec la raison « Alter »",
+     "zurueck": "ln.postfachPrioritaetSetzen à la main (quelle manager prime)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la priorité calculée s'affiche ; lnb la change",
+     "pfad": "src/modules/ln/components/LnPostfach.jsx:615"
+    },
+    "ref": "ln",
+    "regler": "selbststaendigkeit_bereich « leistung » (domaine) — lu (autopilot_stufen_lesen) mais aucun lecteur ln : niveaux 2–4 sans effet (référence ln)"
+   }
+  },
+  {
+   "id": "ln.lnwAkteAnlegen",
+   "titre_de": "Akte für die Baustelle anlegen (LNW-Vorbereitung)",
+   "fichier_ligne": "src/modules/ln/components/LnwTab.jsx:292",
+   "appels": [
+    "src/modules/ln/components/LnwTab.jsx:292"
+   ],
+   "autres_lieux": [],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "state:akten (AKTEN_KEY) via aktenRepository.konsolidieren"
+    }
+   ],
+   "ecran": "LnwTab src/modules/ln/components/LnwTab.jsx:462 (LnManagementView.jsx:699, onglet lnw)",
+   "bouton": "« Akte anlegen »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "lnb",
+   "droit": "src/modules/ln/components/LnwTab.jsx:285 darfSchreiben('akte') ; porte src/modules/projekte/repository.js:259 → src/lib/roles.js:1586 (akte : tous les profils sauf qm)",
+   "peutAussi": [
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "toast",
+     "ou": "src/modules/ln/components/LnwTab.jsx:300",
+     "quoi": "« Akte angelegt: <Nr> »",
+     "devrait": false
+    },
+    {
+     "type": "toast",
+     "ou": "src/modules/ln/components/LnwTab.jsx:296",
+     "quoi": "plusieurs Akten touchées : « ein Mensch entscheidet » — personne n'est prévenu",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le cas mehrdeutig s'arrête sur un toast local : aucune cloche ne part vers le projektmanager qui tient le registre des Akten.",
+   "ereignis": {
+    "art": "db",
+    "was": "Baustelle du plan avec personnes planifiées et sans Akte (checklisteAbgleich().akte null)",
+    "erkannt": "src/modules/ln/components/LnwTab.jsx:462 (affichage « noch keine Akte »)",
+    "brancher": "contrôle à l'enregistrement du Wochenplan : Kasten nommé/A-Nr. sans Akte → konsolidieren"
+   },
+   "signal_aus": "toast local seulement (LnwTab.jsx:300) ; la trace est au repository projekte",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/ln/components/LnwTab.jsx:272 (checklisteAbgleich)",
+      "src/modules/ln/components/LnwTab.jsx:150 (gruppeAusBaustelleKey)"
+     ],
+     "schwelle": "grappe avec nom ou A-Nr./Projekt-Nr., au moins une personne planifiée, aucune Akte et konsolidieren non mehrdeutig",
+     "sichtbar": "numéro d'Akte au Leitfaden (pas 2 coché) + cloche « Akte angelegt »",
+     "zurueck": "le registre des Akten (module projekte) ; mehrdeutig → reste humain avec cloche au projektmanager"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "le Leitfaden montre l'Akte manquante ; lnb clique",
+     "pfad": "src/modules/ln/components/LnwTab.jsx:462"
+    },
+    "2": {
+     "tut": "proposer l'Akte",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "créer après Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "créer seul",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "apprendre",
+     "pfad": "Regler ohne Wirkung (stand.js:100)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (ancre ^akte… hors liste zwilling_autopilot_projekte : à confirmer) — aucun lecteur pour ce geste"
+   }
+  },
+  {
+   "id": "ln.nachtragAbrechnen",
+   "titre_de": "Genehmigten Nachtrag abrechnen (Rechnungs-Nr.)",
+   "fichier_ligne": "src/modules/ln/components/NachtraegeAbrechenbar.jsx:38",
+   "appels": [
+    "src/modules/ln/components/NachtraegeAbrechenbar.jsx:38"
+   ],
+   "autres_lieux": [],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "state:nachtraege (status abgerechnet, rechnungNr) via projekteRepository.nachtragAbrechnen → nachtragStatus"
+    }
+   ],
+   "ecran": "NachtraegeAbrechenbar src/modules/ln/components/NachtraegeAbrechenbar.jsx:53 (LnManagementView.jsx:808, onglet rechnung)",
+   "bouton": "« € abrechnen … » puis « abgerechnet »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "lnb",
+   "droit": "src/modules/ln/components/NachtraegeAbrechenbar.jsx:27 darfSchreiben('ln') ; porte src/modules/projekte/repository.js:844 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "toast",
+     "ou": "src/modules/ln/components/NachtraegeAbrechenbar.jsx:40",
+     "quoi": "« Nachtrag abgerechnet … Rechnung … »",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/repository.js:842",
+     "quoi": "trace de nachtragStatus (abgerechnet)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Étape finale sans retour (« endgültig ») : une erreur de numéro se corrige par la GF au Verlauf.",
+   "ereignis": {
+    "art": "signal",
+    "was": "Nachtrag passé genehmigt (cloche nachtrag_abrechenbar)",
+    "erkannt": "src/modules/projekte/repository.js:743 (cloche nachtrag_abrechenbar à dispo:lnb) ; câble Zwilling R11 src/lib/zwilling/drahtVorschlaege.js:175",
+    "brancher": ""
+   },
+   "signal_aus": "Verlauf du statut abgerechnet (nachtragStatus, projekte/repository.js:842) ; aucune cloche vers le Projektmanager",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/ln/components/NachtraegeAbrechenbar.jsx:22 (nachtraege genehmigt)",
+      "src/modules/ln/components/RechnungAbgleich.jsx:1 (Rechnungsausgang)"
+     ],
+     "schwelle": "une seule ligne du Rechnungsausgang porte le numéro ou l'objet du Nachtrag (Nr., betrag égal) — sinon reste humain",
+     "sichtbar": "le Nachtrag passe abgerechnet avec la Rechnungs-Nr. ; cloche à lnb et au projektmanager",
+     "zurueck": "aucun retour dans le circuit (final) : correction par la GF au Verlauf",
+     "brancher": "rapprochement Nachtrag ↔ Rechnungsausgang à l'import du registre, sous niveau ≥ 4 du bereich leistung (ou geld)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la cloche nachtrag_abrechenbar mène lnb à la liste",
+     "pfad": "src/modules/projekte/repository.js:743"
+    },
+    "ref": "ln",
+    "regler": "selbststaendigkeit_bereich « leistung » (domaine), non appliqué"
+   }
+  },
+  {
+   "id": "ln.zahlungseingangSetzen",
+   "titre_de": "Zahlungseingang einer Rechnung erfassen",
+   "fichier_ligne": "src/modules/ln/components/ZahlungseingangFeld.jsx:21",
+   "appels": [
+    "src/modules/ln/components/ZahlungseingangFeld.jsx:21"
+   ],
+   "autres_lieux": [],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "state:rechnungzuordnung (bezahltAm) via rechnungRepository.bezahltSetzen"
+    }
+   ],
+   "ecran": "ZahlungseingangFeld dans RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:493 (onglet Rechnungen)",
+   "bouton": "« 💶 Zahlungseingang » (ou ↩ pour retirer)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "lnb",
+   "droit": "src/modules/ln/rechnungRepository.js:425 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; écran darfSchreiben passé par LnManagementView.jsx:810",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "toast",
+     "ou": "src/modules/ln/components/ZahlungseingangFeld.jsx:22",
+     "quoi": "« Zahlungseingang erfasst · Nr · Datum »",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/ln/components/ZahlungseingangFeld.jsx:21",
+     "quoi": "aucune cloche : la Geschäftsführung n'apprend pas l'encaissement",
+     "devrait": true
+    }
+   ],
+   "doutes": "Sous AUS de rechnung:bezahlt_1130 la porte refuse (BEZAHLT_AUS) et le champ n'est pas monté.",
+   "ereignis": {
+    "art": "db",
+    "was": "ligne du Rechnungsausgang importée avec Offen = 0 / Eingegangen = Netto (rechnreg.rows)",
+    "erkannt": null,
+    "brancher": "à l'import du registre (RechnungsausgangImport / Lexoffice), comparer offen et poser bezahltAm ; Lexoffice traité comme le reste"
+   },
+   "signal_aus": "trace du repository (rechnungRepository.js:416) ; aucune cloche",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/ln/components/RechnungAbgleich.jsx:473 (e.reg.offen)",
+      "src/modules/ln/components/ErloesMehrfach.jsx:72 (statut du registre)"
+     ],
+     "schwelle": "Rechnung confirmée et registre offen ≤ 0,005 € avec date d'encaissement connue",
+     "sichtbar": "pastille « bezahlt <date> » + cloche groupée à chefin/lnb",
+     "zurueck": "↩ (bezahltSetzen datum vide, ZahlungseingangFeld.jsx:28)",
+     "brancher": "lecteur du registre/Lexoffice sous niveau ≥ 4 (bereich geld ou leistung)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "lnb saisit la date à la main",
+     "pfad": "src/modules/ln/components/ZahlungseingangFeld.jsx:32"
+    },
+    "2": {
+     "tut": "proposer la date du registre",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "poser après Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "poser seul à l'import",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "apprendre",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "ref": "keiner",
+    "regler": "aucun pour ce geste (bereich « geld » lu par geld_autopilot_darf, mais pas ici)"
+   }
+  },
+  {
+   "id": "ln.phaseSetzen",
+   "titre_de": "Phase eines LN-Dossiers setzen (Entwurf, Rückgabe erhalten, In Korrektur, Archiviert)",
+   "fichier_ligne": "src/modules/ln/dossierRepository.js:191",
+   "appels": [
+    "src/modules/ln/dossierRepository.js:191",
+    "src/modules/ln/dossierRepository.js:193",
+    "src/modules/ln/dossierRepository.js:201",
+    "src/modules/ln/dossierRepository.js:208"
+   ],
+   "autres_lieux": [
+    "src/legacy/App.jsx:14832 (onPhaseSetzen)",
+    "src/modules/ln/components/LnDossier.jsx:187 (phaseAufAlleTage)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:ln[<tag|bi|d>].phase (+ phaseVon, phaseTs, phaseGrund, korrekturFrist)"
+    }
+   ],
+   "ecran": "LnDossier src/modules/ln/components/LnDossier.jsx:537",
+   "bouton": "« Phase setzen »",
+   "declencheur": "clic",
+   "suivants": [
+    "ln.phaseZuruecknehmen"
+   ],
+   "profil": "lnb",
+   "droit": "src/modules/ln/dossierRepository.js:256 torWache('ln') → src/lib/roles.js:1159 (master, chefin, lnb)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/ln/dossierRepository.js:193",
+     "quoi": "ln_phase_gesetzt (vorher/nachher/grund)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/ln/dossierRepository.js:201",
+     "quoi": "ln-phase:<key> à dispo:lnb (wichtig si rueckgabe_erhalten)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/ln/dossierRepository.js:208",
+     "quoi": "à l'émetteur sous ln:in_korrektur_glocke_1130 (AUS) : reprise, motif, Frist",
+     "devrait": true
+    }
+   ],
+   "doutes": "La cloche ln-phase va à dispo:lnb, c'est-à-dire à celui qui vient d'agir ; l'émetteur n'est prévenu que sous la clé AUS. Une phase par jour : N jours = N écritures, N Verlauf, N cloches (même id par jour).",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "dossier accepté depuis X jours (archiviert), rec abgelehnt (in_korrektur), retour signé reçu dans le Postfach (rueckgabe_erhalten)",
+    "erkannt": null,
+    "brancher": "postfachRepository (réception) et managementRepository.ablehnen pourraient proposer la phase ; aucune détection aujourd'hui"
+   },
+   "signal_aus": "Verlauf ln_phase_gesetzt + cloche ln-phase:<key>",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/ln/dossier.js:315 (dossierStatusMitBox)",
+      "src/modules/ln/dossier.js:179 (uebergangErlaubt)",
+      "src/modules/ln/dossierRepository.js:120 (mois du jour)"
+     ],
+     "schwelle": "archiviert : tous les jours pflichtig akzeptiert, Rechnung zugeordnet (rechnungAbgleich stand zugeordnet) et mois clos à venir ; in_korrektur : refus avec motif posé, Frist = règle du Kunde",
+     "sichtbar": "cloche groupée à lnb + Verlauf avec grund « automatisch: <règle> »",
+     "zurueck": "phaseZuruecknehmen avec Grund (dossierRepository.js:221)",
+     "brancher": "Wächter LN lisant autopilotDarf('ln') au niveau ≥ 3 ; aujourd'hui aucun lecteur"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "lnb choisit la phase et écrit le Grund",
+     "pfad": "src/modules/ln/components/LnDossier.jsx:182"
+    },
+    "2": {
+     "tut": "proposer",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "3": {
+     "tut": "exécuter après Ja",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "4": {
+     "tut": "exécuter seul, réversible",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "5": {
+     "tut": "apprendre des retours",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "ref": "ln",
+    "regler": "selbststaendigkeit_bereich « leistung » (supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, appliqué nulle part (autopilotDarf('ln') jamais appelé)"
+   }
+  },
+  {
+   "id": "ln.phaseZuruecknehmen",
+   "titre_de": "Phase eines LN-Dossiers zurücknehmen (mit Grund)",
+   "fichier_ligne": "src/modules/ln/dossierRepository.js:238",
+   "appels": [
+    "src/modules/ln/dossierRepository.js:238",
+    "src/modules/ln/dossierRepository.js:240",
+    "src/modules/ln/dossierRepository.js:244"
+   ],
+   "autres_lieux": [
+    "src/legacy/App.jsx:14833 (onPhaseZuruecknehmen)",
+    "src/modules/ln/components/LnDossier.jsx:206"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:ln[<key>] sans phase/phaseVon/phaseTs/phaseGrund/korrekturFrist"
+    }
+   ],
+   "ecran": "LnDossier src/modules/ln/components/LnDossier.jsx:540",
+   "bouton": "« Phase zurücknehmen »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "lnb",
+   "droit": "src/modules/ln/dossierRepository.js:256 torWache('ln') → src/lib/roles.js:1159",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/ln/dossierRepository.js:240",
+     "quoi": "ln_phase_zurueck avec grund",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/ln/dossierRepository.js:244",
+     "quoi": "retrait de ln-phase:<key> (et de la cloche émetteur si in_korrektur sous AN)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Correction d'une erreur humaine : reste humain par nature (Begründung obligatoire).",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "erreur constatée sur une phase posée",
+    "erkannt": null,
+    "brancher": "aucun : geste de correction"
+   },
+   "signal_aus": "Verlauf ln_phase_zurueck ; cloche retirée",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/ln/dossierRepository.js:233 (phase présente)"
+     ],
+     "schwelle": "seulement pour défaire une phase posée par l'autopilote lui-même dans la fenêtre de retour (même jour), sinon humain",
+     "sichtbar": "Verlauf grund « Rückweg Autopilot »",
+     "zurueck": "phaseSetzen à nouveau",
+     "brancher": "Rückweg du Wächter LN, à construire avec lui"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "lnb retire la phase avec Grund",
+     "pfad": "src/modules/ln/components/LnDossier.jsx:196"
+    },
+    "2": {
+     "tut": "proposer",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "3": {
+     "tut": "exécuter après Ja",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "4": {
+     "tut": "exécuter seul, réversible",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "5": {
+     "tut": "apprendre des retours",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "ref": "ln",
+    "regler": "selbststaendigkeit_bereich « leistung » (supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, appliqué nulle part (autopilotDarf('ln') jamais appelé)"
+   }
+  },
+  {
+   "id": "ln.lnAnfordern",
+   "titre_de": "Leistungsnachweis anfordern / erneut erinnern",
+   "fichier_ligne": "src/modules/ln/anfrageRepository.js:88",
+   "appels": [
+    "src/modules/ln/anfrageRepository.js:88",
+    "src/modules/ln/anfrageRepository.js:41",
+    "src/modules/ln/anfrageRepository.js:27"
+   ],
+   "autres_lieux": [
+    "src/modules/ln/hooks.js:745 (lnAnfordern)",
+    "src/modules/ln/components/LnManagementView.jsx:733"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:lnanfragen (eintrag offen, mahnungen, letzterRuf)"
+    }
+   ],
+   "ecran": "LnManagementView, carte de Baustellenbox",
+   "bouton": "« 📨 LN anfordern » / « Erneut erinnern »",
+   "declencheur": "clic",
+   "suivants": [
+    "ln.anfrageErledigen"
+   ],
+   "profil": "lnb",
+   "droit": "src/modules/ln/anfrageRepository.js:183 torWache('ln', je anfordern: 'ln_anforderung') → src/lib/roles.js:1213 (master, chefin, lnb, teamleiter)",
+   "peutAussi": [
+    "teamleiter",
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/ln/anfrageRepository.js:27",
+     "quoi": "ln_angefordert à ma:<id> de chaque destinataire (kritisch si Mahnung), id ln-anfrage:<a>:<e>",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/ln/anfrageRepository.js:41",
+     "quoi": "ln_angefordert / ln_anfrage_erinnert (Mahnung n)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Garde double : 60 s entre relances, clé clientRequestId, et anfordernEinmal côté hook. La relance automatique existe ailleurs (anfrageErinnern.js) mais seule la première demande est humaine.",
+   "ereignis": {
+    "art": "frist",
+    "was": "Schicht passée, Erwartung confirmée sans LN depuis N jours (luecken de eingangNavigation.js)",
+    "erkannt": "src/modules/ln/eingangNavigation.js:532",
+    "brancher": "un Wächter quotidien lisant luecken() et appelant anfordern pour les boxes ouvertes"
+   },
+   "signal_aus": "cloche au Sakra / à l'équipe + Verlauf",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/ln/eingangNavigation.js:532 (luecken)",
+      "src/modules/ln/anfrageRepository.js:60 (offen existante)"
+     ],
+     "schwelle": "Erwartung confirmée, non couverte ni exceptée, Schicht terminée depuis ≥ 2 jours, pas de demande ouverte de moins de 48 h",
+     "sichtbar": "cloche au Sakra + liste « angefordert » du LN-Management + Verlauf wer=Autopilot",
+     "zurueck": "erledigen({grund:'zurückgenommen'}) (anfrageRepository.js:125)",
+     "brancher": "Wächter LN sous autopilotDarf('ln') ≥ 4"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "lnb clique pour chaque box",
+     "pfad": "src/modules/ln/hooks.js:745"
+    },
+    "2": {
+     "tut": "proposer",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "3": {
+     "tut": "exécuter après Ja",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "4": {
+     "tut": "exécuter seul, réversible",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "5": {
+     "tut": "apprendre des retours",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "ref": "ln",
+    "regler": "selbststaendigkeit_bereich « leistung » (supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, appliqué nulle part (autopilotDarf('ln') jamais appelé)"
+   }
+  },
+  {
+   "id": "ln.anfrageErledigen",
+   "titre_de": "LN-Anforderung schließen (beim Eingang des LN)",
+   "fichier_ligne": "src/modules/ln/anfrageRepository.js:135",
+   "appels": [
+    "src/modules/ln/anfrageRepository.js:135"
+   ],
+   "autres_lieux": [
+    "src/modules/ln/hooks.js:827 (Upload durch LN-Management)",
+    "src/modules/ln/hooks.js:786 (aus Datencenter)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:lnanfragen status erledigt, erledigtAm, erledigtGrund"
+    }
+   ],
+   "ecran": "aucun (suite du dépôt dans LnManagementView)",
+   "bouton": "aucun",
+   "declencheur": "automatique après dépôt du LN",
+   "suivants": [],
+   "profil": "lnb",
+   "droit": "src/modules/ln/anfrageRepository.js:183 torWache('ln', je erledigen: 'ln_anforderung') → src/lib/roles.js:1213",
+   "peutAussi": [
+    "teamleiter",
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/ln/anfrageGlocke.js:27",
+     "quoi": "retrait des cloches « bitte hochladen » de chaque destinataire (tâche de fond)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/ln/anfrageRepository.js:137",
+     "quoi": "ln_anfrage_erledigt",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le dépôt par le Sakra lui-même (hooks.js:119) ne ferme pas la demande ici, seulement sa cloche (anfrageGlocke.js:58) ; la fermeture vient alors d'anfrageErinnern.js (lnAnfrageErfuellt).",
+   "ereignis": {
+    "art": "db",
+    "was": "LN déposé pour la box (state:ln)",
+    "erkannt": "src/modules/ln/hooks.js:827",
+    "brancher": "déjà branché"
+   },
+   "signal_aus": "Verlauf ln_anfrage_erledigt ; cloches retirées",
+   "auto": {
+    "klasse": "automatisch",
+    "beleg": "src/modules/ln/hooks.js:827"
+   },
+   "stufen": {
+    "1": {
+     "tut": "fermeture automatique au dépôt",
+     "pfad": "src/modules/ln/hooks.js:827"
+    },
+    "ref": "keiner",
+    "regler": "aucun : fermeture déjà automatique"
+   }
+  }
+ ],
+ "techniques": [
+  {
+   "id": "ln.tech.abgelehntEintragSchliessen",
+   "appels": [
+    "src/modules/ln/abgelehntSchliesst.js:45"
+   ],
+   "raison": "Fermeture best-effort (geprueft) de l'entrée de Koordination ln-abgelehnt:<key> quand le LN est accepté ou erhalten (managementRepository.js:344, :935), sous ln:abgelehnt_schliesst_1121 ; suite du geste d'acceptation d'un autre lot"
+  },
+  {
+   "id": "ln.tech.abrechenbarGlocke",
+   "appels": [
+    "src/modules/ln/abrechenbarGlocke.js:43",
+    "src/modules/ln/abrechenbarGlocke.js:51"
+   ],
+   "raison": "Cloche ln_abrechenbar à dispo:lnb après acceptation (hooks.js:350, :478) et son retrait quand la Rechnung est posée ou l'acceptation reprise (hooks.js:249, :371, :416) ; mécanisme partagé des gestes akzeptieren/setRechnung (hooks.js, autre lot)"
+  },
+  {
+   "id": "ln.tech.anfrageGlockenAus",
+   "appels": [
+    "src/modules/ln/anfrageGlocke.js:27",
+    "src/modules/ln/anfrageGlocke.js:58"
+   ],
+   "raison": "Retrait en tâche de fond des cloches « bitte hochladen » d'une demande close (anfrageRepository.js:135) ou après le dépôt du destinataire (hooks.js:119)"
+  }
+ ],
+ "lectures": [
+  {
+   "appels": [
+    "src/modules/ln/components/ErloesSchirm.jsx:46"
+   ],
+   "raison": "erloesSchichtRepository.list : lecture de state:erloeszuordnung pour useQuery"
+  },
+  {
+   "appels": [
+    "src/modules/ln/components/LnManagementView.jsx:265"
+   ],
+   "raison": "klaerungRepository.liste : lecture des fils de Klärung (useQuery KLAERUNG_QK)"
+  },
+  {
+   "appels": [
+    "src/modules/ln/components/LnManagementView.jsx:276"
+   ],
+   "raison": "projekteRepository.liste : lecture des Projekte pour l'onglet LNW"
+  },
+  {
+   "appels": [
+    "src/modules/ln/components/LnPostfach.jsx:175",
+    "src/modules/ln/components/LnPostfach.jsx:176"
+   ],
+   "raison": "lnPostfachRepository.list / stand : lectures (useQuery) de state:lnpostfach"
+  },
+  {
+   "appels": [
+    "src/modules/ln/components/LnPostfach.jsx:177"
+   ],
+   "raison": "registerRepository.zeiger : lecture des pointeurs du Datencenter"
+  },
+  {
+   "appels": [
+    "src/modules/ln/components/NachtraegeAbrechenbar.jsx:22"
+   ],
+   "raison": "projekteRepository.nachtraege / liste : lectures pour la liste des Nachträge abrechenbar"
+  },
+  {
+   "appels": [
+    "src/modules/ln/abgelehntSchliesst.js:42"
+   ],
+   "raison": "koordinationRepository.uebersicht : relit l'entrée avant de la fermer"
+  },
+  {
+   "appels": [
+    "src/modules/ln/dossierRepository.js:123"
+   ],
+   "raison": "abschlussRepository.istGeschlossen : serrure du mois avant pose/retrait d'une phase"
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "D2.ln.klaerung",
+   "titre_de": "Klärung zu einem LN-Eintrag stellen und abschließen",
+   "schritte": [
+    {
+     "geste": "ln.klaerungFragen",
+     "profil": "lnb",
+     "ecran": "EintragKarte (LnManagementView)"
+    },
+    {
+     "geste": "ln.klaerungAbschliessen",
+     "profil": "lnb",
+     "ecran": "EintragKarte (LnManagementView)"
+    }
+   ],
+   "weiter": [],
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « leistung » (supabase/migrations/20261214120200_autopilot_autonomie.sql:177)",
+    "granularitaet": "domaine",
+    "erbt": "toute la chaîne sous un curseur non appliqué (aucun appel autopilotDarf('ln'))"
+   },
+   "trous": [
+    "Aucune Frist ne relance une Klärung restée sans réponse (KlaerungFristChip affiche seulement)."
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "doute sur un LN reçu (pièce illisible, période)",
+    "erkannt": null,
+    "brancher": "ln_pruefscore (LnPruefPanel.jsx:75) pourrait ouvrir la Klärung"
+   },
+   "endSignal": {
+    "was": "Klärung abgeschlossen (cloche retirée, Verlauf)",
+    "beleg": "src/modules/ln/klaerung.js:156",
+    "soll": "fermeture visible par l'émetteur"
+   }
+  },
+  {
+   "id": "D2.ln.postfachWoche",
+   "titre_de": "Postfach-Woche führen: Erwartungen bestätigen, Ausnahmen, Priorität, KW schließen",
+   "schritte": [
+    {
+     "geste": "ln.postfachErwartungBestaetigen",
+     "profil": "lnb",
+     "ecran": "LnPostfach"
+    },
+    {
+     "geste": "ln.postfachErwartungZuruecknehmen",
+     "profil": "lnb",
+     "ecran": "LnPostfach"
+    },
+    {
+     "geste": "ln.postfachAusnahmeSetzen",
+     "profil": "lnb",
+     "ecran": "LnPostfach"
+    },
+    {
+     "geste": "ln.postfachAusnahmeZuruecknehmen",
+     "profil": "lnb",
+     "ecran": "LnPostfach"
+    },
+    {
+     "geste": "ln.postfachPrioritaetSetzen",
+     "profil": "lnb",
+     "ecran": "LnPostfach"
+    },
+    {
+     "geste": "ln.postfachKwSchliessen",
+     "profil": "lnb",
+     "ecran": "LnPostfach"
+    },
+    {
+     "geste": "ln.postfachKwOeffnen",
+     "profil": "lnb",
+     "ecran": "LnPostfach"
+    }
+   ],
+   "weiter": [],
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « leistung » (supabase/migrations/20261214120200_autopilot_autonomie.sql:177)",
+    "granularitaet": "domaine",
+    "erbt": "toute la chaîne sous un curseur non appliqué (aucun appel autopilotDarf('ln'))"
+   },
+   "trous": [
+    "La confirmation des Erwartungen reste manuelle alors que le plan les porte (zu_bestaetigen).",
+    "Une Ausnahme ne prévient personne (devrait : chefin)."
+   ],
+   "ereignis": {
+    "art": "frist",
+    "was": "fin de semaine : Erwartungen planifiées à confirmer",
+    "erkannt": "src/modules/ln/components/LnPostfach.jsx:235",
+    "brancher": "radar ln_postfach_radar (useAssistentMelden) détecte, n'agit pas"
+   },
+   "endSignal": {
+    "was": "KW geschlossen (Verlauf + cloche)",
+    "beleg": "src/modules/ln/postfachRepository.js:219",
+    "soll": "cloche à la chefin si des lacunes restent à la fermeture"
+   }
+  },
+  {
+   "id": "D2.ln.erloes",
+   "titre_de": "Erlös je Schicht: Rechnungsnummer zuordnen oder entfernen",
+   "schritte": [
+    {
+     "geste": "ln.erloesZuordnen",
+     "profil": "lnb",
+     "ecran": "ErloesSchirm"
+    },
+    {
+     "geste": "ln.erloesEntfernen",
+     "profil": "lnb",
+     "ecran": "ErloesSchirm"
+    }
+   ],
+   "weiter": [],
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « leistung » (supabase/migrations/20261214120200_autopilot_autonomie.sql:177)",
+    "granularitaet": "domaine",
+    "erbt": "toute la chaîne sous un curseur non appliqué (aucun appel autopilotDarf('ln'))"
+   },
+   "trous": [
+    "Leistungszeitraum/Kosten-Zuordnung exclus du Geld-Autopilot (supabase/migrations/20261214160100_geld_autopilot_lot2.sql:9-10)."
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "import du Rechnungsausgang (rechnreg)",
+    "erkannt": null,
+    "brancher": "vorschlaegeFuerSchicht à l'import"
+   },
+   "endSignal": {
+    "was": "state:erloeszuordnung + Verlauf erloes_schicht_zugeordnet",
+    "beleg": "src/modules/ln/erloesSchichtRepository.js:39",
+    "soll": "aucune cloche nécessaire ; G1/Statistik relisent"
+   }
+  },
+  {
+   "id": "D2.ln.anfordern",
+   "titre_de": "LN beim Sakra anfordern bis zum Eingang",
+   "schritte": [
+    {
+     "geste": "ln.lnAnfordern",
+     "profil": "lnb",
+     "ecran": "LnManagementView (Baustellenbox)"
+    },
+    {
+     "geste": "ln.anfrageErledigen",
+     "profil": "lnb",
+     "ecran": "LnManagementView (Baustellenbox)"
+    }
+   ],
+   "weiter": [
+    "D2.ma.lnEinreichen"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.ma.lnEinreichen",
+     "wie": "cloche ln_angefordert à ma:<id> (anfrageRepository.js:27), ziel tab antr bereich ln → SakraLnBereich",
+     "brancher": "déjà branché"
+    }
+   ],
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « leistung » (supabase/migrations/20261214120200_autopilot_autonomie.sql:177)",
+    "granularitaet": "domaine",
+    "erbt": "toute la chaîne sous un curseur non appliqué (aucun appel autopilotDarf('ln'))"
+   },
+   "trous": [
+    "Le premier anfordern est toujours un clic humain par box."
+   ],
+   "ereignis": {
+    "art": "frist",
+    "was": "Schicht sans LN (lacune confirmée)",
+    "erkannt": "src/modules/ln/eingangNavigation.js:532",
+    "brancher": "Wächter quotidien sur luecken()"
+   },
+   "endSignal": {
+    "was": "demande erledigt au dépôt",
+    "beleg": "src/modules/ln/anfrageRepository.js:135",
+    "soll": "cloche « LN eingegangen » à lnb (existe côté einreichen, autre lot)"
+   }
+  },
+  {
+   "id": "D2.ln.dossierPhase",
+   "titre_de": "Dossier-Phase setzen und zurücknehmen",
+   "schritte": [
+    {
+     "geste": "ln.phaseSetzen",
+     "profil": "lnb",
+     "ecran": "LnDossier"
+    },
+    {
+     "geste": "ln.phaseZuruecknehmen",
+     "profil": "lnb",
+     "ecran": "LnDossier"
+    }
+   ],
+   "weiter": [],
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « leistung » (supabase/migrations/20261214120200_autopilot_autonomie.sql:177)",
+    "granularitaet": "domaine",
+    "erbt": "toute la chaîne sous un curseur non appliqué (aucun appel autopilotDarf('ln'))"
+   },
+   "trous": [
+    "Archivieren jamais proposé automatiquement alors que la règle est calculable.",
+    "Cloche ln-phase envoyée à dispo:lnb, donc à l'auteur du geste."
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "dossier accepté / refus / retour signé",
+    "erkannt": null,
+    "brancher": "propositions de phase depuis dossierStatusMitBox"
+   },
+   "endSignal": {
+    "was": "phase posée sur tous les jours dus, Verlauf, cloche",
+    "beleg": "src/modules/ln/dossierRepository.js:193",
+    "soll": "cloche à l'émetteur à in_korrektur (clé ln:in_korrektur_glocke_1130 AUS)"
+   }
+  },
+  {
+   "id": "D2.ln.akte",
+   "titre_de": "LNW-Akte anlegen",
+   "schritte": [
+    {
+     "geste": "ln.lnwAkteAnlegen",
+     "profil": "lnb",
+     "ecran": "LnwTab"
+    }
+   ],
+   "weiter": [],
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « leistung » (supabase/migrations/20261214120200_autopilot_autonomie.sql:177)",
+    "granularitaet": "domaine",
+    "erbt": "toute la chaîne sous un curseur non appliqué (aucun appel autopilotDarf('ln'))"
+   },
+   "trous": [
+    "Les écritures dokumentAblage de LnwTab ne sont pas vues par l'extracteur."
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "nouveau LNW à préparer pour une Baustelle",
+    "erkannt": null,
+    "brancher": "création à l'ouverture d'un Projekt"
+   },
+   "endSignal": {
+    "was": "Akte angelegt",
+    "beleg": "src/modules/ln/components/LnwTab.jsx:292",
+    "soll": "Verlauf au repository Akte (autre lot)"
+   }
+  },
+  {
+   "id": "D2.ln.nachtragAbrechnen",
+   "titre_de": "Abrechenbaren Nachtrag abrechnen",
+   "schritte": [
+    {
+     "geste": "ln.nachtragAbrechnen",
+     "profil": "lnb",
+     "ecran": "NachtraegeAbrechenbar"
+    }
+   ],
+   "weiter": [],
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « leistung » (supabase/migrations/20261214120200_autopilot_autonomie.sql:177)",
+    "granularitaet": "domaine",
+    "erbt": "toute la chaîne sous un curseur non appliqué (aucun appel autopilotDarf('ln'))"
+   },
+   "trous": [],
+   "ereignis": {
+    "art": "db",
+    "was": "Nachtrag freigegeben et abrechenbar",
+    "erkannt": "src/modules/ln/components/NachtraegeAbrechenbar.jsx:22",
+    "brancher": "liste déjà calculée"
+   },
+   "endSignal": {
+    "was": "Nachtrag abgerechnet + cloche",
+    "beleg": "src/modules/projekte/repository.js:743",
+    "soll": "inchangé"
+   }
+  },
+  {
+   "id": "D2.ln.zahlungseingang",
+   "titre_de": "Zahlungseingang einer Rechnung erfassen",
+   "schritte": [
+    {
+     "geste": "ln.zahlungseingangSetzen",
+     "profil": "lnb",
+     "ecran": "RechnungAbgleich"
+    }
+   ],
+   "weiter": [],
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « leistung » (supabase/migrations/20261214120200_autopilot_autonomie.sql:177)",
+    "granularitaet": "domaine",
+    "erbt": "toute la chaîne sous un curseur non appliqué (aucun appel autopilotDarf('ln'))"
+   },
+   "trous": [
+    "Saisie manuelle d'une information déjà présente dans le registre importé."
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "registre importé avec Offen = 0",
+    "erkannt": null,
+    "brancher": "à l'import du Rechnungsausgang / Lexoffice"
+   },
+   "endSignal": {
+    "was": "bezahltAm posé",
+    "beleg": "src/modules/ln/rechnungRepository.js:416",
+    "soll": "cloche à la chefin à l'encaissement"
+   }
+  }
+ ],
+ "doutes": [
+  "dossier.js importe src/lib/lohn.js (isSakraFn) et src/lib/woche.js (weekEinsaetze) : non ouverts (règle paie), Lohn — à disséquer après décision de la Chefin."
+ ],
+ "bugs": [],
+ "regler_ohne_wirkung": [
+  {
+   "wo": "supabase/migrations/20261214120200_autopilot_autonomie.sql:177",
+   "fall": "gelesen ohne Wirkung",
+   "betrifft": [
+    "ln.klaerungFragen",
+    "ln.klaerungAbschliessen",
+    "ln.postfachKwSchliessen",
+    "ln.postfachKwOeffnen",
+    "ln.postfachErwartungBestaetigen",
+    "ln.postfachErwartungZuruecknehmen",
+    "ln.postfachAusnahmeSetzen",
+    "ln.postfachAusnahmeZuruecknehmen",
+    "ln.postfachPrioritaetSetzen",
+    "ln.phaseSetzen",
+    "ln.phaseZuruecknehmen",
+    "ln.lnAnfordern",
+    "D2.ln.klaerung",
+    "D2.ln.postfachWoche",
+    "D2.ln.anfordern",
+    "D2.ln.dossierPhase"
+   ],
+   "brancher": "appeler autopilotDarf('ln') (ou autopilot_darf('ln') serveur) dans un Wächter LN et y exécuter les règles des gestes aux niveaux 3–4"
+  },
+  {
+   "wo": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:9-10",
+   "fall": "nicht gelesen",
+   "betrifft": [
+    "ln.erloesZuordnen",
+    "ln.erloesEntfernen",
+    "ln.zahlungseingangSetzen",
+    "D2.ln.erloes",
+    "D2.ln.zahlungseingang"
+   ],
+   "brancher": "geld_autopilot_darf (niveau geld ≥ 4) + geld_autopilot_vormerken pour la Zuordnung de Schicht et le Zahlungseingang ; aujourd'hui « RESTE HUMAIN »"
+  },
+  {
+   "wo": "supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62",
+   "fall": "nicht gelesen",
+   "betrifft": [
+    "ln.lnwAkteAnlegen",
+    "ln.nachtragAbrechnen",
+    "D2.ln.akte",
+    "D2.ln.nachtragAbrechnen"
+   ],
+   "brancher": "bereich « projekte » : aucun lecteur dans src/modules/ln"
+  }
+ ],
+ "schutz": [
+  {
+   "was": "torWache('ln') sur les phases du dossier",
+   "beleg": "src/modules/ln/dossierRepository.js:256"
+  },
+  {
+   "was": "torWache('ln', je ln_anforderung) sur anfordern/erledigen",
+   "beleg": "src/modules/ln/anfrageRepository.js:183"
+  },
+  {
+   "was": "torWache('erloes_zuordnung') sur l'Erlös je Schicht",
+   "beleg": "src/modules/ln/erloesSchichtRepository.js:67"
+  },
+  {
+   "was": "Mois clos (et mois illisible traité comme clos) refuse pose et retrait de phase",
+   "beleg": "src/modules/ln/dossierRepository.js:166"
+  },
+  {
+   "was": "Begründung obligatoire : archiviert/in_korrektur, retrait de phase, retrait d'Erlös",
+   "beleg": "src/modules/ln/dossierRepository.js:165"
+  },
+  {
+   "was": "Anti-double : 60 s entre relances, clé clientRequestId",
+   "beleg": "src/modules/ln/anfrageRepository.js:66"
+  },
+  {
+   "was": "Nr. d'Erlös seulement depuis le Rechnungsausgang, ni Storno ni Gutschrift",
+   "beleg": "src/modules/ln/erloesSchicht.js:95"
+  },
+  {
+   "was": "Transition de phase seulement selon la table SCHRITT_STATUS",
+   "beleg": "src/modules/ln/dossier.js:179"
+  }
+ ],
+ "stufen_befunde": [
+  "Aucun lecteur du niveau « leistung » : autopilotDarf('ln'), autopilot_darf('ln') et autopilot_tx('ln') n'apparaissent nulle part (git grep) ; le curseur est lu par autopilot_stufen_lesen et affiché, sans effet (supabase/migrations/20261214120200_autopilot_autonomie.sql:177).",
+  "Leistungszeitraum et Kosten-Zuordnung sont retirés du Geld-Autopilot et marqués RESTE HUMAIN (supabase/migrations/20261214160100_geld_autopilot_lot2.sql:9-10,35-36).",
+  "Détections du Zwilling existantes, sans action : ln_postfach_radar (src/modules/ln/components/LnPostfach.jsx:235), ln_pruefscore et lnAbgelehntEreignisse (src/modules/ln/components/LnPruefPanel.jsx:75-76), bandKontextSetzen (src/modules/ln/components/LnPostfach.jsx:516).",
+  "Seules automatisations réelles du lot : fermeture de la demande au dépôt (src/modules/ln/hooks.js:827), cloches abrechenbar (abrechenbarGlocke.js) et fermeture de l'entrée Koordination (abgelehntSchliesst.js:45)."
+ ]
+}

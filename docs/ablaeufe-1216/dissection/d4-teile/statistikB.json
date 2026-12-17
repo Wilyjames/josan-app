@@ -1,0 +1,1650 @@
+{
+ "lot": "statistikB",
+ "fichiers": {
+  "src/modules/statistik/index.js": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "Façade publique du module : ré-exporte useStatistik (hooks.js), statistikRepository/statistikBackend/seedeDemoStatistik/STATISTIK_KEY (repository.js) et les fonctions pures de logic.js ; aucune écriture, StatistikBereich n'est plus ré-exporté (chargé à la demande)."
+    ]
+   ]
+  },
+  "src/modules/statistik/istStunden.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "Calcul pur des minutes PLAN et IST par Mitarbeiter (clé namensSchluessel) pour MonatView ; lit l'Ist via befund.istFuer ou state:ist (istVonQuelle) et le juge par istEinsatz importé de la paie (non lu, hors dissection) ; aucune écriture, aucun euro."
+    ]
+   ]
+  },
+  "src/modules/statistik/kostenKategorien.js": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Tables de libellés allemands (KAT_LABEL, BEFUND_STATUS_WORT, SZENARIO_WORT, BEREICH_WORT, BELEG_ART_WORT) et helpers wortAus / entscheidungenLeerWort (dit 'nicht gelesen' sur une lecture en échec) ; pur affichage, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/statistik/mieteNichtGemessen.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Avertissement « Mietmaterial nicht gemessen » : vrai si geldSichtAn('material') ET le profil n'a pas mieteGeldSicht ET des lignes de location existent ; materialAusCache lit seulement le cache TanStack ['material','inventar'] ; aucune requête, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/statistik/monatIst.js": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "Interrupteur d'affichage statistik:monat_ist_1121 (schalterAn === true, AUS par défaut) qui autorise MonatView à montrer la colonne « Ist h » ; lecture de la carte des clés seulement, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/statistik/nachtragPeriode.js": {
+   "lignes": 67,
+   "tranches": [
+    [
+     1,
+     67,
+     "Clé statistik:nachtrag_periode : filtre les Nachträge genehmigt/abgerechnet du bandeau Erlös sur la période (date = dernier passage à 'genehmigt' du verlauf, sinon abgerechnet, sinon ts) ; nachtragPeriodeSetzen ne force qu'une variable de module pour les bancs ; aucune écriture de magasin."
+    ]
+   ]
+  },
+  "src/modules/statistik/sucheQuellen.js": {
+   "lignes": 54,
+   "tranches": [
+    [
+     1,
+     54,
+     "Trois sources de recherche du Controlling (Baustellen de la Rentabilität, file Kosten-Zuordnung, Eigene Kosten hors corbeille) à la forme de ModulSuche ; oeffnen navigue vers rentab/statzuord/statkosten ; rien n'est lu en plus ni écrit."
+    ]
+   ]
+  },
+  "src/modules/statistik/useFirmenErgebnisse.js": {
+   "lignes": 83,
+   "tranches": [
+    [
+     1,
+     53,
+     "Hook qui calcule le Gewinn d'entreprise par période pour Cockpit et Kosten & Erlöse : useStatistik + useFirmenQuellen + agrégat state:lohnkosten (lecture, via lohnkosten.js non lu — paie) + erloesSchichtRepository.list ; bloque le calcul tant qu'une lecture est en route, buildGeld puis firmenErgebnisse/ohneLohnKeinGewinn ; aucune écriture."
+    ],
+    [
+     54,
+     83,
+     "Mémoire de module ERGEBNIS_PLAETZE=4 sous l'interrupteur statistik.ergebnis_gemerkt : résultats rangés par identité des entrées, réutilisés à la réouverture ; _ergebnisseVergessen vide la mémoire (banc) ; aucune écriture de magasin."
+    ]
+   ]
+  },
+  "src/modules/statistik/hooks.js": {
+   "lignes": 294,
+   "tranches": [
+    [
+     1,
+     46,
+     "En-tête et ausVerwaltung : normalise une kostenPosition de state:verwaltung vers la forme commune (garde mitarbeiterId, fahrzeugId, zielAnr, von/bis, wirkung, aufteilung) ; pur."
+    ],
+    [
+     47,
+     166,
+     "kostenAusFuhrpark : projette kfzKosten (leasing→leasing, versicherung/kfz_steuer→steuern, reparatur→frei 'Kfz-Reparatur') et versicherungen non encore gebucht, une prime sur plusieurs mois étalée par mois au centime (monatsSpanne, monatsEnde) ; pur, aucune écriture."
+    ],
+    [
+     167,
+     229,
+     "statistikDatenLaden : lit en parallèle statistikRepository.uebersicht, les files verwaltung/fuhrpark/material (fetchQuery) et en KV FUELREQ_KEY, TANKBELEG_ZUORDNUNG_KEY, app:stammdaten, state:unterkunft(+_zuordnungen/_vertraege/_zahlungen) ; construit alleKosten = Verwaltung + Fuhrpark + eigene + abgeleiteteKosten (sammler.js) ; lecture seule."
+    ],
+    [
+     230,
+     277,
+     "useStatistik : query ['statistik','uebersicht'] ; expose six ponts d'écriture (zuordnungSetzen l.262, eigeneKostenSpeichern l.263, eigeneKostenLoeschen l.269-270, eigeneKostenWiederherstellen l.271, kostenmodellSetzen l.272, kostenmodellZuruecksetzen l.273) enveloppés par aktion() qui relit statistik/verwaltung/fuhrpark après l'écriture ; le pont zuordnungSetzen n'a aucun appelant (l'écran passe par la commande kostenZuordnen)."
+    ],
+    [
+     278,
+     294,
+     "Interrupteur statistik.aktion_wartet_relesen : EIN = l'action attend l'invalidation des trois files (dreiQuellenNeuLesen) avant de rendre la main ; AUS = invalidation sans attente ; mécanisme de cache, aucune écriture métier."
+    ]
+   ]
+  },
+  "src/modules/statistik/repository.js": {
+   "lignes": 1014,
+   "tranches": [
+    [
+     1,
+     135,
+     "Imports et gardes : rollenWache(drole) via darfSchreiben('kosten') + surcharge réglée lue dans les Stammdaten (rollenWacheGeregelt l.108) ; monatsWache(datum, kosten) refuse un mois clos par abschlussRepository.istGeschlossen seulement si lohnMonatSperrtKosten (paie, non lue) le dit ; drole absent = pas de garde (appel interne)."
+    ],
+    [
+     136,
+     188,
+     "zeitraumWache contrôle tous les mois entre von et bis ; statistikBackend rend toujours 'kv' ; norm() du sidecar state:statistik {zuordnungen, eigeneKosten, papierkorb, einstellungen.kostenmodell} ; kv.uebersicht lit STATISTIK_KEY."
+    ],
+    [
+     189,
+     260,
+     "kv.kostenmodellSetzen (sSet l.211 + logEreignis kostenmodell_gesetzt l.223) et kv.kostenmodellZuruecksetzen (motif obligatoire, sSet l.249 + logEreignis kostenmodell_zurueckgesetzt l.254) : règle de répartition par catégorie, gardes rôle + mois clos par catégorie, herkunftFelder, invalidation ['statistik'] ; aucune cloche."
+    ],
+    [
+     261,
+     298,
+     "kv.zuordnungSetzen : statuts bestaetigt/manuell/abgelehnt/vorschlag (vorschlag = suppression de la décision), manuell exige une Baustelle, sSet l.288 puis logEreignis kosten_zuordnung avec vorher/nachher ; PAS d'invalidation de cache ni de cloche."
+    ],
+    [
+     299,
+     370,
+     "kv.zuordnungenZuruecksetzen : motif obligatoire, mois clos position par position (gesperrt nommés), sSet l.339 si au moins une, une ligne de Verlauf par position + une ligne récapitulative, cloche statistik_zuordnungen_zurueck vers dispo:statistiker (l.360, cible statzuord)."
+    ],
+    [
+     371,
+     446,
+     "kv.zuordnungenEntscheiden : masse bestaetigt/abgelehnt (motif obligatoire pour abgelehnt), unveraendert sautés, sSet l.419, Verlauf par position + récapitulatif, cloche statistik_zuordnungen_entschieden vers dispo:statistiker (l.436)."
+    ],
+    [
+     447,
+     515,
+     "kv.rechnungZeitraumSetzen : garde-journal seulement (la donnée vit dans state:finanzen, écrite par l'écran) : droit, mois clos de l'ancienne et de la nouvelle période, motif si période déjà acceptée, logEreignis rechnung_zeitraum_gesetzt, cloche statistik_zeitraum_geaendert (id déterministe, l.504) seulement pour une correction."
+    ],
+    [
+     516,
+     582,
+     "kv.rechnungZeitraumZuruecksetzen : motif obligatoire, dédoublonnage par clientRequestId relu dans le Verlauf du jour (verlaufListe), logEreignis rechnung_zeitraum_zurueckgesetzt, cloche statistik_zeitraum_zurueck à id déterministe (l.568) sauf si rien n'a changé."
+    ],
+    [
+     583,
+     682,
+     "kv.eigeneKostenSpeichern : gardes rôle + mois clos (date nouvelle et ancienne), motif obligatoire pour une correction, validation eigeneKostenFehler sur le modèle effectif, verteilungsregel effective, rythme/taux/aufteilung, dédoublonnage clientRequestId, sSet l.671 + logEreignis eigene_kosten_erfasst/geaendert ; pas de cloche."
+    ],
+    [
+     683,
+     733,
+     "kv.eigeneKostenLoeschen : motif obligatoire, second clic rendu sans écriture, refuse un id qui n'est pas un coût propre, mois clos, retire la Zuordnung liée et met la position entière en papierkorb (sSet l.707), logEreignis eigene_kosten_geloescht avec montant ; pas de cloche."
+    ],
+    [
+     734,
+     779,
+     "kv.eigeneKostenWiederherstellen : motif obligatoire, mois clos, refuse un doublon, rend la position et sa Zuordnung (sSet l.754), logEreignis eigene_kosten_wiederhergestellt, cloche statistik_kosten_zurueck vers dispo:statistiker (l.769, cible statkosten)."
+    ],
+    [
+     780,
+     818,
+     "Helpers serveur : rpc() avale l'échec (console.error) l.791, rpcVersuch() rend true/false l.806, tUpsert() upsert table l.814 — mécanismes partagés, appelés seulement sous dualSchreiben()."
+    ],
+    [
+     819,
+     864,
+     "seedeDemoStatistik : semis DÉMO (2 décisions + 1 coût propre) par sSet l.861 qui ÉCRASE tout state:statistik (papierkorb, einstellungen perdus), appelé par App.jsx en mode démo."
+    ],
+    [
+     865,
+     989,
+     "Façade : zuordnungSetzen = KV puis, sous dualSchreiben (l.873), RPC kosten_zuordnung_bestaetigen/_manuell/_ablehnen (rpc muet) ou _zuruecksetzen (rpcVersuch → serverOffen) ; eigeneKostenSpeichern miroir upsert kosten_positionen (l.929) ; masses zuruecksetzen/entscheiden en RPC position par position ; reste délégué au KV ; seriellesRepository + torWache('kosten') (l.984-988)."
+    ],
+    [
+     990,
+     1014,
+     "kv.datevEinstellungenSetzen (ajouté par Object.assign) : garde rôle, nettoie Berater/Mandant/WJ-Beginn/Sachkontenlänge/SKR/comptes, sSet l.1008 + logEreignis datev_einstellungen_gesetzt, invalidation ; pas de garde de mois (réglage)."
+    ]
+   ]
+  },
+  "src/modules/statistik/logic.js": {
+   "lignes": 2110,
+   "tranches": [
+    [
+     1,
+     299,
+     "Fonctions pures : arrondi ct/eur2, périodes (PERIODEN, periodeLesen ; periodeSchreiben l.89 écrit le choix dans sessionStorage — préférence d'onglet), clés et fenêtres de période (règle de Berlin sous statistik.perioden_berlin_tag / _1122), statuts de Zuordnung, KOSTEN_WIRKUNG, KOSTENMODELL_STANDARD, kostenmodell() et wirkungFuer() (position > modèle > standard)."
+    ],
+    [
+     300,
+     649,
+     "kostenInventar (même dépliage et même valeur que le moteur), zielBaustelleVon (A-Nr. prime), giltInZeitraum, kostenVorschlag (le Vorschlag AUTOMATIQUE de Zuordnung calculé à la lecture), automatischZugeordnet, effektiveZuordnung, kostenZuordnungListe et offeneVorschlaege (badge) ; kraftstoffModusInfo, groessteResteCt ; aucune écriture."
+    ],
+    [
+     650,
+     999,
+     "echteKraftstoffMonate, baustellenBasis (Lohn par lignes mois×Lohnart arrondies une fois, estimation carburant tue là où le réel existe, Erlös au plus grand reste), satzEinmalJePeriode, anteilsFenster/positionenDerPeriode (postes mensuels au jour), satzBasisImFenster, positionBetragCt ; pur calcul."
+    ],
+    [
+     1000,
+     1369,
+     "kostenSpalte/defizitPosten/bucheKostenPosition (colonne + poste + jour + Herkunft), verteileKostenPositionen (directes, aufteilen, pauschal par clé, Leistungszeitraum, nicht_umlegen, offen), kostenPositionLabel, anteilSchluessel (prorata, jamais parts égales) ; pur calcul."
+    ],
+    [
+     1370,
+     1749,
+     "rentabilitaetJeBaustelle : pools pauschal par clé, résidu à la plus grosse part, gleichverteilung sur les lignes actives, defizit seulement si Erlös > 0, erloesFehlt, summe/pauschal/basis ; sortiereRentabilitaet, rentabilitaetJeKunde, median, POSTEN ; aucune écriture."
+    ],
+    [
+     1750,
+     2110,
+     "csvFeld (anti-formule), seauExportZeilen, rentabilitaetExportSicht (statistik.lohn_unbekannt_export), rentabilitaetCsv (+ colonne VMA sous clé de paie), defizitAnalyse (postes vs médiane, leviers chiffrés), EIGEN_KATEGORIEN, expandRecurring (jour plafonné), aufteilungFehler, eigeneKostenFehler, kostenQuelleLabel, datevLohnZiel (renvoi vers lohnauto) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/statistik/sammler.js": {
+   "lignes": 1003,
+   "tranches": [
+    [
+     1,
+     166,
+     "Collecteur PUR des coûts dérivés : kostenAusMaterial (sorties non rendues, rendu defekt, Rückgabe abgelehnt sans sortie connue ; prix figé du mouvement sinon prix article ; tri par ts), lagerwert (capital au dépôt) ; ids stables préfixés, aucune écriture."
+    ],
+    [
+     167,
+     372,
+     "kostenAusKraftstoff : Anfragen genehmigt → avance au jour de la Schicht, Belegdifferenz séparée datée du contrôle (décisions 33/34), Baustelle par Tankbeleg-Zuordnung libérée sinon Schicht → zuordnung 'automatisch' ; baustellenMitEchtemKraftstoff fait taire l'estimation ; lecture seule."
+    ],
+    [
+     373,
+     442,
+     "kostenAusSchulungen (formation → ausbildung, pauschal) et kostenAusEreignissen (panne/Unfall/Wartung → frei 'Kfz-Reparatur', TÜV → steuern, provisoire hors 'erledigt', dédoublonné contre kfzKosten.ereignisId) ; pur."
+    ],
+    [
+     443,
+     727,
+     "Unterkunft : unterkunftHorizont, kostenAusUnterkunft (Soll mensuel fait foi, Ist seulement là où le Soll se tait, split par Zuordnung aux nuits-places, Belegungen legacy, Leerstand nicht_umlegen, clé leerstand:eine_regel, maisons supprimées recalculées depuis leurs contrats) ; aucune écriture."
+    ],
+    [
+     728,
+     828,
+     "unterkunftBelegungenAufloesen (part d'une Belegung par Schichten de la personne, index par maId/nom), abgeleiteteKosten (tout d'un coup), herkunftsBilanz (euros et pièces par rôle d'origine) ; pur."
+    ],
+    [
+     829,
+     1003,
+     "rueckzahlungsPositionen (avance remboursée → position négative datée du solde, plafonnée), postfachPositionen (Tankbelege du Postfach libérés), aufZieleTeilen (Beleg multi-chantier à parts égales au centime), kostenAusMietmaterial (Miete par mois via material/miete.js, sans Kaution) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/statistik/wirtschaft.js": {
+   "lignes": 1535,
+   "tranches": [
+    [
+     1,
+     299,
+     "Logique PURE du concept Wirtschaftlichkeit : kostenId (identité économique), doppelVerdacht (même identité, même source sous deux catégories, même montant/mois/Baustelle, saisie manuelle double), WIRTSCHAFT_REGELN_STANDARD, baustellenStatus (marge + Prognose + qualité + Lohn vorläufig), projektZeitraeume, prognoseRechnen symétrique ; aucune écriture."
+    ],
+    [
+     300,
+     699,
+     "ursachenAnalyse, simulation (rend un calcul, n'écrit rien), datenQualitaet, ENTSCHEIDUNG_STATUS/entscheidungFehler (Frist obligatoire sous statistik.entscheidung_frist_pflicht), wirkungBewerten, pilotUebersicht, wirtschaftsAlarme (alertes prêtes pour une cloche émise ailleurs), verwaltungsPauschale, betragPosten/betragSumme/herkunft, début d'erloesStufen ; pur."
+    ],
+    [
+     700,
+     1118,
+     "erloesStufen (fakturiert / eingegangen / erbracht, storniert listé), LUECKE_ARTEN/vollstaendigkeit (verrou du mot Defizit), defizitUrteil, reihen/kostenBewegungen (séries KW/mois, null jamais 0), budgetAbweichung (budget de projet vs Ist du groupe), vergleichsReferenz (dénominateur déclaré), beitragsRangliste (pas de double compte) ; aucune écriture."
+    ],
+    [
+     1119,
+     1535,
+     "szenarioSchritt/szenarioRechnen (simulateur qui déclare schreibt:false), ursacheArt, befundFehler et aufgabeAusBefund (forme la tâche pour koordinationRepository.todoSpeichern, écriture faite ailleurs), abschlussBild, erloesStufenJeBaustelle, rechnungsAnteil, erloesBewegungen (clé statistik:eingang_gedeckelt), lueckenJeBaustelle, DEFIZIT_SEL, einsatzKennzahlenJeBaustelle, erloesOffenJeBaustelle, hatEchteVerwaltungInPeriode, formulaire des règles ; pur."
+    ]
+   ]
+  }
+ },
+ "gestes": [
+  {
+   "profil": "statistiker",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "declencheur": "clic",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/statistik/repository.js:293",
+     "quoi": "statistik/kosten_zuordnung (vorher → nachher)",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "statistik.zuordnungenZuruecksetzen"
+   ],
+   "id": "statistik.kostenZuordnen",
+   "titre_de": "Kostenposition zuordnen (annehmen, manuell, ablehnen, zurücksetzen)",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:455",
+    "src/lib/befehle.metier.js:311",
+    "src/modules/statistik/hooks.js:262",
+    "src/modules/statistik/repository.js:264",
+    "src/modules/statistik/repository.js:288",
+    "src/modules/statistik/repository.js:293",
+    "src/modules/statistik/repository.js:871",
+    "src/modules/statistik/repository.js:873",
+    "src/modules/statistik/repository.js:876",
+    "src/modules/statistik/repository.js:886",
+    "src/modules/statistik/repository.js:894",
+    "src/modules/statistik/repository.js:913",
+    "src/modules/statistik/repository.js:791",
+    "src/modules/statistik/repository.js:806"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "kostenZuordnen (lib/befehle.metier.js:273)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:statistik.zuordnungen[kostenId]"
+    },
+    {
+     "art": "repository",
+     "cible": "logEreignis statistik/kosten_zuordnung (Verlauf)"
+    },
+    {
+     "art": "rpc",
+     "cible": "kosten_zuordnung_bestaetigen / _manuell / _ablehnen / _zuruecksetzen (seulement sous dualSchreiben)"
+    }
+   ],
+   "ecran": "StatistikBereich › Kosten-Zuordnung (ZuordnungTab src/modules/statistik/components/StatistikBereich.jsx:396, carte ZuordnungItem src/modules/statistik/components/StatistikBereich.jsx:662)",
+   "bouton": "Vorschlag annehmen / Zuordnen (manuell) / Ablehnen → pauschal / Zurücksetzen",
+   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; garde écran darfSchreiben('kosten') src/modules/statistik/components/StatistikBereich.jsx:408 ; serveur authorize('kosten.zuordnen') supabase/migrations/20260718700000_p7_statistik_rentabilitaet.sql:211",
+   "doutes": "Le pont useStatistik.zuordnungSetzen (hooks.js:262) n'a aucun appelant : l'écran passe par la commande kostenZuordnen, et kv.zuordnungSetzen ne relit aucun cache (pas d'invalidateQueries, contrairement aux masses). Sous dualSchreiben, l'id envoyé en p_zuordnung (uuid côté SQL) est souvent une clé texte (« fuhrpark:… », « material:aus:… ») : l'RPC échoue et rpc() l'avale en console (repository.js:791-793)."
+  },
+  {
+   "profil": "statistiker",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "declencheur": "clic",
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/repository.js:436",
+     "quoi": "statistik_zuordnungen_entschieden — émise par la porte de masse, PAS par cette boucle qui passe position par position",
+     "devrait": true
+    }
+   ],
+   "suivants": [
+    "statistik.zuordnungenZuruecksetzen"
+   ],
+   "id": "statistik.alleVorschlaegeAnnehmen",
+   "titre_de": "Alle offenen Vorschläge annehmen",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:469",
+    "src/modules/statistik/components/StatistikBereich.jsx:499",
+    "src/modules/statistik/components/StatistikBereich.jsx:602"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "kostenZuordnen (status bestaetigt), une fois par position ouverte"
+    },
+    {
+     "art": "kv",
+     "cible": "state:statistik.zuordnungen"
+    },
+    {
+     "art": "repository",
+     "cible": "logEreignis statistik/kosten_zuordnung par position"
+    }
+   ],
+   "ecran": "StatistikBereich › Kosten-Zuordnung (ZuordnungTab src/modules/statistik/components/StatistikBereich.jsx:396)",
+   "bouton": "⚡ Alle Vorschläge annehmen",
+   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; bouton affiché seulement si darfKosten src/modules/statistik/components/StatistikBereich.jsx:601",
+   "doutes": "Même geste métier que « Auswahl übernehmen » mais il boucle sur la commande unitaire : pas de ligne Verlauf récapitulative ni de cloche, alors que zuordnungenEntscheiden (bestaetigt) les pose. Mois clos vérifié à l'écran (monatsWache l.496) puis à la porte."
+  },
+  {
+   "profil": "statistiker",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "declencheur": "clic",
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/repository.js:436",
+     "quoi": "statistik_zuordnungen_entschieden → dispo:statistiker (cible statzuord)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/statistik/repository.js:425",
+     "quoi": "statistik/kosten_zuordnungen_entschieden",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "statistik.zuordnungenZuruecksetzen"
+   ],
+   "id": "statistik.zuordnungenEntscheiden",
+   "titre_de": "Kosten in Masse übernehmen oder ablehnen (→ Pauschal-Umlage)",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:579",
+    "src/modules/statistik/components/StatistikBereich.jsx:605",
+    "src/modules/statistik/components/StatistikBereich.jsx:609",
+    "src/modules/statistik/components/StatistikBereich.jsx:612",
+    "src/modules/statistik/repository.js:397",
+    "src/modules/statistik/repository.js:419",
+    "src/modules/statistik/repository.js:421",
+    "src/modules/statistik/repository.js:425",
+    "src/modules/statistik/repository.js:957",
+    "src/modules/statistik/repository.js:959",
+    "src/modules/statistik/repository.js:960",
+    "src/modules/statistik/repository.js:963"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik.zuordnungen"
+    },
+    {
+     "art": "repository",
+     "cible": "logEreignis kosten_zuordnung par position + kosten_zuordnungen_entschieden"
+    },
+    {
+     "art": "rpc",
+     "cible": "kosten_zuordnung_bestaetigen / kosten_zuordnung_ablehnen par position (dualSchreiben)"
+    }
+   ],
+   "ecran": "StatistikBereich › Kosten-Zuordnung (ZuordnungTab src/modules/statistik/components/StatistikBereich.jsx:396)",
+   "bouton": "🚫 Alle ablehnen → pauschal / ✅ Auswahl übernehmen / 🚫 Auswahl ablehnen → pauschal",
+   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; boutons sous darfKosten src/modules/statistik/components/StatistikBereich.jsx:601 ; serveur authorize('kosten.zuordnen') supabase/migrations/20260718700000_p7_statistik_rentabilitaet.sql:261",
+   "doutes": "La cloche part vers dispo:statistiker, c'est-à-dire vers le profil qui vient lui-même de cliquer : personne d'autre (chefin, GF) n'est prévenu qu'un lot d'argent a quitté des chantiers."
+  },
+  {
+   "profil": "statistiker",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "declencheur": "clic",
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/repository.js:360",
+     "quoi": "statistik_zuordnungen_zurueck → dispo:statistiker (cible statzuord)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/statistik/repository.js:348",
+     "quoi": "statistik/kosten_zuordnungen_zurueckgesetzt",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "statistik.kostenZuordnen"
+   ],
+   "id": "statistik.zuordnungenZuruecksetzen",
+   "titre_de": "Alle Zuordnungen zurücksetzen (mit Grund)",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:543",
+    "src/modules/statistik/components/StatistikBereich.jsx:645",
+    "src/modules/statistik/repository.js:314",
+    "src/modules/statistik/repository.js:339",
+    "src/modules/statistik/repository.js:341",
+    "src/modules/statistik/repository.js:348",
+    "src/modules/statistik/repository.js:940",
+    "src/modules/statistik/repository.js:942",
+    "src/modules/statistik/repository.js:945"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik.zuordnungen (décisions supprimées)"
+    },
+    {
+     "art": "repository",
+     "cible": "logEreignis kosten_zuordnung par position + kosten_zuordnungen_zurueckgesetzt"
+    },
+    {
+     "art": "rpc",
+     "cible": "kosten_zuordnung_zuruecksetzen par position (dualSchreiben, échec → serverOffen)"
+    }
+   ],
+   "ecran": "StatistikBereich › Kosten-Zuordnung (ZuordnungTab src/modules/statistik/components/StatistikBereich.jsx:396)",
+   "bouton": "Alle Zuordnungen zurücksetzen",
+   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; serveur authorize('kosten.zuordnen') supabase/migrations/20260904120000_r7_kosten_zuordnung_zuruecksetzen.sql:51",
+   "doutes": "Motif obligatoire ; positions d'un mois clos nommées dans gesperrt, jamais avalées."
+  },
+  {
+   "profil": "statistiker",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "declencheur": "clic",
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/repository.js:504",
+     "quoi": "statistik_zeitraum_geaendert (seulement pour la correction d'une période déjà acceptée, id déterministe)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/statistik/repository.js:489",
+     "quoi": "statistik/rechnung_zeitraum_gesetzt",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "statistik.rechnungZeitraumZuruecksetzen"
+   ],
+   "id": "statistik.rechnungZeitraumSetzen",
+   "titre_de": "Leistungszeitraum einer Rechnung übernehmen oder ändern",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:799",
+    "src/modules/statistik/components/StatistikBereich.jsx:821",
+    "src/modules/statistik/components/StatistikBereich.jsx:803",
+    "src/modules/statistik/repository.js:461",
+    "src/modules/statistik/repository.js:489",
+    "src/modules/statistik/repository.js:971"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "logEreignis statistik/rechnung_zeitraum_gesetzt (la porte est garde + journal)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:finanzen.regZeit[nr] (écrit par l'écran via regZeitSchreiben/setFin, StatistikBereich.jsx:196)"
+    }
+   ],
+   "ecran": "StatistikBereich › Rentabilität › Rechnungen — Leistungszeitraum (RechnungZeitraumVorschlag src/modules/statistik/components/StatistikBereich.jsx:750)",
+   "bouton": "Übernehmen",
+   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; garde écran darfSchreiben('kosten') src/modules/statistik/components/StatistikBereich.jsx:779",
+   "doutes": "La donnée (state:finanzen, magasin de la coquille) est écrite par l'écran APRÈS le oui de la porte : le Verlauf peut dire « übernommen » alors que setFin n'a pas encore persisté (persistance de finanzen hors de ce lot)."
+  },
+  {
+   "profil": "statistiker",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "declencheur": "clic",
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/repository.js:568",
+     "quoi": "statistik_zeitraum_zurueck (id déterministe statistik-zeitraum-zurueck:<nr>)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/statistik/repository.js:561",
+     "quoi": "statistik/rechnung_zeitraum_zurueckgesetzt",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "statistik.rechnungZeitraumSetzen"
+   ],
+   "id": "statistik.rechnungZeitraumZuruecksetzen",
+   "titre_de": "Leistungszeitraum zurücksetzen (Vorschlag gilt wieder)",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:843",
+    "src/modules/statistik/components/StatistikBereich.jsx:845",
+    "src/modules/statistik/repository.js:518",
+    "src/modules/statistik/repository.js:561",
+    "src/modules/statistik/repository.js:972"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "logEreignis statistik/rechnung_zeitraum_zurueckgesetzt (dédoublonné par clientRequestId)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:finanzen.regZeit[nr] supprimé par l'écran (regZeitSchreiben patch null)"
+    }
+   ],
+   "ecran": "StatistikBereich › Rentabilität › Rechnungen — Leistungszeitraum (RechnungZeitraumVorschlag src/modules/statistik/components/StatistikBereich.jsx:750)",
+   "bouton": "Leistungszeitraum zurücksetzen",
+   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; garde écran darfSchreiben('kosten') src/modules/statistik/components/StatistikBereich.jsx:779",
+   "doutes": "L'écran (l.843) n'envoie pas de clientRequestId : le dédoublonnage de la porte (repository.js:546) ne joue jamais depuis cet appelant."
+  },
+  {
+   "profil": "statistiker",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "declencheur": "clic",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/statistik/repository.js:675",
+     "quoi": "statistik/eigene_kosten_erfasst ou eigene_kosten_geaendert",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "statistik.kostenZuordnen",
+    "statistik.eigeneKostenLoeschen"
+   ],
+   "id": "statistik.eigeneKostenSpeichern",
+   "titre_de": "Eigene Kosten erfassen oder korrigieren",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:1539",
+    "src/modules/statistik/components/StatistikBereich.jsx:1731",
+    "src/modules/statistik/hooks.js:263",
+    "src/modules/statistik/repository.js:584",
+    "src/modules/statistik/repository.js:671",
+    "src/modules/statistik/repository.js:675",
+    "src/modules/statistik/repository.js:926",
+    "src/modules/statistik/repository.js:927",
+    "src/modules/statistik/repository.js:928",
+    "src/modules/statistik/repository.js:929",
+    "src/modules/statistik/repository.js:814"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik.eigeneKosten"
+    },
+    {
+     "art": "repository",
+     "cible": "logEreignis statistik/eigene_kosten_erfasst|geaendert"
+    },
+    {
+     "art": "table",
+     "cible": "kosten_positionen upsert (source_key, dualSchreiben)"
+    }
+   ],
+   "ecran": "StatistikBereich › Kostenmodell (KostenTab src/modules/statistik/components/StatistikBereich.jsx:1498)",
+   "bouton": "Speichern / ✏ Korrektur speichern",
+   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; bouton sous darf src/modules/statistik/components/StatistikBereich.jsx:1505",
+   "doutes": "Sous dualSchreiben, l'insert dans kosten_positionen déclenche côté serveur trg_40_vorschlag (supabase/migrations/20260718700000_p7_statistik_rentabilitaet.sql:136) qui crée seul la ligne Vorschlag de kosten_zuordnungen. Le miroir n'envoie ni baustelle, ni von/bis, ni rhythmus, ni aufteilung : la ligne serveur ne vaut pas la position KV."
+  },
+  {
+   "profil": "statistiker",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "declencheur": "clic",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/statistik/repository.js:722",
+     "quoi": "statistik/eigene_kosten_geloescht (avec montant, wiederherstellbar)",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "statistik.eigeneKostenWiederherstellen"
+   ],
+   "id": "statistik.eigeneKostenLoeschen",
+   "titre_de": "Eigene Kosten löschen (in den Papierkorb)",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:1575",
+    "src/modules/statistik/hooks.js:269",
+    "src/modules/statistik/hooks.js:270",
+    "src/modules/statistik/repository.js:683",
+    "src/modules/statistik/repository.js:707",
+    "src/modules/statistik/repository.js:722",
+    "src/modules/statistik/repository.js:974"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik.eigeneKosten → papierkorb (+ Zuordnung liée retirée)"
+    },
+    {
+     "art": "repository",
+     "cible": "logEreignis statistik/eigene_kosten_geloescht"
+    }
+   ],
+   "ecran": "StatistikBereich › Kostenmodell (KostenTab src/modules/statistik/components/StatistikBereich.jsx:1498)",
+   "bouton": "Löschen",
+   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; garde écran darf src/modules/statistik/components/StatistikBereich.jsx:1505",
+   "doutes": "Aucun miroir serveur : sous dualSchreiben la ligne kosten_positionen upsertée à la saisie reste en place après la suppression (asymétrie avec eigeneKostenSpeichern)."
+  },
+  {
+   "profil": "statistiker",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "declencheur": "clic",
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/repository.js:769",
+     "quoi": "statistik_kosten_zurueck → dispo:statistiker (cible statkosten)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/statistik/repository.js:759",
+     "quoi": "statistik/eigene_kosten_wiederhergestellt",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "statistik.kostenZuordnen"
+   ],
+   "id": "statistik.eigeneKostenWiederherstellen",
+   "titre_de": "Eigene Kosten aus dem Papierkorb wiederherstellen",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:1588",
+    "src/modules/statistik/hooks.js:271",
+    "src/modules/statistik/repository.js:738",
+    "src/modules/statistik/repository.js:754",
+    "src/modules/statistik/repository.js:759",
+    "src/modules/statistik/repository.js:975"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik.papierkorb → eigeneKosten (+ Zuordnung rendue)"
+    },
+    {
+     "art": "repository",
+     "cible": "logEreignis statistik/eigene_kosten_wiederhergestellt"
+    }
+   ],
+   "ecran": "StatistikBereich › Kostenmodell › Papierkorb (KostenTab src/modules/statistik/components/StatistikBereich.jsx:1498)",
+   "bouton": "Wiederherstellen",
+   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; garde écran darf src/modules/statistik/components/StatistikBereich.jsx:1505",
+   "doutes": "La suppression ne sonne pas, la restauration sonne : asymétrie de signaux."
+  },
+  {
+   "profil": "statistiker",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "declencheur": "clic",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/statistik/repository.js:223",
+     "quoi": "statistik/kostenmodell_gesetzt (vorher/nachher, unveraendert)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/repository.js:223",
+     "quoi": "aucune cloche alors que le réglage déplace des milliers d'euros entre chantiers (commentaire l.212-214)",
+     "devrait": true
+    }
+   ],
+   "suivants": [
+    "statistik.kostenZuordnen",
+    "statistik.kostenmodellZuruecksetzen"
+   ],
+   "id": "statistik.kostenmodellSetzen",
+   "titre_de": "Kostenmodell: Wirkung einer Kategorie einstellen",
+   "appels": [
+    "src/modules/statistik/components/KostenInventar.jsx:90",
+    "src/modules/statistik/components/KostenInventar.jsx:289",
+    "src/modules/statistik/hooks.js:272",
+    "src/modules/statistik/repository.js:192",
+    "src/modules/statistik/repository.js:211",
+    "src/modules/statistik/repository.js:223",
+    "src/modules/statistik/repository.js:977"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik.einstellungen.kostenmodell[kategorie]"
+    },
+    {
+     "art": "repository",
+     "cible": "logEreignis statistik/kostenmodell_gesetzt"
+    }
+   ],
+   "ecran": "Kosten-Inventar (KostenInventar src/modules/statistik/components/KostenInventar.jsx:212, monté dans Kosten-Zuordnung)",
+   "bouton": "sélecteur de Wirkung (choix d'une règle de répartition)",
+   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; garde écran src/modules/statistik/components/KostenInventar.jsx:226",
+   "doutes": "Aucun miroir serveur du modèle : le serveur (kosten_zuordnungen) ne connaît que la baustelle_id de la position."
+  },
+  {
+   "profil": "statistiker",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "declencheur": "clic",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/statistik/repository.js:254",
+     "quoi": "statistik/kostenmodell_zurueckgesetzt",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "statistik.kostenZuordnen"
+   ],
+   "id": "statistik.kostenmodellZuruecksetzen",
+   "titre_de": "Kostenmodell: Kategorie auf Standard zurücksetzen",
+   "appels": [
+    "src/modules/statistik/components/KostenInventar.jsx:132",
+    "src/modules/statistik/hooks.js:273",
+    "src/modules/statistik/repository.js:238",
+    "src/modules/statistik/repository.js:249",
+    "src/modules/statistik/repository.js:254",
+    "src/modules/statistik/repository.js:978"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik.einstellungen.kostenmodell (clé supprimée)"
+    },
+    {
+     "art": "repository",
+     "cible": "logEreignis statistik/kostenmodell_zurueckgesetzt (avec Grund)"
+    }
+   ],
+   "ecran": "Kosten-Inventar (KostenInventar src/modules/statistik/components/KostenInventar.jsx:212)",
+   "bouton": "Auf Standard zurücksetzen",
+   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; garde écran src/modules/statistik/components/KostenInventar.jsx:226",
+   "doutes": "Motif obligatoire à la porte (repository.js:240)."
+  },
+  {
+   "profil": "statistiker",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "declencheur": "clic",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/statistik/repository.js:1009",
+     "quoi": "statistik/datev_einstellungen_gesetzt",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "id": "statistik.datevEinstellungenSetzen",
+   "titre_de": "DATEV-Einstellungen (Buchungsstapel) speichern",
+   "appels": [
+    "src/modules/statistik/components/DatevEinstellungen.jsx:37",
+    "src/modules/statistik/components/StatistikBereich.jsx:1273",
+    "src/modules/statistik/repository.js:978",
+    "src/modules/statistik/repository.js:996",
+    "src/modules/statistik/repository.js:1008",
+    "src/modules/statistik/repository.js:1009"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik.einstellungen.datev"
+    },
+    {
+     "art": "repository",
+     "cible": "logEreignis statistik/datev_einstellungen_gesetzt"
+    }
+   ],
+   "ecran": "StatistikBereich › Rentabilität › DATEV-Einstellungen (DatevEinstellungen monté src/modules/statistik/components/StatistikBereich.jsx:1273)",
+   "bouton": "Speichern (DATEV-Einstellungen)",
+   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; champs désactivés sans darfSchreiben('kosten') src/modules/statistik/components/StatistikBereich.jsx:1273",
+   "doutes": "Le Buchungsstapel (lib/export/datevBuchungsstapel.js) lit ces réglages et refuse de sortir sans eux ; aucun signal ne prévient le profil qui exporte quand ils changent."
+  }
+ ],
+ "ablaeufe": [
+  {
+   "domaene": "geld",
+   "weiter": [],
+   "weiter_extern": [
+    "Rentabilität je Baustelle relit les décisions (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1366) — écran Rentabilität/Wirtschaft (lot statistikA)",
+    "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
+   ],
+   "kette": "propre (domaine geld) — mais aucun lecteur de niveau dans ce module : rien ne démarre la suite en niveau",
+   "trous": [
+    "La file n'est détectée qu'à l'ouverture de l'écran : aucun événement ne la pousse au Statistiker → brancher un signal sur l'arrivée d'une Kostenposition.",
+    "Regler ohne Wirkung : le niveau geld n'est lu par aucune porte de statistik → brancher autopilotDarf('geld', 4) devant kostenZuordnen pour les Vorschläge non ambigus.",
+    "« Alle Vorschläge annehmen » ne laisse ni cloche ni Verlauf récapitulatif (boucle unitaire) → la faire passer par zuordnungenEntscheiden."
+   ],
+   "alt": [
+    "projekt_controlling",
+    "tank_kontrolle",
+    "mietmaterial"
+   ],
+   "id": "D4.statistik.kostenZuordnung",
+   "titre_de": "Kosten-Vorschlag prüfen und der Baustelle zuordnen",
+   "ereignis": {
+    "art": "db",
+    "quoi": "une Kostenposition remonte : state:verwaltung.kostenPositionen, fuhrpark kfzKosten/versicherungen, positions dérivées (matériel, carburant, Schulung, Ereignis, Unterkunft, Miete) ou eigene Kosten",
+    "ou": "src/modules/statistik/hooks.js:171"
+   },
+   "erkennung": {
+    "heute": "src/modules/statistik/hooks.js:171 (statistikDatenLaden recalcule la file à chaque lecture) ; src/modules/statistik/logic.js:396 (kostenVorschlag) ; badge src/modules/statistik/logic.js:488 — détection seulement à l'ouverture d'écran ; serveur trg_40_vorschlag supabase/migrations/20260718700000_p7_statistik_rentabilitaet.sql:136 pour les seules kosten_positionen miroir",
+    "brancher": "un abonnement aux magasins sources (state:verwaltung, state:fuhrpark, state:kraftstoff, state:material, state:unterkunft*) qui émet un signal « Vorschlag offen » et lance la décision selon autopilotDarf('geld')"
+   },
+   "schritte": [
+    {
+     "geste": "statistik.kostenZuordnen",
+     "profil": "statistiker",
+     "ecran": "ZuordnungTab src/modules/statistik/components/StatistikBereich.jsx:396",
+     "auto": "automatisierbar",
+     "teile": [
+      [
+       "statistik.alleVorschlaegeAnnehmen"
+      ],
+      [
+       "statistik.zuordnungenEntscheiden"
+      ]
+     ],
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "kostenVorschlag src/modules/statistik/logic.js:396, automatischZugeordnet logic.js:423, effektiveZuordnung logic.js:429, modèle réglé logic.js:263",
+      "schwelle": "Vorschlag direkt avec Baustelle résolue (pas offen, pas nicht_umlegen) ou wirkung pauschal_* ; mois non clos (repository.js:125) ; jamais pour un « direkt » sans cible (offen) qui reste à l'humain",
+      "sichtbar": "Verlauf kosten_zuordnung (repository.js:293) et cloche statistik_zuordnungen_entschieden (repository.js:436)",
+      "zurueck": "Zurücksetzen statut vorschlag src/modules/statistik/repository.js:278 ou masse src/modules/statistik/repository.js:314"
+     },
+     "stufen": {
+      "1": "signaler le nombre de Vorschläge ouverts (badge) et les positions « offen »",
+      "2": "montrer pour chaque position la Baustelle proposée (Vorschlag) à accepter",
+      "3": "préparer le lot de Vorschläge non ambigus et l'appliquer après un Ja (Alle Vorschläge annehmen)",
+      "4": "accepter seul les Vorschläge direkt résolus et pauschal du modèle, hors mois clos, avec délai d'opposition jusqu'au Monatsabschluss",
+      "5": "apprendre des décisions manuell passées (state:statistik.zuordnungen, Verlauf kosten_zuordnung) la Baustelle d'une catégorie/source récurrente"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/statistik/logic.js:488 (offeneVorschlaege — badge, indépendant du réglage)",
+      "2": "src/modules/statistik/logic.js:396 (kostenVorschlag affiché dans la file, indépendant du réglage)",
+      "3": "src/modules/statistik/components/StatistikBereich.jsx:469 (alleVorschlaegeAnnehmen : le clic humain fait office de Ja, indépendant du réglage)",
+      "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:57) n'agit pas ici",
+      "5": "Regler ohne Wirkung — aucune donnée d'apprentissage lue"
+     }
+    }
+   ],
+   "endSignal": "sSet state:statistik.zuordnungen src/modules/statistik/repository.js:288 (la Rentabilität se recalcule à la lecture suivante)",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57 (autopilotDarf('geld') — non lu dans statistik)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine geld)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze : geld plafonné à 3 hors clé)"
+    ],
+    "granularite": "domaene"
+   },
+   "schutz": [
+    {
+     "ou": "src/modules/statistik/repository.js:125",
+     "plafond": "mois de paie clos : 0 écriture sur un coût de paie",
+     "quoi": "monatsWache → abschlussRepository.istGeschlossen (règle lohnMonatSperrtKosten, paie non lue)"
+    },
+    {
+     "ou": "src/modules/statistik/repository.js:72",
+     "plafond": "profil hors 'kosten' : refus",
+     "quoi": "rollenWache darfSchreiben('kosten')"
+    },
+    {
+     "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:121",
+     "plafond": "geld 3",
+     "quoi": "plafond serveur du domaine geld (zwilling_autonomie_grenze)"
+    }
+   ]
+  },
+  {
+   "domaene": "geld",
+   "weiter": [],
+   "weiter_extern": [
+    "Les positions reviennent dans la file D4.statistik.kostenZuordnung (même profil)"
+   ],
+   "kette": "propre (domaine geld) — mais aucun lecteur de niveau dans ce module : rien ne démarre la suite en niveau",
+   "trous": [
+    "Aucune détection automatique d'une décision devenue fausse → brancher la règle ci-dessus.",
+    "Regler ohne Wirkung aux niveaux 1, 2, 4, 5."
+   ],
+   "alt": [],
+   "id": "D4.statistik.zuordnungenZuruecksetzen",
+   "titre_de": "Entschiedene Zuordnungen in die Vorschlagsliste zurückholen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "le Statistiker constate des imputations fausses (modèle changé, Baustelle mal choisie) — écran Kosten-Zuordnung",
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:645"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "comparer les décisions (state:statistik.zuordnungen, ts) à la date du dernier kostenmodell_gesetzt et aux Baustellen actives (baustellenBasis logic.js:661) ; signaler les décisions devenues orphelines"
+   },
+   "schritte": [
+    {
+     "geste": "statistik.zuordnungenZuruecksetzen",
+     "profil": "statistiker",
+     "ecran": "ZuordnungTab src/modules/statistik/components/StatistikBereich.jsx:396",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "décisions state:statistik.zuordnungen (src/modules/statistik/repository.js:276) et Baustellen de la période (logic.js:661)",
+      "schwelle": "décision manuell vers une Baustelle sans aucun Einsatz ni coût dans la période, ou décision antérieure au dernier changement du modèle de sa catégorie",
+      "sichtbar": "cloche statistik_zuordnungen_zurueck src/modules/statistik/repository.js:360 + Verlauf src/modules/statistik/repository.js:348",
+      "zurueck": "re-décision par kostenZuordnen src/modules/statistik/repository.js:264"
+     },
+     "stufen": {
+      "1": "signaler les décisions orphelines",
+      "2": "proposer la liste à remettre en Vorschlag",
+      "3": "remettre en Vorschlag après Ja (motif obligatoire)",
+      "4": "remettre seul en Vorschlag les décisions orphelines hors mois clos, motif automatique",
+      "5": "apprendre quelles corrections suivent un changement de modèle"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucune détection de décision orpheline",
+      "2": "Regler ohne Wirkung — aucune proposition",
+      "3": "src/modules/statistik/components/StatistikBereich.jsx:520 (alleZuruecksetzen : clic humain avec motif, indépendant du réglage)",
+      "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:57) n'agit pas ici",
+      "5": "Regler ohne Wirkung — non lu"
+     }
+    }
+   ],
+   "endSignal": "sSet src/modules/statistik/repository.js:339 + cloche src/modules/statistik/repository.js:360",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57 (autopilotDarf('geld') — non lu dans statistik)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine geld)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze : geld plafonné à 3 hors clé)"
+    ],
+    "granularite": "domaene"
+   },
+   "schutz": [
+    {
+     "ou": "src/modules/statistik/repository.js:125",
+     "plafond": "mois de paie clos : 0 écriture sur un coût de paie",
+     "quoi": "monatsWache → abschlussRepository.istGeschlossen (règle lohnMonatSperrtKosten, paie non lue)"
+    },
+    {
+     "ou": "src/modules/statistik/repository.js:72",
+     "plafond": "profil hors 'kosten' : refus",
+     "quoi": "rollenWache darfSchreiben('kosten')"
+    },
+    {
+     "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:121",
+     "plafond": "geld 3",
+     "quoi": "plafond serveur du domaine geld (zwilling_autonomie_grenze)"
+    }
+   ]
+  },
+  {
+   "domaene": "geld",
+   "weiter": [],
+   "weiter_extern": [
+    "buildGeld répartit l'Erlös de la facture sur les Einsätze de [von, bis] (F.regZeit, lib/geld.js) → Rentabilität et Cockpit"
+   ],
+   "kette": "propre (domaine geld) — mais aucun lecteur de niveau dans ce module : rien ne démarre la suite en niveau",
+   "trous": [
+    "Détection seulement au rendu de l'écran → brancher sur l'arrivée d'une Rechnung.",
+    "Regler ohne Wirkung aux niveaux 4 et 5."
+   ],
+   "alt": [],
+   "id": "D4.statistik.leistungszeitraum",
+   "titre_de": "Leistungszeitraum einer Rechnung übernehmen, ändern oder zurücksetzen",
+   "ereignis": {
+    "art": "db",
+    "quoi": "une Rechnung du registre (rechnreg) sans période posée dans state:finanzen.regZeit",
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:849"
+   },
+   "erkennung": {
+    "heute": "src/modules/statistik/components/StatistikBereich.jsx:849 (offeneVorschlaege compté au rendu de RechnungZeitraumVorschlag)",
+    "brancher": "détecter l'arrivée d'une Rechnung dans le registre et émettre « Leistungszeitraum offen » sans attendre l'ouverture de l'écran"
+   },
+   "schritte": [
+    {
+     "geste": "statistik.rechnungZeitraumSetzen",
+     "profil": "statistiker",
+     "ecran": "RechnungZeitraumVorschlag src/modules/statistik/components/StatistikBereich.jsx:750",
+     "auto": "automatisierbar",
+     "teile": [
+      [
+       "statistik.rechnungZeitraumZuruecksetzen"
+      ]
+     ],
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "période proposée par la facture (r.von/r.bis, src/modules/statistik/components/StatistikBereich.jsx:800) et regZeit existant (src/modules/statistik/components/StatistikBereich.jsx:781)",
+      "schwelle": "Rechnung sans regZeit, von ≤ bis (zeitraumVerkehrt), aucun mois clos dans [von, bis] (zeitraumWache repository.js:137)",
+      "sichtbar": "Verlauf rechnung_zeitraum_gesetzt src/modules/statistik/repository.js:489 ; cloche src/modules/statistik/repository.js:504 pour une correction",
+      "zurueck": "rechnungZeitraumZuruecksetzen src/modules/statistik/repository.js:518"
+     },
+     "stufen": {
+      "1": "signaler les Rechnungen dont la période n'est pas confirmée",
+      "2": "afficher la période proposée par la facture",
+      "3": "poser la période proposée après Ja",
+      "4": "accepter seul la période proposée d'une Rechnung neuve hors mois clos, délai d'opposition jusqu'à la clôture",
+      "5": "apprendre l'écart habituel entre date de facture et Leistungszeitraum par client"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/statistik/components/StatistikBereich.jsx:855 (pastille « offen », indépendante du réglage)",
+      "2": "src/modules/statistik/components/StatistikBereich.jsx:800 (période proposée pré-remplie)",
+      "3": "src/modules/statistik/components/StatistikBereich.jsx:794 (uebernehmen : clic humain, indépendant du réglage)",
+      "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:57) n'agit pas ici",
+      "5": "Regler ohne Wirkung — non lu"
+     }
+    }
+   ],
+   "endSignal": "écriture state:finanzen.regZeit par l'écran src/modules/statistik/components/StatistikBereich.jsx:803 après le oui de la porte (Verlauf src/modules/statistik/repository.js:489)",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57 (autopilotDarf('geld') — non lu dans statistik)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine geld)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze : geld plafonné à 3 hors clé)"
+    ],
+    "granularite": "domaene"
+   },
+   "schutz": [
+    {
+     "ou": "src/modules/statistik/repository.js:125",
+     "plafond": "mois de paie clos : 0 écriture sur un coût de paie",
+     "quoi": "monatsWache → abschlussRepository.istGeschlossen (règle lohnMonatSperrtKosten, paie non lue)"
+    },
+    {
+     "ou": "src/modules/statistik/repository.js:72",
+     "plafond": "profil hors 'kosten' : refus",
+     "quoi": "rollenWache darfSchreiben('kosten')"
+    },
+    {
+     "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:121",
+     "plafond": "geld 3",
+     "quoi": "plafond serveur du domaine geld (zwilling_autonomie_grenze)"
+    }
+   ]
+  },
+  {
+   "domaene": "geld",
+   "weiter": [],
+   "weiter_extern": [
+    "Sous dualSchreiben, kosten_positionen → trg_40_vorschlag crée la ligne Vorschlag serveur (supabase/migrations/20260718700000_p7_statistik_rentabilitaet.sql:136)",
+    "La position entre dans la file D4.statistik.kostenZuordnung (même profil)"
+   ],
+   "kette": "propre (domaine geld) — mais aucun lecteur de niveau dans ce module : rien ne démarre la suite en niveau",
+   "trous": [
+    "La suppression n'a pas de miroir serveur : la ligne kosten_positionen reste → ajouter un delete/soft-delete sous dualSchreiben.",
+    "Regler ohne Wirkung aux niveaux 1, 2, 5 (et 4 pour la suppression)."
+   ],
+   "alt": [],
+   "id": "D4.statistik.eigeneKosten",
+   "titre_de": "Eigene Kosten erfassen, korrigieren, löschen und wiederherstellen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "le Statistiker identifie un coût que nul module ne fait remonter (Fremdleistung, frais) — écran Kostenmodell",
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1731"
+   },
+   "erkennung": {
+    "heute": "src/modules/statistik/wirtschaft.js:124 (doppelVerdacht gleiche_handerfassung signale une saisie en double, à la lecture)",
+    "brancher": "rapprocher les pièces du Postfach/Rechnungseingang sans Kostenposition et proposer la saisie ; récurrence déjà automatique (expandRecurring logic.js:1934)"
+   },
+   "schritte": [
+    {
+     "geste": "statistik.eigeneKostenSpeichern",
+     "profil": "statistiker",
+     "ecran": "KostenTab src/modules/statistik/components/StatistikBereich.jsx:1498",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "positions récurrentes (rhythmus/guelltigBis, logic.js:1934) et doppelVerdacht (wirtschaft.js:51)",
+      "schwelle": "occurrence suivante d'un coût récurrent déjà validé ; jamais une nouvelle position sans pièce nommée",
+      "sichtbar": "Verlauf eigene_kosten_erfasst src/modules/statistik/repository.js:675",
+      "zurueck": "eigeneKostenLoeschen → papierkorb src/modules/statistik/repository.js:683"
+     },
+     "stufen": {
+      "1": "signaler un coût récurrent arrivé à échéance",
+      "2": "proposer la position pré-remplie",
+      "3": "l'enregistrer après Ja",
+      "4": "laisser l'occurrence récurrente compter seule (déjà fait par dépliage)",
+      "5": "apprendre les coûts mensuels réguliers non saisis"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun signal d'échéance",
+      "2": "Regler ohne Wirkung — aucune proposition",
+      "3": "src/modules/statistik/components/StatistikBereich.jsx:1521 (speichern : clic humain)",
+      "4": "src/modules/statistik/logic.js:1934 (expandRecurring déplie seul les occurrences, indépendant du réglage)",
+      "5": "Regler ohne Wirkung — non lu"
+     }
+    },
+    {
+     "geste": "statistik.eigeneKostenLoeschen",
+     "profil": "statistiker",
+     "ecran": "KostenTab src/modules/statistik/components/StatistikBereich.jsx:1498",
+     "auto": "automatisierbar",
+     "teile": [
+      [
+       "statistik.eigeneKostenWiederherstellen"
+      ]
+     ],
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "doppelVerdacht typ gleiche_handerfassung (src/modules/statistik/wirtschaft.js:124)",
+      "schwelle": "deux saisies à la main même catégorie, même montant, même jour, même libellé",
+      "sichtbar": "Verlauf eigene_kosten_geloescht src/modules/statistik/repository.js:722 (position en papierkorb)",
+      "zurueck": "eigeneKostenWiederherstellen src/modules/statistik/repository.js:738"
+     },
+     "stufen": {
+      "1": "signaler le doublon soupçonné",
+      "2": "proposer la suppression du second",
+      "3": "le mettre à la corbeille après Ja",
+      "4": "mettre seul le doublon certain à la corbeille, délai d'opposition, restauration possible",
+      "5": "apprendre les vrais doubles paiements (doublons refusés)"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/statistik/wirtschaft.js:139 (doppelVerdacht rend le soupçon à l'écran Wirtschaft, indépendant du réglage)",
+      "2": "Regler ohne Wirkung — aucune proposition de suppression",
+      "3": "src/modules/statistik/components/StatistikBereich.jsx:1562 (loeschen : clic humain avec motif)",
+      "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:57) n'agit pas ici",
+      "5": "Regler ohne Wirkung — non lu"
+     }
+    }
+   ],
+   "endSignal": "sSet state:statistik src/modules/statistik/repository.js:671 / src/modules/statistik/repository.js:707 / src/modules/statistik/repository.js:754",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57 (autopilotDarf('geld') — non lu dans statistik)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine geld)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze : geld plafonné à 3 hors clé)"
+    ],
+    "granularite": "domaene"
+   },
+   "schutz": [
+    {
+     "ou": "src/modules/statistik/repository.js:125",
+     "plafond": "mois de paie clos : 0 écriture sur un coût de paie",
+     "quoi": "monatsWache → abschlussRepository.istGeschlossen (règle lohnMonatSperrtKosten, paie non lue)"
+    },
+    {
+     "ou": "src/modules/statistik/repository.js:72",
+     "plafond": "profil hors 'kosten' : refus",
+     "quoi": "rollenWache darfSchreiben('kosten')"
+    },
+    {
+     "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:121",
+     "plafond": "geld 3",
+     "quoi": "plafond serveur du domaine geld (zwilling_autonomie_grenze)"
+    }
+   ]
+  },
+  {
+   "domaene": "geld",
+   "weiter": [],
+   "weiter_extern": [
+    "kostenVorschlag relit le modèle (src/modules/statistik/logic.js:396) : les Vorschläge de D4.statistik.kostenZuordnung changent, la Rentabilité se répartit autrement"
+   ],
+   "kette": "propre (domaine geld) — mais aucun lecteur de niveau dans ce module : rien ne démarre la suite en niveau",
+   "trous": [
+    "Aucune cloche alors que des milliers d'euros changent de chantiers → émettre une cloche vers chefin.",
+    "Regler ohne Wirkung aux niveaux 2, 4, 5."
+   ],
+   "alt": [],
+   "id": "D4.statistik.kostenmodell",
+   "titre_de": "Kostenmodell je Kategorie einstellen oder zurücksetzen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "le Statistiker règle la Wirkung d'une catégorie dans le Kosten-Inventar",
+    "ou": "src/modules/statistik/components/KostenInventar.jsx:90"
+   },
+   "erkennung": {
+    "heute": "src/modules/statistik/logic.js:317 (kostenInventar : gemischt / eigeneRegel signalent qu'un réglage ne correspond pas à ce que le moteur fait)",
+    "brancher": "signaler une catégorie dont eigeneRegel = anzahl (le réglage ne touche plus aucune position)"
+   },
+   "schritte": [
+    {
+     "geste": "statistik.kostenmodellSetzen",
+     "profil": "statistiker",
+     "ecran": "KostenInventar src/modules/statistik/components/KostenInventar.jsx:212",
+     "auto": "automatisierbar",
+     "teile": [
+      [
+       "statistik.kostenmodellZuruecksetzen"
+      ]
+     ],
+     "regel": {
+      "akteur": "Regler",
+      "daten": "kostenInventar src/modules/statistik/logic.js:317 (wirkung effective, gemischt, eigeneRegel, summe)",
+      "schwelle": "jamais seul : un réglage de catégorie déplace tous ses euros ; proposer seulement quand toutes les positions effectives divergent du réglage",
+      "sichtbar": "Verlauf kostenmodell_gesetzt src/modules/statistik/repository.js:223",
+      "zurueck": "kostenmodellZuruecksetzen src/modules/statistik/repository.js:238"
+     },
+     "stufen": {
+      "1": "signaler une catégorie mêlée ou dont le réglage ne touche rien",
+      "2": "proposer la Wirkung effective comme réglage",
+      "3": "poser le réglage après Ja",
+      "4": "aucun réglage seul (plafond geld 3 hors clé)",
+      "5": "apprendre de la répartition manuelle répétée d'une catégorie"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/statistik/logic.js:355 (gemischt rendu au Kosten-Inventar, indépendant du réglage)",
+      "2": "Regler ohne Wirkung — aucune proposition",
+      "3": "src/modules/statistik/components/KostenInventar.jsx:90 (clic humain après confirmation)",
+      "4": "Regler ohne Wirkung — plafond serveur geld 3 et aucun lecteur client",
+      "5": "Regler ohne Wirkung — non lu"
+     }
+    }
+   ],
+   "endSignal": "sSet state:statistik.einstellungen src/modules/statistik/repository.js:211 / src/modules/statistik/repository.js:249",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57 (autopilotDarf('geld') — non lu dans statistik)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine geld)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze : geld plafonné à 3 hors clé)"
+    ],
+    "granularite": "domaene"
+   },
+   "schutz": [
+    {
+     "ou": "src/modules/statistik/repository.js:125",
+     "plafond": "mois de paie clos : 0 écriture sur un coût de paie",
+     "quoi": "monatsWache → abschlussRepository.istGeschlossen (règle lohnMonatSperrtKosten, paie non lue)"
+    },
+    {
+     "ou": "src/modules/statistik/repository.js:72",
+     "plafond": "profil hors 'kosten' : refus",
+     "quoi": "rollenWache darfSchreiben('kosten')"
+    },
+    {
+     "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:121",
+     "plafond": "geld 3",
+     "quoi": "plafond serveur du domaine geld (zwilling_autonomie_grenze)"
+    }
+   ]
+  },
+  {
+   "domaene": "geld",
+   "weiter": [],
+   "weiter_extern": [
+    "Export Buchungsstapel EXTF (buchungsstapelExtf, lib/export/datevBuchungsstapel.js, importé StatistikBereich.jsx:80)"
+   ],
+   "kette": "propre (domaine geld) — mais aucun lecteur de niveau dans ce module : rien ne démarre la suite en niveau",
+   "trous": [
+    "Pas de retour arrière du réglage → ajouter une restauration depuis le Verlauf.",
+    "Regler ohne Wirkung aux niveaux 4 et 5."
+   ],
+   "alt": [],
+   "id": "D4.statistik.datevEinstellungen",
+   "titre_de": "DATEV-Einstellungen für den Buchungsstapel pflegen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "réglages DATEV incomplets (Berater, Mandant, WJ-Beginn, Sachkontenlänge, SKR, comptes)",
+    "ou": "src/modules/statistik/components/DatevEinstellungen.jsx:27"
+   },
+   "erkennung": {
+    "heute": "src/modules/statistik/components/DatevEinstellungen.jsx:27 (datevKopfFehlt au rendu : « unvollständig »)",
+    "brancher": "signal quand un export Buchungsstapel est refusé faute de réglage"
+   },
+   "schritte": [
+    {
+     "geste": "statistik.datevEinstellungenSetzen",
+     "profil": "statistiker",
+     "ecran": "DatevEinstellungen src/modules/statistik/components/DatevEinstellungen.jsx:21",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "skrVorschlag(d.skr) src/modules/statistik/components/DatevEinstellungen.jsx:33 et datevKopfFehlt l.27",
+      "schwelle": "comptes manquants pour une catégorie : reprendre la proposition SKR03/SKR04 ; Berater/Mandant jamais devinés",
+      "sichtbar": "Verlauf datev_einstellungen_gesetzt src/modules/statistik/repository.js:1009 (vorher/nachher)",
+      "zurueck": "fehlt — aucun retour, l'ancienne valeur n'est que dans le Verlauf"
+     },
+     "stufen": {
+      "1": "signaler les réglages manquants",
+      "2": "proposer les comptes SKR",
+      "3": "enregistrer après Ja",
+      "4": "compléter seul les comptes manquants par la proposition SKR",
+      "5": "apprendre les comptes corrigés avec le Steuerberater"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/statistik/components/DatevEinstellungen.jsx:27 (« unvollständig », indépendant du réglage)",
+      "2": "src/modules/statistik/components/DatevEinstellungen.jsx:33 (bouton de proposition SKR)",
+      "3": "src/modules/statistik/components/DatevEinstellungen.jsx:37 (clic humain)",
+      "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:57) n'agit pas ici",
+      "5": "Regler ohne Wirkung — non lu"
+     }
+    }
+   ],
+   "endSignal": "sSet state:statistik.einstellungen.datev src/modules/statistik/repository.js:1008",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57 (autopilotDarf('geld') — non lu dans statistik)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine geld)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze : geld plafonné à 3 hors clé)"
+    ],
+    "granularite": "domaene"
+   },
+   "schutz": [
+    {
+     "ou": "src/modules/statistik/repository.js:125",
+     "plafond": "mois de paie clos : 0 écriture sur un coût de paie",
+     "quoi": "monatsWache → abschlussRepository.istGeschlossen (règle lohnMonatSperrtKosten, paie non lue)"
+    },
+    {
+     "ou": "src/modules/statistik/repository.js:72",
+     "plafond": "profil hors 'kosten' : refus",
+     "quoi": "rollenWache darfSchreiben('kosten')"
+    },
+    {
+     "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:121",
+     "plafond": "geld 3",
+     "quoi": "plafond serveur du domaine geld (zwilling_autonomie_grenze)"
+    }
+   ]
+  }
+ ],
+ "techniques": [
+  {
+   "id": "statistik.periodeMerken",
+   "appels": [
+    "src/modules/statistik/logic.js:89",
+    "src/modules/statistik/components/StatistikBereich.jsx:2069"
+   ],
+   "raison": "préférence d'affichage : la période choisie (statistik:periode) est écrite dans le sessionStorage de l'onglet pour survivre à un F5 ; aucune donnée métier."
+  },
+  {
+   "id": "statistik.demoSeed",
+   "appels": [
+    "src/modules/statistik/repository.js:848",
+    "src/modules/statistik/repository.js:861",
+    "src/legacy/App.jsx:1470",
+    "src/legacy/App.jsx:3006"
+   ],
+   "raison": "semis de démonstration (mode DEMO) : écrit state:statistik avec 2 décisions et 1 coût propre ; pas un geste métier."
+  },
+  {
+   "id": "statistik.serverHelfer",
+   "appels": [
+    "src/modules/statistik/repository.js:788",
+    "src/modules/statistik/repository.js:803",
+    "src/modules/statistik/repository.js:811"
+   ],
+   "raison": "mécanismes partagés rpc/rpcVersuch/tUpsert du miroir tables, appelés par les gestes sous dualSchreiben ; leurs lignes d'écriture (791, 806, 814) sont rattachées aux gestes qui les appellent."
+  }
+ ],
+ "nonEcritures": [],
+ "doutes": [
+  "Profil : toutes les portes du lot gardent le domaine 'kosten' (roles.js:1374, standard master/chefin/statistiker) → profil statistiker, chefin et master en peutAussi.",
+  "Les 'automatisch' du module sont des CALCULS à la lecture (sammler.js, kostenVorschlag, expandRecurring), pas des gestes : ils n'écrivent rien et ne sont pas des pas d'Ablauf ; cités dans erkennung/ausfuehrung.",
+  "alt : projekt_controlling (pas 3 « Kosten- und Erlös-Zuordnung je Baustelle prüfen »), tank_kontrolle (pas 3 « Tankkosten je Baustelle prüfen » : carburant dérivé sammler.js:248 puis file de Zuordnung) et mietmaterial (pas 4 « Mietkosten der Baustelle zuordnen » : sammler.js:977) sont portés par D4.statistik.kostenZuordnung.",
+  "Niveaux 1–3 : les chemins cités existent indépendamment du réglage (le réglage n'est pas lu) ; seuls 4 et 5 sont sans aucun chemin. Le réglage 1–5 du domaine geld ne change donc rien dans ce module."
+ ],
+ "bugs": [
+  {
+   "ort": "src/modules/statistik/repository.js:876",
+   "text": "Sous dualSchreiben, p_zuordnung (uuid côté SQL, migration p7 l.204) reçoit l'id KV de la position (« fuhrpark:… », « material:aus:… », « kp-5 ») : l'RPC échoue et rpc() l'avale (l.793) — décision KV et serveur divergent en silence pour bestaetigt/manuell/ablehnen."
+  },
+  {
+   "ort": "src/modules/statistik/repository.js:974",
+   "text": "eigeneKostenLoeschen n'a pas de miroir serveur alors qu'eigeneKostenSpeichern upserte kosten_positionen (l.929) : la position supprimée reste côté tables."
+  },
+  {
+   "ort": "src/modules/statistik/repository.js:861",
+   "text": "seedeDemoStatistik écrase tout state:statistik (papierkorb, einstellungen.kostenmodell et datev perdus) — mode démo seulement."
+  },
+  {
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:499",
+   "text": "« Alle Vorschläge annehmen » boucle sur la commande unitaire : ni Verlauf récapitulatif ni cloche, contrairement au même geste via zuordnungenEntscheiden (repository.js:425/436)."
+  },
+  {
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:843",
+   "text": "rechnungZeitraumZuruecksetzen appelé sans clientRequestId : le dédoublonnage par Verlauf de la porte (repository.js:546) est mort pour cet appelant."
+  },
+  {
+   "ort": "src/modules/statistik/hooks.js:262",
+   "text": "Pont useStatistik.zuordnungSetzen sans appelant ; la voie réelle (befehle.metier.js:311 → kv.zuordnungSetzen) n'invalide pas ['statistik'] dans la porte."
+  }
+ ],
+ "manques": [
+  {
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:803",
+   "raison": "écriture state:finanzen.regZeit via setFin/regZeitSchreiben (StatistikBereich.jsx:196) non vue par le grep (setFin)"
+  },
+  {
+   "ort": "src/modules/statistik/components/KostenInventar.jsx:90",
+   "raison": "appel setzen(...) = st.kostenmodellSetzen passé en prop, invisible au grep du nom"
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "ablauf": "D4.statistik.kostenZuordnung",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler autopilotDarf('geld', 4) devant statistik.kostenZuordnen et exécuter la règle du pas"
+  },
+  {
+   "ablauf": "D4.statistik.kostenZuordnung",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "aucune donnée d'apprentissage : brancher un lecteur du Verlauf statistik sur la règle du pas"
+  },
+  {
+   "ablauf": "D4.statistik.zuordnungenZuruecksetzen",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler autopilotDarf('geld', 1) devant statistik.zuordnungenZuruecksetzen et exécuter la règle du pas"
+  },
+  {
+   "ablauf": "D4.statistik.zuordnungenZuruecksetzen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler autopilotDarf('geld', 2) devant statistik.zuordnungenZuruecksetzen et exécuter la règle du pas"
+  },
+  {
+   "ablauf": "D4.statistik.zuordnungenZuruecksetzen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler autopilotDarf('geld', 4) devant statistik.zuordnungenZuruecksetzen et exécuter la règle du pas"
+  },
+  {
+   "ablauf": "D4.statistik.zuordnungenZuruecksetzen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "aucune donnée d'apprentissage : brancher un lecteur du Verlauf statistik sur la règle du pas"
+  },
+  {
+   "ablauf": "D4.statistik.leistungszeitraum",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler autopilotDarf('geld', 4) devant statistik.rechnungZeitraumSetzen et exécuter la règle du pas"
+  },
+  {
+   "ablauf": "D4.statistik.leistungszeitraum",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "aucune donnée d'apprentissage : brancher un lecteur du Verlauf statistik sur la règle du pas"
+  },
+  {
+   "ablauf": "D4.statistik.eigeneKosten",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler autopilotDarf('geld', 1) devant statistik.eigeneKostenSpeichern et exécuter la règle du pas"
+  },
+  {
+   "ablauf": "D4.statistik.eigeneKosten",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler autopilotDarf('geld', 2) devant statistik.eigeneKostenSpeichern et exécuter la règle du pas"
+  },
+  {
+   "ablauf": "D4.statistik.eigeneKosten",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "aucune donnée d'apprentissage : brancher un lecteur du Verlauf statistik sur la règle du pas"
+  },
+  {
+   "ablauf": "D4.statistik.eigeneKosten",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler autopilotDarf('geld', 2) devant statistik.eigeneKostenLoeschen et exécuter la règle du pas"
+  },
+  {
+   "ablauf": "D4.statistik.eigeneKosten",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler autopilotDarf('geld', 4) devant statistik.eigeneKostenLoeschen et exécuter la règle du pas"
+  },
+  {
+   "ablauf": "D4.statistik.eigeneKosten",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "aucune donnée d'apprentissage : brancher un lecteur du Verlauf statistik sur la règle du pas"
+  },
+  {
+   "ablauf": "D4.statistik.kostenmodell",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler autopilotDarf('geld', 2) devant statistik.kostenmodellSetzen et exécuter la règle du pas"
+  },
+  {
+   "ablauf": "D4.statistik.kostenmodell",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler autopilotDarf('geld', 4) devant statistik.kostenmodellSetzen et exécuter la règle du pas"
+  },
+  {
+   "ablauf": "D4.statistik.kostenmodell",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "aucune donnée d'apprentissage : brancher un lecteur du Verlauf statistik sur la règle du pas"
+  },
+  {
+   "ablauf": "D4.statistik.datevEinstellungen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler autopilotDarf('geld', 4) devant statistik.datevEinstellungenSetzen et exécuter la règle du pas"
+  },
+  {
+   "ablauf": "D4.statistik.datevEinstellungen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "aucune donnée d'apprentissage : brancher un lecteur du Verlauf statistik sur la règle du pas"
+  }
+ ],
+ "schutz": [
+  {
+   "ou": "src/modules/statistik/repository.js:125",
+   "plafond": "mois de paie clos : 0 écriture sur un coût de paie",
+   "quoi": "monatsWache → abschlussRepository.istGeschlossen (règle lohnMonatSperrtKosten, paie non lue)"
+  },
+  {
+   "ou": "src/modules/statistik/repository.js:72",
+   "plafond": "profil hors 'kosten' : refus",
+   "quoi": "rollenWache darfSchreiben('kosten')"
+  },
+  {
+   "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:121",
+   "plafond": "geld 3",
+   "quoi": "plafond serveur du domaine geld (zwilling_autonomie_grenze)"
+  }
+ ]
+}

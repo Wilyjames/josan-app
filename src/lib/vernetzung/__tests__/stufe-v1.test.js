@@ -1,0 +1,63 @@
+// ============================================================
+//  VERNETZUNG V1 (17.12.2026) — banc du lecteur unique (client) : les cas communs, la correspondance 0–3 → 0–5,
+//  le texte allemand, la pureté du fichier, et la clé AUS (aucun fichier de l'app n'importe le module).
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { describe, it, expect } from "vitest";
+import { stufeFuer, netzZuStufe, netzDeckel, NETZ_ZU_STUFE, VERNETZUNG_SCHALTER, grundText } from "../stufe.js";
+import { ABLAUF_DOMAENE } from "../domaenen.gen.js";
+import { FAELLE, quellenVon } from "./_faelle-v1.js";
+const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js", "src/modules/tagesbericht/netzSteuerung.js",
+  "src/modules/zwillingRegler/etape7/ReglerSeite.jsx", "src/modules/zwillingRegler/selbst/selbst.js",
+  "src/data/backendFlag.js", "src/modules/zwillingRegler/vernetzung/SchutzRegler.jsx",
+  "src/modules/zwillingRegler/vernetzung/KettenRegler.jsx",   // + V4 : l'écran des chaînes
+  "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx", "src/modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx"].sort();   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
+
+describe("VERNETZUNG V1 · stufeFuer : un ordre, une réponse", () => {
+  for (const f of FAELLE) it(`cas ${f.nr} — ${f.was}`, () => {
+    const r = stufeFuer(f.ziel, quellenVon(f));
+    expect({ stufe: r.stufe, quelle: r.quelle, deckel: r.deckel, deckelQuelle: r.deckelQuelle, wirksam: r.wirksam, ohneEinspruch: r.ohneEinspruch }).toEqual(f.soll);
+  });
+  it("Netz 0–3 → 0, 2, 4, 4 ; plafonds paie 0, Schutz 2, sinon 4 ; hors échelle → null", () => {
+    expect([0, 1, 2, 3].map(netzZuStufe)).toEqual([0, 2, 4, 4]);
+    expect([netzZuStufe(4), netzZuStufe(-1), netzZuStufe("2"), netzZuStufe(null)]).toEqual([null, null, null, null]);
+    expect([netzDeckel("paie"), netzDeckel("kunde"), netzDeckel(null)]).toEqual([0, 2, 4]);
+    expect(Object.isFrozen(NETZ_ZU_STUFE)).toBe(true);
+  });
+  it("sans source du tout : défaut 1, aucun plafond ; entrées vides tolérées", () => {
+    expect(stufeFuer()).toMatchObject({ stufe: 1, quelle: "standard", wirksam: 1, deckelQuelle: "keiner" });
+    expect(stufeFuer({ schritt: "x" }, { netz: { "schritt:x": 9 } }).quelle).toBe("standard");
+  });
+  it("le domaine se lit dans la table générée quand l'appelant ne le donne pas", () => {
+    const [id, d] = Object.entries(ABLAUF_DOMAENE).find(([, x]) => x === "verw");
+    expect(stufeFuer({ ablauf: id }, { domaenen: { verw: 3 }, ablaufDomaene: ABLAUF_DOMAENE })).toMatchObject({ stufe: 3, quelle: "domaene" });
+    expect(d).toBe("verw");
+    expect(Object.values(ABLAUF_DOMAENE).filter((x) => x === "lohn").length).toBeGreaterThan(0);
+  });
+  it("le texte affiché est allemand et dit le plafond", () => {
+    expect(grundText(3, "katalogzeile", 4, "katalogzeile", 3)).toBe("Stufe 3 aus der Katalogzeile");
+    expect(grundText(5, "katalogzeile", 1, "katalogzeile", 1)).toBe("Stufe 5 aus der Katalogzeile, gedeckelt auf 1 (Grenze der Katalogzeile)");
+    expect(grundText(1, "standard", 0, "lohn", 0)).toBe("Stufe 1 Standard, gedeckelt auf 0 (Lohn)");
+  });
+});
+
+describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
+  const RACINE = process.cwd();
+  it("stufe.js n'importe rien (ni I/O, ni horloge)", () => {
+    const t = fs.readFileSync(path.join(RACINE, "src/lib/vernetzung/stufe.js"), "utf8");
+    expect(/^\s*import\s/m.test(t)).toBe(false);
+    expect(/Date\.now|new Date|fetch\(|supabase/.test(t.replace(/\/\/.*$/gm, ""))).toBe(false);
+    expect(VERNETZUNG_SCHALTER).toBe("concept:vernetzung_1217");
+  });
+  // V2 (17.12) : les quatre lecteurs importent leser.js (clé vernetzung:leser_1217) — la liste est FERMÉE ; personne d'autre.
+  it("seuls les lecteurs branchés par V2 importent src/lib/vernetzung (liste fermée)", () => {
+    let out; try { out = execFileSync("git", ["grep", "-l", "-E", "from ['\"][./]*(lib/)?vernetzung/|lib/vernetzung/", "--", "src"], { cwd: RACINE, encoding: "utf8" }); } catch { out = ""; }
+    const nutzer = out.split("\n").filter(Boolean).filter((f) => !f.startsWith("src/lib/vernetzung/"));
+    expect(nutzer.sort()).toEqual(V2_LESER);
+  });
+  it("domaenen.gen.js est à jour (généré par script)", () => {
+    expect(() => execFileSync("node", ["scripts/vernetzung/domaenen-bauen.mjs", "--check"], { cwd: RACINE, encoding: "utf8" })).not.toThrow();
+  });
+});

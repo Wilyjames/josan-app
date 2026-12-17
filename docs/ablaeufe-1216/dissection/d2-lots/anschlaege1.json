@@ -1,0 +1,2535 @@
+{
+ "lot": "anschlaege1",
+ "fichiers": {
+  "src/modules/anschlaege/anforderungAusAushang.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Clé anschlaege:anforderung_aus_aushang_1130 (AN seul allume) : aushangAnforderungAn lit schalterAn ; aushangAnforderungBezug(id) rend la source { konv: brett, nachricht: id, typ: aushang_lesebestaetigung } si l'id respecte la forme serveur ^[A-Za-z0-9._:-]{1,80}$ (20261108270500). Aucune écriture ici : prépare le formulaire « Neue Anforderung » ouvert depuis un Aushang par la Dispo (darfVerwalten)."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/anforderungSchliessen.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "Geste de fond : après la signature d'un Aushang au Brett (alsGelesen), sous la clé anschlaege:anforderung_schliessen_1130, lit anforderungenRepository.fuerDich() (l.31, lecture) et répond { ja: true } (l.44 antworten, appel dynamique non vu par l'extracteur) à chaque Anforderung ouverte typ aushang_lesebestaetigung dont details.bezug.nachricht = cet Aushang. Best-effort, jamais d'exception. Arrête la relance serveur team-anforderung-auto-erinnern (événement = signature)."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/autorAnzeige.js": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "Pur : autorAnzeige(von, rolle) rend le nom d'auteur, ou le libellé du profil (DROLE_LABEL) si von est une adresse e-mail, sinon « Disposition ». Aucune écriture, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/brettKanal.js": {
+   "lignes": 26,
+   "tranches": [
+    [
+     1,
+     26,
+     "Contexte React BrettKanalKontext + BrettAlsKanal : sous Team MA, MaAnschlaege se rend en ligne de canal « Schwarzes Brett · nur lesen » ; textes BRETT_KANAL_TEXT (knopf « Gelesen & verstanden »). Aucune écriture : la signature passe par la même porte alsGelesen."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/glockeHintergrund.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "glockeImHintergrund(etikett, lauf) lance la cloche (pose/retrait) sans l'attendre, refus en console seulement : un échec de cloche n'est jamais signalé à l'écran (signal perdu silencieusement)."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/index.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "Surface publique du module : réexporte AushangWarnung, useAnschlaege, anschlaegeRepository, seedeDemoAnschlaege, clés KV (state:anschlaege, state:anschlag_lesungen), fonctions pures (offeneLesebestaetigungen, dispoLeser…). SchwarzesBrett/MaAnschlaege chargés à la demande par App.jsx."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/hooks.js": {
+   "lignes": 288,
+   "tranches": [
+    [
+     1,
+     79,
+     "anschlagGlockenIds (ids déterministes anschlag/anschlag_erinnerung/anschlag_geaendert:<id>:<adresse>), glockenZurueckziehen → notificationsRepository.zurueckziehenAlle (l.64), erinnerungNotifs (cloche « Lesebestätigung fehlt », prioritaet wichtig, id par annonce × destinataire) et geaendertNotif."
+    ],
+    [
+     80,
+     208,
+     "useAnschlaege : lectures list/lesungen (l.85-86, TanStack), Broadcast ANSCHLAEGE_TOPIC ; erstellen → repository.erstellen (l.154) puis cloches sendeAlle (l.169) aux adresses visées (anschlagEmpfaenger) en tâche de fond ; loeschen → repository.loeschen (l.189) puis retrait de toutes les cloches ; alsGelesen → repository.alsGelesen (l.199) avec la version vue, puis (hors Dispo) retrait des cloches de SA propre adresse et aushangAnforderungSchliessen. Chez la Dispo, la cloche de rôle reste (hypothèse notée)."
+    ],
+    [
+     209,
+     288,
+     "aendern → repository.aendern (l.219), retrait des cloches chez qui l'avis ne vise plus, cloche « Anschlag geändert » (sendeAlle l.234) à ceux qu'il vise ; lesungZuruecknehmen (l.250) retire la signature valide (y compris ancienne clé frueher) ; erinnern : cloches « Lesebestätigung fehlt » (sendeAlle l.272) aux offeneLeser — rappel uniquement au clic, aucun planificateur ; compteurs dispoGelesen/maGelesen/offeneLeser purs."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/repository.js": {
+   "lignes": 600,
+   "tranches": [
+    [
+     1,
+     300,
+     "Stores KV state:anschlaege / state:anschlag_lesungen, MAX 200. rollenSperre (darfSchreiben('anschlaege') sur vonRolle connu). erstellen : idempotence par clientRequestId puis par contenu identique dans la minute, refus du vide ({leer}), sSet (l.133), Verlauf anschlag_erstellt (l.154), rétention qui évince et supprime les quittances orphelines avec Verlauf verdraengt (l.173-174). aendern : motif Pflicht, garde l'id et les signatures, inhaltGeaendertAm si titre/texte changent (rend les signatures caduques), sSet (l.264) + Verlauf anschlag_geaendert (l.273) avec entwerteteUnterschriften. Début lesungZuruecknehmen (motif Pflicht)."
+    ],
+    [
+     301,
+     600,
+     "lesungZuruecknehmen : sSet (l.307) + Verlauf lesung_zurueckgenommen (l.308). loeschen : idempotence par anneau rufe, motif Pflicht, sSet (l.361), pièce jointe passée « archiviert » au Datencenter (dateienRepository.statusSetzen l.397), Verlauf geloescht (l.402), signatures gardées. alsGelesen : signature versionnée (signaturWert), re-signature si texte changé, sSet (l.434), sans Verlauf (Q8). migriereVomLegacy : attend le profil (aufAkteur, rappel l.465), refuse le Mitarbeiter, écrit les deux stores (l.485-486) + Verlauf legacy_migriert (l.497). seriellesRepository + torWache('anschlaege') avec alsGelesen/lesungZuruecknehmen sous « lesequittung ». seedeDemoAnschlaege : sSeriell (l.581) + sSet (l.596) de deux annonces démo."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/logic.js": {
+   "lignes": 705,
+   "tranches": [
+    [
+     1,
+     300,
+     "Logique pure : ZIELGRUPPEN (alle, mitarbeiter, sakra, dispo), leserTokens/sichtbarFuer, anschlagEmpfaenger (adresses ma:<id> et dispo:<drole>, filtre nurBesetzteRollen), anschlagZiel (cible de cloche avec l'id écrit), gueltigBisTag/istGueltig au jour de Berlin (date illisible = encore valide), anschlaegeFuer/anschlaegeFuerBaustelle, lesungGueltig (signature postérieure au dernier changement de fond, ou signature-objet versionnée), aushaengeZuBestaetigen (neu/geaendert, null si source non lue). Aucune écriture : ces fonctions sont les détecteurs de l'événement « Aushang non signé »."
+    ],
+    [
+     301,
+     600,
+     "lesungenBilanz (compte Mitarbeiter et Disposition à part, veraltet), ungeleseneAnzahl, baueAnschlag (id an-<ts>), migriereBrett (id legacy déduit du contenu, reprise des brettack), dispoLeser (signature par e-mail d:<email>, anciennes clés d:Vorname seulement si prénom unique), leserAdresse, dispoGelesenAnzahl, offeneLeser (vide si Aushang expiré ; ouvriers puis bureau) — la liste que « Erinnern » sonne. Aucune écriture."
+    ],
+    [
+     601,
+     705,
+     "offeneLesebestaetigungen (personnes planifiées qui n'ont pas signé un Aushang en vigueur, ne bloque rien — lue par AushangWarnung et par le jumeau aushangVorSchicht), brettMigrationErlaubt (refuse Mitarbeiter et profils sans « anschaege »), anschlagText/kurzTitel/tagLokal/maGelesenAnzahl, interrupteur anschlaege:nur_besetzte_rollen (lu par l'appelant). Aucune écriture, aucun niveau lu."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/versionSigniert.js": {
+   "lignes": 59,
+   "tranches": [
+    [
+     1,
+     59,
+     "Clé anschlaege:version_signiert_1121 (AUS) : signaturWert écrit { wann, stand } (version vue) au lieu de la chaîne ISO ; gesehenGueltig juge une signature-objet par la version ; lesungZeit rend l'heure ; gesehenerStand lit inhaltGeaendertAm de la liste affichée. Pur, aucune écriture propre (la valeur est écrite par repository.alsGelesen)."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/components/AushangWarnung.jsx": {
+   "lignes": 71,
+   "tranches": [
+    [
+     1,
+     71,
+     "Jeton « 📌 Lesebestätigung fehlt (n) » du Wochenplan (App.jsx:9957) : lit list/lesungen par le cache du Brett (l.37-38, lectures) et offeneLesebestaetigungen des personnes planifiées ; n'a aucune porte, ne bloque pas la planification et n'envoie aucune cloche — détecteur à l'écran seulement."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/components/MappeAushaenge.jsx": {
+   "lignes": 78,
+   "tranches": [
+    [
+     1,
+     78,
+     "Bloc « Aushänge zu bestätigen » de la SakraMappe (SakraMappe.jsx:210) : lit list/lesungen (l.57-58), aushaengeZuBestaetigen (neu / geändert seit Bestätigung), bouton « Lesen und bestätigen » qui ouvre l'onglet chat (onGehZu). Ne signe rien ; silencieux si rien n'est lu ou tout est confirmé."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/components/MaAnschlaege.jsx": {
+   "lignes": 209,
+   "tranches": [
+    [
+     1,
+     100,
+     "Bannière Brett côté Mitarbeiter (Heute App.jsx:19991, canal Team App.jsx:21430, TeamMaB1.jsx:217) : useAnschlaege avec le lecteur MA ; lesen → an.alsGelesen (signature), zurueckziehen → frage motif Pflicht puis an.lesungZuruecknehmen ; quittiert=false (vue empruntée) cache les boutons ; ouverture de pièce jointe getFile."
+    ],
+    [
+     101,
+     209,
+     "Rendu : « ✎ Geändert am … · Bitte erneut lesen » si le fond a changé après la signature (lesungGueltig), bouton « gelesen & verstanden ✓ » / « ✓ Gelesen & verstanden » en canal (data-anker team.ma.brett.gelesen), « ↩ » pour retirer ; mode canal BrettAlsKanal : ligne + fenêtre lecture seule. Aucun signal propre : les cloches sont dans hooks.js."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/components/SchwarzesBrett.jsx": {
+   "lignes": 533,
+   "tranches": [
+    [
+     1,
+     270,
+     "Écran Brett de la Disposition (MsgsView.jsx:145, KommTeam.jsx:1234) : darfVerwalten = darfSchreiben('anschlaege') (MsgsView.jsx:151) ; clés d'envoi delRuf/neuRuf (idempotence) ; lesen/zurueckziehen pour le profil de bureau visé ; dateiWaehlen → prepFile + saveFile (upload local, l.132) ; erstellen (avertit si Gültig bis passé) → an.erstellen ; loeschen avec motif Pflicht → an.loeschen ; ✎ bearbeiten → an.aendern (motif Pflicht, toast « n · Bitte erneut lesen »). Jumeau Q2 (clé zwilling:q2_konzept_1213) : planFuerAushang/schichtenInGefahr."
+    ],
+    [
+     271,
+     533,
+     "erinnern → an.erinnern (toast « 🔔 n Erinnerung gesendet ») ; formulaire (Titel, Text, Zielgruppe, Gültig bis, 📎, « Veröffentlichen » data-anker pm-aushang-veroeffentlichen) ; état vide compact ; liste : bouton « Anforderung an Mitarbeiter » (clé anschlaege:anforderung_aus_aushang_1130 → onAnforderung du KommTeam), ✎, ×, bilan Mitarbeiter/Disposition, « N ohne Lesebestätigung », 🔔 Erinnern, jeton « ⚠ n Schichten in Gefahr » (Q2). Le rappel reste un clic : aucun planificateur ne relance."
+    ]
+   ]
+  },
+  "src/modules/bautagebuch/repository.js": {
+   "lignes": 139,
+   "tranches": [
+    [
+     1,
+     70,
+     "Porte client du Bautagebuch : rpc() générique (supabase.rpc l.26, panne réseau → ohneNetz) ; magasins locaux bautagebuch:ausstehend / bautagebuch:abgelehnt (localStorage, filtrés par compte, FAUTE-BTB-01) ; meldungenSenden : une cloche « Behinderung » (notificationsRepository.sende l.61) par Behinderung NEUVE dite par le serveur, id fixe ; einmalSenden → rpc bautagebuch_schreiben (l.66)."
+    ],
+    [
+     71,
+     139,
+     "speichern : contrôle eintragFehler, envoi, sinon brouillon local (wartet) ; ausstehendeSenden : rejeu de la file, un refus passe « abgelehnt » avec motif ; lectures schichtLesen/liste (l.108-110) ; freigeben (l.112, bureau) ; wacheStarten : rejeu automatique à l'événement « online » (l.120) et au montage (l.122) ; eintraegeFuerDoku : liste pour le livre Einsatzleitung (l.134), [] si clé AUS ou 42501, sinon erreur dite."
+    ]
+   ]
+  },
+  "src/modules/bautagebuch/logic.js": {
+   "lignes": 175,
+   "tranches": [
+    [
+     1,
+     175,
+     "Règles pures (clé doku:bautagebuch) : WETTER, BEHINDERUNG_ARTEN (zug_verspaetet, sperrpause_verkuerzt, material_fehlt, wetter, sonstiges), limites (6 photos Sakra), eintragFehler (mots du serveur bautagebuch_pruefen), eintragFormen, personalAusSchicht (homonymes par id), elemente (éléments libérables), fuerAuftraggeber (seuls les libérés), tagesZeile, behinderungMeldung (cloche dispo:einsatzleiter, typ bautagebuch_behinderung, wichtig, ziel view dokumentation — décision ③), nachBaustelle. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/bautagebuch/abgelehntEntwurf.js": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Clé bautagebuch:abgelehnt_entwurf_1121 : abgelehnterEntwurf rend l'entrée refusée de ce lieu (texte entier) pour la remettre au formulaire ; pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/bautagebuch/knopfStand.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "knopfStand(schicht) : « abgelehnt » / « wartet » / \"\" lu dans les deux magasins locaux, pour le bouton de Heute ; pur, aucune écriture, aucun signal vers le bureau."
+    ]
+   ]
+  },
+  "src/modules/bautagebuch/components/BautagebuchEintrag.jsx": {
+   "lignes": 182,
+   "tranches": [
+    [
+     1,
+     100,
+     "Feuille du Sakra (ouverte par BautagebuchKnopf depuis HeuteHeld) : départ du brouillon en attente, du refus (clé abgelehnt_entwurf) ou d'une feuille neuve avec Personal du plan ; schichtLesen (l.64, lecture) pour compléter l'entrée existante, lecture en échec bloque l'envoi ; fotoNehmen → anhangOderOhneNetz (upload, l.77 ; sans réseau « Fotos nachreichen ») ; speichern → bautagebuchRepository.speichern (l.92), toast, solde le refus (abgelehntVerstanden)."
+    ],
+    [
+     101,
+     182,
+     "Formulaire : Wetter, Temperatur, Leistung, Behinderungen (« gehen als Meldung an die Einsatzleitung »), Mängel, Fotos (6 max), Personal ; bouton « Bautagebuch speichern » ; message « Vom Server abgelehnt … Verstanden ». Les Mängel ne déclenchent aucun signal (seules les Behinderungen sonnent)."
+    ]
+   ]
+  },
+  "src/modules/bautagebuch/components/BautagebuchBuero.jsx": {
+   "lignes": 76,
+   "tranches": [
+    [
+     1,
+     76,
+     "Écran bureau dans Dokumentation › Einsatzleitung (Kundenvariante, DokumentationBereich.jsx:429) : liste de la période (l.27, lecture), muet si 42501 ; case « an Auftraggeber freigeben » par élément → bautagebuchRepository.freigeben (l.41). Libération purement manuelle, élément par élément ; aucun signal."
+    ]
+   ]
+  },
+  "src/modules/bautagebuch/components/BautagebuchKnopf.jsx": {
+   "lignes": 46,
+   "tranches": [
+    [
+     1,
+     46,
+     "Bouton « 📓 Bautagebuch » de Heute (HeuteHeld.jsx:19) pour le Sakra de la Schicht seulement (schicht.binSakra), clé doku:bautagebuch, absent sous viewAs ; arme le rejeu (wacheStarten) au montage et affiche « ⚠ Vom Server abgelehnt » ou ⏳. Aucune écriture propre ; aucun rappel si le Sakra n'écrit pas sa journée."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/index.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "Façade du module Dokumentation : réexporte la logique (périodes, Abteilungen, empfaengerVon, dokumentBauen), le repository (BUECHER, DOKU_REGELN_KEY), buch.js, regeln.js (SCHWELLEN), quelques livres (bautagebuch, tankbuch, bestandsbuch, fahrzeugakte) et zip.js. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/netzWache.js": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "mitNetzWache(arbeit) : course contre l'événement « offline » et une borne de 30 s pour « Inhalt anzeigen » ; refus en texte (NETZ_WEG_TEXT, NETZ_LANGSAM_TEXT). La lecture abandonnée n'écrit rien ; aucun signal hors l'écran."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/regeln.js": {
+   "lignes": 92,
+   "tranches": [
+    [
+     1,
+     92,
+     "Table unique des seuils d'Auffälligkeit (lnTage 7, tankbelegTage 14, materialTage 30, ausgabePruefungTage 3, tuevTage 30, anfrageTage 5, panneTage 3, problemTage 7, differenzEuro 20, dokumentTage 30) réglables par la Geschäftsführung dans state:dokumentation_regeln ; schwellen() (vide = standard, 0 permis), schwellenFehler (jours entiers), tageZwischen, seitText, auffaelligkeit(). Ce sont des DÉTECTEURS d'événements (délais dépassés) qui ne lisent aucun niveau et n'émettent aucun signal : ils ne vivent que dans le livre produit."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/archivNummer.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "archivBasisMitServer : pour une pièce neuve, demande le numéro au serveur (nummerZiehen, domaine « dokumentation », zone année-Abteilung — écriture RPC non vue par l'extracteur, l.31) et relève le compteur du carnet ; version d'une lignée existante ou clé AUS : chemin local d'avant."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/archiv.js": {
+   "lignes": 176,
+   "tranches": [
+    [
+     1,
+     176,
+     "Archive pure des pièces (state:dokumentationen) : Kürzel ABK par Abteilung, numéro DOK-<Jahr>-<Kürzel>-<nnnn>, empreinte FNV du contenu (même contenu = même version), gliederung et unterschied en phrases, archivEintragBauen (version suivante), archivEintragEinfuegen (pose sur le carnet relu, conflits zaehler/linie/doppelt, numéro serveur), mitNummer, archivFuer (tait les pièces à montants de paie à qui n'a pas sonder.verdienst_je_person). Aucune I/O."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/buch.js": {
+   "lignes": 303,
+   "tranches": [
+    [
+     1,
+     300,
+     "Squelette pur du livre (Wortlaut 195/197) : neuesBuch (huit parties, warnungen, leer), briques objekt/tabelle (colonne vide nommée)/postenTabelle/absatz/untertitel ; buchZuDokument rend Kopf, Kennzahlen, Eröffnung, Auffälligkeiten (jamais pour la variante kunde, décision ④), Chronik, Offene Posten, Korrekturen, Anlagen, Anhang Verlauf (archive > 500 nommée), Stand vorläufig/endgültig ; chronikZeilen, fingerprint FNV-1a (même contenu = même empreinte), début de versionsUnterschied. Aucune écriture, aucun signal : les Auffälligkeiten ne quittent jamais le document, aucun niveau lu."
+    ],
+    [
+     301,
+     303,
+     "Fin de versionsUnterschied : « Inhalt geändert, gleiche Gliederung » quand l'empreinte change sans changer la structure — la nouvelle version d'une pièce se dit en phrase, sans cloche ni événement vers qui l'a reçue."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/zip.js": {
+   "lignes": 230,
+   "tranches": [
+    [
+     1,
+     157,
+     "Écrivain ZIP « stored » sans dépendance (CRC-32, heure DOS, en-têtes locaux/centraux, noms UTF-8) et zipBauen qui préfère fflate (import dynamique) puis retombe sur zipStore. Aucune écriture de magasin : rend des octets pour le téléchargement."
+    ],
+    [
+     158,
+     230,
+     "verzeichnisFehltBytes : note allemande « Inhaltsverzeichnis fehlt » jointe à l'archive quand l'inventaire PDF échoue ; dataUrlBytes décode les data:-URL (null si illisible, la pièce est nommée absente). Aucun signal hors du fichier."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/logic.js": {
+   "lignes": 941,
+   "tranches": [
+    [
+     1,
+     300,
+     "Assemblage pur : berlinZeit/berlinTagVon, PERIODEN (tag, woche, monat, jahr), periodeSpanne bornée (mois 1..12, semaines existantes), tagLabel, imZeitraum, DATUM_FELDER/datumVon, ABTEILUNGEN (16 matières avec domaines du journal et profils : einsatzleitung→einsatzleiter … qualitaet→qm, unternehmen et mitarbeiter-Chronik pour master/chefin/teamleiter), abteilungenFuer (schreibRollen('dokumentation') + droit sonder.doku_alle_abteilungen pour master/chefin). Aucune écriture."
+    ],
+    [
+     301,
+     600,
+     "darfDokumentieren/dokuFehler (refus en toutes lettres), EMPFAENGER = chefin, teamleiter, master (adresses dispo:*), dokuDateiname, FORMAT (euro, zahl à virgule, datum, zeit Berlin), tabelleAus (colonnes vides nommées, « Weitere Angaben »), verlaufZeile (masque les noms sujets, jamais l'acteur), verlaufZusammenfassung pour l'année. Aucune écriture."
+    ],
+    [
+     601,
+     900,
+     "Règle « abgerechnet als » (einsatzZeilen : le remplacé ne voyage jamais, nurGemeldet), MASKE_TEXT et namenMaskieren sans RegExp avec bords de mot et noms longs d'abord (S116-5) ; LEER_TEXT ; dokumentBauen (faits puis Verlauf, résumé annuel, KPI « aus dem Archiv », règle non citée dans la pièce) ; archivName et postfachVerzeichnis (titre dokumentation S117-1). Pur : aucun signal, aucun événement, aucune lecture de niveau."
+    ],
+    [
+     901,
+     941,
+     "Wortlaut 191 : vorschauSchluessel et ausgabeFreigegeben (l.915) ferment PDF et Senden tant que la même documentation n'a pas été vue — garde-fou qui interdit tout envoi automatique quel que soit le niveau ; AUSGABE_SPERRE_TEXT, letzteAnfrage (jeton, la réponse tardive est périmée), abschnittSchluessel, OHNE_NETZ_TEXT (hors ligne aucune pièce)."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/components/DokumentationBereich.jsx": {
+   "lignes": 671,
+   "tranches": [
+    [
+     1,
+     260,
+     "Écran Dokumentation d'une Abteilung : abteilungenFuer(drole) ; lecture des seuils regelnLesen (l.98) si sonder.doku_schwellen ; anzeigen → zusammenstellen sous mitNetzWache (l.114), refusé hors ligne, aperçu gardé avec clé et sendeRuf ; herunterladen → erstellen (l.152, archive la pièce) + archivMitBelegen (l.156, ZIP) ou PDF ; fuerAuftraggeber → erstellen variante kunde (l.183) ; senden → erstellen (l.199) + fuerEmpfaenger (l.201, fassung sans montants pour le Teamleiter) + pdfDatenUrl + senden (l.207) ; archivListe (l.231) ; regelnSpeichern (l.242). Tout part d'un clic : aucun envoi périodique."
+    ],
+    [
+     261,
+     490,
+     "Rendu : DokumentationZwilling (jumeau AlarmZwilling, pièce archivée à son objet) en tête ; pas 1-2-3, choix Abteilung/Zeitraum/Datum/Fokus (Mitarbeiter par liste), cases Vorgangsprotokoll/Belege/Bilder, règle « Abgerechnet als » de l'Einsatzleitung, réglage des Schwellen (« 💾 Schwellen speichern »), « 👁 Inhalt anzeigen », aperçu (Stand, Auffälligkeiten, Offene Posten), boutons « 📄 Als PDF herunterladen », « 🏗 Für den Auftraggeber (PDF) », « Senden an » chefin/teamleiter/master « 📨 Senden », BautagebuchBuero (Einsatzleitung), archive de l'Abteilung ; blobLaden. Les Auffälligkeiten comptées ne partent nulle part."
+    ],
+    [
+     491,
+     671,
+     "PostfachDownload (importé par les Postfächer Baustelle/Fahrzeug) → postfachArchiv (l.496) puis ZIP téléchargé, toast avec fichiers manquants ; DokumentAnsicht rend le même objet que le PDF ; ArchivTabelle (40 premières, « Datei nicht mehr im Speicher » / « Speichern fehlgeschlagen ») ; rolleWort traduit seulement les mots de profil. Aucune écriture propre hors postfachArchiv."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/repository.js": {
+   "lignes": 1646,
+   "tranches": [
+    [
+     1,
+     280,
+     "Porte Dokumentation : imports dynamiques, spure() → logEreignis domaene dokumentation (l.69, mécanisme commun) ; import du Lohnbuch buecher/lohn.js (l.44) et lib/lohn normSd (l.54) — paie, non ouverts ; schichtenFlach, inZeit, ueberlappt ; SAMMLER (Fachdaten) einsatzleitung (règle abgerechnet als, maskieren), bestaetigung, durchfuehrung, kraftstoff, material, fuhrpark (début). Lectures seules."
+    ],
+    [
+     281,
+     560,
+     "SAMMLER suite : fuhrpark, unterkunft (Belegungen par recouvrement), fahrgemeinschaft, lohn (importe lohn/repository, lohn/klaerung — paie, non lus), verwaltung, ln, qualitaet, statistik, projekte (projekteRepository.liste/nachtraege l.485-486, lectures), koordination (Aushänge du Brett lus) ; faktenFuer (chute nommée « Fachdaten nicht lesbar ») ; début de verlaufFuer. Aucune écriture."
+    ],
+    [
+     561,
+     840,
+     "verlaufFuer (journal vif + archive, dédoublonné, ausArchiv), dateiNamenFuer, DOKU_REGELN_KEY, wochenLesen (planungRepository.listWeeks/readWeek l.604/616, lectures), chatsZaehlen (nombres seulement), LESER qualitaet/einsatzleitung (lit aussi bautagebuch eintraegeFuerDoku)/kraftstoff/material/fuhrpark ; stammdatenNorm et lohnMonateLesen (l.713-742 : appels vers la paie lohn/logic, lohnMonatRezept, fuhrparkAbzug, kraftstoff.lohnabzuege — non ouverts, lectures) ; LESER lohn/verwaltung/ln/unterkunft/fahrgemeinschaft/statistik (lohnkostenRepository.liste l.799 — paie-statistique, lecture)/projekte/koordination ; ohneEuro ; début BUECHER. Aucune écriture."
+    ],
+    [
+     841,
+     1110,
+     "BUECHER (bauen, domaines, varianten kunde/ohneBetraege, zusammengesetzt) ; standVon (endgültig si chaque mois est geschlossen au Monatsabschluss) ; fachdatenBuch ; BILD_MAX ; bilderBlockFuer ; regelnLesen ; regelnSpeichern (droit sonder.doku_schwellen l.962, sSeriell l.972 + sSet l.978 state:dokumentation_regeln, Verlauf dokumentation_regeln_geaendert) ; zusammenstellen (dokuFehler, lecture sans écriture, livres composés Unternehmensbuch/Mitarbeiter-Chronik avec Abteilungen tombées nommées, fassung ohneBetraege, variante kunde avec photos libérées du Bautagebuch)."
+    ],
+    [
+     1111,
+     1380,
+     "Fin de zusammenstellen (lecture tombée pendant la fabrication → refus nommé) ; fuerEmpfaenger (Teamleiter = fassung sans montants) ; archivieren (numéro serveur, PDF redessiné numéroté, garde avant dépôt, saveFile doku-<uid> l.1186, écriture du carnet dans sSeriell l.1223 + sSet l.1225, Verlauf dokumentation_archiviert) ; archivListe ; monatArchivieren (appelé par le Monatsabschluss abschluss/repository.js:290 : livre de chaque Abteilung archivé endgültig + fassung sans montants, Verlauf dokumentation_monat_archiviert) ; erstellen (archive principale + variante kunde, Verlauf dokumentation_erstellt) ; début senden (dokuFehler, empfaengerVon, dokuGeldSperre)."
+    ],
+    [
+     1381,
+     1646,
+     "senden : idempotence par clientRequestId (meldungenVomTyp l.1384, lecture), archivage vorläufig, saveFile de la pièce, cloche « Dokumentation … » typ dokumentation info à dispo:chefin|teamleiter|master avec la pièce, ziel datencenter (notificationsRepository.sende l.1440), Verlauf dokumentation_gesendet ; archivMitBelegen (ZIP PDF + Belege + inventaire, Verlauf dokumentation_mit_belegen) ; postfachArchiv (ZIP du Postfach, Verlauf postfach_heruntergeladen) ; nacheinander (même clé en série) ; mitWache torWache('dokumentation') avec lectures nurLesen ; wochenMerk. Aucun envoi planifié : seul le Monatsabschluss déclenche des pièces seules."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/buecher/_gemeinsam.js": {
+   "lignes": 217,
+   "tranches": [
+    [
+     1,
+     217,
+     "Briques communes pures des livres : stichtagVon (jour de production, une Schicht future n'est jamais en retard), tagPlus, zeitVon Berlin, schwelle (0 permis, négatif = standard), fokusPasst, summe/jaNein/vonN/zahl, anlage/anlagenSammeln, istKorrektur/korrekturenAus (actes qui réécrivent le passé, exclusions nommées), monateDer, monatLabelDe, tagMitWochentag, personName, nachMonat, istDetail, tagen, dez. Aucune écriture ; les seuils lus ici ne déclenchent rien hors de la pièce."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/buecher/einsatzleitung.js": {
+   "lignes": 605,
+   "tranches": [
+    [
+     1,
+     300,
+     "Bautagebuch de l'Einsatzleitung (pur) : importe lib/woche.js weekEinsaetze et lib/lohn.js statusWirkung (paie, non ouverts) ; zusageText/durchText (motif d'Ausfall jamais pour le client)/istText/lnText/planText ; schichtenDerPeriode (5 faces : plan, Zusage conf2, Durchführung, Ist, LN, chats en nombres) ; umplanungen par semaine|jour|Baustelle ; bautagebuch() : règle abgerechnet als (maskieren), Begleitend (Material, Kraftstoff, Fahrten, Fotos, Stellungnahmen, Tausch), beurteileSchicht lève les Auffälligkeiten « Ausfall ohne Grund », « Kritische Baustelle mit Ausfall », « Schicht ohne Zusage », « Leistungsnachweis fehlt » (> lnTage) et les Offene Posten — détecteurs d'événements qui ne vivent que dans la pièce."
+    ],
+    [
+     301,
+     600,
+     "Par Baustelle : Begleitend (Material, Kraftstoff par schichtId d'abord S110-7, Fahrten, Fotos, Stellungnahmen, Tausch), beurteileSchicht appelé jour par jour (détecteur d'Auffälligkeiten), Umplanungen par clé Baustelle (S111-1/2), mois/année en tableaux ; T48 : tableau Bautagebuch (Wetter, Leistung, Behinderungen, Mängel, Personal, Fotos) lu de bautagebuch_eintraege, en variante kunde seulement fuerAuftraggeber (éléments libérés) et photos libérées vers bautagebuchFotos ; vues je Mitarbeiter / je Tag, Kennzahlen sans euro ni motif d'Ausfall pour le client, Eröffnung sur 120 jours de Rückstand. Les Mängel et Behinderungen n'y sont que lus : aucun signal."
+    ],
+    [
+     601,
+     605,
+     "tagVonMinus : jour ISO moins n jours (Rückstand d'ouverture de 120 jours), utilitaire pur sans événement ni signal."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/buecher/fahrgemeinschaft.js": {
+   "lignes": 120,
+   "tranches": [
+    [
+     1,
+     120,
+     "Fahrtenbuch pur : Fahrten, Fahrgemeinschaften, Vorschläge, Probleme groupés par jour/chantier/mois, tableau Je Fahrer ; Auffälligkeiten « Fahrt ohne Fahrer », « Fahrgemeinschaft ohne Grund abgelehnt », « Problem offen » (> problemTage) ; Offene Posten ; ouverture/clôture des problèmes au jour D (geklaertAm). Aucune écriture ni signal."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/buecher/fuhrpark.js": {
+   "lignes": 200,
+   "tranches": [
+    [
+     1,
+     200,
+     "Fahrzeugakte pure : par véhicule Zuordnungen, protocoles (révoqués exclus du km), Ereignisse, Kfz-Kosten, Tankungen (tankbuch), Fahrten, Anfragen, Dokumente, Kosten je km ; Auffälligkeiten « TÜV überfällig/fällig » (tuevTage), « ADAC abgelaufen/fällig », « Zuordnung ohne Übergabeprotokoll » (3 jours), « Protokoll widerrufen », « Panne ohne Kostenschätzung » (panneTage), « Tankung ohne Zuordnung » ; ouverture sur les véhicules montrés. Aucune écriture : un TÜV fällig n'est dit qu'ici."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/buecher/koordination.js": {
+   "lignes": 113,
+   "tranches": [
+    [
+     1,
+     113,
+     "Führungsbuch pur du Teamleiter : Aufgaben (überfällig par koordination/logic), Ziele, Berichte (« Bericht ungelesen » > problemTage), Aushänge (compte de toutes les clés de lecture, « Pflichtaushang ungelesen » sur a.pflicht), Stellungnahmen (« unbeantwortet »), Notenvorschläge, Mitteilungen en nombre ; ouverture des Aufgaben au jour D. Bug : les Aushänge sont lus avec vonName/pflicht que le Brett n'écrit pas (baueAnschlag pose von, aucun pflicht) — colonne « Von » vide, règle Pflichtaushang jamais levée."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/buecher/kraftstoff.js": {
+   "lignes": 287,
+   "tranches": [
+    [
+     1,
+     287,
+     "Tankbuch pur : vorgaengeAus recolle Anfrage·Entscheidung·Auszahlung·Beleg·Prüfung·Differenz·Folge (dernière transaction gardée, txWeitere nommées S112-5 ; null===null exclu S112-6) ; lit lohnabzuege et rueckzahlungen (enregistrements de paie lus en données, aucun module lohn ouvert) ; Auffälligkeiten « Tankbeleg fehlt » (> tankbelegTage 14), « Beleg-Differenz über Schwelle » (20 €), « Anfrage ohne Entscheidung » (5 j), « Lohnabzug ohne Antwort » — seuils de doku_regeln lus, détecteurs qui ne vivent que dans la pièce : aucune cloche, aucun signal, aucune lecture de niveau."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/buecher/ln.js": {
+   "lignes": 151,
+   "tranches": [
+    [
+     1,
+     151,
+     "LN-Buch pur : relit dateien/logic.js postfachLn par bloc de semaine, ouverture cumulative (vorher, F11), anfOffen sous la clé ln:anfrage_ma_erfuellt_1121 ; Auffälligkeiten « Leistungsnachweis fehlt » (> lnTage 7), « Abgerechnet ohne Nachweis », « Anforderung mehrfach gemahnt » (≥2 Mahnungen), « Klärungsfall offen » (> problemTage) — événements détectés dans le livre seulement, aucun signal sorti, aucun niveau lu."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/buecher/material.js": {
+   "lignes": 245,
+   "tranches": [
+    [
+     1,
+     245,
+     "Bestandsbuch pur : artikelStand rejoué aux deux bornes, par Artikel/Baustelle/Mitarbeiter (RICHTIG_STELLUNG ne charge personne, S113-6 ; seit repart après solde ≤0, S113-7), plan du Wochenplan via materialVerlauf ; Auffälligkeiten « Rückgabe abgelehnt », « Rückgabe in Prüfung » (> 3 j), « Bestand negativ », « Mindestbestand unterschritten », « Artikel lange beim Mitarbeiter » (> 30 j) — aucune cloche ni signal vers Materialwirtschaft, aucun niveau lu."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/buecher/mitarbeiter.js": {
+   "lignes": 84,
+   "tranches": [
+    [
+     1,
+     84,
+     "Mitarbeiter-Chronik pure (décision ⑩, Mein Buch retiré) : relit les livres déjà construits avec Fokus sur le nom (CHRONIK_REIHENFOLGE, y compris lohn livré par welt.buecher, non ouvert ici), nomme les Abteilungen illisibles pour le profil (welt.fehlend, R33), hinweis Personalakte ; agrège auffaelligkeiten/offen sans nouvelle règle, aucun signal ni événement propre."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/buecher/projekte.js": {
+   "lignes": 100,
+   "tranches": [
+    [
+     1,
+     100,
+     "Projektbuch pur : projektIst/budgetStand au stichtag (BA-04 avertit si le plan charge encore), Nachträge par projet (S114-1 compte dans la boucle) ; Auffälligkeiten « Budget überschritten », « Budget fast verbraucht », « Nachtrag ohne Entscheidung » (> anfrageTage) avec Offene Posten adressés « Projektmanager » — mais aucune cloche ni signal vers le Projektmanager, aucun niveau lu."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/buecher/qualitaet.js": {
+   "lignes": 188,
+   "tranches": [
+    [
+     1,
+     188,
+     "Qualitätsbuch pur : QM-Freigaben (carte modèle → libération) et Nichtkonformitäten via nkStatus/nkFehlendeSchritte (jamais recalculés), mesures visibles, étapes manquantes (F12 réparé) ; Auffälligkeiten wirksamkeit_fehlgeschlagen et wirksamkeit_offen, offen « Nichtkonformität unvollständig » adressé à erfasstVon — détecteurs internes au livre, aucun signal, aucun niveau."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/buecher/statistik.js": {
+   "lignes": 116,
+   "tranches": [
+    [
+     1,
+     116,
+     "Wirtschaftsbuch pur : relit rentabilitaetJeBaustelle (welt.rent), Entscheidungen filtrées par Fokus (F13), kostenListe/eigene dépliées (expandRecurring), Rechnungen ; marque « Lohnkosten fehlen » (G15, clé statistik:teil_ablage_ehrlich_1122) ; Auffälligkeiten « Erlös fehlt », « Baustelle im Minus », « Marge unter Ziel » (defizitAnalyse), « Entscheidung ohne Wirkung » (> problemTage×4) — aucune cloche vers le Statistiker, aucun niveau lu."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/buecher/unterkunft.js": {
+   "lignes": 184,
+   "tranches": [
+    [
+     1,
+     184,
+     "Belegungsbuch pur : koepfeAm jour par jour (TAGE_MAX 4000 nommé si atteint, S114-5), loyer au prorata (monatsQuote / sollKostenMonat sous mieteAnteiligAn), ouverture sur les maisons montrées (S114-3/4) ; Auffälligkeiten « Zahlung überfällig », « Vertrag endet » (VERTRAG_WARNUNG_TAGE), « Kapazität überschritten », « Leerstand » (WARN_AUSLASTUNG), « Belegung ohne Vertrag », « Problem offen » — pièce seulement, aucun signal ni niveau."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/buecher/unternehmen.js": {
+   "lignes": 95,
+   "tranches": [
+    [
+     1,
+     95,
+     "Unternehmensbuch pur (décision ⑫) : Kennzahlen de tête relues des autres livres (y compris « Lohn-Freigaben » du livre lohn fourni, non ouvert), une page par Abteilung dans UNTERNEHMEN_REIHENFOLGE (qualitaet ajoutée S114-6), page « nicht verfügbar » par livre illisible (S118-5) ; agrège Auffälligkeiten et Offene Posten de toute la maison sans les envoyer à personne — aucun signal, aucun niveau."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/buecher/verwaltung.js": {
+   "lignes": 202,
+   "tranches": [
+    [
+     1,
+     202,
+     "Personalbuch pur : documents (ablaufVon lit ablauf|gueltigBis|ablaufAm, S115-3), masque médical si mitGesundheit=false (typenMaskiert), Pflichttypen, Schulungen, absences via abwesenheitsListe/krankOhneAU, Anträge sonstige, PSA, Kosten ; Auffälligkeiten « Dokument abgelaufen », « Dokument läuft ab » (> dokumentTage 30), « Pflichtdokument fehlt », « AU fehlt » (Mahnstufe), « Antrag ohne Entscheidung » ; ouverture datée (S115-1) — aucun signal, aucun niveau."
+    ]
+   ]
+  }
+ },
+ "gestes": [
+  {
+   "id": "anschlaege.aushangVeroeffentlichen",
+   "titre_de": "Aushang am Schwarzen Brett veröffentlichen",
+   "fichier_ligne": "src/modules/anschlaege/repository.js:133",
+   "appels": [
+    "src/modules/anschlaege/hooks.js:154",
+    "src/modules/anschlaege/hooks.js:169",
+    "src/modules/anschlaege/repository.js:133",
+    "src/modules/anschlaege/repository.js:154",
+    "src/modules/anschlaege/repository.js:173",
+    "src/modules/anschlaege/repository.js:174"
+   ],
+   "autres_lieux": [
+    "src/modules/anschlaege/components/SchwarzesBrett.jsx:132 (saveFile de la pièce jointe, lib/files)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:anschlaege.items (+ clientRequestId) ; rétention MAX 200 : state:anschlag_lesungen purgé des évincés"
+    },
+    {
+     "art": "upload",
+     "cible": "pièce jointe saveFile(fid) (lib/files.js)"
+    },
+    {
+     "art": "cloche",
+     "cible": "anschlag:<id>:<ma:id|dispo:drole> « Neuer Aushang » à tous les visés (hooks.js:169)"
+    }
+   ],
+   "ecran": "SchwarzesBrett src/modules/anschlaege/components/SchwarzesBrett.jsx:147 (MsgsView, KommTeam fil Brett)",
+   "bouton": "« Veröffentlichen » (SchwarzesBrett.jsx:299, data-anker pm-aushang-veroeffentlichen)",
+   "declencheur": "clic",
+   "suivants": [
+    "anschlaege.aushangGelesen",
+    "anschlaege.aushangAendern",
+    "anschlaege.aushangLoeschen",
+    "anschlaege.erinnern"
+   ],
+   "profil": "projektmanager",
+   "droit": "src/lib/roles.js:1372 (anschlaege : master, chefin, teamleiter, einsatzleiter, material, unterkunft, verwaltung, projektmanager) ; porte src/modules/anschlaege/repository.js:62-66 rollenSperre + :537 torWache ; écran src/modules/mitteilungen/MsgsView.jsx:151 ; serveur supabase/migrations/20260912230000_j1_journale_und_audits.sql:1185 (anschlaege.write)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "material",
+    "unterkunft",
+    "verwaltung"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/anschlaege/hooks.js:169",
+     "quoi": "« Neuer Aushang » (anschlagNotif) à chaque adresse visée, en tâche de fond",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/anschlaege/repository.js:154",
+     "quoi": "anschlag_erstellt (titel, zielgruppe, gueltigBis ; lesebestaetigungFaellig sous anschlaege:erstellt_spur_1123)",
+     "devrait": false
+    },
+    {
+     "type": "toast",
+     "ou": "src/modules/anschlaege/components/SchwarzesBrett.jsx:166",
+     "quoi": "« Anschlag am Schwarzen Brett veröffentlicht »",
+     "devrait": false
+    }
+   ],
+   "doutes": "Profil choisi : einsatzleiter (le jumeau aushangVorSchicht vise l'Einsatzleitung, AUSHANG_EMPFAENGER), mais 8 profils publient ; aucune fin de validité n'est imposée, un Aushang sans gueltigBis réclame une signature pour toujours. Profil = projektmanager comme la ligne du catalogue (supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:87, profils proposés « projektmanager ») et l'ancre pm-aushang-* de l'écran ; huit profils publient (roles.js:1372).",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic « Veröffentlichen » ; à automatiser : une consigne qui exige une signature (nouvelle Unterweisung, changement de règle de chantier)",
+    "erkannt": null,
+    "brancher": "aucun événement métier ne crée d'Aushang : brancher la création depuis une Unterweisung/QM (consigne nouvelle) ou une Nachricht de chantier marquée « Aushang »"
+   },
+   "signal_aus": "cloche « Neuer Aushang » aux visés (src/modules/anschlaege/hooks.js:169) + Verlauf anschlag_erstellt (src/modules/anschlaege/repository.js:154)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/anschlaege/logic.js:71 (anschlagEmpfaenger)",
+      "src/modules/anschlaege/repository.js:91-129 (idempotence clé/contenu)"
+     ],
+     "schwelle": "consigne marquée « lesepflichtig » par son module source (QM, Unterweisung) et aucune annonce de même contenu dans la minute",
+     "sichtbar": "l'Aushang au Brett avec auteur « Zwilling », la cloche « Neuer Aushang » et le Verlauf anschlag_erstellt",
+     "zurueck": "anschlaegeRepository.loeschen avec motif (signatures gardées)",
+     "brancher": "un appel anschlaegeRepository.erstellen depuis la source de la consigne, sous autopilotDarf('komm') (bereich kommunikation)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Rien de propre au jumeau : l'humain publie, la cloche part aux visés",
+     "pfad": "src/modules/anschlaege/hooks.js:169"
+    },
+    "2": {
+     "tut": "Proposer un brouillon d'Aushang depuis une consigne nouvelle",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Publier après Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Publier seul, Einspruch par loeschen",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre quelles consignes exigent une signature",
+     "pfad": "Regler ohne Wirkung (stand.js:100)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue 27c2639ae9 (bereich « leistung », domaene de la ligne ; supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:87) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139), granularité pas — lue par zwilling_autonomie_stufe mais AUCUNE ancre zwilling_anker ni BAND_HANDLUNGEN ne la rattache : aucun exécuteur ; le bereich « kommunikation » (autopilot_bereich('komm') :178) n'est lu par aucun geste du Brett"
+   }
+  },
+  {
+   "id": "anschlaege.aushangAendern",
+   "titre_de": "Aushang ändern (Signaturen bleiben)",
+   "fichier_ligne": "src/modules/anschlaege/repository.js:264",
+   "appels": [
+    "src/modules/anschlaege/hooks.js:219",
+    "src/modules/anschlaege/hooks.js:234",
+    "src/modules/anschlaege/repository.js:264",
+    "src/modules/anschlaege/repository.js:273"
+   ],
+   "autres_lieux": [
+    "src/modules/anschlaege/components/SchwarzesBrett.jsx:250 (saveFile de la pièce ajoutée)",
+    "src/modules/anschlaege/hooks.js:229 (retrait des cloches chez qui l'avis ne vise plus, via zurueckziehenAlle l.64)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:anschlaege.items[id] (titel, text, zielgruppe, gueltigBis, datei, geaendertAm/Von/Grund, inhaltGeaendertAm)"
+    },
+    {
+     "art": "cloche",
+     "cible": "anschlag_geaendert:<id>:<adresse> « Anschlag geändert » (hooks.js:234) ; retrait des cloches hors cible"
+    }
+   ],
+   "ecran": "SchwarzesBrett src/modules/anschlaege/components/SchwarzesBrett.jsx:254",
+   "bouton": "« ✎ » puis « Änderung speichern » (SchwarzesBrett.jsx:391, 450), motif Pflicht",
+   "declencheur": "clic",
+   "suivants": [
+    "anschlaege.aushangGelesen",
+    "anschlaege.erinnern"
+   ],
+   "profil": "projektmanager",
+   "droit": "src/lib/roles.js:1372 ; porte src/modules/anschlaege/repository.js:214 rollenSperre ; écran src/modules/mitteilungen/MsgsView.jsx:151",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "material",
+    "unterkunft",
+    "verwaltung"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/anschlaege/hooks.js:234",
+     "quoi": "« Anschlag geändert » (wichtig) aux adresses visées aujourd'hui",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/anschlaege/repository.js:273",
+     "quoi": "anschlag_geaendert avec vorher/nachher, entwerteteUnterschriften",
+     "devrait": false
+    }
+   ],
+   "doutes": "La cloche « geändert » part même si seul le Gültig bis ou la pièce jointe change (fond non touché) : elle redemande l'attention sans redemander de signature. Profil = projektmanager comme la ligne du catalogue (supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:87, profils proposés « projektmanager ») et l'ancre pm-aushang-* de l'écran ; huit profils publient (roles.js:1372).",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic ✎ ; changement de fond → inhaltGeaendertAm (repository.js:261) rend caduques les signatures",
+    "erkannt": "src/modules/anschlaege/repository.js:249 (inhaltGeaendert)",
+    "brancher": ""
+   },
+   "signal_aus": "cloche anschlag_geaendert (src/modules/anschlaege/hooks.js:234) + Verlauf anschlag_geaendert (src/modules/anschlaege/repository.js:273)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/anschlaege/repository.js:249 (inhaltGeaendert)",
+      "src/modules/anschlaege/logic.js:154 (gueltigBisVorbei)"
+     ],
+     "schwelle": "seulement la mise « außer Kraft » automatique : Gültig bis posé à hier quand la consigne source est retirée ; le fond n'est jamais réécrit seul",
+     "sichtbar": "« ✎ Geändert am … · Zwilling · <motif> » au Brett et Verlauf anschlag_geaendert",
+     "zurueck": "re-aendern avec l'ancien Gültig bis (signatures gardées)",
+     "brancher": "écouter le retrait de la consigne source et appeler aendern({gueltigBis}) sous autopilotDarf('komm')"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "L'humain corrige ; cloche geändert aux visés",
+     "pfad": "src/modules/anschlaege/hooks.js:234"
+    },
+    "2": {
+     "tut": "Proposer la mise außer Kraft",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Après Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Seul en bornes",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprentissage",
+     "pfad": "Regler ohne Wirkung (stand.js:100)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue 2a82b7b142 (bereich « leistung », domaene de la ligne ; supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:87) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139), granularité pas — lue par zwilling_autonomie_stufe mais AUCUNE ancre zwilling_anker ni BAND_HANDLUNGEN ne la rattache : aucun exécuteur ; le bereich « kommunikation » (autopilot_bereich('komm') :178) n'est lu par aucun geste du Brett"
+   }
+  },
+  {
+   "id": "anschlaege.aushangLoeschen",
+   "titre_de": "Aushang vom Brett entfernen (mit Grund)",
+   "fichier_ligne": "src/modules/anschlaege/repository.js:361",
+   "appels": [
+    "src/modules/anschlaege/hooks.js:189",
+    "src/modules/anschlaege/hooks.js:64",
+    "src/modules/anschlaege/repository.js:361",
+    "src/modules/anschlaege/repository.js:397",
+    "src/modules/anschlaege/repository.js:402"
+   ],
+   "autres_lieux": [],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:anschlaege.items (retrait) + rufe (anneau d'idempotence)"
+    },
+    {
+     "art": "repository",
+     "cible": "dateienRepository.statusSetzen(dateiId, 'archiviert') (pièce jointe au Datencenter)"
+    },
+    {
+     "art": "cloche",
+     "cible": "retrait anschlag/anschlag_erinnerung/anschlag_geaendert chez toutes les adresses (notificationsRepository.zurueckziehenAlle, hooks.js:64)"
+    }
+   ],
+   "ecran": "SchwarzesBrett src/modules/anschlaege/components/SchwarzesBrett.jsx:193",
+   "bouton": "« × » puis « OK, löschen » avec Grund (Pflicht) (SchwarzesBrett.jsx:393, 199)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "projektmanager",
+   "droit": "src/lib/roles.js:1372 ; porte src/modules/anschlaege/repository.js:324 rollenSperre, motif Pflicht :359",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "material",
+    "unterkunft",
+    "verwaltung"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/anschlaege/repository.js:402",
+     "quoi": "geloescht (motif, unterschriften gardées, anhangArchiviert)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/anschlaege/hooks.js:64",
+     "quoi": "retrait des cloches de l'Aushang chez tous",
+     "devrait": false
+    }
+   ],
+   "doutes": "Un Aushang expiré (Gültig bis passé) n'est jamais retiré ni archivé seul : il reste au Brett de gestion pour toujours (MAX 200 l'évince au débordement). Profil = projektmanager comme la ligne du catalogue (supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:87, profils proposés « projektmanager ») et l'ancre pm-aushang-* de l'écran ; huit profils publient (roles.js:1372).",
+   "ereignis": {
+    "art": "frist",
+    "was": "Gültig bis dépassé (istGueltig faux, logic.js:158) ; aujourd'hui : clic ×",
+    "erkannt": "src/modules/anschlaege/logic.js:158 (calculé à l'affichage seulement)",
+    "brancher": "un cron quotidien qui archive les Aushänge expirés depuis N jours (sans les supprimer : signatures gardées)"
+   },
+   "signal_aus": "Verlauf geloescht (src/modules/anschlaege/repository.js:402) + retrait des cloches (src/modules/anschlaege/hooks.js:64)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "cron",
+     "liest": [
+      "src/modules/anschlaege/logic.js:158 (istGueltig)",
+      "src/modules/anschlaege/repository.js:381 (unterschriften comptées)"
+     ],
+     "schwelle": "Gültig bis dépassé depuis 30 jours",
+     "sichtbar": "Verlauf geloescht avec motif « abgelaufen » et akteur Zwilling",
+     "zurueck": "aucun inverse de loeschen : prévoir un état « archiviert » au lieu du retrait, ou republier depuis le Verlauf",
+     "brancher": "cron qui appelle loeschen avec grund « abgelaufen » (ou mieux un drapeau archiviert) ; retrait des cloches déjà fait par le hook"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Rien : l'Aushang expiré disparaît seulement de la vue lecteur",
+     "pfad": "src/modules/anschlaege/logic.js:181 (anschlaegeFuer filtre istGueltig)"
+    },
+    "2": {
+     "tut": "Proposer le retrait des expirés",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Retirer après Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Retirer seul",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprentissage",
+     "pfad": "Regler ohne Wirkung (stand.js:100)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue 2a82b7b142 (bereich « leistung », domaene de la ligne ; supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:87) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139), granularité pas — lue par zwilling_autonomie_stufe mais AUCUNE ancre zwilling_anker ni BAND_HANDLUNGEN ne la rattache : aucun exécuteur ; le bereich « kommunikation » (autopilot_bereich('komm') :178) n'est lu par aucun geste du Brett"
+   }
+  },
+  {
+   "id": "anschlaege.aushangGelesen",
+   "titre_de": "Aushang lesen & bestätigen (gelesen & verstanden)",
+   "fichier_ligne": "src/modules/anschlaege/repository.js:434",
+   "appels": [
+    "src/modules/anschlaege/hooks.js:199",
+    "src/modules/anschlaege/repository.js:434"
+   ],
+   "autres_lieux": [
+    "src/modules/anschlaege/hooks.js:205 (retrait des cloches de sa propre adresse + aushangAnforderungSchliessen)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:anschlag_lesungen[id][leserId] = ISO ou { wann, stand } (versionSigniert)"
+    },
+    {
+     "art": "cloche",
+     "cible": "retrait anschlag/anschlag_erinnerung/anschlag_geaendert:<id>:ma:<id> (hors Dispo)"
+    }
+   ],
+   "ecran": "MaAnschlaege src/modules/anschlaege/components/MaAnschlaege.jsx:72 (Heute, Team-Kanal) ; SchwarzesBrett.jsx:106 pour un profil de bureau visé",
+   "bouton": "« gelesen & verstanden ✓ » / « ✓ Gelesen & verstanden » (MaAnschlaege.jsx:177, SchwarzesBrett.jsx:496)",
+   "declencheur": "clic",
+   "suivants": [
+    "anschlaege.anforderungBeantworten"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:1751 (lesequittung : ALLE_PROFILE) ; porte src/modules/anschlaege/repository.js:538 ; serveur trg_15 supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:966 (sa propre marque) ; vue empruntée sans bouton (MaAnschlaege.jsx:176 quittiert)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/anschlaege/hooks.js:205",
+     "quoi": "retrait des cloches de SA propre adresse ; chez la Dispo la cloche de rôle reste",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/anschlaege/repository.js:413-418",
+     "quoi": "aucune ligne (Q8 : une lecture ne va pas au journal)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/anschlaege/hooks.js:196-207",
+     "quoi": "l'auteur de l'Aushang n'est pas prévenu quand tous ont signé (Ablauf fini sans signal)",
+     "devrait": true
+    }
+   ],
+   "doutes": "Chez un profil de bureau, la cloche dispo:<drole> reste après sa signature (hypothèse hooks.js:201-203).",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic de signature du destinataire",
+    "erkannt": null,
+    "brancher": "geste humain par nature (attestation personnelle) : ne pas automatiser la signature ; automatiser seulement ce qu'elle déclenche"
+   },
+   "signal_aus": "KV state:anschlag_lesungen (src/modules/anschlaege/repository.js:434) + retrait des cloches (src/modules/anschlaege/hooks.js:205)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/anschlaege/logic.js:562 (offeneLeser)"
+     ],
+     "schwelle": "la signature reste humaine (attestation) ; la règle automatise la suite : quand offeneLeser devient vide, signal « alle haben gelesen » à l'auteur",
+     "sichtbar": "cloche à l'auteur (vonRolle) « Alle haben bestätigt »",
+     "zurueck": "lesungZuruecknehmen rouvre la liste",
+     "brancher": "après alsGelesen, recalculer offeneLeser et sonner l'auteur quand elle est vide"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "La signature retire les cloches et ferme l'Anforderung liée (clé AN)",
+     "pfad": "src/modules/anschlaege/hooks.js:205"
+    },
+    "2": {
+     "tut": "—(signature humaine) proposer de relire",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "non applicable (attestation personnelle)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "non applicable",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "non applicable",
+     "pfad": "Regler ohne Wirkung (stand.js:100)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue 8eb9673d5d (bereich « leistung », domaene de la ligne ; supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:87) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139), granularité pas — lue par zwilling_autonomie_stufe mais AUCUNE ancre zwilling_anker ni BAND_HANDLUNGEN ne la rattache : aucun exécuteur ; le bereich « kommunikation » (autopilot_bereich('komm') :178) n'est lu par aucun geste du Brett"
+   }
+  },
+  {
+   "id": "anschlaege.lesungZuruecknehmen",
+   "titre_de": "Lesebestätigung zurücknehmen (mit Grund)",
+   "fichier_ligne": "src/modules/anschlaege/repository.js:307",
+   "appels": [
+    "src/modules/anschlaege/hooks.js:250",
+    "src/modules/anschlaege/repository.js:307",
+    "src/modules/anschlaege/repository.js:308"
+   ],
+   "autres_lieux": [],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:anschlag_lesungen[id] sans leserId"
+    }
+   ],
+   "ecran": "MaAnschlaege src/modules/anschlaege/components/MaAnschlaege.jsx:76 ; SchwarzesBrett.jsx:110",
+   "bouton": "« ↩ » puis « Ja, Bestätigung zurücknehmen » avec Grund (Pflicht)",
+   "declencheur": "clic",
+   "suivants": [
+    "anschlaege.aushangGelesen"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:1751 (lesequittung) ; porte src/modules/anschlaege/repository.js:538 ; motif Pflicht :300",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/anschlaege/repository.js:308",
+     "quoi": "lesung_zurueckgenommen (vorher = heure de la signature)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/anschlaege/hooks.js:248-256",
+     "quoi": "aucune cloche ne revient chez le lecteur ni chez l'auteur",
+     "devrait": true
+    }
+   ],
+   "doutes": "Les cloches retirées à la signature ne sont pas reposées : le lecteur n'a plus de rappel tant qu'on ne clique pas « Erinnern ».",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic ↩",
+    "erkannt": null,
+    "brancher": "geste humain (correction d'attestation) — aucun automatisme à brancher"
+   },
+   "signal_aus": "Verlauf lesung_zurueckgenommen (src/modules/anschlaege/repository.js:308)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/anschlaege/logic.js:562 (offeneLeser)"
+     ],
+     "schwelle": "le retrait reste humain ; règle : reposer la cloche « Lesebestätigung fehlt » au lecteur dès que sa signature est retirée",
+     "sichtbar": "cloche anschlag_erinnerung au lecteur",
+     "zurueck": "re-signer",
+     "brancher": "après lesungZuruecknehmen, sendeAlle(erinnerungNotifs(a, [lecteur]))"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Verlauf seulement",
+     "pfad": "src/modules/anschlaege/repository.js:308"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue eff752d086 (bereich « leistung », domaene de la ligne ; supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:87) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139), granularité pas — lue par zwilling_autonomie_stufe mais AUCUNE ancre zwilling_anker ni BAND_HANDLUNGEN ne la rattache : aucun exécuteur ; le bereich « kommunikation » (autopilot_bereich('komm') :178) n'est lu par aucun geste du Brett"
+   }
+  },
+  {
+   "id": "anschlaege.erinnern",
+   "titre_de": "An fehlende Lesebestätigungen erinnern",
+   "fichier_ligne": "src/modules/anschlaege/hooks.js:272",
+   "appels": [
+    "src/modules/anschlaege/hooks.js:272"
+   ],
+   "autres_lieux": [],
+   "ecrit": [
+    {
+     "art": "cloche",
+     "cible": "anschlag_erinnerung:<id>:<adresse> « Lesebestätigung fehlt » (wichtig) aux offeneLeser"
+    }
+   ],
+   "ecran": "SchwarzesBrett src/modules/anschlaege/components/SchwarzesBrett.jsx:272",
+   "bouton": "« 🔔 Erinnern » (SchwarzesBrett.jsx:509)",
+   "declencheur": "clic",
+   "suivants": [
+    "anschlaege.aushangGelesen"
+   ],
+   "profil": "projektmanager",
+   "droit": "écran src/modules/anschlaege/components/SchwarzesBrett.jsx:504 (darfVerwalten = src/modules/mitteilungen/MsgsView.jsx:151 → src/lib/roles.js:1372) ; aucune garde dans la porte (cloche directe notificationsRepository.sendeAlle)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "material",
+    "unterkunft",
+    "verwaltung"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/anschlaege/hooks.js:272",
+     "quoi": "« Lesebestätigung fehlt » nommément à chaque porteur ouvert (ouvriers et bureau)",
+     "devrait": false
+    },
+    {
+     "type": "toast",
+     "ou": "src/modules/anschlaege/components/SchwarzesBrett.jsx:275",
+     "quoi": "« 🔔 n Erinnerung gesendet »",
+     "devrait": false
+    }
+   ],
+   "doutes": "Aucun Verlauf du rappel ; aucune garde de droit dans hooks.erinnern (seul l'écran cache le bouton). Profil = projektmanager comme la ligne du catalogue (supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:87, profils proposés « projektmanager ») et l'ancre pm-aushang-* de l'écran ; huit profils publient (roles.js:1372).",
+   "ereignis": {
+    "art": "frist",
+    "was": "Aushang en vigueur avec offeneLeser non vide, et Schicht d'un non-signataire dans moins de 24 h",
+    "erkannt": "src/modules/anschlaege/logic.js:562 (offeneLeser, à l'affichage) ; src/modules/zwillingRegler/verhalten/aushangVorSchicht.js:5-8 (jumeau, rouge < 24 h, clé zwilling:modul_verhalten_1213) ; src/modules/zwillingRegler/q2/aushangRisiko.js via SchwarzesBrett.jsx:381 (Schichten in Gefahr)",
+    "brancher": "un cron (ou le Netz) qui, chaque matin, appelle erinnerungNotifs pour les Aushänge en vigueur dont un non-signataire a une Schicht dans les 24 h"
+   },
+   "signal_aus": "cloche anschlag_erinnerung (src/modules/anschlaege/hooks.js:272)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "cron",
+     "liest": [
+      "src/modules/anschlaege/logic.js:562 (offeneLeser)",
+      "src/modules/zwillingRegler/verhalten/aushangVorSchicht.js:20-21 (horizon 14 j, rot < 24 h)"
+     ],
+     "schwelle": "non-signataire avec Schicht dans moins de 24 h, ou Aushang publié depuis plus de 3 jours ; au plus un rappel par jour (id déterministe remplace)",
+     "sichtbar": "cloche « Lesebestätigung fehlt » chez le lecteur ; ligne « ⚠ Vor der Schicht noch offen » chez l'Einsatzleitung",
+     "zurueck": "la cloche se retire à la signature (hooks.js:205)",
+     "brancher": "fonction serveur planifiée qui lit state:anschlaege / state:anschlag_lesungen et pose les cloches anschlag_erinnerung (même id)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Ligne rouge « Vor der Schicht noch offen » chez l'Einsatzleitung (clé AN)",
+     "pfad": "src/modules/zwillingRegler/verhalten/aushangVorSchicht.js:5-8"
+    },
+    "2": {
+     "tut": "Proposer le rappel",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Rappeler après Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Rappeler seul chaque matin",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre le bon moment",
+     "pfad": "Regler ohne Wirkung (stand.js:100)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue 8d92892f83 (bereich « leistung », domaene de la ligne ; supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:87) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139), granularité pas — lue par zwilling_autonomie_stufe mais AUCUNE ancre zwilling_anker ni BAND_HANDLUNGEN ne la rattache : aucun exécuteur ; le bereich « kommunikation » (autopilot_bereich('komm') :178) n'est lu par aucun geste du Brett"
+   }
+  },
+  {
+   "id": "bautagebuch.eintragSpeichern",
+   "titre_de": "Bautagebuch-Eintrag der Schicht speichern",
+   "fichier_ligne": "src/modules/bautagebuch/repository.js:66",
+   "appels": [
+    "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:92",
+    "src/modules/bautagebuch/repository.js:66",
+    "src/modules/bautagebuch/repository.js:61"
+   ],
+   "autres_lieux": [
+    "src/modules/bautagebuch/repository.js:85 (brouillon localStorage bautagebuch:ausstehend sans réseau)",
+    "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:77 (anhangOderOhneNetz : photo)"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "bautagebuch_schreiben → public.bautagebuch_eintraege (correction gardée)"
+    },
+    {
+     "art": "upload",
+     "cible": "photos bautagebuch-<id>-<f…> (lib/files anhangOderOhneNetz)"
+    },
+    {
+     "art": "cloche",
+     "cible": "bautagebuch-behinderung:<eintrag>:<b> à dispo:einsatzleiter (wichtig, ziel dokumentation) par Behinderung neuve"
+    }
+   ],
+   "ecran": "BautagebuchEintrag src/modules/bautagebuch/components/BautagebuchEintrag.jsx:85 (Heute › 📓 Bautagebuch)",
+   "bouton": "« Bautagebuch speichern » (BautagebuchEintrag.jsx:175)",
+   "declencheur": "clic",
+   "suivants": [
+    "bautagebuch.ausstehendeSenden",
+    "bautagebuch.freigeben"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261113432760_t48_bautagebuch_eintrag.sql:142-165 (bautagebuch_wer : Sakra de CETTE Schicht → 'sakra', ou baustellen.write → 'buero') ; clé doku:bautagebuch (:84 bautagebuch_an) ; écran BautagebuchKnopf.jsx:28 (schicht.binSakra)",
+   "peutAussi": [
+    "einsatzleiter",
+    "teamleiter",
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/bautagebuch/repository.js:61",
+     "quoi": "« Behinderung: <Art> » à l'Einsatzleitung, une par Behinderung neuve (id fixe)",
+     "devrait": false
+    },
+    {
+     "type": "toast",
+     "ou": "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:93",
+     "quoi": "« Bautagebuch gespeichert » ou texte hors ligne",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/bautagebuch/repository.js:59-63",
+     "quoi": "un Mangel saisi ne prévient personne (ni Einsatzleitung, ni Projektmanager)",
+     "devrait": true
+    }
+   ],
+   "doutes": "Aucun rappel si le Sakra n'écrit pas sa journée ; aucune trace du Bautagebuch manquant au bureau.",
+   "ereignis": {
+    "art": "frist",
+    "was": "fin d'une Schicht dont la personne est Sakra (plan) sans entrée bautagebuch_eintraege du jour ; aujourd'hui : clic",
+    "erkannt": null,
+    "brancher": "un Wächter en fin de Schicht (ou cron du soir) qui compare les Schichten Sakra du jour (app_state_ma_sakra_der_schicht) et bautagebuch_eintraege, et sonne le Sakra puis l'Einsatzleitung"
+   },
+   "signal_aus": "cloche bautagebuch_behinderung à dispo:einsatzleiter (src/modules/bautagebuch/repository.js:61) ; ligne bautagebuch_eintraege",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/bautagebuch/logic.js:86 (personalAusSchicht, l'équipe du plan)",
+      "src/modules/bautagebuch/logic.js:43 (eintragFehler)"
+     ],
+     "schwelle": "le contenu (Leistung, Behinderung) reste saisi par le Sakra ; la règle pré-remplit Wetter (météo du lieu) et Personal (plan) et rappelle le Sakra 30 min après la fin de Schicht si rien n'est écrit",
+     "sichtbar": "brouillon pré-rempli dans la feuille ; cloche de rappel au Sakra",
+     "zurueck": "le Sakra corrige la feuille (le serveur garde les corrections)",
+     "brancher": "cron de fin de Schicht + pré-remplissage dans BautagebuchBlatt"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Cloche Behinderung à l'Einsatzleitung après l'écriture humaine",
+     "pfad": "src/modules/bautagebuch/repository.js:61"
+    },
+    "2": {
+     "tut": "Proposer la feuille pré-remplie",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "3": {
+     "tut": "Enregistrer le pré-remplissage après Ja du Sakra",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "4": {
+     "tut": "Enregistrer seul Wetter/Personal",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "5": {
+     "tut": "Apprentissage",
+     "pfad": "Regler ohne Wirkung (stand.js:100)"
+    },
+    "ref": "projekte",
+    "regler": "ligne du catalogue 3d96065cf2 (modul bautagebuch → bereich « projekte », départ 2 ; supabase/migrations/20261214120200_autopilot_autonomie.sql:66-68, 83-86) — lue par zwilling_autonomie_stufe, aucune ancre ni exécuteur"
+   }
+  },
+  {
+   "id": "bautagebuch.ausstehendeSenden",
+   "titre_de": "Bautagebuch-Entwürfe bei Netz automatisch senden",
+   "fichier_ligne": "src/modules/bautagebuch/repository.js:120",
+   "appels": [
+    "src/modules/bautagebuch/repository.js:120",
+    "src/modules/bautagebuch/repository.js:122"
+   ],
+   "autres_lieux": [
+    "src/modules/bautagebuch/repository.js:96-102 (localStorage : file vidée, refus → bautagebuch:abgelehnt)"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "bautagebuch_schreiben pour chaque brouillon de ce compte"
+    },
+    {
+     "art": "cloche",
+     "cible": "Behinderungen neuves (repository.js:61)"
+    }
+   ],
+   "ecran": "aucun (BautagebuchKnopf.jsx:35 / BautagebuchEintrag.jsx:59 arment wacheStarten)",
+   "bouton": "aucun",
+   "declencheur": "événement:online (window) ou montage du bouton Heute",
+   "suivants": [
+    "bautagebuch.freigeben"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261113432760_t48_bautagebuch_eintrag.sql:142-165 (rejugé au rejeu) ; brouillons filtrés par compte src/modules/bautagebuch/repository.js:51",
+   "peutAussi": [
+    "einsatzleiter"
+   ],
+   "signaux": [
+    {
+     "type": "statut",
+     "ou": "src/modules/bautagebuch/components/BautagebuchKnopf.jsx:42",
+     "quoi": "« ⚠ Vom Server abgelehnt » ou ⏳ sur le bouton de Heute",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/bautagebuch/repository.js:101-102",
+     "quoi": "un refus au rejeu reste sur l'appareil ; l'Einsatzleitung ne sait pas qu'une journée manque",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le refus n'est vu que par le Sakra ; si l'app n'est pas rouverte, le brouillon reste sur l'appareil.",
+   "ereignis": {
+    "art": "signal",
+    "was": "retour du réseau (window online) avec brouillons en attente",
+    "erkannt": "src/modules/bautagebuch/repository.js:120",
+    "brancher": ""
+   },
+   "signal_aus": "statut du bouton (BautagebuchKnopf.jsx:42) ; cloches Behinderung (repository.js:61)",
+   "auto": {
+    "klasse": "automatisch",
+    "beleg": "src/modules/bautagebuch/repository.js:117-122 (wacheStarten : online + montage)"
+   },
+   "stufen": {
+    "1": {
+     "tut": "Rejoue seul à la reconnexion",
+     "pfad": "src/modules/bautagebuch/repository.js:120"
+    },
+    "ref": "keiner",
+    "regler": "aucun niveau (mécanisme de rejeu)"
+   }
+  },
+  {
+   "id": "bautagebuch.freigeben",
+   "titre_de": "Bautagebuch-Element an Auftraggeber freigeben",
+   "fichier_ligne": "src/modules/bautagebuch/repository.js:112",
+   "appels": [
+    "src/modules/bautagebuch/components/BautagebuchBuero.jsx:41",
+    "src/modules/bautagebuch/repository.js:112"
+   ],
+   "autres_lieux": [],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "bautagebuch_freigeben → bautagebuch_eintraege.freigaben (élément ajouté/retiré)"
+    }
+   ],
+   "ecran": "BautagebuchBuero src/modules/bautagebuch/components/BautagebuchBuero.jsx:38 (Dokumentation › Einsatzleitung, Kundenvariante)",
+   "bouton": "case « an Auftraggeber freigeben » (BautagebuchBuero.jsx:66)",
+   "declencheur": "clic",
+   "suivants": [
+    "dokumentation.erstellen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261113432760_t48_bautagebuch_eintrag.sql:425 (bautagebuch_wer = 'buero' : baustellen.write) ; écran DokumentationBereich.jsx:429",
+   "peutAussi": [
+    "teamleiter",
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/bautagebuch/components/BautagebuchBuero.jsx:38-45",
+     "quoi": "aucun signal ; le PDF « Für den Auftraggeber » n'est pas relancé",
+     "devrait": false
+    }
+   ],
+   "doutes": "La ligne du catalogue 1fdeddccb5 propose chefin + einsatzleiter.",
+   "ereignis": {
+    "art": "db",
+    "was": "bautagebuch_eintraege insert/update (nouvelle Behinderung, photo, Leistung)",
+    "erkannt": null,
+    "brancher": "un Wächter sur bautagebuch_eintraege qui propose la libération selon la règle (Behinderungen et photos de chantier libérées, Personal jamais)"
+   },
+   "signal_aus": "aucun (statut freigaben seulement)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/bautagebuch/logic.js:103 (elemente)",
+      "src/modules/bautagebuch/logic.js:122 (fuerAuftraggeber)"
+     ],
+     "schwelle": "libérer Wetter, Leistung et Behinderungen de toute entrée de plus de 24 h sans correction en cours ; jamais Personal, Mängel ni photos sans validation",
+     "sichtbar": "cases cochées « Zwilling » dans BautagebuchBuero et Verlauf de libération",
+     "zurueck": "décocher (bautagebuch_freigeben p_frei=false)",
+     "brancher": "fonction serveur planifiée appelant bautagebuch_freigeben sous le niveau de la ligne 1fdeddccb5 (bereich projekte ≥ 4)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Rien : la liste attend le bureau",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "2": {
+     "tut": "Proposer les éléments à libérer",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "3": {
+     "tut": "Libérer après Ja",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "4": {
+     "tut": "Libérer seul selon la règle",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "5": {
+     "tut": "Apprentissage",
+     "pfad": "Regler ohne Wirkung (stand.js:100)"
+    },
+    "ref": "projekte",
+    "regler": "ligne du catalogue 1fdeddccb5 (bereich « projekte », départ 2) — aucun exécuteur"
+   }
+  },
+  {
+   "id": "dokumentation.erstellen",
+   "titre_de": "Dokumentation der Abteilung erstellen und herunterladen (PDF / mit Belegen)",
+   "fichier_ligne": "src/modules/dokumentation/repository.js:1286",
+   "appels": [
+    "src/modules/dokumentation/components/DokumentationBereich.jsx:152",
+    "src/modules/dokumentation/components/DokumentationBereich.jsx:156",
+    "src/modules/dokumentation/repository.js:1223",
+    "src/modules/dokumentation/repository.js:1225"
+   ],
+   "autres_lieux": [
+    "src/modules/dokumentation/repository.js:1186 (saveFile doku-<uid> : la pièce PDF)",
+    "src/modules/dokumentation/archivNummer.js:31 (nummerZiehen : numéro serveur)",
+    "src/modules/dokumentation/repository.js:1324 (Verlauf dokumentation_erstellt)",
+    "src/modules/dokumentation/repository.js:1512 (Verlauf dokumentation_mit_belegen)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dokumentationen (entrée numérotée DOK-<Jahr>-<Kürzel>-<nnnn>, version, empreinte)"
+    },
+    {
+     "art": "upload",
+     "cible": "file:doku-<uid> (PDF numéroté)"
+    },
+    {
+     "art": "rpc",
+     "cible": "nummer_ziehen (domaine dokumentation) si clé nummern_server"
+    }
+   ],
+   "ecran": "DokumentationBereich src/modules/dokumentation/components/DokumentationBereich.jsx:147",
+   "bouton": "« 👁 Inhalt anzeigen » puis « 📄 Als PDF herunterladen » / « Mit Belegen herunterladen (ZIP) » (DokumentationBereich.jsx:364, 409)",
+   "declencheur": "clic",
+   "suivants": [
+    "dokumentation.senden"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1504 (dokumentation : 15 profils) ; src/modules/dokumentation/logic.js:295-305 (abteilungenFuer : sa propre Abteilung, toutes pour sonder.doku_alle_abteilungen supabase/migrations/20261028030000_w4_rechte_einheit.sql:230) ; porte src/modules/dokumentation/repository.js:1612 torWache ; serveur supabase/migrations/20260912220000_projekte_statistik_doku_tabellen.sql:1131",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "lohn",
+    "kraftstoff",
+    "fuhrpark",
+    "material",
+    "lnb",
+    "qm"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dokumentation/repository.js:1324",
+     "quoi": "dokumentation_erstellt (unveraendert si même empreinte) + dokumentation_archiviert (l.1231)",
+     "devrait": false
+    },
+    {
+     "type": "toast",
+     "ou": "src/modules/dokumentation/components/DokumentationBereich.jsx:164",
+     "quoi": "« Dokumentation heruntergeladen » ; archivFehler dit",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/dokumentation/buch.js:157-165",
+     "quoi": "les Auffälligkeiten (délais dépassés) n'existent que dans la pièce ; personne n'est prévenu",
+     "devrait": true
+    }
+   ],
+   "doutes": "Profil verwaltung = profil proposé par la ligne du catalogue 6761d90a32 ; en réalité chaque profil documente SA propre Abteilung (ABTEILUNGEN logic.js:224). Le Lohnbuch (buecher/lohn.js) n'a pas été ouvert (paie).",
+   "ereignis": {
+    "art": "frist",
+    "was": "fin de période (jour, semaine, mois) d'une Abteilung ; aujourd'hui : clic après « Inhalt anzeigen »",
+    "erkannt": null,
+    "brancher": "un cron de fin de semaine qui assemble (zusammenstellen) le livre de chaque Abteilung et le dépose en brouillon « vorläufig » ; le mois est déjà couvert par le Monatsabschluss (monatArchivieren)"
+   },
+   "signal_aus": "KV state:dokumentationen + Verlauf dokumentation_erstellt/dokumentation_archiviert (src/modules/dokumentation/repository.js:1231, 1324)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "cron",
+     "liest": [
+      "src/modules/dokumentation/repository.js:996 (zusammenstellen)",
+      "src/modules/dokumentation/archiv.js:45 (empreinte : rien de neuf = aucune version)"
+     ],
+     "schwelle": "fin de semaine ISO : produire et archiver « vorläufig » le livre de chaque Abteilung dont l'empreinte a changé ; la règle « voir avant d'envoyer » (logic.js:915) reste pour l'envoi humain",
+     "sichtbar": "entrée d'archive DOK-… avec von « Zwilling » et Verlauf dokumentation_archiviert",
+     "zurueck": "la version suivante remplace (versionnée) ; aucune suppression",
+     "brancher": "fonction serveur planifiée réutilisant monatArchivieren sur la semaine"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Rien : l'Abteilung ouvre l'écran et télécharge",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "2": {
+     "tut": "Proposer la pièce de la semaine",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "3": {
+     "tut": "Archiver après Ja",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "4": {
+     "tut": "Archiver seul chaque semaine",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "5": {
+     "tut": "Apprentissage",
+     "pfad": "Regler ohne Wirkung (stand.js:100)"
+    },
+    "ref": "projekte",
+    "regler": "ligne du catalogue 6761d90a32 (modul dokumentation → bereich « projekte », départ 2 ; supabase/migrations/20261214120200_autopilot_autonomie.sql:66-68, 83-86) — lue par zwilling_autonomie_stufe, aucun exécuteur"
+   }
+  },
+  {
+   "id": "dokumentation.fuerAuftraggeber",
+   "titre_de": "Bautagebuch für den Auftraggeber (PDF) erstellen",
+   "fichier_ligne": "src/modules/dokumentation/repository.js:1310",
+   "appels": [
+    "src/modules/dokumentation/components/DokumentationBereich.jsx:183"
+   ],
+   "autres_lieux": [
+    "src/modules/dokumentation/repository.js:1310 (archivieren variante kunde → state:dokumentationen, l.1223-1225)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dokumentationen (lignée variante kunde)"
+    },
+    {
+     "art": "upload",
+     "cible": "file:doku-<uid> (PDF client)"
+    }
+   ],
+   "ecran": "DokumentationBereich src/modules/dokumentation/components/DokumentationBereich.jsx:178 (Abteilung Einsatzleitung)",
+   "bouton": "« 🏗 Für den Auftraggeber (PDF) » (DokumentationBereich.jsx:417)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/dokumentation/logic.js:225-226 (Abteilung einsatzleitung → einsatzleiter) + src/lib/roles.js:1504 ; écran DokumentationBereich.jsx:93 (kundenVariante)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "toast",
+     "ou": "src/modules/dokumentation/components/DokumentationBereich.jsx:187",
+     "quoi": "« Bautagebuch für den Auftraggeber heruntergeladen »",
+     "devrait": false
+    },
+    {
+     "type": "mail",
+     "ou": "src/modules/dokumentation/components/DokumentationBereich.jsx:178-192",
+     "quoi": "le PDF n'est envoyé à aucun Auftraggeber (téléchargement seulement)",
+     "devrait": true
+    }
+   ],
+   "doutes": "Ligne du catalogue 493fea68a3 propose verwaltung ; l'écran ne montre le bouton que pour l'Abteilung Einsatzleitung.",
+   "ereignis": {
+    "art": "db",
+    "was": "éléments du Bautagebuch libérés (bautagebuch_eintraege.freigaben) sur la période",
+    "erkannt": null,
+    "brancher": "à la libération (bautagebuch_freigeben) ou en fin de semaine : produire la variante kunde et la proposer à l'envoi"
+   },
+   "signal_aus": "KV state:dokumentationen (variante kunde) — aucun signal à l'extérieur",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "cron",
+     "liest": [
+      "src/modules/bautagebuch/logic.js:122 (fuerAuftraggeber, seuls les éléments libérés)",
+      "src/modules/dokumentation/repository.js:1092-1095 (variante kunde)"
+     ],
+     "schwelle": "fin de semaine avec au moins un élément libéré",
+     "sichtbar": "pièce « für den Auftraggeber » à l'archive, toast/cloche à l'Einsatzleitung",
+     "zurueck": "version suivante ; la pièce n'est pas envoyée sans geste",
+     "brancher": "cron hebdomadaire appelant erstellen({variante:'kunde'}) pour einsatzleitung"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Rien de seul",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "2": {
+     "tut": "Proposer la pièce client",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "3": {
+     "tut": "Produire après Ja",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "4": {
+     "tut": "Produire seul",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "5": {
+     "tut": "Apprentissage",
+     "pfad": "Regler ohne Wirkung (stand.js:100)"
+    },
+    "ref": "projekte",
+    "regler": "ligne du catalogue 493fea68a3 (bereich « projekte ») — aucun exécuteur"
+   }
+  },
+  {
+   "id": "dokumentation.senden",
+   "titre_de": "Dokumentation an Geschäftsführung, Teamleiter oder Administrator senden",
+   "fichier_ligne": "src/modules/dokumentation/repository.js:1440",
+   "appels": [
+    "src/modules/dokumentation/components/DokumentationBereich.jsx:199",
+    "src/modules/dokumentation/components/DokumentationBereich.jsx:207",
+    "src/modules/dokumentation/repository.js:1440"
+   ],
+   "autres_lieux": [
+    "src/modules/dokumentation/repository.js:1434 (saveFile de la pièce envoyée)",
+    "src/modules/dokumentation/repository.js:1404 (archivieren vorläufig)",
+    "src/modules/dokumentation/repository.js:1453 (Verlauf dokumentation_gesendet)"
+   ],
+   "ecrit": [
+    {
+     "art": "upload",
+     "cible": "file:doku-<uid>"
+    },
+    {
+     "art": "kv",
+     "cible": "state:dokumentationen (archivage vorläufig)"
+    },
+    {
+     "art": "cloche",
+     "cible": "dokumentation-gesendet:<ruf>:<dispo:chefin|teamleiter|master> typ dokumentation (info), pièce jointe, ziel datencenter"
+    }
+   ],
+   "ecran": "DokumentationBereich src/modules/dokumentation/components/DokumentationBereich.jsx:194",
+   "bouton": "« Senden an » + « 📨 Senden » (DokumentationBereich.jsx:420-427)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/dokumentation/repository.js:1362 dokuFehler (src/lib/roles.js:1504 + logic.js:295) ; dokuGeldSperre :1366 ; torWache :1612",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "lohn",
+    "kraftstoff",
+    "fuhrpark",
+    "material",
+    "lnb",
+    "qm"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/dokumentation/repository.js:1440",
+     "quoi": "« Dokumentation <Abteilung> — <Zeitraum> » au destinataire choisi (info), la pièce s'ouvre au Datencenter",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dokumentation/repository.js:1453",
+     "quoi": "dokumentation_gesendet",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le destinataire ne fait rien de la pièce dans l'app (cloche info, aucun accusé de lecture ni décision) : l'Ablauf se termine sans suite.",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic après « Inhalt anzeigen » (règle Wortlaut 191, logic.js:915)",
+    "erkannt": null,
+    "brancher": "envoi périodique de la pièce archivée (mois clos : monatArchivieren) au destinataire réglé par Abteilung"
+   },
+   "signal_aus": "cloche typ dokumentation (src/modules/dokumentation/repository.js:1440) + Verlauf dokumentation_gesendet (:1453)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "cron",
+     "liest": [
+      "src/modules/dokumentation/repository.js:1249 (monatArchivieren : livres endgültig du mois)",
+      "src/modules/dokumentation/repository.js:1121 (fuerEmpfaenger : fassung sans montants pour le Teamleiter)"
+     ],
+     "schwelle": "après le Monatsabschluss : envoyer le livre endgültig de chaque Abteilung à la Geschäftsführung (et la fassung ohne Beträge au Teamleiter) ; dokuGeldSperre respectée",
+     "sichtbar": "cloche dokumentation chez le destinataire, Verlauf dokumentation_gesendet akteur « Zwilling »",
+     "zurueck": "aucun rappel d'une cloche envoyée : la retirer (zurueckziehen) et dire « ersetzt »",
+     "brancher": "dans monatArchivieren, après archivage, appeler senden pour la liste de destinataires réglée"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Rien de seul",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "2": {
+     "tut": "Proposer l'envoi du livre clos",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "3": {
+     "tut": "Envoyer après Ja",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "4": {
+     "tut": "Envoyer seul au Monatsabschluss",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "5": {
+     "tut": "Apprentissage",
+     "pfad": "Regler ohne Wirkung (stand.js:100)"
+    },
+    "ref": "projekte",
+    "regler": "ligne du catalogue 7c1b0325f8 (bereich « projekte », départ 2) — aucun exécuteur ; la règle Wortlaut 191 (« voir avant d'envoyer ») bloque tout envoi seul"
+   }
+  },
+  {
+   "id": "dokumentation.schwellenSpeichern",
+   "titre_de": "Schwellen der Auffälligkeiten speichern",
+   "fichier_ligne": "src/modules/dokumentation/repository.js:978",
+   "appels": [
+    "src/modules/dokumentation/components/DokumentationBereich.jsx:242",
+    "src/modules/dokumentation/repository.js:972",
+    "src/modules/dokumentation/repository.js:978"
+   ],
+   "autres_lieux": [
+    "src/modules/dokumentation/repository.js:981 (Verlauf dokumentation_regeln_geaendert)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dokumentation_regeln.schwellen (+ ts, akteur)"
+    }
+   ],
+   "ecran": "DokumentationBereich src/modules/dokumentation/components/DokumentationBereich.jsx:238",
+   "bouton": "« 💾 Schwellen speichern » (DokumentationBereich.jsx:356)",
+   "declencheur": "clic",
+   "suivants": [
+    "dokumentation.erstellen"
+   ],
+   "profil": "chefin",
+   "droit": "src/modules/dokumentation/repository.js:962 hatRecht('sonder.doku_schwellen') → supabase/migrations/20261029130000_r33_doku_schwellen_recht.sql:20-26 (administrator, geschaeftsfuehrung)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dokumentation/repository.js:981",
+     "quoi": "dokumentation_regeln_geaendert (vorher/nachher)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Les seuils ne pilotent que le contenu de la pièce : aucun détecteur vivant ne les lit pour prévenir à temps.",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "réglage de la Geschäftsführung",
+    "erkannt": null,
+    "brancher": "réglage humain par nature ; rendre les seuils actifs en les faisant lire par un Wächter (voir trous)"
+   },
+   "signal_aus": "Verlauf dokumentation_regeln_geaendert (src/modules/dokumentation/repository.js:981)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/dokumentation/regeln.js:20-31 (SCHWELLEN)",
+      "src/modules/dokumentation/regeln.js:47 (schwellen)"
+     ],
+     "schwelle": "le réglage reste à la Geschäftsführung ; niveau 5 seulement : ajuster un seuil quand >80 % des Auffälligkeiten d'une règle sont closes sans action sur 3 mois",
+     "sichtbar": "proposition de seuil avec la mesure, Verlauf dokumentation_regeln_geaendert",
+     "zurueck": "regelnSpeichern avec l'ancienne valeur (vorher au Verlauf)",
+     "brancher": "mesure des Auffälligkeiten closes (aucune n'est stockée aujourd'hui : elles ne vivent que dans la pièce)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Réglage humain, Verlauf",
+     "pfad": "src/modules/dokumentation/repository.js:981"
+    },
+    "2": {
+     "tut": "Proposer un seuil mesuré",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Après Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Seul",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils",
+     "pfad": "Regler ohne Wirkung (stand.js:100)"
+    },
+    "ref": "projekte",
+    "regler": "ligne du catalogue d5dbb5a417 (entscheidung, bereich « projekte ») — art entscheidung : niveau d'hier (1) gardé (supabase/migrations/20261214120200_autopilot_autonomie.sql:98-99)"
+   }
+  }
+ ],
+ "techniques": [
+  {
+   "id": "anschlaege.tech.legacyMigration",
+   "appels": [
+    "src/modules/anschlaege/repository.js:465",
+    "src/modules/anschlaege/repository.js:485",
+    "src/modules/anschlaege/repository.js:486",
+    "src/modules/anschlaege/repository.js:497"
+   ],
+   "raison": "Migration unique et idempotente de state:brett/state:brettack vers les Anschläge au démarrage (src/legacy/App.jsx:1517 bootVorab, après le profil par aufAkteur l.465) avec Verlauf legacy_migriert : aucune valeur métier nouvelle."
+  },
+  {
+   "id": "anschlaege.tech.demoSeed",
+   "appels": [
+    "src/modules/anschlaege/repository.js:581",
+    "src/modules/anschlaege/repository.js:596"
+   ],
+   "raison": "Semis de démonstration (deux Aushänge demo:true) dans la file sérialisée, appelé par le mode démo (src/legacy/App.jsx:1467, 3003)."
+  },
+  {
+   "id": "bautagebuch.tech.rpcHuelle",
+   "appels": [
+    "src/modules/bautagebuch/repository.js:26"
+   ],
+   "raison": "Enveloppe rpc() commune (supabase.rpc) : traduit la panne réseau en ohneNetz ; le geste est chez l'appelant (schreiben, freigeben, lectures)."
+  },
+  {
+   "id": "dokumentation.tech.spure",
+   "appels": [
+    "src/modules/dokumentation/repository.js:69"
+   ],
+   "raison": "spure() : enveloppe commune de logEreignis (domaine dokumentation) qui ne fait jamais échouer l'acte ; le geste est chez l'appelant (regeln, archivieren, erstellen, senden, archives ZIP)."
+  },
+  {
+   "id": "dokumentation.tech.postfachZip",
+   "appels": [
+    "src/modules/dokumentation/components/DokumentationBereich.jsx:496"
+   ],
+   "raison": "PostfachDownload → postfachArchiv : téléchargement ZIP d'un Postfach Baustelle/Fahrzeug (BaustellenPostfach.jsx:1305, FuhrparkBereich.jsx:1171) ; seule écriture = ligne de Verlauf postfach_heruntergeladen (repository.js:1573), aucune donnée métier."
+  }
+ ],
+ "lectures": [
+  {
+   "appels": [
+    "src/modules/anschlaege/hooks.js:85",
+    "src/modules/anschlaege/hooks.js:86"
+   ],
+   "raison": "anschlaegeRepository.list / lesungen : lectures TanStack des deux stores du Brett."
+  },
+  {
+   "appels": [
+    "src/modules/anschlaege/components/AushangWarnung.jsx:37",
+    "src/modules/anschlaege/components/AushangWarnung.jsx:38"
+   ],
+   "raison": "Lecture du Brett pour le jeton du Wochenplan (aucune écriture)."
+  },
+  {
+   "appels": [
+    "src/modules/anschlaege/components/MappeAushaenge.jsx:57",
+    "src/modules/anschlaege/components/MappeAushaenge.jsx:58"
+   ],
+   "raison": "Lecture du Brett pour la Mappe de la Sakra (aucune écriture)."
+  },
+  {
+   "appels": [
+    "src/modules/anschlaege/anforderungSchliessen.js:31"
+   ],
+   "raison": "anforderungenRepository.fuerDich : lecture des Anforderungen ouvertes du lecteur (l'écriture est antworten l.44, geste hors extracteur)."
+  },
+  {
+   "appels": [
+    "src/modules/bautagebuch/repository.js:108",
+    "src/modules/bautagebuch/repository.js:110",
+    "src/modules/bautagebuch/repository.js:134",
+    "src/modules/bautagebuch/components/BautagebuchBuero.jsx:27",
+    "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:64"
+   ],
+   "raison": "bautagebuch_schicht_lesen / bautagebuch_liste : lectures RPC (entrée du jour, liste de la période, livre Einsatzleitung)."
+  },
+  {
+   "appels": [
+    "src/modules/dokumentation/components/DokumentationBereich.jsx:98",
+    "src/modules/dokumentation/components/DokumentationBereich.jsx:114",
+    "src/modules/dokumentation/components/DokumentationBereich.jsx:201",
+    "src/modules/dokumentation/components/DokumentationBereich.jsx:231"
+   ],
+   "raison": "regelnLesen, zusammenstellen (assemble sans écrire), fuerEmpfaenger (pur), archivListe : lectures (nurLesen, repository.js:1612)."
+  },
+  {
+   "appels": [
+    "src/modules/dokumentation/repository.js:485",
+    "src/modules/dokumentation/repository.js:486",
+    "src/modules/dokumentation/repository.js:604",
+    "src/modules/dokumentation/repository.js:616",
+    "src/modules/dokumentation/repository.js:755",
+    "src/modules/dokumentation/repository.js:780",
+    "src/modules/dokumentation/repository.js:803",
+    "src/modules/dokumentation/repository.js:804",
+    "src/modules/dokumentation/repository.js:809",
+    "src/modules/dokumentation/repository.js:1384"
+   ],
+   "raison": "Lectures des collecteurs/lecteurs (projekte liste/nachtraege/kataloge, planung listWeeks/readWeek, verwaltung/antraege/statistik uebersicht, entscheidungen, wirtschaftRegeln) et meldungenVomTyp (idempotence de l'envoi)."
+  },
+  {
+   "appels": [
+    "src/modules/dokumentation/repository.js:717",
+    "src/modules/dokumentation/repository.js:722",
+    "src/modules/dokumentation/repository.js:734",
+    "src/modules/dokumentation/repository.js:799"
+   ],
+   "raison": "paie — hors dissection : lectures de lohnMonateLesen (bueroRepository, sonderfallRepository, fuhrparkAbzugRepository.bestaetigte, kraftstoffRepository.lohnabzuege) et lohnkostenRepository.liste ; modules lohn non ouverts."
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "D2.anschlaege.aushangVeroeffentlichen",
+   "titre_de": "Aushang veröffentlichen, ändern oder löschen",
+   "schritte": [
+    {
+     "geste": "anschlaege.aushangVeroeffentlichen",
+     "profil": "projektmanager",
+     "ecran": "SchwarzesBrett (Kommunikation › Schwarzes Brett)",
+     "teile": [
+      [
+       "anschlaege.aushangAendern"
+      ],
+      [
+       "anschlaege.aushangLoeschen"
+      ]
+     ]
+    }
+   ],
+   "weiter": [
+    "D2.anschlaege.lesebestaetigung"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic « Veröffentlichen » ; en amont, le jumeau aushangVorSchicht (zwilling:modul_verhalten_1213) signale une Schicht < 24 h sans Aushang",
+    "erkannt": "src/modules/anschlaege/components/SchwarzesBrett.jsx:381 (aushangRisiko, à l'écran seulement)",
+    "brancher": "faire du signal aushangVorSchicht l'événement d'entrée : proposition de brouillon d'Aushang au Projektmanager"
+   },
+   "endSignal": {
+    "was": "Aushang écrit dans state:anschlaege + cloches aux destinataires",
+    "beleg": "src/modules/anschlaege/hooks.js:169",
+    "soll": "—"
+   },
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.anschlaege.lesebestaetigung",
+     "wie": "automatisch src/modules/anschlaege/hooks.js:169 (sendeAlle aux destinataires de anschlagEmpfaenger)",
+     "brancher": "—"
+    }
+   ],
+   "stufe_kette": {
+    "regler": "lignes du catalogue 27c2639ae9 (veröffentlichen) et 2a82b7b142 (ändern/löschen), supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:87",
+    "granularitaet": "pas",
+    "erbt": "propre : la suite (lesebestaetigung, 8eb9673d5d) a sa propre ligne ; aucune n'est lue par un exécuteur (aucune ancre zwilling_anker, BAND_HANDLUNGEN ne connaît que ln_fehlt/ln_unterschrift_fehlt)"
+   },
+   "trous": [
+    "Aucune lecture de niveau : les lignes 27c2639ae9/2a82b7b142 ne changent rien — brancher un exécuteur Netz qui publie le brouillon proposé à niveau ≥ 4",
+    "Un Aushang expiré n'est jamais archivé ni retiré : brancher un cron qui clôt les Aushänge dont bis est passé"
+   ]
+  },
+  {
+   "id": "D2.anschlaege.lesebestaetigung",
+   "titre_de": "Aushang lesen und bestätigen",
+   "schritte": [
+    {
+     "geste": "anschlaege.aushangGelesen",
+     "profil": "mitarbeiter",
+     "ecran": "MaAnschlaege (Mein Bereich › Aushänge)",
+     "teile": [
+      [
+       "anschlaege.anforderungBeantworten"
+      ],
+      [
+       "anschlaege.lesungZuruecknehmen"
+      ]
+     ]
+    }
+   ],
+   "weiter": [],
+   "ereignis": {
+    "art": "signal",
+    "was": "cloche Aushang (endSignal de D2.anschlaege.aushangVeroeffentlichen) ou Anforderung « gelesen & verstanden »",
+    "erkannt": "src/modules/anschlaege/hooks.js:169",
+    "brancher": "—"
+   },
+   "endSignal": {
+    "was": "quittance dans les lesungen de l'Aushang, cloches retirées et Anforderung fermée",
+    "beleg": "src/modules/anschlaege/hooks.js:205",
+    "soll": "une cloche à l'auteur quand le dernier destinataire a signé (aujourd'hui seul le compteur du Brett le montre)"
+   },
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "lignes 8eb9673d5d (gelesen & verstanden) et eff752d086 (zurücknehmen)",
+    "granularitaet": "pas",
+    "erbt": "propre, et sans effet : la quittance est un acte personnel, aucun niveau ne doit pouvoir signer à la place du Mitarbeiter (ligne lue, jamais exécutée)"
+   },
+   "trous": [
+    "Fin muette pour l'auteur : brancher une cloche « alle haben gelesen » vers le Projektmanager quand la liste offen est vide"
+   ]
+  },
+  {
+   "id": "D2.anschlaege.erinnern",
+   "titre_de": "An unbestätigten Aushang erinnern",
+   "schritte": [
+    {
+     "geste": "anschlaege.erinnern",
+     "profil": "projektmanager",
+     "ecran": "SchwarzesBrett › Lesestatus"
+    }
+   ],
+   "weiter": [
+    "D2.anschlaege.lesebestaetigung"
+   ],
+   "ereignis": {
+    "art": "frist",
+    "was": "Aushang avec destinataires sans quittance depuis X heures",
+    "erkannt": null,
+    "brancher": "cron qui lit la liste offen de chaque Aushang actif et appelle erinnerungNotifs (logic.js) sous la ligne 8d92892f83"
+   },
+   "endSignal": {
+    "was": "cloches de rappel envoyées (compte erinnert)",
+    "beleg": "src/modules/anschlaege/hooks.js:272",
+    "soll": "—"
+   },
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.anschlaege.lesebestaetigung",
+     "wie": "automatisch src/modules/anschlaege/hooks.js:272 (sendeAlle des rappels)",
+     "brancher": "—"
+    }
+   ],
+   "stufe_kette": {
+    "regler": "ligne 8d92892f83 (Erinnern)",
+    "granularitaet": "pas",
+    "erbt": "propre ; la ligne est lue par zwilling_autonomie_stufe mais personne ne l'exécute"
+   },
+   "trous": [
+    "Rappel seulement au clic : aucun cron ne relance (le cron team-anforderung-auto-erinnern de 20261108203050 ne vise pas les Aushänge)"
+   ]
+  },
+  {
+   "id": "D2.bautagebuch.eintrag",
+   "titre_de": "Bautagebuch-Eintrag der Schicht schreiben",
+   "schritte": [
+    {
+     "geste": "bautagebuch.eintragSpeichern",
+     "profil": "mitarbeiter",
+     "ecran": "BautagebuchEintrag (Schicht › Bautagebuch, Sakra)",
+     "teile": [
+      [
+       "bautagebuch.ausstehendeSenden"
+      ]
+     ]
+    }
+   ],
+   "weiter": [
+    "D2.bautagebuch.freigabe"
+   ],
+   "ereignis": {
+    "art": "frist",
+    "was": "fin de Schicht du Sakra (le bouton BautagebuchKnopf apparaît)",
+    "erkannt": null,
+    "brancher": "Wächter sur la fin de Schicht : rappel au Sakra si aucun bautagebuch_eintraege n'existe 2 h après"
+   },
+   "endSignal": {
+    "was": "bautagebuch_eintraege écrit ; une Behinderung sonne dispo:einsatzleiter",
+    "beleg": "src/modules/bautagebuch/repository.js:61",
+    "soll": "—"
+   },
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.bautagebuch.freigabe",
+     "wie": "automatisch src/modules/bautagebuch/repository.js:61 (cloche Behinderung, ziel dokumentation) — seulement si Behinderung ; sinon rien",
+     "brancher": "signaler aussi l'entrée ordinaire au bureau (liste « à libérer ») et les Mängel"
+    }
+   ],
+   "stufe_kette": {
+    "regler": "ligne 3d96065cf2 (bereich projekte, départ 2 ; supabase/migrations/20261214120200_autopilot_autonomie.sql:66-68)",
+    "granularitaet": "pas",
+    "erbt": "propre ; la ligne 1fdeddccb5 de la suite est du même bereich projekte mais réglée à part"
+   },
+   "trous": [
+    "Aucun rappel si le Sakra n'écrit pas",
+    "Les Mängel ne sonnent personne : brancher une cloche vers l'Einsatzleiter",
+    "Behinderung sans suite Nachtrag/Projekte : brancher une proposition de Nachtrag au Projektmanager"
+   ]
+  },
+  {
+   "id": "D2.bautagebuch.freigabe",
+   "titre_de": "Bautagebuch für den Auftraggeber freigeben",
+   "schritte": [
+    {
+     "geste": "bautagebuch.freigeben",
+     "profil": "einsatzleiter",
+     "ecran": "Dokumentation › Einsatzleitung (BautagebuchBuero)"
+    },
+    {
+     "geste": "dokumentation.fuerAuftraggeber",
+     "profil": "einsatzleiter",
+     "ecran": "Dokumentation › Für den Auftraggeber"
+    }
+   ],
+   "weiter": [
+    "D2.dokumentation.erstellenSenden"
+   ],
+   "ereignis": {
+    "art": "signal",
+    "was": "cloche Behinderung (endSignal de D2.bautagebuch.eintrag) ou ouverture du livre",
+    "erkannt": "src/modules/bautagebuch/repository.js:61",
+    "brancher": "—"
+   },
+   "endSignal": {
+    "was": "éléments libérés (bautagebuch_eintraege.freigaben) et PDF Kundenvariante produit",
+    "beleg": null,
+    "soll": "Verlauf « bautagebuch_freigegeben » + cloche à la Verwaltung « Kundenfassung bereit »"
+   },
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.dokumentation.erstellenSenden",
+     "wie": "rien",
+     "brancher": "cloche à la Verwaltung quand une Kundenfassung est prête à envoyer"
+    }
+   ],
+   "stufe_kette": {
+    "regler": "lignes 1fdeddccb5 (freigeben) et 493fea68a3 (Für den Auftraggeber)",
+    "granularitaet": "pas",
+    "erbt": "propre, même bereich projekte ; aucun exécuteur"
+   },
+   "trous": [
+    "L'envoi au client n'est relancé par rien : brancher la cloche Verwaltung proposée"
+   ]
+  },
+  {
+   "id": "D2.dokumentation.erstellenSenden",
+   "titre_de": "Dokumentation erstellen und senden",
+   "schritte": [
+    {
+     "geste": "dokumentation.erstellen",
+     "profil": "verwaltung",
+     "ecran": "Dokumentation › Bereich"
+    },
+    {
+     "geste": "dokumentation.senden",
+     "profil": "verwaltung",
+     "ecran": "Dokumentation › Senden"
+    }
+   ],
+   "weiter": [],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic « herunterladen » / « Senden »",
+    "erkannt": null,
+    "brancher": "Frist de fin de période (semaine/mois) : proposer le livre prêt avec ses Auffälligkeiten"
+   },
+   "endSignal": {
+    "was": "cloche info typ dokumentation au destinataire interne",
+    "beleg": "src/modules/dokumentation/repository.js:1440",
+    "soll": "—"
+   },
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "lignes 6761d90a32 (herunterladen) et 7c1b0325f8 (Senden)",
+    "granularitaet": "pas",
+    "erbt": "propre ; la règle « voir avant d'envoyer » (src/modules/dokumentation/logic.js:915) interdit l'envoi seul quel que soit le niveau"
+   },
+   "trous": [
+    "Le destinataire reçoit une cloche info sans suite : brancher les Auffälligkeiten du livre (regeln.js) comme signaux vers l'Abteilung concernée"
+   ]
+  },
+  {
+   "id": "D2.dokumentation.schwellen",
+   "titre_de": "Schwellen der Dokumentation festlegen",
+   "schritte": [
+    {
+     "geste": "dokumentation.schwellenSpeichern",
+     "profil": "chefin",
+     "ecran": "Dokumentation › Regeln"
+    }
+   ],
+   "weiter": [],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic « Speichern » des seuils",
+    "erkannt": null,
+    "brancher": "—"
+   },
+   "endSignal": {
+    "was": "KV doku_regeln.schwellen écrit + spure",
+    "beleg": "src/modules/dokumentation/repository.js:978",
+    "soll": "—"
+   },
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "ligne d5dbb5a417 (entscheidung)",
+    "granularitaet": "pas",
+    "erbt": "art entscheidung : niveau d'hier gardé (supabase/migrations/20261214120200_autopilot_autonomie.sql:98-99)"
+   },
+   "trous": [
+    "Les seuils ne règlent que la pièce : aucun signal ne part quand un seuil est franchi"
+   ]
+  },
+  {
+   "id": "D2.dokumentation.monatArchiv",
+   "titre_de": "Monat archivieren (mit dem Monatsabschluss)",
+   "schritte": [
+    {
+     "geste": "dokumentation.monatArchivieren",
+     "profil": "lohn",
+     "ecran": "Monatsabschluss (paie, non ouvert)"
+    }
+   ],
+   "weiter": [],
+   "ereignis": {
+    "art": "signal",
+    "was": "Monatsabschluss du mois",
+    "erkannt": "src/modules/abschluss/repository.js:290",
+    "brancher": "—"
+   },
+   "endSignal": {
+    "was": "Verlauf dokumentation_monat_archiviert (archiviert, neu, unveraendert, fehler)",
+    "beleg": "src/modules/dokumentation/repository.js:1276",
+    "soll": "—"
+   },
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "ligne 872eb3a926 (Monat archivieren)",
+    "granularitaet": "aucune",
+    "erbt": "suit toujours le Monatsabschluss (abschluss/repository.js:290), aucun niveau lu"
+   },
+   "trous": [
+    "Un livre en fehler n'alerte personne : brancher une cloche Chefin si fehler non vide"
+   ]
+  }
+ ],
+ "doutes": [],
+ "bugs": [
+  "src/modules/dokumentation/buecher/koordination.js:84-86 — les Aushänge sont lus avec a.vonName et a.pflicht, champs que l'anschlaege-Store n'écrit pas (src/modules/anschlaege/logic.js:337-351 baueAnschlag : von, aucun pflicht) : colonne « Von » toujours vide, Auffälligkeit « Pflichtaushang ungelesen » jamais levée ; « Gelesen von » compte toutes les clés, y compris les signatures caduques (lesungGueltig ignoré).",
+  "src/modules/dokumentation/repository.js:523-526 — SAMMLER.koordination lit les Aushänge avec vonName, bis et pflicht : trois colonnes toujours vides (le Brett écrit von, gueltigBis, et pas de pflicht)."
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "wo": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:87 (lignes 27c2639ae9, 2a82b7b142, 8d92892f83, 8d115f16a6, eff752d086, 8eb9673d5d)",
+   "fall": "gelesen ohne Wirkung",
+   "betrifft": [
+    "anschlaege.aushangVeroeffentlichen",
+    "anschlaege.aushangAendern",
+    "anschlaege.aushangLoeschen",
+    "anschlaege.erinnern",
+    "anschlaege.aushangGelesen",
+    "anschlaege.lesungZuruecknehmen",
+    "D2.anschlaege.aushangVeroeffentlichen",
+    "D2.anschlaege.erinnern"
+   ],
+   "brancher": "ancre zwilling_anker par ligne + exécuteur Netz (zwilling_eine_hand_netz) ou entrée BAND_HANDLUNGEN"
+  },
+  {
+   "wo": "supabase/migrations/20261214120200_autopilot_autonomie.sql:178 (autopilot_bereich('komm') = 'kommunikation')",
+   "fall": "nicht gelesen",
+   "betrifft": [
+    "D2.anschlaege.aushangVeroeffentlichen",
+    "D2.anschlaege.lesebestaetigung"
+   ],
+   "brancher": "le Brett devrait lire le bereich kommunikation, ses lignes portent domaene leistung"
+  },
+  {
+   "wo": "supabase/migrations/20261214120200_autopilot_autonomie.sql:66-68 (bereich projekte pour bautagebuch/dokumentation ; lignes 3d96065cf2, 1fdeddccb5, 14ea195683, ac83524b58)",
+   "fall": "gelesen ohne Wirkung",
+   "betrifft": [
+    "bautagebuch.eintragSpeichern",
+    "bautagebuch.freigeben",
+    "D2.bautagebuch.eintrag",
+    "D2.bautagebuch.freigabe"
+   ],
+   "brancher": "exécuteur Netz pour la libération selon la règle (Wetter/Leistung/Behinderung) à niveau ≥ 4"
+  },
+  {
+   "wo": "supabase/migrations/20261214120200_autopilot_autonomie.sql:66-68 (lignes 6761d90a32, 493fea68a3, 7c1b0325f8)",
+   "fall": "gelesen ohne Wirkung",
+   "betrifft": [
+    "dokumentation.erstellen",
+    "dokumentation.fuerAuftraggeber",
+    "dokumentation.senden",
+    "D2.dokumentation.erstellenSenden"
+   ],
+   "brancher": "préparation du livre en fin de période (niveau 2–3) ; l'envoi reste derrière « voir avant d'envoyer »"
+  },
+  {
+   "wo": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:87 (ligne 872eb3a926)",
+   "fall": "gelesen ohne Wirkung",
+   "betrifft": [
+    "dokumentation.monatArchivieren",
+    "D2.dokumentation.monatArchiv"
+   ],
+   "brancher": "aucun : le geste est déjà automatique avec le Monatsabschluss ; la ligne peut être retirée du catalogue"
+  }
+ ],
+ "schutz": [
+  {
+   "was": "rétention KV des Aushänge bornée à 200, éviction nommée dans la spure",
+   "beleg": "src/modules/anschlaege/repository.js:27"
+  },
+  {
+   "was": "rétention des rufe bornée à MAX",
+   "beleg": "src/modules/anschlaege/repository.js:362"
+  },
+  {
+   "was": "détail de l'éviction (grenze, verdraengt, quittungen) journalisé",
+   "beleg": "src/modules/anschlaege/repository.js:176"
+  },
+  {
+   "was": "écriture du Brett réservée au droit anschlaege (darfVerwalten)",
+   "beleg": "src/modules/anschlaege/components/MsgsView.jsx:151"
+  },
+  {
+   "was": "anschlaege.write vérifié côté serveur",
+   "beleg": "supabase/migrations/20260912230000_j1_journale_und_audits.sql:1185"
+  },
+  {
+   "was": "bautagebuch_wer : seul le Sakra de la Schicht ou baustellen.write écrit",
+   "beleg": "supabase/migrations/20261113432760_t48_bautagebuch_eintrag.sql:142"
+  },
+  {
+   "was": "rejeu hors ligne seulement à l'événement online",
+   "beleg": "src/modules/bautagebuch/repository.js:120"
+  },
+  {
+   "was": "seuils réservés au droit sonder.doku_schwellen",
+   "beleg": "supabase/migrations/20261029130000_r33_doku_schwellen_recht.sql:20"
+  },
+  {
+   "was": "seuils écrits en série (sSeriell) pour ne pas écraser une écriture concurrente",
+   "beleg": "src/modules/dokumentation/repository.js:972"
+  },
+  {
+   "was": "PDF et Senden fermés tant que la documentation n'a pas été vue (Wortlaut 191)",
+   "beleg": "src/modules/dokumentation/logic.js:915"
+  },
+  {
+   "was": "garde-fou de balayage des jours (4000) nommé dans la pièce",
+   "beleg": "src/modules/dokumentation/buecher/unterkunft.js:33"
+  },
+  {
+   "was": "masque médical pour profils sans personal.gesundheit_lesen",
+   "beleg": "src/modules/dokumentation/buecher/verwaltung.js:48"
+  }
+ ],
+ "stufen_befunde": [
+  "Aucune des 15 lignes du catalogue de mon domaine (supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:87) n'a d'ancre zwilling_anker ni d'entrée BAND_HANDLUNGEN : les niveaux sont lus (zwilling_autonomie_stufe) et ne commandent rien.",
+  "Les lignes anschlaege portent domaene « leistung » alors que autopilot_bereich('komm') rend 'kommunikation' (supabase/migrations/20261214120200_autopilot_autonomie.sql:178) : deux bereiche pour un même Brett, aucun lu.",
+  "bautagebuch et dokumentation tombent dans le bereich « projekte » (départ 2, supabase/migrations/20261214120200_autopilot_autonomie.sql:62-68) et non dans terrain/konformitaet comme leur domaene du catalogue le laisse croire.",
+  "Les lignes d'art entscheidung (14ea195683, 1fdeddccb5, d5dbb5a417) gardent le niveau d'hier 1/2 (supabase/migrations/20261214120200_autopilot_autonomie.sql:98-99).",
+  "Seuls automatismes réels du lot : rejeu hors ligne du Bautagebuch (src/modules/bautagebuch/repository.js:117-122), fermeture de l'Anforderung à la quittance (src/modules/anschlaege/hooks.js:205), archivage du mois au Monatsabschluss (src/modules/abschluss/repository.js:290) — aucun ne lit un niveau.",
+  "Le jumeau aushangVorSchicht (clé zwilling:modul_verhalten_1213) détecte le manque d'Aushang avant une Schicht mais ne lit aucun niveau et ne propose rien.",
+  "Les Auffälligkeiten des 15 livres (seuils doku_regeln) sont des détecteurs d'événements qui ne sortent jamais de la pièce : matière prête pour des signaux par Abteilung."
+ ],
+ "gestes_hors_extracteur": [
+  {
+   "id": "anschlaege.anforderungBeantworten",
+   "titre_de": "Anforderung « Aushang lesen & bestätigen » automatisch beantworten",
+   "fichier_ligne": "src/modules/anschlaege/anforderungSchliessen.js:44",
+   "appels": [],
+   "autres_lieux": [
+    "src/modules/anschlaege/anforderungSchliessen.js:44 (anforderungenRepository.antworten(a.id, { ja: true }), import dynamique)",
+    "src/modules/anschlaege/hooks.js:205 (appel après la signature)"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "réponse { ja: true } à l'Anforderung typ aushang_lesebestaetigung (module anforderungen)"
+    }
+   ],
+   "ecran": "aucun (tâche de fond après alsGelesen)",
+   "bouton": "aucun",
+   "declencheur": "geste:anschlaege.aushangGelesen",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:1751 (lesequittung, la signature) ; serveur team_anforderung (supabase/migrations/20261108203000_team_anforderungen.sql:1) — le destinataire répond à sa propre Anforderung",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "statut",
+     "ou": "src/modules/anschlaege/anforderungSchliessen.js:44",
+     "quoi": "l'Anforderung passe beantwortet ; la relance serveur team-anforderung-auto-erinnern s'arrête",
+     "devrait": false
+    }
+   ],
+   "doutes": "Clé anschlaege:anforderung_schliessen_1130 ; si elle est AUS, l'Anforderung reste ouverte et la relance serveur continue pour un fait accompli.",
+   "ereignis": {
+    "art": "signal",
+    "was": "signature d'un Aushang (state:anschlag_lesungen) portant une Anforderung bezug.nachricht = id",
+    "erkannt": "src/modules/anschlaege/hooks.js:205",
+    "brancher": ""
+   },
+   "signal_aus": "statut de l'Anforderung (réponse ja) — src/modules/anschlaege/anforderungSchliessen.js:44",
+   "auto": {
+    "klasse": "automatisch",
+    "beleg": "src/modules/anschlaege/hooks.js:205 → src/modules/anschlaege/anforderungSchliessen.js:39-44 (clé anschlaege:anforderung_schliessen_1130)"
+   },
+   "stufen": {
+    "1": {
+     "tut": "Répond seul à l'Anforderung après signature (clé AN)",
+     "pfad": "src/modules/anschlaege/anforderungSchliessen.js:44"
+    },
+    "ref": "keiner",
+    "regler": "aucun niveau ; seulement la clé anschlaege:anforderung_schliessen_1130"
+   }
+  },
+  {
+   "id": "dokumentation.monatArchivieren",
+   "titre_de": "Monatsbücher aller Abteilungen beim Monatsabschluss endgültig archivieren",
+   "fichier_ligne": "src/modules/dokumentation/repository.js:1249",
+   "appels": [],
+   "autres_lieux": [
+    "src/modules/dokumentation/repository.js:1256 (archivieren endgültig → sSeriell/sSet l.1223-1225)",
+    "src/modules/dokumentation/repository.js:1262 (fassung ohneBetraege)",
+    "src/modules/dokumentation/repository.js:1276 (Verlauf dokumentation_monat_archiviert)",
+    "src/modules/abschluss/repository.js:290 (appel au Monatsabschluss)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dokumentationen (livres du mois, stand endgültig)"
+    },
+    {
+     "art": "upload",
+     "cible": "file:doku-<uid> par Abteilung"
+    }
+   ],
+   "ecran": "aucun (suite du Monatsabschluss)",
+   "bouton": "aucun",
+   "declencheur": "geste:abschluss.monatSchliessen (événement Monatsabschluss)",
+   "suivants": [],
+   "profil": "lohn",
+   "droit": "src/lib/roles.js:1142 (abschluss : master, chefin, lohn) ; zusammenstellen avec drole « master » (repository.js:1255) : toutes les Abteilungen",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dokumentation/repository.js:1276",
+     "quoi": "dokumentation_monat_archiviert (archiviert, neu, unveraendert, fehler)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/dokumentation/repository.js:1264",
+     "quoi": "une Abteilung en échec n'est dite qu'au Verlauf ; personne n'est sonné",
+     "devrait": true
+    }
+   ],
+   "doutes": "Déclenché par la clôture de paie (Monatsabschluss, module abschluss) ; le Lohnbuch inclus n'a pas été lu (paie).",
+   "ereignis": {
+    "art": "signal",
+    "was": "Monatsabschluss écrit (statut geschlossen du mois)",
+    "erkannt": "src/modules/abschluss/repository.js:290",
+    "brancher": ""
+   },
+   "signal_aus": "Verlauf dokumentation_monat_archiviert (src/modules/dokumentation/repository.js:1276)",
+   "auto": {
+    "klasse": "automatisch",
+    "beleg": "src/modules/abschluss/repository.js:290 → src/modules/dokumentation/repository.js:1249-1278"
+   },
+   "stufen": {
+    "1": {
+     "tut": "Archive seul les livres du mois",
+     "pfad": "src/modules/dokumentation/repository.js:1256"
+    },
+    "ref": "keiner",
+    "regler": "aucun niveau lu : suit toujours le Monatsabschluss"
+   }
+  }
+ ]
+}

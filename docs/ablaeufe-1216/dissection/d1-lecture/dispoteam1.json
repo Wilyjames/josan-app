@@ -1,0 +1,420 @@
+{
+ "lot": "dispoteam1",
+ "fichiers": {
+  "src/modules/dispoteam/audio/AudioAufnahme.jsx": {
+   "lignes": 125,
+   "tranches": [
+    [
+     1,
+     125,
+     "Composant d'enregistrement vocal du chat Dispo-Team : vue pure AufnahmeAnsicht (phases startet / nimmt-auf / stoppt / fertig / fehler, boutons « Abbrechen », « Stopp und anhören », « Senden », « Verwerfen », « Sprachnachricht aufnehmen ») et conteneur AudioAufnahme (machine aufnahmeErstellen, verrou busyRef anti double clic, URL de réécoute via createObjectURL révoquée au démontage). Aucune écriture persistante ici : l'envoi délègue à la prop onAufnahme (audioSpeichern + message, fourni par le panneau) ; erreurs passées par fehlerKlartext. Pas de garde de profil locale (héritée du panneau). Note : après envoi réussi, ref.current.abbrechen() remet la prise à zéro ; si onAufnahme réussit mais abbrechen échoue, l'erreur s'affiche comme « non envoyé » alors que le message est parti."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/audio/AudioBlase.jsx": {
+   "lignes": 94,
+   "tranches": [
+    [
+     1,
+     94,
+     "Bulle de lecture d'une Sprachnachricht : vue pure BlaseAnsicht (bouton Abspielen/Pause, forme d'onde role=slider cliquable et pilotable aux flèches ±5 s, bouton de vitesse 1×/1,5×/2×, états laedt/fehlt/bereit) et conteneur AudioBlase qui charge le binaire via dateiFuerAnsicht (getFile mémorisé) sous la clé dateiId, branche l'<audio> caché via blaseVerbinden et applique le tempo. Lecture seule, aucune écriture serveur ni état persistant ; pas de garde de profil (droits fichier hérités de getFile). Petite incohérence : onFehler de blaseVerbinden fige l'état « fehlt » avec la dateiId capturée, sans possibilité de réessai."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/audio/AudioIcon.jsx": {
+   "lignes": 18,
+   "tranches": [
+    [
+     1,
+     18,
+     "Table PFADE de pictogrammes SVG (mikro, play, pause, stopp, muell, senden, warn) et composant AudioIcon qui rend le chemin demandé en trait currentColor, aria-hidden. Purement visuel : aucune écriture, aucun profil, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/audio/audioSpeichern.js": {
+   "lignes": 71,
+   "tranches": [
+    [
+     1,
+     71,
+     "Dépôt d'une Sprachnachricht : wellenformBerechnen décode le blob par AudioContext (délai 10 s → erreur DEKODIER_FRIST_TEXT, sinon repli sur les niveaux relevés) et calcule forme d'onde + durée ; audioSpeichern valide (vide, MIME, taille AUDIO_MAX_BYTES, durée ≤ 2 min + 1 s), crée un File « sprachnachricht-<id>.<ext> », puis ÉCRIT le binaire via prepFile → saveFile(dateiId) l. 68-69 (stockage fichier `file:<id>`, citée dans D1 à la l. 69). Pas de garde de profil locale. Remarque : en l'absence de File, Object.assign mute le blob reçu (ajout de name)."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/audio/audioStil.js": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     45,
+     "Feuille de style AUDIO_CSS (classes dta-* : boutons ronds, barre d'enregistrement, niveaux animés, bulle, forme d'onde, bouton de vitesse) et audioStilEinhaengen qui insère une seule fois <style id=dta-audio-css> dans <head>. Écriture uniquement dans le DOM (pas de persistance), aucun profil, aucun signal. Règle respectée : jetons var(--…) uniquement, mais .dta-mikro utilise color:var(--flaeche) comme couleur de texte (choix visuel, pas un bug)."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/audio/aufnahme.js": {
+   "lignes": 171,
+   "tranches": [
+    [
+     1,
+     171,
+     "Machine d'enregistrement sans React aufnahmeErstellen : constantes START_FRIST_MS (15 s), SPRUNG_MS, FEHLER_TEXTE allemands, fehlerArt (NotAllowed→verweigert…), puis starten (getUserMedia, MediaRecorder 32 kbit/s, analyseur de niveau, arrêt auto à 2:00, arrêt si page cachée), stoppen (promesse résolue à onstop), abbrechen (l'annulation gagne, attentes reçoivent null) et entsorgen (démontage, pistes coupées). Aucune écriture persistante ni réseau, aucun profil, aucun signal. Incohérence mineure : dans starten, si new MediaRecorder échoue l. 100-101, scheitern est appelé mais la minuterie de délai a déjà été effacée — correct ; en revanche, un échec de rec.start (l. 121) laisse rec.onstop branché sur un enregistreur jamais démarré (sans effet visible)."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/audio/vertrag.js": {
+   "lignes": 97,
+   "tranches": [
+    [
+     1,
+     97,
+     "Contrat de données d'un message audio : constantes AUDIO_ART, AUDIO_MAX_MS (2 min), audioMaxBytes/AUDIO_MAX_BYTES dérivé de DATEI_DATA_URL_MAX, AUDIO_MAX_TEXT, liste blanche AUDIO_MIMES, WELLENFORM_MAX=64 ; fonctions pures dauerText, audioText (repli « 🎤 Sprachnachricht (m:ss) »), audioAriaText, audioPushText (« Sprachnachricht von <Name> », repli « Dispo »), mimeWaehlen, wellenformNormieren, wellenformGueltig, audioFehler (validation), audioNachricht (champs art/audio/text à joindre), audioZuGross, dateiSpielbar, istAudioNachricht. Aucune écriture, aucun profil ; c'est le texte de repli qui alimente aperçu et cloche."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/audio/wiedergabe.js": {
+   "lignes": 89,
+   "tranches": [
+    [
+     1,
+     89,
+     "Coordination de lecture « une seule à la fois » : registre angemeldet + WeakMap stand numérotant les départs ; anmelden enveloppe el.play et écoute « play » pour mettre en pause les autres (le plus récent gagne), désinscription restaure play ; spielen, umschalten, springen (currentTime borné), naechsteGeschwindigkeit/geschwindigkeitSetzen/geschwindigkeitText (1×,1,5×,2×), blaseVerbinden (écouteurs play/pause/timeupdate/ended/error, démontage avec pause). Aucune écriture persistante, aucun profil, aucun signal (D1 cite l. 48/51 comme non-écritures de désinscription)."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/bearbeitung.js": {
+   "lignes": 215,
+   "tranches": [
+    [
+     1,
+     120,
+     "Indicateur « <Vorname> bearbeitet gerade » transporté dans le canal de présence Realtime `dispo-praesenz` (champ `b`, aucune ligne DB) : constantes BEARBEITUNG_TAKT_MS 20 s / AUS_MS 60 s / MAX 4, ficheKennung (empreinte cyrb53 de art+id), bearbeitungLesen (parse `kennung,…|takt`), vornameFuer (premier mot, jamais d'adresse, sinon « Jemand »), bearbeitetSatz, mitBearbeitung ; puis l'état local « ce que j'édite » (Map meine, minuterie de battement seulement si un auditeur existe et onglet visible, meineRechnen notifie le canal), meineBearbeitungJetzt/Abonnieren. Écriture uniquement vers la présence Realtime via les auditeurs (hooks.js) ; visibilité limitée aux sessions Dispo par la policy realtime.messages citée en tête."
+    ],
+    [
+     121,
+     215,
+     "bearbeitungBeginnen (compteur par empreinte, rend une rétractation idempotente), côté réception : registre gesehen par session, standRechnen (expiration à 60 s mesurée à l'horloge du récepteur, une seule minuterie, instantané figé par fiche), bearbeitungAusKanal (ignore mon propre compte, n'actualise le ts que si `b` change), bearbeitungLeeren, bearbeitungAbonnieren, bearbeiterRoh/bearbeiterVon, remise à zéro de banc. Aucun appel serveur direct, aucune garde de profil (le canal est réservé à la coque Dispo), aucun signal de cloche. D1 cite l. 119/133/151/190/200 comme états techniques en mémoire."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/components/BearbeitetGerade.jsx": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "Hook useBearbeitetGerade (si `ich`, annonce l'édition de la fiche via bearbeitungBeginnen pendant le montage ; lit les autres éditeurs par useSyncExternalStore sur bearbeitung.js) et composant BearbeitetGerade qui rend « ✎ <Vorname> bearbeitet gerade » en role=status, ou null. Aucune écriture serveur : seul effet = champ `b` de la présence Realtime (via le canal de hooks.js). Pas de garde de profil propre (le canal n'existe que dans la coque Dispo), aucun signal de cloche."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/components/DispoGruppe.jsx": {
+   "lignes": 148,
+   "tranches": [
+    [
+     1,
+     78,
+     "Fil de la groupe « Dispo » (ancien écran groupe du panneau) : imports, COMPOSER_ARTEN (Nachricht/Empfehlung/Verweis), états du composeur, accusé de lecture automatique au chargement si onglet visible → dispoGruppeRepository.vermerken(…, true) l. 57 puis gruppeAnkuendigen/gruppeLaden (geste dispoteam.gruppeGelesen, cité) ; défilement auto ; senden l. 63-78 → dispoGruppeRepository.senden(meinIch, id stable, eingabe) l. 72 (bouton « Senden » / Entrée), validations « Titel der Empfehlung fehlt » / « Verweis wählen ». Profil : toute la Disposition (garde serveur 20261106150100 évoquée). Pas de garde locale."
+    ],
+    [
+     79,
+     148,
+     "audioSenden : audioSpeichern (saveFile) l. 80 puis dispoGruppeRepository.senden avec art audio l. 83 ; stumm l. 87-90 → dispoGruppeRepository.stumm(meinIch, !stumm) + gruppeSetzen local (bouton « Gruppe stummschalten » / « Stumm ») ; poignées h : onReagieren → dispoGruppeRepository.reagieren l. 93, onAntworten (citation), onZitat (défilement). Rendu : en-tête (retour, nom, « X schreibt… » / nombre de membres), fil avec séparateurs de jour, composeur (onglets d'art, titre, VerweisWahl, bandeau de réponse, EmojiWahl, AudioAufnahme, textarea qui appelle schreibtMelden(GRUPPE_ID) l. 140 à chaque frappe — broadcast « schreibt » non cité dans D1). Incohérences : audioSenden ne respecte pas le verrou busy du texte ; stumm écrit gruppeSetzen à partir de la prop `gruppe` capturée (état possiblement périmé)."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/components/DispoTeamKopf.jsx": {
+   "lignes": 102,
+   "tranches": [
+    [
+     1,
+     102,
+     "Bouton Dispo-Team de la Kopfleiste : monte le canal de présence useDispoPraesenzKanal (l. 29, présence Realtime `dispo-praesenz`), kopfKlick → go(TEAM_KOPF) (+ vollbildVerlangen au bureau), écoute OEFFNEN_EREIGNIS, minuterie sur la prochaine Erinnerung (sichtbarAb), compteur ungelesenJeAbsender ; ÉCRITURE automatique « zugestellt » : zustellerBauen → dispoNachrichtenRepository.zustellen l. 58 (cité) à chaque arrivée ; chargement groupe gruppeLaden l. 73 (cité) + au retour d'onglet ; pastilles online / non-lus (groupe comprise). Garde : rend null si !ansichtenVon(drole).includes(TEAM_KOPF) l. 80 (src/lib/roles.js) — mais les hooks d'écriture (présence, zustellen, gruppeLaden) tournent AVANT cette garde, donc aussi pour un profil sans vue Team (Statistiker…). Bug : avec `go`, l'événement OEFFNEN_EREIGNIS ignore e.detail.email (l. 40) : un clic sur un collègue dans la Leiste ouvre Team sans ouvrir sa conversation. Panneau DispoTeamPanel monté en portail seulement si go n'est pas une fonction (chemin quasi mort)."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/components/DispoTeamLeiste.jsx": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     61,
+     "Barre « Team online » de la Kommunikation-Zentrale : injecte la feuille diversLesbar (DOM), calcule teamListe/ungelesenJeAbsender à partir de la présence, rend null hors zentrale « kommunikation » ou sur l'écran Team ; boutons « Team & Nachrichten » et cartes des collègues connectés (nom, profil DROLE_LABEL, « seit HH:MM », non-lus) → dispoTeamOeffnen(email) (événement fenêtre, pas d'écriture). Aucune écriture persistante ; pas de garde de profil autre que la zentrale. Lié au bug de DispoTeamKopf : l'email transmis est ignoré quand `go` existe. D1 cite l. 16 (TeamAvatar) en non-écriture."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/components/DispoTeamPanel.jsx": {
+   "lignes": 725,
+   "tranches": [
+    [
+     1,
+     179,
+     "Fenêtre Dispo-Team (et onglet Team) — partie liste : imports (files, koordinationRepository, dispoNachrichtenRepository, dispoRpc, audio, gruppe, Moderne), AUDIO_AN=true, helpers neueId/profilLabel/wer/vorschauText ; KollegeZeile (ligne d'un collègue : avatar, statut, aperçu, « Dringend », non-lus, désactivée sans email), Gruppe, GruppeZeile (ligne épinglée « Dispo »/« Ganzes Team » avec pastille et 🔕), TeamListe (recherche, filtres de l'onglet TEAM_FILTER, groupes Gespräche/Online/Team/Ehemalige, note « Nur die Disposition »), ART_ICON/ART_WORT, datumZeit, VerweisKarte (ouvre la cible ou « nicht mehr vorhanden »). Aucune écriture dans cette tranche ; profil = Disposition (liste issue de l'annuaire dispoProfiles)."
+    ],
+    [
+     180,
+     312,
+     "Zuruecknehmen (formulaire « Grund der Rücknahme » + bouton « Zurücknehmen » qui appelle la poignée onZuruecknehmen), TextMitFormat (gras/italique/barré/code/@mention en nœuds React), Blase mémoïsée (bulle : retirée, Schnellwahl des réactions par survol/appui long, citation, Dringend, en-têtes d'art, AudioBlase, texte, boutons de réponse à une Frage → onAntwort, VerweisKarte, ChatAnhang, Bezug → go, case « Erledigt » → onErledigt, « Als Aufgabe übernehmen » → onAufgabe, « Erinnerung absagen » → onAbsagen, coches Haken/gruppeHaken), VerweisWahl (recherche dans les données déjà chargées), fadenGemessen (Profiler de banc), GRIFFE/griffeBauen, FadenListe mémoïsée (bulles + file locale ausstehend). Aucune écriture directe : tout passe par les poignées h définies dans Gespraech ; début de Gespraech l. 313 (cité dans D1)."
+    ],
+    [
+     313,
+     459,
+     "Gespraech (fil 1:1) : fil calculé, marques de réactions vues (onReaktionenGesehen, stockage local), états du composeur (art, titel, datei, antworten, fälligkeit, erinnerung, fuerMich, verweis, dringend). ÉCRITURES : accusé de lecture automatique dispoNachrichtenRepository.gelesen l. 371 (chargement, onglet visible) ; abschicken l. 393-413 = prepFile/saveFile l. 399-401 puis dispoNachrichtenRepository.senden l. 404 (file locale « wartet/fehler », « erneut senden » via nochmal) ; audioSenden l. 414-424 = audioSpeichern + senden art audio l. 417 ; senden l. 426-459 (bouton « Senden »/Entrée) avec validations allemandes (« Verweis wählen », « Titel der Aufgabe fehlt », « Zwei bis vier Antworten », « Zeitpunkt der Erinnerung fehlt »), Aufgabe créée côté donneur (aufgabeFuer), Erinnerung « Für mich ». Garde d'art : composerArten(ich.drole) l. 355. Toutes ces lignes sont citées dans D1."
+    ],
+    [
+     460,
+     596,
+     "Poignées d'action : mit (verrou busy), zuruecknehmen → dispoNachrichtenRepository.zuruecknehmen l. 472 (refus « grund »/« nur der Absender ») ; aufgabe → koordinationRepository.todoSpeichern l. 482 puis aufgabeVermerken l. 483 + nachGesteFrisch(koordination) (« Als Aufgabe übernehmen », toast « Aufgabe angelegt ») ; onAntwort → antworten l. 487 ; onErledigt → koordinationRepository.todoStatus l. 489 puis aufgabeErledigt l. 490 ; onAbsagen → erinnerungAbsagen l. 492 ; onReagieren → reagieren l. 495 ; onZitat (défilement + clignotement). tippen appelle schreibtMelden(kollege.id) l. 511 (broadcast « schreibt », non cité dans D1). Rendu : en-tête (présence/« schreibt »/StatusText), fil, « neue Nachrichten », composeur (onglets d'art, titre, Bezug, Fällig am/Uhrzeit, réponses de Frage, Erinnerung Am/Um/Für wen, VerweisWahl, pièce jointe, Dringend, « Verweis anfügen », bandeau offline, citation, emoji, AudioAufnahme pour Nachricht, « Datei anhängen », textarea, « Senden »), lecture seule pour un ancien (« Nicht mehr in der Disposition »). Bug : aufgabe() n'est pas atomique — si aufgabeVermerken échoue après todoSpeichern, un nouvel essai crée une seconde tâche Koordination."
+    ],
+    [
+     597,
+     725,
+     "NIEMAND/nichts, ausCache (lecture du cache React Query fuhrpark/dokumentregister pour les Verweise), reaktionenGesehenLesen/Merken (stockage local des marques vues, via modern.js). MeinStatus : bouton « Status setzen » + StatusWahl → meinStatusSpeichern(meinStatusAufruf({…, setDispoProfiles, rpc: DEMO ? null : dispoRpc})) l. 620 (écriture de MON entrée state:dispoprofiles / RPC, cité). DispoTeamPanel : quellen mémoïsées, lecture des comptes actifs dispoKontenLesen l. 645, reaktionen/ungelesen/teamListe/teamGruppen/filtre, sélection dérivée de `start`, Escape ferme (sauf brouillon, pas en mode tab), groupe useDispoGruppe, rendu du corps (MeinStatus seulement si setDispoProfiles fourni, TeamListe ou panneau seiteInhalt, DispoGruppe / Gespraech / écran vide avec Schnellwahl), enveloppe onglet « Team » ou modal « Team & Nachrichten » (« Schließen »). Effet de bord dans un updater setState l. 652 (reaktionenGesehenMerken appelé dans setGesehen : rejoué en StrictMode, sans gravité car idempotent)."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/components/DtIcon.jsx": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Table PFADE des icônes de ligne du Dispo-Team (team, klammer, senden, empfehlung, nachricht, pfeil, plus, haken, zurueck, weiter, schloss, frage, aufgabe, verweis, uhr, glocke, v-baustelle…v-dokument, suche, haken2, smiley, antworten, mikro, warn, runter, datei) et composant DtIcon (SVG currentColor, aria-hidden). Purement visuel : aucune écriture, aucun profil, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/components/Moderne.jsx": {
+   "lignes": 131,
+   "tranches": [
+    [
+     1,
+     131,
+     "Briques de la messagerie moderne : Haken (coche wartet/gesendet/zugestellt/gelesen, bouton « erneut senden » en échec, quittance au survol/appui long), Reaktionen (puces emoji, clic → onReagieren du parent), ReaktionsLeiste (👍 ❤️ 😂 😮 😢 🙏, « Weitere Emojis », « Antworten »), EmojiWahl mémoïsé (groupes, recherche allemande, « Zuletzt » : wahl → zuletztMerken l. 65 qui écrit la liste des récents dans le stockage local, écrivain cité en emojiTabelle.js:61), StatusWahl (statuts rapides, texte ≤ STATUS_MAX, emoji, durée, boutons « Status löschen » / « Abbrechen » / « Speichern » → onSpeichern du parent MeinStatus), StatusText, ZitatKarte. Aucune écriture serveur ici ; pas de garde de profil. Incohérence mineure : le statut rapide stocke tt(s.text) mais la mise en évidence compare text === s.text (l. 95-96), fausse dès qu'une traduction diffère."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/components/TeamAvatar.jsx": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Avatar d'équipe : ton() dérive une des 5 teintes d'un hachage de l'email, TeamAvatar rend les initiales (initialen de logic.js), le point vert online (orange si zustand « abwesend ») ou gris si `grau`. Purement visuel, aucune écriture, aucun profil."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/components/TeamChat.jsx": {
+   "lignes": 51,
+   "tranches": [
+    [
+     1,
+     51,
+     "Enveloppe de l'onglet « Team » de Kommunikation : construit `ich` (nom d'affichage sans adresse, rôle remplacé par kommWelt().rolle en monde DEV komm), lit la présence, aufgabenIch (kontoId = email minuscule), darfTodos = DISPO_ALLOW[drole] contient « todos » (src/lib/roles.js), ichAkte via eigeneAkte, puis délègue tout à KommTeam (props showroom, antraege, anfr, msgs/setMsgs, brettProps…). Aucune écriture directe ; garde lue : DISPO_ALLOW pour les tâches, nurLesen transmis. Remarque : en monde komm le profil affiché/les droits locaux suivent welt.rolle et non le compte réel (DEV uniquement)."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/components/TeamPushHinweis.jsx": {
+   "lignes": 51,
+   "tranches": [
+    [
+     1,
+     51,
+     "Bandeau « Benachrichtigungen über neue Nachrichten erhalten » de Team, visible tant que le push est désactivé sur l'appareil (getPushStatus + teamPushHinweisSichtbar) : bouton « Benachrichtigungen aktivieren » → subscribeToPush() l. 28 (abonnement push serveur) puis pushProbeSenden l. 29 (notification de test « Benachrichtigungen sind aktiv ✓ »), états verweigert/blockiert, « × » masque pour la séance seulement (aucune clé). Tout profil qui voit Team. Écritures citées dans D1 (l. 14/28/29)."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/dispomsgsGarde.js": {
+   "lignes": 95,
+   "tranches": [
+    [
+     1,
+     95,
+     "rpcAusDiff : traduit la différence alt → neu de la liste state:dispomsgs (écriture directe interdite côté serveur depuis 20261106150400) en gestes RPC — dispo_nachricht_senden {p_msg sans SERVER_FELDER}, dispo_nachricht_vermerken {p_ids, p_was zugestellt|gelesen|antwort_gesehen} groupé, dispo_nachricht_reagieren {p_id, p_emoji} (\"\" = toutes mes réactions), dispo_nachricht_feld {antwort|aufgabe_vermerkt|aufgabe_erledigt|zuruecknehmen|absagen}. Garde locale : rejette (erreur e.garde) suppression d'un message non planifié, modification d'un message, retrait d'un Gelesen, vermerk/réaction pour autrui, retrait par un autre que l'expéditeur. Fonction pure : construit les appels, n'appelle rien (l'exécution est dans nachrichtenRepository). Incohérence : un message retiré (zurueckgezogen) qui change aussi d'autres champs passe par `continue` sans contrôle des autres différences."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/emojiTabelle.js": {
+   "lignes": 63,
+   "tranches": [
+    [
+     1,
+     63,
+     "Table locale des emojis : chaîne roh par groupe (smileys, gesten, herzen, arbeit, verkehr, natur, essen, symbole) avec mots de recherche allemands, EMOJI_GRUPPEN, EMOJIS figé, normalisation form (accents, ß→ss), emojiSuche (début de mot d'abord), emojisDerGruppe, et « Zuletzt » : zuletztLesen / zuletztMerken qui ÉCRIT localStorage['josan.dispoteam.emojis.zuletzt'] l. 61 (cité dans D1, stockage appareil, tout profil). Aucun appel serveur, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/glockeHintergrund.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "Interrupteur dispoteam:glocke_hintergrund_1121 (AUS par défaut, lu via schalterAn === true) : glockeHintergrundAn() et imHintergrund(arbeit, etikett) qui lance la cloche du message Dispo↔Dispo sans l'attendre (void, erreurs au journal). Aucune écriture propre ; détermine seulement si la cloche (écrite ailleurs, nachrichtenRepository) bloque le geste. Pas de profil."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/gruppeSpeicher.js": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     45,
+     "Magasin en mémoire de la groupe « Dispo » : stand/hoerer, useDispoGruppe (useSyncExternalStore), gruppeSetzen, gruppeLeeren (+ gruppeSeitVergessen), gruppeMelderSetzen/gruppeAnkuendigen (broadcast « gruppe » via le canal), gruppeLaden coalescé : dispoGruppeRepository.lesen l. 34, puis ÉCRITURE automatique dispoGruppeRepository.vermerken(ich, neu, false) l. 37 = accusé « zugestellt » de tout nouveau message, annonce et relecture (D1 cite l. 19/37). Garde d'erreur de lecture (D3) : ne vide pas l'état déjà chargé. Bug : gruppeLeeren (déconnexion/changement de compte) n'annule pas une lecture en vol — son résultat repasse par gruppeSetzen l. 35 et réinstalle les messages de l'ancien compte."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/gruppe.js": {
+   "lignes": 284,
+   "tranches": [
+    [
+     1,
+     166,
+     "Client de la groupe « Dispo » (serveur 20261106150100) : GRUPPE_ID gruppe:dispo, GRUPPE_NAME, GRUPPE_ANZEIGE « Ganzes Team », GRUPPE_ARTEN (nachricht/audio/empfehlung/verweis), mitgliederAus (comptes actifs, sans comptes de test), liste blanche INHALT_KEYS, gruppeNormalisieren (vermerke→zugestellt/gelesenAm, réactions, citation d'un message retiré marquée « Nachricht zurückgezogen »), gruppeProfil (nom, description, photo data:image, darfVerwalten), gruppeHaken/gruppeInfo (« Gelesen von / Zugestellt an / Noch nicht bei »), gruppeUngelesen/Zuzustellen/ZuLesen, gruppeSchreibt (signal 6 s), stabileId (id d'envoi stable par brouillon), gruppeInhalt (validation : « Nachricht zu lang », « In der Gruppe nicht möglich », « Titel der Empfehlung fehlt », « Verweis wählen » ; dringend seulement true). Fonctions pures, aucune écriture. Incohérence de libellé : « Nachricht zurückgezogen » ici contre « Nachricht zurückgenommen » partout ailleurs (Moderne/Blase)."
+    ],
+    [
+     167,
+     284,
+     "Magasin à deux voies : demo (MEM via sGet/sSet clé demo:dispogruppe — profilSetzen l. 183, senden l. 196 avec auto-vermerk, vermerken l. 207, reagieren l. 212, erledigt l. 220, zurueckziehen l. 223, stumm l. 224 ; tous cités) ; server = RPC supabase : lesen via dispoGruppeSeit l. 233, dispo_gruppe_senden l. 234, dispo_gruppe_vermerken l. 235, dispo_gruppe_reagieren l. 236, dispo_gruppe_stumm_setzen l. 237, dispo_gruppe_zurueckziehen l. 238, dispo_gruppe_profil_setzen l. 240 (cités). gruppeDemoErledigt, drapeau leseFehler (D3). dispoGruppeRepository : lesen (erreur → null + leseFehler), profilSetzen/senden/zurueckziehen refusés aux comptes de test (garde locale istTestkonto ; membre vérifié côté serveur), vermerken groupé, reagieren + cloche de réaction au seul auteur notificationsRepository.sende {ziel dispoTeam gruppe:dispo} l. 276 ou zurueckziehenAlle l. 277, stumm. Profil : toute la Disposition (membres serveur). Remarque : la garde istTestkonto manque sur vermerken/reagieren/stumm (le serveur reste juge)."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/hooks.js": {
+   "lignes": 198,
+   "tranches": [
+    [
+     1,
+     95,
+     "Hooks de présence Dispo-Team (canal Realtime privé `dispo-praesenz`, policy 20261103140000, rien en base) : useDispoPraesenz, useSchreibt, useSichtbar (onglet visible → condition de « gelesen »), useAktivitaet (aktiv/abwesend après AKTIV_GRENZE_MS, une seule minuterie remise au plus toutes les 10 s), neuVersuchMs (20 s → 5 min), kanalResteEntfernen (retire les anciens canaux du même nom), début de useDispoPraesenzKanal : charge utile praesenzNutzlast + champ `b` de bearbeitung.js, refs synchronisées. Aucune écriture persistante ; profil : comptes Dispo seulement (coque Dispo)."
+    ],
+    [
+     96,
+     169,
+     "Effet du canal : exclu pour compte de test, DEMO ou hors mode équipe (l. 98) ; ouverture supabase.channel(private, presence key = kontoId), écoute presence sync/join/leave → praesenzSetzen + bearbeitungAusKanal, broadcast « schreibt » (schreibtPruefen) et « gruppe » → gruppeLaden() l. 120 (qui peut déclencher l'accusé zugestellt automatique de gruppeSpeicher.js:37) ; à SUBSCRIBED : schreibtSenderSetzen → kanal.send broadcast schreibt l. 128, gruppeMelderSetzen → broadcast gruppe l. 129, kanal.track l. 130 ; refus CHANNEL_ERROR/TIMED_OUT → vidage et nouvel essai lent ; démontage : untrack/removeChannel l. 103-104. Re-track sur changement de nom/vue/état/`b` l. 161 ; resynchronisation quand dispoProfiles change. Technique dispoteam.praesenzKanal (citée). Remarque : chaque broadcast « gruppe » fait relire la groupe par tous les onglets ; ceux qui trouvent du neu écrivent un vermerk puis rediffusent « gruppe » — amplification N×N bornée mais réelle."
+    ],
+    [
+     170,
+     198,
+     "Ligne 170 (2420 caractères, lue entièrement en deux morceaux) : leisteOeffnen/leisteSchliessen/leisteTippen (une seule barre de réactions ouverte), zurueckgenommenIds, file d'attente locale par fil WARTESCHLANGE + useAusstehend (mémoire de l'onglet), feldHoehe (hauteur du textarea ajustée seulement si elle change). Puis useLangDruck (appui long 500 ms ou clic droit) et horloge à la minute partagée (minStellen/minAbo/useMinute, minuterie arrêtée sans abonné, D1 cite l. 193 en non-écriture). Aucune écriture persistante, aucun profil, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/AnfragenTeam.jsx": {
+   "lignes": 86,
+   "tranches": [
+    [
+     1,
+     86,
+     "Rubrique « Anfragen » intégrée à Team : AnfragenListe (titre, compteur « dringend », recherche « Mitarbeiter oder Baustelle », puces par art, bandeau d'erreur par source avec « Erneut versuchen » → q.auffrischen, bandes dispoBaender, lignes cliquables), AnfrageDetail (carte de la demande : Wartet/Woche/Baustelle ; bouton principal hauptGeste → onGeste, « Archivieren » → onArchivieren si l'action archivieren existe et pas nurLesen, « Nachricht an <Mitarbeiter> » → onSchreiben), AnfragenRubrik (useAnfragen(quelle), mêmes sources et droits que warteschlange.js). Aucune écriture dans le fichier : les gestes sont exécutés par KommTeam (D1 cite l. 49). Garde : nurLesen masque « Archivieren ». Fragilité : ARTEN[z.art].einzeln (l. 41, 58, 61) plante si une source rend un art inconnu."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/BlasenMenue.jsx": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Menu contextuel d'une bulle du fil Team : placement borné au conteneur .msgs (au-dessus/au-dessous de la bulle, hauteur max = fil, ResizeObserver + scroll), fermeture par Échap (événement marqué) ou toucher hors du menu en épargnant ⌄ et 🙂 de la même bulle. Purement interface : aucune écriture, aucun profil, aucun signal ; les entrées (children) viennent de KommTeam."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/DispoGruppeProfil.jsx": {
+   "lignes": 77,
+   "tranches": [
+    [
+     1,
+     77,
+     "Fenêtre « Gruppe verwalten » du groupe Dispo (Ganzes Team) : champs Name (80), Beschreibung (500), « Gruppenbild wählen » avec recadrage BildZuschnitt et contrôle bildGueltig (« Bitte ein Foto (PNG, JPEG oder WebP) wählen. »), « Bild entfernen », « Abbrechen » / « Speichern » → onSpeichern({name, beschreibung, bild, bildSetzen}) l. 40, branché par KommTeam sur dispoGruppeRepository.profilSetzen → RPC dispo_gruppe_profil_setzen (gruppe.js:240). Droit : ouverte seulement si le serveur rend darf_verwalten (migration 20261109100000, Betriebsregeln). Cité dans D1 (l. 21/40)."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/KommAnhang.jsx": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "Carte de pièce jointe du fil Team devenue bouton « Anhang öffnen » : useDateiAnsicht (getFile, refus du magasin annoncé par toast) puis DateiVorschau. Lecture seule, aucune écriture, aucun profil (droits fichier de getFile)."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/KommAudio.jsx": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "KommAudioAufnahme (enveloppe d'AudioAufnahme exposant la phase en data-kaudio ; l'envoi est la prop onAufnahme de KommTeam) et KommAudioBlase : même bulle que AudioBlase mais le binaire data:audio est converti en URL blob: (abspielUrl/urlFreigeben) pour respecter le CSP media-src 'self' blob: de la prod. Aucune écriture persistante, aucun profil. Remarque : l'URL blob est libérée au nettoyage de l'effet ; si le fichier arrive après démontage (aktiv=false), url reste \"\" et rien ne fuit."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/KommMenue.jsx": {
+   "lignes": 86,
+   "tranches": [
+    [
+     1,
+     86,
+     "Menus de la palette Team : Menue (positionnement menuPlatz, écran transparent qui ferme, Échap, entrées {k,i,l,tun,gefahr}), Markiert (surlignage), UmfrageNeu (« Umfrage erstellen » : question ≤200, 2-10 options, « Mehrere Antworten erlauben », « Senden » → onUmfrageNeu l. 51, cité), RechtsPanel (panneau de droite : sondage, « Nachrichten durchsuchen » avec saut au message, « Gruppeninfo/Kontaktinfo » avec « Suchen » et « Name & Bild » → onVerwalten si fourni). Aucune écriture directe : les actions sont des props de KommTeam ; garde : « Name & Bild » absent sans onVerwalten (Verwalter, pas en lecture seule)."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/KommRubriken.jsx": {
+   "lignes": 343,
+   "tranches": [
+    [
+     1,
+     128,
+     "Panneaux de gauche des rubriques de Team : imports (roles SCHREIB_BEREICHE/ALLE_PROFILE/ROLE_TOPICS/ansichtenVon, rechteSpeicher, modern, dispoRpc, kommServer, markiert, teamNamen…), Chips ; PushSchalter (interrupteur « Benachrichtigungen auf diesem Gerät » → onAktivieren/onDeaktivieren de KommTeam, gestes dispoteam.pushAktivieren/Deaktivieren ; « Vorschau: Neue Nachricht empfangen » local) ; MitteilungenPanel (filtres, ligne → onOeffnen, bouton « Alle als gelesen markieren » → glocke.markAlleGelesen() l. 56, cité) ; PostfachPanel (texte d'explication par profil via chatAbteilungenFuer/eigeneAbteilungen, groupes par Mitarbeiter, « Aktionen » → PostfachAktionen seulement si !nurLesen, ouverture d'un fil) ; AntraegePanel (droits de décision antragEntscheidetWirklich ou matrice komm DEV, « Wer entscheidet was? », nurAnsicht désactive l'ouverture). Aucune écriture directe hormis l'appel l. 56."
+    ],
+    [
+     129,
+     213,
+     "AufgabenPanel (liste useMeineTodos, filtres TEAM_AUFGABEN_FILTER, ouverture du module « todos » si darfModul, bouton « Für meine Abteilung übernehmen » → todos.todoSpeichern({...todo, ...fuerAbteilungUebernehmen}) l. 145, cité dispoteam.aufgabeUebernehmen ; masqué si nurLesen) ; MarkiertListe (markiertServer.lesen, « Markierung entfernen » → markiertEntfernen l. 174, cité) ; EinstellungenPanel (ligne profil, interrupteur push, « Chat-Hintergrund » setWand / fond par conversation setFadenWand — écrits par KommTeam, technique dispoteam.chatHintergrund — « Archivierte Chats », « Markierte Nachrichten » si !nurLesen). Bugs mineurs : l'erreur de « übernehmen » s'affiche en toast sans type \"err\" (l. 147) ; la ligne profil des Einstellungen affiche toujours « Verfügbar » (l. 199) même quand un statut est posé."
+    ],
+    [
+     214,
+     343,
+     "INFO (statuts rapides), NameZeile (« Ändern » → champ Vorname Nachname → onSpeichern), ProfilPanel : statut lu par kommServer.statusLesen (dispo_status_lesen), setzen → meinStatusSpeichern(meinStatusAufruf({… rpc: DEMO ? null : dispoRpc})) l. 247 (dispo_status_setzen, cité dispoteam.statusSetzen) ; nom → teamNamen.setzen l. 262 (team_name_setzen, profil null = moi ; codes 22023/42501) ; garde admin rechtOderStandard('sonder.vollzugriff', drole, [master, chefin]) l. 254 pour renommer les autres comptes Dispo ; affichage des droits (schreiben.anschlaege SCHREIB_BEREICHE, ROLE_TOPICS « An ALLE », schreiben.chat_anheften, todosall via ansichtenVon) ; boutons « Foto ändern/hochladen » et profil → onKonto ; formulaire « Eigener Info-Text ». ArchivZeile ; AnforderungenPanel (filtres, « Alle Überfälligen erinnern » → onErinnern(ids) de KommTeam, ligne → onVerwalten). Garde darf : !nurLesen et email (en DEMO, setDispoProfiles requis)."
+    ]
+   ]
+  }
+ },
+ "manques": [
+  {
+   "ort": "src/modules/dispoteam/components/DispoTeamPanel.jsx:511",
+   "ecrit": "realtime:broadcast dispo-praesenz event=schreibt {von, an: kollege.id} (via schreibtMelden → praesenzSpeicher → hooks.js:128)",
+   "ecran": "Dispo-Team › Gespräch (fenêtre Kopfleiste / onglet Team) — textarea du composeur",
+   "bouton": null,
+   "profil": "teamleiter",
+   "droit": "src/modules/dispoteam/hooks.js:98 (canal réservé aux comptes Dispo, policy realtime.messages 20261103140000 ; vue Team via ansichtenVon, src/lib/roles.js)",
+   "proposition": {
+    "id": "dispoteam.schreibtMelden",
+    "titre_de": "« schreibt … » an den Kollegen melden",
+    "declencheur": "saisie",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/dispoteam/components/DispoGruppe.jsx:140",
+   "ecrit": "realtime:broadcast dispo-praesenz event=schreibt {von, an: gruppe:dispo} (via schreibtMelden → hooks.js:128)",
+   "ecran": "Dispo-Team › Gruppe « Dispo » — textarea « Nachricht an die Gruppe Dispo … »",
+   "bouton": null,
+   "profil": "teamleiter",
+   "droit": "src/modules/dispoteam/hooks.js:98 (canal réservé aux comptes Dispo, policy realtime.messages 20261103140000)",
+   "proposition": {
+    "id": "dispoteam.gruppeSchreibtMelden",
+    "titre_de": "« schreibt … » in der Gruppe melden",
+    "declencheur": "saisie",
+    "technique": true
+   }
+  }
+ ],
+ "bugs": [
+  "src/modules/dispoteam/components/DispoTeamKopf.jsx:40 — avec `go` défini (cas normal), l'écouteur OEFFNEN_EREIGNIS fait go(TEAM_KOPF) et jette e.detail.email : un clic sur un collègue (DispoTeamLeiste.jsx:45, dispoTeamOeffnen(k.email)) ou une cloche n'ouvre pas la conversation visée, seulement l'écran Team.",
+  "src/modules/dispoteam/components/DispoTeamKopf.jsx:80 — la garde ansichtenVon(drole).includes(TEAM_KOPF) n'intervient qu'après les hooks : présence Realtime (l. 29), écriture zustellen (l. 58-64) et gruppeLaden (l. 73) tournent aussi pour un profil sans vue Team.",
+  "src/modules/dispoteam/components/DispoGruppe.jsx:79 — audioSenden ne vérifie ni ne pose le verrou `busy` : un envoi audio et un envoi texte peuvent partir en parallèle avec la même citation `zitat`.",
+  "src/modules/dispoteam/components/DispoTeamPanel.jsx:482 — « Als Aufgabe übernehmen » : todoSpeichern (l. 482) puis aufgabeVermerken (l. 483) sans transaction ni id stable ; si la seconde écriture échoue, le bouton reste affiché et un nouveau clic crée une tâche Koordination en double.",
+  "src/modules/dispoteam/components/DispoTeamPanel.jsx:652 — reaktionenGesehenMerken (écriture stockage local) appelé à l'intérieur de l'updater de setGesehen : effet de bord dans une fonction censée être pure (double exécution en StrictMode).",
+  "src/modules/dispoteam/gruppeSpeicher.js:35 — gruppeLeeren (l. 22) ne neutralise pas la lecture déjà lancée : à son retour, setzen(r) réinstalle la groupe du compte précédent après déconnexion/changement de compte (aucun jeton de génération).",
+  "src/modules/dispoteam/komm/KommRubriken.jsx:199 — la ligne de profil des Einstellungen affiche en dur « Verfügbar », même quand l'utilisateur a posé un statut (incohérent avec ProfilPanel/Info).",
+  "src/modules/dispoteam/komm/AnfragenTeam.jsx:41 — ARTEN[z.art].einzeln sans garde : une ligne de useAnfragen avec un art inconnu fait planter toute la rubrique Anfragen (idem l. 58, 61)."
+ ]
+}

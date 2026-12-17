@@ -1,0 +1,103 @@
+// ============================================================
+//  VERNETZUNG V5 (17.12.2026, B5) — LES EXÉCUTEURS COMMUNS (clé vernetzung:ausfuehrer_1217, avec la maîtresse).
+//  stufeHandeln() agit selon le niveau « wirksam » du lecteur unique (stufe.js), plafonné par le geste (gesten.js) :
+//    0 rien · 1 signal (l'appelant garde sa cloche ou sa ligne d'aujourd'hui) · 2 brouillon (ordre « vorschlag », aucune
+//    écriture métier) · 3 brouillon + Ja (ordre « wartet_ja » ; ausfuehren SEULEMENT après le Ja) · 4 ordre au serveur
+//    (« einspruch_frist ») exécuté après le délai d'Einspruch, avec Rückgängig · 5 : V12.
+//  Le serveur (migration 20261217120400) revérifie le niveau et garde l'ordre ; vernetzung_tick le rend « faellig » ; le
+//  client l'exécute (faelligeAusfuehren, à l'ouverture de « Mein Zwilling ») et le marque ausgefuehrt / fehler.
+//  Clé AUS : stufeHandeln ne lit rien, n'appelle rien et rend { lief: false, grund: "aus" } — l'appelant fait comme hier.
+// ============================================================
+import { stufeFuer } from "./stufe.js";
+import { ausfuehrerAn, vernetzungQuellen } from "./leser.js";
+import { gesteVon, gesteDeckel } from "./gesten.js";
+
+async function rpc(name, args) {
+  try {
+    const { supabase } = await import("../../supabase.js");
+    const { data, error } = await supabase.rpc(name, args);
+    if (error) return { fehler: true, code: String(error.code || "") };
+    return data == null ? { fehler: true, code: "" } : data;
+  } catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
+}
+/** Les portes du serveur (bancs : un objet de même forme). */
+export const AUFTRAG_PORTEN = Object.freeze({
+  anlegen: (a) => rpc("zwilling_auftrag_anlegen", a),
+  lesen: (a = {}) => rpc("zwilling_auftraege_lesen", a),
+  ja: (a) => rpc("zwilling_auftrag_ja", a),
+  nein: (a) => rpc("zwilling_auftrag_nein", a),
+  erledigt: (a) => rpc("zwilling_auftrag_erledigt", a),
+  rueckgaengig: (a) => rpc("zwilling_auftrag_rueckgaengig", a),
+});
+const EFFEKT = Object.freeze({ 2: "vorschlag", 3: "wartet_ja", 4: "einspruch_frist" });
+const flach = (o) => (o && typeof o === "object" && !Array.isArray(o)
+  ? Object.fromEntries(Object.entries(o).filter(([, v]) => v === null || ["number", "string", "boolean"].includes(typeof v)))
+  : {});
+
+/**
+ * Agit pour un geste, au niveau réglé. Jamais d'exception.
+ * @returns {Promise<{ lief: boolean, grund?: string, stufe?: number, effekt?: string, auftrag?: object, deckel?: number, code?: string }>}
+ */
+export async function stufeHandeln({ geste, ablauf = null, schritt = null, ausgeloestVon = null, ctx = {}, schluessel = "" } = {}, quellen = null, porten = AUFTRAG_PORTEN) {
+  if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
+  const g = gesteVon(geste);
+  if (!g) return { lief: false, grund: "ohne_geste" };
+  const a = ablauf || g.ablauf; const s = schritt || g.schritt;
+  const r = stufeFuer({ ablauf: a, schritt: s, ausgeloestVon }, quellen || vernetzungQuellen());
+  const deckel = gesteDeckel(g, ctx);
+  const stufe = Math.min(r.wirksam, deckel, 4);
+  if (stufe <= 0) return { lief: true, stufe: 0, effekt: "nichts", deckel, grund: r.grund };
+  if (stufe === 1) return { lief: true, stufe: 1, effekt: "signal", deckel, grund: r.grund };
+  if (!String(schluessel || "").trim()) return { lief: false, grund: "ohne_schluessel", stufe };
+  let entwurf;
+  try { entwurf = flach(g.entwurf(ctx)); } catch { return { lief: false, grund: "entwurf", stufe }; }
+  const auftrag = await porten.anlegen({ p_geste: g.id, p_ablauf: a, p_schritt: s, p_entwurf: entwurf, p_stufe: stufe,
+    p_schluessel: String(schluessel).trim(), p_einspruch_stunden: g.einspruchStunden });
+  if (!auftrag || auftrag.fehler) return { lief: false, grund: "server", code: auftrag ? auftrag.code : "", stufe };
+  return { lief: true, stufe, effekt: EFFEKT[stufe], auftrag, deckel, grund: r.grund };
+}
+
+/** Exécute un ordre « faellig » par le geste enregistré, puis le marque. → { lief, status, grund? } */
+export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
+  if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
+  if (!auftrag || auftrag.status !== "faellig") return { lief: false, grund: "nicht_faellig" };
+  const g = gesteVon(auftrag.geste);
+  if (!g || !g.ausfuehren) { await porten.erledigt({ p_id: auftrag.id, p_ok: false, p_ergebnis: { fehler: "ohne_ausfuehrer" } }); return { lief: false, grund: "ohne_ausfuehrer" }; }
+  let ergebnis;
+  try { ergebnis = await g.ausfuehren(auftrag.entwurf || {}, ctx); }
+  catch { await porten.erledigt({ p_id: auftrag.id, p_ok: false, p_ergebnis: { fehler: "ausfuehren" } }); return { lief: false, grund: "fehler" }; }
+  const r = await porten.erledigt({ p_id: auftrag.id, p_ok: true, p_ergebnis: flach(ergebnis) });
+  return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server" };
+}
+/** « Ja » sur un ordre de niveau 3 : le serveur le rend « faellig », puis le geste s'exécute. */
+export async function jaSagen(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
+  if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
+  const r = await porten.ja({ p_id: auftrag && auftrag.id });
+  if (!r || r.fehler) return { lief: false, grund: "server", code: r ? r.code : "" };
+  return auftragAusfuehren(r, ctx, porten);
+}
+/** « Nein » / Einspruch / verwerfen (selon l'état, jugé au serveur). Aucune écriture métier. */
+export async function neinSagen(auftrag, grund = "", porten = AUFTRAG_PORTEN) {
+  if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
+  const r = await porten.nein({ p_id: auftrag && auftrag.id, p_grund: grund || null });
+  return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server", code: r ? r.code : "" };
+}
+/** Rückgängig d'un ordre exécuté : le geste défait son écriture, puis le serveur note « rueckgaengig ». */
+export async function rueckgaengigMachen(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
+  if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
+  if (!auftrag || auftrag.status !== "ausgefuehrt") return { lief: false, grund: "nicht_ausgefuehrt" };
+  const g = gesteVon(auftrag.geste);
+  if (!g || !g.rueckgaengig) return { lief: false, grund: "ohne_rueckweg" };
+  try { await g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {}); } catch { return { lief: false, grund: "fehler" }; }
+  const r = await porten.rueckgaengig({ p_id: auftrag.id, p_grund: null });
+  return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server" };
+}
+/** Exécute tous les ordres « faellig » (niveau 4 après le délai). → { gelesen, ausgefuehrt, fehler } */
+export async function faelligeAusfuehren(ctx = {}, porten = AUFTRAG_PORTEN) {
+  if (!ausfuehrerAn()) return { gelesen: 0, ausgefuehrt: 0, fehler: 0 };
+  const l = await porten.lesen({ p_status: ["faellig"] });
+  if (!Array.isArray(l)) return { gelesen: 0, ausgefuehrt: 0, fehler: 0 };
+  let ok = 0; let ko = 0;
+  for (const a of l) { const r = await auftragAusfuehren(a, ctx, porten); if (r.lief) ok += 1; else ko += 1; }
+  return { gelesen: l.length, ausgefuehrt: ok, fehler: ko };
+}

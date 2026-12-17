@@ -1,0 +1,2958 @@
+{
+ "lot": "tagesbericht4",
+ "fichiers": {
+  "src/modules/tagesbericht/schalter.js": {
+   "lignes": 743,
+   "tranches": [
+    [
+     1,
+     300,
+     "Interrupteurs du module (clé tagesbericht:modul et clés propres : erinnerung, datenschutz, schnell, lernen, vertretung, vorrat, auftrag, vorschlag, josan, diktat, uebergabe, uebergabe_quittung, rueckgabe) : lecteurs purs schalterAn sous try/catch, AUS = écran d'hier ; menu Regler (zwilling:regler_1213) réservé chefin/master (l.103-105) ; aucune écriture, aucun niveau d'autonomie lu."
+    ],
+    [
+     301,
+     600,
+     "darfTagesberichtStand (Leitung ou sonder.tagesbericht_stand, standard master/chefin/qm l.305-311), istHauptprofil, tagesberichtMenue / tagesberichtNav (ajout des vues tagesbericht, tagesberichte_team, stand, mein_zwilling, zwilling_regler ; GF sans « Mein Tagesbericht » sous hotfix:anzeige_1214 l.334), instantané de repeinte par bits, clés dialog, ziele, ablauf, netz, zielgespraech, design, kompakt, fristen, zielgespraech_termin, vorrat_ruhe, signale, ungedeckt, anhang, status_allein. Rien n'écrit."
+    ],
+    [
+     601,
+     743,
+     "vorschlagFuerKonto (aucun profil Leitung dans le compte), clés de Stand (7 jours, mois), Leitstand, Steuerung, Leitung-Bildschirm, Q-E-Saisie, echt_anwenden / echt_alles (texte « Stufe 3 für alle Abläufe, Lohn Stufe 1 »), Cockpit, echt_fortsetzen, vorschlaege_folgen (l.718 : AN aussi sous la clé maîtresse autopilotMeisterAn — seul lien de ce fichier vers l'autopilote), was_waere (garde istAdmin l.732), messung. Lecteurs purs, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/schnell.js": {
+   "lignes": 146,
+   "tranches": [
+    [
+     1,
+     146,
+     "Logique pure de la saisie éclair (F1) : dernier Geplant sur 14 jours, découpe en Punkte (listes, cases cochées ignorées), anhaengen sans écrasement, zuletztStatus, themenStand, naechsterOffen (premier jour dû non saisi via sollTage/tagErfasst), kurzDatum. « PROPOSER ≠ ÉCRIRE » : aucune écriture, aucune paie ; c'est l'écran qui écrit (tagSpeichern, lot tagesbericht2)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/schrift.js": {
+   "lignes": 107,
+   "tranches": [
+    [
+     1,
+     107,
+     "Choix de police et de taille PAR APPAREIL (localStorage tagesbericht:schrift / tagesbericht:schriftgroesse, l.65-75 schriftSchreiben), piles de polices système, variables CSS --tb-schrift / --tb-schriftgroesse, abonnement à l'événement storage. Préférence d'affichage, aucune valeur métier → technique."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/schrittSteuerung.js": {
+   "lignes": 315,
+   "tranches": [
+    [
+     1,
+     128,
+     "Steuerung d'un pas (clé zwilling:schritt_steuerung_1204 sous tagesbericht:netz) : liste fermée ENDE_KATALOG (conditions de fin du catalogue), catégories de Schutz (paie rang 3, geld/kunde 2), textes, schrittFehler ; dépôt de 5 RPC : lesen (l.112, lecture), pruefen (l.114, simulation serveur sans écriture), anwenden (l.116, ordre/Einstufung versionnés), ende (l.121, condition de fin), zurueck (l.125). En démo : refus."
+    ],
+    [
+     129,
+     300,
+     "schrittAenderung juge le brouillon comme le serveur : Einstufung ne baisse jamais un Schutz (paie/geld, l.154), « frei » exige confirmation (= Stufe 3 sans proposition, l.56/155) ; ordre limité aux pas 1–8 ; fin = condition du catalogue de CE pas ; Automatik : niveau 0–3 par action, plafond paie 0 / protégé 1 / sinon 3 (l.181). Rejeu en mémoire (schrittPlan, schrittErgebnis : gestes changés, cloches, retards, niveaux avant/après via stufeVon)."
+    ],
+    [
+     301,
+     315,
+     "Textes de changement et historique des versions (Übernommen / Zurückgesetzt, « kannZurueck » si la version gilt) ; pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/signalKanal.js": {
+   "lignes": 295,
+   "tranches": [
+    [
+     1,
+     140,
+     "Canal d'un type de signal (glocke / digest Sammelmeldung / still) et heures calmes de Berlin, miroir exact du serveur 20261204200800 (netz_signal_kanal_von / ruhe_ende) ; escalade erinnern palier ≥ 3 sonne toujours (l.136) ; digest non prêt → glocke (l.129). Plafonds 3 cloches/personne/jour et 10/passage inchangés. Pur, aucune écriture."
+    ],
+    [
+     141,
+     295,
+     "kanalForm (forme fermée, « * » = défaut global avec heure du digest et week-end calme), kanalSignale (signaux des gestes du moteur qui ont sonné), kanalAenderung (refus digest non prêt l.193), rejeu 4 semaines kanalVergleich (sofort / verschoben / digest / still), textes et erreurs (42501 Leitung, 55000 simulation ou clé). Aucun appel ; l'écriture est dans zwillingSignalKanal.js."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/signalRegler.js": {
+   "lignes": 223,
+   "tranches": [
+    [
+     1,
+     223,
+     "Paliers en jours et priorité d'un signal de la liste blanche (TÜV, Führerschein, Tankbeleg, Material-Rückgabe) ; Beleg gesperrt (kraftstoff_geld, reste 3/7/14, l.40) ; texte l.48 : les gardiens serveur TÜV/Führerschein lisent le réglage, mais « Der Fuhrpark im Browser warnt weiter mit den Standardwerten » (réglage sans effet côté navigateur) ; rejeu pur sur les échéances du jour (offen, geklingelt, kommend, priorité). Aucune écriture ici."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/signalSchwelle.js": {
+   "lignes": 231,
+   "tranches": [
+    [
+     1,
+     120,
+     "Schwelle d'un type de signal glocke:/ereignis: en heures 0–168 : le moteur ne démarre un Ablauf automatiquement (niveau ≥ 2) qu'après N heures, sinon ferme la proposition (signal_weg) ; ne monte jamais un niveau, paie ≤ 1 (serveur 20261204100000, netz_motor_aktion_anlegen). Rejeu : propositions « starten », premier départ / fermeture par proposition, niveau via stufeVon."
+    ],
+    [
+     121,
+     231,
+     "Sort de chaque proposition sous l'ancienne et la nouvelle Schwelle (gestartet / weg / hand / wartet), compteurs (vermieden, entstanden, verzögert), charge par fonction de l'étape 1, « wirkt nicht » si niveau < 2, textes, erreurs et historique. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/signale.js": {
+   "lignes": 172,
+   "tranches": [
+    [
+     1,
+     172,
+     "Référentiel « Signale » de la GF (clé tagesbericht:signale), logique pure : propositions = VORRAT_STANDARD (38 règles, C2 marquées), jamais un code de paie (istLohnRegel l.34/107) ; signaleTabelle pré-remplit sans écrire ; signalOp fabrique l'op « signal » de tagesbericht_stamm_schreiben (upsert sur typ, jamais DELETE) — l'écriture est le geste signalZuordnungSpeichern (lot tagesbericht2) ; wirksameSignale = table effective (GF puis standard) ; tuile faelleJeFunktion par fonction, « nicht gemessen » jamais zéro, « besetzt » par Zuordnung haupt. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/stammOps.js": {
+   "lignes": 381,
+   "tranches": [
+    [
+     1,
+     300,
+     "Constructeurs purs des ops du Stamm (funktion, thema, zuordnung, person, einstellung) envoyées en bloc à tagesbericht_stamm_schreiben (geste stammSpeichern, lot tagesbericht2) : on ne supprime jamais (clore la veille ou archiver, l.147-153), renommer = clore + ouvrir, funktionUebergeben (haupt passe de l'un à l'autre, ancien remplaçant clos, l.196-216), ordre des tâches, opPruefen/opsPruefen = mêmes refus que la RPC (rang 1–20 seulement pour vertretung, ≤ 500 ops)."
+    ],
+    [
+     301,
+     381,
+     "aenderungenText : l'aperçu « Was sich ändert » en allemand, une ligne par op contre l'état du Stamm (nouvelle fonction, renommage, archivage, rang, période, Standardzeit, couleur). Pur ; aucune écriture, aucun lien paie."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/steuerungTempo.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Clé client zwilling:steuerung_tempo_1204 (sous tagesbericht:netz) : la simulation de la Steuerung passe par le jumeau rapide par tranches avec « Abbrechen » ; textes et calcul du pourcentage. Aucun appel serveur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/stufe3Vorschlag.js": {
+   "lignes": 203,
+   "tranches": [
+    [
+     1,
+     117,
+     "« Alles auf Stufe 3 außer Lohn und Geld » (clé netz:stufe3_vorschlag_1204, Leitung seule, garde istAdmin l.34) : décision de la propriétaire 04.12, la paie reste 1 et l'argent ≤ 1 ; dépôt : lesen (l.103, lecture netz_stufe3_vorschlag), uebernehmen (l.107, refus local sans simulation l.106 ; le serveur recalcule la liste et l'écrit par la Steuerung, version), zuruecksetzen (l.112, descente exacte des lignes reprises), klassen (l.115, lecture netz_paie_schritt_klassen)."
+    ],
+    [
+     118,
+     203,
+     "stufe3Fehler (42501, PT409, 55000 simulation / Entscheidung « Stufe 3 für alle Abläufe » manquante / clé AUS, 22023), vorschlagLesbar (toute ligne = 3), elementText (noms lisibles, jamais l'id brut), vorschlagEntwurf, gleicheListe, vorschlagSicht (lignes qui montent, lignes qui restent : lohn, geld, kunde, neu, aus, kennung ; grundUnter3 si testmodus ou stufe_max < 3 ; paie par Ablauf tant que netz:paie_schritt_1204 est AUS l.72). Pur."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/textFormat.js": {
+   "lignes": 373,
+   "tranches": [
+    [
+     1,
+     300,
+     "Syntaxe du texte riche du Tagesbericht (gras, italique, souligné, quatre Textmarker, listes puce/numéro/case) : parse en blocs sans HTML injecté, reinText, istLeer, hatFormat, aktiveArten, umschliessen (bascule, change de feutre), zeilePraefix. Logique d'édition pure, aucune écriture serveur."
+    ],
+    [
+     301,
+     373,
+     "Suite de zeilePraefix (numérotation continue), absatz, zeilenUmbruch (Entrée dans une liste), nettoyage du collage (sauts, invisibles, puces de traitement de texte → « - ») et einfuegen avec coupe à la limite. Pur."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/traegerAm.js": {
+   "lignes": 365,
+   "tranches": [
+    [
+     1,
+     300,
+     "Jumelle pure de tagesbericht_traeger_am (D1) : qui porte une fonction un jour donné — titulaire présent, sinon remplaçant présent de plus petit rang sans « Kann nicht », sinon « ungedeckt » ; absence = fenêtre, statut urlaub/krank/frei ou compte inactif, jamais le module Abwesenheit (paie non liée, l.12-14) ; week-end/férié RP : personne appelé ; fonction partagée ; zuMelden / ungedecktZeitraum = la tuile GF « ungedeckt » (événement détectable, sans cloche ici) ; non-fuite des vues remplaçant ; fensterPruefen (bornes 2026-01-01, 400 jours, chevauchement)."
+    ],
+    [
+     301,
+     365,
+     "fensterRueckwirkend (> 7 jours derrière heute : confirmé, jamais refusé), zuordnungPruefen (rang unique, deux haupt seulement si geteilt), geteiltPruefen. Pur ; les écritures (fenêtre, rang, Zuordnung) sont des gestes du lot tagesbericht3 / tagesbericht2."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/uebergabe.js": {
+   "lignes": 180,
+   "tranches": [
+    [
+     1,
+     92,
+     "Übergabe (D4, clé tagesbericht:uebergabe) : règles pures uebergabeText / uebergabePruefen (500 caractères, texte simple, comme le serveur 22023), tageText, fensterText ; dépôt : lesen (l.78, tagesbericht_uebergabe_lesen, soi) et schreiben (l.89, tagesbericht_uebergabe_schreiben p_notiz {id, fenster_id, funktion_id, text, archiviert, schwaerzen}, p_version ; PT409 version dépassée). Aucun motif d'absence (UEBERGABE_HINWEIS l.21) ; la paie n'est pas lue."
+    ],
+    [
+     93,
+     180,
+     "uebergabeNeuLaden (relit la note ET les quittungen : une version neuve annule « gelesen »), useUebergabe (useQuery l.115 lecture, useMutation l.121 écriture, relit après succès ou PT409) ; démo inventée en mémoire (fenêtre, note « für mich »). Aucun signal envoyé à l'écriture : le remplaçant n'est averti que par le tic komm (rappel « Übergabe offen »)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/uebergabeQuittung.js": {
+   "lignes": 205,
+   "tranches": [
+    [
+     1,
+     111,
+     "« Gelesen und übernommen » et Rückgabe-Notiz (clés tagesbericht:uebergabe_quittung et tagesbericht:rueckgabe, migration 20261126230000) : rueckgabePruefen, gelesenText ; dépôt quittungRepository.lesen (l.77) / quittieren (l.83, tagesbericht_uebergabe_quittieren p_uebergabe_id) ; rueckgabeNutzlast (seulement id, funktion_id, tag, text, archiviert, schwaerzen : aucun motif) ; rueckgabeRepository.lesen (l.101) / schreiben (l.108, tagesbericht_rueckgabe_schreiben)."
+    ],
+    [
+     112,
+     205,
+     "Hook commun useLesenSchreiben (lecture l.120, écriture l.126, relit après succès ou conflit), useQuittungen (l.138-139), useRueckgabe (l.145-146), nachNotiz ; démo inventée. Ni cloche à l'auteur·e quand la note est quittée, ni à l'absent·e quand la Rückgabe est écrite : la personne le voit à sa prochaine lecture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/verteilungDienst.js": {
+   "lignes": 51,
+   "tranches": [
+    [
+     1,
+     51,
+     "Dépôt de « Verteilung übernehmen » (migration 20261204200500) : lesen (l.40, netz_verteilung_lesen), uebernehmen (l.43, netz_verteilung_uebernehmen : choix, motif, empreinte, simulation, confirmation « frei ») et zurueck (l.49). git grep : aucun appelant hors des tests (zwilling-verteilung-1204.test.jsx) — la carte a été retirée (R214, verteilungStil.jsx:3-4) : écritures orphelines."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/verteilungStil.jsx": {
+   "lignes": 55,
+   "tranches": [
+    [
+     1,
+     55,
+     "Style T16 (objets de style, chevron SVG) de l'ancienne VerteilungKarte, gardé pour « Profil-Verteilung » ; note R214 (13.12, clé zwilling:alt_rueckbau_1213) : la carte « Verteilung übernehmen » est retirée, le catalogue du Regler la remplace. Aucune logique, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/vorrat.js": {
+   "lignes": 236,
+   "tranches": [
+    [
+     1,
+     236,
+     "Wochenvorrat (C1-b, clé tagesbericht:vorrat), logique pure : listes fermées de paie VORRAT_LOHN_REGELN / WORTTEILE (jumelles SQL, jamais un code de paie), table validée VORRAT_STANDARD (38 règles signal → fonction → tâche, jumelle de tagesbericht_vorrat_standard), wochenvorrat (KW en cours seulement, fonctions portées via traeger D1, dédoublonnage par id de fait puis par tâche, « Aufgabe läuft » via aufgabeZurEntscheidung refId = id du fait), geplantZeile / geplantMitZeile (proposer une ligne de Geplant, jamais écraser, jamais toucher Erledigt). Rien ne s'écrit ici : l'écran écrit (vorratAlsAufgabe, tagSpeichern, lot tagesbericht2)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/vorratDemo.js": {
+   "lignes": 85,
+   "tranches": [
+    [
+     1,
+     85,
+     "Démo du Wochenvorrat : signaux posés par la « GF » de démo, rejeu de tagesbericht_vorrat_lesen sur le magasin de démo (titulaire présent, remplaçant si tous absents), petit monde de la file avec sources muettes ; règles non mappées (aufgabe_ueberfaellig, kette_schritt_wartet…). Données inventées, rien n'est écrit ni envoyé."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/vorratRuhe.js": {
+   "lignes": 98,
+   "tranches": [
+    [
+     1,
+     98,
+     "C4 « moins de cloches » (clé tagesbericht:vorrat_ruhe) : quand la fonction d'un fait a un titulaire un jour ouvré (lecture RPC tagesbericht_vorrat_ruhe l.61), la cloche au gestionnaire se tait — familles material_rueckgabe_ueberfaellig (dispo:material) et TÜV seulement au palier 30 jours (Leitung) ; beleg_fehlt jamais tu ; la TodoEcke perd 5 familles de Vorschläge qui doublent la file. Filtres purs côté navigateur, relus au focus/visibilité ; aucune écriture. C'est un réglage de signal réel (sentinelles client) mais qui ne touche pas les familles menées par le serveur (l.17)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/vorschlag.js": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Textes purs du Vorschlag F2 : listes d'admission (domaines, rôles, actions) jumelles de 20261125280000, toutes hors paie ; kurzDatum ; verlaufZeile décrit un groupe du Verlauf (« Einsatzplanung: 14 Vorgänge im Cockpit »), jamais un jugement. Rien n'est écrit."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/vorschlagEindeutig.js": {
+   "lignes": 105,
+   "tranches": [
+    [
+     1,
+     105,
+     "Cockpit du Netz (clé netz:vorschlag_eindeutig_1208) : contexte d'une proposition glocke:fz_protokoll (Kennzeichen, Übernahme/Rückgabe, jour ; nom du MA seulement si le profil a la vue fzprotokoll), lu dans state:fuhrpark (sGet l.66, lecture) ; regroupement des cartes « melden » d'une même étape en « n × … » ; « Alle vermerken » passe par la porte du « Ja » (une décision par proposition, geste netzVorschlagAnnehmen du lot tagesbericht2). Aucune écriture ici."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/wasWaere.js": {
+   "lignes": 260,
+   "tranches": [
+    [
+     1,
+     150,
+     "« Was wäre, wenn? » (clé zwilling:was_waere_1203, Leitung) — pur, ni I/O ni écriture : plafonds 60 jours / 500 étapes / 50 Abläufe, Frist bornée à 365 ; ① « Jemand fällt aus » : Vertretungen COMPTÉES (jamais nommées), plan restant des dossiers en cours avec/sans absence (jours ouvrés RP), modèles touchés (ausfallWirkung). Source absente = « nicht gelesen »."
+    ],
+    [
+     151,
+     260,
+     "② « Ein Ereignis passiert » : faits du câblage DRAHT_VORSCHLAEGE (lignes « startet » depuis glocke/ereignis/regel/frist, jamais un lien de paie, départ de Kette T2 seulement sur demande), simNetz (une arête « meldet » par ende:X), cascade simuliereSignal datée, charge par fonction ; ③ « Mehr Arbeit » : étapes ouvertes par fonction et goulot. Rien n'est démarré : le câblage est simulé, pas branché."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/wasWaereKomplett.js": {
+   "lignes": 535,
+   "tranches": [
+    [
+     1,
+     270,
+     "« Was wäre, wenn? » complet (clé zwilling:was_waere_komplett_1204) : câblage en vigueur drahtKatalog (liens QE sous netz:draht_qe_1202), besetzungPruefer (étape bloquée sans titulaire ni Vertretung, ou qui attend la fin de l'absence), dauerQuelle (délai déclaré ou médiane netz_messung ≥ LERN_MIN_FAELLE), textes des cascades bloquées ; `kapazitaet` par fonction accepté « SANS écran : le lot T7 viendra » (l.18) — la Höchstlast n'est réglable nulle part ici. ereignisKomplett (fait + absence combinés). Pur, aucune écriture."
+    ],
+    [
+     271,
+     535,
+     "Fin d'ereignisKomplett (fin sans l'absence), mehrKomplett (N départs, file d'attente seulement si kapazitaet), motorLaeufe (étapes ouvertes du moteur lues dans le verlauf netz_zwilling_verlauf déjà chargé, hors dossiers), platzGeber, planKomplett, ausfallKomplett (dossiers + étapes du moteur, bloquées, Vertretung). Le jumeau DÉTECTE ici les étapes « blockiert / unbesetzt » d'une absence, mais seulement au clic : aucun signal n'en part."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/ziele.js": {
+   "lignes": 162,
+   "tranches": [
+    [
+     1,
+     162,
+     "Ziele (E1–E3, clé tagesbericht:ziele), constantes et logique pures : listes fermées (Hindernis, Stand, Ergebnis, Messart, Richtung), ZWECK_SATZ (pas d'évaluation de personne, aucun lien rémunération), quartalVon/Plus, zielGilt, zieleFuerAufgabe (Funktionsziele de la fonction + Entwicklungsziele de soi seulement), zeitAnteil, messStand (jauge de l'objectif), werktagNr / wiederkehrend (≥ 3 jours ouvrés sur 10 : même règle que le serveur, un Hindernis récurrent est un événement détectable), messwertLesen. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zielgespraech.js": {
+   "lignes": 126,
+   "tranches": [
+    [
+     1,
+     126,
+     "Zielgespräch (E4) pur : protocole fermé en quatre parties, WER (GF/Person), Entwicklungsziel seulement « convenu », FRIST_TAGE 14, statusAnzeige (geplant → vorbereitet → gefuehrt → bestaetigt / stellungnahme / nicht_bestaetigt / abgesagt), protokollLeer, protokollFehler (miroir du serveur), bornes de dates, zieleDerPerson (règle serveur de visibilité). Le « nicht bestätigt » n'est qu'un calcul de lecture : aucune échéance n'envoie de signal."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zielgespraechHooks.js": {
+   "lignes": 57,
+   "tranches": [
+    [
+     1,
+     57,
+     "Hooks TanStack : useZielgespraeche (lecture l.32, soi ou une personne pour la Leitung), useZielgespraechUebersicht (lecture l.42), useZielgespraechSchreiben (écriture l.51 → zielgespraechRepository.schreiben, relit Zielgespräche ET Ziele car un Entwicklungsziel peut naître à la confirmation). Toutes les ops (GF et personne) passent par ce seul mutateur."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zielgespraechRepository.js": {
+   "lignes": 181,
+   "tranches": [
+    [
+     1,
+     128,
+     "Porte client du Zielgespräch : PT409 → KONFLIKT_CODE ; démo en mémoire (inventée) qui rejoue les règles : planen (un seul geplant par personne), verschieben, absagen, vorbereiten/freigeben (privé jusqu'à freigeben), protokoll (liste fermée), abschliessen (pas dans le futur, protocole non vide, gefuehrt_am), bestaetigen/stellungnahme dans les 14 jours."
+    ],
+    [
+     129,
+     181,
+     "terminRefSetzen (op « verschieben » sans date pour poser la référence du Termin, aucune cloche), terminRefAn (clé tagesbericht:zielgespraech_termin) ; dépôt : lesen (l.161, tagesbericht_zielgespraech_lesen), uebersicht (l.166), schreiben (l.171, tagesbericht_zielgespraech_schreiben p_op — LE point d'écriture de tous les gestes du Zielgespräch), terminRefSchreiben (enchaîne après un Termin envoyé)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zielgespraechTermin.js": {
+   "lignes": 98,
+   "tranches": [
+    [
+     1,
+     98,
+     "Termin du Zielgespräch (clé tagesbericht:zielgespraech_termin) : fil à deux « dispo:dm:a:b » par umfrageFaden, titre neutre « Gespräch », id « tm- », heure de Berlin, bornes (passé refusé, un an au plus, lieu ≤ 60) ; terminVorschlagen appelle la RPC existante dispo_chat_termin_anlegen (l.92) — le Termin est un message du fil, visible de la personne ; pas en démo."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingEntwurf.js": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "Contrat du brouillon proposé (lots L « Lernen », QV-2 « Entlastung », R « rejeu ») : entwurfNeu fabrique un brouillon gelé (frist 0–365, traeger, stufe 0–3, eskalation, signal_schwelle ; quelle lernen/entlastung/hand ; beleg chiffré), entwurfOeffnen le tend au lot R par un canal en mémoire de page — personne n'écoute = false. Le jumeau PROPOSE, jamais n'applique : seule « Übernehmen » de la Leitung écrit. C'est le pont niveau 2 (Vorschlag) du Netz ; aucun stockage, aucun appel."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingEskalation.js": {
+   "lignes": 58,
+   "tranches": [
+    [
+     1,
+     58,
+     "Paliers d'escalade réels (lot G2, clé zwilling:eskalation_1204 sous tagesbericht:netz) : dépôt de 3 RPC de 20261204100050 — lesen (l.48), anwenden (l.51, brouillon { art, ablauf_id, nr, wert, quelle }, motif, version, résumé du rejeu ; 55000 « sans simulation » distingué) et zurueck (l.56). Appelé par EskalationKetteTeil.jsx:141 / :155 (carte R / L, Leitung) ; lu aussi par planspiel1215 (quellenLeser.js:65, lecture)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingEskalationVerantwortung.js": {
+   "lignes": 59,
+   "tranches": [
+    [
+     1,
+     59,
+     "Fonction responsable par Ablauf (lot T17, clé zwilling:eskalation_verantwortung_1204, seulement avec la clé G2) : dépôt lesen (l.49), anwenden (l.52 : { ablauf_id, funktion_id | null }, motif, version, rejeu) et zurueck (l.57) ; trois 55000 distingués (sans simulation, moteur sans ses lignes, clé AUS). Appelé par EskalationVerantwortungKarte.jsx:131 / :142. Le moteur lit le réglage au palier Leitung (netz_verantwortung_empfaenger)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingFunktionRegler.js": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     61,
+     "« Funktion einstellen » (lot T7, clé zwilling:funktion_regler_1204) : garde de montage (carte « Was wäre », droit Steuerung, Leitung) ; dépôt de la « Höchstlast pro Tag » d'une fonction : lesen (l.51), anwenden (l.54) et zurueck (l.59), appelés par FunktionReglerKarte.jsx:113 / :125. « LE JUMEAU N'ÉCRIT RIEN » ; la valeur n'est lue que par le jumeau (supabase/migrations/20261204200900_netz_funktion_last.sql:12-13 : « ELLE NE FREINE PAS LE MOTEUR »)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingGleichlaufSignalWeg.js": {
+   "lignes": 26,
+   "tranches": [
+    [
+     1,
+     26,
+     "Clé client zwilling:gleichlauf_signal_weg_1204 : marque le verlauf (copie) pour que le jumeau reproduise la fermeture « signal weg » d'une proposition déjà démarrée, comme le moteur (netz_motor_ticken ⓓ). Aucune écriture, aucun appel : alignement jumeau = moteur."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingKetteFusion.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "Carte « Ablauf und Kette: eine Zeile » (clé client zwilling:kette_fusion_1204) : nom lisible d'une chaîne (AUFGABEN_KETTE_TEXT ou repli), garde de montage (Steuerung, tagesbericht:netz, ketteFusionAn, Leitung via wasWaereDarf). Lecture seule, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingLernen.js": {
+   "lignes": 255,
+   "tranches": [
+    [
+     1,
+     131,
+     "Lot L « Das Netz lernt » (clé zwilling:lernen_1203, Leitung via wasWaereDarf) : le jumeau PROPOSE, n'applique jamais ; seuils LERN_MIN_FAELLE 5, LERN_ANTEIL_MAX 80 %, ≤ 50 étapes mesurées ; ketteAusMessung (chaîne réelle Erinnerung 1 → Vertretung → Leitung depuis le retard médian, plafond 60 ; Lohn/Geld : Erinnerung seule) ; schrittSchutz (catalogue, fonction Lohn, mots paie/geld/plan prudents) ; fristVorschlaege (délai = médiane mesurée, étape Lohn/Geld marquée « nur Vorschlag »), chaque proposition devient un brouillon entwurfNeu quelle « lernen »."
+    ],
+    [
+     132,
+     255,
+     "eskalationVorschlaege (étapes < 80 % dans le délai → paliers ou chaîne réelle sous zwilling:eskalation_1204), verschiebbareSchritte (étape de l'Einsatzleitung sans garde-fou → Sicherung / Fuhrpark par mot ou voisin, INDICE), lernSicht, textes. L'événement « étape souvent hors délai / goulot » est détecté ici, au rendu de la carte (netz_messung déjà lue), jamais en tâche de fond ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingLernenKomplett.js": {
+   "lignes": 498,
+   "tranches": [
+    [
+     1,
+     250,
+     "Lot T10 « apprendre complet » (clé zwilling:lernen_komplett_1204) : listes fermées (Abläufe extra protégés, fonctions Lohn/Geld, Abteilung de chaque fonction, décision 30.11 Einsatzleitung → Fuhrpark), normText et liste de mots du serveur (paie > plan > person > signatur > kunde > geld > irreversibel), lohnwort / wortUrteil (plus strict que le serveur : dans le doute « zweifel »), ablaufPaie (un Ablauf paie n'est jamais touché), einstufungIndex (netz_schutz_einstufung, « frei » seulement), traegerUrteil (juge du déplacement, aligné serveur), début de ketteFrei. Pur."
+    ],
+    [
+     251,
+     498,
+     "ketteFrei (escalade au-delà de l'Erinnerung seulement sur étape « frei », ni Lohn ni Geld), eskalationKomplett, ueberlastet, wandernKomplett (toutes fonctions surchargées), engpassVorschlaege (par goulot : Frist si médiane > délai, sinon autre porteur, sinon Vertretung de la fonction — brouillon entwurfNeu), lernSichtKomplett, entlastungKomplett (candidats de l'Entlastung jugés par le même juge), textes. Toujours des brouillons tendus au lot R : aucune écriture, aucun niveau ne les applique seuls."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingQv2.js": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Clé client zwilling:qv2_entlastung_1203 : QV-2 « Mein Teil des Netzes » (Cockpit en lecture pour un profil Büro hors Leitung, filtre serveur netz_leitstand) et garde de la carte « Entlastung Einsatzleitung » (Leitung, brouillon par étape vers le lot R). « Rien d'automatique, rien d'écrit » (l.10)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingSchrittEnde.js": {
+   "lignes": 87,
+   "tranches": [
+    [
+     1,
+     87,
+     "« Le fil est coupé » (clé client zwilling:schritt_ende_1204) : le serveur ferme les étapes démarrées par le Netz sur leur condition de fin (catalogue de 21 ou réglage), sur « melden », ou sur « Erledigt » ; la dernière étape émet ende:<ablauf> (l.7). mitSchrittEnde marque le verlauf du jumeau ; endbedingungZeile (texte) ; schrittErledigt (l.71, RPC netz_schritt_erledigt p_vorgang : porteur ou Leitung) ; meineNetzSchritte (l.83, lecture netz_schritt_ende_meine)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingSignalKanal.js": {
+   "lignes": 60,
+   "tranches": [
+    [
+     1,
+     60,
+     "Dépôt de « Kanal und Ruhezeiten » (clé client ET serveur netz:signal_kanal_1204, Leitung) : lesen (l.50 : kanaele, versions, digest bereit, grenzen), anwenden (l.53, brouillon { signal, kanal, ruhe, ruhe_von, ruhe_bis }, motif, version, rejeu ; trois 55000 : clé, sans simulation, Sammelmeldung pas prête), zurueck (l.58). Écran SignalKanalKarte (lot tagesbericht2). Le moteur lit le canal à l'exécution (supabase/migrations/20261204200800_netz_signal_kanal.sql:691)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingSignalRegler.js": {
+   "lignes": 60,
+   "tranches": [
+    [
+     1,
+     60,
+     "Dépôt de « Schwellen in Tagen und Priorität » (clé zwilling:signal_regler_1204, dans la partie Schwelle de la carte « Einstellung testen ») : lesen (l.48 catalogue + état + versions), lage (l.50, faits du rejeu : entiers seulement), anwenden (l.53, { signal, tage, prioritaet, quelle }), zurueck (l.58). Écran SignalReglerTeil (lot tagesbericht2). Les gardiens serveur TÜV / Führerschein lisent le réglage (supabase/migrations/20261204201960_fuhrpark_signal_regler_waechter.sql:57)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingSignalSchwelle.js": {
+   "lignes": 59,
+   "tranches": [
+    [
+     1,
+     59,
+     "Dépôt de « Schwelle eines Signals » (clé zwilling:signal_schwelle_1204, choix « Schwelle eines Signals » de la carte R) : lesen (l.49 : schwellen, versions, max_stunden), anwenden (l.52, { signal, wert, quelle } — le brouillon peut venir de zwillingEntwurf art signal_schwelle), zurueck (l.57). Écran SignalSchwelleTeil (lot tagesbericht2). Le moteur lit la Schwelle avant un départ automatique (supabase/migrations/20261204100000_netz_signal_schwelle.sql:298)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingVerteilung.js": {
+   "lignes": 187,
+   "tranches": [
+    [
+     1,
+     92,
+     "« Verteilung übernehmen » (clé client zwilling:verteilung_1204 + serveur netz:verteilung_1204) : garde verteilungHier (Leitung, Steuerung, et caché si katalogErsetzt) — git grep : verteilungHier n'est monté nulle part (la carte a été retirée, R214) ; textes (Lohn reste Lohn, « frei » confirmé = Stufe 3 automatique chez le nouveau porteur, sinon neu ≤ 1), motifs de refus du serveur, éléments à plat, anwendbar."
+    ],
+    [
+     93,
+     187,
+     "Libellés lisibles (jamais l'id brut), zaehlen, verteilungSimulation pure (étapes par fonction avant/après, Einsatzleitung, frei/neu, bleibt, résumé chiffré exigé par le serveur), katalogErsetzt (sous zwilling:alt_rueckbau_1213 et catalogue AN, la carte se cache : le catalogue du Regler distribue). Aucune écriture : l'écriture est verteilungDienst.js (orpheline)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingVerteilungNetz.js": {
+   "lignes": 135,
+   "tranches": [
+    [
+     1,
+     135,
+     "Wirkung de la Verteilung dans le réseau, pure : liens validés D1 (draht-entscheidungen-20261128.json), liens Q-E, départs à la main QE7–QE9 ; kaskaden (charge, étapes bloquées), simuliereFenster (absence bornée de l'Einsatzleitung 07–18.12), ausfallWirkung ; verteilungNetzMessen / verteilungNetzWirkung avant/après. Calculé au clic « Durchspielen », rien n'est écrit."
+    ]
+   ]
+  }
+ },
+ "gestes": [
+  {
+   "id": "tagesbericht.schrittSteuerungUebernehmen",
+   "titre_de": "Schritt steuern: Reihenfolge, Endbedingung, Automatik oder Einstufung übernehmen",
+   "fichier_ligne": "src/modules/tagesbericht/schrittSteuerung.js:115",
+   "appels": [
+    "src/modules/tagesbericht/schrittSteuerung.js:116",
+    "src/modules/tagesbericht/schrittSteuerung.js:121"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/SchrittSteuerung.jsx:156",
+    "src/modules/tagesbericht/components/SchrittSteuerung.jsx:158"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_schritt_steuerung_anwenden (ordre / Einstufung, version + 1)"
+    },
+    {
+     "art": "rpc",
+     "cible": "netz_schritt_steuerung_ende (condition de fin du catalogue → werte.schritt_ende de la Steuerung)"
+    }
+   ],
+   "ecran": "SchrittSteuerung (dans Steuerung des Netzes) src/modules/tagesbericht/components/SchrittSteuerung.jsx:196",
+   "bouton": "« Simulieren » puis « Übernehmen »",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.schrittSteuerungZuruecksetzen"
+   ],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261204201000_netz_schritt_steuerung.sql:103 (netz_schritt_steuerung_leitung : clé 55000 puis tagesbericht_ablauf_konto() = 'leitung', sinon 42501 l.113)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204201000_netz_schritt_steuerung.sql:103",
+     "quoi": "version de la Steuerung du pas (liste lue par netz_schritt_steuerung_lesen, schrittSteuerung.js:308)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/tagesbericht/schrittSteuerung.js:116",
+     "quoi": "le porteur de l'étape dont l'ordre, la fin ou l'automatique change n'est pas averti",
+     "devrait": true
+    }
+   ],
+   "doutes": "Automatik passe par netz_steuerung_anwenden (geste netzSteuerungUebernehmen, lot tagesbericht2) ; ici seulement ordre/Einstufung (l.116) et Endbedingung (l.121). « frei » = Stufe 3 sans proposition (texte l.56).",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "brouillon d'étape + Grund, pruefen serveur (l.114) erlaubt, rejeu fait",
+    "erkannt": null,
+    "brancher": "mesurer par pas les fermetures à la main (netz_motor_aktionen) et proposer la condition de fin ENDE_KATALOG (l.28) quand une étape cataloguée se ferme toujours à la main"
+   },
+   "signal_aus": "version neuve de la Steuerung du pas ; aucune cloche",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/tagesbericht/schrittSteuerung.js:28 (ENDE_KATALOG)",
+      "src/modules/tagesbericht/schrittSteuerung.js:259 (schrittErgebnis : cloches, überfällig)",
+      "src/modules/tagesbericht/schrittSteuerung.js:114 (pruefen serveur)"
+     ],
+     "schwelle": "poser seule la condition de fin cataloguée d'une étape fermée à la main ≥ 5 fois en 4 semaines si le rejeu ne crée aucun retard ; jamais baisser un Schutz (paie/geld, l.154), jamais « frei » sans Ja",
+     "sichtbar": "version « vom Zwilling » dans l'historique + cloche Leitung",
+     "zurueck": "Zurücksetzen (netz_schritt_steuerung_zurueck, l.125)",
+     "brancher": "appel pruefen + ende côté serveur sous autopilot_tx('netz')"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung règle l'étape à la main",
+     "pfad": "src/modules/tagesbericht/schrittSteuerung.js:116"
+    },
+    "ref": "keiner",
+    "regler": "aucun — le geste RÈGLE les niveaux par action d'un pas (Automatik 0–3, plafond paie 0 / protégé 1, l.181) ; lui-même n'est gouverné par aucun niveau"
+   }
+  },
+  {
+   "id": "tagesbericht.schrittSteuerungZuruecksetzen",
+   "titre_de": "Schritt-Steuerung auf frühere Version zurücksetzen",
+   "fichier_ligne": "src/modules/tagesbericht/schrittSteuerung.js:124",
+   "appels": [
+    "src/modules/tagesbericht/schrittSteuerung.js:125"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/SchrittSteuerung.jsx:173"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_schritt_steuerung_zurueck → version neuve qui rétablit l'avant"
+    }
+   ],
+   "ecran": "SchrittSteuerung, Versionen src/modules/tagesbericht/components/SchrittSteuerung.jsx:285",
+   "bouton": "« Zurücksetzen »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261204201000_netz_schritt_steuerung.sql:103 (netz_schritt_steuerung_leitung)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/tagesbericht/schrittSteuerung.js:311",
+     "quoi": "ligne « Zurückgesetzt » dans l'historique des versions",
+     "devrait": false
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic sur une version qui gilt",
+    "erkannt": null,
+    "brancher": "mesure des retards par version (netz_messung) → proposer le retour"
+   },
+   "signal_aus": "version neuve « zurueck » ; aucune cloche",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/tagesbericht/schrittSteuerung.js:308 (versions, gilt)"
+     ],
+     "schwelle": "retards réels de l'étape en hausse après la version → retour proposé, appliqué si non contredit en 2 jours",
+     "sichtbar": "ligne « zurück auf » + cloche Leitung",
+     "zurueck": "réappliquer la version (Übernehmen)",
+     "brancher": "mesure par version côté serveur"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "retour manuel par la Leitung",
+     "pfad": "src/modules/tagesbericht/schrittSteuerung.js:125"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage de la Leitung, aucun niveau ne le gouverne (granularité : aucune)"
+   }
+  },
+  {
+   "id": "tagesbericht.stufe3VorschlagUebernehmen",
+   "titre_de": "Vorschlag „Alles auf Stufe 3 außer Lohn und Geld“ übernehmen",
+   "fichier_ligne": "src/modules/tagesbericht/stufe3Vorschlag.js:105",
+   "appels": [
+    "src/modules/tagesbericht/stufe3Vorschlag.js:107"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:110"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_stufe3_vorschlag_uebernehmen → la liste recalculée par le serveur écrite par la Steuerung (netz_motor_stufen, version neuve)"
+    }
+   ],
+   "ecran": "Stufe3VorschlagKarte (Steuerung des Netzes) src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:98",
+   "bouton": "« Simulieren » puis « Übernehmen »",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.stufe3VorschlagZuruecksetzen"
+   ],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261204200320_netz_stufe3_vorschlag.sql:183 (netz_steuerung_leitung : Leitung seule, 42501 ; 55000 clé AUS)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204200320_netz_stufe3_vorschlag.sql:166",
+     "quoi": "version neuve de la Steuerung (motif préfixé « Stufe-3-Vorschlag: », stufe3Vorschlag.js:24)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/tagesbericht/stufe3Vorschlag.js:107",
+     "quoi": "les porteurs des étapes qui passent à Stufe 3 ne sont pas avertis que le Netz agira seul",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le client n'envoie aucune ligne : le serveur recalcule ; refus local sans simulation (l.106). Exige la décision « Stufe 3 für alle Abläufe » (55000 Entscheidung, l.124).",
+   "ereignis": {
+    "art": "db",
+    "was": "lignes de netz_motor_stufen sous Stufe 3 hors lohn/geld/kunde/neu (netz_stufe3_vorschlag)",
+    "erkannt": "supabase/migrations/20261204200320_netz_stufe3_vorschlag.sql:130 (netz_stufe3_vorschlag calcule la liste à la lecture)",
+    "brancher": "poser une ligne Mein Zwilling / cloche Leitung quand la liste n'est pas vide"
+   },
+   "signal_aus": "version neuve de la Steuerung ; aucune cloche",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "supabase/migrations/20261204200320_netz_stufe3_vorschlag.sql:130 (liste serveur)",
+      "src/modules/tagesbericht/stufe3Vorschlag.js:137 (vorschlagLesbar)"
+     ],
+     "schwelle": "toute ligne « frei » encore sous 3 depuis ≥ 7 jours et dont le rejeu 4 semaines ne crée aucun retard ; jamais lohn, geld, kunde, neu ni aus",
+     "sichtbar": "version « Stufe-3-Vorschlag » + cloche Leitung",
+     "zurueck": "Zurücksetzen (netz_stufe3_vorschlag_zuruecksetzen, l.112)",
+     "brancher": "appel serveur périodique sous autopilot_tx('netz')"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung charge la liste, simule et reprend",
+     "pfad": "src/modules/tagesbericht/stufe3Vorschlag.js:107"
+    },
+    "ref": "keiner",
+    "regler": "aucun — le geste ÉLÈVE les niveaux du Netz à 3 (lohn/geld 1) ; lui-même n'est gouverné par aucun niveau"
+   }
+  },
+  {
+   "id": "tagesbericht.stufe3VorschlagZuruecksetzen",
+   "titre_de": "Stufe-3-Vorschlag zurücksetzen",
+   "fichier_ligne": "src/modules/tagesbericht/stufe3Vorschlag.js:111",
+   "appels": [
+    "src/modules/tagesbericht/stufe3Vorschlag.js:112"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:122"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_stufe3_vorschlag_zuruecksetzen → descente exacte des lignes reprises (netz_motor_stufen, version neuve)"
+    }
+   ],
+   "ecran": "Stufe3VorschlagKarte src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:118",
+   "bouton": "« Zurücksetzen »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261204200320_netz_stufe3_vorschlag.sql:238 (netz_steuerung_leitung)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204200320_netz_stufe3_vorschlag.sql:216",
+     "quoi": "version neuve « zurück »",
+     "devrait": false
+    }
+   ],
+   "doutes": "« Nichts zurückzusetzen » si la Steuerung a changé depuis (l.128).",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic « Zurücksetzen » sur la dernière reprise qui gilt (vorschlagSicht.zurueck l.199)",
+    "erkannt": null,
+    "brancher": "hausse mesurée des retards / Einsprüche après la reprise → proposer le retour"
+   },
+   "signal_aus": "version neuve ; aucune cloche",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/tagesbericht/stufe3Vorschlag.js:189 (letzte, gilt)"
+     ],
+     "schwelle": "après reprise, plus de 3 Einsprüche ou une hausse des « überfällig » en 7 jours → descente proposée puis appliquée si non contredite en 2 jours",
+     "sichtbar": "version « zurück » + cloche Leitung",
+     "zurueck": "reprendre le Vorschlag",
+     "brancher": "mesure après reprise (netz_messung)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "descente manuelle par la Leitung",
+     "pfad": "src/modules/tagesbericht/stufe3Vorschlag.js:112"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage de la Leitung, aucun niveau ne le gouverne (granularité : aucune)"
+   }
+  },
+  {
+   "id": "tagesbericht.uebergabeNotizSchreiben",
+   "titre_de": "Übergabe-Notiz für die Vertretung schreiben, ändern oder archivieren",
+   "fichier_ligne": "src/modules/tagesbericht/uebergabe.js:80",
+   "appels": [
+    "src/modules/tagesbericht/uebergabe.js:89",
+    "src/modules/tagesbericht/uebergabe.js:121"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:160",
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:172"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_uebergabe_schreiben → tagesbericht_uebergaben (versionnée, PT409 ; archivage / schwärzen par la même RPC)"
+    }
+   ],
+   "ecran": "UebergabeNotiz dans « Mein Tagesbericht » src/modules/tagesbericht/components/UebergabeNotiz.jsx:158",
+   "bouton": "« Speichern » / « Archivieren »",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.uebergabeQuittieren"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261125320000_tagesbericht_uebergabe.sql:341 (« nur die eigene Übergabe » 42501 ; porte tagesbericht_uebergabe_konto :153, clés modul+vertretung+uebergabe :164)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:333",
+     "quoi": "le remplaçant du jour reçoit au tic suivant la ligne « Übergabe von <Funktion> lesen und bestätigen » dans la cloche « Übergabe offen » (si kommunikation ≥ 2)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/tagesbericht/uebergabe.js:89",
+     "quoi": "personne ne rappelle au/à la titulaire absent·e d'écrire sa note quand une fenêtre d'absence est posée",
+     "devrait": true
+    }
+   ],
+   "doutes": "Profil : compte bureau qui écrit sur sa propre fenêtre d'absence (D1) — rangé mitarbeiter (geste sur soi). Une note changée a une version neuve : le « gelesen » d'avant ne vaut plus (uebergabe.js:101-108).",
+   "ereignis": {
+    "art": "db",
+    "was": "tagesbericht_fenster insert (fenêtre d'absence) d'un titulaire qui porte des fonctions, sans note dans tagesbericht_uebergaben",
+    "erkannt": null,
+    "brancher": "dans komm_autopilot_1214_tb_zusatz (supabase/migrations/20261214190000_komm_autopilot_1214.sql:326), une ligne « Übergabe-Notiz für <Funktion> schreiben » au titulaire dont la fenêtre commence dans ≤ 2 jours ouvrés sans note"
+   },
+   "signal_aus": "tagesbericht_uebergaben version + 1 ; cloche indirecte au remplaçant par le tic komm (supabase/migrations/20261214190000_komm_autopilot_1214.sql:427)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "supabase/migrations/20261125320000_tagesbericht_uebergabe.sql:288 (tagesbericht_uebergabe_schreiben)",
+      "src/modules/tagesbericht/traegerAm.js:174 (porteur du jour)",
+      "src/modules/tagesbericht/uebergabe.js:78 (fenêtres et notes de soi)"
+     ],
+     "schwelle": "fenêtre posée qui commence dans ≤ 2 jours ouvrés, fonction portée, aucune note → brouillon prérempli (tâches ouvertes du Tagesbericht de la fonction) proposé ; jamais de motif d'absence ; le texte reste à valider par la personne",
+     "sichtbar": "cloche « Übergabe offen » au/à la titulaire + brouillon dans UebergabeNotiz",
+     "zurueck": "Archivieren (même RPC, archiviert=true)",
+     "brancher": "générateur de brouillon + ligne dans komm_autopilot_1214_tb_zusatz"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la personne écrit sa note à la main ; aucun rappel",
+     "pfad": "src/modules/tagesbericht/uebergabe.js:89"
+    },
+    "ref": "keiner",
+    "regler": "aucun — aucune règle komm ne couvre l'écriture de la note (supabase/migrations/20261214190000_komm_autopilot_1214.sql:101-112 : seulement quittung et rueckgabe)"
+   }
+  },
+  {
+   "id": "tagesbericht.uebergabeQuittieren",
+   "titre_de": "Übergabe „Gelesen und übernommen“ bestätigen",
+   "fichier_ligne": "src/modules/tagesbericht/uebergabeQuittung.js:79",
+   "appels": [
+    "src/modules/tagesbericht/uebergabeQuittung.js:83",
+    "src/modules/tagesbericht/uebergabeQuittung.js:139"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:47"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_uebergabe_quittieren → tagesbericht_uebergabe_quittungen (uebergabe_id, profil_id, notiz_version)"
+    }
+   ],
+   "ecran": "UebergabeNotiz, bloc « Für dich » src/modules/tagesbericht/components/UebergabeNotiz.jsx:46",
+   "bouton": "« Gelesen und übernommen »",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.rueckgabeSchreiben"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261126230000_tagesbericht_uebergabe_quittung.sql:291 (« nur wer die Funktion vertritt » 42501 ; porte tagesbericht_uebergabe_quittung_konto :183)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:427",
+     "quoi": "« Übergabe offen » au remplaçant tant que la note n'est pas quittée (règle komm:quittung_erinnern, niveau 2)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261126230000_tagesbericht_uebergabe_quittung.sql:293",
+     "quoi": "l'auteur·e de la note n'est pas averti·e de l'accusé",
+     "devrait": true
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "db",
+    "was": "note lisible aujourd'hui (tagesbericht_uebergabe_tage) pour le porteur vertretung, sans quittung dans sa version",
+    "erkannt": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:333 (komm_autopilot_1214_tb_zusatz, tic pg_cron komm-autopilot-1214 :523)",
+    "brancher": ""
+   },
+   "signal_aus": "tagesbericht_uebergabe_quittungen insert ; la ligne disparaît de « Übergabe offen » au passage suivant",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "supabase/migrations/20261214190000_komm_autopilot_1214.sql:333 (note non quittée)",
+      "supabase/migrations/20261126230000_tagesbericht_uebergabe_quittung.sql:270 (quittieren)"
+     ],
+     "schwelle": "le porteur a ouvert la note (lecture) et a écrit son Tagesbericht du jour dans la fonction → accusé posé seul ; sinon rappel quotidien",
+     "sichtbar": "« Gelesen am … » + trace komm_autopilot_1214_spur",
+     "zurueck": "nouvelle version de la note (efface l'accusé, uebergabe.js:101-108)",
+     "brancher": "marque d'ouverture de la note côté serveur ; aujourd'hui « l'accusé reste humain » (supabase/migrations/20261214190000_komm_autopilot_1214.sql:41)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la note s'affiche « Für dich » ; aucune cloche (règle à niveau 2)",
+     "pfad": "src/modules/tagesbericht/uebergabeQuittung.js:77"
+    },
+    "2": {
+     "tut": "cloche « Übergabe offen » chaque jour ouvré 7–19 h tant que non quittée",
+     "pfad": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:333 + :427 (tic :523)"
+    },
+    "3": {
+     "tut": "comme 2 : aucune action préparée qui attendrait un Ja",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "4": {
+     "tut": "l'accusé / le texte reste humain (« L'accusé et le texte restent humains »)",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung) — supabase/migrations/20261214190000_komm_autopilot_1214.sql:41"
+    },
+    "5": {
+     "tut": "Apprentissage",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "selbststaendigkeit_bereich « kommunikation » lu par autopilot_darf('komm', 2) via komm_autopilot_1214_regel_an('komm:quittung_erinnern') (supabase/migrations/20261214190000_komm_autopilot_1214.sql:120-131) — granularité : domaine (une règle par geste, niveau requis 2 fixé dans le code supabase/migrations/20261214190000_komm_autopilot_1214.sql:101-112)"
+   }
+  },
+  {
+   "id": "tagesbericht.rueckgabeSchreiben",
+   "titre_de": "Rückgabe-Notiz an die Titularin / den Titular schreiben",
+   "fichier_ligne": "src/modules/tagesbericht/uebergabeQuittung.js:103",
+   "appels": [
+    "src/modules/tagesbericht/uebergabeQuittung.js:108",
+    "src/modules/tagesbericht/uebergabeQuittung.js:146"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:84",
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:90"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_rueckgabe_schreiben → tagesbericht_rueckgaben (versionnée ; archivage / schwärzen par la même RPC)"
+    }
+   ],
+   "ecran": "UebergabeNotiz, Rückgabe src/modules/tagesbericht/components/UebergabeNotiz.jsx:83",
+   "bouton": "« Speichern »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261126230000_tagesbericht_uebergabe_quittung.sql:481 (« nur wer die Funktion vertreten hat » 42501 ; :465 « nur die eigene Rückgabe » ; porte tagesbericht_rueckgabe_konto :203)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:347",
+     "quoi": "ligne « Rückgabe-Notiz für <Funktion> schreiben (bis TT.MM.) » dans « Übergabe offen » (règle komm:rueckgabe_erinnern, 168 h)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261126230000_tagesbericht_uebergabe_quittung.sql:540",
+     "quoi": "le/la titulaire de retour n'est pas averti·e qu'une Rückgabe l'attend",
+     "devrait": true
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "frist",
+    "was": "fenêtre d'absence finie (tagesbericht_fenster.bis) depuis ≤ 168 h, la personne a porté une fonction par remplacement, aucune Rückgabe",
+    "erkannt": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:347 (komm_autopilot_1214_tb_zusatz)",
+    "brancher": ""
+   },
+   "signal_aus": "tagesbericht_rueckgaben insert/update ; la ligne disparaît de « Übergabe offen »",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "supabase/migrations/20261214190000_komm_autopilot_1214.sql:347 (fenêtre finie, porteur vertretung)",
+      "src/modules/tagesbericht/repository.js (Tagesberichte de la période, lot tagesbericht3)"
+     ],
+     "schwelle": "fenêtre finie : brouillon de Rückgabe composé des Erledigt/Geplant du remplaçant dans la fonction pendant la fenêtre, proposé ; envoi seul si non modifié sous 168 h (niveau 4)",
+     "sichtbar": "brouillon dans UebergabeNotiz + cloche au/à la titulaire à l'envoi",
+     "zurueck": "Archivieren (archiviert=true)",
+     "brancher": "composition du brouillon côté serveur à partir de tagesbericht_eintraege"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Rückgabe s'écrit à la main ; aucune cloche",
+     "pfad": "src/modules/tagesbericht/uebergabeQuittung.js:108"
+    },
+    "2": {
+     "tut": "rappel quotidien dans « Übergabe offen » jusqu'à 168 h après la fin de la fenêtre",
+     "pfad": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:347 + :427"
+    },
+    "3": {
+     "tut": "comme 2 : aucune action préparée qui attendrait un Ja",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung)"
+    },
+    "4": {
+     "tut": "l'accusé / le texte reste humain (« L'accusé et le texte restent humains »)",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung) — supabase/migrations/20261214190000_komm_autopilot_1214.sql:41"
+    },
+    "5": {
+     "tut": "Apprentissage",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "selbststaendigkeit_bereich « kommunikation » lu par autopilot_darf('komm', 2) via komm_autopilot_1214_regel_an('komm:rueckgabe_erinnern') (supabase/migrations/20261214190000_komm_autopilot_1214.sql:120-131) — granularité : domaine (une règle par geste, niveau requis 2 fixé dans le code supabase/migrations/20261214190000_komm_autopilot_1214.sql:101-112)"
+   }
+  },
+  {
+   "id": "tagesbericht.verteilungUebernehmen",
+   "titre_de": "Verteilung (Schritte, Aufgaben, Vertretungen, Abteilungen) übernehmen",
+   "fichier_ligne": "src/modules/tagesbericht/verteilungDienst.js:42",
+   "appels": [
+    "src/modules/tagesbericht/verteilungDienst.js:43"
+   ],
+   "autres_lieux": [],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_verteilung_uebernehmen → classes d'éléments de la liste fermée (version, confirmation « frei »)"
+    }
+   ],
+   "ecran": "aucun écran : carte « Verteilung übernehmen » retirée (verteilungStil.jsx:3-4, R214 zwilling:alt_rueckbau_1213)",
+   "bouton": "« Übernehmen » (ancienne carte)",
+   "declencheur": "clic (aucun appelant aujourd'hui)",
+   "suivants": [
+    "tagesbericht.verteilungZuruecksetzen"
+   ],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261204200500_netz_verteilung.sql:74 (netz_verteilung_leitung : 55000 clé netz:verteilung_1204, puis tagesbericht_ablauf_konto() = 'leitung' sinon 42501)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204200500_netz_verteilung.sql:426",
+     "quoi": "version de la Verteilung",
+     "devrait": false
+    }
+   ],
+   "doutes": "git grep : verteilungRepository n'est importé que par __tests__/zwilling-verteilung-1204.test.jsx — écriture sans bouton (remplacée par le catalogue du Regler, zeile).",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "choix d'éléments de la liste fermée après simulation",
+    "erkannt": null,
+    "brancher": "aucun : remplacé par zwilling_autonomie_setzen (référence › regler › zeile)"
+   },
+   "signal_aus": "version neuve ; aucune cloche",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "supabase/migrations/20261204200500_netz_verteilung.sql:426"
+     ],
+     "schwelle": "aucune à poser : la ligne du catalogue (zwilling_autonomie_setzen) porte ce choix",
+     "sichtbar": "version",
+     "zurueck": "netz_verteilung_zurueck (l.49)",
+     "brancher": "retirer le dépôt ou le rebrancher sur le catalogue du Regler"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "aucun chemin vivant",
+     "pfad": "Regler ohne Wirkung (nur Schirm) — aucun appelant de src/modules/tagesbericht/verteilungDienst.js:43"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage de la Leitung, aucun niveau ne le gouverne (granularité : aucune)"
+   }
+  },
+  {
+   "id": "tagesbericht.verteilungZuruecksetzen",
+   "titre_de": "Verteilung auf frühere Version zurücksetzen",
+   "fichier_ligne": "src/modules/tagesbericht/verteilungDienst.js:48",
+   "appels": [
+    "src/modules/tagesbericht/verteilungDienst.js:49"
+   ],
+   "autres_lieux": [],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_verteilung_zurueck → version neuve, état d'avant"
+    }
+   ],
+   "ecran": "aucun écran (carte retirée, R214)",
+   "bouton": "« Zurücksetzen » (ancienne carte)",
+   "declencheur": "clic (aucun appelant aujourd'hui)",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261204200500_netz_verteilung.sql:74 (netz_verteilung_leitung)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204200500_netz_verteilung.sql:403",
+     "quoi": "version « zurück »",
+     "devrait": false
+    }
+   ],
+   "doutes": "Orphelin comme verteilungUebernehmen.",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic sur une version",
+    "erkannt": null,
+    "brancher": "aucun (orphelin)"
+   },
+   "signal_aus": "version neuve ; aucune cloche",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "supabase/migrations/20261204200500_netz_verteilung.sql:403"
+     ],
+     "schwelle": "aucune (orphelin)",
+     "sichtbar": "version",
+     "zurueck": "Übernehmen",
+     "brancher": "retirer ou rebrancher"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "aucun chemin vivant",
+     "pfad": "Regler ohne Wirkung (nur Schirm) — aucun appelant de src/modules/tagesbericht/verteilungDienst.js:49"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage de la Leitung, aucun niveau ne le gouverne (granularité : aucune)"
+   }
+  },
+  {
+   "id": "tagesbericht.zielgespraechPlanen",
+   "titre_de": "Zielgespräch planen",
+   "fichier_ligne": "src/modules/tagesbericht/zielgespraechRepository.js:171",
+   "appels": [
+    "src/modules/tagesbericht/zielgespraechRepository.js:171",
+    "src/modules/tagesbericht/zielgespraechHooks.js:51"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:50"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_zielgespraech_schreiben (op planen) → tagesbericht_zielgespraeche"
+    }
+   ],
+   "ecran": "Tagesberichte · Team › Ziele › Zielgespräche src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:235",
+   "bouton": "« Zielgespräch planen »",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.zielgespraechVorbereiten",
+    "tagesbericht.zielgespraechTerminSenden"
+   ],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:441 (« ein Zielgespräch eröffnet die Geschäftsführung » 42501 :442)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:468",
+     "quoi": "cloche « wichtig » à la personne (tagesbericht_dialog_glocke, titre neutre)",
+     "devrait": false
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "frist",
+    "was": "personne sans entretien depuis > 12 mois (tagesbericht_zielgespraeche_uebersicht : letztes / naechstes)",
+    "erkannt": null,
+    "brancher": "lecture quotidienne de la vue d'ensemble + ligne Mein Zwilling / cloche GF « Zielgespräch fällig »"
+   },
+   "signal_aus": "cloche à la personne (supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:468)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/tagesbericht/zielgespraechRepository.js:166 (uebersicht : letztes, naechstes)"
+     ],
+     "schwelle": "aucun entretien geplant et le dernier gefuehrt il y a > 12 mois → entretien « geplant » proposé à J+21 ouvré",
+     "sichtbar": "proposition dans Mein Zwilling de la GF + cloche à la personne à l'envoi",
+     "zurueck": "op absagen (même RPC)",
+     "brancher": "appel serveur planifié sous un niveau du domaine kommunikation"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la GF planifie à la main ; aucune échéance signalée",
+     "pfad": "src/modules/tagesbericht/zielgespraechRepository.js:171"
+    },
+    "ref": "keiner",
+    "regler": "aucun — le Zielgespräch ne lit aucun niveau (granularité : aucune) ; le domaine « kommunikation » existe mais n'est pas lu ici"
+   }
+  },
+  {
+   "id": "tagesbericht.zielgespraechVerschieben",
+   "titre_de": "Zielgespräch verschieben oder absagen (auch Termin-Referenz setzen)",
+   "fichier_ligne": "src/modules/tagesbericht/zielgespraechRepository.js:171",
+   "appels": [
+    "src/modules/tagesbericht/zielgespraechRepository.js:171",
+    "src/modules/tagesbericht/zielgespraechHooks.js:51"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:202",
+    "src/modules/tagesbericht/zielgespraechRepository.js:176"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_zielgespraech_schreiben (op verschieben / absagen ; termin_ref) → tagesbericht_zielgespraeche"
+    }
+   ],
+   "ecran": "Tagesberichte · Team › Zielgespräche src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:201",
+   "bouton": "« Verschieben » / « Absagen » ; enchaîné après « Termin vorschlagen » (terminRefSchreiben)",
+   "declencheur": "clic | geste:tagesbericht.zielgespraechTerminSenden",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:482 (« die Geschäftsführung, die es eröffnet hat » 42501 :483)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:507",
+     "quoi": "cloche à la personne seulement si la date change",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:518",
+     "quoi": "absagen : cloches de l'entretien retirées",
+     "devrait": false
+    }
+   ],
+   "doutes": "terminRefSchreiben (l.176-180) réutilise l'op verschieben sans date : écriture déclenchée par l'envoi du Termin, sans cloche.",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "date à changer / Termin envoyé dans le fil",
+    "erkannt": "src/modules/tagesbericht/zielgespraechRepository.js:176 (terminRefSchreiben après terminVorschlagen)",
+    "brancher": ""
+   },
+   "signal_aus": "version + 1 ; cloche si la date change",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/tagesbericht/zielgespraechRepository.js:138 (terminRefSetzen)",
+      "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:496"
+     ],
+     "schwelle": "la référence du Termin se pose déjà seule ; une absence (fenêtre D1) de la personne ou de la GF le jour prévu → report proposé au premier jour ouvré libre",
+     "sichtbar": "cloche à la personne (date changée)",
+     "zurueck": "nouveau verschieben",
+     "brancher": "lire tagesbericht_fenster le jour de l'entretien"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "report à la main ; la référence du Termin est posée seule après l'envoi",
+     "pfad": "src/modules/tagesbericht/zielgespraechRepository.js:179"
+    },
+    "ref": "keiner",
+    "regler": "aucun — le Zielgespräch ne lit aucun niveau (granularité : aucune) ; le domaine « kommunikation » existe mais n'est pas lu ici"
+   }
+  },
+  {
+   "id": "tagesbericht.zielgespraechProtokollAbschliessen",
+   "titre_de": "Protokoll des Zielgesprächs schreiben und abschließen",
+   "fichier_ligne": "src/modules/tagesbericht/zielgespraechRepository.js:171",
+   "appels": [
+    "src/modules/tagesbericht/zielgespraechRepository.js:171",
+    "src/modules/tagesbericht/zielgespraechHooks.js:51"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:83",
+    "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:176"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_zielgespraech_schreiben (op protokoll puis abschliessen → status gefuehrt, gefuehrt_am)"
+    }
+   ],
+   "ecran": "Tagesberichte · Team › Zielgespräche › Protokoll src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:173",
+   "bouton": "« Protokoll speichern » / « Abschließen »",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.zielgespraechBestaetigen"
+   ],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:482 (GF qui l'a ouvert) ; abschliessen :570 (pas dans le futur, protocole non vide)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:586",
+     "quoi": "cloche « wichtig » à la personne : protocole à confirmer sous 14 jours",
+     "devrait": false
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "frist",
+    "was": "date de l'entretien passée, statut encore geplant",
+    "erkannt": null,
+    "brancher": "cloche GF « Protokoll offen » au lendemain de la date (lecture uebersicht)"
+   },
+   "signal_aus": "status gefuehrt + cloche à la personne (supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:586)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:570",
+      "src/modules/tagesbericht/zielgespraechRepository.js:166"
+     ],
+     "schwelle": "entretien passé depuis ≥ 2 jours ouvrés, protocole non vide → rappel GF ; abschliessen reste au clic (contenu humain)",
+     "sichtbar": "cloche GF « Protokoll abschließen »",
+     "zurueck": "aucun après abschliessen (la personne répond ou non)",
+     "brancher": "rappel planifié"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la GF écrit et clôt à la main",
+     "pfad": "src/modules/tagesbericht/zielgespraechRepository.js:171"
+    },
+    "ref": "keiner",
+    "regler": "aucun — le Zielgespräch ne lit aucun niveau (granularité : aucune) ; le domaine « kommunikation » existe mais n'est pas lu ici"
+   }
+  },
+  {
+   "id": "tagesbericht.zielgespraechVorbereiten",
+   "titre_de": "Zielgespräch vorbereiten und für das Gespräch freigeben",
+   "fichier_ligne": "src/modules/tagesbericht/zielgespraechRepository.js:171",
+   "appels": [
+    "src/modules/tagesbericht/zielgespraechRepository.js:171",
+    "src/modules/tagesbericht/zielgespraechHooks.js:51"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/MeinZielgespraech.jsx:33",
+    "src/modules/tagesbericht/components/MeinZielgespraech.jsx:58"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_zielgespraech_schreiben (op vorbereiten : markiert, punkte ; op freigeben → freigegeben_am)"
+    }
+   ],
+   "ecran": "MeinZielgespraech dans « Mein Tagesbericht » src/modules/tagesbericht/components/MeinZielgespraech.jsx:33",
+   "bouton": "« Speichern » / « Für das Gespräch freigeben »",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.zielgespraechProtokollAbschliessen"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:487 (« nur die Person selbst » 42501 ; porte :149-161)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:555",
+     "quoi": "freigeben : cloche « info » à la GF qui a ouvert l'entretien",
+     "devrait": false
+    }
+   ],
+   "doutes": "Préparation privée jusqu'à freigeben (statut vorbereitet calculé, zielgespraech.js:77).",
+   "ereignis": {
+    "art": "frist",
+    "was": "entretien geplant dans ≤ 5 jours ouvrés, préparation non freigegeben",
+    "erkannt": null,
+    "brancher": "ligne « Zielgespräch vorbereiten » dans la cloche « Übergabe offen » / rappel du Tagesbericht (komm_autopilot_1214_tb_zusatz)"
+   },
+   "signal_aus": "freigegeben_am + cloche GF (supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:555)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/tagesbericht/zielgespraechRepository.js:161 (lesen : datum, vorbereitet)"
+     ],
+     "schwelle": "J-5 ouvrés avant la date sans freigeben → rappel à la personne ; jamais de freigeben automatique (préparation privée)",
+     "sichtbar": "cloche à la personne",
+     "zurueck": "—",
+     "brancher": "rappel planifié côté serveur"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la personne prépare et libère à la main",
+     "pfad": "src/modules/tagesbericht/zielgespraechRepository.js:171"
+    },
+    "ref": "keiner",
+    "regler": "aucun — le Zielgespräch ne lit aucun niveau (granularité : aucune) ; le domaine « kommunikation » existe mais n'est pas lu ici"
+   }
+  },
+  {
+   "id": "tagesbericht.zielgespraechBestaetigen",
+   "titre_de": "Protokoll des Zielgesprächs bestätigen oder Stellungnahme abgeben",
+   "fichier_ligne": "src/modules/tagesbericht/zielgespraechRepository.js:171",
+   "appels": [
+    "src/modules/tagesbericht/zielgespraechRepository.js:171",
+    "src/modules/tagesbericht/zielgespraechHooks.js:51"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/MeinZielgespraech.jsx:79",
+    "src/modules/tagesbericht/components/MeinZielgespraech.jsx:90"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_zielgespraech_schreiben (op bestaetigen → status bestaetigt + Entwicklungsziele créés dans tagesbericht_ziele / tagesbericht_ziel_schritte ; op stellungnahme → status stellungnahme)"
+    }
+   ],
+   "ecran": "MeinZielgespraech src/modules/tagesbericht/components/MeinZielgespraech.jsx:79",
+   "bouton": "« Protokoll bestätigen » / « Stellungnahme senden »",
+   "declencheur": "clic | signal:cloche « Zielgespräch » (supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:586)",
+   "suivants": [
+    "tagesbericht.zieleSchreiben"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:487 (« nur die Person selbst ») ; Frist 14 jours :595",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:629",
+     "quoi": "cloche « info » à la GF : « Protokoll bestätigt » / « Stellungnahme erhalten »",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:595",
+     "quoi": "aucun rappel avant la fin des 14 jours, aucune cloche à la GF quand le délai passe (« nicht bestätigt » n'est qu'un calcul de lecture, zielgespraech.js:78)",
+     "devrait": true
+    }
+   ],
+   "doutes": "La confirmation fait naître les Entwicklungsziele (supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:599-613) : suite vers les Ziele (lot tagesbericht3, zieleSchreiben).",
+   "ereignis": {
+    "art": "frist",
+    "was": "statut gefuehrt, gefuehrt_am + 14 jours",
+    "erkannt": null,
+    "brancher": "rappel à J+7 et J+12 à la personne, cloche GF à J+15 « nicht bestätigt »"
+   },
+   "signal_aus": "status bestaetigt / stellungnahme + cloche GF (supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:629)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:595 (gefuehrt_am + 14)",
+      "src/modules/tagesbericht/zielgespraechRepository.js:161"
+     ],
+     "schwelle": "rappels à J+7 et J+12 ; à J+15 sans réponse : statut « nicht bestätigt » notifié à la GF ; jamais de confirmation à la place de la personne (un Entwicklungsziel n'existe que convenu, zielgespraech.js:7)",
+     "sichtbar": "cloches à la personne puis à la GF",
+     "zurueck": "la personne peut encore répondre tant que la Frist court",
+     "brancher": "règle komm « zielgespraech_erinnern » lue par autopilot_darf('komm', 2)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la personne répond à la main ; aucun rappel",
+     "pfad": "src/modules/tagesbericht/zielgespraechRepository.js:171"
+    },
+    "ref": "keiner",
+    "regler": "aucun — le Zielgespräch ne lit aucun niveau (granularité : aucune) ; le domaine « kommunikation » existe mais n'est pas lu ici"
+   }
+  },
+  {
+   "id": "tagesbericht.zielgespraechTerminSenden",
+   "titre_de": "Termin für das Zielgespräch im Chat vorschlagen",
+   "fichier_ligne": "src/modules/tagesbericht/zielgespraechTermin.js:82",
+   "appels": [
+    "src/modules/tagesbericht/zielgespraechTermin.js:92"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/ZielgespraechTermin.jsx:41"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_chat_termin_anlegen (fil à deux dispo:dm:…, titre « Gespräch ») → Termin du chat"
+    }
+   ],
+   "ecran": "ZielgespraechTermin, carte « geplant » src/modules/tagesbericht/components/ZielgespraechTermin.jsx:50",
+   "bouton": "« Termin vorschlagen »",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.zielgespraechVerschieben"
+   ],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261108240400_team_dispo_umfragen_termine.sql:266 (membre du fil, 20 Termine / 24 h) ; carte réservée à la GF qui a ouvert l'entretien supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:385",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/tagesbericht/zielgespraechTermin.js:92",
+     "quoi": "Termin dans le chat à deux, visible de la personne",
+     "devrait": false
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "db",
+    "was": "entretien geplant sans termin_ref",
+    "erkannt": null,
+    "brancher": "proposer le Termin à la date de l'entretien dès planen"
+   },
+   "signal_aus": "message Termin dans le fil ; puis termin_ref posée (zielgespraechRepository.js:176)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/tagesbericht/zielgespraechRepository.js:140 (geplant, sans termin_ref)"
+     ],
+     "schwelle": "dès planen : Termin « Gespräch » à la date/heure de l'entretien envoyé dans le fil, puis termin_ref",
+     "sichtbar": "Termin dans le chat",
+     "zurueck": "Termin retiré du fil + termin_ref vidée",
+     "brancher": "enchaîner terminVorschlagen après planen"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la GF envoie le Termin à la main",
+     "pfad": "src/modules/tagesbericht/zielgespraechTermin.js:92"
+    },
+    "ref": "keiner",
+    "regler": "aucun — le Zielgespräch ne lit aucun niveau (granularité : aucune) ; le domaine « kommunikation » existe mais n'est pas lu ici"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/EskalationKetteTeil.jsx:141"
+   ],
+   "declencheur": "clic",
+   "peutAussi": [
+    "master"
+   ],
+   "profil": "chefin",
+   "id": "tagesbericht.eskalationUebernehmen",
+   "titre_de": "Eskalationskette eines Schritts übernehmen",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingEskalation.js:50",
+   "appels": [
+    "src/modules/tagesbericht/zwillingEskalation.js:51"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_eskalation_anwenden → chaîne de paliers (erinnerung, leitung, vertretung, gf ; nach_werktagen) d'une étape, versionnée"
+    }
+   ],
+   "ecran": "EskalationKetteTeil (carte « Einstellung testen » / « Das Netz lernt ») src/modules/tagesbericht/components/EskalationKetteTeil.jsx:44",
+   "bouton": "« Simulieren » puis « Übernehmen »",
+   "suivants": [
+    "tagesbericht.eskalationZuruecksetzen"
+   ],
+   "droit": "supabase/migrations/20261204100050_netz_eskalation.sql:111 (netz_eskalation_leitung : tagesbericht_ablauf_konto() = 'leitung' :122, sinon 42501)",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204100050_netz_eskalation.sql:289",
+     "quoi": "version de la chaîne d'escalade",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/tagesbericht/zwillingEskalation.js:51",
+     "quoi": "les porteurs touchés par une nouvelle chaîne (vertretung, gf) ne sont pas avertis",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le brouillon vient souvent du lot L (Lernen, zwillingEntwurf.js quelle « lernen ») : proposition chiffrée, application humaine.",
+   "ereignis": {
+    "art": "signal",
+    "was": "brouillon d'escalade proposé par l'apprentissage (médiane des relances, zwillingLernen) tendu par entwurfOeffnen",
+    "erkannt": "src/modules/tagesbericht/zwillingEntwurf.js:52 (entwurfOeffnen)",
+    "brancher": ""
+   },
+   "signal_aus": "version neuve ; le moteur lit la chaîne au tic (supabase/migrations/20261204201910_netz_eskalation_ablauf.sql:36 netz_eskalation_ketten)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/tagesbericht/zwillingEntwurf.js:35 (brouillon + beleg)",
+      "supabase/migrations/20261204201910_netz_eskalation_ablauf.sql:36 (chaînes en vigueur, plafond netz_eskalation_deckel)"
+     ],
+     "schwelle": "brouillon « lernen » avec ≥ LERN_MIN_FAELLE cas et rejeu sans hausse des cloches → appliqué seul, jamais vers une étape protégée (vertretung/gf retirés hors « frei », supabase/migrations/20261204201910_netz_eskalation_ablauf.sql:75)",
+     "sichtbar": "version « vom Zwilling » + cloche Leitung",
+     "zurueck": "Zurücksetzen (netz_eskalation_zurueck)",
+     "brancher": "appel anwenden côté serveur sous autopilot_tx('netz')"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung reprend le brouillon à la main",
+     "pfad": "src/modules/tagesbericht/components/EskalationKetteTeil.jsx:141"
+    },
+    "ref": "keiner",
+    "regler": "aucun — le geste règle le Netz ; lui-même n'est gouverné par aucun niveau"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/EskalationKetteTeil.jsx:155"
+   ],
+   "declencheur": "clic",
+   "peutAussi": [
+    "master"
+   ],
+   "profil": "chefin",
+   "id": "tagesbericht.eskalationZuruecksetzen",
+   "titre_de": "Eskalationskette auf frühere Version zurücksetzen",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingEskalation.js:55",
+   "appels": [
+    "src/modules/tagesbericht/zwillingEskalation.js:56"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_eskalation_zurueck → version neuve, chaîne d'avant"
+    }
+   ],
+   "ecran": "EskalationKetteTeil, Versionen src/modules/tagesbericht/components/EskalationKetteTeil.jsx:155",
+   "bouton": "« Zurücksetzen »",
+   "suivants": [],
+   "droit": "supabase/migrations/20261204100050_netz_eskalation.sql:111 (netz_eskalation_leitung)",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204100050_netz_eskalation.sql:382",
+     "quoi": "version « zurück »",
+     "devrait": false
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic sur une version qui gilt",
+    "erkannt": null,
+    "brancher": "hausse mesurée des cloches d'escalade après la version → retour proposé"
+   },
+   "signal_aus": "version neuve ; aucune cloche",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "supabase/migrations/20261204100050_netz_eskalation.sql:382"
+     ],
+     "schwelle": "cloches d'escalade en hausse > 30 % sur 2 semaines après la version → retour proposé",
+     "sichtbar": "version « zurück » + cloche Leitung",
+     "zurueck": "reprendre la version",
+     "brancher": "mesure par version"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "retour manuel",
+     "pfad": "src/modules/tagesbericht/components/EskalationKetteTeil.jsx:155"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage de la Leitung, aucun niveau ne le gouverne (granularité : aucune)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:131"
+   ],
+   "declencheur": "clic",
+   "peutAussi": [
+    "master"
+   ],
+   "profil": "chefin",
+   "id": "tagesbericht.verantwortungUebernehmen",
+   "titre_de": "Verantwortliche Funktion je Ablauf übernehmen",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingEskalationVerantwortung.js:51",
+   "appels": [
+    "src/modules/tagesbericht/zwillingEskalationVerantwortung.js:52"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_verantwortung_anwenden → fonction responsable d'un Ablauf (palier Leitung), versionnée"
+    }
+   ],
+   "ecran": "EskalationVerantwortungKarte (Cockpit) src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:34",
+   "bouton": "« Simulieren » puis « Übernehmen »",
+   "suivants": [
+    "tagesbericht.verantwortungZuruecksetzen"
+   ],
+   "droit": "supabase/migrations/20261204201320_netz_verantwortung.sql:144 (tagesbericht_ablauf_konto() = 'leitung', sinon 42501)",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204201320_netz_verantwortung.sql:311",
+     "quoi": "version de la fonction responsable",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/tagesbericht/zwillingEskalationVerantwortung.js:52",
+     "quoi": "la fonction désignée n'apprend pas qu'elle reçoit désormais les escalades de cet Ablauf",
+     "devrait": true
+    }
+   ],
+   "doutes": "Refus 55000 tant que les lignes du moteur manquent (netz_verantwortung_motor() = false, supabase/migrations/20261204201320_netz_verantwortung.sql:28).",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "Ablauf dont les escalades palier 3 tombent à la Leitung faute de fonction responsable",
+    "erkannt": null,
+    "brancher": "compter par Ablauf les cloches palier Leitung (netz_motor_aktionen) et proposer la fonction de l'étape la plus fréquente"
+   },
+   "signal_aus": "version neuve ; le moteur l'applique au palier 3 (supabase/migrations/20261204201950_netz_verantwortung_motor.sql:452)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "supabase/migrations/20261204201950_netz_verantwortung_motor.sql:452 (netz_verantwortung_empfaenger)",
+      "supabase/migrations/20261204201320_netz_verantwortung.sql:18 (liste blanche netz_verantwortung_erlaubt)"
+     ],
+     "schwelle": "Ablauf avec ≥ 3 escalades Leitung en 4 semaines et une seule fonction porteuse de ses étapes, dans la liste blanche → cette fonction proposée puis appliquée",
+     "sichtbar": "version + cloche à la fonction désignée et à la Leitung",
+     "zurueck": "Zurücksetzen (netz_verantwortung_zurueck)",
+     "brancher": "générateur côté serveur"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung désigne à la main",
+     "pfad": "src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:131"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage de la Leitung, aucun niveau ne le gouverne (granularité : aucune)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:142"
+   ],
+   "declencheur": "clic",
+   "peutAussi": [
+    "master"
+   ],
+   "profil": "chefin",
+   "id": "tagesbericht.verantwortungZuruecksetzen",
+   "titre_de": "Verantwortliche Funktion auf frühere Version zurücksetzen",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingEskalationVerantwortung.js:56",
+   "appels": [
+    "src/modules/tagesbericht/zwillingEskalationVerantwortung.js:57"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_verantwortung_zurueck → version neuve, fonction d'avant"
+    }
+   ],
+   "ecran": "EskalationVerantwortungKarte, Versionen src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:142",
+   "bouton": "« Zurücksetzen »",
+   "suivants": [],
+   "droit": "supabase/migrations/20261204201320_netz_verantwortung.sql:144",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204201320_netz_verantwortung.sql:391",
+     "quoi": "version « zurück »",
+     "devrait": false
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic sur une version",
+    "erkannt": null,
+    "brancher": "escalades non traitées par la fonction désignée → retour proposé"
+   },
+   "signal_aus": "version neuve ; aucune cloche",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "supabase/migrations/20261204201320_netz_verantwortung.sql:391"
+     ],
+     "schwelle": "escalades palier 3 restées ouvertes > 3 jours ouvrés chez la fonction désignée → retour proposé",
+     "sichtbar": "version « zurück » + cloche Leitung",
+     "zurueck": "reprendre la version",
+     "brancher": "mesure par version"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "retour manuel",
+     "pfad": "src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:142"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage de la Leitung, aucun niveau ne le gouverne (granularité : aucune)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/FunktionReglerKarte.jsx:113"
+   ],
+   "declencheur": "clic",
+   "peutAussi": [
+    "master"
+   ],
+   "profil": "chefin",
+   "id": "tagesbericht.funktionLastUebernehmen",
+   "titre_de": "Höchstlast pro Tag einer Funktion übernehmen",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingFunktionRegler.js:53",
+   "appels": [
+    "src/modules/tagesbericht/zwillingFunktionRegler.js:54"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_funktion_last_anwenden → Höchstlast pro Tag d'une fonction, versionnée"
+    }
+   ],
+   "ecran": "FunktionReglerKarte (dans « Was wäre, wenn? ») src/modules/tagesbericht/components/FunktionReglerKarte.jsx:64",
+   "bouton": "« Simulieren » puis « Übernehmen »",
+   "suivants": [
+    "tagesbericht.funktionLastZuruecksetzen"
+   ],
+   "droit": "supabase/migrations/20261204200900_netz_funktion_last.sql:94 (netz_funktion_last_leitung : Leitung, :105, sinon 42501)",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204200900_netz_funktion_last.sql:129",
+     "quoi": "version de la Höchstlast",
+     "devrait": false
+    }
+   ],
+   "doutes": "La valeur ne freine pas le moteur (supabase/migrations/20261204200900_netz_funktion_last.sql:12-13) : réglage visible, effet seulement dans le jumeau (file d'attente de la simulation).",
+   "ereignis": {
+    "art": "db",
+    "was": "fonction dont les étapes ouvertes du jour dépassent la Höchstlast (indicateur « offen heute / Höchstlast »)",
+    "erkannt": null,
+    "brancher": "lire netz_funktion_last_wert dans le moteur au démarrage d'étape"
+   },
+   "signal_aus": "version neuve ; aucun effet sur le moteur",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "supabase/migrations/20261204200900_netz_funktion_last.sql:115 (netz_funktion_last_wert)",
+      "src/modules/tagesbericht/wasWaereKomplett.js:398 (platzGeber)"
+     ],
+     "schwelle": "étapes ouvertes du jour > Höchstlast → étape suivante reportée au jour ouvré suivant, jamais une étape protégée ni de paie",
+     "sichtbar": "« verschoben wegen Höchstlast » dans Mein Zwilling + cloche Leitung",
+     "zurueck": "Zurücksetzen (netz_funktion_last_zurueck)",
+     "brancher": "netz_motor_* : lire netz_funktion_last_wert avant d'ouvrir une étape"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung règle la valeur ; aucun effet réel",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung) — supabase/migrations/20261204200900_netz_funktion_last.sql:12-13"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage d'une valeur par fonction, que le moteur ne lit pas"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/FunktionReglerKarte.jsx:125"
+   ],
+   "declencheur": "clic",
+   "peutAussi": [
+    "master"
+   ],
+   "profil": "chefin",
+   "id": "tagesbericht.funktionLastZuruecksetzen",
+   "titre_de": "Höchstlast einer Funktion zurücksetzen",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingFunktionRegler.js:58",
+   "appels": [
+    "src/modules/tagesbericht/zwillingFunktionRegler.js:59"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_funktion_last_zurueck → version neuve"
+    }
+   ],
+   "ecran": "FunktionReglerKarte, Versionen src/modules/tagesbericht/components/FunktionReglerKarte.jsx:125",
+   "bouton": "« Zurücksetzen »",
+   "suivants": [],
+   "droit": "supabase/migrations/20261204200900_netz_funktion_last.sql:94 (netz_funktion_last_leitung)",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204200900_netz_funktion_last.sql:203",
+     "quoi": "version « zurück »",
+     "devrait": false
+    }
+   ],
+   "doutes": "Même absence d'effet sur le moteur que l'Übernehmen.",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic sur une version",
+    "erkannt": null,
+    "brancher": "aucun tant que le moteur ne lit pas la valeur"
+   },
+   "signal_aus": "version neuve ; aucun effet",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "supabase/migrations/20261204200900_netz_funktion_last.sql:203"
+     ],
+     "schwelle": "report d'étapes devenu > 2 jours pour la fonction → retour proposé",
+     "sichtbar": "version « zurück »",
+     "zurueck": "reprendre la version",
+     "brancher": "après branchement du moteur"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "retour manuel ; aucun effet réel",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung) — supabase/migrations/20261204200900_netz_funktion_last.sql:12-13"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage de la Leitung, aucun niveau ne le gouverne (granularité : aucune)"
+   }
+  },
+  {
+   "id": "tagesbericht.netzSchrittErledigt",
+   "titre_de": "Vom Netz gestarteten Schritt als erledigt melden",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingSchrittEnde.js:67",
+   "appels": [
+    "src/modules/tagesbericht/zwillingSchrittEnde.js:71"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/NetzSchrittErledigt.jsx:55"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_schritt_erledigt → netz_motor_vorgaenge (stand erledigt) + netz_motor_aktionen (trace) ; ende:<ablauf> après la dernière étape"
+    }
+   ],
+   "ecran": "NetzSchrittErledigt (Meine Ablauf-Schritte › Vom Netz gestartete Schritte) src/modules/tagesbericht/components/NetzSchrittErledigt.jsx:67",
+   "bouton": "« Erledigt »",
+   "declencheur": "clic | événement:condition de fin (moteur)",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261208034000_zwilling_mein_fokus.sql:156 (porteur de l'étape, membre du profil, porteur du jour de la fonction, ou Leitung ; sinon 42501)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204201990_netz_schritt_ende_greffe.sql:298",
+     "quoi": "netz_motor_aktionen ; ende:<ablauf> à la dernière étape (zwillingSchrittEnde.js:7)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le clic double la fermeture automatique sur condition de fin ; il reste le recours quand aucune condition n'est cataloguée (endbedingungZeile « keine », l.50).",
+   "ereignis": {
+    "art": "db",
+    "was": "condition de fin de l'étape remplie (glocke weg, bedingung de Kette) ou clic « Erledigt »",
+    "erkannt": "supabase/migrations/20261204201990_netz_schritt_ende_greffe.sql:298 (netz_motor_ticken teste les conditions de fin)"
+   },
+   "signal_aus": "netz_motor_vorgaenge fermé + netz_motor_aktionen ; ende:<ablauf> après la dernière étape",
+   "auto": {
+    "klasse": "automatisch",
+    "beleg": "supabase/migrations/20261204201990_netz_schritt_ende_greffe.sql:298 (netz_motor_ticken ferme seul sur condition de fin ; planification du tic non versionnée, supabase/migrations/20261201001100_netz_motor_lauf.sql:10)"
+   },
+   "stufen": {
+    "1": {
+     "tut": "l'étape apparaît dans « Vom Netz gestartete Schritte » ; le porteur clique « Erledigt »",
+     "pfad": "src/modules/tagesbericht/zwillingSchrittEnde.js:71"
+    },
+    "4": {
+     "tut": "le moteur ferme seul sur condition de fin",
+     "pfad": "supabase/migrations/20261204201990_netz_schritt_ende_greffe.sql:298"
+    },
+    "ref": "netz",
+    "regler": "selbststaendigkeit_bereich « ablaeufe » (domaine) + Automatik par action du pas (SchrittSteuerung, granularité pas)"
+   }
+  },
+  {
+   "id": "tagesbericht.signalKanalUebernehmen",
+   "titre_de": "Kanal und Ruhezeiten eines Signals übernehmen oder zurücksetzen",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingSignalKanal.js:52",
+   "appels": [
+    "src/modules/tagesbericht/zwillingSignalKanal.js:53",
+    "src/modules/tagesbericht/zwillingSignalKanal.js:58"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/SignalKanalKarte.jsx:117",
+    "src/modules/tagesbericht/components/SignalKanalKarte.jsx:128"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_signal_kanal_anwenden / netz_signal_kanal_zurueck → netz_signal_kanaele (versionné)"
+    }
+   ],
+   "ecran": "SignalKanalKarte (Cockpit, Leitung) src/modules/tagesbericht/components/SignalKanalKarte.jsx:111",
+   "bouton": "« Simulieren » puis « Übernehmen » / « Zurücksetzen »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261204200800_netz_signal_kanal.sql:180 (netz_signal_kanal_leitung : tagesbericht_ablauf_konto() = 'leitung', sinon 42501 ; 55000 clé AUS)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204200800_netz_signal_kanal.sql:496",
+     "quoi": "version du canal",
+     "devrait": false
+    }
+   ],
+   "doutes": "Digest refusé tant que le passage de distribution ne tourne pas (signalKanal.js:193).",
+   "ereignis": {
+    "art": "db",
+    "was": "un type de signal fait atteindre le plafond 3 cloches/personne/jour (netz_motor_aktionen, empfaenger_n) ou sonne la nuit",
+    "erkannt": null,
+    "brancher": "compter par signal les cloches du moteur coupées par le plafond et proposer « digest » / heures calmes"
+   },
+   "signal_aus": "version neuve ; le moteur applique le canal à la cloche suivante (supabase/migrations/20261204200800_netz_signal_kanal.sql:691)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/tagesbericht/signalKanal.js:209 (kanalVergleich, 4 semaines)",
+      "supabase/migrations/20261204200800_netz_signal_kanal.sql:691 (netz_signal_kanal_von dans le moteur)"
+     ],
+     "schwelle": "signal du moteur qui touche le plafond ≥ 3 jours sur 7 → digest proposé ; jamais pour une escalade palier ≥ 3 ni pour Lohn/Geld (signalKanal.js:136, 59)",
+     "sichtbar": "version + ligne Mein Zwilling Leitung",
+     "zurueck": "Zurücksetzen (netz_signal_kanal_zurueck)",
+     "brancher": "mesure côté serveur + appel anwenden sous autopilot_tx('netz')"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung règle à la main",
+     "pfad": "src/modules/tagesbericht/components/SignalKanalKarte.jsx:117"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage du signal par la Leitung (granularité : type de signal) ; lui-même n'est gouverné par aucun niveau"
+   }
+  },
+  {
+   "id": "tagesbericht.signalReglerUebernehmen",
+   "titre_de": "Schwellen in Tagen und Priorität eines Signals übernehmen oder zurücksetzen",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingSignalRegler.js:52",
+   "appels": [
+    "src/modules/tagesbericht/zwillingSignalRegler.js:53",
+    "src/modules/tagesbericht/zwillingSignalRegler.js:58"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/SignalReglerTeil.jsx:91",
+    "src/modules/tagesbericht/components/SignalReglerTeil.jsx:103"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_signal_regler_anwenden / _zurueck → netz_signal_regler (paliers en jours, priorité, versionné)"
+    }
+   ],
+   "ecran": "SignalReglerTeil (carte « Einstellung testen ») src/modules/tagesbericht/components/SignalReglerTeil.jsx:85",
+   "bouton": "« Simulieren » puis « Übernehmen » / « Zurücksetzen »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261204200700_netz_signal_regler.sql:135 (tagesbericht_ablauf_konto() = 'leitung', sinon 42501) ; anwenden :326",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204200700_netz_signal_regler.sql:318",
+     "quoi": "version du réglage",
+     "devrait": false
+    }
+   ],
+   "doutes": "Effet réel côté serveur (gardiens TÜV/Führerschein, supabase/migrations/20261204201960_fuhrpark_signal_regler_waechter.sql:57) mais pas dans le Fuhrpark du navigateur (signalRegler.js:48) ; Beleg (Kraftstoff) gesperrt.",
+   "ereignis": {
+    "art": "db",
+    "was": "échéances réelles (netz_signal_regler_lage) : trop d'objets déjà expirés au premier palier ou cloches trop tôt",
+    "erkannt": null,
+    "brancher": "mesurer par signal la part d'échéances dépassées et proposer un palier plus tôt"
+   },
+   "signal_aus": "version neuve ; les gardiens serveur sonnent selon les nouveaux paliers",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/tagesbericht/signalRegler.js:147 (reglerVergleich)",
+      "supabase/migrations/20261204201960_fuhrpark_signal_regler_waechter.sql:57 (gardien TÜV)"
+     ],
+     "schwelle": "> 10 % des objets atteignent l'échéance sans avoir sonné au palier 1 → palier 1 avancé de 7 jours (borné min/max du catalogue)",
+     "sichtbar": "version + cloche Leitung",
+     "zurueck": "Zurücksetzen",
+     "brancher": "mesure côté serveur"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung règle à la main",
+     "pfad": "src/modules/tagesbericht/components/SignalReglerTeil.jsx:91"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage du signal par la Leitung (granularité : type de signal) ; lui-même n'est gouverné par aucun niveau"
+   }
+  },
+  {
+   "id": "tagesbericht.signalSchwelleUebernehmen",
+   "titre_de": "Schwelle (Wartezeit) eines Signals übernehmen oder zurücksetzen",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingSignalSchwelle.js:51",
+   "appels": [
+    "src/modules/tagesbericht/zwillingSignalSchwelle.js:52",
+    "src/modules/tagesbericht/zwillingSignalSchwelle.js:57"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/SignalSchwelleTeil.jsx:89",
+    "src/modules/tagesbericht/components/SignalSchwelleTeil.jsx:103"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_signal_schwelle_anwenden / _zurueck → netz_signal_schwellen (heures, versionné)"
+    }
+   ],
+   "ecran": "SignalSchwelleTeil (carte « Einstellung testen ») src/modules/tagesbericht/components/SignalSchwelleTeil.jsx:83",
+   "bouton": "« Simulieren » puis « Übernehmen » / « Zurücksetzen »",
+   "declencheur": "clic | signal:brouillon signal_schwelle (zwillingEntwurf)",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261204100000_netz_signal_schwelle.sql:116 (tagesbericht_ablauf_konto() = 'leitung', sinon 42501) ; anwenden :147",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204100000_netz_signal_schwelle.sql:139",
+     "quoi": "version de la Schwelle",
+     "devrait": false
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "db",
+    "was": "propositions « starten » d'un signal fermées par signal_weg peu après un départ automatique (faux départs)",
+    "erkannt": null,
+    "brancher": "compter les signal_weg après départ (netz_motor_aktionen) et tendre un brouillon signal_schwelle (zwillingEntwurf.js:17)"
+   },
+   "signal_aus": "version neuve ; le moteur attend N heures avant le départ automatique (supabase/migrations/20261204100000_netz_signal_schwelle.sql:298)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/tagesbericht/signalSchwelle.js:101 (schwelleVergleich)",
+      "supabase/migrations/20261204100000_netz_signal_schwelle.sql:298"
+     ],
+     "schwelle": "≥ 3 faux départs (signal parti < 24 h après le départ) en 4 semaines → Schwelle = médiane de durée du signal, ≤ 168 h ; jamais un niveau monté",
+     "sichtbar": "version + cloche Leitung",
+     "zurueck": "Zurücksetzen",
+     "brancher": "brouillon serveur + application sous autopilot_tx('netz')"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung règle à la main",
+     "pfad": "src/modules/tagesbericht/components/SignalSchwelleTeil.jsx:89"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage du signal par la Leitung (granularité : type de signal) ; lui-même n'est gouverné par aucun niveau"
+   }
+  }
+ ],
+ "techniques": [
+  {
+   "id": "tagesbericht.tech.schriftWahl",
+   "appels": [],
+   "raison": "Police et taille du lecteur en localStorage par appareil (schrift.js:65-75 schriftSchreiben) : préférence d'affichage, aucune valeur métier."
+  }
+ ],
+ "lectures": [
+  {
+   "appels": [
+    "src/modules/tagesbericht/schrittSteuerung.js:112"
+   ],
+   "raison": "RPC netz_schritt_steuerung_lesen : lecture des versions, modèles et classes"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/schrittSteuerung.js:114"
+   ],
+   "raison": "RPC netz_schritt_steuerung_pruefen : simulation serveur, « rien n'est écrit » (commentaire l.113)"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/stufe3Vorschlag.js:103"
+   ],
+   "raison": "RPC netz_stufe3_vorschlag : lecture de la proposition (liste blanche du serveur)"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/stufe3Vorschlag.js:115"
+   ],
+   "raison": "RPC netz_paie_schritt_klassen : lecture de la classe par Ablauf/étape"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/uebergabe.js:78",
+    "src/modules/tagesbericht/uebergabe.js:115"
+   ],
+   "raison": "tagesbericht_uebergabe_lesen / uebergabeRepository.lesen : lecture des fenêtres et notes de soi"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/uebergabeQuittung.js:77",
+    "src/modules/tagesbericht/uebergabeQuittung.js:138"
+   ],
+   "raison": "tagesbericht_uebergabe_quittungen_lesen / quittungRepository.lesen : lecture"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/uebergabeQuittung.js:101",
+    "src/modules/tagesbericht/uebergabeQuittung.js:145"
+   ],
+   "raison": "tagesbericht_rueckgabe_lesen / rueckgabeRepository.lesen : lecture"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/verteilungDienst.js:40"
+   ],
+   "raison": "netz_verteilung_lesen : lecture de la liste fermée et des versions"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/vorratRuhe.js:61"
+   ],
+   "raison": "RPC tagesbericht_vorrat_ruhe : lecture des familles au repos (codes de règle)"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/zielgespraechRepository.js:161",
+    "src/modules/tagesbericht/zielgespraechHooks.js:32"
+   ],
+   "raison": "tagesbericht_zielgespraech_lesen / zielgespraechRepository.lesen : lecture"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/zielgespraechRepository.js:166",
+    "src/modules/tagesbericht/zielgespraechHooks.js:42"
+   ],
+   "raison": "tagesbericht_zielgespraeche_uebersicht / zielgespraechRepository.uebersicht : lecture"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/zwillingEskalation.js:48"
+   ],
+   "raison": "netz_eskalation_lesen : lecture des chaînes"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/zwillingEskalationVerantwortung.js:49"
+   ],
+   "raison": "netz_verantwortung_lesen : lecture"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/zwillingFunktionRegler.js:51"
+   ],
+   "raison": "netz_funktion_last_lesen : lecture"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/zwillingSchrittEnde.js:83"
+   ],
+   "raison": "netz_schritt_ende_meine : lecture de mes étapes ouvertes nées du moteur"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/zwillingSignalKanal.js:50"
+   ],
+   "raison": "netz_signal_kanal_lesen : lecture"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/zwillingSignalRegler.js:48",
+    "src/modules/tagesbericht/zwillingSignalRegler.js:50"
+   ],
+   "raison": "netz_signal_regler_lesen / netz_signal_regler_lage : lectures (catalogue, faits du rejeu)"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/zwillingSignalSchwelle.js:49"
+   ],
+   "raison": "netz_signal_schwellen_lesen : lecture"
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "D2.tagesbericht.uebergabeAbwesenheit",
+   "titre_de": "Übergabe bei Abwesenheit: Notiz schreiben",
+   "schritte": [
+    {
+     "geste": "tagesbericht.uebergabeNotizSchreiben",
+     "profil": "mitarbeiter",
+     "ecran": "Mein Tagesbericht › Übergabe"
+    }
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "fenêtre d'absence posée (tagesbericht_fenster) pour un titulaire qui porte des fonctions",
+    "erkannt": null,
+    "brancher": "ligne « Übergabe-Notiz schreiben » dans komm_autopilot_1214_tb_zusatz"
+   },
+   "endSignal": {
+    "was": "note écrite (tagesbericht_uebergaben, version ≥ 1) lisible par le remplaçant les jours portés",
+    "beleg": "supabase/migrations/20261125320000_tagesbericht_uebergabe.sql:410",
+    "soll": ""
+   },
+   "weiter": [
+    "D2.tagesbericht.uebergabeUebernehmen"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.uebergabeUebernehmen",
+     "wie": "automatisch supabase/migrations/20261214190000_komm_autopilot_1214.sql:333 (tic pg_cron komm-autopilot-1214 :523, toutes les 30 min : la note non quittée devient une ligne de « Übergabe offen »)",
+     "brancher": ""
+    }
+   ],
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « kommunikation » (autopilot_darf('komm', n))",
+    "granularitaet": "domaine",
+    "erbt": "la suite hérite du même domaine kommunikation, règle par geste (komm:quittung_erinnern niveau 2, supabase/migrations/20261214190000_komm_autopilot_1214.sql:110)"
+   },
+   "trous": [
+    "Rien ne déclenche l'écriture de la note quand la fenêtre est posée : brancher une ligne « Übergabe-Notiz schreiben » au titulaire dans komm_autopilot_1214_tb_zusatz (supabase/migrations/20261214190000_komm_autopilot_1214.sql:326)."
+   ]
+  },
+  {
+   "id": "D2.tagesbericht.uebergabeUebernehmen",
+   "titre_de": "Vertretung: Übergabe lesen, bestätigen, Rückgabe schreiben",
+   "schritte": [
+    {
+     "geste": "tagesbericht.uebergabeQuittieren",
+     "profil": "mitarbeiter",
+     "ecran": "Mein Tagesbericht › Für dich"
+    },
+    {
+     "geste": "tagesbericht.rueckgabeSchreiben",
+     "profil": "mitarbeiter",
+     "ecran": "Mein Tagesbericht › Rückgabe"
+    }
+   ],
+   "ereignis": {
+    "art": "signal",
+    "was": "cloche « Funktion X heute zu vertreten » (tagesbericht_uebergabe_glocken) puis « Übergabe offen »",
+    "erkannt": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:142 (komm_autopilot_1214_vertretung appelle tagesbericht_uebergabe_glocken(true))",
+    "brancher": ""
+   },
+   "endSignal": {
+    "was": "Rückgabe écrite (tagesbericht_rueckgaben) : la ligne disparaît et la cloche « Übergabe offen » se retire",
+    "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:397",
+    "soll": "cloche au/à la titulaire « Rückgabe liegt vor »"
+   },
+   "weiter": [],
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « kommunikation »",
+    "granularitaet": "domaine",
+    "erbt": "chaque pas lit sa propre règle komm (quittung_erinnern, rueckgabe_erinnern : niveau 2) dans le même domaine"
+   },
+   "trous": [
+    "La Rückgabe n'est signalée à personne : le/la titulaire de retour ne reçoit aucune cloche (brancher notification_upsert dans tagesbericht_rueckgabe_schreiben, supabase/migrations/20261126230000_tagesbericht_uebergabe_quittung.sql:540).",
+    "L'accusé n'est pas signalé à l'auteur·e de la note (supabase/migrations/20261126230000_tagesbericht_uebergabe_quittung.sql:293)."
+   ]
+  },
+  {
+   "id": "D2.tagesbericht.verteilungAlt",
+   "titre_de": "Verteilung übernehmen (alte Karte, ohne Aufrufer)",
+   "schritte": [
+    {
+     "geste": "tagesbericht.verteilungUebernehmen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.verteilungZuruecksetzen",
+     "profil": "chefin"
+    }
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "aucun : carte retirée"
+   },
+   "endSignal": {
+    "was": "version de la Verteilung",
+    "beleg": null,
+    "soll": "aucun — remplacé par le catalogue du Regler"
+   },
+   "weiter": [],
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "aucun",
+    "granularitaet": "aucune",
+    "erbt": "remplacé par la ligne du catalogue (zwilling_autonomie_setzen, granularité zeile)"
+   },
+   "trous": [
+    "Ablauf isolé : dépôt sans écran (verteilungDienst.js:43, :49) — à retirer ou à rebrancher sur le Regler."
+   ]
+  },
+  {
+   "id": "D2.tagesbericht.zielgespraechPerson",
+   "titre_de": "Zielgespräch: vorbereiten, freigeben, Protokoll bestätigen",
+   "schritte": [
+    {
+     "geste": "tagesbericht.zielgespraechVorbereiten",
+     "profil": "mitarbeiter",
+     "ecran": "Mein Tagesbericht › Mein Zielgespräch"
+    },
+    {
+     "geste": "tagesbericht.zielgespraechBestaetigen",
+     "profil": "mitarbeiter",
+     "ecran": "Mein Tagesbericht › Mein Zielgespräch",
+     "frist": "14 Tage nach gefuehrt_am"
+    }
+   ],
+   "ereignis": {
+    "art": "signal",
+    "was": "cloche « Zielgespräch » à la personne après planen (supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:468) puis après abschliessen (supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:586)",
+    "erkannt": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:468",
+    "brancher": ""
+   },
+   "endSignal": {
+    "was": "status bestaetigt (Entwicklungsziele nés) ou stellungnahme ; cloche GF",
+    "beleg": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:629",
+    "soll": ""
+   },
+   "weiter": [
+    "D2.tagesbericht.zielgespraech",
+    "D2.tagesbericht.zieleFuehren"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.zielgespraech",
+     "wie": "automatisch supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:555 (freigeben → cloche GF) et :629 (réponse → cloche GF)",
+     "brancher": ""
+    },
+    {
+     "ablauf": "D2.tagesbericht.zieleFuehren",
+     "wie": "automatisch supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:599-613 (bestaetigen crée les Entwicklungsziele dans tagesbericht_ziele)",
+     "brancher": ""
+    }
+   ],
+   "stufe_kette": {
+    "regler": "aucun",
+    "granularitaet": "aucune",
+    "erbt": "aucun niveau lu par le Zielgespräch (supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql : aucun appel autopilot_*)"
+   },
+   "trous": [
+    "Frist de 14 jours sans rappel ni signal de fin : brancher une règle komm « zielgespraech_erinnern » (J+7, J+12) et une cloche GF à J+15 « nicht bestätigt » (supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:595)."
+   ]
+  },
+  {
+   "id": "D2.tagesbericht.netzEskalationEinstellen",
+   "titre_de": "Netz einstellen: Eskalation, verantwortliche Funktion, Höchstlast",
+   "schritte": [
+    {
+     "geste": "tagesbericht.eskalationUebernehmen",
+     "profil": "chefin",
+     "ecran": "Tagesberichte · Team › Abläufe › Cockpit",
+     "teile": [
+      [
+       "tagesbericht.eskalationUebernehmen",
+       "tagesbericht.eskalationZuruecksetzen"
+      ],
+      [
+       "tagesbericht.verantwortungUebernehmen",
+       "tagesbericht.verantwortungZuruecksetzen"
+      ],
+      [
+       "tagesbericht.funktionLastUebernehmen",
+       "tagesbericht.funktionLastZuruecksetzen"
+      ]
+     ]
+    },
+    {
+     "geste": "tagesbericht.eskalationZuruecksetzen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.verantwortungUebernehmen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.verantwortungZuruecksetzen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.funktionLastUebernehmen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.funktionLastZuruecksetzen",
+     "profil": "chefin"
+    }
+   ],
+   "ereignis": {
+    "art": "signal",
+    "was": "brouillon proposé par le jumeau (Lernen / Entlastung) tendu par entwurfOeffnen, ou réglage à la main",
+    "erkannt": "src/modules/tagesbericht/zwillingEntwurf.js:52",
+    "brancher": ""
+   },
+   "endSignal": {
+    "was": "réglage versionné que le moteur lit au tic suivant (chaînes : netz_eskalation_ketten ; responsable : netz_verantwortung_empfaenger) — la Höchstlast n'est lue que par le jumeau",
+    "beleg": "supabase/migrations/20261204201950_netz_verantwortung_motor.sql:452",
+    "soll": "faire lire netz_funktion_last_wert par le moteur"
+   },
+   "weiter": [
+    "D2.tagesbericht.ablaufFuehren"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.ablaufFuehren",
+     "wie": "automatisch au tic du moteur (netz_eskalation_ketten supabase/migrations/20261204201910_netz_eskalation_ablauf.sql:36 ; supabase/migrations/20261204201950_netz_verantwortung_motor.sql:452) — planification du tic non versionnée (voir lot tagesbericht2)",
+     "brancher": "versionner le cron du moteur"
+    }
+   ],
+   "stufe_kette": {
+    "regler": "aucun curseur ne gouverne ces réglages ; ils bornent eux-mêmes ce que le Netz fait aux niveaux du domaine « ablaeufe »",
+    "granularitaet": "pas",
+    "erbt": "la chaîne d'escalade est par étape (ablauf#nr), la fonction responsable par Ablauf, la Höchstlast par fonction"
+   },
+   "trous": [
+    "Höchstlast réglée sans effet sur le moteur (supabase/migrations/20261204200900_netz_funktion_last.sql:12-13).",
+    "Aucune cloche aux fonctions dont l'escalade ou la responsabilité change."
+   ]
+  },
+  {
+   "id": "D2.tagesbericht.netzLernen",
+   "titre_de": "Das Netz lernt: Vorschläge aus der Messung als Entwurf öffnen",
+   "schritte": [
+    {
+     "geste": "tagesbericht.eskalationUebernehmen",
+     "profil": "chefin",
+     "ecran": "Tagesberichte · Team › Abläufe › Cockpit › Das Netz lernt",
+     "teile": [
+      [
+       "tagesbericht.eskalationUebernehmen"
+      ],
+      [
+       "tagesbericht.schrittSteuerungUebernehmen"
+      ],
+      [
+       "tagesbericht.netzSteuerungUebernehmen"
+      ]
+     ]
+    },
+    {
+     "geste": "tagesbericht.schrittSteuerungUebernehmen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.netzSteuerungUebernehmen",
+     "profil": "chefin"
+    }
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "mesure netz_messung(30) : étape à ≥ 5 cas dont la médiane dépasse le délai, < 80 % dans le délai, ou fonction en goulot",
+    "erkannt": "src/modules/tagesbericht/zwillingLernen.js:115 (fristVorschlaege) / :135 (eskalationVorschlaege) / zwillingLernenKomplett.js:358 (engpassVorschlaege) — au rendu de la carte seulement",
+    "brancher": "calculer ces propositions côté serveur chaque nuit et poser une ligne Mein Zwilling à la Leitung"
+   },
+   "endSignal": {
+    "was": "brouillon tendu au lot R (entwurfOeffnen) puis version de la Steuerung après « Übernehmen »",
+    "beleg": "src/modules/tagesbericht/zwillingEntwurf.js:52",
+    "soll": ""
+   },
+   "weiter": [
+    "D2.tagesbericht.netzEskalationEinstellen",
+    "D2.tagesbericht.netzSteuern"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.netzEskalationEinstellen",
+     "wie": "automatisch src/modules/tagesbericht/zwillingEntwurf.js:52 (le brouillon « eskalation » ouvre la carte de rejeu, EskalationKetteTeil)",
+     "brancher": ""
+    },
+    {
+     "ablauf": "D2.tagesbericht.netzSteuern",
+     "wie": "automatisch src/modules/tagesbericht/zwillingEntwurf.js:52 (brouillons frist / traeger / stufe vers la Steuerung)",
+     "brancher": ""
+    }
+   ],
+   "stufe_kette": {
+    "regler": "aucun : la carte ne lit aucun niveau ; l'application reste l'Übernehmen de la Leitung",
+    "granularitaet": "pas",
+    "erbt": "le brouillon porte un pas (ablauf#nr) ; le réglage appliqué vaut pour ce pas (Schutz : paie jamais touchée, geld Erinnerung seule, zwillingLernenKomplett.js:16-19)"
+   },
+   "trous": [
+    "Les propositions ne naissent qu'à l'ouverture de la carte : brancher un calcul serveur planifié + signal à la Leitung (niveau 1) et application bornée à niveau 4 du domaine « ablaeufe » (aujourd'hui aucun chemin)."
+   ]
+  },
+  {
+   "id": "D2.tagesbericht.signalWegEinstellen",
+   "titre_de": "Signalweg einstellen: Kanal, Schwellen in Tagen, Wartezeit",
+   "schritte": [
+    {
+     "geste": "tagesbericht.signalKanalUebernehmen",
+     "profil": "chefin",
+     "ecran": "Tagesberichte · Team › Abläufe › Cockpit / Einstellung testen",
+     "teile": [
+      [
+       "tagesbericht.signalKanalUebernehmen"
+      ],
+      [
+       "tagesbericht.signalReglerUebernehmen"
+      ],
+      [
+       "tagesbericht.signalSchwelleUebernehmen"
+      ]
+     ]
+    },
+    {
+     "geste": "tagesbericht.signalReglerUebernehmen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.signalSchwelleUebernehmen",
+     "profil": "chefin"
+    }
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "la Leitung ajuste comment un signal sonne (canal, paliers, attente) après un rejeu de 4 semaines"
+   },
+   "endSignal": {
+    "was": "réglage versionné lu par le moteur (canal supabase/migrations/20261204200800_netz_signal_kanal.sql:691, Schwelle supabase/migrations/20261204100000_netz_signal_schwelle.sql:298) et par les gardiens TÜV/Führerschein (supabase/migrations/20261204201960_fuhrpark_signal_regler_waechter.sql:57)",
+    "beleg": "supabase/migrations/20261204200800_netz_signal_kanal.sql:691",
+    "soll": ""
+   },
+   "weiter": [
+    "D2.tagesbericht.ablaufFuehren"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.ablaufFuehren",
+     "wie": "automatisch au geste suivant du moteur (supabase/migrations/20261204200800_netz_signal_kanal.sql:691 ; supabase/migrations/20261204100000_netz_signal_schwelle.sql:298)",
+     "brancher": ""
+    }
+   ],
+   "stufe_kette": {
+    "regler": "aucun curseur : ces réglages bornent les cloches et les départs automatiques du Netz",
+    "granularitaet": "pas",
+    "erbt": "par type de signal ; la Schwelle ne joue que pour un départ automatique (niveau ≥ 2, signalSchwelle.js:150)"
+   },
+   "trous": [
+    "Fuhrpark du navigateur : réglage des paliers lu sans effet (signalRegler.js:48).",
+    "Aucune mesure ne propose seule un réglage de signal : brancher le comptage des cloches plafonnées et des faux départs."
+   ]
+  },
+  {
+   "id": "D2.tagesbericht.netzStufenEinstellen",
+   "titre_de": "Stufen des Netzes einstellen: Schritt steuern, Alles auf Stufe 3 außer Lohn und Geld",
+   "schritte": [
+    {
+     "geste": "tagesbericht.stufe3VorschlagUebernehmen",
+     "profil": "chefin",
+     "ecran": "Tagesberichte · Team › Abläufe › Steuerung des Netzes",
+     "teile": [
+      [
+       "tagesbericht.stufe3VorschlagUebernehmen",
+       "tagesbericht.stufe3VorschlagZuruecksetzen"
+      ],
+      [
+       "tagesbericht.schrittSteuerungUebernehmen",
+       "tagesbericht.schrittSteuerungZuruecksetzen"
+      ]
+     ]
+    },
+    {
+     "geste": "tagesbericht.stufe3VorschlagZuruecksetzen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.schrittSteuerungUebernehmen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.schrittSteuerungZuruecksetzen",
+     "profil": "chefin"
+    }
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "lignes de netz_motor_stufen sous Stufe 3 hors Lohn/Geld/Kunde/neu, ou étape dont l'ordre / la fin / l'Automatik ne convient plus",
+    "erkannt": "supabase/migrations/20261204200320_netz_stufe3_vorschlag.sql:130 (netz_stufe3_vorschlag, calculé à la lecture)",
+    "brancher": "ligne Mein Zwilling Leitung quand la liste n'est pas vide"
+   },
+   "endSignal": {
+    "was": "nouvelle version des niveaux du Netz (netz_motor_stufen / Steuerung du pas), lue par le moteur au tic suivant",
+    "beleg": "supabase/migrations/20261204200320_netz_stufe3_vorschlag.sql:166",
+    "soll": ""
+   },
+   "weiter": [
+    "D2.tagesbericht.ablaufFuehren",
+    "D2.tagesbericht.netzSteuern"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.ablaufFuehren",
+     "wie": "automatisch au tic du moteur du Netz (niveaux lus par netz_motor_stufe ; planification du tic non versionnée, voir lot tagesbericht2)",
+     "brancher": "versionner le cron du moteur"
+    },
+    {
+     "ablauf": "D2.tagesbericht.netzSteuern",
+     "wie": "rien : même écran, suite à la main",
+     "brancher": ""
+    }
+   ],
+   "stufe_kette": {
+    "regler": "échelle 0–3 du Netz par ligne (ablauf / schritt / signal × aktion), plafonnée par la Schutzkategorie",
+    "granularitaet": "pas",
+    "erbt": "le pas hérite du niveau de l'Ablauf sauf réglage propre (schrittSteuerung.js:179-194) ; Stufe 3 pour tout sauf Lohn/Geld/Kunde/neu (stufe3Vorschlag.js:75-79)"
+   },
+   "trous": [
+    "Aucune cloche aux porteurs dont les étapes passent à Stufe 3 (le Netz agira seul chez eux) : brancher notification_upsert dans netz_stufe3_vorschlag_uebernehmen."
+   ]
+  }
+ ],
+ "doutes": [
+  "Plusieurs écritures de réglage (Kanal, Regler, Schwelle, Stufe 3, Schritt) ont leur bouton dans le lot tagesbericht2 et leur RPC ici : mêmes ids que ausloeser_fremd de tagesbericht2, fusionnés à l'assemblage.",
+  "verteilungDienst.js / zwillingVerteilung.js : la carte « Verteilung übernehmen » n'est plus montée (verteilungHier sans appelant) ; écritures orphelines gardées en gestes pour la trace.",
+  "Profil mitarbeiter retenu pour Übergabe / Rückgabe / Zielgespräch côté personne : geste d'un compte bureau sur lui-même (règle de la consigne).",
+  "Les gestes GF du Zielgespräch (planen, verschieben, Protokoll, Termin) sont enchaînés dans l'Ablauf D2.tagesbericht.zielgespraech du lot tagesbericht2 ; ce lot y renvoie par weiter depuis D2.tagesbericht.zielgespraechPerson. netzSchrittErledigt est dans D2.tagesbericht.netzSchrittErledigen (tagesbericht2)."
+ ],
+ "bugs": [
+  "src/modules/tagesbericht/verteilungDienst.js:43 — écriture netz_verteilung_uebernehmen sans aucun appelant dans l'app (carte retirée R214) : code mort qui écrit encore s'il est rebranché.",
+  "src/modules/tagesbericht/zwillingVerteilung.js:29 — verteilungHier n'est monté par aucun écran (git grep) : la garde et la simulation vivent sans carte."
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "wo": "src/modules/tagesbericht/signalRegler.js:48",
+   "fall": "gelesen ohne Wirkung",
+   "betrifft": [
+    "tagesbericht.signalReglerUebernehmen",
+    "Fuhrpark (avertissements TÜV/Führerschein du navigateur)"
+   ],
+   "brancher": "faire lire netz_signal_regler par les avertissements du Fuhrpark dans le navigateur (aujourd'hui valeurs standard), comme les gardiens serveur 20261204201960"
+  },
+  {
+   "wo": "src/modules/tagesbericht/signalRegler.js:40",
+   "fall": "nicht gelesen",
+   "betrifft": [
+    "signal beleg_fehlt (Kraftstoff)"
+   ],
+   "brancher": "faire lire le réglage par le module Kraftstoff (reste 3/7/14 jours) puis lever gesperrt_grund kraftstoff_geld"
+  },
+  {
+   "wo": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:110-111 (komm:quittung_erinnern / komm:rueckgabe_erinnern, niveau requis 2)",
+   "fall": "gelesen ohne Wirkung",
+   "betrifft": [
+    "tagesbericht.uebergabeQuittieren",
+    "tagesbericht.rueckgabeSchreiben"
+   ],
+   "brancher": "au-delà de 2, rien de plus : poser un accusé / un brouillon de Rückgabe prêt à valider (3) puis envoyé seul (4) ; aujourd'hui « l'accusé et le texte restent humains » (supabase/migrations/20261214190000_komm_autopilot_1214.sql:41)"
+  },
+  {
+   "wo": "src/modules/tagesbericht/verteilungDienst.js:43",
+   "fall": "nur Schirm",
+   "betrifft": [
+    "tagesbericht.verteilungUebernehmen",
+    "tagesbericht.verteilungZuruecksetzen"
+   ],
+   "brancher": "carte retirée : retirer le dépôt (réglage désormais par ligne du catalogue)"
+  },
+  {
+   "wo": "src/modules/tagesbericht/wasWaereKomplett.js:18 (option kapazitaet { funktionId: n })",
+   "fall": "nicht gelesen",
+   "betrifft": [
+    "Höchstlast je Funktion",
+    "D2.tagesbericht.ablaufFuehren"
+   ],
+   "brancher": "fournir la Höchstlast réglée (netz_funktion_last_wert) à kapazitaet dans la carte, et au moteur pour reporter l'étape (voir lot tagesbericht1, FunktionReglerKarte)"
+  },
+  {
+   "wo": "src/modules/tagesbericht/zwillingFunktionRegler.js:54 (netz_funktion_last_anwenden)",
+   "fall": "gelesen ohne Wirkung",
+   "betrifft": [
+    "tagesbericht.funktionLastUebernehmen",
+    "tagesbericht.funktionLastZuruecksetzen",
+    "D2.tagesbericht.netzEskalationEinstellen"
+   ],
+   "brancher": "lecture netz_funktion_last_wert (supabase/migrations/20261204200900_netz_funktion_last.sql:115) par le moteur du Netz avant d'ouvrir une étape ; aujourd'hui seul le jumeau la lit (supabase/migrations/20261204200900_netz_funktion_last.sql:12-13)"
+  }
+ ],
+ "schutz": [
+  {
+   "was": "Einstufung d'un pas : jamais sous le Schutz actuel (paie rang 3, geld/kunde rang 2) ; « frei » exige confirmation",
+   "beleg": "src/modules/tagesbericht/schrittSteuerung.js:154"
+  },
+  {
+   "was": "Automatik d'un pas : plafond 0 pour la paie, 1 pour un élément protégé, sinon 3",
+   "beleg": "src/modules/tagesbericht/schrittSteuerung.js:181"
+  },
+  {
+   "was": "Escalade vers Leitung/GF (erinnern palier ≥ 3) sonne toujours, quel que soit le canal",
+   "beleg": "src/modules/tagesbericht/signalKanal.js:136"
+  },
+  {
+   "was": "Plafonds des cloches inchangés par le canal (3 par personne et jour, 10 par passage)",
+   "beleg": "src/modules/tagesbericht/signalKanal.js:245"
+  },
+  {
+   "was": "Une Schwelle ne monte jamais un niveau ; ne joue que pour un départ automatique (niveau ≥ 2), paie/geld ≤ 1",
+   "beleg": "src/modules/tagesbericht/signalSchwelle.js:150"
+  },
+  {
+   "was": "Stufe 3 pour tout sauf Lohn et Geld : Lohn, Geld, Kunde, neu (non classé) restent à 1, « aus » reste 0",
+   "beleg": "src/modules/tagesbericht/stufe3Vorschlag.js:75"
+  },
+  {
+   "was": "Tant que netz:paie_schritt_1204 est AUS, un Ablauf qui contient une étape Lohn reste entièrement à Stufe 1",
+   "beleg": "src/modules/tagesbericht/stufe3Vorschlag.js:72"
+  },
+  {
+   "was": "Pas de reprise sans simulation annoncée (refus local et 55000 serveur)",
+   "beleg": "src/modules/tagesbericht/stufe3Vorschlag.js:106"
+  },
+  {
+   "was": "Week-end et fériés RP : aucun remplaçant appelé, rien d'« ungedeckt » signalé",
+   "beleg": "src/modules/tagesbericht/traegerAm.js:196"
+  },
+  {
+   "was": "« Übergabe offen » seulement les jours ouvrés entre 7 et 19 h, une cloche vivante par personne, relancée au plus une fois par jour",
+   "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:446"
+  },
+  {
+   "was": "Aucun motif d'absence dans la note ni dans la Rückgabe (champs filtrés)",
+   "beleg": "src/modules/tagesbericht/uebergabeQuittung.js:88"
+  },
+  {
+   "was": "Aucun code de règle de paie n'entre dans la réserve KW ni dans les signaux (liste fermée + fragments)",
+   "beleg": "src/modules/tagesbericht/vorrat.js:99"
+  },
+  {
+   "was": "C4 : la cloche TÜV à la Leitung ne se tait qu'au palier 30 jours, jamais à 60, 7 ni expiré ; beleg_fehlt jamais tu",
+   "beleg": "src/modules/tagesbericht/vorratRuhe.js:45"
+  },
+  {
+   "was": "Escalade vers vertretung / gf retirée pour toute étape d'un Ablauf non « frei » (juge netz_reglage_schutz)",
+   "beleg": "supabase/migrations/20261204201910_netz_eskalation_ablauf.sql:75"
+  },
+  {
+   "was": "Le brouillon du jumeau n'est jamais appliqué seul : seule « Übernehmen » de la Leitung écrit",
+   "beleg": "src/modules/tagesbericht/zwillingEntwurf.js:3-7"
+  },
+  {
+   "was": "Un Ablauf classé paie n'est jamais touché par une proposition du jumeau (ni délai, ni escalade, ni déplacement)",
+   "beleg": "src/modules/tagesbericht/zwillingLernenKomplett.js:189"
+  },
+  {
+   "was": "Aucune étape déplacée depuis ou vers une fonction Lohn/Geld ; déplacement seulement si l'Einstufung dit « frei » pour l'Ablauf ET l'étape",
+   "beleg": "src/modules/tagesbericht/zwillingLernenKomplett.js:223-225"
+  },
+  {
+   "was": "Étape Lohn/Geld : escalade limitée au 1er palier (Erinnerung)",
+   "beleg": "src/modules/tagesbericht/zwillingLernen.js:145"
+  }
+ ],
+ "stufen_befunde": [
+  "Le pas d'un Ablauf porte son propre niveau par action (Automatik 0–3) réglé par SchrittSteuerung via netz_steuerung_anwenden, plafonné paie 0 / protégé 1 / sinon 3 (schrittSteuerung.js:181-191) : granularité « pas » sous le domaine netz, en plus de selbststaendigkeit_bereich « ablaeufe ».",
+  "L'Einstufung « frei » d'un élément le fait courir à Stufe 3 sans proposition ni question (schrittSteuerung.js:56) : c'est un 3 « automatique » côté Netz, différent du 3 « nach Ja » de la référence (stand.js:98).",
+  "La Schwelle d'un signal ne vaut que pour un départ automatique (niveau ≥ 2) du moteur (signalSchwelle.js:3-6, 150) : le niveau 2 du Netz démarre déjà seul sous Schwelle, ce qui corrige la référence netz « 2 = Vorschlag ».",
+  "Le Netz a une échelle 0–3 par ligne (ablauf / schritt / signal × aktion) dans netz_motor_stufen ; la décision « Stufe 3 für alle Abläufe, Lohn Stufe 1 » se pose par netz_stufe3_vorschlag_uebernehmen (stufe3Vorschlag.js:2-10, 107) : c'est un second curseur, distinct de selbststaendigkeit_bereich « ablaeufe ».",
+  "Le texte de la carte (stufe3Vorschlag.js:40, 75-77) met Geld et Kunde à Stufe 1 côté Netz, alors que le plafond de la référence pour le domaine geld (clé AUS) est 3 (autopilot_autonomie.sql:117-124) : deux plafonds différents pour l'argent selon le curseur.",
+  "Un domaine « komm » (bereich kommunikation) existe et est réellement lu : komm_autopilot_1214_regel_an(id) appelle autopilot_darf('komm', niveau requis) (supabase/migrations/20261214190000_komm_autopilot_1214.sql:120-131) ; niveaux requis fixés par geste : vertretung_glocke 2, glocke_erloeschen 2, weitergabe_erinnern 3, weitergabe_abwesend 4, weitergabe_uebernehmen 4, quittung_erinnern 2, rueckgabe_erinnern 2 (supabase/migrations/20261214190000_komm_autopilot_1214.sql:101-112). Il manque à d2-stufen-referenz.json › domaenen.",
+  "Le tic komm-autopilot-1214 (pg_cron '11,41 * * * *', supabase/migrations/20261214190000_komm_autopilot_1214.sql:523) appelle enfin tagesbericht_uebergabe_glocken(true), qu'aucun cron n'appelait (supabase/migrations/20261214190000_komm_autopilot_1214.sql:18) : la cloche « Funktion heute zu vertreten » et « ungedeckt » à la Leitung partent seules à niveau ≥ 2.",
+  "Le repos des cloches C4 (vorratRuhe.js:39-49) est un réglage de signal par clé, appliqué dans le navigateur seulement : il ne lit aucun niveau d'autonomie (domaine keiner) et ne touche pas les familles menées par le serveur (vorratRuhe.js:17).",
+  "Le jumeau sait déjà calculer, pour une absence, les étapes bloquées faute de titulaire et de Vertretung (wasWaereKomplett.js:84-129, 449-535), mais seulement dans la carte « Was wäre, wenn? » au clic : aucun niveau ne le fait tourner seul. Branchement : appel quotidien côté serveur sur les fenêtres d'absence posées, cloche Leitung à niveau 1, proposition de Vertretung à 2.",
+  "Le Zielgespräch (supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql) ne lit aucun niveau : ses cloches partent au geste (468, 507, 555, 586, 629), et rien ne tourne sur échéance. Il relève du bereich « kommunikation » sans y être branché.",
+  "Le niveau 2 « Vorschlagen » du Netz a un vrai chemin pour les réglages : entwurfNeu / entwurfOeffnen (zwillingEntwurf.js:35-57) tend un brouillon chiffré (frist, traeger, stufe, eskalation, signal_schwelle) à la carte de rejeu ; le niveau 3 (« nach Ja ») est l'Übernehmen de la Leitung ; aucun niveau 4 n'applique un réglage seul.",
+  "netzSchrittErledigt : la fermeture sur condition de fin est réellement automatique côté serveur (supabase/migrations/20261204201990_netz_schritt_ende_greffe.sql:298), ce qui donne un vrai niveau 4 « agit seul » au domaine netz pour la fin d'étape ; le niveau 1 est le clic « Erledigt » (zwillingSchrittEnde.js:71).",
+  "Le jumeau détecte les écarts mesurés (zwillingLernen.js:115-153, zwillingLernenKomplett.js:358-423) mais seulement au rendu de la carte Leitung : la référence netz « 2 = Vorschlag » n'a pas de déclencheur autonome."
+ ],
+ "gestes_hors_extracteur": []
+}

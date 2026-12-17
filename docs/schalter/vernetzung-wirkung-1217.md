@@ -1,0 +1,29 @@
+# vernetzung:wirkung_<domaine>_1217
+
+**Clés** (une par domaine, chacune = "an" dans `read_from`) : `vernetzung:wirkung_verw_1217`, `vernetzung:wirkung_plan_1217`, `vernetzung:wirkung_terrain_1217`, `vernetzung:wirkung_ln_1217`, `vernetzung:wirkung_projekte_1217`, `vernetzung:wirkung_res_1217`, `vernetzung:wirkung_komm_1217`, `vernetzung:wirkung_netz_1217`, `vernetzung:wirkung_geld_1217` et `vernetzung:wirkung_notation_1217`.
+- Chacune agit **avec** la maîtresse `concept:vernetzung_1217` et la clé des exécuteurs `vernetzung:ausfuehrer_1217` (V5).
+- Toutes sont AUS par défaut.
+- La paie n'a pas de clé ici : son lot est V11.
+- Lots V6.* de la VERNETZUNG (`docs/ablaeufe-1217/VERNETZUNG.md` ④).
+
+**Socle (V6, commun)** :
+- **Client** : `src/lib/vernetzung/lauf.js`, le lanceur commun.
+  - Un « Auslöser » réutilise la reconnaissance déjà écrite par le module et rend les faits ; chaque fait passe par `stufeHandeln` (V5), qui agit selon le niveau réglé.
+  - Les fichiers de branchement (`src/lib/vernetzung/wirkung/<domaine>.js`) ne sont **chargés que sous leur clé** (import dynamique).
+  - Le passage se fait à l'ouverture de « Mein Zwilling », avant l'exécution des ordres échus.
+  - Sources : le domaine de chaque Ablauf (`domaenen.gen.js`) et le niveau de l'autopilote tel que le client le connaît.
+- **Serveur** : migration ÉCRITE et GÉNÉRÉE `20261217120500_vernetzung_wirkung.sql`, avec son inverse (`scripts/vernetzung/wirkung-bauen.mjs`, `--check`).
+  - Table `zwilling_ablauf_domaene` : 700 Abläufe et leur domaine.
+  - `vernetzung_wirkung_an(domaine)`.
+  - `zwilling_auftrag_anlegen` est redéfinie : un ordre pour un Ablauf du catalogue exige la clé de son domaine (55000), et le niveau est revérifié **avec** le domaine.
+
+**Branchements livrés** :
+- **V6.verw.1a** (`src/lib/vernetzung/wirkung/verw.js`) : les Abweichungen (registre `nichtkonformitaeten.js`), soit 6 Abläufe, 11 gestes (un par pas de la dissection) et 8 déclencheurs. Le tableau des plafonds est en tête du fichier. Ce qui reste humain par nature (Erklärung, Meldung du Mitarbeiter) est plafonné à 1, et c'est dit.
+- **V6.verw.1b** (`src/lib/vernetzung/wirkung/verwAudit.js`, enregistré par `verw.js`) : l'Audit-Mappe et le Nachfassen du QM, soit 2 Abläufe, 8 gestes et 5 déclencheurs. Au plus « nach Ja » : Korrektur zuweisen, erledigt melden, Mappe zurückziehen, Nachfassen. Anlegen, Umfang et Befund sont plafonnés à 1, avec leur raison dite.
+- **V6.verw.1c** (`src/lib/vernetzung/wirkung/verwUnfall.js`) : l'Arbeitsunfall, soit 2 Abläufe, 4 gestes et 3 déclencheurs. Aucune donnée de santé dans un brouillon. Après le Ja : Verbandbuch « bearbeitet » et Abweichung eröffnen. La décision BG n'est jamais posée par le Zwilling.
+
+**Retour en arrière** :
+- clé du domaine absente → son fichier n'est pas chargé, rien n'est lu ;
+- l'inverse rend le corps V5 de `zwilling_auftrag_anlegen`. La table reste.
+
+**Bancs** (UTC et Europe/Berlin) : `src/lib/vernetzung/__tests__/wirkung-verw-1a.test.js` et `wirkung-v6-pglite.test.js`.

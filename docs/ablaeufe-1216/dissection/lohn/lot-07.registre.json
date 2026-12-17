@@ -1,0 +1,729 @@
+{
+ "fichiers": {
+  "supabase/migrations/20261113432850_a2m_reprise_mineurs.sql": {
+   "lignes": 1143,
+   "tranches": [
+    [
+     1,
+     40,
+     "Kopfkommentar M2.a2: Korrekturen R1-R4/09/10 an einmaligen KV-Uebernahmen (nur service_role, kein Schirm). Beginn reprise_lohn_buero_aus_kv(p_prefix), security definer, kein Ereignis, kein Niveau: historischer Datenumzug."
+    ],
+    [
+     41,
+     90,
+     "Setzt josan.intern=on; uebertraegt state:lohn nach lohn_abrechnungen, state:lohnabschluss nach lohn_abrechnungsstand (abgerechnet true bei String-ts), state:lohnkonfig (4 Schluessel) nach lohn_konfig; jeweils on conflict(source_key) do nothing, zaehlt Zeilen."
+    ],
+    [
+     91,
+     184,
+     "state:lohnsaetze in fuenf Tariftabellen: lohn_stundensaetze (grundlohn mit R1 Komma->Punkt, funktionssatz, eigener_zusatz), lohn_funktionszusaetze, lohn_zuschlagsregeln, lohn_feiertage, lohn_vma_regeln (Default 14 EUR/8 Std). Bug-Rest: funktionssatz/zusatz-Regex akzeptiert weiterhin kein Komma, Werte mit Komma fallen still weg."
+    ],
+    [
+     185,
+     281,
+     "state:lohnfreigabe nach lohn_freigaben (Grund 'nicht erfasst' statt erfunden), state:lohnklaerung nach lohn_klaerungsfaelle, state:lohnexporte.items nach lohn_exporte (nur Typen DATEV/CSV/PDF/Excel/Nachweis/Verlauf) und nachtraegliche Verkettung ersetzt_durch per update."
+    ],
+    [
+     282,
+     347,
+     "state:nachweis nach lohn_nachweis_azk; state:bueroabschluss nach buero_monatsabschluss mit R2 (geschlossen ohne Foto geht OFFEN rein, Zaehlerzeile buero_monatsabschluss_ohne_foto_offen) und buero_abschluss_verlauf. Kein Signal, keine Glocke, kein Profil ausser service_role."
+    ],
+    [
+     348,
+     409,
+     "state:buerokonfig nach buero_konditionen (gueltig_ab 1970-01), state:buero nach buero_zeiten inkl. Papierkorb und Rueckgabe-Grund; setzt josan.intern zurueck. revoke all von public/anon/authenticated (kein expliziter grant an service_role in dieser Datei)."
+    ],
+    [
+     410,
+     522,
+     "reprise_durchfuehrung_aus_kv: state:durchfuehrung nach durchfuehrung_befunde (MA per source_key), state:elkontrolle nach einsatz_kontrollen, state:ist nach ist_zeiten, jeweils upsert ueber Positionsschluessel. Lohnrelevante Rohdaten (Ist/Durchfuehrung), aber reiner Umzug ohne Niveau."
+    ],
+    [
+     523,
+     611,
+     "state:anwesen geteilt: anwesenheit_befunde (sakra/einsatzleitung) und anwesenheit_selbstmeldungen mit R3 (Namensverknuepfung nur bei eindeutigem Namen, Rejeu setzt mitarbeiter_id/schicht_id/kv_rest neu); zaehlt unlesbare Schluessel; grant execute nur service_role."
+    ],
+    [
+     612,
+     760,
+     "reprise_material_aus_kv: Garde gegen doppelte Artikelnamen (23505), uebernimmt material_katalog und material_bewegungen; R4: unbekannter Typ wird nicht mehr zu ausgabe erfunden. Kein Lohnbezug ausser Materialverlust spaeter."
+    ],
+    [
+     761,
+     860,
+     "R4-Zaehler bewegungen_ohne_artikel/typ_unbekannt; Uebernahme material_rueckgaben (MA per Name, ohne Eindeutigkeitspruefung), vorschlag_entscheidungen, qr_kategorien, material_journal, Tombstones; grant nur service_role. Restbug: Rueckgaben verknuepfen MA per Name ohne R3-Eindeutigkeit."
+    ],
+    [
+     861,
+     929,
+     "Greffe 09 auf uebernahme_plan_woche per pg_get_functiondef und sechs exakten Mustern: sammelt geschriebene Schluessel und verweigert (P0001) den Lauf, wenn Wochenzeilen nicht mehr im KV stehen; kein DELETE; Marke verhindert Doppelgreffe."
+    ],
+    [
+     930,
+     1072,
+     "uebernahme_verwaltung: urlaub_freigaben, ma_funktionen, psa_artikel (inkl. Papierkorb), psa_bestellungen, urlaub_konto und urlaub_buchungen; Korrektur 10: n_ub wird addiert statt ueberschrieben. Urlaubskonto ist lohnrelevant (Urlaubsentgelt), nur Umzug."
+    ],
+    [
+     1073,
+     1143,
+     "uebernahme_antraege: Urlaub/Krank nach presence inkl. abzug_monat/abzug_betrag (Lohnabzug-Felder), unbekannter MA wird gezaehlt statt erzwungen; Korrektur 10: Rejeu zaehlt schon_uebernommen. Gespraech/sonstige bleiben fuer Folgemigration gezaehlt."
+    ]
+   ]
+  },
+  "supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql": {
+   "lignes": 94,
+   "tranches": [
+    [
+     1,
+     47,
+     "Kopf T41 ST-12: Lesetuer lohnkosten_je_baustelle(p_monat,p_demo) liefert Lohnkosten je Baustelle/Monat aus der Foto-Kachel state:lohnkosten; Schalter read_from statistik:lohnkosten_server (Standard AUS); stable security definer, nur Lesen, keine Paie-Berechnung."
+    ],
+    [
+     48,
+     94,
+     "Prueft Schalter (AUS = null Zeilen, z.48), Monatsformat (22023), Recht personalkosten.select oder lohn.select (42501, z.57), liest state:lohnkosten oder demo:-Kachel, parst JSON (22P02) und gibt je Schluessel ohne '_' summe_ct gerundet plus _ts zurueck; grant authenticated/service_role. Kein Ereignis, kein Signal, schreibt nichts."
+    ]
+   ]
+  },
+  "supabase/migrations/20261113433315_p49_lohneinstellungen.sql": {
+   "lignes": 212,
+   "tranches": [
+    [
+     1,
+     53,
+     "Kopf P49 Lohn-Einstellungen v1-v4: neues Recht lohn.einstellungen_pflegen, neue Kachel state:lohneinstellungen (datierte Versionen, nur anfuegen), Garde-Trigger; Rueckweg ohne DELETE. Clientseitiger Schalter lohn:einstellungen (AUS) wird hier nur erwaehnt, nicht gelesen."
+    ],
+    [
+     54,
+     90,
+     "Legt Recht lohn.einstellungen_pflegen im rechte_katalog an (Standard master+lohn, master unentziehbar), vergibt es beim ersten Lauf an Rollen lohn und administrator; Lesematrix lohn.select und Schreibmatrix Bereich lohn fuer state:lohneinstellungen. Profil = lohn."
+    ],
+    [
+     91,
+     147,
+     "lohneinstellungen_garde (security definer): service_role/ohne JWT passiert (System-Schreiber frei), Schluesselumbenennung 42501, Master-Ausnahme via _dispo_dispomsgs_master_weg, sonst Recht lohn.einstellungen_pflegen pflicht; liest Alt-Liste auch bei INSERT (Upsert), Wert muss Liste sein, Nicht-Master darf nicht kuerzen."
+    ],
+    [
+     148,
+     189,
+     "Nicht-Master: bestehende Versionen unveraenderlich; fuer jede beruehrte (Master) bzw. neue Version Pflichtfelder schluessel/gueltigAb/grund und Sperre, wenn ein Monat zwischen gueltigAb und heute (max. 24 Monate) per lohnmonat_geschlossen geschlossen ist (Schutz Monat zu, hint lohneinstellungen_monat_zu). Bedingung z.178 greatest(v_m,v_heute) ist immer wahr, unschaedlich."
+    ],
+    [
+     190,
+     212,
+     "revoke der Garde-Funktion, zwei Trigger trg_17 (BEFORE UPDATE auf neue oder alte Schluessel, BEFORE INSERT), danach dokumente_probe_wachen_angleichen fuer die Sonde. Kein Signal, keine Glocke, kein Autonomie-Niveau: reine Schreibgarde fuer menschliche Eingabe."
+    ]
+   ]
+  },
+  "supabase/migrations/20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql": {
+   "lignes": 208,
+   "tranches": [
+    [
+     1,
+     54,
+     "Kopf LOHN 18.11 (M6): Monatssperre serverseitig fuer state:conf2 (Bestaetigung) und state:durchfuehrung sowie Tabelle zuweisungen; Schalter lohn_monat_zu_conf2_ds_an liest read_from lohn:monat_zu_conf2_durchfuehrung_1118 (Standard AUS, z.47). grant authenticated/service_role."
+    ],
+    [
+     55,
+     103,
+     "lohn_schicht_tag(p_wk,p_sk,p_vor): berechnet Schichttag = Montag aus plan:week:<tag>.monday (Europe/Berlin) oder aus Tag-Format dd.mm-dd.mm.yy bzw. ISO, plus t<d>; null bei Unlesbarkeit. Nur service_role ausfuehrbar, reine Hilfsfunktion ohne Schreiben."
+    ],
+    [
+     104,
+     163,
+     "lohn_monat_conf2_ds_garde: bei Schalter AN und Konto-Claims (nicht service_role, nicht ohne JWT) vergleicht alte/neue KV-Werte je Woche_MA und je Schicht und wirft 42501 'Monat ist abgeschlossen', wenn lohnmonat_geschlossen fuer den Schichtmonat. Unlesbarer Wert passiert still (z.128). System-/Cron-Schreiber sind ausgenommen: Zwilling als system umginge die Sperre."
+    ],
+    [
+     164,
+     208,
+     "lohn_monat_zuweisung_garde auf zuweisungen (RPC-Weg schicht_bestaetigen/ablehnen): gleicher Schalter, pg_trigger_depth()>1 passiert (induzierte Schreibungen), nur Aenderung der Bestaetigungsspalten wird gerichtet, Datum aus schichten.datum alt/neu, 42501 bei geschlossenem Monat; Trigger trg_17_lohn_monat_zuweisung BEFORE INSERT OR UPDATE. Demo-Praefix wird hier nicht beachtet ('' fest)."
+    ]
+   ]
+  },
+  "supabase/migrations/20261118140500_lohn_monat_zuweisung_garde_induit.sql": {
+   "lignes": 58,
+   "tranches": [
+    [
+     1,
+     20,
+     "Kopf LOHN 18.11 R-a: entfernt den Freipass fuer induzierte Schreibungen (pg_trigger_depth>1), weil eine genehmigte Abwesenheit (presence_genehmigt_pruefen) sonst eine gruene Schicht eines geschlossenen Monats auf pendeln setzen konnte. Gleicher Schalter lohn:monat_zu_conf2_durchfuehrung_1118."
+    ],
+    [
+     21,
+     58,
+     "Neue lohn_monat_zuweisung_garde ohne Tiefen-Freipass: Schalter, Konto-Claims (system/service_role passiert weiterhin), Diff der Bestaetigungsspalten, Datum neue und alte Schicht, 42501 bei lohnmonat_geschlossen. Trigger unveraendert. Schutz Monat-zu fuer Bestaetigung, wirkt nicht auf Zwilling als system."
+    ]
+   ]
+  },
+  "supabase/migrations/20261118150000_lohn_sakra_zeitbefunde_server.sql": {
+   "lignes": 156,
+   "tranches": [
+    [
+     1,
+     58,
+     "Kopf HOTFIX M6: MA-Konto bekam ueber app_state_eigen_lesen alle Zeitbefunde der Kollegen (ohne Cents); Schalter lohn_sakra_zb_an liest read_from lohn:sakra_zeitbefunde_server_1118 (Standard AUS, z.53). Datenschutz-Lesefilter, kein Schreiben, kein Ablauf."
+    ],
+    [
+     59,
+     76,
+     "lohn_sakra_zb_spec: fuegt unter AN fuer state:zeitbefunde zur Laufzeit eine Spec-Part 'ma' (projektor zeitbefunde, ohne-Regeln) hinzu, ohne die Spec-Zeile zu aendern; nur service_role ausfuehrbar."
+    ],
+    [
+     77,
+     123,
+     "lohn_sakra_zb_sicht: MA sieht eigene Eintraege vollstaendig (Identitaet nur per Name via app_state_ma_namensschluessel, nie maId), Team-Eintraege (app_state_ma_zelle_eigen am Block-Tag) reduziert auf sid/tag/name/ort/kanal und Korrektur-Minuten; nichts sonst. Identitaet per Name ist fragil bei Namensgleichheit."
+    ],
+    [
+     124,
+     156,
+     "Greffe-Block: patcht app_state_eigen_spec_von (umhuellt kraftstoff_ma_doppel_spec) und app_state_ma_zeitbefunde_sicht (neuer when-Zweig vor p_wert is null) per pg_get_functiondef, Motiv genau einmal, Marke fuer Rejeu. Kein Signal, kein Profilrecht ausser Lesen MA."
+    ]
+   ]
+  },
+  "supabase/migrations/20261118150100_lohn_sakra_zeitbefunde_tempo.sql": {
+   "lignes": 111,
+   "tranches": [
+    [
+     1,
+     56,
+     "Kopf R9-D Tempo und neue lohn_sakra_zb_zellen(p_tag,p_name): liest plan:week:<tag> einmal (ohne demo:-Praefix), liefert Zellen bi:d, in denen der Name (Spalte 2 sonst 1, normalisiert) geplant ist, mit notwendigem Vorfilter auf das erste Namenswort; nur service_role."
+    ],
+    [
+     57,
+     111,
+     "lohn_sakra_zb_sicht neu mit materialisierten CTEs: Zellen je weekTag einmal, eigen/team je Eintrag einmal, gleiche reduzierte Teamansicht wie 150000. Ausgabe byte-identisch laut Kopf. Reiner Lesefilter fuer MA-Profil, kein Ablauf, kein Niveau; Demo-Mandant liest echte Planwoche (Bug-Verdacht)."
+    ]
+   ]
+  },
+  "supabase/migrations/20261118150200_lohn_sakra_zb_korrektur.sql": {
+   "lignes": 76,
+   "tranches": [
+    [
+     1,
+     20,
+     "Kopf Korrektur 18.11: zwei Sicherheitsluecken der Sakra-Sicht: leerer Name machte namenlose Eintraege zu eigenen (vollstaendig sichtbar), R-z2 Schluessel |p:<eigener Name> bei fremdem person.name gab fremde Eintraege ganz frei."
+    ],
+    [
+     21,
+     76,
+     "lohn_sakra_zb_sicht erneut: nullif(btrim(p_name)) liefert {} bei leerem Namen (z.31), Schluesselteil |p: entscheidet nur, wenn person.name leer ist (z.42); sonst gleicher Koerper wie 150100. grant nur service_role. Datenschutzfilter, kein Schreiben."
+    ]
+   ]
+  },
+  "supabase/migrations/20261118150300_lohn_sakra_zb_ma_id.sql": {
+   "lignes": 193,
+   "tranches": [
+    [
+     1,
+     72,
+     "Kopf ma_id-Ticket und Schalter lohn_zb_ma_id_an (read_from lohn:zb_ma_id_1118, Standard AUS, z.34; auch vom Client gelesen); lohn_zb_name_eindeutig zaehlt Fiches gleichen Namens in app:stammdaten und Tabelle mitarbeiter (Duplikate ueber ma_von_source ausgeschlossen), Fehler = ambig = verstecken."
+    ],
+    [
+     73,
+     106,
+     "lohn_sakra_zb_zellen_id(tag,ma_id,name): Zellen der Planwoche, deren effektiver maId (Index 5 bzw. 4 der Zelle) gleich dem MA ist, sonst per eindeutigem Namen; nur service_role. Liest plan:week ohne demo:-Praefix."
+    ],
+    [
+     107,
+     173,
+     "lohn_sakra_zb_sicht_id: Eintrag mit person.maId gehoert dem MA nur bei gleichem ma_id; ohne maId Namensregel von 150200, aber nur bei eindeutigem Namen; Team reduziert wie zuvor; revoke auf alte und neue Sicht, grant service_role. Lesefilter MA, kein Schreiben."
+    ],
+    [
+     174,
+     193,
+     "Greffe in app_state_ma_zeitbefunde_sicht: unter lohn_zb_ma_id_an wird sicht_id statt sicht gerufen, Motiv genau einmal, Marke. Kein Ereignis, keine Glocke; die maId-Befuellung macht der Client (zeitbefund/repository.js zusatzSchreiben), hier nur Lesen."
+    ]
+   ]
+  },
+  "supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql": {
+   "lignes": 127,
+   "tranches": [
+    [
+     1,
+     49,
+     "Kopf HOTFIX M6: MA konnte fremde Zeitbefund-Eintraege seines Block-Tags umbenennen und so den Abrechnungsanteil eines Kollegen (Repli ohne sid, Name+Tag+Zelle) auf die eigene Paie ziehen. Neuer Schalter lohn_zb_fremd_an (read_from lohn:zb_fremd_schreiben_1118, Standard AUS, z.42)."
+    ],
+    [
+     50,
+     68,
+     "lohn_zb_fremd_rest(p): immutable Hilfsfunktion, entfernt ts sowie quellen.praesenz/ist, normalisiert person.name-Leerzeichen und streicht leere Werte; Vergleichsbasis fuer 'nur die Meldung darf sich aendern'."
+    ],
+    [
+     69,
+     114,
+     "lohn_zb_fremd_garde: nur bei Schalter AN und MA-Sitzung (app_state_ma_sitzung); vergleicht jede geaenderte fremde Entry (Identitaet per person.name bzw. |p:-Schluessel, nie maId); Entfernen oder Aendern ausser Meldungsfeldern -> 42501 mit Detail. Schutz gegen Lohnverschiebung durch MA, Buero und System nicht betroffen."
+    ],
+    [
+     115,
+     127,
+     "Trigger trg_15zb_lohn_zb_fremd BEFORE INSERT OR UPDATE auf state:zeitbefunde und demo:, danach dokumente_probe_wachen_angleichen. Kein Signal, kein Niveau, keine Glocke bei Ablehnung."
+    ]
+   ]
+  },
+  "supabase/migrations/20261118160000_lohn_monat_zu_antraege.sql": {
+   "lignes": 178,
+   "tranches": [
+    [
+     1,
+     55,
+     "Kopf LOHN 18.11 ticket M3(a): Monatssperre fuer Abwesenheiten in state:antraege existierte nur am Schirm (Administrator konnte Krankmeldung eines geschlossenen Monats bestaetigen). Schalter lohn_monat_zu_antraege_an liest read_from lohn:monat_zu_antraege_1118 (Standard AUS, z.48)."
+    ],
+    [
+     56,
+     79,
+     "lohn_monat_zu_antraege_tag(p): immutable Datumsnormalisierung wie die Paie-Sortierung (Tag 00 -> 01, Tag > Monatsende -> letzter Tag, Monat 00/13+ -> 01-01/12-31), keine Form -> null, nie Fehler 22008."
+    ],
+    [
+     80,
+     123,
+     "lohn_monat_antraege_garde: Schalter AN, nur Konto-Claims (system/service_role frei); paart Antraege per id bzw. ohne id per Inhalt (T5); betrachtet nur genehmigte urlaub/krank ohne deletedAt alt oder neu, ueberspringt, wenn das Paie-Tupel (status,deletedAt,typ,art,von,bis,name,fileId,auVorhanden) gleich bleibt."
+    ],
+    [
+     124,
+     164,
+     "Monatsermittlung: Union aus generate_series ueber normalisierte von..bis (max ~10 Jahre) und exakter Paie-Regel nachweis.js (Textvergleich collate C gegen state:monatsabschluss-Schluessel und monatsabschluesse kanal baustelle); jeder lohnmonat_geschlossen -> 42501 'Monat ist abgeschlossen'. Schutz Monat-zu fuer Abwesenheit."
+    ],
+    [
+     165,
+     178,
+     "Trigger trg_19z_lohn_monat_antraege BEFORE INSERT OR UPDATE auf state:antraege und demo:, danach Sonde angleichen. Kein Signal bei Ablehnung, keine Glocke; der Zwilling als system waere nicht gesperrt."
+    ]
+   ]
+  },
+  "supabase/migrations/20261119120000_zb_team_nur_sakra.sql": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     37,
+     "HOTFIX Zeitbefunde-Leck 19.11: lohn_sakra_zb_zellen_id neu, Teamzellen nur noch, wenn die eigene Zelle Funktion 150 oder 175 (Sakra, Haupt- oder Zweitfunktion Index 6) traegt; Identitaet per maId bzw. Name wie zuvor. Lesefilter, kein Schreiben, keine Paie-Berechnung."
+    ],
+    [
+     38,
+     68,
+     "lohn_sakra_zb_zellen (Namensvariante) mit gleicher Sakra-Bedingung 150/175 und Namens-Vorfilter. Kein Schalter in dieser Datei (feste Verengung), kein Ereignis, kein Niveau."
+    ]
+   ]
+  },
+  "supabase/migrations/20261119130000_zb_team_nur_sakra_schalter.sql": {
+   "lignes": 69,
+   "tranches": [
+    [
+     1,
+     37,
+     "Rueckweg-Schalter lohn:zb_team_nur_sakra_1119: Standard GESCHLOSSEN (nur Sakra), nur Wert 'aus' in read_from oeffnet die alte Teamsicht; lohn_sakra_zb_zellen_id liest den Schalter direkt aus app_config je Zeile (z.30 dieser Datei). Lesefilter, kein Schreiben."
+    ],
+    [
+     38,
+     69,
+     "lohn_sakra_zb_zellen mit derselben Schalterbedingung (c.sakra oder read_from = 'aus') und Namensvorfilter. Kein Ablauf, kein Profilrecht geaendert; ein invertierter Schalter (aus = oeffnen) ist ungewoehnlich und leicht falsch zu setzen."
+    ]
+   ]
+  },
+  "supabase/migrations/20261125210000_tagesbericht_vorrat.sql": {
+   "lignes": 564,
+   "tranches": [
+    [
+     1,
+     82,
+     "Kopf Tagesbericht C1-a Wochenvorrat: Schalter tagesbericht:vorrat, Lohn-Garde P3 (4 Paie-Regelcodes plus Wortteile), validierte Signal->Funktion->Aufgabe-Tabelle als Konstante, op signal, RPC vorrat_lesen. Garde 0: bricht ab ohne tagesbericht_traeger_am (D1). Kein Paie-Schreiben."
+    ],
+    [
+     83,
+     140,
+     "tagesbericht_vorrat_an (read_from tagesbericht:vorrat, Standard AUS, z.91); Paie-Ausschlussliste tagesbericht_vorrat_lohn_regeln (abwesenheit_offen, lohn_abrechnung_ungesehen, lohn_ist_abweichung, monat_nicht_abschliessbar, z.108), Wortteile lohn/urlaub/krank/vorschuss/zeit_/abzug... (z.120), ist_lohn(typ) = null oder Treffer (z.127). Schutz: Paie-Signale nie im Wochenvorrat (Deckel 0 fuer Bueroverteilung)."
+    ],
+    [
+     141,
+     186,
+     "tagesbericht_vorrat_standard: immutable jsonb-Konstante mit 27 Signal->Funktion->Aufgabe-Zeilen (Disposition, Unterkunft, LN, Tank, Verwaltung, Material, Fuhrpark, QM); keine Paie-Signale darin; nur service_role."
+    ],
+    [
+     187,
+     231,
+     "tagesbericht_signal_anwenden: AUS -> 22023 wie Stufe A; prueft typ-Format, Paie-Garde (22023 'Signal der Lohnabrechnung nie im Wochenvorrat', z.209-210), Funktion und Aufgabe aktiv; upsert tagesbericht_signale (aktiv, geaendert_von). Profil leitung (Aufruf ueber stamm_schreiben)."
+    ],
+    [
+     232,
+     330,
+     "tagesbericht_stamm_schreiben (Korpus D1): nur Konto leitung (42501), 1-500 Ops; op funktion (geteilt unter Vertretungsschalter), op thema (Funktion nie wechseln, Titel nach Eintraegen fix). Schreibt tagesbericht_funktionen/themen; kein Paie-Bezug."
+    ],
+    [
+     331,
+     450,
+     "op zuordnung (nur aktives Buero-Konto disposition, Person/Funktion unveraenderlich, Rang 1-20 unter Schalter, Korrektur-Spur D0), op person (Standardzeit, Farbe), op signal (delegiert), op einstellung standardzeit; schreibt tagesbericht_zuordnungen/personen/einstellungen."
+    ],
+    [
+     451,
+     500,
+     "Endpruefung auf Endzustand: Rang doppelt vergeben, zwei Hauptverantwortliche ohne geteilte Funktion -> 22023; Typfehler gesammelt zu 22023 deutsch; grant authenticated/service_role. Kein Ereignis, kein Signal ausgeloest."
+    ],
+    [
+     501,
+     564,
+     "tagesbericht_vorrat_lesen: eigene KW (Berlin), Traeger je Tag ueber tagesbericht_traeger_am (nur haupt ohne Vertretungsschalter), Signale aktiv der GF plus Standardtabelle, gefiltert durch not tagesbericht_vorrat_ist_lohn (z.559). Paie-Signale werden also nie einem Buero-Traeger zugeteilt."
+    ]
+   ]
+  },
+  "supabase/migrations/20261128250000_lohn_umbenennen_mois_clos_empreinte.sql": {
+   "lignes": 122,
+   "tranches": [
+    [
+     1,
+     66,
+     "Kopf Audit Lohn 28.11: Umbenennung eines MA (mitarbeiter_umbenennen, Recht schreiben.verwaltung) scheiterte an Paie-Garden des geschlossenen Monats; Kopf nennt fuenf Garden, listet aber nur vier. Schalter lohn_umbenennen_empreinte_an (read_from lohn:umbenennen_empreinte_1128, Standard AUS, z.43); empreinte_passt vergleicht lokale md5-Marke josan.umbenennen_lohn mit md5(new.value)."
+    ],
+    [
+     67,
+     114,
+     "Greffe-Block: mitarbeiter_umbenennen setzt die md5-Marke vor den zwei Schreibungen (Namenskarten, state:antraege) und loescht sie danach; vier Garden (antraege, conf2_ds, lohn_freigabe_monat, zeitbefund_abrechnung_nur_lohn) lassen bei passender Marke durch. Fehlende Funktion = notice. Schliesst eine Schutz-Luecke kontrolliert, kein Ereignis/Signal."
+    ],
+    [
+     115,
+     122,
+     "dokumente_probe_wachen_angleichen fuer die Sonde. Kein Niveau, keine Glocke; die Umbenennung bleibt ein menschlicher Verwaltungsgeste."
+    ]
+   ]
+  },
+  "supabase/migrations/20261202000520_netz_echt_alles.sql": {
+   "lignes": 980,
+   "tranches": [
+    [
+     1,
+     82,
+     "Kopf netz-echt-alles 02.12: Entscheidung Stufe 3 fuer alle Ablaeufe, Lohn Stufe 1 (Motor schlaegt nur vor, Leitung entscheidet); Schalter netz:echt_alles_1202 (AUS). Tabelle netz_echt_alles (eine Zeile, RLS ohne Policy, nur service_role liest), Klassifizierung system."
+    ],
+    [
+     83,
+     168,
+     "netz_echt_alles_an (read_from netz:echt_alles_1202, z.91); netz_echt_alles_frei: Entscheidung angewendet, kein zurueck auf aeltere Version, Schalter an und netz:schutz_erweitert_1202 an; netz_echt_alles_tx cacht das Ergebnis je Transaktion per set_config mit Schreibstempel (R3)."
+    ],
+    [
+     169,
+     271,
+     "netz_echt_alles_anwenden (service_role): Gardes Motor an, netz:stufen_1201, kein Testmodus, schutz_erweitert, Steuerung, echtbetrieb_freigabe, Entscheidung 02.12 gueltig; schreibt netz_motor_einstellungen (stufe_max 3, stufen_standard alle 3), Verlauf, netz_steuerung_versionen art anwenden, netz_echt_alles; idempotent; nennt Ausnahmen stufe<3."
+    ],
+    [
+     272,
+     326,
+     "Kommentar F1/F2 (Paie gewinnt immer unter der Entscheidung) und netz_echt_alles_norm: NFKC, unsichtbare Zeichen, Bindestriche, Umlaute, NFKD, Entfernen kombinierender Zeichen und Formatsteuerzeichen; immutable Normalisierung fuer die Paie-Worterkennung."
+    ],
+    [
+     327,
+     407,
+     "netz_echt_alles_lohnwort: grosse Regex-Liste Paie-Woerter (Freie Tage, Zeitausgleich, Payroll, Zulage, Zuschlaege, Abschlag, Auslöse mit Ausnahme, Overtime, Congés, wynagrodzenie, L4, A1-Bescheinigung, nicht-lateinische Schrift = Paie). Falsch-Positive bewusst akzeptiert (Deckel 1)."
+    ],
+    [
+     408,
+     481,
+     "netz_echt_alles_lohn_gespeichert: laedt je Anweisung die Paie-Klassen aus netz_schutz_klassen und Fingerabdruecke/Namens-md5 der Paie-Ablaeufe aus tagesbericht_ablaeufe in lokale Settings josan.nea_*; netz_echt_alles_lohn_modell: Paie bleibt Paie unabhaengig von id (Name oder Schritt-Fingerabdruck)."
+    ],
+    [
+     482,
+     575,
+     "netz_motor_schutz neu: unter Entscheidung zuerst Paie (Wortliste, 000480-Liste, Klasse, gespeichert, Modell, z.520-523), dann 'neu' fuer unklassifizierte Elemente, dann extra, dann Tabelle/Woerter; AUS-Zweig alte Regex lohn/urlaub/abwesen/zeitbefund/stundenzettel/monatsabschluss/gehalt/entgelt bzw. krank/vorschuss/spesen/AU -> paie (z.561-563)."
+    ],
+    [
+     576,
+     641,
+     "netz_motor_stufe: Stufe aus netz_motor_stufen (0 gewinnt, Reihenfolge Signal>Schritt>Ablauf), sonst Standard (3 nur mit netz_echt_frei_tx), Deckel stufe_max, netz:stufen_1201; Paie -> least(stufe,1) unter Entscheidung sonst 0 (z.626); andere Schutzarten nur ohne Entscheidung oder bei neu <=1; darf_3 im Ergebnis."
+    ],
+    [
+     642,
+     697,
+     "Trigger netz_motor_stufen_schutz: Paie-Zeile wird auf 1 (Entscheidung) bzw. 0 gekappt, gewollt gemerkt (z.651-653); netz_motor_stufe_setzen (Leitung, nur ueber Steuerungs-Token): Paie ueber 1/0 -> 22023 'Schutz (paie): hoechstens Stufe' (z.684-685), upsert netz_motor_stufen. Profil leitung, authenticated."
+    ],
+    [
+     698,
+     735,
+     "netz_motor_vorgang_oeffnen: Paie-Schritt wird ohne Entscheidung gar nicht verfolgt (return null, z.718), mit Entscheidung als Vorgang geoeffnet (Traeger, Frist Werktage, Wiederoeffnen geschlossener nicht_verfolgt/abgelehnt). Schreibt netz_motor_vorgaenge, Profil system (Motor)."
+    ],
+    [
+     736,
+     829,
+     "netz_steuerung_zurueck (Leitung): Rueckkehr auf Version; vor Entscheidung bleibt Standard; sonst R5 Standard <=1; Plan der Stufen mit Paie hart auf 0 (z.787, z.797) auch unter Entscheidung (strenger als netz_motor_stufe); Simulation Pflicht beim Anheben; schreibt Stufen, Einstellungen, Versionen."
+    ],
+    [
+     830,
+     953,
+     "netz_zwilling_verlauf_roh (service_role): Rohdaten fuer den Zwilling; Paie-Tripel einmal je distinct bestimmt und nur als ZAEHLER geliefert (paie.vorschlaege/vorgaenge/aktionen), Paie-Zeilen aus Listen entfernt, Signale pseudonymisiert; schalter.alles nur unter Entscheidung. Der Zwilling sieht Paie also nie im Detail."
+    ],
+    [
+     954,
+     980,
+     "netz_echt_status (authenticated, Modulkonto): echt, automatisch (stufen>=2) und alles-Flag unter Entscheidung. Lesen fuer Schirm, kein Schreiben."
+    ]
+   ]
+  },
+  "supabase/migrations/20261202000530_netz_echt_alles_woerter.sql": {
+   "lignes": 112,
+   "tranches": [
+    [
+     1,
+     47,
+     "Kopf 000530: Paie-Woerterliste der Entscheidung 'alle Ablaeufe' erweitert (Zuschlag mit Abstand, samstag, erschwernis, kolonne, team, Std. bei personal/zettel/nachweis, 'so' nicht mehr Sonntag); Kosten-Optimierung durch strpos-Gruppen; nur unter Schalter netz:echt_alles_1202 wirksam. Schutz-Doppelsicherung Deckel 1."
+    ],
+    [
+     48,
+     112,
+     "netz_echt_alles_lohnwort neu: Einzelwoerter-Regex, Gruppen abrechnung, bezahlen, zuschl (30 Zeichen Nachbarschaft, negative Lookaheads Personalaufzug/Schichtdicke/Teamraum/Zettelkasten), std/stunden/zeiten/auszahlung/abschl, auslo, nicht-lateinische Zeichen nur bei Nicht-ASCII; immutable, service_role. Reine Klassifikation, kein Schreiben."
+    ]
+   ]
+  },
+  "supabase/migrations/20261204200300_netz_paie_schritt.sql": {
+   "lignes": 329,
+   "tranches": [
+    [
+     1,
+     88,
+     "Kopf T14 04.12: Paie je SCHRITT klassifiziert (nur Lohn-Schritte bleiben Stufe 1, Rest der 14 Paie-Ablaeufe kann auf 3); Schalter netz:paie_schritt_1204 (AUS, z.51) nur wirksam mit T0 netz:geld_stufe1_1204 und Entscheidung 02.12; netz_paie_schritt_tx liest beides einmal je Anweisung."
+    ],
+    [
+     89,
+     128,
+     "netz_paie_schritt_lohn: true wenn Schritt-Klasse paie, gespeicherte Paie-Klasse, Fingerabdruck funktion|titel paie, Paie-Wort in Funktion/Titel oder Signal paie; null bei Zweifel (Schritt fehlt/doppelt/ohne Titel). Kein Schreiben."
+    ],
+    [
+     129,
+     178,
+     "netz_paie_schritt_wort (Wortliste nur aus Schritt+Signal) und netz_paie_schritt_klasse (strengste eigene Klasse von Schritt/Signal, ohne Parent-Ablauf; fehlende Klasse = neu). service_role."
+    ],
+    [
+     179,
+     199,
+     "netz_paie_schritt_leitung: Ablauf von der Leitung (geaendert_von gesetzt) als paie klassifiziert, auch gleichnamiges Modell -> bleibt ganz paie, kein Schritt wird freigegeben. Schutz-Erweiterung durch menschliche Einstufung."
+    ],
+    [
+     200,
+     265,
+     "netz_motor_schutz neu (Korpus 000520 plus T14): Lohn-Schritt -> paie vor allem anderen (z.238); Nicht-Lohn-Schritt in nicht von Leitung als paie klassifiziertem Ablauf erbt die Ablauf-Paie nicht mehr (z.239); sonst Paie-Urteil wie 000520; danach 'neu'."
+    ],
+    [
+     266,
+     300,
+     "Rest netz_motor_schutz: extra, Lot-extra (jahresabschluss, steuer...), Wort/Klasse mit T14-Korrektur fuer Nicht-Lohn-Schritt (z.278-279), Paie gewinnt; AUS-Regex wie zuvor (lohn/urlaub/abwesen.../vorschuss/AU -> paie, z.286-288). service_role."
+    ],
+    [
+     301,
+     329,
+     "netz_paie_schritt_klassen (Leitung, 55000 bei AUS, 42501 sonst): liefert je aktivem Ablauf und Schritt nur ids/nr/Klasse und in_kraft; Lesesicht fuer Regler-Schirm, kein Schreiben."
+    ]
+   ]
+  },
+  "supabase/migrations/20261204200500_netz_verteilung.sql": {
+   "lignes": 690,
+   "tranches": [
+    [
+     1,
+     60,
+     "Kopf T16 Verteilung 04.12: Entlastung der Einsatzleitung per Uebernehmen der Leitung auf geschlossener Liste, Schalter netz:verteilung_1204 (AUS -> 55000); Regel 'was zum Lohn geht, bleibt beim Lohn'. Tabelle netz_verteilung_versionen (RLS, service_role select/insert), Klasse system."
+    ],
+    [
+     61,
+     93,
+     "netz_verteilung_an (read_from netz:verteilung_1204, z.69) und netz_verteilung_leitung: 55000 bei AUS, 42501 ohne Konto leitung (tagesbericht_ablauf_konto). Profil leitung."
+    ],
+    [
+     94,
+     163,
+     "netz_verteilung_liste: immutable Konstante mit 18 Schritten, 9 Aufgaben, 17 Vertretungen (darunter vertretung:personal_lohn <- verwaltung, z.142, wird als Lohn gesperrt), 2 Abteilungen. Keine Paie-Daten."
+    ],
+    [
+     164,
+     197,
+     "netz_verteilung_lohn_funktion: Funktion ist Lohn, wenn id oder Name lohn/gehalt/payroll/paie traegt oder lohnwort zutrifft (z.172-175); netz_verteilung_lohn_schritte: Schritte mit Lohn-Traeger oder Klasse paie (Gurt-Vergleich). Schutz Lohn bleibt beim Lohn."
+    ],
+    [
+     198,
+     265,
+     "netz_verteilung_zustand Teil Schritte: gesperrt/lohn bei Klasse paie, Lohn-Funktion von/nach/aktuell oder Paie-Wort im neuen Titel (z.238-242); sonst anwendbar/schon/nicht_anwendbar; Klasse wird nur bei gueltigem Fingerabdruck mitgefuehrt, sonst neu."
+    ],
+    [
+     266,
+     360,
+     "Zustand Aufgaben (Lohn gesperrt, eindeutiger Titel, beginnt_erst), Vertretungen (Lohn gesperrt z.310, vier_augen bei Ausnahme, genau ein Haupttraeger), Abteilungen (Lohn gesperrt); Rueckgabe mit _version. Reine Beurteilung, kein Schreiben."
+    ],
+    [
+     361,
+     424,
+     "netz_verteilung_abbild (Bild von Ablaeufen, Klassen, Themen, Zuordnungen, Abteilungen) und netz_verteilung_lesen (Leitung): Liste ohne interne Felder, md5-stand, letzte 20 Versionen. Lesen."
+    ],
+    [
+     425,
+     505,
+     "netz_verteilung_uebernehmen Pruefungen: Grund 3-300, Auswahl 1-60 distinct, advisory lock, nur Listen-ids (22023), Simulation Pflicht (art verteilung, stand, anzahl, sonst 55000), stand veraltet -> PT409; nicht anwendbar -> 22023 mit 'was zum Lohn geht, bleibt beim Lohn' (z.499)."
+    ],
+    [
+     506,
+     589,
+     "Ausfuehrung: Aufgaben Entfaellt ab und neue Aufgabe, Vertretungs-Zuordnungen ueber tagesbericht_stamm_schreiben, Abteilungen, Ablaufmodelle ueber tagesbericht_ablauf_schreiben mit Lohn-Gurt (z.558-559), Einstufung wandert gleichkategorisch (frei nur bestaetigt) ueber netz_schutz_einstufen; Version geschrieben. Profil leitung, Stufe 3 (nach Ja) nur menschlich."
+    ],
+    [
+     590,
+     690,
+     "netz_verteilung_zurueck (Leitung): Version noch gueltig (PT409 sonst), Lohn-Gurt auf Rueckweg (z.635-637), Themen/Zuordnungen archivieren statt loeschen, Abteilungen, Modelle, Einstufung zurueck (55000 ohne Motor/Steuerung/Schutz erweitert), Beweisvergleich vorher; neue Version zurueck."
+    ]
+   ]
+  },
+  "supabase/migrations/20261206120500_netz_profil_empfang.sql": {
+   "lignes": 1254,
+   "tranches": [
+    [
+     1,
+     57,
+     "Kopf Lot P1 Empfaenger je Cockpit-Profil (06.12), Schalter netz:profil_empfang_1206 (AUS, z.39): Schrittteil an alle aktiven Konten eines Profils; Lohn-Garde; netz_profil_liste: geschlossene Liste ausfuehrender Profile (einsatzleiter ... lohn, master; nie chefin/GF)."
+    ],
+    [
+     58,
+     100,
+     "netz_profil_mitglieder: aktive disposition-Konten mit drole/droles = Profil (nur ids, nur Server). netz_profil_lohn_erlaubt: Lohn-Schritte duerfen nur an Profil lohn oder an 9 freigegebene Ausnahmen (monatsabschluss_lohn#2 lnb, #3 kraftstoff, #6 master, #7 verwaltung; urlaub_antrag#1/#3 verwaltung, #2 einsatzleiter; vorschuss#2 master; neueinstellung#3 verwaltung) (z.85-96)."
+    ],
+    [
+     101,
+     148,
+     "netz_profil_pruefen: Profil nur aus Liste (22023), auf Lohn-Schritt (Lohn-Funktion oder Klasse paie) anderes Profil als lohn nur mit Ausnahme, sonst 22023 'was zum Lohn geht, bleibt beim Lohn' (z.121-126); netz_profil_traegt: Konto ist Mitglied des Schrittprofils (nur bei AN)."
+    ],
+    [
+     149,
+     210,
+     "netz_profil_empfaenger: Stufen 1/2 einer Profil-Etappe gehen an alle Mitglieder, ohne Mitglied an Leitung (Palier 3); netz_profil_empfang (Modulkonto): liefert nur Anzahl/besetzt. Kein Paie-Lesen."
+    ],
+    [
+     211,
+     352,
+     "tagesbericht_ablauf_schreiben (Leitung) neu mit Feld profil nur bei AN, geprueft via netz_profil_pruefen (z.300); Validierung Kennung, Name, max 8 Schritte, Funktion aktiv, Titel, Frist 0-30, Aufgabe-Anker; Insert/Update tagesbericht_ablaeufe mit Version (PT409). Profil leitung."
+    ],
+    [
+     353,
+     425,
+     "tagesbericht_ablauf_empfaenger: Buero-Konto nur heute und nur Funktion n+1 eines laufenden funktion_folge-Dossiers, dessen Schritt n es traegt ODER als Profilmitglied traegt (z.396); Fenster +-7 Tage; liefert Traeger-ids."
+    ],
+    [
+     426,
+     554,
+     "tagesbericht_ablauf_weitergabe_eintragen: Traeger oder Profilmitglied des Schritts n (z.486) traegt Weitergabe in state:ketten ein (Schritt n+1 erledigt-Markierung mit Rang, Freigabe von Name/Rolle), prueft Aufgaben in state:koordination; optimistische Version PT409. Profil disposition."
+    ],
+    [
+     555,
+     740,
+     "netz_motor_ticken Kopf: Variablen, Motor an?, netz:perf_1202 Tranchen mit skip locked und Fortsetzung, Grenzwerte max_aktionen 25, max_glocken 10, pro Empfaenger/Tag 3; Uhr an_seit/echt_seit/stufen_seit; bei echtem Start verfallen wartende Erinnerungen; Lage mit Dossiers, Ereignissen, Glocken. Profil system (Cron)."
+    ],
+    [
+     741,
+     880,
+     "Phase b: Dossiers beobachten und Vorgang oeffnen (netz_motor_vorgang_oeffnen; Paie-Schritte nur unter Entscheidung, sonst nicht verfolgt); Phase c: Schliessen beobachteter Etappen (abgebrochen/erledigt/fakt_da/signal_weg, schritt_ende-Katalog unter T1), Wiedervorschlag nur bei neuem Fakt; Simulation des Relais mit Profil-Empfaengern (z.865)."
+    ],
+    [
+     881,
+     1019,
+     "Phase d/e: Vorschlaege schliessen bei Signal weg, starten nur wenn netz_motor_stufe('starten')>=2 (z.904, Paie hier <=1 also nie automatisch); Phase f: Eskalation Paliers 1-4 (G2-Ketten, Lissage, Einspruch stoppt), Empfaenger mit Profil (z.990) und Verantwortung Palier 3."
+    ],
+    [
+     1020,
+     1110,
+     "Phase g: Ausfuehren faelliger 'wartet'-Gesten in zwei Durchgaengen ueber netz_motor_ausfuehren(…,'motor'), Plafonds je Lauf und je Empfaenger/Tag, Profil-Empfaenger (z.1054); Tranche speichern bzw. Uhr und Zaehler schreiben (netz_motor_uhr, netz_perf_lauf)."
+    ],
+    [
+     1111,
+     1171,
+     "netz_motor_ausfuehren Kopf: Testmodus fuehrt nichts aus; Motor rejugiert Stufe: <2 -> vorgeschlagen bzw. Stufe 0 hinfaellig (z.1142-1149) - hier wirkt der Paie-Deckel; Leitung (p_wer ungleich motor) fuehrt nach Ja ohne Rejudikation aus; Signal-Kanal/Ruhezeiten (t6b)."
+    ],
+    [
+     1172,
+     1254,
+     "Ausfuehrung schliessen (Vorgang geschlossen, Relais weitergeben nur nach echtem Fakt), starten (Vorgang oeffnen, Empfaenger inkl. Profil), weitergeben, erinnern (Palier, Verantwortung); Glocke ueber netz_motor_glocke oder Kanal-Ablage; kein_empfaenger bei 0 Glocken; Aktion aktualisiert."
+    ]
+   ]
+  },
+  "supabase/migrations/20261207070500_netz_profil_teile.sql": {
+   "lignes": 1483,
+   "tranches": [
+    [
+     1,
+     64,
+     "Kopf Lot P2 parallele Teile (07.12), Schalter netz:profil_teile_1206 nur zusammen mit netz:profil_empfang_1206 (netz_teile_an, z.45-46); netz_teile_abdruck = md5(funktion_id|titel) als Schritt-Identitaet. Kein Paie-Lesen, kein Niveau geaendert."
+    ],
+    [
+     65,
+     114,
+     "netz_teile_lohn_schritt: Lohn-Schritt bei Lohn-Funktion oder Klasse paie an Position oder per Fingerabdruck im Ablauf; netz_teile_lohn_darf: geschlossene Liste per md5 von Titeln (monatsabschluss_lohn: LN-Abgleich lnb, Tank-Lohnabzuege kraftstoff, Lohnzahlungen anweisen master, Lohnjournal verwaltung; urlaub_antrag; vorschuss: auszahlen master; neueinstellung PSA; teamleiter nur als Teil) (z.95-110)."
+    ],
+    [
+     115,
+     143,
+     "netz_profil_pruefen neu: Lohn-Garde nach IDENTITAET statt Position (z.135-136), sonst wie Lot 1 (Profil aus Liste, 22023 'was zum Lohn geht, bleibt beim Lohn'). Schutz gegen Verschieben eines Lohn-Schritts."
+    ],
+    [
+     144,
+     231,
+     "netz_teile_leitung: leeres Profil -> Traeger Palier 3 (Leitung), sonst aktive chefin-Konten; netz_profil_empfaenger und netz_profil_empfang neu: leeres Profil an dieselbe Person (Glocke und Aufgabe), Rueckgabe leitung-id nur bei leerem Profil."
+    ],
+    [
+     232,
+     297,
+     "netz_teile_pruefen: 2-4 Teile, nie mit profil zusammen, Felder profil/titel/frist, Profile verschieden, Lohn-Garde je Teil (netz_teile_lohn_darf mit nur_teil, z.286-288 -> 22023). Validierung der Modell-Eingabe der Leitung."
+    ],
+    [
+     298,
+     428,
+     "netz_teile_traegt (Mitglied eines Teilprofils), netz_teile_von_schritt, netz_teile_fertig (Schritt erledigt erst wenn alle Teil-Aufgaben kette:<id>:folge_n:teil_k erledigt/geprueft), netz_teile_aufgabe, netz_teile_von, netz_teile_empfaenger (Paliers 1/2 an Mitglieder jedes Teils, leeres Profil -> Leitung). service_role."
+    ],
+    [
+     429,
+     572,
+     "tagesbericht_ablauf_schreiben (Leitung) neu: Feld teile bei AN erlaubt und via netz_teile_pruefen geprueft (z.520), Speicherung von profil/teile im Schritt; sonst identisch zu Lot 1 (Validierung, Version, PT409)."
+    ],
+    [
+     573,
+     645,
+     "tagesbericht_ablauf_empfaenger neu: Buero-Konto darf Traeger von n+1 lesen, wenn es Traeger, Profil- oder Teilmitglied von Schritt n ist (z.616); sonst unveraendert (Fenster +-7, Funktion in aktivem Ablauf oder laufendem Dossier)."
+    ],
+    [
+     646,
+     777,
+     "tagesbericht_ablauf_weitergabe_eintragen neu: Berechtigung auch fuer Teilmitglieder (z.706), Schritt n gilt erst als erledigt wenn alle Teile fertig (z.743), Aufgabe n+1 eines Teilschritts = teil_1 (z.748), Relais von einem Teil akzeptiert (z.749); schreibt state:ketten mit Version."
+    ],
+    [
+     778,
+     1040,
+     "netz_motor_ticken (Korpus Lot 1, per diff geprueft identisch bis auf P2-Zeilen): Perf-Tranchen, Uhr, Phasen b/c/d; Simulation des Relais mit netz_teile_empfaenger (z.1089); Start nur bei Stufe >=2 (Paie nie automatisch). Profil system."
+    ],
+    [
+     1041,
+     1336,
+     "Fortsetzung netz_motor_ticken: Eskalation mit Teil-Empfaengern (z.1215), Ausfuehrung g1/g2 mit Teil-Empfaengern (z.1280), Plafonds, Tranchenspeicher und Uhr/Zaehler; keine Paie-spezifische Logik ausser ueber netz_motor_stufe."
+    ],
+    [
+     1337,
+     1483,
+     "netz_motor_ausfuehren (Korpus Lot 1 plus netz_teile_empfaenger bei starten z.1428, weitergeben z.1439, erinnern z.1447): Motor rejugiert Stufe (<2 -> vorgeschlagen/hinfaellig), Leitung fuehrt nach Ja aus, Glocke oder Kanal-Ablage."
+    ]
+   ]
+  },
+  "supabase/migrations/20261208000500_netz_teile_lohn_darf_audit.sql": {
+   "lignes": 60,
+   "tranches": [
+    [
+     1,
+     31,
+     "Kopf M3-V3 08.12: drei weitere Eintraege der Lohn-Garde-Liste (austritt Kuendigung -> verwaltung, neueinstellung Vertrag -> verwaltung, projekt_controlling Ist-Stunden -> einsatzleiter); Vorbedingung prueft netz_teile_abdruck und netz_teile_lohn_darf (P0001 sonst)."
+    ],
+    [
+     32,
+     60,
+     "netz_teile_lohn_darf neu: Liste von Lot 2 byte-gleich plus 3 Audit-Zeilen (z.52-54); immutable, service_role. Erweitert die Ausnahmen des Schutzes 'was zum Lohn geht, bleibt beim Lohn', schreibt nichts."
+    ]
+   ]
+  },
+  "supabase/migrations/20261213630900_zwilling_messung_vorschuss.sql": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "zwilling_messung_q_vorschuss(p_profil): nur chefin/lohn mit zwilling_messung_darf (42501 sonst), liest serverseitig state:sonstige_antraege, zaehlt Vorschuss-Antraege (ohne Betrag, ohne Person, id md5) und listet offene (Status offen/eingereicht/beantragt/neu/pending/leer) mit Datum seit; 2-Werktage-Frist wird erst am Schirm beurteilt; Schalter zwilling:messung_alles_1213 hier nicht gelesen. Lesen, kein Schreiben."
+    ]
+   ]
+  }
+ }
+}

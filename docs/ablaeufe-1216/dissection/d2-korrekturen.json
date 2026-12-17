@@ -1,0 +1,26 @@
+{
+ "_zweck": "Corrections de la coordination appliquées par d2-zusammenfuehren.mjs après la fusion des lots (chaque correction relue dans le code, ligne citée).",
+ "gestes": {
+  "projekte.nachtragZahlungErfassen": {
+   "droit": "src/lib/roles.js:1139 (nachtrag : master, chefin, projektmanager) ; porte src/modules/projekte/repository.js:906 torWache(\"nachtrag\") — correction relevée par le lot projekte2",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ]
+  },
+  "projekte.nachtragNachweisSetzen": {
+   "droit": "src/lib/roles.js:1139 (nachtrag : master, chefin, projektmanager) ; porte src/modules/projekte/repository.js:937 torWache(\"nachtrag\") — correction relevée par le lot projekte2",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ]
+  }
+ },
+ "rattachements": [
+  {
+   "geste": "tagesbericht.fristUmziehen",
+   "ablauf": "D2.tagesbericht.fristenPflegen",
+   "grund": "B1 (17.12) : le report de Frist après un renommage daté (StammEditor.jsx:175 → fristenRepository.js:186-198) écrit la même règle que fristSchreiben (tagesbericht_frist_schreiben, Leitung seule 20261126120000:500) ; même profil chefin ; il reste un pas de « Fristen pflegen » et non un Ablauf à lui (banc D2 rouge levé)."
+  }
+ ]
+}

@@ -3592,6 +3592,156 @@
    "fiche": "docs/schalter/concept-signale-v2-1216.md",
    "migration": "20261216300000_signale_v2.sql",
    "bemerkung": "16.12 (SIGNALE) : garde lue par 20261216300000_signale_v2.sql (signale_v2_an : déclencheur trg_01_signale_v2, digest, tâches fondues) et par le client (src/modules/signale1216/signalPlan.js, anbindung.js). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Migration écrite, non appliquée ; une bascule par REPRISE = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "concept:vernetzung_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/concept-vernetzung-1217.md",
+   "migration": "20261217120100_vernetzung_leser.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V2) : clé maîtresse de la VERNETZUNG, lue par 20261217120100_vernetzung_leser.sql (public.vernetzung_leser_an, avec vernetzung:leser_1217). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès) ; une bascule par la coordination = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:leser_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-leser-1217.md",
+   "migration": "20261217120100_vernetzung_leser.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V2) : garde lue par 20261217120100_vernetzung_leser.sql (public.vernetzung_leser_an, EN PLUS de concept:vernetzung_1217) : zwilling_autonomie_darf et autopilot_darf passent par vernetzung_stufe. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:schutz_regler_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-schutz-regler-1217.md",
+   "migration": "20261217120200_vernetzung_schutz_regler.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V3) : garde lue par 20261217120200_vernetzung_schutz_regler.sql (public.vernetzung_schutz_an, EN PLUS de concept:vernetzung_1217) : les plafonds de zwilling_schutz_regler remplacent les constantes de zwilling_autonomie_grenze et vernetzung_stufe ; setter Geschäftsführung. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:kette_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-kette-1217.md",
+   "migration": "20261217120300_vernetzung_kette.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V4) : garde lue par 20261217120300_vernetzung_kette.sql (public.vernetzung_kette_an, EN PLUS de concept:vernetzung_1217) : ligne propre d'un Ablauf et héritage le long d'une chaîne dans vernetzung_stufe ; setters de chaîne et d'Ablauf (Geschäftsführung). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:ausfuehrer_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-ausfuehrer-1217.md",
+   "migration": "20261217120400_vernetzung_auftraege.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V5) : garde lue par 20261217120400_vernetzung_auftraege.sql (public.vernetzung_ausfuehrer_an, EN PLUS de concept:vernetzung_1217) : ordres du Zwilling aux niveaux 2/3/4 (zwilling_auftraege), Ja, Einspruch, Rückgängig, tic vernetzung_tick (job pg_cron écrit sous garde). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:wirkung_verw_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-wirkung-1217.md",
+   "migration": "20261217120500_vernetzung_wirkung.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V6) : garde du domaine verw, lue par 20261217120500_vernetzung_wirkung.sql (public.vernetzung_wirkung_an, EN PLUS de concept:vernetzung_1217 et vernetzung:ausfuehrer_1217) et par le client (src/lib/vernetzung/lauf.js). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:wirkung_plan_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-wirkung-1217.md",
+   "migration": "20261217120500_vernetzung_wirkung.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V6) : garde du domaine plan, lue par 20261217120500_vernetzung_wirkung.sql (public.vernetzung_wirkung_an, EN PLUS de concept:vernetzung_1217 et vernetzung:ausfuehrer_1217) et par le client (src/lib/vernetzung/lauf.js). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:wirkung_terrain_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-wirkung-1217.md",
+   "migration": "20261217120500_vernetzung_wirkung.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V6) : garde du domaine terrain, lue par 20261217120500_vernetzung_wirkung.sql (public.vernetzung_wirkung_an, EN PLUS de concept:vernetzung_1217 et vernetzung:ausfuehrer_1217) et par le client (src/lib/vernetzung/lauf.js). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:wirkung_ln_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-wirkung-1217.md",
+   "migration": "20261217120500_vernetzung_wirkung.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V6) : garde du domaine ln, lue par 20261217120500_vernetzung_wirkung.sql (public.vernetzung_wirkung_an, EN PLUS de concept:vernetzung_1217 et vernetzung:ausfuehrer_1217) et par le client (src/lib/vernetzung/lauf.js). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:wirkung_projekte_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-wirkung-1217.md",
+   "migration": "20261217120500_vernetzung_wirkung.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V6) : garde du domaine projekte, lue par 20261217120500_vernetzung_wirkung.sql (public.vernetzung_wirkung_an, EN PLUS de concept:vernetzung_1217 et vernetzung:ausfuehrer_1217) et par le client (src/lib/vernetzung/lauf.js). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:wirkung_res_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-wirkung-1217.md",
+   "migration": "20261217120500_vernetzung_wirkung.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V6) : garde du domaine res, lue par 20261217120500_vernetzung_wirkung.sql (public.vernetzung_wirkung_an, EN PLUS de concept:vernetzung_1217 et vernetzung:ausfuehrer_1217) et par le client (src/lib/vernetzung/lauf.js). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:wirkung_komm_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-wirkung-1217.md",
+   "migration": "20261217120500_vernetzung_wirkung.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V6) : garde du domaine komm, lue par 20261217120500_vernetzung_wirkung.sql (public.vernetzung_wirkung_an, EN PLUS de concept:vernetzung_1217 et vernetzung:ausfuehrer_1217) et par le client (src/lib/vernetzung/lauf.js). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:wirkung_netz_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-wirkung-1217.md",
+   "migration": "20261217120500_vernetzung_wirkung.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V6) : garde du domaine netz, lue par 20261217120500_vernetzung_wirkung.sql (public.vernetzung_wirkung_an, EN PLUS de concept:vernetzung_1217 et vernetzung:ausfuehrer_1217) et par le client (src/lib/vernetzung/lauf.js). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:wirkung_geld_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-wirkung-1217.md",
+   "migration": "20261217120500_vernetzung_wirkung.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V6) : garde du domaine geld, lue par 20261217120500_vernetzung_wirkung.sql (public.vernetzung_wirkung_an, EN PLUS de concept:vernetzung_1217 et vernetzung:ausfuehrer_1217) et par le client (src/lib/vernetzung/lauf.js). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:wirkung_notation_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-wirkung-1217.md",
+   "migration": "20261217120500_vernetzung_wirkung.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V6) : garde du domaine notation, lue par 20261217120500_vernetzung_wirkung.sql (public.vernetzung_wirkung_an, EN PLUS de concept:vernetzung_1217 et vernetzung:ausfuehrer_1217) et par le client (src/lib/vernetzung/lauf.js). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
   }
  ]
 }

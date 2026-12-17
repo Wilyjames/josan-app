@@ -1,0 +1,306 @@
+# SESSION B — état lot par lot (branche `reprise/ablaeufe-katalog-1217`)
+
+Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87ac0319 et D3 915b1ab33c fusionnés sans conflit (a5242693c1).
+
+## B1 — Finir D2
+
+- Banc rouge levé : `tagesbericht.fristUmziehen` est rattaché comme pas de `D2.tagesbericht.fristenPflegen` par `d2-korrekturen.json` (« rattachements », appliqués par `d2-zusammenfuehren.mjs`). D2 passe de 112 à **111 Abläufe**.
+- `d2-alt-zuordnung.json` : **20 anciens ids** tranchés pour D2 : 15 ersetzt, 3 veraltet, 2 ausserhalb_D2.
+  - veraltet : `ausschreibung_angebot` (29 fichiers à effacer), `altfall_klaerung` (13), `projekt_wochenstatus` (13). Aucun geste métier ne les porte. Ils ne vivent plus que comme modèles du Netz : semis SQL, ancre `anker.js`, câblage QE7/QE9, étiquettes. La liste `spuren` est écrite par `d2-alt-spuren.mjs` : c'est la liste d'effacement pour B3/B4.
+  - **Correction** : `fall_dossier` n'est PAS périmé. D2bis le proposait, mais le code existe hors D2 (`src/modules/smart/dossierRepository.js:112`) et D4 le tranche « ersetzt ». La liste « périmés sûrs » de l'inventaire §7 est donc fausse sur ce point.
+  - ausserhalb_D2 : `fall_dossier` (D4), `wochenplan_bestaetigung` (D1).
+- `d2-stufen-referenz.json` reçoit les **70 stufen_befunde**, rangés par domaine (projekte 24, netz 19, ln 15, komm 7, keiner 5). Il reçoit aussi le domaine `komm` (seul exécuteur réel du périmètre) et `netz_skalen` (deux échelles 0–3 et 1–5). Script : `d2-referenz-befunde.mjs`.
+- `D2.md` est régénéré (1 926 lignes) avec la synthèse d'autonomie : chaîne de chaque Ablauf, 139 trous, Regler ohne Wirkung, Schutz, constats par domaine, table des anciens ids. Un bug d'objet rendu « [object Object] » est corrigé dans l'assemblage.
+- Bancs, en UTC et en Europe/Berlin : `d2-banc` **10/10**, `d2-alt-zuordnung` **4/4**, D3.banc 9/9.
+- Relevé pour B3 : 3 rouges dans `d1-dissection.test.js`, **déjà rouges sur la branche D1 seule** :
+  - `koordination.leserBreiteMerken` sans champ ni droit ;
+  - `ma.istKorrekturNachAbschluss` dans aucun Ablauf ;
+  - le banc D1 lit `dissection/registre-lecture.json`, qui est le registre de D2 : collision de nom.
+
+## B2 — Finir D-LOHN (`docs/ablaeufe-1216/dissection/lohn/`)
+
+- **Fusion** : `zusammenfuehren.mjs` a tourné. Sorties : `DL.json`, `DL.md` (1 322 lignes) et `registre-lecture.json`. Lecture intégrale prouvée : 268 fichiers, 54 145 lignes.
+  - 22 doublons entre lots sont fusionnés (`verkettung.json` « duplikate », raison donnée pour chacun) : on passe de 89 à **67 Abläufe**, 169 pas, 0 preuve sans ligne.
+- **Ligne contre contenu, lots 01, 03, 05 et 06** : nouveau script `belege-inhalt.mjs`. Il vérifie que la ligne citée contient, à ±3 lignes, un identifiant de ce qui est prétendu.
+  - 131 écarts relevés par le script, tous relus à la main : 130 justes (autre nom que le geste : sSet de la clé, RPC, ligne de droit), notés dans `korrekturen.json` « inhalt_geprueft ».
+  - **1 faux corrigé** : la Schutz `lohn.keineAutoKuerzung` citait la ligne de la 7ᵉ semaine de maladie ; la règle du propriétaire « l'app ne réduit rien » est à `abwesenheitHinweise.js:26`.
+- **Enchaînement** :
+  - 14 liens internes prouvés (ligne qui écrit → ligne qui lit). Chaîne principale : Klärung → Freigabe → Export → Ablage ; Vorschuss/Kraftstoff/Fuhrpark → calcul du mois ; Monatsabschluss → Lohnkosten et Ausgleich ; Büro-Monat → DATEV.
+  - 3 liens avec D5 : AU nachgereicht → fin de D5.abwesenheit.auFehlt ; D5.durchfuehrung.gesammeltFeststellen → recalcul du Lohn ; Prüfassistent → D5.zustand.sinneFaktenMelden.
+  - 3 suites « Soll » sans code.
+  - Abläufe isolés : de 83 à **40**, chacun avec son branchement proposé.
+- **`vorschuss` tranché : PAS périmé.** Le lot 01 le disait « veraltet » avec la preuve `lohnAuditFix1208.js:21`. Or cette ligne est `vorschussZielMonat`, une fonction vivante qui calcule le mois de la retenue : la preuve réfute le verdict. Le code porte les trois pas du modèle :
+  - décider : `lohndroits_d45…sql:85`, cloche `antraege/repository.js:655` ;
+  - couper : `LohnabzuegeTab.jsx:367` ;
+  - retenir : `logic.js:826`.
+  - Verdict : ersetzt, par DL.lohn.vorschussEntscheiden → vorschussAbziehen → lohnmonatAbrechnen. Le modèle Netz est identique : DL.netz.vorschuss.
+- `monatsabschluss_lohn` : ersetzt, par DL.lohn.monatAbschluss.
+- Banc `tests/ablaeufe-1216/dlohn-banc.test.mjs` : **8/8** en UTC et en Europe/Berlin.
+- Aucun fichier de `src/` ni de `supabase/` n'est modifié. La paie a seulement été lue.
+
+## B3 — Catalogue unique (`docs/ablaeufe-1217/`)
+
+- **Un seul fichier** : `KATALOG.json`, avec son rendu `KATALOG.md`. Il est généré par `katalog-bauen.mjs` à partir des six dissections : D1, D2 (B1), D3, D4, D5 et D-LOHN (B2).
+- **728 Abläufe bruts → 700 dans le catalogue**, 1 559 pas. Après fusion : D1 171, D2 107, D3 65, D4 168, D5 123, LOHN 66.
+  - **28 doublons fusionnés**, chacun motivé dans `b3-zusammenlegung.json` :
+    - les 44 recouvrements entre dissections (même geste ou même ligne d'écriture) ont été relevés par script, puis tranchés à la main : 21 fusions et 18 liens « verwandt » (devenus des suites) ; les 5 autres sont des lignes partagées sans lien de processus ;
+    - le banc de cohérence a trouvé 4 doublons de plus à l'intérieur de D2 ;
+    - D1 portait un id en double (`D1.app.wocheKopieren`).
+- **Chaque Ablauf** a son événement, ses pas (geste et profil), son signal de fin et sa suite. Quand il n'y a pas de suite, le trou est noté.
+  - 324 Abläufe ont une suite, 376 n'ont qu'un trou noté, 266 sont isolés. 763 trous au total.
+  - D1 et D3 n'avaient pas de champs d'événement : 311 Abläufe portent un événement ou un signal de fin « abgeleitet » (tiré du premier ou du dernier geste).
+  - 14 événements D2 sans ligne qui les détecte sont marqués « trou de détection ».
+  - 72 Abläufe touchent la paie.
+- **Table « ancien id → nouveau ou périmé »** : les 67 anciens ids des cinq sources, tous tranchés : **53 ersetzt, 14 veraltet**, 0 ouvert.
+  - 2 divergences sont résolues : `vorschuss` et `monatsabschluss_lohn` étaient « veraltet » pour D5, « ersetzt » pour D-LOHN ; tranché ersetzt.
+  - La session B a tranché elle-même 22 ids, notés dans `b3-alt-urteile.json`.
+- **Liste exacte des anciens Abläufe à effacer complètement** (`loeschen`), avec les fichiers qui les portent encore, recalculés par git grep : auslagen, ausschreibung_angebot, altfall_klaerung, projekt_wochenstatus, strafzettel, inventur, qm_jahresbewertung, prozess_verbesserung, eingangsrechnung, jahresabschluss, rechnung_verfolgung, storno_ausgangsrechnung, ust_bwa, steuer_finanzamt.
+  - 2 listes « nicht anfassen » : `strafzettel` n'apparaît que comme mot d'une liste « Geld », `jahresabschluss` comme thème de démo.
+  - `fall_dossier` n'est PAS périmé.
+- **Gestes sans Ablauf** : D5 213, LOHN 16 (surtout des réglages). Ils sont gardés pour B4 ③.
+- Banc `tests/ablaeufe-1216/katalog-banc.test.mjs` : **8/8** en UTC et en Europe/Berlin. Bancs de la session : 30/30.
+- **D1, collision levée, et manque découvert** :
+  - le registre de D1 s'écrit désormais dans `registre-lecture-d1.json` (avant, D1 et D2 écrasaient le même fichier) ;
+  - le banc D1 montre alors que **la lecture de D1 n'est pas intégrale sur le code actuel** : 82 fichiers absents (11 261 lignes : abwesenheit, bestaetigung, durchfuehrung, ma-*), `App.jsx` 3050–3131 et 6746–14248 sautés, et 2 défauts de données déjà relevés en B1 ;
+  - ce n'est pas un lot de B : signalé à la coordination ;
+  - le catalogue reprend D1 tel qu'il a été livré.
+
+## B4 — Spécification VERNETZUNG (`docs/ablaeufe-1217/VERNETZUNG.md`)
+
+- **Document** `VERNETZUNG.md`. La répartition élément par élément est **générée** par `vernetzung-bauen.mjs` :
+  - `VERNETZUNG-ZUORDNUNG.json` : chaque élément avec son motif et son lot ;
+  - `VERNETZUNG-LOSE.md` : la table chiffrée des lots.
+- **Couverture** :
+  - ① un lecteur unique `stufeFuer`, avec son jumeau SQL `vernetzung_stufe`, qui remplace les 4 endroits (V1, puis V2 pour brancher les quatre lecteurs) ;
+  - ② héritage le long des chaînes, plus un Regler « Kette » (V4) ;
+  - ③ **388 Schutz → Regler** (V3) : 247 plafonds, avec pour défaut la valeur d'aujourd'hui (0 : 101, 1 : 84, 2 : 14, 3 : 39, 4 : 8, 5 : 1), et 141 limites techniques affichées ;
+  - ④ **2 245 Regler ohne Wirkung** (1 712 relevés et 533 implicites, issus de D1/D3) : exécuteurs communs P1–P4 (V5), branchement par domaine (V6.*, 29 lots), Stufe 5 (V12, 373 éléments) ;
+  - ⑤ **784 trous**, dont 21 de détection : E1 signal de fin → événement 356, E2 tic serveur 125, E3 cloche 157, E4 fin de chaîne à confirmer 146 (V7 et V8.*, 19 lots) ;
+  - ⑥ bancs par niveau 1–5 (V9) ;
+  - ⑦ effacement des 14 périmés (V10 : filtre sous clé et migration écrite ; retrait physique seulement après accord de la Chefin).
+- **53 lots**, tous sous une clé AUS `…_1217`, avec leurs dépendances (sans cycle) et leurs chiffres.
+  - Paie en dernier, dans un lot isolé : V11, 44 Regler et 103 trous, déclencheurs seulement.
+  - 3 points de paie restent à la décision de la Chefin : le niveau 4 câblé en dur de la règle AZK, les verrous `service_role` et sans JWT, `offeneFaelleLesen` qui laisse passer quand le magasin est illisible.
+- **Choix notés** :
+  - Netz 3 → niveau 4 « ohne Einspruch » ;
+  - l'identité AUS se mesure sur l'affichage et les écritures, pas sur le bundle ;
+  - un geste sans exécuteur est plafonné à 2, et c'est dit dans le Regler ;
+  - E4 confirme une fin de chaîne au lieu d'inventer une suite.
+- Banc `tests/ablaeufe-1216/vernetzung-banc.test.mjs` : **7/7**. Session : **37/37** en UTC et en Europe/Berlin.
+
+## B5 · V1 — Le lecteur unique du niveau (clé `concept:vernetzung_1217`, AUS)
+
+- **Client** : `src/lib/vernetzung/stufe.js` (`stufeFuer`), fichier pur.
+  - Ordre de lecture : pas → Katalogzeile → Ablauf → chaîne → domaine → défaut. Le résultat porte un plafond.
+  - Netz 0–3 → 0, 2, 4, 4 (3 = 4 sans Einspruch).
+  - La phrase affichée est en allemand.
+  - `domaenen.gen.js` (700 Abläufe) est généré par `scripts/vernetzung/domaenen-bauen.mjs`.
+- **Serveur** : migration ÉCRITE `20261217120000_vernetzung_stufe.sql`, avec son inverse. Elle ajoute 2 fonctions, sans table ni clé lue, fermées à anon et authenticated. Les 2 fonctions sont déclarées dans `manifest-abweichungen.json` (« ausstehend ») : `db-manifest vergleich` donne 0 écart.
+- **Constat en route** : le serveur pose lui-même le Schutz d'une ligne Netz (`netz_motor_schutz_element`), ramène la paie à 0 et un élément protégé à 1 dès l'écriture. Le lecteur suit cette réalité.
+- **Clé AUS** : aucun fichier de l'app n'importe `src/lib/vernetzung/` (prouvé par le banc), et aucune fonction serveur n'appelle `vernetzung_stufe`. L'app est donc identique.
+- **Fiche** : `docs/schalter/concept-vernetzung-1217.md`.
+- **Bancs** (client et PGlite, mêmes 17 cas, serveur = client = attendu) : **46/46** en UTC et en Europe/Berlin. t12 (ETAT-CIBLE) et s01 restent verts.
+
+## B5 · V2 — Les quatre lecteurs passent par le lecteur unique (clé `vernetzung:leser_1217`, AUS)
+
+- **Client** : `src/lib/vernetzung/leser.js`. Il est branché sous `leserAn()`, c'est-à-dire la maîtresse ET la clé du lot :
+  - `autopilotStufe` (`autopilot.js`) → `domaeneStufe` = `stufeFuer({ domaene }).wirksam` ;
+  - `niveauMax` (`katalog.js`) → `katalogNiveauMax` ;
+  - `stufenGrenze` (`netzSteuerung.js`) → `netzGrenzeMax`, même texte.
+- **Relecture** : les niveaux sont relus à chaque carte des clés et après chaque réglage (`autopilotNachReglung`, appelée par Regler etape7 et `selbst.js`). C'est la fin de la lecture unique au démarrage.
+- **Regler etape7** : une marque « Wirksam: Stufe n (Quelle), gedeckelt auf g (…) » par ligne.
+- **Serveur** : migration ÉCRITE `20261217120100_vernetzung_leser.sql`, avec son inverse.
+  - `vernetzung_leser_an()` lit les deux clés.
+  - `zwilling_autonomie_darf` et `autopilot_darf` passent par `vernetzung_stufe` quand la clé est AN. Quand elle est AUS, leur corps d'avant V2 est recopié mot pour mot.
+  - `ETAT-CIBLE.json` : +2 entrées (`concept:vernetzung_1217`, `vernetzung:leser_1217`). `manifest-abweichungen.json` : +1 entrée. `db-manifest vergleich` : 0 écart.
+- **Choix notés** :
+  1. V3 n'est pas posé, donc les plafonds restent les constantes d'aujourd'hui, rendues par `stufe.js` (`netzDeckel`, ramené à 0–3 par `stufeZuNetz`). Le client rend les mêmes valeurs AUS et AN. V3 changera la source, pas l'appel.
+  2. Dans `katalog.js`, la paie reste au garde-fou commun (1) jusqu'à V11 ; décision de paie laissée à la Chefin.
+  3. Au serveur, `zwilling_autonomie_darf` sous la clé suit l'ordre unique (Katalogzeile → domaine de l'autopilote du bereich → défaut).
+     - Il peut donc différer d'aujourd'hui pour une ligne **sans réglage propre** : le bereich « projekte », sans domaine d'autopilote, tombe au défaut.
+     - Le banc PGlite vérifie que chaque écart AN/AUS touche une telle ligne.
+  4. L'inverse de V2 passe avant celui de V1 : `vernetzung_leser_an` appelle `vernetzung_stufe`.
+- **Importeurs de `src/lib/vernetzung/`** : liste FERMÉE de 5 fichiers (`stufe-v1.test.js`). App.jsx et AssistentFrage.jsx ne sont pas touchés.
+- **Fiche** : `docs/schalter/vernetzung-leser-1217.md`. La fiche maîtresse est mise à jour.
+- **Bancs** :
+  - `leser-v2.test.js` (12) et `leser-v2-pglite.test.js` (4) : AUS = instantané et corps d'avant (rejoués par l'inverse) ; une seule clé = AUS ; AN = `stufeFuer` / `vernetzung_stufe`.
+  - Lecteurs voisins, Regler, selbst, V1, t12 : **523/523** en UTC et en Europe/Berlin.
+  - Build : 139 assets (≤ 140).
+
+## B5 · V3 — Chaque Schutz devient un Regler (clé `vernetzung:schutz_regler_1217`, AUS)
+
+- **Serveur** : migration ÉCRITE et GÉNÉRÉE `20261217120200_vernetzung_schutz_regler.sql`, avec son inverse. Script : `scripts/vernetzung/schutz-regler-bauen.mjs` (`--check`).
+  - Table `zwilling_schutz_regler` : **388** lignes d'inventaire (247 plafonds, 141 « grenze » seulement affichées) et **6** plafonds lus par les lecteurs. Standard = wert = aujourd'hui.
+  - `vernetzung_schutz_wert(id, constante)` : `zwilling_autonomie_grenze` et `vernetzung_stufe` sont recopiés de leur dernière migration ; seules leurs constantes de plafond y passent.
+  - Setter : Geschäftsführung seule ; Grund de 3 à 300 caractères ; Grenze refusée (0A000) ; Verlauf écrit ; plafond 0–5, paie comprise.
+- **Client** :
+  - les plafonds sont lus à la carte des clés (`backendFlag.konfigSetzen` → `vernetzungKarteGekommen`, appel ajouté sur la même ligne, aucune ligne ajoutée) ;
+  - `netzDeckel`, `stufenGrenze` et `niveauMax` les utilisent sous V2 ;
+  - écran « Schutz als Regler » dans l'onglet Autonomie : 6 plafonds nommés en allemand, inventaire replié et marqué « Noch ohne Wirkung ».
+- **Choix notés** :
+  1. Les 247 plafonds d'inventaire n'ont pas encore de lecteur. Leurs valeurs (tirées de la dissection) sont gardées telles quelles. Seuls les 6 plafonds lus s'offrent au réglage dans l'écran ; les autres deviennent effectifs lot par lot (V6.*).
+  2. Le Verlauf passe par l'art `autonomie`, avec le ziel `schutz:<id>`. Aucune contrainte touchée.
+  3. Les plafonds « frei » ne sont pas réglables : au-dessus, c'est la Stufe 5, qui a sa propre clé.
+  4. Le trigger Netz (`netz_motor_stufen_schutz`) ramène toujours une écriture de paie à 0 et un élément protégé à 1. Un plafond Netz monté change ce que le client offre et `vernetzung_stufe`, pas encore l'écriture : V11 (paie), V5/V6.
+- **Correction de V2 (lot 6)** : le banc g6 (`g6-inverse-gardes-1204-pglite`) était rouge depuis V2. Ce banc défait toutes les migrations qui s'appuient sur l'autopilote, et V2 redéfinit des fonctions de 120400 et 090000. Correction : V2 et V3 sont ajoutés à `SANS_AUCH` (ajout de liste, comme pour 121500). g6 : 10/10.
+- **Contrôles** : `ETAT-CIBLE` +1 entrée ; `manifest-abweichungen` +27 (table, colonnes, 4 fonctions et 2 corps redéfinis) ; `db-manifest` : 0 écart ; build : 139 assets.
+- **Bancs** : `schutz-v3.test.jsx` (13) et `schutz-v3-pglite.test.js` (5). Avec les lecteurs voisins, V1, V2, g6, t12 et `src/data` : **1038/1038** en UTC et en Europe/Berlin. m2-s-droits : 21/21.
+
+## B5 · V4 — Héritage le long d'une chaîne (clé `vernetzung:kette_1217`, AUS)
+
+- **Chaînes** : composantes connexes du graphe `weiter` de KATALOG.json, soit **88** chaînes et **434** membres (266 Abläufe seuls). Id d'une chaîne : `kette:<plus petit id>`.
+  - Générées par `scripts/vernetzung/ketten-bauen.mjs` (`--check`) : `src/lib/vernetzung/ketten.gen.js` (titres allemands, paie, prédécesseurs), plus la migration et son inverse.
+- **Serveur** : migration ÉCRITE et GÉNÉRÉE `20261217120300_vernetzung_kette.sql`.
+  - Tables `zwilling_ablauf_kette` (700 lignes) et `zwilling_ablauf_stufe` (`eigen` / `kette`).
+  - `vernetzung_stufe` est redéfinie sur le corps de V3. Sous la clé : ligne propre de l'Ablauf, puis héritage du déclencheur. Clé AUS : ni l'une ni l'autre.
+  - Setters de chaîne et d'Ablauf : Geschäftsführung, Grund, Verlauf. La paie n'est jamais réglée : membres sautés, 0A000 pour un Ablauf de paie.
+- **Client** :
+  - `leser.js` : `ketteAn`, `ablaufStufen`, `vernetzungQuellen` (les sources du lecteur unique telles que l'app les connaît : plafonds V3, lignes V4, drapeau d'héritage) ;
+  - `stufeFuer` respecte `kette: false` ;
+  - écran « Ketten » dans l'onglet Autonomie.
+- **Choix notés** :
+  1. Pour une ligne posée par la chaîne, `vernetzung_stufe` rend `quelle = 'ablauf'`, comme pour une ligne propre : c'est la ligne de l'Ablauf qui a gagné. `kette` reste la source quand le niveau est **hérité d'un déclencheur** sans ligne.
+  2. Pas d'effacement d'une ligne propre (aucun DELETE). Pour revenir à la chaîne, on pose la même valeur.
+  3. `ausgeloest_von` n'est transmis par personne avant V7 : l'héritage agit pour les appels qui le passent.
+  4. Le banc commun V1 (PGlite) pose la clé V4 pour décrire le lecteur entier (cas 10, héritage).
+  5. g6 : V4 entre dans `SANS_AUCH` avec V2 et V3 (ajout de liste).
+- **Contrôles** : `ETAT-CIBLE` +1 ; `manifest-abweichungen` +32 ; `db-manifest` : 0 écart ; build : 139 assets (ketten.gen dans un morceau partagé tardif, pas dans l'entrée).
+- **Bancs** : `kette-v4.test.jsx` (8) et `kette-v4-pglite.test.js` (5). Ensemble des bancs voisins : **1051/1051** en UTC. En Europe/Berlin, 1050/1051 au premier passage : le banc de vitesse `reseau-n1-langsam-gleich` a échoué pendant un build lancé en parallèle ; relancé seul, il passe (3/3 en UTC et en Berlin).
+
+## B5 · V5 — Les exécuteurs communs des niveaux 2, 3 et 4 (clé `vernetzung:ausfuehrer_1217`, AUS)
+
+- **Client** :
+  - `src/lib/vernetzung/gesten.js` : registre des gestes, plafond dit (sans exécuteur ≤ 2, sans Rückgängig ≤ 3) ;
+  - `src/lib/vernetzung/ausfuehren.js` : `stufeHandeln` (0 rien · 1 signal · 2 brouillon · 3 après le Ja · 4 après le délai d'Einspruch, avec Rückgängig), plus `jaSagen`, `neinSagen`, `rueckgaengigMachen` et `faelligeAusfuehren` ;
+  - carte « Aufträge des Zwillings » dans « Mein Zwilling » (MeinZwillingD1, montée sous la clé).
+- **Serveur** : migration ÉCRITE `20261217120400_vernetzung_auftraege.sql`, avec son inverse.
+  - Table `zwilling_auftraege` et 6 RPC réservées au Büro.
+  - Le niveau est revérifié par `vernetzung_stufe`. Une clé d'unicité par fait.
+  - `vernetzung_tick()`, avec un job pg_cron de 15 min écrit sous garde (sans pg_cron : avis, rien posé).
+- **Choix notés** :
+  1. Un ordre échu est exécuté par le client à l'ouverture de « Mein Zwilling » : un geste est une fonction de dépôt client. Le serveur garde l'ordre, le délai et l'état.
+  2. Le niveau 4 exige un Rückgängig, sinon le geste est plafonné à 3. Le niveau 5 est plafonné à 4 jusqu'à V12.
+  3. Le brouillon et le résultat sont aplatis : seulement des nombres, textes et booléens, aucun objet, donc aucune fiche de personne.
+  4. La carte est montée dans MeinZwillingD1, la vue Büro « Mein digitaler Zwilling ». Les autres variantes de Mein Zwilling suivront avec le premier lot V6 qui y produit des ordres.
+- **Contrôles** : `ETAT-CIBLE` +1 ; `manifest-abweichungen` +48 ; `db-manifest` : 0 écart.
+- **Bancs** : `ausfuehrer-v5.test.jsx` (11, geste témoin) et `ausfuehrer-v5-pglite.test.js` (4). Ensemble des bancs voisins (lecteurs, Regler, premium, V1–V5, g6, t12, src/data, m2-s-droits) : **1104/1104** en UTC et en Europe/Berlin. Bancs Mein Zwilling : 58/58. Build : 139 assets.
+
+## B5 · V6 — Socle des branchements par domaine, puis V6.verw.1a : les Abweichungen (clé `vernetzung:wirkung_verw_1217`, AUS)
+
+- **Découpage** : V6.verw.1 compte 25 Abläufe dans 5 modules. Il est livré en sous-lots, un par module :
+  - 1a Abweichungen (6 Abläufe) ;
+  - 1b Audit-Mappe et QM (2) ;
+  - 1c Arbeitsunfall (2) ;
+  - 1d Dateien (12) ;
+  - 1e Datencenter (3).
+- **Socle client** : `src/lib/vernetzung/lauf.js`.
+  - Un « Auslöser » réutilise la reconnaissance déjà écrite par le module et rend des faits ; chaque fait passe par `stufeHandeln`. Aucun effet de bord n'est ajouté dans les fonctions de lecture des modules.
+  - Les branchements sont réunis dans **un seul** morceau chargé à la demande (`wirkung/index.js`), et seulement sous la clé de leur domaine.
+  - Le passage se fait à l'ouverture de « Mein Zwilling ».
+  - Sources : le domaine de chaque Ablauf et le niveau de l'autopilote.
+- **Socle serveur** : migration ÉCRITE et GÉNÉRÉE `20261217120500_vernetzung_wirkung.sql`, avec son inverse.
+  - Table `zwilling_ablauf_domaene` (700 lignes) et `vernetzung_wirkung_an(domaine)` : 10 clés en toutes lettres, pour t12.
+  - `zwilling_auftrag_anlegen` exige la clé du domaine et revérifie le niveau **avec** le domaine.
+  - Correction de V5 : sans le domaine, le serveur aurait refusé tout ordre dont le niveau vient de la Selbstständigkeit du domaine.
+- **`gesten.js`** reçoit `deckel` et `deckelGrund` (acte humain par nature) ainsi que `deckelFuer(ctx)` (plafond selon le fait).
+- **V6.verw.1a** (`wirkung/verw.js`) : 6 Abläufe, 11 gestes (un par pas de la dissection) et 8 déclencheurs, sur le registre `nichtkonformitaeten.js`.
+  - **Exécuteurs** (les portes du registre, avec leur garde de droits) :
+    - schliessen, avec Rückgängig = wiedereroeffnen ;
+    - wiedereroeffnen ;
+    - bewerten, avec le jugement d'un cas antérieur du même fait ;
+    - massnahmeHinzufuegen, qui reprend la mesure d'un cas antérieur et pose une Frist à +3 Werktage ; Rückgängig = massnahmeZurueckziehen.
+  - **Plafonds selon la dissection** :
+    - clôture seule seulement pour « gering, nicht wesentlich », sinon après le Ja ;
+    - réouverture : ≤ 3 ;
+    - Ursache, Sofortmaßnahme, Korrektur, Wirksamkeit : ≤ 2 (Vorschlag) ;
+    - Erklärung, Meldung du Mitarbeiter, Erfassen depuis les sources : ≤ 1, avec la raison dite (pour Erfassen, le déclencheur des sources viendra avec V8).
+  - **Brouillons** : des ids et des mots-clés, jamais un nom. La mesure reprise est relue au registre au moment d'agir.
+- **Choix notés** :
+  1. Un acte exécuté par le Zwilling passe par la porte du registre **avec les droits du compte qui a ouvert « Mein Zwilling »**. Si ce compte n'a pas le droit, le registre refuse et l'ordre passe à « fehler » ; rien n'est forcé.
+  2. Les dissections proposent parfois un niveau 4 sans retour possible (« zurück: fehlt »). La règle commune l'emporte : sans Rückgängig, au plus 3.
+  3. **Build** : 140 assets, la limite est atteinte. Le morceau `wirkung` est unique ; les domaines suivants s'y ajoutent sans nouveau fichier.
+- **Contrôles** : `ETAT-CIBLE` +10 ; `manifest-abweichungen` +10 ; `db-manifest` : 0 écart.
+- **Bancs** : `wirkung-verw-1a.test.js` (15) et `wirkung-v6-pglite.test.js` (4). Avec les bancs voisins (V1–V5, g6, t12, src/data, m2-s-droits, src/lib/audit, Mein Zwilling) : **1446/1446** en UTC et en Europe/Berlin.
+
+## LOT 11 · V6.verw.1b — Audit-Mappe et Nachfassen du QM
+
+- **Fichier** : `src/lib/vernetzung/wirkung/verwAudit.js`, enregistré par `verw.js`.
+  - Même clé `vernetzung:wirkung_verw_1217` et même morceau `wirkung` : aucun nouveau fichier de build (**140 assets**).
+  - Aucune migration : les deux Abläufe sont déjà rattachés à `verw` dans `zwilling_ablauf_domaene`.
+- **2 Abläufe, 8 gestes (un par pas de la dissection), 5 déclencheurs.**
+  - `D4.audit.auditMappeVorbereiten` (7 pas) :
+
+    | Pas | Plafond | Raison |
+    |---|---|---|
+    | mappeAnlegen | ≤ 1 | « Kein Auditdatum im System » : le déclencheur « N jours avant l'échéance » attend une échéance d'audit, qui n'existe pas encore |
+    | mappeUmfangSetzen | ≤ 1 | Zeitraum et Kunde ne sont écrits qu'avec le Umfang |
+    | mappeBefundSetzen | ≤ 1 | aucune source d'où reprendre un stand (dissection, niveau 4 : aucun) |
+    | parcoursKorrekturZuweisen | ≤ 3 | voir ci-dessous |
+    | parcoursKorrekturErledigt | ≤ 3 | pas de retour |
+    | parcoursWirksamkeit | ≤ 2 | la preuve d'efficacité reste au QM |
+    | mappeZurueckziehen | ≤ 3 | Rückgängig = wiederherstellen |
+
+    - **parcoursKorrekturZuweisen**, par la porte `korrekturZuweisen` :
+      - le registre : `erfassen`, puis `massnahmeHinzufuegen` ;
+      - Frist à +5 Tage ;
+      - Rückgängig = massnahmeZurueckziehen.
+  - `D4.audit.qmNachfassen` : ≤ 3 (une cloche partie ne se reprend pas). Après le Ja : `nachfassen` puis `nachfassGlockeLaeuten`.
+- **Déclencheurs** :
+  - **lacune « fehlt » sans correction vivante** :
+    - calculée sur ce que la Mappe porte (constats à la main, Gleis) ;
+    - les sources de la semaine ne sont pas rechargées (`mappeQuellenLaden` est trop lourd pour un passage) ;
+    - « nicht gemessen » n'est jamais pris pour « fehlt ».
+  - **correction « offen » dont le maillon est passé à « vorhanden »** → « erledigt melden ».
+  - **correction d'audit « erledigt, Wirksamkeit offen »** → audit.wirksamkeit. `nk.wirksamkeit` (1a) se tait pour ce dossier : un fait, un dossier.
+  - **Mappe à retirer** : la période est passée, et rien n'a été écrit depuis sa fin. Une Mappe travaillée après la période n'est pas proposée.
+  - **Tankanfrage « Überfällig »** :
+    - même lecture que la Bilanz (`kraftstoffRepository.leitstand`), avec `regardJe` et `antwortLage` ;
+    - la demande doit attendre la maison ;
+    - un seul dossier par palier et par dernier regard.
+- **Choix notés** :
+  1. La dissection autorise le niveau 4 pour « Korrektur zuweisen », mais la personne responsable du chantier n'est pas lue dans les Stammdaten, et un brouillon ne porte jamais de nom. La mesure est donc adressée à « Bauleitung der Baustelle <A-Nr.> », après le Ja : plafond 3, avec la raison dite.
+  2. Les Urlaubsanträge du Nachfassen restent hors de ce lot : leur file voisine la paie (AbwesenheitenView). Ils viendront avec V11.
+  3. Retirer une Mappe reste à « nach Ja » (dissection : 4 = aucun). Le déclencheur exige qu'il n'y ait eu aucune activité après la période, pour ne pas proposer le retrait d'un audit mené.
+- **Bancs** : `wirkung-verw-1b.test.js` (9) ; `wirkung-verw-1a.test.js` (15), qui compte maintenant 19 gestes et 13 déclencheurs pour verw. Avec les bancs voisins (V1–V6, g6, t12, src/data, m2-s-droits, src/lib/audit, src/modules/audit, Mein Zwilling) : **1660/1660** en UTC et en Europe/Berlin. Bancs qui lisent le code des portes Nachfassen, Mappe, Kraftstoff et antwortLage : 1120/1120.
+
+## LOT 12 · V6.verw.1c — Arbeitsunfall
+
+- **Fichier** : `src/lib/vernetzung/wirkung/verwUnfall.js`, enregistré par `verw.js`.
+  - Même clé et même morceau `wirkung` : **140 assets**.
+  - Aucune migration : les deux Abläufe sont déjà rattachés à `verw`.
+- **Données de santé (Art. 9 DSGVO)** :
+  - aucun brouillon ni aucune clé de dossier ne porte un nom, un Hergang, un Körperteil ou l'Arbeitsunfähigkeit : seulement l'id de la déclaration et un jour ;
+  - les lectures passent par les RPC du module (`arbeitsunfaelle_eigene`, `verbandbuch_lesen`), qui refusent à qui n'a pas le droit ; un refus ne donne aucun fait.
+- **2 Abläufe, 4 gestes, 3 déclencheurs** :
+
+  | Pas | Plafond | Raison |
+  |---|---|---|
+  | unfallMelden | ≤ 1 | déclaration légale personnelle ; de plus, la Krankmeldung n'écrit aucune marque « Arbeitsunfall » (le lien vit au Verbandbuch), donc aucun fait à reconnaître |
+  | krankVerknuepfen | ≤ 2 | le lien naît à l'envoi de la Krankmeldung, dont l'id n'existe pas avant |
+  | verbandbuchBearbeiten | ≤ 3 ; ≤ 2 si la ligne est déjà bearbeitet | la BG-Anzeige est un acte légal hors app |
+  | nkErfassen | ≤ 3 | pas de retour |
+
+  - **krankVerknuepfen** : signalé quand il y a une seule déclaration des 3 derniers jours, sans Krankmeldung liée.
+  - **verbandbuchBearbeiten** :
+    - déclenché par AU = ja, sans décision BG, à J+3 (la règle de `n3_bg_frist`) ;
+    - après le Ja : `bearbeiten(id)`, puis `nkNachBearbeitung`, la suite du module sous SA clé.
+  - **nkErfassen** :
+    - déclenché par une ligne traitée, avec AU ou BG erstattet, sans dossier `arbeitsunfall:<id>` ;
+    - la phrase est celle de `nkAusUnfall` : Baustelle et jour, rien de médical ;
+    - si `arbeitsunfall:nk_auto_1130` est AN, le dossier existe déjà et il n'y a aucun fait.
+- **Choix notés** :
+  1. Pour le lien Krankmeldung, la dissection autorise un 4 (« lien seul »). Le Zwilling n'a pas l'id de la Krankmeldung, et deviner qu'une maladie vient d'un accident serait une affirmation de santé. Le pas reste donc un Vorschlag.
+  2. Le Zwilling ne pose jamais la décision BG (erstattet ou nicht nötig) : il marque « bearbeitet » après le Ja, et la cloche BG-Frist du serveur continue tant que la décision manque.
+- **Réparations de bancs (rouges depuis les lots V1–V6, absents de mes jeux voisins)** :
+  - `vertretung-pglite.test.js` tient la liste fermée des migrations postérieures à D1. J'y ajoute les noms de 120000–120500, ajout de liste seulement, comme le banc le prévoit.
+  - `messung-alles-1213` vérifie que `schalterManifest.json` est à jour.
+    - Le manifeste est régénéré par `node scripts/messung-schalter-manifest.mjs`.
+    - La fiche `vernetzung-wirkung-1217.md` nomme maintenant les 10 clés en toutes lettres : avant, 9 n'avaient pas de fiche.
+    - Il reste 61 clés sans fiche, toutes antérieures à B.
+  - J'ai cherché les autres listes fermées de migrations (bancs qui citent les dernières migrations antérieures) : 29/29.
+- **Bancs** :
+  - `wirkung-verw-1c.test.js` : 7 ;
+  - 1a, mis à 23 gestes et 16 déclencheurs : 15 ;
+  - 1b : 9 ;
+  - bancs voisins : 1667/1667 en Europe/Berlin. En UTC, le seul rouge est le banc de vitesse `reseau-n1-langsam-gleich`, qui tombe sous charge et passe seul ;
+  - 116 bancs qui citent l'Arbeitsunfall ou le Verbandbuch, après les deux réparations : verts. `t4-fachbereiche-chromium` est un rendu Chromium qui tombe sous charge et passe seul.

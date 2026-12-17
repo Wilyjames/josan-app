@@ -1,0 +1,3161 @@
+{
+ "lot": "statistikA",
+ "fichiers": {
+  "src/modules/statistik/alarmGlocken.js": {
+   "lignes": 108,
+   "tranches": [
+    [
+     1,
+     66,
+     "Envoi groupé des alarmes du Cockpit : alarmGlockenSenden (l.58) compare la signature JSON au dernier lot de l'onglet et appelle repo.sendeAlle(liste) en tâche de fond (l.64), sans attendre ni retenter ; le balai alarmGlockenRaeumen (l.46) appelle repo.raeumeAuf (préfixe stat-alarm:, 6 types) seulement sous la clé statistik:alarm_glocken_raeumen_1121 et après 10 s de calme (ALARM_RUHE_MS)."
+    ],
+    [
+     67,
+     108,
+     "alarmGlockenVormerken (l.78) retient le lot sans parler au serveur et calcule le soll sûr (lu, ≤ 12 alarmes) ; alarmGlockenGeste (l.89) envoie au premier geste pointerdown/keydown dans le cockpit ; alarmLotWennGelesen (l.104) rend [] tant que décisions ou règles ne sont pas lues. Aucune écriture métier : c'est le mécanisme d'émission des cloches d'alarme (le jumeau n'a donc qu'un déclencheur humain : un geste dans l'écran)."
+    ]
+   ]
+  },
+  "src/modules/statistik/befundGlockeZiel.js": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Fonction pure befundGlockeZiel(rolle, baustelle) : lit ansichtenVon(rolle) (roles.js) et rend {view:'defizit', baustelle} si le profil a « defizit » au menu, sinon {view:'todos'} ; aucune écriture, sert de cible à toutes les cloches des Befunde."
+    ]
+   ]
+  },
+  "src/modules/statistik/befundRueckwege.js": {
+   "lignes": 86,
+   "tranches": [
+    [
+     1,
+     53,
+     "Table ARTEN des trois gestes inverses (zuruecknehmen, wiedereroeffnen, trennen) avec libellés allemands et appel du repository ; rueckwegeFuer(b) rend les boutons permis selon le statut (zurückgenommen exclut Zurücknehmen ; Wiedereröffnen seulement si abgeschlossen/zurückgenommen ; Trennen seulement si aufgabeId)."
+    ],
+    [
+     54,
+     86,
+     "rueckwegAusfuehren (l.57) ouvre frage() avec motif obligatoire et, après « oui », appelle a.tun(repo,{id,grund,akteur}) via ruf (l.70) → befundRepository.befundZuruecknehmen/befundWiedereroeffnen/aufgabeTrennen ; befundMonateZu (l.78) lit state:abschluss une fois (repo.list) pour savoir quels mois sont clos — lecture seule."
+    ]
+   ]
+  },
+  "src/modules/statistik/befunde.js": {
+   "lignes": 370,
+   "tranches": [
+    [
+     1,
+     109,
+     "En-tête de doctrine puis outillage : melde() met notificationsRepository.sende en file de fond (l.69, délai 4 s), zieheZurueck() retire la cloche statistik-befund:<id> sous glocke:erledigt_raeumt (l.71) ; monatsTor (l.77) refuse les mois clos sauf sous statistik.befund_nach_abschluss ; befundAbschlussEmpfaenger (l.99) ajoute le porteur sous statistik:befund_abschluss_besitzer_1130."
+    ],
+    [
+     110,
+     186,
+     "befundAnlegen (l.127) : verrou du mois, ursacheArt recalculée à la porte, befundFehler (5 obligations), anti double-clic, puis sSet(state:statistik_befunde) l.172, logEreignis befund_angelegt l.173 et cloche statistik_befund au porteur dispo:<besitzerRolle> l.178 (wichtig si cause bestätigt)."
+    ],
+    [
+     187,
+     280,
+     "befundZuruecknehmen (l.190, sSet l.201, Verlauf befund_zurueckgenommen, retrait + cloche l.205), befundAbschliessen (l.217, exige nachherWert mesurable via abschlussBild, sSet l.237, cloche aux STATISTIK_ALARM_EMPFAENGER l.245), befundWiedereroeffnen (l.256, sSet l.268, cloche l.272) — tous à motif obligatoire."
+    ],
+    [
+     281,
+     370,
+     "aufgabeVerknuepfen (l.284) crée la tâche par koordinationRepository.todoSpeichern (l.301, clientRequestId befund:<id>) puis sSet l.314, Verlauf et cloche wichtig au porteur (l.319) ; aufgabeTrennen (l.329, sSet l.342, cloche l.346) ; le repository sérialisé est gardé par torWache('kosten') l.369."
+    ]
+   ]
+  },
+  "src/modules/statistik/components/BefundRueckwege.jsx": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "Composant des trois boutons inverses d'un Befund : masqué si !darfSchreiben('kosten') (l.16), grisé si mois clos ou statut du mois non lu (l.19-26) ; le clic appelle rueckwegAusfuehren (l.28) qui écrit par befundRepository ; aucune écriture directe ici."
+    ]
+   ]
+  },
+  "src/modules/statistik/components/DatevEinstellungen.jsx": {
+   "lignes": 74,
+   "tranches": [
+    [
+     1,
+     40,
+     "Brouillon local des réglages DATEV (Berater, Mandant, WJ-Beginn, Sachkontenlänge, SKR, comptes par catégorie) ; « Vorschlag » remplit les comptes vides par skrVorschlag sans écrire ; speichern (l.35) appelle statistikRepository.datevEinstellungenSetzen (l.37) → sSet state:statistik.einstellungen.datev + Verlauf datev_einstellungen_gesetzt (repository.js:996)."
+    ],
+    [
+     41,
+     74,
+     "Rendu du panneau <details> : champs désactivés si !darf (darf = darfSchreiben('kosten') passé par StatistikBereich.jsx:1273), liste des champs manquants (datevKopfFehlt) et boutons « Vorschlag … für leere Kategorien » / « Speichern » affichés seulement si darf ; aucun signal émis."
+    ]
+   ]
+  },
+  "src/modules/statistik/components/KundenAuswertung.jsx": {
+   "lignes": 78,
+   "tranches": [
+    [
+     1,
+     40,
+     "Section « Rentabilität je Kunde » : state local du filtre client, agrégation par rentabilitaetJeKunde(zeilen) (logic.js) ; aucune écriture, choix du filtre en mémoire seulement."
+    ],
+    [
+     41,
+     78,
+     "Tableau par client (Erlös, Lohn masqué en LOHN_NICHT_SICHTBAR si lohnUnbekannt, Kraftstoff, Material, Unterkunft, Pauschal-Umlage, Gewinn, Marge) et liste des Baustellen du filtre ; affichage pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/statistik/components/statistikZieleStil.js": {
+   "lignes": 7,
+   "tranches": [
+    [
+     1,
+     7,
+     "Injecte la feuille statistikZiele.css dans <head> via stilEinsetzen au chargement du morceau ; aucun effet métier, aucune écriture de données."
+    ]
+   ]
+  },
+  "src/modules/statistik/components/KostenInventar.jsx": {
+   "lignes": 301,
+   "tranches": [
+    [
+     1,
+     109,
+     "Zeile.aendern (l.73) : changer le Kostenmodell d'une catégorie demande frage() (catégorie, ancienne/nouvelle règle, nb positions, montant) puis appelle setzen = st.kostenmodellSetzen (l.90) → statistikRepository.kostenmodellSetzen (repository.js:192) qui écrit state:statistik.einstellungen.kostenmodell + Verlauf kostenmodell_gesetzt ; refus → la liste reprend sa valeur."
+    ],
+    [
+     110,
+     210,
+     "aufStandard (l.118) : retour au standard avec motif obligatoire puis zuruecksetzen (l.132) → kostenmodellZuruecksetzen (repository.js:238, delete de la catégorie + Verlauf) ; rendu du sélecteur JosanWahl (l.166, désactivé si !darf) et du bouton « ↺ Standard » (l.182) visible seulement si darf ; pastille « eigene Regel »."
+    ],
+    [
+     211,
+     301,
+     "KostenInventar : darf = darfSchreiben('kosten', drole, schreibRechte) (l.226), mois affiché pour le verrou, inventaire calculé par kostenInventar (logic.js) ; passe st.kostenmodellSetzen/kostenmodellZuruecksetzen à chaque ligne (l.289). Aucun signal (glocke) émis pour un changement qui déplace des milliers d'euros."
+    ]
+   ]
+  },
+  "src/modules/statistik/components/StatistikBereich.jsx": {
+   "lignes": 2176,
+   "tranches": [
+    [
+     1,
+     100,
+     "Imports et utilitaires : kostenZuordnen (befehle.metier.js) l.26, statistikRepository/monatsWache l.37, DatevEinstellungen l.80 ; akteurName, zahl/kostenFormWerte/verteilungAnzeige (lecture du formulaire), tabSpeicher (sessionStorage). Aucune écriture."
+    ],
+    [
+     101,
+     250,
+     "kraftstoffModusInfo réexporté, pastille KraftstoffModusPastille, fuelWochenImZeitraum, schluesselText (lecture des pools de Pauschal-Umlage) ; regZeitSchreiben (l.196) avance finRef puis appelle setFin = écriture state:finanzen.regZeit (App.jsx:1970 spiegelSchreiben) ; verschiebe/PeriodSwitch : navigation de période en mémoire."
+    ],
+    [
+     251,
+     395,
+     "useRentabilitaet (l.266) calcule buildGeld + rentabilitaetGesamt ; à l'ouverture, un effet (l.363) dépose l'agrégat de Lohnkosten par lohnkostenAblegen (l.371) si torWache('lohnkosten_ablage') le permet — écriture de paie, hors dissection ; baustellenNamen lit le plan."
+    ],
+    [
+     396,
+     560,
+     "ZuordnungTab : darf = darfSchreiben('kosten') l.408 ; entscheide (l.436) → kostenZuordnen (befehle.metier.js:273, l.455) après monatsWache ; alleAnnehmen (l.469) boucle kostenZuordnen 'bestaetigt' (l.499) ; alleZuruecksetzen (l.520) motif obligatoire → statistikRepository.zuordnungenZuruecksetzen (l.543) ; l.434 n'est qu'un Set.delete de sélection."
+    ],
+    [
+     561,
+     740,
+     "massenEntscheid (l.561) → zuordnungenEntscheiden (l.579) pour la sélection ou tout (bestätigt / abgelehnt avec motif) ; rendu des boutons de masse (l.601-620) si darfKosten et de la liste ; ZuordnungItem (l.662) : boutons Vorschlag annehmen / Manuell zuordnen / Ablehnen → pauschal / Zurücksetzen → onEntscheide."
+    ],
+    [
+     741,
+     915,
+     "RechnungZeitraumVorschlag : le brouillon des dates reste local (entwurf) ; uebernehmen (l.794) et aenderungUebernehmen (l.809) passent par statistikRepository.rechnungZeitraumSetzen (l.799/821, garde + Verlauf) puis écrivent state:finanzen.regZeit via setZ (l.782→803/825) ; reset (l.829) → rechnungZeitraumZuruecksetzen (l.843) puis regZeitSchreiben(null) (l.845)."
+    ],
+    [
+     916,
+     1113,
+     "NachtragErloesStreifen lit projekteRepository (lecture seule) ; RentabilitaetTab : vue export (rentabilitaetExportSicht), herkunftKnopf (état local), csv() téléchargement, modèle KPI/pauschalHinweis ; long commentaire sur le typage des toasts. Aucune écriture."
+    ],
+    [
+     1114,
+     1240,
+     "Exports PDF/Excel (erzeugePremiumPdf/Excel, fichiers locaux), datevLohn (l.1195) ne fait que naviguer vers Lohn › Monat (paie, hors dissection), datevBuchungen (l.1215) construit le Buchungsstapel EXTF depuis state:finanzen/rechnreg/Kosten et le télécharge ; analyse (l.1237) pose DEFIZIT_SEL en sessionStorage (l.1238) puis goto('defizit')."
+    ],
+    [
+     1241,
+     1495,
+     "Rendu de l'onglet Rentabilität : RechnungZeitraumVorschlag (l.1244), barre d'export, DatevEinstellungen avec darf (l.1273), bandeau Pauschal-Umlage, NachtragErloesStreifen, avertissements Lohn/Miete, tableau par Baustelle avec bouton Analysieren (l.1391), KundenAuswertung, seaux ohne Baustelle, erreur de dépôt Lohnkosten ; sortLabel."
+    ],
+    [
+     1496,
+     1600,
+     "KostenTab : formulaire eigene Kosten, darf l.1505, clé d'idempotence rufRef ; speichern (l.1521) motif obligatoire si correction puis st.eigeneKostenSpeichern (l.1539 → repository.js:584 sSet state:statistik + tUpsert kosten_positionen sous dualSchreiben) ; loeschen (l.1562) motif → st.eigeneKostenLoeschen (l.1575, corbeille) ; wiederherstellen (l.1579) → st.eigeneKostenWiederherstellen (l.1588)."
+    ],
+    [
+     1601,
+     1740,
+     "Champs du formulaire (catégorie, libre, Kostenart Betrag/Satz, Einheit, Datum, Baustelle, Verteilung depuis KOSTEN_WIRKUNG, Aufteilung en % avec total vivant, Leistungszeitraum, Rhythmus) ; bouton Speichern/Korrektur visible si darf (l.1731). Saisie locale seulement."
+    ],
+    [
+     1741,
+     1885,
+     "Listes « Eigene Kosten » (boutons Bearbeiten/Löschen si darf), Papierkorb (bouton Wiederherstellen l.1829) et « Kosten aus den Abteilungen » (Verwaltung + Fuhrpark, lecture seule) ; wirkungFuer relu pour dire la règle effective."
+    ],
+    [
+     1886,
+     2058,
+     "DefizitTab (plus monté depuis le 27.10) : lit DEFIZIT_SEL en sessionStorage, défauts classés, defizitAnalyse par poste vs médiane et Maßnahmen chiffrées — pur affichage, aucune écriture, aucun Befund créé ici."
+    ],
+    [
+     2059,
+     2176,
+     "Routage StatistikBereich : periode mémorisée par periodeSchreiben en sessionStorage (l.2069), ctx avec setFin (prop App.jsx:5913), squelette/erreur de lecture ; statzuord = KostenInventar + ZuordnungTab, rentab = WirtschaftCockpit + RentabilitaetTab, statkosten = KostenTab, defizit = Wirtschaft + ErloesSchirm (ln) ; useFirmenKosten (calcul)."
+    ]
+   ]
+  },
+  "src/modules/statistik/components/Wirtschaft.jsx": {
+   "lignes": 751,
+   "tranches": [
+    [
+     1,
+     137,
+     "En-tête de l'écran Wirtschaft (8 blocs, aucune arithmétique locale) ; liste BESITZER des 9 profils porteurs d'un Befund (l.59) ; StufenKarte (l.83) affiche une somme, sa formule et ses Belege ; Wirtschaft (l.131) garde l'absence de ctx. Aucune écriture."
+    ],
+    [
+     138,
+     300,
+     "WirtschaftInhalt : darf = darfSchreiben('kosten') l.149 ; Baustelle de départ lue en sessionStorage DEFIZIT_SEL (l.152), selEff seule autorité ; calcule erlösStufen, vergleichsReferenz, vollstaendigkeit, defizitUrteil, doppelVerdacht, beitragsRangliste, budgetAbweichung (lecture state:projekte l.245), séries et simulateur local (rechnen l.288, n'écrit rien) ; lecture des Befunde par befundRepository.liste (l.301)."
+    ],
+    [
+     301,
+     370,
+     "befundMonateZu (lecture state:abschluss) ; formulaire Befund local, vorschlagen (l.319) pré-remplit depuis un Beitrag (porteur verwaltung / lnb / einsatzleiter) ; anlegen (l.327) → befundRepository.befundAnlegen (l.344) avec vorherWert = gewinn de la ligne et mois de Berlin ; ruf (l.354) enveloppe les gestes avec refetch et toast."
+    ],
+    [
+     371,
+     630,
+     "Rendu : en-tête collant (sélecteur de Baustelle, complétude, verdict), trois niveaux d'Erlös, « Wer trägt die Lücke » avec bouton « Als Befund » (l.461, ne fait que remplir le formulaire), référence comparable (choix du Nenner en mémoire), séries KW/Monat, budget du projet, simulateur « Szenario rechnen » (l.608, aucune écriture)."
+    ],
+    [
+     631,
+     751,
+     "Bloc Befunde : formulaire (titre, Eigentümer, Frist, Nachweis, nature de la cause), bouton « Befund anlegen » (l.662, fermé si !darf ou faute) ; liste par Baustelle avec « Aufgabe anlegen » → aufgabeVerknuepfen (l.707), champ « Ergebnis nachher » + « Abschließen » → befundAbschliessen (l.734, grund automatique « Korrektur nachgewiesen: » + nachweis) et BefundRueckwege (l.740)."
+    ]
+   ]
+  },
+  "src/modules/statistik/components/WirtschaftCockpit.jsx": {
+   "lignes": 977,
+   "tranches": [
+    [
+     1,
+     110,
+     "Imports (entscheidungUmsetzen befehle.metier l.20, entscheidungRepository/wirtschaftRegelnRepository, alarmGlocken, notificationsRepository) ; kraftstoffModusWort ; WirtschaftCockpit lit les décisions et les règles (useQuery l.80-81) et signale au jumeau les échéances de décisions par useSinnMelden('statistik_entscheidungen') l.82 (sous zwilling:alle_sinne_1213) ; lit state:projekte (l.101)."
+    ],
+    [
+     111,
+     254,
+     "Calculs : Verwaltungspauschale par règle (l.113), Kennzahlen non confirmées / heures, fehlendBy (Erlös manquant, Forderungen, Lohn vorläufig, Kraftstoff estimé), pilotUebersicht, wirtschaftsAlarme (l.203) ; l'effet l.238 bâtit un lot de cloches à id déterministe stat-alarm:<rôle>:<typ>:<baustelle> pour STATISTIK_ALARM_EMPFAENGER et le met de côté (alarmGlockenVormerken l.251)."
+    ],
+    [
+     255,
+     348,
+     "regelnSpeichern (l.255) valide les seuils puis wirtschaftRegelnRepository.setzen (l.281) ; darfRegeln = darfSchreiben('kosten', drole) l.293 SANS la matrice réglée ; regelnZuruecksetzen (l.294) motif obligatoire → zuruecksetzen (l.311) ; alarmOeffnen défile vers la ligne du pilotage (navigation)."
+    ],
+    [
+     349,
+     498,
+     "Rendu : le conteneur déclenche alarmGlockenGeste au premier pointerdown/keydown (l.350) = envoi réel des cloches ; section WIRTSCHAFTS-ALARME, tableau BAUSTELLEN-PILOTAGE (clic = déplier), BaustellenDetail, section WIRTSCHAFTS-REGELN avec boutons ✏ Regeln ändern / ↺ Auf Standard (l.464-465) et formulaire des seuils (Speichern l.491)."
+    ],
+    [
+     499,
+     656,
+     "BaustellenDetail : stufen d'Erlös, ursachenAusVergleich, Kennzahlen, simulation locale ; darfEntscheiden = 'entscheidung' (l.555), darfVorschlagen = 'entscheidung_vorschlag' (l.558) ; vorschlagen (l.559) → entscheidungRepository.vorschlagen (l.561) ; statusWechsel (l.566) motif si Abgelehnt/retour → entscheidungUmsetzen (l.592) ; korrigieren (l.638) → entscheidungRepository.korrigieren (l.644)."
+    ],
+    [
+     657,
+     866,
+     "Rendu du détail : Kostenstruktur vs médiane, niveaux d'Erlös, Ursachen, Entscheidungscenter : boutons → nächster Status (l.781), 📏 Wirkung erfassen (l.785), ✗ Ablehnen (l.786), ↩ Ablehnung aufheben (l.789), ✏ Messung korrigieren (l.792) sous darfEntscheiden ; ✏ Vorschlag korrigieren (l.796) sous darfVorschlagen ; formulaires de proposition/correction (Vorschlagen l.861)."
+    ],
+    [
+     867,
+     977,
+     "Simulation locale (« ändert NIE die echten Daten », aucune écriture) ; nextStatus (cycle Vorgeschlagen→In Prüfung→Entschieden→In Umsetzung→Umgesetzt) ; wirkungGeste (l.940) : clé d'idempotence, deux questions Ersparnis/Mehrerlös puis entscheidungRepository.wirkungErfassen (l.970) ; c3oxPaieTag formate un jour de Berlin."
+    ]
+   ]
+  },
+  "src/modules/statistik/entscheidungen.js": {
+   "lignes": 452,
+   "tranches": [
+    [
+     1,
+     72,
+     "Clés state:statistik_entscheidungen et state:statistik_wirtschaftregeln ; STATISTIK_ALARM_EMPFAENGER = statistiker, chefin (l.26) ; BEREICH_DROLE route la cloche (kraftstoff, fuhrpark, unterkunft→verwaltung, lohn→chefin) ; melde (l.56) attend notificationsRepository.sende (l.57)."
+    ],
+    [
+     73,
+     171,
+     "vorschlagen (l.75) : entscheidungFehler, anti-doublon, sSet l.105, Verlauf, cloche wichtig « Entscheidung nötig » vers dispo:<verantwortlichDrole | BEREICH_DROLE | einsatzleiter> (l.111) ; statusSetzen (l.123) : refuse Wirkung-Status, motif pour Abgelehnt, clé de rejeu, sSet l.165 + Verlauf — AUCUNE cloche au proposant."
+    ],
+    [
+     172,
+     272,
+     "korrigieren (l.191) : seulement en Vorgeschlagen, motif obligatoire, patch des champs saisis, sSet l.236, Verlauf, cloches au statistiker, au domaine et au texte libre `verantwortlich` (l.262 : un nom libre utilisé comme destinataire)."
+    ],
+    [
+     273,
+     367,
+     "wirkungErfassen (l.276) : exige statut mesurable, chiffres ≥ 0, motif si correction, wirkungBewerten (≥ 60 % = Wirkung bestätigt), sSet l.339, Verlauf — sans cloche ; repository sérialisé gardé par torWache('entscheidung') avec vorschlagen/korrigieren sous 'entscheidung_vorschlag' (l.363)."
+    ],
+    [
+     368,
+     452,
+     "Règles économiques : setzen (l.374) valide et fusionne puis sSet l.389 + Verlauf (sans cloche) ; zuruecksetzen (l.411) motif, sSet {} l.418, Verlauf et cloche statistik_regeln aux STATISTIK_ALARM_EMPFAENGER (l.425) ; repository gardé torWache('kosten') ; interrupteur statistik.korrektur_nur_geaendert (l.448)."
+    ]
+   ]
+  },
+  "src/modules/statistik/finanzenKraftstoff.js": {
+   "lignes": 95,
+   "tranches": [
+    [
+     1,
+     73,
+     "kraftstoffJeEinsatz(G, st) répartit le carburant payé (positions kategorie kraftstoff) sur les Einsätze du même chantier le même jour, sinon la même semaine sans changer de mois, sinon via la position-mère (quelleId), le reste dans ohneEinsatz ; l'estimation fuelBy ne parle que hors des mois réels (echteKraftstoffMonate). Pure, aucune écriture."
+    ],
+    [
+     74,
+     95,
+     "imZeitraum (mois ou semaine du lundi) et ohneEinsatzEinbuchen ajoutent la ligne « Kraftstoff ohne Einsatz » à un agrégat en mémoire de la carte Finanzen ; calcul pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/statistik/firmenQuellen.js": {
+   "lignes": 36,
+   "tranches": [
+    [
+     1,
+     36,
+     "firmenQuellenLesen lit en parallèle state:antraege, verwaltungRepository.uebersicht, bueroRepository.liste/konfigListe (l.22-23, lectures de la paie Büro), state:nachweis, clés AZK et state:lohnsonderfall, chaque refus rendu vide ; useFirmenQuellen = useQuery. Lecture seule, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/statistik/firmenkosten.js": {
+   "lignes": 334,
+   "tranches": [
+    [
+     1,
+     65,
+     "Seaux « ohne Baustelle » (mindest, kategorien, buero, gemeinkosten, offen, azk) calculés par les portes de la paie (mindestAusGeld, kategorienAusDaten, bueroLohnMonat, azkAuszahlungStatistik) ; lohnPforteMarkiert marque les Schichten non payées ; tageDerPeriode, ohneBaustelleVon. Calcul pur."
+    ],
+    [
+     66,
+     170,
+     "firmenSeaue (l.67) : plancher Mindestlohn, absences payées par fiche (firmenFichenGleichName sous lohn:gruppe_maid_1122), coût Büro avec borne du fixe (fixAbMonat), AZK des mois clos ; mitFirmenKosten ajoute les seaux au total de l'entreprise sans toucher aux lignes de chantier. Aucune écriture."
+    ],
+    [
+     171,
+     334,
+     "kostenPositionenFuer (mémo par geld/st/horizon), rentabilitaetGesamt, lohnDatenFehlenIn, lohnOhneSatz, mitFirmenSeaue, firmenErgebnis/ergebnisAusGeld/firmenErgebnisse (une seule règle pour Statistik, Cockpit GF et Finanzen), kostenPostenAus, mitLohnAgregat, ohneLohnKeinGewinn, baustellenVerdikt. Logique pure, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/statistik/firmenkostenGruppe.js": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Sous lohn:gruppe_maid_1122, firmenFichenGleichName rend une entrée par fiche quand un nom est porté par plusieurs fiches (lohnGruppeResolver, lohnStamm), et firmenQuellenDerFiche trie Anträge/Einsätze par fiche ; sinon null. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/statistik/fixAbMonat.js": {
+   "lignes": 77,
+   "tranches": [
+    [
+     1,
+     77,
+     "Borne de départ du salaire fixe Büro pour le calcul de coûts : sous statistik:fix_nur_bezahlte_monate (AUS par défaut) le plus tard de l'entrée et de la prise d'effet de la condition, sinon l'entrée écrase tout ; fixNurBezahlteMonateSetzen ne force qu'une variable de banc. Pur, aucune écriture."
+    ]
+   ]
+  }
+ },
+ "gestes": [
+  {
+   "id": "statistik.kostenZuordnen",
+   "titre_de": "Kostenvorschlag annehmen, manuell zuordnen, ablehnen oder zurücksetzen",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:455",
+    "src/modules/statistik/components/StatistikBereich.jsx:710",
+    "src/modules/statistik/components/StatistikBereich.jsx:729",
+    "src/lib/befehle.metier.js:273",
+    "src/modules/statistik/repository.js:264",
+    "src/modules/statistik/repository.js:871"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "kostenZuordnen"
+    },
+    {
+     "art": "kv",
+     "cible": "state:statistik.zuordnungen"
+    },
+    {
+     "art": "rpc",
+     "cible": "kosten_zuordnung_bestaetigen / _manuell / _ablehnen / _zuruecksetzen (sous dualSchreiben)"
+    }
+   ],
+   "ecran": "StatistikBereich › statzuord › ZuordnungItem (src/modules/statistik/components/StatistikBereich.jsx:662)",
+   "bouton": "Vorschlag annehmen / Zuordnen / Ablehnen → pauschal / Zurücksetzen",
+   "declencheur": "clic",
+   "suivants": [
+    "statistik.befundAnlegen"
+   ],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten : master, chefin, statistiker) ; src/lib/befehle.metier.js:276 rechte.fehler('kosten') ; garde d'écran darfSchreiben src/modules/statistik/components/StatistikBereich.jsx:408",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Aucune cloche pour une décision unitaire ; la Rentabilität change sans signal au porteur de la Baustelle."
+  },
+  {
+   "id": "statistik.alleVorschlaegeAnnehmen",
+   "titre_de": "Alle offenen Kostenvorschläge übernehmen",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:469",
+    "src/modules/statistik/components/StatistikBereich.jsx:499",
+    "src/modules/statistik/components/StatistikBereich.jsx:602"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "kostenZuordnen × N (status bestaetigt)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:statistik.zuordnungen"
+    }
+   ],
+   "ecran": "StatistikBereich › statzuord (src/modules/statistik/components/StatistikBereich.jsx:601)",
+   "bouton": "⚡ Alle Vorschläge annehmen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten) ; affichage darfKosten src/modules/statistik/components/StatistikBereich.jsx:601",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Boucle client sans cloche ; les mois clos sont sautés et nommés dans le toast."
+  },
+  {
+   "id": "statistik.zuordnungenEntscheiden",
+   "titre_de": "Ausgewählte Kosten übernehmen oder ablehnen (Masse)",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:579",
+    "src/modules/statistik/components/StatistikBereich.jsx:605",
+    "src/modules/statistik/components/StatistikBereich.jsx:609",
+    "src/modules/statistik/repository.js:397"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "statistikRepository.zuordnungenEntscheiden → state:statistik.zuordnungen"
+    },
+    {
+     "art": "rpc",
+     "cible": "kosten_zuordnung_bestaetigen / kosten_zuordnung_ablehnen (dualSchreiben)"
+    }
+   ],
+   "ecran": "StatistikBereich › statzuord (src/modules/statistik/components/StatistikBereich.jsx:605)",
+   "bouton": "Alle ablehnen → pauschal / Auswahl übernehmen / Auswahl ablehnen → pauschal",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten) ; rollenWacheGeregelt src/modules/statistik/repository.js:397",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/repository.js:436",
+     "quoi": "statistik_zuordnungen_entschieden → dispo:statistiker",
+     "devrait": false
+    }
+   ],
+   "doutes": "La cloche va au statistiker, c'est-à-dire au profil qui vient d'agir."
+  },
+  {
+   "id": "statistik.zuordnungenZuruecksetzen",
+   "titre_de": "Alle Zuordnungen zurücksetzen",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:543",
+    "src/modules/statistik/components/StatistikBereich.jsx:645",
+    "src/modules/statistik/repository.js:314"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "statistikRepository.zuordnungenZuruecksetzen → state:statistik.zuordnungen"
+    },
+    {
+     "art": "rpc",
+     "cible": "kosten_zuordnung_zuruecksetzen (dualSchreiben)"
+    }
+   ],
+   "ecran": "StatistikBereich › statzuord › Bereits zugeordnet (src/modules/statistik/components/StatistikBereich.jsx:644)",
+   "bouton": "↩ Alle Zuordnungen zurücksetzen",
+   "declencheur": "clic",
+   "suivants": [
+    "statistik.kostenZuordnen"
+   ],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten) ; affichage darf src/modules/statistik/components/StatistikBereich.jsx:644",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/repository.js:360",
+     "quoi": "statistik_zuordnungen_zurueck → dispo:statistiker",
+     "devrait": false
+    }
+   ],
+   "doutes": "Motif obligatoire ; la cloche revient au profil qui agit."
+  },
+  {
+   "id": "statistik.rechnungZeitraumUebernehmen",
+   "titre_de": "Leistungszeitraum einer Rechnung übernehmen oder ändern",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:799",
+    "src/modules/statistik/components/StatistikBereich.jsx:821",
+    "src/modules/statistik/components/StatistikBereich.jsx:782",
+    "src/modules/statistik/components/StatistikBereich.jsx:196",
+    "src/modules/statistik/repository.js:461",
+    "src/legacy/App.jsx:1970"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:finanzen.regZeit[nr] (setFin → spiegelSchreiben)"
+    },
+    {
+     "art": "repository",
+     "cible": "statistikRepository.rechnungZeitraumSetzen (garde + Verlauf rechnung_zeitraum_gesetzt)"
+    }
+   ],
+   "ecran": "StatistikBereich › rentab › RechnungZeitraumVorschlag (src/modules/statistik/components/StatistikBereich.jsx:750)",
+   "bouton": "✓ Übernehmen / ✓ Änderung übernehmen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:779 ; rollenWacheGeregelt src/modules/statistik/repository.js:462",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/repository.js:504",
+     "quoi": "statistik_zeitraum_geaendert (seulement correction d'une période déjà acceptée)",
+     "devrait": false
+    }
+   ],
+   "doutes": "La porte ne tient pas la donnée : l'écriture state:finanzen se fait après, par l'écran ; si l'onglet se ferme entre les deux, Verlauf sans donnée."
+  },
+  {
+   "id": "statistik.rechnungZeitraumZuruecksetzen",
+   "titre_de": "Leistungszeitraum zurücksetzen",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:843",
+    "src/modules/statistik/components/StatistikBereich.jsx:845",
+    "src/modules/statistik/components/StatistikBereich.jsx:907",
+    "src/modules/statistik/repository.js:518"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:finanzen.regZeit[nr] supprimé (regZeitSchreiben null)"
+    },
+    {
+     "art": "repository",
+     "cible": "rechnungZeitraumZuruecksetzen (Verlauf)"
+    }
+   ],
+   "ecran": "StatistikBereich › rentab › RechnungZeitraumVorschlag (src/modules/statistik/components/StatistikBereich.jsx:907)",
+   "bouton": "↩ zurücksetzen",
+   "declencheur": "clic",
+   "suivants": [
+    "statistik.rechnungZeitraumUebernehmen"
+   ],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten) ; rollenWacheGeregelt src/modules/statistik/repository.js:520",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/repository.js:568",
+     "quoi": "statistik_zeitraum_zurueck → dispo:statistiker",
+     "devrait": false
+    }
+   ],
+   "doutes": "L'écran n'envoie pas de clientRequestId : l'anti-rejeu de la porte (l.546) ne sert pas depuis cet écran."
+  },
+  {
+   "id": "statistik.eigeneKostenSpeichern",
+   "titre_de": "Eigene Kosten erfassen oder korrigieren",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:1539",
+    "src/modules/statistik/components/StatistikBereich.jsx:1731",
+    "src/modules/statistik/repository.js:584",
+    "src/modules/statistik/repository.js:926"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik.eigeneKosten"
+    },
+    {
+     "art": "table",
+     "cible": "kosten_positionen (tUpsert sous dualSchreiben)"
+    }
+   ],
+   "ecran": "StatistikBereich › statkosten › KostenTab (src/modules/statistik/components/StatistikBereich.jsx:1498)",
+   "bouton": "Speichern / ✏ Korrektur speichern",
+   "declencheur": "clic",
+   "suivants": [
+    "statistik.kostenZuordnen",
+    "statistik.eigeneKostenLoeschen"
+   ],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1505",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Pas de cloche à la saisie ; motif seulement pour une correction."
+  },
+  {
+   "id": "statistik.eigeneKostenLoeschen",
+   "titre_de": "Eigene Kostenposition löschen (Papierkorb)",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:1575",
+    "src/modules/statistik/components/StatistikBereich.jsx:1792",
+    "src/modules/statistik/repository.js:683"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik (eigeneKosten → papierkorb)"
+    }
+   ],
+   "ecran": "StatistikBereich › statkosten › Eigene Kosten (src/modules/statistik/components/StatistikBereich.jsx:1792)",
+   "bouton": "Löschen",
+   "declencheur": "clic",
+   "suivants": [
+    "statistik.eigeneKostenWiederherstellen"
+   ],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1505",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Motif obligatoire ; Verlauf eigene_kosten_geloescht."
+  },
+  {
+   "id": "statistik.eigeneKostenWiederherstellen",
+   "titre_de": "Gelöschte Kostenposition wiederherstellen",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:1588",
+    "src/modules/statistik/components/StatistikBereich.jsx:1829",
+    "src/modules/statistik/repository.js:738"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik (papierkorb → eigeneKosten)"
+    }
+   ],
+   "ecran": "StatistikBereich › statkosten › Papierkorb (src/modules/statistik/components/StatistikBereich.jsx:1807)",
+   "bouton": "↩ Wiederherstellen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1828",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/repository.js:769",
+     "quoi": "statistik_kosten_zurueck → dispo:statistiker",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "statistik.kostenmodellSetzen",
+   "titre_de": "Kostenmodell einer Kategorie ändern",
+   "appels": [
+    "src/modules/statistik/components/KostenInventar.jsx:90",
+    "src/modules/statistik/components/KostenInventar.jsx:166",
+    "src/modules/statistik/hooks.js:272",
+    "src/modules/statistik/repository.js:192"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik.einstellungen.kostenmodell[kategorie]"
+    }
+   ],
+   "ecran": "StatistikBereich › statzuord › KostenInventar (src/modules/statistik/components/KostenInventar.jsx:212)",
+   "bouton": "Kostenmodell ändern (sélecteur Wirkung)",
+   "declencheur": "clic",
+   "suivants": [
+    "statistik.kostenZuordnen"
+   ],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/KostenInventar.jsx:226 ; rollenWacheGeregelt src/modules/statistik/repository.js:193",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/repository.js:192",
+     "quoi": "aucune cloche : un geste qui déplace toutes les marges du mois devrait prévenir la chefin",
+     "devrait": true
+    }
+   ],
+   "doutes": "Seul le Verlauf garde la trace."
+  },
+  {
+   "id": "statistik.kostenmodellZuruecksetzen",
+   "titre_de": "Kostenmodell auf Standard zurücksetzen",
+   "appels": [
+    "src/modules/statistik/components/KostenInventar.jsx:132",
+    "src/modules/statistik/components/KostenInventar.jsx:182",
+    "src/modules/statistik/hooks.js:273",
+    "src/modules/statistik/repository.js:238"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik.einstellungen.kostenmodell (delete kategorie)"
+    }
+   ],
+   "ecran": "StatistikBereich › statzuord › KostenInventar (src/modules/statistik/components/KostenInventar.jsx:182)",
+   "bouton": "↺ Standard",
+   "declencheur": "clic",
+   "suivants": [
+    "statistik.kostenmodellSetzen"
+   ],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten) ; rollenWacheGeregelt src/modules/statistik/repository.js:239",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Motif obligatoire."
+  },
+  {
+   "id": "statistik.datevEinstellungenSetzen",
+   "titre_de": "DATEV-Einstellungen (Buchungsstapel) speichern",
+   "appels": [
+    "src/modules/statistik/components/DatevEinstellungen.jsx:37",
+    "src/modules/statistik/components/DatevEinstellungen.jsx:69",
+    "src/modules/statistik/repository.js:996"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik.einstellungen.datev"
+    }
+   ],
+   "ecran": "StatistikBereich › rentab › DatevEinstellungen (src/modules/statistik/components/StatistikBereich.jsx:1273)",
+   "bouton": "Speichern",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten) ; darf passé src/modules/statistik/components/StatistikBereich.jsx:1273 ; rollenWacheGeregelt src/modules/statistik/repository.js:997",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Réglage, aucun montant ; le Buchungsstapel (l.1231) refuse de sortir sans ces champs."
+  },
+  {
+   "id": "statistik.befundAnlegen",
+   "titre_de": "Befund anlegen",
+   "appels": [
+    "src/modules/statistik/components/Wirtschaft.jsx:344",
+    "src/modules/statistik/components/Wirtschaft.jsx:662",
+    "src/modules/statistik/befunde.js:127",
+    "src/modules/statistik/befunde.js:172"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik_befunde (befunde[] + nouveau, status offen)"
+    }
+   ],
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befunde und Aufgaben (src/modules/statistik/components/Wirtschaft.jsx:630)",
+   "bouton": "Befund anlegen",
+   "declencheur": "clic",
+   "suivants": [
+    "statistik.befundAufgabeVerknuepfen",
+    "statistik.befundAbschliessen",
+    "statistik.befundZuruecknehmen"
+   ],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten) ; torWache('kosten') src/modules/statistik/befunde.js:369 ; garde darf src/modules/statistik/components/Wirtschaft.jsx:149",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/befunde.js:178",
+     "quoi": "statistik_befund → dispo:<besitzerRolle> (wichtig si cause bestätigt)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/befunde.js:69",
+     "quoi": "melde : file de fond notificationsRepository.sende",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/statistik/befunde.js:173",
+     "quoi": "befund_angelegt",
+     "devrait": false
+    }
+   ],
+   "doutes": "La cloche part au profil porteur, pas à une personne ; elle ne crée aucune tâche — il faut un second clic « Aufgabe anlegen »."
+  },
+  {
+   "id": "statistik.befundAufgabeVerknuepfen",
+   "titre_de": "Aufgabe zum Befund anlegen",
+   "appels": [
+    "src/modules/statistik/components/Wirtschaft.jsx:707",
+    "src/modules/statistik/befunde.js:284",
+    "src/modules/statistik/befunde.js:301",
+    "src/modules/statistik/befunde.js:314"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.todoSpeichern (state:koordination, clientRequestId befund:<id>)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:statistik_befunde (status in_arbeit, aufgabeId)"
+    }
+   ],
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:705)",
+   "bouton": "Aufgabe anlegen",
+   "declencheur": "clic",
+   "suivants": [
+    "statistik.befundAbschliessen",
+    "statistik.befundAufgabeTrennen"
+   ],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten) ; torWache('kosten') src/modules/statistik/befunde.js:369",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/befunde.js:319",
+     "quoi": "statistik_befund (Aufgabe) wichtig → dispo:<besitzerRolle>",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/statistik/befunde.js:315",
+     "quoi": "befund_aufgabe_verknuepft",
+     "devrait": false
+    }
+   ],
+   "doutes": "La tâche naît chez le porteur (koordination) ; aucun retour automatique de la tâche finie vers le Befund."
+  },
+  {
+   "id": "statistik.befundAbschliessen",
+   "titre_de": "Befund mit Vorher/Nachher abschließen",
+   "appels": [
+    "src/modules/statistik/components/Wirtschaft.jsx:734",
+    "src/modules/statistik/befunde.js:217",
+    "src/modules/statistik/befunde.js:237"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik_befunde (status abgeschlossen, nachherWert, wirkung)"
+    }
+   ],
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:727)",
+   "bouton": "Abschließen",
+   "declencheur": "clic",
+   "suivants": [
+    "statistik.befundWiedereroeffnen"
+   ],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten) ; torWache('kosten') src/modules/statistik/befunde.js:369",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/befunde.js:245",
+     "quoi": "statistik_befund abgeschlossen → STATISTIK_ALARM_EMPFAENGER (+ porteur sous statistik:befund_abschluss_besitzer_1130)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/befunde.js:71",
+     "quoi": "zieheZurueck : retrait de la cloche statistik-befund:<id> (sous glocke:erledigt_raeumt)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/statistik/befunde.js:238",
+     "quoi": "befund_abgeschlossen",
+     "devrait": false
+    }
+   ],
+   "doutes": "La valeur « nachher » est tapée à la main alors que la Rentabilität de la Baustelle est connue de l'écran."
+  },
+  {
+   "id": "statistik.befundZuruecknehmen",
+   "titre_de": "Befund zurücknehmen",
+   "appels": [
+    "src/modules/statistik/befundRueckwege.js:70",
+    "src/modules/statistik/components/BefundRueckwege.jsx:28",
+    "src/modules/statistik/befunde.js:190",
+    "src/modules/statistik/befunde.js:201"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik_befunde (status zurueckgenommen)"
+    }
+   ],
+   "ecran": "StatistikBereich › defizit › Wirtschaft › BefundRueckwege (src/modules/statistik/components/BefundRueckwege.jsx:15)",
+   "bouton": "Zurücknehmen",
+   "declencheur": "clic",
+   "suivants": [
+    "statistik.befundWiedereroeffnen"
+   ],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde src/modules/statistik/components/BefundRueckwege.jsx:16",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/befunde.js:205",
+     "quoi": "retrait + statistik_befund zurückgenommen → dispo:<besitzerRolle>",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/statistik/befunde.js:202",
+     "quoi": "befund_zurueckgenommen",
+     "devrait": false
+    }
+   ],
+   "doutes": "La tâche liée (aufgabeId) reste ouverte chez le porteur."
+  },
+  {
+   "id": "statistik.befundWiedereroeffnen",
+   "titre_de": "Befund wiedereröffnen",
+   "appels": [
+    "src/modules/statistik/befundRueckwege.js:33",
+    "src/modules/statistik/befunde.js:256",
+    "src/modules/statistik/befunde.js:268"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik_befunde (status offen/in_arbeit, nachherWert null)"
+    }
+   ],
+   "ecran": "StatistikBereich › defizit › Wirtschaft › BefundRueckwege (src/modules/statistik/components/BefundRueckwege.jsx:15)",
+   "bouton": "Wiedereröffnen",
+   "declencheur": "clic",
+   "suivants": [
+    "statistik.befundAbschliessen"
+   ],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde src/modules/statistik/components/BefundRueckwege.jsx:16",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/befunde.js:272",
+     "quoi": "statistik_befund wieder offen → dispo:<besitzerRolle>",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "statistik.befundAufgabeTrennen",
+   "titre_de": "Aufgabe vom Befund trennen",
+   "appels": [
+    "src/modules/statistik/befundRueckwege.js:41",
+    "src/modules/statistik/befunde.js:329",
+    "src/modules/statistik/befunde.js:342"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik_befunde (aufgabeId null, getrennteAufgabe)"
+    }
+   ],
+   "ecran": "StatistikBereich › defizit › Wirtschaft › BefundRueckwege (src/modules/statistik/components/BefundRueckwege.jsx:15)",
+   "bouton": "Aufgabe trennen",
+   "declencheur": "clic",
+   "suivants": [
+    "statistik.befundAufgabeVerknuepfen"
+   ],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde src/modules/statistik/components/BefundRueckwege.jsx:16",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/befunde.js:346",
+     "quoi": "statistik_befund Aufgabe getrennt → dispo:<besitzerRolle>",
+     "devrait": false
+    }
+   ],
+   "doutes": "La tâche reste chez le porteur (voulu)."
+  },
+  {
+   "id": "statistik.wirtschaftsAlarmeMelden",
+   "titre_de": "Wirtschafts-Alarme als Glocken senden",
+   "appels": [
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:251",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:350",
+    "src/modules/statistik/alarmGlocken.js:64",
+    "src/modules/statistik/alarmGlocken.js:52"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "notificationsRepository.sendeAlle (cloches stat-alarm:<rôle>:<typ>:<baustelle>)"
+    },
+    {
+     "art": "repository",
+     "cible": "notificationsRepository.raeumeAuf (préfixe stat-alarm:, sous statistik:alarm_glocken_raeumen_1121)"
+    }
+   ],
+   "ecran": "StatistikBereich › rentab › WirtschaftCockpit (src/modules/statistik/components/WirtschaftCockpit.jsx:71)",
+   "bouton": null,
+   "declencheur": "événement:premier pointerdown/keydown dans le cockpit après calcul des alarmes",
+   "suivants": [
+    "statistik.entscheidungVorschlagen",
+    "statistik.befundAnlegen"
+   ],
+   "profil": "statistiker",
+   "droit": "aucun droit vérifié : l'envoi part pour tout profil qui ouvre « rentab » (src/lib/roles.js:298 menu statistiker) au premier geste src/modules/statistik/components/WirtschaftCockpit.jsx:350",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:251",
+     "quoi": "statistik_<typ> (prognose_rot, rot_ohne_entscheidung, erloes_offen, …) → dispo:statistiker, dispo:chefin",
+     "devrait": false
+    }
+   ],
+   "doutes": "Rien ne détecte l'alarme sans écran ouvert : un chantier qui passe au rouge la nuit ne sonne qu'au premier geste d'un humain sur « rentab »."
+  },
+  {
+   "id": "statistik.wirtschaftRegelnSetzen",
+   "titre_de": "Wirtschafts-Regeln (Schwellen) ändern",
+   "appels": [
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:281",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:491",
+    "src/modules/statistik/entscheidungen.js:374",
+    "src/modules/statistik/entscheidungen.js:389"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik_wirtschaftregeln"
+    }
+   ],
+   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Wirtschafts-Regeln (src/modules/statistik/components/WirtschaftCockpit.jsx:451)",
+   "bouton": "✏ Regeln ändern → Speichern",
+   "declencheur": "clic",
+   "suivants": [
+    "statistik.wirtschaftsAlarmeMelden"
+   ],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten) ; torWache('kosten') src/modules/statistik/entscheidungen.js:437 ; affichage darfRegeln src/modules/statistik/components/WirtschaftCockpit.jsx:293 (sans matrice réglée)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/entscheidungen.js:389",
+     "quoi": "aucune cloche quand les seuils changent (le retour au standard, lui, sonne)",
+     "devrait": true
+    }
+   ],
+   "doutes": "Asymétrie : régler ne prévient personne, revenir au standard prévient chefin et statistiker."
+  },
+  {
+   "id": "statistik.wirtschaftRegelnZuruecksetzen",
+   "titre_de": "Wirtschafts-Regeln auf Standard zurücksetzen",
+   "appels": [
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:311",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:465",
+    "src/modules/statistik/entscheidungen.js:411",
+    "src/modules/statistik/entscheidungen.js:418"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik_wirtschaftregeln = {}"
+    }
+   ],
+   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Wirtschafts-Regeln (src/modules/statistik/components/WirtschaftCockpit.jsx:465)",
+   "bouton": "↺ Auf Standard zurücksetzen",
+   "declencheur": "clic",
+   "suivants": [
+    "statistik.wirtschaftsAlarmeMelden"
+   ],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1374 (kosten) ; torWache('kosten') src/modules/statistik/entscheidungen.js:437",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/entscheidungen.js:425",
+     "quoi": "statistik_regeln → dispo:statistiker, dispo:chefin",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "statistik.entscheidungVorschlagen",
+   "titre_de": "Entscheidung vorschlagen",
+   "appels": [
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:561",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:861",
+    "src/modules/statistik/entscheidungen.js:75",
+    "src/modules/statistik/entscheidungen.js:105"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik_entscheidungen (status Vorgeschlagen)"
+    }
+   ],
+   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:730)",
+   "bouton": "+ Entscheidung vorschlagen → Vorschlagen",
+   "declencheur": "clic",
+   "suivants": [
+    "statistik.entscheidungStatusSetzen",
+    "statistik.entscheidungKorrigieren"
+   ],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1403 (entscheidung_vorschlag : master, chefin, teamleiter, statistiker) ; torWache src/modules/statistik/entscheidungen.js:364",
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/entscheidungen.js:111",
+     "quoi": "statistik_entscheidung « Entscheidung nötig » wichtig → dispo:<BEREICH_DROLE | einsatzleiter>",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/entscheidungen.js:57",
+     "quoi": "melde → notificationsRepository.sende",
+     "devrait": false
+    }
+   ],
+   "doutes": "La cloche va à kraftstoff/fuhrpark/verwaltung/einsatzleiter selon le Bereich, profils qui n'ont PAS le droit « entscheidung » (roles.js:1375 : master, chefin, teamleiter) : le destinataire ne peut pas trancher."
+  },
+  {
+   "id": "statistik.entscheidungKorrigieren",
+   "titre_de": "Vorschlag korrigieren",
+   "appels": [
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:644",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:796",
+    "src/modules/statistik/entscheidungen.js:191",
+    "src/modules/statistik/entscheidungen.js:236"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik_entscheidungen (champs corrigés, korrigiertAm)"
+    }
+   ],
+   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:796)",
+   "bouton": "✏ Vorschlag korrigieren → Korrigieren",
+   "declencheur": "clic",
+   "suivants": [
+    "statistik.entscheidungStatusSetzen"
+   ],
+   "profil": "statistiker",
+   "droit": "src/lib/roles.js:1403 (entscheidung_vorschlag) ; torWache src/modules/statistik/entscheidungen.js:364",
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/entscheidungen.js:266",
+     "quoi": "statistik_entscheidung « Vorschlag korrigiert » → statistiker, domaine, verantwortlich (texte libre)",
+     "devrait": false
+    }
+   ],
+   "doutes": "`verantwortlich` est un texte libre posé tel quel comme destinataire (l.262)."
+  },
+  {
+   "id": "statistik.entscheidungStatusSetzen",
+   "titre_de": "Entscheidung im Zyklus weiterbewegen oder ablehnen",
+   "appels": [
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:592",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:781",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:786",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:789",
+    "src/lib/befehle.metier.js:331",
+    "src/modules/statistik/entscheidungen.js:123",
+    "src/modules/statistik/entscheidungen.js:165"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "entscheidungUmsetzen"
+    },
+    {
+     "art": "kv",
+     "cible": "state:statistik_entscheidungen (status, verlauf)"
+    }
+   ],
+   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:778)",
+   "bouton": "→ In Prüfung / Entschieden / In Umsetzung / Umgesetzt · ✗ Ablehnen (mit Grund) · ↩ Ablehnung aufheben",
+   "declencheur": "clic",
+   "suivants": [
+    "statistik.entscheidungWirkungErfassen"
+   ],
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1375 (entscheidung : master, chefin, teamleiter) ; src/lib/befehle.metier.js:334 ; torWache('entscheidung') src/modules/statistik/entscheidungen.js:363",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/entscheidungen.js:165",
+     "quoi": "aucune cloche au proposant (statistiker) ni au responsable quand la décision avance ou est refusée",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le commentaire l.151-157 dit qu'aucun écran n'appelle cette porte : faux depuis entscheidungUmsetzen (WirtschaftCockpit.jsx:592)."
+  },
+  {
+   "id": "statistik.entscheidungWirkungErfassen",
+   "titre_de": "Wirkung einer Entscheidung erfassen oder korrigieren",
+   "appels": [
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:970",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:785",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:792",
+    "src/modules/statistik/entscheidungen.js:276",
+    "src/modules/statistik/entscheidungen.js:339"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:statistik_entscheidungen (erreicht, wirkung, status Wirkung bestätigt / Ohne Wirkung)"
+    }
+   ],
+   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:785)",
+   "bouton": "📏 Wirkung erfassen / ✏ Messung korrigieren",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1375 (entscheidung) ; torWache('entscheidung') src/modules/statistik/entscheidungen.js:363",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/statistik/entscheidungen.js:339",
+     "quoi": "aucune cloche quand la Wirkung est mesurée (ni au statistiker ni à la chefin)",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le chiffre « erreicht » est tapé à la main ; la Rentabilität de la Baustelle avant/après, que l'écran connaît, n'est pas lue."
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "D4.statistik.kostenZuordnung",
+   "titre_de": "Kosten-Zuordnung: Kostenmodell einstellen und Vorschläge entscheiden",
+   "ereignis": {
+    "art": "db",
+    "quoi": "nouvelle position de coût (state:statistik.eigeneKosten, state:verwaltung, state:fuhrpark, Kraftstoff, Material, Unterkunft) qui reçoit un Vorschlag de Baustelle",
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:417"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "la file des Vorschläge n'existe que dans le rendu (kostenZuordnungListe, StatistikBereich.jsx:417) : poser un veilleur (trigger ou cron) sur les écritures des clés de coûts qui calcule la même liste et émet un signal « statistik_vorschlag_offen »"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "kosten_zuordnung / kostenmodell_gesetzt",
+     "ou": "src/modules/statistik/repository.js:192",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "statistik_zuordnungen_entschieden",
+     "ou": "src/modules/statistik/repository.js:436",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "statistik_vorschlag_offen (aucune cloche quand un Vorschlag arrive)",
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:421",
+     "soll": true
+    }
+   ],
+   "endSignal": "décision posée dans state:statistik.zuordnungen (statistikRepository.zuordnungSetzen src/modules/statistik/repository.js:264) : la Rentabilität se recalcule à la lecture",
+   "domaene": "geld",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:107"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "rien ne le démarre : ni la Rentabilität ni le Cockpit ne sont relancés par un signal, ils relisent à l'ouverture (propre, domaine geld, jamais lu)",
+   "schutz": [
+    {
+     "ou": "src/modules/statistik/repository.js:200",
+     "plafond": "mois de paie clos : refus",
+     "quoi": "monatsWache sur la catégorie réglée"
+    },
+    {
+     "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:107",
+     "plafond": "geld 3 hors clé maîtresse",
+     "quoi": "zwilling_autonomie_grenze plafonne une ligne geld à « Nach Ja »"
+    }
+   ],
+   "trous": [
+    "Aucun signal quand un Vorschlag arrive : la file attend qu'un statistiker ouvre statzuord — brancher un veilleur et une cloche (niveau 1).",
+    "Regler ohne Wirkung : le niveau du domaine geld n'est lu par aucun pas de cet Ablauf — brancher autopilotDarf('geld', 3/4) devant alleAnnehmen (StatistikBereich.jsx:469).",
+    "Aucun Ablauf suivant n'est déclenché : la décision change la marge sans prévenir le Cockpit ni les porteurs."
+   ],
+   "alt": [
+    "projekt_controlling"
+   ],
+   "weiter": [
+    "D4.statistik.wirtschaftsAlarme"
+   ],
+   "weiter_extern": [],
+   "schritte": [
+    {
+     "geste": "statistik.kostenmodellSetzen",
+     "teile": [
+      [
+       "statistik.kostenmodellSetzen",
+       "statistik.kostenmodellZuruecksetzen"
+      ]
+     ],
+     "profil": "statistiker",
+     "ecran": "StatistikBereich › statzuord › KostenInventar",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "inventaire kostenInventar (src/modules/statistik/components/KostenInventar.jsx:234) et KOSTENMODELL_STANDARD",
+      "schwelle": "une catégorie sans règle propre reste au standard ; un changement seulement sur décision explicite, jamais seul (déplace toutes les marges)",
+      "sichtbar": "Verlauf kostenmodell_gesetzt (repository.js:192) + cloche à poser",
+      "zurueck": "kostenmodellZuruecksetzen src/modules/statistik/repository.js:238"
+     },
+     "stufen": {
+      "1": "signaler une catégorie dont la Wirkung réelle diffère du réglage (z.modellWirkung ≠ z.wirkung)",
+      "2": "proposer la Wirkung standard ou la plus fréquente",
+      "3": "poser le Kostenmodell après Ja",
+      "4": "aucun : déplace des milliers d'euros, plafonné à 3",
+      "5": "apprendre la Wirkung par catégorie des décisions passées (state:statistik.einstellungen.kostenmodell)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "statistik.kostenZuordnen",
+     "teile": [
+      [
+       "statistik.kostenZuordnen",
+       "statistik.alleVorschlaegeAnnehmen",
+       "statistik.zuordnungenEntscheiden"
+      ]
+     ],
+     "profil": "statistiker",
+     "ecran": "StatistikBereich › statzuord › ZuordnungTab",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "Vorschlag de kostenZuordnungListe (src/modules/statistik/components/StatistikBereich.jsx:417) et monatsWache (src/modules/statistik/components/StatistikBereich.jsx:447)",
+      "schwelle": "Vorschlag avec une seule Baustelle candidate, mois ouvert, montant sous un seuil réglable ; sinon proposer",
+      "sichtbar": "Verlauf kosten_zuordnung + cloche statistik_zuordnungen_entschieden (repository.js:436)",
+      "zurueck": "zuordnungenZuruecksetzen src/modules/statistik/repository.js:314"
+     },
+     "stufen": {
+      "1": "cloche « N Vorschläge offen » au statistiker",
+      "2": "liste pré-cochée des Vorschläge sûrs",
+      "3": "« Alle Vorschläge annehmen » préparé, exécuté après Ja",
+      "4": "accepter seul les Vorschläge sûrs du mois ouvert, avec délai d'opposition de 24 h et retour par Zurücksetzen",
+      "5": "apprendre le taux d'acceptation par catégorie/Baustelle pour régler le seuil"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "statistik.zuordnungenZuruecksetzen",
+     "profil": "statistiker",
+     "ecran": "StatistikBereich › statzuord › Bereits zugeordnet",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "décisions existantes (zuruecksetzbar, src/modules/statistik/components/StatistikBereich.jsx:92)",
+      "schwelle": "seulement pour défaire un lot posé par le jumeau lui-même pendant son délai d'opposition",
+      "sichtbar": "cloche statistik_zuordnungen_zurueck (repository.js:360) + Verlauf avec motif",
+      "zurueck": "fehlt (on repasse par kostenZuordnen)"
+     },
+     "stufen": {
+      "1": "signaler un lot à défaire (opposition reçue)",
+      "2": "proposer le retour avec motif pré-rempli",
+      "3": "défaire après Ja",
+      "4": "défaire seul ses propres décisions opposées dans le délai",
+      "5": "aucun apprentissage utile hors des oppositions passées"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.statistik.eigeneKosten",
+   "titre_de": "Eigene Kosten erfassen, korrigieren, löschen und wiederherstellen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "un coût hors des Abteilungen est saisi par le statistiker (écran statkosten)",
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1521"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucune source externe : la saisie est l'événement ; pour les récurrences (rhythmus), un cron mensuel pourrait signaler les positions échues (guelltigBis)"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "eigene_kosten_erfasst / _geaendert / _geloescht",
+     "ou": "src/modules/statistik/repository.js:675",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "statistik_kosten_zurueck",
+     "ou": "src/modules/statistik/repository.js:769",
+     "soll": false
+    }
+   ],
+   "endSignal": "position écrite dans state:statistik.eigeneKosten (src/modules/statistik/repository.js:671) et tUpsert kosten_positionen sous dualSchreiben (src/modules/statistik/repository.js:929)",
+   "domaene": "geld",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:107"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "hérite : une position avec Baustelle entre dans la Rentabilität ; une position sans Baustelle entre dans la file de Zuordnung (D4.statistik.kostenZuordnung), relue à l'ouverture",
+   "schutz": [
+    {
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1530",
+     "plafond": "correction = motif obligatoire",
+     "quoi": "frage() avant eigeneKostenSpeichern sur une position existante"
+    }
+   ],
+   "trous": [
+    "Les positions récurrentes (rhythmus) ne déclenchent rien à leur échéance : brancher un cron qui signale guelltigBis dépassé."
+   ],
+   "alt": [],
+   "weiter": [
+    "D4.statistik.kostenZuordnung"
+   ],
+   "weiter_extern": [],
+   "schritte": [
+    {
+     "geste": "statistik.eigeneKostenSpeichern",
+     "profil": "statistiker",
+     "ecran": "StatistikBereich › statkosten",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "factures récurrentes déjà saisies (state:statistik.eigeneKosten, rhythmus, src/modules/statistik/components/StatistikBereich.jsx:1721)",
+      "schwelle": "seulement reconduire une position récurrente identique (même catégorie, montant, Verteilung) ; toute nouvelle position reste humaine",
+      "sichtbar": "Verlauf eigene_kosten_erfasst",
+      "zurueck": "eigeneKostenLoeschen src/modules/statistik/repository.js:683"
+     },
+     "stufen": {
+      "1": "rappeler qu'une récurrence arrive à échéance",
+      "2": "proposer la reconduction",
+      "3": "reconduire après Ja",
+      "4": "reconduire seule une récurrence inchangée, délai d'opposition 48 h",
+      "5": "apprendre les montants récurrents réels"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "statistik.eigeneKostenLoeschen",
+     "teile": [
+      [
+       "statistik.eigeneKostenLoeschen",
+       "statistik.eigeneKostenWiederherstellen"
+      ]
+     ],
+     "profil": "statistiker",
+     "ecran": "StatistikBereich › statkosten › Papierkorb",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "doublons détectés par doppelVerdacht (src/modules/statistik/components/WirtschaftCockpit.jsx:234)",
+      "schwelle": "jamais supprimer seul ; proposer la mise à la corbeille d'un doublon certain",
+      "sichtbar": "Verlauf eigene_kosten_geloescht + cloche statistik_kosten_zurueck au retour",
+      "zurueck": "eigeneKostenWiederherstellen src/modules/statistik/repository.js:738"
+     },
+     "stufen": {
+      "1": "signaler un doublon probable",
+      "2": "proposer la corbeille avec motif",
+      "3": "corbeille après Ja",
+      "4": "aucun : la suppression reste humaine",
+      "5": "apprendre les faux doublons rejetés"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.statistik.leistungszeitraum",
+   "titre_de": "Leistungszeitraum einer Rechnung übernehmen oder zurücksetzen",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "une facture sortante apparaît au registre (rechnreg) avec un Leistungszeitraum lu automatiquement (Vorschlag)",
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:773"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "le compte « offen » n'existe qu'au rendu (StatistikBereich.jsx:849) : brancher un veilleur sur le registre des factures qui émet « Leistungszeitraum offen »"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "rechnung_zeitraum_gesetzt",
+     "ou": "src/modules/statistik/repository.js:461",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "statistik_zeitraum_geaendert",
+     "ou": "src/modules/statistik/repository.js:504",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "statistik_zeitraum_zurueck",
+     "ou": "src/modules/statistik/repository.js:568",
+     "soll": false
+    }
+   ],
+   "endSignal": "state:finanzen.regZeit[nr] écrit par setFin (src/legacy/App.jsx:1970) : buildGeld répartit l'Erlös sur les Baustelles de la période",
+   "domaene": "geld",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:107"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "hérite : l'Erlös re-réparti change la Rentabilität et donc les alarmes (D4.statistik.wirtschaftsAlarme) à la prochaine ouverture",
+   "schutz": [
+    {
+     "ou": "src/modules/statistik/repository.js:466",
+     "plafond": "mois clos sur les deux bornes, avant et après",
+     "quoi": "zeitraumWache"
+    }
+   ],
+   "trous": [
+    "Aucun signal pour une facture dont la période attend : brancher une cloche (niveau 1).",
+    "La porte ne tient pas la donnée : si l'écran tombe entre la porte et setFin, le Verlauf dit « übernommen » sans écriture."
+   ],
+   "alt": [],
+   "weiter": [
+    "D4.statistik.wirtschaftsAlarme"
+   ],
+   "weiter_extern": [
+    "ln : Rechnungsausgang (rechnreg) — le registre d'où vient le Vorschlag"
+   ],
+   "schritte": [
+    {
+     "geste": "statistik.rechnungZeitraumUebernehmen",
+     "profil": "statistiker",
+     "ecran": "StatistikBereich › rentab › RechnungZeitraumVorschlag",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "Vorschlag von/bis de ausgangNummern(rechnreg) (src/modules/statistik/components/StatistikBereich.jsx:773)",
+      "schwelle": "Vorschlag complet (von ≤ bis), mois ouverts, aucune saisie manuelle ; sinon proposer",
+      "sichtbar": "Verlauf rechnung_zeitraum_gesetzt",
+      "zurueck": "rechnungZeitraumZuruecksetzen src/modules/statistik/repository.js:518"
+     },
+     "stufen": {
+      "1": "cloche « Leistungszeitraum offen »",
+      "2": "afficher le Vorschlag prêt à « Übernehmen »",
+      "3": "übernehmen après Ja",
+      "4": "übernehmen seul un Vorschlag complet sur mois ouverts, opposition 24 h",
+      "5": "apprendre l'écart habituel entre Vorschlag et période corrigée par client"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "statistik.rechnungZeitraumZuruecksetzen",
+     "profil": "statistiker",
+     "ecran": "StatistikBereich › rentab › RechnungZeitraumVorschlag",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "regZeit de state:finanzen (src/modules/statistik/components/StatistikBereich.jsx:781)",
+      "schwelle": "seulement le retour d'une période posée par le jumeau et contestée",
+      "sichtbar": "cloche statistik_zeitraum_zurueck (repository.js:568)",
+      "zurueck": "rechnungZeitraumSetzen src/modules/statistik/repository.js:461"
+     },
+     "stufen": {
+      "1": "signaler une opposition",
+      "2": "proposer le retour",
+      "3": "retour après Ja",
+      "4": "retour seul de sa propre pose opposée",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.statistik.datevEinstellungen",
+   "titre_de": "DATEV-Einstellungen für den Buchungsstapel pflegen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "le Buchungsstapel est refusé faute de Berater/Mandant/comptes, ou une catégorie n'a pas de compte",
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1232"
+   },
+   "erkennung": {
+    "heute": "src/modules/statistik/components/DatevEinstellungen.jsx:27 (datevKopfFehlt, « unvollständig » au rendu seulement)",
+    "brancher": "signaler au statistiker, sans écran ouvert, que les réglages DATEV sont incomplets avant la fin de mois"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "datev_einstellungen_gesetzt",
+     "ou": "src/modules/statistik/repository.js:996",
+     "soll": false
+    }
+   ],
+   "endSignal": null,
+   "domaene": "geld",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:107"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "rien ne le démarre : l'export DATEV (StatistikBereich.jsx:1215) reste un téléchargement manuel",
+   "schutz": [
+    {
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1232",
+     "plafond": "export refusé si l'en-tête manque",
+     "quoi": "buchungsstapelExtf rend ok=false"
+    }
+   ],
+   "trous": [
+    "Ablauf sans suite : le réglage n'enclenche aucun export ; brancher un export mensuel préparé (niveau 3) vers le Steuerberater après Ja.",
+    "Aucune cloche quand des catégories restent sans compte."
+   ],
+   "alt": [],
+   "weiter": [],
+   "weiter_extern": [
+    "Export DATEV Buchungsstapel (téléchargement, hors app)"
+   ],
+   "schritte": [
+    {
+     "geste": "statistik.datevEinstellungenSetzen",
+     "profil": "statistiker",
+     "ecran": "StatistikBereich › rentab › DatevEinstellungen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "skrVorschlag(d.skr) (src/modules/statistik/components/DatevEinstellungen.jsx:33) et DATEV_KATEGORIEN",
+      "schwelle": "ne remplir seul que les comptes vides avec la proposition SKR ; Berater/Mandant restent humains",
+      "sichtbar": "Verlauf datev_einstellungen_gesetzt avec vorher/nachher",
+      "zurueck": "fehlt (aucun retour : on ressaisit)"
+     },
+     "stufen": {
+      "1": "signaler les catégories sans compte",
+      "2": "proposer le Vorschlag SKR",
+      "3": "enregistrer le Vorschlag après Ja",
+      "4": "aucun : réglage comptable à valider par le Steuerberater",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.statistik.wirtschaftsAlarme",
+   "titre_de": "Wirtschafts-Regeln einstellen und Wirtschafts-Alarme melden",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "une Baustelle passe au rouge / Prognose rouge / Erlös manquant / données incomplètes dans le calcul du Cockpit",
+    "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:203"
+   },
+   "erkennung": {
+    "heute": "src/modules/statistik/components/WirtschaftCockpit.jsx:238 (effet de rendu : wirtschaftsAlarme puis alarmGlockenVormerken) — partiel : seulement écran « rentab » ouvert ET premier geste",
+    "brancher": "calculer wirtschaftsAlarme côté serveur (cron quotidien sur state:statistik + plan + rechnreg) et émettre les cloches stat-alarm sans écran"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "statistik_<typ> (stat-alarm:<rôle>:<typ>:<baustelle>)",
+     "ou": "src/modules/statistik/alarmGlocken.js:64",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "statistik_regeln",
+     "ou": "src/modules/statistik/entscheidungen.js:425",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "statistik_regeln (au changement de seuil)",
+     "ou": "src/modules/statistik/entscheidungen.js:389",
+     "soll": true
+    }
+   ],
+   "endSignal": "cloches envoyées par notificationsRepository.sendeAlle (src/modules/statistik/alarmGlocken.js:64) ; balai raeumeAuf (src/modules/statistik/alarmGlocken.js:52)",
+   "domaene": "geld",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:107",
+     "src/modules/statistik/alarmGlocken.js:35 (statistik:alarm_glocken_raeumen_1121)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre (domaine geld) mais rien ne démarre la suite : une alarme « rot ohne Entscheidung » n'ouvre ni proposition ni Befund, elle attend un clic",
+   "schutz": [
+    {
+     "ou": "src/modules/statistik/alarmGlocken.js:104",
+     "plafond": "aucun lot tant que décisions/règles non lues",
+     "quoi": "alarmLotWennGelesen"
+    },
+    {
+     "ou": "src/modules/statistik/alarmGlocken.js:40",
+     "plafond": "12 alarmes au plus",
+     "quoi": "ALARM_LOT_MAX"
+    }
+   ],
+   "trous": [
+    "Détection liée à l'écran : sans statistiker ni chefin sur « rentab », aucune alarme ne part — brancher un cron serveur.",
+    "Alarme sans suite automatique : « rot ohne Entscheidung » devrait préparer une Entscheidung (D4.statistik.entscheidungVorschlag) au niveau 2–3.",
+    "Changer les seuils ne prévient personne (entscheidungen.js:389)."
+   ],
+   "alt": [
+    "projekt_controlling"
+   ],
+   "weiter": [
+    "D4.statistik.entscheidungVorschlag",
+    "D4.statistik.befund"
+   ],
+   "weiter_extern": [],
+   "schritte": [
+    {
+     "geste": "statistik.wirtschaftRegelnSetzen",
+     "teile": [
+      [
+       "statistik.wirtschaftRegelnSetzen",
+       "statistik.wirtschaftRegelnZuruecksetzen"
+      ]
+     ],
+     "profil": "statistiker",
+     "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Wirtschafts-Regeln",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "WIRTSCHAFT_REGELN_STANDARD et state:statistik_wirtschaftregeln (src/modules/statistik/entscheidungen.js:372)",
+      "schwelle": "les seuils sont un réglage humain ; le jumeau ne les change jamais seul",
+      "sichtbar": "Verlauf wirtschaftregeln_geaendert + cloche à poser",
+      "zurueck": "wirtschaftRegelnRepository.zuruecksetzen src/modules/statistik/entscheidungen.js:411"
+     },
+     "stufen": {
+      "1": "signaler qu'un seuil a changé",
+      "2": "proposer le retour au standard si toutes les Baustellen changent de couleur",
+      "3": "revenir au standard après Ja",
+      "4": "aucun",
+      "5": "apprendre des seuils qui produisent des alarmes suivies d'effet"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "statistik.wirtschaftsAlarmeMelden",
+     "profil": "statistiker",
+     "ecran": "StatistikBereich › rentab › WirtschaftCockpit",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/statistik/alarmGlocken.js:89 (alarmGlockenGeste, au premier geste dans l'écran) et src/modules/statistik/components/WirtschaftCockpit.jsx:238",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "wirtschaftsAlarme(pilot.rows, regeln) src/modules/statistik/components/WirtschaftCockpit.jsx:227",
+      "schwelle": "statut rot/orange selon margeGruen/margeOrange",
+      "sichtbar": "cloches stat-alarm à statistiker et chefin",
+      "zurueck": "balai raeumeAuf src/modules/statistik/alarmGlocken.js:52 (sous clé)"
+     },
+     "stufen": {
+      "1": "cloche d'alarme (ce que fait le code aujourd'hui)",
+      "2": "joindre à l'alarme une Entscheidung proposée",
+      "3": "créer la proposition après Ja",
+      "4": "créer seul la proposition « Vorgeschlagen » pour une Baustelle rouge sans décision",
+      "5": "apprendre quelles alarmes mènent à une Wirkung bestätigt"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/statistik/alarmGlocken.js:64 (sendeAlle — toujours, indépendamment du réglage : le niveau n'est pas lu)",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.statistik.entscheidungVorschlag",
+   "titre_de": "Entscheidung für eine Baustelle vorschlagen und korrigieren",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "Baustelle rouge « Entscheidung fehlt » (Regel 13) ou alarme stat-alarm",
+    "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:429"
+   },
+   "erkennung": {
+    "heute": "src/modules/statistik/components/WirtschaftCockpit.jsx:199 (pilotUebersicht : entscheidungenOffen / « fehlt » au rendu)",
+    "brancher": "émettre un signal « Entscheidung fehlt » par Baustelle rouge depuis le calcul serveur des alarmes"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "statistik_entscheidung « Entscheidung nötig »",
+     "ou": "src/modules/statistik/entscheidungen.js:111",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "statistik_entscheidung « Vorschlag korrigiert »",
+     "ou": "src/modules/statistik/entscheidungen.js:266",
+     "soll": false
+    }
+   ],
+   "endSignal": "décision « Vorgeschlagen » écrite dans state:statistik_entscheidungen (src/modules/statistik/entscheidungen.js:105) et cloche wichtig au domaine (src/modules/statistik/entscheidungen.js:111)",
+   "domaene": "geld",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:107",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (ligne catalogue statistik_entscheidung 557ad598f7, src/modules/zwillingRegler/anker.js:269)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre : la cloche part au profil du Bereich (BEREICH_DROLE), qui n'est souvent pas celui qui a le droit de trancher (teamleiter/chefin) — la suite ne démarre que si un teamleiter ouvre le Cockpit",
+   "schutz": [
+    {
+     "ou": "src/modules/statistik/entscheidungen.js:197",
+     "plafond": "correction seulement en Vorgeschlagen",
+     "quoi": "korrigieren refuse après In Prüfung"
+    }
+   ],
+   "trous": [
+    "Cloche routée vers kraftstoff/fuhrpark/verwaltung/einsatzleiter, qui n'ont pas le droit « entscheidung » (roles.js:1375) : router aussi vers dispo:teamleiter.",
+    "`verantwortlich` texte libre utilisé comme destinataire de cloche (entscheidungen.js:262) : remplacer par un profil."
+   ],
+   "alt": [],
+   "weiter": [
+    "D4.statistik.entscheidungUmsetzen"
+   ],
+   "weiter_extern": [],
+   "schritte": [
+    {
+     "geste": "statistik.entscheidungVorschlagen",
+     "profil": "statistiker",
+     "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "pilot.rows (status rot, entscheidungenOffen 0) et ursachenAusVergleich (src/modules/statistik/components/WirtschaftCockpit.jsx:521)",
+      "schwelle": "Baustelle rouge sans décision ouverte, Hauptursache identifiée ; problème/mesure pré-remplis depuis la cause",
+      "sichtbar": "cloche « Entscheidung nötig » + Verlauf entscheidung_vorgeschlagen",
+      "zurueck": "statusSetzen 'Abgelehnt' avec motif src/modules/statistik/entscheidungen.js:123"
+     },
+     "stufen": {
+      "1": "signaler « Entscheidung fehlt »",
+      "2": "proposer un brouillon de décision depuis la Hauptursache",
+      "3": "déposer la proposition après Ja",
+      "4": "déposer seul « Vorgeschlagen » (rien n'est exécuté, la décision reste au teamleiter)",
+      "5": "apprendre les mesures qui ont obtenu « Wirkung bestätigt »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "statistik.entscheidungKorrigieren",
+     "profil": "statistiker",
+     "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "proposition Vorgeschlagen (src/modules/statistik/entscheidungen.js:197)",
+      "schwelle": "corriger seul uniquement ses propres propositions encore Vorgeschlagen quand la cause recalculée change",
+      "sichtbar": "cloche « Vorschlag korrigiert »",
+      "zurueck": "fehlt (l'ancien texte reste au verlauf)"
+     },
+     "stufen": {
+      "1": "signaler qu'une proposition ne correspond plus à la cause",
+      "2": "proposer le texte corrigé",
+      "3": "corriger après Ja",
+      "4": "corriger seul sa proposition non encore lue",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.statistik.befund",
+   "titre_de": "Befund anlegen, Aufgabe verknüpfen und mit Vorher/Nachher abschließen",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "un Beitrag de la lacune (doublon, coût au-dessus de la médiane, facture manquante) sur une Baustelle déficitaire",
+    "ou": "src/modules/statistik/components/Wirtschaft.jsx:203"
+   },
+   "erkennung": {
+    "heute": "src/modules/statistik/components/Wirtschaft.jsx:203 (beitragsRangliste au rendu) ; le Leitstand du statistiker lit les Befunde ouverts (src/modules/zwillingRegler/leitstand/ziele.js:206)",
+    "brancher": "calculer beitragsRangliste côté serveur et signaler un Beitrag bestätigt non suivi d'un Befund"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "statistik_befund (porteur)",
+     "ou": "src/modules/statistik/befunde.js:178",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "statistik_befund Aufgabe (wichtig)",
+     "ou": "src/modules/statistik/befunde.js:319",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "statistik_befund abgeschlossen",
+     "ou": "src/modules/statistik/befunde.js:245",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "befund_angelegt / _aufgabe_verknuepft / _abgeschlossen",
+     "ou": "src/modules/statistik/befunde.js:173",
+     "soll": false
+    }
+   ],
+   "endSignal": "Befund « abgeschlossen » avec wirkung vorher/nachher dans state:statistik_befunde (src/modules/statistik/befunde.js:237)",
+   "domaene": "geld",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:107",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (ligne catalogue statistik_befund 3483b5a81b, src/modules/zwillingRegler/anker.js:268)",
+     "src/modules/statistik/befunde.js:84 (statistik.befund_nach_abschluss)",
+     "src/modules/statistik/befunde.js:98 (statistik:befund_abschluss_besitzer_1130)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre : la tâche naît chez le porteur (koordination) mais sa clôture ne revient pas au Befund — un seul curseur manque pour la chaîne",
+   "schutz": [
+    {
+     "ou": "src/modules/statistik/befunde.js:77",
+     "plafond": "mois clos : refus (sauf clé befund_nach_abschluss)",
+     "quoi": "monatsTor"
+    },
+    {
+     "ou": "src/modules/statistik/befunde.js:132",
+     "plafond": "cause « bestätigt » seulement avec un acte nommé",
+     "quoi": "ursacheArt recalculée à la porte"
+    }
+   ],
+   "trous": [
+    "La tâche finie chez le porteur ne clôt pas le Befund : brancher la fin de la tâche (koordination) sur befundAbschliessen avec nachherWert = gewinn recalculé.",
+    "Le nachherWert est tapé à la main alors que Wirtschaft.jsx connaît le gewinn de la ligne.",
+    "Befund zurückgenommen laisse la tâche liée ouverte."
+   ],
+   "alt": [],
+   "weiter": [],
+   "weiter_extern": [
+    "koordination : la tâche (todoSpeichern, src/modules/statistik/befunde.js:301) est traitée par le profil porteur dans « Meine Aufgaben »"
+   ],
+   "schritte": [
+    {
+     "geste": "statistik.befundAnlegen",
+     "profil": "statistiker",
+     "ecran": "StatistikBereich › defizit › Wirtschaft › Befunde",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "beitragsRangliste et vorschlagen(b) (src/modules/statistik/components/Wirtschaft.jsx:319)",
+      "schwelle": "Beitrag « bestätigt » (acte nommé) sur Baustelle en déficit, sans Befund ouvert identique ; une hypothèse reste proposée",
+      "sichtbar": "cloche statistik_befund au porteur + Verlauf befund_angelegt",
+      "zurueck": "befundZuruecknehmen src/modules/statistik/befunde.js:190"
+     },
+     "stufen": {
+      "1": "signaler le Beitrag non suivi",
+      "2": "pré-remplir le formulaire (ce que fait « Als Befund »)",
+      "3": "poser le Befund après Ja",
+      "4": "poser seul un Befund « bestätigt » avec délai et Nachweis par défaut, opposition 48 h",
+      "5": "apprendre les porteurs/délais qui aboutissent"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "statistik.befundAufgabeVerknuepfen",
+     "profil": "statistiker",
+     "ecran": "StatistikBereich › defizit › Wirtschaft › Befund",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "Befund offen sans aufgabeId (src/modules/statistik/components/Wirtschaft.jsx:705)",
+      "schwelle": "tout Befund offen non zurückgenommen reçoit sa tâche (idempotente par clientRequestId)",
+      "sichtbar": "cloche wichtig au porteur (befunde.js:319)",
+      "zurueck": "aufgabeTrennen src/modules/statistik/befunde.js:329"
+     },
+     "stufen": {
+      "1": "signaler un Befund sans tâche",
+      "2": "proposer la tâche",
+      "3": "créer la tâche après Ja",
+      "4": "créer seul la tâche juste après le Befund",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "statistik.befundAbschliessen",
+     "profil": "statistiker",
+     "ecran": "StatistikBereich › defizit › Wirtschaft › Befund",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "tâche liée terminée (state:koordination) et gewinn de la ligne (src/modules/statistik/components/Wirtschaft.jsx:157)",
+      "schwelle": "tâche erledigt ET mesure d'après disponible (abschlussBild.messbar)",
+      "sichtbar": "cloche « Befund abgeschlossen » + Verlauf befund_abgeschlossen",
+      "zurueck": "befundWiedereroeffnen src/modules/statistik/befunde.js:256"
+     },
+     "stufen": {
+      "1": "signaler une tâche finie dont le Befund reste ouvert",
+      "2": "proposer la clôture avec le gewinn actuel",
+      "3": "clôturer après Ja",
+      "4": "clôturer seul avec la valeur mesurée, opposition 48 h",
+      "5": "apprendre le délai réel entre tâche finie et effet mesurable"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "statistik.befundZuruecknehmen",
+     "teile": [
+      [
+       "statistik.befundZuruecknehmen",
+       "statistik.befundWiedereroeffnen",
+       "statistik.befundAufgabeTrennen"
+      ]
+     ],
+     "profil": "statistiker",
+     "ecran": "StatistikBereich › defizit › Wirtschaft › BefundRueckwege",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "rueckwegeFuer(b) (src/modules/statistik/befundRueckwege.js:46)",
+      "schwelle": "seulement défaire ses propres poses contestées ; motif obligatoire",
+      "sichtbar": "cloches au porteur (befunde.js:205, 272, 346)",
+      "zurueck": "le geste inverse de chaque retour (befunde.js:256 / 284)"
+     },
+     "stufen": {
+      "1": "signaler une opposition",
+      "2": "proposer le retour",
+      "3": "retour après Ja",
+      "4": "retour seul de ses propres poses dans le délai",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.statistik.entscheidungUmsetzen",
+   "titre_de": "Entscheidung prüfen, umsetzen und Wirkung messen",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "décision « Vorgeschlagen » déposée (cloche statistik_entscheidung) ; échéance de Frist",
+    "ou": "src/modules/statistik/entscheidungen.js:111"
+   },
+   "erkennung": {
+    "heute": "src/modules/statistik/components/WirtschaftCockpit.jsx:82 (useSinnMelden statistik_entscheidungen → statistikKonstate, src/modules/zwillingZustand/assistenten.js:276) — partiel : seulement écran ouvert et sous zwilling:alle_sinne_1213",
+    "brancher": "un cron sur state:statistik_entscheidungen pour les Fristen, indépendant de l'écran"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "entscheidung_status / entscheidung_wirkung",
+     "ou": "src/modules/statistik/entscheidungen.js:166",
+     "soll": false
+    },
+    {
+     "art": "kv",
+     "typ": "constat jumeau statistik_massnahme (katalog 954c411b44)",
+     "ou": "src/modules/zwillingZustand/assistenten.js:283",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "statistik_entscheidung_status (au proposant et à la chefin)",
+     "ou": "src/modules/statistik/entscheidungen.js:165",
+     "soll": true
+    }
+   ],
+   "endSignal": "status « Wirkung bestätigt » ou « Ohne Wirkung » écrit par wirkungErfassen (src/modules/statistik/entscheidungen.js:339)",
+   "domaene": "geld",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:107",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (catalogue 954c411b44 et 557ad598f7)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "rien ne le démarre côté statistiker : aucune cloche ne revient au proposant quand la décision avance ou est mesurée",
+   "schutz": [
+    {
+     "ou": "src/lib/befehle.metier.js:339",
+     "plafond": "Wirkung jamais posée par statut",
+     "quoi": "entscheidungUmsetzen refuse Wirkung bestätigt / Ohne Wirkung"
+    },
+    {
+     "ou": "src/modules/statistik/entscheidungen.js:312",
+     "plafond": "mesure seulement après Umsetzung",
+     "quoi": "WIRKUNG_MESSBAR_STATUS"
+    }
+   ],
+   "trous": [
+    "Aucune cloche quand la décision avance, est refusée ou mesurée : le statistiker et la chefin ne l'apprennent qu'en rouvrant le Cockpit — brancher une cloche (niveau 1).",
+    "La Wirkung est tapée à la main : brancher la mesure sur la Rentabilität de la Baustelle avant/après la Frist."
+   ],
+   "alt": [],
+   "weiter": [],
+   "weiter_extern": [
+    "Rentabilität / Cockpit relus à l'ouverture (aucun signal)"
+   ],
+   "schritte": [
+    {
+     "geste": "statistik.entscheidungStatusSetzen",
+     "profil": "teamleiter",
+     "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "status et frist de la décision (src/modules/statistik/entscheidungen.js:123) ; nextStatus (src/modules/statistik/components/WirtschaftCockpit.jsx:932)",
+      "schwelle": "avancer seul seulement « Vorgeschlagen → In Prüfung » à l'ouverture par le teamleiter ; Entschieden/Abgelehnt restent humains",
+      "sichtbar": "Verlauf entscheidung_status + cloche à poser",
+      "zurueck": "« ↩ Ablehnung aufheben » src/modules/statistik/components/WirtschaftCockpit.jsx:789"
+     },
+     "stufen": {
+      "1": "rappeler une décision en attente ou en retard (constat statistik_massnahme)",
+      "2": "proposer le pas suivant",
+      "3": "poser le pas après Ja",
+      "4": "poser seul In Prüfung / In Umsetzung quand la Frist commence, jamais Entschieden",
+      "5": "apprendre le délai moyen par Bereich"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingZustand/assistenten.js:276 (statistikKonstate : constat au jumeau, seulement écran ouvert, niveau non lu)",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "statistik.entscheidungWirkungErfassen",
+     "profil": "teamleiter",
+     "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "gewinn de la Baustelle avant/après (pilot.rows, src/modules/statistik/components/WirtschaftCockpit.jsx:199) et potenziel planifié",
+      "schwelle": "Frist passée + mois clos de la mesure ; règle ≥ 60 % du prévu (wirkungBewerten)",
+      "sichtbar": "Verlauf entscheidung_wirkung + cloche à poser",
+      "zurueck": "« ✏ Messung korrigieren » src/modules/statistik/components/WirtschaftCockpit.jsx:792"
+     },
+     "stufen": {
+      "1": "rappeler la mesure due",
+      "2": "proposer la valeur mesurée",
+      "3": "enregistrer après Ja",
+      "4": "enregistrer seul la mesure calculée, correction possible",
+      "5": "apprendre l'écart prévu/obtenu par type de mesure"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:57) n'est appelé nulle part dans src/modules/statistik",
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  }
+ ],
+ "techniques": [
+  {
+   "id": "statistik.defizitSelMerken",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:1238"
+   ],
+   "raison": "sessionStorage DEFIZIT_SEL : la Baustelle choisie voyage vers l'écran Wirtschaft (navigation)"
+  },
+  {
+   "id": "statistik.periodeMerken",
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:2069"
+   ],
+   "raison": "periodeSchreiben en sessionStorage : préférence d'affichage de la période"
+  },
+  {
+   "id": "statistik.sinnEntscheidungenMelden",
+   "appels": [
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:82"
+   ],
+   "raison": "mécanisme partagé du jumeau : useSinnMelden('statistik_entscheidungen') signale les décisions échues/proches (statistikKonstate, katalog 954c411b44) sous zwilling:alle_sinne_1213 — seulement quand l'écran est ouvert"
+  }
+ ],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:434"
+   ],
+   "raison": "Set.delete en mémoire (sélection des cases à cocher)"
+  },
+  {
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:371"
+   ],
+   "raison": "paie — hors dissection (lohnkostenAblegen, dépôt de l'agrégat Lohnkosten à l'ouverture de l'écran)"
+  },
+  {
+   "appels": [
+    "src/modules/statistik/components/StatistikBereich.jsx:1195"
+   ],
+   "raison": "paie — hors dissection (DATEV Lohn : navigation vers Lohn › Monat, aucune écriture)"
+  },
+  {
+   "appels": [
+    "src/modules/statistik/befunde.js:293"
+   ],
+   "raison": "commentaire (« sSet(BEFUND_KEY) » cité dans la note du lot D2)"
+  },
+  {
+   "appels": [
+    "src/modules/statistik/firmenQuellen.js:23"
+   ],
+   "raison": "lecture bueroRepository.konfigListe() (faux positif du grep, `.catch` d'une lecture)"
+  }
+ ],
+ "doutes": [
+  "Profil des Entscheidungen : proposer = statistiker (entscheidung_vorschlag, roles.js:1403), trancher et mesurer = teamleiter (entscheidung, roles.js:1375, profil le plus spécifique) ; deux Abläufe.",
+  "wirtschaftsAlarmeMelden est classé geste (il écrit des cloches réelles) et « automatisch » : il part sans clic métier, au premier geste quelconque dans l'écran ; aucun droit n'est vérifié.",
+  "Domaine geld pour tout le lot : aucun pas de statistikA ne lit autopilotDarf/autopilotStufe ; tous les niveaux sont « Regler ohne Wirkung », sauf le niveau 1 des alarmes (cloche toujours émise) et le constat jumeau des Fristen.",
+  "lohnkostenAblegen (StatistikBereich.jsx:371) est une écriture de paie à l'ouverture : rangée en nonEcritures « paie — hors dissection », non disséquée."
+ ],
+ "bugs": [
+  {
+   "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:293",
+   "quoi": "darfRegeln = darfSchreiben('kosten', drole) sans schreibRechte : l'écran juge sur le standard alors que la porte juge sur la matrice réglée (contredit le commentaire l.72-73)."
+  },
+  {
+   "ou": "src/modules/statistik/entscheidungen.js:262",
+   "quoi": "le texte libre `verantwortlich` est ajouté tel quel comme destinataire de cloche (pas de préfixe dispo:)."
+  },
+  {
+   "ou": "src/modules/statistik/entscheidungen.js:111",
+   "quoi": "« Entscheidung nötig » part au profil du Bereich (kraftstoff, fuhrpark, verwaltung, einsatzleiter) qui n'a pas le droit « entscheidung » (roles.js:1375)."
+  },
+  {
+   "ou": "src/modules/statistik/entscheidungen.js:151",
+   "quoi": "commentaire périmé : « aucun écran n'appelle cette porte » alors que WirtschaftCockpit.jsx:592 l'appelle via entscheidungUmsetzen."
+  },
+  {
+   "ou": "src/modules/statistik/components/Wirtschaft.jsx:149",
+   "quoi": "akteur = drole (code de profil) : le Verlauf des Befunde porte « statistiker » au lieu du libellé d'acteur (StatistikBereich utilise akteurName)."
+  },
+  {
+   "ou": "src/modules/statistik/components/StatistikBereich.jsx:843",
+   "quoi": "rechnungZeitraumZuruecksetzen appelé sans clientRequestId : l'anti-rejeu de la porte (repository.js:546) ne joue jamais depuis l'écran."
+  }
+ ],
+ "manques": [
+  {
+   "ort": "src/modules/statistik/components/KostenInventar.jsx:90",
+   "raison": "écriture state:statistik (kostenmodellSetzen) appelée par une prop `setzen(...)` : le grep ne la voit pas"
+  },
+  {
+   "ort": "src/modules/statistik/components/KostenInventar.jsx:132",
+   "raison": "écriture state:statistik (kostenmodellZuruecksetzen) appelée par une prop `zuruecksetzen(...)` : invisible au grep"
+  },
+  {
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:455",
+   "raison": "commande befehle.metier kostenZuordnen (écriture state:statistik.zuordnungen) non vue par le grep"
+  },
+  {
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:499",
+   "raison": "kostenZuordnen en boucle (Alle Vorschläge annehmen) non vue par le grep"
+  },
+  {
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:803",
+   "raison": "setZ → setFin écrit state:finanzen (spiegelSchreiben App.jsx:1970), écriture par prop invisible au grep"
+  },
+  {
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1575",
+   "raison": "st.eigeneKostenLoeschen (écriture state:statistik) non vue par le grep"
+  },
+  {
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1588",
+   "raison": "st.eigeneKostenWiederherstellen (écriture state:statistik) non vue par le grep"
+  },
+  {
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:371",
+   "raison": "lohnkostenAblegen (écriture paie à l'ouverture) non vue par le grep"
+  },
+  {
+   "ort": "src/modules/statistik/components/WirtschaftCockpit.jsx:592",
+   "raison": "commande befehle.metier entscheidungUmsetzen (écriture state:statistik_entscheidungen) non vue par le grep"
+  },
+  {
+   "ort": "src/modules/statistik/components/WirtschaftCockpit.jsx:251",
+   "raison": "envoi de cloches par alarmGlockenVormerken/sendeAlle (repo passé en argument) non vu par le grep"
+  },
+  {
+   "ort": "src/modules/statistik/components/WirtschaftCockpit.jsx:82",
+   "raison": "useSinnMelden (signal au jumeau) non vu par le grep"
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "ablauf": "D4.statistik.kostenZuordnung",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('geld') dans KostenInventar et émettre une cloche/proposition"
+  },
+  {
+   "ablauf": "D4.statistik.kostenZuordnung",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('geld') dans KostenInventar et émettre une cloche/proposition"
+  },
+  {
+   "ablauf": "D4.statistik.kostenZuordnung",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('geld') dans KostenInventar et émettre une cloche/proposition"
+  },
+  {
+   "ablauf": "D4.statistik.kostenZuordnung",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('geld') dans KostenInventar et émettre une cloche/proposition"
+  },
+  {
+   "ablauf": "D4.statistik.kostenZuordnung",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "veilleur des Vorschläge + autopilotDarf('geld', 3|4) devant alleAnnehmen (StatistikBereich.jsx:469)"
+  },
+  {
+   "ablauf": "D4.statistik.kostenZuordnung",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "veilleur des Vorschläge + autopilotDarf('geld', 3|4) devant alleAnnehmen (StatistikBereich.jsx:469)"
+  },
+  {
+   "ablauf": "D4.statistik.kostenZuordnung",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "veilleur des Vorschläge + autopilotDarf('geld', 3|4) devant alleAnnehmen (StatistikBereich.jsx:469)"
+  },
+  {
+   "ablauf": "D4.statistik.kostenZuordnung",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "veilleur des Vorschläge + autopilotDarf('geld', 3|4) devant alleAnnehmen (StatistikBereich.jsx:469)"
+  },
+  {
+   "ablauf": "D4.statistik.kostenZuordnung",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "relier l'opposition au retour zuordnungenZuruecksetzen"
+  },
+  {
+   "ablauf": "D4.statistik.kostenZuordnung",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "relier l'opposition au retour zuordnungenZuruecksetzen"
+  },
+  {
+   "ablauf": "D4.statistik.kostenZuordnung",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "relier l'opposition au retour zuordnungenZuruecksetzen"
+  },
+  {
+   "ablauf": "D4.statistik.kostenZuordnung",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "relier l'opposition au retour zuordnungenZuruecksetzen"
+  },
+  {
+   "ablauf": "D4.statistik.eigeneKosten",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "cron des récurrences + autopilotDarf('geld') avant reconduction"
+  },
+  {
+   "ablauf": "D4.statistik.eigeneKosten",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "cron des récurrences + autopilotDarf('geld') avant reconduction"
+  },
+  {
+   "ablauf": "D4.statistik.eigeneKosten",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "cron des récurrences + autopilotDarf('geld') avant reconduction"
+  },
+  {
+   "ablauf": "D4.statistik.eigeneKosten",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "cron des récurrences + autopilotDarf('geld') avant reconduction"
+  },
+  {
+   "ablauf": "D4.statistik.eigeneKosten",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "relier doppelVerdacht à une proposition de corbeille"
+  },
+  {
+   "ablauf": "D4.statistik.eigeneKosten",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "relier doppelVerdacht à une proposition de corbeille"
+  },
+  {
+   "ablauf": "D4.statistik.eigeneKosten",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "relier doppelVerdacht à une proposition de corbeille"
+  },
+  {
+   "ablauf": "D4.statistik.eigeneKosten",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "relier doppelVerdacht à une proposition de corbeille"
+  },
+  {
+   "ablauf": "D4.statistik.leistungszeitraum",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "veilleur du registre + autopilotDarf('geld') devant rechnungZeitraumSetzen"
+  },
+  {
+   "ablauf": "D4.statistik.leistungszeitraum",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "veilleur du registre + autopilotDarf('geld') devant rechnungZeitraumSetzen"
+  },
+  {
+   "ablauf": "D4.statistik.leistungszeitraum",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "veilleur du registre + autopilotDarf('geld') devant rechnungZeitraumSetzen"
+  },
+  {
+   "ablauf": "D4.statistik.leistungszeitraum",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "veilleur du registre + autopilotDarf('geld') devant rechnungZeitraumSetzen"
+  },
+  {
+   "ablauf": "D4.statistik.leistungszeitraum",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "relier l'opposition au retour"
+  },
+  {
+   "ablauf": "D4.statistik.leistungszeitraum",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "relier l'opposition au retour"
+  },
+  {
+   "ablauf": "D4.statistik.leistungszeitraum",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "relier l'opposition au retour"
+  },
+  {
+   "ablauf": "D4.statistik.leistungszeitraum",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "relier l'opposition au retour"
+  },
+  {
+   "ablauf": "D4.statistik.datevEinstellungen",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('geld') et signaler datevKopfFehlt hors écran"
+  },
+  {
+   "ablauf": "D4.statistik.datevEinstellungen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('geld') et signaler datevKopfFehlt hors écran"
+  },
+  {
+   "ablauf": "D4.statistik.datevEinstellungen",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('geld') et signaler datevKopfFehlt hors écran"
+  },
+  {
+   "ablauf": "D4.statistik.datevEinstellungen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('geld') et signaler datevKopfFehlt hors écran"
+  },
+  {
+   "ablauf": "D4.statistik.wirtschaftsAlarme",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "cloche au changement de seuil et lecture d'autopilotStufe('geld')"
+  },
+  {
+   "ablauf": "D4.statistik.wirtschaftsAlarme",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "cloche au changement de seuil et lecture d'autopilotStufe('geld')"
+  },
+  {
+   "ablauf": "D4.statistik.wirtschaftsAlarme",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "cloche au changement de seuil et lecture d'autopilotStufe('geld')"
+  },
+  {
+   "ablauf": "D4.statistik.wirtschaftsAlarme",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "cloche au changement de seuil et lecture d'autopilotStufe('geld')"
+  },
+  {
+   "ablauf": "D4.statistik.wirtschaftsAlarme",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "autopilotDarf('geld', 3|4) dans l'effet WirtschaftCockpit.jsx:238 pour préparer entscheidungRepository.vorschlagen"
+  },
+  {
+   "ablauf": "D4.statistik.wirtschaftsAlarme",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "autopilotDarf('geld', 3|4) dans l'effet WirtschaftCockpit.jsx:238 pour préparer entscheidungRepository.vorschlagen"
+  },
+  {
+   "ablauf": "D4.statistik.wirtschaftsAlarme",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "autopilotDarf('geld', 3|4) dans l'effet WirtschaftCockpit.jsx:238 pour préparer entscheidungRepository.vorschlagen"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungVorschlag",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "autopilotDarf('geld', 3|4) ou zwilling_autonomie_stufe('557ad598f7') devant entscheidungRepository.vorschlagen"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungVorschlag",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "autopilotDarf('geld', 3|4) ou zwilling_autonomie_stufe('557ad598f7') devant entscheidungRepository.vorschlagen"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungVorschlag",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "autopilotDarf('geld', 3|4) ou zwilling_autonomie_stufe('557ad598f7') devant entscheidungRepository.vorschlagen"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungVorschlag",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "autopilotDarf('geld', 3|4) ou zwilling_autonomie_stufe('557ad598f7') devant entscheidungRepository.vorschlagen"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungVorschlag",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "relier le recalcul des Ursachen à korrigieren"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungVorschlag",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "relier le recalcul des Ursachen à korrigieren"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungVorschlag",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "relier le recalcul des Ursachen à korrigieren"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungVorschlag",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "relier le recalcul des Ursachen à korrigieren"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "autopilotDarf('geld') ou zwilling_autonomie_stufe('3483b5a81b') avant befundAnlegen"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "autopilotDarf('geld') ou zwilling_autonomie_stufe('3483b5a81b') avant befundAnlegen"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "autopilotDarf('geld') ou zwilling_autonomie_stufe('3483b5a81b') avant befundAnlegen"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "autopilotDarf('geld') ou zwilling_autonomie_stufe('3483b5a81b') avant befundAnlegen"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "enchaîner aufgabeVerknuepfen après befundAnlegen sous niveau 4"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "enchaîner aufgabeVerknuepfen après befundAnlegen sous niveau 4"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "enchaîner aufgabeVerknuepfen après befundAnlegen sous niveau 4"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "enchaîner aufgabeVerknuepfen après befundAnlegen sous niveau 4"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "abonner la fin de tâche koordination et relire gewinn"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "abonner la fin de tâche koordination et relire gewinn"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "abonner la fin de tâche koordination et relire gewinn"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "abonner la fin de tâche koordination et relire gewinn"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 4,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "relier l'opposition aux retours"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "relier l'opposition aux retours"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "relier l'opposition aux retours"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "relier l'opposition aux retours"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungUmsetzen",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "gelesen ohne Wirkung",
+   "brancher": "le constat jumeau existe mais aucun niveau ne règle ce qu'il en fait ; lire zwilling_autonomie_stufe('954c411b44')"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungUmsetzen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "autopilotDarf('geld', 3|4) devant entscheidungUmsetzen"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungUmsetzen",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "autopilotDarf('geld', 3|4) devant entscheidungUmsetzen"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungUmsetzen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "autopilotDarf('geld', 3|4) devant entscheidungUmsetzen"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungUmsetzen",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "calcul de la mesure + autopilotDarf('geld') devant wirkungErfassen"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungUmsetzen",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "calcul de la mesure + autopilotDarf('geld') devant wirkungErfassen"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungUmsetzen",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "calcul de la mesure + autopilotDarf('geld') devant wirkungErfassen"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungUmsetzen",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "calcul de la mesure + autopilotDarf('geld') devant wirkungErfassen"
+  },
+  {
+   "ablauf": "D4.statistik.kostenZuordnung",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "niveau 5 « Noch nicht verfügbar » (stand.js:95) : aucun apprentissage branché"
+  },
+  {
+   "ablauf": "D4.statistik.kostenZuordnung",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "niveau 5 « Noch nicht verfügbar » (stand.js:95) : aucun apprentissage branché"
+  },
+  {
+   "ablauf": "D4.statistik.kostenZuordnung",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "niveau 5 « Noch nicht verfügbar » (stand.js:95) : aucun apprentissage branché"
+  },
+  {
+   "ablauf": "D4.statistik.eigeneKosten",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "niveau 5 « Noch nicht verfügbar » (stand.js:95) : aucun apprentissage branché"
+  },
+  {
+   "ablauf": "D4.statistik.eigeneKosten",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "niveau 5 « Noch nicht verfügbar » (stand.js:95) : aucun apprentissage branché"
+  },
+  {
+   "ablauf": "D4.statistik.leistungszeitraum",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "niveau 5 « Noch nicht verfügbar » (stand.js:95) : aucun apprentissage branché"
+  },
+  {
+   "ablauf": "D4.statistik.leistungszeitraum",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "niveau 5 « Noch nicht verfügbar » (stand.js:95) : aucun apprentissage branché"
+  },
+  {
+   "ablauf": "D4.statistik.datevEinstellungen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "niveau 5 « Noch nicht verfügbar » (stand.js:95) : aucun apprentissage branché"
+  },
+  {
+   "ablauf": "D4.statistik.wirtschaftsAlarme",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "niveau 5 « Noch nicht verfügbar » (stand.js:95) : aucun apprentissage branché"
+  },
+  {
+   "ablauf": "D4.statistik.wirtschaftsAlarme",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "niveau 5 « Noch nicht verfügbar » (stand.js:95) : aucun apprentissage branché"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungVorschlag",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "niveau 5 « Noch nicht verfügbar » (stand.js:95) : aucun apprentissage branché"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungVorschlag",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "niveau 5 « Noch nicht verfügbar » (stand.js:95) : aucun apprentissage branché"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "niveau 5 « Noch nicht verfügbar » (stand.js:95) : aucun apprentissage branché"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "niveau 5 « Noch nicht verfügbar » (stand.js:95) : aucun apprentissage branché"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "niveau 5 « Noch nicht verfügbar » (stand.js:95) : aucun apprentissage branché"
+  },
+  {
+   "ablauf": "D4.statistik.befund",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "niveau 5 « Noch nicht verfügbar » (stand.js:95) : aucun apprentissage branché"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungUmsetzen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "niveau 5 « Noch nicht verfügbar » (stand.js:95) : aucun apprentissage branché"
+  },
+  {
+   "ablauf": "D4.statistik.entscheidungUmsetzen",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "niveau 5 « Noch nicht verfügbar » (stand.js:95) : aucun apprentissage branché"
+  }
+ ],
+ "schutz": [
+  {
+   "ou": "src/modules/statistik/befunde.js:77",
+   "plafond": "mois clos",
+   "quoi": "monatsTor des Befunde"
+  },
+  {
+   "ou": "src/modules/statistik/repository.js:200",
+   "plafond": "mois de paie clos",
+   "quoi": "monatsWache du Kostenmodell"
+  },
+  {
+   "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:107",
+   "plafond": "geld 3 hors clé maîtresse",
+   "quoi": "plafond d'une ligne geld du catalogue"
+  },
+  {
+   "ou": "src/lib/befehle.metier.js:339",
+   "plafond": "Wirkung mesurée, jamais posée",
+   "quoi": "entscheidungUmsetzen"
+  }
+ ]
+}

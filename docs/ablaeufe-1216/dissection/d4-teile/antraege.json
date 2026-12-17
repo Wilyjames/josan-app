@@ -1,0 +1,4259 @@
+{
+ "lot": "antraege",
+ "fichiers": {
+  "src/modules/anforderungen/anforderungen.js": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     45,
+     "Déclare les 7 types d'Anforderung (ANFORDERUNG_TYPEN : typ, libellé Dispo, libellé MA, flux relié), les 3 groupes « Für dich » (dringend / heute_morgen / spaeter) et fuerDichGruppiert qui range la liste `offen` du serveur par groupe ; neueAnforderungId fabrique une id idempotente « anf-<base36>-<hasard> ». Pur, aucune écriture."
+    ],
+    [
+     46,
+     68,
+     "Porte client : helper rpc() (l.47-52, supabase.rpc, erreur → « Nicht gespeichert ») et anforderungenRepository : stellen → team_anforderung_stellen (l.57), lesen → team_anforderungen_lesen (ou monde démo kommWelt, l.59), erinnern → team_anforderung_erinnern (l.61), zurueckziehen → team_anforderung_zurueckziehen (l.63), antworten → team_anforderung_antworten (l.65), fuerDich → team_fuer_dich_lesen dédoublonné par geteiltLesen (l.67). Aucune garde de droit côté client : le serveur (team_dispo_konto / team_ma_konto) décide."
+    ]
+   ]
+  },
+  "src/modules/anforderungen/checklisteVorSchicht.js": {
+   "lignes": 50,
+   "tranches": [
+    [
+     1,
+     50,
+     "Pur : pour une Anforderung de type checkliste non retirée, cherche pour chaque destinataire non « erledigt » sa prochaine Schicht dans les 14 jours (nextShifts du Plan) et rend { name, tag, baustelle, rot } — rot si la Schicht commence dans < 24 h ou si le statut est ueberfaellig ; checklisteVorSchichtText fait la phrase « ⚠ Vor der Schicht noch offen » (3 noms + reste). Aucune écriture ; seul consommateur DispoAnforderungen.jsx:108 sous la clé zwilling:modul_verhalten_1213. C'est une DÉTECTION (condition rouge au bureau) qui ne déclenche rien : ni relance, ni cloche."
+    ]
+   ]
+  },
+  "src/modules/anforderungen/components/DispoAnforderungen.jsx": {
+   "lignes": 142,
+   "tranches": [
+    [
+     1,
+     39,
+     "En-tête et composant Zeile : une ligne d'Anforderung (titre, « X von Y », relances, source, phrase « vor der Schicht »), dépliable ; boutons « Erinnern » (si darfErinnern) et « Zurückziehen » (si darfZurueckziehen = l'auteur), masqués si nurLesen. Aucune écriture directe : callbacks."
+    ],
+    [
+     40,
+     89,
+     "Formulaire Neu : type (7), Frist obligatoire (DatumFeld + heure, fristBeiDatumWechsel corrige une heure passée), points de Checkliste ou Hinweis, choix des Mitarbeiter (empfaengerWahl, filtre des sortis sous la clé anforderungen.austritt_filter). senden() (l.52-63) bâtit la demande (anforderungEntwurf) puis ÉCRIT via repo.stellen (l.58 → RPC team_anforderung_stellen) ; verrou unterwegs contre le double envoi, id stable (idempotence serveur on conflict). Toast avec le nombre de destinataires et « ohne Konto »."
+    ],
+    [
+     90,
+     116,
+     "Panneau DispoAnforderungen : lecture (repo.lesen ou useFrischeLesung sous glockeFrisch), vue filtrée, vorSchicht (checklisteVorSchicht, seulement sous modulVerhaltenAn). tun() sérialise les gestes ; erinnern (l.114 → repo.erinnern → RPC team_anforderung_erinnern, toast « Keine neue Erinnerung » si 0) ; zurueck (l.115, frage() de confirmation puis repo.zurueckziehen → RPC team_anforderung_zurueckziehen)."
+    ],
+    [
+     117,
+     142,
+     "Rendu : bouton « Neue Anforderung » (si !nurLesen), carte AutopilotTerrainKarte (réglage autopilot terrain, module maHeute), erreur avec « Erneut versuchen », filtres, bouton « Alle Überfälligen erinnern » (l.131, plusieurs ids), listes offen/erledigt. Import en fin de fichier de checklisteVorSchicht et modulVerhaltenAn (clé zwilling:modul_verhalten_1213). Les seules écritures sont les trois RPC ci-dessus ; la garde est serveur (team_dispo_konto)."
+    ]
+   ]
+  },
+  "src/modules/anforderungen/components/MaFuerDich.jsx": {
+   "lignes": 145,
+   "tranches": [
+    [
+     1,
+     50,
+     "Imports (tauschAntragRepository : la route Tausch des Anträge, SONSTIGE_KEY pour savoir si la réponse attend dans la file hors ligne) et CSS injecté une fois (stilEinsetzen). Aucune écriture métier."
+    ],
+    [
+     51,
+     81,
+     "Lecture : fuerDich (team_fuer_dich_lesen) → fuerDichAnsicht, et tauschRepo.lesen → Tausch « kollege » dont je suis le collègue ; rien en nurLesen/viewAs (les RPC lisent auth.uid()). Bloc masqué si rien d'ouvert."
+    ],
+    [
+     82,
+     107,
+     "Gestes MA : antwort (l.82-91) — Ablehnen exige un motif (frage) — puis tauschRepo.antworten (l.86 → sonstigeAntraegeRepository.tauschKollegeAntwort, KV state:antraege) ; senden (l.97-105) envoie les points cochés de la Checkliste via repo.antworten (l.100 → RPC team_anforderung_antworten) ; gesehen (l.105) répond {} / {ja} / vorOrt via la même RPC. Les .delete des l.90, 104, 105, 106 sont des Set/objets en mémoire (verrou laufend, état sendet, haken)."
+    ],
+    [
+     108,
+     145,
+     "Rendu : cartes Tausch (Annehmen / Ablehnen), groupes Dringend / Heute & morgen / Später, boutons « Gesehen » (Erinnerung), « Bestätigen / Ablehnen » (schicht_bestaetigen), « Gelesen & verstanden » (Aushang sous anforderungen.antwort_vor_ort), liste de points + « Senden ». Tous désactivés en nurLesen (MA_ANSICHT_SPERRWORT). Tap sur une carte sans réponse sur place → onZiel (onglet plan / tank / profil / heute)."
+    ]
+   ]
+  },
+  "src/modules/anforderungen/dispoAnsicht.js": {
+   "lignes": 146,
+   "tranches": [
+    [
+     1,
+     72,
+     "Pur : anforderungZeile met en forme une Anforderung lue (statut zurueckgezogen/erledigt/ueberfaellig/offen calculé depuis gesamt-erledigt et le compteur serveur, étiquette, source E8, darfErinnern = non retirée et offen > 0, darfZurueckziehen = meine) ; anforderungenAnsicht filtre (alle / überfällig / heute & morgen), compte et liste les ids en retard ; anforderungenPastille. Aucune écriture."
+    ],
+    [
+     73,
+     146,
+     "Pur : empfaengerWahl (Mitarbeiter actifs, filtre `austritt` sous clé), fristIso, anforderungEntwurf (contrôle type, Frist, au moins un MA, points de Checkliste, source bezug) qui bâtit la demande de stellen, FRIST_ZEITEN 06:00–20:00, fristStandardZeit et fristBeiDatumWechsel (heure de la Frist revue quand la date change), AUSTRITT_FILTER_SCHALTER. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/anforderungen/fuerDichAnsicht.js": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     68,
+     "Pur : fuerDichKarte transforme une Anforderung lue par le MA en carte (titre MA, « Von … », texte/dokument, étiquette d'échéance serveur, points de Checkliste et points cochés, ziel vers l'onglet du flux — dokument_anfordern → profil —, gesehen pour le type erinnerung, jaNein pour schicht_bestaetigen, vorOrt pour Aushang/Wochenplan sous la clé anforderungen.antwort_vor_ort) ; fuerDichAnsicht groupe et compte. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/anforderungen/index.js": {
+   "lignes": 3,
+   "tranches": [
+    [
+     1,
+     3,
+     "Réexporte anforderungen.js pour les importeurs existants ; aucune logique, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/anforderungen/tauschAnsicht.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Pur : tauschKarte met une demande de Tausch en carte « Tausch an mich » (jour Mo–So, KW+1, date lisible depuis la clé de semaine TT.MM-TT.MM.JJ via tauschDatum, ou libellé de Schicht de la route Anträge). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/anforderungen/tauschAntragRoute.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "Route « Tausch an mich » sur les Anträge : eigeneMaId lit profiles.mitarbeiter_id de la session (lecture) ; lesen filtre les Anträge typ tausch au statut kollege dont zielMitarbeiterId = moi ; antworten (l.44) ÉCRIT via sonstigeAntraegeRepository.tauschKollegeAntwort (ja/nein + motif). Sans compte MA : erreur « Kein Mitarbeiterkonto »."
+    ]
+   ]
+  },
+  "src/modules/anforderungen/tauschRepository.js": {
+   "lignes": 95,
+   "tranches": [
+    [
+     1,
+     60,
+     "Voie RPC team_tausch_* (archivée) : états, textes d'erreur SQLSTATE, neueTauschId, tauschSchicht (clé woche_bi_d_pi), tauschFuerDich, tauschZuEntscheiden. Pur."
+    ],
+    [
+     61,
+     95,
+     "Helper rpc (l.64) et tauschRepository : vorschlagen/antworten/zurueckziehen/entscheiden appellent team_tausch_* mais n'ont aucun appelant (commentaire l.87-90 : voie archivée par 20261130230300, RPC révoquées) ; lesen rend une lecture vide sans réseau. Aucune écriture effective."
+    ]
+   ]
+  },
+  "src/modules/antraege/aktionen.js": {
+   "lignes": 50,
+   "tranches": [
+    [
+     1,
+     50,
+     "sonstigeAktionen : antragStellen et antragBearbeiten optimistes — posent d'abord une entrée « vorlaeufig » dans le cache React Query (UEBERSICHT, setQueryData, pas une écriture), appellent la porte repo.antragStellen (l.36) / repo.antragBearbeiten (l.46), puis relisent ; en cas de refus, retirent exactement l'entrée provisoire et relisent. Statut provisoire : « kollege » pour un Tausch qui nomme un collègue, sinon « beantragt »."
+    ]
+   ]
+  },
+  "src/modules/antraege/checkinStatus.js": {
+   "lignes": 93,
+   "tranches": [
+    [
+     1,
+     48,
+     "Check-in à statut (unterwegs / vor Ort / feierabend) : constantes CHECKIN_STATUS, checkinStatusStufe (ponctualité depuis la tolérance de la notation, 5 min), aktuellerStatus, table des messages d'erreur serveur. Pur."
+    ],
+    [
+     49,
+     93,
+     "statusMelden (l.50-65) ÉCRIT via RPC ma_status_melden (l.56 ; table ma_checkin_status, horodatée par le serveur, seulement pour le compte connecté — 20261108208100:104 « nur für Mitarbeiter ») ; démo : rien. statusLesen (l.67-75, RPC ma_status_lesen, l.71) et eigeneStatusLesen (select ma_checkin_status) sont des LECTURES ; statusLesen ne part que si le profil écrit le plan (darfSchreiben('plan'))."
+    ]
+   ]
+  },
+  "src/modules/antraege/hooks.js": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     72,
+     "useSonstigeAntraege : deux lectures React Query (uebersicht l.16, papierkorb l.23 — lecture de la corbeille), refresh qui invalide sonstige_antraege et notation, et expose les gestes du repository enveloppés dans aktion() : antragStellen/antragBearbeiten (optimistes, aktionen.js), antragLoeschen (l.45), checkinBuchen (l.46), checkinKorrigieren (l.51), tauschKollegeAntwort (l.54), tauschUmsetzen (l.55), genehmigungZuruecknehmen (l.58), abzugStornieren (l.59), tauschZurueckziehen (l.63), antragWiederherstellen (l.66), tauschKollegeAntwortZuruecknehmen (l.68). Ces lignes sont des appels de porte, pas des écritures propres : chacune est rangée sous son geste."
+    ]
+   ]
+  },
+  "src/modules/antraege/index.js": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Index du module : réexporte useSonstigeAntraege, le repository (sonstigeAntraegeRepository, sonstigeBackend, seedeDemoSonstigeAntraege, SONSTIGE_KEY) et les fonctions pures de logic.js (types, statuts, droits kannBearbeiten, ponctualité, tauschImPlan, ueberschneidungVerdikt, schichtBenannt, URLAUB_ARTEN). Les deux écrans sont chargés à la demande (App.jsx). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/antraege/schalter.js": {
+   "lignes": 5,
+   "tranches": [
+    [
+     1,
+     5,
+     "Lecteur de l'interrupteur antraege:vorschuss_storno_gleicher_monat (coupe corrigée dans le même mois, règle de paie) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/antraege/sucheQuellen.js": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Sources de recherche des Anträge (ModulSuche) : par type visible, liste, champs cherchés (nom, collègue, motif, statut, montant si mitBetrag — jamais pour l'Einsatzleitung), ligne de résultat et ouverture de la carte. Lecture seule, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/antraege/demoSonstige.js": {
+   "lignes": 57,
+   "tranches": [
+    [
+     1,
+     57,
+     "Contenu démo pur de state:sonstige_antraege : un Tausch « beantragt » et un Vorschuss de 300 €, plus deux check-ins (noms de chantier tirés du plan de la semaine). Rien n'est écrit ici ; le semis est dans repository.js (seedeDemoSonstigeAntraege)."
+    ]
+   ]
+  },
+  "src/modules/antraege/logic.js": {
+   "lignes": 1170,
+   "tranches": [
+    [
+     1,
+     126,
+     "Imports (dont lib/lohn.js deutscheFeiertage — paie, non lu), betragZahl (montant allemand avec virgule/milliers), ANTRAG_TYP (tausch, vorschuss), ANTRAG_STATUS (beantragt, kollege, pruefung, rueckfrage, genehmigt, abgelehnt, abgezogen, umgesetzt, entfallen), ANTRAG_ERLEDIGT et antragOffen (ce qui est clos se nomme), antragWartetAufEntscheidung. Pur."
+    ],
+    [
+     127,
+     262,
+     "Échéance du Vorschuss au jour de Berlin : berlinTag, berlinUhr, abzugFaelligkeit (le 15 de ce mois ou du suivant), naechsteFaelligkeit, abzugStand (soll / bereits / rest, offen / ueberfaellig / abgezogen) ; URLAUB_ARTEN, detailZumZeigen, antragDetailTeile. Pur — c'est la règle de coupe de paie lue par l'écran, aucune écriture."
+    ],
+    [
+     263,
+     408,
+     "typInfo, statusInfo (clé + libellé + couleur par statut), DROITS : ENTSCHEID_RECHT (l.325 : tausch → sonder.antrag_tausch [einsatzleiter, teamleiter, chefin, master] ; vorschuss → antraege.vorschuss_entscheiden [master, chefin, lohn] ; urlaub, krank, sonstige, gespraech), kannBearbeiten (l.332, rechtOderStandard), antragEntscheider, antragGlockenEmpfaenger (décideurs + Verwaltung + routage einreichen), clés de cloche antragGlockenId/kreisGlockenId, visibilité SICHTBAR_ALLE et VORSCHUSS_BETRAG_NIE (l'Einsatzleitung ne voit jamais le montant). Pur."
+    ],
+    [
+     409,
+     538,
+     "nachEingangAbsteigend, antraegeFuer, schichtBenannt, tauschVergangenFehler, antragFehler (l.464 : type, montant fini > 0, pas de Tausch avec soi-même, Tausch exige motif + Schicht nommée + collègue, pas de Schicht passée), antraegeVon, offeneAnzahl (badge = tout ce qui n'est pas clos). Pur : ce sont les gardes appelées par la porte antragStellen."
+    ],
+    [
+     539,
+     700,
+     "Check-in → ponctualité : schichtStartIso (heure murale de Berlin → instant, berlinWandMs en deux passes), puenktlichkeit (zu_frueh < −60 min, pünktlich ≤ 5, knapp ≤ 15, spaet, andere_schicht > 720 min, unbekannt), puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt (niemandVorOrt : storniert/Ausfall exclus). Pur ; ces stufen décident si la porte checkinBuchen inscrit un point de note."
+    ],
+    [
+     701,
+     875,
+     "Échange dans le plan, PUR : TAUSCH_REFUS et textes, schonEingeplantAmTag (le repreneur est-il déjà planifié ce jour ailleurs dans la semaine), tauschImPlan (l.821) qui MUTE la semaine passée en mémoire (zelle.gemeldet = repreneur, maId) après contrôles kein_block / keine_zeile / keine_zelle / abgerechnet / doppelt / anderer, et rend l'empreinte snap. L'écriture réelle du plan est faite par l'appelant (repository tauschUmsetzen)."
+    ],
+    [
+     876,
+     994,
+     "ueberschneidungVerdikt (Décision 15 : un accord qui chevauche une absence EN VIGUEUR devient rueckfrage), checkinTagFehler (check-in seulement le jour de la Schicht, nuit de la veille comprise), antragZiel / antragEntscheidetWirklich / antragEntscheiderWort (qui décide vraiment, abwesenheit pour Urlaub/Krank), antragWochentag, antragSpanne (jours ouvrés hors fériés), ANTRAG_SENDEN, checkinRef. Pur."
+    ],
+    [
+     995,
+     1170,
+     "Aides de fin de fichier : antragFeiertage, nachtLaeuftNoch, checkinPlanName, checkinWort, altTauschVorschuss, antraegeZuEntscheiden (compteur des deux magasins filtré par kannBearbeiten), vorschussAbzugText, interrupteur antraege:gespraech_teamleiter (entscheidRecht retire le Teamleiter de sonstige/gespraech), antragGlockeAuch (cloches en plus d'une reklamation sous zeit:ist_bestreiten_1121), heuteBerlinTag, antragGlockeAuchIds / antragGlockenIdsMitAuch (retrait des cloches ma:). Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/antraege/repository.js": {
+   "lignes": 1843,
+   "tranches": [
+    [
+     1,
+     69,
+     "Imports (dont ../lohn/rechte.js et ./lohnAuditFix1208.js — paie, non lus), checkinAbwesenheitFehler (l.54-66) : LECTURE de state:antraege et state:verwaltung pour refuser un check-in un jour d'absence accordée. Aucune écriture."
+    ],
+    [
+     70,
+     123,
+     "genannteRolle, nichtZustaendigText, abzuegeVon (coupes de Vorschuss rétro-compatibles), spure (l.110, logEreignis domaine antraege — journal), melde (l.117-119, notificationsRepository.sende best-effort) et zieheGlockenZurueck (l.120, retrait des cloches en un appel) : mécanismes partagés des cloches de tout le module ; SONSTIGE_KEY = state:sonstige_antraege."
+    ],
+    [
+     124,
+     243,
+     "Motifs « entfallen », sonstigeBackend (toujours kv), schichtSchluessel / gleicheTauschCase, zyklusMeldungen (toutes les clés de cloche du cycle), antraegeEntfallenLassen (l.219) : ÉCRIT state:sonstige_antraege (sSet l.230) en passant les demandes OUVERTES touchées à « entfallen » puis appelle entfallenFolgen ; entfallenMarke."
+    ],
+    [
+     244,
+     299,
+     "entfallenFolgen : Verlauf antrag_entfallen (l.251), retrait des cloches du cycle (l.255), cloche « … entfallen » au demandeur (l.263) et aux destinataires antragGlockenEmpfaenger (l.269). kv.uebersicht (filtre la corbeille) et kv.papierkorb : lectures."
+    ],
+    [
+     300,
+     453,
+     "kv.antragStellen (geste du Mitarbeiter) : gardes antragFehler, schichtTorFehler (Schicht annulée), idempotence par id, wiederholterVorschuss sans id, « un Vorschuss par jour », une seule demande ouverte par case de Tausch ; écrit la nouvelle demande (sSet l.415, statut « kollege » si un collègue est nommé, sinon « beantragt ») ; Verlauf antrag_gestellt (l.419) ; cloche antrag_neu (wichtig) à chaque profil de antragGlockenEmpfaenger, sans montant pour l'Einsatzleitung (l.439) ; cloche tausch_anfrage au collègue nommé (l.445)."
+    ],
+    [
+     454,
+     501,
+     "kv.tauschKollegeAntwort : seul le collègue nommé, statut « kollege », motif obligatoire pour « nein », garde N3 Q2 tauschZusageSperre sous n3:q2_reste_1213 ; écrit (sSet l.479) ja → « beantragt », nein → « abgelehnt » ; Verlauf (l.480) ; cloche tausch_kollege au demandeur (l.485) et, si ja, cloche tausch_entscheiden aux décideurs du Tausch (l.494)."
+    ],
+    [
+     502,
+     665,
+     "kv.antragBearbeiten (décision Dispo) : décision déjà prise rendue telle quelle (rejouée : balayage entfallen l.516), garde de rôle kannBearbeiten si bearbeitetVon nomme un rôle, eigenerVorschussFehler, chemin antragUebergangFehler, tauschKollegeFehler, garde Einweisung N3 Q2, motif pour rueckfrage/abgelehnt ; Vorschuss genehmigt → abzugFaellig (le 15) ; ÉCRIT sSet l.594 et retire les cloches « Neu » ; Verlauf (l.595) ; cloches antrag_entschieden au MA (l.602), antrag_rueckfrage (l.613), tausch_umsetzen aux décideurs avec lien vers la case du plan (l.632) puis cascade entfallen des autres Tausch de la case (l.646), vorschuss_genehmigt « vom Lohn abziehen » aux profils lohn_abzuege (l.657)."
+    ],
+    [
+     666,
+     765,
+     "kv.tauschUmsetzen : tauschUmsetzbarFehler, schichtTorFehler (Schicht annulée → la demande tombe « entfallen » l.707 puis refus) ; marque planGeschrieben écrite AVANT anwenden (sSet l.729), anwenden(a) = écriture du plan par l'appelant, marque retirée en cas d'échec (l.734) ; statut « umgesetzt » (sSet l.746) ; Verlauf (l.747) ; cloche tausch_umgesetzt aux deux Mitarbeiter (l.752) ; cloches « jetzt im Plan eintragen » retirées (l.759)."
+    ],
+    [
+     766,
+     943,
+     "kv.vorschussAbziehen (coupe sur la paie, n°115) : garde darfLohn('lohn_abzuege'), vorschussZielMonat / vorschussSperrstandPruefen (paie, non lus), mois clos via abschlussRepository, interdits vorschussAbzugFehler, plafond abzugKappung ; ÉCRIT la coupe (sSet l.903), Verlauf (l.919), cloche vorschuss_abgezogen au MA (l.926), retrait de la cloche Lohn si soldé (l.938). Geste de paie : appelé depuis lohn/components/LohnabzuegeTab.jsx (non lu)."
+    ],
+    [
+     944,
+     1013,
+     "kv.genehmigungZuruecknehmen : droit kannBearbeiten(rolle), motif obligatoire, refus si une coupe existe déjà ou si le statut n'est pas « genehmigt » ; ÉCRIT statut « pruefung » + trace de reprise (sSet l.991), Verlauf (l.992), retrait des cloches Lohn et « im Plan eintragen » (l.998), cloche antrag_entschieden « wird erneut geprüft » au MA (l.1006)."
+    ],
+    [
+     1014,
+     1099,
+     "kv.tauschZurueckziehen : demandeur lui-même OU rôle qui décide le Tausch, seulement en « kollege »/« beantragt », motif obligatoire, idempotent sur « entfallen » ; ÉCRIT la marque entfallen (sSet l.1083), Verlauf (l.1085), entfallenFolgen (cloches demandeur/décideur, l.1088), cloche tausch_zurueckgezogen au collègue (l.1091)."
+    ],
+    [
+     1100,
+     1229,
+     "kv.abzugStornieren (retour d'une coupe de paie) : garde darfLohn('lohn_abzuege'), motif, mois clos ; déplace la coupe dans abzugStornos, statut abgezogen → genehmigt, échéance selon l'interrupteur antraege:vorschuss_storno_gleicher_monat (sSet l.1207) ; Verlauf (l.1208) ; cloches au MA « Lohnabzug zurückgenommen » (l.1214) et au Lohn « vom Lohn abziehen » (l.1221). Geste de paie (LohnabzuegeTab, non lu)."
+    ],
+    [
+     1230,
+     1299,
+     "kv.antragLoeschen : corbeille (marque geloescht, motif obligatoire, loeschSperre paie sous lohn:audit_fix_1208), sSet l.1259, Verlauf (l.1265), retrait de toutes les cloches du cycle (l.1284), cloche antrag_geloescht au demandeur (l.1289). Appelant : hooks.js:45 (aucun bouton trouvé hors hooks — voir SonstigeAntraegeBereich)."
+    ],
+    [
+     1300,
+     1361,
+     "kv.antragWiederherstellen : droit kannBearbeiten(rolle), motif, mêmes portes d'unicité que le dépôt (Vorschuss du jour, une demande par case) ; ÉCRIT (sSet l.1348) ; Verlauf (l.1350) ; cloche antrag_wiederhergestellt au MA (l.1354)."
+    ],
+    [
+     1362,
+     1442,
+     "kv.tauschKollegeAntwortZuruecknehmen : collègue nommé ou rôle décideur, motif, refus si umgesetzt / genehmigt / entfallen / gelöscht / refus Dispo après ja ; remet « kollege » et garde l'historique (sSet l.1415), Verlauf (l.1416), retrait de la cloche tausch_entscheiden (l.1423), cloches au demandeur (l.1430) et au collègue (l.1436)."
+    ],
+    [
+     1443,
+     1529,
+     "kv.schichtStorniert (cascade appelée par le plan, App.jsx:9387) et kv.schichtenAbgleichen (rapprochement à chaque lecture uebersicht : chaque demande ouverte dont la Schicht lue n'a plus lieu tombe « entfallen ») : toutes deux écrivent via antraegeEntfallenLassen (l.1472, l.1526). Le doute (plan illisible) ne ferme jamais."
+    ],
+    [
+     1530,
+     1560,
+     "kv.mitarbeiterEntfernt : cascade de l'Austritt (appelée par verwaltung/repository.js:1151) — ses demandes ouvertes tombent sans cloche à lui (sauf Vorschuss genehmigt, dette gardée), les Tausch qui l'attendaient comme collègue tombent avec cloche au demandeur ; écrit via antraegeEntfallenLassen (l.1553, l.1556)."
+    ],
+    [
+     1561,
+     1632,
+     "kv.checkinBuchen (« ich bin vor Ort ») : schichtTorFehler, checkinAbwesenheitFehler, idempotent par zuweisungRef ; calcule la ponctualité, ÉCRIT le check-in (sSet l.1601), Verlauf checkin_gebucht (l.1610) et propose un Notenpunkt via notationRepository.puenktlichkeitBuchen (l.1624, notenVorschlag — décision humaine ensuite) sauf zu_frueh / andere_schicht / unbekannt."
+    ],
+    [
+     1633,
+     1742,
+     "kv.checkinKorrigieren : droit darfSchreiben('durchfuehrung', rolle, schreibRechte), motif, heure lisible, mois clos des deux côtés (abschlussRepository) ; ÉCRIT la nouvelle heure + korrekturen (sSet l.1704), retire l'ancien point/proposition (puenktlichkeitStornieren l.1719) et repose (puenktlichkeitBuchen l.1721), Verlauf (l.1727), cloche checkin_korrigiert au MA (l.1734)."
+    ],
+    [
+     1743,
+     1843,
+     "Façade _sonstigeAntraegeRepositoryRoh : uebersicht lance schichtenAbgleichen avant de lire (l.1760, écriture possible à la lecture), délègue chaque porte à kv ; sonstigeAntraegeRepository = seriellesRepository (file d'écriture) gardé par torWache('antraege') (l.1821, SCHREIB_BEREICHE.antraege src/lib/roles.js:1540), sauf mitarbeiterEntfernt / schichtenAbgleichen / schichtStorniert. seedeDemoSonstigeAntraege (sSet l.1834, démo) ; altTauschVorschussLesen : lecture de state:antraege."
+    ]
+   ]
+  },
+  "src/modules/antraege/components/MaSonstigeAntraege.jsx": {
+   "lignes": 559,
+   "tranches": [
+    [
+     1,
+     136,
+     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout."
+    ],
+    [
+     137,
+     346,
+     "AntragBlock : formulaire Tausch (Schicht de N..N+2 via tauschSchichten, collègue du Baustellen-Personal, motif obligatoire) ou Vorschuss (montant) + document facultatif (anhangOderOhneNetz) ; stellen() (l.226) ÉCRIT via sa.antragStellen (l.244, id du brouillon stable = idempotence) ; refus du magasin affiché sous le bouton ; hors ligne : « wartet in der Schlange »."
+    ],
+    [
+     347,
+     446,
+     "Écran MaSonstigeAntraege : mes demandes, Tausch qui m'attendent (statut kollege) ; kollegeAntwort (l.386) — « nein » exige un motif (frage) — ÉCRIT via sa.tauschKollegeAntwort (l.412) ; tauschZurueckziehen (l.431) avec motif obligatoire ÉCRIT via sa.tauschZurueckziehen (l.442)."
+    ],
+    [
+     447,
+     559,
+     "Rendu par ansicht : Check-in, « SCHICHT-TAUSCH BEANTRAGEN », « TAUSCH-ANFRAGEN AN MICH » (boutons « Ich tausche mit dir » / « Geht bei mir nicht » l.493-496, enveloppés par MaTauschZusage sous n3:q2_reste_1213), « VORSCHUSS BEANTRAGEN », liste « MEINE … » avec statut, coupe de Vorschuss lue (vorschussAbzugText), motif entfallen, et « ↩ Zurückziehen » d'un Tausch kollege/beantragt (l.549)."
+    ]
+   ]
+  },
+  "src/modules/antraege/components/SonstigeAntraegeBereich.jsx": {
+   "lignes": 635,
+   "tranches": [
+    [
+     1,
+     99,
+     "AntragKarte (bureau) : verdict N3 Q2 (tauschPruefen, sous n3:q2_reste_1213), wrap(status) (l.64) — confirmation frage() pour genehmigt/abgelehnt, document à ouvrir d'abord — puis sa.antragBearbeiten (l.85, bearbeitetVon = drole) ; umsetzen (l.93) → sa.tauschUmsetzen avec anwenden = tauschAnwenden de l'hôte (l.95, écrit le plan) ; useTauschAutoUmsetzen (l.99) : l'autopilote plan, éteint par TAUSCH_AUTO_FREIGEGEBEN = false."
+    ],
+    [
+     100,
+     167,
+     "Portes de retour sur la carte : zuruecknehmen (l.117) — abgelehnt → pruefung via antragBearbeiten (l.121), genehmigt → genehmigungZuruecknehmen (l.123) ; tauschDispoZurueckziehen (l.141, sa.tauschZurueckziehen l.144 avec rolle) ; kollegeAntwortZurueck (l.152, sa.tauschKollegeAntwortZuruecknehmen l.155) ; dateiOeffnen (lecture getFile). Motif obligatoire partout."
+    ],
+    [
+     168,
+     320,
+     "Rendu de la carte : en-tête, zuständig (zustaendigFuer), motif entfallen, document, timeline, TauschPruefungKarte ; bloc de décision si kannBearbeiten et pas son propre Vorschuss : « In Prüfung nehmen » (l.211), « Rückfrage stellen » (l.215), « Genehmigen » (l.223, bloqué par tauschKollegeFehler / q2Sperre), « Ablehnen » (l.232) ; sinon « Entscheidung: … » ; ImpaktVorschau et EinreichenImpakt (clés) ; « Entscheidung zurücknehmen » (l.252), « Zurückziehen (Dispo) » (l.269), « Antwort des Kollegen zurücknehmen » (l.292), « Tausch jetzt im Plan eintragen » (l.311)."
+    ],
+    [
+     321,
+     445,
+     "PapierkorbKarte : « Wiederherstellen » (l.352) → sa.antragWiederherstellen (l.330, motif obligatoire, droit kannBearbeiten) ; CheckinKorrektur (visible si darfSchreiben('durchfuehrung', drole) l.377) : heure murale de Berlin → instant (berlinWandMs) puis sa.checkinKorrigieren (l.406, bouton « Korrigieren » l.437)."
+    ],
+    [
+     446,
+     597,
+     "StatusHeute : lecture ma_status_lesen toutes les 60 s (statusLesenFuer, droit plan) ; écran SonstigeAntraegeBereich : par type visible (sichtbarTyp), listes offen / bearbeitet triées (nachEingangAbsteigend), chip « liegen zu lange » (liegengebliebene ≥ 3 j), Papierkorb, StatusHeute, anciens Tausch/Vorschuss, protocole des check-ins avec CheckinKorrektur. Aucune écriture propre : seulement les callbacks ci-dessus."
+    ],
+    [
+     598,
+     635,
+     "AltTauschVorschussListe / AltTauschVorschuss : lecture seule des anciens Tausch/Vorschuss de state:antraege (altTauschVorschussLesen), montant seulement si vorschussBetragSichtbar. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/antraege/components/EinreichenImpakt1213.jsx": {
+   "lignes": 124,
+   "tranches": [
+    [
+     1,
+     124,
+     "Carte d'impact calculé au bureau (clé n3:q2_reste_1213) : Schicht touchée, heures du plan, couverture avant/après, remplaçants classés, conséquences (lit, Einweisung, matériel) ; Vorschuss : « keine Schicht betroffen ». Lecture seule (useEinreichenImpakt), aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/antraege/components/TauschPruefung1213.jsx": {
+   "lignes": 131,
+   "tranches": [
+    [
+     1,
+     131,
+     "TauschPruefungKarte (bureau : verdict geprüft / gesperrt / Einweisung / nicht prüfbar, interrupteur local « Einweisung des Kollegen bestätigt » — état React, écrit seulement au Genehmigen), TauschPruefungMa et MaTauschZusage (chez le collègue : bloque la Zusage si sperren). Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/antraege/einreichenImpakt1213.js": {
+   "lignes": 124,
+   "tranches": [
+    [
+     1,
+     124,
+     "Pur : eigeneZelle, deckungNachTausch (Sollbesetzung avant/après via sollAbgleich), deckungSatz, einreichenImpakt (Schicht, heures schichtStunden, couverture, remplaçants, conséquences wechselFolgen ; Vorschuss sans calcul ; santé exclue), ersatzOhne, kopfTon. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/antraege/einreichenImpaktLesen1213.js": {
+   "lignes": 90,
+   "tranches": [
+    [
+     1,
+     90,
+     "Lecteur de l'impact : schichtLage, Unterkünfte, app:stammdaten, state:antraege, state:verf, state:qualis, Verwaltung, distances (lectures sGet / repositories) ; ersatzRangliste (kandidatenBefund + wirkungsRangliste du Planungsassistent, sans tarif) ; crochet useEinreichenImpakt. Lectures seulement."
+    ]
+   ]
+  },
+  "src/modules/antraege/tauschPruefung1213.js": {
+   "lignes": 189,
+   "tranches": [
+    [
+     1,
+     189,
+     "Règle pure du Tausch vérifié (clé n3:q2_reste_1213 via readFromKarte) : geforderteCodes / gehalteneCodes, tauschSchichtLesen (fonction de la case, date, Einweisung Pflicht), tauschPruefen (a) fonction du collègue (funktionenVon), (b) Nachweis échu ce jour (expiredCerts), (c) Einweisung à confirmer ; zusageFehler / genehmigenFehler. Aucune écriture — c'est la donnée d'une règle automatique de décision."
+    ]
+   ]
+  },
+  "src/modules/antraege/tauschPruefungLesen1213.js": {
+   "lignes": 52,
+   "tranches": [
+    [
+     1,
+     52,
+     "Lecteur du Tausch vérifié : schichtLage, app:stammdaten, state:verwaltung.maFunktionen, state:qualis ; tauschZusageSperre et tauschGenehmigenSperre (gardes appelées par le magasin, repository.js:475 et 567) — rien sous AUS. Lectures seulement."
+    ]
+   ]
+  },
+  "src/modules/antraege/useTauschPruefung1213.js": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Crochet React qui lit tauschPruefungDaten pour un Tausch actif (clé par id/statut/collègue/schichtRef) ; rien lu si inactif. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/antraege/tauschSchichten.js": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     61,
+     "Pur : tauschWochen (semaines N, N+1, N+2 du jour de Berlin) et tauschSchichten (Schichten du MA, ayant lieu, pas une rangée ausKopie, aujourd'hui ou après) pour le <select> du formulaire Tausch. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/antraege/vorschussNichtSelbst.js": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     53,
+     "Interrupteur antraege.vorschuss_nicht_selbst (=\"ein\") : istEigenerVorschuss (fiche ou nom de la session), eigenerVorschussFehler (refus de décider son propre Vorschuss, appelé par repository.js:558) et vorschussSelbstGesperrt (masque les boutons). Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/antraege/timeline.js": {
+   "lignes": 476,
+   "tranches": [
+    [
+     1,
+     147,
+     "ANTRAG_TIMELINE_WORT, ANTRAG_UEBERGANG (chemin permis des statuts : entfallen depuis tout état ouvert, abgelehnt → pruefung, genehmigt → abgezogen/umgesetzt/entfallen), antragUebergangFehler (le droit de décider se demande d'abord), tauschKollegeFehler (pas d'accord sans Zusage du collègue), tauschUmsetzbarFehler (statut genehmigt, Schicht nommée, collègue nommé). Pur."
+    ],
+    [
+     148,
+     256,
+     "antragTimeline (étapes visibles par type, fin entfallen/abgelehnt), vorschussAbzugFehler (les quatre interdits du Vorschuss : sans accord, deux fois le même mois, mauvaise période, montant changé sans motif) et vorschussRest. Pur — règles de paie appliquées par la porte vorschussAbziehen."
+    ],
+    [
+     257,
+     409,
+     "wiederholterVorschuss (même homme, montant, motif, beantragt, 24 h) et offenerVorschussAmTag (un Vorschuss non décidé par homme et par jour de Berlin), vorschussHeuteSchonText. Pur : gardes du dépôt."
+    ],
+    [
+     410,
+     476,
+     "abzugKappung (plafond de la coupe au disponible du mois, reste reporté), liegengebliebene (demandes ouvertes depuis ≥ 3 jours, avec wartetAuf : Mitarbeiter / Kollege / Einsatzleitung / Lohn / Entscheider) et c3oxPaieTag (jour de Berlin). Pur. liegengebliebene est une DÉTECTION d'oubli qui ne produit qu'une puce à l'écran : aucune cloche, aucune relance."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/repository.js": {
+   "lignes": 87,
+   "tranches": [
+    [
+     1,
+     44,
+     "Porte client : helper rpc (l.19-30, supabase.rpc, panne réseau → erreur ohneNetz), sitzungUid (uid de session lu hors réseau, clé de la file), neueUnfallId. Aucune écriture propre."
+    ],
+    [
+     45,
+     87,
+     "arbeitsunfallRepository : melden (l.47) → RPC arbeitsunfall_melden puis cloches unfallGlocken (l.53, best-effort) et Verlauf unfallSpur (l.55) ; meldenOderWarten (l.60) : sans réseau, met la déclaration en file locale ; nachholen (l.70) rejoue la file ; wartende/verwerfen (file locale) ; eigene (lecture) ; krankVerknuepfen (l.76 → RPC arbeitsunfall_krank_verknuepfen, ÉCRIT, absent du grep) ; verbandbuch (lecture) ; bearbeiten (l.80 → RPC verbandbuch_bearbeiten, ÉCRIT, absent du grep). Au chargement : rejeu de la file à l'événement online (l.85) et 5 s après (l.86)."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/warteschlange.js": {
+   "lignes": 57,
+   "tranches": [
+    [
+     1,
+     57,
+     "File hors ligne de la déclaration dans localStorage, clé josan:arbeitsunfall:warten:<uid> : minimal (champs de la RPC seulement, jamais le binaire), wartende (lecture), schreiben (l.33, setItem/removeItem), einreihen (l.41), entfernen (l.43), nachholen (rejoue, efface ce qui est pris, marque fehler l.53 sur refus serveur, s'arrête sans réseau). Brouillon local : technique."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/logic.js": {
+   "lignes": 131,
+   "tranches": [
+    [
+     1,
+     50,
+     "Pur : wannText (heure de Berlin), clé ma:arbeitsunfall, textes (hors ligne, envoyé, AU-Hinweis), unfallFehler (mêmes refus que le serveur : date, futur, Baustelle, Hergang, Körperteil, Erste Hilfe, AU), jetztLokal."
+    ],
+    [
+     51,
+     131,
+     "Pur : unfallGlocken — cloche « Arbeitsunfall gemeldet » à dispo:verwaltung (vue medizinisch, l.66) et dispo:einsatzleiter (vue plan, l.68), sans rien de médical ; sous zwilling:q5_t7_1213 aussi dispo:qm (l.84) et dispo:fuhrpark (l.86) ; unfallSpur (Verlauf idempotent par id) ; VERBANDBUCH_KOPF, verbandbuchZeilen ; clé arbeitsunfall:bearbeitung_1130 et unfallStand (offen / bg_offen / erledigt). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx": {
+   "lignes": 128,
+   "tranches": [
+    [
+     1,
+     71,
+     "Feuille du MA : à l'ouverture rejoue la file (l.45) puis lit la file (l.44) ; senden (l.48) : unfallFehler, photo sous arbeitsunfall:foto (unfallFotoAblegen → magasin de fichiers), puis arbeitsunfallRepository.meldenOderWarten (l.64) ; toast envoyé / en attente / photo plus tard. Verrou laeuft, id du brouillon stable (idempotence serveur)."
+    ],
+    [
+     72,
+     128,
+     "Rendu : avertissement 112, liste des déclarations en attente avec « Verwerfen » (l.96, frage puis arbeitsunfallRepository.verwerfen → file locale), champs date/Baustelle/Hergang/Körperteil/Zeuge, Ja/Nein Erste Hilfe et AU, photo (clé), bouton « Unfall melden » (l.121) ; écran final avec AU-Hinweis (renvoie à la Krankmeldung)."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/components/Verbandbuch.jsx": {
+   "lignes": 75,
+   "tranches": [
+    [
+     1,
+     48,
+     "Verbandbuch (Verwaltung vue medizinisch, Lohn segment Büro) : lecture verbandbuch_lesen (l.20 ; 42501 → rien affiché) ; geste (l.17) → arbeitsunfallRepository.bearbeiten (RPC verbandbuch_bearbeiten) puis nkNachBearbeitung (Nichtkonformität sous arbeitsunfall:nk_auto_1130) ; export PDF (verbandbuchPdf, téléchargement) ; colonne Stand sous arbeitsunfall:bearbeitung_1130."
+    ],
+    [
+     49,
+     75,
+     "StandZelle : « Als bearbeitet markieren » (l.59), « BG-Unfallanzeige erstattet » avec date (l.62), « Keine BG-Anzeige nötig » (l.63), et « doch erstattet » après nicht_noetig (l.70) — tous par geste(r, bg)."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/components/KrankUnfallFeld.jsx": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Case « Arbeitsunfall » de la Krankmeldung : coche, présélectionne la première déclaration (l.21) et laisse choisir ; aucune écriture ici (le lien part de MaC2Antrag.jsx:90 via krankVerknuepfen)."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/bgFrist1213.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "Pur : bgFristListe — chaque déclaration AU sans décision BG, non archivée → fait « Arbeitsunfall vom … » avec échéance jour+3 et überfällig ; lu par src/hooks/useC2Quellen.js:130 sous business:bg_unfallanzeige_frist_1213. Aucune écriture ; jumeau serveur n3_bg_frist_ticken."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/foto.js": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "unfallFotoAblegen : dépose la photo préparée dans le magasin de fichiers (anhangOderOhneNetz, l.26 — écriture de fichier, absente du grep) et rend { fotoDatei, fotoSpaeter } ; sans réseau, pas de photo."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/fotoSchalter.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "Lecteur de la clé arbeitsunfall:foto (AUS par défaut) et forçage de banc. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/nkAuto.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "nkAusUnfall (pur : AU ou BG erstattet → saisie de Nichtkonformität « ereignis » sur la Baustelle, sans rien de médical) et nkNachBearbeitung (l.41) : sous arbeitsunfall:nk_auto_1130, ÉCRIT via nichtkonformitaetenRepository.erfassen (l.47, absent du grep) ; ne lève jamais."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/verbandbuchPdf.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Compose le PDF paysage du Verbandbuch (lib/export) et le télécharge ; aucune écriture en base."
+    ]
+   ]
+  },
+  "src/modules/pflichten/anker.js": {
+   "lignes": 56,
+   "tranches": [
+    [
+     1,
+     56,
+     "Seulement les ancres d'écran de la lecture Deckung (pflichten.deckung/kopf/liste/grenzen/offen/nicht-gemessen, préfixes zeile-/geste-, ancre hôte pflichten.wirt). Aucune écriture, aucun geste."
+    ]
+   ]
+  },
+  "src/modules/pflichten/index.js": {
+   "lignes": 10,
+   "tranches": [
+    [
+     1,
+     10,
+     "Point d'entrée : réexporte PflichtenDeckung et les ancres. Le calcul vit dans src/lib/pflichten/. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/pflichten/pflichtenDeckungSinn1214.js": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     45,
+     "Sens « Pflichten-Deckung » (concept:lv_waechter_1214) : agrège les lignes Nachweis fehlt/abgelaufen/abgelehnt d'UN Mitarbeiter en un constat (nombre, Frist la plus proche, sperrend → rot), inhaber verwaltung, émetteur pflichten_<hash> ; pièces médicales/sans catégorie exclues. Pur, l'envoi se fait par useSinnMelden."
+    ]
+   ]
+  },
+  "src/modules/pflichten/components/PflichtenDeckung.jsx": {
+   "lignes": 313,
+   "tranches": [
+    [
+     1,
+     100,
+     "En-tête, couleurs/pastilles/mots des limites, VERDECKT (pièce médicale invisible sous pflichten:medizin_unbewertet), signature : objekt, taetigkeit, zeitraum, quellen, nachweiseFuer, onNachweisAnlegen (geste fourni par l'hôte, absent = aucun bouton)."
+    ],
+    [
+     101,
+     175,
+     "Calcul par activité (pflichtenFuer), deckungenVon via nachweiseFuer, deckungsScore ; l.132 useSinnMelden envoie le constat Pflichten-Deckung (assistentAbgleichen → zwilling) quand la clé est AN ; pastille du haut (fix modA sous pflichten:audit_fix_modA_1208) ; limites dédoublonnées."
+    ],
+    [
+     176,
+     313,
+     "Rendu : tête avec périmètre/inconnues/blocages, « nicht gemessen », une ligne par obligation (Frist, Freigabe, sperrend, détail, exception), bouton « Nachweis hinzufügen » (l.281) qui appelle seulement onNachweisAnlegen — l'hôte VerwaltungBereich.jsx:1306 ouvre le formulaire (formSetzen), sans écrire ; décisions ouvertes du §16. Aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/zeitMeldung/ZeitMeldung.jsx": {
+   "lignes": 87,
+   "tranches": [
+    [
+     1,
+     41,
+     "NachmeldenForm : date, Baustelle, heures, motif ; senden (l.21) → nachmeldungFehler puis onMeldung(NACHMELDUNG, payload) (l.25), c.-à-d. la porte submit de l'app MA (src/legacy/App.jsx:19658 → state:antraege, journal, cloche) ; bouton « Zur Prüfung senden » (l.37). La feuille ne se ferme que sur un oui (auditFix1208)."
+    ],
+    [
+     42,
+     87,
+     "ReklamierenForm : motif + pièce (prepFile), onMeldung(REKLAMATION, …) (l.53), « Reklamation senden » / « Zeiten bestreiten » (l.63, Ist saisie par un autre sous zeit:ist_bestreiten_1121 : cloche aussi à l'auteur) ; MeineMeldungen : liste lecture seule avec statut."
+    ]
+   ]
+  },
+  "src/modules/zeitMeldung/components/FolgeWaechter.jsx": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "Sentinelle montée par AbwesenheitWaechter (shell Dispo) sous zeit:meldung_folge_1130 : toutes les 5 min, pour les suites que porte CE profil, lit state:zeitbefunde (l.32, lecture) puis folgeLauf (l.33) avec la porte zeitMeldungFolgeErledigen (marque l'Antrag erledigt) et notificationsRepository (retrait de la tâche). Tourne seulement tant que l'écran Dispo est ouvert."
+    ]
+   ]
+  },
+  "src/modules/zeitMeldung/folge.js": {
+   "lignes": 142,
+   "tranches": [
+    [
+     1,
+     80,
+     "Suite d'une Nachmeldung/Reklamation accordée (zeit:meldung_folge_1130) : FOLGE_ROLLEN (Nachmeldung → einsatzleiter/teamleiter/chefin/master ; Reklamation → lohn/chefin/master), cibles dispo:einsatzleiter / dispo:lohn, folgeOffen, folgeAufgabe (cloche « Nachmeldung genehmigt — Ist-Zeit erfassen » ou « Reklamation genehmigt — Korrektur erfassen », id fixe)."
+    ],
+    [
+     81,
+     142,
+     "folgeErfuellt (Ist présente pour Nachmeldung, correction postérieure à l'accord pour Reklamation), folgenFuer ; zeitMeldungFolgeNachEntscheid (appelé par abwesenheit/wirkung.js:306) pose la tâche à l'accord (l.119) et la retire au retrait d'accord (l.120) ; folgeLauf : erledigen (l.135) puis retrait de la cloche (l.137). Jamais d'écriture d'heure."
+    ]
+   ]
+  },
+  "src/modules/zeitMeldung/logic.js": {
+   "lignes": 164,
+   "tranches": [
+    [
+     1,
+     89,
+     "Pur : clé zeit:nachmeldung_reklamation, types nachmeldung/reklamation, cibles des cloches (dispo:einsatzleiter / dispo:lohn), décideurs, stundenMinuten, refus nachmeldungFehler / reklamationFehler (date, futur, Baustelle, heures ≤ 16, motif ≥ 5)."
+    ],
+    [
+     90,
+     164,
+     "Pur : payloads (zaehltNicht, monatAbgeschlossen, bezug de la ligne, art ist_bestreiten + glockeAuch), meineZeitMeldungen, zeitMeldungStatus (erledigt si folge.erledigtAm), fremdErfasst / bestreitenGlocken (Sakra ou Einsatzleitung) / fremdFuerZeile sous zeit:ist_bestreiten_1121. Aucune écriture."
+    ]
+   ]
+  }
+ },
+ "gestes": [
+  {
+   "id": "anforderungen.anforderungStellen",
+   "titre_de": "Anforderung an Mitarbeiter stellen",
+   "appels": [
+    "src/modules/anforderungen/components/DispoAnforderungen.jsx:58",
+    "src/modules/anforderungen/components/DispoAnforderungen.jsx:85",
+    "src/modules/anforderungen/anforderungen.js:57",
+    "src/modules/anforderungen/anforderungen.js:49"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_anforderung_stellen (tables team_anforderung, team_anforderung_empfaenger, team_anforderung_verlauf)"
+    }
+   ],
+   "ecran": "KommTeam › Anforderungen › Neue Anforderung (src/modules/dispoteam/komm/KommTeam.jsx:1147)",
+   "bouton": "Senden",
+   "declencheur": "clic",
+   "suivants": [
+    "anforderungen.anforderungBeantworten",
+    "anforderungen.anforderungErinnern",
+    "anforderungen.anforderungZurueckziehen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108203000_team_anforderungen.sql:277 (team_dispo_konto : profiles.role = 'disposition', actif, pas un Testkonto — supabase/migrations/20261108203000_team_anforderungen.sql:98) ; écran monté par src/modules/dispoteam/komm/KommTeam.jsx:1147 (nurLesen passé, aucune garde darfSchreiben)",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:320",
+     "quoi": "team_anforderung « Neue Anfrage der Disposition » (wichtig, par destinataire)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:317",
+     "quoi": "team_anforderung_verlauf aktion=gestellt",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le droit serveur est le rôle 'disposition' entier (pas un domaine de SCHREIB_BEREICHE) : tout profil Dispo actif peut poser une Anforderung ; einsatzleiter retenu comme profil métier (Plan, Bestätigung). Frist < 2 h : la cloche « Neue Anfrage » vaut pré-alerte (auto_vor_am posé, l.314)."
+  },
+  {
+   "id": "anforderungen.anforderungErinnern",
+   "titre_de": "Anforderung erinnern (einzeln oder alle Überfälligen)",
+   "appels": [
+    "src/modules/anforderungen/components/DispoAnforderungen.jsx:114",
+    "src/modules/anforderungen/components/DispoAnforderungen.jsx:131",
+    "src/modules/anforderungen/components/DispoAnforderungen.jsx:33",
+    "src/modules/anforderungen/anforderungen.js:61"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_anforderung_erinnern (team_anforderung_empfaenger.erinnert_zahl, team_anforderung_verlauf)"
+    }
+   ],
+   "ecran": "KommTeam › Anforderungen (src/modules/anforderungen/components/DispoAnforderungen.jsx:118)",
+   "bouton": "Erinnern / Alle Überfälligen erinnern",
+   "declencheur": "clic",
+   "suivants": [
+    "anforderungen.anforderungBeantworten"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108203000_team_anforderungen.sql:468 (team_dispo_konto) ; garde 10 min par destinataire dans la RPC",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:478",
+     "quoi": "team_anforderung relance (wichtig) aux destinataires offen",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:481",
+     "quoi": "team_anforderung_verlauf aktion=erinnert",
+     "devrait": false
+    }
+   ],
+   "doutes": "Doublé par la relance serveur automatique team_anforderung_auto_erinnern (cron */15) 2 h avant et après la Frist."
+  },
+  {
+   "id": "anforderungen.anforderungZurueckziehen",
+   "titre_de": "Anforderung zurückziehen",
+   "appels": [
+    "src/modules/anforderungen/components/DispoAnforderungen.jsx:115",
+    "src/modules/anforderungen/components/DispoAnforderungen.jsx:34",
+    "src/modules/anforderungen/anforderungen.js:63"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_anforderung_zurueckziehen (team_anforderung.zurueckgezogen_am, notifications.zurueckgezogen_am, verlauf)"
+    }
+   ],
+   "ecran": "KommTeam › Anforderungen › ligne dépliée (src/modules/anforderungen/components/DispoAnforderungen.jsx:34)",
+   "bouton": "Zurückziehen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108203000_team_anforderungen.sql:548 (team_dispo_konto, et seul l'auteur : darfZurueckziehen = meine, src/modules/anforderungen/dispoAnsicht.js:50)",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:556",
+     "quoi": "cloches team_anforderung de cette Anforderung retirées",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:558",
+     "quoi": "team_anforderung_verlauf aktion=zurueckgezogen",
+     "devrait": false
+    }
+   ],
+   "doutes": "Également fait seul par l'autopilot terrain (A2) après 7 jours de silence et 24 h d'Einspruch, pour 3 types seulement."
+  },
+  {
+   "id": "anforderungen.anforderungBeantworten",
+   "titre_de": "Anforderung beantworten (Checkliste, Gesehen, Bestätigen, Gelesen)",
+   "appels": [
+    "src/modules/anforderungen/components/MaFuerDich.jsx:100",
+    "src/modules/anforderungen/components/MaFuerDich.jsx:105",
+    "src/modules/anforderungen/components/MaFuerDich.jsx:136",
+    "src/modules/anforderungen/components/MaFuerDich.jsx:129",
+    "src/modules/anforderungen/anforderungen.js:65"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_anforderung_antworten (team_anforderung_empfaenger.antwort/status/beantwortet_am, verlauf)"
+    }
+   ],
+   "ecran": "MA-App › Heute › Für dich (src/modules/maHeute/components/FuerDichPlatz.jsx:15) ; MA-Chat (src/modules/chat/components/MaChatSchichten.jsx:865)",
+   "bouton": "Senden / Gesehen / Bestätigen / Ablehnen / Gelesen & verstanden",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261108203000_team_anforderungen.sql:348 (team_ma_konto) et supabase/migrations/20261108203000_team_anforderungen.sql:349 (seul un destinataire de l'Anforderung)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:375",
+     "quoi": "team_anforderung_verlauf aktion=beantwortet",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:372",
+     "quoi": "aucune cloche à l'Absender quand la réponse arrive (surtout un « Ablehnen » de schicht_bestaetigen)",
+     "devrait": true
+    }
+   ],
+   "doutes": "Un « Ablehnen » (ja=false) sur schicht_bestaetigen met quand même status = 'erledigt' (l.345, v_status par défaut) : l'Absender ne voit le refus qu'en ouvrant la ligne."
+  },
+  {
+   "id": "antraege.antragStellen",
+   "titre_de": "Antrag stellen (Schichttausch oder Vorschuss)",
+   "appels": [
+    "src/modules/antraege/repository.js:415",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:244",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:327",
+    "src/modules/antraege/aktionen.js:36"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:sonstige_antraege"
+    }
+   ],
+   "ecran": "MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:457)",
+   "bouton": "Antrag senden",
+   "declencheur": "clic",
+   "suivants": [
+    "antraege.tauschKollegeAntwort",
+    "antraege.tauschEntscheiden",
+    "antraege.vorschussEntscheiden",
+    "antraege.tauschZurueckziehen"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/modules/antraege/repository.js:1821 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; gardes antragFehler src/modules/antraege/logic.js:464 et schichtTorFehler src/modules/antraege/repository.js:310",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/antraege/repository.js:419",
+     "quoi": "antrag_gestellt",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:439",
+     "quoi": "antrag_neu (wichtig) à chaque profil de antragGlockenEmpfaenger, sans montant pour l'Einsatzleitung",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:445",
+     "quoi": "tausch_anfrage « deine Zusage fehlt » au collègue nommé",
+     "devrait": false
+    }
+   ],
+   "doutes": "Un seul geste pour deux Abläufe (Tausch → plan, Vorschuss → paie). Un Tausch qui nomme un collègue naît « kollege », sinon « beantragt »."
+  },
+  {
+   "id": "antraege.tauschZurueckziehen",
+   "titre_de": "Eigenen Schichttausch zurückziehen",
+   "appels": [
+    "src/modules/antraege/repository.js:1083",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:442",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:549",
+    "src/modules/antraege/hooks.js:63"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:sonstige_antraege"
+    }
+   ],
+   "ecran": "MA-App › Anträge › Meine Tauschanträge (src/modules/antraege/components/MaSonstigeAntraege.jsx:545)",
+   "bouton": "↩ Zurückziehen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "src/modules/antraege/repository.js:1821 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; seul le demandeur ou un rôle décideur, src/modules/antraege/repository.js:1069",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/antraege/repository.js:1085",
+     "quoi": "antrag_entfallen (tausch_zurueckgezogen)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:269",
+     "quoi": "antrag_entfallen aux décideurs (entfallenFolgen)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:1091",
+     "quoi": "tausch_zurueckgezogen au collègue",
+     "devrait": false
+    }
+   ],
+   "doutes": "Seulement en kollege/beantragt ; motif obligatoire."
+  },
+  {
+   "id": "antraege.tauschKollegeAntwort",
+   "titre_de": "Schichttausch als Kollege zusagen oder ablehnen",
+   "appels": [
+    "src/modules/antraege/repository.js:479",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:412",
+    "src/modules/anforderungen/components/MaFuerDich.jsx:86",
+    "src/modules/anforderungen/tauschAntragRoute.js:44",
+    "src/modules/antraege/hooks.js:54"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:sonstige_antraege"
+    }
+   ],
+   "ecran": "MA-App › Anträge › Tausch-Anfragen an mich (src/modules/antraege/components/MaSonstigeAntraege.jsx:471) ; Heute › Für dich (src/modules/anforderungen/components/MaFuerDich.jsx:111)",
+   "bouton": "Ich tausche mit dir / Geht bei mir nicht (Annehmen / Ablehnen)",
+   "declencheur": "clic",
+   "suivants": [
+    "antraege.tauschEntscheiden"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/modules/antraege/repository.js:1821 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; seul le collègue nommé, src/modules/antraege/repository.js:469 ; garde N3 Q2 tauschZusageSperre l.475",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/antraege/repository.js:480",
+     "quoi": "tausch_kollege_ja / _nein",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:485",
+     "quoi": "tausch_kollege au demandeur",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:494",
+     "quoi": "tausch_entscheiden « beide sind einverstanden » aux décideurs du Tausch",
+     "devrait": false
+    }
+   ],
+   "doutes": "Deux écrans pour la même porte (Anträge et Für dich) ; Für dich passe par tauschAntragRoute qui relit profiles.mitarbeiter_id."
+  },
+  {
+   "id": "antraege.tauschEntscheiden",
+   "titre_de": "Schichttausch entscheiden (In Prüfung, Rückfrage, Genehmigen, Ablehnen)",
+   "appels": [
+    "src/modules/antraege/repository.js:594",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:85",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:211",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:215",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:223",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:232",
+    "src/modules/antraege/aktionen.js:46"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:sonstige_antraege"
+    }
+   ],
+   "ecran": "Dispo › Anträge (antr) › Schicht-Tausch (src/legacy/App.jsx:5832 → src/modules/antraege/components/SonstigeAntraegeBereich.jsx:519)",
+   "bouton": "Genehmigen / Ablehnen / In Prüfung nehmen / Rückfrage stellen",
+   "declencheur": "geste:antraege.tauschKollegeAntwort",
+   "suivants": [
+    "antraege.tauschUmsetzen",
+    "antraege.antraegeEntfallen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/antraege/logic.js:325 (ENTSCHEID_RECHT tausch : sonder.antrag_tausch [einsatzleiter, teamleiter, chefin, master]) ; porte src/modules/antraege/repository.js:556 (kannBearbeiten si bearbeitetVon nomme un rôle) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1821",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/antraege/repository.js:595",
+     "quoi": "antrag_<status>",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:602",
+     "quoi": "antrag_entschieden au MA",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:613",
+     "quoi": "antrag_rueckfrage au MA",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:632",
+     "quoi": "tausch_umsetzen « jetzt im Plan eintragen » aux décideurs",
+     "devrait": false
+    }
+   ],
+   "doutes": "La garde de rôle de la porte ne joue que si bearbeitetVon est une clé de DROLE_LABEL ; l'écran passe toujours drole. Le collègue n'est pas prévenu de l'accord (seulement après umgesetzt)."
+  },
+  {
+   "id": "antraege.vorschussEntscheiden",
+   "titre_de": "Vorschuss entscheiden (Genehmigen, Ablehnen, Rückfrage)",
+   "appels": [
+    "src/modules/antraege/repository.js:594",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:85",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:223",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:232"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:sonstige_antraege"
+    }
+   ],
+   "ecran": "Dispo › Anträge (antr) › Vorschüsse (src/modules/antraege/components/SonstigeAntraegeBereich.jsx:519)",
+   "bouton": "Genehmigen / Ablehnen",
+   "declencheur": "geste:antraege.antragStellen",
+   "suivants": [
+    "antraege.vorschussAbziehen"
+   ],
+   "profil": "lohn",
+   "droit": "src/modules/antraege/logic.js:325 (ENTSCHEID_RECHT vorschuss : antraege.vorschuss_entscheiden [master, chefin, lohn]) ; refus de son propre Vorschuss src/modules/antraege/vorschussNichtSelbst.js:44 ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1821",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:657",
+     "quoi": "vorschuss_genehmigt « vom Lohn abziehen » aux profils lohn_abzuege",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:602",
+     "quoi": "antrag_entschieden au MA",
+     "devrait": false
+    }
+   ],
+   "doutes": "Paie : la décision fixe l'échéance de coupe (le 15). Rangé Lohn, non disséqué plus loin."
+  },
+  {
+   "id": "antraege.tauschUmsetzen",
+   "titre_de": "Schichttausch im Plan eintragen",
+   "appels": [
+    "src/modules/antraege/repository.js:729",
+    "src/modules/antraege/repository.js:734",
+    "src/modules/antraege/repository.js:746",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:95",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:311",
+    "src/modules/autopilotPlanung/tauschAuto.js:49",
+    "src/modules/antraege/hooks.js:55"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:sonstige_antraege"
+    },
+    {
+     "art": "repository",
+     "cible": "plan (tauschAnwenden de l'hôte, src/legacy/App.jsx:5049 → semaine écrite)"
+    }
+   ],
+   "ecran": "Dispo › Anträge › carte Tausch genehmigt (src/modules/antraege/components/SonstigeAntraegeBereich.jsx:305)",
+   "bouton": "🔄 Tausch jetzt im Plan eintragen",
+   "declencheur": "geste:antraege.tauschEntscheiden",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:305 (kannBearbeiten) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1821 ; plan : porte de l'hôte src/legacy/App.jsx:5049",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/antraege/repository.js:747",
+     "quoi": "tausch_umgesetzt",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:752",
+     "quoi": "tausch_umgesetzt aux deux Mitarbeiter",
+     "devrait": false
+    }
+   ],
+   "doutes": "Chemin autopilote présent (tauschAuto.js) mais coupé en dur (TAUSCH_AUTO_FREIGEGEBEN = false)."
+  },
+  {
+   "id": "antraege.vorschussAbziehen",
+   "titre_de": "Vorschuss vom Lohn abziehen",
+   "appels": [
+    "src/modules/antraege/repository.js:903"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:sonstige_antraege"
+    }
+   ],
+   "ecran": "Lohn › Abzüge (LohnabzuegeTab — paie, non lu)",
+   "bouton": null,
+   "declencheur": "geste:antraege.vorschussEntscheiden",
+   "suivants": [
+    "antraege.abzugStornieren"
+   ],
+   "profil": "lohn",
+   "droit": "src/modules/antraege/repository.js:838 (darfLohn('lohn_abzuege', rolle, schreibRechte) quand l'écran nomme le rôle)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:926",
+     "quoi": "vorschuss_abgezogen au MA",
+     "devrait": false
+    }
+   ],
+   "doutes": "Paie — appelant non lu ; garde de rôle facultative à la porte (rolle absent = pas de garde)."
+  },
+  {
+   "id": "antraege.abzugStornieren",
+   "titre_de": "Lohnabzug eines Vorschusses stornieren",
+   "appels": [
+    "src/modules/antraege/repository.js:1207",
+    "src/modules/antraege/hooks.js:59"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:sonstige_antraege"
+    }
+   ],
+   "ecran": "Lohn › Abzüge (LohnabzuegeTab — paie, non lu)",
+   "bouton": null,
+   "declencheur": "clic",
+   "suivants": [
+    "antraege.vorschussAbziehen"
+   ],
+   "profil": "lohn",
+   "droit": "src/modules/antraege/repository.js:1154 (darfLohn('lohn_abzuege'), inconditionnel)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:1214",
+     "quoi": "vorschuss_abgezogen « Lohnabzug zurückgenommen » au MA",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:1221",
+     "quoi": "vorschuss_genehmigt réarmée au Lohn",
+     "devrait": false
+    }
+   ],
+   "doutes": "Paie — non disséqué au-delà de l'écriture."
+  },
+  {
+   "id": "antraege.genehmigungZuruecknehmen",
+   "titre_de": "Entscheidung zurücknehmen",
+   "appels": [
+    "src/modules/antraege/repository.js:991",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:123",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:121",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:252",
+    "src/modules/antraege/hooks.js:58"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:sonstige_antraege"
+    }
+   ],
+   "ecran": "Dispo › Anträge › carte tranchée (src/modules/antraege/components/SonstigeAntraegeBereich.jsx:244)",
+   "bouton": "↩ Entscheidung zurücknehmen",
+   "declencheur": "clic",
+   "suivants": [
+    "antraege.tauschEntscheiden"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/antraege/repository.js:973 (kannBearbeiten(rolle, typ)) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1821",
+   "peutAussi": [
+    "teamleiter",
+    "lohn",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:1006",
+     "quoi": "antrag_entschieden « wird erneut geprüft » au MA",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:998",
+     "quoi": "cloches Lohn et « im Plan eintragen » retirées",
+     "devrait": false
+    }
+   ],
+   "doutes": "abgelehnt → pruefung passe par antragBearbeiten (l.121), genehmigt → pruefung par genehmigungZuruecknehmen."
+  },
+  {
+   "id": "antraege.tauschDispoZurueckziehen",
+   "titre_de": "Schichttausch durch die Disposition zurückziehen",
+   "appels": [
+    "src/modules/antraege/repository.js:1083",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:144",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:269"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:sonstige_antraege"
+    }
+   ],
+   "ecran": "Dispo › Anträge › Tausch « kollege » (src/modules/antraege/components/SonstigeAntraegeBereich.jsx:256)",
+   "bouton": "✕ Zurückziehen (Dispo)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/antraege/repository.js:1068 (kannBearbeiten(rolle, 'tausch')) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1821",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:263",
+     "quoi": "antrag_entfallen au demandeur",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:1091",
+     "quoi": "tausch_zurueckgezogen au collègue",
+     "devrait": false
+    }
+   ],
+   "doutes": "Même porte que le retrait du demandeur, autre profil."
+  },
+  {
+   "id": "antraege.tauschKollegeAntwortZuruecknehmen",
+   "titre_de": "Antwort des Kollegen zurücknehmen",
+   "appels": [
+    "src/modules/antraege/repository.js:1415",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:155",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:292",
+    "src/modules/antraege/hooks.js:68"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:sonstige_antraege"
+    }
+   ],
+   "ecran": "Dispo › Anträge › carte Tausch (src/modules/antraege/components/SonstigeAntraegeBereich.jsx:277)",
+   "bouton": "↩ Antwort des Kollegen zurücknehmen",
+   "declencheur": "clic",
+   "suivants": [
+    "antraege.tauschKollegeAntwort"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/antraege/repository.js:1381 (collègue nommé ou kannBearbeiten) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1821",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:1430",
+     "quoi": "tausch_kollege au demandeur",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:1436",
+     "quoi": "tausch_anfrage de nouveau au collègue",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le collègue lui-même a la porte (mitarbeiterId) mais aucun écran MA ne l'appelle."
+  },
+  {
+   "id": "antraege.antragWiederherstellen",
+   "titre_de": "Antrag aus dem Papierkorb wiederherstellen",
+   "appels": [
+    "src/modules/antraege/repository.js:1348",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:330",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:352",
+    "src/modules/antraege/hooks.js:66"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:sonstige_antraege"
+    }
+   ],
+   "ecran": "Dispo › Anträge › Papierkorb (src/modules/antraege/components/SonstigeAntraegeBereich.jsx:546)",
+   "bouton": "↩ Wiederherstellen",
+   "declencheur": "clic",
+   "suivants": [
+    "antraege.tauschEntscheiden"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/antraege/repository.js:1309 (kannBearbeiten(rolle, typ)) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1821",
+   "peutAussi": [
+    "teamleiter",
+    "lohn",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:1354",
+     "quoi": "antrag_wiederhergestellt au MA",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le Papierkorb ne peut pas se remplir : antragLoeschen n'a aucun appelant (voir bugs)."
+  },
+  {
+   "id": "antraege.antraegeEntfallen",
+   "titre_de": "Anträge entfallen lassen (Schicht storniert, Kasten getauscht, Mitarbeiter ausgetreten)",
+   "appels": [
+    "src/modules/antraege/repository.js:230",
+    "src/modules/antraege/repository.js:1472",
+    "src/modules/antraege/repository.js:1526",
+    "src/modules/antraege/repository.js:1553",
+    "src/modules/antraege/repository.js:1556",
+    "src/modules/antraege/repository.js:1760",
+    "src/modules/antraege/repository.js:707",
+    "src/modules/antraege/repository.js:646",
+    "src/legacy/App.jsx:9387"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:sonstige_antraege"
+    }
+   ],
+   "ecran": "aucun écran propre : à la lecture de la liste (uebersicht), au storno d'une Schicht (Wochenplan), à l'Austritt (Verwaltung)",
+   "bouton": null,
+   "declencheur": "événement:Schicht storniert / lecture uebersicht / Austritt / Tausch accordé sur la même case",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/antraege/repository.js:1822 (ohneWache : mitarbeiterEntfernt, schichtenAbgleichen, schichtStorniert sans garde de droit — cascades)",
+   "peutAussi": [
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/antraege/repository.js:251",
+     "quoi": "antrag_entfallen",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:263",
+     "quoi": "antrag_entfallen au demandeur",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:269",
+     "quoi": "antrag_entfallen aux destinataires du type",
+     "devrait": false
+    }
+   ],
+   "doutes": "Cascade automatique : profil = celui dont l'écriture la déclenche (einsatzleiter pour le plan) ; verwaltung pour l'Austritt."
+  },
+  {
+   "id": "antraege.checkinBuchen",
+   "titre_de": "Check-in „Ich bin vor Ort“",
+   "appels": [
+    "src/modules/antraege/repository.js:1601",
+    "src/modules/antraege/repository.js:1624",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:76",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:118",
+    "src/modules/antraege/hooks.js:46"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:sonstige_antraege"
+    },
+    {
+     "art": "repository",
+     "cible": "notationRepository.puenktlichkeitBuchen (notenVorschlag Pünktlichkeit)"
+    }
+   ],
+   "ecran": "MA-App › Anträge › Check-in (src/modules/antraege/components/MaSonstigeAntraege.jsx:449)",
+   "bouton": "📍 Ich bin vor Ort",
+   "declencheur": "clic",
+   "suivants": [
+    "antraege.statusMelden",
+    "antraege.checkinKorrigieren"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/modules/antraege/repository.js:1821 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; gardes schichtTorFehler src/modules/antraege/repository.js:1568 et checkinAbwesenheitFehler l.1574",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/antraege/repository.js:1610",
+     "quoi": "checkin_gebucht",
+     "devrait": false
+    }
+   ],
+   "doutes": "Aussi appelé depuis Heute (maHeute/checkin.js, hors lot). La proposition de note est tranchée dans le module notation."
+  },
+  {
+   "id": "antraege.statusMelden",
+   "titre_de": "Status melden (Unterwegs, Vor Ort, Feierabend)",
+   "appels": [
+    "src/modules/antraege/checkinStatus.js:56",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:61",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:122"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "ma_status_melden (table ma_checkin_status)"
+    }
+   ],
+   "ecran": "MA-App › Anträge › Check-in › Dein Status (src/modules/antraege/components/MaSonstigeAntraege.jsx:113)",
+   "bouton": "🚗 Unterwegs / 🟢 Vor Ort / 🏁 Feierabend",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261108208100_ma_checkin_status.sql:104 (nur für Mitarbeiter) et l.114 (seulement sa propre Schicht)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/checkinStatus.js:56",
+     "quoi": "aucune cloche à l'Einsatzleitung : elle relit toutes les 60 s (StatusHeute)",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le serveur horodate ; startIso/baustelle envoyés sont ignorés."
+  },
+  {
+   "id": "antraege.checkinKorrigieren",
+   "titre_de": "Check-in korrigieren",
+   "appels": [
+    "src/modules/antraege/repository.js:1704",
+    "src/modules/antraege/repository.js:1719",
+    "src/modules/antraege/repository.js:1721",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:406",
+    "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:437",
+    "src/modules/antraege/hooks.js:51"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:sonstige_antraege"
+    },
+    {
+     "art": "repository",
+     "cible": "notationRepository.puenktlichkeitStornieren / puenktlichkeitBuchen"
+    }
+   ],
+   "ecran": "Dispo › Anträge › Check-in-Protokoll (src/modules/antraege/components/SonstigeAntraegeBereich.jsx:587)",
+   "bouton": "↩ Korrigieren",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/antraege/repository.js:1661 (darfSchreiben('durchfuehrung', rolle, schreibRechte) — src/lib/roles.js:1106) ; garde d'affichage SonstigeAntraegeBereich.jsx:377",
+   "peutAussi": [
+    "teamleiter",
+    "lohn",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/antraege/repository.js:1727",
+     "quoi": "checkin_korrigiert",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/antraege/repository.js:1734",
+     "quoi": "checkin_korrigiert au MA",
+     "devrait": false
+    }
+   ],
+   "doutes": "Verrou des mois clos (abschlussRepository) des deux côtés."
+  },
+  {
+   "id": "arbeitsunfall.unfallMelden",
+   "titre_de": "Arbeitsunfall melden",
+   "appels": [
+    "src/modules/arbeitsunfall/repository.js:48",
+    "src/modules/arbeitsunfall/repository.js:22",
+    "src/modules/arbeitsunfall/repository.js:61",
+    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:64",
+    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:121",
+    "src/modules/arbeitsunfall/foto.js:26"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "arbeitsunfall_melden (table arbeitsunfaelle)"
+    },
+    {
+     "art": "storage",
+     "cible": "photo (magasin de fichiers, sous arbeitsunfall:foto)"
+    }
+   ],
+   "ecran": "MA-App › Problem melden › Arbeitsunfall (src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx:31)",
+   "bouton": "Unfall melden",
+   "declencheur": "clic",
+   "suivants": [
+    "arbeitsunfall.krankVerknuepfen",
+    "arbeitsunfall.verbandbuchBearbeiten"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261113432240_t01_arbeitsunfall_verbandbuch.sql:129 (arbeitsunfall_ich : seul le Mitarbeiter lui-même, compte MA actif lié à sa fiche ; clé ma:arbeitsunfall l.126)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/arbeitsunfall/repository.js:53",
+     "quoi": "arbeitsunfall → dispo:verwaltung (logic.js:66) et dispo:einsatzleiter (logic.js:68) ; + qm/fuhrpark sous zwilling:q5_t7_1213",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/arbeitsunfall/repository.js:55",
+     "quoi": "arbeitsunfall_gemeldet",
+     "devrait": false
+    }
+   ],
+   "doutes": "Cloches émises par le client (best-effort) : une déclaration rejouée par la file les ré-émet (ids stables, donc upsert)."
+  },
+  {
+   "id": "arbeitsunfall.unfallNachholen",
+   "titre_de": "Wartende Unfallmeldungen nachsenden",
+   "appels": [
+    "src/modules/arbeitsunfall/repository.js:70",
+    "src/modules/arbeitsunfall/repository.js:85",
+    "src/modules/arbeitsunfall/repository.js:86",
+    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:45"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "arbeitsunfall_melden (rejeu de la file)"
+    }
+   ],
+   "ecran": "aucun (événement online, ouverture de la feuille)",
+   "bouton": null,
+   "declencheur": "événement:retour du réseau (online) / 5 s après chargement / ouverture de la feuille",
+   "suivants": [
+    "arbeitsunfall.verbandbuchBearbeiten"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261113432240_t01_arbeitsunfall_verbandbuch.sql:162 (rejeu : même profil que la déclaration d'origine)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/arbeitsunfall/repository.js:53",
+     "quoi": "mêmes cloches que la déclaration",
+     "devrait": false
+    }
+   ],
+   "doutes": "Tourne seul dans le navigateur du MA ; rien côté serveur."
+  },
+  {
+   "id": "arbeitsunfall.krankVerknuepfen",
+   "titre_de": "Krankmeldung mit Unfallmeldung verknüpfen",
+   "appels": [
+    "src/modules/arbeitsunfall/repository.js:76",
+    "src/modules/ma-einreichen/MaC2Antrag.jsx:90"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "arbeitsunfall_krank_verknuepfen (arbeitsunfaelle.krank_antrag_id)"
+    }
+   ],
+   "ecran": "MA-App › Krankmeldung › case Arbeitsunfall (src/modules/arbeitsunfall/components/KrankUnfallFeld.jsx:18)",
+   "bouton": "Krankmeldung senden",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261113432240_t01_arbeitsunfall_verbandbuch.sql:198 (update limité à SA déclaration ; 42501 sinon l.201)",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "Le lien vit dans le Verbandbuch, pas sur la Krankmeldung (state:antraege)."
+  },
+  {
+   "id": "arbeitsunfall.verbandbuchBearbeiten",
+   "titre_de": "Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige)",
+   "appels": [
+    "src/modules/arbeitsunfall/repository.js:80",
+    "src/modules/arbeitsunfall/components/Verbandbuch.jsx:17",
+    "src/modules/arbeitsunfall/components/Verbandbuch.jsx:59",
+    "src/modules/arbeitsunfall/components/Verbandbuch.jsx:62",
+    "src/modules/arbeitsunfall/components/Verbandbuch.jsx:63",
+    "src/modules/arbeitsunfall/components/Verbandbuch.jsx:70"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "verbandbuch_bearbeiten (arbeitsunfaelle.bearbeitet_am, bg_anzeige, bg_anzeige_am)"
+    }
+   ],
+   "ecran": "Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2826)",
+   "bouton": "Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig",
+   "declencheur": "clic",
+   "suivants": [
+    "arbeitsunfall.nkErfassen"
+   ],
+   "profil": "verwaltung",
+   "droit": "supabase/migrations/20261130160200_arbeitsunfall_bearbeitung.sql:93 (hat_recht_fuer lesen.verbandbuch : Verwaltung, Lohn, GF, Administrator ; clé arbeitsunfall:bearbeitung_1130 l.91)",
+   "peutAussi": [
+    "lohn",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "supabase/migrations/20261213200200_n3_bg_frist.sql:65",
+     "quoi": "arbeitsunfall_bg_frist retirée au prochain passage quand la décision BG est posée",
+     "devrait": false
+    }
+   ],
+   "doutes": "La BG-Unfallanzeige elle-même se fait hors de l'app ; l'app n'en garde que la date."
+  },
+  {
+   "id": "arbeitsunfall.nkErfassen",
+   "titre_de": "Nichtkonformität aus Arbeitsunfall eröffnen",
+   "appels": [
+    "src/modules/arbeitsunfall/nkAuto.js:47",
+    "src/modules/arbeitsunfall/components/Verbandbuch.jsx:17"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "nichtkonformitaetenRepository.erfassen (registre des NK)"
+    }
+   ],
+   "ecran": "aucun (suite automatique du geste Verbandbuch)",
+   "bouton": null,
+   "declencheur": "geste:arbeitsunfall.verbandbuchBearbeiten",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "supabase/migrations/20261130160200_arbeitsunfall_bearbeitung.sql:93 (hérite du geste qui le déclenche ; clé arbeitsunfall:nk_auto_1130, src/modules/arbeitsunfall/nkAuto.js:21)",
+   "peutAussi": [
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/arbeitsunfall/nkAuto.js:47",
+     "quoi": "aucune cloche à la QM quand le dossier s'ouvre",
+     "devrait": true
+    }
+   ],
+   "doutes": "Un seul dossier par accident (refus schon_erfasst du registre)."
+  },
+  {
+   "id": "zeitMeldung.nachmelden",
+   "titre_de": "Tag nachmelden",
+   "appels": [
+    "src/modules/zeitMeldung/ZeitMeldung.jsx:25",
+    "src/modules/zeitMeldung/ZeitMeldung.jsx:37",
+    "src/legacy/App.jsx:19658"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:antraege (typ nachmeldung)"
+    }
+   ],
+   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:385)",
+   "bouton": "Zur Prüfung senden",
+   "declencheur": "clic",
+   "suivants": [
+    "zeitMeldung.folgeAufgabe"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/legacy/App.jsx:20011 (onMeldung = submit seulement hors nurLesen) ; clé zeit:nachmeldung_reklamation src/modules/zeitMeldung/logic.js:31",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitMeldung/logic.js:43",
+     "quoi": "dispo:einsatzleiter (par la porte submit)",
+     "devrait": false
+    }
+   ],
+   "doutes": "La décision se prend dans la liste des Anträge de la Dispo (autre lot)."
+  },
+  {
+   "id": "zeitMeldung.reklamieren",
+   "titre_de": "Stunden reklamieren / Zeiten bestreiten",
+   "appels": [
+    "src/modules/zeitMeldung/ZeitMeldung.jsx:53",
+    "src/modules/zeitMeldung/ZeitMeldung.jsx:63",
+    "src/legacy/App.jsx:19658"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:antraege (typ reklamation, pièce jointe)"
+    }
+   ],
+   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:386)",
+   "bouton": "Reklamation senden / Zeiten bestreiten",
+   "declencheur": "clic",
+   "suivants": [
+    "zeitMeldung.folgeAufgabe"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/legacy/App.jsx:20011 (onMeldung = submit hors nurLesen) ; clé src/modules/zeitMeldung/logic.js:31",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitMeldung/logic.js:44",
+     "quoi": "dispo:lohn ; + Sakra ou Einsatzleitung (logic.js:157) sous zeit:ist_bestreiten_1121",
+     "devrait": false
+    }
+   ],
+   "doutes": "Touche la paie : décision et correction côté Lohn non disséquées."
+  },
+  {
+   "id": "zeitMeldung.folgeAufgabe",
+   "titre_de": "Folgeaufgabe nach genehmigter Nachmeldung/Reklamation",
+   "appels": [
+    "src/modules/zeitMeldung/folge.js:119",
+    "src/modules/zeitMeldung/folge.js:120",
+    "src/modules/abwesenheit/wirkung.js:306"
+   ],
+   "ecrit": [
+    {
+     "art": "glocke",
+     "cible": "notifications zeit_meldung_folge (dispo:einsatzleiter / dispo:lohn)"
+    }
+   ],
+   "ecran": "aucun (suite de la décision)",
+   "bouton": null,
+   "declencheur": "geste:décision de l'Antrag (abwesenheit/wirkung.js, autre lot)",
+   "suivants": [
+    "zeitMeldung.folgeErledigen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/abwesenheit/wirkung.js:306 (hérite de la décision ; clé zeit:meldung_folge_1130 src/modules/zeitMeldung/folge.js:27)",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitMeldung/folge.js:119",
+     "quoi": "tâche « Ist-Zeit erfassen » / « Korrektur erfassen »",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "zeitMeldung.folgeErledigen",
+   "titre_de": "Nachmeldung/Reklamation als erledigt markieren",
+   "appels": [
+    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:33",
+    "src/modules/zeitMeldung/folge.js:135",
+    "src/modules/zeitMeldung/folge.js:137",
+    "src/modules/abwesenheit/zeitMeldungFolgeTor.js:37"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:antraege (folge.erledigtAm)"
+    },
+    {
+     "art": "glocke",
+     "cible": "retrait zeit-meldung-folge:<id>"
+    }
+   ],
+   "ecran": "aucun (sentinelle du shell Dispo)",
+   "bouton": null,
+   "declencheur": "minuterie:5 min tant que l'écran Dispo du profil porteur est ouvert",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/abwesenheit/zeitMeldungFolgeTor.js:34 (torWache('abwesenheit') ; profil porteur folge.js:104)",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitMeldung/folge.js:137",
+     "quoi": "retrait de la tâche ; le MA voit « erledigt » (logic.js:121)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Dépend d'un écran ouvert chez un profil porteur : sans lui, l'Antrag reste « wird eingeplant »."
+  },
+  {
+   "id": "pflichten.deckungMelden",
+   "titre_de": "Pflichten-Deckung als Befund melden",
+   "appels": [
+    "src/modules/pflichten/components/PflichtenDeckung.jsx:132"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "constat de l'assistant zwilling (assistentAbgleichen, émetteur pflichten_<hash>)"
+    }
+   ],
+   "ecran": "Verwaltung › Mitarbeiter-Akte › Pflichten und Deckung (src/modules/verwaltung/components/VerwaltungBereich.jsx:1301)",
+   "bouton": null,
+   "declencheur": "ouverture du dossier (rendu, sous concept:lv_waechter_1214)",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/pflichten/pflichtenDeckungSinn1214.js:29 (clé concept ; le dossier est un écran Verwaltung)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "befund",
+     "ou": "src/modules/pflichten/pflichtenDeckungSinn1214.js:42",
+     "quoi": "constat inhaber verwaltung, rot si sperrend",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le constat n'existe que si quelqu'un ouvre le dossier du MA : aucune veille de fond."
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "D4.anforderungen.anforderungStellen",
+   "titre_de": "Anforderung an Mitarbeiter stellen und nachhalten",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "la Disposition ouvre « Neue Anforderung » (ou ＋ depuis un fil / un Aushang, bezug)",
+    "ou": "src/modules/anforderungen/components/DispoAnforderungen.jsx:121"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucun besoin n'est détecté : brancher les sources (Schicht non bestätigt, LN manquant, Tankbeleg manquant, Aushang neuf, checklisteVorSchicht rouge) sur un proposeur qui pose l'Anforderung avec une Frist standard"
+   },
+   "domaene": "terrain",
+   "regler": {
+    "wo": [
+     "supabase/migrations/20261214140000_autopilot_terrain.sql:176 (A1 autopilot_terrain_1214_darf noetig 1)",
+     "supabase/migrations/20261214140000_autopilot_terrain.sql:208 (A2 noetig 4)",
+     "src/modules/anforderungen/components/DispoAnforderungen.jsx:123 (AutopilotTerrainKarte)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre : la réponse du MA (D4.anforderungen.fuerDichBeantworten) démarre sur la cloche, sans niveau ; les relances et la clôture automatique suivent le domaine terrain",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "team_anforderung",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:320",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "team_anforderung (relance)",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:478",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "team_anforderung « Automatisch: Anforderung noch offen » à l'Absender",
+     "ou": "supabase/migrations/20261214140000_autopilot_terrain.sql:191",
+     "soll": false
+    }
+   ],
+   "endSignal": "team_anforderung.zurueckgezogen_am (supabase/migrations/20261108203000_team_anforderungen.sql:549) ou tous les team_anforderung_empfaenger.status = erledigt (supabase/migrations/20261108203000_team_anforderungen.sql:373)",
+   "schutz": [
+    {
+     "ou": "supabase/migrations/20261214140000_autopilot_terrain.sql:145",
+     "plafond": "glocken_pro_lauf 10 / glocken_pro_empfaenger_tag 3 / aktionen_pro_lauf 25",
+     "quoi": "anti-spam des relances automatiques à l'Absender"
+    }
+   ],
+   "trous": [
+    "Aucun événement ne pose une Anforderung tout seul : la détection checklisteVorSchicht (rouge) n'émet rien — brancher une relance ou une cloche au bureau",
+    "Une réponse « Ablehnen » à schicht_bestaetigen ne prévient pas l'Absender (status erledigt) — émettre une cloche team_anforderung_antwort vers a.von"
+   ],
+   "alt": [
+    "wochenplan_bestaetigung"
+   ],
+   "weiter": [
+    "D4.anforderungen.fuerDichBeantworten"
+   ],
+   "weiter_extern": [],
+   "schritte": [
+    {
+     "geste": "anforderungen.anforderungStellen",
+     "profil": "einsatzleiter",
+     "ecran": "KommTeam › Anforderungen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "Plan (src/modules/anforderungen/checklisteVorSchicht.js:34 nextShifts), réponses ouvertes (team_anforderungen_lesen, src/modules/anforderungen/anforderungen.js:59)",
+      "schwelle": "Schicht dans ≤ 14 j avec Checkliste/Aushang/Bestätigung manquants ; Frist = fristStandardZeit (src/modules/anforderungen/dispoAnsicht.js:118)",
+      "sichtbar": "cloche team_anforderung chez le MA, ligne au panneau Anforderungen",
+      "zurueck": "team_anforderung_zurueckziehen (src/modules/anforderungen/anforderungen.js:63)"
+     },
+     "stufen": {
+      "1": "cloche au bureau : « Anforderung empfohlen » pour tel MA / telle Schicht",
+      "2": "brouillon prérempli dans « Neue Anforderung » (type, Frist, destinataires)",
+      "3": "brouillon envoyé après un Ja de la Disposition",
+      "4": "Anforderung posée seule pour les types aushang/checkliste/verfuegbarkeit, Frist standard, retrait possible 24 h",
+      "5": "apprend la Frist utile à partir des délais de réponse (team_anforderung_empfaenger.beantwortet_am)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen ; seul le geste humain existe : src/modules/anforderungen/components/DispoAnforderungen.jsx:58)",
+      "4": "Regler ohne Wirkung (nicht gelesen)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    },
+    {
+     "geste": "anforderungen.anforderungErinnern",
+     "profil": "einsatzleiter",
+     "ecran": "KommTeam › Anforderungen",
+     "auto": "automatisch",
+     "auto_beleg": "supabase/migrations/20261108203000_team_anforderungen.sql:493 team_anforderung_auto_erinnern (cron */15, supabase/migrations/20261108203050_team_anforderungen_auto_erinnern_takt.sql:19) : relance 2 h avant et après la Frist",
+     "regel": {
+      "akteur": "cron",
+      "daten": "team_anforderung.frist, team_anforderung_empfaenger.status (supabase/migrations/20261108203000_team_anforderungen.sql:505)",
+      "schwelle": "Frist ≤ now+2 h (une fois) ; Frist passée (une fois)",
+      "sichtbar": "cloche team_anforderung « Frist läuft bald ab / abgelaufen » + verlauf auto_vor_frist/auto_nach_frist",
+      "zurueck": "fehlt (une cloche partie ne se reprend pas ; retirée seulement avec l'Anforderung)"
+     },
+     "stufen": {
+      "1": "l'Absender apprend que des réponses manquent (Frist + 24 h)",
+      "2": "proposer « Alle Überfälligen erinnern » au bureau",
+      "3": "relance envoyée après Ja",
+      "4": "relance seule 2 h avant et après la Frist",
+      "5": "adapte le moment de la relance aux habitudes de réponse du MA"
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261214140000_autopilot_terrain.sql:191 (A1, sous autopilot_terrain_1214_darf noetig 1, types aushang/checkliste/verfuegbarkeit)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "supabase/migrations/20261108203000_team_anforderungen.sql:511 (tourne à tout niveau : le cron ne lit aucun niveau)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    },
+    {
+     "geste": "anforderungen.anforderungZurueckziehen",
+     "profil": "einsatzleiter",
+     "ecran": "KommTeam › Anforderungen",
+     "auto": "automatisch",
+     "auto_beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:155 (A2 : retrait seul après 7 j de silence + 24 h d'Einspruch, clés autopilot:terrain_1214 + maîtresse, niveau ≥ 4)",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "team_anforderung.frist, empfaenger.beantwortet_am / zuletzt_erinnert_am (supabase/migrations/20261214140000_autopilot_terrain.sql:213)",
+      "schwelle": "Frist + 7 j, aucune réponse ni relance depuis 7 j, types aushang_lesebestaetigung/checkliste/verfuegbarkeit_abfragen",
+      "sichtbar": "cloche « Automatisch: wird in 24 Std. geschlossen » à l'Absender",
+      "zurueck": "autopilot_terrain_1214_einspruch pendant 24 h ; après, fehlt (pas de « wieder öffnen »)"
+     },
+     "stufen": {
+      "1": "signaler l'Anforderung morte à l'Absender",
+      "2": "proposer le retrait",
+      "3": "retirer après Ja",
+      "4": "retirer seul après 24 h d'Einspruch",
+      "5": "apprendre le délai de silence par type"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen : A2 exige noetig 4, rien en dessous)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "supabase/migrations/20261214140000_autopilot_terrain.sql:208",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.anforderungen.fuerDichBeantworten",
+   "titre_de": "Anforderung im „Für dich“ beantworten",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "cloche team_anforderung chez le Mitarbeiter (Anforderung posée ou relancée)",
+    "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:320"
+   },
+   "erkennung": {
+    "heute": "src/modules/anforderungen/components/MaFuerDich.jsx:61 (lecture team_fuer_dich_lesen au focus / 30 s)",
+    "brancher": "rien de plus : la carte se lit à l'ouverture"
+   },
+   "domaene": "terrain",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre en niveau : la réponse reste un geste du MA",
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "beantwortet",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:375",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "réponse reçue (vers l'Absender)",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:372",
+     "soll": true
+    }
+   ],
+   "endSignal": "team_anforderung_empfaenger.status = 'erledigt' (supabase/migrations/20261108203000_team_anforderungen.sql:373)",
+   "schutz": [],
+   "trous": [
+    "Le Tap mène au flux existant (Plan, Tank, Profil) mais ce flux ne ferme pas l'Anforderung (ln_anfordern, tankbeleg_anfordern) : brancher la fermeture sur l'écriture du flux"
+   ],
+   "alt": [],
+   "weiter": [],
+   "weiter_extern": [
+    "onglet plan / tank / profil de la MA-App (onZiel, src/modules/anforderungen/components/MaFuerDich.jsx:95)"
+   ],
+   "schritte": [
+    {
+     "geste": "anforderungen.anforderungBeantworten",
+     "profil": "mitarbeiter",
+     "ecran": "MA-App › Heute › Für dich",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "lecture de l'Aushang (Lesequittung) ou ouverture du Wochenplan par le MA ; points cochés",
+      "schwelle": "Aushang/Wochenplan ouvert par le MA → « gelesen » ; Checkliste : jamais seule",
+      "sichtbar": "verlauf beantwortet, ligne « erledigt » au bureau",
+      "zurueck": "fehlt (aucune RPC pour annuler une réponse ; seule une nouvelle réponse l'écrase)"
+     },
+     "stufen": {
+      "1": "rappel au MA (cloche existante)",
+      "2": "proposer « Gelesen & verstanden » quand l'Aushang a été ouvert",
+      "3": "réponse envoyée après le tap du MA",
+      "4": "réponse « gelesen » posée seule à l'ouverture de l'Aushang",
+      "5": "aucun apprentissage utile"
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261108203000_team_anforderungen.sql:511 (relance cron, sans niveau)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "src/modules/anforderungen/components/MaFuerDich.jsx:105 (geste humain)",
+      "4": "Regler ohne Wirkung (nicht gelesen)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.antraege.tauschBeantragen",
+   "titre_de": "Schichttausch beantragen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "le Mitarbeiter ouvre « Schicht-Tausch beantragen »",
+    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:457"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "détecter le besoin : Absage/indisponibilité déclarée (state:verf) sur une Schicht planifiée N..N+2 → proposer un Tausch avec le collègue le mieux classé (ersatzRangliste)"
+   },
+   "domaene": "plan",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "propre : la Zusage du collègue démarre sur la cloche tausch_anfrage, sans niveau",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "tausch_anfrage",
+     "ou": "src/modules/antraege/repository.js:445",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "antrag_neu",
+     "ou": "src/modules/antraege/repository.js:439",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "antrag_gestellt",
+     "ou": "src/modules/antraege/repository.js:419",
+     "soll": false
+    }
+   ],
+   "endSignal": "state:sonstige_antraege statut « kollege » (src/modules/antraege/repository.js:409)",
+   "schutz": [],
+   "trous": [],
+   "alt": [
+    "schicht_tausch"
+   ],
+   "weiter": [
+    "D4.antraege.tauschKollegeZusage",
+    "D4.antraege.tauschEntscheiden"
+   ],
+   "weiter_extern": [],
+   "schritte": [
+    {
+     "geste": "antraege.antragStellen",
+     "profil": "mitarbeiter",
+     "ecran": "MA-App › Anträge",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "Schichten N..N+2 (src/modules/antraege/tauschSchichten.js:39), remplaçants (src/modules/antraege/einreichenImpaktLesen1213.js:35)",
+      "schwelle": "indisponibilité déclarée sur une Schicht à venir et un collègue libre et qualifié (tauschPruefen ok)",
+      "sichtbar": "brouillon de Tausch présenté au MA, cloche tausch_anfrage",
+      "zurueck": "tauschZurueckziehen (src/modules/antraege/repository.js:1056)"
+     },
+     "stufen": {
+      "1": "rappeler au MA qu'il peut demander un Tausch",
+      "2": "brouillon prérempli (Schicht, collègue classé)",
+      "3": "envoi après le Ja du MA",
+      "4": "jamais seul : c'est la parole du MA",
+      "5": "apprendre les collègues qui acceptent"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen ; aujourd'hui geste humain src/modules/antraege/components/MaSonstigeAntraege.jsx:244)",
+      "4": "Regler ohne Wirkung (nicht gelesen)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    },
+    {
+     "geste": "antraege.tauschZurueckziehen",
+     "profil": "mitarbeiter",
+     "ecran": "MA-App › Anträge › Meine Tauschanträge",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "statut kollege/beantragt et date de la Schicht (schichtRef.datum)",
+      "schwelle": "Schicht passée sans décision → retrait proposé",
+      "sichtbar": "cloche au MA et au collègue",
+      "zurueck": "fehlt (entfallen est terminal, src/modules/antraege/timeline.js:79)"
+     },
+     "stufen": {
+      "1": "signaler au MA un Tausch qui dort",
+      "2": "proposer le retrait",
+      "3": "retrait après Ja",
+      "4": "retrait seul d'un Tausch dont la Schicht est passée",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "Regler ohne Wirkung (nicht gelesen)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.antraege.tauschKollegeZusage",
+   "titre_de": "Schichttausch: Zusage des Kollegen",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "cloche tausch_anfrage chez le collègue nommé",
+    "ou": "src/modules/antraege/repository.js:445"
+   },
+   "erkennung": {
+    "heute": "src/modules/antraege/repository.js:445",
+    "brancher": "rien : la cloche existe ; relancer si le collègue ne répond pas (aucune relance aujourd'hui)"
+   },
+   "domaene": "plan",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "propre : la décision de l'Einsatzleitung démarre sur la cloche tausch_entscheiden, sans niveau",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "tausch_kollege",
+     "ou": "src/modules/antraege/repository.js:485",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "tausch_entscheiden",
+     "ou": "src/modules/antraege/repository.js:494",
+     "soll": false
+    }
+   ],
+   "endSignal": "statut « beantragt » (ja) ou « abgelehnt » (nein), src/modules/antraege/repository.js:478",
+   "schutz": [],
+   "trous": [
+    "Aucune relance du collègue qui ne répond pas : le Tausch reste « kollege » et bloque la case — brancher une relance (comme team_anforderung_auto_erinnern) puis un retrait à la date de la Schicht"
+   ],
+   "alt": [
+    "schicht_tausch"
+   ],
+   "weiter": [
+    "D4.antraege.tauschEntscheiden"
+   ],
+   "weiter_extern": [],
+   "schritte": [
+    {
+     "geste": "antraege.tauschKollegeAntwort",
+     "profil": "mitarbeiter",
+     "ecran": "MA-App › Anträge / Für dich",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:129), schonEingeplantAmTag (src/modules/antraege/logic.js:781)",
+      "schwelle": "collègue déjà planifié ce jour ou non qualifié → Absage proposée ; sinon rien de seul",
+      "sichtbar": "cloche tausch_kollege au demandeur",
+      "zurueck": "tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1374)"
+     },
+     "stufen": {
+      "1": "relancer le collègue",
+      "2": "proposer « Geht bei mir nicht » quand il est déjà planifié",
+      "3": "réponse après son tap",
+      "4": "Absage seule quand il est déjà planifié ce jour (jamais une Zusage seule)",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen)",
+      "2": "Regler ohne Wirkung (nicht gelesen ; la garde tauschZusageSperre src/modules/antraege/repository.js:475 refuse sans proposer)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "Regler ohne Wirkung (nicht gelesen)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.antraege.tauschEntscheiden",
+   "titre_de": "Schichttausch entscheiden und im Plan eintragen",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "cloche tausch_entscheiden (ou antrag_neu pour un Tausch sans collègue)",
+    "ou": "src/modules/antraege/repository.js:494"
+   },
+   "erkennung": {
+    "heute": "src/modules/antraege/repository.js:494",
+    "brancher": "la cloche existe ; la décision elle-même n'est préparée par rien"
+   },
+   "domaene": "plan",
+   "regler": {
+    "wo": [
+     "src/modules/autopilotPlanung/tauschAuto.js:57 (autopilotPlanungAn noetig 4, ET TAUSCH_AUTO_FREIGEGEBEN l.21)",
+     "src/modules/autopilotPlanung/schalter.js:39",
+     "supabase/migrations/20261214130100_autopilot_planung_tausch.sql:22 (trace autopilot_planung_melden)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre (domaine plan) pour l'inscription ; la décision n'a aucun niveau",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "antrag_entschieden",
+     "ou": "src/modules/antraege/repository.js:602",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "tausch_umsetzen",
+     "ou": "src/modules/antraege/repository.js:632",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "tausch_umgesetzt",
+     "ou": "src/modules/antraege/repository.js:752",
+     "soll": false
+    }
+   ],
+   "endSignal": "statut « umgesetzt » (src/modules/antraege/repository.js:746) et plan écrit (src/legacy/App.jsx:5049)",
+   "schutz": [
+    {
+     "ou": "src/modules/autopilotPlanung/tauschAuto.js:21",
+     "plafond": "TAUSCH_AUTO_FREIGEGEBEN = false",
+     "quoi": "l'inscription automatique reste éteinte même sous autopilote niveau 4"
+    }
+   ],
+   "trous": [
+    "Regler ohne Wirkung : le niveau plan ≥ 4 est lu (tauschAuto.js:57) mais la constante false l'annule — décision de la propriétaire attendue",
+    "Le collègue repreneur n'est prévenu qu'à l'inscription : aucune cloche à l'accord",
+    "Un Tausch genehmigt qui dort n'est signalé que par la puce liegengebliebene (timeline.js:449), sans relance"
+   ],
+   "alt": [
+    "schicht_tausch"
+   ],
+   "weiter": [
+    "D4.antraege.antragKorrigieren"
+   ],
+   "weiter_extern": [
+    "Wochenplan : la case porte le repreneur (tauschAnwenden, src/legacy/App.jsx:5049)"
+   ],
+   "schritte": [
+    {
+     "geste": "antraege.tauschEntscheiden",
+     "profil": "einsatzleiter",
+     "ecran": "Dispo › Anträge › Schicht-Tausch",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:129), couverture einreichenImpakt (src/modules/antraege/einreichenImpakt1213.js:88), kollegeAntwort = ja",
+      "schwelle": "stufe OK, couverture qui ne baisse pas, Schicht à venir",
+      "sichtbar": "cloche antrag_entschieden au MA, Verlauf antrag_genehmigt",
+      "zurueck": "genehmigungZuruecknehmen (src/modules/antraege/repository.js:969)"
+     },
+     "stufen": {
+      "1": "cloche « beide sind einverstanden » au bureau",
+      "2": "verdict « kann genehmigt werden » sur la carte",
+      "3": "accord préparé, posé après Ja",
+      "4": "accord seul si tout est vert, retrait possible 24 h",
+      "5": "apprendre des refus passés (motifs)"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/antraege/repository.js:494 (cloche émise à tout niveau, aucun niveau lu)",
+      "2": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:199 (TauschPruefungKarte sous la clé n3:q2_reste_1213, pas sous un niveau)",
+      "3": "Regler ohne Wirkung (nicht gelesen ; geste humain src/modules/antraege/components/SonstigeAntraegeBereich.jsx:85)",
+      "4": "Regler ohne Wirkung (nicht gelesen)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    },
+    {
+     "geste": "antraege.tauschUmsetzen",
+     "profil": "einsatzleiter",
+     "ecran": "Dispo › Anträge › carte genehmigt",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "tauschAutoBereit (src/modules/autopilotPlanung/tauschAuto.js:27) : genehmigt, Schicht datée ≥ aujourd'hui, droit kannBearbeiten",
+      "schwelle": "autopilotDarf('plan', 4)",
+      "sichtbar": "toast « Tausch automatisch im Plan eingetragen », trace autopilot_planung_melden, cloches tausch_umgesetzt",
+      "zurueck": "fehlt (aucune porte pour défaire un Tausch inscrit, src/modules/antraege/repository.js:1387)"
+     },
+     "stufen": {
+      "1": "cloche « jetzt im Plan eintragen »",
+      "2": "bouton prêt sur la carte",
+      "3": "inscription après Ja",
+      "4": "inscription seule dès l'accord (Schicht future)",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/antraege/repository.js:632 (cloche émise à tout niveau)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen ; geste humain src/modules/antraege/components/SonstigeAntraegeBereich.jsx:311)",
+      "4": "Regler ohne Wirkung (gelesen ohne Wirkung : src/modules/autopilotPlanung/tauschAuto.js:57 lit le niveau mais TAUSCH_AUTO_FREIGEGEBEN = false (l.21))",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.antraege.antragKorrigieren",
+   "titre_de": "Antragsentscheidung korrigieren oder zurücknehmen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "la Disposition rouvre une carte tranchée, une Zusage, un Tausch qui dort ou la corbeille",
+    "ou": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:244"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucune détection d'erreur de décision ; brancher sur liegengebliebene (src/modules/antraege/timeline.js:449) et sur un tauschPruefen devenu rouge après l'accord"
+   },
+   "domaene": "plan",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre : geste humain seul",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "antrag_entschieden",
+     "ou": "src/modules/antraege/repository.js:1006",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "tausch_anfrage",
+     "ou": "src/modules/antraege/repository.js:1436",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "antrag_wiederhergestellt",
+     "ou": "src/modules/antraege/repository.js:1354",
+     "soll": false
+    }
+   ],
+   "endSignal": "statut « pruefung » / « kollege » / « entfallen » / restauré (src/modules/antraege/repository.js:991, 1415, 1083, 1348)",
+   "schutz": [],
+   "trous": [],
+   "alt": [],
+   "weiter": [
+    "D4.antraege.tauschEntscheiden",
+    "D4.antraege.tauschKollegeZusage"
+   ],
+   "weiter_extern": [],
+   "schritte": [
+    {
+     "geste": "antraege.genehmigungZuruecknehmen",
+     "profil": "einsatzleiter",
+     "ecran": "Dispo › Anträge",
+     "teile": [
+      [
+       "antraege.tauschKollegeAntwortZuruecknehmen"
+      ],
+      [
+       "antraege.tauschDispoZurueckziehen"
+      ],
+      [
+       "antraege.antragWiederherstellen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "tauschPruefen recalculé après l'accord, liegengebliebene (src/modules/antraege/timeline.js:449)",
+      "schwelle": "accord devenu invalide (collègue non qualifié, Schicht annulée) ou Tausch « kollege » dont la Schicht est passée",
+      "sichtbar": "cloche au MA (wird erneut geprüft / entfallen)",
+      "zurueck": "nouvelle décision (src/modules/antraege/repository.js:503)"
+     },
+     "stufen": {
+      "1": "signaler l'accord devenu invalide",
+      "2": "proposer la reprise",
+      "3": "reprise après Ja",
+      "4": "reprise seule d'un accord invalide avant inscription",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "Regler ohne Wirkung (nicht gelesen)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.antraege.entfallenKaskade",
+   "titre_de": "Anträge entfallen automatisch (Storno, Austritt, Kasten getauscht)",
+   "ereignis": {
+    "art": "db",
+    "quoi": "Schicht storniert au plan / Mitarbeiter ausgetreten / autre Tausch accordé sur la case",
+    "ou": "src/legacy/App.jsx:9387"
+   },
+   "erkennung": {
+    "heute": "src/modules/antraege/repository.js:1760 (schichtenAbgleichen à chaque lecture de la liste) ; src/legacy/App.jsx:9387 ; src/modules/verwaltung/repository.js:1151",
+    "brancher": "rien : déjà automatique ; manque seulement un rapprochement sans écran ouvert (cron)"
+   },
+   "domaene": "plan",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "hérite de l'écriture qui le déclenche (plan, Austritt), sans niveau",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "antrag_entfallen",
+     "ou": "src/modules/antraege/repository.js:263",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "antrag_entfallen (dispo)",
+     "ou": "src/modules/antraege/repository.js:269",
+     "soll": false
+    }
+   ],
+   "endSignal": "statut « entfallen » (src/modules/antraege/repository.js:240)",
+   "schutz": [
+    {
+     "ou": "src/modules/antraege/repository.js:1554",
+     "plafond": "Vorschuss genehmigt exclu",
+     "quoi": "une dette accordée reste ouverte pour la dernière paie"
+    }
+   ],
+   "trous": [
+    "Le rapprochement schichtenAbgleichen ne tourne qu'à l'ouverture d'un écran Anträge : sans lecteur, une demande survit à sa Schicht — le brancher sur un cron serveur"
+   ],
+   "alt": [],
+   "weiter": [],
+   "weiter_extern": [
+    "le demandeur peut redéposer (D4.antraege.tauschBeantragen)"
+   ],
+   "schritte": [
+    {
+     "geste": "antraege.antraegeEntfallen",
+     "profil": "einsatzleiter",
+     "ecran": "aucun (cascade)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/antraege/repository.js:1506 schichtenAbgleichen (appelé à chaque uebersicht l.1760), schichtStorniert l.1466 (src/legacy/App.jsx:9387), mitarbeiterEntfernt l.1547",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "schichtLage (src/data/schichtTor.js) via src/modules/antraege/repository.js:1519",
+      "schwelle": "Schicht lue et findetStatt = faux ; demande ouverte",
+      "sichtbar": "cloches antrag_entfallen + Verlauf",
+      "zurueck": "fehlt (entfallen terminal, src/modules/antraege/timeline.js:79)"
+     },
+     "stufen": {
+      "1": "cloches au demandeur et au décideur",
+      "2": "aucune proposition : fait extérieur",
+      "3": "aucun Ja : fait extérieur",
+      "4": "fermeture seule (aujourd'hui)",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/antraege/repository.js:263",
+      "2": "Regler ohne Wirkung (nicht gelesen ; sans objet)",
+      "3": "Regler ohne Wirkung (nicht gelesen ; sans objet)",
+      "4": "src/modules/antraege/repository.js:1760 (à tout niveau, aucun niveau lu)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.antraege.vorschuss",
+   "titre_de": "Vorschuss beantragen, entscheiden, vom Lohn abziehen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "le Mitarbeiter ouvre « Vorschuss beantragen »",
+    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:503"
+   },
+   "erkennung": {
+    "heute": "src/modules/antraege/repository.js:439 (cloche antrag_neu)",
+    "brancher": "paie — à disséquer après décision de la Chefin"
+   },
+   "domaene": "lohn",
+   "regler": {
+    "wo": [
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:111 (zwilling_autonomie_grenze : lohn 1)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre en niveau : la paie n'a pas de domaine (src/lib/autopilot/autopilot.js:12)",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "vorschuss_genehmigt",
+     "ou": "src/modules/antraege/repository.js:657",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "vorschuss_abgezogen",
+     "ou": "src/modules/antraege/repository.js:926",
+     "soll": false
+    }
+   ],
+   "endSignal": "statut « abgezogen » (src/modules/antraege/repository.js:892)",
+   "schutz": [
+    {
+     "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:111",
+     "plafond": "paie 1",
+     "quoi": "zwilling_autonomie_grenze : modul lohn plafonné à 1"
+    }
+   ],
+   "trous": [],
+   "alt": [
+    "vorschuss"
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Lohn › Abzüge (LohnabzuegeTab, paie — hors dissection)"
+   ],
+   "schritte": [
+    {
+     "geste": "antraege.vorschussEntscheiden",
+     "profil": "lohn",
+     "ecran": "Dispo › Anträge › Vorschüsse",
+     "auto": "Lohn — à disséquer après décision de la Chefin",
+     "teile": [
+      [
+       "antraege.vorschussAbziehen"
+      ],
+      [
+       "antraege.abzugStornieren"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D4.antraege.vorschussStellen",
+   "titre_de": "Vorschuss beantragen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "formulaire Vorschuss du Mitarbeiter",
+    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:509"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "paie — à disséquer après décision de la Chefin"
+   },
+   "domaene": "lohn",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien : la paie n'a pas de domaine",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "antrag_neu",
+     "ou": "src/modules/antraege/repository.js:439",
+     "soll": false
+    }
+   ],
+   "endSignal": "statut « beantragt » (src/modules/antraege/repository.js:409)",
+   "schutz": [],
+   "trous": [],
+   "alt": [
+    "vorschuss"
+   ],
+   "weiter": [
+    "D4.antraege.vorschuss"
+   ],
+   "weiter_extern": [],
+   "schritte": [
+    {
+     "geste": "antraege.antragStellen",
+     "profil": "mitarbeiter",
+     "ecran": "MA-App › Anträge › Vorschuss",
+     "auto": "Lohn — à disséquer après décision de la Chefin"
+    }
+   ]
+  },
+  {
+   "id": "D4.antraege.checkin",
+   "titre_de": "Check-in und Status am Schichttag",
+   "ereignis": {
+    "art": "frist",
+    "quoi": "début de la Schicht au plan (schicht von)",
+    "ou": "supabase/migrations/20261214140100_autopilot_terrain_lot2.sql:283"
+   },
+   "erkennung": {
+    "heute": "supabase/migrations/20261214140100_autopilot_terrain_lot2.sql:311 (rappel ma_checkin_erinnerung 15 min après le début, sous autopilot terrain niveau ≥ 1)",
+    "brancher": "rien de plus côté détection ; manque le lien check-in KV ↔ ma_checkin_status (deux magasins)"
+   },
+   "domaene": "terrain",
+   "regler": {
+    "wo": [
+     "supabase/migrations/20261214140100_autopilot_terrain_lot2.sql:283 (checkin_ma noetig 1)",
+     "supabase/migrations/20261214140100_autopilot_terrain_lot2.sql:323 (checkin_sakra noetig 1)",
+     "supabase/migrations/20261214140100_autopilot_terrain_lot2.sql:379 (feierabend_ma)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre (domaine terrain) pour les rappels ; la note de ponctualité part dans notation sans niveau",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "ma_checkin_erinnerung",
+     "ou": "supabase/migrations/20261214140100_autopilot_terrain_lot2.sql:311",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "ma_checkin_fehlt",
+     "ou": "supabase/migrations/20261214140100_autopilot_terrain_lot2.sql:352",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "ma_feierabend_erinnerung",
+     "ou": "supabase/migrations/20261214140100_autopilot_terrain_lot2.sql:397",
+     "soll": false
+    }
+   ],
+   "endSignal": "check-in écrit (src/modules/antraege/repository.js:1601) et ma_checkin_status.vor_ort_am (RPC ma_status_melden)",
+   "schutz": [
+    {
+     "ou": "supabase/migrations/20261214140000_autopilot_terrain.sql:145",
+     "plafond": "glocken_pro_lauf 10 / empfaenger_tag 3 / aktionen 25",
+     "quoi": "anti-spam des rappels terrain"
+    }
+   ],
+   "trous": [
+    "Deux magasins pour le même fait : le check-in KV (state:sonstige_antraege) et ma_checkin_status ; le rappel serveur lit seulement ma_checkin_status — brancher l'un sur l'autre"
+   ],
+   "alt": [
+    "wochenplan_bestaetigung"
+   ],
+   "weiter": [
+    "D4.antraege.checkinKorrigieren"
+   ],
+   "weiter_extern": [
+    "notation : proposition de note de ponctualité (notationRepository.puenktlichkeitBuchen) tranchée par l'Einsatzleitung",
+    "StatusHeute de l'Einsatzleitung (lecture ma_status_lesen)"
+   ],
+   "schritte": [
+    {
+     "geste": "antraege.checkinBuchen",
+     "profil": "mitarbeiter",
+     "ecran": "MA-App › Anträge › Check-in",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "début de Schicht (supabase/migrations/20261214140100_autopilot_terrain_lot2.sql:283), statut ma_checkin_status",
+      "schwelle": "Schicht commencée depuis 15 min sans « vor Ort »",
+      "sichtbar": "cloche ma_checkin_erinnerung au MA, puis ma_checkin_fehlt au Sakra / à l'Einsatzleitung",
+      "zurueck": "checkinKorrigieren (src/modules/antraege/repository.js:1660)"
+     },
+     "stufen": {
+      "1": "rappel au MA « Bist du vor Ort? »",
+      "2": "après 45 min, prévenir le Sakra ou l'Einsatzleitung",
+      "3": "check-in préparé, confirmé par le MA",
+      "4": "jamais seul : présence physique",
+      "5": "apprendre les retards habituels par chantier"
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261214140100_autopilot_terrain_lot2.sql:311",
+      "2": "supabase/migrations/20261214140100_autopilot_terrain_lot2.sql:352",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "Regler ohne Wirkung (nicht gelesen ; sans objet (présence))",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    },
+    {
+     "geste": "antraege.statusMelden",
+     "profil": "mitarbeiter",
+     "ecran": "MA-App › Check-in › Dein Status",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "fin de Schicht au plan, ma_checkin_status.feierabend_am (supabase/migrations/20261214140100_autopilot_terrain_lot2.sql:375)",
+      "schwelle": "Schicht finie, vor Ort sans Feierabend",
+      "sichtbar": "cloche ma_feierabend_erinnerung",
+      "zurueck": "fehlt (pas de porte pour annuler un statut)"
+     },
+     "stufen": {
+      "1": "rappel « Feierabend melden »",
+      "2": "proposer Feierabend à l'heure de fin",
+      "3": "Feierabend après tap",
+      "4": "jamais seul",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261214140100_autopilot_terrain_lot2.sql:397",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "Regler ohne Wirkung (nicht gelesen)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.antraege.checkinKorrigieren",
+   "titre_de": "Check-in korrigieren",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "l'Einsatzleitung ouvre « Check-in korrigieren » dans le protocole",
+    "ou": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:417"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "comparer le check-in KV (am) à ma_checkin_status.vor_ort_am horodaté serveur : un écart > 10 min propose la correction"
+   },
+   "domaene": "terrain",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "checkin_korrigiert",
+     "ou": "src/modules/antraege/repository.js:1734",
+     "soll": false
+    }
+   ],
+   "endSignal": "check-in corrigé + note reposée (src/modules/antraege/repository.js:1704, 1721)",
+   "schutz": [],
+   "trous": [],
+   "alt": [],
+   "weiter": [],
+   "weiter_extern": [
+    "notation : point de ponctualité retiré et reposé"
+   ],
+   "schritte": [
+    {
+     "geste": "antraege.checkinKorrigieren",
+     "profil": "einsatzleiter",
+     "ecran": "Dispo › Anträge › Check-in-Protokoll",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:82)",
+      "schwelle": "écart > 10 min entre les deux horodatages du même pointage",
+      "sichtbar": "cloche checkin_korrigiert au MA, Verlauf",
+      "zurueck": "nouvelle correction (même porte)"
+     },
+     "stufen": {
+      "1": "signaler l'écart",
+      "2": "proposer l'heure serveur",
+      "3": "correction après Ja",
+      "4": "correction seule hors mois clos, Einspruch 24 h",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "Regler ohne Wirkung (nicht gelesen)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.arbeitsunfall.melden",
+   "titre_de": "Arbeitsunfall melden",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "le MA ouvre Problem melden › Arbeitsunfall",
+    "ou": "src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx:31"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucune détection : une Krankmeldung cochée « Arbeitsunfall » sans déclaration (KrankUnfallFeld, liste vide) devrait rappeler au MA de déclarer"
+   },
+   "domaene": "verw",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "propre : le Verbandbuch démarre sur la cloche arbeitsunfall, sans niveau",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "arbeitsunfall (verwaltung, einsatzleiter)",
+     "ou": "src/modules/arbeitsunfall/repository.js:53",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "arbeitsunfall_gemeldet",
+     "ou": "src/modules/arbeitsunfall/repository.js:55",
+     "soll": false
+    }
+   ],
+   "endSignal": "ligne arbeitsunfaelle insérée (supabase/migrations/20261113432240_t01_arbeitsunfall_verbandbuch.sql:174)",
+   "schutz": [],
+   "alt": [
+    "arbeitsunfall"
+   ],
+   "trous": [
+    "La cloche à l'Einsatzleitung (« bitte Einsatz prüfen », logic.js:68) ne mène à aucun geste de remplacement : brancher le Planungsassistent sur la Schicht suivante du MA quand arbeitsunfaehig = ja"
+   ],
+   "weiter": [
+    "D4.arbeitsunfall.verbandbuch"
+   ],
+   "weiter_extern": [
+    "Einsatzleitung › Plan (cloche « bitte Einsatz prüfen »)",
+    "QM › Abweichungen et Fuhrpark › Ereignisse sous zwilling:q5_t7_1213"
+   ],
+   "schritte": [
+    {
+     "geste": "arbeitsunfall.unfallMelden",
+     "profil": "mitarbeiter",
+     "ecran": "MA-App › Problem melden › Arbeitsunfall",
+     "teile": [
+      [
+       "arbeitsunfall.unfallNachholen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "Krankmeldung avec case Arbeitsunfall (src/modules/arbeitsunfall/components/KrankUnfallFeld.jsx:20), déclarations du MA (arbeitsunfaelle_eigene)",
+      "schwelle": "Krankmeldung « Arbeitsunfall » sans déclaration",
+      "sichtbar": "rappel au MA",
+      "zurueck": "fehlt (aucune porte pour retirer une déclaration posée)"
+     },
+     "stufen": {
+      "1": "rappeler au MA de déclarer l'accident",
+      "2": "ouvrir la feuille préremplie (date, Baustelle du jour)",
+      "3": "envoi après tap",
+      "4": "jamais seul : déclaration légale personnelle",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "Regler ohne Wirkung (nicht gelesen ; sans objet)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    },
+    {
+     "geste": "arbeitsunfall.krankVerknuepfen",
+     "profil": "mitarbeiter",
+     "ecran": "MA-App › Krankmeldung",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "déclarations du MA (src/modules/arbeitsunfall/repository.js:74)",
+      "schwelle": "une seule déclaration des 3 derniers jours",
+      "sichtbar": "case pré-cochée sur la Krankmeldung",
+      "zurueck": "fehlt (pas de déliaison)"
+     },
+     "stufen": {
+      "1": "signaler qu'une déclaration existe",
+      "2": "présélectionner la déclaration",
+      "3": "lien après envoi de la Krankmeldung",
+      "4": "lien seul quand il n'y a qu'une déclaration récente",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen)",
+      "2": "src/modules/arbeitsunfall/components/KrankUnfallFeld.jsx:21 (présélection de la première, sans niveau)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "Regler ohne Wirkung (nicht gelesen)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.arbeitsunfall.verbandbuch",
+   "titre_de": "Verbandbuch führen und BG-Unfallanzeige fristgerecht entscheiden",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "cloche arbeitsunfall à dispo:verwaltung ; échéance BG jour+3",
+    "ou": "src/modules/arbeitsunfall/logic.js:66"
+   },
+   "erkennung": {
+    "heute": "supabase/migrations/20261213200200_n3_bg_frist.sql:87 (cron n3-bg-frist 06:17, n3_bg_frist_ticken)",
+    "brancher": "rien : la frist est détectée sous business:bg_unfallanzeige_frist_1213"
+   },
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "supabase/migrations/20261213200200_n3_bg_frist.sql:39 (clé business:bg_unfallanzeige_frist_1213)",
+     "src/modules/arbeitsunfall/nkAuto.js:21 (arbeitsunfall:nk_auto_1130)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "propre : la Nichtkonformität part seule derrière sa clé, sans niveau",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "arbeitsunfall_bg_frist (verwaltung, chefin à J+3)",
+     "ou": "supabase/migrations/20261213200200_n3_bg_frist.sql:65",
+     "soll": false
+    }
+   ],
+   "endSignal": "arbeitsunfaelle.bg_anzeige posé (supabase/migrations/20261130160200_arbeitsunfall_bearbeitung.sql:108)",
+   "schutz": [],
+   "alt": [
+    "arbeitsunfall"
+   ],
+   "trous": [
+    "Aucun profil ne voit l'Ausfallzeit pour la paie : la suite Lohn n'est déclenchée par rien (Lohn — à disséquer après décision de la Chefin)"
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "QM : évaluer la Nichtkonformität ouverte (lib/audit/nichtkonformitaeten.js)",
+    "Lohn : Ausfallzeit (paie, hors dissection)"
+   ],
+   "schritte": [
+    {
+     "geste": "arbeitsunfall.verbandbuchBearbeiten",
+     "profil": "verwaltung",
+     "ecran": "Verwaltung › medizinisch › Verbandbuch",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "arbeitsunfaelle.arbeitsunfaehig, bg_anzeige, unfall_am (supabase/migrations/20261213200200_n3_bg_frist.sql:48)",
+      "schwelle": "AU = ja et aucune décision BG à J+3",
+      "sichtbar": "cloche arbeitsunfall_bg_frist à la Verwaltung puis à la GF",
+      "zurueck": "verbandbuch_bearbeiten accepte erstattet après nicht_noetig (src/modules/arbeitsunfall/components/Verbandbuch.jsx:70)"
+     },
+     "stufen": {
+      "1": "cloche BG-Frist à la Verwaltung, puis à la GF à J+3",
+      "2": "fait au cockpit (bgFristListe)",
+      "3": "marque « bearbeitet » préparée, posée après Ja",
+      "4": "jamais seul : la BG-Anzeige est un acte légal hors app",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261213200200_n3_bg_frist.sql:68 (sous business:bg_unfallanzeige_frist_1213, aucun niveau lu)",
+      "2": "src/hooks/useC2Quellen.js:130 (sous la même clé, aucun niveau lu)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "Regler ohne Wirkung (nicht gelesen ; sans objet)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    },
+    {
+     "geste": "arbeitsunfall.nkErfassen",
+     "profil": "verwaltung",
+     "ecran": "aucun (suite)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/arbeitsunfall/nkAuto.js:41 nkNachBearbeitung (sous arbeitsunfall:nk_auto_1130)",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "ligne du Verbandbuch traitée (src/modules/arbeitsunfall/components/Verbandbuch.jsx:17)",
+      "schwelle": "AU = ja ou BG erstattet",
+      "sichtbar": "dossier au registre des NK (aucune cloche)",
+      "zurueck": "fehlt (dossier NK à clore dans le registre)"
+     },
+     "stufen": {
+      "1": "signaler à la QM",
+      "2": "proposer le dossier",
+      "3": "ouvrir après Ja",
+      "4": "ouvrir seul (aujourd'hui, sous clé)",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "src/modules/arbeitsunfall/nkAuto.js:47 (sous la clé, aucun niveau lu)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.zeitMeldung.nachmelden",
+   "titre_de": "Nicht geplanten Arbeitstag nachmelden",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "le MA a travaillé un jour absent du plan",
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:385"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucune détection : un check-in (ma_checkin_status) ou un Ist saisi par le Sakra sans Schicht au plan devrait proposer la Nachmeldung"
+   },
+   "domaene": "plan",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre : geste humain seul",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "Antrag nachmeldung → dispo:einsatzleiter",
+     "ou": "src/modules/zeitMeldung/logic.js:43",
+     "soll": false
+    }
+   ],
+   "endSignal": "Antrag nachmeldung dans state:antraege",
+   "schutz": [],
+   "alt": [],
+   "trous": [
+    "Aucune détection d'un jour travaillé hors plan (check-in sans Schicht)"
+   ],
+   "weiter": [
+    "D4.zeitMeldung.folge"
+   ],
+   "weiter_extern": [
+    "Dispo › Anträge : décision (autre lot)"
+   ],
+   "schritte": [
+    {
+     "geste": "zeitMeldung.nachmelden",
+     "profil": "mitarbeiter",
+     "ecran": "MA-App › Stunden › Tag nachmelden",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "check-in du jour (ma_checkin_status) sans Schicht au plan",
+      "schwelle": "présence enregistrée sans Schicht",
+      "sichtbar": "rappel au MA avec feuille préremplie",
+      "zurueck": "le MA retire sa demande (statut zurückgezogen, logic.js:125)"
+     },
+     "stufen": {
+      "1": "rappeler au MA de déclarer le jour",
+      "2": "feuille préremplie (date, Baustelle)",
+      "3": "envoi après tap",
+      "4": "jamais seul : déclaration du MA",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen)",
+      "2": "src/modules/zeitMeldung/ZeitMeldung.jsx:17 (vorschlag prérempli, sans niveau)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "Regler ohne Wirkung (nicht gelesen ; sans objet)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.zeitMeldung.reklamieren",
+   "titre_de": "Stunden reklamieren",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "le MA conteste une ligne de ses heures",
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:386"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "rien : contestation personnelle"
+   },
+   "domaene": "lohn",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien : la paie n'a pas de domaine",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "Antrag reklamation → dispo:lohn",
+     "ou": "src/modules/zeitMeldung/logic.js:44",
+     "soll": false
+    }
+   ],
+   "endSignal": "Antrag reklamation dans state:antraege",
+   "schutz": [],
+   "alt": [],
+   "trous": [
+    "Suite Lohn (correction) à disséquer après décision de la Chefin"
+   ],
+   "weiter": [
+    "D4.zeitMeldung.folge"
+   ],
+   "weiter_extern": [
+    "Lohn : décision et correction (paie, hors dissection)"
+   ],
+   "schritte": [
+    {
+     "geste": "zeitMeldung.reklamieren",
+     "profil": "mitarbeiter",
+     "ecran": "MA-App › Stunden › Reklamieren",
+     "auto": "Lohn — à disséquer après décision de la Chefin"
+    }
+   ]
+  },
+  {
+   "id": "D4.zeitMeldung.folge",
+   "titre_de": "Folge einer genehmigten Nachmeldung bis zur Ist-Zeit",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "Antrag nachmeldung/reklamation passé à genehmigt",
+    "ou": "src/modules/abwesenheit/wirkung.js:306"
+   },
+   "erkennung": {
+    "heute": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:39 (minuterie 5 min, écran Dispo ouvert)",
+    "brancher": "déplacer la vérification Ist ↔ Antrag côté serveur (cron), pour ne plus dépendre d'un écran ouvert"
+   },
+   "domaene": "plan",
+   "regler": {
+    "wo": [
+     "src/modules/zeitMeldung/folge.js:27 (clé zeit:meldung_folge_1130)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "la tâche part seule derrière sa clé à la décision, sans niveau",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "zeit_meldung_folge (dispo:einsatzleiter / dispo:lohn)",
+     "ou": "src/modules/zeitMeldung/folge.js:119",
+     "soll": false
+    }
+   ],
+   "endSignal": "folge.erledigtAm posé sur l'Antrag et tâche retirée (src/modules/zeitMeldung/folge.js:137)",
+   "schutz": [],
+   "alt": [],
+   "trous": [
+    "Sans écran Dispo ouvert chez un profil porteur, rien ne clôt la suite",
+    "Reklamation : la correction est paie (Lohn — à disséquer après décision de la Chefin)"
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Plan / Zeiterfassung : saisir la Schicht et l'Ist (autre lot)"
+   ],
+   "schritte": [
+    {
+     "geste": "zeitMeldung.folgeAufgabe",
+     "profil": "einsatzleiter",
+     "ecran": "aucun (suite de la décision)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/zeitMeldung/folge.js:119 (à la décision, sous zeit:meldung_folge_1130)",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "statut de l'Antrag avant/après décision",
+      "schwelle": "passage à genehmigt",
+      "sichtbar": "cloche « Ist-Zeit erfassen »",
+      "zurueck": "src/modules/zeitMeldung/folge.js:120 (retrait à l'annulation de l'accord)"
+     },
+     "stufen": {
+      "1": "cloche tâche",
+      "2": "tâche avec lien vers la semaine",
+      "3": "Schicht préparée au plan, posée après Ja",
+      "4": "Schicht posée seule",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zeitMeldung/folge.js:119 (sous la clé, aucun niveau lu)",
+      "2": "src/modules/zeitMeldung/folge.js:66 (ziel durchfuehrung + weekTag)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "Regler ohne Wirkung (nicht gelesen)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    },
+    {
+     "geste": "zeitMeldung.folgeErledigen",
+     "profil": "einsatzleiter",
+     "ecran": "aucun (sentinelle)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/zeitMeldung/folge.js:135 folgeLauf (FolgeWaechter.jsx:33)",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "state:zeitbefunde du jour (src/modules/zeitMeldung/folge.js:93)",
+      "schwelle": "Ist saisie (ou correction postérieure)",
+      "sichtbar": "Antrag « erledigt » chez le MA",
+      "zurueck": "fehlt (aucune porte pour retirer la marque)"
+     },
+     "stufen": {
+      "1": "signaler que l'Ist existe",
+      "2": "proposer la clôture",
+      "3": "clore après Ja",
+      "4": "clore seul (aujourd'hui)",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "src/modules/zeitMeldung/folge.js:135 (sous la clé, aucun niveau lu)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.pflichten.deckung",
+   "titre_de": "Pflichten-Deckung eines Mitarbeiters melden",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "ouverture du dossier Mitarbeiter en Verwaltung",
+    "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1301"
+   },
+   "erkennung": {
+    "heute": "src/modules/pflichten/components/PflichtenDeckung.jsx:132 (au rendu du dossier)",
+    "brancher": "veille de fond (cron) sur les Nachweise expirés, sans attendre qu'un dossier soit ouvert"
+   },
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "src/modules/pflichten/pflichtenDeckungSinn1214.js:29 (clé concept:lv_waechter_1214)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "le constat part seul au rendu derrière sa clé, sans niveau",
+   "signal_aus": [
+    {
+     "art": "befund",
+     "typ": "pflichten_deckung (inhaber verwaltung)",
+     "ou": "src/modules/pflichten/pflichtenDeckungSinn1214.js:42",
+     "soll": false
+    }
+   ],
+   "endSignal": "constat ouvert ou fermé chez l'assistant (émetteur pflichten_<hash>)",
+   "schutz": [],
+   "alt": [],
+   "trous": [
+    "Le constat ne naît qu'à l'ouverture du dossier : un Nachweis expiré d'un MA dont personne n'ouvre le dossier reste muet"
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Verwaltung : Nachweis hinzufügen (VerwaltungBereich.jsx:1306, autre lot)"
+   ],
+   "schritte": [
+    {
+     "geste": "pflichten.deckungMelden",
+     "profil": "verwaltung",
+     "ecran": "Verwaltung › Mitarbeiter-Akte",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/pflichten/components/PflichtenDeckung.jsx:132 useSinnMelden",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "deckungenVon (src/lib/pflichten/deckung.js)",
+      "schwelle": "≥ 1 obligation non couverte",
+      "sichtbar": "constat Pflichten-Deckung, rot si sperrend",
+      "zurueck": "le serveur ferme le constat quand la liste est vide"
+     },
+     "stufen": {
+      "1": "constat à la Verwaltung",
+      "2": "proposer le type de Nachweis manquant",
+      "3": "demande de pièce au MA après Ja",
+      "4": "demande envoyée seule",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/pflichten/components/PflichtenDeckung.jsx:132 (sous la clé, aucun niveau lu)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "Regler ohne Wirkung (nicht gelesen)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
+  }
+ ],
+ "techniques": [
+  {
+   "id": "antraege.melde",
+   "appels": [
+    "src/modules/antraege/repository.js:118"
+   ],
+   "raison": "mécanisme partagé : notificationsRepository.sende best-effort, appelé par chaque geste pour ses cloches"
+  },
+  {
+   "id": "antraege.glockenZurueck",
+   "appels": [
+    "src/modules/antraege/repository.js:120"
+   ],
+   "raison": "mécanisme partagé : retrait des cloches d'un cycle (zurueckziehenAlle en un appel)"
+  },
+  {
+   "id": "antraege.demoSeed",
+   "appels": [
+    "src/modules/antraege/repository.js:1834"
+   ],
+   "raison": "semis démo de state:sonstige_antraege (src/legacy/App.jsx:1475 et :3011, mode démo seulement)"
+  },
+  {
+   "id": "arbeitsunfall.warteschlange",
+   "appels": [
+    "src/modules/arbeitsunfall/warteschlange.js:33",
+    "src/modules/arbeitsunfall/warteschlange.js:41",
+    "src/modules/arbeitsunfall/warteschlange.js:43",
+    "src/modules/arbeitsunfall/warteschlange.js:53",
+    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:96",
+    "src/modules/arbeitsunfall/repository.js:72"
+   ],
+   "raison": "brouillon local hors ligne (localStorage, clé par uid) : mise en file, retrait après envoi, marque d'erreur, « Verwerfen » par le MA"
+  }
+ ],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/modules/anforderungen/components/MaFuerDich.jsx:90",
+    "src/modules/anforderungen/components/MaFuerDich.jsx:104",
+    "src/modules/anforderungen/components/MaFuerDich.jsx:106"
+   ],
+   "raison": "Set.delete / delete d'objet en mémoire (verrou laufend, état sendet, cases haken) — aucune écriture"
+  },
+  {
+   "appels": [
+    "src/modules/anforderungen/tauschRepository.js:64"
+   ],
+   "raison": "helper rpc de la voie team_tausch_* archivée : vorschlagen/antworten/zurueckziehen/entscheiden n'ont aucun appelant (l.87-90), lesen ne fait plus d'appel"
+  },
+  {
+   "appels": [
+    "src/modules/antraege/checkinStatus.js:71",
+    "src/modules/antraege/hooks.js:23"
+   ],
+   "raison": "lectures : RPC ma_status_lesen ; requête de la corbeille (papierkorb)"
+  },
+  {
+   "appels": [
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:72"
+   ],
+   "raison": "Set.delete en mémoire (verrou anti double appui)"
+  },
+  {
+   "appels": [
+    "src/modules/antraege/hooks.js:45",
+    "src/modules/antraege/repository.js:1259"
+   ],
+   "raison": "porte sans appelant : aucun écran n'appelle sa.antragLoeschen (git grep) — écriture morte, la corbeille ne se remplit jamais"
+  },
+  {
+   "appels": [
+    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:44",
+    "src/modules/arbeitsunfall/components/Verbandbuch.jsx:20"
+   ],
+   "raison": "lectures : file locale wartende ; RPC verbandbuch_lesen"
+  },
+  {
+   "appels": [
+    "src/modules/pflichten/components/PflichtenDeckung.jsx:281"
+   ],
+   "raison": "« Nachweis hinzufügen » appelle onNachweisAnlegen : l'hôte (VerwaltungBereich.jsx:1306) ouvre le formulaire, l'écriture est un geste Verwaltung d'un autre lot"
+  },
+  {
+   "appels": [
+    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:32"
+   ],
+   "raison": "lecture de state:zeitbefunde"
+  }
+ ],
+ "doutes": [
+  "Anforderungen : profil einsatzleiter retenu pour le côté Dispo parce que le droit serveur est le rôle 'disposition' tout entier (team_dispo_konto), sans domaine SCHREIB_BEREICHE.",
+  "Vorschuss rangé « Lohn — à disséquer » à chaque pas (décision, coupe, storno) : il ne fait qu'alimenter la paie ; seule la demande du MA est une écriture hors paie, et elle reste dans D4.antraege.tauschBeantragen pour le Tausch."
+ ],
+ "bugs": [
+  {
+   "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:345",
+   "quoi": "team_anforderung_antworten : un refus (ja=false) sur schicht_bestaetigen passe la ligne en 'erledigt' comme un oui ; aucune cloche à l'Absender."
+  },
+  {
+   "ou": "src/modules/antraege/repository.js:1246",
+   "quoi": "antragLoeschen n'a aucun appelant (seul hooks.js:45 l'expose) : la corbeille et antragWiederherstellen ne servent jamais."
+  },
+  {
+   "ou": "src/modules/autopilotPlanung/tauschAuto.js:21",
+   "quoi": "TAUSCH_AUTO_FREIGEGEBEN = false : l'inscription automatique du Tausch est lue sous niveau 4 mais coupée en dur."
+  },
+  {
+   "ou": "src/modules/antraege/repository.js:1601",
+   "quoi": "Le check-in écrit dans state:sonstige_antraege et le statut dans ma_checkin_status : deux vérités ; checkinKorrigieren ne corrige pas ma_checkin_status."
+  },
+  {
+   "ou": "src/modules/arbeitsunfall/nkAuto.js:47",
+   "quoi": "La Nichtkonformität ouverte automatiquement ne prévient personne (aucune cloche à la QM)."
+  },
+  {
+   "ou": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:39",
+   "quoi": "La clôture d'une Nachmeldung/Reklamation accordée n'a lieu que si un profil porteur garde l'écran Dispo ouvert."
+  }
+ ],
+ "manques": [
+  {
+   "ort": "src/modules/arbeitsunfall/repository.js:76",
+   "raison": "krankVerknuepfen → rpc() helper : écriture RPC non détectée par le grep (appel via rpc(name, args))"
+  },
+  {
+   "ort": "src/modules/arbeitsunfall/repository.js:80",
+   "raison": "bearbeiten → RPC verbandbuch_bearbeiten : écriture non détectée"
+  },
+  {
+   "ort": "src/modules/arbeitsunfall/nkAuto.js:47",
+   "raison": "r.erfassen(satz) : écriture de repository non détectée"
+  },
+  {
+   "ort": "src/modules/arbeitsunfall/foto.js:26",
+   "raison": "ablegen (anhangOderOhneNetz) : écriture de fichier non détectée"
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "un proposeur serveur dans autopilot_terrain_1214_takt qui pose team_anforderung_stellen selon autopilot_darf('terrain', n)"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "un proposeur serveur dans autopilot_terrain_1214_takt qui pose team_anforderung_stellen selon autopilot_darf('terrain', n)"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "un proposeur serveur dans autopilot_terrain_1214_takt qui pose team_anforderung_stellen selon autopilot_darf('terrain', n)"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "un proposeur serveur dans autopilot_terrain_1214_takt qui pose team_anforderung_stellen selon autopilot_darf('terrain', n)"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "un proposeur serveur dans autopilot_terrain_1214_takt qui pose team_anforderung_stellen selon autopilot_darf('terrain', n)"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.anforderungen.fuerDichBeantworten",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.anforderungen.fuerDichBeantworten",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.anforderungen.fuerDichBeantworten",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.tauschBeantragen",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)"
+  },
+  {
+   "ablauf": "D4.antraege.tauschBeantragen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)"
+  },
+  {
+   "ablauf": "D4.antraege.tauschBeantragen",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)"
+  },
+  {
+   "ablauf": "D4.antraege.tauschBeantragen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)"
+  },
+  {
+   "ablauf": "D4.antraege.tauschBeantragen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)"
+  },
+  {
+   "ablauf": "D4.antraege.tauschBeantragen",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.tauschBeantragen",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.tauschBeantragen",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.tauschBeantragen",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.tauschBeantragen",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.tauschKollegeZusage",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.tauschKollegeZusage",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.tauschKollegeZusage",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.tauschKollegeZusage",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.tauschKollegeZusage",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.tauschEntscheiden",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.tauschEntscheiden",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.tauschEntscheiden",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.tauschEntscheiden",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.tauschEntscheiden",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.tauschEntscheiden",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "gelesen ohne Wirkung",
+   "brancher": "décision de la propriétaire puis TAUSCH_AUTO_FREIGEGEBEN = true (src/modules/autopilotPlanung/tauschAuto.js:21)"
+  },
+  {
+   "ablauf": "D4.antraege.tauschEntscheiden",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.antragKorrigieren",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.antragKorrigieren",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.antragKorrigieren",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.antragKorrigieren",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.antragKorrigieren",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.entfallenKaskade",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.entfallenKaskade",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.entfallenKaskade",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.checkin",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.checkin",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.checkin",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.checkin",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.checkin",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.checkin",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.checkin",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.checkinKorrigieren",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.checkinKorrigieren",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.checkinKorrigieren",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.checkinKorrigieren",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.antraege.checkinKorrigieren",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.melden",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.melden",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.melden",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.melden",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.melden",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.melden",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.melden",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.melden",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.melden",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.verbandbuch",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.verbandbuch",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.verbandbuch",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.verbandbuch",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.verbandbuch",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.verbandbuch",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.verbandbuch",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.nachmelden",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.nachmelden",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.nachmelden",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.nachmelden",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.folge",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.folge",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.folge",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.folge",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.folge",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.folge",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.folge",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.pflichten.deckung",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.pflichten.deckung",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.pflichten.deckung",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.pflichten.deckung",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  }
+ ],
+ "schutz": [
+  {
+   "ou": "src/modules/autopilotPlanung/tauschAuto.js:21",
+   "plafond": "Tausch auto 0",
+   "quoi": "TAUSCH_AUTO_FREIGEGEBEN = false"
+  }
+ ]
+}

@@ -1,0 +1,3188 @@
+{
+ "lot": "projekte2",
+ "fichiers": {
+  "src/modules/projekte/lvLose.js": {
+   "lignes": 277,
+   "tranches": [
+    [
+     1,
+     277,
+     "Logique PURE du suivi LV par Los : abrufStatus (Abruf compté seulement si RE écrite au registre ET bestaetigt dans state:rechnungzuordnung), losStand (positions Soll=LV+max(NT import, NT app genehmigt/abgerechnet), budget défalqué par la PAIRE LN+facture, Gutschrift négative), projektLvStand (seuil tracker.alarm sous Tracker AN, sinon lvSchwelle, défaut 0,25), nachtragMindestMenge/nachtragVorschlagAusLos (proposition chiffrée de Nachtrag : règle déjà écrite pour un niveau 2), lvAlarme (cloches lv-alarm:<pj>:<los>:<étage>:<rôle> à dispo:projektmanager + dispo:chefin, wichtig/kritisch, ziel view projekte). Aucune écriture : l'émission est dans LvWaechter (lot projekte1). Aucun niveau lu."
+    ]
+   ]
+  },
+  "src/modules/projekte/lvNachtragTuer.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "Garde contre le double Nachtrag d'un Los en alarme : laufenderLosNachtrag (statut erfasst/pruefung/eingereicht avec ref lv:<losId>) et laufenderLosNachtragFrisch qui relit state:nachtraege (sGet NACHTRAG_KEY) au moment du clic. Lecture seule ; c'est un garde-fou (schutz) du geste nachtragAusLosBeantragen."
+    ]
+   ]
+  },
+  "src/modules/projekte/lvVerbrauch1213.js": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     72,
+     "Règle PURE de l'alarme LV « Verbrauch » (clé business:lv_verbrauch_alarm_1213, AUS par défaut) : consommation = Σ des Abrufe saisis (+ geleistet sans LN si connu), Soll = LV + max(NT import, NT manuelle, NT app), stufe alarm ≤ seuil tracker (trackerParameter(p).alarm) ou erschoepft ; cloches lv-verbrauch:<pj>:<los>:<rôle> (préfixe propre) à dispo:projektmanager / dispo:chefin, wichtig ou kritisch. mitVerbrauch fusionne avec l'alarme payée. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/lvVerbrauchLauf1213.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Passage navigateur de la famille lv-verbrauch (appelé par LvWaechter.jsx:45 sous business:lv_verbrauch_alarm_1213) : si business:lv_alarm_server_1213 AN et waechter_uhr aktiv → rend la main au job serveur n3_lv_verbrauch_ticken (pg_cron 05:23 UTC) ; sinon sendeAlle des cloches nouvelles (l.19) et raeumeAuf de celles qui ne sont plus dues (l.20). Écriture de cloches automatique, sans niveau d'autonomie lu."
+    ]
+   ]
+  },
+  "src/modules/projekte/lvWaechterSinn1214.js": {
+   "lignes": 57,
+   "tranches": [
+    [
+     1,
+     57,
+     "Sens « lv_waechter » du jumeau (concept:lv_waechter_1214, AUS = null) : relit les cloches lv-alarm calculées (lvAlarme ou lvAlarmeTracker), en fait un constat par Los/étape (id los:<hash>:<stufe>, katalog_id 639043d34e, frist +7 j, schwere orange si kritisch, inhaber projektmanager/chefin). Remonté par useSinnMelden dans LvWaechter.jsx:31. Pas d'écriture directe ici (l'écriture du constat est dans zwillingZustand/assistenten)."
+    ]
+   ]
+  },
+  "src/modules/projekte/machbarkeitPaar1215.jsx": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "Deux composants d'affichage sous hotfix:machbarkeit_paar_1215 : UkNaechte1215 (logement nuit par nuit, nuits manquantes, lits vs personnes) et MaterialDoppelt1215 (lignes de matériel en double, bouton « Zeilen zusammenführen » qui rend la liste fusionnée à l'appelant via onZusammen — l'écriture est chez l'appelant MachbarkeitPanel, lot projekte1). Aucun appel d'écriture ici."
+    ]
+   ]
+  },
+  "src/modules/projekte/nachtrag.js": {
+   "lignes": 388,
+   "tranches": [
+    [
+     1,
+     200,
+     "Logique PURE du Nachtrag (§9.3) : nachtragErkennen = 8 détections réalisé vs convenu (Mehrstunden > 5 %, Personal, Verlängerung, Kundenänderung, Sondermaterial, Fahrzeug, Unterkunft, Leistung non prévue ; lohntSich ≥ 50 €) — détection jamais écrite ni sonnée ici ; circuit NACHTRAG_UEBERGANG erfasst→pruefung→eingereicht→genehmigt/abgelehnt→abgerechnet (+storniert), genehmigt→storniert sous projekte:nachtrag_storno ; nachtragUebergangFehler : genehmigt/abgelehnt/storno d'un genehmigt réservés à la GF (istGf), 0,00 € refusé sans motif ; betragCtVon lit euros ou centimes ; Erlös seulement si genehmigt/abgerechnet."
+    ],
+    [
+     200,
+     388,
+     "forecast (§9.4 : Rahmen = commande + NT genehmigt, marge sûre vs possible, NT ouverts = espoir) ; nachtragUebersicht : liegenGeblieben = erfasst/pruefung ≥ 14 j, genehmigt non abgerechnet ≥ 7 j (« seit N Tagen nicht abgerechnet ») — calculé pour l'écran seulement, aucune cloche ni Wächter (trou S-099 : le genehmigt n'est relayé à personne qui facture) ; projektForecast (P15 projekte:marge-ohne-erloes) ; nachtragZahlungFehler/Summe (projekte:nachtrag_zahlung) ; nachtragNachweis (dateien, einsaetze, lnIds). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/nachtragAutor.js": {
+   "lignes": 69,
+   "tranches": [
+    [
+     1,
+     69,
+     "Sous projekte:nachtrag_autor_glocke_1130 : nachtragAutorStempel lit la session (auth.getSession, id de compte, jamais un nom) et les profils (verlaufAkteur) au pas « eingereicht » ; nachtragAutorGlocke construit la cloche nachtrag_entschieden à konto:<id> (genehmigt = wichtig, abgelehnt = info) sauf si l'auteur est projektmanager. Pur : la cloche est envoyée par repository.js nachtragStatus (l.747)."
+    ]
+   ]
+  },
+  "src/modules/projekte/nachtragModell.js": {
+   "lignes": 403,
+   "tranches": [
+    [
+     1,
+     200,
+     "Modèle Nachtrag 1203 (projekte:nachtrag_modell_1203 ET projekt.nachtragModell) PUR en centimes : statuts Entwurf/Beantragt/Genehmigt/Abgelehnt/Storniert, n° NT-<Los>-NNN (D10), modellParameter dont nachfassenTage = projet, sinon Frist du Regler q1FristWirkt(« relance », « nachtrag », 14) (l.79, zwilling:q1_konzept_1213) — un réglage réellement lu, mais seulement pour marquer « überfällig/nachfassen » à l'écran ; modellRegister (prix figé dès Beantragt, alterTage, ueberfaellig) ; preiseFixFuer ; modellLn (statuts LN : leer, LN fehlt, doppelt, RE fehlt, bezahlt, RE offen) ; modellHandlung (JETZT / NACHFASSEN / EINPLANEN / BEOBACHTEN)."
+    ],
+    [
+     200,
+     403,
+     "modellLos : consommation (LN payés ou LN envoyés sous ln_stand_massgeblich_1211), Reichweite, erschöpft am, NT-Vorschlag = max(seuil ziel, besoin prévisionnel) (D7) — la quantité qu'une règle autonome pourrait demander ; KPI du Los (überfällig = Beantragt > nachfassenTage) ; handlungsbedarf ; modellMonate (courbe) ; nachtragModell/modellStand (pont trackerDaten, Frist du projet q1Portee l.364) ; modellSchritte (pas offerts ; genehmigt/abgelehnt = entscheiden GF) ; ntAntragZuNachtrag (Nachtrag écrit par nachtragErfassen). Import de fristenWirken en bas (l.403). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/nachtragModellSchirm.js": {
+   "lignes": 67,
+   "tranches": [
+    [
+     1,
+     67,
+     "Aides des écrans du modèle : lvRechnungenLesen (sGet state:rechnreg, rechnungzuordnung, nachtraege — lecture), lvImportieren (xlsx → lvAusWorkbook → speichern(patch) fourni par l'appelant : l'écriture state:projekte est chez NachtragModellPanel/LvLosePanel, lot projekte1 ; refus → pas de « importiert »), fuerSchirm (marquage rouge/ocre), modellNachtraege (n° NT). Aucun appel d'écriture propre."
+    ]
+   ]
+  },
+  "src/modules/projekte/nachtragNummer.js": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Numéro d'un Nachtrag neuf demandé au serveur : nachtragNrVergeben → nummerZiehen({domaene:'nachtrag', bereich: projektId, boden, anfrage}) (RPC nummer_ziehen, 20261111107000, écriture du compteur — invisible pour l'extracteur) ; repli local naechsteNachtragNr si interrupteur AUS / hors ligne ; une anfrage UUID par geste pour le rejeu. Appelé par repository.nachtragErfassen."
+    ]
+   ]
+  },
+  "src/modules/projekte/nachtragPremium1213.js": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Clé de rendu projekte:nachtrag_premium_1213 (schalterAn) : mise en page seule du Nachtrag-Modell, aucun calcul ni écriture, aucun niveau."
+    ]
+   ]
+  },
+  "src/modules/projekte/nachtragTerrain.js": {
+   "lignes": 155,
+   "tranches": [
+    [
+     1,
+     155,
+     "Logique PURE du Nachtrag terrain (projekte:nachtrag_terrain_1208) : droit étroit nachtrag_nachweis (darfNachweisTerrain = nachtrag OU nachtrag_nachweis) ; NACHWEIS_FELDER (dateien, einsaetze, lnIds, mehrleistungBestaetigt) ; Mehrleistung (state:mehrleistungen) sans aucun champ d'argent (mehrleistungFehler/Bauen, ≤ 6 photos) ; offeneMehrleistungen (statut gemeldet = à reprendre) ; nachtragAusMehrleistung (betrag 0, clientRequestId ml:<id>) ; cloches mehrleistung_gemeldet (wichtig) et mehrleistung_bestaetigt (info) à dispo:projektmanager ; nachweisVereinen (union) et nachweisAenderungFehler (listes qui ne font que grandir, confirmation une fois). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/nachtragTerrainRepository.js": {
+   "lignes": 134,
+   "tranches": [
+    [
+     1,
+     134,
+     "Les quatre portes du terrain, sous la clé (sinon TERRAIN_AUS) et torWache : mehrleistungMelden (l.46 : sSeriell/sSet state:mehrleistungen, dédoublonnage clientRequestId, Verlauf mehrleistung_gemeldet, cloche sendeAlle l.40 → dispo:projektmanager) ; mehrleistungUebernehmen (l.67 : droit nachtrag seul, statut uebernommen + nachtragId, refus si déjà relié à un autre Nachtrag, Verlauf, aucune cloche) ; nachtragNachweisErgaenzen (l.90 : union des Nachweise sur state:nachtraege, Verlauf nachtrag_nachweis_ergaenzt, aucune cloche) ; mehrleistungBestaetigen (l.115 : une fois, Verlauf + cloche mehrleistung_bestaetigt). Aucun niveau d'autonomie lu ; invalidation ['projekte']."
+    ]
+   ]
+  },
+  "src/modules/projekte/ntAntrag.js": {
+   "lignes": 140,
+   "tranches": [
+    [
+     1,
+     140,
+     "NT-Antrag PUR d'un Los (projekte:nachtrag_tracker) : ntEingabe (vide → Vorschlag, 0 → refus, négatif → erreur), ntAntragDatum (date figée au 1er PDF, sinon provisoire), ntAntrag (Vorschlag J = max(NT-Vorschlag R, NT-Bedarf W), Antrag L = saisie sinon J, montants, MwSt, budget neu, fertig) — la règle complète d'un Antrag automatique existe déjà ; ntAntragPositionen (L > 0) ; ntAntragEingang (pont du losTracker). Ne lit ni n'écrit rien."
+    ]
+   ]
+  },
+  "src/modules/projekte/ohneLvPosition1213.js": {
+   "lignes": 38,
+   "tranches": [
+    [
+     1,
+     38,
+     "Règle PURE « heures sans position au LV » (business:stunden_ohne_lv_position_1213) : pour chaque projet actif, candidats nachtragKandidaten de type funktion_fremd avec heures > 0 → fait ohne-lv:<projekt>:<fonction> « N h geleistet — keine LV-Position (Nachtrag prüfen) ». Lu par useC2Quellen.js:131 et la règle n3 stunden_ohne_lv de src/lib/entscheidungen.js:1751 (Mein Zwilling / Entscheidungen) : détection branchée, signal sans écriture ici."
+    ]
+   ]
+  },
+  "src/modules/projekte/pjBereiche.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "Constantes des Bereiche du module Projekte (Projekte & Nachträge, Baustellen-Register, Preiskatalog) et ajout de l'onglet « Dokumentation » sous projekte:dokumentation_1214 (pjDokuEinstieg). Navigation pure, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/pjKopf.js": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "Titre de la barre du haut et fil d'Ariane selon le Bereich ouvert de Projekte (pjBereichKopf, pjSchirmTeil) ; vue cockpit sous nav:ordnung_premium_1214. Affichage seul, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/projektDetailStil.js": {
+   "lignes": 88,
+   "tranches": [
+    [
+     1,
+     88,
+     "CSS du détail projet (tuiles, LN-Modus verrouillé sans sonder.vollzugriff, Machbarkeit, menu « … » en 390 px) et composants PjPlus / PjMehr (état local d'ouverture). Mise en page seule, aucune écriture ni niveau."
+    ]
+   ]
+  },
+  "src/modules/projekte/projektDoku1214.js": {
+   "lignes": 411,
+   "tranches": [
+    [
+     1,
+     210,
+     "Projekt-Dokumentation hebdomadaire (projekte:dokumentation_1214), logique PURE : KW ISO lundi→dimanche au jour de Berlin (kwVon, kwAusSchluessel, kwVorwoche = la semaine écoulée que « le bouton du lundi » documente — aucun cron ne la produit), dokuProjektListe, baustellenDesProjekts (un document par Los, sinon par Baustelle du plan), gehoertZurBaustelle ; dokuInhalt partie 1 : Personal (heures nettes du plan, jamais de paie), Abweichungen (Storno/Ausfall), Anmerkungen et Anweisungen des Schichten, Hinweis du Kasten, Material planifié. Aucune écriture."
+    ],
+    [
+     210,
+     411,
+     "dokuInhalt partie 2 : état LN par Schicht-Tag (state:ln), Bautagebuch, Nachträge du Los touchés dans la KW, sommes ; mitErgaenzung (texte ≤ 4000) ; zonenNorm (1–6 zones de signature, Baustellenkoordination par défaut) ; dokuStand (fassung vivante / ersetzt) ; dokuGabarit / dokuAkte / dokuDokument (PDF, seules les signatures dessinées) ; dokuRechte (écrire/signer = projekte OU nachtrag OU plan OU baustellen.write, miroir du serveur 42501) ; dokuAnsicht (signé = figé, sinon recalculé et « veraltet » si le plan a bougé). Le document hebdomadaire est un candidat évident à l'automatique (contenu entièrement calculé) mais rien ne le déclenche."
+    ]
+   ]
+  },
+  "src/modules/projekte/projektDokuRepository.js": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     61,
+     "Dépôt de la Projekt-Dokumentation : rufen() (l.42 supabase.rpc, refus DEMO, codes 55000/42501/55006/PT409/22023 traduits en allemand) partagé par lesen (projekt_doku_lesen), speichern (projekt_doku_speichern : Speichern / Neu erstellen avec ersetzt + grund) et unterschreiben (projekt_doku_unterschreiben : une zone, trait dessiné). Les gestes sont chez l'appelant ProjektDokumentation.jsx (lot projekte1)."
+    ]
+   ]
+  },
+  "src/modules/projekte/projektPremium.js": {
+   "lignes": 258,
+   "tranches": [
+    [
+     1,
+     158,
+     "Calcul PUR du rendu premium (projekte:premium_1208) : stundenDe/mengeDe (format allemand), lvAuftragswert (Σ Preis × Menge LV au centime), mitLvBudget (copie, jamais écrite), zeitAnteil, stundenStand (écart seulement si Ist > Soll ou prévision au prorata > Soll — signal visuel « prognose » sans cloche), nachtragSummen (genehmigt vs offen), sollStundenVon, lvDatenLaden (sGet state:rechnreg / rechnungzuordnung / nachtraege — lecture), pjpZahlen (abgerufen = LN + facture via projektLvStand). Aucune écriture."
+    ],
+    [
+     158,
+     258,
+     "Feuille CSS .pjp-* (cartes de la liste, tuiles du détail, sections LV & Lose, LV einstellen, Nachträge) en jetons de la maison ; aucune logique ni écriture, aucun niveau."
+    ]
+   ]
+  },
+  "src/modules/projekte/projektPremiumKarten.jsx": {
+   "lignes": 145,
+   "tranches": [
+    [
+     1,
+     145,
+     "Composants d'affichage premium : PjpZahl, stundenAnzeige (« über Soll » rouge, « Prognose > Soll » ocre), PjpKarte (carte d'un projet : Auftragswert, Abgerufen, Nachträge offen, Stunden ; puces « Budget überschritten », « 80 % erreicht », « Nachträge offen » — signaux d'écran seulement, aucune cloche), PjpKacheln, useLvDaten (useQuery LV_QK, lecture), PjpListe, PjpDetailKacheln. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/punktFolge.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "File PURE de gestes (punktFolge : chaque clic de coche joue après le précédent, l'échec de l'un n'arrête pas les suivants) et texte OK_OHNE_AKTE (« Erst Akte anlegen — dann abzeichnen »). Mécanisme partagé de la Checkliste ; aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/projekte/qmFreigabe.js": {
+   "lignes": 211,
+   "tranches": [
+    [
+     1,
+     211,
+     "Porte de la QM-Freigabe des modèles (state:qm_freigaben, seriellesRepository + torWache('qm_freigabe') l.210-211) : freigabeErteilen (l.143 : seule la version suivie KONTROLLE_INTERNE_VERSION, second appui sans réécriture, sSet l.154, Verlauf qm_freigabe_erteilt l.124 via spure, cloches info dispo:chefin/teamleiter/qm sauf l'auteur l.160-168) ; freigabeZurueckziehen (l.174 : motif obligatoire, delete de la clé, sSet l.189, Verlauf, cloches wichtig) ; cloches en tâche de fond ordonnée (imHintergrund, l.129-131, échec avalé). Les Kontrollbögen déjà préparés ne sont pas touchés : la nouvelle version vient de « Kontrollbogen vorbereiten » (nachfuehren). Aucun niveau lu."
+    ]
+   ]
+  },
+  "src/modules/projekte/repository.js": {
+   "lignes": 948,
+   "tranches": [
+    [
+     1,
+     240,
+     "Repository Projekte, partie Akte : akteZaehlerSchreiben (l.101-109 : compteur AKTE monté au carnet state:dokumentationen dans la file de sa clé, jamais en recul) et aktenRegisterSchreiben (l.121 : entrées dans state:akten, retraits annoncés) ; aktenRepository.setzen (l.159 : droit projekte jugé sur le profil de SESSION, second clic sans écriture, Verlauf akten_register_gesetzt l.166) ; punktGeprueft (l.208 : droit checkliste_abzeichnen, heure et personne posées ICI, reprise sans effacer l'aller, idempotent, Verlauf checkliste_punkt_geprueft l.239, volontairement SANS cloche). Appelants : src/modules/phasec/PhaseCSchirme.jsx:292 et :519."
+    ],
+    [
+     240,
+     500,
+     "Fin de punktGeprueft (cache patché) ; konsolidieren (l.257 : droit akte, numéro AKTE tiré au serveur akteKonsolidierenMitServer, rien d'écrit si ambigu — l'écran demande, Verlauf l.268) ; destinataires NACHTRAG_EINGEREICHT (chefin, statistiker) et ABRECHENBAR (lnb, projektmanager) ; invalidiere (abschlussWecken) et melde (l.292, sende best-effort) ; dédoublonnage 10 s ; anlegen (l.328 : state:projekte, Verlauf projekt_angelegt l.363, puis n3Emittieren(neuer_auftrag) l.365 vers le jumeau) ; aendern (l.381 : patch fonction de l'état relu, refus prix/Soll < 0, rien si identique, Verlauf projekt_geaendert l.400) ; loeschen (l.430 : motif obligatoire, Papierkorb annoncé l.451, Nachträge décidés archivés et non décidés retirés l.476, Verlauf l.479, retrait des cloches du Nachtrag sous projekte:nachtrag_glocken_1121 l.487)."
+    ],
+    [
+     500,
+     760,
+     "Machbarkeit : varianteSpeichern (l.511, variante tracée dans le projet, Verlauf, aucune cloche à la GF), varianteAnnehmen (l.545 : droit nachtrag_entscheiden, Verlauf, cloche wichtig machbarkeit_angenommen à dispo:teamleiter « Wochenplan noch nicht geändert » l.570), varianteVerwerfen (l.582 : motif, angenommen seulement par la GF, retrait de la cloche l.610) ; katalogSetzen (l.618, state:kundenkataloge, rien si identique) ; nachtragErfassen (l.636 : n° serveur nachtragNrVergeben, dédoublonnage 10 s + clientRequestId, positions LV, Verlauf nachtrag_erfasst, AUCUNE cloche) ; nachtragStatus (l.690 : transitions nachtragUebergangFehler, GF pour genehmigt/abgelehnt, une cause = un Nachtrag vivant, Rechnungs-Nr. obligatoire à abgerechnet, prix figés à eingereicht, Menge genehmigt ; cloches eingereicht → chefin/statistiker, entschieden → projektmanager (+ auteur), abrechenbar → lnb/projektmanager ; retrait des cloches périmées sous projekte:nachtrag_glocken_1121 l.747) ; mitWache torWache projekte / nachtrag (l.758)."
+    ],
+    [
+     760,
+     948,
+     "Import de zeilenTuer (state:akten au KERN) ; nachtragAendern (l.787 : seulement erfasst/pruefung, diff au verlauf, Verlauf nachtrag_geaendert, porte nachtrag l.824) ; nachtragAbrechnen (l.836 : genehmigt → abgerechnet avec Rechnungs-Nr., sous le droit ln l.844 — appelé par l'écran LN) ; antragDatumFestschreiben (l.855 : date du 1er PDF figée une fois sous projekte:nachtrag_tracker, Verlauf, porte nachtrag l.875) ; nachtragZahlung (l.885 : encaissement sur abgerechnet seulement, projekte:nachtrag_zahlung, porte nachtrag l.906) ; nachtragNachweisSetzen (l.917 : différence relue nachweisDifferenz, Verlauf, porte nachtrag l.937) ; B3_GLOCKEN_SCHALTER ; import n3Emittieren en bas. Aucun niveau d'autonomie lu dans tout le fichier."
+    ]
+   ]
+  },
+  "src/modules/projekte/sollLvGruppen1212.js": {
+   "lignes": 172,
+   "tranches": [
+    [
+     1,
+     172,
+     "Soll EFFECTIF tiré des groupes du LV (projekte:soll_lv_gruppen_1212), PUR et jamais écrit : LV_GRUPPEN (01.01 pool SA/SAS — 300 sort sous funktion:sas_infrago_1213 —, 01.02 pool SI/BÜP/HBÜP/HIB, 03.02 Zulage BAE), positionLesen (Σ mengeLV + mengeNT de tous les Lose, prix unique sinon null), sollLvGruppen (pool compté une fois, Soll saisi différent = « eigen », sinon « ohne » 0 h), sollGesamtLv, poolIst, sollKandidatenLv (candidats Nachtrag : pool dépassé sp:<gruppe>, Soll propre st:<code>, fonction hors LV ff:<code>) — détection prête, aucune écriture ni cloche ici."
+    ]
+   ]
+  },
+  "src/modules/projekte/sucheQuellen.js": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Sources de recherche du module (projekteSuchQuellen) : Projekte et Nachträge lus tels que ProjekteBereich les lit (champs, ligne, clé, ouverture). Lecture seule, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/wochenplanProjekte.js": {
+   "lignes": 13,
+   "tranches": [
+    [
+     1,
+     13,
+     "Liste des projets pour le Wochenplan (pastille, facette) : useQuery ['projekte','wochenplan'] → projekteRepository.liste() (l.7, lecture), staleTime 60 s. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/zeilenTuer.js": {
+   "lignes": 8,
+   "tranches": [
+    [
+     1,
+     8,
+     "Enregistre la porte de ligne de state:akten au KERN (listenTuerAnmelden domaine akten, RPC akten_zeilen_setzen, idFeld nummer) sous read_from[« schreib_zeile.akten »] = « ein » (AUS par défaut) : mécanisme de stockage, les écritures restent celles de aktenRepository (sSet)."
+    ]
+   ]
+  },
+  "src/modules/projekte/tracker.js": {
+   "lignes": 267,
+   "tranches": [
+    [
+     1,
+     267,
+     "Calcul PUR du Nachtrag-Tracker T51 (le tableur du propriétaire) : trackerParameter (alarm 25 %, warn 40 %, ziel 50 %, MwSt 19 %, toleranzEur 1 €), statusVon (Erschöpft – NT / Alarm – NT beantragen / Achtung / OK), lnStatusProjekt (LN fehlt, ⚠ Doppelt sur tout le projet sauf projekte:rechnung_mehrere_ln_1204, RE fehlt, Bezahlt si date ≤ heute, RE offen), losTracker (positions : Menge NT = manuelle + registre genehmigt, ntVorschlag = ziel × gesamt − rest en alarme, Reichweite, erschöpft am, ntBedarf jusqu'à l'Ende ; neutralisé sous zwilling:verlauf_ehrlich_1213 avec < PROJEKT_MINDEST_LN LN), KPI du Los, kachelText, projektTracker (Cockpit), monatsUebersicht (≤ 36 mois). Le statut « Alarm – NT beantragen » est la condition qu'une règle autonome lirait ; aucune écriture, aucun niveau."
+    ]
+   ]
+  },
+  "src/modules/projekte/trackerDaten.js": {
+   "lignes": 125,
+   "tranches": [
+    [
+     1,
+     125,
+     "Pont PUR app → tracker.js : trackerParam (W6), registerAusNachtraegen (Nachträge lv:<losId> → entwurf/beantragt/genehmigt/abgelehnt, Menge genehmigt E4), trackerProjekt (rechnungBrutto depuis state:rechnreg × (1 + MwSt), validiert depuis rechnungzuordnung, bezahltAm lu dans la Zuordnung sous rechnung:bezahlt_1130), trackerStand ; lnFeldPatch / lnZeileEntfernenPatch (patchs passés à la porte aendern par TrackerLos, lot projekte1 ; correction de ligne sous projekte:ln_zeile_korrigieren_1204) ; aides d'affichage. Commentaire l.31 périmé (toleranzEur est lu par tracker.js:77). Aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/projekte/trackerEinstellungen.js": {
+   "lignes": 189,
+   "tranches": [
+    [
+     1,
+     189,
+     "Parameter W6 du Tracker (projekte:nachtrag_tracker) PURS : trackerParameter (alarm = tracker.alarm, sinon lvSchwelle, sinon 25 % — ce seuil projet règle toutes les alarmes LV et la cloche lv-verbrauch : c'est un vrai réglage, par projet, qui agit), lvSchwelleVon, lvNetto, ntRegisterNetto, losBudget (E12 : écart NT manuel signalé), parameterFehler (0–100 %, alarm ≤ warn, dates), parameterPatch et lvZellePatch (patchs pour aendern, l'écriture est chez TrackerParameter/TrackerLv, lot projekte1), vertragZusammenfuehren, eingabenLesen. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/trackerSchalter1204.js": {
+   "lignes": 36,
+   "tranches": [
+    [
+     1,
+     36,
+     "Cinq clés AUS des corrections Tracker / LV & Lose (projekte:ln_menge_ab_null_1204, rechnung_mehrere_ln_1204, budget_bestellt_referenz_1204, lv_summe_tracker_1204, ln_zeile_korrigieren_1204) et lvSummeKopf (en-tête « Alle Lose » depuis le Cockpit). Lecteurs d'interrupteurs, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/trackerStatus.js": {
+   "lignes": 188,
+   "tranches": [
+    [
+     1,
+     188,
+     "Registre W3 du Tracker : correspondance déclarée app → tableur (erfasst/pruefung = Entwurf, eingereicht = Beantragt, genehmigt/abgerechnet = Genehmigt, storniert masqué), mengeGenehmigtVon (E4), verlaufTs / beantragtAmVon (antragDatum figé au 1er PDF), registerZeilen, uebersichtJeLos, registerFiltern, mengenGenehmigtAnwenden (appelé par repository.nachtragStatus au pas genehmigt : Menge ≥ 0 obligatoire par position), mengenFuerEntscheid, betragGenehmigtVorschau, losPflicht (E16). PUR, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/useLnStand.js": {
+   "lignes": 88,
+   "tranches": [
+    [
+     1,
+     88,
+     "Lecture des LN qui font foi (projekte:ln_stand_massgeblich_1211) : lnStandLesen (sGetStand state:dokumente — une lecture tombée est une erreur, jamais « aucun LN » — et journal ln_mail_versand / ln_mail_versand_ln via supabase.from(...).select, lecture seule, versandGelesen:false si illisible), useLnStandDaten (enabled seulement sous clé), lnStandFuer (mémo), lnIst / lnIstListe (Ist où les LN envoyés font foi). « Rien n'est écrit » (l.7) — vérifié."
+    ]
+   ]
+  }
+ },
+ "gestes": [
+  {
+   "id": "projekte.lvVerbrauchGlocke",
+   "titre_de": "LV-Verbrauch-Glocke senden und aufräumen (geleistet + LN + offene RE ≥ Schwelle)",
+   "fichier_ligne": "src/modules/projekte/lvVerbrauchLauf1213.js:19",
+   "appels": [
+    "src/modules/projekte/lvVerbrauchLauf1213.js:19",
+    "src/modules/projekte/lvVerbrauchLauf1213.js:20"
+   ],
+   "autres_lieux": [
+    "src/modules/projekte/components/LvWaechter.jsx:45",
+    "supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:13"
+   ],
+   "ecrit": [
+    {
+     "art": "cloche",
+     "cible": "notifications lv-verbrauch:<projekt>:<los>:<rôle> → dispo:projektmanager, dispo:chefin (lvLose.js:244), typ lv_alarm"
+    }
+   ],
+   "ecran": "LvWaechter (coque) src/modules/projekte/components/LvWaechter.jsx:45",
+   "bouton": "aucun",
+   "declencheur": "chargement (Wächter navigateur, sous business:lv_verbrauch_alarm_1213) | planifié (pg_cron n3-lv-verbrauch 05:23 UTC sous business:lv_alarm_server_1213)",
+   "suivants": [
+    "projekte.nachtragAusLosBeantragen",
+    "projekte.ntAntragTracker"
+   ],
+   "profil": "projektmanager",
+   "droit": "src/modules/projekte/components/LvWaechter.jsx:28 (rechteDienst.darf('projekte') = vue ; DISPO_ALLOW src/lib/roles.js:359) ; job serveur SECURITY DEFINER exécutable par personne (20261213200000_n3_lv_verbrauch_server.sql:22)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "statistiker",
+    "teamleiter",
+    "lnb"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/projekte/lvVerbrauchLauf1213.js:19",
+     "quoi": "« LV fast verbraucht — Nachtrag prüfen » (wichtig) / « Leistung über dem LV — Nachtrag beantragen » (kritisch)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Deux émetteurs pour la même famille : le navigateur se tait seulement si la clé serveur est AN ET waechter_uhr.aktiv (lvVerbrauchLauf1213.js:13-15). Sans session ouverte et clé serveur AUS, aucune cloche.",
+   "ereignis": {
+    "art": "db",
+    "was": "state:projekte (lose[].abrufe, positionen) / state:nachtraege → Rest/Soll ≤ seuil tracker.alarm",
+    "erkannt": "src/modules/projekte/components/LvWaechter.jsx:45 (navigateur) ; supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:13 (n3_lv_verbrauch_ticken, cron 05:23)",
+    "brancher": ""
+   },
+   "signal_aus": "cloches lv-verbrauch (lvVerbrauchLauf1213.js:19) ; retrait raeumeAuf (l.20)",
+   "auto": {
+    "klasse": "automatisch",
+    "beleg": "src/modules/projekte/components/LvWaechter.jsx:45 ; supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:19 (pg_cron « n3-lv-verbrauch »)"
+   },
+   "stufen": {
+    "1": {
+     "tut": "Cloche lv_alarm (wichtig/kritisch) au projektmanager et à la chefin",
+     "pfad": "src/modules/projekte/lvVerbrauchLauf1213.js:19"
+    },
+    "2": {
+     "tut": "Proposer le Nachtrag chiffré (nachtragVorschlagAusLos, lvLose.js:220) dans Mein Zwilling",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Erfassen le Nachtrag après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Erfassen le Nachtrag seul (statut erfasst), Einspruch par storno",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  },
+  {
+   "id": "projekte.mehrleistungMelden",
+   "titre_de": "Mehrleistung vom Einsatz melden (Menge, Einheit, Fotos)",
+   "fichier_ligne": "src/modules/projekte/nachtragTerrainRepository.js:46",
+   "appels": [
+    "src/modules/projekte/nachtragTerrainRepository.js:50",
+    "src/modules/projekte/nachtragTerrainRepository.js:56",
+    "src/modules/projekte/nachtragTerrainRepository.js:59",
+    "src/modules/projekte/nachtragTerrainRepository.js:40"
+   ],
+   "autres_lieux": [
+    "src/modules/projekte/components/MehrleistungMelden.jsx:73"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:mehrleistungen (+ entrée status gemeldet, sans argent)"
+    },
+    {
+     "art": "cloche",
+     "cible": "mehrleistung_gemeldet → dispo:projektmanager (nachtragTerrain.js:113)"
+    }
+   ],
+   "ecran": "MehrleistungMelden src/modules/projekte/components/MehrleistungMelden.jsx:73",
+   "bouton": "« Mehrleistung melden »",
+   "declencheur": "clic",
+   "suivants": [
+    "projekte.mehrleistungAlsNachtrag"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1752 (nachtrag_nachweis : master, chefin, einsatzleiter, lnb — non énumérable, sous projekte:nachtrag_terrain_1208) ou src/lib/roles.js:1139 (nachtrag) ; porte src/modules/projekte/nachtragTerrainRepository.js:30 (wacheTerrain) ; serveur supabase/migrations/20261208011700_nachtrag_terrain_nachweis.sql:66-76 (matrice) et :94 (nachtrag_nachweis_aenderung_ok)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "lnb",
+    "projektmanager"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/nachtragTerrainRepository.js:59",
+     "quoi": "mehrleistung_gemeldet",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/projekte/nachtragTerrainRepository.js:61",
+     "quoi": "Mehrleistung gemeldet → Projektmanager (wichtig)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Clé AUS : la porte refuse (TERRAIN_AUS) et le serveur aussi. La cloche part en best-effort (catch muet, l.40) : un échec ne se voit pas.",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "le terrain constate une prestation au-delà du LV (Menge, photos)",
+    "erkannt": "src/modules/projekte/components/MehrleistungMelden.jsx:73 (saisie seule)",
+    "brancher": "détecteur nachtragErkennen (src/modules/projekte/nachtrag.js:54 : Mehrstunden > 5 %, Personal, Verlängerung…) branché sur le Tagesbericht / l'Ist du projet, qui propose la Mehrleistung au lieu d'attendre la saisie"
+   },
+   "signal_aus": "Verlauf mehrleistung_gemeldet (src/modules/projekte/nachtragTerrainRepository.js:59) + cloche mehrleistung_gemeldet à dispo:projektmanager (src/modules/projekte/nachtragTerrainRepository.js:61)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/projekte/nachtrag.js:54 (nachtragErkennen : funde « gemessen »)",
+      "src/modules/projekte/ohneLvPosition1213.js:19 (heures sans position LV)"
+     ],
+     "schwelle": "fund sicherheit « gemessen » ET lohntSich (≥ 50 €, nachtrag.js:40) ou heures funktion_fremd > 0 ; aucune Mehrleistung gemeldet ouverte pour le même projet/fonction (clientRequestId déterministe)",
+     "sichtbar": "Mehrleistung « gemeldet » marquée auto + cloche mehrleistung_gemeldet au projektmanager",
+     "zurueck": "aucun retrait prévu (porte d'ajout seule) — brancher un statut « verworfen » ; en attendant, ne pas la reprendre en Nachtrag",
+     "brancher": "Wächter serveur sur state:tagesberichte / Ist qui appelle mehrleistungMelden avec akteur Zwilling quand autopilot_stufe('projekte') ≥ 4"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Aucun signal avant la saisie ; après saisie, cloche au projektmanager",
+     "pfad": "src/modules/projekte/nachtragTerrainRepository.js:61 (cloche après le geste humain seulement)"
+    },
+    "2": {
+     "tut": "Proposer la Mehrleistung détectée (nachtragErkennen) au terrain dans Mein Zwilling",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Déclarer la Mehrleistung après un Ja du terrain",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Déclarer seul la Mehrleistung mesurée, Einspruch par le projektmanager",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  },
+  {
+   "id": "projekte.mehrleistungAlsNachtrag",
+   "titre_de": "Mehrleistung in einen Nachtrag übernehmen (Status übernommen)",
+   "fichier_ligne": "src/modules/projekte/nachtragTerrainRepository.js:67",
+   "appels": [
+    "src/modules/projekte/nachtragTerrainRepository.js:71",
+    "src/modules/projekte/nachtragTerrainRepository.js:80",
+    "src/modules/projekte/nachtragTerrainRepository.js:83"
+   ],
+   "autres_lieux": [
+    "src/modules/projekte/components/MehrleistungenListe.jsx:31"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:mehrleistungen (status uebernommen, nachtragId, nachtragNr)"
+    }
+   ],
+   "ecran": "MehrleistungenListe src/modules/projekte/components/MehrleistungenListe.jsx:31",
+   "bouton": "« Als Nachtrag übernehmen »",
+   "declencheur": "geste:projekte.nachtragFreiErfassen (après le Nachtrag posé)",
+   "suivants": [
+    "projekte.nmNachtragSchritt"
+   ],
+   "profil": "projektmanager",
+   "droit": "src/lib/roles.js:1139 (nachtrag : master, chefin, projektmanager) ; porte src/modules/projekte/nachtragTerrainRepository.js:68 (wacheVoll = torWache('nachtrag'))",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/nachtragTerrainRepository.js:83",
+     "quoi": "mehrleistung_uebernommen",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/projekte/nachtragTerrainRepository.js:83",
+     "quoi": "aucune cloche au terrain qui a déclaré",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le déclarant (einsatzleiter) n'apprend pas que sa Mehrleistung est reprise (aucune cloche).",
+   "ereignis": {
+    "art": "signal",
+    "was": "cloche mehrleistung_gemeldet (state:mehrleistungen status gemeldet)",
+    "erkannt": "src/modules/projekte/nachtragTerrainRepository.js:61 (cloche) ; src/modules/projekte/nachtragTerrain.js:86 (offeneMehrleistungen, à l'écran)",
+    "brancher": ""
+   },
+   "signal_aus": "Verlauf mehrleistung_uebernommen (src/modules/projekte/nachtragTerrainRepository.js:83) ; le Nachtrag erfasst (geste nachtragFreiErfassen) porte le Verlauf nachtrag_erfasst",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/projekte/nachtragTerrain.js:86 (offeneMehrleistungen)",
+      "src/modules/projekte/nachtragTerrain.js:102 (nachtragAusMehrleistung, betrag 0, clientRequestId ml:<id>)"
+     ],
+     "schwelle": "Mehrleistung gemeldet avec projektId connu ; aucun Nachtrag portant clientRequestId ml:<id> ; montant 0 € (le prix reste à poser par le projektmanager)",
+     "sichtbar": "Nachtrag « erfasst » (Mehrleistung: …) dans la liste + Verlauf mehrleistung_uebernommen",
+     "zurueck": "Nachtrag erfasst → storniert avec motif (nachtrag.js:145) ; la Mehrleistung garde le lien (pas de retour à gemeldet : brancher)",
+     "brancher": "à la cloche mehrleistung_gemeldet, appeler nachtragErfassen(nachtragAusMehrleistung(m)) puis mehrleistungUebernehmen quand le niveau ≥ 4"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "La cloche mehrleistung_gemeldet attend le projektmanager",
+     "pfad": "src/modules/projekte/nachtragTerrainRepository.js:61"
+    },
+    "2": {
+     "tut": "Nachtrag prérempli (nachtragAusMehrleistung) proposé dans Mein Zwilling",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Erfassen + übernehmen après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Erfassen + übernehmen seul à 0 €, Einspruch par storno",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  },
+  {
+   "id": "projekte.nachtragNachweisErgaenzen",
+   "titre_de": "LN / Einsätze / Belege dem Nachtrag beifügen (nur ergänzen)",
+   "fichier_ligne": "src/modules/projekte/nachtragTerrainRepository.js:90",
+   "appels": [
+    "src/modules/projekte/nachtragTerrainRepository.js:93",
+    "src/modules/projekte/nachtragTerrainRepository.js:104",
+    "src/modules/projekte/nachtragTerrainRepository.js:107"
+   ],
+   "autres_lieux": [
+    "src/modules/projekte/components/NachtragTerrainKarte.jsx:53"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nachtraege (dateien, einsaetze, lnIds — union)"
+    }
+   ],
+   "ecran": "NachtragTerrainKarte src/modules/projekte/components/NachtragTerrainKarte.jsx:53",
+   "bouton": "« Nachweis hinzufügen »",
+   "declencheur": "clic",
+   "suivants": [
+    "projekte.mehrleistungBestaetigen"
+   ],
+   "profil": "lnb",
+   "droit": "src/lib/roles.js:1752 (nachtrag_nachweis : master, chefin, einsatzleiter, lnb — non énumérable, sous projekte:nachtrag_terrain_1208) ou src/lib/roles.js:1139 (nachtrag) ; porte src/modules/projekte/nachtragTerrainRepository.js:30 (wacheTerrain) ; serveur supabase/migrations/20261208011700_nachtrag_terrain_nachweis.sql:66-76 (matrice) et :94 (nachtrag_nachweis_aenderung_ok)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "projektmanager"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/nachtragTerrainRepository.js:107",
+     "quoi": "nachtrag_nachweis_ergaenzt",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/projekte/nachtragTerrainRepository.js:107",
+     "quoi": "aucune cloche au projektmanager qui doit einreichen",
+     "devrait": true
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "db",
+    "was": "LN freigegeben (state:ln / state:dokumente) d'une Baustelle qui porte un Nachtrag ouvert",
+    "erkannt": null,
+    "brancher": "Wächter : à la libération d'un LN dont la Baustelle/Projekt-Nr. correspond à un Nachtrag erfasst/pruefung, proposer ou ajouter son lnId"
+   },
+   "signal_aus": "Verlauf nachtrag_nachweis_ergaenzt (src/modules/projekte/nachtragTerrainRepository.js:107)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/projekte/nachtragTerrain.js:129 (nachweisVereinen)",
+      "src/modules/projekte/nachtragTerrain.js:91 (mehrleistungenDesEinsatzes : même Baustelle / Pnr / A-Nr.)"
+     ],
+     "schwelle": "LN freigegeben de la même Baustelle (Pnr ou A-Nr.) dans le Zeitraum de la Mehrleistung, Nachtrag non encore eingereicht ; union seule (jamais de retrait)",
+     "sichtbar": "Nachweis listé sur la carte du Nachtrag + Verlauf",
+     "zurueck": "impossible par la porte (union seule, nachtragTerrain.js:151) : retrait par le projektmanager via le geste complet (projekte.nachtragNachweisSetzen)",
+     "brancher": "Wächter LN → nachtragNachweisErgaenzen quand le niveau ≥ 4"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Aucun signal : la carte attend une saisie",
+     "pfad": "Regler ohne Wirkung (nicht gelesen) — niveau 1 : aucune cloche, seul le Verlauf src/modules/projekte/nachtragTerrainRepository.js:107"
+    },
+    "2": {
+     "tut": "Proposer le LN correspondant dans Mein Zwilling",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Joindre après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Joindre seul (union), Einspruch",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  },
+  {
+   "id": "projekte.mehrleistungBestaetigen",
+   "titre_de": "Mehrleistung auf dem Nachtrag bestätigen (einmal)",
+   "fichier_ligne": "src/modules/projekte/nachtragTerrainRepository.js:115",
+   "appels": [
+    "src/modules/projekte/nachtragTerrainRepository.js:118",
+    "src/modules/projekte/nachtragTerrainRepository.js:125",
+    "src/modules/projekte/nachtragTerrainRepository.js:128"
+   ],
+   "autres_lieux": [
+    "src/modules/projekte/components/NachtragTerrainKarte.jsx:41",
+    "src/modules/projekte/nachtragTerrainRepository.js:130"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nachtraege (mehrleistungBestaetigt {von, rolle, ts})"
+    },
+    {
+     "art": "cloche",
+     "cible": "mehrleistung_bestaetigt → dispo:projektmanager (nachtragTerrain.js:120)"
+    }
+   ],
+   "ecran": "NachtragTerrainKarte src/modules/projekte/components/NachtragTerrainKarte.jsx:41",
+   "bouton": "« Mehrleistung bestätigen »",
+   "declencheur": "clic",
+   "suivants": [
+    "projekte.nmNachtragSchritt"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1752 (nachtrag_nachweis : master, chefin, einsatzleiter, lnb — non énumérable, sous projekte:nachtrag_terrain_1208) ou src/lib/roles.js:1139 (nachtrag) ; porte src/modules/projekte/nachtragTerrainRepository.js:30 (wacheTerrain) ; serveur supabase/migrations/20261208011700_nachtrag_terrain_nachweis.sql:66-76 (matrice) et :94 (nachtrag_nachweis_aenderung_ok)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "lnb",
+    "projektmanager"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/nachtragTerrainRepository.js:128",
+     "quoi": "mehrleistung_bestaetigt",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/projekte/nachtragTerrainRepository.js:130",
+     "quoi": "Mehrleistung bestätigt → Projektmanager (info)",
+     "devrait": false
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "db",
+    "was": "Nachtrag avec Nachweis (LN joint) et Mehrleistung non confirmée",
+    "erkannt": null,
+    "brancher": "Wächter : Nachtrag dont un lnId joint est accepté (LN-Management) → la Mehrleistung est prouvée"
+   },
+   "signal_aus": "Verlauf mehrleistung_bestaetigt + cloche mehrleistung_bestaetigt (src/modules/projekte/nachtragTerrainRepository.js:130)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/projekte/nachtrag.js:376 (nachtragNachweis : lnIds)",
+      "src/modules/projekte/nachtragTerrainRepository.js:122 (déjà confirmé ?)"
+     ],
+     "schwelle": "au moins un lnId joint dont le LN est accepté/unterschrieben par le client et qui porte la Menge de la Mehrleistung ; confirmation posée une fois",
+     "sichtbar": "« Mehrleistung bestätigt (Zwilling, LN …) » sur la carte + cloche au projektmanager",
+     "zurueck": "aucun (posé une fois, garde serveur 20261208011700:94) — brancher un retrait GF",
+     "brancher": "Wächter LN accepté → mehrleistungBestaetigen(akteur Zwilling) quand le niveau ≥ 4"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Aucun signal au terrain ; la carte attend",
+     "pfad": "Regler ohne Wirkung (nicht gelesen) — la carte NachtragTerrainKarte s'affiche sans cloche"
+    },
+    "2": {
+     "tut": "Proposer la confirmation (LN accepté) dans Mein Zwilling",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Confirmer après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Confirmer seul sur preuve LN, Einspruch",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  },
+  {
+   "id": "projekte.qmFreigabeErteilen",
+   "titre_de": "QM-Freigabe einer Vorlage (Kontrollbogen) erteilen",
+   "fichier_ligne": "src/modules/projekte/qmFreigabe.js:143",
+   "appels": [
+    "src/modules/projekte/qmFreigabe.js:154",
+    "src/modules/projekte/qmFreigabe.js:124",
+    "src/modules/projekte/qmFreigabe.js:129"
+   ],
+   "autres_lieux": [
+    "src/modules/phasec/PhaseCSchirme.jsx:828"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:qm_freigaben ({[vorlage]: {version, am, von, rolle}})"
+    },
+    {
+     "art": "cloche",
+     "cible": "qm_freigabe (info) → dispo:chefin, dispo:teamleiter, dispo:qm sauf l'auteur"
+    }
+   ],
+   "ecran": "PhaseCSchirme (Kontrollbogen / QM) src/modules/phasec/PhaseCSchirme.jsx:828",
+   "bouton": "« QM-Freigabe erteilen »",
+   "declencheur": "clic",
+   "suivants": [
+    "projekte.kontrolleNachfuehrenAuto"
+   ],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm) ; porte src/modules/projekte/qmFreigabe.js:211 (torWache('qm_freigabe'))",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/qmFreigabe.js:155",
+     "quoi": "qm_freigabe_erteilt (Version · Datum · Person)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/projekte/qmFreigabe.js:162",
+     "quoi": "QM-Freigabe erteilt (info) aux trois profils",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/projekte/qmFreigabe.js:160",
+     "quoi": "l'Einsatzleitung qui prépare les Kontrollbögen n'est pas prévenue que le manque qm_freigabe est levé",
+     "devrait": true
+    }
+   ],
+   "doutes": "Écran hors périmètre D2 (phasec) ; la porte est dans ce lot. Le Kontrollbogen déjà préparé garde son manque jusqu'au prochain « vorbereiten ».",
+   "ereignis": {
+    "art": "db",
+    "was": "nouvelle version d'un modèle suivie (KONTROLLE_INTERNE_VERSION, src/lib/kontrolle.js) sans libération dans state:qm_freigaben",
+    "erkannt": null,
+    "brancher": "comparer QM_VORLAGEN (qmFreigabe.js:52) et state:qm_freigaben à chaque déploiement / lecture : cloche « Vorlage Version x wartet auf QM-Freigabe » au qm"
+   },
+   "signal_aus": "Verlauf qm_freigabe_erteilt (src/modules/projekte/qmFreigabe.js:155) + cloches qm_freigabe (src/modules/projekte/qmFreigabe.js:162)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/projekte/qmFreigabe.js:52 (QM_VORLAGEN : version suivie)",
+      "src/modules/projekte/qmFreigabe.js:69 (freigabeVon)"
+     ],
+     "schwelle": "la version libérée ≠ version suivie, ET le modèle de cette version a passé ses bancs (contrôle documentaire du déploiement) ; jamais pour un modèle inconnu (vorlageVon l.83)",
+     "sichtbar": "cloche « QM-Freigabe erteilt (Zwilling) » au qm et à la chefin + Verlauf",
+     "zurueck": "freigabeZurueckziehen avec motif (src/modules/projekte/qmFreigabe.js:174)",
+     "brancher": "Wächter de version au chargement qui sonne le qm (niveau 1) ; libération automatique seulement à niveau ≥ 4 — domaine konformitaet"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Aucun signal tant que personne ne libère ; après le geste, cloche info aux trois profils",
+     "pfad": "src/modules/projekte/qmFreigabe.js:162"
+    },
+    "2": {
+     "tut": "Proposer la libération de la nouvelle version au qm",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Libérer après un Ja du qm",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Libérer seul la version suivie, Einspruch = retrait avec motif",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "aucun : le domaine qm_freigabe ne lit aucun niveau (le Bereich « konformitaet » existe, 20261214120200_autopilot_autonomie.sql, non lu ici)"
+   }
+  },
+  {
+   "id": "projekte.qmFreigabeZurueckziehen",
+   "titre_de": "QM-Freigabe einer Vorlage zurückziehen (mit Grund)",
+   "fichier_ligne": "src/modules/projekte/qmFreigabe.js:174",
+   "appels": [
+    "src/modules/projekte/qmFreigabe.js:189"
+   ],
+   "autres_lieux": [
+    "src/modules/phasec/PhaseCSchirme.jsx:831",
+    "src/modules/projekte/qmFreigabe.js:190",
+    "src/modules/projekte/qmFreigabe.js:198"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:qm_freigaben (clé du modèle retirée)"
+    },
+    {
+     "art": "cloche",
+     "cible": "qm_freigabe (wichtig) → dispo:chefin, dispo:teamleiter, dispo:qm sauf l'auteur"
+    }
+   ],
+   "ecran": "PhaseCSchirme src/modules/phasec/PhaseCSchirme.jsx:1055",
+   "bouton": "« Freigabe zurückziehen » (Grund obligatoire)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm) ; porte src/modules/projekte/qmFreigabe.js:211 (torWache('qm_freigabe'))",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/qmFreigabe.js:190",
+     "quoi": "qm_freigabe_zurueckgezogen avec motif",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/projekte/qmFreigabe.js:198",
+     "quoi": "QM-Freigabe zurückgezogen (wichtig)",
+     "devrait": false
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "le qm constate un défaut du modèle libéré",
+    "erkannt": "src/modules/phasec/PhaseCSchirme.jsx:831 (saisie)",
+    "brancher": ""
+   },
+   "signal_aus": "Verlauf qm_freigabe_zurueckgezogen + cloches wichtig (src/modules/projekte/qmFreigabe.js:198)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/projekte/qmFreigabe.js:52 (QM_VORLAGEN)",
+      "src/modules/projekte/qmFreigabe.js:69 (freigabeVon)"
+     ],
+     "schwelle": "la version libérée n'est plus la version suivie (falsche_freigabe) — retrait de ménage, motif « Version abgelöst »",
+     "sichtbar": "cloche wichtig + Verlauf avec motif",
+     "zurueck": "freigabeErteilen (src/modules/projekte/qmFreigabe.js:143)",
+     "brancher": "à niveau ≥ 4, le Wächter de version retire la libération périmée ; un retrait pour défaut reste humain (motif libre)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Cloche wichtig après le retrait humain",
+     "pfad": "src/modules/projekte/qmFreigabe.js:198"
+    },
+    "2": {
+     "tut": "Proposer le retrait d'une libération périmée",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Retirer après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Retirer seul la libération périmée",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/projekte/components/ProjekteBereich.jsx:261",
+    "src/modules/projekte/repository.js:365"
+   ],
+   "suivants": [
+    "projekte.baustelleZuordnen",
+    "projekte.sollSetzen"
+   ],
+   "doutes": "Dédoublonnage borné à 10 s (frischGeschrieben l.322) : au-delà, un projet identique est voulu.",
+   "bouton": "« Projekt anlegen »",
+   "declencheur": "clic",
+   "id": "projekte.projektAnlegen",
+   "titre_de": "Projekt anlegen (Titel/Projekt-Nr., Kunde, Zeitraum, Soll)",
+   "fichier_ligne": "src/modules/projekte/repository.js:328",
+   "appels": [
+    "src/modules/projekte/repository.js:333",
+    "src/modules/projekte/repository.js:358",
+    "src/modules/projekte/repository.js:363"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:projekte (+ projet)"
+    },
+    {
+     "art": "rpc",
+     "cible": "zwilling_ereignis_melden neuer_auftrag (n3Emittieren, src/modules/zwillingZustand/n3Emittenten1213.js:74)"
+    }
+   ],
+   "ecran": "ProjekteBereich src/modules/projekte/components/ProjekteBereich.jsx:261",
+   "profil": "projektmanager",
+   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; porte src/modules/projekte/repository.js:758 (torWache projekte)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "statistiker"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/repository.js:363",
+     "quoi": "projekt_angelegt",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/repository.js:365",
+     "quoi": "événement jumeau neuer_auftrag (référence hachée, sous n3:q2_reste_1213)",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "numéros (Pnr / A-Nr.) du plan sans projet",
+    "erkannt": "src/modules/projekte/logic.js:639 (unbekannteNummern, à l'écran seulement)",
+    "brancher": "Wächter qui propose le projet depuis le plan"
+   },
+   "signal_aus": "Verlauf projekt_angelegt (src/modules/projekte/repository.js:363) + événement neuer_auftrag vers le jumeau (src/modules/projekte/repository.js:365)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/projekte/logic.js:639 (unbekannteNummern)",
+      "src/modules/projekte/repository.js:344 (dédoublonnage titre/pnr/kunde)"
+     ],
+     "schwelle": "numéro du plan (Pnr) inconnu de state:projekte depuis ≥ 1 semaine de planification, Kunde connu",
+     "sichtbar": "projet créé marqué « aus Plan » + Verlauf + neuer_auftrag",
+     "zurueck": "loeschen avec motif (Papierkorb, src/modules/projekte/repository.js:430)",
+     "brancher": "à niveau ≥ 4, anlegen(felder du plan) par le Wächter"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Numéros sans projet visibles à l'écran (aucune cloche)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen) — logic.js:639 à l'écran seulement"
+    },
+    "2": {
+     "tut": "Proposer le projet tiré du plan",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Créer après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Créer seul, Einspruch = löschen",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/projekte/components/ProjekteBereich.jsx:339"
+   ],
+   "suivants": [],
+   "doutes": "",
+   "bouton": "« Löschen » (Grund)",
+   "declencheur": "clic",
+   "id": "projekte.projektLoeschen",
+   "titre_de": "Projekt löschen (Grund, Papierkorb, Nachträge archiviert/entfernt)",
+   "fichier_ligne": "src/modules/projekte/repository.js:430",
+   "appels": [
+    "src/modules/projekte/repository.js:434",
+    "src/modules/projekte/repository.js:451",
+    "src/modules/projekte/repository.js:462",
+    "src/modules/projekte/repository.js:476",
+    "src/modules/projekte/repository.js:479",
+    "src/modules/projekte/repository.js:487"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:projekte (− projet, Papierkorb trg_93)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:nachtraege (décidés archiviert, autres retirés)"
+    },
+    {
+     "art": "cloche",
+     "cible": "zurueckziehenAlle nt-ein / nt-ent / nt-ent-autor des Nachträge retirés"
+    }
+   ],
+   "ecran": "ProjekteBereich src/modules/projekte/components/ProjekteBereich.jsx:339",
+   "profil": "projektmanager",
+   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; porte src/modules/projekte/repository.js:758 (torWache projekte)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "statistiker"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/repository.js:479",
+     "quoi": "projekt_geloescht (Nachträge décidés nommés)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/projekte/repository.js:487",
+     "quoi": "retrait des cloches des Nachträge retirés (sous projekte:nachtrag_glocken_1121)",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "décision de retirer un projet saisi par erreur",
+    "erkannt": "src/modules/projekte/components/ProjekteBereich.jsx:339",
+    "brancher": ""
+   },
+   "signal_aus": "Verlauf projekt_geloescht (src/modules/projekte/repository.js:479) ; retrait de cloches (src/modules/projekte/repository.js:487)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/projekte/repository.js:430 (loeschen)",
+      "src/modules/projekte/repository.js:461 (ENTSCHIEDEN)"
+     ],
+     "schwelle": "projet sans Einsatz, sans Abruf, sans Nachtrag et sans modification depuis 90 jours (doublon ou saisie vide)",
+     "sichtbar": "Verlauf projekt_geloescht motif « verwaist » + Papierkorb",
+     "zurueck": "restauration du Papierkorb par master/chefin (trg_93, 20261104070000)",
+     "brancher": "Wächter de ménage à niveau ≥ 4 ; sinon proposition"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Aucun signal (geste manuel)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "2": {
+     "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Exécuter le geste après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Exécuter seul dans les bornes, avec Einspruch",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/projekte/components/MachbarkeitPanel.jsx:222"
+   ],
+   "suivants": [
+    "projekte.machbarkeitVarianteAnnehmen"
+   ],
+   "doutes": "",
+   "bouton": "« Variante speichern »",
+   "declencheur": "clic",
+   "id": "projekte.machbarkeitVarianteSpeichern",
+   "titre_de": "Machbarkeit: Variante speichern (Option, Grund, Simulation)",
+   "fichier_ligne": "src/modules/projekte/repository.js:511",
+   "appels": [
+    "src/modules/projekte/repository.js:515",
+    "src/modules/projekte/repository.js:530",
+    "src/modules/projekte/repository.js:533"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:projekte (projekt.varianten + variante erfasst)"
+    }
+   ],
+   "ecran": "MachbarkeitPanel src/modules/projekte/components/MachbarkeitPanel.jsx:222",
+   "profil": "projektmanager",
+   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; porte src/modules/projekte/repository.js:758 (torWache projekte)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "statistiker"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/repository.js:533",
+     "quoi": "machbarkeit_variante_gespeichert",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/projekte/repository.js:533",
+     "quoi": "aucune cloche à la chefin qui doit accepter",
+     "devrait": true
+    }
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "Anfrage d'un client à simuler",
+    "erkannt": "src/modules/projekte/components/MachbarkeitPanel.jsx:222",
+    "brancher": ""
+   },
+   "signal_aus": "Verlauf machbarkeit_variante_gespeichert (src/modules/projekte/repository.js:533)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/lib/zwilling/variante.js (varianteBauen)"
+     ],
+     "schwelle": "simulation de Machbarkeit calculée sans erreur pour une Anfrage ouverte",
+     "sichtbar": "variante erfasst dans la fiche + Verlauf",
+     "zurueck": "varianteVerwerfen avec motif (src/modules/projekte/repository.js:582)",
+     "brancher": "enregistrer la meilleure option simulée et sonner la chefin"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Aucun signal",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "2": {
+     "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Exécuter le geste après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Exécuter seul dans les bornes, avec Einspruch",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/projekte/components/MachbarkeitPanel.jsx:393",
+    "src/modules/projekte/repository.js:570"
+   ],
+   "suivants": [],
+   "doutes": "melde (l.292) avale l'échec de la cloche : le Teamleiter peut ne rien recevoir sans que personne le sache.",
+   "bouton": "« Unter Bedingungen annehmen »",
+   "declencheur": "clic",
+   "id": "projekte.machbarkeitVarianteAnnehmen",
+   "titre_de": "Auftrag unter Bedingungen annehmen (Variante)",
+   "fichier_ligne": "src/modules/projekte/repository.js:545",
+   "appels": [
+    "src/modules/projekte/repository.js:553",
+    "src/modules/projekte/repository.js:565",
+    "src/modules/projekte/repository.js:567",
+    "src/modules/projekte/repository.js:292"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:projekte (variante angenommen, bedingungen)"
+    },
+    {
+     "art": "cloche",
+     "cible": "machbarkeit_angenommen → dispo:teamleiter"
+    }
+   ],
+   "ecran": "MachbarkeitPanel src/modules/projekte/components/MachbarkeitPanel.jsx:393",
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:1140 (nachtrag_entscheiden : master, chefin) ; src/modules/projekte/repository.js:547",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/repository.js:567",
+     "quoi": "machbarkeit_variante_angenommen",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/projekte/repository.js:570",
+     "quoi": "Auftrag angenommen — Wochenplan noch nicht geändert (teamleiter)",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "variante erfasst dans projekt.varianten",
+    "erkannt": null,
+    "brancher": "cloche à la chefin à varianteSpeichern"
+   },
+   "signal_aus": "Verlauf + cloche machbarkeit_angenommen au teamleiter (src/modules/projekte/repository.js:570)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/lib/zwilling/variante.js (varianteAnnehmenAnwenden)",
+      "src/modules/projekte/repository.js:524 (variante erfasst)"
+     ],
+     "schwelle": "variante sans conflit de personnel (simulation verte), marge ≥ seuil GF, conditions standard ; décision d'argent → plafond 3 (geld, 20261214120200_autopilot_autonomie.sql:117-124)",
+     "sichtbar": "cloche au teamleiter + Verlauf « angenommen (Zwilling, Ja de la chefin) »",
+     "zurueck": "varianteVerwerfen par la GF (src/modules/projekte/repository.js:595)",
+     "brancher": "carte Stufe 3 dans Mein Zwilling : préparée, exécutée après le Ja de la chefin"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "La variante attend dans la fiche, aucune cloche à la chefin",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "2": {
+     "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Exécuter le geste après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Plafonné : décision d'argent (geld ≤ 3)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/projekte/components/MachbarkeitPanel.jsx:402"
+   ],
+   "suivants": [],
+   "doutes": "",
+   "bouton": "« Verwerfen »",
+   "declencheur": "clic",
+   "id": "projekte.machbarkeitVarianteVerwerfen",
+   "titre_de": "Variante verwerfen (mit Grund)",
+   "fichier_ligne": "src/modules/projekte/repository.js:582",
+   "appels": [
+    "src/modules/projekte/repository.js:587",
+    "src/modules/projekte/repository.js:603",
+    "src/modules/projekte/repository.js:606",
+    "src/modules/projekte/repository.js:610"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:projekte (variante verworfen)"
+    },
+    {
+     "art": "cloche",
+     "cible": "retrait mb-ann:<id> si angenommen"
+    }
+   ],
+   "ecran": "MachbarkeitPanel src/modules/projekte/components/MachbarkeitPanel.jsx:402",
+   "profil": "projektmanager",
+   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; porte src/modules/projekte/repository.js:758 (torWache projekte) ; variante angenommen : src/lib/roles.js:1140 (src/modules/projekte/repository.js:595)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "statistiker"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/repository.js:606",
+     "quoi": "machbarkeit_variante_verworfen",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/projekte/repository.js:610",
+     "quoi": "cloche du teamleiter retirée",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "variante abandonnée",
+    "erkannt": "src/modules/projekte/components/MachbarkeitPanel.jsx:402",
+    "brancher": ""
+   },
+   "signal_aus": "Verlauf (src/modules/projekte/repository.js:606) ; retrait de cloche (src/modules/projekte/repository.js:610)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/projekte/repository.js:591 (varianten)"
+     ],
+     "schwelle": "variante erfasst périmée (Anfrage close ou autre variante angenommen)",
+     "sichtbar": "Verlauf verworfen motif « überholt »",
+     "zurueck": "aucun retour à erfasst (brancher)",
+     "brancher": "ménage des variantes à l'acceptation d'une autre"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Aucun signal",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "2": {
+     "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Exécuter le geste après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Exécuter seul dans les bornes, avec Einspruch",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/projekte/components/ProjekteBereich.jsx:655"
+   ],
+   "suivants": [],
+   "doutes": "",
+   "bouton": "champ Preis (onBlur)",
+   "declencheur": "clic",
+   "id": "projekte.katalogPreisSetzen",
+   "titre_de": "Verkaufspreis je Kunde und Funktion setzen (Preiskatalog)",
+   "fichier_ligne": "src/modules/projekte/repository.js:618",
+   "appels": [
+    "src/modules/projekte/repository.js:620",
+    "src/modules/projekte/repository.js:624",
+    "src/modules/projekte/repository.js:626"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:kundenkataloge ({[kunde]: {[funktion]: preis}})"
+    }
+   ],
+   "ecran": "ProjekteBereich › Preiskatalog src/modules/projekte/components/ProjekteBereich.jsx:655",
+   "profil": "projektmanager",
+   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; porte src/modules/projekte/repository.js:758 (torWache projekte)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "statistiker"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/repository.js:626",
+     "quoi": "katalog_preis",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "prix convenu avec un Kunde",
+    "erkannt": "src/modules/projekte/components/ProjekteBereich.jsx:655",
+    "brancher": ""
+   },
+   "signal_aus": "Verlauf katalog_preis (src/modules/projekte/repository.js:626)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "state:projekte (preise du LV importé par Kunde)",
+      "src/modules/projekte/repository.js:623"
+     ],
+     "schwelle": "un prix LV identique sur ≥ 2 projets du même Kunde et absent du catalogue",
+     "sichtbar": "prix au catalogue marqué « aus LV » + Verlauf",
+     "zurueck": "champ vidé (delete du code, src/modules/projekte/repository.js:623)",
+     "brancher": "proposition de prix au catalogue depuis l'import LV"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Aucun signal",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "2": {
+     "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Exécuter le geste après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Plafonné : prix = argent (geld ≤ 3)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/projekte/components/ProjekteBereich.jsx:407",
+    "src/lib/befehle.metier.js:214",
+    "src/modules/projekte/repository.js:836",
+    "src/modules/projekte/nachtragAutor.js:47"
+   ],
+   "suivants": [
+    "projekte.nachtragEntscheiden"
+   ],
+   "doutes": "Les cloches partent sans attendre et sans retour (catch muet, l.747). nachtragAbrechnen (l.836, porte ln) réutilise ce pas : la même écriture vient de l'écran LN (ln.nachtragAbrechnen).",
+   "bouton": "« Prüfen » / « Einreichen » / « Stornieren » / « Abgerechnet »",
+   "declencheur": "clic",
+   "id": "projekte.nachtragStatusSetzen",
+   "titre_de": "Nachtrag im Kreislauf weiterschalten (Prüfung, einreichen, stornieren, abrechnen)",
+   "fichier_ligne": "src/modules/projekte/repository.js:690",
+   "appels": [
+    "src/modules/projekte/repository.js:693",
+    "src/modules/projekte/repository.js:711",
+    "src/modules/projekte/repository.js:713",
+    "src/modules/projekte/repository.js:747"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nachtraege (status, <status>Ts, verlauf, prix figés, rechnungNr)"
+    },
+    {
+     "art": "cloche",
+     "cible": "nachtrag_eingereicht → dispo:chefin, dispo:statistiker ; nachtrag_abrechenbar → lnb, projektmanager ; retraits sous projekte:nachtrag_glocken_1121"
+    }
+   ],
+   "ecran": "ProjekteBereich src/modules/projekte/components/ProjekteBereich.jsx:407",
+   "profil": "projektmanager",
+   "droit": "src/lib/roles.js:1139 (nachtrag : master, chefin, projektmanager) ; porte src/modules/projekte/repository.js:758 (torWache je nachtragErfassen/nachtragStatus : nachtrag) ; abgerechnet aussi par le droit ln (src/modules/projekte/repository.js:844)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/repository.js:713",
+     "quoi": "nachtrag_<status>",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/projekte/repository.js:728",
+     "quoi": "Nachtrag eingereicht → chefin, statistiker (wichtig)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/projekte/repository.js:747",
+     "quoi": "sendeAlle / zurueckziehenAlle (la cloche meurt avec son fait, sous clé)",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "Nachtrag erfasst/pruefung en attente (state:nachtraege) ; liegenGeblieben ≥ 14 j",
+    "erkannt": "src/modules/projekte/nachtrag.js:266 (nachtragUebersicht, à l'écran seulement)",
+    "brancher": "Wächter liegenGeblieben qui sonne le projektmanager"
+   },
+   "signal_aus": "Verlauf nachtrag_<status> (src/modules/projekte/repository.js:713) + cloches (src/modules/projekte/repository.js:747)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/projekte/nachtrag.js:144 (NACHTRAG_UEBERGANG)",
+      "src/modules/projekte/nachtrag.js:376 (nachtragNachweis)",
+      "src/modules/projekte/nachtragModell.js:141 (preiseFixFuer)"
+     ],
+     "schwelle": "erfasst → pruefung dès que montant > 0 et Nachweis présent (hatNachweis) ; pruefung → eingereicht quand la Mehrleistung est bestätigt et le PDF NT-Antrag généré ; jamais genehmigt/abgelehnt (GF)",
+     "sichtbar": "cloche nachtrag_eingereicht à la chefin + Verlauf « (Zwilling) »",
+     "zurueck": "eingereicht → pruefung (src/modules/projekte/nachtrag.js:147), erfasst → storniert",
+     "brancher": "Wächter Nachtrag à niveau ≥ 4 ; l'envoi au client reste manuel (aucun canal client dans ce code)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Cloche eingereicht à la chefin/statistiker après le pas humain",
+     "pfad": "src/modules/projekte/repository.js:728"
+    },
+    "2": {
+     "tut": "Proposer le pas suivant (pruefung / einreichen) dans Mein Zwilling",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Faire le pas après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Faire seul erfasst → pruefung → eingereicht, Einspruch = retour pruefung",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/projekte/components/ProjekteBereich.jsx:407",
+    "src/lib/befehle.metier.js:220",
+    "src/modules/projekte/repository.js:731",
+    "src/modules/projekte/repository.js:741",
+    "src/modules/projekte/nachtragAutor.js:57"
+   ],
+   "suivants": [
+    "ln.nachtragAbrechnen",
+    "projekte.nachtragStatusSetzen"
+   ],
+   "doutes": "La réponse réelle du client n'est détectée nulle part : la GF saisit la décision du client.",
+   "bouton": "« Genehmigt » / « Abgelehnt »",
+   "declencheur": "clic",
+   "id": "projekte.nachtragEntscheiden",
+   "titre_de": "Nachtrag entscheiden (genehmigt / abgelehnt, Menge genehmigt)",
+   "fichier_ligne": "src/modules/projekte/repository.js:690",
+   "appels": [
+    "src/modules/projekte/repository.js:693",
+    "src/modules/projekte/repository.js:711",
+    "src/modules/projekte/repository.js:713",
+    "src/modules/projekte/repository.js:747"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nachtraege (status genehmigt/abgelehnt, positionen.mengeGenehmigt, betrag accordé)"
+    },
+    {
+     "art": "cloche",
+     "cible": "nachtrag_entschieden → dispo:projektmanager (+ konto auteur sous clé) ; nachtrag_abrechenbar → lnb, projektmanager"
+    }
+   ],
+   "ecran": "ProjekteBereich src/modules/projekte/components/ProjekteBereich.jsx:407",
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:1140 (nachtrag_entscheiden : master, chefin) ; src/modules/projekte/nachtrag.js:161 (istGf) ; src/modules/projekte/repository.js:699",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/projekte/repository.js:732",
+     "quoi": "Nachtrag N genehmigt/abgelehnt → projektmanager",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/projekte/repository.js:743",
+     "quoi": "genehmigt — abrechenbar → lnb, projektmanager",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/projekte/nachtrag.js:303",
+     "quoi": "genehmigt non abgerechnet depuis ≥ 7 j : calculé à l'écran, aucune relance au lnb",
+     "devrait": true
+    }
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "réponse du client au Nachtrag eingereicht",
+    "erkannt": null,
+    "brancher": "canal client (mail ln_mail / Postfach) qui rattache la réponse au Nachtrag ; à défaut, relance nachfassen > 14 j (nachtragModell.js:79)"
+   },
+   "signal_aus": "cloches nachtrag_entschieden + nachtrag_abrechenbar (src/modules/projekte/repository.js:747) ; Verlauf nachtrag_genehmigt/abgelehnt",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/projekte/nachtrag.js:154 (nachtragUebergangFehler)",
+      "src/modules/projekte/trackerStatus.js (mengenGenehmigtAnwenden)"
+     ],
+     "schwelle": "accord écrit du client rattaché (pièce dans dateien) et montant accordé = montant demandé ; argent → plafond 3",
+     "sichtbar": "carte Stufe 3 : « Kunde hat zugestimmt — genehmigen? » + cloches",
+     "zurueck": "genehmigt → storniert par la GF sous projekte:nachtrag_storno (src/modules/projekte/nachtrag.js:151)",
+     "brancher": "lecture de la réponse client + carte Ja dans Mein Zwilling"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Aucun signal à la chefin quand le client répond ; cloche eingereicht seulement",
+     "pfad": "src/modules/projekte/repository.js:728"
+    },
+    "2": {
+     "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Exécuter le geste après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Plafonné : décision d'argent (geld ≤ 3, 20261214120200_autopilot_autonomie.sql:117-124)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/projekte/components/ProjekteBereich.jsx:1189"
+   ],
+   "suivants": [],
+   "doutes": "",
+   "bouton": "« Bearbeiten » › « Speichern »",
+   "declencheur": "clic",
+   "id": "projekte.nachtragAendern",
+   "titre_de": "Nachtrag ändern (Betreff, Menge, Betrag, Begründung, Nr. beim Auftraggeber)",
+   "fichier_ligne": "src/modules/projekte/repository.js:787",
+   "appels": [
+    "src/modules/projekte/repository.js:789",
+    "src/modules/projekte/repository.js:814",
+    "src/modules/projekte/repository.js:817"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nachtraege (champs + verlauf geaendert)"
+    }
+   ],
+   "ecran": "ProjekteBereich src/modules/projekte/components/ProjekteBereich.jsx:1189",
+   "profil": "projektmanager",
+   "droit": "src/lib/roles.js:1139 (nachtrag) ; porte src/modules/projekte/repository.js:824 (torWache nachtrag)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/repository.js:817",
+     "quoi": "nachtrag_geaendert (avant → après)",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "correction d'un Nachtrag erfasst/pruefung",
+    "erkannt": "src/modules/projekte/components/ProjekteBereich.jsx:1189",
+    "brancher": ""
+   },
+   "signal_aus": "Verlauf nachtrag_geaendert (src/modules/projekte/repository.js:817)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/projekte/lvLose.js:209 (nachtragMindestMenge)",
+      "src/modules/projekte/nachtragModell.js:242 (ntVorschlag)"
+     ],
+     "schwelle": "Nachtrag erfasst à 0 € ou Menge inférieure au NT-Vorschlag recalculé ; statut erfasst/pruefung seulement",
+     "sichtbar": "Verlauf nachtrag_geaendert « (Zwilling) Menge/Betrag nach Vorschlag »",
+     "zurueck": "modification suivante (@rueckweg src/modules/projekte/repository.js:786)",
+     "brancher": "recalcul du Nachtrag erfasst à chaque nouvelle consommation LV"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Aucun signal",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "2": {
+     "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Exécuter le geste après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Plafonné : montant (geld ≤ 3)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/projekte/export.js:167"
+   ],
+   "suivants": [],
+   "doutes": "",
+   "bouton": "aucun (effet du 1er PDF)",
+   "declencheur": "geste:projekte.ntAntragTracker (export PDF)",
+   "id": "projekte.ntAntragDatumFestschreiben",
+   "titre_de": "Datum des NT-Antrags beim ersten PDF festschreiben",
+   "fichier_ligne": "src/modules/projekte/repository.js:855",
+   "appels": [
+    "src/modules/projekte/repository.js:859",
+    "src/modules/projekte/repository.js:867",
+    "src/modules/projekte/repository.js:870"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nachtraege (antragDatum, une fois)"
+    }
+   ],
+   "ecran": "export PDF du NT-Antrag src/modules/projekte/export.js:167",
+   "profil": "projektmanager",
+   "droit": "src/lib/roles.js:1139 (nachtrag) ; porte src/modules/projekte/repository.js:875 (torWache nachtrag)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/repository.js:870",
+     "quoi": "nachtrag_antrag_datum",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "signal",
+    "was": "premier PDF NT-Antrag généré",
+    "erkannt": "src/modules/projekte/export.js:167",
+    "brancher": ""
+   },
+   "signal_aus": "Verlauf nachtrag_antrag_datum (src/modules/projekte/repository.js:870)",
+   "auto": {
+    "klasse": "automatisch",
+    "beleg": "src/modules/projekte/export.js:165-167 ; src/modules/projekte/repository.js:864 (une fois, sous projekte:nachtrag_tracker)"
+   },
+   "stufen": {
+    "1": {
+     "tut": "Fait seul au 1er PDF (sans niveau)",
+     "pfad": "src/modules/projekte/repository.js:867"
+    },
+    "2": {
+     "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Exécuter le geste après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Exécuter seul dans les bornes, avec Einspruch",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/projekte/components/NachtragZahlung.jsx:26"
+   ],
+   "suivants": [],
+   "doutes": "Correction du lot projekte1 : la porte est torWache('nachtrag') (src/modules/projekte/repository.js:906), pas 'projekte' — le statistiker n'y écrit pas.",
+   "bouton": "« Zahlung erfassen »",
+   "declencheur": "clic",
+   "id": "projekte.nachtragZahlungErfassen",
+   "titre_de": "Zahlungseingang am abgerechneten Nachtrag erfassen",
+   "fichier_ligne": "src/modules/projekte/repository.js:885",
+   "appels": [
+    "src/modules/projekte/repository.js:891",
+    "src/modules/projekte/repository.js:899",
+    "src/modules/projekte/repository.js:901"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nachtraege (zahlungen[])"
+    }
+   ],
+   "ecran": "NachtragZahlung src/modules/projekte/components/NachtragZahlung.jsx:26",
+   "profil": "projektmanager",
+   "droit": "src/lib/roles.js:1139 (nachtrag : master, chefin, projektmanager) ; porte src/modules/projekte/repository.js:906 (torWache nachtrag — et non projekte)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/repository.js:901",
+     "quoi": "nachtrag_zahlung_erfasst",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "paiement reçu pour la Rechnungs-Nr. du Nachtrag (registre Rechnungsausgang / Zahlungseingang)",
+    "erkannt": null,
+    "brancher": "rapprochement automatique Rechnungs-Nr. du Nachtrag ↔ paiement du registre (lot ln : ln.zahlungseingangSetzen)"
+   },
+   "signal_aus": "Verlauf nachtrag_zahlung_erfasst (src/modules/projekte/repository.js:901)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/projekte/repository.js:895 (abgerechnet)",
+      "src/modules/projekte/nachtrag.js:352 (nachtragZahlungFehler)"
+     ],
+     "schwelle": "paiement du registre avec la même Rechnungs-Nr. que n.rechnungNr, montant > 0, date lisible, pas encore dans zahlungen",
+     "sichtbar": "ligne de paiement marquée « aus Register » + Verlauf",
+     "zurueck": "aucune porte de retrait (brancher un storno de ligne)",
+     "brancher": "Wächter Zahlungseingang → nachtragZahlung à niveau ≥ 4 (geld ≤ 3 : donc Ja requis)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Aucun signal",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "2": {
+     "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Exécuter le geste après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Plafonné : argent (geld ≤ 3)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/projekte/components/NachtragNachweis.jsx:41"
+   ],
+   "suivants": [
+    "projekte.nachtragStatusSetzen"
+   ],
+   "doutes": "Correction du lot projekte1 : porte torWache('nachtrag') (src/modules/projekte/repository.js:937).",
+   "bouton": "« Nachweis speichern »",
+   "declencheur": "clic",
+   "id": "projekte.nachtragNachweisSetzen",
+   "titre_de": "Nachweis (Belege, Einsätze, LN) am Nachtrag setzen",
+   "fichier_ligne": "src/modules/projekte/repository.js:917",
+   "appels": [
+    "src/modules/projekte/repository.js:921",
+    "src/modules/projekte/repository.js:929",
+    "src/modules/projekte/repository.js:931"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nachtraege (dateien, einsaetze, lnIds — différence relue)"
+    }
+   ],
+   "ecran": "NachtragNachweis src/modules/projekte/components/NachtragNachweis.jsx:41",
+   "profil": "projektmanager",
+   "droit": "src/lib/roles.js:1139 (nachtrag : master, chefin, projektmanager) ; porte src/modules/projekte/repository.js:937 (torWache nachtrag — et non projekte)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/repository.js:931",
+     "quoi": "nachtrag_nachweis_ergaenzt",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "LN / Einsatz de la Baustelle du Nachtrag",
+    "erkannt": null,
+    "brancher": "même Wächter que projekte.nachtragNachweisErgaenzen"
+   },
+   "signal_aus": "Verlauf nachtrag_nachweis_ergaenzt (src/modules/projekte/repository.js:931)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/projekte/repository.js:942 (nachweisDifferenz)",
+      "src/modules/projekte/nachtrag.js:376"
+     ],
+     "schwelle": "Einsätze (SID) du plan sur la Baustelle/Los dans le Zeitraum du Nachtrag et LN freigegeben correspondants",
+     "sichtbar": "Nachweis complété + Verlauf",
+     "zurueck": "retrait par ce même geste (différence)",
+     "brancher": "Wächter à niveau ≥ 4"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Aucun signal",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "2": {
+     "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Exécuter le geste après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Exécuter seul dans les bornes, avec Einspruch",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/phasec/PhaseCSchirme.jsx:292"
+   ],
+   "suivants": [],
+   "doutes": "Écran hors périmètre D2 (phasec). La porte n'est pas sous mitWache : le droit est jugé dans la méthode.",
+   "bouton": "choix de l'Akte (« Akte … gewählt »)",
+   "declencheur": "clic",
+   "id": "projekte.aktenRegisterSetzen",
+   "titre_de": "AKTE-Register setzen (Akte wählen, mehrere Akten berührt)",
+   "fichier_ligne": "src/modules/projekte/repository.js:159",
+   "appels": [
+    "src/modules/projekte/repository.js:162",
+    "src/modules/projekte/repository.js:166",
+    "src/modules/projekte/repository.js:101",
+    "src/modules/projekte/repository.js:109",
+    "src/modules/projekte/repository.js:121"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:akten (eintraege) + compteur akte|… dans state:dokumentationen"
+    }
+   ],
+   "ecran": "PhaseCSchirme src/modules/phasec/PhaseCSchirme.jsx:292",
+   "profil": "projektmanager",
+   "droit": "src/lib/roles.js:1574 (projekte) jugé sur le profil de session src/modules/projekte/repository.js:161",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "statistiker"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/repository.js:166",
+     "quoi": "akten_register_gesetzt (avant/après nombre d'entrées)",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "plusieurs Akten touchées par une grappe (mehrdeutig de konsolidieren)",
+    "erkannt": "src/modules/projekte/repository.js:250 (mehrdeutig rendu à l'écran)",
+    "brancher": ""
+   },
+   "signal_aus": "Verlauf akten_register_gesetzt (src/modules/projekte/repository.js:166)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/lib/akte.js (normAktenRegister)",
+      "src/modules/projekte/repository.js:257 (konsolidieren : mehrdeutig)"
+     ],
+     "schwelle": "une seule Akte ouverte du même Kunde et de la même Baustelle parmi les ambiguës",
+     "sichtbar": "Verlauf « Akte gewählt (Zwilling) »",
+     "zurueck": "nouveau setzen (registre entier ; les retraits sont annoncés)",
+     "brancher": "choix automatique quand l'ambiguïté se résout par Kunde/Baustelle"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Question à l'écran (mehrdeutig)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "2": {
+     "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Exécuter le geste après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Exécuter seul dans les bornes, avec Einspruch",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/phasec/PhaseCSchirme.jsx:519",
+    "src/modules/projekte/punktFolge.js:22"
+   ],
+   "suivants": [],
+   "doutes": "Volontairement sans cloche (commentaire l.199-206). La Checkliste complète ne déclenche rien (aucun endSignal « Checkliste vollständig »).",
+   "bouton": "case « OK » d'un point",
+   "declencheur": "clic",
+   "id": "projekte.checklistePunktAbzeichnen",
+   "titre_de": "Punkt der Baustellen-Checkliste abzeichnen / zurücknehmen",
+   "fichier_ligne": "src/modules/projekte/repository.js:208",
+   "appels": [
+    "src/modules/projekte/repository.js:219",
+    "src/modules/projekte/repository.js:235",
+    "src/modules/projekte/repository.js:239"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:akten (eintraege[].pruefungen[punkt] {geprueft, von, am, rolle})"
+    }
+   ],
+   "ecran": "PhaseCSchirme (Checkliste) src/modules/phasec/PhaseCSchirme.jsx:519",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1575 (checkliste_abzeichnen : master, chefin, statistiker, projektmanager, qm, einsatzleiter, material) ; src/modules/projekte/repository.js:210 ; serveur supabase/migrations/20261028030900_w4_checkliste_abzeichnen.sql:12",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "statistiker",
+    "projektmanager",
+    "qm",
+    "material"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/repository.js:239",
+     "quoi": "checkliste_punkt_geprueft",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "contrôle fait sur place",
+    "erkannt": "src/modules/phasec/PhaseCSchirme.jsx:519",
+    "brancher": ""
+   },
+   "signal_aus": "Verlauf checkliste_punkt_geprueft (src/modules/projekte/repository.js:239)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/lib/checkliste.js (clés des points)",
+      "state:akten"
+     ],
+     "schwelle": "points de matériel dont la livraison est confirmée dans le plan (Kasten mat) — jamais un point de sécurité (attestation humaine, note 29)",
+     "sichtbar": "point coché « Zwilling (Lieferung bestätigt) » + Verlauf",
+     "zurueck": "punktGeprueft(..., false) garde l'aller (src/modules/projekte/repository.js:228)",
+     "brancher": "pré-cocher les points matériel prouvés par le plan, à niveau ≥ 4"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Aucun signal",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "2": {
+     "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Exécuter le geste après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Exécuter seul dans les bornes, avec Einspruch",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/ln/components/LnwTab.jsx:292",
+    "src/modules/phasec/PhaseCSchirme.jsx:301",
+    "src/modules/projekte/repository.js:264"
+   ],
+   "suivants": [
+    "projekte.checklistePunktAbzeichnen"
+   ],
+   "doutes": "Porte dans ce lot ; geste rendu par le lot ln1 (même id, fusionné à l'assemblage). Rien n'est écrit si plusieurs Akten sont touchées.",
+   "bouton": "« Akte anlegen »",
+   "declencheur": "clic",
+   "id": "ln.lnwAkteAnlegen",
+   "titre_de": "Akte für die Baustelle anlegen / konsolidieren (AKTE-Nummer)",
+   "fichier_ligne": "src/modules/projekte/repository.js:257",
+   "appels": [
+    "src/modules/projekte/repository.js:260",
+    "src/modules/projekte/repository.js:268"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:akten + compteur au carnet state:dokumentationen"
+    },
+    {
+     "art": "rpc",
+     "cible": "numéro AKTE au serveur (akteKonsolidierenMitServer, src/lib/akteNummer.js)"
+    }
+   ],
+   "ecran": "LnwTab src/modules/ln/components/LnwTab.jsx:292 ; PhaseCSchirme src/modules/phasec/PhaseCSchirme.jsx:301",
+   "profil": "lnb",
+   "droit": "src/lib/roles.js:1586 (akte : tous les profils sauf qm) ; src/modules/projekte/repository.js:259",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "projektmanager",
+    "statistiker",
+    "verwaltung",
+    "material"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/projekte/repository.js:268",
+     "quoi": "akten_register_gesetzt (ref numéro AKTE)",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "grappe de Baustelle (plan) sans Akte",
+    "erkannt": "src/lib/dokument/planFolger.js:581 (HF14, dokument:akte_mit_checkliste : l'Akte naît avec la Checkliste)",
+    "brancher": ""
+   },
+   "signal_aus": "Verlauf akten_register_gesetzt (src/modules/projekte/repository.js:268)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/projekte/repository.js:262 (akteKonsolidierenMitServer)"
+     ],
+     "schwelle": "grappe sans Akte et non ambiguë (mehrdeutig vide)",
+     "sichtbar": "Akte AKTE-<année>-NNNN créée + Verlauf",
+     "zurueck": "aucun retrait de numéro (jamais deux fois) ; l'entrée se retire par setzen annoncé",
+     "brancher": "planFolger sous dokument:akte_mit_checkliste le fait déjà au plan — à généraliser"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Aucun signal",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "2": {
+     "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Exécuter le geste après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Exécuter seul dans les bornes, avec Einspruch",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   }
+  }
+ ],
+ "techniques": [
+  {
+   "id": "projekte.tech.projektDokuRufen",
+   "appels": [
+    "src/modules/projekte/projektDokuRepository.js:42"
+   ],
+   "raison": "rufen() de projektDokuRepository : enveloppe RPC partagée par lesen (projekt_doku_lesen, lecture), speichern et unterschreiben ; les gestes projekte.projektDokuSpeichern / projekte.projektDokuUnterschreiben (lot projekte1, ProjektDokumentation.jsx) portent la valeur métier ; garde serveur supabase/migrations/20261214100000_projekt_dokumentation.sql:129-139"
+  },
+  {
+   "id": "projekte.tech.projektAendern",
+   "appels": [
+    "src/modules/projekte/repository.js:384",
+    "src/modules/projekte/repository.js:397",
+    "src/modules/projekte/repository.js:400"
+   ],
+   "raison": "aendern(id, patch) : porte partagée de state:projekte (patch fonction de l'état relu, refus des prix/Soll < 0, rien si identique, Verlauf projekt_geaendert l.400). Les gestes sont chez les appelants (lot projekte1) : projekte.losLnErfassen, lvImportieren, lvDbStammdatenSetzen, baustelleZuordnen, sollSetzen, projektLnModusSetzen, projektArchivieren, nmProjektAendern, nachtragModellEinschalten, trackerLnFeldKorrigieren, trackerParameterSpeichern, trackerLvZelleSetzen."
+  },
+  {
+   "id": "projekte.tech.nachtragErfassen",
+   "appels": [
+    "src/modules/projekte/repository.js:642",
+    "src/modules/projekte/repository.js:670",
+    "src/modules/projekte/repository.js:673"
+   ],
+   "raison": "nachtragErfassen : porte partagée de la saisie d'un Nachtrag (state:nachtraege, n° serveur nummer_ziehen via nachtragNummer.js:31, dédoublonnage 10 s et clientRequestId, positions LV, Verlauf nachtrag_erfasst, AUCUNE cloche). Gestes chez les appelants (lot projekte1) : projekte.nachtragKandidatErfassen, nachtragFreiErfassen, nachtragAusLosBeantragen, nachtragAusLvErfassen, ntAntragTracker, nmNtAntragUebernehmen, mehrleistungAlsNachtrag."
+  }
+ ],
+ "lectures": [
+  {
+   "appels": [
+    "src/modules/projekte/wochenplanProjekte.js:7"
+   ],
+   "raison": "projekteRepository.liste() : lecture de state:projekte pour le Wochenplan (nurLesen, repository.js:758)"
+  }
+ ],
+ "ablaeufe": [
+  {
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2)",
+    "granularitaet": "domaine",
+    "erbt": "chaque pas hérite du niveau du domaine projekte ; NON LU (0 lecteur dans src/modules/projekte) — la chaîne n'a aucun niveau effectif ; argent plafonné à 3 (autopilot_autonomie.sql:117-124)"
+   },
+   "trous": [
+    "Navigateur seul si business:lv_alarm_server_1213 AUS : sans session ouverte d'un profil projekte, aucune cloche — brancher la clé serveur par défaut (job n3_lv_verbrauch_ticken)",
+    "La cloche ne pose aucun brouillon de Nachtrag : la proposition chiffrée existe (lvLose.js:220) mais n'est jamais écrite"
+   ],
+   "weiter": [
+    "projekte.ablauf.nachtragBeantragen"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "projekte.ablauf.nachtragBeantragen",
+     "wie": "automatisch src/modules/projekte/lvVerbrauchLauf1213.js:19 (cloche, ziel view projekte) — l'Antrag lui-même reste un clic",
+     "brancher": "à niveau ≥ 4, poser le Nachtrag erfasst chiffré (lvLose.js:220 nachtragVorschlagAusLos ; nachtragModell.js:242 ntVorschlag) sous projekte.ablauf.nachtragBeantragen"
+    }
+   ],
+   "id": "projekte.ablauf.lvVerbrauchAlarm",
+   "titre_de": "LV-Verbrauch überwachen: Glocke bei Rest ≤ Schwelle (geleistet + LN + offene RE)",
+   "ereignis": {
+    "art": "db",
+    "was": "state:projekte (abrufe, positionen) + state:nachtraege → Rest/Soll ≤ tracker.alarm",
+    "erkannt": "src/modules/projekte/components/LvWaechter.jsx:45 ; supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:19 (pg_cron 05:23)",
+    "brancher": ""
+   },
+   "schritte": [
+    {
+     "geste": "projekte.lvVerbrauchGlocke",
+     "profil": "projektmanager",
+     "ecran": "LvWaechter (coque)",
+     "tut": "Wächter: Verbrauch-Glocke senden / aufräumen (automatisch)"
+    }
+   ],
+   "endSignal": {
+    "was": "cloche lv-verbrauch:<projekt>:<los>:<rôle> (wichtig/kritisch) au projektmanager et à la chefin",
+    "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:19",
+    "soll": ""
+   }
+  },
+  {
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2)",
+    "granularitaet": "domaine",
+    "erbt": "chaque pas hérite du niveau du domaine projekte ; NON LU (0 lecteur dans src/modules/projekte) — la chaîne n'a aucun niveau effectif ; argent plafonné à 3 (autopilot_autonomie.sql:117-124)"
+   },
+   "trous": [
+    "Clé projekte:nachtrag_terrain_1208 AUS : la porte refuse, le terrain n'a aucun chemin"
+   ],
+   "weiter": [
+    "projekte.ablauf.nachtragKreislauf"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "projekte.ablauf.nachtragKreislauf",
+     "wie": "automatisch src/modules/projekte/nachtragTerrainRepository.js:61 (cloche au projektmanager) — reprise en Nachtrag par clic",
+     "brancher": "nachtragAusMehrleistung (nachtragTerrain.js:102) appliqué seul à niveau ≥ 4"
+    }
+   ],
+   "id": "projekte.ablauf.mehrleistungMelden",
+   "titre_de": "Mehrleistung auf der Baustelle melden",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "prestation au-delà du LV constatée sur place",
+    "erkannt": "src/modules/projekte/components/MehrleistungMelden.jsx:73",
+    "brancher": "nachtragErkennen (nachtrag.js:54) sur l'Ist du projet pour proposer la déclaration"
+   },
+   "schritte": [
+    {
+     "geste": "projekte.mehrleistungMelden",
+     "profil": "einsatzleiter",
+     "ecran": "MehrleistungMelden",
+     "tut": "Menge, Einheit, Fotos melden"
+    }
+   ],
+   "endSignal": {
+    "was": "Mehrleistung gemeldet + cloche mehrleistung_gemeldet au projektmanager",
+    "beleg": "src/modules/projekte/nachtragTerrainRepository.js:61",
+    "soll": ""
+   }
+  },
+  {
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2)",
+    "granularitaet": "domaine",
+    "erbt": "chaque pas hérite du niveau du domaine projekte ; NON LU (0 lecteur dans src/modules/projekte) — la chaîne n'a aucun niveau effectif ; argent plafonné à 3 (autopilot_autonomie.sql:117-124)"
+   },
+   "trous": [
+    "Personne n'est prévenu qu'un Nachtrag attend un Nachweis (aucun déclencheur vers le lnb)",
+    "Nachweis ergänzt → la confirmation n'est pas demandée (suite non déclenchée)"
+   ],
+   "weiter": [
+    "projekte.ablauf.mehrleistungBestaetigen"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "projekte.ablauf.mehrleistungBestaetigen",
+     "wie": "rien (aucune cloche à l'einsatzleiter)",
+     "brancher": "cloche à dispo:einsatzleiter après nachtragNachweisErgaenzen"
+    }
+   ],
+   "id": "projekte.ablauf.nachweisTerrain",
+   "titre_de": "LN / Nachweise vom Terrain an den Nachtrag hängen",
+   "ereignis": {
+    "art": "db",
+    "was": "Nachtrag erfasst/pruefung d'une Baustelle dont un LN est freigegeben",
+    "erkannt": null,
+    "brancher": "Wächter LN freigegeben ↔ Nachtrag ouvert de la même Baustelle (cloche au lnb)"
+   },
+   "schritte": [
+    {
+     "geste": "projekte.nachtragNachweisErgaenzen",
+     "profil": "lnb",
+     "ecran": "NachtragTerrainKarte",
+     "tut": "LN, Einsätze, Belege ergänzen (nur hinzufügen)"
+    }
+   ],
+   "endSignal": {
+    "was": "Verlauf nachtrag_nachweis_ergaenzt",
+    "beleg": "src/modules/projekte/nachtragTerrainRepository.js:107",
+    "soll": "cloche « Nachweis ergänzt » au projektmanager et à l'einsatzleiter qui doit bestätigen"
+   }
+  },
+  {
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2)",
+    "granularitaet": "domaine",
+    "erbt": "chaque pas hérite du niveau du domaine projekte ; NON LU (0 lecteur dans src/modules/projekte) — la chaîne n'a aucun niveau effectif ; argent plafonné à 3 (autopilot_autonomie.sql:117-124)"
+   },
+   "trous": [],
+   "weiter": [
+    "projekte.ablauf.nachtragKreislauf"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "projekte.ablauf.nachtragKreislauf",
+     "wie": "automatisch src/modules/projekte/nachtragTerrainRepository.js:130 (cloche info) — einreichen par clic",
+     "brancher": "à niveau ≥ 4 : pruefung → eingereicht quand confirmé + Nachweis (règle de projekte.nachtragStatusSetzen)"
+    }
+   ],
+   "id": "projekte.ablauf.mehrleistungBestaetigen",
+   "titre_de": "Mehrleistung auf dem Nachtrag bestätigen",
+   "ereignis": {
+    "art": "db",
+    "was": "Nachtrag avec Nachweis et mehrleistungBestaetigt absent",
+    "erkannt": null,
+    "brancher": "Wächter Nachtrag non confirmé → cloche einsatzleiter"
+   },
+   "schritte": [
+    {
+     "geste": "projekte.mehrleistungBestaetigen",
+     "profil": "einsatzleiter",
+     "ecran": "NachtragTerrainKarte",
+     "tut": "Mehrleistung bestätigen (einmal)"
+    }
+   ],
+   "endSignal": {
+    "was": "mehrleistungBestaetigt posé + cloche mehrleistung_bestaetigt au projektmanager",
+    "beleg": "src/modules/projekte/nachtragTerrainRepository.js:130",
+    "soll": ""
+   }
+  },
+  {
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2)",
+    "granularitaet": "domaine",
+    "erbt": "chaque pas hérite du niveau du domaine projekte ; NON LU (0 lecteur dans src/modules/projekte) — la chaîne n'a aucun niveau effectif ; argent plafonné à 3 (autopilot_autonomie.sql:117-124)"
+   },
+   "trous": [
+    "Nachtrag erfasst/pruefung qui dort ≥ 14 j : calculé (nachtrag.js:296) mais jamais sonné — brancher une cloche liegenGeblieben au projektmanager",
+    "Aucun envoi au client dans le code : « eingereicht » est un statut, pas une transmission (brancher le canal mail comme ln_mail)"
+   ],
+   "weiter": [
+    "projekte.ablauf.nachtragEntscheidungGF"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "projekte.ablauf.nachtragEntscheidungGF",
+     "wie": "automatisch src/modules/projekte/repository.js:747 (sendeAlle de la cloche eingereicht)",
+     "brancher": ""
+    }
+   ],
+   "id": "projekte.ablauf.nachtragKreislauf",
+   "titre_de": "Nachtrag führen: übernehmen, ändern, belegen, prüfen, einreichen",
+   "ereignis": {
+    "art": "signal",
+    "was": "cloches lv_alarm / lv-verbrauch / mehrleistung_gemeldet / mehrleistung_bestaetigt",
+    "erkannt": "src/modules/projekte/lvVerbrauchLauf1213.js:19 ; src/modules/projekte/nachtragTerrainRepository.js:61 ; src/modules/projekte/nachtragTerrainRepository.js:130",
+    "brancher": ""
+   },
+   "schritte": [
+    {
+     "geste": "projekte.mehrleistungAlsNachtrag",
+     "profil": "projektmanager",
+     "ecran": "MehrleistungenListe",
+     "tut": "Mehrleistung in Nachtrag übernehmen"
+    },
+    {
+     "geste": "projekte.nachtragAendern",
+     "profil": "projektmanager",
+     "ecran": "ProjekteBereich",
+     "tut": "Betrag/Menge nachtragen (erfasst/Prüfung)"
+    },
+    {
+     "geste": "projekte.nachtragNachweisSetzen",
+     "profil": "projektmanager",
+     "ecran": "NachtragNachweis",
+     "tut": "Nachweis setzen"
+    },
+    {
+     "geste": "projekte.ntAntragDatumFestschreiben",
+     "profil": "projektmanager",
+     "ecran": "export PDF",
+     "tut": "1. PDF: Antragsdatum (automatisch)"
+    },
+    {
+     "geste": "projekte.nachtragStatusSetzen",
+     "profil": "projektmanager",
+     "ecran": "ProjekteBereich",
+     "tut": "Prüfung → eingereicht"
+    }
+   ],
+   "endSignal": {
+    "was": "Nachtrag eingereicht + cloche nachtrag_eingereicht à dispo:chefin et dispo:statistiker",
+    "beleg": "src/modules/projekte/repository.js:728",
+    "soll": ""
+   }
+  },
+  {
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2)",
+    "granularitaet": "domaine",
+    "erbt": "chaque pas hérite du niveau du domaine projekte ; NON LU (0 lecteur dans src/modules/projekte) — la chaîne n'a aucun niveau effectif ; argent plafonné à 3 (autopilot_autonomie.sql:117-124)"
+   },
+   "trous": [
+    "La réponse du client n'est lue nulle part : la GF reporte la décision à la main",
+    "genehmigt non facturé depuis ≥ 7 j (nachtrag.js:303) : aucune relance au lnb"
+   ],
+   "weiter": [
+    "D2.ln.nachtragAbrechnen",
+    "projekte.ablauf.nachtragKreislauf"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.ln.nachtragAbrechnen",
+     "wie": "automatisch src/modules/projekte/repository.js:743 (cloche nachtrag_abrechenbar au lnb, vue ln)",
+     "brancher": ""
+    },
+    {
+     "ablauf": "projekte.ablauf.nachtragKreislauf",
+     "wie": "automatisch src/modules/projekte/repository.js:732 (abgelehnt → cloche au projektmanager, reprise abgelehnt → pruefung par clic)",
+     "brancher": ""
+    }
+   ],
+   "id": "projekte.ablauf.nachtragEntscheidungGF",
+   "titre_de": "Geschäftsführung entscheidet den Nachtrag (genehmigt / abgelehnt)",
+   "ereignis": {
+    "art": "signal",
+    "was": "cloche nachtrag_eingereicht (chefin)",
+    "erkannt": "src/modules/projekte/repository.js:728",
+    "brancher": ""
+   },
+   "schritte": [
+    {
+     "geste": "projekte.nachtragEntscheiden",
+     "profil": "chefin",
+     "ecran": "ProjekteBereich",
+     "tut": "genehmigt / abgelehnt (Menge genehmigt)"
+    }
+   ],
+   "endSignal": {
+    "was": "statut genehmigt/abgelehnt + cloches nachtrag_entschieden (projektmanager, auteur) et nachtrag_abrechenbar (lnb, projektmanager)",
+    "beleg": "src/modules/projekte/repository.js:747",
+    "soll": ""
+   }
+  },
+  {
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2)",
+    "granularitaet": "domaine",
+    "erbt": "chaque pas hérite du niveau du domaine projekte ; NON LU (0 lecteur dans src/modules/projekte) — la chaîne n'a aucun niveau effectif ; argent plafonné à 3 (autopilot_autonomie.sql:117-124)"
+   },
+   "trous": [
+    "Aucun signal entre abgerechnet et le paiement ; aucun état final « bezahlt »"
+   ],
+   "weiter": [],
+   "weiter_ausloesung": [],
+   "id": "projekte.ablauf.nachtragZahlung",
+   "titre_de": "Zahlungseingang am abgerechneten Nachtrag erfassen",
+   "ereignis": {
+    "art": "db",
+    "was": "Nachtrag abgerechnet (rechnungNr) et paiement au registre",
+    "erkannt": null,
+    "brancher": "rapprochement Rechnungs-Nr. ↔ Zahlungseingang (ln.zahlungseingangSetzen)"
+   },
+   "schritte": [
+    {
+     "geste": "projekte.nachtragZahlungErfassen",
+     "profil": "projektmanager",
+     "ecran": "NachtragZahlung",
+     "tut": "Zahlung erfassen"
+    }
+   ],
+   "endSignal": {
+    "was": "Verlauf nachtrag_zahlung_erfasst (le statut ne change pas)",
+    "beleg": "src/modules/projekte/repository.js:901",
+    "soll": "état « bezahlt » du Nachtrag quand Σ zahlungen = betrag, avec cloche à la chefin"
+   }
+  },
+  {
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2)",
+    "granularitaet": "domaine",
+    "erbt": "chaque pas hérite du niveau du domaine projekte ; NON LU (0 lecteur dans src/modules/projekte) — la chaîne n'a aucun niveau effectif ; argent plafonné à 3 (autopilot_autonomie.sql:117-124)"
+   },
+   "trous": [
+    "Variante gespeichert : aucune cloche à la GF qui doit accepter"
+   ],
+   "weiter": [
+    "projekte.ablauf.machbarkeitGF",
+    "projekte.ablauf.lvLoseFuehren"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "projekte.ablauf.machbarkeitGF",
+     "wie": "rien (variante gespeichert sans cloche, src/modules/projekte/repository.js:533)",
+     "brancher": "cloche wichtig à dispo:chefin à varianteSpeichern"
+    },
+    {
+     "ablauf": "projekte.ablauf.lvLoseFuehren",
+     "wie": "rien : le même profil ouvre « LV & Lose » ; l'événement neuer_auftrag (src/modules/projekte/repository.js:365) n'est lu que par le jumeau",
+     "brancher": "Aufgabe « LV importieren » posée à neuer_auftrag"
+    }
+   ],
+   "id": "projekte.ablauf.projektAnlegenMachbarkeit",
+   "titre_de": "Projekt anlegen, Preise setzen, Machbarkeit als Variante festhalten",
+   "ereignis": {
+    "art": "db",
+    "was": "numéros du plan sans projet / Anfrage client",
+    "erkannt": "src/modules/projekte/logic.js:639 (écran)",
+    "brancher": "Wächter « Projekt fehlt » au projektmanager"
+   },
+   "schritte": [
+    {
+     "geste": "projekte.projektAnlegen",
+     "profil": "projektmanager",
+     "ecran": "ProjekteBereich",
+     "tut": "Projekt anlegen"
+    },
+    {
+     "geste": "projekte.katalogPreisSetzen",
+     "profil": "projektmanager",
+     "ecran": "Preiskatalog",
+     "tut": "Preise je Kunde"
+    },
+    {
+     "geste": "projekte.machbarkeitVarianteSpeichern",
+     "profil": "projektmanager",
+     "ecran": "MachbarkeitPanel",
+     "tut": "Variante speichern"
+    },
+    {
+     "geste": "projekte.machbarkeitVarianteVerwerfen",
+     "profil": "projektmanager",
+     "ecran": "MachbarkeitPanel",
+     "tut": "Variante verwerfen"
+    }
+   ],
+   "endSignal": {
+    "was": "Verlauf projekt_angelegt + événement jumeau neuer_auftrag ; variante erfasst",
+    "beleg": "src/modules/projekte/repository.js:365",
+    "soll": "cloche à la chefin « Variante wartet auf Entscheidung »"
+   }
+  },
+  {
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2)",
+    "granularitaet": "domaine",
+    "erbt": "chaque pas hérite du niveau du domaine projekte ; NON LU (0 lecteur dans src/modules/projekte) — la chaîne n'a aucun niveau effectif ; argent plafonné à 3 (autopilot_autonomie.sql:117-124)"
+   },
+   "trous": [
+    "La suite (le teamleiter planifie la variante) n'a pas d'Ablauf relié dans le code : le plan change par un geste séparé de projektierung — brancher un Ablauf projektierung déclenché par machbarkeit_angenommen"
+   ],
+   "weiter": [],
+   "weiter_ausloesung": [],
+   "id": "projekte.ablauf.machbarkeitGF",
+   "titre_de": "Auftrag unter Bedingungen annehmen (Geschäftsführung)",
+   "ereignis": {
+    "art": "db",
+    "was": "variante erfasst dans projekt.varianten",
+    "erkannt": null,
+    "brancher": "cloche à varianteSpeichern"
+   },
+   "schritte": [
+    {
+     "geste": "projekte.machbarkeitVarianteAnnehmen",
+     "profil": "chefin",
+     "ecran": "MachbarkeitPanel",
+     "tut": "unter Bedingungen annehmen"
+    }
+   ],
+   "endSignal": {
+    "was": "cloche machbarkeit_angenommen au teamleiter « Wochenplan noch nicht geändert »",
+    "beleg": "src/modules/projekte/repository.js:570",
+    "soll": ""
+   }
+  },
+  {
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2)",
+    "granularitaet": "domaine",
+    "erbt": "chaque pas hérite du niveau du domaine projekte ; NON LU (0 lecteur dans src/modules/projekte) — la chaîne n'a aucun niveau effectif ; argent plafonné à 3 (autopilot_autonomie.sql:117-124)"
+   },
+   "trous": [],
+   "weiter": [],
+   "weiter_ausloesung": [],
+   "id": "projekte.ablauf.projektLoeschen",
+   "titre_de": "Projekt löschen (Papierkorb, Nachträge archivieren)",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "projet saisi par erreur / abandonné",
+    "erkannt": "src/modules/projekte/components/ProjekteBereich.jsx:339",
+    "brancher": ""
+   },
+   "schritte": [
+    {
+     "geste": "projekte.projektLoeschen",
+     "profil": "projektmanager",
+     "ecran": "ProjekteBereich",
+     "tut": "löschen mit Grund"
+    }
+   ],
+   "endSignal": {
+    "was": "Verlauf projekt_geloescht + Papierkorb + retrait des cloches des Nachträge",
+    "beleg": "src/modules/projekte/repository.js:479",
+    "soll": ""
+   }
+  },
+  {
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2)",
+    "granularitaet": "domaine",
+    "erbt": "chaque pas hérite du niveau du domaine projekte ; NON LU (0 lecteur dans src/modules/projekte) — la chaîne n'a aucun niveau effectif ; argent plafonné à 3 (autopilot_autonomie.sql:117-124)"
+   },
+   "trous": [
+    "Libération sans suite : les bögen préparés gardent leur manque jusqu'à un nouveau « vorbereiten » manuel"
+   ],
+   "weiter": [
+    "projekte.ablauf.kontrolleVorbereiten"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "projekte.ablauf.kontrolleVorbereiten",
+     "wie": "rien : la cloche ne va pas à l'einsatzleiter, et le nachführen automatique ne réagit qu'au plan changé (KontrolleVorbereiten.jsx:156)",
+     "brancher": "à la libération, re-préparer (nachfuehren) les Kontrollbögen ouverts qui portent le manque qm_freigabe, ou sonner dispo:einsatzleiter"
+    }
+   ],
+   "id": "projekte.ablauf.qmFreigabe",
+   "titre_de": "QM-Freigabe der Kontrollbogen-Vorlage erteilen / zurückziehen",
+   "ereignis": {
+    "art": "db",
+    "was": "version suivie du modèle (QM_VORLAGEN) sans libération",
+    "erkannt": null,
+    "brancher": "Wächter de version → cloche au qm"
+   },
+   "schritte": [
+    {
+     "geste": "projekte.qmFreigabeErteilen",
+     "profil": "qm",
+     "ecran": "PhaseCSchirme",
+     "tut": "Freigabe erteilen"
+    },
+    {
+     "geste": "projekte.qmFreigabeZurueckziehen",
+     "profil": "qm",
+     "ecran": "PhaseCSchirme",
+     "tut": "Freigabe zurückziehen (Grund)"
+    }
+   ],
+   "endSignal": {
+    "was": "state:qm_freigaben + cloches qm_freigabe (chefin, teamleiter, qm)",
+    "beleg": "src/modules/projekte/qmFreigabe.js:162",
+    "soll": ""
+   }
+  },
+  {
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2)",
+    "granularitaet": "domaine",
+    "erbt": "chaque pas hérite du niveau du domaine projekte ; NON LU (0 lecteur dans src/modules/projekte) — la chaîne n'a aucun niveau effectif ; argent plafonné à 3 (autopilot_autonomie.sql:117-124)"
+   },
+   "trous": [
+    "Ambiguïté (plusieurs Akten) laissée à l'écran de celui qui a cliqué"
+   ],
+   "weiter": [
+    "projekte.ablauf.checkliste",
+    "projekte.ablauf.akteWaehlen"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "projekte.ablauf.checkliste",
+     "wie": "rien (aucune cloche ; l'écran Checkliste lit le registre)",
+     "brancher": "cloche à l'einsatzleiter de la Baustelle"
+    },
+    {
+     "ablauf": "projekte.ablauf.akteWaehlen",
+     "wie": "rien : mehrdeutig rendu à l'écran (src/modules/projekte/repository.js:250), sans signal au projektmanager",
+     "brancher": "cloche « mehrere Akten — wählen » au projektmanager"
+    }
+   ],
+   "id": "projekte.ablauf.akteAnlegen",
+   "titre_de": "Akte für die Baustelle anlegen (AKTE-Nummer)",
+   "ereignis": {
+    "art": "db",
+    "was": "grappe de Baustelle sans Akte",
+    "erkannt": "src/lib/dokument/planFolger.js:581 (sous dokument:akte_mit_checkliste)",
+    "brancher": ""
+   },
+   "schritte": [
+    {
+     "geste": "ln.lnwAkteAnlegen",
+     "profil": "lnb",
+     "ecran": "LnwTab / PhaseCSchirme",
+     "tut": "Akte konsolidieren"
+    }
+   ],
+   "endSignal": {
+    "was": "Verlauf akten_register_gesetzt (numéro AKTE)",
+    "beleg": "src/modules/projekte/repository.js:268",
+    "soll": "cloche « Checkliste bereit » à l'einsatzleiter"
+   }
+  },
+  {
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2)",
+    "granularitaet": "domaine",
+    "erbt": "chaque pas hérite du niveau du domaine projekte ; NON LU (0 lecteur dans src/modules/projekte) — la chaîne n'a aucun niveau effectif ; argent plafonné à 3 (autopilot_autonomie.sql:117-124)"
+   },
+   "trous": [],
+   "weiter": [
+    "projekte.ablauf.checkliste"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "projekte.ablauf.checkliste",
+     "wie": "rien",
+     "brancher": "cloche à l'einsatzleiter"
+    }
+   ],
+   "id": "projekte.ablauf.akteWaehlen",
+   "titre_de": "Akte wählen, wenn mehrere Akten berührt sind",
+   "ereignis": {
+    "art": "signal",
+    "was": "konsolidieren rend mehrdeutig",
+    "erkannt": "src/modules/projekte/repository.js:250",
+    "brancher": ""
+   },
+   "schritte": [
+    {
+     "geste": "projekte.aktenRegisterSetzen",
+     "profil": "projektmanager",
+     "ecran": "PhaseCSchirme",
+     "tut": "Akte wählen"
+    }
+   ],
+   "endSignal": {
+    "was": "Verlauf akten_register_gesetzt",
+    "beleg": "src/modules/projekte/repository.js:166",
+    "soll": ""
+   }
+  },
+  {
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2)",
+    "granularitaet": "domaine",
+    "erbt": "chaque pas hérite du niveau du domaine projekte ; NON LU (0 lecteur dans src/modules/projekte) — la chaîne n'a aucun niveau effectif ; argent plafonné à 3 (autopilot_autonomie.sql:117-124)"
+   },
+   "trous": [
+    "Aucun endSignal de Checkliste complète (volontairement sans cloche par point, mais rien au total)"
+   ],
+   "weiter": [
+    "projekte.ablauf.kontrolleErfassen"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "projekte.ablauf.kontrolleErfassen",
+     "wie": "rien",
+     "brancher": "endSignal « vollständig » qui ouvre la Kontrolle au qm"
+    }
+   ],
+   "id": "projekte.ablauf.checkliste",
+   "titre_de": "Baustellen-Checkliste abzeichnen",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "contrôle fait sur place",
+    "erkannt": "src/modules/phasec/PhaseCSchirme.jsx:519",
+    "brancher": ""
+   },
+   "schritte": [
+    {
+     "geste": "projekte.checklistePunktAbzeichnen",
+     "profil": "einsatzleiter",
+     "ecran": "PhaseCSchirme (Checkliste)",
+     "tut": "Punkt abzeichnen / zurücknehmen"
+    }
+   ],
+   "endSignal": {
+    "was": "Verlauf checkliste_punkt_geprueft (par point)",
+    "beleg": "src/modules/projekte/repository.js:239",
+    "soll": "état « Checkliste vollständig » de l'Akte + cloche au qm (audit) quand tous les points sont cochés"
+   }
+  }
+ ],
+ "doutes": [
+  "Les portes du repository (anlegen, loeschen, variante*, katalogSetzen, nachtragStatus, nachtragAendern, antragDatumFestschreiben, nachtragZahlung, nachtragNachweisSetzen, mehrleistung*) portent les mêmes ids que les gestes d'écran du lot projekte1 : fusion à l'assemblage voulue (appels = lignes de la porte ici, lignes d'appel là-bas). aendern et nachtragErfassen, partagés par ≥ 7 gestes, sont des techniques.",
+  "Droit des portes nachtragZahlung et nachtragNachweisSetzen : torWache('nachtrag') (repository.js:906, :937), et non 'projekte' comme le note projekte1 — le statistiker n'y écrit pas.",
+  "QM-Freigabe, Akte setzen et Checkliste : écrans dans src/modules/phasec (hors périmètre D2) ; seules les portes sont lues ici.",
+  "checklistePunktAbzeichnen : profil einsatzleiter choisi (celui qui contrôle, note 29) parmi les sept profils de checkliste_abzeichnen ; qm possible.",
+  "Les libellés « ≤ 25 % » des cloches lv-alarm sont fixes (lvLose.js:245) même si le seuil du projet est autre — décision E13 du propriétaire, mais le texte peut mentir."
+ ],
+ "bugs": [
+  "src/modules/projekte/trackerDaten.js:31 — commentaire périmé : toleranzEur « ignoré d'ici là » alors que tracker.js:77 le lit.",
+  "src/modules/projekte/nachtragTerrainRepository.js:40 — glocke() avale toute erreur sans trace (catch vide) : une cloche mehrleistung_gemeldet perdue ne se voit nulle part.",
+  "src/modules/projekte/repository.js:292 — melde() de varianteAnnehmen avale l'échec : la cloche « Auftrag angenommen » au Teamleiter peut manquer sans signal."
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "wo": "supabase/migrations/20261214120200_autopilot_autonomie.sql:62 (selbststaendigkeit_bereich « projekte »)",
+   "fall": "nicht gelesen",
+   "betrifft": [
+    "projekte.lvVerbrauchGlocke",
+    "projekte.mehrleistungMelden",
+    "projekte.mehrleistungAlsNachtrag",
+    "projekte.nachtragNachweisErgaenzen",
+    "projekte.mehrleistungBestaetigen",
+    "projekte.projektAnlegen",
+    "projekte.projektLoeschen",
+    "projekte.machbarkeitVarianteSpeichern",
+    "projekte.machbarkeitVarianteAnnehmen",
+    "projekte.machbarkeitVarianteVerwerfen",
+    "projekte.katalogPreisSetzen",
+    "projekte.nachtragStatusSetzen",
+    "projekte.nachtragEntscheiden",
+    "projekte.nachtragAendern",
+    "projekte.ntAntragDatumFestschreiben",
+    "projekte.nachtragZahlungErfassen",
+    "projekte.nachtragNachweisSetzen",
+    "projekte.aktenRegisterSetzen",
+    "projekte.checklistePunktAbzeichnen",
+    "ln.lnwAkteAnlegen"
+   ],
+   "brancher": "un lecteur autopilotStufe('projekte') (src/lib/autopilot/autopilot.js:42-60) dans les Wächter (LvWaechter, nachtragTerrain, nachtragStatus) qui choisit : 1 cloche, 2 brouillon Mein Zwilling, 3 carte Ja, 4 exécution avec Einspruch"
+  },
+  {
+   "wo": "supabase/migrations/20261214120200_autopilot_autonomie.sql:32 (bereich « konformitaet »)",
+   "fall": "nicht gelesen",
+   "betrifft": [
+    "projekte.qmFreigabeErteilen",
+    "projekte.qmFreigabeZurueckziehen"
+   ],
+   "brancher": "Wächter de version de modèle qui lit autopilot_stufe('konformitaet')"
+  },
+  {
+   "wo": "src/modules/projekte/nachtragModell.js:79 (q1FristWirkt « relance »/« nachtrag », Frist du Regler)",
+   "fall": "gelesen ohne Wirkung",
+   "betrifft": [
+    "projekte.nachtragStatusSetzen",
+    "projekte.ablauf.nachtragKreislauf"
+   ],
+   "brancher": "la Frist « nachfassen » est lue mais ne marque que l'écran (ueberfaellig) : brancher une cloche/relance au projektmanager quand Beantragt > nachfassenTage"
+  }
+ ],
+ "schutz": [
+  {
+   "was": "Nachtrag : genehmigt / abgelehnt / storno d'un genehmigt réservés à la GF ; 0 € refusé sans motif",
+   "beleg": "src/modules/projekte/nachtrag.js:161-167"
+  },
+  {
+   "was": "Une cause = un Nachtrag vivant (rouvrir un abgelehnt dont la cause est re-réclamée est refusé)",
+   "beleg": "src/modules/projekte/repository.js:701-702"
+  },
+  {
+   "was": "abgerechnet exige la Rechnungs-Nr. ; Menge genehmigt ≥ 0 par position",
+   "beleg": "src/modules/projekte/repository.js:705 ; src/modules/projekte/trackerStatus.js:146-158"
+  },
+  {
+   "was": "Double Nachtrag d'un Los en alarme bloqué tant qu'un Nachtrag lv:<losId> est en cours",
+   "beleg": "src/modules/projekte/lvNachtragTuer.js:14-25"
+  },
+  {
+   "was": "Nachtrag modifiable seulement en erfasst/pruefung",
+   "beleg": "src/modules/projekte/repository.js:794"
+  },
+  {
+   "was": "Terrain : aucun champ d'argent, Nachweise ajoutés jamais retirés, confirmation posée une fois (miroir serveur)",
+   "beleg": "src/modules/projekte/nachtragTerrain.js:29-31, 144-155 ; supabase/migrations/20261208011700_nachtrag_terrain_nachweis.sql:94"
+  },
+  {
+   "was": "Projekt löschen : motif obligatoire, Papierkorb, Nachträge décidés archivés jamais supprimés",
+   "beleg": "src/modules/projekte/repository.js:431, 451, 469-471"
+  },
+  {
+   "was": "QM-Freigabe : seule la version suivie se libère ; retrait avec motif",
+   "beleg": "src/modules/projekte/qmFreigabe.js:146, 175"
+  },
+  {
+   "was": "Checkliste : heure et personne posées par la porte (jamais par l'écran), reprise sans effacer l'aller",
+   "beleg": "src/modules/projekte/repository.js:215-232"
+  },
+  {
+   "was": "Cloche lv-verbrauch : le navigateur se tait quand le job serveur mène (pas de double émission) ; plafond 500 cloches par passage serveur",
+   "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:13-15 ; supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:18"
+  },
+  {
+   "was": "Variante acceptée : seulement nachtrag_entscheiden (GF) ; plan réel inchangé par l'acceptation",
+   "beleg": "src/modules/projekte/repository.js:547, 570"
+  }
+ ],
+ "stufen_befunde": [
+  "Domaine projekte (lot projekte2) : 0 lecteur de niveau dans les 36 fichiers (aucun autopilotStufe / autopilotDarf / zwilling_autonomie) — confirme le befund_start de d2-stufen-referenz.json pour les portes (repository.js, nachtragTerrainRepository.js, qmFreigabe.js, projektDokuRepository.js).",
+  "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:156-162, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte.",
+  "Le seuil d'alarme par projet (projekt.tracker.alarm, sinon lvSchwelle — src/modules/projekte/trackerEinstellungen.js:43) est un vrai réglage qui agit : il commande les cloches lv-alarm et lv-verbrauch (lvVerbrauch1213.js:51, lvLose.js:186) et le job serveur (20261213200000:11). Il règle le QUAND du niveau 1, pas le niveau.",
+  "Deux automatismes de niveau 1 tournent sans niveau : la cloche lv-verbrauch (navigateur LvWaechter.jsx:45 ou cron n3-lv-verbrauch 05:23) et l'événement jumeau neuer_auftrag à la création d'un projet (repository.js:365). Ils ne s'arrêtent pas sous un niveau « 0 » et ne montent pas au-delà de 1.",
+  "Les propositions de niveau 2 sont déjà calculées sans être écrites : nachtragVorschlagAusLos (lvLose.js:220), ntVorschlag / ntBedarf (nachtragModell.js:240-242, tracker.js:169-174), ntAntrag (ntAntrag.js:60), nachtragAusMehrleistung (nachtragTerrain.js:102), sollKandidatenLv (sollLvGruppen1212.js:151), stundenOhneLvPosition (ohneLvPosition1213.js:19, seul branché aux Entscheidungen : src/lib/entscheidungen.js:1751).",
+  "Plafond argent : les gestes Nachtrag entscheiden, Machbarkeit annehmen, Preiskatalog, Zahlung, Nachtrag ändern touchent l'argent — si leurs lignes tombent dans le domaine geld, plafond 3 (20261214120200_autopilot_autonomie.sql:117-124) ; aujourd'hui ils tombent dans « projekte » par l'ancre ^nachtrag (:66-73), plafond 4 : à trancher."
+ ]
+}

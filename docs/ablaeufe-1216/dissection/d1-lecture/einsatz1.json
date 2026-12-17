@@ -1,0 +1,395 @@
+{
+ "lot": "einsatz1",
+ "fichiers": {
+  "src/lib/befehle.js": {
+   "lignes": 147,
+   "tranches": [
+    [
+     1,
+     147,
+     "Moteur des commandes métier §14.1 : SCHRITTE (7 étapes droits→validations→écriture→impacts→Verlauf→notifications→invalidations), OHNE(raison), BefehlFehler, registre REGISTER/befehlsListe/befehlDefinition, befehlDefinieren qui refuse une définition incomplète ou un doublon de nom à bereich/titre différent. Écritures : refus journalisé via ablehnungProtokollieren (l.106/110/113, verlaufDienst), verlaufDienst.schreibe (l.124), meldungsDienst.sende/zurueckziehen (l.131-132) — toutes citées dans D1. Pas de garde de profil propre : la garde est d.rechte (rechteDienst) ; une commande peut déclarer rechte=OHNE(...) et n'avoir alors aucun contrôle de droit. _registerLeeren pour les bancs."
+    ]
+   ]
+  },
+  "src/lib/befehle.metier.js": {
+   "lignes": 375,
+   "tranches": [
+    [
+     1,
+     190,
+     "Inventaire des commandes métier (befehlDefinieren) : schichtAendern (bereich plan, droit rechte.fehler('plan', drole, overrides), écrit via le callback schreiben(week) l.57 = writeWeek KV de l'hôte, impact « re-confirmer », invalide bestaetigung/unbestaetigt), durchfuehrungAbschliessen (durchfuehrung, surcharges seulement sous le Schalter, korrekturKontext mois clos, écrit durchfuehrungRepository.setzen l.82), fahrgemeinschaftBestaetigen (fahrgemeinschaftenRepository.bestaetigen l.104), tankAnfrageEinreichen (rechte=OHNE : aucun contrôle de profil, kraftstoffRepository.einreichen l.129), materialAusgeben (material + overrides, materialRepository.bewegungBuchen l.151), début de unterkunftZuordnen (unterkunftRepository.belegen l.176, impacts coût/capacité/lit double). Verlauf et cloches déclarés OHNE (faits par les repositories). Toutes les écritures sont citées dans D1."
+    ],
+    [
+     190,
+     375,
+     "Suite : unterkunftZuordnen (impact haus_doppelt = double loyer), nachtragEinreichen (bereich nachtrag ; genehmigt/abgelehnt exigent nachtrag_entscheiden ; motif obligatoire pour abgelehnt/storniert, transition jugée sur le statut du magasin relu via projekteRepository.nachtraege, Rechnungs-Nr. pour abgerechnet, Mengen genehmigt ≥0 ; écrit projekteRepository.nachtragStatus l.255), kostenZuordnen (kosten ; transporte datum/drole/kategorie aux gardes du repository ; statistikRepository.zuordnungSetzen l.311), entscheidungUmsetzen (entscheidung ; refuse de poser « Wirkung bestätigt/Ohne Wirkung » ; entscheidungRepository.statusSetzen l.344), fahrgemeinschaftAblehnen (motif obligatoire ; fahrgemeinschaftenRepository.ablehnen l.370) ; en fin de ligne 375 le Schalter durchfuehrung.befehl_ueberschreibungen. Incohérence : seules plan/material (et durchfuehrung sous Schalter) passent les surcharges de droits (overrides) à rechte.fehler ; fahrgemeinschaft, unterkunft, nachtrag, kosten, entscheidung les ignorent alors que l'écran peut les appliquer. Toutes les écritures citées dans D1."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/absenzZeilen.js": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     53,
+     "Fonction pure absenzZeilen(wochen) pour l'aperçu d'import (ImportVorschau) : pour chaque absence du bandeau « Mitarbeiter Abwesendheit », liste les jours de la semaine où la même personne (nameGleich, comparaison insensible à la casse) est planifiée (abgerechnet sinon gemeldet), avec Baustelle et Uhrzeit ; montagVon reconstruit le lundi sans fuseau (fix BUGS-947). Aucune écriture, aucun profil, aucun signal. Limite : comparaison par NOM seulement (homonymes confondus) ; la Baustelle retombe sur le premier titre non vide si le titre du jour est vide, ce qui peut afficher un chantier d'un autre jour."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/adressVorschlag.js": {
+   "lignes": 26,
+   "tranches": [
+    [
+     1,
+     26,
+     "Parties pures extraites d'AdressenErfassen : ADRESS_MOTIV_WORT (libellés allemands des motifs d'échec du service d'adresses : offline, netz, zu_viele_anfragen, server…) et vorschlagLage(text, r) qui classe la réponse en motiv/nichts/gleich/gefunden. Aucune écriture, aucun droit, aucun signal ; pas de défaut vu (abgelehnt et antwort_unlesbar affichent le même texte que server, choix assumé)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/auditFix1208.js": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Interrupteur planung:audit_fix_1208 (auditFix1208An via schalterAn, AUS par défaut/erreur), uhrzeitWieFeld (juge unique du format Uhrzeit hh:mm-hh:mm, marqueur « ohne Pause/P0 » toléré, fin 24:00 admise, début≠fin, vide=vrai) et ukElLaeuft, un Set global de verrou anti-double-clic pour la case « Unterkunft nötig » (elMarkeSchalten). Aucune écriture ici ; le verrou est en mémoire du module : si l'appelant ne le libère pas en cas d'erreur, la case reste bloquée jusqu'au rechargement (à vérifier chez l'appelant)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/avisEinePlanWoche.js": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     68,
+     "M10-B1 : après un « Plan senden » réussi, alteAviseZurueckziehen retire pour chaque homme servi ses AUTRES cloches schicht_zuweisung de la même semaine (une seule cloche par homme et par semaine). Interrupteur einsatzsteuerung:avis_eine_pro_woche_1204 (AUS par défaut, avisEineProWocheSetzen force pour les bancs), lecture bornée à 4 s via meldungenVomTyp. ÉCRITURE : notificationsRepository.zurueckziehenAlle(ids) l.66 (retrait de cloches, citée D1). Pas de garde de profil (appelée par l'envoi du plan, déjà gardé). Échec du retrait avalé en console.warn et rendu comme {ids:[]} : l'appelant ne sait pas que l'ancienne cloche est restée."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/aviseNurOffen.js": {
+   "lignes": 60,
+   "tranches": [
+    [
+     1,
+     60,
+     "Audit BEST 28.11 : aviseNurOffenLeser rend un prédicat qui exclut de la cloche « bitte bestätigen » les Schichten au statut résolu « bestaetigt » (wochenStatus sur state:conf/conf2 relu via bestaetigungRepository.list, sous mae:client via sitzungsLesung('state:conf2')). Interrupteur einsatzsteuerung:avis_nur_offen_1128 (AUS = toutes les Schichten), aviseNurOffenSetzen pour les bancs. Aucune écriture persistante, aucun profil ; lecture ratée = personne n'est retiré (cloche d'hier). Pas de défaut vu."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx": {
+   "lignes": 233,
+   "tranches": [
+    [
+     1,
+     105,
+     "En-tête doctrinal (ne lister que ce qui manque, ne toucher à aucune adresse existante), composant AdressVorschlag : au départ d'un champ (signal), interroge adresseAusText (Nominatim/OSM) et propose l'adresse trouvée avec le bouton « Übernehmen » qui ne fait que remplir le champ local (aucune écriture persistante) ; affiche « Keine Adresse in Deutschland gefunden für » ou le motif. zeilenLesen parse un collage « Nom;Adresse » / tabulation en ne coupant qu'au premier séparateur et marque les doublons (mehrfach). Pas de droit ni de signal ici."
+    ],
+    [
+     106,
+     233,
+     "Écran « Adressen erfassen » (AdressenErfassen) : liste les Mitarbeiter sans start/adresse et TOUTES les Baustellen reçues, saisie par champ ou collage « Aus Tabelle einfügen » (homonymes et doublons refusés, comptés « Name nicht zugeordnet »). ÉCRITURE déléguée à l'hôte : bouton « Speichern » l.229 → onSpeichern l.111 → hostSpeichern(maWerte, bau filtrés) avec garde anti-double-tap (sendet) ; geste cité D1 (l.106/229). Pas de garde de profil dans le composant (dépend de l'hôte). Incohérence : les Baustellen sont filtrées sur la liste courante mais maWerte part tel quel (valeurs vides comprises, ids éventuellement plus listés) ; « Schließen » sans avertissement perd la saisie non enregistrée."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/AssistentPanel.jsx": {
+   "lignes": 647,
+   "tranches": [
+    [
+     1,
+     170,
+     "En-tête du panneau « Planungs-Assistent » (W4) : il n'écrit rien lui-même, les gestes sortent vers l'appelant. Imports (tapSperre anti-double-tap, useSinnMelden/planungHerkunft du Zwilling, planungsErklaerung, planungsVorschlaege, sperrText, interrupteurs r36/q3), constantes TAGE, ART_TON/ART_WORT (Offene Funktion, Sakra, Stammteam, Person, Hinweis), AUSNAHME_WORT (motifs de la Bedarfsprognose), HINDERNIS_WORT (« Monat abgeschlossen », « Nur lesen », « Keine freie Zeile »), basisText (« 7 von 9 Wochen » ou « nicht bekannt »), GrundZeile (une raison de rang), début de la signature du composant (props du jour, candidats, pruefe, nurLesen…). Aucune écriture dans la tranche."
+    ],
+    [
+     170,
+     329,
+     "Fin des props (kopfExtra, barem, bedarf) et corps : ligne 195 useSinnMelden(planungHerkunft…) qui, sous la clé zwilling:alle_sinne_1213, publie les constats du Planungsassistent vers le Zwilling (assistentAbgleichen → rpc zwilling_fakten_melden, écriture serveur NON citée dans D1). États offen/sektion, fenêtre de 10 bloqués, tapSperre ; uebernehmen() est gardé par nurLesen et darfTippen, mais ablehnen() (l.222) ne vérifie ni nurLesen ni double tap. Filtre par fonction (boutons « Alle » + chips), onglets Vorschläge/Kandidaten/Warum/Bedarf/Wirkung, début des cartes de propositions. Profil : celui qui planifie (plan, einsatzleiter/teamleiter) — aucune garde lue ici, nurLesen vient de l'appelant."
+    ],
+    [
+     330,
+     489,
+     "Cartes de propositions : pastille d'art, titre, noms, base « Grundlage » et « Vertrauen % », motif de refus ; boutons « ✓ Übernehmen » (désactivé si nurLesen/inapplicable, l.366 → uebernehmen l.221) et « Nicht vorschlagen » (l.370 → ablehnen l.222, visible et actif même en lecture seule). Section Kandidaten : bloqués ⛔ (10 montrés, reste compté, « ohne genannten Grund »), état vide motivé, chaque candidat avec « ⓘ Warum » (déplie kandidatErklaerung) et « ＋ einplanen » (l.468, onEinplanen via darfTippen, désactivé par le verdict pruefe). Les gestes sont cités D1 aux l.221/222/468. Défaut : key={n} des candidats = le nom seul (les homonymes partagent une clé React, défaut corrigé pour les bloqués mais pas ici)."
+    ],
+    [
+     490,
+     647,
+     "Section « Warum » (barème : part % ou « nicht begrenzt », poids par unité, emplacement BaremEditor), onglet « Wirkung » sous r36An (WirkungsRang qui reçoit onEinplanen/pruefe/nurLesen, et LehrenNebenan), section « Bedarf » : états rechnet/« Nicht gelesen »/« Kein Bedarf für diesen Zeitraum gefunden », tableau KW/Funktion/Bestätigter Bedarf/Mobilisierbare Kapazität/Defizit avec le détail dépliable des exclus et incertains (AUSNAHME_WORT) et la formation. Aucune écriture, aucun signal ; lecture seule de valeurs déjà calculées."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/BaremEditor.jsx": {
+   "lignes": 165,
+   "tranches": [
+    [
+     1,
+     91,
+     "Éditeur de barème U7.5 (BaremEditor) : rappelle que les verrous (STRATEGIE_UNANTASTBAR) ne se pondèrent pas ; état des neuf poids GEWICHT_SCHLUESSEL en virgule allemande, champ de collage JSON (fremde = clés inconnues), clientRequestId « ruf » frappé à l'ouverture pour l'idempotence de baremRepository.wechseln, lecteur zahlVon (champ vide = null, pas zéro — fix BUGS-947 S122-4/6), calcul à chaque frappe de gfEinstellungPruefen(eigene) et de la liste ungueltig. Aucune écriture dans cette tranche."
+    ],
+    [
+     92,
+     165,
+     "Rendu « Eigene Gewichtung » : un champ par poids, champ « Einfügen » qui sépare les clés connues (remplissent les champs) des inconnues (envoyées au verdict), pastille baremId, pastilles « verworfen » (rouge pour gesetzliche_sperre, ambre pour clé inconnue), « N× keine Zahl ». ÉCRITURE déléguée : bouton « Speichern » l.160 → onSpeichern(pruefung.gewichte, ruf) (barème du GF, cité D1 l.33/160), désactivé tant qu'un champ est invalide ; « Abbrechen ». Pas de garde de profil ici (GF/chefin attendu, garde chez l'hôte). Pas d'anti-double-tap local, mais la clé ruf rend le second envoi idempotent."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx": {
+   "lignes": 100,
+   "tranches": [
+    [
+     1,
+     100,
+     "Marque « Eigentum der Maßnahme » de l'en-tête du Baustellenkasten (Josan / Fremdfirma / unbekannt) : n'importe aucun repository, rend la marque neuve par onChange(kastenEigentumSetzen(e, feld, w)) l.59 que le panneau du Kasten d'App.jsx pose sur block.eigentum (écriture de la semaine, cités D1 l.48/59). Boutons de choix l.82 (« Josan », « Fremdfirma », « unbekannt ») et champ « Firma » via GeduldigesFeld au commit l.91 ; refus de la porte affiché (klartextBreit). Garde : nurLesen ou onChange absent = lecture seule ; aucun profil lu ici. Pas de défaut vu (le choix « unbekannt » efface aussi la marque, voulu)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/DispoFalten.jsx": {
+   "lignes": 67,
+   "tranches": [
+    [
+     1,
+     67,
+     "Rangée des dépliants de la Dispo (Wortlaut 474) : DispoFalte (au bureau rend ses enfants tels quels, au téléphone un <details> fermé titre/compte/chevron, corps borné) et DispoFalten (au téléphone, non-dépliants d'abord puis dépliants triés par DISPO_FALTEN) ; sous hotfix:entlasten_1215 tout passe par EntlastenFalte/EntlastenGruppe (Kosten sans chiffre, Planungsassistent replié au bureau via FALTE_TITEL). Aucune écriture métier, aucun profil, aucun signal (l'état ouvert/fermé éventuel d'EntlastenFalte est une commodité d'affichage). Pas de défaut vu ; rang() lit props.k ou props.falteK."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/ErsatzListe.jsx": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Écran « Ersatz in dieser Woche » (QCM PK.1) : liste en lecture seule des remplacements de la semaine (Tag, Baustelle, Funktion, « Gemeldet als », « Abgerechnet als ») calculée par ersatzListe(woche) ; ne rend rien sans remplacement, et masqué entièrement sous la clé plan:ersatzliste_ausblenden_1212 (décision de la propriétaire). Aucune écriture, aucun profil, aucun signal ; pas de défaut vu."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx": {
+   "lignes": 154,
+   "tranches": [
+    [
+     1,
+     79,
+     "En-tête et état de DistanzKorrektur (correction manuelle du km de la matrice) : quatre verrous déclarés (droit darfSchreiben('plan') via la prop darfKorrigieren, motif obligatoire, trace distanz_gesetzt avec ancien/nouveau km, pas de verrou de mois car la matrice n'est pas datée). États offen/filter/bearb/laeuft (anti-double-envoi S122-8) ; sans droit le composant ne rend rien (l.59) ; zeilenAusMatrix ; kmVon lit le nombre allemand (point = milliers, virgule = décimales, double virgule refusée). Profil : écrivains du domaine plan (einsatzleiter/teamleiter/chefin selon roles.js). Aucune écriture dans cette tranche."
+    ],
+    [
+     80,
+     154,
+     "speichern(z) : refuse sans motif (« Grund ist Pflicht ») ou km ≤ 0, puis ÉCRITURE distanzRepository.setzen({art,von,nach},{km arrondi 0,1, quelle MANUELL, lage, am heuteIso()}, akteur, {grund}) l.91 (citée D1), toast « Entfernung korrigiert » et onGeaendert. Rendu : bouton « ✎ Entfernung korrigieren », recherche « Adresse suchen … », 40 trajets max (« weitere — bitte suchen »), par trajet « ✎ Korrigieren » puis champs km et « Grund (Pflicht) », « Abbrechen » et « Speichern » (l.137, désactivé pendant l'envoi et sans motif). Le km pré-rempli vient de String(z.km) en notation à point : une valeur comme « 12.500 » retapée par l'utilisateur serait lue 12 500 km (règle voulue, mais sans garde de plausibilité haute)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/GeoLauf.jsx": {
+   "lignes": 256,
+   "tranches": [
+    [
+     1,
+     117,
+     "Runner de remplissage de la matrice des distances (U4.4) : en-tête (holen sépare route=gemessen et luftlinie=geschätzt, cadence Nominatim 1,1 s). GeoLauf calcule geoFortschritt, monte DistanzKorrektur seulement si drole fourni et darfSchreiben('plan', drole, schreibRechte) (l.58). Si rien à calculer : bandeau « Entfernungs-Matrix · nichts zu berechnen », « keine Baustellen-Adresse hinterlegt », compteur « N / M mit Startadresse » avec les noms manquants en infobulle, bouton « Adressen erfassen » (onErfassen) ; sinon seule la correction reste. Aucune écriture dans cette tranche."
+    ],
+    [
+     118,
+     256,
+     "starten() (bouton « Matrix füllen » l.248, « Stopp » l.250) : boucle geoTakt/holenMitQuelle qui recalcule la file à chaque tour, compte geschrieben/geschätzt/nichtGefunden/aufgegeben, ÉCRIT par paquets de 20 puis en fin et en catch via schreiben() → distanzRepository.setzenViele(paare, 'geo') l.213 (citée D1), toasts bilan/« Stopp »/« Geo-Lauf abgebrochen ». Le bandeau affiche fertig/gesamt, temps restant, « ohne Startadresse », « geschätzt », « unbekannt ». DÉFAUT : « Matrix füllen » n'a AUCUNE garde de droit (seule la correction manuelle est gardée par darfSchreiben('plan')), alors que l'écriture touche le Kraftstoff et les Fahrtkosten ; l'acteur de la trace est le littéral 'geo', pas l'utilisateur."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/ImportVorschau.jsx": {
+   "lignes": 365,
+   "tranches": [
+    [
+     1,
+     185,
+     "Aperçu d'import du classeur de Dispo (B2/P1) : n'écrit rien, rend la sélection par onBestaetigen(auswahl), l'écriture et la sauvegarde préalable sont dans App.jsx. Définit ZIEL_LABEL (Kontakt, Hinweis, Bemerkung, Art der Arbeit, SiPla, Unterlagen, Ignorieren), fensterBreite, wochenAus (trois emballages), état entscheidungen + sendet (anti double tap), calcul des quatre états (fehler/laedt/ungelesen/leer) qui s'ajoutent à darfBestaetigen pour fermer la porte, phrase unique « grund », setzen(); en-tête « Import-Vorschau », « Nichts wird geschrieben, bevor du bestätigst. », bloc d'erreur et début du squelette de chargement. Aucun profil lu."
+    ],
+    [
+     186,
+     365,
+     "Rendu : squelette « Die Datei wird gelesen … », « Noch keine Datei gelesen », « Nichts zu importieren », tableau Woche/Übernommen/Vorgeschlagen/Unbekannt/Doppelt + Gesamt, section « Abwesenheiten aus der Mappe » (absenzZeilen, pastille « am selben Tag eingeplant », non reprises dans le module Urlaub), « Nicht erkannte Zellen » avec un choix de destination par cellule (boutons ZIEL_LABEL, état local seulement), « Doppelte Zellen », pied avec motif et « Noch offen N ». ÉCRITURE déléguée : « Import bestätigen » l.355 → onBestaetigen({...entscheidungen}) (citée D1 l.106/355), « Abbrechen ». Une absence planifiée le même jour n'empêche pas la confirmation (simple avertissement rouge) ; a.unvollstaendig est lu mais absenzZeilen ne le pose jamais lui-même (dépend de dispoLesen)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/KastenAuftrag.jsx": {
+   "lignes": 241,
+   "tranches": [
+    [
+     1,
+     127,
+     "Bloc « Auftrag und Nachweis » (Kunde, Vorlage, numéros du donneur d'ordre) monté dans le Schicht-Detail : imports (nachweis.js, kastenAuftrag.js, Schalter kasten:sonstiges_auch_mit_typ, lnVorbereitetNurAufWunsch), KUNDE_WAHL (InfraGO/FWD/FSG), composants Erklaerung (ⓘ « Wozu / Landet auf ») et Feld. Corps : lesen = nurLesen ou pas de onNachweisAendern ; lesenGrund ; aendern(fn) → onNachweisAendern(fn()) l.111 (écriture déléguée block.nachweis, citée D1) ; kundeSetzen → onKundeAendern l.121 (day.kunde, citée). Aucune garde de profil propre : le droit vient de l'hôte via nurLesen/callbacks. Incohérence : nurLesen=true est toujours expliqué « Dieser Monat ist abgeschlossen » alors que l'hôte peut aussi le poser pour un profil sans droit d'écriture."
+    ],
+    [
+     128,
+     241,
+     "Rendu de la grille : choix du Kunde (boutons InfraGO/FWD/FSG, « Sonstiges » qui n'efface plus le nom, champ « Name des Kunden » au commit), A-Nummer saisissable via onAnrAendern l.170 (day.anr), boutons Vorlage l.188 (vorlageSetzen, grisés si la Vorlage est déduite du Kunde, avec la source « aus dem Kundennamen/aus den Kundenstammdaten »), Auftragnehmer, champs KOPF_FELDER au commit l.215 (kopfSetzen), case « LN vorbereitet (App) » l.217 sous ln:vorbereitet_nur_auf_wunsch ; en-tête repliable « Vorlage fehlt » et « Nummern n/m ». Toutes les écritures (l.170/188/215/217) passent par l'hôte et sont citées D1 ; erreurs de la porte affichées (klartextBreit)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/KontingentMarke.jsx": {
+   "lignes": 85,
+   "tranches": [
+    [
+     1,
+     85,
+     "Pastille de quota contractuel (hotfix Planung nach Vertrag, clé planung:vertrag_kontingent_1119) à côté de « Σ h/W » : forme courte « ist / soll h (+x %) » ou « Kein Vertrag hinterlegt », ⚠ si dépassé ; sous planung:vertrag_kontingent_durchgehend_1120 + kontext, devient KontingentKnopf qui ouvre KontingentPanel en portail sur document.body (fermé au scroll/resize) ; KontingentZwei rend semaine|mois avec leur infobulle (clé planung:vertrag_kontingent_monat_1122). stilEinsetzen injecte une feuille de style (DOM seulement). Aucune écriture persistante, aucun profil, aucun signal ; pas de défaut vu (le clic stopPropagation évite d'ouvrir la cellule du plan)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/KontingentPanel.jsx": {
+   "lignes": 114,
+   "tranches": [
+    [
+     1,
+     114,
+     "Panneau du quota (clé planung:vertrag_kontingent_durchgehend_1120) ouvert depuis KontingentMarke : StufeChip (frei/Toleranz/über/ohne Vertrag), PanelInhalt affiche Wochenkontingent, Quelle, Geplant, Abweichung, Stand/Toleranz, la Freigabe existante et KontingentZweiSummen (barres semaine/mois, « maßgeblich »/« nur zur Information », motif). Garde : darf = hatRecht(KONTINGENT_FREIGABE_RECHT = sonder.vertrag_kontingent_freigabe, drole) l.56. ÉCRITURES : « Freigabe zurücknehmen » l.77 → kontingentFreigabeZuruecknehmen({maRef, woche, von}) et « Für diese Woche freigeben » l.79 (seulement si stufe=über) → kontingentFreigabeGeben({maRef, woche, name, urteil, von}) ; « Planung nach Vertrag öffnen » l.83 → planungNachVertragAnfordern(woche) puis navigation ; toutes citées D1. Refus du serveur traduit par fehlerKlartext, busy anti double clic. Pas de défaut vu ; maRef retombe sur le nom si la fiche n'a pas d'id (Freigabe attachée à un nom)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/NachweisPanel.jsx": {
+   "lignes": 708,
+   "tranches": [
+    [
+     1,
+     180,
+     "En-tête du NachweisPanel (moitié documentaire du Schicht-Detail, n'écrit rien lui-même, rend la forme neuve par onNachweisAendern/onLnwAendern/onPersonAendern). Imports (nachweis.js : statuts matériel, sakraSetzen, gemeldetSetzen, bemerkungLnwSetzen, lnwBuchstabeSetzen, vorschau*), MODUS_LABEL, ZU_ERGAENZEN, composants Erklaerung (ⓘ Wozu/Landet auf selon la Vorlage), kurzDatum (jj.mm.aa), Sektion (<details>), signature (nachweis, lnw, datum, personen, kunde, nurLesen, plan*, callbacks), états fehler/statusOffen/eigenerStatus, normalisation et liste du matériel (plan d'abord, puis saisies anciennes). Aucune écriture dans la tranche ; aucun profil lu (nurLesen vient de l'hôte)."
+    ],
+    [
+     181,
+     360,
+     "zeilenKey (clé article/indice = celle de l'écriture, fix S124-4), offenKey relu à chaque rendu, meldungZeilen (regroupe par article et additionne les quantités, S124-7), Vorlage déduite par vorlageDesKastens, spalten, Personalnummer selon Vorlage, kundeFuerCode. Portes d'écriture : nwAendern → onNachweisAendern l.272 (block.nachweis) et lnwAendern → onLnwAendern l.277 (day.z.lnw), refus affichés. Sakra posée/proposée, aperçu vorschauSakraZeile. Rendu : section « Auftrag und Nachweis » (KastenAuftrag embarqué, callbacks coupés en lecture), début de « Material der Baustelle » (état vide, tableau Material/Menge/Zeitraum/Heute). Écritures citées D1 (l.272/277)."
+    ],
+    [
+     361,
+     540,
+     "Par ligne de matériel : statusSetzen l.361 (planStatusSetzen par article ou materialStatusSetzen par indice) déclenché par « Status setzen », les puces de statut (MATERIAL_STATI, HAUS_STATI et déjà employés, multi-statut), « ohne Status », « Eigener Status » + « Hinzufügen » ; retrait « ✕ » l.469 (materialEntfernen, seulement pour une ligne saisie ici). Affiche la colonne du gabarit, « nicht bestimmbar », « von der Einsatzleitung gesetzt ». Section « Team des Tages » : explication, état vide, en-têtes Mitarbeiter/Sakra/Buchstabe/Personalnummer, calcul schreibPlatz (p.index obligatoire) et lettre buchstabeFuer. Écritures citées D1 (l.361/469). Défaut mineur : les lignes du tableau matériel gardent key={i} (l.365) alors que le correctif S124-4 a fait des clés stables pour le sélecteur."
+    ],
+    [
+     541,
+     708,
+     "Ligne d'équipe : bouton Sakra « wählen »/« Sakra » l.554 (sakraSetzen sur lnw), pastille « Vorschlag », champ Buchstabe l.583 (onPersonAendern(schreibPlatz,{lnwBuchstabe}) écrit à chaque frappe, fermé sans p.index), Personalnummer en lecture seule. Section « Meldung der Sakra » : quantité gemeldet par article au commit l.629 (gemeldetSetzen) et « Bemerkung für den Nachweis » l.640 (bemerkungLnwSetzen). Section « So steht es auf dem Nachweis » : manques, Vorlage/Auftragnehmer/Auftraggeber, ligne d'aperçu (pause « nicht gemessen »), rappel que Nachweis-Nr. et signatures restent vides. Écritures citées D1. Incohérence : en lecture seule le bouton Sakra dit toujours « Dieser Monat ist abgeschlossen » (l.553) même si la lecture seule vient du profil."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/NamensWahl.jsx": {
+   "lignes": 319,
+   "tranches": [
+    [
+     1,
+     160,
+     "Champ de choix de nom W3 (NamensWahl) qui remplace StabilesFeld+datalist : garde la loi S01 (valeur locale pendant la frappe, écho propre ignoré via uebernehmen/feldEcho), ne juge aucun droit (pruefe = darfEingeplantWerden/monatSperrt chez l'appelant), n'écrit rien pendant la frappe. ahnenStile lit les styles des ancêtres pour lageArt (fixed vs absolute) ; props (wert, eintraege, onWahl, onLeeren, pruefe, readOnly, kennung, kontext…), état z/lage, classement sichtbareVorschlaege mémoïsé, adoption de la valeur externe, mesure messen() suivie au scroll/resize, début du rejugement d'un refus quand le kontext de la ligne change. Aucune écriture dans la tranche."
+    ],
+    [
+     161,
+     319,
+     "Fin du rejugement : refusNeuBewerten peut ÉMETTRE onWahl l.167 (pose du nom quand la ligne change de fonction). anwenden(geste) via wahlSchritt : SETZEN → onWahl l.183, LEEREN → onLeeren l.186 sinon onWahl vide l.187 (écritures de la cellule gemeldet chez l'hôte, citées D1 l.62/167/183/187). Clavier (flèches, Enter, Escape, Tab), refusText « ⛔ … kann nicht eingeplant werden — Kein Mitarbeiter mit diesem Namen » ou motif de la porte, marque violette « fremd » (fonction non zugeordnet), combobox ARIA, liste de suggestions (clic = waehlen), blur qui rend la vérité du magasin sauf refus/question ouverte. Risque : l'effet l.158-169 dépend de z/ctx/onWahl et peut émettre une écriture sans geste de l'utilisateur dès que kontext change (voulu par AUD-D04-G2-001, mais déclencheur non manuel)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/NichtGesendetMarke.jsx": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "Marque « nicht gesendet » (LAUF 4, ma-erreichbarkeit) commune à la grille de semaine et à la table du Kasten : icône seule (HF8, Kasten de taille uniforme) avec mots en aria-label/title — 📵 « nicht zustellbar (ohne Akte) » pour une cellule sans fiche, 📨 « nicht gesendet » (ajouté après le dernier « Plan senden ») ou « Änderung nicht gesendet » (Schicht/équipe modifiée après l'envoi). Aucune écriture, aucun profil, aucun signal ; pas de défaut vu."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/PlanUnterkunftHinweis.jsx": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "Puce d'avertissement de la ligne « Plan senden » (concept manque n°312, clé concept:plan_unterkunft_1214, AUS = null avant tout hook) : lit unterkunftRepository.liste() et unterkunftRegelnRepository.lesen() sous les clés de cache du module Unterkunft, calcule ohneUnterkunft (personnes loin du chantier sans logement) et affiche « ⚠ N Personen weit weg ohne Unterkunft · Senden ist trotzdem möglich. » ou « ? Unterkunft nicht geprüft » si la lecture échoue. Lecture seule, aucune écriture, aucun profil ; n'empêche pas l'envoi (voulu). Pas de défaut vu ; qR en erreur retombe silencieusement sur REGELN_STANDARD."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/PlanPraesenz.jsx": {
+   "lignes": 78,
+   "tranches": [
+    [
+     1,
+     78,
+     "Pastilles « Wer plant gerade » (W2) : à partir de praesenzLesen(tag) déjà mesuré (moi exclu), filtre par Kasten, montre jusqu'à max pastilles nom + heure (« bearbeitet diesen Kasten » / « plant gerade <Kasten> » sans filtre, fix S125-4) et « +N ». null = rien affiché. Aucune écriture (le battement de présence est écrit ailleurs), aucun profil, aucun signal ; pas de défaut vu."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/PlanKonflikte.jsx": {
+   "lignes": 224,
+   "tranches": [
+    [
+     1,
+     117,
+     "En-tête de PlanKonflikte (W2 : conflits que la fusion à trois voies planMerge ne tranche pas ; « jamais un choix muet », l'enregistré reste en place) ; n'écrit rien, rend onWahl(pfad, wahl, grund) à la porte planKonfliktWahlSetzen. Charge planungLesbar.css ; définit TAGE, FELD_LABEL (Uhrzeit, Kunde, Auftragsnummer, Gemeldet als, Abgerechnet als…), ART_LABEL, kastenName, wertText (« nicht gesetzt », « (leer) », « N Einträge »), urheber (n'attribue plus la valeur à une présence, fix S125-3), uhr. Aucune écriture dans cette tranche."
+    ],
+    [
+     118,
+     224,
+     "Composant : waehlen() avec garde laeuft (un seul choix à la fois) → onWahl l.126 (citée D1 l.118/126), erreur « Die Antwort konnte nicht gespeichert werden ». Rendu : pastille « Zu entscheiden »/« Alles zusammengeführt », explication, état vide « Kein offener Konflikt », par conflit le lieu (Kasten, jour, ligne, position), « Deine Eingabe » + « Meine behalten » et « Eingabe aus einer anderen Sitzung » + « Die andere behalten », « Gespeichert ist derzeit », bouton « Schließen » bloqué tant qu'il reste un conflit. Garde : sans onWahl les boutons sont désactivés (« Diese Ansicht darf den Plan nicht schreiben. ») ; aucun profil lu ici. Pas de défaut vu."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx": {
+   "lignes": 157,
+   "tranches": [
+    [
+     1,
+     72,
+     "Ligne « Plan senden » du Planungsassistent (ordre du 24.10 : n'envoyer qu'à ceux qui n'ont pas reçu). Imports (entferntWieder, AutopilotPlanKarte, ImpaktVorschau, planGesendetMelden du Zwilling, Mitgezogen/sendungMelden, planSenden.js, useWaOhne, mae:client, hotfix chiffres, PlanSendenSipla, Schalter de hinweis, PlanUnterkunftHinweis). useSendeLage : garde darf = darfSchreiben('plan', drole, surcharges Stammdaten) l.45, relit les cloches « Aus Schicht entfernt » sous einsatzsteuerung:entfernt_wieder_senden_1121, calcule planSendenLage (state:wa, ou waSicht avec state:wa_ohne sous mae:client). PlanNichtGesendetHinweis (clé plan:nicht_gesendet_hinweis) : pastille « 📨 Plan noch nicht gesendet (n) » qui ouvre le dépliant et fait défiler vers la ligne. Aucune écriture dans cette tranche."
+    ],
+    [
+     73,
+     157,
+     "PlanSendenZeile : profil plan (master/chefin/einsatzleiter selon role_permissions schreiben.plan) ; « Senderecht fehlt » si l'hôte croit l'utilisateur écrivain mais darf=faux ; « wird geprüft » tant que les Freigaben ne sont pas lues ; compteur n / mitFiche, « Zuletzt gesendet », « Prüfung nicht möglich », « eingeplant ohne Mitarbeiter-Akte », « Änderung(en) noch nicht gesendet », « Versand unvollständig ». ÉCRITURE : bouton « Plan an alle senden » / « Nicht gesendete Schichten senden » (n) l.149-150 → planAnAlleSenden({…, nurNeue:true}) (citée D1 l.73/150 : Mitteilungen, state:wa, cloches) ; puis, si succès, sendungMelden (état mémoire Q3) et planGesendetMelden l.153 → rpc zwilling_ereignis_melden (événement planaenderung) et, sous zwilling:q5_t7_1213, planLvMelden → notificationsRepository.sendeAlle (cloche au Projektmanager) — ces deux écritures de la l.153 ne sont citées nulle part dans D1. Erreurs de l'envoi en toast ; pas d'anti double clic local (la garde est dans planAnAlleSenden ?) — doute noté."
+    ]
+   ]
+  }
+ },
+ "manques": [
+  {
+   "ort": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:195",
+   "ecrit": "rpc:zwilling_fakten_melden (via useSinnMelden → assistentAbgleichen → assistentMelden, src/modules/zwillingZustand/laden.js:48)",
+   "ecran": "Einsatztabelle › Planungs-Assistent (panneau ouvert sur un jour)",
+   "bouton": null,
+   "profil": "einsatzleiter",
+   "droit": "aucune garde de droit lue — seule la clé zwilling:alle_sinne_1213 (sinneAn) ; src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT) gouverne l'ouverture du plan",
+   "proposition": {
+    "id": "zwilling.planungsassistentFaktenMelden",
+    "titre_de": "Befunde des Planungs-Assistenten an den Zwilling melden",
+    "declencheur": "chargement",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+   "ecrit": "rpc:zwilling_ereignis_melden (planGesendetMelden → ereignisEinmal → ereignisMelden, événement « planaenderung » aux profils)",
+   "ecran": "Einsatztabelle › Wochenplan › Planungsassistent › ligne « Plan senden »",
+   "bouton": "Plan an alle senden",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:45 (plan, darfSchreiben) ; src/lib/roles.js:1847",
+   "proposition": {
+    "id": "zwilling.planAenderungMelden",
+    "titre_de": "Planänderung nach dem Senden an den Zwilling melden",
+    "declencheur": "evenement:plan_gesendet",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+   "ecrit": "repository:notificationsRepository.sendeAlle (planGesendetMelden → planLvMelden, src/modules/zwillingRegler/q5t7/planLv.js:119, sous zwilling:q5_t7_1213)",
+   "ecran": "Einsatztabelle › Wochenplan › Planungsassistent › ligne « Plan senden »",
+   "bouton": "Plan an alle senden",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:45 (plan, darfSchreiben) ; src/lib/roles.js:1847",
+   "proposition": {
+    "id": "projekte.planLvGlockeSenden",
+    "titre_de": "Geplante Stunden gegen Rest-LV an den Projektmanager melden",
+    "declencheur": "evenement:plan_gesendet",
+    "technique": false
+   }
+  }
+ ],
+ "bugs": [
+  "src/lib/befehle.metier.js:102 — rechte.fehler sans overrides pour fahrgemeinschaft/unterkunft(l.168)/nachtrag(l.221-222)/kosten(l.276)/entscheidung(l.334) : une surcharge Stammdaten › Schreibrechte accordée à l'écran est refusée par la commande (ou l'inverse), contrairement à schichtAendern/materialAusgeben qui la transmettent.",
+  "src/lib/befehle.metier.js:123 — tankAnfrageEinreichen déclare rechte=OHNE : aucune vérification que le demandeur demande pour LUI-MÊME (anfrage.maId n'est pas comparé à l'acteur) ; n'importe quel profil peut déposer une demande au nom d'un autre Mitarbeiter.",
+  "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:222 — ablehnen() n'est gardé ni par nurLesen ni par tapSperre : le bouton « Nicht vorschlagen » (l.370) reste actif en lecture seule et peut écrire le refus d'une proposition chez l'appelant.",
+  "src/modules/einsatzsteuerung/components/GeoLauf.jsx:248 — le bouton « Matrix füllen » lance des écritures distanzRepository.setzenViele (l.213) sans aucun contrôle darfSchreiben('plan', …), alors que la correction manuelle du même magasin (l.58) l'exige ; la trace porte l'acteur 'geo' et non la personne qui a lancé la course."
+ ]
+}

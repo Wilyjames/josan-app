@@ -1,0 +1,1133 @@
+{
+ "lot": 3,
+ "ablaeufe": [
+  {
+   "id": "D5.ketten.abwesenheitErsatz",
+   "titel_de": "Ersatz fuer eine ausgefallene Schicht vorbereiten (Kette abwesenheit)",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Ausfall/Krankmeldung einer besetzten Schicht; der Server kennt nur 'ausfall' (Kopie n3_ereignis_start_ziel: ausfall -> abwesenheit_ersatz Schritt 1)",
+    "beleg": "src/modules/planspiel1215/lesen/geschichten.js:102"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Im Client oeffnet nur ein Klick im Wochenplan den ErsatzKetteHost; das Ereignis ausfall startet hier keine Kette. Der Start durch Ereignis ist nur als Kopie der Servertabelle erzaehlt und haengt am Schalter n3:q2_reste_1213 (geschichten.js:472-473). Anschliessen: Ereignis ausfall -> kettenRepository.vorbereiten mit Kontext der Schicht."
+   },
+   "signal": {
+    "name": "ausfall",
+    "beleg": "src/modules/planspiel1215/lesen/geschichten.js:108"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "ketten.vorbereiten",
+     "titel_de": "Ersatz waehlen und Dossier vorbereiten",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:253",
+     "schreibt": "Kettenregister state:ketten via kettenRepository.vorbereiten",
+     "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
+     "auch": [],
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:254",
+     "schirm": "src/modules/ketten/components/ErsatzVorbereiten.jsx:161",
+     "stufen": {
+      "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
+      "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
+      "3": "Nach dem Ja-Klick des Menschen fuehrt der Host den Schritt ueber die Porte aus.",
+      "4": "Regler ohne Wirkung: kein Code dieses Lots fuehrt den Schritt ohne Klick aus; die Stufe des Bereichs wird im Ketten-Host nie gelesen.",
+      "5": "Regler ohne Wirkung: kein Lernen, keine Schwellenanpassung im Ketten-Host."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
+      "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:253",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+     },
+     "schutz": "S5.ketten.eigenesJa"
+    },
+    {
+     "nr": 2,
+     "geste": "ketten.starten",
+     "titel_de": "Ersatz bestaetigen und Kette starten (Ja fuer einen Schritt)",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:255",
+     "schreibt": "Kettenregister via kettenRepository.starten",
+     "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
+     "auch": [],
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:255",
+     "schirm": "src/modules/ketten/components/ErsatzVorbereiten.jsx:307",
+     "stufen": {
+      "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
+      "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
+      "3": "Nach dem Ja-Klick des Menschen fuehrt der Host den Schritt ueber die Porte aus.",
+      "4": "Regler ohne Wirkung: kein Code dieses Lots fuehrt den Schritt ohne Klick aus; die Stufe des Bereichs wird im Ketten-Host nie gelesen.",
+      "5": "Regler ohne Wirkung: kein Lernen, keine Schwellenanpassung im Ketten-Host."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
+      "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:255",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+     },
+     "schutz": "S5.ketten.eigenesJa"
+    },
+    {
+     "nr": 3,
+     "geste": "ketten.freigeben",
+     "titel_de": "Ja fuer einen einzelnen Schritt",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:256",
+     "schreibt": "Freigabe im Kettenregister via kettenRepository.freigeben",
+     "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
+     "auch": [],
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:256",
+     "schirm": "src/modules/ketten/components/ErsatzVorbereiten.jsx:246",
+     "stufen": {
+      "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
+      "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
+      "3": "Nach dem Ja-Klick des Menschen fuehrt der Host den Schritt ueber die Porte aus.",
+      "4": "Regler ohne Wirkung: kein Code dieses Lots fuehrt den Schritt ohne Klick aus; die Stufe des Bereichs wird im Ketten-Host nie gelesen.",
+      "5": "Regler ohne Wirkung: kein Lernen, keine Schwellenanpassung im Ketten-Host."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
+      "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:256",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+     },
+     "schutz": "S5.ketten.eigenesJa"
+    },
+    {
+     "nr": 4,
+     "geste": "ketten.schrittAusfuehren",
+     "titel_de": "Freigegebenen Schritt ausfuehren (Plan ersetzen, Bestaetigung anfordern, informieren, Dokumente, Unterkunft/Fahrt, Kundeninfo)",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "schreibt": "Wochenplan (planungRepository.writeWeekZusammengefuehrt), Glocken, Aufgaben laut wortlaut.js:248-255",
+     "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
+     "auch": [],
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:258",
+     "schirm": "src/modules/ketten/components/ErsatzVorbereiten.jsx:251",
+     "stufen": {
+      "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
+      "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
+      "3": "Nach dem Ja-Klick des Menschen fuehrt der Host den Schritt ueber die Porte aus.",
+      "4": "Regler ohne Wirkung: kein Code dieses Lots fuehrt den Schritt ohne Klick aus; die Stufe des Bereichs wird im Ketten-Host nie gelesen.",
+      "5": "Regler ohne Wirkung: kein Lernen, keine Schwellenanpassung im Ketten-Host."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
+      "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+     },
+     "schutz": "S5.ketten.eigenesJa"
+    },
+    {
+     "nr": 5,
+     "geste": "ketten.schrittZurueckziehen",
+     "titel_de": "Erledigten umkehrbaren Schritt mit Pflichtgrund zurueckziehen",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
+     "schreibt": "Ruecknahme im Kettenregister und am Ziel via kettenRepository.schrittZurueckziehen",
+     "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
+     "auch": [],
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "schirm": "src/modules/ketten/components/KetteSteuerung.jsx:134",
+     "stufen": {
+      "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
+      "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
+      "3": "Nach dem Ja-Klick des Menschen fuehrt der Host den Schritt ueber die Porte aus.",
+      "4": "Regler ohne Wirkung: kein Code dieses Lots fuehrt den Schritt ohne Klick aus; die Stufe des Bereichs wird im Ketten-Host nie gelesen.",
+      "5": "Regler ohne Wirkung: kein Lernen, keine Schwellenanpassung im Ketten-Host."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
+      "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+     },
+     "schutz": "S5.ketten.eigenesJa"
+    },
+    {
+     "nr": 6,
+     "geste": "ketten.ersatzAbgelehntWeiter",
+     "titel_de": "Naechsten Ersatz einplanen, wenn der Ersatz abgelehnt hat (Schalter ketten:ersatz_abgelehnt_1130)",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:249",
+     "schreibt": "Kettenregister/Plan via ersatzAbgelehntWeiter",
+     "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
+     "auch": [],
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:249",
+     "schirm": "src/modules/ketten/components/ErsatzAbgelehnt.jsx:20",
+     "stufen": {
+      "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
+      "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
+      "3": "Nach dem Ja-Klick des Menschen fuehrt der Host den Schritt ueber die Porte aus.",
+      "4": "Regler ohne Wirkung: kein Code dieses Lots fuehrt den Schritt ohne Klick aus; die Stufe des Bereichs wird im Ketten-Host nie gelesen.",
+      "5": "Regler ohne Wirkung: kein Lernen, keine Schwellenanpassung im Ketten-Host."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
+      "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:249",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+     },
+     "schutz": "S5.ketten.eigenesJa"
+    },
+    {
+     "nr": 7,
+     "geste": "ketten.abbrechen",
+     "titel_de": "Kette mit Pflichtgrund abbrechen",
+     "beleg": "src/modules/ketten/steuerung.js:62",
+     "schreibt": "Kettenregister kette_abgebrochen via kettenRepository.abbrechen",
+     "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
+     "auch": [],
+     "rechtZeile": "src/modules/ketten/steuerung.js:25",
+     "schirm": "src/modules/ketten/components/KetteSteuerung.jsx:50",
+     "stufen": {
+      "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
+      "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
+      "3": "Nach dem Ja-Klick des Menschen fuehrt der Host den Schritt ueber die Porte aus.",
+      "4": "Regler ohne Wirkung: kein Code dieses Lots fuehrt den Schritt ohne Klick aus; die Stufe des Bereichs wird im Ketten-Host nie gelesen.",
+      "5": "Regler ohne Wirkung: kein Lernen, keine Schwellenanpassung im Ketten-Host."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
+      "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
+      "3": "src/modules/ketten/steuerung.js:62",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+     },
+     "schutz": "S5.ketten.eigenesJa"
+    },
+    {
+     "nr": 8,
+     "geste": "ketten.schrittWiederholen",
+     "titel_de": "Fehlgeschlagenen Schritt nach Rueckfrage wiederholen",
+     "beleg": "src/modules/ketten/steuerung.js:72",
+     "schreibt": "Kettenregister via kettenRepository.schrittWiederholen",
+     "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
+     "auch": [],
+     "rechtZeile": "src/modules/ketten/steuerung.js:25",
+     "schirm": "src/modules/ketten/components/KetteSteuerung.jsx:75",
+     "stufen": {
+      "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
+      "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
+      "3": "Nach dem Ja-Klick des Menschen fuehrt der Host den Schritt ueber die Porte aus.",
+      "4": "Regler ohne Wirkung: kein Code dieses Lots fuehrt den Schritt ohne Klick aus; die Stufe des Bereichs wird im Ketten-Host nie gelesen.",
+      "5": "Regler ohne Wirkung: kein Lernen, keine Schwellenanpassung im Ketten-Host."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
+      "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
+      "3": "src/modules/ketten/steuerung.js:72",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+     },
+     "schutz": "S5.ketten.eigenesJa"
+    }
+   ],
+   "endSignal": {
+    "name": "Dossierabschluss (abschluss.fertig)",
+    "beleg": "src/modules/ketten/components/ErsatzVorbereiten.jsx:329"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Ersatz abgelehnt -> naechster Kandidat",
+     "anschluss_de": "Ablehnung des Ersatzes (im_plan_abgelehnt) sollte ohne Klick den naechsten Kandidaten vorschlagen bzw. ab Stufe 4 einplanen; heute nur Banner mit Knopf hinter ketten:ersatz_abgelehnt_1130."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "abwesenheit_ersatz",
+    "schicht_tausch"
+   ]
+  },
+  {
+   "id": "D5.ketten.baustellenende",
+   "titel_de": "Baustellenende abschliessen (Kette baustellenende, inkl. Lektion-Schritt)",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Ende einer Baustelle (Kopie n3_ereignis_start_ziel: baustellenende -> baustellenende Schritt 1)",
+    "beleg": "src/modules/planspiel1215/lesen/geschichten.js:99"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Im Client oeffnet nur der Knopf 'Abschluss vorbereiten' das Dossier (ErsatzKetteHost.jsx:234-238); kein Code dieses Lots erkennt das Ende selbst."
+   },
+   "signal": {
+    "name": "baustellenende",
+    "beleg": "src/modules/planspiel1215/lesen/geschichten.js:111"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "ketten.vorbereiten",
+     "titel_de": "Dossier der Baustellenende-Kette oeffnen",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:237",
+     "schreibt": "Kettenregister via kettenRepository.vorbereiten",
+     "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
+     "auch": [],
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:238",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:236",
+     "stufen": {
+      "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
+      "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
+      "3": "Nach dem Ja-Klick des Menschen fuehrt der Host den Schritt ueber die Porte aus.",
+      "4": "Regler ohne Wirkung: kein Code dieses Lots fuehrt den Schritt ohne Klick aus; die Stufe des Bereichs wird im Ketten-Host nie gelesen.",
+      "5": "Regler ohne Wirkung: kein Lernen, keine Schwellenanpassung im Ketten-Host."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
+      "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:237",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+     },
+     "schutz": "S5.ketten.eigenesJa"
+    },
+    {
+     "nr": 2,
+     "geste": "ketten.freigeben",
+     "titel_de": "Ja je Aufgabe (LN-Ruecklaeufe, Material, Unterkunft, Unterlagen, Abschluss)",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:256",
+     "schreibt": "Aufgaben (todoRepository.todoSpeichern) an zustaendige Stelle",
+     "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
+     "auch": [],
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:256",
+     "schirm": "src/modules/ketten/components/ErsatzVorbereiten.jsx:246",
+     "stufen": {
+      "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
+      "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
+      "3": "Nach dem Ja-Klick des Menschen fuehrt der Host den Schritt ueber die Porte aus.",
+      "4": "Regler ohne Wirkung: kein Code dieses Lots fuehrt den Schritt ohne Klick aus; die Stufe des Bereichs wird im Ketten-Host nie gelesen.",
+      "5": "Regler ohne Wirkung: kein Lernen, keine Schwellenanpassung im Ketten-Host."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
+      "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:256",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+     },
+     "schutz": "S5.ketten.eigenesJa"
+    },
+    {
+     "nr": 3,
+     "geste": "ketten.lektionBeachten",
+     "titel_de": "Zusatzschritt lektion_beachten aus einer Lehre mit Aktion (Schalter smart.erfahrung_verbunden)",
+     "beleg": "src/modules/erfahrung/verbundenLehren.js:111",
+     "schreibt": "Aufgabe via todoRepository.todoSpeichern (traeger lnb/unterkunft/material)",
+     "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
+     "auch": [],
+     "rechtZeile": "src/modules/erfahrung/verbundenLehren.js:116",
+     "schirm": "src/modules/ketten/components/ErsatzVorbereiten.jsx:193",
+     "stufen": {
+      "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
+      "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
+      "3": "Nach dem Ja-Klick des Menschen fuehrt der Host den Schritt ueber die Porte aus.",
+      "4": "Regler ohne Wirkung: kein Code dieses Lots fuehrt den Schritt ohne Klick aus; die Stufe des Bereichs wird im Ketten-Host nie gelesen.",
+      "5": "Regler ohne Wirkung: kein Lernen, keine Schwellenanpassung im Ketten-Host."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
+      "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
+      "3": "src/modules/erfahrung/verbundenLehren.js:111",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+     },
+     "schutz": "S5.ketten.eigenesJa"
+    }
+   ],
+   "endSignal": {
+    "name": "Dossierabschluss",
+    "beleg": "src/modules/ketten/components/ErsatzVorbereiten.jsx:329"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "D5.erfahrung.lehreFesthalten",
+     "anschluss_de": "Nach Abschluss Lehre festhalten anbieten (heute nur in Vorbereitungsschirmen)."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "baustellenende"
+   ]
+  },
+  {
+   "id": "D5.ketten.neuerAuftrag",
+   "titel_de": "Neue Baustelle aus dem Auftrag (Kette neuer_auftrag)",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Neuer Auftrag; im Client Knopf 'Baustelle aus dem Auftrag anlegen' (Server-Kopie: neuer_auftrag -> neue_baustelle)",
+    "beleg": "src/modules/planspiel1215/lesen/geschichten.js:98"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Kein Client-Code startet die Kette beim Ereignis; nur Klick (AufgabenKetteBlock.jsx:106-107)."
+   },
+   "signal": {
+    "name": "neuer_auftrag",
+    "beleg": "src/modules/planspiel1215/lesen/geschichten.js:110"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "ketten.vorbereiten",
+     "titel_de": "Dossier oeffnen (Machbarkeit und Unterkunft vor dem Ja gezeigt)",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:237",
+     "schreibt": "Kettenregister; Schritte baustelle_anlegen, machbarkeit_entscheiden, posten_eroeffnen, material_planen, unterkunft_pruefen, einweisung_vorbereiten als Aufgaben",
+     "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
+     "auch": [],
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:238",
+     "schirm": "src/modules/ketten/components/AufgabenKetteBlock.jsx:106",
+     "stufen": {
+      "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
+      "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
+      "3": "Nach dem Ja-Klick des Menschen fuehrt der Host den Schritt ueber die Porte aus.",
+      "4": "Regler ohne Wirkung: kein Code dieses Lots fuehrt den Schritt ohne Klick aus; die Stufe des Bereichs wird im Ketten-Host nie gelesen.",
+      "5": "Regler ohne Wirkung: kein Lernen, keine Schwellenanpassung im Ketten-Host."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
+      "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:237",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+     },
+     "schutz": "S5.ketten.eigenesJa"
+    }
+   ],
+   "endSignal": {
+    "name": "Dossierabschluss",
+    "beleg": "src/modules/ketten/components/ErsatzVorbereiten.jsx:329"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "neue_baustelle"
+   ]
+  },
+  {
+   "id": "D5.ketten.aufnahme",
+   "titel_de": "Aufnahme einer Person (Kette aufnahme)",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Neueinstellung; Knopf 'Aufnahme starten' (Server-Kopie: aufnahme -> neueinstellung)",
+    "beleg": "src/modules/planspiel1215/lesen/geschichten.js:100"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Nur Klick im Host-Bildschirm; keine Ereigniserkennung im Client."
+   },
+   "signal": {
+    "name": "aufnahme",
+    "beleg": "src/modules/planspiel1215/lesen/geschichten.js:112"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "ketten.vorbereiten",
+     "titel_de": "Dossier oeffnen (Planbarkeit vor dem Ja gezeigt)",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:237",
+     "schreibt": "Kettenregister; Aufgaben stammdaten_anlegen, pflichtdokumente_einholen, unterweisungen_zuweisen, konto_einladen (unumkehrbar), planbar_pruefen",
+     "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
+     "auch": [],
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:238",
+     "schirm": "src/modules/ketten/components/AufgabenKetteBlock.jsx:106",
+     "stufen": {
+      "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
+      "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
+      "3": "Nach dem Ja-Klick des Menschen fuehrt der Host den Schritt ueber die Porte aus.",
+      "4": "Regler ohne Wirkung: kein Code dieses Lots fuehrt den Schritt ohne Klick aus; die Stufe des Bereichs wird im Ketten-Host nie gelesen.",
+      "5": "Regler ohne Wirkung: kein Lernen, keine Schwellenanpassung im Ketten-Host."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
+      "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:237",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+     },
+     "schutz": "S5.ketten.eigenesJa"
+    }
+   ],
+   "endSignal": {
+    "name": "Dossierabschluss",
+    "beleg": "src/modules/ketten/components/ErsatzVorbereiten.jsx:329"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "neueinstellung"
+   ]
+  },
+  {
+   "id": "D5.ketten.auditProbe",
+   "titel_de": "Audit-Probe als Kette",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Mensch startet die Audit-Probe per Knopf",
+    "beleg": "src/modules/ketten/aufgabenKetteText.js:22"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Kein Ausloeser ausser dem Klick; ein Kalender-Ausloeser (quartal/jaehrlich) waere moeglich."
+   },
+   "signal": {
+    "name": "audit_probe",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "ketten.vorbereiten",
+     "titel_de": "Dossier oeffnen (Luecken der Probe vor dem Ja gezeigt)",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:237",
+     "schreibt": "Kettenregister; Aufgaben probe_ziehen, luecken_schliessen, nachweis_paket_erstellen, meldung_vorbereiten (ausserhalb der App)",
+     "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
+     "auch": [],
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:238",
+     "schirm": "src/modules/ketten/components/AufgabenKetteBlock.jsx:106",
+     "stufen": {
+      "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
+      "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
+      "3": "Nach dem Ja-Klick des Menschen fuehrt der Host den Schritt ueber die Porte aus.",
+      "4": "Regler ohne Wirkung: kein Code dieses Lots fuehrt den Schritt ohne Klick aus; die Stufe des Bereichs wird im Ketten-Host nie gelesen.",
+      "5": "Regler ohne Wirkung: kein Lernen, keine Schwellenanpassung im Ketten-Host."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
+      "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:237",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+     },
+     "schutz": "S5.ketten.eigenesJa"
+    }
+   ],
+   "endSignal": {
+    "name": "Dossierabschluss",
+    "beleg": "src/modules/ketten/components/ErsatzVorbereiten.jsx:329"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "audit_probe"
+   ]
+  },
+  {
+   "id": "D5.ketten.fristErneuerung",
+   "titel_de": "Frist laeuft ab -> Erneuerungskette vorschlagen (Nachweis, TUEV, Fuehrerschein, Material, Ersatz fuer Schichten)",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Ablaufende Frist eines Nachweises, TUEV, Fuehrerscheins oder Materials mit betroffenen Schichten (erneuerungVorschlaege in lib/ketten/erneuerung.js, nicht in diesem Lot)",
+    "beleg": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:42"
+   },
+   "erkennung": {
+    "heute": "lage.fristKetten (berechnet ausserhalb dieses Lots), angezeigt in ErneuerungVorschlaege.jsx:28",
+    "fehlt_de": "Kein Cron/Server-Start; die Kette wird nur vorgeschlagen und per Klick geoeffnet."
+   },
+   "signal": {
+    "name": "nachweis_ablauf",
+    "beleg": "src/modules/planspiel1215/lesen/geschichten.js:113"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "ketten.vorbereiten",
+     "titel_de": "Erneuerungskette als Dossier vorbereiten",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:237",
+     "schreibt": "Kettenregister; Aufgaben *_erneuern und *_einsaetze_sichern",
+     "profil": "Einsatzleitung, Teamleiter, Geschaeftsfuehrung (k.oeffnen, sonst nur lesen)",
+     "auch": [],
+     "rechtZeile": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:57",
+     "schirm": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:58",
+     "stufen": {
+      "1": "Frist und betroffene Schichten werden in der Lage gezeigt.",
+      "2": "Die passende Kette wird mit ihren Schritten vorgeschlagen.",
+      "3": "Nach Klick und Ja je Schritt wird ausgefuehrt (ErsatzKetteHost).",
+      "4": "Regler ohne Wirkung: kein Code startet die Erneuerung ohne Klick.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:42",
+      "2": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:51",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:256",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:57"
+     },
+     "schutz": "S5.ketten.eigenesJa"
+    }
+   ],
+   "endSignal": {
+    "name": "Dossierabschluss",
+    "beleg": "src/modules/ketten/components/ErsatzVorbereiten.jsx:329"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "D5.ketten.abwesenheitErsatz",
+     "anschluss_de": "Kette ersatz_schichten aus der Frist mit dem Ersatz-Host der Abwesenheit verbinden."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "nachweis_ablauf",
+    "fuehrerschein_kontrolle"
+   ]
+  },
+  {
+   "id": "D5.erfahrung.lehreFesthalten",
+   "titel_de": "Lehre festhalten, schliessen, wieder oeffnen (Erfahrungsgedaechtnis)",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Mensch haelt in LNW-Vorbereitung, Unterkunft-Entscheidung oder Materialvorschlag eine Lehre fest",
+    "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:285"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Keine Erkennung: wiederkehrende Rueckgabemotive (Statistik) koennten eine Lehre vorschlagen."
+   },
+   "signal": {
+    "name": "lehre_festgehalten (kein Signal im Code)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "erfahrung.lehreSchreiben",
+     "titel_de": "Lehre mit Geltung, Aktion und Quelle festhalten",
+     "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:491",
+     "schreibt": "Lehren-Ablage via lehrenRepository.lehreSchreiben (Bereich LEHREN_BEREICH)",
+     "profil": "Profile mit Schreibrecht im Bereich erfahrung (darfSchreiben)",
+     "auch": [],
+     "rechtZeile": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:475",
+     "schirm": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:285",
+     "stufen": {
+      "1": "Die Karte zeigt die geltenden Lehren in der Vorbereitung.",
+      "2": "Die Aktion der Lehre wird als Knopf angeboten.",
+      "3": "Regler ohne Wirkung: das Festhalten ist reine Menscheingabe, kein Zwilling bereitet vor.",
+      "4": "Regler ohne Wirkung: kein Code.",
+      "5": "Regler ohne Wirkung: kein Lernen aus der Statistik."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:317",
+      "2": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:198",
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:475"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "erfahrung.lehreSchliessen",
+     "titel_de": "Lehre mit Grund schliessen / wieder oeffnen",
+     "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:497",
+     "schreibt": "Lehren-Ablage via lehreSchliessen/lehreWiederoeffnen",
+     "profil": "Profile mit Schreibrecht im Bereich erfahrung",
+     "auch": [
+      "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:503"
+     ],
+     "rechtZeile": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:475",
+     "schirm": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:207",
+     "stufen": {
+      "1": "Geschlossene Lehren werden getrennt gezeigt.",
+      "2": "Regler ohne Wirkung: kein Vorschlag zum Schliessen.",
+      "3": "Regler ohne Wirkung: Menscheingabe.",
+      "4": "Regler ohne Wirkung: kein Code.",
+      "5": "Regler ohne Wirkung: kein Code."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:335",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:475"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "weiter": [
+    "D5.ketten.baustellenende (Lektion-Schritt, nur bei smart.erfahrung_verbunden)"
+   ],
+   "weiter_soll": [
+    {
+     "nach": "D5.ketten.baustellenende",
+     "anschluss_de": "ketteMitLehren (verbundenLehren.js:134) ist bereits gebaut; Schalter smart.erfahrung_verbunden steht AUS (verbundenLehren.js:34-39)."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "id": "ROW.planspiel.maquetteOhneGeste",
+   "art": "nie_gelesen",
+   "regler": "Einstellungen der Planspiel-Maquette ohne Gesten-Adapter (stand 'nicht')",
+   "beleg": "src/modules/planspiel1215/host/einstellen/steuerung.js:131",
+   "anschluss_de": "Jede Maquette-Einstellung entweder auf eine bestehende Geste abbilden (gesten/index.js zuordnen) oder aus der Stadt entfernen."
+  },
+  {
+   "id": "ROW.planspiel.katalogZeileEinstellen",
+   "art": "nie_gelesen",
+   "regler": "Einstellen-Schluessel {ort org.haende, zeile} je Katalogzeile in der Fiche",
+   "beleg": "src/modules/planspiel1215/lesen/fiche.js:162",
+   "anschluss_de": "Adapter auf zwilling_katalog_verteilung (Empfaengerprofile je Zeile) bzw. Stufe je Zeile anlegen."
+  },
+  {
+   "id": "ROW.planspiel.stellschraubeOhneKnopf",
+   "art": "nie_gelesen",
+   "regler": "Stellschrauben der Vues ohne Geste ('Fuer diese Stellschraube gibt es noch keinen Knopf')",
+   "beleg": "src/modules/planspiel1215/host/vues/filter.js:72",
+   "anschluss_de": "Fehlende Gesten (z. B. schwelle) an vorhandene RPCs anbinden."
+  },
+  {
+   "id": "ROW.planspiel.netzInStadt",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "netz.steuerung.* in der Stadt-Bruecke (eingabeAus kennt netz nicht, ja antwortet 'Das wird in der App eingestellt')",
+   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:10",
+   "anschluss_de": "netz in gestenBruecke.eingabeAus aufnehmen wie in einstellen/steuerung.js:88."
+  },
+  {
+   "id": "ROW.ketten.bereichsstufe",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "Selbststaendigkeit Bereich ablaeufe / autopilotStufe('netz')",
+   "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294",
+   "anschluss_de": "Die Stufe wird im Planspiel nur erzaehlt (laeuft.js:297, geschichten.js:272-280); ErsatzKetteHost und KetteSteuerung lesen sie nie. Stufe an kettenRepository.vorschau/schrittAusfuehren uebergeben und ab Stufe 4 Schritte ohne Klick ausfuehren lassen."
+  },
+  {
+   "id": "ROW.selbst.stufe5",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "Stufe 5 'Lernt selbst' (zwilling:stufe5_1213)",
+   "beleg": "src/modules/planspiel1215/gesten/selbst.js:27",
+   "anschluss_de": "In diesem Lot nur Sperre und Anzeige (regelkreis.js:198); kein Code passt Schwellen an. Lernschritt (Schwellenvorschlag) anbinden."
+  }
+ ],
+ "schutz": [
+  {
+   "id": "S5.planspiel.fristLohn",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/modules/planspiel1215/gesten/fristen.js:31",
+   "text_de": "Frist mit Element lohn/paie wird im Planspiel abgelehnt.",
+   "als_regler_de": "Schalter 'Lohn-Fristen im Planspiel' mit Standard AUS (= heute)."
+  },
+  {
+   "id": "S5.planspiel.selbstLohn",
+   "art": "garde_1",
+   "deckel": 1,
+   "beleg": "src/modules/planspiel1215/gesten/selbst.js:23",
+   "text_de": "Bereich lohn/paie bleibt immer Stufe 1.",
+   "als_regler_de": "Obergrenze Lohn im Selbststaendigkeitsregler, Standard 1."
+  },
+  {
+   "id": "S5.planspiel.vertretungLohn",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/modules/planspiel1215/gesten/vertretung.js:28",
+   "text_de": "Lohn wird weder vertreten noch als Vertretung gewaehlt (auch Zeile 32).",
+   "als_regler_de": "Vertretung Lohn als gesperrte Option, Standard gesperrt."
+  },
+  {
+   "id": "S5.planspiel.sollGlied6",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/modules/planspiel1215/gesten/soll.js:20",
+   "text_de": "Bahnhof 6 (Freigabe, nahe Lohn) und Bahnhof 1 (Vertrag) werden nicht eingestellt; Probe ueberspringt 6 (Zeile 61).",
+   "als_regler_de": "Ziel Bahnhof 6 nur im Lohnbereich, Standard gesperrt."
+  },
+  {
+   "id": "S5.planspiel.grau",
+   "art": "mensch_entscheidet",
+   "deckel": 2,
+   "beleg": "src/modules/planspiel1215/gesten/index.js:50",
+   "text_de": "Lohn, Machbarkeit (Mensch entscheidet) und Lexoffice (nie automatisch) sind grau, ohne Adapter (Zeilen 50-59, 72-73).",
+   "als_regler_de": "Obergrenze je Bereich (Machbarkeit, Geld/Lexoffice) mit Standard 2 = Vorschlag; Lohn 0."
+  },
+  {
+   "id": "S5.planspiel.lohnRe",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/modules/planspiel1215/host/einstellen/steuerung.js:58",
+   "text_de": "LOHN_RE (lohn|paie|vorschuss|soll.glied.6) macht jede Einstellung grau, auch in gestenBruecke.js:40 und Optionen (steuerung.js:50).",
+   "als_regler_de": "Keiner: bleibt fest (Entscheid 15.12)."
+  },
+  {
+   "id": "S5.planspiel.lohnSchritte",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/modules/planspiel1215/lesen/ablaeufe.js:110",
+   "text_de": "Lohn-Schritte der Ablaeufe sind geschuetzt, nur sichtbar ('Bleibt bei dir', Zeilen 262, 273-282).",
+   "als_regler_de": "Keiner."
+  },
+  {
+   "id": "S5.signale.geschuetzt",
+   "art": "signal_geschuetzt",
+   "deckel": 1,
+   "beleg": "src/modules/planspiel1215/lesen/fiche.js:315",
+   "text_de": "Vier geschuetzte Signale (lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen) gehen nur an Profile, die den Zielschirm oeffnen (auch geschichten.js:80, 391).",
+   "als_regler_de": "Empfaengerkreis je geschuetztem Signal, Standard Zielschirm."
+  },
+  {
+   "id": "S5.eskalation.geschuetzt",
+   "art": "eskalation_geschuetzt",
+   "deckel": 3,
+   "beleg": "src/modules/planspiel1215/lesen/regelkreis.js:293",
+   "text_de": "Auf geschuetzten Schritten (Lohn, Geld, Kunde, nicht frei) sind die Eskalationsstufen Vertretung und GF zu.",
+   "als_regler_de": "Schalter je Schutzart, welche Paliers offen sind; Standard: nur Erinnerung und Leitung."
+  },
+  {
+   "id": "S5.ketten.eigenesJa",
+   "art": "eigenes_ja",
+   "deckel": 3,
+   "beleg": "src/modules/ketten/components/ErsatzVorbereiten.jsx:285",
+   "text_de": "Jeder Kettenschritt behaelt sein eigenes Ja, solange die GF ueber Sammel-Freigabe nicht entschieden hat (wortlaut.js:183, Start nur mit sichtbaren Schritten Zeile 304).",
+   "als_regler_de": "Sammel-Freigabe als Regler (Standard: eigenes Ja je Schritt = Stufe 3 max)."
+  },
+  {
+   "id": "S5.geschichten.lohnStart",
+   "art": "garde_3",
+   "deckel": 3,
+   "beleg": "src/modules/planspiel1215/lesen/geschichten.js:485",
+   "text_de": "Ein Ablauf mit Lohn-Erstschritt startet nie von selbst, nur mit Ja; geschuetzte Draehte: Mensch startet (Zeile 273-274).",
+   "als_regler_de": "Obergrenze Start bei Schutz, Standard 3 (Lohn 2)."
+  },
+  {
+   "id": "S5.arbeitsunfall.direkt",
+   "art": "alarm_direkt",
+   "deckel": 1,
+   "beleg": "src/modules/planspiel1215/lesen/geschichten.js:466",
+   "text_de": "Arbeitsunfall geht ohne Stufen direkt an die GF und startet keinen Ablauf (Zeile 477).",
+   "als_regler_de": "Keiner: Pflichtalarm."
+  }
+ ],
+ "lohn_einstiege": [
+  {
+   "beleg": "src/modules/diagnose/wiederherstellungRueckfrage.js:49",
+   "text_de": "Backup-Wiederherstellung oeffnet geschlossene Monate und nimmt Lohnfreigaben zurueck (monateWiederOeffnenBestaetigen, Zeilen 49-56).",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/erfahrung/lageQuellen.js:31",
+   "text_de": "Import blockHatEinsatz aus lib/woche.js (gesperrte Datei) fuer baustellenDerWoche.",
+   "marke": "Lohn — D-LOHN"
+  }
+ ],
+ "katalog_alt": [
+  {
+   "id": "abwesenheit_ersatz",
+   "urteil": "ersetzt",
+   "durch": "D5.ketten.abwesenheitErsatz",
+   "beleg": "src/modules/planspiel1215/lesen/geschichten.js:102"
+  },
+  {
+   "id": "schicht_tausch",
+   "urteil": "ersetzt",
+   "durch": "D5.ketten.abwesenheitErsatz",
+   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:253"
+  },
+  {
+   "id": "baustellenende",
+   "urteil": "ersetzt",
+   "durch": "D5.ketten.baustellenende",
+   "beleg": "src/modules/planspiel1215/lesen/geschichten.js:99"
+  },
+  {
+   "id": "neue_baustelle",
+   "urteil": "ersetzt",
+   "durch": "D5.ketten.neuerAuftrag",
+   "beleg": "src/modules/planspiel1215/lesen/geschichten.js:98"
+  },
+  {
+   "id": "neueinstellung",
+   "urteil": "ersetzt",
+   "durch": "D5.ketten.aufnahme",
+   "beleg": "src/modules/planspiel1215/lesen/geschichten.js:100"
+  },
+  {
+   "id": "audit_probe",
+   "urteil": "identisch",
+   "durch": "D5.ketten.auditProbe",
+   "beleg": "src/modules/ketten/aufgabenKetteText.js:22"
+  },
+  {
+   "id": "nachweis_ablauf",
+   "urteil": "ersetzt",
+   "durch": "D5.ketten.fristErneuerung",
+   "beleg": "src/modules/planspiel1215/lesen/geschichten.js:101"
+  },
+  {
+   "id": "fuehrerschein_kontrolle",
+   "urteil": "ersetzt",
+   "durch": "D5.ketten.fristErneuerung",
+   "beleg": "src/modules/ketten/aufgabenKetteText.js:13"
+  }
+ ],
+ "schreibgesten": [
+  {
+   "id": "diagnose.warteschlangeRejeu",
+   "beleg": "src/modules/diagnose/warteschlange.js:84",
+   "schreibt": "lokale Warteschlange ausstand:* und Senden der Eintraege (ausstandWiederherstellen, ausstandBestaetigen, ausstandSenden)",
+   "profil": "Nutzer des Diagnose-Schirms (Recht nicht in diesem Code)",
+   "rechtZeile": null
+  },
+  {
+   "id": "diagnose.wiederherstellen",
+   "beleg": "src/modules/diagnose/wiederherstellungRueckfrage.js:25",
+   "schreibt": "Backup-Wiederherstellung (KV/Tabellen), ggf. ohne Rueckweg oder mit Monatsoeffnung",
+   "profil": "Nutzer des Diagnose-Schirms (Recht in lib/backup.js)",
+   "rechtZeile": null
+  },
+  {
+   "id": "erfahrung.lehreSchreiben",
+   "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:491",
+   "schreibt": "Lehren-Ablage",
+   "profil": "Bereich erfahrung (darfSchreiben)",
+   "rechtZeile": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:475"
+  },
+  {
+   "id": "erfahrung.lehreSchliessen",
+   "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:497",
+   "schreibt": "Lehren-Ablage (Schluss mit Grund)",
+   "profil": "Bereich erfahrung",
+   "rechtZeile": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:475"
+  },
+  {
+   "id": "erfahrung.lehreWiederoeffnen",
+   "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:503",
+   "schreibt": "Lehren-Ablage (Wiederoeffnen mit Grund)",
+   "profil": "Bereich erfahrung",
+   "rechtZeile": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:475"
+  },
+  {
+   "id": "ketten.vorbereiten",
+   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:253",
+   "schreibt": "Kettenregister (kettenRepository.vorbereiten), auch Zeile 237",
+   "profil": "drole (Porte richtet)",
+   "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:254"
+  },
+  {
+   "id": "ketten.starten",
+   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:255",
+   "schreibt": "Kettenregister",
+   "profil": "drole (Porte richtet)",
+   "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:255"
+  },
+  {
+   "id": "ketten.freigeben",
+   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:256",
+   "schreibt": "Freigabe eines Schritts",
+   "profil": "drole (Porte richtet)",
+   "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:256"
+  },
+  {
+   "id": "ketten.schrittAusfuehren",
+   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+   "schreibt": "Wochenplan/Glocke/Aufgabe je Schritt",
+   "profil": "drole (Porte richtet)",
+   "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:258"
+  },
+  {
+   "id": "ketten.schrittZurueckziehen",
+   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
+   "schreibt": "Ruecknahme des Schritts",
+   "profil": "drole (Porte richtet)",
+   "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:260"
+  },
+  {
+   "id": "ketten.ersatzAbgelehntWeiter",
+   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:249",
+   "schreibt": "naechster Ersatz",
+   "profil": "drole (Porte richtet)",
+   "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:249"
+  },
+  {
+   "id": "ketten.abbrechen",
+   "beleg": "src/modules/ketten/steuerung.js:62",
+   "schreibt": "kette_abgebrochen",
+   "profil": "Bereich kette (darfSchreiben)",
+   "rechtZeile": "src/modules/ketten/steuerung.js:25"
+  },
+  {
+   "id": "ketten.schrittWiederholen",
+   "beleg": "src/modules/ketten/steuerung.js:72",
+   "schreibt": "Wiederholung eines fehlgeschlagenen Schritts",
+   "profil": "Bereich kette (darfSchreiben)",
+   "rechtZeile": "src/modules/ketten/steuerung.js:25"
+  },
+  {
+   "id": "planspiel.fristen",
+   "beleg": "src/modules/planspiel1215/gesten/fristen.js:74",
+   "schreibt": "RPC zwilling_frist_setzen",
+   "profil": "master/chefin mit reglerRegeln",
+   "rechtZeile": "src/modules/planspiel1215/gesten/rechte.js:18"
+  },
+  {
+   "id": "planspiel.selbst",
+   "beleg": "src/modules/planspiel1215/gesten/selbst.js:56",
+   "schreibt": "RPC zwilling_selbststaendigkeit_setzen (Stufe global/Bereich)",
+   "profil": "chefin mit selbstDarf",
+   "rechtZeile": "src/modules/planspiel1215/gesten/selbst.js:19"
+  },
+  {
+   "id": "planspiel.soll",
+   "beleg": "src/modules/planspiel1215/gesten/soll.js:82",
+   "schreibt": "RPC zwilling_leitstand_soll_setzen",
+   "profil": "master/chefin mit sollRegeln",
+   "rechtZeile": "src/modules/planspiel1215/gesten/rechte.js:18"
+  },
+  {
+   "id": "planspiel.vertretung",
+   "beleg": "src/modules/planspiel1215/gesten/vertretung.js:58",
+   "schreibt": "RPC zwilling_vertretung_setzen",
+   "profil": "master/chefin mit reglerRegeln",
+   "rechtZeile": "src/modules/planspiel1215/gesten/rechte.js:18"
+  },
+  {
+   "id": "planspiel.netz",
+   "beleg": "src/modules/planspiel1215/gesten/netzSteuerung.js:72",
+   "schreibt": "RPC netz_steuerung_simulation_melden (Zeile 67) und netz_steuerung_anwenden (werte, stufen 0-3)",
+   "profil": "master/chefin (netzLeitung)",
+   "rechtZeile": "src/modules/planspiel1215/host/quellen.js:64"
+  },
+  {
+   "id": "planspiel.einstellen.ja",
+   "beleg": "src/modules/planspiel1215/host/einstellen/steuerung.js:198",
+   "schreibt": "geste.ja der obigen Gesten, Ruecknahme Zeile 213",
+   "profil": "master/chefin mit Serverrecht",
+   "rechtZeile": "src/modules/planspiel1215/host/einstellen/steuerung.js:193"
+  },
+  {
+   "id": "planspiel.stadt.ja",
+   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:62",
+   "schreibt": "geste.ja aus der Stadt",
+   "profil": "master/chefin mit Serverrecht",
+   "rechtZeile": "src/modules/planspiel1215/host/gestenBruecke.js:54"
+  }
+ ],
+ "zweifel": [
+  "Ob der Server (lib/ketten/repository.js, n3_ereignis_start_ziel) Ketten ab Stufe 4 selbst ausfuehrt, ist in diesem Lot nicht sichtbar; ErsatzVorbereiten.jsx:295 zeigt s.hand.stufe aus der Porte – die Stufe wird also serverseitig/porteseitig bestimmt, aber kein Client-Code fuehrt ohne Klick aus.",
+  "START_ZIEL und EREIGNIS_ALT in geschichten.js:82-104 sind Kopien von Servertabellen (Migrationen 20261213170000, 20261213661000) – als Beleg fuer die Erkennung nur indirekt.",
+  "regelkreis.js:362 sagt als Text 'Ein Draht erzeugt heute immer nur einen Vorschlag' – nicht durch Code dieses Lots bewiesen; die Drahtstufe (stufe in tagesbericht_draehte_lesen) wird hier nur gezaehlt.",
+  "Urteil katalog_alt 'ersetzt' fuer abwesenheit_ersatz/baustellenende/neue_baustelle/neueinstellung: Handlungskette (KATALOG_KETTEN) und Ablauf-Modell existieren parallel fuer dasselbe Ereignis; D5 soll beide zusammenfuehren.",
+  "Das Planspiel liest autopilotStufe nur fuer die Domaene 'netz' (quellenLeser.js:145); andere Domaenen werden dort nicht gezeigt."
+ ]
+}

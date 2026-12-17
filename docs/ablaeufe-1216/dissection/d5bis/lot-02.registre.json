@@ -1,0 +1,584 @@
+{
+  "fichiers": {
+    "src/lib/zwilling/netzLauf.js": {
+      "lignes": 309,
+      "tranches": [
+        [
+          1,
+          99,
+          "Reiner Rechenkern des Edge-Laufs netz-vorschlaege: importiert verdrahten/reaktion/draehteMitEntscheidung aus verdrahtungKern und T2-Listen; LAUF_VERSION; NETZ_EREIGNIS_GRUPPEN (fuhrpark, rechnung, verwaltung, projektierung, plan; kein antrag wegen Lohn), Gruppe material nur bei AN-Schluessel; ZEILE_MUSTER und zeileFehler pruefen jede Zeile wie die DB (stufe nur 0 oder 1); objektSauber saeubert Glocken-Ids; ereignisseSammeln vereint Gruppenantworten zu Fakten typ/objekt, verwirft fremde Gruppen, zaehlt aus/fehlt/verworfen. Schreibt nichts."
+        ],
+        [
+          100,
+          165,
+          "T2-Starter: t2Gruppen liefert kette/regel nur bei Schaltern ketteStart/regelServer; antragIdsAus sammelt Antrag-Ids aus Glocken antrag_neu (max 500); antragArtAnwenden haengt die Antragsart an (nur geschlossene Liste T2_ANTRAG_ARTEN); urlaubStornoBezug bildet urlaub-storno:<id> auf antrag:<id> ab (Urlaub-Bezug, nur Objektkennung); t2FaktenAufteilen trennt ketten/regeln; MAX_ZEILEN=500 Volumenbremse; anlassKennung normalisiert Anlass auf 40 Zeichen."
+        ],
+        [
+          166,
+          222,
+          "Kalenderlogik: Werktage Mo-Fr ohne Feiertage, ISO-Woche; kalenderFaellig liefert faellige Kadenzen woechentlich/monatlich/quartal/halbjaehrlich/jaehrlich ab erstem Werktag (Ereignisart frist_cron, jede Ausfuehrung neu vorgeschlagen, DB-Index verhindert Doppel); dossierFakten liest Dossiers funktion_folge: alle Schritte erledigt -> Fakt ENDE, sonst laufend + Fakt SCHRITT modell#nr. Abgebrochene ignoriert."
+        ],
+        [
+          223,
+          309,
+          "netzLauf: nur serverPruefbare Draehte, Entscheidungen muessen gelesen sein sonst leer; verdrahten() mit Funktionen/Aufgaben/Ablaeufen; Fakten aus Glocken, Kalender, Dossiers, D2-Ereignissen, T2-Ketten/Regeln; reaktion() je Fakt; starten unterdrueckt wenn laeuft, beenden nur wenn laeuft (B05-Bezug Urlaubsstorno); melden -> Stufe VORSCHLAGEN; Zeilen nur ab VORSCHLAGEN und mit Math.min(stufe, VORSCHLAGEN) GEDECKELT (Z.292): Server fuehrt nie selbst aus, Stufen 3-5 ohne Wirkung im Netzlauf; Dedupe, Kappung 500, Zaehler. Rechnet nur, schreibt nichts (Edge schreibt via tagesbericht_netz_vorschlaege_schreiben)."
+        ]
+      ]
+    },
+    "src/lib/zwilling/paar1215.js": {
+      "lignes": 380,
+      "tranches": [
+        [
+          1,
+          107,
+          "Hotfix-Schalter hotfix:machbarkeit_paar_1215 (paarAn, Kartenfehler = AUS); RUHE_MIN 11h (ArbZG §5); zuteilen = bipartites Matching mit Augmentierungspfaden je Slot-Kapazitaet; zuteilenZweiStufen (sichere Personen zuerst, dann zu bestaetigende); zeitfenster aus ISO-Tag und Uhrzeit (Nachtschicht ueber Mitternacht, Berlin-Fenster unter hotfix:ruhe_wochengrenze_1215, unlesbar = ganzer Tag); kollidiert (Ueberlappung oder Ruhe < 11h); konfliktGruppen per Union-Find. Rein, keine I/O, kein Schreiben, keine Autonomiestufe."
+        ],
+        [
+          108,
+          215,
+          "wocheGemeinsam: gemeinsames Matching der offenen Posten einer Woche ueber alle Kaesten/Funktionen, aendert Zeilen IN PLACE (zugeteilt, fehlt, status LUECKE/ZU_BESTAETIGEN, konflikt mit Nachbarslots), loescht _kandidaten; tageGemeinsam: Bedarfsprognose je Tag, Person zaehlt einmal ueber alle Funktionen, setzt kapazitaet/unsicher/defizit/jeTag/defizitSicher1215/ueberschuss und Hinweistexte. Nur Anzeige-/Pruefrechnung, kein Ablauf, kein Signal."
+        ],
+        [
+          216,
+          292,
+          "Unterkunft Nacht fuer Nacht: UK_TEXT_1215; buchungsNaechte nutzt naechteDesDossiers/aufenthaltDaten (Abreise exklusiv, nie ueber von-bis hinaus); buchungDeckt als einzige Quelle fuer gebucht; unterkunftNaechte filtert gebuchte/beendete Unterkunftsentscheidungen der Baustelle (zurueckgenommen ausgeschlossen), Betten je Dossier-id (R43), Namen nur bei eindeutiger Zuordnung, fehlende Naechte und zu wenige Betten, Status/Text. Rein, schreibt nichts."
+        ],
+        [
+          293,
+          380,
+          "Material je Artikel: materialGrund1215 formuliert Fehlbestand je Nacht oder gebunden; einmalJeZeile zaehlt retransmittierte Zeilen (gleiche id) einmal mit letzter Fassung; materialGruppieren addiert Mengen je Artikel/Name (unbekannte Menge macht Summe unbekannt); doppelteMaterialZeilen und materialZusammenfuehren schlagen Zusammenlegung bei der Eingabe vor. Reine Hilfsfunktionen ohne Schreibzugriff, keine Ablauflogik."
+        ]
+      ]
+    },
+    "src/lib/zwilling/reglerSimulation.js": {
+      "lignes": 1118,
+      "tranches": [
+        [
+          1,
+          99,
+          "Kopfkommentar des Regler-Zwillings: Rejeu der letzten 4 Wochen (RPC netz_motor_verlauf) mit altem und neuem Reglerstand, gleiche Regeln wie Servermotor netz_motor_ticken (motor-2/3): Stufen 0-3 (0 nichts, 1 vorgeschlagen, 2 wartet mit Einspruchsfrist, 3 sofort), Lohn = 0, Schutzkategorien <= 1, Testmodus, Eskalationspaliers, Kappungen, Pseudonymisierung. Nur Kommentar, kein ausfuehrbarer Code."
+        ],
+        [
+          100,
+          165,
+          "Konstanten AKTIONEN (starten/schliessen/weitergeben/erinnern), PALIER_NAMEN, SCHUTZ_FOLGE (extra, paie, plan, person, signatur, kunde, geld, irreversibel, neu), STANDARD = netz_motor_standard (testmodus true, stufe_max 3, stufen_standard alle 1, paliers, max 25 Aktionen/10 Glocken); werteVon; allesFrei (verlauf.schalter.alles); geldStufe1Von/kundeGeldVon (Geld/Kunde <= 1 unter netz:geld_stufe1_1204); geldGeste. Rein, schreibt nichts."
+        ],
+        [
+          166,
+          243,
+          "Server-Schalter gespiegelt: schwellenVon (Signal-Schwelle in Stunden, Schluessel zwilling:signal_schwelle_1204), kettenVon/naechsteStufe (Eskalationsketten zwilling:eskalation_1204), verantwortungVon/leitungZiel (Verantwortliche Funktion je Ablauf, Palier 3 an Funktion oder GF), schwelleHaelt (Start bleibt zurueckgehalten solange Vorschlag juenger als Schwelle), signalWegNachStart (G3), schrittEndeVon (Abschlussbedingungen T1). Nur Lesefunktionen auf dem Verlauf-Objekt."
+        ],
+        [
+          244,
+          327,
+          "schutzVon ermittelt Schutzkategorie aus verlauf.schutz + schutz_extra (unter allesFrei: paie gewinnt, unklassiert = neu); elementSchutz; stufeVon = Spiegel von netz_motor_stufe: 0 irgendwo = 0, sonst praeziseste Zeile (signal > schritt > ablauf), sonst stufen_standard gedeckelt auf 1 (3 nur unter standard_frei), gedeckelt durch stufe_max (max 3), ohne stufenSchalter auf 1, Schutz paie -> 0 (1 unter alles), andere Schutzarten -> 1, Geld -> 1; einstellungVon validiert Stufenzeilen 0..3. Stufen 4/5 des Reglers existieren in diesem Motor-Modell nicht."
+        ],
+        [
+          328,
+          395,
+          "Berliner Tageslogik: berlinTag (Cache), tagPlus, verlaufAbdeckung (Z1 V394: wie viele volle Wochen der Verlauf wirklich abdeckt, ab erster Spur; nur unter zwilling:verlauf_ehrlich_1213 gelesen), berlinMitternacht, kalender mit werktag/plus/seit (netz_motor_werktage_plus/seit). Rein."
+        ],
+        [
+          396,
+          456,
+          "historieSchritte als Generator (HIST_TRANCHE 250): flacht Verlauf ab in vorgaenge, aktionen, vorschlaege, schliessenListe (Beobachtungen ohne halt:/erledigt:), halts (nicht_mehr_verfolgen), erledigte (T1), entscheid (menschliche ja/Einspruch/Abgelehnt je logischem Schluessel), Schritte mit Funktion/Frist, Dossiers, Funktionen ohne Traeger/Vertretung, gfAnzahl; leer()-Zaehler. Liest nur, schreibt nichts."
+        ],
+        [
+          457,
+          565,
+          "rejoue(): Einstellung, Fenster, Testmodus (auch wenn echtbetrieb_freigabe false), Plafonds maxA/maxG/maxE, Einspruchsstunden; fin() Beobachtung des Schrittendes; oeffnen() (Lohnschritt nie verfolgt ausser allesFrei); Altschritte vor Fensterbeginn; Empfaenger-Rollen (traeger/vertretung/leitung/gf, ohne Personen); anlegen(): Stufe 0 -> nichts, 1 vorgeschlagen, 2 wartet (faellig nach Einspruchsfrist), 3 sofort faellig; Testmodus -> simuliert. Simulierte Gesten, keine echte Schreibwirkung."
+        ],
+        [
+          566,
+          650,
+          "aBlanc (Testmodus: Schliessen trocken, Relais simuliert, wuerde_laeuten), vorschlagOffen, faktWeg; ausfuehren() simuliert netz_motor_ausfuehren: schliessen (Relais weitergeben auf naechsten Schritt), starten (oeffnet Schritt 1, Vorschlag zu ausser G3), weitergeben, erinnern; Glocken-Empfaenger zaehlen, kein_empfaenger; menschliche Entscheidungen sortiert (halt vor ja). Nur Rechnung im Browser."
+        ],
+        [
+          651,
+          740,
+          "Takt-Schleife je 15 min: menschliche Entscheidungen aus Historie anwenden (halt, erledigt, ja/nein; im Test keine), menschliche Schliessungen, b) Dossiers beobachten, c) beobachtete Schliessung -> schliessen-Geste (Kappung maxA), d) Vorschlag mit verschwundenem Fakt -> schliessen signal_weg, e) Start nur wenn stufe('starten') >= 2 und Schwelle abgelaufen -> starten-Geste. Bildet Autonomiestufe 2/3 des Servermotors nach."
+        ],
+        [
+          741,
+          799,
+          "f) Eskalation: Rueckstau-Glaettung, Sperre bei offenem Vorschlag/Einspruch, naechster Palier (Kette oder paliers-Werktage), Plafond je Empfaenger und Tag im Test; g) Ausfuehrung faelliger wartet-Gesten (nicht im Test, zwei Runden, Kappung Aktionen/Glocken/je Empfaenger); Hypothese alle Vorschlaege ja; Rueckgabe summe, aktionen, bericht."
+        ],
+        [
+          800,
+          880,
+          "aktionAus serialisiert Gesten (Rolle statt Person); summierenSchritte zaehlt Zustaende je Aktion, angelegte Stufen 1/2/3, Schutzbremsungen, Glocken je Palier/Art/Funktion, GF-Tage, Lohn nur gezaehlt, Schritte geoeffnet/geschlossen/ueberfaellig, Dauer je Funktion. Reine Statistik."
+        ],
+        [
+          881,
+          947,
+          "differenz (neu minus alt rekursiv); stufenWechsel listet Elemente die auf Stufe >= 2 steigen (hoch), fallen (runter) oder vom Schutz auf 1 gehalten werden (geschuetzt); simuliereEinstellung rejoue alt+neu, geaenderte Gesten, Bericht. Anzeigewerkzeug fuer den Regler, schreibt nichts in DB."
+        ],
+        [
+          948,
+          1013,
+          "beobachtungen-Generator (Schliessbeobachtungen je vorgang_id), lohnGezaehlt (nur Anzahl der Lohnzeilen aus verlauf.paie, keine Inhalte), reihe (Ordnung in g wie netz_motor_ticken: Frist nulls last, ohne UUID), ohneKennung/ohneUuid (UUID- und pt_-Token entfernt), echtbetriebVerweigert (schalter.echtbetrieb_freigabe false -> Testmodus)."
+        ],
+        [
+          1014,
+          1118,
+          "Simulationsbericht: glockenBericht (Glocken je Berliner Tag und Rolle, UUID -> ?), rolleTeile/rolleOrd, berichtVergleich (alt/neu je Rolle und Tag), annahme (keine/alle), jederVorschlagJa (bis 20 Runden), simuliereEchtbetrieb (Echtbetrieb-Rejeu unter beiden Hypothesen, nichts geschrieben), _intern exportiert Teile fuer reglerSimulationSchnell."
+        ]
+      ]
+    },
+    "src/lib/zwilling/reglerSimulationSchnell.js": {
+      "lignes": 829,
+      "tranches": [
+        [
+          1,
+          102,
+          "Schnelle Fassung des Regler-Zwillings (Schluessel zwilling:steuerung_tempo_1204, AUS = reglerSimulation.js): gleiche Ergebnisse per Index statt O(Schritte x Gesten); importiert stufeVon/schutzVon/einstellungVon usw. aus reglerSimulation (eine Stufenlogik, Stufen 0-3); ohneUuidS mit Cache, reiheS, einfuegen (stabile sortierte Einfuegung), binaerer Heap tasHoch/tasRunter. Rein, keine I/O."
+        ],
+        [
+          103,
+          216,
+          "vorbereitenSchritte/vorbereitenFeinSchritte (Generatoren, FEIN=200): Historie, Kalender mit Cache, Fensterbeginn/-ende, beobachtbare Dossierschritte und Vorschlaege sortiert; passagen zaehlt Takte; rejoueSchritte-Kopf: Testmodus, Plafonds, Einspruchsstunden, gecachte stufe() aus stufeVon, Schwellen/Ketten/Verantwortung/G3-Marke, istPaie-Cache (Lohnschritte nie verfolgt). Nur Rechnung."
+        ],
+        [
+          217,
+          345,
+          "Rejeu-Zustand mit Indizes (stepVonId, gruppen, schlVon, erVon, alleVon, wartend, vorgeschlagen, Weck-Mengen fuer c/f, Rueckstau-Listen); bump/setZ halten Versionen; finRoh = fin() des Modells; oeffnen (Lohn ausser allesFrei ausgeschlossen, Ordnungslisten); Altschritte; Vorschlagsinfo; Empfaenger-/Rollenfunktionen identisch zum Modell (Rollen statt Personen)."
+        ],
+        [
+          346,
+          466,
+          "anlegen identisch zum Modell (Stufe 0 -> nichts, 1 vorgeschlagen, 2 wartet mit Einspruchsfrist, 3 sofort; Testmodus simuliert) plus Indexpflege; aBlanc, vorschlagOffen, faktWeg, ausfuehren (schliessen/starten/weitergeben/erinnern, Glocken-Zaehlung je Rolle/Tag) mit setZ; Entscheidungen sortiert; Palier-Schwellen; Vorbereitung der Takt-Schleife."
+        ],
+        [
+          467,
+          586,
+          "Takt-Schleife: menschliche halt/erledigt/ja/nein-Entscheidungen, menschliche Schliessungen, b) Dossierbeobachtung mit Gruppenversion, c) Schliessung nur fuer geweckte Schritte (Heap nach Beobachtungszeit), d/e) Vorschlaege: signal_weg-Schliessung, Start nur bei stufe('starten') >= 2 und Schwelle; schlafende Vorschlaege im Heap. Gleiches Verhalten wie Modell."
+        ],
+        [
+          587,
+          690,
+          "f) Eskalation mit Rueckstau-Rang und Weckmechanik (eskalieren: Sperren, Kette, Palier, Werktage, Plafond je Empfaenger im Test), g) Ausfuehrung faelliger wartet-Gesten in zwei Runden mit Kappungen, Hypothese alle ja; Ausgabe summe/aktionen/bericht in Paketen; rejoueSchnell synchron."
+        ],
+        [
+          691,
+          829,
+          "simuliereEinstellungSchritte/simuliereEchtbetriebSchritte als Generatoren (identische Ausgaben), synchrone Wrapper, altCacheNeu (WeakMap-Cache des alten Rejeus), simulierenPassagen (6 x Passagen), simulierenZerlegt (Zeitscheiben 16 ms, AbortSignal, Fortschritt, Echtbetrieb-Fehler -> fehler:true), rejoueZerlegt (zwilling:rejeu_global_1204). Nur Browser-Rechnung, nichts geschrieben."
+        ]
+      ]
+    },
+    "src/lib/zwilling/signalEinmal.js": {
+      "lignes": 504,
+      "tranches": [
+        [
+          1,
+          112,
+          "Lot T3 unter Schluessel netz:signal_einmal_1204 (nur 'an' schaltet ein): ein Fakt = ein Signal; EINMAL_SIGNALE (9 geschlossene Signale: TUeV, Fuehrerschein, Fahrzeugbedarf, Materialrueckgabe, Bestand niedrig, Material nicht bereit, Kraftstoff offen, Beleg fehlt, Rechnung fehlt), EINMAL_KANAELE; GLOCKE-Tabelle Typ -> Signal/Praefix/Objektteil; EINMAL_AUSGENOMMEN (fahrzeug_tuev); TODO/MATERIAL/POSTFACH-Abbildungen; EINMAL_KANAL_TYPEN als Abgleich mit Register; glockeAusgabe entfernt Adress-Endung; sig() baut id signal:objekt."
+        ],
+        [
+          113,
+          234,
+          "glockeSignal, rueckgabeObjekt, kanalSignal (Signal + Objekt je Kanal glocke/file/kompass/tagesbericht/todo/material/radar/postfach; unlesbares Objekt -> nie verschmolzen); EINMAL_STAENDE und glockeStand (abgelehnt->verworfen, bestaetigt->erledigt, gelesen->gesehen); gemeinsamerStand (fortgeschrittenster Stand, aber nie erledigt/verworfen wenn ein Kanal ungelesen); Vorrang und Auch-gemeldet-Text fuer gefaltete Glocken."
+        ],
+        [
+          235,
+          323,
+          "einmalFalten faltet Glocken einer Person je Signal+Objekt zu einer Kopie (Kopf nach Vorrang, signalEinmal mit ids/schluessel); einmalGeschwister; signalEinmalAnbringen haengt sich in das Notifications-Repository: list() gefaltet, und markGelesen/bestaetigen/ablehnen werden bei AN fuer ALLE Geschwister-Glocken desselben Fakts wiederholt (schreibt Glocken-Zustand fuer den aufrufenden Nutzer, Profil = wer seine eigene Glocke bedienen darf). Keine Autonomiestufe, reine Entdopplung."
+        ],
+        [
+          324,
+          504,
+          "Lot T3-bis unter Client-Schluessel netz:signal_einmal_kanaele_1204: todoKennung (nur Identifikatoren, kein Name), kanalKennung (inkl. echtes Kraftstoff-Postfach anf:/feh:), kanalStand, einmalAufgabe, einmalAufgabeZu/einmalVorratZu (Tagesbericht-Wochenvorrat erkennt bestehende TodoEcke-Aufgabe, keine zweite Aufgabe), einmalKanalMarkieren (generische Kanalfaltung), einmalOhneAufgabe (TodoEcke-Vorschlaege ohne bestehende Aufgabe). Rein, schreibt nichts."
+        ]
+      ]
+    },
+    "src/lib/zwilling/signalRegister.js": {
+      "lignes": 186,
+      "tranches": [
+        [
+          1,
+          97,
+          "Einheitliches Signalregister, bei jedem Aufruf abgeleitet aus ENTSCHEIDUNG_REGELN/SCHALTER_REGELN/C2_REGELN (entscheidungen.js) und VORRAT_STANDARD (tagesbericht/vorrat.js): ROUTING_STAND zugeordnet/ohne_aufgabe/ohne_funktion/paie (istLohnRegel: Lohnsignal nur Name, nie geroutet); SERVER_SIGNALE_1204 adac_laeuft_ab (fuhrpark:adac_frist_1204) und miete_ende (material:miete_ende_server_1204) nur bei AN-Schluessel; signalRegister baut eingefrorene Liste. Rein, schreibt nichts."
+        ],
+        [
+          98,
+          186,
+          "serverStarter gibt T2_STARTER zurueck (Server-Starter mit Draht/Ablauf/Schutz), signalVon, netzSignalRegeln (nur geroutete Signale, nie Lohn, fuer netzBauen), KANAL_VORSCHLAEGE (Kanaltyp -> Signal, nur Vorschlaege, nichts angewendet), kanalZuSignal, signalAusEintrag (Dateneintrag -> Signal mit Stand neu/in_arbeit je nach offener Koordinationsaufgabe, todos null = nicht gelesen). Kein Schreiben, keine Stufen."
+        ]
+      ]
+    },
+    "src/lib/zwilling/variante.js": {
+      "lignes": 137,
+      "tranches": [
+        [
+          1,
+          93,
+          "S7 Variante von Machbarkeit pruefen: OPTIONEN A/B/C/plan, VARIANTE_STATUS erfasst/angenommen/verworfen, PLAN_UNVERAENDERT (Wochenplan aendert sich erst nach genehmigter Entscheidung); varianteFehler (Option + Grund Pflicht), annahmeFehler (mind. eine Bedingung + Grund), varianteSchnappschuss kopiert Simulationsergebnis (Zeilen, Optionen A/B/C mit Kandidatennamen, Wirtschaft) als JSON-Kopie. Rein, schreibt nichts in state:weeks."
+        ],
+        [
+          94,
+          137,
+          "varianteBauen erzeugt Variante status erfasst (id, Person, Zeit vom Aufrufer; Schreiben macht projekte/repository.js), ohne Simulation Fehler; varianteAnnehmenAnwenden setzt angenommen mit Bedingungen nur einmal, nie fuer verworfen; varianteText fuer den Verlauf. Menschliche Entscheidung (Geschaeftsfuehrung), keine Autonomiestufe."
+        ]
+      ]
+    },
+    "src/lib/zwilling/verdrahtung.js": {
+      "lignes": 21,
+      "tranches": [
+        [
+          1,
+          21,
+          "App-Seite der Verdrahtung: reexportiert STUFE, STUFE_FREIGEGEBEN, SCHUTZ, stufeVon, reaktion, draehteMitEntscheidung usw. aus verdrahtungKern; verdrahten() uebergibt register = signalRegister mit Serversignal-Schaltern; serverSignalSchalter liest per schalterAn die Schluessel fuhrpark:adac_frist_1204 und material:miete_ende_server_1204 (Fehler = AUS). Schreibt nichts."
+        ]
+      ]
+    },
+    "src/lib/zwilling/verdrahtungKern.js": {
+      "lignes": 435,
+      "tranches": [
+        [
+          1,
+          112,
+          "Kern der Verdrahtung (auch in Edge netz-vorschlaege geladen): STUFE 0 AUS/1 VORSCHLAGEN/2 EINSPRUCH/3 AUTOMATISCH; STUFE_FREIGEGEBEN = 1 als KONSTANTE (P5: Draht startet nie selbst, kein Bildschirmregler); STUFE_STANDARD 1; SCHUTZ paie 0, person 2, geld/kunde/unumkehrbar 1; QUELLE regel/glocke/ereignis/frist/kalender/kette/ende/schritt; WIRKUNG startet/meldet/beendet; DRAHT_BEFUND-Katalog; titelNaehe (Kosinus Wortstaemme), Ankerschwellen 0,5/0,75."
+        ],
+        [
+          113,
+          152,
+          "schrittAnker: Schritt an Aufgabe ueber aufgabe_id (fest, archiviert bleibt Befund), sonst exakter Titel in Modell-Funktion, sonst Titelaehnlichkeit (Vorschlag), sonst in allen Funktionen mit hoeherer Schwelle; normDraht normalisiert Draht (wirkung, schutz, nach#nr, wenn, frage, art-Filter fuer Antragsart)."
+        ],
+        [
+          153,
+          300,
+          "verdrahten(): netzBauen, geteilte Aufgaben (Befund), Signale folgen Aufgabe (paie nie geroutet, umgezogen/weg), Schritte verankert, meldet = Signal->Schritt gleicher Aufgabe (abgeleitet, nie geschrieben), Draehte geprueft (Quelle/Ziel), Lohn-Regel bekommt Schutz paie, schritt_ohne_signal, ablauf_ohne_start, Zyklen ende/schritt -> Ablauf (draht_kreis), Fingerabdruck. Rein."
+        ],
+        [
+          301,
+          404,
+          "abdruck (FNV-1a), verdrahtungDiff (Signal-/Schrittverschiebungen, meldet neu/weg, Befunde neu/weg); stufeVon(draht): Regler aus einstellungen (Entscheidung), Schutz deckelt, dann IMMER auf STUFE_FREIGEGEBEN=1 gedeckelt (Z.359, grund nicht_freigegeben) -> entschiedene Stufe 2/3 wirkt nie; reaktion(): melden fuer Regel-Signale und Sub-Ablauf-Ende, starten/beenden je Draht mit effektiver Stufe, art-Filter, kein Doppelstart je Objekt; schreibt: false."
+        ],
+        [
+          405,
+          435,
+          "draehteMitEntscheidung: fuegt Code-Draehte und Eigentuemerinnen-Entscheidungen (tagesbericht_draht_entscheidungen: draht_id, entscheidung ja/nein, stufe) zusammen; nur ja gilt, Stufe uebernommen (danach in stufeVon auf 1 gedeckelt); verwaiste Entscheidungen gemeldet; nicht gelesen = nichts gilt."
+        ]
+      ]
+    },
+    "src/lib/zwilling/verlaufEhrlich.js": {
+      "lignes": 14,
+      "tranches": [
+        [
+          1,
+          14,
+          "Client-Schluessel zwilling:verlauf_ehrlich_1213 (schalterAn aus data/backendFlag.js, Fehler = AUS); reexportiert Texte und Schwellen aus verlaufEhrlichText; verlaufEhrlichAn() liefert nur den Schalterzustand. Keine Schreibwirkung, keine Ablauflogik."
+        ]
+      ]
+    },
+    "src/lib/zwilling/verlaufEhrlichText.js": {
+      "lignes": 68,
+      "tranches": [
+        [
+          1,
+          68,
+          "Reine Texte und Schwellen fuer ehrlichen Verlauf: MATERIAL_MINDEST 3 aehnliche Baustellen, NETZ_MINDEST_WOCHEN 2 (Rejeu-Abdeckung), WIRTSCHAFT_MINDEST_TAGE 14, PROJEKT_MINDEST_LN 3; materialVerlaufText, netzAbdeckungText (Verlauf x von y Wochen, Warnung zu wenig), nachgespieltText, wirtschaftVerlaufText, projektVerlaufText. Keine Imports, kein Schreiben, keine Prognose erfunden."
+        ]
+      ]
+    },
+    "src/modules/autopilotPlanung/AutopilotPlanKarte.jsx": {
+      "lignes": 66,
+      "tranches": [
+        [
+          1,
+          66,
+          "Karte am Wochenplan 'Heute automatisch erledigt: n' unter autopilot:plan_1214 + zwilling:autopilot_1214: autopilotHeuteLesen ruft RPC autopilot_planung_heute (Disposition, 42501 sonst -> nichts), zeigt Anzahl und letzte 5 Gesten mit Uhrzeit/Grund; react-query alle 5 min; AUS: kein Hook, kein Rendern. Nur Lesen, keine Schreibwirkung."
+        ]
+      ]
+    },
+    "src/modules/autopilotPlanung/schalter.js": {
+      "lignes": 45,
+      "tranches": [
+        [
+          1,
+          45,
+          "Client-Lesung des Autopiloten Domaene plan: autopilotPlanungSchalterAn (beide Schluessel), autopilotPlanungAn prueft Schluessel UND Stufe aus autopilot_stufen_lesen (autopilotStufe/autopilotDarf, noetig Standard 2 = Vorschlag, 4 = allein); Stufen noch nicht geladen -> einmal nachladen und bis dahin false. Serverspiegel autopilot_planung_an() = autopilot_darf('plan',2)."
+        ]
+      ]
+    },
+    "src/modules/autopilotPlanung/tauschAuto.js": {
+      "lignes": 65,
+      "tranches": [
+        [
+          1,
+          65,
+          "Auto-Plan Lot 2: genehmigter Schichttausch soll ohne zweiten Klick in den Plan (sa.tauschUmsetzen -> tauschAnwenden, Spur RPC autopilot_planung_melden p_art tausch_umgesetzt); tauschAutoBereit nur typ tausch, genehmigt, datiert, nicht vergangen; eine Versuch je Antrag/Sitzung. ABER TAUSCH_AUTO_FREIGEGEBEN = false (Z.21) und useTauschAutoUmsetzen verlangt es (Z.57): Autopilot-Stufe 4 plan wirkt fuer den Tausch nie, Bug/Regler ohne Wirkung."
+        ]
+      ]
+    },
+    "src/modules/diagnose/backfill.js": {
+      "lignes": 139,
+      "tranches": [
+        [
+          1,
+          54,
+          "Backfill phasenweise: BACKFILL_PHASEN 1-6, statsVereinen addiert Zaehler, backfillInPhasen ruft die Edge-Funktion backfill Phase fuer Phase (rufen injiziert), stoppt bei erster Fehlerphase und liefert Teilstaende. Manuelle Admin-Aktion (app_eingabe) ohne Autonomiestufe."
+        ],
+        [
+          55,
+          139,
+          "backfillInPhasenGeschuetzt: liest read_from.planung vor jedem Aufruf; Phase 1 nur bei planung = kv, sonst gesperrt oder mit Schalter VITE_DIAG_BACKFILL_TABLES (AN nur auf Staging) nur Phasen 2-6 = teilweise; Serverversion >= 13 Pflicht, 409 = verweigert; diagBackfillTablesEntscheid. Schreibt indirekt ueber Edge backfill (Tabellen aus KV), Profil Admin; kein Zwilling-Ablauf."
+        ]
+      ]
+    },
+    "src/modules/diagnose/clientFehler.js": {
+      "lignes": 46,
+      "tranches": [
+        [
+          1,
+          46,
+          "Client-Fehler-Zaehler: uebersichtLaden RPC client_fehler_uebersicht (7 Tage, Recht config.write sonst 42501), meldungenLaden RPC client_fehler_meldungen (tolerant), mitMeldung verknuepft; darfUebersicht spiegelt hatRecht config.write (master, chefin); uebersichtFehlerText. Nur Lesen, keine Schreibwirkung."
+        ]
+      ]
+    },
+    "src/modules/diagnose/components/ClientFehlerTafel.jsx": {
+      "lignes": 57,
+      "tranches": [
+        [
+          1,
+          57,
+          "Diagnose-Karte Fehler/SQLSTATE: laedt erst auf Klick 'Laden' (nur wenn darf = config.write), zeigt Tag/Ziel/SQLSTATE/Anzahl und letzte Meldung; Fehler als deutscher Satz; memo-Komponente. Reines Lesen, kein Ablauf."
+        ]
+      ]
+    },
+    "src/modules/diagnose/components/DiagnoseView.jsx": {
+      "lignes": 1554,
+      "tranches": [
+        [
+          1,
+          102,
+          "Kopf und Importe des Diagnose-Cockpits (nur Administrator master, QM nur lesend): Backup/Restore/Reset aus lib/backup.js, demo/global.js (globale Demo, Werksreset), baustelleCascade, logic.js, lib/diagnose.js (12 Selbstpruefungen + reparaturPlan), sammler.js, DiagnoseZwillingPanel (zwilling:modul_verhalten_1213), GateSweep/Warteschlange/ClientFehler-Tafeln, notificationsRepository, Dispo-Praesenz. Nur Importe, keine Logik."
+        ],
+        [
+          103,
+          201,
+          "AMPEL-Farben (fixGros2 Tokens), tsOderStrich, speicherSnapshot (DEMO -> MEM, sonst localStorage), StatusKarte; REPARATUREN: einzige technische Reparatur meldungen_ohne_empfaenger -> notificationsRepository.zurueckziehenAlle(ids) (schreibt Glocken-Rueckzug), sonst keine Ein-Klick-Reparatur; fachliche Befunde nie automatisch."
+        ],
+        [
+          202,
+          321,
+          "AutoPruefung: Liste der Selbstpruefungs-Befunde mit Schwere, Chip technisch/braucht Freigabe, Details; Knopf 'Jetzt reparieren' nur mit Rueckfrage (frage) und nicht nurLesen -> zurueckziehenAlle, Toast mit Anzahl; Nicht-geprueft-Liste, Konten-Lesegrund, Plantext. Menschlich ausgeloest (app_eingabe, Profil master), keine Autonomiestufe: Zwilling repariert nie selbst."
+        ],
+        [
+          322,
+          460,
+          "DiagnoseView: Register (useRegister), nurLesen/nlGrund, Laden von Reset-Audit, Reset-Backup, Wiederherstellungs-Backup, Abbruch, verlorener Rueckweg, Monats-Backup, letzte Backup-Spur; RPC app_speicher_statistik; Hooks Leitstand/Verwaltung/Unbestaetigt/Statistik/Fuhrpark; Edge admin-accounts list (Konten), Tabelle divergenz_marken (offene Marken), Glocken-Rohdaten (Tabelle oder KV). Nur Lesen."
+        ],
+        [
+          461,
+          593,
+          "Anomalien-Zaehler (Belege, Dokumente, LN, unbestaetigte Schichten, Antraege), Fehlerjournal mit aufFehler-Abo, Speicher-Statistik, Synchro-Status mit Echtzeitkanal und Dispo-Praesenz; autoPruefung = diagnose(diagnoseDaten(...)) nur mit gelesenen Quellen (sonst nicht geprueft); Gesamtampel; journalLeeren (clearFehler nach Rueckfrage, lokal)."
+        ],
+        [
+          594,
+          711,
+          "backfillStarten (Edge backfill phasenweise, Phase 1 nur unter read_from.planung kv), rfLaden/rfPruefen (read_from, Bereitschaft, JWT-Rolle), rollenV2 (setzeRollenV2 trocken/real, schreibt Server-Rollen), rfSetzen (setzeReadFrom: Lesequelle je Domaene fuer GANZES Team, gesperrte/veraltete Schalter, Bereitschaftswarnungen, Wort UMSTELLEN); sdAbgleichen ruft stammdatenAbgleichen aus lib/lohnsaetze.js (Lohn — D-LOHN, Z.704). Alles master-Gesten."
+        ],
+        [
+          712,
+          857,
+          "adminName (echter Name aus Konto), backupSpeichern (backupHerunterladen mit wer, Spur), spurSicher (backupAbgelehnt), backupLaden (Datei pruefen, Ablehnung protokollieren, wiederherstellenMitRueckfrage, Reload), alleDashboardsLeeren (dashboardsZuruecksetzen mit Pflichtgrund, Backup vorher), wiederherstellungRueckgaengig. Destruktive Admin-Gesten mit Rueckfrage, Profil master."
+        ],
+        [
+          858,
+          998,
+          "resetBackupLaden (letztesResetBackupWiederherstellen), monatBackupLaden (Stand vor Wiedereroeffnung eines Lohnmonats wiederherstellen; Backup-Inhalt betrifft Monatsabschluss, kein Lohnrechnen hier), protokolleLeeren (adminProtokolleLoeschen mit Grund), baustellenWaisenLeeren (verwaisteBaustellendatenBereinigen nach Namensliste und Wort LOESCHEN). Menschliche Gesten, keine Automatik."
+        ],
+        [
+          999,
+          1100,
+          "demoSchalten (globalDemoAktivieren/Deaktivieren mit Rueckfrage, Akteur = Name), resetStarten (werksReset mit Pflichtgrund, Hinweis dass geschlossene Monate wieder offen werden, Toast mit Fotodatum, nicht neu gelesene Magazine); Beginn des Renderns. Profil master."
+        ],
+        [
+          1101,
+          1200,
+          "Render: DiagnoseZwillingPanel, AutoPruefung, DivergenzAufheben, Master-Schalter (globale Demo, Werksreset), Gesamtgesundheit mit neu pruefen, Fehler & Bugs-Liste mit Journal leeren. Gesten nur bei nicht nurLesen."
+        ],
+        [
+          1201,
+          1330,
+          "Render: Warnungen aller Bereiche, Supabase-Speicherkarte, Synchronisationskarte mit Backfill-Knopf, Lese-Umschalter, Bereitschaft, v2-Rollen simulieren/setzen, Lesequelle kv/tables je Domaene (planung, notifications, chat, kraftstoff), Knopf 'Stammdaten und Loehne abgleichen' (Ergebnis verwaltung/lohn als Zaehler)."
+        ],
+        [
+          1331,
+          1430,
+          "Render: Zusammenfassung Fehlerjournal (Kpis, Kategorien), SystemLupe, GateSweepTafel, WarteschlangeTafel, ClientFehlerTafel (darf = config.write), Datensicherung mit Backup herunterladen, Aus Datei wiederherstellen, Reset-/Wiederherstellungs-/Monats-Ruecknahme-Knoepfe (Monats-Knopf ohne nl-disabled, Funktion bricht aber bei nl ab)."
+        ],
+        [
+          1431,
+          1554,
+          "Render: Sicherungszeile mit Daten statt Schluesseln, Abbruch-Banner mit Quittierung, Hinweise Wiederherstellung = Zeitreise, Administrator-Bereich Dashboards zuruecksetzen / Waisen loeschen / Protokolle leeren, Reset-Protokoll; Hilfskomponenten Sec, kvFarbe, Kpi, Empty. Kein Zwilling-Ablauf, keine Stufe."
+        ]
+      ]
+    },
+    "src/modules/diagnose/components/DivergenzAufheben.jsx": {
+      "lignes": 39,
+      "tranches": [
+        [
+          1,
+          39,
+          "Liste offener Divergenzmarken (solange offen schaltet kein Bereich auf Tabellen) mit Pflicht-Grundfeld und Knopf Aufheben je Marke (nie alle), gesperrt bei nurLesen; ruft markeAufheben, Toast, nachher(). Menschliche Geste, Profil mit config.write (master/chefin)."
+        ]
+      ]
+    },
+    "src/modules/diagnose/divergenzAufheben.js": {
+      "lignes": 37,
+      "tranches": [
+        [
+          1,
+          37,
+          "markeAufheben: nur mit Grund und nach Rueckfrage (aufhebenFrage) RPC divergenz_marke_aufheben(p_id, p_wer, p_grund), Recht config.write sonst 42501 als deutscher Satz; 0 = schon aufgehoben. Schreibt Tabelle divergenz_marken (aufgehoben_am). Keine Automatik, Marke hebt sich nie selbst."
+        ]
+      ]
+    },
+    "src/modules/diagnose/components/GateSweepTafel.jsx": {
+      "lignes": 567,
+      "tranches": [
+        [
+          1,
+          155,
+          "Kopf und Hilfsfunktionen der Register-Tafel (Gate Sweep der Repository-Tore mit 11 Kontrollen, Seitenabdeckung der Abbildung): Register werden am Pruefstand erzeugt und per registerLaden gelesen, Bildschirm rechnet nichts; spaltenName, zustandWort, zustandZusatz (Gruen ohne Beweis = rot), folgeName, fremdText (Giftfilter), gespieltText, warumText. Reine Anzeige, kein Schreiben."
+        ],
+        [
+          156,
+          345,
+          "Sec, SpaltenZaehler (gruen/rot/blockiert/nicht gespielt, Beweisdateien, unlesbar), Laedt, GateSweep/GateSweepInhalt: Filter Modul/Kontrolle/Spalte (code/banc/ecran)/Stand, Detail eines Tors mit drei Spalten je Kontrolle, Tabelle max 120 Zeilen, Legenden. Nur lesende Darstellung, Profil master."
+        ],
+        [
+          346,
+          460,
+          "KontrollZellen (drei Spalten einer Kontrolle), SeitenAbdeckung/SeitenAbdeckungInhalt: Zaehler Seiten/Funktionen/PASS/Abdeckung/ausgelassen/blockiert/braucht Staging, Spaltenzaehler, Filter Profil/Ergebnis/Spalte/Stand. Reine Anzeige der Pruefstand-Register."
+        ],
+        [
+          461,
+          567,
+          "Detail einer Funktion (Szenario, Eingabe, Vor-/Nachlauf, falsche Rolle, Orakel, blockiert, Spalten, Tore, Folgen Rueckweg/Monatssperre/Meldung/Verlauf) und Tabelle der Funktionen mit Kampagnenergebnis; Default-Export memo mit useRegister. Keine Schreibwirkung, kein Ablauf."
+        ]
+      ]
+    },
+    "src/modules/diagnose/components/SystemLupe.jsx": {
+      "lignes": 310,
+      "tranches": [
+        [
+          1,
+          137,
+          "SystemLupe Teil 1 (nur Lesen, master): KONSTAT_WORT/KONSTAT_WAS (lohn_cent, alle_gesperrt, schreiben_beim_laden), LupeSec; SentinelleKonstate liest liesKonstate (lib/sentinelle.js) und zeigt Konstate inkl. Lohn-Cent-Abweichung mit Brutto und Summe DATEV je Schluessel (Lohn — D-LOHN, Anzeige von Lohnbetraegen Z.101-122). Kein Schreiben, keine Korrektur."
+        ],
+        [
+          138,
+          213,
+          "DateiIntegritaet: fileindexKoepfePruefen beim Oeffnen, volle Inhaltspruefung nur auf Klick, verwaiste Dateien aus Speicher-Schnappschuss (verwaisteAusSchnappschuss), tote/doppelte Zeilen; ausdruecklich nur lesend, nichts geloescht."
+        ],
+        [
+          214,
+          310,
+          "Warteschlange: ausstehende Schreibungen, wartet auf Bestaetigung, nur im Speicher, fremde Konten (je Konto Anzahl), Papierkorb der Warteschlange mit haltZeile/schluesselText; nur lesend; Default-Export buendelt die drei Lupen. Kein Ablauf, keine Stufe."
+        ]
+      ]
+    },
+    "src/modules/diagnose/components/WarteschlangeTafel.jsx": {
+      "lignes": 82,
+      "tranches": [
+        [
+          1,
+          82,
+          "Diagnose-Karte Warteschlange & Papierkorb des angemeldeten Kontos: warteschlangeBild aus localStorage (ausstand:schreiben, papierkorb, fremd, ueberschrieben, spur-offen) mit Schluessel/Zeit/Grund/Groesse, Export als JSON-Datei, Knopf Wiederherstellen (warteschlangeRejeu -> ausstandWiederherstellen/ausstandSenden, schreibt die geparkte Aenderung erneut, gesperrt bei nurLesen). Menschliche Geste, kein Ablauf."
+        ]
+      ]
+    },
+    "src/modules/diagnose/index.js": {
+      "lignes": 20,
+      "tranches": [
+        [
+          1,
+          20,
+          "Modul-Index Diagnose: reexportiert nur Fehlererfassung (installFehlerCapture, pushFehler, getFehler, clearFehler, ladeDiagnose, seedeDemoDiagnose) aus errorLog.js und Logik-Helfer aus logic.js; DiagnoseView wird bewusst nicht reexportiert (lazy). Keine Logik."
+        ]
+      ]
+    },
+    "src/modules/diagnose/kontoOhneAkte.js": {
+      "lignes": 65,
+      "tranches": [
+        [
+          1,
+          65,
+          "Schluessel auth:konto_ohne_akte_hinweis (AUS = nichts): kontoOhneAkteMelden legt einmal je (Ort, Konto) und Sitzung einen lokalen Diagnose-Eintrag typ warnung (Konto ohne Mitarbeiterakte) via pushFehler an, nur technische Konto-Id, geht nicht an den Server; Bank-Setter. Ereignis = App-Lesung ohne Akte, Wirkung nur Journal."
+        ]
+      ]
+    },
+    "src/modules/diagnose/lesequelle.js": {
+      "lignes": 34,
+      "tranches": [
+        [
+          1,
+          34,
+          "Lese-Umschalter-Regeln: PLANUNG_STANDARD tables; wirksameLesequelle (planung: kv/dual/tables sonst tables, andere: tables nur wenn gesetzt sonst kv), kvKopieAus (<domaene>:kv = aus -> KV veraltet), lesequelleHinweis. Rein, keine Schreibwirkung."
+        ]
+      ]
+    },
+    "src/modules/diagnose/errorLog.js": {
+      "lignes": 351,
+      "tranches": [
+        [
+          1,
+          119,
+          "Fehlerjournal (Ringpuffer 50, Schluessel diag:errors in localStorage, Demo nur im Speicher): ladeDiagnose (Demo liest nie echte Fehler), pushFehler legt Eintrag an, persistiert, benachrichtigt Abonnenten und schickt NUR typ fehler an den Server (anServer); Konstanten SERVER_MAX_PRO_SITZUNG 10, Sperre 10 min, Text max 300; Regex UUID/Mail/Zahl/URL-Parameter. Ereignis = JS-Fehler im Browser, automatisch, ohne Regler."
+        ],
+        [
+          120,
+          227,
+          "Maskierung unter Schluessel diagnose:fehlerlog_maske (AUS = alte Bereinigung): REL_PARAM_RE (relative Pfade mit Query) und JWT_RE ({jwt}); fehlerBereinigen; anServer: Bereinigung, Fingerabdruck-Sperre, Plafond, dann logEreignis({domaene system, aktion client_fehler}) aus lib/verlauf.js (schreibt Ereignisjournal, Profil = angemeldetes Konto), nie Stack, nie in Demo, Fehler beim Senden still."
+        ],
+        [
+          228,
+          351,
+          "grenzeNachricht/grenzeMelden (React-Fehlergrenzen melden Kategorie render, Werte in Anfuehrungszeichen entfernt), Bank-Helfer, aufFehler-Abo und sageEs, getFehler, clearFehler (Speicher + localStorage), installFehlerCapture (window error und unhandledrejection -> pushFehler, Objekt-Ablehnung lesbar), seedeDemoDiagnose (3 Demo-Eintraege). Kein Zwilling-Regler."
+        ]
+      ]
+    },
+    "src/modules/diagnose/logic.js": {
+      "lignes": 253,
+      "tranches": [
+        [
+          1,
+          98,
+          "Reine Diagnose-Logik: STUFE ok/warn/kritisch und schlimmsteStufe; SPEICHER_LIMIT 5 MB, speicherStatistik (Prozent, warn ab 70, kritisch ab 90), supabaseSpeicherStatistik, fmtBytes, anomalienKarten (Belege, Dokumente laufen ab, abgelaufene Dokumente kritisch, LN offen, Schichten unbestaetigt, Antraege offen), anomalienGesamt. Ampelstufen, keine Autonomiestufen."
+        ],
+        [
+          99,
+          184,
+          "anomalienNachStufe (kritisch/warn getrennt gezaehlt), fehlerZusammenfassung (Fehler/Warnungen je Kategorie, letzter Zeitpunkt), hatSpeicherWarnung, synchroStatus (Modus, Backend kv/dual/tables, Echtzeitkanal SUBSCRIBED oder unterbrochen -> warn, Ersatzabgleich 20 s). Rein, schreibt nichts."
+        ],
+        [
+          185,
+          253,
+          "KONSTAT_STUFE (lohn_cent kritisch), konstateUebersicht inkl. centSumme der Lohn-Abweichungen (nur Zaehlung der Sentinelle-Konstate, Lohn — D-LOHN Anzeige), verwaisteAusSchnappschuss (Dateien ohne Leser, nur festgestellt), warteschlangeUebersicht (wartet auf Bestaetigung = kritisch). Keine Schreibwirkung."
+        ]
+      ]
+    },
+    "src/modules/diagnose/nichtGelesenMagazine.js": {
+      "lignes": 27,
+      "tranches": [
+        [
+          1,
+          27,
+          "Schluessel diagnose:nicht_gelesen_magazine (AUS = nur Toast): nichtGelesenHinweis liefert aus dem Werksreset-Ergebnis die nicht neu geschriebenen Magazine mit Text (werksResetNichtGelesenText) fuer eine bleibende Warnzeile. Rein, keine Schreibwirkung."
+        ]
+      ]
+    },
+    "src/modules/diagnose/registerLaden.js": {
+      "lignes": 54,
+      "tranches": [
+        [
+          1,
+          54,
+          "Laedt die Register gate-sweep.json und seiten-abdeckung.json per dynamischem import einmal (gemeinsame Promise, Fehler setzt zurueck), registerJetzt, useRegister-Hook; solange nicht gelesen bleibt Pruefung 6 nicht geprueft. Nur Lesen."
+        ]
+      ]
+    }
+  }
+}

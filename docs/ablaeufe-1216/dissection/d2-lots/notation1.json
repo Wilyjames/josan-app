@@ -1,0 +1,2029 @@
+{
+ "lot": "notation1",
+ "fichiers": {
+  "src/modules/notation/antwortIdentitaet.js": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "Garde R33 E3 eigeneAntwortFehler/eigeneAntwortPruefen : si la session est drole « mitarbeiter », compare le nom de la session (verlaufAkteur) aux Stammdaten (sGet STAMMDATEN_KEY importé de lib/lohnsaetze.js, non ouvert — paie) via gleicherName ; refuse de répondre pour un autre Mitarbeiter ; sans profil/nom/Stammdaten le doute ne refuse pas. Aucune écriture, aucun signal, aucun niveau lu."
+    ]
+   ]
+  },
+  "src/modules/notation/index.js": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Façade du module : réexporte StellungnahmeBanner, MaStellungnahme (StellungnahmeBereich chargé à la demande depuis App.jsx), useNotation/useMeineStellungnahmen, notationRepository, seedeDemoNotation, NOTATION_KEY et les fonctions pures de logic.js (VORSCHLAG_QUELLEN, schuldStand, darfNoteKorrigieren…). Aucune écriture, aucun niveau d'autonomie lu."
+    ]
+   ]
+  },
+  "src/modules/notation/hooks.js": {
+   "lignes": 110,
+   "tranches": [
+    [
+     1,
+     110,
+     "useNotation : useQuery [notation,uebersicht] → notationRepository.uebersicht (lecture) puis enveloppe aktion() de chaque porte d'écriture (regelnSpeichern, regelnZuruecksetzen, bewertungHinzufuegen, bewertungEinmalig, puenktlichkeitBuchen, puenktlichkeitStornieren, ereignisEntscheiden, stellungnahmeSpeichern/Antworten/Status, schuldEntscheiden, stellungnahmeLoeschen, bewertungLoeschen) avec relecture attendue sous le Schalter notation:relecture_attendue ; useMeineStellungnahmen : lecture étroite meineStellungnahmen pour le téléphone et antworten → stellungnahmeAntworten. Aucune cloche ni niveau lu ici : les gestes sont dans repository.js."
+    ]
+   ]
+  },
+  "src/modules/notation/repository.js": {
+   "lignes": 1256,
+   "tranches": [
+    [
+     1,
+     300,
+     "Backend kv sur state:notation ; notenMonateFrei (verrou mois clos via abschlussRepository.istGeschlossen l.79) ; identifiants de cloche MELDUNG_BITTE/ISSUE/ANTWORT ; bitteUmStellungnahme envoie la cloche stellungnahme_offen à ma:<id> (l.122) ; zieheMeldungenZurueck retire bitte+issue (l.142) ; spure = logEreignis domaene notation (l.165) ; regelnSpeichern écrit regeln (l.236) + Verlauf bewertungsregeln_geaendert, regelnZuruecksetzen motif obligatoire (l.254) ; bewertungHinzufuegen idempotent par id/clientRequestId écrit bewertungEreignisse (l.294). Aucune garde de rôle dans ces méthodes kv (la porte torWache est plus bas)."
+    ],
+    [
+     301,
+     600,
+     "Fin de bewertungHinzufuegen (Verlauf bewertung_hinzugefuegt) ; bewertungEinmalig idempotent quelle+refId (détections automatiques) ; bewertungZuruecknehmen (cascade, verrou mois clos, sSet l.348, Verlauf) ; puenktlichkeitStornieren retire points ET propositions du check-in (sSet l.408) et retire les cloches notenvorschlag (l.427) ; puenktlichkeitBuchen (décision n°20) écrit une PROPOSITION notenVorschlaege (l.480) + Verlauf + cloche notenvorschlag_offen à dispo:einsatzleiter (l.501) — le pointage est l'événement détecté ; faktVorschlagen (Q2 6.V4, sources tankbeleg_fehlt/dokument_verspaetung, sSet l.533, sans cloche) ; ereignisEntscheiden : verrou mois, reprise de l'ancien point, pose par bewertungHinzufuegen, écriture statut (l.600). Aucun niveau d'autonomie lu."
+    ],
+    [
+     601,
+     900,
+     "Fin de ereignisEntscheiden (Verlauf notenvorschlag_entschieden, retrait cloche notenvorschlag l.609) ; stellungnahmeSpeichern : idempotent par clientRequestId, garde schuldfrage/antworten des seuls nommés, retire les malus des dé-nommés sous verrou de mois (sSet l.663), cloche bitteUmStellungnahme à chaque nouveau nommé, retrait des cloches des retirés, Verlauf stellungnahme_erstellt/geaendert ; stellungnahmeAntworten (S65) : réponse rangée dans antworten[maId], statut → erledigt quand plus personne n attendu (unbeantwortetVon), sSet l.787, retrait cloche bitte l.804, cloche stellungnahme_beantwortet à dispo:<erstelltVon|einsatzleiter> l.809 ; meineStellungnahmen lecture étroite ; stellungnahmeStatus offen/erledigt (sSet + retrait cloches l.886)."
+    ],
+    [
+     901,
+     1200,
+     "schuldEntscheiden : garde nommé + motif (schuldEntscheidungFehler), idempotence du second tap, malus verursacherEreignis si verschuldet, verrou mois, sSet l.950, Verlauf schuldfrage_entschieden, retrait bitte + cloche stellungnahme_entschieden à ma:<id> (l.990) ou, au retour à offen, retrait de l issue (l.1008) et nouvelle bitte ; bewertungLoeschen (rôle darfNoteKorrigieren, motif, mois clos l.1047, sSet l.1050) ; stellungnahmeLoeschen (motif, verrou, sSet l.1092, retrait de toutes les cloches l.1100) ; maSperre refuse le compte mitarbeiter ; façade sérialisée seriellesRepository avec torWache(\"notation\") sauf cascades bewertungZuruecknehmen/Einmalig/puenktlichkeitBuchen/Stornieren (l.1177-1179). Seed démo commence. Aucun niveau d autonomie lu."
+    ],
+    [
+     1201,
+     1256,
+     "seedeDemoNotation : écrit un magasin démo (deltas objectifs, une Stellungnahme avec une Schuldfrage tranchée) par sSet l.1235 sans garde (mode démo) ; interrupteurs notation:bitte_zur_karte (cible de la cloche bitte) et notation:bewertet_schliesst (champ bewertet de la lecture étroite), Standard AUS."
+    ]
+   ]
+  },
+  "src/modules/notation/logic.js": {
+   "lignes": 602,
+   "tranches": [
+    [
+     1,
+     300,
+     "Fonctions pures : sources BEWERTUNG_QUELLE, AUTO_QUELLEN (sans puenktlichkeit depuis la décision n°20), VORSCHLAG_QUELLEN [puenktlichkeit], vorschlagEntscheidungFehler (motif obligatoire pour angenommen = seuil humain d aujourd hui), offeneVorschlaege, barème NOTATION_REGELN_STANDARD (deltas, ponctualité bonus/tolérance 5/léger 15, paliers gut 80 mittel 60, sources activables), regelnFehler, deltaFuer, OBJEKTIV_AKTIONEN, noteSumme bornée 0–100, antwortQuote (refus motivé = réponse), noteSichtbar, puenktlichkeitDelta, stellungnahmeFehler. Aucune écriture, aucun niveau d autonomie lu."
+    ],
+    [
+     301,
+     600,
+     "stellungnahmeAntwortFehler, unbeantwortetVon (qui reste attendu), offeneStellungnahmen / stellungnahmenFuerBaustelle / hatOffeneStellungnahme (bandeau planif), verursacherEreignis (malus seulement après verschuldet), SCHULD_STATUS + schuldEntscheidungFehler (motif obligatoire pour verschuldet), schuldStand/offeneSchuldfragen (file de travail de la Disposition), maStellungnahmeHinweise/hinweiseFuerPersonen (« NIVEAU 1 » : le signalement suit l homme à la planification), notationFuerMa, ohneBewertung, NOTATION_KORREKTUR_ROLLEN master/chefin/teamleiter/einsatzleiter et darfNoteKorrigieren via rechtOderStandard(\"sonder.note_korrigieren\") l.549, bewertungKorrekturFehler, bewertungMonat (mois Berlin), regelZahl. Pur, aucune écriture."
+    ],
+    [
+     601,
+     602,
+     "Fin de objektivAnzeige : sous le Schalter notation:objektiv_mit_punkten, ajoute les points objectifs posés à la main au taux live, borné par clamp 0–100 ; lecture pure."
+    ]
+   ]
+  },
+  "src/modules/notation/components/MaStellungnahme.jsx": {
+   "lignes": 116,
+   "tranches": [
+    [
+     1,
+     116,
+     "Écran téléphone du Mitarbeiter : useMeineStellungnahmen (lecture étroite, sans notes ni Schuldfrage), cartes par affaire (beantwortet / bewertet sous Schalter notation:bewertet_schliesst / erledigt / Antwort steht aus), champ réponse et bouton « Antwort speichern » qui appelle st.antworten → stellungnahmeAntworten avec sprache = LANG et wer = me.id ; le champ ne se vide qu après succès (S179-1). Aucune écriture directe, aucun niveau lu ; la réponse déclenche côté porte la cloche stellungnahme_beantwortet vers la Disposition."
+    ]
+   ]
+  },
+  "src/modules/notation/components/StellungnahmeBanner.jsx": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "Bandeau de rappel à la planification (Kasten PlanEdit) : useNotation, stellungnahmenFuerBaustelle + schuldStand, distingue « Verschulden festgestellt » de « Schuldfrage offen » par nom de Mitarbeiter ; lecture pure, aucun signal émis (c est le signal visuel du niveau 1 de logic.js maStellungnahmeHinweise), aucun niveau lu."
+    ]
+   ]
+  },
+  "src/modules/notation/components/StellungnahmeBereich.jsx": {
+   "lignes": 1044,
+   "tranches": [
+    [
+     1,
+     300,
+     "Écran Notation & Stellungnahme (Disposition/Leitung) : imports useSinnMelden/notationKonstate (zwillingZustand), q2An/NotationFakten et NotationZwilling (zwillingRegler) ; Formular de Stellungnahme (Baustelle, Betreff, Verursacher par liste, clientRequestId frappé à l ouverture, bouton Speichern → onSave) ; RegelnPanel du barème (deltas par source, activation, ponctualité, paliers) avec Speichern et ↺ Standard protégé par frage() mot ZURÜCKSETZEN + motif obligatoire ; RegelnVerlauf affiche la trace bewertungsregeln_*. Aucun niveau d autonomie lu."
+    ],
+    [
+     301,
+     600,
+     "Fin du reset (toast d échec + resynchro) ; SchuldZeile : chips Schuldstatus/réponse, bouton ⚖ Schuldfrage entscheiden (verschuldet exige Begründung, kein_verschulden libre), ↺ Entscheidung zurücknehmen via frage() motif obligatoire → onEntscheiden(\"offen\"), saisie de la réponse par la Disposition (Antwort erfassen + Eingegangen am) ; NotenPosten : reprise d un point (darfNoteKorrigieren, motif, frage) → onLoeschen ; stellungnahmeLoeschenMitFrage (mot LÖSCHEN + motif) ; VorschlagZeile : Annehmen (motif obligatoire) / Ablehnen d une proposition de note. Le seuil humain actuel = un motif tapé."
+    ],
+    [
+     601,
+     900,
+     "NotationSkelett ; StellungnahmeBereich : garde darf = darfSchreiben(\"notation\", drole, schreibRechteAktuell()) l.624 ; listes offen/erledigt/offeneSchuldfragen/wartenAufEntscheid ; useSinnMelden(\"notation\", notationKonstate, …) l.658 envoie au jumeau les nombres de propositions/affaires ouvertes (Schalter zwilling:alle_sinne_1213) ; calcul live de la Bestätigungs-Quote (useBestaetigung, lecture) ; handlers save/erledigen/entscheiden/antworten/ereignisEntscheiden/punktZuruecknehmen/objektivBuchen (clientRequestId par homme+motif) ; rendu des affaires ouvertes et de celles closes par réponse mais Schuldfrage ouverte ; bascule q2An() ? NotationFakten : NotationZwilling l.881 puis section des propositions VorschlagZeile."
+    ],
+    [
+     901,
+     1044,
+     "NOTEN-ÜBERSICHT : texte d aide sous Schalter notation:hilfe_objektiv, ligne par Mitarbeiter (note objektiv via objektivAnzeige, quote, gesamt, postes), NotenPosten, boutons objektivAktionen (LN verspätet / Tankbeleg fehlt / Dokument spät) → objektivBuchen → bewertungHinzufuegen ; sélecteur du premier point pour les Mitarbeiter sans note (ersterPunktBuchen l.1044) ; section ERLEDIGT en lecture seule (details). Aucun niveau d autonomie lu, aucune cloche émise par l écran."
+    ]
+   ]
+  }
+ },
+ "gestes": [
+  {
+   "id": "notation.puenktlichkeitVorschlagen",
+   "titre_de": "Pünktlichkeits-Notenpunkt vorschlagen (aus dem Check-in)",
+   "fichier_ligne": "src/modules/notation/repository.js:463",
+   "appels": [
+    "src/modules/notation/hooks.js:51",
+    "src/modules/notation/repository.js:480",
+    "src/modules/notation/repository.js:501"
+   ],
+   "autres_lieux": [
+    "src/modules/antraege/repository.js:1624 (checkinBuchen, cascade)",
+    "src/modules/antraege/repository.js:1721 (checkinKorrigieren, nouvelle proposition)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notation.notenVorschlaege (status vorgeschlagen, delta du barème, idempotent par refId)"
+    },
+    {
+     "art": "cloche",
+     "cible": "dispo:einsatzleiter notenvorschlag_offen (id notenvorschlag:<id>)"
+    }
+   ],
+   "ecran": "aucun (cascade du check-in du téléphone, antraege) ; écran de décision src/modules/notation/components/StellungnahmeBereich.jsx:881-895",
+   "bouton": "« Check-in » du Mitarbeiter (onglet antr)",
+   "declencheur": "événement:check-in enregistré (antraege#checkinBuchen)",
+   "suivants": [
+    "notation.ereignisEntscheiden"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/modules/notation/repository.js:1178 ohneWache (cascade) ; serveur supabase/migrations/20261107132500_notation_ma_vorschlag_server_barem.sql:195 trg_14n_notation_ma_vorschlag (le MA ne dépose qu'une proposition pour SON check-in, delta recalculé au barème serveur :109)",
+   "peutAussi": [
+    "einsatzleiter",
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/notation/repository.js:501",
+     "quoi": "« Notenpunkt vorgeschlagen » à dispo:einsatzleiter, ziel view notation",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/notation/repository.js:492",
+     "quoi": "notenvorschlag_erstellt (vorher/nachher = nombre de propositions ouvertes)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le compte Mitarbeiter n'a pas le barème (projection) : delta 0 côté client, le serveur le réécrit ; sous le Schalter notation:vorschlag_null_weglassen la proposition à 0 point disparaît (l.484-487). Aucun délai : la proposition peut dormir sans fin.",
+   "ereignis": {
+    "art": "db",
+    "was": "state:sonstige_antraege.checkins insert (pointage avec retard ou à l'heure)",
+    "erkannt": "src/modules/antraege/repository.js:1624 (checkinBuchen appelle puenktlichkeitBuchen)",
+    "brancher": ""
+   },
+   "signal_aus": "cloche notenvorschlag_offen à dispo:einsatzleiter (src/modules/notation/repository.js:501) + Verlauf notenvorschlag_erstellt (src/modules/notation/repository.js:492) + constat 4ce18e1d5b vers le jumeau (src/modules/zwillingZustand/assistenten.js:306 via src/modules/notation/components/StellungnahmeBereich.jsx:658)",
+   "auto": {
+    "klasse": "automatisch",
+    "beleg": "src/modules/antraege/repository.js:1624 (cascade du check-in, sans geste humain) ; src/modules/notation/repository.js:463"
+   },
+   "stufen": {
+    "1": {
+     "tut": "La proposition et la cloche partent seules au check-in",
+     "pfad": "src/modules/notation/repository.js:501"
+    },
+    "2": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre le seuil à partir des décisions humaines passées (taux d'acceptation par source)",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue 4ce18e1d5b (meldung) (domaine konformitaet, seed supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:86) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139) et bereich « konformitaet » (autopilot_bereich('verw') :177) — aucun lecteur pour ce geste ; granularité : pas (ligne) / domaine"
+   }
+  },
+  {
+   "id": "notation.ereignisEntscheiden",
+   "titre_de": "Notenvorschlag annehmen / ablehnen (mit Begründung)",
+   "fichier_ligne": "src/modules/notation/repository.js:555",
+   "appels": [
+    "src/modules/notation/hooks.js:60",
+    "src/modules/notation/repository.js:600",
+    "src/modules/notation/repository.js:609"
+   ],
+   "autres_lieux": [
+    "src/modules/notation/components/StellungnahmeBereich.jsx:727 (handler)",
+    "src/modules/notation/components/StellungnahmeBereich.jsx:586-590 (VorschlagZeile)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notation.notenVorschlaege[].status angenommen|abgelehnt ; si angenommen : bewertungEreignisse + point via bewertungHinzufuegen ; re-décision : reprise par bewertungZuruecknehmen"
+    },
+    {
+     "art": "cloche",
+     "cible": "retrait notenvorschlag:<id>"
+    }
+   ],
+   "ecran": "VorschlagZeile src/modules/notation/components/StellungnahmeBereich.jsx:563 (section « Notenpunkt vorgeschlagen »)",
+   "bouton": "« ✓ Annehmen » (motif obligatoire) / « ✕ Ablehnen »",
+   "declencheur": "clic",
+   "suivants": [
+    "notation.bewertungLoeschen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif : src/modules/notation/logic.js:76 vorschlagEntscheidungFehler",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/notation/repository.js:602",
+     "quoi": "notenvorschlag_entschieden (vorher → nachher, grund)",
+     "devrait": false
+    },
+    {
+     "type": "toast",
+     "ou": "src/modules/notation/components/StellungnahmeBereich.jsx:730",
+     "quoi": "Vorschlag angenommen / abgelehnt",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le seuil humain d'aujourd'hui est un motif tapé ; aucune échéance. Décision n°20 du propriétaire : « la machine constate, un homme décide » (src/modules/notation/repository.js:434-461) — un exécuteur automatique contredirait cette décision tant qu'elle n'est pas levée.",
+   "ereignis": {
+    "art": "signal",
+    "was": "cloche notenvorschlag_offen / constat 4ce18e1d5b « Notenvorschläge offen »",
+    "erkannt": "src/modules/zwillingZustand/assistenten.js:306 (notationKonstate, sous zwilling:alle_sinne_1213) — seulement quand l'écran Notation est ouvert (src/modules/notation/components/StellungnahmeBereich.jsx:658)",
+    "brancher": "un veilleur hors écran (sinnAbgleichen assistenten.js:418) sur state:notation.notenVorschlaege"
+   },
+   "signal_aus": "Verlauf notenvorschlag_entschieden (src/modules/notation/repository.js:602) + retrait de la cloche (src/modules/notation/repository.js:609) ; aucune cloche au Mitarbeiter (Wortlaut 32)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/notation/repository.js:466-470 (proposition, minutes, refId)",
+      "src/modules/notation/logic.js:266-275 (puenktlichkeitDelta, toleranz/leicht/stark)",
+      "src/modules/antraege/repository.js:1660 (checkinKorrigieren : pas de correction en cours)"
+     ],
+     "schwelle": "proposition ouverte depuis ≥ 3 jours ouvrés sans correction du check-in : abgelehnt si |delta| = bonus (+1) ou retard ≤ toleranzMinuten ; angenommen avec Begründung « Zwilling: Check-in +N′, keine Korrektur binnen 3 Tagen » si retard > leichtMinuten",
+     "sichtbar": "ligne VorschlagZeile marquée « Zwilling », Verlauf notenvorschlag_entschieden akteur Zwilling",
+     "zurueck": "re-décider par ereignisEntscheiden (reprend le point via bewertungZuruecknehmen) ou NotenPosten ↺ (bewertungLoeschen)",
+     "brancher": "un Wächter notation qui lit autopilotDarf('verw') (bereich konformitaet) ou la ligne cb93cc4a05 et appelle notationRepository.ereignisEntscheiden ; lever d'abord la décision n°20"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Liste « Notenpunkt vorgeschlagen » + cloche à l'Einsatzleitung (déjà posée par la proposition)",
+     "pfad": "src/modules/notation/repository.js:501"
+    },
+    "2": {
+     "tut": "Proposer annehmen/ablehnen pré-rempli dans Mein Zwilling",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Trancher après un Ja de l'Einsatzleitung",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Trancher seul selon la règle, Einspruch par re-décision",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre le seuil à partir des décisions humaines passées (taux d'acceptation par source)",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue cb93cc4a05 (entscheidung) (domaine konformitaet, seed supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:86) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139) et bereich « konformitaet » (autopilot_bereich('verw') :177) — aucun lecteur pour ce geste ; granularité : pas (ligne) / domaine"
+   }
+  },
+  {
+   "id": "notation.faktVorschlagen",
+   "titre_de": "Objektiven Notenpunkt aus erfassten Fakten vorschlagen",
+   "fichier_ligne": "src/modules/notation/repository.js:519",
+   "appels": [
+    "src/modules/notation/repository.js:533"
+   ],
+   "autres_lieux": [
+    "src/modules/zwillingRegler/q2/NotationFakten.jsx:43 (bouton Vorschlagen)",
+    "src/modules/zwillingRegler/verhalten/NotationZwilling.jsx:16 (même bloc sous zwilling:modul_verhalten_1213)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notation.notenVorschlaege (tankbeleg_fehlt | dokument_verspaetung, un par fait)"
+    }
+   ],
+   "ecran": "NotationFakten (section « Aus erfassten Fakten ») monté par src/modules/notation/components/StellungnahmeBereich.jsx:881",
+   "bouton": "« Vorschlagen »",
+   "declencheur": "clic",
+   "suivants": [
+    "notation.ereignisEntscheiden"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; bouton seulement si darf (NotationFakten.jsx:65)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/notation/repository.js:535",
+     "quoi": "notenvorschlag_erstellt",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/notation/repository.js:533",
+     "quoi": "aucune cloche : la proposition n'est vue que sur l'écran Notation",
+     "devrait": true
+    }
+   ],
+   "doutes": "Les faits (Tankbeleg manquant ≥ 7 j, Nachweis échu) sont calculés à l'affichage (src/modules/zwillingRegler/q2/notationFakten.js:31) ; rien ne les détecte hors écran. Contrairement à la ponctualité, pas de cloche à l'Einsatzleitung.",
+   "ereignis": {
+    "art": "frist",
+    "was": "Kraftstoff-Anfrage sans Beleg depuis ≥ 7 jours (state:fuelreq) ; Nachweis de la Personalakte échu non renouvelé",
+    "erkannt": "src/modules/zwillingRegler/q2/notationFakten.js:41-71 (calcul pur, à l'affichage seulement)",
+    "brancher": "cron quotidien qui calcule faktVorschlaege et appelle faktVorschlagen (la porte est déjà idempotente par quelle+refId, src/modules/notation/repository.js:525-527)"
+   },
+   "signal_aus": "Verlauf notenvorschlag_erstellt (src/modules/notation/repository.js:535) ; aucune cloche",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "cron",
+     "liest": [
+      "src/modules/zwillingRegler/q2/notationFakten.js:47-68",
+      "src/modules/notation/logic.js:160 (deltaFuer : 0 = source désactivée)"
+     ],
+     "schwelle": "fait mûr (Beleg ≥ 7 j, Nachweis échu non renouvelé), source active, aucune proposition ni point pour quelle+refId",
+     "sichtbar": "proposition « vorgeschlagen » + cloche notenvorschlag_offen à poser comme pour la ponctualité",
+     "zurueck": "ereignisEntscheiden abgelehnt (la proposition reste au dossier)",
+     "brancher": "porter la cloche notenvorschlag_offen dans faktVorschlagen et appeler la porte depuis un cron serveur ou le veilleur des sens"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Le bloc « Aus erfassten Fakten » montre les faits ; un clic crée la proposition",
+     "pfad": "src/modules/zwillingRegler/q2/NotationFakten.jsx:43"
+    },
+    "2": {
+     "tut": "Lister les faits mûrs dans Mein Zwilling",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Créer la proposition après Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Créer seul la proposition (sans poser de point)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre le seuil à partir des décisions humaines passées (taux d'acceptation par source)",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue da135bdf82 / cb93cc4a05 (domaine konformitaet, seed supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:86) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139) et bereich « konformitaet » (autopilot_bereich('verw') :177) — aucun lecteur pour ce geste ; granularité : pas (ligne) / domaine"
+   }
+  },
+  {
+   "id": "notation.puenktlichkeitStornieren",
+   "titre_de": "Pünktlichkeits-Notenpunkt und Vorschlag eines korrigierten Check-ins zurücknehmen",
+   "fichier_ligne": "src/modules/notation/repository.js:397",
+   "appels": [
+    "src/modules/notation/hooks.js:55",
+    "src/modules/notation/repository.js:408",
+    "src/modules/notation/repository.js:427"
+   ],
+   "autres_lieux": [
+    "src/modules/antraege/repository.js:1719 (checkinKorrigieren)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notation : retire bewertungEreignisse et notenVorschlaege quelle puenktlichkeit du refId"
+    },
+    {
+     "art": "cloche",
+     "cible": "retrait notenvorschlag:<id>"
+    }
+   ],
+   "ecran": "aucun écran Notation ne l'appelle (hook exposé src/modules/notation/hooks.js:55) ; chemin réel : correction de check-in (antraege)",
+   "bouton": "correction du check-in (Einsatzleitung)",
+   "declencheur": "geste:antraege.checkinKorrigieren",
+   "suivants": [
+    "notation.puenktlichkeitVorschlagen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/antraege/repository.js:1661 darfSchreiben(\"durchfuehrung\") → src/lib/roles.js:1106 (master, chefin, einsatzleiter, teamleiter, lohn) ; src/modules/notation/repository.js:1178 ohneWache",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/notation/repository.js:418",
+     "quoi": "puenktlichkeit_storniert",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/antraege/repository.js:1735",
+     "quoi": "checkin_korrigiert au Mitarbeiter (posée par antraege)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le hook src/modules/notation/hooks.js:55 n'a aucun appelant d'écran dans le lot (porte exposée « pour le point isolé », non câblée).",
+   "ereignis": {
+    "art": "db",
+    "was": "state:sonstige_antraege.checkins update (correction)",
+    "erkannt": "src/modules/antraege/repository.js:1719",
+    "brancher": ""
+   },
+   "signal_aus": "Verlauf puenktlichkeit_storniert (src/modules/notation/repository.js:418) + retrait de la cloche notenvorschlag (src/modules/notation/repository.js:427)",
+   "auto": {
+    "klasse": "automatisch",
+    "beleg": "src/modules/antraege/repository.js:1719 (cascade de la correction du check-in)"
+   },
+   "stufen": {
+    "1": {
+     "tut": "Retire seul les points et propositions du check-in corrigé",
+     "pfad": "src/modules/notation/repository.js:408"
+    },
+    "2": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre le seuil à partir des décisions humaines passées (taux d'acceptation par source)",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue aucune ligne propre (cascade) (domaine konformitaet, seed supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:86) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139) et bereich « konformitaet » (autopilot_bereich('verw') :177) — aucun lecteur pour ce geste ; granularité : pas (ligne) / domaine"
+   }
+  },
+  {
+   "id": "notation.stellungnahmeErfassen",
+   "titre_de": "Stellungnahme erfassen (anfordern) / ändern",
+   "fichier_ligne": "src/modules/notation/repository.js:615",
+   "appels": [
+    "src/modules/notation/hooks.js:61",
+    "src/modules/notation/repository.js:663",
+    "src/modules/notation/repository.js:122",
+    "src/modules/notation/repository.js:142"
+   ],
+   "autres_lieux": [
+    "src/modules/notation/components/StellungnahmeBereich.jsx:689 (save)",
+    "src/modules/notation/components/StellungnahmeBereich.jsx:112 (Formular Speichern)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notation.stellungnahmen (baustelle, betreff, verursacher, schuldfrage/antworten gardées des seuls nommés) ; malus des dé-nommés retirés"
+    },
+    {
+     "art": "cloche",
+     "cible": "ma:<id> stellungnahme_offen « Stellungnahme erbeten » (bitteUmStellungnahme) ; retrait des cloches des retirés"
+    }
+   ],
+   "ecran": "Formular src/modules/notation/components/StellungnahmeBereich.jsx:68",
+   "bouton": "« ＋ Erfassen » puis « Speichern »",
+   "declencheur": "clic",
+   "suivants": [
+    "notation.stellungnahmeAntworten",
+    "notation.schuldEntscheiden"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/notation/repository.js:122",
+     "quoi": "« Stellungnahme erbeten » à chaque Mitarbeiter nommé (ziel antr / modal gespraech, ou carte sous notation:bitte_zur_karte)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/notation/repository.js:702",
+     "quoi": "stellungnahme_erstellt / stellungnahme_geaendert",
+     "devrait": false
+    }
+   ],
+   "doutes": "Aucun événement ne propose d'ouvrir une Stellungnahme (constat « nicht durchgeführt », plainte client, Abweichung) : tout part d'une saisie.",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "incident sur un chantier (saisi à la main)",
+    "erkannt": null,
+    "brancher": "proposer une Stellungnahme depuis un constat négatif de la Durchführung (src/modules/durchfuehrung/repository.js:428) ou une Abweichung QM, au profil einsatzleiter"
+   },
+   "signal_aus": "cloche stellungnahme_offen à ma:<id> (src/modules/notation/repository.js:122) + Verlauf (src/modules/notation/repository.js:702) + constat a4591e374e (src/modules/zwillingZustand/assistenten.js:307)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/durchfuehrung/repository.js:428 (Schicht nicht durchgeführt, grund)",
+      "src/modules/notation/logic.js:283 (stellungnahmeFehler : Baustelle + Betreff)"
+     ],
+     "schwelle": "constat « nicht durchgeführt » sans motif excusant (ni krank ni storniert) : brouillon de Stellungnahme avec Baustelle, Betreff « Schicht nicht durchgeführt », le Mitarbeiter nommé",
+     "sichtbar": "brouillon dans Mein Zwilling ; à l'enregistrement la cloche « Stellungnahme erbeten » part au Mitarbeiter",
+     "zurueck": "stellungnahmeLoeschen (motif) ou retirer le nommé (son malus et ses cloches tombent)",
+     "brancher": "Wächter Durchführung → notationRepository.stellungnahmeSpeichern sous la ligne 57085cb768"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Saisie à la main ; la cloche part au Mitarbeiter",
+     "pfad": "src/modules/notation/repository.js:122"
+    },
+    "2": {
+     "tut": "Brouillon de Stellungnahme proposé",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Enregistrer après Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Ouvrir seul la Stellungnahme, Einspruch par suppression",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre le seuil à partir des décisions humaines passées (taux d'acceptation par source)",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue 57085cb768 (aktion) (domaine konformitaet, seed supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:86) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139) et bereich « konformitaet » (autopilot_bereich('verw') :177) — aucun lecteur pour ce geste ; granularité : pas (ligne) / domaine"
+   }
+  },
+  {
+   "id": "notation.stellungnahmeAntworten",
+   "titre_de": "Stellungnahme beantworten (Mitarbeiter-App)",
+   "fichier_ligne": "src/modules/notation/repository.js:763",
+   "appels": [
+    "src/modules/notation/hooks.js:105",
+    "src/modules/notation/repository.js:787",
+    "src/modules/notation/repository.js:804",
+    "src/modules/notation/repository.js:809"
+   ],
+   "autres_lieux": [
+    "src/modules/notation/components/MaStellungnahme.jsx:95-101 (antworten)",
+    "src/modules/notation/components/MaStellungnahme.jsx:78-81 (bouton)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notation.stellungnahmen[].antworten[maId] (+ fruehere) ; status → erledigt quand plus personne n'est attendu"
+    },
+    {
+     "art": "cloche",
+     "cible": "retrait stellungnahme:<id>:<ma> ; dispo:<erstelltVon|einsatzleiter> stellungnahme_beantwortet"
+    }
+   ],
+   "ecran": "MaStellungnahme src/modules/notation/components/MaStellungnahme.jsx:88 (onglet antr)",
+   "bouton": "« ✓ Antwort speichern »",
+   "declencheur": "clic",
+   "suivants": [
+    "notation.schuldEntscheiden"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/modules/notation/antwortIdentitaet.js:23 (ne répond que pour lui-même) via src/modules/notation/repository.js:1153 ; nommé dans l'affaire src/modules/notation/repository.js:768 ; torWache muette devant « mitarbeiter » (src/lib/torwache.js:77)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/notation/repository.js:809",
+     "quoi": "« Stellungnahme beantwortet » à dispo:<erstelltVon> (info, ziel view notation)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/notation/repository.js:794",
+     "quoi": "stellungnahme_beantwortet (sans le texte)",
+     "devrait": false
+    }
+   ],
+   "doutes": "La cloche part à « dispo:<erstelltVon> » : erstelltVon vaut le drole de l'auteur (akteur = drole, src/legacy/App.jsx:6130) — si l'auteur est master/chefin, l'Einsatzleitung n'est pas prévenue. La réponse passe l'affaire en « erledigt » avant la Schuldfrage (rattrapé à l'écran par wartenAufEntscheid src/modules/notation/components/StellungnahmeBereich.jsx:649).",
+   "ereignis": {
+    "art": "signal",
+    "was": "cloche stellungnahme_offen reçue par le Mitarbeiter",
+    "erkannt": "src/modules/notation/repository.js:122",
+    "brancher": ""
+   },
+   "signal_aus": "cloche stellungnahme_beantwortet (src/modules/notation/repository.js:809) + Verlauf (src/modules/notation/repository.js:794) + retrait de la bitte (src/modules/notation/repository.js:804)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/notation/repository.js:850-873 (meineStellungnahmen)"
+     ],
+     "schwelle": "réponse humaine obligatoire (déposition personnelle) — seul le RAPPEL s'automatise : bitte encore ouverte après 3 jours → nouvelle cloche de rappel",
+     "sichtbar": "cloche de rappel au Mitarbeiter, compteur « offen » de la carte",
+     "zurueck": "sans objet (le rappel ne décide rien)",
+     "brancher": "cron de rappel sur stellungnahmen.status offen + unbeantwortetVon (src/modules/notation/logic.js:310)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "La carte réclame la réponse ; la réponse remonte par cloche",
+     "pfad": "src/modules/notation/repository.js:809"
+    },
+    "2": {
+     "tut": "Rappel proposé",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Rappel envoyé seul",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre le seuil à partir des décisions humaines passées (taux d'acceptation par source)",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue fe09e0e693 (aktion, mitarbeiter) (domaine konformitaet, seed supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:86) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139) et bereich « konformitaet » (autopilot_bereich('verw') :177) — aucun lecteur pour ce geste ; granularité : pas (ligne) / domaine"
+   }
+  },
+  {
+   "id": "notation.antwortErfassenFuerMa",
+   "titre_de": "Antwort des Mitarbeiters erfassen (durch die Disposition)",
+   "fichier_ligne": "src/modules/notation/repository.js:763",
+   "appels": [
+    "src/modules/notation/hooks.js:63"
+   ],
+   "autres_lieux": [
+    "src/modules/notation/components/StellungnahmeBereich.jsx:708 (antworten)",
+    "src/modules/notation/components/StellungnahmeBereich.jsx:418-427 (bouton)",
+    "src/modules/notation/repository.js:787"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notation.stellungnahmen[].antworten[maId] avec eingegangenAm"
+    },
+    {
+     "art": "cloche",
+     "cible": "stellungnahme_beantwortet à dispo:<erstelltVon> (même porte)"
+    }
+   ],
+   "ecran": "SchuldZeile src/modules/notation/components/StellungnahmeBereich.jsx:322",
+   "bouton": "« 💬 Antwort erfassen » puis « ✓ Antwort speichern »",
+   "declencheur": "clic",
+   "suivants": [
+    "notation.schuldEntscheiden"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/notation/repository.js:794",
+     "quoi": "stellungnahme_beantwortet (akteur = drole de l'écran)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/notation/repository.js:809",
+     "quoi": "la Disposition se notifie elle-même « beantwortet »",
+     "devrait": false
+    }
+   ],
+   "doutes": "Même porte que la réponse du Mitarbeiter ; la cloche de retour est envoyée à la Disposition qui vient de saisir (bruit).",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "réponse reçue hors app (téléphone, papier)",
+    "erkannt": null,
+    "brancher": "rien à détecter : saisie de document"
+   },
+   "signal_aus": "Verlauf stellungnahme_beantwortet (src/modules/notation/repository.js:794)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/notation/repository.js:763-786"
+     ],
+     "schwelle": "saisie humaine du texte reçu ; automatisable seulement si la réponse arrive par le formulaire Gespräch (rattacher l'Antrag à l'affaire)",
+     "sichtbar": "réponse dans SchuldZeile",
+     "zurueck": "nouvelle réponse (l'ancienne reste dans fruehere)",
+     "brancher": "rattacher un Antrag « gespraech » portant stellungnahmeId à stellungnahmeAntworten"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Saisie à la main par la Disposition",
+     "pfad": "src/modules/notation/repository.js:787"
+    },
+    "2": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre le seuil à partir des décisions humaines passées (taux d'acceptation par source)",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue 26a88f2a86 (aktion) (domaine konformitaet, seed supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:86) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139) et bereich « konformitaet » (autopilot_bereich('verw') :177) — aucun lecteur pour ce geste ; granularité : pas (ligne) / domaine"
+   }
+  },
+  {
+   "id": "notation.schuldEntscheiden",
+   "titre_de": "Schuldfrage entscheiden / Entscheidung zurücknehmen",
+   "fichier_ligne": "src/modules/notation/repository.js:910",
+   "appels": [
+    "src/modules/notation/hooks.js:65",
+    "src/modules/notation/repository.js:950",
+    "src/modules/notation/repository.js:986",
+    "src/modules/notation/repository.js:990",
+    "src/modules/notation/repository.js:1008"
+   ],
+   "autres_lieux": [
+    "src/modules/notation/components/StellungnahmeBereich.jsx:697 (entscheiden)",
+    "src/modules/notation/components/StellungnahmeBereich.jsx:391-394 (boutons)",
+    "src/modules/notation/components/StellungnahmeBereich.jsx:363-374 (↺ zurücknehmen)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notation.stellungnahmen[].schuldfrage[maId] + bewertungEreignisse (malus stellungnahme si verschuldet, retiré sinon)"
+    },
+    {
+     "art": "cloche",
+     "cible": "ma:<id> stellungnahme_entschieden ; retrait bitte/issue ; nouvelle bitte au retour à offen"
+    }
+   ],
+   "ecran": "SchuldZeile src/modules/notation/components/StellungnahmeBereich.jsx:322",
+   "bouton": "« ⚖ Schuldfrage entscheiden » → « ⚠ Verschulden festgestellt » (motif) / « ✓ kein Verschulden » ; « ↺ Entscheidung zurücknehmen »",
+   "declencheur": "clic",
+   "suivants": [
+    "notation.stellungnahmeErledigen",
+    "notation.bewertungLoeschen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif src/modules/notation/logic.js:385",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/notation/repository.js:990",
+     "quoi": "« Stellungnahme abgeschlossen » au Mitarbeiter (wichtig si verschuldet), jamais le chiffre",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/notation/repository.js:971",
+     "quoi": "schuldfrage_entschieden (vorher → nachher, grund, malus)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Décision du 08.08 : « on doit manuellement trancher » (src/modules/notation/logic.js:10-17) — l'automatisation ne peut que proposer tant que la décision du propriétaire tient.",
+   "ereignis": {
+    "art": "signal",
+    "was": "cloche stellungnahme_beantwortet / constat a4591e374e (Stellungnahmen offen)",
+    "erkannt": "src/modules/zwillingZustand/assistenten.js:307 (écran ouvert seulement)",
+    "brancher": "veilleur sur stellungnahmen dont unbeantwortetVon est vide et Schuldfrage offen"
+   },
+   "signal_aus": "cloche stellungnahme_entschieden au Mitarbeiter (src/modules/notation/repository.js:990) + Verlauf (src/modules/notation/repository.js:971)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/notation/logic.js:409-425 (schuldStand)",
+      "src/modules/notation/repository.js:763-786 (réponse et sa date)",
+      "src/modules/notation/logic.js:349 (verursacherEreignis, delta du barème)"
+     ],
+     "schwelle": "proposer « kein Verschulden » quand la réponse du Mitarbeiter est arrivée et que l'affaire n'a aucun autre constat ; ne JAMAIS poser « verschuldet » seul (motif humain obligatoire) — au niveau 4, « kein Verschulden » après 14 jours sans décision",
+     "sichtbar": "chip Schuldfrage + Verlauf akteur Zwilling ; cloche « kein Verschulden » au Mitarbeiter",
+     "zurueck": "↺ Entscheidung zurücknehmen (schuldEntscheiden offen, motif)",
+     "brancher": "Wächter notation sous la ligne a4591e374e (et 9f54a929af pour le retour)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "File « ⚖ Schuldfrage(n) zu entscheiden » à l'écran + constat au jumeau",
+     "pfad": "src/modules/notation/components/StellungnahmeBereich.jsx:779-781"
+    },
+    "2": {
+     "tut": "Proposer l'issue (kein Verschulden) dans Mein Zwilling",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Poser l'issue après Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Poser seul « kein Verschulden » après délai, Einspruch par ↺",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre le seuil à partir des décisions humaines passées (taux d'acceptation par source)",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue a4591e374e (entscheidung) (domaine konformitaet, seed supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:86) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139) et bereich « konformitaet » (autopilot_bereich('verw') :177) — aucun lecteur pour ce geste ; granularité : pas (ligne) / domaine"
+   }
+  },
+  {
+   "id": "notation.stellungnahmeErledigen",
+   "titre_de": "Stellungnahme als erledigt schließen",
+   "fichier_ligne": "src/modules/notation/repository.js:875",
+   "appels": [
+    "src/modules/notation/hooks.js:64",
+    "src/modules/notation/repository.js:886"
+   ],
+   "autres_lieux": [
+    "src/modules/notation/components/StellungnahmeBereich.jsx:693 (erledigen)",
+    "src/modules/notation/components/StellungnahmeBereich.jsx:824 (bouton)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notation.stellungnahmen[].status erledigt + erledigtAm"
+    },
+    {
+     "art": "cloche",
+     "cible": "retrait stellungnahme:<id>:<ma> de chaque nommé"
+    }
+   ],
+   "ecran": "liste des Stellungnahmen ouvertes src/modules/notation/components/StellungnahmeBereich.jsx:806",
+   "bouton": "« ✓ Erledigt »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/notation/repository.js:896",
+     "quoi": "stellungnahme_status_geaendert",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/notation/repository.js:886",
+     "quoi": "aucune cloche au Mitarbeiter : l'affaire close sans décision ne lui dit rien (la bitte est seulement retirée)",
+     "devrait": true
+    }
+   ],
+   "doutes": "Clore sans trancher laisse la Schuldfrage sans décision et sans malus (voulu, src/modules/notation/logic.js:427-429) ; le Mitarbeiter voit sa bitte disparaître sans explication.",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic « Erledigt »",
+    "erkannt": null,
+    "brancher": "clore seul quand toutes les Schuldfragen de l'affaire sont tranchées"
+   },
+   "signal_aus": "Verlauf stellungnahme_status_geaendert (src/modules/notation/repository.js:896)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/notation/logic.js:430-439 (offeneSchuldfragen)"
+     ],
+     "schwelle": "aucune Schuldfrage offen et aucune réponse attendue",
+     "sichtbar": "carte passe en ERLEDIGT, Verlauf akteur Zwilling",
+     "zurueck": "stellungnahmeStatus offen (porte acceptée, pas de bouton)",
+     "brancher": "appeler stellungnahmeStatus erledigt à la fin de schuldEntscheiden quand plus rien n'est ouvert"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Clôture à la main",
+     "pfad": "src/modules/notation/repository.js:886"
+    },
+    "2": {
+     "tut": "Proposer la clôture",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Clore après Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Clore seul",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre le seuil à partir des décisions humaines passées (taux d'acceptation par source)",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue 86ac505da3 (aktion) (domaine konformitaet, seed supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:86) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139) et bereich « konformitaet » (autopilot_bereich('verw') :177) — aucun lecteur pour ce geste ; granularité : pas (ligne) / domaine"
+   }
+  },
+  {
+   "id": "notation.stellungnahmeLoeschen",
+   "titre_de": "Stellungnahme endgültig löschen (mit Grund)",
+   "fichier_ligne": "src/modules/notation/repository.js:1071",
+   "appels": [
+    "src/modules/notation/hooks.js:69",
+    "src/modules/notation/repository.js:1092",
+    "src/modules/notation/repository.js:1100"
+   ],
+   "autres_lieux": [
+    "src/modules/notation/components/StellungnahmeBereich.jsx:529 (stellungnahmeLoeschenMitFrage)",
+    "src/modules/notation/components/StellungnahmeBereich.jsx:825-829 (🗑)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notation : retire l'affaire et ses malus stellungnahme"
+    },
+    {
+     "art": "cloche",
+     "cible": "retrait bitte/issue/antwort de chaque nommé"
+    }
+   ],
+   "ecran": "liste des Stellungnahmen ouvertes src/modules/notation/components/StellungnahmeBereich.jsx:825",
+   "bouton": "« 🗑 » + mot LÖSCHEN + motif",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif src/modules/notation/repository.js:1084 ; mois clos src/modules/notation/repository.js:1088",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/notation/repository.js:1104",
+     "quoi": "stellungnahme_geloescht (grund, malusEntfernt)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Geste destructif réservé à l'humain (mot à saisir) ; Verlauf lit alt.titel qui n'existe pas (champ betreff) : vorher souvent le statut.",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic 🗑",
+    "erkannt": null,
+    "brancher": "aucun : suppression irréversible, reste humaine"
+   },
+   "signal_aus": "Verlauf stellungnahme_geloescht (src/modules/notation/repository.js:1104)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/notation/repository.js:1075-1089"
+     ],
+     "schwelle": "jamais seul : au mieux proposer la suppression d'un doublon (même Baustelle + Betreff + nommés le même jour)",
+     "sichtbar": "proposition dans Mein Zwilling",
+     "zurueck": "aucun (irréversible) — d'où le niveau maximal 2",
+     "brancher": "règle de doublon en lecture seule"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Suppression à la main avec motif",
+     "pfad": "src/modules/notation/repository.js:1092"
+    },
+    "2": {
+     "tut": "Signaler un doublon probable",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre le seuil à partir des décisions humaines passées (taux d'acceptation par source)",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue 86ac505da3 (aktion) (domaine konformitaet, seed supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:86) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139) et bereich « konformitaet » (autopilot_bereich('verw') :177) — aucun lecteur pour ce geste ; granularité : pas (ligne) / domaine"
+   }
+  },
+  {
+   "id": "notation.regelnSpeichern",
+   "titre_de": "Bewertungsregeln speichern",
+   "fichier_ligne": "src/modules/notation/repository.js:222",
+   "appels": [
+    "src/modules/notation/hooks.js:47",
+    "src/modules/notation/repository.js:236"
+   ],
+   "autres_lieux": [
+    "src/modules/notation/components/StellungnahmeBereich.jsx:795 (onSave)",
+    "src/modules/notation/components/StellungnahmeBereich.jsx:243 (Speichern)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notation.regeln (barème, seulement si diff)"
+    }
+   ],
+   "ecran": "RegelnPanel src/modules/notation/components/StellungnahmeBereich.jsx:174",
+   "bouton": "« ⚙ Bewertungsregeln » puis « Speichern »",
+   "declencheur": "clic",
+   "suivants": [
+    "notation.regelnZuruecksetzen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/notation/repository.js:237",
+     "quoi": "bewertungsregeln_geaendert (vorher/nachher à plat)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/notation/repository.js:236",
+     "quoi": "aucune : le barème de toute la maison change sans prévenir la Geschäftsführung",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le barème est une décision d'entreprise (08.08) mais l'Einsatzleitung peut le changer (droit notation) ; aucun signal à chefin/master.",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic Speichern",
+    "erkannt": null,
+    "brancher": "aucun : réglage humain"
+   },
+   "signal_aus": "Verlauf bewertungsregeln_geaendert (src/modules/notation/repository.js:237)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/notation/logic.js:139-157 (regelnFehler)"
+     ],
+     "schwelle": "réglage = décision de la Geschäftsführung ; aucune règle automatique, seulement un signal à chefin à chaque changement",
+     "sichtbar": "Verlauf + cloche à brancher",
+     "zurueck": "regelnZuruecksetzen (motif) ou nouveau Speichern",
+     "brancher": "cloche dispo:chefin dans regelnSpeichern"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Réglage à la main, tracé",
+     "pfad": "src/modules/notation/repository.js:236"
+    },
+    "2": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre le seuil à partir des décisions humaines passées (taux d'acceptation par source)",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue 3b2f2b24e7 (aktion) (domaine konformitaet, seed supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:86) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139) et bereich « konformitaet » (autopilot_bereich('verw') :177) — aucun lecteur pour ce geste ; granularité : pas (ligne) / domaine"
+   }
+  },
+  {
+   "id": "notation.regelnZuruecksetzen",
+   "titre_de": "Bewertungsregeln auf Standard zurücksetzen (mit Grund)",
+   "fichier_ligne": "src/modules/notation/repository.js:243",
+   "appels": [
+    "src/modules/notation/hooks.js:48",
+    "src/modules/notation/repository.js:254"
+   ],
+   "autres_lieux": [
+    "src/modules/notation/components/StellungnahmeBereich.jsx:796 (onReset)",
+    "src/modules/notation/components/StellungnahmeBereich.jsx:288-309 (↺ Standard)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notation.regeln = null"
+    }
+   ],
+   "ecran": "RegelnPanel src/modules/notation/components/StellungnahmeBereich.jsx:288",
+   "bouton": "« ↺ Standard » + mot ZURÜCKSETZEN + motif",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif src/modules/notation/repository.js:248",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/notation/repository.js:257",
+     "quoi": "bewertungsregeln_zurueckgesetzt (grund)",
+     "devrait": false
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic ↺ Standard",
+    "erkannt": null,
+    "brancher": "aucun"
+   },
+   "signal_aus": "Verlauf bewertungsregeln_zurueckgesetzt (src/modules/notation/repository.js:257)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/notation/repository.js:250"
+     ],
+     "schwelle": "réglage humain seulement",
+     "sichtbar": "Verlauf",
+     "zurueck": "regelnSpeichern",
+     "brancher": "cloche à chefin comme pour Speichern"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Retour au standard à la main",
+     "pfad": "src/modules/notation/repository.js:254"
+    },
+    "2": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre le seuil à partir des décisions humaines passées (taux d'acceptation par source)",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue 3b2f2b24e7 (aktion) (domaine konformitaet, seed supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:86) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139) et bereich « konformitaet » (autopilot_bereich('verw') :177) — aucun lecteur pour ce geste ; granularité : pas (ligne) / domaine"
+   }
+  },
+  {
+   "id": "notation.bewertungHinzufuegen",
+   "titre_de": "Objektiven Notenpunkt buchen (LN verspätet / Tankbeleg fehlt / Dokument spät)",
+   "fichier_ligne": "src/modules/notation/repository.js:264",
+   "appels": [
+    "src/modules/notation/hooks.js:49",
+    "src/modules/notation/repository.js:294"
+   ],
+   "autres_lieux": [
+    "src/modules/notation/components/StellungnahmeBereich.jsx:761 (objektivBuchen)",
+    "src/modules/notation/components/StellungnahmeBereich.jsx:951 (boutons)",
+    "src/modules/notation/components/StellungnahmeBereich.jsx:981 (premier point)",
+    "src/modules/notation/repository.js:589 (par ereignisEntscheiden)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notation.bewertungEreignisse (idempotent par id / clientRequestId)"
+    }
+   ],
+   "ecran": "NOTEN-ÜBERSICHT src/modules/notation/components/StellungnahmeBereich.jsx:897",
+   "bouton": "« 📄 LN verspätet » / « ⛽ Tankbeleg fehlt » / « 🗂 Dokument spät »",
+   "declencheur": "clic",
+   "suivants": [
+    "notation.bewertungLoeschen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/notation/repository.js:307",
+     "quoi": "bewertung_hinzugefuegt (total avant/après)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Ce bouton pose directement un point objectif, sans proposition ni motif, alors que les mêmes sources passent par une proposition quand elles viennent de faktVorschlagen : deux chemins pour le même fait.",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic sur un bouton objectif",
+    "erkannt": null,
+    "brancher": "remplacer par faktVorschlagen (LN verspätet n'est pas mesuré par personne, notationFakten.js:13)"
+   },
+   "signal_aus": "Verlauf bewertung_hinzugefuegt (src/modules/notation/repository.js:307) ; aucune cloche (note interne, Wortlaut 32)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "cron",
+     "liest": [
+      "src/modules/zwillingRegler/q2/notationFakten.js:47-68"
+     ],
+     "schwelle": "même règle que faktVorschlagen : le point ne se pose qu'après décision (ereignisEntscheiden)",
+     "sichtbar": "proposition puis point",
+     "zurueck": "bewertungLoeschen (motif)",
+     "brancher": "router les boutons vers faktVorschlagen"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Pose à la main",
+     "pfad": "src/modules/notation/repository.js:294"
+    },
+    "2": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre le seuil à partir des décisions humaines passées (taux d'acceptation par source)",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue da135bdf82 (aktion) (domaine konformitaet, seed supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:86) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139) et bereich « konformitaet » (autopilot_bereich('verw') :177) — aucun lecteur pour ce geste ; granularité : pas (ligne) / domaine"
+   }
+  },
+  {
+   "id": "notation.bewertungLoeschen",
+   "titre_de": "Notenpunkt zurücknehmen (mit Grund)",
+   "fichier_ligne": "src/modules/notation/repository.js:1041",
+   "appels": [
+    "src/modules/notation/hooks.js:71",
+    "src/modules/notation/repository.js:1050"
+   ],
+   "autres_lieux": [
+    "src/modules/notation/components/StellungnahmeBereich.jsx:738 (punktZuruecknehmen)",
+    "src/modules/notation/components/StellungnahmeBereich.jsx:490-506 (↺ Zurücknehmen)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notation.bewertungEreignisse (retire un point par son id)"
+    }
+   ],
+   "ecran": "NotenPosten src/modules/notation/components/StellungnahmeBereich.jsx:454",
+   "bouton": "« ✎ Bearbeiten » puis « ↺ Zurücknehmen » (motif + frage)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; rôle src/modules/notation/logic.js:549 darfNoteKorrigieren (sonder.note_korrigieren, supabase/migrations/20261028030000_w4_rechte_einheit.sql:212) ; mois clos src/modules/notation/repository.js:1047",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/notation/repository.js:1057",
+     "quoi": "bewertung_geloescht (grund, total avant/après)",
+     "devrait": false
+    }
+   ],
+   "doutes": "sonder.note_korrigieren donne le Teamleiter, mais torWache(\"notation\") (src/modules/notation/repository.js:1177) le refuse depuis le 24.10 : le bouton s'affiche pour lui (NotenPosten ne lit que darfNoteKorrigieren) et la porte refuse.",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic ↺ Zurücknehmen",
+    "erkannt": null,
+    "brancher": "aucun : correction humaine"
+   },
+   "signal_aus": "Verlauf bewertung_geloescht (src/modules/notation/repository.js:1057)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/notation/logic.js:556-561"
+     ],
+     "schwelle": "correction humaine avec motif ; automatisable seulement quand le fait source est annulé (déjà fait par les cascades bewertungZuruecknehmen / puenktlichkeitStornieren)",
+     "sichtbar": "Verlauf",
+     "zurueck": "reposer le point (bewertungHinzufuegen)",
+     "brancher": "aucun"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Reprise à la main",
+     "pfad": "src/modules/notation/repository.js:1050"
+    },
+    "2": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre le seuil à partir des décisions humaines passées (taux d'acceptation par source)",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue ab7c4d832e (entscheidung) (domaine konformitaet, seed supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:86) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139) et bereich « konformitaet » (autopilot_bereich('verw') :177) — aucun lecteur pour ce geste ; granularité : pas (ligne) / domaine"
+   }
+  },
+  {
+   "id": "notation.bewertungEinmalig",
+   "titre_de": "Notenpunkt bei nicht durchgeführter Schicht buchen (einmalig)",
+   "fichier_ligne": "src/modules/notation/repository.js:317",
+   "appels": [
+    "src/modules/notation/hooks.js:50"
+   ],
+   "autres_lieux": [
+    "src/modules/durchfuehrung/repository.js:428 (setzen : Schicht nicht durchgeführt)",
+    "src/modules/notation/repository.js:322 (→ bewertungHinzufuegen)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notation.bewertungEreignisse (quelle manuell, delta −5 ou ausfallNoteDelta, refId <tag>:<schicht>, une fois)"
+    }
+   ],
+   "ecran": "Durchführung (constat « nicht durchgeführt »), hors lot",
+   "bouton": "statut « nicht durchgeführt » dans la Durchführung",
+   "declencheur": "geste:durchfuehrung.setzen",
+   "suivants": [
+    "notation.bewertungZuruecknehmen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1106 (durchfuehrung : master, chefin, einsatzleiter, teamleiter, lohn) ; src/modules/notation/repository.js:1178 ohneWache",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/notation/repository.js:307",
+     "quoi": "bewertung_hinzugefuegt",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/durchfuehrung/repository.js:405-418",
+     "quoi": "cloche au Mitarbeiter « Schicht nicht durchgeführt » (posée par durchfuehrung)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Ce point se pose SEUL, sans proposition ni décision, malgré la décision n°20 (« la machine constate, un homme décide ») : la seule écriture de note réellement automatique du domaine. Le hook src/modules/notation/hooks.js:50 n'a pas d'appelant d'écran.",
+   "ereignis": {
+    "art": "db",
+    "was": "state durchfuehrung : statut nicht_durchgefuehrt posé sur une Schicht",
+    "erkannt": "src/modules/durchfuehrung/repository.js:428",
+    "brancher": ""
+   },
+   "signal_aus": "Verlauf bewertung_hinzugefuegt (src/modules/notation/repository.js:307)",
+   "auto": {
+    "klasse": "automatisch",
+    "beleg": "src/modules/durchfuehrung/repository.js:428 (cascade du constat)"
+   },
+   "stufen": {
+    "1": {
+     "tut": "Pose seule le point au constat",
+     "pfad": "src/modules/durchfuehrung/repository.js:428"
+    },
+    "2": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre le seuil à partir des décisions humaines passées (taux d'acceptation par source)",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue aucune ligne notation (cascade durchfuehrung) (domaine konformitaet, seed supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:86) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139) et bereich « konformitaet » (autopilot_bereich('verw') :177) — aucun lecteur pour ce geste ; granularité : pas (ligne) / domaine"
+   }
+  },
+  {
+   "id": "notation.bewertungZuruecknehmen",
+   "titre_de": "Notenpunkt eines zurückgenommenen Befunds zurücknehmen",
+   "fichier_ligne": "src/modules/notation/repository.js:336",
+   "appels": [
+    "src/modules/notation/repository.js:348"
+   ],
+   "autres_lieux": [
+    "src/modules/durchfuehrung/repository.js:118 (nimmNoteZurueck)",
+    "src/modules/notation/repository.js:585 (ereignisEntscheiden, re-décision)"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notation.bewertungEreignisse (retire par refId+quelle ou ereignisId)"
+    }
+   ],
+   "ecran": "aucun (cascade)",
+   "bouton": "correction du constat Durchführung / re-décision d'une proposition",
+   "declencheur": "geste:durchfuehrung.setzen",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1106 (durchfuehrung) ; src/modules/notation/repository.js:1178 ohneWache ; mois clos src/modules/notation/repository.js:346",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/notation/repository.js:362",
+     "quoi": "bewertung_zurueckgenommen",
+     "devrait": false
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "db",
+    "was": "constat Durchführung corrigé (durchgeführt / krank / storniert)",
+    "erkannt": "src/modules/durchfuehrung/repository.js:118",
+    "brancher": ""
+   },
+   "signal_aus": "Verlauf bewertung_zurueckgenommen (src/modules/notation/repository.js:362)",
+   "auto": {
+    "klasse": "automatisch",
+    "beleg": "src/modules/durchfuehrung/repository.js:118 (cascade)"
+   },
+   "stufen": {
+    "1": {
+     "tut": "Retire seul le point du constat annulé",
+     "pfad": "src/modules/notation/repository.js:348"
+    },
+    "2": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre le seuil à partir des décisions humaines passées (taux d'acceptation par source)",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "keiner",
+    "regler": "ligne du catalogue aucune ligne (cascade) (domaine konformitaet, seed supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:86) réglable par zwilling_autonomie_setzen (20261214120200_autopilot_autonomie.sql:139) et bereich « konformitaet » (autopilot_bereich('verw') :177) — aucun lecteur pour ce geste ; granularité : pas (ligne) / domaine"
+   }
+  }
+ ],
+ "techniques": [
+  {
+   "id": "notation.tech.spure",
+   "appels": [
+    "src/modules/notation/repository.js:165"
+   ],
+   "raison": "spure() : enveloppe best-effort de logEreignis (domaene notation) partagée par toutes les portes ; le Verlauf appartient au geste appelant (cité dans ses signaux)."
+  },
+  {
+   "id": "notation.tech.seedDemo",
+   "appels": [
+    "src/modules/notation/repository.js:1235"
+   ],
+   "raison": "seedeDemoNotation : magasin de démonstration écrit en mode démo (appelé depuis src/legacy/App.jsx:587), sans valeur métier."
+  }
+ ],
+ "lectures": [
+  {
+   "appels": [
+    "src/modules/notation/hooks.js:22"
+   ],
+   "raison": "notationRepository.uebersicht() : lecture de state:notation (nurLesen src/modules/notation/repository.js:1172)."
+  },
+  {
+   "appels": [
+    "src/modules/notation/hooks.js:95"
+   ],
+   "raison": "notationRepository.meineStellungnahmen() : lecture étroite du Mitarbeiter (nurLesen)."
+  },
+  {
+   "appels": [
+    "src/modules/notation/components/StellungnahmeBereich.jsx:640"
+   ],
+   "raison": "notationRepository.regelnVerlauf() : lecture du Verlauf (verlaufListe)."
+  },
+  {
+   "appels": [
+    "src/modules/notation/repository.js:79",
+    "src/modules/notation/repository.js:1047"
+   ],
+   "raison": "abschlussRepository.istGeschlossen(mois) : lecture du verrou de mois clos."
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "D2.notation.puenktlichkeitVorschlag",
+   "titre_de": "Check-in erzeugt Pünktlichkeits-Notenvorschlag",
+   "schritte": [
+    {
+     "geste": "notation.puenktlichkeitVorschlagen",
+     "profil": "mitarbeiter",
+     "ecran": "Mitarbeiter-App, Check-in (antraege)"
+    }
+   ],
+   "weiter": [
+    "D2.notation.vorschlagEntscheiden"
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "state:sonstige_antraege.checkins insert",
+    "erkannt": "src/modules/antraege/repository.js:1624",
+    "brancher": ""
+   },
+   "endSignal": {
+    "was": "proposition vorgeschlagen + cloche notenvorschlag_offen à dispo:einsatzleiter",
+    "beleg": "src/modules/notation/repository.js:501",
+    "soll": ""
+   },
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.notation.vorschlagEntscheiden",
+     "wie": "automatisch src/modules/notation/repository.js:501 (cloche qui ouvre view notation) — la décision attend un humain",
+     "brancher": "Wächter de décision (règle de notation.ereignisEntscheiden)"
+    }
+   ],
+   "stufe_kette": {
+    "regler": "lignes du catalogue notation (domaine konformitaet, 20261213030000_zwilling_katalog_verteilung.sql:86) + bereich « konformitaet » (20261214120200_autopilot_autonomie.sql:177)",
+    "granularitaet": "aucune",
+    "erbt": "aucun niveau lu par les portes notation (aucun autopilotDarf/zwilling_autonomie_darf trouvé, git grep 16.12) : chaque Ablauf a de fait le niveau 1"
+   },
+   "trous": []
+  },
+  {
+   "id": "D2.notation.vorschlagEntscheiden",
+   "titre_de": "Notenvorschlag (Pünktlichkeit oder erfasster Fakt) entscheiden",
+   "schritte": [
+    {
+     "geste": "notation.faktVorschlagen",
+     "profil": "einsatzleiter",
+     "ecran": "NotationFakten (Notation)"
+    },
+    {
+     "geste": "notation.ereignisEntscheiden",
+     "profil": "einsatzleiter",
+     "ecran": "Notation › Notenpunkt vorgeschlagen"
+    },
+    {
+     "geste": "notation.bewertungLoeschen",
+     "profil": "einsatzleiter",
+     "ecran": "Notation › NotenPosten",
+     "frist": "retour éventuel"
+    }
+   ],
+   "weiter": [],
+   "ereignis": {
+    "art": "signal",
+    "was": "cloche notenvorschlag_offen / fait mûr (Tankbeleg ≥ 7 j, Nachweis échu)",
+    "erkannt": "src/modules/notation/repository.js:501 (ponctualité) ; src/modules/zwillingRegler/q2/notationFakten.js:41 (faits, à l'affichage seulement)",
+    "brancher": "cron quotidien des faits mûrs → faktVorschlagen + cloche"
+   },
+   "endSignal": {
+    "was": "proposition angenommen|abgelehnt, cloche retirée, Verlauf notenvorschlag_entschieden",
+    "beleg": "src/modules/notation/repository.js:602",
+    "soll": "aucune suite : la note n'informe personne (Wortlaut 32) ; la note alimente le rang du Planungsassistent seulement sous zwilling:notation_im_rang_1213 (src/modules/zwillingRegler/notationImRang.js:31)"
+   },
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "lignes du catalogue notation (domaine konformitaet, 20261213030000_zwilling_katalog_verteilung.sql:86) + bereich « konformitaet » (20261214120200_autopilot_autonomie.sql:177)",
+    "granularitaet": "aucune",
+    "erbt": "aucun niveau lu par les portes notation (aucun autopilotDarf/zwilling_autonomie_darf trouvé, git grep 16.12) : chaque Ablauf a de fait le niveau 1"
+   },
+   "trous": [
+    "Aucune échéance pour trancher une proposition : elle peut dormir sans fin ; brancher une Frist (3 jours) et la règle automatique de ereignisEntscheiden.",
+    "Les faits mûrs (Tankbeleg, Nachweis) ne sont calculés qu'à l'ouverture de l'écran et faktVorschlagen ne pose aucune cloche : brancher un cron et la cloche notenvorschlag_offen.",
+    "Fin de chaîne sans suite : la note n'est lue par aucun Ablauf (sauf rang du Planungsassistent sous clé éteinte) — brancher le rang (notationImRang) si la Chefin le veut."
+   ]
+  },
+  {
+   "id": "D2.notation.stellungnahmeAnfordern",
+   "titre_de": "Stellungnahme erfassen und beim Mitarbeiter anfordern",
+   "schritte": [
+    {
+     "geste": "notation.stellungnahmeErfassen",
+     "profil": "einsatzleiter",
+     "ecran": "Notation › Formular"
+    }
+   ],
+   "weiter": [
+    "D2.notation.stellungnahmeBeantworten"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "incident saisi à la main",
+    "erkannt": null,
+    "brancher": "proposer une Stellungnahme depuis un constat « nicht durchgeführt » (src/modules/durchfuehrung/repository.js:428)"
+   },
+   "endSignal": {
+    "was": "cloche stellungnahme_offen au Mitarbeiter",
+    "beleg": "src/modules/notation/repository.js:122",
+    "soll": ""
+   },
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.notation.stellungnahmeBeantworten",
+     "wie": "automatisch src/modules/notation/repository.js:122 (cloche ma:<id>, carte MaStellungnahme)",
+     "brancher": ""
+    }
+   ],
+   "stufe_kette": {
+    "regler": "lignes du catalogue notation (domaine konformitaet, 20261213030000_zwilling_katalog_verteilung.sql:86) + bereich « konformitaet » (20261214120200_autopilot_autonomie.sql:177)",
+    "granularitaet": "aucune",
+    "erbt": "aucun niveau lu par les portes notation (aucun autopilotDarf/zwilling_autonomie_darf trouvé, git grep 16.12) : chaque Ablauf a de fait le niveau 1"
+   },
+   "trous": [
+    "Aucun événement ne déclenche l'ouverture d'une Stellungnahme : brancher le constat négatif de la Durchführung comme proposition."
+   ]
+  },
+  {
+   "id": "D2.notation.stellungnahmeBeantworten",
+   "titre_de": "Mitarbeiter beantwortet die Stellungnahme",
+   "schritte": [
+    {
+     "geste": "notation.stellungnahmeAntworten",
+     "profil": "mitarbeiter",
+     "ecran": "Mitarbeiter-App › Anträge › Stellungnahme erbeten"
+    }
+   ],
+   "weiter": [
+    "D2.notation.schuldfrage"
+   ],
+   "ereignis": {
+    "art": "signal",
+    "was": "cloche stellungnahme_offen",
+    "erkannt": "src/modules/notation/repository.js:122",
+    "brancher": ""
+   },
+   "endSignal": {
+    "was": "cloche stellungnahme_beantwortet à la Disposition, affaire erledigt si plus personne n'est attendu",
+    "beleg": "src/modules/notation/repository.js:809",
+    "soll": ""
+   },
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.notation.schuldfrage",
+     "wie": "automatisch src/modules/notation/repository.js:809 (cloche view notation)",
+     "brancher": ""
+    }
+   ],
+   "stufe_kette": {
+    "regler": "lignes du catalogue notation (domaine konformitaet, 20261213030000_zwilling_katalog_verteilung.sql:86) + bereich « konformitaet » (20261214120200_autopilot_autonomie.sql:177)",
+    "granularitaet": "aucune",
+    "erbt": "aucun niveau lu par les portes notation (aucun autopilotDarf/zwilling_autonomie_darf trouvé, git grep 16.12) : chaque Ablauf a de fait le niveau 1"
+   },
+   "trous": [
+    "Pas de rappel si le Mitarbeiter ne répond pas : brancher un cron de rappel (unbeantwortetVon, src/modules/notation/logic.js:310)."
+   ]
+  },
+  {
+   "id": "D2.notation.schuldfrage",
+   "titre_de": "Schuldfrage entscheiden und Stellungnahme abschließen",
+   "schritte": [
+    {
+     "geste": "notation.antwortErfassenFuerMa",
+     "profil": "einsatzleiter",
+     "ecran": "Notation › SchuldZeile",
+     "frist": "si la réponse arrive hors app"
+    },
+    {
+     "geste": "notation.schuldEntscheiden",
+     "profil": "einsatzleiter",
+     "ecran": "Notation › SchuldZeile"
+    },
+    {
+     "geste": "notation.stellungnahmeErledigen",
+     "profil": "einsatzleiter",
+     "ecran": "Notation › Stellungnahmen",
+     "teile": [
+      [
+       "notation.stellungnahmeErledigen"
+      ],
+      [
+       "notation.stellungnahmeLoeschen"
+      ]
+     ]
+    }
+   ],
+   "weiter": [],
+   "ereignis": {
+    "art": "signal",
+    "was": "cloche stellungnahme_beantwortet / file « Schuldfrage(n) zu entscheiden »",
+    "erkannt": "src/modules/notation/repository.js:809 ; src/modules/zwillingZustand/assistenten.js:307 (constat a4591e374e, écran ouvert)",
+    "brancher": "veilleur hors écran"
+   },
+   "endSignal": {
+    "was": "cloche stellungnahme_entschieden au Mitarbeiter (issue, jamais le chiffre)",
+    "beleg": "src/modules/notation/repository.js:990",
+    "soll": ""
+   },
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "lignes du catalogue notation (domaine konformitaet, 20261213030000_zwilling_katalog_verteilung.sql:86) + bereich « konformitaet » (20261214120200_autopilot_autonomie.sql:177)",
+    "granularitaet": "aucune",
+    "erbt": "aucun niveau lu par les portes notation (aucun autopilotDarf/zwilling_autonomie_darf trouvé, git grep 16.12) : chaque Ablauf a de fait le niveau 1"
+   },
+   "trous": [
+    "Après la Schuldfrage, l'affaire reste « offen » tant que personne ne clique « Erledigt » : brancher la clôture automatique quand plus aucune Schuldfrage n'est ouverte.",
+    "Aucune échéance pour trancher : brancher une Frist et la proposition « kein Verschulden » du jumeau.",
+    "Fin de chaîne : le malus n'alimente aucun Ablauf suivant (note interne)."
+   ]
+  },
+  {
+   "id": "D2.notation.barem",
+   "titre_de": "Bewertungsschema einstellen",
+   "schritte": [
+    {
+     "geste": "notation.regelnSpeichern",
+     "profil": "einsatzleiter",
+     "ecran": "Notation › Bewertungsregeln",
+     "teile": [
+      [
+       "notation.regelnSpeichern"
+      ],
+      [
+       "notation.regelnZuruecksetzen"
+      ]
+     ]
+    }
+   ],
+   "weiter": [],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic Speichern / ↺ Standard",
+    "erkannt": null,
+    "brancher": "aucun (réglage)"
+   },
+   "endSignal": {
+    "was": "Verlauf bewertungsregeln_*",
+    "beleg": "src/modules/notation/repository.js:237",
+    "soll": "cloche à dispo:chefin (le barème de la maison a changé)"
+   },
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "lignes du catalogue notation (domaine konformitaet, 20261213030000_zwilling_katalog_verteilung.sql:86) + bereich « konformitaet » (20261214120200_autopilot_autonomie.sql:177)",
+    "granularitaet": "aucune",
+    "erbt": "aucun niveau lu par les portes notation (aucun autopilotDarf/zwilling_autonomie_darf trouvé, git grep 16.12) : chaque Ablauf a de fait le niveau 1"
+   },
+   "trous": [
+    "Le changement de barème ne prévient pas la Geschäftsführung : brancher une cloche à chefin."
+   ]
+  },
+  {
+   "id": "D2.notation.objektivePunkte",
+   "titre_de": "Objektive Notenpunkte von Hand buchen und zurücknehmen",
+   "schritte": [
+    {
+     "geste": "notation.bewertungHinzufuegen",
+     "profil": "einsatzleiter",
+     "ecran": "Notation › NOTEN-ÜBERSICHT"
+    },
+    {
+     "geste": "notation.bewertungLoeschen",
+     "profil": "einsatzleiter",
+     "ecran": "Notation › NotenPosten"
+    }
+   ],
+   "weiter": [],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic sur un bouton objectif",
+    "erkannt": null,
+    "brancher": "router vers D2.notation.vorschlagEntscheiden (faktVorschlagen)"
+   },
+   "endSignal": {
+    "was": "Verlauf bewertung_hinzugefuegt / bewertung_geloescht",
+    "beleg": "src/modules/notation/repository.js:307",
+    "soll": "aucune suite attendue (note interne)"
+   },
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "lignes du catalogue notation (domaine konformitaet, 20261213030000_zwilling_katalog_verteilung.sql:86) + bereich « konformitaet » (20261214120200_autopilot_autonomie.sql:177)",
+    "granularitaet": "aucune",
+    "erbt": "aucun niveau lu par les portes notation (aucun autopilotDarf/zwilling_autonomie_darf trouvé, git grep 16.12) : chaque Ablauf a de fait le niveau 1"
+   },
+   "trous": [
+    "Chemin parallèle à la proposition : le même fait (Tankbeleg, Dokument) se pose ici sans décision ; brancher les boutons sur faktVorschlagen."
+   ]
+  },
+  {
+   "id": "D2.notation.durchfuehrungMalus",
+   "titre_de": "Nicht durchgeführte Schicht senkt die Note (Kaskade)",
+   "schritte": [
+    {
+     "geste": "notation.bewertungEinmalig",
+     "profil": "einsatzleiter",
+     "ecran": "Durchführung"
+    },
+    {
+     "geste": "notation.bewertungZuruecknehmen",
+     "profil": "einsatzleiter",
+     "ecran": "Durchführung (Korrektur)"
+    },
+    {
+     "geste": "notation.puenktlichkeitStornieren",
+     "profil": "einsatzleiter",
+     "ecran": "Check-in-Korrektur (antraege)"
+    }
+   ],
+   "weiter": [
+    "D2.notation.puenktlichkeitVorschlag"
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "statut Durchführung nicht_durchgefuehrt / correction de check-in",
+    "erkannt": "src/modules/durchfuehrung/repository.js:428 ; src/modules/antraege/repository.js:1719",
+    "brancher": ""
+   },
+   "endSignal": {
+    "was": "point posé ou retiré + Verlauf",
+    "beleg": "src/modules/notation/repository.js:307",
+    "soll": "proposition au lieu du point direct (décision n°20)"
+   },
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.notation.puenktlichkeitVorschlag",
+     "wie": "automatisch src/modules/antraege/repository.js:1721 (nouvelle proposition après correction)",
+     "brancher": ""
+    }
+   ],
+   "stufe_kette": {
+    "regler": "lignes du catalogue notation (domaine konformitaet, 20261213030000_zwilling_katalog_verteilung.sql:86) + bereich « konformitaet » (20261214120200_autopilot_autonomie.sql:177)",
+    "granularitaet": "aucune",
+    "erbt": "aucun niveau lu par les portes notation (aucun autopilotDarf/zwilling_autonomie_darf trouvé, git grep 16.12) : chaque Ablauf a de fait le niveau 1"
+   },
+   "trous": [
+    "Le −5 de la Durchführung se pose sans proposition ni décision et n'ouvre pas de Stellungnahme : brancher vers D2.notation.stellungnahmeAnfordern (proposition) et vers une proposition de note."
+   ]
+  }
+ ],
+ "doutes": [
+  "Le −5 « Schicht nicht durchgeführt » (src/modules/durchfuehrung/repository.js:428) est posé seul, contrairement à la décision n°20 : à trancher par la Chefin (proposition ou point direct).",
+  "NotenPosten s'affiche au Teamleiter (darfNoteKorrigieren, sonder.note_korrigieren) mais torWache(\"notation\") le refuse depuis le 24.10 (src/lib/roles.js:1571-1572).",
+  "La cloche stellungnahme_beantwortet part à dispo:<erstelltVon> où erstelltVon est le drole de l'auteur : une affaire ouverte par la chefin ne prévient pas l'Einsatzleitung.",
+  "faktVorschlagen ne pose pas de cloche alors que puenktlichkeitBuchen en pose une : les propositions de faits ne sont vues qu'à l'écran.",
+  "antwortIdentitaet.js lit STAMMDATEN_KEY importé de src/lib/lohnsaetze.js (fichier de paie, non ouvert) — dépendance de la notation envers la paie, Lohn — à disséquer après décision de la Chefin."
+ ],
+ "bugs": [
+  "src/modules/notation/repository.js:1106 — Verlauf stellungnahme_geloescht lit alt.titel, champ qui n'existe pas (l'affaire porte betreff) : vorher/titel toujours vides ou le statut.",
+  "src/modules/notation/components/StellungnahmeBereich.jsx:457 — NotenPosten rendu sur darfNoteKorrigieren seul (inclut teamleiter) alors que la porte torWache(\"notation\") (src/modules/notation/repository.js:1177) refuse le Teamleiter : bouton visible, geste refusé.",
+  "src/modules/notation/repository.js:810 — cloche « beantwortet » adressée à dispo:<drole de l'auteur> : saisie par la Disposition elle-même (antwortErfassenFuerMa), elle se notifie elle-même."
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "wo": "supabase/migrations/20261214120200_autopilot_autonomie.sql:139",
+   "fall": "nicht gelesen",
+   "betrifft": [
+    "notation.ereignisEntscheiden",
+    "notation.faktVorschlagen",
+    "notation.stellungnahmeErfassen",
+    "notation.schuldEntscheiden",
+    "notation.stellungnahmeErledigen",
+    "notation.stellungnahmeAntworten",
+    "notation.stellungnahmeLoeschen",
+    "notation.bewertungHinzufuegen",
+    "notation.bewertungLoeschen",
+    "notation.regelnSpeichern",
+    "notation.regelnZuruecksetzen",
+    "notation.antwortErfassenFuerMa",
+    "notation.puenktlichkeitVorschlagen"
+   ],
+   "brancher": "les lignes du catalogue notation (4ce18e1d5b, cb93cc4a05, a4591e374e, 9f54a929af, 57085cb768, 86ac505da3, da135bdf82, ab7c4d832e, 3b2f2b24e7, 26a88f2a86, fe09e0e693) se règlent 1–4 mais aucune porte ne lit zwilling_autonomie_darf : brancher un Wächter notation qui lit le niveau de la ligne et appelle ereignisEntscheiden / schuldEntscheiden / stellungnahmeStatus selon les règles des gestes"
+  },
+  {
+   "wo": "supabase/migrations/20261214120200_autopilot_autonomie.sql:177",
+   "fall": "gelesen ohne Wirkung",
+   "betrifft": [
+    "D2.notation.vorschlagEntscheiden",
+    "D2.notation.schuldfrage",
+    "D2.notation.stellungnahmeAnfordern"
+   ],
+   "brancher": "bereich « konformitaet » (autopilot_bereich('verw')) lu par autopilot_stufen_lesen mais aucun autopilotDarf(\"verw\") dans le code notation : l'appeler dans le Wächter notation"
+  }
+ ],
+ "schutz": [
+  {
+   "was": "Le compte Mitarbeiter n'écrit ni note, ni Schuldfrage, ni barème (maSperre)",
+   "beleg": "src/modules/notation/repository.js:1121-1125"
+  },
+  {
+   "was": "Le Mitarbeiter ne répond que pour lui-même",
+   "beleg": "src/modules/notation/antwortIdentitaet.js:23-36"
+  },
+  {
+   "was": "Verrou de mois clos sur toute pose/reprise de point",
+   "beleg": "src/modules/notation/repository.js:72-84"
+  },
+  {
+   "was": "Motif obligatoire pour accepter une proposition et pour « verschuldet » ; l'acquittement reste libre",
+   "beleg": "src/modules/notation/logic.js:76-81, 385-390"
+  },
+  {
+   "was": "Proposition du Mitarbeiter recalculée au barème serveur, refus sans check-in à lui (42501)",
+   "beleg": "supabase/migrations/20261107132500_notation_ma_vorschlag_server_barem.sql:109, 195"
+  },
+  {
+   "was": "Décision n°20 : la ponctualité se propose, ne se pose jamais seule",
+   "beleg": "src/modules/notation/repository.js:434-461 ; src/modules/notation/logic.js:61-64"
+  },
+  {
+   "was": "Wortlaut 32 : aucun chiffre de note ne part au Mitarbeiter (cloches sans delta, lecture étroite)",
+   "beleg": "src/modules/notation/repository.js:118-119, 842-847"
+  },
+  {
+   "was": "Suppression d'une affaire et retour au standard : mot à saisir + motif",
+   "beleg": "src/modules/notation/components/StellungnahmeBereich.jsx:292-299, 529-540"
+  }
+ ],
+ "stufen_befunde": [
+  "Les lignes du catalogue notation sont dans le domaine « konformitaet » (supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:86, ids 4ce18e1d5b, cb93cc4a05, a4591e374e…), domaine absent de d2-stufen-referenz.json : notation se range sous « keiner » (aucun lecteur de niveau dans src/modules/notation, git grep autopilotDarf/zwilling_autonomie 16.12).",
+  "Le seul niveau 1 réel côté jumeau est le constat « Notenvorschläge offen » / « Stellungnahmen offen » envoyé par useSinnMelden (src/modules/notation/components/StellungnahmeBereich.jsx:658 → src/modules/zwillingZustand/assistenten.js:297-308, clé zwilling:alle_sinne_1213) — seulement quand l'écran Notation est ouvert.",
+  "Le bloc NotationFakten (src/modules/zwillingRegler/q2/NotationFakten.jsx:43, src/modules/zwillingRegler/verhalten/NotationZwilling.jsx:13) est un niveau 2 « proposer » sous clé (q2 ou modul_verhalten), sans lecture de niveau : il ne fait que créer des propositions sur clic.",
+  "Les décisions du propriétaire (08.08 Schuldfrage manuelle, src/modules/notation/logic.js:10-17 ; n°20 ponctualité proposée, src/modules/notation/repository.js:434-461) interdisent aujourd'hui tout niveau ≥ 3 qui pose un point : le plafond de fait de la notation est 2 tant que la Chefin ne les lève pas.",
+  "Exception : la Durchführung pose seule un −5 (src/modules/durchfuehrung/repository.js:428, bewertungEinmalig) sans proposition — un niveau 4 de fait, hors de tout réglage."
+ ],
+ "gestes_hors_extracteur": []
+}

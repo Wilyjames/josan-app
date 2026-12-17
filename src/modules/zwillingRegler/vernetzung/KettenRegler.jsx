@@ -1,0 +1,102 @@
+// ============================================================
+//  VERNETZUNG V4 (17.12.2026) — « Ketten » : un curseur par chaîne du catalogue unique (ketten.gen.js), monté dans
+//  l'onglet Autonomie du Regler (etape7) sous la clé vernetzung:kette_1217 (avec la maîtresse). Clé AUS : non monté.
+//  Lecture : zwilling_ablauf_stufen_lesen ; chaîne : zwilling_kette_stufe_setzen (pose la ligne « kette » de chaque membre
+//  hors paie, sans toucher une ligne « eigen ») ; membre : zwilling_ablauf_stufe_setzen (ligne « eigen »). Geschäftsführung,
+//  Grund obligatoire. Les Abläufe de paie sont montrés, jamais réglables ici (V11). Textes allemands, aucun nom de personne.
+// ============================================================
+import { useEffect, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { KETTEN } from "../../../lib/vernetzung/ketten.gen.js";
+import { ablaufStufenLaden } from "../../../lib/vernetzung/leser.js";
+import { ketteKopf, ketteStufe } from "./ketteHilfe.js";
+
+const FEHLER = {
+  "42501": "Nur die Geschäftsführung stellt eine Kette ein.",
+  "22023": "Bitte einen Grund angeben (3 bis 300 Zeichen).",
+  "0A000": "Lohn bleibt beim Menschen.",
+  "55000": "Ketten-Regler ist aus.",
+};
+const STUFEN = [0, 1, 2, 3, 4, 5];
+
+async function rpc(name, args) {
+  try {
+    const { supabase } = await import("../../../supabase.js");
+    const { data, error } = await supabase.rpc(name, args);
+    if (error) return { fehler: true, code: String(error.code || "") };
+    return data == null ? { fehler: true, code: "" } : data;
+  } catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
+}
+/** `porten` : bancs ; sinon le vrai serveur. `ketten` : bancs ; sinon ketten.gen.js. */
+export default function KettenRegler({ porten = null, ketten = KETTEN }) {
+  const P = porten || {
+    lesen: () => rpc("zwilling_ablauf_stufen_lesen", {}),
+    kette: (a) => rpc("zwilling_kette_stufe_setzen", a),
+    ablauf: (a) => rpc("zwilling_ablauf_stufe_setzen", a),
+  };
+  const [d, setD] = useState(null);
+  const [grund, setGrund] = useState("");
+  const [offen, setOffen] = useState(null);
+  const [meldung, setMeldung] = useState(null);
+  useEffect(() => { let weg = false; P.lesen().then((r) => { if (!weg) setD(r); }); return () => { weg = true; }; }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  if (!d) return <p className="zrg-leer" role="status">{tt("Wird geladen …")}</p>;
+  if (d.fehler) return <p className="zrg-meldung" data-ton="fehler" role="alert">{tt(FEHLER[d.code] || "Nicht geladen — bitte erneut versuchen.")}</p>;
+  const stufen = d.stufen || {};
+  const grundOk = grund.trim().length >= 3 && grund.trim().length <= 300;
+  const nachher = async (r, text) => {
+    if (r && r.fehler) { setMeldung({ fehler: true, text: FEHLER[r.code] || "Nicht gespeichert — bitte erneut versuchen." }); return; }
+    setMeldung({ fehler: false, text });
+    setGrund("");
+    setD(await P.lesen());
+    if (!porten) ablaufStufenLaden();
+  };
+  const liste = Object.entries(ketten);
+  return (
+    <section aria-label={tt("Ketten")} data-vernetzung="ketten">
+      <h3>{tt("Ketten")}</h3>
+      <p className="zrg-hinweis">{tt("Eine Kette sind Abläufe, die aufeinander folgen. Die Stufe der Kette gilt für jeden Ablauf darin, außer er hat eine eigene Stufe. Lohn bleibt beim Menschen.")}</p>
+      {d.darf ? <input className="zrg-eingabe" type="text" value={grund} onChange={(e) => setGrund(e.target.value)} maxLength={300} placeholder={tt("Grund (Pflicht)")} aria-label={tt("Grund")} /> : null}
+      {meldung ? <p className="zrg-meldung" data-ton={meldung.fehler ? "fehler" : "ok"} role="status">{tt(meldung.text)}</p> : null}
+      <ul className="zrg-liste">
+        {liste.map(([id, glieder]) => {
+          const kopf = ketteKopf(glieder);
+          const st = ketteStufe(glieder, stufen);
+          const nurLohn = glieder.every((g) => g.paie);
+          return (
+            <li key={id} className="zrg-zeile" data-kette={id}>
+              <div className="zrg-oben">
+                <span className="zrg-marke" data-ton="info">{kopf.titel}</span>
+                <span className="zrg-marke">{`${glieder.length} ${tt("Abläufe")}`}</span>
+                <span className="zrg-marke">{st == null ? tt("Stufe: Standard oder gemischt") : `${tt("Stufe")} ${st}`}</span>
+                {glieder.some((g) => g.paie) ? <span className="zrg-marke" data-ton="warn">{tt("mit Lohn")}</span> : null}
+              </div>
+              {d.darf && !nurLohn ? (
+                <ul className="zrg-chips" aria-label={tt("Stufe der Kette")}>
+                  {STUFEN.map((n) => <li key={n}><button type="button" className="zrg-chip" aria-pressed={st === n} disabled={!grundOk}
+                    onClick={async () => nachher(await P.kette({ p_kette: id, p_stufe: n, p_grund: grund.trim() }), `${kopf.titel}: Stufe ${n}`)}>{n}</button></li>)}
+                </ul>
+              ) : null}
+              <button type="button" className="zrg-chip" aria-expanded={offen === id} onClick={() => setOffen(offen === id ? null : id)}>{offen === id ? tt("Abläufe ausblenden") : tt("Abläufe zeigen")}</button>
+              {offen === id ? (
+                <ul className="zrg-liste">
+                  {glieder.map((g) => (
+                    <li key={g.id} className="zrg-zeile" data-ablauf={g.id}>
+                      <span className="zrg-marke">{g.titel}</span>
+                      <span className="zrg-marke">{g.paie ? tt("Lohn: beim Menschen") : stufen[g.id] ? `${tt("Stufe")} ${stufen[g.id].stufe} · ${stufen[g.id].quelle === "eigen" ? tt("eigene Stufe") : tt("aus der Kette")}` : tt("Standard")}</span>
+                      {d.darf && !g.paie ? (
+                        <ul className="zrg-chips" aria-label={tt("Eigene Stufe")}>
+                          {STUFEN.map((n) => <li key={n}><button type="button" className="zrg-chip" aria-pressed={!!stufen[g.id] && stufen[g.id].quelle === "eigen" && stufen[g.id].stufe === n} disabled={!grundOk}
+                            onClick={async () => nachher(await P.ablauf({ p_ablauf: g.id, p_stufe: n, p_grund: grund.trim() }), `${g.titel}: eigene Stufe ${n}`)}>{n}</button></li>)}
+                        </ul>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}

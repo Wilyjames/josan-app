@@ -1,0 +1,551 @@
+{
+ "lot": 4,
+ "ablaeufe": [
+  {
+   "id": "D5.zwillingRegler.stoerungMelden",
+   "titel_de": "Störung melden (Sperrpause entfällt, Panne, Sicherheitsrisiko) aus der Zwilling-Bande",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Ein Büroprofil drückt unter einem Bandfakt mit Schicht/Fahrzeug 'Störung: …' und bestätigt 'Ja, melden'.",
+    "beleg": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx:19"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Der Zwilling erkennt die Störung nicht selbst: eine entfallene Sperrpause (Plan/Bautagebuch) oder eine Panne (state:fuhrpark Pannenmeldung) müsste per Trigger/Cron zwilling_ereignis_melden auslösen statt nur per Knopf."
+   },
+   "signal": {
+    "name": "zwilling_fakten Ereignis sperrpause|panne (quelle 'ereignis')",
+    "beleg": "src/modules/zwillingRegler/conceptReste/reglerReste.js:84"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "zwillingRegler.stoerungMelden",
+     "titel_de": "Ereignis in die einheitliche Datei schreiben und an die Profile routen",
+     "beleg": "src/modules/zwillingRegler/conceptReste/reglerReste.js:77",
+     "schreibt": "RPC zwilling_ereignis_melden → public.zwilling_fakten (inhaber = zwilling_ereignis_profile)",
+     "profil": "buero",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:31",
+     "schirm": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx:31",
+     "stufen": {
+      "1": "Informieren: der Fakt erscheint in der Liste der zuständigen Profile (sperrpause: Einsatzleitung, PM, Fahrgemeinschaft, Unterkunft, LNB; panne: Fuhrpark, Einsatzleitung, Fahrgemeinschaft). Ausgelöst nur durch den Menschen.",
+      "2": "Regler ohne Wirkung: kein Code liest eine Stufe für diesen Schritt, es gibt keinen Vorschlag.",
+      "3": "Regler ohne Wirkung: kein Code führt nach Ja aus.",
+      "4": "Regler ohne Wirkung: kein Code handelt selbst in Grenzen.",
+      "5": "Regler ohne Wirkung: kein Code lernt aus diesem Schritt."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/conceptReste/reglerReste.js:84",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/conceptReste/reglerReste.js:67"
+     },
+     "schutz": "D5.schutz.stoerungNieAufLohnschirm"
+    },
+    {
+     "nr": 2,
+     "geste": "verwaltung.sicherheitsrisikoMelden",
+     "titel_de": "Sicherheitsrisiko direkt an die Geschäftsführung (nur autopilot:verw_1214)",
+     "beleg": "src/modules/zwillingRegler/conceptReste/reglerReste.js:80",
+     "schreibt": "sicherheitsrisikoMelden (verwaltung/autopilot/sicherheit.js, anderer Lot) — Alarm mit Glocke an GF",
+     "profil": "buero",
+     "auch": [
+      "chefin"
+     ],
+     "rechtZeile": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx:16",
+     "schirm": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx:31",
+     "stufen": {
+      "1": "Informieren: Alarm sofort an die Geschäftsführung, nur wenn autopilotVerwAn() an.",
+      "2": "Regler ohne Wirkung: kein Code liest eine Stufe für diesen Schritt, es gibt keinen Vorschlag.",
+      "3": "Regler ohne Wirkung: kein Code führt nach Ja aus.",
+      "4": "Regler ohne Wirkung: kein Code handelt selbst in Grenzen.",
+      "5": "Regler ohne Wirkung: kein Code lernt aus diesem Schritt."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/conceptReste/reglerReste.js:80",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/conceptReste/reglerReste.js:71"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins — START_ZIEL kennt sperrpause/panne nicht, es startet kein Ablauf",
+    "beleg": "src/modules/planspiel1215/lesen/signale.js:72"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "D5.… fahrzeug_schaden (Modell fahrzeug_schaden)",
+     "anschluss_de": "Panne → n3_ereignis_start_ziel um panne→fahrzeug_schaden#1 ergänzen, Stufe aus autopilot_stufen_lesen."
+    },
+    {
+     "nach": "Fahrgemeinschaft/Planänderung",
+     "anschluss_de": "Sperrpause entfällt → Fahrt- und Unterkunftsanpassung (fahrt_nach_planaenderung) als Folgeschritt starten."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": "src/modules/planspiel1215/lesen/signale.js:72"
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.zwillingRegler.vertretungVorschlag",
+   "titel_de": "Profil ohne Vertretung — der Zwilling schlägt die Vertretung vor",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Ein Büroprofil hat keine Vertretung (Matrix aus zwilling_katalog_lesen.vertretungen), ggf. heute abwesend.",
+    "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:363"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:363 (offeneVorschlaege beim Öffnen des Panels, nur Client)",
+    "fehlt_de": "Keine Erkennung ohne offenen Bildschirm: bei neuer Abwesenheit ohne Vertretung müsste ein Server-Trigger den Vorschlag als Fakt an die Leitung senden."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "zwillingRegler.vertretungSetzen",
+     "titel_de": "Vorgeschlagene Vertretung übernehmen (einzeln oder alle)",
+     "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:380",
+     "schreibt": "RPC zwilling_vertretung_setzen (Matrix vertretung)",
+     "profil": "chefin",
+     "auch": [
+      "master"
+     ],
+     "rechtZeile": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:195",
+     "schirm": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:419",
+     "stufen": {
+      "1": "Informieren: Kennzahl 'abwesend ohne Vertretung' im Panel.",
+      "2": "Vorschlagen: Nachbarprofil desselben Bereichs als Vorschlag (vorschlagFuer), nur sichtbar im geöffneten Panel.",
+      "3": "Nach Ja ausführen: Klick 'Übernehmen' / 'Alle Vorschläge übernehmen' setzt die Vertretung.",
+      "4": "Regler ohne Wirkung: kein Code setzt die Vertretung bei Abwesenheit selbst.",
+      "5": "Regler ohne Wirkung: kein Lernen aus angenommenen/abgelehnten Vorschlägen."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:395",
+      "2": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:416",
+      "3": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:369",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:362"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Verteilung der Fakten an Vertretung",
+     "anschluss_de": "Gesetzte Vertretung wirkt laut Text serverseitig (bekommt, was das Profil bekommen hätte); Stufe des Vorschlags an zwilling_autonomie_setzen (Bereich Organisation) koppeln."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.tagesbericht.naturAlleBestaetigen",
+   "titel_de": "Gebündelte Netz-Entscheidungen 'Alle bestätigen' (Entscheidungen & Abläufe)",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Leitung öffnet 'Wartet auf dich', mindestens zwei Karten gleicher Natur (Vorschlag gleicher Quelle oder gleiche Motor-Geste) werden gebündelt; Klick 'Alle bestätigen' + Bestätigung.",
+    "beleg": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:70"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:98 (nachNatur bündelt die Karten des Cockpits)",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "Karten des Netz-Cockpits (Vorschlag/Motor)",
+    "beleg": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:78"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "tagesbericht.naturAlleTun",
+     "titel_de": "Für jede Karte genau 'Ja' — annehmen(vorschlag) oder leitungRepo.entscheiden(ja), Stopp beim ersten Fehler",
+     "beleg": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:125",
+     "schreibt": "annehmen (Netz-Vorschlag, NetzCockpit) bzw. leitungRepo.entscheiden({ref, wahl:'ja'})",
+     "profil": "chefin",
+     "auch": [
+      "master"
+     ],
+     "rechtZeile": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:32",
+     "schirm": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:56",
+     "stufen": {
+      "1": "Informieren: 'n × Titel' mit Stufen-Chip (stufeChip) der Natur.",
+      "2": "Vorschlagen: jede Karte ist ein Vorschlag des Netzes/Motors.",
+      "3": "Nach Ja ausführen: Sammel-Ja führt jede Karte einzeln aus.",
+      "4": "Regler ohne Wirkung: hier kein selbstständiges Ausführen; ob der Motor auf Stufe 4 selbst handelt, liegt im Cockpit/Motor (anderer Lot).",
+      "5": "Regler ohne Wirkung: kein Lernen aus Sammel-Ja."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:50",
+      "2": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:80",
+      "3": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:125",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "netzSteuerung",
+      "ebene": "schritt",
+      "beleg": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:88"
+     },
+     "schutz": "D5.schutz.lohnNaturNieSammelJa"
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "geerbt",
+    "beleg": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:109"
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.zwillingMa.kettenbruchErkennen",
+   "titel_de": "Kettenbrüche eines Mitarbeiters erkennen (Konto, Homonym, Schritt ohne Empfänger, Monat zu, LN ohne Dokument, >14 Tage)",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Zustände in Konten, Stammdaten, Ablauf-Vorlagen, Netz-Schritten, Anträgen, LN, Kraftstoff-Lohnabzügen und Glocken.",
+    "beleg": "src/modules/zwillingMa/kette.js:402"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingMa/kette.js:577 (bruecheFinden nur beim Öffnen der Fiche in Bürosicht)",
+    "fehlt_de": "Keine Server-Erkennung: Brüche (Konto fehlt, Schritt ohne Empfänger, offener Antrag in abgeschlossenem Monat) müssten per Cron als Fakt an Verwaltung/Leitung gemeldet werden."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "zwillingMa.bruecheZeigen",
+     "titel_de": "Brüche rot/orange in der Fiche anzeigen, Gesten als Link zum zuständigen Schirm",
+     "beleg": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:127",
+     "schreibt": "nichts (nur Anzeige)",
+     "profil": "buero",
+     "auch": [],
+     "rechtZeile": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:6",
+     "schirm": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:127",
+     "stufen": {
+      "1": "Informieren: nur wer die Fiche öffnet, sieht den Bruch; Frist 14 Tage fest im Code.",
+      "2": "Regler ohne Wirkung: kein Code liest eine Stufe für diesen Schritt, es gibt keinen Vorschlag.",
+      "3": "Regler ohne Wirkung: kein Code führt nach Ja aus.",
+      "4": "Regler ohne Wirkung: kein Code handelt selbst in Grenzen.",
+      "5": "Regler ohne Wirkung: kein Code lernt aus diesem Schritt."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingMa/kette.js:577",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingMa/kette.js:501"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Ablauf-Modelle aus ABLAUF_ZU (urlaub_antrag, vorschuss, tank_beleg_fehlt …)",
+     "anschluss_de": "Schritt ohne Empfänger-Profil → Fakt an Teamleitung; offener Antrag in geschlossenem Monat → Fakt an Leitung."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "id": "RoW.kette.sollGlied",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "Soll je Glied der Kette der Stunde (sollSetzen, ziel glied:n)",
+   "beleg": "src/modules/zwillingRegler/components/StundenKette.jsx:135",
+   "anschluss_de": "Soll wird nur für Ampel/Anzeige gelesen (conceptReste/KetteReste.jsx:114); bei rot sollte der Zwilling die Glied-Aktion (GLIED_AKTION) dem Halter als Fakt vorlegen."
+  },
+  {
+   "id": "RoW.profilziel.soll",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "Profilziel-Soll (zwilling_profilziel_soll_setzen)",
+   "beleg": "src/modules/zwillingRegler/conceptReste/reglerZiele.js:31",
+   "anschluss_de": "Soll ändert nur den Stand erreicht/abweichung (eineSeite/sollZieleRein.js:33); Abweichung sollte eine Aktion/Glocke auslösen."
+  },
+  {
+   "id": "RoW.bedingung.soll",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "Bedingungs-Soll (bedingung:<key> über zwilling_leitstand_soll_setzen)",
+   "beleg": "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:99",
+   "anschluss_de": "In Lot 04 nur Anzeige (bedingungSollKarte); Überschreitung der zulässigen blockierten Stunden sollte den Bedingungs-Halter alarmieren."
+  },
+  {
+   "id": "RoW.ablauf.fristgerecht",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "Soll 'ablauf_fristgerecht:<modell>' (P.sollSetzen in Profil einstellen)",
+   "beleg": "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:94",
+   "anschluss_de": "Im Lot nur als Ist/Soll-Zeile angezeigt; Unterschreitung sollte Fristen/Erinnerungen des Ablaufs verschärfen."
+  }
+ ],
+ "schutz": [
+  {
+   "id": "D5.schutz.lohnBereichStufe1",
+   "art": "lohn_1",
+   "deckel": 1,
+   "beleg": "src/modules/planspiel1215/lesen/wasWaere.js:170",
+   "text_de": "Selbstständigkeit im Bereich Lohn: 'Lohn bleibt immer bei dir: immer Stufe 1' — Vorschau verweigert jede andere Stufe.",
+   "als_regler_de": "Bereich Lohn als Regler mit Höchststufe, Standard 1 (heute), nur Chefin darf erhöhen."
+  },
+  {
+   "id": "D5.schutz.lohnNaturNieSammelJa",
+   "art": "lohn_einzeln",
+   "deckel": 3,
+   "beleg": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:121",
+   "text_de": "Eine Natur mit Motor-Stufe 'lohn' wird nie gesammelt bestätigt (fehler 'lohn'), Knopf fehlt (AblaeufeNeu.jsx:56).",
+   "als_regler_de": "Schalter 'Lohn nur einzeln bestätigen', Standard an (heute)."
+  },
+  {
+   "id": "D5.schutz.glockeLohnWegFest",
+   "art": "lohn_weg_fest",
+   "deckel": 1,
+   "beleg": "src/modules/zwillingRegler/anker.js:306",
+   "text_de": "GLOCKE_GESCHUETZT: Lohn-, Abwesenheits- und Gesundheitsglocken behalten den alten Empfängerweg, die Katalog-Verteilung greift nicht (glockeZeile null, anker.js:342).",
+   "als_regler_de": "Je Glocke 'Verteilung nach Katalog erlaubt', Standard aus für diese 18 Typen."
+  },
+  {
+   "id": "D5.schutz.regelGeschuetztZielschirm",
+   "art": "lohn_zielschirm",
+   "deckel": 1,
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:175",
+   "text_de": "Die 4 Regeln lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen gehen nur an wer den Zielschirm öffnet (Kopie von ZWILLING_GESCHUETZT).",
+   "als_regler_de": "Empfängerweg je geschützter Regel als Regler, Standard Zielschirm (heute)."
+  },
+  {
+   "id": "D5.schutz.lohnSchrittNieSelbst",
+   "art": "lohn_nach_ja",
+   "deckel": 3,
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:257",
+   "text_de": "Ereignisstart in einen Lohn-Schritt (nicht_anwendbar grund lohn) wird als 'grau, startet nie von selbst, nur mit Ja' ausgewiesen (signale.js:276).",
+   "als_regler_de": "Höchststufe je Lohn-Schritt, Standard 3."
+  },
+  {
+   "id": "D5.schutz.verbindungenHoechstensVorschlagen",
+   "art": "garde_2",
+   "deckel": 2,
+   "beleg": "src/modules/zwillingRegler/cockpitFuenf/VerbindungZeile.jsx:12",
+   "text_de": "Verbindungen (Verkettung von Abläufen): 'Höchstens Vorschlagen: nichts startet von allein' — Text der Karte, Durchsetzung in NetzVerbindungen (anderer Lot).",
+   "als_regler_de": "Stufe der Verkettung je Verbindung, Höchstwert heute 2, Leitung darf auf 3/4 heben."
+  },
+  {
+   "id": "D5.schutz.gesundheitNieUeberEreignisTor",
+   "art": "gesundheit_fest",
+   "deckel": 1,
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:69",
+   "text_de": "krankmeldung/arbeitsunfall/ausfall behalten immer die alte Empfängerliste; zwilling_ereignis_melden lehnt sie ab (Migration 20261213730700:32).",
+   "als_regler_de": "Kein Regler — fester Schutz; Anzeige als gesperrte Zeile."
+  },
+  {
+   "id": "D5.schutz.stoerungNieAufLohnschirm",
+   "art": "lohn_schirm",
+   "deckel": 0,
+   "beleg": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx:14",
+   "text_de": "Auf einem Lohn-Schirm (schutz 'lohn') gibt es weder Störung-Melden noch Faden (faden.js:32, FadenPremium.jsx:36).",
+   "als_regler_de": "Kein Regler; fester Ausschluss."
+  }
+ ],
+ "lohn_einstiege": [
+  {
+   "beleg": "src/modules/zwillingMa/quellen.js:15",
+   "text_de": "Import weekEinsaetze aus lib/woche.js (Schichten, Ist fehlt).",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/conceptReste/plan.js:7",
+   "text_de": "Import weekEinsaetze/geplanteSchicht aus lib/woche.js für planSchichten.",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/conceptReste/vorplan.js:18",
+   "text_de": "Import weekEinsaetze aus lib/woche.js für den Vorplan.",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/conceptReste/premium.js:14",
+   "text_de": "Import weekEinsaetze/sakraOf aus lib/woche.js.",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingMa/quellen.js:200",
+   "text_de": "Kraftstoff-Lohnabzüge des MA werden gelesen und als Faden 'Lohnabzug Kraftstoff' angezeigt (kette.js:273).",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingMa/quellen.js:144",
+   "text_de": "abschlussRepository.istGeschlossen(Monat) für die letzten 3 Monate (Monatsabschluss).",
+   "marke": "Lohn — D-LOHN"
+  }
+ ],
+ "katalog_alt": [
+  {
+   "id": "neue_baustelle",
+   "urteil": "identisch",
+   "durch": null,
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:73"
+  },
+  {
+   "id": "baustellenende",
+   "urteil": "identisch",
+   "durch": null,
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:74"
+  },
+  {
+   "id": "neueinstellung",
+   "urteil": "identisch",
+   "durch": null,
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:75"
+  },
+  {
+   "id": "nachweis_ablauf",
+   "urteil": "identisch",
+   "durch": null,
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:76"
+  },
+  {
+   "id": "abwesenheit_ersatz",
+   "urteil": "identisch",
+   "durch": null,
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:77"
+  },
+  {
+   "id": "ln_anforderung",
+   "urteil": "identisch",
+   "durch": null,
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:78"
+  }
+ ],
+ "schreibgesten": [
+  {
+   "id": "zwillingRegler.sollSetzen",
+   "beleg": "src/modules/zwillingRegler/components/StundenKette.jsx:135",
+   "schreibt": "Soll je Glied (stundenKetteLaden.sollSetzen → zwilling_leitstand_soll_setzen)",
+   "profil": "chefin",
+   "rechtZeile": "src/modules/zwillingRegler/components/StundenKette.jsx:246"
+  },
+  {
+   "id": "zwillingRegler.zeileSetzen",
+   "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:274",
+   "schreibt": "RPC zwilling_katalog_setzen (Profile einer Katalogzeile)",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:323"
+  },
+  {
+   "id": "zwillingRegler.vertretungSetzen",
+   "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:380",
+   "schreibt": "RPC zwilling_vertretung_setzen",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:195"
+  },
+  {
+   "id": "zwillingRegler.traegerSetzen",
+   "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:505",
+   "schreibt": "RPC zwilling_profil_traeger_setzen (traeger.js)",
+   "profil": "chefin",
+   "rechtZeile": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:485"
+  },
+  {
+   "id": "zwillingRegler.reglerSollSetzen",
+   "beleg": "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:94",
+   "schreibt": "RPC zwilling_regler_soll_setzen (objektiv ablauf_fristgerecht:<modell>)",
+   "profil": "chefin",
+   "rechtZeile": "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:53"
+  },
+  {
+   "id": "zwillingRegler.profilzielSollSetzen",
+   "beleg": "src/modules/zwillingRegler/eineSeite/sollZiele.js:93",
+   "schreibt": "RPC zwilling_profilziel_soll_setzen",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261213736100_zwilling_profilziel_soll.sql:1"
+  },
+  {
+   "id": "zwillingRegler.bedingungSollSetzen",
+   "beleg": "src/modules/zwillingRegler/eineSeite/sollZiele.js:95",
+   "schreibt": "zwilling_leitstand_soll_setzen (ziel bedingung:<key>)",
+   "profil": "chefin",
+   "rechtZeile": "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:85"
+  },
+  {
+   "id": "zwillingRegler.stoerungMelden",
+   "beleg": "src/modules/zwillingRegler/conceptReste/reglerReste.js:84",
+   "schreibt": "RPC zwilling_ereignis_melden → zwilling_fakten",
+   "profil": "buero",
+   "rechtZeile": "supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:31"
+  },
+  {
+   "id": "verwaltung.sicherheitsrisikoMelden",
+   "beleg": "src/modules/zwillingRegler/conceptReste/reglerReste.js:80",
+   "schreibt": "Alarm an GF (sicherheit.js)",
+   "profil": "buero",
+   "rechtZeile": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx:16"
+  },
+  {
+   "id": "tagesbericht.naturAlleTun",
+   "beleg": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:125",
+   "schreibt": "Netz-Vorschlag annehmen / leitungRepo.entscheiden ja",
+   "profil": "chefin",
+   "rechtZeile": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:32"
+  }
+ ],
+ "zweifel": [
+  "Profil 'buero' für zwilling_ereignis_melden: Recht aus zwilling_zustand_garde() abgeleitet, deren Profilliste nicht in diesem Lot gelesen wurde.",
+  "Die Soll-Regler (Glied, Profilziel, Bedingung, ablauf_fristgerecht) wirken in den Lot-04-Dateien nur auf Anzeige; ob ein Server-Cron sie liest, ist außerhalb dieses Lots zu prüfen.",
+  "Verbindungen 'höchstens Vorschlagen' steht als Text in VerbindungZeile.jsx; die Durchsetzung liegt in NetzVerbindungen.jsx (anderer Lot).",
+  "Die Regler-Matrix (reglerZiele.js) zeigt kein Autonomieniveau, obwohl der Kopfkommentar es fordert; EineSeite zeigt Stufen nur als Zählung und springt zum Reiter autonomie.",
+  "katalog_alt 'identisch' für die 6 START_ZIEL-Modelle beruht auf der Kopie in signale.js, nicht auf der Migration selbst.",
+  "Totzeit-Grenzen (24/72/48 h) und die 14-Tage-Frist der Kettenbrüche sind fest im Code, kein Regler."
+ ]
+}

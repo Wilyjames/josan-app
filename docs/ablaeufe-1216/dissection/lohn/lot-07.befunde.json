@@ -1,0 +1,1132 @@
+{
+ "lot": 7,
+ "ablaeufe": [
+  {
+   "id": "DL.lohnmonat.schreibversuchGeschlossen",
+   "titel_de": "Schreibversuch in einen geschlossenen Lohnmonat (Bestaetigung, Durchfuehrung, Zuweisung, Abwesenheit)",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Ein Konto schreibt state:conf2, state:durchfuehrung, zuweisungen oder state:antraege fuer eine Schicht bzw. Abwesenheit eines Monats, den lohnmonat_geschlossen als geschlossen meldet",
+    "beleg": "supabase/migrations/20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql:147"
+   },
+   "erkennung": {
+    "heute": "Trigger trg_17_lohn_monat_conf2_ds supabase/migrations/20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql:159, trg_17_lohn_monat_zuweisung supabase/migrations/20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql:206 (Funktion ohne Tiefen-Freipass supabase/migrations/20261118140500_lohn_monat_zuweisung_garde_induit.sql:21), trg_19z_lohn_monat_antraege supabase/migrations/20261118160000_lohn_monat_zu_antraege.sql:167",
+    "fehlt_de": "Die Garden werfen nur 42501 an den Schreiber; es entsteht kein Signal und keine Glocke an das Lohnbuero. Anschluss: bei Ablehnung ein Ereignis lohn_monat_zu_versuch (Monat, Quelle) in event_log schreiben, damit der Zwilling den Lohn informieren bzw. die Wiederoeffnung vorschlagen kann"
+   },
+   "signal": {
+    "name": "keines (nur Ausnahme 42501 'Monat ist abgeschlossen')",
+    "beleg": "supabase/migrations/20261118160000_lohn_monat_zu_antraege.sql:156"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohnmonat.sperreAuswerten",
+     "titel_de": "Schreibung gegen geschlossenen Monat pruefen und ablehnen",
+     "beleg": "supabase/migrations/20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql:147",
+     "schreibt": "nichts (Ablehnung 42501)",
+     "profil": "system",
+     "auch": [
+      "mitarbeiter",
+      "einsatzleiter",
+      "verwaltung"
+     ],
+     "rechtZeile": "supabase/migrations/20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql:123",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: die Ablehnung erreicht nur den Schreiber, niemand im Lohn wird informiert",
+      "2": "Regler ohne Wirkung: kein Vorschlag 'Monat wieder oeffnen' wird erzeugt",
+      "3": "Regler ohne Wirkung: keine Wiederoeffnung nach Ja",
+      "4": "Regler ohne Wirkung: kein selbststaendiges Wiederoeffnen; Paie-Deckel 1",
+      "5": "Regler ohne Wirkung: nicht verfuegbar"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql:122"
+     },
+     "schutz": "S.lohnmonat.zu"
+    },
+    {
+     "nr": 2,
+     "geste": "abschluss.monatOeffnen",
+     "titel_de": "Monat wieder oeffnen (menschlich, ausserhalb des Loses)",
+     "beleg": "src/modules/abschluss/repository.js:364",
+     "schreibt": "state:monatsabschluss / monatsabschluesse (ausserhalb des Loses)",
+     "profil": "lohn",
+     "auch": [],
+     "rechtZeile": "src/modules/abschluss/repository.js:364",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Hinweis aus der Garde",
+      "2": "Regler ohne Wirkung: kein Vorschlag",
+      "3": "Regler ohne Wirkung: kein Ja-Pfad aus der Garde",
+      "4": "Regler ohne Wirkung: Paie-Deckel",
+      "5": "Regler ohne Wirkung: nicht verfuegbar"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261118160000_lohn_monat_zu_antraege.sql:94"
+     },
+     "schutz": "S.lohnmonat.zu"
+    }
+   ],
+   "endSignal": {
+    "name": "keines",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.abschluss.monatOeffnen (D4 abschluss.monatOeffnen)",
+     "anschluss_de": "Ablehnung als Ereignis an das Lohnbuero melden (Stufe 1) und 'Monat wieder oeffnen' vorschlagen (Stufe 2/3); System-Schreiber (Zwilling) muessen dieselbe Garde durchlaufen"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohneinstellungen.versionAnlegen",
+   "titel_de": "Lohn-Einstellung als neue datierte Version anlegen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Der Lohnmanager speichert unter Lohn > Einstellungen eine neue Version (Schluessel, gueltig ab, Grund)",
+    "beleg": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:139"
+   },
+   "erkennung": {
+    "heute": "Garde-Trigger trg_17_lohneinstellungen_garde supabase/migrations/20261113433315_p49_lohneinstellungen.sql:195 und _neu supabase/migrations/20261113433315_p49_lohneinstellungen.sql:200",
+    "fehlt_de": "Kein Ereignis nach erfolgreicher Version (nur Schreibung der Kachel); fuer einen Zwilling waere ein Signal lohneinstellung_neu (ab Monat) noetig, damit Folgemonate neu gerechnet/geprueft werden"
+   },
+   "signal": {
+    "name": "keines",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.einstellungVersionAnlegen",
+     "titel_de": "Version anfuegen (nur anfuegen, nie aendern, nie in geschlossenen Monat)",
+     "beleg": "src/modules/lohn/einstellungen/repository.js:39",
+     "schreibt": "app_state state:lohneinstellungen",
+     "profil": "lohn",
+     "auch": [
+      "administrator",
+      "master"
+     ],
+     "rechtZeile": "supabase/migrations/20261113433315_p49_lohneinstellungen.sql:122",
+     "schirm": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:139",
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine Meldung des Zwillings",
+      "2": "Regler ohne Wirkung: kein Vorschlag einer Einstellung",
+      "3": "Regler ohne Wirkung: kein Ausfuehren nach Ja durch den Zwilling",
+      "4": "Regler ohne Wirkung: system/service_role passiert die Garde (z.112), aber kein Code schreibt autonom; Paie-Deckel 1",
+      "5": "Regler ohne Wirkung: nicht verfuegbar"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261113433315_p49_lohneinstellungen.sql:112"
+     },
+     "schutz": "S.lohneinstellungen.garde"
+    }
+   ],
+   "endSignal": {
+    "name": "keines",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Lohnberechnung der betroffenen Monate (src/lib/lohn.js)",
+     "anschluss_de": "nach neuer Version die offenen Monate ab gueltigAb als 'neu zu pruefen' markieren und dem Lohnbuero melden"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.zeitbefund.sakraMeldungFremd",
+   "titel_de": "Sakra meldet Praesenz/Ist am Zeitbefund eines Kollegen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Ein MA-Konto (Sakra der Schicht) schreibt state:zeitbefunde fuer einen Kollegen; nur ts, quellen.praesenz und quellen.ist duerfen sich aendern",
+    "beleg": "supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql:60"
+   },
+   "erkennung": {
+    "heute": "Trigger trg_15zb_lohn_zb_fremd supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql:116 (Schalter lohn:zb_fremd_schreiben_1118, Standard AUS)",
+    "fehlt_de": "Ablehnung (42501) erzeugt kein Signal; ein Versuch, Name/maId/Ort eines Kollegen zu aendern (Lohnverschiebung), sollte dem Lohn gemeldet werden"
+   },
+   "signal": {
+    "name": "keines (Lohn erfaehrt die Ist erst ueber zeitbefund.istSetzen-Glocke ausserhalb des Loses)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "zeitbefund.melden",
+     "titel_de": "Meldung des Sakra fuer einen Kollegen",
+     "beleg": "src/modules/zeitbefund/repository.js:357",
+     "schreibt": "app_state state:zeitbefunde (quellen.praesenz)",
+     "profil": "mitarbeiter",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql:103",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Zwilling meldet den Versuch",
+      "2": "Regler ohne Wirkung: kein Vorschlag",
+      "3": "Regler ohne Wirkung: kein Ja-Pfad",
+      "4": "Regler ohne Wirkung: nicht vorgesehen",
+      "5": "Regler ohne Wirkung: nicht verfuegbar"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql:81"
+     },
+     "schutz": "S.zeitbefund.fremd"
+    },
+    {
+     "nr": 2,
+     "geste": "zeitbefund.istSetzen",
+     "titel_de": "Ist-Zeit eines Kollegen durch den Sakra eintragen",
+     "beleg": "src/modules/zeitbefund/repository.js:484",
+     "schreibt": "app_state state:zeitbefunde (quellen.ist)",
+     "profil": "mitarbeiter",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql:60",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Zwilling",
+      "2": "Regler ohne Wirkung: kein Vorschlag",
+      "3": "Regler ohne Wirkung: kein Ja-Pfad",
+      "4": "Regler ohne Wirkung: nicht vorgesehen",
+      "5": "Regler ohne Wirkung: nicht verfuegbar"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql:81"
+     },
+     "schutz": "S.zeitbefund.fremd"
+    }
+   ],
+   "endSignal": {
+    "name": "keines",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "D4.zeitbefund.istFreigabe",
+     "anschluss_de": "die gemeldete Ist eines Kollegen loest die Freigabe-Glocke an lohn/lnb aus (heute ausserhalb des Loses, zeitbefund/repository.js)"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.statistik.lohnkostenJeBaustelle",
+   "titel_de": "Lohnkosten je Baustelle und Monat aus der Foto-Kachel lesen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Statistik-Schirm fragt fuer einen Monat die Lohnkosten je Baustelle ab (Foto state:lohnkosten wurde vorher beim Abschluss/Oeffnen abgelegt)",
+    "beleg": "src/modules/statistik/lohnkosten.js:415"
+   },
+   "erkennung": {
+    "heute": "RPC lohnkosten_je_baustelle supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:35 hinter Schalter statistik:lohnkosten_server supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:48",
+    "fehlt_de": "Kein Ereignis 'Foto abgelegt'; ein Zwilling koennte nach Monatsabschluss die Baustellen-Kosten melden"
+   },
+   "signal": {
+    "name": "keines",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "statistik.lohnkostenLesen",
+     "titel_de": "Summe je Baustelle (Cent) lesen, keine Person, kein Satz",
+     "beleg": "supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:79",
+     "schreibt": "nichts (Lesen)",
+     "profil": "statistiker",
+     "auch": [
+      "lohn",
+      "chefin"
+     ],
+     "rechtZeile": "supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:57",
+     "schirm": "src/modules/statistik/lohnkosten.js:415",
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine Meldung",
+      "2": "Regler ohne Wirkung: kein Vorschlag",
+      "3": "Regler ohne Wirkung: nichts auszufuehren",
+      "4": "Regler ohne Wirkung: nichts auszufuehren",
+      "5": "Regler ohne Wirkung: nicht verfuegbar"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:48"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keines",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "D4 abschluss.monatSchliessen (lohnkostenBeimAbschluss)",
+     "anschluss_de": "nach Abschluss die Kosten je Baustelle als Information (Stufe 1) an GF/Statistik melden"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.netz.monatsabschlussLohn",
+   "titel_de": "Netz-Ablauf Monatsabschluss Lohn (7 Schritte) mit Profil-Zuteilung und Paie-Deckel",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "netz_motor_ticken beobachtet Dossiers/Vorschlaege und oeffnet bzw. eskaliert die Schritte des Modells monatsabschluss_lohn",
+    "beleg": "supabase/migrations/20261207070500_netz_profil_teile.sql:779"
+   },
+   "erkennung": {
+    "heute": "netz_motor_ticken (Cron) supabase/migrations/20261207070500_netz_profil_teile.sql:779, Vorgang oeffnen supabase/migrations/20261202000520_netz_echt_alles.sql:718",
+    "fehlt_de": "Ohne Entscheidung netz:echt_alles_1202 wird ein Paie-Schritt gar nicht verfolgt (supabase/migrations/20261202000520_netz_echt_alles.sql:718)"
+   },
+   "signal": {
+    "name": "Dossier/Vorschlag des Netzes (tagesbericht_netz_vorschlaege)",
+    "beleg": "supabase/migrations/20261207070500_netz_profil_teile.sql:1128"
+   },
+   "schritte": [
+    {
+     "nr": 2,
+     "geste": "netz.monatsabschlussLohn.lnAbgleich",
+     "titel_de": "Schichtverfolgung und LN des Monats abgleichen",
+     "beleg": "supabase/migrations/20261207070500_netz_profil_teile.sql:97",
+     "schreibt": "netz_motor_aktionen / Aufgabe state:koordination",
+     "profil": "lnb",
+     "auch": [
+      "lohn"
+     ],
+     "rechtZeile": "supabase/migrations/20261207070500_netz_profil_teile.sql:97",
+     "schirm": null,
+     "stufen": {
+      "1": "Der Netz-Motor verfolgt den Schritt (LN-Abgleich) als Vorgang, nur unter der Entscheidung netz:echt_alles_1202; ohne sie wird ein Paie-Schritt gar nicht verfolgt",
+      "2": "Der Motor legt die Geste an und rejugiert beim Ausfuehren: Paie-Stufe 1 ergibt 'vorgeschlagen' (Leitung sieht den Vorschlag)",
+      "3": "Die Leitung sagt Ja (Entscheidung ausserhalb dieses Loses); netz_motor_ausfuehren mit p_wer ungleich motor fuehrt ohne Rejudikation aus",
+      "4": "Regler ohne Wirkung: Paie ist im Netz auf Stufe 1 gedeckelt (unter Entscheidung) bzw. 0 (ohne), ein Selbst-Ausfuehren mit Einspruch existiert fuer Lohn nicht",
+      "5": "Regler ohne Wirkung: kein Lernpfad fuer Paie-Schritte; Deckel 1 auch fuer Stufe-5-Kandidaten"
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261202000520_netz_echt_alles.sql:718",
+      "2": "supabase/migrations/20261207070500_netz_profil_teile.sql:1369",
+      "3": "supabase/migrations/20261207070500_netz_profil_teile.sql:1367",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "netzSteuerung",
+      "ebene": "schritt",
+      "beleg": "supabase/migrations/20261202000520_netz_echt_alles.sql:626"
+     },
+     "schutz": "S.netz.paieDeckel"
+    },
+    {
+     "nr": 3,
+     "geste": "netz.monatsabschlussLohn.tankAbzuege",
+     "titel_de": "Rueckzahlungen und Lohnabzuege aus Tank des Monats melden",
+     "beleg": "supabase/migrations/20261207070500_netz_profil_teile.sql:98",
+     "schreibt": "netz_motor_aktionen / Aufgabe",
+     "profil": "kraftstoff",
+     "auch": [
+      "lohn"
+     ],
+     "rechtZeile": "supabase/migrations/20261207070500_netz_profil_teile.sql:98",
+     "schirm": null,
+     "stufen": {
+      "1": "Der Netz-Motor verfolgt den Schritt (Tank-Abzuege) als Vorgang, nur unter der Entscheidung netz:echt_alles_1202; ohne sie wird ein Paie-Schritt gar nicht verfolgt",
+      "2": "Der Motor legt die Geste an und rejugiert beim Ausfuehren: Paie-Stufe 1 ergibt 'vorgeschlagen' (Leitung sieht den Vorschlag)",
+      "3": "Die Leitung sagt Ja (Entscheidung ausserhalb dieses Loses); netz_motor_ausfuehren mit p_wer ungleich motor fuehrt ohne Rejudikation aus",
+      "4": "Regler ohne Wirkung: Paie ist im Netz auf Stufe 1 gedeckelt (unter Entscheidung) bzw. 0 (ohne), ein Selbst-Ausfuehren mit Einspruch existiert fuer Lohn nicht",
+      "5": "Regler ohne Wirkung: kein Lernpfad fuer Paie-Schritte; Deckel 1 auch fuer Stufe-5-Kandidaten"
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261202000520_netz_echt_alles.sql:718",
+      "2": "supabase/migrations/20261207070500_netz_profil_teile.sql:1369",
+      "3": "supabase/migrations/20261207070500_netz_profil_teile.sql:1367",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "netzSteuerung",
+      "ebene": "schritt",
+      "beleg": "supabase/migrations/20261202000520_netz_echt_alles.sql:626"
+     },
+     "schutz": "S.netz.paieDeckel"
+    },
+    {
+     "nr": 6,
+     "geste": "netz.monatsabschlussLohn.lohnzahlungen",
+     "titel_de": "Kontofuehrung: Lohnzahlungen anweisen und abgleichen",
+     "beleg": "supabase/migrations/20261207070500_netz_profil_teile.sql:99",
+     "schreibt": "netz_motor_aktionen / Aufgabe",
+     "profil": "master",
+     "auch": [
+      "lohn"
+     ],
+     "rechtZeile": "supabase/migrations/20261207070500_netz_profil_teile.sql:99",
+     "schirm": null,
+     "stufen": {
+      "1": "Der Netz-Motor verfolgt den Schritt (Lohnzahlungen) als Vorgang, nur unter der Entscheidung netz:echt_alles_1202; ohne sie wird ein Paie-Schritt gar nicht verfolgt",
+      "2": "Der Motor legt die Geste an und rejugiert beim Ausfuehren: Paie-Stufe 1 ergibt 'vorgeschlagen' (Leitung sieht den Vorschlag)",
+      "3": "Die Leitung sagt Ja (Entscheidung ausserhalb dieses Loses); netz_motor_ausfuehren mit p_wer ungleich motor fuehrt ohne Rejudikation aus",
+      "4": "Regler ohne Wirkung: Paie ist im Netz auf Stufe 1 gedeckelt (unter Entscheidung) bzw. 0 (ohne), ein Selbst-Ausfuehren mit Einspruch existiert fuer Lohn nicht",
+      "5": "Regler ohne Wirkung: kein Lernpfad fuer Paie-Schritte; Deckel 1 auch fuer Stufe-5-Kandidaten"
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261202000520_netz_echt_alles.sql:718",
+      "2": "supabase/migrations/20261207070500_netz_profil_teile.sql:1369",
+      "3": "supabase/migrations/20261207070500_netz_profil_teile.sql:1367",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "netzSteuerung",
+      "ebene": "schritt",
+      "beleg": "supabase/migrations/20261202000520_netz_echt_alles.sql:626"
+     },
+     "schutz": "S.netz.paieDeckel"
+    },
+    {
+     "nr": 7,
+     "geste": "netz.monatsabschlussLohn.lohnjournal",
+     "titel_de": "Steuerberater: Lohnjournal uebermitteln",
+     "beleg": "supabase/migrations/20261207070500_netz_profil_teile.sql:100",
+     "schreibt": "netz_motor_aktionen / Aufgabe",
+     "profil": "verwaltung",
+     "auch": [
+      "lohn"
+     ],
+     "rechtZeile": "supabase/migrations/20261207070500_netz_profil_teile.sql:100",
+     "schirm": null,
+     "stufen": {
+      "1": "Der Netz-Motor verfolgt den Schritt (Lohnjournal) als Vorgang, nur unter der Entscheidung netz:echt_alles_1202; ohne sie wird ein Paie-Schritt gar nicht verfolgt",
+      "2": "Der Motor legt die Geste an und rejugiert beim Ausfuehren: Paie-Stufe 1 ergibt 'vorgeschlagen' (Leitung sieht den Vorschlag)",
+      "3": "Die Leitung sagt Ja (Entscheidung ausserhalb dieses Loses); netz_motor_ausfuehren mit p_wer ungleich motor fuehrt ohne Rejudikation aus",
+      "4": "Regler ohne Wirkung: Paie ist im Netz auf Stufe 1 gedeckelt (unter Entscheidung) bzw. 0 (ohne), ein Selbst-Ausfuehren mit Einspruch existiert fuer Lohn nicht",
+      "5": "Regler ohne Wirkung: kein Lernpfad fuer Paie-Schritte; Deckel 1 auch fuer Stufe-5-Kandidaten"
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261202000520_netz_echt_alles.sql:718",
+      "2": "supabase/migrations/20261207070500_netz_profil_teile.sql:1369",
+      "3": "supabase/migrations/20261207070500_netz_profil_teile.sql:1367",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "netzSteuerung",
+      "ebene": "schritt",
+      "beleg": "supabase/migrations/20261202000520_netz_echt_alles.sql:626"
+     },
+     "schutz": "S.netz.paieDeckel"
+    }
+   ],
+   "endSignal": {
+    "name": "Vorgang geschlossen (netz_motor_vorgaenge.stand)",
+    "beleg": "supabase/migrations/20261207070500_netz_profil_teile.sql:1398"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohnmonat.schreibversuchGeschlossen",
+     "anschluss_de": "der Abschluss des Netz-Ablaufs sollte mit dem echten Lohnmonat-Abschluss (lohnmonat_geschlossen) verknuepft werden; heute keine Kopplung im Los"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "ein_regler",
+    "beleg": "supabase/migrations/20261202000520_netz_echt_alles.sql:626"
+   },
+   "katalog_alt": [
+    "monatsabschluss_lohn"
+   ]
+  },
+  {
+   "id": "DL.netz.vorschuss",
+   "titel_de": "Netz-Ablauf Vorschuss (beantragen, auszahlen, verrechnen) und Messung der 2-Werktage-Frist",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Ein Mitarbeiter stellt einen Vorschuss-Antrag (state:sonstige_antraege typ vorschuss)",
+    "beleg": "supabase/migrations/20261213630900_zwilling_messung_vorschuss.sql:24"
+   },
+   "erkennung": {
+    "heute": "Messung zwilling_messung_q_vorschuss supabase/migrations/20261213630900_zwilling_messung_vorschuss.sql:10 (offene Antraege mit Datum) und Netz-Motor fuer das Modell vorschuss",
+    "fehlt_de": "Die Messung liest nur; die Frist von 2 Werktagen wird erst am Schirm beurteilt, es gibt kein Server-Signal 'Vorschuss ueberfaellig'"
+   },
+   "signal": {
+    "name": "Messung lohn:vorschuss_2t (Leitstand, ausserhalb des Loses)",
+    "beleg": "supabase/migrations/20261213630900_zwilling_messung_vorschuss.sql:28"
+   },
+   "schritte": [
+    {
+     "nr": 2,
+     "geste": "netz.vorschuss.auszahlen",
+     "titel_de": "Kontofuehrung: Vorschuss auszahlen und erfassen",
+     "beleg": "supabase/migrations/20261207070500_netz_profil_teile.sql:104",
+     "schreibt": "netz_motor_aktionen / Aufgabe",
+     "profil": "master",
+     "auch": [
+      "lohn"
+     ],
+     "rechtZeile": "supabase/migrations/20261208000500_netz_teile_lohn_darf_audit.sql:48",
+     "schirm": null,
+     "stufen": {
+      "1": "Der Netz-Motor verfolgt den Schritt (Vorschuss auszahlen) als Vorgang, nur unter der Entscheidung netz:echt_alles_1202; ohne sie wird ein Paie-Schritt gar nicht verfolgt",
+      "2": "Der Motor legt die Geste an und rejugiert beim Ausfuehren: Paie-Stufe 1 ergibt 'vorgeschlagen' (Leitung sieht den Vorschlag)",
+      "3": "Die Leitung sagt Ja (Entscheidung ausserhalb dieses Loses); netz_motor_ausfuehren mit p_wer ungleich motor fuehrt ohne Rejudikation aus",
+      "4": "Regler ohne Wirkung: Paie ist im Netz auf Stufe 1 gedeckelt (unter Entscheidung) bzw. 0 (ohne), ein Selbst-Ausfuehren mit Einspruch existiert fuer Lohn nicht",
+      "5": "Regler ohne Wirkung: kein Lernpfad fuer Paie-Schritte; Deckel 1 auch fuer Stufe-5-Kandidaten"
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261202000520_netz_echt_alles.sql:718",
+      "2": "supabase/migrations/20261207070500_netz_profil_teile.sql:1369",
+      "3": "supabase/migrations/20261207070500_netz_profil_teile.sql:1367",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "netzSteuerung",
+      "ebene": "schritt",
+      "beleg": "supabase/migrations/20261202000520_netz_echt_alles.sql:626"
+     },
+     "schutz": "S.netz.paieDeckel"
+    },
+    {
+     "nr": 1,
+     "geste": "zwilling.messungVorschuss",
+     "titel_de": "Offene Vorschuss-Antraege zaehlen (ohne Betrag, ohne Person)",
+     "beleg": "supabase/migrations/20261213630900_zwilling_messung_vorschuss.sql:28",
+     "schreibt": "nichts (Lesen)",
+     "profil": "lohn",
+     "auch": [
+      "chefin"
+     ],
+     "rechtZeile": "supabase/migrations/20261213630900_zwilling_messung_vorschuss.sql:16",
+     "schirm": null,
+     "stufen": {
+      "1": "Der Zwilling zeigt GF/Lohnbuero die offenen Vorschuss-Antraege mit Datum (Messung)",
+      "2": "Regler ohne Wirkung: kein Vorschlag zur Entscheidung aus der Messung",
+      "3": "Regler ohne Wirkung: kein Ja-Pfad aus der Messung",
+      "4": "Regler ohne Wirkung: Paie-Deckel 1",
+      "5": "Regler ohne Wirkung: nicht verfuegbar"
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261213630900_zwilling_messung_vorschuss.sql:28",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261213630900_zwilling_messung_vorschuss.sql:16"
+     },
+     "schutz": "S.netz.paieDeckel"
+    }
+   ],
+   "endSignal": {
+    "name": "keines im Los (Abzug im Lohn: antraege.vorschussAbziehen, D4)",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "D4.antraege.vorschuss / antraege.vorschussAbziehen",
+     "anschluss_de": "nach Auszahlung (Schritt 2) den Lohnabzug als Vorschlag an das Lohnbuero (Schritt 3, personal_lohn) koppeln"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "ein_regler",
+    "beleg": "supabase/migrations/20261202000520_netz_echt_alles.sql:626"
+   },
+   "katalog_alt": [
+    "vorschuss"
+   ]
+  },
+  {
+   "id": "DL.netz.lohnSchrittZuteilen",
+   "titel_de": "Lohn-Schritte eines Ablaufmodells einem Profil oder parallelen Teilen zuweisen (Garde 'was zum Lohn geht, bleibt beim Lohn')",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Die Leitung speichert ein Ablaufmodell mit profil/teile oder uebernimmt die Verteilung",
+    "beleg": "supabase/migrations/20261207070500_netz_profil_teile.sql:520"
+   },
+   "erkennung": {
+    "heute": "tagesbericht_ablauf_schreiben supabase/migrations/20261207070500_netz_profil_teile.sql:431 mit netz_profil_pruefen supabase/migrations/20261207070500_netz_profil_teile.sql:135 und netz_teile_pruefen supabase/migrations/20261207070500_netz_profil_teile.sql:286; netz_verteilung_uebernehmen supabase/migrations/20261204200500_netz_verteilung.sql:426",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keines",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "netz.ablaufSchreiben",
+     "titel_de": "Modell mit Profil/Teilen speichern, Lohn-Schritte nur an lohn oder freigegebene Ausnahmen",
+     "beleg": "supabase/migrations/20261207070500_netz_profil_teile.sql:431",
+     "schreibt": "tagesbericht_ablaeufe",
+     "profil": "chefin",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261207070500_netz_profil_teile.sql:455",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: der Zwilling schreibt keine Modelle",
+      "2": "Regler ohne Wirkung: kein Vorschlag aus dem Los",
+      "3": "Regler ohne Wirkung: kein Ja-Pfad aus dem Los",
+      "4": "Regler ohne Wirkung: Paie-Schutz und Leitung-only",
+      "5": "Regler ohne Wirkung: nicht verfuegbar"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261207070500_netz_profil_teile.sql:455"
+     },
+     "schutz": "S.netz.lohnBleibtLohn"
+    },
+    {
+     "nr": 2,
+     "geste": "netz.verteilungUebernehmen",
+     "titel_de": "Verteilung uebernehmen (geschlossene Liste, Simulation Pflicht), Lohn gesperrt",
+     "beleg": "supabase/migrations/20261204200500_netz_verteilung.sql:426",
+     "schreibt": "tagesbericht_ablaeufe, tagesbericht_themen, tagesbericht_zuordnungen, netz_schutz_klassen, netz_verteilung_versionen",
+     "profil": "chefin",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261204200500_netz_verteilung.sql:85",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine Meldung",
+      "2": "Der Zwilling simuliert (p_ergebnis Pflicht), die Leitung sieht gesperrte Lohn-Elemente",
+      "3": "Die Leitung uebernimmt nach Simulation (Ja); Lohn-Elemente werden mit 22023 abgelehnt",
+      "4": "Regler ohne Wirkung: Der Zwilling schreibt nie selbst (Kopf z.8, Leitung-only)",
+      "5": "Regler ohne Wirkung: nicht verfuegbar"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": "supabase/migrations/20261204200500_netz_verteilung.sql:483",
+      "3": "supabase/migrations/20261204200500_netz_verteilung.sql:499",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261204200500_netz_verteilung.sql:82"
+     },
+     "schutz": "S.netz.lohnBleibtLohn"
+    }
+   ],
+   "endSignal": {
+    "name": "netz_verteilung_versionen (art anwenden)",
+    "beleg": "supabase/migrations/20261204200500_netz_verteilung.sql:580"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.netz.monatsabschlussLohn / DL.netz.vorschuss",
+     "anschluss_de": "die Profil-Zuteilung bestimmt die Empfaenger der Paie-Schritte (netz_profil_empfaenger/netz_teile_empfaenger)"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "monatsabschluss_lohn",
+    "vorschuss",
+    "urlaub_antrag",
+    "neueinstellung",
+    "austritt",
+    "projekt_controlling"
+   ]
+  },
+  {
+   "id": "DL.tagesbericht.lohnSignalZuteilen",
+   "titel_de": "Paie-Signal (abwesenheit_offen, lohn_abrechnung_ungesehen, lohn_ist_abweichung, monat_nicht_abschliessbar) einer Buero-Funktion im Wochenvorrat zuteilen",
+   "ereignis": {
+    "art": "signal",
+    "text_de": "Eine Entscheidungsregel der Paie feuert (Codes aus src/lib/entscheidungen.js)",
+    "beleg": "supabase/migrations/20261125210000_tagesbericht_vorrat.sql:108"
+   },
+   "erkennung": {
+    "heute": "tagesbericht_vorrat_ist_lohn supabase/migrations/20261125210000_tagesbericht_vorrat.sql:127",
+    "fehlt_de": "Paie-Signale werden absichtlich nie im Wochenvorrat einer Buero-Funktion gezeigt (Deckel 0); ein Lohn-eigener Vorrat fehlt"
+   },
+   "signal": {
+    "name": "abwesenheit_offen | lohn_abrechnung_ungesehen | lohn_ist_abweichung | monat_nicht_abschliessbar",
+    "beleg": "supabase/migrations/20261125210000_tagesbericht_vorrat.sql:108"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "tagesbericht.signalSetzen",
+     "titel_de": "Signal einer Funktion/Aufgabe zuordnen (op signal) - fuer Paie verweigert",
+     "beleg": "supabase/migrations/20261125210000_tagesbericht_vorrat.sql:209",
+     "schreibt": "tagesbericht_signale (fuer Paie nie)",
+     "profil": "chefin",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261125210000_tagesbericht_vorrat.sql:268",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: Paie-Signal erscheint nie im Wochenvorrat (Filter z.559)",
+      "2": "Regler ohne Wirkung: kein Vorschlag",
+      "3": "Regler ohne Wirkung: die Leitung kann es nicht einmal von Hand zuordnen (22023)",
+      "4": "Regler ohne Wirkung: Deckel 0",
+      "5": "Regler ohne Wirkung: nicht verfuegbar"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261125210000_tagesbericht_vorrat.sql:202"
+     },
+     "schutz": "S.tagesbericht.lohnNieImVorrat"
+    }
+   ],
+   "endSignal": {
+    "name": "keines",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Lohnbuero (Profil lohn)",
+     "anschluss_de": "eigener Lohn-Vorrat: die vier Paie-Codes an den Traeger der Funktion personal_lohn statt sie ganz auszublenden; Zwilling-Deckel 2 fuer diese Anker existiert bereits ausserhalb des Loses (20261214120200_autopilot_autonomie.sql:113)"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.verwaltung.mitarbeiterUmbenennenLohnspur",
+   "titel_de": "Mitarbeiter umbenennen trotz Paie-Garden des geschlossenen Monats",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Die Verwaltung benennt einen MA um; die RPC kopiert Namenskarten (conf2, durchfuehrung, zeitbefunde, lohnfreigabe) und ersetzt den Namen in state:antraege",
+    "beleg": "supabase/migrations/20261128250000_lohn_umbenennen_mois_clos_empreinte.sql:76"
+   },
+   "erkennung": {
+    "heute": "Greffe in mitarbeiter_umbenennen (md5-Marke josan.umbenennen_lohn) supabase/migrations/20261128250000_lohn_umbenennen_mois_clos_empreinte.sql:78 und vier Garden supabase/migrations/20261128250000_lohn_umbenennen_mois_clos_empreinte.sql:85",
+    "fehlt_de": "Keine Lohn-Meldung, dass Namensschluessel in geschlossenen Monaten umgeschrieben wurden"
+   },
+   "signal": {
+    "name": "keines",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "verwaltung.mitarbeiterUmbenennen",
+     "titel_de": "Umbenennung mit Empreinte durch die Paie-Garden lassen",
+     "beleg": "supabase/migrations/20261128250000_lohn_umbenennen_mois_clos_empreinte.sql:78",
+     "schreibt": "app_state Namenskarten und state:antraege",
+     "profil": "verwaltung",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261128250000_lohn_umbenennen_mois_clos_empreinte.sql:76",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine Meldung an Lohn",
+      "2": "Regler ohne Wirkung: kein Vorschlag",
+      "3": "Regler ohne Wirkung: kein Ja-Pfad",
+      "4": "Regler ohne Wirkung: Paie-Deckel",
+      "5": "Regler ohne Wirkung: nicht verfuegbar"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261128250000_lohn_umbenennen_mois_clos_empreinte.sql:43"
+     },
+     "schutz": "S.lohnmonat.zu"
+    }
+   ],
+   "endSignal": {
+    "name": "keines",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Lohnbuero",
+     "anschluss_de": "nach Umbenennung mit Treffern in geschlossenen Monaten das Lohnbuero informieren (Stufe 1)"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "id": "netz.stufen_standard.paie",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "netzSteuerung stufen_standard / stufe_max 3 (Entscheidung netz:echt_alles_1202)",
+   "beleg": "supabase/migrations/20261202000520_netz_echt_alles.sql:626",
+   "anschluss_de": "Ein Netz-Niveau 2 oder 3 fuer einen Paie-Schritt wird gelesen und auf 1 gekappt (ohne Entscheidung auf 0). Fuer Lohn-Autonomie muesste ein eigener Paie-Regler (Default 1) den Deckel ersetzen."
+  },
+  {
+   "id": "netz.zurueck.paie1",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "netzSteuerung Rueckkehr (netz_steuerung_zurueck)",
+   "beleg": "supabase/migrations/20261202000520_netz_echt_alles.sql:787",
+   "anschluss_de": "Beim Zuruecksetzen wird eine Paie-Zeile hart auf 0 geplant (auch z.797), obwohl unter der Entscheidung 1 erlaubt ist: eine zuvor gesetzte Paie-Stufe 1 geht verloren. Anschluss: denselben Deckel wie netz_motor_stufe verwenden."
+  },
+  {
+   "id": "zwilling_autonomie.lohn.garden",
+   "art": "nie_gelesen",
+   "regler": "Regler / zwilling_autonomie_setzen / autopilot_stufen_lesen",
+   "beleg": "supabase/migrations/20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql:122",
+   "anschluss_de": "Keine Garde und keine Funktion dieses Loses liest ein Autonomie-Niveau; sie lesen nur read_from-Schalter. Ein Lohn-Niveau im Regler hat auf Monatssperre, Lohneinstellungen, Zeitbefund-Garden und Wochenvorrat keine Wirkung."
+  },
+  {
+   "id": "netz.paie_schritt_1204.ohne_T0",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "read_from netz:paie_schritt_1204",
+   "beleg": "supabase/migrations/20261204200300_netz_paie_schritt.sql:77",
+   "anschluss_de": "Schalter wirkt nur mit netz:geld_stufe1_1204 und der Entscheidung 02.12; allein eingeschaltet bleibt die Paie-Einstufung je Ablauf."
+  }
+ ],
+ "schutz": [
+  {
+   "id": "S.lohnmonat.zu",
+   "art": "garde_monat_zu",
+   "deckel": 0,
+   "beleg": "supabase/migrations/20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql:147",
+   "text_de": "Bestaetigung/Durchfuehrung/Zuweisung/Abwesenheit eines geschlossenen Lohnmonats: 42501 (Schalter lohn:monat_zu_conf2_durchfuehrung_1118, lohn:monat_zu_antraege_1118, Standard AUS). Weitere Zeilen: supabase/migrations/20261118140500_lohn_monat_zuweisung_garde_induit.sql:50, supabase/migrations/20261118160000_lohn_monat_zu_antraege.sql:155. System/service_role passiert (supabase/migrations/20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql:123, supabase/migrations/20261118160000_lohn_monat_zu_antraege.sql:95). Stufe 1-5: der Zwilling tut nichts; als system koennte er die Sperre umgehen.",
+   "als_regler_de": "Regler 'Lohnmonat-Sperre' je Bereich: Default = heute (Ablehnung, Deckel 0); Stufe 1 = Ablehnung als Ereignis an Lohn melden; Stufe 2/3 = 'Monat wieder oeffnen' vorschlagen/nach Ja; der system-Freipass muss fuer Zwilling-Schreibungen entfallen."
+  },
+  {
+   "id": "S.lohneinstellungen.garde",
+   "art": "garde_1",
+   "deckel": 1,
+   "beleg": "supabase/migrations/20261113433315_p49_lohneinstellungen.sql:122",
+   "text_de": "Nur Recht lohn.einstellungen_pflegen (lohn, administrator; master per Ausnahme) darf Versionen anfuegen; nie aendern (supabase/migrations/20261113433315_p49_lohneinstellungen.sql:151), nie in geschlossenem Monat (supabase/migrations/20261113433315_p49_lohneinstellungen.sql:163). Ohne JWT/service_role passiert alles (supabase/migrations/20261113433315_p49_lohneinstellungen.sql:112).",
+   "als_regler_de": "Default = heute (nur Mensch mit Recht); hoehere Stufen nur als Vorschlag einer Version mit Grund, Ausfuehrung nach Ja des Lohnmanagers; der leere-JWT-Freipass waere fuer den Zwilling zu schliessen."
+  },
+  {
+   "id": "S.zeitbefund.fremd",
+   "art": "garde_ma",
+   "deckel": 0,
+   "beleg": "supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql:105",
+   "text_de": "MA darf am Zeitbefund eines Kollegen nur die Meldung (ts, quellen.praesenz, quellen.ist) aendern; sonst 42501 (Schalter lohn:zb_fremd_schreiben_1118, AUS).",
+   "als_regler_de": "kein Autonomie-Regler sinnvoll (Rechtsgrenze MA); Default = heute; Stufe 1 = Versuch an Lohn melden."
+  },
+  {
+   "id": "S.zeitbefund.sakraSicht",
+   "art": "datenschutz",
+   "deckel": 0,
+   "beleg": "supabase/migrations/20261118150200_lohn_sakra_zb_korrektur.sql:42",
+   "text_de": "MA sieht nur eigene Zeitbefunde ganz, Team nur reduziert und nur als Sakra (150/175) (supabase/migrations/20261119130000_zb_team_nur_sakra_schalter.sql:30); Identitaet per maId unter lohn:zb_ma_id_1118 (supabase/migrations/20261118150300_lohn_sakra_zb_ma_id.sql:130).",
+   "als_regler_de": "Lese-Schutz, kein Autonomie-Regler; bleibt fest."
+  },
+  {
+   "id": "S.tagesbericht.lohnNieImVorrat",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "supabase/migrations/20261125210000_tagesbericht_vorrat.sql:209",
+   "text_de": "Paie-Signale (4 Codes z.108 + Wortteile z.120) werden nie einem Buero-Traeger im Wochenvorrat zugeteilt, auch nicht von der Leitung (22023) und beim Lesen herausgefiltert (supabase/migrations/20261125210000_tagesbericht_vorrat.sql:559). Wird auch von Fuhrpark- und Material-Ticks genutzt (D5bis).",
+   "als_regler_de": "Regler 'Paie-Signale im Vorrat': Default 0 = heute; Stufe 1 = nur an Funktion personal_lohn anzeigen; hoehere Stufen nicht sinnvoll ohne Lohn-Entscheidung."
+  },
+  {
+   "id": "S.netz.paieDeckel",
+   "art": "lohn_1",
+   "deckel": 1,
+   "beleg": "supabase/migrations/20261202000520_netz_echt_alles.sql:626",
+   "text_de": "Im Netz-Motor ist Paie unter der Entscheidung 02.12 auf Stufe 1 (Vorschlag), sonst 0; Trigger (supabase/migrations/20261202000520_netz_echt_alles.sql:651), Setzen (supabase/migrations/20261202000520_netz_echt_alles.sql:684) und Vorgang-Oeffnen (supabase/migrations/20261202000520_netz_echt_alles.sql:718) folgen; Motor rejugiert beim Ausfuehren (supabase/migrations/20261207070500_netz_profil_teile.sql:1369). Erkennung ueber Woerter/Klassen (supabase/migrations/20261202000520_netz_echt_alles.sql:520, supabase/migrations/20261202000530_netz_echt_alles_woerter.sql:48, supabase/migrations/20261204200300_netz_paie_schritt.sql:238).",
+   "als_regler_de": "Regler 'Paie im Netz' je Schritt: Default 1 (heute unter Entscheidung); Stufe 3 (Ja) wirkt schon; Stufe 4 nur fuer Lohn-Schritte ohne Geldfluss nach eigener Entscheidung der Chefin, ueber netz_motor_stufen_schutz zu oeffnen."
+  },
+  {
+   "id": "S.netz.zurueckPaie0",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "supabase/migrations/20261202000520_netz_echt_alles.sql:787",
+   "text_de": "netz_steuerung_zurueck plant Paie-Zeilen auf 0 (auch supabase/migrations/20261202000520_netz_echt_alles.sql:797), unabhaengig von der Entscheidung.",
+   "als_regler_de": "an den Paie-Regler (Default 1) koppeln statt fester 0."
+  },
+  {
+   "id": "S.netz.lohnBleibtLohn",
+   "art": "garde_zuteilung",
+   "deckel": 0,
+   "beleg": "supabase/migrations/20261207070500_netz_profil_teile.sql:135",
+   "text_de": "Lohn-Schritte nur an Profil lohn oder an die geschlossene Ausnahmeliste (supabase/migrations/20261207070500_netz_profil_teile.sql:95, erweitert supabase/migrations/20261208000500_netz_teile_lohn_darf_audit.sql:52); Verteilung sperrt Lohn-Elemente (supabase/migrations/20261204200500_netz_verteilung.sql:238, supabase/migrations/20261204200500_netz_verteilung.sql:499, Gurt supabase/migrations/20261204200500_netz_verteilung.sql:558). Erste Fassung nach Position: supabase/migrations/20261206120500_netz_profil_empfang.sql:121.",
+   "als_regler_de": "kein Niveau-Regler, sondern Zuteilungsliste; Default = heutige Liste; Erweiterung nur durch Entscheidung der Chefin (neue Migrationszeile)."
+  },
+  {
+   "id": "S.netz.zwillingPaieBlind",
+   "art": "lohn_blind",
+   "deckel": 0,
+   "beleg": "supabase/migrations/20261202000520_netz_echt_alles.sql:916",
+   "text_de": "Die Rohdaten fuer den Zwilling (netz_zwilling_verlauf_roh) liefern Paie nur als Zaehler, nie als Zeilen: der Zwilling kann Paie-Schritte nicht simulieren oder lernen.",
+   "als_regler_de": "Regler 'Zwilling sieht Paie': Default aus (heute); fuer Stufe 5 waere eine pseudonymisierte Paie-Spur noetig."
+  }
+ ],
+ "einstiege": [
+  {
+   "quelle": "D5bis",
+   "eintrag": "fuhrpark_tuev_server_tick.sql:186 tagesbericht_vorrat_ist_lohn(typ) im Ruhe-Calcul",
+   "ablauf": "DL.tagesbericht.lohnSignalZuteilen",
+   "beleg": "supabase/migrations/20261125210000_tagesbericht_vorrat.sql:127"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "material_rueckgabe_server.sql:405 tagesbericht_vorrat_ist_lohn(typ) im Material-Ruhe-Calcul",
+   "ablauf": "DL.tagesbericht.lohnSignalZuteilen",
+   "beleg": "supabase/migrations/20261125210000_tagesbericht_vorrat.sql:127"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "D4.zeitbefund.lohnAbrechnung: Anker lohn_ist_abweichung, lohn_abrechnung_ungesehen (Deckel 2)",
+   "ablauf": "DL.tagesbericht.lohnSignalZuteilen",
+   "beleg": "supabase/migrations/20261125210000_tagesbericht_vorrat.sql:108"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "lohnkostenAblegen (statistik, Ablage Lohnkosten beim Oeffnen)",
+   "ablauf": "DL.statistik.lohnkostenJeBaustelle",
+   "beleg": "supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:62"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "lohnkostenBeimAbschluss (abschluss, Foto der Lohnkosten je Baustelle)",
+   "ablauf": "DL.statistik.lohnkostenJeBaustelle",
+   "beleg": "supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:75"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "abschluss.monatSchliessen / monatOeffnen (lohn_monat_geschlossen)",
+   "ablauf": "DL.lohnmonat.schreibversuchGeschlossen",
+   "beleg": "supabase/migrations/20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql:147"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "zeitbefund.istSetzen (Glocke ist_nach_abrechnung)",
+   "ablauf": "DL.zeitbefund.sakraMeldungFremd",
+   "beleg": "supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql:60"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "D4.antraege.vorschuss / antraege.antragStellen (Vorschuss beantragen)",
+   "ablauf": "DL.netz.vorschuss",
+   "beleg": "supabase/migrations/20261213630900_zwilling_messung_vorschuss.sql:24"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "vorschuss verdikt=ersetzt (Antrag in antraege, Verrechnung in der Paie offen)",
+   "ablauf": "DL.netz.vorschuss",
+   "beleg": "supabase/migrations/20261207070500_netz_profil_teile.sql:104"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "leitstand/ziele.js:211 Quelle vorschuss fuer lohn:vorschuss_2t",
+   "ablauf": "DL.netz.vorschuss",
+   "beleg": "supabase/migrations/20261213630900_zwilling_messung_vorschuss.sql:28"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "q1Konzept/aktoren.js:40 ZIEL_HEBEL lohn:* (Monat schliessen, Vorschuss vom Lohn abziehen)",
+   "ablauf": "DL.netz.monatsabschlussLohn",
+   "beleg": "supabase/migrations/20261207070500_netz_profil_teile.sql:99"
+  }
+ ],
+ "katalog_alt": [
+  {
+   "id": "monatsabschluss_lohn",
+   "urteil": "identisch",
+   "durch": "DL.netz.monatsabschlussLohn",
+   "beleg": "supabase/migrations/20261207070500_netz_profil_teile.sql:97"
+  },
+  {
+   "id": "vorschuss",
+   "urteil": "identisch",
+   "durch": "DL.netz.vorschuss",
+   "beleg": "supabase/migrations/20261207070500_netz_profil_teile.sql:104"
+  }
+ ],
+ "schreibgesten": [
+  {
+   "id": "lohn.einstellungVersionAnlegen",
+   "beleg": "src/modules/lohn/einstellungen/repository.js:39",
+   "schreibt": "app_state state:lohneinstellungen",
+   "profil": "lohn",
+   "rechtZeile": "supabase/migrations/20261113433315_p49_lohneinstellungen.sql:122"
+  },
+  {
+   "id": "zeitbefund.melden",
+   "beleg": "src/modules/zeitbefund/repository.js:357",
+   "schreibt": "app_state state:zeitbefunde (fremd: nur Meldung)",
+   "profil": "mitarbeiter",
+   "rechtZeile": "supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql:103"
+  },
+  {
+   "id": "zeitbefund.istSetzen",
+   "beleg": "src/modules/zeitbefund/repository.js:484",
+   "schreibt": "app_state state:zeitbefunde (quellen.ist)",
+   "profil": "mitarbeiter",
+   "rechtZeile": "supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql:60"
+  },
+  {
+   "id": "verwaltung.mitarbeiterUmbenennen",
+   "beleg": "supabase/migrations/20261128250000_lohn_umbenennen_mois_clos_empreinte.sql:78",
+   "schreibt": "app_state Namenskarten, state:antraege",
+   "profil": "verwaltung",
+   "rechtZeile": "supabase/migrations/20261128250000_lohn_umbenennen_mois_clos_empreinte.sql:76"
+  },
+  {
+   "id": "netz.ablaufSchreiben",
+   "beleg": "supabase/migrations/20261207070500_netz_profil_teile.sql:431",
+   "schreibt": "tagesbericht_ablaeufe",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261207070500_netz_profil_teile.sql:455"
+  },
+  {
+   "id": "netz.stufeSetzen",
+   "beleg": "supabase/migrations/20261202000520_netz_echt_alles.sql:663",
+   "schreibt": "netz_motor_stufen",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261202000520_netz_echt_alles.sql:671"
+  },
+  {
+   "id": "netz.verteilungUebernehmen",
+   "beleg": "supabase/migrations/20261204200500_netz_verteilung.sql:426",
+   "schreibt": "tagesbericht_ablaeufe, themen, zuordnungen, netz_schutz_klassen, netz_verteilung_versionen",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261204200500_netz_verteilung.sql:85"
+  },
+  {
+   "id": "netz.verteilungZurueck",
+   "beleg": "supabase/migrations/20261204200500_netz_verteilung.sql:591",
+   "schreibt": "dieselben Tabellen (archivieren, nie loeschen)",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261204200500_netz_verteilung.sql:599"
+  },
+  {
+   "id": "netz.echtAllesAnwenden",
+   "beleg": "supabase/migrations/20261202000520_netz_echt_alles.sql:174",
+   "schreibt": "netz_motor_einstellungen, netz_steuerung_versionen, netz_echt_alles",
+   "profil": "system",
+   "rechtZeile": "supabase/migrations/20261202000520_netz_echt_alles.sql:270"
+  },
+  {
+   "id": "netz.motorAusfuehren",
+   "beleg": "supabase/migrations/20261207070500_netz_profil_teile.sql:1338",
+   "schreibt": "netz_motor_aktionen, netz_motor_vorgaenge, notifications",
+   "profil": "system",
+   "rechtZeile": "supabase/migrations/20261207070500_netz_profil_teile.sql:1367"
+  },
+  {
+   "id": "tagesbericht.stammSchreiben",
+   "beleg": "supabase/migrations/20261125210000_tagesbericht_vorrat.sql:233",
+   "schreibt": "tagesbericht_funktionen/themen/zuordnungen/personen/signale/einstellungen",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261125210000_tagesbericht_vorrat.sql:268"
+  },
+  {
+   "id": "netz.weitergabeEintragen",
+   "beleg": "supabase/migrations/20261207070500_netz_profil_teile.sql:647",
+   "schreibt": "app_state state:ketten",
+   "profil": "disposition",
+   "rechtZeile": "supabase/migrations/20261207070500_netz_profil_teile.sql:706"
+  }
+ ],
+ "zweifel": [
+  "Profil 'chefin' fuer Leitung-Gesten (tagesbericht_ablauf_konto = 'leitung'): die Abbildung leitung -> chefin ist im Los nicht belegt (Funktion ausserhalb).",
+  "Mehrere Garden (supabase/migrations/20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql:123, supabase/migrations/20261118160000_lohn_monat_zu_antraege.sql:95, supabase/migrations/20261113433315_p49_lohneinstellungen.sql:112) lassen Schreibungen ohne JWT oder als service_role durch: ein Zwilling, der als system schreibt, waere nicht durch die Monatssperre gebunden.",
+  "supabase/migrations/20261128250000_lohn_umbenennen_mois_clos_empreinte.sql: Kopf spricht von fuenf Garden, gegraftet werden vier; lohn_zb_fremd_garde ist nicht dabei (betrifft nur MA-Sitzungen, daher vermutlich unschaedlich).",
+  "netz_motor_ticken und netz_motor_ausfuehren dieses Loses (supabase/migrations/20261206120500_netz_profil_empfang.sql, supabase/migrations/20261207070500_netz_profil_teile.sql) wurden spaeter erneut definiert (z.B. 20261208010500_netz_ende_fakten.sql laut Testliste); die hier zitierten Zeilen sind nicht zwingend der Prod-Stand.",
+  "katalog_alt vorschuss: D4 urteilte 'ersetzt' (Antrag/Entscheidung in antraege); dieses Los belegt das Netz-Modell vorschuss mit Schritt 2 'Vorschuss auszahlen' unveraendert (supabase/migrations/20261207070500_netz_profil_teile.sql:104), daher 'identisch' fuer das Modell; Verrechnung im Lohn bleibt offen.",
+  "Schalter zwilling:messung_alles_1213 wird im Kopf von supabase/migrations/20261213630900_zwilling_messung_vorschuss.sql genannt, aber in zwilling_messung_q_vorschuss nicht gelesen (nur zwilling_messung_darf, z.16).",
+  "lohn_sakra_zb_zellen(_id) lesen plan:week ohne demo:-Praefix (supabase/migrations/20261119130000_zb_team_nur_sakra_schalter.sql:16): im Demo-Mandanten wird die echte Planwoche gelesen.",
+  "supabase/migrations/20261113432850_a2m_reprise_mineurs.sql: reprise_material_aus_kv verknuepft Rueckgaben weiterhin per Name ohne Eindeutigkeitspruefung (z.790-792), anders als R3.",
+  "Abbildung Netz-Stufen 0-3 auf STUFEN 1-5 ist eine Lesart (Netz 1 = Vorschlagen = STUFE 2, menschliches Ja = STUFE 3, Netz 2/3 automatisch = STUFE 4)."
+ ]
+}

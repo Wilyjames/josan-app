@@ -47,6 +47,7 @@
 import MODELLE_GEN from "./katalogModelle.gen.json";
 import MODELLE_GEN_1204 from "./katalogModelle-1204.gen.json";
 import { schalterAn } from "../schalterKarte.js";
+import { leserAn, katalogNiveauMax } from "../vernetzung/leser.js";   // VERNETZUNG V2 (17.12), clé vernetzung:leser_1217
 import { DRAHT_VORSCHLAEGE } from "./drahtVorschlaege.js"; import { jumeauKatalogSchritte } from "./katalogTor.js";
 import { ABWESENHEIT_KETTE } from "../ketten/abwesenheit.js";
 import { BAUSTELLENENDE_KETTE } from "../ketten/baustellenende.js";
@@ -357,6 +358,7 @@ export function katalogSchritte(id) {
 
 /** Le niveau maximal d'une étape : 1 dès qu'un garde-fou §7 est touché, sinon 3. */
 export function niveauMax(schritt) {
+  if (leserAn()) return katalogNiveauMax(schritt);   // VERNETZUNG V2 (17.12) : le plafond du lecteur unique (= constantes tant que V3 est AUS)
   return liste(schritt && schritt.schutz).length ? NIVEAU_SCHUTZ_MAX : NIVEAU_MAX;
 }
 
