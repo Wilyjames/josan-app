@@ -232,6 +232,21 @@ Les migrations dont elles dépendent (120500, 120600, 120700) sont vérifiées d
   - Lots : P1 voir les niveaux, plafonds et automatismes en direct ; P2 régler par Ablauf, par domaine et « alles auf Maximum » sauf Lohn ; P3 régler le moteur.
   - Seule la chefin règle. État dans etat/P.md.
 
+
+## 5ter. ORDRE DE LA CHEFIN (17.12, 13:45) — anciens Abläufe
+
+« Les anciens Abläufe périmés, qui n'étaient pas fonctionnels » doivent être complètement effacés. Le catalogue serveur est déjà propre (1 376 lignes), mais elle en voit encore dans l'app.
+
+**V2 LOT K8** : branche reprise/c8-k8-alt-weg-1217, migration 20261217201900_alt_ablaeufe_weg (sauvegarde + inverse), clé hotfix:alt_weg_1217.
+1. Inventaire de tout ce que l'app affiche comme Ablauf, dans les listes du code et dans les données.
+2. Chaque entrée encore reliée à un Ablauf actuel est rattachée à son nom actuel ; ce qui est périmé est effacé.
+3. Paie : rien n'est effacé.
+
+**Données prod à traiter :**
+- tagesbericht_netz_vorschlaege : 275 lignes, 19 ids hors catalogue ;
+- netz_motor_vorgaenge : 72 « offen » ;
+- netz_motor_aktionen : 108.
+
 ## 6. Fenêtres actives (4 : B, V2, C, P)
 
 | Fenêtre | Session | Branche | Travail |
