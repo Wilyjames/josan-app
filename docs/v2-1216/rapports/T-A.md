@@ -113,4 +113,134 @@ Décision : **pas de fiche `docs/schalter/` dans ce lot.** Ajouter une fiche ré
 - **R-D** : la maquette « dossier » peut s'appuyer sur `einsatzDossier(...).posten[*].pfade` pour « Pourquoi ? » (5.2) et sur `expositionZusammenfassung().text` pour la phrase du ch. 6.7.
 - **T-D** : `entscheidung.js` fournit les ids et la trace. Le contrôle d'admissibilité d'un geste (niveau, clé, droit) reste chez toi et peut lire `operationen[*].geste` et `nurMensch`.
 
-V2 PRÊT T-A 03f89beea8
+Vague 1 livrée : V2 PRÊT T-A 03f89beea8 (ligne d'origine, conservée pour la trace).
+
+---
+
+# Vague 2 — L7 Exécution sous contrôle (16.12.2026)
+
+Branche `reprise/v2-t-a-1216`. Commits : `2c74e41c7c` (lecture intégrale, keine-lohn, pureté REPRISE), `aabfac805a` (fusion r-a 8865ff3eb3), `55c6d09325` (fusion socle 6871e6ccc0), `77010015c6` (lecteurs corrigés), `e0b79cd91c` (L7), `c1c89c306d` (registre de lecture, renvois de ligne corrigés).
+Clé `concept:v2_ausfuehrung_1216` livrée **AUS**. Aucun écran ne l'importe. Aucune UI, aucune table, **aucune migration** (rien à écrire : l'exécution passe par les portes existantes).
+
+## 1. Reprise des correctifs de REPRISE
+- **b4829f8781 (banc keine-lohn)** : `src/modules/v2/__tests__/keine-lohn.test.js` repris. Il a d'abord échoué sur trois lecteurs à moi : `lesen/wochenplan.js` importait `schichtenLesen`, qui passe par besetzung.js puis woche.js et lib/lohn.js ; `lesen/projekte.js` importait `einsatzProjektLos`, qui passe par projekte/logic.js ; `lesen/index.js` les importait tous deux.
+  - **Correctif (77010015c6)** : les lecteurs n'importent plus rien de l'app. Ils reçoivent ce que l'app a déjà calculé :
+    - `wochenplanLesen(lignes de schichtenLesen)`, forme wochenplan.js:213-218 ;
+    - `projekteLesen([{engagementId, segment, ergebnis: einsatzProjektLos(...)}])`.
+  - Logique inchangée, bancs réécrits avec des lignes fictives au format natif.
+- **daa857c87a (pureté)** : `dossier/__tests__/reinheit.test.js` ne vérifie plus qu'aucun fichier **hors** `src/modules/v2/` n'importe `v2/dossier`. Les moteurs V2 peuvent s'importer entre eux.
+- Fusion de r-a : `kern/` inchangé, aucune copie locale. `zeit/` et `l0` sont fusionnés mais pas utilisés par mon lot.
+
+## 2. ADAPTATION pour L7
+
+| Concept | Existant réutilisé | Ce que L7 ajoute |
+|---|---|---|
+| 14.6 portes, niveaux 1–5 | `lib/autopilot/autopilot.js` (règle clés + niveau) ; `autopilotRessourcen/inventar.js` (gestes et classes) | `tore.js` : l'ordre de vérification par opération (règle recopiée, inventaire **importé**) |
+| Exécution idempotente | `autopilotRessourcen/ausfuehren.js` (main injectée, clientRequestId = clé, plafond 25, erreur isolée) | `ausfuehren.js` : même forme, plus « vérifier avant de répéter » (`nachsehen`) et le conflit `belegt` |
+| Clé déterministe | `planer.js:13 sicher` | `operationsSchluessel` (vague 1) = clé de requête |
+| 14.3 revérification | — (n'existait pas) | `vorpruefung.js` : versions, droits, disponibilités concurrentes, mandat |
+| 14.4 partiel | `dossier/entscheidung.js` (vague 1 : ausfuehrungsStand, stornoPlanen) | `wiederaufnahme.js` : alternative, renoncement, « ce que l'annulation restaure » |
+| 14.7 action ≠ résultat | `tauschAuto.js` (TAUSCH_AUTO_FREIGEGEBEN=false), `haende.js`/`planer.js` (FG), `geldAutopilot1214.js:38` | `wirkung.js` : quatre niveaux, tentatives à part, échange, covoiturage |
+
+## 3. Tableau section → fichier → test
+
+| Section du concept | Fichier | Test (fichier › cas) |
+|---|---|---|
+| 14.6 ordre de vérification | `ausfuehrung/tore.js` `torPruefen` | tore.test › « Ordre de vérification 14.6 » (7 cas) |
+| 14.6 niveaux 1–5 (≤2 / 3 Ja / ≥4) | tore.js | tore.test › « niveaux : ≤ 2 propose, 3 attend un Ja pour CETTE version, ≥ 4 agit seul » |
+| 14.6 client/irréversible : annonce + 24 Std. | tore.js | tore.test › « client ou irréversible … 24 Std. d'opposition, un Nein garde le geste humain » |
+| 14.6 seulement les portes existantes | tore.js `gesteBeschreiben` | tore.test › « gestes existants seulement » ; « inventaire : mensch / netz / server » |
+| 14.6 copie conforme du lecteur Autopilot | tore.js | tore.test › « Copie conforme … » (3 cas, comparaison au texte source) |
+| R59 Lexoffice / geld / paie | tore.js | tore.test › « R59 » × niveaux 1, 2, 3, 4, 5 |
+| 14.3 relire droits, versions, disponibilités | `ausfuehrung/vorpruefung.js` `vorAnwendung` | wirkung.test › « 14.3 / R19 » (3 cas) |
+| 14.3 / 16.8 un changement qui modifie le choix invalide l'accord ; le libellé non | vorpruefung.js | wirkung.test › « simple changement de libellé … changement de personne » |
+| R15 véhicule retiré → les dépendants tombent | vorpruefung.js + ausfuehren.js | ausfuehren.test › « R15 » |
+| R16 double demande même ressource | ausfuehren.js (`belegt`) + vorpruefung.js (`belegt`) | ausfuehren.test › « Banc 2 » (2 cas) |
+| 14.3 / R18 réponse perdue | ausfuehren.js (`nachsehen`) | ausfuehren.test › « Banc 3 » (2 cas) |
+| 14.4 / R17 voiture confirmée puis lit refusé | `ausfuehrung/wiederaufnahme.js` + ausfuehren.js | ausfuehren.test › « Banc 1 » |
+| 14.4 annulation = nouvelle opération | wiederaufnahme.js `verzichten` → `stornoPlanen` | ausfuehren.test › Banc 1 (storno:fahrzeug-c) |
+| R33 clé AUS / source non relue | ausfuehren.js | ausfuehren.test › « R33 » (2 cas) |
+| R20 reprise sur un autre poste | ausfuehren.js (dossier sérialisable) | ausfuehren.test › « R20 » |
+| 14.7 / 12.3 quatre niveaux, R21 | `ausfuehrung/wirkung.js` | wirkung.test › « 14.7 » (4 cas, dont 12/10/9/6/4) |
+| R56 deux relances | wirkung.js `verfolgung` | wirkung.test › « R56 » |
+| R57 échange accepté non inscrit | wirkung.js `tauschStand` | wirkung.test › « R57 » |
+| R58 covoiturage | wirkung.js `fgStand` | wirkung.test › « R58 » |
+| CONTRAT §1 pureté, aucune UI | les 6 moteurs | ausfuehrung/reinheit.test (8 cas) ; keine-lohn.test |
+
+## 4. Bancs exigés : attendu = obtenu
+
+Données fictives : porte métier simulée en mémoire (`__tests__/_bank.js`), idempotente par clé et exclusive par ressource.
+
+| Banc | Attendu | Obtenu |
+|---|---|---|
+| Voiture confirmée puis lit refusé | voiture gardée ; suite dépendante suspendue ; alternative (Suchlinks, aucune réservation par Josan) ou renoncement = annulation, nouvelle opération ; pas de seconde demande voiture | `teilweise` ; behalten = [voiture] ; ausgesetzt = [nachfassen] ; alternative « Suchlinks » ; `storno:fahrzeug-c` zustimmungspflichtig ; la porte appelée **1** fois, **1** effet |
+| Double demande même ressource | une seule réservation ; la seconde décision reçoit un conflit expliqué | 1ʳᵉ `bestaetigt`, 2ᵉ `konflikt` (KONFLIKT : Ressource schon belegt) ; 1 effet ; si la relecture voit la réservation, la 2ᵉ ne part même pas (`neu_freigeben`) |
+| Réponse perdue | jamais renvoyée à l'aveugle ; on relit, on confirme | 1ᵉʳ passage `ohne_antwort` ; 2ᵉ passage `nachsehen` → « da » → `bestaetigt_nachgesehen` ; porte appelée **1** fois. Absente → renvoi avec la **même** clé ; incertaine → `unklar`, aucun appel |
+
+## 5. Tests, build
+- `TZ=UTC npx vitest run --maxWorkers=2 src/modules/v2` : **14 fichiers, 234/234** (keine-lohn compris). `TZ=Europe/Berlin` : **14 fichiers, 234/234**. Sous-ensemble `src/modules/v2/ausfuehrung` : 4 fichiers, 41/41.
+- Build `VITE_SUPABASE_URL=https://example.invalid VITE_SUPABASE_ANON_KEY=x npm run build` sur e0b79cd91c :
+  - 137 fichiers dans dist/assets (≤ 140) ;
+  - `diff -rq` avec le build de `origin/reprise/v2-socle-1216` : **IDENTIQUE** ;
+  - 0 hôte de prod ajouté (les 2 hôtes supabase présents existent déjà au socle) ;
+  - `dist` supprimé ensuite.
+  - Le commit c1c89c306d ne touche que des commentaires de fichiers V2 non intégrés au build, plus le registre.
+- `src/legacy/App.jsx` : 22520 lignes, intouché. AssistentFrage.jsx intouché.
+
+## 6. Décisions (sans question)
+1. **La règle des clés et des niveaux est recopiée, pas importée.** `lib/autopilot/autopilot.js:44` importe supabase en dynamique, une chaîne réseau et paie. Un banc compare mot pour mot les constantes recopiées au texte source, ce qui fait échouer le test en cas de divergence.
+2. **Aucun nouveau geste.** Sont admis l'inventaire des ressources et `WEITERE_GESTEN` (tausch_umsetzen, dokument_anfordern, sicherheitsrisiko_melden, lexoffice_freigabe, aufgabe), chacun cité à sa source. Tout autre geste est `verboten`.
+3. **Protections d'abord, à tout niveau** : paie → verboten ; Lexoffice et geld → mensch (`autopilot:geld_1214` reste aus) ; fournisseur externe → mensch (aucune écriture chez lui) ; `tausch_umsetzen` → mensch (TAUSCH_AUTO_FREIGEGEBEN=false).
+4. **`auto_24h` passe par annonce + 24 Std.** L'exécuteur existant ne l'exécute jamais (`nicht_sofort`, faute de file). En V2, l'annonce et le « Nein » sont portés par le dossier (`freigaben[op].ankuendigung`, injecté).
+5. **Rien ne part sans `vorAnwendung`** faite juste avant. Une source non relue bloque tout (`gesperrt`). Un prix dans le mandat garde l'accord ; un dépassement, une date, une personne, un repli, une disponibilité, un droit ou une quantité l'invalident, pour l'opération et ses dépendantes.
+6. **Une exception de la porte vaut « réponse perdue »**, jamais un échec affirmé. Le passage suivant demande d'abord `nachsehen` ; même clé AUS, cette vérification reste permise (R33).
+7. **Mains indexées par `op.geste`.** L'exécuteur existant les indexe par `geste.art`. L'appelant fait la correspondance quand il câble.
+8. **Gain attribué seulement au niveau « ergebnis_geprueft »**, sinon `null` (« nicht gemessen »).
+9. **Migration : aucune, rien n'est nécessaire.**
+
+## 7. Lecture intégrale
+
+Les lignes de paie sont exclues et n'ont pas été ouvertes : lohn*, lohnsaetze, src/lib/lohn*, src/modules/lohn/**, AbwesenheitenView.jsx, ainsi que src/lib/woche.js.
+
+Périmètre de lecture :
+- `src/modules/v2/dossier`
+- `src/modules/v2/ausfuehrung`
+- `src/modules/v2/kern/index.js`
+- `src/modules/v2/kern/verdikt.js`
+- `src/modules/v2/kern/vertrag.js`
+- `src/modules/v2/kern/zeit.js`
+- `src/lib/autopilot/autopilot.js`
+- `src/lib/schalterKarte.js`
+- `src/modules/autopilotRessourcen/ausfuehren.js`
+- `src/modules/autopilotRessourcen/haende.js`
+- `src/modules/autopilotRessourcen/inventar.js`
+- `src/modules/autopilotRessourcen/planer.js`
+- `src/modules/autopilotRessourcen/schalter.js`
+- `src/modules/autopilotPlanung/schalter.js`
+- `src/modules/autopilotPlanung/tauschAuto.js`
+- `src/modules/verwaltung/autopilot/schalter.js`
+- `src/modules/verwaltung/autopilot/sicherheit.js`
+- `src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js`
+- `src/modules/kraftstoff/geldAutopilot1214.js`
+- `src/modules/zwillingZustand/objektSchluessel1213.js`
+- `src/modules/projekte/einsatzProjekt.js`
+- `src/modules/projektierung/wochenplan.js`
+- `src/modules/projektierung/besetzung.js`
+
+Constats issus de la relecture :
+- Cinq renvois de ligne erronés dans mes en-têtes, corrigés dans c1c89c306d :
+  - tore.js → dokumentAnfordernAuto.js:6-11/26-28, sicherheit.js:25-30, geldAutopilot1214.js:38 ;
+  - entscheidung.js → planer.js:13/43 ;
+  - wirkung.js → planer.js:31-51.
+- La V2 ignore `zweitfunktion` (personalDerSchicht), comme le fait le compte de l'app.
+- `lesen/index.js` ne remonte pas `ohneProjekt`.
+
+Commande et sortie :
+
+```
+$ node scripts/lecture/registre-pruefen.mjs docs/v2-1216/rapports/registre-T-A.json src/modules/v2/dossier src/modules/v2/ausfuehrung src/modules/v2/kern/index.js src/modules/v2/kern/verdikt.js src/modules/v2/kern/vertrag.js src/modules/v2/kern/zeit.js src/lib/autopilot/autopilot.js src/lib/schalterKarte.js src/modules/autopilotRessourcen/ausfuehren.js src/modules/autopilotRessourcen/haende.js src/modules/autopilotRessourcen/inventar.js src/modules/autopilotRessourcen/planer.js src/modules/autopilotRessourcen/schalter.js src/modules/autopilotPlanung/schalter.js src/modules/autopilotPlanung/tauschAuto.js src/modules/verwaltung/autopilot/schalter.js src/modules/verwaltung/autopilot/sicherheit.js src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js src/modules/kraftstoff/geldAutopilot1214.js src/modules/zwillingZustand/objektSchluessel1213.js src/modules/projekte/einsatzProjekt.js src/modules/projektierung/wochenplan.js src/modules/projektierung/besetzung.js
+périmètre : 50 fichiers, 4631 lignes ; registre : 50 fichiers
+LECTURE INTÉGRALE PROUVÉE
+```
+
+V2 PRÊT T-A vague 2 c1c89c306d
