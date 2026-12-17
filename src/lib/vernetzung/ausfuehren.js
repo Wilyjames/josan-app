@@ -11,6 +11,7 @@
 import { stufeFuer } from "./stufe.js";
 import { ausfuehrerAn, vernetzungQuellen, ereignisAn } from "./leser.js";
 import { gesteVon, gesteDeckel } from "./gesten.js";
+import { ablaufEndeMelden } from "./ereignis.js";   // V7 : import statique (règle de la pose : aucun import dynamique)
 
 async function rpc(name, args) {
   try {
@@ -71,10 +72,10 @@ export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORT
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server" };
 }
 /** V7 (17.12) : le pas exécuté était-il le dernier de son Ablauf ? Alors son signal de fin lance les suites (ereignis.js,
- *  dans le morceau wirkung déjà chargé par lauf.js). Sans attendre, sans changer le résultat ; clé AUS : rien, aucun import. */
+ *  importé statiquement). Sans attendre, sans changer le résultat ; clé AUS : rien. */
 function endeMelden(auftrag, porten) {
   if (!ereignisAn()) return;
-  import("./wirkung/index.js").then((m) => m.ablaufEndeMelden(auftrag, porten)).catch(() => {});
+  Promise.resolve().then(() => ablaufEndeMelden(auftrag, porten)).catch(() => {});
 }
 /** « Ja » sur un ordre de niveau 3 : le serveur le rend « faellig », puis le geste s'exécute. */
 export async function jaSagen(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
