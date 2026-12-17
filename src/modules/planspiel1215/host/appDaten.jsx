@@ -13,7 +13,7 @@ import { projekteDerWoche } from "./quellenLeser.js";
 import { einstellenBauen, eingabeAus, einstellenZusatz, autonomieWert, sollZusatz, sollGestenAn, sollGestenWert } from "./gestenBruecke.js";
 import { autopilotNetzAn, autopilotZusatz, netzZusatz, a3Wert } from "./gestenBruecke.js";
 import { tor } from "../../zwillingRegler/leitstand/laden.js";
-import { PLANSPIEL_LEITUNG } from "./schalter.js";
+import { PLANSPIEL_LEITUNG } from "./schalter.js"; import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js";
 import { createRoot } from "react-dom/client";
 import Einstellen from "./einstellen/Einstellen.jsx";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
 
@@ -31,7 +31,7 @@ const heuteIso = () => { const d = new Date(); return `${d.getFullYear()}-${Stri
 
 /** Tout ce que la ville reçoit, depuis les lectures existantes (pur sauf l'appel de `laden`). */
 export async function appDatenLaden(app, profil, laden = quellenLesen) {
-  const heute = heuteIso();
+  const heute = chiffresC1217An() ? heuteBerlin() || heuteIso() : heuteIso();   // C8 17.12 C7 (hotfix:chiffres_c_1217) : « heute » à Berlin ; AUS : l'heure de l'appareil
   let quellen = null; try { quellen = await laden({ profil, heute }); } catch { quellen = null; }
   const q = quellen || {};
   // PLANSPIEL A3 17.12. (clé planspiel:autopilot_netz_1217, AUS : rien n'est lu) : les niveaux de l'Autopilot, Leitung seulement

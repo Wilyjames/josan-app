@@ -9,7 +9,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { berlinTag } from "../../../lib/dates.js";
+import { berlinTag } from "../../../lib/dates.js"; import { nieErreichtText } from "../../../lib/hotfixChiffresC1217.js";   // C8 17.12 C9 : nieWochen n'existe que clé hotfix:chiffres_c_1217 AN
 import { GLIEDER } from "../stundenKette.js";
 import { fristGefunden } from "../leitstand/fristenWirken.js";
 import { anteileAusHistorie, sollJeGliederVoll } from "../leitstand/kette.js";
@@ -54,7 +54,7 @@ export function GliedZeile({ g, offen, setOffen, fristen, zuFrist, still = false
             <li className="zpl-zahl"><span>{tt("Erreichbar")}</span><b>{g.erreichbar == null ? "—" : anteil(g.erreichbar)}</b><small>{tt(g.erreichbar == null ? "erst nach 4 Wochen Verlauf" : "Median der 4 besten Wochen")}</small></li>
           </ul>
           {g.nieErreicht || g.enger ? (
-            <div className="zpl-reihe">{g.nieErreicht ? <Marke ton="warn">{tt("Soll seit 8 Wochen nie erreicht")}</Marke> : null}
+            <div className="zpl-reihe">{g.nieErreicht ? <Marke ton="warn">{tt(g.nieWochen ? nieErreichtText(g.nieWochen) : "Soll seit 8 Wochen nie erreicht")}</Marke> : null}
               {g.enger ? <Marke ton="ok">{tt("Enger möglich")}{g.vorschlag != null ? `: ${anteil(g.vorschlag)}` : ""}</Marke> : null}</div>
           ) : null}
           <div className="zrv-hebel-kopf"><b>{tt("Stellschrauben")}</b><small>{tt(wirkungDatumAn() ? QUER_WORTE.premiumKopf : "Was auf dieses Glied wirkt — und auf welche Glieder danach")}</small></div>

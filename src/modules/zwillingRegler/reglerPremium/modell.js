@@ -9,7 +9,7 @@
 //  (c'est le défaut de la capture : « Durchgeführt 0 % · Engpass » alors que 91,7 % sont bestätigt) ; il est montré
 //  « noch nicht erfasst », sans goulot, sans écart en heures — jamais « 0 % ». Les maillons qui en dépendent aussi.
 // ============================================================
-import { GLIEDER } from "../stundenKette.js";
+import { GLIEDER } from "../stundenKette.js"; import { chiffresC1217An, sollEinheitText } from "../../../lib/hotfixChiffresC1217.js";
 import { isoWeek } from "../../../lib/dates.js";
 
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -270,6 +270,7 @@ export function verlaufWert(x) {
     if (x.einheit === "anteil") return `${String(R1(Number(x.wert) * 100)).replace(".", ",")} %`;   // une part 0..1 (Soll de la chaîne)
     const w = String(R1(Number(x.wert))).replace(".", ",");
     if (!x.einheit) return `${w} %`;
+    if (chiffresC1217An()) { const t = sollEinheitText(x.wert, x.einheit); if (t) return t; }   // C8 17.12 C4 (hotfix:chiffres_c_1217) : l'unité stockée (Fälle, Std.) ; AUS : « Stunden » pour tout
     return `${w} ${x.einheit === "werktage" ? (Number(x.wert) === 1 ? "Werktag" : "Werktage") : x.einheit === "tage" ? "Tage" : "Stunden"}`;
   }
   if (x.stufe != null) return `Stufe ${x.stufe}`;

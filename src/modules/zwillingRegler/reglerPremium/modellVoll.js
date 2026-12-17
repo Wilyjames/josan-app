@@ -5,7 +5,7 @@
 //  ici seulement le tri, le statut, la phrase. Un maillon sans mesure n'est jamais un 0 % ni un goulot.
 // ============================================================
 import { GLIEDER } from "../stundenKette.js"; import { wirkungDatumAn, querWirkungDatiert } from "../q6/wirkungDatum.js";
-import { fristenKatalog } from "../leitstand/fristenWirken.js";   // Q1 ② : sous la clé, les Fristen de Q1 en plus
+import { fristenKatalog } from "../leitstand/fristenWirken.js"; import { chiffresC1217An } from "../../../lib/hotfixChiffresC1217.js";   // C8 17.12 C9 (hotfix:chiffres_c_1217) : nieWochen ; AUS : absent   // Q1 ② : sous la clé, les Fristen de Q1 en plus
 
 const R1 = (x) => Math.round(x * 10) / 10;
 
@@ -26,7 +26,7 @@ export function gliederZiele(anteile = {}, soll = {}, woche = null) {   // FIX-C
       nr: g.nr, key: g.key, label: g.label, profil: g.profil, modul: g.modul,
       ist, soll: sw, quelle: s ? s.quelle : null, erreichbar: s && s.erreichbar != null ? Number(s.erreichbar) : null,
       verlauf: w.slice(-8), gapPkt, stand, engpass: false, ...(woche ? { woche: woche.text } : {}),
-      nieErreicht: !!(s && s.nieErreicht), enger: !!(s && s.vorschlag != null), vorschlag: s && s.vorschlag != null ? Number(s.vorschlag) : null,
+      nieErreicht: !!(s && s.nieErreicht), ...(s && s.nieErreicht && chiffresC1217An() ? { nieWochen: s.wochen } : {}), enger: !!(s && s.vorschlag != null), vorschlag: s && s.vorschlag != null ? Number(s.vorschlag) : null,
     };
   });
   const gemessen = glieder.filter((g) => g.stand !== "ungemessen");
