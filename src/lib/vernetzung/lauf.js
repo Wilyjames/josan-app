@@ -20,6 +20,7 @@ export const WIRKUNG_DOMAENEN = Object.freeze(["verw", "plan", "terrain", "ln", 
 export const wirkungSchalter = (domaene) => `vernetzung:wirkung_${domaene}_1217`;
 let karte = (k) => schalterAn(k);
 /** Bancs seulement : remplace le lecteur de la carte (null = le vrai). */
+export const wirkungKarteLesen = (k) => !!karte(k);   // V9a : les clés fines d'un domaine (ex. vernetzung:admin_tuer_1217), lues par la même carte
 export function wirkungKarteSetzen(f) { karte = typeof f === "function" ? f : (k) => schalterAn(k); }
 const an = (k) => { try { return karte(k) === true; } catch { return false; } };
 /** Vrai si la maîtresse, les exécuteurs (V5) ET la clé du domaine sont « an ». La paie n'a pas de domaine ici (V11). */

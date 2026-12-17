@@ -1098,3 +1098,63 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
 - **Build factice** : 139 assets, reel 0.
 - Aucune migration.
 - **V6.reprise est terminée pour les dix domaines.** Suivent V9a, V9b et V9c.
+
+## LOT 47 · V9a · la porte admin-accounts hors de la fenêtre
+
+- **Clé neuve** `vernetzung:admin_tuer_1217` (AUS, client seulement ; fiche `docs/schalter/vernetzung-admin-tuer-1217.md` ; fichenIndex régénéré par script).
+- **Module neuf** `src/lib/adminTuer.js` : copie fidèle de `callAdmin` (même Frist, même lecture d'erreur) et de `demoAdmin` (Vorführmodus, mêmes refus). `supabase.js` s'importe à l'appel. **legacy/App.jsx est intouché.**
+- **Gestes** `wirkung/zugangTuer.js`. plan.js les enregistre par-dessus les siens (même id), seulement si la clé est AN. Lecture par `lauf.wirkungKarteLesen`, une ligne neuve dans lauf.js.
+  - Zugang aktiv ↔ l'inverse : 4 ;
+  - Rollen ↔ rôles d'avant : 4 (le serveur refuse une liste périmée) ;
+  - einladen : 3 ;
+  - löschen : 3 ;
+  - Passwort : 1, inchangé.
+- **Gardes de KontoView** : pas soi-même ; garder Administrator ou Geschäftsführung pour soi ; si le compte connecté est inconnu, rien ne part ; cloches de retrait après l'écriture.
+- **Choix notés** :
+  - le monde du Vorführmodus est propre au module ;
+  - pas d'entrée dans ETAT-CIBLE, car aucune migration ne lit la clé.
+- **Bancs** :
+  - `wirkung-v9a-admin-tuer` : 8 tests (AUS identique ; AN 4/4/3/3 ; paires ; gardes ; erreur serveur ; Vorführmodus) ;
+  - `src/lib/vernetzung` : 261/261 en UTC et en Europe/Berlin.
+- **Constat hors lot** : `t12-etat-cible-pglite` est déjà rouge sans ce lot. Il manque à ETAT-CIBLE 13 gardes lues par des migrations : fix:*_1216/1217, hotfix:automatik_alle_1216, frist_eine_1216, kette_historie_1216, sicherheit:*_1217. Elles viennent d'autres lots. Le fichier n'est pas touché ici.
+- **Build factice** : 139 assets, reel 0 ; le code est dans `geteilt-spaet-*`.
+- Aucune migration.
+
+## LOT 48 · V9c · la porte ich (identité de session)
+
+- **Clé neuve** `vernetzung:ich_1217` (AUS, client seulement ; fiche `docs/schalter/vernetzung-ich-1217.md` ; fichenIndex régénéré ; pas d'entrée ETAT-CIBLE).
+- **Porte** `src/lib/vernetzung/ich.js` : `ich()` et `ichPflicht()` lisent l'acteur que l'app a posé (`akteurKarte`). Sans session ni profil, le geste refuse. Rien n'est inventé.
+- **Gestes** `wirkung/ichTuer.js`. ln.js et projekte.js les enregistrent par-dessus les leurs (même id), seulement si la clé est AN.
+  - Kanal senden ↔ zurücknehmen : 4, ou 3 si `komm:zuruecknehmen` est AUS (deckelFuer) ; un doublon n'est pas retiré.
+  - Kanal zurücknehmen : 3.
+  - Dossier löschen : 3.
+  - Hausregel ↔ valeurs d'avant : 4.
+  - Doku erstellen : 3.
+  - Aushang : reste à 2 (raison EMPFAENGER).
+- **Choix notés** :
+  - vonId du Kanal = « drole:<drole> », le repli que pose useSakraKanal quand le compte n'a pas d'id ;
+  - le Kanal envoie au canal entier (destinataire et Schicht sont des objets : V9b).
+- **Bancs** :
+  - `wirkung-v9c-ich` : 7 tests ;
+  - `src/lib/vernetzung` : 268/268 en UTC et en Europe/Berlin.
+- **Build factice** : 139 assets, reel 0.
+- Aucune migration.
+
+## LOT 49 · V9b · le brouillon structuré (res)
+
+- **Clé neuve** `vernetzung:entwurf_objekt_1217` (AUS, client seulement ; fiche `docs/schalter/vernetzung-entwurf-objekt-1217.md` ; fichenIndex régénéré).
+- **Mécanisme** `wirkung/objektTuer.js` :
+  - `objektEntwurf` met l'objet de la vue en texte dans un champ `json` (≤ 64 KiB, objet ordinaire seulement) ; le texte survit à `flach` ;
+  - `objektAus` le relit et refuse toute autre forme ;
+  - la porte EXISTANTE valide l'objet.
+- **res**, 23 pas OBJEKT (res.js les enregistre par-dessus, même id, clé AN seulement) :
+  - à 4 : Fahrt anlegen ↔ löschen ; Miete neu ↔ archivieren (une modification reste à 3, par deckelFuer) ; Verbrauch ↔ valeurs d'avant ;
+  - 16 pas à 3 ;
+  - 4 restent à 2, raison ZUSTAND (état ou poignée de la vue).
+- **Choix noté** : `rolle` de la session n'entre que dans les portes qui le lisent sans le recopier (Fahrgemeinschaft, Fuhrpark, Material, Kraftstoff). Jamais dans un Vertrag ni une Zuordnung d'Unterkunft.
+- **Bancs** :
+  - `wirkung-v9b-objekt` : 6 tests ;
+  - `src/lib/vernetzung` : 274/274 en UTC et en Europe/Berlin.
+- **Build factice** : 139 assets, reel 0.
+- Aucune migration.
+- **Reste à faire pour V9b** : komm (7 pas, portes partant des composants), ln (14) et projekte (9).
