@@ -131,3 +131,10 @@ Ce fichier est mis à jour par la coordination à chaque lot (colonne « Fait »
 - Clés AN staging + prod (31) : zwilling:freigabe_vorab_1216 ; perf:zwilling_schnell/wochenplan_impakt/dokumente_archiv_hinten_1216 ; hotfix:wahre_worte/du_std/glossar_1216 ; concept:v2_* (11) ; fix:profile_sicht_1216, vertretung_vorschlag/traeger_profil/unterkunft_lesen/eine_abwesenheit/vertretung_recht/profile_alle_1217 ; concept:vernetzung_1217, vernetzung:leser/schutz_regler/kette/ausfuehrer/wirkung_verw_1217.
 - Restent AUS : perf:vendor_export_1216 (clé de build), vernetzung:wirkung_<autres domaines> (pas encore de fichiers de branchement).
 - Suite : pose 1217-b = C8 lot 1 (68131129c0) + C6 (7fc517ebd2, migration 20261217100000) + B verw.1d/1e + C8 lots 2–3.
+
+### Pose 1217-b (17.12, ~06:20 Berlin) — en prod
+- Front prod : pose-1216-e @ 89c92d9b32 (index-CLeV_P9Z.js) : C8 lot 1 (FIX-CHIFFRES lot 11), C6 (+ fix du monde de banc), B lots 13–16 (V6.verw.1d–2c), C5 + C10 (docs).
+- Tests : 26 fichiers touchés UTC + Berlin verts (regler-messung vert après 89c92d9b32) ; banc sécurité Planspiel 8/8 UTC + Berlin ; build 139, 0 hôte prod.
+- Migration 20261217100000 staging + prod. Clés AN staging + prod : zwilling:einheitlich_ensemble_1217, hotfix:chiffres_c_1217.
+- Mesure prod : zwilling_autonomie_einheitlich 487 ms (2 600 ms avant), regler_lesen 269 ms.
+- En file pour 1217-c : B lots 17–18 (verw.3a/3b), C8 lot 2 (+ migration 200600 ; 400200 et 200400 à rejouer pour réaligner), C11, C12 (+C12b), C13 (docs), C14 sécurité (f2b DDL, Krankmeldung DSGVO, eine_hand_messen).
