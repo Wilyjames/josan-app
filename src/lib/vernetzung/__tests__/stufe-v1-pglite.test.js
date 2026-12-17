@@ -67,7 +67,7 @@ describe("VERNETZUNG V1 · migration 20261217120000", () => {
   it("① l'inverse retire les deux fonctions et rien d'autre", async () => {
     const vorher = (await q("select count(*)::int n from pg_tables where schemaname = 'public'"))[0].n;
     await db.exec(lies(INV));
-    expect((await q("select count(*)::int n from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname like 'vernetzung_%'"))[0].n).toBe(0);
+    expect((await q("select count(*)::int n from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname in ('vernetzung_stufe', 'vernetzung_netz_zu_stufe')"))[0].n).toBe(0);   // V2 (vernetzung_leser_an) reste : son inverse passe d'abord
     expect((await q("select count(*)::int n from pg_tables where schemaname = 'public'"))[0].n).toBe(vorher);
     await db.exec(lies(MIG));
   });

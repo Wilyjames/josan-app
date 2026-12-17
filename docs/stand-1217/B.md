@@ -100,3 +100,29 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
 - **Clé AUS** : aucun fichier de l'app n'importe `src/lib/vernetzung/` (prouvé par le banc), et aucune fonction serveur n'appelle `vernetzung_stufe`. L'app est donc identique.
 - **Fiche** : `docs/schalter/concept-vernetzung-1217.md`.
 - **Bancs** (client et PGlite, mêmes 17 cas, serveur = client = attendu) : **46/46** en UTC et en Europe/Berlin. t12 (ETAT-CIBLE) et s01 restent verts.
+
+## B5 · V2 — Les quatre lecteurs passent par le lecteur unique (clé `vernetzung:leser_1217`, AUS)
+
+- **Client** : `src/lib/vernetzung/leser.js`. Il est branché sous `leserAn()`, c'est-à-dire la maîtresse ET la clé du lot :
+  - `autopilotStufe` (`autopilot.js`) → `domaeneStufe` = `stufeFuer({ domaene }).wirksam` ;
+  - `niveauMax` (`katalog.js`) → `katalogNiveauMax` ;
+  - `stufenGrenze` (`netzSteuerung.js`) → `netzGrenzeMax`, même texte.
+- **Relecture** : les niveaux sont relus à chaque carte des clés et après chaque réglage (`autopilotNachReglung`, appelée par Regler etape7 et `selbst.js`). C'est la fin de la lecture unique au démarrage.
+- **Regler etape7** : une marque « Wirksam: Stufe n (Quelle), gedeckelt auf g (…) » par ligne.
+- **Serveur** : migration ÉCRITE `20261217120100_vernetzung_leser.sql`, avec son inverse.
+  - `vernetzung_leser_an()` lit les deux clés.
+  - `zwilling_autonomie_darf` et `autopilot_darf` passent par `vernetzung_stufe` quand la clé est AN. Quand elle est AUS, leur corps d'avant V2 est recopié mot pour mot.
+  - `ETAT-CIBLE.json` : +2 entrées (`concept:vernetzung_1217`, `vernetzung:leser_1217`). `manifest-abweichungen.json` : +1 entrée. `db-manifest vergleich` : 0 écart.
+- **Choix notés** :
+  1. V3 n'est pas posé, donc les plafonds restent les constantes d'aujourd'hui, rendues par `stufe.js` (`netzDeckel`, ramené à 0–3 par `stufeZuNetz`). Le client rend les mêmes valeurs AUS et AN. V3 changera la source, pas l'appel.
+  2. Dans `katalog.js`, la paie reste au garde-fou commun (1) jusqu'à V11 ; décision de paie laissée à la Chefin.
+  3. Au serveur, `zwilling_autonomie_darf` sous la clé suit l'ordre unique (Katalogzeile → domaine de l'autopilote du bereich → défaut).
+     - Il peut donc différer d'aujourd'hui pour une ligne **sans réglage propre** : le bereich « projekte », sans domaine d'autopilote, tombe au défaut.
+     - Le banc PGlite vérifie que chaque écart AN/AUS touche une telle ligne.
+  4. L'inverse de V2 passe avant celui de V1 : `vernetzung_leser_an` appelle `vernetzung_stufe`.
+- **Importeurs de `src/lib/vernetzung/`** : liste FERMÉE de 5 fichiers (`stufe-v1.test.js`). App.jsx et AssistentFrage.jsx ne sont pas touchés.
+- **Fiche** : `docs/schalter/vernetzung-leser-1217.md`. La fiche maîtresse est mise à jour.
+- **Bancs** :
+  - `leser-v2.test.js` (12) et `leser-v2-pglite.test.js` (4) : AUS = instantané et corps d'avant (rejoués par l'inverse) ; une seule clé = AUS ; AN = `stufeFuer` / `vernetzung_stufe`.
+  - Lecteurs voisins, Regler, selbst, V1, t12 : **523/523** en UTC et en Europe/Berlin.
+  - Build : 139 assets (≤ 140).

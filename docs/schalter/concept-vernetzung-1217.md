@@ -9,7 +9,9 @@
 - serveur : `public.vernetzung_stufe` et `public.vernetzung_netz_zu_stufe` (migration ÉCRITE `20261217120000_vernetzung_stufe.sql`, inverse `supabase/rollback/20261217120000_vernetzung_stufe_inverse.sql`) ; additive, aucune table, aucune clé lue, fermée à anon et authenticated.
 - Ordre : pas → Katalogzeile → Ablauf → chaîne → domaine → défaut ; plafond : ligne Netz (paie 0, autre Schutz 2, sinon 4), sinon `zwilling_autonomie_grenze`, sinon paie 0. Netz 0–3 → 0, 2, 4, 4 (3 = 4 sans Einspruch).
 
-**Ce que la clé ne fait PAS (V1)** : rien. Aucun fichier de l'app n'importe `src/lib/vernetzung/`, aucune fonction serveur n'appelle `vernetzung_stufe` : clé AUS ou AN, l'app est identique. Les lecteurs d'aujourd'hui sont branchés par V2 (`vernetzung:leser_1217`).
+**Ce que la clé ne fait PAS seule** : rien. Chaque lot n'agit qu'avec sa propre clé en plus. V1 n'a aucun appelant.
+
+**Lot V2 (17.12.2026)** : les quatre lecteurs passent par le lecteur unique sous `vernetzung:leser_1217` (fiche `docs/schalter/vernetzung-leser-1217.md`). Importeurs de `src/lib/vernetzung/` : liste FERMÉE dans `stufe-v1.test.js`. La migration `20261217120100` lit cette clé maîtresse (`vernetzung_leser_an`), d'où son entrée dans `ETAT-CIBLE.json`.
 
 **Retour en arrière** : clé absente → rien ne change. La migration s'enlève par son inverse (deux `drop function`).
 

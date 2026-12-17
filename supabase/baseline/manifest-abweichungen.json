@@ -5760,6 +5760,10 @@
       "koerper:vernetzung_netz_zu_stufe(p_netz integer)",
       "funktion:vernetzung_stufe(p_ablauf text, p_schritt text, p_katalog_id text, p_domaene text, p_ausgeloest_von text, p_tiefe integer)",
       "koerper:vernetzung_stufe(p_ablauf text, p_schritt text, p_katalog_id text, p_domaene text, p_ausgeloest_von text, p_tiefe integer)"
+    ],
+    "20261217120100": [
+      "funktion:vernetzung_leser_an()",
+      "koerper:vernetzung_leser_an()"
     ]
   },
   "jamais": {

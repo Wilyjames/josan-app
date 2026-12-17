@@ -4,7 +4,7 @@
 //  maîtresse zwilling:autopilot_1214. AUS : la carte n'est jamais montée, rien n'est lu (autopilotMeisterAn).
 //  Concept §14 (niveaux 1–5), §15 (« une page, trois réglages au plus ») : un choix, un aperçu, un « Ja ».
 // ============================================================
-import { autopilotMeisterAn } from "../../../lib/autopilot/autopilot.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js"; import { katalogSatz } from "../../../lib/lesbarZahlen1215.js"; import { chiffresReglerAn, vorschauOhneDoppel, katalogSatzKlar } from "../../../lib/hotfixChiffresRegler1215.js";
+import { autopilotMeisterAn, autopilotNachReglung } from "../../../lib/autopilot/autopilot.js"; import { leserAn } from "../../../lib/vernetzung/leser.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js"; import { katalogSatz } from "../../../lib/lesbarZahlen1215.js"; import { chiffresReglerAn, vorschauOhneDoppel, katalogSatzKlar } from "../../../lib/hotfixChiffresRegler1215.js";
 
 export const selbstAn = () => autopilotMeisterAn();
 
@@ -66,7 +66,7 @@ export function selbstPorten(rpc = echtesRpc) {
   };
   return {
     lesen: () => tor("zwilling_selbststaendigkeit_lesen", {}),
-    setzen: ({ stufe, bereich = null }) => tor("zwilling_selbststaendigkeit_setzen", { p_stufe: stufe, p_domaene: bereich, p_grund: null }), ...(lesbarAn() ? { heute: () => tor("netz_automatik_heute", {}) } : {}),   // hotfix:lesbar_1215 (K12, R56) : la trace du jour, le compteur de la carte Autopilot (AUS : aucune porte)
+    setzen: ({ stufe, bereich = null }) => (leserAn() ? tor("zwilling_selbststaendigkeit_setzen", { p_stufe: stufe, p_domaene: bereich, p_grund: null }).then((r) => { if (r && !r.fehler) autopilotNachReglung(); return r; }) : tor("zwilling_selbststaendigkeit_setzen", { p_stufe: stufe, p_domaene: bereich, p_grund: null })), ...(lesbarAn() ? { heute: () => tor("netz_automatik_heute", {}) } : {}),   // hotfix:lesbar_1215 (K12, R56) : la trace du jour, le compteur de la carte Autopilot (AUS : aucune porte)   // VERNETZUNG V2 (17.12) : clé vernetzung:leser_1217 AN → niveaux relus après le réglage (setzen)
   };
 }
 

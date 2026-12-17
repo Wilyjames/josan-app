@@ -427,7 +427,7 @@ function Autonomie({ P, melden, start }) {
   const darf = d.darf_autonomie === true;
   const setze = async (z, n) => {
     setLaeuft(z.id);
-    try { const r = await P.autonomieSetzen({ id: z.id, stufe: n }); melden(r, `Stufe ${n}: ${z.e}`); if (!r.fehler) await holen(); } finally { setLaeuft(null); }
+    try { const r = await P.autonomieSetzen({ id: z.id, stufe: n }); melden(r, `Stufe ${n}: ${z.e}`); if (!r.fehler) { await holen(); autopilotNachReglung(); } } finally { setLaeuft(null); }
   };
   return (
     <>
@@ -445,6 +445,7 @@ function Autonomie({ P, melden, start }) {
             <div className="zrg-oben">
               <span className="zrg-marke" data-ton="info">{s5 && z.stufe === 5 ? tt(STUFE5_MARKE) : <>{tt("Stufe")} {z.stufe} · {tt(STUFEN[z.stufe - 1].name)}</>}</span>
               {z.grenze < 4 ? <span className="zrg-marke" data-ton="warn">{tt("Grenze")} {z.grenze}</span> : null}
+              {leserAn() ? <span className="zrg-marke" data-ton="info" data-vernetzung="quelle">{tt(zeileWirksamText(z))}</span> : null}
               <span className="zrg-meta">{z.m}{z.b ? ` · ${z.b}` : ""}</span>
             </div>
             <h4>{z.e}</h4>
@@ -518,3 +519,4 @@ import { leitstandAn, fristenWirkenAn } from "../leitstand/schalter.js"; import 
 import { vuesAn } from "../../planspiel1215/host/vues/schalter.js"; import { PlanspielEinstellen } from "../../planspiel1215/host/vues/PlanspielVues.jsx"; import { verlaufAkteur } from "../../../lib/verlauf.js"; import { q6An } from "../q6/schalter.js"; import EinstellenPremium from "../q6/Einstellen.jsx"; import { simAbsichtNehmen } from "../q6/simAbsicht.js"; import { q6UebernehmenArt } from "../q6/weitere.js"; import { eineSeiteAn } from "../eineSeite/eineSeite.js"; import EineSeite from "../eineSeite/EineSeite.jsx"; import SollZiele from "../eineSeite/SollZiele.jsx"; import { erweitertAn } from "../eineSeiteRueckbau/schalter.js"; import NetzErweitert from "../eineSeiteRueckbau/Erweitert.jsx"; import SelbstWahl from "../selbst/SelbstWahl.jsx"; import { selbstAn, SELBST_TEXT } from "../selbst/selbst.js";   // AUTO-1214 (14.12) : la Selbstständigkeit 1–5 sous zwilling:autopilot_1214 (AUS : rien) · HF1 ligne 13 (13.12) : Soll des objectifs de profil et des conditions, même clé   // Z1 · Q6 (13.12) : l'onglet « Einstellen » (≤ 3 réglages par profil)
 import { schwellenAn } from "../q2rest/schwellenVorschlag.js"; import SchwellenVorschlaege from "../q2rest/SchwellenVorschlaege.jsx";   // N3 · Q2 reste (13.12), point 3 : « Vorgeschlagene Schwellen » (clé n3:q2_reste_1213)
 import { Stufe5Zeile } from "../stufe5/Stufe5Zeile.jsx"; import { useStufe5, stufe5Frei } from "../stufe5/useStufe5.js"; import { STUFE5_MARKE } from "../stufe5/stand.js";   // Z1 A5 (13.12) : Stufe 5 sous zwilling:stufe5_1213 (AUS : rien de lu, la marche 5 « bald » comme hier) — import en bas
+import { leserAn, zeileWirksamText } from "../../../lib/vernetzung/leser.js"; import { autopilotNachReglung } from "../../../lib/autopilot/autopilot.js";   // VERNETZUNG V2 (17.12) : clé vernetzung:leser_1217 — AUS : rien affiché, rien relu

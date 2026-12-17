@@ -7,6 +7,7 @@
 //  La paie n'a PAS de domaine : elle reste humaine, aucune clé ne l'allume.
 // ============================================================
 import { schalterAn } from "../schalterKarte.js";   // le lecteur pur de la carte (posé par backendFlag.js dans l'app ; carte vide = tout AUS)
+import { leserAn, domaeneStufe } from "../vernetzung/leser.js";   // VERNETZUNG V2 (17.12) : clé vernetzung:leser_1217 AUS → aucun effet
 
 export const AUTOPILOT_SCHALTER = "zwilling:autopilot_1214";
 export const AUTOPILOT_DOMAENEN = Object.freeze(["netz", "plan", "terrain", "ln", "geld", "res", "verw", "komm"]);
@@ -50,6 +51,7 @@ export async function autopilotStufenLaden(rpc = null) {
 /** Le niveau 1–5 du domaine, ou null (clé AUS, domaine inconnu, niveaux non lus). */
 export function autopilotStufe(domaene) {
   if (!autopilotAn(domaene) || !stufen) return null;
+  if (leserAn()) return domaeneStufe(domaene, stufen);   // VERNETZUNG V2 : le lecteur unique (même valeur tant que V3 n'est pas posé)
   const n = stufen[domaene];
   return Number.isInteger(n) && n >= 1 && n <= 5 ? n : null;
 }
@@ -65,8 +67,15 @@ let karteAn = false;
 export function autopilotKarteGekommen(karte, laden = autopilotStufenLaden) {
   const jetzt = !!karte && typeof karte === "object" && karte[AUTOPILOT_SCHALTER] === "an";
   if (!jetzt) { if (karteAn) autopilotStufenSetzen(null); karteAn = false; return null; }
-  if (karteAn) return null;
+  if (karteAn) return leserAn() && !(typeof window === "undefined" && laden === autopilotStufenLaden) ? laden() : null;   // VERNETZUNG V2 : clé AN → relue à chaque carte, fin de la lecture unique
   karteAn = true;
+  if (typeof window === "undefined" && laden === autopilotStufenLaden) return null;
+  return laden();
+}
+/** VERNETZUNG V2 (17.12) : relit les niveaux après un « Ja » ou un réglage. Clé vernetzung:leser_1217 AUS, clé maîtresse de
+ *  l'autopilote AUS, ou hors navigateur sans lecteur fourni → rien (null). */
+export function autopilotNachReglung(laden = autopilotStufenLaden) {
+  if (!leserAn() || !karteAn) return null;
   if (typeof window === "undefined" && laden === autopilotStufenLaden) return null;
   return laden();
 }

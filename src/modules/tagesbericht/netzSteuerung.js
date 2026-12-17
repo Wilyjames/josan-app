@@ -15,6 +15,7 @@
 //  CE FICHIER EST PUR : ni React, ni I/O, ni horloge. Ids et nombres, aucun nom de personne.
 // ============================================================
 import { AKTIONEN, PALIER_NAMEN, werteVon, elementSchutz } from "../../lib/zwilling/reglerSimulation.js";
+import { leserAn, netzGrenzeMax } from "../../lib/vernetzung/leser.js";   // VERNETZUNG V2 (17.12), clé vernetzung:leser_1217
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
@@ -62,9 +63,17 @@ export function steuerungFehler(r) {
 
 /** Le plafond d'un élément (garde-fou) : { max, text }. */
 export function stufenGrenze(schutz) {
+  if (leserAn()) return stufenGrenzeVernetzt(schutz);   // VERNETZUNG V2 : le plafond du lecteur unique, même texte
   if (schutz === "paie") return { max: 0, text: "Lohn: Stufe 0 (Schutz)" };
   if (schutz) return { max: 1, text: `max. Stufe 1 (Schutz${SCHUTZ_TEXT[schutz] ? `: ${SCHUTZ_TEXT[schutz]}` : ""})` };
   return { max: 3, text: "" };
+}
+/** VERNETZUNG V2 (17.12) : le plafond vient de src/lib/vernetzung (V3 le rendra réglable) ; le texte suit la valeur. */
+function stufenGrenzeVernetzt(schutz) {
+  const max = netzGrenzeMax(schutz);
+  if (max === 0) return { max, text: `${schutz === "paie" ? "Lohn" : `Schutz${SCHUTZ_TEXT[schutz] ? `: ${SCHUTZ_TEXT[schutz]}` : ""}`}: Stufe 0 (Schutz)` };
+  if (max < 3) return { max, text: `max. Stufe ${max} (Schutz${SCHUTZ_TEXT[schutz] ? `: ${SCHUTZ_TEXT[schutz]}` : ""})` };
+  return { max, text: "" };
 }
 /** Les choix offerts pour un élément : "" (Standard) seulement tant qu'aucune ligne n'existe ; jamais au-dessus du plafond. */
 export function stufeOptionen(schutz, { hatZeile = false } = {}) {

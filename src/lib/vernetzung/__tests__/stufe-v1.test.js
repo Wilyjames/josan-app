@@ -9,6 +9,8 @@ import { describe, it, expect } from "vitest";
 import { stufeFuer, netzZuStufe, netzDeckel, NETZ_ZU_STUFE, VERNETZUNG_SCHALTER, grundText } from "../stufe.js";
 import { ABLAUF_DOMAENE } from "../domaenen.gen.js";
 import { FAELLE, quellenVon } from "./_faelle-v1.js";
+const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js", "src/modules/tagesbericht/netzSteuerung.js",
+  "src/modules/zwillingRegler/etape7/ReglerSeite.jsx", "src/modules/zwillingRegler/selbst/selbst.js"].sort();
 
 describe("VERNETZUNG V1 · stufeFuer : un ordre, une réponse", () => {
   for (const f of FAELLE) it(`cas ${f.nr} — ${f.was}`, () => {
@@ -46,10 +48,11 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
     expect(/Date\.now|new Date|fetch\(|supabase/.test(t.replace(/\/\/.*$/gm, ""))).toBe(false);
     expect(VERNETZUNG_SCHALTER).toBe("concept:vernetzung_1217");
   });
-  it("clé AUS : aucun fichier de l'app n'importe src/lib/vernetzung (l'app est inchangée)", () => {
-    let out = ""; try { out = execFileSync("git", ["grep", "-l", "-E", "from ['\"][./]*(lib/)?vernetzung/|lib/vernetzung/", "--", "src"], { cwd: RACINE, encoding: "utf8" }); } catch { out = ""; }
+  // V2 (17.12) : les quatre lecteurs importent leser.js (clé vernetzung:leser_1217) — la liste est FERMÉE ; personne d'autre.
+  it("seuls les lecteurs branchés par V2 importent src/lib/vernetzung (liste fermée)", () => {
+    let out; try { out = execFileSync("git", ["grep", "-l", "-E", "from ['\"][./]*(lib/)?vernetzung/|lib/vernetzung/", "--", "src"], { cwd: RACINE, encoding: "utf8" }); } catch { out = ""; }
     const nutzer = out.split("\n").filter(Boolean).filter((f) => !f.startsWith("src/lib/vernetzung/"));
-    expect(nutzer).toEqual([]);
+    expect(nutzer.sort()).toEqual(V2_LESER);
   });
   it("domaenen.gen.js est à jour (généré par script)", () => {
     expect(() => execFileSync("node", ["scripts/vernetzung/domaenen-bauen.mjs", "--check"], { cwd: RACINE, encoding: "utf8" })).not.toThrow();

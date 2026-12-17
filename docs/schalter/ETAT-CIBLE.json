@@ -3543,6 +3543,26 @@
    "fiche": "docs/schalter/hotfix-chiffres-regler-1215.md",
    "migration": "20261215121500_chiffres_regler_autopilot_einmal.sql",
    "bemerkung": "15.12 (REPRISE, audit des chiffres « regler ») : garde lue par 20261215121500_chiffres_regler_autopilot_einmal.sql (hotfix_chiffres_regler_1215_an) et par le client (src/lib/hotfixChiffresRegler1215.js). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Clé absente en prod le 15.12 (lecture seule) ; une bascule par REPRISE = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "concept:vernetzung_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/concept-vernetzung-1217.md",
+   "migration": "20261217120100_vernetzung_leser.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V2) : clé maîtresse de la VERNETZUNG, lue par 20261217120100_vernetzung_leser.sql (public.vernetzung_leser_an, avec vernetzung:leser_1217). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès) ; une bascule par la coordination = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:leser_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-leser-1217.md",
+   "migration": "20261217120100_vernetzung_leser.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V2) : garde lue par 20261217120100_vernetzung_leser.sql (public.vernetzung_leser_an, EN PLUS de concept:vernetzung_1217) : zwilling_autonomie_darf et autopilot_darf passent par vernetzung_stufe. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
   }
 ]
 }
