@@ -46,5 +46,9 @@ id du catalogue tiré du code de plus de 40 caractères reçoit un **id moteur**
 31 premiers caractères + « _ » + FNV-1a de l'id, 40 caractères), aux deux seules portes : `katalogTor.js` (client ; `code_id` garde
 l'id du code, et `nrMax` / `jumeauKatalogSchritte` / `jumeauVerlauf` reconnaissent les deux) et `scripts/adapt-jumeau-1216/katalog-sql.mjs`
 (serveur, migration 20261216400000 régénérée : 58 lignes). Les 327 autres ids ne changent pas. Clé AUS : rien n'est lu.
-Banc : `src/lib/zwilling/__tests__/motor-id-1217.test.js`. Reste noté : `signale_v2_plan.ablauf` (migration 20261216300000) garde
-l'id du code dans 3 lignes (bericht_gemeldet, kraftstoff_nachricht, tankbeleg_doppelt) ; côté client, la porte le traduit (motorSchritt).
+Banc : `src/lib/zwilling/__tests__/motor-id-1217.test.js`.
+**En prod** (400000 appliquée le 17.12 ~01h, clé AN) : `20261217200800` fait passer les données serveur aux ids moteur — les
+58 lignes de `jumeau_katalog_1216`, les 9 renvois de `signale_v2_plan.ablauf` (aufgabe_*, todo_*, bericht_gemeldet,
+kraftstoff_nachricht, tankbeleg_doppelt) et toute autre colonne qui en porterait (hors paie, journaux, app_state) ; idempotente,
+inverse fournie. Comptage lecture seule avant/après : `scripts/adapt-jumeau-1216/ids-lang-zaehlen.sql`.
+Banc : `src/lib/zwilling/__tests__/jumeau-motor-ids-1217-pglite.test.js` (part de l'état prod).
