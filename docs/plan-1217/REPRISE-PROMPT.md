@@ -179,7 +179,7 @@ Les clés wirkung s'allument quand le domaine a passé V6.reprise et que la pose
 
 ## 5. Pose en cours : 1217-h
 
-**Branche :** `reprise/pose-1217-h` dans le worktree wt-f, HEAD 728f6f5f0b. Elle n'était pas encore poussée au moment de l'écriture : vérifie avec `git ls-remote`. Si elle est absente, refais-la depuis pose-1217-g. Contenu :
+**Branche :** `reprise/pose-1217-h` dans le worktree wt-f, HEAD 728f6f5f0b. Elle est poussée. Contenu :
 - B lots 42 netz 561f75fb1f, 43 geld 054dc90cf2, 44 ln 58db2633ad, via `reprise/ablaeufe-katalog-1217` ;
 - V2 K4 + lohn 3e2ba4e058 / 31347b9f20, via `reprise/c8-k4-tb-buero-1217`, migration 201600.
 
