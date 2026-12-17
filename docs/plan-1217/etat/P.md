@@ -11,18 +11,21 @@ Le Planspiel (src/modules/planspiel1215/**) devient le PUPITRE du jumeau, derri�
 - P2 RÉGLER par Ablauf / domaine / « Alles auf Maximum » (Lohn: manuell), borné au plafond, portes existantes, chefin seule.
 - P3 RÉGLER le moteur (Netz-Motor, Daueraufträge, Fristen, Soll/Ziele, Kanäle) par les portes existantes.
 
-## Étape exacte (13:55 UTC)
-Lecture faite : PlanspielTor.jsx (non épinglé), gardes H4 (rpc limités au relevé 6346443653 → les RPC V4/V5 passent par des
-modules de l'app hors planspiel1215), gestes existants (autonomie, selbst, netz, soll, fristen), vernetzung (stufe.js, leser.js,
-gesten.js plafonds par pas, ausfuehren.js ordres, ketten/ereignisse/luecken .gen), KettenRegler.jsx (zwilling_ablauf_stufe_setzen,
-zwilling_kette_stufe_setzen), KATALOG.json (endSignal → destinataires).
-TRANCHÉ : panneau « Steuerpult » sous la ville dans l'onglet Planspiel (clé planspiel:pupitre_1217), chargé dans le morceau
-spaet.js (aucun asset de plus) ; lecteur pur lesen/pupitre.js ; ports d'écriture = ceux de KettenRegler (module voisin
-zwillingRegler/vernetzung/kettenPorten.js), Selbstständigkeit (geste selbst) pour le domaine.
-En cours : écriture du lot P1.
+## Étape exacte (14:25 UTC)
+LOT P1 (VOIR) écrit, non commité ; bancs en cours (gardes + sicherheit, UTC puis Berlin).
+TRANCHÉ :
+- panneau « Steuerpult des Zwillings » SOUS la ville, onglet Planspiel, clé planspiel:pupitre_1217 (PlanspielTor.jsx → PultPlatz,
+  import() de host/pupitre/Pupitre.jsx = SON morceau : clé AUS rien téléchargé ; build factice 140 assets, 0 hôte réel) ;
+- relevé généré scripts/pupitre-1217/bauen.mjs [--check] → lesen/pupitre.gen.json (700 Abläufe, plafonds par pas via
+  gesteDeckel, Türen AUS/AN, chaînes, suites V7, trous V8, forme du signal + destinataires) ;
+- lecteur pur lesen/pupitre.js (stufeFuer du lecteur unique) ; lectures host/pupitre/pupitreDaten.js par `tor`
+  (zwilling_ablauf_stufen_lesen, autopilot_stufen_lesen), AUFTRAG_PORTEN.lesen, steuerungRepository.verlauf.
+- P2 prévu : zwilling_ablauf_stufe_setzen (par Ablauf, borné au plafond côté client ; le serveur refuse la paie),
+  par domaine / Alles auf Maximum = suite de ces appels, Grund obligatoire, chefin (darf du serveur).
 
 ## Fichiers non commités
-aucun
+src/modules/planspiel1215/host/{PlanspielTor.jsx,schalter.js}, host/pupitre/{Pupitre.jsx,pupitreDaten.js,__tests__/pupitre-1217.test.jsx},
+lesen/{pupitre.js,pupitre.gen.json,__tests__/pupitre.test.js}, scripts/pupitre-1217/bauen.mjs
 
 ## Suite
-Lecture → plan détaillé P1 → lot 1.
+Bancs verts → fiche docs/schalter/planspiel-pupitre-1217.md + index des fiches → commit LOT 1 → captures → « P LOT 1 PRÊT ».
