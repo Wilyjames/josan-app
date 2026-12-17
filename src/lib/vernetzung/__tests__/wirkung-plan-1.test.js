@@ -32,14 +32,15 @@ describe("V6.plan.1 · ① la clé du domaine", () => {
 });
 
 describe("V6.plan.1 · ② ③ gestes, plafonds, couverture", () => {
-  it("271 gestes, 131 Abläufe, tous à 1 avec raison sauf le rappel (3) ; ids uniques ; aucun pas oublié, aucun hors catalogue", () => {
+  it("271 gestes, 131 Abläufe, plafonds 1/2/3/4 (reprise), raison sous 4 ; ids uniques ; aucun pas oublié, aucun hors catalogue", () => {
     expect(PLAN_GESTEN.length).toBe(271);
     expect(new Set(PLAN_GESTEN.map((g) => g.id)).size).toBe(271);
     expect(new Set(PLAN_GESTEN.map((g) => g.ablauf)).size).toBe(131);
     expect(PLAN_AUSLOESER.map((a) => a.id)).toEqual(["pl.anforderungen.anforderungStellen.anforderungErinnern"]);
-    const mehr = PLAN_GESTEN.filter((g) => g.ausfuehren || gesteDeckel(g, {}) !== 1);
-    expect(mehr.map((g) => [g.id, gesteDeckel(g, {})])).toEqual([["pl.anforderungen.anforderungStellen.anforderungErinnern", 3]]);
-    expect(PLAN_GESTEN.every((g) => g.deckelGrund)).toBe(true);
+    // V6.reprise plan.r1 : les pas à porte de module montent à ce que le code permet (8 à 2, 18 à 3, 13 à 4) ; voir wirkung-plan-reprise.test.js
+    const stufen = {}; for (const g of PLAN_GESTEN) stufen[gesteDeckel(g, {})] = (stufen[gesteDeckel(g, {})] || 0) + 1;
+    expect(stufen).toEqual({ 1: 232, 2: 8, 3: 18, 4: 13 });
+    expect(PLAN_GESTEN.filter((g) => gesteDeckel(g, {}) < 4).every((g) => g.deckelGrund)).toBe(true);
     expect(gesteGrenzeText(PLAN_GESTEN.find((g) => g.id === "pl.app.lnKlassisch.lnGeprueft"))).toBe("Den Leistungsnachweis prüft und führt nur ein Mensch: höchstens Stufe 1");
     expect(gesteGrenzeText(PLAN_GESTEN.find((g) => g.id === "pl.app.istZeitEntscheiden.istZeitBestaetigen"))).toBe("Berührt Stunden und Lohn: der Zwilling schreibt hier nichts: höchstens Stufe 1");
     const lot = new Set(ZUORDNUNG.regler_ohne_wirkung.filter((e) => e.ablauf && /^V6\.plan\./.test(String(e.lot || ""))).map((e) => e.ablauf));

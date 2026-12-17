@@ -820,3 +820,61 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - `wirkung-verw-reprise.test.js` 6 : chaque porte factice, l'exécution et le Rückgängig, les plafonds 4 et 3, et plus aucune raison de prudence à 1 ou 2.
   - Bancs verw 1a, 1d, 2bc, 3a, 3b et 3c mis à jour (comptes et raisons).
   - `src/lib/vernetzung` : 220/220 en UTC et en Europe/Berlin. Build : 139 assets, départ inchangé (aucun code de la Vernetzung dans index ni vendor-start), `dist/` factice.
+
+## LOT 37 · V6.reprise · plan.r1 — les pas plan à porte de module
+
+- **Découpage** (mon choix) : plan compte 271 gestes. Je le traite en deux lots :
+  - r1 (ce lot) : les pas qui passent par une porte de module ;
+  - r2 : les pas dont la trace mène à App.jsx (Erlös, Rechnungen, Zugänge, Versand WhatsApp, Kraftstoff, LN klassisch) et les 5 `befehle.*`.
+- **Plafonds avant → après** : 1 : 270 → 232 · 2 : 0 → 8 · 3 : 1 → 18 · 4 : 0 → 13.
+- **Fichier neuf** `wirkung/planReprise.js`. plan.js l'importe (1 import et 3 lignes de fusion) : un exécuteur sans plafond nommé monte à ce que le code permet (`gesteDeckel`).
+- **Exécuteurs à 4, avec Rückgängig** :
+  - Aufgabe zuweisen et Entscheidung übernehmen : `todoSpeichern`, défaits par `todoLoeschen` ;
+  - Aufgabe prüfen et Prüfung aufheben : l'un défait l'autre ;
+  - Unteraufgabe : la case cochée revient à son état ;
+  - Organisation vorschlagen et akzeptieren : défaits par `todoOrganisationZurueckziehen` ;
+  - Ziel anlegen : défait par `zielLoeschen` ;
+  - Bericht archivieren et wiederherstellen : l'un défait l'autre ;
+  - Entscheidung vertagen : défaite par `entscheidungAufschubZuruecknehmen`, avec le `lfd` rendu ;
+  - Rückmeldung validieren : défaite par `rueckRepository.zuruecknehmen` ;
+  - Anforderung stellen (RPC `team_anforderung_*`) : défaite par `zurueckziehen`.
+- **Exécuteurs à 3 (Ja)** :
+  - Aufgabe : Status (×2), löschen, kommentieren ;
+  - Organisation zurücknehmen ;
+  - Ziel : prüfen, löschen ;
+  - Bericht : Status, löschen ;
+  - Entscheidung : Aufschub zurücknehmen, zurücknehmen ;
+  - Steuerfall : Antwort zurücknehmen ;
+  - Rückmeldung zurücknehmen ;
+  - Planungsfall erledigen ;
+  - Wochenbestätigung zurücknehmen (porte de la Bestätigung ; la paie n'est pas touchée) ;
+  - Anforderung zurückziehen ;
+  - Genehmigung zurücknehmen.
+- **À 2 (le contenu n'est connu que d'un humain, ou il remplit tout un formulaire)** :
+  - Steuerfall beantworten ;
+  - Adressen erfassen ; Distanz korrigieren ;
+  - Gewichte (Barem) ; GF-Leitlinien ;
+  - Gesprächstermin anlegen et verschieben (la porte demande l'heure) ;
+  - LN-Klärung beantworten.
+- **Restent à 1, raison technique ou légale** :
+  - Krankmeldung (×3) : Art. 9.
+  - Präsenz, Durchführung, Check-in korrigieren (×7) : fait constaté sur place.
+  - Abwesenheit entscheiden, Urlaubsänderung : la porte exige le Schreiber de la fenêtre (« Diese Tür schreibt nie allein »).
+  - Plan an alle senden (×8) : `planAnAlleSenden` exige `setMsgs` et `setWaState`.
+  - Erinnerung der Unbestätigten : la porte ne monte que l'échelon.
+  - Rückmeldung erfassen, Ablehnung korrigieren : réponse arrivée par téléphone ou WhatsApp, un canal que le Zwilling n'a pas.
+  - Anhang : un fichier choisi sur un appareil.
+  - Gelesen, gesehen : le fait de lire.
+  - Bericht hochmelden et Ziel rückmelden : c'est le geste de l'Abteilung, au nom de qui le Zwilling n'écrit pas.
+  - Geo-Matrix : calculée par le service de cartes, dans la fenêtre.
+  - Import : le fichier est dans l'aperçu de la fenêtre.
+  - « per WhatsApp gesendet » : le fait d'avoir envoyé.
+  - Tausch : le code verrouille le Tausch automatique (`TAUSCH_AUTO_FREIGEGEBEN = false`).
+  - Les actes du Mitarbeiter dans son portail ne changent pas.
+- **Bancs** :
+  - `wirkung-plan-reprise.test.js` : 5 tests ;
+  - `wirkung-plan-1` : comptes ajustés ;
+  - `src/lib/vernetzung` : 225/225 en UTC et en Europe/Berlin.
+- **Build factice** : 139 assets, reel 0 ; aucune ligne de la reprise dans index ni vendor-start.
+- Aucune migration.
+- La fiche `vernetzung-wirkung-1217.md` reçoit aussi l'entrée V6.reprise, oubliée au LOT 36.

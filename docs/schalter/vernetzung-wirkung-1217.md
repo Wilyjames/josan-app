@@ -68,3 +68,22 @@
 **Retour en arrière** : clé absente. Aucune migration.
 
 **Banc** (UTC et Europe/Berlin) : `src/modules/zwillingRegler/__tests__/autonomie-beleg-1217.test.js`.
+
+## V6.reprise : le plafond d'un pas = ce que le code permet (LOT 36 verw, LOT 37 plan.r1)
+
+Pas de nouvelle clé : chaque domaine reste sous sa clé `vernetzung:wirkung_<dom>_1217`. Comme verw est AN en prod, le LOT 36 entre en service avec sa mise en prod. Plan est AUS tant que la coordination ne le pose pas.
+
+**AN** :
+- Les pas qui ont une porte d'écriture reçoivent un exécuteur : jusqu'à 4 avec Rückgängig, sinon 3 avec Ja.
+- Le niveau réglé du Regler reste celui d'aujourd'hui : c'est lui qui retient le Zwilling.
+- verw : 15 gestes à 4, 25 à 3.
+- plan.r1 : 13 à 4, 18 à 3, 8 à 2 (brouillon).
+- Les plafonds restants ont une raison technique (Schreiber ou setters de la fenêtre, App.jsx ; pas de canal) ou légale (Art. 9 ; fait constaté sur place).
+
+**AUS** : rien n'est chargé, comme avant.
+
+**Retour en arrière** : la clé du domaine absente. Aucune migration.
+
+**Bancs** (UTC et Europe/Berlin) :
+- `src/lib/vernetzung/__tests__/wirkung-verw-reprise.test.js` ;
+- `src/lib/vernetzung/__tests__/wirkung-plan-reprise.test.js`.

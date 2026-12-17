@@ -25,6 +25,7 @@ import { ausloeserRegistrieren } from "../lauf.js";
 import { anforderungenRepository } from "../../../modules/anforderungen/anforderungen.js";
 import { anforderungZeile } from "../../../modules/anforderungen/dispoAnsicht.js";
 import { berlinTag } from "../../dates.js";
+import { PLAN_REPRISE } from "./planReprise.js";
 
 export const D = "plan";
 const FENSTER = "Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie";
@@ -332,7 +333,9 @@ const SONDER = {
 export const PLAN_GESTEN = Object.freeze(ZEILEN.map(([ablauf, schritt, text, grund]) => {
   const voll = /^D\d\./.test(ablauf) ? ablauf : `D1.${ablauf}`;
   const id = `pl.${voll.slice(3)}.${schritt.slice(schritt.indexOf(".") + 1)}`;
-  return Object.freeze({ id, ablauf: voll, schritt, text, entwurf: () => ({}), deckel: 1, deckelGrund: grund, ...(SONDER[id] || {}) });
+  const r = PLAN_REPRISE[id];   // V6.reprise plan.r1 : un exécuteur sans plafond nommé monte à ce que le code permet (gesteDeckel)
+  const basis = r && r.ausfuehren && r.deckel == null ? { id, ablauf: voll, schritt, text } : { id, ablauf: voll, schritt, text, deckel: 1, deckelGrund: grund };
+  return Object.freeze({ entwurf: () => ({}), ...basis, ...(r || {}), ...(SONDER[id] || {}) });
 }));
 export const PLAN_AUSLOESER = Object.freeze([
   { id: ERINNERN, geste: ERINNERN, async finden(cache, jetzt = new Date()) {
