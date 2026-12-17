@@ -99,6 +99,150 @@ Copie-les dans ton scratchpad. Ils lisent `SUPABASE_ACCESS_TOKEN` depuis l'envir
   - Les fenêtres répondent « <X> LOT n PRÊT <sha> ».
   - Lis les notifications dès qu'elles arrivent.
 
+
+## 2bis. TESTS : mode d'emploi détaillé (à suivre à la lettre)
+
+### Préparer un worktree de pose
+```
+git fetch origin reprise/pose-1217-<dernière>
+git worktree add -b reprise/pose-1217-<lettre> <scratchpad>/wt-x origin/reprise/pose-1217-<dernière>
+ln -s /home/user/josan-app/node_modules <scratchpad>/wt-x/node_modules   # sinon vite et vitest sont introuvables
+```
+Si `/home/user/josan-app/node_modules` manque, lance `npm ci` dans le dépôt principal (le hook de session le fait d'habitude).
+
+### Fusionner les lots
+`git -c user.name=REPRISE -c user.email=reprise@bus merge --no-edit -q origin/<branche du lot>`
+
+En cas de conflit :
+- **Fichiers générés** (fichenIndex.json, schalterManifest.json, echtzeitKarte.js) : lance `bash docs/plan-1217/outils/gen-resolve.sh`. Il prend « theirs », régénère par script et refuse s'il reste un autre conflit.
+- **ETAT-CIBLE, manifest-abweichungen, longue ligne NACH de vertretung-pglite** : `python3 outils/resolve-commun.py <etat|manifest|vertretung>`, sinon à la main par union.
+- **Tests à épinglage** (chiffres-einsatz-1215.test.jsx…) : garder la version qui correspond au code réellement fusionné. Les fichiers épinglés sont à l'octet de la base 68cdb3a561, selon la voie C22.
+
+### Contrôles avant les tests (obligatoires)
+```
+node scripts/zwilling-fichen-index.mjs; node scripts/messung-schalter-manifest.mjs; node scripts/echtzeit-karte.mjs
+node scripts/ablaeufe-1216/rassembler.mjs --check   # si « pas à jour » : lancer sans --check, puis commit des fichiers régénérés
+git status --short                                   # doit être vide, sinon commit des générés (fichier par fichier)
+git diff --name-only <base prod> | grep -E 'supabase/migrations|App.jsx|AssistentFrage|/lohn'   # repérer migrations, fichiers interdits et paie
+```
+- App.jsx et AssistentFrage.jsx : aucune ligne ajoutée.
+- Aucun fichier de paie modifié.
+
+### Build factice (≤ 140 assets, 0 hôte)
+```
+rm -rf dist; F=https://faux.supabase.co; VITE_SUPABASE_URL=$F VITE_SUPABASE_ANON_KEY=faux VITE_SUPABASE_URL_PRODUKTION=$F VITE_SUPABASE_ANON_KEY_PRODUKTION=faux VITE_SUPABASE_URL_STAGING=$F VITE_SUPABASE_ANON_KEY_STAGING=faux npx vite build > ../build.log 2>&1; echo $?
+ls dist/assets | wc -l            # ≤ 140 (aujourd'hui 139 ; P1 risque d'atteindre 140)
+grep -rl -e uvtruhrykxkvjutbzkup -e sbiwnyrmfroabvnbjslj dist | wc -l   # = 0
+```
+Avant pose-cloud, fais `rm -rf dist` : le script recompile lui-même avec les vraies clés.
+
+### Liste des fichiers de test d'une pose
+1. Les fichiers de test touchés depuis la prod : `git diff --name-only <sha prod> | grep -E '\.test\.(js|jsx|mjs)$'`.
+2. La liste de la pose précédente (`docs/plan-1217/outils/listes/tests-<lettre>.txt`).
+3. Toujours :
+   - `src/lib/vernetzung/__tests__/*.test.*` ;
+   - `src/modules/planspiel1215/__tests__/planspiel-1215-garde/*.test.*` ;
+   - `src/modules/signale1216/__tests__/*.test.*` ;
+   - `src/__tests__/chiffres-einsatz-1215/chiffres-einsatz-1215.test.jsx` ;
+   - `src/modules/tagesbericht/__tests__/vertretung-pglite.test.js` ;
+   - `src/modules/planspiel1215/lesen/__tests__/ablaeufe-v2-1216.test.js`.
+4. Retirer les fichiers d'aide dont le nom commence par `_` : `grep -vE '/_[^/]*$'`. Puis `sort -u`.
+
+### Lancer les tests
+`WT=<chemin du worktree> bash docs/plan-1217/outils/run-tests.sh <TZ> <liste> <sortie>`
+- Le script lance un fichier à la fois : `TZ=<TZ> npx vitest run <fichier> --maxWorkers=1`, avec un délai max de 1 200 s par fichier.
+- Chaque ligne de sortie a la forme « fichier :: Tests n passed (n) ». La dernière ligne est « FINI ».
+- Le faire en `TZ=UTC` PUIS en `TZ=Europe/Berlin`, en arrière-plan :
+  ```
+  (WT=wt-x bash run-tests.sh UTC l.txt r-utc.txt; WT=wt-x bash run-tests.sh Europe/Berlin l.txt r-ber.txt) &
+  ```
+- **Contrôle :** `grep -v passed r-utc.txt r-ber.txt` doit afficher seulement « FINI ». Une ligne vide après « :: » signale un fichier d'aide, ou un fichier tué par le délai ou par manque de mémoire : relance ce fichier seul.
+- **Durée :** environ 10 s par fichier en moyenne ; 70 fichiers ≈ 15 à 25 min par fuseau. Ne pas lancer deux séries à la fois : c'est plus lent et la mémoire manque.
+
+### Banc de sécurité du Planspiel
+- Fichier : `src/modules/planspiel1215/host/__tests__/planspiel-1215-sicherheit.test.js` (liste `listes/bench.txt`).
+- Environ 15 min par fuseau, résultat attendu 8/8 en UTC et à Berlin.
+- Obligatoire si le Planspiel, la base (migrations) ou le build changent ; pas nécessaire pour un lot qui touche seulement src/lib/vernetzung.
+
+### Migrations
+- **Toujours dans cet ordre :** staging d'abord (sbiwnyrmfroabvnbjslj), vérification (comptes + smoke), PUIS prod (uvtruhrykxkvjutbzkup).
+- **Commande :** `node mig.mjs <ref> supabase/migrations/<v>_<nom>.sql <v> <nom>`. Il applique la migration, puis l'enregistre dans supabase_migrations.schema_migrations.
+- **Si une migration dépend d'une clé** (« clé AUS : n'écrit rien »), allume d'abord la clé dans app_config.read_from, PUIS joue la migration. C'est le cas de :
+  - 201900 (hotfix:alt_weg_1217) ;
+  - 202000 et 202100 (vernetzung:auto_max_1217).
+- **Vérifier qu'une migration est posée :** `select version from supabase_migrations.schema_migrations where version in (...)`.
+- **Ne jamais modifier une migration déjà posée en prod :** écrire un delta.
+
+### Mise en prod
+```
+cd <worktree>; rm -rf dist; bash scripts/pose/pose-cloud.sh staging && bash scripts/pose/pose-cloud.sh produktion
+```
+- Le script compile une fois, pose le staging, écrit un témoin (valable 30 min), puis pose la prod depuis le même dist.
+- La sortie se termine par « ✓ Production posee : index-XXXX.js ».
+- La prod répond sur josan-cockpit.de. Le script compare le contenu des deux mondes après 45 s.
+
+### Après la pose
+1. Smoke : `node q.mjs <ref> "$(cat smoke.sql)"` et `smoke3.sql`. Il faut 8 × "ok":true, dans les deux mondes.
+2. Allumer les clés :
+   ```
+   update public.app_config set value = value || jsonb_build_object('<k>','an') where key='read_from'
+   ```
+   Le faire dans les deux mondes.
+3. Si un contrôle de staging dit « Ausgeschaltet », c'est qu'une clé est AUS sur staging. Aligne alors staging sur prod (copie le jsonb read_from de prod avec `value || '<json>'::jsonb`).
+4. Mettre à jour PLAN.md et ce prompt, puis pousser.
+
+## 2ter. Informations à ne pas oublier
+
+- **Machine :** conteneur cloud.
+  - Dépôt principal : /home/user/josan-app. Sa branche est reprise/v2-socle-1216 (ancienne) : ne pas y committer. Travailler dans les worktrees du scratchpad.
+  - Le hook « untracked files » se plaint si un fichier traîne dans /home/user/josan-app : ne rien y laisser.
+- **Accès Supabase :** variable d'environnement `SUPABASE_ACCESS_TOKEN`, lue par q.mjs et mig.mjs. Ne jamais l'imprimer.
+- **Branches de travail :**
+  - plan / prompt : reprise/plan-1217 ;
+  - poses : reprise/pose-1217-<a…j> ;
+  - fenêtres : voir §6.
+  - Les états des fenêtres sont dans docs/plan-1217/etat/<X>.md, sur reprise/plan-1217 ET sur la branche de la fenêtre.
+- **Rappel des 10 minutes :** `send_later` (delay_minutes 10). À chaque rappel :
+  1. mettre à jour etat/COORD.md ;
+  2. lancer `python3 outils/refresh-reprise.py <wt-plan> /home/user/josan-app "<note>"` ;
+  3. commit et push ;
+  4. si une fenêtre a un état de plus de 15 min, la relancer par send_message priority "now".
+- **Messages aux fenêtres :** `send_message` (session_id). « now » interrompt la fenêtre, « next » entre dans son tour en cours. Les réponses arrivent en notifications : lire avec ReadNotifications.
+  - Une fenêtre peut s'arrêter sans prévenir. Vérifie-la avec get_session et list_events ; si elle est idle, relance-la avec sa mission complète.
+- **Créer une fenêtre :** `create_session` (source_url https://github.com/Wilyjames/josan-app, source_revision = la pose, tags ["plan-1217"], prompt complet avec les règles et « pas d'agent »).
+  - Ne jamais dépasser 4 fenêtres.
+  - Ne jamais archiver une fenêtre avant d'avoir vérifié que `git ls-remote` = son sha local.
+- **Façon de parler à la Chefin :** français simple, sans jargon technique. Dire ce qui est en prod, ce qu'elle peut voir et où (écran ou onglet), ce qui vient, et ce qui a été tranché. Elle veut que tout fonctionne seul, au plus haut niveau d'autonomie, sauf la paie, et que tout se voie et se règle dans le Planspiel. Quand elle envoie une capture avec « hotfix », c'est prioritaire.
+- **Fichiers de doc utiles :**
+  - docs/plan-1217/PLAN.md, INVENTAIRE.md ;
+  - les rapports des lots : C*.md, C8-*.md, K6-abdeckung.md, K8-alt-weg.md ;
+  - docs/stand-1217/B.md ;
+  - les fiches des clés : docs/schalter/*.md ;
+  - le catalogue rassemblé : docs/ablaeufe-1216/CATALOGUE-RASSEMBLE.md ;
+  - le résumé de l'autonomie par Ablauf : src/lib/vernetzung/autoMax.gen.json.
+- **Tables clés :**
+  - jumeau_katalog_1216 (catalogue, 1 376 lignes) ;
+  - zwilling_ablauf_stufe (niveau par Ablauf, rempli par AUTO-MAX) ;
+  - zwilling_autonomie (catalogue du Zwilling, 1 483 lignes) ;
+  - signale_v2_plan (plan des signaux) ;
+  - app_config key 'read_from' (clés) ;
+  - netz_motor_* et tagesbericht_netz_vorschlaege (Netz-Motor ; les anciens ids v1 sont effacés par 201900) ;
+  - sauvegardes : alt_ablaeufe_weg_sicherung, zwilling_auto_max_vorher, zwilling_auto_max_katalog_vorher.
+- **Écrans où la Chefin voit l'autonomie aujourd'hui :**
+  - Zwilling → Regler → onglet « Selbstständigkeit » ;
+  - Leitstand ;
+  - Netz-Cockpit (« Automatik heute ») ;
+  - bientôt le Planspiel-pupitre (clé planspiel:pupitre_1217).
+- **Limites connues :**
+  - build à 139/140 ;
+  - disque limité : effacer dist et les caches en cas de « no space » ;
+  - mémoire limitée : une seule série de tests à la fois, --maxWorkers=1.
+- **Erreurs passées à ne pas refaire :**
+  - annoncer « sans effet » sans vérifier les références ;
+  - perdre un import dans un merge (MeinZwilling) ;
+  - construire une capacité sans l'allumer ni monter les niveaux ;
+  - perdre une demande de la Chefin entre deux fenêtres : chaque demande va dans PLAN.md et dans ce prompt, §5bis et suivants.
+
 ## 3. Procédure d'une pose (à répéter)
 
 1. Worktree depuis la dernière pose en prod. Branche `reprise/pose-1217-<lettre>`.
