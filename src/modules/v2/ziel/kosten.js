@@ -34,7 +34,8 @@ export function kostenVon(ids, ressourcenNachId) {
   return Object.freeze({
     summe: vollstaendig ? r2(bekannt) : null,
     bekannt: r2(bekannt), vollstaendig, posten, fehlt,
-    text: vollstaendig ? euroText(r2(bekannt)) : `${euroText(r2(bekannt))} bekannt · ${fehlt.length} Betrag ${NICHT_GEMESSEN}`,
+    text: !posten.length && !fehlt.length ? "keine modellierten Mehrkosten"
+      : vollstaendig ? euroText(r2(bekannt)) : `${euroText(r2(bekannt))} bekannt · ${fehlt.length} Betrag ${NICHT_GEMESSEN}`,
   });
 }
 

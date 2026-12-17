@@ -15,13 +15,14 @@
 //  PUR : importe ../kern et les fichiers du lot.
 // ============================================================
 import { verdikt, datenFehlen, schlechtester, GRUND, stundenText } from "../kern/index.js";
-import { alleLoesungen, blockade, serviceMinuten, passt, slotsVon, engpass, slotText } from "./suche.js";
+import { alleLoesungen, blockade, serviceMinuten, slotsVon, engpass, slotText, kandidatenVon, typIndex, komponenten, istRbPerson, belegtMap, LIMIT } from "./suche.js";
 import { kostenVon, mehrkosten, mandatPruefen } from "./kosten.js";
 import { mandatLesen } from "./mandat.js";
 import { HEBEL, PRUEFER_LIMIT } from "./schnittstelle.js";
 
 export const DOMAENE = "ziel";
-export const MAX_ENGAGEMENTS = 10;
+export const MAX_EXAKT = 8;          // au-delà, une composante est calculée pas à pas (recherche bornée, 16.4)
+export const ANALYSE_MAX = 12;
 export const RANGFOLGE = Object.freeze([
   "Pflichten und geltende Rechte",
   "Feste Zusagen halten",
@@ -39,17 +40,22 @@ const sortiert = (a) => [...a].sort();
 function bewerten(loesung, ctx) {
   const ids = loesung.zuteilungen.map((z) => z.ressourceId);
   const benutzt = new Set(ids);
-  const abgedeckt = sortiert(new Set(loesung.zuteilungen.map((z) => z.engagementId)));
+  const jeEng = new Map();                                  // index engagement → zuteilungen (16.4 : jamais de filtre O(n²))
+  for (const z of loesung.zuteilungen) { const l = jeEng.get(z.engagementId); if (l) l.push(z); else jeEng.set(z.engagementId, [z]); }
+  const abgedeckt = sortiert(jeEng.keys());
   const minuten = abgedeckt.reduce((s, id) => s + serviceMinuten(ctx.eng.get(id)), 0);
-  const geschuetztOk = ctx.M.geschuetzt.every((g) => abgedeckt.includes(g));
+  const geschuetztOk = [...ctx.gSet].every((g) => jeEng.has(g));
   const reserve = sortiert([...ctx.reservePool].filter((id) => !benutzt.has(id)));
   const kosten = kostenVon(ids, ctx.rid);
-  const abh = sortiert([...benutzt].filter((id) => eig(ctx.rid.get(id)).bestaetigt !== true));
-  const bestand = ctx.bestehend;
-  const aenderungen = bestand.filter((b) => abgedeckt.includes(b.engagementId) && !loesung.zuteilungen.some((z) => z.ressourceId === b.ressourceId && z.engagementId === b.engagementId)).length;
+  // dépendance ouverte : ressource non confirmée (devis, location, lit…) ou personne que le juge R-B laisse « à confirmer »
+  const offen = new Set();
+  for (const z of loesung.zuteilungen) { const r = ctx.rid.get(z.ressourceId); if (z.unsicher || (!istRbPerson(r) && eig(r).bestaetigt !== true)) offen.add(z.ressourceId); }
+  const abh = sortiert(offen);
+  const paare = new Set(loesung.zuteilungen.map((z) => `${z.ressourceId}|${z.engagementId}`));
+  const aenderungen = ctx.bestehend.filter((b) => jeEng.has(b.engagementId) && !paare.has(`${b.ressourceId}|${b.engagementId}`)).length;
   const signatur = `${abgedeckt.join(",")}|${kosten.summe == null ? `?${kosten.bekannt}/${kosten.fehlt.length}` : kosten.summe}|${abh.join(",")}`;
   const voll = sortiert(loesung.zuteilungen.map((z) => `${z.engagementId}:${z.rolle}:${z.ressourceId}`)).join(";");
-  return { loesung, ids: sortiert(benutzt), abgedeckt, minuten, geschuetztOk, reserve, kosten, abh, aenderungen, signatur, voll };
+  return { loesung, ids: sortiert(benutzt), abgedeckt, jeEng, minuten, geschuetztOk, reserve, kosten, abh, aenderungen, signatur, voll };
 }
 
 /** Comparateur 8.2 : négatif si `a` passe avant `b`. */
@@ -66,14 +72,13 @@ export function rang(a, b) {
   return a.voll < b.voll ? -1 : a.voll > b.voll ? 1 : 0;
 }
 
-const ressourcenText = (bw, ctx, engagementId) => bw.loesung.zuteilungen.filter((z) => z.engagementId === engagementId)
-  .map((z) => z.ressourceId).join(" + ");
+const ressourcenText = (bw, ctx, engagementId) => (bw.jeEng.get(engagementId) || []).map((z) => z.ressourceId).join(" + ");
 
 function verdikteVon(bw, umfang, ctx) {
   return umfang.map((id) => {
     const e = ctx.eng.get(id);
     const quellen = ctx.quellen;
-    if (!bw || !bw.abgedeckt.includes(id)) {
+    if (!bw || !bw.jeEng.has(id)) {
       const bl = blockade([e], ctx.ressourcen, ctx.opt);
       const fehlend = bl.art === "kein_kandidat"
         ? bl.slots.map((s) => ({ [s.slot.art === "person" ? "funktion" : "typ"]: s.slot.art === "person" ? s.slot.funktion : s.slot.art, segment: s.slot.segment, anzahl: 1 }))
@@ -84,12 +89,16 @@ function verdikteVon(bw, umfang, ctx) {
       return verdikt({ engagementId: id, segment: e.segment, domaene: DOMAENE, zustand: "nicht_moeglich", quellen,
         gruende: [{ code: GRUND.TEAM_UNVOLLSTAENDIG, text: grund, quelle: "ziel" }], fehlend: zusammenfassen(fehlend) });
     }
-    const zt = bw.loesung.zuteilungen.filter((z) => z.engagementId === id);
-    const offen = sortiert(new Set(zt.filter((z) => eig(ctx.rid.get(z.ressourceId)).bestaetigt !== true || z.unsicher).map((z) => z.ressourceId)));
+    const zt = bw.jeEng.get(id);
+    const offen = sortiert(new Set(zt.filter((z) => z.unsicher || (!istRbPerson(ctx.rid.get(z.ressourceId)) && eig(ctx.rid.get(z.ressourceId)).bestaetigt !== true)).map((z) => z.ressourceId)));
     const gruende = offen.map((r) => ({ code: "NICHT_BESTAETIGT", text: `${r} ist noch nicht bestätigt. Bis zur Bestätigung bleibt das Team nur möglich.`, quelle: "ziel" }));
     if (!ctx.pruefer) gruende.push(datenFehlen(["Personal- und Ressourcenprüfung (R-B/R-C)"], "ziel"));
     const zustand = offen.length || !ctx.pruefer ? "zu_bestaetigen" : "bereit";
-    return verdikt({ engagementId: id, segment: e.segment, domaene: DOMAENE, zustand, quellen, gruende });
+    const k = `${id}|${zustand}|${offen.join(",")}`;          // même engagement, mêmes motifs : même verdict (16.4, réemploi)
+    if (ctx.verdiktCache && ctx.verdiktCache.has(k)) return ctx.verdiktCache.get(k);
+    const v = verdikt({ engagementId: id, segment: e.segment, domaene: DOMAENE, zustand, quellen, gruende });
+    if (ctx.verdiktCache) ctx.verdiktCache.set(k, v);
+    return v;
   });
 }
 
@@ -109,10 +118,10 @@ function folgenGegen(bw, ref, ctx) {
   for (const g of ctx.M.geschuetzt) {
     if (!ctx.eng.has(g)) continue;
     const a = ressourcenText(ref, ctx, g), b = ressourcenText(bw, ctx, g);
-    if (!bw.abgedeckt.includes(g)) out.push({ engagementId: g, art: "verloren", text: `${ctx.eng.get(g).baustelle}: feste Zusage nicht mehr gedeckt.` });
+    if (!bw.jeEng.has(g)) out.push({ engagementId: g, art: "verloren", text: `${ctx.eng.get(g).baustelle}: feste Zusage nicht mehr gedeckt.` });
     else if (a !== b) out.push({ engagementId: g, art: "umbesetzt", vorher: a, nachher: b, text: `${ctx.eng.get(g).baustelle}: ${b} statt ${a}.` });
   }
-  const neu = new Set(bw.loesung.zuteilungen.filter((z) => !ctx.M.geschuetzt.includes(z.engagementId)).map((z) => z.ressourceId));
+  const neu = new Set(bw.loesung.zuteilungen.filter((z) => !ctx.gSet.has(z.engagementId)).map((z) => z.ressourceId));
   const ausReserve = ref.reserve.filter((id) => neu.has(id));
   if (ausReserve.length) out.push({ art: "reserve", ids: ausReserve, text: `Reserve verbraucht: ${ausReserve.join(", ")}.` });
   return out;
@@ -147,13 +156,63 @@ export function uebersteht(bw, stoerung) {
   return !bw.ids.some((id) => weg.has(id));
 }
 
+/** Recherche gloutonne bornée d'une composante trop grande (16.4) : une solution, jamais présentée comme complète. */
+function gierig(ids, ctx, reserviert = []) {
+  const engs = ids.map((id) => ctx.eng.get(id));
+  const ordnung = [...engs].sort((a, b) => (ctx.gSet.has(b.engagementId) ? 1 : 0) - (ctx.gSet.has(a.engagementId) ? 1 : 0) || a.segment.von - b.segment.von || (a.engagementId < b.engagementId ? -1 : 1));
+  const lokal = belegtMap(reserviert), zuteilungen = [];
+  for (const e of ordnung) {
+    const r = alleLoesungen([e], ctx.ressourcen, { ...ctx.opt, belegtLokal: lokal, limit: 1 });
+    if (!r.loesungen.length) continue;
+    for (const z of r.loesungen[0].zuteilungen) { zuteilungen.push(z); const l = lokal.get(z.ressourceId); if (l) l.push(z.segment); else lokal.set(z.ressourceId, [z.segment]); }
+  }
+  return bewerten({ zuteilungen }, ctx);
+}
+
+/** Une composante : énumération exacte des sous-ensembles (≤ MAX_EXAKT engagements), sinon glouton borné. */
+function komponenteSuchen(ids, globalCtx) {
+  const { M, eng } = globalCtx;
+  const gIds = ids.filter((id) => globalCtx.gSet.has(id));
+  const ctx = { ...globalCtx, gSet: new Set(gIds) };      // « fermes tenus » se juge dans la composante
+  const istGenau = (bw, l) => bw.abgedeckt.length === l.length && l.every((x) => bw.jeEng.has(x));
+  if (ids.length > MAX_EXAKT) {
+    const refBw = gierig(gIds, ctx);
+    const voll = gierig(ids, ctx);
+    const sparBw = voll.geschuetztOk && voll.minuten > refBw.minuten ? voll : null;
+    return { ids, gIds, alle: [voll, refBw].filter(Boolean), refBw, sparBw, robBw: null, top: sparBw ? [sparBw] : [], gueltig: [refBw, sparBw].filter((b) => b && b.geschuetztOk), refMin: refBw.minuten, vollstaendig: false, gierig: true };
+  }
+  let vollstaendig = true;
+  const alle = [];
+  const n = ids.length;
+  for (let mask = 1; mask < 1 << n; mask += 1) {
+    const sub = ids.filter((_, i) => mask & (1 << i)).map((id) => eng.get(id));
+    const r = alleLoesungen(sub, ctx.ressourcen, { ...ctx.opt, limit: ctx.limitJeTeilmenge });
+    if (!r.vollstaendig) vollstaendig = false;
+    for (const l of r.loesungen) alle.push(bewerten(l, ctx));
+  }
+  alle.sort(rang);
+  let refBw = gIds.length ? alle.find((bw) => istGenau(bw, sortiert(gIds))) || null : bewerten({ zuteilungen: [] }, ctx);
+  if (!refBw && gIds.length) refBw = alle.filter((bw) => bw.abgedeckt.every((x) => gIds.includes(x))).sort((a, b) => b.minuten - a.minuten || rang(a, b))[0] || null;
+  const gueltig = alle.filter((bw) => gIds.every((g) => bw.jeEng.has(g)));
+  const maxMin = gueltig.length ? Math.max(...gueltig.map((x) => x.minuten)) : 0;
+  const refMin = refBw ? refBw.minuten : 0;
+  const top = gueltig.filter((bw) => bw.minuten === maxMin);
+  const sparBw = maxMin > refMin ? top[0] : null;
+  let robBw = null;
+  if (sparBw && M.robustheit.length) robBw = [...top].sort((a, b) => M.robustheit.filter((s) => uebersteht(b, s)).length - M.robustheit.filter((s) => uebersteht(a, s)).length || rang(a, b))[0];
+  return { ids, gIds, alle, refBw, sparBw, robBw, top, gueltig, refMin, vollstaendig, gierig: false };
+}
+
+const vereinen = (teile, ctx) => (teile.some(Boolean) ? bewerten({ zuteilungen: teile.filter(Boolean).flatMap((b) => b.loesung.zuteilungen) }, ctx) : null);
+
 /**
  * Le jumeau inversé.
- * @param mandatRoh  voir mandat.js
- * @param zustand    voir schnittstelle.js
+ * @param mandatRoh  voir mandat.js ; `planFest: true` garde chaque poste déjà tenu au plan (`zustand.bestehend`) à sa
+ *                   personne tant qu'elle reste admissible (7.2 ④) — mode des données réelles.
+ * @param zustand    voir schnittstelle.js ; `regeln.ruheMinuten` = repos entre deux slots d'une personne
  * @param o.analyse  false : pas de calcul des hypothèses décisives (usage interne)
  */
-export function zielSuche(mandatRoh = {}, zustand = {}, { analyse = true } = {}) {
+export function zielSuche(mandatRoh = {}, zustand = {}, { analyse = true, limitJeTeilmenge = LIMIT } = {}) {
   const M = mandatLesen(mandatRoh, zustand);
   const engagements = (zustand.engagements || []).filter(Boolean);
   const eng = new Map(engagements.map((e) => [txt(e.engagementId), e]));
@@ -161,84 +220,93 @@ export function zielSuche(mandatRoh = {}, zustand = {}, { analyse = true } = {})
   const rid = new Map(ressourcen.map((r) => [txt(r.id), r]));
   const quellen = { ...(zustand.quellen || {}) };
   const pruefer = zustand.pruefer || null;
-  const opt = { hebel: M.hebel, pruefer };
+  const bestehend = Array.isArray(zustand.bestehend) ? zustand.bestehend : [];
+  const festJe = new Map();
+  if (mandatRoh.planFest === true) for (const z of bestehend) { const l = festJe.get(z.engagementId) || []; l.push(z); festJe.set(z.engagementId, l); }
+  const ruheMinuten = zustand.regeln && Number.isFinite(zustand.regeln.ruheMinuten) ? zustand.regeln.ruheMinuten : 0;
+  const planFest = mandatRoh.planFest === true;
+  const opt = { hebel: M.hebel, pruefer, cache: new Map(), index: typIndex(ressourcen), rIndex: new Map(ressourcen.map((r, i) => [r.id, i])), ruheMinuten,
+    festVon: festJe.size ? (id) => festJe.get(id) || null : null, festVertrauen: planFest, belegtBasis: null };
   const zielIds = [...new Set([...M.geschuetzt, ...M.neue])].filter((id) => eng.has(id));
+  const gSet = new Set(M.geschuetzt.filter((id) => eng.has(id)));
+  // mode plan réel : une promesse ferme dont TOUS les postes sont tenus au plan n'entre pas dans la recherche ; ses
+  // personnes sont réservées (7.2 ④, 16.4 « ne recalculer que les objets potentiellement modifiés »)
+  const vorab = [];
+  if (planFest) for (const g of gSet) {
+    const sl = slotsVon(eng.get(g), festJe.get(g) || null);
+    if (sl.length && sl.every((x) => x.fest && opt.rIndex.has(x.fest))) for (const x of sl) vorab.push({ ressourceId: x.fest, engagementId: g, segment: x.segment, rolle: x.art === "person" ? x.funktion : x.art, slot: x, unsicher: false });
+  }
+  opt.belegtBasis = belegtMap(vorab);
+  const vorabIds = new Set(vorab.map((z) => z.engagementId));
+  const suchIds = zielIds.filter((id) => !vorabIds.has(id));
   const hinweise = [];
   if (!pruefer) hinweise.push(PRUEFER_LIMIT);
-  if (zielIds.length > MAX_ENGAGEMENTS) return { fehler: "zu_gross", text: `Mehr als ${MAX_ENGAGEMENTS} Engagements: Suche nicht gestartet, teile den Auftrag.`, kopie: true };
 
   // réserve : ressources admissibles sur au moins un slot d'un engagement protégé
   const reservePool = new Set();
-  for (const g of M.geschuetzt) {
+  for (const g of gSet) {
     const e = eng.get(g);
-    if (!e) continue;
-    for (const s of slotsVon(e)) for (const r of ressourcen) if (passt(r, s, e, opt).ok) reservePool.add(r.id);
+    for (const s of slotsVon(e, opt.festVon ? opt.festVon(g) : null)) for (const c of kandidatenVon(s, e, ressourcen, opt)) reservePool.add(c.r.id);
   }
-  const ctx = { M, eng, rid, ressourcen, quellen, pruefer, opt, reservePool, bestehend: Array.isArray(zustand.bestehend) ? zustand.bestehend : [] };
+  const ctx = { M, eng, rid, ressourcen, quellen, pruefer, opt, reservePool, bestehend, gSet, limitJeTeilmenge, verdiktCache: new Map(), neueSet: new Set(M.neue) };
 
-  // énumération de tous les sous-ensembles de la cible
-  let vollstaendig = true;
-  const alle = [];
-  const n = zielIds.length;
-  for (let mask = 1; mask < 1 << n; mask += 1) {
-    const sub = zielIds.filter((_, i) => mask & (1 << i)).map((id) => eng.get(id));
-    const r = alleLoesungen(sub, ressourcen, opt);
-    if (!r.vollstaendig) vollstaendig = false;
-    for (const l of r.loesungen) alle.push(bewerten(l, ctx));
+  // 16.4 · découpe en composantes indépendantes, puis recherche par composante
+  const teile = komponenten(suchIds.map((id) => eng.get(id)), ressourcen, opt).map((g) => komponenteSuchen(g.map((e) => e.engagementId), ctx));
+  if (vorab.length) {                                       // la part fixe, identique dans toutes les variantes
+    const fix = bewerten({ zuteilungen: vorab }, { ...ctx, gSet: vorabIds });
+    teile.push({ ids: [...vorabIds], gIds: [...vorabIds], alle: [fix], refBw: fix, sparBw: null, robBw: null, top: [], gueltig: [fix], refMin: fix.minuten, vollstaendig: true, gierig: false, fix: true });
   }
-  alle.sort(rang);
-
-  const gIds = M.geschuetzt.filter((id) => eng.has(id));
-  const istGenau = (bw, ids) => bw.abgedeckt.length === ids.length && ids.every((x) => bw.abgedeckt.includes(x));
-  // référence : uniquement les engagements protégés ; sinon le plus grand sous-ensemble protégé tenable
-  let refBw = alle.find((bw) => istGenau(bw, sortiert(gIds))) || null;
-  if (!refBw && gIds.length) refBw = alle.filter((bw) => bw.abgedeckt.every((x) => gIds.includes(x))).sort((a, b) => b.minuten - a.minuten || rang(a, b))[0] || null;
+  const vollstaendig = teile.every((t) => t.vollstaendig);
+  if (teile.some((t) => t.gierig)) hinweise.push(`Suche begrenzt: ${teile.filter((t) => t.gierig).length} große Gruppe(n) schrittweise gerechnet. Beste gefundene Variante, weitere Lösungen sind möglich.`);
+  const gIds = [...gSet];
+  const refBw = vereinen(teile.map((t) => t.refBw), ctx) || (gIds.length ? null : bewerten({ zuteilungen: [] }, ctx));
   const referenz = varianteBauen("referenz", refBw, null, ctx, gIds);
-
-  const gueltig = alle.filter((bw) => bw.geschuetztOk);
-  const maxMin = gueltig.length ? Math.max(...gueltig.map((x) => x.minuten)) : 0;
-  const refMin = refBw ? refBw.minuten : 0;
-  const top = gueltig.filter((bw) => bw.minuten === maxMin);
-  const sparBw = maxMin > refMin ? top[0] : null;
+  const mitSpar = teile.some((t) => t.sparBw);
+  const sparBw = mitSpar ? vereinen(teile.map((t) => t.sparBw || t.refBw), ctx) : null;
   const varianten = [referenz];
   let sparsam = null, robust = null;
   if (sparBw) {
     sparsam = varianteBauen("sparsam", sparBw, refBw, ctx, zielIds);
     varianten.push(sparsam);
-    const gleich = top.filter((bw) => bw !== sparBw && bw.signatur === sparBw.signatur).length;
+    const gleich = teile.reduce((s, t) => s + (t.sparBw ? t.top.filter((bw) => bw !== t.sparBw && bw.signatur === t.sparBw.signatur).length : 0), 0);
     if (gleich) hinweise.push(`${gleich} weitere Zuteilung(en) mit gleicher Deckung, gleichen Kosten und gleichen Abhängigkeiten: als eine Variante gezeigt.`);
     if (M.robustheit.length) {
-      const robBw = [...top].sort((a, b) => M.robustheit.filter((s) => uebersteht(b, s)).length - M.robustheit.filter((s) => uebersteht(a, s)).length || rang(a, b))[0];
+      const robBw = vereinen(teile.map((t) => t.robBw || t.sparBw || t.refBw), ctx);
       if (robBw.signatur === sparBw.signatur) hinweise.push("Die robuste Variante ist dieselbe wie die sparsame (gleiche Deckung, gleiche Kosten, gleiche Abhängigkeiten): sie wird nicht doppelt gezeigt.");
       else if (!M.robustheit.some((s) => uebersteht(robBw, s))) hinweise.push("Keine Variante mit voller Deckung übersteht die vorgegebene Störung unverändert.");
       else { robust = varianteBauen("robust", robBw, refBw, ctx, zielIds); varianten.push(robust); }
     }
   }
 
-  // solutions rejetées
+  // solutions rejetées, par composante (le motif se lit dans le périmètre qui se dispute les ressources)
   const abgelehnt = [];
-  const gesehen = new Set([refBw, sparBw, robust && top.find((b) => b.signatur === robust.signatur)].filter(Boolean).map((b) => b.signatur));
-  const verletzt = new Map();
-  for (const bw of alle) {
-    if (bw.geschuetztOk || !bw.abgedeckt.some((id) => M.neue.includes(id))) continue;
-    const k = bw.abgedeckt.join(",");
-    if (!verletzt.has(k)) verletzt.set(k, bw);
-  }
-  for (const bw of verletzt.values()) {
-    const fehlt = gIds.filter((g) => !bw.abgedeckt.includes(g));
-    abgelehnt.push({ art: "zusage_verletzt", abgedeckt: bw.abgedeckt, ids: bw.ids, saldoMinuten: bw.minuten - refMin,
-      motiv: `Verletzt die feste Zusage ${fehlt.map((g) => eng.get(g).baustelle).join(", ")}. Rechnerisch ${bw.minuten - refMin > 0 ? "+" : bw.minuten - refMin < 0 ? "−" : "±"}${stundenText(Math.abs(bw.minuten - refMin))}, trotzdem ausgeschlossen.` });
-  }
-  const basis = sparBw || refBw;
-  for (const bw of (sparBw ? top : gueltig.filter((b) => refBw && istGenau(b, refBw.abgedeckt)))) {
-    if (abgelehnt.filter((a) => a.art === "schlechter").length >= 5) break;
-    if (gesehen.has(bw.signatur)) continue;
-    gesehen.add(bw.signatur);
-    const d = mehrkosten(bw.kosten, basis.kosten);
-    const motiv = bw.reserve.length < basis.reserve.length ? `Gleiche Deckung, weniger Reserve (${bw.reserve.length} statt ${basis.reserve.length}).`
-      : d.betrag != null && d.betrag > 0 ? `Gleiche Deckung, ${d.text} gegenüber „${sparBw ? TITEL.sparsam : TITEL.referenz}“.`
-        : bw.kosten.summe == null ? `Gleiche Deckung, Kosten ${bw.kosten.text}.` : "Gleiche Deckung, mehr Änderungen oder offene Abhängigkeiten.";
-    abgelehnt.push({ art: "schlechter", abgedeckt: bw.abgedeckt, ids: bw.ids, kosten: bw.kosten, motiv });
+  for (const t of teile) {
+    const gesehen = new Set([t.refBw, t.sparBw, t.robBw].filter(Boolean).map((b) => b.signatur));
+    const verletzt = new Map();
+    for (const bw of t.alle) {
+      if (t.gIds.every((g) => bw.jeEng.has(g)) || !bw.abgedeckt.some((id) => M.neue.includes(id))) continue;
+      const k = bw.abgedeckt.join(",");
+      if (!verletzt.has(k)) verletzt.set(k, bw);
+    }
+    for (const bw of verletzt.values()) {
+      const fehlt = t.gIds.filter((g) => !bw.jeEng.has(g));
+      const saldo = bw.minuten - t.refMin;
+      abgelehnt.push({ art: "zusage_verletzt", abgedeckt: bw.abgedeckt, ids: bw.ids, saldoMinuten: saldo,
+        motiv: `Verletzt die feste Zusage ${fehlt.map((g) => eng.get(g).baustelle).join(", ")}. Rechnerisch ${saldo > 0 ? "+" : saldo < 0 ? "−" : "±"}${stundenText(Math.abs(saldo))}, trotzdem ausgeschlossen.` });
+    }
+    const basis = t.sparBw || t.refBw;
+    let zahl = 0;
+    for (const bw of (t.sparBw ? t.top : t.gueltig.filter((b) => t.refBw && b.abgedeckt.join() === t.refBw.abgedeckt.join()))) {
+      if (zahl >= 5) break;
+      if (gesehen.has(bw.signatur)) continue;
+      gesehen.add(bw.signatur);
+      zahl += 1;
+      const d = mehrkosten(bw.kosten, basis.kosten);
+      const motiv = bw.reserve.length < basis.reserve.length ? `Gleiche Deckung, weniger Reserve (${bw.reserve.length} statt ${basis.reserve.length}).`
+        : d.betrag != null && d.betrag > 0 ? `Gleiche Deckung, ${d.text} gegenüber „${t.sparBw ? TITEL.sparsam : TITEL.referenz}“.`
+          : bw.kosten.summe == null ? `Gleiche Deckung, Kosten ${bw.kosten.text}.` : "Gleiche Deckung, mehr Änderungen oder offene Abhängigkeiten.";
+      abgelehnt.push({ art: "schlechter", abgedeckt: bw.abgedeckt, ids: bw.ids, kosten: bw.kosten, motiv });
+    }
   }
   if (M.hebel) for (const r of ressourcen) {
     const h = txt(eig(r).hebel) || "intern";
@@ -247,35 +315,39 @@ export function zielSuche(mandatRoh = {}, zustand = {}, { analyse = true } = {})
 
   // cible impossible : maximum démontré, contraintes et concessions
   const zielMin = zielIds.reduce((s, id) => s + serviceMinuten(eng.get(id)), 0);
-  const besteMax = sparBw || (gueltig.length ? refBw : alle[0] || refBw);
+  const besteMax = vereinen(teile.map((t) => t.sparBw || (t.gueltig.length ? t.refBw : t.alle[0] || t.refBw)), ctx);
   let maximum = null;
   const offenePosten = [];
-  const nichtAbgedeckt = zielIds.filter((id) => !besteMax || !besteMax.abgedeckt.includes(id));
+  const nichtAbgedeckt = zielIds.filter((id) => !besteMax || !besteMax.jeEng.has(id));
+  const teilVon = new Map(teile.flatMap((t) => t.ids.map((id) => [id, t])));
   for (const id of nichtAbgedeckt) {
-    const bl = blockade([eng.get(id)], ressourcen, opt);
-    const gemeinsam = bl.art === "konkurrenz" && besteMax ? blockade([eng.get(id), ...besteMax.abgedeckt.map((x) => eng.get(x))], ressourcen, opt) : bl;
-    offenePosten.push({ engagementId: id, baustelle: eng.get(id).baustelle, minuten: serviceMinuten(eng.get(id)), blockade: gemeinsam,
+    const e = eng.get(id);
+    const t = teilVon.get(id);
+    const mit = besteMax ? t.ids.filter((x) => besteMax.jeEng.has(x)).map((x) => eng.get(x)) : [];
+    const bl = blockade([e], ressourcen, opt);
+    const gemeinsam = bl.art === "konkurrenz" && mit.length && !t.gierig ? blockade([e, ...mit], ressourcen, opt) : bl;
+    const p = { engagementId: id, baustelle: e.baustelle, minuten: serviceMinuten(e), blockade: gemeinsam,
       text: gemeinsam.art === "kein_kandidat"
-        ? `${eng.get(id).baustelle}: kein zulässiger Kandidat für ${[...new Set(gemeinsam.slots.map((s) => slotText(s.slot)))].join(", ")}.`
-        : `${eng.get(id).baustelle}: nur auf Kosten einer anderen Schicht möglich (umstritten: ${gemeinsam.umstritten.join(", ") || "unbekannt"}).` });
-    if (gemeinsam.art === "konkurrenz" && besteMax) {
-      const ep = engpass(eng.get(id), besteMax.abgedeckt.map((x) => eng.get(x)), ressourcen, opt);
-      const p = offenePosten[offenePosten.length - 1];
+        ? `${e.baustelle}: kein zulässiger Kandidat für ${[...new Set(gemeinsam.slots.map((s) => slotText(s.slot)))].join(", ")}.`
+        : `${e.baustelle}: nur auf Kosten einer anderen Schicht möglich (umstritten: ${gemeinsam.umstritten ? gemeinsam.umstritten.slice(0, 6).join(", ") || "unbekannt" : "Suche begrenzt"}).` };
+    if (gemeinsam.art === "konkurrenz" && mit.length && !t.gierig) {
+      const ep = engpass(e, mit, ressourcen, opt);
       p.engpass = ep.map((s) => ({ art: s.art, funktion: s.funktion || null }));
-      if (ep.length) p.text = `${eng.get(id).baustelle}: es fehlt gleichzeitig ${ep.map(slotText).join(" oder ")}; die vorhandenen sind für feste Zusagen gebunden.`;
+      if (ep.length) p.text = `${e.baustelle}: es fehlt gleichzeitig ${ep.map(slotText).join(" oder ")}; die vorhandenen sind für feste Zusagen gebunden.`;
     }
+    offenePosten.push(p);
   }
   if (nichtAbgedeckt.length) {
     const zugestaendnisse = [];
     if (M.hebel) {
-      const frei = zielSuche({ ...mandatRoh, hebel: undefined, robustheit: [] }, zustand, { analyse: false });
+      const frei = zielSuche({ ...mandatRoh, hebel: undefined, robustheit: [] }, zustand, { analyse: false, limitJeTeilmenge });
       const fm = frei.varianten ? Math.max(...frei.varianten.map((v) => v.volumen.minuten)) : 0;
       if (fm > (besteMax ? besteMax.minuten : 0)) zugestaendnisse.push(`Weitere Hebel zulassen: bis ${stundenText(fm)} möglich.`);
     }
-    for (const a of abgelehnt.filter((x) => x.art === "zusage_verletzt")) zugestaendnisse.push(`Mit dem Kunden verhandeln: ${a.motiv}`);
-    for (const p of offenePosten) if (p.blockade.art === "kein_kandidat" || (p.engpass && p.engpass.length)) zugestaendnisse.push(`Andere Lösung suchen oder Termin verschieben: ${p.text}`);
+    for (const a of abgelehnt.filter((x) => x.art === "zusage_verletzt").slice(0, 10)) zugestaendnisse.push(`Mit dem Kunden verhandeln: ${a.motiv}`);
+    for (const p of offenePosten.slice(0, 20)) if (p.blockade.art === "kein_kandidat" || (p.engpass && p.engpass.length)) zugestaendnisse.push(`Andere Lösung suchen oder Termin verschieben: ${p.text}`);
     maximum = { minuten: besteMax ? besteMax.minuten : 0, text: `Höchstens ${stundenText(besteMax ? besteMax.minuten : 0)} von ${stundenText(zielMin)} nachgewiesen.`,
-      abgedeckt: besteMax ? besteMax.abgedeckt : [], zugestaendnisse, geschuetztGehalten: !!(refBw && refBw.geschuetztOk) };
+      abgedeckt: besteMax ? besteMax.abgedeckt : [], zugestaendnisse, geschuetztGehalten: !!(refBw && gIds.every((g) => refBw.jeEng.has(g))) };
   }
 
   // lits à obtenir : tâche de recherche (Josan ne réserve jamais)
@@ -292,22 +364,30 @@ export function zielSuche(mandatRoh = {}, zustand = {}, { analyse = true } = {})
       text: `Kein Bett in den erfassten Unterkünften für die Nacht ${s.slot.nacht}. Suche mit suchLinks/suchFiche; Josan bucht nie selbst.` });
   }
 
-  // hypothèses décisives : retirer chaque dépendance non confirmée de la variante retenue et recalculer
+  // hypothèses décisives : retirer chaque dépendance non confirmée de la variante retenue et recalculer (sa composante
+  // seulement : les autres ne la voient pas ; au plus ANALYSE_MAX dépendances, le reste est signalé)
   const entscheidend = [];
   const gewaehlt = sparsam || referenz;
   if (analyse && gewaehlt.abhaengigkeiten.length) {
-    for (const id of gewaehlt.abhaengigkeiten) {
-      const ohne = zielSuche({ ...mandatRoh, robustheit: [] }, { ...zustand, ressourcen: ressourcen.filter((r) => r.id !== id) }, { analyse: false });
-      const best = (sparsam ? ohne.sparsam : null) || ohne.referenz;
-      const vorMin = gewaehlt.volumen.minuten;
+    const abh = gewaehlt.abhaengigkeiten.slice(0, ANALYSE_MAX);
+    if (gewaehlt.abhaengigkeiten.length > ANALYSE_MAX) hinweise.push(`Entscheidende Annahmen: ${ANALYSE_MAX} von ${gewaehlt.abhaengigkeiten.length} offenen Abhängigkeiten nachgerechnet.`);
+    for (const id of abh) {
+      const t = teile.find((x) => (x.sparBw || x.refBw) && (x.sparBw || x.refBw).ids.includes(id));
+      const ids = new Set(t ? t.ids : zielIds);
+      const teilM = { ...mandatRoh, robustheit: [], geschuetzt: M.geschuetzt.filter((g) => ids.has(g)), ziel: { neue: M.neue.filter((x) => ids.has(x)) } };
+      const teilZ = { ...zustand, engagements: engagements.filter((e) => ids.has(e.engagementId)), ressourcen: ressourcen.filter((r) => r.id !== id) };
+      const ohne = zielSuche(teilM, teilZ, { analyse: false, limitJeTeilmenge });
+      const vorher = t ? (t.sparBw || t.refBw) : null;
+      const best = (t && t.sparBw ? ohne.sparsam : null) || ohne.referenz;
+      const vorMin = vorher ? vorher.minuten : 0;
       const nachMin = best ? best.volumen.minuten : 0;
-      const d = best ? mehrkosten(best.kosten, gewaehlt.kosten) : { betrag: null, text: "nicht gemessen" };
-      const refDelta = mehrkosten(ohne.referenz ? ohne.referenz.kosten : null, referenz.kosten);
+      const d = best && vorher ? mehrkosten(best.kosten, vorher.kosten) : { betrag: null, text: "nicht gemessen" };
+      const refDelta = mehrkosten(ohne.referenz ? ohne.referenz.kosten : null, t && t.refBw ? t.refBw.kosten : null);
       if (nachMin !== vorMin || d.betrag !== 0 || refDelta.betrag !== 0) {
         entscheidend.push({ annahme: `${id} wird bestätigt`, ressourceId: id,
-          folge: nachMin < vorMin ? `Ohne ${id}: höchstens ${stundenText(nachMin)} statt ${stundenText(vorMin)}`
+          folge: nachMin < vorMin ? `Ohne ${id}: höchstens ${stundenText(nachMin + gewaehlt.volumen.minuten - vorMin)} statt ${stundenText(gewaehlt.volumen.minuten)}`
             : `Ohne ${id}: gleiche Deckung, Kosten ${best ? best.kosten.text : "nicht gemessen"} (${d.text}); Referenz ${ohne.referenz ? ohne.referenz.kosten.text : "nicht gemessen"}.`,
-          minutenOhne: nachMin, kostenOhne: best ? best.kosten.summe : null, referenzOhne: ohne.referenz ? ohne.referenz.kosten.summe : null });
+          minutenOhne: nachMin + gewaehlt.volumen.minuten - vorMin, kostenOhne: best ? best.kosten.summe : null, referenzOhne: ohne.referenz ? ohne.referenz.kosten.summe : null });
       }
     }
   }
@@ -318,7 +398,8 @@ export function zielSuche(mandatRoh = {}, zustand = {}, { analyse = true } = {})
     referenz, sparsam, robust, varianten,
     abgelehnt, offenePosten, maximum, suchAuftraege,
     entscheidendeAnnahmen: entscheidend,
-    vollstaendig, geprueft: alle.length,
+    vollstaendig, geprueft: teile.reduce((s, t) => s + t.alle.length, 0),
+    gruppen: teile.map((t) => ({ engagements: t.ids.length, exakt: !t.gierig, vollstaendig: t.vollstaendig })),
     zielMinuten: zielMin,
     quellen, hinweise,
     satz: satzVon(referenz, sparsam, maximum, M),
@@ -327,7 +408,7 @@ export function zielSuche(mandatRoh = {}, zustand = {}, { analyse = true } = {})
 }
 
 function satzVon(referenz, sparsam, maximum, M) {
-  const g = M.geschuetzt.join(" und ") || "keine";
+  const g = M.geschuetzt.length > 3 ? `${M.geschuetzt.length} feste Zusagen` : M.geschuetzt.join(" und ") || "keine";
   if (referenz.zustand === "nicht_moeglich") return `Feste Zusagen (${g}) sind nicht alle haltbar. ${maximum ? maximum.text : ""}`.trim();
   if (!sparsam) return `${g} bleiben geschützt. Der neue Auftrag ist so nicht haltbar. ${maximum ? maximum.text : ""}`.trim();
   return `${g} bleiben geschützt. ${TITEL.sparsam}: ${sparsam.volumen.text} möglich unter Bedingungen, ${sparsam.kosten.text} modellierte Mehrkosten, ${sparsam.mehrGegenReferenz.text} gegenüber „${TITEL.referenz}“.`;

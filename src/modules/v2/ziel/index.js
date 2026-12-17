@@ -10,3 +10,8 @@ export * from "./gewinn.js";
 export * from "./termin.js";
 export * from "./probe.js";
 export * from "./lesen/preise.js";
+export * from "./rbPruefer.js";
+export * from "./pruefen.js";
+export * from "./strategie.js";
+export * from "./lesen/wocheEntpacken.js";
+// `lesen/realZustand.js` n'est PAS réexporté : il passe par les lecteurs de R-B (personal/lesen → src/lib), l'index reste pur.
