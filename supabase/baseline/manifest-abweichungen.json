@@ -5763,6 +5763,20 @@
     "20261214121000": [
       "funktion:schutz_urteil_kern_1214(p_ablauf text, p_nr integer, p_signal text)",
       "koerper:schutz_urteil_kern_1214(p_ablauf text, p_nr integer, p_signal text)"
+    ],
+    "20261217200000": [
+      "funktion:fix_profile_sicht_1216_an()",
+      "koerper:fix_profile_sicht_1216_an()"
+    ],
+    "20261217200100": [
+      "funktion:fix_vertretung_1217_an()",
+      "funktion:zwilling_einzeltraeger_lesen()",
+      "funktion:zwilling_vertretung_vorschlag()",
+      "funktion:zwilling_vertretung_vorschlag_anwenden()",
+      "koerper:fix_vertretung_1217_an()",
+      "koerper:zwilling_einzeltraeger_lesen()",
+      "koerper:zwilling_vertretung_vorschlag()",
+      "koerper:zwilling_vertretung_vorschlag_anwenden()"
     ]
   },
   "jamais": {
