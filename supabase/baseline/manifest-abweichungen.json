@@ -6026,6 +6026,12 @@
       "spalte:sicherheit_journal_1217.rolle",
       "spalte:sicherheit_journal_1217.wer",
       "tabelle:sicherheit_journal_1217"
+    ],
+    "20261217410100": [
+      "funktion:c14_krank_datum_an()",
+      "funktion:zwilling_ablauf_kontrolle_c14roh()",
+      "koerper:c14_krank_datum_an()",
+      "koerper:zwilling_ablauf_kontrolle_c14roh()"
     ]
   },
   "jamais": {
