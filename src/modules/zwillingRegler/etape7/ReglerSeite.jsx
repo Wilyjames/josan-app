@@ -143,10 +143,10 @@ const ton = (q, soll) => (q == null ? null : q >= soll ? null : q >= soll - 10 ?
 export function ReglerKarte({ porten = null, offenStart = false } = {}) {
   const [offen, setOffen] = useState(offenStart);
   return (
-    <section className="zrg-karte" data-anker="zwilling.regler.karte" aria-label={tt(RG_TITEL)}>
+    <section className="zrg-karte" data-anker="zwilling.regler.karte" aria-label={tt(glossarWort(RG_TITEL))}>
       <style>{CSS}</style>
       <span className="zrg-karte-ikon"><Ikon /></span>
-      <div><h3>{tt(RG_TITEL)}</h3><p>{tt("Ziele mit Ist und Soll, jede Frist mit ihrer Wirkung, Szenarien und Selbstständigkeit — auf einer Seite.")}</p></div>
+      <div><h3>{tt(glossarWort(RG_TITEL))}</h3><p>{tt("Ziele mit Ist und Soll, jede Frist mit ihrer Wirkung, Szenarien und Selbstständigkeit — auf einer Seite.")}</p></div>
       <button type="button" className="zrg-knopf" data-haupt="" data-geste="regler-oeffnen" onClick={() => setOffen(true)}>{tt("Regler öffnen")}</button>
       {offen && typeof document !== "undefined" ? createPortal(<ReglerPanel porten={porten} schliessen={() => setOffen(false)} />, document.body) : null}
     </section>
@@ -181,7 +181,7 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
       <div className="zrg-panel" {...(seite && (tab === "glieder" || tab === "vergleich") && leitstandAn() ? { "data-breit": "", style: { maxWidth: "none" } } : {})} {...(seite ? { role: "region" } : { role: "dialog", "aria-modal": "true" })} aria-labelledby="zrg-titel" tabIndex={-1} ref={ref}>
         <header className="zrg-kopf">
           <div className="zrg-kopf-zeile">
-            <div><h2 id="zrg-titel">{tt(seite && navOrdnungAn() ? EINTRAG_NEU.zwilling_regler : RG_TITEL)}</h2><p>{tt(RG_SATZ)}</p></div>
+            <div><h2 id="zrg-titel">{tt(seite && navOrdnungAn() ? EINTRAG_NEU.zwilling_regler : glossarWort(RG_TITEL))}</h2><p>{tt(RG_SATZ)}</p></div>
             {seite ? null : <button type="button" className="zrg-zu" aria-label={tt("Schließen")} data-geste="regler-schliessen" onClick={schliessen}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
             </button>}
@@ -517,4 +517,4 @@ import { navOrdnungAn, EINTRAG_NEU } from "../../../lib/navOrdnungPremium1214.js
 import { leitstandAn, fristenWirkenAn } from "../leitstand/schalter.js"; import { uebungsPorten, ohneRechte } from "../leitstand/uebungswelt.js"; import { FristenTab, GliederTab, VergleichTab } from "../leitstand/ReglerVoll.jsx"; import { useNetzStufen, NetzStufe } from "../leitstand/NetzStufe.jsx";   // Z1 corrections après l'audit (13.12) — import en bas
 import { vuesAn } from "../../planspiel1215/host/vues/schalter.js"; import { PlanspielEinstellen } from "../../planspiel1215/host/vues/PlanspielVues.jsx"; import { verlaufAkteur } from "../../../lib/verlauf.js"; import { q6An } from "../q6/schalter.js"; import EinstellenPremium from "../q6/Einstellen.jsx"; import { simAbsichtNehmen } from "../q6/simAbsicht.js"; import { q6UebernehmenArt } from "../q6/weitere.js"; import { eineSeiteAn } from "../eineSeite/eineSeite.js"; import EineSeite from "../eineSeite/EineSeite.jsx"; import SollZiele from "../eineSeite/SollZiele.jsx"; import { erweitertAn } from "../eineSeiteRueckbau/schalter.js"; import NetzErweitert from "../eineSeiteRueckbau/Erweitert.jsx"; import SelbstWahl from "../selbst/SelbstWahl.jsx"; import { selbstAn, SELBST_TEXT } from "../selbst/selbst.js";   // AUTO-1214 (14.12) : la Selbstständigkeit 1–5 sous zwilling:autopilot_1214 (AUS : rien) · HF1 ligne 13 (13.12) : Soll des objectifs de profil et des conditions, même clé   // Z1 · Q6 (13.12) : l'onglet « Einstellen » (≤ 3 réglages par profil)
 import { schwellenAn } from "../q2rest/schwellenVorschlag.js"; import SchwellenVorschlaege from "../q2rest/SchwellenVorschlaege.jsx";   // N3 · Q2 reste (13.12), point 3 : « Vorgeschlagene Schwellen » (clé n3:q2_reste_1213)
-import { Stufe5Zeile } from "../stufe5/Stufe5Zeile.jsx"; import { useStufe5, stufe5Frei } from "../stufe5/useStufe5.js"; import { STUFE5_MARKE } from "../stufe5/stand.js";   // Z1 A5 (13.12) : Stufe 5 sous zwilling:stufe5_1213 (AUS : rien de lu, la marche 5 « bald » comme hier) — import en bas
+import { Stufe5Zeile } from "../stufe5/Stufe5Zeile.jsx"; import { useStufe5, stufe5Frei } from "../stufe5/useStufe5.js"; import { STUFE5_MARKE } from "../stufe5/stand.js"; import { glossarWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:glossar_1216) : « Zwilling-Steuerung » ; AUS : tel quel */   // Z1 A5 (13.12) : Stufe 5 sous zwilling:stufe5_1213 (AUS : rien de lu, la marche 5 « bald » comme hier) — import en bas

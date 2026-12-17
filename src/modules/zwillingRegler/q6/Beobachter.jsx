@@ -40,7 +40,7 @@ function Erklaerung({ z }) {
   const ueber = z.ueberfaelligH ? ` · ${h(z.ueberfaelligH)} ${tt("überfällig: zählen als fehlend")}` : "";
   if (z.methode === "totzeit") return <small>{gem}{bel} · {h(z.unterwegsH)} {tt(lw("noch in der Totzeit"))} ({tt("bis")} {chiffresLageAn() ? wartezeitDauer(z.totzeitH, h) : h(z.totzeitH)}) · {tt("davon erwartet")} {pz(z.quote)} {tt("aus")} {z.n} {tt("älteren Schichten")} · {tt("Spanne")} {NF.format(z.spanne[0])}–{h(z.spanne[1])}{ueber}</small>;
   if (z.methode === "untergrenze") return <small>{tt(lw("Durchführung auf diesem Gerät nicht gelesen"))} · {tt(lw("untere Grenze aus eingegangenen Leistungsnachweisen"))} · {tt(lw("höchstens"))} {h(z.hoechstensH)} ({tt("bestätigt")})</small>;
-  if (z.methode === "vollstaendig") return <small>{gem}{bel} · {tt(z.geschaetzt ? "nichts mehr in der Totzeit · Stunden mit Leistungsnachweis sind abgeleitet, nicht festgestellt" : "nichts mehr in der Totzeit — hier ist nichts zu schätzen")}{ueber}</small>;
+  if (z.methode === "vollstaendig") return <small>{gem}{bel} · {tt(glossarWort(z.geschaetzt ? "nichts mehr in der Totzeit · Stunden mit Leistungsnachweis sind abgeleitet, nicht festgestellt" : "nichts mehr in der Totzeit — hier ist nichts zu schätzen"))}{ueber}</small>;
   if (z.methode === "quelle_fehlt") return <small>{tt(lw("Quelle auf diesem Gerät nicht gelesen — es wird nichts angenommen."))}</small>;
   const vorn = (x) => (gem || bel ? <>{gem}{gem ? bel : bel.replace(/^ · /, "")} · {x}</> : x);
   if (z.grund === "zu_wenig_verlauf") return <small>{vorn(<>{tt(lw("noch zu wenig Verlauf"))} ({z.n} {tt("von")} {z.mindest} {tt("älteren Schichten")})</>)}</small>;
@@ -72,4 +72,4 @@ export function BeobachterBlock({ schichten, totzeit, jetzt, gelesen, onGehZu = 
     </div>
   );
 }
-import { chiffresLageAn, wartezeitDauer, beobachterSeit } from "../../../lib/hotfixChiffresLage1215.js";   // REPRISE 15.12 hotfix:chiffres_lage_1215 (L7, L9) — AUS : la durée en « Stunden »
+import { chiffresLageAn, wartezeitDauer, beobachterSeit } from "../../../lib/hotfixChiffresLage1215.js"; import { glossarWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:glossar_1216) ; AUS : tel quel */   // REPRISE 15.12 hotfix:chiffres_lage_1215 (L7, L9) — AUS : la durée en « Stunden »

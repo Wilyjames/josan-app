@@ -8,7 +8,7 @@
 //   · repère : la période précédente, gemessen, si le plan la porte.
 // ============================================================
 import { weekEinsaetze } from "../../../lib/woche.js";
-import { dayDate, isoDay } from "../../../lib/dates.js";
+import { dayDate, isoDay } from "../../../lib/dates.js"; /* C4 (17.12, hotfix:du_std_1216, audit 3.3) : « h geleistet » écrit « Std. geleistet » ; AUS : stdTief rend l'objet reçu, à l'identique. */ import { stdTief } from "../../../lib/kohaerenz1216.js"; export const periodeBefund = (a) => stdTief(periodeBefundRoh(a));
 
 const h1 = (min) => Math.round((+min || 0) / 6) / 10;
 const zahl = (n) => String(n).replace(".", ",");
@@ -44,7 +44,7 @@ export function datierteSchichten(weeks = []) {
 
 const GELAUFEN = new Set(["Erfolgreich", "Ausfallschicht bezahlt", "Ausfallschicht unbezahlt", "Problem"]);
 
-export function periodeBefund({ weeks = [], heute, art = "monat", oeffnen = null } = {}) {
+function periodeBefundRoh({ weeks = [], heute, art = "monat", oeffnen = null } = {}) {
   const g = periodeGrenzen(heute, art);
   const alle = datierteSchichten(weeks);
   const inP = alle.filter((e) => e.datum >= g.von && e.datum <= g.bis && e.status !== "Storniert");

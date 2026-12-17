@@ -16,7 +16,7 @@
 //  même table — une seule table, deux lecteurs.
 // ============================================================
 
-/** Les six étapes du §6, par leur code de définition. */
+import { duSatz } from "../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216) : « Die Kette, bevor du Ja sagst » ; AUS : tel quel */ /** Les six étapes du §6, par leur code de définition. */
 export const SCHRITT_WORT = Object.freeze({
   "kette.schritt.plan_ersetzen": "Ersatz in der Schicht einsetzen",
   "kette.schritt.bestaetigung_anfordern": "Die neue Schicht dem Ersatz vorlegen",
@@ -171,7 +171,7 @@ export const QUELLE_UNGELESEN = "Quelle nicht gelesen: hier steht keine Aussage.
  *  ne porte que les mots d'ÉCRAN qui les accompagnent. */
 export const SCHIRM_WORT = Object.freeze({
   titel: "Ersatz vorbereiten",
-  vorschau: "Die Kette, bevor Sie Ja sagen",
+  get vorschau() { return duSatz("Die Kette, bevor Sie Ja sagen"); },   // C4 (hotfix:du_std_1216) ; AUS : le texte d'hier
   unumkehrbar: "Was nicht rückgängig zu machen ist",
   eigenesJa: "Diese Schritte behalten ihr eigenes Ja",
   ohneRecht: "Dieses Profil darf diesen Schritt nicht freigeben",

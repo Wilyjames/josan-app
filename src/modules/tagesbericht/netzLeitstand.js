@@ -6,7 +6,7 @@
 //  viennent des modèles et des fonctions déjà lus par l'écran (comme aujourd'hui), l'Abteilung de DROLE_LABEL.
 //  PUR : aucune I/O, aucune horloge, aucun React.
 // ============================================================
-import { DROLE_LABEL } from "../../lib/roles.js"; import { leitstandProfile } from "./meineSchritteV2.js";   // REPRISE 15.12 hotfix:meine_schritte_v2_1215 (H3 ; AUS : les lignes du serveur, hier)
+import { DROLE_LABEL } from "../../lib/roles.js"; import { leitstandProfile } from "./meineSchritteV2.js"; import { duSatz } from "../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216) : le « du » ; AUS : tel quel */   // REPRISE 15.12 hotfix:meine_schritte_v2_1215 (H3 ; AUS : les lignes du serveur, hier)
 
 export const LEITSTAND_NICHT = "Leitstand des Netzes nicht lesbar.";
 export const MOTIVE = Object.freeze(["verspaetet", "kein_traeger", "wartet_mensch", "wartet_fakt"]);
@@ -15,9 +15,9 @@ export const MOTIV_TEXT = Object.freeze({
 });
 export const FARBE_TEXT = Object.freeze({ gruen: "läuft", orange: "verspätet", rot: "blockiert" });
 export const PROFIL_TEXT = Object.freeze({
-  gf: "Sie sehen das ganze Netz.",
-  einsatzleitung: "Sie sehen den Planungsteil: jeden Ablauf, in dem die Einsatzleitung einen Schritt hat.",
-  abteilung: "Sie sehen die Schritte der Funktionen Ihrer Abteilung.",
+  get gf() { return duSatz("Sie sehen das ganze Netz."); },   // C4 (hotfix:du_std_1216) : lu à chaque fois ; AUS : le texte d'hier
+  get einsatzleitung() { return duSatz("Sie sehen den Planungsteil: jeden Ablauf, in dem die Einsatzleitung einen Schritt hat."); },
+  get abteilung() { return duSatz("Sie sehen die Schritte der Funktionen Ihrer Abteilung."); },
 });
 
 const txt = (v) => (v == null ? "" : String(v).trim());

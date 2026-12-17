@@ -10,11 +10,11 @@ import { tt } from "../../../i18n.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
 import { PROFIL_REGELKREISE } from "../etape4/profilRegelkreis.js";
 import { BEDINGUNGEN } from "../stundenKette.js";
-import { sollZielePorten, profilSollKarte, bedingungSollKarte, faelleLesen, stundenLesen, profilSollNeu } from "./sollZiele.js";
+import { sollZielePorten, profilSollKarte, bedingungSollKarte, faelleLesen, stundenLesen, profilSollNeu } from "./sollZiele.js"; import { duSatz, glossarWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216, hotfix:glossar_1216) ; AUS : tel quel */
 
 const zahl = (x) => String(Math.round(Number(x) * 10) / 10).replace(".", ",");
 const faelleText = (n) => (Number(n) === 0 ? tt("kein offener Fall") : `${n} ${tt(Number(n) === 1 ? "offener Fall" : "offene Fälle")}`);
-const bedText = (wert, einheit) => (einheit === "faelle" ? faelleText(wert) : Number(wert) === 0 ? tt("keine blockierte Stunde") : `${zahl(wert)} ${tt("h blockiert je Woche")}`);
+const bedText = (wert, einheit) => (einheit === "faelle" ? faelleText(wert) : Number(wert) === 0 ? tt("keine blockierte Stunde") : `${zahl(wert)} ${tt(duSatz("h blockiert je Woche"))}`);
 
 const CSS = `
 .zsz{display:flex;flex-direction:column;gap:var(--tbd-s4);margin-top:var(--tbd-s5);padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);min-width:0}
@@ -106,7 +106,7 @@ export default function SollZiele({ daten, melden = () => {}, porten = null, sta
     <section className="zsz" data-anker="zwilling.regler.soll-ziele" aria-labelledby="zsz-titel">
       <style>{CSS}</style>
       <div>
-        <h3 id="zsz-titel">{tt("Soll je Regelkreis")}</h3>
+        <h3 id="zsz-titel">{tt(glossarWort("Soll je Regelkreis"))}</h3>
         <p className="zsz-satz">{tt(darf
           ? "Das Soll jedes Profilziels und jeder Bedingung — auf dieser Seite. Ohne Eingabe gilt der Startwert: kein offener Fall, keine blockierte Stunde."
           : "Das Soll jedes Profilziels und jeder Bedingung. Einstellen kann nur die Leitung — du siehst den Stand.")}</p>
@@ -119,7 +119,7 @@ export default function SollZiele({ daten, melden = () => {}, porten = null, sta
               <li key={p}><button type="button" className="zsz-chip" aria-pressed={p === profil} data-sz-profil={p} onClick={() => setProfil(p)}>{tt(profilName(p))}</button></li>
             ))}
           </ul>
-          {lesung && lesung.fehler ? <span className="zsz-leise">{tt("Das Soll der Profilziele konnte nicht gelesen werden — es gilt der Startwert.")}</span> : null}
+          {lesung && lesung.fehler ? <span className="zsz-leise">{tt(glossarWort("Das Soll der Profilziele konnte nicht gelesen werden — es gilt der Startwert."))}</span> : null}
           <ul className="zsz-liste" aria-label={tt("Ziele")}>
             {def.ziele.map((z) => {
               const s = pSoll.get(`${profil}:${z.id}`) || null;

@@ -27,7 +27,7 @@ import { namensSchluessel } from "../../../lib/format.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { wKey, wocheAnMaIdGesendet } from "../../bestaetigung/logic.js";
 import { BESTAETIGUNG_FRIST_H } from "../../bestaetigung/rueck.js";
-import { schwelleFuer, istSpaet } from "../leitstand/ziele.js";
+import { schwelleFuer, istSpaet } from "../leitstand/ziele.js"; /* C4 (17.12, hotfix:du_std_1216, audit 3.3) : « 3,5 h » écrit « 3,5 Std. » dans la source ; AUS : stdTief rend l'objet reçu, à l'identique. */ import { stdTief } from "../../../lib/kohaerenz1216.js"; export const planAblaufBefund = (a) => stdTief(planAblaufBefundRoh(a)); export const planAuffaelligBefund = (a) => stdTief(planAuffaelligBefundRoh(a));
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -106,7 +106,7 @@ export function zellenOhnePerson(week) {
  * @param fristen    les Fristen réglées (zwilling_frist), ou null : la valeur du concept vaut
  * @param oeffnen    (week) → ouvre la semaine dans le plan (facultatif)
  */
-export function planAblaufBefund({ weeks = null, heute = "", jetzt = null, statusMap = null, waState = null, fristen = null, oeffnen = null } = {}) {
+function planAblaufBefundRoh({ weeks = null, heute = "", jetzt = null, statusMap = null, waState = null, fristen = null, oeffnen = null } = {}) {
   if (!Array.isArray(weeks) || !ISO.test(txt(heute))) return leer("Ablauf der nächsten Woche: nicht gemessen", "Der Wochenplan ist nicht gelesen — kein Schritt wird angenommen.");
   const jetztMs = typeof jetzt === "number" ? jetzt : Number.isFinite(msVon(jetzt)) ? msVon(jetzt) : Date.now();
   const mo = plus(montagVonTag(heute), 7);
@@ -272,7 +272,7 @@ const vorzeichen = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : "0");
 /**
  * @param weeks  le plan lu (null : non lu) ; week : la semaine affichée
  */
-export function planAuffaelligBefund({ weeks = null, week = null } = {}) {
+function planAuffaelligBefundRoh({ weeks = null, week = null } = {}) {
   const G = GEWOHNHEIT;
   if (!Array.isArray(weeks) || !week) return leer("Gewohnheit der Woche: nicht gemessen", "Der Wochenplan ist nicht gelesen — nichts wird verglichen.");
   const mo = montagVon(week);
