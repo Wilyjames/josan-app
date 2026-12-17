@@ -122,3 +122,12 @@ Ce fichier est mis à jour par la coordination à chaque lot (colonne « Fait »
 | C9 | 72469c9e16 | V2 intégrée (T-A/T-B vague 2 rejouées depuis l'historique), 739/739 UTC+Berlin, keine-paie 110/110, clés concept:v2_* AUS — prochaine pose |
 | B10–B11 | f5d8f548b8, b7ccb3a1ea | V6 socle + verw.1a, verw.1b |
 | RÉPARTITION 2 | — | V2 prend C7 et C8 ; C garde C2b (prioritaire), C4, C5, C6, C10 |
+
+### Pose 1217-a (17.12, ~04:20 Berlin) — en prod
+- Front prod : pose-1216-e @ 29d1d7a336 (index-CH8fGbDg.js). Contient : C2b (Regler, profil et non maId), C3 vitesse, C4 mots justes, C9 V2 entière, C7 lots 1–6 (FIX-PROFILS), B (catalogue + VERNETZUNG V1–V6, verw.1a–1c), Planspiel A5.
+- Correctifs de pose : wirkung importé statiquement (141 → 140 assets) ; ZwillingModulBand.jsx rendu à 195 lignes (garde H4).
+- Tests : 81 fichiers touchés UTC + Berlin verts, sauf 2 connus (garde droles → V2/C8 ; lesen-skript = .env du dossier de pose) ; banc sécurité Planspiel 8/8 UTC + Berlin ; build 140, 0 hôte prod.
+- Migrations staging + prod : 20261216100900, 20261217120000–120500, 20261217200000–200500. 20261116100000 inscrite au registre (contenu vérifié 2/1/3).
+- Clés AN staging + prod (31) : zwilling:freigabe_vorab_1216 ; perf:zwilling_schnell/wochenplan_impakt/dokumente_archiv_hinten_1216 ; hotfix:wahre_worte/du_std/glossar_1216 ; concept:v2_* (11) ; fix:profile_sicht_1216, vertretung_vorschlag/traeger_profil/unterkunft_lesen/eine_abwesenheit/vertretung_recht/profile_alle_1217 ; concept:vernetzung_1217, vernetzung:leser/schutz_regler/kette/ausfuehrer/wirkung_verw_1217.
+- Restent AUS : perf:vendor_export_1216 (clé de build), vernetzung:wirkung_<autres domaines> (pas encore de fichiers de branchement).
+- Suite : pose 1217-b = C8 lot 1 (68131129c0) + C6 (7fc517ebd2, migration 20261217100000) + B verw.1d/1e + C8 lots 2–3.
