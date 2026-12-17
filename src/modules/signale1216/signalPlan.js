@@ -195,8 +195,9 @@ export const SIGNALE = Object.freeze([
   T("ln_unterschrift_fehlt", "LN-Unterschrift fehlt", "d1_ma_leistungsnachweis#1", ["mitarbeiter"], "sofort", "2 und 4 Tage nach dem Einsatz ohne Unterschrift",
     { moment: { art: "nach_ereignis", tage: [2, 4] }, nachfasser: "lnb", nachfasserAblauf: "d1_app_ln_klassisch#1", vorher: ["regel:ln_unterschrift_fehlt", "server:ma-fristen-glocken#ln", "glocke:ln_unterschrift_angefordert"],
       grund: "Die Regel bei LN-Management und die Glocke beim Mitarbeiter meldeten dasselbe: der Mitarbeiter zuerst, LN-Management auf der 2. Stufe." }),
-  T("ln_freigabe_ohne_empfaenger", "LN-Freigabe ohne Empfänger", null, ["projektmanager"], "digest", "Wenn ein freigegebener LN keinen Empfänger hat",
-    { ohneAblauf: "Den Empfänger legen laut Code GF und Admin fest (LN-Versand einrichten, Schritt 4), kein Schritt des Projektmanagers; das Signal geht weiter an den Projektmanager, bis die Verteilung entschieden ist.", moment: { art: "daten" }, vorher: ["regel:ln_freigabe_ohne_empfaenger"], grund: "Ging an lnb ; den Empfänger (Absender) legt laut Code der Projektmanager an." }),
+  // C8 K2 (17.12, décision de la coordination) : à qui peut régler le Empfänger — le pas 4 de « LN-Versand einrichten » est à la Chefin (master par auch)
+  T("ln_freigabe_ohne_empfaenger", "LN-Freigabe ohne Empfänger", "projekte_ablauf_ln_versand_einrichten#4", ["chefin"], "digest", "Wenn ein freigegebener LN keinen Empfänger hat",
+    { moment: { art: "daten" }, eigene: true, vorher: ["regel:ln_freigabe_ohne_empfaenger"], grund: "Ging an lnb, dann an den Projektmanager ; den Empfänger legt laut Code die Geschäftsführung fest (LN-Versand einrichten, Schritt 4)." }),
   T("ln_abrechenbar", "LN abrechenbar", "d1_app_ln_klassisch#9", ["lnb"], "still", "Wenn ein LN akzeptiert ist",
     { moment: { art: "ereignis" }, vorher: ["glocke:ln_abrechenbar", "glocke:ln_akzeptiert", "glocke:ln_ruecklauf_bestaetigt"], grund: "Nur zur Kenntnis." }),
   T("rechnung_fehlt", "Rechnung zur Woche fehlt", "d1_app_ln_klassisch#9", ["lnb"], "digest", "1 Werktag nach dem akzeptierten LN der Woche, nicht in der laufenden Woche",
@@ -298,8 +299,9 @@ export const SIGNALE = Object.freeze([
       grund: "Stufen 1/2/3/5 Werktage auch für dringende Schritte (C.3): die GF kam erst nach 5 Werktagen." }),
   T("vertretung_meldet", "Vertretung übernimmt", "tagesbericht_vertretungrpc#1", ["traeger"], "digest", "Wenn die Vertretung übernimmt oder 3 Tage nichts geschieht",
     { moment: { art: "nach_ereignis", tage: [3] }, traegerGrund: "Die Vertretung des Profils, sonst die Leitung.", vorher: ["server:komm-autopilot-1214", "glocke:tagesbericht_weitergabe", "glocke:tagesbericht_weitergabe_entschieden"], grund: "Unverändert ; als Sammelmeldung." }),
-  T("tagesbericht_erinnerung", "Tagesbericht offen", null, ["jedes"], "digest", "16:00 Uhr, wenn der Tag nicht erfasst ist",
-    { ohneAblauf: "Der Katalog führt das Schreiben des Tagesberichts unter „Mitarbeiter“, nicht unter „jedes“; jedes Profil schreibt seinen eigenen Tagesbericht.", moment: { art: "daten" }, traegerGrund: "Jede Abteilung schreibt ihren eigenen Tagesbericht.", vorher: ["glocke:tagesbericht_erinnerung", "server:tagesbericht-auto-erinnerung"],
+  // C8 K2 (17.12, décision de la coordination) : seulement la personne dont le Tagesbericht du jour manque (SONDER « mitarbeiter »)
+  T("tagesbericht_erinnerung", "Tagesbericht offen", "d2_tagesbericht_tagesbericht_schreiben#1", ["mitarbeiter"], "digest", "16:00 Uhr, wenn der Tag nicht erfasst ist",
+    { moment: { art: "daten" }, traegerGrund: "Nur wer seinen Tagesbericht des Tages noch nicht geschrieben hat.", vorher: ["glocke:tagesbericht_erinnerung", "server:tagesbericht-auto-erinnerung"],
       grund: "Zwei Uhrzeiten (16:00 und 07:30) → eine Sammelmeldung." }),
 
   // ---- hors Planspiel : technique et communication (aucun pas du catalogue) ---------------------------------------------------
