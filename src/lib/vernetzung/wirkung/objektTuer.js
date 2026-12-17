@@ -8,6 +8,8 @@
 //  Sous la clé OBJEKT_SCHALTER (AUS) seulement, res.js enregistre ces gestes PAR-DESSUS les siens (même id).
 //  ≤ 4 : Fahrt anlegen ↔ löschen ; Miete anlegen ↔ archivieren (une modification reste à 3) ; Verbrauch-Einstellungen ↔
 //  valeurs d'avant. ≤ 3 : le reste (pas de rückweg dans la porte).
+//  komm (LOT 50) : Nachricht markieren ↔ entmarkieren, Alle-Profil ↔ valeurs d'avant, Schulung zuweisen ↔ archivieren,
+//  Vorschlag als Aufgabe ↔ Aufgabe löschen (4) ; erledigte Glocken aufräumen, Gruppenprofil (3, au nom de la session).
 //  Restent à 2 : la porte prend un état ou une poignée de la vue (Fuhrpark-Anfrage : l'état `fp` ; Suche beauftragen :
 //  le repository de la vue ; Unterkunft zuordnen : un Befehl de l'écran).
 // ============================================================
@@ -17,7 +19,13 @@ import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js"
 import { materialRepository } from "../../../modules/material/repository.js";
 import { unterkunftZuordnungRepository, unterkunftVertragRepository, unterkunftEntscheidungRepository } from "../../../modules/unterkunft/repository.js";
 import { unterkunftMitVertragAnlegen, vertragZurFiche } from "../../../modules/unterkunft/anlegenMitVertrag.js";
-import { ich } from "../ich.js";
+import { alleProfilRepository } from "../../../modules/chat/alleProfil.js";
+import { dispoGruppeRepository } from "../../../modules/dispoteam/gruppe.js";
+import { markiertUmschalten } from "../../../modules/dispoteam/komm/markiert.js";
+import { postfachAktionen } from "../../../modules/dispoteam/komm/postfachAktionen.js";
+import { aufraeumenAusfuehren } from "../../../modules/notifications/aufraeumen.js";
+import { todoRepository } from "../../../modules/todo/repository.js";
+import { ich, ichPflicht } from "../ich.js";
 
 export const OBJEKT_SCHALTER = "vernetzung:entwurf_objekt_1217";
 export const OBJEKT_MAX = 64 * 1024;
@@ -98,6 +106,40 @@ export const OBJEKT_TUER = Object.freeze({
   "rs.unterkunft.ablauf.vertragZahlung.vertragZurFiche": drei(async (o) => { if (!istObjekt(o.unterkunft) || !istObjekt(o.form)) throw new Error("Unterkunft und Formular fehlen"); return vertragZurFiche(o.unterkunft, o.form, WER); }),
   "rs.unterkunft.ablauf.vertragZahlung.unterkunftVertrag.anlegen": drei((o) => unterkunftVertragRepository.anlegen(o, WER)),
   "rs.unterkunft.ablauf.wochenplanBedarf.sucheBeauftragen": { entwurf: () => ({}), deckel: 2, deckelGrund: OBJEKT_GRUENDE.ZUSTAND },
+  // ---------- komm (LOT 50) ----------
+  "km.dispoteam.chatOrdnen.nachrichtMarkieren": {
+    entwurf: (c) => objektEntwurf(c, { an: c && c.an === false ? "nein" : "ja" }),
+    ausfuehren: async (e) => { const roh = objektAus(e); const an = e.an !== "nein"; const r = await markiertUmschalten(roh, an, {}); if (r === null) throw new Error("Nachricht nicht markierbar"); return { an }; },
+    rueckgaengig: async (e) => { await markiertUmschalten(objektAus(e), e.an === "nein", {}); },
+  },
+  ...Object.fromEntries(["km.chat.alleProfil.alleProfilSetzen", "km.chat.alleProfil.dispoteam.alleProfilSetzen"].map((id) => [id, {
+    entwurf: (c) => ({ name: txt(c.name), beschreibung: txt(c.beschreibung) }),   // la photo reste au geste de la vue (Datei)
+    ausfuehren: async (e) => {
+      if (!e.name && !e.beschreibung) throw new Error("Keine Änderung");
+      const alt = await alleProfilRepository.lesen();
+      await alleProfilRepository.setzen({ name: e.name || null, beschreibung: e.beschreibung || null });
+      return { vorherName: txt(alt && alt.name), vorherBeschreibung: txt(alt && alt.beschreibung) };
+    },
+    rueckgaengig: async (e, ctx, erg) => { if (!erg) return; await alleProfilRepository.setzen({ name: erg.vorherName || null, beschreibung: erg.vorherBeschreibung }); },
+  }])),
+  "km.chat.alleProfil.gruppeProfilSetzen": {
+    entwurf: (c) => ({ name: txt(c.name), beschreibung: txt(c.beschreibung) }),
+    ausfuehren: async (e) => { if (!e.name && !e.beschreibung) throw new Error("Keine Änderung"); const i = ichPflicht(); if (!i.email) throw new Error("Konto ohne E-Mail: nur von Hand");
+      await dispoGruppeRepository.profilSetzen({ email: i.email, name: i.name, drole: i.drole }, { name: e.name || null, beschreibung: e.beschreibung || null }); return {}; },
+    deckel: 3, deckelGrund: UNWIDERRUF,
+  },
+  "km.dispoteam.schulung.schulungZuweisen": {
+    entwurf: (c) => ({ maId: txt(c.maId), thema: txt(c.thema), datum: txt(c.datum), notiz: txt(c.notiz) }),
+    ausfuehren: async (e) => { const r = await postfachAktionen.schulungZuweisen(e.maId, { thema: e.thema, datum: e.datum || null, notiz: e.notiz || null }, {});
+      if (!r) throw new Error("Mitarbeiter fehlt"); return { id: txt(r.id) }; },
+    rueckgaengig: async (e, ctx, erg) => { if (erg && erg.id) await postfachAktionen.schulungArchivieren(erg.id, {}); },
+  },
+  "km.notifications.glockeDispoBearbeiten.erledigteAufraeumen": drei(async (o) => { if (!Array.isArray(o.meldungen)) throw new Error("Keine Glocken"); await aufraeumenAusfuehren(o.meldungen); return {}; }),
+  "km.todo.vorschlagUebernehmen.vorschlagUebernehmen": {
+    entwurf: (c) => objektEntwurf(c),
+    ausfuehren: async (e) => { const r = await todoRepository.vorschlagUebernehmen(objektAus(e)); return { id: txt(r && r.id) }; },   // null : déjà repris → rien à défaire
+    rueckgaengig: async (e, ctx, erg) => { if (erg && erg.id) await todoRepository.todoLoeschen(erg.id, RUECK, { rolle: rolle() }); },
+  },
 });
 
 /** Les gestes V9b d'un domaine, bâtis sur les siens (id, Ablauf, pas, texte). */

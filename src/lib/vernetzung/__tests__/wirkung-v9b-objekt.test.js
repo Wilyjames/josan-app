@@ -21,6 +21,16 @@ vi.mock("../../../modules/material/repository.js", async (orig) => ({ ...(await 
   mieteSpeichern: async (a) => { R.rufe.push(["mt.miete", a]); return { id: a.daten.id || "mi1" }; },
   mieteArchivieren: async (a) => { R.rufe.push(["mt.archiv", a]); },
   vorschlagEntscheiden: async (a) => { R.rufe.push(["mt.vorschlag", a]); return {}; }, inventarSpeichern: async (a) => { R.rufe.push(["mt.inventar", a]); return { id: "i1" }; } } }));
+vi.mock("../../../modules/dispoteam/komm/markiert.js", async (orig) => ({ ...(await orig()), markiertUmschalten: async (roh, an) => { R.rufe.push(["markiert", roh, an]); return roh.id === "nein" ? null : {}; } }));
+vi.mock("../../../modules/chat/alleProfil.js", async (orig) => ({ ...(await orig()), alleProfilRepository: {
+  lesen: async () => ({ name: "Alle", beschreibung: "alt" }), setzen: async (a) => { R.rufe.push(["alle.setzen", a]); return {}; } } }));
+vi.mock("../../../modules/dispoteam/gruppe.js", async (orig) => ({ ...(await orig()), dispoGruppeRepository: { profilSetzen: async (i, a) => { R.rufe.push(["gruppe", i, a]); return {}; } } }));
+vi.mock("../../../modules/dispoteam/komm/postfachAktionen.js", async (orig) => ({ ...(await orig()), postfachAktionen: { ...(await orig()).postfachAktionen,
+  schulungZuweisen: async (maId, a) => { R.rufe.push(["schulung", maId, a]); return maId ? { id: "s1", neu: true } : null; },
+  schulungArchivieren: async (id) => { R.rufe.push(["schulung.archiv", id]); return {}; } } }));
+vi.mock("../../../modules/notifications/aufraeumen.js", async (orig) => ({ ...(await orig()), aufraeumenAusfuehren: async (l) => { R.rufe.push(["aufraeumen", l]); return {}; } }));
+vi.mock("../../../modules/todo/repository.js", async (orig) => ({ ...(await orig()), todoRepository: {
+  vorschlagUebernehmen: async (d) => { R.rufe.push(["todo.uebernehmen", d]); return d.schon ? null : { id: "t1" }; }, todoLoeschen: async (...a) => { R.rufe.push(["todo.loeschen", ...a]); } } }));
 vi.mock("../../../modules/unterkunft/repository.js", async (orig) => ({ ...(await orig()),
   unterkunftZuordnungRepository: { anlegen: async (o, a) => { R.rufe.push(["uk.zuordnung", o, a]); return { id: "z1" }; } },
   unterkunftVertragRepository: { anlegen: async (o, a) => { R.rufe.push(["uk.vertrag", o, a]); return { id: "v1" }; } },
@@ -30,10 +40,14 @@ import { wirkungKarteSetzen, _bancLaufLeeren } from "../lauf.js";
 import { akteurLeserSetzen } from "../../akteurKarte.js";
 import { registrieren, RES_GESTEN } from "../wirkung/res.js";
 import { RES_GRUENDE } from "../wirkung/resReprise.js";
-import { OBJEKT_SCHALTER, OBJEKT_TUER, OBJEKT_GRUENDE, OBJEKT_MAX, objektEntwurf, objektAus } from "../wirkung/objektTuer.js";
+import { OBJEKT_SCHALTER, OBJEKT_TUER as ALLE, OBJEKT_GRUENDE, OBJEKT_MAX, objektEntwurf, objektAus } from "../wirkung/objektTuer.js";
+import * as komm from "../wirkung/komm.js";
+import { KOMM_GRUENDE } from "../wirkung/kommReprise.js";
+const OBJEKT_TUER = Object.fromEntries(Object.entries(ALLE).filter(([id]) => id.startsWith("rs.")));
+const KOMM_TUER = Object.fromEntries(Object.entries(ALLE).filter(([id]) => id.startsWith("km.")));
 
 const flach = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v === null || ["number", "string", "boolean"].includes(typeof v)));   // = ausfuehren.js
-function laden(an) { const keys = an ? [OBJEKT_SCHALTER] : []; wirkungKarteSetzen((k) => keys.includes(k)); _bancGestenLeeren(); registrieren(); }
+function laden(an) { const keys = an ? [OBJEKT_SCHALTER] : []; wirkungKarteSetzen((k) => keys.includes(k)); _bancGestenLeeren(); registrieren(); komm.registrieren(); }
 async function lauf(id, ctx) { const x = gesteVon(id); const e = flach(x.entwurf(ctx)); const erg = await x.ausfuehren(e, {}); return { x, e, erg }; }
 const letzter = () => R.rufe.at(-1);
 const FG = "rs.fahrgemeinschaft.ablauf.";
@@ -95,5 +109,33 @@ describe("V9b · ④ les 3 et `rolle`", () => {
     await lauf("rs.material.ablauf.ausgabe.vorschlagEntscheiden", { objekt: { vorschlag: { key: "k" }, status: "akzeptiert" } }); expect(letzter()[1]).toMatchObject({ status: "akzeptiert", wer: "Zwilling" });
     await expect(lauf(FG + "vorschlag.bestaetigen", {})).rejects.toThrow(/Kein Objekt/);
     expect(Object.keys(OBJEKT_TUER).filter((id) => gesteDeckel(gesteVon(id), {}) === 3).every((id) => !gesteVon(id).rueckgaengig || id.endsWith("mieteSpeichern"))).toBe(true);
+  });
+});
+
+describe("V9b · ⑤ komm (LOT 50)", () => {
+  it("clé AUS : OBJEKT à 2 ; clé AN : 5 à 4, 2 à 3", () => {
+    laden(false); for (const id of Object.keys(KOMM_TUER)) { const g = gesteVon(id); expect(g.ausfuehren, id).toBeFalsy(); expect(g.deckelGrund).toBe(KOMM_GRUENDE.OBJEKT); }
+    laden(true); const st = {}; for (const id of Object.keys(KOMM_TUER)) { const d = gesteDeckel(gesteVon(id), {}); st[d] = (st[d] || 0) + 1; }
+    expect(st).toEqual({ 3: 2, 4: 5 }); expect(Object.keys(KOMM_TUER)).toHaveLength(7);
+  });
+  it("markieren ↔ entmarkieren (la ligne en objet) ; Alle-Profil ↔ valeurs d'avant", async () => {
+    laden(true);
+    const m = await lauf("km.dispoteam.chatOrdnen.nachrichtMarkieren", { objekt: { id: "n1", quelle: "team" } }); expect(letzter()).toEqual(["markiert", { id: "n1", quelle: "team" }, true]);
+    await m.x.rueckgaengig(m.e, {}, m.erg); expect(letzter()[2]).toBe(false);
+    await expect(lauf("km.dispoteam.chatOrdnen.nachrichtMarkieren", { objekt: { id: "nein" } })).rejects.toThrow(/nicht markierbar/);
+    const a = await lauf("km.chat.alleProfil.alleProfilSetzen", { beschreibung: "Neu" }); expect(letzter()[1]).toEqual({ name: null, beschreibung: "Neu" });
+    await a.x.rueckgaengig(a.e, {}, a.erg); expect(letzter()[1]).toEqual({ name: "Alle", beschreibung: "alt" });
+  });
+  it("Schulung ↔ archiviert ; Vorschlag ↔ Aufgabe gelöscht (déjà repris : rien) ; Gruppe au nom de la session ; Aufräumen", async () => {
+    laden(true);
+    const s = await lauf("km.dispoteam.schulung.schulungZuweisen", { maId: "m1", thema: "Erste Hilfe" }); expect(letzter()).toEqual(["schulung", "m1", { thema: "Erste Hilfe", datum: null, notiz: null }]);
+    await s.x.rueckgaengig(s.e, {}, s.erg); expect(letzter()).toEqual(["schulung.archiv", "s1"]);
+    const t = await lauf("km.todo.vorschlagUebernehmen.vorschlagUebernehmen", { objekt: { vorschlagKey: "v1", titel: "Prüfen" } });
+    await t.x.rueckgaengig(t.e, {}, t.erg); expect(letzter()).toEqual(["todo.loeschen", "t1", "Rückgängig (Zwilling)", { rolle: "chefin" }]);
+    const u = await lauf("km.todo.vorschlagUebernehmen.vorschlagUebernehmen", { objekt: { schon: true } }); const n = R.rufe.length; await u.x.rueckgaengig(u.e, {}, u.erg); expect(R.rufe.length).toBe(n);
+    await expect(lauf("km.chat.alleProfil.gruppeProfilSetzen", { name: "Dispo" })).rejects.toThrow(/E-Mail/);
+    akteurLeserSetzen(() => ({ name: "Erika Beispiel", drole: "chefin", email: "erika@beispiel.test" }));
+    await lauf("km.chat.alleProfil.gruppeProfilSetzen", { name: "Dispo" }); expect(letzter()).toEqual(["gruppe", { email: "erika@beispiel.test", name: "Erika Beispiel", drole: "chefin" }, { name: "Dispo", beschreibung: null }]);
+    await lauf("km.notifications.glockeDispoBearbeiten.erledigteAufraeumen", { objekt: { meldungen: [{ id: "g1" }] } }); expect(letzter()).toEqual(["aufraeumen", [{ id: "g1" }]]);
   });
 });
