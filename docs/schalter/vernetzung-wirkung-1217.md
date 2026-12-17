@@ -33,6 +33,7 @@
 - **V6.plan.3** (`plan.js`) : 25 Abläufe D1 de plus (Material, Rechnungen, Zugang, Versand, Schichten, Schreibrechte, Abrechnung), 51 gestes tous à 1, sans déclencheur.
 - **V6.plan.4** (`plan.js`) : 25 Abläufe D1 de plus (Wochenplan, Zugänge, Befehle, Bestätigung, Durchführung), 50 gestes tous à 1, sans déclencheur. La relance des Unbestätigte passe par WhatsApp et la vue : le Zwilling ne la déclenche pas.
 - **V6.plan.5–6** (`plan.js`) : Anforderungen, Einsatzsteuerung, Koordination et Anträge, soit 31 Abläufe et 70 gestes. Un déclencheur : le rappel d'une Anforderung en retard, après le Ja (3 au plus, une fois par jour), en plus des deux relances du serveur. Le Tausch reste humain (TAUSCH_AUTO_FREIGEGEBEN = false). V6.plan est complet : 271 gestes.
+- **V6.terrain.1–2** (`terrain.js`, clé `vernetzung:wirkung_terrain_1217`) : le domaine terrain, soit 45 Abläufe et 78 gestes, tous à 1, sans déclencheur. Portail du Mitarbeiter (ses propres gestes), Zeitbefund (heures et paie, jamais écrits), Phase C (QM, LN, Akte, Archiv) : humains.
 
 **Retour en arrière** :
 - clé du domaine absente → son fichier n'est pas chargé, rien n'est lu ;

@@ -40,6 +40,7 @@ const domaeneLaden = (d) => () => import("./wirkung/index.js").then((m) => m.DOM
 const LADER = Object.freeze({
   verw: domaeneLaden("verw"),
   plan: domaeneLaden("plan"),   // V6.plan
+  terrain: domaeneLaden("terrain"),   // V6.terrain
 });
 const geladen = new Set();
 /** Charge les fichiers des domaines allumés (une fois chacun). → la liste des domaines chargés. */

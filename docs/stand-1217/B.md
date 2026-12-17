@@ -556,3 +556,16 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - `wirkung-plan-5.test.js` : 2 cas : le déclencheur, avec minuit à Berlin, et les niveaux (clé AUS, plafond 3, Ja, erinnern) ;
   - `src/lib/vernetzung`, `src/lib/autopilot` et `src/modules/anforderungen` : 312/312 en UTC et en Europe/Berlin ;
   - build : 139 (`wirkung` : 87,9 kB), `dist/` factice.
+
+## LOT 25 · V6.terrain.1 + 2 — domaine terrain complet (45 Abläufe)
+
+- **Nouveau domaine** : `src/lib/vernetzung/wirkung/terrain.js`, sous `vernetzung:wirkung_terrain_1217`, déclaré dans `wirkung/index.js` et `lauf.js` (même morceau `wirkung`). Nouveau module commun `wirkung/zeilen.js` (`zeilenGesten`) : un pas = une ligne [Ablauf, pas, texte, raison]. Il servira aux domaines suivants ; `plan.js` garde son propre constructeur, qui est identique.
+- **78 pas, 78 gestes, tous à 1 avec leur raison ; aucun déclencheur, aucun exécuteur.**
+  - Le portail du Mitarbeiter (Antrag, Profil, Plan, Heute, Tank, Team-Chat, Gruppe, Aushänge) : 53 pas, qui sont ses propres gestes. La signature de la PSA ne se délègue jamais.
+  - Zeitbefund et Zeitmeldung (Präsenz, Ist-Zeit, Durchführung, Abwesenheit, Korrektur, Folge) : les heures et la paie, rien n'est écrit d'ici.
+  - Phase C : Akte et Checkliste, QM (Freigabe, Kontrolle, Abzeichnen), Leistungsnachweis au bureau, Versand, Unterschrift et Archiv (Chefin) : humains.
+  - Pilotage : stopper un pas automatique (Einspruch), régler l'escalade vers la GF : humains.
+  - `zeitbefund.namenUmhaengen` : cascade technique, déjà automatique.
+- **Choix noté** : la dissection propose de remplacer l'interrupteur `dokument:nachfuehren_auf_kommando` de `checklisteNachfuehren` par le niveau terrain, côté serveur. C'est une décision et une migration ; je laisse l'interrupteur tel quel (geste à 1 avec cette raison).
+- **Bilan terrain** : 45 Abläufe, 78 gestes, clé AUS.
+- **Bancs** : `wirkung-terrain.test.js` 2 : avec la clé AUS, terrain n'est pas chargé même avec verw et plan AN ; une fois chargé, il ajoute exactement 78 gestes (aucun id commun avec un autre domaine) ; couverture exacte contre VERNETZUNG-ZUORDNUNG et KATALOG. `src/lib/vernetzung` : 186/186 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 95,7 kB), `dist/` factice.

@@ -3,5 +3,6 @@
 // n'ajoute aucun fichier au build (plafond de 140 assets).
 import * as verw from "./verw.js";
 import * as plan from "./plan.js";   // V6.plan (clé vernetzung:wirkung_plan_1217)
+import * as terrain from "./terrain.js";   // V6.terrain (clé vernetzung:wirkung_terrain_1217)
 
-export const DOMAENE = Object.freeze({ verw, plan });
+export const DOMAENE = Object.freeze({ verw, plan, terrain });
