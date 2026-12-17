@@ -182,3 +182,9 @@ Ce fichier est mis à jour par la coordination à chaque lot (colonne « Fait »
 - Staging : clés alignées sur la prod (value || prod) — « Ausgeschaltet » sur staging venait d'une clé Leitstand restée AUS là seulement.
 - Décisions : Lohnbuchhaltung relancée pour son Tagesbericht (V2 K5, 201700) ; B V9a callAdmin en module, V9b brouillon structuré, V9c porte identité — après netz/geld/ln/projekte/notation, avant C5.
 - Prochaine pose h : V2 K4 31347b9f20 (201600) + K5 + C25 (hotfix CSS Anträge) + B suivants.
+
+## Pose 1217-h — EN PROD (17.12, 13:40)
+- Front : reprise/pose-1217-h @ a96a7dd067 → index-DJICA3ti.js. B lots 42–46 (V6.reprise finie, 10 domaines), V2 K4+lohn 3e2ba4e058 (K5/201700 non fusionné), C25 19ae0bb022.
+- Tests : 71 + 23 UTC, 92 Berlin, tous verts ; build 139, 0 hôte.
+- Migration prod : 20261217201600 (tagesbericht_erinnerung = 14 profils bureau + lohn ; aucun Mitarbeiter).
+- Clés prod + staging AN : hotfix:antraege_css_1217, vernetzung:wirkung_geld/ln/projekte/notation/netz_1217. Smoke 8/8 dans les deux mondes.

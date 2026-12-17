@@ -1,6 +1,6 @@
 # PROMPT DE REPRISE — COORDINATION josan-app (plan 1217)
 
-Mis à jour : 17.12.2026, 13:05 (Berlin). La coordination le réécrit toutes les 10 minutes.
+Mis à jour : 17.12.2026, 13:40 (Berlin). La coordination le réécrit toutes les 10 minutes.
 L'état exact des fenêtres est dans `docs/plan-1217/etat/<B|V2|C>.md`, sur LEUR branche. Chacune le pousse toutes les 10 minutes.
 
 ---
@@ -121,7 +121,7 @@ Copie-les dans ton scratchpad. Ils lisent `SUPABASE_ACCESS_TOKEN` depuis l'envir
 
 ## 4. État de la prod (17.12, 13:30)
 
-**Front prod :** `reprise/pose-1217-g` @ 7a02de062f → index-BthBHL3s.js.
+**Front prod :** `reprise/pose-1217-h` @ a96a7dd067 → index-DJICA3ti.js. Historique : g 7a02de062f → index-BthBHL3s.
 
 Historique des poses du 17.12 :
 - 1217-a, b, c, d : voir PLAN.md ;
@@ -147,7 +147,7 @@ Historique des poses du 17.12 :
 - 200600 ;
 - 20261116100000 : enregistrée seulement, jamais rejouée.
 
-**Staging seulement :** 20261217201600, Tagesbericht bureau + lohn. À poser en prod avec la pose h.
+**Aussi en prod et en staging :** 20261217201600 (Tagesbericht : 13 profils du bureau + lohn).
 
 **Catalogue `public.jumeau_katalog_1216` :** prod = staging = code = 1 376 lignes. 162 lignes d'anciens Abläufe ont été effacées sur « Oui » de la Chefin. La sauvegarde est dans `docs/plan-1217/katalog-entfernt-1217.json`.
 
@@ -158,7 +158,7 @@ Historique des poses du 17.12 :
 - concept:v2_* (11) ;
 - fix:profile_sicht_1216, vertretung_vorschlag, traeger_profil, unterkunft_lesen, eine_abwesenheit, vertretung_recht, profile_alle_1217 ;
 - concept:vernetzung_1217 ;
-- vernetzung : leser, schutz_regler, kette, ausfuehrer, wirkung_verw, wirkung_plan, wirkung_terrain, wirkung_res, wirkung_komm (_1217) ;
+- vernetzung : leser, schutz_regler, kette, ausfuehrer, wirkung_verw, plan, terrain, res, komm, geld, ln, projekte, notation, netz (_1217) ; hotfix:antraege_css_1217 ;
 - zwilling:einheitlich_ensemble_1217 ;
 - hotfix:chiffres_c_1217 ;
 - sicherheit : f2b_nur_service_1217, krank_datum_1217, eine_hand_beweis_1217, sperre_folgt_1217.
@@ -169,7 +169,7 @@ Historique des poses du 17.12 :
 - perf:vendor_export_1216, clé de build ;
 - vernetzung:ereignis_1217 ;
 - vernetzung:luecken_* (10 domaines) ;
-- vernetzung:wirkung_netz, wirkung_geld, wirkung_ln, wirkung_projekte, wirkung_notation, wirkung_lohn (_1217) ;
+- vernetzung:wirkung_lohn_1217 ;
 - vernetzung:frist_einheit_1217 ;
 - vernetzung:autonomie_beleg_1217.
 
@@ -177,27 +177,20 @@ Les clés wirkung s'allument quand le domaine a passé V6.reprise et que la pose
 - netz : reste à 1, voulu ; voir B lot 42.
 - ereignis, luecken, frist et beleg : à allumer quand B a fini V6.reprise ; vérifie avec B.
 
-## 5. Pose en cours : 1217-h (mis à jour 13:05)
+## 5. Dernière pose : 1217-h, EN PROD (13:40)
 
-**Branche :** `reprise/pose-1217-h` @ a96a7dd067, poussée, dans le worktree wt-f. Contenu :
-- B lots 42 netz 561f75fb1f, 43 geld 054dc90cf2, 44 ln 58db2633ad, 45 projekte 70ba1b4c53, 46 notation d36d872554. V6.reprise est TERMINÉE pour les 10 domaines.
-- V2 K4 + lohn 3e2ba4e058 : migration 201600 à 14 profils (13 du bureau + lohn), déjà posée sur STAGING.
-  - Le lot K5 a7c8dfa663 / 201700 n'est volontairement PAS fusionné : la variante K4 avec lohn dans 201600 a été retenue.
-  - Lohn n'a pas de ligne au catalogue serveur (règle paie de katalog-sql maintenue).
-- C25 19ae0bb022 : hotfix CSS « Anträge & Belege », clé hotfix:antraege_css_1217 livrée AUS.
+**Branche :** `reprise/pose-1217-h` @ a96a7dd067 → index-DJICA3ti.js.
 
-**Avancement :**
-- build 139, 0 hôte ;
-- tests : 71 fichiers verts en UTC avant le dernier merge ;
-- en cours : les 23 fichiers nouveaux ou touchés en UTC, puis les 92 fichiers en Berlin.
+**Contenu :** voir PLAN.md, section « Pose 1217-h ».
+- Migration 201600 posée en prod et en staging.
+- Clés AN : hotfix:antraege_css_1217 et vernetzung:wirkung_geld, ln, projekte, notation et netz (_1217).
 
-**Reste à faire :**
-1. 201600 en prod.
-2. Pose staging puis prod.
-3. Smoke 8/8.
-4. Clés prod + staging AN : vernetzung:wirkung_geld_1217, wirkung_ln_1217, wirkung_projekte_1217, wirkung_notation_1217, et hotfix:antraege_css_1217.
-   - wirkung_netz : à allumer aussi, puisque tout y reste à 1.
-   - Avec B, décider d'allumer vernetzung:ereignis_1217, luecken_*, frist_einheit_1217 et autonomie_beleg_1217, maintenant que V6.reprise est finie.
+**Prochaine pose i :**
+- B V9a, puis V9b et V9c ;
+- V2 K6 ;
+- les corrections de C24.
+
+**Question posée à B :** peut-on allumer vernetzung:ereignis_1217, luecken_* (10), frist_einheit_1217 et autonomie_beleg_1217 ? Attendre sa réponse clé par clé.
 
 ## 6. Fenêtres actives (3)
 
