@@ -1,6 +1,6 @@
 # PROMPT DE REPRISE — COORDINATION josan-app (plan 1217)
 
-Mis à jour : 17.12.2026, 13:30 (Berlin). La coordination le réécrit toutes les 10 minutes.
+Mis à jour : 17.12.2026, 13:05 (Berlin). La coordination le réécrit toutes les 10 minutes.
 L'état exact des fenêtres est dans `docs/plan-1217/etat/<B|V2|C>.md`, sur LEUR branche. Chacune le pousse toutes les 10 minutes.
 
 ---
@@ -177,33 +177,40 @@ Les clés wirkung s'allument quand le domaine a passé V6.reprise et que la pose
 - netz : reste à 1, voulu ; voir B lot 42.
 - ereignis, luecken, frist et beleg : à allumer quand B a fini V6.reprise ; vérifie avec B.
 
-## 5. Pose en cours : 1217-h
+## 5. Pose en cours : 1217-h (mis à jour 13:05)
 
-**Branche :** `reprise/pose-1217-h` dans le worktree wt-f, HEAD 728f6f5f0b. Elle est poussée. Contenu :
-- B lots 42 netz 561f75fb1f, 43 geld 054dc90cf2, 44 ln 58db2633ad, via `reprise/ablaeufe-katalog-1217` ;
-- V2 K4 + lohn 3e2ba4e058 / 31347b9f20, via `reprise/c8-k4-tb-buero-1217`, migration 201600.
+**Branche :** `reprise/pose-1217-h` @ a96a7dd067, poussée, dans le worktree wt-f. Contenu :
+- B lots 42 netz 561f75fb1f, 43 geld 054dc90cf2, 44 ln 58db2633ad, 45 projekte 70ba1b4c53, 46 notation d36d872554. V6.reprise est TERMINÉE pour les 10 domaines.
+- V2 K4 + lohn 3e2ba4e058 : migration 201600 à 14 profils (13 du bureau + lohn), déjà posée sur STAGING.
+  - Le lot K5 a7c8dfa663 / 201700 n'est volontairement PAS fusionné : la variante K4 avec lohn dans 201600 a été retenue.
+  - Lohn n'a pas de ligne au catalogue serveur (règle paie de katalog-sql maintenue).
+- C25 19ae0bb022 : hotfix CSS « Anträge & Belege », clé hotfix:antraege_css_1217 livrée AUS.
 
 **Avancement :**
 - build 139, 0 hôte ;
-- 71 fichiers de test : UTC vert ; Berlin en cours.
+- tests : 71 fichiers verts en UTC avant le dernier merge ;
+- en cours : les 23 fichiers nouveaux ou touchés en UTC, puis les 92 fichiers en Berlin.
 
 **Reste à faire :**
-1. Poser 201600 en prod.
-2. Poser l'app.
-3. Smoke.
-4. Allumer vernetzung:wirkung_geld_1217 et wirkung_ln_1217.
-5. Ajouter C25 (hotfix CSS Anträge) dès qu'il est prêt, puis allumer hotfix:antraege_css_1217.
+1. 201600 en prod.
+2. Pose staging puis prod.
+3. Smoke 8/8.
+4. Clés prod + staging AN : vernetzung:wirkung_geld_1217, wirkung_ln_1217, wirkung_projekte_1217, wirkung_notation_1217, et hotfix:antraege_css_1217.
+   - wirkung_netz : à allumer aussi, puisque tout y reste à 1.
+   - Avec B, décider d'allumer vernetzung:ereignis_1217, luecken_*, frist_einheit_1217 et autonomie_beleg_1217, maintenant que V6.reprise est finie.
 
 ## 6. Fenêtres actives (3)
 
 | Fenêtre | Session | Branche | Travail |
 |---|---|---|---|
-| **B** · Abläufe / VERNETZUNG | session_01XpNVG7BeRo2QuZReuKmFeA | reprise/ablaeufe-katalog-1217 | V6.reprise par domaine |
-| **V2** · catalogue / signaux | session_01XpNVG3HeiMc1dW5hEqgvrH | reprise/c8-k4-tb-buero-1217, puis K6 | K6 : contrôle signaux ↔ Abläufe |
-| **C** · gardes / rattrapage | session_01XpNVG2n4ECKESytF7zjCRs | reprise/c25-hotfix-antraege-css-1217 | C25 PRIORITAIRE, C24 en pause |
+| **B** · Abläufe / VERNETZUNG | session_01XpNVG7BeRo2QuZReuKmFeA | reprise/ablaeufe-katalog-1217 | V9a callAdmin hors App.jsx (clé vernetzung:admin_tuer_1217), puis V9b, V9c, C5 |
+| **V2** · catalogue / signaux | session_01XpNVG3HeiMc1dW5hEqgvrH | reprise/c8-k6-signale-katalog-1217 (depuis pose-1217-h) | K6 : contrôle signaux ↔ Abläufe |
+| **C** · gardes / rattrapage | session_01XpNVG2n4ECKESytF7zjCRs | reprise/c25-hotfix-antraege-css-1217 | C25 FINI (19ae0bb022) ; C24 suite complète en cours |
 
 **B : V6.reprise, domaine par domaine.**
-- Faits : verw 36, plan.r1 37, plan.r2 38, terrain 39, res 40, komm 41, netz 42, geld 43, ln 44.
+- Faits : verw 36, plan.r1 37, plan.r2 38, terrain 39, res 40, komm 41, netz 42, geld 43, ln 44, projekte 45, notation 46. V6.reprise est TERMINÉE.
+- Les pas IDENTITAET de projekte montent avec V9c.
+- notation : Notenvorschlag, Schuld et Bewertung löschen restent à 1 (Art. 22 DSGVO).
 - Reste :
   - projekte, notation ;
   - V9a : sortir callAdmin et le Vorführmodus dans un module sous une clé AUS → Zugänge aktiv/Rollen au niveau 4, einladen/löschen au niveau 3 ;
