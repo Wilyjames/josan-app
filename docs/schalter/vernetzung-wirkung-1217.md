@@ -28,6 +28,18 @@
 - **V6.verw.3a** (`verwVerwaltungDok.js`) : Dokumente et Nachweise de la Verwaltung, soit 8 Abläufe, 46 gestes et 5 déclencheurs. Après le Ja (3 au plus) : demander une pièce dont l'échéance a franchi un palier ; marquer geprüft une pièce neuve sans écart ; archiver un exemplaire remplacé par un geprüft (Rückgängig) ; mettre à la corbeille un type inutilisé, purger un type en corbeille depuis plus de 90 jours. Le médical n'est jamais touché ; tout le reste est à 1, avec sa raison.
 - **V6.verw.3b** (`verwVerwaltungKonten.js`) : Urlaub, Schulung, Kosten, Medizinisch et PSA, soit 9 Abläufe, 35 gestes et 2 déclencheurs. Jusqu'au niveau 4 : commande PSA « offen » sous le Mindestbestand (Rückgängig tant qu'elle est « offen »). Après le Ja : retour au stock d'une remise stornée (seulement avec `psa:ausgabe_storno_bestand_1201`). Argent, congés, Art. 9, faits physiques et signatures : 1.
 - **V6.verw.3c** (`verwVerwaltungRest.js`) : sept derniers Abläufe (Sicherheitsrisiko, Kundenstamm, Austritt, Richtigstellen, Sperrregel, Schreibrechte, Vorschau-Horizont), 7 gestes tous à 1, sans déclencheur. V6.verw est complet : 180 gestes et 37 déclencheurs ; un banc vérifie que chaque pas du domaine a son geste.
+- **V6.plan.1** (`plan.js`, clé `vernetzung:wirkung_plan_1217`) : premier sous-lot du domaine plan, soit 25 Abläufe D1 (Abwesenheiten, plan de la semaine), 41 gestes tous à 1 avec leur raison, sans déclencheur. Le plan vit dans la fenêtre (App.jsx) et n'est jamais écrit d'ici ; les décisions, les gestes du Mitarbeiter, les heures et l'argent restent humains.
+- **V6.plan.2** (`plan.js`) : 25 Abläufe D1 de plus (Kasten, Kontingent, Kostenmodell, Kraftstoff, LN, Portail du Mitarbeiter), 59 gestes tous à 1, sans déclencheur : écran du plan (App.jsx), gestes du Mitarbeiter lui-même, LN, argent.
+- **V6.plan.3** (`plan.js`) : 25 Abläufe D1 de plus (Material, Rechnungen, Zugang, Versand, Schichten, Schreibrechte, Abrechnung), 51 gestes tous à 1, sans déclencheur.
+- **V6.plan.4** (`plan.js`) : 25 Abläufe D1 de plus (Wochenplan, Zugänge, Befehle, Bestätigung, Durchführung), 50 gestes tous à 1, sans déclencheur. La relance des Unbestätigte passe par WhatsApp et la vue : le Zwilling ne la déclenche pas.
+- **V6.plan.5–6** (`plan.js`) : Anforderungen, Einsatzsteuerung, Koordination et Anträge, soit 31 Abläufe et 70 gestes. Un déclencheur : le rappel d'une Anforderung en retard, après le Ja (3 au plus, une fois par jour), en plus des deux relances du serveur. Le Tausch reste humain (TAUSCH_AUTO_FREIGEGEBEN = false). V6.plan est complet : 271 gestes.
+- **V6.terrain.1–2** (`terrain.js`, clé `vernetzung:wirkung_terrain_1217`) : le domaine terrain, soit 45 Abläufe et 78 gestes, tous à 1, sans déclencheur. Portail du Mitarbeiter (ses propres gestes), Zeitbefund (heures et paie, jamais écrits), Phase C (QM, LN, Akte, Archiv) : humains.
+- **V6.res.1–3** (`res.js`, clé `vernetzung:wirkung_res_1217`) : Fahrgemeinschaft, Fuhrpark, Kraftstoff, Material et Unterkunft, soit 65 Abläufe et 162 gestes, tous à 1, sans déclencheur. Argent, Lohnabzug (et la relance du Tankbeleg qui y mène), décisions, faits physiques : humains.
+- **V6.komm.1–3** (`komm.js`, clé `vernetzung:wirkung_komm_1217`) : Glocken, Chat, Mitteilungen, Todo et Dispo-Team, soit 52 Abläufe et 139 gestes, tous à 1, sans déclencheur. Le Zwilling n'écrit à la place de personne.
+- **V6.netz.1** (`netz.js`, clé `vernetzung:wirkung_netz_1217`) : le Josan-Assistent, soit 8 Abläufe et 15 gestes, tous à 1 : un Auftrag part d'une phrase humaine et attend le Ja.
+- **V6.netz.2–3** (même fichier, même clé) : +2 Abläufe nommés par les Regler du Netz, `D2.tagesbericht.ablaufFuehren` (4 pas) et `D2.tagesbericht.netzEskalationEinstellen` (6 pas) ; 10 gestes à 1. Le moteur du Netz et ses Regler restent aux mains de la Chefin. Les 71 Regler sans Ablauf sont classés dans `docs/stand-1217/B.md` (LOT 30) ; rien d'autre ne change.
+- **V6.geld** (`geld.js`, clé `vernetzung:wirkung_geld_1217`) : Statistik et Smart, soit 18 Abläufe et 40 gestes, tous à 1 : argent et décisions humains ; le geld-Autopilot existant n'est pas modifié.
+- **V6.ln** (`ln.js`, clé `vernetzung:wirkung_ln_1217`), **V6.projekte** (`projekte.js`, clé `vernetzung:wirkung_projekte_1217`), **V6.notation** (`notation.js`, clé `vernetzung:wirkung_notation_1217`) : les Abläufe que nomment ces Regler sans Ablauf propre, soit 47, 29 et 7 gestes, tous à 1. Leistungsnachweis et factures, Projektierung, évaluation de personnes : humains.
 
 **Retour en arrière** :
 - clé du domaine absente → son fichier n'est pas chargé, rien n'est lu ;
@@ -36,3 +48,13 @@
 **Bancs** (UTC et Europe/Berlin) : `src/lib/vernetzung/__tests__/wirkung-verw-1a.test.js` et `wirkung-v6-pglite.test.js`.
 
 **Retour en arrière, V6.verw.2a** : avec la clé du domaine AUS, `registerNachfuehrung.js` ne lit rien et inscrit seul, comme avant.
+
+## `vernetzung:frist_einheit_1217` (LOT 31, V6.netz.3 « frist.einheit »)
+
+**AN** : `fristWirkt` convertit une Frist réglée dans une autre unité quand c'est exact (Tage ↔ Std.) ; l'onglet « Fristen » n'offre et n'enregistre que l'unité du catalogue pour un élément connu.
+
+**AUS** (défaut) : comme avant ; une autre unité rend la valeur codée, l'écran offre les trois unités (même tableau).
+
+**Retour en arrière** : clé absente. Aucune migration, rien n'est écrit en plus.
+
+**Banc** (UTC et Europe/Berlin) : `src/modules/zwillingRegler/__tests__/frist-einheit-1217.test.js`.

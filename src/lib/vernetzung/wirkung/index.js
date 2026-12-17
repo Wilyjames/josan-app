@@ -2,5 +2,14 @@
 // (lauf.js, import dynamique, seulement quand une clé vernetzung:wirkung_<domaine>_1217 est AN) : un domaine de plus
 // n'ajoute aucun fichier au build (plafond de 140 assets).
 import * as verw from "./verw.js";
+import * as plan from "./plan.js";   // V6.plan (clé vernetzung:wirkung_plan_1217)
+import * as terrain from "./terrain.js";   // V6.terrain (clé vernetzung:wirkung_terrain_1217)
+import * as res from "./res.js";   // V6.res (clé vernetzung:wirkung_res_1217)
+import * as komm from "./komm.js";   // V6.komm (clé vernetzung:wirkung_komm_1217)
+import * as netz from "./netz.js";   // V6.netz (clé vernetzung:wirkung_netz_1217)
+import * as geld from "./geld.js";   // V6.geld (clé vernetzung:wirkung_geld_1217)
+import * as ln from "./ln.js";   // V6.ln (clé vernetzung:wirkung_ln_1217)
+import * as projekte from "./projekte.js";   // V6.projekte (clé vernetzung:wirkung_projekte_1217)
+import * as notation from "./notation.js";   // V6.notation (clé vernetzung:wirkung_notation_1217)
 
-export const DOMAENE = Object.freeze({ verw });
+export const DOMAENE = Object.freeze({ verw, plan, terrain, res, komm, netz, geld, ln, projekte, notation });

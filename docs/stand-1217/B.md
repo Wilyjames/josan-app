@@ -486,3 +486,242 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - Les 32 autres pas « verw » sans geste appartiennent à des Abläufe qui n'ont aucun Regler à brancher : automatismes serveur de D5 (sauvegardes, purges, diagnose, Fristen-Takt…), plus `D4.dateien.baustelleArchiv` et `D4.rueckgaengig.schichtAvis`. Ils sont prévus pour les lots V8 (Lücken), pas pour V6.
 - **Bilan V6.verw** : V6.verw.1, 2 et 3 (25, 25 et 24 Abläufe selon `VERNETZUNG-ZUORDNUNG.json`, 74 en tout), soit 180 gestes et 37 déclencheurs, tous sous `vernetzung:wirkung_verw_1217` (AUS).
 - **Bancs** : `wirkung-verw-3c.test.js` 2 ; 3a 6 ; 1a passe à 180 gestes et 37 déclencheurs ; `src/lib/vernetzung`, `src/lib/autopilot` et `src/modules/verwaltung` : 1 958/1 958 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 57,2 kB), `dist/` factice.
+
+## LOT 20 · V6.plan.1 — domaine plan (1/6) : Abwesenheiten et plan de la semaine (25 Abläufe D1)
+
+- **Nouveau domaine** : `src/lib/vernetzung/wirkung/plan.js`, chargé sous `vernetzung:wirkung_plan_1217` (avec la maîtresse et `vernetzung:ausfuehrer_1217`). Il est déclaré dans `wirkung/index.js` (`DOMAENE.plan`) et `lauf.js` (`LADER.plan`), dans le même morceau `wirkung` : aucun fichier de plus au build. Clé AUS : rien n'est chargé, même avec verw AN (banc).
+- **41 pas, 41 gestes, tous à 1 avec leur raison ; aucun déclencheur, aucun exécuteur.** Pourquoi rien au-dessus de 1 :
+  - le plan de la semaine vit dans l'état de la fenêtre (`src/legacy/App.jsx` : PlanEdit, renderKasten, FinanzenView). La règle de V6.verw.1d tient : ce que l'écran garde dans sa fenêtre n'est jamais écrit depuis le Zwilling (et App.jsx ne reçoit aucune ligne) ;
+  - décisions humaines : absence, Antrag, Urlaubsänderung, Gesprächstermin, ArbZG-Ausnahme, Erlös et Rechnung (Chefin) ;
+  - gestes du Mitarbeiter lui-même : nachreichen, zurückziehen, bestätigen, beantragen ;
+  - Ist-Zeiten bestätigen touche les heures et la paie : rien n'est écrit (V11 : déclencheurs seulement, jamais un calcul) ;
+  - automatismes déjà en place : Wächter des AU, suites d'une décision (Urlaub verbuchen, benachrichtigen), Plan-Folgen ;
+  - Josan-Assistent : un humain demande et confirme (AssistentFrage.jsx non touché).
+- **Choix** : les dissections D1 n'ont pas de champs d'autonomie (« aucun niveau lu ») ; aucune règle sûre ne s'en déduit. Les ids sont `pl.<Ablauf sans D1>.<pas>`, uniques même quand un pas revient (`planFolgenAbleiten` dans ersterStart et excelImport).
+- **Bancs** : `wirkung-plan-1.test.js` 2 (la clé ; couverture exacte des 25 Abläufe de V6.plan.1 contre `VERNETZUNG-ZUORDNUNG.json` et `KATALOG.json`) ; `src/lib/vernetzung`, `src/lib/autopilot`, `src/modules/verwaltung` et `src/modules/abwesenheit` : 2 429/2 429 en UTC ; en Europe/Berlin, 2 428 plus un rouge de charge (`kontoview-team-rollen-laedt-1207`, cache de 60 s, OOM pendant le passage), vert seul (7/7). Build : 139 (`wirkung` : 62,2 kB), `dist/` factice.
+
+## LOT 21 · V6.plan.2 — domaine plan (2/6) : Kasten, Kontingent, Kostenmodell, Kraftstoff, LN, Portail du Mitarbeiter (25 Abläufe D1)
+
+- **Fichier** : `src/lib/vernetzung/wirkung/plan.js` (même clé, même morceau). 60 pas, **59 gestes** : `app.schichtZelleSetzen` figure deux fois dans `D1.app.kontingentFreigabe` au catalogue, un seul geste le couvre.
+- **Tout à 1, raison dite ; aucun déclencheur, aucun exécuteur.** 59 des 60 pas sont dans `src/legacy/App.jsx`, le dernier dans la Koordination :
+  - écran du plan, du Kraftstoff et des Finanzen : état de la fenêtre, jamais écrit d'ici ;
+  - Portail du Mitarbeiter (Anträge, Krank, Chat Dispo, Fahrgemeinschaft, Fahrzeug, Material, Nachweise, Profil, Schicht aus der Glocke, Urlaub, Verfügbarkeit) : ce sont ses propres gestes (30 pas) ;
+  - Leistungsnachweis (Dossier, Lesemodus) : un humain le prüft et le führt ;
+  - Kostenmodell et Marge-Ziel : la Chefin ; paramètres du Kraftstoff, Vertrags-Kontingent : un humain ;
+  - Krankmeldung bestätigen : un humain ; Josan im Plan : un humain demande et confirme ;
+  - laufende Woche et Plan-Folgen : déjà automatiques.
+- **Bancs** : `wirkung-plan-1.test.js` couvre maintenant V6.plan.1 et .2 : 100 gestes, 50 Abläufe, couverture exacte ; `src/lib/vernetzung` 182/182 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 67,2 kB), `dist/` factice.
+
+## LOT 22 · V6.plan.3 — domaine plan (3/6) : Material, Rechnungen, Zugang, Versand, Schichten, Schreibrechte, Abrechnung (25 Abläufe D1)
+
+- **Fichier** : `src/lib/vernetzung/wirkung/plan.js` (même clé, même morceau). 51 pas, 51 gestes.
+- **Tout à 1, raison dite ; aucun déclencheur, aucun exécuteur.** 48 pas sont dans `App.jsx`, 3 sont `einsatzsteuerung.planAnAlleSenden` :
+  - Material (Lager, Verbrauch, Positionen), Schichten (löschen, Status, Tausch, Tag duplizieren), Unterkunftsbedarf, Woche anlegen : état de la fenêtre ;
+  - Rechnungen (manuelle, Rechnungsausgang), argent : la Chefin ; Woche abrechnen : heures et paie, rien n'est écrit ;
+  - envoi du plan à tous (App et Einsatzsteuerung) et Sendezeit : un humain l'envoie ;
+  - Schreibrechte, umbenennen, Nachweis löschen (motif), Zugang et mot de passe personnels : humains ;
+  - Plan-Konflikt, Optimierung, Unterkunft-Fall : décisions ; Planungsassistent : un humain demande et confirme.
+- **Bancs** : `wirkung-plan-1.test.js` couvre V6.plan.1–3 : 151 gestes, 75 Abläufe, couverture exacte ; `src/lib/vernetzung` 182/182 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 72,1 kB), `dist/` factice.
+
+## LOT 23 · V6.plan.4 — domaine plan (4/6) : Wochenplan, Zugänge, Befehle, Bestätigung, Durchführung (25 Abläufe D1)
+
+- **Fichier** : `src/lib/vernetzung/wirkung/plan.js` (même clé, même morceau). 50 pas, 50 gestes.
+- **Tout à 1, raison dite ; aucun déclencheur, aucun exécuteur.** 32 pas sur 50 passent par un module (bestaetigung, durchfuehrung, befehle.metier, einsatzsteuerung), mais aucun ne permet une règle sûre :
+  - **Unbestätigte erinnern** : la relance part par des onglets WhatsApp (`window.open`) et par les Mitteilungen gardées dans l'état de la vue (`setMsgs`). La porte `rueckRepository.erinnern` ne fait que monter l'échelon. Si le Zwilling l'appelait seul, l'échelon monterait sans qu'aucun message ne parte. Elle reste donc à 1 ;
+  - Durchführung festhalten ou zurücknehmen, `befehle.durchfuehrungAbschliessen` : ce que la Durchführung établit sert aux heures et à la paie, rien n'est écrit d'ici ;
+  - Präsenz-Kontrolle : un humain constate sur place ;
+  - Rückmeldung per WhatsApp ou Telefon, ablehnungKorrigieren, wocheZuruecknehmen : un humain prend ou corrige la réponse ;
+  - Nachtrag : c'est de l'argent ; Zugänge et Rollen : un humain ;
+  - befehle sans appelant dans l'app (materialAusgeben, schichtAendern, tankAnfrageEinreichen) : le Zwilling ne les appelle pas le premier ;
+  - suites déjà automatiques : abwesenheitAbgleichen, bloeckeVerschieben, namenUmhaengen, Fahrer-Kaskaden, Plan-Folgen ;
+  - écran du plan (App.jsx) ; gestes du Mitarbeiter (beantworten, Woche bestätigen, Sakra-Meldung).
+- **Bancs** : `wirkung-plan-1.test.js` couvre V6.plan.1–4 : 201 gestes, 100 Abläufe, couverture exacte. `src/lib/vernetzung` : 182/182 en UTC ; en Europe/Berlin, deux rouges sous charge (le quart de la suite complète tournait en même temps). Les deux bancs qui font le premier import du morceau `wirkung` (`wirkung-plan-1` ①, `wirkung-verw-3c` ②) dépassaient les 20 s du `testTimeout`. Ils ont reçu 60 s, la raison est écrite dans le banc, et la relance en Berlin donne 182/182. Build : 139 (`wirkung` : 77,9 kB), `dist/` factice.
+
+## LOT 24 · V6.plan.5 + 6 — domaine plan complet : Anforderungen, Einsatzsteuerung, Koordination, Anträge (31 Abläufe)
+
+- **Fichier** : `src/lib/vernetzung/wirkung/plan.js` (même clé, même morceau). 70 pas, 70 gestes ; les Abläufe D4 (anforderungen, antraege) gardent leur préfixe (`pl.anforderungen…`, `pl.antraege…`).
+- **Un déclencheur : le rappel d'une Anforderung en retard** (`D4.anforderungen.anforderungStellen`, pas `anforderungErinnern`).
+  - Faits : `anforderungenRepository.lesen()` ; une Anforderung dont `anforderungZeile` dit « ueberfaellig » (ni erledigt, ni zurückgezogen). Lecture illisible : rien.
+  - Clé : `pl.anforderungErinnern:<id>:<jour de Berlin>`, donc une proposition par jour au plus. Brouillon : l'id et le nombre de réponses ouvertes, jamais un nom ni le texte.
+  - Plafond **3** (Ja obligatoire), comme la dissection, qui ne règle ce pas qu'aux niveaux 2 et 3. Le serveur relance déjà seul deux fois (`team_anforderung_auto_erinnern` : 2 h avant la Frist, puis une fois après) ; au-delà, un humain dit Ja. Exécution : `anforderungenRepository.erinnern([id])`, avec le garde serveur de 10 minutes entre deux rappels.
+- **Tout le reste à 1, raison dite** :
+  - Koordination (Aufgaben, Berichte, Ziele, Organisation) : un humain ; Entscheidungen et Leitlinien de la GF : à la main ;
+  - Einsatzsteuerung : écran du Kasten, Planungsregeln, Steuerfall, Import, envoi du plan ; la Entfernungsmatrix passe par un service de cartes, avec un contingent, et un humain la lance ;
+  - Anträge : gestes du Mitarbeiter (Tausch beantragen, Zusage, Check-in, Status) ; Check-in korrigieren touche les heures ;
+  - **Tausch entscheiden ou umsetzen** : la propriétaire n'a pas libéré le Tausch automatique (`TAUSCH_AUTO_FREIGEGEBEN = false`, tauschAuto.js, décision DOK 14.12). Rien ne le contourne. La ligne D5 `R.autopilot.plan_tausch_4`, qui proposait d'en faire un Regler, est laissée à sa décision ;
+  - suites automatiques : Anträge entfallen, Eskalation, glockes retirées, Entfernungen veraltet.
+- **Bilan V6.plan** : 131 Abläufe, 271 gestes, 1 déclencheur, sous `vernetzung:wirkung_plan_1217` (AUS).
+- **Bancs** :
+  - `wirkung-plan-1.test.js` : couverture exacte de V6.plan.1–6, et le seul geste au-dessus de 1 est le rappel ;
+  - `wirkung-plan-5.test.js` : 2 cas : le déclencheur, avec minuit à Berlin, et les niveaux (clé AUS, plafond 3, Ja, erinnern) ;
+  - `src/lib/vernetzung`, `src/lib/autopilot` et `src/modules/anforderungen` : 312/312 en UTC et en Europe/Berlin ;
+  - build : 139 (`wirkung` : 87,9 kB), `dist/` factice.
+
+## LOT 25 · V6.terrain.1 + 2 — domaine terrain complet (45 Abläufe)
+
+- **Nouveau domaine** : `src/lib/vernetzung/wirkung/terrain.js`, sous `vernetzung:wirkung_terrain_1217`, déclaré dans `wirkung/index.js` et `lauf.js` (même morceau `wirkung`). Nouveau module commun `wirkung/zeilen.js` (`zeilenGesten`) : un pas = une ligne [Ablauf, pas, texte, raison]. Il servira aux domaines suivants ; `plan.js` garde son propre constructeur, qui est identique.
+- **78 pas, 78 gestes, tous à 1 avec leur raison ; aucun déclencheur, aucun exécuteur.**
+  - Le portail du Mitarbeiter (Antrag, Profil, Plan, Heute, Tank, Team-Chat, Gruppe, Aushänge) : 53 pas, qui sont ses propres gestes. La signature de la PSA ne se délègue jamais.
+  - Zeitbefund et Zeitmeldung (Präsenz, Ist-Zeit, Durchführung, Abwesenheit, Korrektur, Folge) : les heures et la paie, rien n'est écrit d'ici.
+  - Phase C : Akte et Checkliste, QM (Freigabe, Kontrolle, Abzeichnen), Leistungsnachweis au bureau, Versand, Unterschrift et Archiv (Chefin) : humains.
+  - Pilotage : stopper un pas automatique (Einspruch), régler l'escalade vers la GF : humains.
+  - `zeitbefund.namenUmhaengen` : cascade technique, déjà automatique.
+- **Choix noté** : la dissection propose de remplacer l'interrupteur `dokument:nachfuehren_auf_kommando` de `checklisteNachfuehren` par le niveau terrain, côté serveur. C'est une décision et une migration ; je laisse l'interrupteur tel quel (geste à 1 avec cette raison).
+- **Bilan terrain** : 45 Abläufe, 78 gestes, clé AUS.
+- **Bancs** : `wirkung-terrain.test.js` 2 : avec la clé AUS, terrain n'est pas chargé même avec verw et plan AN ; une fois chargé, il ajoute exactement 78 gestes (aucun id commun avec un autre domaine) ; couverture exacte contre VERNETZUNG-ZUORDNUNG et KATALOG. `src/lib/vernetzung` : 186/186 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 95,7 kB), `dist/` factice.
+
+## LOT 26 · V6.res.1–3 — domaine res complet : Fahrgemeinschaft, Fuhrpark, Kraftstoff, Material, Unterkunft (65 Abläufe)
+
+- **Nouveau domaine** : `src/lib/vernetzung/wirkung/res.js`, sous `vernetzung:wirkung_res_1217`, déclaré dans `wirkung/index.js` et `lauf.js` (même morceau `wirkung`).
+- **164 pas, 162 gestes** (deux pas reviennent dans leur Ablauf), **tous à 1 avec leur raison ; aucun déclencheur, aucun exécuteur.**
+  - argent (Lexoffice, Rückzahlung, Aufrechnung, Kaution, Miete, Kfz-Kosten, Versicherung, Zahlungen de l'Unterkunft) ;
+  - Lohnabzug (Fuhrpark et Kraftstoff), ainsi que la relance du Tankbeleg manquant, qui mène par étapes à la coupure sur salaire : paie, rien n'est écrit ;
+  - règles et paramètres, décisions (prüfen, freigeben, annehmen, entscheiden, zuordnen), motifs (löschen, stornieren, beenden), faits physiques (Schaden, Panne, Verlust, Defekt) : humains ;
+  - gestes du Mitarbeiter ; automatismes déjà en place (Wächter, Analyse, Mahnungen, cascades de l'Austritt, lectures, Demo) : rien de plus.
+- **`wirkung/zeilen.js` complété** :
+  - les Abläufe de module (`fuhrpark.ablauf.flotte`) n'ont pas de préfixe « Dn. » ; le paramètre `standard` (« D1. » par défaut, « » pour res) le règle ;
+  - deux pas de modules différents mais de même nom dans un Ablauf (`unterkunft.unterkunftZuordnen` et `befehle.unterkunftZuordnen`) : le second garde son module dans l'id. Les ids de terrain sont inchangés (banc).
+- **Choix** : les libellés allemands viennent du nom du pas, avec les umlauts rétablis ; une centaine ont été reformulés à la main pour dire leur objet (« Fahrt anlegen », « Zahlung klären »…).
+- **Bancs** : `wirkung-res.test.js` 2 : avec la clé AUS, res n'est pas chargé même avec les trois autres domaines AN ; une fois chargé, +162 gestes exactement ; couverture exacte. `wirkung-terrain` reste vert. `src/lib/vernetzung` : 188/188 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 111,9 kB), `dist/` factice.
+
+## LOT 27 · V6.komm.1–3 — domaine komm complet : Glocken, Chat, Mitteilungen, Todo, Dispo-Team (52 Abläufe)
+
+- **Nouveau domaine** : `src/lib/vernetzung/wirkung/komm.js`, sous `vernetzung:wirkung_komm_1217`, déclaré dans `wirkung/index.js` et `lauf.js` (même morceau).
+- **139 pas, 139 gestes, tous à 1 avec leur raison ; aucun déclencheur, aucun exécuteur.**
+  - Nouvelles, réponses, réactions et Umfragen sont écrites par un humain : le Zwilling n'écrit à la place de personne. « Gelesen » ne se dit que par qui a lu ; ranger, retirer, archiver : un humain.
+  - Aufgaben, Berichte, Schulungen : humains. Réglages personnels (Push, Status, Anzeigename) : à chacun.
+  - Correction du Check-in : ce sont des heures, rien n'est écrit.
+  - `dispoteam.anforderungenErinnern` renvoie au rappel déjà branché dans le domaine plan, après Ja (LOT 24) : un fait, un dossier.
+  - Gestes du Mitarbeiter (33) ; automatismes déjà en place (zustellen, Push-Abgleich, Glocken nachholen, cascades de l'Austritt) : rien de plus.
+- **Choix** : la dissection propose, pour le Chat, « 2 brouillon proposé, 4 envoi seul ». Le Zwilling n'écrit pas à la place d'une personne ; le geste reste à 1 avec sa raison.
+- **Bancs** : `wirkung-komm.test.js` 2 : avec la clé AUS, komm n'est pas chargé même avec les quatre autres domaines AN ; une fois chargé, +139 gestes exactement ; couverture exacte. `src/lib/vernetzung` : 190/190 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 125,2 kB), `dist/` factice.
+
+## LOT 28 · V6.netz.1 et V6.geld — Josan-Assistent (8 Abläufe) ; Statistik et Smart (18 Abläufe)
+
+- **Deux nouveaux domaines**, déclarés dans `wirkung/index.js` et `lauf.js` (même morceau) :
+  - `wirkung/netz.js`, sous `vernetzung:wirkung_netz_1217`, 15 gestes ;
+  - `wirkung/geld.js`, sous `vernetzung:wirkung_geld_1217`, 40 gestes.
+- **Tout à 1, raison dite ; aucun déclencheur, aucun exécuteur.**
+  - netz.1 : un Auftrag de Josan part d'une phrase humaine et attend le Ja (`vollHandeln.js`) ; le Zwilling n'en prépare aucun de lui-même. Le serveur prépare déjà un Dauerauftrag à l'échéance : rien de plus. AssistentFrage.jsx n'est pas touché.
+  - geld : Kostenzuordnung, eigene Kosten, Leistungszeitraum, DATEV, Wirtschafts-Regeln (l'argent) ; Entscheidungen, Befunde, Dossiers, Wörterbuch (des décisions) ; modèle KI (la Chefin) ; relais (des questions de personnes) : humains. L'abgleich des Dossiers et le Wochenbild sont déjà automatiques. Le geld-Autopilot existant (Freigabe au niveau 4) n'est pas modifié.
+- **Restent pour V6** (Regler sans Ablauf au catalogue) : V6.ln, V6.projekte, V6.notation, V6.netz.2 et V6.netz.3, ainsi que les lignes sans Ablauf de netz.1. Leur branchement touche des modules et des migrations existants ; un sous-lot à part.
+- **Bancs** : `wirkung-netz-geld.test.js` 3 : avec chaque clé AUS, le domaine n'est pas chargé même avec les cinq autres AN ; +15 puis +40 gestes exactement ; couverture exacte des deux domaines. `src/lib/vernetzung` : 193/193 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 131,1 kB), `dist/` factice.
+
+## LOT 29 · V6.ln, V6.projekte, V6.notation — les trois domaines aux Regler sans Ablauf propre
+
+- **Lecture** : les lignes de ces lots n'ont pas d'Ablauf ; elles nomment, dans leur champ `gestes`, les Abläufe D2 (et un Ablauf de module) que leur Regler devrait régler. Ces Abläufe reçoivent leurs gestes, comme pour les autres domaines.
+- **Trois nouveaux domaines**, déclarés dans `wirkung/index.js` et `lauf.js` (même morceau) ; les dix domaines de `WIRKUNG_DOMAENEN` sont maintenant chargeables :
+  - `wirkung/ln.js` (`vernetzung:wirkung_ln_1217`) : 17 Abläufe D2.ln, 47 gestes ;
+  - `wirkung/projekte.js` (`vernetzung:wirkung_projekte_1217`) : 17 Abläufe D2 (Aushänge, Bautagebuch, Dokumentation, Projektierung) et `projekte.ablauf.nachtragKreislauf`, soit 18 Abläufe et 29 gestes ;
+  - `wirkung/notation.js` (`vernetzung:wirkung_notation_1217`) : 3 Abläufe, 7 gestes.
+- **Tout à 1, raison dite ; aucun déclencheur, aucun exécuteur.**
+  - LN : il mène à la facture (Erlös, RE, Zahlungseingang, Nachtrag) ; prüfung, Klärung et Postfach sont au LNB ; écrire au Sakra ou demander une signature : un humain ; les Tankbelege suivent déjà le geld-Autopilot (inchangé).
+  - Le Wächter LN que la dissection propose (autopilot « ln » aux niveaux 3–4) n'est pas posé : les faits ne donnent pas de règle sûre.
+  - Projektierung et Vier-Augen-Prüfung, livrables au Auftraggeber, Nachtrag (argent), Monatsarchiv (Monatsabschluss) : humains.
+  - Notation : évaluation de personnes ; la dissection l'exclut elle-même (« bewusst ohne Stufe 4 »).
+  - Piste notée : la relance d'un Aushang non confirmé pourrait suivre le modèle du rappel d'Anforderung, après Ja. Elle n'est pas posée ici.
+- **`zeilen.js`** : un Ablauf de module (`<module>.ablauf.<nom>`) ne reçoit jamais le préfixe par défaut. Les ids de terrain et de res sont inchangés (bancs).
+- **Bancs** : `wirkung-ln-projekte-notation.test.js` 4 : chaque clé AUS, le domaine n'est pas chargé même avec les sept autres AN ; +47, +29, +7 gestes exactement ; couverture exacte contre le champ `gestes` des Regler et le KATALOG. `src/lib/vernetzung` : 197/197 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 139,7 kB), `dist/` factice.
+
+## LOT 30 · V6.netz.2 et V6.netz.3 — 71 Regler du Netz sans Ablauf : deux Abläufe branchés, le reste classé
+
+- **Branché** (`wirkung/netz.js`, même clé `vernetzung:wirkung_netz_1217`) : les deux Abläufe du catalogue nommés dans le champ `gestes` des lignes netz.
+  - `D2.tagesbericht.netzEskalationEinstellen` (6 pas, ligne netz.3 `zwillingFunktionRegler.js:54`) ;
+  - `D2.tagesbericht.ablaufFuehren` (4 pas, ligne netz.1 `wasWaereKomplett.js:18`, trouvée par le banc de couverture) ;
+  - 10 gestes à 1, raison dite : la Chefin règle et conduit le Netz ; le Zwilling ne règle pas ses propres freins et n'arrête ni ne relance le moteur. Le domaine netz compte 25 gestes et 10 Abläufe.
+- **Classement des 71 lignes** (31 netz.2, 40 netz.3) :
+  - **S**, 30 lignes : branchable sans migration, côté navigateur, sous une clé AUS ; un lot par module ensuite ;
+  - **M**, 19 lignes : il faut une migration (fonction serveur, cron, Edge-Funktion) ; elle sera écrite, jamais appliquée, dans son lot ;
+  - **E**, 13 lignes : décision de la propriétaire, parce que la ligne touche l'argent, l'envoi au client, l'évaluation de personnes, ou lève un plafond posé exprès (§16, STUFE_FREIGEGEBEN, standard_frei) ;
+  - **K**, 9 lignes : rien à faire ; un Schutz voulu, un affichage voulu, un dépôt mort, ou une règle qui l'interdit (santé, paie V11).
+- **Choix** :
+  - Une ligne qui mêle S et E (comme « Stufe durchreichen, ab 4 selbst ausführen ») est classée S ; sa part au niveau 4 reste E, notée dans la colonne.
+  - Les migrations M ne sont pas écrites dans ce lot : chacune touche une fonction serveur existante, qu'il faut lire avant ; elles viendront une par lot.
+- **Bancs** : `wirkung-netz-geld.test.js` 3, avec la couverture qui lit aussi les Abläufe du catalogue nommés dans le champ `gestes` ; +25 puis +40 gestes exactement. `src/lib/vernetzung` : 197/197 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 141,0 kB), `dist/` factice.
+
+| # | Lot | Ref | Fall | Classe | Note |
+|---|---|---|---|---|---|
+| 1 | netz.3 | `supabase/migrations/20261214120200_autopilot_autonomie.sql:62` | gelesen ohne Wirkung | S | gedeckt : V6.projekte lit la Stufe (gestes à 1) |
+| 2 | netz.3 | `supabase/migrations/20261214120200_autopilot_autonomie.sql:177` | gelesen ohne Wirkung | E | envoi de LN au client au Termin |
+| 3 | netz.2 | `supabase/migrations/20261214120200_autopilot_autonomie.sql:117-124` | gelesen ohne Wirkung | K | Geld nur von Hand (V6.geld, à 1) |
+| 4 | netz.3 | `src/modules/tagesbericht/components/SignalReglerTeil.jsx:91 (netz_sign` | gelesen ohne Wirkung | S | le navigateur lit netz_signal_regler (RPC existante) |
+| 5 | netz.3 | `« Die Höchstlast bremst das Netz heute nicht » : seul le jumeau la com` | gelesen ohne Wirkung | M | netz_motor lit netz_funktion_last_wert |
+| 6 | netz.3 | `src/modules/tagesbericht/signalRegler.js:48` | gelesen ohne Wirkung | S | comme la ligne SignalReglerTeil |
+| 7 | netz.2 | `src/modules/tagesbericht/signalRegler.js:40` | nicht gelesen | E | lever gesperrt_grund kraftstoff_geld touche l'argent |
+| 8 | netz.3 | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:110-111 (ko` | gelesen ohne Wirkung | E | accusé et texte de Rückgabe restent humains (migration 1214) |
+| 9 | netz.3 | `src/modules/tagesbericht/verteilungDienst.js:43` | nur Schirm | K | carte déjà retirée ; dépôt mort, aucun comportement |
+| 10 | netz.3 | `src/modules/tagesbericht/zwillingFunktionRegler.js:54 (netz_funktion_l` | gelesen ohne Wirkung | M | netz_motor lit la Höchstlast avant d'ouvrir une étape |
+| 11 | netz.2 | `RW1` | gelesen_ohne_wirkung | M | exécution serveur au niveau 4/5 |
+| 12 | netz.2 | `RW2` | gelesen_ohne_wirkung | S | handDeckt : griser kern/zugewiesen |
+| 13 | netz.2 | `RW4` | gelesen_ohne_wirkung | S | relire les Stufen après un Ja du Regler |
+| 14 | netz.3 | `RW5` | gelesen_ohne_wirkung | S | NIVEAU_MAX aligné sur STUFEN 1–5 |
+| 15 | netz.2 | `RW6` | nie_gelesen | E | §16 : SAMMEL_JA_ERLAUBT reste false |
+| 16 | netz.3 | `R.draht.stufe_entscheidung` | gelesen_ohne_wirkung | E | plafond STUFE_FREIGEGEBEN=1 ; le lever est une décision |
+| 17 | netz.3 | `R.netzmotor.stufen_standard` | gelesen_ohne_wirkung | E | schalter.standard_frei |
+| 18 | netz.2 | `ROW.planspiel.maquetteOhneGeste` | nie_gelesen | S | Maquette → gestes existants |
+| 19 | netz.2 | `ROW.planspiel.katalogZeileEinstellen` | nie_gelesen | S | adaptateur sur zwilling_katalog_verteilung |
+| 20 | netz.2 | `ROW.planspiel.stellschraubeOhneKnopf` | nie_gelesen | S | gestes manquants sur RPC existantes |
+| 21 | netz.2 | `ROW.planspiel.netzInStadt` | gelesen_ohne_wirkung | S | netz dans gestenBruecke.eingabeAus |
+| 22 | netz.2 | `ROW.ketten.bereichsstufe` | gelesen_ohne_wirkung | S | Stufe passée à vorschau ; exécution seule au niveau 4 : E |
+| 23 | netz.3 | `RoW.kette.sollGlied` | gelesen_ohne_wirkung | S | fait au Halter quand l'Ampel est rouge |
+| 24 | netz.3 | `RoW.profilziel.soll` | gelesen_ohne_wirkung | S | écart → cloche |
+| 25 | netz.3 | `RoW.bedingung.soll` | gelesen_ohne_wirkung | S | dépassement → alarme au Halter |
+| 26 | netz.3 | `RoW.ablauf.fristgerecht` | gelesen_ohne_wirkung | S | resserrer les Fristen |
+| 27 | netz.3 | `frist.einheit` | gelesen_ohne_wirkung | S | unité de la Frist alignée sur le catalogue |
+| 28 | netz.3 | `frist.mitarbeiterwelt` | nie_gelesen | M | Fristen évaluées côté serveur |
+| 29 | netz.3 | `autonomie.verlauf` | gelesen_ohne_wirkung | S | envoyer la Meldung hors hotfix Lesbar |
+| 30 | netz.3 | `autonomie.stufe.leitstand` | nie_gelesen | S | lire la Stufe avant option() |
+| 31 | netz.3 | `ROW.regelschleife.stufe` | nie_gelesen | S | schleifeSchritt lit la Stufe |
+| 32 | netz.3 | `ROW.anforderungErfuellt.stufe` | nie_gelesen | S | Regler, standard = 4 d'aujourd'hui |
+| 33 | netz.3 | `ROW.stundenAbgleich.stufe` | nie_gelesen | K | mesure des heures : V11, rien n'est écrit |
+| 34 | netz.3 | `ROW.abwesenheitErsatz.stufe` | nie_gelesen | S | Stufe 3 : Einplanen proposé |
+| 35 | netz.3 | `ROW.notationFakten.stufe` | nie_gelesen | K | Schutz bewusst, plafond 3 (notation à 1 dans V6.notation) |
+| 36 | netz.3 | `ROW.notationImRang.plus` | gelesen_ohne_wirkung | E | poids PLUS de la Notation : évaluation de personnes |
+| 37 | netz.3 | `ROW.leitstand.autonomieMelden` | gelesen_ohne_wirkung | S | compter après exécution réelle |
+| 38 | netz.3 | `ROW.monatsLernen` | nie_gelesen | E | Soll mensuel fixé seul au niveau 4 |
+| 39 | netz.3 | `ROW.planLvGlocke` | nie_gelesen | S | 1 Glocke, 2 Vorschlag ; plus haut non (Geld) |
+| 40 | netz.3 | `ROW.nachziehen` | nie_gelesen | S | Regler « Planänderung zieht Module nach », standard automatique |
+| 41 | netz.3 | `ROW.szenarioUebernahme` | nie_gelesen | K | documenter : reste à 3 |
+| 42 | netz.3 | `ROW.prognoseFoto` | nie_gelesen | M | cron (n3:q2_reste_1213) |
+| 43 | netz.3 | `ROW.einstellenStufe` | gelesen_ohne_wirkung | K | bewusst : affichage seul |
+| 44 | netz.3 | `R.selbststaendigkeit.verhalten` | nie_gelesen | S | Befund-Aktion lit la Bereichsstufe |
+| 45 | netz.3 | `R.band.stufe4und5` | gelesen_ohne_wirkung | S | niveau 3 attend le Ja ; 4 et 5 : E |
+| 46 | netz.3 | `R.band.stufe1und2` | gelesen_ohne_wirkung | S | niveau 2 avec bouton Ja, 1 informe |
+| 47 | netz.3 | `R.verhalten.befundAktion` | nie_gelesen | S | Befund-Aktion reçoit la Stufe |
+| 48 | netz.3 | `row.lot09.ereignisStufe` | nie_gelesen | M | Stufe lue dans les Abläufe serveur d'événement |
+| 49 | netz.3 | `row.lot09.bandStufe4` | gelesen_ohne_wirkung | E | limite (heures, montant) du niveau 4 |
+| 50 | netz.3 | `row.lot09.modulVerhalten` | nie_gelesen | S | Modul-Vorschläge liés à une Stufe |
+| 51 | netz.2 | `row.lot09.ksWaechter` | server_ignoriert | M | Kraftstoff-Glocke serveur lit autopilot_stufen_lesen |
+| 52 | netz.3 | `waechter_uhr.uebernommen` | gelesen_ohne_wirkung | M | waechter_uhr_ticken appelle les familles uebernommen |
+| 53 | netz.2 | `read_from.planung=tables (ks-schaetz-waechter)` | server_ignoriert | M | plan_wochen_lesen pour read_from.planung=tables |
+| 54 | netz.2 | `row.ln.mail` | nie_gelesen | E | envoi de LN au client |
+| 55 | netz.2 | `row.ln.offenbach` | nie_gelesen | E | Rücklauf vers einsatz_zur_rechnung : facture |
+| 56 | netz.2 | `row.ln.kwFehlt` | nie_gelesen | S | niveau 3 : brouillon de LN ; niveau 4 : E |
+| 57 | netz.2 | `row.fuhrpark.fristen` | nie_gelesen | M | ticks Fuhrpark liés à autopilot_darf |
+| 58 | netz.2 | `row.material` | nie_gelesen | M | Mietende/Mindestbestand serveur (PSA : fait en V6.verw.3b) |
+| 59 | netz.2 | `row.projekte.lv` | nie_gelesen | E | Nachtrag : argent |
+| 60 | netz.2 | `row.verwaltung.bg` | nie_gelesen | K | BG-Anzeige : données de santé, jamais dans un brouillon |
+| 61 | netz.2 | `row.zwilling.kette` | nie_gelesen | M | Edge-Funktion de la Kette |
+| 62 | netz.2 | `row.plan.stufe1` | gelesen_ohne_wirkung | M | autopilot_darf('plan', 1) informe |
+| 63 | netz.2 | `row.terrain.a1` | gelesen_ohne_wirkung | M | échelonner la cloche terrain |
+| 64 | netz.2 | `row.terrain.a2Vollzug` | server_ignoriert | M | revérifier _darf(4) au Vollzug |
+| 65 | netz.2 | `row.terrain.ohneLeser` | server_ignoriert | M | _darf rend false sans lecteur, comme geld |
+| 66 | netz.2 | `row.terrain.stufe3` | gelesen_ohne_wirkung | M | chemin Ja pour anforderung_schliessen |
+| 67 | netz.2 | `row.geld.lexoffice45` | nie_gelesen | K | Schutz : plafond visible par gesteGrenzeText |
+| 68 | netz.2 | `row.geld.abgleich` | nie_gelesen | E | Abgleich Geld |
+| 69 | netz.2 | `row.geld.erledigt` | server_ignoriert | M | geld_autopilot_darf(4) dans geld_autopilot_erledigt |
+| 70 | netz.2 | `row.komm.stufe5` | gelesen_ohne_wirkung | K | aucune règle ne demande 1 ou 5 |
+| 71 | netz.2 | `row.komm.abwesendStufe3` | gelesen_ohne_wirkung | M | rappel à l'Anbieter en cas d'absence |
+
+## LOT 31 · V6.netz.3 « frist.einheit » branché ; classement S vérifié à la source
+
+- **Branché**, sous la clé neuve `vernetzung:frist_einheit_1217` (AUS : rien ne change) :
+  - `zwillingRegler/leitstand/fristenWirken.js#fristWirkt` : une Frist réglée dans une autre unité que celle attendue ne retombe plus sans bruit sur la valeur du code quand la conversion est exacte : Tage → Std. (× 24), et Std. → Tage seulement pour un multiple de 24. Werktage ↔ Tage : jamais, car un Werktag n'est pas un nombre fixe de jours ; la valeur d'hier reste.
+  - onglet « Fristen » (`ReglerVoll.jsx`, 3 lignes changées sur place, aucune ajoutée) : pour un élément du catalogue, l'écran n'offre et n'enregistre que l'unité du catalogue. Un élément libre garde les trois unités.
+  - Banc `zwillingRegler/__tests__/frist-einheit-1217.test.js` 3 : AUS identique (même objet rendu), conversions exactes seulement, unité du catalogue à l'écran et à l'enregistrement. Voisins Fristen, Regler et Leitstand : 17 fichiers, 139/139 en UTC et en Europe/Berlin. Build : 139, `dist/` factice.
+- **Classement S du LOT 30, vérifié à la source** (la dissection date d'avant certains lots) :
+  - lignes 5 et 10 (Signal-Regler, Fuhrpark du navigateur) : **déjà branchées** par `fuhrpark/reglerSeuils.js` (lot T6a-bis, clé `zwilling:signal_regler_1204`) ; K. La phrase « Der Fuhrpark im Browser warnt weiter mit den Standardwerten » de `signalRegler.js` est périmée. Elle n'est pas changée ici, parce qu'avec la clé AUS l'app doit rester identique ; noté pour la coordination.
+  - ligne 18 (RW4, niveaux relus après réglage) : **déjà branchée** par la Vernetzung V2 (`autopilotKarteGekommen` relit à chaque carte, `autopilotNachReglung` après un Ja) ; K.
+  - ligne 1 (projekte sans lecteur de niveau) : couverte par V6.projekte (LOT 29), gestes à 1 ; K.
+  - ligne 50 (Bandaktion niveaux 3, 4 et 5 identiques) : le niveau 3 « exécute après accord » est une décision écrite (Z1, confirmée par C, en-tête de `bandHandeln.js`) ; E.
+- **Bilan du classement** : S 24 restantes (une faite), M 19, E 14, K 13 ; total 71 avec la ligne faite.

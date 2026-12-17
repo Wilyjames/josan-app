@@ -40,6 +40,15 @@ export function laufQuellen() {
 const domaeneLaden = (d) => () => Promise.resolve(WIRKUNG_DOMAENE[d]);   // pose 1217 : import statique (modules sans effet de bord) — le morceau à part faisait 141 assets > 140 ; rien n'est APPELÉ sans la clé
 const LADER = Object.freeze({
   verw: domaeneLaden("verw"),
+  plan: domaeneLaden("plan"),   // V6.plan
+  terrain: domaeneLaden("terrain"),   // V6.terrain
+  res: domaeneLaden("res"),   // V6.res
+  komm: domaeneLaden("komm"),   // V6.komm
+  netz: domaeneLaden("netz"),   // V6.netz
+  geld: domaeneLaden("geld"),   // V6.geld
+  ln: domaeneLaden("ln"),   // V6.ln
+  projekte: domaeneLaden("projekte"),   // V6.projekte
+  notation: domaeneLaden("notation"),   // V6.notation
 });
 const geladen = new Set();
 /** Charge les fichiers des domaines allumés (une fois chacun). → la liste des domaines chargés. */
