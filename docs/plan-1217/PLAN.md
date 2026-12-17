@@ -138,3 +138,11 @@ Ce fichier est mis à jour par la coordination à chaque lot (colonne « Fait »
 - Migration 20261217100000 staging + prod. Clés AN staging + prod : zwilling:einheitlich_ensemble_1217, hotfix:chiffres_c_1217.
 - Mesure prod : zwilling_autonomie_einheitlich 487 ms (2 600 ms avant), regler_lesen 269 ms.
 - En file pour 1217-c : B lots 17–18 (verw.3a/3b), C8 lot 2 (+ migration 200600 ; 400200 et 200400 à rejouer pour réaligner), C11, C12 (+C12b), C13 (docs), C14 sécurité (f2b DDL, Krankmeldung DSGVO, eine_hand_messen).
+
+### Pose 1217-c (17.12, ~07:30 Berlin) — en prod
+- Front prod : pose-1216-e @ 26edd8875c (index-qW6heGdK.js) : B lots 17–19 (V6.verw.3a–3c, Verwaltung complète : 74 Abläufe), C8 lot 2 (rouges hérités : 39/40 verts), C11, C12 + C12b, C13 (audit 2 intégral).
+- Tests : 37 fichiers touchés UTC + Berlin verts ; banc sécurité Planspiel 8/8 UTC + Berlin ; build 139, 0 hôte prod.
+- Migrations : 20261217200600 (classes de tables) + blocs de classement de 200400/200500, staging + prod. 400200 NON rejouée (jumeau_ersetzen sur corps vivant : P0001) → V2 livre 20261217200900 (commentaire seul).
+- Aucune clé nouvelle (lager_zuordnen et wirkung_verw déjà AN).
+- Recadrage B (06:05 UTC) : plafond = ce que le code permet ; 1 seulement pour impossibilité technique (App.jsx) ou légale (Art. 9, signature, fait physique) ; reprise V6 des domaines faits.
+- En file pour 1217-d : B lots 20–29 (plan, terrain, res, komm, netz.1, geld, ln, projekte, notation ; à reprendre sous la nouvelle règle), C14 ①② (+③ en cours), C8 lots 3–4 + 200800 (ids moteur en prod) + 200900 ; après pose : jumeau_nr_filter_setzen(true).
