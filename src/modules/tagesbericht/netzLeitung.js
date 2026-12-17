@@ -12,7 +12,7 @@
 //
 //  CE FICHIER EST PUR : ni React, ni I/O, ni horloge.
 // ============================================================
-import { berlinTag } from "../../lib/dates.js";
+import { berlinTag } from "../../lib/dates.js"; import { duSatz } from "../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216) : le « du » ; AUS : tel quel */
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
@@ -22,7 +22,7 @@ const JETON = /pt_[0-9a-f]{12}/g;
 
 export const LEITUNG_TEXT = Object.freeze({
   kopf: "Entscheidungen des Motors",
-  hinweis: "Der Motor schlägt nur vor. Jede Entscheidung gilt für genau eine Aktion und wird mit Ihrem Namen als „ich“ vermerkt.",
+  get hinweis() { return duSatz("Der Motor schlägt nur vor. Jede Entscheidung gilt für genau eine Aktion und wird mit Ihrem Namen als „ich“ vermerkt."); },   // C4 (hotfix:du_std_1216) ; AUS : le texte d'hier
   testmodus: "Testmodus: der Motor führt nichts aus. „Ausführen“ bleibt gesperrt, solange der echte Betrieb nicht freigegeben ist.",
   laedt: "Entscheidungen werden geladen …",
   keine_vorschlaege: "Keine offenen Vorschläge des Motors.",

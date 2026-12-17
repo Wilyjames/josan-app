@@ -12,7 +12,7 @@ import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import { netzRepository as REPO } from "../netzVorschlaege.js";
 import { leitstandSicht } from "../netzLeitstand.js"; import { leitstandTitel, leitstandVerteilung } from "../meineSchritteV2.js";   // REPRISE 15.12 hotfix:meine_schritte_v2_1215 (H3 ; AUS : « Abteilungen », rien de plus)
-import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
+import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { duSatz } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216) : le « du » ; AUS : tel quel */
 
 /** N1 (13.12) : clé serveur éteinte (55000) ou pas le droit (42501) = rien à montrer ; toute autre panne (réseau,
  *  serveur) = « nicht gelesen », jamais un panneau qui disparaît en silence ni un réseau « vide ». */
@@ -86,7 +86,7 @@ export default function NetzLeitstand({ modelle = [], funktionen = [], repo = RE
                   <li key={l.dossier} className="tb-ablauf-schritt" style={RAND[l.farbe]} data-farbe={l.farbe} data-dossier={l.dossier}>
                     {l.text} · {tt(l.grund)}{l.frist ? ` · ${tt("Frist")} ${l.frist}` : ""}</li>))}
               </ul>) : null}
-          </li>))}</ul></> : <p className="tb-hinweis">{tt("Kein Ablauf läuft in Ihrem Teil des Netzes.")}</p>}
+          </li>))}</ul></> : <p className="tb-hinweis">{tt(duSatz("Kein Ablauf läuft in Ihrem Teil des Netzes."))}</p>}
 
       <div className="tb-ablauf-name">{tt("Kennzahlen")} ({sicht.fensterTage} {tt("Tage")})</div>
       <p className="tb-hinweis">{tt("In der Frist erledigt")}: {sicht.imSoll} · {tt("Vorschläge des Netzes")}: {sicht.signale}</p>

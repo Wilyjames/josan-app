@@ -77,7 +77,7 @@ export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, 
     .map((g) => {
       const eigen = OPTIONEN[g.regel] || (q1KonzeptAn() ? Q1_OPTIONEN[g.regel] : null) || [];
       const erste = { text: "Jetzt lösen", view: g.erste.aktion.view, anker: g.erste.aktion.anker || null };
-      const weitere = eigen.filter(([, v]) => v !== erste.view || eigen.length === 1).map(([text, view]) => ({ text, view, anker: null }));
+      const weitere = eigen.filter(([, v]) => v !== erste.view || eigen.length === 1).map(([text, view]) => ({ text: wahreOption(text), view, anker: null }));   // FIX-COHÉRENCE 16.12 (hotfix:wahre_worte_1216) : le mot vrai ; AUS : tel quel
       const optionen = [erste, ...weitere].slice(0, 3);
       if (optionen.length < 2) optionen.push({ text: "In die Aufgabenliste", view: "todosall", anker: null });
       if (q1KonzeptAn()) for (const o of optionen) o.katalog = optionZeile(g.regel, o.text, (REGEL_ANKER[g.regel] || {}).id);   // Q1 #17 : la ligne du geste ; AUS : rien
@@ -166,4 +166,4 @@ export function wocheMitMontag(weeks, montag, isoVonWoche) {
 import { optionZeile } from "../q1Konzept/aktoren.js";   // Q1 #17 (zwilling:q1_konzept_1213)
 import { REGEL_ANKER } from "../anker.js";
 import { katalogWirkung, wirkungGewicht } from "../q1Konzept/wirkung.js";   // Q1 #48 (zwilling:q1_konzept_1213)
-import { katalogZeile } from "../q1Konzept/katalogAuszug.js";
+import { katalogZeile } from "../q1Konzept/katalogAuszug.js"; import { wahreOption } from "../../../lib/kohaerenz1216.js"; /* FIX-COHÉRENCE 16.12 (hotfix:wahre_worte_1216) */

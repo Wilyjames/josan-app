@@ -21,7 +21,7 @@ import { katalogLesen, zeileSetzen, vertretungSetzen, refusText, REFUS_SONST } f
 import { nurHauptprofilAn, traegerLesen, traegerSetzen, traegerOrdnung, QUELLE } from "../traeger.js";   // Z1 HOTFIX 2 : fix:nur_hauptprofil_1213 (AUS : pas d'onglet)
 import { premiumUeberallAn } from "../premium/schalter.js"; import { VerteilungKartePremium, VerteilungZahlenPremium, VertretungGruppen } from "../premium/VerteilungPremium.jsx";   // Z1 D1 (13.12) : zwilling:premium_ueberall_1213 (AUS : rien d'ici)
 import { ueberallAn } from "../ueberall.js";   // correctif audit 13.12 (zwilling:katalog_ueberall_1213) : la Vertretung proposée
-import { vorschlagFuer, offeneVorschlaege } from "../vertretungVorschlag.js";
+import { vorschlagFuer, offeneVorschlaege } from "../vertretungVorschlag.js"; import { duSatz } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216) : le « du » ; AUS : tel quel */
 
 export const VR_TITEL = "Verteilung nach Katalog";
 export const VR_SATZ = "Wer welche Entscheidung, Aktion und Meldung der App bekommt — eine Tabelle für alle Module.";
@@ -514,7 +514,7 @@ export function TraegerTab({ lesen = traegerLesen, setzen = traegerSetzen, melde
       {ohne.length ? (
         <p className="zvr-meldung" data-ton="fehler" role="alert" data-anker="zwilling.traeger.ohne">
           <b>{ohne.length} {tt(ohne.length === 1 ? "Profil ohne Hauptträger" : "Profile ohne Hauptträger")}:</b> {ohne.map((p) => tt(profilName(p.profil))).join(", ")}.
-          {" "}{tt("Ihre Aufgaben bleiben beim Profil, bis jemand gewählt ist.")}
+          {" "}{tt(duSatz("Ihre Aufgaben bleiben beim Profil, bis jemand gewählt ist."))}
         </p>
       ) : (
         <p className="zvr-meldung" data-ton="ok" role="status">{tt("Jedes Profil hat einen Träger.")}</p>

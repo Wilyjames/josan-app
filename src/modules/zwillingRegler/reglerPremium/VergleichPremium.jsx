@@ -25,7 +25,7 @@ import { q2An } from "../q2/schalter.js";   // Q2 (13.12) : « Neue Baustelle »
 import { NEUE_BAUSTELLE, neueBaustelleSimulieren } from "../q2/neueBaustelle.js"; import { paarText } from "../q2/neueBaustellePaar.js";
 import { q6An } from "../q6/schalter.js";   // Q6 l.136/143 : « Einstellung testen » dans le même simulateur (AUS : rien)
 import { SIM_ARTEN_Q6, EINSTELLUNG_ELEMENTE, einstellungZeilen, simulierenGemischt, PLAN_ARTEN, planAktionen, EREIGNIS_ARTEN, EREIGNIS_START, ereignisZeilen } from "../leitstand/simulator.js";
-import { FRISTEN_KATALOG } from "../leitstand/fristenWirken.js";
+import { FRISTEN_KATALOG } from "../leitstand/fristenWirken.js"; import { einheitWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216) : « Std. », « Werktage », « Tage » ; AUS : « h », « WT », « T » */
 
 const ARTEN_HIER = ["ausfall_personal", "plan_baustelle", "vertretung"];
 const artenHier = () => [...(q2An() ? [...SIM_ARTEN.filter((a) => ARTEN_HIER.includes(a.key)), NEUE_BAUSTELLE] : SIM_ARTEN.filter((a) => ARTEN_HIER.includes(a.key))), ...(q6An() ? [...SIM_ARTEN_Q6.filter((a) => a.key === "einstellung"), GEMISCHT, EREIGNIS] : [])];
@@ -134,7 +134,7 @@ function Seite({ name, w, setW, optionen, gespeichert }) {
             <Chips label="Stellschraube">{SCHRAUBEN.map((f) => <Chip key={f.element} an={w.element === f.element} onClick={() => setW({ ...w, element: w.element === f.element ? "" : f.element, wert: null })}>{tt(f.wo)}</Chip>)}</Chips>
             {w.element ? (
               <>
-                <span className="zrv-feldname">{tt("Welcher Wert?")} <small>{tt("heute")}: {schraube(w.element).hier} {tt(schraube(w.element).einheit === "stunden" ? "h" : schraube(w.element).einheit === "werktage" ? "WT" : "T")}</small></span>
+                <span className="zrv-feldname">{tt("Welcher Wert?")} <small>{tt("heute")}: {schraube(w.element).hier} {tt(einheitWort(schraube(w.element).einheit === "stunden" ? "h" : schraube(w.element).einheit === "werktage" ? "WT" : "T"))}</small></span>
                 <Chips label="Wert">{werteFuer(schraube(w.element)).map((k) => <Chip key={k} an={w.wert === k} onClick={() => setW({ ...w, wert: k })}>{k}</Chip>)}</Chips>
               </>
             ) : null}
@@ -146,7 +146,7 @@ function Seite({ name, w, setW, optionen, gespeichert }) {
             <Chips label="Stellschraube">{SCHRAUBEN.map((f) => <Chip key={f.element} an={w.element === f.element} onClick={() => setW({ art, element: f.element })}>{tt(f.wo)}</Chip>)}</Chips>
             {w.element ? (
               <>
-                <span className="zrv-feldname">{tt("Welcher Wert?")} <small>{tt("heute")}: {schraube(w.element).hier} {tt(schraube(w.element).einheit === "stunden" ? "h" : schraube(w.element).einheit === "werktage" ? "WT" : "T")}</small></span>
+                <span className="zrv-feldname">{tt("Welcher Wert?")} <small>{tt("heute")}: {schraube(w.element).hier} {tt(einheitWort(schraube(w.element).einheit === "stunden" ? "h" : schraube(w.element).einheit === "werktage" ? "WT" : "T"))}</small></span>
                 <Chips label="Wert">{werteFuer(schraube(w.element)).map((k) => <Chip key={k} an={w.wert === k} onClick={() => setW({ ...w, wert: k })}>{k}</Chip>)}</Chips>
               </>
             ) : null}

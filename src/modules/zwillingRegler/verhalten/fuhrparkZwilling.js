@@ -14,7 +14,7 @@
 //   · l'assurance : un véhicule dont l'assurance finit avant une Schicht planifiée.
 //  Les vues du Fuhrpark choisissent ce qu'elles montrent (Führerschein, TÜV, Schaden, Versicherung, tout).
 // ============================================================
-import { fahrzeugBedarf, BEDARF_MOTIVE } from "../../fuhrpark/planBedarf.js"; import { fuhrparkBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";   // hotfix:chiffres_ressourcen_1215 R6
+import { fahrzeugBedarf, BEDARF_MOTIVE } from "../../fuhrpark/planBedarf.js"; import { fuhrparkBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; import { wahrerSatz } from "../../../lib/kohaerenz1216.js"; /* FIX-COHÉRENCE 16.12 (hotfix:wahre_worte_1216) : « Fahrten offen » ; AUS : tel quel */   // hotfix:chiffres_ressourcen_1215 R6
 
 const WOCHEN = 8;
 const RANG = ["schaden", "fahrzeug_gesperrt", "tuev", "fuehrerschein", "versicherung", "kein_fahrzeug", "plaetze", "unbekannt"];
@@ -119,7 +119,7 @@ export function fuhrparkBefund({ lage = [], view = "fzliste", uebernehmen = null
     ruhigText: sicht ? `${sicht}: nichts läuft vor einer geplanten Schicht ab` : "Alle geplanten Fahrten der nächsten 8 Wochen haben ein fahrbereites Fahrzeug",
     sub: "Aus dem Plan der nächsten 8 Wochen: Fahrzeug je Fahrer, TÜV, Führerschein und Versicherung am Fahrtag, offene Schäden. Ein freies Fahrzeug wird vorgeschlagen.",
     zahlen: [
-      { n: zahl(["schaden", "fahrzeug_gesperrt"]), text: "Schaden: Fahrten neu", ton: zahl(["schaden", "fahrzeug_gesperrt"]) ? "rot" : "ok" },
+      { n: zahl(["schaden", "fahrzeug_gesperrt"]), text: wahrerSatz("Schaden: Fahrten neu"), ton: zahl(["schaden", "fahrzeug_gesperrt"]) ? "rot" : "ok" },
       { n: zahl(["tuev", "fuehrerschein", "versicherung"]), text: "TÜV · Führerschein · Versicherung", ton: zahl(["tuev", "fuehrerschein", "versicherung"]) ? "rot" : "ok" },
       { n: vorschlagbar.length, text: "mit Vorschlag", ton: "info" },
     ],

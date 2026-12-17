@@ -14,7 +14,7 @@
 //  La Projektierung (besoin d'un dossier) n'est pas relue ici : son écran la compare déjà au Lager (bedarfLager.js).
 //  Aucun montant (le prix de l'article n'est jamais lu).
 // ============================================================
-import { materialBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; const TAG = 86400000;   // hotfix:chiffres_ressourcen_1215 R5
+import { materialBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; const TAG = 86400000; import { wahrerSatz } from "../../../lib/kohaerenz1216.js";   // hotfix:chiffres_ressourcen_1215 R5
 const FENSTER = 56;
 const VORLAUF = 14;
 const WARN = 21;
@@ -84,9 +84,9 @@ export function materialBefund({ inventar = [], bewegungen = [], schichten = [],
     titel,
     ruhig: !zeilen.length,
     ruhigText: nurRueckgaben ? "Keine Rückgabe überfällig" : "Kein Artikel erreicht in den nächsten 3 Wochen den Mindestbestand, keine Rückgabe überfällig",
-    sub: nurRueckgaben
+    sub: wahrerSatz(nurRueckgaben   // FIX-COHÉRENCE 16.12 (hotfix:wahre_worte_1216) : « angezeigt », rien n'est déclenché ; AUS : tel quel
       ? "Rückgaben am Baustellenende ausgelöst; überfällige zuerst."
-      : "Mindestbestand vorhergesagt aus dem Verbrauch der letzten 8 Wochen und dem Plan der nächsten 14 Tage; Rückgaben am Baustellenende ausgelöst.",
+      : "Mindestbestand vorhergesagt aus dem Verbrauch der letzten 8 Wochen und dem Plan der nächsten 14 Tage; Rückgaben am Baustellenende ausgelöst."),
     zahlen: nurRueckgaben
       ? []
       : [

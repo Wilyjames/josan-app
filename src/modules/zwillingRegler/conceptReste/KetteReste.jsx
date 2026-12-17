@@ -18,7 +18,7 @@ import { drillGlied, GLIED_VIEW } from "./drill.js";
 import { totzeitMessen, dauerText } from "./totzeit.js";
 import { BeobachterBlock } from "../q6/Beobachter.jsx";   // Z1 Q6 l.168 : l'observateur — zwilling:q6_konzept_1213 AUS : rien
 import { useConceptPlan } from "./laden.js"; import { std } from "../premium/zahlen.js";
-import SchichtLv from "../q3/SchichtLv.jsx";   // Q3 · 167 : Schicht → LV-Position (AUS : null)
+import SchichtLv from "../q3/SchichtLv.jsx"; import { glossarWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:glossar_1216) ; AUS : tel quel */   // Q3 · 167 : Schicht → LV-Position (AUS : null)
 
 const fmt = (h) => std(h);   // PORTE-3 13.12 : durées en « Std. »
 const pz = (a) => (a == null ? "—" : `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(a * 100)} %`);
@@ -179,7 +179,7 @@ export default function KetteReste({ daten, faelle = [], heute = "", jetzt = new
         </div>
       ) : null}
       <div className="zkr-block" data-anker="zwilling.kette.totzeit">
-        <h4>{tt("Totzeit je Regelkreis")}</h4>
+        <h4>{tt(glossarWort("Totzeit je Regelkreis"))}</h4>
         {tzGemessen ? (
           <ul className="zkr-tz">
             {totzeit.map((t) => (

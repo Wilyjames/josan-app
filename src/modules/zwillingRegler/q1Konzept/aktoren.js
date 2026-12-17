@@ -28,11 +28,11 @@ export const OPTION_ZEILE = Object.freeze({
   konto_fehlt: { "Konto anlegen": "069dfd0446", "Ersatz einplanen": "0903859721" },
 });
 
-/** La ligne d'une option : « Jetzt lösen » → la ligne de la règle ; sinon la table ; sinon null. */
+import { wahreOption, WAHRE_OPTION } from "../../../lib/kohaerenz1216.js"; /* FIX-COHÉRENCE 16.12 (hotfix:wahre_worte_1216) */ const urOption = (text) => (Object.entries(WAHRE_OPTION).find(([, neu]) => neu === text) || [])[0]; /** La ligne d'une option : « Jetzt lösen » → la ligne de la règle ; sinon la table ; sinon null. */
 export function optionZeile(regel, text, regelZeile = null) {
   if (text === "Jetzt lösen") return regelZeile || null;
   const t = OPTION_ZEILE[regel];
-  return (t && t[text]) || null;
+  return (t && (t[text] || t[urOption(text)])) || null;   // FIX-COHÉRENCE 16.12 : le mot vrai garde sa ligne ; AUS : urOption ne trouve rien
 }
 
 /** Les leviers « meldung » → le geste (ancienne ligne → ligne d'action / de décision qui va au même profil). */
@@ -118,7 +118,7 @@ export function zielHebel(profil, ziel, { profilHebel = [], regeln = [] } = {}) 
   for (const e of ZIEL_HEBEL[`${profil}:${ziel}`] || []) {
     if (typeof e === "string") { const h = kap.find((x) => x.text === e); if (h) dazu(h.text, h.katalog, "kap11"); } else dazu(e.text, e.katalog, "katalog");
   }
-  for (const r of regeln || []) for (const [text, id] of Object.entries(OPTION_ZEILE[r] || {})) dazu(text, id, "regel");
+  for (const r of regeln || []) for (const [text, id] of Object.entries(OPTION_ZEILE[r] || {})) dazu(wahreOption(text), id, "regel");   // FIX-COHÉRENCE 16.12 (hotfix:wahre_worte_1216) ; AUS : tel quel
   return out;
 }
 

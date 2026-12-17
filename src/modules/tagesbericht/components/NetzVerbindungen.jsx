@@ -17,7 +17,7 @@ import { istFehler } from "../repository.js";
 import { verbindungenRepository as VREPO } from "../netzVorschlaege.js";
 import { verbindungenSicht, verbindungArgs, verbindungFehler, verbindungErfolg, VERBINDUNG_TEXT } from "../netzVerbindungen.js";
 
-import { VB_PREMIUM, VbZeile } from "../../zwillingRegler/cockpitFuenf/VerbindungZeile.jsx"; const GELESEN_NICHT = "Verbindungen konnten nicht geladen werden.";   // HF-TEXTE premium (14.12) : la ligne d'une Verbindung au Cockpit (prop `premium` seulement)
+import { VB_PREMIUM, VbZeile } from "../../zwillingRegler/cockpitFuenf/VerbindungZeile.jsx"; const GELESEN_NICHT = "Verbindungen konnten nicht geladen werden."; import { duSatz } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216) : le « du » ; AUS : tel quel */   // HF-TEXTE premium (14.12) : la ligne d'une Verbindung au Cockpit (prop `premium` seulement)
 
 /** @param {{ modelle?: object[], repo?: object, start?: object[] | null, startOffen?: boolean, startGruppen?: string[] }} props */
 export default function NetzVerbindungen({ modelle = [], repo = VREPO, start = null, startOffen = false, startGruppen = [], premium = false } = {}) {   // HF-TEXTE premium (14.12) : `premium` (Cockpit, zwilling:cockpit_fuenf_offen_1214) — « du », une ligne par Verbindung (défaut : l'écran d'hier)
@@ -135,7 +135,7 @@ export default function NetzVerbindungen({ modelle = [], repo = VREPO, start = n
         {knoepfeDa && e.kannJa && frage === e.id ? (
           <div className="tb-ablauf-aktion" id={fragId} role="group" aria-label={`${tt("Bestätigen")}: ${e.id}`}
             onKeyDown={(ev) => { if (ev && ev.key === "Escape") abbrechen(e.id); }}>
-            <p className="tb-hinweis">{tt(premium ? VB_PREMIUM.frage : "Diese Verbindung darf dann Vorschläge machen. Nichts startet von allein: jeder Vorschlag wartet auf Ihr „Annehmen“.")}</p>
+            <p className="tb-hinweis">{tt(premium ? VB_PREMIUM.frage : duSatz("Diese Verbindung darf dann Vorschläge machen. Nichts startet von allein: jeder Vorschlag wartet auf Ihr „Annehmen“."))}</p>
             <button type="button" className="tb-knopf" data-verbindung-geste="bestaetigen" disabled={laeuft !== null} title={warten}
               onClick={() => entscheiden(e, "ja")}>{tt("Ja, Vorschlagen erlauben")}</button>{" "}
             <button type="button" className="tb-knopf" data-verbindung-geste="abbrechen" onClick={() => abbrechen(e.id)}>{tt("Abbrechen")}</button>
@@ -153,7 +153,7 @@ export default function NetzVerbindungen({ modelle = [], repo = VREPO, start = n
       </div>
       {offen ? (
         <div id={listeId}>
-          <p className="tb-hinweis">{tt(premium ? VB_PREMIUM.satz : "Hier entscheiden Sie, welche Verbindung des Netzes Vorschläge machen darf. Höchstens „Vorschlagen“: nichts startet von allein.")}</p>
+          <p className="tb-hinweis">{tt(premium ? VB_PREMIUM.satz : duSatz("Hier entscheiden Sie, welche Verbindung des Netzes Vorschläge machen darf. Höchstens „Vorschlagen“: nichts startet von allein."))}</p>
           <div aria-live="polite" aria-atomic="true">
             {gesperrt ? <p className="tb-fehler">{tt(VERBINDUNG_TEXT.kein_recht)}</p> : null}
             {meldung && !(gesperrt && meldung.text === tt(VERBINDUNG_TEXT.kein_recht))

@@ -10,7 +10,7 @@
 //  la bande marque « geplant » toute phrase dont un comportement n'est pas codé (satzStand).
 // ============================================================
 
-const m = (bereich, modul, satz, extra = {}) => Object.freeze({ bereich, modul, satz, simulator: null, faden: ["schicht", "baustelle"], ...extra });
+import { wahreWorteAn, wahrerSatz } from "../../../lib/kohaerenz1216.js"; const m = (bereich, modul, satz, extra = {}) => Object.freeze({ bereich, modul, satz, simulator: null, faden: ["schicht", "baustelle"], ...extra });
 const SIM_PLAN = Object.freeze({ view: "plan", text: "Was wäre wenn? — im Planungsassistenten" });
 const SIM_NETZ = Object.freeze({ view: "tagesberichte_team", text: "Was wäre, wenn? — im Netz" });
 
@@ -98,4 +98,4 @@ export const MODUL_KARTE = Object.freeze({
 });
 
 /** La fiche d'un écran, ou null (écran inconnu: pas de bande, l'écran d'hier). */
-export const modulFuer = (view) => MODUL_KARTE[String(view || "")] || null;
+export const modulFuer = (view) => { const m = MODUL_KARTE[String(view || "")] || null; return m && wahreWorteAn() ? Object.freeze({ ...m, satz: wahrerSatz(m.satz) }) : m; };   // FIX-COHÉRENCE 16.12 (hotfix:wahre_worte_1216) ; AUS : l'objet d'hier

@@ -23,7 +23,7 @@ import { simulierenZerlegt, altCacheNeu } from "../../../lib/zwilling/reglerSimu
 import { steuerungTempoAn, TEMPO_TEXT, prozent } from "../steuerungTempo.js";   // M10 (04.12) lot P (hier : sans)
 import { drucken } from "../netzBerichtDruck.js";   // M10 (04.12) lot P-2 (q4) : « Drucken » sorti dans un module (eslint react-refresh) — mêmes octets (hier : ici)
 import SchrittSteuerung from "./SchrittSteuerung.jsx";   // M10-A9 (04.12) lot t8 : « Schritt steuern » (clé zwilling:schritt_steuerung_1204) (hier : sans)
-import { schrittSteuerungAn } from "../schrittSteuerung.js";   // M10-A9 (04.12) lot t8 (hier : sans)
+import { schrittSteuerungAn } from "../schrittSteuerung.js"; import { duSatz, glossarWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216, hotfix:glossar_1216) ; AUS : tel quel */   // M10-A9 (04.12) lot t8 (hier : sans)
 import { steuerungElemente, leererEntwurf, entwurfAuswerten, entwurfSchluessel, ergebnisKurz, ergebnisZeilen, wechselZeilen,
   versionZeilen, steuerungFehler, stufeOptionen, funktionSetzen, GLOBAL_FELDER, globalWert, globalSetzen, standardFrei, globalFeldText, globalOptionen, STEUERUNG_TEXT,
   STUFE_TEXT, GRUND_MIN, GRUND_MAX, gfSatz, zurueckZiel, berichtAnsichten, BERICHT_ECHT_TEXT } from "../netzSteuerung.js";   // M9 (01.12) netz-steuerung-4 (9)/(3) : + gfSatz, zurueckZiel ; M9 (01.12) netz-simulationsbericht : + berichtTabelle ; M9 (01.12) netz-simulationsbericht (echt) : berichtAnsichten, BERICHT_ECHT_TEXT à la place de berichtTabelle (hier : berichtTabelle)
@@ -141,7 +141,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
       catch { r = { fehler: STEUERUNG_TEXT.nicht_gespeichert, code: null }; }
       if (istFehler(r)) { setSim({ ergebnis, echt, schluessel, id: null }); await fehler(r); return; }   // M9 (01.12) netz-simulationsbericht (echt) : + echt (hier : sans)
       setSim({ ergebnis, echt, schluessel, id: r && r.simulation_id ? r.simulation_id : null });   // M9 (01.12) netz-simulationsbericht (echt) : + echt (hier : sans)
-      setMeldung({ fehler: false, text: tt(nachgespieltSatz(verlauf, "Simuliert: vier Wochen nachgespielt. Prüfen Sie den Unterschied, dann „Übernehmen“.")) });
+      setMeldung({ fehler: false, text: tt(nachgespieltSatz(verlauf, duSatz("Simuliert: vier Wochen nachgespielt. Prüfen Sie den Unterschied, dann „Übernehmen“."))) });
     } finally { setLaeuft(false); }
   };
   const uebernehmen = async () => {
@@ -195,7 +195,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
       catch { r = { fehler: STEUERUNG_TEXT.nicht_gespeichert, code: null }; }
       if (istFehler(r)) { setSim({ ergebnis, echt, schluessel: null, id: null, zurueck: v }); await fehler(r); return; }   // M9 (01.12) netz-simulationsbericht (echt) : + echt (hier : sans)
       setSim({ ergebnis, echt, schluessel: null, id: r && r.simulation_id ? r.simulation_id : null, zurueck: v });   // M9 (01.12) netz-simulationsbericht (echt) : + echt (hier : sans)
-      setMeldung({ fehler: false, text: tt(nachgespieltSatz(verlauf, "Zurücksetzen simuliert: vier Wochen nachgespielt. Prüfen Sie den Unterschied, dann „Zurücksetzen“.")) });
+      setMeldung({ fehler: false, text: tt(nachgespieltSatz(verlauf, duSatz("Zurücksetzen simuliert: vier Wochen nachgespielt. Prüfen Sie den Unterschied, dann „Zurücksetzen“."))) });
     } finally { setLaeuft(false); }
   };
   const gruppeUmschalten = (k) => setGruppen((alt) => { const n = new Set(alt); if (n.has(k)) n.delete(k); else n.add(k); return n; });
@@ -299,7 +299,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
   return (
     <div data-anker="tagesbericht.netz.steuerung">
       <div className="tb-ablauf-aktion">
-        <button type="button" className="tb-knopf" aria-expanded={offen} aria-controls={listeId} onClick={() => setOffen((o) => !o)}>{tt("Steuerung des Netzes")}</button>
+        <button type="button" className="tb-knopf" aria-expanded={offen} aria-controls={listeId} onClick={() => setOffen((o) => !o)}>{tt(glossarWort("Steuerung des Netzes"))}</button>
         {hinweis && !hinweisWeg ? <p className="tb-fehler" role="status" data-anker="tagesbericht.netz.steuerung.hinweis">{hinweis}</p> : null}{/* r3 (P2) : dernier enfant — rien d'autre ne bouge (hier : sans) */}
       </div>
       {offen ? (
