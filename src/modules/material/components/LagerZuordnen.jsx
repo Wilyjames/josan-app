@@ -17,7 +17,7 @@ import { materialSchluessel, materialBasis } from "../materialName.js";
 
 const PANEL = { marginTop: ".5rem", padding: ".75rem", border: "1px solid var(--linie-weich)",
   borderRadius: ".75rem", background: "var(--flaeche)" };
-const LISTE = { display: "flex", flexDirection: "column", gap: ".25rem", marginTop: ".5rem" };
+const LISTE = { display: "flex", flexDirection: "column", gap: ".25rem", marginTop: ".5rem" }; const LZU_CSS = ".lzu-teil{flex:1 1 12rem;min-width:0}"; const LzuStil = () => <style href="lzu-1215" precedence="lzu1215">{LZU_CSS}</style>;   // C12 (17.12) : la largeur nommée, posée par le composant seul (clé AN), pas dans la feuille globale
 const WAHL = { display: "flex", alignItems: "center", gap: ".5rem", width: "100%", textAlign: "left", justifyContent: "flex-start" };
 
 const fehlerText = (e) => (e && e.message) || tt("Das hat nicht geklappt");
@@ -54,9 +54,9 @@ export function ZuordnenKnopf({ p, inventar = [], kannSchreiben = false, toast, 
   };
 
   return (
-    <div data-anker="mat.abgleich.zuordnen">
+    <div data-anker="mat.abgleich.zuordnen"><LzuStil />
       <div style={{ display: "flex", alignItems: "center", gap: ".5rem", flexWrap: "wrap" }}>
-        <div style={{ flex: "1 1 12rem", minWidth: 0 }}>{children}</div>
+        <div className="lzu-teil">{children}</div>
         <button type="button" className="btn-ghost sm" data-anker="mat.abgleich.zuordnen-knopf" aria-expanded={offen}
           disabled={busy} onClick={() => setOffen((o) => !o)}>{offen ? tt("Schließen") : tt("Zuordnen")}</button>
       </div>
@@ -120,7 +120,7 @@ export function ZuordnungenListe({ inventar = [], zeilen = [], kannSchreiben = f
     }
   };
   return (
-    <div className="kf-liste" style={{ marginTop: ".75rem" }} data-anker="mat.abgleich.zuordnungen">
+    <div className="kf-liste" style={{ marginTop: ".75rem" }} data-anker="mat.abgleich.zuordnungen"><LzuStil />
       <div className="fns"><b>{tt("Zugeordnet")}</b> · {tt("zählt im Lagerbestand für den Artikel")}</div>
       {liste.map((z) => {
         const o = orte(z);
@@ -129,7 +129,7 @@ export function ZuordnungenListe({ inventar = [], zeilen = [], kannSchreiben = f
             <div className="kf-item-h"><b className="kf-item-t">{z.planName} → {z.artikel}</b><span className="grow" />
               <span className="kf-chip gruen">{tt("zugeordnet")}</span></div>
             <div style={{ display: "flex", alignItems: "center", gap: ".5rem", flexWrap: "wrap" }}>
-              <div className="fns" style={{ flex: "1 1 12rem", minWidth: 0 }}>{o.length ? `🚧 ${o.join(" · ")}` : tt("Gerade in keiner Planung.")}</div>
+              <div className="fns lzu-teil">{o.length ? `🚧 ${o.join(" · ")}` : tt("Gerade in keiner Planung.")}</div>
               {kannSchreiben && <button type="button" className="btn-ghost sm" data-anker="mat.abgleich.zuordnung-loesen"
                 disabled={!!busy} onClick={() => loesen(z)}>{tt("Zuordnung lösen")}</button>}
             </div>

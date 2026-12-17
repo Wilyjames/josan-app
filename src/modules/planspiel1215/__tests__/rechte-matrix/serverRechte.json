@@ -81,8 +81,8 @@
     },
     {
       "id": "fristen", "name": "Fristen", "recht": "reglerRegeln", "clientProfile": ["master", "chefin"],
-      "lesen": { "funktion": "zwilling_regler_lesen", "datei": "20261213600300_n1_zwilling_lesen_schneller.sql", "zeile": 19, "text": "create or replace function public.zwilling_regler_lesen()",
-                 "garde": { "zeile": 49, "text": "'darf_regeln', public.zwilling_regler_leitung(ich) is not null," }, "feld": "darf_regeln" },
+      "lesen": { "funktion": "zwilling_regler_lesen", "datei": "20261217200000_fix_profile_sicht.sql", "zeile": 28, "text": "create or replace function public.zwilling_regler_lesen()",
+                 "garde": { "zeile": 60, "text": "'darf_regeln', public.zwilling_regler_leitung(ich) is not null," }, "feld": "darf_regeln" },
       "rpc": [
         { "funktion": "zwilling_frist_setzen", "datei": "20261213090000_zwilling_regler.sql", "zeile": 370,
           "text": "create or replace function public.zwilling_frist_setzen(",
@@ -94,8 +94,8 @@
     },
     {
       "id": "vertretung", "name": "Vertretung", "recht": "reglerRegeln", "clientProfile": ["master", "chefin"],
-      "lesen": { "funktion": "zwilling_regler_lesen", "datei": "20261213600300_n1_zwilling_lesen_schneller.sql", "zeile": 19, "text": "create or replace function public.zwilling_regler_lesen()",
-                 "garde": { "zeile": 49, "text": "'darf_regeln', public.zwilling_regler_leitung(ich) is not null," }, "feld": "darf_regeln" },
+      "lesen": { "funktion": "zwilling_regler_lesen", "datei": "20261217200000_fix_profile_sicht.sql", "zeile": 28, "text": "create or replace function public.zwilling_regler_lesen()",
+                 "garde": { "zeile": 60, "text": "'darf_regeln', public.zwilling_regler_leitung(ich) is not null," }, "feld": "darf_regeln" },
       "rpc": [
         { "funktion": "zwilling_vertretung_setzen", "datei": "20261213600100_n1_netz_eingaben_klar.sql", "zeile": 139,
           "text": "create or replace function public.zwilling_vertretung_setzen(",
@@ -121,8 +121,8 @@
     },
     {
       "id": "autonomie", "name": "Wie selbstständig bei diesem Signal", "recht": "autonomieDarf", "clientProfile": ["chefin"],
-      "lesen": { "funktion": "zwilling_autonomie_lesen", "datei": "20261213090000_zwilling_regler.sql", "zeile": 441, "text": "create or replace function public.zwilling_autonomie_lesen()",
-                 "garde": { "zeile": 453, "text": "'darf_autonomie', coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false));" }, "feld": "darf_autonomie" },
+      "lesen": { "funktion": "zwilling_autonomie_lesen", "datei": "20261214120800_regler_schnell.sql", "zeile": 104, "text": "create or replace function public.zwilling_autonomie_lesen()",
+                 "garde": { "zeile": 116, "text": "'darf_autonomie', coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false));" }, "feld": "darf_autonomie" },
       "rpc": [
         { "funktion": "zwilling_autonomie_setzen", "datei": "20261214120200_autopilot_autonomie.sql", "zeile": 139,
           "text": "create or replace function public.zwilling_autonomie_setzen(",
