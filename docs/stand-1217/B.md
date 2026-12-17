@@ -1119,3 +1119,23 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
 - **Constat hors lot** : `t12-etat-cible-pglite` est déjà rouge sans ce lot. Il manque à ETAT-CIBLE 13 gardes lues par des migrations : fix:*_1216/1217, hotfix:automatik_alle_1216, frist_eine_1216, kette_historie_1216, sicherheit:*_1217. Elles viennent d'autres lots. Le fichier n'est pas touché ici.
 - **Build factice** : 139 assets, reel 0 ; le code est dans `geteilt-spaet-*`.
 - Aucune migration.
+
+## LOT 48 · V9c · la porte ich (identité de session)
+
+- **Clé neuve** `vernetzung:ich_1217` (AUS, client seulement ; fiche `docs/schalter/vernetzung-ich-1217.md` ; fichenIndex régénéré ; pas d'entrée ETAT-CIBLE).
+- **Porte** `src/lib/vernetzung/ich.js` : `ich()` et `ichPflicht()` lisent l'acteur que l'app a posé (`akteurKarte`). Sans session ni profil, le geste refuse. Rien n'est inventé.
+- **Gestes** `wirkung/ichTuer.js`. ln.js et projekte.js les enregistrent par-dessus les leurs (même id), seulement si la clé est AN.
+  - Kanal senden ↔ zurücknehmen : 4, ou 3 si `komm:zuruecknehmen` est AUS (deckelFuer) ; un doublon n'est pas retiré.
+  - Kanal zurücknehmen : 3.
+  - Dossier löschen : 3.
+  - Hausregel ↔ valeurs d'avant : 4.
+  - Doku erstellen : 3.
+  - Aushang : reste à 2 (raison EMPFAENGER).
+- **Choix notés** :
+  - vonId du Kanal = « drole:<drole> », le repli que pose useSakraKanal quand le compte n'a pas d'id ;
+  - le Kanal envoie au canal entier (destinataire et Schicht sont des objets : V9b).
+- **Bancs** :
+  - `wirkung-v9c-ich` : 7 tests ;
+  - `src/lib/vernetzung` : 268/268 en UTC et en Europe/Berlin.
+- **Build factice** : 139 assets, reel 0.
+- Aucune migration.
