@@ -58,7 +58,7 @@ Tu reprends la COORDINATION du dépôt Wilyjames/josan-app (React + Supabase), s
 - **Clés :** toute nouveauté est livrée derrière une clé AUS. Clé AUS = app identique à l'octet.
 - **Tests :** en TZ=UTC ET TZ=Europe/Berlin, un fichier à la fois, `--maxWorkers=1`.
 - **Build :**
-  - au plus 140 assets (`ls dist/assets | wc -l`, aujourd'hui 139) ;
+  - au plus 400 assets (`ls dist/assets | wc -l`, aujourd'hui 139). ORDRE DE LA CHEFIN 17.12 : « je n'ai jamais mis de limite, lève-la » → MAX_ASSETS de public/sw.js passé de 140 à 400, branche reprise/sw-assets-1217 @ 5c0eafa262 (à fusionner dans la pose k) ;
   - construit avec de fausses VITE_SUPABASE_* (variantes _PRODUKTION et _STAGING comprises) ;
   - 0 hôte prod ou staging dans dist.
 - **Soll :** autorisation de les poser par script.
@@ -131,7 +131,7 @@ git diff --name-only <base prod> | grep -E 'supabase/migrations|App.jsx|Assisten
 ### Build factice (≤ 140 assets, 0 hôte)
 ```
 rm -rf dist; F=https://faux.supabase.co; VITE_SUPABASE_URL=$F VITE_SUPABASE_ANON_KEY=faux VITE_SUPABASE_URL_PRODUKTION=$F VITE_SUPABASE_ANON_KEY_PRODUKTION=faux VITE_SUPABASE_URL_STAGING=$F VITE_SUPABASE_ANON_KEY_STAGING=faux npx vite build > ../build.log 2>&1; echo $?
-ls dist/assets | wc -l            # ≤ 140 (aujourd'hui 139 ; P1 risque d'atteindre 140)
+ls dist/assets | wc -l            # ≤ 400 depuis reprise/sw-assets-1217 (avant : 140)
 grep -rl -e uvtruhrykxkvjutbzkup -e sbiwnyrmfroabvnbjslj dist | wc -l   # = 0
 ```
 Avant pose-cloud, fais `rm -rf dist` : le script recompile lui-même avec les vraies clés.
@@ -411,7 +411,7 @@ Concept : docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md (20 ch., lots L0–L
 2. Maquette L3 (R-D) : docs/v2-1216/maquette/index.html, 8 écrans, 3 questions ouvertes. Aucune trace de validation.
    Tranché par la coordination (ordre « tranche ») : (1) phrase « 69 Std. noch zu klären » AU-DESSUS de la Lage actuelle ; (2) couche des verdicts dans la ville allumée par défaut ; (3) Stopp par domaine : Geschäftsführung seule.
 3. Écrans §10 : PAS COMMENCÉS. 4. Déploiement/pilote ch. 17 : pas commencé.
-5. Obstacle : build à 139/140 assets ; les écrans V2 doivent être repliés dans des chunks existants (ou décision de relever la limite).
+5. Limite levée (ordre de la Chefin) : MAX_ASSETS 400, branche reprise/sw-assets-1217, entre dans la pose k.
 Couverture section par section (test par section) : NON vérifiée par la coordination.
 
 ## 6. Fenêtres actives (4 : B, V2, C, P)
