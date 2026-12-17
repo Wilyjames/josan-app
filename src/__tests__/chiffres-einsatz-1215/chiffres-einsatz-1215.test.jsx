@@ -20,7 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { ohneWochenplan1215 } from "../hotfix-wochenplan-1215/rueckbau.js";   // hotfix:wochenplan_1215 : App.jsx sans ses 3 compléments
+import { ohneWochenplan1215 } from "../hotfix-wochenplan-1215/rueckbau.js"; import { istPaieCode } from "./_paieCode.js";   // hotfix:wochenplan_1215 : App.jsx sans ses 3 compléments
 
 vi.setConfig({ testTimeout: 240000 });
 const HIER = path.dirname(fileURLToPath(import.meta.url));
@@ -374,9 +374,9 @@ describe("⑤ lignes complétées, épinglages, interface, fiche", () => {
       expect(zeilen(f), f).toBe(basis(f).split("\n").length); expect(wcL(f), f).toBe(n);
     }
     for (const f of ["src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx", "src/modules/zwillingRegler/etape5/WasWaerePanel.jsx", "src/hooks/useC2Quellen.js"]) expect(zeilen(f), f).toBe(basis(f).split("\n").length);
-    // la paie n'est pas touchée
+    // la paie n'est pas touchée — C23 : le code seulement (src/, supabase/, scripts/), décision de la coordination ; témoin paie-code-temoin.test.js
     const geaendert = execFileSync("git", ["diff", "--name-only", BASIS_SHA], { cwd: WURZEL }).toString().split("\n").filter(Boolean);
-    expect(geaendert.filter((f) => /lohn/i.test(f))).toEqual([]);
+    expect(geaendert.filter(istPaieCode)).toEqual([]);
   });
 
   it("interface : pas de px hors 1px, pas de #000, « Std. » jamais « h », pas de nom", () => {
