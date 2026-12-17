@@ -1,6 +1,7 @@
 // ============================================================
 //  VERNETZUNG V6.plan.1 (17.12.2026, B5) — BRANCHEMENT DU DOMAINE plan (1/6) : ABWESENHEITEN ET PLAN (25 Abläufe D1, 41 pas).
 //  V6.plan.2 (2/6) : Kasten, Kontingent, Kostenmodell, Kraftstoff, LN et Portail du Mitarbeiter (25 Abläufe D1, 59 gestes).
+//  V6.plan.3 (3/6) : Material, Rechnungen, Zugang, Versand, Schichten, Schreibrechte, Abrechnung (25 Abläufe D1, 51 gestes).
 //  Clé vernetzung:wirkung_plan_1217 (avec la maîtresse et vernetzung:ausfuehrer_1217) ; chargé par lauf.js SEULEMENT sous
 //  la clé, dans le même morceau que les autres domaines (wirkung/index.js).
 //  AUCUN déclencheur, AUCUN exécuteur dans ce sous-lot. Chaque pas reçoit son geste, plafonné à 1 avec sa raison en allemand :
@@ -133,6 +134,58 @@ const ZEILEN = [
   ["app.maUnterkunftProblem", "app.unterkunftProblemMelden", "Unterkunft-Problem melden", MA],
   ["app.maUrlaub", "app.urlaubBeantragen", "Urlaub beantragen", MA],
   ["app.maVerfuegbarkeit", "app.verfuegbarkeitUmschalten", "Verfügbarkeit melden", MA],
+  // V6.plan.3 — Material, Rechnungen, Zugang, Versand, Schichten, Schreibrechte, Abrechnung (25 Abläufe, 51 pas)
+  ["app.manuelleRechnung", "app.manuelleRechnungBezahltUmschalten", "Manuelle Rechnung bezahlt/offen umschalten", GELD],
+  ["app.manuelleRechnung", "app.manuelleRechnungEntfernen", "Manuelle Rechnung entfernen", GELD],
+  ["app.materialLager", "app.inventarArtikelSpeichern", "Lager-Artikel speichern", "Den Bestand zählt nur ein Mensch"],
+  ["app.materialLager", "app.verbrauchsartSetzen", "Verbrauchsart setzen", FENSTER],
+  ["app.materialLager", "app.materialVerbrauchBuchen", "Materialverbrauch buchen", FENSTER],
+  ["app.materialLager", "app.materialVerbrauchZuruecknehmen", "Materialverbrauch zurücknehmen", FENSTER],
+  ["app.materialLager", "app.stornoMaterialPositionEntfernen", "Stornierte Materialposition entfernen", FENSTER],
+  ["app.materialPlanen", "app.materialPositionHinzufuegen", "Materialposition hinzufügen", FENSTER],
+  ["app.materialPlanen", "app.materialPositionSetzen", "Materialposition setzen", FENSTER],
+  ["app.materialPlanen", "app.materialPositionLoeschen", "Materialposition löschen", FENSTER],
+  ["app.materialWoche", "app.materialPositionHinzufuegen", "Materialposition hinzufügen", FENSTER],
+  ["app.materialWoche", "app.materialPositionAendern", "Materialposition ändern", FENSTER],
+  ["app.materialWoche", "app.materialPositionLoeschen", "Materialposition löschen", FENSTER],
+  ["app.materialWoche", "app.materialTagesNachrichtSenden", "Tagesnachricht zum Material senden", "Eine Nachricht an das Team schreibt nur ein Mensch"],
+  ["app.maZeitMeldung", "app.zeitMeldungEinreichen", "Tag nachmelden oder Stunden reklamieren", MA],
+  ["app.meinZugang", "app.kontoInfoSpeichern", "Eigene Kontodaten speichern", "Pflege des eigenen Zugangs: nur von Hand"],
+  ["app.meinZugang", "app.dispoProfilfotoHochladen", "Eigenes Profilfoto hochladen", "Pflege des eigenen Zugangs: nur von Hand"],
+  ["app.meinZugang", "app.dispoProfilfotoEntfernen", "Eigenes Profilfoto entfernen", "Pflege des eigenen Zugangs: nur von Hand"],
+  ["app.mitarbeiterUmbenennen", "app.mitarbeiterUmbenennen", "Mitarbeiter umbenennen", "Einen Namen ändert nur ein Mensch"],
+  ["app.mitAutoPlanen", "app.mitAutoSetzen", "Spalte „mit Auto“ setzen", FENSTER],
+  ["app.nachweisVerwaltung", "app.nachweisLoeschen", "Nachweis eines Mitarbeiters löschen", "Braucht einen Grund von einem Menschen"],
+  ["app.optimierung", "app.optimierungAblehnen", "Optimierungs-Vorschlag ablehnen", ENTSCHEID],
+  ["app.passwortAendern", "app.passwortAendern", "Eigenes Passwort ändern", "Pflege des eigenen Zugangs: nur von Hand"],
+  ["app.personEntfernen", "app.zelleLeeren", "Mitarbeiter aus der Schicht entfernen", FENSTER],
+  ["app.personEntfernen", "einsatzsteuerung.planAnAlleSenden", "Plan an alle senden", "Den Plan schickt nur ein Mensch an alle"],
+  ["app.planKonflikt", "app.planKonfliktEntscheiden", "Gleichzeitige Planänderung entscheiden", ENTSCHEID],
+  ["app.planMitAssistent", "app.baremStrategieWaehlen", "Planungs-Strategie wählen", ASSISTENT],
+  ["app.planMitAssistent", "app.adressenErfassen", "Adressen für die Planung erfassen", ASSISTENT],
+  ["app.planMitAssistent", "app.teamVomVortag", "Team vom Vortag übernehmen", FENSTER],
+  ["app.planMitAssistent", "app.planungsassistentRelais", "Planungsassistent weiterleiten", ASSISTENT],
+  ["app.planMitAssistent", "einsatzsteuerung.planAnAlleSenden", "Plan an alle senden", "Den Plan schickt nur ein Mensch an alle"],
+  ["app.planVersand", "app.waPlanAnAlleSenden", "Wochenplan per WhatsApp an alle senden", "Den Plan schickt nur ein Mensch an alle"],
+  ["app.planVersand", "app.waSendezeitSetzen", "Sendezeit des Wochenplans setzen", "Den Plan schickt nur ein Mensch an alle"],
+  ["app.rechnungManuell", "app.rechnungManuellErfassen", "Rechnung manuell erfassen", GELD],
+  ["app.rechnungRegister", "app.rechnungsausgangImportieren", "Rechnungsausgang laden", GELD],
+  ["app.rechnungRegister", "app.rechnungsausgangEntfernen", "Rechnungsausgang entfernen", GELD],
+  ["app.schichtLoeschen", "app.schichtLoeschen", "Schicht löschen", FENSTER],
+  ["app.schichtLoeschen", "app.duplizierenRueckgaengig", "Duplizieren rückgängig machen", FENSTER],
+  ["app.schichtStornieren", "app.schichtStatusSetzen", "Schicht-Status setzen oder stornieren", FENSTER],
+  ["app.schichttausch", "app.schichttauschEintragen", "Genehmigten Schichttausch eintragen", FENSTER],
+  ["app.schreibrechte", "app.schreibrechtUmschalten", "Schreibrecht je Bereich umschalten", "Rechte ändert nur ein Mensch"],
+  ["app.schreibrechte", "app.schreibrechteStandard", "Schreibrechte auf Standard setzen", "Rechte ändert nur ein Mensch"],
+  ["app.tagDuplizieren", "app.tagDuplizieren", "Tag duplizieren", FENSTER],
+  ["app.tagDuplizieren", "app.duplizierenRueckgaengig", "Duplizieren rückgängig machen", FENSTER],
+  ["app.tagDuplizieren", "einsatzsteuerung.planAnAlleSenden", "Plan an alle senden", "Den Plan schickt nur ein Mensch an alle"],
+  ["app.unterkunftBedarf", "app.unterkunftNoetigMarkieren", "Unterkunft nötig markieren", FENSTER],
+  ["app.unterkunftBedarf", "app.unterkunftSucheBeauftragen", "Unterkunftssuche beauftragen", FENSTER],
+  ["app.unterkunftBedarf", "app.fallBeantworten", "Fall der Unterkunft beantworten", ENTSCHEID],
+  ["app.wocheAbrechnen", "app.wocheAbrechnen", "Woche abrechnen", LOHN],
+  ["app.wocheAnlegen", "app.wocheAnlegen", "Woche anlegen", FENSTER],
+  ["app.wocheAnlegen", "app.planFolgenAbleiten", "Folgen des Plans ableiten", SELBST],
 ];
 
 export const PLAN_GESTEN = Object.freeze(ZEILEN.map(([ablauf, schritt, text, grund]) => Object.freeze({

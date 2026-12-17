@@ -511,3 +511,14 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - Krankmeldung bestätigen : un humain ; Josan im Plan : un humain demande et confirme ;
   - laufende Woche et Plan-Folgen : déjà automatiques.
 - **Bancs** : `wirkung-plan-1.test.js` couvre maintenant V6.plan.1 et .2 : 100 gestes, 50 Abläufe, couverture exacte ; `src/lib/vernetzung` 182/182 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 67,2 kB), `dist/` factice.
+
+## LOT 22 · V6.plan.3 — domaine plan (3/6) : Material, Rechnungen, Zugang, Versand, Schichten, Schreibrechte, Abrechnung (25 Abläufe D1)
+
+- **Fichier** : `src/lib/vernetzung/wirkung/plan.js` (même clé, même morceau). 51 pas, 51 gestes.
+- **Tout à 1, raison dite ; aucun déclencheur, aucun exécuteur.** 48 pas sont dans `App.jsx`, 3 sont `einsatzsteuerung.planAnAlleSenden` :
+  - Material (Lager, Verbrauch, Positionen), Schichten (löschen, Status, Tausch, Tag duplizieren), Unterkunftsbedarf, Woche anlegen : état de la fenêtre ;
+  - Rechnungen (manuelle, Rechnungsausgang), argent : la Chefin ; Woche abrechnen : heures et paie, rien n'est écrit ;
+  - envoi du plan à tous (App et Einsatzsteuerung) et Sendezeit : un humain l'envoie ;
+  - Schreibrechte, umbenennen, Nachweis löschen (motif), Zugang et mot de passe personnels : humains ;
+  - Plan-Konflikt, Optimierung, Unterkunft-Fall : décisions ; Planungsassistent : un humain demande et confirme.
+- **Bancs** : `wirkung-plan-1.test.js` couvre V6.plan.1–3 : 151 gestes, 75 Abläufe, couverture exacte ; `src/lib/vernetzung` 182/182 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 72,1 kB), `dist/` factice.
