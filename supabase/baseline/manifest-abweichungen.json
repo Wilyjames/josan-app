@@ -6004,6 +6004,48 @@
     "20261217200700": [
       "funktion:jumeau_nr_filter_setzen(p_an boolean)",
       "koerper:jumeau_nr_filter_setzen(p_an boolean)"
+    ],
+    "20261217410000": [
+      "constraint:sicherheit_journal_1217.sicherheit_journal_1217_ergebnis_check",
+      "constraint:sicherheit_journal_1217.sicherheit_journal_1217_pkey",
+      "constraint:sicherheit_journal_1217.sicherheit_journal_1217_punkt_check",
+      "funktion:c14_f2b_abgelehnt()",
+      "funktion:c14_f2b_garde(p_geste text)",
+      "funktion:c14_f2b_nur_service_an()",
+      "funktion:c14_f2b_spur(p_geste text, p_marken jsonb)",
+      "index:sicherheit_journal_1217_pkey",
+      "koerper:c14_f2b_abgelehnt()",
+      "koerper:c14_f2b_garde(p_geste text)",
+      "koerper:c14_f2b_nur_service_an()",
+      "koerper:c14_f2b_spur(p_geste text, p_marken jsonb)",
+      "recht:sicherheit_journal_1217 anon",
+      "recht:sicherheit_journal_1217 authenticated",
+      "recht:sicherheit_journal_1217 service_role",
+      "spalte:sicherheit_journal_1217.am",
+      "spalte:sicherheit_journal_1217.detail",
+      "spalte:sicherheit_journal_1217.ergebnis",
+      "spalte:sicherheit_journal_1217.geste",
+      "spalte:sicherheit_journal_1217.id",
+      "spalte:sicherheit_journal_1217.punkt",
+      "spalte:sicherheit_journal_1217.rolle",
+      "spalte:sicherheit_journal_1217.wer",
+      "tabelle:sicherheit_journal_1217"
+    ],
+    "20261217410100": [
+      "funktion:c14_krank_datum_an()",
+      "funktion:zwilling_ablauf_kontrolle_c14roh()",
+      "koerper:c14_krank_datum_an()",
+      "koerper:zwilling_ablauf_kontrolle_c14roh()"
+    ],
+    "20261217410200": [
+      "funktion:c14_hand_abgelehnt(p_element text, p_schluessel text, p_ergebnis text)",
+      "funktion:c14_hand_beleg(p_element text, p_schluessel text, p_ergebnis text)",
+      "funktion:c14_hand_beweis_an()",
+      "funktion:c14_huelle(p_text text)",
+      "koerper:c14_hand_abgelehnt(p_element text, p_schluessel text, p_ergebnis text)",
+      "koerper:c14_hand_beleg(p_element text, p_schluessel text, p_ergebnis text)",
+      "koerper:c14_hand_beweis_an()",
+      "koerper:c14_huelle(p_text text)"
     ]
   },
   "jamais": {
