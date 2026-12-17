@@ -160,9 +160,9 @@ export function alleLoesungen(engagements, ressourcen, opt = {}) {
   const loesungen = [];
   let vollstaendig = true;
   const kollidiert = (l, seg, ruhe) => !!l && l.some((x) => ueberlappt(x, seg) || (ruhe > 0 && abstand(x, seg) < ruhe));
-  const frei = (r, seg) => {                                 // trois couches : base (plan tenu), pas à pas (glouton), recherche
-    const ruhe = r.typ === "person" ? ruheMinuten : 0;
-    return !kollidiert(belegt.get(r.id), seg, ruhe) && !(belegtBasis && kollidiert(belegtBasis.get(r.id), seg, ruhe)) && !(belegtLokal && kollidiert(belegtLokal.get(r.id), seg, ruhe));
+  const frei = (r, seg, eigenerPosten = false) => {          // trois couches : base (plan tenu), pas à pas (glouton), recherche
+    const ruhe = r.typ === "person" ? ruheMinuten : 0;          // le poste tenu au plan n'est pas jugé contre la base (il y est)
+    return !kollidiert(belegt.get(r.id), seg, ruhe) && !(belegtBasis && !eigenerPosten && kollidiert(belegtBasis.get(r.id), seg, ruhe)) && !(belegtLokal && kollidiert(belegtLokal.get(r.id), seg, ruhe));
   };
   const lauf = (k) => {
     if (loesungen.length >= limit) { vollstaendig = false; return; }
@@ -174,7 +174,7 @@ export function alleLoesungen(engagements, ressourcen, opt = {}) {
     const prev = k > 0 && slots[ordnung[k - 1]].s.gruppe === slots[si].s.gruppe ? wahl[ordnung[k - 1]].i : -1;
     for (const c of kand[si]) {
       if (c.i <= prev) continue;                               // symétrie : slots identiques en ordre croissant d'index
-      if (!frei(c.r, slots[si].s.segment)) continue;
+      if (!frei(c.r, slots[si].s.segment, !!slots[si].s.fest && slots[si].s.fest === c.r.id)) continue;
       wahl[si] = c;
       const l = belegt.get(c.r.id) || []; l.push(slots[si].s.segment); belegt.set(c.r.id, l);
       lauf(k + 1);

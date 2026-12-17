@@ -109,3 +109,26 @@ Recettes couvertes (attendu = obtenu, `__tests__/ziel.test.js`) :
 - **REPRISE** : pour les prix (renfort, location), voulez-vous une colonne (migration) ou faut-il rester sur « nicht gemessen » ?
 
 V2 PRÊT T-B 1fca69c515
+
+---
+
+# Vague 2 — rejeu C9 (17.12.2026)
+
+La vague 2 de T-B (16.12, 04:36–04:55) n'avait **aucun commit** : tout était resté dans l'arbre de travail, perdu à la coupure.
+Rejouée depuis `reprise/recup-historique-1217` (actions.jsonl, dans l'ordre) sur la base `52cf193b35` :
+
+- fusions, toutes sans conflit : r-a `8865ff3eb3`, socle `6871e6ccc0`, r-b `307762086e`, r-c `fb183280b1` ; outil de lecture intégrale repris de `reprise/lecture-integrale-1216` ;
+- code de la vague 2 en un seul commit (aucun commit d'origine à reproduire) : `rbPruefer`, `suche`/`varianten` découpés, indexés et mémoïsés, `lesen/wocheEntpacken`, `lesen/realZustand`, `pruefen`, `strategie`, `__tests__/vague2.test.js`, `scripts/v2-ziel/perf.mjs`, `scripts/v2-ziel/rejeu.mjs` ;
+- non rejoués : les sondes `zz-tmp`/`zz-probe` (effacées par la session elle-même), les profils CPU, le diagnostic de chaîne paie (`r2.mjs`).
+
+## Défaut laissé ouvert à la coupure, corrigé
+
+`rejeu.mjs --essai` (monde inventé, 4 semaines, 800 Kästen, 186 ouverts) rendait **33 postes ouverts et aucun renfort placé**.
+Deux causes :
+
+1. `suche.passt` confiait au juge R-B (`rbPruefer.person`) le renfort fictif, qui n'est pas au format R-B → « R-B kennt diese Person nicht ». Correctif : R-B ne juge que ses personnes ; un renfort fictif reste « à confirmer » (jamais sûr).
+2. Chacun des 33 engagements était soluble seul, mais perdu en groupe : un slot libre prenait une personne tenue au plan sur un autre engagement encore ouvert. Correctif : en mode plan réel (`planFest`), tout poste tenu au plan réserve sa personne dans la couche de base de la recherche ; seule sa propre place lui reste.
+
+Après correctif : 800/800 couverts, 0 poste ouvert, 7 renforts « Betrag nicht gemessen », recherche 53 ms (avant : 98 ms). Banc ajouté dans `vague2.test.js`.
+
+Bancs `src/modules/v2` : 422/422 en UTC et à Berlin. Clé `concept:v2_ziel_1216` toujours AUS ; aucun écran n'importe `v2/ziel`.

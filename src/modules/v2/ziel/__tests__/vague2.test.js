@@ -59,6 +59,20 @@ describe("recherche sur le plan lu (rejeu fictif)", () => {
     const b = zielSuche(mandat, zustand, { analyse: false });
     expect(b.varianten.map((v) => v.signatur)).toEqual(r.varianten.map((v) => v.signatur));
   });
+  it("rejeu C9 : 4 semaines, chaque poste ouvert est couvert (renfort fictif « à confirmer », jamais sûr) ; un poste tenu au plan garde sa personne", () => {
+    const g = welt4Wochen();
+    const { mandat: m, zustand: z } = realZustand(g);
+    const x = zielSuche(m, z, { analyse: false });
+    expect(x.offenePosten).toEqual([]);
+    const best = x.sparsam || x.referenz;
+    expect(best.abgedeckt.length).toBe(z.engagements.length);
+    const ext = best.zuteilungen.filter((t) => t.ressourceId.startsWith("extern:"));
+    expect(ext.length).toBeGreaterThan(0);
+    expect(best.zustand).not.toBe("bereit");
+    const paare = new Set(best.zuteilungen.map((t) => `${t.ressourceId}|${t.engagementId}`));
+    expect(z.bestehend.every((t) => paare.has(`${t.ressourceId}|${t.engagementId}`))).toBe(true);
+    expect(ergebnisPruefen(x, z).anomalien.filter((a) => a.code.startsWith("A"))).toEqual([]);
+  });
 });
 
 describe("ergebnisPruefen détecte les anomalies", () => {

@@ -46,6 +46,9 @@ export function rbPruefer({ engagements = [], ressourcen = [], zuteilungen = [],
   }
   return {
     person(r, e, slot) {
+      // renfort fictif (funktionen en liste, hors format R-B) : R-B ne le connaît pas et ne le juge pas ; il reste
+      // « à confirmer » (jamais sûr), son admission se fait par fonction, Baustelle admise et disponibilité (suche.passt).
+      if (!istRb(r)) return { ok: true, unsicher: true };
       const m = urteil.get(`${e.engagementId}|${slot.funktion}`);
       if (!m) return { ok: false, grund: "R-B hat diesen Posten nicht beurteilt" };
       return m.get(r.id) || { ok: false, grund: "R-B kennt diese Person nicht" };

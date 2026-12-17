@@ -236,7 +236,14 @@ export function zielSuche(mandatRoh = {}, zustand = {}, { analyse = true, limitJ
     const sl = slotsVon(eng.get(g), festJe.get(g) || null);
     if (sl.length && sl.every((x) => x.fest && opt.rIndex.has(x.fest))) for (const x of sl) vorab.push({ ressourceId: x.fest, engagementId: g, segment: x.segment, rolle: x.art === "person" ? x.funktion : x.art, slot: x, unsicher: false });
   }
-  opt.belegtBasis = belegtMap(vorab);
+  // tout poste tenu au plan (même dans une promesse encore ouverte) réserve sa personne : un slot libre ne peut pas la
+  // prendre ailleurs (rejeu C9 : 33 postes ouverts, chacun soluble seul, perdus ensemble). Sa propre place lui reste.
+  const festAlle = [];
+  const vorabSet = new Set(vorab.map((z) => z.engagementId));
+  if (planFest) for (const g of zielIds) if (!vorabSet.has(g)) {
+    for (const x of slotsVon(eng.get(g), festJe.get(g) || null)) if (x.fest && opt.rIndex.has(x.fest)) festAlle.push({ ressourceId: x.fest, segment: x.segment });
+  }
+  opt.belegtBasis = belegtMap([...vorab, ...festAlle]);
   const vorabIds = new Set(vorab.map((z) => z.engagementId));
   const suchIds = zielIds.filter((id) => !vorabIds.has(id));
   const hinweise = [];
