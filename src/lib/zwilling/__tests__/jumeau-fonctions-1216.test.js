@@ -148,10 +148,10 @@ describe("③ AN : chaque profil voit ses pas du catalogue tiré du code", () =>
 });
 
 describe("④ signaux SIGNALE", () => {
-  it("les deux clés AN : la liste du profil ; jumeau seul ou AUS : null ; Lohn : []", () => {
+  it("les deux clés AN : la liste du profil ; jumeau seul ou AUS : null ; Lohn : sa seule relance du Tagesbericht", () => {
     karte(AN_SIG);
     expect(signaleFuer("kraftstoff").length).toBeGreaterThan(0);
-    expect(signaleFuer("lohn")).toEqual([]);
+    expect(signaleFuer("lohn").map((x) => x.typ)).toEqual(["tagesbericht_erinnerung"]);   // C8 K4 (décision du 17.12) : la seule relance de son Tagesbericht
     karte(AN);
     expect(signaleFuer("kraftstoff")).toBe(null);
   });
@@ -196,7 +196,7 @@ describe("⑥ lot 2 · Mein Zwilling « Meine Signale » par la porte", async ()
     expect(r.funktionen).toBe(daten.funktionen);
     expect(r.signale.every((s) => s.signalName && s.funktion)).toBe(true);
     expect(mzSignalText(r.signale[0], () => "alt")).toBe(r.signale[0].signalName);
-    expect(mzSignaleJumeau(daten, { drole: "lohn" }).signale).toEqual([]);
+    expect(mzSignaleJumeau(daten, { drole: "lohn" }).signale.map((x) => x.typ)).toEqual(["tagesbericht_erinnerung"]);   // C8 K4 : sa seule relance
   });
   it("l'écran (rendu de base) montre les noms de la source sous la clé, et l'ancien texte sans", async () => {
     const { createElement: h } = await import("react");

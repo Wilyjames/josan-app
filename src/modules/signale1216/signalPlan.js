@@ -299,9 +299,14 @@ export const SIGNALE = Object.freeze([
       grund: "Stufen 1/2/3/5 Werktage auch für dringende Schritte (C.3): die GF kam erst nach 5 Werktagen." }),
   T("vertretung_meldet", "Vertretung übernimmt", "tagesbericht_vertretungrpc#1", ["traeger"], "digest", "Wenn die Vertretung übernimmt oder 3 Tage nichts geschieht",
     { moment: { art: "nach_ereignis", tage: [3] }, traegerGrund: "Die Vertretung des Profils, sonst die Leitung.", vorher: ["server:komm-autopilot-1214", "glocke:tagesbericht_weitergabe", "glocke:tagesbericht_weitergabe_entschieden"], grund: "Unverändert ; als Sammelmeldung." }),
-  // C8 K2 (17.12, décision de la coordination) : seulement la personne dont le Tagesbericht du jour manque (SONDER « mitarbeiter »)
-  T("tagesbericht_erinnerung", "Tagesbericht offen", "d2_tagesbericht_tagesbericht_schreiben#1", ["mitarbeiter"], "digest", "16:00 Uhr, wenn der Tag nicht erfasst ist",
-    { moment: { art: "daten" }, traegerGrund: "Nur wer seinen Tagesbericht des Tages noch nicht geschrieben hat.", vorher: ["glocke:tagesbericht_erinnerung", "server:tagesbericht-auto-erinnerung"],
+  // C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») : les profils du bureau qui ont la page
+  // « Mein Tagesbericht » (tagesberichtMenue, compte disposition) — pas la GF (20261127110000) ; Lohn aussi (décision du 17.12 :
+  // il écrit son Tagesbericht et doit être relancé ; seul signal de Lohn, rien de la paie n'est lu ni signalé) ;
+  // chacun relancé pour SON rapport seulement (la cloche du serveur est adressée « konto:<id> », jamais au profil)
+  T("tagesbericht_erinnerung", "Tagesbericht offen", "d2_tagesbericht_tagesbericht_schreiben#1",
+    ["teamleiter", "master", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "projektmanager", "qm", "lohn"],
+    "digest", "16:00 Uhr, wenn der Tag nicht erfasst ist",
+    { moment: { art: "daten" }, eigene: true, traegerGrund: "Jedes Büroprofil nur für seinen eigenen Tagesbericht des Tages; die Geschäftsführung schreibt keinen.", vorher: ["glocke:tagesbericht_erinnerung", "server:tagesbericht-auto-erinnerung"],
       grund: "Zwei Uhrzeiten (16:00 und 07:30) → eine Sammelmeldung." }),
 
   // ---- hors Planspiel : technique et communication (aucun pas du catalogue) ---------------------------------------------------
@@ -367,7 +372,7 @@ export function kanalFuer(notifTyp, karte) {
 export function signaleFuerProfil(profil, karte) {
   if (!signaleV2An(karte)) return null;
   if (typeof profil !== "string" || !profil) return [];
-  if (profil === "lohn") return [];
+  if (profil === "lohn") return SIGNALE.filter((s) => s.an.includes("lohn"));   // C8 K4 (décision du 17.12) : seulement ce qui le nomme — la relance de son Tagesbericht ; jamais « * »
   return SIGNALE.filter((s) => s.an.includes(profil) || (s.ablauf === "*" && BUERO.includes(profil)));
 }
 

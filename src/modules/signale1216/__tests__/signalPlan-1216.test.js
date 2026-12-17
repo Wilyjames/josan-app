@@ -72,9 +72,17 @@ describe("② un pas du catalogue tiré du code", () => {
 });
 
 describe("③ le profil porteur du pas, jamais une personne", () => {
+  // C8 K4 (17.12, Chefin) : « chacun relancé pour SON Tagesbericht » — le pas est porté par tous les profils du bureau qui ont la
+  // page (porteur + « auch ») ; les destinataires sont EXACTEMENT ces profils, ni plus ni moins (la cloche va à la personne)
+  const EIGENER_BERICHT = ["tagesbericht_erinnerung"];
   it("chaque profil du bureau destinataire porte le pas dans le catalogue", () => {
     for (const s of SIGNALE) {
       const st = s.ablauf && s.ablauf !== "*" ? schrittVon(s.ablauf) : null;
+      if (EIGENER_BERICHT.includes(s.typ)) {
+        expect(st, s.typ).toBeTruthy();
+        expect([s.typ, [...s.an].sort()]).toEqual([s.typ, [st.profil, ...(st.auch || [])].sort()]);
+        continue;
+      }
       for (const p of s.an.filter((x) => BUERO.includes(x))) {
         if (!st) { expect([s.typ, p, s.eigene === true || s.ablauf === null]).toEqual([s.typ, p, true]); continue; }
         expect([s.typ, p]).toEqual([s.typ, st.profil]);
@@ -93,9 +101,11 @@ describe("③ le profil porteur du pas, jamais une personne", () => {
   it("GF et Admin : seulement leur propre décision au 1er palier", () => {
     for (const s of SIGNALE.filter((x) => x.an.includes("chefin") || x.an.includes("master"))) expect([s.typ, s.eigene]).toEqual([s.typ, true]);
   });
-  it("Lohn ne reçoit aucun signal", () => {
-    for (const s of SIGNALE) { expect(s.an).not.toContain("lohn"); expect(s.nachfasser || "").not.toBe("lohn"); }
-    expect(signaleFuerProfil("lohn", AN)).toEqual([]);
+  // décision du 17.12 (C8 K4) : Lohn écrit son Tagesbericht et en est relancé — ce seul signal, rien de la paie
+  const LOHN_ERLAUBT = ["tagesbericht_erinnerung"];
+  it("Lohn ne reçoit aucun signal, sauf la relance de son propre Tagesbericht", () => {
+    for (const s of SIGNALE) { if (!LOHN_ERLAUBT.includes(s.typ)) expect([s.typ, s.an.includes("lohn")]).toEqual([s.typ, false]); expect(s.nachfasser || "").not.toBe("lohn"); }
+    expect(signaleFuerProfil("lohn", AN).map((s) => s.typ)).toEqual(LOHN_ERLAUBT);
   });
   it("Kraftstoff, Fuhrpark, Unterkunft, Statistiker reçoivent enfin leurs signaux", () => {
     for (const p of ["kraftstoff", "fuhrpark", "unterkunft", "statistiker", "fahrgemeinschaft"]) expect([p, signaleFuerProfil(p, AN).length > 0]).toEqual([p, true]);
@@ -223,7 +233,7 @@ describe("⑧ le Planspiel lit la source sous la clé, AUS à l'octet", async ()
     const meine = l.eintraege.filter((e) => e.art === "signal" && e.fuerMich).map((e) => e.id).sort();
     expect(meine).toEqual(signaleFuerProfil("kraftstoff", karte).map((s) => s.typ).sort());
     const lohn = lesenSignale(r.signale, { profil: "lohn", heute: "2026-12-16" });
-    expect(lohn.eintraege.filter((e) => e.art === "signal" && e.fuerMich).length).toBe(0);
+    expect(lohn.eintraege.filter((e) => e.art === "signal" && e.fuerMich).map((e) => e.id)).toEqual(["tagesbericht_erinnerung"]);   // C8 K4 : sa seule relance
   });
   it("aucune lecture de plus (la source est un module statique)", () => {
     expect(Object.keys(H.LESER_PLUS).sort()).toEqual(["draehte", "ereignisStarts", "eskalation", "katalog", "leitstand", "netzVerlauf", "verteilung", "verteilungLesung"]);

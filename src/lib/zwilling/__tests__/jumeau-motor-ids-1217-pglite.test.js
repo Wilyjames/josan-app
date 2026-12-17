@@ -37,6 +37,9 @@ const LANG_PROD = [...new Set(PROD_ZEILEN.map((r) => r.ablauf_id).filter((x) => 
 // corrigé ne porte plus (ils citaient AbwesenheitenView.jsx, fichier de paie : retirés par le rassembleur). Au serveur : 2 lignes
 // inertes de plus que le client, gardées (aucun DELETE) ; exactement celles-ci, nommées.
 const AUS_DEM_KATALOG = ["d4_verwaltung_einsatz_freigabe#1", "d4_verwaltung_einsatz_freigabe#2"];
+// C8 K4 (17.12) : les 6 pas « Tagesbericht schreiben » sont au bureau dans le code ; 201000 (FIGÉE) les a posés « mitarbeiter »,
+// 20261217201600 les remet d'aplomb. Ici (avant 201600) : la valeur figée, pour ces 6 lignes nommées seulement.
+const VOR_K4 = (r) => (r.ablauf_id === "d2_tagesbericht_tagesbericht_schreiben" && r.nr >= 1 && r.nr <= 6 ? { ...r, profil: "mitarbeiter", auch: [] } : r);
 const [A_SCHICHT, A_AUFGABE, A_KRAFT] = ["d1_einsatzsteuerung_schicht_detail_pflegen", "d1_koordination_aufgabe_zuweisen_und_pruefen", "kraftstoff_ablauf_leitstand_belegverfolgung"];
 const ZEILE = (r) => `(${[r.ablauf_id, r.ablauf_name].map((x) => `'${x.replace(/'/g, "''")}'`).join(", ")}, ${r.nr}, '${r.titel.replace(/'/g, "''")}', '${r.profil}', array[${r.auch.map((x) => `'${x}'`).join(", ")}]::text[], ${r.frist_werktage == null ? "null" : r.frist_werktage})`;
 const sortiert = (xs) => xs.slice().sort((a, b) => (a.ablauf_id < b.ablauf_id ? -1 : a.ablauf_id > b.ablauf_id ? 1 : a.nr - b.nr));
@@ -131,7 +134,7 @@ describe("ids moteur en prod (200800), catalogue aligné (201000), commentaire (
     // les autres lignes du serveur = celles du relevé dont l'Ablauf n'est plus dans le code (gardées, aucun DELETE)
     const client = sortiert(zeilen());
     const s = new Map(nach.katalog.map((r) => [`${r.ablauf_id}#${r.nr}`, r]));
-    for (const r of client) expect(s.get(`${r.ablauf_id}#${r.nr}`), `${r.ablauf_id}#${r.nr}`).toEqual(r);
+    for (const r of client) expect(s.get(`${r.ablauf_id}#${r.nr}`), `${r.ablauf_id}#${r.nr}`).toEqual(VOR_K4(r));
     const b = bilanz();
     const ck = new Set(client.map((r) => `${r.ablauf_id}#${r.nr}`));
     expect(AUS_DEM_KATALOG.every((k) => s.has(k) && !ck.has(k) && !b.verwaist.some((r) => `${r.ablauf_id}#${r.nr}` === k))).toBe(true);

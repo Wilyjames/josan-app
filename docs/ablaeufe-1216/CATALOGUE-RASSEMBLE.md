@@ -25,7 +25,7 @@ Dissections rassemblées : **D1, D2, D3, D4, D5**. Pas encore livrées : aucune 
 |---|---|---|
 | master | 17 | 9 |
 | chefin | 137 | 69 |
-| teamleiter | 74 | 29 |
+| teamleiter | 80 | 30 |
 | einsatzleiter | 370 | 145 |
 | statistiker | 27 | 9 |
 | kraftstoff | 55 | 12 |
@@ -38,7 +38,7 @@ Dissections rassemblées : **D1, D2, D3, D4, D5**. Pas encore livrées : aucune 
 | unterkunft | 49 | 10 |
 | fahrgemeinschaft | 22 | 6 |
 | qm | 31 | 13 |
-| mitarbeiter | 252 | 100 |
+| mitarbeiter | 246 | 99 |
 | jedes | 8 | 8 |
 
 ## Par source

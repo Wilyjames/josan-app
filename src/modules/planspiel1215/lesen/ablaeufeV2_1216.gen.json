@@ -23658,7 +23658,7 @@
   {
    "id": "d2_tagesbericht_tagesbericht_schreiben",
    "name": "Tagesbericht schreiben (mit Vorschlag, Zielbezug, Wochenvorrat, Punkt für die GF)",
-   "profil": "mitarbeiter",
+   "profil": "teamleiter",
    "ausloeser": "Klick auf „frappe (envoi après 1,5 s) / « Speichern » / « Tag fertig »…“ im Schirm TagEditor",
    "schritte": [
     {
@@ -23670,7 +23670,22 @@
        "titel": "Tagesbericht des Tages speichern (Status, Zeiten, Aufgaben)"
       }
      ],
-     "profil": "mitarbeiter",
+     "profil": "teamleiter",
+     "auch": [
+      "master",
+      "einsatzleiter",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "statistiker",
+      "kraftstoff",
+      "fuhrpark",
+      "verwaltung",
+      "material",
+      "lnb",
+      "projektmanager",
+      "qm",
+      "lohn"
+     ],
      "gesteId": "tagesbericht.tagSpeichern",
      "geste": "src/modules/tagesbericht/repository.js:222",
      "schirm": "src/modules/tagesbericht/components/TagEditor.jsx:1084",
@@ -23710,7 +23725,22 @@
        "titel": "Herkunft „aus Vorschlag“ eines übernommenen Feldes markieren"
       }
      ],
-     "profil": "mitarbeiter",
+     "profil": "teamleiter",
+     "auch": [
+      "master",
+      "einsatzleiter",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "statistiker",
+      "kraftstoff",
+      "fuhrpark",
+      "verwaltung",
+      "material",
+      "lnb",
+      "projektmanager",
+      "qm",
+      "lohn"
+     ],
      "gesteId": "tagesbericht.vorschlagHerkunftSetzen",
      "geste": "src/modules/tagesbericht/repository.js:395",
      "schirm": "src/modules/tagesbericht/components/VorschlagPanel.jsx:215",
@@ -23738,7 +23768,22 @@
        "titel": "Vorschlag aus dem Cockpit abschalten oder wieder einschalten (Widerspruch Art. 21)"
       }
      ],
-     "profil": "mitarbeiter",
+     "profil": "teamleiter",
+     "auch": [
+      "master",
+      "einsatzleiter",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "statistiker",
+      "kraftstoff",
+      "fuhrpark",
+      "verwaltung",
+      "material",
+      "lnb",
+      "projektmanager",
+      "qm",
+      "lohn"
+     ],
      "gesteId": "tagesbericht.vorschlagAbschalten",
      "geste": "src/modules/tagesbericht/repository.js:401",
      "schirm": "src/modules/tagesbericht/components/VorschlagPanel.jsx:207",
@@ -23765,7 +23810,22 @@
        "titel": "Fakt aus dem Wochenvorrat als Aufgabe anlegen"
       }
      ],
-     "profil": "mitarbeiter",
+     "profil": "teamleiter",
+     "auch": [
+      "master",
+      "einsatzleiter",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "statistiker",
+      "kraftstoff",
+      "fuhrpark",
+      "verwaltung",
+      "material",
+      "lnb",
+      "projektmanager",
+      "qm",
+      "lohn"
+     ],
      "gesteId": "tagesbericht.vorratAlsAufgabe",
      "geste": "src/modules/tagesbericht/components/WochenVorrat.jsx:117",
      "schirm": "src/modules/tagesbericht/components/WochenVorrat.jsx:164",
@@ -23792,7 +23852,22 @@
        "titel": "„Braucht GF“ setzen (Tag oder Aufgabe, dringend)"
       }
      ],
-     "profil": "mitarbeiter",
+     "profil": "teamleiter",
+     "auch": [
+      "master",
+      "einsatzleiter",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "statistiker",
+      "kraftstoff",
+      "fuhrpark",
+      "verwaltung",
+      "material",
+      "lnb",
+      "projektmanager",
+      "qm",
+      "lohn"
+     ],
      "gesteId": "tagesbericht.gfPunktSetzen",
      "geste": "src/modules/tagesbericht/dialogRepository.js:79",
      "schirm": "src/modules/tagesbericht/components/DialogGesten.jsx:67",
@@ -23819,7 +23894,22 @@
        "titel": "Eigenen „Braucht GF“-Punkt zurückziehen"
       }
      ],
-     "profil": "mitarbeiter",
+     "profil": "teamleiter",
+     "auch": [
+      "master",
+      "einsatzleiter",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "statistiker",
+      "kraftstoff",
+      "fuhrpark",
+      "verwaltung",
+      "material",
+      "lnb",
+      "projektmanager",
+      "qm",
+      "lohn"
+     ],
      "gesteId": "tagesbericht.gfPunktZurueckziehen",
      "geste": "src/modules/tagesbericht/dialogRepository.js:85",
      "schirm": "src/modules/tagesbericht/components/DialogGesten.jsx:44",

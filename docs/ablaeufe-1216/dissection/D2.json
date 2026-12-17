@@ -29,23 +29,25 @@
   "n_lectures": 145,
   "decompte_profils": {
    "projektmanager": 36,
-   "mitarbeiter": 38,
+   "mitarbeiter": 31,
    "einsatzleiter": 32,
    "verwaltung": 3,
    "chefin": 65,
    "lohn": 1,
    "lnb": 61,
-   "qm": 5
+   "qm": 5,
+   "teamleiter": 7
   },
   "decompte_ablaeufe_profils": {
    "projektmanager": 14,
-   "mitarbeiter": 20,
+   "mitarbeiter": 19,
    "einsatzleiter": 23,
    "verwaltung": 2,
    "chefin": 27,
    "lohn": 1,
    "lnb": 21,
-   "qm": 3
+   "qm": 3,
+   "teamleiter": 1
   },
   "decompte_klassen": {
    "automatisierbar": 216,
@@ -15315,9 +15317,23 @@
     "tagesbericht.rueckmeldungSchreiben",
     "tagesbericht.gfPunktErledigen"
    ],
-   "profil": "mitarbeiter",
-   "droit": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:784 (tagesbericht_dialog_konto : son propre rapport, clé dialog, sinon 42501)",
-   "peutAussi": [],
+   "profil": "teamleiter",
+   "droit": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:784 (tagesbericht_dialog_konto : son propre rapport, clé dialog, sinon 42501) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi (compte disposition) et est relancé (décision du 17.12) ; le catalogue SQL l’écarte toujours (katalog-sql : paie)",
+   "peutAussi": [
+    "master",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm",
+    "lohn"
+   ],
    "signaux": [
     {
      "type": "cloche",
@@ -15377,9 +15393,23 @@
    "bouton": "« Zurückziehen »",
    "declencheur": "clic",
    "suivants": [],
-   "profil": "mitarbeiter",
-   "droit": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:860 (seul son propre point, 42501)",
-   "peutAussi": [],
+   "profil": "teamleiter",
+   "droit": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:860 (seul son propre point, 42501) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi (compte disposition) et est relancé (décision du 17.12) ; le catalogue SQL l’écarte toujours (katalog-sql : paie)",
+   "peutAussi": [
+    "master",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm",
+    "lohn"
+   ],
    "signaux": [
     {
      "type": "cloche",
@@ -17241,9 +17271,23 @@
     "tagesbericht.vorschlagHerkunftSetzen",
     "tagesbericht.zielbezugSetzen"
    ],
-   "profil": "mitarbeiter",
-   "droit": "supabase/migrations/20261126100000_tagesbericht_kompakt.sql:335 (seulement son propre Tagesbericht, 42501)",
-   "peutAussi": [],
+   "profil": "teamleiter",
+   "droit": "supabase/migrations/20261126100000_tagesbericht_kompakt.sql:335 (seulement son propre Tagesbericht, 42501) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi (compte disposition) et est relancé (décision du 17.12) ; le catalogue SQL l’écarte toujours (katalog-sql : paie)",
+   "peutAussi": [
+    "master",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm",
+    "lohn"
+   ],
    "signaux": [
     {
      "type": "cloche",
@@ -17658,9 +17702,23 @@
    "bouton": "« Übernehmen » / « Anhängen » / « Erledigt » / « Noch offen » puis l'enregistrement du jour",
    "declencheur": "geste:tagesbericht.tagSpeichern",
    "suivants": [],
-   "profil": "mitarbeiter",
-   "droit": "supabase/migrations/20261125280000_tagesbericht_vorschlag.sql:296 (soi-même seulement, son jour)",
-   "peutAussi": [],
+   "profil": "teamleiter",
+   "droit": "supabase/migrations/20261125280000_tagesbericht_vorschlag.sql:296 (soi-même seulement, son jour) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi (compte disposition) et est relancé (décision du 17.12) ; le catalogue SQL l’écarte toujours (katalog-sql : paie)",
+   "peutAussi": [
+    "master",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm",
+    "lohn"
+   ],
    "signaux": [
     {
      "type": "badge",
@@ -17716,9 +17774,23 @@
    "bouton": "« Vorschlag abschalten » / « Wieder einschalten »",
    "declencheur": "clic",
    "suivants": [],
-   "profil": "mitarbeiter",
-   "droit": "supabase/migrations/20261125280000_tagesbericht_vorschlag.sql:353 (soi-même ; upsert sur son profil)",
-   "peutAussi": [],
+   "profil": "teamleiter",
+   "droit": "supabase/migrations/20261125280000_tagesbericht_vorschlag.sql:353 (soi-même ; upsert sur son profil) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi (compte disposition) et est relancé (décision du 17.12) ; le catalogue SQL l’écarte toujours (katalog-sql : paie)",
+   "peutAussi": [
+    "master",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm",
+    "lohn"
+   ],
    "signaux": [
     {
      "type": "texte",
@@ -17782,9 +17854,23 @@
    "bouton": "« Als Aufgabe »",
    "declencheur": "clic",
    "suivants": [],
-   "profil": "mitarbeiter",
-   "droit": "src/modules/koordination/repository.js:250 (garde côté koordination, non disséquée ici ; écran monté hors nurLesen pour soi)",
-   "peutAussi": [],
+   "profil": "teamleiter",
+   "droit": "src/modules/koordination/repository.js:250 (garde côté koordination ; écran monté hors nurLesen pour soi) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi (compte disposition) et est relancé (décision du 17.12) ; le catalogue SQL l’écarte toujours (katalog-sql : paie)",
+   "peutAussi": [
+    "master",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm",
+    "lohn"
+   ],
    "signaux": [
     {
      "type": "texte",
@@ -17850,9 +17936,23 @@
    "bouton": "choix « Bezug zu Ziel » / « Art des Hindernisses »",
    "declencheur": "clic",
    "suivants": [],
-   "profil": "mitarbeiter",
-   "droit": "supabase/migrations/20261125240000_tagesbericht_ziele.sql:682 (son jour ; entrée existante exigée ; Hindernis exige le texte)",
-   "peutAussi": [],
+   "profil": "teamleiter",
+   "droit": "supabase/migrations/20261125240000_tagesbericht_ziele.sql:682 (son jour ; entrée existante exigée ; Hindernis exige le texte) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi (compte disposition) et est relancé (décision du 17.12) ; le catalogue SQL l’écarte toujours (katalog-sql : paie)",
+   "peutAussi": [
+    "master",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm",
+    "lohn"
+   ],
    "signaux": [
     {
      "type": "texte",
@@ -23717,7 +23817,7 @@
    "schritte": [
     {
      "geste": "tagesbericht.tagSpeichern",
-     "profil": "mitarbeiter",
+     "profil": "teamleiter",
      "ecran": "Mein Tagesbericht › Tag",
      "frist": "Tag selbst (Erinnerung 14/15 Uhr, Folgetag 6:30/7:30)",
      "teile": [
@@ -23735,28 +23835,28 @@
     },
     {
      "geste": "tagesbericht.vorschlagHerkunftSetzen",
-     "profil": "mitarbeiter"
+     "profil": "teamleiter"
     },
     {
      "geste": "tagesbericht.vorschlagAbschalten",
-     "profil": "mitarbeiter"
+     "profil": "teamleiter"
     },
     {
      "geste": "tagesbericht.zielbezugSetzen",
-     "profil": "mitarbeiter"
+     "profil": "teamleiter"
     },
     {
      "geste": "tagesbericht.vorratAlsAufgabe",
-     "profil": "mitarbeiter"
+     "profil": "teamleiter"
     },
     {
      "geste": "tagesbericht.gfPunktSetzen",
-     "profil": "mitarbeiter",
+     "profil": "teamleiter",
      "ecran": "Mein Tagesbericht › Tag › Braucht GF"
     },
     {
      "geste": "tagesbericht.gfPunktZurueckziehen",
-     "profil": "mitarbeiter"
+     "profil": "teamleiter"
     }
    ],
    "ereignis": {
@@ -26748,10 +26848,24 @@
   "[tagesbericht4] Les gestes GF du Zielgespräch (planen, verschieben, Protokoll, Termin) sont enchaînés dans l'Ablauf D2.tagesbericht.zielgespraech du lot tagesbericht2 ; ce lot y renvoie par weiter depuis D2.tagesbericht.zielgespraechPerson. netzSchrittErledigt est dans D2.tagesbericht.netzSchrittErledigen (tagesbericht2).",
   "[korrektur] projekte.nachtragZahlungErfassen : droit, peutAussi corrigé(s)",
   "[korrektur] projekte.nachtragNachweisSetzen : droit, peutAussi corrigé(s)",
+  "[korrektur] tagesbericht.tagSpeichern : droit, profil, peutAussi corrigé(s)",
+  "[korrektur] tagesbericht.vorschlagHerkunftSetzen : droit, profil, peutAussi corrigé(s)",
+  "[korrektur] tagesbericht.vorschlagAbschalten : droit, profil, peutAussi corrigé(s)",
+  "[korrektur] tagesbericht.zielbezugSetzen : droit, profil, peutAussi corrigé(s)",
+  "[korrektur] tagesbericht.vorratAlsAufgabe : droit, profil, peutAussi corrigé(s)",
+  "[korrektur] tagesbericht.gfPunktSetzen : droit, profil, peutAussi corrigé(s)",
+  "[korrektur] tagesbericht.gfPunktZurueckziehen : droit, profil, peutAussi corrigé(s)",
   "[assemblage] ln.klaerungFragen : suivant(s) inconnu(s) durchfuehrung.klaerungAntworten — retirés (geste d'un autre périmètre ou nom non rendu)",
   "[assemblage] tagesbericht.zielAnlegen : suivant(s) inconnu(s) tagesbericht.messpunktSchreiben — retirés (geste d'un autre périmètre ou nom non rendu)",
   "[assemblage] tagesbericht.zielgespraechBestaetigen : suivant(s) inconnu(s) tagesbericht.zieleSchreiben — retirés (geste d'un autre périmètre ou nom non rendu)",
-  "[korrektur] tagesbericht.fristUmziehen rattaché à D2.tagesbericht.fristenPflegen : B1 (17.12) : le report de Frist après un renommage daté (StammEditor.jsx:175 → fristenRepository.js:186-198) écrit la même règle que fristSchreiben (tagesbericht_frist_schreiben, Leitung seule 20261126120000:500) ; même profil chefin ; il reste un pas de « Fristen pflegen » et non un Ablauf à lui (banc D2 rouge levé)."
+  "[korrektur] tagesbericht.fristUmziehen rattaché à D2.tagesbericht.fristenPflegen : B1 (17.12) : le report de Frist après un renommage daté (StammEditor.jsx:175 → fristenRepository.js:186-198) écrit la même règle que fristSchreiben (tagesbericht_frist_schreiben, Leitung seule 20261126120000:500) ; même profil chefin ; il reste un pas de « Fristen pflegen » et non un Ablauf à lui (banc D2 rouge levé).",
+  "[assemblage] D2.tagesbericht.tagesberichtSchreiben : pas tagesbericht.tagSpeichern annoncé mitarbeiter, le geste est teamleiter — profil du geste retenu",
+  "[assemblage] D2.tagesbericht.tagesberichtSchreiben : pas tagesbericht.vorschlagHerkunftSetzen annoncé mitarbeiter, le geste est teamleiter — profil du geste retenu",
+  "[assemblage] D2.tagesbericht.tagesberichtSchreiben : pas tagesbericht.vorschlagAbschalten annoncé mitarbeiter, le geste est teamleiter — profil du geste retenu",
+  "[assemblage] D2.tagesbericht.tagesberichtSchreiben : pas tagesbericht.zielbezugSetzen annoncé mitarbeiter, le geste est teamleiter — profil du geste retenu",
+  "[assemblage] D2.tagesbericht.tagesberichtSchreiben : pas tagesbericht.vorratAlsAufgabe annoncé mitarbeiter, le geste est teamleiter — profil du geste retenu",
+  "[assemblage] D2.tagesbericht.tagesberichtSchreiben : pas tagesbericht.gfPunktSetzen annoncé mitarbeiter, le geste est teamleiter — profil du geste retenu",
+  "[assemblage] D2.tagesbericht.tagesberichtSchreiben : pas tagesbericht.gfPunktZurueckziehen annoncé mitarbeiter, le geste est teamleiter — profil du geste retenu"
  ],
  "bugs": [
   {
