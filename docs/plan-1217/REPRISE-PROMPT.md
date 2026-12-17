@@ -217,7 +217,22 @@ Les migrations dont elles dépendent (120500, 120600, 120700) sont vérifiées d
   - relais Smart : cloche au Teamleiter.
 - C : C24a (ETAT-CIBLE), puis la suite complète des tests C24.
 
-## 6. Fenêtres actives (3)
+
+## 5bis. ORDRE DE LA CHEFIN (17.12, 13:20) — but du jumeau
+
+« Tout doit se faire selon l'autonomie la plus élevée, sauf la paie. On doit le voir sur le Planspiel. Sur le Planspiel, on doit pouvoir régler tout le système, tout le moteur également. C'est ça le but du jumeau numérique. »
+
+- **B LOT 51 AUTO-MAX :** migration de données 20261217202000_auto_max.
+  - Chaque pas des 10 domaines est mis à son plafond.
+  - Les pas de paie gardent leur niveau.
+  - L'inverse remet exactement l'état d'avant.
+  - D'abord staging, puis prod.
+- **Fenêtre P (nouvelle, 4e) :** session_01XpNVG35q54gBfvnmnzjyof, branche reprise/p1-pupitre-1217, depuis pose-1217-i.
+  - Le Planspiel devient le pupitre du jumeau, sous la clé planspiel:pupitre_1217.
+  - Lots : P1 voir les niveaux, plafonds et automatismes en direct ; P2 régler par Ablauf, par domaine et « alles auf Maximum » sauf Lohn ; P3 régler le moteur.
+  - Seule la chefin règle. État dans etat/P.md.
+
+## 6. Fenêtres actives (4 : B, V2, C, P)
 
 | Fenêtre | Session | Branche | Travail |
 |---|---|---|---|
