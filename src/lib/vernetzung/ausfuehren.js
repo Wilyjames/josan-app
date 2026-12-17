@@ -9,7 +9,7 @@
 //  Clé AUS : stufeHandeln ne lit rien, n'appelle rien et rend { lief: false, grund: "aus" } — l'appelant fait comme hier.
 // ============================================================
 import { stufeFuer } from "./stufe.js";
-import { ausfuehrerAn, vernetzungQuellen } from "./leser.js";
+import { ausfuehrerAn, vernetzungQuellen, ereignisAn } from "./leser.js";
 import { gesteVon, gesteDeckel } from "./gesten.js";
 
 async function rpc(name, args) {
@@ -67,7 +67,14 @@ export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORT
   try { ergebnis = await g.ausfuehren(auftrag.entwurf || {}, ctx); }
   catch { await porten.erledigt({ p_id: auftrag.id, p_ok: false, p_ergebnis: { fehler: "ausfuehren" } }); return { lief: false, grund: "fehler" }; }
   const r = await porten.erledigt({ p_id: auftrag.id, p_ok: true, p_ergebnis: flach(ergebnis) });
+  if (r && !r.fehler) endeMelden(auftrag, porten);   // V7 : clé vernetzung:ereignis_1217 AUS → rien
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server" };
+}
+/** V7 (17.12) : le pas exécuté était-il le dernier de son Ablauf ? Alors son signal de fin lance les suites (ereignis.js,
+ *  dans le morceau wirkung déjà chargé par lauf.js). Sans attendre, sans changer le résultat ; clé AUS : rien, aucun import. */
+function endeMelden(auftrag, porten) {
+  if (!ereignisAn()) return;
+  import("./wirkung/index.js").then((m) => m.ablaufEndeMelden(auftrag, porten)).catch(() => {});
 }
 /** « Ja » sur un ordre de niveau 3 : le serveur le rend « faellig », puis le geste s'exécute. */
 export async function jaSagen(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {

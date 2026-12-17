@@ -20,6 +20,7 @@ export const LESER_SCHALTER = "vernetzung:leser_1217";
 export const SCHUTZ_SCHALTER = "vernetzung:schutz_regler_1217";   // V3
 export const KETTE_SCHALTER = "vernetzung:kette_1217";   // V4
 export const AUSFUEHRER_SCHALTER = "vernetzung:ausfuehrer_1217";   // V5
+export const EREIGNIS_SCHALTER = "vernetzung:ereignis_1217";   // V7
 
 let karte = (k) => schalterAn(k);
 /** Bancs seulement : remplace le lecteur de la carte (null = le vrai). */
@@ -28,6 +29,8 @@ function an(k) { try { return karte(k) === true; } catch { return false; } }
 
 /** V5 : vrai si la maîtresse ET la clé des exécuteurs communs sont « an » (src/lib/vernetzung/ausfuehren.js). */
 export function ausfuehrerAn() { return an(VERNETZUNG_SCHALTER) && an(AUSFUEHRER_SCHALTER); }
+/** V7 : vrai si les exécuteurs (V5) ET la clé de l'événement de fin sont « an » (src/lib/vernetzung/ereignis.js). */
+export function ereignisAn() { return ausfuehrerAn() && an(EREIGNIS_SCHALTER); }
 /** Vrai si la maîtresse ET la clé du lot V2 sont « an ». */
 export function leserAn() { return an(VERNETZUNG_SCHALTER) && an(LESER_SCHALTER); }
 
