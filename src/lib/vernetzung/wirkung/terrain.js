@@ -13,6 +13,7 @@
 // ============================================================
 import { gesteRegistrieren } from "../gesten.js";
 import { zeilenGesten } from "./zeilen.js";
+import { TERRAIN_REPRISE } from "./terrainReprise.js";
 
 export const D = "terrain";
 const MA = "Handlung des Mitarbeiters selbst";
@@ -105,7 +106,7 @@ const ZEILEN = [
   ["maTeamB2.schwarzesBrett", "maTeamB2.aushangBestaetigungZuruecknehmen", "Bestätigung eines Aushangs zurücknehmen", MA],
 ];
 
-export const TERRAIN_GESTEN = zeilenGesten("te", ZEILEN);
+export const TERRAIN_GESTEN = zeilenGesten("te", ZEILEN, TERRAIN_REPRISE);   // V6.reprise : portes → exécuteurs (terrainReprise.js)
 export const TERRAIN_AUSLOESER = Object.freeze([]);
 
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */

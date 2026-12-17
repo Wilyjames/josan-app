@@ -35,13 +35,15 @@ describe("V6.terrain · ① la clé du domaine", () => {
 });
 
 describe("V6.terrain · ② ③ gestes, plafonds, couverture", () => {
-  it("78 gestes, 45 Abläufe, tous à 1 avec raison ; aucun pas oublié, aucun hors catalogue", () => {
+  it("78 gestes, 45 Abläufe ; plafonds 72×1, 1×2, 3×3, 2×4 (V6.reprise), raison sous 4 ; aucun pas oublié, aucun hors catalogue", () => {
     expect(TERRAIN_GESTEN.length).toBe(78);
     expect(new Set(TERRAIN_GESTEN.map((g) => g.id)).size).toBe(78);
     expect(new Set(TERRAIN_GESTEN.map((g) => g.ablauf)).size).toBe(45);
     expect(TERRAIN_AUSLOESER).toEqual([]);
-    expect(TERRAIN_GESTEN.every((g) => !g.ausfuehren && gesteDeckel(g, {}) === 1 && g.deckelGrund)).toBe(true);
-    expect(gesteGrenzeText(TERRAIN_GESTEN.find((g) => g.id === "te.zeitbefund.istErfassung.istSetzen"))).toBe("Berührt Stunden und Lohn: der Zwilling schreibt hier nichts: höchstens Stufe 1");
+    const stufen = {}; for (const g of TERRAIN_GESTEN) stufen[gesteDeckel(g, {})] = (stufen[gesteDeckel(g, {})] || 0) + 1;
+    expect(stufen).toEqual({ 1: 72, 2: 1, 3: 3, 4: 2 });   // V6.reprise : voir wirkung-terrain-reprise.test.js
+    expect(TERRAIN_GESTEN.filter((g) => gesteDeckel(g, {}) < 4).every((g) => g.deckelGrund)).toBe(true);
+    expect(gesteGrenzeText(TERRAIN_GESTEN.find((g) => g.id === "te.zeitbefund.istErfassung.istSetzen"))).toBe("Ein Fakt vor Ort (Anwesenheit, Ist-Zeit, Durchführung, Kontrolle): nur wer dort war, stellt ihn fest: höchstens Stufe 1");
     const lot = new Set(ZUORDNUNG.regler_ohne_wirkung.filter((e) => e.ablauf && /^V6\.terrain\./.test(String(e.lot || ""))).map((e) => e.ablauf));
     const haben = new Set(TERRAIN_GESTEN.map((g) => `${g.ablauf}|${g.schritt}`));
     const soll = KATALOG.ablaeufe.filter((a) => lot.has(a.id)).flatMap((a) => a.schritte.map((s) => `${a.id}|${s.geste}`));

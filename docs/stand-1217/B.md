@@ -905,3 +905,29 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - `src/lib/vernetzung` : 229/229 en UTC et en Europe/Berlin.
 - **Build factice** : 139 assets, reel 0 ; le code de la reprise est dans `geteilt-spaet`, pas au départ.
 - Aucune migration.
+
+## LOT 39 · V6.reprise · terrain
+
+- **Plafonds** : 1 : 78 → 72 · 2 : 0 → 1 · 3 : 0 → 3 · 4 : 0 → 2.
+- **Commun** : `zeilenGesten` (zeilen.js) fait comme plan. Un exécuteur sans plafond nommé monte à ce que le code permet. Aucun domaine n'utilisait encore `sonder`, donc l'existant n'est pas touché.
+- **Fichier neuf** `wirkung/terrainReprise.js`. terrain.js passe la table à `zeilenGesten` (1 import, 1 ligne).
+- **À 4 avec Rückgängig** :
+  - QM-Freigabe : `freigabeErteilen`, défaite par `freigabeZurueckziehen` ;
+  - interrupteur « Meldungen an die GF » (RPC `autopilot_terrain_1214_meldung_gf_*`) : relu avant, la valeur d'avant revient.
+- **À 3 (Ja)** : LN freigeben, Zustand, Archiv (`dokumentAblage`). La porte rend `{ refus }` au lieu de lever : l'exécuteur lève, pour qu'un refus ne compte jamais comme fait.
+- **À 2** : Korrektur d'un Dokument (le contenu).
+- **Restent à 1, avec leur raison** :
+  - Zeitbefund (Präsenz qualifizieren, Ist-Zeit, Durchführung, Korrektur) : fait constaté sur place ;
+  - Abwesenheit über einen Zeitraum : fait, et Art. 9 pour la maladie ;
+  - Folge-Aufgabe : tourne déjà seule (`zeitMeldung/folge.js`) ;
+  - Akte, Checkliste, Kontrolle vorbereiten, Akte wählen : calculés sur le plan et les Kästen de la fenêtre (`PhaseCSchirme`) ;
+  - Versand et Rückgabe d'un Dokument : la Vorlage (Gabarit) vient de la vue ;
+  - Unterschrift, Abzeichnen, PSA-Unterschrift : jamais faits à la place de quelqu'un ;
+  - Einspruch : l'acte du Mitarbeiter ;
+  - les 48 actes du Mitarbeiter : inchangés.
+- **Bancs** :
+  - `wirkung-terrain-reprise` : 3 tests ;
+  - `wirkung-terrain` : ajusté ;
+  - `src/lib/vernetzung` : 232/232 en UTC et en Europe/Berlin.
+- **Build factice** : 139 assets, reel 0 ; le code est dans `geteilt-spaet`.
+- Aucune migration.

@@ -14,6 +14,8 @@ export function zeilenGesten(praefix, zeilen, sonder = {}, standard = "D1.") {
     let id = `${kurz}.${schritt.slice(schritt.indexOf(".") + 1)}`;
     if (vergeben.has(id)) id = `${kurz}.${schritt}`;
     vergeben.add(id);
-    return Object.freeze({ id, ablauf: voll, schritt, text, entwurf: () => ({}), deckel: 1, deckelGrund: grund, ...(sonder[id] || {}) });
+    const s = sonder[id] || {};   // V6.reprise : un exécuteur sans plafond nommé monte à ce que le code permet (gesteDeckel : 3 sans Rückgängig, sinon 4)
+    const basis = s.ausfuehren && s.deckel == null ? {} : { deckel: 1, deckelGrund: grund };
+    return Object.freeze({ id, ablauf: voll, schritt, text, entwurf: () => ({}), ...basis, ...s });
   }));
 }
