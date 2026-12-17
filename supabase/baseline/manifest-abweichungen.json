@@ -5763,6 +5763,10 @@
     "20261214121000": [
       "funktion:schutz_urteil_kern_1214(p_ablauf text, p_nr integer, p_signal text)",
       "koerper:schutz_urteil_kern_1214(p_ablauf text, p_nr integer, p_signal text)"
+    ],
+    "20261217100000": [
+      "funktion:zwilling_einheitlich_ensemble_an()",
+      "koerper:zwilling_einheitlich_ensemble_an()"
     ]
   },
   "jamais": {

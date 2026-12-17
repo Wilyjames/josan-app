@@ -3592,6 +3592,16 @@
    "fiche": "docs/schalter/concept-signale-v2-1216.md",
    "migration": "20261216300000_signale_v2.sql",
    "bemerkung": "16.12 (SIGNALE) : garde lue par 20261216300000_signale_v2.sql (signale_v2_an : déclencheur trg_01_signale_v2, digest, tâches fondues) et par le client (src/modules/signale1216/signalPlan.js, anbindung.js). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Migration écrite, non appliquée ; une bascule par REPRISE = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:einheitlich_ensemble_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-einheitlich-ensemble-1217.md",
+   "migration": "20261217100000_zwilling_einheitlich_ensemble.sql",
+   "bemerkung": "17.12 (C6, FIX-SERVEUR ②) : garde lue par 20261217100000_zwilling_einheitlich_ensemble.sql (zwilling_einheitlich_ensemble_an) ; l'autonomie unifiée lit Stufe et plafond dans zwilling_autonomie_stufen(). null = clé absente = AUS. Migration écrite, non appliquée ; une bascule par REPRISE = une ligne changée ici."
   }
  ]
 }
