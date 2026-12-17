@@ -363,6 +363,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "lohn:vorschuss_2t",
   "lohn:vws_zeile_eingabe_1121",
   "lohn:wochenstunden_vertrag_am",
+  "plan:anforderungen",
   "plan:ersatzliste_ausblenden_1212",
   "plan:fahrt_nach_planaenderung",
   "plan:fahrzeug_bedarf",
