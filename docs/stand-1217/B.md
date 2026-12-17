@@ -522,3 +522,17 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - Schreibrechte, umbenennen, Nachweis löschen (motif), Zugang et mot de passe personnels : humains ;
   - Plan-Konflikt, Optimierung, Unterkunft-Fall : décisions ; Planungsassistent : un humain demande et confirme.
 - **Bancs** : `wirkung-plan-1.test.js` couvre V6.plan.1–3 : 151 gestes, 75 Abläufe, couverture exacte ; `src/lib/vernetzung` 182/182 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 72,1 kB), `dist/` factice.
+
+## LOT 23 · V6.plan.4 — domaine plan (4/6) : Wochenplan, Zugänge, Befehle, Bestätigung, Durchführung (25 Abläufe D1)
+
+- **Fichier** : `src/lib/vernetzung/wirkung/plan.js` (même clé, même morceau). 50 pas, 50 gestes.
+- **Tout à 1, raison dite ; aucun déclencheur, aucun exécuteur.** 32 pas sur 50 passent par un module (bestaetigung, durchfuehrung, befehle.metier, einsatzsteuerung), mais aucun ne permet une règle sûre :
+  - **Unbestätigte erinnern** : la relance part par des onglets WhatsApp (`window.open`) et par les Mitteilungen gardées dans l'état de la vue (`setMsgs`). La porte `rueckRepository.erinnern` ne fait que monter l'échelon. Si le Zwilling l'appelait seul, l'échelon monterait sans qu'aucun message ne parte. Elle reste donc à 1 ;
+  - Durchführung festhalten ou zurücknehmen, `befehle.durchfuehrungAbschliessen` : ce que la Durchführung établit sert aux heures et à la paie, rien n'est écrit d'ici ;
+  - Präsenz-Kontrolle : un humain constate sur place ;
+  - Rückmeldung per WhatsApp ou Telefon, ablehnungKorrigieren, wocheZuruecknehmen : un humain prend ou corrige la réponse ;
+  - Nachtrag : c'est de l'argent ; Zugänge et Rollen : un humain ;
+  - befehle sans appelant dans l'app (materialAusgeben, schichtAendern, tankAnfrageEinreichen) : le Zwilling ne les appelle pas le premier ;
+  - suites déjà automatiques : abwesenheitAbgleichen, bloeckeVerschieben, namenUmhaengen, Fahrer-Kaskaden, Plan-Folgen ;
+  - écran du plan (App.jsx) ; gestes du Mitarbeiter (beantworten, Woche bestätigen, Sakra-Meldung).
+- **Bancs** : `wirkung-plan-1.test.js` couvre V6.plan.1–4 : 201 gestes, 100 Abläufe, couverture exacte. `src/lib/vernetzung` : 182/182 en UTC ; en Europe/Berlin, deux rouges sous charge (le quart de la suite complète tournait en même temps). Les deux bancs qui font le premier import du morceau `wirkung` (`wirkung-plan-1` ①, `wirkung-verw-3c` ②) dépassaient les 20 s du `testTimeout`. Ils ont reçu 60 s, la raison est écrite dans le banc, et la relance en Berlin donne 182/182. Build : 139 (`wirkung` : 77,9 kB), `dist/` factice.

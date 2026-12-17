@@ -43,5 +43,5 @@ describe("V6.verw.3c · ② couverture du domaine verw", () => {
     const katalog = new Set(KATALOG.ablaeufe.flatMap((a) => (a.schritte || []).map((s) => `${a.id}|${s.geste}`)));
     expect(gesten.map((g) => `${g.ablauf}|${g.schritt}`).filter((k) => !katalog.has(k))).toEqual([]);   // aucun geste hors catalogue
     expect(new Set(gesten.map((g) => g.id)).size).toBe(gesten.length);
-  });
+  }, 60000);   // premier import du morceau wirkung (tous les domaines) : lent sous charge
 });

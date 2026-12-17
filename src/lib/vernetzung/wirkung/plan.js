@@ -2,6 +2,8 @@
 //  VERNETZUNG V6.plan.1 (17.12.2026, B5) — BRANCHEMENT DU DOMAINE plan (1/6) : ABWESENHEITEN ET PLAN (25 Abläufe D1, 41 pas).
 //  V6.plan.2 (2/6) : Kasten, Kontingent, Kostenmodell, Kraftstoff, LN et Portail du Mitarbeiter (25 Abläufe D1, 59 gestes).
 //  V6.plan.3 (3/6) : Material, Rechnungen, Zugang, Versand, Schichten, Schreibrechte, Abrechnung (25 Abläufe D1, 51 gestes).
+//  V6.plan.4 (4/6) : Wochenplan, Zugänge, Befehle, Bestätigung, Durchführung (25 Abläufe D1, 50 gestes). La relance des
+//  Unbestätigte passe par WhatsApp et les Mitteilungen de la vue (la porte `erinnern` ne monte que l'échelon) : à 1 elle aussi.
 //  Clé vernetzung:wirkung_plan_1217 (avec la maîtresse et vernetzung:ausfuehrer_1217) ; chargé par lauf.js SEULEMENT sous
 //  la clé, dans le même morceau que les autres domaines (wirkung/index.js).
 //  AUCUN déclencheur, AUCUN exécuteur dans ce sous-lot. Chaque pas reçoit son geste, plafonné à 1 avec sa raison en allemand :
@@ -186,6 +188,57 @@ const ZEILEN = [
   ["app.wocheAbrechnen", "app.wocheAbrechnen", "Woche abrechnen", LOHN],
   ["app.wocheAnlegen", "app.wocheAnlegen", "Woche anlegen", FENSTER],
   ["app.wocheAnlegen", "app.planFolgenAbleiten", "Folgen des Plans ableiten", SELBST],
+  // V6.plan.4 — Wochenplan, Zugänge, Befehle, Bestätigung, Durchführung (25 Abläufe, 50 pas)
+  ["app.wocheKopieren", "app.wocheKopieren", "Woche in die Folgewoche kopieren", FENSTER],
+  ["app.wocheKopieren", "app.planFolgenAbleiten", "Folgen des Plans ableiten", SELBST],
+  ["app.wocheKopieren", "einsatzsteuerung.planAnAlleSenden", "Plan an alle senden", "Den Plan schickt nur ein Mensch an alle"],
+  ["app.wochenplanAufbauen", "app.wocheAnlegen", "Woche anlegen", FENSTER],
+  ["app.wochenplanAufbauen", "app.kastenAnlegen", "Baustellenkasten anlegen", FENSTER],
+  ["app.wochenplanAufbauen", "app.baustellenNameSetzen", "Baustellennamen setzen", FENSTER],
+  ["app.wochenplanAufbauen", "app.baustellenAdresseSetzen", "Baustellen-Adresse setzen", FENSTER],
+  ["app.wochenplanAufbauen", "app.tagAktivieren", "Tag aktivieren", FENSTER],
+  ["app.wochenplanAufbauen", "app.schichtFeldSetzen", "Schichtfeld setzen", FENSTER],
+  ["app.wochenplanAufbauen", "app.kundeMerken", "Kunden merken", FENSTER],
+  ["app.wochenplanAufbauen", "app.personenZeileHinzufuegen", "Personenzeile hinzufügen", FENSTER],
+  ["app.wochenplanAufbauen", "app.schichtZelleSetzen", "Schicht eintragen", FENSTER],
+  ["app.wochenplanAufbauen", "einsatzsteuerung.planAnAlleSenden", "Plan an alle senden", "Den Plan schickt nur ein Mensch an alle"],
+  ["app.zugangEntziehen", "app.zugangAktivUmschalten", "Zugang aktivieren oder deaktivieren", "Zugänge und Rollen vergibt nur ein Mensch"],
+  ["app.zugangEntziehen", "app.zugangLoeschen", "Zugang löschen", "Zugänge und Rollen vergibt nur ein Mensch"],
+  ["app.zugangVergeben", "app.zugangEinladen", "Zugang einladen", "Zugänge und Rollen vergibt nur ein Mensch"],
+  ["app.zugangVergeben", "app.rollenSpeichern", "Rollen speichern", "Zugänge und Rollen vergibt nur ein Mensch"],
+  ["app.zugangVergeben", "app.passwortZuruecksetzen", "Passwort zurücksetzen", "Zugänge und Rollen vergibt nur ein Mensch"],
+  ["app.zwilling", "app.zwillingUebernehmen", "Durchgespielten Plan übernehmen", "Den durchgespielten Plan übernimmt nur ein Mensch"],
+  ["app.zwilling", "app.zwillingFertig", "Durchspielen beenden", FENSTER],
+  ["app.zwilling", "einsatzsteuerung.planAnAlleSenden", "Plan an alle senden", "Den Plan schickt nur ein Mensch an alle"],
+  ["befehle.durchfuehrung", "befehle.durchfuehrungAbschliessen", "Durchführung feststellen", LOHN],
+  ["befehle.fahrgemeinschaft", "befehle.fahrgemeinschaftBestaetigen", "Fahrgemeinschafts-Vorschlag entscheiden", ENTSCHEID],
+  ["befehle.materialAusgabe", "befehle.materialAusgeben", "Material ausgeben", "Befehl ohne Aufrufer in der App: der Zwilling ruft ihn nicht als Erster auf"],
+  ["befehle.nachtragEinreichen", "befehle.nachtragEinreichen", "Nachtrag einreichen", "Ein Nachtrag ist Geld: nur von Hand"],
+  ["befehle.nachtragEntscheiden", "befehle.nachtragEntscheiden", "Nachtrag entscheiden", "Ein Nachtrag ist Geld: nur von Hand"],
+  ["befehle.schichtAendern", "befehle.schichtAendern", "Einsatztabelle per Befehl ändern", "Befehl ohne Aufrufer in der App: der Zwilling ruft ihn nicht als Erster auf"],
+  ["befehle.tankAnfrage", "befehle.tankAnfrageEinreichen", "Kraftstoff-Anfrage einreichen", "Befehl ohne Aufrufer in der App: der Zwilling ruft ihn nicht als Erster auf"],
+  ["bestaetigung.ablehnungKorrigieren", "bestaetigung.ablehnungKorrigieren", "Abgelehnte Schicht nachträglich bestätigen", "Eine Antwort des Mitarbeiters korrigiert nur ein Mensch"],
+  ["bestaetigung.abwesenheitKonflikt", "bestaetigung.abwesenheitAbgleichen", "Abwesenheit mit bestätigten Zuweisungen abgleichen", SELBST],
+  ["bestaetigung.abwesenheitKonflikt", "bestaetigung.planungsfallErledigen", "Planungsfall erledigen", ENTSCHEID],
+  ["bestaetigung.einsatzleitungNimmtAuf", "bestaetigung.rueckmeldungErfassen", "Rückmeldung erfassen", "Eine Antwort per WhatsApp oder Telefon nimmt nur ein Mensch auf"],
+  ["bestaetigung.einsatzleitungNimmtAuf", "bestaetigung.rueckmeldungValidieren", "Rückmeldung validieren", "Eine Antwort per WhatsApp oder Telefon nimmt nur ein Mensch auf"],
+  ["bestaetigung.einsatzleitungNimmtAuf", "bestaetigung.rueckmeldungZuruecknehmen", "Rückmeldung zurücknehmen", "Eine Antwort per WhatsApp oder Telefon nimmt nur ein Mensch auf"],
+  ["bestaetigung.erinnern", "bestaetigung.alleErinnern", "Unbestätigte erinnern", "Die Erinnerung geht über WhatsApp und die Mitteilungen der Ansicht: nur von Hand"],
+  ["bestaetigung.maAntwortet", "bestaetigung.schichtBeantworten", "Schicht beantworten", MA],
+  ["bestaetigung.planUmbau", "bestaetigung.bloeckeVerschieben", "Bestätigungen dem Umbau folgen lassen", SELBST],
+  ["bestaetigung.umbenennen", "bestaetigung.namenUmhaengen", "Bestätigungen beim Umbenennen mitnehmen", SELBST],
+  ["bestaetigung.wocheBestaetigen", "bestaetigung.wocheBestaetigen", "Ganze Woche bestätigen", MA],
+  ["bestaetigung.wocheZuruecknehmen", "bestaetigung.wocheZuruecknehmen", "Wochenbestätigung zurücknehmen", "Eine Bestätigung nimmt nur ein Mensch zurück"],
+  ["durchfuehrung.fahrerAusfallKaskade", "durchfuehrung.fahrerAusfallKaskade", "Fahrer der Fahrgemeinschaft als ausgefallen markieren", SELBST],
+  ["durchfuehrung.feststellen", "durchfuehrung.durchgefuehrtFesthalten", "Durchführung festhalten", LOHN],
+  ["durchfuehrung.feststellen", "durchfuehrung.feststellungZuruecknehmen", "Feststellung zurücknehmen", LOHN],
+  ["durchfuehrung.feststellen", "durchfuehrung.lnKlaerungBeantworten", "LN-Klärung beantworten", LN],
+  ["durchfuehrung.feststellen", "durchfuehrung.fahrerZurueckKaskade", "Fahrer wieder als anwesend führen", SELBST],
+  ["durchfuehrung.praesenzKontrolle", "durchfuehrung.anwesenheitSetzen", "Anwesenheit setzen", "Die Anwesenheit stellt nur ein Mensch vor Ort fest"],
+  ["durchfuehrung.praesenzKontrolle", "durchfuehrung.situationBestaetigen", "Situation bestätigen", "Die Anwesenheit stellt nur ein Mensch vor Ort fest"],
+  ["durchfuehrung.praesenzKontrolle", "durchfuehrung.kontrolleAbschliessen", "Präsenz-Kontrolle abschließen", "Die Anwesenheit stellt nur ein Mensch vor Ort fest"],
+  ["durchfuehrung.praesenzKontrolle", "durchfuehrung.kontrolleWiederOeffnen", "Präsenz-Kontrolle wieder öffnen", "Die Anwesenheit stellt nur ein Mensch vor Ort fest"],
+  ["durchfuehrung.sakraMeldung", "durchfuehrung.sakraMelden", "Team vom Handy melden", MA],
 ];
 
 export const PLAN_GESTEN = Object.freeze(ZEILEN.map(([ablauf, schritt, text, grund]) => Object.freeze({
