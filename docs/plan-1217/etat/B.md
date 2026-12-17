@@ -1,7 +1,7 @@
 # État de la fenêtre B (SESSION B, colonne B, lots B5+) — mis à jour toutes les 10 min
 
-**Mise à jour** : 17.12.2026, 12:20 UTC.
-**Branche** : `reprise/ablaeufe-katalog-1217`. Dernier lot poussé : `ef72c8b123` (LOT 50, V9b komm). ls-remote = local : OUI.
+**Mise à jour** : 17.12.2026, 13:03 UTC.
+**Branches** : `reprise/ablaeufe-katalog-1217` (lots 36 à 50 ; dernier 092f333f3d = état ; LOT 50 = ef72c8b123) et `reprise/b51-auto-max-1217` (LOT 51, partie de origin/reprise/pose-1217-i @ f0f94a710b, qui contient les lots jusqu'au 49 mais PAS le LOT 50). Dernier lot poussé : `ef72c8b123` (LOT 50, V9b komm). ls-remote = local : OUI.
 
 ## Lots faits (V6.reprise : le plafond = ce que le code permet)
 | LOT | sha | domaine | plafonds (1/2/3/4) |
@@ -21,15 +21,28 @@
 | 48 | 9a4e6eacde | V9c ich | Kanal senden 4, Hausregel 4, Dossier löschen 3, Kanal zurücknehmen 3, Doku erstellen 3, Aushang 2 (clé vernetzung:ich_1217) |
 | 49 | de07d39b0b | V9b res | 3 à 4, 16 à 3, 4 restent à 2 (clé vernetzung:entwurf_objekt_1217) |
 | 50 | ef72c8b123 | V9b komm | 5 à 4, 2 à 3 (même clé) |
+| 51b | 3d3cfdd538 | AUTO-MAX catalogue 202100, merge du LOT 50, plafonds avec komm (branche b51) | 1483 lignes du catalogue à leur grenze ; Abläufe 32/65/71 |
+| 51 | 104db61896 | AUTO-MAX (branche b51) | 168 Abläufe au plafond, 11 de paie intouchés (clé vernetzung:auto_max_1217, migration 20261217202000) |
 V6.reprise est TERMINÉE pour les 10 domaines. Vernetzung : 253/253 tests en UTC et en Berlin. Build factice : 139 assets, reel 0.
 Le détail de chaque lot est dans docs/stand-1217/B.md ; les comptes et les bancs dans docs/schalter/vernetzung-wirkung-1217.md.
 
-## Lot en cours : LOT 51 AUTO-MAX (PRIORITÉ 1, ordre de la Chefin), début
-Branche `reprise/b51-auto-max-1217`, partie de origin/reprise/pose-1217-i.
-- Niveau réglé de chaque pas des 10 domaines = son plafond (V6.reprise + V9). EXCEPTION PAIE : niveau inchangé, pas listés nommément.
-- Migration de DONNÉES `20261217202000_auto_max`, rejouable, avec un inverse exact (sauvegarde) ; le plafond reste appliqué par le serveur.
-- Bancs pglite (prod → 202000 → inverse = prod) en UTC et en Berlin ; build ≤ 140.
-Puis : V9b ln et projekte (anciennement prévue au LOT 51), puis C5.
+## Lot en cours : LOT 52 (V9b ln et projekte), sur reprise/ablaeufe-katalog-1217 ; aucun fichier de code modifié
+- LOT 51b est TERMINÉ et livré : 17d1cc9495 sur reprise/b51-auto-max-1217 (lot en 3d3cfdd538). Rien n'y reste en suspens.
+- Branche courante : reprise/ablaeufe-katalog-1217 @ 092f333f3d (+ ce fichier) ; elle contient le LOT 50 mais pas le LOT 51.
+- Étape exacte du LOT 52 : les portes sont lues, l'écriture des entrées dans `src/lib/vernetzung/wirkung/objektTuer.js` commence.
+  - ln :
+    - lnAkzeptieren ↔ akzeptanzZuruecknehmen : 4 ;
+    - lnAkzeptanzZuruecknehmen ↔ akzeptieren : 4 ;
+    - dateiLoeschen ↔ dateiWiederherstellen : 4, et l'inverse ;
+    - erloesZuordnen ↔ erloesSchicht entfernen : 4 ;
+    - lnEntkoppeln et boxNeuZuordnen : 3 ;
+    - le `rec` voyage dans le `json` ; le stock passe avant lui dans les portes ;
+    - sakraAnschreiben, unterschriftAnfordern, lnArtWaehlen et reSetzen : porte non trouvée hors de la vue, ils restent à 2.
+  - projekte :
+    - Dossier speichern ×4 : 4 si le dossier est neuf (↔ loeschen), 3 s'il existe (deckelFuer), au nom de la session (ich) ;
+    - nachtragNachweisSetzen : 3 ;
+    - Schicht aus Plan, Positionen, Wochenplan, Serie et Lager melden : 2 (ZUSTAND : updateWeek d'App.jsx).
+  - Ensuite : ln.js et projekte.js enregistrent par-dessus sous OBJEKT_SCHALTER ; banc v9b étendu ; tests ; build ; commit et push ; « B LOT 52 PRÊT ». Puis C5.
 
 ## Ensuite
 - (V9a faite, LOT 47.) V9b : brouillon structuré (objet JSON validé par la porte), sous une clé AUS ; les pas « OBJEKT » (res, komm, ln, projekte) montent à 3 ou 4 selon leur rückweg.
@@ -46,13 +59,14 @@ Puis : V9b ln et projekte (anciennement prévue au LOT 51), puis C5.
 - V9a : le monde du Vorführmodus de adminTuer.js est propre au module ; KontoView garde le sien.
 
 ## Migrations
-Aucune écrite.
+- `20261217202000_auto_max.sql` et `20261217202100_auto_max_katalog.sql` (LOT 51 et 51b), avec leurs inverses. Poser `vernetzung:auto_max_1217`, PUIS appliquer 202000 puis 202100 ; pour revenir : inverse de 202100, puis inverse de 202000.
 
 ## Clés à allumer (toutes AUS aujourd'hui)
 - `vernetzung:wirkung_<domaine>_1217` (10 domaines) ;
 - `vernetzung:admin_tuer_1217` (V9a, faite ; client seulement, pas d'entrée ETAT-CIBLE) ;
 - `vernetzung:ich_1217` (V9c, faite ; client seulement) ;
-- `vernetzung:entwurf_objekt_1217` (V9b, res faite).
+- `vernetzung:entwurf_objekt_1217` (V9b : res et komm faites) ;
+- `vernetzung:auto_max_1217` (LOT 51 ; lue par la migration 202000).
 
 ## Blocages
 Aucun. Constat hors lot : `t12-etat-cible-pglite` est déjà rouge. Il manque à ETAT-CIBLE 13 gardes de migrations d'autres lots : fix:*_1216/1217, hotfix:*_1216, sicherheit:*_1217. `/scratchpad.log` est toujours à la racine : signalé, pas supprimé.
