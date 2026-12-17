@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zwilling V2 Maquette</title>
+<meta name="claude:search" content="Klickbare Maquette in Creme und Gold: sechs Bildschirme einer Betriebs-App mit den Ergänzungen der V2, golden markiert. Man wechselt zwischen Lage, Wochenplan, Planspiel-Stadt, Dossier, Variantenvergleich, Krisenansicht und Selbstständigkeit, hell oder dunkel. Alle Daten sind erfunden.">
+<meta name="description" content="Maquette L3 der V2: nur die Ergänzungen zu den Bildschirmen, die es heute schon gibt. Daten erfunden.">
+<style>
+/* Jetons : les valeurs de src/modules/telPremium/basis.css (--tp-*), posées ici sur :root pour la maquette. */
+:root{
+  --tp-fs-titel:1.25rem;--tp-fs-untertitel:1.0625rem;--tp-fs-text:.9375rem;--tp-fs-notiz:.8125rem;--tp-fs-zahl:1.5rem;
+  --tp-lh-titel:1.25;--tp-lh-text:1.5;--tp-lh-notiz:1.4;--tp-fw-text:400;--tp-fw-mittel:500;--tp-fw-titel:600;
+  --tp-s1:.25rem;--tp-s2:.5rem;--tp-s3:.75rem;--tp-s4:1rem;--tp-s5:1.25rem;--tp-s6:1.5rem;--tp-s8:2rem;--tp-rand:1rem;
+  --tp-r-klein:.5rem;--tp-r:.75rem;--tp-r-gross:1rem;--tp-r-pille:62.5rem;--tp-ziel:2.75rem;
+  --tp-grund:#F6F4EE;--tp-flaeche:#FFFDF8;--tp-flaeche-2:#FBF7EE;--tp-gold-weich:#F8EFD8;--tp-linie:#E6E1D6;--tp-linie-leise:#EEEAE1;
+  --tp-tinte:#1C2027;--tp-tinte-2:#45505F;--tp-leise:#5F6672;--tp-gold:#C9A44C;--tp-gold-text:#7A5A12;--tp-auf-gold:#FFFDF8;
+  --tp-gruen:#2A6B45;--tp-rot:#8E2A2A;
+  --tp-schatten:0 .0625rem .125rem rgba(28,32,39,.06),0 .25rem .75rem rgba(28,32,39,.06);
+  --tp-schatten-hoch:0 .5rem 1.5rem rgba(28,32,39,.14);
+  --tp-fokus-farbe:#7A5A12;
+  /* V2 : un seul ton de plus, pour « zu bestätigen » (toujours avec icône et mot) */
+  --v2-amber:#8A4F00;--v2-amber-weich:#FBEBD2;--v2-gruen-weich:#E3F0E7;--v2-rot-weich:#F7E1E1;
+  --nacht:#0E1A24;--nacht-2:#15263380;--nacht-linie:#2A4152;--nacht-tinte:#DCE7EE;
+  --jf:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --tp-grund:#171A20;--tp-flaeche:#1F232B;--tp-flaeche-2:#252A33;--tp-gold-weich:#2A2620;--tp-linie:#2E3440;--tp-linie-leise:#282D37;
+  --tp-tinte:#F1ECE2;--tp-tinte-2:#D3CDC1;--tp-leise:#B3AC9E;--tp-gold-text:#E0C27A;--tp-auf-gold:#171A20;--tp-gruen:#7CC79A;--tp-rot:#F2B8B8;
+  --tp-schatten:0 .0625rem .125rem rgba(8,10,14,.3),0 .25rem .75rem rgba(8,10,14,.25);--tp-schatten-hoch:0 .5rem 1.5rem rgba(8,10,14,.45);
+  --tp-fokus-farbe:#E0C27A;--v2-amber:#F0C48A;--v2-amber-weich:#3A2E1C;--v2-gruen-weich:#1F3328;--v2-rot-weich:#3A2224;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --tp-grund:#171A20;--tp-flaeche:#1F232B;--tp-flaeche-2:#252A33;--tp-gold-weich:#2A2620;--tp-linie:#2E3440;--tp-linie-leise:#282D37;
+  --tp-tinte:#F1ECE2;--tp-tinte-2:#D3CDC1;--tp-leise:#B3AC9E;--tp-gold-text:#E0C27A;--tp-auf-gold:#171A20;--tp-gruen:#7CC79A;--tp-rot:#F2B8B8;
+  --tp-schatten:0 .0625rem .125rem rgba(8,10,14,.3),0 .25rem .75rem rgba(8,10,14,.25);--tp-schatten-hoch:0 .5rem 1.5rem rgba(8,10,14,.45);
+  --tp-fokus-farbe:#E0C27A;--v2-amber:#F0C48A;--v2-amber-weich:#3A2E1C;--v2-gruen-weich:#1F3328;--v2-rot-weich:#3A2224;color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--tp-grund);color:var(--tp-tinte);font:var(--tp-fw-text) var(--tp-fs-text)/var(--tp-lh-text) var(--jf);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:.125rem solid var(--tp-fokus-farbe);outline-offset:.125rem}
+a{color:var(--tp-gold-text)}
+.leise{color:var(--tp-leise);font-size:var(--tp-fs-notiz);line-height:var(--tp-lh-notiz)}
+.zahl{font-size:var(--tp-fs-zahl);font-weight:var(--tp-fw-titel);font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;font-weight:var(--tp-fw-titel);line-height:var(--tp-lh-titel)}
+h1{font-size:1.5rem}h2{font-size:var(--tp-fs-titel)}h3{font-size:var(--tp-fs-untertitel)}
+p{margin:0}
+
+/* — bandeau maquette — */
+.mq{position:sticky;top:0;z-index:20;background:var(--tp-flaeche);border-bottom:1px solid var(--tp-linie);box-shadow:var(--tp-schatten)}
+.mq-in{max-width:90rem;margin:0 auto;padding:var(--tp-s2) var(--tp-rand);display:flex;flex-wrap:wrap;gap:var(--tp-s2);align-items:center}
+.mq-marke{font-size:var(--tp-fs-notiz);letter-spacing:.08em;text-transform:uppercase;color:var(--tp-gold-text);font-weight:var(--tp-fw-titel);margin-right:auto}
+.mq-reiter{display:flex;gap:var(--tp-s1);overflow-x:auto;width:100%;padding-bottom:var(--tp-s1);scrollbar-width:thin}
+.mq-reiter button{flex:none;border:1px solid var(--tp-linie);background:var(--tp-flaeche-2);border-radius:var(--tp-r-pille);padding:var(--tp-s1) var(--tp-s3);min-height:2.25rem;font-size:var(--tp-fs-notiz)}
+.mq-reiter button[aria-current="page"]{background:var(--tp-gold-weich);border-color:var(--tp-gold);color:var(--tp-gold-text);font-weight:var(--tp-fw-titel)}
+.schalter{border:1px solid var(--tp-linie);background:var(--tp-flaeche);border-radius:var(--tp-r-pille);padding:var(--tp-s1) var(--tp-s3);min-height:2.25rem;font-size:var(--tp-fs-notiz)}
+.kopie{background:var(--tp-gold-weich);color:var(--tp-gold-text);font-size:var(--tp-fs-notiz);text-align:center;padding:var(--tp-s1) var(--tp-rand);border-top:1px solid var(--tp-linie)}
+
+main{max-width:90rem;margin:0 auto;padding:var(--tp-s4) var(--tp-rand) var(--tp-s8)}
+.pfad{font-size:var(--tp-fs-notiz);color:var(--tp-leise);margin-bottom:var(--tp-s3)}
+.pfad b{color:var(--tp-tinte-2);font-weight:var(--tp-fw-mittel)}
+
+/* — cartes « comme l'app » — */
+.karte{background:var(--tp-flaeche);border:1px solid var(--tp-linie);border-radius:var(--tp-r-gross);box-shadow:var(--tp-schatten);padding:var(--tp-s4);position:relative}
+.karte + .karte,.stapel > * + *{margin-top:var(--tp-s3)}
+.raster > .karte{margin-top:0}
+.kopf{background:linear-gradient(135deg,var(--tp-flaeche),var(--tp-gold-weich));}
+.ueber{font-size:var(--tp-fs-notiz);letter-spacing:.08em;text-transform:uppercase;color:var(--tp-gold-text);font-weight:var(--tp-fw-titel);margin-bottom:var(--tp-s1)}
+.raster{display:grid;gap:var(--tp-s3)}
+@media (min-width:60rem){.r2{grid-template-columns:1fr 1fr}.r3{grid-template-columns:repeat(3,1fr)}.r-haupt{grid-template-columns:1.35fr 1fr}}
+.knopf{display:inline-flex;align-items:center;gap:var(--tp-s2);min-height:var(--tp-ziel);padding:0 var(--tp-s4);border-radius:var(--tp-r-pille);border:1px solid var(--tp-linie);background:var(--tp-flaeche);font-weight:var(--tp-fw-mittel)}
+.knopf.haupt{background:var(--tp-gold-text);color:var(--tp-auf-gold);border-color:var(--tp-gold-text)}
+.knopf.klein{min-height:2.25rem;padding:0 var(--tp-s3);font-size:var(--tp-fs-notiz)}
+.knopf[disabled]{opacity:.55;cursor:not-allowed}
+.reihe{display:flex;flex-wrap:wrap;gap:var(--tp-s2);align-items:center}
+.zeile{display:flex;justify-content:space-between;gap:var(--tp-s3);padding:var(--tp-s2) 0;border-top:1px solid var(--tp-linie-leise)}
+.zeile:first-child{border-top:0}
+.zeile > :last-child{text-align:right}
+.chip{display:inline-flex;align-items:center;gap:var(--tp-s1);border-radius:var(--tp-r-pille);padding:.125rem var(--tp-s2);font-size:var(--tp-fs-notiz);border:1px solid var(--tp-linie);background:var(--tp-flaeche-2);white-space:nowrap}
+.grau{opacity:.72}
+details{border-top:1px solid var(--tp-linie);margin-top:var(--tp-s3);padding-top:var(--tp-s2)}
+summary{cursor:pointer;min-height:var(--tp-ziel);display:flex;align-items:center;gap:var(--tp-s2);font-weight:var(--tp-fw-mittel);color:var(--tp-tinte-2)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:var(--tp-s2);border-top:1px solid var(--tp-linie-leise);vertical-align:top}
+th{font-size:var(--tp-fs-notiz);color:var(--tp-leise);font-weight:var(--tp-fw-mittel)}
+.tab-scroll{overflow-x:auto}
+
+/* — l'ajout V2 : badge masquable — */
+.neu{outline:1px dashed var(--tp-gold);outline-offset:.25rem;border-radius:var(--tp-r)}
+.neu-marke{position:absolute;top:-.6rem;right:var(--tp-s3);background:var(--tp-gold);color:#1C2027;font-size:.6875rem;font-weight:var(--tp-fw-titel);letter-spacing:.04em;border-radius:var(--tp-r-pille);padding:.0625rem var(--tp-s2);z-index:2}
+.inline-neu{position:static;display:inline-block;margin-left:var(--tp-s2);vertical-align:middle}
+html.ohne-v2 .neu{outline:0}
+html.ohne-v2 .neu-marke{display:none}
+.rel{position:relative}
+
+/* — le verdict — */
+.vd{display:inline-flex;align-items:center;gap:var(--tp-s1);border-radius:var(--tp-r-pille);padding:.125rem var(--tp-s2) .125rem .375rem;font-size:var(--tp-fs-notiz);font-weight:var(--tp-fw-mittel);border:1px solid;white-space:nowrap;background:none}
+.vd svg{width:.95rem;height:.95rem;flex:none}
+.vd.bereit{color:var(--tp-gruen);border-color:var(--tp-gruen);background:var(--v2-gruen-weich)}
+.vd.zu_bestaetigen{color:var(--v2-amber);border-color:var(--v2-amber);background:var(--v2-amber-weich)}
+.vd.nicht_moeglich{color:var(--tp-rot);border-color:var(--tp-rot);background:var(--v2-rot-weich)}
+.vd-id{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;color:var(--tp-leise)}
+.vblock{border:1px solid var(--tp-linie);border-radius:var(--tp-r);padding:var(--tp-s3);background:var(--tp-flaeche-2)}
+.vblock .grund{margin-top:var(--tp-s1)}
+.quellen{display:flex;flex-wrap:wrap;gap:var(--tp-s1);margin-top:var(--tp-s2)}
+.q-ok{color:var(--tp-gruen)}.q-nein{color:var(--v2-amber)}
+
+/* — Lage : une phrase, un chiffre, une action — */
+.lage-top{display:grid;gap:var(--tp-s3)}
+@media (min-width:60rem){.lage-top{grid-template-columns:1fr auto;align-items:end}}
+.lage-satz{font-size:1.75rem;font-weight:var(--tp-fw-titel);line-height:1.2}
+.glieder{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:var(--tp-s2);margin-top:var(--tp-s2)}
+.glied{border:1px solid var(--tp-linie);border-radius:var(--tp-r);padding:var(--tp-s2) var(--tp-s3);background:var(--tp-flaeche-2)}
+.glied b{display:block;font-variant-numeric:tabular-nums}
+.glied.lohn{opacity:.6}
+
+/* — Wochenplan — */
+.wp{min-width:44rem}
+.wp td,.wp th{border:1px solid var(--tp-linie-leise);font-size:var(--tp-fs-notiz)}
+.wp th{background:var(--tp-flaeche-2)}
+.slot{display:block;border-radius:var(--tp-r-klein);padding:.125rem var(--tp-s1);margin:.125rem 0;background:var(--tp-flaeche-2);border:1px solid var(--tp-linie)}
+.slot.offen{border-style:dashed;color:var(--tp-rot)}
+.pop{margin-top:var(--tp-s3)}
+
+/* — Planspiel : la nuit de la ville (comme l'app : la scène garde sa nuit) — */
+.stadt{position:relative;background:radial-gradient(ellipse at 50% 40%,#1A3142,var(--nacht) 70%);border-radius:var(--tp-r-gross);min-height:26rem;overflow:hidden;border:1px solid var(--tp-linie)}
+.stadt svg.boden{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.375rem;background:#13212CE6;border:1px solid var(--nacht-linie);color:var(--nacht-tinte);border-radius:var(--tp-r-klein);padding:.25rem .5rem;font-size:.75rem;white-space:nowrap}
+.pin small{display:block;color:#9FB3C1;font-size:.6875rem}
+.pin .ic{width:1.1rem;height:1.1rem;border-radius:.25rem;background:#E8DCC0;color:#1C2027;display:grid;place-items:center;font-weight:700;font-size:.6875rem}
+.vpin{position:absolute;transform:translate(-50%,-50%);border:0;padding:0;background:none}
+.vpin .vd{background:#13212CF2}
+.vpin .vd.bereit{color:#7CC79A;border-color:#7CC79A}.vpin .vd.zu_bestaetigen{color:#F0C48A;border-color:#F0C48A}.vpin .vd.nicht_moeglich{color:#F2B8B8;border-color:#F2B8B8}
+html.schicht-aus .vpin{display:none}
+.stadt-leiste{position:absolute;left:50%;bottom:var(--tp-s3);transform:translateX(-50%);display:flex;gap:var(--tp-s1);background:var(--tp-flaeche);border-radius:var(--tp-r-pille);padding:var(--tp-s1);box-shadow:var(--tp-schatten-hoch);max-width:calc(100% - 1.5rem);overflow-x:auto}
+.stadt-leiste span{padding:var(--tp-s1) var(--tp-s3);font-size:var(--tp-fs-notiz);white-space:nowrap;color:var(--tp-tinte-2)}
+.fiche-reiter{display:flex;flex-wrap:wrap;gap:var(--tp-s1);border-bottom:1px solid var(--tp-linie);margin:var(--tp-s3) 0}
+.fiche-reiter button{border:0;background:none;padding:var(--tp-s2) var(--tp-s2);min-height:var(--tp-ziel);color:var(--tp-tinte-2);border-bottom:.125rem solid transparent}
+.fiche-reiter button[aria-selected="true"]{color:var(--tp-tinte);font-weight:var(--tp-fw-titel);border-bottom-color:var(--tp-gold)}
+.ww{border:1px solid var(--tp-linie);border-radius:var(--tp-r);padding:var(--tp-s3);background:var(--tp-flaeche-2)}
+.ww + .ww{margin-top:var(--tp-s2)}
+
+/* — dossier — */
+.person{display:inline-flex;align-items:center;gap:var(--tp-s1);border:1px solid var(--tp-linie);border-radius:var(--tp-r-pille);padding:.125rem var(--tp-s2) .125rem .125rem;background:var(--tp-flaeche);font-size:var(--tp-fs-notiz)}
+.person i{font-style:normal;width:1.5rem;height:1.5rem;border-radius:50%;display:grid;place-items:center;background:var(--tp-gold-weich);color:var(--tp-gold-text);font-weight:var(--tp-fw-titel)}
+.person.fikt i{background:none;border:1px dashed var(--tp-gold)}
+.pfeil{color:var(--tp-leise)}
+.loest{border-left:.25rem solid var(--tp-gruen);padding-left:var(--tp-s3)}
+.fehlt{border-left:.25rem solid var(--tp-rot);padding-left:var(--tp-s3)}
+.offen-l{border-left:.25rem solid var(--v2-amber);padding-left:var(--tp-s3)}
+
+/* — variantes — */
+.var-wahl{display:flex;gap:var(--tp-s1);flex-wrap:wrap}
+.var-wahl button{border:1px solid var(--tp-linie);background:var(--tp-flaeche);border-radius:var(--tp-r-pille);min-height:var(--tp-ziel);padding:0 var(--tp-s4)}
+.var-wahl button[aria-pressed="true"]{background:var(--tp-gold-weich);border-color:var(--tp-gold);color:var(--tp-gold-text);font-weight:var(--tp-fw-titel)}
+.vgl-tisch{display:none}
+.vgl-karten{display:grid;gap:var(--tp-s3)}
+@media (min-width:60rem){.vgl-tisch{display:block}.vgl-karten{display:none}}
+.ng{color:var(--tp-leise);font-style:italic}
+
+/* — autonomie — */
+.stufen{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--tp-s1)}
+.stufe{border:1px solid var(--tp-linie);border-radius:var(--tp-r);padding:var(--tp-s2);font-size:var(--tp-fs-notiz);background:var(--tp-flaeche-2);min-height:4.5rem}
+.stufe b{display:block;font-size:var(--tp-fs-untertitel)}
+.stufe.an{background:var(--tp-gold-weich);border-color:var(--tp-gold)}
+@media (max-width:40rem){.stufen{grid-template-columns:1fr}.stufe{min-height:0;display:flex;gap:var(--tp-s2);align-items:center}.stufe b{display:inline}}
+.bereich{display:grid;grid-template-columns:1fr;gap:var(--tp-s2);padding:var(--tp-s3) 0;border-top:1px solid var(--tp-linie-leise)}
+@media (min-width:60rem){.bereich{grid-template-columns:14rem 1fr 1fr 1fr 9rem;align-items:center}}
+.bereich .n{font-variant-numeric:tabular-nums}
+.bereich .n b{font-size:var(--tp-fs-untertitel)}
+.bereich.aus{opacity:.65}
+.stop{border:1px solid var(--tp-rot);color:var(--tp-rot);background:none;border-radius:var(--tp-r-pille);min-height:var(--tp-ziel);padding:0 var(--tp-s4);font-weight:var(--tp-fw-mittel)}
+.stop[aria-pressed="true"]{background:var(--v2-rot-weich)}
+.kopf-z{display:none}
+@media (min-width:60rem){.kopf-tel{display:none}}
+@media (min-width:60rem){.kopf-z{display:grid;grid-template-columns:14rem 1fr 1fr 1fr 9rem;font-size:var(--tp-fs-notiz);color:var(--tp-leise)}}
+
+.toast{position:fixed;left:50%;bottom:var(--tp-s4);transform:translateX(-50%);background:var(--tp-tinte);color:var(--tp-grund);padding:var(--tp-s2) var(--tp-s4);border-radius:var(--tp-r-pille);font-size:var(--tp-fs-notiz);box-shadow:var(--tp-schatten-hoch);z-index:30;max-width:calc(100% - 2rem)}
+[hidden]{display:none!important}
+.ueberblick li{margin:var(--tp-s1) 0}
+.ueberblick button{border:0;background:none;color:var(--tp-gold-text);text-decoration:underline;padding:0}
+</style>
+</head>
+<body>
+<header class="mq" role="banner">
+  <div class="mq-in">
+    <span class="mq-marke">Maquette V2 · L3 · nur Ergänzungen</span>
+    <button class="schalter" id="v2Marken" aria-pressed="true">neu · V2 ausblenden</button>
+    <button class="schalter" id="thema" aria-pressed="false">Dunkel</button>
+    <nav class="mq-reiter" aria-label="Bildschirme der Maquette" id="reiter"></nav>
+  </div>
+  <div class="kopie">Kopie · nichts wird gespeichert, niemand wird benachrichtigt · alle Daten erfunden (A, B, C, X, Y …)</div>
+</header>
+<main id="haupt" tabindex="-1"></main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+"use strict";
+// ---------- Icônes (le statut n'est jamais porté par la seule couleur) ----------
+const IC = {
+  bereit: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.8 8.3l2.1 2.1 4.3-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  zu_bestaetigen: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.2v4.4M8 11.2v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  nicht_moeglich: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+};
+const WORT = { bereit: "bereit", zu_bestaetigen: "zu bestätigen", nicht_moeglich: "nicht möglich" };
+
+// ---------- Les verdicts : UNE source, le même id partout (kern/vertrag.js : hash(engagementId|segment|domaine)) ----------
+const V = {
+  "v2·a7c3": { id: "v2·a7c3", ort: "Baustelle A", schicht: "Mo 14.12. · 22–6 Uhr", team: "R + SI", std: 16, zustand: "zu_bestaetigen",
+    satz: "Die SI fehlt; Verstärkung E-A hat noch nicht zugesagt.",
+    quellen: { Wochenplan: "gelesen", Fahrzeuge: "gelesen", Unterkunft: "gelesen", Zusagen: "nicht gelesen" } },
+  "v2·b41e": { id: "v2·b41e", ort: "Baustelle B", schicht: "Mo 14.12. · 22–6 Uhr", team: "R + SI", std: 16, zustand: "nicht_moeglich",
+    satz: "SI abwesend und Fahrzeug V-B defekt: Team B (16 Std.) ist verhindert.",
+    quellen: { Wochenplan: "gelesen", Fahrzeuge: "gelesen", Unterkunft: "gelesen" } },
+  "v2·c90d": { id: "v2·c90d", ort: "Baustelle C (Anfrage)", schicht: "Mo 14.12. · 22–6 Uhr", team: "R + SI", std: 16, zustand: "zu_bestaetigen",
+    satz: "Ein Bett für die Nacht 15./16.12. fehlt noch.",
+    quellen: { Wochenplan: "gelesen", Fahrzeuge: "gelesen", Unterkunft: "gelesen" } },
+  "v2·d215": { id: "v2·d215", ort: "Baustelle D", schicht: "Di 15.12. · 6–14 Uhr", team: "R + SA", std: 16, zustand: "bereit",
+    satz: "Team vollständig, Fahrzeug und Bett belegt, alle Pflichtquellen gelesen.",
+    quellen: { Wochenplan: "gelesen", Fahrzeuge: "gelesen", Unterkunft: "gelesen" } },
+  "v2·e5b0": { id: "v2·e5b0", ort: "Baustelle E", schicht: "Di 15.12. · 22–6 Uhr", team: "R + SI", std: 16, zustand: "zu_bestaetigen",
+    satz: "Daten fehlen: Fahrzeuge nicht gelesen. Ohne sie gibt es kein „bereit“.",
+    quellen: { Wochenplan: "gelesen", Fahrzeuge: "nicht gelesen", Unterkunft: "gelesen" } },
+};
+const vchip = (v, mitId = true) => `<span class="vd ${v.zustand}">${IC[v.zustand]}${WORT[v.zustand]}</span>${mitId ? ` <span class="vd-id">${v.id}</span>` : ""}`;
+const vblock = (v, zus = "") => `<div class="vblock"><div class="reihe">${vchip(v)}<b>${v.ort}</b><span class="leise">${v.schicht} · ${v.team} · ${v.std} Std.</span></div>
+  <p class="grund">${v.satz}</p>
+  <div class="quellen">${Object.entries(v.quellen).map(([k, s]) => `<span class="chip ${s === "gelesen" ? "q-ok" : "q-nein"}">${k}: ${s}</span>`).join("")}</div>${zus}</div>`;
+const neu = (txt = "neu · V2") => `<span class="neu-marke">${txt}</span>`;
+const neuInline = () => `<span class="neu-marke inline-neu">neu · V2</span>`;
+
+// ---------- Écrans ----------
+const S = {};
+const NAV = [
+  ["ueberblick", "Überblick"], ["lage", "Lage"], ["wochenplan", "Wochenplan"], ["stadt", "Planspiel · Stadt"],
+  ["dossier", "Zwei Baustellen, ein Mitarbeiter"], ["varianten", "Varianten vergleichen"], ["krise", "Krise A · B · C"], ["selbst", "Selbstständigkeit"],
+];
+
+S.ueberblick = () => `
+<div class="pfad">Maquette · Überblick</div>
+<div class="karte kopf"><div class="ueber">Für die Chefin</div><h1>Was die V2 hinzufügt</h1>
+<p style="margin-top:.5rem">Jeder Bildschirm hier ist ein Bildschirm, den es <b>heute schon gibt</b>. Neu ist nur, was den goldenen Rahmen und die Marke <span class="neu-marke inline-neu" style="margin:0">neu · V2</span> trägt. Mit dem Knopf oben blendest du die Marken aus und siehst die Seite, wie sie später aussähe.</p></div>
+<div class="karte"><h2>Die sechs Bilder</h2><ol class="ueberblick">
+<li><button data-geh="lage">Lage</button>: oben ein Satz, eine Zahl, ein Knopf. Darunter, eingeklappt, alles was heute schon da ist. Dazu die Verdikte der Einsätze.</li>
+<li><button data-geh="wochenplan">Wochenplan</button>, <button data-geh="stadt">Planspiel · Stadt</button>: dasselbe Verdikt mit derselben Kennung wie in der Lage.</li>
+<li><button data-geh="dossier">Zwei Baustellen, ein Mitarbeiter</button>: geöffnet aus der Fiche der Baustelle, Reiter „Was wäre, wenn?“.</li>
+<li><button data-geh="varianten">Varianten vergleichen</button>: zwei oder drei Varianten, am Rechner und am Telefon. Kosten nur, wo die App einen Preis kennt.</li>
+<li><button data-geh="krise">Krise A · B · C</button>: zwei SI fehlen, ein Fahrzeug defekt, ein Bett fehlt. Das Bett bleibt „zu bestätigen“; Josan bucht nie selbst.</li>
+<li><button data-geh="selbst">Selbstständigkeit</button>: was losgeschickt wurde, was geantwortet hat, was mit Nachweis geschlossen ist, und ein Stopp je Bereich. Lohn und Lexoffice bleiben draußen.</li></ol></div>
+<div class="karte"><h2>Die drei Verdikte</h2><div class="stapel">
+<p>${vchip(V["v2·d215"], false)} nur wenn <b>jede</b> Pflichtquelle gelesen ist und nichts fehlt.</p>
+<p>${vchip(V["v2·a7c3"], false)} wenn eine Zusage, ein Bett oder eine Quelle noch fehlt. Der Grund steht immer in einem Satz daneben.</p>
+<p>${vchip(V["v2·b41e"], false)} wenn ein Pflicht-Posten mit dem, was es gibt, nicht besetzt werden kann. Ein fehlender Posten verhindert das ganze Team.</p>
+</div></div>`;
+
+S.lage = () => `
+<div class="pfad"><b>Cockpit</b> › Lage · KW 51 · Montag 14.12. abgeschlossen</div>
+<div class="karte neu rel">${neu()}
+  <div class="lage-top">
+    <div><div class="ueber">Lage · Montag 14.12.</div>
+      <p class="lage-satz">69 Std. noch zu klären</p>
+      <p class="leise" style="margin-top:.25rem"><b class="zahl" style="font-size:1.125rem;color:var(--tp-tinte)">211,5 von 280,5 Std.</b> bestätigt · 75,4 % · Durchführung geschätzt, Nachweis und Freigabe nicht gemessen</p></div>
+    <div><button class="knopf haupt" data-toast="Öffnet die 69 Std. Schicht für Schicht: Absagen, späte Antworten, Annullierungen getrennt.">Schichten prüfen</button></div>
+  </div>
+  <details><summary>Einsätze: 1 bereit · 3 zu bestätigen · 1 nicht möglich</summary>
+    <div class="stapel" style="margin-top:.5rem">${["v2·b41e", "v2·a7c3", "v2·c90d", "v2·e5b0", "v2·d215"].map((k) => vblock(V[k], `<div class="reihe" style="margin-top:.5rem"><button class="knopf klein" data-geh="wochenplan">Im Wochenplan</button><button class="knopf klein" data-geh="stadt">Auf der Baustelle</button></div>`)).join("")}</div>
+  </details>
+</div>
+<div class="karte" style="margin-top:1rem">
+  <div class="ueber">Heute schon in der Lage</div>
+  <details open><summary>Kette der Stunde · Jede beauftragte Stunde bis in die Bilanz</summary>
+    <div class="glieder">
+      <div class="glied"><span class="leise">1 · Beauftragt</span><b>280,5 Std.</b></div>
+      <div class="glied"><span class="leise">2 · Geplant</span><b>280,5 Std.</b></div>
+      <div class="glied"><span class="leise">3 · Bestätigt</span><b>211,5 Std.</b><span class="leise">hier hakt es</span></div>
+      <div class="glied"><span class="leise">4 · Durchgeführt</span><b class="ng">nicht gemessen</b></div>
+      <div class="glied"><span class="leise">5 · Nachgewiesen</span><b class="ng">nicht gemessen</b></div>
+      <div class="glied lohn"><span class="leise">6 · Freigegeben</span><b class="ng">nicht gemessen</b></div>
+      <div class="glied"><span class="leise">7 · Bilanz</span><b class="ng">nicht gemessen</b></div>
+    </div></details>
+  <details><summary>Glieder gegen Soll · Bedingungen · Ausnahmen · Totzeit</summary><p class="leise">Unverändert wie heute (Leitstand im Detail).</p></details>
+  <details><summary>Woher die Zahlen kommen</summary><p class="leise">Wochenplan gelesen 14.12. · Wochenplan KW 52 <b>nicht gelesen</b> · Zusagen gelesen.</p></details>
+</div>`;
+
+S.wochenplan = () => {
+  const zelle = (txt, offen) => `<span class="slot ${offen ? "offen" : ""}">${txt}</span>`;
+  const vz = (k) => `<button class="vpop" data-vd="${k}" style="border:0;background:none;padding:0;margin-top:.25rem">${vchip(V[k], false)}</button>`;
+  return `
+<div class="pfad"><b>Einsatzplanung</b> › Wochenplan · KW 51</div>
+<div class="karte"><div class="reihe" style="justify-content:space-between"><h2>Wochenplan KW 51</h2><span class="chip">14.12.–20.12.2026</span></div>
+<p class="leise" style="margin-top:.25rem">Wie heute. Neu ist nur das Verdikt unter jeder Schicht mit Pflicht-Team.</p>
+<div class="tab-scroll" style="margin-top:.75rem"><table class="wp"><thead><tr><th>Baustelle · Schicht</th><th>Mo 14.12.</th><th>Di 15.12.</th><th>Mi 16.12.</th><th>Do 17.12.</th></tr></thead><tbody>
+<tr><th>Baustelle A · 22–6 Uhr</th><td class="rel">${zelle("R · R-A")}${zelle("SI · offen", true)}<span class="neu" style="display:inline-block;padding:.125rem">${vz("v2·a7c3")}</span></td><td>${zelle("R · R-A")}${zelle("SI · S1")}</td><td></td><td></td></tr>
+<tr><th>Baustelle B · 22–6 Uhr</th><td>${zelle("R · R-B")}${zelle("SI · offen", true)}<span class="neu" style="display:inline-block;padding:.125rem">${vz("v2·b41e")}</span></td><td>${zelle("R · R-B")}${zelle("SI · S1")}</td><td></td><td></td></tr>
+<tr><th>Baustelle D · 6–14 Uhr</th><td></td><td>${zelle("R · R-D")}${zelle("SA · S3")}<span class="neu" style="display:inline-block;padding:.125rem">${vz("v2·d215")}</span></td><td>${zelle("R · R-D")}${zelle("SA · S3")}</td><td></td></tr>
+<tr><th>Baustelle E · 22–6 Uhr</th><td></td><td>${zelle("R · R-E")}${zelle("SI · S4")}<span class="neu" style="display:inline-block;padding:.125rem">${vz("v2·e5b0")}</span></td><td></td><td></td></tr>
+</tbody></table></div>
+<div id="wpPop" class="pop"></div>
+<p class="leise" style="margin-top:.5rem">Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.</p></div>`;
+};
+
+S.stadt = () => `
+<div class="pfad"><b>Mein Zwilling</b> › Planspiel · Dein Betrieb als Stadt</div>
+<div class="karte kopf"><div class="reihe" style="justify-content:space-between"><div><div class="ueber">Mein Zwilling · Planspiel</div><h2>Dein Betrieb als Stadt</h2><p class="leise">Du bist Geschäftsführung · aus deiner Anmeldung</p></div>
+<button class="schalter neu rel" id="schicht" aria-pressed="true" style="position:relative">Verdikte auf den Baustellen: an</button></div></div>
+<div class="raster r-haupt" style="margin-top:1rem">
+<div class="stadt" aria-label="Ausschnitt der Stadt, vereinfacht gezeichnet">
+  <svg class="boden" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g stroke="#2A4152" stroke-width="1" fill="none">${Array.from({ length: 14 }, (_, i) => `<path d="M${-100 + i * 60} 420 L${200 + i * 60} 0"/><path d="M${-100 + i * 60} 0 L${200 + i * 60} 420"/>`).join("")}</g>
+    <g fill="#1E3A4C">${Array.from({ length: 40 }, (_, i) => `<rect x="${(i * 97) % 580}" y="${(i * 53) % 400}" width="14" height="${8 + (i % 4) * 5}" opacity=".7"/>`).join("")}</g>
+    <path d="M60 330 L300 210 L540 330" stroke="#C9A44C" stroke-opacity=".45" stroke-width="3" fill="none"/>
+  </svg>
+  <div class="pin" style="left:50%;top:14%"><span class="ic">Z</span>Der Zwilling</div>
+  <div class="pin" style="left:27%;top:36%"><span class="ic">1</span><span>Beauftragt<small>280,5 Std.</small></span></div>
+  <div class="pin" style="left:72%;top:36%"><span class="ic">3</span><span>Bestätigt<small>211,5 Std. · hier hakt es</small></span></div>
+  <div class="pin" style="left:50%;top:44%"><span class="ic">M</span>Der Mitarbeiter</div>
+  <button class="pin" id="baustellePin" style="left:50%;top:62%;cursor:pointer"><span class="ic">B</span><span>Baustellen A · B · C<small>(erfunden)</small></span></button>
+  <button class="vpin" data-vd="v2·a7c3" style="left:27%;top:71%">${vchip(V["v2·a7c3"], false).replace("zu bestätigen", "A · zu bestätigen")}</button>
+  <button class="vpin" data-vd="v2·b41e" style="left:50%;top:81%">${vchip(V["v2·b41e"], false).replace("nicht möglich", "B · nicht möglich")}</button>
+  <button class="vpin" data-vd="v2·c90d" style="left:73%;top:71%">${vchip(V["v2·c90d"], false).replace("zu bestätigen", "C · zu bestätigen")}</button>
+  <div class="stadt-leiste"><span>Überblick</span><span>Was läuft?</span><span>Mein Platz</span><span>Was wäre, wenn?</span><span>Einstellen</span></div>
+</div>
+<div class="karte" id="fiche"></div>
+</div>
+<p class="leise" style="margin-top:.5rem">Die Stadt ist hier vereinfacht gezeichnet; in der App bleibt sie genau so, wie du sie freigegeben hast. Neu: die Verdikt-Schicht auf den Baustellen und zwei Einträge in „Was wäre, wenn?“.</p>`;
+
+const ficheTabs = { was: "Was ist das?", passiert: "Was passiert hier?", einstellen: "Einstellen", wenn: "Was wäre, wenn?" };
+let ficheTab = "was";
+function fiche() {
+  const el = document.getElementById("fiche"); if (!el) return;
+  let body = "";
+  if (ficheTab === "was") body = `<p>Hier arbeiten die Teams vor Ort: Schichten, Fahrzeuge, Betten.</p>
+    <div class="zeile"><span class="leise">Stand</span><b>Gebaut und in der App</b></div>
+    <div class="neu rel" style="margin-top:1rem;padding:.5rem">${neu()}<h3 style="margin-bottom:.5rem">Verdikte dieser Woche</h3><div class="stapel">${["v2·a7c3", "v2·b41e", "v2·c90d"].map((k) => vblock(V[k])).join("")}</div></div>`;
+  if (ficheTab === "passiert") body = `<p>3 Schichten diese Nacht · 2 Abwesenheiten gemeldet · 1 Fahrzeug in der Werkstatt.</p><p class="leise" style="margin-top:.5rem">Wie heute.</p>`;
+  if (ficheTab === "einstellen") body = `<p class="leise">Wie heute. Die V2 fügt hier nichts hinzu: Verdikte stellt man nicht ein, man liest sie.</p>`;
+  if (ficheTab === "wenn") body = `<div class="ww grau"><b>Lohn</b><p class="leise">Lohn bleibt außen: hier wird nichts eingestellt und nichts durchgespielt.</p></div>
+    <div class="ww grau"><b>Machbarkeit</b><p class="leise">Die Machbarkeit prüft und entscheidet ein Mensch in der App. Hier wird sie nicht durchgespielt.</p></div>
+    <div class="ww neu rel" style="margin-top:1rem">${neu()}<b>Zwei Baustellen, ein Mitarbeiter</b><p class="leise">A und B brauchen zur selben Zeit dieselbe Person. Auf einer Kopie durchspielen.</p><button class="knopf klein" data-geh="dossier" style="margin-top:.5rem">Durchspielen</button></div>
+    <div class="ww neu rel" style="margin-top:1rem">${neu()}<b>Krise A · B · C</b><p class="leise">Zwei SI fehlen, Fahrzeug defekt, ein Bett fehlt, neue Anfrage C.</p><button class="knopf klein" data-geh="krise" style="margin-top:.5rem">Durchspielen</button></div>`;
+  el.innerHTML = `<div class="ueber">Baustelle</div><div class="reihe" style="justify-content:space-between"><h2>Baustellen A · B · C</h2><span class="chip q-ok">läuft</span></div><p class="leise">(erfunden)</p>
+    <div class="fiche-reiter" role="tablist">${Object.entries(ficheTabs).map(([k, t]) => `<button role="tab" data-fiche="${k}" aria-selected="${k === ficheTab}">${t}</button>`).join("")}</div>${body}
+    <div class="reihe" style="margin-top:1rem;border-top:1px solid var(--tp-linie);padding-top:.75rem"><button class="knopf klein">Warum?</button><button class="knopf klein">Verlauf</button></div>`;
+}
+
+// ---------- Dossier 17.2 ----------
+let mitY = false, szen = "normal";
+S.dossier = () => `
+<div class="pfad"><b>Mein Zwilling</b> › Planspiel › Baustellen A · B · C › Was wäre, wenn? › <b>Zwei Baustellen, ein Mitarbeiter</b></div>
+<div class="karte kopf neu rel">${neu()}<div class="ueber">Was wäre, wenn? · auf einer Kopie</div><h1>Können A und B sich Mitarbeiter X teilen?</h1>
+<p class="leise" style="margin-top:.25rem">Montag 14.12., 22–6 Uhr · nur Personal geprüft · Fahrzeug und Bett kommen im nächsten Schritt</p></div>
+<div id="dossierInhalt"></div>`;
+function dossier() {
+  const el = document.getElementById("dossierInhalt"); if (!el) return;
+  const sonntag = szen === "sonntag", tausch = szen === "tausch", quelleWeg = szen === "quelle";
+  const tag = sonntag ? "So 13.12., 22–6 Uhr" : "Mo 14.12., 22–6 Uhr";
+  const bA = `<b>Baustelle ${tausch ? "B" : "A"}</b> · SI · ${tag} · Team R + SI · fest`;
+  const bB = `<b>Baustelle ${tausch ? "A" : "B"}</b> · SA · ${tag} · Team R + SA · fest`;
+  const ergebnis = quelleWeg
+    ? `<div class="offen-l"><p>${vchip({ zustand: "zu_bestaetigen", id: "" }, false)} <b>Daten fehlen: Abwesenheiten nicht gelesen.</b></p><p class="leise">Ohne diese Pflichtquelle zeigt Josan kein „bereit“ und keine Lücke. Erneut lesen, dann neu rechnen.</p></div>`
+    : mitY
+      ? `<div class="loest"><p><b>Die Verstärkung löst den fehlenden Posten.</b></p>
+         <p style="margin-top:.25rem"><span class="person fikt"><i>Y</i>Verstärkung Y (erfunden, nur SI)</span> <span class="pfeil">→</span> ${tausch ? "B" : "A"} · SI &nbsp; <span class="person"><i>X</i>Mitarbeiter X</span> <span class="pfeil">→</span> ${tausch ? "A" : "B"} · SA</p>
+         <table style="margin-top:.5rem"><tr><th></th><th>ohne Y</th><th>mit Y</th></tr>
+         <tr><td>Posten besetzt</td><td>1 von 2</td><td><b>2 von 2</b></td></tr>
+         <tr><td>Teams vollständig</td><td>1 von 2</td><td><b>2 von 2</b></td></tr>
+         <tr><td>Std. Dienst möglich</td><td>16 Std.</td><td><b>32 Std.</b></td></tr>
+         <tr><td>Kosten der Verstärkung</td><td>—</td><td class="ng">nicht gemessen</td></tr></table></div>
+         <div class="offen-l" style="margin-top:.75rem"><p>${vchip({ zustand: "zu_bestaetigen", id: "" }, false)} beide Teams: <b>Y hat nicht zugesagt, Fahrzeug und Bett noch nicht geprüft.</b></p><p class="leise">Darum noch kein „bereit“. Niemand wurde gefragt, niemand eingeteilt.</p></div>`
+      : `<div class="fehlt"><p><b>1 Posten fehlt: ${tausch ? "A" : "B"} · SA.</b> Damit ist das ganze Team ${tausch ? "A" : "B"} verhindert (16 Std.).</p>
+         <p class="leise" style="margin-top:.25rem">X kann nur an einem Ort sein. Einzeln geprüft sagt die App zweimal „machbar mit X“; zusammen geht es nur einmal.</p>
+         <p style="margin-top:.5rem">${vchip({ zustand: "nicht_moeglich", id: "" }, false)} Team ${tausch ? "A" : "B"} &nbsp; ${vchip({ zustand: "zu_bestaetigen", id: "" }, false)} Team ${tausch ? "B" : "A"} (Fahrzeug, Bett noch offen)</p></div>`;
+  el.innerHTML = `
+<div class="raster r2" style="margin-top:1rem">
+  <div class="karte"><h2>1 · Bedarf</h2><div class="stapel" style="margin-top:.5rem"><p>${bA}</p><p>${bB}</p></div>
+    <p class="leise" style="margin-top:.5rem">Geschützt: beide Einsätze sind fest. Josan verschiebt sie nicht.</p></div>
+  <div class="karte"><h2>2 · Wer kommt in Frage?</h2><div class="stapel" style="margin-top:.5rem">
+    <p><span class="person"><i>X</i>Mitarbeiter X (erfunden)</span> SI und SA · frei</p>
+    ${mitY ? `<p><span class="person fikt"><i>Y</i>Verstärkung Y (erfunden)</span> nur SI · nur auf der Kopie</p>` : ""}
+    <p class="leise">Andere: nicht frei oder ohne Qualifikation (Grund bleibt im Modul, kein Name).</p></div></div>
+</div>
+<div class="karte" style="margin-top:1rem"><h2>3 · Was einzeln gesagt wird, und was zusammen gilt</h2>
+  <table style="margin-top:.5rem"><tr><th>Prüfung</th><th>heute (einzeln je Baustelle)</th><th>zusammen (V2)</th></tr>
+  <tr><td>Baustelle ${tausch ? "B" : "A"} · SI</td><td>machbar mit X</td><td>${mitY ? "Y" : "X"}</td></tr>
+  <tr><td>Baustelle ${tausch ? "A" : "B"} · SA</td><td>machbar mit X</td><td>${mitY ? "X" : "<b>niemand frei</b>"}</td></tr></table></div>
+<div class="karte" style="margin-top:1rem"><h2>4 · Ergebnis</h2><div style="margin-top:.5rem">${ergebnis}</div>
+  <div class="reihe" style="margin-top:1rem">
+    <button class="knopf ${mitY ? "" : "haupt"}" id="yKnopf">${mitY ? "Verstärkung wieder entfernen" : "Verstärkung auf der Kopie hinzufügen"}</button></div></div>
+<div class="karte" style="margin-top:1rem"><h2>5 · Gegenproben</h2><p class="leise">Dasselbe Ergebnis muss halten.</p>
+  <div class="var-wahl" style="margin-top:.5rem">${[["normal", "Wie oben"], ["tausch", "Baustellen tauschen"], ["sonntag", "Sonntagabend"], ["quelle", "Eine Pflichtquelle fehlt"]].map(([k, t]) => `<button data-szen="${k}" aria-pressed="${szen === k}">${t}</button>`).join("")}</div>
+  <p class="leise" style="margin-top:.75rem">Kennung dieses Durchspielens: <span class="vd-id">v2·17d2·kopie</span> · erscheint gleich in Lage, Wochenplan und im Vergleich.</p></div>`;
+}
+
+// ---------- Variantes (L4) ----------
+const VAR = {
+  P0: { name: "P0 · A und B halten", std: "32 Std.", teams: "A: R-A + E-A · B: R-B + S1 · C: —", fz: "V-A / V-R / —", bett: "keins", vd: "zu_bestaetigen", grund: "E-A muss zusagen.",
+    kosten: [["Verstärkung E-A", null], ["Mietwagen", "entfällt"], ["Bett C", "entfällt"]] },
+  P1: { name: "P1 · C annehmen, günstigster bekannter Weg", std: "48 Std.", teams: "A: R-A + E-A · B: R-B + S1 · C: R-C + S2", fz: "V-A / V-R / V-L", bett: "1 Bett", vd: "zu_bestaetigen", grund: "E-A, V-L, Bett und Team C müssen zusagen.",
+    kosten: [["Verstärkung E-A", null], ["Mietwagen V-L", null], ["Bett C · 1 Nacht", 55]] },
+  P2: { name: "P2 · C annehmen, andere Verstärkung", std: "48 Std.", teams: "A: R-A + S1 · B: R-B + E-B · C: R-C + S2", fz: "V-A / V-R / V-L", bett: "1 Bett", vd: "zu_bestaetigen", grund: "E-B, V-L, Bett und Team C müssen zusagen.",
+    kosten: [["Verstärkung E-B", null], ["Mietwagen V-L", null], ["Bett C · 1 Nacht", 55]] },
+};
+let varAn = { P0: true, P1: true, P2: true };
+const euro = (n) => n === "entfällt" ? "entfällt" : n == null ? `<span class="ng">nicht gemessen</span>` : `${n} €`;
+const summe = (v) => { const zaehlt = v.kosten.filter((k) => k[1] !== "entfällt"); const bekannt = zaehlt.filter((k) => k[1] != null); const fehlt = zaehlt.length - bekannt.length;
+  return fehlt ? `<span class="ng">nicht gemessen</span><br><span class="leise">${fehlt} von ${zaehlt.length} Preisen fehlen</span>` : `${bekannt.reduce((s, k) => s + k[1], 0)} €`; };
+S.varianten = () => `
+<div class="pfad"><b>Digitaler Zwilling</b> › Zwilling-Steuerung › Vergleich</div>
+<div class="karte"><div class="ueber">Vergleich · heute schon da</div><h2>Variante A gegen Variante B</h2><p class="leise">Der Vergleich der App bleibt. Neu: bis zu drei Varianten nebeneinander, mit Verdikt und nur echten Preisen.</p></div>
+<div class="karte neu rel" style="margin-top:1rem">${neu()}
+  <div class="reihe" style="justify-content:space-between"><h2>Welche Varianten?</h2><span class="leise">mindestens 2</span></div>
+  <div class="var-wahl" style="margin-top:.5rem">${Object.keys(VAR).map((k) => `<button data-var="${k}" aria-pressed="${varAn[k]}">${k}</button>`).join("")}</div>
+  <div id="vglInhalt" style="margin-top:1rem"></div>
+  <p class="leise" style="margin-top:.75rem">Ein Preis steht hier nur, wenn die App ihn schon kennt (Bett: Preis pro Nacht aus Unterkunft). Für Verstärkung und Mietwagen gibt es in der App keinen Preis: „nicht gemessen“, nie geschätzt.</p>
+</div>`;
+function vergleich() {
+  const el = document.getElementById("vglInhalt"); if (!el) return;
+  const ks = Object.keys(VAR).filter((k) => varAn[k]);
+  const zeilen = [["Verdikt", (v) => `${vchip({ zustand: v.vd, id: "" }, false)}<br><span class="leise">${v.grund}</span>`], ["Std. möglich, wenn alles zusagt", (v) => v.std], ["Teams", (v) => v.teams], ["Fahrzeuge A / B / C", (v) => v.fz], ["Zusätzliches Bett", (v) => v.bett],
+    ...[0, 1, 2].map((i) => [`Kosten: ${VAR.P1.kosten[i][0].replace(/ E-[AB]| V-L| · 1 Nacht| C$/g, "")}`, (v) => euro(v.kosten[i][1])]), ["Kosten gesamt", summe]];
+  el.innerHTML = `<div class="vgl-tisch tab-scroll"><table><thead><tr><th></th>${ks.map((k) => `<th style="font-size:var(--tp-fs-untertitel);color:var(--tp-tinte)">${VAR[k].name}</th>`).join("")}</tr></thead>
+    <tbody>${zeilen.map(([t, f]) => `<tr><th>${t}</th>${ks.map((k) => `<td>${f(VAR[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    <div class="vgl-karten">${ks.map((k) => `<div class="karte"><h3>${VAR[k].name}</h3>${zeilen.map(([t, f]) => `<div class="zeile"><span class="leise">${t}</span><span>${f(VAR[k])}</span></div>`).join("")}</div>`).join("")}</div>`;
+}
+
+// ---------- Crise ch. 09 ----------
+let planWahl = "P1";
+S.krise = () => `
+<div class="pfad"><b>Mein Zwilling</b> › Planspiel › Baustellen A · B · C › Was wäre, wenn? › <b>Krise A · B · C</b></div>
+<div class="karte kopf neu rel">${neu()}<div class="ueber">Was wäre, wenn? · auf einer Kopie · Mo 14.12., 16:00</div>
+  <h1>A und B schützen. Für C fehlt ein Bett.</h1>
+  <p class="leise" style="margin-top:.25rem">Ein Fall, vier Ereignisse · Mo 14.12. 22 Uhr bis Di 15.12. 6 Uhr · je Team R + SI, unteilbar</p></div>
+<div class="raster r2" style="margin-top:1rem">
+  <div class="karte neu rel">${neu()}<h2>Was passiert ist</h2><div class="stapel" style="margin-top:.5rem">
+    <p class="fehlt">SI von Baustelle A abwesend</p><p class="fehlt">SI von Baustelle B abwesend</p>
+    <p class="fehlt">Fahrzeug V-B defekt</p><p class="offen-l">Anfrage C: 16 Std., 2 Betten für die Nacht 15./16.12., 1 sicher</p></div></div>
+  <div class="karte neu rel">${neu()}<h2>Was das bedeutet</h2><div class="stapel" style="margin-top:.5rem">
+    <div class="zeile"><span>Fest (A + B)</span><b>32 Std.</b></div><div class="zeile"><span>Mit C</span><b>48 Std.</b></div>
+    <div class="zeile"><span>Ohne Verstärkung höchstens</span><b>2 vollständige Teams</b></div>
+    <p class="leise">Drei R und zwei SI ergeben 5 Posten, aber nur 2 ganze Teams. Mindestens A oder B bleibt ohne Verstärkung offen.</p></div></div>
+</div>
+<div class="karte neu rel" style="margin-top:1rem">${neu()}<div class="reihe" style="justify-content:space-between"><h2>Drei Pläne</h2>
+  <div class="var-wahl">${["P0", "P1", "P2"].map((k) => `<button data-plan="${k}" aria-pressed="${planWahl === k}">${k}</button>`).join("")}</div></div>
+  <div id="planInhalt" style="margin-top:.75rem"></div></div>
+<div class="karte neu rel" style="margin-top:1rem">${neu()}<h2>Unterkunft C · Nacht 15./16.12.</h2>
+  <div class="offen-l" style="margin-top:.5rem"><p>${vchip(V["v2·c90d"])}</p><p style="margin-top:.25rem"><b>1 von 2 Betten belegt.</b> Für 1 Person fehlt 1 Nacht. In den eingetragenen Unterkünften ist kein Bett frei.</p></div>
+  <p style="margin-top:.75rem">Heute schon in Unterkunft: die Suche mit Ort und Daten.</p>
+  <div class="reihe" style="margin-top:.5rem"><button class="knopf" data-toast="Öffnet Booking in einem neuen Tab, Ort und Daten schon eingetragen. Josan bucht nicht.">Booking</button><button class="knopf" data-toast="Öffnet Airbnb in einem neuen Tab, Ort und Daten schon eingetragen. Josan bucht nicht.">Airbnb</button><button class="knopf klein" data-toast="Suchfiche kopiert: Ziel, Anreise, Abreise, Personen. Ohne Namen.">Suchfiche kopieren</button></div>
+  <p class="leise" style="margin-top:.5rem"><b>Josan bucht nie selbst.</b> Du buchst, trägst die Buchung in Unterkunft ein, dann wird das Verdikt neu gerechnet. Bis dahin bleibt es „zu bestätigen“.</p></div>`;
+const PLAN = {
+  P0: { satz: "A und B halten, C absagen.", a: "R-A + E-A", b: "R-B + S1", c: "—", fz: "V-A / V-R / —", std: "32 Std.", offen: ["E-A muss zusagen"] },
+  P1: { satz: "C annehmen, günstigster bekannter Weg.", a: "R-A + E-A", b: "R-B + S1", c: "R-C + S2", fz: "V-A / V-R / V-L", std: "48 Std.", offen: ["E-A muss zusagen", "Mietwagen V-L", "1 Bett C", "Team C bestätigen"] },
+  P2: { satz: "C annehmen, andere Verstärkung.", a: "R-A + S1", b: "R-B + E-B", c: "R-C + S2", fz: "V-A / V-R / V-L", std: "48 Std.", offen: ["E-B muss zusagen", "Mietwagen V-L", "1 Bett C", "Team C bestätigen"] },
+};
+function plan() {
+  const el = document.getElementById("planInhalt"); if (!el) return; const p = PLAN[planWahl];
+  el.innerHTML = `<p><b>${planWahl}</b> · ${p.satz} ${vchip({ zustand: "zu_bestaetigen", id: "" }, false)}</p>
+  <div class="raster r3" style="margin-top:.75rem"><div class="vblock"><b>Team A</b><p>${p.a}</p></div><div class="vblock"><b>Team B</b><p>${p.b}</p></div><div class="vblock"><b>Team C</b><p>${p.c}</p></div></div>
+  <div class="zeile" style="margin-top:.5rem"><span class="leise">Fahrzeuge A / B / C</span><span>${p.fz}</span></div>
+  <div class="zeile"><span class="leise">Std. möglich, wenn alles zusagt</span><b>${p.std}</b></div>
+  <div class="zeile"><span class="leise">Kosten</span><span class="ng">nicht gemessen · Bett 55 € aus Unterkunft, Rest ohne Preis in der App</span></div>
+  <div class="zeile"><span class="leise">Noch offen</span><span>${p.offen.join(" · ")}</span></div>
+  <div class="reihe" style="margin-top:.75rem"><button class="knopf klein" data-geh="varianten">P0, P1, P2 nebeneinander</button><button class="knopf klein" data-toast="Rückfall P0: A und B bleiben, alles von C fällt weg. Auf der Kopie.">Rückfall auf P0 zeigen</button></div>`;
+}
+
+// ---------- Autonomie 14.6–14.7 ----------
+const BER = [
+  { k: "planung", n: "Planung", stufe: 4, los: 10, antw: 6, zu: 4 },
+  { k: "terrain", n: "Mitarbeiter & Baustelle", stufe: 4, los: 7, antw: 5, zu: 3 },
+  { k: "leistung", n: "Leistungsnachweise", stufe: 3, los: 3, antw: 1, zu: 0 },
+  { k: "ressourcen", n: "Ressourcen", stufe: 4, los: 5, antw: 4, zu: 2 },
+  { k: "konformitaet", n: "Verwaltung & Nachweise", stufe: 3, los: 2, antw: 2, zu: 2 },
+  { k: "kommunikation", n: "Kommunikation", stufe: 4, los: 12, antw: 9, zu: 6 },
+  { k: "ablaeufe", n: "Abläufe & Netz", stufe: 2, los: 0, antw: 0, zu: 0 },
+];
+const gestoppt = {};
+S.selbst = () => `
+<div class="pfad"><b>Digitaler Zwilling</b> › Zwilling-Steuerung › Selbstständigkeit</div>
+<div class="karte"><div class="ueber">Selbstständigkeit · heute schon da</div><h2>Wie selbstständig arbeitet dein Zwilling?</h2>
+  <p class="leise" style="margin-top:.25rem">Ein Schritt genügt: wähle die Stufe und sag Ja. Lohn bleibt immer bei dir.</p>
+  <div class="stufen" style="margin-top:.75rem">${["Ich informiere", "Ich schlage vor", "Ich mache es nach deinem Ja", "Ich mache es selbst, du kannst widersprechen", "Ich passe auch meine Schwellen an"].map((s, i) => `<div class="stufe ${i === 3 ? "an" : ""}"><b>${i + 1}</b>${s}</div>`).join("")}</div>
+  <p style="margin-top:.75rem">661 Aktionen dürfen von allein laufen (eingestellt) · 104 bleiben bei dir: Lohn, Projekte, deine Zeilen</p></div>
+<div class="karte neu rel" style="margin-top:1rem">${neu()}<div class="ueber">Heute · 16.12. · was wirklich passiert ist</div>
+  <h2>Losgeschickt, beantwortet, mit Nachweis geschlossen</h2>
+  <p class="leise" style="margin-top:.25rem">Gezählt werden Fälle, nicht Versuche: eine zweite Erinnerung im selben Fall zählt nicht doppelt. Ein Stopp hält neue Starts an; was schon gesendet ist, bleibt nachprüfbar.</p>
+  <div class="kopf-z" style="margin-top:.75rem"><span>Bereich · Stufe</span><span>losgeschickt</span><span>beantwortet</span><span>mit Nachweis geschlossen</span><span></span></div>
+  <div id="bereiche"></div>
+  <div class="bereich aus"><div><b>Lohn</b><br><span class="leise">immer Stufe 1</span></div><div style="grid-column:span 3"><span class="chip">ausgeschlossen</span> Josan liest Lohn nicht, zählt nichts, schickt nichts.</div><div class="leise">kein Stopp nötig</div></div>
+  <div class="bereich aus"><div><b>Geld · Lexoffice</b><br><span class="leise">nie automatisch</span></div><div style="grid-column:span 3"><span class="chip">ausgeschlossen</span> Kraftstoff-Belege gehen nur nach deinem Ja an Lexoffice, auf jeder Stufe.</div><div class="leise">kein Stopp nötig</div></div>
+</div>`;
+function bereiche() {
+  const el = document.getElementById("bereiche"); if (!el) return;
+  el.innerHTML = BER.map((b) => { const s = gestoppt[b.k];
+    return `<div class="bereich ${s ? "aus" : ""}"><div><b>${b.n}</b><br><span class="leise">Stufe ${b.stufe}${s ? " · gestoppt" : ""}</span></div>
+    <div class="n"><span class="kopf-tel leise">losgeschickt </span><b>${b.los}</b> Fälle</div>
+    <div class="n"><span class="kopf-tel leise">beantwortet </span><b>${b.antw}</b> von ${b.los}</div>
+    <div class="n"><span class="kopf-tel leise">geschlossen mit Nachweis </span><b>${b.zu}</b> von ${b.los}</div>
+    <div><button class="stop" data-stop="${b.k}" aria-pressed="${!!s}">${s ? "Wieder starten" : "Stopp"}</button></div></div>`; }).join("");
+}
+
+// ---------- Montage ----------
+const nav = document.getElementById("reiter"), haupt = document.getElementById("haupt");
+let aktuell = "ueberblick";
+function zeigen(id, fokus) {
+  if (!S[id]) id = "ueberblick"; aktuell = id;
+  nav.innerHTML = NAV.map(([k, t]) => `<button data-geh="${k}" ${k === id ? 'aria-current="page"' : ""}>${t}</button>`).join("");
+  haupt.innerHTML = S[id](); fiche(); dossier(); vergleich(); plan(); bereiche();
+  if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id);
+  if (fokus) { haupt.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+}
+let toastT;
+function toast(t) { const el = document.getElementById("toast"); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (el.hidden = true), 3200); }
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.geh) return zeigen(b.dataset.geh, true);
+  if (b.dataset.toast) return toast(b.dataset.toast);
+  if (b.dataset.fiche) { ficheTab = b.dataset.fiche; return fiche(); }
+  if (b.id === "baustellePin") { ficheTab = "was"; fiche(); return document.getElementById("fiche").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+  if (b.classList.contains("vpin")) { ficheTab = "was"; fiche(); return toast(`${V[b.dataset.vd].ort}: ${V[b.dataset.vd].satz}`); }
+  if (b.classList.contains("vpop")) { const v = V[b.dataset.vd]; document.getElementById("wpPop").innerHTML = `<div class="neu rel" style="padding:.25rem">${neu()}${vblock(v, `<div class="reihe" style="margin-top:.5rem"><button class="knopf klein" data-geh="lage">In der Lage</button><button class="knopf klein" data-geh="stadt">Auf der Baustelle</button></div>`)}</div>`; return; }
+  if (b.id === "schicht") { const an = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", an); b.textContent = `Verdikte auf den Baustellen: ${an ? "an" : "aus"}`; document.documentElement.classList.toggle("schicht-aus", !an); return; }
+  if (b.id === "yKnopf") { mitY = !mitY; return dossier(); }
+  if (b.dataset.szen) { szen = b.dataset.szen; return dossier(); }
+  if (b.dataset.var) { const k = b.dataset.var; const n = Object.values(varAn).filter(Boolean).length; if (varAn[k] && n <= 2) return toast("Mindestens zwei Varianten."); varAn[k] = !varAn[k]; b.setAttribute("aria-pressed", varAn[k]); return vergleich(); }
+  if (b.dataset.plan) { planWahl = b.dataset.plan; document.querySelectorAll("[data-plan]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.plan === planWahl)); return plan(); }
+  if (b.dataset.stop) { const k = b.dataset.stop; gestoppt[k] = !gestoppt[k]; bereiche(); return toast(gestoppt[k] ? "Gestoppt (auf der Kopie): keine neuen Starts in diesem Bereich. Gesendetes bleibt nachprüfbar." : "Wieder gestartet (auf der Kopie)."); }
+  if (b.id === "v2Marken") { const aus = document.documentElement.classList.toggle("ohne-v2"); b.setAttribute("aria-pressed", !aus); b.textContent = aus ? "neu · V2 einblenden" : "neu · V2 ausblenden"; return; }
+  if (b.id === "thema") { const d = document.documentElement.dataset.theme !== "dark"; document.documentElement.dataset.theme = d ? "dark" : "light"; b.setAttribute("aria-pressed", d); b.textContent = d ? "Hell" : "Dunkel"; }
+});
+const q = new URLSearchParams(location.search);
+if (q.get("thema") === "dunkel") { document.documentElement.dataset.theme = "dark"; const t = document.getElementById("thema"); t.textContent = "Hell"; t.setAttribute("aria-pressed", "true"); }
+if (q.get("v2") === "aus") document.getElementById("v2Marken").click();
+window.addEventListener("hashchange", () => zeigen(location.hash.slice(1), true));
+zeigen(location.hash.slice(1) || "ueberblick");
+})();
+</script>
+</body>
+</html>
