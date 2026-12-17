@@ -2,5 +2,6 @@
 // (lauf.js, import dynamique, seulement quand une clé vernetzung:wirkung_<domaine>_1217 est AN) : un domaine de plus
 // n'ajoute aucun fichier au build (plafond de 140 assets).
 import * as verw from "./verw.js";
+import * as plan from "./plan.js";   // V6.plan (clé vernetzung:wirkung_plan_1217)
 
-export const DOMAENE = Object.freeze({ verw });
+export const DOMAENE = Object.freeze({ verw, plan });

@@ -486,3 +486,16 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - Les 32 autres pas « verw » sans geste appartiennent à des Abläufe qui n'ont aucun Regler à brancher : automatismes serveur de D5 (sauvegardes, purges, diagnose, Fristen-Takt…), plus `D4.dateien.baustelleArchiv` et `D4.rueckgaengig.schichtAvis`. Ils sont prévus pour les lots V8 (Lücken), pas pour V6.
 - **Bilan V6.verw** : V6.verw.1, 2 et 3 (25, 25 et 24 Abläufe selon `VERNETZUNG-ZUORDNUNG.json`, 74 en tout), soit 180 gestes et 37 déclencheurs, tous sous `vernetzung:wirkung_verw_1217` (AUS).
 - **Bancs** : `wirkung-verw-3c.test.js` 2 ; 3a 6 ; 1a passe à 180 gestes et 37 déclencheurs ; `src/lib/vernetzung`, `src/lib/autopilot` et `src/modules/verwaltung` : 1 958/1 958 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 57,2 kB), `dist/` factice.
+
+## LOT 20 · V6.plan.1 — domaine plan (1/6) : Abwesenheiten et plan de la semaine (25 Abläufe D1)
+
+- **Nouveau domaine** : `src/lib/vernetzung/wirkung/plan.js`, chargé sous `vernetzung:wirkung_plan_1217` (avec la maîtresse et `vernetzung:ausfuehrer_1217`). Il est déclaré dans `wirkung/index.js` (`DOMAENE.plan`) et `lauf.js` (`LADER.plan`), dans le même morceau `wirkung` : aucun fichier de plus au build. Clé AUS : rien n'est chargé, même avec verw AN (banc).
+- **41 pas, 41 gestes, tous à 1 avec leur raison ; aucun déclencheur, aucun exécuteur.** Pourquoi rien au-dessus de 1 :
+  - le plan de la semaine vit dans l'état de la fenêtre (`src/legacy/App.jsx` : PlanEdit, renderKasten, FinanzenView). La règle de V6.verw.1d tient : ce que l'écran garde dans sa fenêtre n'est jamais écrit depuis le Zwilling (et App.jsx ne reçoit aucune ligne) ;
+  - décisions humaines : absence, Antrag, Urlaubsänderung, Gesprächstermin, ArbZG-Ausnahme, Erlös et Rechnung (Chefin) ;
+  - gestes du Mitarbeiter lui-même : nachreichen, zurückziehen, bestätigen, beantragen ;
+  - Ist-Zeiten bestätigen touche les heures et la paie : rien n'est écrit (V11 : déclencheurs seulement, jamais un calcul) ;
+  - automatismes déjà en place : Wächter des AU, suites d'une décision (Urlaub verbuchen, benachrichtigen), Plan-Folgen ;
+  - Josan-Assistent : un humain demande et confirme (AssistentFrage.jsx non touché).
+- **Choix** : les dissections D1 n'ont pas de champs d'autonomie (« aucun niveau lu ») ; aucune règle sûre ne s'en déduit. Les ids sont `pl.<Ablauf sans D1>.<pas>`, uniques même quand un pas revient (`planFolgenAbleiten` dans ersterStart et excelImport).
+- **Bancs** : `wirkung-plan-1.test.js` 2 (la clé ; couverture exacte des 25 Abläufe de V6.plan.1 contre `VERNETZUNG-ZUORDNUNG.json` et `KATALOG.json`) ; `src/lib/vernetzung`, `src/lib/autopilot`, `src/modules/verwaltung` et `src/modules/abwesenheit` : 2 429/2 429 en UTC ; en Europe/Berlin, 2 428 plus un rouge de charge (`kontoview-team-rollen-laedt-1207`, cache de 60 s, OOM pendant le passage), vert seul (7/7). Build : 139 (`wirkung` : 62,2 kB), `dist/` factice.

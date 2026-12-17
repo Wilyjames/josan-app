@@ -39,6 +39,7 @@ export function laufQuellen() {
 const domaeneLaden = (d) => () => import("./wirkung/index.js").then((m) => m.DOMAENE[d]);
 const LADER = Object.freeze({
   verw: domaeneLaden("verw"),
+  plan: domaeneLaden("plan"),   // V6.plan
 });
 const geladen = new Set();
 /** Charge les fichiers des domaines allumés (une fois chacun). → la liste des domaines chargés. */
