@@ -1,6 +1,6 @@
 # État de la fenêtre B (SESSION B, colonne B, lots B5+) — mis à jour toutes les 10 min
 
-**Mise à jour** : 17.12.2026, 12:45 UTC.
+**Mise à jour** : 17.12.2026, 12:47 UTC.
 **Branches** : `reprise/ablaeufe-katalog-1217` (lots 36 à 50 ; dernier 092f333f3d = état ; LOT 50 = ef72c8b123) et `reprise/b51-auto-max-1217` (LOT 51, partie de origin/reprise/pose-1217-i @ f0f94a710b, qui contient les lots jusqu'au 49 mais PAS le LOT 50). Dernier lot poussé : `ef72c8b123` (LOT 50, V9b komm). ls-remote = local : OUI.
 
 ## Lots faits (V6.reprise : le plafond = ce que le code permet)
@@ -25,9 +25,11 @@
 V6.reprise est TERMINÉE pour les 10 domaines. Vernetzung : 253/253 tests en UTC et en Berlin. Build factice : 139 assets, reel 0.
 Le détail de chaque lot est dans docs/stand-1217/B.md ; les comptes et les bancs dans docs/schalter/vernetzung-wirkung-1217.md.
 
-## Lot en cours : aucun ; LOT 51 poussé (104db61896, branche reprise/b51-auto-max-1217)
-Prochaine étape : V9b ln et projekte, sur reprise/ablaeufe-katalog-1217 (pas OBJEKT : ln 14, projekte 9), puis C5.
-Après la pose du LOT 50 : `node scripts/vernetzung/auto-max-bauen.mjs --deckel` sur la branche de pose, puis rejouer 202000.
+## Lot en cours : LOT 51b (décisions de la coordination), sur reprise/b51-auto-max-1217 ; NON COMMITÉ (sauf le merge)
+- FAIT : merge du LOT 50 (9d34fd6898) ; `auto-max-bauen.mjs --deckel` (komm 24/7/8/13 ; 168 posés) ; 202000 régénérée.
+- FAIT, non commité : `supabase/migrations/20261217202100_auto_max_katalog.sql` et son inverse (catalogue du Zwilling hors paie = grenze, Projekte et Leitung comprises, même clé, sauvegarde `zwilling_auto_max_katalog_vorher`) ; générateur étendu ; banc pglite étendu ; notes « décision du 17.12 » dans autopilot-1214-pglite (aucun test retiré) ; fiche et ETAT-CIBLE.
+- EN COURS : bancs pglite en arrière-plan. Puis : B.md, commit, push, message « B LOT 51b PRÊT ».
+Ensuite : V9b ln et projekte (LOT 52) sur reprise/ablaeufe-katalog-1217, puis C5.
 
 ## Ensuite
 - (V9a faite, LOT 47.) V9b : brouillon structuré (objet JSON validé par la porte), sous une clé AUS ; les pas « OBJEKT » (res, komm, ln, projekte) montent à 3 ou 4 selon leur rückweg.
