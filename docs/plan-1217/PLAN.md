@@ -146,3 +146,15 @@ Ce fichier est mis à jour par la coordination à chaque lot (colonne « Fait »
 - Aucune clé nouvelle (lager_zuordnen et wirkung_verw déjà AN).
 - Recadrage B (06:05 UTC) : plafond = ce que le code permet ; 1 seulement pour impossibilité technique (App.jsx) ou légale (Art. 9, signature, fait physique) ; reprise V6 des domaines faits.
 - En file pour 1217-d : B lots 20–29 (plan, terrain, res, komm, netz.1, geld, ln, projekte, notation ; à reprendre sous la nouvelle règle), C14 ①② (+③ en cours), C8 lots 3–4 + 200800 (ids moteur en prod) + 200900 ; après pose : jumeau_nr_filter_setzen(true).
+
+### HOTFIX Mein Zwilling (17.12, ~07:50 Berlin) — en prod
+- Import signaleAn/meinZwillingSignale perdu à la fusion 14128992a7 (16.12) → ReferenceError pour tous depuis 94828dd43d. 2a76e1a9ce sur 26edd8875c (index-VEI0TXWZ.js). Bancs navigateur 32/16/18 verts. Trouvé par V2.
+
+### Pose 1217-d (17.12, ~08:45 Berlin) — en prod
+- Front prod : pose-1216-e @ 4bd7ed7b43 (index-B6vqBCjv.js) : C14 ①②③ (+ C15 profil principal, 410100 rejouable), C8 lots 3–5 + pose-d (535 Abläufe, 18 ids moteur, 201000/201100), B lots 20–34 (V6 plan…notation, netz.2–3, frist.einheit, autonomieMelden, V7 ereignis, V8 socle), hotfix Mein Zwilling.
+- Tests : fichiers touchés UTC + Berlin verts sauf m02-rekonstruktion (126 écarts préexistants → C17) ; banc sécurité Planspiel 8/8 UTC + Berlin ; build 139, 0 hôte prod.
+- Migrations prod : 120600, 120700, 200700, 200800, 200900, 201000, 201100, 410000, 410100, 410200. Comptage ids longs avant 58/9 → après 0 (75 et 9 en forme moteur). Catalogue prod 1 604 lignes / 616 Abläufe ; 226 lignes de 91 Abläufe absents du code laissées (décision de la Chefin).
+- jumeau_nr_filter_setzen(true) en prod : 36 fonctions (c14roh compris), 2e appel 0.
+- Clés AN prod + staging : sicherheit:f2b_nur_service_1217, sicherheit:krank_datum_1217, sicherheit:eine_hand_beweis_1217.
+- Restent AUS : vernetzung:ereignis_1217, luecken_*, wirkung_<9 domaines>, frist_einheit, autonomie_beleg (en attente de V6.reprise).
+- En cours : B V6.reprise (plafonds = ce que le code permet) ; C16–C18 ; V2 : 43 rouges.
