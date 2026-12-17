@@ -29,6 +29,7 @@
 - **V6.verw.3b** (`verwVerwaltungKonten.js`) : Urlaub, Schulung, Kosten, Medizinisch et PSA, soit 9 Abläufe, 35 gestes et 2 déclencheurs. Jusqu'au niveau 4 : commande PSA « offen » sous le Mindestbestand (Rückgängig tant qu'elle est « offen »). Après le Ja : retour au stock d'une remise stornée (seulement avec `psa:ausgabe_storno_bestand_1201`). Argent, congés, Art. 9, faits physiques et signatures : 1.
 - **V6.verw.3c** (`verwVerwaltungRest.js`) : sept derniers Abläufe (Sicherheitsrisiko, Kundenstamm, Austritt, Richtigstellen, Sperrregel, Schreibrechte, Vorschau-Horizont), 7 gestes tous à 1, sans déclencheur. V6.verw est complet : 180 gestes et 37 déclencheurs ; un banc vérifie que chaque pas du domaine a son geste.
 - **V6.plan.1** (`plan.js`, clé `vernetzung:wirkung_plan_1217`) : premier sous-lot du domaine plan, soit 25 Abläufe D1 (Abwesenheiten, plan de la semaine), 41 gestes tous à 1 avec leur raison, sans déclencheur. Le plan vit dans la fenêtre (App.jsx) et n'est jamais écrit d'ici ; les décisions, les gestes du Mitarbeiter, les heures et l'argent restent humains.
+- **V6.plan.2** (`plan.js`) : 25 Abläufe D1 de plus (Kasten, Kontingent, Kostenmodell, Kraftstoff, LN, Portail du Mitarbeiter), 59 gestes tous à 1, sans déclencheur : écran du plan (App.jsx), gestes du Mitarbeiter lui-même, LN, argent.
 
 **Retour en arrière** :
 - clé du domaine absente → son fichier n'est pas chargé, rien n'est lu ;

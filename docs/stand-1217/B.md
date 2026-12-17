@@ -499,3 +499,15 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - Josan-Assistent : un humain demande et confirme (AssistentFrage.jsx non touché).
 - **Choix** : les dissections D1 n'ont pas de champs d'autonomie (« aucun niveau lu ») ; aucune règle sûre ne s'en déduit. Les ids sont `pl.<Ablauf sans D1>.<pas>`, uniques même quand un pas revient (`planFolgenAbleiten` dans ersterStart et excelImport).
 - **Bancs** : `wirkung-plan-1.test.js` 2 (la clé ; couverture exacte des 25 Abläufe de V6.plan.1 contre `VERNETZUNG-ZUORDNUNG.json` et `KATALOG.json`) ; `src/lib/vernetzung`, `src/lib/autopilot`, `src/modules/verwaltung` et `src/modules/abwesenheit` : 2 429/2 429 en UTC ; en Europe/Berlin, 2 428 plus un rouge de charge (`kontoview-team-rollen-laedt-1207`, cache de 60 s, OOM pendant le passage), vert seul (7/7). Build : 139 (`wirkung` : 62,2 kB), `dist/` factice.
+
+## LOT 21 · V6.plan.2 — domaine plan (2/6) : Kasten, Kontingent, Kostenmodell, Kraftstoff, LN, Portail du Mitarbeiter (25 Abläufe D1)
+
+- **Fichier** : `src/lib/vernetzung/wirkung/plan.js` (même clé, même morceau). 60 pas, **59 gestes** : `app.schichtZelleSetzen` figure deux fois dans `D1.app.kontingentFreigabe` au catalogue, un seul geste le couvre.
+- **Tout à 1, raison dite ; aucun déclencheur, aucun exécuteur.** 59 des 60 pas sont dans `src/legacy/App.jsx`, le dernier dans la Koordination :
+  - écran du plan, du Kraftstoff et des Finanzen : état de la fenêtre, jamais écrit d'ici ;
+  - Portail du Mitarbeiter (Anträge, Krank, Chat Dispo, Fahrgemeinschaft, Fahrzeug, Material, Nachweise, Profil, Schicht aus der Glocke, Urlaub, Verfügbarkeit) : ce sont ses propres gestes (30 pas) ;
+  - Leistungsnachweis (Dossier, Lesemodus) : un humain le prüft et le führt ;
+  - Kostenmodell et Marge-Ziel : la Chefin ; paramètres du Kraftstoff, Vertrags-Kontingent : un humain ;
+  - Krankmeldung bestätigen : un humain ; Josan im Plan : un humain demande et confirme ;
+  - laufende Woche et Plan-Folgen : déjà automatiques.
+- **Bancs** : `wirkung-plan-1.test.js` couvre maintenant V6.plan.1 et .2 : 100 gestes, 50 Abläufe, couverture exacte ; `src/lib/vernetzung` 182/182 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 67,2 kB), `dist/` factice.
