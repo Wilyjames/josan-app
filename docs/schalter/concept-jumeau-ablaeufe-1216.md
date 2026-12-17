@@ -49,6 +49,10 @@ l'id du code, et `nrMax` / `jumeauKatalogSchritte` / `jumeauVerlauf` reconnaisse
 Banc : `src/lib/zwilling/__tests__/motor-id-1217.test.js`.
 **En prod** (400000 appliquée le 17.12 ~01h, clé AN) : `20261217200800` fait passer les données serveur aux ids moteur — les
 58 lignes de `jumeau_katalog_1216`, les 9 renvois de `signale_v2_plan.ablauf` (aufgabe_*, todo_*, bericht_gemeldet,
-kraftstoff_nachricht, tankbeleg_doppelt) et toute autre colonne qui en porterait (hors paie, journaux, app_state) ; idempotente,
-inverse fournie. Comptage lecture seule avant/après : `scripts/adapt-jumeau-1216/ids-lang-zaehlen.sql`.
+kraftstoff_nachricht, tankbeleg_doppelt) et les niveaux du moteur `netz_motor_stufen.element` (seul écrivain sans borne à 40 :
+netz_motor_stufe_setzen) — LISTE EXPLICITE (lot 5b : la recherche générique faisait 57014 sur `sicherung_tabellen` en prod),
+UPDATE par égalité / clé primaire, jamais de regex ; sauvegardes, journaux, app_state et paie jamais lus ni réécrits. Les autres
+colonnes d'Ablauf refusent un id de plus de 40 caractères à l'écriture (zwilling_regler_soll, zwilling_frist, netz_schutz_klassen,
+netz_eskalation_*, netz_motor_vorgaenge…). Idempotente, inverse fournie. Comptage lecture seule avant/après, MÊME liste :
+`scripts/adapt-jumeau-1216/ids-lang-zaehlen.sql`.
 Banc : `src/lib/zwilling/__tests__/jumeau-motor-ids-1217-pglite.test.js` (part de l'état prod).

@@ -1,34 +1,38 @@
 -- =============================================================================
 -- 20261217200800 · REPRISE 17.12.2026 (C8) — les 8 ids d'Ablauf de plus de 40 caractères, EN PROD : 20261216400000 y est
 -- appliquée depuis le 17.12 ~01h (jumeau_katalog_1216 : 58 lignes sur ces 8 ids) et concept:jumeau_ablaeufe_1216 y est AN.
--- Le client (katalogTor, C8 lot 4) lit désormais l'id MOTEUR (src/lib/zwilling/motorId1217.js : 31 caractères + « _ » +
--- FNV-1a, 40 caractères) ; cette migration fait passer les données serveur au même id, pour que client et serveur concordent.
+-- Le client (katalogTor, C8 lot 4) lit l'id MOTEUR (src/lib/zwilling/motorId1217.js : 31 caractères + « _ » + FNV-1a,
+-- 40 caractères) ; cette migration fait passer les données serveur au même id, pour que client et serveur concordent.
 --
--- Ce qu'elle réécrit : dans chaque colonne text / varchar / jsonb / text[] des tables de public, chaque occurrence EXACTE d'un des
--- 8 ids (bornée par un caractère hors [a-z0-9_] : « id », « id#3 », « funktion_folge:id:… », « ablauf_fristgerecht:id ») —
--- jumeau_katalog_1216.ablauf_id, signale_v2_plan.ablauf (3 lignes), et toute autre table qui en porterait (réglages, ancres,
--- Fristen, Stufen, moteur…). Seules les lignes qui contiennent un id long sont touchées.
--- Ce qu'elle laisse : la paie (lohn*, jamais lue) ; les journaux (*_verlauf, *_journal, *_spur, *_anpassung, *_log, *_audit :
--- la trace d'hier reste telle quelle) ; app_state (l'état client : à compter, lecture seule, scripts/adapt-jumeau-1216/ids-lang-zaehlen.sql).
--- Une table qui refuse elle-même la réécriture (déclencheur ou contrainte : ex. netz_schutz_klassen, « Art und Element sind
--- unveränderlich ») est laissée telle quelle, avec une notice ; ids-lang-zaehlen.sql la compte (à revoir à la main).
--- Idempotente : rejouée, aucune ligne réécrivable ne contient plus d'id long → rien. Aucun DELETE, aucun schéma changé.
--- Inverse : supabase/rollback/20261217200800_jumeau_motor_ids_inverse.sql (rend les ids longs ; une colonne bornée à 40 garde l'id
--- moteur, signalé).
+-- LA LISTE EXPLICITE (revue C8 lot 5b, 17.12 : plus aucune recherche générique ; chaque UPDATE vise ses lignes par égalité) :
+--   ① jumeau_katalog_1216.ablauf_id — écrite par la seule migration 20261216400000 (aucune fonction n'y écrit) ; clé (ablauf_id, nr).
+--   ② signale_v2_plan.ablauf (« id#nr ») — écrite par la seule migration 20261216300000 (aucune fonction n'y écrit) ; égalité
+--      sur l'une des 40 valeurs « id#1 » … « id#40 » (et « id » seul).
+--   ③ netz_motor_stufen.element (art « ablauf » : « id » ; art « schritt » : « id#nr ») — écrite par netz_motor_stufe_setzen
+--      (gestes de la Steuerung : netz_steuerung_anwenden / _zurueck, netz_stufe3_vorschlag), qui accepte tout élément
+--      ^[A-Za-z0-9_:#./-]{2,160}$ SANS regarder le catalogue : un client d'avant C8 lot 4 a pu y écrire un id long. Clé
+--      (art, element, aktion) : égalité, par la clé primaire. Une ligne dont la forme moteur existe déjà (même art, aktion) n'est
+--      PAS touchée (notice) : c'est la plus récente qui vaut, rien n'est supprimé.
+-- Ce qui n'est PAS dans la liste, et pourquoi (le code qui écrit refuse un id de plus de 40 caractères, ou n'écrit pas d'Ablauf) :
+--   zwilling_regler_soll.objektiv (zwilling_regler_soll_setzen : ^ablauf_fristgerecht:[a-z0-9_]{2,40}$),
+--   zwilling_frist.element (zwilling_frist_setzen, frist_eine_1216_aus_reglage : {2,40}#[1-8]),
+--   netz_schutz_klassen.element (netz_schutz_einstufen : exige un modèle vivant dans tagesbericht_ablaeufe, id {2,40}),
+--   netz_eskalation_*, netz_schritt_steuerung_versionen, netz_motor_vorgaenge / _aktionen, n3_ereignis_start,
+--   tagesbericht_netz_vorschlaege (contrainte ablauf_id {2,40}), zwilling_stufe5 (éléments fixes : aufgabe_eskalation, nachtrag,
+--   nachweis). JAMAIS réécrits : les sauvegardes (sicherung*), les journaux et historiques (*_verlauf, *_versionen, *_journal,
+--   *_spur, *_anpassung), app_state*, la paie (lohn*, non lue).
+-- Idempotente : rejouée, plus aucune ligne de la liste ne porte d'id long → rien. Aucun DELETE, aucun schéma changé.
+-- Comptage avant / après (lecture seule, MÊME liste) : scripts/adapt-jumeau-1216/ids-lang-zaehlen.sql.
+-- Inverse : supabase/rollback/20261217200800_jumeau_motor_ids_inverse.sql.
 -- =============================================================================
 do $m$
 declare
-  r record;
   p record;
-  v_alt text;
-  v_ausdruck text;
-  v_typ text;
-  n bigint;
-  v_summe bigint := 0;
+  n int;
+  v_summe int := 0;
+  v_schritte text[];
 begin
-  create temp table if not exists c8_motor_paare (lang text primary key, kurz text not null unique) on commit drop;
-  delete from c8_motor_paare;
-  insert into c8_motor_paare (lang, kurz) values
+  for p in select x.lang as von, x.kurz as nach from (values
     ('d1_abwesenheit_urlaub_aenderung_entscheiden', 'd1_abwesenheit_urlaub_aenderung_f86ff231'),
     ('d1_einsatzsteuerung_planungsregeln_einstellen', 'd1_einsatzsteuerung_planungsreg_2de93a8b'),
     ('d1_einsatzsteuerung_schicht_detail_pflegen', 'd1_einsatzsteuerung_schicht_det_2bb8ee2c'),
@@ -36,37 +40,39 @@ begin
     ('d1_koordination_aufgabe_zuweisen_und_pruefen', 'd1_koordination_aufgabe_zuweise_14d384e5'),
     ('d1_koordination_bericht_lesen_und_bearbeiten', 'd1_koordination_bericht_lesen_u_7f6f9654'),
     ('kraftstoff_ablauf_leitstand_belegverfolgung', 'kraftstoff_ablauf_leitstand_bel_a2319517'),
-    ('material_ablauf_uebergabe_nachsorge_chefin', 'material_ablauf_uebergabe_nachs_edc9ab74');
-  select string_agg(lang, '|' order by lang) into v_alt from c8_motor_paare;
-  for r in
-    select c.table_name as t, c.column_name as k, c.data_type as d, c.udt_name as u
-      from information_schema.columns c
-      join information_schema.tables tb on tb.table_schema = c.table_schema and tb.table_name = c.table_name and tb.table_type = 'BASE TABLE'
-     where c.table_schema = 'public'
-       and c.is_generated = 'NEVER' and c.is_updatable = 'YES'
-       and (c.data_type in ('text', 'character varying', 'jsonb') or (c.data_type = 'ARRAY' and c.udt_name in ('_text', '_varchar')))
-       and c.table_name !~ '^lohn'                                              -- paie : jamais lue, jamais touchée
-       and c.table_name !~ '(_verlauf|_journal|_spur|_anpassung|_log|_audit)$'   -- journaux : la trace d'hier reste telle quelle
-       and c.table_name not in ('app_state', 'app_state_history', 'c8_motor_paare')   -- l'état client : compté, pas réécrit
-     order by 1, 2
+    ('material_ablauf_uebergabe_nachsorge_chefin', 'material_ablauf_uebergabe_nachs_edc9ab74')) as x(lang, kurz)
   loop
-    v_typ := case when r.d = 'jsonb' then 'jsonb' when r.d = 'ARRAY' then 'text[]' else 'text' end;
-    v_ausdruck := format('%I::text', r.k);
-    for p in select * from c8_motor_paare order by lang loop
-      v_ausdruck := format('regexp_replace(%s, %L, %L, %L)', v_ausdruck,
-        '(^|[^a-z0-9_])' || p.lang || '([^a-z0-9_]|$)', '\1' || p.kurz || '\2', 'g');
-    end loop;
-    begin
-      execute format('update public.%I set %I = (%s)::%s where %I::text ~ %L', r.t, r.k, v_ausdruck, v_typ, r.k,
-        '(^|[^a-z0-9_])(' || v_alt || ')([^a-z0-9_]|$)');
-      get diagnostics n = row_count;
-    exception when others then
-      -- la table refuse elle-même la réécriture (ex. netz_schutz_klassen : « Art und Element sind unveränderlich ») :
-      -- rien n'y change, c'est dit tout haut, et ids-lang-zaehlen.sql la compte.
-      n := 0;
-      raise notice 'C8 200800 : %.% laissée telle quelle (% %), à revoir à la main', r.t, r.k, sqlstate, sqlerrm;
-    end;
-    if n > 0 then raise notice 'C8 200800 : %.% — % ligne(s)', r.t, r.k, n; v_summe := v_summe + n; end if;
+    select array_agg(p.von || '#' || g) into v_schritte from generate_series(1, 40) g;
+    -- ① le catalogue tiré du code
+    if to_regclass('public.jumeau_katalog_1216') is not null then
+      update public.jumeau_katalog_1216 k set ablauf_id = p.nach
+       where k.ablauf_id = p.von
+         and not exists (select 1 from public.jumeau_katalog_1216 z where z.ablauf_id = p.nach and z.nr = k.nr);
+      get diagnostics n = row_count; v_summe := v_summe + n;
+      if n > 0 then raise notice 'C8 200800 : jumeau_katalog_1216 % → % : % ligne(s)', p.von, p.nach, n; end if;
+      if exists (select 1 from public.jumeau_katalog_1216 k where k.ablauf_id = p.von) then
+        raise notice 'C8 200800 : jumeau_katalog_1216 garde % (la forme % existe déjà pour ce pas)', p.von, p.nach;
+      end if;
+    end if;
+    -- ② le plan SIGNALE v2
+    if to_regclass('public.signale_v2_plan') is not null then
+      update public.signale_v2_plan s set ablauf = p.nach || substr(s.ablauf, length(p.von) + 1)
+       where s.ablauf = p.von or s.ablauf = any (v_schritte);
+      get diagnostics n = row_count; v_summe := v_summe + n;
+      if n > 0 then raise notice 'C8 200800 : signale_v2_plan % → % : % ligne(s)', p.von, p.nach, n; end if;
+    end if;
+    -- ③ les niveaux du moteur (Steuerung)
+    if to_regclass('public.netz_motor_stufen') is not null then
+      update public.netz_motor_stufen m set element = p.nach || substr(m.element, length(p.von) + 1)
+       where ((m.art = 'ablauf' and m.element = p.von) or (m.art = 'schritt' and m.element = any (v_schritte)))
+         and not exists (select 1 from public.netz_motor_stufen z where z.art = m.art and z.aktion = m.aktion
+                          and z.element = p.nach || substr(m.element, length(p.von) + 1));
+      get diagnostics n = row_count; v_summe := v_summe + n;
+      if n > 0 then raise notice 'C8 200800 : netz_motor_stufen % → % : % ligne(s)', p.von, p.nach, n; end if;
+      if exists (select 1 from public.netz_motor_stufen m where (m.art = 'ablauf' and m.element = p.von) or (m.art = 'schritt' and m.element = any (v_schritte))) then
+        raise notice 'C8 200800 : netz_motor_stufen garde une ligne % (la forme % existe déjà, même art et aktion)', p.von, p.nach;
+      end if;
+    end if;
   end loop;
   raise notice 'C8 200800 : % ligne(s) en tout', v_summe;
 end $m$;
