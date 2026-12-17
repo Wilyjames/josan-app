@@ -35,6 +35,7 @@
 - **V6.plan.5–6** (`plan.js`) : Anforderungen, Einsatzsteuerung, Koordination et Anträge, soit 31 Abläufe et 70 gestes. Un déclencheur : le rappel d'une Anforderung en retard, après le Ja (3 au plus, une fois par jour), en plus des deux relances du serveur. Le Tausch reste humain (TAUSCH_AUTO_FREIGEGEBEN = false). V6.plan est complet : 271 gestes.
 - **V6.terrain.1–2** (`terrain.js`, clé `vernetzung:wirkung_terrain_1217`) : le domaine terrain, soit 45 Abläufe et 78 gestes, tous à 1, sans déclencheur. Portail du Mitarbeiter (ses propres gestes), Zeitbefund (heures et paie, jamais écrits), Phase C (QM, LN, Akte, Archiv) : humains.
 - **V6.res.1–3** (`res.js`, clé `vernetzung:wirkung_res_1217`) : Fahrgemeinschaft, Fuhrpark, Kraftstoff, Material et Unterkunft, soit 65 Abläufe et 162 gestes, tous à 1, sans déclencheur. Argent, Lohnabzug (et la relance du Tankbeleg qui y mène), décisions, faits physiques : humains.
+- **V6.komm.1–3** (`komm.js`, clé `vernetzung:wirkung_komm_1217`) : Glocken, Chat, Mitteilungen, Todo et Dispo-Team, soit 52 Abläufe et 139 gestes, tous à 1, sans déclencheur. Le Zwilling n'écrit à la place de personne.
 
 **Retour en arrière** :
 - clé du domaine absente → son fichier n'est pas chargé, rien n'est lu ;

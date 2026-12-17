@@ -583,3 +583,15 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - deux pas de modules différents mais de même nom dans un Ablauf (`unterkunft.unterkunftZuordnen` et `befehle.unterkunftZuordnen`) : le second garde son module dans l'id. Les ids de terrain sont inchangés (banc).
 - **Choix** : les libellés allemands viennent du nom du pas, avec les umlauts rétablis ; une centaine ont été reformulés à la main pour dire leur objet (« Fahrt anlegen », « Zahlung klären »…).
 - **Bancs** : `wirkung-res.test.js` 2 : avec la clé AUS, res n'est pas chargé même avec les trois autres domaines AN ; une fois chargé, +162 gestes exactement ; couverture exacte. `wirkung-terrain` reste vert. `src/lib/vernetzung` : 188/188 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 111,9 kB), `dist/` factice.
+
+## LOT 27 · V6.komm.1–3 — domaine komm complet : Glocken, Chat, Mitteilungen, Todo, Dispo-Team (52 Abläufe)
+
+- **Nouveau domaine** : `src/lib/vernetzung/wirkung/komm.js`, sous `vernetzung:wirkung_komm_1217`, déclaré dans `wirkung/index.js` et `lauf.js` (même morceau).
+- **139 pas, 139 gestes, tous à 1 avec leur raison ; aucun déclencheur, aucun exécuteur.**
+  - Nouvelles, réponses, réactions et Umfragen sont écrites par un humain : le Zwilling n'écrit à la place de personne. « Gelesen » ne se dit que par qui a lu ; ranger, retirer, archiver : un humain.
+  - Aufgaben, Berichte, Schulungen : humains. Réglages personnels (Push, Status, Anzeigename) : à chacun.
+  - Correction du Check-in : ce sont des heures, rien n'est écrit.
+  - `dispoteam.anforderungenErinnern` renvoie au rappel déjà branché dans le domaine plan, après Ja (LOT 24) : un fait, un dossier.
+  - Gestes du Mitarbeiter (33) ; automatismes déjà en place (zustellen, Push-Abgleich, Glocken nachholen, cascades de l'Austritt) : rien de plus.
+- **Choix** : la dissection propose, pour le Chat, « 2 brouillon proposé, 4 envoi seul ». Le Zwilling n'écrit pas à la place d'une personne ; le geste reste à 1 avec sa raison.
+- **Bancs** : `wirkung-komm.test.js` 2 : avec la clé AUS, komm n'est pas chargé même avec les quatre autres domaines AN ; une fois chargé, +139 gestes exactement ; couverture exacte. `src/lib/vernetzung` : 190/190 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 125,2 kB), `dist/` factice.
