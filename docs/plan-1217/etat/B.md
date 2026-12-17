@@ -1,6 +1,6 @@
 # État de la fenêtre B (SESSION B, colonne B, lots B5+) — mis à jour toutes les 10 min
 
-**Mise à jour** : 17.12.2026, 12:08 UTC.
+**Mise à jour** : 17.12.2026, 12:11 UTC.
 **Branche** : `reprise/ablaeufe-katalog-1217`. Dernier lot poussé : `9a4e6eacde` (LOT 48, V9c). ls-remote = local : OUI.
 
 ## Lots faits (V6.reprise : le plafond = ce que le code permet)
@@ -22,8 +22,13 @@
 V6.reprise est TERMINÉE pour les 10 domaines. Vernetzung : 253/253 tests en UTC et en Berlin. Build factice : 139 assets, reel 0.
 Le détail de chaque lot est dans docs/stand-1217/B.md ; les comptes et les bancs dans docs/schalter/vernetzung-wirkung-1217.md.
 
-## Lot en cours : V9b (LOT 49), début ; aucun fichier modifié
-Le brouillon structuré : l'entwurf porte un champ `json` (texte JSON) que l'exécuteur relit et que la porte valide. Ce sera la clé `vernetzung:entwurf_objekt_1217` (AUS) ; les gestes seront enregistrés par-dessus, comme V9a et V9c. Les pas OBJEKT des domaines res, komm, ln et projekte montent à 3 ou 4 selon leur rückweg. Il faut d'abord voir comment `flach` aplatit l'entwurf (gesten.js et ausfuehren.js).
+## Lot en cours : V9b res (LOT 49), NON COMMITÉ
+- Fichiers écrits, lint OK, pas encore testés :
+  - `src/lib/vernetzung/wirkung/objektTuer.js` (nouveau) : clé `vernetzung:entwurf_objekt_1217` (AUS) ; objektEntwurf et objektAus (champ `json` ≤ 64 KiB, objet ordinaire seulement) ; table OBJEKT_TUER pour les 23 pas OBJEKT de res ;
+  - `src/lib/vernetzung/wirkung/res.js` : il enregistre par-dessus quand la clé est AN.
+- Plafonds prévus : Fahrt anlegen↔löschen 4 ; Miete neu↔archivieren 4 (modification 3, par deckelFuer) ; Verbrauch-Einstellungen↔valeurs d'avant 4 ; 16 pas à 3 ; 4 restent à 2 (ZUSTAND : anfrageZuordnen, unterkunftZuordnen ×2, sucheBeauftragen).
+- Étapes restantes : banc `wirkung-v9b-objekt.test.js` ; fiche `docs/schalter/vernetzung-entwurf-objekt-1217.md` et fichenIndex ; tests de vernetzung en UTC et en Berlin ; build ; B.md ; commit et push ; message « B LOT 49 PRÊT ».
+- Ensuite le LOT 50 : V9b komm (7 pas ; leurs portes partent des composants : alleProfilRepository.setzen, dispoGruppeRepository.profilSetzen, markiertUmschalten, postfachAktionen.schulungZuweisen…), puis ln et projekte (pas OBJEKT), puis C5.
 
 ## Ensuite
 - (V9a faite, LOT 47.) V9b : brouillon structuré (objet JSON validé par la porte), sous une clé AUS ; les pas « OBJEKT » (res, komm, ln, projekte) montent à 3 ou 4 selon leur rückweg.
