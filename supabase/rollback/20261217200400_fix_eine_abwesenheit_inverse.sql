@@ -19,6 +19,10 @@ begin
 end;
 $$;
 
+-- C8 17.12 : posée seulement si la fonction d'hier existe (prod : oui ; un monde de banc sans le Tagesbericht : rien à remplacer)
+do $g$ begin
+  if to_regprocedure('public.tagesbericht_abwesend_am(uuid, date)') is not null then
+    execute $def$
 create or replace function public.tagesbericht_abwesend_am(p_profil uuid, p_datum date)
 returns boolean
 language sql
@@ -35,6 +39,9 @@ as $$
                   where g.profil_id = p_profil and g.datum = p_datum and g.archiviert_am is null
                     and g.status in ('urlaub', 'krank', 'frei'));
 $$;
+$def$;
+  end if;
+end $g$;
 
 do $inv$
 begin

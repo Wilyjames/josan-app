@@ -160,7 +160,7 @@ beforeAll(async () => {
   // DF_EF=<fichier> : le lot « faits de fin » (20261208010500, autre branche, posé AVANT ce lot ; il redéfinit ticken et
   // ausfuehren, que ce lot ne touche pas) joué dans les DEUX mondes (corps de fonctions seulement) — la même batterie doit tenir
   const ef = process.env.DF_EF ? fs.readFileSync(process.env.DF_EF, "utf8") : null;
-  [W, B] = await Promise.all([weltAufbauen(), weltAufbauen({ ohne: LOT })]);
+  [W, B] = await Promise.all([weltAufbauen({ ohne: ["20261216400100_jumeau_nr_grenze.sql", "20261216400100_jumeau_nr_grenze.sql"] }), weltAufbauen({ ohne: ["20261216400100_jumeau_nr_grenze.sql", ...LOT] })]);   // C8 17.12 : monde sans 400100 (ADAPT-JUMEAU-2 réécrit en place les corps que ce banc compare, comme C1 pour a16 / netz-motor-3)
   if (ef) { await W.exec(ef); await B.exec(ef); }
   if (ef) zeigen(`[DF] monde avec 20261208010500 (faits de fin) : ${(await W.query("select to_regprocedure('public.netz_ende_fakten_an()') is not null r")).rows[0].r}`);
   await seed(W); await seed(B);

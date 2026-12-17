@@ -185,3 +185,14 @@ end;
 $$;
 revoke all on function public.zwilling_vertretung_recht_entziehen(bigint, text) from public, anon;
 grant execute on function public.zwilling_vertretung_recht_entziehen(bigint, text) to authenticated, service_role;
+
+-- C8 17.12 : la classe de chaque table neuve (garde lot-d-feld-merge : « die Welt ist vollständig klassiert »). Métadonnée, sans effet sur l'app.
+do $kl$
+begin
+  if to_regclass('public.tabellen_klassen') is not null then
+    insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+      ('zwilling_vertretung_recht', 'system', 'FIX-PROFILS lot 6 (17.12) : befristete Rechte der Vertretung je Tag und Profil (Audit), nie gelöscht.', null, 0)
+    on conflict (tabelle) do nothing;
+  end if;
+end
+$kl$;

@@ -79,7 +79,7 @@ const klasse = (art, element, fp) => q(`insert into public.netz_schutz_klassen (
   values ($1, $2, 'frei', 'Banc M14', md5($3)) on conflict (art, element) do update set kategorie = 'frei', fingerabdruck = excluded.fingerabdruck`, [art, element, fp]);
 
 beforeAll(async () => {
-  db = await weltAufbauen();
+  db = await weltAufbauen({ ohne: ["20261216400100_jumeau_nr_grenze.sql", "20261216400100_jumeau_nr_grenze.sql"] });   // C8 17.12 : monde sans 400100 (ADAPT-JUMEAU-2 réécrit en place les corps que ce banc compare, comme C1 pour a16 / netz-motor-3)
   await netzVolumen(db, { ablaeufe: 8, tage: 7, dossiers: 20, erledigt: 40, notifications: 50 });   // les clés du réseau, la Leitung
   await q(`insert into public.tagesbericht_funktionen (id, name, position) values ('m14_a', 'Team A', 81), ('m14_b', 'Team B', 82) on conflict do nothing`);
   const titel = [...NEU, ...LIBRE];
