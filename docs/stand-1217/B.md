@@ -1158,3 +1158,16 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
 - **Build factice** : 139 assets, reel 0.
 - Aucune migration.
 - **Reste à faire pour V9b** : komm (7 pas, portes partant des composants), ln (14) et projekte (9).
+
+## LOT 50 · V9b · komm
+
+- Même clé (`vernetzung:entwurf_objekt_1217`) et même mécanisme. komm.js enregistre par-dessus, clé AN seulement.
+- **Plafonds des 7 pas OBJEKT** : 5 à 4, 2 à 3.
+  - À 4 : Nachricht markieren ↔ entmarkieren (la ligne en objet) ; Alle-Profil ×2 ↔ valeurs d'avant (nom et description ; la photo reste au geste de la vue) ; Schulung zuweisen ↔ archivieren ; Vorschlag als Aufgabe ↔ Aufgabe löschen (un Vorschlag déjà repris n'est pas défait).
+  - À 3 : erledigte Glocken aufräumen (la liste en objet, garde « meldungen » de la porte) ; Gruppenprofil (au nom de la session V9c ; sans e-mail : refus).
+- **Bancs** :
+  - `wirkung-v9b-objekt` : 9 tests (+3) ;
+  - `src/lib/vernetzung` : 277/277 en UTC et en Europe/Berlin.
+- **Build factice** : 139 assets, reel 0.
+- Aucune migration.
+- **Reste à faire pour V9b** : les pas OBJEKT de ln (14) et de projekte (9).
