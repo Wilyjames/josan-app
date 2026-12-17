@@ -69,11 +69,11 @@ describe("V6.verw.1a · ① clés AUS", () => {
 });
 
 describe("V6.verw.1a · ② gestes et plafonds", () => {
-  it("11 gestes (11 pas de la dissection), 8 déclencheurs, chargés seulement sous la clé (+ 8 et 5 de V6.verw.1b, 4 et 3 de V6.verw.1c)", async () => {
+  it("11 gestes (11 pas de la dissection), 8 déclencheurs, chargés seulement sous la clé (+ 8 et 5 de V6.verw.1b, 4 et 3 de V6.verw.1c, 25 et 6 de V6.verw.1d, 6 et 2 de V6.verw.1e, 9 et 3 de V6.verw.2a, 29 et 3 de V6.verw.2b–2c)", async () => {
     karte(ALLE);
     expect(await wirkungLaden()).toEqual(["verw"]);
     expect(VERW_GESTEN.length).toBe(11); expect(VERW_AUSLOESER.length).toBe(8);
-    expect(gestenAlle().length).toBe(23); expect(ausloeserAlle().length).toBe(16);
+    expect(gestenAlle().length).toBe(92); expect(ausloeserAlle().length).toBe(30);
     expect(new Set(VERW_GESTEN.map((g) => g.ablauf)).size).toBe(6);
     for (const a of ausloeserAlle()) { expect(a.domaene).toBe("verw"); expect(gesteVon(a.geste)).toBeTruthy(); }
   });

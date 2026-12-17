@@ -21,9 +21,15 @@
 - **V6.verw.1a** (`src/lib/vernetzung/wirkung/verw.js`) : les Abweichungen (registre `nichtkonformitaeten.js`), soit 6 Abläufe, 11 gestes (un par pas de la dissection) et 8 déclencheurs. Le tableau des plafonds est en tête du fichier. Ce qui reste humain par nature (Erklärung, Meldung du Mitarbeiter) est plafonné à 1, et c'est dit.
 - **V6.verw.1b** (`src/lib/vernetzung/wirkung/verwAudit.js`, enregistré par `verw.js`) : l'Audit-Mappe et le Nachfassen du QM, soit 2 Abläufe, 8 gestes et 5 déclencheurs. Au plus « nach Ja » : Korrektur zuweisen, erledigt melden, Mappe zurückziehen, Nachfassen. Anlegen, Umfang et Befund sont plafonnés à 1, avec leur raison dite.
 - **V6.verw.1c** (`src/lib/vernetzung/wirkung/verwUnfall.js`) : l'Arbeitsunfall, soit 2 Abläufe, 4 gestes et 3 déclencheurs. Aucune donnée de santé dans un brouillon. Après le Ja : Verbandbuch « bearbeitet » et Abweichung eröffnen. La décision BG n'est jamais posée par le Zwilling.
+- **V6.verw.1d** (`verwDateien.js`, `verwDokumente.js`) : les Dateien, soit 12 Abläufe, 25 gestes et 6 déclencheurs. Ce que l'écran garde dans l'état de la fenêtre n'est jamais écrit d'ici. Après le Ja : doublons de photo et de Tankbeleg à la corbeille, et documents (unterschrieben, neue Fassung, archivieren). Signatures et effacements de masse : 1 au plus.
+- **V6.verw.1e** (`verwDatencenter.js`) : le Datencenter, soit 3 Abläufe, 6 gestes et 2 déclencheurs. Après le Ja : Zeiger vers un objet disparu, sur un index lu en entier. Jusqu'au niveau 4 : report échu. V6.verw.1 est complet (25 Abläufe).
+- **V6.verw.2a** (`verwRegister.js`, plus `registerNachfuehrung.js`) : l'inscription au registre lit le niveau réglé ; un niveau jamais réglé ne change rien. Sous 4, la pièce attend le Ja. Une proposition à deux indices au moins est confirmée jusqu'à 4. Lecteur commun : `lauf.js automatikStufe`.
+- **V6.verw.2b–2c** (`verwStamm.js`) : Papierkorb, Rückgängig, Pflichten, Rechte, Demo et Stammdaten, soit 18 Abläufe, 29 gestes et 3 déclencheurs, sans aucun exécuteur. Trois Vorschläge : Pflichtangaben manquantes, sortie atteinte, salarié sans contrat. Tout le reste est à 1, avec sa raison.
 
 **Retour en arrière** :
 - clé du domaine absente → son fichier n'est pas chargé, rien n'est lu ;
 - l'inverse rend le corps V5 de `zwilling_auftrag_anlegen`. La table reste.
 
 **Bancs** (UTC et Europe/Berlin) : `src/lib/vernetzung/__tests__/wirkung-verw-1a.test.js` et `wirkung-v6-pglite.test.js`.
+
+**Retour en arrière, V6.verw.2a** : avec la clé du domaine AUS, `registerNachfuehrung.js` ne lit rien et inscrit seul, comme avant.

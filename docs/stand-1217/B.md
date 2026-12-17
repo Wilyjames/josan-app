@@ -304,3 +304,124 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - 1b : 9 ;
   - bancs voisins : 1667/1667 en Europe/Berlin. En UTC, le seul rouge est le banc de vitesse `reseau-n1-langsam-gleich`, qui tombe sous charge et passe seul ;
   - 116 bancs qui citent l'Arbeitsunfall ou le Verbandbuch, après les deux réparations : verts. `t4-fachbereiche-chromium` est un rendu Chromium qui tombe sous charge et passe seul.
+
+## LOT 13 · V6.verw.1d — Dateien (12 Abläufe)
+
+- **Fichiers**, enregistrés par `verw.js`, dans le même morceau `wirkung` :
+  - `src/lib/vernetzung/wirkung/verwDateien.js` : Ablage, Fotos, Speicher ;
+  - `src/lib/vernetzung/wirkung/verwDokumente.js` : documents.
+- Aucune migration : les 12 Abläufe sont déjà rattachés à `verw`.
+- **Règle du lot** : une porte n'est appelée que si elle écrit SON magasin (`dateienRepository`, `kraftstoffRepository`, `dokumentAblage`).
+  - Ce que l'écran garde dans l'état de la fenêtre n'est jamais écrit d'ici, car l'écran le réécrirait par-dessus : `state:ln` par `setLnState`, la semaine et le Wochenplan par `updateWeek`.
+  - Ces pas restent à 1 ou 2, avec leur raison.
+- **25 gestes (un par pas de la dissection), 6 déclencheurs** :
+
+  | Geste | Plafond | Détail |
+  |---|---|---|
+  | Foto doppelt | ≤ 3 | même fichier deux fois dans le même Kasten ; la plus récente va à la corbeille ; Rückgängig = `fotoWiederherstellen` ; « Ein Foto ist ein Nachweis » |
+  | Tankbeleg doppelt | ≤ 3 | Beleg direct (sans Tankanfrage) avec la même `dateiId` → `tankbelegDirektLoeschen`, vers la corbeille, motif dit. Le retour exige rôle et motif : pas de Rückgängig ici |
+  | LN-Dateien freigeben | ≤ 2 | semaine entièrement geprüft depuis plus de 6 mois (formes ISO et « 03.08-09.08.26 ») ; l'effacement reste à la vue Speicher |
+  | Dokument zurück erhalten → unterschrieben | ≤ 3 | porte `zustand` |
+  | abgelehnt sans version suivante → neue Fassung | ≤ 3 | porte `versionAnlegen` |
+  | Fassung ersetzt → archivieren | ≤ 3 | porte `archivieren` (droit étroit, motif) |
+  | Unterschrift (MA, Bauüberwacher) | ≤ 1 | « Eine Unterschrift leistet nur ein Mensch » |
+  | Alle Uploads freigeben | ≤ 1 | « Löscht auch Lohnunterlagen » |
+  | AU-Dateien | ≤ 1 | pièces de la paie, avec V11 |
+  | Hochladen (LN, Beleg, Foto, Rückläufer) | ≤ 1 | aucune liste d'entrée |
+  | Rechnungszuordnung (zuordnen, aufheben), LN entfernen | ≤ 1 | Wochenplan ou état de la fenêtre |
+  | Status setzen, entfernen | ≤ 1 | le statut suit déjà la source ; la liste de toutes les pièces n'est pas lue |
+  | Foto verschieben, wiederherstellen | ≤ 1 | aucun indice, aucune contestation enregistrée |
+  | Dokument versenden, freigeben, korrigieren, an Manager zurück | ≤ 1 | le gabarit n'est chargé que par l'écran ouvert |
+- **Choix notés** :
+  1. « N mois » de la Speicher-Frist : 6 mois (`SPEICHER_MONATE`).
+  2. Le même fichier dans deux Kästen n'est pas un doublon : il peut prouver deux chantiers.
+  3. Une version remplacée est proposée à l'archivage : l'archive garde la fiche, elle ne l'efface pas.
+- **Bancs** :
+  - `wirkung-verw-1d.test.js` : 8 (Ablage, Fotos, Speicher, Tankbelege, Dokumente) ;
+  - 1a (48 gestes, 22 déclencheurs), 1b et 1c : 39/39 au total, en UTC et en Europe/Berlin ;
+  - build : 140 assets ; morceau `wirkung` : 29,8 kB ;
+  - la suite complète (11 010 fichiers de bancs) tourne en arrière-plan ; son verdict sera rendu au lot suivant.
+
+## LOT 14 · V6.verw.1e — Datencenter (3 Abläufe)
+
+- **Fichier** : `src/lib/vernetzung/wirkung/verwDatencenter.js`, enregistré par `verw.js`.
+  - Même morceau `wirkung`.
+  - Aucune migration.
+- **6 gestes, 2 déclencheurs** :
+
+  | Geste | Plafond | Détail |
+  |---|---|---|
+  | Zeiger schließen | ≤ 3 | Zeiger ouvert vers une personne ou un véhicule absent d'un index lu **en entier et non vide**. Seules les sources `app:stammdaten` et `state:fuhrpark` sont lues (`quellen({ nur })`). Un index illisible ou vide ne fait jamais fermer un Zeiger. Kästen et Schichten ne sont pas jugés, comme dans la veille. Rückgängig = `zeigerWiederOeffnen` |
+  | Auffälligkeit zurückholen | ≤ 4 | report dont la date est atteinte, au jour de Berlin ; Rückgängig = `zurueckstellen` avec la même date et la même empreinte |
+  | Stand setzen, Wieder in Arbeit, Dublette, Papierkorb zurück | ≤ 1 | raison dite pour chacun |
+
+- **Choix notés** :
+  1. Zeiger schließen : la dissection autorise un 4 avec « plus de 7 jours ». La veille ne garde pas le jour où l'objet a disparu, donc ce délai n'est pas mesurable : le pas est plafonné à 3, après le Ja.
+  2. Dublette : la liste des doublons est bâtie par la vue Datencenter. La recalculer ici serait un second calcul de la même règle (la faute n°97), donc pas de déclencheur.
+  3. Avec 1e, V6.verw.1 est complet : 25 Abläufe, 54 gestes, 24 déclencheurs.
+- **Bancs** :
+  - `wirkung-verw-1e.test.js` : 6 ;
+  - 1a à 1e avec `stufe-v1` (liste fermée des importeurs) : 69/69 en UTC et en Europe/Berlin ;
+  - build, avec 1e : 140 assets.
+
+## LOT 15 · V6.verw.2a — Registre du Datencenter (7 Abläufe) et lecteur des automatismes existants
+
+- **`lauf.js` : `automatikStufe({ ablauf, schritt })`**, le niveau d'un automatisme qui existe déjà (une inscription ou une proposition qui partait sans lire de niveau). Il rend `null`, c'est-à-dire « comme aujourd'hui », dans trois cas :
+  - la clé du domaine est AUS ;
+  - l'Ablauf est hors domaine ;
+  - **le niveau n'a jamais été réglé** (source « Standard »). Un Regler que personne n'a touché ne change rien à un automatisme existant.
+  - Sinon, il rend le niveau réglé, plafonds V3 compris, borné à 4.
+- **`registerNachfuehrung.js`** (l'écouteur d'inscription, chargé au démarrage) :
+  - **Clés AUS** : la carte est lue de façon synchrone ; aucun import, le chemin d'avant est inchangé.
+  - **Clés AN** :
+    - niveau réglé sous 4 → semis à blanc ; les pièces neuves attendent (`nachfuehrungWartend`) et le Zwilling demande. Après le Ja, `nachfuehrungNachholen` inscrit par le même chemin.
+    - propositions de Zeiger : aucune sous 2.
+  - Le corps d'avant est gardé mot pour mot (`einschreiben`).
+  - La liste fermée des importeurs de `src/lib/vernetzung` reçoit `registerNachfuehrung.js` (import dynamique, sous la clé).
+- **`src/lib/vernetzung/wirkung/verwRegister.js`** : 9 gestes, 3 déclencheurs.
+
+  | Geste | Plafond | Détail |
+  |---|---|---|
+  | inscription en attente | ≤ 3 | aucun retour par pièce |
+  | proposition de Zeiger confirmée | ≤ 4 | au moins **deux indices d'art différente** ; Rückgängig = `zeigerSchliessen` avec motif |
+  | demande partie (cloche `unterlage_angefordert`) et Stand encore « neu » → « In Bearbeitung » | ≤ 4 | Rückgängig = retour à « neu » |
+  | vorschlaegeAuto | ≤ 2 | gouverné dans l'écouteur |
+  | Vorschläge suchen, Ziel zuordnen, Unterlage anfordern | ≤ 1 | Wochenplan ou écran de rattachement |
+  | Zeiger wieder öffnen | ≤ 1 | aucune contestation enregistrée |
+  | Nachweispaket | ≤ 1 | un paquet naît au téléchargement |
+
+- **Choix notés** :
+  1. Les pièces en attente vivent dans la session qui écrit, comme l'écouteur lui-même. Après un rechargement, la prochaine écriture du domaine les recompte.
+  2. Le Zwilling ne confirme jamais une proposition à un seul indice, même au niveau 4.
+- **Build** : 139 assets. `registerNachfuehrung` n'a plus de petit morceau à lui : il rejoint le morceau partagé `geteilt` (vérifié par un build de HEAD dans un worktree temporaire). `lauf.js` était déjà dans `geteilt-spaet`.
+- **Bancs** :
+  - `wirkung-verw-2a.test.js` : 6, dont l'écouteur réel avec clés AUS, niveau jamais réglé, et niveaux 1, 3 et 4 ;
+  - `src/lib/vernetzung` : 164/164 en UTC et en Europe/Berlin ;
+  - `src/modules/datencenter` et bancs Nachführung : 548/549. Le seul rouge, `agenten-responsive-planung` (`LagerZuordnen.jsx`, `minWidth: 0`), est déjà dans la base (hotfix `lager_zuordnen_1215`, d586a3c6c6) ; je n'y touche pas.
+
+## LOT 16 · V6.verw.2b + 2c — Papierkorb, Rückgängig, Pflichten, Rechte, Demo ; Stammdaten (18 Abläufe)
+
+- **Fichier** : `src/lib/vernetzung/wirkung/verwStamm.js`, enregistré par `verw.js`, même morceau (`wirkung` : 39,7 kB ; build : **139**).
+- **29 gestes (un par pas de la dissection), 3 déclencheurs, AUCUN exécuteur** : la fiche, les comptes et les droits restent au geste humain.
+- **2b** : aucune donnée ne permet une règle sûre (la dissection dit elle-même « décision humaine », « interdit », « aucune proposition »). Les 9 pas restent à 1, chacun avec sa raison en allemand :
+  - Papierkorb : seul un humain voit qu'une suppression était une erreur ; la purge des 30 jours est déjà faite par le serveur ;
+  - Rückgängig : c'est un choix humain ;
+  - Pflichten : la couverture se calcule dans l'Akte ouverte ;
+  - Rechte : un droit ne change que par un humain ;
+  - Demo : aucun créneau n'est enregistré ; la remise à l'état d'usine relève de la mise en service.
+- **2c Stammdaten** : trois Vorschläge (2 au plus). Le reste est à 1.
+
+  | Vorschlag | Déclencheur |
+  |---|---|
+  | Pflichtangaben manquantes (Funktion, DATEV-PNr., Eintritt) d'une fiche active | même jugement que l'écran (`ficheLuecken`), avec les Funktionen confirmées de la Verwaltung (`maFunktionen`). Sans la Verwaltung lue, rien : « Funktion fehlt » serait faux |
+  | sortie atteinte → « Mitarbeiter entfernen » | « unwiderruflich und berührt die Lohnmonate » : jamais au-delà du Vorschlag |
+  | actif sans contrat ni Wochenkontingent → « Wochenkontingent setzen » | `maOhneVertrag` |
+
+  - **À 1, raison dite** :
+    - comptes (lecture Admin seulement) ;
+    - éléments qui viennent du plan : Funktionskürzel, adresses, archivage de Baustelle, Kontingent-Freigabe ;
+    - réglages humains : ArbZG, paramètres, Regelung ;
+    - pas de paie (austrittLohnMelden, Bundesland), qui viennent avec V11 ;
+    - cascade du geste « Entfernen ».
+- **Données de personnes** : un brouillon porte l'id de la fiche et le libellé des champs, jamais un nom, un e-mail ni une valeur.
+- **Bancs** : `wirkung-verw-2bc.test.js` 4 ; `src/lib/vernetzung` 168/168 en UTC et en Europe/Berlin.
