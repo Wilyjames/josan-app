@@ -1,6 +1,9 @@
 -- =============================================================================
--- 20261217200800 · REPRISE 17.12.2026 (C8) — les 8 ids d'Ablauf de plus de 40 caractères, EN PROD : 20261216400000 y est
--- appliquée depuis le 17.12 ~01h (jumeau_katalog_1216 : 58 lignes sur ces 8 ids) et concept:jumeau_ablaeufe_1216 y est AN.
+-- 20261217200800 · REPRISE 17.12.2026 (C8) — les ids d'Ablauf de plus de 40 caractères, EN PROD : 20261216400000 y est
+-- appliquée depuis le 17.12 ~01h (jumeau_katalog_1216 : 58 lignes sur 8 ids longs) et concept:jumeau_ablaeufe_1216 y est AN.
+-- Pose 1217-d (17.12) : le catalogue du code compte 535 Abläufe et 18 ids longs ; la liste des paires passe de 8 à 18. Les 10
+-- ids neufs n'existent dans aucune base posée (ni prod ni staging) : pour eux, rien à réécrire ; 20261217201000 les insère
+-- directement sous leur id moteur. Rejouée sur une base qui a la version à 8 paires : les 8 sont déjà faites, rien ne casse.
 -- Le client (katalogTor, C8 lot 4) lit l'id MOTEUR (src/lib/zwilling/motorId1217.js : 31 caractères + « _ » + FNV-1a,
 -- 40 caractères) ; cette migration fait passer les données serveur au même id, pour que client et serveur concordent.
 --
@@ -39,8 +42,18 @@ begin
     ('d1_einsatzsteuerung_woche_planen_und_senden', 'd1_einsatzsteuerung_woche_plane_d2f5de71'),
     ('d1_koordination_aufgabe_zuweisen_und_pruefen', 'd1_koordination_aufgabe_zuweise_14d384e5'),
     ('d1_koordination_bericht_lesen_und_bearbeiten', 'd1_koordination_bericht_lesen_u_7f6f9654'),
+    ('d2_tagesbericht_netz_eskalation_einstellen', 'd2_tagesbericht_netz_eskalation_b8b6ea51'),
+    ('d2_tagesbericht_netz_vorschlag_entscheiden', 'd2_tagesbericht_netz_vorschlag_bd98528a'),
+    ('d4_notifications_glocke_dispo_bearbeiten__2', 'd4_notifications_glocke_dispo_b_7437cf9c'),
+    ('d4_notifications_schicht_avis_entscheiden', 'd4_notifications_schicht_avis_e_367f5b0a'),
+    ('d5_zwilling_regler_ausfall_vertretung_regeln', 'd5_zwilling_regler_ausfall_vert_f48d9bdd'),
+    ('d5_zwilling_regler_ereignis_start_anzeige', 'd5_zwilling_regler_ereignis_sta_8defdf01'),
+    ('d5_zwilling_regler_fg_szenario_uebernehmen', 'd5_zwilling_regler_fg_szenario_4e4cffb8'),
+    ('d5_zwilling_regler_plan_gesendet_nachziehen', 'd5_zwilling_regler_plan_gesende_aad6ffb1'),
     ('kraftstoff_ablauf_leitstand_belegverfolgung', 'kraftstoff_ablauf_leitstand_bel_a2319517'),
-    ('material_ablauf_uebergabe_nachsorge_chefin', 'material_ablauf_uebergabe_nachs_edc9ab74')) as x(lang, kurz)
+    ('material_ablauf_uebergabe_nachsorge_chefin', 'material_ablauf_uebergabe_nachs_edc9ab74'),
+    ('projekte_ablauf_nachtrag_nachweis_terrain', 'projekte_ablauf_nachtrag_nachwe_e6772dc7'),
+    ('projekte_ablauf_projekt_doku_unterschrift', 'projekte_ablauf_projekt_doku_un_32c03a39')) as x(lang, kurz)
   loop
     select array_agg(p.von || '#' || g) into v_schritte from generate_series(1, 40) g;
     -- ① le catalogue tiré du code

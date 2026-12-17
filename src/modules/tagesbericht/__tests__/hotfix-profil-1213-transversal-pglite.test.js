@@ -83,6 +83,25 @@ const KONTO_PROFILE_ERLAUBT = {
   zwilling_verteil_profile: "branche AUS ; AN : zwilling_hp_konto_profile",
   zwilling_ablauf_kontrolle: "garde + « la Leitung voit tout » (droit) ; AN : vue et Träger au profil principal",
 };
+// revue C8 pose-d (17.12, REPRISE) : une DÉFINITION précise (fichier · nom), pas un nom — C14 ② (20261217410100,
+// sicherheit:krank_datum_1217) pose sous le nom zwilling_ablauf_kontrolle un FILTRE DE SORTIE du corps renommé (_c14roh, qui
+// garde sa clé et reste revu ci-dessus) : les profils du compte n'y servent qu'à GARDER une cause « abwesend » (sans date) pour
+// qui porte le profil de la Vertretung nommée — un droit de voir, qui ne fait que RETIRER des causes, jamais en ajouter ni
+// distribuer. Témoin ci-dessous (filtre_c14_zeuge) : il rougit si la définition fait autre chose.
+const KONTO_PROFILE_DATEI = {
+  "20261217410100_c14_krank_datum.sql · zwilling_ablauf_kontrolle": "C14 ② : filtre de sortie du corps renommé ; garde de droit (retire des causes, n'en ajoute aucune)",
+};
+const filtreC14Zeuge = (body) => {
+  const f = [];
+  if (!/:=\s*public\.zwilling_ablauf_kontrolle_c14roh\(\)/.test(body)) f.push("n'appelle plus le corps renommé");
+  if (/\b(insert|update|delete)\b/i.test(body)) f.push("écrit");
+  const nutz = [...body.matchAll(/v_meine/g)].length;
+  const erlaubt = [...body.matchAll(/v_meine\s*:=\s*coalesce\(public\.zwilling_konto_profile\(auth\.uid\(\)\), '\{\}'::text\[\]\)/g)].length
+    + [...body.matchAll(/=\s*any\s*\(v_meine\)/g)].length + [...body.matchAll(/\bv_meine\s+text\[\];/g)].length;
+  if (nutz !== erlaubt) f.push("les profils du compte servent à autre chose qu'une garde « = any (v_meine) »");
+  if ([...body.matchAll(/zwilling_konto_profile\(/g)].length !== 1) f.push("lit les profils d'un autre compte que l'appelant");
+  return f;
+};
 // instantané client revu le 13.12 : chaque fichier lit `droles` pour un DROIT, une session, une trace ou une démo — aucune
 // distribution par l'addition (les distributions sont au serveur ; « Meine Schritte » : clé zwilling:mein_fokus_1208, 034100/034200)
 const CLIENT_DROLES = [
@@ -187,10 +206,22 @@ describe("① garde statique : aucune distribution neuve par l'addition des drol
     for (const f of F.filter((x) => x.body.includes("zwilling_konto_profile("))) {
       const rest = GARDE.reduce((s, g) => s.replace(g, ""), f.body);
       if (!rest.includes("zwilling_konto_profile(")) continue;
+      if (KONTO_PROFILE_DATEI[`${f.datei} · ${f.name}`]) { fehler.push(...filtreC14Zeuge(f.body).map((x) => `${f.datei} · ${f.name} : ${x}`)); continue; }
       if (!KONTO_PROFILE_ERLAUBT[f.name] && !["zwilling_traeger_lesen", "zwilling_profil_traeger_setzen"].includes(f.name)) fehler.push(`${f.datei} · ${f.name}`);
       else if (KONTO_PROFILE_ERLAUBT[f.name] && !MIT_SCHALTER.test(f.body)) fehler.push(`${f.datei} · ${f.name} sans la clé`);
     }
     expect(fehler).toEqual([]);
+  });
+  it("témoin C14 : le filtre de sortie ne lit les profils de l'appelant qu'en garde, n'écrit rien, appelle le corps renommé", () => {
+    const f = F.filter((x) => `${x.datei} · ${x.name}` in KONTO_PROFILE_DATEI);
+    expect(f.length).toBe(1);
+    expect(filtreC14Zeuge(f[0].body)).toEqual([]);
+    const gut = "declare v_meine text[]; begin r := public.zwilling_ablauf_kontrolle_c14roh(); v_meine := coalesce(public.zwilling_konto_profile(auth.uid()), '{}'::text[]); if x = any (v_meine) then";
+    expect(filtreC14Zeuge(gut)).toEqual([]);
+    expect(filtreC14Zeuge(gut + " insert into public.t values (1);")).toEqual(["écrit"]);
+    expect(filtreC14Zeuge(gut + " return v_meine;")).toEqual(["les profils du compte servent à autre chose qu'une garde « = any (v_meine) »"]);
+    expect(filtreC14Zeuge(gut.replace("auth.uid()", "p_uid"))).toEqual(["les profils du compte servent à autre chose qu'une garde « = any (v_meine) »"]);   // un autre compte que l'appelant
+    expect(filtreC14Zeuge(gut + " y := public.zwilling_konto_profile(p_autre);")).toEqual(["lit les profils d'un autre compte que l'appelant"]);
   });
   it("le profil principal SANS le Träger choisi (zwilling_hp_hauptprofil) : seulement où il est juste (revu) — un profil sans titulaire principal resterait sans personne", () => {
     // juste : le profil d'une PERSONNE qui porte une étape (Ablauf-Kontrolle). Tout droit ou toute lecture « par profil » doit

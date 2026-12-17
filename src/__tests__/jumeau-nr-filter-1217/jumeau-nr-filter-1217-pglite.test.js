@@ -4,6 +4,8 @@
 //   ② setzen(true) refusé 55000 clé AUS ; clé AN : chaque littéral passe à 1–40 (le nombre attendu), la contrainte aussi ;
 //      rejouable ; setzen(false) → corps et contrainte d'hier À L'OCTET ; l'inverse SQL de même, puis la fonction tombe ;
 //   ③ le motif neuf : 1–40 passent, 0 et 41 non, le numéro capturé est le bon ; service_role seul.
+//  Pose 1217-d : C14 (20261217410100) renomme le corps de zwilling_ablauf_kontrolle en zwilling_ablauf_kontrolle_c14roh (le
+//  littéral y est) et pose un filtre sous l'ancien nom (aucun littéral) ; 20261217201100 met le nom neuf dans la liste.
 // ============================================================
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -11,6 +13,8 @@ import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
 
 const MIG = fs.readFileSync("supabase/migrations/20261217200700_jumeau_nr_filter.sql", "utf8");
 const INV = fs.readFileSync("supabase/rollback/20261217200700_jumeau_nr_filter_inverse.sql", "utf8");
+const MIG_C14 = fs.readFileSync("supabase/migrations/20261217201100_jumeau_nr_filter_c14.sql", "utf8");
+const INV_C14 = fs.readFileSync("supabase/rollback/20261217201100_jumeau_nr_filter_c14_inverse.sql", "utf8");
 const NEU = "([1-9]|[1-3][0-9]|40)";
 // le nombre de littéraux « [1-8] » de chaque fonction sur l'arbre complet (relevé dans les migrations, RAPPORT-2.md)
 const ERWARTET = {
@@ -19,7 +23,7 @@ const ERWARTET = {
   netz_leitstand: 1, netz_motor_dossiers: 1, netz_motor_einstellungen_setzen: 1, netz_motor_fakt_da: 1, netz_motor_schutz_element: 1,
   netz_paie_schritt_klassen: 1, netz_schritt_ende_ketten: 1, netz_schritt_steuerung_kern: 3, netz_schritt_steuerung_lage: 1, netz_stufe3_grund: 1,
   netz_stufe3_vorschlag_plan: 1, netz_verantwortung_erlaubt: 1, netz_zwilling_verlauf_roh: 2, tagesbericht_mein_zwilling_lesen: 1,
-  tagesbericht_mein_zwilling_profil_schritte: 1, tagesbericht_netz_lage: 1, zwilling_ablauf_kontrolle: 1, zwilling_frist_setzen: 1,
+  tagesbericht_mein_zwilling_profil_schritte: 1, tagesbericht_netz_lage: 1, zwilling_ablauf_kontrolle: 0, zwilling_ablauf_kontrolle_c14roh: 1, zwilling_frist_setzen: 1,
   zwilling_frist_wert: 1, zwilling_hp_schritt_empfaenger: 1, zwilling_mein_zwilling_profil_lesen: 3, zwilling_netz_spiegeln: 1,
   zwilling_schritt_aufgaben: 2, zwilling_szenario_rechnen: 1,
 };
@@ -53,6 +57,21 @@ describe("jumeau_nr_filter (20261217200700)", () => {
     expect(await defs()).toEqual(hier);
     await W.exec(MIG);
     expect(await defs()).toEqual(hier);
+    // 200700 seule ne voit plus le corps renommé (le pas 9–40 y resterait filtré) ; 201100 l'y remet, sans toucher aux corps
+    await schalter("an");
+    expect((await q("select public.jumeau_nr_filter_setzen(true) r"))[0].r.ersetzt.zwilling_ablauf_kontrolle_c14roh).toBeUndefined();
+    await q("select public.jumeau_nr_filter_setzen(false)");
+    await schalter("aus");
+    expect(await defs()).toEqual(hier);
+    await W.exec(MIG_C14);
+    expect(await defs()).toEqual(hier);
+    const setzer = async () => (await q("select pg_get_functiondef('public.jumeau_nr_filter_setzen(boolean)'::regprocedure) d"))[0].d;
+    const mitC14 = await setzer();
+    await W.exec(INV_C14);
+    expect((await setzer()).replace("'zwilling_ablauf_kontrolle_c14roh', ", "").replace(" ; pose 1217-d : + zwilling_ablauf_kontrolle_c14roh", "")).toBe(mitC14.replace("'zwilling_ablauf_kontrolle_c14roh', ", "").replace(" ; pose 1217-d : + zwilling_ablauf_kontrolle_c14roh", ""));
+    expect(await setzer()).not.toContain("c14roh");
+    await W.exec(MIG_C14);
+    expect(await setzer()).toBe(mitC14);
   });
 
   it("② AUS : refusé ; AN : 1–40 partout, rejouable ; false → hier à l'octet ; l'inverse aussi", async () => {
@@ -82,6 +101,7 @@ describe("jumeau_nr_filter (20261217200700)", () => {
     expect(await kons()).toBe(hierKons);
     expect(await q("select 1 from pg_proc where proname = 'jumeau_nr_filter_setzen'")).toEqual([]);
     await W.exec(MIG);
+    await W.exec(MIG_C14);
   });
 
   it("③ le motif neuf : 1–40 passent, 0 et 41 non ; le numéro capturé ; service_role seul", async () => {

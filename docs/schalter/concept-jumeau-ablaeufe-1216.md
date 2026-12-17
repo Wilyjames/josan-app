@@ -56,3 +56,10 @@ colonnes d'Ablauf refusent un id de plus de 40 caractères à l'écriture (zwill
 netz_eskalation_*, netz_motor_vorgaenge…). Idempotente, inverse fournie. Comptage lecture seule avant/après, MÊME liste :
 `scripts/adapt-jumeau-1216/ids-lang-zaehlen.sql`.
 Banc : `src/lib/zwilling/__tests__/jumeau-motor-ids-1217-pglite.test.js` (part de l'état prod).
+**Pose 1217-d** (17.12) : le catalogue du code compte 535 Abläufe (1 378 pas hors paie) et 18 ids longs ; la prod en porte
+335 (943 lignes, posées vers 01h). `20261216400000` est régénérée (bases neuves) ; `20261217200800` et le comptage passent à
+18 paires (les 10 neuves n'existent dans aucune base posée) ; `20261217201000_jumeau_katalog_angleich` (générée par
+`scripts/adapt-jumeau-1216/katalog-angleich-sql.mjs` depuis le relevé figé `katalog-prod-1217.json`) insère les 661 lignes
+manquantes (281 Abläufe) par UPSERT sur la clé, n'en change aucune, et GARDE les 226 lignes des 91 Abläufe absents du code
+(aucun DELETE ; inertes). `20261217201100` : `jumeau_nr_filter_setzen` suit aussi `zwilling_ablauf_kontrolle_c14roh`, le corps
+que C14 (`20261217410100`) a renommé. Ordre : 200800, 201000, 201100, puis le client ; comptage avant / après.

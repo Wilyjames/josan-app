@@ -1,5 +1,6 @@
 // ============================================================
-//  C8 LOT 4 (REPRISE, 17.12.2026) — les 8 ids du catalogue tiré du code de plus de 40 caractères (ADAPT-JUMEAU-2).
+//  C8 LOT 4 (REPRISE, 17.12.2026) — les ids du catalogue tiré du code de plus de 40 caractères (ADAPT-JUMEAU-2) : 8 au lot 4,
+//  18 depuis la pose 1217-d (535 Abläufe) — la liste écrite ci-dessous est relue contre le catalogue.
 //   ① motorId : ≤ 40, ^[a-z0-9_]{2,40}$, déterministe, sans collision ; un id ≤ 40 ne change pas ;
 //   ② la porte (katalogTor) clé AN : plus aucun id > 40, `code_id` garde l'id du code, la borne 40 et les pas suivent ;
 //      clé AUS : l'ancien catalogue, le même objet ;
@@ -21,8 +22,18 @@ const KURZ = {
   d1_einsatzsteuerung_woche_planen_und_senden: "d1_einsatzsteuerung_woche_plane_d2f5de71",
   d1_koordination_aufgabe_zuweisen_und_pruefen: "d1_koordination_aufgabe_zuweise_14d384e5",
   d1_koordination_bericht_lesen_und_bearbeiten: "d1_koordination_bericht_lesen_u_7f6f9654",
+  d2_tagesbericht_netz_eskalation_einstellen: "d2_tagesbericht_netz_eskalation_b8b6ea51",
+  d2_tagesbericht_netz_vorschlag_entscheiden: "d2_tagesbericht_netz_vorschlag_bd98528a",
+  d4_notifications_glocke_dispo_bearbeiten__2: "d4_notifications_glocke_dispo_b_7437cf9c",
+  d4_notifications_schicht_avis_entscheiden: "d4_notifications_schicht_avis_e_367f5b0a",
+  d5_zwilling_regler_ausfall_vertretung_regeln: "d5_zwilling_regler_ausfall_vert_f48d9bdd",
+  d5_zwilling_regler_ereignis_start_anzeige: "d5_zwilling_regler_ereignis_sta_8defdf01",
+  d5_zwilling_regler_fg_szenario_uebernehmen: "d5_zwilling_regler_fg_szenario_4e4cffb8",
+  d5_zwilling_regler_plan_gesendet_nachziehen: "d5_zwilling_regler_plan_gesende_aad6ffb1",
   kraftstoff_ablauf_leitstand_belegverfolgung: "kraftstoff_ablauf_leitstand_bel_a2319517",
   material_ablauf_uebergabe_nachsorge_chefin: "material_ablauf_uebergabe_nachs_edc9ab74",
+  projekte_ablauf_nachtrag_nachweis_terrain: "projekte_ablauf_nachtrag_nachwe_e6772dc7",
+  projekte_ablauf_projekt_doku_unterschrift: "projekte_ablauf_projekt_doku_un_32c03a39",
 };
 
 describe("ids moteur (C8 lot 4)", () => {
