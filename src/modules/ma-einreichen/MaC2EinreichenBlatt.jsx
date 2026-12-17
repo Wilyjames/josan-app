@@ -6,7 +6,7 @@ import { useState } from "react"; import { useRueckTaste } from "../maB3/rueckTa
 import { C2Menu } from "./MaC2Einreichen.jsx";
 import { C2ProblemWahl } from "./MaC2ProblemWahl.jsx";
 import { c2Eintrag, c2ProblemZiel, ankerAnsteuern } from "./ma-c2-verdrahtung.js"; import { auditFix1208An } from "../ma/auditFix1208.js";   // ma-audit-fix-1208 G6 (clé)
-import "./ma-c2-host.css";
+import "./ma-c2-host.css"; import "./ma-c2-1217.css";   // HOTFIX 17.12 (hotfix:antraege_css_1217, AUS : l'attribut data-hotfix1217 n'est jamais posé)
 import { schalterAn } from "../../data/backendFlag.js";
 import { ARBEITSUNFALL_SCHALTER } from "../arbeitsunfall/logic.js";
 import ArbeitsunfallMelden from "../arbeitsunfall/components/ArbeitsunfallMelden.jsx";   // T01 (12.11) : derrière read_from["ma:arbeitsunfall"]
@@ -28,6 +28,6 @@ export default function MaC2EinreichenBlatt({ nurLesen = false, onWahl, onClose 
       if (e && onWahl) onWahl(e);
     }
   };
-  const blatt = <div className="ma-c2-hote ma-c2-fix" data-anker="ma-einreichen.blatt">{ansicht === "unfall" && unfallAn ? <ArbeitsunfallMelden onZurueck={() => setAnsicht("problem")} onClose={onClose} /> : ansicht === "problem" ? <C2ProblemWahl onAktion={onAktion} nurLesen={nurLesen} mitUnfall={unfallAn} /> : <C2Menu onAktion={onAktion} nurLesen={nurLesen} />}</div>;
+  const blatt = <div className="ma-c2-hote ma-c2-fix" data-hotfix1217={schalterAn("hotfix:antraege_css_1217") ? "an" : undefined} data-anker="ma-einreichen.blatt">{ansicht === "unfall" && unfallAn ? <ArbeitsunfallMelden onZurueck={() => setAnsicht("problem")} onClose={onClose} /> : ansicht === "problem" ? <C2ProblemWahl onAktion={onAktion} nurLesen={nurLesen} mitUnfall={unfallAn} /> : <C2Menu onAktion={onAktion} nurLesen={nurLesen} />}</div>;
   return blatt;
 }
