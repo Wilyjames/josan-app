@@ -29,5 +29,5 @@ Rien à couper derrière une clé.
 - NACH de vertretung : + 201600.
 - Bancs : neuf `tagesbericht-erinnerung-buero-1217-pglite` (état prod → K1 → K2 → K4) ; signalPlan ③ exception nommée
   EIGENER_BERICHT (destinataires = exactement porteur ∪ auch) ; jumeau-ma-app 252 → 246 (recompté) ; K1, K2, motor-ids : les
-  6 lignes / la ligne de plan nommées avant 201600 ; chiffres-einsatz : REVUE vidée (C22 cef7795ff9 a rendu les fichiers à
+  6 lignes / la ligne de plan nommées avant 201600 ; chiffres-einsatz : version C23 du coordinateur reprise à la fusion de f911167e91 (C22 a rendu les fichiers à
   l'octet — rouge préexistant sur pose-1217-f).

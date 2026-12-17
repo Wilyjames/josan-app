@@ -365,24 +365,14 @@ describe("④ fuseau : Berlin, frontière dimanche/lundi", () => {
 
 describe("⑤ lignes complétées, épinglages, interface, fiche", () => {
   it("fichiers épinglés et fichiers interdits", () => {
-    // C8 K4 (17.12) : C22 (cef7795ff9) a rendu planZwilling.js, NetzCockpit.jsx et ZwillingModulBand.jsx à l'octet de la prod du
-    // 15.12 ; la revue ligne à ligne de C4/C3 n'a plus d'objet : chaque fichier épinglé est de nouveau identique à la base
-    const REVUE = {};
-    const gleich = (f) => {
-      let soll = basis(f);
-      for (const [x, y] of REVUE[f] || []) { expect(soll.split(x).length - 1, `${f} : ${x.slice(0, 60)}`).toBe(1); soll = soll.split(x).join(y); }
-      expect(lies(f), f).toBe(soll);
-    };
+    const gleich = (f) => expect(lies(f), f).toBe(basis(f));
     for (const f of [`${VZ}/planZwilling.js`, `${VZ}/abdeckungBefund1214.js`, `${VZ}/appZwilling.js`, `${VZ}/ZwillingBefund.jsx`, "src/styles.js", "src/modules/assistent/components/AssistentFrage.jsx",
       "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/dispoteam/komm/KommTeam.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx"]) gleich(f);
     const zeilen = (f) => lies(f).split("\n").length;
     for (const [f, n] of [["src/legacy/App.jsx", 22520], ["src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx", 236], [`${VZ}/AppZwilling.jsx`, 202], ["src/modules/zwillingRegler/premium/BandPremium.jsx", 91]]) {
       expect(zeilen(f), f).toBe(basis(f).split("\n").length); expect(wcL(f), f).toBe(n);
     }
-    // revue C8 (pose 1217) : WasWaerePanel.jsx a reçu de C3 (b329aa4cc5, perf:zwilling_schnell_1216) EXACTEMENT 6 lignes de plus
-    // (mémo de la simulation sous clé ; AUS : rechnen() à chaque rendu, comme hier) ; toute autre longueur rougit
-    const ZUSATZ = {};   // C22 (cef7795ff9) : WasWaerePanel.jsx replié, même nombre de lignes que la base
-    for (const f of ["src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx", "src/modules/zwillingRegler/etape5/WasWaerePanel.jsx", "src/hooks/useC2Quellen.js"]) expect(zeilen(f), f).toBe(basis(f).split("\n").length + (ZUSATZ[f] || 0));
+    for (const f of ["src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx", "src/modules/zwillingRegler/etape5/WasWaerePanel.jsx", "src/hooks/useC2Quellen.js"]) expect(zeilen(f), f).toBe(basis(f).split("\n").length);
     // la paie n'est pas touchée — C23 : le code seulement (src/, supabase/, scripts/), décision de la coordination ; témoin paie-code-temoin.test.js
     const geaendert = execFileSync("git", ["diff", "--name-only", BASIS_SHA], { cwd: WURZEL }).toString().split("\n").filter(Boolean);
     expect(geaendert.filter(istPaieCode)).toEqual([]);
