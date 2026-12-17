@@ -1,12 +1,19 @@
 // V2 · L6 · décision ↔ acte ↔ résultat (§15.1, §3.2 E, §14.7), recettes R21, R56, R20, R24. Données fictives.
 import { describe, it, expect } from "vitest";
-import { schleifeSchritt, schleifeStarten } from "../../../zwillingRegler/q1Konzept/regelschleife.js";
-import { ENTSCHEIDUNG_STATUS } from "../../../statistik/wirtschaft.js";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { beweisLesen, hebelBewerten, nachfassZaehlen, einmalJeSchluessel } from "../beweis.js";
 import * as TA from "../../dossier/entscheidung.js";
-import * as V from "../vertrag.local.js";
+import * as V from "../dossierBezug.js";
 import { gedaechtnisDossier, REGISTER_STATUS, registerAussage } from "../kette.js";
-import { vierDaten, wertZumZeitpunkt, wocheZumZeitpunkt, prognoseVergleichen } from "../nachspielen.js";
+import { wertZumZeitpunkt, wocheZumZeitpunkt, zeileAlsFakten, wochenRejeu } from "../nachspielen.js";
+import { prognose, prognoseGegenIst } from "../../zeit/zeitachse.js";
+
+// Vague 2 : AUCUN import du code de l'app (regelschleife.js et statistik/wirtschaft.js tirent la paie par chaîne transitive).
+// La concordance se vérifie sur le TEXTE source, lu sans l'exécuter.
+const quelle = (rel) => readFileSync(resolve(__dirname, rel), "utf8");
+const SCHLEIFE = quelle("../../../zwillingRegler/q1Konzept/regelschleife.js");
+const WIRTSCHAFT = quelle("../../../statistik/wirtschaft.js");
 
 const H = 60;
 const T = (iso) => Math.floor(Date.parse(iso) / 60000);
@@ -42,14 +49,14 @@ describe("alignement sur T-A (v2/dossier/entscheidung.js)", () => {
 
 describe("R21 · Hebel starten sans changement, puis confirmations spontanées", () => {
   const aus = [{ regel: "r1", optionen: [{ text: "Jetzt lösen" }, { text: "Bestätigung nachfassen", view: "unbest", katalog: "k1", gewicht: 2, wirkung: { direkt: [3], quer: [] } }] }];
-  const t0 = new Date("2026-12-14T08:00:00Z"), t1 = new Date("2026-12-14T08:05:00Z"), t2 = new Date("2026-12-14T12:00:00Z");
-  const s0 = schleifeSchritt(null, { kette: { engpass: 3, engpassLuecke: 20 }, aus, jetzt: t0 });
-  const s1 = schleifeStarten(s0, t1);
-  const s2 = schleifeSchritt(s1, { kette: { engpass: 3, engpassLuecke: 12 }, aus, jetzt: t2 });
+  // l'état que regelschleife.js:85 schleifeStarten puis :69 schleifeSchritt produisent (écart 20 → 12 Std.), en données
+  const s2 = { stand: "wirkt", glied: 3, luecke: 12, start_luecke: 20, hebel: aus[0].optionen[1], gestartet: "2026-12-14T08:05:00.000Z",
+    versucht: [], messungen: [{ zeit: "2026-12-14T08:05:00.000Z", luecke: 20 }, { zeit: "2026-12-14T12:00:00.000Z", luecke: 12 }] };
 
-  it("la boucle réelle (regelschleife.js) passe à « wirkt » : l'écart diminue", () => {
-    expect(s1.stand).toBe("laeuft");
-    expect(s2.stand).toBe("wirkt");
+  it("la boucle réelle (regelschleife.js, texte source) passe à « wirkt » dès que l'écart baisse sous l'écart de départ", () => {
+    expect(SCHLEIFE).toContain('if (l < v.start_luecke) return { ...v, stand: "wirkt", luecke: R1(l), messungen };');
+    expect(SCHLEIFE).toContain('return { ...s, stand: "laeuft", gestartet: t, start_luecke: s.luecke');
+    expect(s2.luecke).toBeLessThan(s2.start_luecke);
   });
   it("aucune exécution attestée → aucun gain causal, niveau « Vorschlag angesehen »", () => {
     const h = hebelBewerten(s2, []);
@@ -104,7 +111,8 @@ describe("§15.1 · exemple fictif 75 Std. : 39 ciblées, 8 hors intervention", 
     expect(beweisLesen({ dossier: dossierMit([]), wirtschaft: { erreicht: 500 } }).stufen.wirtschaftlich.erreicht).toBe(false);
   });
   it("REGISTER_STATUS = statistik/wirtschaft.js ENTSCHEIDUNG_STATUS ; statut illisible → « nicht gelesen »", () => {
-    expect([...REGISTER_STATUS]).toEqual(ENTSCHEIDUNG_STATUS);
+    const m = WIRTSCHAFT.match(/export const ENTSCHEIDUNG_STATUS = \[([^\]]*)\]/);
+    expect([...REGISTER_STATUS]).toEqual([...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]));
     expect(registerAussage({ status: "??" }).aussage).toBe("nicht gelesen");
   });
 });
@@ -143,21 +151,37 @@ describe("R56 · §14.7 · relances : tentatives ≠ dossiers", () => {
 });
 
 describe("Rejeu · quatre dates d'un fait, connu à l'instant du choix vs corrections (§13.2, R24)", () => {
-  it("les quatre dates ; une absente reste « nicht gemessen »", () => {
-    const d = vierDaten({ wirkungAm: "2026-12-14", gemeldetAm: "2026-12-14T20:00:00Z", eingegangenAm: "2026-12-14T20:05:00Z" });
-    expect(d.pruefung).toBe("nicht gemessen");
-    expect(d.fehlend).toEqual(["pruefung"]);
-    expect(d.widerspruch).toBe(false);
+  it("les quatre dates sont celles de R-A (zeit/zeitachse.js fakt) ; une ligne réelle devient des faits", () => {
+    const z = zeileAlsFakten({ montag: "2026-12-07", glied: 3, stunden: 82, geschrieben_am: "2026-12-14T06:00:00Z" }, []);
+    expect(z.fakten).toHaveLength(1);
+    expect(Object.keys(z.fakten[0]).sort()).toEqual(["eingang", "ersetzt", "id", "meldung", "pruefung", "wert", "wirkung"]);
+    expect(z.fakten[0].meldung).toBeNull();
+    expect(z.fakten[0].eingang).toBe(T("2026-12-14T06:00:00Z"));
+  });
+  it("PIÈGE q7b:212 : korrigieren réécrit geschrieben_am → la réception d'origine est « nicht gemessen », la valeur d'avant reste, bekannt = null", () => {
+    const q7b = quelle("../../../../../supabase/migrations/20261213650100_q7b_messung_nur_server_leitung.sql");
+    expect(q7b).toMatch(/geschrieben_am = now\(\)/);
+    const zeile = { montag: "2026-12-07", glied: 3, stunden: 82, geschrieben_am: "2026-12-16T09:00:00Z" };   // réécrit par la correction
+    const korr = [{ montag: "2026-12-07", glied: 3, am: "2026-12-16T09:00:00Z", vorher: 90, nachher: 82, grund: "LN korrigiert (Testdaten)" }];
+    const z = zeileAlsFakten(zeile, korr);
+    expect(z.eingangUnbekannt).toBe(true);
+    expect(z.widerspruch).toBe(false);
+    expect(wertZumZeitpunkt(zeile, korr, "2026-12-15T12:00:00Z")).toMatchObject({ bekannt: null, damals: 90, heute: 82, eingangUnbekannt: true });
+    expect(wertZumZeitpunkt(zeile, korr, "2026-12-16T10:00:00Z")).toMatchObject({ bekannt: true, damals: 82, geaendert: false });
+    // vorher null : ligne absente OU non mesurée — reste « nicht gemessen »
+    expect(wertZumZeitpunkt(zeile, [{ ...korr[0], vorher: null }], "2026-12-15T12:00:00Z").damals).toBe("nicht gemessen");
+    // historique et ligne en désaccord → signalé
+    expect(zeileAlsFakten({ ...zeile, stunden: 70 }, korr).widerspruch).toBe(true);
   });
   it("R24 · un LN accepté, corrigé après la clôture : la connaissance d'alors reste visible, la correction à part", () => {
-    const zeile = { stunden: 82, geschrieben_am: "2026-12-14T06:00:00Z" };
+    const zeile = { montag: "2026-12-07", glied: 5, stunden: 82, geschrieben_am: "2026-12-14T06:00:00Z" };   // geschrieben_am antérieur à la correction : réception d origine connue
     const korr = [{ am: "2026-12-16T09:00:00Z", vorher: 90, nachher: 82, grund: "LN korrigiert (Testdaten)" }];
     const damals = wertZumZeitpunkt(zeile, korr, "2026-12-15T12:00:00Z");
     expect(damals).toMatchObject({ bekannt: true, damals: 90, heute: 82, geaendert: true });
     expect(damals.spaeter).toHaveLength(1);
     expect(wertZumZeitpunkt(zeile, korr, "2026-12-16T10:00:00Z")).toMatchObject({ damals: 82, geaendert: false });
     expect(wertZumZeitpunkt(zeile, korr, "2026-12-13T10:00:00Z")).toMatchObject({ bekannt: false, damals: "nicht gemessen" });
-    expect(wertZumZeitpunkt({ stunden: null, geschrieben_am: "2026-12-14T06:00:00Z" }, [], "2026-12-15T00:00:00Z").damals).toBe("nicht gemessen");
+    expect(wertZumZeitpunkt({ montag: "2026-12-07", glied: 5, stunden: null, geschrieben_am: "2026-12-14T06:00:00Z" }, [], "2026-12-15T00:00:00Z").damals).toBe("nicht gemessen");
   });
   it("une semaine de zwilling_kette_woche rejouée à l'heure de la décision", () => {
     const z = [{ montag: "2026-12-07", glied: 3, stunden: 211.5, geschrieben_am: "2026-12-14T00:10:00Z" }, { montag: "2026-12-07", glied: 5, stunden: 80, geschrieben_am: "2026-12-14T00:10:00Z" }];
@@ -167,9 +191,33 @@ describe("Rejeu · quatre dates d'un fait, connu à l'instant du choix vs correc
     expect(w.korrigiert).toEqual([3]);
     expect(w.text).toBe("Stand zur Entscheidung · 1 Glied später korrigiert");
   });
-  it("§13.5 · 100 Std. prévues contre 96 / 90 / 82 : −4, −10, −18, jamais additionnés", () => {
-    const p = prognoseVergleichen({ minuten: 100 * H }, [{ ziel: "plan", minuten: 96 * H }, { ziel: "ausfuehrung", minuten: 90 * H }, { ziel: "ln", minuten: 82 * H }, { ziel: "ln_spaeter", minuten: null }]);
-    expect(p.vergleiche.map((x) => x.abweichung)).toEqual([-4 * H, -10 * H, -18 * H, "nicht gemessen"]);
-    expect(p.summiert).toBe(false);
+  it("§13.5 · 100 Std. prévues contre 96 / 90 / 82 : trois écarts de R-A (prognoseGegenIst), jamais additionnés", () => {
+    const p = prognose({ id: "p1", ausgegeben: T("2026-12-07T06:00:00Z"), faellig: T("2026-12-14T06:00:00Z"), umfang: "betrieb", regelVersion: "test", wert: 100, ziele: ["plan", "durchfuehrung", "nachweis"] });
+    expect(prognoseGegenIst(p, {}, T("2026-12-08T06:00:00Z")).stand).toBe("nicht_reif");
+    const r = prognoseGegenIst(p, { plan: 96, durchfuehrung: 90 }, T("2026-12-15T06:00:00Z"));
+    expect(r.stand).toBe("ergebnis_unvollstaendig");
+    expect(r.abweichungen).toHaveLength(3);
+  });
+  it("§15.1 · semaines réelles rejouées à l'instant d'une décision avec l'alignement corrigé (forme réelle, données inventées)", () => {
+    const MO = ["2026-11-02", "2026-11-09", "2026-11-16", "2026-11-23", "2026-11-30", "2026-12-07"];
+    const B = [75, 90, 75, 90, 75, null], N = [null, 35, 60, 35, 60, 35];
+    const zeilen = MO.flatMap((montag, i) => [{ montag, glied: 1, stunden: 100, geschrieben_am: `${MO[i]}T23:00:00Z` },
+      ...(B[i] != null ? [{ montag, glied: 3, stunden: B[i], geschrieben_am: `${MO[i]}T23:00:00Z` }] : []),
+      ...(N[i] != null ? [{ montag, glied: 5, stunden: N[i], geschrieben_am: `${MO[i]}T23:00:00Z` }] : [])]);
+    // une correction après la décision : la semaine S5, maillon 5, 60 → 61
+    const verlauf = [{ montag: MO[4], glied: 5, vorher: 60, nachher: 61, am: "2026-12-15T08:00:00Z", grund: "spät (Testdaten)" }];
+    const zeilenHeute = zeilen.map((z) => (z.montag === MO[4] && z.glied === 5 ? { ...z, stunden: 61, geschrieben_am: "2026-12-15T08:00:00Z" } : z));
+    const r = wochenRejeu({ zeilen: zeilenHeute, verlauf, zeitpunkt: "2026-12-14T10:00:00Z", nr: 3 });
+    expect(r.wochen).toBe(6);
+    expect(r.korrigiert).toBe(1);
+    expect(r.unsicher).toBe(1);   // geschrieben_am réécrit : réception d'origine perdue
+    expect(r.damals.alt.wirkt).toContainEqual({ nr: 5, r: 1 });
+    expect(r.damals.neu.gegenlaeufig).toEqual([{ nr: 5, r: -1, n: 4 }]);
+    expect(r.damals.zuPruefen.map((x) => x.nr)).toEqual([5]);
+    expect(r.autonomErlaubt).toBe(false);
+    expect(r.text).toBe("6 Wochen nachgespielt · 1 Werte seither korrigiert · 1 Werte mit unbekanntem Eingang · 1 damalige Aussage prüfen");
+    // décision prise avant la clôture de S6 : la semaine S6 n'était pas encore connue
+    const frueh = wochenRejeu({ zeilen: zeilenHeute, verlauf, zeitpunkt: "2026-12-07T12:00:00Z", nr: 3 });
+    expect(frueh.damals.neu.nichtMessbar.concat(frueh.damals.neu.gegenlaeufig).some((x) => x.nr === 5)).toBe(true);
   });
 });

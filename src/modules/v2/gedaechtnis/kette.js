@@ -4,7 +4,7 @@
 //  ② le registre économique (statistik/entscheidungen.js:1, state:statistik_entscheidungen ; statuts wirtschaft.js:357).
 //  Les deux sont relus avec les MÊMES niveaux de preuve (beweis.js) et les opérations attestées par les modules.
 //  Un statut du registre (« Umgesetzt ») n'est PAS une exécution attestée : il dit ce que l'utilisateur a déclaré ;
-//  la preuve reste l'accusé du module (vertrag.local.js istBelegt).
+//  la preuve reste l'accusé du module (dossierBezug.js istBelegt).
 //  PUR.
 // ============================================================
 import { beweisLesen, hebelBewerten } from "./beweis.js";

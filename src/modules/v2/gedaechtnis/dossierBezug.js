@@ -1,5 +1,5 @@
 // ============================================================
-//  V2 · L6 GEDÄCHTNIS · vertrag.local.js (T-D, 16.12.2026) — ALIGNÉ SUR LE DOSSIER DE T-A (v2/dossier/entscheidung.js).
+//  V2 · L6 GEDÄCHTNIS · dossierBezug.js (T-D, 16.12.2026 ; renommé en vague 2 : ce n’est plus une copie locale) — ALIGNÉ SUR LE DOSSIER DE T-A (v2/dossier/entscheidung.js).
 //  Les identifiants et la trace viennent de T-A, importés (pas recopiés) :
 //    dossier   = dossierOeffnen(…) : { id: "ent-<16 hex>", phase, ausgang: { stichtag (minute) }, operationen, pruefung, … }
 //    operation = { id: "op-<16 hex>", schluessel: "v2:<entscheidung>:<schritt>", schritt, modul, geste, art, nurMensch,

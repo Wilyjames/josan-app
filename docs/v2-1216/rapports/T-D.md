@@ -96,4 +96,128 @@ Hôtes : `dist/assets/index-*.js` contient l'hôte de prod et de staging (table 
 - T-A : les observations (réponses sur des Schichten) n'existent pas dans le dossier ; forme locale `{ id, schicht, minuten, zeit }` — à reprendre dans `v2/dossier` si utile. `ziel` d'une opération est un seul texte : une relance visant plusieurs Schichten demande plusieurs opérations.
 - REPRISE : l'hôte de prod présent dans `dist` (repli de `src/supabase.js`) est-il toléré par le critère « 0 hôte de prod » ?
 
-V2 PRÊT T-D 52abe222be
+(vague 1 close : V2 PRÊT T-D 52abe222be)
+
+---
+
+# Vague 2 · L6 mémoire branchée (§14.5, §15.1, §15.2, §15.3 logique, §18.6)
+
+## Reprise après perte du conteneur
+
+Le conteneur a été réinitialisé alors que les quatre commits de la vague 2 n'étaient pas encore poussés : ils ont été perdus. À la demande de l'utilisatrice, la vague 2 a été **reconstruite depuis le transcript de la session**, en rejouant les mêmes commandes d'écriture dans le même ordre (sans adresse de prod dans l'environnement pendant ce rejeu). Les résultats intermédiaires des tests ont été les mêmes que la première fois, puis la vague a été poussée (`dafbb29926`).
+
+## Base (ADAPTATION)
+
+| Étape | Commit |
+|---|---|
+| départ : ma branche (vague 1) | `3b9db11f31` |
+| fusion `origin/reprise/v2-integration-1216` (tous les lots + corrections REPRISE, banc `keine-lohn`) — avance rapide | `b4829f8781` |
+| fusion `origin/reprise/v2-r-a-1216` (v2/zeit, ch. 13) | `bc34b69f70` |
+| outil de lecture intégrale (`scripts/lecture/registre-pruefen.mjs`, `docs/LECTURE-INTEGRALE.md`) | `3600f9b82a` |
+| `vertrag.local.js` → `dossierBezug.js` (plus de copie locale ; réexporte T-A) | `b290f4af08` |
+| lot L6 vague 2 | `dafbb29926` |
+
+Aucune correction de REPRISE ne portait sur `gedaechtnis/` ni sur `autonomie/` (diff nul entre `3b9db11f31` et l'intégration). Le Planspiel (remis sur AUS) n'a pas été touché.
+
+**Alignement sans copie locale :**
+- **R-A :** les séries de la chaîne viennent de `zeit/lesen/ketteWoche.js reihenAusKetteWoche` ; `wochen.js reihenAusHistorie` n'y ajoute que le périmètre.
+- **R-A, ch. 13 :** les quatre dates, « ce qu'on savait à t » et les corrections postérieures viennent de `zeit/zeitachse.js` (`fakt`, `wissenAm`, `korrekturenNach`), et la prévision contre l'Ist de `prognoseGegenIst`. Mes doublons `vierDaten` et `prognoseVergleichen` sont supprimés.
+- **T-A :** `dossierBezug.js` importe et réexporte `v2/dossier/entscheidung.js`.
+
+## Section → fichier → test
+
+| § | Ce qui est livré | Fichier | Test |
+|---|---|---|---|
+| 14.5 | catalogue au niveau 4 (765 / 661 / 104) et, par profil, les actes partis seuls d'après la trace serveur (`autopilot_planung_spur`) : cloches ≠ cas | `autonomie/katalog.js`, `gedaechtnis/lesen/register.js spurLesen`, `gedaechtnis/profil.js` | `autonomie/__tests__/zulaessigkeit.test.js`, `gedaechtnis/__tests__/register-profil.test.js` (« trace Autopilot… », « profils séparés… ») |
+| 14.6 | admissibilité d'un geste, blocages ordonnés, Lohn toujours humain (vague 1, tests réécrits sans import d'app) | `autonomie/zulaessigkeit.js` | `autonomie/__tests__/zulaessigkeit.test.js` |
+| 15.1 (alignement) | jointure année ISO + semaine + périmètre ; ancienne méthode versionnée ; liste « zu prüfen » | `gedaechtnis/wochen.js` (`wirkungAlt`, `methodenVergleich`) | `gedaechtnis/__tests__/wochen-q6.test.js` |
+| 15.1 (rejeu) | semaines réelles rejouées à l'instant d'une décision, ancienne et nouvelle méthode, « damals » et « heute » | `gedaechtnis/nachspielen.js` (`zeileAlsFakten`, `wertZumZeitpunkt`, `wochenRejeu`) | `gedaechtnis/__tests__/beweis.test.js` (« PIÈGE q7b:212 », « §15.1 · semaines réelles rejouées ») |
+| 15.1 (preuve) | décision → acte → réponse → résultat ; un clic sans exécution ne reçoit aucun gain ; « Umgesetzt » = gemeldet, jamais belegt | `gedaechtnis/beweis.js`, `gedaechtnis/profil.js registerStufe` | `beweis.test.js`, `register-profil.test.js` |
+| 15.1 (par profil) | « Was du entschieden hast und was daraus wurde » : données par profil pour le futur Mein Zwilling, jamais par personne | `gedaechtnis/profil.js profilGedaechtnis`, `gedaechtnis/lesen/register.js` | `register-profil.test.js` |
+| 15.2 | fiche d'une leçon ; un cas non clos ou sans données n'est pas un succès ; seuil rejoué → observé → humain | `gedaechtnis/lektion.js` | `register-profil.test.js` (« §15.2… ») |
+| 15.3 | logique de l'assistant : 3 intentions, 6 types de question, cadre de réponse, aucun chiffre sans source moteur, même circuit d'autorisation, rien d'exécuté, contexte filtré, type 6 sur le dossier | `gedaechtnis/assistent.js` | `register-profil.test.js` (« §15.3… ») |
+| 18.6 | les dix indicateurs ; ce qui n'est pas mesurable reste « nicht gemessen » avec la donnée manquante ; aucune comparaison sans référence | `gedaechtnis/nutzen.js` | `register-profil.test.js` (« §18.6… ») |
+| lecture prod | lecteur `nurLesend`, agrégats seulement | `scripts/v2-gedaechtnis/gedaechtnis-lesen.mjs` | `gedaechtnis/__tests__/lesen-skript.test.js` |
+| pureté | aucun import supabase ni paie, même transitif ; tests sans aucun import d'app | `gedaechtnis/index.js` | `gedaechtnis/__tests__/reinheit.test.js`, `src/modules/v2/__tests__/keine-lohn.test.js` |
+
+## Prod
+
+**Prod gelesen (nur lesend)**, en SELECT seulement par `scripts/v2-gedaechtnis/gedaechtnis-lesen.mjs --prod`. L'adresse vient de l'environnement de la session ; elle n'a jamais été imprimée, ni aucune clé. Pour les tables de décisions, seuls des agrégats ont été lus (comptes et noms de clés, sans aucun contenu).
+
+| Lu | Constat |
+|---|---|
+| registre des décisions | **vide** : ni clé `state:statistik_entscheidungen` dans `app_state`, ni ligne dans la table `statistik_entscheidungen` (ni dans `…_verlauf`), ni entrée kv |
+| trace Autopilot `autopilot_planung_spur` | **0 ligne** |
+| `zwilling_kette_woche` | 14 lignes, 2 semaines (2026-11-30, 2026-12-07) → méthode alignée **nicht messbar** (4 paires nécessaires) |
+| `zwilling_kette_woche_verlauf` | 0 correction |
+
+Conséquence : aucun profil n'a encore d'historique de décisions. La mémoire est branchée et testée sur des données inventées de même forme ; elle se remplira dès que le registre et la trace auront des lignes.
+
+## Données manquantes et pièges trouvés
+
+- **`korrigieren` réécrit `geschrieben_am = now()`** (migration 20261213650100:212) : après une correction, la date de première réception est perdue. Règle retenue : si `geschrieben_am` est antérieur à la première correction, c'est la réception d'origine. Sinon, la réception d'origine est « nicht gemessen » et la valeur d'avant reste affichée avec `bekannt = null`. Un `vorher` null reste « nicht gemessen ».
+- **`planungsfall_erinnert`** : `anzahl` compte des cloches (destinataires × cas) et `objekt` est NULL. Le nombre de cas est donc « nicht gemessen ».
+- **Registre :** `verantwortlich` est un texte libre. Il n'est utilisé que s'il a la forme d'un profil ; sinon on applique la règle de routage du module (`BEREICH_DROLE`, puis « einsatzleiter »). Le domaine `lohn` n'est jamais lu : il est seulement compté.
+- **Aucun lien n'existe entre une ligne du registre et une opération de module.** Le niveau « Ausführung belegt » n'est donc pas mesurable depuis le registre, et un résultat saisi reste « gemeldet », sans gain attribué.
+
+## Décisions prises (vague 2)
+
+- Le registre réel est lu d'abord dans la table serveur (migration 20260912220000:449), puis dans l'ancienne clé `app_state`. Le SQL ne sélectionne aucune colonne nominative ni de texte libre, et le profil est calculé en SQL.
+- Les tests ne font plus aucun import d'app : les modules d'app tirent la paie par chaîne transitive. La concordance passe par le texte source lu sans exécution, et `reinheit.test.js` le vérifie.
+- Montants : ils figurent dans le moteur (sous-objet `geld`, affichage soumis à geldSicht) mais ne sont jamais imprimés par le lecteur.
+- Aucune migration : rien à écrire, tout est lu depuis les tables existantes.
+
+## Tests (vague 2)
+
+- `TZ=UTC npx vitest run src/modules/v2/gedaechtnis src/modules/v2/autonomie` → **6 fichiers, 70/70 verts**
+- `TZ=Europe/Berlin` (mêmes dossiers) → **6 fichiers, 70/70 verts**
+- `src/modules/v2/__tests__/keine-lohn.test.js` : 4 échecs, tous hors de mon lot et déjà renvoyés par REPRISE (`dossier/lesen/index.js`, `projekte.js`, `wochenplan.js`, `resilienz/lesen/suchauftrag.js`). Aucun fichier de `gedaechtnis/` ni d'`autonomie/` en défaut.
+
+## Build (vague 2)
+
+Adresses factices (`VITE_SUPABASE_URL_STAGING=https://bank.supabase.co`, production vide) : **137 assets** (≤ 140, même nombre qu en vague 1), 0 hôte `*.supabase.co`, hôte prod absent, aucune chaîne du lot dans le bundle (clés AUS, aucun écran). `src/legacy/App.jsx` : 22520 lignes. `dist` supprimé.
+
+## Lecture intégrale
+
+**Périmètre** (39 fichiers, lus de la première à la dernière ligne, par tranches) :
+- **mon lot :** `src/modules/v2/gedaechtnis` (avec `lesen/` et `__tests__/`), `src/modules/v2/autonomie` (avec `__tests__/`), `scripts/v2-gedaechtnis` ;
+- **sources réelles reprises :**
+  - code d'app : `src/modules/statistik/entscheidungen.js`, `zwillingRegler/q6/wirkung.js`, `q6/wirkungDatum.js`, `q1Konzept/regelschleife.js`, `src/lib/autopilot/autopilot.js`, `zwillingRegler/selbst/selbst.js`, `stufe5/stand.js`, `autopilotPlanung/tauschAuto.js` ;
+  - moteurs V2 : `v2/dossier/entscheidung.js`, `v2/zeit/zeitachse.js`, `v2/zeit/lesen/ketteWoche.js`, `v2/l0/regeln.js` ;
+  - migrations : `20261213140000`, `20261213650100`, `20261214130000`, `20261214130100` ;
+  - scripts : `scripts/v10/balayage/sql-mondes.mjs`, `scripts/lecture/registre-pruefen.mjs`.
+
+**Exclus (paie), jamais ouverts :** `lohn*`, `lohnsaetze`, `src/lib/lohn*`, `src/modules/lohn/**`, `AbwesenheitenView.jsx`, `woche.js`, `vertretungQuelle.js`.
+
+**Lu en partie seulement, donc hors périmètre prouvé :** `20260912220000_projekte_statistik_doku_tabellen.sql` (lignes 440-500 et 1835-1890, pour la forme de la table du registre).
+
+Registre : `docs/v2-1216/rapports/registre-T-D.json`. Commande :
+`node scripts/lecture/registre-pruefen.mjs docs/v2-1216/rapports/registre-T-D.json <les chemins ci-dessus>`
+
+```
+périmètre : 39 fichiers, 4834 lignes ; registre : 39 fichiers
+LECTURE INTÉGRALE PROUVÉE
+```
+
+**Défauts trouvés à la lecture, corrigés** (`dfa4b85621`, nombre de lignes inchangé, tests ajoutés ou ajustés) :
+- `assistent.js:33` : `\b` ignore « ü », donc « Üben » et « Übung » étaient classés « frage » ;
+- `assistent.js:88` : « 1 offene Schritt » est devenu « 1 offener Schritt » ;
+- `nutzen.js:36` : une liste de dossiers vide donnait « teilweise » avec 0 ; l'indicateur reste maintenant « nicht gemessen » ;
+- `dossierBezug.js:2` : coquille de commentaire.
+
+**Gardés après examen :**
+- `lesen/register.js:64` : un potentiel 0 + 0 donne `null`. 0 est la valeur par défaut de la base quand rien n'est saisi, donc « nicht gemessen » est juste.
+- `profil.js` : le compteur « offen » inclut « Entschieden ». Décidé sans aucune exécution, ça reste un clic sans gain.
+
+**Constats sur les sources réelles** (confirment ou bornent ce que suppose T-D) :
+- `tauschAuto.js:21` : `TAUSCH_AUTO_FREIGEGEBEN = false`. Le compteur `tausch_umgesetzt` vaut 0 parce que le geste est désactivé, pas parce qu'on l'a mesuré.
+- `20261214130000:194, :212-213` : `v_geschr` compte des cloches, réécritures comprises. La trace n'existe qu'avec l'autopilote, et `objekt` est NULL.
+- q7b `:212` : `geschrieben_am` est réécrit. `:215-216` : une insertion par correction a `vorher` NULL, ce qui confirme le cas `bekannt = null`.
+- `20261213140000:129` : la RPC `zwilling_kette_woche_lesen` ne rend pas `geschrieben_am`. Le rejeu doit lire la table, ce que fait mon lecteur.
+- `entscheidungen.js:111-112` : `verantwortlichDrole` n'est pas stocké. Le profil se rabat sur la règle de domaine et peut différer du vrai destinataire.
+- `entscheidungen.js:234-235` : une correction ajoute une ligne « Vorgeschlagen » au verlauf. Dans le verlauf, « Vorgeschlagen » ne veut donc pas toujours dire une nouvelle proposition.
+- `wirkungDatum.js:74` : même avec le hotfix, une corrélation négative n'est pas signalée. Seule la méthode alignée liste « gegenläufig ».
+- `l0/regeln.js:187` : une semaine reçue deux fois est exclue. `wochen.js` la garde en résolvant par révision.
+- `sql-mondes.mjs:168-182` : la porte SQL exécute n'importe quelle requête. La garde de lecture seule n'existe que dans `gedaechtnis-lesen.mjs` (`nurLesend`).
+
+V2 PRÊT T-D vague 2 47b71ad025

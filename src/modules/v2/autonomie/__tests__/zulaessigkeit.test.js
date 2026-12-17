@@ -1,10 +1,7 @@
 // V2 · L7 · contrôle d'admissibilité EN LECTURE SEULE (§14.5–14.6), recettes R59, R56, R33. Données fictives.
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
-import * as AP from "../../../../lib/autopilot/autopilot.js";
-import { STUFE5_SCHALTER } from "../../../zwillingRegler/stufe5/stand.js";
-import { SELBST_BEREICHE } from "../../../zwillingRegler/selbst/selbst.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
 import * as AUT from "../index.js";
 import { gesteZulaessig, effektiveStufe, katalogStand, INVENTAR_1214, MEISTER, DOMAENEN, REGEL, BEREICH, LOHN_SATZ, STUFE5_SCHLUESSEL, domaeneSchluessel } from "../index.js";
@@ -13,27 +10,45 @@ const ALLES_AN = Object.fromEntries([[MEISTER, "an"], ...DOMAENEN.filter((d) => 
 const RECHT = { verantwortlich: true, ausfuehrend: true };
 const lage = (extra = {}) => ({ karte: { ...ALLES_AN }, seite: { global: 4 }, recht: RECHT, quellen: { plan: "gelesen" }, jetzt: "2026-12-16T10:00:00Z", ...extra });
 
-afterEach(() => { AP.autopilotLeserSetzen(null); AP.autopilotStufenSetzen(null); });
+// Vague 2 : AUCUN import du code de l'app (lib/autopilot/autopilot.js, stufe5/stand.js, selbst/selbst.js tirent la paie par
+// chaîne transitive : schalterKarte/supabase → … → lohn*). La concordance se vérifie sur le TEXTE source, lu sans l'exécuter.
+const quelle = (rel) => readFileSync(resolve(__dirname, rel), "utf8");
+const AP_Q = quelle("../../../../lib/autopilot/autopilot.js");
+const STUFE5_Q = quelle("../../../zwillingRegler/stufe5/stand.js");
+const SELBST_Q = quelle("../../../zwillingRegler/selbst/selbst.js");
+/** autopilotAn + autopilotStufe + autopilotDarf, recopiés de autopilot.js:25-60 (le test vérifie que ces lignes sont bien là). */
+function darfReferenz(karte, stufen, d, noetig) {
+  const dom = ["netz", "plan", "terrain", "ln", "geld", "res", "verw", "komm"];
+  const meister = karte["zwilling:autopilot_1214"] === "an";
+  const an = dom.includes(d) && (d === "netz" ? meister : meister && karte[`autopilot:${d}_1214`] === "an");
+  const n = !an || !stufen ? null : (Number.isInteger(stufen[d]) && stufen[d] >= 1 && stufen[d] <= 5 ? stufen[d] : null);
+  return n != null && Number.isInteger(noetig) && noetig >= 1 && noetig <= 5 && n >= noetig;
+}
 
 describe("concordance avec le code réel (lecture, sans import dans le moteur)", () => {
-  it("clés, domaines, règle des niveaux = lib/autopilot/autopilot.js ; Stufe 5 = stufe5/stand.js", () => {
-    expect(MEISTER).toBe(AP.AUTOPILOT_SCHALTER);
-    expect([...DOMAENEN]).toEqual([...AP.AUTOPILOT_DOMAENEN]);
-    for (const d of DOMAENEN) expect(domaeneSchluessel(d)).toBe(AP.autopilotDomaeneSchalter(d));
-    expect({ ...REGEL }).toEqual({ ...AP.AUTOPILOT_REGEL });
-    expect(STUFE5_SCHLUESSEL).toBe(STUFE5_SCHALTER);
-    for (const b of Object.values(BEREICH)) expect(Object.keys(SELBST_BEREICHE)).toContain(b);
+  it("clés, domaines, règle des niveaux = lib/autopilot/autopilot.js ; Stufe 5 = stufe5/stand.js (texte source)", () => {
+    expect(AP_Q).toContain(`export const AUTOPILOT_SCHALTER = "${MEISTER}";`);
+    expect(AP_Q).toContain(`export const AUTOPILOT_DOMAENEN = Object.freeze([${DOMAENEN.map((d) => `"${d}"`).join(", ")}]);`);
+    expect(AP_Q).toContain("export const autopilotDomaeneSchalter = (domaene) => `autopilot:${domaene}_1214`;");
+    for (const d of DOMAENEN) expect(domaeneSchluessel(d)).toBe(`autopilot:${d}_1214`);
+    expect(AP_Q).toContain(`export const AUTOPILOT_REGEL = Object.freeze({ VORSCHLAG: ${REGEL.VORSCHLAG}, NACH_JA: ${REGEL.NACH_JA}, ALLEIN: ${REGEL.ALLEIN} });`);
+    expect(STUFE5_Q).toContain(`export const STUFE5_SCHALTER = "${STUFE5_SCHLUESSEL}";`);
+    const sel = SELBST_Q.slice(SELBST_Q.indexOf("export const SELBST_BEREICHE"));
+    for (const b of Object.values(BEREICH)) expect(sel.slice(0, sel.indexOf("});"))).toMatch(new RegExp(`\\b${b}\\s*:`));
   });
   it("même verdict que autopilotDarf(d, 4) sur la partie clé + niveau (droit lu, sources lues)", () => {
+    expect(AP_Q).toContain('if (domaene === "netz") return autopilotMeisterAn();');
+    expect(AP_Q).toContain("return autopilotMeisterAn() && an(autopilotDomaeneSchalter(domaene));");
+    expect(AP_Q).toContain("return Number.isInteger(n) && n >= 1 && n <= 5 ? n : null;");
+    expect(AP_Q).toContain("return n != null && Number.isInteger(noetig) && noetig >= 1 && noetig <= 5 && n >= noetig;");
     const faelle = [
       [{ ...ALLES_AN }, 4], [{ ...ALLES_AN }, 3], [{ ...ALLES_AN, [MEISTER]: "aus" }, 5], [{ ...ALLES_AN, "autopilot:res_1214": "aus" }, 4], [{ ...ALLES_AN }, 5],
     ];
     for (const [karte, n] of faelle) {
-      AP.autopilotLeserSetzen((k) => karte[k] === "an");
-      AP.autopilotStufenSetzen(Object.fromEntries(DOMAENEN.map((d) => [d, n])));
+      const stufen = Object.fromEntries(DOMAENEN.map((d) => [d, n]));
       for (const d of ["plan", "res", "komm", "netz"]) {
         const v2 = gesteZulaessig({ id: `${d}:test`, domaene: d, noetig: 4 }, lage({ karte, seite: { global: n }, stufe5Verfuegbar: true }));
-        expect(v2.koennte).toBe(AP.autopilotDarf(d, 4));
+        expect(v2.koennte).toBe(darfReferenz(karte, stufen, d, 4));
       }
     }
   });

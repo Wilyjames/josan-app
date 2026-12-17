@@ -6,11 +6,11 @@
 //  comme une CHRONOLOGIE ; aucune attribution causale sans méthode d'estimation documentée (niveau « effet estimé »).
 //  Réutilise (sans l'importer : regelschleife.js lit localStorage) l'état de la boucle q1Konzept/regelschleife.js:52
 //  `schleifeSchritt` / :85 `schleifeStarten` — `stand`, `gestartet`, `start_luecke`, `luecke`.
-//  Décisions et opérations : la forme de T-A (v2/dossier/entscheidung.js), via ./vertrag.local.js.
-//  PUR : importe ./vertrag.local.js (→ v2/dossier) et v2/kern.
+//  Décisions et opérations : la forme de T-A (v2/dossier/entscheidung.js), via ./dossierBezug.js.
+//  PUR : importe ./dossierBezug.js (→ v2/dossier) et v2/kern.
 // ============================================================
 import { stundenText } from "../kern/zeit.js";
-import { normBeobachtung, istBelegt, belegtZeit, gehoertZu, istVersuch, zielSchichten } from "./vertrag.local.js";
+import { normBeobachtung, istBelegt, belegtZeit, gehoertZu, istVersuch, zielSchichten } from "./dossierBezug.js";
 
 export const STUFEN = Object.freeze([
   { code: "vorschlag_offen", text: "Vorschlag angesehen" },
