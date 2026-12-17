@@ -17,6 +17,7 @@ import KAT from "../../planspiel1215/lesen/ablaeufeV2_1216.gen.json";
 import {
   SIGNALE, ALT, PAIE_UNVERAENDERT, FAMILIEN, BUERO, SONDER, KANAELE, SIGNALE_V2_SCHALTER,
   signaleV2An, paliersVon, neuVon, kanalFuer, signaleFuerProfil, empfaengerFuerRegel, planspielPlan, signalVon,
+  TROUS_SCHALTER, signalAktiv,
 } from "../signalPlan.js";
 
 const MESSUNG = JSON.parse(readFileSync("docs/ablaeufe-1216/messung-prod-1216.json", "utf8"));
@@ -194,7 +195,7 @@ describe("⑥ AUS = l'app d'aujourd'hui", () => {
   });
   it("la forme du Planspiel", () => {
     const p = planspielPlan();
-    expect(p.length).toBe(SIGNALE.length);
+    expect(p.length).toBe(SIGNALE.filter((s) => !s.schalter).length);   // C8 K7 : sans carte, les signaux sous clé de plus restent dehors
     for (const z of p) expect(Object.keys(z).sort()).toEqual(["ablauf", "kanal", "name", "profile", "typ", "wann"]);
   });
 });
@@ -228,7 +229,7 @@ describe("⑧ le Planspiel lit la source sous la clé, AUS à l'octet", async ()
   it("« an » : le lecteur des signaux lit la source, chaque profil voit les siens", () => {
     const karte = { ...basis, "concept:ablaeufe_v2_1216": "an", [SIGNALE_V2_SCHALTER]: "an" };
     const r = H.quellenFuer(q, { heute: "2026-12-16", karte, profil: "kraftstoff" });
-    expect(r.signale.signalPlan.length).toBe(SIGNALE.length);
+    expect(r.signale.signalPlan.length).toBe(SIGNALE.filter((s) => signalAktiv(s, karte)).length);   // C8 K7
     const l = lesenSignale(r.signale, { profil: "kraftstoff", heute: "2026-12-16" });
     const meine = l.eintraege.filter((e) => e.art === "signal" && e.fuerMich).map((e) => e.id).sort();
     expect(meine).toEqual(signaleFuerProfil("kraftstoff", karte).map((s) => s.typ).sort());
@@ -237,5 +238,32 @@ describe("⑧ le Planspiel lit la source sous la clé, AUS à l'octet", async ()
   });
   it("aucune lecture de plus (la source est un module statique)", () => {
     expect(Object.keys(H.LESER_PLUS).sort()).toEqual(["draehte", "ereignisStarts", "eskalation", "katalog", "leitstand", "netzVerlauf", "verteilung", "verteilungLesung"]);
+  });
+});
+
+describe("⑨ C8 K7 : les trous de K6 sous hotfix:signal_trous_1217 (AUS par défaut)", () => {
+  const MIT = { ...AN, [TROUS_SCHALTER]: "an" };
+  it("seul assistent_relais porte la clé ; le pas d4 existe ; aucune source d'avant reprise (la cloche reste telle quelle)", () => {
+    expect(SIGNALE.filter((s) => s.schalter).map((s) => [s.typ, s.schalter])).toEqual([["assistent_relais", TROUS_SCHALTER]]);
+    const s = signalVon("assistent_relais");
+    expect([s.ablauf, s.an, s.kanal, s.vorher]).toEqual(["d4_smart_relais_antwort#1", ["traeger"], "sofort", undefined]);
+    expect(schrittVon(s.ablauf).profil).toBe("teamleiter");
+  });
+  it("clé AUS (absente, « aus », « AN ») : chaque lecture rend ce qu'elle rendait sans le signal", () => {
+    for (const v of [undefined, "aus", "AN", "ein"]) {
+      const k = v === undefined ? AN : { ...AN, [TROUS_SCHALTER]: v };
+      expect(kanalFuer("assistent_relais", k)).toBeNull();
+      expect(planspielPlan(k).map((z) => z.typ)).not.toContain("assistent_relais");
+      for (const p of BUERO) expect(signaleFuerProfil(p, k).map((x) => x.typ)).not.toContain("assistent_relais");
+    }
+  });
+  it("clé AN : la cloche du relais est « sofort », rattachée au pas d4 ; aucun profil du bureau imposé (le porteur)", () => {
+    expect(kanalFuer("assistent_relais", MIT)).toBe("sofort");
+    expect(planspielPlan(MIT).find((z) => z.typ === "assistent_relais")).toEqual({ typ: "assistent_relais", name: "Weitergegebene Frage", profile: ["traeger"], kanal: "sofort", wann: signalVon("assistent_relais").wann, ablauf: "d4_smart_relais_antwort#1" });
+    for (const p of BUERO) expect(signaleFuerProfil(p, MIT).map((x) => x.typ)).not.toContain("assistent_relais");
+    expect(kanalFuer("assistent_relais", { [TROUS_SCHALTER]: "an" })).toBeNull();   // sans concept:signale_v2_1216 : rien
+  });
+  it("aucune ligne au serveur : le plan 20261216300000 ne nomme pas assistent_relais (master garde ses questions)", () => {
+    expect(readFileSync("supabase/migrations/20261216300000_signale_v2.sql", "utf8")).not.toContain("assistent_relais");
   });
 });

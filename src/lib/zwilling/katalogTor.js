@@ -143,7 +143,7 @@ export function jumeauKatalogSchritte(id, an = schalterAn) {
 //  Rend l'objet à étaler dans les quellen du lecteur : { signalPlan } ou {}.
 export function signalPlanFuer(karte) {
   try {
-    if (karte && typeof karte === "object" && karte[SIGNALE_V2_SCHALTER] === "an") return { signalPlan: planspielPlan() };
+    if (karte && typeof karte === "object" && karte[SIGNALE_V2_SCHALTER] === "an") return { signalPlan: planspielPlan(karte) };   // C8 K7 : les signaux sous clé de plus suivent la carte
   } catch { /* plan illisible : le plan d'hier */ }
   return {};
 }
