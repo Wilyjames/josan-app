@@ -1,0 +1,49 @@
+{
+ "fichiers": {
+  "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx": {
+   "lignes": 127,
+   "tranches": [
+    [
+     1,
+     61,
+     "En-tête « Mein Regelkreis » (clé zwilling:profil_regelkreis_1213), table STAND des quatre états (erreicht/Abweichung/nicht gemessen/noch nicht messbar), h()=std() pour « Std. », CSS zpr- du composant ; aucun calcul ni écriture."
+    ],
+    [
+     62,
+     127,
+     "Rendu : compte `offen` = objectifs en abweichung ; tuile de charge : « — noch nicht gemessen » si non lu, sinon « 0 Std. nichts blockiert » dès que faelle===0 (même si des sources sont stumm ou des objectifs nicht_gemessen), « ≈ X Std. … geschätzt » ou N Fälle ; liste des objectifs, trois actions triées par heures ; si premium_ueberall AN, délègue à RegelkreisPremium. Aucune écriture en base."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape4/profilRegelkreis.js": {
+   "lignes": 183,
+   "tranches": [
+    [
+     1,
+     113,
+     "Définit les 15 boucles de profils (objectifs de départ ch. 11 avec règles du Kompass), maillons GLIEDER 1–7 et conditions ; forfait SCHICHT_H=8 Std. par fait pour 20 règles ; stundenVon : heures portées par le fait si finies, sinon null sous fix:stundenkette_wahrheit_1213, sinon 8×anzahl marqué geschätzt. Pur, aucune lecture réseau ni écriture."
+    ],
+    [
+     114,
+     183,
+     "profilRegelkreis : par objectif, nicht_messbar sans règle, nicht_gemessen si non lu ou règle stumm ou règle étrangère non mesurée, sinon somme des cas (zahl, anzahl tronqué ≥1) et des heures via stundenOderNull ; heures du profil sommées sur toutes les tâches de la file une fois ; top 3 actions par heures ; alleWahr exige file vide, aucun stumm et tous objectifs erreicht. gliedText, regelnDesProfils, regelkreisRuhig ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape5/ImpaktVorschau.jsx": {
+   "lignes": 200,
+   "tranches": [
+    [
+     1,
+     96,
+     "Volet d'aperçu d'impact (clé zwilling:modul_band_1213) : CSS ziv-, ZivFolgen (lit, Einweisung, matériel), impaktSatz qui compose Schichten, « X Std. laut Plan » par String(stunden).replace('.',',') sans arrondi ni séparateur de milliers, profils touchés (Set), points ouverts/fermés/rouges. Aucune écriture."
+    ],
+    [
+     97,
+     200,
+     "Karte : rang affiché seulement si les options diffèrent ; « X Std. ohne Besetzung » (replace point→virgule) ; points ouverts « · e.stunden Std. » brut sans virgule décimale ; pied « Stunden laut Plan, ohne Pause ». ImpaktVorschau choisit la clé selon la geste, calcule via impakt.js/raccord7/impaktMehr à partir de entscheidungenFuerOhneVeroeffentlichung, ajoute folgen et AbwesenheitErsatz. Lecture seule, aucune écriture en base."
+    ]
+   ]
+  }
+ }
+}
