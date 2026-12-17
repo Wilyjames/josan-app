@@ -193,3 +193,9 @@ Ce fichier est mis à jour par la coordination à chaque lot (colonne « Fait »
 - Front : reprise/pose-1217-i @ f0f94a710b → index-Drs0fgTu.js. B 47 V9a, 48 V9c, 49 V9b-res ; V2 K6 (abdeckung). 60 tests UTC + Berlin verts ; build 139, 0 hôte. Aucune migration.
 - Clés prod + staging AN : vernetzung:admin_tuer_1217, ich_1217, entwurf_objekt_1217 ; aussi frist_einheit, autonomie_beleg, ereignis, luecken_* (10). Smoke 8/8.
 - Ordres Chefin : AUTO-MAX sauf paie (B LOT 51) ; Planspiel = pupitre (fenêtre P) ; anciens Abläufe effacés partout (V2 K8).
+
+## AUTO-MAX en PROD (17.12, ~14:15) — ordre de la Chefin « tout au plus haut sauf la paie »
+- Clé vernetzung:auto_max_1217 AN (prod + staging), puis migrations B LOT 51b (reprise/b51-auto-max-1217 @ 17d1cc9495) : 20261217202000_auto_max et 202100_auto_max_katalog, posées en staging puis en prod.
+- Résultat prod : zwilling_ablauf_stufe 168 Abläufe (32 à 2, 65 à 3, 71 à 4) ; zwilling_autonomie 1 483 lignes (1 480 à 4, 3 à 5). Avant, les deux tables étaient VIDES (tout en « Standard »).
+- Paie intouchée (11 Abläufe, ancres lohn exclues). Retour : inverse 202100 PUIS inverse 202000. Smoke 8/8.
+- Le code de b51 (générateur, bancs) entre dans la pose k.
