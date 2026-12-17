@@ -324,6 +324,11 @@
       "koerper:c19_sperre_folgt_an()",
       "koerper:konto_gueltig_sperre_folgt()",
       "koerper:konto_gueltig_sperre_luecken()"
+    ],
+    "20261217420100": [
+      "funktion:signale_v2_an()",
+      "funktion:signale_v2_stufe(p_typ text, p_seit timestamp with time zone, p_jetzt timestamp with time zone)",
+      "funktion:signale_v2_vor_einfuegen()"
     ]
   },
   "jamais": {
