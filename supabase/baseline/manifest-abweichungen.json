@@ -6000,6 +6000,32 @@
     "20261217100000": [
       "funktion:zwilling_einheitlich_ensemble_an()",
       "koerper:zwilling_einheitlich_ensemble_an()"
+    ],
+    "20261217410000": [
+      "constraint:sicherheit_journal_1217.sicherheit_journal_1217_ergebnis_check",
+      "constraint:sicherheit_journal_1217.sicherheit_journal_1217_pkey",
+      "constraint:sicherheit_journal_1217.sicherheit_journal_1217_punkt_check",
+      "funktion:c14_f2b_abgelehnt()",
+      "funktion:c14_f2b_garde(p_geste text)",
+      "funktion:c14_f2b_nur_service_an()",
+      "funktion:c14_f2b_spur(p_geste text, p_marken jsonb)",
+      "index:sicherheit_journal_1217_pkey",
+      "koerper:c14_f2b_abgelehnt()",
+      "koerper:c14_f2b_garde(p_geste text)",
+      "koerper:c14_f2b_nur_service_an()",
+      "koerper:c14_f2b_spur(p_geste text, p_marken jsonb)",
+      "recht:sicherheit_journal_1217 anon",
+      "recht:sicherheit_journal_1217 authenticated",
+      "recht:sicherheit_journal_1217 service_role",
+      "spalte:sicherheit_journal_1217.am",
+      "spalte:sicherheit_journal_1217.detail",
+      "spalte:sicherheit_journal_1217.ergebnis",
+      "spalte:sicherheit_journal_1217.geste",
+      "spalte:sicherheit_journal_1217.id",
+      "spalte:sicherheit_journal_1217.punkt",
+      "spalte:sicherheit_journal_1217.rolle",
+      "spalte:sicherheit_journal_1217.wer",
+      "tabelle:sicherheit_journal_1217"
     ]
   },
   "jamais": {
