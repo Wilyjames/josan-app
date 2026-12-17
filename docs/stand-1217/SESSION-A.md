@@ -10,7 +10,7 @@ Branche : `reprise/planspiel-korrektur-1216` (départ f9a1588ada). Plan : `docs/
 | A2 | 951f18e21b | Soll dans la ville, clé `planspiel:soll_gesten_1217` (AUS) |
 | A3 | ac00e67da0 | Autopilot par domaine et Netz-Stufe 0–3 depuis la ville, clé `planspiel:autopilot_netz_1217` (AUS) |
 | A4 | 2366700639 | banc de fidélité PGlite « N faits → N animations, 0 sans fait » (aucun code de l'app changé) |
-| A5 | (voir commit) | après B4 (817e659728) : la ville lit les envois de signaux et la file du Kompass (miroir en lecture seule, clé `planspiel:spiegel_1217`, AUS) ; les ponts deviennent réels ; AUCUNE migration (lectures déjà là : Verlauf du Netz, état unique de la file) |
+| A5 | 10b1daca95 | après B4 (817e659728) : la ville lit les envois de signaux et la file du Kompass (miroir en lecture seule, clé `planspiel:spiegel_1217`, AUS) ; les ponts deviennent réels ; AUCUNE migration (lectures déjà là : Verlauf du Netz, état unique de la file) | — bancs sur 10b1daca95 : Planspiel 39/39 UTC et 39/39 Berlin (sécurité et gardes comprises), build 139 assets (fausses VITE_SUPABASE_*), O11 AUS VERT contre 52ce3acb12, rassembler --check vert
 
 ## Choix tranchés (sans question, notés ici)
 
