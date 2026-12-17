@@ -1,6 +1,6 @@
 # PROMPT DE REPRISE — COORDINATION josan-app (plan 1217)
 
-Mis à jour : 17.12.2026, 13:40 (Berlin). La coordination le réécrit toutes les 10 minutes.
+Mis à jour : 17.12.2026, 13:25 (Berlin). La coordination le réécrit toutes les 10 minutes.
 L'état exact des fenêtres est dans `docs/plan-1217/etat/<B|V2|C>.md`, sur LEUR branche. Chacune le pousse toutes les 10 minutes.
 
 ---
@@ -177,28 +177,53 @@ Les clés wirkung s'allument quand le domaine a passé V6.reprise et que la pose
 - netz : reste à 1, voulu ; voir B lot 42.
 - ereignis, luecken, frist et beleg : à allumer quand B a fini V6.reprise ; vérifie avec B.
 
-## 5. Dernière pose : 1217-h, EN PROD (13:40)
+## 5. Poses (mis à jour 13:25)
 
-**Branche :** `reprise/pose-1217-h` @ a96a7dd067 → index-DJICA3ti.js.
+### Pose h : EN PROD
+`reprise/pose-1217-h` @ a96a7dd067 → index-DJICA3ti.js. Voir PLAN.md.
 
-**Contenu :** voir PLAN.md, section « Pose 1217-h ».
-- Migration 201600 posée en prod et en staging.
-- Clés AN : hotfix:antraege_css_1217 et vernetzung:wirkung_geld, ln, projekte, notation et netz (_1217).
+### Clés allumées à 13:20 (prod + staging), sur l'avis de B clé par clé
+- vernetzung:frist_einheit_1217 ;
+- vernetzung:autonomie_beleg_1217 ;
+- vernetzung:ereignis_1217 ;
+- vernetzung:luecken_<10 domaines>_1217.
 
-**Prochaine pose i :**
-- B V9a, puis V9b et V9c ;
-- V2 K6 ;
-- les corrections de C24.
+Les migrations dont elles dépendent (120500, 120600, 120700) sont vérifiées dans les deux mondes. Il y a 27 clés vernetzung AN. Smoke 8/8 dans les deux mondes.
 
-**Question posée à B :** peut-on allumer vernetzung:ereignis_1217, luecken_* (10), frist_einheit_1217 et autonomie_beleg_1217 ? Attendre sa réponse clé par clé.
+**AUS restantes :**
+- vernetzung:wirkung_lohn_1217 ;
+- perf:vendor_export_1216 ;
+- les nouvelles clés de la pose i (tant qu'elle n'est pas en prod) : vernetzung:admin_tuer_1217 (V9a), vernetzung:ich_1217 (V9c), vernetzung:entwurf_objekt_1217 (V9b).
+
+### Pose i : EN COURS
+`reprise/pose-1217-i` @ f0f94a710b, poussée, worktree wt-f. Contenu :
+- B lots 47 V9a 71e8a14e54, 48 V9c 9a4e6eacde, 49 V9b-res de07d39b0b ;
+- V2 K6 2fbee8c452 (contrôle signaux ↔ Abläufe ; garde abdeckung ; aucune migration).
+
+**Avancement :** build 139, 0 hôte ; 60 tests en UTC puis Berlin, en cours.
+
+**Ensuite :**
+1. Pose staging puis prod.
+2. Smoke.
+3. Allumer admin_tuer_1217, ich_1217 et entwurf_objekt_1217 (clés client seulement, sans migration).
+
+### Rouge connu, confié à C (C24a)
+`t12-etat-cible-pglite` : il manque à ETAT-CIBLE les gardes de 13 migrations récentes.
+
+### Prochains lots attendus
+- B : LOT 50 (V9b pour komm, ln et projekte), puis C5.
+- V2 : K7, deux trous de signaux à câbler sous la clé hotfix:signal_trous_1217, migration 201800 :
+  - ArbZG : prévenir la Chefin ;
+  - relais Smart : cloche au Teamleiter.
+- C : C24a (ETAT-CIBLE), puis la suite complète des tests C24.
 
 ## 6. Fenêtres actives (3)
 
 | Fenêtre | Session | Branche | Travail |
 |---|---|---|---|
-| **B** · Abläufe / VERNETZUNG | session_01XpNVG7BeRo2QuZReuKmFeA | reprise/ablaeufe-katalog-1217 | V9a callAdmin hors App.jsx (clé vernetzung:admin_tuer_1217), puis V9b, V9c, C5 |
-| **V2** · catalogue / signaux | session_01XpNVG3HeiMc1dW5hEqgvrH | reprise/c8-k6-signale-katalog-1217 (depuis pose-1217-h) | K6 : contrôle signaux ↔ Abläufe |
-| **C** · gardes / rattrapage | session_01XpNVG2n4ECKESytF7zjCRs | reprise/c25-hotfix-antraege-css-1217 | C25 FINI (19ae0bb022) ; C24 suite complète en cours |
+| **B** · Abläufe / VERNETZUNG | session_01XpNVG7BeRo2QuZReuKmFeA | reprise/ablaeufe-katalog-1217 | V9a, V9c et V9b-res faits ; LOT 50 V9b komm/ln/projekte ; puis C5 |
+| **V2** · catalogue / signaux | session_01XpNVG3HeiMc1dW5hEqgvrH | reprise/c8-k7-trous-1217 (K7, depuis K6 2fbee8c452) | K6 : contrôle signaux ↔ Abläufe |
+| **C** · gardes / rattrapage | session_01XpNVG2n4ECKESytF7zjCRs | reprise/c25-hotfix-antraege-css-1217 | C25 EN PROD ; C24a ETAT-CIBLE puis C24 |
 
 **B : V6.reprise, domaine par domaine.**
 - Faits : verw 36, plan.r1 37, plan.r2 38, terrain 39, res 40, komm 41, netz 42, geld 43, ln 44, projekte 45, notation 46. V6.reprise est TERMINÉE.
