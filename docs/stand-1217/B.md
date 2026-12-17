@@ -1041,3 +1041,23 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - `src/lib/vernetzung` : 242/242 en UTC et en Europe/Berlin.
 - **Build factice** : 139 assets, reel 0.
 - Aucune migration.
+
+## LOT 44 · V6.reprise · ln (Postfach, Rechnung, Erlös)
+
+- **Plafonds** : 1 : 47 → 11 · 2 : 0 → 14 · 3 : 0 → 14 · 4 : 0 → 8.
+- **Fichier neuf** `wirkung/lnReprise.js` (41 surcharges). ln.js passe la table à `zeilenGesten` (1 import, 1 ligne). Les exécuteurs passent par les portes existantes ; aucun calcul de paie ni de facture n'est modifié.
+- **À 4 (paires inverses)** :
+  - Postfach : Erwartung bestätigen ↔ zurücknehmen, Ausnahme setzen ↔ zurücknehmen, KW schließen ↔ öffnen ;
+  - Box akzeptieren ↔ Zuordnung aufheben ;
+  - Rechnung bestätigen (mit Plan) ↔ aufheben ;
+  - Kanal anheften (bascule) ;
+  - Dossier-Phase setzen ↔ zurücknehmen.
+- **À 3 (Ja)** : Klärung fragen (question obligatoire) et abschließen, Erwartung zurücknehmen, Priorität, KW öffnen, LN anfordern (destinataires en liste), Anfrage erledigen, Phase zurücknehmen, Erlös entfernen (au moins une Schicht), Nachtrag abrechnen (numéro obligatoire), Box-Zuordnung aufheben, Rechnung einem Zeitraum zuordnen, Rechnung aufheben (×2).
+- **À 2** : la porte prend un objet de la vue (OBJEKT) ; Kanal senden et zurücknehmen (IDENTITAET : l'auteur est la personne connectée, cf. V9c) ; LN drehen (SEHEN : il faut voir le document).
+- **Restent à 1, avec leur raison** : Zahlungseingang (fait du compte), fichiers (DATEI), Vorlage, gestes propres du collaborateur, Tankbelege (suivent l'autopilote Geld, inchangé).
+- **Bancs** :
+  - `wirkung-ln-reprise` : 3 tests (7 paires, champs obligatoires, raisons nommées) ;
+  - `wirkung-ln-projekte-notation` : `fall` accepte des comptes par plafond (ln) ;
+  - `src/lib/vernetzung` : 245/245 en UTC et en Europe/Berlin.
+- **Build factice** : 139 assets, reel 0.
+- Aucune migration.

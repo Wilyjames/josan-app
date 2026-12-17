@@ -10,6 +10,7 @@
 // ============================================================
 import { gesteRegistrieren } from "../gesten.js";
 import { zeilenGesten } from "./zeilen.js";
+import { LN_REPRISE } from "./lnReprise.js";
 
 export const D = "ln";
 const MA = "Handlung des Mitarbeiters selbst";
@@ -70,7 +71,7 @@ const ZEILEN = [
   ["D2.ln.unterschrift", "ln.unterschriftAnfordern", "Fehlende Unterschrift anfordern", ANSCHREIBEN],
 ];
 
-export const LN_GESTEN = zeilenGesten("ln", ZEILEN);
+export const LN_GESTEN = zeilenGesten("ln", ZEILEN, LN_REPRISE);   // V6.reprise : portes → exécuteurs (lnReprise.js)
 export const LN_AUSLOESER = Object.freeze([]);
 
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */

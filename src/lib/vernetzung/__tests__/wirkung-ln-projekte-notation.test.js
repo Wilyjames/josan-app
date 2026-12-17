@@ -37,10 +37,13 @@ describe("V6.ln · projekte · notation · ① les clés", () => {
 });
 
 describe("V6.ln · projekte · notation · ② ③ gestes, plafonds, couverture", () => {
-  const fall = (lot, G, A, n, abl, id, grenze) => it(`${lot} : ${n} gestes, ${abl} Abläufe, tous à 1 ; couverture exacte`, () => {
+  const fall = (lot, G, A, n, abl, id, grenze, stufenSoll = null) => it(`${lot} : ${n} gestes, ${abl} Abläufe, ${stufenSoll ? "plafonds de la reprise" : "tous à 1"} ; couverture exacte`, () => {
     expect(G.length).toBe(n); expect(new Set(G.map((g) => g.id)).size).toBe(n); expect(new Set(G.map((g) => g.ablauf)).size).toBe(abl);
     expect(A).toEqual([]);
-    expect(G.every((g) => !g.ausfuehren && gesteDeckel(g, {}) === 1 && g.deckelGrund)).toBe(true);
+    if (stufenSoll) {   // V6.reprise : les portes ont leur exécuteur (wirkung-<dom>-reprise.test.js)
+      const stufen = {}; for (const g of G) stufen[gesteDeckel(g, {})] = (stufen[gesteDeckel(g, {})] || 0) + 1;
+      expect(stufen).toEqual(stufenSoll); expect(G.filter((g) => gesteDeckel(g, {}) < 4).every((g) => g.deckelGrund)).toBe(true);
+    } else expect(G.every((g) => !g.ausfuehren && gesteDeckel(g, {}) === 1 && g.deckelGrund)).toBe(true);
     expect(gesteGrenzeText(G.find((g) => g.id === id))).toBe(grenze);
     const kat = new Map(KATALOG.ablaeufe.map((a) => [a.id, a]));
     const lotAbl = new Set(ZUORDNUNG.regler_ohne_wirkung.filter((e) => e.lot === lot).flatMap((e) => e.gestes || []).filter((g) => kat.has(g)));
@@ -50,7 +53,7 @@ describe("V6.ln · projekte · notation · ② ③ gestes, plafonds, couverture"
     expect(soll.filter((k) => !haben.has(k))).toEqual([]);
     expect([...haben].filter((k) => !soll.includes(k))).toEqual([]);
   });
-  fall("V6.ln", LN_GESTEN, LN_AUSLOESER, 47, 17, "ln.ln.erloes.erloesZuordnen", "Rechnung und Zahlung: nur von Hand: höchstens Stufe 1");
+  fall("V6.ln", LN_GESTEN, LN_AUSLOESER, 47, 17, "ln.ln.erloes.erloesZuordnen", "Die Porte nimmt den Datensatz der Ansicht (Eintrag, Register, Box): ein Entwurf trägt nur einfache Werte — der Zwilling schlägt vor: höchstens Stufe 2", { 1: 11, 2: 14, 3: 14, 4: 8 });
   fall("V6.projekte", PROJEKTE_GESTEN, PROJEKTE_AUSLOESER, 29, 18, "pj.projektierung.pruefung.pdfAblegen", "Die Projektierung nach dem Sicherungsplan macht und prüft nur ein Mensch: höchstens Stufe 1");
   fall("V6.notation", NOTATION_GESTEN, NOTATION_AUSLOESER, 7, 3, "nt.notation.schuldfrage.schuldEntscheiden", "Die Bewertung einer Person trifft nur ein Mensch: höchstens Stufe 1");
 });
