@@ -31,7 +31,7 @@ const MIG = path.join(process.cwd(), "supabase", "migrations");
 const RB = path.join(process.cwd(), "supabase", "rollback");
 
 // --- la prod (registre de l'audit + ce qui est arrivé depuis) -------------------------------------------------
-const NIE_IN_PROD = ["20261105030100_audit_e4_verlauf_am_begrenzt.sql", "20261116100000_projektierung_kv_rechte.sql"];
+const NIE_IN_PROD = ["20261105030100_audit_e4_verlauf_am_begrenzt.sql"];   // C5 (17.12) : 20261116100000 inscrite au registre de staging et de prod par la coordination (version + nom, sans rejeu)
 const SCHON_IN_PROD_1213 = ["20261213030000", "20261213050000", "20261213060000", "20261213080000", "20261213090000", "20261213100000"];
 const alle = migrationsListe();
 /** Les migrations du 13.12 que la prod n'a pas, dans l'ordre du dépôt. */
