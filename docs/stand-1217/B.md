@@ -1139,3 +1139,22 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - `src/lib/vernetzung` : 268/268 en UTC et en Europe/Berlin.
 - **Build factice** : 139 assets, reel 0.
 - Aucune migration.
+
+## LOT 49 · V9b · le brouillon structuré (res)
+
+- **Clé neuve** `vernetzung:entwurf_objekt_1217` (AUS, client seulement ; fiche `docs/schalter/vernetzung-entwurf-objekt-1217.md` ; fichenIndex régénéré).
+- **Mécanisme** `wirkung/objektTuer.js` :
+  - `objektEntwurf` met l'objet de la vue en texte dans un champ `json` (≤ 64 KiB, objet ordinaire seulement) ; le texte survit à `flach` ;
+  - `objektAus` le relit et refuse toute autre forme ;
+  - la porte EXISTANTE valide l'objet.
+- **res**, 23 pas OBJEKT (res.js les enregistre par-dessus, même id, clé AN seulement) :
+  - à 4 : Fahrt anlegen ↔ löschen ; Miete neu ↔ archivieren (une modification reste à 3, par deckelFuer) ; Verbrauch ↔ valeurs d'avant ;
+  - 16 pas à 3 ;
+  - 4 restent à 2, raison ZUSTAND (état ou poignée de la vue).
+- **Choix noté** : `rolle` de la session n'entre que dans les portes qui le lisent sans le recopier (Fahrgemeinschaft, Fuhrpark, Material, Kraftstoff). Jamais dans un Vertrag ni une Zuordnung d'Unterkunft.
+- **Bancs** :
+  - `wirkung-v9b-objekt` : 6 tests ;
+  - `src/lib/vernetzung` : 274/274 en UTC et en Europe/Berlin.
+- **Build factice** : 139 assets, reel 0.
+- Aucune migration.
+- **Reste à faire pour V9b** : komm (7 pas, portes partant des composants), ln (14) et projekte (9).
