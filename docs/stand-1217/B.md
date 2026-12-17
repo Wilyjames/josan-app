@@ -931,3 +931,38 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - `src/lib/vernetzung` : 232/232 en UTC et en Europe/Berlin.
 - **Build factice** : 139 assets, reel 0 ; le code est dans `geteilt-spaet`.
 - Aucune migration.
+
+## LOT 40 · V6.reprise · res (Fahrgemeinschaft, Fuhrpark, Kraftstoff, Material, Unterkunft)
+
+- **Plafonds** : 1 : 162 → 68 · 2 : 0 → 26 · 3 : 0 → 54 · 4 : 0 → 14.
+- **Fichier neuf** `wirkung/resReprise.js`, avec 128 surcharges. res.js passe la table à `zeilenGesten` (1 import, 1 ligne).
+- **À 4 (paires inverses)** :
+  - FG : einsteigen ↔ aussteigen, löschen ↔ wiederherstellen, Problem geklärt ↔ wieder öffnen ;
+  - Kraftstoff : Beleg prüfen ↔ Prüfung wieder öffnen, Aufrechnung an ↔ aus, Tankbeleg löschen ↔ wiederherstellen ;
+  - Fuhrpark : Abzug vorschlagen ↔ zurückziehen (la porte de la paie, `fuhrparkAbzugTuer` ; aucun calcul touché) ;
+  - Material : Miete archivieren ↔ wiederherstellen ;
+  - Unterkunft : Zuordnung beenden → wieder öffnen.
+- **À 3 (Ja)** :
+  - un champ d'un patch (`aendern(id, { feld: wert })`, jamais vide) : FG, Unterkunft, Vertrag, Zuordnung, Zahlung korrigieren, Regeln ;
+  - les montants sont lus comme des nombres (« 41,90 » → 41.9) ;
+  - Lexoffice : abgleichen, freigeben, erneut freigeben ;
+  - Kraftstoff : annehmen, Freigabe korrigieren, Rückzahlung anfordern et wieder öffnen, Lohnabzug vorschlagen, Erinnern, Chat ;
+  - Fuhrpark : Reparatur freigeben, löschen (Fahrzeug, Versicherung, Kfz-Kosten, Dokument), Protokoll widerrufen, Anfrage erledigen ;
+  - Material : Baustellen-QR, Verbrauchsart, Inventar löschen, Rücknahmen, Verlust MA entscheiden, Bewegungen leeren ;
+  - Unterkunft : belegen, freigeben, nachfassen, Schritt, Problem übernehmen et erledigen, Zahlungsplan, Klärung, löschen, Vertrag beenden.
+- **À 2, raison technique** : la porte prend un objet entier de la vue (Fahrzeug, Vertrag, Formular, Vorschlag, liste d'Einträge), et un brouillon (`flach`) ne porte que des valeurs simples. Le Zwilling propose. Cela fait 23 pas, plus 3 dont le contenu n'est connu que d'un humain.
+- **Restent à 1, avec leur raison** :
+  - fait constaté sur place : Schaden, Panne, Ausgabe, Verbrauch, Rückgabe, Schlüssel, Führerschein, TÜV, Fahrer ausgefallen ;
+  - fait du compte : Zahlung erfasst, Kaution, Rückzahlung eingegangen ;
+  - Datei : Beleg, Fahrzeugdokument ;
+  - clé Lexoffice : un secret ;
+  - Dialog de la vue (`nachfassen`, `elMarkeSchalten`) ;
+  - Demodaten : aucun Vorführtermin n'est enregistré ;
+  - les actes du Mitarbeiter et ce qui tourne déjà seul : inchangés.
+- **Décision E pour la coordination, avec recommandation** : permettre un brouillon structuré (objet JSON validé par la porte) à côté de `flach`. Les 23 pas « objet » pourraient alors monter à 3 ou à 4. Recommandation : un lot V9 à part, avec un schéma par porte, sous une clé AUS.
+- **Bancs** :
+  - `wirkung-res-reprise` : 3 tests, dont 9 paires inverses ;
+  - `wirkung-res` : ajusté ;
+  - `src/lib/vernetzung` : 235/235 en UTC et en Europe/Berlin.
+- **Build factice** : 139 assets, reel 0 ; le code est dans `geteilt-spaet`.
+- Aucune migration.

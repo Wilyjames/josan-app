@@ -13,6 +13,7 @@
 // ============================================================
 import { gesteRegistrieren } from "../gesten.js";
 import { zeilenGesten } from "./zeilen.js";
+import { RES_REPRISE } from "./resReprise.js";
 
 export const D = "res";
 const MA = "Handlung des Mitarbeiters selbst";
@@ -192,7 +193,7 @@ const ZEILEN = [
   ["unterkunft.ablauf.zuordnung", "unterkunft.unterkunftZuordnung.wiederOeffnen", "Zuordnung wieder öffnen", MOTIF],
 ];
 
-export const RES_GESTEN = zeilenGesten("rs", ZEILEN, {}, "");
+export const RES_GESTEN = zeilenGesten("rs", ZEILEN, RES_REPRISE, "");   // V6.reprise : portes → exécuteurs (resReprise.js)
 export const RES_AUSLOESER = Object.freeze([]);
 
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */

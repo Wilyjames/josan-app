@@ -36,13 +36,15 @@ describe("V6.res · ① la clé du domaine", () => {
 });
 
 describe("V6.res · ② ③ gestes, plafonds, couverture", () => {
-  it("162 gestes, 65 Abläufe, tous à 1 avec raison ; aucun pas oublié, aucun hors catalogue", () => {
+  it("162 gestes, 65 Abläufe ; plafonds 68×1, 26×2, 54×3, 14×4 (V6.reprise), raison sous 4 ; aucun pas oublié, aucun hors catalogue", () => {
     expect(G.length).toBe(162);
     expect(new Set(G.map((g) => g.id)).size).toBe(162);
     expect(new Set(G.map((g) => g.ablauf)).size).toBe(65);
     expect(A).toEqual([]);
-    expect(G.every((g) => !g.ausfuehren && gesteDeckel(g, {}) === 1 && g.deckelGrund)).toBe(true);
-    expect(gesteGrenzeText(G.find((g) => g.id === "rs.kraftstoff.ablauf.rueckforderung.lohnabzugVorschlagen"))).toBe("Berührt den Lohn: der Zwilling schreibt hier nichts: höchstens Stufe 1");
+    const stufen = {}; for (const g of G) stufen[gesteDeckel(g, {})] = (stufen[gesteDeckel(g, {})] || 0) + 1;
+    expect(stufen).toEqual({ 1: 68, 2: 26, 3: 54, 4: 14 });   // V6.reprise : voir wirkung-res-reprise.test.js
+    expect(G.filter((g) => gesteDeckel(g, {}) < 4).every((g) => g.deckelGrund)).toBe(true);
+    expect(gesteGrenzeText(G.find((g) => g.id === "rs.kraftstoff.ablauf.rueckforderung.lohnabzugVorschlagen"))).toBe("Ohne Rückweg in der Porte: nur nach Ja: höchstens Stufe 3");
     const lot = new Set(ZUORDNUNG.regler_ohne_wirkung.filter((e) => e.ablauf && /^V6\.res\./.test(String(e.lot || ""))).map((e) => e.ablauf));
     const haben = new Set(G.map((g) => `${g.ablauf}|${g.schritt}`));
     const soll = KATALOG.ablaeufe.filter((a) => lot.has(a.id)).flatMap((a) => a.schritte.map((s) => `${a.id}|${s.geste}`));
