@@ -17,7 +17,7 @@ import { tt } from "../../../i18n.js";
 import { bandStand, warumKette, fadenObjekt } from "./gesten.js"; import { fadenPremiumAn } from "../conceptReste/FadenPremium.jsx";
 import { modulBandAn, wasWaereUeberallAn } from "./schalter.js"; import { simAbsichtSetzen } from "../q6/simAbsicht.js"; import { ablaufSimSetzen } from "../ablaeufeNeu/schalter.js";   // Z1 · Q6 l.87 (13.12) : sans renvoi commun, sans effet
 import WasWaerePanel from "./WasWaerePanel.jsx"; import { wasWaereFuer } from "./wasWaereJeAnsicht.js"; import { grenzenL7An } from "../grenzenL7/schalter.js"; import { ohneStundenwert } from "../grenzenL7/ohneStundenwert.js";   // Z1 Zeile 201 (13.12) : zwilling:was_waere_ueberall_1213 — « Was wäre wenn? » inline ; AUS : rien
-import { zwillingMelden } from "./zwillingStand.js";
+import { zwillingMelden, zwillingMeldenWennNeu } from "./zwillingStand.js"; import { zwillingSchnell1216An } from "../perfVitesse1216.js";   // FIX-VITESSE 1216 (AUS : zwillingMelden seul)
 import { raccord7An } from "../raccord7/schalter.js";
 import { premiumUeberallAn } from "../premium/schalter.js"; import EntlastenFalte from "../../../components/EntlastenFalte.jsx"; import { bandKurz, entlastenAn } from "../../../lib/hotfixEntlasten1215.js"; import BandPremium from "../premium/BandPremium.jsx"; import { bandPremiumResteAn } from "../premium/bandPremiumReste.jsx";   // Z1 D1 (13.12)
 import { useBandHandeln } from "../verhalten/useBandHandeln.js";   // Z1 Fähigkeit 9 (13.12) : zwilling:band_handeln_1213 — src/modules/zwillingRegler/verhalten/bandHandeln.js ; AUS : rien
@@ -127,11 +127,14 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
   const s0 = useMemo(() => (ein ? bandStand({ profil: drole, view, welt, ansichten, jetzt, faelle }) : null), [ein, drole, view, welt, ansichten, jetzt, faelle]); const { s, reste } = useBandReste(ein, s0);; const prognose = useBandPrognose(ein, view, { schutz: s0 && s0.schutz, ansichten });   // Z1 C16 · Z1 Q2 ligne 83 (prévision du Vorausblick, AUS : null) : AUS → s = s0
   // Z1 · 5b : le stand de cet écran, déposé pour l'aperçu d'impact et pour la voix (Josan-Knopf) — AUS : rien déposé.
   const melden = ein || raccord7An();   // Z1 raccordement 7 (13.12) : sous zwilling:raccord_7_1213, le monde est déposé même bande éteinte (band: null)
+  const schnell1216 = zwillingSchnell1216An();   // FIX-VITESSE 1216 (perf:zwilling_schnell_1216) : AUS → les deux effets d'hier
   useEffect(() => {
     if (!melden) return undefined;
+    if (schnell1216) { zwillingMeldenWennNeu({ profil: drole, view, welt, ansichten, band: s }); return undefined; }   // AN : déposé sans l'effacer d'abord (un réveil au lieu de deux), identique = aucun réveil
     zwillingMelden({ profil: drole, view, welt, ansichten, band: s });
     return () => zwillingMelden(null);
-  }, [melden, drole, view, welt, ansichten, s]);
+  }, [melden, drole, view, welt, ansichten, s, schnell1216]);
+  useEffect(() => (melden && schnell1216 ? () => zwillingMelden(null) : undefined), [melden, schnell1216]);   // AN : effacé quand la bande part (ou s'éteint)
   const handeln0 = useBandHandeln({ bandAn: ein && (!premiumUeberallAn() || bandPremiumResteAn()), view, schutz: s ? s.schutz : null, fakt: s ? s.beste : null, profil: drole }); const handeln = handelnSzene || handeln0;   /* scènes de capture seulement (handelnSzene) */   // Z1 Fähigkeit 9 : AUS → null ; bande premium : rien ne part (elle ne montrerait pas « Rückgängig »)
   if (!s) return null;
   const wwAn = ein && wasWaereUeberallAn() && ((wasWaereFuer(view, { grenzen: grenzenL7An() }) || {}).arten || []).length > 0;   // Z1 Zeile 201 : AUS → false, la bande d'hier

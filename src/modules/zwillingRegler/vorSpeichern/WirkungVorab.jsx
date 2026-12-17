@@ -18,6 +18,7 @@ import { schalterAn } from "../../../data/backendFlag.js";
 import { sollAbgleich } from "../../../lib/sollBesetzung.js";
 import { fnCode } from "../../projekte/logic.js";
 import { stundenWirkung, abdeckungWirkung, stundenText } from "../../einsatzsteuerung/planWirkung/wirkungRechnen.js";
+import { wochenplanImpakt1216An, personWirkungSchnell } from "./impaktSchnell1216.js";   // FIX-VITESSE 1216 (perf:wochenplan_impakt_1216 ; AUS : rien)
 
 export const IMPAKT_VOR_SPEICHERN_SCHALTER = "concept:impakt_vor_speichern_1214";
 /** Seul « an » allume ; toute erreur = AUS. */
@@ -51,13 +52,14 @@ export function wocheMitPerson(week, bi, d, funktion) {
 }
 
 /** L'effet « comme si » : { funktion, minuten, besetzung: { fehltVor, fehltNach } | null }, ou null (rien à dire). */
-export function wirkungVorab(week, bi, d) {
+export function wirkungVorab(week, bi, d, schnell = false) {   // FIX-VITESSE 1216 : `schnell` (clé perf:wochenplan_impakt_1216) — la seule personne « comme si », sur son Kasten ; false : hier
   const block = week && week.blocks ? week.blocks[bi] : null;
   if (!block || !Number.isInteger(d) || d < 0 || d > 6) return null;
   const funktion = vorschauFunktion(block, d);
   const neu = wocheMitPerson(week, bi, d, funktion);
   if (!neu) return null;
-  const st = sicher(() => stundenWirkung(week, neu), []).find((x) => x.name === VORSCHAU_NAME);
+  const kurz = schnell ? sicher(() => personWirkungSchnell(week, neu, bi, VORSCHAU_NAME), null) : null;
+  const st = kurz !== null ? kurz : sicher(() => stundenWirkung(week, neu), []).find((x) => x.name === VORSCHAU_NAME);
   const ab = sicher(() => abdeckungWirkung(week, neu, new Map([[bi, new Set([d])]])), [])[0] || null;
   const minuten = st ? st.deltaMin : 0;
   if (!minuten && !ab) return null;
@@ -75,12 +77,13 @@ const CSS = `
 /** Le volet « vor dem Speichern » sous « + Mitarbeiter ». AUS : null. */
 export default function WirkungVorab({ week, bi, d }) {
   const an = impaktVorSpeichernAn();
-  const w = useMemo(() => (an ? wirkungVorab(week, bi, d) : null), [an, week, bi, d]);
+  const schnell = wochenplanImpakt1216An();   // FIX-VITESSE 1216 (perf:wochenplan_impakt_1216) : AN, la seule personne « comme si » sur son Kasten
+  const w = useMemo(() => (an ? wirkungVorab(week, bi, d, schnell) : null), [an, week, bi, d, schnell]);
   if (!w) return null;
   const fn = w.funktion ? fnCode(w.funktion) || w.funktion : "";
   return (
     <div className="zvs" data-anker="zwilling.vor-speichern" data-geste="person_dazu">
-      <style>{CSS}</style>
+      {schnell ? <style href="fix1216-zvs" precedence="fix1216">{CSS}</style> : <style>{CSS}</style>}
       <span className="zvs-marke">{tt("Vor dem Speichern")} · {tt("mit einer Person mehr")}{fn ? ` (${fn})` : ""}</span>
       <ul>
         {w.besetzung ? (

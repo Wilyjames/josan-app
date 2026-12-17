@@ -304,11 +304,11 @@ export function useLeitstandDaten(heute, { lesen: eigen = null, profil = null, p
         if (profil === "chefin" || profil === "master") { try { await prognoseSichern(r, heute, { porten: P }); } catch { /* la prévision attend la prochaine ouverture */ } }   // lot F2B
         return r;
       };
-      const r = lesen ? await lesen() : (porten || n > 0 ? await lauf() : await geteilteLesung(`${heute}|${profil}`, lauf));
+      const schl = `${heute}|${profil}`; const garde = !lesen && !porten && zwillingSchnell1216An(); const r = garde ? await zeitGarde(schl, () => (n > 0 ? lauf() : geteilteLesung(schl, lauf)), { frisch: n > 0 }) : lesen ? await lesen() : (porten || n > 0 ? await lauf() : await geteilteLesung(`${heute}|${profil}`, lauf));   /* FIX-VITESSE 1216 (perf:zwilling_schnell_1216) : ≈ 12 lectures gardées 90 s par jour et profil ; neu() relit et remplace ; AUS : la ligne d'hier */
       if (lebt && (!j || kasse.gilt(j, heute))) setD(j ? periodeStand(j, r) : r);   /* R28 : une réponse d'un autre jour (ou dépassée) est ignorée ; AUS : la ligne d'hier */
     })();
     return () => { lebt = false; };
   }, [an, heute, lesen, profil, porten, n, pj]);
   return { daten: periodeWert(d, heute), neu: () => setN((x) => x + 1) };   /* R28 : la valeur d'un autre jour n'est jamais montrée sous celui-ci (AUS : d tel quel) */
 }
-import { q6An } from "../q6/schalter.js"; import { spanne, HISTORIE_WOCHEN } from "../q6/zeitraum.js"; import { leitstandSchnellAn, leitstandVorladen } from "./schnell.js"; /* HOTFIX 14.12 hotfix:leitstand_schnell_1214 (AUS : rien) */   // Z1 · Q6 15.6 (13.12) : le curseur libre
+import { q6An } from "../q6/schalter.js"; import { spanne, HISTORIE_WOCHEN } from "../q6/zeitraum.js"; import { leitstandSchnellAn, leitstandVorladen } from "./schnell.js"; import { zwillingSchnell1216An, zeitGarde } from "../perfVitesse1216.js"; /* FIX-VITESSE 1216 (AUS : rien) */ /* HOTFIX 14.12 hotfix:leitstand_schnell_1214 (AUS : rien) */   // Z1 · Q6 15.6 (13.12) : le curseur libre
