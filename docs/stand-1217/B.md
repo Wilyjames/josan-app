@@ -1081,3 +1081,20 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - `src/lib/vernetzung` : 250/250 en UTC et en Europe/Berlin.
 - **Build factice** : 139 assets, reel 0.
 - Aucune migration.
+
+## LOT 46 · V6.reprise · notation (Bewertung) — fin des domaines
+
+- **Plafonds** : 1 : 7 → 4 · 3 : 0 → 1 · 4 : 0 → 2.
+- **Fichier neuf** `wirkung/notationReprise.js`. notation.js passe la table à `zeilenGesten` (1 import, 1 ligne).
+- **À 4 (paires inverses)** :
+  - Stellungnahme anfordern ↔ löschen : l'Anhörung, qui protège la personne ;
+  - Stellungnahme abschließen ↔ wieder offen.
+- **À 3** : Fakt vorschlagen. C'est une proposition : un humain la tranche ensuite.
+- **Restent à 1, raison LÉGALE** : Notenvorschlag entscheiden, Schuldfrage entscheiden et Bewertung löschen sont des décisions sur une personne. L'Art. 22 DSGVO interdit qu'elles soient prises par la seule machine. **Choix noté** : c'est l'impossibilité légale que la Chefin admet. La réponse du collaborateur reste aussi à 1 : ce sont ses mots.
+- **Bancs** :
+  - `wirkung-notation-reprise` : 3 tests ;
+  - `wirkung-ln-projekte-notation` : comptes de notation ;
+  - `src/lib/vernetzung` : 253/253 en UTC et en Europe/Berlin.
+- **Build factice** : 139 assets, reel 0.
+- Aucune migration.
+- **V6.reprise est terminée pour les dix domaines.** Suivent V9a, V9b et V9c.
