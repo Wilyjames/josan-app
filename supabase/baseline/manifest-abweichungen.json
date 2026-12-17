@@ -5796,6 +5796,28 @@
       "policy:unterkunft_zahlungen.fix_g7_lesen",
       "policy:unterkunft_zahlungseingaenge.fix_g7_lesen",
       "policy:unterkunft_zuordnungen.fix_g7_lesen"
+    ],
+    "20261217200400": [
+      "constraint:fix_fiche_link_journal.fix_fiche_link_journal_pkey",
+      "funktion:buero_abwesend_am(p_uid uuid, p_tag date)",
+      "funktion:buero_fiche_kandidaten()",
+      "funktion:buero_fiche_vorschlag()",
+      "funktion:buero_fiche_vorschlag_anwenden()",
+      "funktion:fix_eine_abwesenheit_1217_an()",
+      "index:fix_fiche_link_journal_pkey",
+      "koerper:buero_abwesend_am(p_uid uuid, p_tag date)",
+      "koerper:buero_fiche_kandidaten()",
+      "koerper:buero_fiche_vorschlag()",
+      "koerper:buero_fiche_vorschlag_anwenden()",
+      "koerper:fix_eine_abwesenheit_1217_an()",
+      "recht:fix_fiche_link_journal anon",
+      "recht:fix_fiche_link_journal authenticated",
+      "recht:fix_fiche_link_journal service_role",
+      "spalte:fix_fiche_link_journal.am",
+      "spalte:fix_fiche_link_journal.id",
+      "spalte:fix_fiche_link_journal.mitarbeiter_uuid",
+      "spalte:fix_fiche_link_journal.profil",
+      "tabelle:fix_fiche_link_journal"
     ]
   },
   "jamais": {
