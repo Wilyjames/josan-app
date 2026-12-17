@@ -5852,6 +5852,10 @@
       "spalte:zwilling_vertretung_recht.profil",
       "spalte:zwilling_vertretung_recht.von",
       "tabelle:zwilling_vertretung_recht"
+    ],
+    "20261217200700": [
+      "funktion:jumeau_nr_filter_setzen(p_an boolean)",
+      "koerper:jumeau_nr_filter_setzen(p_an boolean)"
     ]
   },
   "jamais": {
