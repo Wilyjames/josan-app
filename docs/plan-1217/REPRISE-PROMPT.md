@@ -390,6 +390,15 @@ Les clés wirkung s'allument quand le domaine a passé V6.reprise et que la pose
 - netz_motor_vorgaenge : 72 « offen » ;
 - netz_motor_aktionen : 108.
 
+## 5quater. ORDRE DE LA CHEFIN (17.12, ~14:30) — reprise par une nouvelle coordination
+
+- L'ancienne coordination (session_01XpNVG6GcYKFZtTFzbKcbPz) et les fenêtres B, V2, C, P n'ont plus d'usage : elles ne répondent plus (autre compte, injoignables).
+- Nouvelle coordination : session_016ocQJatBBaZirdExaWcnyL.
+- « Continue exactement là où elles se sont arrêtées ; ne reprends pas les tests à 0. »
+  - Pose j : UTC 69/69 vert (consigné), Berlin repris au fichier 20/69 de listes/tests-j.txt, + vertretung-pglite (manquait à la liste) en UTC et Berlin, + banc Planspiel UTC et Berlin.
+- « Mets en prod ce qui était en staging dès que tous les tests passent » : pose j → clé hotfix:alt_weg_1217 AN en prod, 201900 en prod, pose staging + produktion, smoke.
+- **AUCUNE nouvelle fenêtre avant vendredi 18.12.2026, 14:00 (Berlin).** Ensuite : relancer B, V2, C, P depuis leurs branches et etat/<X>.md.
+
 ## 6. Fenêtres actives (4 : B, V2, C, P)
 
 | Fenêtre | Session | Branche | Travail |
