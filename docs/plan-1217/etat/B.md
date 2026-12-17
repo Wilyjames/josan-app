@@ -1,6 +1,6 @@
 # État de la fenêtre B (SESSION B, colonne B, lots B5+) — mis à jour toutes les 10 min
 
-**Mise à jour** : 17.12.2026, 12:36 UTC.
+**Mise à jour** : 17.12.2026, 12:45 UTC.
 **Branches** : `reprise/ablaeufe-katalog-1217` (lots 36 à 50 ; dernier 092f333f3d = état ; LOT 50 = ef72c8b123) et `reprise/b51-auto-max-1217` (LOT 51, partie de origin/reprise/pose-1217-i @ f0f94a710b, qui contient les lots jusqu'au 49 mais PAS le LOT 50). Dernier lot poussé : `ef72c8b123` (LOT 50, V9b komm). ls-remote = local : OUI.
 
 ## Lots faits (V6.reprise : le plafond = ce que le code permet)
@@ -21,19 +21,13 @@
 | 48 | 9a4e6eacde | V9c ich | Kanal senden 4, Hausregel 4, Dossier löschen 3, Kanal zurücknehmen 3, Doku erstellen 3, Aushang 2 (clé vernetzung:ich_1217) |
 | 49 | de07d39b0b | V9b res | 3 à 4, 16 à 3, 4 restent à 2 (clé vernetzung:entwurf_objekt_1217) |
 | 50 | ef72c8b123 | V9b komm | 5 à 4, 2 à 3 (même clé) |
+| 51 | 104db61896 | AUTO-MAX (branche b51) | 168 Abläufe au plafond, 11 de paie intouchés (clé vernetzung:auto_max_1217, migration 20261217202000) |
 V6.reprise est TERMINÉE pour les 10 domaines. Vernetzung : 253/253 tests en UTC et en Berlin. Build factice : 139 assets, reel 0.
 Le détail de chaque lot est dans docs/stand-1217/B.md ; les comptes et les bancs dans docs/schalter/vernetzung-wirkung-1217.md.
 
-## Lot en cours : LOT 51 AUTO-MAX, sur la branche reprise/b51-auto-max-1217 ; NON COMMITÉ (sauf ce fichier)
-Fichiers :
-- `src/lib/vernetzung/__tests__/auto-max-deckel.test.js` et `src/lib/vernetzung/autoMax.gen.json` (433 Abläufe, 11 de paie) ;
-- `scripts/vernetzung/auto-max-bauen.mjs` ;
-- `supabase/migrations/20261217202000_auto_max.sql` et `supabase/rollback/20261217202000_auto_max_inverse.sql` ;
-- `src/__tests__/b51-auto-max/auto-max-pglite.test.js`.
-DÉCISIONS (après un premier passage des bancs, où 19 tests sont tombés) :
-1. La migration est placée sous la clé `vernetzung:auto_max_1217` (AUS). Clé AUS au passage : aucune donnée écrite, trigger inerte. La coordination pose la clé, puis rejoue la migration.
-2. La partie zwilling_autonomie (catalogue du Zwilling) est RETIRÉE : l'autopilote (AUTO-1214) le monte déjà à ≥ 4 hors paie, en gardant les décisions de la propriétaire (lignes Projekte, lignes posées par elle) ; les bancs le rappellent.
-Étape en cours : bancs pglite en arrière-plan (le mien en UTC et en Berlin, plus 9 suites voisines) ; le build est OK (139, reel 0). Ensuite : commit, push, rapport « B LOT 51 PRÊT ».
+## Lot en cours : aucun ; LOT 51 poussé (104db61896, branche reprise/b51-auto-max-1217)
+Prochaine étape : V9b ln et projekte, sur reprise/ablaeufe-katalog-1217 (pas OBJEKT : ln 14, projekte 9), puis C5.
+Après la pose du LOT 50 : `node scripts/vernetzung/auto-max-bauen.mjs --deckel` sur la branche de pose, puis rejouer 202000.
 
 ## Ensuite
 - (V9a faite, LOT 47.) V9b : brouillon structuré (objet JSON validé par la porte), sous une clé AUS ; les pas « OBJEKT » (res, komm, ln, projekte) montent à 3 ou 4 selon leur rückweg.
@@ -50,13 +44,14 @@ DÉCISIONS (après un premier passage des bancs, où 19 tests sont tombés) :
 - V9a : le monde du Vorführmodus de adminTuer.js est propre au module ; KontoView garde le sien.
 
 ## Migrations
-Aucune écrite.
+- `20261217202000_auto_max.sql` (LOT 51) et son inverse. Poser `vernetzung:auto_max_1217`, PUIS appliquer.
 
 ## Clés à allumer (toutes AUS aujourd'hui)
 - `vernetzung:wirkung_<domaine>_1217` (10 domaines) ;
 - `vernetzung:admin_tuer_1217` (V9a, faite ; client seulement, pas d'entrée ETAT-CIBLE) ;
 - `vernetzung:ich_1217` (V9c, faite ; client seulement) ;
-- `vernetzung:entwurf_objekt_1217` (V9b, res faite).
+- `vernetzung:entwurf_objekt_1217` (V9b : res et komm faites) ;
+- `vernetzung:auto_max_1217` (LOT 51 ; lue par la migration 202000).
 
 ## Blocages
 Aucun. Constat hors lot : `t12-etat-cible-pglite` est déjà rouge. Il manque à ETAT-CIBLE 13 gardes de migrations d'autres lots : fix:*_1216/1217, hotfix:*_1216, sicherheit:*_1217. `/scratchpad.log` est toujours à la racine : signalé, pas supprimé.
