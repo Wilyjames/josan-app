@@ -244,3 +244,19 @@ LECTURE INTÉGRALE PROUVÉE
 ```
 
 V2 PRÊT T-A vague 2 c1c89c306d
+
+## Rejeu C9 (17.12.2026)
+
+Les commits de la vague 2 cités plus haut n'ont jamais été poussés. Ils ont été rejoués depuis `reprise/recup-historique-1217` (actions.jsonl, dans l'ordre), sur la base `d42b7099bc`. Correspondance :
+
+| Perdu | Rejoué |
+|---|---|
+| 2c74e41c7c | 74104d7962 |
+| aabfac805a (fusion r-a) | 4ba336756b |
+| 55c6d09325 (fusion socle) | ea53e23110 |
+| 77010015c6 | 2dbe849905 |
+| e0b79cd91c | 2d65e860db |
+| c1c89c306d | 93f12f389a |
+| c5e14d07fe (rapport) | 148c6df1f5 |
+
+Vérifié au rejeu : fusions sans conflit ; bancs `src/modules/v2` 234/234 en UTC et à Berlin ; registre : 50 fichiers, 4631 lignes, LECTURE INTÉGRALE PROUVÉE.
