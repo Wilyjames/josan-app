@@ -11,6 +11,7 @@ import { schalterAn } from "../schalterKarte.js";
 import { VERNETZUNG_SCHALTER } from "./stufe.js";
 import { ausfuehrerAn, vernetzungQuellen } from "./leser.js";
 import { stufeHandeln, AUFTRAG_PORTEN } from "./ausfuehren.js";
+import { stufeFuer } from "./stufe.js";
 import { ABLAUF_DOMAENE } from "./domaenen.gen.js";
 import { autopilotStufe, AUTOPILOT_DOMAENEN } from "../autopilot/autopilot.js";
 
@@ -89,6 +90,20 @@ export function vernetzungLauf(porten = AUFTRAG_PORTEN) {
     return out;
   })();
   return laeuft.finally(() => { laeuft = null; });
+}
+/**
+ * V6.verw.2 — LE NIVEAU D'UN AUTOMATISME QUI EXISTE DÉJÀ (une inscription, une proposition qui part sans lire de niveau).
+ * `null` = faire comme aujourd'hui : clé du domaine AUS, Ablauf hors domaine, OU niveau jamais réglé (source « Standard ») —
+ * un Regler que personne n'a touché ne change rien à un automatisme existant. Sinon le niveau réglé (plafonds V3 compris),
+ * borné à 4 : l'automatisme ne part seul qu'à 4, et l'appelant dit ce qu'il fait en dessous.
+ */
+export function automatikStufe({ ablauf, schritt = null } = {}) {
+  const d = ABLAUF_DOMAENE[txt(ablauf)];
+  if (!d || !wirkungAn(d)) return null;
+  const q = laufQuellen();
+  const r = stufeFuer({ ablauf: txt(ablauf), schritt: txt(schritt) || null }, q);
+  if (!r || r.quelle === "standard") return null;
+  return Math.max(0, Math.min(4, Number(r.wirksam) || 0));
 }
 /** Bancs seulement. */
 export function _bancLaufLeeren() { ausloeser.clear(); geladen.clear(); laeuft = null; }

@@ -70,7 +70,7 @@ describe("V6.verw.1e · ① gestes et plafonds", () => {
     karte(ALLE); await wirkungLaden();
     expect(VERW_DATENCENTER_GESTEN.length).toBe(6);
     expect(new Set(VERW_DATENCENTER_GESTEN.map((g) => g.ablauf)).size).toBe(3);
-    expect(ausloeserAlle().filter((a) => a.id.startsWith("dc.")).length).toBe(2);
+    expect(ausloeserAlle().filter((a) => VERW_DATENCENTER_AUSLOESER.some((b) => b.id === a.id)).length).toBe(2);
     expect(Object.fromEntries(VERW_DATENCENTER_GESTEN.map((g) => [g.id, gesteDeckel(gesteVon(g.id), {})]))).toEqual({
       "dc.zeigerSchliessen": 3, "dc.zurueckholen": 4, "dc.standSetzen": 1, "dc.suiviWieder": 1, "dc.dublette": 1, "dc.wiederherstellen": 1 });
     expect(gesteGrenzeText(gesteVon("dc.zeigerSchliessen"))).toBe("Seit wann das Objekt fehlt, wird nicht festgehalten: höchstens Stufe 3");

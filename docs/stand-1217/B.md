@@ -363,3 +363,38 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - `wirkung-verw-1e.test.js` : 6 ;
   - 1a à 1e avec `stufe-v1` (liste fermée des importeurs) : 69/69 en UTC et en Europe/Berlin ;
   - build, avec 1e : 140 assets.
+
+## LOT 15 · V6.verw.2a — Registre du Datencenter (7 Abläufe) et lecteur des automatismes existants
+
+- **`lauf.js` : `automatikStufe({ ablauf, schritt })`**, le niveau d'un automatisme qui existe déjà (une inscription ou une proposition qui partait sans lire de niveau). Il rend `null`, c'est-à-dire « comme aujourd'hui », dans trois cas :
+  - la clé du domaine est AUS ;
+  - l'Ablauf est hors domaine ;
+  - **le niveau n'a jamais été réglé** (source « Standard »). Un Regler que personne n'a touché ne change rien à un automatisme existant.
+  - Sinon, il rend le niveau réglé, plafonds V3 compris, borné à 4.
+- **`registerNachfuehrung.js`** (l'écouteur d'inscription, chargé au démarrage) :
+  - **Clés AUS** : la carte est lue de façon synchrone ; aucun import, le chemin d'avant est inchangé.
+  - **Clés AN** :
+    - niveau réglé sous 4 → semis à blanc ; les pièces neuves attendent (`nachfuehrungWartend`) et le Zwilling demande. Après le Ja, `nachfuehrungNachholen` inscrit par le même chemin.
+    - propositions de Zeiger : aucune sous 2.
+  - Le corps d'avant est gardé mot pour mot (`einschreiben`).
+  - La liste fermée des importeurs de `src/lib/vernetzung` reçoit `registerNachfuehrung.js` (import dynamique, sous la clé).
+- **`src/lib/vernetzung/wirkung/verwRegister.js`** : 9 gestes, 3 déclencheurs.
+
+  | Geste | Plafond | Détail |
+  |---|---|---|
+  | inscription en attente | ≤ 3 | aucun retour par pièce |
+  | proposition de Zeiger confirmée | ≤ 4 | au moins **deux indices d'art différente** ; Rückgängig = `zeigerSchliessen` avec motif |
+  | demande partie (cloche `unterlage_angefordert`) et Stand encore « neu » → « In Bearbeitung » | ≤ 4 | Rückgängig = retour à « neu » |
+  | vorschlaegeAuto | ≤ 2 | gouverné dans l'écouteur |
+  | Vorschläge suchen, Ziel zuordnen, Unterlage anfordern | ≤ 1 | Wochenplan ou écran de rattachement |
+  | Zeiger wieder öffnen | ≤ 1 | aucune contestation enregistrée |
+  | Nachweispaket | ≤ 1 | un paquet naît au téléchargement |
+
+- **Choix notés** :
+  1. Les pièces en attente vivent dans la session qui écrit, comme l'écouteur lui-même. Après un rechargement, la prochaine écriture du domaine les recompte.
+  2. Le Zwilling ne confirme jamais une proposition à un seul indice, même au niveau 4.
+- **Build** : 139 assets. `registerNachfuehrung` n'a plus de petit morceau à lui : il rejoint le morceau partagé `geteilt` (vérifié par un build de HEAD dans un worktree temporaire). `lauf.js` était déjà dans `geteilt-spaet`.
+- **Bancs** :
+  - `wirkung-verw-2a.test.js` : 6, dont l'écouteur réel avec clés AUS, niveau jamais réglé, et niveaux 1, 3 et 4 ;
+  - `src/lib/vernetzung` : 164/164 en UTC et en Europe/Berlin ;
+  - `src/modules/datencenter` et bancs Nachführung : 548/549. Le seul rouge, `agenten-responsive-planung` (`LagerZuordnen.jsx`, `minWidth: 0`), est déjà dans la base (hotfix `lager_zuordnen_1215`, d586a3c6c6) ; je n'y touche pas.
