@@ -1,0 +1,15 @@
+=== AUDIT 1 (2026-12-17T04:58:20Z)
+exclus : src/modules/planspiel1215/host/planspiel.gen.js 
+périmètre : 523 fichiers, 74173 lignes ; registre : 837 fichiers
+LECTURE INTÉGRALE PROUVÉE
+=== AUDIT 2 (2026-12-17T04:58:20Z)
+exclus : src/modules/planspiel1215/host/planspiel.gen.js src/modules/tagesbericht/vertretungQuelle.js 
+périmètre : 716 fichiers, 108546 lignes ; registre : 837 fichiers
+LECTURE INTÉGRALE PROUVÉE
+=== AUDIT 3 (2026-12-17T04:58:20Z)
+périmètre : 450 fichiers, 50345 lignes ; registre : 837 fichiers
+LECTURE INTÉGRALE PROUVÉE
+=== AUDIT 4 (2026-12-17T04:58:20Z)
+exclus : src/modules/planspiel1215/host/planspiel.gen.js src/modules/tagesbericht/vertretungQuelle.js 
+périmètre : 686 fichiers, 98086 lignes ; registre : 837 fichiers
+LECTURE INTÉGRALE PROUVÉE
