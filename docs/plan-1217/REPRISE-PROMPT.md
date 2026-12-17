@@ -335,7 +335,12 @@ Les clés wirkung s'allument quand le domaine a passé V6.reprise et que la pose
 - luecken_* (10) ;
 - wirkung_* (10, sauf lohn).
 
-### Pose j : EN COURS (tests)
+### Pose j : EN PROD (17.12, ~16:10 Berlin)
+`reprise/pose-1217-j` @ de7348af1b → index--VG0ykWA.js. Tests : UTC 69/69, Berlin 50/50 (repris), banc Planspiel 8/8 UTC et Berlin (~24 min chacun : délai ≥ 3000 s), vertretung-pglite corrigé (NACH + 201900).
+Clé hotfix:alt_weg_1217 AN en prod ; 201900 posée (453 lignes sauvegardées puis effacées ; reste netz_motor_aktionen 3, vorgaenge 4, vorschlaege 2). Smoke 8/8 prod et staging.
+**Prochaine étape : pose k** (voir ci-dessous). Les nouvelles fenêtres B, V2, C, P ne partent que vendredi 18.12 à 14:00 (§5quater). Attention : le banc Planspiel dépasse 1200 s, lancer avec timeout 3600.
+
+### (ancien) Pose j : EN COURS (tests)
 `reprise/pose-1217-j` @ 091d4d69da, poussée, worktree wt-f.
 
 **Contenu :**
