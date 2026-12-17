@@ -104,7 +104,7 @@ async function echteFabriken() {
 const fabrikenStandard = mitO2(echteFabriken);   // Q3 · O2 : AUS, echteFabriken telle quelle
 export default function Vorausblick({ quellen = null, start = null, fabriken = fabrikenStandard, prognoseIstPorte = null } = {}) {
   const an = kontrolleAn();
-  const [d, setD] = useState(start);
+  const [dRoh, setD] = useState(start); const d = vorausblickSicht(dRoh);   // FIX-PROFILS G2 : à l'écran (AUS : le même objet)
   const piAn = prognoseIstAn();   // N3 point 4 : AUS → false, rien de ce qui suit ne s'exécute
   const [vg, setVg] = useState(undefined);
   // l'hôte passe une flèche neuve à chaque rendu (la Lage se repeint chaque minute) : la dernière est gardée, le calcul
@@ -118,7 +118,7 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = f
     const rechne = async () => {
       try {
         const f = await fabriken(); const q0 = quelleRef.current; if (!q0) return; let qv = null; const q = () => (qv = q0());   // Z1 fusion : `qv` garde la lecture pour N3
-        { const r = vorausblickSicht(vorausblickRechnen(q(), f)); if (lebt) setD(r); if (q2An()) vorausblickMelden(r); }   // Q2 ligne 83 (t2) : le résultat déposé pour la bande
+        { const r = vorausblickRechnen(q(), f); if (lebt) setD(r); if (q2An()) vorausblickMelden(r); }   // Q2 ligne 83 (t2) : le résultat déposé pour la bande
         if (piAn) {   // N3 point 4 : la photographie du jour (au mieux) puis la comparaison — un échec ne touche jamais le Vorausblick
           try { const { prognoseIstNachziehen } = await import("../../q2rest/prognoseIstLaden.js"); const v = await prognoseIstNachziehen({ q: qv, f, d: vorausblickRechnen(qv, f), ...(prognoseIstPorte || {}) }); if (lebt) setVg(v || { fehler: true }); }
           catch { if (lebt) setVg({ fehler: true }); }

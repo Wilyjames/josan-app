@@ -88,6 +88,7 @@ const CLIENT_DROLES = [
   "src/modules/tagesbericht/components/MeineAblaufSchritte.jsx", "src/modules/tagesbericht/schalter.js",
   "src/modules/verwaltung/akteNoetig.js", "src/modules/zwillingRegler/ueberall.js",
   "src/modules/zwillingRegler/freigabe1216.js",   // exception ÉTROITE (FIX-SERVEUR 16.12, B1, clé zwilling:freigabe_vorab_1216) : PRÉDIT seulement si le serveur ouvrira une porte du jumeau (zwilling_konto_profile = un profil du bureau parmi drole + droles, la règle du serveur), pour éviter un 42501 — aucune distribution
+  "src/lib/fixProfileSicht1216.js",   // exception ÉTROITE (FIX-PROFILS 16.12, revue C7 17.12, clé fix:profile_sicht_1216) : VISIBILITÉ seulement (G1, G2 : la carte Regler et les absences/LV du Vorausblick suivent l'union des profils, la règle du serveur zwilling_regler_leitung) — aucune distribution
 ];
 function clientDateien(dir = path.join(CWD, "src"), out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
