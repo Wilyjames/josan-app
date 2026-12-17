@@ -478,11 +478,11 @@ Les clés wirkung s'allument quand le domaine a passé V6.reprise et que la pose
 3. Finis la pose h (§5), puis la suivante avec les lots arrivés.
 4. Envoie un court rapport en français à la Chefin.
 
-## ANNEXE — ÉTATS DES FENÊTRES (recopiés le 17.12.2026 14:11, toutes les 10 min, ordre de la Chefin)
+## ANNEXE — ÉTATS DES FENÊTRES (recopiés le 17.12.2026 14:14, toutes les 10 min, ordre de la Chefin)
 
 Copie intégrale de `docs/plan-1217/etat/<X>.md`. Pour chaque fenêtre, c'est la branche la plus récente qui porte ce fichier.
 
-### Fenêtre B — origin/reprise/plan-1217 @ e121fb901e (état du 17.12 14:07)
+### Fenêtre B — origin/reprise/plan-1217 @ 4ba73091e6 (état du 17.12 14:07)
 
 # État de la fenêtre B (SESSION B, colonne B) — mis à jour toutes les 10 min
 
@@ -598,9 +598,9 @@ Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md`. Tou
 - Toutes les 10 min : (1) WIP poussé sur la branche ; (2) ce fichier sur `reprise/plan-1217` (worktree séparé, ce seul fichier).
 
 
-### Fenêtre V2 — origin/reprise/plan-1217 @ e121fb901e (état du 17.12 14:06)
+### Fenêtre V2 — origin/reprise/plan-1217 @ 4ba73091e6 (état du 17.12 14:13)
 
-# État V2 (session C8/C9 « V2 ») — 17.12.2026, mise à jour 14:06 Berlin (13:06 UTC)
+# État V2 (session C8/C9 « V2 ») — 17.12.2026, mise à jour 14:12 Berlin (13:12 UTC)
 
 #### PASSÉ (tous les lots de la session V2, 17.12.2026 ; migrations ÉCRITES par V2, posées par la coordination)
 | n° | sha | branche | contenu | migrations | clés | en prod ? |
@@ -628,8 +628,8 @@ Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md`. Tou
 
 #### PRÉSENT
 - **K7** (reprise/c8-k7-trous-1217) : le code (0cc74fc73a) est poussé ; d1 ArbZG est classé « gesperrt » (aa2c638c20, WIP).
-- Étape exacte : banc K7 (68 fichiers) EN COURS en UTC, après un processus tué par manque de mémoire. Ensuite Berlin, build ≤ 140,
-  commit final, puis « V2 LOT K7 PRÊT ».
+- Étape exacte (13:12 UTC) : banc K7 (68 fichiers, --maxWorkers=1 après un manque de mémoire) EN COURS en UTC ; ensuite Berlin,
+  build ≤ 140, commit final, « V2 LOT K7 PRÊT ». Aide à P : attente de la forme de sortie de P (pupitre.js).
 
 #### FUTUR (dans l'ordre)
 1. Finir K7 : banc UTC + Berlin (relancer avec --maxWorkers=1 si la mémoire manque), build, rapport « V2 LOT K7 PRÊT ».
@@ -759,7 +759,7 @@ Toutes dans la liste NACH de src/modules/tagesbericht/__tests__/vertretung-pglit
 - K7/d1 : émetteur ArbZG impossible (import transitif de woche.js, porte serveur transactionnelle, clé verrouillée) — décision attendue.
 
 
-### Fenêtre C — origin/reprise/plan-1217 @ e121fb901e (état du 17.12 14:07)
+### Fenêtre C — origin/reprise/plan-1217 @ 4ba73091e6 (état du 17.12 14:07)
 
 # État session C — plan 1217 (reprise sans lire la fenêtre)
 
@@ -824,11 +824,11 @@ aucune tranche terminée (tranche UTC 1/4 en cours)
 _Mis à jour : 2026-12-17T13:07:29Z UTC — 14:07 Berlin — branche 
 
 
-### Fenêtre P — origin/reprise/plan-1217 @ e121fb901e (état du 17.12 14:08)
+### Fenêtre P — origin/reprise/plan-1217 @ 4ba73091e6 (état du 17.12 14:14)
 
 # État P (fenêtre P, pupitre Planspiel 1217) — 17.12.2026, 14:55 UTC
 
-Branche : reprise/p1-pupitre-1217, depuis reprise/pose-1217-i (f0f94a710b). Sha branche reprise/p1-pupitre-1217 : fcb7809cf3 (WIP P1, ls-remote = local).
+Branche : reprise/p1-pupitre-1217, depuis reprise/pose-1217-i (f0f94a710b). Sha branche reprise/p1-pupitre-1217 : 5f66e03b43 (ls-remote = local).
 
 #### Mission
 Le Planspiel (src/modules/planspiel1215/**) devient le PUPITRE du jumeau, clé neuve `planspiel:pupitre_1217` (AUS par défaut).
@@ -852,10 +852,13 @@ P1 VOIR · P2 RÉGLER par Ablauf / domaine / « Alles auf Maximum » (Lohn: manu
 - Vérifié : bancs pupitre 11+8 verts ; gardes planspiel-1215-garde 8 fichiers verts UTC et Berlin ; build factice 140 assets,
   0 hôte réel ; morceau spaet (chargé clé AUS) inchangé en taille ; générateur --check à jour ; echtzeit-karte et rassembler --check OK.
 
-#### PRÉSENT
-P1, étape : banc planspiel-1215-sicherheit (navigateur) à relancer seul (coupé à 600 s, sans verdict) en UTC et Berlin ;
-puis captures Playwright (1440×900 et 390, clé AN/AUS) ; puis « P LOT 1 PRÊT ». Aucun fichier non commité après le WIP.
-Note : 140 assets = plafond atteint (le pupitre a son morceau) — à signaler à la coordination.
+#### PRÉSENT (15:20 UTC)
+P1 : écran corrigé après captures (Stufe réglée + « wirkt als Stufe n » quand le code plafonne ; pastilles en span) ; scène
+navigateur host/pupitre/__tests__/browser/pupitre.{html,jsx} (données inventées) pour les captures 1440×900 et 390, clé AN/AUS
+(images hors dépôt, décrites dans le message LOT 1). Banc planspiel-1215-sicherheit en cours (UTC puis Berlin, long).
+Purge des 53 Modelle v1 : plan envoyé à la coordination (filtre dans les sources de la ville docs/planspiel-1215/adapter.js et
+stadt/schicht-netz.js, lu sur window.PL_APP.ohneAlt posé par l'hôte sous planspiel:pupitre_1217, régénération par
+scripts/planspiel-1215/app-bauen.mjs) ; DÉPEND de reprise/c8-k8-alt-weg-1217 (src/lib/altWeg1217.gen.json) : fusion demandée.
 
 #### FUTUR
 1. P1 fin : sicherheit 8/8 UTC+Berlin, captures, message. « Purge des Modelle v1 de planspiel.gen.js » : demandée par la
@@ -868,9 +871,9 @@ Note : 140 assets = plafond atteint (le pupitre a son morceau) — à signaler �
    Daueraufträge et Kanäle des signaux : portes existantes à identifier (smart_dauerauftrag_setzen, netz_motor_einstellungen).
 
 
-### Coordination — note du 17.12.2026 14:11
+### Coordination — note du 17.12.2026 14:14
 
-- AUTO-MAX en prod (voir COORD.md, PRÉSENT). Pose j : Berlin en cours, puis prod (clé hotfix:alt_weg_1217, 201900, pose).
+- B LOT 52 livré (3293bf48d9), pas encore en prod : il entre dans la pose k. Pose j : Berlin en cours (19/69), puis prod.
 
 ### Coordination : passé, présent, futur (etat/COORD.md)
 
@@ -995,13 +998,19 @@ Leur travail a été soit poussé, soit repris. Sur ordre de la Chefin, toute fe
   - paie intouchée ; smoke 8/8.
 - **Pose j :** tests UTC 69/69 verts, Berlin en cours.
   - 201900 et sa clé sont sur staging ; en prod, il reste clé puis migration.
-- **Fenêtres :** B (LOT 52, V9b ln/projekte), V2 (K7, bancs), C (C24, suite complète), P (P1 : banc de sécurité, captures, filtre v1 après merge de pose-j).
+- **B LOT 52 LIVRÉ, PAS ENCORE EN PROD :** 3293bf48d9 sur reprise/ablaeufe-katalog-1217.
+  - V9b ln/projekte sous la clé entwurf_objekt_1217 (déjà AN) : 17 pas (9 à 4, 3 à 3, 5 à 2) ; aucune migration ; vernetzung 281/281.
+  - Il entre dans la pose k.
+  - B écrit le delta 20261217202200_auto_max_nachzug (LOT 53) pour monter au nouveau plafond. 202000 ne doit pas être régénérée : elle est déjà posée.
+- **Fenêtres :** B (LOT 53 delta auto-max, puis C5), V2 (K7, bancs), C (C24, suite complète), P (P1 : banc de sécurité, captures, filtre v1 après merge de pose-j).
 
 #### FUTUR (dans l'ordre)
 
 1. **Pose j en prod :** clé hotfix:alt_weg_1217 AN, 201900, pose, smoke.
 2. **Pose k :**
    - code de b51 (données déjà en prod) ;
+   - B LOT 52 3293bf48d9 ;
+   - B LOT 53 (delta 202200, d'abord staging) ;
    - V2 K7 ;
    - P1.
 3. **Ensuite :**

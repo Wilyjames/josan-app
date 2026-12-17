@@ -119,13 +119,19 @@ Leur travail a été soit poussé, soit repris. Sur ordre de la Chefin, toute fe
   - paie intouchée ; smoke 8/8.
 - **Pose j :** tests UTC 69/69 verts, Berlin en cours.
   - 201900 et sa clé sont sur staging ; en prod, il reste clé puis migration.
-- **Fenêtres :** B (LOT 52, V9b ln/projekte), V2 (K7, bancs), C (C24, suite complète), P (P1 : banc de sécurité, captures, filtre v1 après merge de pose-j).
+- **B LOT 52 LIVRÉ, PAS ENCORE EN PROD :** 3293bf48d9 sur reprise/ablaeufe-katalog-1217.
+  - V9b ln/projekte sous la clé entwurf_objekt_1217 (déjà AN) : 17 pas (9 à 4, 3 à 3, 5 à 2) ; aucune migration ; vernetzung 281/281.
+  - Il entre dans la pose k.
+  - B écrit le delta 20261217202200_auto_max_nachzug (LOT 53) pour monter au nouveau plafond. 202000 ne doit pas être régénérée : elle est déjà posée.
+- **Fenêtres :** B (LOT 53 delta auto-max, puis C5), V2 (K7, bancs), C (C24, suite complète), P (P1 : banc de sécurité, captures, filtre v1 après merge de pose-j).
 
 ## FUTUR (dans l'ordre)
 
 1. **Pose j en prod :** clé hotfix:alt_weg_1217 AN, 201900, pose, smoke.
 2. **Pose k :**
    - code de b51 (données déjà en prod) ;
+   - B LOT 52 3293bf48d9 ;
+   - B LOT 53 (delta 202200, d'abord staging) ;
    - V2 K7 ;
    - P1.
 3. **Ensuite :**
