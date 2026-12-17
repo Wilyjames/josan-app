@@ -11,26 +11,24 @@ import { quellenSammeln } from "../lesen/index.js";
 import { einsatzDossier } from "../einsatzDossier.js";
 import { graphBauen, hinUndZurueck } from "../graph.js";
 
-const leer = () => ({ uhrzeit: "", kunde: "", anr: "", status: "" });
-const week = {
-  tag: "2026-12-14", monday: "2026-12-14",
-  blocks: [{
-    addr: "Teststraße 1", titles: ["Gleis Nord", "", "", "", "", "", ""],
-    days: [{ uhrzeit: "22:00-06:00", sid: "sid-a", status: "" }, { uhrzeit: "22:00-06:00", sid: "sid-b", status: "Storniert" }, leer(), leer(), leer(), leer(), leer()],
-    pers: [
-      { perDay: [{ funktion: "SI", gemeldet: "Testperson Eins", maId: "ma-1" }, { funktion: "SI", gemeldet: "Testperson Eins", maId: "ma-1" }] },
-      { perDay: [{ funktion: "SI", gemeldet: "Testperson Zwei", maId: "" }] },
-      { perDay: [{ funktion: "SA" }] },
-    ],
-  }],
-};
+// Lignes au format de schichtenLesen (projektierung/wochenplan.js:213-218), personnel au format de personalDerSchicht
+// (besetzung.js:191-196) : la lecture existante reste faite par l'app ; ce lecteur ne la ré-importe pas (banc keine-lohn).
+const zeile = (o) => ({ wi: 0, weekTag: "2026-12-14", bi: 0, sid: null, baustelle: "Gleis Nord", adresse: "Teststraße 1",
+  uhrzeit: "22:00-06:00", von: "22:00", bis: "06:00", status: "", entfaellt: false, z: null, nummern: [], atwsMaterial: false, treffpunkt: "", ...o });
+const schichten = [
+  zeile({ tag: 0, sid: "sid-a", datum: "2026-12-14", personal: {
+    personen: [{ pi: 0, name: "Testperson Eins", maId: "ma-1", funktion: "100 SI", code: "100" }, { pi: 1, name: "Testperson Zwei", maId: "", funktion: "100 SI", code: "100" }],
+    offenePositionen: [{ pi: 2, funktion: "150 SA", code: "150" }], ohneFunktion: [] } }),
+  zeile({ tag: 1, sid: "sid-b", datum: "2026-12-15", status: "Storniert", entfaellt: true, personal: { personen: [], offenePositionen: [], ohneFunktion: [] } }),
+  zeile({ tag: 2, sid: "sid-c", datum: "2026-12-16", uhrzeit: "nachts", von: null, bis: null, personal: { personen: [], offenePositionen: [], ohneFunktion: [] } }),
+];
 
 describe("lesen/wochenplan", () => {
   it("non lu → « nicht gelesen », rien déduit", () => {
     expect(wochenplanLesen(null)).toMatchObject({ zustand: "nicht gelesen", bedarfe: [], beziehungen: [] });
   });
   it("une Schicht 22–6 Std. : Bedarf daté, postes numérotés comme le dossier, nom sans maId jamais fusionné, annulée retrouvable", () => {
-    const r = wochenplanLesen([week], { version: "v1", gelesenAm: 1 });
+    const r = wochenplanLesen(schichten, { version: "v1", gelesenAm: 1 });
     expect(r.zustand).toBe("gelesen");
     expect(r.bedarfe).toHaveLength(1);
     const bd = r.bedarfe[0];
@@ -42,6 +40,7 @@ describe("lesen/wochenplan", () => {
     expect(unb.pruefung).toBe("offen");
     expect(r.nichtZugeordnet).toHaveLength(1);
     expect(r.entfallen.map((e) => e.engagementId)).toEqual(["sid-b"]);
+    expect(r.fehlendeDaten).toEqual(["Uhrzeit der Schicht sid-c (nachts)"]);
     const d = einsatzDossier({ bedarf: bd, beziehungen: r.beziehungen, quellen: { wochenplan: "gelesen" } });
     expect(d.verdikt.fehlend).toHaveLength(1);                         // le poste SA ouvert
     expect(d.verdikt.zustand).toBe("zu_bestaetigen");
@@ -81,15 +80,20 @@ describe("lesen/fuhrpark + projekte + rassemblement", () => {
     expect(r.beziehungen[1].segment.bis).toBe(null);
     expect(fuhrparkLesen(undefined).zustand).toBe("nicht gelesen");
   });
-  it("R11 : deux Lose de même numéro → « nicht zugeordnet » avec candidats", () => {
-    const projekte = [{ id: "p1", pnr: "", lose: [{ id: "l1", projektNr: "4711" }] }, { id: "p2", pnr: "", lose: [{ id: "l2", projektNr: "4711" }] }];
-    const r = projekteLesen([{ engagementId: "sid-a", pnr: "4711", baustelle: "Gleis Nord", segment: { von: 0, bis: 60 } }], projekte);
-    expect(r.beziehungen).toEqual([]);
+  it("R11 : deux Lose de même numéro (résultat « mehrdeutig » d'einsatzProjektLos) → « nicht zugeordnet » avec candidats", () => {
+    const mehrdeutig = { art: "mehrdeutig", projekt: null, los: null, kandidaten: [{ projektId: "p1", losId: "l1" }, { projektId: "p2", losId: "l2" }] };
+    const r = projekteLesen([
+      { engagementId: "sid-a", segment: { von: 0, bis: 60 }, ergebnis: mehrdeutig },
+      { engagementId: "sid-d", segment: { von: 0, bis: 60 }, ergebnis: { art: "los", projekt: { id: "p1" }, los: { id: "l1" } } },
+      { engagementId: "sid-e", segment: { von: 0, bis: 60 }, ergebnis: { art: "kein_projekt", projekt: null, los: null } },
+    ]);
     expect(r.nichtZugeordnet[0].kandidaten).toHaveLength(2);
-    expect(projekteLesen([], null).zustand).toBe("nicht gelesen");
+    expect(r.beziehungen.map((x) => x.nach)).toEqual([{ art: "los", id: "p1#l1" }]);
+    expect(r.ohneProjekt).toEqual(["sid-e"]);
+    expect(projekteLesen(null).zustand).toBe("nicht gelesen");
   });
   it("rassemblement : lager et büro « nicht gelesen » ; du poste au véhicule et retour, mêmes relations", () => {
-    const r = quellenSammeln({ weeks: [week], fahrzeugZuordnungen: [{ id: "z", fahrzeugId: "V-A", mitarbeiterId: "ma-1", von: "2026-12-14", bis: "2026-12-15" }], unterkuenfte: [], projekte: null });
+    const r = quellenSammeln({ schichten, fahrzeugZuordnungen: [{ id: "z", fahrzeugId: "V-A", mitarbeiterId: "ma-1", von: "2026-12-14", bis: "2026-12-15" }], unterkuenfte: [], projektZuordnungen: null });
     expect(r.nichtGelesen).toEqual(["buero", "lager", "projekte"]);
     const g = graphBauen(r.beziehungen);
     const h = hinUndZurueck(g, "posten:sid-a|100 SI|1", { fenster: r.bedarfe[0].segment });

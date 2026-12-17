@@ -1,16 +1,20 @@
 // ============================================================
-//  V2 · DOSSIER · LECTEUR (T-A, 16.12.2026) · lesen/wochenplan.js — LECTURE SEULE du Wochenplan déjà chargé (`data.weeks`).
-//  Réutilise la lecture existante des Schichten : schichtenLesen (src/modules/projektierung/wochenplan.js:196-223), qui
-//  rend pour chaque cellule planifiée la date, l'heure, l'annulation et le personnel posé (besetzung.js:176-197).
+//  V2 · DOSSIER · LECTEUR (T-A, 16.12.2026, vague 2) · lesen/wochenplan.js — LECTURE SEULE des Schichten déjà lues par l'app.
+//  Entrée : les lignes rendues par la lecture EXISTANTE `schichtenLesen(weeks)` (src/modules/projektierung/wochenplan.js:196-223),
+//  appelée par l'appelant (l'app), pas par ce module. Forme d'une ligne (wochenplan.js:213-218) :
+//    { wi, weekTag, bi, tag, sid, datum, baustelle, adresse, uhrzeit, von, bis, status, entfaellt, z, nummern,
+//      personal: { personen: [{ pi, name, maId, funktion, code }], offenePositionen: [{ pi, funktion, code }], ohneFunktion } }
+//  (personal = besetzung.js:176-197 `personalDerSchicht`, règle « abgerechnet prime » de la maison).
+//  Vague 2 (banc keine-lohn de REPRISE, b4829f8781) : ce lecteur N'IMPORTE PLUS schichtenLesen — sa chaîne d'import mène à la
+//  paie (besetzung.js → woche.js, lib/lohn.js). Il reçoit ses lignes : même lecture, aucun lien avec la paie.
 //  Rend, sans rien écrire :
 //   · un Bedarf (kern) par Schicht non annulée : engagementId = identité native de la Schicht (sid, sinon semaine|bloc|jour) ;
 //   · une relation datée poste → personne (« besetzt ») par personne posée : poste « <engagement>|<funktion>|<n> » (même
 //     numérotation que einsatzDossier.postenAusBedarf) ; personne = maId (vérifiée, la Wochenplan fait foi pour l'affectation) ;
 //     sans maId, le nom seul ne suffit pas : nœud distinct « person-unbestimmt:<poste> » (jamais fusionné) et pruefung « offen » ;
 //   · les Schichten annulées (sortent du besoin net, restent retrouvables), les heures illisibles (« Daten fehlen: Uhrzeit »).
-//  weeks absent (null/undefined) → la source est « nicht gelesen » : rien n'est déduit.
+//  schichten absentes (null/undefined) → la source est « nicht gelesen » : rien n'est déduit.
 // ============================================================
-import { schichtenLesen } from "../../../projektierung/wochenplan.js";
 import { schichtSegment, istIsoTag } from "../../kern/zeit.js";
 import { beziehung } from "../beziehung.js";
 import { schichtIdentitaet } from "../identitaet.js";
@@ -25,13 +29,14 @@ function segmentVon(row) {
 }
 
 /**
- * @param weeks  `data.weeks` déjà lu par l'app, ou null (non lu)
+ * @param schichten  lignes de `schichtenLesen(weeks)` déjà lues par l'app, ou null (non lu)
  * @param o.version  version de la source (texte), o.gelesenAm minute de lecture
  */
-export function wochenplanLesen(weeks, { version = null, gelesenAm = null } = {}) {
-  if (weeks == null) return { quelle: QUELLE, zustand: "nicht gelesen", bedarfe: [], beziehungen: [], entfallen: [], fehlendeDaten: [], nichtZugeordnet: [] };
+export function wochenplanLesen(schichten, { version = null, gelesenAm = null } = {}) {
+  if (schichten == null) return { quelle: QUELLE, zustand: "nicht gelesen", bedarfe: [], beziehungen: [], entfallen: [], fehlendeDaten: [], nichtZugeordnet: [] };
   const bedarfe = [], beziehungen = [], entfallen = [], fehlendeDaten = [], nichtZugeordnet = [];
-  for (const row of schichtenLesen(weeks)) {
+  for (const row of Array.isArray(schichten) ? schichten : []) {
+    if (!row) continue;
     const ident = schichtIdentitaet({ sid: row.sid, weekTag: row.weekTag, bi: row.bi, tag: row.tag });
     if (!ident) { fehlendeDaten.push(`Schicht ohne Kennung (${txt(row.baustelle) || "ohne Baustelle"}, ${txt(row.datum) || "ohne Datum"})`); continue; }
     const eng = ident.id;
@@ -40,7 +45,7 @@ export function wochenplanLesen(weeks, { version = null, gelesenAm = null } = {}
     if (!segment) { fehlendeDaten.push(`Uhrzeit der Schicht ${eng} (${txt(row.uhrzeit) || "leer"})`); continue; }
     const p = row.personal || { personen: [], offenePositionen: [] };
     const plaetze = [...(p.personen || []).map((x) => ({ ...x, belegt: true })), ...(p.offenePositionen || []).map((x) => ({ ...x, belegt: false }))]
-      .sort((a, b) => a.pi - b.pi);
+      .filter((x) => txt(x.funktion)).sort((a, b) => a.pi - b.pi);
     const zaehler = {}, anzahl = {};
     for (const x of plaetze) anzahl[x.funktion] = (anzahl[x.funktion] || 0) + 1;
     if (!plaetze.length) { fehlendeDaten.push(`Besetzung der Schicht ${eng} (keine Funktion eingetragen)`); continue; }
