@@ -404,6 +404,16 @@ Clé hotfix:alt_weg_1217 AN en prod ; 201900 posée (453 lignes sauvegardées pu
 - « Mets en prod ce qui était en staging dès que tous les tests passent » : pose j → clé hotfix:alt_weg_1217 AN en prod, 201900 en prod, pose staging + produktion, smoke.
 - **AUCUNE nouvelle fenêtre avant vendredi 18.12.2026, 14:00 (Berlin).** Ensuite : relancer B, V2, C, P depuis leurs branches et etat/<X>.md.
 
+## 5quinquies. ÉTAT RÉEL DE LA V2 (vérifié le 17.12 ~17:00, demandé par la Chefin)
+
+Concept : docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md (20 ch., lots L0–L7). Couverture : docs/v2-1216/COUVERTURE.md (vague 1+2 = moteurs, vague 3 = maquette → validation Chefin → écrans §10 → prod).
+1. Moteurs (ch. 01–09, 11–16, 18–19) : écrits, intégrés (C9), EN PROD, 13 clés concept:v2_* AN. MAIS aucun fichier hors src/modules/v2 ne les importe (vérifié par git grep sur pose-1217-j) : la Chefin n'en voit RIEN à l'écran.
+2. Maquette L3 (R-D) : docs/v2-1216/maquette/index.html, 8 écrans, 3 questions ouvertes. Aucune trace de validation.
+   Tranché par la coordination (ordre « tranche ») : (1) phrase « 69 Std. noch zu klären » AU-DESSUS de la Lage actuelle ; (2) couche des verdicts dans la ville allumée par défaut ; (3) Stopp par domaine : Geschäftsführung seule.
+3. Écrans §10 : PAS COMMENCÉS. 4. Déploiement/pilote ch. 17 : pas commencé.
+5. Obstacle : build à 139/140 assets ; les écrans V2 doivent être repliés dans des chunks existants (ou décision de relever la limite).
+Couverture section par section (test par section) : NON vérifiée par la coordination.
+
 ## 6. Fenêtres actives (4 : B, V2, C, P)
 
 | Fenêtre | Session | Branche | Travail |
