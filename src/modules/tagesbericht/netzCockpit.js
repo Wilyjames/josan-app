@@ -11,7 +11,7 @@
 //  Aucune horloge : `heute` (jour de Berlin) est donné par l'appelant.
 // ============================================================
 import { berlinTag } from "../../lib/dates.js";
-import { vorschlagText } from "./netzVorschlaege.js";
+import { vorschlagText } from "./netzVorschlaege.js"; import { wahrerSatz } from "../../lib/kohaerenz1216.js";   // C22 : FIX-COHÉRENCE 16.12 (hotfix:wahre_worte_1216) dit ici, à la source, la phrase sur la Unterschrift (NetzCockpit.jsx reste à l'octet)
 import { hfTexteAn } from "../../lib/hotfixTexte1214.js"; import { chiffresReglerAn, wartenEinspruch } from "../../lib/hotfixChiffresRegler1215.js";   // hotfix 14.12 ; REPRISE 15.12 hotfix:chiffres_regler_1215 (AUS : rien)
 
 const txt = (v) => (v == null ? "" : String(v).trim());
@@ -84,7 +84,7 @@ export const WIE_PUNKTE = Object.freeze([
   { ic: "👥", titel: "Wer", text: "Jeder Schritt gehört zu einer Aufgabe im Betrieb, z. B. Personalbüro. Das Netz gibt ihn an die Person, die diese Aufgabe heute hat." },
   { ic: "⏰", titel: "Wann", text: "Jeder Schritt hat eine Frist. Ist er zu spät, erinnert das Netz oder zeigt es dir unter „Probleme“." },
   { ic: "⚡", titel: "Was automatisch geht", text: "Einfache Dinge wie Erinnerungen und Weitergaben macht das Netz allein – aber nur, wenn die Automatik läuft und der Ablauf dafür freigegeben ist." },
-  { ic: "✋", titel: "Was bei dir bleibt", text: "Alles, was Menschen, Geld oder eine Unterschrift betrifft, fragt dich vorher." },   // r3 (P3) : « Lohn entscheidest immer du. » une seule fois, en bas (r2 : ici aussi)
+  { ic: "✋", titel: "Was bei dir bleibt", get text() { return wahrerSatz("Alles, was Menschen, Geld oder eine Unterschrift betrifft, fragt dich vorher."); }, },   // r3 (P3) : « Lohn entscheidest immer du. » une seule fois, en bas (r2 : ici aussi)
 ]);
 
 /** La bannière : une phrase, une couleur (jetons du thème). */

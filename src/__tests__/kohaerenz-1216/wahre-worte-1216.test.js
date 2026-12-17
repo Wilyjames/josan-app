@@ -108,11 +108,11 @@ describe("hotfix:wahre_worte_1216 — AN : les mots vrais", () => {
     await karte("an");
     const { wahrerSatz } = await import("../../lib/kohaerenz1216.js");
     const { WIE_PUNKTE } = await import("../../modules/tagesbericht/netzCockpit.js");
-    const satz = wahrerSatz(WIE_PUNKTE.find((p) => p.ic === "✋").text);
+    const satz = WIE_PUNKTE.find((p) => p.ic === "✋").text; expect(wahrerSatz(satz)).toBe(satz);   // C22 : la phrase est dite à la source (netzCockpit.js), idempotente
     expect(satz).toMatch(/Unterschrift fordert der Zwilling ab Stufe 3 selbst an/);
     expect(satz).not.toMatch(/Geld oder eine Unterschrift betrifft/);
     const src = fs.readFileSync(path.join(WURZEL, "src/modules/tagesbericht/components/NetzCockpit.jsx"), "utf8");
-    expect(src).toContain("{tt(wahrerSatz(p.text))}");
+    expect(src).toContain("{tt(p.text)}"); expect(fs.readFileSync(path.join(WURZEL, "src/modules/tagesbericht/netzCockpit.js"), "utf8")).toMatch(/get text\(\) \{ return wahrerSatz\("Alles, was Menschen, Geld oder eine Unterschrift/);   // C22 : NetzCockpit.jsx à l'octet (gardes 1215)
     const bh = fs.readFileSync(path.join(WURZEL, `${MOD}/verhalten/bandHandeln.js`), "utf8");
     expect(bh).not.toMatch(/ln_unterschrift_fehlt"\s*[\],]/);   // le comportement ne change pas : pas ajouté aux NIE
   });

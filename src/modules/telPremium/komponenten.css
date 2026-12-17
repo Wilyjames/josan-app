@@ -267,7 +267,7 @@
   }
   html[data-tel-premium] :is(.inp, .mx-fld input, .mx-fld textarea) {
     min-height: var(--tp-ziel);
-    font-size: 1rem; /* 1rem : iOS ne zoome pas */
+    font-size: max(1rem, var(--tp-fs-text)); /* 1rem : iOS ne zoome pas (C22 : jeton --tp-fs-text, plancher 1rem, comme t3-zentrale.css l.109) */
     line-height: var(--tp-lh-text);
     color: var(--tp-tinte);
     background: var(--tp-flaeche-2);
@@ -349,7 +349,7 @@
     gap: 0.125rem;
     padding-top: var(--tp-s1);
     padding-bottom: var(--tp-s1);
-    font-size: 0.6875rem; /* libellé de barre : 6 colonnes à 390, pas de coupe */
+    font-size: var(--fs-xs); /* C22 : palier --fs-xs (11px = l'ancien 0.6875rem) · libellé de barre : 6 colonnes à 390, pas de coupe */
     line-height: 1.2;
     font-weight: var(--tp-fw-mittel);
     color: var(--tp-leise);

@@ -261,7 +261,7 @@
     box-shadow: var(--tp-schatten);
   }
   html[data-tel-premium] body:not(:has(.maapp)) .fsearch-bar:focus-within { border-color: var(--tp-gold-text); }
-  html[data-tel-premium] body:not(:has(.maapp)) .fsearch-bar input { font-size: 1rem; color: var(--tp-tinte); min-height: var(--tp-ziel); }
+  html[data-tel-premium] body:not(:has(.maapp)) .fsearch-bar input { font-size: max(1rem, var(--tp-fs-text)); /* C22 : comme l.109, pas de zoom iOS */ color: var(--tp-tinte); min-height: var(--tp-ziel); }
   html[data-tel-premium] body:not(:has(.maapp)) .fsearch-bar .fsearch-x { min-width: var(--tp-ziel); min-height: var(--tp-ziel); }
 
   /* ---- 6 · LA GLOCKE (panneau neuf .nbell-panel[data-gl2]) : sa palette suit les jetons ---- */

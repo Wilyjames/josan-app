@@ -148,8 +148,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
     const gewichte = profilSollAusGesamt(kq, soll, q1 ? [...bed, q1.organisation] : bed, { leitung: daten.soll ? daten.soll.soll : null });   // HF1 ligne 13 : Soll des conditions
     return { ...v, bed, soll, aus, gewichte, kacheln: zustandKacheln({ kette: kq, bed, aus, faelleGelesen: !ungelesen }), ...(q1 ? { kette: kq, bilanz: q1.bilanz } : {}) };
   }, [daten, faelle, fenster.montag, fenster.bis, fenster.vorschau, heute, zeitraum]); useEngpassMelden(r && r.kette);   // Z1 N3 ligne 24 : le goulot du Soll (Q1 #47) commande aussi les listes des Abläufe ; clé n3 AUS : rien
-  const schnell1216 = zwillingSchnell1216An(); const verl1216 = useMemo(() => (schnell1216 && offen && r ? verlusteJeGlied(offen, r.einsaetze, faelle, r.gemessen) : undefined), [schnell1216, offen, r, faelle]);   // FIX-VITESSE 1216 (perf:zwilling_schnell_1216) : les pertes du maillon ouvert, pas à chaque frappe ; AUS : undefined, le calcul d'hier
-  if (premiumUeberallAn()) return <LeitstandPremium s={{ daten, r, faelle, jetzt, darf, P, neu, onGehZu, heute, zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung, ...(verl1216 !== undefined ? { verl1216 } : {}) }} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
+  const schnell1216 = zwillingSchnell1216An(); const verl1216 = useMemo(() => (schnell1216 && offen && r ? verlusteJeGlied(offen, r.einsaetze, faelle, r.gemessen) : undefined), [schnell1216, offen, r, faelle]); if (premiumUeberallAn()) return <LeitstandPremium s={{ daten, r, faelle, jetzt, darf, P, neu, onGehZu, heute, zeitraum, setZeitraum, offen, setOffen, entwurf, setEntwurf, laeuft, setLaeuft, meldung, setMeldung, ...(verl1216 !== undefined ? { verl1216 } : {}) }} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier · FIX-VITESSE 1216 (perf:zwilling_schnell_1216) : les pertes du maillon ouvert, pas à chaque frappe ; AUS : undefined, le calcul d'hier
 
   const huelle = (kind) => (
     <section className="tb-modul zlv" data-design="ja" data-anker="zwilling.leitstand" aria-label={tt(LS_TITEL)}>
@@ -348,5 +347,4 @@ import { leitstandPremiumAn } from "../leitstandPremium/schalter.js"; import { L
 import { q1Rechnen } from "../q1Konzept/rechnen.js"; import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx"; import { ketteMitSollEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 (zwilling:q1_konzept_1213)
 import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx";   // Q1 #3 (zwilling:q1_konzept_1213)
 import TempoKarte from "../q5t7/TempoKarte.jsx"; import { leitstandSchnellAn, useStabilNachInhalt } from "./schnell.js"; /* HOTFIX 14.12 hotfix:leitstand_schnell_1214 (AUS : rien) */   // t7 · Q5 (13.12) : Monat · Soll-Kaskade · Monatsschleife (zwilling:q5_t7_1213 ; AUS : rien)
-import { useEngpassMelden } from "../q2rest/engpassFuehrt.js";   // Z1 N3 (13.12) ligne 24 (n3:q2_reste_1213)
-import { zwillingSchnell1216An } from "../perfVitesse1216.js";   // FIX-VITESSE 1216 (perf:zwilling_schnell_1216 ; AUS : rien)
+import { useEngpassMelden } from "../q2rest/engpassFuehrt.js"; import { zwillingSchnell1216An } from "../perfVitesse1216.js";   // Z1 N3 (13.12) ligne 24 (n3:q2_reste_1213) · FIX-VITESSE 1216 (perf:zwilling_schnell_1216 ; AUS : rien)
