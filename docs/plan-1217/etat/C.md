@@ -22,6 +22,7 @@ Toute nouveauté passe sous une clé AUS. Build ≤ 140 assets avec de fausses v
 | C23 | reprise/c23-gardes-1217 | 2ec5962336 | _paieCode, b6bis, design.klassen |
 | C25 | reprise/c25-hotfix-antraege-css-1217 | 19ae0bb022 | hotfix CSS Anträge, clé hotfix:antraege_css_1217 — EN PROD, clé allumée (pose h) |
 | C24a | reprise/c24-garde-f-1217 | 8456f7bac7 | ETAT-CIBLE +13 gardes, t12 vert |
+| C24b | reprise/c24-garde-f-1217 | ca34c4dcce | merge pose-1217-i f0f94a710b ; wache1 vert (lecteur étendu + SPAETER_KLASSIERT) |
 Chaque lot a sa note dans docs/plan-1217/C<n>.md (C25 : voir ci-dessous).
 
 ## C25 — TERMINÉ, poussé, « C LOT 25 PRÊT » envoyé
@@ -39,13 +40,11 @@ Chaque lot a sa note dans docs/plan-1217/C<n>.md (C25 : voir ci-dessous).
 - Tests : c25 6/6 en UTC et Berlin ; bancs voisins 0 FAIL ; build rc=0, 139 assets.
 - La clé est à allumer en prod par le coordinateur.
 
-## C24a — TERMINÉ, poussé (8456f7bac7, ls-remote = local), rapport « C LOT 24a PRÊT » à envoyer juste après cet état
-- Branche reprise/c24-garde-f-1217 = f911167e91 + merge de origin/reprise/pose-1217-h @ a96a7dd067 + commit 8456f7bac7.
-- docs/schalter/ETAT-CIBLE.json : +13 entrées read_from (fix ×6, hotfix ×3, sicherheit ×4), prod "an" (lu en prod le 17.12, SELECT en lecture seule), staging null (= monde neuf, ce que t12 compare). Pas de script de génération. Note : docs/plan-1217/C24.md.
-- Tests : t12, porte-rendu et netz-emoji-einheit 55/55 en UTC et Berlin ; build rc=0, 139 assets.
+## C24a et C24b — TERMINÉS, poussés (24a 8456f7bac7, 24b ca34c4dcce), rapports envoyés
+- 24a : ETAT-CIBLE +13 gardes (prod "an"). 24b : merge de pose-1217-i @ f0f94a710b ; le lecteur `_katalog` lit la forme de 20261217200600 (migration non modifiée), +13 tables dans SPAETER_KLASSIERT. Détail : docs/plan-1217/C24.md.
 
-## C24 — suite complète : À RELANCER sur 8456f7bac7
-- La première suite (sur f911167e91) a été ARRÊTÉE avant la fin de la tranche UTC 1/4, pour fusionner pose-h. Aucune tranche n'est faite, aucun rouge n'est connu en dehors du t12, corrigé.
+## C24 — suite complète : LANCÉE sur ca34c4dcce (base pose-1217-i)
+- Les suites précédentes ont été arrêtées pour les merges h et i. Rouges connus et corrigés : t12 (24a), wache1 (24b). L'avancement des tranches suit ci-dessous.
 - Méthode (11 141 fichiers de test) : `scratchpad/c24/run.sh` lance les 4 tranches `--shard=i/4` avec `--maxWorkers=2` et le reporter JSON (`<TZ>-<i>.json`), à la suite, d'abord en UTC puis en Berlin.
 - Pour une session neuve (le scratchpad n'est pas conservé) : recréer cette boucle, puis lister les tests en échec du JSON (`testResults[].assertionResults[].status=="failed"`). Rejouer chaque rouge SEUL avant de le corriger : gewohnheit-ruhig et hotfix-wochenplan « manifeste » sont des courses connues.
 - Fichiers non commités : aucun.
@@ -56,7 +55,7 @@ aucune tranche terminée (suite à relancer ou tranche UTC 1/4 en cours)
 ```
 
 ## Prochaines étapes
-1. Envoyer C LOT 24a PRÊT ; relancer les 4 tranches C24 (UTC puis Berlin) sur 8456f7bac7, rejouer chaque rouge seul, corriger ceux hors paie et hors App.jsx, commit et push sur reprise/c24-garde-f-1217, rapport au coordinateur.
+1. Attendre la fin des 4 tranches UTC puis Berlin, rejouer chaque rouge seul, corriger hors paie et hors App.jsx, envoyer « C LOT 24 PRÊT » avec le tableau des rouges restants, rejouer chaque rouge seul, corriger ceux hors paie et hors App.jsx, commit et push sur reprise/c24-garde-f-1217, rapport au coordinateur.
 Blocages : aucun.
 
-_Mis à jour : 2026-12-17T12:46:27Z UTC — 13:46 Berlin_
+_Mis à jour : 2026-12-17T12:49:48Z UTC — 13:49 Berlin_
