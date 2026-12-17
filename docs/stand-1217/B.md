@@ -304,3 +304,40 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - 1b : 9 ;
   - bancs voisins : 1667/1667 en Europe/Berlin. En UTC, le seul rouge est le banc de vitesse `reseau-n1-langsam-gleich`, qui tombe sous charge et passe seul ;
   - 116 bancs qui citent l'Arbeitsunfall ou le Verbandbuch, après les deux réparations : verts. `t4-fachbereiche-chromium` est un rendu Chromium qui tombe sous charge et passe seul.
+
+## LOT 13 · V6.verw.1d — Dateien (12 Abläufe)
+
+- **Fichiers**, enregistrés par `verw.js`, dans le même morceau `wirkung` :
+  - `src/lib/vernetzung/wirkung/verwDateien.js` : Ablage, Fotos, Speicher ;
+  - `src/lib/vernetzung/wirkung/verwDokumente.js` : documents.
+- Aucune migration : les 12 Abläufe sont déjà rattachés à `verw`.
+- **Règle du lot** : une porte n'est appelée que si elle écrit SON magasin (`dateienRepository`, `kraftstoffRepository`, `dokumentAblage`).
+  - Ce que l'écran garde dans l'état de la fenêtre n'est jamais écrit d'ici, car l'écran le réécrirait par-dessus : `state:ln` par `setLnState`, la semaine et le Wochenplan par `updateWeek`.
+  - Ces pas restent à 1 ou 2, avec leur raison.
+- **25 gestes (un par pas de la dissection), 6 déclencheurs** :
+
+  | Geste | Plafond | Détail |
+  |---|---|---|
+  | Foto doppelt | ≤ 3 | même fichier deux fois dans le même Kasten ; la plus récente va à la corbeille ; Rückgängig = `fotoWiederherstellen` ; « Ein Foto ist ein Nachweis » |
+  | Tankbeleg doppelt | ≤ 3 | Beleg direct (sans Tankanfrage) avec la même `dateiId` → `tankbelegDirektLoeschen`, vers la corbeille, motif dit. Le retour exige rôle et motif : pas de Rückgängig ici |
+  | LN-Dateien freigeben | ≤ 2 | semaine entièrement geprüft depuis plus de 6 mois (formes ISO et « 03.08-09.08.26 ») ; l'effacement reste à la vue Speicher |
+  | Dokument zurück erhalten → unterschrieben | ≤ 3 | porte `zustand` |
+  | abgelehnt sans version suivante → neue Fassung | ≤ 3 | porte `versionAnlegen` |
+  | Fassung ersetzt → archivieren | ≤ 3 | porte `archivieren` (droit étroit, motif) |
+  | Unterschrift (MA, Bauüberwacher) | ≤ 1 | « Eine Unterschrift leistet nur ein Mensch » |
+  | Alle Uploads freigeben | ≤ 1 | « Löscht auch Lohnunterlagen » |
+  | AU-Dateien | ≤ 1 | pièces de la paie, avec V11 |
+  | Hochladen (LN, Beleg, Foto, Rückläufer) | ≤ 1 | aucune liste d'entrée |
+  | Rechnungszuordnung (zuordnen, aufheben), LN entfernen | ≤ 1 | Wochenplan ou état de la fenêtre |
+  | Status setzen, entfernen | ≤ 1 | le statut suit déjà la source ; la liste de toutes les pièces n'est pas lue |
+  | Foto verschieben, wiederherstellen | ≤ 1 | aucun indice, aucune contestation enregistrée |
+  | Dokument versenden, freigeben, korrigieren, an Manager zurück | ≤ 1 | le gabarit n'est chargé que par l'écran ouvert |
+- **Choix notés** :
+  1. « N mois » de la Speicher-Frist : 6 mois (`SPEICHER_MONATE`).
+  2. Le même fichier dans deux Kästen n'est pas un doublon : il peut prouver deux chantiers.
+  3. Une version remplacée est proposée à l'archivage : l'archive garde la fiche, elle ne l'efface pas.
+- **Bancs** :
+  - `wirkung-verw-1d.test.js` : 8 (Ablage, Fotos, Speicher, Tankbelege, Dokumente) ;
+  - 1a (48 gestes, 22 déclencheurs), 1b et 1c : 39/39 au total, en UTC et en Europe/Berlin ;
+  - build : 140 assets ; morceau `wirkung` : 29,8 kB ;
+  - la suite complète (11 010 fichiers de bancs) tourne en arrière-plan ; son verdict sera rendu au lot suivant.
