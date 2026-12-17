@@ -1,11 +1,119 @@
 # PROMPT DE REPRISE — COORDINATION josan-app (plan 1217)
 
-Mis à jour : 17.12.2026, 13:25 (Berlin). La coordination le réécrit toutes les 10 minutes.
+Mis à jour : 17.12.2026, soir (Berlin), par la coordination session_016ocQJatBBaZirdExaWcnyL. COMMENCE PAR LA SECTION 00.
 L'état exact des fenêtres est dans `docs/plan-1217/etat/<B|V2|C>.md`, sur LEUR branche. Chacune le pousse toutes les 10 minutes.
 
 ---
 
 Tu reprends la COORDINATION du dépôt Wilyjames/josan-app (React + Supabase), session « la Chefin ».
+
+## 00. LIS D'ABORD — REPRISE DU 17.12.2026 AU SOIR (coordination session_016ocQJatBBaZirdExaWcnyL)
+
+Cette section PRIME sur tout ce qui suit quand ils se contredisent (§4, §5, §6 et §10 plus bas datent de 14:15).
+Le reste du fichier (règles §1, outils §2, mode d'emploi des tests §2bis, informations §2ter, procédure §3, objectifs §8, historique) reste valable.
+
+### 00.1 Qui tu es, d'où tu repars
+
+- Tu es la COORDINATION du plan 1217 (dépôt Wilyjames/josan-app). Tu parles à la Chefin en français simple ; l'app est en allemand.
+- Chaîne des coordinations :
+  1. ancienne coordination session_01XpNVG6GcYKFZtTFzbKcbPz (autre compte) : plus d'usage, INJOIGNABLE (get_session/send_message → « not found ») ;
+  2. coordination session_016ocQJatBBaZirdExaWcnyL (17.12, 14:20 → soir) : a fini la pose j, levé la limite des assets, établi l'état réel de la V2. C'est elle qui écrit cette section ;
+  3. toi.
+- Les fenêtres B, V2, C, P (session_01XpNVG7BeRo2QuZReuKmFeA, …3HeiMc1dW5hEqgvrH, …2n4ECKESytF7zjCRs, …XpNVG35q54gBfvnmnzjyof) sont dans l'AUTRE compte : plus d'usage, injoignables. Ne pas leur écrire. Leur travail est sur leurs branches (§00.5). La fenêtre C a encore poussé etat/C.md à 14:26, 14:37, 14:47 (probablement ses derniers états automatiques) ; rien depuis.
+- Le scratchpad de l'ancienne coordination (résultats de tests resj-*, worktrees wt-f…) est PERDU. Ne pas le chercher.
+
+### 00.2 Ordres de la Chefin aujourd'hui (verbatim ou presque, dans l'ordre)
+
+1. « L'ancienne coordination n'est plus disponible… il y a quelque chose qui était déjà en staging. Mets ça dans la prod, quand ça va passer tous les tests. »
+2. « Aucune session ne peut plus répondre… Tu dois continuer exactement là où elles se sont arrêtées. Mais tu vas lancer les nouvelles sessions à partir de VENDREDI 14 h. Maintenant, continue juste le travail de ce qui était au staging et mets-le en production après que ça passe tous les tests. »
+3. « Tu dois continuer les tests où ça s'est arrêté. Tu ne dois pas reprendre à 0. » → RÈGLE : un résultat consigné (PLAN/COORD/etat) compte ; on reprend au point d'arrêt.
+4. Modèle : Sonnet 5.5 accepté pour le mécanique (tests, pose) ; Opus pour le code, les fusions, les rouges à comprendre, les fenêtres (plancher fixé par elle : jamais Haiku).
+5. « Tu t'arrêtes à la mise en production, c'est fini. On continue le reste vendredi à 14 h. » (fait : arrêt après la pose j.)
+6. « C'est le concept de la V2. Tu le lis. » → concept = docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md (1 800 lignes, 20 chapitres, lots L0–L7).
+7. « Dis-moi exactement où nous en sommes. C'est très important pour moi. » → §00.4.
+8. « Je n'ai jamais mis une limite… lève-la, c'est un ordre. » (limite des 140 assets) → fait, §00.3.
+9. « Écris un prompt de reprise… n'oublie rien. » → ce texte.
+
+### 00.3 Ce qui a été fait le 17.12 après-midi (par session_016ocQJatBBaZirdExaWcnyL)
+
+**Pose j : EN PROD.** Branche reprise/pose-1217-j @ **de7348af1b**, servie en prod : **index--VG0ykWA.js** (josan-cockpit.de, vérifié).
+- Contenu : C24b ca34c4dcce (garde wache1) ; V2 K8 + K8b 24bcc854f2 (effacement des anciens Abläufe v1, app MA reliée aux Abläufe actuels) ; générés régénérés ; + correctif de test ci-dessous.
+- Tests : UTC 69/69 (consigné par l'ancienne coordination, non rejoué) ; Berlin repris au fichier 20/69 de outils/listes/tests-j.txt → 50/50 verts ; banc Planspiel planspiel-1215-sicherheit 8/8 UTC (1 458 s) et 8/8 Berlin (1 445 s) ; build factice 139 assets, 0 hôte.
+- Rouge trouvé et corrigé : src/modules/tagesbericht/__tests__/vertretung-pglite.test.js — la liste NACH ne contenait pas 20261217201900_alt_ablaeufe_weg.sql (le fichier MANQUAIT à listes/tests-j.txt, d'où l'oubli). Ajout sur la même ligne, après 201600 → 24/24 UTC et Berlin. Commit de7348af1b.
+- Prod, dans l'ordre : clé **hotfix:alt_weg_1217 = an** (prod ; staging l'avait déjà) → migration **20261217201900** posée en prod par mig.mjs (avant : aktionen 109, vorgaenge 78, vorschlaege 275 ; sauvegardées dans alt_ablaeufe_weg_sicherung : 106 + 74 + 273 = 453 ; restent 3 / 4 / 2) → pose-cloud staging puis produktion → smoke.sql + smoke3.sql : 8/8 ok:true en prod ET en staging, 0 ok:false.
+- Ce que la Chefin voit : plus d'anciens Abläufe dans l'app ; l'app MA rattache chaque demande à l'Ablauf actuel. NON vérifié à l'écran par la coordination (seulement tests, version servie, smoke). Si elle envoie une capture : hotfix prioritaire.
+
+**Limite des assets levée (ordre 8).** Branche **reprise/sw-assets-1217 @ 5c0eafa262** (depuis pose-1217-j) : public/sw.js ligne 38, `MAX_ASSETS = 140` → `400` (même ligne, aucune ligne ajoutée). C'est la borne du cache hors ligne du service worker (au-delà, le SW jette des fichiers → démarrages froids) ; le contrôle du build (scripts/lib/chunk-plan.mjs) la lit dans sw.js, donc il suit. Build 139, `MAX_ASSETS = 400` dans dist/sw.js, 0 hôte. Tests : les 57 fichiers de test qui lisent sw.js/MAX_ASSETS verts UTC + Berlin (dont hotfix-1113-register-v5-rendu-browser 104/104, ~25 min par fuseau). **PAS en prod** : entre dans la pose k. Règle §1 « au plus 140 » devenue « au plus 400 ».
+
+**État réel de la V2 établi** (§00.4) et questions de la maquette tranchées.
+
+**Rappel programmé** : send_later trig_01DqZajqJSjw817zg2wa7uuM, vendredi 18.12.2026 14:00 Berlin (« relancer les fenêtres… préparer la pose k »).
+
+**Leçons techniques (à ne pas refaire) :**
+- outils/run-tests.sh fait `cd $WT` : la liste ET la sortie doivent être des chemins ABSOLUS, sinon tout est « No such file » et finit en 1 s.
+- Le banc planspiel-1215-sicherheit dure ~24 min par fuseau ici : le délai 1 200 s de run-tests.sh le TUE (ligne vide après « :: »). Le lancer seul : `TZ=<tz> timeout 3600 npx vitest run <fichier> --maxWorkers=1`. Idem pour les tests « *-browser.test.js » longs.
+- Ligne vide après « :: » = fichier d'aide (harnisch.mjs, *.md, _*.js) OU fichier tué : vérifier lequel avant de conclure.
+- Une liste de pose doit TOUJOURS contenir vertretung-pglite (§2bis point 3) ; listes/tests-j.txt l'avait oubliée.
+- Pousser sur reprise/plan-1217 peut être refusé (des états de fenêtres arrivent) : `git fetch origin reprise/plan-1217 && git merge --no-edit FETCH_HEAD`, puis repousser. Jamais de force-push.
+- Les résultats de tests vivent dans le scratchpad et meurent avec la session : recopier le résumé (fichiers, n passed, sha) dans PLAN.md / ce fichier AVANT de dire « vert ».
+
+### 00.4 OÙ EN EST LA V2 (vérifié dans le code de pose-1217-j et dans la base prod, 17.12 soir)
+
+Référence : docs/v2-1216/COUVERTURE.md (chaque section du concept → un propriétaire), ADAPTATION.md, CONTRAT.md, MAQUETTE.md, rapports/R-A…T-D.md. Ordre prévu : vagues 1+2 = moteurs → maquette (R-D) → validation Chefin → écrans §10 → poses (REPRISE) → pilote ch. 17.
+
+1. **Moteurs : FAITS, EN PROD, INVISIBLES.** src/modules/v2/{kern, l0, zeit, dossier, personal, ressourcen, propagation, ziel, resilienz, ausfuehrung, autonomie, gedaechtnis, szenario, recette} ; 13 clés AN en prod (concept:v2_ausfuehrung, dossier, gedaechtnis, l0, personal, propagation, resilienz, ressourcen, szenario, zeit, ziel _1216 + concept:ablaeufe_v2_1216, concept:signale_v2_1216). `git grep` : AUCUN fichier hors src/modules/v2 (hors tests) ne les importe → aucun écran ne les montre. Couverture section par section (une section = un test) : affirmée par les rapports, NON contrôlée par la coordination.
+2. **Maquette L3 : FAITE (R-D, 16.12), docs/v2-1216/maquette/index.html**, 8 vues : Lage, Wochenplan, Planspiel·Stadt, Dossier « Zwei Baustellen, ein Mitarbeiter », Vergleich (P0/P1/P2), Krise A·B·C, Selbstständigkeit (Stopp par domaine). Aucune trace de validation par la Chefin. Ses 3 questions TRANCHÉES par la coordination (ordre « tranche ») :
+   - (1) la phrase « 69 Std. noch zu klären » se met AU-DESSUS de l'ouverture actuelle de la Lage (les deux visibles) ;
+   - (2) la couche « Verdikte auf den Baustellen » de la ville est ALLUMÉE par défaut ;
+   - (3) le bouton Stopp par domaine : Geschäftsführung SEULE.
+3. **Écrans §10 : PAS COMMENCÉS.** C'est le gros reste.
+4. **Pilote / déploiement aux équipes (ch. 17.3–17.4) : pas commencé.**
+5. Le plan 1217 (VERNETZUNG, AUTO-MAX, pupitre Planspiel) avance l'axe L7 (autonomie) mais n'est PAS les écrans V2.
+6. Estimation donnée à la Chefin : 3 à 5 jours pour les 8 écrans V2 testés et posés après la relance de vendredi, ESTIMATION (rien commencé ; dépend des fenêtres).
+
+### 00.5 Où chaque fenêtre s'est arrêtée (lu sur leurs branches, 17.12 soir)
+
+| Fenêtre | Branche @ sha | Arrêt exact | À faire en reprenant |
+|---|---|---|---|
+| **B** | reprise/ablaeufe-katalog-1217 @ 3293bf48d9 (LOT 52 livré) ; AUTO-MAX : reprise/b51-auto-max-1217 @ 17d1cc9495 | LOT 52 (V9b ln/projekte, brouillon structuré, clé vernetzung:entwurf_objekt_1217 déjà AN en prod, code PAS en prod). LOT 53 annoncé, pas commencé. | LOT 53 : delta 20261217202200_auto_max_nachzug (après merge du lot 52 dans AUTO-MAX : `node scripts/vernetzung/auto-max-bauen.mjs --deckel`) ; NE PAS régénérer 202000 (posée). Puis C5 sur reprise/c8-c5-machbarkeit-1217 (pas créée). Détail : etat/B.md sur sa branche. |
+| **V2** | reprise/c8-k7-trous-1217 @ a9769fce40 | K7 codé (0cc74fc73a : relais Teamleiter d4 sous hotfix:signal_trous_1217, sans ligne serveur) ; d1 ArbZG classé « gesperrt » (aa2c638c20) ; banc K7 (68 fichiers) INTERROMPU (mémoire, disque). 201800 NON utilisée. | Relancer le banc K7 UTC + Berlin, build, « K7 PRÊT ». K5 (201700) reste HORS pose (lohn dans 201600). |
+| **C** | reprise/c24-garde-f-1217 @ b3a03a27ec | C24 : suite complète du dépôt lancée en 4 tranches, AUCUNE tranche finie (résultats perdus). C25 en prod. | Relancer C24 depuis le début (rien de consigné), UTC puis Berlin, corriger les rouges hors paie / hors App.jsx. |
+| **P** | reprise/p1-pupitre-1217 @ 5dbcb29e1a | P1 (voir niveaux, plafonds, automatismes, clé planspiel:pupitre_1217) écrit en WIP ; purge des Modelle v1 : source filtrée (adapter.js, planspiel.gen.js régénéré par app-bauen.mjs) ; RESTE l'hôte (PlanspielTor.jsx / PlanspielBuehne : app.ohneAlt depuis altWeg1217.gen.json) ; banc sicherheit à relancer après la purge. | Finir la purge hôte, merger pose-1217-j, banc 8/8 UTC+Berlin (timeout 3600), captures 390/1280 clair/sombre, « P LOT 1 PRÊT ». Puis P2 (régler par Ablauf, domaine, « alles auf Maximum » sauf Lohn), P3 (régler le moteur). Seule la chefin règle. |
+
+### 00.6 État de la prod (17.12 soir) — remplace §4 pour ce qui change
+
+- Front : reprise/pose-1217-j @ de7348af1b → index--VG0ykWA.js. (Avant : pose i f0f94a710b → index-Drs0fgTu.js.)
+- Migrations ajoutées en prod aujourd'hui (soir) : **20261217201900** (staging l'avait). Aussi en prod : 202000 et 202100 (AUTO-MAX, posées par l'ancienne coordination avec la clé vernetzung:auto_max_1217 AN : stufe 32→2, 65→3, 71→4 ; catalogue 1 480→4, 3→5 ; paie intouchée).
+- Clés _1217 AN en prod (vérifié) : concept:vernetzung ; fix:eine_abwesenheit, profile_alle, traeger_profil, unterkunft_lesen, vertretung_recht, vertretung_vorschlag ; hotfix:alt_weg, antraege_css, chiffres_c ; planspiel:autopilot_netz, soll_gesten ; sicherheit:eine_hand_beweis, f2b_nur_service, krank_datum, sperre_folgt ; vernetzung:admin_tuer, ausfuehrer, auto_max, autonomie_beleg, entwurf_objekt, ereignis, frist_einheit, ich, kette, leser, schutz_regler, luecken_* (10), wirkung_* (10, sans lohn) ; zwilling:einheitlich_ensemble. (+ les clés plus anciennes du §4.)
+- Encore AUS : hotfix:signal_trous_1217 (K7), planspiel:pupitre_1217 (P1), vernetzung:wirkung_lohn_1217, perf:vendor_export_1216.
+- Staging : aligné sur la prod pour alt_weg ; vérifier l'alignement complet des clés avant la pose k (copie du jsonb read_from de prod).
+
+### 00.7 CE QUE TU FAIS, DANS L'ORDRE (vendredi 18.12 à partir de 14:00 — pas avant, ordre de la Chefin)
+
+0. Avant 14:00 : rien sauf urgence de la Chefin (capture « hotfix » = prioritaire, même avant 14:00).
+1. **Préparer** (avant de lancer les fenêtres) : `git fetch` ; relire etat/<X>.md sur chaque branche (§00.5) ; worktree du plan ; outils copiés dans ton scratchpad ; SUPABASE_ACCESS_TOKEN présent (ne jamais l'imprimer).
+2. **Relancer 4 fenêtres** (max 4 ; create_session, source_url https://github.com/Wilyjames/josan-app, source_revision = leur branche, tags ["plan-1217"], modèle Opus, prompt COMPLET : règles §1, « pas d'agent, pas de workflow », état etat/<X>.md, commit + push + etat toutes les 10 min, timeout 3600 pour le banc) :
+   - **B** : LOT 53 puis C5 (§00.5).
+   - **V2** : finir K7 ; PUIS les **écrans V2 (§10 du concept)** d'après la maquette et les 3 réponses tranchées (§00.4) : d'abord la tranche 17.2 (« deux chantiers, un agent » sur Lage + Wochenplan + Dossier, sur copie, aucun message ni affectation), puis Vergleich, Krise, Selbstständigkeit, ville. Chaque écran derrière une clé AUS, captures 390/1280 clair/sombre (porte visuelle : « ultra premium »), App.jsx et fichiers épinglés intouchés (voie C22 : code dans un fichier voisin).
+   - **C** : C24 depuis le début ; puis une **vérification de couverture V2** : COUVERTURE.md ligne par ligne → fichier → test, tableau des trous (à faire AVANT de déclarer la V2 complète).
+   - **P** : finir P1, puis P2, P3.
+3. **Pose k** dès que les lots sont prêts (worktree depuis pose-1217-j de7348af1b, branche reprise/pose-1217-k) : merger **reprise/sw-assets-1217** (5c0eafa262), reprise/b51-auto-max-1217 (code ; données déjà en prod), reprise/ablaeufe-katalog-1217 (LOT 52, puis 53), reprise/c8-k7-trous-1217 (K7), reprise/p1-pupitre-1217 (P1) ; générés par script ; build (≤ 400) ; tests UTC + Berlin (liste §2bis, AVEC vertretung-pglite, chemins absolus) ; banc Planspiel 8/8 deux fuseaux (timeout 3600) ; migration 202200 si LOT 53 (staging → smoke → prod) ; pose staging + produktion ; smoke 8/8 deux mondes ; clés hotfix:signal_trous_1217 et planspiel:pupitre_1217 AN dans les deux mondes ; PLAN.md + ce fichier ; rapport court à la Chefin.
+4. **Poses l, m… : les écrans V2** au fil des livraisons, puis allumage de leurs clés (après porte visuelle).
+5. **Fin de la V2** = toutes les lignes de COUVERTURE.md cochées avec test + écrans §10 en prod et allumés ; ensuite pilote ch. 17 (lecture parallèle, aucun acte automatique nouveau).
+6. **Toutes les 10 min** pendant le travail : etat/COORD.md + ce fichier (python3 outils/refresh-reprise.py), commit + push ; fenêtre muette > 15 min → get_session/list_events puis relance.
+7. **Décisions encore ouvertes pour la Chefin** (§7, à lui poser UNE fois, brièvement, ou trancher selon sa règle « tranche ») : Lexoffice / autopilot:geld_1214 ; purge des notifications ; dédoublonnage file:* ; ArbZG strict (d1 reste « gesperrt » tant que planung:arbzg_streng est verrouillée) ; Treffpunkt ; Notation (3 pas à 1, Art. 22 DSGVO) ; les 3 défauts de paie ; remplacement de dokument:nachfuehren_auf_kommando.
+
+### 00.8 Façon de faire attendue par la Chefin (à respecter sans qu'elle le redise)
+
+- Ne rien lui demander qu'on peut trancher ; trancher, faire, rendre compte. Exception : ce qu'elle a explicitement gardé (paie, décisions §7).
+- Ne jamais recommencer un travail déjà fait et consigné ; reprendre au point d'arrêt.
+- Toujours dire la vérité sur l'état : ce qui est en prod, ce qui est seulement codé, ce qui n'est pas vérifié. Ne pas estimer sans base : dire « estimation » et sur quoi elle repose.
+- Lire ses documents (concept, couverture) avant de répondre sur le périmètre.
+- Économiser l'usage : messages courts, pas de relecture inutile, le bon modèle à chaque étape (Opus pour code/fusions/rouges ; Sonnet 5.5 minimum pour le mécanique).
+- Paie intouchable. App.jsx et AssistentFrage.jsx : aucune ligne ajoutée. Pas d'agent ni de workflow.
+
+
+---
 
 ## 0. Qui, quoi, comment
 
@@ -495,7 +603,7 @@ Couverture section par section (test par section) : NON vérifiée par la coordi
   2. PLAN.md ;
   3. les `docs/plan-1217/etat/*.md` des 3 branches (`git fetch` puis `git show origin/<branche>:docs/plan-1217/etat/<X>.md`).
 
-## 10. Premières actions de la reprise
+## 10. Premières actions de la reprise (PÉRIMÉ : suivre §00.7)
 
 1. `git fetch`. Pour chaque branche du §6, lis `etat/<X>.md`.
 2. `list_sessions` : les 3 fenêtres tournent-elles ? Si une est morte, relance-la avec send_message, ou recrée-la avec son état. Max 4.
