@@ -18,6 +18,16 @@ const W = process.cwd();
 const lies = (p) => JSON.parse(fs.readFileSync(path.join(W, p), "utf8"));
 export const SCHALTER = "hotfix:alt_weg_1217";
 export const PAIE_MASKIERT = Object.freeze(["monatsabschluss_lohn"]);
+// K8b (17.12, décision de la coordination) : chaque sorte de demande de la MA-App (src/modules/zwillingMa/kette.js ABLAUF_ZU,
+// ancien Modell v1) → l'Ablauf ACTUEL du bureau qui la reprend (catalogue tiré du code). null : aucun Ablauf au catalogue.
+// vorschuss et tankbeleg touchent la paie : ré-étiquetage seulement (le nom et les pas lus), aucun calcul.
+export const MA_ZU = Object.freeze({
+  urlaub: "d1_app_antrag_entscheidung", krank: "d1_app_krankmeldung", vorschuss: "d4_antraege_vorschuss",
+  tausch: "d4_antraege_tausch_entscheiden", gespraech: "d1_abwesenheit_gespraech_termin",
+  tankbeleg: "kraftstoff_ablauf_leitstand_belegverfolgung", panne: "fuhrpark_ablauf_schaden", bussgeld: null,
+  verlust: "material_ablauf_verlust", unterkunft: "unterkunft_ablauf_belegung", ln: "d2_ln_pruefung", schicht: "d1_bestaetigung_erinnern",
+});
+
 export const TABELLEN = Object.freeze(["netz_motor_aktionen", "netz_motor_vorgaenge", "tagesbericht_netz_vorschlaege"]);
 
 export function altIds() {
@@ -33,12 +43,23 @@ export function altIds() {
 
 const lit = (s) => `'${String(s).replace(/'/g, "''")}'`;
 
+export function maZu() {
+  const gen = lies("src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json");
+  const nach = new Map(gen.ablaeufe.map((a) => [a.id, a]));
+  return Object.fromEntries(Object.entries(MA_ZU).map(([sorte, id]) => {
+    if (id == null) return [sorte, null];
+    const a = nach.get(id);
+    if (!a) throw new Error(`alt-weg : ${sorte} → ${id} absent du catalogue`);
+    return [sorte, { id: a.id, name: a.name, schritte: (a.schritte || []).map((x) => ({ nr: x.nr, titel: x.titel, profil: x.profil || null })) }];
+  }));
+}
+
 export function dateien() {
   const { ids, imKatalog } = altIds();
   const weg = ids.filter((x) => !PAIE_MASKIERT.includes(x));
   const json = JSON.stringify({
     _quelle: "node scripts/alt-weg-1217/alt-weg.mjs — ne pas modifier à la main",
-    schalter: SCHALTER, alt: ids, paie_maskiert: PAIE_MASKIERT.filter((x) => ids.includes(x)), im_katalog: imKatalog,
+    schalter: SCHALTER, alt: ids, paie_maskiert: PAIE_MASKIERT.filter((x) => ids.includes(x)), im_katalog: imKatalog, ma_zu: maZu(),
   }, null, 1) + "\n";
   const arr = `array[${weg.map(lit).join(", ")}]::text[]`;
   const mig = `-- =============================================================================

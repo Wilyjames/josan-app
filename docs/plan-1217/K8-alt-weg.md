@@ -32,12 +32,30 @@ sont tous des ids v1.
 | `src/lib/zwilling/katalog.js` + `katalogModelle*.gen.json` (catalogue v1, lu aussi par `src/modules/lohn/**`) | 53 | **gardé** | la paie l'importe : le changer modifierait la paie ; ce module sert de base au jumeau v1 (simulations), il n'affiche pas de liste à lui seul |
 | `src/lib/zwilling/drahtVorschlaege.js`, `drahtT15*.js`, `netzKern.gen.json` | v1 | **gardé** | liens du moteur v1, lus par le noyau (fonction edge) ; la porte serveur bloque ce qu'il écrit |
 | `src/modules/planspiel1215/host/planspiel.gen.js`, `lesen/geschichten.js`, `lesen/signale.js` | v1 | **gardé, signalé** | fichier GÉNÉRÉ du Planspiel (simulation, monde inventé) : le purger se fait par son générateur (lot Planspiel) |
-| `src/modules/zwillingMa/kette.js` (MA-App : « ta demande suit… ») | urlaub_antrag, abwesenheit_ersatz, vorschuss, schicht_tausch, mitarbeitergespraech, tank_beleg_fehlt, fahrzeug_schaden | **à ré-étiqueter, décision demandée** | chaque demande d'un MA existe au catalogue actuel (gestes repris dans entsprechung1216) ; la correspondance demande → Ablauf actuel est à valider avant d'être écrite |
+| `src/modules/zwillingMa/kette.js` (MA-App, vue bureau : ruptures « étape sans destinataire ») | 12 sortes → ids v1 | **K8b : RÉ-ÉTIQUETÉ** sous la clé vers l'Ablauf actuel qui reprend la demande (table ci-dessous) ; AUS : à l'identique | décision de la coordination (17.12) ; vorschuss et tankbeleg (paie) : nom et pas seulement, aucun calcul |
 | `src/lib/assistent/wissen/gruppe-zwilling.js` (KETTE_WORT) | audit_probe | **gardé** | c'est la Kette du code `audit_probe` (src/lib/ketten/auditProbe.js), fonctionnelle, pas le Modell |
 | `src/modules/tagesbericht/zwillingLernenKomplett.js` EXTRA_ABLAEUFE | jahresabschluss, steuer_finanzamt, ust_bwa, rechnung_verfolgung, ausschreibung_angebot | **gardé** | liste de PROTECTION du serveur (netz_reglage_schutz) : la retirer ouvrirait l'automatique ; ces ids ne s'affichent pas comme Abläufe |
 | `src/modules/v2/autonomie/katalog.js` | aucun id | **gardé** | des nombres seulement (765 / 661 / 104) |
 | `src/modules/zwillingRegler/anker.js`, `ankerEntscheid.js` | 53 v1 (ancres du registre) | **gardé** | ancres techniques du registre (identifiants de lignes), pas une liste affichée |
 | Vernetzung (17.12 : zwilling_ablauf_domaene, _kette, _stufe, vernetzung_*) | aucun id v1 | **hors champ** | catalogue unique de la Vernetzung (ids « D1.… ») |
+
+## K8b · correspondance MA-App (générée : `scripts/alt-weg-1217/alt-weg.mjs` MA_ZU → `altWeg1217.gen.json` ma_zu)
+| sorte | ancien Modell v1 | Ablauf actuel | nom |
+|---|---|---|---|
+| urlaub | urlaub_antrag | d1_app_antrag_entscheidung | Urlaubs- und sonstige Anträge entscheiden |
+| krank | abwesenheit_ersatz | d1_app_krankmeldung | Krankmeldung bestätigen |
+| vorschuss (paie) | vorschuss | d4_antraege_vorschuss | Vorschuss beantragen, entscheiden, vom Lohn abziehen (titre seul, aucun pas joué) |
+| tausch | schicht_tausch | d4_antraege_tausch_entscheiden | Schichttausch entscheiden und im Plan eintragen |
+| gespraech | mitarbeitergespraech | d1_abwesenheit_gespraech_termin | Entscheider legt den Gesprächstermin fest |
+| tankbeleg (paie) | tank_beleg_fehlt | kraftstoff_ablauf_leitstand_belegverfolgung | Fehlenden Tankbeleg verfolgen (Leitstand) |
+| panne | fahrzeug_schaden | fuhrpark_ablauf_schaden | Panne / Schaden bearbeiten |
+| bussgeld | strafzettel | — (aucun au catalogue) | la rupture « kein Ablauf hinterlegt » le dit, sans l'ancien id |
+| verlust | material_verlust | material_ablauf_verlust | Verlust und Schaden buchen (Lager) |
+| unterkunft | unterkunft_einzug | unterkunft_ablauf_belegung | Einquartieren → Periode → Auszug |
+| ln | ln_anforderung | d2_ln_pruefung | Eingereichten LN prüfen |
+| schicht | wochenplan_bestaetigung | d1_bestaetigung_erinnern | Unbestätigte erinnern |
+Règle : l'Ablauf du BUREAU qui reprend la demande (la rupture vérifie qu'une étape a un destinataire). La source « ablaeufe » de
+quellen.js n'est pas touchée (elle importe src/lib/woche.js) ; sous la clé, les pas viennent du catalogue généré.
 
 ## Migration 20261217201900_alt_ablaeufe_weg (ÉCRITE, générée)
 - Générée par `node scripts/alt-weg-1217/alt-weg.mjs` (`--check`). Ses sources : les deux `katalogModelle*.gen.json` et la porte du

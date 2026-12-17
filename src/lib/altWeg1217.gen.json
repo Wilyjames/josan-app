@@ -59,5 +59,313 @@
  "paie_maskiert": [
   "monatsabschluss_lohn"
  ],
- "im_katalog": []
+ "im_katalog": [],
+ "ma_zu": {
+  "urlaub": {
+   "id": "d1_app_antrag_entscheidung",
+   "name": "Urlaubs- und sonstige Anträge entscheiden",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Antrag in Prüfung nehmen",
+     "profil": "verwaltung"
+    },
+    {
+     "nr": 2,
+     "titel": "Antrag genehmigen",
+     "profil": "verwaltung"
+    },
+    {
+     "nr": 3,
+     "titel": "Antrag ablehnen (mit Grund)",
+     "profil": "verwaltung"
+    },
+    {
+     "nr": 4,
+     "titel": "Genehmigten Antrag stornieren",
+     "profil": "verwaltung"
+    },
+    {
+     "nr": 5,
+     "titel": "Entscheidung zurücknehmen (Antrag wieder offen)",
+     "profil": "verwaltung"
+    }
+   ]
+  },
+  "krank": {
+   "id": "d1_app_krankmeldung",
+   "name": "Krankmeldung bestätigen",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Krankmeldung bestätigen",
+     "profil": "einsatzleiter"
+    }
+   ]
+  },
+  "vorschuss": {
+   "id": "d4_antraege_vorschuss",
+   "name": "Vorschuss beantragen, entscheiden, vom Lohn abziehen",
+   "schritte": []
+  },
+  "tausch": {
+   "id": "d4_antraege_tausch_entscheiden",
+   "name": "Schichttausch entscheiden und im Plan eintragen",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Schichttausch entscheiden (In Prüfung, Rückfrage, Genehmigen, Ablehnen)",
+     "profil": "einsatzleiter"
+    },
+    {
+     "nr": 2,
+     "titel": "Schichttausch im Plan eintragen",
+     "profil": "einsatzleiter"
+    }
+   ]
+  },
+  "gespraech": {
+   "id": "d1_abwesenheit_gespraech_termin",
+   "name": "Entscheider legt den Gesprächstermin fest (oder eine Aufgabe)",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Gesprächstermin mit dem Mitarbeiter festlegen",
+     "profil": "teamleiter"
+    },
+    {
+     "nr": 2,
+     "titel": "Aufgabe „Gespräch vereinbaren“ anlegen (ohne Termin)",
+     "profil": "teamleiter"
+    },
+    {
+     "nr": 3,
+     "titel": "Gesprächstermin verschieben",
+     "profil": "teamleiter"
+    },
+    {
+     "nr": 4,
+     "titel": "Gesprächstermin absagen",
+     "profil": "teamleiter"
+    }
+   ]
+  },
+  "tankbeleg": {
+   "id": "kraftstoff_ablauf_leitstand_belegverfolgung",
+   "name": "Fehlenden Tankbeleg verfolgen (Leitstand)",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Erinnern",
+     "profil": "kraftstoff"
+    },
+    {
+     "nr": 2,
+     "titel": "Senden (Nachricht zur Transaktion)",
+     "profil": "kraftstoff"
+    },
+    {
+     "nr": 3,
+     "titel": "Nachricht zurücknehmen",
+     "profil": "kraftstoff"
+    },
+    {
+     "nr": 4,
+     "titel": "Beleg für Mitarbeiter hochladen",
+     "profil": "kraftstoff"
+    },
+    {
+     "nr": 5,
+     "titel": "Doppelbeleg vorab prüfen",
+     "profil": "kraftstoff"
+    },
+    {
+     "nr": 6,
+     "titel": "Beleg ersetzen (Teilannahme)",
+     "profil": "kraftstoff"
+    },
+    {
+     "nr": 7,
+     "titel": "Beleg ersetzen (stellvertretend)",
+     "profil": "kraftstoff"
+    },
+    {
+     "nr": 8,
+     "titel": "Verlust erfassen",
+     "profil": "kraftstoff"
+    },
+    {
+     "nr": 9,
+     "titel": "Belegverlust zurücknehmen",
+     "profil": "kraftstoff"
+    }
+   ]
+  },
+  "panne": {
+   "id": "fuhrpark_ablauf_schaden",
+   "name": "Panne / Schaden bearbeiten, Lohnabzug vorschlagen",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Ereignis speichern (Bußgeld, Unfall, TÜV, Panne …)",
+     "profil": "fuhrpark"
+    },
+    {
+     "nr": 2,
+     "titel": "Pannen-Status setzen (schätzen, an Leitung, Erledigt, Rechnung)",
+     "profil": "fuhrpark"
+    },
+    {
+     "nr": 3,
+     "titel": "Lohnabzug vorschlagen",
+     "profil": "fuhrpark"
+    },
+    {
+     "nr": 4,
+     "titel": "Lohnabzug-Vorschlag zurückziehen",
+     "profil": "fuhrpark"
+    },
+    {
+     "nr": 5,
+     "titel": "Ereignis entfernen",
+     "profil": "fuhrpark"
+    }
+   ]
+  },
+  "bussgeld": null,
+  "verlust": {
+   "id": "material_ablauf_verlust",
+   "name": "Verlust und Schaden buchen (Lager)",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Verlustmeldung übernehmen / ablehnen",
+     "profil": "material"
+    },
+    {
+     "nr": 2,
+     "titel": "Verlust buchen (auch nachträglich)",
+     "profil": "material"
+    },
+    {
+     "nr": 3,
+     "titel": "Verlust buchen / Schaden buchen",
+     "profil": "material"
+    },
+    {
+     "nr": 4,
+     "titel": "Verlust stornieren",
+     "profil": "material"
+    }
+   ]
+  },
+  "unterkunft": {
+   "id": "unterkunft_ablauf_belegung",
+   "name": "Einquartieren → Periode → Noch aktuell → Auszug",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Unterkunft zuordnen (einquartieren)",
+     "profil": "unterkunft"
+    },
+    {
+     "nr": 2,
+     "titel": "Einquartieren (Belegung anlegen)",
+     "profil": "unterkunft"
+    },
+    {
+     "nr": 3,
+     "titel": "Periode anpassen (Belegung ändern)",
+     "profil": "unterkunft"
+    },
+    {
+     "nr": 4,
+     "titel": "Tag im Plan setzen (🏠-Spalte)",
+     "profil": "unterkunft"
+    },
+    {
+     "nr": 5,
+     "titel": "Noch aktuell (Belegung nachfassen)",
+     "profil": "unterkunft"
+    },
+    {
+     "nr": 6,
+     "titel": "Auszieht heute (Belegung beenden)",
+     "profil": "unterkunft"
+    },
+    {
+     "nr": 7,
+     "titel": "Auszug zurücknehmen",
+     "profil": "unterkunft"
+    },
+    {
+     "nr": 8,
+     "titel": "Aufenthalt entfernen (künftiger Aufenthalt)",
+     "profil": "unterkunft"
+    }
+   ]
+  },
+  "ln": {
+   "id": "d2_ln_pruefung",
+   "name": "Eingereichten LN prüfen: akzeptieren, ablehnen, erhalten, neu zuordnen",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Leistungsnachweis-PDF drehen",
+     "profil": "lnb"
+    },
+    {
+     "nr": 2,
+     "titel": "Leistungsnachweis akzeptieren (Haken auf der Baustelle)",
+     "profil": "lnb"
+    },
+    {
+     "nr": 3,
+     "titel": "LN als erhalten markieren (per WhatsApp/analog)",
+     "profil": "lnb"
+    },
+    {
+     "nr": 4,
+     "titel": "Leistungsnachweis einem anderen Baustellen-Tag zuordnen",
+     "profil": "lnb"
+    },
+    {
+     "nr": 5,
+     "titel": "LN-Datei in den Papierkorb legen (mit Grund)",
+     "profil": "lnb"
+    },
+    {
+     "nr": 6,
+     "titel": "Gelöschte LN-Datei wiederherstellen",
+     "profil": "lnb"
+    },
+    {
+     "nr": 7,
+     "titel": "Akzeptanz zurücknehmen (mit Grund)",
+     "profil": "lnb"
+    },
+    {
+     "nr": 8,
+     "titel": "Nachweis von entfallener Baustelle entkoppeln",
+     "profil": "lnb"
+    }
+   ]
+  },
+  "schicht": {
+   "id": "d1_bestaetigung_erinnern",
+   "name": "Unbestätigte erinnern",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Unbestätigte erinnern (alle)",
+     "profil": "einsatzleiter"
+    },
+    {
+     "nr": 2,
+     "titel": "Per WhatsApp erinnern (eine Person)",
+     "profil": "einsatzleiter"
+    }
+   ]
+  }
+ }
 }
