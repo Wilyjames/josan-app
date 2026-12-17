@@ -38,13 +38,13 @@ const flach = (o) => (o && typeof o === "object" && !Array.isArray(o)
  * Agit pour un geste, au niveau réglé. Jamais d'exception.
  * @returns {Promise<{ lief: boolean, grund?: string, stufe?: number, effekt?: string, auftrag?: object, deckel?: number, code?: string }>}
  */
-export async function stufeHandeln({ geste, ablauf = null, schritt = null, ausgeloestVon = null, ctx = {}, schluessel = "" } = {}, quellen = null, porten = AUFTRAG_PORTEN) {
+export async function stufeHandeln({ geste, ablauf = null, schritt = null, ausgeloestVon = null, ctx = {}, schluessel = "", deckel: extraDeckel = null } = {}, quellen = null, porten = AUFTRAG_PORTEN) {
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
   const g = gesteVon(geste);
   if (!g) return { lief: false, grund: "ohne_geste" };
   const a = ablauf || g.ablauf; const s = schritt || g.schritt;
   const r = stufeFuer({ ablauf: a, schritt: s, ausgeloestVon }, quellen || vernetzungQuellen());
-  const deckel = gesteDeckel(g, ctx);
+  const deckel = Math.min(gesteDeckel(g, ctx), Number.isInteger(extraDeckel) && extraDeckel >= 0 ? extraDeckel : 4);   // V7 : plafond de l'appelant (suite « kreis » : 3)
   const stufe = Math.min(r.wirksam, deckel, 4);
   if (stufe <= 0) return { lief: true, stufe: 0, effekt: "nichts", deckel, grund: r.grund };
   if (stufe === 1) return { lief: true, stufe: 1, effekt: "signal", deckel, grund: r.grund };

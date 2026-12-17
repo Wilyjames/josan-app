@@ -61,6 +61,12 @@ describe("V7 · ① le registre", () => {
     expect(istEnde(A, ENDE[A])).toBe(true);
     expect(istEnde(A, "anderer.schritt")).toBe(false);
     expect([0, 1, 2, 3, 4, 5].map(folgeTun)).toEqual(["nichts", "signal", "vorschlagen", "fragen", "starten", "starten"]);
+    // « kreis » : la suite revient vers son déclencheur par le catalogue
+    const reicht = (von, ziel) => { const seen = new Set([von]); const st = [von]; while (st.length) { const x = st.pop(); if (x === ziel) return true;
+      for (const f of folgenVon(x)) if (!seen.has(f.nach)) { seen.add(f.nach); st.push(f.nach); } } return false; };
+    let k = 0;
+    for (const a of Object.keys(FOLGEN_ROH)) for (const f of folgenVon(a)) { expect(f.kreis, `${a}→${f.nach}`).toBe(reicht(f.nach, a)); if (f.kreis) k += 1; }
+    expect(k).toBe(54);
   });
 });
 
@@ -109,6 +115,21 @@ describe("V7 · ③ le signal de fin de A lance B selon le niveau", () => {
     const r = await ereignisMelden({ art: "ablauf_ende", ref: "j1", ablauf: A }, S, async () => ({ fehler: true, code: "PGRST202" }));
     expect(r.journal).toBe(null);
     expect(r.folgen.find((f) => f.folge === B).tun).toBe("fragen");
+  });
+});
+
+describe("V7 · ③bis une suite « kreis » ne part jamais seule", () => {
+  it("niveau 4 réglé, suite qui revient vers son déclencheur : plafonnée à 3 (fragen)", async () => {
+    karte(AN);
+    const [KA, KB] = (() => { for (const a of Object.keys(FOLGEN_ROH)) for (const [n, , p, kr] of FOLGEN_ROH[a]) if (kr && !p && AUTOPILOT_DOMAENEN.includes(ABLAUF_DOMAENE[n])) return [a, n]; return [null, null]; })();
+    expect(KA).toBeTruthy();
+    const d = ABLAUF_DOMAENE[KB];
+    autopilotLeserSetzen((k) => ["zwilling:autopilot_1214", `autopilot:${d}_1214`].includes(k)); autopilotStufenSetzen({ [d]: 4 });
+    geste("t.kb1", KB, BY.get(KB).schritte[0].geste);
+    const S = server();
+    const r = await ereignisMelden({ art: "ablauf_ende", ref: "k1", ablauf: KA }, S, journal());
+    expect(r.folgen.find((f) => f.folge === KB)).toEqual({ folge: KB, tun: "fragen", stufe: 3 });
+    expect([...S.db.values()].find((x) => x.ablauf === KB).status).toBe("wartet_ja");
   });
 });
 

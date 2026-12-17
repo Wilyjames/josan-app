@@ -36,15 +36,22 @@ export function folgen() {
     }
   }
   for (const n of Object.keys(EREIGNISSE)) EREIGNISSE[n].sort();
+  // une suite « kreis » revient vers son déclencheur par le catalogue (B atteint A) : sans plafond, un niveau 4 avec
+  // exécuteurs tournerait sans fin. ereignis.js la plafonne à 3 (un Ja humain casse la boucle).
+  const erreicht = (von, ziel) => { const seen = new Set([von]); const st = [von]; while (st.length) { const x = st.pop(); if (x === ziel) return true;
+    for (const f of FOLGEN[x] || []) if (!seen.has(f.nach)) { seen.add(f.nach); st.push(f.nach); } } return false; };
+  for (const [a, l] of Object.entries(FOLGEN)) for (const f of l) f.kreis = erreicht(f.nach, a);
   return { FOLGEN, ENDE, EREIGNISSE: Object.fromEntries(Object.keys(EREIGNISSE).sort().map((k) => [k, EREIGNISSE[k]])), zeilen };
 }
 
 export function bauen() {
   const { FOLGEN, ENDE, EREIGNISSE, zeilen } = folgen();
-  const kompakt = Object.fromEntries(Object.entries(FOLGEN).map(([a, l]) => [a, l.map((f) => [f.nach, f.schritt, f.paie ? 1 : 0])]));
+  const kompakt = Object.fromEntries(Object.entries(FOLGEN).map(([a, l]) => [a, l.map((f) => [f.nach, f.schritt, f.paie ? 1 : 0, f.kreis ? 1 : 0])]));
   const gen = `// GÉNÉRÉ par scripts/vernetzung/ereignisse-bauen.mjs depuis docs/ablaeufe-1217/KATALOG.json — ne pas éditer à la main.
 // VERNETZUNG V7 (17.12.2026) : ${zeilen.length} suites, depuis ${Object.keys(FOLGEN).length} Abläufe vers ${Object.keys(EREIGNISSE).length}.
-// ENDE : Ablauf → son dernier pas (son signal de fin) ; FOLGEN_ROH : Ablauf → [[Ablauf suivant, son premier pas, paie 0|1]].
+// ENDE : Ablauf → son dernier pas (son signal de fin) ; FOLGEN_ROH : Ablauf → [[Ablauf suivant, son premier pas, paie 0|1,
+// kreis 0|1 (la suite revient vers son déclencheur : plafonnée à 3 par ereignis.js)]].
+// ${Object.values(FOLGEN).flat().filter((f) => f.kreis).length} suites « kreis ».
 // Les prédécesseurs d'un Ablauf (« EREIGNISSE ») se lisent par ereignis.js#ereignisseFuer ; les textes restent au serveur.
 export const ENDE = Object.freeze(${JSON.stringify(ENDE)});
 export const FOLGEN_ROH = Object.freeze(${JSON.stringify(kompakt)});

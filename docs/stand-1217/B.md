@@ -760,3 +760,23 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - Les deux en UTC et en Europe/Berlin.
 - **Vérifications** : `src/lib/vernetzung` et `vertretung-pglite`, 31 fichiers, 231/231 en UTC et en Europe/Berlin ; importeurs de `ausfuehren.js` (Mein Zwilling) 47/47 dans les deux fuseaux ; `node scripts/db-manifest.mjs vergleich` : 0 écart non accepté. Build : 139 assets (`wirkung` : 200,8 kB, chargé à la demande sous clé), `dist/` factice.
 - **Suite complète** : le passage par quarts (UTC) a été arrêté par la limite de 2 h de la tâche avant la fin du quart 1. Aucun verdict de suite complète ne peut donc être rendu d'ici ; les vérifications sont ciblées (bancs du lot, voisins, importeurs).
+
+## LOT 34 · V8 · socle — les trous qui sont des données ; plafond « kreis » pour V7
+
+- **Correctif de V7, trouvé en préparant V8** : le catalogue contient 20 composantes cycliques (24 boucles à deux, comme « Nachtrag einreichen ↔ entscheiden »). Au niveau 4, avec des exécuteurs, le Melder de V7 tournerait sans fin dans ces boucles.
+  - `ereignisse.gen.js` : chaque suite qui revient vers son déclencheur est marquée « kreis » (54 suites). La migration V7 (20261217120600), déjà annoncée, reste identique octet pour octet ; le générateur le vérifie.
+  - `ereignis.js` : une suite « kreis » est plafonnée à 3 (`KREIS_DECKEL`), jamais seule ; un Ja humain casse la boucle.
+  - `ausfuehren.js#stufeHandeln` accepte un plafond de l'appelant (`deckel`, optionnel ; sans lui, rien ne change).
+  - Côté serveur, le même plafond est posé par la migration V8 (colonne `kreis`).
+- **Socle V8** (`scripts/vernetzung/luecken-bauen.mjs --check`, une clé par domaine `vernetzung:luecken_<domaine>_1217`, toutes AUS) :
+  - 681 trous hors paie. Sont des données : **18 suites ajoutées** (E1 avec cible) et **134 fins de chaîne confirmées** (E4 sans suite au catalogue).
+  - Écartés (18 trous, 10 couples), raison dite dans `docs/ablaeufe-1217/V8-LUECKEN.md` : déjà au catalogue (7), A = B, paie (V11), échange de service (`TAUSCH_AUTO_FREIGEGEBEN = false`, décision de la propriétaire), et les paires qui referment une boucle (`lehreFesthalten` ↔ `baustellenende`, `ersatzVorbereiten` → `ersatzAbgelehnt`).
+  - **Restent 503 trous de code**, listés un par un et par lot dans `V8-LUECKEN.md` : E1 sans cible 255, E2 (tic serveur) 112, E3 (cloche) 136.
+  - Client : `luecken.gen.js` (9 kB) ; `ereignis.js#folgenVon` y ajoute les suites V8 sous la clé du domaine du trou ; `kettenende(ablauf)` ; `istEnde` connaît le dernier pas d'un Ablauf qui n'a de suite que par V8. `leser.js` : `lueckenSchalter`, `lueckenAn`.
+  - Serveur : migration ÉCRITE `20261217120700_vernetzung_luecken.sql` et son inverse, **pas appliquée**, à appliquer **après** 20261217120600. Elle pose `vernetzung_folgen.luecke` et `.kreis`, la table `vernetzung_kettenende` et `vernetzung_luecken_an` ; `vernetzung_ereignis_melden` est redéfinie (garde de la clé, plafond « kreis »).
+  - ETAT-CIBLE.json : 10 entrées (null) ; manifeste : 12 écarts rangés par le script, `vergleich` à 0 ; `vertretung-pglite` : migration ajoutée à la liste.
+- **Bancs** :
+  - `luecken-v8.test.js` 3 : socle généré conforme (trou d'origine, hors catalogue, hors paie et échange, aucune boucle ; E4 sans suite) ; clés par domaine (AUS rien, AN ce domaine seulement, sans V7 rien) ; une suite ajoutée part comme une suite du catalogue.
+  - `luecken-v8-pglite.test.js` 3 : données = générés ; clé du domaine ; plafond « kreis » au niveau 4 ; garde t12 des 10 clés ; aucun DELETE ; inverse.
+  - `ereignis-v7.test.js` 7 (+1 : « kreis » plafonné à 3, et le marquage vérifié pour les 419 suites) ; `ereignis-v7-pglite.test.js` 4 : il compte les seules suites du catalogue.
+- **Vérifications** : `src/lib/vernetzung`, `vertretung-pglite` et les importeurs de Mein Zwilling, 35 fichiers, 285/285 en UTC et en Europe/Berlin ; `db-manifest vergleich` : 0 écart non accepté. Build : 139 assets (`wirkung` : 209,7 kB), `dist/` factice.

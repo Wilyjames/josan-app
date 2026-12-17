@@ -44,7 +44,7 @@ afterAll(async () => { if (db) await db.close(); });
 
 describe("VERNETZUNG V7 · migration 20261217120600", () => {
   it("① 419 suites = ereignisse.gen.js ; fichiers à jour", async () => {
-    const rows = await q("select von, nach, schritt from public.vernetzung_folgen");
+    const rows = await q("select von, nach, schritt from public.vernetzung_folgen f where coalesce(to_jsonb(f) ->> 'luecke', '') = ''");   // V8 (120700) ajoute des suites : seules celles du catalogue ici
     expect(rows.length).toBe(419);
     for (const r of rows) expect(FOLGEN_ROH[r.von].find(([n]) => n === r.nach)[1], `${r.von}→${r.nach}`).toBe(r.schritt);
     expect(() => execFileSync("node", ["scripts/vernetzung/ereignisse-bauen.mjs", "--check"], { encoding: "utf8" })).not.toThrow();
@@ -86,7 +86,7 @@ describe("VERNETZUNG V7 · migration 20261217120600", () => {
     expect(/\bdelete\s+from\b|\bdrop\s+table\b/i.test(t.replace(/--.*$/gm, "") + lies(INV).replace(/--.*$/gm, ""))).toBe(false);
     await db.exec(lies(INV));
     expect((await q("select count(*)::int n from pg_proc where proname in ('vernetzung_ereignis_melden', 'vernetzung_ereignis_an')"))[0].n).toBe(0);
-    expect((await q("select count(*)::int n from public.vernetzung_folgen"))[0].n).toBe(419);
+    expect((await q("select count(*)::int n from public.vernetzung_folgen f where coalesce(to_jsonb(f) ->> 'luecke', '') = ''"))[0].n).toBe(419);
     await db.exec(lies(MIG));
     expect((await q("select count(*)::int n from pg_proc where proname = 'vernetzung_ereignis_melden'"))[0].n).toBe(1);
   });

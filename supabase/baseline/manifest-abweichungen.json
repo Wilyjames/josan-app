@@ -5925,6 +5925,20 @@
       "spalte:vernetzung_folgen.von",
       "tabelle:vernetzung_ereignis",
       "tabelle:vernetzung_folgen"
+    ],
+    "20261217120700": [
+      "constraint:vernetzung_kettenende.vernetzung_kettenende_pkey",
+      "funktion:vernetzung_luecken_an(p_domaene text)",
+      "index:vernetzung_kettenende_pkey",
+      "koerper:vernetzung_luecken_an(p_domaene text)",
+      "recht:vernetzung_kettenende anon",
+      "recht:vernetzung_kettenende authenticated",
+      "recht:vernetzung_kettenende service_role",
+      "spalte:vernetzung_folgen.kreis",
+      "spalte:vernetzung_folgen.luecke",
+      "spalte:vernetzung_kettenende.ablauf_id",
+      "spalte:vernetzung_kettenende.domaene",
+      "tabelle:vernetzung_kettenende"
     ]
   },
   "jamais": {

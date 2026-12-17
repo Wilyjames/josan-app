@@ -10,6 +10,7 @@
   - Script : `scripts/vernetzung/ereignisse-bauen.mjs` (`--check`).
 - **Client** (`src/lib/vernetzung/ereignis.js`, dans le morceau `wirkung` : aucun fichier de plus au build) :
   - `ereignisMelden({ art, ref, ablauf, ausgeloestVon })` : pour chaque suite, le premier pas passe par l'exécuteur commun `stufeHandeln` avec `ausgeloestVon` = l'Ablauf qui finit, donc l'héritage de V4 s'applique. Selon le niveau : ≥ 4 démarré (ordre avec délai d'Einspruch), 3 demandé (attend le Ja), 2 proposé, 1 signal, 0 rien. Le geste plafonne comme partout ; le serveur revérifie.
+  - suite « kreis » (elle revient vers son déclencheur par le catalogue : 54 suites, 20 boucles) : plafonnée à 3, jamais seule (`KREIS_DECKEL`, LOT 34). Sans ce plafond, un niveau 4 avec exécuteurs tournerait sans fin. Côté serveur, le même plafond vient avec la migration V8 (20261217120700).
   - `ablaufEndeMelden(ordre)` : appelé par `ausfuehren.js#auftragAusfuehren` après un ordre exécuté ; ne signale que si le pas était le dernier de son Ablauf.
 - **Serveur** : migration ÉCRITE et GÉNÉRÉE `20261217120600_vernetzung_ereignis.sql`, avec son inverse. Elle n'est pas appliquée ; la coordination l'applique.
   - `vernetzung_ereignis_an()` ;
