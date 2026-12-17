@@ -19,11 +19,11 @@ describe("Pureté des moteurs (CONTRAT §1)", () => {
     const alle = (d) => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? alle(join(d, n)) : [join(d, n)]));
     expect(alle(DIR).filter((x) => x.endsWith(".jsx"))).toEqual([]);
   });
-  it("aucun fichier hors du lot n'importe v2/dossier (clé AUS = app identique)", () => {
+  it("aucun fichier hors de la V2 n'importe v2/dossier (clé AUS = app identique ; les moteurs V2 entre eux, oui)", () => {
     const SRC = new URL("../../../../", import.meta.url).pathname;
     const alle = (d) => readdirSync(d).flatMap((n) => {
       const p = join(d, n);
-      if (n === "node_modules" || p.includes("/v2/dossier")) return [];
+      if (n === "node_modules" || p.includes("/src/modules/v2/")) return [];
       return statSync(p).isDirectory() ? alle(p) : /\.(jsx?|mjs)$/.test(n) ? [p] : [];
     });
     const treffer = alle(SRC).filter((p) => /v2\/dossier/.test(readFileSync(p, "utf8")));
