@@ -341,3 +341,25 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - 1a (48 gestes, 22 déclencheurs), 1b et 1c : 39/39 au total, en UTC et en Europe/Berlin ;
   - build : 140 assets ; morceau `wirkung` : 29,8 kB ;
   - la suite complète (11 010 fichiers de bancs) tourne en arrière-plan ; son verdict sera rendu au lot suivant.
+
+## LOT 14 · V6.verw.1e — Datencenter (3 Abläufe)
+
+- **Fichier** : `src/lib/vernetzung/wirkung/verwDatencenter.js`, enregistré par `verw.js`.
+  - Même morceau `wirkung`.
+  - Aucune migration.
+- **6 gestes, 2 déclencheurs** :
+
+  | Geste | Plafond | Détail |
+  |---|---|---|
+  | Zeiger schließen | ≤ 3 | Zeiger ouvert vers une personne ou un véhicule absent d'un index lu **en entier et non vide**. Seules les sources `app:stammdaten` et `state:fuhrpark` sont lues (`quellen({ nur })`). Un index illisible ou vide ne fait jamais fermer un Zeiger. Kästen et Schichten ne sont pas jugés, comme dans la veille. Rückgängig = `zeigerWiederOeffnen` |
+  | Auffälligkeit zurückholen | ≤ 4 | report dont la date est atteinte, au jour de Berlin ; Rückgängig = `zurueckstellen` avec la même date et la même empreinte |
+  | Stand setzen, Wieder in Arbeit, Dublette, Papierkorb zurück | ≤ 1 | raison dite pour chacun |
+
+- **Choix notés** :
+  1. Zeiger schließen : la dissection autorise un 4 avec « plus de 7 jours ». La veille ne garde pas le jour où l'objet a disparu, donc ce délai n'est pas mesurable : le pas est plafonné à 3, après le Ja.
+  2. Dublette : la liste des doublons est bâtie par la vue Datencenter. La recalculer ici serait un second calcul de la même règle (la faute n°97), donc pas de déclencheur.
+  3. Avec 1e, V6.verw.1 est complet : 25 Abläufe, 54 gestes, 24 déclencheurs.
+- **Bancs** :
+  - `wirkung-verw-1e.test.js` : 6 ;
+  - 1a à 1e avec `stufe-v1` (liste fermée des importeurs) : 69/69 en UTC et en Europe/Berlin ;
+  - build, avec 1e : 140 assets.

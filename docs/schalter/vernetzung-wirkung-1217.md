@@ -22,6 +22,7 @@
 - **V6.verw.1b** (`src/lib/vernetzung/wirkung/verwAudit.js`, enregistré par `verw.js`) : l'Audit-Mappe et le Nachfassen du QM, soit 2 Abläufe, 8 gestes et 5 déclencheurs. Au plus « nach Ja » : Korrektur zuweisen, erledigt melden, Mappe zurückziehen, Nachfassen. Anlegen, Umfang et Befund sont plafonnés à 1, avec leur raison dite.
 - **V6.verw.1c** (`src/lib/vernetzung/wirkung/verwUnfall.js`) : l'Arbeitsunfall, soit 2 Abläufe, 4 gestes et 3 déclencheurs. Aucune donnée de santé dans un brouillon. Après le Ja : Verbandbuch « bearbeitet » et Abweichung eröffnen. La décision BG n'est jamais posée par le Zwilling.
 - **V6.verw.1d** (`verwDateien.js`, `verwDokumente.js`) : les Dateien, soit 12 Abläufe, 25 gestes et 6 déclencheurs. Ce que l'écran garde dans l'état de la fenêtre n'est jamais écrit d'ici. Après le Ja : doublons de photo et de Tankbeleg à la corbeille, et documents (unterschrieben, neue Fassung, archivieren). Signatures et effacements de masse : 1 au plus.
+- **V6.verw.1e** (`verwDatencenter.js`) : le Datencenter, soit 3 Abläufe, 6 gestes et 2 déclencheurs. Après le Ja : Zeiger vers un objet disparu, sur un index lu en entier. Jusqu'au niveau 4 : report échu. V6.verw.1 est complet (25 Abläufe).
 
 **Retour en arrière** :
 - clé du domaine absente → son fichier n'est pas chargé, rien n'est lu ;

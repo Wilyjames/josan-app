@@ -22,7 +22,7 @@
 //  Brouillons : des ids et des mots-clés (schwere, frist), jamais le nom d'une personne ; une mesure reprise d'un cas
 //  antérieur est relue au registre au moment d'agir.
 //  V6.verw.1b : l'Audit-Mappe et le Nachfassen du QM vivent dans verwAudit.js et sont enregistrés ici (même clé, même morceau).
-//  V6.verw.1c : l'Arbeitsunfall vit dans verwUnfall.js, enregistré de même ; V6.verw.1d : les Dateien dans verwDateien.js (Ablage) et verwDokumente.js (Dokumente).
+//  V6.verw.1c : l'Arbeitsunfall vit dans verwUnfall.js, enregistré de même ; V6.verw.1d : les Dateien dans verwDateien.js (Ablage) et verwDokumente.js (Dokumente) ; V6.verw.1e : le Datencenter dans verwDatencenter.js.
 // ============================================================
 import { gesteRegistrieren } from "../gesten.js";
 import { ausloeserRegistrieren } from "../lauf.js";
@@ -32,6 +32,7 @@ import { VERW_AUDIT_GESTEN, VERW_AUDIT_AUSLOESER, istAuditKorrektur } from "./ve
 import { VERW_UNFALL_GESTEN, VERW_UNFALL_AUSLOESER } from "./verwUnfall.js";   // V6.verw.1c : Arbeitsunfall
 import { VERW_DATEIEN_GESTEN, VERW_DATEIEN_AUSLOESER } from "./verwDateien.js";   // V6.verw.1d : Dateien (Ablage, Fotos, Speicher)
 import { VERW_DOKUMENTE_GESTEN, VERW_DOKUMENTE_AUSLOESER } from "./verwDokumente.js";   // V6.verw.1d : Dateien (Dokumente)
+import { VERW_DATENCENTER_GESTEN, VERW_DATENCENTER_AUSLOESER } from "./verwDatencenter.js";   // V6.verw.1e : Datencenter
 
 const D = "verw";
 const txt = (v) => (v == null ? "" : String(v).trim());
@@ -154,9 +155,9 @@ export const VERW_AUSLOESER = Object.freeze([
 
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */
 export function registrieren() {
-  const gesten = [...VERW_GESTEN, ...VERW_AUDIT_GESTEN, ...VERW_UNFALL_GESTEN, ...VERW_DATEIEN_GESTEN, ...VERW_DOKUMENTE_GESTEN];
+  const gesten = [...VERW_GESTEN, ...VERW_AUDIT_GESTEN, ...VERW_UNFALL_GESTEN, ...VERW_DATEIEN_GESTEN, ...VERW_DOKUMENTE_GESTEN, ...VERW_DATENCENTER_GESTEN];
   for (const g of gesten) gesteRegistrieren(g);
-  for (const a of [...VERW_AUSLOESER, ...VERW_AUDIT_AUSLOESER, ...VERW_UNFALL_AUSLOESER, ...VERW_DATEIEN_AUSLOESER, ...VERW_DOKUMENTE_AUSLOESER]) {
+  for (const a of [...VERW_AUSLOESER, ...VERW_AUDIT_AUSLOESER, ...VERW_UNFALL_AUSLOESER, ...VERW_DATEIEN_AUSLOESER, ...VERW_DOKUMENTE_AUSLOESER, ...VERW_DATENCENTER_AUSLOESER]) {
     const g = gesten.find((x) => x.id === a.geste);
     ausloeserRegistrieren({ ...a, domaene: D, ablauf: g.ablauf, schritt: g.schritt });
   }
