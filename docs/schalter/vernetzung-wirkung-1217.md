@@ -24,6 +24,7 @@
 - **V6.verw.1d** (`verwDateien.js`, `verwDokumente.js`) : les Dateien, soit 12 Abläufe, 25 gestes et 6 déclencheurs. Ce que l'écran garde dans l'état de la fenêtre n'est jamais écrit d'ici. Après le Ja : doublons de photo et de Tankbeleg à la corbeille, et documents (unterschrieben, neue Fassung, archivieren). Signatures et effacements de masse : 1 au plus.
 - **V6.verw.1e** (`verwDatencenter.js`) : le Datencenter, soit 3 Abläufe, 6 gestes et 2 déclencheurs. Après le Ja : Zeiger vers un objet disparu, sur un index lu en entier. Jusqu'au niveau 4 : report échu. V6.verw.1 est complet (25 Abläufe).
 - **V6.verw.2a** (`verwRegister.js`, plus `registerNachfuehrung.js`) : l'inscription au registre lit le niveau réglé ; un niveau jamais réglé ne change rien. Sous 4, la pièce attend le Ja. Une proposition à deux indices au moins est confirmée jusqu'à 4. Lecteur commun : `lauf.js automatikStufe`.
+- **V6.verw.2b–2c** (`verwStamm.js`) : Papierkorb, Rückgängig, Pflichten, Rechte, Demo et Stammdaten, soit 18 Abläufe, 29 gestes et 3 déclencheurs, sans aucun exécuteur. Trois Vorschläge : Pflichtangaben manquantes, sortie atteinte, salarié sans contrat. Tout le reste est à 1, avec sa raison.
 
 **Retour en arrière** :
 - clé du domaine absente → son fichier n'est pas chargé, rien n'est lu ;

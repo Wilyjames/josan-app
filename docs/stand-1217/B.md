@@ -398,3 +398,30 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - `wirkung-verw-2a.test.js` : 6, dont l'écouteur réel avec clés AUS, niveau jamais réglé, et niveaux 1, 3 et 4 ;
   - `src/lib/vernetzung` : 164/164 en UTC et en Europe/Berlin ;
   - `src/modules/datencenter` et bancs Nachführung : 548/549. Le seul rouge, `agenten-responsive-planung` (`LagerZuordnen.jsx`, `minWidth: 0`), est déjà dans la base (hotfix `lager_zuordnen_1215`, d586a3c6c6) ; je n'y touche pas.
+
+## LOT 16 · V6.verw.2b + 2c — Papierkorb, Rückgängig, Pflichten, Rechte, Demo ; Stammdaten (18 Abläufe)
+
+- **Fichier** : `src/lib/vernetzung/wirkung/verwStamm.js`, enregistré par `verw.js`, même morceau (`wirkung` : 39,7 kB ; build : **139**).
+- **29 gestes (un par pas de la dissection), 3 déclencheurs, AUCUN exécuteur** : la fiche, les comptes et les droits restent au geste humain.
+- **2b** : aucune donnée ne permet une règle sûre (la dissection dit elle-même « décision humaine », « interdit », « aucune proposition »). Les 9 pas restent à 1, chacun avec sa raison en allemand :
+  - Papierkorb : seul un humain voit qu'une suppression était une erreur ; la purge des 30 jours est déjà faite par le serveur ;
+  - Rückgängig : c'est un choix humain ;
+  - Pflichten : la couverture se calcule dans l'Akte ouverte ;
+  - Rechte : un droit ne change que par un humain ;
+  - Demo : aucun créneau n'est enregistré ; la remise à l'état d'usine relève de la mise en service.
+- **2c Stammdaten** : trois Vorschläge (2 au plus). Le reste est à 1.
+
+  | Vorschlag | Déclencheur |
+  |---|---|
+  | Pflichtangaben manquantes (Funktion, DATEV-PNr., Eintritt) d'une fiche active | même jugement que l'écran (`ficheLuecken`), avec les Funktionen confirmées de la Verwaltung (`maFunktionen`). Sans la Verwaltung lue, rien : « Funktion fehlt » serait faux |
+  | sortie atteinte → « Mitarbeiter entfernen » | « unwiderruflich und berührt die Lohnmonate » : jamais au-delà du Vorschlag |
+  | actif sans contrat ni Wochenkontingent → « Wochenkontingent setzen » | `maOhneVertrag` |
+
+  - **À 1, raison dite** :
+    - comptes (lecture Admin seulement) ;
+    - éléments qui viennent du plan : Funktionskürzel, adresses, archivage de Baustelle, Kontingent-Freigabe ;
+    - réglages humains : ArbZG, paramètres, Regelung ;
+    - pas de paie (austrittLohnMelden, Bundesland), qui viennent avec V11 ;
+    - cascade du geste « Entfernen ».
+- **Données de personnes** : un brouillon porte l'id de la fiche et le libellé des champs, jamais un nom, un e-mail ni une valeur.
+- **Bancs** : `wirkung-verw-2bc.test.js` 4 ; `src/lib/vernetzung` 168/168 en UTC et en Europe/Berlin.
