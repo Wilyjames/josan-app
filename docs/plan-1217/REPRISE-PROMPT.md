@@ -334,95 +334,172 @@ Les clés wirkung s'allument quand le domaine a passé V6.reprise et que la pose
 3. Finis la pose h (§5), puis la suivante avec les lots arrivés.
 4. Envoie un court rapport en français à la Chefin.
 
-## ANNEXE — ÉTATS DES FENÊTRES (recopiés le 17.12.2026 14:06, toutes les 10 min, ordre de la Chefin)
+## ANNEXE — ÉTATS DES FENÊTRES (recopiés le 17.12.2026 14:11, toutes les 10 min, ordre de la Chefin)
 
 Copie intégrale de `docs/plan-1217/etat/<X>.md`. Pour chaque fenêtre, c'est la branche la plus récente qui porte ce fichier.
 
-### Fenêtre B — origin/reprise/ablaeufe-katalog-1217 @ 4340aac734 (état du 17.12 14:03)
+### Fenêtre B — origin/reprise/plan-1217 @ e121fb901e (état du 17.12 14:07)
 
-# État de la fenêtre B (SESSION B, colonne B, lots B5+) — mis à jour toutes les 10 min
+# État de la fenêtre B (SESSION B, colonne B) — mis à jour toutes les 10 min
 
-**Mise à jour** : 17.12.2026, 13:03 UTC.
-**Branches** : `reprise/ablaeufe-katalog-1217` (lots 36 à 50 ; dernier 092f333f3d = état ; LOT 50 = ef72c8b123) et `reprise/b51-auto-max-1217` (LOT 51, partie de origin/reprise/pose-1217-i @ f0f94a710b, qui contient les lots jusqu'au 49 mais PAS le LOT 50). Dernier lot poussé : `ef72c8b123` (LOT 50, V9b komm). ls-remote = local : OUI.
+**Mise à jour** : 17.12.2026, 13:07 UTC.
+**Branches** :
+- `reprise/ablaeufe-katalog-1217` : B1 à LOT 50, puis le WIP du LOT 52 ;
+- `reprise/b51-auto-max-1217` : LOT 51 et 51b, partie de pose-1217-i ;
+- `reprise/plan-1217` : seulement ce fichier.
+**Mise en prod** : je n'ai aucun accès. Ce que je sais vient de la coordination : verw était déjà AN en prod ; les lots 45 et 46 sont dans pose-1217-h ; pose-1217-i contient les lots jusqu'au 49. Le reste dépend de ses poses.
 
-#### Lots faits (V6.reprise : le plafond = ce que le code permet)
-| LOT | sha | domaine | plafonds (1/2/3/4) |
-|---|---|---|---|
-| 36 | e3b04e168d | verw | 16 à 4 (après LOT 38) |
-| 37 | 8a4c6e2958 | plan r1 | — |
-| 38 | 5038b955b5 | plan r2 | plan 221/10/23/17 |
-| 39 | c035709f90 | terrain | 72/1/3/2 |
-| 40 | 86635566cd | res | 68/26/54/14 |
-| 41 | 7a02de062f | komm | 75/26/23/15 (entre dans reprise/pose-1217-g) |
-| 42 | 561f75fb1f | netz | tous à 1, raisons structurelles |
-| 43 | 054dc90cf2 | geld | 9/7/10/14 |
-| 44 | 58db2633ad | ln | 11/14/14/8 (paie intouchée) |
-| 45 | 70ba1b4c53 | projekte | 8/14/3/4 |
-| 46 | d36d872554 | notation | 4/0/1/2 (Art. 22 DSGVO garde les décisions) |
-| 47 | 71e8a14e54 | V9a admin-accounts | aktiv 4, Rollen 4, einladen 3, löschen 3, Passwort 1 (clé vernetzung:admin_tuer_1217) |
-| 48 | 9a4e6eacde | V9c ich | Kanal senden 4, Hausregel 4, Dossier löschen 3, Kanal zurücknehmen 3, Doku erstellen 3, Aushang 2 (clé vernetzung:ich_1217) |
-| 49 | de07d39b0b | V9b res | 3 à 4, 16 à 3, 4 restent à 2 (clé vernetzung:entwurf_objekt_1217) |
-| 50 | ef72c8b123 | V9b komm | 5 à 4, 2 à 3 (même clé) |
-| 51b | 3d3cfdd538 | AUTO-MAX catalogue 202100, merge du LOT 50, plafonds avec komm (branche b51) | 1483 lignes du catalogue à leur grenze ; Abläufe 32/65/71 |
-| 51 | 104db61896 | AUTO-MAX (branche b51) | 168 Abläufe au plafond, 11 de paie intouchés (clé vernetzung:auto_max_1217, migration 20261217202000) |
-V6.reprise est TERMINÉE pour les 10 domaines. Vernetzung : 253/253 tests en UTC et en Berlin. Build factice : 139 assets, reel 0.
-Le détail de chaque lot est dans docs/stand-1217/B.md ; les comptes et les bancs dans docs/schalter/vernetzung-wirkung-1217.md.
+#### PASSÉ (tous les lots, 17.12.2026)
+| Lot | sha | branche | contenu (une ligne) | migration | clé |
+|---|---|---|---|---|---|
+| B1 | 4591c1f11b | ablaeufe-katalog | D2 fini (fristUmziehen, d2-alt-zuordnung, D2.md) | — | — |
+| B2 | 845810acf7 | ablaeufe-katalog | D-LOHN fini (67 Abläufe, lots 01/03/05/06, vorschuss tranché) | — | — |
+| B3 | af80c068cc | ablaeufe-katalog | catalogue unique D1–D5 + LOHN (700 Abläufe, 67 anciens ids) | — | — |
+| B4 | 817e659728 | ablaeufe-katalog | spécification VERNETZUNG (53 lots chiffrés) | — | — |
+| V1 | fc2b2ee7d8 | ablaeufe-katalog | lecteur unique du niveau (stufeFuer + vernetzung_stufe) | 20261217120000 | concept:vernetzung_1217 |
+| V2 | 15c149b2ec | ablaeufe-katalog | les quatre lecteurs passent par le lecteur unique | 20261217120100 | vernetzung:leser_1217 |
+| V3 | 913441c5a1 | ablaeufe-katalog | chaque Schutz devient un Regler | 20261217120200 | vernetzung:schutz_regler_1217 |
+| V4 | 879a6f47af | ablaeufe-katalog | héritage le long des chaînes, zwilling_ablauf_stufe | 20261217120300 | vernetzung:kette_1217 |
+| V5 | 452d7877d7 | ablaeufe-katalog | exécuteurs communs des niveaux 2, 3, 4 (ordres) | 20261217120400 | vernetzung:ausfuehrer_1217 |
+| V6 + verw.1a (LOT 10) | f5d8f548b8 | ablaeufe-katalog | lanceur commun, Abweichungen | 20261217120500 | vernetzung:wirkung_verw_1217 |
+| 11 | b7ccb3a1ea | ablaeufe-katalog | verw.1b Audit-Mappe, Nachfassen QM | — | wirkung_verw |
+| 12 | 19cf6355e8 | ablaeufe-katalog | verw.1c Arbeitsunfall | — | wirkung_verw |
+| 13 | 11a3e95a63 | ablaeufe-katalog | verw.1d Dateien (12 Abläufe) | — | wirkung_verw |
+| 14 | d7bc2b3279 | ablaeufe-katalog | verw.1e Datencenter (3) | — | wirkung_verw |
+| 15 | 3f9c35a607 | ablaeufe-katalog | verw.2a registre du Datencenter | — | wirkung_verw |
+| 16 | 44146fb901 | ablaeufe-katalog | verw.2b–2c Papierkorb … Demo, Stammdaten (18) | — | wirkung_verw |
+| 17 | e4503d6516 | ablaeufe-katalog | verw.3a Dokumente, Nachweise (8) | — | wirkung_verw |
+| 18 | 872259a620 | ablaeufe-katalog | verw.3b Urlaub, Schulung, Kosten, Medizinisch, PSA (9) | — | wirkung_verw |
+| 19 | fa988238f0 | ablaeufe-katalog | verw.3c, banc de couverture : verw complet | — | wirkung_verw |
+| 20–24 | 4eb7942577, 1c721bc2b7, f89f715269, 1227a51798, e1d2da2da4 | ablaeufe-katalog | plan.1 à plan.6 (131 Abläufe) | — | vernetzung:wirkung_plan_1217 |
+| 25 | 9d70902457 | ablaeufe-katalog | terrain (45) | — | vernetzung:wirkung_terrain_1217 |
+| 26 | f0cf238a9c | ablaeufe-katalog | res (65) | — | vernetzung:wirkung_res_1217 |
+| 27 | 7209b19ad1 | ablaeufe-katalog | komm (52) | — | vernetzung:wirkung_komm_1217 |
+| 28 | 5fba3f2fe8 | ablaeufe-katalog | netz.1 et geld | — | wirkung_netz, wirkung_geld |
+| 29 | aa24229f43 | ablaeufe-katalog | ln, projekte, notation | — | wirkung_ln, wirkung_projekte, wirkung_notation |
+| 30 | a979211a9c | ablaeufe-katalog | netz.2–3 (71 Regler classés) | — | — |
+| 31 | 8bcb158eea | ablaeufe-katalog | frist.einheit | — | vernetzung:frist_einheit_1217 |
+| 32 | ac4739eb01 | ablaeufe-katalog | autonomieMelden (le clic qui navigue) | — | vernetzung:autonomie_beleg_1217 |
+| 33 | eacdaf0eaf | ablaeufe-katalog | V7 : le signal de fin lance les suites | 20261217120600 | vernetzung:ereignis_1217 |
+| 34 | 706bf92adb | ablaeufe-katalog | V8 socle, plafond « kreis » | 20261217120700 | vernetzung:luecken_<dom>_1217 (×10) |
+| 35 | dc31df1db4 | ablaeufe-katalog | Melder V7 importé statiquement | — | — |
+| 36 | e3b04e168d | ablaeufe-katalog | V6.reprise verw | — | — |
+| 37 | 8a4c6e2958 | ablaeufe-katalog | V6.reprise plan.r1 | — | — |
+| merge | 0f69f66580 | ablaeufe-katalog | pose-1217-f @ f911167e91 | — | — |
+| 38 | 5038b955b5 | ablaeufe-katalog | V6.reprise plan.r2 (App.jsx, befehle) | — | — |
+| 39 | c035709f90 | ablaeufe-katalog | V6.reprise terrain | — | — |
+| 40 | 86635566cd | ablaeufe-katalog | V6.reprise res | — | — |
+| 41 | 7a02de062f | ablaeufe-katalog | V6.reprise komm | — | — |
+| 42 | 561f75fb1f | ablaeufe-katalog | V6.reprise netz (raisons structurelles) | — | — |
+| 43 | 054dc90cf2 | ablaeufe-katalog | V6.reprise geld | — | — |
+| 44 | 58db2633ad | ablaeufe-katalog | V6.reprise ln (paie intouchée) | — | — |
+| 45 | 70ba1b4c53 | ablaeufe-katalog | V6.reprise projekte | — | — |
+| 46 | d36d872554 | ablaeufe-katalog | V6.reprise notation (Art. 22 DSGVO) | — | — |
+| 47 | 71e8a14e54 | ablaeufe-katalog | V9a admin-accounts hors de la fenêtre | — | vernetzung:admin_tuer_1217 |
+| 48 | 9a4e6eacde | ablaeufe-katalog | V9c porte ich (identité de session) | — | vernetzung:ich_1217 |
+| 49 | de07d39b0b | ablaeufe-katalog | V9b brouillon structuré, res | — | vernetzung:entwurf_objekt_1217 |
+| 50 | ef72c8b123 | ablaeufe-katalog | V9b komm | — | entwurf_objekt |
+| 51 | 104db61896 | b51-auto-max | AUTO-MAX : Abläufe hors paie au plafond du code, trigger qui rabat | 20261217202000 | vernetzung:auto_max_1217 |
+| 51b | 3d3cfdd538 (+17d1cc9495) | b51-auto-max | merge du LOT 50 (c61294aaa6), --deckel, catalogue du Zwilling à la grenze | 20261217202100 | auto_max |
+Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md`. Toutes les clés sont AUS par défaut. Toutes les migrations sont ÉCRITES ; c'est la coordination qui les applique.
 
-#### Lot en cours : LOT 52 (V9b ln et projekte), sur reprise/ablaeufe-katalog-1217 ; aucun fichier de code modifié
-- LOT 51b est TERMINÉ et livré : 17d1cc9495 sur reprise/b51-auto-max-1217 (lot en 3d3cfdd538). Rien n'y reste en suspens.
-- Branche courante : reprise/ablaeufe-katalog-1217 @ 092f333f3d (+ ce fichier) ; elle contient le LOT 50 mais pas le LOT 51.
-- Étape exacte du LOT 52 : les portes sont lues, l'écriture des entrées dans `src/lib/vernetzung/wirkung/objektTuer.js` commence.
-  - ln :
-    - lnAkzeptieren ↔ akzeptanzZuruecknehmen : 4 ;
-    - lnAkzeptanzZuruecknehmen ↔ akzeptieren : 4 ;
-    - dateiLoeschen ↔ dateiWiederherstellen : 4, et l'inverse ;
-    - erloesZuordnen ↔ erloesSchicht entfernen : 4 ;
-    - lnEntkoppeln et boxNeuZuordnen : 3 ;
-    - le `rec` voyage dans le `json` ; le stock passe avant lui dans les portes ;
-    - sakraAnschreiben, unterschriftAnfordern, lnArtWaehlen et reSetzen : porte non trouvée hors de la vue, ils restent à 2.
-  - projekte :
-    - Dossier speichern ×4 : 4 si le dossier est neuf (↔ loeschen), 3 s'il existe (deckelFuer), au nom de la session (ich) ;
-    - nachtragNachweisSetzen : 3 ;
-    - Schicht aus Plan, Positionen, Wochenplan, Serie et Lager melden : 2 (ZUSTAND : updateWeek d'App.jsx).
-  - Ensuite : ln.js et projekte.js enregistrent par-dessus sous OBJEKT_SCHALTER ; banc v9b étendu ; tests ; build ; commit et push ; « B LOT 52 PRÊT ». Puis C5.
+#### PRÉSENT
+- **LOT 52** (V9b ln et projekte) sur `reprise/ablaeufe-katalog-1217`, WIP **4340aac734** poussé. Aucun fichier non commité, à part ce fichier.
+  - Fait :
+    - les entrées ln et projekte dans `src/lib/vernetzung/wirkung/objektTuer.js` ; ln.js et projekte.js enregistrent par-dessus sous OBJEKT_SCHALTER ; lint OK ;
+    - ln : akzeptieren ↔ Akzeptanz zurücknehmen et l'inverse, Datei löschen ↔ wiederherstellen et l'inverse, Erlös zuordnen ↔ entfernen (4) ; entkoppeln, boxNeuZuordnen (3) ; sakraAnschreiben, unterschriftAnfordern, lnArtWaehlen et reSetzen restent à 2 (porte non trouvée hors de la vue) ;
+    - projekte : Dossier speichern ×4 (neu 4 ↔ loeschen, existant 3, au nom de la session) ; Nachweis (3) ; Schicht aus Plan, Positionen, Wochenplan, Serie, Lager melden (2, ZUSTAND).
+  - Étape exacte : étendre `src/lib/vernetzung/__tests__/wirkung-v9b-objekt.test.js` (mocks des quatre repositories ; ln et projekte dans `laden`).
 
-#### Ensuite
-- (V9a faite, LOT 47.) V9b : brouillon structuré (objet JSON validé par la porte), sous une clé AUS ; les pas « OBJEKT » (res, komm, ln, projekte) montent à 3 ou 4 selon leur rückweg.
-- V9c : porte de lecture de l'identité de session (ich), avec V9b ; elle relève les pas IDENTITAET (ln : kanalSenden ; projekte : Aushang, Doku erstellen, Dossier löschen, Hausregeln).
-- C5, sur la branche `reprise/c8-c5-machbarkeit-1217`, sous la clé `hotfix:chiffres_c5_1217` (AUS) : `src/lib/zwilling/machbarkeit.js` importe lib/lohn.js et lib/woche.js ; corriger le défaut C5 de docs/plan-1217 (FIX-CHIFFRES) ; aucun calcul de paie modifié.
-
-#### Décisions reçues
-- demo.reset reste à 1 ; rg.annehmen passe à 3 quand une porte serveur existera ; dc.wiederherstellen à 3 ; st.arbzg a un plafond 4, niveau réglé inchangé.
-- ln et geld : la paie passe par ses portes existantes, sans modifier un calcul.
-- Les nouvelles migrations partent de 20261217202000. Ne pas toucher tagesbericht_erinnerung.
-
-#### Choix notés
-- Aucune personne n'est inventée pour le Zwilling : les pas IDENTITAET attendent V9c.
-- V9a : le monde du Vorführmodus de adminTuer.js est propre au module ; KontoView garde le sien.
-
-#### Migrations
-- `20261217202000_auto_max.sql` et `20261217202100_auto_max_katalog.sql` (LOT 51 et 51b), avec leurs inverses. Poser `vernetzung:auto_max_1217`, PUIS appliquer 202000 puis 202100 ; pour revenir : inverse de 202100, puis inverse de 202000.
-
-#### Clés à allumer (toutes AUS aujourd'hui)
-- `vernetzung:wirkung_<domaine>_1217` (10 domaines) ;
-- `vernetzung:admin_tuer_1217` (V9a, faite ; client seulement, pas d'entrée ETAT-CIBLE) ;
-- `vernetzung:ich_1217` (V9c, faite ; client seulement) ;
-- `vernetzung:entwurf_objekt_1217` (V9b : res et komm faites) ;
-- `vernetzung:auto_max_1217` (LOT 51 ; lue par la migration 202000).
-
-#### Blocages
-Aucun. Constat hors lot : `t12-etat-cible-pglite` est déjà rouge. Il manque à ETAT-CIBLE 13 gardes de migrations d'autres lots : fix:*_1216/1217, hotfix:*_1216, sicherheit:*_1217. `/scratchpad.log` est toujours à la racine : signalé, pas supprimé.
+#### FUTUR (dans l'ordre)
+1. Finir le LOT 52 :
+   - banc ;
+   - fiche `vernetzung-entwurf-objekt-1217.md` ;
+   - vernetzung en UTC et en Berlin ;
+   - build factice ;
+   - B.md ;
+   - commit, push, « B LOT 52 PRÊT ».
+2. LOT 51b est livré. Décisions de la coordination :
+   - poser `vernetzung:auto_max_1217`, PUIS 202000, PUIS 202100 ; retour : inverse de 202100, puis inverse de 202000 ;
+   - la décision du 17.12 remplace « Projekte garde son niveau » et « lignes de la Leitung gardées » ;
+   - un plafond 1 reste « Standard » ;
+   - après chaque pose qui ajoute des gestes (LOT 52 compris) : merger le lot dans la branche AUTO-MAX, puis `node scripts/vernetzung/auto-max-bauen.mjs --deckel`, puis régénérer et rejouer 202000.
+3. **C5**, sur `reprise/c8-c5-machbarkeit-1217`, sous la clé `hotfix:chiffres_c5_1217` (AUS) :
+   - `src/lib/zwilling/machbarkeit.js` importe lib/lohn.js et lib/woche.js ;
+   - corriger le défaut C5 de docs/plan-1217 (FIX-CHIFFRES) ;
+   - aucun calcul de paie modifié ; lohn* et woche.js intouchés.
+4. Recadrage V6.reprise (Chefin), appliqué partout :
+   - plafond = ce que le code permet ;
+   - plafond 1 seulement pour une raison technique (état dans App.jsx) ou légale (Art. 9, Art. 22, signature, fait constaté sur place) ;
+   - 4 avec Rückgängig, 3 sans ; messages : brouillon au 2, envoi au 4 ;
+   - la paie passe par ses portes existantes.
+5. Décisions E :
+   - demo.reset reste à 1 ;
+   - rg.annehmen passe à 3 quand une porte serveur existera ;
+   - dc.wiederherstellen à 3 ;
+   - st.arbzg plafond 4, niveau réglé inchangé.
+   Autres décisions :
+   - nouvelles migrations à partir de 20261217202000 ;
+   - ne pas toucher tagesbericht_erinnerung.
+6. Constats hors lot, à la coordination :
+   - T12 : 13 gardes de migrations d'autres lots manquent à ETAT-CIBLE ;
+   - `wache1-jede-tabelle-sagt-ihre-klasse` est déjà rouge dans pose-i (forme de 200600) ;
+   - `/scratchpad.log` reste à la racine (signalé, pas supprimé).
 
 #### Règles de travail
 - Commits : `git -c user.name=REPRISE -c user.email=reprise@bus commit`, chemins explicites.
-- Build factice seulement, jamais `npm run build` nu. La commande est dans le résumé de la consigne.
-- Tests avec `NODE_OPTIONS=--max-old-space-size=4096` et `--maxWorkers=3`.
+- Build factice seulement.
+- Tests avec `NODE_OPTIONS=--max-old-space-size=4096`.
 - Aucun sous-agent.
+- Toutes les 10 min : (1) WIP poussé sur la branche ; (2) ce fichier sur `reprise/plan-1217` (worktree séparé, ce seul fichier).
 
 
-### Fenêtre V2 — origin/reprise/c8-k7-trous-1217 @ aa2c638c20 (état du 17.12 14:04)
+### Fenêtre V2 — origin/reprise/plan-1217 @ e121fb901e (état du 17.12 14:06)
 
-# État V2 (session C8/C9 « V2 ») — 17.12.2026, mise à jour 14:04 Berlin (13:04 UTC)
+# État V2 (session C8/C9 « V2 ») — 17.12.2026, mise à jour 14:06 Berlin (13:06 UTC)
+
+#### PASSÉ (tous les lots de la session V2, 17.12.2026 ; migrations ÉCRITES par V2, posées par la coordination)
+| n° | sha | branche | contenu | migrations | clés | en prod ? |
+|---|---|---|---|---|---|---|
+| C9.1–C9.4 | 1135828f5d … 72469c9e16 | reprise/c9-v2-1217 | V2 intégrée (socle, T-A et T-B vague 2 rejouées, T-C, T-D, R-A–R-D) ; 4 rouges « keine Lohn » verts sans lire la paie ; rapport C9.md | celles des lots V2 rejoués | 4 fiches V2 | selon poses de la coordination |
+| C7 l.1–6 | fed99be77e … 2ab9ddb486 | reprise/c9-v2-1217 | FIX-PROFILS : G2, suppléance B1/B2, Träger G4, G7 hébergement, une seule absence | 200000–200500 | fix:vertretung_vorschlag_1217, fix:traeger_profil_1217, fix:unterkunft_lesen_1217, fix:eine_abwesenheit…, fix:vertretung_recht_1217 | posées (poses e/f) |
+| C8 l.1 | 68131129c0 | reprise/c9-v2-1217 | FIX-CHIFFRES lot 11 (TempoKarte goulot, C3/C4/C6–C12) | — | hotfix:chiffres_c_1217 | client |
+| C8 l.2 | 26b91f884b | idem | rouge « 400100 suppose netz_motor_ausfuehren » : 40 → 1 | 200400–200600 (classes) | — | posées |
+| C8 l.3 | 2ec247ce1a | idem | 34 filtres serveur « [1-8] » | 200700 | concept:jumeau_ablaeufe_1216 | posée |
+| C8 l.4 | 985197e46a | idem | 8 ids > 40 caractères → id moteur (motorId1217.js) | — | concept:jumeau_ablaeufe_1216 | client |
+| C8 l.5/5b | 64df19cf26, 650eb3cc89 | idem | ids longs → id moteur dans les données ; commentaire 400200 | 200800, 200900 | — | posées |
+| C8 l.6a/6b | f048af8407, bb715b5cca | idem | garde droles verte ; Mein Zwilling relu (import perdu) | — | — | hotfix posé |
+| C8 rapport | d346e47ce4 | idem | docs/plan-1217/C8.md (43 rouges vs pose 94828dd43d) | — | — | — |
+| pose-d | 12190faef4 | reprise/c8-pose-d-1217 | 535 Abläufe / 18 ids longs : 400000 régénérée, alignement prod, 200800 à 18 paires, suivi C14 | 201000, 201100 | — | posées (pose e) |
+| rouges pose | ab20e390a7 | reprise/c8-rouges-pose-1217 | 5 bancs catalogue 535 ; plan des signaux sur pas du code ; classes de 8 tables Vernetzung | 201200, 201300 | — | posées (pose e) |
+| K1 | 4379f8086a | reprise/c8-katalog-waisen-1217 | orphelins du catalogue prod : 12 renvois rattachés, 66 lignes retirées (accord Chefin) | 201400 | — | posée |
+| K2 | fb15653fe1 | reprise/c8-k2-verteilung-1217 | ln_freigabe_ohne_empfaenger → Chefin ; tagesbericht_erinnerung → pas d2#1 | 201500 | — | posée (pose f) |
+| K3 | 4c5eb7ce01 | reprise/c8-chiffres-ohne-paie-1217 | chiffres-einsatz ne lit plus AbwesenheitenView.jsx | — | — | pose f |
+| K4 | 6193d517d4, 31347b9f20, 3e2ba4e058 | reprise/c8-k4-tb-buero-1217 | relance du Tagesbericht : 13 profils bureau + Lohn (14), catalogue teamleiter + 12 auch | 201600 | — | posée (pose g/h, staging vérifié) |
+| K5 | a7c8dfa663 | reprise/c8-k5-tb-lohn-1217 | variante Lohn par delta 201700 — NON fusionnée (décision COORD) | 201700 (hors pose) | — | non |
+| K6 | 451553c4ff → 2fbee8c452 | reprise/c8-k6h-signale-katalog-1217 (sur pose-h 728f6f5f0b ; l'ancienne k6 est à ignorer) | signaux ↔ catalogue : 0 écart, abdeckung --check | — | — | pose i |
+| K7 (code) | 0cc74fc73a | reprise/c8-k7-trous-1217 | signal assistent_relais → d4_smart_relais_antwort#1, sans ligne serveur | — | hotfix:signal_trous_1217 | non (en cours) |
+| K8 | 5300499f36, 9073508d9e | reprise/c8-k8-alt-weg-1217 | anciens Modelle v1 effacés : sauvegarde jsonb + effacement complet (décidé compris) + porte ; filtre des Vorschläge | 201900 | hotfix:alt_weg_1217 | pose j (écrite) |
+| K8b | 24bcc854f2 | reprise/c8-k8-alt-weg-1217 | MA-App : 12 sortes reliées à l'Ablauf actuel (bussgeld : aucun) | — | hotfix:alt_weg_1217 | pose j |
+
+#### PRÉSENT
+- **K7** (reprise/c8-k7-trous-1217) : le code (0cc74fc73a) est poussé ; d1 ArbZG est classé « gesperrt » (aa2c638c20, WIP).
+- Étape exacte : banc K7 (68 fichiers) EN COURS en UTC, après un processus tué par manque de mémoire. Ensuite Berlin, build ≤ 140,
+  commit final, puis « V2 LOT K7 PRÊT ».
+
+#### FUTUR (dans l'ordre)
+1. Finir K7 : banc UTC + Berlin (relancer avec --maxWorkers=1 si la mémoire manque), build, rapport « V2 LOT K7 PRÊT ».
+   Décisions : d1 « gesperrt », sans signal, sans 201800, tant que planung:arbzg_streng reste verrouillée ; d4 sans ligne serveur.
+2. Aide à P (session_01XpNVG35q54gBfvnmnzjyof, reprise/p1-pupitre-1217) : un lecteur pur « ce qui tourne seul » par Ablauf (niveau
+   réglé, plafond, dernier départ auto, en attente de Ja, Rückgängig possible), lu par les RPC existants (zwilling_auftraege_lesen…),
+   dans src/lib/vernetzung (proposé : selbstLage1217.js), pas paie. P a commencé src/modules/planspiel1215/lesen/pupitre.js : il faut
+   aligner la forme avec P, puis filtrer les ids v1 (istAltAblauf).
+3. K8 : rien à refaire. Décisions : effacement COMPLET, 201900 tel quel (NON au delta) ; monatsabschluss_lohn visible côté serveur ;
+   les ids D1.xxx de la Vernetzung sont actuels (pas touchés) ; planspiel.gen.js est confié à P ; 202000 et 202100 sont pris par B.
+4. États toutes les 10 min : ① WIP commit + push de la branche courante ; ② V2.md sur reprise/plan-1217 (worktree séparé, ce seul
+   fichier, pull --no-rebase, push HEAD:reprise/plan-1217).
+
+#### DÉTAIL (état précédent)
 
 Écrit pour qu'une session neuve reprenne sans lire la fenêtre. Règles : celles de la reprise (paie intouchable et non lue :
 lohn*, src/lib/lohn*, src/modules/lohn/**, AbwesenheitenView.jsx, woche.js, vertretungQuelle.js ; App.jsx et
@@ -489,9 +566,9 @@ Toutes dans la liste NACH de src/modules/tagesbericht/__tests__/vertretung-pglit
     + index par script ; abdeckung-1217.json : d4 retiré (cité), banc mis à jour. PAS de ligne serveur : une ligne à profile '{}'
     ferait tomber, sous signale_v2, les questions relayées à dispo:master (règle « master seulement pour ses décisions ») →
     201800 non écrite pour d4.
-- Fichiers non commités (branche K7) : les 4 fichiers K7 ci-dessus ; branche K8 : aucun.
+- Fichiers non commités : aucun.
 - **K7 EN FIN** (13:04 UTC, branche reprise/c8-k7-trous-1217, code 0cc74fc73a poussé) : décision COORD d1 ArbZG = « gesperrt » (sans signal, sans
-  201800) — ÉCRIT mais NON COMMITÉ : scripts/signale-1216/abdeckung-1217.json (classe gesperrt + d1), docs/plan-1217/K6-abdeckung.md (régénéré,
+  201800) — commité en WIP aa2c638c20 : scripts/signale-1216/abdeckung-1217.json (classe gesperrt + d1), docs/plan-1217/K6-abdeckung.md (régénéré,
   --check OK), src/modules/signale1216/__tests__/abdeckung-1217.test.js (luecke = [], d1 gesperrt), docs/schalter/hotfix-signal-trous-1217.md.
   Étape exacte : banc K7 (68 fichiers : non-pglite de signale1216/planspiel1215/lib-zwilling + pglite qui lisent signalPlan/katalogTor)
   EN COURS en UTC (un processus tué par manque de mémoire → à relancer avec moins de workers si besoin) ; puis Berlin, build, commit, push,
@@ -507,7 +584,7 @@ Toutes dans la liste NACH de src/modules/tagesbericht/__tests__/vertretung-pglit
   des Vorschläge ; fiche docs/schalter/hotfix-alt-weg-1217.md. Bancs : alt-weg pglite + feld-merge-klassen 9/9, 54 fichiers (Vorschläge)
   1185/1185, UTC+Berlin ; build 139 assets, 0 hôte. Ouvert : MA-App (zwillingMa/kette.js) ré-étiquetage à valider ; Planspiel gen ;
   monatsabschluss_lohn visible dans les lectures serveur ; agrégats prod des ids hors catalogue non-v1.
-- Fichiers non commités (branche K7) : les 4 fichiers K7 ci-dessus ; branche K8 : aucun.
+- Fichiers non commités : aucun.
 - K7 reste à faire : banc large (signale1216 + planspiel1215 + lib/zwilling) INTERROMPU par disque plein (worktrees anciens
   retirés depuis : kw ce k2 k4 k5 k6 k6h, tous poussés) → à relancer ; build ≤ 140 ; puis « V2 LOT K7 PRÊT ».
 - **K8 EN COURS** (12:41 UTC ; ordre COORD priorité 1 Chefin : « les anciens Abläufe périmés … complètement effacés ») :
@@ -522,7 +599,7 @@ Toutes dans la liste NACH de src/modules/tagesbericht/__tests__/vertretung-pglit
   mis en correspondance par entsprechung1216.gen.json) ; ③ V2-1216 actuel (ablaeufeV2_1216.gen.json, 534). Tables serveur à
   ablauf_id : tagesbericht_netz_vorschlaege, netz_motor_vorgaenge, netz_motor_aktionen (+ 20 autres à classer). Demandé à la
   coordination : agrégats prod par id (3 tables) et colonnes.
-- Fichiers non commités (branche K7) : les 4 fichiers K7 ci-dessus ; branche K8 : aucun.
+- Fichiers non commités : aucun.
 
 #### Outils / repères
 - Générateurs : scripts/ablaeufe-1216/rassembler.mjs (gen.json), scripts/adapt-jumeau-1216/katalog-sql.mjs (400000, --check),
@@ -538,110 +615,118 @@ Toutes dans la liste NACH de src/modules/tagesbericht/__tests__/vertretung-pglit
 - K7/d1 : émetteur ArbZG impossible (import transitif de woche.js, porte serveur transactionnelle, clé verrouillée) — décision attendue.
 
 
-### Fenêtre C — origin/reprise/c24-garde-f-1217 @ 8bed4fd44d (état du 17.12 14:04)
+### Fenêtre C — origin/reprise/plan-1217 @ e121fb901e (état du 17.12 14:07)
 
 # État session C — plan 1217 (reprise sans lire la fenêtre)
 
 Dépôt josan-app. Coordination : session_01XpNVG6GcYKFZtTFzbKcbPz (« @parent »).
-Règles : 1 lot = 1 branche `reprise/c<n>-<nom>-1217`. Commit avec `git -c user.name=REPRISE -c user.email=reprise@bus commit`, chemins explicites seulement. Puis push, vérification `ls-remote` = local, et message « C LOT n PRÊT <branche> <sha> » avec les résultats UTC et Berlin et le build.
-Interdits :
-- sous-agent, autre session ;
-- toucher à la paie, la lire ou l'importer (lohn*, src/modules/lohn/**, AbwesenheitenView.jsx, woche.js, vertretungQuelle.js) ;
-- ajouter une ligne à App.jsx, à AssistentFrage.jsx ou à un fichier épinglé (les gardes lisent les fichiers par numéro de ligne : modifier sur place, ou créer un fichier) ;
-- stash, --no-verify, force-push, PR.
-Toute nouveauté passe sous une clé AUS. Build ≤ 140 assets avec de fausses variables VITE_SUPABASE_* (y compris _PRODUKTION et _STAGING). Vitest avec --maxWorkers ≤ 2.
+Règles :
+- 1 lot = 1 branche `reprise/c<n>-<nom>-1217`. Commit avec `git -c user.name=REPRISE -c user.email=reprise@bus commit`, chemins explicites seulement. Puis push, vérification `ls-remote` = local, et message « C LOT n PRÊT <branche> <sha> » avec les résultats UTC et Berlin et le build.
+- Interdits :
+  - sous-agent, autre session ;
+  - paie lue, touchée ou importée (lohn*, src/modules/lohn/**, AbwesenheitenView.jsx, woche.js, vertretungQuelle.js) ;
+  - ligne ajoutée à App.jsx, à AssistentFrage.jsx ou à un fichier épinglé : modifier sur place, ou créer un fichier ;
+  - stash, --no-verify, force-push, PR.
+- Toute nouveauté passe sous une clé AUS. Une migration est seulement ÉCRITE, jamais appliquée. Build ≤ 140 assets avec de fausses variables VITE_SUPABASE_* (y compris _PRODUKTION et _STAGING). Vitest avec --maxWorkers ≤ 2.
+- État publié toutes les 10 min : sur la branche courante ET sur reprise/plan-1217 (docs/plan-1217/etat/C.md seul).
 
-#### Lots faits (tous poussés, ls-remote = local)
-| Lot | Branche | SHA | Note |
-|---|---|---|---|
-| C16 | reprise/c16-rouges-1217 | 70a16a40c5 | rouges |
-| C17 | reprise/c17-manifest-1217 | 4614e658fd | manifest prod de référence, actes ①② |
-| C18 | — | — | pas de branche C (non attribué à C) |
-| C19 | reprise/c19-sperre-1217 | c37e2d6370 | event trigger sperre_folgt, clé sicherheit:sperre_folgt_1217, acte ③ |
-| C20 | reprise/c20-rechte-rouges-1217 | f5476b71b8 | revoke signale_v2_*, tests t2k et planspiel autorisés |
-| C21 | reprise/c21-h4-1217 | f58652686a | rpc par défaut de vernetzung/leser |
-| C22 | reprise/c22-gardes-1217 | cef7795ff9 | fichiers épinglés restaurés, zwillingStand microtâche |
-| C23 | reprise/c23-gardes-1217 | 2ec5962336 | _paieCode, b6bis, design.klassen |
-| C25 | reprise/c25-hotfix-antraege-css-1217 | 19ae0bb022 | hotfix CSS Anträge, clé hotfix:antraege_css_1217 — EN PROD, clé allumée (pose h) |
-| C24a | reprise/c24-garde-f-1217 | 8456f7bac7 | ETAT-CIBLE +13 gardes, t12 vert |
-| C24b | reprise/c24-garde-f-1217 | ca34c4dcce | merge pose-1217-i f0f94a710b ; wache1 vert (lecteur étendu + SPAETER_KLASSIERT) |
-Chaque lot a sa note dans docs/plan-1217/C<n>.md (C25 : voir ci-dessous).
+#### PASSÉ — tous les lots de C (« PROD » = contenu dans la pose en prod reprise/pose-1217-i f0f94a710b)
+| Lot | Branche | SHA | Contenu | Migrations (écrites) | Clés (livrées AUS) | Prod |
+|---|---|---|---|---|---|---|
+| C1 | reprise/c1-migrations-l-1217 | 546fbaa6cd | 4 migrations déjà en prod remises dans le dépôt (rejeu de reprise/l-1215), listes de bancs | 20261214120800, 120900, 121000, 121100 | — | PROD |
+| C2 | reprise/c2-tel-premium-1217 | ef08af7b43 | TEL-PREMIUM T1 (--tp-linie-stark) et T2 (.mx-sh-h small) rejoués | — | — | PROD |
+| C2b | reprise/c2b-freigabe-1217 | 94f0495807 | freigabe_vorab : la session MA se lit au profil (compte de bureau avec fiche n'est plus refusé) | — | — | PROD |
+| C3 | reprise/c3-fix-vitesse-1217 | b329aa4cc5 | FIX-VITESSE rejoué (points 3, 7, 8, 6) | 20261216100900 | perf:vendor_export_1216, perf:zwilling_schnell_1216, perf:wochenplan_impakt_1216, perf:dokumente_archiv_hinten_1216 | PROD |
+| C4 | reprise/c4-wahre-worte-1217 | 68ca6ae63c | FIX-COHÉRENCE : mots vrais, « du », « Std. », glossaire | — | hotfix:wahre_worte_1216, hotfix:du_std_1216, hotfix:glossar_1216, hotfix:menue_zwilling_1216 | PROD |
+| C5 | reprise/c5-projektierung-kv-1217 | ee57453635 | 20261116100000 : contenu déjà en prod, à inscrire au registre ; requête de vérification en lecture seule | (20261116100000 : décision seulement) | — | PROD |
+| C6 | reprise/c6-fix-serveur-1217 | 89c92d9b32 | FIX-SERVEUR lot 5 fusionné, précalcul par tic remesuré, fix regler-messung | 20261217100000 | (banc lié à fix:profile_sicht_1216) | PROD |
+| C7–C9 | reprise/c9-v2-1217 et c8-* | — | lots de la session V2, pas de C | — | — | — |
+| C10 | reprise/c10-audit-preuves-1217 | 39a4742993 | audits 1–4 : preuves de lecture intégrale, rapports versés | — | — | PROD |
+| C11 | reprise/c11-constats-c10-1217 | 2f0e0c833e | les 3 constats de C10 (1 faux retiré, garde grenze, filtre lohn de messung-vitesse) | — | — | PROD |
+| C12 / C12b | reprise/c12-rouges-1217 | 8b71121bf6 | agenten-responsive (.lzu-teil), pose-generalprobe (exception nommée netz_echt_alles_lohnwort), rechte-matrix ① | — | (hotfix:lager_zuordnen_1215, existante) | PROD |
+| C13 | reprise/c13-audit2-lecture-1217 | d9837ac8f6 | audit 2 : 81 fichiers restants lus, registre de 837 fichiers | — | — | PROD |
+| C14 | reprise/c14-securite-1217 | 1e5606e920 | sécurité : 3 constats de l'audit 2 | 20261217410000, 410100, 410200 | sicherheit:f2b_nur_service_1217, sicherheit:krank_datum_1217, sicherheit:eine_hand_beweis_1217 (allumées en prod) | PROD |
+| C15 | — | — | pas de lot C | — | — | — |
+| C16 + C18 | reprise/c16-rouges-1217 | 70a16a40c5 | rouges et bancs sautés de la pose (vertretung 24/24, a16c) | — | — | PROD |
+| C17 | reprise/c17-manifest-1217 | 4614e658fd | m02 : référence de prod remise à jour, vergleich 0, betriebsakte ①② | — | — | PROD |
+| C19 | reprise/c19-sperre-1217 | c37e2d6370 | konto_gueltig_sperre suit toute table nouvelle (event trigger), acte ③ | 20261217420000 | sicherheit:sperre_folgt_1217 (allumée en prod) | PROD |
+| C20 | reprise/c20-rechte-rouges-1217 | f5476b71b8 | revoke d'anon sur signale_v2_*, gardes t2k et planspiel | 20261217420100 | — | PROD |
+| C21 | reprise/c21-h4-1217 | f58652686a | H4 ④ : le Planspiel n'atteint plus src/supabase.js | — | — | PROD |
+| C22 | reprise/c22-gardes-1217 | cef7795ff9 | gardes 1215 et q9 : fichiers rendus à l'octet, lignes repliées, polices au jeton | — | — | PROD |
+| C23 | reprise/c23-gardes-1217 | 2ec5962336 | chiffres-einsatz ⑤ (_paieCode), b6bis, design.klassen | — | — | PROD |
+| C25 | reprise/c25-hotfix-antraege-css-1217 | 19ae0bb022 | hotfix CSS Anträge & Belege (tuiles égales, titres sans césure, en-tête pleine largeur) | — | hotfix:antraege_css_1217 (allumée en prod, pose h) | PROD |
+| C24a | reprise/c24-garde-f-1217 | 8456f7bac7 | merge pose-1217-h ; ETAT-CIBLE +13 gardes (prod "an") → t12 vert | — | — | non (à poser) |
+| C24b | reprise/c24-garde-f-1217 | ca34c4dcce | merge pose-1217-i ; le lecteur _katalog lit la forme de 200600 (migration non modifiée), +13 tables dans SPAETER_KLASSIERT → wache1 vert | — | — | non (à poser) |
+Chaque lot a sa note dans docs/plan-1217/C<n>.md (C24 : C24.md).
 
-#### C25 — TERMINÉ, poussé, « C LOT 25 PRÊT » envoyé
-- Base f911167e91, commit 19ae0bb022. Rien de non commité.
-- Fichiers :
-  - src/modules/ma-einreichen/ma-c2-1217.css (nouveau ; tous les sélecteurs exigent `[data-hotfix1217="an"]`) ;
-  - MaC2EinreichenBlatt.jsx (2 lignes modifiées sur place : import, et attribut `data-hotfix1217` posé seulement si la clé est AN) ;
-  - __tests__/c25-antraege-css-chromium.test.jsx (6 cas) ;
-  - docs/schalter/hotfix-antraege-css-1217.md ;
-  - schalterManifest.json et fichenIndex.json, régénérés par script.
-- Captures (Playwright, dsf 1), AN et AUS à 390 et 650 : faites et vérifiées.
-  - AN 390 : 2×2, tuiles de même hauteur, titres entiers, destinataire Krank coupé par « … », en-tête pleine largeur.
-  - AN 650 : idem, titres sur une ligne.
-  - AUS : identique à l'avant.
-- Tests : c25 6/6 en UTC et Berlin ; bancs voisins 0 FAIL ; build rc=0, 139 assets.
-- La clé est à allumer en prod par le coordinateur.
+#### PRÉSENT — C24 (branche reprise/c24-garde-f-1217, base pose-1217-i)
+- Suite complète lancée sur ca34c4dcce : `scratchpad/c24/run.sh` lance les 4 tranches `--shard=i/4` avec `--maxWorkers=2` et le reporter JSON, à la suite, d'abord en UTC puis en Berlin (en parallèle, les runs se disputent les fichiers temporaires).
+- Rouges trouvés et corrigés : t12-etat-cible (24a), wache1-jede-tabelle-sagt-ihre-klasse (24b). Les suites précédentes ont été arrêtées pour les merges h et i.
+- Fichiers non commités : voir l'en-tête automatique ci-dessous.
+- Non commités (non suivis) : aucun
 
-#### C24a et C24b — TERMINÉS, poussés (24a 8456f7bac7, 24b ca34c4dcce), rapports envoyés
-- 24a : ETAT-CIBLE +13 gardes (prod "an"). 24b : merge de pose-1217-i @ f0f94a710b ; le lecteur `_katalog` lit la forme de 20261217200600 (migration non modifiée), +13 tables dans SPAETER_KLASSIERT. Détail : docs/plan-1217/C24.md.
-
-#### C24 — suite complète : LANCÉE sur ca34c4dcce (base pose-1217-i)
-- Les suites précédentes ont été arrêtées pour les merges h et i. Rouges connus et corrigés : t12 (24a), wache1 (24b). L'avancement des tranches suit ci-dessous.
-- Méthode (11 141 fichiers de test) : `scratchpad/c24/run.sh` lance les 4 tranches `--shard=i/4` avec `--maxWorkers=2` et le reporter JSON (`<TZ>-<i>.json`), à la suite, d'abord en UTC puis en Berlin.
-- Pour une session neuve (le scratchpad n'est pas conservé) : recréer cette boucle, puis lister les tests en échec du JSON (`testResults[].assertionResults[].status=="failed"`). Rejouer chaque rouge SEUL avant de le corriger : gewohnheit-ruhig et hotfix-wochenplan « manifeste » sont des courses connues.
-- Fichiers non commités : aucun.
-
-### Avancement C24 (automatique)
+### Avancement des tranches C24 (automatique)
 ```
-aucune tranche terminée (suite à relancer ou tranche UTC 1/4 en cours)
+aucune tranche terminée (tranche UTC 1/4 en cours)
 ```
 
-#### Prochaines étapes
-1. Attendre la fin des 4 tranches UTC puis Berlin, rejouer chaque rouge seul, corriger hors paie et hors App.jsx, envoyer « C LOT 24 PRÊT » avec le tableau des rouges restants, rejouer chaque rouge seul, corriger ceux hors paie et hors App.jsx, commit et push sur reprise/c24-garde-f-1217, rapport au coordinateur.
-Blocages : aucun.
+#### FUTUR — dans l'ordre
+1. Laisser finir les 4 tranches UTC puis les 4 tranches Berlin (sur une session neuve : recréer run.sh comme décrit, sur la tête de reprise/c24-garde-f-1217).
+2. Lister les tests en échec du JSON. Rejouer chaque rouge SEUL : gewohnheit-ruhig et hotfix-wochenplan « manifeste » sont des courses connues.
+3. Corriger par paquets les rouges hors paie et hors App.jsx (la cause, pas le test, sauf autorisation de la coordination), commit et push par paquet.
+4. Envoyer « C LOT 24 PRÊT <sha> » avec les résultats UTC et Berlin, le build et le tableau des rouges restants (paie, App.jsx, non résolus).
+5. Ensuite : ordres suivants de la coordination. Blocages : aucun.
 
-_Mis à jour : 2026-12-17T13:04:18Z UTC — 14:04 Berlin_
+_Mis à jour : 2026-12-17T13:07:29Z UTC — 14:07 Berlin — branche 
 
 
-### Fenêtre P — origin/reprise/p1-pupitre-1217 @ 2fd513e992 (état du 17.12 13:54)
+### Fenêtre P — origin/reprise/plan-1217 @ e121fb901e (état du 17.12 14:08)
 
-# État P (fenêtre P, pupitre Planspiel 1217) — 17.12.2026
+# État P (fenêtre P, pupitre Planspiel 1217) — 17.12.2026, 14:55 UTC
 
-Branche : reprise/p1-pupitre-1217, depuis reprise/pose-1217-i (f0f94a710b).
+Branche : reprise/p1-pupitre-1217, depuis reprise/pose-1217-i (f0f94a710b). Sha branche reprise/p1-pupitre-1217 : fcb7809cf3 (WIP P1, ls-remote = local).
 
 #### Mission
-Le Planspiel (src/modules/planspiel1215/**) devient le PUPITRE du jumeau, derrière la clé neuve
-`planspiel:pupitre_1217`, livrée AUS (AUS = app identique à l'octet).
-- P1 VOIR : par Ablauf des 10 domaines (verw, plan, terrain, res, komm, netz, geld, ln, projekte, notation ; lohn à part) :
-  niveau réglé / plafond ; ce qui tourne seul (ereignis, kette, luecken, Rückgängig, attente de Ja) ; signaux et destinataires.
-  Sources : RPC existants + src/lib/vernetzung/**. « nicht gemessen » si non lu. Coordination avec V2 (lecteur « tourne seul »).
-- P2 RÉGLER par Ablauf / domaine / « Alles auf Maximum » (Lohn: manuell), borné au plafond, portes existantes, chefin seule.
-- P3 RÉGLER le moteur (Netz-Motor, Daueraufträge, Fristen, Soll/Ziele, Kanäle) par les portes existantes.
+Le Planspiel (src/modules/planspiel1215/**) devient le PUPITRE du jumeau, clé neuve `planspiel:pupitre_1217` (AUS par défaut).
+P1 VOIR · P2 RÉGLER par Ablauf / domaine / « Alles auf Maximum » (Lohn: manuell), borné au plafond, chefin seule · P3 RÉGLER le moteur.
 
-#### Étape exacte (14:25 UTC)
-LOT P1 (VOIR) écrit, non commité ; bancs en cours (gardes + sicherheit, UTC puis Berlin).
-TRANCHÉ :
-- panneau « Steuerpult des Zwillings » SOUS la ville, onglet Planspiel, clé planspiel:pupitre_1217 (PlanspielTor.jsx → PultPlatz,
-  import() de host/pupitre/Pupitre.jsx = SON morceau : clé AUS rien téléchargé ; build factice 140 assets, 0 hôte réel) ;
-- relevé généré scripts/pupitre-1217/bauen.mjs [--check] → lesen/pupitre.gen.json (700 Abläufe, plafonds par pas via
-  gesteDeckel, Türen AUS/AN, chaînes, suites V7, trous V8, forme du signal + destinataires) ;
-- lecteur pur lesen/pupitre.js (stufeFuer du lecteur unique) ; lectures host/pupitre/pupitreDaten.js par `tor`
-  (zwilling_ablauf_stufen_lesen, autopilot_stufen_lesen), AUFTRAG_PORTEN.lesen, steuerungRepository.verlauf.
-- P2 prévu : zwilling_ablauf_stufe_setzen (par Ablauf, borné au plafond côté client ; le serveur refuse la paie),
-  par domaine / Alles auf Maximum = suite de ces appels, Grund obligatoire, chefin (darf du serveur).
+#### PASSÉ
+- 08f59e707a : branche + état ; ad057753ad, 2fd513e992 : états.
+- Lu : PlanspielTor.jsx (non épinglé), gardes H4 (_regeln.js : .rpc limité au relevé 6346443653, lecteurs purs, UI, épinglés,
+  AUS-octet), gestes existants (autonomie/selbst/netz/soll/fristen), gestenBruecke A3, appDaten.jsx, quellen*.js ;
+  src/lib/vernetzung (stufe.js lecteur unique, leser.js clés V2–V8, gesten.js plafonds gesteDeckel, ausfuehren.js ordres
+  zwilling_auftraege, lauf.js, ketten/ereignisse/luecken .gen, wirkung/* 10 domaines), KettenRegler.jsx
+  (zwilling_ablauf_stufe_setzen / zwilling_kette_stufe_setzen : chefin, Grund 3–300, refuse la paie, NE borne PAS au plafond),
+  migrations 120300/120400, KATALOG.json (700 Abläufe), état de B (LOT 36–49 plafonds par domaine).
+- Décisions : panneau « Steuerpult des Zwillings » SOUS la ville (onglet Planspiel), SON morceau par import() (clé AUS : rien
+  téléchargé) ; relevé généré scripts/pupitre-1217/bauen.mjs → lesen/pupitre.gen.json ; lecteur pur lesen/pupitre.js ;
+  lectures par `tor` / AUFTRAG_PORTEN / steuerungRepository (RPC existants, servant déjà KettenRegler et appDaten).
+- Écrit (commit WIP P1) : host/PlanspielTor.jsx (PultPlatz), host/schalter.js (PUPITRE_SCHALTER, pupitreAn),
+  host/pupitre/{Pupitre.jsx, pupitreDaten.js, __tests__/pupitre-1217.test.jsx}, lesen/{pupitre.js, pupitre.gen.json,
+  __tests__/pupitre.test.js}, scripts/pupitre-1217/bauen.mjs, docs/schalter/planspiel-pupitre-1217.md, fichenIndex.json et
+  schalterManifest.json (régénérés par leurs scripts).
+- Vérifié : bancs pupitre 11+8 verts ; gardes planspiel-1215-garde 8 fichiers verts UTC et Berlin ; build factice 140 assets,
+  0 hôte réel ; morceau spaet (chargé clé AUS) inchangé en taille ; générateur --check à jour ; echtzeit-karte et rassembler --check OK.
 
-#### Fichiers non commités
-src/modules/planspiel1215/host/{PlanspielTor.jsx,schalter.js}, host/pupitre/{Pupitre.jsx,pupitreDaten.js,__tests__/pupitre-1217.test.jsx},
-lesen/{pupitre.js,pupitre.gen.json,__tests__/pupitre.test.js}, scripts/pupitre-1217/bauen.mjs
+#### PRÉSENT
+P1, étape : banc planspiel-1215-sicherheit (navigateur) à relancer seul (coupé à 600 s, sans verdict) en UTC et Berlin ;
+puis captures Playwright (1440×900 et 390, clé AN/AUS) ; puis « P LOT 1 PRÊT ». Aucun fichier non commité après le WIP.
+Note : 140 assets = plafond atteint (le pupitre a son morceau) — à signaler à la coordination.
 
-#### Suite
-Bancs verts → fiche docs/schalter/planspiel-pupitre-1217.md + index des fiches → commit LOT 1 → captures → « P LOT 1 PRÊT ».
+#### FUTUR
+1. P1 fin : sicherheit 8/8 UTC+Berlin, captures, message. « Purge des Modelle v1 de planspiel.gen.js » : demandée par la
+   coordination, périmètre à préciser (planspiel.gen.js est GÉNÉRÉ depuis la maquette V23 : purge par son générateur, pas à la main).
+2. P2 : par Ablauf, boutons 0..plafond (≤ 4 ; Stufe 5 non construite ; au-dessus : Schloss), Grund obligatoire, porte
+   zwilling_ablauf_stufe_setzen (module de ports voisin de KettenRegler, hors planspiel1215) ; par domaine et « Alles auf
+   Maximum » = maximumPlan() (paie exclue, « Lohn: manuell ») appliqué Ablauf par Ablauf, arrêt au premier refus serveur,
+   relecture ensuite ; boutons seulement si darf (serveur) et profil chefin ; Selbstständigkeit du Bereich par le geste selbst.
+3. P3 : moteur — Netz-Motor (geste netz : simulation puis anwenden), Fristen (geste fristen), Soll/Ziele (geste soll),
+   Daueraufträge et Kanäle des signaux : portes existantes à identifier (smart_dauerauftrag_setzen, netz_motor_einstellungen).
 
 
-### Coordination — note du 17.12.2026 14:06
+### Coordination — note du 17.12.2026 14:11
 
-- Pose j en tests ; mise en prod dès que c'est vert.
-- 14:20 : les fenêtres écrivent PASSÉ/PRÉSENT/FUTUR dans etat/<X>.md, sur leur branche ET sur reprise/plan-1217.
+- AUTO-MAX en prod (voir COORD.md, PRÉSENT). Pose j : Berlin en cours, puis prod (clé hotfix:alt_weg_1217, 201900, pose).
 
 ### Coordination : passé, présent, futur (etat/COORD.md)
 
@@ -756,17 +841,23 @@ Leur travail a été soit poussé, soit repris. Sur ordre de la Chefin, toute fe
   - le test chiffres-einsatz garde les fichiers épinglés à l'octet, selon la voie C22 ;
   - nom de clé en ASCII : hotfix:antraege_css_1217.
 
-#### PRÉSENT (voir aussi le §5 du prompt)
+#### PRÉSENT (14:10)
 
 - **Prod :** pose i.
-- **Pose j en tests :** C24b + K8/K8b, migration 201900. 201900 et sa clé sont déjà sur staging : 194 lignes effacées après sauvegarde.
-- **Fenêtres :** B (LOT 51b), V2 (K7), C (C24 suite complète), P (P1).
+- **AUTO-MAX EN PROD :**
+  - clé vernetzung:auto_max_1217, puis migrations 202000 et 202100 (b51 @ 17d1cc9495), en staging puis en prod ;
+  - stufe : 32 à 2, 65 à 3, 71 à 4 ;
+  - catalogue : 1 480 à 4, 3 à 5 ;
+  - paie intouchée ; smoke 8/8.
+- **Pose j :** tests UTC 69/69 verts, Berlin en cours.
+  - 201900 et sa clé sont sur staging ; en prod, il reste clé puis migration.
+- **Fenêtres :** B (LOT 52, V9b ln/projekte), V2 (K7, bancs), C (C24, suite complète), P (P1 : banc de sécurité, captures, filtre v1 après merge de pose-j).
 
 #### FUTUR (dans l'ordre)
 
 1. **Pose j en prod :** clé hotfix:alt_weg_1217 AN, 201900, pose, smoke.
 2. **Pose k :**
-   - B 51b : clé auto_max, puis 202000 et 202100, en staging puis en prod ;
+   - code de b51 (données déjà en prod) ;
    - V2 K7 ;
    - P1.
 3. **Ensuite :**
@@ -982,4 +1073,10 @@ Ce fichier est mis à jour par la coordination à chaque lot (colonne « Fait »
 - Front : reprise/pose-1217-i @ f0f94a710b → index-Drs0fgTu.js. B 47 V9a, 48 V9c, 49 V9b-res ; V2 K6 (abdeckung). 60 tests UTC + Berlin verts ; build 139, 0 hôte. Aucune migration.
 - Clés prod + staging AN : vernetzung:admin_tuer_1217, ich_1217, entwurf_objekt_1217 ; aussi frist_einheit, autonomie_beleg, ereignis, luecken_* (10). Smoke 8/8.
 - Ordres Chefin : AUTO-MAX sauf paie (B LOT 51) ; Planspiel = pupitre (fenêtre P) ; anciens Abläufe effacés partout (V2 K8).
+
+#### AUTO-MAX en PROD (17.12, ~14:15) — ordre de la Chefin « tout au plus haut sauf la paie »
+- Clé vernetzung:auto_max_1217 AN (prod + staging), puis migrations B LOT 51b (reprise/b51-auto-max-1217 @ 17d1cc9495) : 20261217202000_auto_max et 202100_auto_max_katalog, posées en staging puis en prod.
+- Résultat prod : zwilling_ablauf_stufe 168 Abläufe (32 à 2, 65 à 3, 71 à 4) ; zwilling_autonomie 1 483 lignes (1 480 à 4, 3 à 5). Avant, les deux tables étaient VIDES (tout en « Standard »).
+- Paie intouchée (11 Abläufe, ancres lohn exclues). Retour : inverse 202100 PUIS inverse 202000. Smoke 8/8.
+- Le code de b51 (générateur, bancs) entre dans la pose k.
 

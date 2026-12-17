@@ -109,17 +109,23 @@ Leur travail a été soit poussé, soit repris. Sur ordre de la Chefin, toute fe
   - le test chiffres-einsatz garde les fichiers épinglés à l'octet, selon la voie C22 ;
   - nom de clé en ASCII : hotfix:antraege_css_1217.
 
-## PRÉSENT (voir aussi le §5 du prompt)
+## PRÉSENT (14:10)
 
 - **Prod :** pose i.
-- **Pose j en tests :** C24b + K8/K8b, migration 201900. 201900 et sa clé sont déjà sur staging : 194 lignes effacées après sauvegarde.
-- **Fenêtres :** B (LOT 51b), V2 (K7), C (C24 suite complète), P (P1).
+- **AUTO-MAX EN PROD :**
+  - clé vernetzung:auto_max_1217, puis migrations 202000 et 202100 (b51 @ 17d1cc9495), en staging puis en prod ;
+  - stufe : 32 à 2, 65 à 3, 71 à 4 ;
+  - catalogue : 1 480 à 4, 3 à 5 ;
+  - paie intouchée ; smoke 8/8.
+- **Pose j :** tests UTC 69/69 verts, Berlin en cours.
+  - 201900 et sa clé sont sur staging ; en prod, il reste clé puis migration.
+- **Fenêtres :** B (LOT 52, V9b ln/projekte), V2 (K7, bancs), C (C24, suite complète), P (P1 : banc de sécurité, captures, filtre v1 après merge de pose-j).
 
 ## FUTUR (dans l'ordre)
 
 1. **Pose j en prod :** clé hotfix:alt_weg_1217 AN, 201900, pose, smoke.
 2. **Pose k :**
-   - B 51b : clé auto_max, puis 202000 et 202100, en staging puis en prod ;
+   - code de b51 (données déjà en prod) ;
    - V2 K7 ;
    - P1.
 3. **Ensuite :**
