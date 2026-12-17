@@ -39,11 +39,39 @@ const A = (x) => `D4.verwaltung.${x}`;
 const MOTIF = "Braucht einen Grund von einem Menschen";
 const SELBST = "Läuft schon selbst (Datenpflege); der Zwilling stellt hier nichts zusätzlich an";
 const DATEN = "Die Daten eines Dokuments trägt nur ein Mensch ein";
-const PLAN = "Ändert die Planbarkeit aller: nur von Hand";
-const UNWIDERRUF = "Unwiderruflich: nur von Hand";
 const ART9 = "Gesundheitsdaten (Art. 9 DSGVO): nur von Hand";
 const ANLAGE = "Eine Einstellung ist in der App nicht erfasst, bevor ein Mensch sie anlegt";
 const nur = (ablauf, schritt, text, grund) => ({ id: `vw.${ablauf}.${schritt}`, ablauf: A(ablauf), schritt: `verwaltung.${schritt}`, text, entwurf: () => ({}), deckel: 1, deckelGrund: grund });
+
+// ------------------------------------------------------------
+//  V6.reprise (17.12, recadrage de la Chefin : le plafond d'un pas = ce que le code permet). Ces pas ont une porte
+//  d'écriture au repository : ils reçoivent un exécuteur. Le niveau réglé (Regler) reste la prudence ; sans fait ni
+//  proposition, rien ne part.
+//    Pflicht ein/aus           dokumentTypPflichtUmschalten(id, akteur, cible) ; Rückgängig = la cible inverse → ≤ 4
+//    Funktionen setzen         funktionenSetzen(ma, liste, akteur) ; Rückgängig = la liste d'avant (lue avant l'écriture) → ≤ 4
+//    endgültig löschen         dokumentEndgueltigLoeschen / dokumentTypEndgueltigLoeschen : irréversible → ≤ 3 (Ja)
+// ------------------------------------------------------------
+const codes = (v) => txt(v).split(",").map((x) => x.trim()).filter(Boolean);
+const PFLICHT = (ablauf) => ({ id: `vw.${ablauf}.dokumentTypPflichtUmschalten`, ablauf: A(ablauf), schritt: "verwaltung.dokumentTypPflichtUmschalten",
+  text: "Dokumenttyp Pflicht ein/aus", entwurf: (c) => ({ typ: txt(c.typ), pflicht: c.pflicht === true }),
+  ausfuehren: async (e) => { pruefen(await vw.dokumentTypPflichtUmschalten(e.typ, null, e.pflicht === true)); return { typ: e.typ, pflicht: e.pflicht === true }; },
+  rueckgaengig: async (e) => { pruefen(await vw.dokumentTypPflichtUmschalten(e.typ, null, e.pflicht !== true)); } });
+const FUNKTIONEN = (ablauf, text) => ({ id: `vw.${ablauf}.funktionenSetzen`, ablauf: A(ablauf), schritt: "verwaltung.funktionenSetzen", text,
+  entwurf: (c) => ({ ma: txt(c.ma), funktionen: codes(c.funktionen).join(",") }),
+  ausfuehren: async (e) => {
+    const S = (await sGet("state:verwaltung", null)) || {};
+    const vorher = liste((S.maFunktionen || {})[e.ma]).join(",");
+    pruefen(await vw.funktionenSetzen(e.ma, codes(e.funktionen), null));
+    return { ma: e.ma, vorher };
+  },
+  rueckgaengig: async (e, ctx, ergebnis = {}) => { pruefen(await vw.funktionenSetzen(e.ma, codes(ergebnis.vorher), null)); } });
+const UNWIDERRUF_JA = "Unwiderruflich: höchstens nach einem Ja";
+const DOK_PURGE = (ablauf) => ({ id: `vw.${ablauf}.dokumentEndgueltigLoeschen`, ablauf: A(ablauf), schritt: "verwaltung.dokumentEndgueltigLoeschen",
+  text: "Dokument endgültig löschen", entwurf: (c) => ({ dok: txt(c.dok) }), deckel: 3, deckelGrund: UNWIDERRUF_JA,
+  ausfuehren: async (e) => { pruefen(await vw.dokumentEndgueltigLoeschen({ id: e.dok, grund: "Endgültig gelöscht nach Ja (Vorschlag des Zwillings)", akteur: null, drole: drole() })); return { dok: e.dok }; } });
+const TYP_PURGE_REGISTER = { id: "vw.dokumentRegister.dokumentTypEndgueltigLoeschen", ablauf: A("dokumentRegister"), schritt: "verwaltung.dokumentTypEndgueltigLoeschen",
+  text: "Dokumenttyp endgültig löschen", entwurf: (c) => ({ typ: txt(c.typ) }), deckel: 3, deckelGrund: UNWIDERRUF_JA,
+  ausfuehren: async (e) => { pruefen(await vw.dokumentTypEndgueltigLoeschen({ id: e.typ, grund: "Endgültig gelöscht nach Ja (Vorschlag des Zwillings)", akteur: null, drole: drole() })); return { typ: e.typ }; } };
 
 const ANFORDERN = { id: "vw.nachweisAblauf.dokumentAnfordern", ablauf: A("nachweisAblauf"), schritt: "verwaltung.dokumentAnfordern", text: "Ablaufendes Dokument beim Mitarbeiter anfordern",
   entwurf: (c) => ({ ma: c.ma, typ: c.typ, dok: c.dok, stufe: c.stufe }),
@@ -74,20 +102,20 @@ export const VERW_VERWALTUNG_DOK_GESTEN = Object.freeze([
   nur("dokumentRegister", "standardTypenSicherstellen", "Standard-Dokumenttypen sicherstellen", SELBST),
   nur("dokumentRegister", "dokumentTypenDublettenZusammenfuehren", "Doppelte Dokumenttypen zusammenführen", SELBST),
   nur("dokumentRegister", "dokumentTypSpeichern", "Dokumenttyp anlegen", "Den Namen eines Typs gibt ein Mensch"),
-  nur("dokumentRegister", "dokumentTypPflichtUmschalten", "Dokumenttyp Pflicht ein/aus", PLAN),
-  nur("dokumentRegister", "plansperreZelleSetzen", "Plansperre setzen", PLAN),
+  PFLICHT("dokumentRegister"),
+  nur("dokumentRegister", "plansperreZelleSetzen", "Plansperre setzen", "Die neue Zeile der Sperrmatrix rechnet nur die Ansicht (PlansperreJeFunktion), kein Schreibweg ohne sie"),
   nur("dokumentRegister", "dokumentTypLoeschen", "Dokumenttyp löschen", "Wie im Ablauf „Dokumenttypen“ (ein Fall, ein Vorgang)"),
   nur("dokumentRegister", "dokumentTypWiederherstellen", "Dokumenttyp wiederherstellen", MOTIF),
-  nur("dokumentRegister", "dokumentTypEndgueltigLoeschen", "Dokumenttyp endgültig löschen", "Wie im Ablauf „Dokumenttypen“ (ein Fall, ein Vorgang)"),
+  TYP_PURGE_REGISTER,
   // personalakteDokument (5)
   nur("personalakteDokument", "personalakteTrennen", "Sensible Daten in die Personalakte verschieben", SELBST),
   nur("personalakteDokument", "dokumentSpeichern", "Dokument erfassen", DATEN),
   nur("personalakteDokument", "dokumentLoeschen", "Dokument aus der Akte entfernen", "Wie im Ablauf „Nachweis-Ablauf“ (ein Fall, ein Vorgang)"),
   nur("personalakteDokument", "dokumentWiederherstellen", "Dokument wiederherstellen", MOTIF),
-  nur("personalakteDokument", "dokumentEndgueltigLoeschen", "Dokument endgültig löschen", UNWIDERRUF),
+  DOK_PURGE("personalakteDokument"),
   // funktionenZuordnen (3)
   nur("funktionenZuordnen", "funktionenBestaetigen", "Vorgeschlagene Funktion bestätigen", "Die Vorschläge rechnet nur die Funktionsliste der Ansicht"),
-  nur("funktionenZuordnen", "funktionenSetzen", "Funktionen setzen", "Die Funktionen setzt ein Mensch"),
+  FUNKTIONEN("funktionenZuordnen", "Funktionen setzen"),
   nur("funktionenZuordnen", "funktionenZuruecknehmen", "Funktion zurücknehmen", MOTIF),
   // austrittDokumente (1)
   nur("austrittDokumente", "austrittDokumenteNachholen", "Dokumente nach dem Austritt nachholen", "Teil der menschlichen Geste „Entfernen“"),
@@ -95,7 +123,7 @@ export const VERW_VERWALTUNG_DOK_GESTEN = Object.freeze([
   nur("neueinstellung", "mitarbeiterFicheAnlegen", "Neuen Mitarbeiter anlegen", ANLAGE),
   nur("neueinstellung", "mitarbeiterAnlegen", "Mitarbeiter mit fester Kennung anlegen", ANLAGE),
   nur("neueinstellung", "urlaubAnspruchAusFiche", "Urlaubsanspruch aus der Fiche übernehmen", SELBST),
-  nur("neueinstellung", "funktionenSetzen", "Funktionen eines neuen Mitarbeiters setzen", "Die Funktionen setzt ein Mensch"),
+  FUNKTIONEN("neueinstellung", "Funktionen eines neuen Mitarbeiters setzen"),
   nur("neueinstellung", "nachweisUebernehmen", "Nachweis eines neuen Mitarbeiters übernehmen", DATEN),
   nur("neueinstellung", "dokumentSpeichern", "Dokument eines neuen Mitarbeiters erfassen", DATEN),
   nur("neueinstellung", "dokumentPruefen", "Dokument eines neuen Mitarbeiters kontrollieren", "Wie im Ablauf „Nachweis-Ablauf“ (ein Fall, ein Vorgang)"),
@@ -104,7 +132,7 @@ export const VERW_VERWALTUNG_DOK_GESTEN = Object.freeze([
   nur("dokumentTypen", "dokumentTypenDublettenZusammenfuehren", "Doppelte Dokumenttypen zusammenführen", SELBST),
   nur("dokumentTypen", "personalakteTrennen", "Sensible Daten in die Personalakte verschieben", SELBST),
   nur("dokumentTypen", "dokumentTypSpeichern", "Dokumenttyp anlegen oder ändern", "Den Namen eines Typs gibt ein Mensch"),
-  nur("dokumentTypen", "dokumentTypPflichtUmschalten", "Dokumenttyp Pflicht ein/aus", PLAN),
+  PFLICHT("dokumentTypen"),
   TYP_LOESCHEN,
   nur("dokumentTypen", "dokumentTypWiederherstellen", "Dokumenttyp wiederherstellen", MOTIF),
   TYP_PURGE,
@@ -117,7 +145,7 @@ export const VERW_VERWALTUNG_DOK_GESTEN = Object.freeze([
   nur("nachweisAblauf", "medizinischOeffnen", "Medizinisches Dokument öffnen", ART9),
   LOESCHEN,
   nur("nachweisAblauf", "dokumentWiederherstellen", "Dokument wiederherstellen", MOTIF),
-  nur("nachweisAblauf", "dokumentEndgueltigLoeschen", "Dokument endgültig löschen", UNWIDERRUF),
+  DOK_PURGE("nachweisAblauf"),
 ]);
 
 export const VERW_VERWALTUNG_DOK_AUSLOESER = Object.freeze([

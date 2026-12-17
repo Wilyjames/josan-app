@@ -46,16 +46,18 @@ beforeEach(() => { R.stamm = null; R.vw = { maFunktionen: {} }; _bancLaufLeeren(
 afterEach(() => { vi.useRealTimers(); karte([]); vernetzungLeserKarteSetzen(null); wirkungKarteSetzen(null); autopilotLeserSetzen(null); autopilotStufenSetzen(null); });
 
 describe("V6.verw.2b–2c · ① gestes et plafonds", () => {
-  it("29 gestes sur 18 Abläufe, 3 déclencheurs ; aucun exécuteur ; 26 à 1, 3 à 2", async () => {
+  it("29 gestes sur 18 Abläufe, 3 déclencheurs ; V6.reprise : 4 exécuteurs (droits, ArbZG, Regelung) à 4 ; 22 à 1, 3 à 2", async () => {
     karte(ALLE); await wirkungLaden();
     expect(VERW_STAMM_GESTEN.length).toBe(29);
     expect(new Set(VERW_STAMM_GESTEN.map((g) => g.ablauf)).size).toBe(18);
-    expect(VERW_STAMM_GESTEN.every((g) => !g.ausfuehren)).toBe(true);
+    expect(VERW_STAMM_GESTEN.filter((g) => g.ausfuehren).map((g) => g.id).sort()).toEqual(["re.jeKonto", "re.module", "st.arbzg", "st.regelung"]);
     expect(ausloeserAlle().filter((a) => VERW_STAMM_AUSLOESER.some((b) => b.id === a.id)).length).toBe(3);
     const d = VERW_STAMM_GESTEN.map((g) => gesteDeckel(gesteVon(g.id), {}));
-    expect([d.filter((x) => x === 1).length, d.filter((x) => x === 2).length]).toEqual([26, 3]);
-    expect(gesteGrenzeText(gesteVon("re.jeKonto"))).toBe("Rechte ändert nur ein Mensch: höchstens Stufe 1");
-    expect(gesteGrenzeText(gesteVon("st.entfernen"))).toBe("Entfernen ist unwiderruflich und berührt die Lohnmonate: höchstens Stufe 2");
+    expect([d.filter((x) => x === 1).length, d.filter((x) => x === 2).length]).toEqual([22, 3]);
+    expect(d.filter((x) => x === 4).length).toBe(4);
+    expect(gesteDeckel(gesteVon("re.jeKonto"))).toBe(4);
+    expect(gesteGrenzeText(gesteVon("st.parameter"))).toBe("Wird in der Stammdaten-Fiche des offenen Fensters gespeichert (setStammdaten, App.jsx): kein Schreibweg außerhalb: höchstens Stufe 1");
+    expect(gesteGrenzeText(gesteVon("st.entfernen"))).toBe("Entfernen läuft in der Stammdaten-Fiche des offenen Fensters (App.jsx): ein Vorschlag, kein Schreibweg außerhalb: höchstens Stufe 2");   // V6.reprise : raison technique
   });
 });
 

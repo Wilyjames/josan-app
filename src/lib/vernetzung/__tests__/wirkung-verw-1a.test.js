@@ -85,7 +85,7 @@ describe("V6.verw.1a · ② gestes et plafonds", () => {
     expect([d("nk.massnahme", { vorlage: "A", vorlageMassnahme: "M" }), d("nk.massnahme", {})]).toEqual([4, 2]);
     expect([d("nk.erfassen", {}), d("nk.erklaerung", {}), d("nk.melden", {})]).toEqual([1, 1, 1]);
     expect(gesteGrenzeText(gesteVon("nk.erklaerung"))).toBe("Die Erklärung ist die Aussage des Mitarbeiters: höchstens Stufe 1");
-    expect(gesteGrenzeText(gesteVon("nk.ursache"))).toBe("Kein Ausführer: höchstens Stufe 2 (Vorschlag)");
+    expect(gesteGrenzeText(gesteVon("nk.ursache"))).toBe("Die Ursache kennt nur ein Mensch: ein Vorschlag, kein Schreibweg ohne ihren Text: höchstens Stufe 2");   // V6.reprise : raison dite
     for (const g of VERW_GESTEN) expect(/[a-zäöüß]/.test(g.text) && !/[ée]s?\b(le|la|du)\b/.test(g.text)).toBe(true);
   });
   it("plusWerktage saute le dimanche (Werktag légal)", () => {

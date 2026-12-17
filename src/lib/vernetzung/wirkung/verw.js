@@ -76,11 +76,11 @@ export const VERW_GESTEN = Object.freeze([
     deckelFuer: (c) => (c.schwere ? 3 : 2),
     ausfuehren: async (e) => { pruefen(await repo.bewerten({ id: e.id, schwere: e.schwere, wesentlich: e.wesentlich, begruendung: `Wie der frühere Fall ${e.vorlage} (Vorschlag des Zwillings)` })); return { id: e.id }; } },
   { id: "nk.ursache", ablauf: "D4.audit.nkBewertungQm", schritt: "audit.nkUrsacheFesthalten", text: "Ursachen der Abweichung festhalten",
-    entwurf: (c) => ({ id: c.id, erklaerungen: c.erklaerungen || 0 }) },
+    entwurf: (c) => ({ id: c.id, erklaerungen: c.erklaerungen || 0 }), deckel: 2, deckelGrund: "Die Ursache kennt nur ein Mensch: ein Vorschlag, kein Schreibweg ohne ihren Text" },
   { id: "nk.erklaerung", ablauf: "D4.audit.nkErklaerungMa", schritt: "audit.nkErklaerungAbgeben", text: "Erklärung zur Abweichung abgeben",
     entwurf: (c) => ({ id: c.id || null }), deckel: 1, deckelGrund: "Die Erklärung ist die Aussage des Mitarbeiters" },
   { id: "nk.sofortmassnahme", ablauf: "D4.audit.nkMassnahmeEinsatz", schritt: "audit.nkSofortmassnahme", text: "Sofortmaßnahme festhalten",
-    entwurf: (c) => ({ id: c.id, schwere: c.schwere || null }) },
+    entwurf: (c) => ({ id: c.id, schwere: c.schwere || null }), deckel: 2, deckelGrund: "Die Sofortmaßnahme vor Ort kennt nur ein Mensch: ein Vorschlag" },
   { id: "nk.massnahme", ablauf: "D4.audit.nkMassnahmeEinsatz", schritt: "audit.nkMassnahmeHinzufuegen", text: "Maßnahme wie beim früheren Fall anlegen",
     entwurf: (c) => ({ id: c.id, vorlage: c.vorlage || null, vorlageMassnahme: c.vorlageMassnahme || null, frist: c.frist || null }),
     deckelFuer: (c) => (c.vorlage && c.vorlageMassnahme ? 4 : 2),
@@ -94,11 +94,11 @@ export const VERW_GESTEN = Object.freeze([
     },
     rueckgaengig: async (e, ctx, erg) => { if (!erg || !erg.massnahmeId) throw new Error("ohne_massnahme"); pruefen(await repo.massnahmeZurueckziehen({ id: e.id, massnahmeId: erg.massnahmeId, grund: "Rückgängig: vom Zwilling angelegte Maßnahme zurückgezogen" })); } },
   { id: "nk.korrektur", ablauf: "D4.audit.nkMassnahmeEinsatz", schritt: "audit.nkKorrekturMelden", text: "Erledigte Korrektur melden (Frist überschritten)",
-    entwurf: (c) => ({ id: c.id, massnahme: c.massnahme, frist: c.frist }) },
+    entwurf: (c) => ({ id: c.id, massnahme: c.massnahme, frist: c.frist }), deckel: 2, deckelGrund: "Ob die Korrektur erledigt ist, stellt nur ein Mensch fest: ein Vorschlag" },
   { id: "nk.melden", ablauf: "D4.audit.nkMeldungMitarbeiter", schritt: "audit.nkMelden", text: "Abweichung vom Mitarbeiter melden",
     entwurf: () => ({}), deckel: 1, deckelGrund: "Eine Meldung ist ein Akt des Mitarbeiters" },
   { id: "nk.wirksamkeit", ablauf: "D4.audit.nkWirksamkeitQm", schritt: "audit.nkWirksamkeitPruefen", text: "Wirksamkeit der Maßnahmen prüfen",
-    entwurf: (c) => ({ id: c.id }) },
+    entwurf: (c) => ({ id: c.id }), deckel: 2, deckelGrund: "Den Nachweis der Wirksamkeit bringt nur ein Mensch: ein Vorschlag" },
 ]);
 
 /** Les déclencheurs : la reconnaissance du module, un fait = un dossier (clé stable par état). */

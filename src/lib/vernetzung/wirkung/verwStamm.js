@@ -29,17 +29,59 @@ import { ficheLuecken, ficheAktiv } from "../../../modules/stammdaten/ficheLueck
 import { maOhneVertrag } from "../../planung/vertragsKontingent.js";
 import { verwaltungRepository } from "../../../modules/verwaltung/repository.js";
 import { berlinTag } from "../../dates.js";
+import { rechteSetzen, jeKontoGeben, jeKontoBeenden } from "../../rechte.js";   // V6.reprise
+import { frischLesen as pnvLesen, regelungSetzen as pnvSetzen } from "../../../modules/stammdaten/planungNachVertragQuellen.js";   // V6.reprise
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 function einmal(cache, k, f) { if (!cache.has(k)) cache.set(k, f().catch(() => null)); return cache.get(k); }
 const stamm = (cache) => einmal(cache, "stamm", () => sGet("app:stammdaten", null));
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const nur = (id, ablauf, schritt, text, grund) => ({ id, ablauf, schritt, text, entwurf: () => ({}), deckel: 1, deckelGrund: grund });
-const MENSCH = "Diese Einstellung entscheidet ein Mensch";
 const PLAN = "Braucht den Wochenplan, der nur im offenen Fenster liegt";
-const LOHN = "Lohn: folgt nach der Entscheidung der Chefin (Lohn-Domäne)";
 const KONTEN = "Konten liest nur die Konten-Prüfung mit Admin-Zugang";
 const S = (x) => `D4.stammdaten.${x}`;
+
+// ------------------------------------------------------------
+//  V6.reprise (17.12, recadrage : le plafond d'un pas = ce que le code permet ; la prudence = le niveau réglé).
+//    re.module   rechte_setzen (rechte.js#rechteSetzen), UNE case { profil, droit, an } ; Rückgängig = la case inverse → ≤ 4
+//    re.jeKonto  rechte_je_konto_geben ; Rückgängig = rechte_je_konto_beenden → ≤ 4
+//    st.arbzg    arbzg_regelung_setzen(p_an) (relu juste avant, comme l'écran) ; Rückgängig = l'état d'avant → ≤ 4
+//    st.regelung vertrag_kontingent_regelung_setzen (UNE clé : sperre « an »/« aus », toleranz, basis) ; Rückgängig = la valeur
+//                d'avant, relue juste avant → ≤ 4
+//  Restent à 1, raison TECHNIQUE dite : ce que la fiche Stammdaten tient (paramètres, Bundesland, Entfernen et ses
+//  suites, Lohn-Meldung) s'écrit par l'état de la fenêtre (setStammdaten, App.jsx) — aucun chemin d'écriture hors d'elle.
+// ------------------------------------------------------------
+async function sb() { const { supabase } = await import("../../../supabase.js"); return supabase; }
+async function arbzgLesen() { const { leseReadFrom } = await import("../../../data/backendFlag.js"); const k = await leseReadFrom(); return !!(k && k["planung:arbzg_streng"] === "an"); }
+async function arbzgSetzen(an) {
+  const { data, error } = await (await sb()).rpc("arbzg_regelung_setzen", { p_an: !!an });
+  if (error) throw new Error(error.message || String(error));
+  return !!(data && data.nachher === "an");
+}
+const FENSTER = "Wird in der Stammdaten-Fiche des offenen Fensters gespeichert (setStammdaten, App.jsx): kein Schreibweg außerhalb";
+const PNV_FELDER = Object.freeze(["sperre", "toleranz", "basis"]);
+const pnvWert = (feld, v) => (feld === "sperre" ? (v === true || v === "an" ? "an" : "aus") : v == null ? null : String(v));
+const REGELUNG = { id: "st.regelung", ablauf: S("planungNachVertrag"), schritt: "stammdaten.kontingentRegelungSetzen", text: "Regelung „Planung nach Vertrag“ setzen",
+  entwurf: (c) => ({ feld: PNV_FELDER.includes(c.feld) ? c.feld : "", wert: c.wert == null ? null : String(c.wert) }),
+  ausfuehren: async (e) => {
+    if (!PNV_FELDER.includes(e.feld)) throw new Error("Unbekannte Einstellung");
+    const vorher = pnvWert(e.feld, ((await pnvLesen()) || {})[e.feld]);
+    await pnvSetzen(e.feld, pnvWert(e.feld, e.wert));
+    return { feld: e.feld, vorher };
+  },
+  rueckgaengig: async (e, ctx, ergebnis = {}) => { if (PNV_FELDER.includes(ergebnis.feld)) await pnvSetzen(ergebnis.feld, ergebnis.vorher); } };
+const RECHTE_MODUL = { id: "re.module", ablauf: "D4.rechte.rollenRechte", schritt: "rechte.moduleJeProfilSpeichern", text: "Module je Profil speichern",
+  entwurf: (c) => ({ drole: txt(c.drole), recht: txt(c.recht), an: c.an === true }),
+  ausfuehren: async (e) => { await rechteSetzen(await sb(), [{ drole: e.drole, recht: e.recht, an: e.an === true }]); return { drole: e.drole, recht: e.recht, an: e.an === true }; },
+  rueckgaengig: async (e) => { await rechteSetzen(await sb(), [{ drole: e.drole, recht: e.recht, an: e.an !== true }]); } };
+const RECHTE_KONTO = { id: "re.jeKonto", ablauf: "D4.rechte.jeKonto", schritt: "rechte.jeKontoGeben", text: "Recht für die Vertretung geben",
+  entwurf: (c) => ({ konto: txt(c.konto), recht: txt(c.recht), bis: txt(c.bis) || null }),
+  ausfuehren: async (e) => { await jeKontoGeben(await sb(), { konto: e.konto, recht: e.recht, bis: e.bis || null, grund: "Vertretung (Vorschlag des Zwillings)" }); return { konto: e.konto, recht: e.recht }; },
+  rueckgaengig: async (e) => { await jeKontoBeenden(await sb(), { konto: e.konto, recht: e.recht }); } };
+const ARBZG = { id: "st.arbzg", ablauf: S("arbzgRegelung"), schritt: "stammdaten.arbzgRegelungSchalten", text: "ArbZG-Prüfung umschalten",
+  entwurf: (c) => ({ an: c.an === true }),
+  ausfuehren: async (e) => { const vorher = await arbzgLesen(); const nachher = vorher === (e.an === true) ? vorher : await arbzgSetzen(e.an === true); return { vorher, nachher }; },
+  rueckgaengig: async (e, ctx, ergebnis = {}) => { if (typeof ergebnis.vorher === "boolean" && ergebnis.vorher !== ergebnis.nachher) await arbzgSetzen(ergebnis.vorher); } };
 
 export const VERW_STAMM_GESTEN = Object.freeze([
   // 2b
@@ -47,8 +89,8 @@ export const VERW_STAMM_GESTEN = Object.freeze([
   nur("pk.endgueltig", "D4.papierkorb.endgueltig", "papierkorb.endgueltigLoeschen", "Eintrag endgültig löschen", "Nach 30 Tagen räumt schon der tägliche Lauf des Servers"),
   nur("rg.annehmen", "D4.rueckgaengig.archivRueckgaengig", "rueckgaengig.angebotAnnehmen", "Rückgängig-Angebot annehmen", "Rückgängig ist eine menschliche Wahl"),
   nur("pf.melden", "D4.pflichten.deckung", "pflichten.deckungMelden", "Fehlenden Nachweis beim Mitarbeiter anfordern", "Die Deckung rechnet nur die geöffnete Mitarbeiter-Akte"),
-  nur("re.module", "D4.rechte.rollenRechte", "rechte.moduleJeProfilSpeichern", "Module je Profil speichern", "Rechte ändert nur ein Mensch"),
-  nur("re.jeKonto", "D4.rechte.jeKonto", "rechte.jeKontoGeben", "Recht für die Vertretung geben", "Rechte ändert nur ein Mensch"),
+  RECHTE_MODUL,
+  RECHTE_KONTO,
   nur("demo.an", "D4.demo.globaleDemo", "demo.globaleDemoEinschalten", "Vorführmodus einschalten", "Kein Vorführtermin ist gespeichert"),
   nur("demo.aus", "D4.demo.globaleDemo", "demo.globaleDemoAusschalten", "Vorführmodus ausschalten", "Kein Vorführtermin ist gespeichert"),
   nur("demo.reset", "D4.demo.werksReset", "demo.werksReset", "Auf Werkszustand zurücksetzen", "Die Inbetriebnahme entscheidet nur ein Mensch"),
@@ -61,18 +103,18 @@ export const VERW_STAMM_GESTEN = Object.freeze([
   nur("st.kontoVerknuepfen", S("kontenPruefen"), "stammdaten.kontoAkteVerknuepfen", "Konto mit der Akte verknüpfen", KONTEN),
   nur("st.kontoUmhaengen", S("kontenPflegen"), "stammdaten.kontoUmhaengen", "Konto an die richtige Akte hängen", KONTEN),
   { id: "st.entfernen", ablauf: S("austritt"), schritt: "stammdaten.mitarbeiterEntfernen", text: "Ausgetretenen Mitarbeiter entfernen",
-    entwurf: (c) => ({ ma: c.ma, austritt: c.austritt }), deckel: 2, deckelGrund: "Entfernen ist unwiderruflich und berührt die Lohnmonate" },
-  nur("st.planLeeren", S("austritt"), "stammdaten.austrittPlanLeeren", "Schichten nach dem Austritt freigeben", "Teil der menschlichen Geste „Entfernen“"),
-  nur("st.kaskade", S("austritt"), "stammdaten.austrittKaskade", "Dokumente nach dem Austritt archivieren", "Teil der menschlichen Geste „Entfernen“"),
-  nur("st.lohnMelden", S("austritt"), "stammdaten.austrittLohnMelden", "Austritt an den Lohn melden", LOHN),
+    entwurf: (c) => ({ ma: c.ma, austritt: c.austritt }), deckel: 2, deckelGrund: "Entfernen läuft in der Stammdaten-Fiche des offenen Fensters (App.jsx): ein Vorschlag, kein Schreibweg außerhalb" },
+  nur("st.planLeeren", S("austritt"), "stammdaten.austrittPlanLeeren", "Schichten nach dem Austritt freigeben", "Teil der Geste „Entfernen“, die in der Stammdaten-Fiche des offenen Fensters läuft (App.jsx)"),
+  nur("st.kaskade", S("austritt"), "stammdaten.austrittKaskade", "Dokumente nach dem Austritt archivieren", "Teil der Geste „Entfernen“, die in der Stammdaten-Fiche des offenen Fensters läuft (App.jsx)"),
+  nur("st.lohnMelden", S("austritt"), "stammdaten.austrittLohnMelden", "Austritt an den Lohn melden", "Teil der Geste „Entfernen“, die in der Stammdaten-Fiche des offenen Fensters läuft (App.jsx); kein eigener Lohn-Schreibweg"),
   nur("st.funktionKatalog", S("funktionsKatalog"), "stammdaten.funktionKatalogPflegen", "Unbekanntes Funktionskürzel anlegen", PLAN),
-  nur("st.arbzg", S("arbzgRegelung"), "stammdaten.arbzgRegelungSchalten", "ArbZG-Prüfung umschalten", MENSCH),
-  nur("st.parameter", S("parameter"), "stammdaten.parameterSetzen", "Parameter setzen", MENSCH),
+  ARBZG,
+  nur("st.parameter", S("parameter"), "stammdaten.parameterSetzen", "Parameter setzen", FENSTER),
   nur("st.adresse", S("baustellenAdressen"), "stammdaten.baustelleAdresseSchreiben", "Adresse einer Baustelle eintragen", PLAN),
   nur("st.koordinaten", S("baustellenAdressen"), "stammdaten.baustelleKoordinatenPruefen", "Adresse einer Baustelle prüfen (Koordinaten)", "Die Prüfung der Adresse läuft nur aus der Ansicht"),
-  nur("st.bundesland", S("baustellenAdressen"), "stammdaten.baustelleBundeslandSetzen", "Bundesland einer Baustelle setzen", LOHN),
+  nur("st.bundesland", S("baustellenAdressen"), "stammdaten.baustelleBundeslandSetzen", "Bundesland einer Baustelle setzen", FENSTER),
   nur("st.baustelleArchiv", S("baustelleArchivieren"), "stammdaten.baustelleArchivieren", "Baustelle ohne künftige Einsätze archivieren", PLAN),
-  nur("st.regelung", S("planungNachVertrag"), "stammdaten.kontingentRegelungSetzen", "Regelung „Planung nach Vertrag“ setzen", MENSCH),
+  REGELUNG,
   { id: "st.wochenkontingent", ablauf: S("planungNachVertrag"), schritt: "stammdaten.wochenkontingentSetzen", text: "Wochenkontingent für Mitarbeiter ohne Vertrag setzen",
     entwurf: (c) => ({ ma: c.ma }), deckel: 2, deckelGrund: "Den Wert kennt nur ein Mensch" },
   nur("st.freigeben", S("planungNachVertrag"), "stammdaten.kontingentFreigeben", "Überschreitung des Kontingents freigeben", PLAN),

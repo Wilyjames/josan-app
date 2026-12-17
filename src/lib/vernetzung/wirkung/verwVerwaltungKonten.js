@@ -17,6 +17,8 @@ import { verwaltungRepository as vw } from "../../../modules/verwaltung/reposito
 import { psaUnterMindest } from "../../../modules/verwaltung/logic.js";
 import { ausgabenLesen } from "../../../modules/verwaltung/psaAusgabe.js";
 import { psaStornoAn, zurueckOffen } from "../../../modules/verwaltung/psaAusgabeBestand.js";
+import { einheitUmstellen } from "../../../modules/verwaltung/urlaubEinheitSchreiben.js";   // V6.reprise
+import { sGet } from "../../storage.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v : []);
@@ -34,6 +36,25 @@ const VEREINBARUNG = "Eine schriftliche Vereinbarung kennt nur ein Mensch";
 const PHYSISCH = "Eine Übergabe oder Lieferung stellt nur ein Mensch vor Ort fest";
 const nur = (ablauf, schritt, text, grund) => ({ id: `vw.${ablauf}.${schritt}`, ablauf: A(ablauf), schritt: `verwaltung.${schritt}`, text, entwurf: () => ({}), deckel: 1, deckelGrund: grund });
 
+// V6.reprise (17.12, recadrage : le plafond d'un pas = ce que le code permet) :
+//   schulungSpeichern  porte du repository ; brouillon à plat (Thema, von, bis, Kosten, Ort, Mitarbeiter) ; Rückgängig =
+//                      schulungLoeschen de la Schulung créée → ≤ 4. L'argent (Kosten) ne bloque plus : c'est le niveau réglé.
+//   urlaubEinheitUmstellen  einheitUmstellen(liste des fiches) : tous les comptes d'un coup, sans porte inverse → ≤ 3 (Ja)
+const SCHULUNG = { id: "vw.schulung.schulungSpeichern", ablauf: A("schulung"), schritt: "verwaltung.schulungSpeichern", text: "Schulung anlegen",
+  entwurf: (c) => ({ ma: txt(c.ma) || null, thema: txt(c.thema), von: txt(c.von) || null, bis: txt(c.bis) || null,
+    kosten: Number.isFinite(+c.kosten) ? +c.kosten : 0, ort: txt(c.ort) || null }),
+  ausfuehren: async (e) => {
+    const r = await vw.schulungSpeichern({ mitarbeiterId: e.ma, thema: e.thema, von: e.von, bis: e.bis, kosten: e.kosten, ort: e.ort });
+    return { id: txt(r && r.id) };
+  },
+  rueckgaengig: async (e, ctx, ergebnis = {}) => { if (txt(ergebnis.id)) await vw.schulungLoeschen(ergebnis.id, { grund: "Rückgängig: vom Zwilling angelegte Schulung zurückgenommen", akteur: null }); } };
+const EINHEIT = { id: "vw.urlaubKonto.urlaubEinheitUmstellen", ablauf: A("urlaubKonto"), schritt: "verwaltung.urlaubEinheitUmstellen",
+  text: "Urlaubskonten auf Personentage umstellen", entwurf: () => ({}), deckel: 3, deckelGrund: "Ändert alle Urlaubskonten auf einmal, ohne Rückweg: höchstens nach einem Ja",
+  ausfuehren: async () => {
+    const sd = (await sGet("app:stammdaten", null)) || {};
+    const r = await einheitUmstellen({ mitarbeiter: liste(sd.mitarbeiter), akteur: null });
+    return { geschrieben: Number((r && r.geschrieben) || 0), grund: txt(r && r.grund) };
+  } };
 const BESTELLEN = { id: "vw.psaBestand.psaBestellungSpeichern", ablauf: A("psaBestand"), schritt: "verwaltung.psaBestellungSpeichern", text: "PSA unter Mindestbestand nachbestellen (Bestellung „offen“)",
   entwurf: (c) => ({ artikel: c.artikel, menge: c.menge, bestand: c.bestand, mindest: c.mindest, ruf: c.ruf }),
   ausfuehren: async (e) => { const b = await vw.psaBestellungSpeichern({ artikelId: e.artikel, menge: Number(e.menge), status: "offen", clientRequestId: e.ruf,
@@ -48,7 +69,7 @@ const ZURUECK = { id: "vw.psaAusgabe.psaBestandZurueckbuchen", ablauf: A("psaAus
 
 export const VERW_VERWALTUNG_KONTEN_GESTEN = Object.freeze([
   // schulung (4)
-  nur("schulung", "schulungSpeichern", "Schulung anlegen", "Kosten und eine Sperrzeit in der Planung: nur von Hand"),
+  SCHULUNG,
   nur("schulung", "schulungBezahlt", "Schulung als bezahlt markieren", "Eine Zahlung bestätigt nur ein Mensch"),
   nur("schulung", "schulungLoeschen", "Schulung entfernen", MOTIF),
   nur("schulung", "schulungWiederherstellen", "Schulung wiederherstellen", MOTIF),
@@ -59,7 +80,7 @@ export const VERW_VERWALTUNG_KONTEN_GESTEN = Object.freeze([
   nur("urlaubKonto", "urlaubVorlageEntfernen", "Urlaubsvorlage entfernen", MOTIF),
   nur("urlaubKonto", "uebertragVerfallBuchen", "Verfall des Resturlaubs dokumentieren", SELBST),
   nur("urlaubKonto", "uebertragVerfallAufheben", "Verfall des Übertrags aufheben", VEREINBARUNG),
-  nur("urlaubKonto", "urlaubEinheitUmstellen", "Urlaubskonten auf Personentage umstellen", "Ändert alle Urlaubskonten: nur von Hand"),
+  EINHEIT,
   // uebertragVerfall (2)
   nur("uebertragVerfall", "uebertragVerfallBuchen", "Verfall des Resturlaubs dokumentieren", SELBST),
   nur("uebertragVerfall", "uebertragVerfallAufheben", "Verfall des Übertrags aufheben", VEREINBARUNG),

@@ -68,14 +68,14 @@ beforeEach(() => { R.stamm = { mitarbeiter: [] }; R.vw = { dokumentTypen: [], ma
 afterEach(() => { vi.useRealTimers(); karte([]); vernetzungLeserKarteSetzen(null); wirkungKarteSetzen(null); autopilotLeserSetzen(null); autopilotStufenSetzen(null); });
 
 describe("V6.verw.3b · ① gestes et plafonds", () => {
-  it("35 gestes sur 9 Abläufe, ids uniques ; 2 déclencheurs ; 33 à 1, un à 3, un à 4", async () => {
+  it("35 gestes sur 9 Abläufe, ids uniques ; 2 déclencheurs ; V6.reprise : 31 à 1, 2 à 3, 2 à 4", async () => {
     karte(ALLE); await wirkungLaden();
     expect(VERW_VERWALTUNG_KONTEN_GESTEN.length).toBe(35);
     expect(new Set(VERW_VERWALTUNG_KONTEN_GESTEN.map((g) => g.id)).size).toBe(35);
     expect(new Set(VERW_VERWALTUNG_KONTEN_GESTEN.map((g) => g.ablauf)).size).toBe(9);
     expect(ausloeserAlle().filter((a) => VERW_VERWALTUNG_KONTEN_AUSLOESER.some((b) => b.id === a.id)).length).toBe(2);
     const d = VERW_VERWALTUNG_KONTEN_GESTEN.map((g) => gesteDeckel(gesteVon(g.id), {}));
-    expect([1, 3, 4].map((s) => d.filter((x) => x === s).length)).toEqual([33, 1, 1]);
+    expect([1, 3, 4].map((s) => d.filter((x) => x === s).length)).toEqual([31, 2, 2]);   // V6.reprise : Urlaub-Einheit à 3 (sans rückweg), Schulung à 4
     expect(gesteDeckel(gesteVon("vw.psaBestand.psaBestellungSpeichern"), {})).toBe(4);
     expect(gesteGrenzeText(gesteVon("vw.schulung.schulungBezahlt"))).toBe("Eine Zahlung bestätigt nur ein Mensch: höchstens Stufe 1");
     expect(gesteGrenzeText(gesteVon("vw.medizinisch.medDokumentSpeichern"))).toBe("Gesundheitsdaten (Art. 9 DSGVO): nur von Hand: höchstens Stufe 1");

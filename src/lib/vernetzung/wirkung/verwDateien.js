@@ -78,8 +78,8 @@ export const VERW_DATEIEN_GESTEN = Object.freeze([
   nur("dateien.statusEntfernen", A.status, "dateien.statusEntfernen", "Verwaisten Bearbeitungsstand entfernen", "Die Liste aller Dateien wird hier nicht gelesen"),
   { id: "dateien.lnFreigeben", ablauf: A.speicher, schritt: "dateien.lnDateienFreigeben", text: "LN-Dateien einer geprüften Woche freigeben (Speicher)",
     entwurf: (c) => ({ woche: c.woche, dateien: c.dateien }), deckel: 2, deckelGrund: "Endgültiges Löschen geschieht nur in der Speicher-Ansicht" },
-  nur("dateien.alleFreigeben", A.speicher, "dateien.alleUploadsFreigeben", "Alle Uploads freigeben", "Löscht auch Lohnunterlagen: nie durch den Zwilling"),
-  nur("dateien.auFreigeben", A.au, "dateien.auDateienFreigeben", "AU-Dateien freigeben", "AU-Bescheinigungen gehören zu den Lohnunterlagen (folgt mit der Lohn-Domäne)"),
+  nur("dateien.alleFreigeben", A.speicher, "dateien.alleUploadsFreigeben", "Alle Uploads freigeben", "Die Listen (LN, AU, Lohn) rechnet nur die Speicher-Ansicht des offenen Fensters: kein Schreibweg ohne sie"),
+  nur("dateien.auFreigeben", A.au, "dateien.auDateienFreigeben", "AU-Dateien freigeben", "AU-Bescheinigungen sind Gesundheitsdaten (Art. 9 DSGVO): nur von Hand"),
 ]);
 
 export const VERW_DATEIEN_AUSLOESER = Object.freeze([

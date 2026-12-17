@@ -787,3 +787,36 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
 - `ausfuehren.js` : le Melder de V7 (`ablaufEndeMelden`) est importé statiquement. Il n'y a plus aucun import dynamique de la Vernetzung. Clé AUS : rien n'est appelé.
 - Messages de la coordination lus en retard (de 23:56 à 07:05 UTC) : le recadrage (le plafond d'un pas = ce que le code permet) est accepté. V6.reprise passe avant les lots de code V8.
 - **Bancs** : `src/lib/vernetzung`, `vertretung-pglite` et Mein Zwilling, 35 fichiers, 285/285 en UTC et en Europe/Berlin. Build : 138 assets (plus de morceau `wirkung` séparé), `dist/` factice.
+
+## LOT 36 · V6.reprise · verw — le plafond d'un pas = ce que le code permet
+
+- **Base** : avance rapide sur `reprise/pose-1217-f` @ 4ba4e0e177 (ma branche y était déjà contenue).
+- **Règle** (recadrage de la Chefin, 06:05 UTC) : plafond 1 seulement pour une impossibilité technique (état de la fenêtre, App.jsx) ou légale (Art. 9, signature, fait physique). Tout pas qui a une porte d'écriture reçoit un exécuteur jusqu'à 4 avec Rückgängig, sinon 3 avec Ja. La prudence, c'est le niveau réglé du Regler.
+- **verw : 180 gestes ; plafonds avant → après : 1 : 142 → 129 · 2 : 11 → 11 · 3 : 21 → 25 · 4 : 6 → 15.**
+- **Exécuteurs ajoutés, jusqu'à 4, avec Rückgängig** :
+  - `re.module` : `rechte_setzen`, une case ; Rückgängig = la case inverse.
+  - `re.jeKonto` : `rechte_je_konto_geben` ; Rückgängig = `rechte_je_konto_beenden`.
+  - `st.arbzg` : `arbzg_regelung_setzen`, relu juste avant ; Rückgängig = la valeur d'avant.
+  - `st.regelung` : `vertrag_kontingent_regelung_setzen`, une clé ; Rückgängig = la valeur d'avant.
+  - `dokumentTypPflichtUmschalten` (×2) ; Rückgängig = la cible inverse.
+  - `funktionenSetzen` (×2) ; Rückgängig = la liste d'avant, lue avant l'écriture.
+  - `schulungSpeichern` (l'argent n'est plus une raison de plafond) ; Rückgängig = `schulungLoeschen`.
+- **Exécuteurs ajoutés, jusqu'à 3 (Ja), sans rückweg** :
+  - `dokumentEndgueltigLoeschen` (×2) et `dokumentRegister.dokumentTypEndgueltigLoeschen` ;
+  - `urlaubEinheitUmstellen` (tous les comptes d'un coup).
+- **Raisons réécrites, techniques ou légales** :
+  - Stammdaten (paramètres, Bundesland, Sperrregel, Schreibrechte, Vorschau-Horizont, Entfernen et ses suites, Lohn-Meldung) : « Wird in der Stammdaten-Fiche des offenen Fensters gespeichert (setStammdaten, App.jsx) ». J'ai vérifié chacun : `setStammdaten`, `mutiereStammdaten`.
+  - Speicher « alle freigeben » : les listes sont calculées par la vue.
+  - AU-Dateien : Art. 9.
+  - Plansperre : la ligne de la matrice est calculée par `PlansperreJeFunktion`.
+  - Richtigstellung : la valeur juste, seul un humain la connaît.
+  - NK `ursache`, `sofortmassnahme`, `korrektur`, `wirksamkeit` : raison dite (le contenu est humain), niveau 2.
+  - `dc.vorschlaegeAuto` : gouverné par l'écouteur, qui lit le niveau.
+- **Décisions E pour la coordination, avec recommandation** :
+  - `demo.reset` (Werks-Reset : efface tout). Recommandation : plafond 1, le garder comme raison légale ou contractuelle de mise en service.
+  - `rg.annehmen` (accepter un Rückgängig proposé). Recommandation : 3 avec Ja, quand l'offre de toast aura une porte serveur ; aujourd'hui, elle vit dans la fenêtre.
+  - `dc.wiederherstellen` (Datencenter). Recommandation : 3 avec Ja ; aucun fait ne dit qu'une suppression était une erreur.
+- **Bancs** :
+  - `wirkung-verw-reprise.test.js` 6 : chaque porte factice, l'exécution et le Rückgängig, les plafonds 4 et 3, et plus aucune raison de prudence à 1 ou 2.
+  - Bancs verw 1a, 1d, 2bc, 3a, 3b et 3c mis à jour (comptes et raisons).
+  - `src/lib/vernetzung` : 220/220 en UTC et en Europe/Berlin. Build : 139 assets, départ inchangé (aucun code de la Vernetzung dans index ni vendor-start), `dist/` factice.

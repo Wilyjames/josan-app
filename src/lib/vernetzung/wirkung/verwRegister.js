@@ -38,7 +38,7 @@ export const VERW_REGISTER_GESTEN = Object.freeze([
     entwurf: (c) => ({ domaene: c.domaene, neu: c.neu }),
     ausfuehren: async (e) => { const r = await nachfuehrungNachholen(e.domaene); return { domaene: r.domaene, neu: r.neu }; } },
   { id: "dc.vorschlaegeAuto", ablauf: A.nach, schritt: "datencenter.vorschlaegeAuto", text: "Zuordnungsvorschläge für neue Dokumente setzen",
-    entwurf: () => ({}) },
+    entwurf: () => ({}), deckel: 2, deckelGrund: "Läuft im Eintrags-Wächter (registerNachfuehrung.js), der die Stufe selbst liest; die feste Zuordnung ist „Vorschlag bestätigen“" },
   { id: "dc.vorschlagBestaetigen", ablauf: A.klaeren, schritt: "datencenter.vorschlagBestaetigen", text: "Zuordnungsvorschlag bestätigen (zwei Hinweise stimmen überein)",
     entwurf: (c) => ({ zeiger: c.zeiger, hinweise: c.hinweise }),
     ausfuehren: async (e) => { pruefen(await registerRepository.vorschlagBestaetigen(e.zeiger)); return { zeiger: e.zeiger }; },

@@ -25,7 +25,7 @@ describe("V6.verw.3c · ① les sept derniers pas", () => {
     expect(new Set(VERW_VERWALTUNG_REST_GESTEN.map((g) => g.ablauf)).size).toBe(7);
     expect(VERW_VERWALTUNG_REST_AUSLOESER).toEqual([]);
     expect(VERW_VERWALTUNG_REST_GESTEN.every((g) => !g.ausfuehren && gesteDeckel(g, {}) === 1 && g.deckelGrund)).toBe(true);
-    expect(gesteGrenzeText(VERW_VERWALTUNG_REST_GESTEN.find((g) => g.id === "st.schreibrechteSetzen"))).toBe("Rechte ändert nur ein Mensch: höchstens Stufe 1");
+    expect(gesteGrenzeText(VERW_VERWALTUNG_REST_GESTEN.find((g) => g.id === "st.schreibrechteSetzen"))).toBe("Wird in der Stammdaten-Fiche des offenen Fensters gespeichert (setStammdaten, App.jsx): kein Schreibweg außerhalb: höchstens Stufe 1");   // V6.reprise
   });
 });
 

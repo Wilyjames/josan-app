@@ -78,7 +78,7 @@ describe("V6.verw.1d · ① gestes et plafonds", () => {
       "dateien.tankbelegHochladen": 1, "dateien.tankbelegEntfernen": 3, "dateien.fotoHinzufuegen": 1, "dateien.fotoVerschieben": 1,
       "dateien.fotoLoeschen": 3, "dateien.fotoWiederherstellen": 1, "dateien.statusSetzen": 1, "dateien.statusEntfernen": 1,
       "dateien.lnFreigeben": 2, "dateien.alleFreigeben": 1, "dateien.auFreigeben": 1 });
-    expect(gesteGrenzeText(gesteVon("dateien.alleFreigeben"))).toBe("Löscht auch Lohnunterlagen: nie durch den Zwilling: höchstens Stufe 1");
+    expect(gesteGrenzeText(gesteVon("dateien.alleFreigeben"))).toBe("Die Listen (LN, AU, Lohn) rechnet nur die Speicher-Ansicht des offenen Fensters: kein Schreibweg ohne sie: höchstens Stufe 1");   // V6.reprise
     expect(gesteGrenzeText(gesteVon("dateien.fotoLoeschen"))).toBe("Ein Foto ist ein Nachweis: höchstens Stufe 3");
   });
 });
