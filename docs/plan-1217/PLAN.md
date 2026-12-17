@@ -98,7 +98,11 @@ Ce fichier est mis à jour par la coordination à chaque lot (colonne « Fait »
 | Lot | SHA (vérifié ls-remote) | Note |
 |---|---|---|
 | K1 | pose-1216-e 03b1782844 | Planspiel 05e4f300d8 puis d10f0d354b fusionnés ; ablaeufeV2_1216.gen.json régénéré ; build 140, 0 hôte |
-| K2 staging | — | 110000, 110100, 110200, 300000 (+ cron), 400000–400200 appliqués ; 13 clés AN sur staging |
+| K1 PROD | front 03b1782844 (index-grLGgJFj, version 0c7d1379) | posé 17.12 01:18 Berlin après sécurité 8/8 sur la pose fusionnée |
+| K2 | staging puis PROD | 110000, 110100, 110200, 300000 (+ cron), 400000–400200 appliqués ; 13 clés AN (staging et prod) |
+| K3 | — | rien à poser : maillons 4–7 sans mesure réelle (faux 0 devenus « nicht gemessen ») ; à refaire quand une semaine est mesurée |
+| A2 | 951f18e21b | Soll dans la ville, clé planspiel:soll_gesten_1217 AUS — prochaine pose |
+| B5 (V1) | fc2b2ee7d8 | lecteur unique du niveau, migration 20261217120000 écrite — prochaine pose |
 | K4 | recup-historique-1217 b2c1fb1b57 | FIX-VITESSE, FIX-COHÉRENCE, T-A, T-B extraits |
 | A1 | d10f0d354b | VERT : Planspiel 32/32, sécurité 8/8, O11, UTC + Berlin |
 | B1 | 4591c1f11b | D2 fini ; correction : fall_dossier N'EST PAS périmé |
