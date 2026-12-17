@@ -6,7 +6,7 @@
 //   · relance du planning   → dernière relance datée, réponse reçue ou attendue, prochaine échéance (autopilot planung) ;
 //   · échange de vacation   → « akzeptiert · einzutragen » jusqu'à la relecture du plan (autopilotPlanung/tauschAuto.js:21-34) ;
 //   · covoiturage           → analyse nicht gestartet / Vorschlag / Besatzung bestätigt / gefahren ; tout changement d'équipe,
-//                             conducteur, véhicule, horaires ou places invalide (autopilotRessourcen/planer.js:35-52, haende.js:12-30) ;
+//                             conducteur, véhicule, horaires ou places invalide (autopilotRessourcen/planer.js:31-51, haende.js:12-30) ;
 //   · Lexoffice             → autorisation humaine du transfert ; aucune transmission depuis une simulation (tore.js).
 //  PUR : aucun import de l'app.
 // ============================================================

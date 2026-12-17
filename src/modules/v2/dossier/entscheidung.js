@@ -4,8 +4,8 @@
 //  une opération reçue deux fois ne produit pas deux effets), 17.1 (« prévoir dès L1 les identifiants de décision et la trace »).
 //  · MODÈLES PURS + MACHINE D'ÉTATS + IDENTIFIANTS STABLES. AUCUNE écriture, aucune table, aucun appel de porte :
 //    chaque fonction rend un NOUVEL objet gelé ; l'appelant (L7, plus tard) décidera de passer par la porte habituelle.
-//  · La clé d'opération suit la forme déterministe des gestes Autopilot existants (autopilotRessourcen/planer.js:12 `sicher`,
-//    :37 « res:fg:analyse:<baustelle>:<tag> », utilisée comme clientRequestId) : « v2:<entscheidung>:<schritt> ».
+//  · La clé d'opération suit la forme déterministe des gestes Autopilot existants (autopilotRessourcen/planer.js:13 `sicher`,
+//    :43 « res:fg:analyse:<baustelle>:<tag> », utilisée comme clientRequestId) : « v2:<entscheidung>:<schritt> ».
 //  · Garde-fous du CONTRAT §0 : aucune opération sur la paie (domaine lohn/paie refusé) ; geld et Lexoffice : jamais
 //    automatiques (art forcée « zustimmungspflichtig », `nurMensch: true`) ; fournisseurs externes : demande humaine puis
 //    attente de confirmation (`extern: true` → « zustimmungspflichtig »).

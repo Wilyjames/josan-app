@@ -34,11 +34,11 @@ const RES_MODULE = new Set(["fuhrpark", "material", "unterkunft", "fahrgemeinsch
 export const WEITERE_GESTEN = Object.freeze({
   // autopilotPlanung/tauschAuto.js:21 — TAUSCH_AUTO_FREIGEGEBEN = false : même autopilote allumé, le bouton reste humain.
   tausch_umsetzen: { domaene: "plan", regel: "mensch", grund: "Tausch: die Inhaberin hat „Vorschlag, dann Bestätigung“ gewählt (TAUSCH_AUTO_FREIGEGEBEN = false)." },
-  // verwaltung/autopilot/dokumentAnfordernAuto.js:97-99 — niveau ≥ 4, idempotent (une demande identique rend « unveraendert »).
+  // verwaltung/autopilot/dokumentAnfordernAuto.js:6-11, :26-28 — niveau ≥ 4, idempotent (une demande identique rend « unveraendert »).
   dokument_anfordern: { domaene: "verw", regel: "stufe" },
-  // verwaltung/autopilot/sicherheit.js:37-41 — porte serveur verw_sicherheitsrisiko_melden, clé du domaine seulement.
+  // verwaltung/autopilot/sicherheit.js:25-30 — porte serveur verw_sicherheitsrisiko_melden, clé du domaine seulement.
   sicherheitsrisiko_melden: { domaene: "verw", regel: "stufe" },
-  // kraftstoff/geldAutopilot1214.js:185 + migration 20261214160200 : Lexoffice JAMAIS automatique.
+  // kraftstoff/geldAutopilot1214.js:38 + migration 20261214160200 : Lexoffice JAMAIS automatique.
   lexoffice_freigabe: { domaene: "geld", regel: "mensch", grund: "Tankbelege gehen nie automatisch an Lexoffice: jeden Beleg prüfen und selbst freigeben." },
   // une tâche humaine (demande à un fournisseur externe, à un profil) : jamais un envoi automatique.
   aufgabe: { domaene: null, regel: "mensch", grund: "Aufgabe für einen Menschen: Josan schreibt nichts beim Anbieter." },
