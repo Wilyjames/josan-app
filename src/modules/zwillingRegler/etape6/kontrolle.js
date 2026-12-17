@@ -55,7 +55,7 @@ export function ursacheText(u) {
   if (!u) return "";
   switch (u.art) {
     case "frist": return `Frist überschritten (${kurz(u.am)})`;
-    case "abwesend": return `Träger abwesend seit ${kurz(u.am)}`;
+    case "abwesend": return u.am ? `Träger abwesend seit ${kurz(u.am)}` : "Träger abwesend";   // C14 ② (sicherheit:krank_datum_1217) : le serveur ne rend plus la date ; AUS : la date est toujours là, le texte d'hier
     case "keine_vertretung": return "Keine anwesende Vertretung eingetragen";
     case "vertretung": return `Vertretung: ${profilName(u.profil)}`;
     case "vorgaenger_spaet": return `Vorheriger Schritt erst am ${kurz(u.am)} erledigt (Frist ${kurz(u.frist)})`;
