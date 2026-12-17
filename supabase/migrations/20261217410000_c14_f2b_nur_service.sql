@@ -91,8 +91,7 @@ revoke all on function public.c14_f2b_spur(text, jsonb) from public, anon, authe
 -- 700000 absente (mondes de banc qui l'écartent) : rien n'est redéfini, comme 200400.
 do $c14f$
 begin
-  if to_regprocedure('public.zwilling_f2b_anwenden()') is null or to_regprocedure('public.zwilling_f2b_zurueck()') is null
-     or to_regprocedure('public.netz_frist_mindest_gf()') is null then
+  if to_regprocedure('public.zwilling_f2b_anwenden()') is null or to_regprocedure('public.zwilling_f2b_zurueck()') is null then   -- comme 700000 : netz_frist_mindest_gf n'est lue qu'à l'appel
     raise notice '20261217410000 : 20261213700000 absente — les gestes f2b ne sont pas redéfinis';
     return;
   end if;
