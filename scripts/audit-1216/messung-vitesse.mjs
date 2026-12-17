@@ -6,7 +6,7 @@
 // · Sortie : AGRÉGATS seulement (tailles, comptes, durées). Aucun id, aucun nom, aucun texte libre :
 //   le texte des requêtes est réduit à une ÉTIQUETTE (nom de fonction ou de table), jamais imprimé.
 // · Paie : toute table / requête / clé dont le nom contient « lohn » est EXCLUE (filtre dans le SQL).
-//   Le jeton ne s'imprime jamais.
+//   Le jeton ne s'imprime jamais. (C11, 17.12 : kv_gesamt, cron_verlauf, verbindungen et realtime_tage filtrés aussi.)
 // =============================================================================
 import process from "node:process";
 import { nurLesend, PRODUKTION, STAGING } from "../domaenen/verlauf-messung.mjs";
@@ -68,12 +68,12 @@ export const ABFRAGEN = {
    where d.start_time > now() - interval '7 days' and j.jobname !~* 'lohn' group by 1
    having count(*) filter (where d.status <> 'succeeded') > 0 order by 3 desc limit 25`,
   cron_verlauf: `select count(*)::bigint zeilen, pg_total_relation_size('cron.job_run_details')::bigint bytes,
-      to_char(min(start_time), 'YYYY-MM-DD') aelteste from cron.job_run_details`,
+      to_char(min(start_time), 'YYYY-MM-DD') aelteste from cron.job_run_details where jobid not in (select jobid from cron.job where jobname ~* 'lohn')`,   // C11 : hors paie
   kv_familien: `select split_part(key, ':', 1) || ':' || regexp_replace(split_part(key, ':', 2), '[0-9_-]+$', '') familie, count(*)::int schluessel,
       sum(octet_length(value))::bigint bytes, max(octet_length(value))::int max_bytes, max(version)::bigint max_version
     from public.app_state where key !~* 'lohn' group by 1 order by 3 desc limit 25`,
   kv_gesamt: `select count(*)::int schluessel, sum(octet_length(value))::bigint bytes, pg_total_relation_size('public.app_state')::bigint bytes_tabelle
-    from public.app_state`,
+    from public.app_state where key !~* 'lohn'`,   // C11 : hors paie (bytes_tabelle reste la taille physique de la table, aucun contenu)
   client_fehler_14t: `select ziel, sqlstate, sum(n)::bigint n, count(distinct tag)::int tage
     from public.client_fehler_zaehler where tag > current_date - 14 and ziel !~* 'lohn' group by 1, 2 order by 3 desc limit 30`,
   client_fehler_tag: `select to_char(tag, 'MM-DD') tag, sum(n)::bigint n from public.client_fehler_zaehler
@@ -81,16 +81,16 @@ export const ABFRAGEN = {
   kv_spiegel_fehler: `select domaene, coalesce(sqlstate, '∅') sqlstate, count(*)::int n, count(*) filter (where am > now() - interval '7 days')::int letzte_7
     from public.kv_spiegel_fehler where domaene !~* 'lohn' group by 1, 2 order by 4 desc, 3 desc limit 15`,
   verbindungen: `select state, count(*)::int n, round(max(extract(epoch from now() - query_start)))::int s_max
-    from pg_stat_activity where datname = current_database() group by 1 order by 2 desc`,
+    from pg_stat_activity where datname = current_database() and coalesce(query, '') !~* 'lohn' group by 1 order by 2 desc`,   // C11 : hors paie
   cache_treffer: `select round(100.0 * sum(blks_hit) / greatest(sum(blks_hit) + sum(blks_read), 1), 2) prozent,
       sum(deadlocks)::bigint deadlocks, sum(temp_bytes)::bigint temp_bytes, sum(conflicts)::bigint konflikte
     from pg_stat_database where datname = current_database()`,
   // Realtime : messages par jour et par famille de sujet (ids remplacés), extension ; aucune charge utile lue
   realtime_tage: `select to_char(inserted_at, 'MM-DD') tag, count(*)::bigint n, count(*) filter (where private)::bigint privat
-    from realtime.messages group by 1 order by 1`,
+    from realtime.messages where coalesce(topic, '') !~* 'lohn' group by 1 order by 1`,   // C11 : hors paie
   realtime_themen: `select extension, regexp_replace(regexp_replace(topic, '[0-9a-f]{8}-[0-9a-f-]{27}', '<id>', 'g'), '[0-9]{3,}', '<n>', 'g') thema,
       coalesce(event, '∅') ereignis, count(*)::bigint n
-    from realtime.messages where inserted_at > now() - interval '6 hours' group by 1, 2, 3 order by 4 desc limit 20`,
+    from realtime.messages where inserted_at > now() - interval '6 hours' and coalesce(topic, '') !~* 'lohn' group by 1, 2, 3 order by 4 desc limit 20`,   // C11 : hors paie
   // Écritures PostgREST / json_to_record : table visée seulement
   schreib_ziele: `select coalesce(substring(s.query from '(?i)(?:insert into|update)[[:space:]]+"?(?:public"?[.]"?)?([a-z_][a-z_0-9]*)'), '?') ziel,
       sum(s.calls)::bigint aufrufe, round(sum(s.total_exec_time) / 1000)::bigint s_gesamt,
@@ -100,13 +100,13 @@ export const ABFRAGEN = {
       round(s.mean_exec_time::numeric, 1) ms_mittel, round(s.rows::numeric / greatest(s.calls, 1))::int zeilen_je_aufruf,
       (s.query ~* 'order by') sortiert, (s.query ~* 'empfaenger_id') nach_empfaenger, (s.query ~* 'gelesen_am') nach_gelesen,
       (s.query ~* 'typ') nach_typ, (s.query ~* 'created_at') nach_datum, (s.query ~* 'count') zaehlt
-    from extensions.pg_stat_statements s where s.query ~* 'from[[:space:]]+"?(public"?[.]"?)?notifications\\y' order by s.total_exec_time desc limit 8`,
+    from extensions.pg_stat_statements s where s.query ~* 'from[[:space:]]+"?(public"?[.]"?)?notifications\\y' and s.query !~* 'lohn' order by s.total_exec_time desc limit 8`,   // C11 : hors paie
   notif_indexe: `select regexp_replace(pg_get_indexdef(i.indexrelid), '^.* USING ', '') def, x.idx_scan::bigint scans
     from pg_index i join pg_stat_user_indexes x on x.indexrelid = i.indexrelid where i.indrelid = 'public.notifications'::regclass`,
   fakten_trigger: `select t.tgname, p.proname from pg_trigger t join pg_proc p on p.oid = t.tgfoid
     where t.tgrelid = 'public.zwilling_fakten'::regclass and not t.tgisinternal`,
   fakten_schreiber: `select ${ETIKETT} etikett, sum(s.calls)::bigint aufrufe, sum(s.rows)::bigint zeilen, round(sum(s.total_exec_time) / 1000)::bigint s_gesamt
-    from extensions.pg_stat_statements s where s.query ~* 'zwilling_fakten' and s.query ~* '(update|insert)' group by 1 order by 3 desc limit 10`,
+    from extensions.pg_stat_statements s where s.query ~* 'zwilling_fakten' and s.query ~* '(update|insert)' and s.query !~* 'lohn' group by 1 order by 3 desc limit 10`,
   realtime_trigger: `select c.relname tabelle, count(*)::int trigger from pg_trigger t join pg_class c on c.oid = t.tgrelid join pg_proc p on p.oid = t.tgfoid
     where not t.tgisinternal and (pg_get_functiondef(p.oid) ~* 'realtime[.](send|broadcast_changes)') and c.relname !~* 'lohn' group by 1 order by 1`,
   temp_dateien: `select ${ETIKETT} etikett, sum(s.calls)::bigint aufrufe, round(sum(s.temp_blks_written) * 8 / 1024.0)::bigint temp_mb
