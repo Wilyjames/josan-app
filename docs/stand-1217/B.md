@@ -1061,3 +1061,40 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - `src/lib/vernetzung` : 245/245 en UTC et en Europe/Berlin.
 - **Build factice** : 139 assets, reel 0.
 - Aucune migration.
+
+## LOT 45 · V6.reprise · projekte (Aushänge, Bautagebuch, Dokumentation, Projektierung, Nachtrag)
+
+- **Plafonds** : 1 : 29 → 8 · 2 : 0 → 14 · 3 : 0 → 3 · 4 : 0 → 4.
+- **Fichier neuf** `wirkung/projekteReprise.js`. projekte.js passe la table à `zeilenGesten` (1 import, 1 ligne).
+- **À 4 (paires inverses)** :
+  - Bautagebuch freigeben et für den Auftraggeber bereitstellen : RPC `bautagebuch_freigeben`, frei ↔ zurück ;
+  - Mehrleistung als Nachtrag ↔ storniert (un Nachtrag qui existait déjà n'est pas storniert par le Rückgängig) ;
+  - Nachtrag ändern ↔ valeurs d'avant, lues dans le Verlauf du Nachtrag.
+- **À 3 (Ja)** : Monat archivieren (Dokumentation), NT-Antragsdatum festschreiben (définitif), Status des Nachtrags. Le Zwilling ne se dit jamais GF : genehmigt et abgelehnt restent refusés par la porte.
+- **À 2** :
+  - OBJEKT : Dossier speichern (×4), Schicht aus dem Plan, Positionen, Wochenplan, Serie, Lager melden, Nachweis des Nachtrags (pièces = objets) ;
+  - IDENTITAET : Aushang veröffentlichen (auteur et Rolle), Dokumentation erstellen (Rolle), Dossier löschen et Hausregeln (la porte exige une personne `{id}`). **Choix noté** : pas de personne inventée pour le Zwilling. Ces pas montent avec V9c (identité de session).
+- **Restent à 1, avec leur raison** : PDF et Datei de la vue (senden, pdfAblegen ×2, Lageplan-Seite), relance d'un Aushang (Hook de la vue), gestes propres du collaborateur (×2), Glocken déjà automatiques.
+- **Bancs** :
+  - `wirkung-projekte-reprise` : 5 tests ;
+  - `wirkung-ln-projekte-notation` : comptes de projekte ;
+  - `src/lib/vernetzung` : 250/250 en UTC et en Europe/Berlin.
+- **Build factice** : 139 assets, reel 0.
+- Aucune migration.
+
+## LOT 46 · V6.reprise · notation (Bewertung) — fin des domaines
+
+- **Plafonds** : 1 : 7 → 4 · 3 : 0 → 1 · 4 : 0 → 2.
+- **Fichier neuf** `wirkung/notationReprise.js`. notation.js passe la table à `zeilenGesten` (1 import, 1 ligne).
+- **À 4 (paires inverses)** :
+  - Stellungnahme anfordern ↔ löschen : l'Anhörung, qui protège la personne ;
+  - Stellungnahme abschließen ↔ wieder offen.
+- **À 3** : Fakt vorschlagen. C'est une proposition : un humain la tranche ensuite.
+- **Restent à 1, raison LÉGALE** : Notenvorschlag entscheiden, Schuldfrage entscheiden et Bewertung löschen sont des décisions sur une personne. L'Art. 22 DSGVO interdit qu'elles soient prises par la seule machine. **Choix noté** : c'est l'impossibilité légale que la Chefin admet. La réponse du collaborateur reste aussi à 1 : ce sont ses mots.
+- **Bancs** :
+  - `wirkung-notation-reprise` : 3 tests ;
+  - `wirkung-ln-projekte-notation` : comptes de notation ;
+  - `src/lib/vernetzung` : 253/253 en UTC et en Europe/Berlin.
+- **Build factice** : 139 assets, reel 0.
+- Aucune migration.
+- **V6.reprise est terminée pour les dix domaines.** Suivent V9a, V9b et V9c.

@@ -69,7 +69,7 @@
 
 **Banc** (UTC et Europe/Berlin) : `src/modules/zwillingRegler/__tests__/autonomie-beleg-1217.test.js`.
 
-## V6.reprise : le plafond d'un pas = ce que le code permet (LOT 36 verw, LOTS 37–38 plan, LOT 39 terrain, LOT 40 res, LOT 41 komm, LOT 42 netz, LOT 43 geld, LOT 44 ln)
+## V6.reprise : le plafond d'un pas = ce que le code permet (LOT 36 verw, LOTS 37–38 plan, LOT 39 terrain, LOT 40 res, LOT 41 komm, LOT 42 netz, LOT 43 geld, LOT 44 ln, LOT 45 projekte, LOT 46 notation)
 
 Pas de nouvelle clé : chaque domaine reste sous sa clé `vernetzung:wirkung_<dom>_1217`. Comme verw est AN en prod, le LOT 36 entre en service avec sa mise en prod. Plan est AUS tant que la coordination ne le pose pas.
 
@@ -84,6 +84,8 @@ Pas de nouvelle clé : chaque domaine reste sous sa clé `vernetzung:wirkung_<do
 - netz (LOT 42) : tous à 1, avec une raison structurelle (les commandes du Zwilling restent au Mensch).
 - geld (LOT 43) : 14 à 4, 10 à 3, 7 à 2.
 - ln (LOT 44) : 8 à 4, 14 à 3, 14 à 2 ; aucun calcul de paie touché.
+- projekte (LOT 45) : 4 à 4, 3 à 3, 14 à 2 (objet de la vue ou identité de qui écrit : à relever avec V9b/V9c).
+- notation (LOT 46) : 2 à 4, 1 à 3 ; les décisions sur une personne restent à 1 (Art. 22 DSGVO).
 - Les plafonds restants ont une raison technique (Schreiber ou setters de la fenêtre, App.jsx ; pas de canal) ou légale (Art. 9 ; fait constaté sur place).
 
 **AUS** : rien n'est chargé, comme avant.
@@ -98,4 +100,6 @@ Pas de nouvelle clé : chaque domaine reste sous sa clé `vernetzung:wirkung_<do
 - `src/lib/vernetzung/__tests__/wirkung-komm-reprise.test.js` ;
 - `src/lib/vernetzung/__tests__/wirkung-netz-reprise.test.js` ;
 - `src/lib/vernetzung/__tests__/wirkung-geld-reprise.test.js` ;
-- `src/lib/vernetzung/__tests__/wirkung-ln-reprise.test.js`.
+- `src/lib/vernetzung/__tests__/wirkung-ln-reprise.test.js` ;
+- `src/lib/vernetzung/__tests__/wirkung-projekte-reprise.test.js` ;
+- `src/lib/vernetzung/__tests__/wirkung-notation-reprise.test.js`.
