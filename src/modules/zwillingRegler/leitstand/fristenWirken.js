@@ -67,9 +67,48 @@ export function fristWirkt(art, element, hier, { einheit = "werktage", projekt =
   if (!fristenWirkenAn()) return hier;
   fristenAuffrischen();
   const f = fristGefunden(art, element, { projekt, profil });
-  if (!f || f.einheit !== einheit) return hier;
+  if (!f) return hier;
+  if (f.einheit !== einheit) {   // VERNETZUNG V6.netz.3 (frist.einheit) : clé AUS → la valeur d'hier, comme avant
+    const u = fristEinheitAn() ? fristUmrechnen(Number(f.wert), f.einheit, einheit) : null;
+    return u != null && u > 0 ? u : hier;
+  }
   const w = Number(f.wert);
   return Number.isFinite(w) && w > 0 ? w : hier;
+}
+
+// ============================================================
+//  VERNETZUNG V6.netz.3 (17.12.2026, LOT 31) — « frist.einheit » : une Frist réglée dans une autre unité que celle du
+//  catalogue retombait SANS BRUIT sur la valeur du code. Clé vernetzung:frist_einheit_1217 (AUS : rien ne change) :
+//   · fristWirkt convertit quand la conversion est exacte : Tage → Std. (× 24), Std. → Tage (multiple de 24 seulement).
+//     Werktage ↔ Tage : jamais (un Werktag n'est pas un nombre fixe de jours) — la valeur d'hier reste ;
+//   · l'onglet « Fristen » n'offre, pour un élément du catalogue, que l'unité du catalogue, et l'enregistre dans celle-ci.
+// ============================================================
+export const FRIST_EINHEIT_SCHALTER = "vernetzung:frist_einheit_1217";
+export const fristEinheitAn = () => { try { return schalterAn(FRIST_EINHEIT_SCHALTER) === true; } catch { return false; } };
+/** La valeur `wert` de l'unité `von` dans l'unité `nach`, si la conversion est exacte ; sinon null. */
+export function fristUmrechnen(wert, von, nach) {
+  if (!Number.isFinite(wert) || wert <= 0) return null;
+  if (von === nach) return wert;
+  if (von === "tage" && nach === "stunden") return wert * 24;
+  if (von === "stunden" && nach === "tage") return Number.isInteger(wert / 24) ? wert / 24 : null;
+  return null;
+}
+/** L'unité du catalogue pour (art, element), ou null (élément libre, inconnu). */
+export function fristKatalogEinheit(art, element) {
+  const e = typeof element === "string" ? element.trim() : "";
+  const f = e ? fristenKatalog().find((x) => x.art === art && x.element === e) : null;
+  return f && f.einheit ? f.einheit : null;
+}
+/** Les unités que l'écran offre. Clé AUS ou élément hors catalogue : toutes (`alle`, même objet). */
+export function fristEinheitenFuer(art, element, alle) {
+  if (!fristEinheitAn()) return alle;
+  const k = fristKatalogEinheit(art, element);
+  return k ? alle.filter(([x]) => x === k) : alle;
+}
+/** L'unité à enregistrer. Clé AUS ou élément hors catalogue : celle choisie, comme avant. */
+export function fristEinheitZumSpeichern(art, element, gewaehlt) {
+  if (!fristEinheitAn()) return gewaehlt;
+  return fristKatalogEinheit(art, element) || gewaehlt;
 }
 
 // Z1-HF4 (13.12) — audit A l. 210 : les portées projet et profil AGISSENT, clé NEUVE zwilling:fristen_portee_1213 (AUS).

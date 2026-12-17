@@ -48,3 +48,13 @@
 **Bancs** (UTC et Europe/Berlin) : `src/lib/vernetzung/__tests__/wirkung-verw-1a.test.js` et `wirkung-v6-pglite.test.js`.
 
 **Retour en arrière, V6.verw.2a** : avec la clé du domaine AUS, `registerNachfuehrung.js` ne lit rien et inscrit seul, comme avant.
+
+## `vernetzung:frist_einheit_1217` (LOT 31, V6.netz.3 « frist.einheit »)
+
+**AN** : `fristWirkt` convertit une Frist réglée dans une autre unité quand c'est exact (Tage ↔ Std.) ; l'onglet « Fristen » n'offre et n'enregistre que l'unité du catalogue pour un élément connu.
+
+**AUS** (défaut) : comme avant ; une autre unité rend la valeur codée, l'écran offre les trois unités (même tableau).
+
+**Retour en arrière** : clé absente. Aucune migration, rien n'est écrit en plus.
+
+**Banc** (UTC et Europe/Berlin) : `src/modules/zwillingRegler/__tests__/frist-einheit-1217.test.js`.

@@ -712,3 +712,16 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
 | 69 | netz.2 | `row.geld.erledigt` | server_ignoriert | M | geld_autopilot_darf(4) dans geld_autopilot_erledigt |
 | 70 | netz.2 | `row.komm.stufe5` | gelesen_ohne_wirkung | K | aucune règle ne demande 1 ou 5 |
 | 71 | netz.2 | `row.komm.abwesendStufe3` | gelesen_ohne_wirkung | M | rappel à l'Anbieter en cas d'absence |
+
+## LOT 31 · V6.netz.3 « frist.einheit » branché ; classement S vérifié à la source
+
+- **Branché**, sous la clé neuve `vernetzung:frist_einheit_1217` (AUS : rien ne change) :
+  - `zwillingRegler/leitstand/fristenWirken.js#fristWirkt` : une Frist réglée dans une autre unité que celle attendue ne retombe plus sans bruit sur la valeur du code quand la conversion est exacte : Tage → Std. (× 24), et Std. → Tage seulement pour un multiple de 24. Werktage ↔ Tage : jamais, car un Werktag n'est pas un nombre fixe de jours ; la valeur d'hier reste.
+  - onglet « Fristen » (`ReglerVoll.jsx`, 3 lignes changées sur place, aucune ajoutée) : pour un élément du catalogue, l'écran n'offre et n'enregistre que l'unité du catalogue. Un élément libre garde les trois unités.
+  - Banc `zwillingRegler/__tests__/frist-einheit-1217.test.js` 3 : AUS identique (même objet rendu), conversions exactes seulement, unité du catalogue à l'écran et à l'enregistrement. Voisins Fristen, Regler et Leitstand : 17 fichiers, 139/139 en UTC et en Europe/Berlin. Build : 139, `dist/` factice.
+- **Classement S du LOT 30, vérifié à la source** (la dissection date d'avant certains lots) :
+  - lignes 5 et 10 (Signal-Regler, Fuhrpark du navigateur) : **déjà branchées** par `fuhrpark/reglerSeuils.js` (lot T6a-bis, clé `zwilling:signal_regler_1204`) ; K. La phrase « Der Fuhrpark im Browser warnt weiter mit den Standardwerten » de `signalRegler.js` est périmée. Elle n'est pas changée ici, parce qu'avec la clé AUS l'app doit rester identique ; noté pour la coordination.
+  - ligne 18 (RW4, niveaux relus après réglage) : **déjà branchée** par la Vernetzung V2 (`autopilotKarteGekommen` relit à chaque carte, `autopilotNachReglung` après un Ja) ; K.
+  - ligne 1 (projekte sans lecteur de niveau) : couverte par V6.projekte (LOT 29), gestes à 1 ; K.
+  - ligne 50 (Bandaktion niveaux 3, 4 et 5 identiques) : le niveau 3 « exécute après accord » est une décision écrite (Z1, confirmée par C, en-tête de `bandHandeln.js`) ; E.
+- **Bilan du classement** : S 24 restantes (une faite), M 19, E 14, K 13 ; total 71 avec la ligne faite.

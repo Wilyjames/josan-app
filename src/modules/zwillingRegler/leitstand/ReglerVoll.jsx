@@ -14,7 +14,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { BUERO_PROFILE } from "../stand.js";
 import { GLIEDER } from "../stundenKette.js";
-import { fristenKatalog, fristGefunden } from "./fristenWirken.js";   // Q1 ② : le catalogue d'hier, plus les Fristen de Q1 sous la clé
+import { fristenKatalog, fristGefunden, fristEinheitenFuer, fristEinheitZumSpeichern } from "./fristenWirken.js";   // Q1 ② : le catalogue d'hier, plus les Fristen de Q1 sous la clé
 import { anteileAusHistorie, sollJeGliederVoll, ketteVoll } from "./kette.js";
 import { useLeitstandDaten } from "./laden.js";
 import { SIM_ARTEN, simulieren, vorschauZeilen, vergleichen } from "./simulator.js";
@@ -73,7 +73,7 @@ export function FristenTab({ daten, P, melden, neu, start = null }) {
   const setzen = async (w) => {
     setLaeuft(true);
     try {
-      const r = await P.fristSetzen({ art, element: element.trim(), portee, ref: portee === "firma" ? "" : String(ref).trim(), wert: w, einheit, grund: "Regler · Fristen" });
+      const r = await P.fristSetzen({ art, element: element.trim(), portee, ref: portee === "firma" ? "" : String(ref).trim(), wert: w, einheit: fristEinheitZumSpeichern(art, element, einheit), grund: "Regler · Fristen" });
       melden(r, w == null ? "Frist entfernt — der Wert von gestern gilt wieder." : "Frist gespeichert — sie wirkt ab jetzt.");
       if (!r.fehler) { setWert(""); await neu(); }
     } finally { setLaeuft(false); }
@@ -111,7 +111,7 @@ export function FristenTab({ daten, P, melden, neu, start = null }) {
         {portee === "projekt" ? <input className="zrg-eingabe" type="text" value={ref} onChange={(e) => setRef(e.target.value)} placeholder={tt("Projekt")} aria-label={tt("Projekt")} /> : null}
         <div className="zrg-reihe" style={{ justifyContent: "flex-start" }}>
           <input className="zrg-eingabe" style={{ width: "7rem" }} type="text" inputMode="decimal" value={wert} onChange={(e) => setWert(e.target.value.replace(/[^0-9.,]/g, ""))} placeholder={tt("Wert")} aria-label={tt("Wert")} />
-          <ul className="zrg-chips" aria-label={tt("Einheit")}>{EINHEITEN.map(([k, l]) => <li key={k}><button type="button" className="zrg-chip" aria-pressed={einheit === k} onClick={() => setEinheit(k)}>{tt(l)}</button></li>)}</ul>
+          <ul className="zrg-chips" aria-label={tt("Einheit")}>{fristEinheitenFuer(art, element, EINHEITEN).map(([k, l]) => <li key={k}><button type="button" className="zrg-chip" aria-pressed={einheit === k} onClick={() => setEinheit(k)}>{tt(l)}</button></li>)}</ul>
         </div>{q2An() ? <FristRejeu key={`${art}:${element}:${einheit}:${wertOk ? n : ""}`} art={art} element={element} einheit={einheit} neu={wertOk ? n : null} fristen={liste} rpc={P && P.fristRejeu ? P.fristRejeu : null} /> : null}
         <FristDurchspielen art={art} element={element} wert={wertOk ? n : null} P={P} />
         {darf && elOk && refOk && zielOhneHebelGrund(art, element.trim()) ? <p className="zrg-hinweis" role="note" data-ton="warn">{tt(zielOhneHebelGrund(art, element.trim()))}</p> : null}
