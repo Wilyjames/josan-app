@@ -118,3 +118,7 @@ Ce fichier est mis à jour par la coordination à chaque lot (colonne « Fait »
 | C3 | b329aa4cc5 | FIX-VITESSE rejoué depuis l'historique ; démarrage −8,7 % (clé AN : 139 assets) ; point 8 : 1 779 → 22 ms — prochaine pose |
 | B7–B9 (V3–V5) | 913441c5a1, 879a6f47af, 452d7877d7 | Schutz réglables, chaînes (88), exécuteurs communs niveaux 1–4 — prochaine pose (migrations 120200–120400) |
 | RÉPARTITION | — | A prend C9 (V2 : rejouer T-A/T-B vague 2 + intégrer) ; C garde C2b, C4–C8, C10 |
+| SESSION V2 | session_01XpNVG3HeiMc1dW5hEqgvrH | remplace A (A ne pouvait pousser que sur sa branche) ; tout sur reprise/c9-v2-1217 |
+| C9 | 72469c9e16 | V2 intégrée (T-A/T-B vague 2 rejouées depuis l'historique), 739/739 UTC+Berlin, keine-paie 110/110, clés concept:v2_* AUS — prochaine pose |
+| B10–B11 | f5d8f548b8, b7ccb3a1ea | V6 socle + verw.1a, verw.1b |
+| RÉPARTITION 2 | — | V2 prend C7 et C8 ; C garde C2b (prioritaire), C4, C5, C6, C10 |
