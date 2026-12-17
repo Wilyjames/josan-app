@@ -72,9 +72,17 @@ describe("② un pas du catalogue tiré du code", () => {
 });
 
 describe("③ le profil porteur du pas, jamais une personne", () => {
+  // C8 K4 (17.12, Chefin) : « chacun relancé pour SON Tagesbericht » — le pas est porté par tous les profils du bureau qui ont la
+  // page (porteur + « auch ») ; les destinataires sont EXACTEMENT ces profils, ni plus ni moins (la cloche va à la personne)
+  const EIGENER_BERICHT = ["tagesbericht_erinnerung"];
   it("chaque profil du bureau destinataire porte le pas dans le catalogue", () => {
     for (const s of SIGNALE) {
       const st = s.ablauf && s.ablauf !== "*" ? schrittVon(s.ablauf) : null;
+      if (EIGENER_BERICHT.includes(s.typ)) {
+        expect(st, s.typ).toBeTruthy();
+        expect([s.typ, [...s.an].sort()]).toEqual([s.typ, [st.profil, ...(st.auch || [])].sort()]);
+        continue;
+      }
       for (const p of s.an.filter((x) => BUERO.includes(x))) {
         if (!st) { expect([s.typ, p, s.eigene === true || s.ablauf === null]).toEqual([s.typ, p, true]); continue; }
         expect([s.typ, p]).toEqual([s.typ, st.profil]);

@@ -140,7 +140,7 @@ insert into public.signale_v2_plan (typ, neu_typ, profile, kanal, ablauf, frist_
   ('stellungnahme_erinnerung', 'stellungnahme_frist', array['einsatzleiter']::text[], 'digest', 'd2_notation_schuldfrage#1', null, null),
   ('stellungnahme_ohne_antwort', 'stellungnahme_frist', array['einsatzleiter']::text[], 'digest', 'd2_notation_schuldfrage#1', null, null),
   ('tagesbericht_braucht_gf', 'tagesbericht_braucht_gf', array['chefin']::text[], 'sofort', 'd1_koordination_entscheidungsfeld#1', null, null),
-  ('tagesbericht_erinnerung', 'tagesbericht_erinnerung', array[]::text[], 'digest', 'd2_tagesbericht_tagesbericht_schreiben#1', null, null),
+  ('tagesbericht_erinnerung', 'tagesbericht_erinnerung', array['teamleiter', 'master', 'einsatzleiter', 'unterkunft', 'fahrgemeinschaft', 'statistiker', 'kraftstoff', 'fuhrpark', 'verwaltung', 'material', 'lnb', 'projektmanager', 'qm']::text[], 'digest', 'd2_tagesbericht_tagesbericht_schreiben#1', null, null),
   ('tagesbericht_weitergabe', 'vertretung_meldet', array[]::text[], 'digest', 'tagesbericht_vertretungrpc#1', null, null),
   ('tagesbericht_weitergabe_entschieden', 'vertretung_meldet', array[]::text[], 'digest', 'tagesbericht_vertretungrpc#1', null, null),
   ('tankbeleg_abgelehnt', 'tankbeleg_rueckmeldung', array[]::text[], 'sofort', 'kraftstoff_ablauf_ma_beleg#2', null, null),

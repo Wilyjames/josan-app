@@ -38,6 +38,10 @@ const rest = async () => ({
 });
 const PROD = sortiert([...prodZustand().values()]);
 const CODE = sortiert(zeilen());
+// C8 K4 (17.12) : en prod (201000 figée), les 6 pas « Tagesbericht schreiben » portent encore « mitarbeiter » jusqu'à 201600 ;
+// une base neuve passe par 201600 et porte le code exactement
+const VOR_K4 = (r) => (r.ablauf_id === "d2_tagesbericht_tagesbericht_schreiben" && r.nr >= 1 && r.nr <= 6 ? { ...r, profil: "mitarbeiter", auch: [] } : r);
+const CODE_PROD = CODE.map(VOR_K4);
 
 beforeAll(async () => {
   W = await weltAufbauen({ ohne: [DATEI] });
@@ -79,7 +83,7 @@ describe("201400 : les orphelins du catalogue, rattachés puis retirés", () => 
     for (const [typ, , neu] of PLAN) expect(R12).toContain(`(${lit(typ)}, ${neu == null ? "null" : lit(neu)}::text)`);
     const bleibt = PROD.filter((r) => `${r.ablauf_id}#${r.nr}` === BLEIBT);
     expect(bleibt).toHaveLength(1);
-    expect(sortiert(nach.katalog)).toEqual(sortiert([...CODE, ...bleibt]));
+    expect(sortiert(nach.katalog)).toEqual(sortiert([...CODE_PROD, ...bleibt]));
     expect(await rest()).toEqual(vorher);
   });
 
@@ -89,7 +93,7 @@ describe("201400 : les orphelins du catalogue, rattachés puis retirés", () => 
     expect(await plan()).toEqual(nach.plan);
     await W.exec(`delete from public.netz_motor_stufen where grund = 'Banc C8 K1' and element = '${BLEIBT}'`);   // banc seulement
     await W.exec(MIG);
-    expect(sortiert(await katalog())).toEqual(CODE);
+    expect(sortiert(await katalog())).toEqual(CODE_PROD);
     const neu = await weltAufbauen();
     try {
       expect(sortiert((await neu.query("select ablauf_id, ablauf_name, nr, titel, profil, auch, frist_werktage from public.jumeau_katalog_1216")).rows)).toEqual(CODE);
@@ -104,7 +108,7 @@ describe("201400 : les orphelins du catalogue, rattachés puis retirés", () => 
     await W.exec(INV);
     expect(sortiert(await katalog())).toEqual(PROD);
     await W.exec(MIG);
-    expect(sortiert(await katalog())).toEqual(CODE);
+    expect(sortiert(await katalog())).toEqual(CODE_PROD);
   });
 
   it("⑤ le texte : une seule table où l'on retire, par la liste explicite ; aucune regex ; la sortie du script", () => {
