@@ -15,10 +15,11 @@
 - **anzeige** (18) : affichage ou lecture à l'ouverture d'un écran : rien à faire pour une personne
 - **geschwister** (7) : le signal existe et cite l'Ablauf jumeau (D1/D4) du même geste : la personne est déjà prévenue
 - **kette** (11) : pas d'une chaîne (ErsatzKette, Zwilling) : prévenu par le signal « * » kette_schritt_wartet / netz_motor
-- **luecke** (1) : une AUTRE personne doit agir et aucun émetteur n'existe dans le code : trou réel, à décider (il faut du code, pas une donnée)
+- **gesperrt** (1) : l'Ablauf ne peut pas se produire aujourd'hui : sa clé est verrouillée par la propriétaire ; aucun signal tant qu'elle l'est (décision de la coordination, 17.12)
+- **luecke** (0) : une AUTRE personne doit agir et aucun émetteur n'existe dans le code : trou réel, à décider (il faut du code, pas une donnée)
 
 ### Trous réels (classe luecke) — décision demandée : il faut un émetteur dans le code
-- d1_app_arbzg_ausnahme : Einsatzleitung bloquée par l'ArbZG ; seule la Chefin pose l'exception (src/lib/arbzgSchreiben.js ARBZG_AUSNAHME_ROLLEN) ; aucune cloche ni règle ne la prévient. K7 : émetteur impossible sans lire la paie (toute voie vers la porte importe src/lib/woche.js) ; la porte serveur annule la transaction ; planung:arbzg_streng verrouillée par la propriétaire (20261213110700)
+- aucun
 
 ## Contrôle
 - aucun écart

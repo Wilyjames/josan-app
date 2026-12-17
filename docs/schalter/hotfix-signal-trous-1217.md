@@ -19,6 +19,7 @@ exactement ce qu'ils rendaient avant K7 (le signal `assistent_relais` n'existe p
 2. **d1_app_arbzg_ausnahme** (prévenir la Chefin quand l'Einsatzleitung est bloquée par l'ArbZG) : NON câblé. Toute voie vers
    la porte ArbZG importe `src/lib/woche.js` (paie, intouchable et non lue) ; la porte serveur lève une exception (une cloche
    serait annulée avec la transaction) ; et `planung:arbzg_streng` est verrouillée par la propriétaire (20261213110700) :
-   personne n'est bloqué aujourd'hui. Reste classé « luecke » dans `scripts/signale-1216/abdeckung-1217.json`.
+   personne n'est bloqué aujourd'hui. Classé « gesperrt » dans `scripts/signale-1216/abdeckung-1217.json` (décision de la
+   coordination, 17.12) : pas de signal, pas de migration 201800, tant que la clé reste verrouillée.
 
 Paie : rien lu, rien écrit. Aucune clé allumée par la session.
