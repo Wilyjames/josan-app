@@ -35,6 +35,8 @@ import { projekteRepository } from "../../../modules/projekte/repository.js";
 import { ich, ichPflicht } from "../ich.js";
 
 export const OBJEKT_SCHALTER = "vernetzung:entwurf_objekt_1217";
+const recText = (r) => (r && istObjekt(r.rec) ? JSON.stringify(r.rec) : null);   // ln : le `rec` rendu par la porte, en texte (survit à flach)
+const recAus = (erg) => { try { const r = erg && erg.rec ? JSON.parse(erg.rec) : null; return istObjekt(r) ? r : null; } catch { return null; } };
 export const OBJEKT_MAX = 64 * 1024;
 const txt = (v) => (v == null ? "" : String(v).trim());
 const WER = "Zwilling";
@@ -148,25 +150,30 @@ export const OBJEKT_TUER = Object.freeze({
     rueckgaengig: async (e, ctx, erg) => { if (erg && erg.id) await todoRepository.todoLoeschen(erg.id, RUECK, { rolle: rolle() }); },
   },
   // ---------- ln (LOT 52) : le `rec` de la vue dans l'objet ----------
+  // Le Rückgängig passe le `rec` que la porte a RENDU (texte JSON dans l'ergebnis) : les portes relisent le stock et
+  // refusent un `rec` d'écran périmé (« Inzwischen entschieden »). Une acceptation déjà en place n'est pas défaite.
   "ln.ln.pruefung.lnAkzeptieren": {
     entwurf: (c) => objektEntwurf(c),
-    ausfuehren: async (e) => { const o = objektAus(e); if (!txt(o.key)) throw new Error("LN fehlt"); await lnManagementRepository.akzeptieren({ ...o, akteur: WER }); return { key: txt(o.key) }; },
-    rueckgaengig: async (e) => { const o = objektAus(e); await lnManagementRepository.akzeptanzZuruecknehmen({ key: o.key, rec: o.rec || null, grund: RUECK, akteur: WER, rolle: rolle(), baustelle: o.baustelle, wer: o.wer, monat: o.monat || null }); },
+    ausfuehren: async (e) => { const o = objektAus(e); if (!txt(o.key)) throw new Error("LN fehlt"); const r = await lnManagementRepository.akzeptieren({ ...o, akteur: WER });
+      return { key: txt(o.key), neu: !!(r && "lohnMonatZu" in r), rec: recText(r) }; },   // sans lohnMonatZu : la porte a trouvé l'LN déjà accepté
+    rueckgaengig: async (e, ctx, erg) => { if (!erg || !erg.neu) return; const o = objektAus(e);
+      await lnManagementRepository.akzeptanzZuruecknehmen({ key: o.key, rec: recAus(erg), grund: RUECK, akteur: WER, rolle: rolle(), baustelle: o.baustelle, wer: o.wer, monat: o.monat || null }); },
   },
   "ln.ln.pruefung.lnAkzeptanzZuruecknehmen": {
     entwurf: (c) => objektEntwurf(c),
-    ausfuehren: async (e) => { const o = objektAus(e); if (!txt(o.key) || !txt(o.grund)) throw new Error("LN oder Grund fehlt"); await lnManagementRepository.akzeptanzZuruecknehmen({ ...o, akteur: WER, rolle: o.rolle != null ? o.rolle : rolle() }); return { key: txt(o.key) }; },
-    rueckgaengig: async (e) => { const o = objektAus(e); await lnManagementRepository.akzeptieren({ key: o.key, rec: o.rec || null, akteur: WER, baustelle: o.baustelle, wer: o.wer, monat: o.monat || null }); },
+    ausfuehren: async (e) => { const o = objektAus(e); if (!txt(o.key) || !txt(o.grund)) throw new Error("LN oder Grund fehlt");
+      const r = await lnManagementRepository.akzeptanzZuruecknehmen({ ...o, akteur: WER, rolle: o.rolle != null ? o.rolle : rolle() }); return { key: txt(o.key), rec: recText(r) }; },
+    rueckgaengig: async (e, ctx, erg) => { const o = objektAus(e); await lnManagementRepository.akzeptieren({ key: o.key, rec: recAus(erg), akteur: WER, baustelle: o.baustelle, wer: o.wer, monat: o.monat || null }); },
   },
   "ln.ln.pruefung.dateiLoeschen": {
     entwurf: (c) => objektEntwurf(c),
-    ausfuehren: async (e) => { const o = objektAus(e); if (!txt(o.key) || !txt(o.grund)) throw new Error("LN oder Grund fehlt"); await lnManagementRepository.dateiLoeschen({ ...o, akteur: WER }); return { key: txt(o.key) }; },
-    rueckgaengig: async (e) => { const o = objektAus(e); await lnManagementRepository.dateiWiederherstellen({ key: o.key, rec: null, akteur: WER, baustelle: o.baustelle, art: o.art || "ln" }); },
+    ausfuehren: async (e) => { const o = objektAus(e); if (!txt(o.key) || !txt(o.grund)) throw new Error("LN oder Grund fehlt"); const r = await lnManagementRepository.dateiLoeschen({ ...o, akteur: WER }); return { key: txt(o.key), rec: recText(r) }; },
+    rueckgaengig: async (e, ctx, erg) => { const o = objektAus(e); await lnManagementRepository.dateiWiederherstellen({ key: o.key, rec: recAus(erg), akteur: WER, baustelle: o.baustelle, art: o.art || "ln" }); },
   },
   "ln.ln.pruefung.dateiWiederherstellen": {
     entwurf: (c) => objektEntwurf(c),
-    ausfuehren: async (e) => { const o = objektAus(e); if (!txt(o.key)) throw new Error("LN fehlt"); await lnManagementRepository.dateiWiederherstellen({ ...o, akteur: WER }); return { key: txt(o.key) }; },
-    rueckgaengig: async (e) => { const o = objektAus(e); await lnManagementRepository.dateiLoeschen({ key: o.key, rec: null, akteur: WER, baustelle: o.baustelle, art: o.art || "ln", grund: RUECK }); },
+    ausfuehren: async (e) => { const o = objektAus(e); if (!txt(o.key)) throw new Error("LN fehlt"); const r = await lnManagementRepository.dateiWiederherstellen({ ...o, akteur: WER }); return { key: txt(o.key), rec: recText(r) }; },
+    rueckgaengig: async (e, ctx, erg) => { const o = objektAus(e); await lnManagementRepository.dateiLoeschen({ key: o.key, rec: recAus(erg), akteur: WER, baustelle: o.baustelle, art: o.art || "ln", grund: RUECK }); },
   },
   "ln.ln.pruefung.lnEntkoppeln": drei(async (o) => { if (!txt(o.key) || !txt(o.grund)) throw new Error("LN oder Grund fehlt"); await lnManagementRepository.entkoppeln({ ...o, akteur: WER, rolle: o.rolle != null ? o.rolle : rolle() }); return { id: o.key }; }),
   "ln.ln.zeitraum.boxNeuZuordnen": drei(async (o) => { if (!txt(o.vonBoxKey) || !txt(o.zielBoxKey)) throw new Error("Box fehlt"); await lnManagementRepository.boxNeuZuordnen({ ...o, akteur: WER }); return { id: o.zielBoxKey }; }),

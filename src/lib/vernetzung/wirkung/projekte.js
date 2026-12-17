@@ -9,8 +9,8 @@
 import { gesteRegistrieren } from "../gesten.js";
 import { zeilenGesten } from "./zeilen.js";
 import { wirkungKarteLesen } from "../lauf.js";
-import { ichTuerGesten } from "./ichTuer.js";
-import { objektTuerGesten, OBJEKT_SCHALTER } from "./objektTuer.js";   // V9b : le brouillon structuré, sous sa clé (AUS)   // V9c : les pas IDENTITAET par la porte ich, sous sa clé (AUS)
+import { ichTuerGesten } from "./ichTuer.js";   // V9c : les pas IDENTITAET par la porte ich, sous sa clé (AUS)
+import { objektTuerGesten, OBJEKT_SCHALTER } from "./objektTuer.js";   // V9b : le brouillon structuré, sous sa clé (AUS)
 import { ICH_SCHALTER } from "../ich.js";
 import { PROJEKTE_REPRISE } from "./projekteReprise.js";   // V6.reprise (LOT 45) : le plafond = ce que la porte permet
 

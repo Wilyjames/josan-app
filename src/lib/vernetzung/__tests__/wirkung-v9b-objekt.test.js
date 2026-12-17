@@ -4,6 +4,7 @@
 //   ② clé AUS : les gestes de V6.reprise (2, OBJEKT) ; clé AN : 3 pas à 4, 16 à 3, 4 restent à 2 (ZUSTAND)
 //   ③ paires : Fahrt anlegen ↔ löschen ; Miete neu ↔ archivieren (modification : 3) ; Verbrauch ↔ valeurs d'avant
 //   ④ `rolle` de la session n'entre que dans les portes qui le lisent ; le refus de la porte remonte
+//  ⑥ ln et projekte (LOT 52) : le `rec` rendu par la porte sert au Rückgängig ; le Dossier au nom de la session
 //  Portes mockées, données inventées. Rejoué en UTC et Europe/Berlin.
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
@@ -35,6 +36,18 @@ vi.mock("../../../modules/unterkunft/repository.js", async (orig) => ({ ...(awai
   unterkunftZuordnungRepository: { anlegen: async (o, a) => { R.rufe.push(["uk.zuordnung", o, a]); return { id: "z1" }; } },
   unterkunftVertragRepository: { anlegen: async (o, a) => { R.rufe.push(["uk.vertrag", o, a]); return { id: "v1" }; } },
   unterkunftEntscheidungRepository: { kandidatHinzufuegen: async (o) => { R.rufe.push(["uk.kandidat", o]); return {}; }, entscheidungFesthalten: async (o) => { R.rufe.push(["uk.entscheidung", o]); return {}; } } }));
+vi.mock("../../../modules/ln/managementRepository.js", async (orig) => ({ ...(await orig()), lnManagementRepository: {
+  akzeptieren: async (a) => { R.rufe.push(["ln.akz", a]); return a.key === "schon" ? { ln: {}, rec: { st: "geprueft" } } : { ln: {}, rec: { st: "geprueft", pruefTs: "T1" }, lohnMonatZu: null }; },
+  akzeptanzZuruecknehmen: async (a) => { R.rufe.push(["ln.zurueck", a]); return { ln: {}, rec: { st: "hochgeladen", fileId: "d1" } }; },
+  dateiLoeschen: async (a) => { R.rufe.push(["ln.dloesch", a]); return { ln: {}, rec: { fileId: null, dateiPapierkorb: true } }; },
+  dateiWiederherstellen: async (a) => { R.rufe.push(["ln.dwieder", a]); return { ln: {}, rec: { fileId: "d1" } }; },
+  entkoppeln: async (a) => { R.rufe.push(["ln.entkoppeln", a]); return {}; }, boxNeuZuordnen: async (a) => { R.rufe.push(["ln.box", a]); return {}; } } }));
+vi.mock("../../../modules/ln/erloesSchichtRepository.js", async (orig) => ({ ...(await orig()), erloesSchichtRepository: {
+  zuordnen: async (a) => { R.rufe.push(["erloes.zu", a]); return {}; }, entfernen: async (a) => { R.rufe.push(["erloes.weg", a]); return {}; } } }));
+vi.mock("../../../modules/projektierung/repository.js", async (orig) => ({ ...(await orig()), projektierungRepository: {
+  speichern: async (a) => { R.rufe.push(["pj.speichern", a]); return a.dossier.id === "kaputt" ? { fehler: "nicht_frisch" } : { stand: 1 }; },
+  loeschen: async (a) => { R.rufe.push(["pj.loeschen", a]); return {}; } } }));
+vi.mock("../../../modules/projekte/repository.js", async (orig) => ({ ...(await orig()), projekteRepository: { nachtragNachweisSetzen: async (o, w) => { R.rufe.push(["nachweis", o, w]); return {}; } } }));
 import { gesteVon, gesteDeckel, _bancGestenLeeren } from "../gesten.js";
 import { wirkungKarteSetzen, _bancLaufLeeren } from "../lauf.js";
 import { akteurLeserSetzen } from "../../akteurKarte.js";
@@ -43,11 +56,14 @@ import { RES_GRUENDE } from "../wirkung/resReprise.js";
 import { OBJEKT_SCHALTER, OBJEKT_TUER as ALLE, OBJEKT_GRUENDE, OBJEKT_MAX, objektEntwurf, objektAus } from "../wirkung/objektTuer.js";
 import * as komm from "../wirkung/komm.js";
 import { KOMM_GRUENDE } from "../wirkung/kommReprise.js";
+import * as ln from "../wirkung/ln.js";
+import * as projekte from "../wirkung/projekte.js";
 const OBJEKT_TUER = Object.fromEntries(Object.entries(ALLE).filter(([id]) => id.startsWith("rs.")));
 const KOMM_TUER = Object.fromEntries(Object.entries(ALLE).filter(([id]) => id.startsWith("km.")));
+const LNPJ_TUER = Object.fromEntries(Object.entries(ALLE).filter(([id]) => /^(ln|pj)\./.test(id)));
 
 const flach = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v === null || ["number", "string", "boolean"].includes(typeof v)));   // = ausfuehren.js
-function laden(an) { const keys = an ? [OBJEKT_SCHALTER] : []; wirkungKarteSetzen((k) => keys.includes(k)); _bancGestenLeeren(); registrieren(); komm.registrieren(); }
+function laden(an) { const keys = an ? [OBJEKT_SCHALTER] : []; wirkungKarteSetzen((k) => keys.includes(k)); _bancGestenLeeren(); registrieren(); komm.registrieren(); ln.registrieren(); projekte.registrieren(); }
 async function lauf(id, ctx) { const x = gesteVon(id); const e = flach(x.entwurf(ctx)); const erg = await x.ausfuehren(e, {}); return { x, e, erg }; }
 const letzter = () => R.rufe.at(-1);
 const FG = "rs.fahrgemeinschaft.ablauf.";
@@ -137,5 +153,49 @@ describe("V9b · ⑤ komm (LOT 50)", () => {
     akteurLeserSetzen(() => ({ name: "Erika Beispiel", drole: "chefin", email: "erika@beispiel.test" }));
     await lauf("km.chat.alleProfil.gruppeProfilSetzen", { name: "Dispo" }); expect(letzter()).toEqual(["gruppe", { email: "erika@beispiel.test", name: "Erika Beispiel", drole: "chefin" }, { name: "Dispo", beschreibung: null }]);
     await lauf("km.notifications.glockeDispoBearbeiten.erledigteAufraeumen", { objekt: { meldungen: [{ id: "g1" }] } }); expect(letzter()).toEqual(["aufraeumen", [{ id: "g1" }]]);
+  });
+});
+
+describe("V9b · ⑥ ln et projekte (LOT 52)", () => {
+  const PZ = "ln.ln.pruefung.";
+  it("clé AUS : rien de neuf ; clé AN : 9 à 4, 3 à 3, 5 à 2 (ZUSTAND) ; un Dossier existant : 3", () => {
+    laden(false); for (const id of Object.keys(LNPJ_TUER)) expect(gesteVon(id).ausfuehren, id).toBeFalsy();
+    laden(true); const st = {}; for (const id of Object.keys(LNPJ_TUER)) { const d = gesteDeckel(gesteVon(id), {}); st[d] = (st[d] || 0) + 1; }
+    expect(st).toEqual({ 2: 5, 3: 3, 4: 9 });
+    expect(Object.keys(LNPJ_TUER).filter((id) => gesteDeckel(gesteVon(id), {}) === 2).every((id) => gesteVon(id).deckelGrund === OBJEKT_GRUENDE.ZUSTAND)).toBe(true);
+    expect(gesteDeckel(gesteVon("pj.projektierung.pruefung.dossierSpeichern"), { objekt: { dossier: { id: "d" }, stand: 3 } })).toBe(3);
+    expect(Object.keys(LNPJ_TUER).some((id) => /lohn|abzug|vorschuss|tankbeleg/i.test(id))).toBe(false);   // la paie n'entre pas
+  });
+  it("akzeptieren ↔ zurücknehmen avec le rec RENDU ; déjà accepté : rien à défaire", async () => {
+    laden(true);
+    const a = await lauf(PZ + "lnAkzeptieren", { objekt: { key: "k1", rec: { st: "hochgeladen" }, baustelle: "B-7", wer: "M. Muster" } });
+    expect(letzter()[1]).toMatchObject({ key: "k1", akteur: "Zwilling" });
+    await a.x.rueckgaengig(a.e, {}, a.erg);
+    expect(letzter()).toEqual(["ln.zurueck", { key: "k1", rec: { st: "geprueft", pruefTs: "T1" }, grund: "Rückgängig (Zwilling)", akteur: "Zwilling", rolle: "chefin", baustelle: "B-7", wer: "M. Muster", monat: null }]);
+    const s = await lauf(PZ + "lnAkzeptieren", { objekt: { key: "schon" } }); const n = R.rufe.length; await s.x.rueckgaengig(s.e, {}, s.erg); expect(R.rufe.length).toBe(n);
+    const z = await lauf(PZ + "lnAkzeptanzZuruecknehmen", { objekt: { key: "k1", grund: "falsche Woche" } }); expect(letzter()[1]).toMatchObject({ rolle: "chefin", grund: "falsche Woche" });
+    await z.x.rueckgaengig(z.e, {}, z.erg); expect(letzter()[1]).toMatchObject({ key: "k1", rec: { st: "hochgeladen", fileId: "d1" }, akteur: "Zwilling" });
+    await expect(lauf(PZ + "lnAkzeptanzZuruecknehmen", { objekt: { key: "k1" } })).rejects.toThrow(/Grund/);
+  });
+  it("Datei löschen ↔ wiederherstellen ; Erlös zuordnen ↔ entfernen ; entkoppeln (3)", async () => {
+    laden(true);
+    const d = await lauf(PZ + "dateiLoeschen", { objekt: { key: "k2", grund: "doppelt", baustelle: "B-7" } });
+    await d.x.rueckgaengig(d.e, {}, d.erg); expect(letzter()).toEqual(["ln.dwieder", { key: "k2", rec: { fileId: null, dateiPapierkorb: true }, akteur: "Zwilling", baustelle: "B-7", art: "ln" }]);
+    const w = await lauf(PZ + "dateiWiederherstellen", { objekt: { key: "k2" } }); await w.x.rueckgaengig(w.e, {}, w.erg); expect(letzter()[1]).toMatchObject({ rec: { fileId: "d1" }, grund: "Rückgängig (Zwilling)" });
+    const r = await lauf("ln.ln.erloes.erloesZuordnen", { objekt: { keys: ["s1", " s2 "], nr: "RE-1", baustelle: "B-7" } }); expect(letzter()[1]).toMatchObject({ keys: ["s1", "s2"], nr: "RE-1" });
+    await r.x.rueckgaengig(r.e, {}, r.erg); expect(letzter()).toEqual(["erloes.weg", { keys: ["s1", " s2 "], akteur: "Zwilling", baustelle: "B-7", grund: "Rückgängig (Zwilling)", nr: "RE-1" }]);
+    await expect(lauf("ln.ln.erloes.erloesZuordnen", { objekt: { keys: [] } })).rejects.toThrow(/Keine Schichten/);
+    const k = await lauf(PZ + "lnEntkoppeln", { objekt: { key: "k3", grund: "falsche Box" } }); expect(k.x.rueckgaengig).toBeFalsy(); expect(letzter()[1]).toMatchObject({ rolle: "chefin" });
+  });
+  it("Dossier neu ↔ löschen au nom de la session ; existant : pas de retour ; refus de la porte ; Nachweis (3)", async () => {
+    laden(true); const P = "pj.projektierung.planLesen.dossierSpeichern";
+    const n = await lauf(P, { objekt: { dossier: { id: "dz1", titel: "Halle" } } });
+    expect(letzter()[1]).toEqual({ dossier: { id: "dz1", titel: "Halle" }, stand: null, akteur: { id: "Erika Beispiel", name: "Erika Beispiel" }, rolle: "chefin" });
+    await n.x.rueckgaengig(n.e, {}, n.erg); expect(letzter()).toEqual(["pj.loeschen", { id: "dz1", stand: 1, grund: "Rückgängig (Zwilling)", akteur: { id: "Erika Beispiel", name: "Erika Beispiel" }, rolle: "chefin" }]);
+    const x = await lauf(P, { objekt: { dossier: { id: "dz1" }, stand: 1 } }); const m = R.rufe.length; await x.x.rueckgaengig(x.e, {}, x.erg); expect(R.rufe.length).toBe(m);
+    await expect(lauf(P, { objekt: { dossier: { id: "kaputt" } } })).rejects.toThrow(/nicht_frisch/);
+    await expect(lauf(P, { objekt: {} })).rejects.toThrow(/Dossier fehlt/);
+    await lauf("pj.projekte.ablauf.nachtragKreislauf.nachtragNachweisSetzen", { objekt: { id: "n1", dateien: ["a.pdf"] } }); expect(letzter()).toEqual(["nachweis", { id: "n1", dateien: ["a.pdf"] }, "Zwilling"]);
+    akteurLeserSetzen(() => null); await expect(lauf(P, { objekt: { dossier: { id: "dz2" } } })).rejects.toThrow();
   });
 });

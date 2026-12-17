@@ -1171,3 +1171,19 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
 - **Build factice** : 139 assets, reel 0.
 - Aucune migration.
 - **Reste à faire pour V9b** : les pas OBJEKT de ln (14) et de projekte (9).
+
+## LOT 52 · V9b · ln et projekte (clé `vernetzung:entwurf_objekt_1217`, AUS)
+- `wirkung/objektTuer.js` : 17 entrées ln et pj ; ln.js et projekte.js enregistrent par-dessus sous la clé. Avec la clé AUS, rien ne change.
+- Plafonds avec la clé AN : 9 à 4, 3 à 3, 5 à 2.
+  - ln à 4 (5) : akzeptieren ↔ zurücknehmen, et l'inverse ; Datei löschen ↔ wiederherstellen, et l'inverse ; Erlös zuordnen ↔ entfernen.
+  - ln à 3 (2) : entkoppeln, Box neu zuordnen.
+  - projekte à 4 (4) : Dossier speichern ×4. Un Dossier neuf a son Rückgängig par loeschen ; un Dossier existant reste à 3 (deckelFuer).
+  - projekte à 3 (1) : Nachtrag-Nachweis.
+  - projekte à 2 (5) : pas qui passent par updateWeek, raison ZUSTAND.
+- Choix 1 : le Rückgängig ln passe le `rec` RENDU par la porte (JSON dans l'ergebnis), car la porte refuse un `rec` d'écran périmé. Une acceptation déjà en place, reconnue à l'absence de lohnMonatZu dans la réponse, n'est pas défaite.
+- Choix 2 : un Datei löschen sur une pièce déjà à la corbeille ne se distingue pas dans la réponse. Le Rückgängig la restaurerait ; la porte wiederherstellen reste juge.
+- Restent à 2, porte non trouvée hors de la vue : Sakra anschreiben, Unterschrift anfordern, LN-Art wählen, RE setzen.
+- Paie : aucun pas.
+- Banc v9b : 13 tests. Vernetzung : 281/281 en UTC et en Berlin.
+- Build : 139 assets, reel 0.
+- Aucune migration.
