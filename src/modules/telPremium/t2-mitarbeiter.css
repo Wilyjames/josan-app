@@ -192,12 +192,6 @@
     font-weight: var(--tp-fw-titel);
     text-wrap: balance;
   }
-  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-sh-h .mx-tx small {
-    font-size: var(--tp-fs-notiz);
-    line-height: var(--tp-lh-notiz);
-    font-weight: var(--tp-fw-text);
-    color: var(--tp-leise);
-  }
   html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-sh-f {
     padding-top: var(--tp-s3);
     padding-bottom: calc(var(--tp-s4) + env(safe-area-inset-bottom, 0rem));
