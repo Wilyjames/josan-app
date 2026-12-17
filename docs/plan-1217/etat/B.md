@@ -1,6 +1,6 @@
 # État de la fenêtre B (SESSION B, colonne B, lots B5+) — mis à jour toutes les 10 min
 
-**Mise à jour** : 17.12.2026, 12:25 UTC.
+**Mise à jour** : 17.12.2026, 12:36 UTC.
 **Branches** : `reprise/ablaeufe-katalog-1217` (lots 36 à 50 ; dernier 092f333f3d = état ; LOT 50 = ef72c8b123) et `reprise/b51-auto-max-1217` (LOT 51, partie de origin/reprise/pose-1217-i @ f0f94a710b, qui contient les lots jusqu'au 49 mais PAS le LOT 50). Dernier lot poussé : `ef72c8b123` (LOT 50, V9b komm). ls-remote = local : OUI.
 
 ## Lots faits (V6.reprise : le plafond = ce que le code permet)
@@ -25,18 +25,15 @@ V6.reprise est TERMINÉE pour les 10 domaines. Vernetzung : 253/253 tests en UTC
 Le détail de chaque lot est dans docs/stand-1217/B.md ; les comptes et les bancs dans docs/schalter/vernetzung-wirkung-1217.md.
 
 ## Lot en cours : LOT 51 AUTO-MAX, sur la branche reprise/b51-auto-max-1217 ; NON COMMITÉ (sauf ce fichier)
-Fichiers écrits :
-- `src/lib/vernetzung/__tests__/auto-max-deckel.test.js` : calcule le plafond de chaque Ablauf depuis le code (toutes clés AN, gesteDeckel max) ; AUTO_MAX_BAUEN=1 écrit le JSON ; sinon il sert d'alarme de dérive ;
-- `src/lib/vernetzung/autoMax.gen.json` : 433 Abläufe, dont 11 de paie ;
-- `scripts/vernetzung/auto-max-bauen.mjs` (`--deckel`, `--check`) ;
-- `supabase/migrations/20261217202000_auto_max.sql` et `supabase/rollback/20261217202000_auto_max_inverse.sql` (générés).
-Contenu de la migration :
-- table de plafonds `zwilling_ablauf_deckel` (422 Abläufe hors paie) ;
-- trigger qui RABAT tout niveau au-dessus du plafond ;
-- 168 lignes « eigen » = plafond (plafond ≥ 2) ;
-- zwilling_autonomie hors paie = least(grenze, greatest(4, niveau d'avant)) ;
-- sauvegarde `zwilling_auto_max_vorher` au premier passage ; l'inverse restaure exactement.
-Étape suivante : banc pglite `src/__tests__/b51-auto-max/auto-max-pglite.test.js` (weltAufbauen sans 202000 → état prod avec quelques niveaux → 202000 deux fois → inverse = état prod), en UTC et en Berlin ; build ; chiffres avant → après ; commit, push, message « B LOT 51 PRÊT ».
+Fichiers :
+- `src/lib/vernetzung/__tests__/auto-max-deckel.test.js` et `src/lib/vernetzung/autoMax.gen.json` (433 Abläufe, 11 de paie) ;
+- `scripts/vernetzung/auto-max-bauen.mjs` ;
+- `supabase/migrations/20261217202000_auto_max.sql` et `supabase/rollback/20261217202000_auto_max_inverse.sql` ;
+- `src/__tests__/b51-auto-max/auto-max-pglite.test.js`.
+DÉCISIONS (après un premier passage des bancs, où 19 tests sont tombés) :
+1. La migration est placée sous la clé `vernetzung:auto_max_1217` (AUS). Clé AUS au passage : aucune donnée écrite, trigger inerte. La coordination pose la clé, puis rejoue la migration.
+2. La partie zwilling_autonomie (catalogue du Zwilling) est RETIRÉE : l'autopilote (AUTO-1214) le monte déjà à ≥ 4 hors paie, en gardant les décisions de la propriétaire (lignes Projekte, lignes posées par elle) ; les bancs le rappellent.
+Étape en cours : bancs pglite en arrière-plan (le mien en UTC et en Berlin, plus 9 suites voisines) ; le build est OK (139, reel 0). Ensuite : commit, push, rapport « B LOT 51 PRÊT ».
 
 ## Ensuite
 - (V9a faite, LOT 47.) V9b : brouillon structuré (objet JSON validé par la porte), sous une clé AUS ; les pas « OBJEKT » (res, komm, ln, projekte) montent à 3 ou 4 selon leur rückweg.
