@@ -595,3 +595,14 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - Gestes du Mitarbeiter (33) ; automatismes déjà en place (zustellen, Push-Abgleich, Glocken nachholen, cascades de l'Austritt) : rien de plus.
 - **Choix** : la dissection propose, pour le Chat, « 2 brouillon proposé, 4 envoi seul ». Le Zwilling n'écrit pas à la place d'une personne ; le geste reste à 1 avec sa raison.
 - **Bancs** : `wirkung-komm.test.js` 2 : avec la clé AUS, komm n'est pas chargé même avec les quatre autres domaines AN ; une fois chargé, +139 gestes exactement ; couverture exacte. `src/lib/vernetzung` : 190/190 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 125,2 kB), `dist/` factice.
+
+## LOT 28 · V6.netz.1 et V6.geld — Josan-Assistent (8 Abläufe) ; Statistik et Smart (18 Abläufe)
+
+- **Deux nouveaux domaines**, déclarés dans `wirkung/index.js` et `lauf.js` (même morceau) :
+  - `wirkung/netz.js`, sous `vernetzung:wirkung_netz_1217`, 15 gestes ;
+  - `wirkung/geld.js`, sous `vernetzung:wirkung_geld_1217`, 40 gestes.
+- **Tout à 1, raison dite ; aucun déclencheur, aucun exécuteur.**
+  - netz.1 : un Auftrag de Josan part d'une phrase humaine et attend le Ja (`vollHandeln.js`) ; le Zwilling n'en prépare aucun de lui-même. Le serveur prépare déjà un Dauerauftrag à l'échéance : rien de plus. AssistentFrage.jsx n'est pas touché.
+  - geld : Kostenzuordnung, eigene Kosten, Leistungszeitraum, DATEV, Wirtschafts-Regeln (l'argent) ; Entscheidungen, Befunde, Dossiers, Wörterbuch (des décisions) ; modèle KI (la Chefin) ; relais (des questions de personnes) : humains. L'abgleich des Dossiers et le Wochenbild sont déjà automatiques. Le geld-Autopilot existant (Freigabe au niveau 4) n'est pas modifié.
+- **Restent pour V6** (Regler sans Ablauf au catalogue) : V6.ln, V6.projekte, V6.notation, V6.netz.2 et V6.netz.3, ainsi que les lignes sans Ablauf de netz.1. Leur branchement touche des modules et des migrations existants ; un sous-lot à part.
+- **Bancs** : `wirkung-netz-geld.test.js` 3 : avec chaque clé AUS, le domaine n'est pas chargé même avec les cinq autres AN ; +15 puis +40 gestes exactement ; couverture exacte des deux domaines. `src/lib/vernetzung` : 193/193 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 131,1 kB), `dist/` factice.

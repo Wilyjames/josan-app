@@ -36,6 +36,8 @@
 - **V6.terrain.1–2** (`terrain.js`, clé `vernetzung:wirkung_terrain_1217`) : le domaine terrain, soit 45 Abläufe et 78 gestes, tous à 1, sans déclencheur. Portail du Mitarbeiter (ses propres gestes), Zeitbefund (heures et paie, jamais écrits), Phase C (QM, LN, Akte, Archiv) : humains.
 - **V6.res.1–3** (`res.js`, clé `vernetzung:wirkung_res_1217`) : Fahrgemeinschaft, Fuhrpark, Kraftstoff, Material et Unterkunft, soit 65 Abläufe et 162 gestes, tous à 1, sans déclencheur. Argent, Lohnabzug (et la relance du Tankbeleg qui y mène), décisions, faits physiques : humains.
 - **V6.komm.1–3** (`komm.js`, clé `vernetzung:wirkung_komm_1217`) : Glocken, Chat, Mitteilungen, Todo et Dispo-Team, soit 52 Abläufe et 139 gestes, tous à 1, sans déclencheur. Le Zwilling n'écrit à la place de personne.
+- **V6.netz.1** (`netz.js`, clé `vernetzung:wirkung_netz_1217`) : le Josan-Assistent, soit 8 Abläufe et 15 gestes, tous à 1 : un Auftrag part d'une phrase humaine et attend le Ja.
+- **V6.geld** (`geld.js`, clé `vernetzung:wirkung_geld_1217`) : Statistik et Smart, soit 18 Abläufe et 40 gestes, tous à 1 : argent et décisions humains ; le geld-Autopilot existant n'est pas modifié.
 
 **Retour en arrière** :
 - clé du domaine absente → son fichier n'est pas chargé, rien n'est lu ;
