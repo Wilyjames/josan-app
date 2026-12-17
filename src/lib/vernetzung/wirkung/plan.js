@@ -21,7 +21,9 @@
 //  n'a pas libéré le Tausch automatique (TAUSCH_AUTO_FREIGEGEBEN = false, tauschAuto.js) — rien ne le contourne ici.
 // ============================================================
 import { gesteRegistrieren } from "../gesten.js";
-import { ausloeserRegistrieren } from "../lauf.js";
+import { ausloeserRegistrieren, wirkungKarteLesen } from "../lauf.js";
+import { zugangTuerGesten } from "./zugangTuer.js";   // V9a : les Zugänge par lib/adminTuer.js, sous sa clé (AUS)
+import { ADMIN_TUER_SCHALTER } from "../../adminTuer.js";
 import { anforderungenRepository } from "../../../modules/anforderungen/anforderungen.js";
 import { anforderungZeile } from "../../../modules/anforderungen/dispoAnsicht.js";
 import { berlinTag } from "../../dates.js";
@@ -352,5 +354,6 @@ export const PLAN_AUSLOESER = Object.freeze([
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */
 export function registrieren() {
   for (const g of PLAN_GESTEN) gesteRegistrieren(g);
+  if (wirkungKarteLesen(ADMIN_TUER_SCHALTER)) for (const g of zugangTuerGesten(PLAN_GESTEN)) gesteRegistrieren(g);   // V9a : par-dessus, même id
   for (const a of PLAN_AUSLOESER) { const g = PLAN_GESTEN.find((x) => x.id === a.geste); ausloeserRegistrieren({ ...a, domaene: D, ablauf: g.ablauf, schritt: g.schritt }); }
 }

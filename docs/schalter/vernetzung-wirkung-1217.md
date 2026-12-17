@@ -102,4 +102,5 @@ Pas de nouvelle clé : chaque domaine reste sous sa clé `vernetzung:wirkung_<do
 - `src/lib/vernetzung/__tests__/wirkung-geld-reprise.test.js` ;
 - `src/lib/vernetzung/__tests__/wirkung-ln-reprise.test.js` ;
 - `src/lib/vernetzung/__tests__/wirkung-projekte-reprise.test.js` ;
-- `src/lib/vernetzung/__tests__/wirkung-notation-reprise.test.js`.
+- `src/lib/vernetzung/__tests__/wirkung-notation-reprise.test.js` ;
+- `src/lib/vernetzung/__tests__/wirkung-v9a-admin-tuer.test.js` (V9a, clé `vernetzung:admin_tuer_1217`, fiche à part).
