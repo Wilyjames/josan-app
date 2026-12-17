@@ -5996,6 +5996,10 @@
       "spalte:zwilling_vertretung_recht.profil",
       "spalte:zwilling_vertretung_recht.von",
       "tabelle:zwilling_vertretung_recht"
+    ],
+    "20261217100000": [
+      "funktion:zwilling_einheitlich_ensemble_an()",
+      "koerper:zwilling_einheitlich_ensemble_an()"
     ]
   },
   "jamais": {

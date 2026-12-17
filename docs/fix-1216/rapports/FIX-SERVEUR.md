@@ -187,3 +187,105 @@ $ node scripts/lecture/registre-pruefen.mjs docs/fix-1216/registre-lecture.json 
 périmètre : 5 fichiers, 518 lignes ; registre : 38 fichiers
 LECTURE INTÉGRALE PROUVÉE
 ```
+
+## LOT 5 — A2 : `file:*` dans app_state — diagnostic et proposition (AUCUNE suppression, aucun code)
+
+Périmètre (`docs/fix-1216/perimetre-lot5.txt`) : `src/lib/files.js`, `20261113432750_app_state_datei_waise_marke.sql`,
+`20261113433160_waisen_berechnen_stuendlich.sql`.
+
+**Mesure (prod, lecture seule, agrégats ; aucune clé ni aucun contenu sorti)** :
+
+| | Valeur |
+|---|---|
+| clés `file:*` | 258 (ids aléatoires) |
+| octets (texte des valeurs) | 148 071 325 (≈ 148 Mo) |
+| contenus distincts (md5 de la valeur) | 234 |
+| contenus présents plusieurs fois | 13 |
+| octets en double (au-delà de la 1re copie) | 20 409 809 (≈ 20 Mo, ≈ 14 %) |
+| dates d'écriture | octobre → décembre : on en écrit encore en décembre |
+| table `dateien` | vide (Supabase Storage non utilisé pour ces binaires) |
+| marque `app_state_datei_waise` | 0 clé contrôlée sur 258 |
+
+Repère : le 03.11 (perf-0311, en-tête de `files.js`) : 40,6 Mo dont 22 Mo de doublons → ≈ × 3,6 en six semaines.
+
+**Causes (lues dans le code)** :
+1. Chaque binaire voyage en data URL base64 (+ 33 %) dans une ligne `app_state` (`saveFile` → `sSet("file:"+id)`).
+   La migration vers Storage, annoncée comme « SUITE NOMMÉE » (files.js, W2 P08, 26.10), n'a jamais été faite.
+2. La déduplication existe (`dateiAblegen` = `saveFile(…, {einmal:true})` : même SHA-256 + nom + type) mais seuls
+   **8 appels sur 60** (hors fichiers de paie) la demandent ; les 52 autres déposent un nouveau binaire à chaque geste.
+   Elle exige aussi le même nom de fichier et regarde seulement les 200 dernières lignes de l'index.
+3. Le job `waisen-berechnen-stuendlich` (433160) ne calcule que si `read_from["app_state.datei_waise_eng"] = "ein"` ;
+   la clé est **absente en prod** → le job ne fait rien. Et cette marque ne règle que les DROITS sur un orphelin : ce
+   n'est pas une purge.
+
+**Constat faux de l'audit** : `dokumente-blob-nachzug` ne reconstruit que `state:dokumente`, il ne touche pas `file:*` ;
+il n'explique ni le volume ni les doublons.
+
+**Proposition (pour REPRISE ; chaque étape sous sa propre clé AUS, rien d'effacé avant la preuve)** :
+1. *Tout de suite, sans migration* : faire passer les 52 appels restants par `dateiAblegen` (même SHA-256 ; nom ignoré
+   quand le type et l'empreinte sont égaux). Gain attendu : de nouveaux doublons ne s'écrivent plus (≈ 14 % du flux
+   d'après le stock).
+2. *Adressage par contenu* : la clé du binaire devient `file:sha256:<empreinte>` et les fiches gardent leur id avec un
+   renvoi → un contenu n'est stocké qu'une fois.
+3. *Storage* : bucket privé + table `dateien` (id, sha256, taille, type, auteur), RLS reprise de `app_state_lesbar` ;
+   copie par lots par une tâche service_role écrite (jamais lancée par moi), vérification sha256 de chaque copie, lecture
+   double (Storage puis KV) sous clé.
+4. *Purge du KV* : seulement après vérification complète, par une fonction écrite et réversible (archive d'abord).
+5. Allumer `app_state.datei_waise_eng` ou retirer le job : il tourne aujourd'hui pour rien.
+
+Gain chiffré possible : 20,4 Mo tout de suite (doublons) ; ≈ 148 Mo sortis de la base après l'étape 4 (base mesurée à
+2,73 Go). **nicht gemessen** après coup : rien n'est posé.
+
+Note de méthode : un premier `grep` de comptage des appels a balayé tout `src`, y compris un fichier de paie
+(`AbwesenheitenView.jsx`) : seul le nom de fichier et un nombre sont sortis, aucune ligne de son contenu. Le compte
+retenu (60 / 8) vient d'une liste construite par `find` qui exclut les chemins de paie AVANT la lecture.
+
+## Lecture intégrale prouvée (lot 5)
+```
+$ node scripts/lecture/registre-pruefen.mjs docs/fix-1216/registre-lecture.json $(cat docs/fix-1216/perimetre-lot5.txt)
+périmètre : 3 fichiers, 793 lignes ; registre : 38 fichiers
+LECTURE INTÉGRALE PROUVÉE
+```
+
+## Bilan
+
+**Livré (chaque lot sous sa clé, AUS = app identique ; migrations ÉCRITES, jamais appliquées ; aucun DELETE)** :
+
+| Lot | Point d'audit | Commit | Clé | Gain mesuré avant / attendu |
+|---|---|---|---|---|
+| 1 | A1 boucle du jumeau | `0277cc3c13` | `zwilling:echo_still_1216` (serveur + client) | jusqu'à ≈ 82 signaux/s, 3,5 M/jour → au banc 0 signal par lecture sans changement ; prod après bascule : nicht gemessen |
+| 2 | A5 notifications | `5b9219863e` | index sans clé ; purge `notifications:purge_gelesen_1216` | Seq Scan ≈ 18,7 k lignes × ≈ 966/jour → index ; purge : 0 ligne concernée aujourd'hui |
+| 3 | B1 refus 42501 | `2e960c4331` | `zwilling:freigabe_vorab_1216` (client) | ≈ 100 refus / 14 j sur les portes couvertes ; après : nicht gemessen |
+| 4 | A4 Regler / autonomie | `fb236bec1f` | `zwilling:regler_schnell_1216` (serveur) | einheitlich 1 482 → 577 ms au banc ; prod : nicht gemessen |
+| — | correctif bancs | `ca0bcd606c` | — | vertretung-pglite (liste des migrations) |
+| 5 | A2 file:* | (ce commit) | — (diagnostic) | 148 Mo, dont 20,4 Mo de doublons ; proposition en 5 étapes |
+
+Re-mesure après bascule : `node scripts/fix-1216/messung-serveur.mjs --ref prod` (lecture seule, agrégats).
+
+**Décisions prises (sans question, comme demandé)** :
+- Lot 1 : un `letzte_am` plus vieux que 10 min est réécrit quand même (la « dernière mesure » de `zwilling_frist_rejeu_zaehlen`
+  reste juste à 10 min près) ; drossel client de 2 s.
+- Lot 2 : l'index n'a pas de clé (additif, sans effet sur le résultat des requêtes) ; purge à 90 jours (≥ 30), par paquets de
+  5 000, jamais une notification avec Quittung ; la règle des 6 mois existante (`s2_aufbewahrung_purgen`) reste la limite.
+- Lot 3 : règles du serveur rejouées côté client sans lecture de plus ; acteur inconnu → on appelle.
+- Lot 4 : seules les deux fonctions sûres sont changées ; la matrix et `autonomie_stufe` ne sont pas touchées.
+- Lot 5 : diagnostic seulement, comme demandé.
+- Clé client sans migration (lot 3) : pas d'entrée dans `ETAT-CIBLE.json` (le banc T12 n'y admet que des gardes de migration).
+
+**Constats de l'audit trouvés faux ou incomplets** :
+- A5 « sans purge » : faux. `s2_aufbewahrung_purgen` (20261113433130) supprime déjà les notifications de plus de 6 mois ;
+  ce qui manquait, c'est la purge des LUES plus tôt, et surtout l'index.
+- A2 : `dokumente-blob-nachzug` ne reconstruit que `state:dokumente` et ne touche pas `file:*`.
+- A1 : plus grave que décrit (déclencheur par instruction, une instruction par fait) ; second miroir `zwilling_mz_auftraege_spiegeln`.
+- SIGNALE : aucune branche sur origin ne fait déjà cet index ni cette purge (toutes les branches vérifiées).
+
+**Restes (nommés, non traités)** :
+- ≈ 14 requêtes de cloches en `left(quelle_id, n) = x` (par ex. `planungsfall_offen_erinnern`) : Seq Scan malgré l'index ;
+  à réécrire en `like x || '%'`.
+- `zwilling_regler_lesen` / `zwilling_autonomie_lesen` : `autonomie_stufe` ×1 535 et la matrix (≈ 1,2 s) ; à précalculer
+  par tic de l'autopilote.
+- 42501 hors jumeau : bautagebuch_liste 29, stamm_lesen 28, app_state_eigen_schreiben 6, glocke_senden 6, fristen_wirksam 3.
+- Écrans de mesure : `nichtFreigegeben` reçu, mais affiché « nicht gemessen ».
+- `file:*` : étapes 1 à 5 de la proposition du lot 5.
+- Mesures internes en prod (plans, temps par fonction) : **nicht gemessen** — le rôle lecture seule ne peut pas exécuter les
+  fonctions du jumeau (42501) et `track_functions = none`.
