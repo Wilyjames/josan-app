@@ -4,6 +4,133 @@ Branche `reprise/v2-t-c-1216`, partie de `origin/reprise/v2-socle-1216` puis ava
 
 Lignes lues : 1800/1800 (concept, par tranches de 200), CONTRAT.md en entier (103 lignes), `docs/sync/SYNC-AUTRE-COMPTE.md` sur `origin/reprise/sync-autre-compte`, `docs/v2-1216/ADAPTATION.md` de R-A (ch. 08–09).
 
+
+# Vague 2 (16.12) · L5 sur données réelles
+
+Commit de code : `30f7f97e4e`. Base : ma branche vague 1, dans laquelle j'ai fusionné trois choses :
+- `origin/reprise/v2-r-a-1216` @8865ff3eb3 (kern vague 2 : le kern lui-même est inchangé, R-A a ajouté `v2/zeit`) ;
+- `origin/reprise/v2-r-c-1216` @fb183280b1 (moteur ressources) ;
+- la correction de REPRISE `b4829f8781`, reprise par cherry-pick (`buero.js` avec `traegerAm` injecté, banc `keine-lohn`).
+
+Je n'utilise aucune copie locale du kern.
+
+## Périmètre (lecture intégrale)
+
+| Fichiers | Pourquoi |
+|---|---|
+| `src/modules/v2/resilienz/**` (code, `lesen/`, `__tests__/`) | Mon lot |
+| `src/modules/v2/ressourcen/{fahrzeug,betten,kernBruecke,zuteilung,index,buero}.js`, `src/modules/v2/ressourcen/lesen/*` | Moteur R-C branché, et ses lecteurs |
+| `src/modules/v2/kern/{index,verdikt,vertrag,zeit}.js`, `kern/__tests__/reinheit.js` | Socle importé |
+| `src/modules/v2/__tests__/keine-lohn.test.js` | Banc de REPRISE |
+| `src/modules/tagesbericht/traegerAm.js` | Règle de suppléance, **injectée** et non importée |
+| `scripts/v2-resilienz/bruchstellen-lesen.mjs`, `scripts/kollision/messung.mjs` (réutilisé), `scripts/reparatur/_rahmen.mjs` (modèle) | Lecteur prod |
+
+Hors périmètre, et pourquoi :
+- `src/modules/unterkunft/logic.js` (2395 lignes) : dépendance transitive de `ressourcen/betten.js`, qui appartient au périmètre de R-C. T-C ne l'importe pas directement.
+- Les fichiers de migration : seuls les blocs `create table` des tables lues ont été lus (voir « Tables lues »).
+- `ressourcen/material.js` : non branché par L5.
+- La paie : exclue, jamais ouverte.
+
+Sortie de `node scripts/lecture/registre-pruefen.mjs docs/v2-1216/rapports/registre-T-C.json <périmètre ci-dessus>` :
+
+```
+périmètre : 44 fichiers, 4082 lignes ; registre : 44 fichiers
+LECTURE INTÉGRALE PROUVÉE
+```
+
+## Ce qui change
+
+| Point | Fait |
+|---|---|
+| **Moteur R-C branché** | `ruptur.js` rejoue `fahrzeugePruefen` (`v2/ressourcen/fahrzeug.js:93`) et `bettenPruefen` (`v2/ressourcen/betten.js:78`) sans la ressource retirée. L5 ne recalcule plus ces deux domaines. L'interface locale `ersatz.js` reste utilisée par `entfernen`, `einzelpunkte`, `reserve` et l'épreuve 9.4 (équipes de personnes avec prix). Raison : R-B n'expose pas d'affectation commune personnes + ressources avec un retrait `ohne`, et R-C ne traite pas les personnes. À remplacer quand une fonction de ce type existera. |
+| **Rejeu de chaque retrait** | `bruchstellen()` (`ruptur.js`) rejoue le retrait de chaque véhicule, de chaque logement et de chaque titulaire (profil `haupt` de `tagesbericht_zuordnungen`). Pour chaque engagement touché : état avant et après, repli **indépendant**, dernier instant utile (`letzterMoment` avec les Fristen et les durées de préparation fournies ; sans durées : « vorlauf: nicht gemessen », décision au plus tard au début), engagements réaffectés. |
+| **Points de rupture en données** | `rangliste` : rang, type, ref, touchés, sans repli, unité (Personenstunden / Personennächte / Aufgaben), heures, nuits, première décision. Tri : sans repli, puis heures, puis nombre touché, puis ref (stable). Destinée à l'écran futur, aucune UI. |
+| **Repli à dépendance commune** | `modell.js gemeinsameAbhaengigkeit`. Quand on retire X, ce qui dépend de X (cascade `haengtAn`) **et** ce qui partage une dépendance avec X (même conducteur unique, même bailleur, même agence) est exclu de la recherche du repli. Ces ressources sont listées dans `nurAbhaengigerErsatz`, jamais comptées. La même règle s'applique aux relais de bureau (`abhaengig`). Corrigé aussi dans `entfernen` : en vague 1, un tel repli était compté avec `unabhaengig: false`. |
+| **Bureau sans paie** | Correction de REPRISE reprise : `traegerAm` est injecté. Mon banc de pureté de vague 1 ne voyait pas la paie (l'aide de R-A ne cherche que supabase). C'était mon erreur. |
+| **Lecteur en défaut corrigé** | `lesen/suchauftrag.js` importait `unterkunft/entscheidung.js` (supabase et paie). `suchLinks` et `suchFiche` sont maintenant **injectés** par l'appelant, comme dans `ressourcen/lesen/werkzeuge.js`. Le banc keine-lohn est vert pour tout `v2/resilienz`. |
+| **Lecteur prod** | `scripts/v2-resilienz/bruchstellen-lesen.mjs`. 9 requêtes SELECT nommées, sans aucune colonne de nom, d'adresse, de téléphone, de courriel ni de plaque. `nurLesend` (de `scripts/kollision/messung.mjs`) est vérifié avant chaque envoi. Modes : `--abfragen`, `--lesen-aus` (une requête absente est un REFUS), `--ref` (API read only, jeton jamais imprimé). Sortie : agrégats seulement, refs hachées (`fnv64`). |
+
+## Prod
+
+**Prod nicht gelesen.** Deux raisons :
+- le brief initial de T-C interdit la lecture en staging ou en prod ;
+- aucun accès autorisé n'existe dans cette session ; je n'ai rien contourné et je n'ai pas consulté l'environnement.
+
+Le lecteur est écrit et testé sur des données **inventées** de même forme (`__tests__/fixtures/prod-form-erfunden.json`, uuids fictifs). Résultat sur la fixture : 2 véhicules rejoués, 1 rupture unique ; 1 logement, 1 rupture ; 2 titulaires, 1 rupture ; 1 Schicht sans horaire comptée dans `fehlt`. Pour lire la prod, REPRISE lance `node scripts/v2-resilienz/bruchstellen-lesen.mjs --ref=prod --heute=<jour>` par sa voie read only, ou `--abfragen` puis `--lesen-aus`.
+
+## Section → fichier → test
+
+| § | Contenu | Fichier(s) | Test(s) |
+|---|---|---|---|
+| 8.3 Remplaçants indépendants | Retrait puis autre affectation complète, ressources secondaires comprises ; dépendance commune exclue | `fragilitaet.js` (entfernen), `ruptur.js`, `modell.js` (gemeinsameAbhaengigkeit, unbrauchbar) | `stoerung09.test.js` (9.4 ①, agence commune) ; `ruptur.test.js` (« un repli qui dépend de la même ressource… », logements « même bailleur », relais dépendant) |
+| 8.3 Point unique de rupture | Retrait successif, classement | `fragilitaet.js` (einzelpunkte), `ruptur.js` (rangliste) | `stoerung09.test.js` (point unique) ; `ruptur.test.js` (classement en données) ; `bruchstellen-lesen.test.js` (agrégats) |
+| 8.3 Réserve mobilisable | Après réservation de l'existant ; ressource commune | `fragilitaet.js` (reserve) | `stoerung09.test.js` (réserve 2 → 0) |
+| 8.3 Marge de temps | Dernier instant moins maintenant | `letzterMoment.js`, `ruptur.js` (moment, fristMinute) | `letzterMoment.test.js` ; `ruptur.test.js` (FP-1 : marge 16 Std.) |
+| 8.3 Capacité de suppléance | 4 listes, droits, capacité | `buero.js`, `ruptur.js` (bueroRejeu) | `buero.test.js` ; `ruptur.test.js` (titulaires) |
+| 8.3 Effet d'une acquisition | Rejouer avec une ressource en plus | `ersatz.js` / `ruptur.js` (même monde plus une ressource) | `ruptur.test.js` (« avec un troisième véhicule indépendant, le repli est V-3 ») ; `stoerung09.test.js` (E-A2 sans dépendance = vrai repli) |
+| 8.4 Options qui expirent | À rebours, parallèles, frist plus tôt, décision ≠ départ, Berlin, été/hiver | `letzterMoment.js`, `ruptur.js` | `letzterMoment.test.js` (20:15, 18:00, parallèles, R05) ; `ruptur.test.js` (Fristen été/hiver, nuits de 7 et 9 Std.) |
+| (vague 1) 9.4, 11.2, 12.1, 7.4, 7.8 | Voir plus bas | — | `stoerung09.test.js`, `buero.test.js`, `betten-kosten.test.js` |
+
+## Tests et build
+
+- `TZ=UTC npx vitest run src/modules/v2/resilienz` : **86/86** ; `TZ=Europe/Berlin` : **86/86**.
+- `TZ=UTC` et `TZ=Europe/Berlin npx vitest run src/modules/v2` (kern, l0, zeit, propagation, recette, ressources, resilienz, keine-lohn) : **324/324** chacun, 18 fichiers.
+- `npx eslint src/modules/v2/resilienz scripts/v2-resilienz` : propre.
+- Build avec adresses factices : vert, **137** assets. 0 occurrence du lot dans `dist`. L'hôte de prod y figure toujours **une fois**, via `src/supabase.js:41`, qui existait avant le lot. `App.jsx` : 22520 lignes.
+
+## Tables lues (blocs `create table`, lecture seule)
+
+| Table | Définition | Colonnes lues |
+|---|---|---|
+| `fahrzeuge` | `supabase/migrations/20260717200000_p3_fuhrpark_dateien.sql:124` | id, status, typ |
+| `fahrzeug_zuordnungen` | même migration, `:155` | fahrzeug_id, mitarbeiter_id, von, bis |
+| `schichten` | `20260717000002_tables_kern.sql:151` | id, baustelle_id, datum, von, bis, status |
+| `schicht_zeilen` | `20260912140000_m1_planung_schichten_eigene_tabellen.sql` | schicht_id, mitarbeiter_id, mit_auto |
+| `unterkuenfte` | `20260912190000_unterkunft_fahrgemeinschaft_tabellen.sql:106` | id, status, baustelle_id, plaetze |
+| `unterkunft_belegungen` | même migration, `:170` | id, unterkunft_id, mitarbeiter_id, bett, von, bis |
+| `tagesbericht_funktionen` | `20261124210000_tagesbericht_basis.sql:88` | id |
+| `tagesbericht_zuordnungen` | même migration, `:113` | profil_id, funktion_id, art, gueltig_ab, gueltig_bis |
+| `tagesbericht_fenster` | `20261125200000_tagesbericht_vertretung.sql:83` | profil_id, von, bis (jamais un motif) |
+
+## Données manquantes (vague 2, en plus de la vague 1)
+
+1. Places d'un véhicule : **aucune colonne** dans `fahrzeuge`. R-C les lit par l'outil `sitzplaetze`. Le lecteur T-C ne l'importe pas (chaîne impure) → « Plätze nicht gemessen ».
+2. Permis : `fuehrerscheine` n'est pas lu par le script → « unbekannt » → les véhicules restent « zu bestätigen ».
+3. `haengtAn` / `abhaengig` (conducteur unique, bailleur, agence, relais qui dépend d'un titulaire) : aucune source. Les ruptures par dépendance commune ne sortent donc qu'avec une donnée fournie.
+4. Besoin de lit par nuit : aucune table. Le lecteur le déduit des Belegungen existantes : le retrait d'une maison mesure les nuits **déjà prouvées** qui tombent.
+5. Tâches de bureau avec durée : aucune. Le lecteur rejoue des « Funktionstage » (chaque fonction, chaque jour ouvré) de durée inconnue → liste ③.
+6. Durées de préparation et de trajet par engagement, et Fristen de devis ou de location : aucune source → « vorlauf: nicht gemessen ».
+7. Le plan réel (`schichten` contre la lecture KV selon `read_from`) : à confirmer par REPRISE avant une lecture prod.
+
+## Décisions (vague 2)
+
+- **Prod non lue** : le brief initial l'interdit, et la vague 2 permet ce repli.
+- **traegerAm absent du lecteur prod** : le script ne l'importe pas (sa chaîne atteint la paie). Il utilise une règle de suppléance **simplifiée**, signalée `regelBuero: "vereinfacht"`, sans fériés RP ni « Kann nicht ». Les résultats bureau restent donc à confirmer.
+- **Unités séparées** : véhicules en Personenstunden (segment × taille de l'équipe), logements en Personennächte, bureau en tâches. Elles ne s'additionnent jamais dans le classement.
+- **Retrait d'un logement** : le repli « capacité dans une autre maison » vaut toujours « zu bestätigen » (capacité ≠ preuve).
+- `docs/LECTURE-INTEGRALE.md` et `scripts/lecture/registre-pruefen.mjs` sont récupérés de `reprise/lecture-integrale-1216` pour la preuve, **non commités** sur ma branche (ils appartiennent à REPRISE).
+
+## Questions pour REPRISE / R-A / R-B / R-C
+
+- **R-B** : une affectation commune personnes + ressources avec retrait (`ohne`, `fest`) permettrait de retirer `ersatz.js`.
+- **R-C** : ajouter `haengtAn` (ou un champ équivalent) au contrat des véhicules et des maisons ?
+- **REPRISE** : lancer le lecteur en read only sur la prod quand tu le décides, et confirmer la source du plan (`schichten` ou KV).
+
+## Complément vague 2 (bus REPRISE f4601fe84e)
+
+- `origin/reprise/v2-integration-1216` (@b4829f8781) est fusionnée dans ma branche (`c8c3a60ea0`), sans conflit. R-A et R-C y étaient déjà inclus. Le merge ne modifie aucun fichier de `resilienz`.
+- `resilienz/buero.js` garde `traeger` injecté. `resilienz/lesen/suchauftrag.js` n'a plus **aucun** import (outils injectés).
+- Résultats sur la base intégrée :
+  - `TZ=UTC` et `TZ=Europe/Berlin npx vitest run src/modules/v2/resilienz` : **86/86** chacun ;
+  - banc `keine-lohn` filtré sur `resilienz` : 13/13 verts ;
+  - eslint propre ; build factice : 137 assets, 0 occurrence du lot ; App.jsx : 22520 lignes.
+- `src/modules/v2` entier sur la base intégrée : 585/588. Les **3 échecs** sont tous dans le banc keine-lohn, sur `dossier/lesen/{index,projekte,wochenplan}.js` : ce n'est pas mon lot, je n'y touche pas. Le banc commun ne sera donc vert en entier que lorsque le lot `dossier` aura été corrigé.
+- Planspiel : non touché.
+
+---
+
+# Vague 1 (16.12, matin)
+
 ## ADAPTATION
 
 | Ce que dit le concept | Ce que l'app a vraiment (fichier:ligne) | Ce qu'on fait |
@@ -68,7 +195,7 @@ Lecteurs (`lesen/`, pas réexportés par `index.js`) : `suchauftrag.js` et `unte
 
 - `TZ=UTC npx vitest run src/modules/v2/resilienz` : **59/59**.
 - `TZ=Europe/Berlin npx vitest run src/modules/v2/resilienz` : **59/59**.
-- Pureté (`__tests__/reinheit.test.js`, avec l'aide `kern/__tests__/reinheit.js` de R-A) : chaque moteur passe, sans supabase, réseau ni stockage, même transitivement. Aucun moteur n'importe `lesen/` ni `externeSuche`. Aucun fichier hors du lot n'importe `v2/resilienz`. Aucun `.jsx`.
+- Pureté (`__tests__/reinheit.test.js`, avec l'aide `kern/__tests__/reinheit.js` de R-A) : chaque moteur passe, sans supabase, réseau ni stockage, même transitivement. **Erreur de vague 1, corrigée par REPRISE (b4829f8781) :** cette aide ne détecte pas la paie, et `traegerAm.js` (comme `entscheidung.js`, importé par le lecteur suchauftrag) atteint `lib/lohnEinstellungenWirkung` par `tagesbericht/logic → lib/feiertageLand`. Voir la vague 2. Aucun moteur n'importe `lesen/` ni `externeSuche`. Aucun fichier hors du lot n'importe `v2/resilienz`. Aucun `.jsx`.
 
 ## Build
 
@@ -119,4 +246,6 @@ Lecteurs (`lesen/`, pas réexportés par `index.js`) : `suchauftrag.js` et `unte
 - Bank: src/modules/v2/resilienz/__tests__/ (UTC und Europe/Berlin), inkl. Reinheitstest (kein supabase, auch nicht transitiv).
 ```
 
-V2 PRÊT T-C e351040c53
+(Vague 1 livrée : V2 PRÊT T-C e351040c53.)
+
+V2 PRÊT T-C vague 2 c8c3a60ea0

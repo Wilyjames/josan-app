@@ -9,3 +9,4 @@ export * from "./betten.js";
 export * from "./mobilitaet.js";
 export * from "./anwendung.js";
 export * from "./kosten.js";
+export * from "./ruptur.js";

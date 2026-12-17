@@ -1,0 +1,586 @@
+{
+ "agent": "T-C",
+ "vague": 2,
+ "fichiers": {
+  "src/modules/v2/resilienz/anwendung.js": {
+   "lignes": 81,
+   "tranches": [
+    [
+     1,
+     44,
+     "vorAnwendungPruefen : ressources disparues de la prévisualisation → actions dépendantes invalidées en cascade (abhaengig), engagements intacts conservés, version comparée ; aucune écriture"
+    ],
+    [
+     45,
+     81,
+     "teilErgebnis (erhalten/gescheitert/ausgesetzt, nichtWiederholen = pas de double location) et ablehnen (retire seulement les zuteilungen de C, dépenses déjà engagées signalées via preisVon, « nicht gemessen » sans prix)"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/betten.js": {
+   "lignes": 78,
+   "tranches": [
+    [
+     1,
+     30,
+     "en-tête : nuitées arrivée incluse/départ exclu (kern aufenthaltNaechte), capacité ≠ preuve, externeSuche éteinte ; import kern + modell seulement"
+    ],
+    [
+     31,
+     78,
+     "naechteDecken : un lit = une personne par nuit, conflit nommé, annulations exclues, capacité sans nom, verdict kern zu_bestaetigen + suchAuftrag (abreise = dernière nuit + 1 via plusTage)"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/buero.js": {
+   "lignes": 78,
+   "tranches": [
+    [
+     1,
+     32,
+     "en-tête vague 2 (correction REPRISE b4829f8781) : traegerAm INJECTÉ (o.traeger) car sa chaîne atteint lib/lohnEinstellungenWirkung ; import kern seul"
+    ],
+    [
+     33,
+     78,
+     "bueroAbwesenheit : refus « Daten fehlen » sans période ou sans règle ; absence simulée en fenster sur copie ; 4 listes, capacité minutes/jour, nurKatalog ou durée absente → « unbekannt », droit manquant → ohneEmpfaenger, première échéance à risque"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/ersatz.js": {
+   "lignes": 142,
+   "tranches": [
+    [
+     1,
+     50,
+     "en-tête : interface locale d'affectation commune (R-B absent en vague 1), règles indivisibilité, nachlauf, ordre 8.2 ; postenVon déplie « 2 SI » en deux postes"
+    ],
+    [
+     51,
+     142,
+     "besteZuteilung : candidats par passt/verfuegbarFuer/fest, DFS bornée (maxKnoten → abgebrochen), score [protégés, couverts, nicht gemessen, coût, non confirmés], contrôle final zuteilungKonflikte, offen/fehlend, kosten avec quelle"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/fragilitaet.js": {
+   "lignes": 181,
+   "tranches": [
+    [
+     1,
+     50,
+     "entfernen (début) : unbrauchbar (cascade haengtAn) + gemeinsameAbhaengigkeit exclue du repli (vague 2), 1er essai plan figé, 2e essai rejeu complet → umbau"
+    ],
+    [
+     51,
+     110,
+     "suite entfernen : nurAbhaengigerErsatz recalculé sans les ressources communes (visible, jamais compté), heures d'équipe indivisible, verdict par engagement (engagementVerdikt : nicht_moeglich / zu_bestaetigen si non confirmé / bereit)"
+    ],
+    [
+     111,
+     181,
+     "einzelpunkte (retrait successif, tri par engagements tombés), reserve (ajout de postes jusqu'à l'échec sur plan figé), exposition (union par poste, indivisible → gain isolé 0), gesamtZustand, fehlendeQuellen"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/index.js": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "point d'entrée : réexporte les 10 moteurs purs dont ruptur.js (vague 2) ; lesen/ volontairement non réexporté"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/kosten.js": {
+   "lignes": 64,
+   "tranches": [
+    [
+     1,
+     64,
+     "betragLesen (montant seulement avec quelle tabelle.spalte ou Testdaten), summe partielle explicite, kostenNachBuchung : contre décision initiale, repli actuel avec storno, coût évitable, mandat ; storno inconnu → « ab … €, Storno nicht gemessen »"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/letzterMoment.js": {
+   "lignes": 82,
+   "tranches": [
+    [
+     1,
+     35,
+     "en-tête 8.4 : à rebours depuis le début de service, parallèles = la plus longue, frist plus tôt, décision ≠ départ ; uhrText Berlin via berlinTeile"
+    ],
+    [
+     36,
+     82,
+     "letzterMoment : données absentes → zu_bestaetigen « Daten fehlen » ; schritte, spaetesterStart (1re étape physique), abfahrt, bindend frist/ablauf, marge ; optionenNachDringlichkeit (valides, expirées, inconnues)"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/mobilitaet.js": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "mitfahrerBetroffen : conducteur/véhicule retiré (cascade haengtAn) → tous les passagers restants, autre conducteur admissible (fahrer:true), véhicule libre ; règle reprise de fahrgemeinschaftZwilling.js:31 sans import (chaîne impure)"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/modell.js": {
+   "lignes": 115,
+   "tranches": [
+    [
+     1,
+     57,
+     "forme Welt, SCHALTER concept:v2_resilienz_1216, passt (fonction + zulaessig), verfuegbarFuer (segment entier), belegtSegment/stoertSich avec nachlaufMin (R08)"
+    ],
+    [
+     58,
+     115,
+     "unbrauchbar (cascade sans boucle avec chemin), gemeinsameAbhaengigkeit (vague 2 : dépendance partagée = pas un repli), preisVon (eigen / nicht_gemessen / betrag cité), engagementsVon, hauptSegment, ungelesen"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/ruptur.js": {
+   "lignes": 164,
+   "tranches": [
+    [
+     1,
+     45,
+     "en-tête vague 2 : rejeu des retraits sur fahrzeugePruefen/bettenPruefen de R-C ; fristMinute (Berlin, été/hiver) ; wegMitGemeinsamen ; moment() via letzterMoment (vorlauf « nicht gemessen » sans durées)"
+    ],
+    [
+     46,
+     110,
+     "fahrzeugRejeu (direkt/verdraengt, ersatz indépendant, nurAbhaengigerErsatz via 2e passe, umgestellt, Personenstunden) et bettRejeu (Personennächte perdues, capacité de repli → zu_bestaetigen, ohneBett → nicht_moeglich, dépendance commune)"
+    ],
+    [
+     111,
+     164,
+     "bueroRejeu (chaque titulaire haupt, absents liés par abhaengig, tâches touchées, frist → dernière décision) ; zeile ; bruchstellen : quellen, vollstaendig, rangliste triée (ohneErsatz, heures, nombre, ref) en données"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/lesen/suchauftrag.js": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "lecteur corrigé vague 2 : suchLinks/suchFiche INJECTÉS (entscheidung.js atteint supabase et la paie), sans outil « nicht gelesen », bucht:false, externeSuche « aus »"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/lesen/unterkunft.js": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "buchungenAusUnterkuenften : Belegung de l'app (bis inclus) → abreise = bis + 1, séjour ouvert borné à horizontBis et marqué offen, aucun import"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/__tests__/_welt09.js": {
+   "lignes": 32,
+   "tranches": [
+    [
+     1,
+     32,
+     "monde fictif ch. 09 : MISSION lun. 22 h–mar. 6 h, NACHT15, R-A/R-B/R-C, S1/S2, E-A 320 / E-B 400 / V-L 90 / lit 55 en Testdaten, V-B panne (verfuegbar [])"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/__tests__/betten-kosten.test.js": {
+   "lignes": 94,
+   "tranches": [
+    [
+     1,
+     50,
+     "R42, R06, R43 : 1/5, séjour finissant à l'arrivée = 0, 20/1/19, conflit de lit, annulation exclue, capacité sans nom"
+    ],
+    [
+     51,
+     94,
+     "retrait d'un lit (5 nuits tombent), lecteur bis+1, coûts R19/R60/9.6 (480, +15, mandat 470, repli 320/410, poursuite 160/70), prix sans source"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/__tests__/bruchstellen-lesen.test.js": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     53,
+     "lecteur scripts : requêtes nurLesend sans colonnes nominatives, rejeu sur fixture inventée (agrégats), aucun uuid en sortie, requête absente = REFUS, bis+1, règle simplifiée"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/__tests__/buero.test.js": {
+   "lignes": 78,
+   "tranches": [
+    [
+     1,
+     40,
+     "banc R29 avec traegerStub injecté (correction REPRISE) : monde EL-1/EL-2 geteilt + V-1 rang 1, tâches t1–t6"
+    ],
+    [
+     41,
+     78,
+     "un titulaire, profil complet (unzureichend 1,5/1 Std.), capacité inconnue, droit manquant, 10 lignes de catalogue sans durée, règle absente et période absente → Daten fehlen"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/__tests__/lesen.test.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "suchauftrag avec suchLinks/suchFiche importés par le BANC seulement ; sans outil : sans liens, nicht gelesen"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/__tests__/letzterMoment.test.js": {
+   "lignes": 78,
+   "tranches": [
+    [
+     1,
+     78,
+     "8.4 : 20:15 / départ 20:45, frist 18:00 marge 2 Std., parallèles, validations, expiré, Daten fehlen ; nuit dim.→lun., 29.03 (01:00), 25.10 (02:30 première occurrence), 420/540 min"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/__tests__/reinheit.test.js": {
+   "lignes": 50,
+   "tranches": [
+    [
+     1,
+     50,
+     "pureté de chaque moteur (reinheit R-A), pas d'import lesen/ ni externeSuche, clé, aucun fichier hors lot n'importe v2/resilienz, aucun .jsx"
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/__tests__/ruptur.test.js": {
+   "lignes": 142,
+   "tranches": [
+    [
+     1,
+     48,
+     "véhicules ch. 09 sur R-C : V-B sans effet, V-R → B, V-L → C, classement 3 ruptures en données (16 Std.)"
+    ],
+    [
+     49,
+     95,
+     "dépendance commune (Fahrer-1) : pas de repli, V-3 indépendant ; cascade de la ressource commune ; logements H1/H2 : nicht_moeglich, capacité → zu_bestaetigen, même bailleur"
+    ],
+    [
+     96,
+     142,
+     "titulaires (stub injecté) : relais V-1, FP-1 sans relais (décision 15.12 08:00, marge 16 Std.), relais dépendant, règle absente ; fristMinute été/hiver ; nuits de 7 et 9 Std."
+    ]
+   ]
+  },
+  "src/modules/v2/resilienz/__tests__/stoerung09.test.js": {
+   "lignes": 221,
+   "tranches": [
+    [
+     1,
+     80,
+     "9.3/R12 P0 320, P1 465, R02 ordre inversé ; 9.4 ① E-A (400, 545, +145/+225, umbau B:E-B), ② V-L"
+    ],
+    [
+     81,
+     150,
+     "9.4 ③–⑥ (exposition 16 Std., 720/865, V-R → B nicht_moeglich, refus de C) ; 8.3 points uniques, réserve commune, haengtAn, dépendance commune agence (vague 2)"
+    ],
+    [
+     151,
+     221,
+     "source non lue interdit bereit ; R15 (a2–a4 invalidées), R17 (teilweise, nichtWiederholen), R08 (nachlauf 60), R09 (passagers, nouveau conducteur, véhicule retiré)"
+    ]
+   ]
+  },
+  "src/modules/v2/ressourcen/fahrzeug.js": {
+   "lignes": 151,
+   "tranches": [
+    [
+     1,
+     83,
+     "R-C : FZ_TEXT, fahrzeugEignung (werkstatt, stillgelegt, sperre, zulaessigFuer vs baustelle, belegt étranger sauf membre de l'équipe, intervalle entier, sitze inconnu = unsicher, extern jamais sûr), fahrerStand"
+    ],
+    [
+     84,
+     151,
+     "fahrzeugePruefen : protégés d'abord, groupes de chevauchement (union-find), zuteilen sûrs puis incertains, verdict par engagement (FZ_ALLE_VERGEBEN / KEIN_KANDIDAT → nicht_moeglich), conducteur absent → nicht_moeglich ; L5 le rejoue sans la ressource"
+    ]
+   ]
+  },
+  "src/modules/v2/ressourcen/betten.js": {
+   "lignes": 189,
+   "tranches": [
+    [
+     1,
+     77,
+     "R-C : règle de la maison bis inclus (deckt d'unterkunft/logic), BETT_TEXT, hausAktiv, bedarfNaechte, personenVon, laeufe ; import unterkunft/logic.js (pur, non relu par T-C : 2395 lignes, périmètre R-C)"
+    ],
+    [
+     78,
+     141,
+     "bettenPruefen : par nuit et personne, preuve nominative, doublon de lit → pas de preuve, capacité (réservation sans nom du chantier puis places libres, comptée une fois par nuit)"
+    ],
+    [
+     142,
+     189,
+     "verdicts : personenNaechte {soll, nachgewiesen, kapazitaet, fehlt, offen}, fehlend par nuit, suche par suite de nuits avec suchLinks/suchFiche injectés, bucht:false"
+    ]
+   ]
+  },
+  "src/modules/v2/ressourcen/kernBruecke.js": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     31,
+     "pont R-C vers le kern : alias, ZUSTAND, nachtSegment, deckt (segment entier), datumDe, verdikt = kern + engagementId/domaene/extra"
+    ]
+   ]
+  },
+  "src/modules/v2/ressourcen/zuteilung.js": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "zuteilen par chemins augmentants (copie de paar1215 pour la pureté), gruppen union-find"
+    ]
+   ]
+  },
+  "src/modules/v2/ressourcen/index.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "porte R-C : clé concept:v2_ressourcen_1216 via schalterKarte, ressourcenPruefen réunit 4 domaines, pire état par engagement"
+    ]
+   ]
+  },
+  "src/modules/v2/ressourcen/buero.js": {
+   "lignes": 87,
+   "tranches": [
+    [
+     1,
+     87,
+     "bueroPruefen : cellule du Vertretungsplan serveur → verdict (gehalten/vertreten bereit, konflikt zu_bestaetigen, ungedeckt nicht_moeglich, sans cellule Daten fehlen), capacité « nicht gemessen »"
+    ]
+   ]
+  },
+  "src/modules/v2/ressourcen/lesen/bettenLesen.js": {
+   "lignes": 18,
+   "tranches": [
+    [
+     1,
+     18,
+     "lecteur R-C : maisons telles quelles par laden injecté, quelleLesen, outils suchLinks/suchFiche injectés"
+    ]
+   ]
+  },
+  "src/modules/v2/ressourcen/lesen/bueroLesen.js": {
+   "lignes": 18,
+   "tranches": [
+    [
+     1,
+     18,
+     "lecteur R-C : plan brut via laden, projection planProjizieren INJECTÉE (vertretungQuelle atteint lohn*), aucun motif d'absence"
+    ]
+   ]
+  },
+  "src/modules/v2/ressourcen/lesen/fahrzeugeLesen.js": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "lecteur R-C : statut, sperre, sitzplaetze injectés, disponibilité ouverte faute de calendrier, Zuordnungen à la journée (Berlin) → belegt avec personId, permis « unbekannt » sans outil"
+    ]
+   ]
+  },
+  "src/modules/v2/ressourcen/lesen/materialLesen.js": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "lecteur R-C matériel : artikelStand/materialVerlauf injectés, réservations datées au jour, jours annulés exclus (non branché par L5)"
+    ]
+   ]
+  },
+  "src/modules/v2/ressourcen/lesen/quelle.js": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "quelleLesen : sans lecteur, réponse nulle ou erreur → « nicht gelesen », jamais un faux vide"
+    ]
+   ]
+  },
+  "src/modules/v2/ressourcen/lesen/werkzeuge.js": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "liste nommée des outils de l'app injectés (fuhrpark, fahrgemeinschaft, material, unterkunft/entscheidung, vertretungQuelle) ; werkzeugeNehmen ne garde que les fonctions connues"
+    ]
+   ]
+  },
+  "src/modules/v2/kern/index.js": {
+   "lignes": 4,
+   "tranches": [
+    [
+     1,
+     4,
+     "réexport de zeit, vertrag, verdikt (R-A)"
+    ]
+   ]
+  },
+  "src/modules/v2/kern/verdikt.js": {
+   "lignes": 82,
+   "tranches": [
+    [
+     1,
+     82,
+     "GRUND, fnv64, stabileId(engagementId|segment|domaine), datenFehlen, verdikt (bereit rétrogradé si source non lue, bereit avec fehlend = erreur), schlechtester"
+    ]
+   ]
+  },
+  "src/modules/v2/kern/vertrag.js": {
+   "lignes": 109,
+   "tranches": [
+    [
+     1,
+     109,
+     "types et validateurs (Segment, Bedarf avec teilbar, Ressource, Zuteilung, Verdikt), zuteilungKonflikte (même ressource, segments qui se recouvrent), pruefeVerdikt (bereit interdit si non lu)"
+    ]
+   ]
+  },
+  "src/modules/v2/kern/zeit.js": {
+   "lignes": 246,
+   "tranches": [
+    [
+     1,
+     120,
+     "segments [von,bis) : istSegment, ueberlappt, schnitt, vereinigung, schnittListen, ohne, minutenEinmal, enthaelt ; jours ISO plusTage, tageZwischen, isoWoche"
+    ],
+    [
+     121,
+     246,
+     "Berlin : berlinTeile, berlinVersatz, berlinMinuten (heure sautée +1 h, heure doublée frueh/spaet), schichtSegment (fin spaet), tagSegment, nacht [18:00,06:00), naechteVon, aufenthaltNaechte, tagesStuecke, stundenText « Std. »"
+    ]
+   ]
+  },
+  "src/modules/v2/kern/__tests__/reinheit.js": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "aide R-A : suit les imports statiques/dynamiques, signale supabase, réseau/stockage, paquet externe, sortie d'un dossier ; ne signale PAS la paie (d'où le banc keine-lohn de REPRISE)"
+    ]
+   ]
+  },
+  "src/modules/v2/__tests__/keine-lohn.test.js": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "banc REPRISE : chaque .js de la V2 hors __tests__ ne doit atteindre ni lohn*, lohnsaetze, src/lib/lohn, modules/lohn, AbwesenheitenView, woche.js, vertretungQuelle.js ; il a trouvé resilienz/lesen/suchauftrag.js (corrigé)"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/traegerAm.js": {
+   "lignes": 365,
+   "tranches": [
+    [
+     1,
+     104,
+     "contrat D2 traegerAm (règles ①–⑦ : absence par fenêtre/statut/inactif, haupt présent, geteilt, rang, ungedeckt, week-end/fériés RP, archivage) ; imports lib/dates, konstanten, logic (feiertageRP → chaîne vers la paie) ; textes VERTRETUNG_TEXTE"
+    ],
+    [
+     105,
+     211,
+     "werktagRP, rangVon, archivTag, abwesendAm (booléen, jamais le motif), inKraftAm, personen (rang puis début), traegerAm (konflikt, week-end, haupt, remplaçants par rang hors kannNicht)"
+    ],
+    [
+     212,
+     365,
+     "tageVonBis, traegerZeitraum, zuMelden, ungedecktZeitraum, vertretungenAm/zuVertretenAm (non-fuite), fensterPruefen, fensterRueckwirkend, zuordnungPruefen, geteiltPruefen ; règle injectée par l'appelant, non importée par la V2"
+    ]
+   ]
+  },
+  "scripts/v2-resilienz/bruchstellen-lesen.mjs": {
+   "lignes": 178,
+   "tranches": [
+    [
+     1,
+     58,
+     "en-tête et requêtes nommées : 9 SELECT sans colonne nominative (fahrzeuge, zuordnungen, schichten, schicht_zeilen, unterkuenfte, belegungen, tagesbericht_*), horizon heute+tage"
+    ],
+    [
+     59,
+     124,
+     "traegerVereinfacht (signalée, sans fériés RP ni kannNicht) ; aufbauen : Schichten avec mit_auto → besoins véhicule, Belegungen → besoins lits (bis+1), Funktionstage du bureau, compteurs fehlt"
+    ],
+    [
+     125,
+     178,
+     "aggregat (comptes, rangliste refs hachées fnv64), messen (nurLesend AVANT chaque envoi), dateiPorte (absente = REFUS), main (--abfragen, --lesen-aus, --ref via apiLesen read only ; jeton jamais imprimé)"
+    ]
+   ]
+  },
+  "scripts/kollision/messung.mjs": {
+   "lignes": 236,
+   "tranches": [
+    [
+     1,
+     90,
+     "en-tête lecture seule triple (nurLesend, transaction read only, read_only:true), refs autorisées, nurLesend (une instruction, SELECT/WITH, mots d'écriture et fonctions refusés), PRAEFIXE, falten, DOMAENEN, EIGENE_TABELLEN"
+    ],
+    [
+     91,
+     160,
+     "abfragen : spuren, ereignisse, beiseite, abbruch, kv, tabellen, zaehler, schreiber (agrégats, aucun nom ni uid) ; domaeneVon"
+    ],
+    [
+     161,
+     236,
+     "rangliste, raten, lesen (API de gestion, jeton masqué dans l'erreur), messen, main (Erlaubnisliste) — nurLesend et lesen réutilisés par bruchstellen-lesen"
+    ]
+   ]
+  },
+  "scripts/reparatur/_rahmen.mjs": {
+   "lignes": 223,
+   "tranches": [
+    [
+     1,
+     87,
+     "cadre réparation : requêtes nommées, --lesen-aus (absente = REFUS), REPARATUR_FREIGEGEBEN=false, nurLesend (portes qui écrivent par select refusées), porteOeffnen"
+    ],
+    [
+     88,
+     165,
+     "sichtBeweisen, vorDemSchreiben (photo relue), photoFuerPruefen, laufen, akteurArg/akteurPruefen (comptes test), relecture, claimsVon — écriture non reprise par T-C"
+    ],
+    [
+     166,
+     223,
+     "verlaufProbe (bloc annulé), verlaufPorte, verlaufAnhaengen (event_log relu) — modèle seulement, aucune écriture dans le lecteur T-C"
+    ]
+   ]
+  }
+ }
+}

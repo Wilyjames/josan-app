@@ -10,7 +10,7 @@
 //  PUR : kern + modell + ersatz.
 // ============================================================
 import { minutenEinmal, dauer, ueberlappt, stundenText, verdikt, GRUND, schlechtester } from "../kern/index.js";
-import { DOMAENE, liste, unbrauchbar, engagementsVon, hauptSegment, ungelesen } from "./modell.js";
+import { DOMAENE, liste, unbrauchbar, gemeinsameAbhaengigkeit, engagementsVon, hauptSegment, ungelesen } from "./modell.js";
 import { besteZuteilung, postenVon } from "./ersatz.js";
 
 
@@ -29,18 +29,21 @@ function engagementMinuten(welt, engagementId) {
 export function entfernen(welt = {}, plan = {}, { ohne = [], geschuetzt = [] } = {}) {
   const z = liste(plan.zuteilungen);
   const weg = unbrauchbar(welt.ressourcen, ohne);
+  // vague 2 : ce qui partage une dépendance avec le retiré n'est JAMAIS un repli (8.3) — exclu de la recherche, listé à part
+  const geteilt = gemeinsameAbhaengigkeit(welt.ressourcen, ohne, weg);
+  const ohneAlle = [...liste(ohne), ...geteilt.keys()];
   const direkt = z.filter((x) => liste(ohne).includes(x.ressourceId));
   const ueberAbh = z.filter((x) => weg.has(x.ressourceId) && !liste(ohne).includes(x.ressourceId));
   const betroffenIds = [...new Set([...direkt, ...ueberAbh].map((x) => x.engagementId))].sort();
   const unberuehrt = z.filter((x) => !betroffenIds.includes(x.engagementId));
   // repli : les engagements touchés repartent de zéro (équipe indivisible), le reste du plan est figé
-  let rep = betroffenIds.length ? besteZuteilung(welt, { engagements: betroffenIds, geschuetzt, ohne, fest: unberuehrt }) : null;
+  let rep = betroffenIds.length ? besteZuteilung(welt, { engagements: betroffenIds, geschuetzt, ohne: ohneAlle, fest: unberuehrt }) : null;
   // 1er essai : repli SANS toucher aux autres engagements. 2e essai, si un engagement touché reste ouvert : on rejoue tout
   // le plan (retour sur les choix, 7.6) — le repli exige alors de DÉPLACER des affectations ailleurs (umbau, à confirmer).
   let umbau = [];
   if (rep && rep.offen.length) {
     const alle = [...new Set(z.map((x) => x.engagementId))].sort();
-    const voll = besteZuteilung(welt, { engagements: alle, geschuetzt, ohne });
+    const voll = besteZuteilung(welt, { engagements: alle, geschuetzt, ohne: ohneAlle });
     const andereBleiben = alle.filter((e) => !betroffenIds.includes(e)).every((e) => voll.gedeckt.includes(e));
     if (andereBleiben && voll.gedeckt.filter((e) => betroffenIds.includes(e)).length > rep.gedeckt.length) {
       umbau = voll.zuteilungen.filter((x) => !betroffenIds.includes(x.engagementId) && !z.some((y) => y.engagementId === x.engagementId && y.ressourceId === x.ressourceId && y.rolle === x.rolle));
@@ -53,11 +56,12 @@ export function entfernen(welt = {}, plan = {}, { ohne = [], geschuetzt = [] } =
     const verloren = z.filter((x) => x.engagementId === e && weg.has(x.ressourceId));
     const nachher = rep ? rep.zuteilungen.filter((x) => x.engagementId === e) : [];
     const gedeckt = !!rep && rep.gedeckt.includes(e);
-    // un repli est INDÉPENDANT si aucune ressource du repli ne partage une dépendance commune avec ce qui est retiré
-    const gemeinsam = nachher.filter((x) => {
-      const r = liste(welt.ressourcen).find((y) => y.id === x.ressourceId);
-      return liste(r && r.eigenschaften && r.eigenschaften.haengtAn).some((h) => liste(welt.ressourcen).filter((y) => unabh.has(y.id)).some((y) => liste(y.eigenschaften && y.eigenschaften.haengtAn).includes(h)));
-    }).map((x) => x.ressourceId);
+    // repli seulement possible avec une ressource à dépendance commune : visible, jamais compté
+    let nurAbhaengig = [];
+    if (!gedeckt && geteilt.size) {
+      const r2 = besteZuteilung(welt, { engagements: [e], geschuetzt, ohne, fest: unberuehrt });
+      if (r2.gedeckt.includes(e)) nurAbhaengig = [...new Set(r2.zuteilungen.map((x) => x.ressourceId).filter((id) => geteilt.has(id)))].sort();
+    }
     const minuten = engagementMinuten(welt, e);
     const neu = nachher.filter((x) => !z.some((y) => y.engagementId === e && y.ressourceId === x.ressourceId && y.rolle === x.rolle));
     return {
@@ -67,13 +71,14 @@ export function entfernen(welt = {}, plan = {}, { ohne = [], geschuetzt = [] } =
       // équipe indivisible : un seul poste perdu expose TOUTES les heures de l'équipe (9.2)
       stundenBetroffen: stundenText(minuten), minutenBetroffen: minuten,
       naechte: z.filter((x) => x.engagementId === e && weg.has(x.ressourceId) && x.rolle === "bett").map((x) => x.segment),
-      ersatz: gedeckt ? { zuteilungen: nachher, neu, unabhaengig: gemeinsam.length === 0, gemeinsameAbhaengigkeit: gemeinsam, umbau } : null,
+      ersatz: gedeckt ? { zuteilungen: nachher, neu, unabhaengig: true, umbau } : null,
+      nurAbhaengigerErsatz: nurAbhaengig, gemeinsam: nurAbhaengig.map((id) => ({ id, gemeinsam: geteilt.get(id) })),
       offen: gedeckt ? [] : liste(rep && rep.offen).filter((o) => o.engagementId === e),
       verdikt: engagementVerdikt(welt, ab.get(e), { gedeckt, rep, e }),
     };
   });
   return {
-    ohne: liste(ohne), ausgeschlossen: [...weg.entries()].map(([id, warum]) => ({ id, warum })),
+    ohne: liste(ohne), ausgeschlossen: [...weg.entries()].map(([id, warum]) => ({ id, warum })), gemeinsamAusgeschlossen: [...geteilt.keys()].sort(),
     betroffen, unberuehrt: [...new Set(unberuehrt.map((x) => x.engagementId))].filter((e) => !umbau.some((u) => u.engagementId === e)).sort(), umbau,
     kosten: rep ? rep.kosten : { bekannt: 0, posten: [], nichtGemessen: [] }, abgebrochen: !!(rep && rep.abgebrochen),
   };
