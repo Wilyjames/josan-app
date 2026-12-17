@@ -24,10 +24,13 @@ P1 VOIR · P2 RÉGLER par Ablauf / domaine / « Alles auf Maximum » (Lohn: manu
 - Vérifié : bancs pupitre 11+8 verts ; gardes planspiel-1215-garde 8 fichiers verts UTC et Berlin ; build factice 140 assets,
   0 hôte réel ; morceau spaet (chargé clé AUS) inchangé en taille ; générateur --check à jour ; echtzeit-karte et rassembler --check OK.
 
-## PRÉSENT
-P1, étape : banc planspiel-1215-sicherheit (navigateur) à relancer seul (coupé à 600 s, sans verdict) en UTC et Berlin ;
-puis captures Playwright (1440×900 et 390, clé AN/AUS) ; puis « P LOT 1 PRÊT ». Aucun fichier non commité après le WIP.
-Note : 140 assets = plafond atteint (le pupitre a son morceau) — à signaler à la coordination.
+## PRÉSENT (15:20 UTC)
+P1 : écran corrigé après captures (Stufe réglée + « wirkt als Stufe n » quand le code plafonne ; pastilles en span) ; scène
+navigateur host/pupitre/__tests__/browser/pupitre.{html,jsx} (données inventées) pour les captures 1440×900 et 390, clé AN/AUS
+(images hors dépôt, décrites dans le message LOT 1). Banc planspiel-1215-sicherheit en cours (UTC puis Berlin, long).
+Purge des 53 Modelle v1 : plan envoyé à la coordination (filtre dans les sources de la ville docs/planspiel-1215/adapter.js et
+stadt/schicht-netz.js, lu sur window.PL_APP.ohneAlt posé par l'hôte sous planspiel:pupitre_1217, régénération par
+scripts/planspiel-1215/app-bauen.mjs) ; DÉPEND de reprise/c8-k8-alt-weg-1217 (src/lib/altWeg1217.gen.json) : fusion demandée.
 
 ## FUTUR
 1. P1 fin : sicherheit 8/8 UTC+Berlin, captures, message. « Purge des Modelle v1 de planspiel.gen.js » : demandée par la

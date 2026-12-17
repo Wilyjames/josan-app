@@ -13,8 +13,8 @@ import { STUFE_NAME, STATUS_TEXT, reglerDeckel } from "../../lesen/pupitre.js";
 export const PULT_CSS = `.ps-pult{margin-top:.75rem;background:var(--ps-nacht2,#0B1722);border:1px solid #16293A;border-radius:1rem;padding:1rem;color:var(--tinte,#F2F7FA)}
 .ps-pult h3{margin:0;font-size:var(--fs-lg,1.125rem);letter-spacing:.01em}
 .ps-pult .pp-unter{margin:.25rem 0 .75rem;color:var(--tx-body,#B9CEDC);font-size:var(--fs-sm,.875rem)}
-.ps-pult .pp-chips{display:flex;flex-wrap:wrap;gap:.375rem;margin:0 0 .75rem;padding:0;list-style:none}
-.ps-pult .pp-chip{display:inline-flex;align-items:center;gap:.375rem;border:1px solid #25435A;background:var(--ps-kn,#13283A);color:#E8F0F6;border-radius:999rem;padding:.25rem .625rem;font-size:var(--fs-xs,.75rem);line-height:1.4}
+.ps-pult .pp-chips{display:flex;flex-wrap:wrap;gap:.375rem;margin:0 0 .75rem}
+.ps-pult .pp-chip{white-space:nowrap;flex:0 0 auto;width:auto;max-width:none;display:inline-flex;align-items:center;gap:.375rem;border:1px solid #25435A;background:var(--ps-kn,#13283A);color:#E8F0F6;border-radius:999rem;padding:.25rem .625rem;font-size:var(--fs-xs,.75rem);line-height:1.4}
 .ps-pult .pp-chip[data-an="ja"]{border-color:rgba(61,220,151,.5);color:var(--st-ok,#3DDC97)}
 .ps-pult .pp-chip[data-an="nein"]{color:var(--tx-muted,#8FA6B8)}
 .ps-pult .pp-kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.5rem;margin-bottom:.875rem}
@@ -54,7 +54,7 @@ const SEITE = 40;
 function Leiter({ a }) {
   const deckel = a.paie ? 0 : a.deckel;
   const w = a.wirksam;
-  const label = a.paie ? tt("Lohn: manuell") : w == null ? `${tt("Stufe")}: ${tt("nicht gemessen")} · ${tt("höchstens")} ${deckel}` : `${tt("Stufe")} ${w} ${tt("von höchstens")} ${deckel}`;
+  const label = a.paie ? tt("Lohn: manuell") : w == null ? `${tt("Stufe")}: ${tt("nicht gemessen")} · ${tt("höchstens")} ${deckel}` : `${tt("Stufe")} ${Math.min(w, deckel)} ${tt("von höchstens")} ${deckel}`;
   return (
     <span className="pp-leiter" role="img" aria-label={label} title={label}>
       {[1, 2, 3, 4, 5].map((n) => <i key={n} data-st={n > deckel ? "zu" : w != null && n <= w ? "an" : "aus"} />)}
@@ -74,7 +74,7 @@ function AblaufZeile({ a, offen, umschalten }) {
       <div className="pp-meta">
         {a.paie ? <span className="pp-warn"><b>{tt("Lohn: manuell")}</b></span> : (
           <>
-            <span><b>{a.wirksam == null ? tt("nicht gemessen") : `${tt("Stufe")} ${a.wirksam} · ${tt(STUFE_NAME[a.wirksam] || "")}`}</b>{a.quelleText ? ` (${tt(a.quelleText)})` : ""}</span>
+            <span><b>{a.wirksam == null ? tt("nicht gemessen") : `${tt("Stufe")} ${a.stufe} · ${tt(STUFE_NAME[a.stufe] || "")}`}</b>{a.quelleText ? ` (${tt(a.quelleText)})` : ""}{a.wirksam != null && Math.min(a.wirksam, reglerDeckel(a)) < a.stufe ? <span className="pp-warn">{` · ${tt("wirkt als")} ${tt("Stufe")} ${Math.min(a.wirksam, reglerDeckel(a))}`}</span> : null}</span>
             <span>{`${tt("höchstens")} ${reglerDeckel(a)}`}{a.amMaximum === true ? <span className="pp-ok">{` · ${tt("am Maximum")}`}</span> : null}</span>
             <span>{tt(a.laeuft)}</span>
           </>
@@ -125,18 +125,18 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
   if (fehler) return <section className="ps-pult" data-anker="planspiel-pupitre"><p className="pp-unter" role="alert">{tt("Das Steuerpult lädt gerade nicht. Öffne den Reiter noch einmal.")}</p></section>;
   if (!pult) return <section className="ps-pult" data-anker="planspiel-pupitre"><p className="pp-unter" role="status">{tt("Das Steuerpult wird geladen …")}</p></section>;
   const s = pult.schluessel;
-  const chip = (an, text) => <li key={text} className="pp-chip" data-an={an == null ? "" : an ? "ja" : "nein"}>{`${tt(text)}: ${an == null ? tt("nicht gemessen") : an ? tt("an") : tt("aus")}`}</li>;
+  const chip = (an, text) => <span key={text} className="pp-chip" data-an={an == null ? "" : an ? "ja" : "nein"}>{`${tt(text)}: ${an == null ? tt("nicht gemessen") : an ? tt("an") : tt("aus")}`}</span>;
   const sm = pult.summe;
   return (
     <section className="ps-pult" data-anker="planspiel-pupitre" aria-label={tt("Steuerpult des Zwillings")}>
       <h3>{tt("Steuerpult des Zwillings")}</h3>
       <p className="pp-unter">{tt("Was der Zwilling in jedem Ablauf selbst macht, wie weit er darf und wem er ein Signal gibt. Lohn bleibt immer beim Menschen.")}</p>
-      <ul className="pp-chips" aria-label={tt("Motor")}>
+      <div className="pp-chips" role="group" aria-label={tt("Motor")}>
         {chip(s ? s.master : null, "Vernetzung")}
         {chip(s ? s.ausfuehrer : null, "Ausführer")}
         {chip(s ? s.ereignis : null, "Folgen")}
         {chip(s ? s.kette : null, "Ketten-Regler")}
-      </ul>
+      </div>
       <div className="pp-kacheln">
         <div className="pp-kachel"><b>{`${sm.amMaximum} / ${sm.ablaeufe}`}</b><span>{tt("Abläufe am Maximum")}</span></div>
         <div className="pp-kachel"><b>{zahl(sm.wartetJa)}</b><span>{tt("warten auf Ja")}</span></div>
@@ -153,11 +153,11 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
         <button type="button" aria-pressed={wahl === "lohn"} data-bereich="lohn" onClick={() => { setWahl("lohn"); setOffen(null); setZeigen(SEITE); }}>{tt("Lohn")}<em>{tt("manuell")}</em></button>
       </div>
       {gruppe && wahl !== "lohn" ? (
-        <ul className="pp-chips" aria-label={tt(gruppe.name)}>
+        <div className="pp-chips" role="group" aria-label={tt(gruppe.name)}>
           {chip(gruppe.wirkungAn, "Ausführer im Bereich")}
           {chip(gruppe.lueckenAn, "Lücken geschlossen")}
-          <li className="pp-chip">{`${tt("Selbstständigkeit des Bereichs")}: ${gruppe.autopilot == null ? tt("nicht gemessen") : `${tt("Stufe")} ${gruppe.autopilot}`}`}</li>
-        </ul>
+          <span className="pp-chip">{`${tt("Selbstständigkeit des Bereichs")}: ${gruppe.autopilot == null ? tt("nicht gemessen") : `${tt("Stufe")} ${gruppe.autopilot}`}`}</span>
+        </div>
       ) : null}
       {wahl === "lohn" ? <p className="pp-unter pp-warn">{tt("Lohn: manuell. Die Lohn-Abläufe stehen hier nur zur Ansicht; eingestellt wird im Lohnbereich, von einem Menschen.")}</p> : (
         <div className="pp-filter" role="group" aria-label={tt("Filter")}>
