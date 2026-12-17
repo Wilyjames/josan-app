@@ -58,4 +58,4 @@ aucune tranche terminée (suite à relancer ou tranche UTC 1/4 en cours)
 1. Attendre la fin des 4 tranches UTC puis Berlin, rejouer chaque rouge seul, corriger hors paie et hors App.jsx, envoyer « C LOT 24 PRÊT » avec le tableau des rouges restants, rejouer chaque rouge seul, corriger ceux hors paie et hors App.jsx, commit et push sur reprise/c24-garde-f-1217, rapport au coordinateur.
 Blocages : aucun.
 
-_Mis à jour : 2026-12-17T12:49:48Z UTC — 13:49 Berlin_
+_Mis à jour : 2026-12-17T12:56:30Z UTC — 13:56 Berlin_
