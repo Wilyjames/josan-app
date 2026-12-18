@@ -30,9 +30,12 @@ const segText = (s) => (istSegment(s) ? `${zeitText(s.von)} bis ${zeitText(s.bis
  * @param nachweis  la sortie de `machbarkeitsNachweis` (szenario/nachweis.js)
  * @param o.pruefung la sortie de `nachweisVeraltet(nachweis, weltJetzt)` (facultatif : sans elle, « nicht geprüft »)
  * @param o.namen    { [ressourceId]: "Anzeigename" } (facultatif, profils du bureau seulement)
+ * @param o.worte    (code) => "deutscher Text" | null (facultatif, C2-MAQUETTE) : preuves et motifs en mots lisibles ;
+ *                   sans elle (ou code inconnu), le code tel quel — sortie identique à avant
  * @returns { titel, kopf: [text], zeilen: [{ engagementId, titel, punkte: [text], konflikt: [text] | null }], text }
  */
-export function nachweisDokument(nachweis, { pruefung = null, namen = {} } = {}) {
+export function nachweisDokument(nachweis, { pruefung = null, namen = {}, worte = null } = {}) {
+  const wort = (c) => { const w = typeof worte === "function" ? txt(worte(c)) : ""; return w || c; };
   if (!nachweis || nachweis.art !== "machbarkeitsnachweis") {
     const leer = { titel: "Machbarkeitsnachweis", kopf: ["Kein Nachweis gelesen."], zeilen: [], text: "Machbarkeitsnachweis\nKein Nachweis gelesen." };
     return leer;
@@ -54,7 +57,7 @@ export function nachweisDokument(nachweis, { pruefung = null, namen = {} } = {})
     const res = liste(z.ressourcen);
     for (const r of res) {
       const ids = liste(r.ressourceIds);
-      punkte.push(`${DOMAENE_WORT[r.domaene] || r.domaene}: ${ZUSTAND_WORT[r.zustand] || "nicht gelesen"}${ids.length ? ` · ${ids.join(", ")}` : ""}${liste(r.belege).length ? ` · Belege ${r.belege.join(", ")}` : ""}`);
+      punkte.push(`${DOMAENE_WORT[r.domaene] || r.domaene}: ${ZUSTAND_WORT[r.zustand] || "nicht gelesen"}${ids.length ? ` · ${ids.join(", ")}` : ""}${liste(r.belege).length ? ` · Belege ${r.belege.map(wort).join(", ")}` : ""}`);
     }
     const reserve = Object.entries(z.reserve || {});
     punkte.push(reserve.length ? `Reserve nach Einteilung: ${reserve.map(([f, n]) => `${f} ${Number.isInteger(n) ? n : "nicht gemessen"}`).join(" · ")}` : "Reserve nach Einteilung: nicht gemessen");
@@ -68,7 +71,7 @@ export function nachweisDokument(nachweis, { pruefung = null, namen = {} } = {})
       konflikt = [
         `Konkurrierende Einsätze: ${liste(k.konkurrenten).length ? k.konkurrenten.join(", ") : "keine"}`,
         `Verschiedene passende Ressourcen: ${Number.isInteger(k.verschiedeneRessourcen) ? k.verschiedeneRessourcen : "nicht gemessen"}`,
-        `Zulässige Ausschlussgründe: ${motive.length ? motive.map(([c, n]) => `${c} (${n})`).join(", ") : "keine"}`,
+        `Zulässige Ausschlussgründe: ${motive.length ? motive.map(([c, n]) => `${wort(c)} (${n})`).join(", ") : "keine"}`,
         k.alternative ? `Geprüfte Alternative: ${k.alternative.art === "verstaerkung" ? "Verstärkung" : k.alternative.art} ${k.alternative.funktion || ""} am ${txt(k.alternative.tag).split("-").reverse().join(".")} – ${k.alternative.loest ? "löst den Engpass" : "löst den Engpass nicht"}` : "Geprüfte Alternative: keine",
       ];
     }

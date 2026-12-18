@@ -23,7 +23,7 @@ import { maSicht, MA_TEXTE } from "./maModell.js";
 import { maFiktiv } from "./fiktiv.js";
 import { wochenUmHeute, schichtenAusWoche, antwortWartet, ohneAbwesenheit } from "./maEcht.js";
 import { uhrText } from "./zeitText.js";
-import { V2T_CSS } from "./stil.js";
+import { V2T_CSS } from "./stil.js"; import { maOptionenDazu } from "../maoptionen/MaOptionen.jsx";   // C2-MA-OPTIONEN (19.12) : concept:v2_ma_optionen_1219 — AUS : null
 
 const IKON = {
   geaendert: <><path d="M4 14.5h3l7.5-7.5-3-3L4 11.5z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /><path d="M10.5 5l3 3" fill="none" stroke="currentColor" strokeWidth="1.6" /></>,
@@ -125,5 +125,5 @@ export function V2TerrainMa({ q, name = "", meId = "", zeit = new Date(), onPlan
 /** Le relais de l'hôte (MaHeute.jsx, ligne `held` complétée). Clé AUS ou vue empruntée : `el` lui-même, inchangé. */
 export function v2TerrainHeld(el, p = {}) {
   if (!terrainAn() || p.nurLesen) return el;
-  return <>{el}<V2TerrainMa {...p} /></>;
+  return <>{el}<V2TerrainMa {...p} />{maOptionenDazu(p)}</>;   // C2-MA-OPTIONEN : « Verhinderung melden » / « Rückfrage stellen » sous la carte (AUS : null)
 }

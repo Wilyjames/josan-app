@@ -18,13 +18,29 @@ import { gesamtPruefen } from "../../szenario/gesamt.js";
 import { machbarkeitsNachweis, nachweisVeraltet } from "../../szenario/nachweis.js";
 import { nachweisDokument } from "../../ressourcen/nachweisDokument.js";
 import { schichtSegment } from "../../kern/index.js";
+import { FZ_TEXT } from "../../ressourcen/fahrzeug.js";
+import { BETT_TEXT } from "../../ressourcen/betten.js";
+import { MAT_TEXT } from "../../ressourcen/material.js";
+import { BUERO_TEXT } from "../../ressourcen/buero.js";
+import { grundText } from "../../personal/motor.js";
+
+/** C2-MAQUETTE (lot 29) : la maquette et le concept 7.9 veulent un document LISIBLE en allemand — les codes de preuve et de
+ *  motif (FZ_ZUGETEILT, FUNKTION_FEHLT…) deviennent les textes que les moteurs en prod portent déjà (FZ_TEXT, BETT_TEXT,
+ *  MAT_TEXT, BUERO_TEXT, grundText). Code inconnu : le code tel quel (rien d'inventé). Exporté pour le banc. */
+const TAFELN = [["FZ_", FZ_TEXT, true], ["FAHRER_", FZ_TEXT, false], ["BETT_", BETT_TEXT, true], ["MAT_", MAT_TEXT, true], ["BUERO_", BUERO_TEXT, true]];
+export function codeWort(code) {
+  const c = String(code == null ? "" : code);
+  for (const [vor, tafel, ab] of TAFELN) if (c.startsWith(vor)) return tafel[ab ? c.slice(vor.length) : c] || null;
+  const g = grundText(c, "die Funktion");
+  return g && g !== c ? g.charAt(0).toUpperCase() + g.slice(1) : null;
+}
 
 /** Le justificatif de la copie (lu 6 Std. avant la nuit de référence). Pur : exporté pour le banc. */
 export function nachweisDerKopie() {
   const w = kriseWelt();
   const gelesenAm = schichtSegment("2026-12-14", "22:00", "06:00").von - 360;
   const n = machbarkeitsNachweis(w, gesamtPruefen(w), { gelesenAm });
-  return { nachweis: n, dokument: nachweisDokument(n, { pruefung: nachweisVeraltet(n, kriseWelt()) }) };
+  return { nachweis: n, dokument: nachweisDokument(n, { pruefung: nachweisVeraltet(n, kriseWelt()), worte: codeWort }) };
 }
 
 const ZUSTAND_AUS_TITEL = (z, n) => (n.zeilen.find((x) => x.engagementId === z.engagementId) || {}).zustand;

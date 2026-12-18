@@ -117,7 +117,7 @@ describe("clé AUS : concept:v2_zeit_genau_1219 — même sortie qu'avant", () =
     expect(Z.prognoseGegenIst(p, { plan: 96, durchfuehrung: 90, nachweis: 82 }, JETZT).abweichungen.map((a) => a.text)).toEqual(["Plan, später neu gelesen: −4 Std.", "Durchführung festgestellt: −10 Std.", "LN akzeptiert: −18 Std."]);
     expect(Z.horizontVon(JETZT + 600, JETZT)).toBe("24h");
   });
-  it("aucun fichier de l'app (hors __tests__) n'importe genau.js : AUS = app identique à l'octet", () => {
+  it("seul l'écran ansicht/zeit (C2-ECRAN-ZEIT, derrière ses deux clés) importe genau.js : AUS = app identique à l'octet", () => {
     const treffer = [];
     const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f);
       if (statSync(p).isDirectory()) { if (f !== "node_modules" && f !== "__tests__") lauf(p); continue; }
@@ -125,6 +125,6 @@ describe("clé AUS : concept:v2_zeit_genau_1219 — même sortie qu'avant", () =
       if (/["'][^"']*zeit\/genau(\.js)?["']|["']\.\/genau(\.js)?["']/.test(readFileSync(p, "utf8"))) treffer.push(p.slice(SRC.length + 1));
     } };
     lauf(SRC);
-    expect(treffer).toEqual([]);
+    expect(treffer).toEqual(["modules/v2/ansicht/zeit/V2ZeitBand.jsx"]);
   });
 });

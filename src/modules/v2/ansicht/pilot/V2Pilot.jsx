@@ -12,8 +12,12 @@ import { meineProfile } from "../../../../lib/fixProfileSicht1216.js";
 import { PHASEN, MOTIVE, UMFANG, PROFIL_NAME, phaseStand, anhaltenPruefen, uebergangPruefen, abweichungenZaehlen,
   schluesselJeProfil, pilotLuecken, tagesplan, heuteBerlin } from "../../pilot/plan.js";
 import { pilotKarte } from "../../pilot/schalter.js"; import { nutzenDazu } from "../nutzen/V2Nutzen.jsx";   /* C2-ECRAN-NUTZEN */
+import { ProfilPilotTor } from "../pilotprofil/ProfilPilot.jsx"; import { schalterLesbar } from "./schalterLesbar.js";   /* C2-MAQUETTE */   /* C2-PILOT-PROFIL (F10) : concept:v2_pilot_profil_1219 ; AUS : null */
 
 export const PILOT_SICHT = Object.freeze(["chefin", "master"]);
+/** C2-MAQUETTE (lot 29) : au téléphone, les deux tableaux deviennent des cartes empilées (maquette : jamais de tableau à
+ *  défilement latéral) — même recette que table[data-tabelle=selbst] (stil.js), libellé de colonne par data-label. */
+const PILOT_CSS = `@container v2e (max-width:40rem){.v2e table[data-tabelle^=pilot-] thead{display:none}.v2e table[data-tabelle^=pilot-] tr{display:block;padding:.625rem 0;border-top:1px solid var(--linie-weich)}.v2e table[data-tabelle^=pilot-] th,.v2e table[data-tabelle^=pilot-] td{display:block;border:0;padding:.125rem 0;white-space:normal}.v2e table[data-tabelle^=pilot-] td[data-label]::before{content:attr(data-label);display:block;font-size:var(--fs-xs);color:var(--tx-muted)}}`;
 const NG = () => <span className="v2e-ng">{tt("nicht gemessen")}</span>;
 const name = (p) => tt(PROFIL_NAME[p] || p);
 
@@ -27,6 +31,7 @@ export function pilotModell({ karte = null, heute = null, befunde = undefined, u
     profile: schluesselJeProfil(),
     luecken: pilotLuecken(),
     tage: tagesplan(heute),
+    karte,
   };
 }
 
@@ -39,7 +44,7 @@ export function V2Pilot(p = {}) { return nutzenDazu(<V2PilotKern {...p} />, p.ic
   const aktuell = stand.aktuell ? PHASEN.find((p) => p.key === stand.aktuell) : null;
   return (
     <section className="v2e" aria-label={tt("V2-Pilot · Plan und Stand")} data-anker="v2.pilot">
-      <V2Stil />
+      <V2Stil /><style>{PILOT_CSS}</style>
       <div className="v2e-karte v2e-neu" data-held="">
         <NeuMarke />
         <p className="v2e-ueber">{tt("Einführung der V2 · nur lesen")}</p>
@@ -60,9 +65,9 @@ export function V2Pilot(p = {}) { return nutzenDazu(<V2PilotKern {...p} />, p.ic
           <tbody>{PHASEN.map((p, i) => { const s = stand.phasen[i]; return (
             <tr key={p.key} data-phase={p.key}>
               <th scope="row">{tt(p.name)}</th>
-              <td>{tt(p.wer)} · <span className="v2e-leise">{tt(p.modus)}</span></td>
-              <td>{tt(p.weiter)}</td>
-              <td>{s.an == null ? <span className="v2e-ng">{tt("nicht gelesen")}</span> : <b>{`${s.an} ${tt("von")} ${s.von}`}</b>}</td>
+              <td data-label={tt("Wer · wie")}>{tt(p.wer)} · <span className="v2e-leise">{tt(p.modus)}</span></td>
+              <td data-label={tt("Weiter, wenn")}>{tt(p.weiter)}</td>
+              <td data-label={tt("Schalter an")}>{s.an == null ? <span className="v2e-ng">{tt("nicht gelesen")}</span> : <b>{`${s.an} ${tt("von")} ${s.von}`}</b>}</td>
             </tr>); })}</tbody>
         </table></div>
       </div>
@@ -88,9 +93,9 @@ export function V2Pilot(p = {}) { return nutzenDazu(<V2PilotKern {...p} />, p.ic
           <tbody>{m.tage.map((t) => (
             <tr key={t.tag} data-tag={t.tag}>
               <th scope="row">{t.datum ? `${tt("Tag")} ${t.tag} · ${t.text}` : tt(t.text)}</th>
-              <td>{t.wer.map(name).join(", ")}</td>
-              <td>{tt(t.was)}</td>
-              <td>{tt(t.fertig)}</td>
+              <td data-label={tt("Wer")}>{t.wer.map(name).join(", ")}</td>
+              <td data-label={tt("Was")}>{tt(t.was)}</td>
+              <td data-label={tt("Fertig, wenn")}>{tt(t.fertig)}</td>
             </tr>))}</tbody>
         </table></div>
       </div>
@@ -113,10 +118,11 @@ export function V2Pilot(p = {}) { return nutzenDazu(<V2PilotKern {...p} />, p.ic
         {m.profile.map((p) => (
           <details key={p.profil} data-profil={p.profil}>
             <summary><b>{name(p.profil)}</b> · {p.erste ? `${tt("ab")} ${tt(PHASEN.find((x) => x.key === p.erste).name)}` : tt("kein V2-Bildschirm")}</summary>
-            <ul>{PHASEN.filter((ph) => p.je[ph.key].length).map((ph) => <li key={ph.key}>{tt(ph.name)}: <code>{p.je[ph.key].join(", ")}</code></li>)}</ul>
+            <ul>{PHASEN.filter((ph) => p.je[ph.key].length).map((ph) => <li key={ph.key}>{tt(ph.name)}: <span data-schluessel={p.je[ph.key].join(" ")}>{p.je[ph.key].map((k) => tt(schalterLesbar(k))).join(", ")}</span></li>)}</ul>
           </details>
         ))}
       </div>
+      <ProfilPilotTor karte={m.karte} />
     </section>
   );
 }
