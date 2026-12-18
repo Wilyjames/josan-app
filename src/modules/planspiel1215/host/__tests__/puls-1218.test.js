@@ -2,7 +2,7 @@
 //  JUMEAU LIVE 1218 · E1 — le pouls vide (clé planspiel:jumeau_live_1218, étude V2·3 §E1). DONNÉES INVENTÉES.
 //   ① la clé : seul « an » allume ; absente, « aus », « ja », « AN », illisible → AUS ;
 //   ② AUS : pulsStarten rend une fonction d'arrêt vide — 0 abonnement (storage, Broadcast, rechte), 0 minuterie, rien lu ;
-//   ③ AN (E1) : le pouls est encore vide — démarrer / arrêter, 0 abonnement, 0 minuterie ; l'arrêt est idempotent ;
+//   ③ AN : (E1) le pouls était vide ; (E2) il écoute les sonnettes — 0 minuterie sans sonnette, arrêt idempotent ;
 //   ④ le texte : puls.js n'importe rien de dynamique, ne lit ni n'écrit en base ; le montage dans PlanspielBuehne complète
 //      une ligne existante (useEffect au montage, arrêt au démontage), l'import une autre ; aucune ligne ajoutée.
 // ============================================================
@@ -70,12 +70,21 @@ describe("② AUS : rien", () => {
   });
 });
 
-describe("③ AN (E1) : le pouls vide", () => {
-  it("démarrer / arrêter : 0 abonnement, 0 minuterie, arrêt idempotent", () => {
-    const stop = pulsStarten({ an: () => true });
+// E2 (18.12, lot « sonnettes ») : AN, le pouls n'est plus vide — il s'abonne aux sonnettes qui existent déjà ; ce qui reste vrai
+// d'E1 : aucune minuterie sans sonnette, arrêt idempotent qui rend tout. Le détail : puls-sonnettes-1218.test.js.
+describe("③ AN (E2) : abonné aux sonnettes, aucune minuterie sans sonnette", () => {
+  it("démarrer / arrêter : le canal app_state_rt écouté, 0 minuterie, 0 lecture ; l'arrêt rend l'abonnement, idempotent", () => {
+    const ab = vi.fn(); spione.storage.subscribe.mockImplementation(() => ab);
+    // la porte « zwilling » lit la clé zwilling:ein_zustand_1213 par backendFlag, dont le battement (sitzungsPoll) démarre à
+    // sa PREMIÈRE lecture ; dans l'app il tourne depuis le démarrage : ce n'est pas une minuterie du pouls → porte isolée ici.
+    const stop = pulsStarten({ an: () => true, porten: { zwilling: () => () => {} } });
     expect(typeof stop).toBe("function");
+    expect(spione.storage.subscribe).toHaveBeenCalledTimes(1);
+    expect(spione.storage.get).not.toHaveBeenCalled();
+    expect(spione.setTimeout).not.toHaveBeenCalled();
+    expect(spione.setInterval).not.toHaveBeenCalled();
     stop(); stop();
-    nichtsGetan();
+    expect(ab).toHaveBeenCalledTimes(1);
   });
 });
 

@@ -117,3 +117,13 @@
 .pl-in-app .pl-start b{font-size:var(--fs-lg)}
 .pl-in-app .pl-start div{flex-wrap:wrap;gap:.375rem;margin-top:.375rem}
 .pl-in-app .pl-start .pl-kn{min-height:2.75rem;padding:0 .875rem}}
+/* JUMEAU LIVE 1218 · E2 : le bandeau du pouls (p7-live.js), posé seulement clé planspiel:jumeau_live_1218 AN. Icône + mot + couleur. */
+.pl-in-app .pl-titel .pl-live{display:inline-flex;align-items:center;gap:.375rem;align-self:flex-start;margin-top:.125rem;padding:.125rem .5rem;border-radius:999rem;border:1px solid var(--linie);background:var(--flaeche-hoch);color:var(--tx-body);font-size:.75rem;font-weight:700;line-height:1.4;white-space:normal}
+.pl-in-app .pl-titel .pl-live span,.pl-in-app .pl-titel .pl-live>span{display:inline;color:inherit;font-size:inherit;margin:0;white-space:normal}
+.pl-in-app .pl-titel .pl-live i{font-style:normal;font-size:.625rem}
+.pl-in-app .pl-titel .pl-live[data-art="live"] i{color:var(--st-ok)}
+.pl-in-app .pl-titel .pl-live[data-art="unterbrochen"]{border-color:var(--st-warn)}
+.pl-in-app .pl-titel .pl-live[data-art="unterbrochen"] i{color:var(--st-warn)}
+.pl-in-app .pl-titel .pl-live[data-art="offline"]{border-color:var(--st-gefahr)}
+.pl-in-app .pl-titel .pl-live[data-art="offline"] i{color:var(--st-gefahr)}
+.pl-in-app .pl-titel .pl-live[data-art="unbekannt"] i{color:var(--tx-muted)}
