@@ -6,18 +6,20 @@
 //  Canal « still » seulement : rien n'est poussé, aucun son, aucune écriture. Ne lève jamais.
 // ============================================================
 import { appStand } from "./appStand.js";
-import { v2SignaleAn } from "./schalter.js";
+import { v2SignaleAn, v2SignalZustaendeAn } from "./schalter.js";
+import { markenStand } from "./marken.js";   // R4 : les quatre marques (clé AUS : aucune, signaux « neu » comme avant)
 import { v2Signale, meineV2Signale } from "./signale.js";
 import { tagVon } from "../kern/index.js";
 import { leserAus, signalZeileSicht } from "./sicht.js";   // LOT 4e : le lieu d'un signal suit le droit plan du profil
 
-export function v2MeineSignale(profil, { an = v2SignaleAn, stand = appStand, jetzt = () => Math.floor(Date.now() / 60000), leser = null } = {}) {
+export function v2MeineSignale(profil, { an = v2SignaleAn, stand = appStand, jetzt = () => Math.floor(Date.now() / 60000), leser = null, zustaende = v2SignalZustaendeAn, marken = markenStand } = {}) {
   try {
     if (!an()) return [];
     const s = stand();
     if (!s) return [];
     const j = jetzt();
     const L = leser || leserAus({ profil });
-    return meineV2Signale(v2Signale(s, { jetzt: j, heute: tagVon(j) }), profil).map((z) => signalZeileSicht(z, L)).filter(Boolean);
+    const zu = zustaende() === true;
+    return meineV2Signale(v2Signale(s, { jetzt: j, heute: tagVon(j), ...(zu ? { marken: marken() } : {}) }), profil, { zustaende: zu }).map((z) => signalZeileSicht(z, L)).filter(Boolean);
   } catch { return []; }
 }

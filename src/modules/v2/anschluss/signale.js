@@ -15,6 +15,7 @@ import { lauf, segmentText } from "./echt.js";
 import { ereignisseAusVerdikten } from "../propagation/ereignisse.js";
 import { dossiersBilden } from "../propagation/dossier.js";
 import { signaleBilden } from "../propagation/benachrichtigung.js";
+import { ZUSTAND_WORT } from "./marken.js";   // R4
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
@@ -54,7 +55,7 @@ const fristText = (min) => (Number.isInteger(min) ? segmentText({ von: min, bis:
  * Les lignes de « Meine Signale » d'UN profil (forme de signale1216 : { typ, signalName, funktion, kanal, ablauf }).
  * Un profil ne voit que les signaux qui lui sont adressés ; l'escalade n'apparaît qu'au profil d'escalade, à l'échéance.
  */
-export function meineV2Signale({ signale = [], dossiers = [], baustelle = {} } = {}, profil) {
+export function meineV2Signale({ signale = [], dossiers = [], baustelle = {} } = {}, profil, { zustaende = false } = {}) {
   const p = txt(profil);
   if (!p) return [];
   const dJe = new Map(dossiers.map((d) => [d.id, d]));
@@ -64,8 +65,16 @@ export function meineV2Signale({ signale = [], dossiers = [], baustelle = {} } =
     const wo = d ? d.engagements.map((id) => baustelle[id]).filter(Boolean) : [];
     const ort = wo.length ? ` · ${wo.map((x) => `${x.baustelle} · ${x.zeit}`).join("; ")}` : "";
     if (s.an.profil === p && s.zustand !== "ergebnis_geprueft") {
-      out.push({ typ: `v2:${s.id}`, signalName: `Schicht ohne Besetzung${ort}`, kanal: "still", ablauf: null, v2: true,
-        funktion: `ohne Ton · ${s.handeln === "du" ? "du handelst" : `handelt: ${s.handeln}`} · bis ${fristText(s.bis)}${s.anzahl > 1 ? ` · ${s.anzahl} Meldungen` : ""}` });
+      const z = { typ: `v2:${s.id}`, signalName: `Schicht ohne Besetzung${ort}`, kanal: "still", ablauf: null, v2: true,
+        funktion: `ohne Ton · ${s.handeln === "du" ? "du handelst" : `handelt: ${s.handeln}`} · bis ${fristText(s.bis)}${s.anzahl > 1 ? ` · ${s.anzahl} Meldungen` : ""}` };
+      // R4 (clé concept:v2_signal_zustaende_1218) : l'état (4 marques, 12.3 r. 3), le dossier et le lien vers lui (12.3 r. 1)
+      if (zustaende) {
+        z.funktion += ` · ${ZUSTAND_WORT[s.zustand] || s.zustand} · Dossier im Wochenplan V2${s.hinweis ? ` · ${s.hinweis}` : ""}`;
+        z.dossierId = s.dossierId;
+        z.zustand = s.zustand;
+        z.ziel = { view: "plan", anker: "v2.wochenplan.band", engagements: d ? [...d.engagements] : [] };
+      }
+      out.push(z);
     }
     if (s.eskalation && s.eskalation.an.profil === p) {
       out.push({ typ: `v2:${s.id}:eskalation`, signalName: `Frist erreicht, Ergebnis nicht geprüft${s.eskalation.ohneInhalt ? "" : ort}`, kanal: "still", ablauf: null, v2: true,
