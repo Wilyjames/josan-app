@@ -16,7 +16,7 @@ const tag = (basis, n) => { const d = new Date(`${basis}T12:00:00Z`); d.setUTCDa
 const cent = (s) => { const m = /^(\d{1,3}(?:\.\d{3})*)(?:,(\d{2}))? €$/.exec(s); return m ? Number(m[1].replace(/\./g, "")) * 100 + (m[2] ? Number(m[2]) : 0) : null; };
 
 describe("concept 18.1 · R07 — naechtePreis : le total se compte en centimes et le texte ne ment pas", () => {
-  it.fails("cas du rapport : 3 nuits à 12,34 € → « 3 Nächte × 12,34 € = 37,02 € », summe exacte au centime", () => {
+  it("cas du rapport : 3 nuits à 12,34 € → « 3 Nächte × 12,34 € = 37,02 € », summe exacte au centime", () => {
     const r = naechteKosten({ anreise: "2027-01-04", abreise: "2027-01-07", preisJeNacht: 12.34 });
     expect(r.text).toBe("3 Nächte × 12,34 € = 37,02 € (simuliert, ganzer Zeitraum berechnet)");   // avant : « 3 Nächte × 12 € = 37 € »
     expect(r.summe).toBe(37.02);                                                                      // avant : 37.019999999999996
@@ -24,7 +24,7 @@ describe("concept 18.1 · R07 — naechtePreis : le total se compte en centimes 
     expect(t.teilsumme).toBe(0.1);
     expect(t.text).toBe("1 von 3 Nächten berechnet · Teilsumme 0,10 € · Summe unvollständig, kein Gesamtpreis");   // avant : « Teilsumme 0 € »
   });
-  it.fails("propriété (graine 1219, 600 tirages, prix au centime, heure d'été comprise) : texte = prix × nuits, au centime", () => {
+  it("propriété (graine 1219, 600 tirages, prix au centime, heure d'été comprise) : texte = prix × nuits, au centime", () => {
     const z = zufall(1219);
     for (let i = 0; i < 600; i += 1) {
       const naechte = 1 + Math.floor(z() * 120);
@@ -39,7 +39,7 @@ describe("concept 18.1 · R07 — naechtePreis : le total se compte en centimes 
       expect(cent(m[2]), r.text).toBe(preisCent);
       expect(cent(m[3]), r.text).toBe(preisCent * naechte * personen);
       expect(Math.round(r.summe * 100)).toBe(preisCent * naechte * personen);
-      expect(r.summe * 100, `summe ${r.summe} hors du centime`).toBe(Math.round(r.summe * 100));
+      expect(r.summe, "summe = centimes / 100, sans reste flottant").toBe((preisCent * naechte * personen) / 100);
     }
   });
   it("même sortie qu'avant pour les prix en euros entiers (cas du concept 90 × 50 € = 4.500 €)", () => {
@@ -52,14 +52,14 @@ describe("concept 18.1 · R07 — naechtePreis : le total se compte en centimes 
 
 describe("concept 18.6 · bilanzKontext : la variation affichée = valeur affichée après − valeur affichée avant", () => {
   const zeile = (key, r, a) => bilanzKontext({ referenz: { [key]: r }, aktuell: { [key]: a } }).zeilen.find((x) => x.key === key).text;
-  it.fails("cas du rapport : jamais « −0 » ni « +0 », baisse et hausse de même taille arrondies pareil", () => {
+  it("cas du rapport : jamais « −0 » ni « +0 », baisse et hausse de même taille arrondies pareil", () => {
     expect(zeile("datenqualitaet", 0.126, 0.124)).toBe("Datenqualität: 13 % → 12 % (−1 Prozentpunkte)");   // avant : « (−0 Prozentpunkte) »
     expect(zeile("auftragsvolumen", 10.25, 10)).toBe("Auftragsvolumen: 10,3 Std. → 10 Std. (−0,3 Std.)");   // avant : « (−0,2 Std.) »
     expect(zeile("auftragsvolumen", 10, 10.25)).toBe("Auftragsvolumen: 10 Std. → 10,3 Std. (+0,3 Std.)");
     expect(zeile("auftragsvolumen", 10, 10.04)).toBe("Auftragsvolumen: 10 Std. → 10 Std. (±0 Std.)");       // avant : « (+0 Std.) »
     expect(zeile("datenqualitaet", 0.5, 0.5)).toBe("Datenqualität: 50 % → 50 % (±0 Prozentpunkte)");
   });
-  it.fails("propriété (graine 618, 900 tirages, demi-unités et égalités forcées) : différence affichée cohérente", () => {
+  it("propriété (graine 618, 900 tirages, demi-unités et égalités forcées) : différence affichée cohérente", () => {
     const z = zufall(618);
     const lies = (s) => Number(s.replace(",", "."));
     for (let i = 0; i < 900; i += 1) {
