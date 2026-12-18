@@ -514,7 +514,7 @@ sonnent déjà dans chaque session ; s'y ajouter ne coûte rien au serveur.
 | **Les faits du Zwilling** (rouge / orange / info, inhaber) | déjà en mémoire (`zustandStand()`) ; sinon `zwilling_fakten_lesen` | présente | `inhaber` + liste `GESCHUETZT` (paie, Krankmeldung, Abwesenheit offen) jamais montrée hors profil (`zustand.js:19`) | la **couleur d'alerte** des bâtiments |
 | **L'état des objets** (semaine, personnes, véhicules, lits, matériel, Vertretungsplan, catalogue) | **lecteur unique V2 `anschlussLesen`** (`v2/anschluss/lesen.js:55`, K) nourri par ce que l'app a déjà chargé (`appStand`, K) ; une clé changée (①) → relire **cette** clé par `storage.get` (la porte de l'app) | aucun `.rpc` neuf (le lecteur est pur, `lesen.js:12-16`) ; `tagesbericht_vertretungsplan` et `zwilling_katalog_stand` présents | RLS `app_state_lesbar` ; « nur ob, nie warum » pour les absences (`v2/anschluss/quellen.js:16`, K) ; masquage `v2/propagation/sichtbarkeit.js` (PROD) | les **quartiers** (chantiers, vacations, parc, logement, matériel, bureau) et leurs **verdicts** (prêt / à confirmer / impossible / non lu) |
 | La chaîne des heures, Soll, dossiers, réglages, Netz-Verlauf, Eskalation, Drähte | les `LESER` + `LESER_PLUS` d'aujourd'hui (`host/quellen.js:32-41`, `host/quellenLeser.js:66-75`) | déjà conformes | inchangés | gares, trains, réglages (comme aujourd'hui, mais relus au réveil) |
-| Les niveaux d'autonomie et ce que l'Autopilot a fait | niveaux : lecteur unique `src/lib/vernetzung/stufe.js` (`concept:vernetzung_1217` = an, PS:49) ; actes : le **fil** (Verlauf) + les lectures du pupitre P1 (`zwilling_auftraege_lesen`, `netz_zwilling_verlauf`, A.7) | `netz_zwilling_verlauf` présent ; `zwilling_auftraege_lesen` **à vérifier** dans le relevé avant usage (non vérifié ici) | Leitung pour l'autonomie (`host/quellen.js:37`) | le quartier « Autopilot » : réglage **et** actes, séparés (CV:1051, 1105) |
+| Les niveaux d'autonomie et ce que l'Autopilot a fait | niveaux : lecteur unique `src/lib/vernetzung/stufe.js` (`concept:vernetzung_1217` = an, PS:49) ; actes : le **fil** (Verlauf) + les lectures du pupitre P1 (`zwilling_auftraege_lesen`, `netz_zwilling_verlauf`, A.7) | `netz_zwilling_verlauf` et `autopilot_stufen_lesen` présents ; **`zwilling_auftraege_lesen` et `zwilling_ablauf_stufen_lesen` ABSENTS** du relevé (vérifié : fonctions créées après 6346443653) → un appel depuis `planspiel1215/**` ferait tomber la garde ③ ; à trancher au lot E6 | Leitung pour l'autonomie (`host/quellen.js:37`) | le quartier « Autopilot » : réglage **et** actes, séparés (CV:1051, 1105) |
 
 **Ce qu'on refuse, et pourquoi** :
 1. **Ajouter des tables à la publication Realtime** : refusé. Coût mesuré « 43 % der DB-Zeit »
@@ -708,3 +708,285 @@ Règle commune : **état = icône + mot + couleur** (jamais la couleur seule, R3
   (voisin, déjà le point d'entrée).
 - **Éteindre en cours de route** (CV:1262) : clé repassée AUS → la ville se désabonne au prochain rendu, garde sa
   dernière image datée, aucune écriture annulée (la ville n'écrit rien).
+
+---
+
+## E. LES LOTS, DANS L'ORDRE
+
+Règles pour **tous** les lots (rappel de l'ordre et de la garde H4) :
+- Aucun fichier épinglé touché (`App.jsx`, `AssistentFrage.jsx`, `ZwillingModulBand.jsx`, `MeinZwilling.jsx`,
+  `LeitstandPremium.jsx`, `planZwilling.js`, `NetzCockpit.jsx`) : le neuf vit dans `src/modules/planspiel1215/**`
+  (derrière `PlanspielTor.jsx`, déjà le voisin) ou dans `docs/planspiel-1215/plan/**` (régénéré par
+  `scripts/planspiel-1215/app-bauen.mjs`).
+- Garde H4 verte à chaque lot : ① paie, ② clés interdites, ③ aucun `.rpc` hors relevé 6346443653 et aucune écriture
+  directe, ④ lecteurs `lesen/*.js` purs, ⑤ écran (rem, pas de noir, pas de `<select>`, « Std. », pas de `?? 0`),
+  ⑥ épinglés, ⑦ AUS à l'octet (`src/modules/planspiel1215/__tests__/planspiel-1215-garde/*`).
+- Chaque lot : clé livrée **AUS**, fiche `docs/schalter/<clé>.md`, tests en **UTC** et en **Europe/Berlin**
+  (`TZ=UTC` et `TZ=Europe/Berlin`), dont la nuit du **passage à l'heure d'été du 28.03.2027** (02:00 → 03:00) et une
+  vacation de nuit 22:00 → 06:00 (CV:943, R05).
+- **Aucune migration** dans les lots E1 à E9 (D.2 ⑵). E6 et E3 portent chacun une **décision** à prendre avant de coder.
+- Paie : à vérifier par la fenêtre B, à chaque lot qui touche un domaine voisin (Zeitbefund, Abwesenheiten, Geld).
+
+### E0 — Préalables (aucun code) · 1 Std. · coordination
+
+| Quoi | Pourquoi | Qui |
+|---|---|---|
+| Relever en prod `read_from.verlauf` (`kv` / `dual` / `tables`) et la clé `verlauf:ganz` | en `kv`, ou `verlauf:ganz` = « aus », le fil de la ville est vide (`verlaufTabelle.js:60-63,158` ; `src/lib/verlaufGanzAus.js:10-15`) | coordination (lecture seule) |
+| Savoir quand **K** est posée en prod | E5 dépend de `src/modules/v2/anschluss/**` (K seulement aujourd'hui, C.7) | coordination |
+| Savoir quand **P1** (pupitre) est posé | E6 réutilise ses lectures | coordination |
+| Trancher : `zwilling_auftraege_lesen` / `zwilling_ablauf_stufen_lesen` sont **absents** du relevé de la garde ③ | soit mise à jour décidée du relevé (nouvelle base, avec relecture), soit lecture par un module voisin hors `planspiel1215/**` | la Chefin |
+| Valider les noms de clés : `planspiel:jumeau_live_1218`, `planspiel:ohne_maquette_1218` | D.10 | la Chefin |
+
+### E1 — La clé et le « pouls » vide · 4 Std.
+
+- **Objectif** : poser la clé `planspiel:jumeau_live_1218` (AUS) et un `host/puls.js` qui, AUS, ne fait **rien**.
+- **Fichiers** : `src/modules/planspiel1215/host/schalter.js` (une constante + `jumeauLiveAn()`, comme
+  `ablaeufeV2An`), **neuf** `host/puls.js` (démarrer / arrêter, rien d'autre), `host/PlanspielTor.jsx` (une ligne :
+  démarrer le pouls au montage de la scène, l'arrêter au démontage — `PlanspielBuehne`, l. 37-60).
+  `docs/schalter/planspiel-jumeau-live-1218.md`.
+- **Clé AUS** : `puls.js` rend une fonction d'arrêt vide ; aucun import dynamique ; aucun abonnement.
+- **Migration** : aucune.
+- **Tests** : `host/__tests__/puls-1218.test.js` (AUS : 0 abonnement, 0 minuterie) ; garde ⑦ étendue : la ville rendue
+  AUS = empreinte d'aujourd'hui (`fixtures/aus-6346443653.json` + une empreinte de la ville).
+- **Captures** : aucune (rien ne change à l'écran).
+- **Dépend de** : E0 (noms de clés).
+
+### E2 — Les sonnettes · 8 Std.
+
+- **Objectif** : AN, le pouls écoute ① `window.storage.subscribe` (`src/supabase.js:511-541`), ⑥
+  `zwillingEchtzeit(beiSignal, { an: zustandAn })` (`zwillingZustand/echtzeit.js:18`), le magasin
+  `zustandAbonnieren` (`zustand.js:33`) et ② `rechteAbonnieren` (`src/lib/rechte.js:19`) ; il **regroupe** (2 s ; 5 s
+  sous charge), seulement ville à l'écran + onglet visible (même condition que `appDaten.jsx:58-60`) ; il garde la
+  **minuterie de 60 s comme filet** quand le canal est fermé ; il expose l'état du canal (« Live » / « Live
+  unterbrochen seit hh:mm » / « Offline · Stand hh:mm »).
+- **Fichiers** : `host/puls.js` ; **neuf** `lesen/klingel.js` (pur : clé `app_state` → domaine de B.2, table tirée de
+  `src/data/quellenRegister.js` ; `zwilling` → « Zwilling » ; inconnu → « Sonstiges ») ; `host/appDaten.jsx` (la
+  relecture de 60 s devient le filet du pouls quand la clé est AN ; AUS : la ligne d'aujourd'hui, inchangée).
+- **Clé AUS** : identique à E1.
+- **Migration** : aucune.
+- **Tests** : sonnette simulée → une relecture au plus par fenêtre de 2 s (horloge simulée) ; onglet caché → 0 ;
+  canal fermé → filet 60 s + bandeau ; garde ④ pour `klingel.js` ; UTC et Berlin pour l'heure du bandeau.
+- **Captures** : bandeau « Live » / « Live unterbrochen » / « Offline » à 390 et 1 440, clair et sombre.
+- **Dépend de** : E1.
+
+### E3 — Le fil : « Seit deinem letzten Blick » · 14 Std.
+
+- **Objectif** : à chaque réveil, lire le Verlauf **depuis la dernière heure vue** (marge 2 min) par la porte de l'app
+  `tabelleLesen({ von, max: 200 })` (`src/lib/verlaufTabelle.js:158`, qui appelle `verlauf_seite` et pagine,
+  l. 171-188) — **aucun `.rpc` dans `planspiel1215/**`** ; dédoublonner par `id` ; ranger chaque événement sur son
+  bâtiment (D.9) ; afficher un journal (« Seit deinem letzten Blick : n Ereignisse ») et allumer le bâtiment touché
+  (comme l'animation des dossiers, `p3-karte.js:588-596`).
+- **Fichiers** : `host/puls.js` (appel de `tabelleLesen`) ; **neuf** `lesen/fil.js` (pur : entrées du Verlauf →
+  `{ domaine, aktion, objet, zeitBerlin, rolle, nachgereicht, geschuetzt }`, domaine `lohn*` → retiré, aucun nom de
+  personne hors Leitung, montants jamais lus côté client) ; `docs/planspiel-1215/plan/` **neuf** `p7-live.js` (panneau
+  du journal) + `scripts/planspiel-1215/app-bauen.mjs` (l'embarquer) → `host/planspiel.gen.js` régénéré.
+- **Clé AUS** : pas de lecture du Verlauf, pas de panneau (`p7-live.js` ne s'affiche que si `PL_APP.fil` existe).
+- **Migration** : aucune. **Décision** : si E0 dit `kv` → le lot s'arrête à « Verlauf nicht gelesen » honnête.
+- **Tests** : `fil.js` (UTC et Berlin : un événement à 23:30 UTC le 27.03.2027 tombe le 28.03. à Berlin ; nuit du
+  changement d'heure ; `ts` d'origine gardé pour une entrée rattrapée hors ligne → « nachgereicht ») ; paie : une
+  entrée `lohn` n'apparaît jamais ; R22 (un incident = une ligne par dossier) ; R35 (reconnexion sans doublon).
+  **Mesure en staging** : latence p50/p95 « geste → ville » sur deux navigateurs ; nombre de `verlauf_seite` par
+  minute avec 3 villes ouvertes (D.5).
+- **Captures** : journal ouvert / fermé, 390 / 768 / 1 440 / 1 920, clair et sombre.
+- **Dépend de** : E2, E0 (mode Verlauf).
+
+### E4 — Les états de source partout (6 états, date et source) · 12 Std.
+
+- **Objectif** : chaque élément de la ville porte « Stand hh:mm · Quelle » et un des 6 états (CV:949-956) ; une source
+  non lue garde sa **dernière valeur datée** (CV:953) ; **aucune** pastille globale « à jour » si une source critique
+  est vieille (CV:931).
+- **Fichiers** : **neuf** `lesen/quellenStand.js` (pur : pour chaque lecture `LESER`/`LESER_PLUS`/fil/anschluss →
+  état, heure, raison) ; `host/leser.js` (passer l'heure de chaque lecture) ; `docs/planspiel-1215/plan/p3-karte.js`,
+  `p4-blatt.js` (afficher l'état : icône + mot + couleur) → régénération.
+- **Clé AUS** : la ville d'aujourd'hui (aucun « Stand »).
+- **Migration** : aucune.
+- **Tests** : chaque état rendu avec son mot (pas seulement la couleur, R34) ; « non autorisée » ne dévoile ni compte
+  ni nom (CV:956) ; R23 (source qui se tait → « zu prüfen »).
+- **Captures** : une fiche par état, 390 et 1 440, clair et sombre.
+- **Dépend de** : E2 (heures de lecture), E3 (fil).
+
+### E5 — Les quartiers V2 réels (objets et verdicts) · 24 Std.
+
+- **Objectif** : remplacer la maquette « Baustellen A · B · C (erfunden) » (V2E) par les **objets réels** lus par le
+  lecteur unique `anschlussLesen` (`v2/anschluss/lesen.js:55`, K) : quartier « Woche » (chantiers, postes), garage,
+  maisons d'hôte, entrepôt, mairie (D.9) ; recalcul **seulement** des engagements touchés (`neuRechnenNoetig`,
+  `invalidierung`, `rechnungsId`/`ergebnisGilt`, `neuberechnen.js:37-49,141-196`, K) ; masquage par profil
+  (`v2/propagation/sichtbarkeit.js`).
+- **Fichiers** : **neuf** `lesen/quartiere.js` (pur : sortie d'`anschlussLesen` + verdicts V2 → bâtiments) ;
+  `host/puls.js` (une clé `app_state` du registre `QUELLEN` (`v2/anschluss/quellen.js:11-27`, K) a sonné → relire
+  **cette** clé par `storage.get`, la déposer, relire `anschlussLesen`) ; `docs/planspiel-1215/plan/p3-karte.js`
+  (dessin des quartiers) → régénération.
+- **Clés** : `planspiel:jumeau_live_1218` **et** `concept:v2_echte_daten_1217` (K, AUS) — les deux AN pour voir les
+  quartiers.
+- **Limite à dire à l'écran** : sans les « juges » (`qualifikationFuer`, `abwesenheitAm`…), Qualifikationen et
+  Abwesenheiten restent « nicht gelesen » et **aucun verdict n'est « bereit »** (`v2/anschluss/appStand.js:8-9`, K) :
+  la ville l'écrit (« Daten fehlen: … », `datenFehlen.js:39-44`, K). Brancher les juges sans tirer la paie est un
+  travail de la fenêtre V2-RACCORD, pas de ce lot.
+- **Migration** : aucune.
+- **Tests** : R01, R37, R38 (verdicts réels sur jeu fictif) ; R28 (résultat tardif ignoré au changement de semaine) ;
+  R30-R32 (droits) ; UTC et Berlin pour les vacations de nuit et la nuit de logement (« une nuit couvre le jour local
+  de Berlin où l'engagement commence », `neuberechnen.js:170`, K) ; un absent = « nicht verfügbar », **jamais** le motif.
+- **Captures** : quartier « Woche » avec une vacation de chaque état, 390 / 1 440, clair et sombre ; Leitung vs profil
+  non-Leitung (noms masqués).
+- **Dépend de** : **K posée** (E0), E2, E4.
+
+### E6 — Le quartier « Autopilot / Vernetzung » (réglage et actes séparés) · 10 Std.
+
+- **Objectif** : par domaine, le niveau **et sa source** (lecteur unique `src/lib/vernetzung/stufe.js`, CV:1078),
+  puis les **actes du jour** tirés du fil (E3) et de `netz_zwilling_verlauf` (présent au relevé) ; erreurs, reprises,
+  « gestoppt » (CV:1105) ; jamais « fait » sans preuve (CV:1097-1101).
+- **Fichiers** : **neuf** `lesen/zentrale.js` (pur) ; `host/quellenLeser.js` (une entrée `LESER_PLUS` si la lecture
+  manque) ; `docs/planspiel-1215/plan/p3-karte.js` (la centrale) → régénération.
+- **Décision (E0)** : `zwilling_auftraege_lesen` absent du relevé → soit relevé mis à jour (décision), soit les ordres
+  du Zwilling restent montrés **seulement** par le pupitre P1.
+- **Clé** : `planspiel:jumeau_live_1218`.
+- **Migration** : aucune.
+- **Tests** : R56 (niveau 4, aucune opération du jour → « 0 heute », jamais 661) ; R59 (Lexoffice jamais « automatisch »,
+  paie toujours « Stufe 1 ») ; Leitung seulement pour l'autonomie (`host/quellen.js:37`).
+- **Captures** : centrale à 390 et 1 440, clair et sombre.
+- **Dépend de** : E3 ; **P1 posé** pour réutiliser ses lectures.
+
+### E7 — Droits et confidentialité : la preuve · 8 Std.
+
+- **Objectif** : prouver, profil par profil, ce que la ville montre.
+- **Fichiers** : `src/modules/planspiel1215/__tests__/rechte-matrix/rechte-matrix-1215.test.js` (étendre aux quartiers
+  et au fil) ; `docs/planspiel-1215/RECHTE-MATRIX.md` (tableau mis à jour).
+- **Cas** : Mitarbeiter → aucune ville (inchangé) ; profil sans un domaine → gris « nicht freigegeben » sans compte ;
+  Leitung → noms ; Geld → montants agrégés ≥ 3 ; Lohnbuchhaltung → rien de la paie ; suppléance expirée → fiche
+  refermée (R30) ; motif d'absence demandé par l'assistant / un export → refusé (R31) ; écart de variantes sur une
+  seule personne → masqué (R32).
+- **Clé** : —. **Migration** : aucune. **Captures** : une par profil type (MA, bureau, Leitung, Geld), 1 440 clair.
+- **Dépend de** : E3, E5, E6.
+
+### E8 — Retirer la maquette · 20 Std.
+
+- **Objectif** : sous `planspiel:ohne_maquette_1218` (AUS), la ville ne charge plus rien de figé : `daten.json`
+  (Übungswelt), `stadt/schicht-*.js`, `katalog-1213.json`, `stadt/motor-echt.gen.js`, histoires sur la Übungswelt,
+  `localStorage app:planspiel-1215:motor`, nom « QM » de la maquette (D.8). La forme et les textes d'aide restent.
+- **Fichiers** : `scripts/planspiel-1215/app-bauen.mjs` (deux paquets : avec / sans maquette, choisi par la clé) ;
+  `docs/planspiel-1215/plan/p1-daten.js`, `p1b-app.js`, `p2-motor.js`, `p3-karte.js`, `p4-blatt.js`, `p5-spiel.js`,
+  `p6-seite.js` (lire `PL_APP` seulement) → `host/planspiel.gen.js` régénéré ; `host/__tests__/planspiel-1215-sicherheit.test.js`
+  (aucun mot de la maquette : « Übungswelt », « erfunden », « Sakra vor Ort »).
+- **Clé AUS** : le paquet d'aujourd'hui, à l'octet. Les fichiers figés ne sont **supprimés** qu'après plusieurs jours AN
+  sans retour arrière (comme `hotfix:alt_weg_1217`).
+- **Migration** : aucune.
+- **Tests** : banc sécurité ; poids du paquet avant / après ; R33 (clé repassée AUS pendant un exercice).
+- **Captures** : avant / après à 390, 768, 1 440, 1 920, clair et sombre (R34).
+- **Dépend de** : E5 (les quartiers réels remplacent les maisons figées), E6.
+
+### E9 — Recette complète et mesure · 10 Std.
+
+- **Objectif** : rejouer en staging, deux navigateurs, toutes les clés AN : R20, R22, R23, R28, R30-R35 ; couper le
+  réseau (hors ligne) puis le rendre ; fermer tous les navigateurs pendant une échéance (R35) ; mesurer latence p50/p95
+  et nombre de lectures par minute (D.4, D.5).
+- **Fichiers** : `docs/planspiel-1215/rapports/O13-jumeau-live.md` (neuf) avec les mesures et les captures.
+- **Clé** : toutes AN en staging seulement. **Migration** : aucune.
+- **Captures** : le jeu complet (4 largeurs × 2 thèmes) + une vidéo courte « geste dans le Wochenplan → la ville bouge ».
+- **Dépend de** : E1-E8.
+
+### E10 — Allumage · 2 Std. · coordination
+
+- Staging d'abord (E9 vert), puis prod pour **un** profil de Leitung, puis le bureau. Retour arrière = clé AUS.
+- Critères d'arrêt (CV:1336) : un dossier confidentiel hors droits, un doublon, une simulation qui touche le réel, une
+  charge mesurée au-dessus de ce qui a été accepté.
+
+### E.11 Récapitulatif
+
+| Lot | Std. | Clé(s) | Dépend de | Migration |
+|---|---:|---|---|---|
+| E0 Préalables | 1 | — | — | non |
+| E1 Clé + pouls vide | 4 | `planspiel:jumeau_live_1218` | E0 | non |
+| E2 Sonnettes | 8 | idem | E1 | non |
+| E3 Le fil (Verlauf) | 14 | idem | E2, mode Verlauf | non |
+| E4 États de source | 12 | idem | E2, E3 | non |
+| E5 Quartiers V2 réels | 24 | idem + `concept:v2_echte_daten_1217` | K posée, E2, E4 | non |
+| E6 Centrale Autopilot | 10 | idem | E3, P1 posé, décision relevé | non |
+| E7 Droits (preuve) | 8 | — | E3, E5, E6 | non |
+| E8 Retrait maquette | 20 | `planspiel:ohne_maquette_1218` | E5, E6 | non |
+| E9 Recette + mesure | 10 | toutes (staging) | E1-E8 | non |
+| E10 Allumage | 2 | — | E9 | non |
+| **Total** | **113** | | | **aucune** |
+
+Les estimations sont des ordres de grandeur pour une fenêtre qui connaît déjà le Planspiel ; elles ne comptent pas
+l'attente des poses K et P1.
+
+---
+
+## F. CONTRÔLE DE COUVERTURE (honnête)
+
+### F.1 `src/modules/planspiel1215/**` (PROD, 96 fichiers)
+
+« oui » = lu ligne par ligne dans cette étude (les lignes très longues ont pu être coupées à l'affichage au-delà de
+300 à 1 200 caractères) ; « en-tête + exports » = en-tête et toutes les lignes `export` lus, pas le corps ;
+« structure » = fichier généré ou données, lu par sa tête et ses clés ; « titres » = banc dont seuls les titres
+`describe`/`it` ont été lus.
+
+| Fichier | Lignes | Lu en entier |
+|---|---:|---|
+| `host/PlanspielTor.jsx` | 175 | **oui** |
+| `host/appDaten.jsx` | 100 | **oui** |
+| `host/quellen.js` | 77 | **oui** |
+| `host/quellenLeser.js` | 188 | **oui** |
+| `host/leser.js` | 61 | **oui** |
+| `host/gestenBruecke.js` | 296 | **oui** |
+| `host/schalter.js` | 30 | **oui** |
+| `host/spaet.js` | 7 | **oui** |
+| `host/neuMalen.js` | 12 | **oui** |
+| `host/werte.js` | 44 | **oui** |
+| `host/einstellen/Einstellen.jsx` | 193 | **oui** (lignes coupées à 400 car.) |
+| `host/einstellen/README.md` | 55 | **oui** |
+| `host/einstellen/steuerung.js` | 250 | **oui** (lignes coupées à 400 car.) |
+| `host/vues/PlanspielVues.jsx`, `VuesInnen.jsx`, `filter.js`, `leser.js`, `stadt.js`, `schalter.js` | 14+91+84+76+13+13 | **oui** |
+| `host/planspiel.gen.js` | 17 066 | **non** : structure (tête 3 000 car., déclarations de tête, longueurs de lignes) ; c'est le paquet généré de `docs/planspiel-1215/**` |
+| `lesen/ablaeufe.js` | 311 | **oui** (lignes coupées à 320 car.) |
+| `lesen/laeuft.js` | 354 | **oui** (lignes coupées à 240 car.) |
+| `lesen/signale.js` | 432 | **non** : en-tête, exports, l. 278-296 (`liveVon`) |
+| `lesen/regelkreis.js` | 439 | **non** : en-tête et exports |
+| `lesen/wasWaere.js` | 300 | **non** : en-tête et exports |
+| `lesen/geschichten.js` | 608 | **non** : en-tête et exports |
+| `lesen/fiche.js` | 411 | **non** : en-tête et exports |
+| `lesen/hilfe/ficheSaeubern.js` | 87 | **non** : en-tête et exports |
+| `lesen/fiche.gen.json`, `lesen/ablaeufeV2_1216.gen.json` | 1 / 54 584 | **non** : générés (structure) |
+| `gesten/index.js`, `gesten/README.md` | 93 / 36 | **oui** |
+| `gesten/autonomie.js`, `fristen.js`, `netzSteuerung.js`, `rechte.js`, `selbst.js`, `soll.js`, `vertretung.js` | 80+77+77+24+59+170+61 | **non** : exports seulement |
+| `__tests__/planspiel-1215-garde/_regeln.js` | 187 | **oui** |
+| `__tests__/planspiel-1215-garde/_garde.js` | 135 | **non** : lignes trouvées par recherche (`WURZEL` l. 13, `BASIS` l. 16, `planspielDateien` l. 21-24) |
+| `__tests__/planspiel-1215-garde/fixtures/fonctions-serveur-6346443653.json` | 1 | **interrogé** (présence de 12 fonctions vérifiée) |
+| `__tests__/planspiel-1215-garde/` autres (`_migrationsRegel.js`, 8 bancs `garde-*.test.js(x)`, fixtures `aus-…`, `carte-prod-1215.json`) | — | **titres** (et lignes trouvées par recherche dans `garde-aus-octet.test.jsx`, `garde-serveur.test.js`, `garde-lecteurs.test.js`) |
+| 38 autres bancs et fixtures (`__tests__/fidelitaet`, `korrektur-1216`, `pruefung`, `rechte-matrix`, `gesten/__tests__`, `host/__tests__`, `host/einstellen/__tests__`, `host/vues/__tests__`, `lesen/__tests__`) | — | **titres** seulement |
+
+**Reste à lire en entier** (impact sur E) : les 6 lecteurs `signale`, `regelkreis`, `wasWaere`, `geschichten`,
+`fiche`, `ficheSaeubern` et les 7 gestes. Les lots E3-E6 ajoutent des lecteurs **neufs** à côté d'eux et ne modifient
+pas leur corps ; la fenêtre qui prendra E4 (états de source dans les fiches) **doit** lire `fiche.js` en entier avant.
+
+### F.2 `docs/planspiel-1215/**` (PROD, 100 fichiers)
+
+| Fichier(s) | Lu en entier |
+|---|---|
+| `adapter.js` (90), `plan.html` (41), `plan/p0-drei.js` (35) | **oui** |
+| `plan/p1-daten.js` (331), `plan/p1b-app.js` (248), `plan/p2-motor.js` (176) | **oui** (lignes coupées à 500-1 200 car.) |
+| `plan/p1a-korrektur.js` (77) | **non** : l. 1-40 |
+| `plan/p3-karte.js` (638), `p4-blatt.js` (350), `p5-spiel.js` (428), `p6-seite.js` (334) | **non** : recherches ciblées (`PL_APP`, `appKette`, `appLeben`, `appFakten`, `zuege`…) et lignes citées (p3 : 1-30, 21-26, 102, 312-313, 333, 376, 524-537, 540-600 ; p6 : 1-70) |
+| `plan/plan.css`, `plan/plan-app.css` | **non** (style) |
+| `korrektur-1216/INHALT.md` (188) | **oui** (lignes coupées à 420 car.) |
+| `RECHTE-MATRIX.md` (176) | **non** : l. 1-60 |
+| `rapports/O1…O12.md` (11), `design-1216/RAPPORT.md`, `korrektur-1216/RAPPORT.md`, `finition/RAPPORT.md` | **non** : recherche ciblée (temps réel, relecture, figé, live) |
+| `daten.json`, `stadt.json`, `element-motor.json`, `zahlen-register.json`, `katalog-1213.json`, `stadt/*.json`, `audit/*.json`, `korrektur-1216/registre.json` | **structure** (clés, `_quelle`, `_stand`, comptes) |
+| `stadt/kern.js`, `stadt/schicht-*.js`, `stadt/motor-echt.gen.js` | **structure** (14 premières lignes, comptes `PL_APP` / `fetch` / `setInterval`) |
+| `finition/*.patch` (4) | **non** |
+| images (`design-1216/*.jpg` 8, `finition/captures/*.png` 7, `korrektur-1216/captures/**` 24 + 6 `.json`) | **une** capture regardée (`finition/captures/prod-1440-hell.png`) ; les autres non |
+
+### F.3 Les dossiers de `src/modules/**`
+
+Les 83 dossiers de PROD sont rangés un par un dans une ligne de B.2 : voir **B.3** (83 / 83).
+
+### F.4 Autres lectures de cette étude
+
+Concept V2 en entier (C) ; `src/supabase.js:480-600` ; `src/lib/verlauf.js` (l. 1-25, 400-470, 1771-1782) ;
+`src/lib/verlaufTabelle.js` (l. 1-80, 150-192, exports) ; `src/lib/verlaufGanzAus.js:10-15` ; `src/lib/rechte.js`
+(exports, 205-220) ; `src/data/broadcast.js:78-106` ; `src/modules/zwillingZustand/echtzeit.js` (en entier),
+`zustand.js` (exports), `laden.js:70-91` ; migrations `20261213730500_zwilling_echtzeit.sql` (en entier),
+`20261103177500_h2_verlauf_lese_index.sql` (l. 117-252) ; K : `src/modules/v2/anschluss/{index,schalter,quellen,
+signaleTor,signale,lesen,appStand,fingerabdruck,datenFehlen,neuberechnen}.js` (en entier), `EchtAnsicht.jsx`,
+`QuellenBand.jsx`, `echt.js`, `assistent.js` **non lus** ; `v2/propagation/*.js` (en-têtes ; `dossier.js`, `ereignisse.js`, `sichtbarkeit.js` identiques entre PROD et K, vérifié par `diff`).
+Aucun fichier de paie ouvert.
