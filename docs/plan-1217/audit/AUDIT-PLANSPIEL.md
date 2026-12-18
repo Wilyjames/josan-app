@@ -103,7 +103,7 @@ manifeste aktuell ; build factice 142 assets, 0 hôte réel.
 ## 5. Pour PLANSPIEL (host/**, plan/**, planspiel.gen.js) — non corrigé ici
 | # | Écart | Ordre / CV | Taille |
 |---|---|---|---|
-| H1 | **Pousser le montage** des intérieurs (InnenAnsicht), des quartiers E5 (QuartiereAnsicht + `lesenQuartiere`, clés `planspiel:quartiere_echt_1218` ET `concept:v2_echte_daten_1217`) et de Zentrale E6 (ZentraleAnsicht + `lesenZentrale`, clé `planspiel:quartier_autopilot_1218`) ; mettre à jour `host/__tests__/planspiel-1215.test.jsx` (`app.lesen`) | ④ ⑤ | annoncé fait (21:22), non poussé |
+| H1 | **Pousser le montage** des intérieurs (InnenAnsicht), des quartiers E5 (QuartiereAnsicht + `lesenQuartiere`, clés `planspiel:quartiere_echt_1218` ET `concept:v2_echte_daten_1217`) et de Zentrale E6 (ZentraleAnsicht + `lesenZentrale`, clé `planspiel:quartier_autopilot_1218`) ; mettre à jour `host/__tests__/planspiel-1215.test.jsx` (`app.lesen`) | ④ ⑤ | intérieurs : branche locale `wip-innen-1218` @`588540776c` (host/innenAnsichten.js, host/innenMotor.jsx), push annoncé vers 22:00Z sur `reprise/planspiel-v2-1218` ; E5 et E6 : lot MONTAGES de PLANSPIEL, après ce push |
 | H2 | E8 : lire `planspiel:ohne_maquette_1218` dans l'hôte et dans `plan/p1…p6` (daten.json, schicht-*, katalog-1213, motor-echt, p1a-korrektur, histoires, localStorage, « QM ») ; passer `ohneMaquette` à `lesenFiche` | ① | 20 Std. (É:942) |
 | H3 | E3 : appeler `tabelleLesen({ von, max: 200 })` au réveil du pouls, passer les entrées à `lesenFil` (C1), panneau « Seit deinem letzten Blick » | CV:779 | 8 Std. |
 | H4 | E4 : passer l'heure de chaque lecture (`host/leser.js`) à `lesenQuellenStand` (C2) et l'afficher sur chaque élément (`p3-karte.js`, `p4-blatt.js`) | CV:931, 949-956 | 8 Std. |
