@@ -95,3 +95,51 @@ Paie : rien lu (ni woche.js, ni lohn*, ni vertretungQuelle.js ; banc `anschluss-
   de clé : il ne s'éteint pas ; les écrans eux-mêmes restent derrière leurs clés AUS (AUS : app identique à l'octet).
 - Banc `anschluss/__tests__/sicht-1218.test.js` : un cas par profil (Mitarbeiter, Teamleiter, Einsatzleiter, Verwaltung,
   Lohn, GF, Statistiker) sur la semaine réelle inventée ; ce qu'il voit et ce qu'il ne voit pas.
+
+## Tous les domaines sur le chemin réel (V2-RACCORD LOT 4f, ÉTUDE-V2-1 lot A / R5)
+- `echt.js lauf` appelle `szenario/gesamt.js gesamtPruefen` (personnel + véhicules + lits + matériel sur le même calendrier)
+  au lieu de `personalPruefen` seul (`anschluss/gesamtEcht.js`). Sans autre source, le résultat est celui d'avant, verdict par
+  verdict (banc). Le Büro est jugé à part, par fonction et par jour (`ressourcen/buero.js bueroPruefen`) : ce n'est pas une Schicht.
+- Le besoin vient de ce que l'app a ENREGISTRÉ, jamais d'une supposition :
+  Fahrzeug = une Zuordnung du Fuhrpark ce jour-là à une personne inscrite dans la Schicht ; Unterkunft = une maison active
+  rattachée à la Baustelle (un lit par personne de l'équipe, la nuit du jour, règle V1 « Diese Woche prüfen ») ; Material =
+  les lignes de matériel du Kasten pour ce jour (`materialVerlauf`) ; Büro = le Vertretungsplan projeté, s'il est déposé.
+- « Nur Personal geprüft » est remplacé, Schicht par Schicht, par « Geprüft: … · nicht geprüft: Domaine (raison) » ; la
+  phrase « nicht geprüft » disparaît seulement quand la source est lue ET le besoin enregistré. La bande des sources dit, pour
+  la semaine, « Fahrzeug: n von m Schichten geprüft (raison) … » (calculé, jamais écrit en dur).
+- Lecture J−1 / J+1 : les Schichten des bords comptent (repos, doublons, stock) ; seules celles de la semaine sont montrées.
+- V1 à côté : `wochePruefen` (Machbarkeit) sur la même semaine, une ligne par Schicht (« V1 (Machbarkeit): Lücke · 1 offen »
+  ou « kein offener Posten ») et le résumé ; sans l'outil : « nicht gelesen ».
+- Même id partout (l'id du verdict personnel) : Lage, Wochenplan, Dossier, Vergleich P0 et P1 (P1 recalculé sur tous les
+  domaines : une Verstärkung de personnel n'apporte pas de matériel), Krise. Tout passe par `sicht.js` : le détail d'un domaine
+  (« Fahrzeug: … », « Unterkunft: … », « Material: … ») suit le droit du Verlauf de CE domaine (sinon « nicht freigegeben ») ;
+  le Büro, le domaine verwaltung.
+- Outils des métiers (`anschluss/werkzeugTor.js`) : fuhrpark/logic, fahrgemeinschaft/logic, material/logic,
+  unterkunft/entscheidung, einsatzsteuerung/wochePruefen tirent la paie par leur graphe ; la V2 ne les importe pas. Les écrans
+  les chargent à la demande (`QuellenBand.jsx zusatzAnstossen`, clé AN) et les déposent ; outil absent = « nicht gelesen ».
+
+## Hors des écrans V2 : le Planspiel (E5) et tout autre appelant (confirmation écrite, LOT 4f)
+Oui, le relais permet de passer Fuhrpark, Unterkünfte, Material, Vertretungsplan et Katalog au lecteur. Trois façons :
+1. **Sans le relais (recommandé pour une simulation)** : les fonctions de calcul prennent l'état en argument. On construit un
+   état de la forme du relais et on appelle directement, sans rien déposer ni toucher aux écrans :
+   ```js
+   import { echteVerdikte, echterPlan, echterVergleich, echteKrise, lauf } from "src/modules/v2/anschluss/echt.js";
+   import { v2Lage } from "src/modules/v2/anschluss/lage.js";
+   const stand = { weeks, week, sd, verf, antraege, qualis,                       // ce que le plan tient
+     fuhrpark: { fahrzeuge, zuordnungen }, unterkuenfte, material: { inventar, bewegungen },
+     vertretungsplan /* déjà projeté par planProjizieren */, katalog /* [{ id, profile }] */,
+     schulungen, maDokumente, dokumentTypen };                                     // null = « nicht gelesen »
+   const lage = v2Lage(stand, { heute: "2026-12-16" });
+   ```
+2. **Les parts lues par la porte de stockage** : `zusatzLesen({ lesen, katalog, dossierSichtbar })` (anschluss/zusatz.js)
+   accepte n'importe quel `lesen(clé)` (la vraie `sGet`, ou une doublure du Planspiel) et rend { fuhrpark, material,
+   unterkuenfte, katalog, dokumentTypen, maDokumente, schulungen } à fusionner dans l'état. Le Vertretungsplan n'y est pas lu
+   (sa source passe par woche.js / vertretungQuelle.js) : l'appelant qui l'a le met dans `stand.vertretungsplan`.
+3. **Le relais des écrans** (si le Planspiel veut que les écrans V2 montrent son état) : `appStandMelden(plan)` puis
+   `appStandTeilMelden({ fuhrpark, unterkuenfte, material, vertretungsplan, katalog, … })` (anschluss/appStand.js), clé
+   concept:v2_echte_daten_1217 AN.
+Dans les trois cas, les règles des métiers passent par `v2WerkzeugeSetzen({ fahrzeugNutzungssperre, fuehrerscheinStatus,
+sitzplaetze, artikelStand, materialVerlauf, suchLinks, suchFiche, wochePruefen })` (anschluss/werkzeugTor.js) : sans
+`materialVerlauf`, le matériel reste « Materialplan nicht gelesen » ; sans `wochePruefen`, la ligne V1 dit « nicht gelesen ».
+Le calcul est mémorisé par état et par version des outils : déposer un outil relance le calcul. Rien n'est écrit, rien envoyé.
+Banc : `anschluss/__tests__/gesamt-1218.test.js` ⑥.
