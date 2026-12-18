@@ -12,7 +12,8 @@ le serveur ne lit rien. Inverse SQL : `supabase/rollback/20261218510000_v2_buero
 
 ## Ce que fait la clé
 - **Büro** (« Was bleibt liegen, wenn im Büro jemand fehlt? ») : `zwilling_buero_offen_lesen()` (STABLE, lecture seule) rend les faits
-  ouverts de tout le bureau (`zwilling_fakten`), les profils, leurs comptes et leur Vertretung (`zwilling_vertretung`). L'écran
+  ouverts de tout le bureau (`zwilling_fakten`) sous le LIBELLÉ DE LEUR LIGNE DE CATALOGUE (`zwilling_katalog.eintrag` ; jamais le
+  titre libre ni les données du fait, qui peuvent porter un nom, un motif ou un montant), les profils, leurs comptes et leur Vertretung (`zwilling_vertretung`). L'écran
   laisse CHOISIR qui manque (aucune absence n'est lue ni écrite) et montre les quatre listes : fällig · übernommen (un autre Träger
   du profil) · Vertretung da, Kapazität offen (aucune durée lue : « nicht gemessen ») · ohne Empfänger, avec la première échéance.
 - **Strategie 30/90** : le plan réel déjà chargé par l'app (`appStand`, sous `concept:v2_echte_daten_1217`) → `ziel/lesen/realZustand.js`

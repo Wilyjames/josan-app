@@ -1,7 +1,8 @@
 // ============================================================
 //  V2 · BÜRO — 20261218510000_v2_buero_offen.sql dans le monde PGlite (toutes les migrations) :
 //   ① clé concept:v2_zwilling_echt_1218 AUS → 55000, rien lu ;
-//   ② AN, bureau : profils (sans « lohn ») avec comptes et noms, Vertretung du profil ; faits ouverts avec échéance, profils
+//   ② AN, bureau : profils (sans « lohn ») avec comptes et noms, Vertretung du profil ; faits ouverts avec le LIBELLÉ DU
+//      CATALOGUE (jamais le titre libre ni les données du fait : ni nom, ni motif, ni montant), échéance, profils
 //      de la ligne, inhaber ; les faits fermés et ceux qui touchent la paie (ligne ou inhaber « lohn ») ne sortent pas ;
 //   ③ lecture seule : aucune ligne écrite (fakten, klingel) ; fonction STABLE ;
 //   ④ droits : Mitarbeiter 42501, anon sans droit d'exécution ;
@@ -50,6 +51,9 @@ beforeAll(async () => {
   await f("banc:zu", KAT_EL, "Erledigt", "2026-12-20", false);
   await f("banc:lohn", KAT_LOHN, "Lohnlauf prüfen", "2026-12-22");
   await f("banc:inhaber-lohn", null, "Zuschlag klären", "2026-12-22", true, "{lohn}");
+  await f("banc:privat", KAT_EL, "Anna Arndt krank gemeldet, Attest bis Freitag, 420 € Vorschuss", "2026-12-23");
+  await f("banc:ohne-katalog", null, "Testperson Müller: Grund privat", "2026-12-24", true, "{einsatzleiter}");
+  await q("update public.zwilling_fakten set daten = jsonb_build_object('betrag', 420, 'grund', 'krank') where id = 'banc:privat'");
   await q("insert into public.zwilling_vertretung (profil, vertretung) values ('einsatzleiter', 'chefin'), ('verwaltung', 'lohn') on conflict (profil) do update set vertretung = excluded.vertretung");
 }, 600000);
 afterAll(async () => { if (db) await db.close(); });
@@ -70,11 +74,17 @@ describe("20261218510000 · zwilling_buero_offen_lesen", () => {
     expect(r.profile.find((p) => p.profil === "verwaltung").vertretung).toBe(null);   // une Vertretung vers « lohn » n'est pas rendue
     expect(el.konten.length).toBeGreaterThan(0);
     expect(el.konten.every((k) => typeof k.id === "string" && typeof k.name === "string")).toBe(true);
-    expect(r.offen.map((x) => x.id)).toEqual(["banc:eins", "banc:zwei"]);
-    expect(r.offen[0]).toMatchObject({ titel: "Ersatz für Schicht einplanen", frist: "2026-12-21" });
+    expect(r.offen.map((x) => x.id)).toEqual(["banc:eins", "banc:privat", "banc:ohne-katalog", "banc:zwei"]);
+    const eintrag = (await q("select eintrag from public.zwilling_katalog where id = $1", [KAT_EL]))[0].eintrag;
+    expect(r.offen[0]).toMatchObject({ titel: eintrag, frist: "2026-12-21" });          // le libellé du CATALOGUE, pas le titre libre
+    expect(r.offen.find((x) => x.id === "banc:ohne-katalog").titel).toBe("Offener Punkt ohne Katalogzeile");
+    // ni montant, ni motif, ni nom, ni texte libre du fait, ni ses données
+    const roh = J(r.offen.map(({ id, ...rest }) => rest));   // l'id est celui du banc ; le reste ne porte rien du fait
+    expect(roh).not.toMatch(/Anna|Arndt|krank|Attest|420|Vorschuss|Müller|Grund privat|Ersatz für Schicht|Fahrzeug prüfen|"betrag"|"grund"|"daten"/);
+    expect(Object.keys(r.offen[0]).sort()).toEqual(["domaene", "frist", "id", "inhaber", "profile", "schwere", "titel"]);
     expect(r.offen[0].profile).toContain("einsatzleiter");
     expect(J(r)).not.toMatch(/Lohnlauf|Zuschlag/);
-    expect((await lesen("teamleiter")).offen.length).toBe(2);   // tout profil du bureau voit la même liste
+    expect((await lesen("teamleiter")).offen.length).toBe(4);   // tout profil du bureau voit la même liste
   });
 
   it("③ lecture seule : aucune ligne écrite ; STABLE", async () => {
@@ -100,6 +110,6 @@ describe("20261218510000 · zwilling_buero_offen_lesen", () => {
     expect(await zaehlen()).toBe(vorher);
     expect((await q("select count(*)::int n from pg_proc where proname = 'zwilling_fakten_lesen'"))[0].n).toBe(1);
     await db.exec(lies(MIG));
-    expect((await lesen()).offen.length).toBe(2);
+    expect((await lesen()).offen.length).toBe(4);
   });
 });

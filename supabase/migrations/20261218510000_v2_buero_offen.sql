@@ -5,8 +5,9 @@
 -- zwilling_buero_offen_lesen() : STABLE, LECTURE SEULE (aucune écriture : ni klingel, ni spiegeln — contrairement à
 --   zwilling_fakten_lesen qui ne rend que MES faits et écrit). Garde zwilling_buero_garde (bureau seulement : 42501 sinon).
 --   Rend : les profils du bureau avec leurs comptes (id, nom : visibles par tout profil du bureau) et leur Vertretung
---   (zwilling_vertretung, réglée au niveau du PROFIL) ; les faits ouverts (zwilling_fakten.offen) avec leur titre, leur
---   échéance, leur gravité et les profils de leur ligne de catalogue (zwilling_zeile_profile), plus l'inhaber.
+--   (zwilling_vertretung, réglée au niveau du PROFIL) ; les faits ouverts (zwilling_fakten.offen) avec le LIBELLÉ DE LEUR
+--   LIGNE DE CATALOGUE (zwilling_katalog.eintrag — jamais le titre libre du fait ni ses données, qui peuvent porter un nom,
+--   un motif ou un montant), leur échéance, leur gravité, les profils de la ligne (zwilling_zeile_profile) et l'inhaber.
 --   PAIE : le profil « lohn » n'est pas rendu, et aucun fait dont la ligne ou l'inhaber touche « lohn » n'est rendu.
 --   Aucune absence n'est lue : l'absence est le CHOIX du scénario, fait à l'écran.
 -- Aucune table neuve, aucune fonction existante redéfinie. Inverse : supabase/rollback/20261218510000_v2_buero_offen_inverse.sql.
@@ -35,7 +36,7 @@ begin
       from unnest(public.zwilling_buero_profile()) with ordinality u(b, o)
      where u.b <> 'lohn'), '[]'::jsonb),
     'offen', coalesce((select jsonb_agg(jsonb_build_object(
-        'id', z.id, 'titel', z.titel, 'frist', z.frist, 'schwere', z.schwere,
+        'id', z.id, 'titel', coalesce(nullif(btrim(k.eintrag), ''), 'Offener Punkt ohne Katalogzeile'), 'frist', z.frist, 'schwere', z.schwere,
         'profile', to_jsonb(public.zwilling_zeile_profile(k.profile)), 'inhaber', to_jsonb(z.inhaber), 'domaene', k.domaene)
       order by z.frist nulls last, z.erste_am, z.id)
       from public.zwilling_fakten z
