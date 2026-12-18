@@ -1,7 +1,7 @@
 # Tri de l'audit « nicht gelesen / nicht gemessen ≠ 0 » (QUELLEN, 18.12.2026)
 
 Constats bruts : `NULL-STATT-0.md`, généré par `node scripts/quellen-1218/null-statt-0.mjs` (base pose-1218-m cea0b203ea).
-Il y a 768 rendus SSR (48 profils × composants : BUERO de signalPlan + mitarbeiter), sans aucune source lue, toutes les clés « an » sauf paie.
+Il y a 768 rendus SSR (48 composants × 16 profils : les 15 BUERO de signalPlan + mitarbeiter), sans aucune source lue, toutes les clés « an » sauf paie.
 Aucun « h » au lieu de « Std. » trouvé.
 
 ## Corrigé ici (fichier QUELLEN, sous la clé déjà AUS concept:v2_lage_kopf_details_1218)
