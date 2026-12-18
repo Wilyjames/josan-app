@@ -31,7 +31,7 @@ export const V2E_CSS = `
 .v2e-knopf[data-haupt]{background:var(--akzent-tx);border-color:var(--akzent-tx);color:var(--flaeche)}
 .v2e-knopf[data-klein]{min-height:2.25rem;padding:0 .875rem}
 .v2e-knopf:disabled{opacity:.55;cursor:not-allowed}
-.v2e-knopf:focus-visible,.v2e-vd:focus-visible,.v2e summary:focus-visible{outline:.125rem solid var(--fokus,var(--akzent-tx));outline-offset:.125rem}
+.v2e-knopf:focus-visible,.v2e-vd:focus-visible,.v2e summary:focus-visible,.v2e-wahl button:focus-visible{outline:.125rem solid var(--fokus,var(--akzent-tx));outline-offset:.125rem}
 .v2e details{border-top:1px solid var(--linie-weich);padding-top:.375rem}
 .v2e summary{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;cursor:pointer;font-weight:650;color:var(--tx-body,var(--tinte));list-style:none}
 .v2e summary::-webkit-details-marker{display:none}
