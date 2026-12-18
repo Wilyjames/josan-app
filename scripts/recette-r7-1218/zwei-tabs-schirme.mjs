@@ -4,7 +4,8 @@
 //   · Fuhrpark › Fahrzeugliste : le même réglage (Auto l/100 km) — A enregistre, puis B qui avait l'écran d'avant ;
 //                               deux Fahrzeuge ajoutés, un par onglet ; le même Fahrzeug renommé dans les deux ;
 //   · Material › Lager & Bestand : deux Artikel ajoutés, un par onglet ; le même Artikel renommé dans les deux ;
-//   · Unterkunft › Unterkünfte : deux Unterkünfte (Häuser) ajoutées, une par onglet.
+//   · Unterkunft › Unterkünfte : deux Unterkünfte (Häuser) ajoutées, une par onglet ; la même maison renommée dans les deux ;
+//     le MÊME lit (B1) donné à deux personnes, une par onglet (règle 15 : la porte n'interdit pas, elle AVERTIT).
 //  Juge : zwei-tabs-schirme-pruefung.mjs. Vérité = un onglet ouvert APRÈS les gestes (indépendant de la source).
 //
 //  À SEC (--trocken) : vite DEV en mémoire + le double PostgREST/PGlite de la banque r33 (toutes les migrations),
@@ -19,7 +20,7 @@
 //  COMMANDES :
 //    à sec   : node scripts/recette-r7-1218/zwei-tabs-schirme.mjs --trocken --sortie /tmp/recette-r7-1218/schirme-trocken
 //    staging : node scripts/recette-r7-1218/zwei-tabs-schirme.mjs --sortie /tmp/recette-r7-1218/schirme-staging
-//  Options : --faelle fuhrpark-verbrauch,fuhrpark-zwei-fahrzeuge,fuhrpark-gleiches-fahrzeug,material-zwei-artikel,material-gleicher-artikel,unterkunft-zwei-haeuser
+//  Options : --faelle fuhrpark-verbrauch,fuhrpark-zwei-fahrzeuge,fuhrpark-gleiches-fahrzeug,material-zwei-artikel,material-gleicher-artikel,unterkunft-zwei-haeuser,unterkunft-gleiches-haus,unterkunft-gleiches-bett
 //  Code 0 = tout vert ; 1 = un cas pas vert ; 2 = garde ; 3 = variable manquante.
 // ============================================================
 import fs from "node:fs";
@@ -137,17 +138,37 @@ async function bild(page, name) { await page.screenshot({ path: path.join(SORTIE
 const FUHRPARK = ["menue-eintrag-fzliste", "zentrale.fuhrpark.fzliste"];
 const MATERIAL = ["menue-eintrag-material", "material.bereich-lager"];
 const UNTERKUNFT = ["menue-eintrag-unterkunft", "unterkunft.bereich-bestand", "unterkunft.seg-haeuser"];
-async function hausAnlegen(p, name) {
-  const form = p.locator('[data-anker="unterkunft.haeuser.neu.anlegen"]').locator("xpath=ancestor::*[.//input][1]");
-  await form.locator("input").first().fill(name);
+// 2 Plätze par défaut : une maison à 0 place est refusée par « Ändern » (« Plätze: positive Zahl »).
+async function hausAnlegen(p, name, plaetze = 2) {
+  const form = p.locator('[data-anker="unterkunft.haeuser.neu"]');
+  await form.getByLabel("Name", { exact: true }).fill(name);
+  if (plaetze) await form.getByLabel("Plätze", { exact: true }).fill(String(plaetze));
   await p.locator('[data-anker="unterkunft.haeuser.neu.anlegen"]').click();
 }
+const hausKarte = (p, name) => p.locator('[data-anker="unterkunft.haeuser.karte"]').filter({ hasText: name }).first();
+async function hausUmbenennen(p, alt, neu) {
+  const k = hausKarte(p, alt);
+  await k.locator('[data-anker="unterkunft.haeuser.karte.aendern"]').click();
+  await k.getByLabel("Name", { exact: true }).fill(neu);
+  await k.locator('[data-anker="unterkunft.haeuser.aendern.speichern"]').click();
+}
+/** « + einquartieren » dans la maison `haus` : `wer` (nom libre), lit `bett` (B1…), dès aujourd'hui. */
+async function einquartieren(p, haus, wer, bett) {
+  const k = hausKarte(p, haus);
+  await k.locator('[data-anker="unterkunft.haeuser.karte.einquartieren"]').click();
+  await k.getByLabel(/Name \(frei/).fill(wer);
+  await k.locator('[data-testid^="uk-bett-"]').first().click();
+  await p.getByRole("option", { name: new RegExp(`\\b${bett}\\b`) }).first().click();
+  await k.locator('[data-anker="unterkunft.haeuser.belegen.speichern"]').click();
+}
+// l'input est DANS le <label> : `following::` sautait les descendants et visait « Bus » (relevé de TERRAIN, 18.12).
+const autoVerbrauch = (p) => p.locator('[data-anker="fuhrpark-verbrauch-einstellungen"] label', { hasText: "Auto l/100 km" }).locator("input").first();
 async function verbrauchSetzen(p, wert) {
-  const f = p.getByText("Auto l/100 km", { exact: true }).locator("xpath=following::input[1]");
+  const f = autoVerbrauch(p);
   await f.fill(String(wert));
   await p.getByRole("button", { name: "Verbrauch speichern" }).click();
 }
-const verbrauchLesen = (p) => p.getByText("Auto l/100 km", { exact: true }).locator("xpath=following::input[1]").inputValue().catch(() => null);
+const verbrauchLesen = (p) => autoVerbrauch(p).inputValue().catch(() => null);
 async function fahrzeugAnlegen(p, kennz) {
   await p.getByRole("button", { name: /Fahrzeug hinzufügen/ }).first().click();
   await p.getByPlaceholder("GG-JS 123").fill(kennz);
@@ -204,11 +225,29 @@ async function fall(id, ctx, S, rest) {
     for (const p of [a, b, c]) await p.close();
     return e;
   }
-  if (id === "fuhrpark-gleiches-fahrzeug" || id === "material-gleicher-artikel") {
-    const fz = id.startsWith("fuhrpark");
-    const F = fz ? FUHRPARK : MATERIAL;
-    const [anlegen, umbenennen] = fz ? [fahrzeugAnlegen, fahrzeugUmbenennen] : [artikelAnlegen, artikelUmbenennen];
-    const N = fz ? `${MARKE}-N${s}` : `${MARKE} Artikel N ${s}`, A = fz ? `${MARKE}-X${s}` : `${MARKE} Artikel X ${s}`, B = fz ? `${MARKE}-Y${s}` : `${MARKE} Artikel Y ${s}`;
+  if (id === "unterkunft-gleiches-bett") {
+    const H = `${MARKE} Haus Bett ${s}`, A = `${MARKE} Gast A ${s}`, B = `${MARKE} Gast B ${s}`;
+    const o = await schirm(ctx, S, ...UNTERKUNFT); await hausAnlegen(o, H, 2); await warte(2500); await o.close();
+    const a = await schirm(ctx, S, ...UNTERKUNFT), b = await schirm(ctx, S, ...UNTERKUNFT);
+    if (!(await text(a)).includes(H) || !(await text(b)).includes(H)) throw new Error(`Testhaus ${H} nicht sichtbar`);
+    await einquartieren(a, H, A, "B1"); await warte(2500);
+    await einquartieren(b, H, B, "B1"); await warte(4000);   // B avait la maison d'avant (B1 libre)
+    const c = await schirm(ctx, S, ...UNTERKUNFT);
+    const karte = await hausKarte(c, H).innerText().catch(() => "");
+    rest.eintraege.push({ schirm: UNTERKUNFT, x: H, haus: true });
+    const e = { id, art: "bett", tabs: [{ name: "Tab A", text: A, meldungen: await meldungen(a) }, { name: "Tab B", text: B, meldungen: await meldungen(b) }],
+      danach: { sichtbar: [A, B].filter((x) => karte.includes(x)), doppeltSichtbar: /doppelt/.test(karte) } };
+    await bild(a, id + "-a"); await bild(b, id + "-b"); await bild(c, id + "-danach");
+    for (const p of [a, b, c]) await p.close();
+    return e;
+  }
+  if (id === "fuhrpark-gleiches-fahrzeug" || id === "material-gleicher-artikel" || id === "unterkunft-gleiches-haus") {
+    const art = id.split("-")[0];
+    const fz = art === "fuhrpark";
+    const F = { fuhrpark: FUHRPARK, material: MATERIAL, unterkunft: UNTERKUNFT }[art];
+    const [anlegen, umbenennen] = { fuhrpark: [fahrzeugAnlegen, fahrzeugUmbenennen], material: [artikelAnlegen, artikelUmbenennen], unterkunft: [hausAnlegen, hausUmbenennen] }[art];
+    const wort = { material: "Artikel", unterkunft: "Haus" }[art];
+    const N = fz ? `${MARKE}-N${s}` : `${MARKE} ${wort} N ${s}`, A = fz ? `${MARKE}-X${s}` : `${MARKE} ${wort} X ${s}`, B = fz ? `${MARKE}-Y${s}` : `${MARKE} ${wort} Y ${s}`;
     const o = await schirm(ctx, S, ...F); await anlegen(o, N); await warte(2500); await o.close();
     const a = await schirm(ctx, S, ...F), b = await schirm(ctx, S, ...F);
     if (!(await text(a)).includes(N) || !(await text(b)).includes(N)) throw new Error(`Testeintrag ${N} nicht sichtbar`);
@@ -217,7 +256,7 @@ async function fall(id, ctx, S, rest) {
     const c = await schirm(ctx, S, ...F);
     const t = await text(c);
     rest.eintraege.push(...[N, A, B].filter((x) => t.includes(x)).map((x) => ({ schirm: F, x })));
-    const offen = async (p) => (fz ? p.getByRole("button", { name: "Fahrzeug speichern" }) : p.locator('[data-anker="material-artikel-anlegen"]')).first().isVisible().catch(() => false);
+    const offen = async (p) => (fz ? p.getByRole("button", { name: "Fahrzeug speichern" }) : p.locator(art === "material" ? '[data-anker="material-artikel-anlegen"]' : '[data-anker="unterkunft.haeuser.aendern.speichern"]')).first().isVisible().catch(() => false);
     const tab = async (name, p, x) => ({ name, text: x, meldungen: await meldungen(p), formularOffen: await offen(p), konsole: p.__fehler.slice(0, 5) });
     const e = { id, art: "gleich", tabs: [await tab("Tab A", a, A), await tab("Tab B", b, B)],
       danach: { sichtbar: [A, B].filter((x) => t.includes(x)) }, altNochDa: t.includes(N) };
@@ -238,7 +277,8 @@ async function aufraeumen(ctx, S, rest) {
   for (const { schirm: F, x } of rest.eintraege) {
     const p = await schirm(ctx, S, ...F);
     try {
-      await inZeile(p, x, /^(Löschen|Entfernen|🗑)$/).click({ timeout: 8000 });
+      if (F === UNTERKUNFT) await hausKarte(p, x).locator('[data-anker="unterkunft.haeuser.karte.loeschen"]').click({ timeout: 8000 });
+      else await inZeile(p, x, /^(Löschen|Entfernen|🗑)$/).click({ timeout: 8000 });
       const bestaetigen = p.getByRole("button", { name: /^(Löschen|Ja|Endgültig löschen|Entfernen)$/ });
       if (await bestaetigen.count()) await bestaetigen.last().click().catch(() => {});
       await warte(2500);
