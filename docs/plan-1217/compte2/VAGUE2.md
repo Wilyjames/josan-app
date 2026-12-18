@@ -34,3 +34,10 @@ Plages de migration (seulement si le concept l'exige) : lot n → 2026121950n00 
 
 ## Ajout 21:55 Berlin
 | 29 | C2-MAQUETTE | Les écrans livrés par le compte 2 (StrategieGF c2-inverse, V2Nachweis c2-ressources, Pilot c2-pilot, puis tafel/zeit/choix/nutzen à mesure) comparés à docs/v2-1216/maquette et MAQUETTE.md : un banc chromium par écran (rendu clé AN sur la copie, largeur téléphone et bureau, clavier/aria, contrastes, « Std. », pas de px) dans `src/modules/v2/ansicht/__tests__/c2-maquette-*.test.jsx` ; écarts listés et corrigés dans la branche d'origine (fusionnée d'abord). |
+
+## Hôtes attribués (arbitrage COORDINATION 2, 21:59 Berlin)
+- V2Vergleich.jsx → c2-inverse (mitStrategie) puis c2-ecran-choix (mitChoix par-dessus). Fermé aux autres.
+- V2Krise.jsx → c2-ressources (nachweisDazu). Fermé aux autres.
+- V2LageKopf.jsx → c2-ecran-tafel (tafelDazu, 1 ligne). Fermé aux autres.
+- V2Selbst.jsx → REFUSÉ (compte 1 V2-TERRAIN en cours).
+- Écran Pilot (c2-pilot) → hôte de c2-ecran-nutzen.
