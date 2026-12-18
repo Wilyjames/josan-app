@@ -6,6 +6,9 @@ Les moteurs de `src/modules/v2/modell/` sont PURS et ne lisent aucune clé. La c
 `szenario/modellTeil.js` (F1 + F3). Clé AUS, absente ou autre chose que « an » → `welt.modell` absent → sortie identique à l'octet
 (banc `szenario/__tests__/gesamt-modell-1218.test.js` : 200 mondes contre le témoin figé, et le calcul réel clé absente/aus/ja).
 
+**⚠ Ne PAS allumer** tant que les lecteurs réels du projet et des LV (Projektzuordnung par Schicht, positions, appels)
+n'existent pas : clé AN sans eux → domaine `projekt` « zu bestätigen » partout → plus aucune Schicht « bereit » (ordre COORD 18:36).
+
 **Rückweg** : clé absente ou ≠ "an" → les formes du kern (`kern/vertrag.js`, non modifié) seules, comme avant.
 
 **Profil** : kein Bildschirm — was später daraus gezeigt wird, läuft über den Rechtefilter der V2 (`src/modules/v2/anschluss/sicht.js`).
