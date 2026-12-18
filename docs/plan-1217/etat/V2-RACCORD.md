@@ -77,10 +77,21 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   lot5 17/17, anschluss-lesen 19/19, neuberechnen 18/18, registre 6/6 ; keine-paie 138/139 (rouge préexistant ansicht/selbst/porten.js).
   Build rc 0, 139 assets, 0 hôte.
 
+- LOT 6 PRÊT @ ee056bbba6 (reprise/v2-raccord-l6-1218), signalé.
+- LOT 7 (16.4), branche reprise/v2-raccord-l7-1218 (depuis ee056bbba6) : rechnen.js `rechnenSchrittweise` (premier résultat,
+  Doppelbelegungen une à une, Vergleich P1, Krise ; pause entre étapes, progression, Abbrechen → Teilergebnis qualifié,
+  neueAnfrage → veraltet, durées) ; cache des dérivés (doppelt, P1 ; P1 = P0 sans poste ouvert) ; Fortschritt.jsx (bande,
+  Abbrechen / Weiter rechnen ; ≤ 40 Schichten : direct) ; mess/grosseWelt.js (état inventé déterministe) ;
+  scripts/v2-mess/messen.mjs → docs/v2-1217/perf/MESSUNG-16-4.md (20 runs/taille) : premier résultat p95 134 ms / 1184 ms /
+  2718 ms (klein / réaliste 30 Baustellen-90 pers. / groß) < 5 s ; relecture cache p95 ≤ 7 ms ; bloc le plus long p95 1184 ms
+  (réaliste) : cible 300 ms NON atteinte (pas « Plan prüfen » d'un tenant → Worker ou recalcul partiel 16.8).
+  Tests UTC + Berlin : lot7-rechnen 8/8, lot7-fortschritt chromium 4/4 (12 captures fortschritt-*), ecrans-echt chromium 4/4,
+  ecrans-echt 20/20, lot6 10/10, lot5 17/17, keine-paie 133/133, registre 6/6, anschluss-lesen 19/19. Build rc 0, 139 assets, 0 hôte.
+
 ## PRÉSENT
 - LOT 4b livré (1–3) ; en attente : ordre de fusion / rebase des LOTS 6–7 sur 4b.
 
 ## FUTUR
-- LOT 6 convergence (écrans, Selbst, MZ, Terrain → anschluss) ; LOT 7 performance 16.4 (progression, interruption, p50/p95).
+- Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).
 - Si la coordination le veut : rendre Qualifikationen/Abwesenheiten lisibles sans la paie (juges purs ou lecture serveur), et passer
   Fuhrpark/Unterkunft/Material au relais (hôte hors v2 → ligne complétée), pour que « bereit » devienne possible.

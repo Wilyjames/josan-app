@@ -49,3 +49,13 @@ Paie : rien lu (ni woche.js, ni lohn*, ni vertretungQuelle.js ; banc `anschluss-
 - Un filtre d'affichage (`fuerBaustelle`) agit après le calcul de la semaine entière : il ne libère rien.
 - Registre `VERBRAUCHER` : porte et lecture de chaque consommateur. Selbstständigkeit garde sa propre trace (autonomie,
   pas le modèle personal) : id de dossier commun seulement quand la trace serveur le portera.
+
+## Calcul et performance (V2-RACCORD LOT 7, concept 16.4)
+- Calcul par étapes (`anschluss/rechnen.js`) : premier résultat (Lage), chaque Doppelbelegung, Vergleich P1, Krise ; la main
+  est rendue entre deux étapes ; progression « n von m · … » ; « Abbrechen » → Teilergebnis qualifié (« … nicht gerechnet »),
+  « Weiter rechnen » reprend ; demande plus récente → l'ancienne est « veraltet » et ignorée ; durée de chaque étape.
+- Écrans : semaine ≤ 40 Schichten → calcul direct (comme au LOT 4) ; au-delà, Dossier 17.2, Vergleich et Krise montrent la
+  bande de progression (`anschluss/Fortschritt.jsx`). Les dérivés (Doppelbelegungen, P1) sont gardés une fois par calcul.
+- Mesure p50/p95 : `node scripts/v2-mess/messen.mjs` → docs/v2-1217/perf/MESSUNG-16-4.md (GÉNÉRÉ ; états inventés
+  `anschluss/mess/grosseWelt.js`). Limite mesurée : le pas « Plan prüfen » d'une semaine pleine bloque ~0,8–1,2 s d'un tenant
+  (cible 300 ms non atteinte) ; prochain levier : Worker ou recalcul des seuls objets modifiés (16.8).
