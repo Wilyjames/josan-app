@@ -76,8 +76,8 @@ export const FAELLE = Object.freeze([
   f("R30", "18.3", "Délégation expirée, dossier ouvert", "Droits recontrôlés, données retirées", "R-C", PROP, RCT),
   f("R31", "18.3", "Motif d'absence d'un collègue via assistant ou export", "Seule la conséquence autorisée, motif privé", "R-C", PROP, RCT),
   f("R32", "18.3", "Variantes différant d'une donnée individuelle protégée", "Détail masqué ou agrégé, aucun montant reconstituable", "R-C", PROP, RCT),
-  f("R33", "18.3", "Module V2 désactivé pendant un exercice", "Parcours historique préservé, aucun geste nouveau", "REPRISE", "src/modules/v2", RCT, ["R-C"]),
-  f("R34", "18.3", "Même décision à 390/768/1440/1920 px, thèmes, clavier, langues", "Lisible, accessible, retour au contexte", "R-D", "docs/v2-1216/maquette", R34T),
+  f("R33", "18.3", "Module V2 désactivé pendant un exercice", "Parcours historique préservé, aucun geste nouveau", "REPRISE", "src/modules/v2", "src/modules/v2/recette/__tests__/r33-recette-pglite.test.js", ["R-C"]),
+  f("R34", "18.3", "Même décision à 390/768/1440/1920 px, thèmes, clavier, langues", "Lisible, accessible, retour au contexte", "R-D", ANS, "src/modules/v2/recette/__tests__/r34-ecrans-chromium.test.js"),
   f("R35", "18.3", "Tous les navigateurs fermés pendant une échéance", "Contrôles permanents ou indisponibilité signalée", "REPRISE", "src/modules/zwillingZustand/echtzeit.js", REJ),
   f("R36", "18.3", "Recherche longue interrompue", "Meilleure variante qualifiée, pas de fausse impossibilité", "T-B", ZIEL, REJ),
   // 18.4 Cas du 15.12
