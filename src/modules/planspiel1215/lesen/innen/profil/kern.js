@@ -31,7 +31,7 @@ import { katalog1217Angereichert } from "../../katalog1217.js";
 import { dranLesen } from "../../ablaeufe.js";
 import { lesenSignale, BUERO } from "../../signale.js";
 import { kwGrenzen, kwVon, inKw } from "../kw.js";
-import { linkVonSchirm } from "../_innen.js";
+import { linkVonSchirm, quellenStand } from "../_innen.js";
 import { SCHIRME as S_ANTR } from "../antraege.js";
 import { SCHIRME as S_BAU } from "../baustelle.js";
 import { SCHIRME as S_BER } from "../berichte.js";
@@ -55,6 +55,8 @@ export const LEITUNG = Object.freeze(["chefin", "master"]);
 export const MITARBEITER = "mitarbeiter";
 /** Les 16 profils de l'app : les 15 du bureau (signale.js#BUERO = public.zwilling_buero_profile()) + le Mitarbeiter. */
 export const PROFILE = Object.freeze([...BUERO, MITARBEITER]);
+/** Les sources qu'un intérieur de profil lit (le tampon stand.quellen) : les dossiers de l'app et l'état des clés (signale). */
+export const PROFIL_QUELLEN = Object.freeze(["dossiers", "schalter"]);
 const JEDES = "jedes";
 const LOHN = "lohn";
 export const PROFIL_NAME_STANDARD = Object.freeze({ master: "Administrator", chefin: "Geschäftsführung", teamleiter: "Teamleiter",
@@ -242,6 +244,7 @@ export function profilInnenRoh(quellen = {}, { ziel = null, kw = null, betrachte
         erledigt: zahl(erledigt), signale: zahl(signale), arbeit: zahl(arbeit), austausch: austausch.length, gesten: K.gesten.length },
       gelesen: ["katalog", ...(Array.isArray(laufend) ? ["dossiers"] : []), ...(Array.isArray(signale) ? ["signale"] : [])],
       nichtGelesen: nichtGelesen.map((x) => x.id),
+      quellen: quellenStand(q, PROFIL_QUELLEN),
     },
     nichtGelesen,
   };

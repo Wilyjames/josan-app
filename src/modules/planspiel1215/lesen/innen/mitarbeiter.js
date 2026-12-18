@@ -34,7 +34,7 @@ import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js
 // BUERO = la même liste que src/lib/vernetzung/leserRpc.js#BUERO_LISTE (le banc compare les deux) ; leserRpc.js n'est pas
 // importé : il tire Supabase (garde H4 ④).
 import { BUERO } from "../signale.js";
-import { namenRegel } from "./_innen.js";   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
+import { namenRegel, quellenStand } from "./_innen.js";   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
 
 export const INNEN_MITARBEITER_SCHALTER = "planspiel:innen_mitarbeiter_1218";
 export const NICHT_GELESEN = "nicht gelesen";
@@ -198,6 +198,7 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
       zahlen: Object.fromEntries(QUELLEN.filter((k) => k !== "mitarbeiter" && k !== "dossiers").map((k) => [k, g ? zahl(k) : NICHT_GELESEN])),
       gelesen: QUELLEN.filter((k) => Q[k]),
       nichtGelesen: nichtGelesen.map((x) => x.id),
+      quellen: quellenStand(q, QUELLEN),
     },
     nichtGelesen,
   };
