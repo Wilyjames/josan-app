@@ -78,11 +78,14 @@ export const DOMAENEN = {
     baustellen: [{ id: "b-kl", name: "Kaiserslautern  Hbf" }, { id: "b-w", name: "wörth" }] }, { profil: "kraftstoff", heute: HEUTE, rechte: ["fuel"], ...o }),
   fuhrpark: (o = {}) => lesenInnenFuhrpark({ uebersicht: uebersicht(), signale: fSignale, fahrten, mitarbeiter: MA }, { profil: "fuhrpark", heute: HEUTE, rechte: ["fzliste"], ...o }),
   signale: (o = {}) => lesenInnenSignale({ karte, meldungen: meldungen(), mitarbeiter: MA }, { profil: "chefin", heute: HEUTE, rechte: ["lage"], ...o }),
+  // le même Fuhrpark vu par le Mitarbeiter ma-3 : « Du » pour lui, aucun autre nom (règle des noms)
+  "fuhrpark-ma": (o = {}) => lesenInnenFuhrpark({ uebersicht: uebersicht(), signale: fSignale, fahrten, mitarbeiter: MA }, { profil: "mitarbeiter", selbst: "ma-3", heute: HEUTE, rechte: ["fzliste"], ...o }),
   zwilling: (o = {}) => lesenInnenZwilling({ profilNamen: { chefin: "Geschäftsführung", kraftstoff: "Kraftstoff" } }, { profil: "chefin", heute: HEUTE, rechte: ["lage"], ziel: "zw.tuerme", ...o }),
 };
 export const PFADE = {
   kraftstoff: [{ titel: "Stadt", ziel: "stadt" }, { titel: "Kraftstoff", ziel: "prof.kraftstoff" }, { titel: "Leitstand" }],
   fuhrpark: [{ titel: "Stadt", ziel: "stadt" }, { titel: "Fuhrpark", ziel: "prof.fuhrpark" }, { titel: "Flotte" }],
   signale: [{ titel: "Stadt", ziel: "stadt" }, { titel: "Lage", ziel: "ort.kanal" }, { titel: "Signale" }],
+  "fuhrpark-ma": [{ titel: "Stadt", ziel: "stadt" }, { titel: "Mein Fahrzeug", ziel: "prof.mitarbeiter" }, { titel: "Fuhrpark" }],
   zwilling: [{ titel: "Stadt", ziel: "stadt" }, { titel: "Zwilling", ziel: "org.sinne" }, { titel: "Türme" }],
 };

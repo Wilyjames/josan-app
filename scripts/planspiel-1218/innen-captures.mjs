@@ -10,7 +10,9 @@ const [htmlDir, capDir] = process.argv.slice(2);
 fs.mkdirSync(htmlDir, { recursive: true }); fs.mkdirSync(capDir, { recursive: true });
 const vite = await createServer({ configFile: false, logLevel: "error", appType: "custom", server: { middlewareMode: true, hmr: false }, esbuild: { jsx: "automatic" } });
 const B = "/src/modules/planspiel1215/lesen/innen/ansicht/";
-const { DOMAENEN, PFADE } = await vite.ssrLoadModule(B + "__tests__/_daten.js");
+const { DOMAENEN: D4, PFADE: P4 } = await vite.ssrLoadModule(B + "__tests__/_daten.js");
+const { DEMO, DEMO_PFADE } = await vite.ssrLoadModule(B + "__tests__/_demo.js");   // LOT 10 : les 11 autres intérieurs (démo)
+const DOMAENEN = { ...D4, ...DEMO }, PFADE = { ...P4, ...DEMO_PFADE };
 const { default: InnenAnsicht } = await vite.ssrLoadModule(B + "InnenAnsicht.jsx");
 const { createElement: h } = await import("react");
 const { renderToStaticMarkup } = await import("react-dom/server");
@@ -20,7 +22,7 @@ for (const [d, thema] of LAEUFE) {
   const nacht = thema === "nacht";
   const body = renderToStaticMarkup(h(InnenAnsicht, { innen: DOMAENEN[d](), pfad: PFADE[d], thema: nacht ? undefined : thema, nacht, onZiel: () => {}, onZurueck: () => {} }));
   const f = path.join(htmlDir, `${d}-${thema}.html`);
-  fs.writeFileSync(f, `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${d}</title><style>html,body{margin:0}${nacht ? "body{background:radial-gradient(circle at 30% 10%,#13283A,#08121B 60%)}" : ""}</style></head><body>${body}</body></html>`);
+  fs.writeFileSync(f, `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${d}</title><style>html,body{margin:0;min-height:100%}body{background:${nacht ? "radial-gradient(circle at 30% 10%,#13283A,#08121B 60%)" : thema === "dunkel" ? "#090E14" : "#F6F4EE"}}</style></head><body>${body}</body></html>`);
   seiten.push([d, thema, f]);
 }
 await vite.close();

@@ -26,25 +26,50 @@ const NG = "nicht gelesen";
 const NM = "nicht gemessen";
 const ISO = /^(\d{4})-(\d{2})-(\d{2})(T.*)?$/;
 
-const ART_TEXT = Object.freeze({
+/** Table d'affichage allemande des SORTES d'objets (jamais la clé brute ; banc : toutes les sortes des 15 domaines y sont). */
+export const ART_TEXT = Object.freeze({
   baustelle: "Baustelle", mitarbeiter: "Mitarbeiter", fahrzeug: "Fahrzeug", kunde: "Kunde", auftrag: "Auftrag",
   rechnung: "Rechnung", artikel: "Artikel", einheit: "Inventar", bewegung: "Bewegung", rueckgabe: "Rückgabe",
-  anfrage: "Anfrage", beleg: "Beleg", rueckzahlung: "Rückzahlung", papierkorb: "Papierkorb", zuordnung: "Zuordnung",
-  versicherung: "Versicherung", kfzkosten: "Kfz-Kosten", dokument: "Fahrzeugpostfach", protokoll: "Protokoll",
-  fahrzeuganfrage: "Fahrzeug-Anfrage", panne: "Panne", unfall: "Unfall", wartung: "Wartung", tuev: "TÜV",
-  objekt: "Objekte", psaartikel: "PSA-Artikel", psabestellung: "PSA-Bestellung", nichterhalten: "Nicht erhalten", verbrauch: "Verbrauch",
-  signal: "Signal", meldung: "Meldung", element: "Element", haus: "Element", quartier: "Quartier",
+  anfrage: "Tankanfrage", beleg: "Tankbeleg", rueckzahlung: "Rückzahlung", papierkorb: "Papierkorb", zuordnung: "Zuordnung",
+  versicherung: "Versicherung", kfzkosten: "Kfz-Kosten", dokument: "Dokument", protokoll: "Protokoll",
+  fahrzeuganfrage: "Fahrzeug-Anfrage", panne: "Panne", wartung: "Wartung", tuev: "TÜV",
+  objekt: "Objekte", psaartikel: "PSA-Artikel", psabestellung: "PSA-Bestellung", ausgabe: "Ausgabe", verlust: "Verlust",
+  nichterhalten: "Nicht erhalten", verbrauch: "Verbrauch", belegung: "Belegung", haus: "Unterkunft",
+  fahrgemeinschaft: "Fahrgemeinschaft", problem: "Problem", vorschlag: "Vorschlag", antrag: "Antrag", ln: "Leistungsnachweis",
+  tagesbericht: "Tagesbericht", nachtrag: "Nachtrag", projekt: "Projekt", audit: "Auditmappe", einweisung: "Einweisung",
+  nichtkonformitaet: "Nichtkonformität", schulung: "Schulung", unfall: "Arbeitsunfall", eintritt: "Eintritt", faden: "Gesprächsfaden",
+  signaltyp: "Signalart", signal: "Signal", meldung: "Meldung", element: "Element", quartier: "Quartier",
+  schicht: "Schicht", kasten: "Kasten", luecke: "Lücke", person: "Person", profil: "Profil",
+  // familles du Zwilling (préfixe de l'élément ; noms tirés de fiche.gen.json)
+  anschl: "Anschlüsse", as: "Auswertungen", faehig: "Fähigkeiten", frist: "Fristen", g5: "Nachweise", kachel: "Kacheln",
+  kreuz: "Querwirkungen", matrix: "Einstellungen", regler: "Regler", ring: "Ring des Zwillings", rk: "Regelkreis",
+  soll: "Ziele", ww: "Wechselwirkungen", zeit: "Zeit", zw: "Zwilling",
 });
-const WERT_TEXT = Object.freeze({
+/** Table d'affichage allemande des CHAMPS (majuscule, ä/ö/ü/ß ; banc : tous les champs des 15 domaines y sont). */
+export const WERT_TEXT = Object.freeze({
   typ: "Typ", tuevBis: "TÜV bis", tuev: "TÜV", fahrer: "Fahrer", adac: "ADAC", adacBis: "ADAC bis", fahrten: "Fahrten",
-  von: "von", bis: "bis", datum: "Datum", km: "km", beitrag: "Beitrag", betrag: "Betrag", status: "Status", art: "Art",
-  netto: "Netto", brutto: "Brutto", eingegangen: "Eingegangen", offen: "Offen", kunde: "Kunde", faellig: "fällig",
+  von: "Von", bis: "Bis", datum: "Datum", km: "Kilometer", beitrag: "Beitrag", betrag: "Betrag", status: "Status", art: "Art",
+  netto: "Netto", brutto: "Brutto", eingegangen: "Eingegangen", offen: "Offen", kunde: "Kunde", faellig: "Fällig",
   bestand: "Bestand", mindest: "Mindestbestand", groesse: "Größe", menge: "Menge", ausgaben: "Ausgaben",
-  ausgegebeneMenge: "ausgegeben", zurueckgebucht: "zurückgebucht", anzahl: "Anzahl", stunden: "Std.", liter: "Liter",
+  ausgegebeneMenge: "Ausgegeben", zurueckgebucht: "Zurückgebucht", anzahl: "Anzahl", stunden: "Std.", liter: "Liter",
   betragVorschlag: "Vorschlag", betragFreigegeben: "Freigegeben", schichtTag: "Schicht", beleg: "Beleg", rueckzahlung: "Rückzahlung",
-  satz: "Satz", kurz: "Kurz", oeffnen: "Öffnen", link: "Link", lampe: "Lampe", liveZustand: "Live", einheitNr: "Inventar-Nr.",
+  satz: "Satz", kurz: "Kurz", oeffnen: "Öffnen", link: "Link", lampe: "Lampe", liveZustand: "Live-Zustand", einheitNr: "Inventar-Nr.",
   einheit: "Einheit", kanal: "Kanal", kategorie: "Kategorie", frist: "Frist", prioritaet: "Priorität", zustand: "Zustand",
+  tag: "Tag", leistungszeitraum: "Leistungszeitraum", belegt: "Belegt", plaetze: "Plätze", belegtInKw: "Belegt in der KW",
+  mitfahrer: "Mitfahrer", erstellt: "Erstellt", soll: "Soll", erfasst: "Erfasst", offenInKw: "Offen in der KW", nr: "Nr.", pnr: "Projekt-Nr.",
+  schichtenInKw: "Schichten in der KW", nachtraegeOffen: "Nachträge offen", schwere: "Schwere", fristUeberschritten: "Frist überschritten",
+  betrifft: "Betrifft", faelligAm: "Fällig am", pflicht: "Pflicht", ablaufAm: "Läuft ab am", am: "Am", nachrichtenInKw: "Nachrichten in der KW",
+  dringend: "Dringend", aufgabenOffen: "Aufgaben offen", umfragen: "Umfragen", wann: "Wann", stufen: "Stufen", familie: "Familie",
+  kasten: "Kasten", schicht: "Schicht", schichten: "Schichten", luecken: "Lücken", personen: "Personen", anzeige: "Name",
+  baustellen: "Baustellen", antraege: "Anträge", unterkunft: "Unterkunft", fahrgemeinschaft: "Fahrgemeinschaft", adresse: "Adresse",
+  tagesberichte: "Tagesberichte", uhrzeit: "Uhrzeit", funktion: "Funktion", abwesend: "Abwesend", stand: "Stand",
 });
+/** Libellé allemand d'une clé : table, sinon la clé découpée et en majuscule (jamais la clé brute en camelCase). */
+export function label(tabelle, k) {
+  if (tabelle[k]) return tabelle[k];
+  const w = String(k || "").replace(/([a-zäöü])([A-Z])/g, "$1 $2").replace(/_/g, " ").toLowerCase();
+  return w ? w[0].toUpperCase() + w.slice(1) : "—";
+}
 const GELD = /^(betrag\w*|beitrag|netto|brutto|eingegangen|offen|summe|erloes|kosten)$/i;
 const ZUSTAND_TON = [
   [/abgelaufen|verloren|ueberfaellig|überfällig|fehlt|abgelehnt|unfall|storniert|defekt|schaden|gesperrt|fehler/i, "gefahr"],
@@ -71,13 +96,12 @@ export function wertText(k, v) {
   if (v === NG) return NG;
   if (istZahl(v)) {
     if (GELD.test(k)) return `${zahlText(v, 2)} €`;
-    if (k === "km") return `${zahlText(v)} km`;
     if (k === "stunden") return `${zahlText(v)} Std.`;
     return zahlText(v);
   }
   if (typeof v === "boolean") return v ? "ja" : "nein";
   if (Array.isArray(v)) return v.length ? v.map((x) => wertText(k, x)).join(", ") : "—";
-  if (typeof v === "object") return Object.entries(v).map(([kk, vv]) => `${WERT_TEXT[kk] || kk} ${wertText(kk, vv)}`).join(" · ");
+  if (typeof v === "object") return Object.entries(v).map(([kk, vv]) => `${label(WERT_TEXT, kk)} ${wertText(kk, vv)}`).join(" · ");
   return String(datumText(v));
 }
 const DOMAENE_TEXT = Object.freeze({ kraftstoff: "Kraftstoff", fuhrpark: "Fuhrpark", material: "Material", signale: "Signale",
@@ -107,7 +131,7 @@ export function zielName(innen, id) {
   if (art === "profil") return `Profil ${DOMAENE_TEXT[id.slice(7)] || id.slice(7)}`;
   if (art === "innen") return `${DOMAENE_TEXT[id.slice(6)] || id.slice(6)} (Innen)`;
   if (art === "kunde" || art === "auftrag") return `${ART_TEXT[art]} ${id.slice(art.length + 1)}`;
-  return ART_TEXT[art] || id;
+  return art ? label(ART_TEXT, art) : id;
 }
 
 function Teil({ titel, anzahl, offen = true, kinder, leer }) {
@@ -137,17 +161,17 @@ function ObjektKarte({ innen, o, onZiel, links: roh }) {
   const werte = o.werte && typeof o.werte === "object" ? Object.entries(o.werte) : [];
   return (
     <article className="pi-karte" style={{ "--pi-z": farbe(o.zustand) }}>
-      {o.art && <span className="pi-art">{ART_TEXT[o.art] || o.art}</span>}
-      <h3>{o.titel || o.anzeige || ART_TEXT[o.art] || o.id || "Objekt"}</h3>
+      {o.art && <span className="pi-art">{label(ART_TEXT, o.art)}</span>}
+      <h3>{o.titel || o.anzeige || (o.art ? label(ART_TEXT, o.art) : "Objekt")}</h3>
       <Zustand z={o.zustand} text={o.zustandText} />
       {werte.length > 0 && (
         <dl className="pi-werte">
-          {werte.map(([k, v]) => [<dt key={`t${k}`}>{WERT_TEXT[k] || k}</dt>, <dd key={`d${k}`}>{wertText(k, v)}</dd>])}
+          {werte.flatMap(([k, v]) => [<dt key={`t${k}`}>{label(WERT_TEXT, k)}</dt>, <dd key={`d${k}`}>{wertText(k, v)}</dd>])}
         </dl>
       )}
       {links.length > 0 && (
         <div className="pi-links">
-          {links.slice(0, LINKS_MAX).map((l) => <LinkKnopf key={`${l.nach}${l.art}`} innen={innen} nach={l.nach} art={l.art} onZiel={onZiel} />)}
+          {links.slice(0, LINKS_MAX).map((l, i) => <LinkKnopf key={`${l.nach}${l.art}${i}`} innen={innen} nach={l.nach} art={l.art} onZiel={onZiel} />)}
           {links.length > LINKS_MAX && <span className="pi-k" style={{ alignSelf: "center" }}>+{zahlText(links.length - LINKS_MAX)} weitere</span>}
         </div>
       )}
@@ -162,20 +186,20 @@ function ObjektZeile({ innen, o, onZiel, links: roh }) {
       <span className="pi-t">{o.titel || o.anzeige || o.id || "Objekt"}</span>
       <Zustand z={o.zustand} text={o.zustandText} />
       {o.stand && o.stand !== NG && <span className="pi-k">{wertText("stand", o.stand)}</span>}
-      {links.slice(0, 3).map((l) => <LinkKnopf key={`${l.nach}${l.art}`} innen={innen} nach={l.nach} art={l.art} onZiel={onZiel} />)}
+      {links.slice(0, 3).map((l, i) => <LinkKnopf key={`${l.nach}${l.art}${i}`} innen={innen} nach={l.nach} art={l.art} onZiel={onZiel} />)}
     </li>
   );
 }
 
 function AblaufListe({ liste }) {
   return (
-    <ul className="pi-liste">{liste.map((a) => (
-      <li key={a.ablaufId} className="pi-zeile" style={{ display: "block" }}>
+    <ul className="pi-liste">{liste.map((a, i) => (
+      <li key={`${a.ablaufId}-${i}`} className="pi-zeile" style={{ display: "block" }}>
         <span className="pi-t">{a.name || a.ablaufId}</span>{" "}
         <span className="pi-k">{istZahl(a.laufend) ? `${zahlText(a.laufend)} laufend` : NG}</span>
         {Array.isArray(a.schritte) && a.schritte.length > 0 && (
-          <ol className="pi-schritte">{a.schritte.map((s) => (
-            <li key={s.nr} className="pi-schritt" data-offen={istZahl(s.offen) && s.offen > 0 ? "" : undefined}>
+          <ol className="pi-schritte">{a.schritte.map((s, i) => (
+            <li key={`${s.nr}-${i}`} className="pi-schritt" data-offen={istZahl(s.offen) && s.offen > 0 ? "" : undefined}>
               {s.nr}. {s.titel}{istZahl(s.offen) && s.offen > 0 ? <> · <b>{zahlText(s.offen)} offen</b></> : null}
             </li>
           ))}</ol>
@@ -187,11 +211,11 @@ function AblaufListe({ liste }) {
 
 function SignalListe({ liste, innen, onZiel }) {
   return (
-    <ul className="pi-liste">{liste.map((s) => (
-      <li key={s.code} className="pi-zeile" style={{ "--pi-z": istZahl(s.anzahl) && s.anzahl > 0 ? "var(--pi-warn)" : "var(--pi-leise)" }}>
+    <ul className="pi-liste">{liste.map((s, i) => (
+      <li key={`${s.code}-${i}`} className="pi-zeile" style={{ "--pi-z": istZahl(s.anzahl) && s.anzahl > 0 ? "var(--pi-warn)" : "var(--pi-leise)" }}>
         <span className="pi-t">{s.titel || s.code}</span>
         <span className="pi-zustand" data-ton={istZahl(s.anzahl) && s.anzahl > 0 ? "warn" : "neutral"}><span aria-hidden="true">{istZahl(s.anzahl) && s.anzahl > 0 ? "◷ " : "· "}</span>{istZahl(s.anzahl) ? zahlText(s.anzahl) : NG}</span>
-        {(s.objekte || []).slice(0, 3).map((id) => <LinkKnopf key={id} innen={innen} nach={id} art="signal" onZiel={onZiel} />)}
+        {(s.objekte || []).slice(0, 3).map((id, i) => <LinkKnopf key={`${id}-${i}`} innen={innen} nach={id} art="signal" onZiel={onZiel} />)}
       </li>
     ))}</ul>
   );
@@ -233,13 +257,17 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
   const still = signale.filter((x) => !aktiv.includes(x));
   const signalSumme = signalText ? signalText : signale.every((s) => istZahl(s.anzahl)) ? signale.reduce((s, x) => s + x.anzahl, 0) : NG;
   const pfadVoll = pfad.length ? pfad : [{ titel: "Stadt" }, { titel }];
+  // « Zurück » toujours présent : onZurueck, sinon l'étape précédente du fil (onZiel), sinon inerte
+  const vorher = pfadVoll.length > 1 ? pfadVoll[pfadVoll.length - 2] : null;
+  const zurueck = typeof onZurueck === "function" ? () => onZurueck()
+    : vorher && vorher.ziel && typeof onZiel === "function" ? () => onZiel(vorher.ziel) : null;
 
   return (
     <section className="pi-innen" data-thema={thema === "dunkel" || thema === "hell" ? thema : undefined} data-nacht={nacht ? "" : undefined} aria-label={`Innen: ${titel}`}>
       <style>{innenCss()}</style>
       <div className="pi-rahmen">
         <nav className="pi-leiste" aria-label="Pfad">
-          {typeof onZurueck === "function" && <button type="button" className="pi-knopf" onClick={() => onZurueck()}><span aria-hidden="true">←</span> Zurück</button>}
+          <button type="button" className="pi-knopf" disabled={!zurueck} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
           <ol className="pi-pfad" style={{ listStyle: "none", margin: 0, padding: 0 }}>
             {pfadVoll.map((p, i) => {
               const letzt = i === pfadVoll.length - 1;
@@ -273,7 +301,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
             {vorObjekten}
 
             {objekteListe && <Teil titel="Objekte" anzahl={objekte.length} leer="Keine Objekte gelesen." kinder={gruppen.length ? gruppen.map((g, gi) => (
-              <Teil key={g.art} titel={ART_TEXT[g.art] || g.art} anzahl={g.liste.length}
+              <Teil key={`${g.art}-${gi}`} titel={label(ART_TEXT, g.art)} anzahl={g.liste.length}
                 offen={g.liste.length <= KARTEN_MAX && (objekte.length <= OFFEN_MAX || gi === 0)} kinder={
                 g.liste.length <= KARTEN_MAX ? (
                   <div className="pi-karten">{g.liste.map((o, oi) => {
@@ -305,16 +333,16 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
             ) : null} />
 
             <Teil titel="Gesten" anzahl={gestenText || gesten.length} offen={false} leer={gestenText || "Keine Gesten."} kinder={gesten.length ? (
-              <ul className="pi-liste">{gesten.map((g) => (
-                <li key={g.gesteId} className="pi-zeile">
+              <ul className="pi-liste">{gesten.map((g, i) => (
+                <li key={`${g.gesteId}-${i}`} className="pi-zeile">
                   <span className="pi-t">{g.titel || g.gesteId}</span>
                   {Array.isArray(g.fuer) && g.fuer.length > 0 && <span className="pi-k">für {zahlText(g.fuer.length)}</span>}
-                  {g.link ? <a className="pi-knopf" href={g.link}>Öffnen <span aria-hidden="true">→</span></a> : <span className="pi-k">kein Link</span>}
+                  {typeof g.link === "string" && g.link.startsWith("/") ? <a className="pi-knopf" href={g.link}>Öffnen <span aria-hidden="true">→</span></a> : <span className="pi-k">kein Link</span>}
                 </li>
               ))}</ul>
             ) : null} />
 
-            {nicht.length > 0 && <div aria-label="Nicht gelesen">{nicht.map((n) => <p key={n.id} className="pi-nicht">{n.text || `${n.id}: ${NG}.`}</p>)}</div>}
+            {nicht.length > 0 && <div aria-label="Nicht gelesen">{nicht.map((n, i) => <p key={`${n.id}-${i}`} className="pi-nicht">{n.text || `${n.id}: ${NG}.`}</p>)}</div>}
           </>
         )}
       </div>
