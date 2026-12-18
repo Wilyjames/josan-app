@@ -13,7 +13,27 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { css } from "../../../../styles.js";
-import { chromiumOeffnen, buendeln } from "../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+import { chromiumOeffnen } from "../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+
+// L'assembleur du banc hf-lage/kacheln : les imports DYNAMIQUES restent hors du paquet (ville générée, outils Unterkunft :
+// chargés au clic seulement, jamais par ce banc).
+async function buendeln(quelle) {
+  const { rolldown } = await import("rolldown");
+  const dir = fs.mkdtempSync(path.join(process.cwd(), "node_modules", ".v2-ecrans-"));
+  const eingang = path.join(dir, "eingang.jsx");
+  fs.writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
+  try {
+    const b = await rolldown({
+      input: eingang,
+      transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
+      plugins: [{ name: "leer", resolveId(id, _von, extra) { return extra && extra.kind === "dynamic-import" ? { id, external: true } : null; },
+        load(id) { return /\.css$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],
+      logLevel: "silent",
+    });
+    const { output } = await b.generate({ format: "iife", codeSplitting: false });
+    return output[0].code;
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+}
 
 const SCHRIFT = "html,body{margin:0;font-family:var(--jf);background:var(--grund)}#wurzel{padding:1rem;max-width:80rem;margin:0 auto;display:flex;flex-direction:column;gap:1rem}";
 const BUEHNE = `
@@ -29,6 +49,8 @@ import { V2Dossier } from "src/modules/v2/ansicht/V2Dossier.jsx";
 import { V2Vergleich } from "src/modules/v2/ansicht/V2Vergleich.jsx";
 import { V2Krise } from "src/modules/v2/ansicht/V2Krise.jsx";
 import { V2Selbst } from "src/modules/v2/ansicht/V2Selbst.jsx";
+import { V2StadtSchicht } from "src/modules/v2/ansicht/V2StadtSchicht.jsx";
+import { FINITION_CSS } from "src/modules/planspiel1215/host/PlanspielTor.jsx";
 const SELBST = { global: 3, darf: true, bereiche: [["planung", null], ["terrain", 4], ["leistung", null], ["projekte", null], ["ressourcen", null], ["konformitaet", null], ["kommunikation", null], ["ablaeufe", null], ["zentral", null]].map(([bereich, stufe]) => ({ bereich, stufe, wirksam: stufe == null ? 3 : stufe })) };
 const selbstPortenBank = () => { const d = JSON.parse(JSON.stringify(SELBST)); window.__gesetzt = [];
   return { lesen: async () => JSON.parse(JSON.stringify(d)), heute: async () => ({ automatisch_heute: 3, alle: { terrain: 44, geld: 0, kommunikation: 2, planung: 1 } }),
@@ -37,7 +59,7 @@ import * as ZwVh from "src/modules/zwillingRegler/f5bAppHosts.js";
 window.__zeigen = (ansicht) => {
   const karte = { "zwilling:leitstand_voll_1213": "an", "zwilling:leitstand_premium_1213": "an", "zwilling:q1_konzept_1213": "an",
     "zwilling:stundenkette_1213": "an", "fix:stundenkette_wahrheit_1213": "an", "zwilling:messung_alles_1213": "an",
-    "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_wochenplan_1217": "an", "concept:v2_ecran_dossier_1217": "an", "concept:v2_ecran_vergleich_1217": "an", "concept:v2_ecran_krise_1217": "an", "concept:v2_ecran_selbst_1217": "an" };
+    "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_wochenplan_1217": "an", "concept:v2_ecran_dossier_1217": "an", "concept:v2_ecran_vergleich_1217": "an", "concept:v2_ecran_krise_1217": "an", "concept:v2_ecran_selbst_1217": "an", "concept:v2_ecran_stadt_1217": "an" };
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
   window.__geh = [];
   const w = document.getElementById("wurzel");
@@ -51,6 +73,7 @@ window.__zeigen = (ansicht) => {
     : ansicht === "vergleich" ? h(V2Vergleich, null)
     : ansicht === "krise" ? h(V2Krise, null)
     : ansicht === "selbst" ? h(V2Selbst, { porten: selbstPortenBank() })
+    : ansicht === "stadt" ? (() => { if (!document.getElementById("ps1215-finition")) { const st = document.createElement("style"); st.id = "ps1215-finition"; st.textContent = FINITION_CSS; document.head.appendChild(st); } return h("div", { className: "ps1215-tor", "data-ps-tor": "planspiel" }, h(V2StadtSchicht, null)); })()
     : h(V2Dossier, null);
   window.__root.render(el);
 };
@@ -169,6 +192,20 @@ describe("V2 · tranche 17.2 dans Chromium (clés AN)", () => {
       await page.locator('tr[data-bereich="terrain"] [data-geste="v2-stopp"]').click();
       await page.locator('tr[data-bereich="terrain"]:not([data-gestoppt])').waitFor();
       expect(await page.evaluate(() => window.__gesetzt)).toEqual([{ stufe: 1, bereich: "terrain" }, { stufe: 4, bereich: "terrain" }]);
+      // ⑧ la ville : couche allumée par défaut, mêmes ids (A, B de la Lage ; lit de C de la Krise), an/aus, « Was wäre, wenn? »
+      await page.evaluate(() => window.__zeigen("stadt"));
+      await page.locator('[data-anker="v2.stadt"] [data-v2-schicht]').waitFor();
+      const stadtIds = await page.locator('[data-v2-schicht] button.v2e-vd').evaluateAll((l) => l.map((x) => x.getAttribute("data-verdikt-id")));
+      expect(stadtIds.slice(0, 2), `${wo} : mêmes ids que la Lage`).toEqual(lageIds);
+      expect(stadtIds).toHaveLength(3);
+      await page.locator('[data-v2-schicht] button.v2e-vd').nth(1).click();
+      expect(await page.locator('[data-anker="v2.stadt"] [data-verdikt]').getAttribute("data-verdikt")).toBe(lageIds[1]);
+      expect(await page.evaluate(breitOk), `${wo} : ville sans défilement en largeur`).toSatisfy(([a, b]) => a <= b);
+      await knipsen(page, `stadt-${wo}`);
+      await page.locator('[data-geste="v2-stadt-schicht"]').click();
+      expect(await page.locator("[data-v2-schicht]").count()).toBe(0);
+      await page.locator('[data-geste="v2-wenn-dossier"]').click();
+      await page.locator('[data-anker="v2.stadt"] [data-anker="v2.dossier.172"]').waitFor();
       expect(page.anfragen, wo).toEqual([]);
       expect(page.fehler, wo).toEqual([]);
       await page.context().close();

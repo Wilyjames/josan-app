@@ -15,7 +15,7 @@ import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG } from "./schalter.js
 // comprise). Un seul import() par session ; une erreur de chargement laisse une phrase, jamais une page blanche.
 let GEN = null;
 const genLaden = () => (GEN = GEN || import("./planspiel.gen.js").catch((e) => { GEN = null; throw e; }));
-import { neuMalen } from "./neuMalen.js";
+import { neuMalen } from "./neuMalen.js"; import { V2StadtTor } from "../../v2/ansicht/stadtHost.jsx";   /* V2 écrans (concept:v2_ecran_stadt_1217 ; AUS : rien, rien chargé) */
 // Les données de la ville (quellen.js, lecteurs, pont des gestes, O5) : chargées PAR import() à l'ouverture de l'onglet seulement
 // (clé AUS : rien de tout cela dans les morceaux de l'app). Un seul import() ; une erreur laisse la ville sans données (« nicht gelesen »).
 let DATEN = null;
@@ -159,7 +159,7 @@ function PlanspielReiter({ Inner, props, akteur, starten, laden }) {
         <button type="button" role="tab" aria-selected={reiter === "zwilling"} className={reiter === "zwilling" ? "on" : ""} data-geste="planspiel-reiter-zwilling" onClick={() => setReiter("zwilling")}>{tt("Mein Zwilling")}</button>
         <button type="button" role="tab" aria-selected={reiter === "planspiel"} className={reiter === "planspiel" ? "on" : ""} data-geste="planspiel-reiter-planspiel" onClick={() => setReiter("planspiel")}>{tt("Planspiel")}</button>
       </div>
-      {reiter === "planspiel" ? <PlanspielBuehne profil={profil} zuMeinZwilling={zurueck} {...(starten ? { starten } : {})} {...(laden ? { laden } : {})} /> : <Inner {...props} />}
+      {reiter === "planspiel" ? <V2StadtTor /> : null}{reiter === "planspiel" ? <PlanspielBuehne profil={profil} zuMeinZwilling={zurueck} {...(starten ? { starten } : {})} {...(laden ? { laden } : {})} /> : <Inner {...props} />}
     </div>
   );
 }
