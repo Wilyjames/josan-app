@@ -13,6 +13,7 @@ Mesures (à sec, vite local, Chromium, CPU ×1 ; 12/36, 30/90, 60/180 Kästen/Pe
 | klein | 342 → 0 ms (keine > 50 ms) | 344 → 12 ms | 344 → 395 ms | 791 → 726 ms | 8e079265 = 8e079265 |
 | voll | 893 → 0 ms (keine > 50 ms) | 895 → 12 ms | 895 → 868 ms | 1920 → 1698 ms | 9f78dc56 = 9f78dc56 |
 | gross | 3109 → 157 ms | 3112 → 11 ms | 3112 → 2668 ms | 5470 → 4734 ms | bf652af5 = bf652af5 |
+CPU ×4 (ralenti CDP, qui ne freine QUE le fil de la page, pas le Worker — chiffres AN donc flatteurs pour le moteur) : plus longue tâche AUS 1590 / 4029 / 13188 ms → AN 80 / 209 / 601 ms ; Lage AUS 1696 / 4193 / 13403 → AN 659 / 1471 / 4007 ms ; écho clavier p95 AN ≤ 44 ms (AUS jusqu'à 8 s).
 Reste : gross, premier vrai résultat à 2,7 s (CPU ×1) — c'est le temps du moteur lui-même dans le Worker (≈ 2,3 s), l'écran reste libre pendant ce temps (écho clavier p95 16 ms). Le descendre sous 2 s demande d'accélérer le moteur (personal/motor `konflikt`/`score`/`passt`, ziel/loeser) : hors de ce lot.
 Ce qui calcule encore au rendu, hors de l'écran Krise mesuré : les lecteurs directs de `lauf` (Lage, Meine Signale, Josan) — inchangés (ils relisent le cache une fois rempli).
 Allumage : `value || jsonb_build_object('perf:lauf_worker_1218','an')`. Retour : `'aus'`. Aucune migration. Paie : graphe de lauf (54 modules), de rechnen.js (61) et du Worker vérifiés sans aucun fichier de la liste paie.
