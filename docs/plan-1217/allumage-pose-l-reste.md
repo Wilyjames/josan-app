@@ -43,7 +43,7 @@ B.1 et B.15.
 | B.5 | `concept:v2_ecran_dossier_1217` | fonction (écran) | client | B.2 ou B.4 (hôtes) |
 | B.6 | `concept:v2_warum_1218` | fonction (écran) | client | un écran V2 allumé (B.2/B.4/B.5/B.9) |
 | B.7 | `concept:v2_ecran_vergleich_1217` | fonction (écran) | client | — (Zwilling-Steuerung) |
-| B.8 | `concept:v2_ecran_krise_1217` → `concept:v2_krise_voll_1218` | fonction (écran) | client | krise_voll : B.8 a, et B.1 **AUS** (copie) |
+| B.8 | `concept:v2_ecran_krise_1217` → `concept:v2_krise_voll_1218` | fonction (écran) | client | krise_voll : B.8 a, et B.1 **AUS** (copie), et `concept:v2_krise_finition_1218` **an** avant (`allumage-pose-n.md` § 11.1 : sinon les € d'exemple aux profils sans Geld) |
 | B.9 | `concept:v2_ecran_mz_1217` | fonction (écran) | client | `zwilling:mein_zwilling_1205` (an) |
 | B.10 | `concept:v2_ecran_selbst_1217` → `concept:v2_selbst_faelle_1217` | fonction (écran) | client ; selbst_faelle lit `v2_selbst_faelle()` (150000/160000, déjà posées) | selbst_faelle : B.10 a |
 | B.11 | `concept:v2_ecran_stadt_1217` | fonction (écran Planspiel) | client | `concept:planspiel_1215` (an) |

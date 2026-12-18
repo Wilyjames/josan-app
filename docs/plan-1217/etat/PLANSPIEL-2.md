@@ -106,3 +106,13 @@ Tous mes lots livrés ; en attente d'ordre de COORD.
 - Vue lesen/innen/ansicht/AblaufAnsicht.jsx (curseur KW, « Danach ») ; libellés ajoutés à InnenAnsicht.
 - Bancs UTC + Berlin : ablauf-innen 8/8, ablauf-ansicht 5/5, ensemble 114/114, stufe-v1 24/24, zeit 33/33, design 8/8 ; build factice 156 assets, 0 hôte réel.
 - Lignes hôte (liste.js, montage) envoyées à PLANSPIEL et COORD.
+
+## LOT KW DES 6 LECTEURS (ordre COORD 22:52) — reprise/planspiel2-kw-leser-1218 @ 60c7125eed (depuis 3250f1c3e0) — PRÊT
+- lesen/innen/_kw.js (mitKw, kwFenster, tagVon, standTag) ; finanzen, fuhrpark, kraftstoff, material, signale, zwilling : enveloppe + KW_REGEL, corps inchangé.
+- Sans kw = octet ; actuelle = état + woche ; passée = daté ; future = plan, sinon « plan: nicht gelesen ». Banc kw-leser-1218 33/33 ; ensemble 116/116 ; stufe-v1/zeit/design verts (UTC + Berlin).
+
+## LOT6 POSE M (urgent) — reprise/pose-m-lot6-1218 @ e6fca1e540 (depuis cea0b203ea) — PRÊT 19.12 ~23:05Z
+- lot6-konvergenz : quartiere.js exception nommée (berlinTeile pur), verrouillée sur cet import. lot6 10/10, zeit 33/33.
+
+## F43 (relecture compte 2) — reprise/planspiel2-f43-1218 @ 596332e33f (depuis cea0b203ea + 8d21596ce2) — PRÊT 23:10Z
+- B5 finanzen : « offen » vide/null ≠ bezahlt ; `.fails` retiré. B3 : garde commune _innen.js (istAbwesenheitsAblauf, ablaufTitelSicher, ablaufSicher, ABWESENHEIT_TITEL), API à PLANSPIEL-3 (branche mitarbeiter.js / baustelle.js). Banc abwesenheit-garde 3/3 ; ensemble 112/112.

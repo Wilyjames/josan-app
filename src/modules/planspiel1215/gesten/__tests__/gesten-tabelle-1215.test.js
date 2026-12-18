@@ -22,8 +22,8 @@ const rpcBekannt = (n) => {
 const ALLE = ["master", "chefin", "teamleiter", "einsatzleiter", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "projektmanager", "unterkunft", "fahrgemeinschaft", "qm"];
 
 describe("GESTEN · le tableau", () => {
-  it("fünf Gesten : Ziel, Selbstständigkeit, Fristen, Vertretung, Netz", () => {
-    expect(GESTEN.map((g) => g.id)).toEqual(["soll", "selbst", "fristen", "vertretung", "netz"]);
+  it("sechs Gesten : Ziel, Selbstständigkeit, Fristen, Vertretung, Netz, Stufe einer Katalogzeile (REPRISE 16.12.)", () => {
+    expect(GESTEN.map((g) => g.id)).toEqual(["soll", "selbst", "fristen", "vertretung", "netz", "autonomie"]);
     for (const g of GESTEN) {
       expect(g.name).toMatch(/^[A-ZÄÖÜ][\wäöüß ]+$/);
       expect(g.technisch.length).toBeGreaterThan(5);
@@ -32,6 +32,7 @@ describe("GESTEN · le tableau", () => {
       expect(typeof g.rechte.recht).toBe("string");
     }
     expect(geste("selbst").rechte.profile).toEqual(["chefin"]);
+    expect(geste("autonomie").rechte.profile).toEqual(["chefin"]);
   });
   it("Datei und Funktion existieren, die RPC steht schon in einer Migration", () => {
     for (const g of GESTEN) {
@@ -46,7 +47,7 @@ describe("GESTEN · le tableau", () => {
     }
   });
   it("niemand außer Administrator und Geschäftsführung stellt ein, auch mit allen Rechten", () => {
-    const alle = { sollRegeln: true, selbstDarf: true, reglerRegeln: true, netzLeitung: true };
+    const alle = { sollRegeln: true, selbstDarf: true, reglerRegeln: true, netzLeitung: true, autonomieDarf: true };
     for (const g of GESTEN) for (const p of ALLE) expect(g.darf(p, alle), `${g.id}/${p}`).toBe(g.rechte.profile.includes(p));
     for (const g of GESTEN) for (const p of LEITUNG) expect(g.darf(p, {}), `${g.id}/${p} ohne Recht`).toBe(false);
   });
@@ -63,6 +64,8 @@ describe("GRAU · Lohn, Machbarkeit, Lexoffice", () => {
     expect(zuordnen("frist.geste.speichern").geste.id).toBe("fristen");
     expect(zuordnen("profil.qm.vertretung").geste.id).toBe("vertretung");
     expect(zuordnen("netz.steuerung.uebernehmen").geste.id).toBe("netz");
+    expect(zuordnen("autonomie.75626bf8d8").geste.id).toBe("autonomie");
+    expect(zuordnen("autonomie.lohn.75626bf8d8").grau.id).toBe("lohn");
     expect(zuordnen("profil.lohn.vertretung").grau.id).toBe("lohn");
     expect(zuordnen("selbst.lohn").grau.id).toBe("lohn");
     expect(zuordnen("soll.glied.6").grau.id).toBe("lohn");
@@ -77,7 +80,7 @@ describe("GRAU · Lohn, Machbarkeit, Lexoffice", () => {
 describe("gesten/ · règles dures", () => {
   const dateien = readdirSync(HIER).filter((f) => f.endsWith(".js"));
   it("kein Aufruf der Datenbank im Code von gesten/", () => {
-    expect(dateien.sort()).toEqual(["fristen.js", "index.js", "netzSteuerung.js", "rechte.js", "selbst.js", "soll.js", "vertretung.js"]);
+    expect(dateien.sort()).toEqual(["autonomie.js", "fristen.js", "index.js", "netzSteuerung.js", "rechte.js", "selbst.js", "soll.js", "vertretung.js"]);
     for (const f of dateien) {
       const t = readFileSync(join(HIER, f), "utf8").replace(/^\s*\/\/.*$/gm, "");
       expect(t, f).not.toMatch(/supabase/);

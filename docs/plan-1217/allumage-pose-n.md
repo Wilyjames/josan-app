@@ -34,13 +34,20 @@ change au serveur. L'effet se constate à l'écran.
 | 1 | `concept:v2_lage_umfang_1218` | client | `concept:v2_ecran_lage_1217`, `concept:v2_ecran_lage_voll_1218` |
 | 2 | `concept:v2_liste_karte_1219` | client | `concept:v2_ecran_lage_1217`, `concept:v2_ecran_lage_voll_1218` |
 | 3 | `concept:v2_stammqualitaet_1219` | client | `concept:v2_ecran_lage_1217` (montée sous le haut de la Lage, `V2LageKopf.jsx`) ; signal : `concept:signale_v2_1216` |
-| 4 | `concept:v2_vertraege_echt_1218` | client | `fix:v2_geld_sicht_1218` (FAIT) ; effet seulement dans les données des écrans Lage et Vergleich |
+| 4 | `concept:v2_vertraege_echt_1218` | client | `fix:v2_geld_sicht_1218` (déjà allumée, pose m) ; effet seulement dans les données des écrans Lage et Vergleich |
 | 5 | `concept:v2_maxalter_1219` | client | `concept:v2_quellen_zeit_1218` et `concept:v2_echte_daten_1217` ; **accord des propriétaires des sources** |
 | 6 | `concept:v2_ressource_rueckkehr_1219` | client | — (aucun écran ne l'importe encore : sans effet visible) |
 | 7 | `concept:v2_pilot_1218` | client | — (aucun écran ne l'importe : sans effet visible) |
 | 8 | `concept:v2_pilot_profil_1219` | client | `concept:v2_pilot_1219` (l'écran « Pilot » qui porte la carte) ; **décision de la GF** (phase « Pilot auf Lesen ») |
 | 9 | `concept:v2_population_1219` | client | 8 ; **décision de la GF** (même phase) |
 | 10 | `concept:v2_warum_1218` (MZ E/F) | client | `concept:v2_ecran_lage_1217`, `concept:v2_ecran_wochenplan_1217`, `concept:v2_ecran_dossier_1217`, `concept:v2_ecran_mz_1217` ; **aucune clé neuve** : E/F arrivent avec la pose si la clé est déjà « an » |
+| 11.1 | `concept:v2_krise_finition_1218` | client | `fix:v2_geld_sicht_1218` (déjà allumée, pose m) ; **avant** tout écran qui montre des € d'exemple (11.5, 11.6, et `concept:v2_krise_voll_1218` de la pose l reste B.8 b) |
+| 11.2 | `concept:v2_ecran_steuerung_1218` | client | 11.1 |
+| 11.3 | `concept:v2_ecran_szenarien_1218` | client | 11.1 ; l'hôte : `concept:v2_ecran_modi_1218` (11.4) |
+| 11.4 | `concept:v2_ecran_modi_1218` | client | 11.1 |
+| 11.5 | `concept:v2_zwilling_suite_1218` | client | au moins une clé D-2 (11.2 à 11.4) ; 11.1 ; Ergebniskontrolle : aussi `concept:v2_ergebnis_1218` (pose l reste B.13) ; les deux questions Krise : aussi `concept:v2_krise_voll_1218` (B.8 b) |
+| 11.6 | `concept:v2_audit_zwilling_1218` | client | 11.3 et 11.4 ; 11.1 |
+| 11.7 | `concept:v2_zwilling_echt_1218` | **client + serveur** (migration `20261218510000_v2_buero_offen.sql`) | 11.3 et 11.4 ; migration posée ; Strategie 30/90 : `concept:v2_echte_daten_1217` (B.1, **décision**) · **EN ATTENTE** (décision) |
 
 Pourquoi cet ordre :
 - **1 à 3** complètent la Lage, qui doit déjà être allumée (pose l reste, B.2/B.3). Ce sont des affichages en lecture seule.
@@ -53,7 +60,12 @@ Pourquoi cet ordre :
 - **8 puis 9** ouvrent le pilote par profil, puis par population. Une clé d'écran mise à `"pilot"` ou `"population"` ne s'allume
   que par eux. C'est une décision de passage de phase (concept 17.3), à prendre par la Geschäftsführung.
 
-**Aucune clé avec serveur.** Aucune clé de paie ni de projet : la seule qui touche des prix et des projets est exclue (§ E).
+- **11.1 à 11.7** : le bloc Zwilling D-2 de la fenêtre P (§ 11). **11.1 d'abord** : sans elle, la suite, les Drei Pläne et la
+  Krise complète montrent des € d'exemple aussi aux profils sans Geld.
+
+**Une seule clé avec serveur : 11.7** (`concept:v2_zwilling_echt_1218`, EN ATTENTE). Aucune clé de paie ni de projet : la seule
+qui touche des prix et des projets est exclue (§ E). Les € de 11.5 et 11.6 sont les prix d'exemple « Testdaten » de l'exercice,
+montrés aux seuls profils Geld (11.1).
 
 ---
 
@@ -202,7 +214,7 @@ select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
 from public.app_config c,
      unnest(array['concept:v2_vertraege_echt_1218', 'fix:v2_geld_sicht_1218']) as k
 where c.key = 'read_from';
--- attendu : geld_sicht « an » (FAIT 22:19:22Z) AVANT d'allumer ; après : les deux « an »
+-- attendu : geld_sicht « an » (allumée 22:19:22Z) AVANT d'allumer ; après : les deux « an »
 ```
 
 **À constater** : rien à l'écran (champs de données seulement). Banc qui le prouve :
@@ -446,6 +458,239 @@ update public.app_config set value = value - 'concept:v2_warum_1218' where key =
 
 **Attention** : ce retour enlève **aussi** tout B.6 (« Warum? » sous chaque verdict), pas seulement E/F. Il n'y a pas de clé
 propre à E/F : pour défaire E/F seuls, il faut revenir sur le code, pas sur une clé.
+
+---
+
+## 11. Bloc Zwilling D-2 — fenêtre P (scénarios, Steuerung, Ergebniskontrolle ; client, sauf 11.7)
+
+**D'où vient ce bloc** : constat V2 RECETTE-AN — l'écran « Ergebniskontrolle » n'est atteignable qu'avec
+`concept:v2_zwilling_suite_1218`. Section demandée par COORD, proposée par V2-MZ, **confirmée par P** (propriétaire des clés,
+23:22Z), puis vérifiée ici sur les fiches et le code de `reprise/pose-1218-n-essai` (`docs/schalter/concept-v2-*-1218.md` ;
+`src/modules/v2/ansicht/zwilling/schalter.js`). Deux corrections de C par rapport à la proposition, chacune lue dans une fiche :
+- **l'ordre** : `concept:v2_krise_finition_1218` passe **en premier**, pas en 4ᵉ. Sa fiche dit que, hors profils Geld, elle
+  retire les € de la Krise, de 16:40, de la chronologie, de la Belastungsprobe, des Drei Pläne, de « Ziel suchen » et de
+  Strategie. Or la suite (11.5) montre « Ziel suchen » (320 / 465 / 545 €, plafonds 400 / 470 / 600 €), et l'audit (11.6) les
+  Drei Pläne. Allumées avant elle, un profil sans Geld (teamleiter, sur ReglerSeite ou TagesberichteTeam) verrait ces €.
+- **`concept:v2_zwilling_echt_1218` n'est pas « client seulement »** : sa fiche (`reprise/p-lots-09-1218`) dit qu'elle est
+  lue aussi par le serveur (`public.v2_zwilling_echt_an()`, migration `20261218510000_v2_buero_offen.sql`). Son Büro montre aux
+  profils du bureau les noms des comptes. Sa Strategie 30/90 lit le plan réel sous `concept:v2_echte_daten_1217`, que la Krise
+  complète veut **AUS**. Elle reste donc **EN ATTENTE** : décision, et migration à poser d'abord (11.7).
+
+Clés déjà dans un autre document, qui ne sont **pas** reprises ici : `fix:v2_geld_sicht_1218` (pose m, **FAIT** 22:19:22Z),
+`concept:v2_ergebnis_1218` (pose l reste, B.13), `concept:v2_ecran_krise_1217` puis `concept:v2_krise_voll_1218` (pose l reste,
+B.8 a/b ; B.8 b reçoit le prérequis 11.1).
+
+**Ordre** :
+1. 11.1 `concept:v2_krise_finition_1218` (aucun effet visible tant qu'aucun écran D-2 n'est allumé).
+2. 11.2, 11.3, 11.4 : les trois écrans D-2, dans n'importe quel ordre.
+3. 11.5 `concept:v2_zwilling_suite_1218`, et, en même temps ou après, `concept:v2_ergebnis_1218` (B.13) : le lien
+   « Ergebniskontrolle » ne s'ouvre que si les deux sont « an » ; sinon c'est un texte grisé « noch nicht verfügbar ».
+4. 11.6 `concept:v2_audit_zwilling_1218`.
+5. Puis, si on veut les deux questions Krise : B.8 a puis B.8 b de la pose l reste (copie : B.1 **AUS**).
+6. 11.7 seulement après décision (EN ATTENTE).
+
+**Contrôle avant / après** (le même pour tout le bloc ; lecture seule) :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['fix:v2_geld_sicht_1218', 'concept:v2_krise_finition_1218', 'concept:v2_ecran_steuerung_1218',
+                  'concept:v2_ecran_szenarien_1218', 'concept:v2_ecran_modi_1218', 'concept:v2_zwilling_suite_1218',
+                  'concept:v2_ergebnis_1218', 'concept:v2_audit_zwilling_1218', 'concept:v2_zwilling_echt_1218',
+                  'concept:v2_ecran_krise_1217', 'concept:v2_krise_voll_1218', 'concept:v2_echte_daten_1217']) as k
+where c.key = 'read_from';
+-- attendu avant le pas n : geld_sicht « an » ; les clés des pas précédents « an » ; echte_daten absente (copie)
+```
+
+**À constater à l'écran, après chaque pas, en chefin puis en teamleiter (profil sans Geld)** (liste de P, 23:22Z) :
+- Zwilling-Steuerung : 4 choix et le même but ; Szenarien : une seule entrée ; Modi : 4 modes. 0 erreur de console.
+- Bandeau « Simulation · keine Änderungen am Einsatzplan ». Le lien « Ergebniskontrolle » ouvre l'ancre `v2.ergebnis`.
+- Ergebniskontrolle : 3 questions, bilan 47 / 28 Std.
+- Krise (après B.8 b), en chefin : 16:40, chronologie, Belastung, « Beispielpreis (Testdaten) » visible. En teamleiter :
+  **aucun €**, « Betrag nicht freigegeben ». Même règle pour « Ziel suchen » (11.5) et les Drei Pläne (11.6).
+
+**Retour du bloc** : éteindre dans l'ordre inverse (6 → 1). Chaque clé seule AUS rend l'écran d'avant à l'octet. Les bancs
+`src/modules/v2/ansicht/zwilling/__tests__/` le vérifient : `zwilling-d2-1218`, `zwilling-suite-1218`, `zwilling-finition-1218`,
+`zwilling-audit-1218`, `zwilling-echt-1218` (jsdom et chromium), plus `ergebnis/__tests__/ergebnis-1218` et
+`krise/__tests__/krise-voll-1218`. P donne, en UTC et Berlin : d2 21, suite 14, finition 15, krise-voll 24, ergebnis 5.
+
+### 11.1 `concept:v2_krise_finition_1218` (client seulement ; en premier)
+
+**Ce qui change** : hors profils Geld (`GELD_PROFILE` de `anschluss/sicht.js` : chefin, statistiker, projektmanager), aucun €
+dans la Krise, 16:40, la chronologie, la Belastungsprobe, les Drei Pläne, « Ziel suchen » et Strategie : « Betrag nicht
+freigegeben ». Profils Geld : le montant de l'exemple, marqué « Beispielpreis (Testdaten) ». Aucune migration, aucune lecture
+serveur. Seule, sans écran D-2 ni Krise : aucun effet visible.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_krise_finition_1218', 'fix:v2_geld_sicht_1218']) as k
+where c.key = 'read_from';
+-- attendu : geld_sicht « an » (déjà allumée, pose m) ; avant : finition absente ; après : « an »
+```
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_krise_finition_1218' where key = 'read_from';
+```
+
+**Attention** : ne pas la retirer tant que 11.5, 11.6 ou B.8 b sont « an » (les € d'exemple reviendraient aux profils sans Geld).
+
+### 11.2 `concept:v2_ecran_steuerung_1218` (client seulement)
+
+**Ce qui change** : en tête de l'onglet « Ziele » de la Zwilling-Steuerung (profil `zwilling_regler`), quatre choix :
+Ziele · Verantwortliche und Vertretung · Handlungsregeln · Ergebniskontrolle. « Gleiches Ziel, vier Blickwinkel » (angestrebt
+48 Std. ; ce qui n'a pas de source dit « nicht gemessen »). Rien n'est écrit ni envoyé. AUS : `V2Steuerung` rend `null`.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_ecran_steuerung_1218', 'concept:v2_krise_finition_1218']) as k
+where c.key = 'read_from';
+-- attendu : finition « an » ; avant : steuerung absente ; après : « an »
+```
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_ecran_steuerung_1218' where key = 'read_from';
+```
+
+### 11.3 `concept:v2_ecran_szenarien_1218` (client seulement)
+
+**Ce qui change** : l'entrée unique « Was willst du wissen? » du mode Szenarien (dans les Modi, 11.4). Rien n'est écrit.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_ecran_szenarien_1218', 'concept:v2_krise_finition_1218',
+                   'concept:v2_ecran_modi_1218']) as k
+where c.key = 'read_from';
+-- attendu : finition « an » ; modi « an » (sinon l'entrée n'a pas d'hôte) ; après : szenarien « an »
+```
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_ecran_szenarien_1218' where key = 'read_from';
+```
+
+### 11.4 `concept:v2_ecran_modi_1218` (client seulement)
+
+**Ce qui change** : dans le Digitaler Zwilling (vue `tagesberichte_team`, `TagesberichteTeam.jsx`), une bascule à 4 modes :
+Unternehmen · Karte und Abhängigkeiten · Szenarien · Organisation. AUS : `V2Modi` rend `null`, rien n'est lu.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_ecran_modi_1218', 'concept:v2_krise_finition_1218']) as k
+where c.key = 'read_from';
+-- attendu : finition « an » ; avant : modi absente ; après : « an »
+```
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_ecran_modi_1218' where key = 'read_from';
+```
+
+### 11.5 `concept:v2_zwilling_suite_1218` (client seulement ; après 11.1 et une clé D-2)
+
+**Ce qui change** : seulement dans les écrans D-2 (sans eux, rien) :
+- « Was willst du wissen? » reçoit deux questions, juste après la Krise : « Was wäre, wenn noch etwas ausfällt? » et « Um 16:40
+  hat sich die Lage geändert ». Sans `concept:v2_krise_voll_1218`, l'entrée dit que ces écrans ne sont pas disponibles.
+- « Ziel suchen » calculé sur l'exercice du ch. 09 (prix « Testdaten » ; plafonds au choix). Les € : profils Geld seulement (11.1).
+- Ergebniskontrolle dans la Steuerung : ouvre `V2ErgebnisTor` (ancre `v2.ergebnis`) seulement si `concept:v2_ergebnis_1218` est
+  aussi « an » ; sinon « noch nicht verfügbar ».
+- Büro et Strategie 30/90 restent « Eingabe noch nicht angeschlossen » (11.7 les branche).
+Tout sur copie (bandeau Simulation) : rien n'est écrit, réservé ni envoyé. Paie : rien lu. Aucune migration.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_zwilling_suite_1218', 'concept:v2_krise_finition_1218',
+                   'concept:v2_ecran_steuerung_1218', 'concept:v2_ecran_szenarien_1218',
+                   'concept:v2_ecran_modi_1218', 'concept:v2_ergebnis_1218', 'concept:v2_krise_voll_1218']) as k
+where c.key = 'read_from';
+-- attendu : finition « an » ; au moins une clé D-2 « an » ; ergebnis / krise_voll : « an » ou non (dit à l'écran) ; après : suite « an »
+```
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_zwilling_suite_1218' where key = 'read_from';
+```
+
+### 11.6 `concept:v2_audit_zwilling_1218` (client seulement)
+
+**Ce qui change** : « Drei Pläne nebeneinander » (P0, P1, P2 côte à côte, prix d'exemple « Testdaten », € pour les profils Geld
+seulement, 11.1) dans l'entrée Szenarien, juste après la crise ; « Gelesen um » dans le Büro. Aucune migration, aucune lecture
+serveur de plus.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_audit_zwilling_1218', 'concept:v2_krise_finition_1218',
+                   'concept:v2_ecran_szenarien_1218', 'concept:v2_ecran_modi_1218']) as k
+where c.key = 'read_from';
+-- attendu : finition, szenarien, modi « an » ; après : audit_zwilling « an »
+```
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_audit_zwilling_1218' where key = 'read_from';
+```
+
+### 11.7 `concept:v2_zwilling_echt_1218` (client + serveur ; EN ATTENTE — décision)
+
+**EN ATTENTE** : à ne pas allumer dans ce bloc. Trois raisons, lues dans sa fiche (`reprise/p-lots-09-1218`,
+`docs/schalter/concept-v2-zwilling-echt-1218.md`) :
+- **serveur** : `public.v2_zwilling_echt_an()` et `public.zwilling_buero_offen_lesen()` viennent de la migration
+  `20261218510000_v2_buero_offen.sql` (inverse : `supabase/rollback/20261218510000_v2_buero_offen_inverse.sql`). Sans la
+  migration, l'écran n'a rien à lire.
+- **Büro** : les faits ouverts de tout le bureau, sous le libellé du catalogue, et **les noms des comptes**, visibles par tout
+  profil du bureau.
+- **Strategie 30/90** : le plan réel, sous `concept:v2_echte_daten_1217` (B.1, décision). Or la Krise complète (B.8 b) veut B.1
+  **AUS**.
+
+**Contrôle avant** (lecture seule : la migration est-elle posée ?) :
+
+```sql
+select to_regprocedure('public.v2_zwilling_echt_an()') is not null as echt_an_da,
+       to_regprocedure('public.zwilling_buero_offen_lesen()') is not null as buero_lesen_da;
+-- attendu : true, true ; sinon NE PAS allumer (la coordination pose la migration d'abord)
+```
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_zwilling_echt_1218', 'concept:v2_ecran_szenarien_1218',
+                   'concept:v2_ecran_modi_1218', 'concept:v2_echte_daten_1217', 'concept:v2_krise_voll_1218']) as k
+where c.key = 'read_from';
+-- attendu : EN ATTENTE : ne pas allumer sans décision ; echte_daten et krise_voll ne peuvent pas être « an » ensemble
+```
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_zwilling_echt_1218' where key = 'read_from';
+```
 
 ---
 

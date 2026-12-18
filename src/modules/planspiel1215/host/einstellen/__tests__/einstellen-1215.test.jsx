@@ -5,6 +5,7 @@
 //   ③ les profils sans droit ne peuvent rien cliquer (boutons gris, raison en allemand simple), et rien n'est appelé
 //   ④ la paie reste grise (Lohn, Glied 6), comme Machbarkeit et Lexoffice
 //   ⑤ Netz : Grund 3 à 300 signes → Simulieren → Übernehmen
+//   ⑦ REPRISE 16.12. : « Wie selbstständig bei diesem Signal » (Stufe d'une ligne du catalogue, rpc simulé), valeur relue après « Ja »
 //   ⑥ le source : aucun <select>, aucun champ date/heure, pas de px sauf 1px, pas de #000, « Std. » jamais « h »
 // ============================================================
 import fs from "node:fs";
@@ -15,6 +16,10 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import Einstellen from "../Einstellen.jsx";
 import { zeilenFuer, probeMachen, jaMachen, zuruecknehmen, eingabeAus, gesteFuer, TEXT, LOHN_GRAU } from "../steuerung.js";
 import { NUR_LESEN } from "../../../gesten/index.js";
+import { reglerPorten, REFUS } from "../../../../zwillingRegler/etape7/stand.js";
+import { autonomieEinstellung, autonomieWert, einstellenZusatz, eingabeAus as hostEingabeAus } from "../../gestenBruecke.js";
+
+vi.mock("../../../../../lib/verlauf.js", () => ({ logEreignis: async () => {}, verlaufAkteur: () => null }));   // ⑦ : le Verlauf de l'app, sans base
 
 const ALLE = { sollRegeln: true, reglerRegeln: true, selbstDarf: true, netzLeitung: true };
 const KEINE = { sollRegeln: false, reglerRegeln: false, selbstDarf: false, netzLeitung: false };
@@ -222,5 +227,102 @@ describe("⑥ les règles du source", () => {
     const html = r(h(Einstellen, { element: { einstellungen: [{ key: "frist.objektiv.ln_3t", name: "Frist", art: "zahl", einheit: "h", heute: 48 }] }, profil: "chefin", rechte: ALLE, porten: {} }));
     expect(html).toMatch(/48 Std\./);
     expect(html).not.toMatch(/48 h\b/);
+  });
+});
+
+describe("⑦ Wie selbstständig bei diesem Signal (REPRISE 16.12.)", () => {
+  const ZEILEN = () => [
+    { id: "a1", d: "planung", m: "einsatz", art: "aktion", stufe: 2, grenze: 4, gesetzt: false, verlauf: { erlaubt: 2 } },
+    { id: "g1", d: "geld", m: "rechnung", art: "aktion", stufe: 2, grenze: 3, gesetzt: false, verlauf: { erlaubt: 2 } },
+    { id: "l1", d: "personal", m: "lohn", art: "aktion", stufe: 1, grenze: 1, gesetzt: false, verlauf: { erlaubt: 2 } },
+  ];
+  // l'hôte en petit (comme appDaten.jsx) : la lecture vit dans `app`, un serveur simulé répond, nachher relit tout
+  function welt({ als = "chefin" } = {}) {
+    const server = new Map(ZEILEN().map((z) => [z.id, z]));
+    const fehl = (code) => { const e = new Error(code); e.code = code; throw e; };
+    const rpc = vi.fn(async (name, a) => {
+      if (name === "zwilling_autonomie_lesen") return { zeilen: [...server.values()].map((z) => ({ ...z })), darf_autonomie: als === "chefin" };
+      if (als !== "chefin") fehl("42501");
+      const z = server.get(a.p_id); if (a.p_stufe > z.grenze) fehl("23514");
+      const vorher = z.stufe; z.stufe = a.p_stufe; return { id: z.id, stufe: z.stufe, vorher, grenze: z.grenze };
+    });
+    const P = reglerPorten(rpc);
+    const app = { _q: { autonomie: null } };
+    const lesen = async () => { app._q = { ...app._q, autonomie: await P.autonomieLesen() }; };
+    const nachher = vi.fn(lesen);
+    const porten = {
+      quellen: { get autonomie() { return app._q.autonomie; } },
+      eingabeAus: (k, v) => hostEingabeAus(k, v, app._q),
+      wert: (k) => autonomieWert(k, app._q.autonomie),
+      jaOptionen: { autonomie: { porten: P } },
+      nachher,
+    };
+    return { rpc, app, lesen, porten, nachher };
+  }
+  const signalLesen = { signale: { eintraege: [{ art: "signal", id: "schicht_problem", katalogZeile: "a1" }, { art: "signal", id: "ohne", katalogZeile: null }] } };
+
+  it("la ligne : sig.<regel> → katalogZeile ; kat.<id> ; ailleurs rien ; Schloss au-dessus de la Grenze et pour 5 ; Lohn gris", async () => {
+    const w = welt(); await w.lesen();
+    const [z] = einstellenZusatz("sig.schicht_problem", { lesen: signalLesen, autonomie: w.app._q.autonomie });
+    expect(z).toMatchObject({ key: "autonomie.a1", name: "Wie selbstständig bei diesem Signal", art: "stufe", heute: 2, start: 2 });
+    expect(z.optionen.map((o) => [o.w, o.zu])).toEqual([[1, false], [2, false], [3, false], [4, false], [5, true]]);
+    expect(einstellenZusatz("sig.ohne", { lesen: signalLesen, autonomie: w.app._q.autonomie })).toEqual([]);
+    expect(einstellenZusatz("org.haende", { lesen: signalLesen, autonomie: w.app._q.autonomie })).toEqual([]);
+    expect(einstellenZusatz("kat.g1", { autonomie: w.app._q.autonomie })[0].optionen.filter((o) => o.zu).map((o) => o.w)).toEqual([4, 5]);
+    expect(einstellenZusatz("kat.zz", { autonomie: w.app._q.autonomie })).toEqual([]);   // lue, mais pas dans le catalogue
+    const lohn = autonomieEinstellung("l1", w.app._q.autonomie);
+    expect(lohn.key).toBe("autonomie.lohn.l1");
+    const zl = zeilenFuer({ einstellungen: [lohn] }, "chefin", { autonomieDarf: true })[0];
+    expect(zl).toMatchObject({ stand: "grau", darf: false });
+    expect(zl.warum).toBe(LOHN_GRAU.satz);
+    // pas lue (profil sans lecture) : la ligne est là, valeur « nicht gelesen », jamais 0
+    const ng = zeilenFuer({ einstellungen: [autonomieEinstellung("a1", null)] }, "teamleiter", {}, { wert: (k) => autonomieWert(k, null) })[0];
+    expect(ng).toMatchObject({ stand: "geste", gesteId: "autonomie", darf: false, heute: null });
+    expect(ng.warum).toBe(NUR_LESEN);
+  });
+
+  it("Probe n'écrit rien ; Ja = autonomieSetzen ; après nachher la valeur affichée change", async () => {
+    const w = welt(); await w.lesen(); w.rpc.mockClear();
+    const element = { id: "sig.schicht_problem", einstellungen: einstellenZusatz("sig.schicht_problem", { lesen: signalLesen, autonomie: w.app._q.autonomie }) };
+    const rechte = { autonomieDarf: true };
+    const z = zeilenFuer(element, "chefin", rechte, { wert: w.porten.wert })[0];
+    expect(z).toMatchObject({ stand: "geste", gesteId: "autonomie", darf: true, heute: 2 });
+    const p = await probeMachen(z, 1, { porten: w.porten });
+    expect(p).toMatchObject({ ok: true, geschrieben: false, id: "autonomie", eingabe: { id: "a1", stufe: 1 } });
+    expect(p.satz).toBe("Probe · nichts wird gespeichert: Stufe 2 · Vorschlagen → Stufe 1 · Informieren");
+    expect(w.rpc).not.toHaveBeenCalled();
+    expect((await probeMachen(z, 2, { porten: w.porten })).satz).toBe("Diese Stufe gilt schon.");
+    const j = await jaMachen(z, p, { profil: "chefin", rechte, porten: w.porten });
+    expect(j).toMatchObject({ ok: true, text: TEXT.gespeichert, eintrag: { vorher: 2, rueck: { id: "a1", stufe: 2 } } });
+    expect(w.rpc).toHaveBeenCalledWith("zwilling_autonomie_setzen", { p_id: "a1", p_stufe: 1, p_grund: null });
+    expect(w.nachher).toHaveBeenCalledWith("autonomie.a1");
+    const danach = zeilenFuer(element, "chefin", rechte, { wert: w.porten.wert })[0];
+    expect(danach.heute).toBe(1);
+    expect(r(h(Einstellen, { element, profil: "chefin", rechte, porten: w.porten, offen: "autonomie.a1" }))).toContain("Stufe 1 · Informieren");
+    // Zurücknehmen : le même geste, la Stufe d'avant
+    expect((await zuruecknehmen(j.eintrag, { profil: "chefin", rechte, porten: w.porten })).ok).toBe(true);
+    expect(zeilenFuer(element, "chefin", rechte, { wert: w.porten.wert })[0].heute).toBe(2);
+  });
+
+  it("refus : au-dessus de la Grenze (23514) et sans droit serveur (42501), en allemand ; Administrator : rien n'est appelé", async () => {
+    const w = welt(); await w.lesen();
+    const el = { einstellungen: [autonomieEinstellung("g1", w.app._q.autonomie)] };
+    const z = zeilenFuer(el, "chefin", { autonomieDarf: true }, { wert: w.porten.wert })[0];
+    const p = await probeMachen(z, 4, { porten: w.porten });
+    expect(p).toMatchObject({ ok: false, satz: REFUS["23514"] });
+    expect((await jaMachen(z, p, { profil: "chefin", rechte: { autonomieDarf: true }, porten: w.porten })).text).toBe(TEXT.erstProbe);
+    // la lecture dit « droit », le serveur refuse quand même (droit retiré entre-temps) : 42501 → refusText
+    const w2 = welt({ als: "master" }); await w2.lesen();
+    const z2 = zeilenFuer({ einstellungen: [autonomieEinstellung("a1", w2.app._q.autonomie)] }, "chefin", { autonomieDarf: true }, { wert: w2.porten.wert })[0];
+    const j2 = await jaMachen(z2, await probeMachen(z2, 1, { porten: w2.porten }), { profil: "chefin", rechte: { autonomieDarf: true }, porten: w2.porten });
+    expect(j2).toMatchObject({ ok: false, text: REFUS["42501"] });
+    expect(w2.nachher).not.toHaveBeenCalled();
+    // Administrator : lecture seule, Probe et Ja grises, aucun appel
+    const w3 = welt(); await w3.lesen(); w3.rpc.mockClear();
+    const za = zeilenFuer({ einstellungen: [autonomieEinstellung("a1", w3.app._q.autonomie)] }, "master", { autonomieDarf: true }, { wert: w3.porten.wert })[0];
+    expect(za).toMatchObject({ darf: false, probeDarf: false, warum: TEXT.nurGf });
+    expect((await probeMachen(za, 1, { porten: w3.porten })).ok).toBe(false);
+    expect((await jaMachen(za, { ok: true, id: "autonomie", eingabe: { id: "a1", stufe: 1 } }, { profil: "master", rechte: { autonomieDarf: true }, porten: w3.porten })).ok).toBe(false);
+    expect(w3.rpc).not.toHaveBeenCalled();
   });
 });

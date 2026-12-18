@@ -118,6 +118,18 @@
           "helfer": "netz_steuerung_leitung" }
       ],
       "serverProfile": ["master", "chefin"]
+    },
+    {
+      "id": "autonomie", "name": "Wie selbstständig bei diesem Signal", "recht": "autonomieDarf", "clientProfile": ["chefin"],
+      "lesen": { "funktion": "zwilling_autonomie_lesen", "datei": "20261213090000_zwilling_regler.sql", "zeile": 441, "text": "create or replace function public.zwilling_autonomie_lesen()",
+                 "garde": { "zeile": 453, "text": "'darf_autonomie', coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false));" }, "feld": "darf_autonomie" },
+      "rpc": [
+        { "funktion": "zwilling_autonomie_setzen", "datei": "20261214120200_autopilot_autonomie.sql", "zeile": 139,
+          "text": "create or replace function public.zwilling_autonomie_setzen(",
+          "garde": { "zeile": 148, "text": "if public.zwilling_regler_leitung(ich) is distinct from 'chefin' then" },
+          "helfer": "zwilling_regler_leitung", "nur": "chefin" }
+      ],
+      "serverProfile": ["chefin"]
     }
   ],
   "grau": [
