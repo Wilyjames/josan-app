@@ -8,7 +8,7 @@ Rückweg : clé AUS → la formule rend ce qu'elle rend aujourd'hui, à l'octet 
 
 | Point | Écran | Avant | Clé AN |
 |---|---|---|---|
-| C5 | Projekte › Machbarkeit prüfen › Wirtschaft, ligne Erlös (`lib/zwilling/machbarkeit.js`, erloesRechnen) | « SI: 5 × 2 × 7,833333333333333 h × 40,00 € » | « SI: 5 × 2 × 7,83 Std. × 40,00 € » (2 décimales au plus, virgule, « Std. ») |
+| C5 | aucun aujourd'hui (résultat de `machbarkeit()`, posten Erlös : `lib/zwilling/machbarkeit.js`, erloesRechnen) | « SI: 5 × 2 × 7,833333333333333 h × 40,00 € » | « SI: 5 × 2 × 7,83 Std. × 40,00 € » (2 décimales au plus, virgule, « Std. ») |
 
 **Paie** : `machbarkeit.js` importe `lib/lohn.js` (netMinutes) et `lib/woche.js` ; ils ne sont NI modifiés NI ouverts pour ce
 lot. Seul le TEXTE de la formule change : le montant du Erlös, ses heures (`stunden`) et tout le reste du résultat sont
