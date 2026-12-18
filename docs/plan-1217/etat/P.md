@@ -65,8 +65,21 @@ Sha de test : **4b5d042964** (P1 + P2 + P3, toutes les nouveautés derrière des
   nötig » ; Geschäftsführung seule ; aucune migration. Limite écrite dans la fiche : une ligne Netz d'un PAS ou une Katalogzeile
   passent avant l'Ablauf (vernetzung_stufe). Banc pupitre-stopp-1217 11/11 UTC+Berlin ; build 140 / 0 hôte ; captures 390/1280
   clair/sombre (Stopp → gestoppt → Wieder starten : Bereich 2→1→2). Sha cbe3a69ba5.
-  EN COURS : 17 fichiers (pupitre ×4, gardes ×8, lesen pupitre, stufe-v1, audit-gesten, planspiel-1215, chiffres-einsatz) UTC+Berlin,
-  puis planspiel-1215-sicherheit UTC puis Berlin. Puis « P LOT 4 PRÊT ».
+  Résultats (cbe3a69ba5) : 17 fichiers (pupitre ×4, gardes ×8, lesen pupitre, stufe-v1, audit-gesten, planspiel-1215,
+  chiffres-einsatz) verts UTC et Berlin ; planspiel-1215-sicherheit UTC 9/9 (1 060 s), Berlin 9/9 (1 054 s). → « P LOT 4 PRÊT ».
+
+- Rouge design.klassen-existieren (demandé par la coordination 15:32) : CORRIGÉ 380d05ec87 — le banc lit PULT_CSS (Pupitre.jsx) et
+  REGELN_CSS (PultRegler.jsx), sur la ligne existante (195 lignes) ; 7/7 UTC+Berlin.
+- LOT 5 (coordination 15:38 : « un Stopp doit tout arrêter », état d'avant gardé côté serveur) : 646816066f.
+  Migration supabase/migrations/20261218450000_bereich_stopp.sql + inverse supabase/rollback/20261218450000_bereich_stopp_inverse.sql :
+  table zwilling_bereich_stopp ; vernetzung_stufe d'avant RENOMMÉE vernetzung_stufe_basis (inchangée) ; nouvelle vernetzung_stufe :
+  clé planspiel:pupitre_stopp_1217 AN + Bereich stoppé (p_domaene ou zwilling_ablauf_domaene) → 0 « stopp » à p_tiefe 0, sinon basis ;
+  gestes zwilling_bereich_stopp_setzen / _aufheben / _lesen (chefin, Lohn 0A000) ; aucune ligne de réglage touchée → « Wieder
+  starten » exact. Ajoutée à NACH de vertretung-pglite ; clé dans ETAT-CIBLE.json. Écran StoppLeiste réécrit sur le serveur
+  (le LOT 4 « Abläufe à 0 » est remplacé). Bancs : bereich-stopp-pglite 5/5 UTC ; pupitre-stopp-1217 8/8 UTC ; build 140 / 0 hôte ;
+  captures 390/1280 clair/sombre (Stopp → gestoppt · seit … → Wieder starten). Limite écrite : moteur Netz v1 (netz_motor_stufe).
+  EN COURS : série 111 fichiers (vernetzung dont pglite, pupitre, gardes, vertretung-pglite, t12, tests lisant les migrations,
+  design.klassen, audit-gesten, signale1216…) UTC puis Berlin, puis sicherheit UTC puis Berlin.
 
 ## FUTUR
 1. Résultats du banc et de la série → consigner ici → « P LOT 1 PRÊT », « P LOT 2 PRÊT », « P LOT 3 PRÊT » (même sha).

@@ -49,8 +49,29 @@ Chaque lot a sa note dans docs/plan-1217/C<n>.md (C24 : C24.md).
 
 ### Avancement des tranches C24 (automatique)
 ```
-progress : 2026-12-18T13:12:59Z debut UTC 1/4
+UTC 1/4 sur 9896431c89 : fichiers 2790, tests 24907 passed / 14 failed / 221 skipped|todo ; fichiers rouges 18
+   ROUGE src/__tests__/audit-gesten-und-gardes.test.js
+   ROUGE src/__tests__/design.schrift-einheitlich.test.js
+   ROUGE src/__tests__/v10.oeil-sol-propre-port-libre.test.js
+   ROUGE tests/ablaeufe-1216/vernetzung-banc.test.mjs
+   ROUGE src/__tests__/c20-rechte-1217/anon-rechte-pglite.test.js
+   ROUGE src/__tests__/m2-s-komm/lot4-dispo-gruppe-seit-pglite.test.js
+   ROUGE src/__tests__/parcours-015-1111/tl-abwesenheiten-schirm.test.js
+   ROUGE src/__tests__/parcours-015-1111/tl-antraege-schirm.test.js
+   ROUGE src/__tests__/sim5-korrektur-perf/notifications-lecture-dauer-pglite.test.js
+   ROUGE src/__tests__/t18/t18-worker-nacht-pglite.test.js
+   ROUGE src/lib/zwilling/__tests__/jumeau-motor-ids-1217-pglite.test.js
+   ROUGE src/lib/zwilling/__tests__/motor-id-1217.test.js
+   ROUGE src/modules/signale1216/__tests__/tagesbericht-erinnerung-buero-1217-pglite.test.js
+   ROUGE src/modules/tagesbericht/__tests__/ablauf-pglite.test.js
+   ROUGE src/modules/tagesbericht/__tests__/aufbewahrung-pglite.test.js
+   ROUGE src/modules/tagesbericht/__tests__/classeur-ops.test.js
+   ROUGE src/modules/tagesbericht/__tests__/purge-fenster-offen-pglite.test.js
+   ROUGE src/modules/tagesbericht/__tests__/vorrat-pglite.test.js
+progress : 2026-12-18T15:18:40Z debut UTC 2/4
 ```
+- Tri des rouges, tranche par tranche : docs/plan-1217/C24.md (UTC 1/4 trié : 4 paquets de correction cc48dba94b, 1b3b83ca8f, 826b75b967, 5aedae09e2 ; NOUVELLE migration 20261218100000 écrite ; restent 3 bancs de B).
+- Les tranches 2–4 tournent sur l'arbre de travail : elles voient déjà ces corrections.
 
 ## FUTUR — dans l'ordre
 1. Laisser finir UTC 1–4 puis Berlin 1–4 (si la session meurt : relancer run.sh ci-dessus sur la tête de la branche ; les tranches consignées ici ne sont PAS à refaire).
@@ -59,4 +80,4 @@ progress : 2026-12-18T13:12:59Z debut UTC 1/4
 4. « C LOT 24 PRÊT reprise/c24-garde-f-1217 <sha> » à session_016ocQJatBBaZirdExaWcnyL : UTC, Berlin, build, tableau des rouges restants.
 5. C26 LIVRÉ (b3d060a6f5, message envoyé). Ne pas coder les trous sans accord de la coordination.
 
-_Mis à jour : 2026-12-18T15:05:33Z UTC — 16:05 Berlin_
+_Mis à jour : 2026-12-18T15:46:09Z UTC — 16:46 Berlin_

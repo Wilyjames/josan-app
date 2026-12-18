@@ -1,6 +1,6 @@
 # État de la fenêtre B (SESSION B, colonne B) — mis à jour toutes les 10 min
 
-**Mise à jour** : 18.12.2026, 15:40 UTC (LOT 56)
+**Mise à jour** : 18.12.2026, 16:40 UTC (LOT 57)
 **Branches** :
 - `reprise/ablaeufe-katalog-1217` : B1 à LOT 52 (3293bf48d9) ;
 - `reprise/b51-auto-max-1217` : LOT 51 et 51b, partie de pose-1217-i (202000 et 202100 POSÉES en prod, clé auto_max AN) ;
@@ -9,6 +9,7 @@
 - `reprise/b54-lohn-reliee-1218` : depuis pose-1217-k @ 71cde215fe, LOT 54 ;
 - `reprise/b55-bout-en-bout-1218` : depuis pose-1217-k @ c765798394, LOT 55 ;
 - `reprise/b56-pont-1218` : depuis pose-1217-k @ 0879ecaa5a + merge du LOT 55 (46694d7ed4), LOT 56 ;
+- `reprise/b57-pont-res-1218` : depuis b56 (607b77687f), LOT 57 ;
 - `reprise/plan-1217` : seulement ce fichier.
 **Mise en prod** : je n'ai aucun accès. Ce que je sais vient de la coordination : verw était déjà AN en prod ; les lots 45 et 46 sont dans pose-1217-h ; pose-1217-i contient les lots jusqu'au 49. Le reste dépend de ses poses.
 
@@ -69,16 +70,16 @@
 | C5 | 15171199df | c8-c5-machbarkeit | formule du Erlös de la Machbarkeit : « 7,83 Std. » (2 déc., virgule) ; aucun écran ne la rend | — | hotfix:chiffres_c5_1217 |
 | 54 | 6ef9c22729 | b54-lohn-reliee | Lohn reliée : domaine lohn, 177 gestes, 35 exécuteurs sur portes existantes ; plafond 0 levé clé AN | 20261217202300 | vernetzung:wirkung_lohn_1217 |
 | 55 | 487a32765e | b55-bout-en-bout | preuve de bout en bout, 11 domaines ; objet porté par V7 ; pupitre ouvert à la paie (plafond 3) | 20261217202400 | vernetzung:wirkung_lohn_1217 |
-| 56 | (en cours) | b56-pont | le pont : un Ablauf fini à la main lance ses suites (92 Abläufe, Verlauf/RPC/dépôts) | — | vernetzung:pont_1218 |
+| 56 | 6ae446eddb | b56-pont | le pont : un Ablauf fini à la main lance ses suites (92 Abläufe, Verlauf/RPC/dépôts) | — | vernetzung:pont_1218 |
+| 57 | (en cours) | b57-pont-res | le pont, domaine res : 28 fins à la main (table + 2 appels explicites), 17 automatiques ; 57 fins de retour sans suite | — | vernetzung:pont_1218 |
 Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md` (LOT 53 : sur b53). Toutes les clés sont AUS par défaut. Toutes les migrations sont ÉCRITES ; c'est la coordination qui les applique.
 
 ## PRÉSENT
-- LOT 55 : reçu par la coordination (46694d7ed4), entre dans la pose k avec 202400 après 202300.
-- **LOT 56 « le pont »** sur `reprise/b56-pont-1218` (WIP c553631327 poussé).
-  - Registre `pont.gen.js` (pont-bauen.mjs --check) : 92 Abläufe ; pontHoerer.js (toujours chargé, minuscule) + pont.js (clé AN seulement) ; ajouts en bout de ligne dans verlauf.js, ausfuehren.js, leser.js (aucune ligne ajoutée).
-  - Bancs : pont.test.js 8/8, b56 pont-pglite 14/14, UTC et Berlin. Cassé trouvé et corrigé : l'oreille ne revenait pas après AUS → AN.
-  - Rapport `docs/plan-1217/B56-pont.md`. Fiche `docs/schalter/vernetzung-pont-1218.md`. Fichiers générés régénérés.
-  - Étape exacte : série UTC + Berlin en cours (vernetzung, 29 bancs de logEreignis, vertretung, glocke, garde-paie, t34, sim5-x04, auto-max, T12, wache1/2, autopilot) ; puis build, cmp paie, « B LOT 56 PRÊT ».
+- LOT 56 : reçu (607b77687f), entre dans la pose k. Décision de la coordination : un lot par domaine pour les Abläufe non reconnus ; les fins de retour ne lancent rien.
+- **LOT 57 « pont res »** sur `reprise/b57-pont-res-1218` (WIP 7921da1e27 poussé).
+  - res = domaine le plus grand (45 sur 200) ; 28 à la main reconnus (pontDomaenen/res.js 26 + 2 pontEnde explicites), 17 automatiques listés ; PONT_RETOUR (57) généré, registre LOT 56 → 67.
+  - Bancs : pont-res 6/6, b57 pont-res-pglite 9/9, pont 8/8, b56 14/14 (UTC et Berlin).
+  - Étape exacte : série UTC + Berlin en cours (avec 206 bancs unterkunft) ; puis build, cmp paie, « B LOT 57 PRÊT » ; puis domaine suivant : plan (36).
 
 ## FUTUR (dans l'ordre)
 1. Lot suivant demandé à la coordination.
