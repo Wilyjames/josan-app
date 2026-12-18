@@ -145,7 +145,7 @@ describe("clé concept:v2_messen_1219 AUS → app identique", () => {
     expect(v2MessenAn()).toBe(false);
     const racine = resolve(__dirname, "../../../..");
     const treffer = [];
-    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) { if (!p.includes(join("v2", "messen"))) lauf(p); } else if (/\.(js|jsx|mjs)$/.test(f) && /v2\/messen/.test(readFileSync(p, "utf8"))) treffer.push(p); } };
+    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) { if (!p.includes(join("v2", "messen"))) lauf(p); } else if (/\.(js|jsx|mjs)$/.test(f) && !p.includes(join("v2", "ansicht", "nutzen")) && /(from|import\()\s*["'][^"']*\/messen\//.test(readFileSync(p, "utf8"))) treffer.push(p); } };   // C2-INTEGRATION : un IMPORT compte (pas une citation dans un texte, cf. propagation/signalEintraege.js) ; seul consommateur admis : ansicht/nutzen/ (clé AUS concept:v2_ecran_nutzen_1219)
     lauf(racine);
     expect(treffer).toEqual([]);
   });
