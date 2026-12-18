@@ -1,0 +1,118 @@
+// ============================================================
+//  V2 · ÉCRANS · Lot « Büro / Strategie » (fenêtre P, 18.12.2026) · echt.js — le modèle PUR des deux scénarios sur
+//  données RÉELLES, sous la clé concept:v2_zwilling_echt_1218 (AUS : les écrans disent « nicht angeschlossen », à l'octet).
+//   · Büro (concept 11.2, E1-423) : la réponse de zwilling_buero_offen_lesen (migration 20261218510000 : faits ouverts de
+//     tout le bureau, profils, comptes, Vertretung du profil ; sans paie) + le CHOIX de l'écran (qui manque) → les quatre
+//     listes de bueroZwilling : fällig · übernommen (un autre Träger du même profil) · Kapazität offen (la Vertretung
+//     existe, mais sa capacité n'est pas mesurée : aucune durée n'est lue) · ohne Empfänger + première échéance à risque.
+//     Aucune absence n'est lue : l'absence est l'hypothèse du scénario.
+//   · Strategie 30/90 (concept 8.5) : le plan RÉEL déjà chargé par l'app (appStand : weeks, sd, verf ; clé
+//     concept:v2_echte_daten_1217) → ziel/lesen/realZustand.js → ziel/strategie.js, avec les options SAISIES à l'écran.
+//     Une semaine non chargée est dite ; un coût non saisi est « nicht gemessen ».
+//  La porte serveur est INJECTÉE (`rpc`) : aucun import de supabase ni de la paie ici.
+// ============================================================
+import { realZustand } from "../../ziel/lesen/realZustand.js";
+import { strategieVergleich } from "../../ziel/strategie.js";
+import { plusTage } from "../../kern/index.js";
+
+const txt = (v) => (v == null ? "" : String(v)).trim();
+const liste = (v) => (Array.isArray(v) ? v : []);
+const FEHLT = new Set(["42883", "PGRST202"]);
+const NICHT_BUERO = new Set(["mitarbeiter", "sakra", "lohn"]);
+
+// ---------------------------------------------------------------- porte (lecture seule)
+export function bueroPorten(rpc = null) {
+  return {
+    lesen: async () => {
+      if (typeof rpc !== "function") return { fehler: true, code: "" };
+      try { const d = await rpc("zwilling_buero_offen_lesen", {}); return d && typeof d === "object" ? d : { fehler: true, code: "" }; }
+      catch (e) { const code = String((e && e.code) || ""); return { fehler: true, code, fehlt: FEHLT.has(code) }; }
+    },
+  };
+}
+
+/** Le motif d'une lecture refusée, en allemand. */
+export function bueroFehlerText(r) {
+  const c = r && r.code;
+  if (c === "55000") return "Ausgeschaltet: Büro-Zwilling mit echten Daten oder die Verteilung nach Katalog ist aus.";
+  if (c === "42501") return "Nur für das Büro.";
+  if (r && r.fehlt) return "Die Lesefunktion ist auf diesem Server noch nicht eingespielt.";
+  return "Nicht gelesen.";
+}
+
+/** Les comptes du bureau, une fois chacun, triés par nom : { id, name, profile:[…] }. */
+export function bueroKonten(antwort) {
+  const je = new Map();
+  for (const p of liste(antwort && antwort.profile)) for (const k of liste(p.konten)) {
+    const id = txt(k.id); if (!id) continue;
+    const x = je.get(id) || { id, name: txt(k.name) || "—", profile: [] };
+    x.profile.push(txt(p.profil)); je.set(id, x);
+  }
+  return [...je.values()].sort((a, b) => a.name.localeCompare(b.name, "de") || (a.id < b.id ? -1 : 1));
+}
+
+/**
+ * Les quatre listes de l'absence choisie.
+ * @param antwort  réponse de zwilling_buero_offen_lesen
+ * @param abwesend [kontoId] choisis à l'écran
+ */
+export function bueroBild(antwort, abwesend = []) {
+  const weg = new Set(liste(abwesend).map(txt));
+  const profile = new Map(liste(antwort && antwort.profile).map((p) => [txt(p.profil), p]));
+  const da = (profil) => liste((profile.get(profil) || {}).konten).filter((k) => !weg.has(txt(k.id)));
+  const hatWeg = (profil) => liste((profile.get(profil) || {}).konten).some((k) => weg.has(txt(k.id)));
+  const faellig = [], uebernommen = [], kapazitaet = [], ohne = [];
+  for (const f of liste(antwort && antwort.offen)) {
+    const zust = [...new Set([...liste(f.profile), ...liste(f.inhaber)].map(txt))].filter((p) => p && !NICHT_BUERO.has(p) && profile.has(p));
+    if (!zust.some(hatWeg)) continue;                         // ne touche pas l'absence choisie
+    const zeile = { id: f.id, titel: txt(f.titel), frist: f.frist || null, schwere: f.schwere || "info", profile: zust };
+    faellig.push(zeile);
+    const traeger = zust.find((p) => da(p).length > 0);
+    if (traeger) { uebernommen.push({ ...zeile, anProfil: traeger, durch: da(traeger).map((k) => txt(k.name)) }); continue; }
+    const vt = zust.map((p) => txt((profile.get(p) || {}).vertretung)).find((v) => v && profile.has(v) && da(v).length > 0);
+    if (vt) { kapazitaet.push({ ...zeile, anProfil: vt, durch: da(vt).map((k) => txt(k.name)), grund: "Kapazität der Vertretung nicht gemessen" }); continue; }
+    ohne.push({ ...zeile, grund: zust.some((p) => txt((profile.get(p) || {}).vertretung)) ? "Vertretung ebenfalls abwesend oder ohne Konto" : "keine Vertretung eingestellt" });
+  }
+  const ersteFrist = ohne.reduce((m, x) => (x.frist && (m == null || x.frist < m) ? x.frist : m), null);
+  return {
+    faellig, uebernommen, kapazitaet, ohneEmpfaenger: ohne, ersteFrist,
+    text: `${faellig.length} fällig · ${uebernommen.length} übernommen · ${kapazitaet.length} Kapazität offen · ${ohne.length} ohne Empfänger.`,
+    gelesenAm: (antwort && antwort.gelesen_am) || null, kopie: true, schreibt: false,
+  };
+}
+
+// ---------------------------------------------------------------- Strategie 30/90 sur le plan réel
+export const OPTION_WAHL = Object.freeze([
+  Object.freeze({ art: "einstellung", label: "Einstellung" }),
+  Object.freeze({ art: "schulung", label: "Schulung mehrerer Freiwilliger" }),
+]);
+export const AB_WAHL = Object.freeze([7, 14, 30]);
+
+/** Les semaines (lundi) de l'horizon et celles que l'app a chargées. */
+export function wochenAbdeckung(weeks, heute, horizontTage) {
+  const bis = plusTage(heute, horizontTage);
+  const montag = (iso) => { const [y, m, d] = iso.split("-").map(Number); const t = new Date(Date.UTC(y, m - 1, d)); const w = (t.getUTCDay() + 6) % 7; return plusTage(iso, -w); };
+  const soll = [];
+  for (let d = montag(heute); d < bis; d = plusTage(d, 7)) soll.push(d);
+  const geladen = new Set(liste(weeks).map((w) => txt(w && (w.monday || w.tag))).filter(Boolean).map((x) => (x.length >= 10 ? montag(x.slice(0, 10)) : x)));
+  return { soll, gelesen: soll.filter((d) => geladen.has(d)), fehlt: soll.filter((d) => !geladen.has(d)) };
+}
+
+/**
+ * @param stand   appStand() : { weeks, sd, verf } ou null
+ * @param o.heute « AAAA-MM-JJ » ; o.horizontTage 30 | 90 ; o.optionen [{ art, anzahl, funktion, abTage, kosten? (€) }]
+ */
+export function strategieEcht(stand, { heute, horizontTage = 30, optionen = [] } = {}) {
+  if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return { gelesen: false, grund: "Der Wochenplan ist in dieser Sitzung nicht geladen: öffne den Wochenplan, dann neu rechnen." };
+  const abdeckung = wochenAbdeckung(stand.weeks, heute, horizontTage);
+  const bis = plusTage(heute, horizontTage);
+  const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis, mitRichter: false });
+  const funktionen = [...new Set(rz.zustand.engagements.flatMap((e) => e.posten.map((p) => p.funktion)))].sort();
+  const opt = liste(optionen).map((o, i) => ({
+    id: `${o.art}-${i + 1}`, art: o.art, label: o.label, anzahl: Math.max(1, Math.trunc(Number(o.anzahl) || 1)), funktion: txt(o.funktion) || funktionen[0] || "",
+    verfuegbarAb: plusTage(heute, Number(o.abTage) || 14),
+    ...(Number.isFinite(Number(o.kosten)) && o.kosten !== "" && o.kosten != null ? { kosten: { betrag: Number(o.kosten), quelle: "Eingabe" } } : {}),
+  }));
+  const r = strategieVergleich({ mandat: rz.mandat, zustand: rz.zustand, heute, horizontTage, optionen: opt });
+  return { gelesen: true, abdeckung, funktionen, stand: rz.stand, ergebnis: r, kopie: true, schreibt: false };
+}
