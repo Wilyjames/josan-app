@@ -5,6 +5,9 @@
 //   ② fix:vernetzung_rueckgaengig_1218 AUS : rueckgaengigMachen fait exactement comme hier (geste PUIS rueckgaengig) ;
 //      AN : réserver d'abord ; refus → { grund: "vergeben" } et le geste ne tourne pas ; geste en échec → l'ordre est
 //      rendu (p_ok false) ; succès → abschliessen(p_ok true).
+//   ④ Material (c) : le refus « inzwischen geändert » est DÉJÀ montré — la garde de fiche du dépôt lève ARTIKEL_VERALTET et
+//      « Speichern » (App.jsx invSpeichern, lu, aucune ligne ajoutée) le rend en toast d'erreur ; preuve écran : AUDIT-16
+//      material-gleicher-artikel / material-gleicher-standort VERTS (B : « Der Artikel wurde inzwischen geändert — bitte neu öffnen »).
 //   ③ les migrations : fonctions NEUVES seulement (aucune porte existante redéfinie), inverses présentes, dans la liste
 //      NACH du banc vertretung ; aucun fichier de paie importé ; aucun lookbehind dans le code neuf.
 // ============================================================
@@ -94,5 +97,17 @@ describe("③ migrations, inverses, paie, lookbehind", () => {
       expect(t, f).not.toMatch(/from\s+["'][^"']*(lohn|AbwesenheitenView|woche\.js|vertretungQuelle|lohnPruefung)/i);
       expect(t, f).not.toMatch(/\(\?<[=!]/);
     }
+  });
+});
+
+describe("④ Material : le refus « inzwischen geändert » se voit (aucun code neuf)", () => {
+  it("le dépôt refuse une fiche périmée par un texte nommé ; « Speichern » le montre en toast d'erreur", () => {
+    const repo = lies("src/modules/material/repository.js");
+    expect(repo).toContain('const ARTIKEL_VERALTET = "Der Artikel wurde inzwischen geändert — bitte neu öffnen";');
+    expect(repo).toMatch(/if \(jetzt !== fp\) throw new Error\(ARTIKEL_VERALTET\)/);
+    const app = lies("src/legacy/App.jsx");
+    const z = app.split("\n").find((l) => l.includes("const invSpeichern=async()=>"));
+    expect(z).toBeTruthy();
+    expect(z).toContain('catch(e){toast(tt(e.message),"err");}');
   });
 });
