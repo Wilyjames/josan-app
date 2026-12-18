@@ -9,13 +9,15 @@ import { appStand } from "./appStand.js";
 import { v2SignaleAn } from "./schalter.js";
 import { v2Signale, meineV2Signale } from "./signale.js";
 import { tagVon } from "../kern/index.js";
+import { leserAus, signalZeileSicht } from "./sicht.js";   // LOT 4e : le lieu d'un signal suit le droit plan du profil
 
-export function v2MeineSignale(profil, { an = v2SignaleAn, stand = appStand, jetzt = () => Math.floor(Date.now() / 60000) } = {}) {
+export function v2MeineSignale(profil, { an = v2SignaleAn, stand = appStand, jetzt = () => Math.floor(Date.now() / 60000), leser = null } = {}) {
   try {
     if (!an()) return [];
     const s = stand();
     if (!s) return [];
     const j = jetzt();
-    return meineV2Signale(v2Signale(s, { jetzt: j, heute: tagVon(j) }), profil);
+    const L = leser || leserAus({ profil });
+    return meineV2Signale(v2Signale(s, { jetzt: j, heute: tagVon(j) }), profil).map((z) => signalZeileSicht(z, L)).filter(Boolean);
   } catch { return []; }
 }
