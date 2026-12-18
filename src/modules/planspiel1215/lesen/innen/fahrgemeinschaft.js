@@ -102,7 +102,7 @@ export function lesenInnenFahrgemeinschaft(quellen = {}, { profil = null, heute 
     if (FG) imAblauf.set("fahrgemeinschaft_ablauf_pflege", ab.pflege);
     if (PR) imAblauf.set("fahrgemeinschaft_ablauf_probleme", ab.probleme);
   }
-  const kat = katalogAblaeufe(ABLAUF_IDS);
+  const kat = katalogAblaeufe(ABLAUF_IDS, quellen);
   const objVon = (aid) => imAblauf.get(aid);
   const aus = {
     domaene: DOMAENE, titel: "Fahrgemeinschaft",

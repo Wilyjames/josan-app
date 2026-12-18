@@ -14,7 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { motorId } from "../../src/lib/zwilling/motorId1217.js";
-import { zeilen } from "./katalog-sql.mjs";
+import { zeilenGepostet as zeilen } from "./katalog-sql.mjs";   // ROUGES 1218 : 201400 est posée : le code DE SON TEMPS (code + lignes retirées depuis par un delta)
 
 const WURZEL = process.cwd();
 const NAME = "20261217201400_jumeau_katalog_waisen";

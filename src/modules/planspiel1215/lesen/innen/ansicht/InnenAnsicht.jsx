@@ -16,6 +16,7 @@
 //   zuordnung.gen.json : { art, zustand, titel, code, element } → éléments marqués et en tête), aktionen (nœud dans la barre),
 //   alle (clés des listes montrées en entier : "gesten", "ablaeufe", "signale", "objekte:<art>") + onAlle(clé) : au plus
 //   ZEILEN_MAX (24) lignes par liste sinon, puis « Alle n zeigen ».
+//   standZusatz (nœud, null par défaut) : rendu juste sous « Stand: gelesen am … · KW » (tampons de source, clé concept:v2_quellen_1218 de l'hôte).
 //   Tolérant : objekte non-tableau (Baustelle) → section sautée ; ablaeufe/signale/gesten = chaîne → montrée telle quelle ;
 //   objet sans art/titel (Mitarbeiter) → objektRender d'abord, sinon carte « Objekt ».
 //   onZiel reçoit l'id liée (« baustelle:<id> », « mitarbeiter:<id> », « fahrzeug:<id> »…), l'étape du fil (pfad[i].ziel),
@@ -320,7 +321,7 @@ export function trifft(filter, was, x) {
 export const ANKER = Object.freeze(["stand", "objekte", "ablaeufe", "signale", "gesten"]);
 
 export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, thema, nacht = false, objektRender, vorObjekten, nachObjekten, titelZusatz,
-  anker = null, filter = null, aktionen = null, alle = null, onAlle = null }) {
+  anker = null, filter = null, aktionen = null, alle = null, onAlle = null, standZusatz = null }) {
   const I = innen && typeof innen === "object" ? innen : { verweigert: true };
   const stand = I.stand && typeof I.stand === "object" ? I.stand : {};
   const titel = I.titel || (pfad.length ? pfad[pfad.length - 1].titel : "Innen");
@@ -394,6 +395,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
             <header className="pi-kopf" id={ank === "stand" ? "pi-stand" : undefined}>
               <h1>{titel}{titelZusatz}</h1>
               <p className="pi-stand">Stand: gelesen am {stand.heute && stand.heute !== NG ? datumText(stand.heute) : NG} · {kwText(stand.kw)}</p>
+              {standZusatz != null && standZusatz !== false ? standZusatz : null}
               <div className="pi-zahlen">
                 {objekteListe && <div className="pi-zahl"><b>{zahlText(objekte.length)}</b><span>Objekte</span></div>}
                 <div className="pi-zahl"><b>{ablaufText || zahlText(laufend.length)}</b><span>Abläufe laufen</span></div>

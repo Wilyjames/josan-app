@@ -60,7 +60,7 @@ export function SignalMarken({ stand, engagementId, profil }) {
       <div className="v2e-quellen" aria-label={tt("Stand des Signals")}>
         {MARKEN.map((x) => (
           <button key={x.art} type="button" className="v2e-knopf" data-v2-marke={x.art} data-gesetzt={m[x.art] ? "ja" : "nein"}
-            disabled={!!m[x.art] || !!laeuft} aria-pressed={!!m[x.art]} onClick={() => setzen(x.art)}>{tt(m[x.art] ? `${x.wort} ✓` : x.wort)}</button>
+            disabled={!!m[x.art] || !!laeuft} title={m[x.art] ? tt("Schon gesetzt.") : laeuft ? tt("Wird gerade gespeichert.") : undefined} aria-pressed={!!m[x.art]} onClick={() => setzen(x.art)}>{tt(m[x.art] ? `${x.wort} ✓` : x.wort)}</button>
         ))}
       </div>
       {v1.length ? <p className="v2e-leise" data-v2-glocke="zugeordnet">{tt("Dieselbe Meldung wie in der Glocke (gleiche Schicht-Kennung).")}</p> : null}

@@ -18,7 +18,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen } from "../../../__tests__/m2-s-droits/_welt.js";
 import { motorId, motorSchritt } from "../motorId1217.js";
 import { SIGNALE } from "../../../modules/signale1216/signalPlan.js";
-import { zeilen } from "../../../../scripts/adapt-jumeau-1216/katalog-sql.mjs";
+import { zeilen, zeilenGepostet } from "../../../../scripts/adapt-jumeau-1216/katalog-sql.mjs";
 import { bilanz } from "../../../../scripts/adapt-jumeau-1216/katalog-angleich-sql.mjs";
 
 const MIG = fs.readFileSync("supabase/migrations/20261217200800_jumeau_motor_ids.sql", "utf8");
@@ -95,7 +95,7 @@ afterAll(async () => { if (W) await W.close(); });
 describe("ids moteur en prod (200800), catalogue aligné (201000), commentaire (200900)", () => {
   let prod, nach;
   const KURZ = () => PAARE.map((p) => p[1]);
-  const kurzZeilen = () => zeilen().filter((r) => KURZ().includes(r.ablauf_id)).length;
+  const kurzZeilen = () => zeilenGepostet().filter((r) => KURZ().includes(r.ablauf_id)).length;
   it("① l'état prod : 943 lignes (335 Abläufe), 58 longues au catalogue, 9 renvois longs au plan", async () => {
     expect(PAARE).toHaveLength(18);
     for (const [l, k] of PAARE) expect(motorId(l)).toBe(k);
@@ -132,7 +132,7 @@ describe("ids moteur en prod (200800), catalogue aligné (201000), commentaire (
     nach = await bild();
     // chaque ligne que le client lit (katalog-sql.mjs, la même porte motorKatalog) est au serveur, à l'identique ;
     // les autres lignes du serveur = celles du relevé dont l'Ablauf n'est plus dans le code (gardées, aucun DELETE)
-    const client = sortiert(zeilen());
+    const client = sortiert(zeilenGepostet());   // ROUGES 1218 : 201000 posée : le code de son temps (deltas-1218.mjs)
     const s = new Map(nach.katalog.map((r) => [`${r.ablauf_id}#${r.nr}`, r]));
     for (const r of client) expect(s.get(`${r.ablauf_id}#${r.nr}`), `${r.ablauf_id}#${r.nr}`).toEqual(VOR_K4(r));
     const b = bilanz();
