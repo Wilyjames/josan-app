@@ -15,4 +15,14 @@ Clé : concept:v2_ecran_terrain_1217 (AUS = octet) · code : src/modules/v2/ansi
 - Aucun envoi, aucune notification, aucune affectation.
 
 ## Avancement
-- 15:3x : lecture, choix des hôtes. Code en cours.
+- 15:3x : lecture, choix des hôtes.
+- 16:xx : **LOT 1 PRÊT** — rapport docs/plan-1217/v2-terrain/RAPPORT.md, captures docs/plan-1217/v2-terrain/captures/ (20).
+  Hôtes : MaHeute.jsx (ligne held + import sur la ligne DeinStand), Leitstand.jsx (ligne du rendu + import), planHost.jsx (idem),
+  design.klassen-existieren (ligne des feuilles V2). Aucune ligne ajoutée. Aucun envoi, aucune notification, aucune migration.
+- Tests (un fichier à la fois, --maxWorkers=1, contrôle grep -E 'failed|:: *$' vide) UTC ET Berlin :
+  terrain-1218 22/22 · terrain-1218-chromium 4/4 · ecrans-172-1217 24/24 · design.klassen-existieren 7/7 · k2 mein-zwilling-ma 14/14 ·
+  hotfix5 dein-stand 13/13 · heute-ordre 2/2 · l5 gespraech-termin-2-client 17/17 · mq2-heute-lage 3/3 · heute-aufgaben-palette 7/7 ·
+  selbst-faelle-1217 28/28 · krise-selbst-1217 22/22 · vergleich-1217 15/15.
+- Build factice : 139 assets, 0 hôte.
+- Rouge PRÉ-EXISTANT (pas de ce lot) : v2/zeit zeit.test.js « AUS = l'app identique » (design.klassen-existieren cite déjà src/modules/v2/ansicht/stil.js à la base 76c59a76b5) → ROUGES (T1). Hôtes à admettre dans sa liste : MaHeute.jsx, Leitstand.jsx, planHost.jsx.
+- Incident : 20 lignes de src/lib/woche.js lues par erreur (exploration) ; rien utilisé ni modifié.
