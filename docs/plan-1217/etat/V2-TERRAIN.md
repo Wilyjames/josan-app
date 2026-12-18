@@ -77,3 +77,8 @@ Mission : étude V2-1 §16 Lot B. Découpage : **3a = la Lage V2 complète** (fa
   (ligne de signature complétée seulement). Chromium 7/7, 7 captures docs/plan-1217/v2-ueberwachung/captures, fiche concept-v2-ueberwachung-1218.md.
   Gardes d'autres fenêtres mises à jour selon leur procédure : material-objekt-1213-pglite (R8 déclarée par-dessus 730000, son inverse d'abord).
   Hors lot : exécution serveur des ordres « fällig » (décision de sécurité) ; erreurs/reprises/oppositions par domaine (V2-SELBST).
+
+## 18.12 20:46 UTC — ENQUÊTE CRON (5 émetteurs) : livrée
+- Branche reprise/v2-terrain-cron-1218 @ 97ca42b684 (depuis pose l c1199a796e).
+- Constat : les 5 sont menés par des jobs présents en prod (waechter-uhr : erinnerungen, dokumente-ablauf, l7-eskalation ; netz-vorschlaege : nk-fristen, res-psa). Pas de migration de rattrapage (doublerait les appels).
+- Doc docs/plan-1217/v2-cron/enquete-5-emetteurs.md ; banc cron-emetteurs-1218 6/6 UTC + Berlin.
