@@ -164,6 +164,7 @@ if (ROLLE !== "mitarbeiter") { await page.getByText("Disposition", { exact: true
 await page.fill("input[type=email]", konto.email);
 await page.fill("input[type=password]", PASSWORT);
 const sZeit0 = await seitenZeit();
+if (arg("abdeckung")) { await cdp.send("Profiler.enable"); await cdp.send("Profiler.startPreciseCoverage", { callCount: false, detailed: false }); }
 if (arg("profil")) { await cdp.send("Profiler.enable"); await cdp.send("Profiler.setSamplingInterval", { interval: 1000 }); await cdp.send("Profiler.start"); }
 const t0 = T();
 await page.evaluate(() => document.querySelector("form button[type=submit]").click());
@@ -216,6 +217,33 @@ aus.start = { menue_ms: menue ? Math.round(menue - t0) : null, ruhe_ms: Math.rou
   aus.start.supabase_doppelt = Object.entries(n).filter(([, c]) => c > 1).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, c]) => c + "× " + k);
   aus.start.supabase_alle = Object.keys(n).sort(); }
 
+// --abdeckung <fichier> : le code chargé jusqu'au calme et JAMAIS exécuté, par fichier source (sourcemaps du build --sourcemap).
+// Une fonction jamais appelée = ses octets « morts au démarrage » ; le corps du module (niveau supérieur) compte comme exécuté.
+if (arg("abdeckung")) {
+  const { result } = await cdp.send("Profiler.takePreciseCoverage");
+  await cdp.send("Profiler.stopPreciseCoverage");
+  const { SourceMapConsumer } = await import("source-map-js");
+  const proDatei = new Map();   // source → { tot, tot_tote }
+  for (const sc of result) {
+    if (!sc.url.startsWith(APP) || !/\.js$/.test(sc.url)) continue;
+    const datei = path.join(DIST, new URL(sc.url).pathname); const karteF = datei + ".map";
+    if (!fs.existsSync(karteF)) continue;
+    const text = fs.readFileSync(datei, "utf8"); const k = new SourceMapConsumer(JSON.parse(fs.readFileSync(karteF, "utf8")));
+    const zeilenAnfang = [0]; for (let i = 0; i < text.length; i++) if (text.charCodeAt(i) === 10) zeilenAnfang.push(i + 1);
+    const pos = (off) => { let lo = 0, hi = zeilenAnfang.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (zeilenAnfang[m] <= off) lo = m; else hi = m - 1; } return { line: lo + 1, column: off - zeilenAnfang[lo] }; };
+    const quelleVon = (off) => { const o = k.originalPositionFor(pos(off)); return o && o.source ? o.source.replace(/^(\.\.\/)+/, "").replace(/^.*node_modules\//, "node_modules/") : null; };
+    // octets par source : échantillonnage tous les 64 octets du fichier (attribution), morts = dans une fonction de count 0
+    const tot = new Uint8Array(text.length);   // 1 = mort
+    const fns = sc.functions.filter((f) => f.ranges[0].count === 0).map((f) => f.ranges[0]);
+    for (const r of fns) tot.fill(1, r.startOffset, r.endOffset);
+    for (let off = 0; off < text.length; off += 64) { const q = quelleVon(off); if (!q) continue; const e = proDatei.get(q) || { tot: 0, tote: 0 }; e.tot += 64; if (tot[off]) e.tote += 64; proDatei.set(q, e); }
+  }
+  const FAM = { "jumeau": /zwilling|Zwilling/, "v2": /modules\/v2\//, "planspiel": /planspiel/i, "vernetzung": /vernetzung/, "autopilot": /autopilot/i, "signale": /signale1216/ };
+  const fam = {}; for (const [q, e] of proDatei) { const f = Object.keys(FAM).find((x) => FAM[x].test(q)) || (/^node_modules/.test(q) ? "node_modules" : "reste de l'app"); const z = fam[f] || (fam[f] = { geladen_kb: 0, tot_kb: 0 }); z.geladen_kb += e.tot / 1024; z.tot_kb += e.tote / 1024; }
+  fs.writeFileSync(arg("abdeckung"), JSON.stringify({ familien: Object.fromEntries(Object.entries(fam).map(([k, v]) => [k, { geladen_kb: Math.round(v.geladen_kb), nie_ausgefuehrt_kb: Math.round(v.tot_kb) }])),
+    dateien: [...proDatei.entries()].filter(([q]) => Object.values(FAM).some((re) => re.test(q))).sort((a, b) => b[1].tote - a[1].tote).slice(0, 120)
+      .map(([q, e]) => `${Math.round(e.tote / 1024)}/${Math.round(e.tot / 1024)} Ko nie ausgeführt  ${q}`) }, null, 1));
+}
 // ---------- ③ écrans ----------
 const NAV = "nav button, nav a, .side-nav button, .side-nav a, [role=tab], .ma-nav button";
 const punkte = () => page.evaluate((sel) => [...document.querySelectorAll(sel)].map((x) => (x.innerText || x.getAttribute("aria-label") || "").trim().split("\n")[0]).filter(Boolean), NAV);
