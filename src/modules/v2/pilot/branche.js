@@ -106,7 +106,7 @@ export function fichenAusVergleich(vergleich) {
  * Le modèle de la carte. vergleich : résultat de `vergleichEcht` (null = non lu) ; befunde : compteurs P3 (absent =
  * « nicht gemessen ») ; recetteGruen / stoppGetestet : null = « nicht gemessen ».
  */
-export function brancheModell({ karte = null, heute = null, ich = null, vergleich = null, befunde = undefined, recetteGruen = null, stoppGetestet = null } = {}) {
+export function brancheModell({ karte = null, heute = null, ich = null, vergleich = null, befunde = undefined, recetteGruen = null, stoppGetestet = null, p3Quellen = undefined } = {}) {
   const zeilen = zeilenAusVergleich(vergleich);
   const fichen = fichenAusVergleich(vergleich);
   const geprueft = fichen ? fichen.map((f) => ({ ...abweichungPruefen(f), wichtig: f.wichtig })) : null;
@@ -119,6 +119,7 @@ export function brancheModell({ karte = null, heute = null, ich = null, vergleic
       wichtigOffen: geprueft.filter((g) => g.wichtig && !g.vollstaendig).length }) : null,
     p3: aussetzenPruefen(befunde),
     p4: passageOhneLuecke(passageEntscheiden({ abweichungen: fichen || [], recetteGruen, stoppGetestet }), !!fichen),
+    ...(Array.isArray(p3Quellen) ? { p3Quellen } : {}),   // C2-PILOT-P3 : seulement clé concept:v2_pilot_p3_1219 AN (p3Messung.js)
   });
 }
 /** Sans comparaison lue, « 0 offen » ne veut rien dire : la raison est ajoutée, le passage reste « lesepilot ». */
