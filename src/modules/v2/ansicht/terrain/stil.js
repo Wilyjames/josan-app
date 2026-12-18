@@ -36,5 +36,5 @@ export const V2T_CSS = `
 .v2t-gesten{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .v2t-gesten .v2e-knopf{width:100%;padding:0 .5rem}
 .v2t-gesten .v2e-knopf:only-child{grid-column:1/-1}
-@media (min-width:48rem){.v2t-nurtel{display:none}}
+@media (min-width:48rem){.v2e.v2t-nurtel{display:none}}
 `;
