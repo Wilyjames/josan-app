@@ -756,7 +756,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 <div className="fgrid no-print" style={{ marginTop: 8 }}>
                   <UkFelder werte={aendern} setzen={setAendern} baustellen={baustellen}
                     kmBerechnen={kmBerechnen} toast={toast} id={u.id} vertragGesperrt={!!lebenderVertrag(u.id, vertraege)} zuVertraegen={zuVertraegen} />
-                  {gzU ? <GleichzeitigFrage konflikte={gzU} onWahl={gzUWahl} /> : null}<div className="fakt">
+                  {gzU ? <div style={{ gridColumn: "1 / -1" }}><GleichzeitigFrage konflikte={gzU} onWahl={gzUWahl} /></div> : null}<div className="fakt">
                     {/* 04.09.2026, ronde RESPONSIVE — la largeur nommee de la
                         maison remplace `style={{width:"auto"}}` : `.btn-prim
                         .fp-einst-btn` porte width:auto ET le plancher de
