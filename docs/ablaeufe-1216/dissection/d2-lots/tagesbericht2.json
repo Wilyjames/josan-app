@@ -2337,7 +2337,7 @@
   },
   {
    "was": "Übernehmen de la Steuerung seulement avec l'id d'une simulation annoncée du même brouillon (55000 sinon)",
-   "beleg": "src/modules/tagesbericht/netzVorschlaege.js:452"
+   "beleg": "src/modules/tagesbericht/netzVorschlaege.js:451"
   },
   {
    "was": "Verbindung : au plus « Vorschlagen », plafond 0 sans Ja (Lohn bleibt aus)",

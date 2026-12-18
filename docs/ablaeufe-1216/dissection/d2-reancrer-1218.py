@@ -44,9 +44,15 @@ def mapper(hs):
 for f in BASES: MAP[f] = mapper(H[f])
 RX = re.compile("(" + "|".join(re.escape(f) for f in BASES) + r"):(\d+)")
 douteux = []
+# Les références citées par une migration DÉJÀ POSÉE (V3, 20261217120200, généré par schutz-regler-bauen.mjs) restent
+# à la ligne de la version posée : les réancrer réécrirait une migration appliquée.
+POSEE = open("supabase/migrations/20261217120200_vernetzung_schutz_regler.sql").read()
+gardees = []
 def fix(s):
     def r(mo):
-        f, n = mo.group(1), int(mo.group(2)); k = MAP[f](n)
+        f, n = mo.group(1), int(mo.group(2))
+        if f"'{f}:{n}'" in POSEE: gardees.append(f"{f}:{n}"); return mo.group(0)
+        k = MAP[f](n)
         if k is None: douteux.append(f"{f}:{n}"); return mo.group(0)
         return f"{f}:{k}"
     return RX.sub(r, s)
@@ -74,4 +80,4 @@ for p in sorted(glob.glob(f"{D}/d2-lots/*.json")) + [f"{D}/d2-korrekturen.json",
     new = json.dumps(j, ensure_ascii=False, indent=ind or None) + "\n"
     if raw.endswith("\n") is False: new = new[:-1]
     if json.loads(new) != json.loads(raw): open(p, "w").write(new); changed.append(p)
-print("modifiés:", changed); print("douteux:", douteux)
+print("modifiés:", changed); print("douteux:", douteux); print("gardées (migration posée):", sorted(set(gardees)))

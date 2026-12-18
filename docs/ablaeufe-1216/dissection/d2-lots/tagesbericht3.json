@@ -3571,15 +3571,15 @@
   },
   {
    "was": "Échelle du Netz : élément de paie plafonné à 0, élément protégé (person, signatur, kunde, geld, irreversibel, extra, plan, neu) à 1, sinon 3",
-   "beleg": "src/modules/tagesbericht/netzSteuerung.js:65"
+   "beleg": "src/modules/tagesbericht/netzSteuerung.js:64"
   },
   {
    "was": "Zurücksetzen : une ligne de niveau née après la version visée redescend à 1 (paie 0)",
-   "beleg": "src/modules/tagesbericht/netzSteuerung.js:308"
+   "beleg": "src/modules/tagesbericht/netzSteuerung.js:298"
   },
   {
    "was": "Standardstufe globale ≤ 1 ; 2/3 seulement par élément (et 3 par défaut seulement pour les éléments classés « frei » sous la décision du 02.12)",
-   "beleg": "src/modules/tagesbericht/netzSteuerung.js:238"
+   "beleg": "src/modules/tagesbericht/netzSteuerung.js:228"
   }
  ],
  "stufen_befunde": [
