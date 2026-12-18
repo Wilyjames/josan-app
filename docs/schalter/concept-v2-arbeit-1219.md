@@ -5,7 +5,7 @@
 **Empfehlung: an** (nach der Pose durch die COORDINATION 1).
 
 **Clé** : `read_from["concept:v2_arbeit_1219"]` = "an" (AUS par défaut), client seulement.
-Rückweg : clé absente ou ≠ "an" → les entrées `profil` et `alle` de `src/modules/v2/arbeit/index.js` rendent `null` ;
+**Rückweg** : clé absente ou ≠ "an" → les entrées `profil` et `alle` de `src/modules/v2/arbeit/index.js` rendent `null` ;
 aucun fichier de l'app n'importe ce module (banc `schalter-reinheit.test.js`), l'app est identique à l'octet.
 Aucune donnée écrite, aucun stockage, aucune migration, aucune permission créée (`rechteZusaetzlich` = []).
 

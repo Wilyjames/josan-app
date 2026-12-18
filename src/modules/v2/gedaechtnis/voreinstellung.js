@@ -37,6 +37,7 @@ export function revisionVon(jetzt, wochen = W("revisionWochen")) {
 
 /** Garde les `wochen` dernières semaines (par lundi) de chaque série datée { [nr]: [{ montag, wert, umfang }] }. */
 export function reihenBegrenzen(reihen = {}, wochen = W("verlaufWochen")) {
+  if (!Number.isInteger(wochen) || wochen < 1) wochen = W("verlaufWochen");   // C2-RELECTURE : slice(-0) gardait tout
   const out = {};
   for (const [nr, reihe] of Object.entries(reihen || {})) {
     const l = Array.isArray(reihe) ? reihe : [];

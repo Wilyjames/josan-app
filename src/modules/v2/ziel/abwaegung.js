@@ -38,8 +38,9 @@ function vergleicher(geschuetzt) {
     reserve: (a, b) => ((b.widersteht || []).length - (a.widersteht || []).length) || ((b.reserve || []).length - (a.reserve || []).length),
     kosten: (a, b) => {
       const ka = a.kosten || {}, kb = b.kosten || {};
-      if (!!ka.vollstaendig !== !!kb.vollstaendig) return ka.vollstaendig ? -1 : 1;
+      // C2-RELECTURE (AUDIT-08) : même règle que `rang` (varianten.js) — montant connu, puis complétude, puis prix manquants
       if (zahl(ka.bekannt) !== zahl(kb.bekannt)) return zahl(ka.bekannt) - zahl(kb.bekannt);
+      if (!!ka.vollstaendig !== !!kb.vollstaendig) return ka.vollstaendig ? -1 : 1;
       return ((ka.fehlt || []).length) - ((kb.fehlt || []).length);
     },
     aenderung: (a, b) => (zahl(a.aenderungen) + (a.abhaengigkeiten || []).length) - (zahl(b.aenderungen) + (b.abhaengigkeiten || []).length),

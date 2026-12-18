@@ -3,7 +3,7 @@
 **Profil** : kein Bildschirm — reiner Motor (`src/modules/v2/versprechen/versprechen.js`); was später daraus gezeigt wird, läuft über den Rechtefilter der V2 (`src/modules/v2/anschluss/sicht.js`). Geschäftsführung und Disposition: die fünf Fragen und die vier Zustände; Mitarbeiter: nichts.
 
 **Clé** : `read_from["concept:v2_versprechen_1219"]` = "an" (AUS par défaut), client seulement. Lue par `src/modules/v2/versprechen/schalter.js` (`v2VersprechenAn`). **Empfehlung: an** (après la pose, par la COORDINATION 1 : sans appelant, l'allumer ne change rien à l'écran ; elle autorise un futur appelant).
-Rückweg : clé absente ou ≠ "an" → personne n'appelle le moteur ; aucun fichier de `src` ne l'importe (banc `src/modules/v2/versprechen/__tests__/versprechen-1219.test.js`, « AUS = l'app identique à l'octet »). Aucune donnée, aucun stockage, aucune migration.
+**Rückweg** : clé absente ou ≠ "an" → personne n'appelle le moteur ; aucun fichier de `src` ne l'importe (banc `src/modules/v2/versprechen/__tests__/versprechen-1219.test.js`, « AUS = l'app identique à l'octet »). Aucune donnée, aucun stockage, aucune migration.
 
 **Ce que fait la clé** (lot C2-AUDIT-00-01, rapport `docs/plan-1217/audit/AUDIT-00-01.md`) :
 - **concept 1.1 · cinq questions** (`fuenfFragen`) : les cinq questions du premier écran dans l'ordre du concept (sicherstellen, zusammen halten, scheitern lassen, Optionen, wirklich passiert), chacune avec la réponse d'un moteur V2 existant ou « nicht gelesen ».

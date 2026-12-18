@@ -60,6 +60,14 @@ export function quellenStand(verdikte = [], kopfQuellen = {}) {
   });
 }
 
+/** C2-RELECTURE-ECRANS : les champs de l'état que la Lage lit (anschluss/appStand.js FELDER) — leur heure de LECTURE. */
+export const LAGE_FELDER = Object.freeze(["weeks", "sd", "verf", "antraege", "qualis", "week"]);
+/** L'heure de lecture (minute epoch) de la source de la Lage : la PLUS ANCIENNE des références reçues ; rien → null. */
+export function lageGelesenAm(zeiten = {}) {
+  const m = LAGE_FELDER.map((k) => (zeiten || {})[k]).filter((x) => Number.isFinite(x));
+  return m.length ? Math.min(...m) : null;
+}
+
 const zahlAus = (t) => { const n = Number(String(t || "").replace(/[^\d,.-]/g, "").replace(",", ".")); return Number.isFinite(n) && /\d/.test(String(t || "")) ? n : null; };
 
 /**
@@ -71,6 +79,9 @@ const zahlAus = (t) => { const n = Number(String(t || "").replace(/[^\d,.-]/g, "
 export function tafelBild(quelle = {}, { luecke = false } = {}) {
   const verdikte = Array.isArray(quelle.verdikte) ? quelle.verdikte : [];
   const jetzt = Number.isFinite(quelle.jetzt) ? quelle.jetzt : null;
+  // C2-RELECTURE-ECRANS : l'heure de LECTURE de la source (réel : appStandZeiten), pas l'horloge de l'écran — sinon une
+  // valeur lue il y a 2 Std. reste « aktuell ». Copie : son instant fixe. Réel sans heure de lecture : « nicht gelesen ».
+  const gelesenAm = Number.isFinite(quelle.gelesenAm) ? quelle.gelesenAm : quelle.kopie ? jetzt : null;
   const eingabe = tafelEingabe(verdikte);
   const t = kennzahlenTafel(eingabe, jetzt);
   if (luecke === true && eingabe.bedarf) {
@@ -90,7 +101,7 @@ export function tafelBild(quelle = {}, { luecke = false } = {}) {
       quelle: gelesen.join(", ") || null, stand, umfang,
       motiv: z.zustand === "nicht_gelesen" ? "Quelle nicht gelesen" : z.zustand === "ohne_bezug" ? "ohne Bezug" : "kein Wert berechenbar",
       verantwortlich: STANDARD_UNBEKANNT.verantwortlich, naechstePruefung: STANDARD_UNBEKANNT.naechstePruefung,
-    }, { gelesenAm: gemessen && stand ? jetzt : null }, jetzt);
+    }, { gelesenAm: gemessen && stand ? gelesenAm : null }, jetzt);
     return { key: z.key, name: z.name, text: qualifizierenText(q), frische: q.frische, frischeText: q.frischeText, traegt: q.traegtEntscheidung, grund: q.grund, art: q.art };
   });
   const tragfaehig = gemeinsamTragfaehig(achsen.map((a, i) => ({ name: a.name, q: { traegtEntscheidung: a.traegt, grund: a.grund, frischeText: achsen[i].frischeText } })));

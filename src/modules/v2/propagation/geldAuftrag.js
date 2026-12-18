@@ -21,6 +21,7 @@
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { ereignisNormalisieren } from "./ereignisse.js";
 import { GELD_PROFILE, aggregat } from "./sichtbarkeit.js";
+import { berlinMinuten } from "../kern/zeit.js";
 
 export const V2_EVENTS_FACTURES_SCHALTER = "concept:v2_events_factures_1219";
 export const eventsFacturesAn = () => { try { return schalterAn(V2_EVENTS_FACTURES_SCHALTER) === true; } catch { return false; } };
@@ -37,7 +38,13 @@ export const NACHTRAG_AENDERUNG = Object.freeze({
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 /** Minutes epoch d'un timestamptz ou d'une date ISO ; null si illisible (jamais inventé). */
-export const minuten = (v) => { const t = Date.parse(txt(v)); return Number.isFinite(t) ? Math.floor(t / 60000) : null; };
+//  C2-RELECTURE : une heure SANS fuseau est une heure de Berlin (règle du kern), jamais celle du processus.
+const OHNE_ZONE = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})(:\d{2}(\.\d+)?)?$/;
+export const minuten = (v) => {
+  const m = OHNE_ZONE.exec(txt(v));
+  if (m) { try { return berlinMinuten(m[1], m[2]); } catch { return null; } }
+  const t = Date.parse(txt(v)); return Number.isFinite(t) ? Math.floor(t / 60000) : null;
+};
 
 /**
  * Les événements « Rechnung » (concept : facture absente ou corrigée). Sans montant, sans client.
@@ -112,7 +119,7 @@ export function fuerLeser(ereignisse = [], profil) {
 
 /** La somme des factures lues : profils Geld et ≥ 3 factures, sinon « nicht freigegeben » (aggregat, R32). Storno exclu. */
 export const rechnungSumme = (rechnungen = [], profil) =>
-  aggregat((Array.isArray(rechnungen) ? rechnungen : []).filter((r) => r && r.storno !== true).map((r) => Number(r.betrag)).filter(Number.isFinite), txt(profil));
+  aggregat((Array.isArray(rechnungen) ? rechnungen : []).filter((r) => r && r.storno !== true && txt(r.betrag) !== "").map((r) => Number(r.betrag)).filter(Number.isFinite), txt(profil));   // C2-RELECTURE : montant absent ≠ 0 €
 
 /**
  * La lecture (SELECT seul) par le client Supabase donné. AUS : le client n'est JAMAIS touché → { aus: true }.

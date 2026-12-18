@@ -3,7 +3,7 @@
 **Profil** : kein Bildschirm — reine Motoren (`src/modules/v2/modell/verstehen.js`, `verbessern.js`); was später daraus gezeigt wird, läuft über den Rechtefilter der V2 (`src/modules/v2/anschluss/sicht.js`).
 
 **Clé** : `read_from["concept:v2_verstehen_1219"]` = "an" (AUS par défaut), client seulement. Lue par `src/modules/v2/modell/schalter1219.js` (`v2VerstehenAn`). **Empfehlung: an** (après la pose, par la COORDINATION 1 : sans appelant, l'allumer ne change rien à l'écran ; elle autorise un futur appelant).
-Rückweg : clé absente ou ≠ "an" → personne n'appelle les deux moteurs ; aucun fichier de `src` ne les importe (banc `src/modules/v2/modell/__tests__/verstehen-1219.test.js`, « AUS = l'app identique à l'octet »). Aucune donnée, aucun stockage, aucune migration.
+**Rückweg** : clé absente ou ≠ "an" → personne n'appelle les deux moteurs ; aucun fichier de `src` ne les importe (banc `src/modules/v2/modell/__tests__/verstehen-1219.test.js`, « AUS = l'app identique à l'octet »). Aucune donnée, aucun stockage, aucune migration.
 
 **Ce que fait la clé** (lot C2-CITATIONS 17b) :
 - **concept 3.1 · Comprendre** (`ursacheVerstehen`) : distingue cause avérée, dépendance et coïncidence. Réutilise sans le modifier

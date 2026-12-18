@@ -103,7 +103,6 @@ export function teamNachweis(eingabe = {}, { erlaubteBaustellen = null } = {}) {
     nachweiseAlle.push(m);
   }
   nachweiseAlle.sort((a, b) => b.defizit - a.defizit || a.zeitpunkt - b.zeitpunkt);
-  const untereSchranke = nachweiseAlle.reduce((n, m) => Math.max(n, m.defizit), 0);
 
   // Les droits du lecteur : seulement les engagements autorisés ; un témoin qui touche un site non autorisé est retiré.
   const frei = Array.isArray(erlaubteBaustellen) ? new Set(erlaubteBaustellen.map(String)) : null;
@@ -117,6 +116,8 @@ export function teamNachweis(eingabe = {}, { erlaubteBaustellen = null } = {}) {
       + `zulässig ${m.personen.length === 1 ? "ist nur 1 verschiedene Person" : `sind nur ${m.personen.length} verschiedene Personen`}`
       + `${m.personen.length ? ` (${m.personen.map(wer).join(", ")})` : ""}: mindestens ${plural(m.defizit, "Posten bleibt", "Posten bleiben")} offen.`,
   }));
+  // C2-RELECTURE : la borne ne compte que les témoins que le lecteur a le droit de voir (aucun manque d'un autre chantier)
+  const untereSchranke = nachweise.reduce((n, m) => Math.max(n, m.defizit), 0);
 
   // ① la sortie du contrôle (7.6, dernier paragraphe), sur les postes visibles.
   const gehalten = posten.filter((p) => p.fest).length;
