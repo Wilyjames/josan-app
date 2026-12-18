@@ -31,7 +31,7 @@ export function pontKarteGekommen(karte, laden = null) {
   if (hoerer) return null;
   if (gemerkt) { hoerer = gemerkt; return null; }   // déjà installé : l'oreille revient, rien n'est rechargé
   if (!laden && typeof window === "undefined") return null;
-  if (!installiert) installiert = (laden || (() => import("./pontLaden.js").then((m) => m.pontLaden())))();   // VITESSE 1218 : par le relais pontLaden.js (pont.js hors du démarrage)
+  if (!installiert) installiert = (laden || (() => import("./pont.js").then((m) => m.pontInstallieren())))();
   return Promise.resolve(installiert).catch(() => { installiert = null; });
 }
 /** Bancs : remise à zéro. */
