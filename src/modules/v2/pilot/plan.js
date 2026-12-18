@@ -96,6 +96,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_choix_1219", phase: "vergleich", sieht: LEITUNG, was: "Wahl im Vergleich" },
   { key: "concept:v2_ziel_rahmen_1219", phase: "vergleich", sieht: LEITUNG, was: "Ziel-Rahmen mit Beträgen" },
   { key: "concept:v2_ecran_steuerung_1218", phase: "vergleich", sieht: LEITUNG, was: "Zwilling-Steuerung: vier Wege" },
+  { key: "concept:v2_bestaetigung_verantwortlich_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Verantwortlicher je Zusage, „ohne Antwort“" },
   { key: "concept:v2_inverse_reel_1219", phase: "vergleich", sieht: LEITUNG, was: "Ziel suchen und Strategie mit dem echten Plan (angespannteste Nacht als Vorschlag)" },
   // Pilot auf Lesen — echte Daten, nur lesen, nur Leitung
   { key: "concept:v2_echte_daten_1217", phase: "pilot", sieht: LEITUNG, was: "Echte Daten lesen (in den Leitungs-Bildschirmen)" },
@@ -138,6 +139,9 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_zwilling_graphe_1219", phase: "vorbereitung", sieht: PLAN, was: "Karte und Abhängigkeiten als Graph" },
   { key: "concept:v2_zwilling_reel_1219", phase: "vorbereitung", sieht: PLAN, was: "Unternehmen und Karte auf dem echten Plan" },
   { key: "concept:v2_zwilling_suite_1218", phase: "vorbereitung", sieht: PLAN, was: "Szenarien und Steuerung auf den vier Modi" },
+  { key: "concept:v2_abwaegung_rang_1219", phase: "vorbereitung", sieht: Object.freeze(["chefin", "master", "einsatzleiter"]), was: "Eine Reihenfolge der Varianten (Abwägung und Rang)" },
+  { key: "concept:v2_audit_12_1219", phase: "vorbereitung", sieht: PLAN, was: "Propagation: Träger, Wiederholung, Abschluss je Signal" },
+  { key: "concept:v2_zwei_tabs_c2_1219", phase: "vorbereitung", sieht: PLAN, was: "Schutz gegen stilles Überschreiben zwischen zwei Tabs" },
   // Erweiterung — Selbstständigkeit je Bereich, mit Stopp und Überwachung
   { key: "concept:v2_ecran_selbst_1217", phase: "erweiterung", sieht: GF, was: "Selbstständigkeit je Bereich" },
   { key: "concept:v2_selbst_faelle_1217", phase: "erweiterung", sieht: GF, was: "Fälle je Bereich, Stopp" },

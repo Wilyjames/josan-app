@@ -54,7 +54,10 @@ describe("concept 8.1 · ① clé AUS = même sortie qu'avant", () => {
     expect(mitInverseEcht(el)).toBe(el);
   });
   it("hôtes : V2Vergleich.jsx inchangé ; StrategieGF.jsx garde son nombre de lignes (deux lignes complétées, aucune ajoutée)", () => {
-    expect(lies("src/modules/v2/ansicht/V2Vergleich.jsx")).toBe(basis("src/modules/v2/ansicht/V2Vergleich.jsx"));
+    // C2-INTEGRATION : audit-reste et montages complètent V2Vergleich avant la fusion d'inverse-reel → dans l'intégration, « inchangé » = identique
+    // à l'intégration juste avant inverse-reel (cd213afdae). Sur la branche inverse-reel seule : la base d'origine.
+    const imInt = (() => { try { execFileSync("git", ["merge-base", "--is-ancestor", "cd213afdae", "HEAD"], { cwd: WURZEL, stdio: "ignore" }); return true; } catch { return false; } })();
+    expect(lies("src/modules/v2/ansicht/V2Vergleich.jsx")).toBe(imInt ? execFileSync("git", ["show", "cd213afdae:src/modules/v2/ansicht/V2Vergleich.jsx"], { cwd: WURZEL, encoding: "utf8" }) : basis("src/modules/v2/ansicht/V2Vergleich.jsx"));
     const neu = lies("src/modules/v2/ansicht/inverse/StrategieGF.jsx").split("\n"), alt = basis("src/modules/v2/ansicht/inverse/StrategieGF.jsx").split("\n");
     expect(neu.length).toBe(alt.length);
     expect(neu.filter((l, i) => l !== alt[i]).length).toBe(3);
