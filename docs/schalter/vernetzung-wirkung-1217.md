@@ -110,7 +110,7 @@ Pas de nouvelle clé : chaque domaine reste sous sa clé `vernetzung:wirkung_<do
 ## V6.lohn — LOT 54 « Lohn reliée » (18.12.2026), clé `vernetzung:wirkung_lohn_1217` (AUS)
 
 Ordre de la Chefin : « tous les Abläufe reliés, paie comprise… quand on paramètre, ça doit fonctionner, même la paie ». Règle : aucun calcul de paie modifié.
-- **Client** : `src/lib/vernetzung/wirkung/paie.js` (72 Abläufe du domaine lohn, 177 gestes, un par pas du catalogue) et `lohnReprise.js` (35 exécuteurs qui appellent les portes EXISTANTES des écrans de la paie, chargées à la demande).
+- **Client** : `src/lib/vernetzung/wirkung/paie.js` (72 Abläufe du domaine lohn, 177 gestes, un par pas du catalogue) et `paieReprise.js` (35 exécuteurs qui appellent les portes EXISTANTES des écrans de la paie, chargées à la demande).
   - argent ou envoi (Freigabe, Abzug, Vorschuss, Sonderfall, AZK, Kondition, Monat schließen ou öffnen, Klärung, Büro-Stunden prüfen ou löschen) : **3, « nur nach Ja »**, jamais 4 sans Ja (34 gestes) ;
   - lecture et contrôle (Sperren der Freigabe prüfen) : **4** (1 geste) ;
   - porte qui prend un objet entier de l'écran (Kondition, Einstellung, Kalender, Export…) : **2**, Vorschlag (86 gestes) ;
