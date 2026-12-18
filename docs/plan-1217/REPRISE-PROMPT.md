@@ -55,6 +55,8 @@ Le reste du fichier (règles §1, outils §2, mode d'emploi des tests §2bis, in
 - Ligne vide après « :: » = fichier d'aide (harnisch.mjs, *.md, _*.js) OU fichier tué : vérifier lequel avant de conclure.
 - Une liste de pose doit TOUJOURS contenir vertretung-pglite (§2bis point 3) ; listes/tests-j.txt l'avait oubliée.
 - Pousser sur reprise/plan-1217 peut être refusé (des états de fenêtres arrivent) : `git fetch origin reprise/plan-1217 && git merge --no-edit FETCH_HEAD`, puis repousser. Jamais de force-push.
+- **ERREUR DU 17.12 CORRIGÉE LE 18.12 :** le contrôle `grep -v passed` laisse passer « n failed | m passed ». TOUJOURS contrôler avec `grep -E 'failed|:: *$'`. Conséquence : la pose j est partie en prod avec 1 rouge non vu (tagesbericht-erinnerung-buero-1217-pglite, 1/5) et des rouges hors de sa liste (jumeau-katalog-waisen-1217-pglite 4/5, jumeau-motor-ids-1217-pglite, motor-id-1217, hotfix-profil-1213-transversal-pglite) : la base prod est saine (1 376 lignes, prod = staging) ; correction confiée à V2 (branche c8-k7-trous-1217). Aussi rouge depuis avant la pose j : src/modules/dispoteam/__tests__/audit2-f2-kein-nacktes-lazy.test.jsx (1/6) → C24. sw-assets : 3 tests de la borne adaptés à 400 (3b4e648957), verts UTC+Berlin.
+- **Pose k en préparation :** reprise/pose-1217-k @ c3fb1f790a = pose j + sw-assets (3b4e648957) + K7 (f70ebe0e98, PAS ENCORE VERT) + LOT 52 + LOT 53 (552e829f28, contient b51 ; migration NOUVELLE 20261217202200, ne JAMAIS rejouer 202000 après 202200). Manque : P1. Clés à allumer : hotfix:signal_trous_1217, planspiel:pupitre_1217.
 - Les résultats de tests vivent dans le scratchpad et meurent avec la session : recopier le résumé (fichiers, n passed, sha) dans PLAN.md / ce fichier AVANT de dire « vert ».
 
 ### 00.4 OÙ EN EST LA V2 (vérifié dans le code de pose-1217-j et dans la base prod, 17.12 soir)
@@ -112,6 +114,13 @@ Référence : docs/v2-1216/COUVERTURE.md (chaque section du concept → un propr
 | C | session_016ocQJXmhffccMSMvcKJwi6 | reprise/c24-garde-f-1217 | C24 suite complète depuis 0 ; puis C26 vérification de couverture V2 (docs/plan-1217/C26-couverture-v2.md) |
 | P | session_016ocQJbcY8Busuxhj93vzqZ | reprise/p1-pupitre-1217 | finir P1 (purge v1 hôte, banc), puis P2, P3 |
 
+| V2-SELBST | session_016ocQJZ6TZzFfqxxtqqzf8L | reprise/v2-ecrans-1217 → reprise/v2-selbst-1217 | écran Selbstständigkeit + Stopp par domaine (GF seule), src/modules/v2/ansicht/selbst/** |
+| V2-RACCORD | session_016ocQJZAfZzfrqrDHY3B5dx | reprise/v2-ecrans-1217 → reprise/v2-raccord-1217 | §16.7 raccordements réels, §16.8 recalcul, §4.4 registre de livraison, src/modules/v2/anschluss/** |
+| V2-RECETTE | session_016ocQJarDNJwT9T71E5Qs6N | reprise/sw-assets-1217 → reprise/v2-recette-1217 | grille de recette R01–R60 (§18), 26 cas à rejouer, R34 |
+| ROUGES | session_016ocQJaZeiNVPxK57X79wLu | reprise/pose-1217-k → reprise/rouges-1218 | corriger les 6 rouges hérités de la pose j (motor-id-1217, jumeau-motor-ids, katalog-waisen, erinnerung-buero, hotfix-profil-1213, audit2-f2) ; deltas si la base doit changer ; la pose k attend ce lot |
+
+ORDRE DE LA CHEFIN (18.12, ~14:45) : « Tu n'as pas besoin de t'arrêter à 4 fenêtres. Tu peux lancer 10 fenêtres. » → MAXIMUM 10 FENÊTRES (remplace « 3 à 4 au maximum » du §0). 7 en cours ; les suivantes d'après le rapport C26 (trous du concept).
+
 Elles rendent compte à la coordination session_016ocQJatBBaZirdExaWcnyL par send_message (« <X> LOT n PRÊT <branche> <sha> »). Si la coordination change de session : leur écrire le nouvel id. Les anciennes sessions 01XpNVG… sont mortes.
 Prochaine étape coordination : pose k dès K7 + P1 (+ LOT 52/53) prêts, avec sw-assets-1217 (§00.7 point 3).
 
@@ -140,7 +149,7 @@ Prochaine étape coordination : pose k dès K7 + P1 (+ LOT 52/53) prêts, avec s
   - poser en staging puis en prod ;
   - allumer les clés ;
   - tenir `docs/plan-1217/PLAN.md` à jour.
-- **3 à 4 fenêtres (sessions cloud) au MAXIMUM.**
+- **10 fenêtres (sessions cloud) au MAXIMUM** (ordre de la Chefin du 18.12 ; avant : 3 à 4).
   - Elles n'ont PAS le droit de lancer des agents ou sous-agents. Toi non plus : pas d'Agent, pas de Workflow.
   - Quand une fenêtre finit, donne-lui le lot suivant.
 - **Jamais fermer (archiver) une fenêtre qui a du travail non poussé.** Vérifie que `git ls-remote` = le sha local.
