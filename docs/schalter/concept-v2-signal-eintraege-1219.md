@@ -3,7 +3,7 @@
 **Profil** : kein Bildschirm — reine Daten für die Signale (SIGNALE verteilt). Empfänger: Einsatzleitung, Teamleitung, Statistik; die Geschäftsführung erst auf der 3. Stufe; Lohn nie.
 
 **Clé** : `read_from["concept:v2_signal_eintraege_1219"]` = "an" (AUS par défaut), client seulement.
-Rückweg : clé absente ou ≠ "an" → `v2SignalEintraege` et `v2SignalEintrag` (`src/modules/v2/propagation/signalEintraege.js`) rendent `null` ; aucun écran n'importe ce fichier, `propagation/index.js` n'est pas touché : l'app est identique à l'octet. Aucune donnée, aucun stockage, aucune migration. Retrait complet : supprimer `signalEintraege.js` et son banc.
+**Rückweg** : clé absente ou ≠ "an" → `v2SignalEintraege` et `v2SignalEintrag` (`src/modules/v2/propagation/signalEintraege.js`) rendent `null` ; aucun écran n'importe ce fichier, `propagation/index.js` n'est pas touché : l'app est identique à l'octet. Aucune donnée, aucun stockage, aucune migration. Retrait complet : supprimer `signalEintraege.js` et son banc.
 
 **Empfehlung: an** (ordre du Chef du 18.12, 21:20 : tout est eingestellt, la COORDINATION 1 l'allume après la pose et l'import dans `signalPlan.js`).
 

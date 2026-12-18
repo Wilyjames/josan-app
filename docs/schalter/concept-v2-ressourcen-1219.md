@@ -49,8 +49,9 @@ Angebote. Aucun montant, aucun motif d'absence, aucune ville.
 
 ## Rückweg
 
-Clé absente ou ≠ « an » → la porte rend `null`. Aucune donnée écrite, rien à défaire. Retrait complet : supprimer
+**Rückweg** : Clé absente ou ≠ « an » → la porte rend `null`. Aucune donnée écrite, rien à défaire. Retrait complet : supprimer
 `kalender.js`, `nachweisDokument.js`, `kalenderTor.js`, `src/modules/v2/ansicht/ressourcen/` et le banc, puis rendre à la ligne du retour de `V2Krise.jsx` sa forme d'avant (`return datenWahl(…).daten;`) et retirer l'import ajouté en fin de la ligne 13.
+L'écran n'est ni rendu ni chargé : app identique à l'octet. En base : aucune migration, rien ne reste.
 
 ## Preuves
 

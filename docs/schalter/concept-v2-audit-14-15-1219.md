@@ -6,10 +6,11 @@
 
 **Empfehlung: an** (ordre du Chef du 18.12 « tout eingestellt ») — aucune donnée, aucun stockage, aucune migration, aucun geste.
 
-Rückweg : clé absente, illisible ou ≠ "an" → `varianteNeuRechnen` rend `{ ok: false }` avec le dossier intact, `konfliktMitAlternative`
+**Rückweg** : clé absente, illisible ou ≠ "an" → `varianteNeuRechnen` rend `{ ok: false }` avec le dossier intact, `konfliktMitAlternative`
 rend `{ aktiv: false }`, `mitRahmen` rend la même réponse (même objet). Aucun `index.js` ne ré-exporte les ajouts ; aucun
 moteur aktiviert (dossier, ausfuehrung) n'est modifié. App identique à l'octet. Banc :
 `src/modules/v2/dossier/__tests__/audit-14-15-1219.test.js`.
+En base : rien n'est écrit, aucune migration ni table — après l'arrêt de la clé, rien ne reste et rien n'est à défaire.
 
 **Ce que fait la clé** (audit profond §14/§15, lot F26 du compte 2 ; rapport `docs/plan-1217/audit/AUDIT-14-15.md`) :
 - 14.2 — une variante recalculée devient une nouvelle version chaînée à la dernière ; le résultat historique n'est jamais réécrit

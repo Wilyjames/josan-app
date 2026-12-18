@@ -3,7 +3,7 @@
 **Profil** : Zwilling-Steuerung (`zwilling_regler`) › Vergleich — dieselben Profile wie der Vergleich (Seite über `zwilling_regler_garde`). Keine eigene Profilregel.
 
 **Clé** : `read_from["concept:v2_ecran_choix_1219"]` = "an" (AUS par défaut), client seulement. **Empfehlung: an** (après la pose, par la COORDINATION 1 ; elle n'a d'effet que si `concept:v2_ecran_vergleich_1217` est aussi « an »).
-Rückweg : clé absente, illisible ou ≠ "an" → `mitChoix` rend l'élément de l'hôte V2Vergleich tel quel (même objet), rien n'est calculé ;
+**Rückweg** : clé absente, illisible ou ≠ "an" → `mitChoix` rend l'élément de l'hôte V2Vergleich tel quel (même objet), rien n'est calculé ;
 l'app est identique à l'octet (banc `src/modules/v2/ansicht/choix/__tests__/ecran-choix-1219.test.jsx`). Aucune donnée, aucun stockage, aucune migration.
 
 **Ce que fait la clé** (lot C2-ECRAN-CHOIX, n° 26, concept V2 7.5 et 8.2) : sous le Vergleich (et sous la Strategie de

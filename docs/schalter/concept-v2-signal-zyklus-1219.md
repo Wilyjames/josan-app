@@ -26,5 +26,6 @@ passer les marques lues par `markenAusSpuren(marken, dossiers, spuren)` avant `s
 par la porte existante (vers l'avant).
 
 **Rückweg** : clé absente ou ≠ "an" → personne n'importe `zyklus.js` ; « Meine Signale » identique à l'octet.
+En base : ce fichier n'écrit rien et n'ajoute aucune migration ; les marques déjà présentes dans `v2_signal_marken` (posées à la main, R4, ou dérivées si le BESOIN COMPTE 1 ci-dessus est posé) restent telles quelles.
 
 **Banc** : `src/modules/v2/propagation/__tests__/zyklus-1219.test.js` (UTC + Europe/Berlin).

@@ -34,5 +34,6 @@ n'est raccordée (BESOIN COMPTE 1 : lecteur réel des faits et des prévisions e
 
 **Rückweg** : une des clés absente ou ≠ "an" → `v2ZeitDazu` rend l'élément de l'hôte tel quel (aucun nœud, aucun calcul),
 prouvé par le banc.
+App identique à l'octet. En base : rien n'est écrit, aucune migration ni table — après l'arrêt de la clé, rien ne reste et rien n'est à défaire.
 
 **Banc** : `src/modules/v2/ansicht/zeit/__tests__/ecran-zeit-1219.test.jsx` (UTC + Europe/Berlin).

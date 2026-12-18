@@ -28,5 +28,6 @@ aktiviert) sans le modifier.
 
 **Rückweg** : clé absente ou ≠ "an" → rien ne change ; aucun fichier de l'app n'importe `audit13.js`, `zeit/index.js` est
 inchangé (prouvé par le banc).
+En base : rien n'est écrit, aucune migration ni table — après l'arrêt de la clé, rien ne reste et rien n'est à défaire.
 
 **Banc** : `src/modules/v2/zeit/__tests__/zeit-audit13-1219.test.js` (UTC + Europe/Berlin).

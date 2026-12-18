@@ -30,9 +30,11 @@ dans `zeit/zahlen.js`).
 Aucun signal créé : aucune entrée à ajouter dans `signale1216/signalPlan.js`.
 
 ## Rückweg
-Clé absente ou ≠ "an" → `wahrheit06.js` n'est pas appelé (seul `tafelWelt.js` l'importe, et n'appelle `bedarfsDeckungLuecke` que si
+
+**Rückweg** : Clé absente ou ≠ "an" → `wahrheit06.js` n'est pas appelé (seul `tafelWelt.js` l'importe, et n'appelle `bedarfsDeckungLuecke` que si
 `luecke === true`) : V2Tafel identique à l'octet, prouvé par banc.
 Les moteurs `zeit/zahlen.js` (aktiviert) et `modell/messung.js` ne sont pas modifiés : même sortie qu'avant.
+En base : rien n'est écrit, aucune migration ni table — après l'arrêt de la clé, rien ne reste et rien n'est à défaire.
 
 **Banc** : `src/modules/v2/modell/__tests__/audit06-1219.test.js` (concept 6.2, 6.3, 6.4, 6.6 ; V2Tafel clé AUS / AN ; pureté).
 Aucune migration. Rien n'est écrit, envoyé ni affecté. Paie : rien lu.
