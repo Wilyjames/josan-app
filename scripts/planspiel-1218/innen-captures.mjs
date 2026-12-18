@@ -22,7 +22,7 @@ for (const [d, thema] of LAEUFE) {
   const nacht = thema === "nacht";
   const body = renderToStaticMarkup(h(InnenAnsicht, { innen: DOMAENEN[d](), pfad: PFADE[d], thema: nacht ? undefined : thema, nacht, onZiel: () => {}, onZurueck: () => {} }));
   const f = path.join(htmlDir, `${d}-${thema}.html`);
-  fs.writeFileSync(f, `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${d}</title><style>html,body{margin:0}${nacht ? "body{background:radial-gradient(circle at 30% 10%,#13283A,#08121B 60%)}" : ""}</style></head><body>${body}</body></html>`);
+  fs.writeFileSync(f, `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${d}</title><style>html,body{margin:0;min-height:100%}body{background:${nacht ? "radial-gradient(circle at 30% 10%,#13283A,#08121B 60%)" : thema === "dunkel" ? "#090E14" : "#F6F4EE"}}</style></head><body>${body}</body></html>`);
   seiten.push([d, thema, f]);
 }
 await vite.close();

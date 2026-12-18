@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
-import InnenAnsicht, { INNEN_ANSICHT_SCHALTER, wertText, kwText, datumText, zielName, KARTEN_MAX, OFFEN_MAX } from "../InnenAnsicht.jsx";
+import InnenAnsicht, { ART_TEXT, WERT_TEXT, label, INNEN_ANSICHT_SCHALTER, wertText, kwText, datumText, zielName, KARTEN_MAX, OFFEN_MAX } from "../InnenAnsicht.jsx";
 import { innenCss, JETONS } from "../stil.js";
 import { regelUi, regelPaie } from "../../../../__tests__/planspiel-1215-garde/_regeln.js";
 import { DOMAENEN, PFADE } from "./_daten.js";
@@ -55,6 +55,29 @@ describe("Vue d'un intérieur", () => {
       for (const v of ["4444.44", "4.444,44", "33,33", "222,22", "Krankheit", "Familienfeier", "Auto kaputt", "Schnitt Hand", "fs_anna.pdf", "Geheim GmbH"]) expect(s, `${d} : ${v}`).not.toContain(v);
     });
   }
+  it("libellés : chaque sorte et chaque champ des 15 domaines a son libellé allemand (majuscule) ; aucun avertissement React", () => {
+    const fehlt = [], fehler = vi.spyOn(console, "error").mockImplementation(() => {});
+    for (const [d, f] of Object.entries({ ...DOMAENEN, ...DEMO })) {
+      const r = f();
+      for (const o of Array.isArray(r.objekte) ? r.objekte : []) {
+        if (o.art && !ART_TEXT[o.art]) fehlt.push(`${d} art ${o.art}`);
+        for (const k of Object.keys(o.werte || {})) if (!WERT_TEXT[k]) fehlt.push(`${d} wert ${k}`);
+      }
+      html(r, { pfad: (PFADE[d] || DEMO_PFADE[d]), onZiel: () => {}, onZurueck: () => {} });
+    }
+    expect(fehlt).toEqual([]);
+    for (const t of [...Object.values(ART_TEXT), ...Object.values(WERT_TEXT)]) expect(t[0], t).toBe(t[0].toUpperCase());
+    expect(fehler.mock.calls.map((c) => String(c[0]).slice(0, 160) + " " + String(c[1] || "").slice(0, 80) + " " + String(c[2] || "").slice(0, 80))).toEqual([]);
+    fehler.mockRestore();
+    expect(label(WERT_TEXT, "offenInKw")).toBe("Offen in der KW");
+    expect(label({}, "neueSache")).toBe("Neue sache");
+  });
+  it("vu par un Mitarbeiter : « Du », aucun autre nom (captures fuhrpark-ma, profil-ma)", () => {
+    for (const s of [html(DOMAENEN["fuhrpark-ma"](), { pfad: PFADE["fuhrpark-ma"] }), html(DEMO["profil-ma"](), { pfad: DEMO_PFADE["profil-ma"] })]) {
+      expect(s).not.toMatch(/Anna Muster|Bert Beispiel|Erika|Max Probe|Ola Test/);
+    }
+    expect(html(DOMAENEN["fuhrpark-ma"]())).toContain(">Du");
+  });
   it("noms : seulement par innen.namen ; un Mitarbeiter ne voit que « Du »", () => {
     const buero = html(DOMAENEN.fuhrpark());
     expect(buero).toContain("Erika Muster");
@@ -92,6 +115,16 @@ describe("Vue d'un intérieur", () => {
     for (const b of baum.filter((e) => e.type === "button" && e.props.className === "pi-link")) b.props.onClick();
     expect(onZiel).toHaveBeenCalledWith(`innen:${o.innen}`);
   });
+  it("Zurück toujours là : onZurueck, sinon l'étape précédente du fil, sinon inerte", () => {
+    const onZiel = vi.fn();
+    const baum = entfalten(InnenAnsicht({ innen: DOMAENEN.signale(), pfad: PFADE.signale, onZiel }));
+    const z = baum.find((e) => e.type === "button" && e.props.className === "pi-knopf");
+    z.props.onClick();
+    expect(onZiel).toHaveBeenCalledWith(PFADE.signale[PFADE.signale.length - 2].ziel);
+    const s = html(DOMAENEN.signale());
+    expect(s).toContain("Zurück");
+    expect(s).toMatch(/disabled="" aria-disabled="true"/);
+  });
   it("sans droit : « Kein Recht », aucun contenu ; sans onZiel : liens inertes", () => {
     const s = html({ domaene: "fuhrpark", verweigert: true }, { pfad: PFADE.fuhrpark });
     expect(s).toContain("Kein Recht auf dieses Innere.");
@@ -103,9 +136,9 @@ describe("Vue d'un intérieur", () => {
     expect(wertText("betrag", null)).toBe("nicht gemessen");
     expect(wertText("betrag", "nicht gelesen")).toBe("nicht gelesen");
     expect(wertText("beitrag", 1234.5)).toBe("1.234,50 €");
-    expect(wertText("km", 120)).toBe("120 km");
+    expect(wertText("km", 120)).toBe("120");
     expect(wertText("stunden", 7.5)).toBe("7,5 Std.");
-    expect(wertText("fahrten", { anzahl: 3, km: 120, betrag: 36 })).toBe("Anzahl 3 · km 120 km · Betrag 36,00 €");
+    expect(wertText("fahrten", { anzahl: 3, km: 120, betrag: 36 })).toBe("Anzahl 3 · Kilometer 120 · Betrag 36,00 €");
     expect(datumText("2026-12-05")).toBe("05.12.2026");
     expect(kwText("2026-W51")).toBe("KW 51 · 2026");
     expect(kwText("nicht gelesen")).toBe("nicht gelesen");
