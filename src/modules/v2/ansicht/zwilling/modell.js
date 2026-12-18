@@ -73,6 +73,25 @@ export const FRAGEN = Object.freeze([
   Object.freeze({ id: "strategie", frage: "Lohnt sich in 30 oder 90 Tagen Einstellen, Schulen oder Mieten?", art: "offen", kern: "ziel/strategie.js · strategieVergleich" }),
 ]);
 
+/** Les questions de l'entrée unique. `suite` (clé concept:v2_zwilling_suite_1218) : + Belastungsprobe et 16:40 (écrans de la
+ *  crise complète, V2-TERRAIN), et « Ziel suchen » calculé ici ; sinon la liste D-2, la même. */
+export function fragenListe(suite = false) {
+  if (!suite) return FRAGEN;
+  const out = [];
+  for (const f of FRAGEN) {
+    if (f.id === "ziel") out.push({ ...f, art: "hier", kern: undefined });
+    else out.push(f);
+    if (f.id === "krise") {
+      out.push({ id: "belastung", frage: "Was wäre, wenn noch etwas ausfällt?", art: "krise-teil" });
+      out.push({ id: "1640", frage: "Um 16:40 hat sich die Lage geändert: was jetzt?", art: "krise-teil" });
+    }
+  }
+  return out;
+}
+
+/** Le lien Ergebniskontrolle : actif seulement si la suite ET l'écran V2 (concept:v2_ergebnis_1218) sont allumés. */
+export const ergebnisLink = (link, { suite = false, ergebnis = false } = {}) => (link ? { ...link, verfuegbar: !!(suite && ergebnis) } : null);
+
 export const NEU_VORLAGE = Object.freeze({ engagementId: "N", baustelle: "C", tage: 1,
   posten: Object.freeze([Object.freeze({ funktion: "R", anzahl: 1, pflicht: true }), Object.freeze({ funktion: "SI", anzahl: 1, pflicht: true })]) });
 export const NEU_FENSTER = Object.freeze({ von: "2026-12-15", bis: "2026-12-18", uhrVon: "22:00", uhrBis: "06:00" });

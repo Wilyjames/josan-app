@@ -16,9 +16,16 @@ import { V2Krise } from "../V2Krise.jsx";
 import { V2Vergleich } from "../V2Vergleich.jsx";
 import { v2KriseAn, v2VergleichAn } from "../schalter.js";
 import { verlaufAkteur } from "../../../../lib/akteurKarte.js";
-import { v2SteuerungAn, v2SzenarienAn, v2ModiAn } from "./schalter.js";
+import { v2SteuerungAn, v2SzenarienAn, v2ModiAn, v2ZwillingSuiteAn } from "./schalter.js";
+import { kriseVollAn } from "../krise/schalter.js";
+import { Krise1640 } from "../krise/Krise1640.jsx";
+import { KriseBelastung } from "../krise/KriseBelastung.jsx";
+import { V2K_CSS } from "../krise/stil.js";
+import { V2ErgebnisTor } from "../ergebnis/ergebnisHost.jsx";
+import { v2ErgebnisAn, ERGEBNIS_ANKER } from "../ergebnis/schalter.js";
+import { zielBild, HEBEL_WAHL, OBERGRENZEN } from "./zielUebung.js";
 import { V2Z_CSS } from "./stil.js";
-import { steuerungWahl, zielVergleich, FRAGEN, OFFEN_SATZ, neueBaustelleBild, MODI, unternehmenBild, seitBesuch, besuchSchluessel, karteListe,
+import { steuerungWahl, zielVergleich, fragenListe, ergebnisLink, OFFEN_SATZ, neueBaustelleBild, MODI, unternehmenBild, seitBesuch, besuchSchluessel, karteListe,
   UEBUNG_SATZ, ERFUNDEN_SATZ, NICHT_GEMESSEN } from "./modell.js";
 
 const Stil = () => <><V2Stil /><style>{V2Z_CSS}</style></>;
@@ -54,8 +61,11 @@ function ZielVier() {
 }
 
 // ---------------------------------------------------------------- Zwilling-Steuerung : 4 choix
-function SteuerungInhalt({ tabs, zuTab }) {
+function SteuerungInhalt({ tabs, zuTab, onGehZu }) {
   const wahl = useMemo(() => steuerungWahl(tabs), [tabs]);
+  const suite = v2ZwillingSuiteAn();
+  const [ergebnis, setErgebnis] = useState(false);
+  const linkVon = (w) => (suite ? ergebnisLink(w.link, { suite, ergebnis: v2ErgebnisAn() }) : w.link);
   return (
     <section className="v2e" aria-label={tt("Zwilling-Steuerung")} data-anker="v2.steuerung">
       <Stil />
@@ -73,20 +83,23 @@ function SteuerungInhalt({ tabs, zuTab }) {
             {w.ziele.length
               ? <div className="v2e-reihe">{w.ziele.map((x) => <button key={x.tab} type="button" className="v2e-knopf" data-klein="" data-geste={`v2-steuerung-${x.tab}`} disabled={typeof zuTab !== "function"} onClick={() => zuTab(x.tab)}>{tt(x.label)}</button>)}</div>
               : <p className="v2e-leise">{tt("Kein Reiter dafür eingeschaltet.")}</p>}
-            {w.link ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" data-ziel-anker={w.link.anker} disabled={!w.link.verfuegbar}>{tt(w.link.label)}</button>{w.link.verfuegbar ? null : <span className="v2e-leise" data-nicht-verfuegbar="">{tt("noch nicht verfügbar")}</span>}</div> : null}
+            {w.link ? (() => { const l = linkVon(w); return <div className="v2e-reihe">{l.verfuegbar
+              ? <button type="button" className="v2e-knopf" data-klein="" data-ziel-anker={l.anker} data-geste="v2-steuerung-ergebnis" aria-expanded={ergebnis} onClick={() => setErgebnis(!ergebnis)}>{tt(l.label)}</button>
+              : <button type="button" className="v2e-knopf" data-klein="" data-ziel-anker={l.anker} disabled={!l.verfuegbar}>{tt(l.label)}</button>}{l.verfuegbar ? null : <span className="v2e-leise" data-nicht-verfuegbar="">{tt("noch nicht verfügbar")}</span>}</div>; })() : null}
             {w.hinweis ? <p className="v2e-leise">{tt(w.hinweis)}</p> : null}
           </div>
         ))}
       </div>
+      {suite && ergebnis ? <div data-steuerung-ergebnis={ERGEBNIS_ANKER}><V2ErgebnisTor onGehZu={onGehZu || undefined} /></div> : null}
       <ZielVier />
     </section>
   );
 }
 
-/** `tabs` : [[clé, libellé], …] de l'hôte ; `zuTab(clé)` : ouvre l'onglet. */
-export function V2Steuerung({ tabs = [], zuTab = null }) {
+/** `tabs` : [[clé, libellé], …] de l'hôte ; `zuTab(clé)` : ouvre l'onglet ; `onGehZu` : la navigation de l'app (facultative). */
+export function V2Steuerung({ tabs = [], zuTab = null, onGehZu = null }) {
   if (!v2SteuerungAn()) return null;
-  return <SteuerungInhalt tabs={tabs} zuTab={zuTab} />;
+  return <SteuerungInhalt tabs={tabs} zuTab={zuTab} onGehZu={onGehZu} />;
 }
 
 // ---------------------------------------------------------------- Szenarien
@@ -107,6 +120,41 @@ function NeueBaustelle() {
   );
 }
 
+// ---------------------------------------------------------------- Ziel suchen (suite) : le jumeau inversé sur l'exercice
+function ZielSuchen() {
+  const [hebel, setHebel] = useState(() => HEBEL_WAHL.map((h) => h.id));
+  const [grenze, setGrenze] = useState(null);
+  const b = useMemo(() => zielBild({ hebel, obergrenze: grenze }), [hebel, grenze]);
+  const umschalten = (id) => setHebel(hebel.includes(id) ? hebel.filter((x) => x !== id) : [...hebel, id]);
+  return (
+    <div className="v2e-karte" data-anker="v2.szenarien.ziel">
+      <h3>{tt("Ziel: A und B halten, C dazu")}</h3>
+      <p className="v2e-leise">{tt("Was darf eingesetzt werden?")}</p>
+      <div className="v2e-wahl" role="group" aria-label={tt("Hebel")}>
+        {HEBEL_WAHL.map((h) => <button key={h.id} type="button" aria-pressed={hebel.includes(h.id)} data-hebel={h.id} onClick={() => umschalten(h.id)}>{tt(h.label)}</button>)}
+      </div>
+      <p className="v2e-leise">{tt("Bis zu welchem Betrag darfst du ohne neue Freigabe entscheiden?")}</p>
+      <div className="v2e-wahl" role="group" aria-label={tt("Kostengrenze")}>
+        {OBERGRENZEN.map((g) => <button key={String(g)} type="button" aria-pressed={grenze === g} data-grenze={g == null ? "keine" : g} onClick={() => setGrenze(g)}>{g == null ? tt("keine") : `${g} €`}</button>)}
+      </div>
+      <p data-ziel-satz=""><b>{tt(b.satz)}</b></p>
+      {b.varianten.map((v) => (
+        <div key={v.key} className="v2z-feld" data-variante={v.key}>
+          <div className="v2z-zeile"><span><b>{tt(v.titel)}</b> · {tt("deckt")} {v.deckt.join(", ")}</span><Chip z={v.zustand} /></div>
+          <p>{v.stunden} · {tt(v.bedingung)}</p>
+          <p><b>{v.kosten}</b>{v.mehr ? ` · ${tt(v.mehr)}` : ""}</p>
+          <p className="v2e-leise">{tt(v.mandat)}</p>
+          {v.haengtAn.length ? <p className="v2e-leise">{tt("hängt an")} {v.haengtAn.join(", ")}</p> : null}
+          {v.widersteht.length ? <p className="v2e-leise">{tt("hält auch, wenn")}: {v.widersteht.join(", ")}</p> : null}
+        </div>
+      ))}
+      {b.annahmen.map((a) => <p key={a} className="v2e-leise" data-annahme="">{tt(a)}</p>)}
+      {b.hinweise.map((h) => <p key={h} className="v2e-leise" data-hinweis="">{tt(h)}</p>)}
+      <p className="v2e-leise">{tt(b.preisquelle)}</p>
+    </div>
+  );
+}
+
 function Antwort({ f, zuTab, hier }) {
   if (f.id === "krise") {
     if (!v2KriseAn()) return <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>;
@@ -117,12 +165,18 @@ function Antwort({ f, zuTab, hier }) {
     return v2VergleichAn() ? <V2Vergleich /> : <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>;
   }
   if (f.id === "neu") return <NeueBaustelle />;
+  if (f.art === "krise-teil") {
+    if (!kriseVollAn()) return <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>;
+    return f.id === "belastung" ? <><style>{V2K_CSS}</style><KriseBelastung /></> : <Krise1640 />;
+  }
+  if (f.id === "ziel" && f.art === "hier") return <ZielSuchen />;
   return <div className="v2e-karte" data-offen={f.id}><p className="v2e-leise">{tt(OFFEN_SATZ)}</p><p className="v2e-id">{f.kern}</p></div>;
 }
 
 function SzenarienInhalt({ zuTab = null, hier = false }) {
   const [wahl, setWahl] = useState(null);
-  const f = FRAGEN.find((x) => x.id === wahl) || null;
+  const fragen = fragenListe(v2ZwillingSuiteAn());
+  const f = fragen.find((x) => x.id === wahl) || null;
   return (
     <section className="v2e" aria-label={tt("Szenarien")} data-anker="v2.szenarien">
       <Stil />
@@ -132,7 +186,7 @@ function SzenarienInhalt({ zuTab = null, hier = false }) {
         <h2>{tt("Was willst du wissen?")}</h2>
         <UebungBand />
         <div className="v2z-fragen" role="group" aria-label={tt("Fragen")}>
-          {FRAGEN.map((x) => <button key={x.id} type="button" aria-pressed={wahl === x.id} data-frage={x.id} onClick={() => setWahl(wahl === x.id ? null : x.id)}>{tt(x.frage)}</button>)}
+          {fragen.map((x) => <button key={x.id} type="button" aria-pressed={wahl === x.id} data-frage={x.id} onClick={() => setWahl(wahl === x.id ? null : x.id)}>{tt(x.frage)}</button>)}
         </div>
       </div>
       {f ? <Antwort f={f} zuTab={zuTab} hier={hier} /> : null}

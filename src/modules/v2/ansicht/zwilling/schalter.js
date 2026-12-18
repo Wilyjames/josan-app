@@ -14,3 +14,8 @@ const an = (k) => { try { return schalterAn(k) === true; } catch { return false;
 export const v2SteuerungAn = () => an(V2_ECRAN_STEUERUNG);
 export const v2SzenarienAn = () => an(V2_ECRAN_SZENARIEN);
 export const v2ModiAn = () => an(V2_ECRAN_MODI);
+
+// LOT D suite (fenêtre P, 18.12) — une clé de plus, livrée AUS : « Was wäre, wenn … » (Belastungsprobe) et « 16:40 » dans
+// l'entrée unique, « Ziel suchen » calculé, le lien Ergebniskontrolle actif. AUS : les écrans D-2 à l'octet.
+export const V2_ZWILLING_SUITE = "concept:v2_zwilling_suite_1218";
+export const v2ZwillingSuiteAn = () => an(V2_ZWILLING_SUITE);
