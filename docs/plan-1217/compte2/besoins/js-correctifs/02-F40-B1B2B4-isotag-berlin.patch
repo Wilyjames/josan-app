@@ -1,0 +1,36 @@
+From fd9874720f24cd1dfa43b8c64fe5aebf75529a6c Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 00:25:36 +0100
+Subject: [PATCH] fix(planspiel/innen): isoTag rend le jour de Berlin d'un
+ horodatage ISO avec fuseau (F40 B1/B2/B4 : semaine fausse)
+
+---
+ src/modules/planspiel1215/lesen/innen/_innen.js | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/src/modules/planspiel1215/lesen/innen/_innen.js b/src/modules/planspiel1215/lesen/innen/_innen.js
+index ad621a7fd4..f786a846de 100644
+--- a/src/modules/planspiel1215/lesen/innen/_innen.js
++++ b/src/modules/planspiel1215/lesen/innen/_innen.js
+@@ -178,9 +178,17 @@ export function signaleBauen(roh, codes, objektVon) {
+ export const nachId = (a, b) => (a.art === b.art ? a.id.localeCompare(b.id) : a.art.localeCompare(b.art));
+ export const nachLink = (a, b) => `${a.von}\u0000${a.nach}\u0000${a.art}`.localeCompare(`${b.von}\u0000${b.nach}\u0000${b.art}`);
+ 
+-/** Le jour ISO (AAAA-MM-JJ) d'une date (ISO ou « JJ.MM.AA(AA) ») ; "" si illisible. */
++/** Le jour ISO (AAAA-MM-JJ) d'une date (ISO ou « JJ.MM.AA(AA) ») ; "" si illisible.
++ *  F40 (relecture C2 pose m, B1/B2/B4) : un horodatage ISO qui porte son fuseau (« …T23:00:00.000Z », « …+01:00 ») est
++ *  un instant ; son jour est celui de Berlin (le lundi 14.12 rangé « 2026-12-13T23:00:00.000Z » est le 14.12, pas le 13). */
++const BERLIN_TAG = (() => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }); } catch { return null; } })();
++const MIT_ZONE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})$/i;
+ export function isoTag(roh) {
+   const s = txt(roh);
++  if (BERLIN_TAG && MIT_ZONE.test(s)) {
++    const d = new Date(s);
++    if (Number.isFinite(d.getTime())) return BERLIN_TAG.format(d);
++  }
+   if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+   const m = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)/);
+   if (!m) return "";
+-- 
+2.43.0
+

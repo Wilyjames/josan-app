@@ -1,0 +1,42 @@
+From 502c35690f78eb1acea3166867e9a4e9d4a65804 Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 00:27:45 +0100
+Subject: [PATCH] =?UTF-8?q?fix(planspiel/innen):=20compteurs=20Mitarbeiter?=
+ =?UTF-8?q?=20limit=C3=A9s=20aux=20personnes=20montr=C3=A9es=20(F40=20B3?=
+ =?UTF-8?q?=20:=20un=20compte=20MA=20ne=20compte=20que=20lui)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ src/modules/planspiel1215/lesen/innen/mitarbeiter.js | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/src/modules/planspiel1215/lesen/innen/mitarbeiter.js b/src/modules/planspiel1215/lesen/innen/mitarbeiter.js
+index 18e3a11ff0..674ef4b07a 100644
+--- a/src/modules/planspiel1215/lesen/innen/mitarbeiter.js
++++ b/src/modules/planspiel1215/lesen/innen/mitarbeiter.js
+@@ -173,7 +173,10 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
+ 
+   // la clé interne `key` (l'id) sert au lien ; sans droit aux noms, elle ne sort pas en clair : le lien porte une empreinte
+   const raus = eintraege.map(({ key, ...r }) => (sicht.namen ? { id: key, ...r } : r));
+-  const zahl = (k) => (Q[k] ? Q[k].filter((z) => (k === "unterkunft" || k === "antraege" ? imZeitraum(z) : inW(z))).length : NICHT_GELESEN);
++  // F40 B3 : un compte MA (ou le bureau qui a choisi `ma`) ne compte que les lignes des personnes montrées, jamais l'équipe
++  const gezeigt = new Set(alle);
++  const meins = sicht.alle && !txt(ma) ? () => true : (z) => gezeigt.has(txt(z.ma));
++  const zahl = (k) => (Q[k] ? Q[k].filter((z) => meins(z) && (k === "unterkunft" || k === "antraege" ? imZeitraum(z) : inW(z))).length : NICHT_GELESEN);
+   const ablaeufe = raus.flatMap((m) => (Array.isArray(m.ablaeufe) ? m.ablaeufe.map((a) => ({ ...a, bei: m.anzeige })) : []));
+   return {
+     domaene: "mitarbeiter",
+@@ -194,7 +197,7 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
+       betrachter: txt(betrachter),
+       anzahl: alle.length,
+       // abwesend === null : l'absence n'a pas été lue (schichtenAusWeeks sans sperren) → « nicht gelesen », jamais un 0 inventé
+-      abwesendTage: Q.schichten && g && !Q.schichten.some((z) => inW(z) && z.abwesend === null) ? Q.schichten.filter((z) => inW(z) && (z.abwesend === true || /abwesen|urlaub|krank/i.test(txt(z.art)))).length : NICHT_GELESEN,
++      abwesendTage: Q.schichten && g && !Q.schichten.some((z) => meins(z) && inW(z) && z.abwesend === null) ? Q.schichten.filter((z) => meins(z) && inW(z) && (z.abwesend === true || /abwesen|urlaub|krank/i.test(txt(z.art)))).length : NICHT_GELESEN,
+       zahlen: Object.fromEntries(QUELLEN.filter((k) => k !== "mitarbeiter" && k !== "dossiers").map((k) => [k, g ? zahl(k) : NICHT_GELESEN])),
+       gelesen: QUELLEN.filter((k) => Q[k]),
+       nichtGelesen: nichtGelesen.map((x) => x.id),
+-- 
+2.43.0
+
