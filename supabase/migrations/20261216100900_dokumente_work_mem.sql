@@ -19,10 +19,23 @@
 -- Aucune table de paie lue ni touchée.
 -- =============================================================================
 
-alter function public.dokument_version_archivieren(text, text, bigint) set work_mem = '16MB';
-alter function public.dokumente_ketten_der_ids(text[]) set work_mem = '16MB';
-alter function public.dokumente_ma_koepfe_lesen() set work_mem = '16MB';
-alter function public.dokumente_ketten_lesen(text[]) set work_mem = '16MB';
-alter function public.dokument_setzen(text, text, bigint) set work_mem = '16MB';
-alter function public.dokumente_zeilen_setzen(text, jsonb) set work_mem = '16MB';
-alter function public.dokument_lesen(text, boolean) set work_mem = '16MB';
+-- C24 (18.12.2026) : chaque réglage seulement si la fonction existe (to_regprocedure) — un banc qui joue la suite SANS la
+--   migration qui crée l'une d'elles (k3-dokumente-vorversionen : « la base sans la mienne ») ne tombe plus ; en prod les sept
+--   existent : même effet, à l'identique.
+do $wm$
+declare f text;
+begin
+  foreach f in array array[
+    'public.dokument_version_archivieren(text, text, bigint)',
+    'public.dokumente_ketten_der_ids(text[])',
+    'public.dokumente_ma_koepfe_lesen()',
+    'public.dokumente_ketten_lesen(text[])',
+    'public.dokument_setzen(text, text, bigint)',
+    'public.dokumente_zeilen_setzen(text, jsonb)',
+    'public.dokument_lesen(text, boolean)'
+  ] loop
+    if to_regprocedure(f) is not null then
+      execute format('alter function %s set work_mem = %L', f, '16MB');
+    end if;
+  end loop;
+end $wm$;

@@ -72,7 +72,7 @@ export default function KettenRegler({ porten = null, ketten = KETTEN }) {
               </div>
               {d.darf && !nurLohn ? (
                 <ul className="zrg-chips" aria-label={tt("Stufe der Kette")}>
-                  {STUFEN.map((n) => <li key={n}><button type="button" className="zrg-chip" aria-pressed={st === n} disabled={!grundOk}
+                  {STUFEN.map((n) => <li key={n}><button type="button" className="zrg-chip" aria-pressed={st === n} disabled={!grundOk} title={grundOk ? "" : "Erst einen Grund schreiben (3 bis 300 Zeichen)"}
                     onClick={async () => nachher(await P.kette({ p_kette: id, p_stufe: n, p_grund: grund.trim() }), `${kopf.titel}: Stufe ${n}`)}>{n}</button></li>)}
                 </ul>
               ) : null}
@@ -85,7 +85,7 @@ export default function KettenRegler({ porten = null, ketten = KETTEN }) {
                       <span className="zrg-marke">{g.paie ? tt("Lohn: beim Menschen") : stufen[g.id] ? `${tt("Stufe")} ${stufen[g.id].stufe} · ${stufen[g.id].quelle === "eigen" ? tt("eigene Stufe") : tt("aus der Kette")}` : tt("Standard")}</span>
                       {d.darf && !g.paie ? (
                         <ul className="zrg-chips" aria-label={tt("Eigene Stufe")}>
-                          {STUFEN.map((n) => <li key={n}><button type="button" className="zrg-chip" aria-pressed={!!stufen[g.id] && stufen[g.id].quelle === "eigen" && stufen[g.id].stufe === n} disabled={!grundOk}
+                          {STUFEN.map((n) => <li key={n}><button type="button" className="zrg-chip" aria-pressed={!!stufen[g.id] && stufen[g.id].quelle === "eigen" && stufen[g.id].stufe === n} disabled={!grundOk} title={grundOk ? "" : "Erst einen Grund schreiben (3 bis 300 Zeichen)"}
                             onClick={async () => nachher(await P.ablauf({ p_ablauf: g.id, p_stufe: n, p_grund: grund.trim() }), `${g.titel}: eigene Stufe ${n}`)}>{n}</button></li>)}
                         </ul>
                       ) : null}
