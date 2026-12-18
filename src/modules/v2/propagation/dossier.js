@@ -12,6 +12,7 @@
 // ============================================================
 import { minutenEinmal, vereinigung, stundenText } from "../kern/index.js";
 import { ereignisNormalisieren, ereignisDef } from "./ereignisse.js";
+import { auditTerrainAn, dossierZusatz } from "./audit1218.js";   // AUDIT 18.12 : clé concept:v2_audit_terrain_1218, AUS = rien ajouté
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const norm = (s) => txt(s).toLowerCase().replace(/[^a-z0-9äöüß ]/g, " ").replace(/\s+/g, " ").trim();
@@ -82,7 +83,8 @@ export function ausbreiten(start, zuteilungen = [], { tiefe = 2 } = {}) {
  * → { dossiers: [{ id, quelle, ursachen[], engagements[], pfade[], minuten, stunden, reagieren[], frist, offen }],
  *     jeEngagement: { [engagementId]: { ursachen[], minuten } }, vorschlaege[] }
  */
-export function dossiersBilden({ ereignisse = [], zuteilungen = [], segmenteJeEngagement = {}, ressourceVon = {}, tiefe = 2 } = {}) {
+export function dossiersBilden({ ereignisse = [], zuteilungen = [], segmenteJeEngagement = {}, ressourceVon = {}, tiefe = 2, versionVon = null, getan = null } = {}) {
+  const zusatz = auditTerrainAn();   // AUDIT 18.12 (A1, A2) : AUS → aucun champ ajouté
   const liste = ereignisseEinmal(ereignisse);
   const jeObjekt = new Map();   // un incident = un objet source (art d'objet + référence)
   for (const e of liste) {
@@ -111,7 +113,7 @@ export function dossiersBilden({ ereignisse = [], zuteilungen = [], segmenteJeEn
       gesundheit: evs.some((e) => e.gesundheit), geld: evs.some((e) => e.geld), prioritaet: evs.some((e) => e.prioritaet),
       version: Math.max(...evs.map((e) => e.version)), aenderung: [...new Set(evs.flatMap((e) => e.aenderung))],
     };
-    dossiers.push(d);
+    dossiers.push(zusatz ? { ...d, ...dossierZusatz(d, evs, { defVon: ereignisDef, versionVon, getan }) } : d);
     for (const id of engagements) {
       if (!jeEngagement.has(id)) jeEngagement.set(id, { ursachen: [], segmente: [] });
       const x = jeEngagement.get(id);
