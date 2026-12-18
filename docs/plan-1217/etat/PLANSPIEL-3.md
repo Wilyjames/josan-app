@@ -1,4 +1,4 @@
-# PLANSPIEL-3 — état (19:33 UTC, 18.12.2026)
+# PLANSPIEL-3 — état (19:43 UTC, 18.12.2026)
 - Branche reprise/planspiel3-profile-1218 (depuis pose-1217-k ; fusionne reprise/planspiel2-innen-1218 @ 8b2c4df3fe pour _innen.js).
 - LOT 1 180fba0e6e : intérieur des 16 profils (lesen/innen/profil/**, kw.js).
 - LOT 2 887cfbde8f : intérieur Mitarbeiter (lesen/innen/mitarbeiter.js).
@@ -7,5 +7,6 @@
 - NOMS d92d319f6f : règle de la Chefin 19:23 (bureau = noms) par _innen.js#namenRegel (Mitarbeiter, Baustelle).
 - LOT 5 : Unterkunft bf177b2e22, Fahrgemeinschaft 3f5507b125, Anträge 5da379eb93 (clés planspiel:innen_<domaine>_1218 AUS).
 - LOT 6 « Mein Planspiel » : ANNULÉ (contre-ordre de la Chefin 19:28) — rien écrit.
-- Bancs innen/** (8) et gardes H4 (5) verts UTC + Berlin ; build factice 142 assets, 0 hôte.
+- LOT 7 : Wochenplan bb547abecf, Tagesberichte/LN 2516585e0f, Projekte 4b0717cf4e (clés planspiel:innen_<domaine>_1218 AUS).
+- Bancs innen/** (11) et gardes H4 (5) verts UTC + Berlin ; build factice 142 assets, 0 hôte.
 - Bloqué : non. Attente de l'ordre de COORD.
