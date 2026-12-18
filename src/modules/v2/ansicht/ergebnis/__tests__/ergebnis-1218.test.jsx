@@ -29,7 +29,7 @@ describe("① clé AUS = rien", () => {
     const lauf = (d) => { for (const n of readdirSync(d, { withFileTypes: true })) {
       const p = resolve(d, n.name);
       if (n.isDirectory()) { if (n.name !== "node_modules" && !p.includes("/v2/ansicht/ergebnis")) lauf(p); continue; }
-      if (/\.(jsx?|mjs)$/.test(n.name) && /ansicht\/ergebnis\//.test(readFileSync(p, "utf8"))) treffer.push(p);
+      if (/\.(jsx?|mjs)$/.test(n.name) && [...readFileSync(p, "utf8").matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+)["']/g)].some((m) => (m[1].startsWith(".") ? resolve(d, m[1]) : m[1]).includes("/v2/ansicht/ergebnis"))) treffer.push(p);   // un import (statique ou dynamique, relatif résolu) qui mène dans ergebnis/ ; lire la feuille (design.klassen lit ergebnis/stil.js) n'est pas importer
     } };
     lauf(src);
     expect(treffer).toEqual([]);
