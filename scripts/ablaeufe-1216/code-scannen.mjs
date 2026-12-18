@@ -136,6 +136,10 @@ export const PFAD_BEREICH = [[/^src\/lib\/(dokument|files)/, "dateien"], [/^src\
   [/^src\/lib\/bugs947\/umbenennen/, "verwaltung"], [/^src\/lib\/erfahrung\//, "erfahrung"], [/^src\/lib\/ketten\//, "kette"]];
 /** Les primitives d'écriture (le support, pas un geste) : sSet lui-même, le client Supabase. */
 const PRIMITIVE = /^src\/(lib\/storage\.js|supabase\.js)$/;
+/** ROUGES 1218 (pose l) : écritures qui ne sont PAS un pas d'Ablauf — les marques d'un signal V2 (lu, übernommen,
+ *  ausgeführt, geprüft) que CHAQUE profil pose pour lui-même sur sa cloche (V2-RACCORD R4, table v2_signal_marken).
+ *  Scannées, elles donnaient un Ablauf « v2_signalmarken » sans profil ni droit. Liste nommée, fichier par fichier. */
+const KEIN_ABLAUF = /^src\/modules\/v2\/anschluss\/SignalMarken\.jsx$/;
 /** Écrans réservés à l'Administrator par DISPO_ALLOW (« diagnose » exclusif master) ou montés seulement dans son menu. */
 const NUR_MASTER = /^src\/modules\/(diagnose|rechte|zwillingRegler\/verhalten)\/|^src\/legacy\/App\.jsx:18487$/;
 /** Écrans de session (connexion, démarrage) : chaque compte, pour lui-même. */
@@ -182,7 +186,7 @@ export function scannen() {
   const SCHREIBT = /\bsSet\(|\.(?:insert|upsert)\(|\.delete\(\s*\)|\.update\(\s*[{\w]/;
   const gesten = new Map();
   for (const d of liste) {
-    if (PRIMITIVE.test(d)) continue;
+    if (PRIMITIVE.test(d) || KEIN_ABLAUF.test(d)) continue;
     const z = zeilenVon.get(d), fn = fnVon.get(d);
     z.forEach((l, i) => {
       if (/^\s*(\/\/|\*)/.test(l)) return;
