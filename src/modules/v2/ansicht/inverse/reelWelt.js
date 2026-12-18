@@ -54,7 +54,7 @@ const varianteZeile = (v) => (v ? { key: v.key, titel: v.titel, stunden: v.volum
  *                       (`rang82`, calculé sur les coûts non masqués : même ordre pour tous les profils) avec `platz` ;
  *                       false (défaut) = sortie inchangée.
  */
-export function zielEcht(stand, { heute, mitStoerung = true, rolle = null, rang = false, suche = sucheFuer() } = {}) {
+export function zielEcht(stand, { heute, mitStoerung = true, rolle = null, suche = sucheFuer(), rang = false } = {}) {
   if (!geladen(stand)) return Object.freeze({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
   const bis = plusTage(heute, TAGE_STANDARD);
   const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis });

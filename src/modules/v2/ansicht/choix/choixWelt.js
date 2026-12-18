@@ -69,9 +69,8 @@ export function kostenText(k) {
 }
 
 /** ② 8.2 — l'ordre selon le choix du décideur ; chaque comparaison garde sa règle.
- *  `rang` (C2-ABWAEGUNG-RANG, clé concept:v2_abwaegung_rang_1219) : false = `abwaegen` inchangé ; true = ordre 8.2 complet `rang82`.
- *  `suche` (C2-ZIEL-HAUS, concept 8.1) : sucheFuer() — clé AUS : zielSuche lui-même. */
-export function abwaegungTafel({ vorrang = VORRANG_STANDARD, rang = false, suche = sucheFuer() } = {}) {
+ *  `rang` (C2-ABWAEGUNG-RANG, clé concept:v2_abwaegung_rang_1219) : false = `abwaegen` inchangé ; true = ordre 8.2 complet `rang82`. */
+export function abwaegungTafel({ vorrang = VORRANG_STANDARD, suche = sucheFuer(), rang = false } = {}) {
   const { mandat, zustand } = abwaegungsWelt();
   const ergebnis = suche(mandat, zustand);
   const a = abwaegenMitSchalter(ergebnis, { vorrang }, rang === true);
