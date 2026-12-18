@@ -69,7 +69,17 @@ UTC 1/4 sur 9896431c89 : fichiers 2790, tests 24907 passed / 14 failed / 221 ski
    ROUGE src/modules/tagesbericht/__tests__/classeur-ops.test.js
    ROUGE src/modules/tagesbericht/__tests__/purge-fenster-offen-pglite.test.js
    ROUGE src/modules/tagesbericht/__tests__/vorrat-pglite.test.js
-progress : 2026-12-18T15:18:40Z debut UTC 2/4
+UTC 2/4 sur 9896431c89 : fichiers 2790, tests 25794 passed / 21 failed / 125 skipped|todo ; fichiers rouges 9
+   ROUGE src/__tests__/corr-verwaltung-1111/dokumente-schirm-browser.test.js
+   ROUGE src/__tests__/l-storage-1111/off-c-01-rueckkehr-mit-erwartung-geht-allein.test.js
+   ROUGE src/__tests__/lauf4/leser-anker-poser.test.js
+   ROUGE src/__tests__/parcours-015-1111/garde-p015.test.js
+   ROUGE src/__tests__/t18/t18-worker-tabellen-pglite.test.js
+   ROUGE src/lib/zwilling/__tests__/zwilling-katalog-1204-pglite.test.js
+   ROUGE src/modules/tagesbericht/__tests__/dsgvo-etapes-pglite.test.js
+   ROUGE src/modules/tagesbericht/__tests__/netz-simulationsbericht-2-browser.test.js
+   ROUGE src/modules/tagesbericht/__tests__/uebergabe-pglite.test.js
+progress : 2026-12-18T17:08:51Z debut UTC 3/4
 ```
 - Tri des rouges, tranche par tranche : docs/plan-1217/C24.md (UTC 1/4 trié : 4 paquets de correction cc48dba94b, 1b3b83ca8f, 826b75b967, 5aedae09e2 ; NOUVELLE migration 20261218100000 écrite ; restent 3 bancs de B).
 - Les tranches 2–4 tournent sur l'arbre de travail : elles voient déjà ces corrections.
@@ -81,4 +91,4 @@ progress : 2026-12-18T15:18:40Z debut UTC 2/4
 4. « C LOT 24 PRÊT reprise/c24-garde-f-1217 <sha> » à session_016ocQJatBBaZirdExaWcnyL : UTC, Berlin, build, tableau des rouges restants.
 5. C26 LIVRÉ (b3d060a6f5, message envoyé). Ne pas coder les trous sans accord de la coordination.
 
-_Mis à jour : 2026-12-18T17:07:19Z UTC — 18:07 Berlin_
+_Mis à jour : 2026-12-18T17:17:29Z UTC — 18:17 Berlin_
