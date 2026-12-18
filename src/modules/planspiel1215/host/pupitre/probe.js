@@ -45,10 +45,17 @@ const offenZahl = (a) => (a && a.auftraege ? OFFEN.reduce((n, s) => n + (Number.
 /** Le plafond venu d'une ligne Netz quand il a coupé la Stufe (wirksam < stufe) ; sinon aucun (5). */
 const kappe = (a) => (Number.isInteger(a.wirksam) && Number.isInteger(a.stufe) && a.wirksam < a.stufe ? a.wirksam : 5);
 
-/** Un Ablauf, ses pas, avant / après une nouvelle Stufe. */
-function zeile(a, neuStufe, s, { gestoppt = false } = {}) {
+/** F49-1 (C, 19.12) — la nouvelle Stufe posée comme LIGNE PROPRE de l'Ablauf (« eigen » ou « kette »), lue comme le lecteur
+ *  unique la lira (lib/vernetzung/stufe.js, étape 3 « l’Ablauf ») : une ligne propre remplace la ligne Netz de l'Ablauf, donc
+ *  son plafond ne s'applique plus (le pupitre ne lit ni Katalogzeile ni paie : il ne reste aucun autre plafond d'Ablauf).
+ *  Les lignes propres ne sont lues que sous la clé des chaînes (vernetzung:kette_1217) : sans elle, rien ne change.
+ *  Avant : la Probe gardait le plafond Netz et annonçait « rien ne change » alors que l'Ablauf passait de 2 à 3. */
+const eigeneStufe = (a, neuStufe, s) => (s && s.kette ? neuStufe : Number.isInteger(a.wirksam) ? a.wirksam : null);
+
+/** Un Ablauf, ses pas, avant / après une nouvelle Stufe. `eigeneZeile` : la Stufe devient la ligne propre de l'Ablauf. */
+function zeile(a, neuStufe, s, { gestoppt = false, eigeneZeile = false } = {}) {
   const alt = Number.isInteger(a.wirksam) ? a.wirksam : null;
-  const neu = gestoppt ? 0 : Number.isInteger(neuStufe) ? Math.min(neuStufe, kappe(a)) : alt;
+  const neu = gestoppt ? 0 : !Number.isInteger(neuStufe) ? alt : eigeneZeile ? eigeneStufe(a, neuStufe, s) : Math.min(neuStufe, kappe(a));
   const schritte = (a.schritte || []).filter((x) => !x.ohneGeste).map((x) => {
     const v = alt == null ? null : Math.min(alt, x.deckel), n = neu == null ? null : Math.min(neu, x.deckel);
     return { id: x.id, text: x.text, vorher: v, nachher: n, gedeckelt: neu != null && neu > x.deckel, deckel: x.deckel };
@@ -88,7 +95,7 @@ export function probeAblauf(pult, plan) {
   if (!a) return null;
   const s = pult.schluessel;
   return bild({ pult, regel: `${a.titel}: ${a.grund || name(a.stufe)} · ${a.laeuft}`, aenderung: `${a.titel}: Stufe ${name(p.nach)} (eigene Einstellung)`,
-    zeilen: [zeile(a, p.nach, s)], extra: [PROBE_TEXT.deckel, PROBE_TEXT.auftraege] });
+    zeilen: [zeile(a, p.nach, s, { eigeneZeile: true })], extra: [PROBE_TEXT.deckel, PROBE_TEXT.auftraege] });
 }
 
 /** Un Bereich (plan de regeln.bereichPlan) : seuls les Abläufe qui tiennent leur Stufe du Bereich ou du défaut suivent. */
@@ -108,7 +115,7 @@ export function probeKetten(pult, plan, ketten = KETTEN) {
   const s = pult && pult.schluessel;
   const nach = new Map();
   for (const k of plan.ketten) for (const gl of ketten[k.id] || []) if (!gl.paie) nach.set(gl.id, k.nach);
-  const zeilen = alleAblaeufe(pult).filter((a) => nach.has(a.id) && !a.paie).map((a) => zeile(a, a.eigen && a.eigen.quelle === "eigen" ? null : nach.get(a.id), s));
+  const zeilen = alleAblaeufe(pult).filter((a) => nach.has(a.id) && !a.paie).map((a) => zeile(a, a.eigen && a.eigen.quelle === "eigen" ? null : nach.get(a.id), s, { eigeneZeile: true }));
   const titel = plan.ketten.length === 1 ? plan.ketten[0].titel : `${plan.ketten.length} Ketten`;
   const von = (n) => (Number.isInteger(n) ? `Stufe ${name(n)}` : "Stufen gemischt oder nicht gesetzt");
   return bild({ pult, regel: plan.ketten.length === 1 ? `${titel}: ${von(plan.ketten[0].von)}` : `${titel}: Stufen wie gelesen`,
