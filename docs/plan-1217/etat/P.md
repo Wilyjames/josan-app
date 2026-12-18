@@ -1,3 +1,20 @@
+# LOT Büro / Strategie (18.12.2026, nuit) — enlever les « nicht angeschlossen »
+
+Branche : reprise/p-buero-strategie-1218 (depuis reprise/p-lotd-suite-1218) ; dernier push d07f096c67.
+## PASSÉ
+- B1 : migration 20261218510000_v2_buero_offen (zwilling_buero_offen_lesen : STABLE, bureau seul, sans paie, clé concept:v2_zwilling_echt_1218)
+  + inverse + NACH (vertretung-pglite) + ETAT-CIBLE ; banc pglite 5/5.
+- B2 : Büro « Wer fehlt? » → fällig / übernommen / Kapazität offen / ohne Empfänger + 1re échéance (BueroEcht.jsx, seule lecture serveur).
+- B3 : Strategie 30/90 sur le plan réel chargé (appStand → realZustand → strategieVergleich), options saisies, semaines manquantes dites.
+- Bancs UTC+Berlin : echt 16/16, Chromium echt 4/4, d2 21/21, suite 14/14, Chromium d2/suite 4/4, pglite 5/5, vertretung 24/24, g6 10/10, keine-paie 199/199.
+  Build 143, 0 hôte. design.klassen : mes classes v2z ajoutées (ligne existante) ; reste rouge ANTÉRIEUR (ergebnis V2, MaNameFeld). t12 : rouge ANTÉRIEUR (v2_ueberwachung_1218 absente d'ETAT-CIBLE).
+## PRÉSENT
+- PRÊT rendu.
+## FUTUR
+- Nom de clé du lot D suite (v2_zwilling_suite_1218 vs v2_szenarien_ziel_1218) : attente de la décision COORD.
+
+---
+
 # LOT D suite (18.12.2026, soir) — scénarios et Steuerung sur les 4 modes
 
 Branche : reprise/p-lotd-suite-1218 = pose l (c1199a796e) + fusion D-2 ; dernier push c127ffc2ef.
