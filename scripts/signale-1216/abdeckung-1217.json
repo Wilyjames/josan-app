@@ -6,13 +6,14 @@
   "anzeige": "affichage ou lecture à l'ouverture d'un écran : rien à faire pour une personne",
   "geschwister": "le signal existe et cite l'Ablauf jumeau (D1/D4) du même geste : la personne est déjà prévenue",
   "kette": "pas d'une chaîne (ErsatzKette, Zwilling) : prévenu par le signal « * » kette_schritt_wartet / netz_motor",
+  "gesperrt": "l'Ablauf ne peut pas se produire aujourd'hui : sa clé est verrouillée par la propriétaire ; aucun signal tant qu'elle l'est (décision de la coordination, 17.12)",
   "luecke": "une AUTRE personne doit agir et aucun émetteur n'existe dans le code : trou réel, à décider (il faut du code, pas une donnée)"
  },
  "ablaeufe": {
   "d1_app_dossier_abgleich": ["automatisch", "Dossiers mit der Lage abgleichen : synchronisation à l'ouverture de la Dispo"],
   "d1_app_wochenbild": ["automatisch", "Wochenbild vormerken : instantané de la Lage"],
   "d1_app_kontingent_freigabe": ["eigene_folge", "suite de app.schichtZelleSetzen par l'Einsatzleitung elle-même"],
-  "d1_app_arbzg_ausnahme": ["luecke", "Einsatzleitung bloquée par l'ArbZG ; seule la Chefin pose l'exception (src/lib/arbzgSchreiben.js ARBZG_AUSNAHME_ROLLEN) ; aucune cloche ni règle ne la prévient"],
+  "d1_app_arbzg_ausnahme": ["gesperrt", "la porte ArbZG (planung:arbzg_streng) est verrouillée par la propriétaire (20261213110700 : arbzg_regelung_setzen refuse « an ») : l'Einsatzleitung ne peut pas être bloquée, la Chefin n'a rien à apprendre ; pas de signal, pas de 201800 (décision de la coordination, 17.12). Si la clé est un jour déverrouillée : l'émetteur est à écrire hors de toute voie qui importe src/lib/woche.js (paie)"],
   "d1_app_ma_dispo_chat": ["automatisch", "marquer lu à l'ouverture du chat MA"],
   "d1_dispoteam_direktnachricht_empfangen": ["automatisch", "accusé de réception de l'appareil"],
   "d1_dispoteam_showroom_uebernahme": ["automatisch", "setDispoMsgs : reprise de liste dans le magasin"],
@@ -54,7 +55,6 @@
   "d4_smart_dossier_abgleich": ["automatisch", "synchronisation de la file"],
   "d4_smart_bilanz_wochenbild": ["automatisch", "instantané de la semaine"],
   "d4_smart_relais_frage": ["eigene_folge", "la personne dépose sa question elle-même (AssistentFrage)"],
-  "d4_smart_relais_antwort": ["luecke", "la question relayée (smart_relais, 20261112420300) n'apparaît que dans la Lage du profil cible ; aucune cloche ni règle ne prévient le Teamleiter"],
   "d4_smart_radar_ablage": ["automatisch", "Audit-Probe abgelegt à l'ouverture de l'Akte"],
   "d4_assistent_auftrag_mit_ja": ["eigene_folge", "le Auftrag attend le Ja de la personne qui l'a demandé, dans Josan"],
   "d4_mitteilungen_ma_nachricht_beantworten": ["geschwister", "marquer lu ; la personne est prévenue par le signal nachricht"],

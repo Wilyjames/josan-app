@@ -28,6 +28,13 @@ export function signaleV2An(karte) {
   try { return !!karte && typeof karte === "object" && karte[SIGNALE_V2_SCHALTER] === "an"; } catch { return false; }
 }
 
+/** C8 K7 (17.12) : les signaux câblés pour les trous de K6 ne comptent que sous CETTE clé aussi (AUS par défaut). */
+export const TROUS_SCHALTER = "hotfix:signal_trous_1217";
+/** Un signal porté par une clé de plus (`schalter`) n'est actif que si cette clé est « an » dans la carte. */
+export function signalAktiv(s, karte) {
+  try { return !!s && (!s.schalter || (!!karte && typeof karte === "object" && karte[s.schalter] === "an")); } catch { return false; }
+}
+
 export const KANAELE = Object.freeze(["sofort", "digest", "still"]);
 export const SONDER = Object.freeze(["mitarbeiter", "traeger", "auftraggeber", "jedes"]);
 export const BUERO = Object.freeze(["chefin", "master", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "qm"]);
@@ -309,6 +316,14 @@ export const SIGNALE = Object.freeze([
     { moment: { art: "daten" }, eigene: true, traegerGrund: "Jedes Büroprofil nur für seinen eigenen Tagesbericht des Tages; die Geschäftsführung schreibt keinen.", vorher: ["glocke:tagesbericht_erinnerung", "server:tagesbericht-auto-erinnerung"],
       grund: "Zwei Uhrzeiten (16:00 und 07:30) → eine Sammelmeldung." }),
 
+  // C8 K7 (17.12) : la question relayée par Josan (src/lib/assistent/staffelstab.js relaisVorschlagen, typ « assistent_relais »,
+  // « dispo:<profil compétent> ») était déjà une cloche, sans place dans le plan ; ici rattachée au pas qui y répond. Sous la
+  // clé hotfix:signal_trous_1217 seulement. Aucune ligne au serveur (signale_v2_plan) : une ligne sans profil ferait tomber les
+  // questions relayées à « dispo:master » (règle de signale_v2_vor_einfuegen : master seulement pour ses décisions).
+  T("assistent_relais", "Weitergegebene Frage", "d4_smart_relais_antwort#1", ["traeger"], "sofort", "Wenn Josan dir eine Frage weitergibt, die nur du beantworten kannst",
+    { moment: { art: "ereignis" }, schalter: TROUS_SCHALTER, traegerGrund: "Das Profil, an das Josan die Frage weitergibt (im Katalog: Teamleiter).",
+      grund: "Die Glocke gab es schon (assistent_relais), ohne Platz im Plan: jetzt dem Schritt „Weitergegebene Frage beantworten“ zugeordnet; kein Eintrag beim Server." }),
+
   // ---- hors Planspiel : technique et communication (aucun pas du catalogue) ---------------------------------------------------
   T("push_fehlt", "Push ist nicht eingerichtet", null, ["jedes"], "still", "Montags, solange Push fehlt",
     { moment: { art: "daten" }, ohneAblauf: "Technik: betrifft jedes Konto selbst.", vorher: ["glocke:push_fehlt", "server:push-abo-erinnerung", "glocke:push_probe"], grund: "Ohne Push hilft ein Push-Ton nicht: still." }),
@@ -365,28 +380,29 @@ export function neuVon(quelle) { return PAR_VORHER.get(quelle) || null; }
 export function kanalFuer(notifTyp, karte) {
   if (!signaleV2An(karte)) return null;
   const s = PAR_VORHER.get(`glocke:${notifTyp}`) || PAR_TYP.get(notifTyp);
-  return s ? s.kanal : null;
+  return s && signalAktiv(s, karte) ? s.kanal : null;
 }
 
 /** Les signaux qu'un profil du bureau reçoit (1er palier), clé AN ; AUS → null. Jamais Lohn hors paie. */
 export function signaleFuerProfil(profil, karte) {
   if (!signaleV2An(karte)) return null;
   if (typeof profil !== "string" || !profil) return [];
-  if (profil === "lohn") return SIGNALE.filter((s) => s.an.includes("lohn"));   // C8 K4 (décision du 17.12) : seulement ce qui le nomme — la relance de son Tagesbericht ; jamais « * »
-  return SIGNALE.filter((s) => s.an.includes(profil) || (s.ablauf === "*" && BUERO.includes(profil)));
+  if (profil === "lohn") return SIGNALE.filter((s) => s.an.includes("lohn") && signalAktiv(s, karte));   // C8 K4 (décision du 17.12) : seulement ce qui le nomme — la relance de son Tagesbericht ; jamais « * »
+  return SIGNALE.filter((s) => signalAktiv(s, karte) && (s.an.includes(profil) || (s.ablauf === "*" && BUERO.includes(profil))));
 }
 
 /** Les destinataires (profils) d'une règle de la file sous la clé ; AUS ou règle inconnue → null (= comme aujourd'hui). */
 export function empfaengerFuerRegel(regelId, karte) {
   if (!signaleV2An(karte)) return null;
   const s = PAR_VORHER.get(`regel:${regelId}`);
-  if (!s) return null;
+  if (!s || !signalAktiv(s, karte)) return null;
   return s.an.filter((p) => BUERO.includes(p));
 }
 
-/** La forme que lit le Planspiel (lesen/signale.js · planEintrag) : { typ, name, profile, kanal, wann, ablauf }. */
-export function planspielPlan() {
+/** La forme que lit le Planspiel (lesen/signale.js · planEintrag) : { typ, name, profile, kanal, wann, ablauf }.
+ *  C8 K7 : un signal porté par une clé de plus n'y est que si la carte `karte` l'allume. */
+export function planspielPlan(karte = null) {
   // « * » (chaque pas) : les profils du bureau qui portent des pas, jamais Lohn (ses pas sont des titres, jamais joués)
   const jederSchritt = BUERO.filter((p) => p !== "lohn");
-  return SIGNALE.map((s) => ({ typ: s.typ, name: s.name, profile: s.ablauf === "*" ? [...jederSchritt] : [...s.an], kanal: s.kanal, wann: s.wann, ablauf: s.ablauf }));
+  return SIGNALE.filter((s) => signalAktiv(s, karte)).map((s) => ({ typ: s.typ, name: s.name, profile: s.ablauf === "*" ? [...jederSchritt] : [...s.an], kanal: s.kanal, wann: s.wann, ablauf: s.ablauf }));
 }

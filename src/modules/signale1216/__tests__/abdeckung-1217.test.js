@@ -30,7 +30,8 @@ describe("K6 : signaux ↔ catalogue", () => {
   });
   it("② les trous réels sont nommés (décision : il faut un émetteur dans le code)", () => {
     const l = Object.entries(KLASSEN.ablaeufe).filter(([, [k]]) => k === "luecke").map(([id]) => id).sort();
-    expect(l).toEqual(["d1_app_arbzg_ausnahme", "d4_smart_relais_antwort"]);
+    expect(l).toEqual([]);   // C8 K7 : d4 cité par le signal assistent_relais (la cloche existait) ; d1 « gesperrt » (décision de la coordination)
+    expect(KLASSEN.ablaeufe.d1_app_arbzg_ausnahme[0]).toBe("gesperrt");
   });
   it("③ le rapport généré est à jour", () => {
     expect(execFileSync("node", ["scripts/signale-1216/abdeckung-pruefen.mjs", "--check"]).toString()).toContain("aucun écart");
