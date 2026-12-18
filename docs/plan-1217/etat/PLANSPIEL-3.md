@@ -1,0 +1,15 @@
+# PLANSPIEL-3 — état (20:06 UTC, 18.12.2026)
+- Branche reprise/planspiel3-profile-1218 (depuis pose-1217-k ; fusionne reprise/planspiel2-innen-1218 @ 8b2c4df3fe pour _innen.js).
+- LOT 1 180fba0e6e : intérieur des 16 profils (lesen/innen/profil/**, kw.js).
+- LOT 2 887cfbde8f : intérieur Mitarbeiter (lesen/innen/mitarbeiter.js).
+- LOT 3 ee8cd0ec35 : alignement sur le contrat PLANSPIEL.
+- LOT 4 37d3337e57 : intérieur Baustelle (lesen/innen/baustelle.js).
+- NOMS d92d319f6f : règle de la Chefin 19:23 (bureau = noms) par _innen.js#namenRegel (Mitarbeiter, Baustelle).
+- LOT 5 : Unterkunft bf177b2e22, Fahrgemeinschaft 3f5507b125, Anträge 5da379eb93 (clés planspiel:innen_<domaine>_1218 AUS).
+- LOT 6 « Mein Planspiel » : ANNULÉ (contre-ordre de la Chefin 19:28) — rien écrit.
+- LOT 7 : Wochenplan bb547abecf, Tagesberichte/LN 2516585e0f, Projekte 4b0717cf4e (clés planspiel:innen_<domaine>_1218 AUS).
+- LOT 8 : QM 6b4c1a83b6, Verwaltung a6c6a1d519, Kommunikation 99a52f1eee.
+- LOT 9 : correspondance élément par élément (scripts/planspiel-1218/p3_zuordnung.py → lesen/innen/zuordnungP3.gen.json + docs/plan-1217/PLANSPIEL-INNEN-ZUORDNUNG-P3.md) : 522 éléments, 515 servis, 7 kein Inneres.
+- LOT 10 ee7c488855 : LA table unique (scripts/planspiel-1218/zuordnung.py → lesen/innen/zuordnung.gen.json + docs/plan-1217/PLANSPIEL-INNEN-ZUORDNUNG.md) : 1 412 éléments, 1 334 servis (18 intérieurs P2+P3), 78 kein Inneres (48 sans maison, 24 Lohn, 3 sans famille du Zwilling, 2 Bewertung, 1 Gesundheit). Surcharge facultative scripts/planspiel-1218/zuordnung-p2.json (PLANSPIEL-2). Table P3 du LOT 9 retirée (remplacée).
+- Bancs innen/** (20) + gardes H4 (5) verts UTC + Berlin ; build factice 142 assets, 0 hôte.
+- Bloqué : non. Attente de l'ordre de COORD.
