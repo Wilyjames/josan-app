@@ -143,3 +143,18 @@ describe("pureté, paie, clé AUS", () => {
     expect(importeure).toEqual([]);
   });
 });
+
+// C2-RELECTURE (F29, lot 2) — concept 1.2 : à égalité complète, la raison n'est jamais « früher verfügbar ».
+describe("concept 1.2 · relecture 2 — Gleichstand wird nicht als „früher verfügbar“ begründet", () => {
+  const opt = (id, art) => ({ id, art, label: id, gewonnenMinuten: 600, verfuegbarAb: "2027-01-10", kosten: { betrag: 100, text: "100 €" }, annahmen: [] });
+  it("zwei gleichwertige Optionen", () => {
+    const r = verbesserungWaehlen({ strategie: { optionen: [opt("a", "schulung"), opt("b", "einstellung")] }, prognose: { besserAlsReferenz: true } });
+    expect(r.begruendung.join(" ")).not.toMatch(/früher verfügbar/);
+    expect(r.begruendung.at(-1)).toMatch(/gleichwertig/);
+  });
+  it("wirklich früher verfügbar : unverändert", () => {
+    const b = { ...opt("b", "einstellung"), verfuegbarAb: "2027-02-01" };
+    const r = verbesserungWaehlen({ strategie: { optionen: [opt("a", "schulung"), b] }, prognose: { besserAlsReferenz: true } });
+    expect(r.begruendung.at(-1)).toMatch(/früher verfügbar/);
+  });
+});

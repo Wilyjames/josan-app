@@ -134,7 +134,8 @@ describe("③ clé AUS = hôte identique", () => {
   });
   it("V2LageKopf.jsx : seules deux lignes existantes complétées (import, retour), aucune ligne ajoutée", () => {
     const P = "src/modules/v2/ansicht/V2LageKopf.jsx";
-    const neu = lies(P).split("\n"), alt = basis(P).split("\n");
+    // C2-INTEGRATION : audit-04-05 (@abadfc75f1, ArbeitsstandMarke) complète deux autres lignes de l'hôte → base = sa version.
+    const alt = (lies(P).includes("ArbeitsstandMarke") ? execFileSync("git", ["show", `abadfc75f1:${P}`], { cwd: WURZEL, encoding: "utf8" }) : basis(P)).split("\n"), neu = lies(P).split("\n");
     expect(neu.length).toBe(alt.length);
     const anders = neu.map((l, i) => (l === alt[i] ? null : i)).filter((i) => i != null);
     expect(anders.length).toBe(2);

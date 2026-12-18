@@ -6,6 +6,7 @@ Les moteurs de `src/modules/v2/messen/` sont PURS et ne lisent aucune clé. Aucu
 clé AUS → app identique à l'octet (banc `src/modules/v2/messen/__tests__/nutzen-18-6.test.js`).
 
 **Rückweg** : clé absente ou ≠ "an" → personne n'appelle `messen/` ; `gedaechtnis/nutzen.js` (non modifié) reste seul, comme avant.
+App identique à l'octet. En base : rien n'est écrit, aucune migration — rien ne reste.
 
 **Profil** : Geschäftsführung (chefin) und Administrator (master) lesen die Kennzahlen; kein Bildschirm in diesem Lot — eine spätere Anzeige läuft über den Rechtefilter der V2 (`src/modules/v2/anschluss/sicht.js`).
 

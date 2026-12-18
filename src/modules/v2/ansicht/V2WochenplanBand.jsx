@@ -10,7 +10,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { v2WochenplanAn, v2DossierAn } from "./schalter.js";
 import { dossier172 } from "./tranche172.js"; import { fallStart } from "./warum/adresse.js"; import { useWochenplanRueck } from "./warum/DossierWarum.jsx";   /* V2-MZ Lot C2 : lien ?v2fall= → la ligne du cas ouverte (concept:v2_warum_1218 ; AUS : null, comme hier) */
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { v2ZeitDazu } from "./zeit/V2ZeitBand.jsx";   /* C2-ECRAN-ZEIT (lot 25) : Bezugszeit, vier Daten, Prognose (concept:v2_ecran_zeit_1219 + concept:v2_zeit_genau_1219 ; AUS : l'élément tel quel) */
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { v2ZeitDazu } from "./zeit/V2ZeitBand.jsx";   /* C2-ECRAN-ZEIT (lot 25) : Bezugszeit, vier Daten, Prognose (concept:v2_ecran_zeit_1219 + concept:v2_zeit_genau_1219 ; AUS : l'élément tel quel) */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
 import { V2Dossier } from "./V2Dossier.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtWochenplan } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
 function Inhalt() {
@@ -31,7 +31,7 @@ function Inhalt() {
           </div>
           <span className="v2e-chip">14.12.–20.12.2026</span>
         </div>
-        <KopieBand />
+        <KopieBand /><ArbeitsstandMarke stand="auto" />
         <div className="v2e-scroll">
           <table className="v2e-plan" data-tabelle="wochenplan-v2">
             <thead><tr><th scope="col">{tt("Baustelle · Schicht")}</th><th scope="col">{tt("Mo 14.12.")}</th></tr></thead>

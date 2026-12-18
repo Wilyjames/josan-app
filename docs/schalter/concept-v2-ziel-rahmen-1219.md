@@ -1,0 +1,24 @@
+# concept:v2_ziel_rahmen_1219
+
+**Profil** : Geschäftsführung (drole `chefin`) und Administrator (`master`) sehen die Beträge; Disposition und alle anderen Büro-Profile sehen dieselben Varianten ohne Beträge. Kein Mitarbeiter-Profil.
+
+**Clé** : `read_from["concept:v2_ziel_rahmen_1219"]` = "an" (AUS par défaut), client seulement. **Empfehlung: an** (après la pose, par la COORDINATION 1).
+**Rückweg** : clé absente ou ≠ "an" → rien n'appelle `src/modules/v2/ziel/rahmen.js` ; aucun écran ne l'importe, l'app est identique à l'octet
+(banc `src/modules/v2/ziel/__tests__/rahmen-audit08-1219.test.js`, « aucun importeur dans src »). Aucune donnée, aucun stockage, aucune migration.
+
+**Ce que fait la clé** (lot C2-AUDIT-08, rapport `docs/plan-1217/audit/AUDIT-08.md`) — moteur seulement, à côté de `zielSuche` qui ne change pas :
+- **8.1 · Empfänger** : `betraegeFuer` — wer laut Auftrag die Beträge sehen darf, sieht sie; alle anderen bekommen eine Kopie ohne jeden Betrag (« Betrag verborgen »).
+- **8.2 ④ · Reserve-Vorgabe** : `reserveSollPruefen` — jede Variante wird gegen die von der Geschäftsführung festgelegte Reserve geprüft; die Reihenfolge 8.2 bleibt.
+- **8.2 ⑥ · Belastung** : `aenderungsLast` — zu benachrichtigende Personen je Variante; Kilometer « nicht gemessen » (keine Entfernung im Zustand).
+- **8.3 · Wirkung einer Anschaffung** : `erwerbWirkung` — zusätzliche Std. Dienst (gewinnRechnen) und die noch zu prüfenden Kosten; Betrag nur mit Quelle, sonst « nicht gemessen ».
+
+**Valeurs par défaut posées (sources)** :
+| Valeur | Défaut | Source |
+|---|---|---|
+| Beträge sichtbar für | chefin, master | concept 8.1 (« personnes autorisées à voir les montants ») ; même règle que `concept:v2_inverse_1219` |
+| Reserve-Vorgabe | 1 (eine Rückfalllösung) | concept 8.1, Beispiel « conserver une solution de repli » |
+| Kilometer | « nicht gemessen » | aucune distance dans l'état de référence (rien d'inventé) |
+| Kosten einer Anschaffung | « nicht gemessen, noch zu prüfen » | aucune source de prix ; montant seulement avec `kosten.quelle` |
+
+**Signale** : aucun signal créé (calcul à la demande, pas d'événement).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs** — ce lot ne touche ni la paie ni les projets ; aucun montant de paie, aucun nom, aucune ville.

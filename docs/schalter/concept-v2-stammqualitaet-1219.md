@@ -9,6 +9,7 @@ moteur pur `src/modules/v2/stammqualitaet/stammQualitaet.js`.
 **Empfehlung: an** — nach der Montage durch den Compte 1 (BESOIN COMPTE 1 : Montage in einem Büro-Bildschirm der V2, z. B. unter dem Lage-Kopf, mit `buero` und `onGehZu` des Hosts).
 
 **Rückweg** : clé absente ou ≠ "an" → `V2StammQualitaet` rend `null` avant tout calcul, sans abonnement au relais : l'hôte est identique à l'octet (banc `stammqualitaet-1219.test.jsx`).
+En base : rien n'est écrit, aucune migration ni table — après l'arrêt de la clé, rien ne reste et rien n'est à défaire.
 
 **Lohn/Projekte : manuell, auf Wunsch des Chefs** — la liste ne lit ni paie ni projet, et n'écrit rien.
 

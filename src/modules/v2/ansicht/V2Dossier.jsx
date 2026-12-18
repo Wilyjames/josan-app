@@ -8,7 +8,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { v2DossierAn } from "./schalter.js";
 import { dossier172, SZENARIEN } from "./tranche172.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { useDossierWarum } from "./warum/DossierWarum.jsx";   /* V2-MZ Lot C : « Warum? » du dossier (concept:v2_warum_1218 ; AUS : rien) */ import { datenWahl } from "../anschluss/schalter.js"; import { EchtDossier } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { useDossierWarum } from "./warum/DossierWarum.jsx";   /* V2-MZ Lot C : « Warum? » du dossier (concept:v2_warum_1218 ; AUS : rien) */ import { datenWahl } from "../anschluss/schalter.js"; import { EchtDossier } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
 
 const postenText = (liste) => { const n = liste.reduce((s, v) => s + v.fehlend.length, 0); return n === 1 ? "1 Posten fehlt" : `${n} Posten fehlen`; };
 
@@ -56,7 +56,7 @@ export function V2Dossier({ zu = null, start = "normal" }) {
         <p className="v2e-ueber">{tt("Was wäre, wenn? · auf einer Kopie")}</p>
         <h2>{tt(d.frage)}</h2>
         <p className="v2e-leise">{d.tag} · {tt("nur Personal geprüft · Fahrzeug und Bett kommen im nächsten Schritt")}</p>
-        <KopieBand />
+        <KopieBand /><ArbeitsstandMarke stand="kopie" />
         {zu ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" onClick={zu}>{tt("Dossier schließen")}</button></div> : null}
       </div>
       <div className="v2e-raster" data-zwei="">

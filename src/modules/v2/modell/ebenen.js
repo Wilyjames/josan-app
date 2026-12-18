@@ -62,9 +62,11 @@ export function ebenePruefen(art, obj) {
   if (!e) return { art, titel: "", zustand: "unbekannt", nichtGelesen: [], offen: [], hinweise: ["Ebene unbekannt"], objekt: null };
   const o = obj && typeof obj === "object" ? obj : {};
   const objekt = {};
-  for (const [k, v] of Object.entries(o)) if (!(VERBOTEN[art] || []).includes(k)) objekt[k] = v;
+  // C2-RELECTURE : une Personne ne garde QUE ses champs connus (liste blanche) — un motif sous un autre nom ne sort jamais
+  const erlaubt = art === "person" ? new Set([...e.identitaet, ...e.fakten, "name", "anzeige"]) : null;
+  for (const [k, v] of Object.entries(o)) if (!(VERBOTEN[art] || []).includes(k) && (!erlaubt || erlaubt.has(k))) objekt[k] = v;
   const hinweise = [];
-  if (art === "person" && (o.abwesend || da(o.abwesenheitGrund) || da(o.grund))) { objekt.abwesend = true; hinweise.push("abwesend"); }
+  if (art === "person" && (o.abwesend || da(o.abwesenheitGrund) || da(o.grund) || da(o.abwesenheit))) { objekt.abwesend = true; hinweise.push("abwesend"); }
   const nichtGelesen = e.identitaet.filter((f) => !da(o[f]));
   const offen = e.fakten.filter((f) => !da(o[f]));
   if (art === "projekt" && Array.isArray(o.losKandidaten) && o.losKandidaten.length > 1) {
@@ -93,7 +95,7 @@ export function modellStand(objekte = []) {
 export function dokumentBedingt(dokument, schicht, jetzt = null) {
   const bis = txt(dokument && dokument.gueltigBis);
   if (!istIsoTag(bis) || !istSegment(schicht)) return { stand: "unbekannt", abJetzt: false, text: "Gültigkeit nicht gelesen" };
-  const ende = berlinMinuten(bis, "00:00") + 24 * 60;
+  const ende = berlinMinuten(bis, "24:00");   // C2-RELECTURE : 24:00 Berlin réel (jours de 23 ou 25 Std. au changement d'heure)
   if (schicht.bis <= ende) return { stand: "gueltig", abJetzt: false, text: `gültig bis ${bis}` };
   const abJetzt = Number.isInteger(jetzt) ? jetzt < ende : false;
   return { stand: "bedingt", abJetzt, text: `bedingt: Dokument läuft am ${bis} ab, vor Schichtende` };
