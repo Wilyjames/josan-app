@@ -29,7 +29,7 @@ celles de la pose m (origin/reprise/pose-1218-m @ 2a5c88e806). Aucune migration,
 - `src/modules/v2/ansicht/warum/DossierWarum.jsx:18` — `LISTE = { listStyle: "none", paddingLeft: 0, margin: 0 }` en style
   en ligne → « padding-left: 0px » (px en ligne) sur `ol[data-warum-kette]` : passer le reset dans WARUM_CSS.
 - Planspiel (`src/modules/planspiel1215/host/**`) : pupitre, Einstellen (Probe) et intérieurs — voir le rapport
-  `docs/plan-1217/compte2/notes/C2-ZUGANG-C1.md`.
+  `docs/plan-1217/compte2/notes/C2-ZUGANG-C1.md` (intérieurs : pi-pfad 0px en ligne ; Einstellen : contraste 2.64:1, 0px en ligne ; « × » 2.25rem).
 
 ## Ce que la clé ne fait PAS
 - Aucun texte, aucune donnée, aucune couleur changés ; rien au bureau. **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
@@ -37,3 +37,4 @@ celles de la pose m (origin/reprise/pose-1218-m @ 2a5c88e806). Aucune migration,
 ## Bancs (UTC et Europe/Berlin)
 - `src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-aus-1219.test.jsx`
 - `src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-1219-chromium.test.js`
+- `src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-planspiel-1219-chromium.test.js` (liste seulement)
