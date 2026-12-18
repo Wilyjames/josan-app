@@ -39,8 +39,10 @@ window.__start = (stamm, refus) => createRoot(document.getElementById("w")).rend
   onZuruecknehmen: async () => ({}) }));`);
     const { rolldown } = await import("rolldown");
     writeFileSync(path.join(dir, "b.js"), await einSkript((zusatz) => rolldown({ input: eintrag, cwd: WURZEL, platform: "browser", logLevel: "silent",
-      define: { "process.env.NODE_ENV": JSON.stringify("production"), "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": JSON.stringify("production") },
-      moduleTypes: { ".js": "jsx" }, plugins: [...zusatz] })));   // LOT 3d : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)   // r29a 16.11 : l'entrée tire backendFlag.js en STATIQUE — sinon rolldown garde un 2e chunk (supabase) et refuse le format IIFE ; mesuré : codeSplitting:false / inlineDynamicImports ne suffisent pas
+      transform: { define: { "process.env.NODE_ENV": JSON.stringify("production"), "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": JSON.stringify("production") } },   // LOT 3d : rolldown 1.x lit define ici (au premier niveau : ignoré, avec avertissement)
+      moduleTypes: { ".js": "jsx" },
+      // LOT 3d : le graphe de FunktionsListe tire du CSS et le worker de pdf.js (?worker, ?url) : modules vides, comme mod-gemeinsam-1111/_chromium.js
+      plugins: [...zusatz, { name: "leer", resolveId: (src) => (/\?(url|raw|worker|inline)$/.test(src) ? "\0leer:" + src : null), load: (id) => (/\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null) }] })));   // LOT 3d : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)   // r29a 16.11 : l'entrée tire backendFlag.js en STATIQUE — sinon rolldown garde un 2e chunk (supabase) et refuse le format IIFE ; mesuré : codeSplitting:false / inlineDynamicImports ne suffisent pas
     const { chromium } = await import("playwright");
     browser = await chromium.launch({ ...(PFAD ? { executablePath: PFAD } : {}), args: ["--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
