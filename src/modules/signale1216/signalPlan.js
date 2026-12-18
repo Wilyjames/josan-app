@@ -304,7 +304,7 @@ export const SIGNALE = Object.freeze([
   T("netz_motor", "Erinnerung des Zwillings", "*", ["traeger"], "digest", "Stufen: Frist-Tag, +1 Werktag, +3 Werktage (dringend: +0, +4, +8 Std.)",
     { moment: { art: "frist" }, traegerGrund: "Wer den Schritt trägt ; Stufe 2 die Vertretung, Stufe 3 die GF.", vorher: ["glocke:netz_motor", "server:netz-motor"],
       grund: "Stufen 1/2/3/5 Werktage auch für dringende Schritte (C.3): die GF kam erst nach 5 Werktagen." }),
-  T("vertretung_meldet", "Vertretung übernimmt", "tagesbericht_vertretungrpc#1", ["traeger"], "digest", "Wenn die Vertretung übernimmt oder 3 Tage nichts geschieht",
+  T("vertretung_meldet", "Vertretung übernimmt", "d2_tagesbericht_vertretung_absagen#1",   /* ROUGES 1218 : le pas du code (D2 relu, même geste repository.js:531) ; bases posées : 20261218460000 */ ["traeger"], "digest", "Wenn die Vertretung übernimmt oder 3 Tage nichts geschieht",
     { moment: { art: "nach_ereignis", tage: [3] }, traegerGrund: "Die Vertretung des Profils, sonst die Leitung.", vorher: ["server:komm-autopilot-1214", "glocke:tagesbericht_weitergabe", "glocke:tagesbericht_weitergabe_entschieden"], grund: "Unverändert ; als Sammelmeldung." }),
   // C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») : les profils du bureau qui ont la page
   // « Mein Tagesbericht » (tagesberichtMenue, compte disposition) — pas la GF (20261127110000) ; Lohn aussi (décision du 17.12 :
