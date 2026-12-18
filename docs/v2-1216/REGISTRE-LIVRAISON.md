@@ -1,7 +1,7 @@
 # V2 · Registre de livraison (concept 4.4) — GÉNÉRÉ
 
 > Généré par `node scripts/v2-registre/registre.mjs` — ne pas modifier à la main. `--check` vérifie qu'il est à jour.
-> Production (code) : `origin/reprise/pose-1217-l` @ 975579de5c · Intégration : `origin/reprise/pose-1218-m` @ f6f53f9a15.
+> Production (code) : `origin/reprise/pose-1217-l` @ 975579de5c · Intégration : `origin/reprise/pose-1218-m` @ cf3ffdb0fc.
 > read_from : `docs/v2-1216/registre/read_from.json` (lu le 2026-12-18T15:40+01:00, prod et staging, lecture seule).
 > Tests : Lauf nicht gelesen (seule la présence des bancs dans la production est démontrée) · C26 : nicht gelesen.
 
@@ -50,7 +50,7 @@ aktiviert = la clé principale vaut « an » dans read_from de prod ; beobachtet
 | recette | **getestet** | d454b85b13 2026-12-18 | 4 Dateien · kein Bildschirm | kein Schlüssel | — | keine Fiche (kein eigener Schlüssel) | keine | 9/9 | — | — | ja | kein Schlüssel | vert @6a43136fc0 : E3 5/5·5/5, E6 5/5·5/5, H1 2/2·2/2, H2 3/3·3/3, R02 6/6·6/6, R06 13/13·13/13, R07 1/1·1/1, R08 4/4·4/4, R09 5/5·5/5, R22 5/5·5/5, R23 1/1·1/1, R25 1/1·1/1, R26 1/1·1/1, R27 1/1·1/1, R28 4/4·4/4, R29 8/8·8/8, R30 6/6·6/6, R31 1/1·1/1, R32 1/1·1/1, R33 12/12·12/12, R34 20/20·20/20, R35 5/5·5/5, R36 1/1·1/1, R42 15/15·15/15, R43 14/14·14/14, R48 12/12·12/12, R49 8/8·8/8, R50 1/1·1/1, R53 3/3·3/3 |
 | resilienz | **aktiviert** | 75fe2a4b46 2026-12-18 | 13 Dateien · kein Bildschirm | `concept:v2_resilienz_1216` | — | kein Bildschirm — reiner Motor, von keinem Profil direkt sichtbar (nur über die V2-Bildschirme, die ihn rufen). | keine | 8/8 | an | an | ja | Schlüssel AUS (Fiche: Rückweg) | kein Fall im Katalog |
 | ressourcen | **aktiviert** | 706bc5338d 2026-12-16 | 13 Dateien · kein Bildschirm | `concept:v2_ressourcen_1216` | — | kein Bildschirm — reiner Motor, von keinem Profil direkt sichtbar (nur über die V2-Bildschirme, die ihn rufen). | keine | 3/4 | an | an | ja | Schlüssel AUS (Fiche: Rückweg) | vert @6a43136fc0 : E3 5/5·5/5, E6 5/5·5/5, H2 3/3·3/3, R06 13/13·13/13, R07 1/1·1/1, R08 4/4·4/4, R09 5/5·5/5, R42 15/15·15/15, R43 14/14·14/14, R48 12/12·12/12, R49 8/8·8/8 |
-| schutz | **—** | 232b641e0d 2026-12-18 | 0 Dateien · kein Bildschirm | kein Schlüssel | — | keine Fiche (kein eigener Schlüssel) | keine | 0/1 | — | — | nein | kein Schlüssel | kein Fall im Katalog |
+| schutz | **—** | cf3ffdb0fc 2026-12-18 | 0 Dateien · kein Bildschirm | kein Schlüssel | — | keine Fiche (kein eigener Schlüssel) | keine | 0/1 | — | — | nein | kein Schlüssel | kein Fall im Katalog |
 | szenario | **aktiviert** | d598bee661 2026-12-18 | 8 Dateien · kein Bildschirm | `concept:v2_szenario_1216` | — | kein Bildschirm — reiner Motor, von keinem Profil direkt sichtbar (nur über die V2-Bildschirme, die ihn rufen). | keine | 6/6 | an | an | ja | Schlüssel AUS (Fiche: Rückweg) | kein Fall im Katalog |
 | zeit | **aktiviert** | 0b824e078d 2026-12-18 | 7 Dateien · kein Bildschirm | `concept:v2_zeit_1216` | — | keine Fiche (kein eigener Schlüssel) | keine | 1/1 | an | an | ja | Schlüssel AUS (Fiche ohne Rückweg) | vert @6a43136fc0 : R28 4/4·4/4 |
 | ziel | **aktiviert** | 75fe2a4b46 2026-12-18 | 16 Dateien · kein Bildschirm | `concept:v2_ziel_1216` | — | kein Bildschirm — reiner Motor, von keinem Profil direkt sichtbar (nur über die V2-Bildschirme, die ihn rufen). | keine | 4/4 | an | an | ja | Schlüssel AUS (Fiche: Rückweg) | vert @6a43136fc0 : R12 15/15·15/15, R13 6/6·6/6, R14 4/4·4/4, R19 13/13·13/13, R36 1/1·1/1, R60 9/9·9/9 |

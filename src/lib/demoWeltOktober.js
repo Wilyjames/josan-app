@@ -111,7 +111,7 @@ export async function seedeDemoOktober(d, { schritte = SCHRITTE } = {}) {
 }
 async function seedeDemoOktoberOhneSitzung(d, schritte) {
   const l = lageVon(d);
-  if (!l.ma.length || !l.w1) return { fehler: ["demoData sans Mitarbeiter ou sans semaine"], stand: {} };
+  if (!l.ma.length || !l.w1) return { fehler: ["demoData ohne Mitarbeiter oder ohne Woche"], stand: {} };
   const stand = {}; const fehler = [];
   for (const [name, laden] of schritte) {
     try {

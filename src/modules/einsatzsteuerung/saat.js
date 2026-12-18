@@ -626,12 +626,12 @@ const istObjekt = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 export async function personalakteSaen() {
   return sSeriell(SAAT_VERWALTUNG_KEY, async () => {
     const S = await sGet(SAAT_VERWALTUNG_KEY, null); if (!h3SicherGelesen(SAAT_VERWALTUNG_KEY)) return { gesaet: false, grund: VERWALTUNG_UNLESBAR };   // H3 · tour 3 : semer sur un repli réécrirait le registre
-    if (!istObjekt(S)) return { gesaet: false, grund: "state:verwaltung ne se relit pas comme un registre : rien n est ecrit" };
+    if (!istObjekt(S)) return { gesaet: false, grund: "state:verwaltung lässt sich nicht als Register lesen: nichts geschrieben" };
     const docs = Array.isArray(S.maDokumente) ? S.maDokumente : [];
-    if (docs.some((d) => d && istSaatAkteId(d.id))) return { gesaet: false, schon: true, grund: "la piece de la semence est deja dans state:verwaltung" };
+    if (docs.some((d) => d && istSaatAkteId(d.id))) return { gesaet: false, schon: true, grund: "Das Saat-Dokument liegt schon in state:verwaltung" };
     const A = await sGet(SAAT_PERSONALAKTE_KEY, null);
     if (istObjekt(A) && istObjekt(A.dokumente) && Object.keys(A.dokumente).some(istSaatAkteId)) {
-      return { gesaet: false, schon: true, grund: "la part sensible de la semence est deja dans la Personalakte (migration passee) : purger d abord" };
+      return { gesaet: false, schon: true, grund: "Der sensible Teil der Saat liegt schon in der Personalakte (frühere Migration): erst purgieren" };
     }
     await sSet(SAAT_VERWALTUNG_KEY, { ...S, maDokumente: [...docs, saatAkteDokument()] });
     return { gesaet: true };

@@ -679,7 +679,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/zeitbefund/repository.js:533",
-     "quoi": "ist_abweichung — exclue pour ma (!ma) : une Ist « offen » du Sakra ne sonne pas depuis la porte",
+     "quoi": "ist_abweichung — für ma ausgeschlossen (!ma): eine « offene » Ist des Sakra klingelt vom Tor aus nicht",
      "devrait": true
     }
    ],
@@ -867,7 +867,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/zeitbefund/repository.js:549",
-     "quoi": "ist_nach_abrechnung → dispo:lohn (déjà décompté)",
+     "quoi": "ist_nach_abrechnung → dispo:lohn (schon abgerechnet)",
      "devrait": false
     },
     {
@@ -1204,7 +1204,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/zeitbefund/repository.js:737",
-     "quoi": "aucune cloche aux GESEHEN_ROLLEN (chefin, teamleiter, master) qui doivent poser le gesehen",
+     "quoi": "keine Glocke an die GESEHEN_ROLLEN (chefin, teamleiter, master), die gesehen setzen müssen",
      "devrait": true
     }
    ],
@@ -1855,7 +1855,7 @@
     "D4.zeitbefund.istFreigabe"
    ],
    "weiter_extern": [
-    "Lohn : cloche ist_nach_abrechnung à dispo:lohn quand la case est déjà décomptée (src/modules/zeitbefund/repository.js:549)"
+    "Lohn: Glocke ist_nach_abrechnung an dispo:lohn, wenn das Feld schon abgerechnet ist (src/modules/zeitbefund/repository.js:549)"
    ],
    "ereignis": {
     "art": "frist",

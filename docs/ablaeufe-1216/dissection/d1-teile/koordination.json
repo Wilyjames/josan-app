@@ -152,7 +152,7 @@
         {
           "type": "cloche",
           "ou": null,
-          "quoi": "le porteur (besitzerRolle) n'apprend pas qu'une pièce a été ajoutée",
+          "quoi": "der Träger (besitzerRolle) erfährt nicht, dass ein Dokument hinzugefügt wurde",
           "devrait": true
         }
       ]
@@ -481,7 +481,7 @@
         {
           "type": "cloche",
           "ou": null,
-          "quoi": "l'autre bout du fil (porteur ou demandeur) n'est pas prévenu d'un nouveau message",
+          "quoi": "die andere Seite des Fadens (Träger oder Antragsteller) wird über eine neue Nachricht nicht benachrichtigt",
           "devrait": true
         }
       ],
@@ -539,7 +539,7 @@
         {
           "type": "cloche",
           "ou": null,
-          "quoi": "la tragende Abteilung (besitzerRolle) n'est pas prévenue que sa tâche est supprimée",
+          "quoi": "die tragende Abteilung (besitzerRolle) erfährt nicht, dass ihre Aufgabe gelöscht ist",
           "devrait": true
         }
       ],
@@ -974,7 +974,7 @@
         {
           "type": "cloche",
           "ou": null,
-          "quoi": "l'Abteilung autrice n'apprend pas que son rapport (et ses Kennzahlen) a été supprimé",
+          "quoi": "die verfassende Abteilung erfährt nicht, dass ihr Bericht (und ihre Kennzahlen) gelöscht wurde",
           "devrait": true
         }
       ],
@@ -1490,7 +1490,7 @@
         {
           "type": "cloche",
           "ou": null,
-          "quoi": "l'Abteilung visée voit sa cloche disparaître sans apprendre que le Ziel est supprimé",
+          "quoi": "die betroffene Abteilung sieht ihre Glocke verschwinden, ohne zu erfahren, dass das Ziel gelöscht ist",
           "devrait": true
         }
       ]
@@ -1982,7 +1982,7 @@
           "geste": "koordination.aufgabeZuweisen",
           "profil": "teamleiter",
           "ecran": "Alle Aufgaben",
-          "frist": "deadline saisie (TeamleiterBereich.jsx:533) ; escalade après 24 h (logic.js:2107)"
+          "frist": "Frist erfasst (TeamleiterBereich.jsx:533); Eskalation nach 24 h (logic.js:2107)"
         },
         {
           "geste": "koordination.aufgabeKommentieren",

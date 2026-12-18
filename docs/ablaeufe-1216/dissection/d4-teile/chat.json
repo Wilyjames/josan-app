@@ -1078,7 +1078,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/repository.js:1003",
-     "quoi": "chat_nachricht « Neue Nachricht: <Baustelle|Abteilung|Auteur> » (chatNachrichtNotifs) aux rôles Dispo/Abteilung ou au collègue ma:<id>",
+     "quoi": "chat_nachricht « Neue Nachricht: <Baustelle|Abteilung|Autor> » (chatNachrichtNotifs) an die Rollen Dispo/Abteilung oder an den Kollegen ma:<id>",
      "devrait": false
     },
     {
@@ -1213,7 +1213,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/useUmfragen.js:44",
-     "quoi": "aucune cloche à l'auteur quand on vote",
+     "quoi": "keine Glocke an den Autor, wenn abgestimmt wird",
      "devrait": true
     }
    ],
@@ -1334,7 +1334,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/useTermine.js:48",
-     "quoi": "aucune cloche aux personnes qui avaient zugesagt",
+     "quoi": "keine Glocke an die Personen, die zugesagt hatten",
      "devrait": true
     }
    ],
@@ -1403,7 +1403,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/bearbeitungGlocke.js:69",
-     "quoi": "cloches chat_nachricht relancées aux mêmes ids (clé chat:bearbeitung_glocke_1121, AUS)",
+     "quoi": "Glocken chat_nachricht erneut an dieselben ids (Schalter chat:bearbeitung_glocke_1121, AUS)",
      "devrait": false
     }
    ],
@@ -1723,7 +1723,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:8",
-     "quoi": "aucune diffusion voulue (en-tête l.8-11) : les membres ne sont prévenus que par la relecture 30 s",
+     "quoi": "keine Verteilung gewollt (Kopf l.8-11): die Mitglieder erfahren es nur durch das Neulesen alle 30 s",
      "devrait": false
     }
    ],
@@ -1848,7 +1848,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/teamRechte.js:76",
-     "quoi": "aucune cloche à l'auteur dont le message est masqué",
+     "quoi": "keine Glocke an den Autor, dessen Nachricht ausgeblendet wird",
      "devrait": true
     }
    ],
@@ -1912,7 +1912,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/repository.js:1003",
-     "quoi": "chat_nachricht à l'équipe planifiée (ma:<id>) et aux autres profils Dispo (dispoChatRollen)",
+     "quoi": "chat_nachricht an das eingeplante Team (ma:<id>) und die anderen Dispo-Profile (dispoChatRollen)",
      "devrait": false
     },
     {
@@ -2193,7 +2193,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/components/TeamGruppen.jsx:164",
-     "quoi": "aucune cloche aux membres ajoutés",
+     "quoi": "keine Glocke an die hinzugefügten Mitglieder",
      "devrait": true
     }
    ],
@@ -2265,7 +2265,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/gruppen.js:111",
-     "quoi": "aucune cloche client aux membres (la Lesebestätigung n'est visible qu'en ouvrant la bande)",
+     "quoi": "keine Glocke im Client an die Mitglieder (die Lesebestätigung ist nur beim Öffnen des Bands zu sehen)",
      "devrait": true
     }
    ],
@@ -2355,7 +2355,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/repository.js:1003",
-     "quoi": "chat_nachricht au profil d'en face (jamais une personne)",
+     "quoi": "chat_nachricht an das Profil gegenüber (nie an eine Person)",
      "devrait": false
     }
    ],

@@ -665,7 +665,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/koordination/repository.js:546",
-     "quoi": "aucune cloche au poseur quand la tâche est bloquée",
+     "quoi": "keine Glocke an die Person, die die Aufgabe gesetzt hat, wenn die Aufgabe blockiert ist",
      "devrait": true
     }
    ],
@@ -876,7 +876,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/koordination/repository.js:863",
-     "quoi": "aucune cloche au destinataire du message",
+     "quoi": "keine Glocke an den Empfänger der Nachricht",
      "devrait": true
     }
    ],
@@ -1527,7 +1527,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "Le geste réel qui lève l'anomalie se fait dans le module source (kraftstoff Beleg, verwaltung Dokument, ln, bestaetigung) — hors lot"
+    "Die echte Geste, die die Auffälligkeit behebt, geschieht im Quellmodul (kraftstoff Beleg, verwaltung Dokument, ln, bestaetigung) — außerhalb des Pakets"
    ],
    "ereignis": {
     "art": "signal",
@@ -2147,7 +2147,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "La boîte du rôle de la ligne et master reçoivent la cloche verlauf_richtiggestellt (lecture seule, aucune suite écrite)"
+    "Das Fach der Rolle der Zeile und master erhalten die Glocke verlauf_richtiggestellt (nur lesend, keine geschriebene Folge)"
    ],
    "ereignis": {
     "art": "eingabe",

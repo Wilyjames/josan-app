@@ -724,7 +724,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/assistent/handeln.js:183",
-     "quoi": "wartendeEntwuerfe : la ligne « wartet auf Ja » lue par la Lage/Kompass (pas une cloche)",
+     "quoi": "wartendeEntwuerfe: die Zeile « wartet auf Ja », gelesen von Lage/Kompass (keine Glocke)",
      "devrait": false
     }
    ],
@@ -906,7 +906,7 @@
     {
      "type": "verlauf",
      "ou": "src/lib/assistent/auftragLauf.js:343",
-     "quoi": "jaMessen « korrigiert » (mesure, pas une trace Verlauf)",
+     "quoi": "jaMessen « korrigiert » (Messung, keine Verlaufsspur)",
      "devrait": false
     }
    ],
@@ -1553,7 +1553,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/mitteilungen/MsgsView.jsx:201",
-     "quoi": "aucune trace de l'édition",
+     "quoi": "keine Spur der Bearbeitung",
      "devrait": true
     }
    ],
@@ -1594,7 +1594,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/mitteilungen/MsgsView.jsx:206",
-     "quoi": "aucune trace de la suppression",
+     "quoi": "keine Spur der Löschung",
      "devrait": true
     }
    ],
@@ -1690,7 +1690,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/rechte/ModuleJeProfil.jsx:59",
-     "quoi": "aucune cloche aux comptes du profil changé",
+     "quoi": "keine Glocke an die Konten des geänderten Profils",
      "devrait": true
     }
    ],
@@ -1721,7 +1721,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/rechte/RechteMatrix.jsx:73",
-     "quoi": "aucune cloche aux comptes du rôle",
+     "quoi": "keine Glocke an die Konten der Rolle",
      "devrait": true
     }
    ],
@@ -1998,7 +1998,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "Regler (zwillingRegler/etape7) : appliquer l'Entwurf avec son propre Ja"
+    "Regler (zwillingRegler/etape7): den Entwurf mit eigenem Ja anwenden"
    ],
    "ereignis": {
     "art": "eingabe",
@@ -2073,7 +2073,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "Profil porteur : réponse par smart_relais_beantworten (src/modules/smart/relaisRepository.js:46), revenue dans le fil du demandeur"
+    "Tragendes Profil: Antwort über smart_relais_beantworten (src/modules/smart/relaisRepository.js:46), zurück im Faden des Antragstellers"
    ],
    "ereignis": {
     "art": "signal",
@@ -2634,7 +2634,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "Le MA lit la cloche mitteilungNotif dans sa Mappe (hors lot)"
+    "Der MA liest die Glocke mitteilungNotif in seiner Mappe (außerhalb des Pakets)"
    ],
    "ereignis": {
     "art": "db",
@@ -2715,7 +2715,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "Chaque MA reçoit la cloche (Mappe, hors lot)"
+    "Jeder MA erhält die Glocke (Mappe, außerhalb des Pakets)"
    ],
    "ereignis": {
     "art": "eingabe",
@@ -2855,7 +2855,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "Les comptes du rôle voient leur menu changer (rechteAbonnieren) — aucune cloche"
+    "Die Konten der Rolle sehen ihr Menü sich ändern (rechteAbonnieren) — keine Glocke"
    ],
    "ereignis": {
     "art": "eingabe",
@@ -2869,7 +2869,7 @@
    "signal_aus": [
     {
      "art": "glocke",
-     "typ": "aucune cloche aux comptes du rôle",
+     "typ": "keine Glocke an die Konten der Rolle",
      "ou": "src/modules/rechte/RechteMatrix.jsx:73",
      "soll": true
     }
