@@ -15,6 +15,7 @@ import { fahrzeugePruefen } from "../ressourcen/fahrzeug.js";
 import { bettenPruefen } from "../ressourcen/betten.js";
 import { materialPruefen } from "../ressourcen/material.js";
 import { schlechtester, stundenText } from "../kern/index.js";
+import { modellVorbereiten, projektDomaene } from "./modellTeil.js";   // F-branchement : seulement si welt.modell (clé concept:v2_modell_1218)
 
 export { ZUSTAND };
 const liste = (x) => (Array.isArray(x) ? x : []);
@@ -34,7 +35,9 @@ export const personalBedarf = (e) => ({ engagementId: e.engagementId, baustelle:
  *   material    : { artikel, reservierungen, quellen } | null
  */
 export function gesamtPruefen(welt = {}) {
-  const engagements = liste(welt.engagements).filter((e) => e && e.engagementId && e.segment);
+  const roh = liste(welt.engagements).filter((e) => e && e.engagementId && e.segment);
+  const M = welt.modell && typeof welt.modell === "object" ? modellVorbereiten(roh, welt.modell) : null;   // absent = comme avant
+  const engagements = M ? M.engagements : roh;
   const p = welt.personal || {};
   const personal = personalPruefen({ ...p, bedarfe: engagements.map(personalBedarf) });
   const team = (id) => personal.zuteilungen.filter((z) => z.engagementId === id && !z.zweitfunktion);
@@ -64,12 +67,14 @@ export function gesamtPruefen(welt = {}) {
     material = materialPruefen({ ...welt.material, bedarfe });
   }
 
+  const projekt = M ? projektDomaene(engagements, welt.modell) : null;
   const jeEngagement = engagements.map((e) => {
     const d = {
       personal: personal.verdikte.find((v) => v.engagementId === e.engagementId) || null,
       fahrzeug: fahrzeug ? fahrzeug.verdikte.find((v) => v.engagementId === e.engagementId) || null : null,
       bett: betten ? betten.verdikte.find((v) => v.engagementId === e.engagementId) || null : null,
       material: material ? material.verdikte.find((v) => v.engagementId === e.engagementId) || null : null,
+      ...(projekt ? { projekt: projekt.get(e.engagementId) || null } : {}),
     };
     const zustaende = Object.values(d).filter(Boolean).map((v) => v.zustand);
     const zustand = schlechtester(zustaende);
@@ -94,6 +99,7 @@ export function gesamtPruefen(welt = {}) {
     minutenIndividuell: personal.summe.minutenBesetzbar };
   summe.text = `${stundenText(summe.minutenBereit)} bereit, ${stundenText(summe.minutenBedingt)} unter Bedingungen, ${stundenText(summe.minutenExponiert)} nicht möglich (von ${stundenText(summe.minutenGefordert)})`;
   return { kopie: true, schreibt: false, jeEngagement, summe, personal, fahrzeug, betten, material,
+    ...(M ? { modell: { mandat: M.mandat, auftraegeGelesen: M.auftraegeGelesen, projekt: [...projekt.values()] } } : {}),
     zuteilungen: [...personal.zuteilungen, ...(fahrzeug ? fahrzeug.zuteilungen : []), ...(betten ? betten.zuteilungen : []), ...(material ? material.zuteilungen : [])] };
 }
 

@@ -1,9 +1,10 @@
 # concept:v2_modell_1218 — V2 · le modèle complété (Lot F de LISTE-RESTE §3.F ; plan 1217, fenêtre V2)
 
 **Clé** : `read_from["concept:v2_modell_1218"] = "an"` — AUS par défaut. Lue par `src/modules/v2/modell/schalter.js` (`v2ModellAn`).
-Les moteurs de `src/modules/v2/modell/` sont PURS et ne lisent aucune clé. Aujourd'hui, aucun lecteur ni écran ne les appelle :
-clé AUS, absente ou autre chose que « an » → app identique à l'octet. Un lecteur réel (anschluss) ou un écran qui s'en servira
-devra passer par `v2ModellAn()`.
+Les moteurs de `src/modules/v2/modell/` sont PURS et ne lisent aucune clé. La clé est lue à UN endroit :
+`src/modules/v2/anschluss/echt.js` (`lauf`) ; AN → il pose `welt.modell` (`modellLesung`) et `szenario/gesamt.js` appelle
+`szenario/modellTeil.js` (F1 + F3). Clé AUS, absente ou autre chose que « an » → `welt.modell` absent → sortie identique à l'octet
+(banc `szenario/__tests__/gesamt-modell-1218.test.js` : 200 mondes contre le témoin figé, et le calcul réel clé absente/aus/ja).
 
 **Rückweg** : clé absente ou ≠ "an" → les formes du kern (`kern/vertrag.js`, non modifié) seules, comme avant.
 
@@ -60,9 +61,18 @@ Concept 4.1, 5.3, 6.2–6.6, 7.4, 7.5, 7.7 ; E1-100, 103, 190, 210, 211, 215, 22
 - **Reliquat** ventilé (späte Korrektur, anderes Zeitfenster, Zustand ausgeschlossen, ohne Kennung, nicht erklärt — jamais forcé).
 - **Identité d'un bloc déplacé** : sid, sinon signature unique, sinon à rapprocher.
 
+## Branchement dans gesamtPruefen (F1 + F3, ordre COORD 18:33)
+- **F1** : un Auftrag lu fixe la protection (commande ferme → protégée ; demandée, enveloppe, hypothèse → non) ; sans Auftrag
+  lisible, la protection du plan reste telle quelle et le mandat porte la question « Art der Anfrage nicht gelesen ».
+- **F3** : un domaine de plus, `projekt`, dans `jeEngagement[].domaene` ; le verdict d'engagement est le plus défavorable.
+- **Lecteurs réels : aucun aujourd'hui.** Clé AN, `modellLesung` rend donc tout à null : chaque engagement a
+  `projekt` « zu bestätigen » (« Projektzuordnung nicht gelesen », « keine LV-Position angegeben ») et ne peut plus être
+  « bereit » ; le personnel et la protection ne changent pas. Les verdicts des écrans (`verdiktGesamt`, domaines de Schicht)
+  ne montrent pas encore `projekt`.
+
 ## Pas encore
-Personne n'appelle encore F1, F3, F4 ni F5 : leur branchement dans les verdicts (personal, szenario/gesamt), les lecteurs réels
-(anschluss) et les écrans attend la clé et une décision de la coordination. Aucune source de l'app ne porte aujourd'hui la nature
+F4 et F5 ne sont appelés par personne ; F1 et F3 seulement par gesamtPruefen, clé AN. Les lecteurs réels (anschluss) et les
+écrans attendent une décision de la coordination. Aucune source de l'app ne porte aujourd'hui la nature
 de la demande, les horaires d'accès, les LV-Abrufe par position ni les numéros d'inventaire réservés : les lecteurs restent à écrire.
 Non repris de §3.F : « résultat attendu » et « conditions » de l'unité de décision (E1-037), les 4 états du maillon 4 et le
 maillon 5 (E1-203/204, lecteurs), le choix « économie ou réserve » du décideur (E1-305, écran).
