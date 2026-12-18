@@ -46,7 +46,8 @@ Sha de test : **4b5d042964** (P1 + P2 + P3, toutes les nouveautés derrière des
   pupitre-motor-1217 13/13 en UTC et Berlin ; gardes planspiel-1215-garde 8/8 fichiers + lecteurs UTC et Berlin (d73daa64c8).
 - Captures (scène navigateur, données inventées, scratchpad de la session) : P1, P2 (barre, aperçu, après), P3 (moteur, Probe,
   après) en 390/1280 clair/sombre ; parcours P2 (78 réglages puis Rückgängig) et P3 (Netz 6 changements → version 4 ; 82 Ketten) OK.
-- EN COURS (lancé 13:48 UTC) : banc planspiel-1215-sicherheit UTC puis Berlin (timeout 3600), puis série de 92 fichiers
+- planspiel-1215-sicherheit UTC : 9/9 (8 + parcours clé pupitre AN), 1 079 s, sha 4b5d042964.
+- EN COURS : banc planspiel-1215-sicherheit Berlin (timeout 3600), puis série de 92 fichiers
   (tests touchés + gardes + vernetzung + signale1216 + chiffres-einsatz + vertretung-pglite + alt-weg) UTC puis Berlin.
   Ensuite : « P LOT 1/2/3 PRÊT » à la coordination.
 
