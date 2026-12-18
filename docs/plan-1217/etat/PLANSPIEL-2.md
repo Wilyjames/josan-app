@@ -17,5 +17,8 @@ Mission : lesen/innen/<domaene>.js (Kraftstoff, Fuhrpark, Material, Unterkunft, 
 - 18.12 19:29Z : LOT 3 MATERIAL PRÊT. lesen/innen/material.js (articles + Mindestbestand, chaque pièce par n° d'inventaire = dernier mouvement, Ausgaben/Übergaben, Verlust/Schaden, Rückgaben à contrôler, nicht erhalten, Verbrauch ; aucun prix). Bancs UTC et Berlin : material 10/10, kraftstoff 20/20, fuhrpark 10/10, baustelle-innen 8/8, mitarbeiter-innen 11/11, profil-innen 13/13, garde-lecteurs 6/6, garde-paie 4/4, garde-cles 4/4, messung-alles 25/25. Manifeste des clés régénéré par script (1135, --pruefen 0). Build factice 142 assets, 0 hôte.
 - NB : l'heure « 19:48 » de la SYNC précédente était fausse (horloge machine 19:25) ; heures prises désormais par `date -u`.
 
+- 18.12 19:36Z : ordre COORD LOT 4 — inventaire des éléments cliquables de la ville (pose-1217-l @ 657fa6e8c1).
+- 18.12 19:45Z : LOT 4 INVENTAIRE FAIT → docs/plan-1217/PLANSPIEL-INNEN-INVENTAR.md (1 412 éléments de fiche.gen.json : 346 servis, 1 046 MANQUE, 20 paie sans intérieur), régénérable par scripts/planspiel-1218/{inventar,md}.py. Partage : P3 = Wochenplan (84), Tagesberichte/LN (48), Projekte (39) ; P2 = Signale/Koordination (163), QM (55), Finanzen+Statistik (45), Verwaltung (35), Kommunikation (12), Zwilling-Maschinerie (565).
+
 ## Prochain point
-Mes 3 domaines (Kraftstoff, Fuhrpark, Material) sont livrés. Unterkunft, Fahrgemeinschaft, Anträge = PLANSPIEL-3. En attente d'ordre de COORD.
+LOT 5 : lesen/innen/signale.js (Signale / Koordination), puis qm.js, finanzen.js, verwaltung.js, kommunikation.js, zwilling.js.
