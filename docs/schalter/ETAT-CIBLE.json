@@ -4032,6 +4032,16 @@
    "fiche": "docs/schalter/planspiel-pupitre-stopp-1217.md",
    "migration": "20261218450000_bereich_stopp.sql",
    "bemerkung": "18.12 (fenêtre P, LOT 5) : garde lue par 20261218450000_bereich_stopp.sql (public.zwilling_bereich_stopp_an) : Bereich gestoppt → vernetzung_stufe rend 0 ; gestes Stopp / Wieder starten (Geschäftsführung). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "concept:v2_ueberwachung_1218",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/concept-v2-ueberwachung-1218.md",
+   "migration": "20261218200000_v2_ueberwachung.sql",
+   "bemerkung": "18.12 (V2-TERRAIN, R8) : garde lue par 20261218200000_v2_ueberwachung.sql (public.v2_ueberwachung_an) : fermeture datée des faits Zwilling, pouls de surveillance. Entrée ajoutée à l'état du dépôt par la coordination (null = clé absente = AUS ; lu en prod le 18.12 20:33Z par la sonde EINSTELLUNG : absente)."
   }
  ]
 }
