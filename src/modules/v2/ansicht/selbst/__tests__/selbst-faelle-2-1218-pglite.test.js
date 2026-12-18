@@ -35,6 +35,8 @@ const W = ["a1111111-1111-4111-8111-111111111111", "a2222222-2222-4222-8222-2222
 const T = "b1111111-1111-4111-8111-111111111111";
 const P1 = "c1111111-1111-4111-8111-111111111111", P2 = "c2222222-2222-4222-8222-222222222222", P3 = "c3333333-3333-4333-8333-333333333333";
 
+// MINUIT BERLIN (pose m, 18.12) : la fonction compte le JOUR de Berlin ; « now() - 30 minutes » tombait la veille entre 23:00 et 24:00 UTC
+// (00:00-01:00 Berlin) → ③ versuche 2. Les actions datées partent de MIDI Berlin du jour courant (jamais près d'une borne, changement d'heure compris).
 beforeAll(async () => {
   db = await weltAufbauen();
   await schalter({ "tagesbericht:modul": "an", "tagesbericht:ablauf": "an" });
@@ -46,7 +48,7 @@ beforeAll(async () => {
   await vg(V[0], 1, "geschlossen", "erledigt"); await vg(V[1], 2, "offen", null); await vg(V[2], 3, "offen", null); await vg(V[3], 4, "geschlossen", "abgebrochen");
   let n = 0;
   const ak = (v, aktion = "starten", von = "motor", vor = "30 minutes") => { n += 1; return q(`insert into public.netz_motor_aktionen (schluessel, aktion, vorgang_id, ablauf_id, nr, anlass, stufe, simuliert, zustand, erledigt_am, erledigt_von)
-    values ($1, $2, $3, 'banc_selbst', 1, 'banc', 3, false, 'ausgefuehrt', now() - $4::interval, $5)`, [`banc:s2:${n}`, aktion, v, vor, von]); };
+    values ($1, $2, $3, 'banc_selbst', 1, 'banc', 3, false, 'ausgefuehrt', ((now() at time zone 'Europe/Berlin')::date + time '12:00') at time zone 'Europe/Berlin' - $4::interval, $5)`, [`banc:s2:${n}`, aktion, v, vor, von]); };
   await ak(V[0]); await ak(V[0], "erinnern", "motor", "20 minutes"); await ak(V[0], "erinnern", "motor", "10 minutes");
   await ak(V[1]); await ak(V[1], "schliessen", "77777777-7777-4777-8777-777777777777", "5 minutes"); await ak(V[2]); await ak(V[3]);
   // Kommunikation : W0 relancée deux fois puis décidée par la personne ; W1 relancée puis tranchée automatiquement ; W2 relancée, ouverte
