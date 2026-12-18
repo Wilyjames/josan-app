@@ -310,7 +310,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
   // espace — les deux formes désignaient le même acte. Le libellé lisible est
   // dans AKTION_LABEL ; l'ancienne clé y reste, marquée « historique ».
   const pauseVorherRef=React.useRef({});
-  const[maEntwurf,setMaEntwurf]=useState(null);const maAnlage=maAnlageAn();const maAnlageKlick=(e)=>{const z=e.target&&e.target.closest&&e.target.closest('[data-anker="verwaltung-stamm-nouveau-mitarbeiter"]');if(!z||z.disabled)return;e.preventDefault();e.stopPropagation();setMaEntwurf("");};const updM=(id,f,v)=>ausstehendMerken(upd(id,f,v),{id,feld:f,wert:f==="tel"?normTel(v):v});const anlegenMitName=(name)=>{const m=neuerMitarbeiterMitSpur();if(!m)return null;const alt=m.name;m.name=name;setMaSuche("");const p=ausstehendMerken(stammNeueFiche.schreiben(m,()=>mitarbeiterSchreiben(frisch=>({...frisch,mitarbeiter:(frisch.mitarbeiter||[]).some(x=>x&&x.id===m.id)?(frisch.mitarbeiter||[]).map(x=>x&&x.id===m.id&&x.name===alt?{...x,name}:x):[...(frisch.mitarbeiter||[]),m]}))).then(()=>true,e=>{toast(tt(schreibFehlerText(e)),"err");return false;}),{id:m.id,feld:"name",wert:name});p.then(ok=>{if(ok&&alt!==name)Promise.resolve(logEreignis({domaene:"stammdaten",aktion:"mitarbeiter_geaendert",ref:m.id,vorher:alt,nachher:name,details:{feld:"name",name}})).catch(()=>{});});stammMaZeileSofort(m.id);neueFicheZeigen(m.id);setMaEntwurf(null);return p;}; /* 18.12 PRIORITÄT 1 : stammdaten:ma_anlage_1218 (AUS) — maAnlage.js */
+  const[maEntwurf,setMaEntwurf]=useState(null);const maAnlage=maAnlageAn();useEffect(()=>{if(!maAnlage||typeof document==="undefined")return;const f=(e)=>{const b=e.target&&e.target.closest&&e.target.closest("button");if(!b||b.disabled||b.textContent.trim()!==tt("+ Mitarbeiter"))return;e.preventDefault();e.stopPropagation();setMaEntwurf("");};document.addEventListener("click",f,true);return()=>document.removeEventListener("click",f,true);},[maAnlage]);const einladenNachSchreiben=async(m)=>{await ausstehendAbwarten();const f=ficheNachSchreiben(m);const sp=einladenSperre(f);if(sp)return toast&&toast(tt(sp),"warn");return inviteMA(f);};const updM=(id,f,v)=>ausstehendMerken(upd(id,f,v),{id,feld:f,wert:f==="tel"?normTel(v):v});const anlegenMitName=(name)=>{const m=neuerMitarbeiterMitSpur();if(!m)return null;const alt=m.name;m.name=name;setMaSuche("");const p=ausstehendMerken(stammNeueFiche.schreiben(m,()=>mitarbeiterSchreiben(frisch=>({...frisch,mitarbeiter:(frisch.mitarbeiter||[]).some(x=>x&&x.id===m.id)?(frisch.mitarbeiter||[]).map(x=>x&&x.id===m.id&&x.name===alt?{...x,name}:x):[...(frisch.mitarbeiter||[]),m]}))).then(()=>true,e=>{toast(tt(schreibFehlerText(e)),"err");return false;}),{id:m.id,feld:"name",wert:name});p.then(ok=>{if(ok&&alt!==name)Promise.resolve(logEreignis({domaene:"stammdaten",aktion:"mitarbeiter_geaendert",ref:m.id,vorher:alt,nachher:name,details:{feld:"name",name}})).catch(()=>{});});stammMaZeileSofort(m.id);neueFicheZeigen(m.id);setMaEntwurf(null);return p;}; /* 18.12 PRIORITÄT 1 : stammdaten:ma_anlage_1218 (AUS) — maAnlage.js */
   const pauseJournal=(aktion,ref,vorher,nachher)=>{
     const a=vorher==null||vorher===""?"—":String(vorher);
     const b=nachher==null||nachher===""?"—":String(nachher);
@@ -563,7 +563,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     catch(e){setKonten(k=>k||[]);setKontenFehler(klartextBreit((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden.")));if(!(typeof konten!=="undefined"&&konten===null))toast&&toast(e.message,"warn");}};   /* A1 anciens-39 (14.11) : la lecture d'OUVERTURE (liste encore jamais lue : konten === null) ne lance plus de toast par-dessus l'écran (il couvrait « Baustelle → Büro umstellen » à 390) ; son échec se lit à sa place (l.1193). Une relecture ratée, liste déjà là, garde son toast (C1). `typeof` : les bancs qui découpent loadKonten (lot-c C1, k4 ⑧) ne passent pas `konten` — ils gardent le toast d'avant. */
   useEffect(()=>{if(isAdmin||darfEinladen){const c=kontenAusCache(kontenSchl);if(c)setKonten(c);else loadKonten();} },[]);
   const accOf=(m)=>kontoDerAdresse((konten||[]).filter(p=>p.mitarbeiter_id===m.id||(p.role==="mitarbeiter"&&!p.mitarbeiter_id&&mailGleich(p.email,m.email))||kontoFixPerMail(p,m,lebend)),m);const lebend=lebendeIds(sd.mitarbeiter);   // M3 konto-fix 1208 (B2 · B3/G5) : aussi par e-mail le compte d'une fiche SUPPRIMÉE (Wiedereintritt) et le compte Disposition sans fiche — modules/stammdaten/kontoFix1208.js   // R29A-6 (11.11) : la clé de la maison (trim + NFKC + casse), comme inviteMA · r33 : apres une adresse corrigee, deux comptes portent la fiche — celui de l adresse ACTUELLE d abord (verwaltung/logic.js)
-  const inviteMA=async(m)=>{if(maAnlage){await ausstehendAbwarten();m=ficheNachSchreiben(m);const sp=einladenSperre(m);if(sp)return toast&&toast(tt(sp),"warn");}if(!m.email)return toast&&toast("Zuerst E-Mail eintragen","warn");
+  const inviteMA=async(m)=>{if(!m.email)return toast&&toast("Zuerst E-Mail eintragen","warn");
     setBusyK(m.id);try{const result=await callAdmin({action:"invite",email:m.email.trim(),role:"mitarbeiter",mitarbeiter_id:m.id,redirectTo:location.origin});
       // n°169 — même acte, même trace : l'écran des Stammdaten invite aussi.
       /* AUD-D01-G1-009 (04.11.2026) : tracé côté SERVEUR (admin-accounts → verlauf_anhaengen).
@@ -1134,7 +1134,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           d'origine, inchangee, colonne pour colonne.
           ============================================================ */}
       {(()=>{const n=(sd.mitarbeiter||[]).filter(m=>maPasst(m,maSuche)).length;const alle=(sd.mitarbeiter||[]).length;
-        return <div className="ma-suche" style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",margin:"0 0 10px"}} onClickCapture={maAnlage?maAnlageKlick:undefined}>
+        return <div className="ma-suche" style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",margin:"0 0 10px"}}>
           <input className="inp" type="search" data-anker="stammdaten.mitarbeiter-suche" value={maSuche} onChange={e=>setMaSuche(e.target.value)}
             placeholder={maSuchePh} ref={maSucheFeld} title={maSucheTitel} aria-label={tt("Mitarbeiter suchen")}
             style={{flex:"1 1 auto"}}/><button type="button" className="btn-addp" style={{width:"auto",marginTop:0}} disabled={!maDarf} title={!maDarf?tt("Mitarbeiter-Stammdaten pflegt hier nur, wer das Recht dazu hat (mitarbeiter.write / Schreibrecht Planung, Verwaltung oder Import)."):""} data-anker="verwaltung-stamm-nouveau-mitarbeiter" onClick={add}>{tt("+ Mitarbeiter")}</button>{/* 25.10 (Proprietaire) : le MEME geste qu en bas de la liste. Avec 87 fiches en cartes sur un telephone, le bouton du bas est a des ecrans de distance — un geste qu on ne peut pas atteindre est un geste qui « ne marche pas ». Pose ICI, juste apres le champ de recherche : sa ligne ne porte AUCUNE garde, et le banc S21 ⑨ lit exactement cela. */}
@@ -1184,7 +1184,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
             if(stand.st==="einladbar")
               return(<button className="btn-ghost sm" disabled={busyK===m.id||!!sammelLauf||!!(maAnlage&&einladenSperre(m))}
                 title={maAnlage&&einladenSperre(m)?tt(einladenSperre(m)):busyK===m.id?tt("Die Einladung läuft gerade."):sammelLauf?tt("Ein Sammelversand läuft gerade — bitte abwarten."):stand.titel}
-                data-anker="master-einladen" data-id={m.id} onClick={()=>inviteMA(m)}>{busyK===m.id?"…":tt("Einladen")}</button>);
+                data-anker="master-einladen" data-id={m.id} onClick={()=>maAnlage?einladenNachSchreiben(m):inviteMA(m)}>{busyK===m.id?"…":tt("Einladen")}</button>);
             // 07.10.2026 — LE CHEMIN DE RETOUR. Un compte invité et jamais
             // confirmé n'avait que « Reset » et « Löschen » : pour renvoyer un
             // courriel perdu il fallait détruire l'accès. Le renvoi est ici,
@@ -1215,7 +1215,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
             <td colSpan={99} data-anker="stammdaten.verbunden-tiroir">
               <VerbundenTiroir name={clean(m.name)} welt={verbundenWelt} profil={drole} maId={m.id||""}/>
             </td></tr>):null]}</StammMaZeile>))}</tbody></table></div>
-      {maDarf?<button className="btn-addp" style={{marginTop:10}} onClick={maAnlage?()=>setMaEntwurf(""):add}>{tt("+ Mitarbeiter")}</button>:null}
+      {maDarf?<button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>:null}
       {/* 07.10.2026 · Wortlaut 391 — « UN BOUTON QUI PERMET D'INVITER TOUT CEUX
           QUI SONT INVITABLES EN MÊME TEMPS ». Il ne propose QUE ce qui reste
           à envoyer : ni les comptes actifs, ni les comptes désactivés, ni
