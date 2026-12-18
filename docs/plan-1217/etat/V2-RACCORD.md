@@ -112,8 +112,16 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   Tests UTC + Berlin : abdeckung 30/30 + toute la batterie anschluss/juges/chromium verte ; keine-paie 143/144 (rouge V2-SELBST, corrigé
   sur sa branche). Build rc 0, 139 assets, 0 hôte.
 
+- LOT 4e (sécurité, préalable à l'allumage de tout écran V2), branche reprise/v2-raccord-rechte-1218 (depuis e3b8bcbfbb) :
+  anschluss/sicht.js = filtre de droits du profil courant (droits du Verlauf par domaine, verlauf_domaene_recht recopié et vérifié,
+  table role_permissions de l'app via lib/rechteSpeicher.js, profil via lib/akteurKarte.js, sans paie) sur Lage, Wochenplan,
+  Dossier, Vergleich, Krise, bande des sources, Josan, Meine Signale. Jamais montant de paie ni motif d'absence (pour tous).
+  Sans profil ou sans table : rien. Banc sicht-1218 17/17 (un cas par profil + rendu), ecrans-echt 21/21, chromium 4/4 + 4/4,
+  lot5 17/17, lot6 10/10, toute la batterie anschluss/juges verte UTC + Berlin ; keine-paie 144/145 (porten.js V2-SELBST, connu).
+  Build rc 0, 139 assets, 0 hôte.
+
 ## PRÉSENT
-- LOT 4d livré ; en attente de la coordination.
+- LOT 4e livré ; en attente de la coordination.
 
 ## FUTUR
 - Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).
