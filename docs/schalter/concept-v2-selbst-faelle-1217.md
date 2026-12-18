@@ -40,6 +40,7 @@ Inverse : `supabase/rollback/20261218160000_v2_selbst_faelle_2_inverse.sql` (rem
   « nicht gemessen » (aucune pièce). Les NK et les documents passent par le Netz (comptés sous Abläufe & Netz).
 - **Ressourcen** : `event_log` « autopilot_ressourcen », akteur « automatisch » (Verlauf du pilote) ; dossier = la référence ;
   réponse et preuve : « nicht gemessen ».
-- **Leistungsnachweise** : aucun exécuteur ne lit `autopilot:ln_1214` (ni serveur ni client) — rien ne part seul ; ses étapes
-  passent par le Netz. L'écran le dit en toutes lettres au lieu d'un compte.
+- **Leistungsnachweise** : aucun exécuteur ne lit `autopilot:ln_1214` ; ses pas partent par la **Vernetzung**
+  (`vernetzung:wirkung_ln_1217`, B55), pas par le moteur du Netz — donc NON comptés ici (ni sous Abläufe & Netz).
+  L'écran le dit en toutes lettres au lieu d'un compte (LOT 3, 18.12 : phrase corrigée ; diagnostic L7 corrigé aussi).
 - Chaque domaine dit à l'écran ce qui est compté et ce qui manque (`faelle.js` `HINWEIS`).
