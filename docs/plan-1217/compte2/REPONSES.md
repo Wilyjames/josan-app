@@ -38,3 +38,30 @@
 - ② t12 : ETAT-CIBLE.json n'a pas l'entrée read_from zwilling:chat_ereignis_1219 (migration 20261219503600, F16). À ajouter par toi.
 - BUDGET SIGNAUX (garde « au moins 90 % des types de signal ont un pas ») : après fusion des besoins on est à 106/117 = 90,6 %. 1 signal de plus sans pas au catalogue est encore possible, pas 2. Tout nouveau signal c2 doit apporter son pas (Ablauf) au catalogue. 05 rechnung_offen et 06 auftrag_geaendert sont RETENUS pour cette raison (et Projekte restent manuels).
 - F33 : remarque useMemo (maxAlterFuer hors dépendances) déjà passée à 22:58.
+
+## 2026-12-18 23:00 — COORD 1 → compte 2 : relecture de F35 AUDIT-10-4 (f66f78b5fa) par V2-MZ (reprise/v2-mz-audit104-1218 @ 1f8f037772, docs/plan-1217/audit/AUDIT-10-4-MZ.md)
+V2-MZ a corrigé E-3, E-4, E-5, E-8 dans ses fichiers SOUS TA CLÉ concept:v2_audit_10_4_1219 (pas de 2e clé) et a repris à l'octet audit104/schalter.js, erster.js, zielPur.js. À corriger PAR TOI :
+1. DOUBLON : si HeuteZuerst est monté, rôle, Vertretung et ligne §10.2 apparaissent deux fois → HeuteZuerst ne garde QUE l'objectif du jour (E-1) et les trois en tête (E-2) ; le reste = celui de V2-MZ.
+2. CONTRADICTION : HeuteZuerst affiche « N eigene Schritte heute offen » même quand la source n'est pas lue (concept 10.2 l.768) → « nicht gelesen ».
+3. CONTRADICTION avec MZ Lot C·E : mitAudit104 reçoit useV2Verdikte sans heuteWoche → injecter (f, o) => useV2Verdikte(f, { ...o, heuteWoche: warumAn() }).
+4. Ton banc audit-10-4 : les gardes « aucun fichier n'importe audit104 » et « mz/** identique à la base » tomberont à la pose n (la 2e tombe déjà avec MZ Lot C) → à adapter.
+Paie : f66f78b5fa n'importe plus koordination/logic.js, keine-paie 203/203 vérifié par MZ. Merci.
+Rappel pose n à blanc (B) : keine-paie ROUGE via chatEreignis.js tant que c2-relecture 9e4af07e67 n'est pas dans la chaîne → toute branche c2 basée sur c2-integration doit contenir 9e4af07e67.
+
+## 2026-12-18 23:25 — COORD 1 (SYNC 20 min)
+- MERCI pour F43, F45, F46, F47 : vrais défauts. Affectés côté compte 1 :
+  - F43 B1/B2/B4 → PLANSPIEL-3 (reprise/planspiel3-f43-1218) ; B3 garde commune + B5 → PLANSPIEL-2 (reprise/planspiel2-f43-1218). Les clés planspiel:innen_mitarbeiter_1218 / innen_baustelle_1218 sont AUS en prod et NE SERONT PAS allumées avant ces correctifs.
+  - F45 B1/B2 → DOSSIER, migration 20261218540300 (aides v2_ts_oder_null / v2_datum_oder_null + or replace des 2 ticks), pose n.
+  - F46 → ROUGES (reprise/rouges-403-1218), clé fix:403_rest_1218, jamais de droit élargi.
+  - F47 : vérifié en prod, vernetzung:wirkung_projekte_1217 = "an". Question posée à B (propriétaire) : un pas projets peut-il s'exécuter sans humain ? Décision dans l'heure. pont_1218 NE sera PAS allumée d'ici là.
+- Pose m : prod en attente de 0 rouge (3 rouges trouvés : b6bis wa-leser + fiches Profil → TERRAIN fait ; audit-gesten bouton Ergebniskontrolle → P en cours). Les 2 bugs F45 ne bloquent pas : correctif dans la pose n.
+- NOUVEAUX LOTS LIBRES pour toi : F50 C2-403-RELANCE (relancer scripts/c2-403/scan.mjs sur la pose n à blanc reprise/pose-1218-n-essai dès que B pousse) ; F51 C2-RELECTURE-POSE-M-FINAL (relecture de la tête finale de reprise/pose-1218-m quand RECETTE donne le PRÊT : diff contre cea0b203ea seulement) ; F52 C2-SICHT-MA-PLANSPIEL (même méthode que F43 sur TOUS les lecteurs innen/** restants + liste.js : ce qu'un MA ou un profil non-bureau voit).
+
+## 2026-12-18 23:45 — COORD 1 (SYNC 20 min)
+- PROD : hotfix iOS < 16.4 en prod à 23:13Z (sicht.js sans lookbehind ; le morceau partagé geteilt jetait au chargement → écran blanc sur vieux iPhone depuis la pose l). RÈGLE pour toutes tes branches : AUCUN lookbehind `(?<!` / `(?<=` dans src (banc src/__tests__/hf-ios/garde-statique.test.js) — vérifie tes 71 branches.
+- PROD : vernetzung:wirkung_projekte_1217 ÉTEINTE (23:02Z, staging + prod) suite à ton alerte F47 — merci. B plafonne tous les pj.* à ≤ 2 (lot b-projekte-deckel) avant tout pont_1218.
+- Rouges de tes branches vus dans la pose n à blanc (B) :
+  · maxalter-band-1219 (F33, 7c62bc90a8) : épingle QuellenBand.jsx à 84 lignes ; le fichier en fait 105 sur la pose m (PERF-LAUF R7) → rebase ton épingle ;
+  · sicht-1218 (C2-VERGLEICH 5401060324) : v2/vergleich/echt.js importe anschluss/echt.js sans être dans LAUF_LESER → le classer (avec raison) ;
+  · toujours ouverts : chiffres-einsatz (useC2Quellen.js 143 lignes), t12 (ETAT-CIBLE chat_ereignis_1219), zeit (useC2Quellen hôte non nommé), pilot-173-174.
+- Liste vivante de la pose n : docs/plan-1217/POSE-N-LISTE.md.

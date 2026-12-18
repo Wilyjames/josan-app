@@ -1,4 +1,4 @@
-# État V2-SELBST (fenêtre V2-SELBST, session_016ocQJZ6TZzFfqxxtqqzf8L) — branche reprise/vitesse-1218 (avant : reprise/v2-selbst5-1218)
+# État V2-SELBST (fenêtre V2-SELBST, session_016ocQJZ6TZzFfqxxtqqzf8L) — branche reprise/vitesse3-1218 (avant : reprise/vitesse-1218, reprise/v2-selbst5-1218)
 
 Mis à jour : 18.12.2026 (voir horodatage du commit).
 
@@ -54,16 +54,22 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
 
 - LOT 5 PRÊT reprise/v2-selbst5-1218 30ca9bc1e2 (code 4a89c4aaba).
 
-## PRÉSENT — LOT VITESSE (ordre coordination 18.12, Chefin « ultra rapide, surtout au démarrage »), reprise/vitesse-1218
-- Base origin/reprise/pose-1217-k 104d32ce51. Bancs : scripts/vitesse-1218/ (messen.mjs = build réel, double PGlite servi en
-  HTTP, CPU x4 + Fast 3G, 390/1280, 275 clés de prod ; analyse/graphe/schnitte = ce qui entre dans le démarrage).
-- MESURE-AVANT.md écrit (docs/plan-1217/vitesse/) : connexion interactive 36-40 s, menu 6,2-6,8 s, calme 126 s, 317-323
-  requêtes (158 vraies + 158 pré-vols CORS), écrans jamais calmes sous Fast 3G.
-- Lot 1 (JS du démarrage) en tests : relais pontLaden.js (pont.js, clé AUS en prod, hors du démarrage : -241 Ko gz) ; bande
-  Zwilling + hôtes f5b à la demande par redirection au BUILD (VITE_PERF_VITESSE_1218, build-schalter.json ; App.jsx intouché) ;
-  après connexion 3815 -> 3524 Ko gz. Banc même résultat src/__tests__/vitesse-1218/faul-hosts.test.jsx 12/12.
-- Ensuite : mesure APRÈS lot 1, PRÊT ; lot 2 = requêtes (lectures en double simultanées plan_wochen/kv_zeilen/app_state_eigen,
-  écritures du jumeau au démarrage).
+- LOT VITESSE (1-2) PRÊT FINAL reprise/vitesse-1218 1a31b16e24 (pose l fusionnée) : lot 1 (relais du pont) RETIRÉ après
+  mesure ; lot 2 = checkliste.js, deckungLage.js, vorschauAblauf.js par weekEinsaetzeGemerkt (kette.js reste direct).
+
+## PRÉSENT — VITESSE 3 (ordre coordination 20:57Z), reprise/vitesse3-1218
+- Base origin/reprise/pose-1217-l 80b7e6fb5a ; fusion reprise/quellen-l4-montage-1218 85aa3b5a67 (Leitstand.jsx l.343 =
+  MZ-A + SELBST, l.346 import SELBST, 3 entrées SELBST dans v2/__tests__/_leitstandErgaenzungen.js).
+- Clé CLIENT perf:start_schlank_1218 (src/lib/startSchlank.jsx, fiche docs/schalter/perf-start-schlank-1218.md), AUS = hier :
+  (a) vue Planspiel « Ausnahmen » de la Lage montée à la vue ET après le démarrage (BeiSicht) ; Kraftstoff-Vorladen après la
+  vague (si perf:start_nach_laden AUS) ; faulVorladen +30 s. Mesure (3 séries alternées 1280/390 Fast 3G CPU×4) :
+  −22/−26 requêtes et −4,5 Mo de JS dans la vague (faulVorladen DÉPLACÉ), fin de vague −0,7 à −3 s ; menu : pas de gain.
+  LIMITE CONNUE : geteilt-spaet (614 Ko) reste tiré par App.jsx:1626 (lohn:einstellungen, paie) — accepté par COORD.
+  (b) sources des lectures en double (piles + sourcemaps, scripts/vitesse-1218/stapel-karte.mjs) : journal/cloches = écritures
+  (laissées) ; gleicheLesung (lecture en vol partagée) essayé puis RETIRÉ (aucun gain mesuré).
+- Rapport docs/plan-1217/vitesse/MESURE-VITESSE3.md. Bancs : vitesse3-1218/start-schlank (UTC+Berlin), c1b, r355, l1b.
+  Rouge hérité : design.klassen-existieren (MaNameFeld.jsx, V2Ergebniskontrolle.jsx).
 
 ## FUTUR
-- Envoyer LOT 5 PRÊT à la coordination. Reste (étude) : R0 point 5, compter les dossiers LN de la Vernetzung.
+- PRÊT VITESSE 3 à la coordination ; ouvert : vérifier RPC par RPC la clé des zwilling_* du démarrage ; fusion du journal /
+  des cloches au démarrage = chantier d'écriture (hors lot).

@@ -1,0 +1,44 @@
+# POSE N — liste vivante des candidats (COORD, mise à jour à chaque PRÊT)
+
+Base : la tête FINALE de reprise/pose-1218-m (PRÊT RECETTE), qui contiendra le hotfix prod 89ca6594d4.
+Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la même branche remplace l'ancien.
+
+## Compte 1
+| # | Branche | sha | Fenêtre | Note |
+|---|---|---|---|---|
+| 1 | reprise/b-k1-zweiter | dcd5d96544 | B | migration 550000 |
+| 2 | reprise/audit-17-1218 | 2731ac02db | B | |
+| 3 | reprise/b-pilot-coherence-1218 | a67f20eaa8 | B | |
+| 4 | reprise/quellen-h-1218 | 1b718d10dc | QUELLEN | |
+| 5 | reprise/quellen-pf-1218 | 121b99f53c | QUELLEN | |
+| 6 | reprise/dossier-g-n-1218 | b59a8b2ac3 | DOSSIER | |
+| 7 | reprise/dossier-g7-1218 | 35762a32ed | DOSSIER | migration 540200 |
+| 8 | reprise/dossier-540300-1218 | db527c919e | DOSSIER | migration 540300 (après 540200 ; son banc c2 remplace la version it.fails) |
+| 9 | reprise/besoins-c2-1218 | af7f886ac3 | QUELLEN+DOSSIER | |
+| 10 | reprise/v2-raccord-audit16-1218 | aba672498a | RACCORD | |
+| 11 | reprise/v2-g3-parallel-1218 | 5b38f54e1f | V2 | contient G5 |
+| 12 | reprise/planspiel3-e8b-1218 | 67b698fb5f | PLANSPIEL-3 | |
+| 13 | reprise/planspiel2-d1-1218 | e454bb7716 | PLANSPIEL-2 | APRÈS e8b ; contient E3 |
+| 14 | reprise/planspiel2-ablauf-innen-1218 | 3250f1c3e0 | PLANSPIEL-2 | 700 intérieurs |
+| 15 | reprise/planspiel2-kw-leser-1218 | ddaa7e6a87 | PLANSPIEL-2 | 6 lecteurs KW |
+| 16 | reprise/planspiel2-f43-1218 | 596332e33f | PLANSPIEL-2 | AVANT planspiel3-f43 |
+| 17 | reprise/planspiel3-f43-1218 | (nouveau sha à venir) | PLANSPIEL-3 | garde commune _innen.js |
+| 18 | reprise/planspiel3-abdeckung-1218 | 12f3fdad8d | PLANSPIEL-3 | |
+| 19 | reprise/p-liste-1218 | 4c6e7dec13 (+ suite) | P | liste suit KW + couche |
+| 20 | reprise/v2-mz-lotc-1218 | 48b34b50f5 | MZ | |
+| 21 | reprise/v2-mz-audit104-1218 | 6d32d6b8d7 | MZ | |
+| 22 | reprise/terrain-ma-echt-1218 | a131179421 | TERRAIN | crash Heute MA + Lage 0 |
+| 23 | reprise/quellen-null-1218 | 1de5665410 | QUELLEN | |
+| 24 | reprise/quellen-null-fix-1218 | 6a086229e8 | QUELLEN | fix:null_statt_0_1218 |
+| 25 | reprise/wochenplan-gleichzeitig-1218 | cb1335c8dc | ROUGES | |
+| 26 | reprise/rouges-chunk-1218 | 0746dbb384 | ROUGES | |
+| 27 | reprise/rouges-403-1218 | (à venir) | ROUGES | migration 560000 |
+| 28 | reprise/c-couverture-1218 | d063044788 (+ suite) | C | bancs seulement |
+| 29 | reprise/fuhrpark-gleichzeitig-1218 | (à venir) | TERRAIN | |
+| 30 | reprise/b-projekte-deckel-1218 | (à venir) | B | avant tout pont_1218 |
+| 31 | reprise/v2-mz-e7-1218 | (à venir) | MZ | |
+| 32 | reprise/dossier-signale-sicht-1218 | 92745bcddb | DOSSIER | |
+| 33 | reprise/b-k4 — sans objet (K4 déjà dans pose m) | — | — | |
+
+## Compte 2
+Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie vert (c2-relecture 9e4af07e67 obligatoire dans la chaîne). Rouges ouverts c2 : chiffres-einsatz (useC2Quellen.js 143 lignes), t12 (ETAT-CIBLE chat_ereignis_1219), zeit (useC2Quellen hôte non nommé), pilot-173-174.
