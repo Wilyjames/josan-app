@@ -132,7 +132,7 @@ describe("sans ziel : aperçu des Baustellen de la KW (demande de PLANSPIEL)", (
     expect(r.uebersicht).toBe(true);
     expect(r.titel).toBe("Baustellen");
     expect(r.objekte).toEqual([{ id: "baustelle:b1", art: "baustelle", titel: "BS Nord", zustand: "ok", zustandText: "besetzt", stand: "nicht gelesen",
-      werte: { schichten: 2, mitarbeiter: 2, luecken: 0 }, innen: "baustelle" }]);
+      werte: { schichten: 2, mitarbeiter: 2, luecken: 0 }, innen: null }]);
     expect(r.links).toEqual([{ von: "baustelle:b1", nach: "baustelle:b1", art: "baustelle" }]);
     expect(JSON.stringify({ ...r, ablaeufe: null, gesten: null })).not.toMatch(/Anna|Bert|Krankheit|Pension|preis/);
   });

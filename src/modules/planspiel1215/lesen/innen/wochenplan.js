@@ -113,7 +113,7 @@ export function lesenInnenWochenplan(quellen = {}, { profil = null, heute = null
   for (const s of liste(SP)) {
     if (!g || !inKw(isoTag(s.datum), g) || !txt(s.maId)) continue;
     const id = `sperre:${txt(s.maId)}-${isoTag(s.datum)}`;
-    objekte.push({ id, art: "sperre", titel: "gesperrt", zustand: "gesperrt", zustandText: "gesperrt", stand: NICHT_GELESEN, werte: { tag: isoTag(s.datum) }, innen: null });
+    objekte.push({ id, art: "sperre", titel: `Gesperrt am ${isoTag(s.datum).slice(8, 10)}.${isoTag(s.datum).slice(5, 7)}.`, zustand: "gesperrt", zustandText: "gesperrt", stand: NICHT_GELESEN, werte: { tag: isoTag(s.datum) }, innen: null });
     links.push({ von: id, nach: `mitarbeiter:${txt(s.maId)}`, art: "gesperrt" });
     N.add(txt(s.maId), "");
   }

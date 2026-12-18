@@ -75,7 +75,8 @@ export function pfadVon(domaene, innen) {
   const pfad = [{ titel: "Stadt", ziel: "stadt" }, { titel: d, ziel: `innen:${domaene}` }];
   const I = innen && typeof innen === "object" ? innen : {};
   let el = null;
-  if (domaene === "baustelle") el = I.uebersicht ? `Übersicht ${kwText(I.kw)}` : I.titel && I.titel !== d ? I.titel : null;
+  if (domaene === "baustelle" && I.uebersicht) return [pfad[0], { titel: "Baustellen", ziel: "innen:baustelle" }, { titel: kwText(I.kw) }];
+  if (domaene === "baustelle") el = I.titel && I.titel !== d ? I.titel : null;
   if (domaene === "mitarbeiter") el = Array.isArray(I.objekte) && I.objekte.length === 1 ? I.objekte[0].anzeige || null : I.kw ? kwText(I.kw) : null;
   if (domaene === "wochenplan") el = I.stand && typeof I.stand === "object" && I.stand.kw ? kwText(I.stand.kw) : null;
   if (el) pfad.push({ titel: el });

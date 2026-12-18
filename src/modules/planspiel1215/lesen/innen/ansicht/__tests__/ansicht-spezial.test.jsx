@@ -86,7 +86,7 @@ describe("LOT 11b : fil d'Ariane allemand, aperçu sans ziel", () => {
   it("pfadVon : Stadt › Baustelle › <titre> ; Mitarbeiter › <personne> ; Wochenplan › KW ; jamais un nom brut", async () => {
     const { pfadVon } = await import("../_spezial.js");
     expect(pfadVon("baustelle", B.baustelle).map((x) => x.titel)).toEqual(["Stadt", "Baustelle", "BS Nord – Gleis 4"]);
-    expect(pfadVon("baustelle", B.baustellen).map((x) => x.titel)).toEqual(["Stadt", "Baustelle", "Übersicht KW 51"]);
+    expect(pfadVon("baustelle", B.baustellen).map((x) => x.titel)).toEqual(["Stadt", "Baustellen", "KW 51"]);
     expect(pfadVon("mitarbeiter", B.mitarbeiter).map((x) => x.titel)).toEqual(["Stadt", "Mitarbeiter", "Anna Muster"]);
     expect(pfadVon("wochenplan", B.wochenplan).map((x) => x.titel)).toEqual(["Stadt", "Wochenplan", "KW 51"]);
     const h = html(<WochenplanAnsicht innen={B.wochenplan} onZurueck={() => {}} />);
