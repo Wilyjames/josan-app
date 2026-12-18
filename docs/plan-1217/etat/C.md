@@ -107,7 +107,8 @@ progress : 2026-12-18T21:10:23Z ARRÊT sur ordre de la coordination (pose k déj
 - La tranche UTC 4/4 lancée à 18:52 s'est arrêtée sans fin de journal : relancée à ~20:56Z (run.sh), puis Berlin 1→4.
 
 - 21:15Z : suite complète LOT 24 ARRÊTÉE sur ordre de la coordination (pose k déjà en prod et testée ; « ne rien retester »). rouges3 intégré à la pose l.
-- PRÉSENT : lot SPRACHE (UI allemande) — branche reprise/c-sprache-1218 depuis pose-1217-l f86c91a069 (worktree scratchpad/wt-sprache) : (1) scripts/sprache-1218/francais-sichtbar.mjs, (2) correction des textes sources, (3) catalogue des Abläufe → B (session_016ocQJZoDkm3LW5tC9Qteu2), (4) banc anti-retour.
+- PRÉSENT : lot SPRACHE (UI allemande) PRÊT 22:02 — reprise/c-sprache-1218 @84e77ebc4a : balayeur scripts/sprache-1218/francais-sichtbar.mjs, sources 0 français, catalogue traduit à la source (voie b de B), migration 20261218530000_vernetzung_folgen_deutsch (UPDATE des 4 signaux de 120600), banc 7/7 UTC+Berlin. Liste datée 3907 (diagnose ×2 + fiche.gen PLANSPIEL) ; relancer --bestand après fusion de 557a15b45f. Attente du retour COORD.
+- PRÉSENT 22:10 : lot URGENT KLASSEN-NACHTRAG PRÊT — reprise/klassen-nachtrag-1218 @975579de5c (depuis d454b85b13) : migration 20261218531000_v2_klassen_nachtrag (v2_signal_marken, zwilling_melde_puls = betrieb), wache1 9/9 UTC+Berlin. Attente COORD.
 
 ## FUTUR — dans l'ordre
 1. Laisser finir UTC 1–4 puis Berlin 1–4 (si la session meurt : relancer run.sh ci-dessus sur la tête de la branche ; les tranches consignées ici ne sont PAS à refaire).
@@ -116,4 +117,4 @@ progress : 2026-12-18T21:10:23Z ARRÊT sur ordre de la coordination (pose k déj
 4. « C LOT 24 PRÊT reprise/c24-garde-f-1217 <sha> » à session_016ocQJatBBaZirdExaWcnyL : UTC, Berlin, build, tableau des rouges restants.
 5. C26 LIVRÉ (b3d060a6f5, message envoyé). Ne pas coder les trous sans accord de la coordination.
 
-_Mis à jour : 2026-12-18T21:29:56Z UTC — 22:29 Berlin_
+_Mis à jour : 2026-12-18T22:10:31Z UTC — 23:10 Berlin_

@@ -171,12 +171,18 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   semaine de test 06.01-12.01.31). CONSTAT à sec : même champ → STILLER VERLUST (le texte du second onglet disparaît sans message, aucun
   envoi) ; simultané → idem ; Kästen différents → vert ; onglet fermé < 400 ms après la frappe → VERLOREN ; fermé pendant l'envoi → vert.
 
+- 21:26 R7 PRÊT f9301fa7a9 (A + B/C). COORD 21:31 : rouges ①②(C) → lot R7-FIX chez ROUGES ; staging lancé par COORD après correctif.
+- PERF-LAUF (branche reprise/v2-raccord-perf-lauf-1218, depuis R7) : paie vérifiée absente des graphes (lauf 54, rechnen 61, Worker) ;
+  gesamtPruefen (pas 1 + Vergleich P1) dans laufWorker.js via laufHintergrund.js, clé perf:lauf_worker_1218 AUS ; echt.js lauf en trois
+  temps (AUS = octet) ; Fortschritt/QuellenBand ne calculent plus au rendu sous AN. CPU×1 AUS→AN : plus longue tâche 342/893/3109 →
+  0/0/157 ms ; Lage 395/868/2668 ms (gross > 2 s = temps du moteur) ; texte final identique. Banc perf-lauf-worker 12/12 ×2 TZ, voisins verts,
+  build 143 assets 0 hôte.
+
 ## PRÉSENT
-- R7 (B) : banc à sec UTC + Berlin, puis PRÊT. Rien n'est lancé sur staging sans feu vert COORD.
+- PERF-LAUF : mesure CPU×4 puis PRÊT.
 
 ## FUTUR
-- PERF-LAUF (ordre COORD 21:03) : « Plan prüfen » sans bloquer (Worker ou tranches), clé perf:lauf_worker_1218 AUS, égalité AUS/AN sur
-  3 tailles, aucune tâche > 200 ms CPU×1 voll/gross, premier résultat ≤ 2 s ; vérifier d'abord que lauf n'importe rien de la paie.
+- Si COORD le veut : accélérer le moteur (personal/motor konflikt/score/passt, ziel/loeser) pour la Lage gross < 2 s.
 - Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).
 - Si la coordination le veut : rendre Qualifikationen/Abwesenheiten lisibles sans la paie (juges purs ou lecture serveur), et passer
   Fuhrpark/Unterkunft/Material au relais (hôte hors v2 → ligne complétée), pour que « bereit » devienne possible.
