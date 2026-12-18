@@ -6,7 +6,8 @@
 //     chaque bande a son titre, son trait (plein pour le réglé, double pour le fait) et sa propre tuile ;
 //   · avec `auswahl` (« quartier:eingestellt » ou « quartier:getan ») : l'intérieur, dessiné par InnenAnsicht.
 //  Aucun hook, aucun état, aucune écriture. L'hôte (PLANSPIEL, host/**) tient l'auswahl et lit la clé.
-//  PROPS : zentrale (sortie de lesenZentrale), auswahl, onAuswahl(id|null), onZiel(ziel), onZurueck(), pfad, thema, nacht, aktionen.
+//  PROPS : zentrale (sortie de lesenZentrale), auswahl, onAuswahl(id|null), onZiel(ziel), onZurueck(), pfad, thema, nacht, aktionen,
+//          anker, filter (passés à InnenAnsicht : ex. filter { element: "ap.geld" } met en avant bereich:geld).
 // ============================================================
 import InnenAnsicht, { kwText, datumText } from "./InnenAnsicht.jsx";
 import { innenCss } from "./stil.js";
@@ -66,7 +67,7 @@ const CSS = ".pi-innen .pi-kachel{font:inherit;text-align:left;cursor:pointer;co
   + ".pi-innen .pi-seite[data-seite=getan]{border-left:.375rem double var(--pi-ok)}"
   + ".pi-innen .pi-seite h2{margin:.25rem 0}.pi-innen .pi-seite>p{margin:0 0 .75rem;color:var(--pi-leise)}";
 
-export default function ZentraleAnsicht({ zentrale, auswahl = null, onAuswahl, onZiel, onZurueck, pfad = [], thema, nacht = false, aktionen = null }) {
+export default function ZentraleAnsicht({ zentrale, auswahl = null, onAuswahl, onZiel, onZurueck, pfad = [], thema, nacht = false, aktionen = null, anker = null, filter = null }) {
   const R = zentrale && typeof zentrale === "object" ? zentrale : { quartiere: [], stand: {} };
   const liste = Array.isArray(R.quartiere) ? R.quartiere : [];
   const gewaehlt = auswahl ? liste.find((q) => q.id === auswahl) : null;
@@ -76,7 +77,7 @@ export default function ZentraleAnsicht({ zentrale, auswahl = null, onAuswahl, o
     const letzt = basisPfad[basisPfad.length - 1];
     return <InnenAnsicht innen={innen} pfad={[...basisPfad.slice(0, -1), { ...letzt, ziel: letzt.ziel || "zentrale" }, { titel: gewaehlt.titel }]}
       onZiel={(z) => (z === "zentrale" && typeof onAuswahl === "function" ? onAuswahl(null) : typeof onZiel === "function" ? onZiel(z) : undefined)}
-      onZurueck={typeof onAuswahl === "function" ? () => onAuswahl(null) : onZurueck} thema={thema} nacht={nacht} aktionen={aktionen} />;
+      onZurueck={typeof onAuswahl === "function" ? () => onAuswahl(null) : onZurueck} thema={thema} nacht={nacht} aktionen={aktionen} anker={anker} filter={filter} />;
   }
   const st = R.stand || {};
   const zurueck = typeof onZurueck === "function" ? () => onZurueck() : null;
