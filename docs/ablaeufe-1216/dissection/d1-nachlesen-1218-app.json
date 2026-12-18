@@ -312,6 +312,181 @@
      8052,
      8080,
      "mut = updateWeek(weekTag) sauf lecture seule ; mutAuto (aussi pour kannAuto) ; commentaire C6 : le matériel d'un jour sans Schicht est normal, le verrou du mois clos ne mord que si mat.tag se lit comme une date d'un mois clôturé"
+    ],
+    [
+     8081,
+     8116,
+     "matTagMonat (indice de jour, ISO, JJ.MM.[AAAA] → mois ; illisible = null), matSperrt (toast) et matUrteil (motif), mutMat (kannMaterial + verrou du mois) ; scrollDetail, openKasten, closeDetail (fermer ne supprime jamais)"
+    ],
+    [
+     8117,
+     8144,
+     "kastenAngelegt : trace logEreignis plan/kasten_angelegt (semaine + rang, rien de plus) ; addB : lecture seule / semaine close refusées, verrou synchrone addLaeuft + doppelklick, emptyBlock par mut, trace, ouverture"
+    ],
+    [
+     8145,
+     8231,
+     "commentaires duplication et Übertragen ; naechsteWoche ; uebMerken/uebZuletzt (postes touchés, matériel par nom) ; uebOeffnen ; uebAusfuehren : refus en Zwilling et Kontingent, aenderungUebertragen dans mut (jours cibles non clos), porte des personnes kopieDurchDieTuer, retirés avertis (meldeEntfernt), un avis par personne (zuweisungStill), trace aenderung_uebertragen, toast, annulation 10 s"
+    ],
+    [
+     8232,
+     8301,
+     "dupOeffnen ; dupAusfuehren : tagDuplizieren par jour cible (mois clos refusés, Kontingent), porte des personnes, retirés avertis, un avis par personne, trace tag_dupliziert ; dimanche → lundi de la semaine suivante (zeileInWoche/kastenFortsetzen/tagUebertragen, kontingentWocheSperre, updateWeek de l'autre semaine, avis, trace) ; toast et annulation"
+    ],
+    [
+     8302,
+     8317,
+     "dupRueckgaengig : refusé si un mois est clos (rueckgaengigGesperrt) ou si le Kasten a changé (comparaison packWeek) ; remet vorher (ou retire le Kasten né), trace *_zurueck, meldeWieder pour une suppression annulée"
+    ],
+    [
+     8318,
+     8346,
+     "spurenOeffnen/spurenAusfuehren (spurenAnlegen par mut, feuille qui avale le double tap, trace schichten_angelegt, toast « ohne Uhrzeit ») ; sollOeffnen/sollSpeichern (Sollbesetzung pour toutes les Spuren de la ligne, trace sollbesetzung_gesetzt, annulation si retirée)"
+    ],
+    [
+     8347,
+     8373,
+     "setMarke (marque du jour par mut, mois clos refusé) ; addForDay (mois clos, lecture seule, double clic ; jour né PLANIFIÉ par sa marque, sans heure inventée ; trace kasten_angelegt) ; poignée de la mosaïque à la souris/doigt et au clavier (160..760, crans de 24)"
+    ],
+    [
+     8374,
+     8421,
+     "delSchichtAusfuehren : mois clos re-vérifié au rappel de la boîte ; personnes EFFECTIVES averties du retrait (meldeEntfernt par id) ; trace schicht_geloescht (personnes, matériel du jour) ; le jour est vidé par mut et le matériel daté de ce jour part avec lui ; rend vorher/nachher pour l'annulation"
+    ],
+    [
+     8422,
+     8462,
+     "delSchicht : mois clos refusé avant la boîte ; dernière Schicht → delB (cascade du Kasten) ; sinon boîte de confirmation qui nomme l'équipe, le matériel du jour, le Papierkorb 30 jours et les Schichten confirmées (schutzZusatzP)"
+    ],
+    [
+     8463,
+     8541,
+     "dupB : confirmation (frage) avant toute écriture, semaine relue (wocheNochFrisch) ; kopieBauen : statut/LN/LO/RE vidés, chaque nom jugé par la porte (kopieDurchDieTuer → tuerFuerName), sids neufs, hors ligne/Spur ; copie en fin de semaine ou insérée ; écartés nommés"
+    ],
+    [
+     8542,
+     8619,
+     "dupB (suite) : trace kasten_dupliziert avec écartés ; si insérée : chatRepository et bestaetigungRepository.bloeckeVerschieben, puis réindexation des magasins par bloc (nachDuplikationReindexieren sur sGet, duplikationSchreiben ; conf2 exclu car déjà décalé) et mise à jour des états en mémoire (LN, hinweise, durchfuehrung, ist…) ; échec = toast « neu laden »"
+    ],
+    [
+     8620,
+     8680,
+     "delB : lecture seule refusée, verrou synchrone loeschLaeuft ; plan de suppression (ligne de la semaine : baustellenLoeschplan ; Baustelle partout : baustellenLoeschplanAlle, arrêt motivé) ; boîte avec mot tapé LÖSCHEN ; verrou armé avant le premier await ; destinataires par id effectif ; toast « wird gelöscht », détail fermé avant la cascade"
+    ],
+    [
+     8681,
+     8719,
+     "delB (suite) : auteur = verlaufAkteur (la personne, pas le profil) ; baustelleSidecarsLoeschen (cascade, Papierkorb), retrait des blocs par semaine (updateWeek), recalage du détail ouvert ; relecture state:hinweise et state:ln ; avis baustelleGeloescht par id ; toast du résultat"
+    ],
+    [
+     8720,
+     8720,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     8721,
+     8755,
+     "delB (fin) : échec → schreibFehlerText (collision) ; verrou rendu dans finally ; setTitle : Kasten verrouillé refusé, confirmés avertis (meldeAenderung, l'Ort entre dans le fingerprint), nom posé sur les jours planifiés par mut (adresse déplacée au blur, pas ici)"
+    ],
+    [
+     8756,
+     8782,
+     "titelFokus/titelSitzt : une ligne de journal par nom posé (namensWache), déplacement/copie de l'adresse du carnet après renommage (adresseNachUmbenennen, droit darfBaustellenAdresseBearbeiten) ; setAddr : adresse par mut + distanzRepository.adresseGeaendert (trajets périmés, toast)"
+    ],
+    [
+     8783,
+     8845,
+     "toggleDay : mois clos refusé ; désactiver = boîte (personnes et matériel du jour), retirés avertis, trace tag_deaktiviert, jour vidé + matériel du jour retiré (+ cellules vidées sous audit) ; réactiver = avis « neu bestätigen » aux effectifs (dédup), marque geplant sans heure inventée, noms de repli nettoyés"
+    ],
+    [
+     8846,
+     8888,
+     "melde : avis best-effort qui REND son résultat (true/false) ; retenu et compté pendant la bulle du Zwilling (hors retrait/storno) ; perte = trace notification_nicht_zugestellt au Verlauf"
+    ],
+    [
+     8889,
+     8934,
+     "zwillingFoto (photo du périmètre : effectif, heure, fonction) ; zwillingFertig : seuls ceux dont la case a changé reçoivent « neu bestätigen » (zwillingNeuBestaetigen), toast ; zwillingAuftrag : une porte pour trois boutons, bulle armée sur la ligne ou le jour, ouverture du Planungsassistent (zwillingRef), défilement"
+    ],
+    [
+     8935,
+     8980,
+     "meldeStorno : stornoNotifikationen au seul planifié non refusé du jour ; on compte les cloches POSÉES (melde rend true/false) et l'écran dit la perte (toast)"
+    ],
+    [
+     8981,
+     9041,
+     "meldeStorno (suite) : toast constat (personne sur le jour) ou faute (nom inconnu des Stammdaten) ; retrait des consignes périmées dans les boîtes des MA et des Dispo (veralteteSchichtNotifs, zurueckziehenAlle, invalidation) ; cascade Fahrgemeinschaft du jour (stornoKaskade, best-effort) ; rend geplant/gemeldet/zustellung"
+    ],
+    [
+     9042,
+     9066,
+     "zieheStornoMeldungZurueck : la Schicht rétablie retire l'annonce d'annulation (hinfaelligeStornoNotifs) ; meldeMaterial : « Material geplant » au seul profil Materialwirtschaft, une fois par Schicht et session"
+    ],
+    [
+     9067,
+     9130,
+     "meldeAenderung : schichtAenderungsPlan décide cloche et/ou Verlauf ; cloche aux confirmés par id effectif (uhrzeitAenderungNotif / schichtAenderungNotif), une fois par session ; trace schicht_geaendert avec avant/après et conséquences (confirmations remises, personnes, covoiturage, avis)"
+    ],
+    [
+     9131,
+     9153,
+     "zeitFokus/zeitSitzt : le fait d'heure se pose au blur (zeitWaechter), jamais à la frappe ; Kasten disparu = mémoire rendue sans annonce ; lecture seule / mois clos = rien ; meldeAenderung"
+    ],
+    [
+     9154,
+     9208,
+     "setZusatz (porte du Zusatz d'une cellule : mois clos, lecture seule, mut, Zusatz vide effacé, trace schicht_zusatz_geaendert avec COMPTES seulement, jamais le texte) ; zusatzKopieren (jours non clos, identité neuve par jour, trace, toast)"
+    ],
+    [
+     9209,
+     9252,
+     "setNachweis (Nachweis du Kasten : mois clos sur le jour et sur tout jour planifié, lecture seule, mut, Nachweis vide effacé, trace schicht_nachweis_geaendert avec Vorlage et nombre de positions, sans nom)"
+    ],
+    [
+     9253,
+     9280,
+     "setKastenEigentum (Maßnahme Josan / Fremdfirma : mois clos, lecture seule, kastenEigentumNormalisieren, mut, trace plan_eigentum_geaendert ; absente = « unbekannt »)"
+    ],
+    [
+     9281,
+     9298,
+     "setKastenEigentum (fin de la trace) ; setPersonLnw : lettre du gabarit LN d'une personne par position de magasin (mois clos, lecture seule, mut, trace schicht_lnw_buchstabe_geaendert)"
+    ],
+    [
+     9299,
+     9359,
+     "setDay : mois clos refusé (statut et heure), Treffpunkt réservé (treffpunktDarf) ; storno dû / levé (stornoMeldungFaellig, stornoAufgehoben) ; 1) la saisie d'abord par mut (mention « kopiert von » effacée), postes notés pour Übertragen ; 2) motif obligatoire demandé APRÈS l'écriture pour storno et Problem (frage, Pflicht ; sans motif sous la clé storno_grund_pflicht : retour)"
+    ],
+    [
+     9360,
+     9410,
+     "setDay (effets isolés) : trace schichtStatusSpur, meldeStorno + cascade sonstigeAntraegeRepository.schichtStorniert (best-effort), retrait de l'annonce si storno levé, cloche schichtProblemNotif pour « Problem » ; la cloche d'heure part au blur (zeitSitzt), plus d'ici"
+    ],
+    [
+     9411,
+     9447,
+     "commentaires (ligne neuve vide, fonction non pré-choisie, ligne déclarée d'écran) ; zeileVerschiebenTun : déplacement manuel de ligne (zeileVerschieben pur, refus nommé, mut, trace zeile_verschoben)"
+    ],
+    [
+     9448,
+     9497,
+     "delPersonenZeile : refusée en Zwilling / lecture seule / mois clos ; motif obligatoire si la rangée porte des noms ; retirés avertis + meldeAenderung ; splice par mut, trace personenzeile_geloescht ; puis remontée des magasins par position (zeileEinsatzSpeicherNachziehen, bestaetigungRepository.zeileEntfernt, réindexation state:durchfuehrung par sSeriell/sSet) — échec dit ; addP : ligne vide déclarée d'écran"
+    ],
+    [
+     9498,
+     9538,
+     "meldeEntfernt : cloches « bitte bestätigen » du retiré éteintes (schichtGlockenErledigen) ; « Aus Schicht entfernt » par ID (jamais le premier homonyme) seulement à qui avait confirmé (ou sous schichtSchutz : entzugMeldung), dédup, motif du retrait"
+    ],
+    [
+     9539,
+     9539,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     9540,
+     9580,
+     "meldeEntfernt (suite) : impact du retrait (covoiturage, Unterkunft, matériel du jour, LN ouvert ; schichtAenderungsImpakt), trace aus_schicht_entfernt (entferntMitMaId), toast des conséquences ; commentaires U0.2/U6.5 (la règle vit dans darfEingeplantWerden)"
     ]
    ]
   },
