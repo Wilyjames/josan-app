@@ -19,7 +19,7 @@ import { useLeitstand, useFahrzeuge, VERBRAUCH_REGELN_QK } from "../hooks.js";
 import KraftstoffPostfach from "./KraftstoffPostfach.jsx";   // BA-05 E-01 : Wortlaut 523 ③
 import BaustellenAdressenPanel from "../../stammdaten/BaustellenAdressenPanel.jsx";   // BA-05 E-03 : Wortlaut 29, le panneau central de la maison
 import LeitstandAnfragen from "./LeitstandAnfragen.jsx";
-import LeitstandBelege from "./LeitstandBelege.jsx";
+import LeitstandBelege from "./LeitstandBelege.jsx"; import { libellDazu } from "../../v2/ansicht/libellen/LibellZeile.jsx"; import { kraftstoffAusAnfragen } from "../../v2/ansicht/libellen/modell.js";
 import LeitstandRueckzahlungen from "./LeitstandRueckzahlungen.jsx";
 import LeitstandBericht from "./LeitstandBericht.jsx";
 import LeitstandZuordnung from "./LeitstandZuordnung.jsx"; import LeitstandDoppelbelege from "./LeitstandDoppelbelege.jsx";
@@ -107,7 +107,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
     : null;   // BA-05 E-01 : sans le droit de Zuordnung, le Postfach dit « nicht geladen »
   const offeneZuordnung = zuordnungListe ? zuordnungListe.filter((t) => t.status === "offen" || t.status === "auto").length : 0; useModulBandMelden("fuel", enteteModellAn() ? { bereiche: KF_BEREICHE, aktiv: bereichVonSeg(KF_BEREICHE, seg, "eingang"), da: (x) => x !== "zuordnung" || kannZuordnen, onWahl: setSeg, ...ksAuswertungBand(ksA, setSeg) } : null);   // n°1055 : sous AN, les Bereiche passent dans la bande du Ressort
 
-  return (
+  return libellDazu((
     <div className="kf-lt" data-kf-zentrale="ja" data-kf-gruppe={bereichVonSeg(KF_BEREICHE, seg, "eingang")} {...kfDesignAttr()}>{enteteModellAn() ? null : <><ModulKopf anker="kraftstoff" ueber={tt("Kraftstoff")} titel="Kraftstoff" satz={lt.gelesen === false ? "—" : leitstandKopfSatz({ offen, belege: zuPruefen + fehlt, zuordnung: offeneZuordnung, rueck: rueckOffen }, tt)} kennzahl={{ wert: lt.gelesen === false ? "—" : offen + zuPruefen + fehlt + offeneZuordnung + rueckOffen, label: "offen" }} aktionen={[offen > 0 && { text: `${offen} ${tt(offen === 1 ? "Anfrage prüfen" : "Anfragen prüfen")} →`, onClick: () => setSeg("anfragen"), anker: "kraftstoff.kopf-anfragen" }, (zuPruefen + fehlt) > 0 && { text: tt("Belege prüfen"), art: "ghost", onClick: () => setSeg("belege"), anker: "kraftstoff.kopf-belege" }, rueckOffen > 0 && { text: tt("Rückzahlungen"), art: "ghost", onClick: () => setSeg("rueck"), anker: "kraftstoff.kopf-rueck" }]} {...(kfLeer ? { satz: tt(lt.fehler ? "Kraftstoff-Anfragen nicht gelesen" : "Wird geladen …"), kennzahl: { wert: "—", label: "offen" } } : {})} /><ModulBereiche anker="kraftstoff" bereiche={KF_BEREICHE} aktiv={bereichVonSeg(KF_BEREICHE, seg, "eingang")} zahlen={lt.gelesen === false ? {} : { eingang: offen, belege: zuPruefen + fehlt + offeneZuordnung + rueckOffen }} da={(x) => x !== "zuordnung" || kannZuordnen} onWahl={setSeg} reiterLabel={KF_REITER_LABEL} /></>}{kfLeer ? null : <>{lt.fehler && <LeseFehlerHinweis fehler onErneut={lt.erneut} />}</>}<SucheKopf modulId="kraftstoff" quellen={suchQuellen} views={["fuel"]} view="fuel" beimZiel={(z) => { if (z && z.extra && z.extra.seg) setSeg(z.extra.seg); }} label={tt("Kraftstoff durchsuchen")} platzhalter={tt("Mitarbeiter, Baustelle, Kennzeichen oder Status suchen")} kurz={tt("Kraftstoff durchsuchen")} /><KraftstoffZwillingPanel drole={drole} anfragen={lt.anfragen} transaktionen={lt.transaktionen} fahrzeuge={fahrzeuge} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} zuLexoffice={lxTab ? () => setSeg("lexoffice") : null} lexofficeZahl={lxTab ? lxZahl : null} />
       {/* n°110 : LE GROS WARNUNG du Tankbeleg-Managers — argent versé,
           Beleg inexistant. Il crie aussi chez le Mitarbeiter. */}
@@ -187,5 +187,5 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
       {seg === "lexoffice" && lxTab && <LeitstandLexoffice lt={lt} drole={drole} schreibRechte={schreibRechte} toast={toast} mitarbeiter={mitarbeiter} fokus={lxFokus} />}
       {seg === "bericht" && <LeitstandBericht lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} />}{seg === "einstellungen" && <KraftstoffEinstellungen regeln={qRegeln.data || null} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}{seg === "einstellungen" && stammdaten && <BaustellenAdressenPanel weeks={weeks} stammdaten={stammdaten} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast} />}
     </>}</div>
-  );
+  ), kraftstoffAusAnfragen(lt.gelesen === false ? null : lt.anfragen), { onAktion: () => setSeg("belege"), ort: "kraftstoff" });   // V2-TERRAIN 3b-2 : concept:v2_libellen_1218 AN → la ligne Kraftstoff (R54) ; AUS : l'élément tel quel
 }
