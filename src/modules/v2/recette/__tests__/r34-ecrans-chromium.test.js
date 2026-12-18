@@ -33,13 +33,18 @@ import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
 import { V2Dossier } from "src/modules/v2/ansicht/V2Dossier.jsx";
 import { V2Vergleich } from "src/modules/v2/ansicht/V2Vergleich.jsx";
 import { V2Krise } from "src/modules/v2/ansicht/V2Krise.jsx";
+import { V2Selbst } from "src/modules/v2/ansicht/V2Selbst.jsx";
 import * as ZwVh from "src/modules/zwillingRegler/f5bAppHosts.js";
+// porte de banc de la Selbstständigkeit (lecture seule ici ; « setzen » noté comme une écriture)
+const SELBST = { global: 3, darf: true, bereiche: [["planung", null], ["terrain", 4], ["leistung", null], ["projekte", null], ["ressourcen", null], ["konformitaet", null], ["kommunikation", null], ["ablaeufe", null], ["zentral", null]].map(([bereich, stufe]) => ({ bereich, stufe, wirksam: stufe == null ? 3 : stufe })) };
+const selbstPorten = () => ({ lesen: async () => JSON.parse(JSON.stringify(SELBST)), heute: async () => ({ automatisch_heute: 3, alle: { terrain: 44, geld: 0, kommunikation: 2, planung: 1 } }),
+  setzen: async (x) => { window.__schreiben.push("selbst.setzen " + JSON.stringify(x)); return x; } });
 window.__sprachen = LANGS.map((l) => l[0]);
 window.__zeigen = (ansicht) => {
   const karte = { "zwilling:leitstand_voll_1213": "an", "zwilling:leitstand_premium_1213": "an", "zwilling:q1_konzept_1213": "an",
     "zwilling:stundenkette_1213": "an", "fix:stundenkette_wahrheit_1213": "an", "zwilling:messung_alles_1213": "an",
     "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_wochenplan_1217": "an", "concept:v2_ecran_dossier_1217": "an",
-    "concept:v2_ecran_vergleich_1217": "an", "concept:v2_ecran_krise_1217": "an" };
+    "concept:v2_ecran_vergleich_1217": "an", "concept:v2_ecran_krise_1217": "an", "concept:v2_ecran_selbst_1217": "an" };
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte); setActiveLang();
   window.__geh = [];
   const w = document.getElementById("wurzel");
@@ -52,6 +57,7 @@ window.__zeigen = (ansicht) => {
     : ansicht === "wochenplan" ? h(ZwVh.PlanZwilling, { weeks: [], week: null, sd: { mitarbeiter: [] } })
     : ansicht === "vergleich" ? h(V2Vergleich, null)
     : ansicht === "krise" ? h(V2Krise, null)
+    : ansicht === "selbst" ? h(V2Selbst, { porten: selbstPorten() })
     : h(V2Dossier, null);
   window.__root.render(el);
 };
@@ -124,19 +130,22 @@ const breitOk = () => [document.documentElement.scrollWidth, window.innerWidth];
 const RAUS = () => [...document.querySelectorAll(".v2e *")].filter((e) => e.offsetParent && !e.closest(".v2e-scroll") && e.getClientRects().length)
   .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.right > window.innerWidth + 1 || r.left < -1); }).map((e) => `${e.tagName.toLowerCase()}.${e.className}`.slice(0, 50));
 const ANSICHTEN = [["lage", '[data-anker="v2.lage.kopf"]'], ["wochenplan", '[data-anker="v2.wochenplan.band"]'], ["dossier", '[data-anker="v2.dossier.172"]'],
-  ["vergleich", '[data-anker="v2.vergleich"]'], ["krise", '[data-anker="v2.krise"]']];
+  ["vergleich", '[data-anker="v2.vergleich"]'], ["krise", '[data-anker="v2.krise"]'], ["selbst", '[data-anker="v2.selbst"]']];
+// la Selbstständigkeit ne porte ni verdict ni montant en € / Std. (des cas comptés) : ces deux contrôles ne s'y appliquent pas
+const OHNE_VERDIKT = new Set(["selbst"]);
+const WARTEN = { selbst: '[data-anker="v2.selbst"] tr[data-bereich="terrain"] [data-geste="v2-stopp"]' };
 
 describe("R34 · les écrans V2 réels, quatre largeurs, deux thèmes", () => {
   for (const breite of BREITEN) for (const dunkel of [false, true]) {
     const wo = `${breite} px · ${dunkel ? "dunkel" : "hell"}`;
-    it(`R34 · ${wo} : Lage, Wochenplan, Dossier, Vergleich, Krise lisibles, statut mot + icône, contraste ≥ 4,5, aucune écriture`, async (ctx) => {
+    it(`R34 · ${wo} : Lage, Wochenplan, Dossier, Vergleich, Krise, Selbst lisibles, statut mot + icône, contraste ≥ 4,5, aucune écriture`, async (ctx) => {
       if (!c.browser) return ctx.skip(c.grund);
       const page = await seite({ breite, dunkel });
       const kontrast = [];
       try {
         for (const [ansicht, anker] of ANSICHTEN) {
           await page.evaluate((a) => window.__zeigen(a), ansicht);
-          await page.locator(anker).waitFor();
+          await page.locator(WARTEN[ansicht] || anker).waitFor();
           // ouvrir ce qui est replié côté V2 (verdicts de la Lage, détails du dossier)
           for (const s of await page.locator(".v2e details:not([open]) > summary").all()) await s.click();
           if (ansicht === "wochenplan") await page.locator('[data-baustelle="B"] button.v2e-vd').click();
@@ -144,7 +153,7 @@ describe("R34 · les écrans V2 réels, quatre largeurs, deux thèmes", () => {
           expect(sw, `${wo} · ${ansicht} : défilement en largeur`).toBeLessThanOrEqual(iw);
           expect(await page.evaluate(RAUS), `${wo} · ${ansicht} : hors fenêtre`).toEqual([]);
           const zahlen = await page.evaluate(`(${LESBAR})(${breite})`);
-          expect(zahlen.length, `${wo} · ${ansicht} : montants`).toBeGreaterThan(0);
+          if (!OHNE_VERDIKT.has(ansicht)) expect(zahlen.length, `${wo} · ${ansicht} : montants`).toBeGreaterThan(0);
           expect(zahlen.filter((z) => !z.drin || z.px < 12), `${wo} · ${ansicht}`).toEqual([]);
           const text = await page.locator(anker).innerText();
           expect(text, `${wo} · ${ansicht} : « Std. », jamais « h »`).not.toMatch(/\d\s?h\b/);
@@ -152,7 +161,7 @@ describe("R34 · les écrans V2 réels, quatre largeurs, deux thèmes", () => {
             const i = e.querySelector("svg"); const r = i && i.getBoundingClientRect();
             return { wort: e.textContent.trim(), icon: !!r && r.width > 0 && r.height > 0 && getComputedStyle(i).visibility !== "hidden" };
           }));
-          expect(vds.length, `${wo} · ${ansicht} : pastilles`).toBeGreaterThan(0);
+          if (!OHNE_VERDIKT.has(ansicht)) expect(vds.length, `${wo} · ${ansicht} : pastilles`).toBeGreaterThan(0);
           for (const v of vds) { expect(v.icon, `${wo} · ${ansicht} · ${v.wort}`).toBe(true); expect(v.wort).toMatch(/(bereit|zu bestätigen|nicht möglich)$/); }
           const k = await page.evaluate(`(${KONTRAST})(".v2e .v2e-vd, .v2e p, .v2e b, .v2e td, .v2e th, .v2e button, .v2e h2, .v2e h3")`);
           for (const x of k.filter((y) => y.k < 4.5)) kontrast.push(`${ansicht} · ${x.k} · ${x.text}`);

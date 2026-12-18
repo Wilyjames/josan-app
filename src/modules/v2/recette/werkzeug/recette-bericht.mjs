@@ -103,11 +103,11 @@ for (const r of zeilen) { const k = r.e.startsWith("ROUGE") ? "rouge" : r.e; dec
 const dateienGesamt = [...new Set(zeilen.flatMap((r) => r.dateien))].sort();
 const dateiZeilen = ZONEN.map(([k]) => { let ok = 0, n = 0; for (const [, l] of ergebnisse[k]) { n += l.length; ok += l.filter((x) => x.status === "passed").length; } return `${k} : ${ergebnisse[k].size} fichiers, ${ok}/${n} tests verts`; });
 const rote = zeilen.filter((r) => r.e !== "vert");
-const FRAGEN = "src/modules/v2/personal/__tests__/fragen.test.js";
+const TRANCHE_DATEIEN = ["src/modules/v2/personal/__tests__/fragen.test.js", "src/modules/v2/recette/__tests__/r34-ecrans-chromium.test.js"];
 const tranche = [];
-for (const [k] of ZONEN) for (const a of ergebnisse[k].get(FRAGEN) || []) {
+for (const [k] of ZONEN) for (const datei of TRANCHE_DATEIEN) for (const a of ergebnisse[k].get(datei) || []) {
   if (!a.kette.some((t) => t.includes("17.2"))) continue;
-  const titel = a.kette.join(" › ");
+  const titel = `${kurz(datei)} — ${a.kette.join(" › ")}`;
   let t = tranche.find((x) => x.titel === titel);
   if (!t) tranche.push(t = { titel, UTC: "non joué", Berlin: "non joué" });
   t[k] = a.status === "passed" ? "vert" : `**${a.status}**`;
@@ -141,11 +141,11 @@ ${zeilen.filter((r) => /^R/.test(r.fall.id)).map(zeile).join("\n")}
 
 ## Première tranche (§17.2) — moteur de la question « deux chantiers, un agent »
 
-| Test (personal/…/fragen.test.js) | UTC | Berlin |
+| Test | UTC | Berlin |
 |---|---|---|
 ${tranche.map((t) => `| ${t.titel} | ${t.UTC} | ${t.Berlin} |`).join("\n") || "| (aucun test trouvé) | — | — |"}
 
-Réserve : étapes 5 (affichage sur Lage, planning, comparateur) et 7 (personne ne reçoit de message) relèvent des écrans V2 (§10), à rejouer à leur livraison.
+Moteur : personal/…/fragen.test.js. Écrans réels : recette/…/r34-ecrans-chromium.test.js — étape 5 (même identifiant sur Lage, Wochenplan et Dossier ; le comparateur de la tranche est le tableau « einzeln / zusammen » du Dossier) et étape 7 (espions sur toutes les portes d'écriture du navigateur et sur le réseau : aucune). Les écrans Vergleich et Krise montrent le monde du ch. 09 (autres engagements) : leurs pastilles ne portent pas d'identifiant de la tranche.
 
 ## Preuves par livraison (§18.5)
 
