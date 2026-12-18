@@ -1,7 +1,7 @@
 # V2 · Registre de livraison (concept 4.4) — GÉNÉRÉ
 
 > Généré par `node scripts/v2-registre/registre.mjs` — ne pas modifier à la main. `--check` vérifie qu'il est à jour.
-> Production (code) : `origin/reprise/pose-1217-j` @ de7348af1b · Intégration : `origin/reprise/pose-1217-k` @ b8c9687d81.
+> Production (code) : `origin/reprise/pose-1217-j` @ de7348af1b · Intégration : `origin/reprise/pose-1217-k` @ ff5f0ed15b.
 > read_from : `docs/v2-1216/registre/read_from.json` (lu le 2026-12-18T15:40+01:00, prod et staging, lecture seule).
 > Tests : Lauf nicht gelesen (seule la présence des bancs dans la production est démontrée) · C26 : nicht gelesen.
 
