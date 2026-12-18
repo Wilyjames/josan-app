@@ -83,7 +83,8 @@ export function echterPlan(stand, opt = {}) {
   const anzeige = new Map((a.eingabe.ressourcen || []).map((x) => [x.id, (x.eigenschaften && x.eigenschaften.anzeige) || x.id]));
   const zeilen = [...a.eingabe.bedarfe].sort((x, y) => x.segment.von - y.segment.von || (x.baustelle < y.baustelle ? -1 : 1)).map((b) => {
     const v = r.verdikte.find((x) => x.engagementId === b.engagementId);
-    const im = r.zuteilungen.filter((z) => z.engagementId === b.engagementId && !z.zweitfunktion);
+    // la case montre le PLAN (qui y est inscrit), jamais la proposition du moteur : le verdict dit si elle tient
+    const im = (a.eingabe.zuteilungen || []).filter((z) => z.engagementId === b.engagementId && !z.zweitfunktion);
     const posten = [];
     for (const p of b.posten) for (let k = 0; k < p.anzahl; k += 1) {
       const z = im.filter((x) => x.rolle === p.funktion)[k];
@@ -168,7 +169,7 @@ export function echteKrise(stand, opt = {}) {
     titel: ereignisse.some((e) => e.art === "fehlt") ? "Diese Woche fehlt etwas." : "Diese Woche fehlt nichts Gemessenes.",
     ereignisse,
     bedeutung: [
-      { was: "Std. im Plan", wert: p0.gefordert },
+      { was: "Dienst-Std. im Plan (alle Posten)", wert: p0.gefordert },
       { was: "Std. möglich, wenn bestätigt", wert: p0.stunden },
       { was: "Teams vollständig", wert: p0.teams },
     ],
