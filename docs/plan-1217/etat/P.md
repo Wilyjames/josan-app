@@ -1,3 +1,18 @@
+# LOT D suite (18.12.2026, soir) — scénarios et Steuerung sur les 4 modes
+
+Branche : reprise/p-lotd-suite-1218 = pose l (c1199a796e) + fusion D-2 ; dernier push 4f81b67d12 (voir git log).
+## PASSÉ
+- État des lieux envoyé (16:40 et Belastungsprobe : déjà là chez TERRAIN, non touchés).
+- Ajouté sous la clé concept:v2_zwilling_suite_1218 (AUS = D-2 à l'octet, prouvé par le banc) : Belastungsprobe et 16:40 dans l'entrée unique ;
+  Ziel suchen calculé (zielSuche, exercice ch. 09 : 320 / 465 (+145) / 545 €, plafond de mandat) ; Ergebniskontrolle ouvre V2ErgebnisTor.
+- Bancs UTC+Berlin : d2 21/21, suite 14/14, Chromium d2 4/4 et suite 4/4, lesen-pur 4/4. Build 143, 0 hôte.
+## PRÉSENT
+- PRÊT rendu.
+## FUTUR
+- Büro (titulaires et étapes ouvertes lus côté serveur) et Strategie 30/90 (plan de 4 semaines réel) : à brancher quand ces lectures existent.
+
+---
+
 # LOT D-2 (18.12.2026, ~18:45 UTC) — Digitaler Zwilling 4 modes, Szenarien, Steuerung
 
 Branche : reprise/p-lotd-1218, depuis origin/reprise/pose-1217-k (ff5f0ed15b). Dernier push : edb31fab22.
