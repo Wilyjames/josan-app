@@ -86,7 +86,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
 
       <div className="v2l-raster">
         <div className="v2e-karte" data-v2l-einsaetze="">
-          <div className="v2l-kopf"><h3>{tt("Einsätze")}</h3>{quellenPruefenDazu(alle, setWahl)}<span className="v2e-leise">{liste.gesamt} · {tt(MODI.find((m) => m.key === modus).text)}</span></div>
+          <div className="v2l-kopf"><h3>{tt("Einsätze")}</h3>{quellenPruefenDazu(alle, setWahl, { gelesen: !!q.kopie || (q.quellen || {}).Wochenplan === "gelesen" })}<span className="v2e-leise">{liste.gesamt} · {tt(MODI.find((m) => m.key === modus).text)}</span></div>
           {liste.leer ? <p className="v2l-leer">{tt(modus === "festgestellt" ? "Noch kein Einsatz begonnen in diesem Umfang." : "Kein Einsatz in diesem Umfang.")}</p> : null}
           {liste.gruppen.map((g) => (
             <div key={g.key} className="v2l-gruppe" data-gruppe={g.key}>
