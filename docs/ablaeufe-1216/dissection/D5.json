@@ -55,8 +55,8 @@
    11,
    12
   ],
-  "fichiers": 621,
-  "lignes": 92521
+  "fichiers": 620,
+  "lignes": 93126
  },
  "gestes": [
   {
@@ -75,18 +75,18 @@
    ],
    "signale": [
     "zwilling_katalog_verlauf (serveur)",
-    "src/modules/zwillingRegler/laden.js:108 Verlauf « zwilling_katalog_zeile »",
+    "src/modules/zwillingRegler/laden.js:110 Verlauf « zwilling_katalog_zeile »",
     "les étapes de la ligne arrivent dans « Mein Zwilling » des profils choisis (zwilling_meine_ablaeufe)"
    ],
    "fuer": null,
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:274",
-    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:329",
-    "src/modules/zwillingRegler/laden.js:108",
-    "src/modules/zwillingRegler/laden.js:113",
-    "src/modules/zwillingRegler/laden.js:114"
+    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:275",
+    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:330",
+    "src/modules/zwillingRegler/laden.js:110",
+    "src/modules/zwillingRegler/laden.js:115",
+    "src/modules/zwillingRegler/laden.js:116"
    ]
   },
   {
@@ -110,11 +110,11 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:369",
-    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:380",
-    "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:86",
-    "src/modules/zwillingRegler/laden.js:122",
-    "src/modules/zwillingRegler/laden.js:123",
+    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:370",
+    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:381",
+    "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:87",
+    "src/modules/zwillingRegler/laden.js:124",
+    "src/modules/zwillingRegler/laden.js:125",
     "src/modules/zwillingRegler/q6/Einstellen.jsx:55"
    ]
   },
@@ -139,10 +139,10 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:505",
-    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:553",
+    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:506",
     "src/modules/zwillingRegler/components/VerteilungRegler.jsx:555",
-    "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:80",
+    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:557",
+    "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:81",
     "src/modules/zwillingRegler/traeger.js:31",
     "src/modules/zwillingRegler/traeger.js:32",
     "src/modules/zwillingRegler/traeger.js:37"
@@ -169,8 +169,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:42",
-    "src/modules/zwillingRegler/etape7/stand.js:54",
+    "src/modules/zwillingRegler/etape7/stand.js:44",
+    "src/modules/zwillingRegler/etape7/stand.js:56",
     "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx:76",
     "src/modules/zwillingRegler/reglerPremium/FristenPremium.jsx:78"
    ]
@@ -195,9 +195,9 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:94",
+    "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:95",
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:269",
-    "src/modules/zwillingRegler/etape7/stand.js:59",
+    "src/modules/zwillingRegler/etape7/stand.js:61",
     "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:75"
    ]
   },
@@ -221,6 +221,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
+    "src/modules/planspiel1215/gesten/soll.js:142",
     "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:99",
     "src/modules/zwillingRegler/eineSeite/sollZiele.js:28",
     "src/modules/zwillingRegler/leitstand/Leitstand.jsx:171",
@@ -229,7 +230,7 @@
     "src/modules/zwillingRegler/leitstand/laden.js:69",
     "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:54",
     "src/modules/zwillingRegler/premium/LeitstandPremium.jsx:55",
-    "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:84",
+    "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:85",
     "src/modules/zwillingRegler/q6/Einstellen.jsx:32"
    ]
   },
@@ -299,7 +300,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:430",
-    "src/modules/zwillingRegler/etape7/stand.js:64",
+    "src/modules/zwillingRegler/etape7/stand.js:66",
     "src/modules/zwillingRegler/reglerPremium/AutonomiePremium.jsx:75"
    ]
   },
@@ -430,7 +431,7 @@
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:258",
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:345",
-    "src/modules/zwillingRegler/etape7/stand.js:70",
+    "src/modules/zwillingRegler/etape7/stand.js:72",
     "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx:328",
     "src/modules/zwillingRegler/leitstand/uebungswelt.js:43",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:116",
@@ -462,7 +463,7 @@
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:258",
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:345",
-    "src/modules/zwillingRegler/etape7/stand.js:70",
+    "src/modules/zwillingRegler/etape7/stand.js:72",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:32",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:47",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:116",
@@ -493,7 +494,7 @@
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:261",
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:400",
-    "src/modules/zwillingRegler/etape7/stand.js:75",
+    "src/modules/zwillingRegler/etape7/stand.js:77",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:79",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:210",
     "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:67"
@@ -523,7 +524,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:81",
+    "src/modules/zwillingRegler/etape7/stand.js:83",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:35",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:45",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:51",
@@ -578,7 +579,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:85",
+    "src/modules/zwillingRegler/etape7/stand.js:87",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:63",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:65",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:66",
@@ -618,7 +619,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:399",
-    "src/modules/zwillingRegler/etape7/stand.js:87",
+    "src/modules/zwillingRegler/etape7/stand.js:89",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:206",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:208"
    ]
@@ -827,7 +828,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/messung/MessungGesten.jsx:35",
-    "src/modules/zwillingRegler/messung/laden.js:31"
+    "src/modules/zwillingRegler/messung/laden.js:33"
    ]
   },
   {
@@ -860,7 +861,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/messung/laden.js:33",
+    "src/modules/zwillingRegler/messung/laden.js:35",
     "src/modules/zwillingRegler/messung/stundenAbgleich.js:43"
    ]
   },
@@ -1171,7 +1172,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:25"
+    "src/modules/zwillingZustand/laden.js:25",
+    "src/modules/zwillingZustand/laden.js:27"
    ]
   },
   {
@@ -1208,7 +1210,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:48"
+    "src/modules/zwillingZustand/laden.js:50"
    ]
   },
   {
@@ -1280,7 +1282,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:56"
+    "src/modules/zwillingZustand/laden.js:58"
    ]
   },
   {
@@ -1305,7 +1307,7 @@
    "notiz": "Garde serveur « Nur wer den Plan führt » : relue sur le message d'erreur, ligne exacte à recouper.",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:67"
+    "src/modules/zwillingZustand/laden.js:69"
    ]
   },
   {
@@ -1892,9 +1894,9 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/einstellen/steuerung.js:198",
-    "src/modules/planspiel1215/host/einstellen/steuerung.js:213",
-    "src/modules/planspiel1215/host/gestenBruecke.js:62"
+    "src/modules/planspiel1215/host/einstellen/steuerung.js:208",
+    "src/modules/planspiel1215/host/einstellen/steuerung.js:223",
+    "src/modules/planspiel1215/host/gestenBruecke.js:77"
    ]
   },
   {
@@ -1915,7 +1917,8 @@
    "aktiv": true,
    "wo": [
     "src/modules/planspiel1215/gesten/netzSteuerung.js:67",
-    "src/modules/planspiel1215/gesten/netzSteuerung.js:72"
+    "src/modules/planspiel1215/gesten/netzSteuerung.js:72",
+    "src/modules/planspiel1215/host/pupitre/MotorPult.jsx:134"
    ]
   },
   {
@@ -2541,6 +2544,25 @@
    ]
   },
   {
+   "id": "server.cron.notifications-gelesen-purge",
+   "titel": "Zeitplan notifications-gelesen-purge (29 3 * * *)",
+   "schreibt": "RPC notifications_gelesen_purgen → event_log",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 29 3 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261216100100_notifications_muster_index_purge.sql:87 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261216100100_notifications_muster_index_purge.sql:87",
+    "supabase/migrations/20261216100100_notifications_muster_index_purge.sql:42"
+   ]
+  },
+  {
    "id": "server.cron.notify-auto-taeglich",
    "titel": "Zeitplan notify-auto-taeglich (41 6 * * *)",
    "schreibt": "RPC notify_auto_taeglich → via e6_glocke_setzen",
@@ -2736,6 +2758,25 @@
    ]
   },
   {
+   "id": "server.cron.signale-v2-digest",
+   "titel": "Zeitplan signale-v2-digest (13 5,6 * * *)",
+   "schreibt": "RPC signale_v2_digest_zustellen → notifications",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 13 5,6 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261216300000_signale_v2.sql:264 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261216300000_signale_v2.sql:264",
+    "supabase/migrations/20261216300000_signale_v2.sql:236"
+   ]
+  },
+  {
    "id": "server.cron.smart-dauerauftraege",
    "titel": "Zeitplan smart-dauerauftraege (*/15 * * * *)",
    "schreibt": "RPC smart_dauerauftraege_vorbereiten → smart_vorbereitungen",
@@ -2851,6 +2892,25 @@
    "wo": [
     "supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:165",
     "supabase/migrations/20261106150310_hygiene_h6_eventlog_kv_tage_archivieren.sql:52"
+   ]
+  },
+  {
+   "id": "server.cron.vernetzung-tick",
+   "titel": "Zeitplan vernetzung-tick (*/15 * * * *)",
+   "schreibt": "RPC vernetzung_tick → zwilling_auftraege",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « */15 * * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261217120400_vernetzung_auftraege.sql:188 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261217120400_vernetzung_auftraege.sql:188",
+    "supabase/migrations/20261217120400_vernetzung_auftraege.sql:154"
    ]
   },
   {
@@ -3754,7 +3814,7 @@
    "notiz": "D5bis, Lot 3",
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/gesten/soll.js:82"
+    "src/modules/planspiel1215/gesten/soll.js:161"
    ]
   },
   {
@@ -3784,7 +3844,7 @@
    "ausloeser": "lecture",
    "profil": "master",
    "profil_text": "master/chefin (netzLeitung)",
-   "recht": "src/modules/planspiel1215/host/quellen.js:64",
+   "recht": "src/modules/planspiel1215/host/quellen.js:68",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3803,7 +3863,7 @@
    "ausloeser": "lecture",
    "profil": "master",
    "profil_text": "master/chefin mit Serverrecht",
-   "recht": "src/modules/planspiel1215/host/einstellen/steuerung.js:193",
+   "recht": "src/modules/planspiel1215/host/einstellen/steuerung.js:203",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3811,7 +3871,7 @@
    "notiz": "D5bis, Lot 3",
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/einstellen/steuerung.js:198"
+    "src/modules/planspiel1215/host/einstellen/steuerung.js:208"
    ]
   },
   {
@@ -3822,7 +3882,7 @@
    "ausloeser": "lecture",
    "profil": "master",
    "profil_text": "master/chefin mit Serverrecht",
-   "recht": "src/modules/planspiel1215/host/gestenBruecke.js:54",
+   "recht": "src/modules/planspiel1215/host/gestenBruecke.js:69",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3830,7 +3890,7 @@
    "notiz": "D5bis, Lot 3",
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/gestenBruecke.js:62"
+    "src/modules/planspiel1215/host/gestenBruecke.js:77"
    ]
   },
   {
@@ -3866,7 +3926,7 @@
    "notiz": "D5bis, Lot 4",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:274"
+    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:275"
    ]
   },
   {
@@ -3884,7 +3944,7 @@
    "notiz": "D5bis, Lot 4",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:380"
+    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:381"
    ]
   },
   {
@@ -3894,7 +3954,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:485",
+   "recht": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:486",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3902,7 +3962,7 @@
    "notiz": "D5bis, Lot 4",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:505"
+    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:506"
    ]
   },
   {
@@ -3912,7 +3972,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:53",
+   "recht": "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:54",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3920,7 +3980,7 @@
    "notiz": "D5bis, Lot 4",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:94"
+    "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:95"
    ]
   },
   {
@@ -4030,7 +4090,7 @@
    "notiz": "D5bis, Lot 5",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:53"
+    "src/modules/zwillingRegler/etape7/stand.js:55"
    ]
   },
   {
@@ -4048,7 +4108,7 @@
    "notiz": "D5bis, Lot 5",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:58"
+    "src/modules/zwillingRegler/etape7/stand.js:60"
    ]
   },
   {
@@ -4066,7 +4126,7 @@
    "notiz": "D5bis, Lot 5",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:63"
+    "src/modules/zwillingRegler/etape7/stand.js:65"
    ]
   },
   {
@@ -4084,7 +4144,7 @@
    "notiz": "D5bis, Lot 5",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:69"
+    "src/modules/zwillingRegler/etape7/stand.js:71"
    ]
   },
   {
@@ -4102,7 +4162,7 @@
    "notiz": "D5bis, Lot 5",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:74"
+    "src/modules/zwillingRegler/etape7/stand.js:76"
    ]
   },
   {
@@ -4112,7 +4172,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/etape7/stand.js:80",
+   "recht": "src/modules/zwillingRegler/etape7/stand.js:82",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4120,7 +4180,7 @@
    "notiz": "D5bis, Lot 5",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:80"
+    "src/modules/zwillingRegler/etape7/stand.js:82"
    ]
   },
   {
@@ -4138,7 +4198,7 @@
    "notiz": "D5bis, Lot 5",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:86"
+    "src/modules/zwillingRegler/etape7/stand.js:88"
    ]
   },
   {
@@ -4407,7 +4467,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "Traeger der Funktion",
-   "recht": "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:75 (kein eigenes Recht im Code: Profil des Aufrufers)",
+   "recht": "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:76 (kein eigenes Recht im Code: Profil des Aufrufers)",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4415,7 +4475,7 @@
    "notiz": "D5bis, Lot 6",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:75"
+    "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:76"
    ]
   },
   {
@@ -4426,7 +4486,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "Traeger der Funktion (nur_traeger gesperrt)",
-   "recht": "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:107",
+   "recht": "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:108",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4434,7 +4494,7 @@
    "notiz": "D5bis, Lot 6",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:107"
+    "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:108"
    ]
   },
   {
@@ -5008,7 +5068,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "angemeldetes Dispositions-Profil",
-   "recht": "src/modules/zwillingZustand/laden.js:41",
+   "recht": "src/modules/zwillingZustand/laden.js:43",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5016,7 +5076,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:48"
+    "src/modules/zwillingZustand/laden.js:50"
    ]
   },
   {
@@ -5046,7 +5106,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "angemeldetes Profil",
-   "recht": "src/modules/zwillingZustand/laden.js:54",
+   "recht": "src/modules/zwillingZustand/laden.js:56",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5054,7 +5114,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:56"
+    "src/modules/zwillingZustand/laden.js:58"
    ]
   },
   {
@@ -5064,7 +5124,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
-   "recht": "src/modules/zwillingZustand/laden.js:65",
+   "recht": "src/modules/zwillingZustand/laden.js:67",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5072,7 +5132,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:67"
+    "src/modules/zwillingZustand/laden.js:69"
    ]
   },
   {
@@ -8569,7 +8629,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "Profile mit Lage-Ansicht",
-   "recht": "src/modules/zwillingRegler/q2/bandPrognose.js:45",
+   "recht": "src/modules/zwillingRegler/q2/bandPrognose.js:46",
    "peutAussi": [
     "verwaltung"
    ],
@@ -8775,7 +8835,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "src/modules/zwillingRegler/laden.js:27",
+   "recht": "src/modules/zwillingRegler/laden.js:29",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -8783,14 +8843,14 @@
    "notiz": "D5bis, D5.zwillingRegler.katalogVerteilungSofort",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/laden.js:58"
+    "src/modules/zwillingRegler/laden.js:60"
    ]
   },
   {
    "id": "leitstand.gesamtSollSetzen",
    "titel": "Vorgeschlagenes Gesamt-Soll übernehmen",
    "schreibt": "RPC zwilling_leitstand_soll_setzen (ziel gesamt)",
-   "ecran": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:153",
+   "ecran": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:154",
    "ausloeser": "lecture",
    "profil": "chefin",
    "recht": "supabase/migrations/20261213140000_zwilling_leitstand_voll.sql:138",
@@ -8801,7 +8861,7 @@
    "notiz": "D5bis, D5.zwillingRegler.monatsSollLernen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:84"
+    "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:85"
    ]
   },
   {
@@ -8829,7 +8889,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
-   "recht": "src/modules/zwillingZustand/laden.js:54",
+   "recht": "src/modules/zwillingZustand/laden.js:56",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -9417,7 +9477,7 @@
    },
    "signal": {
     "name": "Fakt der Bande (zwilling_fakten_lesen)",
-    "beleg": "src/modules/zwillingZustand/laden.js:25"
+    "beleg": "src/modules/zwillingZustand/laden.js:27"
    },
    "endSignal": {
     "name": "Verlauf band_handeln gehandelt",
@@ -11903,7 +11963,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     }
@@ -12128,7 +12188,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     }
@@ -12397,7 +12457,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     },
@@ -12429,7 +12489,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     },
@@ -12461,7 +12521,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     }
@@ -13200,7 +13260,7 @@
    },
    "endSignal": {
     "name": "ende:abwesenheit_ersatz (nur Katalog-Form; die Kette selbst meldet kein Ende-Signal)",
-    "beleg": "src/lib/zwilling/katalog.js:257"
+    "beleg": "src/lib/zwilling/katalog.js:258"
    },
    "schritte": [
     {
@@ -13436,7 +13496,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     },
@@ -13468,7 +13528,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     },
@@ -13500,7 +13560,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     },
@@ -13532,7 +13592,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     },
@@ -13564,7 +13624,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     },
@@ -13596,7 +13656,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     },
@@ -13628,7 +13688,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     },
@@ -13660,7 +13720,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     }
@@ -13943,7 +14003,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     }
@@ -14735,7 +14795,7 @@
      "regler": {
       "wo": "zwilling_autonomie_setzen",
       "ebene": "ablauf",
-      "beleg": "src/modules/zwillingRegler/etape7/stand.js:64"
+      "beleg": "src/modules/zwillingRegler/etape7/stand.js:66"
      },
      "schutz": null
     }
@@ -17917,7 +17977,7 @@
    },
    "endSignal": {
     "name": "Szenario angenommen (Verlauf zwilling_szenario)",
-    "beleg": "src/modules/zwillingRegler/etape7/stand.js:76"
+    "beleg": "src/modules/zwillingRegler/etape7/stand.js:78"
    },
    "schritte": [
     {
@@ -17926,7 +17986,7 @@
      "ecran": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:324",
      "nr": 1,
      "titel_de": "Szenario als Übung oder Entwurf speichern",
-     "beleg": "src/modules/zwillingRegler/etape7/stand.js:69",
+     "beleg": "src/modules/zwillingRegler/etape7/stand.js:71",
      "schreibt": "RPC zwilling_szenario_speichern + App-Verlauf",
      "auch": [
       "master",
@@ -17960,7 +18020,7 @@
      "ecran": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:400",
      "nr": 2,
      "titel_de": "Entwurf übernehmen (genau wie durchgespielt)",
-     "beleg": "src/modules/zwillingRegler/etape7/stand.js:74",
+     "beleg": "src/modules/zwillingRegler/etape7/stand.js:76",
      "schreibt": "RPC zwilling_szenario_annehmen (setzt Fristen/Vertretung serverseitig) + App-Verlauf",
      "auch": [
       "master"
@@ -19372,12 +19432,12 @@
     "beleg": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx:34"
    },
    "erkennung": {
-    "heute": "vorausblickRechnen (etape6, ausserhalb Lot) -> src/modules/zwillingRegler/q2/bandPrognose.js:20 vorausblickMelden",
+    "heute": "vorausblickRechnen (etape6, ausserhalb Lot) -> src/modules/zwillingRegler/q2/bandPrognose.js:21 vorausblickMelden",
     "fehlt_de": "Kein Ablaufstart nachweis_ablauf; Berechnung nur im Browser nach erstem Zeichnen der Lage."
    },
    "signal": {
     "name": "vorausblick.ablauf.treffer",
-    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:83"
+    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:84"
    },
    "endSignal": {
     "name": "keins",
@@ -19396,7 +19456,7 @@
      "auch": [
       "verwaltung"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/q2/bandPrognose.js:45",
+     "rechtZeile": "src/modules/zwillingRegler/q2/bandPrognose.js:46",
      "stufen": {
       "1": "Informiert (Karte, Band-Satz)",
       "2": "Regler ohne Wirkung: kein Vorschlag 'Nachweis erneuern'",
@@ -19405,7 +19465,7 @@
       "5": "Regler ohne Wirkung: kein Lernen"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/q2/bandPrognose.js:87",
+      "1": "src/modules/zwillingRegler/q2/bandPrognose.js:88",
       "2": null,
       "3": null,
       "4": null,
@@ -19414,7 +19474,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:42"
+      "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:43"
      },
      "schutz": "lohn_band_prognose"
     }
@@ -19601,7 +19661,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art aufnahme)",
-    "beleg": "src/modules/zwillingZustand/laden.js:56"
+    "beleg": "src/modules/zwillingZustand/laden.js:58"
    },
    "endSignal": {
     "name": "unbekannt (Server-Ablauf nicht im Lot)",
@@ -19617,7 +19677,7 @@
      "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:74",
      "schreibt": "RPC zwilling_ereignis_melden",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:53",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:55",
      "stufen": {
       "1": "Startet das Server-Ablauf aufnahme; offene Onboarding-Schritte zeigt stammBefund.",
       "2": "Regler ohne Wirkung: keine Vorschläge im Client.",
@@ -19646,7 +19706,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:56",
+     "schreibt": "src/modules/zwillingZustand/laden.js:58",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → neueinstellung; Schalter n3:q2_reste_1213"
     },
@@ -19688,7 +19748,7 @@
    },
    "signal": {
     "name": "zwilling_ausfall_melden",
-    "beleg": "src/modules/zwillingZustand/laden.js:67"
+    "beleg": "src/modules/zwillingZustand/laden.js:69"
    },
    "endSignal": {
     "name": "Fakt geschlossen durch Server bei Datumswechsel (laut Kommentar)",
@@ -19736,7 +19796,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:67",
+     "schreibt": "src/modules/zwillingZustand/laden.js:69",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ausfall_melden → perform n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:276) → starten abwesenheit_ersatz"
     },
@@ -19746,7 +19806,7 @@
      "signal": "Netz-Vorschlag starten abwesenheit_ersatz (aus Fakt ausfall)"
     },
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:67",
+     "schreibt": "src/modules/zwillingZustand/laden.js:69",
      "liest": "src/modules/zwillingRegler/premium/BandPremium.jsx:80",
      "signal": "Fakt regel ausfall (zwillingVia zustand) in zwilling_fakten → AbwesenheitErsatz-Knopf in der Bande"
     }
@@ -19783,7 +19843,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art baustellenende)",
-    "beleg": "src/modules/zwillingZustand/laden.js:56"
+    "beleg": "src/modules/zwillingZustand/laden.js:58"
    },
    "endSignal": {
     "name": "unbekannt (Server-Ablauf nicht im Lot)",
@@ -19803,7 +19863,7 @@
       "unterkunft",
       "fuhrpark"
      ],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:53",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:55",
      "stufen": {
       "1": "Startet das Server-Ablauf baustellenende.",
       "2": "Regler ohne Wirkung: Material-Rückgaben werden nur angezeigt (materialZwilling), nicht ausgelöst.",
@@ -19832,7 +19892,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:56",
+     "schreibt": "src/modules/zwillingZustand/laden.js:58",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → baustellenende; Schalter n3:q2_reste_1213"
     },
@@ -19874,7 +19934,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art ln_abgelehnt)",
-    "beleg": "src/modules/zwillingZustand/laden.js:56"
+    "beleg": "src/modules/zwillingZustand/laden.js:58"
    },
    "endSignal": {
     "name": "keins",
@@ -19890,7 +19950,7 @@
      "beleg": "src/modules/zwillingZustand/assistenten.js:89",
      "schreibt": "RPC zwilling_ereignis_melden",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:53",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:55",
      "stufen": {
       "1": "Meldet den abgelehnten LN; lnBefund zeigt ihn rot.",
       "2": "Regler ohne Wirkung: kein Neu-Einreichen vorgeschlagen.",
@@ -19919,7 +19979,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:56",
+     "schreibt": "src/modules/zwillingZustand/laden.js:58",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → ln_anforderung#4 (melden); Schalter n3:q2_reste_1213"
     },
@@ -20075,7 +20135,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art nachweis_ablauf)",
-    "beleg": "src/modules/zwillingZustand/laden.js:56"
+    "beleg": "src/modules/zwillingZustand/laden.js:58"
    },
    "endSignal": {
     "name": "unbekannt (Server-Ablauf nicht im Lot)",
@@ -20093,7 +20153,7 @@
      "auch": [
       "einsatzleiter"
      ],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:53",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:55",
      "stufen": {
       "1": "Startet das Server-Ablauf; nachweisBefund zeigt die betroffenen Schichten.",
       "2": "Regler ohne Wirkung: keine Vorschläge im Client.",
@@ -20122,7 +20182,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:56",
+     "schreibt": "src/modules/zwillingZustand/laden.js:58",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → nachweis_ablauf; Schalter n3:q2_reste_1213"
     },
@@ -20164,7 +20224,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art neuer_auftrag)",
-    "beleg": "src/modules/zwillingZustand/laden.js:56"
+    "beleg": "src/modules/zwillingZustand/laden.js:58"
    },
    "endSignal": {
     "name": "unbekannt (Server-Ablauf nicht im Lot)",
@@ -20182,7 +20242,7 @@
      "auch": [
       "chefin"
      ],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:53",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:55",
      "stufen": {
       "1": "Startet das Server-Ablauf neuer_auftrag (Migration 20261213661000 laut Kopf).",
       "2": "Regler ohne Wirkung: im Client keine Stufe gelesen.",
@@ -20211,7 +20271,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:56",
+     "schreibt": "src/modules/zwillingZustand/laden.js:58",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → neue_baustelle; Schalter n3:q2_reste_1213"
     },
@@ -20257,7 +20317,7 @@
    },
    "signal": {
     "name": "zwilling_fakten_melden",
-    "beleg": "src/modules/zwillingZustand/laden.js:48"
+    "beleg": "src/modules/zwillingZustand/laden.js:50"
    },
    "endSignal": {
     "name": "Fakt schliesst, wenn Server ihn nicht mehr gemeldet bekommt (Gruppe)",
@@ -20283,7 +20343,7 @@
       "lnb",
       "qm"
      ],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:41",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:43",
      "stufen": {
       "1": "Fakt erscheint in der Warteschlange der Inhaber-Profile.",
       "2": "Regler ohne Wirkung: Vorschläge nur über Band-Aktion (D5.band.bandHandeln).",
@@ -20292,7 +20352,7 @@
       "5": "Regler ohne Wirkung: kein Lernen."
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingZustand/laden.js:48",
+      "1": "src/modules/zwillingZustand/laden.js:50",
       "2": null,
       "3": null,
       "4": null,
@@ -21013,10 +21073,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Zustände in Konten, Stammdaten, Ablauf-Vorlagen, Netz-Schritten, Anträgen, LN, Kraftstoff-Lohnabzügen und Glocken.",
-    "beleg": "src/modules/zwillingMa/kette.js:402"
+    "beleg": "src/modules/zwillingMa/kette.js:404"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingMa/kette.js:577 (bruecheFinden nur beim Öffnen der Fiche in Bürosicht)",
+    "heute": "src/modules/zwillingMa/kette.js:585 (bruecheFinden nur beim Öffnen der Fiche in Bürosicht)",
     "fehlt_de": "Keine Server-Erkennung: Brüche (Konto fehlt, Schritt ohne Empfänger, offener Antrag in abgeschlossenem Monat) müssten per Cron als Fakt an Verwaltung/Leitung gemeldet werden."
    },
    "signal": {
@@ -21047,7 +21107,7 @@
       "5": "Regler ohne Wirkung: kein Code lernt aus diesem Schritt."
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingMa/kette.js:577",
+      "1": "src/modules/zwillingMa/kette.js:585",
       "2": null,
       "3": null,
       "4": null,
@@ -21056,7 +21116,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingMa/kette.js:501"
+      "beleg": "src/modules/zwillingMa/kette.js:509"
      },
      "schutz": null
     }
@@ -21421,19 +21481,19 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Leitung ändert Profile einer Katalogzeile oder die Vertretung eines Profils",
-    "beleg": "src/modules/zwillingRegler/laden.js:113"
+    "beleg": "src/modules/zwillingRegler/laden.js:115"
    },
    "erkennung": {
-    "heute": "Stempel zwilling_verteilung_stempel alle 30 s und Echtzeitsignal src/modules/zwillingRegler/laden.js:72-73",
+    "heute": "Stempel zwilling_verteilung_stempel alle 30 s und Echtzeitsignal src/modules/zwillingRegler/laden.js:74-73",
     "fehlt_de": null
    },
    "signal": {
     "name": "zwilling_verteilung_stempel / zwillingEchtzeit",
-    "beleg": "src/modules/zwillingRegler/laden.js:54"
+    "beleg": "src/modules/zwillingRegler/laden.js:56"
    },
    "endSignal": {
     "name": "verteilungVersion (Repaint)",
-    "beleg": "src/modules/zwillingRegler/laden.js:78"
+    "beleg": "src/modules/zwillingRegler/laden.js:80"
    },
    "schritte": [
     {
@@ -21442,12 +21502,12 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Profile einer Katalogzeile setzen",
-     "beleg": "src/modules/zwillingRegler/laden.js:113",
+     "beleg": "src/modules/zwillingRegler/laden.js:115",
      "schreibt": "RPC zwilling_katalog_setzen + App-Verlauf",
      "auch": [
       "master"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/laden.js:87",
+     "rechtZeile": "src/modules/zwillingRegler/laden.js:89",
      "stufen": {
       "1": "Menschliche Einstellung, keine Stufe",
       "2": "Regler ohne Wirkung: keine Stufe für diesen Schritt",
@@ -21456,7 +21516,7 @@
       "5": "Regler ohne Wirkung"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/laden.js:114",
+      "1": "src/modules/zwillingRegler/laden.js:116",
       "2": null,
       "3": null,
       "4": null,
@@ -21465,7 +21525,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/laden.js:113"
+      "beleg": "src/modules/zwillingRegler/laden.js:115"
      },
      "schutz": null
     },
@@ -21475,12 +21535,12 @@
      "ecran": null,
      "nr": 2,
      "titel_de": "Vertretung eines Profils setzen",
-     "beleg": "src/modules/zwillingRegler/laden.js:122",
+     "beleg": "src/modules/zwillingRegler/laden.js:124",
      "schreibt": "RPC zwilling_vertretung_setzen + App-Verlauf",
      "auch": [
       "master"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/laden.js:87",
+     "rechtZeile": "src/modules/zwillingRegler/laden.js:89",
      "stufen": {
       "1": "Menschliche Einstellung",
       "2": "Regler ohne Wirkung: Zwilling schlägt keine Vertretung vor (nur Szenario-Simulation)",
@@ -21489,7 +21549,7 @@
       "5": "Regler ohne Wirkung"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/laden.js:123",
+      "1": "src/modules/zwillingRegler/laden.js:125",
       "2": null,
       "3": null,
       "4": null,
@@ -21498,7 +21558,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/laden.js:122"
+      "beleg": "src/modules/zwillingRegler/laden.js:124"
      },
      "schutz": null
     },
@@ -21508,10 +21568,10 @@
      "ecran": null,
      "nr": 3,
      "titel_de": "Verteilung auf allen Arbeitsplätzen neu lesen",
-     "beleg": "src/modules/zwillingRegler/laden.js:58",
+     "beleg": "src/modules/zwillingRegler/laden.js:60",
      "schreibt": "verteilungStandSetzen (Browser-Zustand)",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingRegler/laden.js:27",
+     "rechtZeile": "src/modules/zwillingRegler/laden.js:29",
      "stufen": {
       "1": "Liest automatisch neu",
       "2": "Liest automatisch neu",
@@ -21520,16 +21580,16 @@
       "5": "Liest automatisch neu"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/laden.js:59",
-      "2": "src/modules/zwillingRegler/laden.js:59",
-      "3": "src/modules/zwillingRegler/laden.js:59",
-      "4": "src/modules/zwillingRegler/laden.js:59",
-      "5": "src/modules/zwillingRegler/laden.js:59"
+      "1": "src/modules/zwillingRegler/laden.js:61",
+      "2": "src/modules/zwillingRegler/laden.js:61",
+      "3": "src/modules/zwillingRegler/laden.js:61",
+      "4": "src/modules/zwillingRegler/laden.js:61",
+      "5": "src/modules/zwillingRegler/laden.js:61"
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/laden.js:45"
+      "beleg": "src/modules/zwillingRegler/laden.js:47"
      },
      "schutz": null
     }
@@ -21553,7 +21613,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Öffnen des Leitstands mit Karte Monat/Soll-Kaskade (keine Monatsfrist, kein Cron).",
-    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:167"
+    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:168"
    },
    "erkennung": {
     "heute": null,
@@ -21565,16 +21625,16 @@
    },
    "endSignal": {
     "name": "Meldung „Gesamt-Soll gespeichert“",
-    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:86"
+    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:87"
    },
    "schritte": [
     {
      "geste": "leitstand.gesamtSollSetzen",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:153",
+     "ecran": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:154",
      "nr": 1,
      "titel_de": "Vorgeschlagenes Gesamt-Soll übernehmen",
-     "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:84",
+     "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:85",
      "schreibt": "RPC zwilling_leitstand_soll_setzen (ziel gesamt)",
      "auch": [],
      "rechtZeile": "supabase/migrations/20261213140000_zwilling_leitstand_voll.sql:138",
@@ -21587,7 +21647,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:84",
+      "2": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:85",
       "3": null,
       "4": null,
       "5": null
@@ -21595,7 +21655,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:152"
+      "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:153"
      },
      "schutz": null
     }
@@ -21717,7 +21777,7 @@
      "beleg": "src/modules/zwillingZustand/planAenderung.js:28",
      "schreibt": "RPC zwilling_ereignis_melden",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:54",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:56",
      "stufen": {
       "1": "Meldet die Planänderung an alle Profile des Ereignisses.",
       "2": "Regler ohne Wirkung: kein Folgevorschlag.",
@@ -22205,10 +22265,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Ein Büroprofil hat keine Vertretung (Matrix aus zwilling_katalog_lesen.vertretungen), ggf. heute abwesend.",
-    "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:363"
+    "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:364"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:363 (offeneVorschlaege beim Öffnen des Panels, nur Client)",
+    "heute": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:364 (offeneVorschlaege beim Öffnen des Panels, nur Client)",
     "fehlt_de": "Keine Erkennung ohne offenen Bildschirm: bei neuer Abwesenheit ohne Vertretung müsste ein Server-Trigger den Vorschlag als Fakt an die Leitung senden."
    },
    "signal": {
@@ -22223,10 +22283,10 @@
     {
      "geste": "zwillingRegler.vertretungSetzen",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:419",
+     "ecran": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:420",
      "nr": 1,
      "titel_de": "Vorgeschlagene Vertretung übernehmen (einzeln oder alle)",
-     "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:380",
+     "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:381",
      "schreibt": "RPC zwilling_vertretung_setzen (Matrix vertretung)",
      "auch": [
       "master"
@@ -22240,16 +22300,16 @@
       "5": "Regler ohne Wirkung: kein Lernen aus angenommenen/abgelehnten Vorschlägen."
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:395",
-      "2": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:416",
-      "3": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:369",
+      "1": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:396",
+      "2": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:417",
+      "3": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:370",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:362"
+      "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:363"
      },
      "schutz": null
     }
@@ -22313,12 +22373,12 @@
    "titel": "Planspiel : moteur d'exercice local (planspiel.gen.js MOTOR, localStorage)",
    "grund": "Übung dans le navigateur : n'écrit rien dans l'app (le vrai geste passe par planspiel1215.einstellen_ja)",
    "wo": [
-    "src/modules/planspiel1215/host/planspiel.gen.js:3994",
-    "src/modules/planspiel1215/host/planspiel.gen.js:15060",
-    "src/modules/planspiel1215/host/planspiel.gen.js:15137",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16141",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16146",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16614"
+    "src/modules/planspiel1215/host/planspiel.gen.js:4003",
+    "src/modules/planspiel1215/host/planspiel.gen.js:15144",
+    "src/modules/planspiel1215/host/planspiel.gen.js:15221",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16279",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16284",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16752"
    ]
   },
   {
@@ -22511,7 +22571,7 @@
    },
    "signal": {
     "name": "Fakt der Bande (zwilling_fakten_lesen)",
-    "beleg": "src/modules/zwillingZustand/laden.js:25"
+    "beleg": "src/modules/zwillingZustand/laden.js:27"
    }
   },
   {
@@ -23766,12 +23826,12 @@
    "text_de": "Gueltigkeit eines Nachweises endet vor einer geplanten Schicht in den naechsten 4 Wochen.",
    "beleg": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx:34",
    "erkennung": {
-    "heute": "vorausblickRechnen (etape6, ausserhalb Lot) -> src/modules/zwillingRegler/q2/bandPrognose.js:20 vorausblickMelden",
+    "heute": "vorausblickRechnen (etape6, ausserhalb Lot) -> src/modules/zwillingRegler/q2/bandPrognose.js:21 vorausblickMelden",
     "fehlt_de": "Kein Ablaufstart nachweis_ablauf; Berechnung nur im Browser nach erstem Zeichnen der Lage."
    },
    "signal": {
     "name": "vorausblick.ablauf.treffer",
-    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:83"
+    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:84"
    }
   },
   {
@@ -23813,7 +23873,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art aufnahme)",
-    "beleg": "src/modules/zwillingZustand/laden.js:56"
+    "beleg": "src/modules/zwillingZustand/laden.js:58"
    }
   },
   {
@@ -23827,7 +23887,7 @@
    },
    "signal": {
     "name": "zwilling_ausfall_melden",
-    "beleg": "src/modules/zwillingZustand/laden.js:67"
+    "beleg": "src/modules/zwillingZustand/laden.js:69"
    }
   },
   {
@@ -23841,7 +23901,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art baustellenende)",
-    "beleg": "src/modules/zwillingZustand/laden.js:56"
+    "beleg": "src/modules/zwillingZustand/laden.js:58"
    }
   },
   {
@@ -23855,7 +23915,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art ln_abgelehnt)",
-    "beleg": "src/modules/zwillingZustand/laden.js:56"
+    "beleg": "src/modules/zwillingZustand/laden.js:58"
    }
   },
   {
@@ -23883,7 +23943,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art nachweis_ablauf)",
-    "beleg": "src/modules/zwillingZustand/laden.js:56"
+    "beleg": "src/modules/zwillingZustand/laden.js:58"
    }
   },
   {
@@ -23897,7 +23957,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art neuer_auftrag)",
-    "beleg": "src/modules/zwillingZustand/laden.js:56"
+    "beleg": "src/modules/zwillingZustand/laden.js:58"
    }
   },
   {
@@ -23911,7 +23971,7 @@
    },
    "signal": {
     "name": "zwilling_fakten_melden",
-    "beleg": "src/modules/zwillingZustand/laden.js:48"
+    "beleg": "src/modules/zwillingZustand/laden.js:50"
    }
   },
   {
@@ -24030,9 +24090,9 @@
    "ablauf": "D5.zwillingMa.kettenbruchErkennen",
    "art": "db_schreiben",
    "text_de": "Zustände in Konten, Stammdaten, Ablauf-Vorlagen, Netz-Schritten, Anträgen, LN, Kraftstoff-Lohnabzügen und Glocken.",
-   "beleg": "src/modules/zwillingMa/kette.js:402",
+   "beleg": "src/modules/zwillingMa/kette.js:404",
    "erkennung": {
-    "heute": "src/modules/zwillingMa/kette.js:577 (bruecheFinden nur beim Öffnen der Fiche in Bürosicht)",
+    "heute": "src/modules/zwillingMa/kette.js:585 (bruecheFinden nur beim Öffnen der Fiche in Bürosicht)",
     "fehlt_de": "Keine Server-Erkennung: Brüche (Konto fehlt, Schritt ohne Empfänger, offener Antrag in abgeschlossenem Monat) müssten per Cron als Fakt an Verwaltung/Leitung gemeldet werden."
    },
    "signal": {
@@ -24100,21 +24160,21 @@
    "ablauf": "D5.zwillingRegler.katalogVerteilungSofort",
    "art": "app_eingabe",
    "text_de": "Leitung ändert Profile einer Katalogzeile oder die Vertretung eines Profils",
-   "beleg": "src/modules/zwillingRegler/laden.js:113",
+   "beleg": "src/modules/zwillingRegler/laden.js:115",
    "erkennung": {
-    "heute": "Stempel zwilling_verteilung_stempel alle 30 s und Echtzeitsignal src/modules/zwillingRegler/laden.js:72-73",
+    "heute": "Stempel zwilling_verteilung_stempel alle 30 s und Echtzeitsignal src/modules/zwillingRegler/laden.js:74-73",
     "fehlt_de": null
    },
    "signal": {
     "name": "zwilling_verteilung_stempel / zwillingEchtzeit",
-    "beleg": "src/modules/zwillingRegler/laden.js:54"
+    "beleg": "src/modules/zwillingRegler/laden.js:56"
    }
   },
   {
    "ablauf": "D5.zwillingRegler.monatsSollLernen",
    "art": "app_eingabe",
    "text_de": "Öffnen des Leitstands mit Karte Monat/Soll-Kaskade (keine Monatsfrist, kein Cron).",
-   "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:167",
+   "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:168",
    "erkennung": {
     "heute": null,
     "fehlt_de": "Monatsende als frist_cron fehlt; die Schleife rechnet nur beim Anzeigen."
@@ -24198,9 +24258,9 @@
    "ablauf": "D5.zwillingRegler.vertretungVorschlag",
    "art": "db_schreiben",
    "text_de": "Ein Büroprofil hat keine Vertretung (Matrix aus zwilling_katalog_lesen.vertretungen), ggf. heute abwesend.",
-   "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:363",
+   "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:364",
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:363 (offeneVorschlaege beim Öffnen des Panels, nur Client)",
+    "heute": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:364 (offeneVorschlaege beim Öffnen des Panels, nur Client)",
     "fehlt_de": "Keine Erkennung ohne offenen Bildschirm: bei neuer Abwesenheit ohne Vertretung müsste ein Server-Trigger den Vorschlag als Fakt an die Leitung senden."
    },
    "signal": {
@@ -24582,7 +24642,7 @@
    "id": "RW3",
    "art": "gelesen_ohne_wirkung",
    "regler": "autopilot_stufen_lesen Stufe 5",
-   "beleg": "src/lib/autopilot/autopilot.js:51",
+   "beleg": "src/lib/autopilot/autopilot.js:52",
    "anschluss_de": "AUTOPILOT_REGEL kennt nur 2/3/4; Stufe 5 (lernt selbst) wirkt wie 4 - eigene Regel (z.B. Vorschlag aus Erfahrung/Statistik) anschliessen.",
    "lot": 1
   },
@@ -24590,7 +24650,7 @@
    "id": "RW4",
    "art": "gelesen_ohne_wirkung",
    "regler": "autopilot_stufen_lesen nach Aenderung im Regler",
-   "beleg": "src/lib/autopilot/autopilot.js:45",
+   "beleg": "src/lib/autopilot/autopilot.js:46",
    "anschluss_de": "Stufen werden nur beim Wechsel AUS->AN gelesen; nach Aenderung der Stufe (Regler) bis zum Neuladen veraltet - bei Karten-Refresh (5 min) oder nach Regler-Ja neu lesen.",
    "lot": 1
   },
@@ -24598,7 +24658,7 @@
    "id": "RW5",
    "art": "gelesen_ohne_wirkung",
    "regler": "katalog niveauDefaut / NIVEAU_MAX",
-   "beleg": "src/lib/zwilling/katalog.js:76",
+   "beleg": "src/lib/zwilling/katalog.js:77",
    "anschluss_de": "Katalog-Standard reicht nur bis 3; Stufen 4/5 sind im Katalog nicht darstellbar - NIVEAU_MAX an STUFEN 1-5 angleichen.",
    "lot": 1
   },
@@ -24646,7 +24706,7 @@
    "id": "ROW.planspiel.maquetteOhneGeste",
    "art": "nie_gelesen",
    "regler": "Einstellungen der Planspiel-Maquette ohne Gesten-Adapter (stand 'nicht')",
-   "beleg": "src/modules/planspiel1215/host/einstellen/steuerung.js:131",
+   "beleg": "src/modules/planspiel1215/host/einstellen/steuerung.js:140",
    "anschluss_de": "Jede Maquette-Einstellung entweder auf eine bestehende Geste abbilden (gesten/index.js zuordnen) oder aus der Stadt entfernen.",
    "lot": 3
   },
@@ -24670,7 +24730,7 @@
    "id": "ROW.planspiel.netzInStadt",
    "art": "gelesen_ohne_wirkung",
    "regler": "netz.steuerung.* in der Stadt-Bruecke (eingabeAus kennt netz nicht, ja antwortet 'Das wird in der App eingestellt')",
-   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:10",
+   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:13",
    "anschluss_de": "netz in gestenBruecke.eingabeAus aufnehmen wie in einstellen/steuerung.js:88.",
    "lot": 3
   },
@@ -24678,7 +24738,7 @@
    "id": "ROW.ketten.bereichsstufe",
    "art": "gelesen_ohne_wirkung",
    "regler": "Selbststaendigkeit Bereich ablaeufe / autopilotStufe('netz')",
-   "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294",
+   "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300",
    "anschluss_de": "Die Stufe wird im Planspiel nur erzaehlt (laeuft.js:297, geschichten.js:272-280); ErsatzKetteHost und KetteSteuerung lesen sie nie. Stufe an kettenRepository.vorschau/schrittAusfuehren uebergeben und ab Stufe 4 Schritte ohne Klick ausfuehren lassen.",
    "lot": 3
   },
@@ -24718,7 +24778,7 @@
    "id": "RoW.ablauf.fristgerecht",
    "art": "gelesen_ohne_wirkung",
    "regler": "Soll 'ablauf_fristgerecht:<modell>' (P.sollSetzen in Profil einstellen)",
-   "beleg": "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:94",
+   "beleg": "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:95",
    "anschluss_de": "Im Lot nur als Ist/Soll-Zeile angezeigt; Unterschreitung sollte Fristen/Erinnerungen des Ablaufs verschärfen.",
    "lot": 4
   },
@@ -24926,7 +24986,7 @@
    "id": "row.lot09.ereignisStufe",
    "art": "nie_gelesen",
    "regler": "Autonomie-Stufe der Ereignis-Abläufe (ausfall, neuer_auftrag, baustellenende, aufnahme, nachweis_ablauf, ln_abgelehnt, planaenderung)",
-   "beleg": "src/modules/zwillingZustand/laden.js:53",
+   "beleg": "src/modules/zwillingZustand/laden.js:55",
    "anschluss_de": "Client meldet nur das Ereignis; die Stufe muss im Server-Ablauf gelesen werden und Schritt 2–4 (Vorschlag, nach Ja, selbst) auslösen.",
    "lot": 9
   },
@@ -26421,7 +26481,7 @@
    "lot": 2
   },
   {
-   "beleg": "src/lib/zwilling/reglerSimulation.js:965",
+   "beleg": "src/lib/zwilling/reglerSimulation.js:966",
    "text_de": "lohnGezaehlt: Lohnzeilen des Verlaufs nur als Anzahl",
    "marke": "Lohn — D-LOHN",
    "lot": 2
@@ -26846,10 +26906,10 @@
    "id": "abwesenheit_ersatz",
    "urteil": "ersetzt",
    "durch": "D5.ketten.ersatzVorbereiten",
-   "beleg": "src/lib/zwilling/katalog.js:91",
+   "beleg": "src/lib/zwilling/katalog.js:92",
    "lot": 1,
    "belege": [
-    "src/lib/zwilling/katalog.js:91",
+    "src/lib/zwilling/katalog.js:92",
     "src/modules/planspiel1215/lesen/geschichten.js:102",
     "src/modules/planspiel1215/lesen/signale.js:77",
     "src/modules/zwillingRegler/q2/AbwesenheitErsatz.jsx:46",
@@ -26888,10 +26948,10 @@
    "id": "audit_probe",
    "urteil": "ersetzt",
    "durch": "D5.ketten.auditProbe",
-   "beleg": "src/lib/zwilling/katalog.js:95",
+   "beleg": "src/lib/zwilling/katalog.js:96",
    "lot": 1,
    "belege": [
-    "src/lib/zwilling/katalog.js:95",
+    "src/lib/zwilling/katalog.js:96",
     "src/modules/ketten/aufgabenKetteText.js:22"
    ],
    "urteile_der_lots": [
@@ -26916,10 +26976,10 @@
    "id": "baustellenende",
    "urteil": "ersetzt",
    "durch": "D5.ketten.baustellenende",
-   "beleg": "src/lib/zwilling/katalog.js:94",
+   "beleg": "src/lib/zwilling/katalog.js:95",
    "lot": 1,
    "belege": [
-    "src/lib/zwilling/katalog.js:94",
+    "src/lib/zwilling/katalog.js:95",
     "src/modules/planspiel1215/lesen/geschichten.js:99",
     "src/modules/planspiel1215/lesen/signale.js:74",
     "src/modules/zwillingRegler/q2rest/ereignisStart.js:36",
@@ -27000,10 +27060,10 @@
    "id": "fuehrerschein_kontrolle",
    "urteil": "ersetzt",
    "durch": "D5.ketten.erneuerungFuehrerschein",
-   "beleg": "src/lib/zwilling/katalog.js:98",
+   "beleg": "src/lib/zwilling/katalog.js:99",
    "lot": 1,
    "belege": [
-    "src/lib/zwilling/katalog.js:98",
+    "src/lib/zwilling/katalog.js:99",
     "src/modules/ketten/aufgabenKetteText.js:13",
     "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js:88",
     "supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql:156",
@@ -27079,10 +27139,10 @@
    "id": "monatsabschluss_lohn",
    "urteil": "veraltet",
    "durch": null,
-   "beleg": "src/lib/zwilling/katalog.js:122",
+   "beleg": "src/lib/zwilling/katalog.js:123",
    "lot": 1,
    "belege": [
-    "src/lib/zwilling/katalog.js:122"
+    "src/lib/zwilling/katalog.js:123"
    ],
    "hinweis_de": "veraltet nur im D5-Perimeter: Lohn — D-LOHN muss bestätigen, bevor das Modell gelöscht wird (Lohn-Code nicht gelesen).",
    "urteile_der_lots": [
@@ -27108,13 +27168,13 @@
    "id": "nachweis_ablauf",
    "urteil": "ersetzt",
    "durch": "D5.ketten.erneuerungNachweis",
-   "beleg": "src/lib/zwilling/katalog.js:96",
+   "beleg": "src/lib/zwilling/katalog.js:97",
    "lot": 1,
    "belege": [
-    "src/lib/zwilling/katalog.js:96",
+    "src/lib/zwilling/katalog.js:97",
     "src/modules/planspiel1215/lesen/geschichten.js:101",
     "src/modules/planspiel1215/lesen/signale.js:76",
-    "src/modules/zwillingRegler/q2/bandPrognose.js:80",
+    "src/modules/zwillingRegler/q2/bandPrognose.js:81",
     "src/modules/zwillingRegler/q2rest/ereignisStart.js:38",
     "src/modules/zwillingZustand/n3Emittenten1213.js:54",
     "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:584",
@@ -27135,10 +27195,10 @@
    "id": "neue_baustelle",
    "urteil": "ersetzt",
    "durch": "D5.ketten.neuerAuftrag",
-   "beleg": "src/lib/zwilling/katalog.js:92",
+   "beleg": "src/lib/zwilling/katalog.js:93",
    "lot": 1,
    "belege": [
-    "src/lib/zwilling/katalog.js:92",
+    "src/lib/zwilling/katalog.js:93",
     "src/modules/planspiel1215/lesen/geschichten.js:98",
     "src/modules/planspiel1215/lesen/signale.js:73",
     "src/modules/zwillingRegler/q2/neueBaustelle.js:52",
@@ -27158,10 +27218,10 @@
    "id": "neueinstellung",
    "urteil": "ersetzt",
    "durch": "D5.ketten.aufnahme",
-   "beleg": "src/lib/zwilling/katalog.js:93",
+   "beleg": "src/lib/zwilling/katalog.js:94",
    "lot": 1,
    "belege": [
-    "src/lib/zwilling/katalog.js:93",
+    "src/lib/zwilling/katalog.js:94",
     "src/modules/planspiel1215/lesen/geschichten.js:100",
     "src/modules/planspiel1215/lesen/signale.js:75",
     "src/modules/zwillingZustand/n3Emittenten1213.js:74"
@@ -28324,6 +28384,17 @@
   },
   {
    "id": "D5-A68",
+   "titel_de": "Zeitplan notifications-gelesen-purge (29 3 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.notifications-gelesen-purge",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A69",
    "titel_de": "Zeitplan notify-auto-taeglich (41 6 * * *)",
    "schritte": [
     {
@@ -28334,7 +28405,7 @@
    ]
   },
   {
-   "id": "D5-A69",
+   "id": "D5-A70",
    "titel_de": "Zeitplan papierkorb-frist (41 2 * * *)",
    "schritte": [
     {
@@ -28345,7 +28416,7 @@
    ]
   },
   {
-   "id": "D5-A70",
+   "id": "D5-A71",
    "titel_de": "Zeitplan planungsfall-offen-erinnern (13 * * * *)",
    "schritte": [
     {
@@ -28357,7 +28428,7 @@
    ]
   },
   {
-   "id": "D5-A71",
+   "id": "D5-A72",
    "titel_de": "Zeitplan psa-ausgabe-erinnern (23 6 * * *)",
    "schritte": [
     {
@@ -28368,7 +28439,7 @@
    ]
   },
   {
-   "id": "D5-A72",
+   "id": "D5-A73",
    "titel_de": "Zeitplan push-abo-erinnerung (37 7 * * *)",
    "schritte": [
     {
@@ -28379,7 +28450,7 @@
    ]
   },
   {
-   "id": "D5-A73",
+   "id": "D5-A74",
    "titel_de": "Zeitplan push-uhr (* * * * *)",
    "schritte": [
     {
@@ -28390,7 +28461,7 @@
    ]
   },
   {
-   "id": "D5-A74",
+   "id": "D5-A75",
    "titel_de": "Zeitplan push-uhr-kehraus (17 3 * * *)",
    "schritte": [
     {
@@ -28401,7 +28472,7 @@
    ]
   },
   {
-   "id": "D5-A75",
+   "id": "D5-A76",
    "titel_de": "Zeitplan s2-aufbewahrung (23 3 2 * *)",
    "schritte": [
     {
@@ -28412,7 +28483,7 @@
    ]
   },
   {
-   "id": "D5-A76",
+   "id": "D5-A77",
    "titel_de": "Zeitplan s2-profil-austritt (7 1 * * *)",
    "schritte": [
     {
@@ -28423,7 +28494,7 @@
    ]
   },
   {
-   "id": "D5-A77",
+   "id": "D5-A78",
    "titel_de": "Zeitplan sicherung-taeglich (17 1 * * *)",
    "schritte": [
     {
@@ -28434,7 +28505,18 @@
    ]
   },
   {
-   "id": "D5-A78",
+   "id": "D5-A79",
+   "titel_de": "Zeitplan signale-v2-digest (13 5,6 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.signale-v2-digest",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A80",
    "titel_de": "Zeitplan smart-dauerauftraege (*/15 * * * *)",
    "schritte": [
     {
@@ -28445,7 +28527,7 @@
    ]
   },
   {
-   "id": "D5-A79",
+   "id": "D5-A81",
    "titel_de": "Zeitplan tagesbericht-auto-erinnerung-morgen (30 6,7 * * 1-5)",
    "schritte": [
     {
@@ -28456,7 +28538,7 @@
    ]
   },
   {
-   "id": "D5-A80",
+   "id": "D5-A82",
    "titel_de": "Zeitplan tagesbericht-auto-erinnerung-nachmittag (0 14,15 * * 1-5)",
    "schritte": [
     {
@@ -28467,7 +28549,7 @@
    ]
   },
   {
-   "id": "D5-A81",
+   "id": "D5-A83",
    "titel_de": "Zeitplan team-anforderung-auto-erinnern (*/15 * * * *)",
    "schritte": [
     {
@@ -28478,7 +28560,7 @@
    ]
   },
   {
-   "id": "D5-A82",
+   "id": "D5-A84",
    "titel_de": "Zeitplan unterkunft-fristen-glocken (47 5 * * *)",
    "schritte": [
     {
@@ -28489,7 +28571,7 @@
    ]
   },
   {
-   "id": "D5-A83",
+   "id": "D5-A85",
    "titel_de": "Zeitplan verlauf-archiv-tage (23 4 * * *)",
    "schritte": [
     {
@@ -28500,7 +28582,18 @@
    ]
   },
   {
-   "id": "D5-A84",
+   "id": "D5-A86",
+   "titel_de": "Zeitplan vernetzung-tick (*/15 * * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.vernetzung-tick",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A87",
    "titel_de": "Zeitplan waechter-uhr (*/5 * * * *)",
    "schritte": [
     {
@@ -28511,7 +28604,7 @@
    ]
   },
   {
-   "id": "D5-A85",
+   "id": "D5-A88",
    "titel_de": "Zeitplan waisen-berechnen-stuendlich (23 * * * *)",
    "schritte": [
     {
@@ -28879,5 +28972,5 @@
    "projektmanager": 2
   }
  },
- "occurrences": 194
+ "occurrences": 196
 }

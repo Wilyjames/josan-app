@@ -431,17 +431,17 @@
    ]
   },
   "src/modules/zwillingRegler/q5t7/TempoKarte.jsx": {
-   "lignes": 170,
+   "lignes": 171,
    "tranches": [
     [
      1,
      52,
-     "Kopf, Importe (ketteVoll, sollJeGliederVoll, leitstandPorten, monatsTempo/sollKaskade/monatsLernen), Schalter zwilling:q5_t7_1213 über schalterAn, Formatierer Stunden/Prozent/Punkte, Quellen- und Arttexte sowie CSS der Karte Monat/Soll-Kaskade/Monatsschleife."
+     "Kopf, Importe (ketteVoll, sollJeGliederVoll, leitstandPorten, monatsTempo/sollKaskade/monatsLernen), Schalter zwilling:q5_t7_1213 über schalterAn, Formatierer Stunden/Prozent/Punkte, Quellen- und Arttexte sowie CSS der Karte Monat/Soll-Kaskade/Monatsschleife. · Nachgelesen 18.12 (Diff seit 5828aa18dd): C8 17.12 (hotfix:chiffres_c_1217) — Engpass des Leitstands (engpassEinheitlich, Regel genannt). Nur Anzeige; sollSetzen unverändert."
     ],
     [
      53,
-     170,
-     "TempoKarteAnsicht rechnet aus Leitstand-Daten Monatstempo, Soll-Kaskade (Unternehmen, Projekt, Tag, Schicht) und Monatslernen; einzige Schreibgeste uebernehmen ruft P.sollSetzen (ziel gesamt, geste ersetzen, RPC zwilling_leitstand_soll_setzen) nur wenn darf; Vorschlag nie selbst angewendet, keine Autonomiestufe gelesen; TempoKarte nur bei Schalter an."
+     171,
+     "TempoKarteAnsicht rechnet aus Leitstand-Daten Monatstempo, Soll-Kaskade (Unternehmen, Projekt, Tag, Schicht) und Monatslernen; einzige Schreibgeste uebernehmen ruft P.sollSetzen (ziel gesamt, geste ersetzen, RPC zwilling_leitstand_soll_setzen) nur wenn darf; Vorschlag nie selbst angewendet, keine Autonomiestufe gelesen; TempoKarte nur bei Schalter an. · Nachgelesen 18.12 (Diff seit 5828aa18dd): C8 17.12 (hotfix:chiffres_c_1217) — Engpass des Leitstands (engpassEinheitlich, Regel genannt). Nur Anzeige; sollSetzen unverändert."
     ]
    ]
   },
@@ -881,17 +881,17 @@
    ]
   },
   "src/modules/zwillingRegler/raccord7/MaZwilling.jsx": {
-   "lignes": 168,
+   "lignes": 171,
    "tranches": [
     [
      1,
-     96,
-     "Mitarbeiter-Band Mein Zwilling: Kopf mit Schalter raccord_7_1213, Importe (nextShifts aus lib/woche.js, ketteBauen, useZwillingQuellen, maStand), CSS mzw, Ikon, Tagesformat, Faden- und Teil-Komponenten zur Anzeige eigener Fäden mit Zustand, Am-Zug und Blockiert-Grund."
+     97,
+     "Mitarbeiter-Band Mein Zwilling: Kopf mit Schalter raccord_7_1213, Importe (nextShifts aus lib/woche.js, ketteBauen, useZwillingQuellen, maStand), CSS mzw, Ikon, Tagesformat, Faden- und Teil-Komponenten zur Anzeige eigener Fäden mit Zustand, Am-Zug und Blockiert-Grund. · Nachgelesen 18.12 (Diff seit 64a8574af4): ADAPT-JUMEAU-2 Lot 6 — MaJumeauTeile im Schubfach. Nur Anzeige."
     ],
     [
-     97,
-     168,
-     "MaTiroir Schublade nur zum Lesen (Meine Schicht, Meine Aufgaben, Was mich betrifft, nicht lesbar); MaZwillingDarstellung mit Premium-Variante, Knöpfe öffnen nur die Schublade; MitQuellen baut Kette Sicht ma und nächste Schicht; MaZwilling nur unter Schalter, nicht in geliehener Ansicht, ausgeblendet bei ma:zwilling_einfach; keine Schreibgeste."
+     98,
+     171,
+     "MaTiroir Schublade nur zum Lesen (Meine Schicht, Meine Aufgaben, Was mich betrifft, nicht lesbar); MaZwillingDarstellung mit Premium-Variante, Knöpfe öffnen nur die Schublade; MitQuellen baut Kette Sicht ma und nächste Schicht; MaZwilling nur unter Schalter, nicht in geliehener Ansicht, ausgeblendet bei ma:zwilling_einfach; keine Schreibgeste. · Nachgelesen 18.12 (Diff seit 64a8574af4): ADAPT-JUMEAU-2 Lot 6 — MaJumeauTeile im Schubfach. Nur Anzeige."
     ]
    ]
   },

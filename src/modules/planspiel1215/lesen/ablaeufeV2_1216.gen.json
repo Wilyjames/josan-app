@@ -51525,7 +51525,7 @@
      "gesteId": "vorausblick.anzeigen",
      "geste": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx:76",
      "schirm": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx:71",
-     "rechtZeile": "src/modules/zwillingRegler/q2/bandPrognose.js:45",
+     "rechtZeile": "src/modules/zwillingRegler/q2/bandPrognose.js:46",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -51692,8 +51692,8 @@
      ],
      "profil": "chefin",
      "gesteId": "leitstand.gesamtSollSetzen",
-     "geste": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:84",
-     "schirm": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:153",
+     "geste": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:85",
+     "schirm": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:154",
      "rechtZeile": "supabase/migrations/20261213140000_zwilling_leitstand_voll.sql:138",
      "ausloeser": {
       "art": "ereignis"
@@ -53991,7 +53991,7 @@
   {
    "gesteId": "zwillingRegler.verteilungNeuLesen",
    "titel": "Verteilung auf allen Arbeitsplätzen neu lesen",
-   "geste": "src/modules/zwillingRegler/laden.js:58",
+   "geste": "src/modules/zwillingRegler/laden.js:60",
    "ablauf": "d5_zwilling_regler_katalog_verteilung_sofort",
    "quelle": "D5"
   },
@@ -54213,6 +54213,13 @@
    "quelle": "D5"
   },
   {
+   "gesteId": "server.cron.notifications-gelesen-purge",
+   "titel": "Zeitplan notifications-gelesen-purge (29 3 * * *)",
+   "geste": "supabase/migrations/20261216100100_notifications_muster_index_purge.sql:87",
+   "ablauf": "d5_server_cron_notifications_gelesen_purge",
+   "quelle": "D5"
+  },
+  {
    "gesteId": "server.cron.notify-auto-taeglich",
    "titel": "Zeitplan notify-auto-taeglich (41 6 * * *)",
    "geste": "supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:170",
@@ -54283,6 +54290,13 @@
    "quelle": "D5"
   },
   {
+   "gesteId": "server.cron.signale-v2-digest",
+   "titel": "Zeitplan signale-v2-digest (13 5,6 * * *)",
+   "geste": "supabase/migrations/20261216300000_signale_v2.sql:264",
+   "ablauf": "d5_server_cron_signale_v2_digest",
+   "quelle": "D5"
+  },
+  {
    "gesteId": "server.cron.smart-dauerauftraege",
    "titel": "Zeitplan smart-dauerauftraege (*/15 * * * *)",
    "geste": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:329",
@@ -54322,6 +54336,13 @@
    "titel": "Zeitplan verlauf-archiv-tage (23 4 * * *)",
    "geste": "supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:165",
    "ablauf": "d5_server_cron_verlauf_archiv_tage",
+   "quelle": "D5"
+  },
+  {
+   "gesteId": "server.cron.vernetzung-tick",
+   "titel": "Zeitplan vernetzung-tick (*/15 * * * *)",
+   "geste": "supabase/migrations/20261217120400_vernetzung_auftraege.sql:188",
+   "ablauf": "d5_server_cron_vernetzung_tick",
    "quelle": "D5"
   },
   {

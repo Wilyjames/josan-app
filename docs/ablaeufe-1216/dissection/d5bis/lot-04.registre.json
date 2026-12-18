@@ -25,21 +25,6 @@
     ]
    ]
   },
-  "src/modules/planspiel1215/lesen/verantwortung.js": {
-   "lignes": 99,
-   "tranches": [
-    [
-     1,
-     58,
-     "Reiner Leser (Schlüssel concept:ablaeufe_v2_1216): traegerKarte (Konten je Profil aus zwilling_traeger_lesen, ohne Namen), vertretungKarte (matrix aus zwilling_regler_lesen) und einer(): eingestellte Vertretung gewinnt nur bei gleichem Recht (berechtigt), sonst Katalog-Vertreter; Stand ok/nur_vertreter/kein_verantwortlicher/nicht_gemessen. Schreibt nichts."
-    ],
-    [
-     59,
-     99,
-     "verantwortungLesen: je Schritt/Teil des v2-Katalogs Verantwortlicher, Konten, Vertreter; nicht_anwendbar-Schritte (Lohn, Vier-Augen) als stand funktion ohne Profil. verantwortungWort liefert Anzeigetext, lesenVerantwortung filtert nach Profil und entfernt kontoIds vor Ausgabe. Keine Stufe, kein Schreiben."
-    ]
-   ]
-  },
   "src/modules/planspiel1215/lesen/wasWaere.js": {
    "lignes": 300,
    "tranches": [
@@ -96,36 +81,36 @@
    ]
   },
   "src/modules/zwillingMa/kette.js": {
-   "lignes": 619,
+   "lignes": 627,
    "tranches": [
     [
      1,
-     113,
-     "Reines Modul (liest nichts selbst): WER-Labels, BEREICHE (11 Domänen), ABLAUF_ZU (Fadensorte→Netz-Ablauf: urlaub_antrag, abwesenheit_ersatz, vorschuss, schicht_tausch, tank_beleg_fehlt, fahrzeug_schaden, strafzettel, material_verlust, unterkunft_einzug, ln_anforderung, wochenplan_bestaetigung), Datum-/Betragshilfen, lesung()-Normalisierung (nicht lesbar statt leer), istPerson (ID vor Name), faden()-Form."
+     115,
+     "Reines Modul (liest nichts selbst): WER-Labels, BEREICHE (11 Domänen), ABLAUF_ZU (Fadensorte→Netz-Ablauf: urlaub_antrag, abwesenheit_ersatz, vorschuss, schicht_tausch, tank_beleg_fehlt, fahrzeug_schaden, strafzettel, material_verlust, unterkunft_einzug, ln_anforderung, wochenplan_bestaetigung), Datum-/Betragshilfen, lesung()-Normalisierung (nicht lesbar statt leer), istPerson (ID vor Name), faden()-Form. · Nachgelesen 18.12 (Diff seit c9c75eb8f1): C8 K8b (hotfix:alt_weg_1217) — bruecheFinden nimmt bei AN den Ablauf des aktuellen Katalogs (maAblaufZu); ohne Ablauf: Bruch « ablauf-fehlt ». Rein."
     ],
     [
-     114,
-     213,
+     116,
+     215,
      "Faden-Bauer Schichten (fällig/geändert/abgelehnt, gesperrt=wartet auf Freigabe), Tausch/Ersatz aus Anträgen sonstige (Status kollege/rueckfrage/genehmigt/umgesetzt/abgelehnt/entfallen), Zeiten (Ist fehlt, Nachmeldung/Reklamation; Reklamation an Lohnbuchhaltung), LN (angefordert/eingereicht/abgelehnt, Anfragen mit Mahnungen). Nur Anzeige-Fäden mit Link-Gesten, kein Schreiben."
     ],
     [
-     214,
-     315,
+     216,
+     317,
      "Faden-Bauer Anträge (Urlaub/Krank mit AU-fehlt, Entscheider Leitung/Dispo), Vorschuss (Einbehalt vom Lohn mit Betrag), Kraftstoff (Anfrage, Beleg fehlt, Rückzahlung, Lohnabzug vorgeschlagen >14 Tage orange) und Fuhrpark (Pannen, Fahrzeug-Anfragen, Bußgeld mit vorgeschlagenem Lohnabzug). Zeigt lohnnahe Beträge (Einbehalte) nur an, entscheidet nichts."
     ],
     [
-     316,
-     397,
+     318,
+     399,
      "Faden-Bauer Material (Übergabe annehmen, Verlust/Schaden mit Lohnabzug-Vorschlag), Unterkunft (Zuweisung, Kaution), Netz (offene Ablauf-Schritte mit Profil oder niemand), Glocken (ungelesen), Dokumente (Unterschrift, Pflichtangaben fehlen, PSA). BAUER-Tabelle. Kein Schreiben."
     ],
     [
-     398,
-     524,
-     "bruecheFinden (nur Bürosicht): Kettenbrüche rot/orange — Konto fehlt/doppelt/ohne Akte, Homonym, Ablauf fehlt oder Schritt ohne Empfänger-Profil/Funktion ohne Träger, Netz-Schritt ohne Empfänger, offener Antrag/Zeitmeldung in abgeschlossenem Monat, LN akzeptiert ohne Dokument, Lohnabzug/Antrag >14 Tage unentschieden (feste Frist, kein Regler), Glocke an Namen statt ID. Reine Erkennung, startet keinen Ablauf."
+     400,
+     532,
+     "bruecheFinden (nur Bürosicht): Kettenbrüche rot/orange — Konto fehlt/doppelt/ohne Akte, Homonym, Ablauf fehlt oder Schritt ohne Empfänger-Profil/Funktion ohne Träger, Netz-Schritt ohne Empfänger, offener Antrag/Zeitmeldung in abgeschlossenem Monat, LN akzeptiert ohne Dokument, Lohnabzug/Antrag >14 Tage unentschieden (feste Frist, kein Regler), Glocke an Namen statt ID. Reine Erkennung, startet keinen Ablauf. · Nachgelesen 18.12 (Diff seit c9c75eb8f1): C8 K8b (hotfix:alt_weg_1217) — bruecheFinden nimmt bei AN den Ablauf des aktuellen Katalogs (maAblaufZu); ohne Ablauf: Bruch « ablauf-fehlt ». Rein."
     ],
     [
-     525,
-     619,
+     533,
+     627,
      "aktiveSorten (offene Fadensorten für Ablauf-Abgleich), ketteBauen (setzt Bereiche zusammen, MA-Sicht ohne fremde Beträge, Brüche nur Büro, Zusammenfassung), ohneFremdeBetraege, abschluss (Sortierung), LESEBEDARF (fehlende Leserechte MA: Ablauf-Aufgaben, Bußgeld, Kaution, Konten, Ablauf-Vorlagen). Keine Stufe, kein Schreiben."
     ]
    ]
@@ -361,37 +346,37 @@
    ]
   },
   "src/modules/zwillingRegler/components/VerteilungRegler.jsx": {
-   "lignes": 572,
+   "lignes": 574,
    "tranches": [
     [
      1,
-     44,
-     "Kopf 'Verteilung nach Katalog' (Schlüssel zwilling:katalog_verteilung_1213) für Geschäftsführung/Administrator: Importe katalogLesen/zeileSetzen/vertretungSetzen (laden.js), traegerLesen/traegerSetzen, vorschlagFuer/offeneVorschlaege; Labels ART/BEREICH/HERKUNFT, EXTRA zwilling 'Stufe 5' als Autor im Verlauf. LEITUNG chefin/master."
+     45,
+     "Kopf 'Verteilung nach Katalog' (Schlüssel zwilling:katalog_verteilung_1213) für Geschäftsführung/Administrator: Importe katalogLesen/zeileSetzen/vertretungSetzen (laden.js), traegerLesen/traegerSetzen, vorschlagFuer/offeneVorschlaege; Labels ART/BEREICH/HERKUNFT, EXTRA zwilling 'Stufe 5' als Autor im Verlauf. LEITUNG chefin/master. · Nachgelesen 18.12 (Diff seit 68ca6ae63c): FIX-PROFILS Lot 3 (fix:traeger_profil_1217) — Kontenliste über traegerKonten, Lohn-Hinweis statt Wahl (traegerWahlGesperrt). Das Schreiben bleibt traegerSetzen (bestehende Geste)."
     ],
     [
-     45,
-     146,
+     46,
+     147,
      "CSS zvr-* und CSS_HF2 (breiter Bildschirm unter fix:nur_hauptprofil_1213), Icons Lupe/Verteiler. Nur Darstellung, keine Logik."
     ],
     [
-     147,
-     235,
+     148,
+     236,
      "VerteilungKarte öffnet per Portal VerteilungPanel: liest katalogLesen (RPC zwilling_katalog_lesen), darf nur bei darf_regeln vom Server, Tabs Zeilen/Träger/Vertretung/Verlauf, Fehlertexte über refusText. Escape schließt, Fokus zurück."
     ],
     [
-     236,
-     336,
+     237,
+     337,
      "Zeilen-Liste mit Suche/Filter (Art, Bereich, nur geänderte), Zeile-Editor: Profile wählen (15 Büro, cockpit, mitarbeiter, sakra), Grund, Speichern ruft setzen({id, profile, grund}) = zeileSetzen (RPC zwilling_katalog_setzen); Zeilen der Inhaberin nur für chefin änderbar. Schreibgeste Verteilung, keine Autonomiestufe."
     ],
     [
-     337,
-     442,
+     338,
+     443,
      "Vertretungen: Kennzahlen (mit Vertretung, Vorschläge offen, heute abwesend, abwesend ohne Vertretung); Zwilling schlägt Vertretung vor (offeneVorschlaege/vorschlagFuer unter zwilling:katalog_ueberall_1213), gespeichert nur nach Klick 'Übernehmen'/'Alle Vorschläge übernehmen' über vSetzen (RPC zwilling_vertretung_setzen) — nur Stufe Vorschlagen, kein selbstständiges Setzen trotz Abwesenheit."
     ],
     [
-     443,
-     572,
-     "Verlauf (letzte Änderungen wer/wann/vorher/nachher) und TraegerTab (fix:nur_hauptprofil_1213): liest traegerLesen, Leitung wählt Konten je Profil und speichert über traegerSetzen({profil, konten}) oder hebt Wahl auf; Warnung Profile ohne Hauptträger (Aufgaben bleiben beim Profil). Default-Export VerteilungKarte."
+     444,
+     574,
+     "Verlauf (letzte Änderungen wer/wann/vorher/nachher) und TraegerTab (fix:nur_hauptprofil_1213): liest traegerLesen, Leitung wählt Konten je Profil und speichert über traegerSetzen({profil, konten}) oder hebt Wahl auf; Warnung Profile ohne Hauptträger (Aufgaben bleiben beim Profil). Default-Export VerteilungKarte. · Nachgelesen 18.12 (Diff seit 68ca6ae63c): FIX-PROFILS Lot 3 (fix:traeger_profil_1217) — Kontenliste über traegerKonten, Lohn-Hinweis statt Wahl (traegerWahlGesperrt). Das Schreiben bleibt traegerSetzen (bestehende Geste)."
     ]
    ]
   },
@@ -766,22 +751,22 @@
    ]
   },
   "src/modules/zwillingRegler/eineSeite/EineSeite.jsx": {
-   "lignes": 199,
+   "lignes": 201,
    "tranches": [
     [
      1,
-     47,
-     "Kopf 'Profil einstellen' (Schlüssel zwilling:regler_eine_seite_1213) unter der Regler-Matrix, CSS zes-*. Nur Leitung (darf_regeln) stellt ein."
+     48,
+     "Kopf 'Profil einstellen' (Schlüssel zwilling:regler_eine_seite_1213) unter der Regler-Matrix, CSS zes-*. Nur Leitung (darf_regeln) stellt ein. · Nachgelesen 18.12 (Diff seit 5fc44831bd): FIX-PROFILS Lot 3 — Träger-Wahl gesperrt für Lohn, nur eigene Konten bei nur_eigene. Schreiben unverändert."
     ],
     [
-     48,
-     99,
+     49,
+     100,
      "EineSeite: Zustand je Profil, liest Träger (tLesen), Schreibgesten traegerSpeichern → tSetzen (zwilling_profil_traeger_setzen), vertretungSpeichern → vSetzen (zwilling_vertretung_setzen), sollSpeichern → P.sollSetzen({objektiv 'ablauf_fristgerecht:<modell>', wert}) (zwilling_regler_soll_setzen); Rückmeldung über melden."
     ],
     [
-     100,
-     199,
-     "Rendering: Profil-Chips (abwesend), Träger wählen/aufheben, Vertretung wählen (alle anderen Profile), Ziele je Ablauf-Modell mit Ist-Quote/Soll und Eingabe, Stufen nur als Zusammenfassung 'Stufe n: Anzahl' mit Sprung zum Reiter autonomie — Stufe wird hier nicht gesetzt."
+     101,
+     201,
+     "Rendering: Profil-Chips (abwesend), Träger wählen/aufheben, Vertretung wählen (alle anderen Profile), Ziele je Ablauf-Modell mit Ist-Quote/Soll und Eingabe, Stufen nur als Zusammenfassung 'Stufe n: Anzahl' mit Sprung zum Reiter autonomie — Stufe wird hier nicht gesetzt. · Nachgelesen 18.12 (Diff seit 5fc44831bd): FIX-PROFILS Lot 3 — Träger-Wahl gesperrt für Lohn, nur eigene Konten bei nur_eigene. Schreiben unverändert."
     ]
    ]
   },
