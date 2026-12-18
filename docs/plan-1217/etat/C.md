@@ -78,4 +78,4 @@ progress : 2026-12-18T15:18:40Z debut UTC 2/4
 4. « C LOT 24 PRÊT reprise/c24-garde-f-1217 <sha> » à session_016ocQJatBBaZirdExaWcnyL : UTC, Berlin, build, tableau des rouges restants.
 5. C26 LIVRÉ (b3d060a6f5, message envoyé). Ne pas coder les trous sans accord de la coordination.
 
-_Mis à jour : 2026-12-18T15:25:50Z UTC — 16:25 Berlin_
+_Mis à jour : 2026-12-18T15:36:00Z UTC — 16:36 Berlin_
