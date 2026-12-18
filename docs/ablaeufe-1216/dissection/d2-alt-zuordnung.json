@@ -14,6 +14,8 @@
    "durch": [],
    "grund": "aucun geste métier : ni écran ni écriture d'Ausschreibung ; il ne vit que comme modèle du Netz (ancre src/modules/zwillingRegler/anker.js:73, départ à la main QE7 src/modules/tagesbericht/zwillingVerteilungNetz.js:24, EXTRA_ABLAEUFE zwillingLernenKomplett.js:42, semis et Schutz SQL, étiquettes katalog.js:193-194).",
    "spuren": [
+    "src/lib/altWeg1217.gen.json",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/modules/planspiel1215/host/planspiel.gen.js",
@@ -36,13 +38,20 @@
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261208021000_netz_frist_mindest.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261214120900_netz_wortliste_schnell.sql",
+    "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
+    "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
     "supabase/rollback/20261204100040_netz_reglage_schutz_5_inverse.sql",
     "supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql",
     "supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql",
-    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
+    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
+    "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
+    "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
    ]
   },
   {
@@ -51,7 +60,9 @@
    "durch": [],
    "grund": "aucun geste métier : modèle du Netz seulement (ancre anker.js:69, départ à la main QE9 zwillingVerteilungNetz.js:26, proposition F24 drahtVorschlaege.js:267, étiquettes katalog.js:197, semis SQL).",
    "spuren": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/modules/planspiel1215/host/planspiel.gen.js",
@@ -63,6 +74,7 @@
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
    ]
   },
@@ -72,11 +84,12 @@
    "durch": [],
    "grund": "aucun geste métier : modèle du Netz seulement (ancre anker.js:99, propositions S99/F23 drahtVorschlaege.js:264-266, étiquettes katalog.js:198, semis SQL) ; le Soll/Ist projet vit dans projekte.ablauf.lvVerbrauchAlarm.",
    "spuren": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/modules/planspiel1215/host/planspiel.gen.js",
-    "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
@@ -84,6 +97,7 @@
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
    ]
   },

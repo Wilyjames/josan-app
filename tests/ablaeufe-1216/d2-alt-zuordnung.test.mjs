@@ -8,7 +8,11 @@ const lies = (p) => JSON.parse(readFileSync(new URL(`../../${p}`, import.meta.ur
 const D2 = lies("docs/ablaeufe-1216/dissection/D2.json");
 const Z = lies("docs/ablaeufe-1216/dissection/d2-alt-zuordnung.json");
 const REF = lies("docs/ablaeufe-1216/dissection/d2-stufen-referenz.json");
-const ALT = new Set(Z.quellen.flatMap((q) => { const j = lies(q); return (j.ablaeufe || j.modelle).map((a) => a.id); }));
+// 18.12 : l'ancien catalogue v2 (58 ids) a été effacé (ABL 16.12) et ablaeufeV2_1216.gen.json porte depuis le catalogue
+// rassemblé : ces deux sources se lisent dans le figé docs/ablaeufe-1217/alt-katalog-v2-1216.json (comme katalog-banc).
+const FIGE = "docs/ablaeufe-1217/alt-katalog-v2-1216.json";
+const QUELLEN = [...new Set(Z.quellen.map((q) => (q === "docs/ablaeufe-1216/katalog-v2-1216.json" || q === "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json" ? FIGE : q)))];
+const ALT = new Set(QUELLEN.flatMap((q) => { const j = lies(q); return (j.ablaeufe || j.modelle).map((a) => a.id); }));
 const ABL = new Set(D2.ablaeufe.map((a) => a.id));
 
 test("chaque ancien id existe dans une source et n'est tranché qu'une fois", () => {
