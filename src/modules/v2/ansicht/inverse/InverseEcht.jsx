@@ -13,6 +13,7 @@ import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { useAppStand } from "../../anschluss/QuellenBand.jsx";
 import { v2InverseReelAn, betragRolle } from "./reelSchalter.js";
+import { v2AbwaegungRangAn } from "../rang/schalter.js";
 import { zielEcht, strategieReal, ECHT_OPTIONEN, GRUNDLAGE, datumText } from "./reelWelt.js";
 
 const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -62,7 +63,8 @@ export function InverseEcht({ gf = false, uebung = null, stand: standVon = undef
   const heute = heuteVon || heuteBerlin();
   const rolle = rolleVon === undefined ? betragRolle() : rolleVon;
   const [mitStoerung, setMitStoerung] = useState(true);
-  const z = useMemo(() => zielEcht(stand, { heute, mitStoerung, rolle }), [stand, heute, mitStoerung, rolle]);
+  const rangAn = v2AbwaegungRangAn();   // C2-ABWAEGUNG-RANG : AUS → même calcul qu'avant
+  const z = useMemo(() => zielEcht(stand, { heute, mitStoerung, rolle, rang: rangAn }), [stand, heute, mitStoerung, rolle, rangAn]);
   if (!z.gelesen) {
     return (
       <>
@@ -104,7 +106,7 @@ export function InverseEcht({ gf = false, uebung = null, stand: standVon = undef
         <p className="v2e-satz">{tt(z.satz)}</p>
         {z.varianten.map((v) => (
           <div key={v.key} className="v2e-vgl-zeile" data-variante={v.key}>
-            <span><b>{tt(v.titel)}</b> · {tt(ZUSTAND[v.zustand] || v.zustand)}</span>
+            <span><b>{v.platz ? `${v.platz}. ${tt(v.titel)}` : tt(v.titel)}</b> · {tt(ZUSTAND[v.zustand] || v.zustand)}</span>
             <span>{v.stunden} {tt("möglich, wenn bestätigt")} · {tt("Kosten")}: <span data-kosten="">{tt(v.kosten || "nicht gemessen")}</span></span>
             {z.vorschlagAktiv ? <span className="v2e-leise">{v.widersteht ? tt("hält die vorgeschlagene Störung") : tt("hält die vorgeschlagene Störung nicht")}</span> : null}
           </div>

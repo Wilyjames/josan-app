@@ -12,7 +12,8 @@
 import { schichtSegment } from "../../kern/index.js";
 import { machbarkeitAnfrage } from "../../szenario/anfrage.js";
 import { zielSuche } from "../../ziel/varianten.js";
-import { abwaegen, VORRANG, VORRANG_STANDARD } from "../../ziel/abwaegung.js";
+import { VORRANG, VORRANG_STANDARD } from "../../ziel/abwaegung.js";
+import { abwaegenMitSchalter } from "../../ziel/abwaegungRang.js";
 import { kriseWelt, OPTIONEN } from "../kriseWelt.js";
 
 export { VORRANG, VORRANG_STANDARD };
@@ -67,11 +68,12 @@ export function kostenText(k) {
   return k.text;
 }
 
-/** ② 8.2 — l'ordre selon le choix du décideur ; chaque comparaison garde sa règle. */
-export function abwaegungTafel({ vorrang = VORRANG_STANDARD } = {}) {
+/** ② 8.2 — l'ordre selon le choix du décideur ; chaque comparaison garde sa règle.
+ *  `rang` (C2-ABWAEGUNG-RANG, clé concept:v2_abwaegung_rang_1219) : false = `abwaegen` inchangé ; true = ordre 8.2 complet `rang82`. */
+export function abwaegungTafel({ vorrang = VORRANG_STANDARD, rang = false } = {}) {
   const { mandat, zustand } = abwaegungsWelt();
   const ergebnis = zielSuche(mandat, zustand);
-  const a = abwaegen(ergebnis, { vorrang });
+  const a = abwaegenMitSchalter(ergebnis, { vorrang }, rang === true);
   const nach = new Map(ergebnis.varianten.map((v) => [v.key, v]));
   return {
     vorrang: a.vorrang, vorrangText: a.vorrangText, regel: a.regel, hinweis: a.hinweis, vergleiche: a.vergleiche.map((x) => x.text),
