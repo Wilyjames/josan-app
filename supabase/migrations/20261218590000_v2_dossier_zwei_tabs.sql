@@ -9,8 +9,8 @@
 --  ② public.zwilling_entscheidung_reservieren(p_id, p_option) : relit le dossier « for update » JUSTE AVANT l'ordre ; refuse
 --     40001 « Inzwischen geändert — bitte neu laden » si le dossier n'est plus « gespeichert » (sauf la même option déjà décidée :
 --     idempotent) ou si une AUTRE option est réservée depuis moins de 10 minutes ; sinon réserve (ou renouvelle) cette option ;
---  ③ public.zwilling_entscheidung_entscheiden REDÉFINIE = corps de 20261218490000 À L'IDENTIQUE + la clause G7 (gardée : elle
---     n'agit que si 20261218540200 est posée, sa clé AN) + clé 590000 AN : la réservation de cette option doit exister (40001).
+--  ③ public.zwilling_entscheidung_entscheiden REDÉFINIE = corps de 20261218540200 (G7, le précédent dans la pose n) À L'IDENTIQUE
+--     + clé 590000 AN : la réservation de cette option doit exister (40001).
 --     Clé AUS : la clause est sautée, même sortie. Le client (speicher.js) retire l'ordre (« Nein ») si le serveur refuse ensuite.
 --  Garde du Büro (zwilling_regler_garde) ; aucune lecture de paie ; aucun DELETE.
 -- INVERSE : supabase/rollback/20261218590000_v2_dossier_zwei_tabs_inverse.sql (corps sans la clause 590000 ; table gardée).
@@ -74,7 +74,7 @@ $$;
 revoke all on function public.zwilling_entscheidung_reservieren(text, text) from public, anon;
 grant execute on function public.zwilling_entscheidung_reservieren(text, text) to authenticated, service_role;
 
--- ③ entscheiden : corps de 20261218490000 + clause G7 gardée + clause 590000 (clé AN)
+-- ③ entscheiden : corps de 20261218540200 + clause 590000 (clé AN)
 create or replace function public.zwilling_entscheidung_entscheiden(p_id text, p_option text, p_effekt text, p_auftrag_id uuid default null)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
@@ -112,11 +112,9 @@ begin
     raise exception 'Schon entschieden' using errcode = '22023';
   end if;
   if e.phase <> 'gespeichert' then raise exception 'Entscheidung ist %', e.phase using errcode = '22023'; end if;
-  -- G7 (20261218540200), s'il est posé : relecture valide des sources (clé v2audit:g7_vorpruefung_1218 AN seulement)
-  if to_regprocedure('public.v2_dossier_vorpruefung_an()') is not null then
-    if public.v2_dossier_vorpruefung_an() and not public.v2_dossier_vorgeprueft(e.id) then
-      raise exception 'Neu prüfen: Quellen seit der Diagnose geändert oder nicht gelesen' using errcode = '22023';
-    end if;
+  -- G7 (20261218540200) : clé v2audit:g7_vorpruefung_1218 AN seulement — une relecture des sources, juste avant, sans écart
+  if public.v2_dossier_vorpruefung_an() and not public.v2_dossier_vorgeprueft(e.id) then
+    raise exception 'Neu prüfen: Quellen seit der Diagnose geändert oder nicht gelesen' using errcode = '22023';
   end if;
   -- 590000 (deux onglets, clé fix:v2_dossier_zwei_tabs_1218 AN seulement) : la réservation de CETTE option, posée juste avant
   -- l'ordre de la Vernetzung, doit exister et dater de moins de 10 minutes — sinon « inzwischen geändert » (40001)

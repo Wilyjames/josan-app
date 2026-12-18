@@ -103,4 +103,10 @@ describe("Dossier R6 · deux onglets (pose m, niveau moteur)", () => {
     expect(await S.rpc("zwilling_entscheidung_reservieren", { p_id: ID, p_option: "var-a" })).toEqual({ __fehler: "55000" });
     await S.schalter({ "fix:v2_dossier_zwei_tabs_1218": "an" });
   });
+  it("⑥ la table de réservation : classée « betrieb » (tabellen_klassen), RLS active sans politique, illisible pour authenticated", async () => {
+    expect(await S.q("select klasse from public.tabellen_klassen where tabelle = 'zwilling_entscheidung_reservierung'")).toEqual([{ klasse: "betrieb" }]);
+    expect(await S.q("select relrowsecurity as rls from pg_class where oid = 'public.zwilling_entscheidung_reservierung'::regclass")).toEqual([{ rls: true }]);
+    expect(await S.q("select count(*)::int as n from pg_policies where schemaname = 'public' and tablename = 'zwilling_entscheidung_reservierung'")).toEqual([{ n: 0 }]);
+    expect(await S.q("select has_table_privilege('authenticated', 'public.zwilling_entscheidung_reservierung', 'select') as s, has_table_privilege('anon', 'public.zwilling_entscheidung_reservierung', 'select') as a")).toEqual([{ s: false, a: false }]);
+  });
 });

@@ -1,5 +1,5 @@
--- Inverse de 20261218590000_v2_dossier_zwei_tabs.sql : rend à public.zwilling_entscheidung_entscheiden son corps de
--- 20261218490000 À L'OCTET (sur cette base, 540200 n'est pas posée ; à la pose avec 540200, l'inverse prend le corps de 540200),
+-- Inverse de 20261218590000_v2_dossier_zwei_tabs.sql : rend à public.zwilling_entscheidung_entscheiden le corps IMMÉDIATEMENT
+-- précédent dans l'ordre de la pose n, celui de 20261218540200_v2_dossier_vorpruefung (G7) À L'OCTET,
 -- puis retire la réservation et la clé. La table public.zwilling_entscheidung_reservierung RESTE.
 create or replace function public.zwilling_entscheidung_entscheiden(p_id text, p_option text, p_effekt text, p_auftrag_id uuid default null)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
@@ -38,6 +38,10 @@ begin
     raise exception 'Schon entschieden' using errcode = '22023';
   end if;
   if e.phase <> 'gespeichert' then raise exception 'Entscheidung ist %', e.phase using errcode = '22023'; end if;
+  -- G7 (20261218540200) : clé v2audit:g7_vorpruefung_1218 AN seulement — une relecture des sources, juste avant, sans écart
+  if public.v2_dossier_vorpruefung_an() and not public.v2_dossier_vorgeprueft(e.id) then
+    raise exception 'Neu prüfen: Quellen seit der Diagnose geändert oder nicht gelesen' using errcode = '22023';
+  end if;
   update public.zwilling_entscheidungen set phase = 'entschieden', gewaehlt = p_option, effekt = p_effekt, auftrag_id = p_auftrag_id,
     auftrag_schluessel = case when p_auftrag_id is not null then v_schl end, entschieden_von = ich, entschieden_am = now(),
     verlauf = verlauf || jsonb_build_array(jsonb_build_object('nach', 'entschieden', 'option', p_option, 'wirkung', p_effekt, 'wer', ich, 'zeit', now()))
