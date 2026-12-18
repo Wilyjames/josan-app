@@ -232,15 +232,17 @@ describe("⑫ la couche (rendu serveur)", () => {
 
 describe("⑬ appDatenLaden", () => {
   const LEITSTAND = { weeks: [woche("2026-12-14")], projekte: [] };
-  it("clé AUS : aucune lecture de plus, aucun champ", async () => {
-    SK.schalterLeserSetzen(() => ({}));
-    gelesen.length = 0;
+  it("clé AUS (absente, « aus », « ja », domaines seuls) : aucune lecture de plus, aucun champ", async () => {
     const { appDatenLaden } = await import("../PlanspielTor.jsx");
-    const app = {};
-    await appDatenLaden(app, "chefin", async () => ({ soll: null, leitstand: LEITSTAND }));
-    expect(gelesen).not.toContain("app:stammdaten");
-    for (const k of ["innen", "_innenQ", "_innenSchicht", "_innenKw"]) expect(k in app).toBe(false);
-    expect("innenStamm" in app._q).toBe(false);
+    for (const karte of [{}, { [INNEN_MOTOR_SCHALTER]: "aus" }, { [INNEN_MOTOR_SCHALTER]: "ja" }, { "planspiel:innen_baustelle_1218": "an", "planspiel:innen_zwilling_1218": "an" }]) {
+      SK.schalterLeserSetzen(() => karte);
+      gelesen.length = 0;
+      const app = {};
+      await appDatenLaden(app, "chefin", async () => ({ soll: null, leitstand: LEITSTAND }));
+      expect([karte, gelesen.includes("app:stammdaten")]).toEqual([karte, false]);
+      for (const k of ["innen", "_innenQ", "_innenSchicht", "_innenKw"]) expect([karte, k, k in app]).toEqual([karte, k, false]);
+      expect("innenStamm" in app._q).toBe(false);
+    }
   });
   it("clé AN : le pont et les sources ; la couche ouverte se relit à la lecture suivante", async () => {
     SK.schalterLeserSetzen(() => ({ [INNEN_MOTOR_SCHALTER]: "an", "planspiel:innen_zwilling_1218": "an" }));
