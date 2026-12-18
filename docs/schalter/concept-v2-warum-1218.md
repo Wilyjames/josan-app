@@ -57,3 +57,14 @@ Rien n'est écrit ni envoyé. Paie : rien lu. Aucune migration.
   « Neuen Stand übernehmen » fait du nouvel état le point de départ. Aucun nom, lieu ni id ; sans droit Plan : rien.
   Lecteur et sortie inscrits dans `sicht.js` (LAUF_LESER, AUSGAENGE). AUS : null.
 - Banc : `src/modules/v2/anschluss/__tests__/seit-simulation-1218.test.jsx`.
+
+## Lot C · C (18.12, concept 5.2, E1-176) — « un clic sur le véhicule affiche tous les trajets qui en dépendent »
+- `ansicht/warum/fahrten.js` (pur) : sur la copie du ch. 09 (`kriseWelt`) et le plan choisi (P0 · P1 · P2), une Fahrt par
+  Einsatz ; relations fahrt → fahrzeug (`faehrt_mit` = mis par `gesamtPruefen`, `kandidat` = admis, pas mis), person → fahrt
+  (`mitfahrer`). Le véhicule cliqué : `dossier/graph.js wasHaengtAb(g, fahrzeug, { zielArt: "fahrt" })` ; chaque Fahrt garde
+  son chemin (ids de relation). Véhicule à l'atelier : ses Fahrten « fallen aus » ; rien n'est changé au Fuhrpark.
+  Profil sans droit : Mitfahrer « nicht freigegeben ».
+- `ansicht/warum/FahrzeugFahrten.jsx` : un bouton par véhicule (`aria-pressed`, `data-geste="v2-fz-fahrten"`), la liste
+  annoncée (`aria-live`). Hôte `ansicht/V2Krise.jsx` : l.13 (import) et l.82 (rangée « Fahrzeuge ») complétées, aucune ligne
+  ajoutée. AUS : null, l'écran Krise est celui d'avant.
+- Banc : `src/modules/v2/ansicht/warum/__tests__/warum-fahrten-1218.test.jsx`.

@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { v2KriseAn } from "./schalter.js";
 import { kriseBild } from "./krise.js";
 import { PLAENE } from "./kriseWelt.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtKrise } from "../anschluss/EchtAnsicht.jsx"; import { kriseVollDazu } from "./krise/Krise1640.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtKrise } from "../anschluss/EchtAnsicht.jsx"; import { kriseVollDazu } from "./krise/Krise1640.jsx"; import FahrzeugFahrten from "./warum/FahrzeugFahrten.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
 const werkzeuge = () => import("../../unterkunft/entscheidung.js");
 
@@ -79,7 +79,7 @@ function Inhalt() {
         </div>
         <p className="v2e-reihe"><b>{tt(p.name)}</b><VerdiktChip v={p} /></p>
         <div className="v2e-vgl-zeile"><span>{tt("Teams")}</span><span>{tt(p.teams)}</span></div>
-        <div className="v2e-vgl-zeile"><span>{tt("Fahrzeuge")}</span><span>{tt(p.fahrzeuge)}</span></div>
+        <div className="v2e-vgl-zeile"><span>{tt("Fahrzeuge")}</span><span>{tt(p.fahrzeuge)}</span></div><FahrzeugFahrten planId={planId} />
         <div className="v2e-vgl-zeile"><span>{tt("Std. möglich, wenn bestätigt")}</span><b>{p.stunden}</b></div>
         <div className="v2e-vgl-zeile"><span>{tt("Kosten")}</span><span>{p.total.gemessen ? <b>{p.total.text}</b> : <><span className="v2e-ng">{tt("nicht gemessen")}</span> · {tt(p.total.hinweis)}</>}</span></div>
         <p className="v2e-leise">{tt(p.grund)}</p>
