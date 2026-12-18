@@ -4,3 +4,4 @@ export * from "./fingerabdruck.js";
 export * from "./lesen.js";
 export * from "./datenFehlen.js";
 export * from "./schalter.js";
+export * from "./neuberechnen.js";
