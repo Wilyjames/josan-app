@@ -7,6 +7,8 @@ DA = {  # intérieurs existants
  "B": "baustelle.js (P3)", "MA": "mitarbeiter.js (P3)", "PR": "profil/<p>.js (P3)",
  "SG": "signale.js (P2)", "RE": "finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus)",
  "ZW": "zwilling.js (P2) — intérieur de la famille (quartier) de l'élément",
+ "WP": "wochenplan.js (P3)", "TB": "berichte.js (P3)", "PJ": "projekte.js (P3)",
+ "QM": "qm.js (P3)", "VW": "verwaltung.js (P3)", "KO": "kommunikation.js (P3)",
 }
 MANQUE = {
  "WP": ("P3", "Wochenplan / Disposition"), "TB": ("P3", "Tagesberichte / LN"), "PJ": ("P3", "Projekte / Aufträge"),
@@ -56,20 +58,23 @@ def klasse(k, v):
             if re.search(rx, nom): return code, None
     return "ZW", None
 PARTIEL = {
- "mod.fzfuehrerschein": "fuhrpark.js (P2) — partiel : Führerscheine non lus (données personnelles) → MANQUE P2 (Verwaltung)",
- "mod.fzkosten": "fuhrpark.js (P2) — partiel : Kfz-Kosten non lues → MANQUE P2 (Finanzen)",
- "mod.fzversicherung": "fuhrpark.js (P2) — partiel : Versicherungen non lues → MANQUE P2 (Finanzen)",
+ "mod.fzfuehrerschein": "fuhrpark.js (P2) — partiel : Führerscheine non lus (données personnelles)",
+ "mod.fzkosten": "fuhrpark.js (P2) — partiel : Kfz-Kosten non lues",
+ "mod.fzversicherung": "fuhrpark.js (P2) — partiel : Versicherungen non lues",
  "mod.fzadac": "fuhrpark.js (P2) — partiel : ADAC non lu",
  "mod.fzpostfach": "fuhrpark.js (P2) — partiel : documents du véhicule non lus",
  "mod.fzfahrten": "fuhrpark.js (P2) — partiel : Fahrten non lues",
  "mod.psakleidung": "material.js (P2) — partiel : PSA-Kleidung non lue",
 }
 UMLEITEN = {"mod.konto": "VW", "fuehrerschein_laeuft_ab": None}
+FAMILIEN_QUARTIERE = {"org.sinne","org.haende","org.stimme","org.gedaechtnis","org.sim","org.voraus","org.vorschlag","zw.tuerme","netz","kat","ort.zeit","ort.umsetzung","rk.stoerung","ort.fenster","ort.kanal"}
 rows = []
 for k, v in e.items():
     c, wer = klasse(k, v)
     if k in UMLEITEN and UMLEITEN[k]: c, wer = UMLEITEN[k], None
     if k in PARTIEL: wer = PARTIEL[k]
+    if c not in DA and c != "PAIE" and v.get("heim") in FAMILIEN_QUARTIERE:   # maison d'un quartier du Zwilling : zwilling.js la sert
+        c, wer = "ZW", "zwilling.js (P2) — maison du quartier " + v.get("heim")
     if not v.get("heim") and not v.get("typ"): dienst, status = "pas de maison dans la ville (heim vide : viertelBauen le saute) — fiche seule", "NK"
     elif c == "PAIE": dienst, status = "aucun intérieur : paie intouchable", "PAIE"
     elif c in DA: dienst, status = wer or DA[c], "DA"

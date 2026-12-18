@@ -3,7 +3,7 @@ rows = json.load(open(sys.argv[1])); out = sys.argv[2]
 NAME = {"K":"Kraftstoff","F":"Fuhrpark","M":"Material","U":"Unterkunft","FG":"Fahrgemeinschaft","A":"Anträge","B":"Baustelle","MA":"Mitarbeiter","PR":"Profil",
  "WP":"Wochenplan / Disposition","TB":"Tagesberichte / LN","PJ":"Projekte / Aufträge","VW":"Verwaltung / Dokumente","RE":"Kunden / Rechnungen / Finanzen","ST":"Statistik","QM":"QM",
  "SG":"Signale / Koordination","KO":"Kommunikation","ZW":"Zwilling (Maschinerie)","PAIE":"Paie"}
-WER = {"WP":"P3","TB":"P3","PJ":"P3","VW":"P3","ST":"P2","QM":"P3","KO":"P3"}
+WER = {"ST":"P2"}
 L = []; w = L.append
 by = collections.defaultdict(list)
 for r in rows: by[r[4]].append(r)
@@ -21,6 +21,7 @@ w("- Régénérer : `git show origin/reprise/pose-1217-l:src/modules/planspiel12
 w("- Intérieurs existants (contrat `lesen/innen/_innen.js`) :")
 w("  - PLANSPIEL-2 (`reprise/planspiel2-innen-1218`) : `kraftstoff.js`, `fuhrpark.js`, `material.js`, `signale.js`, `finanzen.js`, `zwilling.js` (une famille par quartier : Organe, Regler, Netz, Katalog, Zeit, Umsetzung, Störungen, Fenster, Kanal) ;")
 w("  - PLANSPIEL-3 (`reprise/planspiel3-profile-1218` @ 1a0fa52ff9) : `baustelle.js`, `mitarbeiter.js`, `unterkunft.js`, `fahrgemeinschaft.js`, `antraege.js`, `profil/<16 profils>.js` (`profil/buchhaltung.js` = profil lohn : nom seul).")
+w("  - PLANSPIEL-3 (`reprise/planspiel3-profile-1218` @ 99a52f1eee) : aussi `wochenplan.js`, `berichte.js`, `projekte.js`, `qm.js`, `verwaltung.js`, `kommunikation.js` ; `_innen.js` et `kw.js` identiques sur les deux branches (vérifié).")
 w("  - Rien encore sur `pose-1217-l` : les intérieurs ne sont pas fusionnés dans la pose.")
 w("")
 w("## 2. Résumé")
@@ -37,7 +38,7 @@ for c in ["K","F","M","U","FG","A","B","MA","PR","WP","TB","PJ","VW","RE","ST","
     elif c == "PAIE": w("| Paie | %d | aucun (paie intouchable) | — |" % n)
     else: w("| %s | %d | %s%s | fait |" % (NAME[c], n, by[c][0][5].split(" — ")[0] if c != "PR" else "profil/<p>.js (P3)", (" — partiel pour %d écran(s), voir §4" % sum(1 for r in by[c] if "partiel" in r[5])) if any("partiel" in r[5] for r in by[c]) else ""))
 w("")
-w("Partage des MANQUE (ordres COORD 18.12, 19:36 et 19:44) : **PLANSPIEL-3** = Wochenplan/Disposition, Tagesberichte/LN, Projekte/Aufträge, QM, Verwaltung/Dokumente, Kommunikation ; **PLANSPIEL-2** = Signale (fait), Finanzen (fait), Zwilling (fait), Statistik.")
+w("Partage (ordres COORD 18.12) : PLANSPIEL-3 = Wochenplan, Berichte/LN, Projekte, QM, Verwaltung, Kommunikation (faits) ; PLANSPIEL-2 = Signale, Finanzen, Zwilling (faits).")
 w("")
 def tab(titre, filt):
     sel = [r for r in rows if filt(r)]
@@ -62,9 +63,9 @@ w("Lignes du catalogue des Entscheidungen (`PL.kat()`, maisons sans id dans les 
 w("")
 w("## 8. Plan des MANQUE")
 w("")
-w("PLANSPIEL-3 : `wochenplan.js` (Wochenplan / Disposition, Bahnhöfe g2–g3, « Die nächsten Tage »), `tagesberichte.js` (Tagesberichte / LN, g4–g5), `projekte.js` (Projekte / Aufträge, g1, LV), `qm.js`, `verwaltung.js`, `kommunikation.js`.")
+w("PLANSPIEL-3 : `wochenplan.js`, `berichte.js`, `projekte.js`, `qm.js`, `verwaltung.js`, `kommunikation.js` FAITS.")
 w("")
-w("PLANSPIEL-2 : `signale.js`, `finanzen.js`, `zwilling.js` FAITS ; reste Statistik (un élément) — à rattacher à `finanzen.js` ou à un intérieur Statistik selon l'ordre de COORD.")
+w("PLANSPIEL-2 : `signale.js`, `finanzen.js`, `zwilling.js` FAITS. L'unique élément Statistik (`ww.1309`) habite le quartier Gedächtnis : `zwilling.js` le sert (tranché le 18.12).")
 w("")
 w("Paie (%d éléments) : aucun intérieur, jamais ; le banc `lesen/innen/__tests__/paie-ohne-innen.test.js` le prouve." % len(by["PAIE"]))
 w("")
