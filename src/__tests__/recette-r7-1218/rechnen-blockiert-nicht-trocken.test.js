@@ -22,12 +22,16 @@ describe("① R7 perf — les nombres et le verdict", () => {
   it("quantiles et mesure : un calcul qui rend la main est vert, un calcul qui bloque est rouge", () => {
     expect(quantil([5, 1, 3, 2, 4], 0.95)).toBe(5);
     expect(quantil([], 0.95)).toBe(null);
-    const gut = auswerten({ groesse: "x", start: 0, ersteAntwort: 300, ende: 900, fertig: true, aufgaben: [{ start: 100, dauer: 80 }], echo: [5, 8, 9, 12, 20, 30] });
+    const gut = auswerten({ groesse: "x", start: 0, ersteAntwort: 300, erstesErgebnis: 600, ende: 900, fertig: true, aufgaben: [{ start: 100, dauer: 80 }], echo: [5, 8, 9, 12, 20, 30] });
     expect(urteil(gut).every((f) => f.ok)).toBe(true);
-    const blockiert = auswerten({ groesse: "x", start: 0, ersteAntwort: 2500, ende: 4000, fertig: true, aufgaben: [{ start: 10, dauer: 2400 }], echo: [5, 2300, 9, 12, 20, 30] });
+    const blockiert = auswerten({ groesse: "x", start: 0, ersteAntwort: 2500, erstesErgebnis: 2500, ende: 4000, fertig: true, aufgaben: [{ start: 10, dauer: 2400 }], echo: [5, 2300, 9, 12, 20, 30] });
     const u = urteil(blockiert);
     expect(u.find((f) => f.pruefung.includes("längste Aufgabe")).ok).toBe(false);
     expect(u.find((f) => f.pruefung.includes("erste Antwort")).ok).toBe(false);
+    expect(u.find((f) => f.pruefung.includes("erstes Ergebnis (Lage)")).ok).toBe(false);   // PERF-LAUF : la bande d'attente seule ne suffit pas
+    const nurBand = urteil(auswerten({ groesse: "x", start: 0, ersteAntwort: 10, erstesErgebnis: 2600, ende: 4000, fertig: true, aufgaben: [], echo: [5, 6, 7, 8, 9] }));
+    expect(nurBand.find((f) => f.pruefung.includes("erste Antwort")).ok).toBe(true);
+    expect(nurBand.find((f) => f.pruefung.includes("erstes Ergebnis (Lage)")).ok).toBe(false);
     expect(u.find((f) => f.pruefung.includes("Echo")).ok).toBe(false);
   });
   it("ce qui n'est pas mesuré est dit « nicht gemessen », jamais compté comme 0 ni comme vert", () => {
