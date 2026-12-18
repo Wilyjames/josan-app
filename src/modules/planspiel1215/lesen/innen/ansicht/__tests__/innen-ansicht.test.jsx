@@ -117,6 +117,29 @@ describe("Vue d'un intérieur", () => {
     expect(baum.filter((e) => e.type === "details").length).toBeGreaterThanOrEqual(sorten + 1);
     expect(offen.length).toBeLessThanOrEqual(4);
   });
+  it("tolère les sorties de PLANSPIEL-3 : objekte objet, chaînes « nicht gelesen », objets sans art ni titel", () => {
+    const baustelle = { domaene: "baustelle", titel: "Baustelle Wörth", stand: { heute: "2026-12-18", kw: "2026-W51" },
+      objekte: { adresse: "geheim", schichten: [] }, links: [], ablaeufe: "nicht gelesen", signale: "nicht gelesen", gesten: [], nichtGelesen: [] };
+    const s = html(baustelle, { vorObjekten: h("div", { className: "frise" }, "Frise") });
+    expect(s).toContain("Frise");
+    expect(s).not.toContain(">Objekte<");
+    expect(s).not.toContain("geheim");
+    expect(s).toContain("nicht gelesen");
+    expect(s).not.toMatch(/undefined|NaN|\[object/);
+    const ma = { domaene: "mitarbeiter", titel: "Mitarbeiter", stand: {}, objekte: [{ id: "mitarbeiter:ma-1", anzeige: "Du", schichten: [] }],
+      ablaeufe: "nicht gelesen", signale: "nicht gelesen" };
+    const objektRender = vi.fn((o) => h("div", { className: "ma-karte" }, `Karte ${o.anzeige}`));
+    const s2 = html(ma, { objektRender });
+    expect(objektRender).toHaveBeenCalledTimes(1);
+    expect(s2).toContain("Karte Du");
+    expect(html(ma)).toContain(">Du<");
+  });
+  it("état = icône + mot + couleur ; palette nuit de la porte (prop nacht)", () => {
+    const s = html(DOMAENEN.fuhrpark(), { nacht: true });
+    expect(s).toMatch(/<section[^>]*data-nacht=""/);
+    expect(s).toMatch(/data-ton="gefahr"><span aria-hidden="true">! <\/span>abgelaufen|data-ton="ok"><span aria-hidden="true">✓ <\/span>/);
+    expect(innenCss()).toContain("#08121B");
+  });
   it("sombre / clair / automatique", () => {
     const r = DOMAENEN.signale();
     expect(html(r, { thema: "dunkel" })).toContain('data-thema="dunkel"');
