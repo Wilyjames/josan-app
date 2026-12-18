@@ -49,6 +49,29 @@ export const PHASEN = Object.freeze([
  * Ordre : par phase, puis par nom. `pilot` = notre propre clé (l'écran du plan, Geschäftsführung, phase Referenz).
  */
 export const SCHLUESSEL = Object.freeze([
+  // C2-ROUGES-POSE-N (19.12) : les clés V2 du compte 1 (fiches docs/schalter/concept-v2-* de la pose m / pose n), rangées
+  // par phase selon leur ligne « **Profil** » ; liste exacte = fiches (concept 17.3). Moteurs et serveur sans écran → Referenz.
+  { key: "concept:v2_audit16_1218", phase: "referenz", sieht: MOTOR, was: "Prüfregeln der V2-Verträge (Audit 16)" },
+  { key: "concept:v2_audit_terrain_1218", phase: "referenz", sieht: MOTOR, was: "Korrekturen Audit 10.5 und 12 (Motor)" },
+  { key: "concept:v2_befund_l2_1218", phase: "referenz", sieht: MOTOR, was: "Befund-Fakten vom Server" },
+  { key: "concept:v2_ereignisse_r10_1218", phase: "referenz", sieht: MOTOR, was: "Panne und Ende der Schicht als Fakten" },
+  { key: "concept:v2_parallel_1218", phase: "referenz", sieht: MOTOR, was: "V1-Verbraucher parallel gelesen" },
+  { key: "concept:v2_vertraege_echt_1218", phase: "referenz", sieht: MOTOR, was: "Verträge 16.3 an den echten Aufrufern" },
+  { key: "concept:v2_krise_finition_1218", phase: "vergleich", sieht: LEITUNG, was: "Krise: Feinschliff (Beträge nur für Geld-Profile)" },
+  { key: "concept:v2_vergleich_tranche_1218", phase: "vergleich", sieht: LEITUNG, was: "Erste Tranche im Vergleich" },
+  { key: "concept:v2_bedingungen_libell_1218", phase: "pilot", sieht: LEITUNG, was: "„Bedingungen“ in der Lage" },
+  { key: "concept:v2_lage_gesten_1218", phase: "pilot", sieht: LEITUNG, was: "Lage: Ursache prüfen, Optionen vergleichen" },
+  { key: "concept:v2_lage_kopf_details_1218", phase: "pilot", sieht: LEITUNG, was: "Lage: Woche, Folgeglieder, Quellen prüfen" },
+  { key: "concept:v2_lage_umfang_1218", phase: "pilot", sieht: LEITUNG, was: "Lage: Umfang je Profil" },
+  { key: "concept:v2_audit_19_1218", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Drei Fragen eines abgeschlossenen Dossiers" },
+  { key: "concept:v2_ausfuehrung_1218", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Ausführung der Entscheidungen" },
+  { key: "concept:v2_dossier_1218", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Entscheidungsdossier mit einem Ausführer" },
+  { key: "concept:v2_erinnerung_sofort_1218", phase: "vorbereitung", sieht: Object.freeze(["einsatzleiter"]), was: "Erledigte Erinnerung verschwindet sofort (Glocke)" },
+  { key: "concept:v2_quellen_1218", phase: "vorbereitung", sieht: PLAN, was: "Stand und Quelle an jedem Element" },
+  { key: "concept:v2_ressource_rueckkehr_1219", phase: "vorbereitung", sieht: Object.freeze(["einsatzleiter", "teamleiter", "fuhrpark", "material"]), was: "Ressource wieder einsatzbereit" },
+  { key: "concept:v2_signale_alle_1218", phase: "vorbereitung", sieht: Object.freeze(PROFILE.filter((p) => p !== "lohn")), was: "Alle Signale in „Meine Signale“" },
+  { key: "concept:v2_terrain_l1_1218", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: Erledigt, wenn · Schon getan" },
+  { key: "concept:v2_ziel_echt_1218", phase: "vorbereitung", sieht: PLAN, was: "Gleiches Ziel, vier Blickwinkel (echter Plan)" },
   // Referenz — les moteurs (aucun écran) et l'écran du plan
   { key: "concept:v2_ausfuehrung_1216", phase: "referenz", sieht: MOTOR, was: "Motor Ausführung" },
   { key: "concept:v2_dossier_1216", phase: "referenz", sieht: MOTOR, was: "Motor Dossier" },
