@@ -127,3 +127,27 @@ Les moteurs construisent leurs objets sans passer par ces contrats. Les faire v�
 | **G5** | Faire passer les objets des moteurs par les contrats 16.3 (au moins Résultat : réconcilier les **coûts** comme les minutes). | l. 1227-1238 | 3-4 Std. |
 | **G6** | Banc de concurrence par ressource : deux demandes différentes sur le même lit, le même véhicule ou le même article (PGlite puis recette staging). | l. 1289 | 3-4 Std. |
 | — | Banc d'égalité `ressourcen/zuteilung.js` = `paar1215.js#zuteilen`, comme celui de `tore.js` pour les clés. | l. 1203 | 1 Std. |
+
+## Suite G5 (fenêtre V2, clé `concept:v2_vertraege_echt_1218`, AUS) — les contrats 16.3 sur leurs vrais appelants
+
+Branché :
+- **`v2Lage`** (le calcul commun de tous les écrans) porte `vertrag`. Chaque engagement réel de la semaine montrée passe par le contrat
+  « Engagement », et chaque source lue par le contrat « Fait », complets (B1). Le résultat donne des comptes par champ, sans nom ni montant.
+  Code : `src/modules/v2/anschluss/vertragEcht.js`, `anschluss/lage.js`.
+- **`varianteRechnen`** (Vergleich) porte `abgleich` : le total des coûts est recalculé depuis ses postes (règle d'intégrité du Résultat,
+  l. 1236). Le résultat est un mot, jamais un montant ; un prix manquant → « nicht gemessen ». Code : `ansicht/vergleich.js`.
+
+Constat sur les engagements réels (monde de banc `_echtWelt.js`, de même forme que l'app) : six champs du contrat ne sont portés par
+**aucun** engagement. Ils sont **nicht erfasst**, rien n'est inventé à leur place :
+
+| Champ du contrat 16.3 (l. 1233) | Dans l'app | État |
+|---|---|---|
+| `nachfrage` (demande) | aucun lien Schicht → Auftrag dans le Wochenplan | nicht erfasst |
+| `prioritaet` (priorité) | aucune priorité contractuelle par Schicht | nicht erfasst |
+| `kommerziell` (état commercial) | non porté par le Wochenplan | nicht erfasst |
+| `projekt` (projet) | non porté par la Schicht (la Baustelle oui) | nicht erfasst |
+| `frist` (échéance) | non portée | nicht erfasst |
+| `volumen` (volume ferme / exploratoire) | non porté (seuls les postes et l'horaire) | nicht erfasst |
+
+Portés : identité, Baustelle, période, postes (fonctions). Les relier (modell/auftrag.js, Projektierung) est un lot à part ; G5 ne fait que
+le dire.
