@@ -86,11 +86,13 @@ async function karteSetzen(an) {
 }
 
 // --- les écrans ---
-const ZR_REITER = ["Vergleich", "Szenarien", "Selbstständigkeit", "Ergebniskontrolle"];
+const ZR_REITER = ["Vergleich", "Szenarien", "Selbstständigkeit"];
 const SCHIRME_BUERO = [
   { id: "lage", pfad: "/lage" }, { id: "plan", pfad: "/plan" }, { id: "cockpit", pfad: "/cockpit" }, { id: "fuel", pfad: "/fuel" },
   { id: "tagesberichte_team", pfad: "/tagesberichte_team" },
   ...ZR_REITER.map((t) => ({ id: "zwilling_regler>" + t, pfad: "/zwilling_regler", reiter: t })),
+  // Ergebniskontrolle : l'accueil « Zwilling-Steuerung » (onglet Ziele), choix « Ergebniskontrolle » (geste v2-steuerung-ergebnis).
+  { id: "zwilling_regler>Ziele>Ergebniskontrolle", pfad: "/zwilling_regler", reiter: "Ziele", geste: "v2-steuerung-ergebnis" },
   { id: "mein_zwilling", pfad: "/mein_zwilling" },
   { id: "mein_zwilling>Planspiel", pfad: "/mein_zwilling", geste: "planspiel-reiter-planspiel" },
 ];
@@ -154,12 +156,15 @@ async function sitzung(drole, breite) {
     if (s.tab) { const t = await page.evaluate((t) => { const el = document.querySelector(`[data-anker="ma-tab-${t}"]`); if (el) { el.click(); return "ok"; } return "Tab fehlt"; }, s.tab).catch(() => "Tab fehlt"); if (t !== "ok") griff = t; }
     await page.waitForTimeout(300); await ruhig(15000);
     if (s.reiter) griff = await page.evaluate((t) => { const el = [...document.querySelectorAll("button, [role=tab], a")].find((x) => (x.innerText || "").trim().split("\n")[0].trim() === t); if (el) { el.click(); return "ok"; } return "Reiter fehlt"; }, s.reiter).catch(() => "Reiter fehlt");
-    if (s.geste) griff = await page.evaluate((g) => { const el = document.querySelector(`[data-geste="${g}"]`); if (el) { el.click(); return "ok"; } return "Geste fehlt"; }, s.geste).catch(() => "Geste fehlt");
+    if (s.reiter && s.geste) { await page.waitForTimeout(300); await ruhig(15000); }
+    if (s.geste && (!griff || griff === "ok")) griff = await page.evaluate((g) => { const el = document.querySelector(`[data-geste="${g}"]`); if (el) { el.click(); return "ok"; } return "Geste fehlt"; }, s.geste).catch(() => "Geste fehlt");
     if (s.reiter || s.geste) { await page.waitForTimeout(300); await ruhig(15000); }
     const z = await page.evaluate(() => {
       const wurzel = document.querySelector("main") || document.body;
       // Les attributs de temps de vie (style d'animation, horodatage de rendu) ne sont pas retirés : on compare le DOM tel quel.
-      return { pfad: location.pathname, text: (wurzel.innerText || ""), html: wurzel.innerHTML, verweigert: /Diese Seite gibt es nicht|keinen Zugriff|nicht freigegeben/i.test(document.body.innerText || "") };
+      // Seule neutralisation : les identifiants React useId (« _r_7_ ») dépendent de l'ordre de montage entre deux sessions,
+      // pas du contenu ; ils sont ramenés à « _r_ » (et rien d'autre n'est touché).
+      return { pfad: location.pathname, text: (wurzel.innerText || ""), html: wurzel.innerHTML.replace(/_r_[0-9a-z]+_/g, "_r_"), verweigert: /Diese Seite gibt es nicht|keinen Zugriff|nicht freigegeben/i.test(document.body.innerText || "") };
     }).catch((e) => ({ pfad: "?", text: "", html: "", fehler: String(e).slice(0, 120) }));
     schirme.push({ id: s.id, griff, ...z, konsole: konsole.slice(k0), http: fehler.slice(f0), schreib: schreib.slice(s0) });
   }
@@ -198,7 +203,7 @@ for (const drole of ROLLEN) for (const breite of BREITEN) {
   const neuS = b.schreib.filter((x) => !a.schreib.includes(x));
   for (const x of [...new Set(neuS)]) mangel("*", profil, "(Sitzung)", "schreibt bei AN", x);
   if (b.boot.fremd) mangel("*", profil, "boot", "fremde Adresse", b.boot.fremd + " abgebrochen");
-  const zeile = { profil, ms: Math.round(performance.now() - t0), schirme: b.schirme.map((s, i) => ({ id: s.id, pfad: s.pfad, griff: s.griff, verweigert: s.verweigert, zeichen_basis: a.schirme[i].text.length, zeichen_an: s.text.length, konsole_an: s.konsole.length, http_an: s.http.length, aus_gleich: a.schirme[i].html === c.schirme[i].html })) };
+  const zeile = { profil, ms: Math.round(performance.now() - t0), schirme: b.schirme.map((s, i) => ({ id: s.id, pfad: s.pfad, pfad_basis: a.schirme[i].pfad, griff: s.griff, griff_basis: a.schirme[i].griff, v2_sichtbar: s.text !== a.schirme[i].text, verweigert: s.verweigert, zeichen_basis: a.schirme[i].text.length, zeichen_an: s.text.length, konsole_an: s.konsole.length, http_an: s.http.length, aus_gleich: a.schirme[i].html === c.schirme[i].html })) };
   lauf.ergebnisse.push(zeile);
   log(`${profil} : ${zeile.ms} ms, ${maeng.filter((m) => m.profil === profil).length} Mängel`);
 }

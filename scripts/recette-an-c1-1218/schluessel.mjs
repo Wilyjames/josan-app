@@ -16,7 +16,12 @@ export const GRUPPE_B = Object.freeze([
   "concept:v2_ecran_stadt_1217", "concept:v2_ecran_terrain_1217", "concept:v2_ergebnis_1218", "concept:v2_libellen_1218",
   "concept:v2_signale_1218", "concept:v2_quellen_zeit_1218", "concept:v2_assistent_1218", "concept:v2_modell_1218",
 ]);
-export const SCHLUESSEL_AN = Object.freeze([...POSE_M, ...GRUPPE_B]);
+/** Ordre COORD 22:55 : pour que l'écran « Ergebniskontrolle » (concept:v2_ergebnis_1218, B.15) soit atteignable, son lien
+ *  demande aussi la suite D (concept:v2_zwilling_suite_1218) et l'accueil « Zwilling-Steuerung » qui le porte
+ *  (concept:v2_ecran_steuerung_1218, onglet Ziele de la Zwilling-Steuerung). Les deux sont dans la pose m (fiches
+ *  docs/schalter/) mais sur AUCUNE liste d'allumage — signalé à COORD. */
+export const ZUSATZ_ERGEBNIS = Object.freeze(["concept:v2_zwilling_suite_1218", "concept:v2_ecran_steuerung_1218"]);
+export const SCHLUESSEL_AN = Object.freeze([...POSE_M, ...GRUPPE_B, ...ZUSATZ_ERGEBNIS]);
 
 /** La base = les interrupteurs « an »/« ein » de la prod (docs/plan-1217/einstellung/ist-prod.json, relevé 20:30Z, sans les
  *  portes de lecture kvs:/lies_zeile/schreib_zeile/eigen_* que la boot-bank pose elle-même) + les 7 allumages COORD de 20:40Z
