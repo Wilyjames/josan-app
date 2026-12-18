@@ -34843,11 +34843,12 @@
     },
     {
      "job": "erinnerungen-verarbeiten",
-     "aktiv": "absent"
+     "aktiv": true,
+     "wie": "porté par waechter-uhr (enquête V2-TERRAIN)"
     }
    ],
    "klasse": "SIGNAL",
-   "braucht": "clé(s) : concept:signale_v2_1216, bestaetigung:erinnerung_ep_server · émetteur « erinnerungen-verarbeiten » absent de cron.job (prod) : peut-être appelé par un autre job — à vérifier",
+   "braucht": "clé(s) : concept:signale_v2_1216, bestaetigung:erinnerung_ep_server",
    "sql_ein": [
     "update public.app_config set value = value || jsonb_build_object('concept:signale_v2_1216', to_jsonb('an'::text)) where key = 'read_from' and value -> 'concept:signale_v2_1216' is distinct from to_jsonb('an'::text);",
     "update public.app_config set value = value || jsonb_build_object('bestaetigung:erinnerung_ep_server', to_jsonb('an'::text)) where key = 'read_from' and value -> 'bestaetigung:erinnerung_ep_server' is distinct from to_jsonb('an'::text);"
@@ -35462,7 +35463,8 @@
     },
     {
      "job": "l7-aufgabe-eskalation",
-     "aktiv": "absent"
+     "aktiv": true,
+     "wie": "porté par waechter-uhr (enquête V2-TERRAIN)"
     },
     {
      "job": "waechter-uhr",
@@ -35470,7 +35472,7 @@
     }
    ],
    "klasse": "SIGNAL",
-   "braucht": "clé(s) : concept:signale_v2_1216, notify:auto_taeglich · émetteur « l7-aufgabe-eskalation » absent de cron.job (prod) : peut-être appelé par un autre job — à vérifier · destinataire relatif (traeger) : résolu à l'événement, pas de réglage",
+   "braucht": "clé(s) : concept:signale_v2_1216, notify:auto_taeglich · destinataire relatif (traeger) : résolu à l'événement, pas de réglage",
    "sql_ein": [
     "update public.app_config set value = value || jsonb_build_object('concept:signale_v2_1216', to_jsonb('an'::text)) where key = 'read_from' and value -> 'concept:signale_v2_1216' is distinct from to_jsonb('an'::text);",
     "update public.app_config set value = value || jsonb_build_object('notify:auto_taeglich', to_jsonb('an'::text)) where key = 'read_from' and value -> 'notify:auto_taeglich' is distinct from to_jsonb('an'::text);"
@@ -36206,7 +36208,8 @@
    "cron_prod": [
     {
      "job": "dokumente-ablauf",
-     "aktiv": "absent"
+     "aktiv": true,
+     "wie": "porté par waechter-uhr (enquête V2-TERRAIN)"
     },
     {
      "job": "ma-fristen-glocken",
@@ -36214,7 +36217,7 @@
     }
    ],
    "klasse": "SIGNAL",
-   "braucht": "clé(s) : concept:signale_v2_1216 · émetteur « dokumente-ablauf » absent de cron.job (prod) : peut-être appelé par un autre job — à vérifier · destinataire relatif (mitarbeiter) : résolu à l'événement, pas de réglage",
+   "braucht": "clé(s) : concept:signale_v2_1216 · destinataire relatif (mitarbeiter) : résolu à l'événement, pas de réglage",
    "sql_ein": [
     "update public.app_config set value = value || jsonb_build_object('concept:signale_v2_1216', to_jsonb('an'::text)) where key = 'read_from' and value -> 'concept:signale_v2_1216' is distinct from to_jsonb('an'::text);"
    ]
@@ -36635,11 +36638,12 @@
    "cron_prod": [
     {
      "job": "autopilot-verw-nk-fristen",
-     "aktiv": "absent"
+     "aktiv": true,
+     "wie": "porté par netz-vorschlaege (enquête V2-TERRAIN)"
     }
    ],
    "klasse": "SIGNAL",
-   "braucht": "clé(s) : concept:signale_v2_1216 · émetteur « autopilot-verw-nk-fristen » absent de cron.job (prod) : peut-être appelé par un autre job — à vérifier · absent de signale_v2_plan (prod) : routé comme aujourd'hui",
+   "braucht": "clé(s) : concept:signale_v2_1216 · absent de signale_v2_plan (prod) : routé comme aujourd'hui",
    "sql_ein": [
     "update public.app_config set value = value || jsonb_build_object('concept:signale_v2_1216', to_jsonb('an'::text)) where key = 'read_from' and value -> 'concept:signale_v2_1216' is distinct from to_jsonb('an'::text);"
    ]
@@ -36702,11 +36706,12 @@
     },
     {
      "job": "autopilot-res-psa",
-     "aktiv": "absent"
+     "aktiv": true,
+     "wie": "porté par netz-vorschlaege (enquête V2-TERRAIN)"
     }
    ],
    "klasse": "SIGNAL",
-   "braucht": "clé(s) : concept:signale_v2_1216, material:bestand_niedrig_server_1204, glocke:keine_auferstehung_1064 · émetteur « autopilot-res-psa » absent de cron.job (prod) : peut-être appelé par un autre job — à vérifier",
+   "braucht": "clé(s) : concept:signale_v2_1216, material:bestand_niedrig_server_1204, glocke:keine_auferstehung_1064",
    "sql_ein": [
     "update public.app_config set value = value || jsonb_build_object('concept:signale_v2_1216', to_jsonb('an'::text)) where key = 'read_from' and value -> 'concept:signale_v2_1216' is distinct from to_jsonb('an'::text);",
     "update public.app_config set value = value || jsonb_build_object('material:bestand_niedrig_server_1204', to_jsonb('an'::text)) where key = 'read_from' and value -> 'material:bestand_niedrig_server_1204' is distinct from to_jsonb('an'::text);",

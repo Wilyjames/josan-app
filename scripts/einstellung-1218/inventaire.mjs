@@ -295,6 +295,9 @@ function schluesselFuerJob(job) {
 const FUSION = new Map();
 for (const n of migAlle) { const t = fs.readFileSync(path.join(W, "supabase/migrations", n), "utf8"); if (!t.includes("signale_v2_cron_fusion")) continue;
   for (const m of t.matchAll(/\(\s*'([a-z0-9-]+)'\s*,\s*'[^']*'\s*,\s*array\[([^\]]*)\]/g)) for (const a of m[2].matchAll(/'([a-z0-9-]+)'/g)) FUSION.set(a[1], m[1]); }
+// émetteurs portés par un autre job (enquête V2-TERRAIN, docs/plan-1217/v2-cron/enquete-5-emetteurs.md, f369f75d4e)
+const TRAEGER_JOB = { "erinnerungen-verarbeiten": "waechter-uhr", "dokumente-ablauf": "waechter-uhr", "l7-aufgabe-eskalation": "waechter-uhr",
+  "autopilot-verw-nk-fristen": "netz-vorschlaege", "autopilot-res-psa": "netz-vorschlaege" };
 const signale = SIGNALE.map((s) => {
   const profile = s.ablauf === "*" ? BUERO.filter((p) => p !== "lohn") : s.an.filter((p) => BUERO.includes(p));
   const sonder = s.an.filter((p) => !BUERO.includes(p));
@@ -305,6 +308,7 @@ const signale = SIGNALE.map((s) => {
   const plan = (ort) => { const i = IST[ort]; if (!i || !i.signale_plan) return null; return i.signale_plan.includes(s.typ); };
   const cron = (ort) => { const i = IST[ort]; if (!i || !i.cron) return null; return jobs.map((j) => {
     if (j in i.cron) return { job: j, aktiv: i.cron[j] };
+    const t = TRAEGER_JOB[j]; if (t && t in i.cron) return { job: j, aktiv: i.cron[t], wie: `porté par ${t} (enquête V2-TERRAIN)` };
     const neu = FUSION.get(j); if (neu && neu in i.cron) return { job: j, aktiv: i.cron[neu], wie: `fusionné dans ${neu}` };
     const nach = Object.keys(i.cron).filter((n) => n.startsWith(`${j}-`)); if (nach.length) return { job: j, aktiv: nach.every((n) => i.cron[n]), wie: `remplacé par ${nach.join(", ")}` };
     return { job: j, aktiv: "absent" }; }); };
