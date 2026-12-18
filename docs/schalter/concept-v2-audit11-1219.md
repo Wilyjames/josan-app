@@ -1,0 +1,29 @@
+# concept:v2_audit11_1219
+
+**Profil** : kein Bildschirm — reiner Motor für die Büro-Profile (Geschäftsführung, Teamleiter, Einsatzleitung und alle 15 Profile der Tabelle §11); sichtbar nur über die V2-Bildschirme, die ihn rufen.
+
+**Empfehlung: an** (nach der Pose durch die COORDINATION 1).
+
+**Clé** : `read_from["concept:v2_audit11_1219"]` = "an" (AUS par défaut), client seulement.
+Rückweg : clé absente ou ≠ "an" → les 5 entrées de `src/modules/v2/szenario/arbeit11Tor.js` rendent `null` ; aucun
+fichier de l'app n'importe ce module (banc `arbeit11.test.js`), l'app est identique à l'octet. `profile.js` n'est pas
+modifié. Aucune donnée écrite, aucun stockage, aucune migration, aucune permission créée (`rechteZusaetzlich` = []).
+
+**Ce que fait la clé** : corrige les écarts du chapitre 11 relevés par l'audit (`docs/plan-1217/audit/AUDIT-11.md`) :
+- §11 : le tableau des 15 profils rapproché des droits réellement configurés (matrice `src/lib/roles.js`, injectée) ;
+- §11.1 : la vue du pilote avec les dépendances (engagements) et les délais du catalogue ;
+- §11.2 : une personne à plusieurs comptes les perd tous en cas d'absence, les autres titulaires restent ;
+- §11.2 : la capacité déduite des plages de travail, plafonnée à la limite autorisée ;
+- §11.2 : la première échéance à risque inclut la capacité insuffisante ou inconnue (même règle que `resilienz/buero.js`).
+
+**Valeurs par défaut (eingestellt)** :
+- Limite autorisée : 600 min (10 Std.) par plage de travail d'un jour — source : Arbeitszeitgesetz §3 (Höchstarbeitszeit).
+- Les 15 profils : tableau du concept §11, ids de `DROLE_LABEL` (`src/lib/roles.js`).
+- Délais : `frist_werktage` / `frist_std` du catalogue des Abläufe ; sans délai → « keine Frist im Katalog ».
+- Plages non lues → « nicht gemessen » (null), jamais 0 ; droits non lus → « nicht gelesen ».
+- Aucun signal créé : aucune entrée à ajouter dans `signalPlan.js`.
+
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucun pas du bereich « lohn » n'est lu (exclu par `schrittFinden`).
+Jamais de montant, de motif d'absence, de ville ni de nom : seuls des profils, des ids d'engagement et des nombres sortent.
+
+**Bancs** : `src/modules/v2/szenario/__tests__/arbeit11.test.js` (concept 11, 11.1, 11.2).
