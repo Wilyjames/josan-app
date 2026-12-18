@@ -1,0 +1,33 @@
+From 72d98ddab064c81ab98395abcf284d90fa81411d Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 00:20:17 +0100
+Subject: [PATCH] =?UTF-8?q?fix(v2/sicht):=20BETRAG=5FTEXT=20masque=20aussi?=
+ =?UTF-8?q?=20=C2=AB=20EUR=20480=20=C2=BB,=20=C2=AB=20=E2=82=AC=20480=20?=
+ =?UTF-8?q?=C2=BB,=20=C2=AB=20=E2=82=AC480=20=C2=BB,=20=C2=AB=20480=20Euro?=
+ =?UTF-8?q?=20=C2=BB=20(F39=20B3,=20sous=20fix:v2=5Fgeld=5Fsicht=5F1218)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ src/modules/v2/anschluss/sicht.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/modules/v2/anschluss/sicht.js b/src/modules/v2/anschluss/sicht.js
+index d3290513ba..3d0b1bb865 100644
+--- a/src/modules/v2/anschluss/sicht.js
++++ b/src/modules/v2/anschluss/sicht.js
+@@ -114,8 +114,9 @@ const GELD_FELD = /betrag|euro|preis|lohn|gehalt|stundensatz/i;
+ const ohneGeld = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !GELD_FELD.test(k)));
+ // fix:v2_geld_sicht_1218 : les clés d'argent (dont `kosten` et `total`) partent, à toute profondeur ; un montant écrit dans
+ // un texte (« 480 € », « 12 EUR ») devient « Betrag nicht freigegeben ». Le profil Geld (concept 16.5) garde tout.
++// F39 (relecture C2, B3) : aussi la devise AVANT le nombre (« EUR 480 », « € 480 », « €480 ») et « Euro » écrit en entier.
+ const GELD_TIEF = /betrag|euro|preis|lohn|gehalt|stundensatz|kosten|^total$|^eur$|gegenreferenz|mandat/i;
+-const BETRAG_TEXT = /[+−-]?\d[\d.,]*\s?(€|eur(?!\p{L}))/giu;
++const BETRAG_TEXT = /(?:€|\beuro?(?!\p{L}))\s?[+−-]?\d[\d.,]*|[+−-]?\d[\d.,]*\s?(?:€|euro?(?!\p{L}))/giu;
+ export const darfGeld = (L) => !!(L && L.profil && GELD_PROFILE.includes(L.profil));
+ export function ohneGeldTief(x, L, an = v2GeldSichtAn) {
+   if (!an() || darfGeld(L)) return x;
+-- 
+2.43.0
+
