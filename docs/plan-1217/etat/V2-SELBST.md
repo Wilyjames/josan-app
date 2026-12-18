@@ -1,4 +1,4 @@
-# État V2-SELBST (fenêtre V2-SELBST, session_016ocQJZ6TZzFfqxxtqqzf8L) — branche reprise/v2-selbst5-1218
+# État V2-SELBST (fenêtre V2-SELBST, session_016ocQJZ6TZzFfqxxtqqzf8L) — branche reprise/vitesse3-1218 (avant : reprise/vitesse-1218, reprise/v2-selbst5-1218)
 
 Mis à jour : 18.12.2026 (voir horodatage du commit).
 
@@ -52,16 +52,25 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   Banc Chromium : buendeln local (imports dynamiques externes, comme ecrans-172) — anschluss/QuellenBand.jsx (V2-RACCORD,
   via Teile.jsx) fait import() et casse l'IIFE du buendeln commun de _chromium.js.
 
-## PRÉSENT — LOT 5 PRÊT reprise/v2-selbst5-1218 (code 4a89c4aaba)
-- Verts UTC+Berlin : selbst-faelle 32, chromium 4 (captures selbst-libell-*), krise-selbst 22, libellen 8, registre 6,
-  design.klassen 7. Tout src/modules/v2 (80 fichiers) × 2 fuseaux : 72 verts ; 8 rouges TOUS HÉRITÉS (rejoués sur la base
-  533fe87f9c et sur la fusion a61f38b795, avant mon code) :
-  · keine-paie 158/159 : ansicht/terrain/maEcht.js (V2-TERRAIN) — rouge sur la base ;
-  · ecrans-echt, lot7-fortschritt, terrain-1218, r34-ecrans, lage-voll (chromium) : « IIFE … code-splitting » du buendeln
-    commun (_chromium.js) depuis anschluss/QuellenBand.jsx (import()) ; remède : buendeln local à imports dynamiques externes ;
-  · sicht-1218 ④ : ansicht/lage/V2LageVoll.jsx lit echt/lage hors LAUF_LESER — arrive avec la fusion de v2-terrain-3 ;
-  · zeit.test : garde « hors v2 n'importe v2 » (ROUGES).
-- Build factice 142 assets, 0 hôte. Générés : scripts relancés, aucun écart.
+- LOT 5 PRÊT reprise/v2-selbst5-1218 30ca9bc1e2 (code 4a89c4aaba).
+
+- LOT VITESSE (1-2) PRÊT FINAL reprise/vitesse-1218 1a31b16e24 (pose l fusionnée) : lot 1 (relais du pont) RETIRÉ après
+  mesure ; lot 2 = checkliste.js, deckungLage.js, vorschauAblauf.js par weekEinsaetzeGemerkt (kette.js reste direct).
+
+## PRÉSENT — VITESSE 3 (ordre coordination 20:57Z), reprise/vitesse3-1218
+- Base origin/reprise/pose-1217-l 80b7e6fb5a ; fusion reprise/quellen-l4-montage-1218 85aa3b5a67 (Leitstand.jsx l.343 =
+  MZ-A + SELBST, l.346 import SELBST, 3 entrées SELBST dans v2/__tests__/_leitstandErgaenzungen.js).
+- Clé CLIENT perf:start_schlank_1218 (src/lib/startSchlank.jsx, fiche docs/schalter/perf-start-schlank-1218.md), AUS = hier :
+  (a) vue Planspiel « Ausnahmen » de la Lage montée à la vue ET après le démarrage (BeiSicht) ; Kraftstoff-Vorladen après la
+  vague (si perf:start_nach_laden AUS) ; faulVorladen +30 s. Mesure (3 séries alternées 1280/390 Fast 3G CPU×4) :
+  −22/−26 requêtes et −4,5 Mo de JS dans la vague (faulVorladen DÉPLACÉ), fin de vague −0,7 à −3 s ; menu : pas de gain.
+  LIMITE CONNUE : geteilt-spaet (614 Ko) reste tiré par App.jsx:1626 (lohn:einstellungen, paie) — accepté par COORD.
+  (b) sources des lectures en double (piles + sourcemaps, scripts/vitesse-1218/stapel-karte.mjs) : journal/cloches = écritures
+  (laissées) ; gleicheLesung (lecture en vol partagée) essayé puis RETIRÉ (aucun gain mesuré).
+- Rapport docs/plan-1217/vitesse/MESURE-VITESSE3.md. Pose m cea0b203ea fusionnée (89cbbcb48e) : 56 bancs touchés
+  112/112 verts UTC + Berlin (design.klassen-existieren compris) ; build factice 156 fichiers, 0 hôte.
+- URGENT pose m : reprise/pose-m-selbst-zeit-1218 2ba599541c — bancs v2_selbst_faelle semés à midi Berlin (rouges 23-24 h UTC).
 
 ## FUTUR
-- Envoyer LOT 5 PRÊT à la coordination. Reste (étude) : R0 point 5, compter les dossiers LN de la Vernetzung.
+- PRÊT VITESSE 3 à la coordination ; ouvert : vérifier RPC par RPC la clé des zwilling_* du démarrage ; fusion du journal /
+  des cloches au démarrage = chantier d'écriture (hors lot).

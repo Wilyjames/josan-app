@@ -23,6 +23,7 @@
 // ============================================================
 import { leerlaufNach } from "./leerlauf.js";
 import { letzteRolleLesen } from "./letzteRolle.js";
+import { startSchlankAn, SCHLANK_WARTE_MS } from "./startSchlank.jsx";   // VITESSE 3 (perf:start_schlank_1218)
 
 export const VERZOEGERUNG_MS = 8000;
 
@@ -90,7 +91,9 @@ export function faulVorladen({ nach = leerlaufNach, rolle = letzteRolleLesen(), 
       try { Promise.resolve(holen(u)).catch(() => {}); } catch { /* le fichier attendra l'ouverture de l'écran */ }
     }
   };
-  abbrechen = nach(los, { verzoegerung });
+  let schlankGewartet = false;   // VITESSE 3 (perf:start_schlank_1218) : la clé est lue au départ (la carte des clés arrive après la connexion) ; AN → encore SCHLANK_WARTE_MS, hors de la vague de démarrage
+  const losSchlank = () => { if (!schlankGewartet && startSchlankAn()) { schlankGewartet = true; abbrechen = nach(los, { verzoegerung: SCHLANK_WARTE_MS }); return; } los(); };
+  abbrechen = nach(losSchlank, { verzoegerung });
   return () => { abbrechen(); if (beiNetz && fenster) fenster.removeEventListener("online", beiNetz); };
 }
 
