@@ -63,6 +63,15 @@ const jetztMin = () => Math.floor(Date.now() / 60000);
  *  d'anschluss) est passé par l'hôte au montage : ce fichier n'importe pas anschluss (chaîne de paie, banc graphe c2-paie). */
 function useKopie(fiktiv) { return useMemo(() => ({ daten: fiktiv(), echt: false, grund: null }), [fiktiv]); }
 
+/** I24 C2-RELECTURE-C2-ECRANS (B-A1) : mzModell donne l'échéance d'une action en `frist` (minute epoch) ; erster.js (pur,
+ *  à l'octet de f66f78b5fa par règle V2-MZ) la lit dans `datum` (jour ISO). Le relais pose `datum` = jour de Berlin de
+ *  `frist`, sans rien changer d'autre : sinon toute action V2 non urgente est triée « sans échéance ». */
+export function mitFristTag(mz) {
+  if (!mz) return mz;
+  const tag = (a) => (a && !a.datum && Number.isInteger(a.frist) ? { ...a, datum: tagVon(a.frist) } : a);
+  return { ...mz, prioritaer: Array.isArray(mz.prioritaer) ? mz.prioritaer.map(tag) : mz.prioritaer, weitere: Array.isArray(mz.weitere) ? mz.weitere.map(tag) : mz.weitere };
+}
+
 function MitDaten({ ich = null, start = null, lesen = null, zieleLesen = null, useVerdikte = useKopie }) {
   const [daten, setDaten] = useState(start);
   const [ziele, setZiele] = useState(null);
@@ -78,7 +87,7 @@ function MitDaten({ ich = null, start = null, lesen = null, zieleLesen = null, u
   const mz = useMemo(() => mzModell({ profile: drole ? [drole] : [], verdikte: gw.daten || [], jetzt: gw.echt ? jetztMin() : KOPIE_JETZT,
     vertretung: daten && daten.vertretung, heute, echt: gw.echt, grund: gw.grund, gelesen: true }), [drole, gw, daten, heute]);
   const ziel = tagesziel({ ziele: ziele && Array.isArray(ziele.ziele) ? ziele.ziele : null, leseFehler: !!(ziele && ziele.leseFehler), drole, heute });
-  const schirm = ersterSchirm({ mz, daten, heute, gemeinsam: null });   // la liste commune : affichée par V2-MZ seul
+  const schirm = ersterSchirm({ mz: mitFristTag(mz), daten, heute, gemeinsam: null });   // la liste commune : affichée par V2-MZ seul
   return <HeuteZuerstBlock ziel={ziel} schirm={schirm} />;
 }
 
