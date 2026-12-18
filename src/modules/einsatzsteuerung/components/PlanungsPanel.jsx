@@ -18,7 +18,7 @@
 //  (« Woche vorschlagen »), et il est jeté dès que la semaine affichée change,
 //  parce qu'une proposition faite pour un autre plan ne vaut plus rien.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import { medizinVorab, medizinVerdeckt, medizinStand } from "../../verwaltung/medizinUrteil.js";   // DROITS-FUITES B2 tour 2
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { medizinVorab, medizinVerdeckt, medizinStand } from "../../verwaltung/medizinUrteil.js";   // DROITS-FUITES B2 tour 2
 import { tt } from "../../../i18n.js";
 import { wochenVorschlag, zuTun, vorschlagGruende, uebergangenText, offenText, ZU_TUN } from "../../../lib/planung/wochenVorschlag.js";
 // 02.10.2026 · Wortlaut 340 — les lots E, F et G du concept (sections 6, 7, 8).
@@ -37,7 +37,7 @@ import { zeilenBilden } from "../../../lib/schichtSpuren.js";
 import { STRATEGIE_REIHENFOLGE, STRATEGIE_LABEL, STRATEGIE_SATZ } from "../logic.js";
 import { relaisVorschlagen, relaisAlsAuftrag } from "../../../lib/assistent/staffelstab.js";
 import { auftragAusfuehren } from "../../../lib/assistent/auftragLauf.js";
-import { satzAbholen } from "../../../lib/planung/satzPost.js";
+import { satzAbholen, satzHoeren } from "../../../lib/planung/satzPost.js"; import { planungsPanelFixAn, alleBisZumErstenNein } from "../planungsPanel1218.js";   // fix:planungspanel_1218 (AUS : rien ne change)
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { zwillingBlaseLesen } from "../zwillingBlase.js";
 import { relaisStellen } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11)
@@ -117,7 +117,7 @@ export default function PlanungsPanel({
   // Lot H : la phrase tapée, et ce que la maison en a lu.
   // §9 : une phrase déposée par le Josan-Assistent est retirée UNE fois, ici.
   const [post] = useState(() => satzAbholen());
-  const [postWeg, setPostWeg] = useState(false);
+  const [postWeg, setPostWeg] = useState(false); const [postNeu, setPostNeu] = useState(null);   // fix:planungspanel_1218 ③ : la phrase lue panneau déjà monté (AUS : toujours null)
   const [satz, setSatz] = useState(post);
   // Lot I (Wortlaut 343) : au téléphone, le contenu du panneau vit dans un
   // TIROIR qui monte du bas. L'entrée (le titre, les comptes, « Woche
@@ -180,8 +180,9 @@ export default function PlanungsPanel({
   //  pas touchés, rien ne s'écrit sans le oui, ligne par ligne. L'effet ne
   //  fait qu'EXPOSER la porte (un système extérieur) — le setState vit dans
   //  le gestionnaire du clic, côté grille.
+  const [fixPP] = useState(() => planungsPanelFixAn()); const zwAktuell = useRef(null); zwAktuell.current = { vorschlagen, linieVon, melde: onZwillingBereit };   // fix:planungspanel_1218 ② : lue une fois au montage
   useEffect(() => {
-    if (typeof onZwillingBereit !== "function") return undefined;
+    if (fixPP || typeof onZwillingBereit !== "function") return undefined;
     onZwillingBereit((o) => {
       if (!o) return;
       if (o.d != null) vorschlagen({ art: "schicht", tage: [o.d], kaesten: [o.bi], d: o.d, baustelle: o.baustelle || "" });
@@ -189,6 +190,25 @@ export default function PlanungsPanel({
     });
     return () => { onZwillingBereit(null); };
   });
+  useEffect(() => {   // fix:planungspanel_1218 ② AN : la porte s'enregistre UNE fois ; elle lit le dernier état par la référence
+    const melde = zwAktuell.current && zwAktuell.current.melde;
+    if (!fixPP || typeof melde !== "function") return undefined;
+    melde((o) => {
+      if (!o) return;
+      const { vorschlagen: vs, linieVon: lv } = zwAktuell.current;
+      if (o.d != null) vs({ art: "schicht", tage: [o.d], kaesten: [o.bi], d: o.d, baustelle: o.baustelle || "" });
+      else vs({ art: "baustelle", kaesten: lv(o.bi), baustelle: o.baustelle || "" });
+    });
+    return () => { melde(null); };
+  }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {   // fix:planungspanel_1218 ③ AN : le panneau DÉJÀ monté lit la phrase que l'Assistent dépose (un seul retrait)
+    if (!fixPP) return undefined;
+    return satzHoeren(() => {
+      const t = satzAbholen();
+      if (!t) return;
+      setPostNeu(t); setSatz(t); setGelesen(null); setPostWeg(false); setTiroir(true);
+    });
+  }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   // Les jours qui ont un poste ouvert : « Tag vorschlagen » ne s'offre que là.
   const offeneTage = new Set(liste.gemessen ? liste.punkte.filter((p) => p.art === ZU_TUN.OFFEN).map((p) => p.d) : []);
 
@@ -231,7 +251,9 @@ export default function PlanungsPanel({
   const offeneZeilen = r && r.gemessen ? r.zeilen.filter((z) => z.vorschlag && !stand[schluessel(z)]) : [];   const r36 = r36An(); const zStand = useZwillingStand(); const r36L = useLehrenFuerRang(r36 && ortImRangAn()); const r36W = useMemo(() => (r36 && r && r.gemessen && week && typeof ctxFuer === "function" ? vorschlaegeNachWirkung(r.zeilen, { ctxFuer: (z) => ctxFuer(dayDate(week.monday, z.d)), welt: (zStand && zStand.welt) || null, lehren: r36L, wochen: [week] }) : null), [r36, r, week, ctxFuer, zStand, r36L]); useEntwurfMelden({ week, r, ctxFuer, welt: (zStand && zStand.welt) || null, r36W });   // Z1 raccordement 3 : les propositions rangées par effet, les postes vides en heures
   // S125-5 : une par une, et chacune attend son verdict — sinon le compte des
   // lignes reprises serait celui des clics, pas celui des ecritures.
+  const [alleStopp, setAlleStopp] = useState(null);   // fix:planungspanel_1218 ① : { r, uebernommen, gesamt, abgelehnt }
   const alleUebernehmen = async () => { for (const z of offeneZeilen) await uebernehmen(z, z.vorschlag); };
+  const alleBisNein = async () => { setAlleStopp(null); const e = await alleBisZumErstenNein(offeneZeilen, (z) => uebernehmen(z, z.vorschlag)); setAlleStopp(e.abgelehnt ? { ...e, r } : null); };   // fix:planungspanel_1218 ① AN
 
   //  M1.ba-02 · 12.11 (33a) — UNE SEULE SOURCE DE COMPTE. Depuis L-REFUS-7 (F-BA02-01b),
   //  `offenePosten` porte lui-même un poste virtuel PAR PLACE de Sollbesetzung manquante
@@ -260,7 +282,7 @@ export default function PlanungsPanel({
   // ---- lot H : un Kasten depuis une phrase ----
   const satzLesen = () => setGelesen({ tag: wochenTag, r: planSatz(satz, { week }) });
   const satzR = gelesen ? (gelesen.tag === wochenTag ? gelesen.r : null)
-    : (post && !postWeg && week ? planSatz(post, { week }) : null);
+    : ((postNeu != null ? postNeu : post) && !postWeg && week ? planSatz(postNeu != null ? postNeu : post, { week }) : null);
   // La phrase venue de l'assistant se lit dès que le plan est là, et le
   // panneau s'ouvre sur elle : le brouillon se montre, rien ne s'écrit.
 
@@ -639,7 +661,12 @@ export default function PlanungsPanel({
                   })}
                   {!nurLesen && offeneZeilen.length > 1 ? (
                     <button type="button" className="pa2-btn pa2-btn-stark pa2-alle" data-anker="planung.alle-uebernehmen"
-                      onClick={alleUebernehmen}>{tt("Alle übernehmen")} ({offeneZeilen.length})</button>
+                      onClick={fixPP ? alleBisNein : alleUebernehmen}>{tt("Alle übernehmen")} ({offeneZeilen.length})</button>
+                  ) : null}
+                  {fixPP && alleStopp && alleStopp.r === r ? (
+                    <p className="pa2-leer" role="status" data-anker="planung.alle-gestoppt">
+                      {tt("Angehalten")}: {alleStopp.uebernommen} / {alleStopp.gesamt} {tt("übernommen")}. {tt("Nicht eingetragen")}: {tagText(alleStopp.abgelehnt.datum, sprache)} · {alleStopp.abgelehnt.baustelle || tt("ohne Titel")} · {alleStopp.abgelehnt.funktion} → {alleStopp.abgelehnt.vorschlag}. {tt("Die folgenden Vorschläge wurden nicht übernommen.")}
+                    </p>
                   ) : null}
                   <p className="pa2-hinweis">{tt("Ein Vorschlag ist ein Entwurf: eingetragen wird erst mit „Übernehmen“, durch dieselbe Planungsregel wie von Hand.")}</p>
                 </>)}
