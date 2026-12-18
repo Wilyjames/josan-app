@@ -111,3 +111,16 @@ Ce qui est sain dans ces 9 lecteurs (banc vert, 9 cas « sain ») : aucun nom d'
 
 1. **M1 à M9** : filtrer objets et liens sur `selbst` dans les 9 lecteurs innen (une aide dans `_innen.js`), **avant** de brancher `selbst` dans `host/innen.js`. Après chaque correctif, retirer `.fails` du cas « attendu » et le cas « constat » correspondant dans `src/__tests__/c2-sicht-ma/sicht-ma-innen.test.js`.
 2. Rappel des correctifs déjà demandés : RELECTURE-PLANSPIEL B1 à B4 et RELECTURE-C1-POSE-M B3 et S1. Ils sont dans la même famille « vue MA » et ne sont pas refaits ici.
+
+## Complément F52 — `src/modules/planspiel1215/lesen/liste.js`
+
+Le fichier n'existe pas sur la pose m. Il arrive avec le lot P (`reprise/p-liste-1218`) et se trouve dans `origin/reprise/pose-1218-n-essai` @ `fb80c7f245`. Je l'ai audité avec la même méthode (monde piégé, compte MA, profil hors bureau sans `selbst`). Le banc est sur `reprise/c2-sicht-ma-planspiel-1219`, dans `src/__tests__/c2-sicht-ma/sicht-ma-planspiel.test.js`. Détail dans `SICHT-MA-PLANSPIEL.md`.
+
+| # | Lecteur · fichier:ligne | Ce qui fuit | Gravité | Banc | Correctif PROPOSÉ (compte 1) |
+|---|---|---|---|---|---|
+| L1a | `lesen/liste.js:225` (`lesenListe`, aucune garde de profil), `:87-99` (`ablaufKw`) | L'Ablauf « Krankmeldung bestätigen » montre au compte MA « KW 51: 1 offene Frist · 1 läuft » : le motif et un compteur d'équipe. | haute (latente) | `attendu L1a liste.js` | Hors bureau : aucun compteur de dossiers ; pour un Ablauf d'absence, `nicht gelesen` (expression de `zentrale.js`). |
+| L1b | `lesen/liste.js:114-130`, `:238` | Toutes les Baustellen de la firme sortent, avec leurs Schichten et leurs Std., y compris celles où le MA ne travaille pas. | moyenne (latente) | `attendu L1b liste.js` | Pour le MA : seulement ses Baustellen, par id (le nom seul confond les homonymes, même famille que B4). |
+
+Ce qui est sain, prouvé par le cas « sain liste.js » : aucun nom d'un autre ne sort. Un profil hors bureau sans `selbst` ne reçoit aucun nom, et le MA ne reçoit que « Du ». Il n'y a ni ville ni montant.
+
+Version rouge (`C2_ROUGE=1`) : L1a et L1b tombent, en UTC et à Berlin.
