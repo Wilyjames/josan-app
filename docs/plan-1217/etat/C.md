@@ -99,10 +99,15 @@ UTC 3/4 sur 9896431c89 : fichiers 2790, tests 25540 passed / 22 failed / 54 skip
    ROUGE src/__tests__/w4/k3-dokumente-vorversionen-pglite.test.js
    ROUGE src/lib/zwilling/__tests__/a16c-ausfuehren-marken-1204-pglite.test.js
    ROUGE src/modules/tagesbericht/__tests__/hotfix-profil-1213-transversal-pglite.test.js
-progress : 2026-12-18T18:52:31Z debut UTC 4/4
+progress : 2026-12-18T21:10:23Z ARRÊT sur ordre de la coordination (pose k déjà testée)
 ```
 - Tri des rouges, tranche par tranche : docs/plan-1217/C24.md (UTC 2/4 trié : paquet c2787676a4 ; UTC 1/4 trié : 4 paquets de correction cc48dba94b, 1b3b83ca8f, 826b75b967, 5aedae09e2 ; NOUVELLE migration 20261218100000 écrite ; restent 3 bancs de B).
 - Les tranches 2–4 tournent sur l'arbre de travail : elles voient déjà ces corrections.
+- UTC 3/4 (25 540 / 22 rouges, 16 fichiers) : rouges confirmés sur k corrigés sur reprise/c24-rouges3-1218 @2df5213e3c (depuis pose-k) — PRÊT envoyé 20:55Z. Rapport docs/plan-1217/C24-rouges3.md (sur cette branche). UTC+Berlin verts : modell 8/8, k3 28/28, dok-archiv 5/5, work_mem 3/3, m02 2/2, a16c 4/4, jumeau 5/5+5/5, hotfix-profil 22/22+21/21, p016 2/2+3/3, liens 11/11, liens-format 10/10, deckung 21/21, bilan 11/11, audit-knopf 3/3, v10.loi 8/8, rollen-inventar 13/13, 21 bancs d'écrans 21/21, verw-c 1/1 (dist factice) ; build 142/400, 0 hôte. Restent à B : d5-abdeckung, d1-dissection, d5bis, d2-alt-zuordnung, katalog-banc.
+- La tranche UTC 4/4 lancée à 18:52 s'est arrêtée sans fin de journal : relancée à ~20:56Z (run.sh), puis Berlin 1→4.
+
+- 21:15Z : suite complète LOT 24 ARRÊTÉE sur ordre de la coordination (pose k déjà en prod et testée ; « ne rien retester »). rouges3 intégré à la pose l.
+- PRÉSENT : lot SPRACHE (UI allemande) — branche reprise/c-sprache-1218 depuis pose-1217-l f86c91a069 (worktree scratchpad/wt-sprache) : (1) scripts/sprache-1218/francais-sichtbar.mjs, (2) correction des textes sources, (3) catalogue des Abläufe → B (session_016ocQJZoDkm3LW5tC9Qteu2), (4) banc anti-retour.
 
 ## FUTUR — dans l'ordre
 1. Laisser finir UTC 1–4 puis Berlin 1–4 (si la session meurt : relancer run.sh ci-dessus sur la tête de la branche ; les tranches consignées ici ne sont PAS à refaire).
@@ -111,4 +116,4 @@ progress : 2026-12-18T18:52:31Z debut UTC 4/4
 4. « C LOT 24 PRÊT reprise/c24-garde-f-1217 <sha> » à session_016ocQJatBBaZirdExaWcnyL : UTC, Berlin, build, tableau des rouges restants.
 5. C26 LIVRÉ (b3d060a6f5, message envoyé). Ne pas coder les trous sans accord de la coordination.
 
-_Mis à jour : 2026-12-18T19:26:30Z UTC — 20:26 Berlin_
+_Mis à jour : 2026-12-18T21:29:56Z UTC — 22:29 Berlin_

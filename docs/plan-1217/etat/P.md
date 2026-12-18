@@ -1,3 +1,44 @@
+# LOT E1-393 → AUDIT §09/§10 — PRÊT 67287c9a67 (18.12.2026, ~21:40 UTC)
+
+Branche reprise/p-audit-09-10-1218 (depuis b88110eda9). E1-393 couvert par le rejeu V1 (prod) ; audit
+docs/plan-1217/audit/AUDIT-09-10.md (§9, §10.1, 10.3, 10.6, 10.7 ; lots proposés P-A à P-F) ; corrigé sous
+concept:v2_audit_zwilling_1218 (AUS) : 9.3 trois plans côte à côte, Büro « Gelesen um » + « Erneut lesen », doc 10.6.
+Bancs UTC + Berlin verts (audit 14/14, Chromium 4/4, voisins) ; build factice 143, 0 hôte. FUTUR : lot choisi par COORD.
+
+---
+
+# LOT Büro / Strategie (18.12.2026, nuit) — enlever les « nicht angeschlossen »
+
+Branche : reprise/p-buero-strategie-1218 (depuis reprise/p-lotd-suite-1218) ; dernier push d07f096c67.
+## PASSÉ
+- B1 : migration 20261218510000_v2_buero_offen (zwilling_buero_offen_lesen : STABLE, bureau seul, sans paie, clé concept:v2_zwilling_echt_1218)
+  + inverse + NACH (vertretung-pglite) + ETAT-CIBLE ; banc pglite 5/5.
+- B2 : Büro « Wer fehlt? » → fällig / übernommen / Kapazität offen / ohne Empfänger + 1re échéance (BueroEcht.jsx, seule lecture serveur).
+- B3 : Strategie 30/90 sur le plan réel chargé (appStand → realZustand → strategieVergleich), options saisies, semaines manquantes dites.
+- Bancs UTC+Berlin : echt 16/16, Chromium echt 4/4, d2 21/21, suite 14/14, Chromium d2/suite 4/4, pglite 5/5, vertretung 24/24, g6 10/10, keine-paie 199/199.
+  Build 143, 0 hôte. design.klassen : mes classes v2z ajoutées (ligne existante) ; reste rouge ANTÉRIEUR (ergebnis V2, MaNameFeld). t12 : rouge ANTÉRIEUR (v2_ueberwachung_1218 absente d'ETAT-CIBLE).
+## PRÉSENT
+- PRÊT rendu.
+## FUTUR
+- Nom de clé du lot D suite (v2_zwilling_suite_1218 vs v2_szenarien_ziel_1218) : attente de la décision COORD.
+
+---
+
+# LOT D suite (18.12.2026, soir) — scénarios et Steuerung sur les 4 modes
+
+Branche : reprise/p-lotd-suite-1218 = pose l (c1199a796e) + fusion D-2 ; dernier push c127ffc2ef.
+## PASSÉ
+- État des lieux envoyé (16:40 et Belastungsprobe : déjà là chez TERRAIN, non touchés).
+- Ajouté sous la clé concept:v2_zwilling_suite_1218 (AUS = D-2 à l'octet, prouvé par le banc) : Belastungsprobe et 16:40 dans l'entrée unique ;
+  Ziel suchen calculé (zielSuche, exercice ch. 09 : 320 / 465 (+145) / 545 €, plafond de mandat) ; Ergebniskontrolle ouvre V2ErgebnisTor.
+- Bancs UTC+Berlin : d2 21/21, suite 14/14, Chromium d2 4/4 et suite 4/4, lesen-pur 4/4. Build 143, 0 hôte.
+## PRÉSENT
+- PRÊT rendu.
+## FUTUR
+- Büro (titulaires et étapes ouvertes lus côté serveur) et Strategie 30/90 (plan de 4 semaines réel) : à brancher quand ces lectures existent.
+
+---
+
 # LOT D-2 (18.12.2026, ~18:45 UTC) — Digitaler Zwilling 4 modes, Szenarien, Steuerung
 
 Branche : reprise/p-lotd-1218, depuis origin/reprise/pose-1217-k (ff5f0ed15b). Dernier push : edb31fab22.
