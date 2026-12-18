@@ -23,7 +23,7 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 15 | reprise/planspiel2-kw-leser-1218 | ddaa7e6a87 | PLANSPIEL-2 | 6 lecteurs KW |
 | 16 | reprise/planspiel2-f43-1218 | 596332e33f | PLANSPIEL-2 | contenu dans 17 (ne pas fusionner seul) |
 | 17 | reprise/planspiel3-f43-1218 | e862459bef | PLANSPIEL-3 | garde commune _innen.js |
-| 18 | reprise/planspiel3-abdeckung-1218 | b89a76fbd4 | PLANSPIEL-3 | contient 15 (KW) + 16/17 (f43) |
+| 18 | reprise/planspiel3-abdeckung-1218 | 385b40850d | PLANSPIEL-3 | contient 15 (KW) + 16/17 (f43) ; ort.kanal ouvre Signale |
 | 19 | reprise/p-liste-1218 | 3637b76e14 | P | liste suit KW + couche |
 | 20 | reprise/v2-mz-lotc-1218 | 48b34b50f5 | MZ | |
 | 21 | reprise/v2-mz-audit104-1218 | 6d32d6b8d7 | MZ | |
