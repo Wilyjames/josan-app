@@ -103,6 +103,15 @@ for (const r of zeilen) { const k = r.e.startsWith("ROUGE") ? "rouge" : r.e; dec
 const dateienGesamt = [...new Set(zeilen.flatMap((r) => r.dateien))].sort();
 const dateiZeilen = ZONEN.map(([k]) => { let ok = 0, n = 0; for (const [, l] of ergebnisse[k]) { n += l.length; ok += l.filter((x) => x.status === "passed").length; } return `${k} : ${ergebnisse[k].size} fichiers, ${ok}/${n} tests verts`; });
 const rote = zeilen.filter((r) => r.e !== "vert");
+const FRAGEN = "src/modules/v2/personal/__tests__/fragen.test.js";
+const tranche = [];
+for (const [k] of ZONEN) for (const a of ergebnisse[k].get(FRAGEN) || []) {
+  if (!a.kette.some((t) => t.includes("17.2"))) continue;
+  const titel = a.kette.join(" › ");
+  let t = tranche.find((x) => x.titel === titel);
+  if (!t) tranche.push(t = { titel, UTC: "non joué", Berlin: "non joué" });
+  t[k] = a.status === "passed" ? "vert" : `**${a.status}**`;
+}
 
 const md = `# V2 · Recette R01–R60 (concept ch. 18, §3.3, §3.4)
 
@@ -129,6 +138,14 @@ ${zeilen.filter((r) => /^[EH]/.test(r.fall.id)).map(zeile).join("\n")}
 
 ${KOPF}
 ${zeilen.filter((r) => /^R/.test(r.fall.id)).map(zeile).join("\n")}
+
+## Première tranche (§17.2) — moteur de la question « deux chantiers, un agent »
+
+| Test (personal/…/fragen.test.js) | UTC | Berlin |
+|---|---|---|
+${tranche.map((t) => `| ${t.titel} | ${t.UTC} | ${t.Berlin} |`).join("\n") || "| (aucun test trouvé) | — | — |"}
+
+Réserve : étapes 5 (affichage sur Lage, planning, comparateur) et 7 (personne ne reçoit de message) relèvent des écrans V2 (§10), à rejouer à leur livraison.
 
 ## Preuves par livraison (§18.5)
 
