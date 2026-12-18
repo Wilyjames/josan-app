@@ -39706,7 +39706,7 @@
      ],
      "gesteId": "notifications.mitarbeiterEntferntGlocken",
      "geste": "src/modules/verwaltung/repository.js:1254",
-     "schirm": "src/modules/stammdaten/StammdatenSchirm.jsx:456",
+     "schirm": "src/modules/stammdaten/StammdatenSchirm.jsx:457",
      "rechtZeile": "src/lib/roles.js:1748",
      "ausloeser": {
       "art": "ereignis"
