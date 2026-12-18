@@ -14,3 +14,11 @@
   sicht-1218, montages-c2, chiffres-einsatz) et design.klassen (liste P, compte 1).
 - Hors c2, à signaler : `pose-1218-m @99486d59bc` (hotfix iOS, lookbehind) n'est pas dans n.
 - Aucun fichier de paie ouvert, aucun fichier de la pose n modifié, rien fusionné sur origin.
+
+## Mise à jour 00:50 UTC
+- La pose n a avancé à `de296ca9b4` (pose m tête + hotfix iOS inclus) ; aucune branche c2 du delta n'y est entrée.
+- `c2-integration` @ `3fe2e0148c` contient maintenant relecture-c2-ecrans, -ba1 et 403-c2 ; `c2-rouges-base` @ `f7855771c0` règle pilot-173-174.
+- Nouvel ordre : ① c2-integration `3fe2e0148c` · ② c2-rouges-base `f7855771c0` · ③ c2-recette-an `a256184cca` · ④ c2-pilot-p3 `cc7e048099` ·
+  ⑤ c2-168-appelant `9b3f90e410` · ⑥ c2-kontinuitaet-experte `552a36ae5a` · ⑦ c2-zugang-c1 `0e97524152`.
+- Sur `de296ca9b4` : keine-paie 327/327 UTC + Berlin ; graphe 0 fautive ; build 160 assets, 0 hôte réel ; plus aucun lookbehind dans src.
+- Restes c2 ouverts : t12 (ETAT-CIBLE chat_ereignis_1219), sicht-1218 (reel.js), montages-c2 (V2LageVoll), chiffres-einsatz (styles.js).

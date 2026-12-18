@@ -13,6 +13,34 @@ toutes les fusions de ce document sont simulées (`git merge-tree`, worktrees je
 
 ---
 
+## ⚠ MISE À JOUR 00:50 UTC — À SUIVRE EN PRIORITÉ (remplace l'ordre du § 3)
+
+Pendant le contrôle, trois têtes ont bougé :
+- pose n à blanc : `58cd803f58` → **`de296ca9b4`** (22 fusions du compte 1, dont la tête de pose m `d25b2dccd9` avec le hotfix iOS : 0 lookbehind dans src, la remarque du § 4 est levée) ;
+  **aucune** des branches c2 du § 3 n'y est entrée ;
+- `c2-integration` : `e6ac2b4ef4` → **`3fe2e0148c`** : contient en plus relecture-c2-ecrans `cb443739d7`, -ba1 `80dcd56a6f`, 403-c2 `724161ea8f`,
+  zyklus-pur (I32, architektur-16-1-2 et events-factures verts) et relecture-sql-c2 (I35) ;
+- `c2-rouges-base` : `8ee063b7cc` → **`f7855771c0`** : contient integ `e6ac2b4ef4` + les 4 fiches rangées dans le plan pilote (reste n°2 du § 4b réglé).
+
+Contrôles refaits sur `de296ca9b4` : keine-paie **327/327** UTC et Berlin (grep vide) ; graphe paie 110 chaînes, **0 fautive** ;
+integ `3fe2e0148c` et rouges-base `f7855771c0` contre n : 0 fautive ; build factice **160 assets, 0 hôte réel**.
+
+**Ordre à suivre (7 fusions au lieu de 10)** — merge-tree chaîné sur `de296ca9b4` :
+
+| # | branche @ tête | conflits prévus | résolution |
+|---|---|---|---|
+| ① | `reprise/c2-integration-1219` @ **`3fe2e0148c`** (⊃ ancien ①, ④, ⑤, ⑦) | `ETAT-CIBLE.json`, `concept-v2-pilot-1218.md`, `concept-v2-audit-10-4-1219.md`, `design.klassen-existieren.test.js`, `vertretung-pglite.test.js` (NACH), `V2Krise.jsx` l.14, `V2Vergleich.jsx` l.14, générés | comme § 3 ① ; fiche audit-10-4 : version integ (suite I28) |
+| ② | `reprise/c2-rouges-base-1219` @ **`f7855771c0`** | `Teile.jsx`, `V2LageVoll.jsx` (ligne d'imports : union), **`propagation/zyklus.js`** (même correctif fait deux fois : garder la version de ① zyklus-pur, plus récente), `zeit.test.js`, générés | union des imports ; zyklus.js = ① ; générés : scripts |
+| ③ | `reprise/c2-recette-an-1219` @ `a256184cca` | `zeit.test.js` l.315 | ligne `useC2Quellen.js` de ② (`ansicht/kanal/chatHost.js`), reste de ③ |
+| ④ | `reprise/c2-pilot-p3-1219` @ `cc7e048099` | `pilotbranche/PilotBranche.jsx` (avec B-P1 de relecture-c2-ecrans), fichenIndex | union : jour de l'écran + verdict P3 |
+| ⑤ | `reprise/c2-168-appelant-1219` @ `9b3f90e410` | fichenIndex | script |
+| ⑥ | `reprise/c2-kontinuitaet-experte-1219` @ `552a36ae5a` | `zwilling/BueroEcht.jsx`, `zwilling/V2Zwilling.jsx`, fichenIndex | union : garde 403 + retour par l'adresse |
+| ⑦ | `reprise/c2-zugang-c1-1219` @ `0e97524152` | `Teile.jsx`, `V2LageVoll.jsx`, `_c2-maquette-gemeinsam.js`, générés | union des imports ; générés : scripts |
+
+Les bancs du § 4 ont été mesurés sur `58cd803f58` et les anciennes têtes : ils restent valables pour ce qui manque (rien du delta c2 n'est entré),
+sauf pilot-173-174 (réglé par `f7855771c0`) et architektur-16-1-2 (réglé aussi par zyklus-pur dans ①). Restes c2 ouverts : t12, sicht-1218 (reel.js),
+montages-c2 (V2LageVoll), chiffres-einsatz (styles.js) — § 4b n°1, 3, 4, 5.
+
 ## 0. En une phrase
 
 La pose n n'a pris le compte 2 que jusqu'à `c2-montages @0b08af51ce` + `c2-relecture @9e4af07e67`.
