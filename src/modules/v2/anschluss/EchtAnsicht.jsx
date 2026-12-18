@@ -65,8 +65,15 @@ export function EchtWochenplan() {
         {z && z.verdikt ? (
           <VerdiktBlock v={z.verdikt} titel={`${z.baustelle} · ${z.zeit}`}>
             <p className="v2e-leise">{tt("Dieselbe Kennung wie in der Lage")}: <span className="v2e-id">{z.verdikt.kurz}</span></p>
+            {z.verdikt.v1 ? <p className="v2e-leise" data-v2-v1="">{tt(z.verdikt.v1)}</p> : null}
           </VerdiktBlock>
         ) : d.zeilen.length && !d.verweigert ? <p className="v2e-leise">{tt("Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.")}</p> : null}
+        {d.buero && d.buero.verdikte && d.buero.verdikte.length ? (
+          <details data-v2-buero="">
+            <summary>{tt("Büro · Funktion je Tag")}</summary>
+            <div className="v2e-stapel">{d.buero.verdikte.map((v) => <p key={v.id} className="v2e-leise" data-zustand={v.zustand}>{v.tag} · {tt(v.team)}: {tt(v.zeile)}</p>)}</div>
+          </details>
+        ) : d.buero && d.buero.text ? <p className="v2e-leise" data-v2-buero="">{tt(d.buero.text)}</p> : null}
       </div>
     </section>
   );

@@ -166,11 +166,13 @@ export function echterPlan(stand, opt = {}) {
     v1: l.v1.text, buero: bueroAnzeige(l) };
 }
 
+/** « Di 15.12. » pour un jour ISO. */
+const tagText = (iso) => { const [y, m, d] = String(iso).split("-"); return y && m && d ? `${WT[new Date(Date.UTC(Number(y), Number(m) - 1, Number(d))).getUTCDay()]} ${d}.${m}.` : String(iso || ""); };
 /** LOT 4f : le Büro de la semaine (fonction × jour), séparé des Schichten. */
 export function bueroAnzeige(l) {
   if (!l.buero.gelesen) return { gelesen: false, text: `Büro: ${l.buero.grund}`, verdikte: [] };
   return { gelesen: true, text: null, verdikte: l.buero.verdikte.map((v) => ({ id: v.id, kurz: kurzId(v.id), domaene: "buero", zustand: v.zustand, baustelle: v.funktion,
-    engagementId: v.engagementId, segment: { ...v.segment }, tag: v.datum, team: `Büro · ${v.funktion}`, gruende: v.gruende.map((g) => g.text),
+    engagementId: v.engagementId, segment: { ...v.segment }, tag: tagText(v.datum), datum: v.datum, team: `Büro · ${v.funktion}`, gruende: v.gruende.map((g) => g.text),
     fehlend: v.fehlend.map((f) => `${f.anzahl} × ${f.funktion}`), quellen: { ...v.quellen }, zeile: zustandZeile(v) })) };
 }
 

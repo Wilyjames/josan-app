@@ -17,6 +17,9 @@ import { appStandTeilMelden, appStandMelden, appStand, _appStandLeeren } from ".
 import { personalPruefen } from "../../personal/motor.js";
 import { wochePruefen } from "../../../einsatzsteuerung/wochePruefen.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+import { createElement as h } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { EchtWochenplan } from "../EchtAnsicht.jsx";
 
 const H = "2026-12-16";
 const opt = { heute: H };
@@ -83,8 +86,9 @@ describe("② chaque domaine, seulement là où l'app a enregistré un besoin", 
     const S = echtStand({ vertretungsplan: PLAN_BUERO });
     const b = echterPlan(S, opt).buero;
     expect(b.gelesen).toBe(true);
-    expect(b.verdikte.map((v) => [v.tag, v.zustand])).toEqual([["2026-12-14", "bereit"], ["2026-12-15", "nicht_moeglich"], ...["16", "17", "18", "19", "20"].map((d) => [`2026-12-${d}`, "zu_bestaetigen"])]);
-    expect(echteKrise(S, opt).ereignisse).toContainEqual({ art: "fehlt", text: "Büro · Disposition · 2026-12-15: niemand hält die Funktion", domaene: "buero" });
+    expect(b.verdikte.map((v) => [v.datum, v.zustand])).toEqual([["2026-12-14", "bereit"], ["2026-12-15", "nicht_moeglich"], ...["16", "17", "18", "19", "20"].map((d) => [`2026-12-${d}`, "zu_bestaetigen"])]);
+    expect(b.verdikte.map((v) => v.tag)).toEqual(["Mo 14.12.", "Di 15.12.", "Mi 16.12.", "Do 17.12.", "Fr 18.12.", "Sa 19.12.", "So 20.12."]);
+    expect(echteKrise(S, opt).ereignisse).toContainEqual({ art: "fehlt", text: "Büro · Disposition · Di 15.12.: niemand hält die Funktion", domaene: "buero" });
     expect(echterPlan(echtStand(), opt).buero).toEqual({ gelesen: false, text: "Büro: Vertretungsplan nicht gelesen", verdikte: [] });
   });
   it("tout lu et tout enregistré : la phrase « nicht geprüft » d'une Schicht disparaît", () => {
@@ -193,5 +197,26 @@ describe("⑥ le relais et la porte des outils", () => {
       const d = reinheit(resolve(__dirname, "..", f)).dateien;
       expect(d.filter((x) => /lohn|woche\.js$|vertretungQuelle|fuhrpark\/logic|material\/logic|einsatzsteuerung|supabase/.test(x))).toEqual([]);
     }
+  });
+});
+
+describe("⑦ à l'écran (clé AN)", () => {
+  it("Wochenplan : la bande dit ce qui n'est pas jugé et la réponse V1 ; le Büro pour la Verwaltung, pas pour l'Einsatzleiter", () => {
+    schalterLeserSetzen(() => ({ "concept:v2_echte_daten_1217": "an" }));
+    _appStandLeeren();
+    v2WerkzeugeSetzen(WERKZEUGE);
+    appStandMelden(echtStand(), { an: () => true });
+    appStandTeilMelden({ vertretungsplan: PLAN_BUERO, material: MATERIAL }, { an: () => true });
+    alsProfil("verwaltung");
+    let html = renderToStaticMarkup(h(EchtWochenplan, null));
+    expect(html).toContain("data-v2-nicht-geprueft");
+    expect(html).toContain("Fahrzeug: 0 von 5 Schichten geprüft (Fahrzeuge nicht gelesen)");
+    expect(html).toContain("V1 (Machbarkeit): nicht gelesen");
+    expect(html).toContain("Büro · Funktion je Tag");
+    expect(html).toContain("Di 15.12. · Büro · Disposition");
+    alsProfil("einsatzleiter");
+    html = renderToStaticMarkup(h(EchtWochenplan, null));
+    expect(html).not.toContain("Büro · Disposition");
+    expect(html).not.toContain("Büro · Funktion je Tag");
   });
 });
