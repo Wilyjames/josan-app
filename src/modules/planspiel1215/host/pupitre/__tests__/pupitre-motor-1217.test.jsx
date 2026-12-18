@@ -121,13 +121,25 @@ describe("④ Netz-Motor", () => {
     expect(e.werte).toEqual({ testmodus: false, stufe_max: 3 });
     const m = Object.fromEntries(st.signale.map((s) => [s.key, s.max]));
     for (const [k, v] of Object.entries(e.stufen)) expect(v).toBe(m[k]);
-    expect(e.stufen["signal|lohn_lauf|alle"] ?? 0).toBe(0);
+    expect("signal|lohn_lauf|alle" in e.stufen).toBe(false);
+    expect(entwurfSetzen({ werte: {}, stufen: {} }, st, "signal|lohn_lauf|alle", 0).stufen).toEqual({});
     const a = entwurfAuswerten(VERLAUF, e);
     expect(a.p_stufen.every((p) => p.stufe <= 3)).toBe(true);
     const z = entwurfZeilen(VERLAUF, e, st);
     expect(z).toContain("Testmodus aus: der Motor handelt wirklich");
     expect(z).toContain("Höchste erlaubte Stufe: 3");
     expect(entwurfZeilen(VERLAUF, { werte: {}, stufen: {} }, st)).toEqual([]);
+  });
+});
+
+describe("④bis Probe : la simulation du geste « netz » sur une lecture complète", () => {
+  it("avec stichtag : Probe ok, rien d'écrit ; sans stichtag la Probe lève (l'écran l'attrape)", async () => {
+    const netzGeste = await import("../../../gesten/netzSteuerung.js");
+    const st = netzStand(VERLAUF);
+    const e = netzMaximumEntwurf(st);
+    const p = netzGeste.probe({ entwurf: e, grund: "Chefin" }, { verlauf: { ...VERLAUF, stichtag: "2026-12-18" } });
+    expect(p.ok).toBe(true); expect(p.geschrieben).toBe(false);
+    expect(() => netzGeste.probe({ entwurf: e, grund: "Chefin" }, { verlauf: VERLAUF })).toThrow();
   });
 });
 

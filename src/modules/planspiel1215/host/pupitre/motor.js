@@ -91,7 +91,8 @@ export function entwurfSetzen(entwurf, stand, was, wert) {
   if (was === "stufe_max") return Number.isInteger(wert) && wert >= 0 && wert <= NETZ_MAX ? { ...e, werte: { ...e.werte, stufe_max: wert } } : e;
   if (was === "einspruch_stunden") return Number.isInteger(wert) && wert >= EINSPRUCH_MIN && wert <= EINSPRUCH_MAX ? { ...e, werte: { ...e.werte, einspruch_stunden: wert } } : e;
   const s = stand && stand.signale.find((x) => x.key === was);
-  if (!s || !Number.isInteger(wert) || wert < 0 || wert > s.max) return e;
+  // garde-fou 0 (Lohn, ou Schutz réglé à 0) : jamais réglé ici
+  if (!s || s.max < 1 || !Number.isInteger(wert) || wert < 0 || wert > s.max) return e;
   return { ...e, stufen: { ...e.stufen, [was]: wert } };
 }
 
@@ -101,7 +102,7 @@ export function netzMaximumEntwurf(stand) {
   if (!stand || !stand.gelesen) return e;
   if (stand.testmodus !== false) e = entwurfSetzen(e, stand, "testmodus", false);
   if (stand.stufeMax !== NETZ_MAX) e = entwurfSetzen(e, stand, "stufe_max", NETZ_MAX);
-  for (const s of stand.signale) if (s.stufe == null || s.stufe < s.max) e = entwurfSetzen(e, stand, s.key, s.max);
+  for (const s of stand.signale) if (s.max > 0 && (s.stufe == null || s.stufe < s.max)) e = entwurfSetzen(e, stand, s.key, s.max);
   return e;
 }
 

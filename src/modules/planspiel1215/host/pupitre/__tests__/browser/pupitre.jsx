@@ -32,14 +32,24 @@ const auftraege = ids.slice(0, 6).map((id, i) => ({ ablauf: id, status: ["wartet
 const REGELN = q.get("regeln") === "1";
 const autopilot = { plan: 2, verw: 3, res: 2 };
 const BEREICH_ZU = { ablaeufe: "netz", planung: "plan", terrain: "terrain", leistung: "ln", ressourcen: "res", konformitaet: "verw", kommunikation: "komm" };
-const lesenJetzt = () => pupitreLesen({ gen: GEN, karte: motor, ablaufStufen: { stufen, darf: PROFIL === "chefin" }, autopilot, auftraege, netzVerlauf: { stufen: [] }, namen: DROLE_LABEL });
+// ?motor=1 : P3 ; la Netz-Steuerung et les portes du moteur INVENTÉES (en mémoire)
+const MOTOR = q.get("motor") === "1";
+const netz = { stichtag: "2026-12-18", version: 3, einstellungen: { version: 3, werte: { testmodus: true, stufe_max: 2, einspruch_stunden: 24 } },
+  stufen: [{ art: "signal", element: "krank_gemeldet", aktion: "alle", stufe: 1 }],
+  schutz: { "signal:krank_gemeldet": null, "signal:baustelle_neu": null, "signal:rechnung_offen": "geld", "signal:urlaub_beantragt": null, "signal:lohn_lauf": "paie" } };
+const lesenJetzt = () => ({ ...pupitreLesen({ gen: GEN, karte: motor, ablaufStufen: { stufen, darf: PROFIL === "chefin" }, autopilot, auftraege, netzVerlauf: netz, namen: DROLE_LABEL }), netzVerlauf: netz });
 const daten = lesenJetzt();
 const porten = {
   ablauf: async ({ ablauf, stufe }) => { const vorher = stufen[ablauf] && stufen[ablauf].quelle === "eigen" ? stufen[ablauf].stufe : null; stufen[ablauf] = { stufe, quelle: "eigen" }; return { ablauf, stufe, vorher, quelle: "eigen" }; },
   bereich: async ({ bereich, stufe }) => { autopilot[BEREICH_ZU[bereich]] = stufe; return { ok: true }; },
 };
-window.PULT_BANK = { stufen, autopilot };
-const PultMitDaten = ({ profil }) => <Pupitre start={daten} profil={profil} {...(REGELN ? { regelnAn: () => true, porten, lesen: async () => lesenJetzt() } : {})} />;
+const motorPorten = {
+  kette: async ({ kette, stufe }) => { for (const id of Object.keys(GEN.ablaeufe)) if (GEN.ablaeufe[id].k === kette && !GEN.ablaeufe[id].p && !(stufen[id] && stufen[id].quelle === "eigen")) stufen[id] = { stufe, quelle: "kette" }; return { kette, stufe }; },
+  netzJa: async ({ entwurf }) => { Object.assign(netz.einstellungen.werte, entwurf.werte); for (const [k, v] of Object.entries(entwurf.stufen)) { const [art, element, aktion] = k.split("|"); const z = netz.stufen.find((x) => x.art === art && x.element === element); if (z) z.stufe = v; else netz.stufen.push({ art, element, aktion, stufe: v }); } netz.einstellungen.version += 1; return { version: netz.einstellungen.version }; },
+  netzZurueck: async () => ({ version: netz.einstellungen.version + 1 }),
+};
+window.PULT_BANK = { stufen, autopilot, netz };
+const PultMitDaten = ({ profil }) => <Pupitre start={daten} profil={profil} {...(REGELN || MOTOR ? { lesen: async () => lesenJetzt() } : {})} {...(REGELN ? { regelnAn: () => true, porten } : {})} {...(MOTOR ? { motorAn: () => true, motorPorten } : {})} />;
 const Gestern = () => <section className="tb-modul tb-mz" data-anker="mein-zwilling"><h2>Mein digitaler Zwilling</h2></section>;
 const laden = async () => ({ soll: { soll: [], darf_regeln: true }, regler: { fristen: [], matrix: [], darf_regeln: true }, selbst: { global: 2, bereiche: [], darf: true }, meinZwilling: { schritte: [] } });
 const Tor = mitPlanspiel(Gestern, { akteur: () => ({ name: "Person A", drole: PROFIL }), laden, pult: PultMitDaten });

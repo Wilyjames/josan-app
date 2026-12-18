@@ -71,7 +71,7 @@ export default function MotorPult({ pult, profil, porten = null, neuLesen }) {
 
   const simulieren = () => {
     setMeldung(null);
-    const p = netzGeste.probe({ entwurf, grund }, { verlauf });
+    let p; try { p = netzGeste.probe({ entwurf, grund }, { verlauf }); } catch { p = { ok: false, nein: "Probe gerade nicht möglich: die Netz-Steuerung ist unvollständig gelesen." }; }
     setProbe(p.ok ? { ...p, entwurf } : null);
     if (!p.ok) setMeldung({ ton: "fehler", text: tt(p.nein || "Keine Änderung im Entwurf.") });
   };
@@ -129,9 +129,11 @@ export default function MotorPult({ pult, profil, porten = null, neuLesen }) {
             {stand.signale.slice(0, zeigen).map((s) => (
               <li key={s.key} className="pp-zeile">
                 <div className="pp-kopf"><b>{s.titel}</b><span className="pp-hinweis">{s.stufe == null ? tt("Standard") : `${tt("Stufe")} ${s.stufe}`}{s.schutzText ? ` · ${tt(s.schutzText)}` : ""}</span></div>
-                <div className="pp-stufen" role="group" aria-label={`${tt("Stufe")}: ${s.titel}`}>
-                  {Array.from({ length: s.max + 1 }, (_, n) => knopf(imEntwurf(s.key, s.stufe) === n, String(n), () => setzen(s.key, n), tt(NETZ_STUFE_TEXT[n])))}
-                </div>
+                {s.max < 1 ? <p className="pp-hinweis">{tt("Wird hier nicht eingestellt (Schutz).")}</p> : (
+                  <div className="pp-stufen" role="group" aria-label={`${tt("Stufe")}: ${s.titel}`}>
+                    {Array.from({ length: s.max + 1 }, (_, n) => knopf(imEntwurf(s.key, s.stufe) === n, String(n), () => setzen(s.key, n), tt(NETZ_STUFE_TEXT[n])))}
+                  </div>
+                )}
               </li>
             ))}
           </ul>
