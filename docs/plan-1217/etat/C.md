@@ -39,6 +39,7 @@ Règles :
 | C24a | reprise/c24-garde-f-1217 | 8456f7bac7 | merge pose-1217-h ; ETAT-CIBLE +13 gardes (prod "an") → t12 vert | — | — | non (à poser) |
 | C24b | reprise/c24-garde-f-1217 | ca34c4dcce | merge pose-1217-i ; le lecteur _katalog lit la forme de 200600 (migration non modifiée), +13 tables dans SPAETER_KLASSIERT → wache1 vert | — | — | non (à poser) |
 | C26 | reprise/c24-garde-f-1217 | b3d060a6f5 | vérification de couverture V2 : docs/plan-1217/C26-couverture-v2.md (pose-k src/modules/v2 52 fichiers 855/856 UTC et Berlin, rouge = garde zeit.test:290 périmé ; selbst 36/36, recette 210/210, registre et stadt verts) ; trous T1–T4, partiels P1–P10 | — | — | non (document) |
+| C24-PROD | reprise/c24-prod-rouges-1218 | ac6af3562b | rouges de prod sortis à part (ordre de la Chefin) sur pose-1217-k : 20261218100000 (anon sur alt_ablauf_weg_tor), EntlastenFalte police, 201400 garde ; bancs verts UTC+Berlin sauf schrift (part V2 stil.js) ; build 142/400, 0 hôte | 20261218100000 | — | non (à poser) |
 Chaque lot a sa note dans docs/plan-1217/C<n>.md (C24 : C24.md).
 
 ## PRÉSENT — C24 relancé depuis 0 (18.12, session_016ocQJXmhffccMSMvcKJwi6)
@@ -80,4 +81,4 @@ progress : 2026-12-18T15:18:40Z debut UTC 2/4
 4. « C LOT 24 PRÊT reprise/c24-garde-f-1217 <sha> » à session_016ocQJatBBaZirdExaWcnyL : UTC, Berlin, build, tableau des rouges restants.
 5. C26 LIVRÉ (b3d060a6f5, message envoyé). Ne pas coder les trous sans accord de la coordination.
 
-_Mis à jour : 2026-12-18T16:06:27Z UTC — 17:06 Berlin_
+_Mis à jour : 2026-12-18T16:19:29Z UTC — 17:19 Berlin_
