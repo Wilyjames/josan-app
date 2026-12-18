@@ -11,7 +11,7 @@
 // ------------------------------------------------------------
 import { describe, it, expect, vi, beforeAll, afterAll } from "vitest";
 import { css } from "../../../styles.js";
-import { chromiumOeffnen } from "../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+import { chromiumOeffnen, einSkript } from "../../../__tests__/mod-gemeinsam-1111/_chromium.js";
 import { mkdtempSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -86,14 +86,12 @@ async function buendeln(quelle) {
   const eingang = path.join(dir, "eingang.jsx");
   writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
   try {
-    const b = await rolldown({
+    return await einSkript((zusatz) => rolldown({   // LOT 3c : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
-      plugins: [{ name: "leer", resolveId(id, imp, o) { return /\?url$/.test(id) || urlaubVerrouDyn(id, imp, o) ? "\0leer-url" : null; }, load(id) { return id === "\0leer-url" || /\.css$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],   // M9 (01.12) : rolldown 1.1.5 refuse l'IIFE (« code-splitting build ») depuis 1e415d5a45 — urlaubMonatZu.js importe dynamiquement abschluss/repository.js, qui l'importe statiquement ; cet import (lecture du verrou sous lohn:urlaub_mois_clos_fige_1128, jamais allumée ici) est rendu vide comme les « ?url » (hier : seuls « ?url » et .css)
+      plugins: [...zusatz, { name: "leer", resolveId(id, imp, o) { return /\?url$/.test(id) || urlaubVerrouDyn(id, imp, o) ? "\0leer-url" : null; }, load(id) { return id === "\0leer-url" || /\.css$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],   // M9 (01.12) : rolldown 1.1.5 refuse l'IIFE (« code-splitting build ») depuis 1e415d5a45 — urlaubMonatZu.js importe dynamiquement abschluss/repository.js, qui l'importe statiquement ; cet import (lecture du verrou sous lohn:urlaub_mois_clos_fige_1128, jamais allumée ici) est rendu vide comme les « ?url » (hier : seuls « ?url » et .css)
       logLevel: "silent",
-    });
-    const { output } = await b.generate({ format: "iife", codeSplitting: false });
-    return output[0].code;
+    }));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 

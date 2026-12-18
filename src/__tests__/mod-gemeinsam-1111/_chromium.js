@@ -16,25 +16,64 @@ const UHR = process.env.BANC_UHR ? new Date(process.env.BANC_UHR) : null;
 if (UHR && Number.isNaN(UHR.getTime())) throw new Error(`BANC_UHR illisible : ${process.env.BANC_UHR}`);
 export const bancUhr = () => UHR;
 
-/** Assemble `quelle` (un module JS/JSX, chemins d'import depuis la racine du dépôt : "src/…") en un script autonome. */
+/** Assemble `quelle` (un module JS/JSX, chemins d'import depuis la racine du dépôt : "src/…") en un script autonome.
+ *  LOT 3c (V2-RECETTE 18.12) : rolldown 1.1.5 laisse parfois des modules importés dynamiquement dans un morceau à part
+ *  malgré `codeSplitting:false` (chaîne de src/lib/storage.js : durchfuehrung/kontrolle.js, data/broadcast.js…) et l'iife
+ *  refuse alors l'assemblage. Repli, SEULEMENT dans ce cas : les `import("…")` littéraux qui visent ces modules-là sont
+ *  rendus statiques (`Promise.resolve(espace de noms)`) le temps de l'assemblage — rien ne change dans le code de l'app,
+ *  et une scène qui s'assemblait déjà reçoit exactement le même script. Même remède que _dynStatisch.js (rouges-1202),
+ *  mais les cibles sont celles que rolldown a réellement laissées à part, pas une liste écrite à la main.
+ *  Un assemblage impossible n'est JAMAIS silencieux : le script rendu lève l'erreur dans la page (chaque test qui s'en
+ *  sert échoue, `window.__buendelFehler` la porte) et elle est écrite sur stderr. */
 export async function buendeln(quelle) {
+  try { return await zusammensetzen(quelle); } catch (e) {
+    const grund = String((e && e.message) || e).split("\n").filter(Boolean).slice(0, 3).join(" ");
+    console.error(`[buendeln] Assemblage impossible : ${grund}`);
+    return `window.__buendelFehler = ${JSON.stringify(grund)}; throw new Error(${JSON.stringify(`[buendeln] Assemblage impossible : ${grund}`)});`;
+  }
+}
+
+const DYN = /\bimport\(\s*(["'])([^"'`]+)\1\s*\)/g;
+/** Greffon de banc : les `import("littéral")` dont la cible résolue est dans `ziele` deviennent statiques. */
+export const dynStatischFuer = (ziele) => ({ name: "dyn-statisch-ziele", async transform(code, id) {
+  if (id.includes("/node_modules/") || id.startsWith("\0") || !/\.(m?js|jsx)$/.test(id) || !code.includes("import(")) return null;
+  const treffer = [...code.matchAll(DYN)];
+  const gut = (await Promise.all(treffer.map(async (m) => { const r = await this.resolve(m[2], id); return r && ziele.has(r.id) ? m : null; }))).filter(Boolean);
+  if (!gut.length) return null;
+  const kopf = []; let n = code;
+  gut.forEach((m, i) => { kopf.push(`import * as __dynStatisch${i} from ${m[1]}${m[2]}${m[1]};`); n = n.split(m[0]).join(`Promise.resolve(__dynStatisch${i})`); });
+  return { code: kopf.join("") + n };
+} });
+/**
+ * Un script iife d'UN seul morceau. `bauen(zusatzPlugins)` rend un build rolldown (appelé une fois, deux s'il le faut).
+ * Si rolldown laisse des modules à part malgré codeSplitting:false, le build est refait avec `dynStatischFuer` sur
+ * CES modules seulement. Pour les harnais de banc qui ont leur propre assemblage (mêmes options qu'avant).
+ */
+export async function einSkript(bauen) {
+  const b = await bauen([]);
+  const probe = await b.generate({ format: "esm", codeSplitting: false });
+  const extra = new Set(probe.output.filter((o) => o.type === "chunk" && !o.isEntry).flatMap((o) => o.moduleIds || []));
+  if (!extra.size) return (await b.generate({ format: "iife", codeSplitting: false })).output[0].code;
+  const b2 = await bauen([dynStatischFuer(extra)]);
+  return (await b2.generate({ format: "iife", codeSplitting: false })).output[0].code;
+}
+
+async function zusammensetzen(quelle) {
   const { rolldown } = await import("rolldown");
   const dir = mkdtempSync(path.join(process.cwd(), "node_modules", ".mod-gemeinsam-"));
   const eingang = path.join(dir, "eingang.jsx");
   writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
   try {
-    const b = await rolldown({
+    return await einSkript((zusatz) => rolldown({
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
       plugins: [{ name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
         // Les imports d'actifs Vite (`?url`, `?raw`, `?worker`, ex. le worker de pdf.js, src/lib/pdfjsLaden.js) ne se
         // chargent pas hors de Vite (UNLOADABLE_DEPENDENCY) : ils rendent un module vide, comme dans le harnais a2-ma-0607.
         // Un tel import faisait déjà échouer l'assemblage : aucune scène qui s'assemblait ne change.
-        resolveId: (src) => (/\?(url|raw|worker|inline)$/.test(src) ? "\0leer:" + src : null) }],
+        resolveId: (src) => (/\?(url|raw|worker|inline)$/.test(src) ? "\0leer:" + src : null) }, ...zusatz],
       logLevel: "silent",
-    });
-    const { output } = await b.generate({ format: "iife", codeSplitting: false });
-    return output[0].code;
+    }));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 

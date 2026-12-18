@@ -109,7 +109,7 @@ const HOSTS = alleDateien(join(R, "src"), (p) => istCode(p) && !p.startsWith(V2)
 const testErgebnis = new Map();
 for (const f of (arg("--tests", "") || "").split(",").filter(Boolean)) {
   for (const z of lies(f).split("\n")) {
-    const m = z.match(/^(\S+)\s+::\s+Tests\s+(.*)$/);
+    const m = z.match(/^(\S+)\s+::\s+(?:Test Files\s+.*?\s+)?Tests\s+(.*)$/);   // LOT 3c : « Test Files … » peut précéder
     if (m) { const k = m[1].replace(/^.*?(src\/)/, "$1"); testErgebnis.set(k, [...(testErgebnis.get(k) || []), m[2].trim()]); }
   }
 }

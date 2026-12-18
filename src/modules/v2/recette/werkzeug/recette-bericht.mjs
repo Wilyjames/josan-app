@@ -39,7 +39,7 @@ for (const [z] of ZONEN) {
       gelaufen[z].add(datei);
       const l = ergebnisse[z].get(datei) || [];
       for (const a of tr.assertionResults || []) l.push({ kette: [...(a.ancestorTitles || []), a.title], status: a.status });
-      if (!(tr.assertionResults || []).length && tr.status === "failed") ladefehler.add(datei);
+      if (tr.status === "failed" && !(tr.assertionResults || []).some((x) => x.status === "failed")) ladefehler.add(datei);   // LOT 3c : suite tombée (beforeAll), tests « skipped » → échec au chargement
       ergebnisse[z].set(datei, l);
     }
   }
