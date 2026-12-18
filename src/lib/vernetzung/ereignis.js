@@ -23,6 +23,8 @@ import { stufeHandeln, AUFTRAG_PORTEN } from "./ausfuehren.js";
 import { laufQuellen, wirkungAn } from "./lauf.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
+/** LOT 55 : les champs simples d'un objet (nombre, texte, booléen, null) — ce qu'un brouillon peut porter. */
+const einfach = (o) => (o && typeof o === "object" && !Array.isArray(o) ? Object.fromEntries(Object.entries(o).filter(([k, v]) => k !== "ereignis" && (v === null || ["number", "string", "boolean"].includes(typeof v)))) : {});
 async function rpc(name, args) {
   try {
     const { supabase } = await import("../../supabase.js");
@@ -71,7 +73,7 @@ export function folgeTun(stufe) {
  * Le signal de fin d'un Ablauf. Jamais d'exception.
  * @returns {Promise<null | { lief: false, grund: string } | { lief: true, folgen: Array<{ folge, tun, stufe }>, journal: object|null }>}
  */
-export async function ereignisMelden({ art, ref, ablauf, ausgeloestVon = null } = {}, porten = AUFTRAG_PORTEN, journal = EREIGNIS_JOURNAL) {
+export async function ereignisMelden({ art, ref, ablauf, ausgeloestVon = null, objekt = null } = {}, porten = AUFTRAG_PORTEN, journal = EREIGNIS_JOURNAL) {   // LOT 55 : `objekt` = les champs simples de l'objet qui vient de finir (la suite agit sur lui)
   if (!ereignisAn()) return null;
   const a = txt(ablauf); const r = txt(ref); const t = txt(art);
   if (!a || !r || !t) return { lief: false, grund: "eingabe" };
@@ -84,7 +86,7 @@ export async function ereignisMelden({ art, ref, ablauf, ausgeloestVon = null } 
     const g = gestenAlle().find((x) => x.ablauf === f.nach && x.schritt === f.schritt);
     if (!g) { folgen.push({ folge: f.nach, tun: "ohne_geste", stufe: null }); continue; }
     const h = await stufeHandeln({ geste: g.id, ablauf: f.nach, schritt: f.schritt, ausgeloestVon: a,
-      schluessel: `ereignis:${a}:${r}:${f.nach}`.slice(0, 300), ctx: { ereignis: { art: t, ref: r, von: a } },
+      schluessel: `ereignis:${a}:${r}:${f.nach}`.slice(0, 300), ctx: { ...einfach(objekt), ereignis: { art: t, ref: r, von: a } },
       deckel: f.kreis ? KREIS_DECKEL : null }, quellen, porten);
     folgen.push({ folge: f.nach, tun: h.lief ? (TUN[h.effekt] || h.effekt) : `nicht:${h.grund}`, stufe: h.stufe ?? null });
   }
@@ -94,5 +96,6 @@ export async function ereignisMelden({ art, ref, ablauf, ausgeloestVon = null } 
 /** Après un ordre exécuté (ausfuehren.js) : signale la fin de son Ablauf si son pas est le dernier. */
 export async function ablaufEndeMelden(auftrag, porten = AUFTRAG_PORTEN, journal = EREIGNIS_JOURNAL) {
   if (!ereignisAn() || !auftrag || !istEnde(auftrag.ablauf, auftrag.schritt)) return null;
-  return ereignisMelden({ art: "ablauf_ende", ref: `auftrag:${txt(auftrag.id)}`, ablauf: auftrag.ablauf }, porten, journal);
+  return ereignisMelden({ art: "ablauf_ende", ref: `auftrag:${txt(auftrag.id)}`, ablauf: auftrag.ablauf,
+    objekt: { ...einfach(auftrag.entwurf), ...einfach(auftrag.ergebnis) } }, porten, journal);   // LOT 55 : la suite reçoit l'objet (brouillon + résultat de l'ordre fini)
 }
