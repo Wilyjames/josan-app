@@ -6,8 +6,12 @@
 //  Entrée : la lecture déjà faite (zwilling_selbst_vorschau / netz_automatik_heute) ; ce module ne lit rien. PUR.
 // ============================================================
 
-/** Répartition de référence (AUTO-1214-INVENTAR.md:58) : sert de témoin aux bancs, jamais d'affichage en dur. */
+/** Répartition de référence, **Stand 14.12.2026** (AUTO-1214-INVENTAR.md:58) : TÉMOIN D'ARCHIVE des bancs, jamais affiché.
+ *  Depuis AUTO-MAX (20261217202000 / 202100, 17.12) le catalogue de prod a changé : l'écran lit le VRAI catalogue
+ *  (zwilling_selbst_vorschau, passé à katalogStand) ; ces chiffres ne décrivent plus la prod. */
+export const INVENTAR_STAND = "14.12.2026";
 export const INVENTAR_1214 = Object.freeze({
+  stand: INVENTAR_STAND,
   eintraege: 765, allein: 661, bleiben: 104,
   jeBereich: Object.freeze({ ablaeufe: 121, geld: 27, kommunikation: 161, konformitaet: 90, leistung: 41, planung: 42, ressourcen: 72, terrain: 58, zentral: 49 }),
   bleibenWarum: Object.freeze({ projekte: 52, eigene: 38, lohn: 14 }),

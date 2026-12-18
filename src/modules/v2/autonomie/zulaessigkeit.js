@@ -34,7 +34,10 @@ export const REGEL = Object.freeze({ VORSCHLAG: 2, NACH_JA: 3, ALLEIN: 4 });
 export const STUFE5_SCHLUESSEL = "zwilling:stufe5_1213";
 /** autopilot_bereich (migration 20261214120200:175) : domaine → bereich de la page Selbstständigkeit. */
 export const BEREICH = Object.freeze({ netz: "ablaeufe", plan: "planung", terrain: "terrain", ln: "leistung", geld: "geld", res: "ressourcen", verw: "konformitaet", komm: "kommunikation", zentral: "zentral", projekte: "projekte" });
-export const STANDARD_STUFE = Object.freeze({ projekte: 2, _sonst: 2 });   // 120200 : coalesce(…, 2) ; Projekte part de 2
+// 120200 : coalesce(…, 2). AUTO-MAX (20261217202100, décision de la Chefin du 17.12 « tout au maximum sauf la paie ») :
+// Projekte n'a plus de départ fixe à 2 — comme le serveur (zwilling_selbst_stufe_mit : ligne, sinon Bereich, sinon global,
+// sinon 2 ; plafond par ligne), Projekte suit son Bereich puis le réglage « für alle Bereiche ».
+export const STANDARD_STUFE = Object.freeze({ _sonst: 2 });
 export const EINSPRUCH_STUNDEN = 24;
 export const LOHN_SATZ = "Lohn: immer Stufe 1, menschlich";
 
@@ -68,7 +71,7 @@ export function effektiveStufe(domaene, seite, { stufe5Verfuegbar = false } = {}
   const ok = (n) => Number.isInteger(n) && n >= 1 && n <= 5;
   let wert, herkunft;
   if (ok(seite[bereich])) { wert = seite[bereich]; herkunft = `Selbstständigkeit · Bereich ${bereich}`; }
-  else if (bereich !== "projekte" && ok(seite.global)) { wert = seite.global; herkunft = "Selbstständigkeit · für alle Bereiche"; }
+  else if (ok(seite.global)) { wert = seite.global; herkunft = "Selbstständigkeit · für alle Bereiche"; }
   else { wert = STANDARD_STUFE[bereich] || STANDARD_STUFE._sonst; herkunft = "Grundeinstellung (nicht eingestellt)"; }
   let gedeckelt = false;
   if (wert === 5 && stufe5Verfuegbar !== true) { wert = 4; gedeckelt = true; }   // le niveau 5 indisponible ne se force pas

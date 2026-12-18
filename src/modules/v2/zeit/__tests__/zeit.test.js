@@ -11,7 +11,7 @@ import * as kern from "../../kern/index.js";
 import * as l0 from "../../l0/index.js";
 import { schichtSegment, segment, berlinMinuten } from "../../kern/zeit.js";
 import { postenEinmal } from "../../l0/regeln.js";
-import { reinheit } from "../../kern/__tests__/reinheit.js";
+import { reinheit } from "../../kern/__tests__/reinheit.js"; import * as autonomie from "../../autonomie/index.js";   // V2-SELBST LOT 4 : glossaire « Selbstständigkeit » → effektiveStufe
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const ZEIT = resolve(HIER, ".."), V2 = resolve(ZEIT, ".."), SRC = resolve(V2, "../.."), WURZEL = resolve(SRC, "..");
@@ -259,7 +259,7 @@ describe("§16.8 · recalculer ou demander un nouvel accord", () => {
 
 // ============================================================
 describe("§19 · glossaire = noms du kern ; arbitrages tranchés", () => {
-  const module = { "kern/zeit.js": kern, "kern/vertrag.js": kern, "kern/verdikt.js": kern, "l0/messung.js": l0, "l0/regeln.js": l0, "zeit/zahlen.js": Z, "zeit/lage.js": Z, "zeit/zeitachse.js": Z, "zeit/vertraege.js": Z };
+  const module = { "kern/zeit.js": kern, "kern/vertrag.js": kern, "kern/verdikt.js": kern, "l0/messung.js": l0, "l0/regeln.js": l0, "zeit/zahlen.js": Z, "zeit/lage.js": Z, "zeit/zeitachse.js": Z, "zeit/vertraege.js": Z, "autonomie/zulaessigkeit.js": autonomie };
   it("chaque terme pointe vers un nom de code qui existe", () => {
     for (const g of Z.GLOSSAR) {
       const [datei, name] = g.code.split("#");
