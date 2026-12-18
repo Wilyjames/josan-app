@@ -1,0 +1,144 @@
+// ============================================================
+//  C2-ZUGANG (lot F12, 19.12.2026) · ACCESSIBILITÉ de TOUS les écrans V2, dans Chromium. Les VRAIS composants,
+//  toutes les clés V2 AN sur la copie (données INVENTÉES, aucun nom réel, aucun montant de paie), 390 (téléphone) et
+//  1440 (bureau), clair et sombre. Pour chaque écran :
+//   - l'audit commun C2-MAQUETTE (_c2-maquette-gemeinsam.js) : contraste WCAG AA du texte, nom de chaque bouton,
+//     aria-label des groupes, pas de <select>, pas de px sauf 1px, pas de défilement en largeur ;
+//   - l'audit C2-ZUGANG (_c2-zugang-gemeinsam.js) : cibles ≥ 2.75rem (44 CSS-px) au téléphone, champs nommés,
+//     svg décoratifs cachés, pas de tabindex positif, références aria valides, ids uniques, un titre par zone,
+//     état des bascules annoncé ;
+//   - clavier seul : chaque élément focalisable est atteint par Tab, chacun avec un anneau de focus visible ;
+//   - aucune requête réseau, aucune erreur de page.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { BREITEN, vorbereiten, seite, pruefen, tastatur } from "./_c2-maquette-gemeinsam.js";
+import { zugangPruefen } from "./_c2-zugang-gemeinsam.js";
+
+const BUEHNE = `
+import { createElement as h } from "react";
+import { createRoot } from "react-dom/client";
+import { _readFromFuerBank } from "src/data/backendFlag.js";
+import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
+import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
+import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
+import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
+import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
+import { LageVollAnsicht } from "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
+import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "src/modules/v2/ansicht/lage/kopie.js";
+import { V2WochenplanBand } from "src/modules/v2/ansicht/V2WochenplanBand.jsx";
+import { V2Dossier } from "src/modules/v2/ansicht/V2Dossier.jsx";
+import { V2Vergleich } from "src/modules/v2/ansicht/V2Vergleich.jsx";
+import { V2Krise } from "src/modules/v2/ansicht/V2Krise.jsx";
+import { V2Selbst } from "src/modules/v2/ansicht/V2Selbst.jsx";
+import { V2Ueberwachung } from "src/modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx";
+import { V2StadtSchicht } from "src/modules/v2/ansicht/stadt/V2StadtSchicht.jsx";
+import { V2TerrainMa } from "src/modules/v2/ansicht/terrain/V2TerrainMa.jsx";
+import { V2Ergebniskontrolle } from "src/modules/v2/ansicht/ergebnis/V2Ergebniskontrolle.jsx";
+import { V2MeinZwilling } from "src/modules/v2/ansicht/mz/V2MeinZwilling.jsx";
+import { V2PilotTor } from "src/modules/v2/ansicht/pilot/pilotHost.jsx";
+const ALLE = ["chiffres_1219", "ecran_dossier_1217", "ecran_krise_1217", "ecran_lage_1217", "ecran_lage_voll_1218", "ecran_mz_1217", "ecran_nutzen_1219",
+  "ecran_selbst_1217", "ecran_stadt_1217", "ecran_tafel_1219", "ecran_terrain_1217", "ecran_vergleich_1217", "ecran_wochenplan_1217", "ergebnis_1218",
+  "inverse_1219", "krise_voll_1218", "libellen_1218", "messen_1219", "niveau4_1219", "pilot_1219", "ressourcen_1219", "selbst_faelle_1217", "warum_1218"];
+const KARTE = Object.fromEntries(ALLE.map((k) => ["concept:v2_" + k, "an"]));
+const KETTE = { glieder: [{ nr: 1, gemessen: true, wirksam: 280.5 }, { nr: 2, gemessen: true, wirksam: 280.5 }, { nr: 3, gemessen: true, wirksam: 211.5 },
+  { nr: 4, gemessen: true, geschaetzt: true, wirksam: 96 }, { nr: 5, gemessen: false }, { nr: 6, gemessen: false }, { nr: 7, gemessen: false }] };
+const EINS = [["a", "2026-12-14", 8, "A", false], ["b", "2026-12-14", 8, "B", true], ["c", "2026-12-15", 8, "A", false], ["d", "2026-12-16", 6, "B", false], ["e", "2026-12-17", 8, "A", true]]
+  .map(([sid, iso, stunden, baustelle, ok]) => ({ sid, iso, stunden, baustelle, geplant: true, stufen: { 3: ok } }));
+const SEITE = { global: 3, darf: true, vorschau: [{ stufe: 3, aktionen: 1483, allein: 2, nach_ja: 1467, bleiben: 1481 }, { stufe: 4, aktionen: 1483, allein: 1469, nach_ja: 0, bleiben: 14 }],
+  bereiche: [["planung", null], ["terrain", 4], ["leistung", null], ["ressourcen", null], ["konformitaet", null], ["kommunikation", 1], ["ablaeufe", null], ["projekte", 2], ["geld", 1]].map(([bereich, stufe]) => ({ bereich, stufe, wirksam: stufe == null ? 3 : stufe })) };
+const FAELLE = (tage) => ({ tage, von: "2026-12-18", bis: "2026-12-18", bereiche: { ablaeufe: { losgeschickt: 12, versuche: 15, beantwortet: 6, geschlossen: 4 },
+  terrain: { losgeschickt: 9, versuche: 9, beantwortet: null, geschlossen: null } } });
+const selbstBank = () => { const d = JSON.parse(JSON.stringify(SEITE));
+  return { lesen: async () => JSON.parse(JSON.stringify(d)), faelle: async (t) => FAELLE(t), heute: async () => ({ automatisch_heute: 3, alle: { terrain: 44 } }),
+    setzen: async ({ stufe, bereich }) => { const b = d.bereiche.find((x) => x.bereich === bereich); const vorher = b.stufe; b.stufe = stufe; b.wirksam = stufe == null ? d.global : stufe; return { bereich, stufe, vorher }; } }; };
+const UEB = { stand: "2026-12-18T18:00:00Z", quellen: [{ quelle: "kompass", herkunft: "kraftstoff_offen", zuletzt: "2026-12-18T17:30:00Z", offen: 2, nicht_mehr_gemeldet: 3, geschlossen: 0, ohne_grund: 0 }],
+  jobs: [{ name: "vernetzung-tick", zeitplan: "* * * * *", aktiv: true, zuletzt: "2026-12-18T17:59:00Z", status: "succeeded" }] };
+const SZENEN = {
+  lage: () => h(V2LageKopf, { daten: RW.leitstand(KW.HEUTE), faelle: [], heute: KW.HEUTE, onGehZu: () => {} }),
+  terrainLeitung: () => h(V2LageKopf, { daten: null, faelle: [], heute: "2026-12-18", onGehZu: () => {} }),
+  lageVoll: () => h(LageVollAnsicht, { quelle: { verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, bis: KOPIE_JETZT + 6 * 1440, stand: KOPIE_STAND, kopf: null, quellen: {} },
+    kette: KETTE, einsaetze: EINS, heute: "2026-12-16", onGehZu: () => {}, dossierAn: true }),
+  wochenplan: () => h(V2WochenplanBand),
+  dossier: () => h(V2Dossier, null),
+  vergleich: () => h(V2Vergleich, null),
+  krise: () => h(V2Krise, null),
+  selbst: () => h(V2Selbst, { porten: selbstBank() }),
+  ueberwachung: () => h(V2Ueberwachung, { rpc: async () => UEB }),
+  stadt: () => h(V2StadtSchicht, null),
+  terrainMa: () => h(V2TerrainMa, { q: null, name: "MA-T", zeit: new Date("2026-12-18T08:00:00Z") }),
+  ergebnis: () => h(V2Ergebniskontrolle, { onGehZu: () => {} }),
+  mz: () => h(V2MeinZwilling, { profile: ["einsatzleiter", "fuhrpark", "unterkunft", "material"] }),
+  pilot: () => h(V2PilotTor, { ich: { drole: "chefin" } }),
+};
+window.__zeigen = (szene) => {
+  _readFromFuerBank(KARTE); schalterLeserSetzen(() => KARTE); akteurLeserSetzen(() => ({ drole: "chefin" }));
+  if (window.__root) window.__root.unmount();
+  window.__root = createRoot(document.getElementById("wurzel"));
+  window.__root.render(SZENEN[szene]());
+};
+`;
+
+// écran → [scène, zone auditée (data-anker)]
+export const ECRANE = [
+  ["Lage (Leitstand-Welt)", "lage", '[data-anker="v2.lage.voll"]'],
+  ["Lage · Tafel", "lage", '[data-anker="v2.lage.tafel"]'],
+  ["Terrain · Leitung", "terrainLeitung", '[data-anker="v2.terrain.leitung"]'],
+  ["Lage voll", "lageVoll", '[data-anker="v2.lage.voll"]'],
+  ["Wochenplan", "wochenplan", '[data-anker="v2.wochenplan.band"]'],
+  ["Dossier", "dossier", '[data-anker="v2.dossier.172"]'],
+  ["Vergleich", "vergleich", '[data-anker="v2.vergleich"]'],
+  ["Strategie GF", "vergleich", '[data-anker="v2.strategie"]'],
+  ["Krise", "krise", '[data-anker="v2.krise"]'],
+  ["Krise 16 h 40", "krise", '[data-anker="v2.krise.1640"]'],
+  ["Nachweis", "krise", '[data-anker="v2.nachweis"]'],
+  ["Selbst", "selbst", '[data-anker="v2.selbst.faelle"]'],
+  ["Überwachung", "ueberwachung", '[data-anker="v2.ueberwachung"]'],
+  ["Stadt", "stadt", '[data-anker="v2.stadt"]'],
+  ["Terrain · Mitarbeiter", "terrainMa", '[data-anker="v2.terrain.ma"]'],
+  ["Ergebniskontrolle", "ergebnis", "[data-anker^=\"v2.ergebnis\"]"],
+  ["Mein Zwilling", "mz", '[data-anker="v2.mz"]'],
+  ["Pilot", "pilot", '[data-anker="v2.pilot"]'],
+  ["Nutzen", "pilot", '[data-anker="v2.nutzen"]'],
+];
+
+// Défauts trouvés dans une zone du compte 1 (§3 du PROMPT-COMPTE-2 : signaler seulement) — « BESOIN COMPTE 1 » du PRÊT C2-ZUGANG.
+// Ils sont listés ici, pas corrigés ; tout AUTRE défaut fait échouer le banc.
+export const GEMELDET = [
+  // src/modules/v2/ansicht/warum/DossierWarum.jsx:18 — LISTE = { paddingLeft: 0, … } en style en ligne → « padding-left: 0px » (px en ligne)
+  /^px en ligne \(0px\) : ol\[warumKette\]/,
+  // src/modules/v2/ansicht/selbst/stil.js:10 — [data-v2s-zeitraum] button{min-height:2.25rem} : « Heute » / « 7 Tage » à 36 CSS-px au téléphone
+  /^cible < 2\.75rem \(\d+×36\) : button\[geste\] « (Heute|7 Tage) »$/,
+];
+
+let b;
+beforeAll(async () => { b = await vorbereiten(BUEHNE); }, 240000);
+afterAll(async () => { if (b && b.browser) await b.browser.close(); });
+
+describe("C2-ZUGANG · accessibilité de tous les écrans V2 (cibles 2.75rem, focus, contrastes AA, aria, clavier)", () => {
+  for (const [titel, szene, zone] of ECRANE) {
+    it(`${titel} · 390/1440 · clair/sombre`, async (ctx) => {
+      if (!b.browser) return ctx.skip(b.grund);
+      const befund = []; let gesehen = 0;
+      for (const breite of BREITEN) for (const dunkel of [false, true]) {
+        const wo = `${breite}-${dunkel ? "dunkel" : "hell"}`;
+        const page = await seite(b, { breite, dunkel });
+        await page.evaluate((s) => window.__zeigen(s), szene);
+        await page.locator(zone).first().waitFor({ state: "attached", timeout: 10000 });
+        await page.waitForTimeout(150);
+        // une zone réservée à une largeur (ex. Terrain · Leitung : téléphone seulement) n'est auditée que là où elle se montre
+        if (!(await page.locator(zone).first().isVisible())) { await page.context().close(); continue; }
+        gesehen += 1;
+        // tout ce qui est replié (<details>) est ouvert : l'audit et le clavier couvrent aussi le détail
+        const z = await page.evaluate((zz) => { const el = document.querySelector(zz); for (const d of el.querySelectorAll("details")) d.open = true; el.setAttribute("data-c2z", "1"); return '[data-c2z="1"]'; }, zone);
+        await page.waitForTimeout(100);
+        for (const x of [...await pruefen(page, z, { breite }), ...await zugangPruefen(page, z, { breite })]) if (!GEMELDET.some((r) => r.test(x))) befund.push(`${wo} · ${x}`);
+        for (const x of await tastatur(page, z)) befund.push(`${wo} · ${x}`);
+        for (const x of page.anfragen) befund.push(`${wo} · réseau : ${x}`);
+        for (const x of page.fehler) befund.push(`${wo} · erreur : ${x}`);
+        await page.context().close();
+      }
+      expect(gesehen, `${titel} : visible au moins à une largeur`).toBeGreaterThan(0);
+      expect([...new Set(befund)], titel).toEqual([]);
+    }, 180000);
+  }
+});

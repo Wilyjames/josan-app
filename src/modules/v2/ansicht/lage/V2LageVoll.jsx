@@ -124,7 +124,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
         <h3>{tt("Kennzahlen")}</h3>
         <div className="v2l-kz">{kz.map((x) => <div key={x.key} data-v2l-kz={x.key}><span className="v2e-leise">{tt(x.name)}</span><b>{tt(x.wert)}</b>{x.basis ? <small>{tt(x.basis)}</small> : null}</div>)}</div>
         <h3>{tt("Kette der Stunde")}</h3>
-        <ol className="v2l-kette" style={{ listStyle: "none", margin: 0, padding: 0 }}>{glieder.map((g) => (
+        <ol className="v2l-kette">{glieder.map((g) => (
           <li key={g.nr} className="v2l-glied" data-glied={g.nr} data-gemessen={g.gemessen ? "ja" : "nein"}><span>{g.nr} · {tt(g.label)}</span><b>{tt(g.wert)}</b>{g.zusatz ? <span>{tt(g.zusatz)}</span> : null}</li>))}</ol>
         <h3>{tt("Zeitleiste")}</h3>
         <div className="v2l-leiste" role="list">{leiste.map((h) => (

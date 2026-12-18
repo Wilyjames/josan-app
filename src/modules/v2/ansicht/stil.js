@@ -92,4 +92,5 @@ button.v2e-vd{cursor:pointer}
 .v2e-vgl-zeile .v2e-stapel{align-items:flex-end}
 .v2e-vgl-zeile .v2e-stapel>.v2e-vd{align-self:flex-end}
 .v2e table th[scope=row]{font-size:var(--fs-sm);color:var(--tx-muted);white-space:nowrap}
+@media (max-width:37.5em),(pointer:coarse){.v2e :is(button,summary,[role=button]){min-height:2.75rem;min-width:2.75rem}}
 `;
