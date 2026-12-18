@@ -14,7 +14,7 @@ import { v2LageAn, v2DossierAn } from "./schalter.js";
 import { lageKopf } from "./lageKopf.js";
 import { referenzVerdikte, verdikteZaehlen } from "./tranche172.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktBlock } from "./Teile.jsx"; import { FallHinweis } from "./warum/Warum.jsx"; import { fallStart } from "./warum/adresse.js";   /* V2-MZ Lot C2 : lien ?v2fall= (concept:v2_warum_1218 ; AUS : rien) */
-import { V2Dossier } from "./V2Dossier.jsx"; import { v2TerrainLeitungDazu } from "./terrain/V2TerrainLeitung.jsx"; import { lageVollAn } from "./lage/schalter.js"; import { V2LageVoll } from "./lage/V2LageVoll.jsx";   /* V2-TERRAIN LOT 3 : concept:v2_ecran_lage_voll_1218 (AUS : le haut de Lage, tel quel) */ import { useV2Verdikte } from "../anschluss/EchtAnsicht.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
+import { V2Dossier } from "./V2Dossier.jsx"; import { v2TerrainLeitungDazu } from "./terrain/V2TerrainLeitung.jsx"; import { lageVollAn } from "./lage/schalter.js"; import { V2LageVoll } from "./lage/V2LageVoll.jsx";   /* V2-TERRAIN LOT 3 : concept:v2_ecran_lage_voll_1218 (AUS : le haut de Lage, tel quel) */ import { useV2Verdikte } from "../anschluss/EchtAnsicht.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { tafelDazu } from "./tafel/tafelHost.jsx";   /* C2-ECRAN-TAFEL : concept:v2_ecran_tafel_1219 + concept:v2_chiffres_1219 AN → le tableau 6.4/6.2 sous la Lage ; AUS : l'élément tel quel, rien chargé */
 
 function Inhalt({ daten, faelle, heute, onGehZu }) {
   const [dossier, setDossier] = useState(false);
@@ -55,5 +55,5 @@ function Inhalt({ daten, faelle, heute, onGehZu }) {
 /** Monté au-dessus de la Lage. Clé AUS : null, rien n'est calculé. */
 export function V2LageKopf(p) {
   if (!v2LageAn()) return null;
-  return v2TerrainLeitungDazu(lageVollAn() ? <V2LageVoll {...p} /> : <Inhalt {...p} />, { onGehZu: p.onGehZu || null, ort: "lage" });   /* V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 AN → les verdicts du jour en cartes, au téléphone ; AUS : l'élément tel quel */
+  return tafelDazu(v2TerrainLeitungDazu(lageVollAn() ? <V2LageVoll {...p} /> : <Inhalt {...p} />, { onGehZu: p.onGehZu || null, ort: "lage" }));   /* V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 AN → les verdicts du jour en cartes, au téléphone ; AUS : l'élément tel quel */
 }
