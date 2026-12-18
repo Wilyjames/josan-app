@@ -70,7 +70,7 @@ function Regler({ z, wert, aktiv, setWert }) {
     <div style={S.reihe} role="group" aria-label="Auswahl">
       {opt.map((o) => {
         const frei = aktiv && !o.zu, an = String(wert != null ? wert : z.heute) === String(o.w);
-        return <button key={String(o.w)} type="button" aria-pressed={an} disabled={!frei} style={knopf(frei, false, an)} onClick={() => setWert(o.w)}>{o.n}{o.zu ? " · Schloss" : ""}</button>;
+        return <button key={String(o.w)} type="button" aria-pressed={an} disabled={!frei} title={frei ? "" : o.zu ? "Gesperrt" : "Gerade nicht einstellbar"} style={knopf(frei, false, an)} onClick={() => setWert(o.w)}>{o.n}{o.zu ? " · Schloss" : ""}</button>;
       })}
     </div>
   );
@@ -157,9 +157,9 @@ export default function Einstellen({ element = {}, profil = "", rechte = {}, por
             </label>
           ) : null}
           <div style={S.reihe}>
-            <button type="button" data-probe disabled={!kannProbe} style={knopf(kannProbe)} onClick={probeKlick}>{netz ? "Simulieren" : "Probe"}</button>
+            <button type="button" data-probe disabled={!kannProbe} title={kannProbe ? "" : !aktiv ? "Gerade nicht einstellbar" : netz ? `Erst einen Grund schreiben (mindestens ${GRUND_MIN} Zeichen) und einen Wert wählen` : "Erst einen Wert wählen"} style={knopf(kannProbe)} onClick={probeKlick}>{netz ? "Simulieren" : "Probe"}</button>
             {frage ? null : (
-              <button type="button" data-ja disabled={!kannJa} style={knopf(kannJa, true)} onClick={() => { if (kannJa) setFrage(true); }}>{netz ? "Übernehmen" : "Ja, so einstellen"}</button>
+              <button type="button" data-ja disabled={!kannJa} title={kannJa ? "" : !aktiv ? "Gerade nicht einstellbar" : z.darf !== true ? "Dafür fehlt dein Recht in der App" : netz ? "Erst simulieren" : "Erst die Probe machen"} style={knopf(kannJa, true)} onClick={() => { if (kannJa) setFrage(true); }}>{netz ? "Übernehmen" : "Ja, so einstellen"}</button>
             )}
           </div>
           {!z.darf && z.probeDarf ? <p style={S.klein} data-nur-probe>Die Probe geht. „Ja“ braucht dein Recht in der App: noch nicht gelesen oder nicht erteilt.</p> : null}
@@ -182,7 +182,7 @@ export default function Einstellen({ element = {}, profil = "", rechte = {}, por
           {eigene.map((e) => (
             <div key={e.nr} style={S.reihe}>
               <span style={S.klein}>{e.name} · {e.vorher === undefined ? "" : `vorher ${wertText(z, e.vorher)}`}</span>
-              {e.rueck ? <button type="button" data-zurueck disabled={!aktiv} style={knopf(aktiv)} onClick={() => zurueckKlick(e)}>Zurücknehmen</button> : null}
+              {e.rueck ? <button type="button" data-zurueck disabled={!aktiv} title={aktiv ? "" : "Gerade nicht möglich"} style={knopf(aktiv)} onClick={() => zurueckKlick(e)}>Zurücknehmen</button> : null}
             </div>
           ))}
         </div>

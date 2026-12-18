@@ -46,7 +46,8 @@ for (const [z] of ZONEN) {
 }
 
 // ---------- preuves d'un cas ----------
-const wort = (id) => new RegExp(`(^|[^A-Za-z0-9])${id}([^0-9]|$)`);
+// « E1-156 », « E1-391 » (identifiants de l'étude ETUDE-1) ne sont PAS le cas E1 : un id suivi de « -chiffre » est exclu
+const wort = (id) => new RegExp(`(^|[^A-Za-z0-9])${id}(?![0-9]|-[0-9])`);
 function belege(id, z) {
   const out = [];
   for (const [datei, l] of ergebnisse[z]) {

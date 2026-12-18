@@ -13,9 +13,9 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "../Teile.jsx";
-import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
+import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";
-import { echteVerdikte } from "../../anschluss/echt.js";
+import { useV2Verdikte } from "../../anschluss/EchtAnsicht.jsx";   // pose l : la porte unique filtrée (sicht.js), jamais echt.js en direct
 import { tagVon } from "../../kern/index.js";
 import { meineProfile } from "../../../../lib/fixProfileSicht1216.js";
 import { mzModell, kopieVerdikte, KOPIE_JETZT } from "./modell.js";
@@ -110,12 +110,12 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
   const d = typeof daten === "function" ? (() => { try { return daten(); } catch { return null; } })() : daten;
   const heute = (d && typeof d.heute === "string" && d.heute) || heuteIso();
   const meine = profile || (() => { const p = meineProfile(ich || undefined); return p.length ? p : ich && ich.drole ? [ich.drole] : []; })();
-  const wahl = useMemo(() => {
+  const gw = useV2Verdikte(kopieVerdikte, { heute, runde, voll: true }); const wahl = useMemo(() => {
     void runde;
     if (echtAn && !stand) return { daten: [], echt: true, grund: null, gelesen: false };
-    const w = datenWahl({ an: () => echtAn, fiktiv: kopieVerdikte, echt: () => echteVerdikte(stand, { heute }) });
+    const w = gw;   // le choix copie / réel et le filtre de droits faits par la porte (même datenWahl qu'avant)
     return { ...w, gelesen: true };
-  }, [echtAn, stand, heute, runde]);
+  }, [echtAn, stand, gw, runde]);
   const m = useMemo(() => mzModell({
     profile: meine, verdikte: wahl.daten || [], jetzt: jetzt ?? (wahl.echt ? jetztMin() : KOPIE_JETZT),
     vertretung: d && d.vertretung, heute, echt: wahl.echt, grund: wahl.grund, gelesen: wahl.gelesen,

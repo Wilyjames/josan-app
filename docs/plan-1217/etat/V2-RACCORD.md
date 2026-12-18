@@ -148,8 +148,21 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   cloche V1 EL avec identifiant de Schicht sous clé (décision COORD), rattachement par identifiant seulement.
   Clé concept:v2_signal_zustaende_1218 AUS. Bancs verts UTC+Berlin ; build rc 0, 142 assets, 0 hôte.
 
+- PRIORITÉ 1 panel Mitarbeiter (19:10, COORD) — branche reprise/v2-raccord-ma-panel-1218 (depuis pose-1217-k 84201a787f).
+  Rejeu Chromium ?dev=dispo : clé AUS, le nom tient si le champ est quitté ; cause prod (Verlauf COORD) : nom dans le brouillon
+  StammTextFeld, écrit seulement au blur → perdu sans blur ; invitation en parallèle du blur ; Geburtstag écrit à chaque chiffre.
+  Clé stammdaten:ma_anlage_1218 (AUS) : maAnlage.js, MaNameFeld.jsx (blur/Entrée/démontage/pagehide, refus dit, droit dit),
+  MaEntwurf.jsx (brouillon, fiche née avec le nom), GeburtstagFeld.jsx (une écriture), inviteMA attend les écritures,
+  Einladen fermé sans nom+e-mail, « Ein neuer Link ersetzt den alten ». 11 endroits du Schirm + paires t36/_1218-ma-anlage-stamm.js.
+  PRÊT @ c57124c2f5. 0 ligne ajoutée au Schirm (f5b : 1341), cellule Name et bouton Einladen d'avant intacts (S21),
+  « + Mitarbeiter » et « Einladen » captés au document sous la clé ; paires de retour lues par E1 et konten-hotfix.
+  Bancs (50 fichiers × UTC+Berlin, tous verts) : ma-anlage-1218-browser 15/15 (vue quittée, ligne démontée, pagehide,
+  Einladen pendant l'écriture, nom vide refusé dit, sans droit dit, Geburtstag 1 écriture + témoin AUS, brouillon),
+  t36 E1 3/3, k4-einladung 14/14, sim5 8/8, agenten-r22 11/11, S21 17/17, konten-hotfix 17/17, f5b 15/15, Abläufe 22/22.
+  Rejeu app (?dev=dispo) clé AN et AUS. Build factice rc 0, 142 assets, 0 hôte.
+
 ## PRÉSENT
-- R4 livré ; en attente de la coordination. SYNC toutes les 15 min (rappel programmé).
+- Panel MA livré (PRÊT envoyé) ; en attente de la coordination. SYNC toutes les 15 min.
 
 ## FUTUR
 - Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).
