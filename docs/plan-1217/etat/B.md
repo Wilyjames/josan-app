@@ -79,7 +79,7 @@ Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md` (LOT
 - **LOT 57 « pont res »** sur `reprise/b57-pont-res-1218` (WIP 7921da1e27 poussé).
   - res = domaine le plus grand (45 sur 200) ; 28 à la main reconnus (pontDomaenen/res.js 26 + 2 pontEnde explicites), 17 automatiques listés ; PONT_RETOUR (57) généré, registre LOT 56 → 67.
   - Bancs : pont-res 6/6, b57 pont-res-pglite 9/9, pont 8/8, b56 14/14 (UTC et Berlin).
-  - Étape exacte : série UTC + Berlin en cours (avec 206 bancs unterkunft) ; puis build, cmp paie, « B LOT 57 PRÊT » ; puis domaine suivant : plan (36).
+  - Série : UTC vert (319 fichiers, 3223 tests) ; Berlin en cours. Puis build, cmp paie, « B LOT 57 PRÊT » ; puis domaine suivant : plan (36).
 
 ## FUTUR (dans l'ordre)
 1. Lot suivant demandé à la coordination.
