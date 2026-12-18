@@ -35,11 +35,18 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   · tore.js : ln lu par la vernetzung (mêmes trois clés que zulaessigkeit) ;
   · registre 4.4 (V2-RACCORD) : ma clé citée entre backticks sur la ligne de montage de V2Selbst.jsx (aucune ligne ajoutée).
 
-## PRÉSENT — LOT 3b PRÊT
-- UTC ET Berlin : keine-paie 137/137, registre-1217 6/6, krise-selbst 22/22, selbst-faelle 28/28, -chromium 4/4,
-  tore-ln-vernetzung-1218 5/5, tore 15/15, zulaessigkeit-ln-vernetzung-1218 7/7, zulaessigkeit 17/17.
-  Tout src/modules/v2 (64 fichiers × 2 fuseaux) : seul rouge restant v2/zeit/zeit.test.js (garde « hors v2 n'importe v2 »,
-  hérité, chez ROUGES). Build factice 139 assets, 0 hôte.
+- LOT 3b PRÊT f35c7edb0b (keine-paie, tore.js ln, registre).
+- LOT 4 = LOT R0 points 2-4 de l'étude (ETUDE-2 §24), f510f245e9 :
+  · autonomie/zulaessigkeit.js : Projekte n'a plus de départ fixe à 2 (suit son Bereich puis le global, comme
+    zwilling_selbst_stufe_mit ; AUTO-MAX 202100) ; katalog.js : témoin 765/661/104 « Stand 14.12.2026 » (INVENTAR_STAND),
+    l'écran lit le catalogue réel ; R56 (banc + recette/katalog.js) : le catalogue LU, jamais le témoin ;
+  · zeit/glossar.js : Selbstständigkeit → autonomie/zulaessigkeit.js#effektiveStufe (zeit.test : module autonomie ajouté) ;
+  · docs/v2-1216/concept/JOSAN-Limites-jumeau-2026-12-15.md copié du commit 5faf4ff784 (lien l.1546 résolu).
+
+## PRÉSENT — LOT 4 PRÊT
+- Tout src/modules/v2 (64 fichiers), UTC ET Berlin : 63 verts ; seul rouge v2/zeit/zeit.test.js 1/33 = la garde
+  « hors v2 n'importe v2 » (héritée, LOT R0 point 1, chez ROUGES) ; le glossaire y est vert.
+- Build factice 139 assets, 0 hôte.
 
 ## FUTUR
-- Compter les dossiers LN de la Vernetzung dans v2_selbst_faelle (ordres du Zwilling) — non assigné.
+- Rien d'assigné. Reste (étude) : R0 point 5 (RECETTE.md régénérée sur la pose k), compter les dossiers LN de la Vernetzung.
