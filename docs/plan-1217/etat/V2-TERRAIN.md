@@ -45,4 +45,7 @@ Mission : étude V2-1 §16 Lot B. Découpage : **3a = la Lage V2 complète** (fa
 - 3a : src/modules/v2/ansicht/lage/ (schalter, modell, kopie, stil, V2LageVoll), clé concept:v2_ecran_lage_voll_1218 AUS (+ clé de la Lage).
   Hôte : V2LageKopf.jsx, ligne `return …` + ligne d'import complétées (0 ligne ajoutée) ; Leitstand.jsx à l'octet.
   Fiche docs/schalter/concept-v2-ecran-lage-voll-1218.md ; captures docs/plan-1217/v2-lage/captures/ (24).
-- Tests 3a : lage-voll-1218 17/17 et chromium 8/8 (390/768/1280/1920 × clair/sombre), UTC ET Berlin ; voisins : en cours.
+- **LOT 3a PRÊT** — tests UTC ET Berlin (contrôle grep vide, 24 lignes) : lage-voll-1218 17/17 · lage chromium 8/8 · terrain 23/23 + chromium 4/4 ·
+  ecrans-172 24/24 + chromium 4/4 · ecrans-echt-1218 21/21 + chromium 4/4 · juges-ohne-lohn · design.klassen 7/7 · k2 14/14 · krise-selbst · vergleich.
+  Build 139 assets, 0 hôte. Générés : fichenIndex régénéré (fiche lage_voll).
+- 3b (libellés §10.2 dans les écrans V1) : commencé ensuite, même branche.
