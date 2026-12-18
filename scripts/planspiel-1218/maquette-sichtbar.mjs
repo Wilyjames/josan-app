@@ -47,7 +47,7 @@ try {
   aus.dom.stadt = await domTreffer();
   const ids = await page.evaluate(() => [...new Set([...document.querySelectorAll(".ps1215 .o[data-o]")].map((e) => e.dataset.o))]);
   for (const id of ids) {
-    for (const reiter of ["was", "passiert"]) {
+    for (const reiter of ["was", "passiert", "wenn"]) {
       await page.evaluate(([i, r]) => { try { window.PL_SEITE.oeffne(i, r); } catch { /* relevé */ } }, [id, reiter]);
       await page.waitForTimeout(60);
       const t = await domTreffer();
@@ -56,11 +56,23 @@ try {
     }
     await page.keyboard.press("Escape");
   }
+  // les six questions du bandeau (p6-seite FRAGEN) : chaque panneau ouvert, relevé
+  aus.frage = {};
+  for (const f of ["ueberblick", "laeuft", "platz", "wenn", "stellen", "baustellen"]) {
+    await page.evaluate((x) => { try { window.PL_SEITE.frage(x, true); } catch { /* relevé */ } }, f);
+    await page.waitForTimeout(250);
+    const neu = (await domTreffer()).filter((x) => !aus.dom.stadt.includes(x));
+    if (neu.length) aus.frage[f] = neu;
+  }
   aus.canvas = await page.evaluate(() => [...window.__ms_canvas]);
   await ctx.close();
 } finally { await browser.close(); await server.close(); }
-const n = aus.canvas.length + aus.dom.stadt.length + Object.keys(aus.fiche).length;
-aus.anzahl = { canvas: aus.canvas.length, stadt: aus.dom.stadt.length, fichen: Object.keys(aus.fiche).length };
+const n = aus.canvas.length + aus.dom.stadt.length + Object.keys(aus.fiche).length + Object.keys(aus.frage).length;
+aus.anzahl = { canvas: aus.canvas.length, stadt: aus.dom.stadt.length, fichen: Object.keys(aus.fiche).length, fragen: Object.keys(aus.frage).length };
+// ce qui n'est PAS un nom des données inventées du banc (host/__tests__/browser : « … (erfunden) ») : la maquette elle-même
+const BANK = /(?:Baustelle \d+|Südtor|Ostbrücke|Altstadt|Nordring 12|Westhafen|Projekt Nord|Person [A-C]) \(erfunden\)/g;
+aus.maquette = [...aus.canvas, ...aus.dom.stadt, ...Object.values(aus.fiche).flat(), ...Object.values(aus.frage).flat()].filter((t) => /Übungswelt|erfunden/.test(t.replace(BANK, "")));
+aus.anzahl.maquette = aus.maquette.length;
 const ziel = typeof ARG.aus === "string" ? ARG.aus : null;
 if (ziel) fs.writeFileSync(ziel, JSON.stringify(aus, null, 1) + "\n");
 console.log(JSON.stringify({ treffer: n, ...aus.anzahl, muster: String(MUSTER) }));
