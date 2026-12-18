@@ -1,16 +1,14 @@
 -- =============================================================================
--- INVERSE de 20261218200000_v2_ueberwachung (V2-TERRAIN LOT R8, 18.12.2026) : remet zwilling_fakten_melden (20261213730000) et
--- zwilling_fakt_schliessen (20261213050000) tels quels (corps recopiés à l'identique), retire la lecture, la clé serveur, le pouls et
--- la colonne `ende`. Les faits restent : seule l'information « pourquoi fermé » de la colonne ajoutée disparaît.
+-- INVERSE de 20261218200000_v2_ueberwachung (V2-TERRAIN LOT R8, 18.12.2026) : remet zwilling_fakten_melden (20261213730000) tel quel
+-- (corps recopié à l'identique), retire la lecture, le déclencheur, la clé serveur, le pouls et la colonne `ende`. Les faits restent : seule l'information « pourquoi fermé » de la colonne ajoutée disparaît.
 -- =============================================================================
 do $inv$
 begin
-  -- comme les autres inverses de la file : n'efface jamais en silence un corps plus récent. Chacun des deux corps réécrits ici doit
+  -- comme les autres inverses de la file : n'efface jamais en silence un corps plus récent. Le corps réécrit ici doit
   -- être celui que 20261218200000 a posé (md5 « posé ») ou déjà celui d'avant (md5 « cible ») ; sinon jouer d'abord l'inverse de la
   -- migration posée par-dessus.
   if exists (select 1 from (values
-        ('public.zwilling_fakten_melden(text, text[], jsonb)', '84644f3d2e4c22430848c2d864920930', '9d7b8854668abee72fd35baedde5c160'),
-        ('public.zwilling_fakt_schliessen(text)', 'be6e94368a2018b6dbe49e4ca43dd476', '2d6d1803c2239818713d50f1914537e5')) v(f, gesetzt, ziel)
+        ('public.zwilling_fakten_melden(text, text[], jsonb)', '5b1a697cf2589d9c47f577598d2ee7f7', '9d7b8854668abee72fd35baedde5c160')) v(f, gesetzt, ziel)
       join pg_catalog.pg_proc p on p.oid = to_regprocedure(v.f)
      where md5(p.prosrc) not in (v.gesetzt, v.ziel)) then
     raise exception 'Inverse 20261218200000 refusé : un corps posé par 20261218200000 a été redéfini par une migration plus récente — jouer d''abord son inverse' using errcode = '55000';
@@ -95,25 +93,9 @@ $$;
 revoke all on function public.zwilling_fakten_melden(text, text[], jsonb) from public, anon;
 grant execute on function public.zwilling_fakten_melden(text, text[], jsonb) to authenticated, service_role;
 
-create or replace function public.zwilling_fakt_schliessen(p_id text)
-returns jsonb language plpgsql volatile security definer set search_path = '' as $$
-declare
-  ich uuid;
-  v public.zwilling_fakten%rowtype;
-begin
-  ich := public.zwilling_zustand_garde();
-  select * into v from public.zwilling_fakten where id = p_id for update;
-  if not found or v.quelle <> 'ereignis' then raise exception 'Unbekannter Fakt' using errcode = '22023'; end if;
-  if not (public.zwilling_konto_profile(ich) && (v.inhaber || array['chefin', 'master']::text[])) then
-    raise exception 'Nur die Empfänger' using errcode = '42501';
-  end if;
-  update public.zwilling_fakten set offen = false, geschlossen_am = now() where id = p_id;
-  return jsonb_build_object('id', p_id, 'offen', false);
-end;
-$$;
-revoke all on function public.zwilling_fakt_schliessen(text) from public, anon;
-grant execute on function public.zwilling_fakt_schliessen(text) to authenticated, service_role;
 
+drop trigger if exists zwilling_fakten_ende on public.zwilling_fakten;
+drop function if exists public.zwilling_fakten_ende_setzen();
 drop table if exists public.zwilling_melde_puls;
 alter table public.zwilling_fakten drop constraint if exists zwilling_fakten_ende_check;
 alter table public.zwilling_fakten drop column if exists ende;

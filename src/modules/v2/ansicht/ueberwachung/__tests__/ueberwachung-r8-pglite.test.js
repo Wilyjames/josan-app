@@ -1,9 +1,9 @@
 // ============================================================
 //  V2-TERRAIN LOT R8 (plan 1217) — 20261218200000_v2_ueberwachung sur l'arbre ENTIER des migrations (PGlite).
-//   ① le fichier : melden / schliessen recopiés à l'identique (seules les lignes « V2-TERRAIN R8 » s'ajoutent) ; additif ; RLS ;
+//   ① le fichier : melden recopiée à l'identique (seules les lignes « V2-TERRAIN R8 » s'ajoutent), aucune porte de droits redéfinie ; additif ; RLS ;
 //   ② clé AUS : la file se ferme comme hier (ende jamais écrit, aucun pouls), la lecture répond 55000 ;
 //   ③ clé AN : plus redit → « nicht_mehr_gemeldet » ; redit → rouvert, fin effacée ; fermé par une personne → « geschlossen » ;
-//      le pouls de chaque groupe mesuré, même vide ;
+//      le pouls de chaque groupe mesuré, même vide (fermeture par une personne : par le déclencheur) ;
 //   ④ lecture : Geschäftsführung seule ; comptes par source et groupe ; faits protégés exclus ; jobs « nicht gelesen » sans pg_cron ;
 //   ⑤ l'inverse rend les corps d'avant, retire la colonne et le pouls, garde les faits.
 //  DONNÉES INVENTÉES (comptes de banc _welt.js).
@@ -19,13 +19,11 @@ const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MIG = lies("supabase/migrations/20261218200000_v2_ueberwachung.sql");
 const INV = lies("supabase/rollback/20261218200000_v2_ueberwachung_inverse.sql");
 const M730 = lies("supabase/migrations/20261213730000_n4_zwilling_objekt_material.sql");
-const M050 = lies("supabase/migrations/20261213050000_zwilling_ein_zustand.sql");
 const fn = (src, name) => { const i = src.indexOf(`create or replace function public.${name}(`); return src.slice(i, src.indexOf("$$;", i) + 3); };
 /** Retire exactement ce que R8 ajoute : la fin effacée à la réouverture, la fin écrite à la fermeture, le pouls. */
-const ohneR8 = (s) => s.replace(", ende = null   -- V2-TERRAIN R8 : redit → plus de fin", "")
+const ohneR8 = (s) => s
   .replace(/,\n\s*ende = case when public\.v2_ueberwachung_an\(\) then 'nicht_mehr_gemeldet' else z\.ende end[^\n]*/, "")
-  .replace(/  if public\.v2_ueberwachung_an\(\) then   -- V2-TERRAIN R8[^]*?end if;\n/, "")
-  .replace(/,\n\s*ende = case when public\.v2_ueberwachung_an\(\) then 'geschlossen' else ende end[^\n]*\n\s*where id = p_id;/, " where id = p_id;");
+  .replace(/  if public\.v2_ueberwachung_an\(\) then   -- V2-TERRAIN R8[^]*?end if;\n/, "");
 const CLE = "concept:v2_ueberwachung_1218";
 const ZUSTAND = "zwilling:ein_zustand_1213";
 let W;
@@ -58,13 +56,12 @@ beforeAll(async () => {
 afterAll(async () => { if (W) await W.close(); });
 
 describe("① le fichier", () => {
-  it("melden et schliessen : corps d'avant + lignes « V2-TERRAIN R8 » seulement ; l'inverse rend les corps d'avant mot pour mot", () => {
+  it("melden : corps d'avant + lignes « V2-TERRAIN R8 » seulement ; l'inverse le rend mot pour mot ; schliessen jamais redéfinie", () => {
     expect(ohneR8(fn(MIG, "zwilling_fakten_melden"))).toBe(fn(M730, "zwilling_fakten_melden"));
-    expect(ohneR8(fn(MIG, "zwilling_fakt_schliessen"))).toBe(fn(M050, "zwilling_fakt_schliessen"));
     expect(fn(INV, "zwilling_fakten_melden")).toBe(fn(M730, "zwilling_fakten_melden"));
-    expect(fn(INV, "zwilling_fakt_schliessen")).toBe(fn(M050, "zwilling_fakt_schliessen"));
-    const s = fn(MIG, "zwilling_fakt_schliessen");
-    expect(s).toContain("ende = case when public.v2_ueberwachung_an() then 'geschlossen' else ende end");
+    // aucune porte de droits redéfinie : la fermeture par une personne passe par un déclencheur
+    expect(MIG).not.toContain("create or replace function public.zwilling_fakt_schliessen(");
+    expect(MIG).toContain("create trigger zwilling_fakten_ende before update of offen on public.zwilling_fakten");
   });
   it("additif : aucune suppression, une seule table existante modifiée (colonne ajoutée), RLS sur le pouls ; aucune paie", () => {
     const code = MIG.split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
@@ -129,13 +126,14 @@ describe("⑤ l'inverse", () => {
     const vorher = (await H.q("select count(*)::int n from public.zwilling_fakten"))[0].n;
     // garde md5 : un corps redéfini par-dessus → refus 55000, rien d'écrit
     await W.exec("begin");
-    await W.exec("create or replace function public.zwilling_fakt_schliessen(p_id text) returns jsonb language sql as $$ select '{}'::jsonb $$");
+    await W.exec("create or replace function public.zwilling_fakten_melden(p_quelle text, p_herkunft text[], p_fakten jsonb) returns jsonb language sql as $$ select '{}'::jsonb $$");
     await expect(W.exec(INV)).rejects.toMatchObject({ code: "55000" });
     await W.exec("rollback");
     await W.exec(INV);
     expect((await H.q("select count(*)::int n from public.zwilling_fakten"))[0].n).toBe(vorher);
     expect((await H.q("select count(*)::int n from information_schema.columns where table_name = 'zwilling_fakten' and column_name = 'ende'"))[0].n).toBe(0);
     expect((await H.q("select to_regclass('public.zwilling_melde_puls') r"))[0].r).toBe(null);
+    expect((await H.q("select count(*)::int n from pg_trigger where tgname = 'zwilling_fakten_ende'"))[0].n).toBe(0);
     expect(await melden(H, "chefin", ["banc_r8"], [])).toMatchObject({ geschlossen: 1 });
     await W.exec(MIG);   // rejouable
     expect((await H.q("select count(*)::int n from information_schema.columns where table_name = 'zwilling_fakten' and column_name = 'ende'"))[0].n).toBe(1);

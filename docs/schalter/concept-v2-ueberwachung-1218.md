@@ -12,9 +12,10 @@ recopiés, colonne et pouls retirés, faits gardés).
 
 ## Serveur (migration additive)
 - `zwilling_fakten.ende` : `nicht_mehr_gemeldet` (plus aucun témoin ne redit le fait — ce n'est PAS une résolution, 13.3 / R23 / E2-073) ou
-  `geschlossen` (fermé par une personne, `zwilling_fakt_schliessen`) ; redit → rouvert, fin effacée.
+  `geschlossen` (toute autre fermeture : une personne par `zwilling_fakt_schliessen`, la source relue — Netz, miroir), posée par le déclencheur
+  `zwilling_fakten_ende` ; rouvert → fin effacée. Aucune porte de droits n'est redéfinie.
 - `zwilling_melde_puls` : le dernier passage de chaque groupe mesuré par un navigateur (RLS, aucune politique).
-- `zwilling_fakten_melden` / `zwilling_fakt_schliessen` : corps recopiés à l'identique (banc), lignes « V2-TERRAIN R8 » seulement.
+- `zwilling_fakten_melden` : corps de 20261213730000 recopié à l'identique (banc), lignes « V2-TERRAIN R8 » seulement ; inverse gardé par md5.
 - `zwilling_ueberwachung_stand()` : par source et groupe — dernier passage, ouverts, nicht mehr gemeldet, geschlossen, fermés avant la clé ;
   faits protégés exclus ; jobs `cron.job` + dernière exécution si lisibles (sinon « nicht gelesen »).
 

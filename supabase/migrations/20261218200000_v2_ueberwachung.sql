@@ -4,8 +4,9 @@
 --  ① zwilling_fakten.ende (additif) : 'nicht_mehr_gemeldet' (plus aucun témoin ne redit le fait) distinct de 'geschlossen' (fermé par une
 --    personne). Clé AUS : la colonne n'est jamais écrite — la file se comporte comme hier (offen / geschlossen_am inchangés).
 --  ② zwilling_melde_puls : le dernier passage de chaque groupe mesuré (même sans fait), pour dire « Nicht überwacht seit … ».
---  ③ zwilling_fakten_melden et zwilling_fakt_schliessen : corps recopiés À L'IDENTIQUE de 20261213730000 / 20261213050000 ; seules les
---    lignes marquées « V2-TERRAIN R8 » sont ajoutées.
+--  ③ zwilling_fakten_melden : corps recopié À L'IDENTIQUE de 20261213730000 ; seules les lignes marquées « V2-TERRAIN R8 » sont
+--    ajoutées (la fin « nicht_mehr_gemeldet », le pouls). Toute autre fermeture (zwilling_fakt_schliessen, Netz relu) : « geschlossen »
+--    par un déclencheur — aucune porte de droits n'est redéfinie.
 --  ④ zwilling_ueberwachung_stand() : lecture pour la Geschäftsführung (tagesbericht_ablauf_konto() = 'leitung') — par source et groupe :
 --    dernier passage, faits ouverts, « nicht mehr gemeldet », « geschlossen » ; les jobs pg_cron (nom, horaire, actif, dernière exécution
 --    et son statut si cron.job_run_details est lisible). Faits protégés (paie, absence) exclus des comptes. AUS : 55000.
@@ -94,7 +95,7 @@ begin
           katalog_id = coalesce(excluded.katalog_id, z.katalog_id),
           inhaber = (select coalesce(array_agg(distinct y order by y), '{}'::text[]) from unnest(z.inhaber || excluded.inhaber) y),
           melder = case when ich = any (z.melder) then z.melder else z.melder || ich end,
-          offen = true, geschlossen_am = null, letzte_am = now(), ende = null   -- V2-TERRAIN R8 : redit → plus de fin
+          offen = true, geschlossen_am = null, letzte_am = now()
     returning (xmax = 0) into v_neu;
     if v_neu then n_neu := n_neu + 1; else n_alt := n_alt + 1; end if;
     ids := ids || v_id;
@@ -119,27 +120,23 @@ $$;
 revoke all on function public.zwilling_fakten_melden(text, text[], jsonb) from public, anon;
 grant execute on function public.zwilling_fakten_melden(text, text[], jsonb) to authenticated, service_role;
 
--- ③ bis · fermer à la main (corps de 20261213050000 + lignes R8) ----------------------------------------------------------------
-create or replace function public.zwilling_fakt_schliessen(p_id text)
-returns jsonb language plpgsql volatile security definer set search_path = '' as $$
-declare
-  ich uuid;
-  v public.zwilling_fakten%rowtype;
+
+-- ③ bis · toute AUTRE fermeture (une personne : zwilling_fakt_schliessen ; la source relue : Netz, miroir) → « geschlossen » ; une
+--   réouverture efface la fin. Un déclencheur, pour ne redéfinir aucune porte de droits. Clé AUS : il ne fait rien.
+create or replace function public.zwilling_fakten_ende_setzen()
+returns trigger language plpgsql set search_path = '' as $$
 begin
-  ich := public.zwilling_zustand_garde();
-  select * into v from public.zwilling_fakten where id = p_id for update;
-  if not found or v.quelle <> 'ereignis' then raise exception 'Unbekannter Fakt' using errcode = '22023'; end if;
-  if not (public.zwilling_konto_profile(ich) && (v.inhaber || array['chefin', 'master']::text[])) then
-    raise exception 'Nur die Empfänger' using errcode = '42501';
+  if not public.v2_ueberwachung_an() then return new; end if;
+  if new.offen and not old.offen then new.ende := null;
+  elsif old.offen and not new.offen and new.ende is null then new.ende := 'geschlossen';
   end if;
-  update public.zwilling_fakten set offen = false, geschlossen_am = now(),
-         ende = case when public.v2_ueberwachung_an() then 'geschlossen' else ende end   -- V2-TERRAIN R8 : fermé par une personne
-   where id = p_id;
-  return jsonb_build_object('id', p_id, 'offen', false);
+  return new;
 end;
 $$;
-revoke all on function public.zwilling_fakt_schliessen(text) from public, anon;
-grant execute on function public.zwilling_fakt_schliessen(text) to authenticated, service_role;
+revoke all on function public.zwilling_fakten_ende_setzen() from public, anon, authenticated;
+drop trigger if exists zwilling_fakten_ende on public.zwilling_fakten;
+create trigger zwilling_fakten_ende before update of offen on public.zwilling_fakten
+  for each row execute function public.zwilling_fakten_ende_setzen();
 
 -- ④ la surveillance, pour la Geschäftsführung ------------------------------------------------------------------------------------
 create or replace function public.zwilling_ueberwachung_stand()
