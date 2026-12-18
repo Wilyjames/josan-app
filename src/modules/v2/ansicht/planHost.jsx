@@ -5,9 +5,9 @@
 // ============================================================
 import { PlanZwilling as PlanZwillingHeute } from "../../zwillingRegler/verhalten/AppZwilling.jsx";
 import { v2WochenplanAn } from "./schalter.js";
-import { V2WochenplanBand } from "./V2WochenplanBand.jsx";
+import { V2WochenplanBand } from "./V2WochenplanBand.jsx"; import { appStandMelden } from "../anschluss/appStand.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 AN → l'état déjà chargé va aux écrans V2 (AUS : rien) */
 
-export function PlanZwilling(p) {
+export function PlanZwilling(p) { appStandMelden(p);
   const heute = <PlanZwillingHeute {...p} />;
   return v2WochenplanAn() ? <><V2WochenplanBand />{heute}</> : heute;
 }

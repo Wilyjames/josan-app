@@ -4,7 +4,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { V2E_CSS } from "./stil.js";
-import { KOPIE_SATZ } from "./tranche172.js";
+import { KOPIE_SATZ } from "./tranche172.js"; import { QuellenBand } from "../anschluss/QuellenBand.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : rien) */
 
 export const V2Stil = () => <style>{V2E_CSS}</style>;
 export const NeuMarke = () => <span className="v2e-marke" data-v2-neu="">{tt("neu · V2")}</span>;
@@ -16,7 +16,7 @@ const IKON = {
   nicht_moeglich: <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />,
 };
 
-export function KopieBand() {
+export function KopieBand() { if (v2EchteDatenAn()) return <QuellenBand />;
   return (
     <p className="v2e-kopie" role="note" data-v2-kopie="">
       <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4.5" width="8" height="9" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M5.5 4.5V3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-.5.5h-2" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>

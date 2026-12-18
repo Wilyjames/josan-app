@@ -8,7 +8,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { v2DossierAn } from "./schalter.js";
 import { dossier172, SZENARIEN } from "./tranche172.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx";
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtDossier } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
 const postenText = (liste) => { const n = liste.reduce((s, v) => s + v.fehlend.length, 0); return n === 1 ? "1 Posten fehlt" : `${n} Posten fehlen`; };
 
@@ -47,7 +47,7 @@ export function V2Dossier({ zu = null, start = "normal" }) {
   const [szenario, setSzenario] = useState(start);
   const [mitY, setMitY] = useState(false);
   const d = useMemo(() => dossier172({ szenario, mitY }), [szenario, mitY]);
-  if (!v2DossierAn()) return null;
+  if (!v2DossierAn()) return null; const echt = datenWahl({ fiktiv: () => null, echt: () => <EchtDossier zu={zu} /> }).daten; if (echt) return echt;
   return (
     <section className="v2e" aria-label={tt("Zwei Baustellen, ein Mitarbeiter")} data-anker="v2.dossier.172" data-kopie="">
       <V2Stil />
