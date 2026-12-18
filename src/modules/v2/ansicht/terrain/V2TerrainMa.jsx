@@ -13,7 +13,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../../i18n.js";
 import { isoDay } from "../../../../lib/dates.js";
 import { ausstehendeSchreibungen, aufSchreiben } from "../../../../lib/storage.js";
-import { useBestaetigung } from "../../../bestaetigung/hooks.js";
+import { useBestaetigung } from "../../../bestaetigung/hooks.js"; import { alleSchichtenVon, selbstAntwortErlaubt } from "../../../bestaetigung/logic.js";   // ROUGES 1218 : donnés à maEcht.js (moteur sans paie)
 import { maeClientAn } from "../../../bestaetigung/maeClient.js";
 import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";
 import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
@@ -96,7 +96,7 @@ function MaEcht({ q, name, meId, zeit, onPlan, antraege }) {
   const qc = useQueryClient();
   const weeks = (q && q.data && q.data.weeks) || null;
   const [w0, w1] = useMemo(() => wochenUmHeute(weeks, zeit), [weeks, zeit]);
-  const opt = { maId: maeClientAn() ? (meId || null) : null };
+  const opt = { maId: maeClientAn() ? (meId || null) : null, alleSchichtenVon, selbstAntwortErlaubt };
   const b0 = useBestaetigung(w0, name, opt), b1 = useBestaetigung(w1, name, opt);
   const zustand = (w) => (w ? qc.getQueryState(["bestaetigung", w.tag]) : null);
   const s0 = zustand(w0), s1 = zustand(w1);

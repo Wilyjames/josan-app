@@ -3,7 +3,7 @@
 //  (bestaetigung : alleSchichtenVon, statusVon de useBestaetigung, selbstAntwortErlaubt). Lecture seule : rien n'est écrit ;
 //  l'action ouvre la Schicht dans le Plan (q.onSchicht), où les boutons existants confirment.
 // ============================================================
-import { alleSchichtenVon, selbstAntwortErlaubt } from "../../../bestaetigung/logic.js";
+// ROUGES 1218 (keine-paie) : alleSchichtenVon / selbstAntwortErlaubt sont DONNÉS par l'écran (V2TerrainMa.jsx) — bestaetigung/logic.js tire woche.js (paie) : ce moteur ne l'importe plus
 import { dayDate, isoDay } from "../../../../lib/dates.js";
 import { beginnText } from "./zeitText.js";
 import { abwesendAm } from "../../anschluss/juges/index.js";
@@ -20,8 +20,8 @@ export function wochenUmHeute(weeks, jetzt = new Date()) {
 }
 
 /** Une semaine + le statut de chaque Schicht → les Schichten du Mitarbeiter (liste blanche dans maModell). */
-export function schichtenAusWoche(week, name, statusVon, { maId = null, jetzt = new Date() } = {}) {
-  if (!week || !name || typeof statusVon !== "function") return [];
+export function schichtenAusWoche(week, name, statusVon, { maId = null, jetzt = new Date(), alleSchichtenVon = null, selbstAntwortErlaubt = null } = {}) {
+  if (!week || !name || typeof statusVon !== "function" || typeof alleSchichtenVon !== "function") return [];
   let eigene = [];
   try { eigene = alleSchichtenVon(week, name, maId) || []; } catch { return []; }
   return eigene.map((e) => {
@@ -29,7 +29,7 @@ export function schichtenAusWoche(week, name, statusVon, { maId = null, jetzt = 
     const d = dayDate(week.monday, e.tag);
     const b = beginnText(e.uhrzeit);
     const beginn = d && b ? new Date(d.getFullYear(), d.getMonth(), d.getDate(), +b.slice(0, 2), +b.slice(3)).getTime() : null;
-    let darf = true; try { darf = selbstAntwortErlaubt(e, week.monday, jetzt); } catch { darf = true; }
+    let darf = true; try { darf = typeof selbstAntwortErlaubt === "function" ? selbstAntwortErlaubt(e, week.monday, jetzt) : true; } catch { darf = true; }
     return {
       id: String(e.id), datum: d ? isoDay(d) : "", uhrzeit: e.uhrzeit || "", baustelle: e.baustelle || "", status: st.st,
       neueVersion: st.neueVersion === true, uhrzeitAlt: st.uhrzeitAlt || "", uhrzeitNeu: st.uhrzeitNeu || "",
