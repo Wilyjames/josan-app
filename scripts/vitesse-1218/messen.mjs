@@ -87,6 +87,7 @@ if (arg("an", "")) { const rf = (await db.query("select value from public.app_co
 console.error(`[welt] clés de prod posées : ${Object.keys(prodSchluessel).length}`);
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 const rest = new PgRest(db, nutzer);
+const RPC_LOG = [];   // START-RPC 1218
 const supa = http.createServer(async (req, res) => {
   const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET,POST,PATCH,PUT,DELETE,HEAD,OPTIONS", "access-control-expose-headers": "*" };
   if (req.method === "OPTIONS") { res.writeHead(204, cors); return res.end(); }
@@ -94,6 +95,7 @@ const supa = http.createServer(async (req, res) => {
   const body = teile.length ? Buffer.concat(teile).toString("utf8") : undefined;
   let a; try { a = await rest.behandeln({ method: req.method, url: SUPA + req.url, headers: req.headers, body }); }
   catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
+  try { const u = new URL(SUPA + req.url); const name = u.pathname.replace(/^\/rest\/v1\//, ""); if (/^rpc\/|^(zwilling|autopilot|netz|vernetzung)/.test(name)) { let code = null; if (a.status >= 400) { try { code = JSON.parse(a.body || "{}").code || null; } catch { code = null; } } RPC_LOG.push({ ms: Date.now(), m: req.method, name, status: a.status, code }); } } catch { /* journal du banc seulement */ }   // START-RPC : chaque RPC, statut + code PostgREST
   res.writeHead(a.status, { "content-type": "application/json", ...cors, ...(a.headers || {}) });
   res.end(a.body || "");
 });
@@ -172,7 +174,7 @@ await page.fill("input[type=password]", PASSWORT);
 const sZeit0 = await seitenZeit();
 if (arg("abdeckung")) { await cdp.send("Profiler.enable"); await cdp.send("Profiler.startPreciseCoverage", { callCount: false, detailed: false }); }
 if (arg("profil")) { await cdp.send("Profiler.enable"); await cdp.send("Profiler.setSamplingInterval", { interval: 1000 }); await cdp.send("Profiler.start"); }
-const t0 = T();
+const t0 = T(); const t0Wand = Date.now();   // START-RPC
 await page.evaluate(() => document.querySelector("form button[type=submit]").click());
 let menue = null;
 const bisMenue = T() + 240000;
@@ -181,7 +183,7 @@ while (T() < bisMenue) {
   if (s && !s.boot && s.nav && !(await page.locator("input[type=password]").count())) { menue = T(); break; }
   await new Promise((r) => setTimeout(r, 50));
 }
-const tRuhe = await ruhe(3000);
+const tRuhe = await ruhe(3000); const tRuheWand = Date.now();   // START-RPC
 // --profil <fichier> : profil CPU de la connexion au calme, temps PROPRE par fichier source (sourcemaps du build --sourcemap)
 if (arg("profil")) {
   const { profile } = await cdp.send("Profiler.stop");
@@ -211,6 +213,7 @@ aus.start = { menue_ms: menue ? Math.round(menue - t0) : null, ruhe_ms: Math.rou
   js_kb_bis_menue: kb(bis.filter(istJs)), js_n_bis_menue: bis.filter(istJs).length, req_n_bis_menue: bis.length,
   js_kb_bis_ruhe: kb(fenster(t0, tRuhe).filter(istJs)), req_n_bis_ruhe: fenster(t0, tRuhe).length,
   lange: await lange(sZeit0) };
+aus.start.rpc = RPC_LOG.filter((x) => x.ms >= t0Wand && x.ms <= tRuheWand).map((x) => ({ ...x, ms: x.ms - t0Wand }));   // START-RPC : les RPC du démarrage (connexion → calme), statut et code
 { // fin de la vague de démarrage : le dernier départ de requête avant le premier trou de 5 s (après le menu) — ne dépend
   // pas d'une requête lente restée ouverte (une relecture périodique de 30 s, sous Fast 3G, ne se termine pas toujours)
   const starts = [...netz.values()].map((x) => x.s).filter((x) => x >= (menue ?? t0)).sort((a, b) => a - b);
