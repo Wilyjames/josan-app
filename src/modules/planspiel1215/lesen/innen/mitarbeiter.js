@@ -20,7 +20,7 @@
 //
 //  RÈGLES DURES (ordre de la Chefin) :
 //   · les NOMS (règle de la Chefin, 18.12 19:23 : « Le bureau doit voir le nom de tous les Mitarbeiter ») : tout profil du
-//     bureau (les 15 BUERO = leserRpc.js#BUERO_LISTE) voit les vrais noms ; un compte Mitarbeiter voit « Du » pour
+//     bureau (les 15 BUERO = la BUERO_LISTE du lecteur RPC de la Vernetzung) voit les vrais noms ; un compte Mitarbeiter voit « Du » pour
 //     lui-même, jamais un autre nom (« Mitarbeiter n ») — la règle commune _innen.js#namenRegel, jamais recopiée ;
 //   · JAMAIS de motif d'absence : une absence s'écrit « abwesend », sans baustelle ni grund ; un Antrag d'absence
 //     (Urlaub, Krank…) s'écrit « Abwesenheit » ; un Antrag de paie (Vorschuss, Lohn…) ne sort pas du tout ;
@@ -31,7 +31,7 @@
 // ============================================================
 import { kwGrenzen, kwVon, inKw, ueberlapptKw } from "./kw.js";
 import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js";
-// BUERO = la même liste que src/lib/vernetzung/leserRpc.js#BUERO_LISTE (le banc compare les deux) ; leserRpc.js n'est pas
+// BUERO = la même liste que la BUERO_LISTE du lecteur RPC de la Vernetzung (le banc compare les deux) ; leserRpc.js n'est pas
 // importé : il tire Supabase (garde H4 ④).
 import { BUERO } from "../signale.js";
 import { namenRegel } from "./_innen.js";   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
