@@ -2,3 +2,5 @@
 export { v1v2Vergleichen, MOTIVE, V1_KLASSE, NICHT } from "./vergleich.js";
 export { vergleichEcht } from "./echt.js";
 export { V2_VERGLEICH_SCHALTER, v2VergleichAn } from "./schalter.js";
+// C2-PILOT-PROFIL (lot F10) : le registre par profil (lecture ; la porte par profil vient de pilot/profilSchalter.js).
+export { registerJeProfil, fachbereiche, DOMAENE_PROFIL } from "./jeProfil.js";

@@ -12,6 +12,7 @@ import { meineProfile } from "../../../../lib/fixProfileSicht1216.js";
 import { PHASEN, MOTIVE, UMFANG, PROFIL_NAME, phaseStand, anhaltenPruefen, uebergangPruefen, abweichungenZaehlen,
   schluesselJeProfil, pilotLuecken, tagesplan, heuteBerlin } from "../../pilot/plan.js";
 import { pilotKarte } from "../../pilot/schalter.js";
+import { ProfilPilotTor } from "../pilotprofil/ProfilPilot.jsx";   /* C2-PILOT-PROFIL (F10) : concept:v2_pilot_profil_1219 ; AUS : null */
 
 export const PILOT_SICHT = Object.freeze(["chefin", "master"]);
 const NG = () => <span className="v2e-ng">{tt("nicht gemessen")}</span>;
@@ -27,6 +28,7 @@ export function pilotModell({ karte = null, heute = null, befunde = undefined, u
     profile: schluesselJeProfil(),
     luecken: pilotLuecken(),
     tage: tagesplan(heute),
+    karte,
   };
 }
 
@@ -117,6 +119,7 @@ export function V2Pilot({ ich = undefined, karte = undefined, heute = undefined 
           </details>
         ))}
       </div>
+      <ProfilPilotTor karte={m.karte} />
     </section>
   );
 }
