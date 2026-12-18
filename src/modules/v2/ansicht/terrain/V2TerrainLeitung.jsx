@@ -1,0 +1,93 @@
+// ============================================================
+//  V2-TERRAIN · V2TerrainLeitung.jsx — LES VERDICTS DU JOUR EN CARTES, AU TÉLÉPHONE (Leitung en déplacement : Einsatzleitung,
+//  Teamleiter, Geschäftsführung). Concept 10.5 (une main, connexion lente, texte + icône), 10.7 (sources non lues).
+//  Mêmes verdicts et même id que la Lage (useV2Verdikte : la copie, ou les verdicts réels sous concept:v2_echte_daten_1217).
+//  Gestes EXISTANTS seulement : « Schichten prüfen » (ouvre « Unbestätigt », comme le haut de la Lage ; seulement si l'hôte
+//  sait naviguer) et « In der Lage » / « Im Wochenplan » (déplie le même verdict dans la liste V2 de l'hôte, si allumée). Rien n'est écrit ni envoyé.
+//  Visible au téléphone seulement (CSS, < 48rem). Clé concept:v2_ecran_terrain_1217 AUS : `v2TerrainLeitungDazu` rend l'élément tel quel.
+// ============================================================
+import { useMemo } from "react";
+import { tt } from "../../../../i18n.js";
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx";
+import { referenzVerdikte } from "../tranche172.js";
+import { useV2Verdikte } from "../../anschluss/EchtAnsicht.jsx";
+import { heuteIso } from "../../anschluss/QuellenBand.jsx";
+import { v2EchteDatenAn } from "../../anschluss/schalter.js";
+import { terrainAn } from "./schalter.js";
+import { v2LageAn, v2WochenplanAn } from "../schalter.js";
+import { heuteKarten, zaehlungText } from "./leitungModell.js";
+import { useOnline } from "./netz.js";
+import { V2T_CSS } from "./stil.js";
+
+const ORTE = {
+  lage: { wort: "In der Lage", sel: (id) => `[data-anker="v2.lage.kopf"] [data-verdikt="${id}"]`, an: v2LageAn },
+  plan: { wort: "Im Wochenplan", sel: (id) => `[data-anker="v2.wochenplan.band"] [data-verdikt-id="${id}"]`, an: v2WochenplanAn },
+};
+
+/** « In der Lage » / « Im Wochenplan » : déplie la liste V2 de l'hôte et y amène le MÊME verdict. Faux si absent. */
+export function zumVerdikt(id, ort = "lage", doc = typeof document !== "undefined" ? document : null) {
+  try {
+    const o = ORTE[ort]; if (!o) return false;
+    const block = doc && doc.querySelector(o.sel(String(id).replace(/"/g, "")));
+    if (!block) return false;
+    const det = block.closest("details"); if (det) det.open = true;
+    if (block.scrollIntoView) block.scrollIntoView({ behavior: "smooth", block: "center" });
+    return true;
+  } catch { return false; }
+}
+
+/** La vue (pure, testable). */
+export function TerrainLeitungKarten({ karten, kopie = false, online = true, onGehZu = null, ort = null }) {
+  if (!karten) return null;
+  const sprung = ort && ORTE[ort] ? ORTE[ort] : null;
+  const n = zaehlungText(karten.zaehlung);
+  return (
+    <section className="v2e v2t v2t-nurtel" aria-label={tt("Heute auf den Baustellen")} data-anker="v2.terrain.leitung">
+      <V2Stil /><style>{V2T_CSS}</style>
+      <div className="v2e-karte v2e-neu">
+        <NeuMarke />
+        <div className="v2t-kopf"><h3>{tt("Heute auf den Baustellen")}</h3>{n ? <span className="v2t-stand">{tt(n)}</span> : null}</div>
+        {!online ? <p className="v2t-netz" role="status" data-v2t-offline="">{tt("Offline · letzter Stand, Verdikte nicht neu berechnet")}</p> : null}
+        {kopie ? <KopieBand /> : null}
+        {karten.leer ? <p className="v2e-leise" data-v2t-leer="">{tt("Heute ist kein Einsatz mit Pflichtteam geplant.")}</p> : (
+          <div className="v2t-karten">
+            {karten.karten.map((k) => (
+              <article key={k.id} className="v2t-vk" data-zustand={k.zustand} data-verdikt-karte={k.id}>
+                <div className="v2t-vk-kopf"><VerdiktChip v={k} /><span className="v2e-id" title={k.id}>{k.kurz}</span></div>
+                <h4>{tt("Baustelle")} {k.baustelle}</h4>
+                {k.zeit || k.team ? <p className="v2e-leise">{[k.zeit, k.team && tt(k.team)].filter(Boolean).join(" · ")}</p> : null}
+                <p className="v2t-satz">{tt(k.satz)}{k.weitere ? <span className="v2e-leise"> · {k.weitere} {tt(k.weitere === 1 ? "weiterer Grund" : "weitere Gründe")}</span> : null}</p>
+                {k.fehlend.length || k.nichtGelesen.length ? (
+                  <div className="v2e-quellen">
+                    {k.fehlend.map((f) => <span key={f} className="v2e-chip" data-gelesen="nein">{tt("fehlt")}: {f}</span>)}
+                    {k.nichtGelesen.map((q) => <span key={q} className="v2e-chip" data-gelesen="nein">{tt(q)}: {tt("nicht gelesen")}</span>)}
+                  </div>
+                ) : null}
+                <div className="v2t-gesten">
+                  {k.zustand !== "bereit" && onGehZu ? <button type="button" className="v2e-knopf" data-haupt="" data-geste="v2-schichten-pruefen" onClick={() => onGehZu({ view: "unbest", anker: null })}>{tt("Schichten prüfen")}</button> : null}
+                  {sprung ? <button type="button" className="v2e-knopf" data-geste="v2t-zum-verdikt" onClick={() => zumVerdikt(k.id, ort)}>{tt(sprung.wort)}</button> : null}
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/** `ort` : l'hôte (« lage » ou « plan ») ; le saut n'est proposé que si la liste V2 de cet hôte est allumée. */
+export function V2TerrainLeitung({ onGehZu = null, ort = null }) {
+  const verdikte = useV2Verdikte(referenzVerdikte);
+  const echt = v2EchteDatenAn();
+  const online = useOnline();
+  const karten = useMemo(() => heuteKarten(verdikte, { heute: echt ? heuteIso() : null }), [verdikte, echt]);
+  const da = ort && ORTE[ort] && ORTE[ort].an() ? ort : null;
+  return <TerrainLeitungKarten karten={karten} kopie={!echt} online={online} onGehZu={onGehZu} ort={da} />;
+}
+
+/** Le relais des hôtes (Lage, Wochenplan : ligne existante complétée). Clé AUS : `el` lui-même. */
+export function v2TerrainLeitungDazu(el, p = {}) {
+  if (!terrainAn()) return el;
+  return <><V2TerrainLeitung {...p} />{el}</>;
+}
