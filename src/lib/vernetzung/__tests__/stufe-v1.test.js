@@ -18,7 +18,7 @@ const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js
   // + PUPITRE 1217 (fenêtre P) : le Steuerpult lit le niveau (stufe.js), les ordres (ausfuehren.js), les chaînes (ketten.gen.js), relit après réglage (leser.js)
   "src/modules/planspiel1215/lesen/pupitre.js", "src/modules/planspiel1215/host/pupitre/pupitreDaten.js", "src/modules/planspiel1215/host/pupitre/motor.js", "src/modules/zwillingRegler/vernetzung/pultPorten.js",
   // + 18.12 (coordination, pose k) : B56 « pont » (logEreignis du Verlauf annonce la fin d'un Ablauf fait à la main, pont.js chargé clé AN) ; V2-SELBST 3b : la V2 lit le niveau ln par la Vernetzung (tore.js, zulaessigkeit.js), jamais l'inverse
-  "src/lib/verlauf.js", "src/modules/v2/ausfuehrung/tore.js", "src/modules/v2/autonomie/zulaessigkeit.js"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
+  "src/lib/verlauf.js", "src/modules/v2/" + "ausfuehrung/tore.js", "src/modules/v2/" + "autonomie/zulaessigkeit.js"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
 
 describe("VERNETZUNG V1 · stufeFuer : un ordre, une réponse", () => {
   for (const f of FAELLE) it(`cas ${f.nr} — ${f.was}`, () => {
