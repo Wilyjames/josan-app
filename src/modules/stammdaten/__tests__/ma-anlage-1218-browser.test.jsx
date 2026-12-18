@@ -106,10 +106,13 @@ function Zeile({ darf }) {
     h("button", { id: "einladen", onClick: einladen }, "Einladen"));
 }
 function Rahmen() {
+  const [ansicht, setAnsicht] = useState("stamm");
   const [zeigen, setZeigen] = useState(true);
   const [entwurf, setEntwurf] = useState(false);
   const [darf, setDarf] = useState(true);
+  if (ansicht !== "stamm") return h("div", { id: "andere" }, "Wochenplan");
   return h("div", null,
+    h("button", { id: "ansicht", onMouseDown: (e) => e.preventDefault(), onClick: () => setAnsicht("plan") }, "andere Ansicht"),
     h("button", { id: "weg", onMouseDown: (e) => e.preventDefault(), onClick: () => setZeigen(false) }, "weg"),
     h("button", { id: "ohne-recht", onMouseDown: (e) => e.preventDefault(), onClick: () => setDarf(false) }, "ohne Recht"),
     h("button", { id: "neu", onClick: () => setEntwurf(true) }, "+ Mitarbeiter"),
@@ -134,6 +137,26 @@ describe("MA-Anlage 1218 · AN — les gestes du constat, dans Chromium", () => 
     await p.waitForTimeout(400);
     expect(await log(p)).toContain("schreiben name=Testa Beispiel");
     expect(p.fehler).toEqual([]);
+  }, 60000);
+
+  it("quitter la VUE sans blur (l'écran entier change) — le nom est écrit", async (ctx) => {
+    if (C.grund) return ctx.skip();
+    const p = await C.seite(skript);
+    await p.click(NAME); await p.keyboard.press("Control+a"); await p.keyboard.type("Testa Beispiel");
+    await p.click("#ansicht");
+    await p.waitForSelector("#andere"); await p.waitForTimeout(400);
+    expect(await log(p)).toContain("schreiben name=Testa Beispiel");
+    expect(p.fehler).toEqual([]);
+  }, 60000);
+
+  it("pagehide (onglet fermé, application en arrière-plan) pendant la frappe — le nom part", async (ctx) => {
+    if (C.grund) return ctx.skip();
+    const p = await C.seite(skript);
+    await p.click(NAME); await p.keyboard.press("Control+a"); await p.keyboard.type("Testa Beispiel");
+    await p.evaluate(() => window.dispatchEvent(new Event("pagehide")));
+    await p.waitForTimeout(400);
+    expect(await log(p)).toContain("schreiben name=Testa Beispiel");
+    expect(await p.evaluate(() => document.activeElement && document.activeElement.tagName), "le champ garde la main : aucun blur n'a eu lieu").toBe("INPUT");
   }, 60000);
 
   it("xcrrmev : nom tapé puis clic direct sur « Einladen » — l'invitation part APRÈS l'écriture du nom et la voit", async (ctx) => {
