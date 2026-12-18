@@ -3,7 +3,8 @@
 //  Clé CLIENT, lue par perfSchalterAn() (src/lib/imLeerlauf.js). Fiche : docs/schalter/perf-start-schlank-1218.md.
 //  AUS (défaut) : chaque fonction rend exactement le chemin d'hier (BeiSicht rend ses enfants tels quels).
 //  AN :
-//   · BeiSicht : l'enfant n'est monté que lorsque sa place entre dans la fenêtre (IntersectionObserver). Sert à
+//   · BeiSicht : l'enfant n'est monté que lorsque sa place est dans la fenêtre (IntersectionObserver) ET que le
+//     démarrage est fini (première action de la personne, ou nachDerWelle). Sert à
 //     la vue Planspiel « Ausnahmen » en bas de la Lage : son morceau (spaet + geteilt-spaet, ≈ 790 Ko bruts) et
 //     ses lectures ne partent plus au démarrage, mais quand on fait défiler jusqu'à elle.
 //   · nachDerWelle : un préchargement attend la fin du démarrage (document chargé, puis SCHLANK_WARTE_MS, puis repos).
@@ -29,15 +30,36 @@ export function nachDerWelle(fn, warte = SCHLANK_WARTE_MS) {
   return () => { aus = true; if (t) clearTimeout(t); };
 }
 
+// Le démarrage est « fini » à la première action de la personne (défilement, clic, touche) ou après la vague
+// (nachDerWelle). Sans cette porte, la place vide de la vue est à l'écran au premier rendu (la Lage n'a pas encore
+// ses données) : l'observateur la verrait tout de suite et le morceau partirait au démarrage quand même (mesuré).
+let vorbei = false; const warten = new Set(); let gelauscht = false;
+const EREIGNISSE = ["scroll", "wheel", "pointerdown", "keydown", "touchstart"];
+function startVorbei() {
+  if (vorbei) return; vorbei = true;
+  if (typeof window !== "undefined" && window.removeEventListener) for (const e of EREIGNISSE) window.removeEventListener(e, startVorbei, true);
+  for (const f of [...warten]) f(); warten.clear();
+}
+function nachStart(f) {
+  if (vorbei) { f(); return () => {}; }
+  warten.add(f);
+  if (!gelauscht) { gelauscht = true; if (typeof window !== "undefined" && window.addEventListener) for (const e of EREIGNISSE) window.addEventListener(e, startVorbei, { capture: true, passive: true }); nachDerWelle(startVorbei); }
+  return () => warten.delete(f);
+}
+/** Pour les bancs. */
+export function _startVorbeiVergessen() { vorbei = false; gelauscht = false; warten.clear(); }
+
 function Sicht({ children }) {
   const ref = useRef(null);
   const [da, setDa] = useState(() => typeof IntersectionObserver !== "function");
+  const [bereit, setBereit] = useState(() => vorbei);
+  useEffect(() => (bereit ? undefined : nachStart(() => setBereit(true))), [bereit]);
   useEffect(() => {
-    if (da || !ref.current) return undefined;
+    if (da || !bereit || !ref.current) return undefined;
     const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { setDa(true); io.disconnect(); } }, { rootMargin: "200px 0px" });
     io.observe(ref.current);
     return () => io.disconnect();
-  }, [da]);
+  }, [da, bereit]);
   return da ? children : <div ref={ref} aria-hidden="true" data-schlank="wartet" />;
 }
 
