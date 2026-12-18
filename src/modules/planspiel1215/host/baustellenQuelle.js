@@ -4,7 +4,7 @@
 //   · les semaines : celles que le Leitstand a DÉJÀ lues (leitstandLesen : −12 … +4 semaines sous Q6), mesurées par SA fonction
 //     (leitstand/kette.js wocheMessenVoll, vorschau : tous les jours de la semaine comptent) — aucune copie du calcul ;
 //     on n'en garde que jour, Baustelle, projet rattaché (gehoertZuProjekt du Leitstand), maillon 2 (Geplant), maillon 3
-//     (Bestätigt), heures — et le NOM de la personne (e.name) pour un compte du BUREAU seulement (`namen`, règle de la Chefin,
+//     (Bestätigt), heures — et le NOM de la personne (e.name) pour un compte du BUREAU seulement (`namen`, règle du Chef,
 //     18.12. 19:23 : « le bureau doit voir le nom de tous les Mitarbeiter ») ; rien d'autre de la personne (ni fonction, ni
 //     motif, ni montant) ; aucune donnée de paie (maillon 6 jamais lu).
 //   · les projets : ceux que le Leitstand a lus pour ce profil (Leitung, Projektmanager, Statistiker) ; sinon « nicht gelesen » ;

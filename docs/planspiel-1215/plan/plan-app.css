@@ -170,8 +170,10 @@
 .pl-in-app .bau-namen .bau-name text{font-family:var(--jf);font-weight:650;fill:#F4F8FB;letter-spacing:.01em}
 .pl-in-app .bau-namen .bau-name-ohne text{fill:#B9CEDC;font-weight:550}
 .pl-in-app .bau-namen .bau-name:hover rect{fill:rgba(20,40,56,.95)}
+/* INTÉRIEURS 1218 (planspiel:innen_ansicht_1218) : la couche où l'hôte monte l'univers d'un élément (host/innenSchicht.jsx). AUS : jamais posée. */
+.pl-innen{position:absolute;inset:0;z-index:9;border-radius:inherit;overflow:hidden}
 /* ---------- DESIGN PREMIUM 1218 (clé planspiel:design_premium_1218 ; AUS : data-pl-design n'est jamais posé, rien ne change) ----------
-   Demande de la Chefin (18.12.) : la ville prend toute la carte de la porte, de bord à bord ; l'en-tête, les onglets et les outils
+   Demande du Chef (18.12.) : la ville prend toute la carte de la porte, de bord à bord ; l'en-tête, les onglets et les outils
    flottent sur elle en verre fin ; plus de voile. FORME SEULEMENT. La hauteur : la même page qu'avant, la place des onglets
    (désormais flottants, host/design.js) et la marge de la porte reviennent à la ville. --pl-reiter / --pl-oben : p9-design.js. */
 .pl.pl-in-app[data-pl-design]{display:block;height:clamp(30rem,calc(100dvh - 4.625rem),76.875rem);--pl-glas:rgba(7,16,24,.72);--pl-glas-dicht:rgba(7,16,24,.9);--pl-glas-rand:rgba(159,234,255,.15);--pl-glas-innen:rgba(19,40,58,.6);--pl-glas-innen-rand:rgba(159,234,255,.12);--pl-glas-schatten:0 .75rem 2rem rgba(2,6,10,.5),0 .125rem .375rem rgba(2,6,10,.3);--pl-unschaerfe:blur(1rem) saturate(1.35)}

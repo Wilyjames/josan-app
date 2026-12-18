@@ -210,7 +210,7 @@
       if (h > 34) kasten(x - 2, y - h - 1, fa * 0.36, fb * 0.36, 4 + r3 * 5, hell, z.ton); else if (h > 16 && r3 < 0.45) kasten(x + 3, y - h, fa * 0.24, fb * 0.24, 2.6, hell, z.ton); }
     // la lumière de la ville : un halo chaud sur chaque quartier, la brume en haut, la vignette
     g.globalCompositeOperation = "lighter"; VIERTEL.forEach((v, ort) => { const o = ORT[ort]; if (!o || v.n < 8) return; const r = 70 + Math.sqrt(v.n) * 17; if (!drin(o.x, o.y, r)) return; const h = g.createRadialGradient(o.x, o.y, 0, o.x, o.y, r); h.addColorStop(0, "rgba(255,190,120,.075)"); h.addColorStop(1, "rgba(255,190,120,0)"); g.fillStyle = h; g.fillRect(o.x - r, o.y - r, r * 2, r * 2); }); g.globalCompositeOperation = "source-over";
-    // DESIGN PREMIUM 1218 (PL.design) : ni brume ni vignette — la ville nette jusqu'aux bords (le « voile » dont parlait la Chefin)
+    // DESIGN PREMIUM 1218 (PL.design) : ni brume ni vignette — la ville nette jusqu'aux bords (le « voile » dont parlait le Chef)
     if (!PL.design) { const dunst = g.createLinearGradient(0, 0, 0, H * 0.2); dunst.addColorStop(0, "rgba(9,30,44,.55)"); dunst.addColorStop(1, "rgba(9,30,44,0)"); g.fillStyle = dunst; g.fillRect(0, 0, W, H * 0.2); }
     [[0, 0, 110, 0, 1], [W, 0, W - 110, 0, 1], [0, 0, 0, 80, 0], [0, H, 0, H - 80, 0]].forEach(([x0, y0, x1, y1, hor]) => { const r = g.createLinearGradient(x0, y0, x1, y1); r.addColorStop(0, "#050D14"); r.addColorStop(1, "rgba(5,13,20,0)"); g.fillStyle = r; if (hor) g.fillRect(Math.min(x0, x1), 0, 110, H); else g.fillRect(0, Math.min(y0, y1), W, 80); });
     if (!PL.design) { const v = g.createRadialGradient(W / 2, H * 0.5, 760, W / 2, H * 0.5, 1700); v.addColorStop(0, "rgba(5,14,21,0)"); v.addColorStop(1, "rgba(5,14,21,.82)"); g.fillStyle = v; g.fillRect(0, 0, W, H); }
@@ -540,7 +540,9 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   }
   const zuWelt = (cx, cy) => { const r = host.getBoundingClientRect(), f = frei(); return { x: (cx - r.left - einsatz.l - f.w / 2) / cam.k + cam.x, y: (cy - r.top - einsatz.o - f.h / 2) / cam.k + cam.y }; };
   const zuSchirm = (x, y) => { const f = frei(); return { x: einsatz.l + f.w / 2 + (x - cam.x) * cam.k, y: einsatz.o + f.h / 2 + (y - cam.y) * cam.k }; };
-  function zoomAn(cx, cy, faktor) { rahmenArt = null; const vor = zuWelt(cx, cy), k = Math.max(kMin(), Math.min(4.2, cam.k * faktor)); cam.k = k; const nach = zuWelt(cx, cy); cam.x += vor.x - nach.x; cam.y += vor.y - nach.y; cam = grenzen(cam); ziel = null; setzen(); }
+  function zoomAn(cx, cy, faktor) { const anschlag = cam.k >= 4.2 - 1e-6 && faktor > 1.02; rahmenArt = null; const vor = zuWelt(cx, cy), k = Math.max(kMin(), Math.min(4.2, cam.k * faktor)); cam.k = k; const nach = zuWelt(cx, cy); cam.x += vor.x - nach.x; cam.y += vor.y - nach.y; cam = grenzen(cam); ziel = null; setzen();
+    // INTÉRIEURS 1218 : au zoom maximal, zoomer encore sur un élément « entre » dedans (p6 : son univers, clé AN ; AUS : personne n'agit)
+    if (anschlag) { const t = document.elementFromPoint(cx, cy), o = t && t.closest ? t.closest(".o") : null; if (o && o.dataset.o) ruf("hinein", o.dataset.o); } }
   // la ville peinte : une image de toute la ville (faite une fois) suit la caméra ; dès qu'on s'arrête de près, la partie visible est repeinte nette
   function cacheBauen() { S0 = host.clientWidth < 700 ? 0.85 : 1.25; cache = document.createElement("canvas"); cache.width = Math.round(W * S0); cache.height = Math.round(H * S0); const g = cache.getContext("2d"); g.setTransform(S0, 0, 0, S0, 0, 0); stadtMalen(g, null); }
   function leinwand(scharf) {

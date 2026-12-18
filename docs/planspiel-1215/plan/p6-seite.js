@@ -318,11 +318,30 @@
       const unter = i ? (/^dossier\./.test(id) ? "Dossier unterwegs · antippen" : /^bau\./.test(id) ? i.kurz || "Baustelle" /* BAUSTELLEN 1218 */ : PL.ORT.has(id) ? (i.lohn ? "Lohn · bleibt außen" : i.kurz || "") : `Baustein im Viertel ${PL.name(PL.heim(id))}`) : `${z.id ? "Baustein" : "Zeile des Katalogs"} · Viertel ${PL.name(z.ort)}`;
       tipp.innerHTML = `${esc(name)}${unter ? `<small>${esc(unter)}</small>` : ""}`; tipp.hidden = false; const r = buehne.getBoundingClientRect(), x = Math.min(r.width - tipp.offsetWidth - 8, Math.max(8, e.clientX - r.left + 14)), y = Math.max(8, e.clientY - r.top - tipp.offsetHeight - 12); tipp.style.left = `${x / 16}rem`; tipp.style.top = `${y / 16}rem`;
     });
-    K.an("klick", (id, e) => { oeffne(id, null, { vonKarte: true }); if (e && e.type === "keydown") requestAnimationFrame(() => { const z = seite.hidden ? null : seite.querySelector(".pl-blatt .pl-zu"); if (z) z.focus(); }); });   // O12 : au clavier, la fiche ouverte reçoit le focus (sinon 59 bâtiments avant elle)
-    K.an("haus", (z) => { if (z.id) oeffne(z.id, null, { vonKarte: true }); else oeffneZeile(z.zeile, true); });
+    // ---------- INTÉRIEURS 1218 (planspiel:innen_ansicht_1218) : un clic sur un élément → son univers, monté par l'hôte ----------
+    // AUS : APP.innen n'existe pas, innenAuf rend false avant de toucher quoi que ce soit (la fiche d'hier s'ouvre comme avant).
+    let INNEN_EL = null;
+    function innenZu(fokus) { if (!INNEN_EL) return; INNEN_EL.remove(); INNEN_EL = null; wurzel.removeAttribute("data-innen"); einsatz(true); if (fokus && fokus.isConnected && fokus.focus) fokus.focus(); }
+    function innenAuf(id) {
+      const I = APP && APP.innen; if (!I || typeof I.was !== "function" || typeof I.oeffnen !== "function") return false;
+      const w = I.was(id); if (!w || w.art !== "innen") return false;
+      if (S.aktiv()) S.ende(); deckeZu(); startAus(); tipp.hidden = true; if (offenKarte()) B.schliessen();
+      // le quartier du fil : celui que la ville donne à l'élément (PL.heim) ; une maison « bau.* » est dans le quartier des Baustellen
+      const vorher = document.activeElement, info = PL.info(id), bau = /^bau\./.test(id), heim = bau ? null : PL.heim ? PL.heim(id) : null;
+      innenZu(null);
+      INNEN_EL = document.createElement("section"); INNEN_EL.className = "pl-innen";
+      wurzel.appendChild(INNEN_EL); wurzel.setAttribute("data-innen", "");
+      const ok = I.oeffnen(INNEN_EL, id, { kw: PL.bauWoche ? PL.bauWoche() : null, titel: info ? info.name : null, viertel: bau ? "Baustellen" : heim && heim !== id ? PL.name(heim) : null, zu: () => innenZu(vorher),
+        einstellen: bau || /^bs\./.test(id) ? null : () => { innenZu(null); oeffne(id, "stellen", { vonKarte: true }); } });   // les fiches des Baustellen (p8) n'ont pas d'onglet Einstellen
+      if (!ok) { innenZu(vorher); return false; }
+      return true;
+    }
+    K.an("klick", (id, e) => { if (innenAuf(id)) return; oeffne(id, null, { vonKarte: true }); if (e && e.type === "keydown") requestAnimationFrame(() => { const z = seite.hidden ? null : seite.querySelector(".pl-blatt .pl-zu"); if (z) z.focus(); }); });   // O12 : au clavier, la fiche ouverte reçoit le focus (sinon 59 bâtiments avant elle)
+    K.an("haus", (z) => { if (z.id && innenAuf(z.id)) return; if (z.id) oeffne(z.id, null, { vonKarte: true }); else oeffneZeile(z.zeile, true); });
+    K.an("hinein", (id) => { innenAuf(id); });   // INTÉRIEURS 1218 : zoomer au-delà du maximum sur un élément ouvre son univers (AUS : rien)
     K.an("leer", () => { if (S.aktiv()) return; if (offenKarte()) B.schliessen(); });
     document.addEventListener("keydown", (e) => {
-      if (!wurzel.isConnected) return;   // dans l'app : la page n'est pas affichée
+      if (!wurzel.isConnected || INNEN_EL) return;   // dans l'app : la page n'est pas affichée ; INTÉRIEURS 1218 : la couche a ses touches
       if (e.key === "Escape") { if (!decke.hidden) { deckeZu(); e.preventDefault(); return; } if (S.aktiv()) { S.ende(); e.preventDefault(); return; } if (offenKarte()) { B.schliessen(); e.preventDefault(); return; } if (FRAGE) { frage(null); e.preventDefault(); } return; }
       if (S.aktiv() && !/^(INPUT|TEXTAREA)$/.test((e.target.tagName || "")) && !(e.target.closest && e.target.closest("[data-schiene]")) && S.taste(e)) e.preventDefault();
     });
@@ -333,7 +352,7 @@
     // ---------- départ ----------
     kopfMalen(); fragenMalen(); markenSetzen(); seiteZeigen(true);
     if (!merkLesen().start) { startEl.hidden = false; startEl.innerHTML = `<button class="pl-zu" data-zu="1" aria-label="Schließen">×</button><span class="pl-start-k"><i>${K.bild("stadt", 14)}</i>Planspiel · So geht's</span><b>Dein Betrieb als Stadt</b><p>Tippe ein Gebäude an: die Stadt zeigt seine Verbindungen, und daneben steht, was dort passiert und was du einstellen kannst.</p><div><button class="pl-kn haupt" data-spiel="tour">${K.bild("spiel", 15)} Rundgang</button><button class="pl-kn" data-spiel="kreis">${K.bild("regler", 15)} Der Regelkreis</button></div>`; }
-    window.PL_SEITE = { frage, oeffne, oeffneZeile, bezuegeVon, dauerStart, fragenMalen, einsatz: () => einsatz(), ich: (p) => { if (!APP && p && hat(p) && p !== "lohn") { ICH = p; M.rolle(p); kopfMalen(); } return ICH; }, stand: () => ({ frage: FRAGE, ich: ICH, karte: B.id(), zeile: B.zeile(), spielt: S.aktiv(), dauer: !!DAUER }) };
+    window.PL_SEITE = { frage, oeffne, oeffneZeile, innen: (id) => innenAuf(id), bezuegeVon, dauerStart, fragenMalen, einsatz: () => einsatz(), ich: (p) => { if (!APP && p && hat(p) && p !== "lohn") { ICH = p; M.rolle(p); kopfMalen(); } return ICH; }, stand: () => ({ frage: FRAGE, ich: ICH, karte: B.id(), zeile: B.zeile(), spielt: S.aktiv(), dauer: !!DAUER }) };
     window.PL_BEREIT = true;
   } catch (e) { console.error(e); app.textContent = `Fehler: ${e.message}`; }
 })();
