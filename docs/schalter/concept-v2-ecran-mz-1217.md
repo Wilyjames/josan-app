@@ -4,6 +4,8 @@
 Lue par `src/modules/v2/ansicht/mz/schalter.js` (`v2MzAn`) ; montée au-dessus de « Mein digitaler Zwilling »
 via le relais `src/modules/v2/ansicht/mz/host.jsx` `mitV2Mz`, posé par `src/modules/tagesbericht/index.js` (lignes 15 et 19 complétées, aucune ligne ajoutée) ; MeinZwilling.jsx reste à l'octet.
 
+**Profil** : jeder Büro-Profil mit der Ansicht „mein_zwilling“ (`src/modules/tagesbericht/schalter.js:338`, Schlüssel zwilling:mein_zwilling_1205) ; der Server filtert (tagesbericht_mein_zwilling_lesen) ; Inhalt je Profil nach `src/modules/v2/ansicht/mz/modell.js` REGELN.
+
 **Rückweg** : clé absente ou ≠ "an" → le relais rend l'écran d'hier (même type, mêmes props) : rien n'est lu, rien
 n'est calculé, l'écran est identique à l'octet.
 
