@@ -30,7 +30,7 @@ const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 const BASIS = "76c59a76b5";   // reprise/pose-1217-k au départ de la fenêtre
 const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
-const ohneMzA = (s) => s.replace(" onGehZu={kachelGehZu(onGehZu, { heute })} zeitraumStart={kachelRueckZeitraum() || undefined} />", " onGehZu={onGehZu} />").replace(' import { kachelGehZu, kachelRueckZeitraum } from "../../v2/ansicht/warum/kachelWeg.js";', "");   // V2-MZ Lot C·A (arbitrage COORD 21:31) : SEUL ce complément de Leitstand.jsx est retiré de la comparaison à l'octet
+import { leitstandOhneErgaenzungen as ohneErgaenzungen } from "../../../__tests__/_leitstandErgaenzungen.js";   // arbitrage COORD 21:55 : UNE liste nommée des compléments permis de Leitstand.jsx (MZ-A, QUELLEN-L4, …) ; un complément inconnu reste et fait tomber la garde
 const WC = (s) => s.split("\n").length;
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
@@ -238,7 +238,7 @@ describe("⑤ gardes", () => {
   const dateien = fs.readdirSync(path.join(WURZEL, T)).filter((f) => /\.(jsx?|mjs)$/.test(f)).map((f) => `${T}/${f}`);
   it("hôtes : une ligne existante complétée, aucune ligne ajoutée", () => {
     for (const p of ["src/modules/ma-design/MaHeute.jsx", "src/modules/v2/ansicht/V2LageKopf.jsx", "src/modules/v2/ansicht/planHost.jsx"]) expect(WC(lies(p)), p).toBe(WC(basis(p)));
-    expect(ohneMzA(lies("src/modules/zwillingRegler/leitstand/Leitstand.jsx")), "Leitstand.jsx à l'octet (banc V2-RACCORD)").toBe(basis("src/modules/zwillingRegler/leitstand/Leitstand.jsx"));
+    expect(ohneErgaenzungen(lies("src/modules/zwillingRegler/leitstand/Leitstand.jsx")), "Leitstand.jsx à l'octet (banc V2-RACCORD)").toBe(basis("src/modules/zwillingRegler/leitstand/Leitstand.jsx"));
     for (const p of ["src/legacy/App.jsx", "src/components/AssistentFrage.jsx"]) { try { expect(lies(p), p).toBe(basis(p)); } catch (e) { if (!/ENOENT|exists on disk/.test(String(e))) throw e; } }
   });
   it("aucune écriture, aucun envoi, aucune notification, aucune affectation ; aucune paie, aucun supabase", () => {
