@@ -55,7 +55,14 @@ export function bildRaenge(nMig, nAlle) {
 }
 
 async function sitzungNackt(db) {
-  const r = (await db.query(`select current_user = session_user as rolle, coalesce(pg_my_temp_schema(), 0) = 0 as temp,
+  //  C24 (18.12) : « pas de table temporaire » se lit sur les OBJETS du schéma temporaire de la session (tables, fonctions,
+  //  types) ; le schéma lui-même reste nommé au catalogue une fois créé, même vidé (une migration qui pose puis retire
+  //  son aide pg_temp.* laisse la session nue).
+  const r = (await db.query(`select current_user = session_user as rolle,
+    coalesce(pg_my_temp_schema(), 0) = 0 or not exists (
+      select 1 from pg_class where relnamespace = pg_my_temp_schema()
+      union all select 1 from pg_proc where pronamespace = pg_my_temp_schema()
+      union all select 1 from pg_type where typnamespace = pg_my_temp_schema()) as temp,
     (select count(*) from pg_listening_channels()) = 0 as stumm`)).rows[0];
   return r.rolle && r.temp && r.stumm;
 }
