@@ -130,7 +130,7 @@ describe("R6 · migration 20261218490000", () => {
     expect((await q("select klasse from public.tabellen_klassen where tabelle = 'zwilling_entscheidungen'"))[0].klasse).toBe("betrieb");
     await db.exec(lies(INV));
     expect((await q("select count(*)::int n from public.zwilling_entscheidungen"))[0].n).toBe(3);
-    expect((await q("select count(*)::int n from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public' and (p.proname like 'zwilling_entscheidung%' or p.proname like 'v2_dossier%')"))[0].n).toBe(0);
+    expect((await q("select count(*)::int n from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public' and p.proname = any(array['zwilling_entscheidung_speichern', 'zwilling_entscheidung_entscheiden', 'zwilling_entscheidung_verwerfen', 'zwilling_entscheidungen_lesen', 'v2_dossier_an', 'v2_dossier_paie', 'v2_dossier_zeile', 'v2_dossier_verbotene_schluessel'])"))[0].n).toBe(0);   // les fonctions de R6 seulement (G3 a les siennes)
     expect((await q("select count(*)::int n from public.zwilling_auftraege"))[0].n).toBe(2);
   });
 });

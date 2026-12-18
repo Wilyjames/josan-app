@@ -23,10 +23,15 @@ export const SCHLUESSEL_PREFIX = "v2dossier";
 const NIE = /(^|[-:_.\s])(lohn|paie|gehalt|lohnsaetze)([-:_.\s]|$)/i;
 /** Clés interdites dans un dossier (paie, motif d'absence) — même règle que public.v2_dossier_verbotene_schluessel. */
 const VERBOTEN = /(lohn|gehalt|paie|stundensatz|lohnsatz|brutto|netto|verdienst|abwesenheitsgrund|abwesenheit_grund|abwesenheitsart|krank|urlaub|motiv)/i;
-/** Vrai si un objet porte, à toute profondeur, une clé de paie ou de motif d'absence. */
-export function verboteneSchluessel(x) {
-  if (Array.isArray(x)) return x.some(verboteneSchluessel);
-  if (x && typeof x === "object") return Object.entries(x).some(([k, v]) => VERBOTEN.test(k) || verboteneSchluessel(v));
+/** AUDIT §19 G6 (18.12, clé v2audit:g6_wohnort_1218, AUS) : le lieu de VIE d'une personne non plus (jamais de ville d'un
+ *  Mitarbeiter) — même règle que public.v2_dossier_verbotene_schluessel (20261218540000). Le lieu d'une Baustelle reste permis. */
+export const WOHNORT_SCHALTER = "v2audit:g6_wohnort_1218";
+const WOHNORT = /(wohnort|wohnadresse|wohnsitz|heimatort|anschrift|privatadresse)/i;
+export function wohnortAn(karte = schalterAn) { try { return karte(WOHNORT_SCHALTER) === true; } catch { return false; } }
+/** Vrai si un objet porte, à toute profondeur, une clé de paie ou de motif d'absence (et, clé G6 AN, de lieu de vie). */
+export function verboteneSchluessel(x, mitWohnort = wohnortAn()) {
+  if (Array.isArray(x)) return x.some((y) => verboteneSchluessel(y, mitWohnort));
+  if (x && typeof x === "object") return Object.entries(x).some(([k, v]) => VERBOTEN.test(k) || (mitWohnort && WOHNORT.test(k)) || verboteneSchluessel(v, mitWohnort));
   return false;
 }
 const WIRKUNGEN = Object.freeze(["nichts", "signal", "vorschlag", "wartet_ja", "einspruch_frist"]);
@@ -62,7 +67,8 @@ export function zumSpeichern(d, gesten = {}) {
   const a = d.ausgang || {};
   const diagnose = { stichtag: a.stichtag ?? null, versionen: { ...(a.versionen || {}) }, quellen: { ...(a.quellen || {}) },
     fehlendeLesung: [...(a.fehlendeLesung || [])], einheiten: [...(a.einheiten || [])] };
-  if (verboteneSchluessel(diagnose) || verboteneSchluessel(d.mandat) || verboteneSchluessel(optionen)) return { ok: false, fehler: "Lohn oder Abwesenheitsgrund ist tabu" };
+  const w = wohnortAn();
+  if (verboteneSchluessel(diagnose, w) || verboteneSchluessel(d.mandat, w) || verboteneSchluessel(optionen, w)) return { ok: false, fehler: "Lohn, Abwesenheitsgrund oder Wohnort ist tabu" };
   return { ok: true, zeile: { p_id: d.id, p_objekt: txt(d.mandat.objekt), p_diagnose: diagnose, p_mandat: { ...d.mandat }, p_optionen: optionen } };
 }
 
@@ -153,4 +159,36 @@ export async function letzterDossierFuer(objekt, { rpc, karte } = {}) {
   const treffer = r.dossiers.filter((d) => d && txt(d.objekt) === o)
     .sort((a, b) => String(b.erstellt_am || "").localeCompare(String(a.erstellt_am || "")) || String(b.id).localeCompare(String(a.id)));
   return { lief: true, dossier: treffer[0] || null };
+}
+
+// ------------------------------------------------------------
+//  AUDIT §19 G3 (18.12, clé v2audit:g3_messung_1218, AUS) — la mesure du résultat d'une décision exécutée (migration
+//  20261218540100) : population, période, résultat, source (zeit/vertraege.js pruefeMessung). Ajoutée, jamais réécrite.
+// ------------------------------------------------------------
+export const MESSUNG_SCHALTER = "v2audit:g3_messung_1218";
+export function messungAn(karte = schalterAn) {
+  try { return speicherAn(karte) && karte(MESSUNG_SCHALTER) === true; } catch { return false; }
+}
+const MESS_FELDER = Object.freeze(["population", "referenzzeit", "ergebnis", "quelle"]);
+/** Enregistre une observation pour un dossier décidé et exécuté. → { lief, messung?, grund?, fehlt? } */
+export async function messungErfassen(gespeichert, m = {}, { rpc, karte } = {}) {
+  if (!messungAn(karte)) return { lief: false, grund: "aus" };
+  if (!gespeichert || !gespeichert.id || typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+  const fehlt = MESS_FELDER.filter((k) => !txt(m[k]) || txt(m[k]).length > 300);
+  if (fehlt.length) return { lief: false, grund: "ungueltig", fehlt };
+  const r = await rpc("zwilling_entscheidung_messen", { p_id: gespeichert.id, p_population: txt(m.population), p_referenzzeit: txt(m.referenzzeit),
+    p_ergebnis: txt(m.ergebnis), p_quelle: txt(m.quelle) });
+  return serverFehler(r) ? { lief: false, grund: "server", code: r ? r.code || "" : "" } : { lief: true, messung: r };
+}
+/** Les observations de ces dossiers, groupées par id. → { lief, je?: { [id]: Messung[] }, grund? } */
+export async function messungenLesen(ids = [], { rpc, karte } = {}) {
+  if (!messungAn(karte)) return { lief: false, grund: "aus" };
+  if (typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+  const l = [...new Set((Array.isArray(ids) ? ids : []).map(txt).filter(Boolean))].slice(0, 200);
+  if (!l.length) return { lief: true, je: {} };
+  const r = await rpc("zwilling_entscheidung_messungen_lesen", { p_ids: l });
+  if (!Array.isArray(r)) return { lief: false, grund: "server", code: r ? r.code || "" : "" };
+  const je = {};
+  for (const x of r) if (x && x.entscheidung_id) (je[x.entscheidung_id] = je[x.entscheidung_id] || []).push(x);
+  return { lief: true, je };
 }

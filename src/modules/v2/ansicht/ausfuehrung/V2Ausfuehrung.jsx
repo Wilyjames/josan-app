@@ -17,10 +17,12 @@ import { tt } from "../../../../i18n.js";
 import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung, ZpStatus } from "../../../zwillingRegler/premium/Teile.jsx";
 import { gesteVon } from "../../../../lib/vernetzung/gesten.js";
 import { AUFTRAG_PORTEN, jaSagen, neinSagen, rueckgaengigMachen } from "../../../../lib/vernetzung/ausfuehren.js";
-import { dossierLesen } from "../../dossier/speicher.js";
+import { dossierLesen, messungAn, messungenLesen, messungErfassen } from "../../dossier/speicher.js";
 import { v2AusfuehrungAn, audit19An } from "./schalter.js";
 import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dreiFragen } from "./stand.js";
 
+/** G3 : les quatre champs d'une mesure (zeit/vertraege.js pruefeMessung + la source). */
+const MESS_FELDER = Object.freeze([["ergebnis", "Ergebnis"], ["population", "Wer oder was (Population)"], ["referenzzeit", "Zeitraum"], ["quelle", "Quelle"]]);
 const STAND = { erfolgreich: "ok", abgelehnt: "warn", wartet: "ungemessen", rueckgaengig: "ungemessen", ohne_wirkung: "ungemessen", offen: "ungemessen", verworfen: "ungemessen", nicht_gelesen: "ungemessen" };
 
 /** Le client serveur de l'app, chargé au premier appel (comme SelbstFaelle.jsx). */
@@ -50,6 +52,10 @@ export function ausfuehrungDazu(karte = undefined) {
 export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adresse = typeof window !== "undefined" && window.location ? window.location.search : "" }) {
   const fokus = dossierAusAdresse(adresse);
   const drei = audit19An(karte);
+  const mess = drei && messungAn(karte);   // AUDIT §19 G3 (clé v2audit:g3_messung_1218, AUS : rien lu, rien montré)
+  const [je, setJe] = useState({});
+  const [formular, setFormular] = useState(null);   // { id, werte } : la mesure en cours de saisie
+
   const [liste, setListe] = useState(null);
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
@@ -63,7 +69,9 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
       if (f.lief) l = [...f.dossiers, ...l];
     }
     setListe(fokus ? [...l.filter((d) => d.id === fokus), ...l.filter((d) => d.id !== fokus)] : l);
+    if (mess) { const m = await messungenLesen(l.map((d) => d.id), { rpc: dienste.rpc, karte }); setJe(m.lief ? m.je : {}); }
   };
+  const feld = (k, v) => setFormular((f) => (f ? { ...f, werte: { ...f.werte, [k]: v } } : f));
   useEffect(() => { lesen(); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const tun = async (f, gut) => {
     setLaeuft(true);
@@ -89,6 +97,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
             const g = d.auftrag ? dienste.gesteVon(d.auftrag.geste) : null;
             const akt = erlaubteAktionen(d, g);
             const rs = rueckgaengigSatz(d, g);
+            const messbar = d.phase === "entschieden" && ["erfolgreich", "ohne_wirkung"].includes(z.zustand);
             const meta = [
               z.option ? `${tt("Gewählt")}: ${z.option}` : "",
               z.entschiedenAm ? `${tt("Entschieden am")} ${z.entschiedenAm}` : "",
@@ -98,7 +107,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
               z.nichtGelesen.length ? `${tt("nicht gelesen")}: ${z.nichtGelesen.join(", ")}` : "",
               akt.includes("neu_entscheiden") ? tt("Neu entscheiden: das Dossier neu rechnen (ein neuer Auftrag, kein zweiter Versuch desselben)") : "",
               frage === d.id ? `${tt(rs.stelltHer)} · ${tt("Bleibt")}: ${tt(rs.bleibt)}` : "",
-              ...(drei ? (({ versprochen, getan, belege }) => [`${tt("Versprochen")}: ${versprochen}`, `${tt("Getan")}: ${getan}`, `${tt("Belegt durch")}: ${belege}`])(dreiFragen(d)) : []),   // AUDIT §19.3 (clé concept:v2_audit_19_1218, AUS : rien)
+              ...(drei ? (({ versprochen, getan, belege }) => [`${tt("Versprochen")}: ${versprochen}`, `${tt("Getan")}: ${getan}`, `${tt("Belegt durch")}: ${belege}`])(dreiFragen(d, mess ? je[d.id] || [] : null)) : []),   // AUDIT §19.3 (clé concept:v2_audit_19_1218, AUS : rien)
             ].filter(Boolean).join(" · ");
             return (
               <ZpZeile key={d.id} titel={z.objekt} meta={meta} data-dossier={d.id} data-zustand={z.zustand} data-fokus={d.id === fokus ? "ja" : undefined}
@@ -112,8 +121,19 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
                     {akt.includes("rueckgaengig") && frage !== d.id ? <ZpAktion art="sek" disabled={laeuft} onClick={() => setFrage(d.id)}>{tt("Rückgängig …")}</ZpAktion> : null}
                     {akt.includes("rueckgaengig") && frage === d.id ? <ZpAktion disabled={laeuft} onClick={() => tun(() => zurueck(d), "Rückgängig gemacht.")}>{tt("Ja, zurücknehmen")}</ZpAktion> : null}
                     {akt.includes("rueckgaengig") && frage === d.id ? <ZpAktion art="sek" disabled={laeuft} onClick={() => setFrage(null)}>{tt("Abbrechen")}</ZpAktion> : null}
+                    {mess && messbar && (!formular || formular.id !== d.id) ? <ZpAktion art="sek" disabled={laeuft} onClick={() => setFormular({ id: d.id, werte: {} })}>{tt("Ergebnis erfassen")}</ZpAktion> : null}
                   </>
-                )} />
+                )}
+                mehr={mess && formular && formular.id === d.id ? (
+                  <div className="zp-felder" data-messung={d.id}>
+                    <p>{tt("Was wurde gemessen? Kein persönlicher Betrag, kein Name.")}</p>
+                    {MESS_FELDER.map(([k, l]) => (
+                      <label key={k} className="zp-feld">{tt(l)}<input type="text" value={formular.werte[k] || ""} onChange={(e) => feld(k, e.target.value)} aria-label={tt(l)} data-feld={k} /></label>
+                    ))}
+                    <ZpAktion disabled={laeuft} onClick={() => tun(async () => { const r = await messungErfassen(d, formular.werte, { rpc: dienste.rpc, karte }); if (r.lief) setFormular(null); return r; }, "Messung gespeichert.")}>{tt("Messung speichern")}</ZpAktion>
+                    <ZpAktion art="sek" disabled={laeuft} onClick={() => setFormular(null)}>{tt("Abbrechen")}</ZpAktion>
+                  </div>
+                ) : null} />
             );
           })}
         </ZpListe>
