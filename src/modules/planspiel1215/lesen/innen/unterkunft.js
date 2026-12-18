@@ -22,7 +22,9 @@ import { kwGrenzen, kwVon, ueberlapptKw } from "./kw.js";
 export const DOMAENE = "unterkunft";
 export const INNEN_UNTERKUNFT_SCHALTER = "planspiel:innen_unterkunft_1218";   // littérale : scripts/messung-schalter-manifest.mjs la lit
 export const INNEN_SCHLUESSEL = innenSchluessel(DOMAENE);
-export const ANSICHTEN = Object.freeze(["unterkunft"]);
+// les ÉCRANS (noms de vue) qui ouvrent cet intérieur — pas des rôles : le droit vient de ansichtenVon(profil) (role_permissions)
+const SICHTEN_UNTERKUNFT = Object.freeze(["unterkunft"]);
+export const ANSICHTEN = SICHTEN_UNTERKUNFT;
 export const QUELLEN = Object.freeze(["unterkuenfte", "baustellen", "mitarbeiter", "signale"]);
 export const ABLAUF_IDS = Object.freeze([
   "d1_befehle_unterkunft", "unterkunft_ablauf_haus", "unterkunft_ablauf_vertrag_zahlung", "unterkunft_ablauf_kaution_schluessel",

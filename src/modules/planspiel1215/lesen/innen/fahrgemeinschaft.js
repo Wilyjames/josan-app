@@ -24,7 +24,9 @@ import { kwGrenzen, kwVon, inKw } from "./kw.js";
 export const DOMAENE = "fahrgemeinschaft";
 export const INNEN_FAHRGEMEINSCHAFT_SCHALTER = "planspiel:innen_fahrgemeinschaft_1218";   // littérale : scripts/messung-schalter-manifest.mjs la lit
 export const INNEN_SCHLUESSEL = innenSchluessel(DOMAENE);
-export const ANSICHTEN = Object.freeze(["fahrgemeinschaft"]);
+// les ÉCRANS (noms de vue) qui ouvrent cet intérieur — pas des rôles : le droit vient de ansichtenVon(profil) (role_permissions)
+const SICHTEN_FAHRGEMEINSCHAFT = Object.freeze(["fahrgemeinschaft"]);
+export const ANSICHTEN = SICHTEN_FAHRGEMEINSCHAFT;
 export const QUELLEN = Object.freeze(["fahrgemeinschaften", "vorschlaege", "probleme", "baustellen", "mitarbeiter", "signale"]);
 export const ABLAUF_IDS = Object.freeze([
   "d1_befehle_fahrgemeinschaft", "fahrgemeinschaft_ablauf_vorschlag", "fahrgemeinschaft_ablauf_pflege",

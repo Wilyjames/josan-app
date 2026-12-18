@@ -3,10 +3,10 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 115,
+  "tor": 122,
   "admin_fest": 65,
-  "empfaenger": 98,
-  "kein_recht": 55,
+  "empfaenger": 106,
+  "kein_recht": 80,
   "standardliste": 33,
   "zuordnung": 36
  },
@@ -4643,6 +4643,428 @@
    "einordnung": "tor",
    "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
    "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. Recht hors des quatre règles de l'arbitrage : rangé au plus proche (liste de profils de bureau), à confirmer."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/_innen.js#konstante#LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/_innen.js:26",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. ce que seule la Leitung voit dans l'intérieur (Zentrale, fil, quartiers, intérieur d'un autre profil)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/baustelle.js#konstante#LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/baustelle.js:49",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. ce que seule la Leitung voit dans l'intérieur (Zentrale, fil, quartiers, intérieur d'un autre profil)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/fahrgemeinschaft.js#einzelkonstante#DOMAENE = \"fahrgemeinschaft\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/fahrgemeinschaft.js:24",
+   "rollen": [
+    "fahrgemeinschaft"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. nom du domaine de l'intérieur (même mot qu'un profil), pas un droit."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/fahrgemeinschaft.js#konstante#SICHTEN_FAHRGEMEINSCHAFT = [\"fahrgemeinschaft\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/fahrgemeinschaft.js:28",
+   "rollen": [
+    "fahrgemeinschaft"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. noms d'ÉCRANS qui ouvrent l'intérieur ; le droit vient de ansichtenVon(profil) (role_permissions) via darfInnen."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/fuhrpark.js#einzelkonstante#DOMAENE = \"fuhrpark\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/fuhrpark.js:25",
+   "rollen": [
+    "fuhrpark"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. nom du domaine de l'intérieur (même mot qu'un profil), pas un droit."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/kraftstoff.js#einzelkonstante#DOMAENE = \"kraftstoff\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/kraftstoff.js:24",
+   "rollen": [
+    "kraftstoff"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. nom du domaine de l'intérieur (même mot qu'un profil), pas un droit."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/material.js#einzelkonstante#DOMAENE = \"material\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/material.js:26",
+   "rollen": [
+    "material"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. nom du domaine de l'intérieur (même mot qu'un profil), pas un droit."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/mitarbeiter.js#konstante#LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/mitarbeiter.js:42",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. ce que seule la Leitung voit dans l'intérieur (Zentrale, fil, quartiers, intérieur d'un autre profil)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/buchhaltung.js#einzelkonstante#PROFIL = \"lohn\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/buchhaltung.js:6",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. le profil que l'intérieur DÉCRIT (cible) ; le droit de le lire est darfProfilInnen (Leitung ou soi-même)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/chefin.js#einzelkonstante#PROFIL = \"chefin\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/chefin.js:5",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. le profil que l'intérieur DÉCRIT (cible) ; le droit de le lire est darfProfilInnen (Leitung ou soi-même)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/einsatzleiter.js#einzelkonstante#PROFIL = \"einsatzleiter\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/einsatzleiter.js:5",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. le profil que l'intérieur DÉCRIT (cible) ; le droit de le lire est darfProfilInnen (Leitung ou soi-même)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/fahrgemeinschaft.js#einzelkonstante#PROFIL = \"fahrgemeinschaft\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/fahrgemeinschaft.js:5",
+   "rollen": [
+    "fahrgemeinschaft"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. le profil que l'intérieur DÉCRIT (cible) ; le droit de le lire est darfProfilInnen (Leitung ou soi-même)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/fuhrpark.js#einzelkonstante#PROFIL = \"fuhrpark\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/fuhrpark.js:5",
+   "rollen": [
+    "fuhrpark"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. le profil que l'intérieur DÉCRIT (cible) ; le droit de le lire est darfProfilInnen (Leitung ou soi-même)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/kern.js#einzelkonstante#LOHN = \"lohn\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/kern.js:59",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Lohn — nur Ausschluss",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. la paie est exclue de l'intérieur du profil (jamais montrée)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/kern.js#konstante#LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/kern.js:54",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. ce que seule la Leitung voit dans l'intérieur (Zentrale, fil, quartiers, intérieur d'un autre profil)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/kraftstoff.js#einzelkonstante#PROFIL = \"kraftstoff\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/kraftstoff.js:5",
+   "rollen": [
+    "kraftstoff"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. le profil que l'intérieur DÉCRIT (cible) ; le droit de le lire est darfProfilInnen (Leitung ou soi-même)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/lnb.js#einzelkonstante#PROFIL = \"lnb\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/lnb.js:5",
+   "rollen": [
+    "lnb"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. le profil que l'intérieur DÉCRIT (cible) ; le droit de le lire est darfProfilInnen (Leitung ou soi-même)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/master.js#einzelkonstante#PROFIL = \"master\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/master.js:5",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. le profil que l'intérieur DÉCRIT (cible) ; le droit de le lire est darfProfilInnen (Leitung ou soi-même)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/material.js#einzelkonstante#PROFIL = \"material\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/material.js:5",
+   "rollen": [
+    "material"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. le profil que l'intérieur DÉCRIT (cible) ; le droit de le lire est darfProfilInnen (Leitung ou soi-même)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/projektmanager.js#einzelkonstante#PROFIL = \"projektmanager\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/projektmanager.js:5",
+   "rollen": [
+    "projektmanager"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. le profil que l'intérieur DÉCRIT (cible) ; le droit de le lire est darfProfilInnen (Leitung ou soi-même)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/qm.js#einzelkonstante#PROFIL = \"qm\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/qm.js:5",
+   "rollen": [
+    "qm"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. le profil que l'intérieur DÉCRIT (cible) ; le droit de le lire est darfProfilInnen (Leitung ou soi-même)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/statistiker.js#einzelkonstante#PROFIL = \"statistiker\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/statistiker.js:5",
+   "rollen": [
+    "statistiker"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. le profil que l'intérieur DÉCRIT (cible) ; le droit de le lire est darfProfilInnen (Leitung ou soi-même)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/teamleiter.js#einzelkonstante#PROFIL = \"teamleiter\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/teamleiter.js:5",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. le profil que l'intérieur DÉCRIT (cible) ; le droit de le lire est darfProfilInnen (Leitung ou soi-même)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/unterkunft.js#einzelkonstante#PROFIL = \"unterkunft\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/unterkunft.js:5",
+   "rollen": [
+    "unterkunft"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. le profil que l'intérieur DÉCRIT (cible) ; le droit de le lire est darfProfilInnen (Leitung ou soi-même)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/verwaltung.js#einzelkonstante#PROFIL = \"verwaltung\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/verwaltung.js:5",
+   "rollen": [
+    "verwaltung"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. le profil que l'intérieur DÉCRIT (cible) ; le droit de le lire est darfProfilInnen (Leitung ou soi-même)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/qm.js#einzelkonstante#DOMAENE = \"qm\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/qm.js:26",
+   "rollen": [
+    "qm"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. nom du domaine de l'intérieur (même mot qu'un profil), pas un droit."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/unterkunft.js#einzelkonstante#DOMAENE = \"unterkunft\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/unterkunft.js:22",
+   "rollen": [
+    "unterkunft"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. nom du domaine de l'intérieur (même mot qu'un profil), pas un droit."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/unterkunft.js#konstante#SICHTEN_UNTERKUNFT = [\"unterkunft\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/unterkunft.js:26",
+   "rollen": [
+    "unterkunft"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. noms d'ÉCRANS qui ouvrent l'intérieur ; le droit vient de ansichtenVon(profil) (role_permissions) via darfInnen."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/verwaltung.js#einzelkonstante#DOMAENE = \"verwaltung\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/verwaltung.js:23",
+   "rollen": [
+    "verwaltung"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. nom du domaine de l'intérieur (même mot qu'un profil), pas un droit."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/appDaten.jsx#verwendung#PLANSPIEL_PROFILE.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/appDaten.jsx:57",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. même porte que PlanspielTor.jsx (déjà classé C24) : profils du Planspiel ; dans innen.js, seulement « montrer les noms »."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/innen.js#verwendung#PLANSPIEL_PROFILE.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/innen.js:219",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. même porte que PlanspielTor.jsx (déjà classé C24) : profils du Planspiel ; dans innen.js, seulement « montrer les noms »."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/fil.js#verwendung#LEITUNG.includes(txt(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/fil.js:49",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. ce que seule la Leitung voit dans l'intérieur (Zentrale, fil, quartiers, intérieur d'un autre profil)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/_innen.js#verwendung#BUERO.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/_innen.js:60",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. namenRegel / maSicht : le bureau voit les noms, le Mitarbeiter « Du » (ordre de la Chefin 18.12 19:23)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/baustelle.js#verwendung#BUERO.includes(b)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/baustelle.js:70",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. namenRegel / maSicht : le bureau voit les noms, le Mitarbeiter « Du » (ordre de la Chefin 18.12 19:23)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/baustelle.js#verwendung#BUERO.includes(b)#2",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/baustelle.js:126",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. namenRegel / maSicht : le bureau voit les noms, le Mitarbeiter « Du » (ordre de la Chefin 18.12 19:23)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/mitarbeiter.js#verwendung#BUERO.includes(b)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/mitarbeiter.js:63",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. namenRegel / maSicht : le bureau voit les noms, le Mitarbeiter « Du » (ordre de la Chefin 18.12 19:23)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/kern.js#verwendung#LEITUNG.includes(b)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/kern.js:89",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. ce que seule la Leitung voit dans l'intérieur (Zentrale, fil, quartiers, intérieur d'un autre profil)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/kern.js#verwendung#PROFILE.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/kern.js:177",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "bestehend: kein Recht",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. contrôle que la cible est un des 16 profils connus (pas un droit)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/quartiere.js#verwendung#LEITUNG.includes(txt(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/quartiere.js:227",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. ce que seule la Leitung voit dans l'intérieur (Zentrale, fil, quartiers, intérieur d'un autre profil)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/zentrale.js#verwendung#LEITUNG.includes(txt(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/zentrale.js:149",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · pose m, lot rôles (ordre COORD) : filtre d'AFFICHAGE d'un lecteur pur du Planspiel, derrière une clé planspiel:* AUS ; il ne lit rien, l'hôte lui passe des données déjà filtrées par le serveur (RLS/RPC, ansichtenVon = role_permissions). Anzeige-Tor im Client ; Server-Recht maßgeblich. Aucun code élargi. ce que seule la Leitung voit dans l'intérieur (Zentrale, fil, quartiers, intérieur d'un autre profil)."
   }
  ],
  "nachtraege": [
@@ -4837,6 +5259,12 @@
    "basis": "reprise/pose-1217-k @ 84201a787f",
    "stellen": 81,
    "grund": "C24 · arbitrage de la coordination (18.12) : 81 stellen des lots 1214–1218 (planspiel1215, v2, signale1216, zwillingRegler, C25 leserRpc…) rangées avec la catégorie de rollen-inventar.mjs (tor 56, empfaenger 25) ; Anzeige-Tor im Client, Server-Recht maßgeblich ; tor 59 → 115, empfaenger 73 → 98 ; aucun code changé, rien d'élargi"
+  },
+  {
+   "am": "2026-12-19",
+   "basis": "reprise/pose-1218-m @ cea0b203ea",
+   "stellen": 40,
+   "grund": "pose m · lot rôles (PLANSPIEL-2, ordre COORD) : 40 stellen des intérieurs du Planspiel (lesen/innen/**, quartiere, zentrale, fil, host/appDaten, host/innen) rangées — filtres d'affichage derrière planspiel:* AUS, serveur maßgeblich ; 6 faux positifs (tagesbericht/MeinTagesbericht ×5, v2/zeit/lage.js) levés en renommant les listes d'écrans ANSICHTEN de unterkunft.js / fahrgemeinschaft.js (SICHTEN_*), sans toucher au banc ; {\"tor\":115,\"admin_fest\":65,\"empfaenger\":98,\"kein_recht\":55,\"standardliste\":33,\"zuordnung\":36} → {\"tor\":122,\"admin_fest\":65,\"empfaenger\":106,\"kein_recht\":80,\"standardliste\":33,\"zuordnung\":36} ; rien d'élargi. Hors lot (COORD) : v2/anschluss/sicht.js, v2/ansicht/mz/modell.js."
   }
  ]
 }
