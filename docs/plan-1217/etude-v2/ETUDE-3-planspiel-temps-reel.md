@@ -211,7 +211,7 @@ corrections du 16.12. (HOTFIX / FIDÉLITÉ) ont réglé une partie des « encore
 
 ### B.0 Les tuyaux qui existent déjà (ce qu'un jumeau peut écouter)
 
-Avant les modules, les **cinq canaux** par lesquels un événement de l'app devient visible ailleurs. Tout est lu en PROD.
+Avant les modules, les **six canaux** par lesquels un événement de l'app devient visible ailleurs. Tout est lu en PROD.
 
 | Canal | Ce qu'il porte | Temps réel ? | Droits | Preuve |
 |---|---|---|---|---|
@@ -220,6 +220,7 @@ Avant les modules, les **cinq canaux** par lesquels un événement de l'app devi
 | **③ Le Verlauf** (`event_log`, portes `verlauf_anhaengen` / `verlauf_seite`) | **la trace universelle** : `{ ts, domaene, aktion, akteur, rolle, vorher, nachher, grund, ref }` pour chaque opération ; 40 domaines écrivent | **non** (table hors publication) ; lecture paginée par curseur (`verlauf_seite`) | par domaine selon le menu (`verlauf_domaene_recht`) ; montants de paie masqués (`verlauf_ohne_betraege`) | `src/lib/verlauf.js:1-25,427` ; `src/lib/verlaufTabelle.js:1-25` ; `supabase/migrations/20261029180400_r35_verlauf_je_domaene.sql:16-24` ; `…/20261101563800_r3638_verlauf_maske_tief.sql:1-25` |
 | **④ `zwilling_fakten`** (« Ein Zustand », le journal du Zwilling) | les faits du Zwilling : `quelle` (kompass, netz, assistent, ereignis), `objekt_art`, `titel`, `frist`, `schwere` (rot/orange/info), `inhaber`, `geschuetzt` | non (hors publication) | par `inhaber` (profils) | `supabase/migrations/20261213050000_zwilling_ein_zustand.sql:20-34` ; écrit par `src/modules/zwillingZustand/zustand.js:156` (`zwilling_fakten_melden`) |
 | **⑤ Glocke / notifications** | les cloches de chaque profil / personne | non pour le Planspiel (la table a quitté la publication) | par destinataire | registre `src/data/quellenRegister.js` (domaine `notifications`, topic `user:<id>`) ; `supabase/migrations/20261105030400_audit_e4_g6_022_realtime_publikation.sql:1-31` |
+| **⑥ Broadcast privé « zwilling »** (ajouté pendant la partie C, en vérifiant la référence S04 du concept) | un message **vide** `{}` « geaendert » après chaque instruction qui écrit `zwilling_fakten`, `zwilling_katalog`, `zwilling_regler_soll`, `zwilling_soll`, `zwilling_frist`, `zwilling_profil_traeger`, `zwilling_vertretung` (déclencheur `trg_99_zwilling_echtzeit`, par instruction) | **oui** ; côté client, relecture regroupée (au plus toutes les 2 s sous `zwilling:echo_still_1216`) | lecture du topic : tout compte connecté ; le signal ne porte aucune donnée, la relecture passe par les RPC filtrées par profil | `supabase/migrations/20261213730500_zwilling_echtzeit.sql:8-17,34-64` ; `src/modules/zwillingZustand/echtzeit.js:1-28` ; écouté par `zwillingZustand/laden.js:86` et `zwillingRegler/laden.js:75` ; clés `zwilling:ein_zustand_1213` = an, `zwilling:echo_still_1216` = an (PS:215-216) |
 
 Deux faits mesurés qui pèsent sur l'architecture (partie D) :
 - « 43 % der DB-Zeit = realtime list_changes » quand 61 tables étaient publiées
@@ -234,7 +235,7 @@ Deux faits mesurés qui pèsent sur l'architecture (partie D) :
   `notifications`, `chat`, `ln` (en mode tables) ont leurs tables. → **le canal ① existe déjà et couvre la plupart des
   domaines** : c'est le « réveil » gratuit d'un jumeau temps réel.
 
-Le Planspiel n'écoute **aucun** de ces cinq canaux : ses lectures sont la liste fermée `LESER` + `LESER_PLUS`
+Le Planspiel n'écoute **aucun** de ces six canaux : ses lectures sont la liste fermée `LESER` + `LESER_PLUS`
 (`host/quellen.js:32-41`, `host/quellenLeser.js:66-75`) et la seule relecture est celle des dossiers (`appDaten.jsx:53-64`).
 Il ne s'abonne pas à `storage.subscribe` (aucune occurrence de `subscribe` dans `src/modules/planspiel1215/host/*.js*`).
 
@@ -340,5 +341,134 @@ Verlauf, écritures directes) a été fait par un script de lecture dans le brou
   Verwaltung, Dokumente, Abwesenheiten, Chat, Glocke, Josan, comptes, faits du Zwilling, actions de l'autopilot, Vernetzung.
 - **Le temps réel n'existe que pour les dossiers (60 s)**. Les autres domaines ne bougent qu'à la réouverture de l'onglet.
 - **L'app a déjà les tuyaux** : ① `app_state_rt` (réveil par clé, < 1 s, RLS), ③ le Verlauf (tout événement daté, avec
-  qui et quoi, droits par domaine et paie masquée), ④ `zwilling_fakten` (l'état du Zwilling par objet et par gravité).
-  Aucun n'est branché sur le Planspiel.
+  qui et quoi, droits par domaine et paie masquée), ④ `zwilling_fakten` (l'état du Zwilling par objet et par gravité), ⑥ le Broadcast « zwilling » (réveil
+  instantané à chaque écriture du Zwilling, déjà allumé). Aucun n'est branché sur le Planspiel.
+
+---
+
+## C. CE QUE DIT LE CONCEPT V2 (lu en entier, 1 800 lignes)
+
+Fichier : `docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md` (révision 2.1 du 15.12.2026, l. 1692), lu de la ligne 1 à
+la ligne 1801 sur PROD. Abrégé ci-dessous **CV:n°** (numéro de ligne).
+
+### C.0 Constat d'abord : le concept ne parle jamais du « Planspiel »
+
+- Les mots « Planspiel », « ville », « Stadt », « temps réel » n'apparaissent **pas** comme sujets dans le concept
+  (3 occurrences de « stadt », toutes dans le nom de fichier de test `_musterstadt-welt.js` : CV:233, 1580, 1717).
+- Le concept décrit donc **ce que le jumeau doit savoir et montrer**, pas la ville. Le Planspiel V2 doit être **une vue**
+  (un écran) de ce jumeau : il hérite de toutes les règles ci-dessous. Il n'a le droit de rien inventer qu'elles interdisent.
+- Le concept prévoit deux mots proches de la demande de la Chefin : la **« Carte et dépendances »** du *Digitaler
+  Zwilling* (CV:781) et le **« signal de rafraîchissement entre postes »** (CV:189). C'est là que le Planspiel V2 se range.
+
+### C.1 Voir tout, en vue d'ensemble (ce que la ville doit montrer)
+
+| CV | Citation (exacte) | Ce que cela impose au Planspiel V2 |
+|---|---|---|
+| 189 | « Voir \| File des faits, écrans d'état et signal de rafraîchissement entre postes [S03] [S04] \| Conserver l'origine, la date d'effet et les sources inconnues à l'échelle de chaque engagement. » | Le jumeau V1 a déjà une file de faits (`zwilling_fakten`, B.0 ④) et un signal entre postes (S04 = `zwillingZustand/echtzeit.js`). La V2 demande en plus : **origine + date d'effet + « source inconnue » sur chaque élément**. Aucune maison de la ville sans sa date et sa source. |
+| 294 | « Les modules restent responsables de leurs propres données. Le jumeau compose une représentation datée de leurs relations. Une base de données spécialisée en graphes n'est pas nécessaire pour commencer. » | La ville **lit** les modules, n'écrit rien chez eux, et peut se construire sans nouvelle base. |
+| 298-313 | Tableau 5.1 : Entreprise, Projet/lot/LV, Chantier, Engagement, Vacation et poste, Personne, Fonction de bureau, Véhicule et trajet, Hébergement, Matériel, Document ou obligation, Exécution et LN, Pièce économique, Événement/scénario/décision. | **La liste des quartiers** de la ville V2 : 14 sortes d'objets. Aujourd'hui la ville a 7 gares + 8 ponts + des usines maquette (A.5) : il manque les objets eux-mêmes (chantiers, vacations, véhicules, lits…). |
+| 305 | « Personne \| … \| Contraint l'affectation. Le motif d'absence reste dans le module autorisé. » | Une personne peut apparaître « non disponible », **jamais avec le motif**. |
+| 334 | « Un clic sur le véhicule affiche tous les trajets qui en dépendent. Un clic sur la vacation donne la liste des conditions vérifiées, ouvertes et inconnues. L'utilisateur peut remonter jusqu'à la source de chaque conclusion. Le point de départ du parcours demeure sélectionné au retour. » | Le **geste de base** de la ville : clic → dépendances + conditions (vérifiée / ouverte / inconnue) → source. Retour au même endroit. |
+| 338 | « Chaque relation porte un début, une fin éventuelle, la source qui fait foi, sa version, le moment de sa lecture, son état de vérification et le niveau de visibilité. » | Chaque **rue** (relation) porte : début, fin, source, version, heure de lecture, état, visibilité. |
+| 346 | « Une cause peut toucher cent objets. Un objet peut subir cinq causes. La propagation marque les objets déjà visités pour empêcher les boucles et conserve chaque chemin utile à l'explication. » | La propagation dans la ville doit être sans boucle et garder le chemin (c'est ce que fait déjà `v2/propagation/dossier.js` en PROD, l. 8-9 de son en-tête). |
+| 358-364 | « Réel constaté \| … Hypothèse sur copie \| … Décision à appliquer » ; « Toute vue affiche en permanence son état de travail. » | La ville affiche **en permanence** si elle montre le réel, une copie (Probe) ou une décision. |
+| 779 | « Entreprise. … Montrer les services à tenir dans les prochaines heures, les points uniques de rupture, les options expirant bientôt et les événements qui ont changé depuis la dernière lecture. » | **« Ce qui a changé depuis ma dernière lecture »** est une exigence écrite : c'est exactement le fil temps réel demandé. |
+| 781 | « Carte et dépendances. La carte utilise les lieux de travail, les points de départ et les trajets planifiés disponibles. Elle ne suppose aucun suivi GPS. Pour un lieu manquant, proposer la liste et indiquer les trajets non calculables. Le graphe s'ouvre sur un objet, ses dépendances proches et la prochaine conséquence. … peut basculer en liste accessible. » | Pas de GPS. Lieu manquant = dit. **Toujours une version liste** (accessibilité). |
+| 783 | « Le mode « exercice » garde un bandeau permanent *Simulation · keine Änderungen am Einsatzplan*. » | Bandeau obligatoire dès que la ville joue une copie. |
+| 756 | « Sur grand écran, la sélection dans la liste met à jour le volet de décision sans faire perdre la liste initiale. » | Même règle pour la ville : sélection ↔ volet, sans perdre la vue. |
+| 1275 | « Les vues reçoivent uniquement le détail que leur lecteur est autorisé à voir. Un filtre d'affichage ne libère aucune ressource consommée hors écran. » | Ce que la ville **cache** reste compté dans les calculs. |
+
+### C.2 Le temps : « maintenant », date, fraîcheur, hors ligne
+
+| CV | Citation | Conséquence |
+|---|---|---|
+| 396 | « Une donnée peut être fraîche, vieillissante, périmée, contradictoire ou inaccessible avec les droits du lecteur. Une mesure ancienne reste un fait historique. Elle ne justifie pas automatiquement une décision actuelle. » | **5 états de fraîcheur** à dessiner sur chaque élément de la ville. |
+| 818 | « Chargement. Conserver la dernière valeur datée si le contexte est identique. Lors d'un changement de période, ne jamais réétiqueter la valeur précédente comme valeur de la nouvelle période. » | Pendant la relecture, la ville garde l'ancienne valeur **avec sa date**. |
+| 931 | « Maintenant \| Dernier état des engagements, réponses encore attendues et conflits de version \| Lecture datée par source, aucun indicateur global de fraîcheur si une dépendance critique est périmée » | **Pas de pastille « tout est à jour »** si une source critique est vieille. Date **par source**. |
+| 937 | « Le curseur temporel agit sur la liste, la carte, les résultats et les hypothèses visibles. Une vue historique ou prospective indique sa date de référence en permanence. Les actes réels retrouvent obligatoirement l'état présent avant toute exécution. » | Curseur de temps commun ville + liste ; date de référence toujours visible. |
+| 941 | « … conserver … la date d'effet, la date de déclaration, la date de réception par Josan et la date de dernière vérification. » | 4 dates par fait (le Verlauf a `ts` = réception ; la date d'effet vient du module). |
+| 943 | « Pour les vacations de nuit, conserver les instants absolus et le fuseau métier. … La nuit d'un changement d'heure demande un test particulier. » | Tests UTC et Europe/Berlin, dont nuit de changement d'heure (partie E). |
+| 947 | « Le dépôt prévoit une file partagée, des publications issues des mesures du navigateur et une actualisation entre postes. … La disparition d'un fait de l'écran ne constitue donc pas à elle seule une preuve de résolution. » | Une maison qui « redevient verte » parce que le fait a disparu = **interdit**. Il faut une preuve de résolution. |
+| 949-956 | Tableau 13.3 : « Lue, complète et vide » / « Lue en partie » / « Non lue ou hors ligne \| … Garder la dernière valeur datée et signaler le besoin de relecture » / « Périmée » / « Contradictoire » / « Non autorisée \| … Retourner uniquement le statut permis, sans dévoiler l'existence de détails protégés » | **Les 6 états de source** que la ville doit afficher. Hors ligne = dernière valeur datée + « à relire ». |
+| 958 | « Si une alerte dépend uniquement d'un navigateur ouvert, prévoir un calcul serveur ciblé ou annoncer honnêtement la période non surveillée. Éviter un deuxième producteur de fait qui créerait une alerte concurrente. » | **Règle-clé pour le temps réel** : la ville ne doit pas devenir un nouveau producteur d'alertes. Elle **affiche** ; elle ne crée pas de faits. |
+| 984-986 | « Le comparateur garde la dernière lecture complète avec son heure et son périmètre … Une réponse tardive de la semaine précédente ne remplace jamais la semaine désormais sélectionnée. L'écran des sources indique le service responsable et la dernière tentative » | Réponse réseau tardive ignorée ; écran « sources » avec dernière tentative. |
+| 1246 | « Si une demande plus récente remplace l'ancienne, ignorer le résultat tardif de l'ancienne. Chaque résultat porte un identifiant de calcul et la version de sa base. » | Déjà codé sur K : `rechnungsId` / `ergebnisGilt` (`v2/anschluss/neuberechnen.js:46-49`, K). |
+| 1244 | « Ne recalculer que les objets potentiellement modifiés et réutiliser les calculs stables pour une même version des données. » | Recalcul **par morceau**, pas toute la ville (K : `neuRechnenNoetig`, `invalidierung`, `neuberechnen.js:37-43,141-196`). |
+| 1248 | « … viser une interaction locale en moins de 300 ms et un premier résultat exploitable en moins de cinq secondes … Ces objectifs n'ont pas été mesurés. » | Cibles de latence pour D (à mesurer, pas promises). |
+
+### C.3 La propagation (chap. 12) : ce qui doit traverser la ville
+
+| CV | Citation | Conséquence |
+|---|---|---|
+| 882 | « Le concept V1 décrit déjà les principaux raccordements. … La V2 donne à chaque enchaînement un critère de fin et un résultat attendu. » | Chaque « train » de la ville a une **fin** (résultat attendu). |
+| 884-902 | Tableau 12.1 : 19 événements sources (demande commerciale, changement de commande, indisponibilité confirmée, vacation déplacée, conducteur indisponible, panne véhicule, matériel absent, hébergement annulé, échéance d'un titre, nouvelle personne, fin de vacation, LN rejeté, quantité LV épuisée, facture absente, fin de chantier, alerte grave du terrain, absence d'un responsable). | **La liste des événements que la ville doit faire circuler.** Elle est reprise en D.6 (un par un, avec sa source réelle). Sur PROD, `v2/propagation/ereignisse.js` donne déjà, pour chaque ligne, son état réel (« server+emitter », « server_ohne_emitter », « befund », « v2 ») — en-tête l. 11-15. |
+| 906 | « Le collaborateur voit sa mission, le parc voit le véhicule, la coordination voit le groupe et le projet voit les heures exposées. Le système les relie à une origine commune sans effacer leurs états propres. » | Un incident = **une origine commune**, plusieurs vues selon le profil. |
+| 908 | « Le dossier conserve un identifiant d'événement source, un identifiant d'incident, la version de chaque objet atteint … Les heures concernées sont calculées sur leur union. » | Les heures « menacées » affichées dans la ville = union, jamais somme. |
+| 910 | « Un rapprochement fondé uniquement sur un texte similaire reste à confirmer. Le réseau des processus et les chaînes métier doivent s'accorder sur un seul propriétaire de l'exécution pour chaque geste. » | Un seul **exécuteur** par geste : la ville ne doit pas devenir un deuxième exécuteur (les gestes H2 passent déjà par les portes existantes, A). |
+| 914-918 | Règles 12.3 : « … ce qui a changé, qui doit agir et avant quand » ; « Plusieurs mises à jour informatives peuvent être regroupées » ; « L'accusé de lecture, la prise en charge, l'action exécutée et le résultat vérifié sont quatre états distincts » ; « Les voies d'alerte prioritaires … restent distinctes du classement économique. » | 4 états d'un train (lu / pris / exécuté / vérifié) ; regroupement des petits changements ; voie prioritaire à part. |
+
+### C.4 Automatisme et Autopilot (chap. 14)
+
+| CV | Citation | Conséquence |
+|---|---|---|
+| 1051 | « Le niveau et l'aperçu décrivent la politique envisagée pour ces entrées. Pour connaître l'activité du jour, il faut interroger les traces des opérations et les dossiers. » | Ce que l'Autopilot **a fait** se lit dans les **traces** (Verlauf, dossiers), pas dans le réglage. La ville doit montrer les deux séparément. |
+| 1078 | « Afficher l'origine du niveau effectif pour éviter d'interpréter un même chiffre selon la mauvaise échelle. » | À côté d'un niveau, dire d'où il vient (domaine, Netz, Vernetzung). |
+| 1084 | « Vérifier `zwilling:autopilot_1214`. Le réseau dépend de cette clé principale. Les domaines utilisent en plus leur clé `autopilot:<code>_1214` … » | La ville lit les niveaux **par le lecteur commun** (en PROD : `src/lib/vernetzung/stufe.js`, lecteur unique sous `concept:vernetzung_1217` = `an`, PS:49). |
+| 1091 | « Paie. Le jumeau n'intervient ni sur les calculs, ni sur les montants, ni sur les décisions individuelles. » | Paie : à vérifier par la fenêtre B ; la ville ne montre au plus qu'un **titre** sans détail. |
+| 1097-1101 | Tableau 14.7 : relance ≠ dossier résolu ; échange « accepté · à inscrire » ; covoiturage « analyse non lancée / proposition / équipage confirmé / trajet effectué » ; Lexoffice : jamais d'envoi depuis une simulation. | La ville distingue **action** et **résultat** par des états différents. |
+| 1105 | « Surveillance. Par domaine, donner les dernières exécutions, les gestes retenus, les délais, les erreurs, les reprises et les corrections humaines. Contrôler quels traitements continuent lorsque les navigateurs sont fermés. » | Un quartier « Autopilot » : dernières exécutions par domaine, erreurs, reprises. Source : Verlauf + `zwilling_auftraege` (cron `vernetzung-tick`, B). |
+
+### C.5 Architecture, droits et réversibilité (chap. 16)
+
+| CV | Citation | Conséquence |
+|---|---|---|
+| 1191-1210 | Schéma 16.1 : « Modules métier et événements autorisés → Lecture datée et provenance → Objets et relations temporelles ←── File commune et historique → État constaté / Variantes isolées → … → Relecture et mesure du résultat » | Le Planspiel V2 se branche **après « Lecture datée et provenance »** et sur la **« File commune et historique »** (Verlauf + `zwilling_fakten`). |
+| 1216 | « Origine, versions, faits et mise à jour \| `zwillingZustand`, `zwilling_fakten`, assistants et publications \| État daté et explicite des lecteurs nécessaires, incluant la réponse absente » | La brique « mise à jour » à reprendre est `zwillingZustand` (son `echtzeit.js`, S04 : Broadcast « zwilling », canal ⑥ de B.0, **déjà en prod et allumé**), **pas** une nouvelle. Le Planspiel ne l'écoute pas aujourd'hui (aucune occurrence de `zwillingZustand`, `broadcast` ou `subscribe` dans `src/modules/planspiel1215/**` hors fichiers `.gen.`). |
+| 1223 | « Résultat opérationnel et économique \| *Verlauf*, *Entscheidungscenter*, *Statistik*, LN » | Le Verlauf est nommé comme la source du « ce qui s'est passé ». |
+| 1242 | « Le navigateur peut préparer les hypothèses, afficher les comparaisons et effectuer des calculs locaux limités sur les éléments déjà autorisés. Le contrôle final des disponibilités concurrentes et des droits appartient à la voie métier faisant autorité. » | La ville calcule dans le navigateur **seulement** sur ce que l'utilisateur a le droit de lire ; le serveur reste juge. |
+| 1252 | « … restituer « indisponible sur ce créneau » sans révéler le site ou la personne. » | Masquage par profil (PROD : `v2/propagation/sichtbarkeit.js` l. 5-15 de l'en-tête). |
+| 1254 | « Les projections d'un scénario, les comparaisons, les fichiers exportés, l'assistant, l'historique et les éventuelles notifications respectent le même périmètre d'accès. … La fin d'une suppléance s'applique également aux liens enregistrés. » | La ville = même périmètre que l'historique. Suppléance expirée → la ville se referme aussi. |
+| 1256 | « Éviter qu'un écart entre deux variantes portant sur une seule personne révèle une donnée de paie ou un motif d'absence. » | Pas d'agrégat de moins de 3 éléments en montants (règle déjà codée dans `sichtbarkeit.js`, PROD, en-tête l. 12-13). |
+| 1260 | « Ajouter des adaptateurs de lecture et des calculs purs testables sur données fictives. Comparer les résultats actuels et V2 en parallèle, sans nouvelle écriture métier » | Le Planspiel V2 = **adaptateurs de lecture + lecteurs purs** (c'est déjà l'architecture `lesen/*.js` du Planspiel, A.4). |
+| 1262 | « Les nouveaux parcours commencent derrière des interrupteurs identifiés, avec désactivation vérifiée et comportement existant conservé hors périmètre. Une désactivation … ne doit ni annuler automatiquement une prestation réelle ni faire disparaître les décisions déjà lancées. » | **Clé AUS = app identique** est une exigence du concept, pas seulement de la maison. |
+| 1266-1273 | Tableau 16.7 (raccordements) : Besoins et personnes, Chantier hypothétique, Ressources, Impact, Historique, Action et résultat (« *Netz*, lecteur Autopilot, passage vers le métier et registre de décisions … Consommateurs : Vue personnelle, *Abläufe*, suivi de l'autonomie et statistique ») | Codé sur K comme **lecteur unique `anschlussLesen`** (`v2/anschluss/lesen.js:1-16,55`, K). |
+| 1287 | « L'essai de concurrence doit partir de deux copies de même version. » | Test de deux navigateurs ouverts sur la même ville (E). |
+
+### C.6 Recette et lots (chap. 17-18) utiles au Planspiel
+
+| CV | Citation | Conséquence |
+|---|---|---|
+| 1297 | « Les lots L0 à L7 donnent un ordre de réalisation proposé. … Le tableau ne fixe ni budget ni durée de développement. » | Les lots E de cette étude se rangent sous L0 (mesures fiables), L1 (dépendances), L3 (parcours), L6 (mémoire), L7 (autonomie). |
+| 1301 | « L0 · Mesures fiables … Aucune perte déduite d'une absence de mesure. » | La ville ne peint pas en rouge ce qui n'est pas mesuré (gris « nicht gemessen », comme aujourd'hui pour les ponts, B.1). |
+| 1336 | « Suspendre l'extension si … un dossier confidentiel apparaît hors droits ou si une simulation modifie le réel. » | Critères d'arrêt de la ville V2. |
+| 1384 | « R20 \| Fermer le navigateur et reprendre le dossier sur un autre poste autorisé. \| Même décision partagée, statut réel relu, aucun crédit donné à un simple clic. » | Test : deux postes voient la même ville. |
+| 1386 | « R22 \| Un même incident produit un fait, une chaîne et un rappel. \| Un dossier commun, un seul geste par résultat attendu, notifications dédupliquées. » | Test : un incident = un seul train dans la ville. |
+| 1387 | « R23 \| Une source expire ou cesse de publier. \| « À vérifier » ou « hors période de validité ». Une résolution exige une preuve métier. » | Test : source qui se tait → ville « à vérifier ». |
+| 1397 | « R28 \| Quitter une période pendant son calcul puis ouvrir une autre semaine. \| Aucun résultat tardif de l'ancienne période affiché sous la nouvelle date. » | Test du réveil temps réel pendant un changement de semaine. |
+| 1399-1401 | R30 (délégation expirée), R31 (motif d'absence jamais via assistant/export), R32 (pas de paie reconstituable). | Tests de droits de la ville. |
+| 1402 | « R33 \| Désactiver le module V2 pendant un exercice … \| Parcours historique préservé. » | Test clé AUS. |
+| 1403 | « R34 \| … 390, 768, 1 440 et 1 920 pixels, thèmes clair et sombre, clavier et langues actives. \| … aucun statut porté seulement par la couleur. » | Captures obligatoires aux 4 largeurs, 2 thèmes ; statut jamais seulement par couleur. |
+| 1404 | « R35 \| Fermer tous les navigateurs pendant une échéance … \| Les contrôles annoncés comme permanents continuent, ou leur indisponibilité est signalée. Aucun doublon à la reconnexion. » | La ville, à la reconnexion, rattrape **sans doublon** (curseur du Verlauf). |
+
+### C.7 Ce qui existe déjà de la V2 dans le code (et où)
+
+| Morceau | Où | En PROD ? | Utile au Planspiel V2 |
+|---|---|---|---|
+| Moteurs V2 purs (`kern`, `personal`, `ressourcen`, `propagation`, `szenario`, `ziel`, `resilienz`, `zeit`, `dossier`, `ausfuehrung`, `autonomie`, `gedaechtnis`, `l0`, `recette`) | `src/modules/v2/*` | **oui** (dossiers présents sur PROD) ; leurs clés `concept:v2_*_1216` sont `an` (PS:37-47). **Aucun fichier hors de `src/modules/v2/` ne les importe** (recherche `modules/v2` et `/v2/` dans `src/**` hors `v2/` et tests : 0 résultat) → ils ne s'affichent nulle part. | Ils calculent les verdicts, événements, dossiers et masquages que la ville doit peindre. |
+| **Lecteur unique `anschlussLesen`** (16.7) + registre des 15 sources réelles + version par empreinte + recalcul minimal (16.8) | `src/modules/v2/anschluss/{lesen,quellen,fingerabdruck,neuberechnen}.js` | **non** (K seulement ; absent de PROD et de V2E) | **C'est le lecteur que la ville V2 doit utiliser** pour tout ce qui est plan/personnes/véhicules/lits/matériel/bureau/catalogue. Il n'importe ni paie ni supabase (`lesen.js:13-14`). Clé `concept:v2_echte_daten_1217` (`schalter.js:10`), absente de PS → **AUS**. |
+| Dépôt de l'état déjà chargé par l'app (`appStand`) + abonnés réveillés en microtâche | `v2/anschluss/appStand.js:14-39` (K), alimenté par `v2/ansicht/planHost.jsx:10` (K) | non | Le **bus local** qui pourrait aussi réveiller la ville sans nouvelle lecture réseau. Limite : il ne reçoit que `weeks, sd, verf, antraege, qualis, week` (l. 14), et seulement quand le Wochenplan est ouvert (planHost). |
+| Signaux V2 vers « Meine Signale » (12.3), canal « still » | `v2/anschluss/signale.js`, `signaleTor.js` (K) ; clé `concept:v2_signale_1218` | non | Montre qu'un verdict V2 → événement → dossier → signal par profil est câblé ; la ville pourra peindre les mêmes dossiers. |
+| Couche « Stadt » V2 (maquette) | `src/modules/v2/ansicht/stadt/V2StadtSchicht.jsx` (V2E) ; données `tranche172.js` toutes inventées (A.7) | non | À **remplacer** par la ville V2 réelle (D, E). |
+
+### C.8 Bilan de C
+
+1. Le concept ne commande pas une « ville » : il commande **un jumeau daté, sourcé, par profil**, avec une **carte et
+   dépendances** (CV:781), un **signal entre postes** (CV:189) et **« ce qui a changé depuis ma dernière lecture »**
+   (CV:779). Le Planspiel V2 est la forme visuelle de cela.
+2. Règles qui deviennent des contraintes dures pour le temps réel : date et source par élément (CV:189, 338, 931) ;
+   6 états de source dont « hors ligne → dernière valeur datée » (CV:953) ; **pas de second producteur de faits**
+   (CV:958) ; un fait qui disparaît n'est pas résolu (CV:947) ; résultat tardif ignoré (CV:1246) ; recalcul par morceau
+   (CV:1244) ; mêmes droits que l'historique (CV:1254) ; clé de désactivation vérifiée (CV:1262).
+3. Le concept désigne les briques à reprendre : `zwillingZustand`/`zwilling_fakten` pour la mise à jour (CV:1216), le
+   Verlauf pour le résultat (CV:1223), le lecteur Autopilot commun (CV:1084, 1273). Le lecteur unique V2
+   (`anschlussLesen`) est écrit sur K mais pas encore en production.
