@@ -15,7 +15,7 @@ import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "../Teile.jsx";
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";
-import { useV2Verdikte } from "../../anschluss/EchtAnsicht.jsx";   // pose l : la porte unique filtrée (sicht.js), jamais echt.js en direct
+import { useV2Verdikte } from "../../anschluss/EchtAnsicht.jsx"; import ModulKnopf from "./ModulKnopf.jsx"; import { fallZielId } from "../warum/adresse.js";   // pose l : la porte unique filtrée (sicht.js), jamais echt.js en direct ; Lot C·B (concept:v2_warum_1218, AUS : rien)
 import { tagVon } from "../../kern/index.js";
 import { meineProfile } from "../../../../lib/fixProfileSicht1216.js";
 import { mzModell, kopieVerdikte, KOPIE_JETZT } from "./modell.js";
@@ -57,7 +57,7 @@ const jetztMin = () => Math.floor(Date.now() / 60000);
 const heuteIso = () => tagVon(jetztMin());
 
 function Aufgabe({ a }) {
-  const [auf, setAuf] = useState(false);
+  const [auf, setAuf] = useState(() => fallZielId() === a.verdiktId);   // Lot C·B : revenu du module (?v2fall=), le cas est rouvert ; AUS : false
   const v = { id: a.verdiktId, kurz: a.kurz, zustand: a.zustand, baustelle: a.baustelle, gruende: a.gruende, quellen: a.quellen };
   return (
     <article className="v2mz-aufgabe" data-zustand={a.zustand} data-verdikt-id={a.verdiktId} data-profil={a.profil} {...(a.dringend ? { "data-dringend": "" } : {})}>
@@ -76,7 +76,7 @@ function Aufgabe({ a }) {
       {auf ? (
         <VerdiktBlock v={v} titel={`${tt("Fall")} · ${tt("Baustelle")} ${a.baustelle}`}>
           {a.verborgen ? <p className="v2e-leise" data-v2mz="verborgen">{a.verborgen} {tt(a.verborgen === 1 ? "weiterer Grund nur für die Einsatzleitung sichtbar." : "weitere Gründe nur für die Einsatzleitung sichtbar.")}</p> : null}
-          <p className="v2e-leise">{tt("Dieselbe Kennung wie in Lage und Wochenplan. Nichts wird gespeichert, niemand wird benachrichtigt.")}</p>
+          <p className="v2e-leise">{tt("Dieselbe Kennung wie in Lage und Wochenplan. Nichts wird gespeichert, niemand wird benachrichtigt.")}</p><ModulKnopf a={a} />
         </VerdiktBlock>
       ) : null}
     </article>
