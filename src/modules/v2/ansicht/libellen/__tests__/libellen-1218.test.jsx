@@ -80,6 +80,7 @@ import { PlanMitAbdeckung, wocheIndex } from "../PlanAbdeckung.jsx";
 import { PlanZwilling as PlanHost } from "../../planHost.jsx";
 import { WochePruefenErgebnis } from "../../../../einsatzsteuerung/components/WochePruefen.jsx";
 import { execFileSync } from "node:child_process";
+import KraftstoffZwillingPanel from "../../../../zwillingRegler/verhalten/KraftstoffZwilling.jsx";
 
 const BASIS = "5d2a49b44b";
 const amBasis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
@@ -88,7 +89,7 @@ const HOSTS = {
   "src/modules/v2/ansicht/planHost.jsx": "concept:v2_libellen_1218",
   "src/modules/einsatzsteuerung/components/WochePruefen.jsx": "machbarkeitAusErgebnis(e)",
   "src/modules/tagesbericht/components/TeamCockpit.jsx": "berichteAusGesamt(daten.gesamt)",
-  "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": "kraftstoffAusAnfragen(",
+  "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx": "kraftstoffAusAnfragen(anfragen)",
 };
 
 describe("3b-2 · depuis les valeurs DÉJÀ calculées par l'hôte", () => {
@@ -146,12 +147,20 @@ describe("3b-2 · les hôtes", () => {
     expect(wocheIndex([{ monday: "2026-12-14" }, { monday: "2026-12-21" }], 52)).toBe(1);
     expect(r(h(PlanMitAbdeckung, { an: false, weeks: [], abdeckung: { rechnet: true } }))).toBe("");
   });
+  it("Kraftstoff : AUS → le panneau d'hier (null hors profil) ; AN → la ligne R54 même hors profil Kraftstoff, rien sans Anfragen", () => {
+    const A = [{ beleg: { status: "eingereicht", belegBetrag: null } }];
+    karte({});
+    expect(KraftstoffZwillingPanel({ drole: "leitung", anfragen: A, an: false })).toBe(null);
+    karte({ [V2_LIBELLEN]: "an" });
+    expect(r(KraftstoffZwillingPanel({ drole: "leitung", anfragen: A, an: false }))).toContain("Gesamtkosten offen");
+    expect(KraftstoffZwillingPanel({ drole: "leitung", anfragen: [], an: false })).toBe(null);
+  });
   it("montés en complétant des lignes existantes : nombre de lignes = la base, relais présent", () => {
     for (const [p, marke] of Object.entries(HOSTS)) {
       const s = lies(p);
       expect(s.split("\n").length, p).toBe(amBasis(p).split("\n").length);
       expect(s, p).toContain(marke);
     }
-    expect(lies("src/modules/zwillingRegler/verhalten/AppZwilling.jsx")).toBe(amBasis("src/modules/zwillingRegler/verhalten/AppZwilling.jsx"));
+    for (const p of ["src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"]) expect(lies(p), p).toBe(amBasis(p));
   });
 });

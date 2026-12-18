@@ -17,6 +17,6 @@ Chaque montage complète une ligne existante (0 ligne ajoutée) ; AUS → l'él�
   et la passe par la prop `abdeckung` existante (AppZwilling.jsx à l'octet, aucun second calcul). Geste : la semaine du plan.
 - Machbarkeit : `einsatzsteuerung/components/WochePruefen.jsx`, sur le résultat déjà calculé de « Diese Woche prüfen ».
 - Digitaler Zwilling : `tagesbericht/components/TeamCockpit.jsx` (R53), geste = la tuile « offene Tage ».
-- Kraftstoff : `kraftstoff/components/KraftstoffLeitstand.jsx` (R54), geste = « Belege & Konten ».
+- Kraftstoff : `zwillingRegler/verhalten/KraftstoffZwilling.jsx` (le panneau en tête du Leitstand, R54) ; KraftstoffLeitstand.jsx à l'octet (md5 gardé). Aucune Anfrage → pas de ligne.
 - Selbstständigkeit → fenêtre V2-SELBST ; Mein Zwilling bureau → fenêtre V2-MZ (elles réutilisent `libellen/modell.js`).
 Aucun envoi, aucune écriture, aucune migration. Paie : rien lu.
