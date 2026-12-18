@@ -122,6 +122,9 @@ describe("LOT 55 · le monde de la pose k", () => {
   it("11 domaines branchés, 2 lectures : clés de la carte = celles du serveur", async () => {
     for (const d of DOMAENEN) expect((await q("select public.vernetzung_wirkung_an($1) a", [d]))[0].a, d).toBe(true);
     expect(gestenAlle().length).toBeGreaterThan(1000);
+    // V2-SELBST (18.12) : aucun exécuteur ne lit autopilot:ln_1214, et la prod ne l'a pas. Les pas LN partent par la VERNETZUNG
+    // (vernetzung:wirkung_ln_1217) : le niveau 4 de « ln » ci-dessous passe SANS cette clé.
+    expect(karte["autopilot:ln_1214"]).toBeUndefined();
   });
 });
 

@@ -58,6 +58,19 @@ Précisions sur le tableau :
    - Clé AN : la paie se règle de 0 à 3 ; un 4 demandé est **enregistré 3** (`gedeckelt:true, gewuenscht:4`).
    - Banc : `lohn-setzen-pglite` (avant/après, inverse à l'octet via `pg_get_functiondef`).
 
+## Vérification demandée : `autopilot:ln_1214` (constat V2-SELBST)
+
+**Constat confirmé, mais ce n'est pas un manque d'exécution.**
+
+- Aucun exécuteur propre à LN ne lit `autopilot:ln_1214`. L'autopilote du 14.12 n'a de module que pour plan (`autopilotPlanung`), res (`autopilotRessourcen`) et verw.
+- La clé n'est lue que de façon générique : `autopilot_darf` côté serveur, puis `v2/ausfuehrung/tore.js` et `v2/autonomie/zulaessigkeit.js`. La carte de prod ne la contient pas.
+- Les pas LN partent par la **VERNETZUNG**, sous la clé `vernetzung:wirkung_ln_1217`.
+  - 14 gestes sont au plafond 4, avec Rückgängig ; 17 sont au plafond 3, avec Ja. Les portes existantes sont dans `lnManagementRepository` et ailleurs.
+  - Le banc le prouve : ligne « ln », niveau 4 « délai, puis seul », `boxAkzeptieren` exécuté, Rückgängig `boxZuordnungAufheben`.
+  - Ce chemin passe **sans** `autopilot:ln_1214` : le banc vérifie que la clé est absente.
+- Rien à corriger dans la vernetzung. Aucun nouveau comportement, aucune clé nouvelle.
+- Reste hors vernetzung : le diagnostic V2 (`zulaessigkeit.js`) affiche encore « Bereichsschalter autopilot:ln_1214 ist aus » pour ln. Cette ligne est trompeuse, car l'ancien chemin est remplacé par la vernetzung. Elle relève de V2.
+
 ## Manques, hors vernetzung (à la coordination)
 
 1. **Aucun événement humain ne nourrit V7.** Dans l'app, seule la fin d'un ordre du Zwilling (`ablaufEndeMelden`) appelle `ereignisMelden`. Quand un humain finit un Ablauf dans un module, ses suites ne partent pas.
