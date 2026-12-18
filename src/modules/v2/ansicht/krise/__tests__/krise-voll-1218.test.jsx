@@ -66,7 +66,7 @@ describe("16 h 40 · l'écran", () => {
     expect(html).toContain("410 €"); expect(html).toContain("70 €");
   });
   it("aucun lien, aucun envoi : le code de l'écran n'importe ni supabase, ni storage, ni notifications", () => {
-    for (const f of ["uebung.js", "Krise1640.jsx", "KriseChronik.jsx", "schalter.js", "stil.js"]) {
+    for (const f of ["uebung.js", "Krise1640.jsx", "KriseChronik.jsx", "KriseBelastung.jsx", "schalter.js", "stil.js"]) {
       const s = lies(`src/modules/v2/ansicht/krise/${f}`);
       expect(s, f).not.toMatch(/supabase|lib\/storage|notifications|sSet|\.rpc\(|fetch\(|<select|woche\.js|lohn/);
       expect(s.replace(/\b1px\b/g, ""), f).not.toMatch(/\d+(\.\d+)?px\b/);
@@ -139,5 +139,48 @@ describe("D1-2 · la journée du dossier", () => {
     const html = r(h(KriseChronik, { start: 3 }));
     for (const t of [c.dossierId, "Verlauf des Dossiers", "Disposition", "bis Mo 14.12., 18:00", "Zusage von E-A erfasst", "Auf der Kopie: nichts wird gespeichert.", "v2-krise-zusage"]) expect(html).toContain(t);
     expect(r(h(KriseChronik, { start: 99 }))).toContain("32 Std. nachgewiesen von 48 Std.");
+  });
+});
+
+// ------------------------------------------------------------------------------------------------
+//  D1-3 · l'épreuve de résistance (E1-336 à E1-341)
+// ------------------------------------------------------------------------------------------------
+import { belastung, STOERUNGEN } from "../uebung.js";
+import { KriseBelastung } from "../KriseBelastung.jsx";
+
+describe("D1-3 · Belastungsprobe", () => {
+  const p = (b) => Object.fromEntries(b.plaene.map((x) => [x.id, x]));
+  it("six perturbations, toutes calculées", () => {
+    expect(STOERUNGEN.map((s) => s.id)).toEqual(["ea-weg", "vl-weg", "bett-material", "s1-weg", "vr-weg", "c-abgelehnt"]);
+    for (const s of STOERUNGEN) expect(belastung(s.id), s.id).not.toBe(null);
+  });
+  it("E1-336 : E-A se retire → P0 et P1 périmés ; A+B 400 € ; P2 +145 € sur la nouvelle référence", () => {
+    const b = belastung("ea-weg");
+    expect(b.veraltet).toEqual(["P0", "P1"]); expect(p(b).P0.kosten).toBe(400); expect(p(b).P2.gegenReferenz).toBe(145);
+  });
+  it("E1-337 : location disparue → P1 et P2 inapplicables, V-R reste à B", () => {
+    const b = belastung("vl-weg");
+    expect(p(b).P1.anwendbar).toBe(false); expect(p(b).P2.anwendbar).toBe(false); expect(p(b).P0.fahrzeuge.B).toBe("V-R");
+  });
+  it("E1-338 : lit + équipement → 16 Std. exposées une fois ; une seule mesure ne suffit pas", () => {
+    const b = belastung("bett-material");
+    expect(b.text).toBe("16 Std. betroffen · 2 Ursachen · 0 Std. durch eine einzelne Maßnahme · 16 Std. wenn alle behoben sind");
+    expect(b.satz).toBe("Nur das Bett zu beheben macht das Team nicht bereit.");
+  });
+  it("E1-339 : S1 indisponible → 720 € / 865 €", () => {
+    const b = belastung("s1-weg"); expect(p(b).P0.kosten).toBe(720); expect(p(b).P1.kosten).toBe(865);
+  });
+  it("E1-340 : V-R indisponible → B non couvert ; V-L admissible seulement pour C", () => {
+    const b = belastung("vr-weg"); expect(p(b).P0.anwendbar).toBe(false); expect(b.satz).toContain("V-L ist nur für C zulässig.");
+  });
+  it("E1-341 : C refusé → A et B gardés, dépendances de C libérées, la location déjà payée signalée", () => {
+    const b = belastung("c-abgelehnt");
+    expect(b.ablehnen.erhalten).toEqual(["A", "B"]); expect(b.satz).toContain("V-L: bereits gebucht (90 €");
+  });
+  it("rendu : six choix, plans « veraltet », « nicht anwendbar » ; écran 16:40 complet", () => {
+    const html = r(h(KriseBelastung));
+    expect(html).toContain("Belastungsprobe"); expect(html).toContain('data-veraltet="ja"');
+    expect(r(h(KriseBelastung, { start: "vl-weg" }))).toContain("nicht anwendbar");
+    expect(r(h(Krise1640))).toContain("v2.krise.belastung");
   });
 });

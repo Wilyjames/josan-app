@@ -13,6 +13,7 @@ import { bild1640, STORNO } from "./uebung.js";
 import { kriseVollAn } from "./schalter.js";
 import { V2K_CSS, V2K_ZEIT_CSS } from "./stil.js";
 import { KriseChronik } from "./KriseChronik.jsx";
+import { KriseBelastung } from "./KriseBelastung.jsx";
 
 const NAME = Object.fromEntries(OPTIONEN.map((o) => [o.id, o.text]));
 const name = (id) => NAME[id] || id;
@@ -111,6 +112,7 @@ export function Krise1640({ start = "unbekannt" } = {}) {
         {befehl ? <div className="v2k-befehl"><Befehl id={befehl} d={d} /></div> : null}
       </div>
       <KriseChronik start={6} />
+      <KriseBelastung />
     </section>
   );
 }

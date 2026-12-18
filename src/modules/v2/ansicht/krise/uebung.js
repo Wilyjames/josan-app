@@ -128,3 +128,56 @@ export function chronikBild({ hypothese = "unbekannt" } = {}) {
   });
   return { dossierId: d.id, phase: d.phase, quellen: EREIGNISSE.map((x) => ({ ...x })), bedingungen: BEDINGUNGEN.map((b) => ({ ...b })), schritte, kopie: true, schreibt: false };
 }
+
+// ------------------------------------------------------------
+//  D1-3 · l'épreuve de résistance (9.4, E1-336 à E1-341)
+// ------------------------------------------------------------
+import { stresstest, expositionPruefen, mitOptionen } from "../../szenario/krise.js";
+import { gesamtPruefen } from "../../szenario/gesamt.js";
+
+export const STOERUNGEN = Object.freeze([
+  { id: "ea-weg", titel: "E-A sagt ab", ohneOptionen: ["E-A"] },
+  { id: "vl-weg", titel: "Der Mietwagen fällt weg", ohneOptionen: ["V-L"] },
+  { id: "bett-material", titel: "Zweites Bett und Funkgerät fehlen bei C" },
+  { id: "s1-weg", titel: "S1 ist nicht verfügbar", ohneRessourcen: ["S1"] },
+  { id: "vr-weg", titel: "V-R ist nicht verfügbar", ohneFahrzeuge: ["V-R"] },
+  { id: "c-abgelehnt", titel: "C wird abgelehnt" },
+]);
+
+const plaeneText = (v) => v.zeilen.map((z) => ({ id: z.id, anwendbar: z.anwendbar, kosten: z.anwendbar ? z.kosten : null, gegenReferenz: z.anwendbar ? z.gegenReferenz : null, optionen: z.anwendbar ? z.optionen : [], fahrzeuge: z.anwendbar ? z.fahrzeuge : {} }));
+
+/** Une perturbation rejouée sur la copie : plans recalculés, plans périmés, et la phrase qui dit ce qui change. */
+export function belastung(id) {
+  const st = STOERUNGEN.find((x) => x.id === id);
+  if (!st) return null;
+  const welt = kriseWelt();
+  const opt = uebungOptionen();
+  const vorher = plaeneRechnen(welt);
+  if (id === "bett-material") {
+    const basis = mitOptionen(welt, opt.filter((o) => ["E-A", "V-L"].includes(o.id)));
+    basis.engagements = basis.engagements.map((e) => (e.engagementId === "C" ? { ...e, material: [{ name: "Funkgerät", menge: 1 }] } : e));
+    basis.material = { artikel: [{ id: "F", name: "Funkgerät", imLager: 0, jeBaustelle: {} }] };
+    const e = expositionPruefen(basis, "C", [opt.find((o) => o.id === "Bett-C"), { id: "Material-C", aendern: (x) => { x.material.artikel[0].imLager = 1; } }]);
+    return { id, titel: st.titel, art: "exposition", text: e.text, satz: "Nur das Bett zu beheben macht das Team nicht bereit.", exposition: e, veraltet: [], plaene: plaeneText(vorher) };
+  }
+  if (id === "c-abgelehnt") {
+    const p1 = guenstigsterPlan(welt, { ...SUCHE.P1, optionen: opt });
+    const r = ablehnen({ zuteilungen: p1 ? p1.ergebnis.zuteilungen : [] }, "C", { gebucht: ["V-L"], ressourcen: [{ id: "V-L", eigenschaften: { preis: T(PREIS["V-L"]) } }] });
+    return { id, titel: st.titel, art: "ablehnen", text: `Nur die vorläufigen Zusagen für C fallen weg: ${r.freigegeben.filter((x) => !x.startsWith("bett:")).join(", ")}. ${r.erhalten.join(" und ")} bleiben.`,
+      satz: r.bereitsAusgegeben.map((a) => a.text).join(" "), ablehnen: r, veraltet: [], plaene: plaeneText(vorher) };
+  }
+  const r = stresstest(welt, { optionen: opt, plaene: SUCHE, referenz: "P0", vorher }, st);
+  const z = Object.fromEntries(r.vergleich.zeilen.map((x) => [x.id, x]));
+  let satz = "";
+  if (id === "ea-weg") satz = `A und B zu schützen kostet jetzt ${z.P0.kosten} €; P2 liegt ${z.P2.gegenReferenz >= 0 ? "+" : "−"}${Math.abs(z.P2.gegenReferenz)} € über der neuen Referenz.`;
+  if (id === "vl-weg") satz = `P1 und P2 sind nicht mehr anwendbar. V-R bleibt bei B; für C eine andere Fahrt prüfen.`;
+  if (id === "s1-weg") satz = `A und B: ${z.P0.kosten} € für Verstärkungen; mit C, Mietwagen und Bett: ${z.P1.kosten} €.`;
+  if (id === "vr-weg") {
+    const x = mitOptionen(welt, opt.filter((o) => o.id !== "E-B"));
+    x.fahrzeug.fahrzeuge = x.fahrzeug.fahrzeuge.filter((f) => f.id !== "V-R");
+    const g = gesamtPruefen(x);
+    const c = g.jeEngagement.find((e) => e.engagementId === "C");
+    satz = `B ist ohne Fahrzeug nicht gedeckt, bis eine andere Lösung belegt ist. ${c && c.domaene.fahrzeug && c.domaene.fahrzeug.fahrzeugId === "V-L" ? "V-L ist nur für C zulässig." : ""}`.trim();
+  }
+  return { id, titel: st.titel, art: "plaene", text: r.vergleich.text, satz, veraltet: r.veraltet, plaene: plaeneText(r.vergleich) };
+}
