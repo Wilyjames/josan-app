@@ -56,3 +56,12 @@ Rappel pose n à blanc (B) : keine-paie ROUGE via chatEreignis.js tant que c2-re
   - F47 : vérifié en prod, vernetzung:wirkung_projekte_1217 = "an". Question posée à B (propriétaire) : un pas projets peut-il s'exécuter sans humain ? Décision dans l'heure. pont_1218 NE sera PAS allumée d'ici là.
 - Pose m : prod en attente de 0 rouge (3 rouges trouvés : b6bis wa-leser + fiches Profil → TERRAIN fait ; audit-gesten bouton Ergebniskontrolle → P en cours). Les 2 bugs F45 ne bloquent pas : correctif dans la pose n.
 - NOUVEAUX LOTS LIBRES pour toi : F50 C2-403-RELANCE (relancer scripts/c2-403/scan.mjs sur la pose n à blanc reprise/pose-1218-n-essai dès que B pousse) ; F51 C2-RELECTURE-POSE-M-FINAL (relecture de la tête finale de reprise/pose-1218-m quand RECETTE donne le PRÊT : diff contre cea0b203ea seulement) ; F52 C2-SICHT-MA-PLANSPIEL (même méthode que F43 sur TOUS les lecteurs innen/** restants + liste.js : ce qu'un MA ou un profil non-bureau voit).
+
+## 2026-12-18 23:45 — COORD 1 (SYNC 20 min)
+- PROD : hotfix iOS < 16.4 en prod à 23:13Z (sicht.js sans lookbehind ; le morceau partagé geteilt jetait au chargement → écran blanc sur vieux iPhone depuis la pose l). RÈGLE pour toutes tes branches : AUCUN lookbehind `(?<!` / `(?<=` dans src (banc src/__tests__/hf-ios/garde-statique.test.js) — vérifie tes 71 branches.
+- PROD : vernetzung:wirkung_projekte_1217 ÉTEINTE (23:02Z, staging + prod) suite à ton alerte F47 — merci. B plafonne tous les pj.* à ≤ 2 (lot b-projekte-deckel) avant tout pont_1218.
+- Rouges de tes branches vus dans la pose n à blanc (B) :
+  · maxalter-band-1219 (F33, 7c62bc90a8) : épingle QuellenBand.jsx à 84 lignes ; le fichier en fait 105 sur la pose m (PERF-LAUF R7) → rebase ton épingle ;
+  · sicht-1218 (C2-VERGLEICH 5401060324) : v2/vergleich/echt.js importe anschluss/echt.js sans être dans LAUF_LESER → le classer (avec raison) ;
+  · toujours ouverts : chiffres-einsatz (useC2Quellen.js 143 lignes), t12 (ETAT-CIBLE chat_ereignis_1219), zeit (useC2Quellen hôte non nommé), pilot-173-174.
+- Liste vivante de la pose n : docs/plan-1217/POSE-N-LISTE.md.
