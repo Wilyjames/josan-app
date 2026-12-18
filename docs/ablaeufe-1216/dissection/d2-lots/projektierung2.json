@@ -809,13 +809,13 @@
     {
      "type": "verlauf",
      "ou": "src/modules/projektierung/repository.js:152",
-     "quoi": "logEreignis domaine projektierung à chaque enregistrement",
+     "quoi": "logEreignis Domäne projektierung bei jedem Speichern",
      "devrait": false
     },
     {
      "type": "cloche",
      "ou": "src/modules/projektierung/components/SchichtProjektierung.jsx:244",
-     "quoi": "le passage à zur_pruefung n'avertit le Prüfer qu'au prochain passage du gardien (Erinnerung « pruefung »), pas au geste",
+     "quoi": "der Wechsel zu zur_pruefung benachrichtigt den Prüfer erst beim nächsten Lauf des Wächters (Erinnerung « pruefung »), nicht bei der Geste",
      "devrait": true
     }
    ],
@@ -989,7 +989,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:729",
-     "quoi": "les planificateurs dont les dossiers ouverts changent de verdict ne sont pas prévenus",
+     "quoi": "die planenden Personen, deren offene Akten das Urteil wechseln, werden nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -1076,7 +1076,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:443",
-     "quoi": "les Teamleiter/Mitarbeiter des Schichten modifiées ne sont pas prévenus par ce geste",
+     "quoi": "die Teamleiter/Mitarbeiter der geänderten Schichten werden durch diese Geste nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -1161,7 +1161,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:519",
-     "quoi": "le profil material (Lager) n'est pas prévenu : le besoin n'est visible que dans les Schichten",
+     "quoi": "das Profil material (Lager) wird nicht benachrichtigt: der Bedarf ist nur in den Schichten zu sehen",
      "devrait": true
     }
    ],
@@ -1331,7 +1331,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projektierung/components/SchichtProjektierung.jsx:244",
-     "quoi": "Erinnerungen (pruefung au compte nommé si clé pruefer_person, sinon aux profils ; Besetzung si abgleich_melden)",
+     "quoi": "Erinnerungen (pruefung an das genannte Konto, wenn Schalter pruefer_person, sonst an die Profile; Besetzung, wenn abgleich_melden)",
      "devrait": false
     }
    ],

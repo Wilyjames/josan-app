@@ -615,7 +615,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/nachtragTerrainRepository.js:83",
-     "quoi": "aucune cloche au terrain qui a déclaré",
+     "quoi": "keine Glocke an die Baustelle, die gemeldet hat",
      "devrait": true
     }
    ],
@@ -708,7 +708,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/nachtragTerrainRepository.js:107",
-     "quoi": "aucune cloche au projektmanager qui doit einreichen",
+     "quoi": "keine Glocke an den projektmanager, der einreichen muss",
      "devrait": true
     }
    ],
@@ -908,7 +908,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/qmFreigabe.js:160",
-     "quoi": "l'Einsatzleitung qui prépare les Kontrollbögen n'est pas prévenue que le manque qm_freigabe est levé",
+     "quoi": "die Einsatzleitung, die die Kontrollbögen vorbereitet, erfährt nicht, dass der Mangel qm_freigabe behoben ist",
      "devrait": true
     }
    ],
@@ -1294,7 +1294,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/repository.js:533",
-     "quoi": "aucune cloche à la chefin qui doit accepter",
+     "quoi": "keine Glocke an die chefin, die annehmen muss",
      "devrait": true
     }
    ],
@@ -1670,7 +1670,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/repository.js:747",
-     "quoi": "sendeAlle / zurueckziehenAlle (la cloche meurt avec son fait, sous clé)",
+     "quoi": "sendeAlle / zurueckziehenAlle (die Glocke vergeht mit ihrem Fakt, unter Schalter)",
      "devrait": false
     }
    ],
@@ -1777,7 +1777,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/nachtrag.js:303",
-     "quoi": "genehmigt non abgerechnet depuis ≥ 7 j : calculé à l'écran, aucune relance au lnb",
+     "quoi": "genehmigt, nicht abgerechnet seit ≥ 7 Tagen: auf dem Bildschirm berechnet, keine Erinnerung an lnb",
      "devrait": true
     }
    ],
@@ -1860,7 +1860,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/projekte/repository.js:817",
-     "quoi": "nachtrag_geaendert (avant → après)",
+     "quoi": "nachtrag_geaendert (vorher → nachher)",
      "devrait": false
     }
    ],
@@ -2187,7 +2187,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/projekte/repository.js:166",
-     "quoi": "akten_register_gesetzt (avant/après nombre d'entrées)",
+     "quoi": "akten_register_gesetzt (Anzahl der Einträge vorher/nachher)",
      "devrait": false
     }
    ],

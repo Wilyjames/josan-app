@@ -10,6 +10,7 @@ import { v2SignaleAn, v2SignalZustaendeAn } from "./schalter.js";
 import { markenStand } from "./marken.js";   // R4 : les quatre marques (clé AUS : aucune, signaux « neu » comme avant)
 import { v2Signale, meineV2Signale } from "./signale.js";
 import { tagVon } from "../kern/index.js";
+import { l1An, getanAusMarken } from "./l1.js";   // L1 (18.12) : clé concept:v2_terrain_l1_1218, AUS = l'appel d'hier
 import { leserAus, signalZeileSicht } from "./sicht.js";   // LOT 4e : le lieu d'un signal suit le droit plan du profil
 
 // R4 (12.2) : la dernière liste de la Glocke lue par la couche SIGNALE (anbindung.js `glockeKanalAnbringen`), pour
@@ -19,7 +20,13 @@ export function v2GlockeMelden(liste, { an = v2SignalZustaendeAn } = {}) { try {
 export const v2Glocke = () => GLOCKE;
 export function _v2GlockeLeeren() { GLOCKE = null; }
 
-export function v2MeineSignale(profil, { an = v2SignaleAn, stand = appStand, jetzt = () => Math.floor(Date.now() / 60000), leser = null, zustaende = v2SignalZustaendeAn, marken = markenStand, glocke = v2Glocke } = {}) {
+// L1 (18.12) — LA PORTE DES FAITS DU SERVEUR : la file du Zwilling (zwillingZustand) tire la paie, la V2 ne l'importe donc pas.
+// L'hôte qui la connaît (signale1216/anbindung.js) pose un lecteur ; il n'est appelé que clé concept:v2_terrain_l1_1218 AN.
+let FAKTEN_TOR = null;
+export function v2FaktenTorSetzen(f) { FAKTEN_TOR = typeof f === "function" ? f : null; }
+export function v2FaktenLesen() { try { const r = FAKTEN_TOR ? FAKTEN_TOR() : null; return Array.isArray(r) ? r : null; } catch { return null; } }
+
+export function v2MeineSignale(profil, { an = v2SignaleAn, stand = appStand, jetzt = () => Math.floor(Date.now() / 60000), leser = null, zustaende = v2SignalZustaendeAn, marken = markenStand, glocke = v2Glocke, l1 = l1An, fakten = v2FaktenLesen } = {}) {   // L1 : `fakten` = la porte posée par signale1216/anbindung.js (non posée : non lus)
   try {
     if (!an()) return [];
     const s = stand();
@@ -27,6 +34,9 @@ export function v2MeineSignale(profil, { an = v2SignaleAn, stand = appStand, jet
     const j = jetzt();
     const L = leser || leserAus({ profil });
     const zu = zustaende() === true;
-    return meineV2Signale(v2Signale(s, { jetzt: j, heute: tagVon(j), ...(zu ? { marken: marken() } : {}) }), profil, { zustaende: zu, glocke: zu ? glocke() : null }).map((z) => signalZeileSicht(z, L)).filter(Boolean);
+    const mitL1 = l1() === true;   // L1 : + faits du serveur, actions faites (marques R4), titre et critère de fin ; AUS : l'appel d'hier
+    const m = zu ? marken() : null;
+    const zusatz = mitL1 ? { fakten: fakten(), getan: zu ? getanAusMarken(m) : null } : {};
+    return meineV2Signale(v2Signale(s, { jetzt: j, heute: tagVon(j), ...(zu ? { marken: m } : {}), ...zusatz }), profil, { zustaende: zu, glocke: zu ? glocke() : null, ...(mitL1 ? { l1: true } : {}) }).map((z) => signalZeileSicht(z, L)).filter(Boolean);
   } catch { return []; }
 }

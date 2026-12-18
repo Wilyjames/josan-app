@@ -5,7 +5,7 @@
 //  quand, qui, ancien → nouveau, motif. Écritures sérialisées.
 // ============================================================
 import { sGet, sSet, seriellesRepository, aufSchreiben } from "../../lib/storage.js";
-import { torWache } from "../../lib/torwache.js";
+import { torWache } from "../../lib/torwache.js"; import { pontEnde } from "../../lib/vernetzung/pontHoerer.js";   // LOT 57 : le pont (clé vernetzung:pont_1218, AUS : rien)
 import { clean, euro, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
@@ -2589,7 +2589,7 @@ export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = fal
     await melde({ ...(p ? { id: ukProblemGlockenId(p.id, drole) } : {}), an: "dispo:" + drole, typ: "unterkunft_problem", prioritaet: "warnung",
       titel, text: clean(text), ziel: { view: "unterkunft" } }, schonDa);
   }
-  if (p) queryClient.invalidateQueries({ queryKey: UK_PROBLEM_QK }); return p || true;
+  if (p) queryClient.invalidateQueries({ queryKey: UK_PROBLEM_QK }); pontEnde("unterkunft.ablauf.problemMa", p && p.id, p); return p || true;
 }
 
 // ------------------------------------------------------------

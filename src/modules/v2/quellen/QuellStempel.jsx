@@ -20,7 +20,7 @@ export function QuellStempel({ stempel = null, quelle = null, jetzt = null, woch
   if (!an()) return null;
   const s = stempel || quellStempel(quelle || {}, { jetzt });
   return (
-    <span className="v2e-quellstempel" data-v2-stempel="" data-quelle={s.quelle} data-zustand={s.zustand}>
+    <span data-v2-stempel="" data-quelle={s.quelle} data-zustand={s.zustand}>
       <span className="v2e-chip" style={UMBRUCH} title={tt(s.schluss)}>{tt(s.text)}</span>
       {wochen && wochen.text ? <span className="v2e-leise" data-v2-stempel-wochen="">{" "}{tt(wochen.text)}</span> : null}
       {typeof onNeuLesen === "function" && s.neuLesen && !s.lohn

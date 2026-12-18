@@ -674,7 +674,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/NetzRegelTest.jsx:259",
-     "quoi": "aucune cloche aux porteurs de la fonction dont la Frist ou le Träger change",
+     "quoi": "keine Glocke an die Träger der Funktion, deren Frist oder Träger sich ändert",
      "devrait": true
     }
    ],
@@ -873,7 +873,7 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:642",
-     "quoi": "tagesbericht_antwort à la GF qui a écrit",
+     "quoi": "tagesbericht_antwort an die GF, die geschrieben hat",
      "devrait": false
     }
    ],
@@ -1006,7 +1006,7 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:831",
-     "quoi": "tagesbericht_braucht_gf à chaque GF (kritisch si dringend) + compte nachgeführt (:837)",
+     "quoi": "tagesbericht_braucht_gf an jede GF (kritisch, wenn dringend) + Konto nachgeführt (:837)",
      "devrait": false
     }
    ],
@@ -1136,7 +1136,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/OffenePunkte.jsx:106",
-     "quoi": "la personne n'est pas avertie que son point est clos sans réponse",
+     "quoi": "die Person wird nicht benachrichtigt, dass ihr Punkt ohne Antwort geschlossen ist",
      "devrait": true
     }
    ],
@@ -1388,7 +1388,7 @@
     }
    ],
    "ecran": "SchrittSteuerung (dans NetzSteuerung.jsx:326) src/modules/tagesbericht/components/SchrittSteuerung.jsx:196",
-   "bouton": "« Simulieren » puis « Übernehmen »",
+   "bouton": "« Simulieren » dann « Übernehmen »",
    "declencheur": "clic",
    "suivants": [
     "tagesbericht.schrittSteuerungZuruecksetzen"
@@ -1408,7 +1408,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/SchrittSteuerung.jsx:166",
-     "quoi": "le porteur de l'étape dont l'ordre, la fin ou l'automatique change n'est pas averti",
+     "quoi": "der Träger des Schritts, dessen Reihenfolge, Ende oder Automatik sich ändert, wird nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -1541,7 +1541,7 @@
     }
    ],
    "ecran": "Stufe3VorschlagKarte (NetzCockpit.jsx:502) src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:138",
-   "bouton": "« Simulieren » puis « Übernehmen »",
+   "bouton": "« Simulieren » dann « Übernehmen »",
    "declencheur": "clic",
    "suivants": [
     "tagesbericht.stufe3VorschlagZuruecksetzen"
@@ -1561,7 +1561,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:116",
-     "quoi": "les porteurs des étapes passées à Stufe 3 ne sont pas avertis",
+     "quoi": "die Träger der auf Stufe 3 gewechselten Schritte werden nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -1630,7 +1630,7 @@
     {
      "type": "chat",
      "ou": "src/modules/tagesbericht/zielgespraechTermin.js:92",
-     "quoi": "Termin « Gespräch » dans le chat à deux (la personne le voit)",
+     "quoi": "Termin « Gespräch » im Chat zu zweit (die Person sieht ihn)",
      "devrait": true
     },
     {
@@ -2530,7 +2530,7 @@
     }
    ],
    "ecran": "NetzSteuerung src/modules/tagesbericht/components/NetzSteuerung.jsx:300 (montée par NetzVorschlaege.jsx:147 et CockpitFuenf.jsx:73)",
-   "bouton": "« Simulieren » puis « Übernehmen »",
+   "bouton": "« Simulieren » dann « Übernehmen »",
    "declencheur": "clic",
    "suivants": [
     "tagesbericht.netzSteuerungZuruecksetzen"
@@ -2544,13 +2544,13 @@
     {
      "type": "verlauf",
      "ou": "src/modules/tagesbericht/components/NetzSteuerung.jsx:344",
-     "quoi": "version (qui, quand, Grund) dans « Versionen »",
+     "quoi": "Version (wer, wann, Grund) in « Versionen »",
      "devrait": false
     },
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/NetzSteuerung.jsx:157",
-     "quoi": "aucune cloche aux porteurs dont les étapes passent à Stufe 2/3 (wechsel.hoch :287)",
+     "quoi": "keine Glocke an die Träger, deren Schritte auf Stufe 2/3 wechseln (wechsel.hoch :287)",
      "devrait": true
     }
    ],
@@ -2893,7 +2893,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/PersonLeser.jsx:54",
-     "quoi": "la personne dont le texte est noirci n'est pas avertie (Art. 17 : trace attendue)",
+     "quoi": "die Person, deren Text geschwärzt wird, wird nicht benachrichtigt (Art. 17: Spur erwartet)",
      "devrait": true
     }
    ],
@@ -2967,7 +2967,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/ProfilVerteilungKarte.jsx:47",
-     "quoi": "les membres des profils qui reçoivent les étapes ne sont pas avertis",
+     "quoi": "die Mitglieder der Profile, die die Schritte erhalten, werden nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -3430,7 +3430,7 @@
     }
    ],
    "ecran": "TagEditor (Mein Tagesbericht › Tag) src/modules/tagesbericht/components/TagEditor.jsx:1084",
-   "bouton": "frappe (envoi après 1,5 s) / « Speichern » / « Tag fertig » / Ctrl+S / quitter la page",
+   "bouton": "Tippen (Senden nach 1,5 s) / « Speichern » / « Tag fertig » / Strg+S / Seite verlassen",
    "declencheur": "clic",
    "suivants": [
     "tagesbericht.gfPunktSetzen",
@@ -3444,7 +3444,7 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:251",
-     "quoi": "le déclencheur nachziehen retire ou met à jour la cloche « Tagesbericht ausfüllen » quand le jour est saisi",
+     "quoi": "der Auslöser nachziehen nimmt die Glocke « Tagesbericht ausfüllen » zurück oder aktualisiert sie, wenn der Tag erfasst ist",
      "devrait": false
     },
     {
@@ -3521,7 +3521,7 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:378",
-     "quoi": "« Übergabe offen » à soi tant que la note manque (A4)",
+     "quoi": "« Übergabe offen » an sich selbst, solange die Notiz fehlt (A4)",
      "devrait": true
     }
    ],
@@ -4239,7 +4239,7 @@
     {
      "type": "texte",
      "ou": "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:31",
-     "quoi": "« Gespeichert » ; la personne voit l'entretien prévu dans « Meine Ziele »",
+     "quoi": "« Gespeichert »; die Person sieht das geplante Gespräch in « Meine Ziele »",
      "devrait": true
     }
    ],

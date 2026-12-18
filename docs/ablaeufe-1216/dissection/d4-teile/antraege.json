@@ -292,7 +292,7 @@
     [
      300,
      453,
-     "kv.antragStellen (geste du Mitarbeiter) : gardes antragFehler, schichtTorFehler (Schicht annulée), idempotence par id, wiederholterVorschuss sans id, « un Vorschuss par jour », une seule demande ouverte par case de Tausch ; écrit la nouvelle demande (sSet l.415, statut « kollege » si un collègue est nommé, sinon « beantragt ») ; Verlauf antrag_gestellt (l.419) ; cloche antrag_neu (wichtig) à chaque profil de antragGlockenEmpfaenger, sans montant pour l'Einsatzleitung (l.439) ; cloche tausch_anfrage au collègue nommé (l.445)."
+     "kv.antragStellen (Geste des Mitarbeiters): Wächter antragFehler, schichtTorFehler (Schicht storniert), Idempotenz über id, wiederholterVorschuss ohne id, « ein Vorschuss pro Tag », nur ein offener Antrag je Tausch-Feld; schreibt den neuen Antrag (sSet l.415, Status « kollege », wenn ein Kollege genannt ist, sonst « beantragt »); Verlauf antrag_gestellt (l.419); Glocke antrag_neu (wichtig) an jedes Profil aus antragGlockenEmpfaenger, ohne Betrag für die Einsatzleitung (l.439); Glocke tausch_anfrage an den genannten Kollegen (l.445)."
     ],
     [
      454,
@@ -902,7 +902,7 @@
     {
      "type": "glocke",
      "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:556",
-     "quoi": "cloches team_anforderung de cette Anforderung retirées",
+     "quoi": "Glocken team_anforderung dieser Anforderung zurückgenommen",
      "devrait": false
     },
     {
@@ -947,7 +947,7 @@
     {
      "type": "glocke",
      "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:372",
-     "quoi": "aucune cloche à l'Absender quand la réponse arrive (surtout un « Ablehnen » de schicht_bestaetigen)",
+     "quoi": "keine Glocke an den Absender, wenn die Antwort kommt (vor allem ein « Ablehnen » von schicht_bestaetigen)",
      "devrait": true
     }
    ],
@@ -990,7 +990,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/antraege/repository.js:439",
-     "quoi": "antrag_neu (wichtig) à chaque profil de antragGlockenEmpfaenger, sans montant pour l'Einsatzleitung",
+     "quoi": "antrag_neu (wichtig) an jedes Profil aus antragGlockenEmpfaenger, ohne Betrag für die Einsatzleitung",
      "devrait": false
     },
     {
@@ -1034,7 +1034,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/antraege/repository.js:269",
-     "quoi": "antrag_entfallen aux décideurs (entfallenFolgen)",
+     "quoi": "antrag_entfallen an die Entscheidenden (entfallenFolgen)",
      "devrait": false
     },
     {
@@ -1087,7 +1087,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/antraege/repository.js:494",
-     "quoi": "tausch_entscheiden « beide sind einverstanden » aux décideurs du Tausch",
+     "quoi": "tausch_entscheiden « beide sind einverstanden » an die Entscheidenden des Tauschs",
      "devrait": false
     }
    ],
@@ -1147,7 +1147,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/antraege/repository.js:632",
-     "quoi": "tausch_umsetzen « jetzt im Plan eintragen » aux décideurs",
+     "quoi": "tausch_umsetzen « jetzt im Plan eintragen » an die Entscheidenden",
      "devrait": false
     }
    ],
@@ -1608,7 +1608,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/antraege/checkinStatus.js:56",
-     "quoi": "aucune cloche à l'Einsatzleitung : elle relit toutes les 60 s (StatusHeute)",
+     "quoi": "keine Glocke an die Einsatzleitung: sie liest alle 60 s neu (StatusHeute)",
      "devrait": true
     }
    ],
@@ -1738,7 +1738,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/arbeitsunfall/repository.js:53",
-     "quoi": "mêmes cloches que la déclaration",
+     "quoi": "dieselben Glocken wie bei der Meldung",
      "devrait": false
     }
    ],
@@ -1801,7 +1801,7 @@
     {
      "type": "glocke",
      "ou": "supabase/migrations/20261213200200_n3_bg_frist.sql:65",
-     "quoi": "arbeitsunfall_bg_frist retirée au prochain passage quand la décision BG est posée",
+     "quoi": "arbeitsunfall_bg_frist beim nächsten Lauf zurückgenommen, wenn die BG-Entscheidung gesetzt ist",
      "devrait": false
     }
    ],
@@ -1833,7 +1833,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/arbeitsunfall/nkAuto.js:47",
-     "quoi": "aucune cloche à la QM quand le dossier s'ouvre",
+     "quoi": "keine Glocke an QM, wenn die Akte eröffnet wird",
      "devrait": true
     }
    ],

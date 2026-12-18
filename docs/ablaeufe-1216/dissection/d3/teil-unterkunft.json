@@ -3379,7 +3379,7 @@
           "geste": "unterkunft.nachfassBestaetigen",
           "profil": "unterkunft",
           "ecran": "UnterkunftUebersicht",
-          "frist": "168 h depuis la dernière relance (NACHFASS_STUNDEN, src/modules/unterkunft/logic.js:358 ; repository.js:879)"
+          "frist": "168 h seit der letzten Erinnerung (NACHFASS_STUNDEN, src/modules/unterkunft/logic.js:358 ; repository.js:879)"
         },
         {
           "geste": "unterkunft.freigeben",
