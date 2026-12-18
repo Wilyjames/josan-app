@@ -276,6 +276,7 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
   function zeichnen() {
     if (!wurzel) return; if (ZEILE != null) return zeileMalen(); if (!ID) { wurzel.hidden = true; wurzel.innerHTML = ""; GEMERKT = null; return; }
     let i = PL.info(ID); if (!i) { ID = null; return zeichnen(); }
+    if (PL.appBaustellen && PL.appBaustellen() !== undefined && PL.app && PL.app.an()) { const ab0 = PL.app.blatt(ID, REITER); if (ab0 && Array.isArray(ab0.reiter) && ab0.reiter.length && !ab0.reiter.includes(REITER)) REITER = ab0.reiter[0]; }   // BAUSTELLEN 1218 : une fiche aux onglets choisis (clé AUS : jamais)
     let o = PL.ORT.get(ID), nSt = o && !i.lohn ? stListe(ID).length : 0, zk = i.lohn ? "grau" : Z_KLASSE[i.zustand] || ""; let zw = i.lohn ? "Lohn · nur sichtbar" : o && o.typ === "bahnhof" ? (M.ketteJetzt().engpass === o.n ? "hier hakt es" : A.glied(o.n).gemessen ? "läuft" : "nicht gemessen") : i.zustand ? PL.ZUSTAND_WORT[i.zustand] : "";
     const scroll = wurzel.querySelector(".pl-blatt-i"), st = scroll ? scroll.scrollTop : 0, gleich = GEMERKT === `${ID}|${REITER}`; GEMERKT = `${ID}|${REITER}`;
     // dans l'app (REPRISE 16.12., Chefin) : un élément hors du dessin (un signal « sig.* ») reçoit aussi O5 quand l'app y ajoute une ligne
@@ -283,11 +284,11 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
     const O5 = REITER === "stellen" && window.PL_APP && typeof window.PL_APP.einstellenMontieren === "function" && !PL.info(ID).lohn && (PL.ORT.has(ID) || ZUS.length > 0);   // dans l'app : l'onglet « Einstellen » = le composant O5 (gestes existants)
     let inhalt = O5 ? `<div class="pl-o5" data-anker="planspiel-1215.einstellen"></div>${PL.ORT.has(ID) ? "" : stellen(ID)}` : REITER === "stellen" ? stellen(ID) : null;
     const AB = PL.app && PL.app.an() ? PL.app.blatt(ID, REITER) : null;   // dans l'app : uniquement les lecteurs (O7 fiche, O4)
-    if (AB) { if (inhalt == null) inhalt = AB.inhalt; i = { ...i, name: AB.name || i.name, kurz: AB.kurz, gruppe: AB.familie || i.gruppe, fakten: [] }; zw = AB.pille || ""; zk = AB.lohn ? "grau" : ""; }
+    if (AB) { if (inhalt == null) inhalt = AB.inhalt; i = { ...i, name: AB.name || i.name, kurz: AB.kurz, gruppe: AB.familie || i.gruppe, fakten: [] }; zw = AB.pille || ""; zk = AB.lohn ? "grau" : AB.pilleKlasse || ""; }   /* BAUSTELLEN 1218 : pilleKlasse (clé AUS : jamais posée) */
     else if (inhalt == null) inhalt = REITER === "was" ? wasIst(ID, i) : REITER === "passiert" ? passiert(ID, i) : wenn(ID, i);
     wurzel.hidden = false;
     wurzel.innerHTML = `<header class="pl-blatt-k"><div class="pl-blatt-t"><span class="pl-fam">${esc(o ? ORT_WORT[o.typ] || grp(i.gruppe) : grp(i.gruppe))}</span><h2>${esc(i.name)}</h2>${i.kurz ? `<p>${esc(i.kurz)}</p>` : ""}</div>${zw ? pille(zw, zk) : ""}<button class="pl-zu" data-zu="1" aria-label="Schließen">×</button></header>
-<nav class="pl-reiter" role="tablist">${REITER_LISTE.map(([k, t]) => `<button role="tab" aria-selected="${REITER === k}" class="${REITER === k ? "an" : ""}" data-reiter="${k}">${esc(t)}${k === "stellen" && nSt && !AB ? `<em>${nSt}</em>` : ""}</button>`).join("")}</nav>
+<nav class="pl-reiter" role="tablist">${(AB && Array.isArray(AB.reiter) ? REITER_LISTE.filter(([k]) => AB.reiter.includes(k)) : REITER_LISTE).map(([k, t]) => `<button role="tab" aria-selected="${REITER === k}" class="${REITER === k ? "an" : ""}" data-reiter="${k}">${esc(t)}${k === "stellen" && nSt && !AB ? `<em>${nSt}</em>` : ""}</button>`).join("")}</nav>
 <div class="pl-blatt-i" tabindex="0">${inhalt}</div>
 <footer class="pl-blatt-f">${i.lohn || AB ? "" : `${knopf("Warum?", { spiel: `warum:${ID}` }, "leise")}${knopf("Verlauf", { spiel: `verlauf:${ID}` }, "leise")}${i.oeffnen ? `<span class="pl-app" title="In der App">${ic("ort.fenster", 15)} ${esc(PL.kurz(PL.klar(i.oeffnen.label), 40))}</span>` : ""}`}</footer>`;
     if (PL.sauber) PL.sauber(wurzel);   // dans l'app : les mots de la ville, avant toute lecture

@@ -88,3 +88,29 @@ export const JUMEAU_LIVE_SCHALTER = "planspiel:jumeau_live_1218";
 export function jumeauLiveAn(an = schalterAn) {
   try { return an(JUMEAU_LIVE_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  BAUSTELLEN 1218 (planspiel:baustellen_1218) — toutes les Baustellen réelles dans la ville, KW par KW (demande de la Chefin,
+//  18.12. : « montre-moi toutes les Baustellen … le Planspiel s'adapte en fonction du Kalenderwoche »). Remplace les 3
+//  « Projekte der Woche » (tronqués à 3, aucune Baustelle) par le quartier des Baustellen et la liste complète, avec un curseur
+//  de KW sur les semaines lues par le Leitstand. Clé absente, illisible ou ≠ "an" = AUS : rien n'est lu, rien n'est dessiné,
+//  la ville d'aujourd'hui à l'octet. Fiche : docs/schalter/planspiel-baustellen-1218.md.
+// ============================================================
+export const BAUSTELLEN_SCHALTER = "planspiel:baustellen_1218";
+/** La clé, lue comme toutes les autres (read_from). */
+export function baustellenAn(an = schalterAn) {
+  try { return an(BAUSTELLEN_SCHALTER) === true; } catch { return false; }
+}
+
+// ============================================================
+//  DESIGN PREMIUM 1218 (planspiel:design_premium_1218) — la ville prend toute la carte de la porte (demande de la Chefin,
+//  18.12. : « ultra premium, technologique, beau, raffiné … ça ressemble à un voile … ne prend pas toute la longueur, la
+//  largeur, la potentialité de la fenêtre »). FORME SEULEMENT : aucune donnée, aucun texte, aucun geste ne change.
+//  Clé absente, illisible ou ≠ "an" = AUS : aucune feuille posée, la ville d'aujourd'hui à l'octet.
+//  Fiche : docs/schalter/planspiel-design-premium-1218.md.
+// ============================================================
+export const DESIGN_SCHALTER = "planspiel:design_premium_1218";
+/** La clé, lue comme toutes les autres (read_from). */
+export function designAn(an = schalterAn) {
+  try { return an(DESIGN_SCHALTER) === true; } catch { return false; }
+}

@@ -20,7 +20,10 @@
   // KORREKTUR 16.12 (INHALT) : dans l'app, la chaîne lue du Leitstand (p1b-app.js PL.appKette) ; hors app : null (la maquette telle quelle)
   const appK = () => (PL.appKette ? PL.appKette() : null);
   // HOTFIX 16.12 : dans l'app, un chantier n'existe que pour un vrai projet lu (false = rien à dessiner) ; hors app : undefined
-  const appBau = (o) => { if (!PL.appProjekte) return undefined; const P = PL.appProjekte(); if (P === undefined) return undefined; return !!(P && P["ABC".indexOf(o.id.slice(3))]); };
+  // BAUSTELLEN 1218 (clé planspiel:baustellen_1218) : dans l'app, clé AN, le quartier des Baustellen RÉELLES (une maison par
+  // Baustelle de la KW choisie, p8-baustellen.js) remplace les chantiers A/B/C ; undefined (clé AUS, hors app) : rien ne change
+  const appBauV = () => (PL.appBaustellen ? PL.appBaustellen() : undefined);
+  const appBau = (o) => { if (appBauV() !== undefined) return false; if (!PL.appProjekte) return undefined; const P = PL.appProjekte(); if (P === undefined) return undefined; return !!(P && P["ABC".indexOf(o.id.slice(3))]); };
   // HOTFIX 16.12 : dans l'app, les ponts (conditions) ne montrent jamais l'« offen » de l'Übungswelt : la file du Kompass n'est
   // pas lue par le Planspiel → gris, « nicht gemessen »
   const appBed = () => !!(PL.app && PL.app.an && PL.app.an());
@@ -121,6 +124,7 @@
   // les voies de service : l'anneau (autour de l'île), l'axe central, une antenne par bâtiment
   const RK = { T: [18.5, 18.5], L: [18.5, 48.5], B: [48.5, 48.5], R: [48.5, 18.5] };
   let STICHE = [];   // [[i0, j0], [i1, j1], id]
+  let BAU_AN = false, BAU_ZELLEN = [], gBau = null, gBauNamen = null, BAU_K = 0; const BAU_HAUS = new Set(), BAU_NAMEN = [];   // BAUSTELLEN 1218 (clé AUS : jamais posé)
   function wegeAnlegen() {
     SPERRE.clear(); STICHE = [];
     for (const id in ORT) { const o = ORT[id]; if (o.art !== "profil" || PL.ORT.get(id).typ !== "profil") continue;
@@ -136,8 +140,12 @@
     // l'anneau du Zwilling et sa place
     for (let i = -6; i <= 26; i += 1) for (let j = -6; j <= 26; j += 1) { const [x, y] = pt(i + 0.5, j + 0.5), nr = Math.hypot((x - RING.cx) / RING.rx, (y - RING.cy) / RING.ry); if (Math.abs(nr - 1) < 0.075) sperren(i, j, "weg"); else if (nr < 0.34) sperren(i, j, "platz"); }
     // la place de chaque lieu
-    for (const id in ORT) { const o = ORT[id], r = R_PLATZ[o.art] || 0; if (!r) continue; const rund = o.art === "mensch" && id === "prof.mitarbeiter";
+    for (const id in ORT) { const o = ORT[id], r = o.art === "baustelle" && BAU_AN ? 0 : R_PLATZ[o.art] || 0; if (!r) continue; const rund = o.art === "mensch" && id === "prof.mitarbeiter";
       for (let i = Math.floor(o.i - r - 2); i <= Math.ceil(o.i + r + 2); i += 1) for (let j = Math.floor(o.j - r - 2); j <= Math.ceil(o.j + r + 2); j += 1) { const di = Math.abs(i + 0.5 - o.i), dj = Math.abs(j + 0.5 - o.j); if (o.art === "boden" ? (di + dj < 3.3 && Math.abs(di - dj) < 1.7) : rund ? Math.hypot(di, dj) < r : Math.max(di, dj) < r) sperren(i, j, "platz"); } }
+    // BAUSTELLEN 1218 : le quartier — les cellules libres du triangle entre l'île du Mitarbeiter et la gare 4 (rues et axe gardés)
+    BAU_ZELLEN = [];
+    if (BAU_AN) { for (let i = 33; i <= 41; i += 1) for (let j = 33; j <= 41; j += 1) { if (i === j || (i >= 40 && j >= 40) || SPERRE.has(zkey(i, j)) || sorte(i, j)) continue; BAU_ZELLEN.push([i, j]); }
+      BAU_ZELLEN.sort((p, q) => Math.hypot(p[0] - 36.6, p[1] - 36.6) - Math.hypot(q[0] - 36.6, q[1] - 36.6) || p[0] - q[0]); BAU_ZELLEN.forEach(([i, j]) => sperren(i, j, "platz")); }
   }
   // chaque élément réel reçoit une maison, dans le quartier de son lieu ; chaque ligne du catalogue, dans le quartier du profil qui la reçoit en premier
   let ZELLEN = [], ZMAP = new Map(), HAUS = new Map(), ZHAUS = new Map(), VIERTEL = new Map(), FREI = 0, FREI_Z = {};
@@ -202,13 +210,15 @@
       if (h > 34) kasten(x - 2, y - h - 1, fa * 0.36, fb * 0.36, 4 + r3 * 5, hell, z.ton); else if (h > 16 && r3 < 0.45) kasten(x + 3, y - h, fa * 0.24, fb * 0.24, 2.6, hell, z.ton); }
     // la lumière de la ville : un halo chaud sur chaque quartier, la brume en haut, la vignette
     g.globalCompositeOperation = "lighter"; VIERTEL.forEach((v, ort) => { const o = ORT[ort]; if (!o || v.n < 8) return; const r = 70 + Math.sqrt(v.n) * 17; if (!drin(o.x, o.y, r)) return; const h = g.createRadialGradient(o.x, o.y, 0, o.x, o.y, r); h.addColorStop(0, "rgba(255,190,120,.075)"); h.addColorStop(1, "rgba(255,190,120,0)"); g.fillStyle = h; g.fillRect(o.x - r, o.y - r, r * 2, r * 2); }); g.globalCompositeOperation = "source-over";
-    const dunst = g.createLinearGradient(0, 0, 0, H * 0.2); dunst.addColorStop(0, "rgba(9,30,44,.55)"); dunst.addColorStop(1, "rgba(9,30,44,0)"); g.fillStyle = dunst; g.fillRect(0, 0, W, H * 0.2);
+    // DESIGN PREMIUM 1218 (PL.design) : ni brume ni vignette — la ville nette jusqu'aux bords (le « voile » dont parlait la Chefin)
+    if (!PL.design) { const dunst = g.createLinearGradient(0, 0, 0, H * 0.2); dunst.addColorStop(0, "rgba(9,30,44,.55)"); dunst.addColorStop(1, "rgba(9,30,44,0)"); g.fillStyle = dunst; g.fillRect(0, 0, W, H * 0.2); }
     [[0, 0, 110, 0, 1], [W, 0, W - 110, 0, 1], [0, 0, 0, 80, 0], [0, H, 0, H - 80, 0]].forEach(([x0, y0, x1, y1, hor]) => { const r = g.createLinearGradient(x0, y0, x1, y1); r.addColorStop(0, "#050D14"); r.addColorStop(1, "rgba(5,13,20,0)"); g.fillStyle = r; if (hor) g.fillRect(Math.min(x0, x1), 0, 110, H); else g.fillRect(0, Math.min(y0, y1), W, 80); });
-    const v = g.createRadialGradient(W / 2, H * 0.5, 760, W / 2, H * 0.5, 1700); v.addColorStop(0, "rgba(5,14,21,0)"); v.addColorStop(1, "rgba(5,14,21,.82)"); g.fillStyle = v; g.fillRect(0, 0, W, H);
+    if (!PL.design) { const v = g.createRadialGradient(W / 2, H * 0.5, 760, W / 2, H * 0.5, 1700); v.addColorStop(0, "rgba(5,14,21,0)"); v.addColorStop(1, "rgba(5,14,21,.82)"); g.fillStyle = v; g.fillRect(0, 0, W, H); }
   }
 
   // ---------- les branchements du système (SVG, par-dessus la ville) ----------
   const KNAPP = new Set(), WEG = new Set(); let entzerrNoetig = false;
+  let DECKEN = [], SCHIRM = null;   // DESIGN PREMIUM 1218 : les panneaux de verre posés sur la ville (p9-design.js) ; clé AUS : vide
   let host, cv, cache = null, S0 = 1, svg, welt, gLinie, gWeg, gLicht, gKreis, gOrt, gHaus, gChip, gFx, cam = { x: W / 2, y: H / 2, k: 0.5 }, ziel = null, einsatz = { l: 0, r: 0, o: 0, u: 0 }, HOERER = {}, gewaehlt = null, fokusSet = null, LOD = "", SKAL = 0, PROBE = null, schmutz = true, scharfNoetig = false, ruhe = 0;
   const bereitOrt = new Map(), CHIP = new Map(), ZST = new Map(), MARKEN = new Map(), PZEILE = new Map(); let LINIEN = [], gBezug = null, BEZUG = [];
   const an = (name, fn) => { (HOERER[name] = HOERER[name] || []).push(fn); };
@@ -370,6 +380,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     else if (o.art === "turm") { marke = { t: "Z" }; name = "Der Zwilling"; Z.push(["Regler · vergleicht mit dem Ziel", "z-leise"]); }
     else if (o.art === "mensch") { marke = { b: id === "prof.sakra" ? "schild" : "person" }; if (id === "prof.mitarbeiter" || weit || zw) Z.push([id === "prof.sakra" ? "meldet das Team" : i.kurz, "z-leise"]); }
     else if (o.art === "kanal") { marke = { b: "glocke" }; if (weit || zw) Z.push([i.kurz, "z-leise"]); }
+    else if (o.art === "baustelle" && appBauV() !== undefined) { if (id !== "bs.B") return null; const c = PL.bauChip ? PL.bauChip() : null; if (!c) return null; marke = { b: "kran" }; name = c.name; (c.zeilen || []).forEach((z) => Z.push(z)); farbe = "#F2A33A"; }   // BAUSTELLEN 1218
     else if (o.art === "baustelle" && PL.appProjekte && PL.appProjekte() !== undefined) { const P = PL.appProjekte(), i = "ABC".indexOf(id.slice(3)), pr = P ? P[i] : null;   // HOTFIX 16.12 : le vrai projet, ou « nicht gemessen »
       if (!P) { if (i !== 1) return null; marke = { b: "punkt" }; name = "Projekte der Woche"; Z.push(["nicht gemessen", "z-leer"]); } else if (!pr) return null; else { marke = { t: String(i + 1) }; name = pr.name; } }
     else if (o.art === "baustelle") { const bst = id.slice(3); marke = { t: bst }; if (!weit && !zw && !zwN) { if (bst !== "B") return null; name = "Baustellen A · B · C"; } Z.push(["(erfunden)", "z-leise"]); }
@@ -385,7 +396,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   }
   const Z_ART = { ok: "z-ok", jetzt: "z-jetzt", kommt: "z-kommt", rot: "z-rot", gold: "z-gold", blau: "z-blau", probe: "z-probe" };
   function chipMalen(id) {
-    const c = CHIP.get(id), o = ORT[id]; if (!c) return; const I = chipInhalt(id); if (I && PL.app && PL.app.an()) PL.app.chip(id, o, I); /* dans l'app : seulement ce que les lecteurs ont lu */ c.g.textContent = ""; c.stiel.style.display = I ? "" : "none"; c.g.style.display = I ? "" : "none"; entzerrNoetig = true; wecken(); if (!I) { c.w = 0; c.wv = 0; return; }
+    const c = CHIP.get(id), o = ORT[id]; if (!c) return; const I = chipInhalt(id); if (I && PL.app && PL.app.an()) PL.app.chip(id, o, I); /* dans l'app : seulement ce que les lecteurs ont lu */ c.g.textContent = ""; c.stiel.style.display = I && !(o.art === "baustelle" && appBauV() !== undefined) /* BAUSTELLEN 1218 : l'étiquette nomme le quartier, sans tige vers une maison retirée */ ? "" : "none"; c.g.style.display = I ? "" : "none"; entzerrNoetig = true; wecken(); if (!I) { c.w = 0; c.wv = 0; return; }
     const gn = 14.5, gz = 12.2, lg = o.lage, mass = (name, zeilen) => { const w = name ? Math.ceil(Math.max(44 + breite(name, gn), ...zeilen.map((z) => 44 + breite(z[0], gz)))) : 34, h = 30 + zeilen.length * 15.5; return { w, h, x0: lg === "l" ? -w : lg === "r" ? 0 : -w / 2, y0: lg === "o" ? -h : lg === "u" ? 0 : -h / 2 }; };
     const voll = mass(I.name, I.zeilen); Object.assign(c, { wv: voll.w, hv: voll.h, x0v: voll.x0, y0v: voll.y0, namev: !!I.name });
     if (KNAPP.has(id)) { I.name = ""; I.zeilen = []; }
@@ -419,6 +430,21 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
       if (app) L.sort((p, q) => rang(p[0]) - rang(q[0]) || ORT[p[0]].y - ORT[q[0]].y);
       for (const [id, c] of L) { let b = box(c, c.wv, c.hv, c.x0v, c.y0v); if (rang(id) > 0 && c.namev && trifft(b)) { KNAPP.add(id); const lg = ORT[id].lage; b = box(c, 34, 30, lg === "l" ? -34 : lg === "r" ? 0 : -17, lg === "o" ? -30 : lg === "u" ? 0 : -15); } if (app && rang(id) > 0 && trifft(b)) { WEG.add(id); continue; } gesetzt.push(b); if (c.pille && !KNAPP.has(id)) gesetzt.push(box(c, c.pille.w, c.pille.h, c.pille.x, c.pille.y)); } }
     CHIP.forEach((c, id) => { if (vor.has(id) !== KNAPP.has(id) || vorWeg.has(id) !== WEG.has(id)) chipMalen(id); if (WEG.has(id)) { c.g.style.display = "none"; if (c.stiel) c.stiel.style.display = "none"; } else if (vorWeg.has(id)) c.g.style.display = ""; }); entzerrNoetig = false;
+    if (BAU_AN) bauNamenStellen();   // BAUSTELLEN 1218 : les noms se placent APRÈS les étiquettes (elles gardent la priorité)
+    if (DECKEN.length) deckenPruefen();   // DESIGN PREMIUM 1218
+  }
+  // DESIGN PREMIUM 1218 : une étiquette (ou un nom de Baustelle) qu'un panneau de verre couvre, même en partie, s'efface tant qu'il la
+  // couvre — jamais une étiquette coupée par le bord de l'en-tête, de la barre ou de la fiche ; elle revient dès qu'on la déplace.
+  // Les cadres viennent de p9-design.js (PL.karte.decken), en coordonnées de la scène ; la caméra, de setzen (SCHIRM).
+  function deckenPruefen() {
+    if (!SCHIRM) return; const [tx, ty, k] = SCHIRM;
+    const unter = (l, o, r, u) => DECKEN.some((d) => Math.min(tx + r * k, d.r) - Math.max(tx + l * k, d.l) > 0 && Math.min(ty + u * k, d.u) - Math.max(ty + o * k, d.o) > 0);
+    CHIP.forEach((c) => {
+      let l = c.ax + c.x0 * SKAL, o = c.ay + c.y0 * SKAL, r = c.ax + (c.x0 + c.w) * SKAL, u = c.ay + (c.y0 + c.h) * SKAL;
+      if (c.pille) { l = Math.min(l, c.ax + c.pille.x * SKAL); o = Math.min(o, c.ay + c.pille.y * SKAL); r = Math.max(r, c.ax + (c.pille.x + c.pille.w) * SKAL); u = Math.max(u, c.ay + (c.pille.y + c.pille.h) * SKAL); }
+      const weg = DECKEN.length > 0 && c.w > 0 && unter(l, o, r, u); c.g.classList.toggle("pl-unter", weg); if (c.stiel) c.stiel.classList.toggle("pl-unter", weg);
+    });
+    for (const n of BAU_NAMEN) n.g.classList.toggle("pl-unter", DECKEN.length > 0 && !!n.b && unter(n.b.l, n.b.o, n.b.r, n.b.u));
   }
   const chipsStellen = () => CHIP.forEach((c) => c.g.setAttribute("transform", `translate(${c.ax} ${c.ay}) scale(${SKAL.toFixed(3)})`));
 
@@ -429,19 +455,69 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     chipsMalen(); kreisBauen();
   }
   // après un réglage : les gares, la voie et les étiquettes disent le nouvel état
-  function neuZeichnen() { for (let n = 1; n <= 7; n += 1) { const id = `g${n}`, g = bereitOrt.get(id)[0], o = ORT[id]; g.innerHTML = `${bahnhofStr(o)}<rect class="treffer" x="${f1(o.x - o.aa - 6)}" y="${f1(o.y - o.hh - 8)}" width="${o.aa * 2 + 12}" height="${f1(o.hh + o.aa / 2 + 16)}"/>`; CHIP.get(id).stiel.setAttribute("stroke", o.zf); }
+  function neuZeichnen() { bauPruefen(); for (let n = 1; n <= 7; n += 1) { const id = `g${n}`, g = bereitOrt.get(id)[0], o = ORT[id]; g.innerHTML = `${bahnhofStr(o)}<rect class="treffer" x="${f1(o.x - o.aa - 6)}" y="${f1(o.y - o.hh - 8)}" width="${o.aa * 2 + 12}" height="${f1(o.hh + o.aa / 2 + 16)}"/>`; CHIP.get(id).stiel.setAttribute("stroke", o.zf); }
     // HOTFIX 16.12 : les chantiers suivent les projets lus (un chantier par vrai projet, aucun sinon)
     for (const id of ["bs.A", "bs.B", "bs.C"]) { const b = bereitOrt.get(id), o = ORT[id]; if (!b || !o) continue; const an = appBau(o); b[0].style.display = an === false ? "none" : ""; { const P = PL.appProjekte ? PL.appProjekte() : null, pr = P ? P["ABC".indexOf(id.slice(3))] : null; if (pr) b[0].setAttribute("aria-label", `Projekt der Woche: ${pr.name}`); } if (an !== false) b[0].innerHTML = `${bauStr(o)}<rect class="treffer" x="${f1(o.x - o.aa - 6)}" y="${f1(o.y - o.hh - 8)}" width="${o.aa * 2 + 12}" height="${f1(o.hh + o.aa / 2 + 16)}"/>`; }
+    if (BAU_AN) bauMalen();   // BAUSTELLEN 1218
     wegMalen(); chipsMalen(); kreisBauen(); }
+  // BAUSTELLEN 1218 : le quartier se pose UNE fois, à la première lecture clé AN (avant : la ville d'hier) — mêmes étapes qu'à la
+  // construction (wegeAnlegen → viertelBauen → cacheBauen) ; les maisons du catalogue qui étaient dans le triangle déménagent
+  function bauPruefen() { if (BAU_AN || appBauV() === undefined || !host) return; BAU_AN = true; wegeAnlegen(); viertelBauen(); cacheBauen(); schmutz = true; wecken(); }
+  // une maison par Baustelle de la KW choisie (PL.bauHaeuser, p8-baustellen.js) ; au-delà d'une par cellule, quatre petites par cellule
+  function bauMalen() {
+    if (!BAU_AN || !welt) return;
+    if (!gBau) { gBau = el("g", { class: "bau-viertel" }); welt.insertBefore(gBau, gOrt); }
+    if (!gBauNamen) { gBauNamen = el("g", { class: "bau-namen" }); welt.insertBefore(gBauNamen, gChip); }
+    gBau.textContent = ""; gBauNamen.textContent = ""; BAU_NAMEN.length = 0; BAU_HAUS.forEach((id) => HAUS.delete(id)); BAU_HAUS.clear();
+    const L = PL.bauHaeuser ? PL.bauHaeuser() || [] : [], Z = BAU_ZELLEN; if (!L.length || !Z.length) return;
+    const klein = L.length > Z.length, P = [];
+    Z.forEach(([i, j]) => { if (!klein) P.push([i + 0.5, j + 0.5]); else [[0.27, 0.27], [0.73, 0.27], [0.27, 0.73], [0.73, 0.73]].forEach(([u, v]) => P.push([i + u, j + v])); });
+    const n = Math.min(L.length, P.length), mehr = L.length - n, S = [];
+    for (let k = 0; k < n; k += 1) S.push({ h: L[k], gi: P[k][0], gj: P[k][1], k });
+    S.sort((p, q) => p.gi + p.gj - (q.gi + q.gj));   // de l'arrière vers l'avant
+    const T = [];
+    for (const { h, gi, gj, k: rang } of S) {
+      const [x, y] = pt(gi, gj).map(f1), mit = h.art === "mit", hh = mit ? Math.round(Math.min(56, 12 + Math.sqrt(h.schichten || 1) * 6) * (klein ? 0.7 : 1)) : (klein ? 5 : 7), pq = klein ? 0.17 : 0.3;
+      const haus = quader(x, y, pq, pq, hh, mit ? { saat: Math.round(x + y), an: 0.62, l: "#4A3416", r: "#33240F", t: "#F2A33A", tDeck: 0.96, kante: "#FFD9A0", kanteB: 1, licht: "#FFE3AE", licht2: "#FFF4DA" } : { fenster: false, l: "#1E2E3B", r: "#15222D", t: "#3E5568", kante: "#6E8BA0", kanteB: 0.8 });
+      const zeichen = mit && !klein ? `<g class="bau-z bau-z-${h.zustand === "offen" ? "offen" : "ok"}" transform="translate(${x} ${f1(y - hh - 14)})"><circle r="6.5"/><text y="3.6" text-anchor="middle" font-size="9">${h.zustand === "offen" ? "!" : "✓"}</text></g>` : "";
+      const w = Math.round(pq * 2 * a + 8);
+      T.push(`<g class="o o-bau bau-${mit ? "mit" : "ohne"}${mit && h.zustand === "offen" ? " bau-offen" : ""}" data-o="${PL.esc(h.id)}" role="button" tabindex="-1" aria-label="${PL.esc(h.label || h.name || "")}">${haus}${zeichen}<rect class="treffer" x="${f1(x - w / 2)}" y="${f1(y - hh - (zeichen ? 22 : 8))}" width="${w}" height="${f1(hh + (zeichen ? 30 : 16))}"/></g>`);
+      HAUS.set(h.id, { i: Math.floor(gi), j: Math.floor(gj), x, y, h: hh, id: h.id, ort: null, bau: true }); BAU_HAUS.add(h.id);
+      { const t = PL.kurz(h.name || "", 28), w = Math.round(breite(t, 12) + 16), g = el("g", { class: `o bau-name bau-name-${mit ? "mit" : "ohne"}`, "data-o": h.id, "aria-hidden": "true" }, gBauNamen);
+        g.innerHTML = `<rect x="${-w / 2}" y="-21" width="${w}" height="19" rx="9.5"/><text x="0" y="-7.6" text-anchor="middle" font-size="12">${PL.esc(t)}</text>`; BAU_NAMEN.push({ g, x, y: f1(y - hh - (zeichen ? 22 : 4)), w, k: rang }); }
+    }
+    if (mehr > 0) { const [x, y] = pt(Z[Z.length - 1][0] + 0.5, Z[Z.length - 1][1] + 0.5).map(f1); T.push(`<g class="bau-mehr" aria-hidden="true"><text x="${x}" y="${f1(y + 18)}" text-anchor="middle" font-size="12">+${mehr}</text></g>`); }
+    gBau.innerHTML = T.join("");
+    BAU_NAMEN.sort((p, q) => p.k - q.k);   // la plus chargée d'abord (ordre de PL.bauHaeuser), pas l'ordre du dessin
+    bauNamenStellen();
+  }
+  // les noms des Baustellen : visibles dès qu'on s'approche (vue « b » et plus près), jamais l'un sur l'autre — la plus chargée
+  // d'abord (ordre de PL.bauHaeuser) ; les autres apparaissent quand on s'approche encore. Taille constante À L'ÉCRAN (comme
+  // les noms d'une carte) : de près, les maisons s'écartent et la place libérée laisse paraître les noms suivants
+  function bauNamenStellen() {
+    if (!BAU_AN || !gBauNamen) return; BAU_K = cam.k; const sk = 1 / Math.max(0.2, cam.k);
+    const zeigen = LOD === "b" || LOD === "c" || LOD === "d"; gBauNamen.style.display = zeigen ? "" : "none"; if (!zeigen) return;
+    // les étiquettes visibles de la ville (et leur pastille d'état) sont des obstacles : un nom ne passe jamais dessus
+    const gesetzt = [], kasten = (c, x0, y0, w, h) => ({ l: c.ax + x0 * SKAL, r: c.ax + (x0 + w) * SKAL, o: c.ay + y0 * SKAL, u: c.ay + (y0 + h) * SKAL });
+    CHIP.forEach((c) => { if (!c.w || c.g.style.display === "none") return; gesetzt.push(kasten(c, c.x0, c.y0, c.w, c.h)); if (c.pille) gesetzt.push(kasten(c, c.pille.x, c.pille.y, c.pille.w, c.pille.h)); });
+    for (const n of BAU_NAMEN) {
+      const w = n.w * sk, h = 21 * sk, y = n.y - 2 * sk, b = { l: n.x - w / 2, r: n.x + w / 2, o: y - h, u: y };
+      const trifft = gesetzt.some((q) => Math.min(b.r, q.r) - Math.max(b.l, q.l) > 0 && Math.min(b.u, q.u) - Math.max(b.o, q.o) > 0);
+      n.g.style.display = trifft ? "none" : ""; n.b = trifft ? null : b; if (trifft) continue;
+      gesetzt.push(b); n.g.setAttribute("transform", `translate(${n.x} ${f1(y)}) scale(${sk.toFixed(4)})`);
+    }
+  }
 
   // ---------- caméra : une seule pour la ville (canvas) et les branchements (SVG) ----------
   const frei = () => { const r = host.getBoundingClientRect(); return { w: Math.max(80, r.width - einsatz.l - einsatz.r), h: Math.max(80, r.height - einsatz.o - einsatz.u), W: r.width, H: r.height }; };
   const kMin = () => { const f = frei(); return Math.min(f.w / W, f.h / H) * 0.92; };
   function setzen() {
     const f = frei(), txx = einsatz.l + f.w / 2 - cam.x * cam.k, tyy = einsatz.o + f.h / 2 - cam.y * cam.k;
-    welt.setAttribute("transform", `translate(${txx.toFixed(2)} ${tyy.toFixed(2)}) scale(${cam.k.toFixed(4)})`);
+    welt.setAttribute("transform", `translate(${txx.toFixed(2)} ${tyy.toFixed(2)}) scale(${cam.k.toFixed(4)})`); SCHIRM = [txx, tyy, cam.k];
     const lod = cam.k < (svg.closest(".pl-in-app") ? 0.25 : 0.3) /* O12 : la scène de l'app est plus basse que la page validée, les noms restent jusqu'à 0,25 */ ? "0" : cam.k < 0.62 ? "a" : cam.k < 1.05 ? "b" : cam.k < 1.9 ? "c" : "d", neu = LOD !== lod; if (neu) { LOD = lod; svg.dataset.lod = lod; chipsMalen(); ruf("lod", lod); }
-    const s = Math.max(1, Math.min(cam.k < 0.3 ? 4.4 : 2.4, 0.8 / cam.k)); if (neu || Math.abs(s - SKAL) > 0.004) { SKAL = s; chipsStellen(); entzerren(); bezuegeStellen(); }
+    const s = Math.max(PL.design ? 0.2 : 1, Math.min(cam.k < 0.3 ? 4.4 : 2.4, 0.8 / cam.k));   /* DESIGN PREMIUM 1218 : de près, les étiquettes gardent leur taille à l'écran */ if (neu || Math.abs(s - SKAL) > 0.004) { SKAL = s; chipsStellen(); entzerren(); bezuegeStellen(); }
+    if (BAU_AN && Math.abs(cam.k - BAU_K) > 0.002) bauNamenStellen();   // BAUSTELLEN 1218 : les noms gardent leur taille à l'écran
+    if (DECKEN.length) deckenPruefen();   // DESIGN PREMIUM 1218
     schmutz = true; ruf("kamera", cam); wecken();
   }
   function grenzen(c) { const f = frei(), k = Math.max(kMin(), Math.min(4.2, c.k)), hw = f.w / 2 / k, hh = f.h / 2 / k; const x = W <= hw * 2 ? W / 2 : Math.max(hw - 60, Math.min(W - hw + 60, c.x)), y = H <= hh * 2 ? H / 2 : Math.max(hh - 60, Math.min(H - hh + 60, c.y)); return { x, y, k }; }
@@ -630,9 +706,11 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     einsatz: (e) => { const f0 = frei(), x0 = einsatz.l + f0.w / 2, y0 = einsatz.o + f0.h / 2; einsatz = Object.assign({ l: 0, r: 0, o: 0, u: 0 }, e); const fn = frei(), x1 = einsatz.l + fn.w / 2, y1 = einsatz.o + fn.h / 2; if (x0 === x1 && y0 === y1) return;
       const dx = (x1 - x0) / cam.k, dy = (y1 - y0) / cam.k; cam = { x: cam.x + dx, y: cam.y + dy, k: cam.k }; if (ziel) { ziel.von = { x: ziel.von.x + dx, y: ziel.von.y + dy, k: ziel.von.k }; ziel.nach = grenzen(ziel.nach); } setzen(); },
     fokus, waehlen, zustand, marke, karteProbe, probeZeilen, bezuege, zuege, fakt, wecken: () => wecken(), gewaehlt: () => gewaehlt,
+    decken: (l) => { DECKEN = Array.isArray(l) ? l : []; deckenPruefen(); },   // DESIGN PREMIUM 1218 (p9-design.js)
     fxLeeren, fxSignal, fxKarte, fxHand, fxBlitz, fxZug, fxAlarm, fxFrist, gleisWeg, lauf, zugBau, ebeneFx: () => gFx, pause: (p) => { pausiert = !!p; wecken(); }, wecken,
     haus: (id) => HAUS.get(id) || null, hausName, zeileVon, viertel: (ort) => VIERTEL.get(ort) || { n: 0, fehlt: 0 }, haeuser: () => ZELLEN, frei: () => FREI, freiJe: () => FREI_Z,
     hausZeile: (n) => ZHAUS.get(n) || null,
+    bauNeu: () => { if (BAU_AN) { bauMalen(); chipsMalen(); wecken(); } }, bauAn: () => BAU_AN,   // BAUSTELLEN 1218 (clé AUS : jamais appelé)
     hausZeigen: (id) => { const z = typeof id === "object" ? id : HAUS.get(id); if (!z) return false; fliegen({ x: z.x, y: z.y - z.h / 2, k: Math.max(cam.k, 2.2) }); return true; },
     bild: (name, gr) => `<svg class="pl-ic" viewBox="0 0 24 24" style="width:${(gr || 20) / 16}rem;height:${(gr || 20) / 16}rem" aria-hidden="true">${BILD[name] || ""}</svg>`, svg: () => svg };
 })();

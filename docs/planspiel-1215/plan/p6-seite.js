@@ -12,7 +12,7 @@
   const SP = "planspiel-seite-1215";
   const merkLesen = () => { try { return JSON.parse(localStorage.getItem(SP) || "{}") || {}; } catch (e) { return {}; } };
   const merken = (o) => { try { localStorage.setItem(SP, JSON.stringify(Object.assign(merkLesen(), o))); } catch (e) { /* ohne Speicher */ } };
-  app.innerHTML = `<div class="pl${APP ? " pl-in-app" : ""}"><header class="pl-kopf">${APP ? `<div class="pl-titel"><small class="pl-eyebrow">Mein Zwilling · Planspiel</small><b>Dein Betrieb als Stadt</b><span class="pl-du"></span></div>` : `<div class="pl-marke"><i>Z</i></div>
+  app.innerHTML = `<div class="pl${APP ? " pl-in-app" : ""}"${APP && PL.design ? ' data-pl-design="premium"' : ""}><header class="pl-kopf">${APP ? `<div class="pl-titel"><small class="pl-eyebrow">Mein Zwilling · Planspiel</small><b>Dein Betrieb als Stadt</b><span class="pl-du"></span></div>` : `<div class="pl-marke"><i>Z</i></div>
 <div class="pl-titel"><b>Der Zwilling als Stadt</b><span>Oben denkt der Zwilling · am Fluss arbeitet das Büro · auf der Insel macht der Mitarbeiter die Stunde · die Bahn ist der Weg der Stunde</span></div>`}
 <div class="pl-werk">${APP ? "" : `<button class="pl-wk ich" data-auf="ich" aria-haspopup="dialog"></button>`}<button class="pl-wk finden" data-auf="finden" aria-haspopup="dialog" aria-label="Alles finden"></button>
 <span class="pl-wk-g"><button class="pl-wk rund" data-z="aus" aria-label="Kleiner">−</button><button class="pl-wk rund" data-z="ein" aria-label="Größer">+</button><button class="pl-wk breit" data-z="ganz">Ganze Stadt</button></span>${APP ? `<button class="pl-wk voll" data-z="voll" aria-pressed="false" aria-label="Vollbild" title="Vollbild"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Vollbild</span></button>` : ""}</div></header>
@@ -48,7 +48,9 @@
       ['<i class="z-haus"></i>', "<b>Haus mit Licht</b> · ein Baustein oder eine Zeile der App"], ['<i class="z-geist"></i>', "<b>Gestricheltes Haus</b> · geplant, noch nicht gebaut"], ['<i class="z-grau"></i>', "<b>Graues Haus</b> · Lohn: bleibt außen"],
     ].map(([i, t]) => `<li>${i}<span>${t}</span></li>`).join("");
     const FRAGEN = [["ueberblick", "Überblick", "Überblick", "stadt"], ["laeuft", "Was läuft?", "Läuft", "netz"], ["platz", "Mein Platz", "Mein Platz", "person"], ["wenn", "Was wäre, wenn?", "Wenn?", "org.sim"], ["stellen", "Einstellen", "Einstellen", "regler"]];
-    const fragenMalen = () => { fragenEl.innerHTML = FRAGEN.map(([k, t, kurz, b]) => `<button data-frage="${k}" aria-pressed="${FRAGE === k}" class="${FRAGE === k ? "an" : ""}">${K.bild(b, 18)}<span class="lang">${t}</span><span class="kurz">${kurz}</span></button>`).join(""); };
+    // BAUSTELLEN 1218 (clé planspiel:baustellen_1218) : la question « Baustellen » (toutes les Baustellen, KW par KW) ; clé AUS : les cinq d'hier
+    const fragenListe = () => (PL.appBaustellen && PL.appBaustellen() !== undefined ? [...FRAGEN.slice(0, 2), ["baustellen", "Baustellen", "Bau\u00ADstellen", "kran"], ...FRAGEN.slice(2)] : FRAGEN);
+    const fragenMalen = () => { fragenEl.innerHTML = fragenListe().map(([k, t, kurz, b]) => `<button data-frage="${k}" aria-pressed="${FRAGE === k}" class="${FRAGE === k ? "an" : ""}">${K.bild(b, 18)}<span class="lang">${t}</span><span class="kurz">${kurz}</span></button>`).join(""); };
     function sagen(text, art) { sagenEl.textContent = text; sagenEl.className = `pl-sagen ${art || ""}`; sagenEl.hidden = false; clearTimeout(sagenT); sagenT = setTimeout(() => { sagenEl.hidden = true; }, 4600); }
     const startAus = () => { if (!startEl.hidden) { startEl.hidden = true; merken({ start: 1 }); } };
 
@@ -122,6 +124,7 @@
         const bz = wer.map((nach) => ({ von, nach, art: r.art === "entscheidung" ? "karte" : r.art === "meldung" ? "meldung" : "bezug", text: "" }));
         K.zustand({}); K.waehlen(null, z); K.bezuege(bz); K.fokus([von, ...wer]); return; }
       if (!id) { fragenKarte(); return; }
+      if (/^bau\./.test(id)) { K.zustand({}); K.waehlen(id); K.bezuege([]); K.fokus(null); return; }   // BAUSTELLEN 1218 : une maison du quartier (clé AUS : aucun id « bau. »)
       const bz = bezuegeVon(id), orte = orteVon(id, bz);
       K.zustand({}); K.waehlen(id); K.bezuege(bz); K.fokus(orte);
       if (PL.ORT.has(id)) K.zeigen(orte, { nurWennNoetig: true, kMax: 1.15, rand: 120 });
@@ -134,9 +137,11 @@
     function einsatz(sofort) {
       const r = buehne.getBoundingClientRect(), schmal = r.width < 700, e = { l: 0, r: 0, o: 0, u: 0 }, nav = fragenEl.getBoundingClientRect();
       e.u = Math.max(0, r.bottom - nav.top) + 8;
+      if (PL.design) { const k = $(".pl-kopf").getBoundingClientRect(); if (k.height > 0) e.o = Math.max(0, k.bottom - r.top) + 8; }   // DESIGN PREMIUM 1218 : l'en-tête flotte sur la ville
       if (!seite.hidden) { const s = seite.getBoundingClientRect(); if (schmal) e.u = Math.max(e.u, r.bottom - s.top); else e.r = r.right - s.left + 8; }
       if (!spielEl.hidden) e.u = Math.max(e.u, r.bottom - spielEl.getBoundingClientRect().top + 8);
       const alt = EINS; EINS = `${e.l}|${e.r}|${e.o}|${e.u}`; K.einsatz(e); if (K.istGanz() && alt !== EINS) K.rahmen(sofort ? 0 : undefined);
+      if (PL.design && PL.designDecken) PL.designDecken();   // DESIGN PREMIUM 1218 : un panneau s'ouvre ou se ferme, la ville relit leurs cadres
     }
     function seiteZeigen(sofort) {
       const karte = offenKarte(), spielt = S.aktiv();
@@ -310,7 +315,7 @@
     // le mot sous le doigt
     K.an("ueber", (id, e, z) => {
       if (!e || (!id && !z)) { tipp.hidden = true; return; } const i = id ? PL.info(id) : null, name = i ? i.name : K.hausName(z); if (!name) { tipp.hidden = true; return; }
-      const unter = i ? (/^dossier\./.test(id) ? "Dossier unterwegs · antippen" : PL.ORT.has(id) ? (i.lohn ? "Lohn · bleibt außen" : i.kurz || "") : `Baustein im Viertel ${PL.name(PL.heim(id))}`) : `${z.id ? "Baustein" : "Zeile des Katalogs"} · Viertel ${PL.name(z.ort)}`;
+      const unter = i ? (/^dossier\./.test(id) ? "Dossier unterwegs · antippen" : /^bau\./.test(id) ? i.kurz || "Baustelle" /* BAUSTELLEN 1218 */ : PL.ORT.has(id) ? (i.lohn ? "Lohn · bleibt außen" : i.kurz || "") : `Baustein im Viertel ${PL.name(PL.heim(id))}`) : `${z.id ? "Baustein" : "Zeile des Katalogs"} · Viertel ${PL.name(z.ort)}`;
       tipp.innerHTML = `${esc(name)}${unter ? `<small>${esc(unter)}</small>` : ""}`; tipp.hidden = false; const r = buehne.getBoundingClientRect(), x = Math.min(r.width - tipp.offsetWidth - 8, Math.max(8, e.clientX - r.left + 14)), y = Math.max(8, e.clientY - r.top - tipp.offsetHeight - 12); tipp.style.left = `${x / 16}rem`; tipp.style.top = `${y / 16}rem`;
     });
     K.an("klick", (id, e) => { oeffne(id, null, { vonKarte: true }); if (e && e.type === "keydown") requestAnimationFrame(() => { const z = seite.hidden ? null : seite.querySelector(".pl-blatt .pl-zu"); if (z) z.focus(); }); });   // O12 : au clavier, la fiche ouverte reçoit le focus (sinon 59 bâtiments avant elle)
@@ -328,7 +333,7 @@
     // ---------- départ ----------
     kopfMalen(); fragenMalen(); markenSetzen(); seiteZeigen(true);
     if (!merkLesen().start) { startEl.hidden = false; startEl.innerHTML = `<button class="pl-zu" data-zu="1" aria-label="Schließen">×</button><span class="pl-start-k"><i>${K.bild("stadt", 14)}</i>Planspiel · So geht's</span><b>Dein Betrieb als Stadt</b><p>Tippe ein Gebäude an: die Stadt zeigt seine Verbindungen, und daneben steht, was dort passiert und was du einstellen kannst.</p><div><button class="pl-kn haupt" data-spiel="tour">${K.bild("spiel", 15)} Rundgang</button><button class="pl-kn" data-spiel="kreis">${K.bild("regler", 15)} Der Regelkreis</button></div>`; }
-    window.PL_SEITE = { frage, oeffne, oeffneZeile, bezuegeVon, dauerStart, ich: (p) => { if (!APP && p && hat(p) && p !== "lohn") { ICH = p; M.rolle(p); kopfMalen(); } return ICH; }, stand: () => ({ frage: FRAGE, ich: ICH, karte: B.id(), zeile: B.zeile(), spielt: S.aktiv(), dauer: !!DAUER }) };
+    window.PL_SEITE = { frage, oeffne, oeffneZeile, bezuegeVon, dauerStart, fragenMalen, einsatz: () => einsatz(), ich: (p) => { if (!APP && p && hat(p) && p !== "lohn") { ICH = p; M.rolle(p); kopfMalen(); } return ICH; }, stand: () => ({ frage: FRAGE, ich: ICH, karte: B.id(), zeile: B.zeile(), spielt: S.aktiv(), dauer: !!DAUER }) };
     window.PL_BEREIT = true;
   } catch (e) { console.error(e); app.textContent = `Fehler: ${e.message}`; }
 })();

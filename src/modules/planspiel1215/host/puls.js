@@ -23,6 +23,7 @@ import { zustandAn, zustandAbonnieren } from "../../zwillingZustand/zustand.js";
 import { rechteAbonnieren } from "../../../lib/rechteSpeicher.js";
 import { kanalZustand } from "../../../lib/kanalstatus.js";
 import { liveZustand } from "../lesen/klingel.js";
+import { designVorab } from "./design.js";   // DESIGN PREMIUM 1218 (planspiel:design_premium_1218 ; AUS : rien)
 
 const NICHTS = () => {};
 export const FENSTER_MS = 2000;      // une relecture au plus par 2 s (même règle que zwilling:echo_still_1216)
@@ -50,8 +51,11 @@ export const PORTEN = Object.freeze({
   abbrechen: (t) => clearTimeout(t),
 });
 
-/** Démarre le pouls si la clé est AN ; rend toujours une fonction d'arrêt (idempotente). `an`, `porten` : les portes des bancs. */
-export function pulsStarten({ an = jumeauLiveAn, porten = PORTEN } = {}) {
+/** Démarre le pouls si la clé est AN ; rend toujours une fonction d'arrêt (idempotente). `an`, `porten` : les portes des bancs.
+ *  DESIGN PREMIUM 1218 : pulsStarten() est le seul appel de l'hôte au montage de la scène, AVANT le démarrage de la ville
+ *  (PlanspielTor.jsx est épinglé) ; il pose d'abord la feuille du design (`vorab`, design.js) — clé du design AUS : rien. */
+export function pulsStarten({ an = jumeauLiveAn, porten = PORTEN, vorab = designVorab } = {}) {
+  try { vorab(); } catch { /* sans document */ }
   let aktiv = false;
   try { aktiv = an() === true; } catch { aktiv = false; }
   if (!aktiv) return NICHTS;
