@@ -88,8 +88,8 @@ export function dienstZaehlen(staende = []) {
 }
 
 // ---------- 1.4 · critère directeur : la preuve des heures libérées ----------
-const abgedeckt = (mandat, zustand) => {
-  const r = zielSuche({ ...mandat, robustheit: [] }, zustand, { analyse: false });
+const abgedeckt = (mandat, zustand, suche = zielSuche) => {
+  const r = suche({ ...mandat, robustheit: [] }, zustand, { analyse: false });
   const v = r.sparsam || r.referenz;
   return new Set(v ? v.abgedeckt : []);
 };
@@ -102,11 +102,11 @@ const abgedeckt = (mandat, zustand) => {
  *   belegt = true seulement si au moins une vacation change d'état, chaque source est « gelesen » et aucune condition
  *   ne reste ouverte ; sinon le texte commence par « Prüfhinweis ».
  */
-export function belegteEntlastung({ mandat = {}, zustand = {}, aktionen = [] } = {}) {
+export function belegteEntlastung({ mandat = {}, zustand = {}, aktionen = [], suche = zielSuche } = {}) {
   const a = liste(aktionen);
-  const vor = abgedeckt(mandat, zustand);
+  const vor = abgedeckt(mandat, zustand, suche);
   const mit = { ...zustand, ressourcen: [...liste(zustand.ressourcen), ...a.flatMap((x) => liste(x.ressourcen))] };
-  const nach = abgedeckt(mandat, mit);
+  const nach = abgedeckt(mandat, mit, suche);
   const eng = new Map(liste(zustand.engagements).map((e) => [txt(e.engagementId), e]));
   const schichten = [...nach].filter((id) => !vor.has(id) && eng.has(id)).sort().map((id) => {
     const e = eng.get(id), s = e.segment || {};

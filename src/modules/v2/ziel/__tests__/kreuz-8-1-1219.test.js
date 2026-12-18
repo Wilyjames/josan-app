@@ -81,14 +81,14 @@ describe("concept 8.1 · l'écart trouvé : les règles par défaut n'étaient p
     expect(hausZustand(o).regeln.ruheMinuten).toBe(660);
     expect(o.regeln).toBeUndefined();
   });
-  it("clé AUS : varianten.js inchangé (sortie du ch. 09 identique) et aucun fichier hors banc n'importe hausregeln.js", () => {
+  it("clé AUS : varianten.js inchangé (sortie du ch. 09 identique) et seul ansicht/haus/hausSchalter.js (clé concept:v2_ziel_haus_1219, AUS) importe hausregeln.js", () => {
     const r = zielSuche(mandat09(), zustand09());
     expect(r.varianten.map((v) => v.key)).toEqual(["referenz", "sparsam", "robust"]);
     expect(r.varianten.map((v) => v.kosten.summe)).toEqual([320, 465, 545]);
     const wurzel = path.resolve(__dirname, "../../../../..");
     const treffer = execFileSync("git", ["grep", "-lE", "from \"[./a-z0-9]*hausregeln(\\.js)?\"", "--", "src"], { cwd: wurzel, encoding: "utf8" }).trim().split("\n")
       .filter((f) => !f.includes("/__tests__/") && !f.endsWith("ziel/hausregeln.js"));
-    expect(treffer).toEqual([]);
+    expect(treffer).toEqual(["src/modules/v2/ansicht/haus/hausSchalter.js"]);
     expect(fs.readFileSync(path.join(wurzel, "src/modules/v2/ziel/index.js"), "utf8")).not.toContain("hausregeln");
   });
 });
