@@ -19,6 +19,15 @@ Dossier, Mein Zwilling), avec les écrans dont la clé est déjà AN.
   dépliés) — « Warum? » ouvert avec « aktuell » ou « veraltet » + résumé des changements ; cas invisible : « Der verlinkte
   Fall ist hier nicht sichtbar. », aucun libellé. Hôtes : V2WochenplanBand.jsx, V2LageKopf.jsx, anschluss/EchtAnsicht.jsx
   (lignes existantes complétées, aucune ajoutée). Clé AUS : l'adresse n'est pas lue.
+- Dans le Dossier 17.2 (section « 6 · Warum? », repris de la fenêtre V2, reprise/v2-warum-1218 @341f01f673 — une seule
+  clé, celle-ci) : la chaîne d'une Schicht du besoin au paiement (Bedarf → Einsatz → Schicht → Team und Reserve →
+  Bedingungen ; puis « Danach » : Ausführung, LN, Freigabe, Bilanz, Rechnung, Zahlungseingang « noch nicht », jamais un
+  chiffre), les conditions geprüft / offen / unbekannt avec « zur Quelle » (module et contexte Tag · Baustelle · Schicht ;
+  désactivé quand l'écran ne sait pas naviguer ; jamais la paie), « Was hängt davon ab? » depuis une personne
+  (dossier/graph.js, mêmes ids de Schicht que la Lage), le Machbarkeitsnachweis (szenario/nachweis.js, heure de Berlin).
+  Profil sans droit : ni nom ni motif, « nicht freigegeben ». Hôte : V2Dossier.jsx (lignes existantes complétées).
+- Retour Dossier → Wochenplan : « Im Dossier ansehen » garde la sélection et la position ; « Dossier schließen » (sur la
+  ligne ou dans le dossier) les rend, focus sur le geste de départ. Hôte : V2WochenplanBand.jsx (lignes complétées).
 - Retour : la position de lecture et le focus reviennent au geste de départ ; arrivé par un lien, le paramètre v2fall est
   retiré de l'adresse (history.replaceState, sans rechargement).
 

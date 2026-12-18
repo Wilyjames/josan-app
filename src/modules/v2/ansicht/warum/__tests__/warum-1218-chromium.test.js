@@ -55,7 +55,7 @@ window.__zeigen = (szene) => {
   if (window.__root) window.__root.unmount();
   window.__root = createRoot(document.getElementById("wurzel"));
   if (szene === "link") { const u = new URL(fallUrl(referenzVerdikte()[1])); history.replaceState(null, "", u.pathname + u.search); }   // C2 : arrivée par le lien du cas B
-  window.__root.render(szene === "lage" ? h(V2LageKopf, { daten: null, faelle: [], heute: "2026-12-14" }) : szene === "link" ? h(V2WochenplanBand) : h(V2Dossier, null));
+  window.__root.render(szene === "lage" ? h(V2LageKopf, { daten: null, faelle: [], heute: "2026-12-14" }) : szene === "link" || szene === "woche" ? h(V2WochenplanBand) : h(V2Dossier, null));
 };
 `;
 
@@ -135,6 +135,21 @@ describe("V2-MZ Lot C1 · « Warum? » dans Chromium (clé AN)", () => {
       await ziel.locator('[data-geste="v2-warum-zurueck"]').click();
       await page.waitForFunction((id) => document.activeElement && document.activeElement.getAttribute("data-warum-start") === `warum:${id}`, ids[1]);
       expect(await page.evaluate(() => location.search)).toBe("");
+      // ④ Wochenplan → Dossier (« 6 · Warum? », repris de 341f01f673) → « Dossier schließen » : sélection et focus rendus
+      await page.evaluate(() => window.__zeigen("woche"));
+      await page.locator('[data-anker="v2.wochenplan.band"] tr[data-baustelle="B"] button').first().click();
+      await page.locator('[data-geste="v2-dossier"]').click();
+      const w = page.locator('[data-anker="v2.warum.dossier"]');
+      await w.waitFor();
+      expect(await w.getAttribute("data-schicht")).toBe(ids[1]);
+      expect(await w.locator('li[data-schritt]').evaluateAll((l) => l.map((x) => x.getAttribute("data-schritt")))).toEqual(["bedarf", "einsatz", "schicht", "team", "bedingungen", "danach"]);
+      await w.locator('[data-person="X"]').click();
+      expect(await w.locator("[data-posten]").evaluateAll((l) => l.map((x) => x.getAttribute("data-schicht")))).toEqual(ids);
+      expect(await page.evaluate(breitOk)).toSatisfy(([a, b]) => a <= b);
+      await knipsen(page, `warum-dossier6-${wo}`);
+      await page.locator('[data-anker="v2.dossier.172"] button', { hasText: "Dossier schließen" }).click();
+      await page.waitForFunction(() => document.activeElement && document.activeElement.getAttribute("data-warum-start") === "wochenplan:B");
+      expect(await page.locator('[data-anker="v2.dossier.172"]').count()).toBe(0);
       expect(page.anfragen, wo).toEqual([]);
       expect(page.fehler, wo).toEqual([]);
       await page.context().close();
