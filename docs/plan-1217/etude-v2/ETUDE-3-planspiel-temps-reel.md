@@ -514,7 +514,7 @@ sonnent déjà dans chaque session ; s'y ajouter ne coûte rien au serveur.
 | **Les faits du Zwilling** (rouge / orange / info, inhaber) | déjà en mémoire (`zustandStand()`) ; sinon `zwilling_fakten_lesen` | présente | `inhaber` + liste `GESCHUETZT` (paie, Krankmeldung, Abwesenheit offen) jamais montrée hors profil (`zustand.js:19`) | la **couleur d'alerte** des bâtiments |
 | **L'état des objets** (semaine, personnes, véhicules, lits, matériel, Vertretungsplan, catalogue) | **lecteur unique V2 `anschlussLesen`** (`v2/anschluss/lesen.js:55`, K) nourri par ce que l'app a déjà chargé (`appStand`, K) ; une clé changée (①) → relire **cette** clé par `storage.get` (la porte de l'app) | aucun `.rpc` neuf (le lecteur est pur, `lesen.js:12-16`) ; `tagesbericht_vertretungsplan` et `zwilling_katalog_stand` présents | RLS `app_state_lesbar` ; « nur ob, nie warum » pour les absences (`v2/anschluss/quellen.js:16`, K) ; masquage `v2/propagation/sichtbarkeit.js` (PROD) | les **quartiers** (chantiers, vacations, parc, logement, matériel, bureau) et leurs **verdicts** (prêt / à confirmer / impossible / non lu) |
 | La chaîne des heures, Soll, dossiers, réglages, Netz-Verlauf, Eskalation, Drähte | les `LESER` + `LESER_PLUS` d'aujourd'hui (`host/quellen.js:32-41`, `host/quellenLeser.js:66-75`) | déjà conformes | inchangés | gares, trains, réglages (comme aujourd'hui, mais relus au réveil) |
-| Les niveaux d'autonomie et ce que l'Autopilot a fait | niveaux : lecteur unique `src/lib/vernetzung/stufe.js` (`concept:vernetzung_1217` = an, PS:49) ; actes : le **fil** (Verlauf) + les lectures du pupitre P1 (`zwilling_auftraege_lesen`, `netz_zwilling_verlauf`, A.7) | `netz_zwilling_verlauf` et `autopilot_stufen_lesen` présents ; **`zwilling_auftraege_lesen` et `zwilling_ablauf_stufen_lesen` ABSENTS** du relevé (vérifié : fonctions créées après 6346443653) → un appel depuis `planspiel1215/**` ferait tomber la garde ③ ; à trancher au lot E6 | Leitung pour l'autonomie (`host/quellen.js:37`) | le quartier « Autopilot » : réglage **et** actes, séparés (CV:1051, 1105) |
+| Les niveaux d'autonomie et ce que l'Autopilot a fait | niveaux : lecteur unique `src/lib/vernetzung/stufe.js` (`concept:vernetzung_1217` = an, PS:49) ; actes : le **fil** (Verlauf) + les lectures du pupitre P1 (`zwilling_auftraege_lesen`, `netz_zwilling_verlauf`, A.7) | `netz_zwilling_verlauf` et `autopilot_stufen_lesen` présents ; **`zwilling_auftraege_lesen` et `zwilling_ablauf_stufen_lesen` ABSENTS** du relevé (vérifié) → **décision coordination 18.12. : ajoutés au relevé de la garde ③ au lot E1**, avec justification écrite (lecture seule, droits serveur), jamais appelés avant | Leitung pour l'autonomie (`host/quellen.js:37`) | le quartier « Autopilot » : réglage **et** actes, séparés (CV:1051, 1105) |
 
 **Ce qu'on refuse, et pourquoi** :
 1. **Ajouter des tables à la publication Realtime** : refusé. Coût mesuré « 43 % der DB-Zeit »
@@ -533,11 +533,11 @@ sonnent déjà dans chaque session ; s'y ajouter ne coûte rien au serveur.
 6. **Les clés interdites** (`verlauf:kv`, `notifications:kv`, … `_regeln.js:39`) : jamais lues. Le Verlauf se lit
    **seulement** par la porte `verlauf_seite`.
 
-**Condition préalable à vérifier (non relevée dans PS)** : le Verlauf n'arrive en table que si le mode d'écriture du
-poste qui écrit est `dual` ou `tables` (`src/lib/verlaufTabelle.js:60-63` ; `src/lib/verlauf.js:427-470`). En mode `kv`
-il reste dans le KV (clé interdite à la ville). **La coordination doit relever `read_from.verlauf` en production avant
-le lot E3.** Si c'est `kv`, le fil de la ville sera vide et le dira (« Verlauf nicht gelesen »), jamais « rien ne s'est
-passé ».
+**Condition préalable — VÉRIFIÉE** (relevé de la coordination en prod, 18.12. 15:35 UTC, lecture seule) :
+`read_from.verlauf` = `tables`, `verlauf:kv` = `aus`, `verlauf:ganz` = `an`. Le Verlauf arrive donc en table et la porte
+`verlauf_seite` le rend : **le fil de la ville n'est pas vide**. (Rappel du mécanisme : en mode `kv` le Verlauf resterait
+dans le KV, clé interdite à la ville — `src/lib/verlaufTabelle.js:60-63` ; `src/lib/verlauf.js:427-470` ;
+`verlauf:ganz` = « aus » couperait tout — `src/lib/verlaufGanzAus.js:10-15`.)
 
 ### D.3 Le chemin jusqu'à l'écran (étage par étage)
 
@@ -731,11 +731,11 @@ Règles pour **tous** les lots (rappel de l'ordre et de la garde H4) :
 
 | Quoi | Pourquoi | Qui |
 |---|---|---|
-| Relever en prod `read_from.verlauf` (`kv` / `dual` / `tables`) et la clé `verlauf:ganz` | en `kv`, ou `verlauf:ganz` = « aus », le fil de la ville est vide (`verlaufTabelle.js:60-63,158` ; `src/lib/verlaufGanzAus.js:10-15`) | coordination (lecture seule) |
+| ~~Relever `read_from.verlauf` et `verlauf:ganz`~~ **FAIT** 18.12. 15:35 UTC : `tables`, `verlauf:kv` = aus, `verlauf:ganz` = an → fil non vide | (`verlaufTabelle.js:60-63,158` ; `verlaufGanzAus.js:10-15`) | coordination |
 | Savoir quand **K** est posée en prod | E5 dépend de `src/modules/v2/anschluss/**` (K seulement aujourd'hui, C.7) | coordination |
 | Savoir quand **P1** (pupitre) est posé | E6 réutilise ses lectures | coordination |
-| Trancher : `zwilling_auftraege_lesen` / `zwilling_ablauf_stufen_lesen` sont **absents** du relevé de la garde ③ | soit mise à jour décidée du relevé (nouvelle base, avec relecture), soit lecture par un module voisin hors `planspiel1215/**` | la Chefin |
-| Valider les noms de clés : `planspiel:jumeau_live_1218`, `planspiel:ohne_maquette_1218` | D.10 | la Chefin |
+| ~~Trancher le relevé de la garde ③~~ **DÉCIDÉ** : `zwilling_auftraege_lesen` et `zwilling_ablauf_stufen_lesen` ajoutés au relevé **au lot E1**, justification écrite (lecture seule, droits serveur) | garde ③ | coordination |
+| ~~Valider les noms de clés~~ **VALIDÉS** : `planspiel:jumeau_live_1218`, `planspiel:ohne_maquette_1218` | D.10 | coordination |
 
 ### E1 — La clé et le « pouls » vide · 4 Std.
 
@@ -744,6 +744,9 @@ Règles pour **tous** les lots (rappel de l'ordre et de la garde H4) :
   `ablaeufeV2An`), **neuf** `host/puls.js` (démarrer / arrêter, rien d'autre), `host/PlanspielTor.jsx` (une ligne :
   démarrer le pouls au montage de la scène, l'arrêter au démontage — `PlanspielBuehne`, l. 37-60).
   `docs/schalter/planspiel-jumeau-live-1218.md`.
+  **Et** `__tests__/planspiel-1215-garde/fixtures/fonctions-serveur-6346443653.json` + `garde-serveur.test.js` : ajouter
+  `zwilling_auftraege_lesen` et `zwilling_ablauf_stufen_lesen` au relevé, avec une ligne de justification (lecture seule,
+  droits jugés au serveur) — décision de la coordination du 18.12. ; aucune autre fonction.
 - **Clé AUS** : `puls.js` rend une fonction d'arrêt vide ; aucun import dynamique ; aucun abonnement.
 - **Migration** : aucune.
 - **Tests** : `host/__tests__/puls-1218.test.js` (AUS : 0 abonnement, 0 minuterie) ; garde ⑦ étendue : la ville rendue
@@ -781,7 +784,8 @@ Règles pour **tous** les lots (rappel de l'ordre et de la garde H4) :
   personne hors Leitung, montants jamais lus côté client) ; `docs/planspiel-1215/plan/` **neuf** `p7-live.js` (panneau
   du journal) + `scripts/planspiel-1215/app-bauen.mjs` (l'embarquer) → `host/planspiel.gen.js` régénéré.
 - **Clé AUS** : pas de lecture du Verlauf, pas de panneau (`p7-live.js` ne s'affiche que si `PL_APP.fil` existe).
-- **Migration** : aucune. **Décision** : si E0 dit `kv` → le lot s'arrête à « Verlauf nicht gelesen » honnête.
+- **Migration** : aucune. Mode Verlauf vérifié en prod = `tables` (E0) ; si un jour il repasse en `kv`, la ville dit
+  « Verlauf nicht gelesen », jamais « rien ne s'est passé ».
 - **Tests** : `fil.js` (UTC et Berlin : un événement à 23:30 UTC le 27.03.2027 tombe le 28.03. à Berlin ; nuit du
   changement d'heure ; `ts` d'origine gardé pour une entrée rattrapée hors ligne → « nachgereicht ») ; paie : une
   entrée `lohn` n'apparaît jamais ; R22 (un incident = une ligne par dossier) ; R35 (reconnexion sans doublon).
@@ -837,8 +841,8 @@ Règles pour **tous** les lots (rappel de l'ordre et de la garde H4) :
   « gestoppt » (CV:1105) ; jamais « fait » sans preuve (CV:1097-1101).
 - **Fichiers** : **neuf** `lesen/zentrale.js` (pur) ; `host/quellenLeser.js` (une entrée `LESER_PLUS` si la lecture
   manque) ; `docs/planspiel-1215/plan/p3-karte.js` (la centrale) → régénération.
-- **Décision (E0)** : `zwilling_auftraege_lesen` absent du relevé → soit relevé mis à jour (décision), soit les ordres
-  du Zwilling restent montrés **seulement** par le pupitre P1.
+- **Décision (E0, prise)** : `zwilling_auftraege_lesen` et `zwilling_ablauf_stufen_lesen` entrent au relevé de la garde ③
+  au lot E1 ; E6 peut donc les lire (ordres du Zwilling, niveaux par Ablauf).
 - **Clé** : `planspiel:jumeau_live_1218`.
 - **Migration** : aucune.
 - **Tests** : R56 (niveau 4, aucune opération du jour → « 0 heute », jamais 661) ; R59 (Lexoffice jamais « automatisch »,
@@ -897,10 +901,10 @@ Règles pour **tous** les lots (rappel de l'ordre et de la garde H4) :
 | E0 Préalables | 1 | — | — | non |
 | E1 Clé + pouls vide | 4 | `planspiel:jumeau_live_1218` | E0 | non |
 | E2 Sonnettes | 8 | idem | E1 | non |
-| E3 Le fil (Verlauf) | 14 | idem | E2, mode Verlauf | non |
+| E3 Le fil (Verlauf) | 14 | idem | E2 (mode Verlauf vérifié : `tables`) | non |
 | E4 États de source | 12 | idem | E2, E3 | non |
 | E5 Quartiers V2 réels | 24 | idem + `concept:v2_echte_daten_1217` | K posée, E2, E4 | non |
-| E6 Centrale Autopilot | 10 | idem | E3, P1 posé, décision relevé | non |
+| E6 Centrale Autopilot | 10 | idem | E3, P1 posé, relevé mis à jour en E1 | non |
 | E7 Droits (preuve) | 8 | — | E3, E5, E6 | non |
 | E8 Retrait maquette | 20 | `planspiel:ohne_maquette_1218` | E5, E6 | non |
 | E9 Recette + mesure | 10 | toutes (staging) | E1-E8 | non |
