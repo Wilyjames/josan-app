@@ -18,7 +18,7 @@ import { kachelWeg } from "../warum/kachelWeg.js";
 /** Le verbe (mz/modell.js REGELN) → le module qui fait le travail (vue de la coque, libellé du menu). */
 export const VERB_MODUL = Object.freeze({
   "Posten besetzen": { view: "plan", name: "Wochenplan" },
-  "Besetzung bestätigen": { view: "unbest", name: "Bestätigungen" },
+  "Besetzung bestätigen": { view: "unbest", name: "Bestätigungen" }, "Bestätigung nachfassen": { view: "unbest", name: "Bestätigungen" },   // audit 10.4 E-5 : la réponse à relancer
   "Vertretung prüfen": { view: "plan", name: "Wochenplan" },
   "Einsatz entscheiden": { view: "plan", name: "Wochenplan" },
   "Kundenzusage klären": { view: "projekte", name: "Projekte & Nachträge" },

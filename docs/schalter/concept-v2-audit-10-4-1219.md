@@ -1,0 +1,32 @@
+# concept:v2_audit_10_4_1219 — V2 · corrections de l'audit du concept §10.4 (compte 2, fenêtre C2-AUDIT-10-4, lot F35)
+
+**Clé** : `read_from["concept:v2_audit_10_4_1219"] = "an"` — AUS par défaut. Lue par `src/modules/v2/audit104/schalter.js` (`v2Audit104An`).
+**Empfehlung: an** — rien n'est écrit, envoyé ni affecté : la clé n'ouvre qu'un bloc en lecture, « Heute zuerst », au-dessus du bloc V2-MZ.
+Elle n'agit qu'avec `concept:v2_ecran_mz_1217` (V2-MZ) allumée, et seulement une fois le relais `mitAudit104` monté (BESOIN COMPTE 1 ci-dessous).
+
+**Rückweg** : clé absente ou ≠ "an" (ou V2-MZ éteinte, ou écran posé dans la Lage) → `mitAudit104` rend l'élément d'hier (même type, mêmes props) : rien n'est lu ni calculé (banc `src/modules/v2/audit104/__tests__/audit-10-4.test.jsx`). Aucun fichier de l'app n'importe `audit104/` dans ce lot.
+
+**Profil** : jedes Büro-Profil mit der Ansicht „mein_zwilling“ (wie `concept:v2_ecran_mz_1217`); jedes sieht nur seine eigene Rolle, seine Vertretungen, sein Tagesziel und seine eigenen Schritte und Aufträge — nur lesend.
+
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** La paie n'est pas lue (aucun import, banc « gardes ») ; aucun projet, Auftrag, Nachtrag ni Angebot n'est créé ou automatisé : les Aufträge sont seulement comptés et montrés.
+
+## Ce que la clé ouvre (écarts de l'audit `docs/plan-1217/audit/AUDIT-10-4.md`)
+- **E-1** (OUBLI) l'objectif du jour : le Tagesziel du profil (`koordination`, période « tag », jour de Berlin) ; aucun → « Kein Tagesziel für dich gesetzt » ; lecture tombée → « Tagesziel: nicht gelesen ».
+- **E-2** (MANQUE) au plus trois actions prioritaires sur TOUT ce qui revient au profil : actions V2 (`mzModell`) + étapes et ordres attribués (« Meine Schritte », « Meine Aufträge ») ; l'urgente garde sa place au-delà des trois.
+- **E-3** (ERREUR) la ligne « Heute keine eigenen Schritte oder Aufträge offen » compte aussi les étapes et ordres ; une source non lue → « Eigene Aufgaben noch nicht vollständig geprüft ».
+- **E-4** (ERREUR) « Wo werde ich gebraucht? » ne mène jamais à « Im Blick behalten ».
+
+## Valeurs par défaut posées (§2bis) et leur source
+| Valeur | Défaut | Source |
+|---|---|---|
+| Nombre d'actions en tête | 3 | concept 10.4 « jusqu'à trois actions prioritaires » |
+| Urgente (étape, ordre) | échéance passée ou aujourd'hui (jour de Berlin) | concept 10.4 « alerte obligatoire urgente conserve sa priorité » ; échéance = `frist` du serveur |
+| Urgente (action V2) | celle de V2-MZ (`DRINGEND_MIN` = 6 Std., ou passée) | `src/modules/v2/ansicht/mz/modell.js:36` |
+| Objectif du jour | Ziel « tag » du jour, visant le profil ou tout le Dispo | `src/modules/koordination/components/MeineZiele.jsx:75` (même règle) |
+| Résultat attendu | étape : « Schritt erledigt gemeldet » ; ordre : « Auftrag übernommen » | les deux gestes de l'écran (`MeinZwilling.jsx`, « Erledigt melden », « Übernehmen ») |
+
+## Signal
+Aucun signal créé : le bloc lit et montre, il ne déclenche rien.
+
+## BESOIN COMPTE 1 (montage)
+`src/modules/tagesbericht/index.js` ligne 19 : compléter `mitV2Mz(MeinZwillingSchirm, …)` en `mitAudit104(mitV2Mz(MeinZwillingSchirm, …), { lesen: () => tagesberichtRepository.meinZwillingLesen(), zieleLesen: (drole) => koordinationRepository.uebersicht({ drole }), gemeinsamQuelle, useVerdikte: useV2Verdikte })` (ligne existante complétée ; le hook réel `useV2Verdikte` est injecté par l'hôte : `audit104/` n'importe ni `anschluss/` ni `koordination/logic.js`, qui tirent la paie ; sans lui, la copie), et adapter les gardes `mz-1218.test.jsx` ⑥ (zone V2-MZ) et `zeit.test.js:304`.
