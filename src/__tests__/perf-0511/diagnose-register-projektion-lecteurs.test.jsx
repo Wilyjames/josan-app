@@ -1653,6 +1653,9 @@ const PFADE = {
     PLANSPIEL_PROVENANCE,
   "src/modules/planspiel1215/lesen/fiche.js : \"fiche.gen.json\"":
     PLANSPIEL_PROVENANCE,
+  // E8 (PLANSPIEL-3, 18.12) : la fiche sans maquette nomme sa source, la table élément → intérieur (texte de provenance, pas de lecture)
+  "src/modules/planspiel1215/lesen/fiche.js : \"innen/zuordnung.gen.json\"":
+    PLANSPIEL_PROVENANCE,
   "src/modules/planspiel1215/lesen/fiche.js : \"src/modules/tagesbericht/profilVerteilungV2.json\"":
     PLANSPIEL_PROVENANCE,
   "src/modules/planspiel1215/lesen/geschichten.js : \"src/modules/tagesbericht/profilVerteilungV2.json\"":
