@@ -29,8 +29,7 @@ import { kwGrenzen, kwVon, inKw, ueberlapptKw } from "./kw.js";
 import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js";
 // BUERO = leserRpc.js#BUERO_LISTE (comparées au banc ; leserRpc.js tire Supabase, il n'est pas importé).
 import { BUERO } from "../signale.js";
-import { namenRegel, katalogAblaeufe, ablaeufeBauen, gestenBauen } from "./_innen.js";
-import { istAbwesenheitsAblauf, ABWESENHEIT_NAME } from "./_abwesenheit.js";   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
+import { namenRegel, katalogAblaeufe, ablaeufeBauen, gestenBauen, istAbwesenheitsAblauf, ABWESENHEIT_TITEL } from "./_innen.js";   // F43 B3 : la garde commune (PLANSPIEL-2)   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
 
 // Abläufe du catalogue qui vivent sur une Baustelle (LOT 11b, COORD : « une Baustelle avec des Schichten a des Abläufe »).
 // Les objets d'un Ablauf sont des ids « schicht:<datum>-<kasten> » de cette KW ; une source non lue → « nicht gelesen ».
@@ -214,7 +213,7 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
       if (!(frist ? inKw(frist, g) : hk === g.kw)) continue;
       // F43 B3 : un Ablauf d'absence ne dit pas son motif (ni modèle, ni nom, ni pas) — « Abwesenheit »
       const abw = istAbwesenheitsAblauf(mid, folge.modell && folge.modell.name, jetzt && jetzt.titel);
-      ketten.push({ ketteId: txt(k.id), modellId: /lohn/i.test(mid) || abw ? null : mid || null, name: abw ? ABWESENHEIT_NAME : txt(folge.modell && folge.modell.name) || "Ablauf", schritt: jetzt && !/lohn/i.test(mid) && !abw ? txt(jetzt.titel) : null,
+      ketten.push({ ketteId: txt(k.id), modellId: /lohn/i.test(mid) || abw ? null : mid || null, name: abw ? ABWESENHEIT_TITEL : txt(folge.modell && folge.modell.name) || "Ablauf", schritt: jetzt && !/lohn/i.test(mid) && !abw ? txt(jetzt.titel) : null,
         frist, fertig: lage.filter((z) => z.stand === "erledigt").length, gesamt: lage.length });
     }
   }

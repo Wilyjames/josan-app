@@ -12,7 +12,7 @@ import { lesenInnenFinanzen } from "../../modules/planspiel1215/lesen/innen/fina
 
 const ROUGE = process.env.C2_ROUGE === "1";
 void ROUGE;   // tous corrigés : B1–B4 PLANSPIEL-3, B5 PLANSPIEL-2
-const fall = it;   // F43 : B1–B4 corrigés par PLANSPIEL-3 (lesen/innen/mitarbeiter.js, baustelle.js, _schichten.js, wochenplan.js, _abwesenheit.js)
+const fall = it;   // F43 : B1–B4 corrigés par PLANSPIEL-3 (lesen/innen/mitarbeiter.js, baustelle.js, _schichten.js, wochenplan.js ; garde B3 = _innen.js#istAbwesenheitsAblauf de PLANSPIEL-2)
 
 const HEUTE = "2026-12-16";           // KW 51 : 14.12. – 20.12.
 const MA = [{ id: "m1", name: "Person A (erfunden)" }, { id: "m2", name: "Person B (erfunden)" }, { id: "m3", name: "Person C (erfunden)" }];
