@@ -9,7 +9,7 @@ const HEUTE = "2026-12-18";
 const RECHTE = ["fuel", "msgs"];
 const leitstand = () => ({
   anfragen: [
-    { id: "a1", maId: "ma-1", name: "Erika Muster", status: "eingereicht", fahrzeugId: "fz-1", kmBerechnet: 120, betragVorschlag: 18,
+    { id: "a1", maId: "ma-1", name: "Erika Muster", startAdresse: "Musterweg 5, Flörsheim", status: "eingereicht", fahrzeugId: "fz-1", kmBerechnet: 120, betragVorschlag: 18,
       schichtInfo: { baustelle: "Kaiserslautern Hbf", datum: "2026-12-17" }, createdAt: "2026-12-17T06:00:00Z", transaktion: null, beleg: null },
     { id: "a2", maId: "ma-2", name: "Max Probe", status: "angenommen", betragFreigegeben: 24, schichtInfo: { baustelle: "Wörth", datum: "15.12.26" },
       createdAt: "2026-12-15T06:00:00Z", transaktion: { id: "t2" }, beleg: { status: "fehlt" } },
@@ -27,7 +27,7 @@ const leitstand = () => ({
 });
 const fahrzeuge = [{ id: "fz-1", kennzeichen: "KL-JS 1", typ: "auto", status: "verfuegbar" }, { id: "fz-9", kennzeichen: "X" }];
 const signale = [{ code: "kraftstoff_offen", anfrageId: "a1" }, { regel: "beleg_fehlt", anfrageId: "a2" }, { code: "kraftstoff_lohnabzug", anfrageId: "a5" }];
-const voll = (o = {}) => lesenInnenKraftstoff({ leitstand: leitstand(), fahrzeuge, signale }, { profil: "kraftstoff", heute: HEUTE, rechte: RECHTE, ...o });
+const voll = (o = {}) => lesenInnenKraftstoff({ leitstand: leitstand(), fahrzeuge, signale, baustellen: [{ id: "b-kl", name: "Kaiserslautern  Hbf" }, { id: "b-w", name: "wörth" }] }, { profil: "kraftstoff", heute: HEUTE, rechte: RECHTE, ...o });
 
 describe("Intérieur Kraftstoff — droits", () => {
   it("sans droit : verweigert, aucun contenu", () => {
@@ -66,9 +66,15 @@ describe("Intérieur Kraftstoff — objets, états, liens", () => {
   });
   it("liens par ids : Mitarbeiter, Baustelle, Fahrzeug", () => {
     expect(r.links).toContainEqual({ von: "anfrage:a1", nach: "mitarbeiter:ma-1", art: "beantragt_von" });
-    expect(r.links).toContainEqual({ von: "anfrage:a1", nach: "baustelle:Kaiserslautern Hbf", art: "fahrt_zu" });
+    expect(r.links).toContainEqual({ von: "anfrage:a1", nach: "baustelle:b-kl", art: "fahrt_zu" });
     expect(r.links).toContainEqual({ von: "anfrage:a1", nach: "fahrzeug:fz-1", art: "mit_fahrzeug" });
     expect(r.links).toContainEqual({ von: "beleg:a2", nach: "anfrage:a2", art: "beleg_zu" });
+    expect(r.links).toContainEqual({ von: "anfrage:a2", nach: "baustelle:b-w", art: "fahrt_zu" });
+    expect(r.links.some((l) => l.von === "anfrage:a4" && l.art === "fahrt_zu")).toBe(false);
+  });
+  it("Stand : jour et KW (kw.js)", () => {
+    expect(r.stand.heute).toBe("2026-12-18");
+    expect(r.stand.kw).toBe("2026-W51");
   });
   it("tri stable et déterministe", () => {
     expect(JSON.stringify(voll())).toBe(JSON.stringify(r));
@@ -105,10 +111,10 @@ describe("Intérieur Kraftstoff — Abläufe, Signale, gestes", () => {
     const alle = new Set(KATALOG.ablaeufe.flatMap((a) => a.schritte.map((s) => s.gesteId)));
     for (const g of r.gesten) expect(alle.has(g.gesteId), g.gesteId).toBe(true);
     const g = Object.fromEntries(r.gesten.map((x) => [x.gesteId, x]));
-    expect(g["kraftstoff.annehmen"].link).toBe("/fuel");
+    expect(g["kraftstoff.annehmen"].link).toBe("/?ort=%2Ffuel");
     expect(g["kraftstoff.annehmen"].fuer).toEqual(["anfrage:a1"]);
-    expect(g["maB3.tankBelegSenden"].link).toBe("/ma/tank");
-    expect(g["ln.tankbelegZuordnen"].link).toBe("/ln");
+    expect(g["maB3.tankBelegSenden"].link).toBe("/?ort=%2Fma%2Ftank");
+    expect(g["ln.tankbelegZuordnen"].link).toBe("/?ort=%2Fln");
     expect(g["app.tankbelegZuordnen"].link).toBe("nicht gelesen");
   });
 });
@@ -117,8 +123,10 @@ describe("Intérieur Kraftstoff — rien d'inventé, ni paie ni nom hors Leitung
   it("sources absentes → nicht gelesen, jamais 0", () => {
     const r = lesenInnenKraftstoff({}, { profil: "kraftstoff", heute: HEUTE, rechte: RECHTE });
     expect(r.objekte).toEqual([]);
-    expect(r.nichtGelesen).toEqual(["leitstand", "fahrzeuge", "signale"]);
-    expect(r.stand.quellen).toEqual({ leitstand: "nicht gelesen", fahrzeuge: "nicht gelesen", signale: "nicht gelesen" });
+    expect(r.nichtGelesen.map((x) => x.id)).toEqual(["leitstand", "fahrzeuge", "baustellen", "signale", "mitarbeiter"]);
+    expect(r.nichtGelesen[0]).toEqual({ id: "leitstand", text: "leitstand: nicht gelesen." });
+    expect(r.stand.quellen).toEqual({ leitstand: "nicht gelesen", fahrzeuge: "nicht gelesen", baustellen: "nicht gelesen", mitarbeiter: "nicht gelesen", signale: "nicht gelesen" });
+    expect(r.links.some((l) => l.nach.startsWith("baustelle:"))).toBe(false);
     for (const a of r.ablaeufe) expect(a.laufend).toBe("nicht gelesen");
     for (const s of r.signale) expect(s.anzahl).toBe("nicht gelesen");
   });
@@ -127,15 +135,36 @@ describe("Intérieur Kraftstoff — rien d'inventé, ni paie ni nom hors Leitung
     expect(r.stand.quellen.leitstand).toBe("fehler");
     expect(r.objekte).toEqual([]);
   });
-  it("aucun montant de paie, aucun solde, aucun nom hors Leitung", () => {
-    const s = JSON.stringify(voll());
-    for (const verboten of ["777.77", "LOHNGEHEIM", "999.99", "555.55", "Erika", "Max Probe"]) expect(s).not.toContain(verboten);
-    expect(voll({ namen: true }).namen).toBeUndefined();
+  it("aucun montant de paie, aucun solde, aucune adresse ; les noms seulement dans `namen`", () => {
+    const r = voll();
+    const { namen, ...rest } = r;
+    const s = JSON.stringify(r);
+    for (const verboten of ["Musterweg", "Flörsheim", "777.77", "LOHNGEHEIM", "999.99", "555.55"]) expect(s).not.toContain(verboten);
+    expect(JSON.stringify(rest)).not.toMatch(/Erika|Max Probe|Ola/);
+    expect(Object.keys(namen).length).toBeGreaterThan(0);
   });
-  it("noms pour la Leitung, si demandés", () => {
-    const r = voll({ profil: "chefin", namen: true });
-    expect(r.namen["mitarbeiter:ma-1"]).toBe("Erika Muster");
-    expect(voll({ profil: "chefin" }).namen).toBeUndefined();
+  it("règle des noms (Chefin 18.12 19:23) : tout le bureau voit les vrais noms, Stammdaten en repli", () => {
+    for (const profil of ["kraftstoff", "chefin", "teamleiter", "qm"]) {
+      const r = lesenInnenKraftstoff({ leitstand: leitstand(), mitarbeiter: [{ id: "ma-3", name: "Ola Test" }] }, { profil, heute: HEUTE, rechte: RECHTE });
+      expect(r.namen["mitarbeiter:ma-1"], profil).toBe("Erika Muster");
+      expect(r.namen["mitarbeiter:ma-3"], profil).toBe("Ola Test");
+      expect(r.namen["mitarbeiter:ma-4"], profil).toBeUndefined();
+    }
+  });
+  it("un Mitarbeiter : « Du » pour lui-même, rien d'autre de nominatif ; hors bureau : aucun nom", () => {
+    const r = lesenInnenKraftstoff({ leitstand: leitstand(), mitarbeiter: [{ id: "ma-3", name: "Ola Test" }] }, { profil: "mitarbeiter", selbst: "ma-1", heute: HEUTE, rechte: RECHTE });
+    expect(r.namen).toEqual({ "mitarbeiter:ma-1": "Du" });
+    expect(JSON.stringify(r)).not.toMatch(/Erika|Max Probe|Ola/);
+    const g = lesenInnenKraftstoff({ leitstand: leitstand() }, { profil: "gast", heute: HEUTE, rechte: RECHTE });
+    expect(g.namen).toBeUndefined();
+    expect(JSON.stringify(g)).not.toMatch(/Erika|Max Probe/);
+  });
+  it("BUERO (lesen/signale.js) = BUERO_LISTE de src/lib/vernetzung/leserRpc.js", async () => {
+    const { BUERO } = await import("../_innen.js");
+    const src = fs.readFileSync("src/lib/vernetzung/leserRpc.js", "utf8");
+    const m = /export const BUERO_LISTE = Object\.freeze\(\[([^\]]*)\]/.exec(src);
+    expect(m).not.toBeNull();
+    expect([...BUERO]).toEqual(m[1].split(",").map((x) => x.trim().replace(/^"|"$/g, "")).filter(Boolean));
   });
 });
 

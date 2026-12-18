@@ -5,26 +5,31 @@
 //  CONTRAT DU MODÈLE D'INTÉRIEUR (proposé à PLANSPIEL, copie COORD, 18.12 18:45Z) :
 //   lesenInnen<Domaene>(quellen, { profil, heute, rechte, namen }) →
 //     · sans droit : { domaene, verweigert: true } — rien d'autre ;
-//     · sinon : { domaene, titel, stand: { heute, quellen }, objekte, links, ablaeufe, signale, gesten, nichtGelesen, namen? }
+//     · sinon : { domaene, titel, stand: { heute, kw, quellen }, objekte, links, ablaeufe, signale, gesten, nichtGelesen, namen? }
+//   nichtGelesen [{ id: <source>, text: "<source>: nicht gelesen." }]   (même forme que lesen/innen/baustelle.js de PLANSPIEL-3)
+//   Baustelle : lien « baustelle:<baustelleId> » (id des Stammdaten = `ziel` de lesenInnenBaustelle) ; Mitarbeiter : « mitarbeiter:<id> ».
 //   objekte  [{ id: "<art>:<id>", art, titel, zustand, zustandText, stand, werte, innen }]
-//   links    [{ von, nach, art }]           (ids seuls ; noms seulement pour la Leitung, dans `namen`)
+//   links    [{ von, nach, art }]           (ids seuls ; les noms vont dans `namen`, selon namenRegel)
 //   ablaeufe [{ ablaufId, name, laufend, schritte: [{ nr, titel, offen }], objekte }]   (catalogue ablaeufeV2_1216.gen.json)
 //   signale  [{ code, titel, anzahl, objekte }]
 //   gesten   [{ gesteId, titel, link, fuer }]  (gestes EXISTANTS du catalogue, lien profond de l'écran d'origine)
 //  Ce qui n'est pas fourni → « nicht gelesen », jamais 0. Rien n'est inventé.
 // ============================================================
 import KATALOG from "../ablaeufeV2_1216.gen.json";
-import { adresseBauen, maAdresseBauen } from "../../../../lib/navigation/adresse.js";
+import { adresseBauen, maAdresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js";
+import { kwVon } from "./kw.js";
+import { BUERO } from "../signale.js";   // = BUERO_LISTE de src/lib/vernetzung/leserRpc.js (non importable ici : tire Supabase ; le banc vérifie l'égalité)   // la KW : une seule source (PLANSPIEL-3, lesen/innen/kw.js)
 
 export const NICHT_GELESEN = "nicht gelesen";
-/** La Leitung : les seuls profils à qui l'intérieur nomme les personnes (et seulement si l'hôte passe `namen: true`). */
+/** La Leitung (chefin, master). */
 export const LEITUNG = Object.freeze(["chefin", "master"]);
+export { BUERO };
 
 export const txt = (v) => (v == null ? "" : String(v).trim());
 export const liste = (v) => (Array.isArray(v) ? v : []);
 export const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 export const istFehler = (v) => istObj(v) && typeof v.fehler === "string";
-const IST_LOHN = /lohn|gehalt|abwesenheit/i;
+const IST_LOHN = /lohn|gehalt|abwesenheit|abzug/i;
 
 /** La clé AUS d'un domaine. */
 export const innenSchluessel = (domaene) => `planspiel:innen_${domaene}_1218`;
@@ -40,8 +45,30 @@ export function darfInnen(rechte, ansichten) {
 
 export const verweigert = (domaene) => ({ domaene, verweigert: true });
 
-/** Les noms ne voyagent que pour la Leitung, et seulement si l'hôte les demande. */
-export const namenErlaubt = (profil, namen) => namen === true && LEITUNG.includes(txt(profil));
+/**
+ * RÈGLE DES NOMS (Chefin, 18.12 19:23 : « Le bureau doit voir le nom de tous les Mitarbeiter ») — UNE seule fois, ici :
+ *  · profil du BUREAU (BUERO) → le vrai nom de chaque Mitarbeiter lié ;
+ *  · Mitarbeiter → « Du » pour lui-même (option `selbst` = son id), rien d'autre de nominatif ;
+ *  · tout autre profil → aucun nom.
+ * Sources du nom : le nom porté par l'objet lu, sinon `quellen.mitarbeiter` [{ id, name }] (Stammdaten).
+ * Jamais de ville, de motif d'absence ni de montant.
+ * Rend { add(maId, name?), karte() } ; karte() = { "mitarbeiter:<id>": nom } ou undefined si le profil ne voit aucun nom.
+ */
+export function namenRegel(profil, { selbst = null, mitarbeiter = null } = {}) {
+  const p = txt(profil), s = txt(selbst);
+  const buero = BUERO.includes(p), ma = p === "mitarbeiter" && !!s;
+  const stamm = new Map(liste(mitarbeiter).filter((m) => istObj(m) && txt(m.id) && txt(m.name)).map((m) => [txt(m.id), txt(m.name)]));
+  const k = {};
+  return {
+    add(maId, name) {
+      const id = txt(maId);
+      if (!id) return;
+      if (buero) { const n = txt(name) || stamm.get(id); if (n) k[`mitarbeiter:${id}`] = n; }
+      else if (ma && id === s) k[`mitarbeiter:${id}`] = "Du";
+    },
+    karte: () => (buero || ma ? k : undefined),
+  };
+}
 
 /** Le lien profond d'un écran du catalogue (« schirm » : fichier:ligne) d'après la table du domaine ; null si inconnu. */
 export function linkVonSchirm(schirm, tabelle) {
@@ -49,9 +76,9 @@ export function linkVonSchirm(schirm, tabelle) {
   for (const [re, ziel] of tabelle) {
     if (!re.test(s)) continue;
     if (ziel == null) return null;
-    if (ziel.ma) return maAdresseBauen(ziel.ma);
+    if (ziel.ma) return linkAdresse(maAdresseBauen(ziel.ma));
     const p = adresseBauen({ view: ziel.view });
-    return p === "/" ? null : p;
+    return p === "/" ? null : linkAdresse(p);
   }
   return null;
 }
@@ -73,7 +100,7 @@ export function ablaeufeBauen(ablaeufe, objekteVon, offenJeSchritt = () => null)
       ablaufId: a.id,
       name: txt(a.name),
       laufend: Array.isArray(ob) ? ob.length : NICHT_GELESEN,
-      schritte: liste(a.schritte).map((s) => {
+      schritte: liste(a.schritte).filter((s) => !IST_LOHN.test(txt(s.gesteId)) && !IST_LOHN.test(txt(s.titel))).map((s) => {
         const o = offenJeSchritt(a.id, s.nr);
         return { nr: s.nr, titel: txt(s.titel), offen: Array.isArray(o) ? o.length : NICHT_GELESEN };
       }),
@@ -88,7 +115,7 @@ export function gestenBauen(ablaeufe, tabelle, objekteVon) {
   for (const a of ablaeufe) {
     for (const s of liste(a.schritte)) {
       const id = txt(s.gesteId);
-      if (!id || IST_LOHN.test(id)) continue;
+      if (!id || IST_LOHN.test(id) || IST_LOHN.test(txt(s.titel))) continue;   // paie : aucun geste de Lohnabzug / Lohn
       const ob = objekteVon(a.id);
       const g = gesehen.get(id) || { gesteId: id, titel: txt(s.titel), link: linkVonSchirm(s.schirm, tabelle), fuer: new Set() };
       if (Array.isArray(ob)) for (const o of ob) g.fuer.add(o);
@@ -133,4 +160,24 @@ export function quellenStand(quellen, namen) {
     r[n] = v === undefined || v === null ? NICHT_GELESEN : istFehler(v) ? "fehler" : "gelesen";
   }
   return r;
+}
+
+/** Une entrée de nichtGelesen. */
+export const nichtGelesenEintrag = (id) => ({ id, text: `${id}: nicht gelesen.` });
+
+/** Le « Stand » commun : le jour, la KW qui s'en déduit (kw.js), l'état de chaque source. */
+export function standBauen(quellen, namen, tag) {
+  return { heute: tag || NICHT_GELESEN, kw: (tag && kwVon(tag)) || NICHT_GELESEN, quellen: quellenStand(quellen, namen) };
+}
+
+/**
+ * Nom de Baustelle (tel que l'écran l'écrit, ex. schichtInfo.baustelle) → baustelleId des Stammdaten.
+ * `baustellen` = [{ id, name }] passé par l'hôte ; null si non lu. Comparaison sans casse ni espaces doublés.
+ */
+export function baustellenIndex(baustellen) {
+  if (!Array.isArray(baustellen)) return null;
+  const norm = (n) => txt(n).normalize("NFC").toLowerCase().replace(/\s+/g, " ");
+  const k = new Map();
+  for (const b of baustellen) if (istObj(b) && txt(b.id) && txt(b.name)) k.set(norm(b.name), txt(b.id));
+  return (name) => k.get(norm(name)) || null;
 }
