@@ -1,6 +1,6 @@
 // ============================================================
 //  DESIGN PREMIUM 1218 (clé planspiel:design_premium_1218) — la feuille de la PORTE et le signal pour la ville.
-//  Demande de la Chefin (18.12.) : « ultra premium, technologique, beau, raffiné … ça ressemble à un voile … ne prend pas
+//  Demande du Chef (18.12.) : « ultra premium, technologique, beau, raffiné … ça ressemble à un voile … ne prend pas
 //  toute la longueur, la largeur, la potentialité de la fenêtre ». FORME SEULEMENT : aucune donnée, aucun texte, aucun geste.
 //  · La ville générée ne peut rien importer (planspiel-1215.test.jsx ⑤) et sa feuille reste sous .ps1215 ; la porte
 //    (PlanspielTor.jsx) est épinglée. La porte et ses deux onglets (hors de .ps1215) reçoivent donc CETTE feuille, posée

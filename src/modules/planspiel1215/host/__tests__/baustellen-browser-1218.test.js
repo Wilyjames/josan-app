@@ -3,7 +3,7 @@
 //   ① clé AUS : la ville d'aujourd'hui — aucun champ « baustellen », aucun quartier, aucune question « Baustellen », la légende d'hier ;
 //   ② AN (Leitung) : une maison par Baustelle de la KW de la ville, l'étiquette « Baustellen · KW nn », la question « Baustellen »
 //      (curseur de KW, liste complète, source datée), la KW d'avant redessine le quartier, une ligne ouvre la fiche (deux onglets,
-//      état = signe + mot) et « Wer arbeitet hier » (les noms du plan : le bureau voit les noms, règle de la Chefin 18.12. 19:23) ;
+//      état = signe + mot) et « Wer arbeitet hier » (les noms du plan : le bureau voit les noms, règle du Chef 18.12. 19:23) ;
 //      de près, le nom de chaque Baustelle sur la carte, jamais deux noms l'un sur l'autre ; aucune adresse, aucun montant dans
 //      la page ; aucune erreur de console ;
 //   ③ AN (bureau sans projets) : « Projekt: nicht gelesen », aucun nom de projet ; les Mitarbeiter, eux, sont nommés ;
@@ -20,7 +20,7 @@ import { fileURLToPath } from "node:url";
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../..");
 const SEITE = "/src/modules/planspiel1215/host/__tests__/browser/planspiel.html";
 const RELEVES = process.env.RELEVES || "";
-// jamais une adresse du carnet ni un montant de paie ; les NOMS des Mitarbeiter, eux, sont pour le bureau (règle de la Chefin,
+// jamais une adresse du carnet ni un montant de paie ; les NOMS des Mitarbeiter, eux, sont pour le bureau (règle du Chef,
 // 18.12. 19:23) — les 15 profils du Planspiel sont des profils du bureau (baustellen-1218.test.js ①)
 const VERBOTEN = ["Musterweg", "12345", "Beispielplatz", "99.99", "Musterstadt"];
 let server, browser, basis;
