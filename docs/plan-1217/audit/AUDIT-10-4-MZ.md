@@ -46,3 +46,15 @@ Montage : lignes existantes complétées dans `V2MeinZwilling.jsx`, `host.jsx`, 
   « Meine Aufgaben heute · nicht gelesen », « Eigene Aufgaben nicht gelesen · Noch kein Wochenplan geöffnet: keine Einsätze
   geprüft. », plus de « 0 » ; profil inconnu → « Profil nicht gelesen » ; le vrai 0 (source lue, rien à faire) reste.
   AUS : rendu identique à l'octet (banc). Banc : `mz-audit104-1218.test.jsx` (20).
+
+## Ajout — E-7 (ordre de la coordination, TERRAIN surchargé ; TERRAIN prévenu, « pas de conflit »)
+- Le jour du cas voyage dans l'adresse : `mz/modulWeg.js` pose `?v2tag=<jour ISO>` à côté de `?v2fall=` (clé AN) ;
+  `warum/kachelWeg.js` le garde dans le chemin du module (seulement avec un cas). Lecteur pur : `mz/fallOrt.js`.
+- Unterkunft : `unterkunft/components/FallNacht.jsx` — la ou les maisons de la Baustelle du cas, les lits occupés ce jour-là
+  (`belegungAm`, la règle du module), « Haus öffnen » par la porte existante `oeffneHaus`. Hôte `UnterkunftBereich.jsx`
+  (l.12, l.290 complétées).
+- Material : `material/components/FallEinheiten.jsx` — les positions prévues pour la Baustelle ce jour-là (`materialVerlauf`),
+  « Wochenplanung öffnen ». Hôte `MaterialModulKopf.jsx` (ligne d'import et ligne `return` complétées).
+- Pourquoi dans les modules : `material/logic.js` importe `lib/lohn.js` et `lib/woche.js` — interdit depuis v2 (keine-paie).
+- Garde `zeit.test.js` V2_HOSTS : +2 hôtes (`FallNacht.jsx`, `FallEinheiten.jsx` → `ansicht/mz/fallOrt.js`). App.jsx intouché.
+- Banc : `src/modules/v2/ansicht/mz/__tests__/mz-e7-1218.test.jsx` (12, UTC + Berlin) ; AUS : pas de v2tag, rien rendu.

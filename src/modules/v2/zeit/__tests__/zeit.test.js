@@ -315,6 +315,9 @@ describe("pureté, paie, AUS", () => {
     "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Kraftstoff (Anfragen déjà lues)
     "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx": ["ansicht/ausfuehrung/V2Ausfuehrung.jsx"],   // LOT E (18.12) : concept:v2_ausfuehrung_1218 (+ v2_dossier_1218), ausfuehrungDazu() AUS = null, rien lu (banc ausfuehrung-e ①)
     "src/modules/planspiel1215/lesen/quartiere.js": ["kern/zeit.js"],   // PLANSPIEL-2 E5 (clé planspiel:quartiere_echt_1218 AUS) : lecteur pur des quartiers, berlinTeile seulement (pur, aucune lecture)
+    // Audit 10.4 · E-7 (V2-MZ, concept:v2_audit_10_4_1219 ; AUS : null, l'adresse n'est pas lue) : le cas arrivé de Mein Zwilling.
+    "src/modules/unterkunft/components/FallNacht.jsx": ["ansicht/mz/fallOrt.js"],   // « Bett prüfen » → la nuit du cas
+    "src/modules/material/components/FallEinheiten.jsx": ["ansicht/mz/fallOrt.js"],   // « Material bereitstellen » → les unités du cas
   };
   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
     const treffer = [];

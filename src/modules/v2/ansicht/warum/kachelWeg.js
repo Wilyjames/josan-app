@@ -22,7 +22,7 @@ let punkt = null;   // { von, zeitraum, titel, scrollY, zurueckAm } — un seul 
 const FRIST_MS = 5000;   // la période n'est rendue qu'au remontage qui SUIT le retour (pas à une visite ultérieure)
 
 const hier = (f) => { try { return `${f.location.pathname}${f.location.search || ""}`; } catch { return ""; } };
-const ohneFall = (s) => { try { const q = new URLSearchParams(s || ""); const v = q.get(FALL_PARAM); return v ? `?${FALL_PARAM}=${encodeURIComponent(v)}` : ""; } catch { return ""; } };
+const ohneFall = (s) => { try { const q = new URLSearchParams(s || ""); const v = q.get(FALL_PARAM); const t = v ? q.get("v2tag") : null; return v ? `?${FALL_PARAM}=${encodeURIComponent(v)}${t ? `&v2tag=${encodeURIComponent(t)}` : ""}` : ""; } catch { return ""; } };   // audit 10.4 E-7 : le jour du cas suit (posé seulement sous concept:v2_audit_10_4_1219)
 
 /** Le chemin du module avec la période (et le cas d'origine s'il y en a un) ; "" si la vue ne se lit pas. */
 export function kachelPfad({ view, montag = null, objekt = null } = {}, search = "") {
