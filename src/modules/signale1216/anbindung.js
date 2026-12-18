@@ -12,7 +12,7 @@
 //  Aucune lecture de plus : la carte read_from est celle déjà lue (schalterAn).
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
-import { SIGNALE_V2_SCHALTER, kanalFuer, signaleFuerProfil, neuVon } from "./signalPlan.js";
+import { SIGNALE_V2_SCHALTER, kanalFuer, signaleFuerProfil, neuVon } from "./signalPlan.js"; import { v2MeineSignale } from "../v2/anschluss/signaleTor.js";   // V2-RACCORD LOT 5 (12.3) : clé concept:v2_signale_1218, AUS → []
 
 const KARTE_AN = Object.freeze({ [SIGNALE_V2_SCHALTER]: "an" });
 const KANAL_WORT = Object.freeze({ sofort: "sofort", digest: "einmal am Tag gesammelt", still: "ohne Ton" });
@@ -81,6 +81,6 @@ export function meinZwillingSignale(r, profil, ein) {
   const meine = signaleFuerProfil(profil, KARTE_AN) || [];
   return {
     ...r,
-    signale: meine.map((s) => ({ typ: s.typ, signalName: s.name, funktion: `${KANAL_WORT[s.kanal] || s.kanal} · ${s.wann}`, kanal: s.kanal, ablauf: s.ablauf })),
+    signale: [...meine.map((s) => ({ typ: s.typ, signalName: s.name, funktion: `${KANAL_WORT[s.kanal] || s.kanal} · ${s.wann}`, kanal: s.kanal, ablauf: s.ablauf })), ...v2MeineSignale(profil)],
   };
 }

@@ -79,6 +79,12 @@ window.PlanspielAdapter = (() => {
     return true;
   }
   const L = () => D.listen;
+  // PUPITRE 1217 (Chefin, K8 « les anciens Abläufe périmés complètement effacés ») : l'hôte pose window.PL_APP.ohneAlt (un Set
+  // des 53 Modelle v1, src/lib/altWeg1217.gen.json) SEULEMENT sous la clé planspiel:pupitre_1217 ; absent → les listes d'hier.
+  const ALT = () => { const s = window.PL_APP && window.PL_APP.ohneAlt; return s && typeof s.has === "function" ? s : null; };
+  const istAlt = (s, id) => s.has(String(id == null ? "" : id).replace(/^(abl|kette)\./, "").split("#")[0]);
+  const ohneAlt = (liste, idVon) => { const s = ALT(); return s && Array.isArray(liste) ? liste.filter((x) => !istAlt(s, idVon(x))) : liste; };
+  const ratOhneAlt = (r) => { const s = ALT(); if (!s || !r || !r.tabelle) return r; return { ...r, tabelle: Object.fromEntries(Object.entries(r.tabelle).map(([g, ids]) => [g, (ids || []).filter((a) => !istAlt(s, a))])) }; };
 
   // — Korrekturen : état des 15 corrections, tel que REPRISE-COORDINATION-1215 §5 le donne (base reprise/train-1215).
   const KORREKTUR = {
@@ -100,7 +106,7 @@ window.PlanspielAdapter = (() => {
       return { id: z.id, schirm: z.schirm, komponente: z.komponente, motor: z.motor, periode: z.periode, welt: z.welt, richtig: z.stand === "richtig", ziel: z.gold.anzeige, korr: n, anzeige: z.stand === "richtig" ? z.gold.anzeige : `wird korrigiert (Korrektur ${n})` }; },
     std, zahl,
     korrektur: (n) => ({ n, stand: KORREKTUR[n], fertig: korrigiert(n), text: korrigiert(n) ? null : `wird korrigiert (Korrektur ${n})` }),
-    motor: (id) => R.elemente[id] || null,
+    motor: (id) => { const s = ALT(); return s && /^(abl|kette)\./.test(String(id)) && istAlt(s, id) ? null : R.elemente[id] || null; },
     // Une ligne du catalogue (annexe du concept) : champs bruts du fichier (d, m, b, e, a, h, art, v, eig) + leurs noms lisibles.
     // null tant que le fichier n'est pas lu ou si l'id n'existe pas.
     katalogZeile: (zid) => { const z = KZ && KZ.get(zid); if (!z) return null;
@@ -126,7 +132,7 @@ window.PlanspielAdapter = (() => {
       const teile = rollen.replace(/\(.*?\)/g, "").split(/[,;]/).map((t) => t.trim()).filter((t) => t && t !== "Leitung");
       return { ok: teile.some((t) => p.startsWith(t) || t.startsWith(p)), text: rollen };
     },
-    registerListe: () => Object.entries(R.elemente),
+    registerListe: () => ohneAlt(Object.entries(R.elemente), ([k]) => (/^(abl|kette)\./.test(k) ? k : "")),
 
     // Plan A — die Kette (stundenKette.js#ketteSumme, déjà calculée par zahlen.mjs)
     kette: () => D.kette,
@@ -137,14 +143,14 @@ window.PlanspielAdapter = (() => {
     zaehler: () => L().zaehler,
     profile: () => L().profile,
     funktionen: () => L().funktionen,
-    ablaeufe: () => L().ablaeufe,
+    ablaeufe: () => ohneAlt(L().ablaeufe, (a) => a && a.id),
     signale: () => L().signale,
-    starter: () => L().starter,
+    starter: () => ohneAlt(L().starter, (x) => x && x.ablauf),
     module: () => L().module,
     ketten: () => L().ketten,
     katalog: () => L().katalog,
     schalter: () => L().schalter,
-    rattachement: () => L().rattachement,
+    rattachement: () => ratOhneAlt(L().rattachement),
   };
 })();
 
@@ -2881,7 +2887,8 @@ window.ZS = (() => {
     aufnahme: ["neueinstellung"], ablauf: ["nachweis_ablauf"], ln_abgelehnt: [], unfall: ["arbeitsunfall"] };
   const EV_KETTE = { abwesenheit: "abwesenheit", neuerAuftrag: "neuer_auftrag", baustellenende: "baustellenende", aufnahme: "aufnahme", erneuerung: "erneuerung_nachweis" };
   // Beispiel-Vorgänge (Züge) — Übungswelt, erfunden ; Zustände und Gründe = die des Codes (ablaufNetz.js LAUF_STAND, netzLeitstand.js MOTIVE)
-  const ZUEGE = [
+  // PUPITRE 1217 : sans les anciens Abläufe (app.ohneAlt, filtrés par l'adaptateur), seuls les Züge dont l'Ablauf est lu (lesen)
+  const ZUEGE_ALLE = [
     { abl: "wochenplan_bestaetigung", nr: 2, zustand: "ok", stand: "laeuft", text: "läuft" },
     { abl: "urlaub_antrag", nr: 2, zustand: "ok", stand: "laeuft", text: "läuft" },
     { abl: "neue_baustelle", nr: 3, zustand: "ok", stand: "laeuft", text: "läuft" },
@@ -2891,6 +2898,7 @@ window.ZS = (() => {
     { abl: "einsatz_zur_rechnung", nr: 7, zustand: "eng", stand: "wartet", grund: "wartet_fakt", text: "blockiert: wartet auf ein Ereignis (Rechnung zugeordnet)", steht: true },
     { abl: "arbeitsunfall", nr: 3, zustand: "eng", stand: "wartet", grund: "wartet_mensch", text: "blockiert: wartet auf einen Menschen (Unfallanzeige an die BG)", steht: true },
   ];
+  let ZUEGE = ZUEGE_ALLE;
   const GRUENDE = [["verspaetet", "verspätet", "zb"], ["kein_traeger", "heute ohne Träger", "eng"], ["wartet_mensch", "wartet auf einen Menschen", "eng"], ["wartet_fakt", "wartet auf ein Ereignis", "eng"]];
   const EBENEN = [["schritt", "Schritt"], ["ablauf", "Ablauf"], ["funktion", "Funktion"], ["abteilung", "Abteilung"], ["unternehmen", "Unternehmen"]];
   const ESK = [
@@ -3050,6 +3058,7 @@ window.ZS = (() => {
       N.abl.set(a.id, e);
       a.schritte.forEach((sx) => { const f = N.fn.get(sx.f); if (f) { f.schritte += 1; f.ablaeufe.add(a.id); } });
     });
+    ZUEGE = ZUEGE_ALLE.filter((zg) => N.abl.has(zg.abl));
     sig.forEach((x) => { N.sig.set(x.typ, x); const f = x.funktion_id && N.fn.get(x.funktion_id); if (f && x.stand !== "paie") { f.signale.push(x.typ); if (x.aufgabe && !f.aufgaben.includes(x.aufgabe)) f.aufgaben.push(x.aufgabe); } });
     N.fn.forEach((f) => f.aufgaben.forEach((t, i) => N.auf.push({ id: `auf.${f.id}.${i + 1}`, fn: f.id, t })));
     st.forEach((x, i) => { const e = { ...x, n: i + 1, id: `start.${i + 1}` }; N.start.push(e); const a = N.abl.get(x.ablauf); if (a) a.starter.push(e.id); });

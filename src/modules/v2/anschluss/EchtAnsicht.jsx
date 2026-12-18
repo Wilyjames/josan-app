@@ -1,0 +1,201 @@
+// ============================================================
+//  V2 · ANSCHLUSS · EchtAnsicht.jsx (plan 1217, V2-RACCORD LOT 4) — LES ÉCRANS V2 SUR LES DONNÉES RÉELLES.
+//  Clé concept:v2_echte_daten_1217 (AUS : rien de ceci n'est rendu ni calculé ; chaque écran garde sa copie fictive).
+//  Chaque écran de v2/ansicht choisit par `datenWahl` (ligne existante complétée) entre sa copie et la vue d'ici :
+//   · Lage : `useV2Verdikte` — les verdicts réels de la semaine ;
+//   · Wochenplan : `EchtWochenplan` — une ligne par Schicht, postes, verdict ;
+//   · Dossier 17.2 : `EchtDossier` — chaque personne planifiée deux fois au même moment ;
+//   · Vergleich : `EchtVergleich` — P0 le plan lu, P1 avec une Verstärkung fictive par poste ouvert ;
+//   · Krise : `EchtKrise` — ce qui manque, ce que cela pèse, les deux plans, le repli.
+//  Données : l'état déposé par le relais du Wochenplan (appStand.js) ; calculs : echt.js (moteurs V2 en prod).
+//  Lecture seule : aucun bouton n'écrit, n'envoie, ne réserve ni n'affecte.
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { V2Stil, NeuMarke, VerdiktChip, VerdiktBlock } from "../ansicht/Teile.jsx";
+import { datenWahl, v2EchteDatenAn } from "./schalter.js";
+import { echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise } from "./echt.js";
+import { QuellenBand, useAppStand, heuteIso, useLeser, Verweigert } from "./QuellenBand.jsx";
+import { verdikteSicht, planSicht, doppeltSicht, vergleichSicht, kriseSicht } from "./sicht.js";   // LOT 4e : tout passe par le filtre de droits
+import { MitFortschritt } from "./Fortschritt.jsx";
+
+/** Lage : les verdicts réels (clé AN) ou la copie (`fiktiv`, clé AUS : exactement l'appel d'avant). */
+export function useV2Verdikte(fiktiv) {
+  const stand = useAppStand();
+  const an = v2EchteDatenAn();
+  const L = useLeser();
+  return useMemo(() => datenWahl({ an: () => an, fiktiv, echt: () => (L.darf.plan ? verdikteSicht(echteVerdikte(stand, { heute: heuteIso() }), L) : []) }).daten, [an, stand, fiktiv, L]);
+}
+
+const Leer = ({ text }) => <p className="v2e-leise" data-v2-leer="">{tt(text)}</p>;
+
+export function EchtWochenplan() {
+  const stand = useAppStand();
+  const L = useLeser();
+  const d = useMemo(() => planSicht(L.darf.plan ? echterPlan(stand, { heute: heuteIso() }) : null, L), [stand, L]);
+  const [auf, setAuf] = useState(null);
+  const z = auf ? d.zeilen.find((x) => x.id === auf) : null;
+  return (
+    <section className="v2e" aria-label={tt("Wochenplan · Verdikte")} data-anker="v2.wochenplan.band" data-echt="">
+      <V2Stil />
+      <div className="v2e-karte v2e-neu">
+        <NeuMarke />
+        <div className="v2e-stapel" style={{ gap: ".25rem" }}>
+          <p className="v2e-ueber">{tt("Wochenplan · Verdikt je Schicht")}</p>
+          <h3>{d.von ? `${d.von} – ${d.bis}` : tt("Keine Woche gelesen")}</h3>
+        </div>
+        <QuellenBand />
+        {d.verweigert ? <Verweigert L={L} /> : d.zeilen.length ? (
+          <div className="v2e-scroll">
+            <table className="v2e-plan" data-tabelle="wochenplan-v2-echt">
+              <thead><tr><th scope="col">{tt("Schicht · Posten · Verdikt")}</th></tr></thead>
+              <tbody>{d.zeilen.map((r) => (
+                <tr key={r.id} data-engagement={r.id}>
+                  <td>
+                    <b style={{ display: "block", marginBottom: ".25rem" }}>{r.baustelle} · {r.zeit}</b>
+                    {r.posten.map((p) => <span key={p.key} className="v2e-slot" {...(p.wer ? {} : { "data-offen": "" })}>{p.funktion} · {p.wer || tt("offen")}</span>)}
+                    <VerdiktChip v={r.verdikt} onClick={() => setAuf(auf === r.id ? null : r.id)} offen={auf === r.id} />
+                  </td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+        ) : <Leer text="In dieser Woche ist keine Schicht mit Uhrzeit geplant." />}
+        {z && z.verdikt ? (
+          <VerdiktBlock v={z.verdikt} titel={`${z.baustelle} · ${z.zeit}`}>
+            <p className="v2e-leise">{tt("Dieselbe Kennung wie in der Lage")}: <span className="v2e-id">{z.verdikt.kurz}</span></p>
+          </VerdiktBlock>
+        ) : d.zeilen.length && !d.verweigert ? <p className="v2e-leise">{tt("Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.")}</p> : null}
+      </div>
+    </section>
+  );
+}
+
+function DossierInhalt({ zu = null }) {
+  const stand = useAppStand();
+  const L = useLeser();
+  const d = useMemo(() => doppeltSicht(echteDoppelbelegungen(stand, { heute: heuteIso() }), L), [stand, L]);
+  return (
+    <section className="v2e" aria-label={tt("Zwei Baustellen, ein Mitarbeiter")} data-anker="v2.dossier.172" data-echt="">
+      <V2Stil />
+      <div className="v2e-karte v2e-neu" data-held="">
+        <NeuMarke />
+        <p className="v2e-ueber">{tt("Zwei Baustellen, ein Mitarbeiter · echte Woche")}</p>
+        <h2>{tt(d.faelle.length ? "Wer ist zur selben Zeit zweimal eingeplant?" : "Niemand ist zur selben Zeit zweimal eingeplant.")}</h2>
+        <QuellenBand />
+        {zu ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" onClick={zu}>{tt("Dossier schließen")}</button></div> : null}
+      </div>
+      {d.faelle.map((f) => (
+        <div key={`${f.ressourceId}|${f.zeit}`} className="v2e-karte" data-doppelt={f.ressourceId}>
+          <h3>{f.person} · {f.zeit}</h3>
+          <p>{tt("Baustellen")}: {f.baustellen.join(" · ")}</p>
+          <div className="v2e-ergebnis" data-ton={f.antwort === "nein" ? "gefahr" : "warn"} data-ergebnis={f.antwort}><p><b>{tt(f.satz)}</b></p></div>
+          <details><summary>{tt("Verdikte im Einzelnen")}</summary>
+            <div className="v2e-stapel">{f.verdikte.map((v) => <VerdiktBlock key={v.id} v={v} titel={`${v.baustelle} · ${v.tag}`} />)}</div>
+          </details>
+        </div>
+      ))}
+      <p className="v2e-leise">{tt("Niemand wurde gefragt, niemand eingeteilt. Die Entscheidung bleibt im Wochenplan.")}</p>
+    </section>
+  );
+}
+
+function VergleichInhalt() {
+  const stand = useAppStand();
+  const L = useLeser();
+  const r = useMemo(() => vergleichSicht(echterVergleich(stand, { heute: heuteIso() }), L), [stand, L]);
+  const ZEILEN = [
+    ["Verdikt", (v) => <span className="v2e-stapel" style={{ gap: ".25rem" }}><VerdiktChip v={v} /><small className="v2e-leise">{tt(v.grund)}</small></span>],
+    ["Std. möglich, wenn bestätigt", (v) => <b>{v.stunden}</b>],
+    ["Teams vollständig", (v) => v.teams],
+    ["Posten besetzt", (v) => v.posten],
+    ["Änderung", (v) => tt(v.zusatz)],
+    ["Kosten", () => <span className="v2e-ng">{tt("nicht gemessen")}</span>],
+  ];
+  return (
+    <section className="v2e" aria-label={tt("Varianten vergleichen")} data-anker="v2.vergleich" data-echt="">
+      <V2Stil />
+      <div className="v2e-karte v2e-neu" data-held="">
+        <NeuMarke />
+        <p className="v2e-ueber">{tt("Vergleich · echte Woche")}</p>
+        <h2>{tt("Welche Variante trägt?")}</h2>
+        <QuellenBand />
+      </div>
+      <div className="v2e-karte v2e-vgl-tabelle" data-ansicht="tabelle">
+        <div className="v2e-scroll"><table data-tabelle="vergleich">
+          <thead><tr><th scope="col" />{r.varianten.map((v) => <th key={v.id} scope="col" data-variante={v.id}>{tt(v.name)}</th>)}</tr></thead>
+          <tbody>{ZEILEN.map(([titel, f]) => <tr key={titel}><th scope="row">{tt(titel)}</th>{r.varianten.map((v) => <td key={v.id}>{f(v)}</td>)}</tr>)}</tbody>
+        </table></div>
+      </div>
+      <div className="v2e-vgl-karten" data-ansicht="karten">
+        {r.varianten.map((v) => (
+          <div key={v.id} className="v2e-karte" data-variante={v.id}>
+            <h3>{tt(v.name)}</h3>
+            {ZEILEN.map(([titel, f]) => <div key={titel} className="v2e-vgl-zeile"><span className="v2e-leise">{tt(titel)}</span><span>{f(v)}</span></div>)}
+          </div>
+        ))}
+      </div>
+      <p className="v2e-leise">{tt("Die Verstärkung gibt es nur auf der Kopie. Für Verstärkung kennt die App keinen Preis: „nicht gemessen“, nie geschätzt. Josan bucht und teilt nie selbst ein.")}</p>
+    </section>
+  );
+}
+
+function KriseInhalt() {
+  const stand = useAppStand();
+  const L = useLeser();
+  const k = useMemo(() => kriseSicht(echteKrise(stand, { heute: heuteIso() }), L), [stand, L]);
+  const [planId, setPlanId] = useState("P0");
+  const p = k.plaene[planId];
+  return (
+    <section className="v2e" aria-label={tt("Krise · echte Woche")} data-anker="v2.krise" data-echt="">
+      <V2Stil />
+      <div className="v2e-karte v2e-neu" data-held="">
+        <NeuMarke />
+        <p className="v2e-ueber">{tt("Szenarien · echte Woche")}</p>
+        <h2>{tt(k.titel)}</h2>
+        <p className="v2e-kopie" role="note">{tt("Simulation · keine Änderungen am Einsatzplan")}</p>
+        <QuellenBand />
+      </div>
+      <div className="v2e-raster" data-zwei="">
+        <div className="v2e-karte"><h3>{tt("Was fehlt")}</h3>
+          <div className="v2e-stapel">{k.ereignisse.map((e) => <div key={e.text} className="v2e-ergebnis" data-ton={e.art === "fehlt" ? "gefahr" : "warn"}><p>{tt(e.text)}</p></div>)}</div>
+        </div>
+        <div className="v2e-karte"><h3>{tt("Was das bedeutet")}</h3>
+          {k.bedeutung.map((z) => <div key={z.was} className="v2e-vgl-zeile"><span>{tt(z.was)}</span><b>{z.wert}</b></div>)}
+        </div>
+      </div>
+      <div className="v2e-karte v2e-neu" data-anker="v2.krise.plaene">
+        <NeuMarke />
+        <div className="v2e-reihe" style={{ justifyContent: "space-between" }}><h3>{tt("Zwei Pläne")}</h3>
+          <div className="v2e-wahl" role="group" aria-label={tt("Plan")}>{Object.keys(k.plaene).map((id) => <button key={id} type="button" aria-pressed={planId === id} data-plan={id} onClick={() => setPlanId(id)}>{id}</button>)}</div>
+        </div>
+        <p className="v2e-reihe"><b>{tt(p.name)}</b><VerdiktChip v={p} /></p>
+        <div className="v2e-vgl-zeile"><span>{tt("Teams vollständig")}</span><span>{p.teams}</span></div>
+        <div className="v2e-vgl-zeile"><span>{tt("Std. möglich, wenn bestätigt")}</span><b>{p.stunden}</b></div>
+        <div className="v2e-vgl-zeile"><span>{tt("Kosten")}</span><span className="v2e-ng">{tt("nicht gemessen")}</span></div>
+        <p className="v2e-leise">{tt(p.zusatz)} · {tt(p.grund)}</p>
+        <p className="v2e-leise" data-rueckfall=""><b>{tt("Rückfall")}:</b> {tt(k.rueckfall)}</p>
+      </div>
+    </section>
+  );
+}
+
+/** LOT 7 : grande semaine → calcul par étapes avec progression (Fortschritt.jsx). */
+/** LOT 4e : sans droit plan, rien n'est calculé ni montré (pas même la bande de calcul). */
+function MitRecht({ titel, anker, children }) {
+  const L = useLeser();
+  if (L.darf.plan) return children();
+  return <section className="v2e" aria-label={tt(titel)} data-anker={anker} data-echt="" data-v2-verweigert=""><V2Stil /><div className="v2e-karte"><Verweigert L={L} /></div></section>;
+}
+
+export function EchtDossier({ zu = null } = {}) {
+  return <MitRecht titel="Zwei Baustellen, ein Mitarbeiter" anker="v2.dossier.172">{() => <MitFortschritt titel="Zwei Baustellen, ein Mitarbeiter" anker="v2.dossier.172">{() => <DossierInhalt zu={zu} />}</MitFortschritt>}</MitRecht>;
+}
+
+export function EchtVergleich() {
+  return <MitRecht titel="Vergleich" anker="v2.vergleich">{() => <MitFortschritt titel="Vergleich" anker="v2.vergleich">{() => <VergleichInhalt />}</MitFortschritt>}</MitRecht>;
+}
+
+export function EchtKrise() {
+  return <MitRecht titel="Krise" anker="v2.krise">{() => <MitFortschritt titel="Krise" anker="v2.krise">{() => <KriseInhalt />}</MitFortschritt>}</MitRecht>;
+}

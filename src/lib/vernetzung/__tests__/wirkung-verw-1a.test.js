@@ -65,7 +65,7 @@ describe("V6.verw.1a · ① clés AUS", () => {
       expect(S.anlegen).not.toHaveBeenCalled(); expect(R.aufrufe).toEqual([]);
     });
   }
-  it("la paie n'a pas de clé de branchement", () => { karte([...ALLE, wirkungSchalter("lohn")]); expect(wirkungAn("lohn")).toBe(false); });
+  it("la paie : sa propre clé de branchement (LOT 54, ordre du 18.12 « paie comprise »)", () => { karte(ALLE); expect(wirkungAn("lohn")).toBe(false); karte([...ALLE, wirkungSchalter("lohn")]); expect(wirkungAn("lohn")).toBe(true); });
 });
 
 describe("V6.verw.1a · ② gestes et plafonds", () => {

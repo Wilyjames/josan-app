@@ -12,7 +12,7 @@ import { DOMAENEN as BETRIEB } from "./gruppe-betrieb.js";
 import { DOMAENEN as RESSOURCEN } from "./gruppe-ressourcen.js";
 import { DOMAENEN as KAUFMAENNISCH } from "./gruppe-kaufmaennisch.js";
 import { DOMAENEN as ZWILLING } from "./gruppe-zwilling.js";
-import { DOMAENEN as KETTE, ketteWissenAn, istWarumRot, zielErkennen } from "./gruppe-zwilling-kette.js";   // J2 (13.12.2026) : clé josan:wissen_kette_1213
+import { DOMAENEN as KETTE, ketteWissenAn, istWarumRot, zielErkennen } from "./gruppe-zwilling-kette.js"; import { v2DomaeneDazu } from "../../../modules/v2/anschluss/assistent.js"; import { v2AssistentAn } from "../../../modules/v2/anschluss/schalter.js";   // J2 (13.12.2026) : clé josan:wissen_kette_1213
 import { ABSICHT, absichtenAus, woerter, domainScore } from "./vertrag.js";
 import { zeitAus } from "../grammatik.js";
 
@@ -22,7 +22,7 @@ export const ALLE_DOMAENEN = Object.freeze([...ZWILLING, ...BETRIEB, ...RESSOURC
 /** J2 (13.12.2026) — la chaîne de l'heure, Mein Regelkreis, « Warum ist X rot? » : actifs sous `josan:wissen_kette_1213`
  *  seulement, et placés DEVANT (à score égal, le domaine de la chaîne gagne). AUS : exactement les domaines d'hier. */
 export const KETTE_DOMAENEN = Object.freeze([...KETTE]);
-export const aktiveDomaenen = () => (ketteWissenAn() ? [...KETTE_DOMAENEN, ...ALLE_DOMAENEN] : ALLE_DOMAENEN);
+export const aktiveDomaenen = () => v2DomaeneDazu(ketteWissenAn() ? [...KETTE_DOMAENEN, ...ALLE_DOMAENEN] : ALLE_DOMAENEN, v2AssistentAn);   // V2-RACCORD LOT 5 (15.3) : AUS → même liste
 
 const HILFE = /\b(was kannst du|was weisst du|hilfe|help|aide|que sais tu|yardim|pomoc|ajutor)\b/;
 

@@ -62,10 +62,25 @@ export async function einladungMsSenden({ art, link, an, absender, env, fetchFn 
  *  supprimé (aucun compte orphelin sans profil ni rôle) ; un compte préexistant ou un doute → rien n'est supprimé.
  *  Échec Graph : JAMAIS de repli silencieux sur Supabase/Brevo — error.quelle = "ms_versand" (M3 : l'erreur doit se voir).
  *  `protokoll(code)` ne reçoit que le code Graph assaini. Le lien ne sort jamais de cette fonction. */
+// HOTFIX 18.12.2026 — le scanner de la messagerie (Outlook Safe Links) ouvrait le
+// lien Supabase /verify avant la personne et usait le jeton à usage unique : « Dieser
+// Link ist abgelaufen ». Clé AN : le lien mène à l'APP avec `token_hash` ; un GET
+// n'use rien, l'app échange le jeton au clic (src/lib/ankunft.js, AuthGate). AUS,
+// sans jeton ou sans retour autorisé : le lien d'hier, mot pour mot.
+export const EINLADUNG_TOKENHASH_SCHALTER = "auth:einladung_tokenhash_1218";
+export function einladungsLink({ tokenLink, actionLink, hashedToken, redirectTo, typ }) {
+  if (!tokenLink || !hashedToken || typeof redirectTo !== "string" || !/^https?:\/\//.test(redirectTo)) return actionLink;
+  let basis;
+  try { const u = new URL(redirectTo); basis = u.origin + u.pathname.replace(/\/+$/, ""); } catch { return actionLink; }
+  return `${basis}/?token_hash=${encodeURIComponent(String(hashedToken))}&type=${typ === "recovery" ? "recovery" : "invite"}`;
+}
+
 export async function einladungOderHeute({ admin, env, typ, art, email, redirectTo, heute, fetchFn, protokoll = () => {}, kontoVorhanden }) {
   let weg = { weg: "supabase" };
+  let tokenLink = false;   // HOTFIX 18.12 (auth:einladung_tokenhash_1218) : lien vers l'APP, jeton échangé au clic
   try {
     const { data: cfg } = await admin.from("app_config").select("value").eq("key", "read_from").maybeSingle();
+    tokenLink = !!(cfg && cfg.value && typeof cfg.value === "object" && cfg.value[EINLADUNG_TOKENHASH_SCHALTER] === "an");
     const schalter = cfg && cfg.value && typeof cfg.value === "object" ? cfg.value[EINLADUNG_SCHALTER] : undefined;
     if (schalter === "an") {
       const { data: e } = await admin.from("ln_mail_einstellungen").select("einladung_absender").eq("projekt_key", "*").maybeSingle();
@@ -85,7 +100,7 @@ export async function einladungOderHeute({ admin, env, typ, art, email, redirect
   if (error && typ === "recovery" && (error.status === 404 || /not found/i.test(String(error.message || "")))) return { data: {}, error: null, ms: true };
   const actionLink = link && link.properties && link.properties.action_link;
   if (error || !actionLink) return { data: null, error: error || { message: "generateLink ohne Link", status: 500 }, ms: true };
-  const r = await einladungMsSenden({ art, link: actionLink, an: email, absender: weg.absender, env, fetchFn });
+  const r = await einladungMsSenden({ art, link: einladungsLink({ tokenLink, actionLink, hashedToken: link.properties.hashed_token, redirectTo, typ }), an: email, absender: weg.absender, env, fetchFn });
   if (!r.ok) {
     protokoll(r.fehler);
     const neuId = typ === "invite" && vorher === false && link.user && link.user.id;

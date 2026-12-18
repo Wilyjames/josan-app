@@ -1,11 +1,14 @@
 # État de la fenêtre B (SESSION B, colonne B) — mis à jour toutes les 10 min
 
-**Mise à jour** : 18.12.2026, 14:55 UTC (fenêtre B relancée le 18.12 à 14:00 Berlin, session_016ocQJZoDkm3LW5tC9Qteu2 ; coordination session_016ocQJatBBaZirdExaWcnyL).
+**Mise à jour** : 18.12.2026, 15:40 UTC (LOT 56)
 **Branches** :
 - `reprise/ablaeufe-katalog-1217` : B1 à LOT 52 (3293bf48d9) ;
 - `reprise/b51-auto-max-1217` : LOT 51 et 51b, partie de pose-1217-i (202000 et 202100 POSÉES en prod, clé auto_max AN) ;
 - `reprise/c8-c5-machbarkeit-1217` : depuis pose-1217-j @ de7348af1b, C5 ;
 - `reprise/b53-auto-max-nachzug-1217` : depuis b51 @ 17d1cc9495 + merge du LOT 52 (3293bf48d9) + merge de pose-1217-j (de7348af1b), LOT 53 ;
+- `reprise/b54-lohn-reliee-1218` : depuis pose-1217-k @ 71cde215fe, LOT 54 ;
+- `reprise/b55-bout-en-bout-1218` : depuis pose-1217-k @ c765798394, LOT 55 ;
+- `reprise/b56-pont-1218` : depuis pose-1217-k @ 0879ecaa5a + merge du LOT 55 (46694d7ed4), LOT 56 ;
 - `reprise/plan-1217` : seulement ce fichier.
 **Mise en prod** : je n'ai aucun accès. Ce que je sais vient de la coordination : verw était déjà AN en prod ; les lots 45 et 46 sont dans pose-1217-h ; pose-1217-i contient les lots jusqu'au 49. Le reste dépend de ses poses.
 
@@ -64,16 +67,18 @@
 | 52 | 3293bf48d9 | ablaeufe-katalog | V9b ln et projekte, brouillon structuré (PRÊT, pas en prod : pose k) | — | entwurf_objekt |
 | 53 | 552e829f28 | b53-auto-max-nachzug | delta AUTO-MAX : 6 Abläufe ln/projekte au nouveau plafond ; 202000 figée (gel) ; merge pose-j ; lecteur wache1 ; T12 alt_weg | 20261217202200 | auto_max |
 | C5 | 15171199df | c8-c5-machbarkeit | formule du Erlös de la Machbarkeit : « 7,83 Std. » (2 déc., virgule) ; aucun écran ne la rend | — | hotfix:chiffres_c5_1217 |
+| 54 | 6ef9c22729 | b54-lohn-reliee | Lohn reliée : domaine lohn, 177 gestes, 35 exécuteurs sur portes existantes ; plafond 0 levé clé AN | 20261217202300 | vernetzung:wirkung_lohn_1217 |
+| 55 | 487a32765e | b55-bout-en-bout | preuve de bout en bout, 11 domaines ; objet porté par V7 ; pupitre ouvert à la paie (plafond 3) | 20261217202400 | vernetzung:wirkung_lohn_1217 |
+| 56 | 6ae446eddb | b56-pont | le pont : un Ablauf fini à la main lance ses suites (92 Abläufe, Verlauf/RPC/dépôts) | — | vernetzung:pont_1218 |
 Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md` (LOT 53 : sur b53). Toutes les clés sont AUS par défaut. Toutes les migrations sont ÉCRITES ; c'est la coordination qui les applique.
 
 ## PRÉSENT
-- **LOT 53 LIVRÉ** sur `reprise/b53-auto-max-nachzug-1217` @ 552e829f28 (= b51 + LOT 52 + pose-1217-j ; base de la pose k), rendu à la coordination.
-  - Bancs UTC ET Europe/Berlin : auto-max-pglite 6/6 ; vertretung-pglite 24/24 ; wache1 9/9 ; c24b-témoin 4/4 ; wache2 8/8 ; T12 6/6 (après ajout de hotfix:alt_weg_1217) ; autopilot-1214 33/33 ; einheitlich 3/3 ; l349 4/4 ; feld-merge 4/4 ; alt-weg-1217-pglite 5/5 ; alt-weg-1217 6/6 ; src/lib/vernetzung 46 fichiers 282/282. Build factice 139, 0 hôte.
-- **C5 LIVRÉ** sur `reprise/c8-c5-machbarkeit-1217` @ 15171199df.
-  - `src/lib/hotfixChiffresC51217.js` (clé `hotfix:chiffres_c5_1217`, AUS = texte d'avant à l'octet) ; machbarkeit.js : 2 lignes complétées, 0 ajoutée (889) ; lohn.js/woche.js ni modifiés ni ouverts ; fiche docs/schalter/hotfix-chiffres-c5-1217.md ; fichenIndex + schalterManifest régénérés ; fiche C8 (hotfix-chiffres-c-1217.md) : « C5 fait ».
-  - Écran : aucun écran ne rend cette formule (MachbarkeitPanel n'affiche que le montant) → pas de capture.
-  - Bancs (25 fichiers : c5, c-kosmetik, s7 Machbarkeit, g5, paar, verifier, Leitstand, messung, v2 kern/l0, garde-paie Planspiel, noms-3g, …) : 25/25 fichiers, 432 tests, UTC ET Europe/Berlin. Build factice 139, 0 hôte.
-  - Étape exacte : « B C5 PRÊT » envoyé à la coordination ; attendre son lot suivant.
+- LOT 55 : reçu par la coordination (46694d7ed4), entre dans la pose k avec 202400 après 202300.
+- **LOT 56 « le pont » PRÊT** sur `reprise/b56-pont-1218` (pose-1217-k 0879ecaa5a + LOT 55).
+  - Registre `pont.gen.js` (92 Abläufe : Verlauf 35, RPC 28, dépôts 24 ; exclusif, jamais la paie) ; pontHoerer.js + pont.js (clé AN seulement) ; ajouts en bout de ligne dans verlauf.js, ausfuehren.js, leser.js.
+  - Bancs UTC ET Berlin : 116 fichiers, 1177 tests verts chacun. Build factice 140, 0 hôte. Paie 896 fichiers identiques. Aucune migration.
+  - Reste : 232 Abläufe (KV seul ou écrivain partagé) → un lot par domaine ; fins de catalogue qui sont des pas de retour (D1).
+  - Étape exacte : « B LOT 56 PRÊT » envoyé ; attendre le lot suivant.
 
 ## FUTUR (dans l'ordre)
 1. Lot suivant demandé à la coordination.
