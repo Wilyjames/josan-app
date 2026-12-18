@@ -20,8 +20,8 @@ import { mzModell, kopieVerdikte, KOPIE_JETZT } from "./modell.js";
 
 export const MZ_CSS = `
 .v2mz-kopf{display:flex;flex-direction:column;gap:.25rem}
-.v2mz-satz{font-size:var(--fs-2xl,var(--fs-xl));font-weight:750;letter-spacing:-.02em;line-height:1.15}
-.v2mz-satz[data-ton=ungemessen]{color:var(--tx-muted)}
+.v2e .v2mz-satz{font-size:var(--fs-2xl,var(--fs-xl));font-weight:750;letter-spacing:-.02em;line-height:1.15}
+.v2e .v2mz-satz[data-ton=ungemessen]{color:var(--tx-muted)}
 .v2mz-rolle{display:flex;flex-wrap:wrap;gap:.375rem;align-items:center;font-size:var(--fs-sm);color:var(--tx-muted)}
 .v2mz-rolle b{color:var(--tinte)}
 .v2mz-abschnitt{display:flex;flex-direction:column;gap:.5rem;padding-top:.75rem;border-top:1px solid var(--linie-weich)}
@@ -70,7 +70,7 @@ function Aufgabe({ a }) {
       </div>
       <button type="button" className="v2e-knopf" data-haupt="" data-geste="v2-mz-fall" aria-expanded={auf} onClick={() => setAuf(!auf)}>{tt(auf ? "Fall schließen" : a.verb)}</button>
       {auf ? (
-        <VerdiktBlock v={v} titel={`${tt("Fall")} ${a.kurz} · ${tt("Baustelle")} ${a.baustelle}`}>
+        <VerdiktBlock v={v} titel={`${tt("Fall")} · ${tt("Baustelle")} ${a.baustelle}`}>
           {a.verborgen ? <p className="v2e-leise" data-v2mz="verborgen">{a.verborgen} {tt(a.verborgen === 1 ? "weiterer Grund nur für die Einsatzleitung sichtbar." : "weitere Gründe nur für die Einsatzleitung sichtbar.")}</p> : null}
           <p className="v2e-leise">{tt("Dieselbe Kennung wie in Lage und Wochenplan. Nichts wird gespeichert, niemand wird benachrichtigt.")}</p>
         </VerdiktBlock>
