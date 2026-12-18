@@ -46,3 +46,12 @@ Rien n'est écrit ni envoyé. Paie : rien lu. Aucune migration.
   `zeitraumStart={kachelRueckZeitraum() || undefined}` côté hôte ; période lue au curseur `.zqz[data-versatz]`).
 - Banc : `src/modules/v2/ansicht/warum/__tests__/warum-kachel-1218.test.jsx` (AUS = même porte ; aller, retour, focus ;
   rendu du Leitstand identique AUS / AN au repos).
+
+## Lot C · D (18.12, concept 16.8, E1-398) — « Seit der Simulation » : ce qui a changé, ce qui reste valable
+- `anschluss/seitSimulation.js` (pur) : entre l'état de l'app au premier affichage (le point de la simulation) et l'état de
+  maintenant, `aenderungenErkennen` / `invalidierung` (neuberechnen.js, tableau 16.8) sur les deux lectures `lauf` : les lignes
+  16.8 touchées (en nombres), les engagements à recalculer, restés valables, disparus ; gestes suspendus si un droit change.
+- `anschluss/SeitSimulation.jsx` : le bandeau des vues réelles Vergleich et Krise (EchtAnsicht.jsx, lignes complétées) ;
+  « Neuen Stand übernehmen » fait du nouvel état le point de départ. Aucun nom, lieu ni id ; sans droit Plan : rien.
+  Lecteur et sortie inscrits dans `sicht.js` (LAUF_LESER, AUSGAENGE). AUS : null.
+- Banc : `src/modules/v2/anschluss/__tests__/seit-simulation-1218.test.jsx`.
