@@ -7,6 +7,7 @@ import InnenAnsicht, { INNEN_ANSICHT_SCHALTER, wertText, kwText, datumText, ziel
 import { innenCss, JETONS } from "../stil.js";
 import { regelUi, regelPaie } from "../../../../__tests__/planspiel-1215-garde/_regeln.js";
 import { DOMAENEN, PFADE } from "./_daten.js";
+import { DEMO, DEMO_PFADE } from "./_demo.js";
 
 const html = (innen, p = {}) => renderToStaticMarkup(h(InnenAnsicht, { innen, ...p }));
 
@@ -38,9 +39,20 @@ describe("Vue d'un intérieur", () => {
       for (const p of PFADE[d]) expect(s).toContain(p.titel);
       for (const o of r.objekte.slice(0, 5)) expect(s).toContain(o.titel.replace(/&/g, "&amp;"));
       for (const a of r.ablaeufe.slice(0, 3)) expect(s).toContain(a.ablaufId ? (a.name || a.ablaufId).replace(/&/g, "&amp;") : "");
-      for (const g of r.gesten) if (g.link) expect(s).toContain(`href="${g.link.replace(/&/g, "&amp;")}"`);
+      for (const g of r.gesten) if (typeof g.link === "string" && g.link.startsWith("/")) expect(s).toContain(`href="${g.link.replace(/&/g, "&amp;")}"`);
+      expect(s).not.toMatch(/href="(?!\/)/);
       for (const n of r.nichtGelesen) expect(s).toContain(n.text.replace(/&/g, "&amp;"));
       expect(s).not.toMatch(/<select|<form|method=|undefined|NaN|\[object/);
+    });
+  }
+  for (const d of Object.keys(DEMO)) {
+    it(`démo ${d} : la vue dessine l'intérieur sans trou ni fuite`, () => {
+      const r = DEMO[d]();
+      expect(r.verweigert, d).toBeFalsy();
+      const s = html(r, { pfad: DEMO_PFADE[d], onZiel: () => {}, onZurueck: () => {} });
+      expect(s).toContain("KW 51 · 2026");
+      expect(s).not.toMatch(/<select|<form|undefined|NaN|\[object|Infinity/);
+      for (const v of ["4444.44", "4.444,44", "33,33", "222,22", "Krankheit", "Familienfeier", "Auto kaputt", "Schnitt Hand", "fs_anna.pdf", "Geheim GmbH"]) expect(s, `${d} : ${v}`).not.toContain(v);
     });
   }
   it("noms : seulement par innen.namen ; un Mitarbeiter ne voit que « Du »", () => {

@@ -32,8 +32,12 @@ const ART_TEXT = Object.freeze({
   anfrage: "Anfrage", beleg: "Beleg", rueckzahlung: "Rückzahlung", papierkorb: "Papierkorb", zuordnung: "Zuordnung",
   versicherung: "Versicherung", kfzkosten: "Kfz-Kosten", dokument: "Fahrzeugpostfach", protokoll: "Protokoll",
   fahrzeuganfrage: "Fahrzeug-Anfrage", panne: "Panne", unfall: "Unfall", wartung: "Wartung", tuev: "TÜV",
-  objekt: "Objekte", psaartikel: "PSA-Artikel", psabestellung: "PSA-Bestellung", nichterhalten: "Nicht erhalten", verbrauch: "Verbrauch",
-  signal: "Signal", meldung: "Meldung", element: "Element", haus: "Element", quartier: "Quartier",
+  objekt: "Objekte", psaartikel: "PSA-Artikel", ausgabe: "Ausgabe", verlust: "Verlust", belegung: "Belegung",
+  fahrgemeinschaft: "Fahrgemeinschaft", problem: "Problem", vorschlag: "Vorschlag", antrag: "Antrag", ln: "Leistungsnachweis",
+  tagesbericht: "Tagesbericht", nachtrag: "Nachtrag", projekt: "Projekt", audit: "Auditmappe", einweisung: "Einweisung",
+  nichtkonformitaet: "Nichtkonformität", schulung: "Schulung", unfall: "Arbeitsunfall", eintritt: "Eintritt", faden: "Faden",
+  signaltyp: "Signaltyp", psabestellung: "PSA-Bestellung", nichterhalten: "Nicht erhalten", verbrauch: "Verbrauch",
+  signal: "Signal", meldung: "Meldung", element: "Element", haus: "Unterkunft", quartier: "Quartier",
 });
 const WERT_TEXT = Object.freeze({
   typ: "Typ", tuevBis: "TÜV bis", tuev: "TÜV", fahrer: "Fahrer", adac: "ADAC", adacBis: "ADAC bis", fahrten: "Fahrten",
@@ -44,6 +48,11 @@ const WERT_TEXT = Object.freeze({
   betragVorschlag: "Vorschlag", betragFreigegeben: "Freigegeben", schichtTag: "Schicht", beleg: "Beleg", rueckzahlung: "Rückzahlung",
   satz: "Satz", kurz: "Kurz", oeffnen: "Öffnen", link: "Link", lampe: "Lampe", liveZustand: "Live", einheitNr: "Inventar-Nr.",
   einheit: "Einheit", kanal: "Kanal", kategorie: "Kategorie", frist: "Frist", prioritaet: "Priorität", zustand: "Zustand",
+  tag: "Tag", leistungszeitraum: "Leistungszeitraum", belegt: "belegt", plaetze: "Plätze", belegtInKw: "belegt in der KW",
+  mitfahrer: "Mitfahrer", erstellt: "erstellt", soll: "Soll", erfasst: "erfasst", offenInKw: "offen in der KW", nr: "Nr.", pnr: "Projekt-Nr.",
+  schichtenInKw: "Schichten in der KW", nachtraegeOffen: "Nachträge offen", schwere: "Schwere", fristUeberschritten: "Frist überschritten",
+  betrifft: "betrifft", faelligAm: "fällig am", pflicht: "Pflicht", ablaufAm: "läuft ab am", am: "am", nachrichtenInKw: "Nachrichten in der KW",
+  dringend: "dringend", aufgabenOffen: "Aufgaben offen", umfragen: "Umfragen", wann: "wann", stufen: "Stufen", familie: "Familie",
 });
 const GELD = /^(betrag\w*|beitrag|netto|brutto|eingegangen|offen|summe|erloes|kosten)$/i;
 const ZUSTAND_TON = [
@@ -309,7 +318,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
                 <li key={g.gesteId} className="pi-zeile">
                   <span className="pi-t">{g.titel || g.gesteId}</span>
                   {Array.isArray(g.fuer) && g.fuer.length > 0 && <span className="pi-k">für {zahlText(g.fuer.length)}</span>}
-                  {g.link ? <a className="pi-knopf" href={g.link}>Öffnen <span aria-hidden="true">→</span></a> : <span className="pi-k">kein Link</span>}
+                  {typeof g.link === "string" && g.link.startsWith("/") ? <a className="pi-knopf" href={g.link}>Öffnen <span aria-hidden="true">→</span></a> : <span className="pi-k">kein Link</span>}
                 </li>
               ))}</ul>
             ) : null} />

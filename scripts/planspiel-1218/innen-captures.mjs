@@ -10,7 +10,9 @@ const [htmlDir, capDir] = process.argv.slice(2);
 fs.mkdirSync(htmlDir, { recursive: true }); fs.mkdirSync(capDir, { recursive: true });
 const vite = await createServer({ configFile: false, logLevel: "error", appType: "custom", server: { middlewareMode: true, hmr: false }, esbuild: { jsx: "automatic" } });
 const B = "/src/modules/planspiel1215/lesen/innen/ansicht/";
-const { DOMAENEN, PFADE } = await vite.ssrLoadModule(B + "__tests__/_daten.js");
+const { DOMAENEN: D4, PFADE: P4 } = await vite.ssrLoadModule(B + "__tests__/_daten.js");
+const { DEMO, DEMO_PFADE } = await vite.ssrLoadModule(B + "__tests__/_demo.js");   // LOT 10 : les 11 autres intérieurs (démo)
+const DOMAENEN = { ...D4, ...DEMO }, PFADE = { ...P4, ...DEMO_PFADE };
 const { default: InnenAnsicht } = await vite.ssrLoadModule(B + "InnenAnsicht.jsx");
 const { createElement: h } = await import("react");
 const { renderToStaticMarkup } = await import("react-dom/server");
