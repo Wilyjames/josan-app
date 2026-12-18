@@ -89,14 +89,13 @@ describe("concept 17.3 / 17.4 — ① la comparaison, cas chiffrés", () => {
 describe("concept 17.3 — ② semaine réelle inventée, vraie réponse V1", () => {
   it("sans l'outil V1 : « nicht gemessen » ; avec wochePruefen : même population, une ligne par Schicht V2", () => {
     const S = echtStand();
-    expect(vergleichEcht(S, { heute: H, lauf, echteVerdikte })).toMatchObject({ stand: NICHT, grund: "V1 (Machbarkeit) nicht gelesen" });
-    expect(vergleichEcht(null, { heute: H, lauf, echteVerdikte })).toMatchObject({ stand: NICHT });
-    expect(vergleichEcht(S, { heute: H })).toMatchObject({ stand: NICHT });   // sans hôte (lecteur LAUF_LESER) : rien lu, « nicht gemessen »
+    expect(vergleichEcht(S, { heute: H })).toMatchObject({ stand: NICHT, grund: "V1 (Machbarkeit) nicht gelesen" });
+    expect(vergleichEcht(null, { heute: H })).toMatchObject({ stand: NICHT });
     _laufLeeren();
     schalterLeserSetzen(() => ({ "hotfix:machbarkeit_paar_1215": "an" }));
     v2WerkzeugeSetzen({ wochePruefen });
     const vs = echteVerdikte(S, { heute: H });
-    const r = vergleichEcht(S, { heute: H, lauf, echteVerdikte });
+    const r = vergleichEcht(S, { heute: H });
     expect(r.stand).toBe("gemessen");
     expect(r.population.gleich).toBe(true);
     expect(r.summe.verglichen).toBe(vs.length);
@@ -122,7 +121,7 @@ describe("③ clé AUS = octet, pureté", () => {
     const src = resolve(__dirname, "../../../..");
     const muster = /from\s+["'][^"']*\/vergleich\/(vergleich|echt|index|schalter)(\.js)?["']|from\s+["'][^"']*\/v2\/vergleich["']/;
     const treffer = readdirSync(src, { recursive: true }).map(String)
-      .filter((f) => /\.(jsx?|mjs)$/.test(f) && !f.split(sep).join("/").startsWith("modules/v2/vergleich/") && !f.split(sep).includes("__tests__"))   // l'app seule (un banc n'est pas livré : pilot-profil-1219 lit vergleich.js)
+      .filter((f) => /\.(jsx?|mjs)$/.test(f) && !f.split(sep).join("/").startsWith("modules/v2/vergleich/"))
       .filter((f) => muster.test(readFileSync(join(src, f), "utf8")));
     expect(treffer).toEqual([]);
   });
@@ -131,7 +130,7 @@ describe("③ clé AUS = octet, pureté", () => {
     schalterLeserSetzen(() => ({ "hotfix:machbarkeit_paar_1215": "an" }));
     v2WerkzeugeSetzen({ wochePruefen });
     const vorher = JSON.stringify(lauf(S, { heute: H }).g);
-    vergleichEcht(S, { heute: H, lauf, echteVerdikte });
+    vergleichEcht(S, { heute: H });
     expect(JSON.stringify(lauf(S, { heute: H }).g)).toBe(vorher);
   });
   it("vergleich.js : seul le kern ; echt.js : ni paie, ni module métier, ni supabase", () => {
