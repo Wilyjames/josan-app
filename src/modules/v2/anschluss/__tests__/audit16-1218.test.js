@@ -44,6 +44,13 @@ describe("AUDIT-16 · clé", () => {
 });
 
 describe("AUDIT-16 · B1 contrats 16.3", () => {
+  it("les champs ajoutés sont ceux du concept 16.3 (l. 1231-1238), écrits ici à la main, pas relus du module", () => {
+    expect(FELDER_16_3).toEqual({
+      fakt: ["qualitaet", "sichtbarkeit"], relation: ["multiplizitaet", "beleg"], engagement: ["projekt", "posten", "frist"],
+      slot: ["nachlauf"], szenario: ["annahmen", "eltern"], resultat: ["bedingungen", "kostenJePosten", "reserven", "unsicherheiten"],
+      operation: ["antwort", "wiederaufnahme"], messung: ["fehlend", "konkurrierend", "wirtschaftReferenz"],
+    });
+  });
   it("AUS : exactement le résultat de la fonction d'origine, pour chaque ensemble, complet ou vide", () => {
     for (const art of Object.keys(FELDER_16_3)) {
       const orig = { fakt: Z.pruefeFakt, relation: Z.pruefeRelation, engagement: Z.pruefeEngagement, slot: Z.pruefeSlot,
