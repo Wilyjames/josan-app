@@ -116,8 +116,8 @@ export default function PlanungsPanel({
   const [ersatz, setErsatz] = useState({ tag: null, zeilen: {} });
   // Lot H : la phrase tapée, et ce que la maison en a lu.
   // §9 : une phrase déposée par le Josan-Assistent est retirée UNE fois, ici.
-  const [post, setPost] = useState(() => satzAbholen());
-  const [postWeg, setPostWeg] = useState(false);
+  const [post] = useState(() => satzAbholen());
+  const [postWeg, setPostWeg] = useState(false); const [postNeu, setPostNeu] = useState(null);   // fix:planungspanel_1218 ③ : la phrase lue panneau déjà monté (AUS : toujours null)
   const [satz, setSatz] = useState(post);
   // Lot I (Wortlaut 343) : au téléphone, le contenu du panneau vit dans un
   // TIROIR qui monte du bas. L'entrée (le titre, les comptes, « Woche
@@ -206,7 +206,7 @@ export default function PlanungsPanel({
     return satzHoeren(() => {
       const t = satzAbholen();
       if (!t) return;
-      setPost(t); setSatz(t); setGelesen(null); setPostWeg(false); setTiroir(true);
+      setPostNeu(t); setSatz(t); setGelesen(null); setPostWeg(false); setTiroir(true);
     });
   }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   // Les jours qui ont un poste ouvert : « Tag vorschlagen » ne s'offre que là.
@@ -282,7 +282,7 @@ export default function PlanungsPanel({
   // ---- lot H : un Kasten depuis une phrase ----
   const satzLesen = () => setGelesen({ tag: wochenTag, r: planSatz(satz, { week }) });
   const satzR = gelesen ? (gelesen.tag === wochenTag ? gelesen.r : null)
-    : (post && !postWeg && week ? planSatz(post, { week }) : null);
+    : ((postNeu != null ? postNeu : post) && !postWeg && week ? planSatz(postNeu != null ? postNeu : post, { week }) : null);
   // La phrase venue de l'assistant se lit dès que le plan est là, et le
   // panneau s'ouvre sur elle : le brouillon se montre, rien ne s'écrit.
 
