@@ -124,6 +124,7 @@ await page.addInitScript(() => {
 });
 const cdp = await ctx.newCDPSession(page);
 await cdp.send("Network.enable");
+if (flag("stapel")) { await cdp.send("Debugger.enable"); await cdp.send("Debugger.setAsyncCallStackDepth", { maxDepth: 32 }); }   // VITESSE 3 : piles asynchrones (qui a lancé la lecture)
 await cdp.send("Network.setCacheDisabled", { cacheDisabled: false });
 if (NETZ === "fast3g") await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 562.5, downloadThroughput: (1474.56 * 1024) / 8, uploadThroughput: (675 * 1024) / 8 });
 if (CPU > 1) await cdp.send("Emulation.setCPUThrottlingRate", { rate: CPU });
@@ -131,7 +132,7 @@ if (CPU > 1) await cdp.send("Emulation.setCPUThrottlingRate", { rate: CPU });
 // journal réseau (horloge du banc, ms)
 const T = () => performance.now();
 const netz = new Map();   // requestId → { url, s, e, b, typ }
-const stapel = (ini) => { const f = []; if (ini && ini.url && !(ini.stack && ini.stack.callFrames && ini.stack.callFrames.length)) f.push("@" + String(ini.url).split("/").pop() + ":" + ini.lineNumber + ":" + ini.columnNumber); for (let st = ini && ini.stack; st && f.length < 8; st = st.parent) for (const c of st.callFrames || []) { if (f.length >= 8) break; f.push((c.functionName || "?") + "@" + String(c.url).split("/").pop() + ":" + c.lineNumber + ":" + c.columnNumber); } return f; };   // VITESSE 3 : qui demande
+const stapel = (ini) => { const f = []; if (ini && ini.url && !(ini.stack && ini.stack.callFrames && ini.stack.callFrames.length)) f.push("@" + String(ini.url).split("/").pop() + ":" + ini.lineNumber + ":" + ini.columnNumber); for (let st = ini && ini.stack; st && f.length < 30; st = st.parent) for (const c of st.callFrames || []) { if (f.length >= 30) break; f.push((c.functionName || "?") + "@" + String(c.url).split("/").pop() + ":" + c.lineNumber + ":" + c.columnNumber); } return f; };   // VITESSE 3 : qui demande
 cdp.on("Network.requestWillBeSent", (e) => { if (!netz.has(e.requestId)) netz.set(e.requestId, { url: e.request.url, s: T(), e: -1, b: 0, typ: e.type, m: e.request.method, body: (e.request.postData || "").slice(0, 160), init: e.initiator && e.initiator.type, stk: stapel(e.initiator) }); });
 cdp.on("Network.loadingFinished", (e) => { const x = netz.get(e.requestId); if (x) { x.e = T(); x.b = e.encodedDataLength; } });
 cdp.on("Network.loadingFailed", (e) => { const x = netz.get(e.requestId); if (x) { x.e = T(); x.fehl = true; } });
