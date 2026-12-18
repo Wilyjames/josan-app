@@ -23,6 +23,7 @@ vi.mock("../../../../data/backendFlag.js", async (orig) => {
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { problemGemeldetQuelle } from "../../../zwillingRegler/q2/chatProblem.js";
 import { _bruckeZuruecksetzen } from "../../../zwillingZustand/assistenten.js";
+import { _einmalZuruecksetzen } from "../einmal.js";   // C2-RELECTURE : la porte « une fois » vit dans v2/kanal/einmal.js (sans la paie)
 import {
   CHAT_EREIGNIS_SCHALTER, CHAT_EREIGNIS_ART, CHAT_EREIGNIS_TITEL, chatEreignisAn, chatEreignisse, baustelleRef,
   chatEreignisMelden, useChatEreignisse, _chatEreignisRpcFuerBank,
@@ -39,7 +40,7 @@ const probleme = (liste) => liste.map((p, i) => ({
   grund: p.ohne ? "Problem gemeldet · ohne Schicht" : `Problem gemeldet · ${p.baustelle ?? BS}`,
 }));
 
-beforeEach(() => { KARTE.an = new Set(); schalterLeserSetzen(() => Object.fromEntries([...KARTE.an].map((k) => [k, "an"]))); _bruckeZuruecksetzen(); });
+beforeEach(() => { KARTE.an = new Set(); schalterLeserSetzen(() => Object.fromEntries([...KARTE.an].map((k) => [k, "an"]))); _bruckeZuruecksetzen(); _einmalZuruecksetzen(); });
 afterEach(() => { schalterLeserSetzen(null); _chatEreignisRpcFuerBank(null); });
 
 describe("concept 12.1 / 12.2 · ① ② le message devient un fait, jamais son texte", () => {
