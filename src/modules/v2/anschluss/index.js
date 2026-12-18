@@ -12,3 +12,4 @@ export * from "./assistent.js";
 export * from "./zusatz.js";
 export * from "./juges/index.js";
 export * from "./lage.js";
+export * from "./rechnen.js";
