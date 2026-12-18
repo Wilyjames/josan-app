@@ -1,11 +1,12 @@
 # État de la fenêtre B (SESSION B, colonne B) — mis à jour toutes les 10 min
 
-**Mise à jour** : 18.12.2026, 14:55 UTC (fenêtre B relancée le 18.12 à 14:00 Berlin, session_016ocQJZoDkm3LW5tC9Qteu2 ; coordination session_016ocQJatBBaZirdExaWcnyL).
+**Mise à jour** : 18.12.2026, 16:50 UTC (fenêtre B relancée le 18.12 à 14:00 Berlin, session_016ocQJZoDkm3LW5tC9Qteu2 ; coordination session_016ocQJatBBaZirdExaWcnyL).
 **Branches** :
 - `reprise/ablaeufe-katalog-1217` : B1 à LOT 52 (3293bf48d9) ;
 - `reprise/b51-auto-max-1217` : LOT 51 et 51b, partie de pose-1217-i (202000 et 202100 POSÉES en prod, clé auto_max AN) ;
 - `reprise/c8-c5-machbarkeit-1217` : depuis pose-1217-j @ de7348af1b, C5 ;
 - `reprise/b53-auto-max-nachzug-1217` : depuis b51 @ 17d1cc9495 + merge du LOT 52 (3293bf48d9) + merge de pose-1217-j (de7348af1b), LOT 53 ;
+- `reprise/b54-lohn-reliee-1218` : depuis pose-1217-k @ 71cde215fe, LOT 54 ;
 - `reprise/plan-1217` : seulement ce fichier.
 **Mise en prod** : je n'ai aucun accès. Ce que je sais vient de la coordination : verw était déjà AN en prod ; les lots 45 et 46 sont dans pose-1217-h ; pose-1217-i contient les lots jusqu'au 49. Le reste dépend de ses poses.
 
@@ -64,16 +65,17 @@
 | 52 | 3293bf48d9 | ablaeufe-katalog | V9b ln et projekte, brouillon structuré (PRÊT, pas en prod : pose k) | — | entwurf_objekt |
 | 53 | 552e829f28 | b53-auto-max-nachzug | delta AUTO-MAX : 6 Abläufe ln/projekte au nouveau plafond ; 202000 figée (gel) ; merge pose-j ; lecteur wache1 ; T12 alt_weg | 20261217202200 | auto_max |
 | C5 | 15171199df | c8-c5-machbarkeit | formule du Erlös de la Machbarkeit : « 7,83 Std. » (2 déc., virgule) ; aucun écran ne la rend | — | hotfix:chiffres_c5_1217 |
+| 54 | 6ef9c22729 | b54-lohn-reliee | Lohn reliée : domaine lohn, 177 gestes, 35 exécuteurs sur portes existantes ; plafond 0 levé clé AN | 20261217202300 | vernetzung:wirkung_lohn_1217 |
 Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md` (LOT 53 : sur b53). Toutes les clés sont AUS par défaut. Toutes les migrations sont ÉCRITES ; c'est la coordination qui les applique.
 
 ## PRÉSENT
-- **LOT 53 LIVRÉ** sur `reprise/b53-auto-max-nachzug-1217` @ 552e829f28 (= b51 + LOT 52 + pose-1217-j ; base de la pose k), rendu à la coordination.
-  - Bancs UTC ET Europe/Berlin : auto-max-pglite 6/6 ; vertretung-pglite 24/24 ; wache1 9/9 ; c24b-témoin 4/4 ; wache2 8/8 ; T12 6/6 (après ajout de hotfix:alt_weg_1217) ; autopilot-1214 33/33 ; einheitlich 3/3 ; l349 4/4 ; feld-merge 4/4 ; alt-weg-1217-pglite 5/5 ; alt-weg-1217 6/6 ; src/lib/vernetzung 46 fichiers 282/282. Build factice 139, 0 hôte.
-- **C5 LIVRÉ** sur `reprise/c8-c5-machbarkeit-1217` @ 15171199df.
-  - `src/lib/hotfixChiffresC51217.js` (clé `hotfix:chiffres_c5_1217`, AUS = texte d'avant à l'octet) ; machbarkeit.js : 2 lignes complétées, 0 ajoutée (889) ; lohn.js/woche.js ni modifiés ni ouverts ; fiche docs/schalter/hotfix-chiffres-c5-1217.md ; fichenIndex + schalterManifest régénérés ; fiche C8 (hotfix-chiffres-c-1217.md) : « C5 fait ».
-  - Écran : aucun écran ne rend cette formule (MachbarkeitPanel n'affiche que le montant) → pas de capture.
-  - Bancs (25 fichiers : c5, c-kosmetik, s7 Machbarkeit, g5, paar, verifier, Leitstand, messung, v2 kern/l0, garde-paie Planspiel, noms-3g, …) : 25/25 fichiers, 432 tests, UTC ET Europe/Berlin. Build factice 139, 0 hôte.
-  - Étape exacte : « B C5 PRÊT » envoyé à la coordination ; attendre son lot suivant.
+- LOT 53 et C5 : fusionnés dans pose-1217-k (71cde215fe) par la coordination.
+- **LOT 54 « Lohn reliée » PRÊT** sur `reprise/b54-lohn-reliee-1218` (depuis pose-1217-k 71cde215fe).
+  - `src/lib/vernetzung/wirkung/lohn.js` (72 Abläufe, 177 gestes, un par pas) + `lohnReprise.js` (35 exécuteurs, portes existantes, import dynamique) ; plafonds : 3 nach Ja ×34 (argent/envoi), 4 ×1 (lecture : Sperren prüfen), 2 ×86 (objet de l'écran), 1 ×56 (calcul du Lohnmotor, miroirs serveur, écran, gestes du MA/EL).
+  - lauf.js (+ lohn, lohnWirkung), stufe.js (plafond 0 levé clé AN), ereignis.js (suite de paie part clé AN). Migration 20261217202300_vernetzung_lohn (+ inverse exact) : wirkung_an + lohn ; vernetzung_stufe sans plafond 0 clé AN ; aucune donnée, aucun niveau changé (pas de delta : --deckel ajoute les 71 Abläufe de paie marqués paie, 202000/202100/202200 inchangées).
+  - Bancs UTC ET Berlin, 60 fichiers (src/lib/vernetzung tous dont wirkung-lohn 10/10 et wirkung-lohn-pglite 3/3, vertretung-pglite 24/24, garde-paie 4/4, t34-keine-lohndaten 3/3, sim5-x04 17/17, auto-max 6/6, T12 6/6, wache1 9/9, wache2 8/8, autopilot-1214 33/33, v2 ×3) : Berlin 60/60 (432 tests) ; UTC 59/60 puis wirkung-verw-1a corrigé (assertion « la paie n'a pas de clé » remplacée par la règle du 18.12) et revérifié 15/15.
+  - Paie : 439 fichiers (lohn*, lohnsaetze*, src/lib/lohn*, src/modules/lohn/**, woche.js, vertretungQuelle.js, lohnPruefung.js, AbwesenheitenView.jsx) identiques à l'octet à pose-1217-k. Build factice 139 (≤ 400), 0 hôte.
+  - Étape exacte : « B LOT 54 PRÊT » envoyé ; attendre le lot suivant.
 
 ## FUTUR (dans l'ordre)
 1. Lot suivant demandé à la coordination.

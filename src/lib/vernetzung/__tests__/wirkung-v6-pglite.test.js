@@ -36,7 +36,7 @@ const anlegen = (ablauf, stufe, schluessel) => als("select public.zwilling_auftr
 const wirkung = async (d) => (await q("select public.vernetzung_wirkung_an($1) a", [d]))[0].a;
 
 beforeAll(async () => {
-  db = await weltAufbauen();
+  db = await weltAufbauen({ ohne: ["20261217202300_vernetzung_lohn.sql"] });   // LOT 54 : 202300 redéfinit vernetzung_wirkung_an (+ lohn) ; ce banc garde le corps de V6, son propre banc : wirkung-lohn-pglite
   await schalter("zwilling:regler_1213", "an");
   await q("insert into public.zwilling_selbststaendigkeit (bereich, stufe, version, grund) values ('konformitaet', 4, 900, 'banc V6')");
 }, 1_800_000);
