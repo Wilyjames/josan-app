@@ -32,3 +32,9 @@ Clé : concept:v2_ecran_terrain_1217 (AUS = octet) · code : src/modules/v2/ansi
   (v2/anschluss/juges, sans paie, jamais le motif). Anträge = `antraegeH` déjà lus par Heute (A2-ma-15), passés au relais sur la
   MÊME ligne `held` de MaHeute.jsx (0 ligne ajoutée). Non lus (null) ou « nicht gelesen » → rien retiré. woche.js ni lu ni importé ici.
 - Conflit fichenIndex.json à la fusion : theirs + régénéré par script.
+- Banc ecrans-echt-1218 (V2-RACCORD) exige Leitstand.jsx À L'OCTET : Leitstand.jsx rendu à la base ; les cartes de la Lage passent
+  par V2LageKopf.jsx (ligne `return <Inhalt …/>` + ligne d'import complétées, 0 ligne ajoutée) — elles suivent aussi la clé de la Lage.
+  ⚠ pose k : le LOT 1 (4d78445f03) modifiait Leitstand.jsx → rouge ecrans-echt-1218 si fusionné avec LOT 4b ; LE LOT 2 LE REMPLACE.
+- **LOT 2 PRÊT** — tests UTC ET Berlin (contrôle grep vide) : terrain-1218 23/23 · terrain chromium 4/4 · juges-ohne-lohn · ecrans-echt-1218 21/21 ·
+  ecrans-echt-1218-chromium 4/4 · lot5-signale-assistent · ecrans-172 24/24 + chromium 4/4 · design.klassen 7/7 · k2 14/14 · dein-stand 13/13 ·
+  heute-ordre 2/2 · gespraech-termin-2 17/17 · mq2-heute-lage 3/3 · heute-aufgaben-palette 7/7. Build 139 assets, 0 hôte. Générés : rien à régénérer.
