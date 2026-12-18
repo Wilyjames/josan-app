@@ -7097,7 +7097,7 @@
     [
      1,
      21,
-     "Porte du module chargée à la demande par la coque : exporte MeinTagesbericht, TagesberichteTeam, MeinZwilling (enveloppé par mitPlanspiel et mitGemeinsamerListe, clés concept:planspiel_1215 / zwilling:concept_reste_1213) et schalter.js (tagesbericht:modul). Aucune écriture."
+     "Porte du module chargée à la demande par la coque : exporte MeinTagesbericht, TagesberichteTeam, MeinZwilling (enveloppé par mitPlanspiel, mitGemeinsamerListe et mitV2Mz — clés concept:planspiel_1215 / zwilling:concept_reste_1213 / concept:v2_ecran_mz_1217 ; mitV2Mz reçoit la LECTURE tagesberichtRepository.meinZwillingLesen et la liste gemeinsam lue dans zwillingZustand) et schalter.js (tagesbericht:modul). Aucune écriture."
     ]
    ]
   },
