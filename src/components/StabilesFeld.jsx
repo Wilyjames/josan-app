@@ -52,7 +52,7 @@
 import { useEffect, useRef, useState } from "react";
 import { uebernehmen } from "../lib/feldEcho.js";
 import { tt } from "../i18n.js";
-import { spaeter } from "../lib/sucheSpaet.js";
+import { spaeter } from "../lib/sucheSpaet.js"; import { useLetzterAtem } from "./stabilesFeldAtem.js";   // R7-FIX (C) 18.12 : fix:wochenplan_gleichzeitig_1218
 
 // FAUTE StabilesFeld (A.l-revue-b, sœur de PR-dispo-c-13 ; Wortlaut l. 5569-5572 ② : la collision « se voit »).
 // La règle S01 reste : à la sortie du champ, la vérité est celle du magasin. Mais quand le magasin a reçu PENDANT
@@ -81,6 +81,7 @@ export default function StabilesFeld({ value, onChange, onFocus, onBlur, mehrzei
   const [nachBlur, setNachBlur] = useState(0);   // spaetMs : la sortie du champ vient d’envoyer la valeur — la vérité du magasin se lit au rendu suivant
   useEffect(() => { melden.current = onChange; }, [onChange]);
   useEffect(() => () => { if (spaet.current) spaet.current.jetzt(); }, []);   // démontage (Zuklappen pendant la frappe) : l’envoi en attente part
+  useLetzterAtem(spaet, spaetMs);   // R7-FIX (C) : onglet fermé / caché pendant l’attente → l’envoi part AVANT le dernier souffle d’App (clé AUS : rien)
   const spaeterMelden = (v) => {
     if (!spaet.current) spaet.current = spaeter((w) => { if (melden.current) melden.current({ target: { value: w }, currentTarget: { value: w } }); }, spaetMs);
     spaet.current(v);

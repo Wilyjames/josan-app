@@ -1,0 +1,25 @@
+# Interrupteur `fix:wochenplan_gleichzeitig_1218` — deux onglets, même Kasten : rien ne se perd sans un mot (18.12.2026, R7-FIX)
+
+Lieu : `public.app_config`, ligne `key = 'read_from'`, entrée `"fix:wochenplan_gleichzeitig_1218"`. Seule la valeur `"an"` allume ; absente ou autre = AUS.
+Lu par `wochenplanGleichzeitigAn()` (`src/lib/wochenplanGleichzeitig.js`, `schalterAn(...) === true`, repli false). Interrupteur CLIENT, aucune migration. `src/lib/woche.js` et la paie : non touchés.
+
+**Profil** : alle Profile, die den Wochenplan schreiben (Einsatzleiter, Disposition, Geschäftsführung, Administrator) — Feld „Baustellen-Name“ im Kasten und die Box „Gleichzeitige Änderungen im Plan“. Kein neues Recht.
+
+## Pourquoi (recette à sec R7 (B)+(C) de RACCORD, `scripts/recette-r7-1218/zwei-tabs.mjs`)
+| Cas | Constat (AUS) | Sous `"an"` |
+|---|---|---|
+| (C) onglet fermé < 400 ms après la frappe | Le texte vit dans le minuteur `spaetMs` de StabilesFeld ; le dernier souffle d'App vide la file de la semaine, pas ce minuteur : perdu sans un mot. | Le champ écoute `pagehide` / `visibilitychange` (caché) en CAPTURE et vide son minuteur dans `flushSync` (`src/components/stabilesFeldAtem.js`) : la semaine entre dans la file, le dernier souffle d'App la dépose (P8), elle part au chargement suivant. |
+| ①② même champ, deux onglets | L'onglet B reçoit le conflit (panneau « Gleichzeitige Änderungen im Plan », « Meine behalten / Die andere behalten »), mais le panneau titre le chemin brut `blocks.0.titles.0`, et un toast rouge FAUX dit « Die Woche ist nur zur Hälfte gespeichert … ([object Object]) » (les faits de la fusion `{code, pfad}` lus comme un code d'échec). | Le panneau dit « Baustellen-Name » ; seuls les codes du magasin (chaînes) restent un demi-enregistrement. |
+
+Banc : `src/components/__tests__/wochenplan-gleichzeitig-1218.test.js` ; preuve à sec : `node scripts/recette-r7-1218/zwei-tabs.mjs --trocken --schalter fix:wochenplan_gleichzeitig_1218=an --sortie <hors dépôt>`.
+
+## Câblage
+- `StabilesFeld.jsx` : 1 ligne (le crochet) + l'import sur la ligne d'import existante.
+- `App.jsx` : 0 ligne ajoutée (import sur une ligne existante ; `planHinweiseMelden(planHinweiseFuerMeldung(…))` remplacé en place).
+- `PlanKonflikte.jsx` : import et libellé remplacés en place.
+
+## Basculer
+```sql
+update public.app_config set value = value || '{"fix:wochenplan_gleichzeitig_1218": "an"}'::jsonb where key = 'read_from';
+```
+Retour en arrière (AUS) : `value - 'fix:wochenplan_gleichzeitig_1218'`.
