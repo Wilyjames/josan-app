@@ -1,0 +1,76 @@
+// EINSTELLUNG 1218 — partie 1 : chaque clé que le code lit (même méthode que scripts/messung-schalter-manifest.mjs),
+// avec sa ligne app_config, sa valeur d'allumage lue dans le code, sa fiche, et une CLASSE. Lecture du dépôt seule.
+import fs from "node:fs";
+import path from "node:path";
+import { schluesselSammeln } from "../messung-schalter-manifest.mjs";
+
+function dateien(dir, ok) {
+  const out = [];
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") out.push(...dateien(p, ok)); }
+    else if (ok(e.name)) out.push(p);
+  }
+  return out;
+}
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+export function schalterInventar(w) {
+  const keys = schluesselSammeln(w);
+  const mig = dateien(path.join(w, "supabase/migrations"), (n) => n.endsWith(".sql")).sort()
+    .map((f) => ({ f: path.relative(w, f), s: fs.readFileSync(f, "utf8") }));
+  const src = dateien(path.join(w, "src"), (n) => /\.(js|jsx|mjs)$/.test(n) && !/\.test\./.test(n))
+    .map((f) => ({ f: path.relative(w, f), s: fs.readFileSync(f, "utf8") }));
+  const fdir = path.join(w, "docs/schalter");
+  const fiches = fs.readdirSync(fdir).filter((n) => n.endsWith(".md")).map((n) => ({ n, s: fs.readFileSync(path.join(fdir, n), "utf8") }));
+  const nachName = new Map(fiches.map((f) => [f.n, f]));
+  const cible = JSON.parse(fs.readFileSync(path.join(fdir, "ETAT-CIBLE.json"), "utf8")).eintraege;
+  const cibleVon = new Map(cible.filter((e) => e.quelle === "read_from").map((e) => [e.cle, e]));
+  const keySet = new Set(keys);
+  // Index en UNE passe (1 600 migrations) : clé → { valeurs comparées, lignes app_config, migrations }.
+  const idx = new Map(); const get = (k) => { if (!idx.has(k)) idx.set(k, { werte: new Map(), zeilen: new Set(), migs: new Set(), clients: new Set() }); return idx.get(k); };
+  const plus = (m, v) => m.set(v, (m.get(v) || 0) + 1);
+  for (const m of mig) {
+    for (const mm of m.s.matchAll(/->>\s*'([^']+)'/g)) {
+      const k = mm[1]; if (!keySet.has(k)) continue;
+      const e = get(k); e.migs.add(m.f);
+      const vor = m.s.slice(Math.max(0, mm.index - 600), mm.index);
+      const kz = [...vor.matchAll(/key\s*=\s*'([a-z0-9_]+)'/gi)].pop();
+      e.zeilen.add(kz ? kz[1] : "read_from");
+      const nach = m.s.slice(mm.index + mm[0].length, mm.index + mm[0].length + 120);
+      const c = /^\s*\)?(?:\s*,\s*'[^']*'\s*\))?\s*(?:=|is\s+not\s+distinct\s+from)\s*'([^']+)'/i.exec(nach);
+      if (c) plus(e.werte, c[1]);
+      const i = /^\s*\)?\s*in\s*\(([^)]*)\)/i.exec(nach);
+      if (i) for (const v of i[1].matchAll(/'([^']+)'/g)) plus(e.werte, v[1]);
+    }
+  }
+  for (const c of src) {
+    for (const mm of c.s.matchAll(/schalterAn\w*\(\s*["']([^"']+)["']\s*\)/g)) if (keySet.has(mm[1])) { const e = get(mm[1]); e.clients.add(c.f); plus(e.werte, "an"); }
+    for (const mm of c.s.matchAll(/SCHALTER[A-Z0-9_]*\s*=\s*["']([^"']+)["']/g)) if (keySet.has(mm[1])) get(mm[1]).clients.add(c.f);
+    for (const mm of c.s.matchAll(/\[\s*["']([^"']+)["']\s*\]\s*===\s*["']([^"']+)["']/g)) if (keySet.has(mm[1])) { const e = get(mm[1]); e.clients.add(c.f); plus(e.werte, mm[2]); }
+  }
+  // Commentaires et fiches : read_from["<clé>"] = "<valeur>" (la forme écrite par les auteurs).
+  const docVal = new Map();
+  for (const t of [...src.map((c) => c.s), ...fiches.map((f) => f.s)])
+    for (const mm of t.matchAll(/read_from\s*\[\s*["'`]([^"'`]+)["'`]\s*\]\s*(?:=|===|:)\s*["'`«]\s*([a-z_]+)\s*["'`»]/g))
+      if (keySet.has(mm[1])) { if (!docVal.has(mm[1])) docVal.set(mm[1], new Map()); plus(docVal.get(mm[1]), mm[2]); }
+  const out = [];
+  for (const k of keys) {
+    const ek = esc(k);
+    const e = get(k); const werte = e.werte; const zeilen = e.zeilen; const migs = [...e.migs]; const clients = [...e.clients];
+    const ce = cibleVon.get(k);
+    let ein = null, einQuelle = null;
+    const aus = new Set(["aus", "off", "false", "0", ""]);
+    const kand = [...werte.entries()].filter(([v]) => !aus.has(v.toLowerCase())).sort((x, y) => y[1] - x[1]);
+    if (ce && ce.valeur_ein != null) { ein = ce.valeur_ein; einQuelle = "ETAT-CIBLE.json valeur_ein"; }
+    else if (kand.length) { ein = kand[0][0]; einQuelle = "comparaison dans le code"; }
+    const slug = `${k.replace(/[:._]/g, "-")}.md`;
+    const f = nachName.get(slug) || fiches.find((x) => x.s.includes(k)) || null;
+    if (!ein && f) { const m = new RegExp(`${ek}\`?\\s*(?:=|→|:)\\s*[«"\`]\\s*(an|ein|eigene|tables|aus)\\s*[»"\`]`, "i").exec(f.s); if (m && m[1].toLowerCase() !== "aus") { ein = m[1].toLowerCase(); einQuelle = "fiche"; } }
+    if (!ein && docVal.has(k)) { const d = [...docVal.get(k).entries()].filter(([v]) => v !== "aus").sort((x, y) => y[1] - x[1]); if (d.length) { ein = d[0][0]; einQuelle = "read_from[…] écrit dans le code ou la fiche"; } }
+    if (!ein) { ein = "an"; einQuelle = "présumé (convention schalterAn)"; }
+    const zeile = zeilen.size ? [...zeilen] : ["read_from"];
+    out.push({ k, ein, einQuelle, autresValeurs: kand.slice(1).map(([v]) => v), zeile, migrations: migs, client: clients.slice(0, 4), fiche: f ? `docs/schalter/${f.n}` : null, ficheTexte: f ? f.s : "", keySet });
+  }
+  return out;
+}
