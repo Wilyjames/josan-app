@@ -121,7 +121,7 @@ export function lesenInnenQm(quellen = {}, { profil = null, heute = null, rechte
   const imAblauf = new Map(ABLAUF_IDS.map((id) => [id, null]));
   if (NK && g) imAblauf.set("projekte_ablauf_kontrolle_erfassen", ab.kontrolle);
   if (SC && g) imAblauf.set("d1_dispoteam_schulung", ab.schulung);
-  const kat = katalogAblaeufe(ABLAUF_IDS);
+  const kat = katalogAblaeufe(ABLAUF_IDS, quellen);
   const objVon = (aid) => imAblauf.get(aid);
   const aus = {
     domaene: DOMAENE, titel: "QM",
