@@ -326,12 +326,13 @@
       const I = APP && APP.innen; if (!I || typeof I.was !== "function" || typeof I.oeffnen !== "function") return false;
       const w = I.was(id); if (!w || w.art !== "innen") return false;
       if (S.aktiv()) S.ende(); deckeZu(); startAus(); tipp.hidden = true; if (offenKarte()) B.schliessen();
-      const vorher = document.activeElement, info = PL.info(id);
+      // le quartier du fil : celui que la ville donne à l'élément (PL.heim) ; une maison « bau.* » est dans le quartier des Baustellen
+      const vorher = document.activeElement, info = PL.info(id), bau = /^bau\./.test(id), heim = bau ? null : PL.heim ? PL.heim(id) : null;
       innenZu(null);
       INNEN_EL = document.createElement("section"); INNEN_EL.className = "pl-innen";
       wurzel.appendChild(INNEN_EL); wurzel.setAttribute("data-innen", "");
-      const ok = I.oeffnen(INNEN_EL, id, { kw: PL.bauWoche ? PL.bauWoche() : null, titel: info ? info.name : null, zu: () => innenZu(vorher),
-        einstellen: /^bau\./.test(id) ? null : () => { innenZu(null); oeffne(id, "stellen", { vonKarte: true }); } });
+      const ok = I.oeffnen(INNEN_EL, id, { kw: PL.bauWoche ? PL.bauWoche() : null, titel: info ? info.name : null, viertel: bau ? "Baustellen" : heim && heim !== id ? PL.name(heim) : null, zu: () => innenZu(vorher),
+        einstellen: bau ? null : () => { innenZu(null); oeffne(id, "stellen", { vonKarte: true }); } });
       if (!ok) { innenZu(vorher); return false; }
       return true;
     }

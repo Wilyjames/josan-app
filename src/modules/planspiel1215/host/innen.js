@@ -1,6 +1,6 @@
 // ============================================================
 //  PLANSPIEL V2 1218 · INTÉRIEURS — LE BRANCHEMENT dans l'hôte (le moteur : clic ou zoom sur un élément → son intérieur).
-//  Ordre de la Chefin (18.12, 19:50 Berlin) : « Quand on zoome ou clique sur un élément, l'univers de cet élément doit s'ouvrir,
+//  Ordre du Chef (18.12, 19:50 Berlin) : « Quand on zoome ou clique sur un élément, l'univers de cet élément doit s'ouvrir,
 //  pas seulement un texte explicatif … Chaque élément du Planspiel est un Planspiel en lui-même. » Décisions COORD (18:47Z,
 //  20:10Z, 20:17Z, 20:19Z) : un moteur générique ; la table unique lesen/innen/zuordnung.gen.json (PLANSPIEL-3 : 1 412
 //  éléments → { domaene, datei, leser, anker, filter | ziel, hinweis } ou { keinInneres }) ; les lecteurs PURS lesen/innen/*
@@ -190,7 +190,16 @@ export function innenWas(id, { an = schalterAn, tabelle = ZUORDNUNG, appBaustell
   const e = innenEintrag(s, tabelle);
   if (!e) return null;
   if (e.art === "kein") return { art: "kein", text: e.text };
-  return innenDomaeneAn(e.domaene, an) ? { art: "innen", ref: s } : null;
+  if (!innenDomaeneAn(e.domaene, an)) return null;
+  // une Baustelle : seulement une Baustelle que l'app connaît (carnet ou Wochenplan, par la même norme). Sans ziel,
+  // lesenInnenBaustelle rend un refus de DROIT qui serait faux (aucune Baustelle choisie) ; un ziel que l'app ne connaît pas
+  // (« Baustelle A » de la maquette) serait inventé. Dans les deux cas : la fiche d'hier (aperçu demandé à PLANSPIEL-3).
+  if (e.domaene === "baustelle") {
+    const idx = e.ziel ? baustellenIndex(quellen && Array.isArray(quellen.baustellen) ? quellen.baustellen : null) : null;
+    const ziel = idx ? idx(e.ziel) : null;
+    return ziel ? { art: "innen", ref: { domaene: "baustelle", ziel } } : null;
+  }
+  return { art: "innen", ref: s };
 }
 
 /**

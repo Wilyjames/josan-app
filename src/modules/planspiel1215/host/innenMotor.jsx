@@ -15,11 +15,17 @@ import { InnenSchicht } from "./innenSchicht.jsx";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 
-/** « mitarbeiter:m1 », « baustelle:<clé du carnet> » (les ids d'objets du contrat _innen.js) → { domaene, ziel } ; sinon tel quel. */
+/** Ce que la vue demande d'ouvrir (onZiel) → ce que le pont lit :
+ *   « mitarbeiter:m1 », « baustelle:<clé du carnet> » (les ids d'objets du contrat _innen.js) → { domaene, ziel } ;
+ *   « innen:<domaine> » (un objet qui porte son propre intérieur, ex. les maisons du Zwilling) → { domaene, ziel: null } ;
+ *   toute autre sorte (« fahrzeug:… ») ou un id de la ville → tel quel (la table dit s'il a un intérieur ; sinon « kein Inneres »). */
 export function refAus(ref) {
   if (typeof ref !== "string") return ref;
-  const m = /^([a-z]+):(.+)$/.exec(ref.trim());
-  return m && INNEN_SCHALTER[m[1]] ? { domaene: m[1], ziel: m[2] } : ref.trim();
+  const t = ref.trim();
+  const i = /^innen:([a-z]+)$/.exec(t);
+  if (i && INNEN_SCHALTER[i[1]]) return { domaene: i[1], ziel: null };
+  const m = /^([a-z]+):(.+)$/.exec(t);
+  return m && INNEN_SCHALTER[m[1]] ? { domaene: m[1], ziel: m[2] } : t;
 }
 
 /**
@@ -43,13 +49,13 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     // démonté après le geste qui ferme (jamais pendant le rendu de la couche elle-même)
     if (s) Promise.resolve().then(() => { try { s.wurzel.unmount(); } catch { /* déjà démontée */ } });
   };
-  const oeffnen = (el, id, { zu = null, einstellen = null, kw = null, titel = null } = {}) => {
+  const oeffnen = (el, id, { zu = null, einstellen = null, kw = null, titel = null, viertel = null } = {}) => {
     const w = was(id);
     if (!el || !w || w.art !== "innen") return false;
     schliessen();
     app._innenKw = txt(kw) || null;
     let wurzel; try { wurzel = wurzelBauen(el); } catch { return false; }
-    app._innenSchicht = { wurzel, props: { start: w.ref, startTitel: txt(titel) || null, thema: "dunkel", stand: 0,
+    app._innenSchicht = { wurzel, props: { start: w.ref, startTitel: txt(titel) || null, viertel: txt(viertel) || null, thema: "dunkel", stand: 0,
       zu: () => { schliessen(); if (zu) zu(); }, einstellen: einstellen ? () => { schliessen(); einstellen(); } : null } };
     malen();
     return true;

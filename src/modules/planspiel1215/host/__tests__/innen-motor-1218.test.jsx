@@ -7,8 +7,8 @@
 //      « kein Inneres » → la raison ; un élément de la table → lui-même ;
 //   ⑩ les Schichten à plat (PLANSPIEL-3 _schichten.js) : la Baustelle par la clé du carnet, le Mitarbeiter par son id ;
 //   ⑪ le pont : monte la couche dans le conteneur de la ville, « neu » relit, « zu » démonte et rend la ville ;
-//   ⑫ la couche (rendu serveur) : le fil « Stadt › … », « Wird gelesen … », « Einstellen » seulement si la ville le donne ;
-//      les textes d'état ; la feuille : rem seulement (1px pour les traits), focus visible, tout sous .ps1215 ;
+//   ⑫ la couche (rendu serveur) : avant la lecture « ← Zurück », le fil « Stadt › Quartier › … », « Wird gelesen … » ; le fil
+//      donné à la vue (pfad, « ebene:<i> ») ; les textes d'état ; la feuille : rem seulement, focus visible, tout sous .ps1215 ;
 //   ⑬ appDatenLaden : clé AUS → aucune lecture de plus, aucun champ ; AN → app.innen et les sources, la couche ouverte se relit.
 //  DONNÉES INVENTÉES (« (erfunden) »).
 // ============================================================
@@ -26,7 +26,7 @@ vi.mock("../../../../lib/storage.js", async (orig) => {
 
 const { INNEN_MOTOR_SCHALTER, innenMotorAn, innenBaustellen, bauName, innenWas, innenQuellen, innenStammdatenLesen } = await import("../innen.js");
 const { innenMotorBauen, refAus } = await import("../innenMotor.jsx");
-const { InnenSchicht, SCHICHT_CSS, TEXT, standText } = await import("../innenSchicht.jsx");
+const { InnenSchicht, SCHICHT_CSS, TEXT, standText, pfadAus, STADT, EBENE } = await import("../innenSchicht.jsx");
 const ZUORDNUNG = (await import("../../lesen/innen/zuordnung.gen.json")).default;
 
 const E = ZUORDNUNG.elemente;
@@ -80,6 +80,14 @@ describe("⑨ ce qu'un clic ouvre", () => {
     expect(innenWas(kraftId, { an: alleAn })).toEqual({ art: "innen", ref: kraftId });
     expect(innenWas("gibt.es.nicht", { an: alleAn })).toBeNull();
   });
+  it("une Baustelle de la table : sans ziel, ou un ziel que l'app ne connaît pas (« Baustelle A » de la maquette) → rien", () => {
+    const bau = Object.entries(E).filter(([, x]) => x.domaene === "baustelle");
+    expect(bau.length).toBeGreaterThan(0);
+    for (const [id] of bau) expect([id, innenWas(id, { an: alleAn, appBaustellen, quellen })]).toEqual([id, null]);
+    // la même entrée, avec une Baustelle que l'app connaît : son intérieur, par la clé du carnet
+    const tabelle = { elemente: { "bs.X": { domaene: "baustelle", datei: "lesen/innen/baustelle.js", leser: "lesenInnenBaustelle", ziel: "nordring 12 (erfunden)" } } };
+    expect(innenWas("bs.X", { an: alleAn, quellen, tabelle })).toEqual({ art: "innen", ref: { domaene: "baustelle", ziel: "Nordring 12 (erfunden)" } });
+  });
   it("« kein Inneres » : la raison telle quelle", () => {
     expect(innenWas(keinId, { an: alleAn })).toEqual({ art: "kein", text: kein.keinInneres });
   });
@@ -128,6 +136,9 @@ describe("⑪ le pont donné à la ville", () => {
     expect(refAus("baustelle:Nordring 12 (erfunden)")).toEqual({ domaene: "baustelle", ziel: "Nordring 12 (erfunden)" });
     expect(refAus("prof.chefin")).toBe("prof.chefin");
     expect(refAus("kat:3")).toBe("kat:3");
+    expect(refAus("innen:fuhrpark")).toEqual({ domaene: "fuhrpark", ziel: null });
+    expect(refAus("innen:gibtsnicht")).toBe("innen:gibtsnicht");
+    expect(refAus("fahrzeug:F-XY 12")).toBe("fahrzeug:F-XY 12");
   });
   it("rien à ouvrir : false, rien monté ; « kat » : la couche montée avec le titre de la ville", () => {
     const { app, I, wurzeln } = bauen();
@@ -173,16 +184,21 @@ describe("⑪ le pont donné à la ville", () => {
 
 describe("⑫ la couche (rendu serveur)", () => {
   const html = (p) => renderToStaticMarkup(<InnenSchicht lesen={async () => null} ansichtLaden={async () => null} zu={() => {}} {...p} />).replace(/<style>[\s\S]*?<\/style>/, "");
-  it("le fil « Stadt › titre », « Wird gelesen … », un dialogue ; « Einstellen » seulement si la ville le donne", () => {
-    const h = html({ start: "kat", startTitel: "Katalog (erfunden)" });
+  it("avant la lecture : un dialogue, « ← Zurück », le fil « Stadt › Quartier › titre », « Wird gelesen … »", () => {
+    const h = html({ start: "kat", startTitel: "Katalog (erfunden)", viertel: "Zentrale (erfunden)", einstellen: () => {} });
     expect(h).toMatch(/role="dialog"/);
+    expect(h).toMatch(/aria-modal="true"/);
     expect(h).toMatch(/aria-label="Inneres: Katalog \(erfunden\)"/);
-    expect(h).toMatch(/<button type="button">Stadt<\/button>/);
-    expect(h).toMatch(/<span aria-current="page">Katalog \(erfunden\)<\/span>/);
+    expect(h).toMatch(/<button type="button" class="pli-kn"><span aria-hidden="true">←<\/span> Zurück<\/button>/);
+    expect(h).toMatch(/<li><button type="button">Stadt<\/button><\/li><li><span>Zentrale \(erfunden\)<\/span><\/li><li><span aria-current="page">Katalog \(erfunden\)<\/span><\/li>/);
     expect(h).toContain(TEXT.laden);
-    expect(h).not.toContain("Einstellen");
-    expect(html({ start: "kat", einstellen: () => {} })).toContain(">Einstellen</button>");
-    expect(h).toMatch(/aria-label="Zurück zur Stadt"/);
+    expect(h).not.toContain("Einstellen");   // « Einstellen » vient avec la vue montée (banc Chromium)
+  });
+  it("le fil donné à la vue : la ville, le quartier sans lien, chaque niveau d'avant par « ebene:<i> »", () => {
+    expect(pfadAus([{ ref: "kat", titel: "Katalog" }], { viertel: "Zentrale" })).toEqual([{ titel: "Stadt", ziel: STADT }, { titel: "Zentrale" }, { titel: "Katalog" }]);
+    expect(pfadAus([{ ref: "kat", titel: "Katalog" }, { ref: "mitarbeiter:m1", titel: null }], { titel: "Person A (erfunden)" })).toEqual([
+      { titel: "Stadt", ziel: "stadt" }, { titel: "Katalog", ziel: "ebene:0" }, { titel: "Person A (erfunden)" }]);
+    expect(EBENE.exec("ebene:3")[1]).toBe("3");
   });
   it("les textes d'état, dits tels quels", () => {
     expect(standText({ art: "verweigert", modell: { text: "Das Innere dieser Baustelle darf dein Profil nicht sehen." } })).toBe("Das Innere dieser Baustelle darf dein Profil nicht sehen.");
@@ -197,7 +213,7 @@ describe("⑫ la couche (rendu serveur)", () => {
     expect([...SCHICHT_CSS.matchAll(/(\d*\.?\d+)px/g)].map((m) => m[1]).filter((n) => n !== "1")).toEqual([]);
     expect(SCHICHT_CSS).toMatch(/:focus-visible/);
     const sel = SCHICHT_CSS.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@keyframes[^{]*\{[^{}]*(\{[^{}]*\}[^{}]*)*\}/g, "");
-    for (const m of sel.matchAll(/(?:^|[{}])\s*([^{}@]+?)\s*\{/g)) for (const s of m[1].split(",")) expect(s.trim()).toMatch(/^\.ps1215 /);
+    for (const m of sel.matchAll(/(?:^|[{}])\s*([^{}@]+?)\s*\{/g)) for (const x of m[1].split(",")) expect(x.trim()).toMatch(/^\.ps1215 /);
     expect(html({ start: "kat" })).not.toMatch(/<select/i);
   });
 });
