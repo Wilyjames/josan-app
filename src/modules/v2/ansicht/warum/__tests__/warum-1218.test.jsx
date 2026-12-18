@@ -167,11 +167,10 @@ describe("⑨ le rendu, clé AN", () => {
     expect(html).toContain(`data-link="?v2dossier=1&amp;tag=2026-12-14&amp;baustelle=B&amp;schicht=${VB.id}`);
     expect((html.match(/data-geste="v2-zur-quelle"[^>]*disabled=""/g) || []).length).toBeGreaterThan(0);   // sans onGehZu : désactivé, jamais un lien mort
   });
-  it("avec onGehZu : « zur Quelle » actif ; « Zurück zum Wochenplan » quand l'hôte le demande", () => {
+  it("avec onGehZu : « zur Quelle » actif", () => {
     an();
-    const html = r(h(V2Dossier, { schicht: "A", onGehZu: () => {}, zu: () => {}, zurueckText: "Zurück zum Wochenplan" }));
+    const html = r(h(V2Dossier, { schicht: "A", onGehZu: () => {}, zu: () => {} }));
     expect(html).toMatch(/data-geste="v2-zur-quelle" data-modul="plan">/);
-    expect(html).toContain("Zurück zum Wochenplan");
   });
   it("un lien lu ouvre l'état qu'il nomme (avec Y) ; périmé sans instantané : le bandeau et « Änderungen nicht gelesen »", () => {
     an();

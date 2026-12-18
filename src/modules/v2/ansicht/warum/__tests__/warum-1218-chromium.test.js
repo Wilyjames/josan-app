@@ -2,7 +2,7 @@
 //  V2 · LOT C dans Chromium — les VRAIS composants (V2WochenplanBand, V2Dossier), clés wochenplan + dossier + warum AN,
 //  390 et 1280, clair et sombre, servis depuis une adresse (pour lire le lien dans l'adresse) :
 //   ① Wochenplan → toucher B → « Im Dossier ansehen » → « Warum? » sur B (même id que le plan) → « Was hängt davon ab? » X :
-//      A et B avec les ids du plan → « Zurück zum Wochenplan » : B toujours choisi, la même position de lecture, le focus sur B ;
+//      A et B avec les ids du plan → « Dossier schließen » : B toujours choisi, la même position de lecture, le focus sur B ;
 //   ② le lien profond dans l'adresse ouvre le dossier sur B ; ③ un lien périmé : le bandeau et le résumé des changements,
 //      « Aktuelle Version öffnen » le retire ; ④ « zur Quelle » appelle la navigation de l'hôte avec le contexte ;
 //   ⑤ aucune requête, aucune erreur, pas de défilement en largeur.
@@ -116,7 +116,7 @@ describe("V2 · Lot C dans Chromium (clés AN)", () => {
       expect(await page.locator(breite < 700 ? "[data-nachweis-karte]" : "[data-tabelle=\"nachweis\"] tbody tr").count()).toBe(2);
       const [sw, iw] = await breit(page); expect(sw, `${wo} : pas de défilement en largeur`).toBeLessThanOrEqual(iw);
       await knipsen(page, `warum-${wo}`, '[data-anker="v2.warum"]');
-      await page.locator('[data-geste="v2-zurueck"]').click();
+      await page.locator('[data-anker="v2.dossier.172"] button', { hasText: "Dossier schließen" }).click();   // fermer le dossier = revenir au plan, à la même place
       await page.waitForFunction(() => !document.querySelector('[data-anker="v2.warum"]'));
       await page.waitForFunction((y) => Math.abs(window.scrollY - y) < 4, vorY);
       expect(await chipB.getAttribute("aria-expanded"), `${wo} : B toujours choisi`).toBe("true");
