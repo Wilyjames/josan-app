@@ -9,3 +9,4 @@ export * from "./appStand.js";
 export * from "./echt.js";
 export * from "./signale.js";
 export * from "./assistent.js";
+export * from "./lage.js";

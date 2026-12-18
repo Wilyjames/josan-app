@@ -9,7 +9,8 @@
 //  `anwendungPruefen` — Josan n'exécute rien (ausgefuehrt: false). Aucun nom inventé, aucun montant, aucune paie.
 //  PUR (l'heure vient de welt.jetzt).
 // ============================================================
-import { echteVerdikte, echteDoppelbelegungen, echterVergleich, NICHT_GEPRUEFT } from "./echt.js";
+import { echteDoppelbelegungen, echterVergleich, NICHT_GEPRUEFT } from "./echt.js";
+import { v2Lage } from "./lage.js";
 import { antwortRahmen, absichtErkennen, frageTyp } from "../gedaechtnis/assistent.js";
 import { berlinTeile } from "../kern/index.js";
 
@@ -38,7 +39,8 @@ export function v2Antworten(p = {}, welt = {}) {
     return { gemessen: false, kopf: "Verdikte des Zwillings: der Wochenplan ist nicht gelesen.", zeilen: [], grenze, ziel: PLAN,
       rahmen: antwortRahmen({ datum: jm, umfang: "Wochenplan", quelle: "", rechnung: "", fehlendeDaten: ["Wochenplan nicht gelesen"] }) };
   }
-  const v = echteVerdikte(stand, { heute });
+  const lage = v2Lage(stand, { heute });   // LOT 6 : la même enveloppe (même calcul) que les écrans et Meine Signale
+  const v = lage.verdikte;
   const doppelt = echteDoppelbelegungen(stand, { heute }).faelle;
   const offen = v.filter((x) => x.zustand === "nicht_moeglich");
   const zuBest = v.filter((x) => x.zustand === "zu_bestaetigen");
@@ -62,7 +64,7 @@ export function v2Antworten(p = {}, welt = {}) {
   return {
     gemessen: true, kopf: absicht === "anwendung" ? `${kopf} Ausführen kann ich das nicht: du entscheidest im Wochenplan.` : kopf,
     zeilen: zeilen.length ? zeilen : [{ text: "Keine Schicht ist nicht möglich, niemand doppelt eingeplant.", ziel: PLAN }],
-    grenze, ziel: PLAN, rahmen,
+    grenze, ziel: PLAN, rahmen, lage: lage.kopf,
   };
 }
 

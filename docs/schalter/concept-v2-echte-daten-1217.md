@@ -24,3 +24,14 @@ V2 sont identiques à l'octet (bandeau « alle Daten erfunden »).
   « nicht gelesen » → aucun verdict réel n'est « bereit » ; Fahrzeug, Unterkunft, Material, Büro, Katalog : non lus, dit à l'écran.
 
 Paie : rien lu (ni woche.js, ni lohn*, ni vertretungQuelle.js ; banc `anschluss-lesen-1217.test.js`). Aucun message, aucune affectation.
+
+## Convergence des consommateurs (V2-RACCORD LOT 6, concept 16.1–16.2, 16.7)
+- UN calcul par version de l'état et par jour (`lauf`, `src/modules/v2/anschluss/echt.js`, cache borné à 4) : écrans,
+  Mein Zwilling · Meine Signale (clé concept:v2_signale_1218, tous profils, Terrain compris) et Josan (clé
+  concept:v2_assistent_1218) lisent la même population et le même calcul ; les ids de verdict sont les mêmes partout.
+  Hypothèse : l'app ne mute pas son état en place (une nouvelle version = un nouvel objet, comme React l'exige).
+- Enveloppe commune `v2Lage` (`anschluss/lage.js`) : date de référence, fenêtre, sources manquantes, variante,
+  identifiant de calcul (`rechnungsId` de la base lue ; un résultat d'une base plus ancienne ne vaut plus).
+- Un filtre d'affichage (`fuerBaustelle`) agit après le calcul de la semaine entière : il ne libère rien.
+- Registre `VERBRAUCHER` : porte et lecture de chaque consommateur. Selbstständigkeit garde sa propre trace (autonomie,
+  pas le modèle personal) : id de dossier commun seulement quand la trace serveur le portera.
