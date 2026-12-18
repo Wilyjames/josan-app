@@ -1,0 +1,123 @@
+// ============================================================
+//  FENÊTRE P · H6 (clé planspiel:liste_1218) dans Chromium — 390 et 1280 × clair et sombre, gestes réels :
+//   ① bandeau « Echt · Stand », bascule Liste : la ville reste montée (cachée), la liste montre les trois arts ;
+//   ② tri par boutons, filtre, recherche ; une ligne ouvre l'intérieur de la ville (PL_SEITE.innen) et revient à la Karte ;
+//      une ligne « nur in der Liste » n'ouvre rien ;
+//   ③ un Spiel lancé dans la ville : le bandeau dit « Simulation · keine Änderungen am Einsatzplan » ;
+//   ④ AUS : seulement la ville ; 0 requête, 0 erreur, pas de défilement en largeur. Captures : seulement si V2_CAPTURES=<dossier>.
+//  Ville INVENTÉE (window.PL_APP / PL / PL_SEITE), aucun nom réel.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { css } from "../../../../styles.js";
+import { chromiumOeffnen, buendeln } from "../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+
+const SCHRIFT = "html,body{margin:0;font-family:var(--jf);background:var(--grund)}#wurzel{padding:1rem;max-width:120rem;margin:0 auto}.tor{background:#08121B;border-radius:1.25rem;padding:.375rem}.stadt{height:12rem;border-radius:1rem;background:#0B1722;color:#B9CEDC;display:grid;place-items:center}";
+const BUEHNE = `
+import { createElement as h } from "react";
+import { createRoot } from "react-dom/client";
+import ListeTor from "src/modules/planspiel1215/liste/PlanspielListe.jsx";
+import { lesenSignale } from "src/modules/planspiel1215/lesen/signale.js";
+import { lesenAblaeufe } from "src/modules/planspiel1215/lesen/ablaeufe.js";
+const BAU = { standard: "2026-12-14", gelesenAm: "2026-12-18T21:40:00Z", wochen: [{ montag: "2026-12-14", kw: "51", gelesen: true,
+  mit: [
+    { id: "bau.nord", name: "Nordbahnhof", schichten: 3, stunden: 24.5, projekt: { text: "Projekt: Testprojekt" }, zustand: { art: "offen", zeichen: "!", wort: "1 Schicht nicht bestätigt" }, leute: [{ name: "Test Person A" }, { name: "Test Person B" }] },
+    { id: "bau.ahorn", name: "Ahornweg", schichten: 1, stunden: 8, projekt: { text: "ohne Projekt" }, zustand: { art: "ok", zeichen: "✓", wort: "alle Schichten bestätigt" }, leute: [{ name: "Test Person C" }] },
+  ],
+  ohne: [{ id: "bau.zeder", name: "Zederstraße", zuletzt: "50", naechste: null, projekt: { text: "ohne Projekt" } }], ohneName: { schichten: 2 } }] };
+const ablaeufe = lesenAblaeufe({}, { profil: null, heute: "2026-12-18" });
+const signale = lesenSignale({}, { profil: "chefin", heute: "2026-12-18" });
+const ids = ["bau.nord", "bau.ahorn", "bau.zeder", "bau.ohne-name", ...ablaeufe.eintraege.slice(0, 20).map((a) => "abl." + a.id), ...signale.eintraege.map((s) => s.art === "signal" ? "sig." + s.id : "ev." + s.bild)];
+window.__offen = []; window.__spielt = false;
+window.PL_APP = { baustellen: BAU, lesen: { ablaeufe, signale }, gelesenAm: "2026-12-18T21:40:00Z" };
+window.PL = { bauWoche: () => "2026-12-14", ids: () => ids, info: (id) => (id === "sig.bestand_niedrig" ? { name: "Bestand niedrig" } : null) };
+window.PL_SEITE = { innen: (id) => { window.__offen.push("innen:" + id); return true; }, oeffne: (id) => window.__offen.push("fiche:" + id), stand: () => ({ spielt: window.__spielt }) };
+window.__zeigen = (an) => {
+  const w = document.getElementById("wurzel"); if (window.__root) window.__root.unmount(); window.__root = createRoot(w);
+  window.__root.render(h("div", { className: "tor" }, h(ListeTor, { profil: "chefin", an: () => an, takt: 100 }, h("div", { className: "stadt", "data-anker": "stadt" }, "Karte der Stadt"))));
+};
+`;
+
+const ZIEL = process.env.V2_CAPTURES ? path.resolve(process.env.V2_CAPTURES) : null;
+let c, skript;
+beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = await buendeln(BUEHNE); }, 180000);
+afterAll(async () => { if (c && c.browser) await c.browser.close(); });
+
+async function seite({ breite, dunkel }) {
+  const ctx = await c.browser.newContext({ viewport: { width: breite, height: 1000 }, hasTouch: breite < 600, isMobile: breite < 600, deviceScaleFactor: ZIEL ? 2 : 1 });
+  const anfragen = [];
+  await ctx.route(/^https?:\/\//, (r) => { anfragen.push(r.request().url()); return r.abort(); });
+  const page = await ctx.newPage();
+  const fehler = [];
+  page.on("pageerror", (e) => { const t = String(e && e.message); if (!/^Failed to resolve module specifier /.test(t)) fehler.push(t); });
+  await page.setContent(`<!doctype html><html data-theme="${dunkel ? "dark" : "light"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${SCHRIFT}</style></head><body><div id="wurzel"></div></body></html>`);
+  await page.addScriptTag({ content: skript });
+  page.fehler = fehler; page.anfragen = anfragen;
+  return page;
+}
+const breitOk = () => [document.documentElement.scrollWidth, window.innerWidth];
+async function knipsen(page, name) {
+  if (!ZIEL) return;
+  fs.mkdirSync(ZIEL, { recursive: true });
+  await page.locator("#wurzel").screenshot({ path: path.join(ZIEL, `${name}.png`) });
+}
+const L = '[data-anker="planspiel-liste"]';
+const BAND = '[data-anker="planspiel-liste.band"]';
+
+describe("Planspiel · Liste dans Chromium", () => {
+  for (const breite of [390, 1280]) for (const dunkel of [false, true]) {
+    const wo = `${breite}-${dunkel ? "dunkel" : "hell"}`;
+    it(`bandeau, bascule, tri, ouverture, Simulation ; AUS · ${wo}`, async (ctx) => {
+      if (!c.browser) return ctx.skip(c.grund);
+      const page = await seite({ breite, dunkel });
+      // ④ AUS : seulement la ville
+      await page.evaluate(() => window.__zeigen(false));
+      await page.locator('[data-anker="stadt"]').waitFor();
+      expect(await page.locator(BAND).count()).toBe(0);
+      expect(await page.locator("#wurzel").innerHTML()).toBe('<div class="tor"><div class="stadt" data-anker="stadt">Karte der Stadt</div></div>');
+      // ① AN
+      await page.evaluate(() => window.__zeigen(true));
+      await page.locator(BAND).waitFor();
+      expect(await page.locator(BAND).innerText()).toContain("Echte Daten · Stand 22:40");
+      await knipsen(page, `liste-karte-${wo}`);
+      await page.getByRole("button", { name: "Liste", exact: true }).click();
+      await page.locator(L).waitFor();
+      expect(await page.locator('[data-anker="stadt"]').isVisible()).toBe(false);
+      expect(await page.locator('[data-anker="stadt"]').count()).toBe(1);
+      for (const t of ["Nordbahnhof", "3 Schichten · 24,5 Std.", "Wer: Test Person A, Test Person B", "Ohne Baustellenname", "nur in der Liste"]) expect(await page.locator(L).innerText()).toContain(t);
+      await knipsen(page, `liste-${wo}`);
+      // ② tri, filtre, recherche
+      await page.locator(`${L} [data-sort="zustand"]`).click();
+      expect(await page.locator(`${L} .pl-zeile`).first().getAttribute("data-zustand")).toBe("offen");
+      await page.locator(`${L} [data-art="baustelle"]`).click();
+      expect(await page.locator(`${L} .pl-zeile`).count()).toBe(4);
+      await page.locator(`${L} [data-sort="name"]`).click();
+      expect(await page.locator(`${L} .pl-zeile b`).first().innerText()).toBe("Ahornweg");
+      await page.locator(`${L} input[type="search"]`).fill("nordbahn");
+      expect(await page.locator(`${L} .pl-zeile`).count()).toBe(1);
+      expect(await page.evaluate(breitOk).then(([s, w]) => s <= w)).toBe(true);
+      await page.locator(`${L} .pl-zeile`).first().click();
+      await page.locator('[data-anker="stadt"]').waitFor({ state: "visible" });
+      await page.waitForFunction(() => window.__offen.length > 0);
+      expect(await page.evaluate(() => window.__offen)).toEqual(["innen:bau.nord"]);
+      // « nur in der Liste » : rien ne s'ouvre
+      await page.getByRole("button", { name: "Liste", exact: true }).click();
+      await page.locator(`${L} [data-art="ablauf"]`).click();
+      const nur = page.locator(`${L} .pl-zeile[aria-disabled="true"]`).first();
+      if (await nur.count()) { await nur.click({ force: true }); expect(await page.locator(L).count()).toBe(1); expect(await page.evaluate(() => window.__offen.length)).toBe(1); }
+      await page.locator(`${L} [data-art="signal"]`).click();
+      for (const t of ["Lohn: manuell", "Bestand niedrig"]) expect(await page.locator(L).innerText()).toContain(t);
+      // ③ un Spiel dans la ville
+      await page.evaluate(() => { window.__spielt = true; });
+      await page.waitForFunction(() => document.querySelector('[data-anker="planspiel-liste.band"]').getAttribute("data-art") === "simulation");
+      expect(await page.locator(BAND).innerText()).toContain("Simulation · keine Änderungen am Einsatzplan");
+      await knipsen(page, `liste-simulation-${wo}`);
+      expect(await page.evaluate(breitOk).then(([s, w]) => s <= w)).toBe(true);
+      expect(page.fehler).toEqual([]);
+      expect(page.anfragen).toEqual([]);
+      await page.context().close();
+    }, 120000);
+  }
+});
