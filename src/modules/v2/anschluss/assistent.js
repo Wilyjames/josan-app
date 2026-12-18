@@ -9,7 +9,7 @@
 //  `anwendungPruefen` — Josan n'exécute rien (ausgefuehrt: false). Aucun nom inventé, aucun montant, aucune paie.
 //  PUR (l'heure vient de welt.jetzt).
 // ============================================================
-import { echteDoppelbelegungen, echterVergleich, NICHT_GEPRUEFT } from "./echt.js";
+import { echteDoppelbelegungen, echterVergleich, NICHT_GEPRUEFT } from "./echt.js";   // NICHT_GEPRUEFT : avant tout calcul (semaine non lue)
 import { v2Lage } from "./lage.js";
 import { antwortRahmen, absichtErkennen, frageTyp } from "../gedaechtnis/assistent.js";
 import { berlinTeile } from "../kern/index.js";
@@ -35,7 +35,7 @@ export function v2Antworten(p = {}, welt = {}) {
   const jm = jetztMin(welt);
   const heute = jm != null ? berlinTeile(jm).tag : "";
   const absicht = absichtErkennen(p.text || "");
-  const grenzeMit = (offen) => `Nur lesen: Josan führt nichts aus. ${NICHT_GEPRUEFT}${offen.length ? ` Nicht gelesen: ${offen.join(", ")} — solange ist kein Verdikt „bereit“.` : ""}`;
+  const grenzeMit = (offen, nicht = NICHT_GEPRUEFT) => `Nur lesen: Josan führt nichts aus. ${nicht}${offen.length ? ` Nicht gelesen: ${offen.join(", ")} — solange ist kein Verdikt „bereit“.` : ""}`;
   let grenze = grenzeMit([]);
   if (!stand) {
     return { gemessen: false, kopf: "Verdikte des Zwillings: der Wochenplan ist nicht gelesen.", zeilen: [], grenze, ziel: PLAN,
@@ -49,7 +49,7 @@ export function v2Antworten(p = {}, welt = {}) {
   const lage = lageSicht(v2Lage(stand, { heute }), L);   // LOT 6 : la même enveloppe (même calcul) que les écrans et Meine Signale
   const v = lage.verdikte;
   const ungelesen = [...new Set(v.flatMap((x) => Object.entries(x.quellen || {}).filter(([, z]) => z !== "gelesen").map(([q]) => q)))].sort();   // LOT 4b : calculé, jamais écrit en dur
-  grenze = grenzeMit(ungelesen);
+  grenze = grenzeMit(ungelesen, lage.kopf.nichtGeprueft);   // LOT 4f : ce qui n'est pas jugé CETTE semaine
   const doppelt = doppeltSicht(echteDoppelbelegungen(stand, { heute }), L).faelle;
   const offen = v.filter((x) => x.zustand === "nicht_moeglich");
   const zuBest = v.filter((x) => x.zustand === "zu_bestaetigen");
@@ -72,7 +72,8 @@ export function v2Antworten(p = {}, welt = {}) {
   });
   return {
     gemessen: true, kopf: absicht === "anwendung" ? `${kopf} Ausführen kann ich das nicht: du entscheidest im Wochenplan.` : kopf,
-    zeilen: zeilen.length ? zeilen : [{ text: "Keine Schicht ist nicht möglich, niemand doppelt eingeplant.", ziel: PLAN }],
+    zeilen: [...(zeilen.length ? zeilen : [{ text: "Keine Schicht ist nicht möglich, niemand doppelt eingeplant.", ziel: PLAN }]),
+      ...(lage.kopf.v1 ? [{ text: lage.kopf.v1, ziel: PLAN, v1: true }] : [])],   // LOT 4f : la réponse V1 (Machbarkeit) à côté
     grenze, ziel: PLAN, rahmen, lage: lage.kopf,
   };
 }

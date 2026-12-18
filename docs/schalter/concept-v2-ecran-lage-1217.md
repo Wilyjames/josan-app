@@ -4,6 +4,8 @@
 Lue par `src/modules/v2/ansicht/schalter.js` (`v2LageAn`) ; montée par `src/modules/zwillingRegler/leitstand/Leitstand.jsx`
 (ligne existante complétée : `<V2LageKopf …/>` devant la vue). Aucune migration, aucune écriture, aucune lecture de plus.
 
+**Profil** : Geschäftsführung und Administrator — der Leitstand, über dem die Zeile steht, erscheint nur für die Profile chefin und master (`src/modules/smart/components/Lage.jsx:432`).
+
 **Rückweg** : clé absente ou ≠ "an" → `V2LageKopf` rend `null` avant tout calcul : la Lage est identique à l'octet.
 
 ## Ce que fait la clé (concept 10.2, 2.2, 17.2 ; maquette `docs/v2-1216/maquette/index.html#lage`)

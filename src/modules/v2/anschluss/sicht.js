@@ -82,11 +82,18 @@ const AKTE = /laut Personalakte für [^,;()]+? nicht einsetzbar/gu;
 // qu'une personne soit absente ou en formation (motor GRUND_TEXT.GESPERRT, « nur ob, nie warum ») : domaine antraege
 const ABWESEND = /in diesem Zeitraum nicht einsetzbar/gu;
 
+// LOT 4f : le détail d'un autre domaine dans le verdict d'une Schicht (« Fahrzeug: … », « 1 × Material: … ») suit le droit
+// du Verlauf de CE domaine (fuhrpark, unterkunft, material) ; sans lui : le domaine et « nicht freigegeben », sans détail.
+const DOMAENE_PRAEFIX = /^(\d+ × )?(Fahrzeug|Unterkunft|Material): /u;
+const PRAEFIX_RECHT = Object.freeze({ Fahrzeug: "fuhrpark", Unterkunft: "unterkunft", Material: "material" });
+
 /** Un texte tel que ce profil peut le lire : la chaîne réduite, ou null (rien ne sort). */
 export function textFuer(s, L) {
   if (s == null) return s;
   const t = String(s);
   if (NIE.test(t)) return null;
+  const pr = DOMAENE_PRAEFIX.exec(t);
+  if (pr && !(L && L.darf[PRAEFIX_RECHT[pr[2]]])) return `${pr[1] || ""}${pr[2]}: nicht freigegeben`;
   let out = t;
   if (!(L && (L.darf.verwaltung || L.darf.personalakte))) out = out.replace(AKTE, "nicht einsetzbar");
   if (!(L && L.darf.antraege)) out = out.replace(ABWESEND, "nicht einsetzbar");
@@ -121,7 +128,8 @@ export function planSicht(d, L) {
   if (!(L && L.darf.plan)) return verweigert(L, { von: d ? d.von : "", bis: d ? d.bis : "", zeilen: [], quellen: {}, fehlend: [] });
   const rest = { ...d };
   delete rest.stand;   // `stand` : le registre interne des sources (non affiché) ne sort pas
-  return { ...rest, quellen: quellenFuer(d.quellen), zeilen: d.zeilen.map((z) => ({ ...z, verdikt: z.verdikt ? verdiktFuerLeser(z.verdikt, L) : null })) };
+  return { ...rest, quellen: quellenFuer(d.quellen), zeilen: d.zeilen.map((z) => ({ ...z, verdikt: z.verdikt ? verdiktFuerLeser(z.verdikt, L) : null })),
+    ...(d.buero ? { buero: bueroSicht(d.buero, L) } : {}) };
 }
 export function doppeltSicht(d, L) {
   if (!(L && L.darf.plan)) return verweigert(L, { faelle: [], quellen: {}, fehlend: [] });
@@ -132,15 +140,22 @@ export function vergleichSicht(r, L) {
   if (!(L && L.darf.plan)) return verweigert(L, { varianten: [], quellen: {}, fehlend: [], kopie: true, schreibt: false });
   return { ...r, quellen: quellenFuer(r.quellen), varianten: r.varianten.map((v) => varianteSicht(v, L)) };
 }
+/** LOT 4f : le Büro (fonction × jour) — domaine verwaltung du Verlauf ; sans lui, rien (pas même son existence). */
+export function bueroSicht(b, L) {
+  if (!b) return b;
+  if (!(L && L.darf.verwaltung)) return { gelesen: b.gelesen, text: b.gelesen ? null : b.text, verdikte: [] };
+  return { ...b, verdikte: verdikteFuer(b.verdikte, L) };
+}
 export function kriseSicht(k, L) {
   if (!(L && L.darf.plan)) return verweigert(L, { titel: verweigertText(L), ereignisse: [], bedeutung: [], plaene: {}, rueckfall: "", quellen: {}, fehlend: [], kopie: true, schreibt: false });
   const plaene = Object.fromEntries(Object.entries(k.plaene).map(([id, p]) => [id, varianteSicht(p, L)]));
-  const ereignisse = k.ereignisse.map((e) => ({ ...e, text: textFuer(e.text, L) })).filter((e) => e.text != null);
+  const ereignisse = k.ereignisse.filter((e) => e.domaene !== "buero" || (L && L.darf.verwaltung))
+    .map((e) => ({ ...e, text: textFuer(e.text, L) })).filter((e) => e.text != null);
   return { ...k, quellen: quellenFuer(k.quellen), ereignisse, bedeutung: k.bedeutung.map(ohneGeld), plaene };
 }
 export function lageSicht(lage, L) {
   if (!(L && L.darf.plan)) return verweigert(L, { kopf: lage ? lage.kopf : null, verdikte: [], summe: null, quellen: {}, kopie: true, schreibt: false });
-  return { ...lage, verdikte: verdikteFuer(lage.verdikte, L), quellen: quellenFuer(lage.quellen) };
+  return { ...lage, verdikte: verdikteFuer(lage.verdikte, L), quellen: quellenFuer(lage.quellen), ...(lage.buero ? { buero: bueroSicht(lage.buero, L) } : {}) };
 }
 /** Les états de lecture des sources (bande des sources) : des métadonnées du plan. */
 export function quellenSicht(q, L) {
@@ -156,6 +171,6 @@ export function signalZeileSicht(z, L) {
 }
 
 /** Les seuls fichiers qui lisent le calcul (echt.js / lage.js) : tout autre lecteur doit passer par ici (banc sicht-1218). */
-export const LAUF_LESER = Object.freeze(["echt.js", "lage.js", "signale.js", "rechnen.js", "assistent.js", "index.js", "EchtAnsicht.jsx", "QuellenBand.jsx", "Fortschritt.jsx"]);
+export const LAUF_LESER = Object.freeze(["echt.js", "lage.js", "signale.js", "rechnen.js", "assistent.js", "index.js", "EchtAnsicht.jsx", "QuellenBand.jsx", "Fortschritt.jsx", "lageTor.js"]);
 /** Les sorties vers un être humain (écran, Josan, Meine Signale) : chacune importe ce filtre (banc sicht-1218). */
-export const AUSGAENGE = Object.freeze(["EchtAnsicht.jsx", "QuellenBand.jsx", "assistent.js", "signaleTor.js"]);
+export const AUSGAENGE = Object.freeze(["EchtAnsicht.jsx", "QuellenBand.jsx", "assistent.js", "signaleTor.js", "lageTor.js"]);

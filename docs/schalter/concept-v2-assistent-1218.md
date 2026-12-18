@@ -6,6 +6,8 @@ Lue par `src/modules/v2/anschluss/schalter.js` (`v2AssistentAn`). Aucune migrati
 **Porte** : la liste des domaines de Josan, `aktiveDomaenen` (`src/lib/assistent/wissen/stellen.js`, ligne existante
 complétée par `v2DomaeneDazu`). `AssistentFrage.jsx` : aucune ligne touchée.
 
+**Profil** : jedes Profil, das die Ansicht „plan“ hat (Recht = Ansicht „plan“ des Profils).
+
 **Rückweg** : clé absente ou ≠ "an" → `aktiveDomaenen()` rend la même liste (même objet) : Josan identique.
 
 ## Ce que fait la clé

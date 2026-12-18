@@ -1,5 +1,7 @@
 # concept:v2_resilienz_1216
 
+**Profil** : kein Bildschirm — reiner Motor, von keinem Profil direkt sichtbar (nur über die V2-Bildschirme, die ihn rufen).
+
 **Clé** : `read_from["concept:v2_resilienz_1216"]` = "an" (AUS par défaut), client seulement.
 Rückweg : clé absente ou ≠ "an" → rien n'appelle `src/modules/v2/resilienz/` ; aucun écran n'importe ce module, l'app est
 identique à l'octet. Aucune donnée, aucun stockage, aucune migration.

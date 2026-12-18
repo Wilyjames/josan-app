@@ -1,5 +1,7 @@
 # concept:v2_propagation_1216 — V2 · propagation, notifications, droits (R-C, vague 2)
 
+**Profil** : kein Bildschirm — reiner Motor, von keinem Profil direkt sichtbar (nur über die V2-Bildschirme, die ihn rufen).
+
 **Livrée : AUS.** Concept §12.1–12.3 et §16.5 (rapport docs/v2-1216/rapports/R-C.md, vague 2).
 
 ## Ce que la clé couvre
