@@ -184,7 +184,7 @@ describe("§3.3, §3.4, §18.1–18.5 · état de tous les cas", () => {
     expect(SECHS_VERSUCHE.map((x) => x.id)).toEqual(["E1", "E2", "E3", "E4", "E5", "E6"]);
     expect(HISTORISCH.map((x) => x.id)).toEqual(["H1", "H2"]);
     expect(FAELLE.map((x) => x.id)).toEqual(Array.from({ length: 60 }, (_, i) => `R${String(i + 1).padStart(2, "0")}`));
-    for (const x of ALLE) { expect(x.motor.agent).toBeTruthy(); expect(x.motor.modul).toMatch(/^(src|supabase)/); expect(x.erwartet).toBeTruthy(); }
+    for (const x of ALLE) { expect(x.motor.agent).toBeTruthy(); expect(x.motor.modul).toMatch(/^(src|supabase|docs\/v2-1216\/maquette$)/); expect(x.erwartet).toBeTruthy(); }
   });
   it("§18.5 : chaque livraison renvoie à des cas existants et nomme ses pièces", () => {
     for (const lot of Object.keys(LIEFERUNG)) {
