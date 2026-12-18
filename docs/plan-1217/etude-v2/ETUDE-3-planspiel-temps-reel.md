@@ -472,3 +472,239 @@ la ligne 1801 sur PROD. Abrégé ci-dessous **CV:n°** (numéro de ligne).
 3. Le concept désigne les briques à reprendre : `zwillingZustand`/`zwilling_fakten` pour la mise à jour (CV:1216), le
    Verlauf pour le résultat (CV:1223), le lecteur Autopilot commun (CV:1084, 1273). Le lecteur unique V2
    (`anschlussLesen`) est écrit sur K mais pas encore en production.
+
+---
+
+## D. ÉCART ET ARCHITECTURE CIBLE (justifiée par les lectures A, B, C)
+
+### D.0 En une phrase
+
+**La ville V2 n'invente plus rien et ne produit aucun fait : elle se réveille sur les sonnettes que l'app fait déjà
+sonner (① `app_state_rt`, ⑥ Broadcast « zwilling », ② `rechte_rt`), relit seulement ce qui a bougé par des portes qui
+existent déjà (`verlauf_seite`, l'état « Ein Zustand » déjà en mémoire, les clés `app_state` changées, le lecteur unique
+V2), et repeint seulement les quartiers touchés, avec la date et la source de chaque chose.**
+
+### D.1 L'écart, mesuré
+
+| Ce que demande la Chefin | Aujourd'hui (A, B) | Écart |
+|---|---|---|
+| « Tout ce qui se passe dans l'application » | 3 voies seulement : chaîne des heures, dossiers, réglages du Zwilling (B.1) ; ≈ 20 domaines sur 30 lignes de B.2 = **non** | Il manque les **objets** (chantiers, vacations, véhicules, lits, matériel, documents, comptes) et le **fil des événements**. |
+| « En temps réel » | relecture des dossiers toutes les **60 s** (`appDaten.jsx:53-64`) ; le reste **à l'ouverture** | Il faut un **réveil** (< 5 s visé) au lieu d'une minuterie. |
+| « De façon automatique » | rien ne s'abonne : 0 occurrence de `subscribe` / `zwillingZustand` / `broadcast` dans `planspiel1215/**` | Il faut écouter les canaux qui sonnent déjà (B.0 ①②⑥). |
+| « Un jumeau » | ville = **maquette figée** filtrée (1 320 éléments figés, catalogue du 13.12., moteur copié le 15.12., histoires sur la Übungswelt) (A.5, A.6) | La forme de la ville doit venir **des données réelles**, plus d'une maquette. |
+| Règles du concept (C.8) | pas de date/source par élément ; pas d'état « hors ligne » ; pas de « depuis ta dernière lecture » | À ajouter partout. |
+
+### D.2 Les sources : ce qu'on prend, ce qu'on refuse, pourquoi
+
+**Couche 1 — LES SONNETTES (« quelque chose a bougé »)**. Aucune donnée, seulement un réveil. Toutes existent et
+sonnent déjà dans chaque session ; s'y ajouter ne coûte rien au serveur.
+
+| Sonnette | Ce qu'elle dit | Pourquoi elle | Preuve |
+|---|---|---|---|
+| ① `app_state_rt` par `window.storage.subscribe(onChange)` | « la clé `K` a changé » (`{ key, eventType }`), un seul canal par onglet, plusieurs écouteurs | Presque tous les domaines vivent dans des clés `app_state` (registre, B.0) ; RLS : qui ne lit pas la clé n'est pas réveillé | `src/supabase.js:511-541` ; mesure « +0,3 s » (`src/supabase.js:486-495`) |
+| ⑥ Broadcast « zwilling » par `zwillingEchtzeit(beiSignal, { an: zustandAn })` | « une table du Zwilling a été écrite » (faits, catalogue, Soll, Fristen, titulaires, remplacements) | Couvre le Zwilling, que ① ne couvre pas ; déjà regroupé (2 s sous `zwilling:echo_still_1216` = an) ; même sujet = même canal (`data/broadcast.js:93` `themen.get(topic)`) | `zwillingZustand/echtzeit.js:18-28` ; migration `20261213730500…:58-64` |
+| ② `rechte_rt` | « les droits ont changé » | La ville doit se refermer/rouvrir quand un droit ou une suppléance change (CV:1254, R30) | `src/lib/rechte.js:205-220` |
+| L'état « Ein Zustand » en mémoire : `zustandAbonnieren(f)` | « la file des faits relue a changé » | **Déjà relue** par la coque (`tagesbericht/schalter.js:415` → `useZwillingZustand`, `zwillingZustand/laden.js:75-91`) : la ville s'abonne au magasin, **zéro lecture en plus** | `zwillingZustand/zustand.js:31-33` |
+
+**Couche 2 — LE CONTENU (« qu'est-ce qui a bougé »)**. Lu seulement après une sonnette, seulement pour ce qui a bougé.
+
+| Contenu | Porte (existante) | Garde ③ (`fixtures/fonctions-serveur-6346443653.json`) | Droits | Ce qu'il nourrit dans la ville |
+|---|---|---|---|---|
+| **Le fil** : chaque opération de l'app, datée, avec domaine, action, rôle, ref | `verlauf_seite(p_domaene, p_von, p_bis, p_ref, p_vor_am, p_vor_id, p_limit ≤ 500)` | `verlauf_seite` **présente** (vérifié) | serveur : tout pour `verlauf.alle_lesen`, sinon les domaines de mes menus (`verlauf_lesbare_domaenen`), mes refs, mes profils ; montants masqués sans `lohn.betraege_lesen` (`verlauf_ohne_betraege`) — `supabase/migrations/20261103177500_h2_verlauf_lese_index.sql:142-252` | le **journal de la ville** (« ce qui a changé depuis ta dernière lecture », CV:779) et l'animation de chaque événement sur son bâtiment |
+| **Les faits du Zwilling** (rouge / orange / info, inhaber) | déjà en mémoire (`zustandStand()`) ; sinon `zwilling_fakten_lesen` | présente | `inhaber` + liste `GESCHUETZT` (paie, Krankmeldung, Abwesenheit offen) jamais montrée hors profil (`zustand.js:19`) | la **couleur d'alerte** des bâtiments |
+| **L'état des objets** (semaine, personnes, véhicules, lits, matériel, Vertretungsplan, catalogue) | **lecteur unique V2 `anschlussLesen`** (`v2/anschluss/lesen.js:55`, K) nourri par ce que l'app a déjà chargé (`appStand`, K) ; une clé changée (①) → relire **cette** clé par `storage.get` (la porte de l'app) | aucun `.rpc` neuf (le lecteur est pur, `lesen.js:12-16`) ; `tagesbericht_vertretungsplan` et `zwilling_katalog_stand` présents | RLS `app_state_lesbar` ; « nur ob, nie warum » pour les absences (`v2/anschluss/quellen.js:16`, K) ; masquage `v2/propagation/sichtbarkeit.js` (PROD) | les **quartiers** (chantiers, vacations, parc, logement, matériel, bureau) et leurs **verdicts** (prêt / à confirmer / impossible / non lu) |
+| La chaîne des heures, Soll, dossiers, réglages, Netz-Verlauf, Eskalation, Drähte | les `LESER` + `LESER_PLUS` d'aujourd'hui (`host/quellen.js:32-41`, `host/quellenLeser.js:66-75`) | déjà conformes | inchangés | gares, trains, réglages (comme aujourd'hui, mais relus au réveil) |
+| Les niveaux d'autonomie et ce que l'Autopilot a fait | niveaux : lecteur unique `src/lib/vernetzung/stufe.js` (`concept:vernetzung_1217` = an, PS:49) ; actes : le **fil** (Verlauf) + les lectures du pupitre P1 (`zwilling_auftraege_lesen`, `netz_zwilling_verlauf`, A.7) | `netz_zwilling_verlauf` présent ; `zwilling_auftraege_lesen` **à vérifier** dans le relevé avant usage (non vérifié ici) | Leitung pour l'autonomie (`host/quellen.js:37`) | le quartier « Autopilot » : réglage **et** actes, séparés (CV:1051, 1105) |
+
+**Ce qu'on refuse, et pourquoi** :
+1. **Ajouter des tables à la publication Realtime** : refusé. Coût mesuré « 43 % der DB-Zeit »
+   (`20261103120300_perf_realtime_publikation.sql:5-8`) et décision du propriétaire du 05.11. de les retirer
+   (`20261105030400…:1-31`). Les sonnettes ①⑥ suffisent.
+2. **Nouveau déclencheur, nouvelle fonction serveur, nouvelle table** : refusé pour la première étape (ordre de la
+   Chefin : aucune migration ; garde ③ du Planspiel : aucune fonction absente du relevé). Une seule exception est
+   discutée en E (lot facultatif) : si la mesure montre que ① ne réveille pas pour un domaine qui écrit **seulement** au
+   Verlauf.
+3. **Tout relire toutes les N secondes** : refusé (coût × 15 profils, et contraire à CV:1244 « ne recalculer que les
+   objets potentiellement modifiés »). La minuterie de 60 s reste seulement comme **filet** si la sonnette est morte.
+4. **Que la ville produise des faits ou des alertes** : refusé (CV:958 « éviter un deuxième producteur de fait » ;
+   CV:910 un seul exécuteur par geste). La ville n'appelle jamais `zwilling_fakten_melden` ni `zwilling_ereignis_melden`.
+5. **Lire la paie** : refusé. Paie : à vérifier par la fenêtre B. La ville filtre en plus côté client tout domaine
+   `lohn*` (comme `gestenBruecke.js:55` LOHN_RE) et n'affiche la gare 6 qu'en « nur sichtbar » (`p1b-app.js:106`).
+6. **Les clés interdites** (`verlauf:kv`, `notifications:kv`, … `_regeln.js:39`) : jamais lues. Le Verlauf se lit
+   **seulement** par la porte `verlauf_seite`.
+
+**Condition préalable à vérifier (non relevée dans PS)** : le Verlauf n'arrive en table que si le mode d'écriture du
+poste qui écrit est `dual` ou `tables` (`src/lib/verlaufTabelle.js:60-63` ; `src/lib/verlauf.js:427-470`). En mode `kv`
+il reste dans le KV (clé interdite à la ville). **La coordination doit relever `read_from.verlauf` en production avant
+le lot E3.** Si c'est `kv`, le fil de la ville sera vide et le dira (« Verlauf nicht gelesen »), jamais « rien ne s'est
+passé ».
+
+### D.3 Le chemin jusqu'à l'écran (étage par étage)
+
+```text
+ Écriture dans l'app (un geste d'un module, un cron, l'Autopilot)
+      │ (déjà aujourd'hui)
+      ├─► app_state + app_state_signal ──► ① app_state_rt ─┐
+      ├─► tables du Zwilling ─────────────► ⑥ « zwilling » ─┤   SONNETTES (aucune donnée)
+      ├─► role_permissions ───────────────► ② rechte_rt ────┤
+      └─► event_log (Verlauf, si dual/tables)               │
+                                                            ▼
+ [P] host/puls.js  (NEUF, dans planspiel1215/host — couvert par la garde H4)
+      · écoute seulement si la clé AN et la ville à l'écran (`.ps1215` présent, onglet visible)
+      · trie la sonnette : clé → domaine (table tirée du registre `src/data/quellenRegister.js`)
+      · regroupe : une relecture au plus toutes les 2 s (même règle que `echoStill`), 5 s si charge (D.5)
+                                                            ▼
+ [L] relecture CIBLÉE (portes existantes)
+      · fil : verlauf_seite(p_von = dernière heure vue − 2 min de marge, p_limit 200), dédoublonné par server_id
+      · clé(s) app_state changée(s) : storage.get(clé)  → appStand / anschlussLesen
+      · Zwilling : zustandStand() (déjà relu par la coque)
+      · si un domaine du LESER est touché : seulement ce lecteur-là
+                                                            ▼
+ [R] lecteurs PURS (lesen/*.js, garde ④)
+      · neuRechnenNoetig(basisAlt, basisNeu) : même version → rien (`neuberechnen.js:37-43`, K)
+      · invalidierung(...) : seulement les engagements touchés (`neuberechnen.js:141-196`, K)
+      · rechnungsId / ergebnisGilt : résultat tardif ignoré (`neuberechnen.js:46-49`, K ; CV:1246)
+      · NOUVEAUX : lesen/fil.js (événements → bâtiments), lesen/quellenStand.js (6 états de source, CV:949-956)
+                                                            ▼
+ [M] neuMalen() / liveSetzen (existants, `host/neuMalen.js:3-10`) → la ville repeint les quartiers touchés,
+      allume l'événement sur son bâtiment (comme l'animation des dossiers d'aujourd'hui, `p3-karte.js:588-596`),
+      et ajoute une ligne au journal « Seit deinem letzten Blick » (date, domaine, action, rôle — jamais de nom hors Leitung).
+```
+
+### D.4 La latence (ce qu'on peut promettre, ce qui reste à mesurer)
+
+| Étape | Valeur | Source |
+|---|---|---|
+| écriture → sonnette ① | **+0,3 s mesuré** (26.08.) | `src/supabase.js:486-495` |
+| écriture → sonnette ⑥ | immédiat côté serveur (par instruction) ; client regroupé ≤ 2 s | migration `20261213730500…:12-14` ; `echtzeit.js:22` |
+| regroupement de la ville | 2 s (5 s sous charge) | choix D.3 |
+| relecture `verlauf_seite` | **non mesuré** (index `event_log_verlauf_lese_idx` posé, `…h2_verlauf_lese_index.sql`) | à mesurer en staging (E) |
+| calcul + peinture | cible concept < 300 ms pour une interaction locale, **non mesuré** | CV:1248 |
+| **Total visé** | **≈ 3 à 5 s** entre le geste et la ville, à **prouver** par mesure (deux navigateurs, staging) avant d'allumer | CV:1248 (« ces objectifs n'ont pas été mesurés ») |
+| Filet si sonnette morte | relecture complète toutes les 60 s (comme aujourd'hui) + bandeau « Live unterbrochen seit hh:mm » | statut lu par `kanalStatusLeser` (`src/supabase.js:531`) |
+
+### D.5 Le coût et la charge
+
+- **Serveur, sonnettes** : **0** canal neuf, **0** déclencheur, **0** table publiée. ① et ⑥ sont déjà ouverts dans
+  chaque session (`supabase.js:512-541` ; `tagesbericht/schalter.js:415`) ; un écouteur de plus est local à l'onglet.
+- **Serveur, relectures** : au plus **une** relecture du fil par onglet par fenêtre de regroupement, **seulement** si la
+  ville est à l'écran et l'onglet visible (même condition que la relecture de 60 s : `appDaten.jsx:58-60`). Pire cas
+  théorique : 15 profils de bureau (`host/schalter.js:10`) × 1 onglet × 30 relectures/min = 450 lectures/min ; en
+  régime « 5 s » : 180/min. **Ce chiffre est un plafond théorique, pas une mesure** : la ville n'est ouverte que par
+  quelques personnes à la fois. Mesure obligatoire en staging (lot E3) avant d'allumer.
+- **Navigateur** : les lecteurs ne recalculent que les engagements touchés (`invalidierung`) ; la ville garde au plus
+  N événements du fil en mémoire (proposition : 200, comme `p_limit`), les plus anciens partent au « Verlauf » complet.
+- **Bundle** : `planspiel.gen.js` fait 17 066 lignes ; le retirer de la maquette (D.8) **allège** l'onglet.
+
+### D.6 Hors ligne, reconnexion, deux postes
+
+- **Hors ligne** (`navigator.onLine === false` ou canal fermé) : la ville garde la **dernière valeur datée** et affiche
+  « Offline · Stand hh:mm » (CV:953). Aucun élément ne change de couleur faute de nouvelles.
+- **Reconnexion** : une seule relecture du fil depuis la dernière heure vue (marge 2 min), dédoublonnée par
+  `server_id` ; les écritures faites hors ligne par d'autres postes arrivent quand **eux** se reconnectent
+  (`verlaufNachholen`, `src/lib/verlauf.js:1771-1782`) : elles portent leur **heure d'origine** (`ts` frappé avant la
+  file, `verlauf.js:420-427`) — la ville les range à leur heure et les marque « nachgereicht ». Aucun doublon (R35).
+- **Deux postes** : chacun reçoit la même sonnette et relit par les mêmes portes ; ils voient la même ville au droit
+  près (R20). Une copie (Probe) ne se mélange jamais au réel : bandeau permanent (CV:783).
+- **Changement de semaine pendant une relecture** : résultat tardif ignoré (`ergebnisGilt`, R28).
+
+### D.7 Droits et confidentialité
+
+| Qui | Voit la ville ? | Ce qu'il voit | Preuve / règle |
+|---|---|---|---|
+| **Mitarbeiter** | **non** (inchangé) | — ; sa propre activité reste dans l'app MA. Une « ville du Mitarbeiter » n'est **pas** proposée ici (hors ordre). | `host/schalter.js:9-10` ; CV:808 (« ni les coûts internes ni le détail des absences des collègues ») |
+| **15 profils de bureau** (`PLANSPIEL_PROFILE`) | oui (onglet bureau) | les quartiers de leurs domaines ; le **fil** filtré **par le serveur** (`verlauf_lesbare_domaenen`) ; les autres domaines apparaissent en gris « nicht freigegeben », sans détail ni compte (CV:956) | `PlanspielTor.jsx:155` ; `h2_verlauf_lese_index.sql:142-252` |
+| **Leitung** (Geschäftsführung, Administrator : `PLANSPIEL_LEITUNG`) | oui | en plus : autonomie, modèles, noms/identifiants de personnes et profils (règle `sichtbarkeit.js` : « ne sortent que vers la Leitung ») | `host/schalter.js:12` ; `v2/propagation/sichtbarkeit.js` en-tête l. 11 |
+| **Geschäftsführung** | oui | en plus : réglages du pupitre (P1) | A.7 |
+| **Profils Geld** | oui | montants **agrégés** seulement, jamais par personne, jamais < 3 éléments | `sichtbarkeit.js` en-tête l. 12-13 ; CV:1256 |
+| **Lohnbuchhaltung** | selon `PLANSPIEL_PROFILE` | rien de la paie dans la ville ; paie : à vérifier par la fenêtre B | `p1b-app.js:106` |
+
+Règles absolues :
+- **Motif d'absence : jamais** (ni texte, ni couleur, ni compte par motif). Une personne absente = « nicht verfügbar »
+  (« nur ob, nie warum » `v2/anschluss/quellen.js:16`, K ; CV:305). Les types `krankmeldung`, `abwesenheit_offen` sont
+  dans `GESCHUETZT` (`zustand.js:19`) : la ville ne les montre pas hors de leur inhaber.
+- **Paie détaillée : jamais.** Montants du fil masqués par le serveur (`verlauf_ohne_betraege`) ; domaine `lohn*`
+  filtré en plus côté client.
+- **Suppléance expirée / droit retiré** : sonnette ② → la ville relit les droits et se referme sur ce qui n'est plus
+  permis (R30) ; les fiches ouvertes se ferment.
+- **Le serveur reste juge** : la ville ne cache que pour l'écran ; tout ce qu'elle reçoit est déjà filtré par RLS et
+  portes (CV:1242).
+
+### D.8 Ce qui disparaît (données inventées ou figées)
+
+| À retirer | Pourquoi | Remplacé par |
+|---|---|---|
+| `daten.json` « Übungswelt (erfunden) » (chaîne, 3 Baustellen, Abläufe, signaux) | inventé (`adapter.js:3`) | lectures réelles (gares O3, projets, dossiers) + quartiers V2 |
+| Les ≈ 1 320 éléments figés `stadt/schicht-*.js` et leurs phrases | texte de l'ancienne ville 3D | un bâtiment **par objet réel** (chantier, vacation du jour, véhicule, maison, article, fonction de bureau, Ablauf) |
+| `katalog-1213.json` (copie du 13.12.) pour les fiches de ligne | copie périmée (`p4-blatt.js:255-258`) | `zwilling_katalog_stand` / catalogue lu |
+| `stadt/motor-echt.gen.js` (moteur copié le 15.12.) | copie figée | les modules purs de l'app importés directement par les lecteurs |
+| Libellés d'arcs non filtrés (`p6-seite.js:57-70`, `p3-karte.js:524-534`) | maquette | arcs calculés depuis les relations réelles (Zuteilungen ressource ↔ engagement, `v2/propagation/dossier.js`) |
+| Histoires « Rundgang » / « Regelkreis » sur la Übungswelt, horloge du 14.12. | inventé | histoires rejouées **depuis le fil réel** (« voici ce qui s'est passé ce matin ») |
+| Historique local `localStorage app:planspiel-1215:motor` | mémoire de l'appareil (`p2-motor.js:12-14`) | le Verlauf (« Von dir eingestellt » = mes lignes du fil) |
+| Nom de profil « QM » de la maquette | ≠ `DROLE_LABEL` (`adapter.js:30`) | `DROLE_LABEL` |
+| `stadt/schluessel.gen.json` (clés du 15.12.) | figé | `schalterAn` / carte lue (déjà fait dans l'app) |
+| Couche V2E « Baustellen A · B · C (erfunden) » | inventé (`V2StadtSchicht.jsx:39`, V2E) | verdicts réels par `anschlussLesen` (clé `concept:v2_echte_daten_1217`) |
+
+**Ce qui reste figé, honnêtement** : la **forme** (palette crème et or, plan des quartiers, icônes) et les **textes
+d'aide** des organes. Ils sont du dessin, pas des données ; chacun porte « Beschreibung » et aucune quantité.
+
+### D.9 Chaque domaine dans la ville (élément, état, geste)
+
+Règle commune : **état = icône + mot + couleur** (jamais la couleur seule, R34) ; chaque élément porte
+« Stand hh:mm · Quelle » ; clic = fiche (conditions vérifiées / ouvertes / inconnues, CV:334) ; dans la fiche,
+« Im Modul öffnen » ouvre le module **avec le contexte** (date, chantier, vacation, CV:732) ; retour = même endroit.
+États communs de source (CV:949-956) : **gelesen** · **teilweise** · **offline (Stand hh:mm)** · **veraltet** ·
+**widersprüchlich** · **nicht freigegeben** ; une donnée non mesurée = gris « nicht gemessen », jamais 0 (garde ⑤
+`zero-invente`, `_regeln.js:164-168`).
+
+| Domaine (B.2) | Élément dans la ville | États (icône + mot) | Événements qui l'animent (fil) | Geste |
+|---|---|---|---|---|
+| Plan / Wochenplan | **quartier « Woche »** : une rue par jour, une maison par chantier du jour, une fenêtre par poste | bereit ✓ · zu bestätigen ? · nicht möglich ✕ · nicht gelesen — | semaine publiée, Schicht zugewiesen/verschoben | fiche du poste → « Im Wochenplan öffnen » |
+| Bestätigung | fenêtre du poste qui s'allume | bestätigt ✓ · offen ⏳ · Antwort auf alte Version ↺ (CV:378) | MA bestätigt | voir la vacation |
+| Durchführung | porte de la maison | anwesend ✓ · Kontrolle offen ⏳ | Präsenz kontrolliert | ouvrir le contrôle |
+| Tagesbericht | boîte aux lettres du chantier | eingereicht ✓ · fällig ⏳ · überfällig ! (selon échéance, CV:432) | rapport déposé, rappel cron | ouvrir le rapport |
+| LN | tampon sur la maison | angefordert · eingereicht · unterschrieben ✓ · abgelehnt ✕ · Korrektur ↺ | les 5 actions LN | ouvrir le LN |
+| Freigabe / Zeitbefund | gare 6 « nur sichtbar » | aucun état chiffré | — | aucun (paie : à vérifier par la fenêtre B) |
+| Projekte / LV | **quartier « Projekte »** : un immeuble par projet, jauge LV | LV ok · LV knapp ! · Nachtrag offen ⏳ | projet angelegt, Mehrleistung, LV-Verbrauch | ouvrir le projet |
+| Statistik / Bilanz | gare 7 + panneau « Entscheidungen » | vorgeschlagen · entschieden · gemessen | Entscheidung vorgeschlagen | ouvrir la décision |
+| Fuhrpark | **garage** : une place par véhicule | frei ✓ · zugeordnet · gesperrt/TÜV ✕ · Schaden ! | Zuordnung, Schaden, Fristen (cron) | ouvrir le véhicule ; trajets qui en dépendent (CV:334) |
+| Fahrgemeinschaft | **routes** entre garage et chantiers | Analyse nicht gestartet · Vorschlag · Besatzung bestätigt ✓ · gefahren (CV:1099) | Fahrt angelegt / geändert | ouvrir la Fahrgemeinschaft |
+| Kraftstoff | **station-service** | Beleg offen ⏳ · zu prüfen ? · übertragen ✓ (jamais automatique, CV:1089) | Anfrage, Beleg, Lexoffice | ouvrir le Beleg |
+| Unterkunft | **maisons d'hôte** : un lit par place, une rangée par nuit | belegt ✓ · Nacht fehlt ! · storniert ✕ | Zuordnung, Aufenthalt entfernt, Fristen | ouvrir la maison ; nuits qui en dépendent |
+| Material | **entrepôt** : rayons par article | verfügbar ✓ · reserviert · knapp ! · defekt ✕ | Ausgabe, Rückgabe, Bestand (cron) | ouvrir l'article |
+| Büro / Verwaltung / Stammdaten | **mairie** : un guichet par fonction de bureau | besetzt ✓ · in Vertretung ↔ · ohne Relais ! (CV:861-866) | dossier, Austritt, Vertretung | ouvrir la fonction / la suppléance |
+| Dokumente / Qualifikationen | **école** (Einweisung) + registre | gültig ✓ · läuft ab ⏳ · abgelaufen ✕ · nicht gelesen — | Nachweis läuft ab (cron) | ouvrir l'obligation (sans motif privé) |
+| Abwesenheiten (sans paie) | **aucun bâtiment propre** : seulement l'effet sur le poste (« nicht verfügbar ») | nicht verfügbar | (aucun motif, aucun type montré) | aucun (le motif reste dans le module, CV:305) |
+| Koordination / Todo / Entscheidungen | **place du marché** : tableau des décisions | offen · entschieden · erledigt | Entscheidung, Erinnerung | ouvrir la décision |
+| Ketten / Abläufe / Netz | **les trains** (comme aujourd'hui) + gares d'Ablauf | gestartet · Schritt n/m · Eskalation ! · fertig ✓ | démarré, pas suivant, fin, Eskalation | ouvrir le dossier ; « Einstellen » (O5) |
+| Vernetzung / Autopilot | **centrale** : un cadran par domaine (niveau 1–5 + source du niveau, CV:1078) et un compteur d'actes du jour | Stufe n (Quelle) · heute: n Aktionen · Fehler ! · gestoppt ■ | actes de l'Autopilot (fil), ordres `zwilling_auftraege` | ouvrir le pupitre (P1, GF) |
+| Josan-Assistent / Smart | **kiosque** | Frage gestellt · Dauerauftrag läuft · Fehler ! | Dauerauftrag, Bilanz | ouvrir Smart |
+| Zwilling (faits) | **drapeaux** sur les bâtiments concernés | rot ! · orange ⚠ · info i (`schwere`) | fait publié / levé (avec preuve, CV:947) | ouvrir le fait |
+| Chat / Mitteilungen / Anschläge | **poste** (bureau de poste) : un compteur, **jamais le texte** | neue Nachricht · Anschlag neu | message envoyé (fil, sans contenu) | ouvrir le chat |
+| Glocke / Push | cloches sur la mairie (pour moi seulement) | n neu | cloche reçue | ouvrir la Glocke |
+| Comptes / accès | **portail** de la ville (Leitung) | Einladung offen · Konto aktiv · Recht geändert | invitation, droit changé (②) | ouvrir les droits |
+| Notation / Erfahrung | annexe de la mairie | Regel geändert | règle de notation | ouvrir |
+| Arbeitsunfall | **voie prioritaire** séparée (CV:901, 918), sans détail | gemeldet ! · in Bearbeitung | accident déclaré (sans contenu) | ouvrir dans la voie prévue |
+| Papierkorb / Audit | arrière-cour | wiederhergestellt · Nachfassen offen | restaurer, Nachfassen | ouvrir |
+| V2 (verdicts) | couleurs des fenêtres du quartier « Woche » et des ressources | bereit · zu bestätigen · nicht möglich (avec « Daten fehlen: … », `datenFehlen.js:39-44`, K) | recalcul après une sonnette | ouvrir le dossier V2 |
+| Mitarbeiter-App | (pas de quartier MA) : ses gestes apparaissent sur l'objet qu'ils touchent | — | confirmer, signaler, demander | — |
+| Technique / écran | hors ville | — | — | — |
+| Paie | **jamais** | — | — | paie : à vérifier par la fenêtre B |
+
+### D.10 « Clé AUS = app identique »
+
+- **Une clé neuve, livrée AUS** : `planspiel:jumeau_live_1218` (nom proposé). AUS (absente, illisible, toute valeur
+  ≠ « an ») : `host/puls.js` ne s'abonne à rien, ne relit rien, ne monte aucun journal ; la ville est **identique à
+  l'octet** à aujourd'hui. Preuve : la garde ⑦ (`garde-aus-octet.test.jsx`, empreintes SHA-256 du rendu,
+  `fixtures/aus-6346443653.json`) étendue à la ville avec la clé AUS.
+- **Les objets réels** (quartiers V2) dépendent **en plus** de `concept:v2_echte_daten_1217` (K, AUS) : sans elle, pas
+  de quartier V2 (la ville d'aujourd'hui).
+- **Le retrait de la maquette** (D.8) se fait sous une **troisième** clé `planspiel:ohne_maquette_1218` (AUS) : tant
+  qu'elle est AUS, la ville d'aujourd'hui (maquette filtrée) reste servie. On ne supprime les fichiers figés qu'après
+  plusieurs jours AN sans retour arrière (comme `hotfix:alt_weg_1217`, PS).
+- **Fichiers épinglés jamais touchés** : `App.jsx`, `AssistentFrage.jsx`, `ZwillingModulBand.jsx`, `MeinZwilling.jsx`,
+  `LeitstandPremium.jsx`, `planZwilling.js`, `NetzCockpit.jsx`. Les trois portes de montage (`tagesbericht/index.js:19`,
+  `Leitstand.jsx:343`, `ReglerSeite.jsx:202`) restent telles quelles : tout le neuf vit **derrière** `PlanspielTor.jsx`
+  (voisin, déjà le point d'entrée).
+- **Éteindre en cours de route** (CV:1262) : clé repassée AUS → la ville se désabonne au prochain rendu, garde sa
+  dernière image datée, aucune écriture annulée (la ville n'écrit rien).
