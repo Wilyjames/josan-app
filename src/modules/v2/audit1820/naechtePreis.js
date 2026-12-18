@@ -8,8 +8,10 @@
 import { aufenthaltNaechte } from "../kern/index.js";
 
 const NICHT = "nicht gemessen";
-const tausender = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-const euro = (n) => `${tausender(n)} €`;
+const tausender = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+// C2-RELECTURE-C2-MOTEURS (I25) : un montant se compte en CENTIMES entiers (avant : arrondi à l'euro → « 3 Nächte × 12 € =
+// 37 € » pour 12,34 €, « 84 Nächte × 0 € = 34 € » pour 0,40 €, summe 37.019999999999996). Euros entiers : texte inchangé.
+const euroCent = (c) => `${tausender(Math.trunc(c / 100))}${c % 100 ? `,${String(c % 100).padStart(2, "0")}` : ""} €`;
 
 /**
  * Total simulé d'un séjour.
@@ -29,10 +31,11 @@ export function naechteKosten({ anreise, abreise, personen = 1, preisJeNacht = n
     return { soll, berechnet: b, preisJeNacht: null, summe: null, teilsumme: null, vollstaendig, grenze,
       text: `${soll} Nächte · Preis je Nacht ${NICHT} · Summe ${NICHT}` };
   }
+  const preisCent = Math.round(preis * 100);
   if (!vollstaendig) {
-    return { soll, berechnet: b, preisJeNacht: preis, summe: null, teilsumme: b * preis, vollstaendig: false, grenze,
-      text: soll === 0 ? `Keine Nacht angefragt · Summe ${NICHT}` : `${grenze} · Teilsumme ${euro(b * preis)} · Summe unvollständig, kein Gesamtpreis` };
+    return { soll, berechnet: b, preisJeNacht: preis, summe: null, teilsumme: (b * preisCent) / 100, vollstaendig: false, grenze,
+      text: soll === 0 ? `Keine Nacht angefragt · Summe ${NICHT}` : `${grenze} · Teilsumme ${euroCent(b * preisCent)} · Summe unvollständig, kein Gesamtpreis` };
   }
-  return { soll, berechnet: b, preisJeNacht: preis, summe: soll * preis, teilsumme: soll * preis, vollstaendig: true, grenze: null,
-    text: `${soll} Nächte × ${euro(preis)} = ${euro(soll * preis)} (simuliert, ganzer Zeitraum berechnet)` };
+  return { soll, berechnet: b, preisJeNacht: preis, summe: (soll * preisCent) / 100, teilsumme: (soll * preisCent) / 100, vollstaendig: true, grenze: null,
+    text: `${soll} Nächte × ${euroCent(preisCent)} = ${euroCent(soll * preisCent)} (simuliert, ganzer Zeitraum berechnet)` };
 }
