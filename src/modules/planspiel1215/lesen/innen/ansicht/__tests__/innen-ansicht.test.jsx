@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
-import InnenAnsicht, { ART_TEXT, WERT_TEXT, label, umlautText, zielDomaene, ZIEL_DOMAENE, trifft, INNEN_ANSICHT_SCHALTER, wertText, kwText, datumText, zielName, KARTEN_MAX, OFFEN_MAX } from "../InnenAnsicht.jsx";
+import InnenAnsicht, { ZEILEN_MAX, ART_TEXT, WERT_TEXT, label, umlautText, zielDomaene, ZIEL_DOMAENE, trifft, INNEN_ANSICHT_SCHALTER, wertText, kwText, datumText, zielName, KARTEN_MAX, OFFEN_MAX } from "../InnenAnsicht.jsx";
 import { innenCss, JETONS } from "../stil.js";
 import { regelUi, regelPaie } from "../../../../__tests__/planspiel-1215-garde/_regeln.js";
 import { DOMAENEN, PFADE } from "./_daten.js";
@@ -39,7 +39,7 @@ describe("Vue d'un intérieur", () => {
       for (const p of PFADE[d]) expect(s).toContain(p.titel);
       for (const o of r.objekte.slice(0, 5)) expect(s).toContain(o.titel.replace(/&/g, "&amp;"));
       for (const a of r.ablaeufe.slice(0, 3)) expect(s).toContain(a.ablaufId ? (a.name || a.ablaufId).replace(/&/g, "&amp;") : "");
-      for (const g of r.gesten) if (typeof g.link === "string" && g.link.startsWith("/")) expect(s).toContain(`href="${g.link.replace(/&/g, "&amp;")}"`);
+      for (const g of r.gesten.slice(0, ZEILEN_MAX)) if (typeof g.link === "string" && g.link.startsWith("/")) expect(s).toContain(`href="${g.link.replace(/&/g, "&amp;")}"`);
       expect(s).not.toMatch(/href="(?!\/)/);
       for (const n of r.nichtGelesen) expect(s).toContain(n.text.replace(/&/g, "&amp;"));
       expect(s).not.toMatch(/<select|<form|method=|undefined|NaN|\[object/);
@@ -167,6 +167,26 @@ describe("Vue d'un intérieur", () => {
     expect(css).toContain("var(--akzent-tx,#9FEAFF)");
     expect(css).toContain("var(--pl-glas-dicht,rgba(7,16,24,.9))");
     expect(css).toMatch(/font-family:var\(--jf,/);
+  });
+  it("listes longues : au plus ZEILEN_MAX lignes, puis « Alle n zeigen » → onAlle ; clés stables sans gesteId (0 avertissement)", () => {
+    const fehler = vi.spyOn(console, "error").mockImplementation(() => {});
+    const r = DEMO.profil();
+    expect(r.gesten.length).toBeGreaterThan(ZEILEN_MAX);
+    const s = html(r, { onAlle: () => {} });
+    const gestenTeil = s.slice(s.indexOf('Gesten<span class="pi-anz">'));
+    expect((gestenTeil.match(/<li /g) || []).length).toBe(ZEILEN_MAX);
+    expect(gestenTeil).toContain(`Alle ${r.gesten.length.toLocaleString("de-DE")} zeigen`);
+    const vollS = html(r, { alle: ["gesten"] }), voll = vollS.slice(vollS.indexOf('Gesten<span class="pi-anz">'));
+    expect((voll.match(/<li /g) || []).length).toBeGreaterThan(ZEILEN_MAX);
+    const onAlle = vi.fn();
+    const baum = entfalten(InnenAnsicht({ innen: r, onAlle }));
+    baum.find((e) => e.type === "button" && /pi-mehr/.test(e.props.className || "")).props.onClick();
+    expect(onAlle).toHaveBeenCalledWith("gesten");
+    html({ titel: "T", stand: {}, objekte: [], gesten: [{ titel: "a" }, { titel: "b" }], ablaeufe: [{ name: "x", laufend: 1, schritte: [{ titel: "s" }, { titel: "t" }] }], signale: [{ titel: "y", anzahl: 1 }, { titel: "z", anzahl: 2 }] });
+    html(DEMO.profil());
+    expect(fehler).not.toHaveBeenCalled();
+    fehler.mockRestore();
+    expect(html(r)).toContain(`+${(r.gesten.length - ZEILEN_MAX).toLocaleString("de-DE")} weitere`);
   });
   it("sans droit : « Kein Recht », aucun contenu ; sans onZiel : liens inertes", () => {
     const s = html({ domaene: "fuhrpark", verweigert: true }, { pfad: PFADE.fuhrpark });
