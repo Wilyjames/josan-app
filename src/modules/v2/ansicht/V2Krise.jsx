@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { v2KriseAn } from "./schalter.js";
 import { kriseBild } from "./krise.js";
 import { PLAENE } from "./kriseWelt.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtKrise } from "../anschluss/EchtAnsicht.jsx"; import { kriseVollDazu } from "./krise/Krise1640.jsx"; import FahrzeugFahrten from "./warum/FahrzeugFahrten.jsx"; import { KostenZelle } from "./zwilling/kriseFinition.jsx"; import { kriseFinitionAn, festSatz } from "./zwilling/kriseFinition.js";   /* fenêtre P lot P-B : concept:v2_krise_finition_1218 (AUS : à l'octet) */   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtKrise } from "../anschluss/EchtAnsicht.jsx"; import { kriseVollDazu } from "./krise/Krise1640.jsx"; import FahrzeugFahrten from "./warum/FahrzeugFahrten.jsx"; import { KostenZelle } from "./zwilling/kriseFinition.jsx"; import { kriseFinitionAn, festSatz } from "./zwilling/kriseFinition.js";   /* fenêtre P lot P-B : concept:v2_krise_finition_1218 (AUS : à l'octet) */   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { nachweisDazu } from "./ressourcen/nachweisHost.jsx";   /* C2-RESSOURCES : concept:v2_ressourcen_1219 AN → le Machbarkeitsnachweis (7.9) dessous ; AUS : l'élément tel quel, rien chargé */
 
 const werkzeuge = () => import("../../unterkunft/entscheidung.js");
 
@@ -92,5 +92,5 @@ function Inhalt() {
 
 export function V2Krise() {
   if (!v2KriseAn()) return null;
-  return datenWahl({ fiktiv: () => kriseVollDazu(<Inhalt />), echt: () => <EchtKrise /> }).daten;   // V2-TERRAIN LOT 4 : concept:v2_krise_voll_1218 AN → l'écran de 16:40 sur la copie ; AUS : <Inhalt /> tel quel
+  return nachweisDazu(datenWahl({ fiktiv: () => kriseVollDazu(<Inhalt />), echt: () => <EchtKrise /> }).daten);   // V2-TERRAIN LOT 4 : concept:v2_krise_voll_1218 AN → l'écran de 16:40 sur la copie ; AUS : <Inhalt /> tel quel
 }

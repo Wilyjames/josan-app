@@ -1,0 +1,88 @@
+// ============================================================
+//  V2 · ÉCRANS · tafel/tafelWelt.js (compte 2, fenêtre C2-ECRAN-TAFEL, lot 24, 19.12.2026) — ce que l'écran du tableau de
+//  bord montre (concept 6.4, et 6.2 pour la qualité de chaque valeur). PUR : aucune horloge (jetzt en minutes, passé par
+//  l'écran), aucun React, aucune écriture.
+//  Déjà là (non refait) : modell/tafel64.js `kennzahlenTafel` (les huit indicateurs, numérateur ET dénominateur) et
+//  modell/achsen62.js `qualifizieren` (les deux axes), branche c2-chiffres ; ansicht/lage/modell.js `kennzahlen` (trois des
+//  huit, dans la Lage). Ajouté ici : la traduction de la source de la Lage (verdicts V2 de la copie 17.2 ou du réel, après le
+//  filtre des droits) en entrée du tableau, et la qualification 6.2 de chaque pourcentage.
+//  Rien d'inventé : une source que la Lage ne lit pas (Schichten-Bestätigung, Nachweise, Verluste, Reserve, Kosten) reste
+//  ABSENTE → la ligne dit « nicht gelesen ». Aucun nom de Mitarbeiter, aucune ville, aucun montant de paie, aucun motif
+//  d'absence : le tableau ne compte que des heures et des unités.
+// ============================================================
+import { kennzahlenTafel } from "../../modell/tafel64.js";
+import { qualifizieren, qualifizierenText, gemeinsamTragfaehig, STANDARD_FRISCHE } from "../../modell/achsen62.js";
+import { FRISCHE_TEXT } from "../../modell/messung.js";
+
+const R1 = (x) => Math.round(x * 10) / 10;
+const std = (v) => (v && v.segment && Number.isFinite(v.segment.von) && Number.isFinite(v.segment.bis) && v.segment.bis > v.segment.von ? (v.segment.bis - v.segment.von) / 60 : 0);
+const quellenVon = (v) => Object.entries((v && v.quellen) || {});
+const nichtGelesen = (v) => quellenVon(v).some(([, s]) => s !== "gelesen");
+const fehlt = (v) => Array.isArray(v && v.fehlend) && v.fehlend.length > 0;
+
+/** Zuständig et prochaine vérification d'une valeur non mesurée (concept 6.2 « motif, responsable, prochaine vérification »). */
+export const STANDARD_UNBEKANNT = Object.freeze({
+  verantwortlich: "Disposition",
+  naechstePruefung: `beim nächsten Lesen (höchstens alle ${STANDARD_FRISCHE.frischMin} Min.)`,
+  quelle: "Zuständig: die Disposition plant die Einsätze (Signale der Planung gehen an sie) ; nächste Prüfung = Lesetakt anschluss/zusatz.js NEU_LESEN_MS",
+});
+
+/**
+ * La source de la Lage → l'entrée de kennzahlenTafel. Seules les entrées que les verdicts portent vraiment sont remplies :
+ *  · bedarf : heures des Einsätze dont l'équipe est complète ÷ heures de tous les Einsätze datés (Basis Plan : aucune
+ *    commande indépendante du plan n'est lue) — même règle que la Lage (ansicht/lage/modell.js `kennzahlen`) ;
+ *  · dienste : chaque Einsatz daté, « bereit » seulement si toutes les conditions sont vérifiées ; équipes partielles et
+ *    sources non lues ventilées ;
+ *  · dokumente : un Einsatz est « bestimmbar » si toutes ses sources sont lues.
+ *  Les autres (schichten, leistungen, einheiten, reserve, kosten) restent absentes → « nicht gelesen ».
+ */
+export function tafelEingabe(verdikte = []) {
+  const v = (Array.isArray(verdikte) ? verdikte : []).filter(Boolean);
+  const mitZeit = v.filter((x) => std(x) > 0);
+  const e = {};
+  if (mitZeit.length) {
+    e.bedarf = { zugeteiltZulaessig: R1(mitZeit.filter((x) => !fehlt(x)).reduce((s, x) => s + std(x), 0)), festBestellt: R1(mitZeit.reduce((s, x) => s + std(x), 0)), quelleUnabhaengig: false };
+    e.dienste = mitZeit.map((x) => ({ stunden: R1(std(x)), alleBedingungenGeprueft: x.zustand === "bereit", teilteam: fehlt(x), quelleUnbekannt: nichtGelesen(x) }));
+  }
+  if (v.length) e.dokumente = v.map((x) => ({ bestimmbar: !nichtGelesen(x) }));
+  return e;
+}
+
+/** Les sources lues par les verdicts (et celles de l'en-tête réel), avec leur état sur le second axe. */
+export function quellenStand(verdikte = [], kopfQuellen = {}) {
+  const m = new Map();
+  for (const x of Array.isArray(verdikte) ? verdikte : []) for (const [k, s] of quellenVon(x)) if (!m.has(k) || s !== "gelesen") m.set(k, s);
+  for (const [k, s] of Object.entries(kopfQuellen || {})) if (!m.has(k) || s !== "gelesen") m.set(k, s);
+  return [...m].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([k, s]) => {
+    const f = s === "gelesen" ? "frisch" : s === "nicht erlaubt" ? "nicht erlaubt" : s === "veraltet" ? "veraltet" : s === "widerspruch" ? "widerspruch" : "nicht gelesen";
+    return { k, frische: f, text: FRISCHE_TEXT[f] };
+  });
+}
+
+const zahlAus = (t) => { const n = Number(String(t || "").replace(/[^\d,.-]/g, "").replace(",", ".")); return Number.isFinite(n) && /\d/.test(String(t || "")) ? n : null; };
+
+/**
+ * Tout ce que l'écran montre. `quelle` = { verdikte, kopie, jetzt, stand, quellen } (la même que la Lage).
+ * @returns { kopie, stand, umfang, zeilen (8, ordre du concept), prozente (Dokumentdeckung comprise), achsen, tragfaehig, quellen, gelesen }
+ */
+export function tafelBild(quelle = {}) {
+  const verdikte = Array.isArray(quelle.verdikte) ? quelle.verdikte : [];
+  const jetzt = Number.isFinite(quelle.jetzt) ? quelle.jetzt : null;
+  const t = kennzahlenTafel(tafelEingabe(verdikte), jetzt);
+  const quellen = quellenStand(verdikte, quelle.quellen);
+  const gelesen = quellen.filter((q) => q.frische === "frisch").map((q) => q.k);
+  const umfang = quelle.kopie ? "Kopie 17.2 · alle Daten erfunden" : `${verdikte.length} ${verdikte.length === 1 ? "Einsatz" : "Einsätze"} dieser Woche (gelesener Umfang)`;
+  const stand = quelle.stand ? String(quelle.stand) : null;
+  const achsen = t.prozente.map((z) => {
+    const gemessen = z.zustand === "gemessen";
+    const q = qualifizieren({
+      wert: gemessen ? zahlAus(z.quote) : null, einheit: "%", art: "gemessen",
+      quelle: gelesen.join(", ") || null, stand, umfang,
+      motiv: z.zustand === "nicht_gelesen" ? "Quelle nicht gelesen" : z.zustand === "ohne_bezug" ? "ohne Bezug" : "kein Wert berechenbar",
+      verantwortlich: STANDARD_UNBEKANNT.verantwortlich, naechstePruefung: STANDARD_UNBEKANNT.naechstePruefung,
+    }, { gelesenAm: gemessen && stand ? jetzt : null }, jetzt);
+    return { key: z.key, name: z.name, text: qualifizierenText(q), frische: q.frische, frischeText: q.frischeText, traegt: q.traegtEntscheidung, grund: q.grund, art: q.art };
+  });
+  const tragfaehig = gemeinsamTragfaehig(achsen.map((a, i) => ({ name: a.name, q: { traegtEntscheidung: a.traegt, grund: a.grund, frischeText: achsen[i].frischeText } })));
+  return { kopie: !!quelle.kopie, stand: stand || "nicht gelesen", umfang, zeilen: t.zeilen, prozente: t.prozente, achsen, tragfaehig, quellen, schwellen: { frischMin: STANDARD_FRISCHE.frischMin, veraltetMin: STANDARD_FRISCHE.veraltetMin } };
+}
