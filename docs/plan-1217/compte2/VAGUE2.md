@@ -41,3 +41,4 @@ Plages de migration (seulement si le concept l'exige) : lot n → 2026121950n00 
 - V2LageKopf.jsx → c2-ecran-tafel (tafelDazu, 1 ligne). Fermé aux autres.
 - V2Selbst.jsx → REFUSÉ (compte 1 V2-TERRAIN en cours).
 - Écran Pilot (c2-pilot) → hôte de c2-ecran-nutzen.
+| 30 | C2-REGISTRE | Le registre (scripts/v2-registre, zone compte 1) ne voit pas les clés _1219 ni les bancs des branches C2. Écrire `scripts/c2-registre/c2registre.mjs` (nouveau, hors zone) qui produit `docs/plan-1217/compte2/REGISTRE-C2.md` : pour chaque section du concept touchée par une branche C2 → branche @ sha, fichiers, bancs qui citent « concept N.M », clé, fiche (Profil, Empfehlung, Rückweg), BESOIN COMPTE 1. Option `--check`. Banc du script. Proposer au compte 1 le correctif exact de registre.mjs (regex _121\d) en BESOIN, sans toucher le fichier. |
