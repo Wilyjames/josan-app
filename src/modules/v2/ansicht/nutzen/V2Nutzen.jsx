@@ -43,7 +43,7 @@ export function NutzenKarte({ messenAn, eingaben, geprueft }) {
           </div>
         ))}
         <h4 data-v2n-ausgang="">{tt("Ausgangsbedingungen")} · {tt(a.text)}</h4>
-        <ul className="v2e-stapel" style={{ gap: ".25rem", listStyle: "none", padding: 0 }}>
+        <ul className="v2e-stapel" style={{ gap: ".25rem", listStyle: "none", padding: "0rem" }}>
           {a.bedingungen.map((b) => <li key={b.key} data-bedingung={b.key} data-stand={b.stand}><StandChip stand={b.stand} /> {tt(b.text)}</li>)}
         </ul>
       </>}

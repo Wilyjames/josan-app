@@ -51,6 +51,8 @@ export function TafelAnsicht({ bild }) {
         <p className="v2e-ueber">{tt("Kennzahlen · Zähler und Nenner")}</p>
         <p className="v2e-leise" data-v2t-stand="">{tt("Stand")}: {tt(b.stand)} · {tt("Umfang")}: {tt(b.umfang)}</p>
         {b.kopie ? <KopieBand /> : null}
+        <details data-v2t-detail="">{/* C2-MAQUETTE : Lage = une phrase, une valeur, une action ; le détail REPLIÉ sous le chiffre */}
+        <summary>{tt("Alle acht Kennzahlen mit Zähler und Nenner")}</summary>
 
         <h3>{tt("Alle acht Kennzahlen")}</h3>
         <ul className="v2t-liste" data-v2t-alle="">{b.zeilen.map((z) => <Zeile key={z.key} z={z} />)}</ul>
@@ -72,6 +74,7 @@ export function TafelAnsicht({ bild }) {
         <h3>{tt("Quellen")}</h3>
         <div className="v2e-quellen" data-v2t-quellen="">{b.quellen.length ? b.quellen.map((q) => <span key={q.k} className="v2e-chip" data-gelesen={q.frische === "frisch" ? "ja" : "nein"}>{tt(q.k)}: {tt(q.text)}</span>) : <span className="v2e-leise">{tt("nicht gelesen")}</span>}</div>
         <p className="v2e-leise" data-v2t-schwellen="">{tt("aktuell bis")} {b.schwellen.frischMin} {tt("Min.")} · {tt("veraltet ab")} {b.schwellen.veraltetMin} {tt("Min.")} · {tt("ein veralteter Wert bleibt Geschichte und trägt keine aktuelle Entscheidung")}</p>
+        </details>
       </div>
     </section>
   );
