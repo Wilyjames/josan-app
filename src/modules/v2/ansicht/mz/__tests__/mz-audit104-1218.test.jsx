@@ -18,6 +18,8 @@ import { mzErster, verbUndErgebnis, NACHFASSEN } from "../audit104.js";
 import { VERB_MODUL, modulZiel } from "../modulWeg.js";
 import { V2MeinZwilling } from "../V2MeinZwilling.jsx";
 import { mitV2Mz } from "../host.jsx";
+import { V2_ECHTE_DATEN } from "../../../anschluss/schalter.js";
+import { _appStandLeeren } from "../../../anschluss/appStand.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -117,6 +119,38 @@ describe("E-8 · Vertretung non lue : un moyen de réessayer", () => {
   it("clé AN, sans source à relire (bancs, start seul) : pas de bouton qui ne ferait rien", () => {
     karte(AUDIT);
     expect(r(h(mitV2Mz(Schirm, null), { start: { fehler: "x" } }))).not.toContain('data-geste="v2-mz-vertretung-erneut"');
+  });
+});
+
+describe("QUELLEN null-statt-0 (§10.4 « Zéro réel ») · sans source lue, jamais un 0", () => {
+  const ohne = (k) => { _appStandLeeren(); karte(k); return r(h(V2MeinZwilling, { profile: [] })); };
+  it("constat (clé AUS) : « Geprüft: 0 Einsätze dieser Woche für kein Profil. » et un 0 isolé", () => {
+    const html = ohne({ ...MZ, [V2_ECHTE_DATEN]: "an" });
+    expect(html).toContain("Geprüft: 0 Einsätze dieser Woche für kein Profil.");
+    expect(html).toMatch(/Meine Aufgaben heute<span>0<\/span>/);
+  });
+  it("clé AUS, « aus » ou absente : le même rendu à l'octet", () => {
+    expect(ohne({ ...MZ, [V2_ECHTE_DATEN]: "an", [V2_AUDIT_104]: "aus" })).toBe(ohne({ ...MZ, [V2_ECHTE_DATEN]: "an" }));
+  });
+  it("clé AN : « nicht gelesen », aucun 0, aucun « für kein Profil », aucun « Keine eigene Aufgabe offen »", () => {
+    const html = ohne({ ...AUDIT, [V2_ECHTE_DATEN]: "an" });
+    expect(html).toMatch(/Meine Aufgaben heute<span>nicht gelesen<\/span>/);
+    expect(html).not.toMatch(/(^|[^\d.,:])0( Einsätze|<\/span>)/);
+    expect(html).not.toContain("für kein Profil");
+    expect(html).not.toContain("Keine eigene Aufgabe offen");
+    expect(html).toContain("Noch nicht vollständig geprüft");
+  });
+  it("clé AN, source lue et rien à faire : le vrai 0 reste (« Keine eigene Aufgabe offen »)", () => {
+    karte(AUDIT);
+    const html = r(h(V2MeinZwilling, { profile: ["statistiker"] }));
+    expect(html).toContain("Keine eigene Aufgabe offen");
+    expect(html).toMatch(/Meine Aufgaben heute<span>0<\/span>/);
+  });
+  it("clé AN, source lue, profil inconnu : « Profil nicht gelesen », jamais « kein Profil »", () => {
+    karte(AUDIT);
+    const html = r(h(V2MeinZwilling, { profile: [] }));
+    expect(html).toContain("Profil nicht gelesen");
+    expect(html).not.toContain("für kein Profil");
   });
 });
 

@@ -29,3 +29,14 @@ export function mzErster({ m = null, daten = null, heute = "", gemeinsam = null 
   const s = ersterSchirm({ mz: m, daten, heute, gemeinsam });
   return { eigene: s.eigene, vollstaendig: s.vollstaendig, ziel: (aktion) => (aktion === "Erneut prüfen" ? null : s.gebraucht), schirm: s };
 }
+
+/**
+ * QUELLEN « null statt 0 » (§10.4 « Zéro réel » : préciser le périmètre) : sans source lue, jamais un 0 ni « kein Profil ».
+ * → {} (AUS, ou lu avec un profil) ; sinon les remplacements pour mzModell : { leer, eigeneText, profilText }.
+ */
+export function nullStatt0({ gelesen = true, meine = [], geteilt = 0 } = {}, an = v2Audit104An) {
+  if (!an()) return {};
+  const profilText = meine.length ? null : "Profil nicht gelesen";
+  if (gelesen) return profilText ? { profilText } : {};
+  return { profilText, eigeneText: "nicht gelesen", leer: { text: "Eigene Aufgaben nicht gelesen", umfang: "Noch kein Wochenplan geöffnet: keine Einsätze geprüft.", geteilt } };
+}

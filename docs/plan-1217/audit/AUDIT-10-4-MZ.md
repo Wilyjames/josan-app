@@ -37,3 +37,12 @@ Montage : lignes existantes complétées dans `V2MeinZwilling.jsx`, `host.jsx`, 
    (`mz/audit104.js` l'importe) et « mz/** identique à la base » (le Lot C touche déjà `mz/**`). À adapter dans leur fichier.
 6. Paie : `f66f78b5fa` n'importe plus `koordination/logic.js` hors banc (`zielPur.js` n'importe rien) ; essai de fusion
    `1fcd6827a7` + `f66f78b5fa` : `keine-paie.test.js` 203/203, `mz-1218` 29/29, `mz-audit104-1218` 15/15.
+
+## Ajout — audit QUELLEN « nicht gelesen ≠ 0 » (`reprise/quellen-null-1218` @ `1de5665410`, NULL-STATT-0-TRIAGE.md n° 3)
+- **Vrai** : sans source lue (données réelles allumées, aucun Wochenplan ouvert), « Mein Zwilling » disait
+  « Keine eigene Aufgabe offen · Geprüft: 0 Einsätze dieser Woche für kein Profil. » et « Meine Aufgaben heute 0 ».
+- C'est la ligne « Zéro réel » du §10.4 (préciser le périmètre) : même clé `concept:v2_audit_10_4_1219`.
+- AN (`mz/audit104.js` `nullStatt0`, `mz/modell.js` l.217/219/224 et `V2MeinZwilling.jsx` l.152 complétées) : non lu →
+  « Meine Aufgaben heute · nicht gelesen », « Eigene Aufgaben nicht gelesen · Noch kein Wochenplan geöffnet: keine Einsätze
+  geprüft. », plus de « 0 » ; profil inconnu → « Profil nicht gelesen » ; le vrai 0 (source lue, rien à faire) reste.
+  AUS : rendu identique à l'octet (banc). Banc : `mz-audit104-1218.test.jsx` (20).

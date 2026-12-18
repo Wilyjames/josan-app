@@ -149,7 +149,7 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
           </div>
         ) : null}
 
-        <Abschnitt titel="Meine Aufgaben heute" anzahl={m.eigene} anker="v2.mz.aufgaben">
+        <Abschnitt titel="Meine Aufgaben heute" anzahl={m.eigeneText || m.eigene} anker="v2.mz.aufgaben">
           {m.prioritaer.map((a) => <Aufgabe key={a.key} a={a} />)}
           {m.weitere.length ? (
             <details data-v2mz="weitere">
