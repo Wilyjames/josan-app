@@ -35,9 +35,9 @@ export const LESER_O = Object.freeze({
 });
 
 /** Chaque lecteur sur SES quellen (quellenFuer) ; un lecteur qui jette = tout « nicht gemessen » pour lui. */
-export function alleLesen(quellen, { profil, heute, versuche = [] }, leser = LESER_O) {
+export function alleLesen(quellen, { profil, heute, versuche = [], zeitraum }, leser = LESER_O) {
   const q = quellen || {};
-  let je = {}; try { je = quellenFuer(q, { heute, karte: q.karte || null, versuche, profil }); } catch { je = {}; }
+  let je = {}; try { je = quellenFuer(q, { heute, karte: q.karte || null, versuche, profil, zeitraum }); } catch { je = {}; }   // ZEIT 1218 : zeitraum (AUS : undefined)
   const aus = {};
   for (const [n, f] of Object.entries(leser)) {
     try {
@@ -49,8 +49,8 @@ export function alleLesen(quellen, { profil, heute, versuche = [] }, leser = LES
 }
 
 /** O7 : la fiche d'un élément, sur demande (le module et son relevé arrivent par import() à l'ouverture de l'onglet). */
-export function ficheLeser(lesenFiche, quellen, { profil, heute }) {
-  let Q = null; try { Q = quellenFuer(quellen || {}, { heute, karte: (quellen && quellen.karte) || null, profil }).fiche; } catch { Q = null; }
+export function ficheLeser(lesenFiche, quellen, { profil, heute, zeitraum }) {
+  let Q = null; try { Q = quellenFuer(quellen || {}, { heute, karte: (quellen && quellen.karte) || null, profil, zeitraum }).fiche; } catch { Q = null; }   // ZEIT 1218 : zeitraum (AUS : undefined)
   const cache = new Map();
   return (element) => {
     if (!lesenFiche || !Q || !element) return null;
