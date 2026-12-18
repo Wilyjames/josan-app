@@ -18,8 +18,8 @@ import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldun
 import { gesteVon } from "../../../../lib/vernetzung/gesten.js";
 import { AUFTRAG_PORTEN, jaSagen, neinSagen, rueckgaengigMachen } from "../../../../lib/vernetzung/ausfuehren.js";
 import { dossierLesen } from "../../dossier/speicher.js";
-import { v2AusfuehrungAn } from "./schalter.js";
-import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse } from "./stand.js";
+import { v2AusfuehrungAn, audit19An } from "./schalter.js";
+import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dreiFragen } from "./stand.js";
 
 const STAND = { erfolgreich: "ok", abgelehnt: "warn", wartet: "ungemessen", rueckgaengig: "ungemessen", ohne_wirkung: "ungemessen", offen: "ungemessen", verworfen: "ungemessen", nicht_gelesen: "ungemessen" };
 
@@ -49,6 +49,7 @@ export function ausfuehrungDazu(karte = undefined) {
 
 export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adresse = typeof window !== "undefined" && window.location ? window.location.search : "" }) {
   const fokus = dossierAusAdresse(adresse);
+  const drei = audit19An(karte);
   const [liste, setListe] = useState(null);
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
@@ -97,6 +98,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
               z.nichtGelesen.length ? `${tt("nicht gelesen")}: ${z.nichtGelesen.join(", ")}` : "",
               akt.includes("neu_entscheiden") ? tt("Neu entscheiden: das Dossier neu rechnen (ein neuer Auftrag, kein zweiter Versuch desselben)") : "",
               frage === d.id ? `${tt(rs.stelltHer)} · ${tt("Bleibt")}: ${tt(rs.bleibt)}` : "",
+              ...(drei ? (({ versprochen, getan, belege }) => [`${tt("Versprochen")}: ${versprochen}`, `${tt("Getan")}: ${getan}`, `${tt("Belegt durch")}: ${belege}`])(dreiFragen(d)) : []),   // AUDIT §19.3 (clé concept:v2_audit_19_1218, AUS : rien)
             ].filter(Boolean).join(" · ");
             return (
               <ZpZeile key={d.id} titel={z.objekt} meta={meta} data-dossier={d.id} data-zustand={z.zustand} data-fokus={d.id === fokus ? "ja" : undefined}

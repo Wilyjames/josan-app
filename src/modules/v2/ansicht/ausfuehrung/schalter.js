@@ -11,3 +11,6 @@ export const AUSFUEHRUNG_SCHALTER = "concept:v2_ausfuehrung_1218";
 const an = (karte, k) => { try { return karte(k) === true; } catch { return false; } };
 /** Vrai si l'écran d'exécution ET le dossier stocké sont « an ». */
 export const v2AusfuehrungAn = (karte = schalterAn) => an(karte, AUSFUEHRUNG_SCHALTER) && an(karte, SPEICHER_SCHALTER);
+/** AUDIT §19.3 (18.12) : les trois questions du dossier terminé, dans l'écran d'exécution — clé concept:v2_audit_19_1218, AUS. */
+export const AUDIT19_SCHALTER = "concept:v2_audit_19_1218";
+export const audit19An = (karte = schalterAn) => an(karte, AUDIT19_SCHALTER);

@@ -120,3 +120,29 @@ export function dossierAusAdresse(adresse) {
   let v; try { v = decodeURIComponent(m[1]); } catch { return null; }
   return /^ent-[0-9a-f]{16}$/.test(v) ? v : null;
 }
+
+/**
+ * AUDIT §19.3 (18.12, clé concept:v2_audit_19_1218) — les trois questions qu'un autre responsable doit pouvoir poser à un
+ * dossier une fois la prestation terminée : « Was hatten wir versprochen? Was haben wir getan? Welche Daten belegen das? ».
+ * Tout vient du dossier stocké (R6) et de l'ordre lu par jointure ; ce qui manque est dit « nicht gelesen », rien n'est déduit.
+ * @returns {{ versprochen: string, getan: string, belege: string }}
+ */
+export function dreiFragen(d) {
+  if (!d || typeof d !== "object") return { versprochen: "nicht gelesen", getan: "nicht gelesen", belege: "nicht gelesen" };
+  const m = d.mandat && typeof d.mandat === "object" ? d.mandat : {};
+  const ziel = String(m.ziel || "").trim();
+  const o = Array.isArray(d.optionen) ? d.optionen.find((x) => x && x.id === d.gewaehlt) : null;
+  const versprochen = [ziel ? `Ziel: ${ziel}` : "Ziel: nicht gelesen", o ? `gewählt: ${o.name || o.id}` : ""].filter(Boolean).join(" · ");
+  const z = ausfuehrungsZustand(d);
+  const wann = d.auftrag ? zeitBerlin(d.auftrag.ausgefuehrt_am) : "";
+  const getan = z.zustand === "erfolgreich" && wann ? `${z.text} am ${wann}` : z.text;
+  const q = d.diagnose && typeof d.diagnose.quellen === "object" && d.diagnose.quellen ? d.diagnose.quellen : {};
+  const gelesen = Object.keys(q).filter((k) => q[k] === "gelesen").sort();
+  const fehlt = Object.keys(q).filter((k) => q[k] !== "gelesen").sort();
+  const v = d.diagnose && typeof d.diagnose.versionen === "object" && d.diagnose.versionen ? d.diagnose.versionen : {};
+  const belege = !gelesen.length && !fehlt.length ? "nicht gelesen" : [
+    gelesen.length ? `gelesen: ${gelesen.map((k) => (v[k] ? `${k} (${v[k]})` : k)).join(", ")}` : "",
+    fehlt.length ? `nicht gelesen: ${fehlt.join(", ")}` : "",
+  ].filter(Boolean).join(" · ");
+  return { versprochen, getan, belege };
+}
