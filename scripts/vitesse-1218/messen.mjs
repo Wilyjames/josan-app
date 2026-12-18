@@ -50,7 +50,7 @@ if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html"))) {
     VITE_SUPABASE_URL_STAGING: SUPA, VITE_SUPABASE_KEY_STAGING: "sb_publishable_vitesse",
     VITE_SUPABASE_URL_PRODUKTION: "http://127.0.0.1:9", VITE_SUPABASE_KEY_PRODUKTION: "faux", VITE_SUPABASE_URL: "http://127.0.0.1:9", VITE_SUPABASE_KEY: "faux" };
   // `vite build` (argv « build ») : vite.config.js pose build-schalter.json comme pour la production
-  execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { stdio: ["ignore", "ignore", "inherit"], env });
+  execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir${flag("sourcemap") ? " --sourcemap" : ""}`, { stdio: ["ignore", "ignore", "inherit"], env });
 }
 { const echt = fs.readdirSync(path.join(DIST, "assets")).filter((f) => f.endsWith(".js")).some((f) => /https:\/\/[a-z0-9]{20}\.supabase\.co/.test(fs.readFileSync(path.join(DIST, "assets", f), "utf8")));
   if (echt) { console.error("le build porte un hôte Supabase réel — arrêt (refaire avec --neu-bauen)."); process.exit(2); } }
@@ -164,6 +164,7 @@ if (ROLLE !== "mitarbeiter") { await page.getByText("Disposition", { exact: true
 await page.fill("input[type=email]", konto.email);
 await page.fill("input[type=password]", PASSWORT);
 const sZeit0 = await seitenZeit();
+if (arg("profil")) { await cdp.send("Profiler.enable"); await cdp.send("Profiler.setSamplingInterval", { interval: 1000 }); await cdp.send("Profiler.start"); }
 const t0 = T();
 await page.evaluate(() => document.querySelector("form button[type=submit]").click());
 let menue = null;
@@ -174,11 +175,41 @@ while (T() < bisMenue) {
   await new Promise((r) => setTimeout(r, 50));
 }
 const tRuhe = await ruhe(3000);
+// --profil <fichier> : profil CPU de la connexion au calme, temps PROPRE par fichier source (sourcemaps du build --sourcemap)
+if (arg("profil")) {
+  const { profile } = await cdp.send("Profiler.stop");
+  const self = new Map(); const dt = new Map();
+  for (let i = 0; i < profile.samples.length; i++) dt.set(profile.samples[i], (dt.get(profile.samples[i]) || 0) + (profile.timeDeltas[i] || 0));
+  const { SourceMapConsumer } = await import("source-map-js");
+  const karten = new Map();
+  const karte = (url) => { if (karten.has(url)) return karten.get(url); let k = null; try { const f = path.join(DIST, new URL(url).pathname + ".map"); if (fs.existsSync(f)) k = new SourceMapConsumer(JSON.parse(fs.readFileSync(f, "utf8"))); } catch { k = null; } karten.set(url, k); return k; };
+  for (const n of profile.nodes) { const us = dt.get(n.id) || 0; if (!us) continue; const cf = n.callFrame; let quelle = cf.url ? "(" + (new URL(cf.url).pathname) + ")" : "(" + (cf.functionName || "programme") + ")";
+    const k = cf.url && cf.url.startsWith(APP) ? karte(cf.url) : null;
+    if (k) { const o = k.originalPositionFor({ line: cf.lineNumber + 1, column: cf.columnNumber }); if (o && o.source) quelle = o.source.replace(/^(\.\.\/)+/, "").replace(/^.*node_modules\//, "node_modules/"); }
+    self.set(quelle, (self.get(quelle) || 0) + us); n.__q = quelle; }
+  // nœuds résolus (fonction, source, ligne d'origine) avec leur parent : pour remonter aux appelants hors ligne
+  if (arg("profil-roh")) { const eltern = new Map(); for (const n of profile.nodes) for (const c of n.children || []) eltern.set(c, n.id);
+    const z = profile.nodes.map((n) => { const cf = n.callFrame; let q = n.__q || cf.url, zeile = cf.lineNumber + 1;
+      const k = cf.url && cf.url.startsWith(APP) ? karte(cf.url) : null; if (k) { const o = k.originalPositionFor({ line: cf.lineNumber + 1, column: cf.columnNumber }); if (o && o.source) { q = o.source.replace(/^(\.\.\/)+/, ""); zeile = o.line; } }
+      return { id: n.id, p: eltern.get(n.id) || 0, f: cf.functionName, q, z: zeile, us: dt.get(n.id) || 0 }; });
+    fs.writeFileSync(arg("profil-roh"), JSON.stringify(z)); }
+  const liste = [...self.entries()].sort((a, b) => b[1] - a[1]);
+  const fam = {}; const FAM = { "jumeau (zwilling*)": /zwilling|Zwilling/, "v2": /modules\/v2\//, "planspiel": /planspiel/i, "vernetzung": /vernetzung/, "autopilot": /autopilot/i, "signale": /signale1216/, "react-dom": /react-dom/, "supabase": /@supabase/ };
+  for (const [q, us] of liste) { const f = Object.keys(FAM).find((k) => FAM[k].test(q)) || (/^\(/.test(q) ? "moteur (GC, analyse, rendu)" : "reste de l'app"); fam[f] = (fam[f] || 0) + us; }
+  fs.writeFileSync(arg("profil"), JSON.stringify({ gesamt_ms: Math.round(liste.reduce((a, x) => a + x[1], 0) / 1000), familien_ms: Object.fromEntries(Object.entries(fam).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, Math.round(v / 1000)])),
+    dateien_ms: liste.slice(0, 80).map(([q, us]) => `${Math.round(us / 1000)} ms  ${q}`) }, null, 1));
+}
 const bis = fenster(t0, menue ?? T());
 aus.start = { menue_ms: menue ? Math.round(menue - t0) : null, ruhe_ms: Math.round(tRuhe - t0),
   js_kb_bis_menue: kb(bis.filter(istJs)), js_n_bis_menue: bis.filter(istJs).length, req_n_bis_menue: bis.length,
   js_kb_bis_ruhe: kb(fenster(t0, tRuhe).filter(istJs)), req_n_bis_ruhe: fenster(t0, tRuhe).length,
   lange: await lange(sZeit0) };
+{ // fin de la vague de démarrage : le dernier départ de requête avant le premier trou de 5 s (après le menu) — ne dépend
+  // pas d'une requête lente restée ouverte (une relecture périodique de 30 s, sous Fast 3G, ne se termine pas toujours)
+  const starts = [...netz.values()].map((x) => x.s).filter((x) => x >= (menue ?? t0)).sort((a, b) => a - b);
+  let ende = menue ?? t0; for (const x of starts) { if (x - ende > 5000) break; ende = x; }
+  aus.start.welle_ende_ms = Math.round(ende - t0);
+  aus.start.req_n_welle = fenster(t0, ende).length; aus.start.js_kb_welle = kb(fenster(t0, ende).filter(istJs)); }
 { // les requêtes Supabase du démarrage, par nom (table, rpc, clé app_state) : relectures en double, minuteries
   const n = {}; for (const x of fenster(t0, tRuhe)) if (x.url.startsWith(SUPA)) { const u = new URL(x.url); const k = (u.pathname.replace(/^\/(rest|auth|storage|functions)\/v1\//, "") + (/key=eq\.([^&]+)/.exec(u.search) ? "[" + decodeURIComponent(/key=eq\.([^&]+)/.exec(u.search)[1]) + "]" : "")).slice(0, 80); n[k] = (n[k] || 0) + 1; }
   aus.start.supabase_n = Object.values(n).reduce((a, b) => a + b, 0);
@@ -211,6 +242,7 @@ for (const name of String(arg("schirme", "")).split("|").filter(Boolean)) {
   if (!ok) aus.schirme[aus.schirme.length - 1].menu = await punkte();
   if (flag("erkunden")) console.log(name, JSON.stringify(await page.evaluate(() => ({ anker: [...new Set([...document.querySelectorAll("main [data-anker]")].map((x) => x.dataset.anker))].filter((a) => !/^(menue|nav\.|schale|mobbar)/.test(a)).slice(0, 60), geste: [...new Set([...document.querySelectorAll("main [data-geste]")].map((x) => x.dataset.geste))].slice(0, 40) }))));
 }
+aus.offen_am_ende = [...netz.values()].filter((x) => x.e < 0).map((x) => `${Math.round(x.s - t0)} ${x.typ} ${x.url.slice(0, 110)}`).slice(0, 12);
 aus.fremd_abgewiesen = [...netz.values()].filter((x) => x.fehl && !x.url.startsWith(APP) && !x.url.startsWith(SUPA)).length;
 await browser.close(); statisch.close(); supa.close();
 if (arg("json")) fs.writeFileSync(arg("json"), JSON.stringify(aus, null, 1));
