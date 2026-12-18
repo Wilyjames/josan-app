@@ -16,7 +16,7 @@ const R = vi.hoisted(() => ({ effekte: [] }));
 vi.mock("react", async (orig) => ({ ...(await orig()), useEffect: (fn) => { R.effekte.push(fn); } }));
 import { spaeter } from "../../lib/sucheSpaet.js";
 import { letzterAtemSpuelen, useLetzterAtem } from "../stabilesFeldAtem.js";
-import { WOCHENPLAN_GLEICHZEITIG_SCHALTER as K, planHinweiseFuerMeldung, konfliktFeldName } from "../../lib/wochenplanGleichzeitig.js";
+import { WOCHENPLAN_GLEICHZEITIG_SCHALTER as K, planHinweiseFuerMeldung, konfliktFeldName, titelKonflikt } from "../../lib/wochenplanGleichzeitig.js";
 import { konfliktOrt } from "../../lib/planMerge.js";
 
 const uhr = () => { const t = new Map(); let n = 0; return { setTimeout: (f) => { t.set(++n, f); return n; }, clearTimeout: (i) => t.delete(i), offen: () => t.size }; };
@@ -80,6 +80,18 @@ describe("③ le conflit du nom de la Baustelle se nomme", () => {
   it("AUS : null (le panneau garde le chemin d'avant)", () => { expect(konfliktFeldName(konfliktOrt("blocks.0.titles.0"))).toBe(null); });
 });
 
+describe("③b le champ dit le conflit de son nom", () => {
+  const PK = { tag: "06.01-12.01.31", liste: [{ pfad: "blocks.0.titles.0", meins: "R7 B", server: "R7 A" }, { pfad: "blocks.1.addr", meins: "x", server: "y" }] };
+  it("AN : le conflit du nom de CE Kasten, de CETTE semaine", () => {
+    S.an[K] = true;
+    expect(titelKonflikt(PK, "06.01-12.01.31", 0)).toEqual({ mein: "R7 B", jetzt: "R7 A" });
+    expect(titelKonflikt(PK, "06.01-12.01.31", 1)).toBe(null);
+    expect(titelKonflikt(PK, "13.01-19.01.31", 0)).toBe(null);
+    expect(titelKonflikt(null, "06.01-12.01.31", 0)).toBe(null);
+  });
+  it("AUS : null", () => { expect(titelKonflikt(PK, "06.01-12.01.31", 0)).toBe(null); });
+});
+
 describe("④ câblage", () => {
   const lies = (p) => fs.readFileSync(p, "utf8");
   it("StabilesFeld, App.jsx, PlanKonflikte ; App.jsx sans ligne ajoutée ; fiche", () => {
@@ -88,6 +100,13 @@ describe("④ câblage", () => {
     expect(app).toContain("planHinweiseMelden(planHinweiseFuerMeldung(r&&r.hinweise),tag,toast);");
     expect(app.split("\n").length - 1).toBe(22520);   // wc -l
     expect(lies("src/modules/einsatzsteuerung/components/PlanKonflikte.jsx")).toMatch(/konfliktFeldName\(ort\) \? tt\(konfliktFeldName\(ort\)\)/);
+    expect(app).toContain('spaetMs={400} gleichzeitig={titelKonflikt(planKonflikte,week&&week.tag,bi)}');
+    const feld = lies("src/components/StabilesFeld.jsx");
+    expect(feld).toMatch(/gleichzeitig = null, \.\.\.rest/);
+    expect(feld).toMatch(/if \(!kollision && gleichzeitig && gleichzeitig\.mein\)/);
+    const pl = lies("src/data/repositories/planung.js");
+    expect(pl).toMatch(/aufRejeu\(\(key\) => \{[^\n]*wochenplanGleichzeitigAn\(\)\) _r7Rejeu\.add/);
+    expect(pl).toMatch(/planGeschriebenAbonnieren\(\(tag\) => \{ if \(!_r7Rejeu\.delete\(tag\)\) return;[^\n]*zustandNeuLesen/);
     const fiche = lies("docs/schalter/fix-wochenplan-gleichzeitig-1218.md");
     expect(fiche).toMatch(/^\*\*Profil\*\* : /m); expect(fiche).toContain(K);
   });

@@ -25,3 +25,11 @@ export function planHinweiseFuerMeldung(hinweise, an = wochenplanGleichzeitigAn)
 export function konfliktFeldName(ort, an = wochenplanGleichzeitigAn) {
   return ort && ort.art === "titel" && an() ? "Baustellen-Name" : null;
 }
+
+/** Le conflit ouvert du NOM de ce Kasten (`planKonflikte` d'App : `{ tag, liste:[{pfad, meins, server}] }`), pour que
+ *  le champ le dise aussi. AUS, autre semaine, pas de conflit sur blocks.<bi>.titles.* : null. */
+export function titelKonflikt(planKonflikte, tag, bi, an = wochenplanGleichzeitigAn) {
+  if (!planKonflikte || !Array.isArray(planKonflikte.liste) || planKonflikte.tag !== tag || bi == null || !an()) return null;
+  const k = planKonflikte.liste.find((x) => x && String(x.pfad || "").startsWith(`blocks.${bi}.titles.`) && x.meins != null && String(x.meins) !== "");
+  return k ? { mein: String(k.meins), jetzt: k.server == null ? "" : String(k.server) } : null;
+}
