@@ -1,6 +1,6 @@
 # LOT D suite (18.12.2026, soir) — scénarios et Steuerung sur les 4 modes
 
-Branche : reprise/p-lotd-suite-1218 = pose l (c1199a796e) + fusion D-2 ; dernier push 4f81b67d12 (voir git log).
+Branche : reprise/p-lotd-suite-1218 = pose l (c1199a796e) + fusion D-2 ; dernier push c127ffc2ef.
 ## PASSÉ
 - État des lieux envoyé (16:40 et Belastungsprobe : déjà là chez TERRAIN, non touchés).
 - Ajouté sous la clé concept:v2_zwilling_suite_1218 (AUS = D-2 à l'octet, prouvé par le banc) : Belastungsprobe et 16:40 dans l'entrée unique ;
