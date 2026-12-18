@@ -22,7 +22,8 @@
 //     passages réels de la KW) ;
 //   · gesten : ses gestes existants (gesteId + écran du catalogue) ; ceux de la paie restent dans l'écran de la paie ;
 //   · stand : ce qui a été lu, ce qui ne l'a pas été (« nicht gelesen »), jamais 0 pour une valeur absente.
-//  Droits : Leitung (chefin, master) voit tout profil ; un profil voit son propre intérieur ; sinon { verweigert: true }.
+//  Droits : Leitung (chefin, master) voit tout profil ; un profil voit son propre intérieur ; sinon { verweigert: true } ;
+//  `rechte` de l'hôte ne fait que restreindre. Contrat : voir lesenProfilInnen plus bas.
 //  Aucun nom de personne, aucun montant, aucun motif d'absence ne sort d'ici.
 // ============================================================
 import KATALOG from "../../ablaeufeV2_1216.gen.json";
@@ -152,13 +153,9 @@ function erledigtInKw(ketten, p, g) {
   return out;
 }
 
-/**
- * L'intérieur d'un profil pour une KW.
- * @param quellen  ce que l'hôte a chargé (voir l'en-tête)
- * @param opts     { profil, kw: « 2026-W51 », betrachter: profil qui regarde, heute: « 2026-12-18 » }
- */
-export function lesenProfilInnen(quellen = {}, { profil = null, kw = null, betrachter = null, heute = null } = {}) {
-  const p = txt(profil);
+/** L'intérieur brut (forme de travail) : { ziel, kw, betrachter, heute }. Voir lesenProfilInnen pour le contrat. */
+export function profilInnenRoh(quellen = {}, { ziel = null, kw = null, betrachter = null, heute = null } = {}) {
+  const p = txt(ziel);
   if (!PROFILE.includes(p)) return { verweigert: true, grund: "unbekanntes Profil" };
   if (!darfProfilInnen(betrachter, p)) return { verweigert: true, text: INNEN_TEXT.verweigert };
   const q = istObj(quellen) ? quellen : {};
@@ -232,10 +229,45 @@ export function lesenProfilInnen(quellen = {}, { profil = null, kw = null, betra
   };
 }
 
-/** Fabrique d'un lecteur de profil (un fichier par profil : lesen/innen/profil/<profil>.js). */
+/** `rechte` de l'hôte ne peut que RESTREINDRE : { innen: false } ou { lesen: false } → refus. */
+export function rechteErlauben(rechte) {
+  if (!istObj(rechte)) return true;
+  return rechte.innen !== false && rechte.lesen !== false && rechte.verweigert !== true;
+}
+
+/**
+ * LE CONTRAT DE PLANSPIEL (18.12, relayé par COORD) :
+ *   lesenInnen<Domaene>(quellen, { profil, heute, rechte, namen }) → { domaene, titel, ziel, stand, objekte, links, ablaeufe,
+ *   signale, gesten, nichtGelesen } | { verweigert: true }.
+ *   · profil = le profil QUI REGARDE ; ziel = le profil regardé ; la KW se déduit de « heute » (le curseur KW fixe heute) ;
+ *     `kw` explicite reste accepté (banc, et une KW sans « heute »).
+ */
+export function lesenProfilInnen(quellen = {}, { profil = null, ziel = null, heute = null, rechte = null, namen = false, kw = null } = {}) {
+  void namen;   // un intérieur de profil ne porte aucun nom de personne
+  if (!rechteErlauben(rechte)) return { verweigert: true, text: INNEN_TEXT.verweigert };
+  const h = typeof heute === "string" && /^\d{4}-\d{2}-\d{2}/.test(heute) ? heute.slice(0, 10) : null;
+  const r = profilInnenRoh(quellen, { ziel, betrachter: profil, heute: h, kw: kw || (h ? kwVon(h) : null) });
+  if (r.verweigert) return r;
+  const links = r.gesten.map((g) => ({ art: "geste", titel: g.titel, gesteId: g.id, schirm: g.link.schirm, ablauf: g.ablauf }));
+  return {
+    domaene: "profil",
+    titel: r.name,
+    ziel: r.id,
+    kw: r.kw, von: r.von, bis: r.bis,
+    stand: r.stand,
+    objekte: { arbeit: r.arbeit, austausch: r.austausch, schirme: r.schirme, lohn: r.lohn },
+    links,
+    ablaeufe: r.ablaeufe,
+    signale: r.signale,
+    gesten: r.gesten,
+    nichtGelesen: r.nichtGelesen,
+  };
+}
+
+/** Fabrique d'un lecteur de profil (un fichier par profil : lesen/innen/profil/<profil>.js), au contrat. */
 export function profilLeser(p, extra = null) {
   return (quellen = {}, opts = {}) => {
-    const r = lesenProfilInnen(quellen, { ...opts, profil: p });
-    return !r.verweigert && typeof extra === "function" ? { ...r, ...extra(quellen, opts, r) } : r;
+    const r = lesenProfilInnen(quellen, { ...opts, ziel: p });
+    return !r.verweigert && typeof extra === "function" ? { ...r, objekte: { ...r.objekte, ...extra(quellen, opts, r) } } : r;
   };
 }

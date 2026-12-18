@@ -11,7 +11,7 @@
 //   · tankanfragen     [{ ma, datum, status }]                Kraftstoff (Tankanfragen)
 //   · tagesberichte    [{ ma, datum, status }]                Tagesberichte
 //   · ln               [{ ma, datum, status }]                Leistungsnachweise
-//   · unterkunft       [{ ma, von, bis, ort }]                Unterkunft (ort = l'Unterkunft, jamais une adresse privée)
+//   · unterkunft       [{ ma, von, bis }]                     Unterkunft (période seulement : AUCUNE ville ni lieu ne sort)
 //   · fahrgemeinschaft [{ ma, datum, rolle }]                 Fahrgemeinschaft (fahrer | mitfahrer)
 //   · nachrichten      [{ ma, profil, datum, richtung }]      échanges (richtung : « an » = du MA vers le profil, « von »)
 //   · dossiers         { ketten: [{ kette, lage }] }          ablaufGesten.liste() ; le MA d'un dossier : kette.kontext.ma
@@ -73,15 +73,20 @@ export function antragArt(art) {
 const quelle = (q, k) => (Array.isArray(q[k]) ? q[k].filter(istObj) : k === "dossiers" && istObj(q.dossiers) && Array.isArray(q.dossiers.ketten) ? q.dossiers.ketten : null);
 
 /**
- * L'intérieur des Mitarbeiter pour une KW.
- * @param opts { kw, betrachter, heute, namen (Leitung seulement), selbst (id du MA qui se regarde), ma (un seul MA) }
+ * L'intérieur des Mitarbeiter pour une KW — CONTRAT DE PLANSPIEL (18.12) :
+ *   lesenInnenMitarbeiter(quellen, { profil, heute, rechte, namen }) → { domaene, titel, stand, objekte, links, ablaeufe,
+ *   signale, gesten, nichtGelesen } | { verweigert: true }.
+ * @param opts { profil: qui regarde, heute (fixe la KW ; le curseur KW fixe heute), rechte (ne fait que restreindre),
+ *               namen (Leitung seulement), selbst (id du MA qui se regarde), ma (un seul MA), kw (explicite, facultatif) }
  */
-export function lesenMitarbeiterInnen(quellen = {}, { kw = null, betrachter = null, heute = null, namen = false, selbst = null, ma = null } = {}) {
+export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = null, rechte = null, namen = false, selbst = null, ma = null, kw = null } = {}) {
+  const betrachter = profil;
   const sicht = maSicht(betrachter, { namen, selbst });
-  if (!sicht) return { verweigert: true, text: "Das Innere der Mitarbeiter darf dein Profil nicht sehen." };
+  const verboten = istObj(rechte) && (rechte.innen === false || rechte.lesen === false || rechte.verweigert === true);
+  if (!sicht || verboten) return { verweigert: true, text: "Das Innere der Mitarbeiter darf dein Profil nicht sehen." };
   const q = istObj(quellen) ? quellen : {};
-  const g = kwGrenzen(kw);
   const h = tag(heute);
+  const g = kwGrenzen(kw || (h ? kwVon(h) : null));
   const nichtGelesen = [];
   if (!g) nichtGelesen.push({ id: "kw", text: "Keine Kalenderwoche gewählt: die Woche ist nicht gelesen." });
   const Q = Object.fromEntries(QUELLEN.map((k) => [k, quelle(q, k)]));
@@ -114,7 +119,7 @@ export function lesenMitarbeiterInnen(quellen = {}, { kw = null, betrachter = nu
     const kraftstoff = map(von("tankanfragen", id, inW), (z) => ({ datum: tag(z.datum), status: txt(z.status) || null }));
     const tagesberichte = map(von("tagesberichte", id, inW), (z) => ({ datum: tag(z.datum), status: txt(z.status) || null }));
     const ln = map(von("ln", id, inW), (z) => ({ datum: tag(z.datum), status: txt(z.status) || null }));
-    const unterkunft = map(von("unterkunft", id, imZeitraum), (z) => ({ von: tag(z.von), bis: tag(z.bis), ort: txt(z.ort) || null }));
+    const unterkunft = map(von("unterkunft", id, imZeitraum), (z) => ({ von: tag(z.von), bis: tag(z.bis), belegt: true }));   // aucune ville (contrat 18.12)
     const fahrgemeinschaft = map(von("fahrgemeinschaft", id, inW), (z) => ({ datum: tag(z.datum), rolle: ["fahrer", "mitfahrer"].includes(txt(z.rolle)) ? txt(z.rolle) : null }));
 
     // échanges avec chaque profil : messages de la KW + ce qui passe par les domaines (Tankanfrage → Kraftstoff …)
@@ -160,13 +165,19 @@ export function lesenMitarbeiterInnen(quellen = {}, { kw = null, betrachter = nu
   // la clé interne `key` (l'id) sert au lien ; sans droit aux noms, elle ne sort pas en clair : le lien porte une empreinte
   const raus = eintraege.map(({ key, ...r }) => (sicht.namen ? { id: key, ...r } : r));
   const zahl = (k) => (Q[k] ? Q[k].filter((z) => (k === "unterkunft" || k === "antraege" ? imZeitraum(z) : inW(z))).length : NICHT_GELESEN);
+  const ablaeufe = raus.flatMap((m) => (Array.isArray(m.ablaeufe) ? m.ablaeufe.map((a) => ({ ...a, bei: m.anzeige })) : []));
   return {
-    art: "mitarbeiter",
+    domaene: "mitarbeiter",
+    titel: "Mitarbeiter",
+    objekte: raus,
+    links: g ? [{ art: "wochenplan", titel: `Wochenplan ${g.kw}`, link: linkAdresse(adresseBauen({ view: "plan", montag: g.von })) }] : [],
+    ablaeufe: Q.dossiers && g ? ablaeufe : NICHT_GELESEN,
+    signale: NICHT_GELESEN,
+    gesten: [],
     kw: g ? g.kw : NICHT_GELESEN,
     von: g ? g.von : null,
     bis: g ? g.bis : null,
     namenSichtbar: sicht.namen,
-    mitarbeiter: raus,
     stand: {
       kw: g ? g.kw : NICHT_GELESEN,
       heute: h,

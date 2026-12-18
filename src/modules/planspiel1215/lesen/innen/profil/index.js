@@ -1,5 +1,5 @@
 // PLANSPIEL-3 · 18.12.2026 — les 16 lecteurs d'intérieur de profil, par id de profil (clé planspiel:innen_profile_1218, AUS).
-//  Lecteurs PURS ; l'hôte appelle PROFIL_INNEN[profil](quellen, { kw, betrachter, heute }).
+//  Lecteurs PURS ; l'hôte appelle PROFIL_INNEN[ziel](quellen, { profil: qui regarde, heute, rechte, namen }) — contrat PLANSPIEL 18.12.
 import { lesenInnenEinsatzleiter } from "./einsatzleiter.js";
 import { lesenInnenChefin } from "./chefin.js";
 import { lesenInnenVerwaltung } from "./verwaltung.js";
