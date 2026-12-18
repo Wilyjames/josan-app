@@ -18,7 +18,7 @@ describe("L2 · le catalogue", () => {
     for (const art of L2_ARTEN) {
       const d = ereignisDef(art);
       expect(d && d.art).toBe(null);   // pas d'art serveur hier
-      expect(MIG).toContain(`'${art}', '${d.objektArt}'`);
+      expect(MIG).toMatch(new RegExp(`'${art}'( art)?, '${d.objektArt}'`));
       expect(OBJ[art][0]).toBe(d.objektArt);
     }
   });
