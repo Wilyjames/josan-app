@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { v2VergleichAn } from "./schalter.js";
 import { vergleichRechnen, auswahlUmschalten } from "./vergleich.js"; import { mitStrategie } from "./inverse/StrategieGF.jsx"; import { mitChoix } from "./choix/Choix.jsx";   /* C2-INVERSE (8.5) puis C2-ECRAN-CHOIX (7.5 + 8.2, concept:v2_ecran_choix_1219) : AUS = le même élément ; aucune ligne ajoutée */
 import { PLAENE } from "./kriseWelt.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtVergleich } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtVergleich } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
 
 const ng = (t = "nicht gemessen") => <span className="v2e-ng">{tt(t)}</span>;
 const Total = ({ t }) => (t.gemessen ? <b>{t.text}</b> : <span>{ng()}<br /><small className="v2e-leise">{tt(t.hinweis)}</small></span>);
@@ -37,7 +37,7 @@ function Inhalt() {
         <p className="v2e-ueber">{tt("Vergleich · bis zu drei Varianten")}</p>
         <h2>{tt("Welche Variante trägt?")}</h2>
         <p className="v2e-leise">{tt("Krise A · B · C, Montag 14.12., 22–6 Uhr. Mindestens zwei Varianten; tippe eine an, um sie aus- oder einzublenden.")}</p>
-        <KopieBand />
+        <KopieBand /><ArbeitsstandMarke stand="kopie" />
         <div className="v2e-wahl" role="group" aria-label={tt("Varianten")}>
           {Object.entries(PLAENE).map(([id, p]) => <button key={id} type="button" aria-pressed={auswahl.includes(id)} data-variante={id} title={tt(p.name)}
             disabled={auswahl.includes(id) && auswahl.length <= 2} onClick={() => setAuswahl(auswahlUmschalten(auswahl, id))}>{id}</button>)}

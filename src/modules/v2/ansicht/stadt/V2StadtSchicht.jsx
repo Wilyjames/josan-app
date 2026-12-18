@@ -11,7 +11,7 @@ import { tt } from "../../../../i18n.js";
 import { v2StadtAn, v2DossierAn, v2KriseAn } from "../schalter.js";
 import { referenzVerdikte } from "../tranche172.js";
 import { kriseBild } from "../krise.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "../Teile.jsx";
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
 import { V2Dossier } from "../V2Dossier.jsx";
 import { V2Krise } from "../V2Krise.jsx";
 
@@ -48,7 +48,7 @@ function Inhalt() {
             {verdikte.map((x) => <VerdiktChip key={x.id} v={x} vor={`${x.baustelle} · `} onClick={() => setAuf(auf === x.id ? null : x.id)} offen={auf === x.id} />)}
           </div>
           {v ? <VerdiktBlock v={v} titel={`${tt("Baustelle")} ${v.baustelle} · ${v.tag} · ${tt(v.team)}`} /> : <p className="v2e-leise">{tt("Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.")}</p>}
-          <KopieBand />
+          <KopieBand /><ArbeitsstandMarke stand="kopie" />
         </> : null}
         {fragen.length ? (
           <div className="v2e-stapel" data-v2-wenn="">

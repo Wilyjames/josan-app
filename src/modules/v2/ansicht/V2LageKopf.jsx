@@ -13,7 +13,7 @@ import { leitstandRechnen } from "../../zwillingRegler/leitstandPremium/modell.j
 import { v2LageAn, v2DossierAn } from "./schalter.js";
 import { lageKopf } from "./lageKopf.js";
 import { referenzVerdikte, verdikteZaehlen } from "./tranche172.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktBlock } from "./Teile.jsx"; import { FallHinweis } from "./warum/Warum.jsx"; import { fallStart } from "./warum/adresse.js";   /* V2-MZ Lot C2 : lien ?v2fall= (concept:v2_warum_1218 ; AUS : rien) */
+import { V2Stil, NeuMarke, KopieBand, VerdiktBlock } from "./Teile.jsx"; import { FallHinweis } from "./warum/Warum.jsx"; import { fallStart } from "./warum/adresse.js";   /* V2-MZ Lot C2 : lien ?v2fall= (concept:v2_warum_1218 ; AUS : rien) */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
 import { V2Dossier } from "./V2Dossier.jsx"; import { v2TerrainLeitungDazu } from "./terrain/V2TerrainLeitung.jsx"; import { lageVollAn } from "./lage/schalter.js"; import { V2LageVoll } from "./lage/V2LageVoll.jsx";   /* V2-TERRAIN LOT 3 : concept:v2_ecran_lage_voll_1218 (AUS : le haut de Lage, tel quel) */ import { useV2Verdikte } from "../anschluss/EchtAnsicht.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { tafelDazu } from "./tafel/tafelHost.jsx";   /* C2-ECRAN-TAFEL : concept:v2_ecran_tafel_1219 + concept:v2_chiffres_1219 AN → le tableau 6.4/6.2 sous la Lage ; AUS : l'élément tel quel, rien chargé */
 
 function Inhalt({ daten, faelle, heute, onGehZu }) {
@@ -41,7 +41,7 @@ function Inhalt({ daten, faelle, heute, onGehZu }) {
         <details data-v2-verdikte="" {...(fallStart(verdikte.map((x) => [x.id, x.id])) ? { open: true } : {})}>
           <summary>{tt(v2EchteDatenAn() ? "Einsätze dieser Woche" : "Einsätze auf der Kopie")}: {tt(verdikteZaehlen(verdikte))}</summary>
           <div className="v2e-stapel">
-            <KopieBand /><FallHinweis verdikte={verdikte} />
+            <KopieBand /><ArbeitsstandMarke stand="auto" /><FallHinweis verdikte={verdikte} />
             {verdikte.map((v) => <VerdiktBlock key={v.id} v={v} titel={`${tt("Baustelle")} ${v.baustelle} · ${v.tag} · ${tt(v.team)}`} />)}
             {dossierAn ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" aria-expanded={dossier} data-geste="v2-dossier" onClick={() => setDossier(!dossier)}>{tt(dossier ? "Dossier schließen" : "Dossier öffnen: Zwei Baustellen, ein Mitarbeiter")}</button></div> : null}
           </div>
