@@ -8,6 +8,8 @@
 //   quellen.elemente    les ids que la ville dessine (Array | Set) ; absent → un Ablauf n'a d'intérieur que par ablaufInnen
 //   quellen.ablaufInnen (id d'Ablauf) → id d'élément de la ville | null : l'intérieur d'un Ablauf du catalogue (PLANSPIEL-2) ;
 //                       absent ou null → la ligne dit « nur in der Liste », rien n'est inventé
+//   quellen.ablaufInnenAn  true si la clé planspiel:ablauf_innen_1218 est AN (l'hôte la lit) : une ligne d'Ablauf qui a un intérieur
+//                       (lesen/innen/ablauf.js#ablaufInnen, les 700 du catalogue) porte le bouton « Innen » → innen("ablauf.<id 1217>")
 //   quellen.namen       (id d'élément) → le nom que la ville lui donne (PL.info) : pour un signal sans nom propre
 //   quellen.dossiers    app._q.dossiers (les dossiers en cours, déjà lus pour lesenAblaeufe) : les Fristen d'un Ablauf dans la KW
 //   quellen.ereignisStarts app._q.ereignisStarts (n3_ereignis_starts_lesen, déjà lu : les 50 derniers starts, `am`, `art`)
@@ -23,9 +25,13 @@ import { NICHT_GELESEN } from "../liste/tor.js";
 import { kwVon, kwGrenzen, inKw } from "./innen/kw.js";
 import { dranLesen } from "./ablaeufe.js";
 import { id1217 } from "./katalog1217.js";
+import { ablaufInnen as hatAblaufInnen, ablaufInnenId, ABLAUF_INNEN_SCHALTER } from "./innen/ablauf.js";   // PLANSPIEL-2 (clé planspiel:ablauf_innen_1218)
 export { LISTE_SCHALTER, NICHT_GELESEN, SIMULATION_SATZ, listeAn, arbeitsStand } from "../liste/tor.js";
 
 export const NUR_LISTE = "nur in der Liste";
+export { ABLAUF_INNEN_SCHALTER };
+/** L'id d'élément que la ville ouvre (PL_SEITE.innen) pour l'intérieur d'un Ablauf : « ablauf.<id 1217> ». */
+export const ablaufInnenZiel = (id) => { const n = ablaufInnenId(id); return n ? `ablauf.${n}` : null; };
 export const ARTEN = Object.freeze(["baustelle", "ablauf", "signal"]);
 export const ART_WORT = Object.freeze({ baustelle: "Baustelle", ablauf: "Ablauf", signal: "Signal" });
 export const SORTIERUNGEN = Object.freeze([
@@ -143,7 +149,7 @@ function baustellenZeilen(b, lage, namen) {
 }
 
 // --- Abläufe ---------------------------------------------------------------------------------------------------------
-function ablaufZeilen(a, elemente, ablaufInnen, lage, je) {
+function ablaufZeilen(a, elemente, ablaufInnen, lage, je, innenAn) {
   if (!istObj(a) || !Array.isArray(a.eintraege)) return null;
   const zeilen = [];
   for (const e of a.eintraege) {
@@ -151,6 +157,8 @@ function ablaufZeilen(a, elemente, ablaufInnen, lage, je) {
     let ziel = null;
     if (elemente && elemente.has(`abl.${e.id}`)) ziel = `abl.${e.id}`;
     if (!ziel && typeof ablaufInnen === "function") { try { const r = ablaufInnen(e.id); if (txt(r)) ziel = txt(r); } catch { ziel = null; } }
+    // l'intérieur de PLANSPIEL-2 (clé AN) : le bouton « Innen » de la ligne
+    const innenZiel = innenAn === true ? versuch(() => (hatAblaufInnen(e.id) ? ablaufInnenZiel(e.id) : null), null) : null;
     const n = Number.isInteger(e.von) ? e.von : Array.isArray(e.schritte) ? e.schritte.length : null;
     // tout l'Ablauf protégé (la paie) : « Lohn: manuell » ; seulement certains pas : le dire, sans bloquer l'Ablauf entier
     const geschuetzt = e.geschuetzt === true;
@@ -163,7 +171,8 @@ function ablaufZeilen(a, elemente, ablaufInnen, lage, je) {
       zustand: geschuetzt ? "geschuetzt" : drang ? "offen" : "katalog", zeichen: geschuetzt ? "🔒" : drang ? "!" : "≡", kwWort: kw.wort, kwZahl: kw.zahl,
       wort: geschuetzt ? "Lohn: manuell" : zahlWort,
       text: [txt(e.text), geschuetzt ? zahlWort : "", teils ? "Geschützte Schritte bleiben manuell" : ""].filter(Boolean).join(" · "),
-      ...(ziel ? {} : { hinweis: NUR_LISTE }),
+      ...(innenZiel ? { innenZiel } : {}),
+      ...(ziel || innenZiel ? {} : { hinweis: NUR_LISTE }),
     });
   }
   return zeilen;
@@ -236,7 +245,7 @@ export function lesenListe(quellen = {}, { profil = null, heute = null } = {}) {
   };
   const lage = kwLage(q, heute);
   const b = baustellenZeilen(q.baustellen, lage, namen);
-  const a = ablaufZeilen(q.ablaeufe, elemente, q.ablaufInnen, lage, dossiersJeAblauf(q.dossiers, heute));
+  const a = ablaufZeilen(q.ablaeufe, elemente, q.ablaufInnen, lage, dossiersJeAblauf(q.dossiers, heute), q.ablaufInnenAn);
   const s = signalZeilen(q.signale, elemente, q.namen, lage, q.ereignisStarts);
   const teile = { baustelle: b ? b.zeilen : null, ablauf: a, signal: s };
   const zeilen = ARTEN.flatMap((k) => teile[k] || []);
@@ -250,7 +259,7 @@ export function lesenListe(quellen = {}, { profil = null, heute = null } = {}) {
     wochen: lage.wochen,
     zeilen: sortiere(zeilen, "art"),
     zahl,
-    ohneInnen: zeilen.filter((z) => !z.ziel).length,
+    ohneInnen: zeilen.filter((z) => !z.ziel && !z.innenZiel).length,
     nichtGelesen: nichtGelesen.map((k) => ({ art: k, satz: `${ART_WORT[k]}: ${NICHT_GELESEN}` })),
   };
 }

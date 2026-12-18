@@ -1,9 +1,10 @@
 // Banc du lecteur lesen/liste.js (FENÊTRE P · H6, clé planspiel:liste_1218).
 import { describe, it, expect } from "vitest";
-import { lesenListe, kwLage, sortiere, filtere, arbeitsStand, listeAn, LISTE_SCHALTER, NUR_LISTE, SIMULATION_SATZ } from "../liste.js";
+import { ablaufInnenZiel, ABLAUF_INNEN_SCHALTER, lesenListe, kwLage, sortiere, filtere, arbeitsStand, listeAn, LISTE_SCHALTER, NUR_LISTE, SIMULATION_SATZ } from "../liste.js";
 import { lesenSignale } from "../signale.js";
 import { lesenAblaeufe } from "../ablaeufe.js";
 import Z from "../innen/zuordnung.gen.json";
+import { KATALOG_1217 } from "../katalog1217.js";
 
 const ELEMENTE = Object.keys(Z.elemente || Z);
 const BAU = {
@@ -240,4 +241,30 @@ describe("la KW du curseur : passée, courante, future", () => {
     for (const kw of ["2026-12-07", "2026-12-14", "2026-12-21"]) lesenListe({ ...q, kw }, { profil: "chefin", heute: HEUTE });
     expect(JSON.stringify(q)).toBe(avant);
   });
+});
+
+// ---- le bouton « Innen » (PLANSPIEL-2, lesen/innen/ablauf.js, clé planspiel:ablauf_innen_1218) ------------------------------
+describe("l'intérieur d'un Ablauf (PLANSPIEL-2)", () => {
+  const K = { ablaeufe: lesenAblaeufe({ verteilung: KATALOG_1217 }, { profil: null, heute: "2026-12-18" }), elemente: [] };   // la ville sous planspiel:katalog_1217_1218
+  it("clé AUS (ou absente) : aucun bouton, « nur in der Liste » comme avant", () => {
+    for (const an of [undefined, false, "an"]) {
+      const z = lesenListe({ ...K, ablaufInnenAn: an }, { profil: "chefin" }).zeilen.filter((x) => x.art === "ablauf");
+      expect(z.some((x) => x.innenZiel)).toBe(false);
+      expect(z.every((x) => x.hinweis === NUR_LISTE)).toBe(true);
+    }
+  });
+  it("clé AN : chaque Ablauf qui a un intérieur porte « ablauf.<id 1217> » ; plus de « nur in der Liste » pour lui", () => {
+    const z = lesenListe({ ...K, ablaufInnenAn: true }, { profil: "chefin" }).zeilen.filter((x) => x.art === "ablauf");
+    const mit = z.filter((x) => x.innenZiel);
+    expect(mit.length).toBe(KATALOG_1217.ablaeufe.length);   // les 700 : chacun son intérieur
+    for (const x of mit) { expect(x.innenZiel).toMatch(/^ablauf\./); expect(x.hinweis).toBeUndefined(); expect(x.innenZiel).toBe(ablaufInnenZiel(x.id.slice(7))); }
+    for (const x of z.filter((y) => !y.innenZiel)) expect(x.hinweis).toBe(NUR_LISTE);
+  });
+  it("un id inconnu : aucun intérieur inventé", () => {
+    expect(ablaufInnenZiel("gibt_es_nicht")).toBeNull();
+    const z = lesenListe({ ablaeufe: { eintraege: [{ art: "ablauf", id: "gibt_es_nicht", name: "X", von: 1, schritte: [] }] }, ablaufInnenAn: true }, { profil: "chefin" }).zeilen;
+    expect(z[0]).toMatchObject({ ziel: null, hinweis: NUR_LISTE });
+    expect(z[0].innenZiel).toBeUndefined();
+  });
+  it("la clé est celle de PLANSPIEL-2", () => { expect(ABLAUF_INNEN_SCHALTER).toBe("planspiel:ablauf_innen_1218"); });
 });

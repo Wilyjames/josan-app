@@ -27,6 +27,13 @@ La clé n'agit que là où `concept:planspiel_1215` est « an » : onglet « Pla
   - « Simulation · keine Änderungen am Einsatzplan » dès qu'un Spiel tourne dans la ville (`PL_SEITE.stand().spielt`). C'est la phrase du bandeau de Mein Zwilling.
   - Un état inconnu dit « Echt oder Simulation: nicht gelesen », jamais « Echt » par défaut.
 
+**Le bouton « Innen » d'un Ablauf** (PLANSPIEL-2, `lesen/innen/ablauf.js`, clé `planspiel:ablauf_innen_1218`) :
+- La clé est lue par `liste/stadt.js` et passée au lecteur sous `quellen.ablaufInnenAn`.
+- Clé AN : chaque ligne d'Ablauf qui a un intérieur (`ablaufInnen(id)`, ce sont les 700 du catalogue 1217) porte un bouton « Innen ». Il ouvre `PL_SEITE.innen("ablauf.<id 1217>")` (`ablaufInnenZiel`), puis la vue revient sur la Karte.
+- La ligne elle-même ouvre toujours l'élément de la ville (`abl.*`) quand il existe.
+- Clé AUS : aucun bouton, la liste comme avant.
+- L'hôte (PLANSPIEL) fait correspondre `ablauf.<id>` à l'intérieur de PLANSPIEL-2 dans `innen.was`.
+
 **La liste suit la KW** (ordre du Chef : tout le Planspiel suit le curseur KW, passé et futur) :
 - La KW de la liste est celle du **curseur de la ville** (`PL.bauWoche()`, les semaines −12 … +4 que le Leitstand a lues). Les boutons ‹ › de la liste déplacent ce même curseur ; si la ville le déplace, la liste suit.
 - Changer de KW **ne relit rien** : la ville repeint, la liste regarde autrement les lectures déjà faites (`app._q`). Le banc Chromium le vérifie : 0 requête.

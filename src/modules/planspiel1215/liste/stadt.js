@@ -2,6 +2,9 @@
 //  FENÊTRE P · H6 (clé planspiel:liste_1218) — ce que la vue Liste prend dans la ville DÉJÀ chargée (window.PL_APP, PL, PL_SEITE),
 //  et l'ouverture d'une ligne comme un clic dans la ville. Rien n'est relu, aucun réseau.
 // ============================================================
+import { schalterAn } from "../../../lib/schalterKarte.js";
+
+export const ABLAUF_INNEN_SCHALTER = "planspiel:ablauf_innen_1218";   // = lesen/innen/ablauf.js (PLANSPIEL-2) ; le banc vérifie l'égalité
 const versuch = (f, sonst) => { try { return f(); } catch { return sonst; } };
 
 const uhr = (iso) => {
@@ -11,7 +14,7 @@ const uhr = (iso) => {
 };
 
 /** Ce que l'hôte a déjà, lu dans la ville en cours (window.PL_APP, window.PL, window.PL_SEITE). Rien n'est relu. */
-export function ausDerStadt(w = typeof window !== "undefined" ? window : {}) {
+export function ausDerStadt(w = typeof window !== "undefined" ? window : {}, an = schalterAn) {
   const app = w.PL_APP || {}, PL = w.PL || {}, S = w.PL_SEITE || null;
   const kw = versuch(() => (typeof PL.bauWoche === "function" ? PL.bauWoche() : null), null);
   const elemente = versuch(() => (typeof PL.ids === "function" ? PL.ids() : null), null);
@@ -20,6 +23,7 @@ export function ausDerStadt(w = typeof window !== "undefined" ? window : {}) {
   const q = app._q && typeof app._q === "object" ? app._q : {};
   return {
     quellen: { baustellen: app.baustellen || null, kw, ablaeufe: lesen.ablaeufe || null, signale: lesen.signale || null, elemente,
+      ablaufInnenAn: versuch(() => an(ABLAUF_INNEN_SCHALTER) === true, false),
       dossiers: q.dossiers || null, ereignisStarts: q.ereignisStarts || null,
       namen: (id) => { try { const i = typeof PL.info === "function" ? PL.info(id) : null; return i && i.name ? i.name : null; } catch { return null; } },
       ...(typeof app.ablaufInnen === "function" ? { ablaufInnen: app.ablaufInnen } : {}), ...(app.selbst ? { selbst: app.selbst } : {}) },

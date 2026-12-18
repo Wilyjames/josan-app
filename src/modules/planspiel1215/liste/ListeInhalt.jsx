@@ -62,7 +62,7 @@ export default function PlanspielListe({ profil, quellen, heute = null, oeffnen,
       {gezeigt.length ? (
         <ul>
           {gezeigt.map((z) => (
-            <li key={z.id}>
+            <li key={z.id} className={z.innenZiel ? "pl-mitinnen" : undefined}>
               <button type="button" className="pl-zeile" data-zustand={z.zustand} data-id={z.id} aria-disabled={z.ziel ? undefined : "true"}
                 onClick={() => { if (z.ziel && oeffnen) oeffnen(z.ziel); }}>
                 <i aria-hidden="true">{z.zeichen}</i>
@@ -70,6 +70,7 @@ export default function PlanspielListe({ profil, quellen, heute = null, oeffnen,
                 <em>{tt(ART_WORT[z.art])}{z.hinweis ? ` · ${tt(z.hinweis)}` : ""}</em>
                 <small><span className="pl-wort">{tt(z.wort)}</span>{z.kwWort ? <span className="pl-kw">{tt(z.kwWort)}</span> : null}{z.text ? tt(z.text) : ""}{z.wer && z.wer.length ? ` · ${tt("Wer")}: ${z.wer.join(", ")}` : ""}</small>
               </button>
+              {z.innenZiel ? <button type="button" className="kn pl-innen" data-innen={z.innenZiel} aria-label={tt(`Innen: ${z.titel}`)} onClick={() => { if (oeffnen) oeffnen(z.innenZiel); }}>{tt("Innen")}</button> : null}
             </li>
           ))}
         </ul>
