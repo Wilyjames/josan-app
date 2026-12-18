@@ -46,13 +46,37 @@ export function segmentText(s) {
 }
 
 /** La lecture réelle de la semaine : → { a (anschlussLesen), von, bis, gelesen: boolean }. */
-export function echtLesen(stand, { heute = "" } = {}) {
-  const { von, bis } = wocheWaehlen(stand, heute);
-  const s = stand || {};
-  const a = anschlussLesen({ weeks: s.weeks ?? null, sd: s.sd ?? null, verf: s.verf ?? null, antraege: s.antraege ?? null, qualis: s.qualis ?? null,
-    fuhrpark: s.fuhrpark ?? null, material: s.material ?? null, unterkuenfte: s.unterkuenfte ?? null, katalog: s.katalog ?? null, schulungen: s.schulungen ?? null }, { von, bis, richter: RICHTER_OHNE_LOHN });   // LOT 4b : parts du relais   // LOT 4b : juges sans paie
-  return { a, von, bis, gelesen: !!stand };
+export function echtLesen(stand, opt = {}) {
+  const { a, von, bis, gelesen } = lauf(stand, opt);
+  return { a, von, bis, gelesen };
 }
+
+// LOT 6 (16.4, 16.7) — UN calcul par version de l'état et par jour, partagé par TOUS les consommateurs (écrans, Meine
+// Signale, Josan) : même population, même calcul. Clé = les références des sources (l'app ne mute pas son état :
+// une nouvelle version = un nouvel objet) + le jour. Petit cache (4 entrées) : rien ne s'accumule.
+const CACHE = [];
+let zaehler = 0;
+const FELDER = ["weeks", "sd", "verf", "antraege", "qualis", "fuhrpark", "material", "unterkuenfte", "katalog", "schulungen"];   // + parts du relais (LOT 4b)
+/** La lecture ET le calcul personal de la semaine, mémorisés : → { a, von, bis, gelesen, r }. Ne pas muter le résultat. */
+export function lauf(stand, { heute = "" } = {}) {
+  const s = stand || {};
+  const k = [...FELDER.map((f) => s[f] ?? null), String(heute || ""), !!stand];
+  const hit = CACHE.find((e) => e.k.every((x, i) => x === k[i]));
+  if (hit) return hit.wert;
+  const { von, bis } = wocheWaehlen(stand, heute);
+  const a = anschlussLesen({ weeks: s.weeks ?? null, sd: s.sd ?? null, verf: s.verf ?? null, antraege: s.antraege ?? null, qualis: s.qualis ?? null,
+    fuhrpark: s.fuhrpark ?? null, material: s.material ?? null, unterkuenfte: s.unterkuenfte ?? null, katalog: s.katalog ?? null, schulungen: s.schulungen ?? null },
+  { von, bis, richter: RICHTER_OHNE_LOHN });   // LOT 4b : juges sans paie + parts du relais
+  const r = personalPruefen(a.eingabe);
+  zaehler += 1;
+  const wert = Object.freeze({ a, von, bis, gelesen: !!stand, r });
+  CACHE.unshift({ k, wert });
+  CACHE.length = Math.min(CACHE.length, 4);
+  return wert;
+}
+/** Pour les bancs : combien de calculs réels ont eu lieu (et remise à zéro). */
+export const _laufZaehler = () => zaehler;
+export function _laufLeeren() { CACHE.length = 0; zaehler = 0; }
 
 const DOMAENEN = ["personal"];
 /** Ce que les écrans réels ne vérifient pas encore : le relais du plan ne reçoit pas ces sources de l'app. */
@@ -73,15 +97,13 @@ export function anzeigeEcht(v, a, bedarf = null) {
 
 /** Tous les verdicts réels de la semaine, dans l'ordre du temps. */
 export function echteVerdikte(stand, opt = {}) {
-  const { a } = echtLesen(stand, opt);
-  const r = personalPruefen(a.eingabe);
+  const { a, r } = lauf(stand, opt);
   return r.verdikte.map((v) => anzeigeEcht(v, a)).sort((x, y) => (x.segment ? x.segment.von : 0) - (y.segment ? y.segment.von : 0) || (x.baustelle < y.baustelle ? -1 : 1));
 }
 
 /** Le Wochenplan réel : une ligne par Schicht, avec ses postes (qui / offen) et son verdict. */
 export function echterPlan(stand, opt = {}) {
-  const { a, von, bis } = echtLesen(stand, opt);
-  const r = personalPruefen(a.eingabe);
+  const { a, von, bis, r } = lauf(stand, opt);
   const anzeige = new Map((a.eingabe.ressourcen || []).map((x) => [x.id, (x.eigenschaften && x.eigenschaften.anzeige) || x.id]));
   const zeilen = [...a.eingabe.bedarfe].sort((x, y) => x.segment.von - y.segment.von || (x.baustelle < y.baustelle ? -1 : 1)).map((b) => {
     const v = r.verdikte.find((x) => x.engagementId === b.engagementId);
@@ -99,8 +121,7 @@ export function echterPlan(stand, opt = {}) {
 
 /** Le dossier 17.2 réel : chaque personne planifiée deux fois au même moment, et ce que la solution commune en dit. */
 export function echteDoppelbelegungen(stand, opt = {}) {
-  const { a } = echtLesen(stand, opt);
-  const r = personalPruefen(a.eingabe);
+  const { a, r } = lauf(stand, opt);
   const anzeige = new Map((a.eingabe.ressourcen || []).map((x) => [x.id, (x.eigenschaften && x.eigenschaften.anzeige) || x.id]));
   const faelle = r.konflikte.filter((k) => k.code === "DOPPELT_EINGEPLANT" && k.engagementIds.length >= 2).map((k) => {
     const ids = k.engagementIds.slice(0, 2);
@@ -141,8 +162,7 @@ const varianteZeile = (id, name, r, a, zusatz) => {
 
 /** Le Vergleich réel : P0 le plan tel que lu ; P1 le même plan avec une Verstärkung fictive par poste manquant. */
 export function echterVergleich(stand, opt = {}) {
-  const { a, von, bis } = echtLesen(stand, opt);
-  const r0 = personalPruefen(a.eingabe);
+  const { a, von, bis, r: r0 } = lauf(stand, opt);
   const e1 = mitVerstaerkungen(a.eingabe, r0.verdikte);
   const n = e1._plus; delete e1._plus;
   const r1 = personalPruefen(e1);
