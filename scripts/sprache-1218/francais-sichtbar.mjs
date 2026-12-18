@@ -16,6 +16,13 @@
 //  « Français » : une chaîne d'au moins deux mots qui porte un mot-outil français (puis, avec, pour, dans, sans,
 //  aucun, déjà, n'est…) ET (un second mot-outil OU une lettre accentuée française), ou le seul mot « puis ».
 //
+//  DÉCISIONS (coordination, 18.12 21:31) — ce qui reste dans la liste datée scripts/sprache-1218/bestand.json :
+//    · src/diagnose/seiten-abdeckung.json, src/diagnose/gate-sweep.json : tables générées par scripts/v10/kampagne,
+//      lues par l'écran technique Diagnose (écran de développement) : laissées en français ;
+//    · src/modules/planspiel1215/lesen/fiche.gen.json : zone de PLANSPIEL (liste envoyée) ;
+//    · ablaeufeV2_1216.gen.json : traduit à la source (dissections D*.json, accord de B) SAUF les 3 textes que la
+//      migration POSÉE 20261217120600_vernetzung_ereignis.sql porte mot pour mot (une migration posée ne se réécrit pas).
+//
 //  Usage :  node scripts/sprache-1218/francais-sichtbar.mjs            → fichier:ligne  [contexte]  texte
 //           node scripts/sprache-1218/francais-sichtbar.mjs --json     → la liste en JSON
 //           node scripts/sprache-1218/francais-sichtbar.mjs --zaehlen  → les totaux par fichier

@@ -110,7 +110,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/anschlaege/hooks.js:169",
-     "quoi": "« Neuer Aushang » (anschlagNotif) à chaque adresse visée, en tâche de fond",
+     "quoi": "« Neuer Aushang » (anschlagNotif) an jede betroffene Adresse, als Hintergrundaufgabe",
      "devrait": false
     },
     {
@@ -220,7 +220,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/anschlaege/hooks.js:234",
-     "quoi": "« Anschlag geändert » (wichtig) aux adresses visées aujourd'hui",
+     "quoi": "« Anschlag geändert » (wichtig) an die heute betroffenen Adressen",
      "devrait": false
     },
     {
@@ -329,7 +329,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/anschlaege/hooks.js:64",
-     "quoi": "retrait des cloches de l'Aushang chez tous",
+     "quoi": "Rücknahme der Glocken des Aushangs bei allen",
      "devrait": false
     }
    ],
@@ -431,19 +431,19 @@
     {
      "type": "cloche",
      "ou": "src/modules/anschlaege/hooks.js:205",
-     "quoi": "retrait des cloches de SA propre adresse ; chez la Dispo la cloche de rôle reste",
+     "quoi": "Rücknahme der Glocken der EIGENEN Adresse; bei der Dispo bleibt die Rollen-Glocke",
      "devrait": false
     },
     {
      "type": "verlauf",
      "ou": "src/modules/anschlaege/repository.js:413-418",
-     "quoi": "aucune ligne (Q8 : une lecture ne va pas au journal)",
+     "quoi": "keine Zeile (Q8: ein Lesen kommt nicht ins Journal)",
      "devrait": false
     },
     {
      "type": "cloche",
      "ou": "src/modules/anschlaege/hooks.js:196-207",
-     "quoi": "l'auteur de l'Aushang n'est pas prévenu quand tous ont signé (Ablauf fini sans signal)",
+     "quoi": "der Autor des Aushangs wird nicht benachrichtigt, wenn alle unterschrieben haben (Ablauf ohne Signal beendet)",
      "devrait": true
     }
    ],
@@ -545,7 +545,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/anschlaege/hooks.js:248-256",
-     "quoi": "aucune cloche ne revient chez le lecteur ni chez l'auteur",
+     "quoi": "keine Glocke geht an die lesende Person oder den Autor zurück",
      "devrait": true
     }
    ],
@@ -615,7 +615,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/anschlaege/hooks.js:272",
-     "quoi": "« Lesebestätigung fehlt » nommément à chaque porteur ouvert (ouvriers et bureau)",
+     "quoi": "« Lesebestätigung fehlt » namentlich an jeden offenen Träger (Arbeiter und Büro)",
      "devrait": false
     },
     {
@@ -719,7 +719,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/bautagebuch/repository.js:61",
-     "quoi": "« Behinderung: <Art> » à l'Einsatzleitung, une par Behinderung neuve (id fixe)",
+     "quoi": "« Behinderung: <Art> » an die Einsatzleitung, eine je neuer Behinderung (feste id)",
      "devrait": false
     },
     {
@@ -883,7 +883,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/bautagebuch/components/BautagebuchBuero.jsx:38-45",
-     "quoi": "aucun signal ; le PDF « Für den Auftraggeber » n'est pas relancé",
+     "quoi": "kein Signal; das PDF « Für den Auftraggeber » wird nicht neu angestoßen",
      "devrait": false
     }
    ],
@@ -966,7 +966,7 @@
     }
    ],
    "ecran": "DokumentationBereich src/modules/dokumentation/components/DokumentationBereich.jsx:147",
-   "bouton": "« 👁 Inhalt anzeigen » puis « 📄 Als PDF herunterladen » / « Mit Belegen herunterladen (ZIP) » (DokumentationBereich.jsx:364, 409)",
+   "bouton": "« 👁 Inhalt anzeigen » dann « 📄 Als PDF herunterladen » / « Mit Belegen herunterladen (ZIP) » (DokumentationBereich.jsx:364, 409)",
    "declencheur": "clic",
    "suivants": [
     "dokumentation.senden"
@@ -1005,7 +1005,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/dokumentation/buch.js:157-165",
-     "quoi": "les Auffälligkeiten (délais dépassés) n'existent que dans la pièce ; personne n'est prévenu",
+     "quoi": "die Auffälligkeiten (überschrittene Fristen) stehen nur im Dokument; niemand wird benachrichtigt",
      "devrait": true
     }
    ],
@@ -1097,7 +1097,7 @@
     {
      "type": "mail",
      "ou": "src/modules/dokumentation/components/DokumentationBereich.jsx:178-192",
-     "quoi": "le PDF n'est envoyé à aucun Auftraggeber (téléchargement seulement)",
+     "quoi": "das PDF wird an keinen Auftraggeber gesendet (nur Herunterladen)",
      "devrait": true
     }
    ],
@@ -1484,7 +1484,7 @@
     }
    ],
    "ecran": "eintragKarte src/modules/ln/components/EintragKarte.jsx:278 (LnManagementView.jsx:556)",
-   "bouton": "« Einsatzleitung fragen » puis « Fragen »",
+   "bouton": "« Einsatzleitung fragen » dann « Fragen »",
    "declencheur": "clic",
    "suivants": [
     "ln.klaerungAbschliessen"
@@ -1631,7 +1631,7 @@
     }
    ],
    "ecran": "ErloesSchirm src/modules/ln/components/ErloesSchirm.jsx:94 (LnManagementView.jsx:811 seg rechnung ; StatistikBereich.jsx:2156)",
-   "bouton": "sélecteur « Rechnung (Schicht) » ou « Zuordnen » (ErloesMehrfach.jsx:52)",
+   "bouton": "Auswahl « Rechnung (Schicht) » oder « Zuordnen » (ErloesMehrfach.jsx:52)",
    "declencheur": "clic",
    "suivants": [],
    "profil": "lnb",
@@ -1832,7 +1832,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/postfachRepository.js:224",
-     "quoi": "« Woche dokumentarisch abgeschlossen » à chaque profil qui voit ln",
+     "quoi": "« Woche dokumentarisch abgeschlossen » an jedes Profil, das ln sieht",
      "devrait": false
     },
     {
@@ -1844,7 +1844,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/postfachRepository.js:224",
-     "quoi": "« Woche dokumentarisch abgeschlossen » à chaque profil qui voit ln",
+     "quoi": "« Woche dokumentarisch abgeschlossen » an jedes Profil, das ln sieht",
      "devrait": false
     }
    ],
@@ -1930,7 +1930,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/postfachRepository.js:273",
-     "quoi": "réouverture annoncée aux profils ln",
+     "quoi": "Wiedereröffnung an die Profile ln gemeldet",
      "devrait": false
     },
     {
@@ -1942,7 +1942,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/postfachRepository.js:273",
-     "quoi": "réouverture annoncée aux profils ln",
+     "quoi": "Wiedereröffnung an die Profile ln gemeldet",
      "devrait": false
     }
    ],
@@ -2120,7 +2120,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/postfachRepository.js:368",
-     "quoi": "retrait annoncé aux profils ln",
+     "quoi": "Rücknahme an die Profile ln gemeldet",
      "devrait": false
     },
     {
@@ -2132,7 +2132,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/postfachRepository.js:368",
-     "quoi": "retrait annoncé aux profils ln",
+     "quoi": "Rücknahme an die Profile ln gemeldet",
      "devrait": false
     }
    ],
@@ -2211,7 +2211,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/components/LnPostfach.jsx:1106",
-     "quoi": "aucune cloche : l'exception n'est vue que par lnb",
+     "quoi": "keine Glocke: die Ausnahme sieht nur lnb",
      "devrait": true
     },
     {
@@ -2223,7 +2223,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/components/LnPostfach.jsx:1106",
-     "quoi": "aucune cloche : l'exception n'est vue que par lnb",
+     "quoi": "keine Glocke: die Ausnahme sieht nur lnb",
      "devrait": true
     }
    ],
@@ -2464,7 +2464,7 @@
     {
      "type": "toast",
      "ou": "src/modules/ln/components/LnwTab.jsx:296",
-     "quoi": "plusieurs Akten touchées : « ein Mensch entscheidet » — personne n'est prévenu",
+     "quoi": "mehrere Akten betroffen: « ein Mensch entscheidet » — niemand wird benachrichtigt",
      "devrait": true
     },
     {
@@ -2536,7 +2536,7 @@
     }
    ],
    "ecran": "NachtraegeAbrechenbar src/modules/ln/components/NachtraegeAbrechenbar.jsx:53 (LnManagementView.jsx:808, onglet rechnung)",
-   "bouton": "« € abrechnen … » puis « abgerechnet »",
+   "bouton": "« € abrechnen … » dann « abgerechnet »",
    "declencheur": "clic",
    "suivants": [],
    "profil": "lnb",
@@ -2628,7 +2628,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/components/ZahlungseingangFeld.jsx:21",
-     "quoi": "aucune cloche : la Geschäftsführung n'apprend pas l'encaissement",
+     "quoi": "keine Glocke: die Geschäftsführung erfährt den Zahlungseingang nicht",
      "devrait": true
     },
     {
@@ -2640,7 +2640,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/components/ZahlungseingangFeld.jsx:21",
-     "quoi": "aucune cloche : la Geschäftsführung n'apprend pas l'encaissement",
+     "quoi": "keine Glocke: die Geschäftsführung erfährt den Zahlungseingang nicht",
      "devrait": true
     }
    ],
@@ -3157,7 +3157,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "lnb n'est pas prévenu qu'une pièce qu'il examinait a été retirée (seule la cloche disparaît)",
+     "quoi": "lnb wird nicht benachrichtigt, dass ein Dokument, das er prüfte, zurückgezogen wurde (nur die Glocke verschwindet)",
      "devrait": true
     },
     {
@@ -3169,7 +3169,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "lnb n'est pas prévenu qu'une pièce qu'il examinait a été retirée (seule la cloche disparaît)",
+     "quoi": "lnb wird nicht benachrichtigt, dass ein Dokument, das er prüfte, zurückgezogen wurde (nur die Glocke verschwindet)",
      "devrait": true
     }
    ],
@@ -3625,7 +3625,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "le déposant n'apprend pas que son LN a changé de chantier",
+     "quoi": "wer eingereicht hat, erfährt nicht, dass sein LN die Baustelle gewechselt hat",
      "devrait": true
     }
    ],
@@ -3944,7 +3944,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "personne (lnb ni facturation) n'est prévenu qu'une période facturable redevient ohne LN",
+     "quoi": "niemand (weder lnb noch Rechnungsstelle) wird benachrichtigt, dass ein abrechenbarer Zeitraum wieder ohne LN ist",
      "devrait": true
     }
    ],
@@ -4165,7 +4165,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "le déposant n'est pas prévenu que sa pièce est à la corbeille",
+     "quoi": "wer eingereicht hat, wird nicht benachrichtigt, dass sein Dokument im Papierkorb liegt",
      "devrait": true
     }
    ],
@@ -4843,7 +4843,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "le Kraftstoff (propriétaire de state:fuelreq) n'est pas prévenu qu'une pièce d'argent est détachée",
+     "quoi": "Kraftstoff (Eigentümer von state:fuelreq) wird nicht benachrichtigt, dass ein Geldbeleg abgelöst ist",
      "devrait": true
     }
    ],
@@ -4984,7 +4984,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "remplacer une proposition de la machine la rend comptable sans la cloche de Freigabe au Kraftstoff",
+     "quoi": "einen Vorschlag der Maschine zu ersetzen macht ihn abrechenbar, ohne die Freigabe-Glocke an Kraftstoff",
      "devrait": true
     }
    ],
@@ -5512,7 +5512,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "un Zahlungseingang retiré n'est signalé à personne d'autre que l'écran",
+     "quoi": "ein zurückgenommener Zahlungseingang wird niemandem außer dem Bildschirm gemeldet",
      "devrait": true
     },
     {
@@ -5524,7 +5524,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "un Zahlungseingang retiré n'est signalé à personne d'autre que l'écran",
+     "quoi": "ein zurückgenommener Zahlungseingang wird niemandem außer dem Bildschirm gemeldet",
      "devrait": true
     }
    ],
@@ -5601,13 +5601,13 @@
     {
      "type": "toast",
      "ou": "src/modules/ln/hooks.js:1269",
-     "quoi": "« Rechnung … → n Baustellen » + Kästen sans LN accepté exclus",
+     "quoi": "« Rechnung … → n Baustellen » + Kästen ohne angenommenen LN ausgeschlossen",
      "devrait": false
     },
     {
      "type": "toast",
      "ou": "src/modules/ln/hooks.js:1269",
-     "quoi": "« Rechnung … → n Baustellen » + Kästen sans LN accepté exclus",
+     "quoi": "« Rechnung … → n Baustellen » + Kästen ohne angenommenen LN ausgeschlossen",
      "devrait": false
     }
    ],
@@ -5690,7 +5690,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "un message adressé nommément (an) à un Sakra ne sonne pas chez lui : seul le badge non-lu (kanalBilanz) le montre",
+     "quoi": "eine namentlich (an) an einen Sakra gerichtete Nachricht klingelt bei ihm nicht: nur das Ungelesen-Abzeichen (kanalBilanz) zeigt sie",
      "devrait": true
     }
    ],
@@ -6038,7 +6038,7 @@
     }
    ],
    "ecran": "LnDrehAnsicht src/modules/ln/components/LnDrehAnsicht.jsx:71",
-   "bouton": "« ↻ 90° » puis « Speichern »",
+   "bouton": "« ↻ 90° » dann « Speichern »",
    "declencheur": "clic",
    "suivants": [
     "ln.lnAkzeptieren"
@@ -6201,7 +6201,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/rechnungRepository.js:66",
-     "quoi": "« Rechnung einer Baustelle zugeordnet » à dispo:chefin et dispo:projektmanager (info, id déterministe)",
+     "quoi": "« Rechnung einer Baustelle zugeordnet » an dispo:chefin und dispo:projektmanager (info, feste id)",
      "devrait": false
     },
     {
@@ -6365,13 +6365,13 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/unterschriftAnfordern.js:41",
-     "quoi": "« Leistungsnachweis: Unterschrift fehlt » (wichtig) aux destinataires de la Fassung",
+     "quoi": "« Leistungsnachweis: Unterschrift fehlt » (wichtig) an die Empfänger der Fassung",
      "devrait": false
     },
     {
      "type": "verlauf",
      "ou": "",
-     "quoi": "aucune trace au Verlauf du geste manuel (seule l'action de bande écrit zwilling_band_gehandelt)",
+     "quoi": "keine Verlaufsspur der manuellen Geste (nur die Band-Aktion schreibt zwilling_band_gehandelt)",
      "devrait": true
     }
    ],
@@ -6459,7 +6459,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/zurUnterschrift.js:72",
-     "quoi": "« Leistungsnachweis zur Unterschrift » (wichtig) à chaque destinataire ma: de la Fassung",
+     "quoi": "« Leistungsnachweis zur Unterschrift » (wichtig) an jeden Empfänger ma: der Fassung",
      "devrait": false
     }
    ],
@@ -6710,7 +6710,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/notation/repository.js:533",
-     "quoi": "aucune cloche : la proposition n'est vue que sur l'écran Notation",
+     "quoi": "keine Glocke: der Vorschlag ist nur im Bildschirm Notation zu sehen",
      "devrait": true
     }
    ],
@@ -6875,7 +6875,7 @@
     }
    ],
    "ecran": "Formular src/modules/notation/components/StellungnahmeBereich.jsx:68",
-   "bouton": "« ＋ Erfassen » puis « Speichern »",
+   "bouton": "« ＋ Erfassen » dann « Speichern »",
    "declencheur": "clic",
    "suivants": [
     "notation.stellungnahmeAntworten",
@@ -6891,7 +6891,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/notation/repository.js:122",
-     "quoi": "« Stellungnahme erbeten » à chaque Mitarbeiter nommé (ziel antr / modal gespraech, ou carte sous notation:bitte_zur_karte)",
+     "quoi": "« Stellungnahme erbeten » an jeden genannten Mitarbeiter (ziel antr / Modal gespraech, oder Karte unter notation:bitte_zur_karte)",
      "devrait": false
     },
     {
@@ -7066,7 +7066,7 @@
     }
    ],
    "ecran": "SchuldZeile src/modules/notation/components/StellungnahmeBereich.jsx:322",
-   "bouton": "« 💬 Antwort erfassen » puis « ✓ Antwort speichern »",
+   "bouton": "« 💬 Antwort erfassen » dann « ✓ Antwort speichern »",
    "declencheur": "clic",
    "suivants": [
     "notation.schuldEntscheiden"
@@ -7087,7 +7087,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/notation/repository.js:809",
-     "quoi": "la Disposition se notifie elle-même « beantwortet »",
+     "quoi": "die Disposition benachrichtigt sich selbst « beantwortet »",
      "devrait": false
     }
    ],
@@ -7181,7 +7181,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/notation/repository.js:990",
-     "quoi": "« Stellungnahme abgeschlossen » au Mitarbeiter (wichtig si verschuldet), jamais le chiffre",
+     "quoi": "« Stellungnahme abgeschlossen » an den Mitarbeiter (wichtig, wenn verschuldet), nie die Zahl",
      "devrait": false
     },
     {
@@ -7282,7 +7282,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/notation/repository.js:886",
-     "quoi": "aucune cloche au Mitarbeiter : l'affaire close sans décision ne lui dit rien (la bitte est seulement retirée)",
+     "quoi": "keine Glocke an den Mitarbeiter: der ohne Entscheidung abgeschlossene Fall sagt ihm nichts (die Bitte wird nur zurückgenommen)",
      "devrait": true
     }
    ],
@@ -7440,7 +7440,7 @@
     }
    ],
    "ecran": "RegelnPanel src/modules/notation/components/StellungnahmeBereich.jsx:174",
-   "bouton": "« ⚙ Bewertungsregeln » puis « Speichern »",
+   "bouton": "« ⚙ Bewertungsregeln » dann « Speichern »",
    "declencheur": "clic",
    "suivants": [
     "notation.regelnZuruecksetzen"
@@ -7461,7 +7461,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/notation/repository.js:236",
-     "quoi": "aucune : le barème de toute la maison change sans prévenir la Geschäftsführung",
+     "quoi": "keine: die Bewertungsskala des ganzen Hauses ändert sich, ohne die Geschäftsführung zu benachrichtigen",
      "devrait": true
     }
    ],
@@ -7631,7 +7631,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/notation/repository.js:307",
-     "quoi": "bewertung_hinzugefuegt (total avant/après)",
+     "quoi": "bewertung_hinzugefuegt (Summe vorher/nachher)",
      "devrait": false
     }
    ],
@@ -7715,7 +7715,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/notation/repository.js:1057",
-     "quoi": "bewertung_geloescht (grund, total avant/après)",
+     "quoi": "bewertung_geloescht (grund, Summe vorher/nachher)",
      "devrait": false
     }
    ],
@@ -8148,7 +8148,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/repository.js:673",
-     "quoi": "aucune cloche à la Prüfung : le Nachtrag erfasst attend qu'on le trouve dans la liste",
+     "quoi": "keine Glocke an die Prüfung: der erfasste Nachtrag wartet darauf, in der Liste gefunden zu werden",
      "devrait": true
     }
    ],
@@ -8328,7 +8328,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/components/LvDbPanel.jsx:211",
-     "quoi": "EP zur Freigabe : seulement un avis à l'écran, aucune cloche à qui fixe le prix",
+     "quoi": "EP zur Freigabe: nur ein Hinweis auf dem Bildschirm, keine Glocke an die Person, die den Preis festlegt",
      "devrait": true
     }
    ],
@@ -8495,7 +8495,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/repository.js:533",
-     "quoi": "aucune cloche à la GF : une variante erfasst attend l'annahme sans qu'on le lui dise",
+     "quoi": "keine Glocke an die GF: eine erfasste Variante wartet auf Annahme, ohne dass es ihr gesagt wird",
      "devrait": true
     },
     {
@@ -8507,7 +8507,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/repository.js:533",
-     "quoi": "aucune cloche à la chefin qui doit accepter",
+     "quoi": "keine Glocke an die chefin, die annehmen muss",
      "devrait": true
     }
    ],
@@ -8831,7 +8831,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/nachtragTerrainRepository.js:83",
-     "quoi": "aucune cloche au terrain qui a déclaré",
+     "quoi": "keine Glocke an die Baustelle, die gemeldet hat",
      "devrait": true
     }
    ],
@@ -9255,7 +9255,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/projekte/repository.js:673",
-     "quoi": "nachtrag_erfasst puis nachtrag_pruefung / nachtrag_eingereicht",
+     "quoi": "nachtrag_erfasst, dann nachtrag_pruefung / nachtrag_eingereicht",
      "devrait": false
     },
     {
@@ -9517,7 +9517,7 @@
     }
    ],
    "ecran": "ProjektDokumentation src/modules/projekte/components/ProjektDokumentation.jsx:373",
-   "bouton": "« Dokumentation erzeugen » puis « Speichern » / « Neue Fassung speichern »",
+   "bouton": "« Dokumentation erzeugen » dann « Speichern » / « Neue Fassung speichern »",
    "declencheur": "clic",
    "suivants": [
     "projekte.projektDokuUnterschreiben"
@@ -9541,7 +9541,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/components/ProjektDokumentation.jsx:110",
-     "quoi": "les coordinateurs qui doivent signer ne sont pas prévenus",
+     "quoi": "die Koordinatoren, die unterschreiben müssen, werden nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -9715,7 +9715,7 @@
     {
      "type": "toast",
      "ou": "src/modules/projekte/components/ProjekteBereich.jsx:269",
-     "quoi": "Projekt angelegt / existe déjà",
+     "quoi": "Projekt angelegt / besteht schon",
      "devrait": false
     },
     {
@@ -10426,7 +10426,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/projekte/repository.js:817",
-     "quoi": "nachtrag_geaendert (avant → après)",
+     "quoi": "nachtrag_geaendert (vorher → nachher)",
      "devrait": false
     }
    ],
@@ -10609,7 +10609,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/repository.js:673",
-     "quoi": "aucune cloche : le Nachtrag erfasst attend qu'on l'envoie",
+     "quoi": "keine Glocke: der erfasste Nachtrag wartet darauf, gesendet zu werden",
      "devrait": true
     }
    ],
@@ -11397,7 +11397,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:349",
-     "quoi": "retour signé arrivé : aucune cloche, la liste attend",
+     "quoi": "unterschriebene Rückgabe eingegangen: keine Glocke, die Liste wartet",
      "devrait": true
     }
    ],
@@ -11478,7 +11478,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/smart/radarRepository.js:54",
-     "quoi": "aucun Verlauf ni cloche : la probe nourrit la Lage",
+     "quoi": "weder Verlauf noch Glocke: die Probe speist die Lage",
      "devrait": false
     }
    ],
@@ -11585,7 +11585,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/kontrolleErfassungSpeichern.js:50",
-     "quoi": "Mangel avec Frist au registre NK : aucune cloche au Verantwortlich ici (à vérifier dans nichtkonformitaeten.js)",
+     "quoi": "Mangel mit Frist im Register NK: hier keine Glocke an den Verantwortlichen (in nichtkonformitaeten.js zu prüfen)",
      "devrait": true
     }
    ],
@@ -11869,7 +11869,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/components/NachtragTerrainKarte.jsx:41",
-     "quoi": "le projektmanager n'est pas prévenu que la confirmation est là (à vérifier dans nachtragTerrainRepository)",
+     "quoi": "der projektmanager wird nicht benachrichtigt, dass die Bestätigung da ist (in nachtragTerrainRepository zu prüfen)",
      "devrait": true
     },
     {
@@ -11985,7 +11985,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/nachtragTerrainRepository.js:107",
-     "quoi": "aucune cloche au projektmanager qui doit einreichen",
+     "quoi": "keine Glocke an den projektmanager, der einreichen muss",
      "devrait": true
     }
    ],
@@ -12097,7 +12097,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/repository.js:747",
-     "quoi": "sendeAlle / zurueckziehenAlle (la cloche meurt avec son fait, sous clé)",
+     "quoi": "sendeAlle / zurueckziehenAlle (die Glocke vergeht mit ihrem Fakt, unter Schalter)",
      "devrait": false
     }
    ],
@@ -12210,7 +12210,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/nachtrag.js:303",
-     "quoi": "genehmigt non abgerechnet depuis ≥ 7 j : calculé à l'écran, aucune relance au lnb",
+     "quoi": "genehmigt, nicht abgerechnet seit ≥ 7 Tagen: auf dem Bildschirm berechnet, keine Erinnerung an lnb",
      "devrait": true
     }
    ],
@@ -12476,7 +12476,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/qmFreigabe.js:160",
-     "quoi": "l'Einsatzleitung qui prépare les Kontrollbögen n'est pas prévenue que le manque qm_freigabe est levé",
+     "quoi": "die Einsatzleitung, die die Kontrollbögen vorbereitet, erfährt nicht, dass der Mangel qm_freigabe behoben ist",
      "devrait": true
     }
    ],
@@ -12659,7 +12659,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/projekte/repository.js:166",
-     "quoi": "akten_register_gesetzt (avant/après nombre d'entrées)",
+     "quoi": "akten_register_gesetzt (Anzahl der Einträge vorher/nachher)",
      "devrait": false
     }
    ],
@@ -12849,7 +12849,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projektierung/components/PlanungAusSipla.jsx:67",
-     "quoi": "personne (Teamleiter, Dispo) n'est averti qu'une Schicht sans personnel est née",
+     "quoi": "niemand (Teamleiter, Dispo) wird benachrichtigt, dass eine Schicht ohne Personal entstanden ist",
      "devrait": true
     }
    ],
@@ -12948,7 +12948,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projektierung/besetzungAbgleich.js:167",
-     "quoi": "besetzungMeldungen prépare meldung:besetzung:* vers dispo:* ; l'envoi se fait hors lot (ProjektierungAnschluss), pas au geste",
+     "quoi": "besetzungMeldungen bereitet meldung:besetzung:* an dispo:* vor; das Senden geschieht außerhalb des Pakets (ProjektierungAnschluss), nicht bei der Geste",
      "devrait": true
     }
    ],
@@ -13093,13 +13093,13 @@
     {
      "type": "verlauf",
      "ou": "src/modules/projektierung/repository.js:152",
-     "quoi": "logEreignis domaine projektierung à chaque enregistrement",
+     "quoi": "logEreignis Domäne projektierung bei jedem Speichern",
      "devrait": false
     },
     {
      "type": "cloche",
      "ou": "src/modules/projektierung/components/SchichtProjektierung.jsx:244",
-     "quoi": "le passage à zur_pruefung n'avertit le Prüfer qu'au prochain passage du gardien (Erinnerung « pruefung »), pas au geste",
+     "quoi": "der Wechsel zu zur_pruefung benachrichtigt den Prüfer erst beim nächsten Lauf des Wächters (Erinnerung « pruefung »), nicht bei der Geste",
      "devrait": true
     }
    ],
@@ -13275,7 +13275,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:729",
-     "quoi": "les planificateurs dont les dossiers ouverts changent de verdict ne sont pas prévenus",
+     "quoi": "die planenden Personen, deren offene Akten das Urteil wechseln, werden nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -13363,7 +13363,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:443",
-     "quoi": "les Teamleiter/Mitarbeiter des Schichten modifiées ne sont pas prévenus par ce geste",
+     "quoi": "die Teamleiter/Mitarbeiter der geänderten Schichten werden durch diese Geste nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -13449,7 +13449,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:519",
-     "quoi": "le profil material (Lager) n'est pas prévenu : le besoin n'est visible que dans les Schichten",
+     "quoi": "das Profil material (Lager) wird nicht benachrichtigt: der Bedarf ist nur in den Schichten zu sehen",
      "devrait": true
     }
    ],
@@ -13621,7 +13621,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projektierung/components/SchichtProjektierung.jsx:244",
-     "quoi": "Erinnerungen (pruefung au compte nommé si clé pruefer_person, sinon aux profils ; Besetzung si abgleich_melden)",
+     "quoi": "Erinnerungen (pruefung an das genannte Konto, wenn Schalter pruefer_person, sonst an die Profile; Besetzung, wenn abgleich_melden)",
      "devrait": false
     }
    ],
@@ -13869,7 +13869,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/koordination/repository.js:420",
-     "quoi": "« Aufgabe zugewiesen » seulement si l'étape va à un PROFIL (besitzerRolle) ; une étape à porteur (besitzerId) ne sonne pas",
+     "quoi": "« Aufgabe zugewiesen » nur, wenn der Schritt an ein PROFIL geht (besitzerRolle); ein Schritt mit Träger (besitzerId) klingelt nicht",
      "devrait": true
     }
    ],
@@ -14057,7 +14057,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/koordination/repository.js:420",
-     "quoi": "cloche au profil de l'étape suivante seulement ; le porteur nommé n'est pas sonné",
+     "quoi": "Glocke nur an das Profil des nächsten Schritts; der genannte Träger wird nicht angeklingelt",
      "devrait": true
     }
    ],
@@ -14160,7 +14160,7 @@
     {
      "type": "cloche",
      "ou": "aucun",
-     "quoi": "abbrechen ne prévient pas les porteurs des tâches ouvertes de la chaîne",
+     "quoi": "abbrechen benachrichtigt die Träger der offenen Aufgaben der Kette nicht",
      "devrait": true
     }
    ],
@@ -14540,7 +14540,7 @@
     {
      "type": "cloche",
      "ou": "aucun",
-     "quoi": "après QUITTUNG_STUNDEN (4 h) sans quittance, la Vertretung voit l'Auftrag (règle de lecture 20261125260000:235) mais n'est pas sonnée",
+     "quoi": "nach QUITTUNG_STUNDEN (4 h) ohne Quittung sieht die Vertretung den Auftrag (Leseregel 20261125260000:235), wird aber nicht angeklingelt",
      "devrait": true
     }
    ],
@@ -14690,13 +14690,13 @@
     {
      "type": "aucun",
      "ou": "src/modules/tagesbericht/components/NetzCockpit.jsx:209",
-     "quoi": "message à l'écran seulement ; aucune cloche quand une proposition attend",
+     "quoi": "nur ein Hinweis auf dem Bildschirm; keine Glocke, wenn ein Vorschlag wartet",
      "devrait": true
     },
     {
      "type": "aucun",
      "ou": "src/modules/tagesbericht/components/NetzCockpit.jsx:209",
-     "quoi": "message à l'écran seulement ; aucune cloche quand une proposition attend",
+     "quoi": "nur ein Hinweis auf dem Bildschirm; keine Glocke, wenn ein Vorschlag wartet",
      "devrait": true
     }
    ],
@@ -14860,13 +14860,13 @@
     {
      "type": "aucun",
      "ou": "src/modules/tagesbericht/components/NetzCockpit.jsx:293",
-     "quoi": "message weiter_fertig + lignes nées après la décision restent « fragt vorher »",
+     "quoi": "Hinweis weiter_fertig + nach der Entscheidung entstandene Zeilen bleiben « fragt vorher »",
      "devrait": false
     },
     {
      "type": "aucun",
      "ou": "src/modules/tagesbericht/components/NetzCockpit.jsx:293",
-     "quoi": "message weiter_fertig + lignes nées après la décision restent « fragt vorher »",
+     "quoi": "Hinweis weiter_fertig + nach der Entscheidung entstandene Zeilen bleiben « fragt vorher »",
      "devrait": false
     }
    ],
@@ -14959,7 +14959,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/NetzRegelTest.jsx:259",
-     "quoi": "aucune cloche aux porteurs de la fonction dont la Frist ou le Träger change",
+     "quoi": "keine Glocke an die Träger der Funktion, deren Frist oder Träger sich ändert",
      "devrait": true
     },
     {
@@ -14977,7 +14977,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/NetzRegelTest.jsx:259",
-     "quoi": "aucune cloche aux porteurs de la fonction dont la Frist ou le Träger change",
+     "quoi": "keine Glocke an die Träger der Funktion, deren Frist oder Träger sich ändert",
      "devrait": true
     }
    ],
@@ -15189,7 +15189,7 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:642",
-     "quoi": "tagesbericht_antwort à la GF qui a écrit",
+     "quoi": "tagesbericht_antwort an die GF, die geschrieben hat",
      "devrait": false
     }
    ],
@@ -15338,7 +15338,7 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:831",
-     "quoi": "tagesbericht_braucht_gf à chaque GF (kritisch si dringend) + compte nachgeführt (:837)",
+     "quoi": "tagesbericht_braucht_gf an jede GF (kritisch, wenn dringend) + Konto nachgeführt (:837)",
      "devrait": false
     }
    ],
@@ -15484,7 +15484,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/OffenePunkte.jsx:106",
-     "quoi": "la personne n'est pas avertie que son point est clos sans réponse",
+     "quoi": "die Person wird nicht benachrichtigt, dass ihr Punkt ohne Antwort geschlossen ist",
      "devrait": true
     }
    ],
@@ -15742,7 +15742,7 @@
     }
    ],
    "ecran": "SchrittSteuerung (dans NetzSteuerung.jsx:326) src/modules/tagesbericht/components/SchrittSteuerung.jsx:196",
-   "bouton": "« Simulieren » puis « Übernehmen »",
+   "bouton": "« Simulieren » dann « Übernehmen »",
    "declencheur": "clic",
    "suivants": [
     "tagesbericht.schrittSteuerungZuruecksetzen"
@@ -15762,19 +15762,19 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/SchrittSteuerung.jsx:166",
-     "quoi": "le porteur de l'étape dont l'ordre, la fin ou l'automatique change n'est pas averti",
+     "quoi": "der Träger des Schritts, dessen Reihenfolge, Ende oder Automatik sich ändert, wird nicht benachrichtigt",
      "devrait": true
     },
     {
      "type": "verlauf",
      "ou": "supabase/migrations/20261204201000_netz_schritt_steuerung.sql:103",
-     "quoi": "version de la Steuerung du pas (liste lue par netz_schritt_steuerung_lesen, schrittSteuerung.js:308)",
+     "quoi": "Version der Steuerung des Schritts (Liste gelesen von netz_schritt_steuerung_lesen, schrittSteuerung.js:308)",
      "devrait": false
     },
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/schrittSteuerung.js:116",
-     "quoi": "le porteur de l'étape dont l'ordre, la fin ou l'automatique change n'est pas averti",
+     "quoi": "der Träger des Schritts, dessen Reihenfolge, Ende oder Automatik sich ändert, wird nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -15910,7 +15910,7 @@
     }
    ],
    "ecran": "Stufe3VorschlagKarte (NetzCockpit.jsx:502) src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:138",
-   "bouton": "« Simulieren » puis « Übernehmen »",
+   "bouton": "« Simulieren » dann « Übernehmen »",
    "declencheur": "clic",
    "suivants": [
     "tagesbericht.stufe3VorschlagZuruecksetzen"
@@ -15930,7 +15930,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:116",
-     "quoi": "les porteurs des étapes passées à Stufe 3 ne sont pas avertis",
+     "quoi": "die Träger der auf Stufe 3 gewechselten Schritte werden nicht benachrichtigt",
      "devrait": true
     },
     {
@@ -15942,7 +15942,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/stufe3Vorschlag.js:107",
-     "quoi": "les porteurs des étapes qui passent à Stufe 3 ne sont pas avertis que le Netz agira seul",
+     "quoi": "die Träger der Schritte, die auf Stufe 3 wechseln, erfahren nicht, dass das Netz allein handeln wird",
      "devrait": true
     }
    ],
@@ -16015,7 +16015,7 @@
     {
      "type": "chat",
      "ou": "src/modules/tagesbericht/zielgespraechTermin.js:92",
-     "quoi": "Termin « Gespräch » dans le chat à deux (la personne le voit)",
+     "quoi": "Termin « Gespräch » im Chat zu zweit (die Person sieht ihn)",
      "devrait": true
     },
     {
@@ -16027,7 +16027,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/tagesbericht/zielgespraechTermin.js:92",
-     "quoi": "Termin dans le chat à deux, visible de la personne",
+     "quoi": "Termin im Chat zu zweit, für die Person sichtbar",
      "devrait": false
     }
    ],
@@ -16235,7 +16235,7 @@
     }
    ],
    "ecran": "NetzSteuerung src/modules/tagesbericht/components/NetzSteuerung.jsx:300 (montée par NetzVorschlaege.jsx:147 et CockpitFuenf.jsx:73)",
-   "bouton": "« Simulieren » puis « Übernehmen »",
+   "bouton": "« Simulieren » dann « Übernehmen »",
    "declencheur": "clic",
    "suivants": [
     "tagesbericht.netzSteuerungZuruecksetzen"
@@ -16249,25 +16249,25 @@
     {
      "type": "verlauf",
      "ou": "src/modules/tagesbericht/components/NetzSteuerung.jsx:344",
-     "quoi": "version (qui, quand, Grund) dans « Versionen »",
+     "quoi": "Version (wer, wann, Grund) in « Versionen »",
      "devrait": false
     },
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/NetzSteuerung.jsx:157",
-     "quoi": "aucune cloche aux porteurs dont les étapes passent à Stufe 2/3 (wechsel.hoch :287)",
+     "quoi": "keine Glocke an die Träger, deren Schritte auf Stufe 2/3 wechseln (wechsel.hoch :287)",
      "devrait": true
     },
     {
      "type": "verlauf",
      "ou": "src/modules/tagesbericht/components/NetzSteuerung.jsx:344",
-     "quoi": "version (qui, quand, Grund) dans « Versionen »",
+     "quoi": "Version (wer, wann, Grund) in « Versionen »",
      "devrait": false
     },
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/NetzSteuerung.jsx:157",
-     "quoi": "aucune cloche aux porteurs dont les étapes passent à Stufe 2/3 (wechsel.hoch :287)",
+     "quoi": "keine Glocke an die Träger, deren Schritte auf Stufe 2/3 wechseln (wechsel.hoch :287)",
      "devrait": true
     }
    ],
@@ -16654,7 +16654,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/PersonLeser.jsx:54",
-     "quoi": "la personne dont le texte est noirci n'est pas avertie (Art. 17 : trace attendue)",
+     "quoi": "die Person, deren Text geschwärzt wird, wird nicht benachrichtigt (Art. 17: Spur erwartet)",
      "devrait": true
     }
    ],
@@ -16733,7 +16733,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/ProfilVerteilungKarte.jsx:47",
-     "quoi": "les membres des profils qui reçoivent les étapes ne sont pas avertis",
+     "quoi": "die Mitglieder der Profile, die die Schritte erhalten, werden nicht benachrichtigt",
      "devrait": true
     },
     {
@@ -16745,7 +16745,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/ProfilVerteilungKarte.jsx:47",
-     "quoi": "les membres des profils qui reçoivent les étapes ne sont pas avertis",
+     "quoi": "die Mitglieder der Profile, die die Schritte erhalten, werden nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -16820,7 +16820,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/tagesbericht/schrittSteuerung.js:311",
-     "quoi": "ligne « Zurückgesetzt » dans l'historique des versions",
+     "quoi": "Zeile « Zurückgesetzt » in der Versionsgeschichte",
      "devrait": false
     }
    ],
@@ -17263,7 +17263,7 @@
     }
    ],
    "ecran": "TagEditor (Mein Tagesbericht › Tag) src/modules/tagesbericht/components/TagEditor.jsx:1084",
-   "bouton": "frappe (envoi après 1,5 s) / « Speichern » / « Tag fertig » / Ctrl+S / quitter la page",
+   "bouton": "Tippen (Senden nach 1,5 s) / « Speichern » / « Tag fertig » / Strg+S / Seite verlassen",
    "declencheur": "clic",
    "suivants": [
     "tagesbericht.gfPunktSetzen",
@@ -17292,7 +17292,7 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:251",
-     "quoi": "le déclencheur nachziehen retire ou met à jour la cloche « Tagesbericht ausfüllen » quand le jour est saisi",
+     "quoi": "der Auslöser nachziehen nimmt die Glocke « Tagesbericht ausfüllen » zurück oder aktualisiert sie, wenn der Tag erfasst ist",
      "devrait": false
     },
     {
@@ -17304,7 +17304,7 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:251",
-     "quoi": "le déclencheur ⑥ retire la cloche « Tagesbericht ausfüllen » quand plus rien n'est ouvert",
+     "quoi": "der Auslöser ⑥ nimmt die Glocke « Tagesbericht ausfüllen » zurück, wenn nichts mehr offen ist",
      "devrait": false
     }
    ],
@@ -17379,19 +17379,19 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:378",
-     "quoi": "« Übergabe offen » à soi tant que la note manque (A4)",
+     "quoi": "« Übergabe offen » an sich selbst, solange die Notiz fehlt (A4)",
      "devrait": true
     },
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:333",
-     "quoi": "le remplaçant du jour reçoit au tic suivant la ligne « Übergabe von <Funktion> lesen und bestätigen » dans la cloche « Übergabe offen » (si kommunikation ≥ 2)",
+     "quoi": "die Vertretung des Tages erhält beim nächsten Takt die Zeile « Übergabe von <Funktion> lesen und bestätigen » in der Glocke « Übergabe offen » (wenn kommunikation ≥ 2)",
      "devrait": false
     },
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/uebergabe.js:89",
-     "quoi": "personne ne rappelle au/à la titulaire absent·e d'écrire sa note quand une fenêtre d'absence est posée",
+     "quoi": "niemand erinnert die abwesende Inhaberin oder den abwesenden Inhaber daran, die Notiz zu schreiben, wenn ein Abwesenheitsfenster gesetzt wird",
      "devrait": true
     }
    ],
@@ -17467,13 +17467,13 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:427",
-     "quoi": "« Übergabe offen » au remplaçant tant que la note n'est pas quittée (règle komm:quittung_erinnern, niveau 2)",
+     "quoi": "« Übergabe offen » an die Vertretung, solange die Notiz nicht quittiert ist (Regel komm:quittung_erinnern, Stufe 2)",
      "devrait": false
     },
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261126230000_tagesbericht_uebergabe_quittung.sql:293",
-     "quoi": "l'auteur·e de la note n'est pas averti·e de l'accusé",
+     "quoi": "wer die Notiz geschrieben hat, wird über die Quittung nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -17547,13 +17547,13 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:347",
-     "quoi": "ligne « Rückgabe-Notiz für <Funktion> schreiben (bis TT.MM.) » dans « Übergabe offen » (règle komm:rueckgabe_erinnern, 168 h)",
+     "quoi": "Zeile « Rückgabe-Notiz für <Funktion> schreiben (bis TT.MM.) » in « Übergabe offen » (Regel komm:rueckgabe_erinnern, 168 h)",
      "devrait": false
     },
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261126230000_tagesbericht_uebergabe_quittung.sql:540",
-     "quoi": "le/la titulaire de retour n'est pas averti·e qu'une Rückgabe l'attend",
+     "quoi": "die zurückkehrende Inhaberin oder der zurückkehrende Inhaber wird nicht benachrichtigt, dass eine Rückgabe wartet",
      "devrait": true
     }
    ],
@@ -18254,7 +18254,7 @@
     {
      "type": "texte",
      "ou": "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:31",
-     "quoi": "« Gespeichert » ; la personne voit l'entretien prévu dans « Meine Ziele »",
+     "quoi": "« Gespeichert »; die Person sieht das geplante Gespräch in « Meine Ziele »",
      "devrait": true
     },
     {
@@ -18493,7 +18493,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/fristen.js:164",
-     "quoi": "une Frist ueberfaellig n'est visible qu'à l'écran (fristZustand) : aucune cloche au porteur ni à la Leitung",
+     "quoi": "eine überfällige Frist ist nur auf dem Bildschirm zu sehen (fristZustand): keine Glocke an den Träger oder die Leitung",
      "devrait": true
     }
    ],
@@ -18614,7 +18614,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/repository.js:618",
-     "quoi": "message direct du Dispo-Team au nom de l'expéditeur, avec sa cloche (dispo_nachricht_senden)",
+     "quoi": "Direktnachricht des Dispo-Teams im Namen des Absenders, mit seiner Glocke (dispo_nachricht_senden)",
      "devrait": false
     }
    ],
@@ -19045,7 +19045,7 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261125320000_tagesbericht_uebergabe.sql:436",
-     "quoi": "le rang suivant reçoit « zu vertreten » ; sans rang suivant, « ungedeckt » à la Leitung",
+     "quoi": "der nächste Rang erhält « zu vertreten »; ohne nächsten Rang « ungedeckt » an die Leitung",
      "devrait": false
     }
    ],
@@ -19292,7 +19292,7 @@
     }
    ],
    "ecran": "NetzPauseFragtKarte (Cockpit) src/modules/tagesbericht/components/NetzPauseFragtKarte.jsx:38",
-   "bouton": "« Automatik pausieren » puis « Ja, pausieren »",
+   "bouton": "« Automatik pausieren » dann « Ja, pausieren »",
    "declencheur": "clic",
    "suivants": [
     "tagesbericht.netzPauseFragtFortsetzen"
@@ -19648,7 +19648,7 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:555",
-     "quoi": "freigeben : cloche « info » à la GF qui a ouvert l'entretien",
+     "quoi": "freigeben: Glocke « info » an die GF, die das Gespräch eröffnet hat",
      "devrait": false
     }
    ],
@@ -19718,7 +19718,7 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:595",
-     "quoi": "aucun rappel avant la fin des 14 jours, aucune cloche à la GF quand le délai passe (« nicht bestätigt » n'est qu'un calcul de lecture, zielgespraech.js:78)",
+     "quoi": "keine Erinnerung vor Ablauf der 14 Tage, keine Glocke an die GF, wenn die Frist verstreicht (« nicht bestätigt » ist nur eine Berechnung beim Lesen, zielgespraech.js:78)",
      "devrait": true
     }
    ],
@@ -19776,7 +19776,7 @@
     }
    ],
    "ecran": "EskalationKetteTeil (carte « Einstellung testen » / « Das Netz lernt ») src/modules/tagesbericht/components/EskalationKetteTeil.jsx:44",
-   "bouton": "« Simulieren » puis « Übernehmen »",
+   "bouton": "« Simulieren » dann « Übernehmen »",
    "suivants": [
     "tagesbericht.eskalationZuruecksetzen"
    ],
@@ -19791,7 +19791,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/zwillingEskalation.js:51",
-     "quoi": "les porteurs touchés par une nouvelle chaîne (vertretung, gf) ne sont pas avertis",
+     "quoi": "die von einer neuen Kette betroffenen Träger (vertretung, gf) werden nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -19913,7 +19913,7 @@
     }
    ],
    "ecran": "EskalationVerantwortungKarte (Cockpit) src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:34",
-   "bouton": "« Simulieren » puis « Übernehmen »",
+   "bouton": "« Simulieren » dann « Übernehmen »",
    "suivants": [
     "tagesbericht.verantwortungZuruecksetzen"
    ],
@@ -19928,7 +19928,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/zwillingEskalationVerantwortung.js:52",
-     "quoi": "la fonction désignée n'apprend pas qu'elle reçoit désormais les escalades de cet Ablauf",
+     "quoi": "die bestimmte Funktion erfährt nicht, dass sie künftig die Eskalationen dieses Ablaufs erhält",
      "devrait": true
     }
    ],
@@ -20050,7 +20050,7 @@
     }
    ],
    "ecran": "FunktionReglerKarte (dans « Was wäre, wenn? ») src/modules/tagesbericht/components/FunktionReglerKarte.jsx:64",
-   "bouton": "« Simulieren » puis « Übernehmen »",
+   "bouton": "« Simulieren » dann « Übernehmen »",
    "suivants": [
     "tagesbericht.funktionLastZuruecksetzen"
    ],
@@ -21385,7 +21385,7 @@
     "erbt": "chaîne entière sous un curseur non appliqué ; le bereich « geld » ne couvre pas la Rechnungs-Zuordnung (supabase/migrations/20261214160100_geld_autopilot_lot2.sql:36 « RESTE HUMAIN »)"
    },
    "trous": [
-    "Aucun déclencheur à l'import du Rechnungsausgang : les Vorschläge et les Kästen « Rechnung fehlt » n'apparaissent qu'à l'ouverture de l'écran ; brancher un Wächter post-import avec cloche lnb.",
+    "Kein Auslöser beim Import des Rechnungsausgangs: die Vorschläge und die Kästen « Rechnung fehlt » erscheinen erst, wenn der Bildschirm im Browser geöffnet wird; einen Wächter nach dem Import mit Glocke an lnb anschließen.",
     "La cloche rechnung_zugeordnet ne lance rien chez chefin/projektmanager (info seulement) ; le Zahlungseingang reste un geste manuel sans événement (aucun lien Lexoffice/banque)."
    ],
    "lot": "ln3"

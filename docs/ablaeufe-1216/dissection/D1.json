@@ -380,7 +380,7 @@
     {
      "type": "notification",
      "ou": null,
-     "quoi": "Les Mitarbeiter dont toutes les Schichten disparaissent ne sont pas prévenus (la cascade efface au contraire leurs notifications)",
+     "quoi": "Die Mitarbeiter, deren Schichten alle wegfallen, werden nicht benachrichtigt (die Kaskade löscht im Gegenteil ihre Benachrichtigungen)",
      "devrait": true
     }
    ],
@@ -464,7 +464,7 @@
     {
      "type": "notification",
      "ou": null,
-     "quoi": "Ni le demandeur ni le repreneur ne reçoivent de cloche « Tausch im Plan eingetragen » depuis ce geste (le module antraege ne fait que retirer la cloche einsatzleiter)",
+     "quoi": "Weder Antragsteller noch Übernehmer erhalten durch diese Geste eine Glocke « Tausch im Plan eingetragen » (das Modul antraege nimmt nur die Glocke einsatzleiter zurück)",
      "devrait": true
     }
    ],
@@ -989,7 +989,7 @@
     {
      "type": "verlauf",
      "ou": "src/lib/assistent/auftragLauf.js:255",
-     "quoi": "schicht_zugewiesen signé Josan + la personne qui a dit oui",
+     "quoi": "schicht_zugewiesen, gezeichnet Josan + die Person, die zugestimmt hat",
      "devrait": false
     }
    ],
@@ -1106,7 +1106,7 @@
     {
      "type": "notification",
      "ou": null,
-     "quoi": "le proposant n'apprend pas que son mot est accepté",
+     "quoi": "wer den Vorschlag gemacht hat, erfährt nicht, dass er angenommen ist",
      "devrait": true
     }
    ],
@@ -1138,7 +1138,7 @@
     {
      "type": "notification",
      "ou": null,
-     "quoi": "le proposant n'apprend pas le refus ni son motif",
+     "quoi": "wer den Vorschlag gemacht hat, erfährt weder die Ablehnung noch ihre Begründung",
      "devrait": true
     }
    ],
@@ -1185,7 +1185,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:6174",
-     "quoi": "cloche après écriture du plan par Josan",
+     "quoi": "Glocke, nachdem Josan den Plan geschrieben hat",
      "devrait": false
     }
    ],
@@ -1218,7 +1218,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:11217",
-     "quoi": "cloche envoyée par une porte de l'assistant",
+     "quoi": "Glocke, gesendet über ein Tor des Assistenten",
      "devrait": false
     }
    ],
@@ -1250,7 +1250,7 @@
     {
      "type": "verlauf",
      "ou": null,
-     "quoi": "la remise à « nicht abgerechnet » porte un motif obligatoire mais n'écrit aucune ligne de Verlauf",
+     "quoi": "das Zurücksetzen auf « nicht abgerechnet » verlangt eine Begründung, schreibt aber keine Verlaufszeile",
      "devrait": true
     }
    ],
@@ -1434,7 +1434,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:8883",
-     "quoi": "meldeAenderung (l.8731) → « neu bestätigen » aux confirmés de chaque jour",
+     "quoi": "meldeAenderung (l.8731) → « neu bestätigen » an die Bestätigten jedes Tages",
      "devrait": false
     }
    ],
@@ -1766,7 +1766,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:9099",
-     "quoi": "melde → uhrzeitAenderungNotif / schichtAenderungNotif aux confirmés (au blur, zeitSitzt)",
+     "quoi": "melde → uhrzeitAenderungNotif / schichtAenderungNotif an die Bestätigten (beim Verlassen des Felds, zeitSitzt)",
      "devrait": false
     }
    ],
@@ -1847,7 +1847,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:8976",
-     "quoi": "melde stornoNotifikationen → « Baustelle storniert » aux Mitarbeiter planifiés",
+     "quoi": "melde stornoNotifikationen → « Baustelle storniert » an die eingeplanten Mitarbeiter",
      "devrait": false
     },
     {
@@ -1956,7 +1956,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:9760",
-     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an alle senden »",
+     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan an alle senden » raus",
      "devrait": false
     }
    ],
@@ -2417,7 +2417,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:8258",
-     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an alle senden »",
+     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan an alle senden » raus",
      "devrait": false
     },
     {
@@ -2465,7 +2465,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:8222",
-     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an alle senden »",
+     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan an alle senden » raus",
      "devrait": false
     },
     {
@@ -2623,7 +2623,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:8883",
-     "quoi": "meldeEntfernt (l.8392) à chaque confirmé du jour",
+     "quoi": "meldeEntfernt (l.8392) an jeden Bestätigten des Tages",
      "devrait": false
     }
    ],
@@ -2668,7 +2668,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:8716",
-     "quoi": "baustelleGeloeschtNotif à chaque Mitarbeiter effectif",
+     "quoi": "baustelleGeloeschtNotif an jeden tatsächlich eingesetzten Mitarbeiter",
      "devrait": false
     }
    ],
@@ -2713,7 +2713,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:8716",
-     "quoi": "baustelleGeloeschtNotif à chaque Mitarbeiter effectif",
+     "quoi": "baustelleGeloeschtNotif an jeden tatsächlich eingesetzten Mitarbeiter",
      "devrait": false
     }
    ],
@@ -2748,13 +2748,13 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:7959",
-     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an alle senden »",
+     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan an alle senden » raus",
      "devrait": false
     },
     {
      "type": "verlauf",
      "ou": null,
-     "quoi": "aucune ligne de Verlauf pour la reprise (setP non utilisé)",
+     "quoi": "keine Verlaufszeile für die Übernahme (setP nicht verwendet)",
      "devrait": true
     }
    ],
@@ -3086,7 +3086,7 @@
     {
      "type": "notification",
      "ou": null,
-     "quoi": "la Verwaltung/Unterkunft visée par zielBereich n'est pas prévenue de la réponse",
+     "quoi": "die per zielBereich angesprochene Verwaltung/Unterkunft wird über die Antwort nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -3159,7 +3159,7 @@
     {
      "type": "notification",
      "ou": "src/modules/unterkunft/planBedarf.js:133",
-     "quoi": "dossier SUCHEN chez le manager, cloches du module",
+     "quoi": "Akte SUCHEN beim Manager, Glocken des Moduls",
      "devrait": false
     }
    ],
@@ -3195,7 +3195,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:11918",
-     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an alle senden »",
+     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan an alle senden » raus",
      "devrait": false
     }
    ],
@@ -3228,7 +3228,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:8909",
-     "quoi": "schichtAenderungNotif « neu bestätigen » aux seuls changés dont le plan est envoyé",
+     "quoi": "schichtAenderungNotif « neu bestätigen » nur an die Geänderten, deren Plan gesendet ist",
      "devrait": false
     }
    ],
@@ -3320,7 +3320,7 @@
     {
      "type": "notification",
      "ou": null,
-     "quoi": "l'autre planificateur dont l'Eingabe est écartée n'est pas prévenu",
+     "quoi": "die andere planende Person, deren Eingabe verworfen wird, wird nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -3476,7 +3476,7 @@
     {
      "type": "notification",
      "ou": "src/modules/bestaetigung/zurueckGlocke.js:90",
-     "quoi": "cloche « bitte bestätigen » reposée au Mitarbeiter (tâche de fond, seulement si la semaine lui avait été envoyée)",
+     "quoi": "Glocke « bitte bestätigen » erneut an den Mitarbeiter (Hintergrundaufgabe, nur wenn ihm die Woche gesendet worden war)",
      "devrait": false
     }
    ],
@@ -3706,7 +3706,7 @@
     {
      "type": "notification",
      "ou": "src/modules/abwesenheit/wirkung.js:112",
-     "quoi": "urlaub_freigabe → dispo:einsatzleiter si des Schichten sont touchées",
+     "quoi": "urlaub_freigabe → dispo:einsatzleiter, wenn Schichten betroffen sind",
      "devrait": false
     }
    ],
@@ -3809,7 +3809,7 @@
     {
      "type": "nachricht",
      "ou": "src/legacy/App.jsx:13458",
-     "quoi": "message ❌ au demandeur dans sa langue",
+     "quoi": "Nachricht ❌ an den Antragsteller in seiner Sprache",
      "devrait": false
     },
     {
@@ -3861,13 +3861,13 @@
     {
      "type": "nachricht",
      "ou": "src/modules/abwesenheit/wirkung.js:317",
-     "quoi": "message au Mitarbeiter avec le motif",
+     "quoi": "Nachricht an den Mitarbeiter mit der Begründung",
      "devrait": false
     },
     {
      "type": "notification",
      "ou": null,
-     "quoi": "l'Einsatzleitung qui avait libéré des Schichten n'est pas prévenue que le congé tombe",
+     "quoi": "die Einsatzleitung, die Schichten freigegeben hatte, erfährt nicht, dass der Urlaub wegfällt",
      "devrait": true
     }
    ],
@@ -4114,7 +4114,7 @@
     {
      "type": "push",
      "ou": null,
-     "quoi": "le déposant doit re-téléverser mais ne reçoit qu'un message (pas de cloche/push)",
+     "quoi": "wer eingereicht hat, muss neu hochladen, erhält aber nur eine Nachricht (keine Glocke/kein Push)",
      "devrait": true
     }
    ],
@@ -4207,7 +4207,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "aucune cloche (mitteilungNotif) contrairement à MatTeamMsg",
+     "quoi": "keine Glocke (mitteilungNotif), anders als bei MatTeamMsg",
      "devrait": true
     }
    ],
@@ -4249,7 +4249,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "aucune cloche aux destinataires",
+     "quoi": "keine Glocke an die Empfänger",
      "devrait": true
     }
    ],
@@ -4284,7 +4284,7 @@
     {
      "type": "verlauf",
      "ou": null,
-     "quoi": "aucune trace : le haken change sans Verlauf",
+     "quoi": "keine Spur: der Haken ändert sich ohne Verlauf",
      "devrait": true
     }
    ],
@@ -4320,7 +4320,7 @@
     {
      "type": "notification",
      "ou": null,
-     "quoi": "la facturation (chefin/Finanzen) n'est pas prévenue d'un RE posé",
+     "quoi": "die Rechnungsstelle (chefin/Finanzen) wird über eine gesetzte RE nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -4720,7 +4720,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/material/repository.js:869",
-     "quoi": "suppression protocolée avec motif",
+     "quoi": "Löschung protokolliert, mit Begründung",
      "devrait": false
     }
    ],
@@ -5091,7 +5091,7 @@
     {
      "type": "verlauf",
      "ou": null,
-     "quoi": "le passage bezahlt/offen (de l'argent encaissé) n'est pas journalisé",
+     "quoi": "der Wechsel bezahlt/offen (eingenommenes Geld) wird nicht protokolliert",
      "devrait": true
     }
    ],
@@ -5169,7 +5169,7 @@
     {
      "type": "verlauf",
      "ou": null,
-     "quoi": "le remplacement du registre entier (montants de toute la maison) n'est pas journalisé",
+     "quoi": "das Ersetzen des ganzen Registers (Beträge des ganzen Hauses) wird nicht protokolliert",
      "devrait": true
     }
    ],
@@ -5203,7 +5203,7 @@
     {
      "type": "verlauf",
      "ou": null,
-     "quoi": "effacement irréversible (mot LÖSCHEN) sans trace",
+     "quoi": "unumkehrbares Löschen (Wort LÖSCHEN) ohne Spur",
      "devrait": true
     }
    ],
@@ -5557,7 +5557,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "la personne dont le mot de passe tombe n'est pas prévenue (seul l'admin voit le mot temporaire)",
+     "quoi": "die Person, deren Passwort zurückgesetzt wird, wird nicht benachrichtigt (nur der Admin sieht das vorläufige Passwort)",
      "devrait": true
     }
    ],
@@ -5589,7 +5589,7 @@
     {
      "type": "cloche",
      "ou": "src/legacy/App.jsx:17970",
-     "quoi": "rechtEntzogenNotif → konto:<id>, une cloche par profil retiré",
+     "quoi": "rechtEntzogenNotif → konto:<id>, eine Glocke je entzogenem Profil",
      "devrait": false
     }
    ],
@@ -6301,7 +6301,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "la Disposition (Einsatzleitung/Fahrgemeinschaft) n'est pas prévenue alors que l'écran dit « Die Einsatzleitung organisiert neu »",
+     "quoi": "die Disposition (Einsatzleitung/Fahrgemeinschaft) wird nicht benachrichtigt, obwohl der Bildschirm « Die Einsatzleitung organisiert neu » sagt",
      "devrait": true
     }
    ],
@@ -6455,7 +6455,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "aucune cloche à la Stelle du thème (Lohn/Kraftstoff/Material/Einsatzleitung) alors que le toast dit « die zuständige Stelle sieht es sofort »",
+     "quoi": "keine Glocke an die Stelle des Themas (Lohn/Kraftstoff/Material/Einsatzleitung), obwohl der Toast « die zuständige Stelle sieht es sofort » sagt",
      "devrait": true
     }
    ],
@@ -6625,7 +6625,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "la Verwaltung doit « übernehmen » (« Eingereichte Nachweise ») et n'est pas prévenue",
+     "quoi": "die Verwaltung muss « übernehmen » (« Eingereichte Nachweise ») und wird nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -6655,7 +6655,7 @@
     {
      "type": "verlauf",
      "ou": null,
-     "quoi": "aucune question ni trace (contrairement à ZertPflege 17664)",
+     "quoi": "weder Rückfrage noch Spur (anders als ZertPflege 17664)",
      "devrait": true
     }
    ],
@@ -6850,19 +6850,19 @@
     {
      "type": "cloche",
      "ou": "src/modules/einsatzsteuerung/entferntWieder.js:77",
-     "quoi": "retrait de la cloche « Aus Schicht entfernt » quand l'homme est de nouveau planifié (interrupteur entfernt_wieder_senden_1121, AUS)",
+     "quoi": "Rücknahme der Glocke « Aus Schicht entfernt », wenn die Person wieder eingeplant wird (Schalter entfernt_wieder_senden_1121, AUS)",
      "devrait": false
     },
     {
      "type": "verlauf",
      "ou": "src/modules/einsatzsteuerung/nachweisSperre1213.js:71",
-     "quoi": "plan.nachweis_abgelaufen_freigegeben : motif de la GF pour envoyer une Schicht après échéance d'un Nachweis (interrupteur business:nachweis_abgelaufen_sperre_1213, AUS)",
+     "quoi": "plan.nachweis_abgelaufen_freigegeben: Begründung der GF, eine Schicht nach Ablauf eines Nachweises zu senden (Schalter business:nachweis_abgelaufen_sperre_1213, AUS)",
      "devrait": false
     },
     {
      "type": "verlauf",
      "ou": null,
-     "quoi": "aucune ligne de Verlauf « Plan gesendet (wer, wann, an wen) » côté client ; la trace n'existe que par state:wa/state:msgs",
+     "quoi": "keine Verlaufszeile « Plan gesendet (wer, wann, an wen) » im Client; die Spur besteht nur über state:wa/state:msgs",
      "devrait": true
     }
    ],
@@ -6998,7 +6998,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/einsatzsteuerung/repository.js:316",
-     "quoi": "distanz_gesetzt avec km avant → après et motif (Pflicht)",
+     "quoi": "distanz_gesetzt mit km vorher → nachher und Begründung (Pflicht)",
      "devrait": false
     }
    ],
@@ -7434,7 +7434,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "l'infobulle promet « Benachrichtigung geht raus » (AssistentPanel.jsx:466) alors que l'affectation est muette (planStille.js:49) : l'avis ne part qu'à Plan senden",
+     "quoi": "der Tooltip verspricht « Benachrichtigung geht raus » (AssistentPanel.jsx:466), obwohl die Zuweisung still ist (planStille.js:49): die Nachricht geht erst mit Plan senden raus",
      "devrait": false
     }
    ],
@@ -7614,7 +7614,7 @@
     {
      "type": "verlauf",
      "ou": null,
-     "quoi": "Verlauf écrit par le serveur (commentaire lib/planung/kontingentDurchgehend.js:112), pas de ligne client",
+     "quoi": "Verlauf vom Server geschrieben (Kommentar lib/planung/kontingentDurchgehend.js:112), keine Zeile im Client",
      "devrait": false
     }
    ],
@@ -8214,7 +8214,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/durchfuehrung/repository.js:384",
-     "quoi": "avis au Mitarbeiter (ça touche sa paie) — émis par le repository, pas par la commande (meldungen OHNE)",
+     "quoi": "Hinweis an den Mitarbeiter (betrifft seinen Lohn) — vom Repository gesendet, nicht vom Befehl (meldungen OHNE)",
      "devrait": false
     }
    ],
@@ -8287,7 +8287,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/fahrgemeinschaft/repository.js:864",
-     "quoi": "cloche fg-abgelehnt au profil (dispo:drole) — alors que la commande déclare « aucune » (befehle.metier.js:373)",
+     "quoi": "Glocke fg-abgelehnt an das Profil (dispo:drole) — obwohl der Befehl « keine » erklärt (befehle.metier.js:373)",
      "devrait": false
     }
    ],
@@ -8389,7 +8389,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/unterkunft/repository.js:468",
-     "quoi": "uk-belegt au Mitarbeiter avec l'adresse et la période",
+     "quoi": "uk-belegt an den Mitarbeiter mit Adresse und Zeitraum",
      "devrait": false
     },
     {
@@ -8527,7 +8527,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "commande : « la cloche part à la proposition » ; aucun avis au proposant quand sa proposition est umgesetzt/abgelehnt",
+     "quoi": "Befehl: « die Glocke geht beim Vorschlag raus »; kein Hinweis an den Vorschlagenden, wenn sein Vorschlag umgesetzt/abgelehnt wird",
      "devrait": true
     }
    ],
@@ -9025,7 +9025,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "Le Geber de l'Aufgabe n'est pas prévenu (seule la coche dans sa bulle change)",
+     "quoi": "Wer die Aufgabe gegeben hat, wird nicht benachrichtigt (nur der Haken in seiner Blase ändert sich)",
      "devrait": true
     }
    ],
@@ -9785,7 +9785,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "Aucune cloche au Autor d'Alle (contrairement aux DM/Ganzes Team)",
+     "quoi": "Keine Glocke an den Autor bei « Alle » (anders als bei DM/Ganzes Team)",
      "devrait": true
     }
    ],
@@ -9913,7 +9913,7 @@
     {
      "type": "nachricht",
      "ou": null,
-     "quoi": "L'auteur du message retiré n'est pas prévenu",
+     "quoi": "Der Autor der zurückgezogenen Nachricht wird nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -10016,7 +10016,7 @@
     {
      "type": "nachricht",
      "ou": null,
-     "quoi": "Les membres ajoutés ne reçoivent aucune notification de leur ajout",
+     "quoi": "Die hinzugefügten Mitglieder erhalten keine Benachrichtigung über ihre Aufnahme",
      "devrait": true
     }
    ],
@@ -10239,7 +10239,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "Aucune cloche aux membres du fil pour une nouvelle Umfrage",
+     "quoi": "Keine Glocke an die Mitglieder des Fadens bei einer neuen Umfrage",
      "devrait": true
     }
    ],
@@ -10899,7 +10899,7 @@
     {
      "type": "nachricht",
      "ou": null,
-     "quoi": "Le donneur de la tâche n'est pas prévenu de la prise en charge",
+     "quoi": "Wer die Aufgabe gegeben hat, erfährt nicht, dass sie übernommen wurde",
      "devrait": true
     }
    ],
@@ -11104,7 +11104,7 @@
     {
      "type": "nachricht",
      "ou": null,
-     "quoi": "La personne renommée n'est pas prévenue",
+     "quoi": "Die umbenannte Person wird nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -11137,7 +11137,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "Aucun Prüfer n'est prévenu qu'une correction attend (file « Zu prüfen » visible seulement en ouvrant les Aktionen de ce Mitarbeiter)",
+     "quoi": "Kein Prüfer wird benachrichtigt, dass eine Korrektur wartet (Liste « Zu prüfen » nur sichtbar, wenn man die Aktionen dieses Mitarbeiters öffnet)",
      "devrait": true
     }
    ],
@@ -11183,7 +11183,7 @@
     {
      "type": "nachricht",
      "ou": null,
-     "quoi": "L'auteur de la correction n'est pas prévenu de la décision",
+     "quoi": "Der Autor der Korrektur erfährt die Entscheidung nicht",
      "devrait": true
     }
    ],
@@ -11220,7 +11220,7 @@
     {
      "type": "nachricht",
      "ou": null,
-     "quoi": "L'auteur de la correction n'est pas prévenu du rejet",
+     "quoi": "Der Autor der Korrektur erfährt die Ablehnung nicht",
      "devrait": true
     }
    ],
@@ -11517,7 +11517,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "le porteur (besitzerRolle) n'apprend pas qu'une pièce a été ajoutée",
+     "quoi": "der Träger (besitzerRolle) erfährt nicht, dass ein Dokument hinzugefügt wurde",
      "devrait": true
     }
    ],
@@ -11852,7 +11852,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "l'autre bout du fil (porteur ou demandeur) n'est pas prévenu d'un nouveau message",
+     "quoi": "die andere Seite des Fadens (Träger oder Antragsteller) wird über eine neue Nachricht nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -11914,7 +11914,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "la tragende Abteilung (besitzerRolle) n'est pas prévenue que sa tâche est supprimée",
+     "quoi": "die tragende Abteilung (besitzerRolle) erfährt nicht, dass ihre Aufgabe gelöscht ist",
      "devrait": true
     }
    ],
@@ -12360,7 +12360,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "l'Abteilung autrice n'apprend pas que son rapport (et ses Kennzahlen) a été supprimé",
+     "quoi": "die verfassende Abteilung erfährt nicht, dass ihr Bericht (und ihre Kennzahlen) gelöscht wurde",
      "devrait": true
     }
    ],
@@ -12892,7 +12892,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "l'Abteilung visée voit sa cloche disparaître sans apprendre que le Ziel est supprimé",
+     "quoi": "die betroffene Abteilung sieht ihre Glocke verschwinden, ohne zu erfahren, dass das Ziel gelöscht ist",
      "devrait": true
     }
    ],
@@ -13523,7 +13523,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/bestaetigung/repository.js:444",
-     "quoi": "solde les cloches « Bitte bestätigen » de chaque Schicht",
+     "quoi": "schließt die Glocken « Bitte bestätigen » jeder Schicht ab",
      "devrait": false
     },
     {
@@ -13653,13 +13653,13 @@
     {
      "type": "cloche",
      "ou": "src/modules/bestaetigung/repository.js:895",
-     "quoi": "solde les cloches « Bitte bestätigen » du MA pour les Schichten couvertes",
+     "quoi": "schließt die Glocken « Bitte bestätigen » des MA für die abgedeckten Schichten ab",
      "devrait": false
     },
     {
      "type": "notification",
      "ou": null,
-     "quoi": "Le Mitarbeiter n'est pas averti qu'une réponse a été inscrite en son nom (seule sa carte montre « in Vertretung »)",
+     "quoi": "Der Mitarbeiter erfährt nicht, dass in seinem Namen eine Antwort eingetragen wurde (nur seine Karte zeigt « in Vertretung »)",
      "devrait": true
     }
    ],
@@ -13722,7 +13722,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/bestaetigung/zurueckGlocke.js:90",
-     "quoi": "repose la cloche « Bitte bestätigen » au MA pour les Schichten redevenues offen (repository.js:823, tâche de fond)",
+     "quoi": "setzt die Glocke « Bitte bestätigen » beim MA für die wieder offenen Schichten neu (repository.js:823, Hintergrundaufgabe)",
      "devrait": false
     }
    ],
@@ -13831,7 +13831,7 @@
     {
      "type": "notification",
      "ou": null,
-     "quoi": "Stufe 3 affiche « Eskalation Teamleitung » (UnbestaetigtBoard.jsx:636) mais aucun Teamleiter n'est prévenu",
+     "quoi": "Stufe 3 zeigt « Eskalation Teamleitung » (UnbestaetigtBoard.jsx:636), aber kein Teamleiter wird benachrichtigt",
      "devrait": true
     }
    ],
@@ -13870,7 +13870,7 @@
     {
      "type": "nachricht",
      "ou": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:685",
-     "quoi": "lien wa.me avec le texte de rappel (WhatsApp, hors app)",
+     "quoi": "Link wa.me mit dem Erinnerungstext (WhatsApp, außerhalb der App)",
      "devrait": false
     },
     {
@@ -13945,7 +13945,7 @@
     {
      "type": "notification",
      "ou": null,
-     "quoi": "Le Mitarbeiter n'apprend pas que son refus a été corrigé et que la Schicht compte pour sa paie",
+     "quoi": "Der Mitarbeiter erfährt nicht, dass seine Absage korrigiert wurde und die Schicht für seinen Lohn zählt",
      "devrait": true
     }
    ],
@@ -14184,7 +14184,7 @@
     {
      "type": "notification",
      "ou": null,
-     "quoi": "Le MA dont la réponse disparaît avec la rangée effacée n'est pas prévenu",
+     "quoi": "Der MA, dessen Antwort mit der gelöschten Zeile verschwindet, wird nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -14332,7 +14332,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/durchfuehrung/repository.js:466",
-     "quoi": "« Schicht erfasst » (info) au MA si la semaine lui a été envoyée",
+     "quoi": "« Schicht erfasst » (info) an den MA, wenn ihm die Woche gesendet wurde",
      "devrait": false
     },
     {
@@ -14510,7 +14510,7 @@
     {
      "type": "notification",
      "ou": null,
-     "quoi": "Le MA n'est pas prévenu que sa Schicht redevient « offen » (la cloche est seulement retirée)",
+     "quoi": "Der MA erfährt nicht, dass seine Schicht wieder « offen » ist (die Glocke wird nur zurückgenommen)",
      "devrait": true
     }
    ],
@@ -14692,7 +14692,7 @@
     {
      "type": "notification",
      "ou": null,
-     "quoi": "La boîte dit que les Ist-Zeiten « gehen so in den Lohn » mais la Lohnbuchhaltung n'est pas prévenue que la Schicht est verrouillée",
+     "quoi": "Das Feld sagt, die Ist-Zeiten « gehen so in den Lohn », aber die Lohnbuchhaltung erfährt nicht, dass die Schicht gesperrt ist",
      "devrait": true
     }
    ],
@@ -14817,7 +14817,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:533",
-     "quoi": "istEntscheidGlockeNach (zeitbefund) après la promesse de setIst",
+     "quoi": "istEntscheidGlockeNach (zeitbefund) nach dem Versprechen von setIst",
      "devrait": false
     },
     {
@@ -14866,7 +14866,7 @@
     {
      "type": "notification",
      "ou": null,
-     "quoi": "L'Einsatzleitung n'est pas prévenue quand le Sakra déclare quelqu'un absent (elle doit qualifier et constater)",
+     "quoi": "Die Einsatzleitung wird nicht benachrichtigt, wenn der Sakra jemanden als abwesend meldet (sie muss einordnen und feststellen)",
      "devrait": true
     }
    ],
@@ -17509,7 +17509,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "cloche à l'Einsatzleitung (comme kannNicht/maMeldungSenden) : le toast dit « Einsatzleitung ist informiert » mais aucune cloche ne part",
+     "quoi": "Glocke an die Einsatzleitung (wie kannNicht/maMeldungSenden): der Toast sagt « Einsatzleitung ist informiert », aber keine Glocke geht raus",
      "devrait": true
     }
    ],
@@ -17711,7 +17711,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "un LN retiré après dépôt n'avertit pas le LN-Management qui pouvait le contrôler",
+     "quoi": "ein nach der Abgabe zurückgezogener LN benachrichtigt das LN-Management nicht, das ihn prüfen konnte",
      "devrait": true
     }
    ],
@@ -18141,7 +18141,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "aucune cloche vers la Disposition (setMsgs n'en pose pas, App.jsx:1965) : le message n'est vu qu'en ouvrant le fil",
+     "quoi": "keine Glocke an die Disposition (setMsgs setzt keine, App.jsx:1965): die Nachricht ist nur beim Öffnen des Fadens zu sehen",
      "devrait": true
     }
    ],
@@ -18196,7 +18196,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/maTeamB1/DispoFaden.jsx:81",
-     "quoi": "absageGlockeZurueck : retire la cloche Absage chez l'Einsatzleitung (glocke:absage_zurueckziehen_1124, AUS)",
+     "quoi": "absageGlockeZurueck: nimmt die Absage-Glocke bei der Einsatzleitung zurück (glocke:absage_zurueckziehen_1124, AUS)",
      "devrait": false
     }
    ],
@@ -18476,7 +18476,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "l'auteur du Aushang n'apprend pas qu'une signature est retirée",
+     "quoi": "der Autor des Aushangs erfährt nicht, dass eine Unterschrift zurückgezogen wurde",
      "devrait": true
     }
    ],
@@ -21489,7 +21489,7 @@
      "geste": "koordination.aufgabeZuweisen",
      "profil": "teamleiter",
      "ecran": "Alle Aufgaben",
-     "frist": "deadline saisie (TeamleiterBereich.jsx:533) ; escalade après 24 h (logic.js:2107)"
+     "frist": "Frist erfasst (TeamleiterBereich.jsx:533); Eskalation nach 24 h (logic.js:2107)"
     },
     {
      "geste": "koordination.aufgabeKommentieren",
@@ -23673,7 +23673,7 @@
    "appels": [
     "src/legacy/App.jsx:17108"
    ],
-   "raison": "Journal du geste « Rechnung manuell erfassen » (auditManuell) appelé par BstManuell de la part app3 — rattaché à ce geste-là.",
+   "raison": "Journal der Geste « Rechnung manuell erfassen » (auditManuell), aufgerufen von BstManuell im Teil app3 — dieser Geste zugeordnet.",
    "teil": "app4"
   },
   {

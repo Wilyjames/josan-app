@@ -180,7 +180,7 @@
     {
      "type": "verlauf",
      "ou": null,
-     "quoi": "le passage bezahlt/offen (de l'argent encaissé) n'est pas journalisé",
+     "quoi": "der Wechsel bezahlt/offen (eingenommenes Geld) wird nicht protokolliert",
      "devrait": true
     }
    ]
@@ -256,7 +256,7 @@
     {
      "type": "verlauf",
      "ou": null,
-     "quoi": "le remplacement du registre entier (montants de toute la maison) n'est pas journalisé",
+     "quoi": "das Ersetzen des ganzen Registers (Beträge des ganzen Hauses) wird nicht protokolliert",
      "devrait": true
     }
    ],
@@ -289,7 +289,7 @@
     {
      "type": "verlauf",
      "ou": null,
-     "quoi": "effacement irréversible (mot LÖSCHEN) sans trace",
+     "quoi": "unumkehrbares Löschen (Wort LÖSCHEN) ohne Spur",
      "devrait": true
     }
    ]
@@ -632,7 +632,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "la personne dont le mot de passe tombe n'est pas prévenue (seul l'admin voit le mot temporaire)",
+     "quoi": "die Person, deren Passwort zurückgesetzt wird, wird nicht benachrichtigt (nur der Admin sieht das vorläufige Passwort)",
      "devrait": true
     }
    ]
@@ -663,7 +663,7 @@
     {
      "type": "cloche",
      "ou": "src/legacy/App.jsx:17970",
-     "quoi": "rechtEntzogenNotif → konto:<id>, une cloche par profil retiré",
+     "quoi": "rechtEntzogenNotif → konto:<id>, eine Glocke je entzogenem Profil",
      "devrait": false
     }
    ]
@@ -1359,7 +1359,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "la Disposition (Einsatzleitung/Fahrgemeinschaft) n'est pas prévenue alors que l'écran dit « Die Einsatzleitung organisiert neu »",
+     "quoi": "die Disposition (Einsatzleitung/Fahrgemeinschaft) wird nicht benachrichtigt, obwohl der Bildschirm « Die Einsatzleitung organisiert neu » sagt",
      "devrait": true
     }
    ]
@@ -1508,7 +1508,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "aucune cloche à la Stelle du thème (Lohn/Kraftstoff/Material/Einsatzleitung) alors que le toast dit « die zuständige Stelle sieht es sofort »",
+     "quoi": "keine Glocke an die Stelle des Themas (Lohn/Kraftstoff/Material/Einsatzleitung), obwohl der Toast « die zuständige Stelle sieht es sofort » sagt",
      "devrait": true
     }
    ],
@@ -1672,7 +1672,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "la Verwaltung doit « übernehmen » (« Eingereichte Nachweise ») et n'est pas prévenue",
+     "quoi": "die Verwaltung muss « übernehmen » (« Eingereichte Nachweise ») und wird nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -1701,7 +1701,7 @@
     {
      "type": "verlauf",
      "ou": null,
-     "quoi": "aucune question ni trace (contrairement à ZertPflege 17664)",
+     "quoi": "weder Rückfrage noch Spur (anders als ZertPflege 17664)",
      "devrait": true
     }
    ]
@@ -2481,7 +2481,7 @@
    "appels": [
     "src/legacy/App.jsx:17108"
    ],
-   "raison": "Journal du geste « Rechnung manuell erfassen » (auditManuell) appelé par BstManuell de la part app3 — rattaché à ce geste-là."
+   "raison": "Journal der Geste « Rechnung manuell erfassen » (auditManuell), aufgerufen von BstManuell im Teil app3 — dieser Geste zugeordnet."
   }
  ],
  "nonEcritures": [

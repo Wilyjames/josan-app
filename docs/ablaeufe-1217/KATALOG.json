@@ -709,7 +709,7 @@
     }
    ],
    "endSignal": {
-    "was": "notification baustelleGeloeschtNotif à chaque Mitarbeiter effectif",
+    "was": "notification baustelleGeloeschtNotif an jeden tatsächlich eingesetzten Mitarbeiter",
     "beleg": "src/legacy/App.jsx:8716",
     "abgeleitet": "signal du dernier geste"
    },
@@ -3496,7 +3496,7 @@
     }
    ],
    "endSignal": {
-    "was": "cloche avis au Mitarbeiter (ça touche sa paie) — émis par le repository, pas par la commande (meldungen OHNE)",
+    "was": "cloche Hinweis an den Mitarbeiter (betrifft seinen Lohn) — vom Repository gesendet, nicht vom Befehl (meldungen OHNE)",
     "beleg": "src/modules/durchfuehrung/repository.js:384",
     "abgeleitet": "signal du dernier geste"
    },
@@ -5229,7 +5229,7 @@
     }
    ],
    "endSignal": {
-    "was": "verlauf distanz_gesetzt avec km avant → après et motif (Pflicht)",
+    "was": "verlauf distanz_gesetzt mit km vorher → nachher und Begründung (Pflicht)",
     "beleg": "src/modules/einsatzsteuerung/repository.js:316",
     "abgeleitet": "signal du dernier geste"
    },
@@ -8217,7 +8217,7 @@
    ],
    "suite_hors": [],
    "trous": [
-    "Aucun déclencheur à l'import du Rechnungsausgang : les Vorschläge et les Kästen « Rechnung fehlt » n'apparaissent qu'à l'ouverture de l'écran ; brancher un Wächter post-import avec cloche lnb.",
+    "Kein Auslöser beim Import des Rechnungsausgangs: die Vorschläge und die Kästen « Rechnung fehlt » erscheinen erst, wenn der Bildschirm im Browser geöffnet wird; einen Wächter nach dem Import mit Glocke an lnb anschließen.",
     "La cloche rechnung_zugeordnet ne lance rien chez chefin/projektmanager (info seulement) ; le Zahlungseingang reste un geste manuel sans événement (aucun lien Lexoffice/banque)."
    ],
    "niveau": {
@@ -11582,7 +11582,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "Profil porteur : réponse par smart_relais_beantworten (src/modules/smart/relaisRepository.js:46), revenue dans le fil du demandeur"
+    "Tragendes Profil: Antwort über smart_relais_beantworten (src/modules/smart/relaisRepository.js:46), zurück im Faden des Antragstellers"
    ],
    "trous": [
     "Aucun niveau ne porte sur le relais : brancher autopilotDarf(\"komm\") pour l'envoyer seul",
@@ -11618,7 +11618,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "Regler (zwillingRegler/etape7) : appliquer l'Entwurf avec son propre Ja"
+    "Regler (zwillingRegler/etape7): den Entwurf mit eigenem Ja anwenden"
    ],
    "trous": [
     "Aucune suite automatique : l'Entwurf attend dans le Regler sans cloche — brancher une cloche à la Chefin à la création d'un Entwurf"
@@ -13056,7 +13056,7 @@
    "weiter": [],
    "suite_hors": [
     "LN-Management (src/modules/ln) : contrôle du LN déposé (geprüft/akzeptiert)",
-    "Statistik/Finanzen : la Zuordnung compte dans la rentabilité"
+    "Statistik/Finanzen: die Zuordnung zählt für die Rentabilität"
    ],
    "trous": [
     "Aucune cloche au LN-Prüfer après un dépôt (l.401) : brancher notificationsRepository.sende au domaine ln",
@@ -13383,7 +13383,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "Mitarbeiter : dépôt de la nouvelle pièce dans sa Personalakte (onglet profil, module verwaltung/ma) ; puis contrôle par la Verwaltung"
+    "Mitarbeiter: Ablage des neuen Dokuments in seiner Personalakte (Reiter Profil, Modul verwaltung/ma); dann Prüfung durch die Verwaltung"
    ],
    "trous": [
     "Deux portes pour la même demande (Datencenter unterlage-angefordert:<dokId>, Verwaltung dokument-angefordert:<ma>:<type>) : le Mitarbeiter peut recevoir deux cloches — unifier sur une porte.",
@@ -13606,7 +13606,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "tous les navigateurs basculent vers demo:* (storage.js setGlobalDemo, temps réel + boot)"
+    "alle Browser wechseln zu demo:* (storage.js setGlobalDemo, Echtzeit + Start)"
    ],
    "trous": [
     "Aucun niveau d'autonomie ne porte sur la démo : Regler ohne Wirkung pour les deux pas.",
@@ -13675,7 +13675,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "Chaque MA reçoit la cloche (Mappe, hors lot)"
+    "Jeder MA erhält die Glocke (Mappe, außerhalb des Pakets)"
    ],
    "trous": [
     "Aucune détection d'événement ne propose une annonce"
@@ -13755,7 +13755,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "Le MA lit la cloche mitteilungNotif dans sa Mappe (hors lot)"
+    "Der MA liest die Glocke mitteilungNotif in seiner Mappe (außerhalb des Pakets)"
    ],
    "trous": [
     "Le domaine autopilot komm n'est lu nulle part : aucune réponse ne peut partir seule",
@@ -14295,7 +14295,7 @@
     "D4.papierkorb.endgueltig"
    ],
    "suite_hors": [
-    "l'objet revient dans son écran (invalidation PAPIERKORB_ZIEL_QK)"
+    "das Objekt kehrt in seinen Bildschirm zurück (Invalidierung PAPIERKORB_ZIEL_QK)"
    ],
    "trous": [
     "Aucun signal à l'entrée d'une ligne au Papierkorb"
@@ -14721,7 +14721,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "Les comptes du rôle voient leur menu changer (rechteAbonnieren) — aucune cloche"
+    "Die Konten der Rolle sehen ihr Menü sich ändern (rechteAbonnieren) — keine Glocke"
    ],
    "trous": [
     "Aucune cloche aux comptes touchés par un changement de rôle (contrairement à Einzelne Personen)"
@@ -15405,7 +15405,7 @@
    "weiter": [],
    "suite_hors": [
     "Wochenplan : menu Funktion (hors lot)",
-    "Lohn-Nachweis : une colonne de plus par fonction (paie)"
+    "Lohn-Nachweis: eine Spalte mehr je Funktion (Lohn)"
    ],
    "trous": [
     "Aucun lien entre l'import qui perd une Schicht au sigle inconnu et cet écran."
@@ -15440,7 +15440,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "Mitarbeiter : nouvelle connexion avec le compte relié (hors lot)"
+    "Mitarbeiter: neue Anmeldung mit dem verknüpften Konto (außerhalb des Pakets)"
    ],
    "trous": [
     "Gestes de pouvoir (reset, löschen) : la règle d'autonomie doit rester ≤ 2 (proposition) ; aucun plafond codé côté jumeau.",
@@ -15691,10 +15691,10 @@
    },
    "weiter": [],
    "suite_hors": [
-    "Wochenplan : les MA nouvellement bloqués ne sont plus planifiables (hors lot)"
+    "Wochenplan: die neu gesperrten MA sind nicht mehr planbar (außerhalb des Pakets)"
    ],
    "trous": [
-    "aucune suite lancée par le code dans le catalogue ; la dissection nomme : Wochenplan : les MA nouvellement bloqués ne sont plus planifiables (hors lot)"
+    "aucune suite lancée par le code dans le catalogue ; la dissection nomme : Wochenplan: die neu gesperrten MA sind nicht mehr planbar (außerhalb des Pakets)"
    ],
    "niveau": {
     "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:59 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
@@ -15779,7 +15779,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "koordination : la tâche (todoSpeichern, src/modules/statistik/befunde.js:301) est traitée par le profil porteur dans « Meine Aufgaben »"
+    "koordination: die Aufgabe (todoSpeichern, src/modules/statistik/befunde.js:301) bearbeitet das tragende Profil in « Meine Aufgaben »"
    ],
    "trous": [
     "La tâche finie chez le porteur ne clôt pas le Befund : brancher la fin de la tâche (koordination) sur befundAbschliessen avec nachherWert = gewinn recalculé.",
@@ -15866,7 +15866,7 @@
    ],
    "suite_hors": [
     "Sous dualSchreiben, kosten_positionen → trg_40_vorschlag crée la ligne Vorschlag serveur (supabase/migrations/20260718700000_p7_statistik_rentabilitaet.sql:136)",
-    "La position entre dans la file D4.statistik.kostenZuordnung (même profil)"
+    "Die Position kommt in die Liste D4.statistik.kostenZuordnung (gleiches Profil)"
    ],
    "trous": [
     "Les positions récurrentes (rhythmus) ne déclenchent rien à leur échéance : brancher un cron qui signale guelltigBis dépassé.",
@@ -15915,7 +15915,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "Rentabilität / Cockpit relus à l'ouverture (aucun signal)"
+    "Rentabilität / Cockpit beim Öffnen neu gelesen (kein Signal)"
    ],
    "trous": [
     "Aucune cloche quand la décision avance, est refusée ou mesurée : le statistiker et la chefin ne l'apprennent qu'en rouvrant le Cockpit — brancher une cloche (niveau 1).",
@@ -16069,7 +16069,7 @@
     "D4.statistik.wirtschaftsAlarme"
    ],
    "suite_hors": [
-    "Rentabilität je Baustelle relit les décisions (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1366) — écran Rentabilität/Wirtschaft (lot statistikA)",
+    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1366) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
     "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
    ],
    "trous": [
@@ -16143,7 +16143,7 @@
    ],
    "suite_hors": [
     "ln : Rechnungsausgang (rechnreg) — le registre d'où vient le Vorschlag",
-    "buildGeld répartit l'Erlös de la facture sur les Einsätze de [von, bis] (F.regZeit, lib/geld.js) → Rentabilität et Cockpit"
+    "buildGeld verteilt den Erlös der Rechnung auf die Einsätze von [von, bis] (F.regZeit, lib/geld.js) → Rentabilität und Cockpit"
    ],
    "trous": [
     "Aucun signal pour une facture dont la période attend : brancher une cloche (niveau 1).",
@@ -16507,7 +16507,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "Le geste réel qui lève l'anomalie se fait dans le module source (kraftstoff Beleg, verwaltung Dokument, ln, bestaetigung) — hors lot"
+    "Die echte Geste, die die Auffälligkeit behebt, geschieht im Quellmodul (kraftstoff Beleg, verwaltung Dokument, ln, bestaetigung) — außerhalb des Pakets"
    ],
    "trous": [
     "Le radar n'existe qu'à l'ouverture de TodoEcke : aucune cloche « neuer Vorschlag » — brancher un veilleur",
@@ -16599,7 +16599,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "La boîte du rôle de la ligne et master reçoivent la cloche verlauf_richtiggestellt (lecture seule, aucune suite écrite)"
+    "Das Fach der Rolle der Zeile und master erhalten die Glocke verlauf_richtiggestellt (nur lesend, keine geschriebene Folge)"
    ],
    "trous": [
     "Aucun détecteur : la ligne fausse n'est trouvée qu'à la lecture humaine — brancher une comparaison avec les gestes de retour",
@@ -16636,7 +16636,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "Lohn — à disséquer après décision de la Chefin : Austritt → papiers et dernier salaire",
+    "Lohn — zu zerlegen nach Entscheidung der Chefin: Austritt → Papiere und letzter Lohn",
     "branches Fuhrpark, Fahrgemeinschaft, Unterkunft, Material (hors lot)"
    ],
    "trous": [
@@ -16733,7 +16733,7 @@
    "suite_hors": [
     "Mitarbeiter › Profil : dépôt du Nachweis (qualis) — hors lot",
     "Einsatzleitung › Wochenplan : la personne redevient planbar (maPlanbar) — hors lot",
-    "Paie : porte maPlanbarFuerEinsaetze (src/modules/verwaltung/logic.js:353) lue par la libération du salaire — Lohn — à disséquer après décision de la Chefin",
+    "Lohn: Tor maPlanbarFuerEinsaetze (src/modules/verwaltung/logic.js:353), gelesen von der Lohnfreigabe — Lohn — zu zerlegen nach Entscheidung der Chefin",
     "D1.verwaltung.dokumentErneuern"
    ],
    "trous": [
@@ -17320,7 +17320,7 @@
     "D4.verwaltung.nachweisAblauf"
    ],
    "suite_hors": [
-    "Lohn — à disséquer après décision de la Chefin : la fiche nourrit la paie (Stammdaten)"
+    "Lohn — zu zerlegen nach Entscheidung der Chefin: die Akte speist den Lohn (Stammdaten)"
    ],
    "trous": [
     "Aucun signal « nouvel homme » vers l'Einsatzleitung ni vers la demande des pièces Pflicht : brancher dokumentAnfordern sur la création de fiche",
@@ -17547,7 +17547,7 @@
    ],
    "suite_hors": [
     "Statistik : Kosten psa_kleidung — hors lot",
-    "Statistik : le coût psa_kleidung entre dans la répartition"
+    "Statistik: die Kosten psa_kleidung gehen in die Verteilung ein"
    ],
    "trous": [
     "Le radar Unterbestand n'émet rien et ne propose aucune commande — brancher une proposition de Bestellung.",
@@ -17603,8 +17603,8 @@
    "suite_hors": [
     "Wochenplan : inSchulung bloque la cellule — hors lot",
     "Statistik : schulungenKosten (Gewinn je Baustelle) — hors lot",
-    "Paie : les jours UP de formation (belegteTageAusFakten) — Lohn — à disséquer après décision de la Chefin",
-    "Lohn — à disséquer après décision de la Chefin : les heures de Schulung (stundenProTag) partent vers la paie",
+    "Lohn: die UP-Tage der Schulung (belegteTageAusFakten) — Lohn — zu zerlegen nach Entscheidung der Chefin",
+    "Lohn — zu zerlegen nach Entscheidung der Chefin: die Schulungsstunden (stundenProTag) gehen in den Lohn",
     "avis au MA et lecture des conflits du plan (repository.js:1911)"
    ],
    "trous": [
@@ -17815,8 +17815,8 @@
    ],
    "suite_hors": [
     "Antraege : la décision d'un Urlaubsantrag débite le compte (urlaubVerbuchen) — hors lot",
-    "Paie : le compte Urlaub est lu par la Lohnbuchhaltung — Lohn — à disséquer après décision de la Chefin",
-    "Lohn — à disséquer après décision de la Chefin : le compte de congé alimente la paie"
+    "Lohn: das Urlaubskonto wird von der Lohnbuchhaltung gelesen — Lohn — zu zerlegen nach Entscheidung der Chefin",
+    "Lohn — zu zerlegen nach Entscheidung der Chefin: das Urlaubskonto speist den Lohn"
    ],
    "trous": [
     "Le Jahreswechsel n'a pas de déclencheur serveur : un compte jamais ouvert reste sur l'an passé.",
@@ -17985,7 +17985,7 @@
     "DL.zeitbefund.sakraMeldungFremd"
    ],
    "suite_hors": [
-    "Lohn : cloche ist_nach_abrechnung à dispo:lohn quand la case est déjà décomptée (src/modules/zeitbefund/repository.js:549)"
+    "Lohn: Glocke ist_nach_abrechnung an dispo:lohn, wenn das Feld schon abgerechnet ist (src/modules/zeitbefund/repository.js:549)"
    ],
    "trous": [
     "La cloche ist_abweichung va à dispo:einsatzleiter (repository.js:536) qui n'a pas sonder.ist_freigabe (abrechnung.js:255) : la suite (Freigeben, lohn/lnb) n'est prévenue par rien ; brancher une cloche dispo:lohn ou donner la décision à l'Einsatzleitung",
@@ -26625,7 +26625,7 @@
    "titel_de": "Einstellungen Fahrgemeinschaft (Regeln)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Speichern (après ✏ Regeln ändern) » — src/modules/fahrgemeinschaft/components/FgStatistik.jsx:70",
+    "was": "klick · « Speichern (nach ✏ Regeln ändern) » — src/modules/fahrgemeinschaft/components/FgStatistik.jsx:70",
     "beleg": "src/modules/fahrgemeinschaft/repository.js:1524",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },

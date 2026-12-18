@@ -462,7 +462,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "Le Geber de l'Aufgabe n'est pas prévenu (seule la coche dans sa bulle change)",
+     "quoi": "Wer die Aufgabe gegeben hat, wird nicht benachrichtigt (nur der Haken in seiner Blase ändert sich)",
      "devrait": true
     }
    ],
@@ -1206,7 +1206,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "Aucune cloche au Autor d'Alle (contrairement aux DM/Ganzes Team)",
+     "quoi": "Keine Glocke an den Autor bei « Alle » (anders als bei DM/Ganzes Team)",
      "devrait": true
     }
    ],
@@ -1331,7 +1331,7 @@
     {
      "type": "nachricht",
      "ou": null,
-     "quoi": "L'auteur du message retiré n'est pas prévenu",
+     "quoi": "Der Autor der zurückgezogenen Nachricht wird nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -1431,7 +1431,7 @@
     {
      "type": "nachricht",
      "ou": null,
-     "quoi": "Les membres ajoutés ne reçoivent aucune notification de leur ajout",
+     "quoi": "Die hinzugefügten Mitglieder erhalten keine Benachrichtigung über ihre Aufnahme",
      "devrait": true
     }
    ],
@@ -1648,7 +1648,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "Aucune cloche aux membres du fil pour une nouvelle Umfrage",
+     "quoi": "Keine Glocke an die Mitglieder des Fadens bei einer neuen Umfrage",
      "devrait": true
     }
    ],
@@ -2293,7 +2293,7 @@
     {
      "type": "nachricht",
      "ou": null,
-     "quoi": "Le donneur de la tâche n'est pas prévenu de la prise en charge",
+     "quoi": "Wer die Aufgabe gegeben hat, erfährt nicht, dass sie übernommen wurde",
      "devrait": true
     }
    ],
@@ -2493,7 +2493,7 @@
     {
      "type": "nachricht",
      "ou": null,
-     "quoi": "La personne renommée n'est pas prévenue",
+     "quoi": "Die umbenannte Person wird nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -2525,7 +2525,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "Aucun Prüfer n'est prévenu qu'une correction attend (file « Zu prüfen » visible seulement en ouvrant les Aktionen de ce Mitarbeiter)",
+     "quoi": "Kein Prüfer wird benachrichtigt, dass eine Korrektur wartet (Liste « Zu prüfen » nur sichtbar, wenn man die Aktionen dieses Mitarbeiters öffnet)",
      "devrait": true
     }
    ],
@@ -2570,7 +2570,7 @@
     {
      "type": "nachricht",
      "ou": null,
-     "quoi": "L'auteur de la correction n'est pas prévenu de la décision",
+     "quoi": "Der Autor der Korrektur erfährt die Entscheidung nicht",
      "devrait": true
     }
    ],
@@ -2606,7 +2606,7 @@
     {
      "type": "nachricht",
      "ou": null,
-     "quoi": "L'auteur de la correction n'est pas prévenu du rejet",
+     "quoi": "Der Autor der Korrektur erfährt die Ablehnung nicht",
      "devrait": true
     }
    ],

@@ -588,7 +588,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "lnb n'est pas prévenu qu'une pièce qu'il examinait a été retirée (seule la cloche disparaît)",
+     "quoi": "lnb wird nicht benachrichtigt, dass ein Dokument, das er prüfte, zurückgezogen wurde (nur die Glocke verschwindet)",
      "devrait": true
     }
    ],
@@ -1037,7 +1037,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "le déposant n'apprend pas que son LN a changé de chantier",
+     "quoi": "wer eingereicht hat, erfährt nicht, dass sein LN die Baustelle gewechselt hat",
      "devrait": true
     }
    ],
@@ -1352,7 +1352,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "personne (lnb ni facturation) n'est prévenu qu'une période facturable redevient ohne LN",
+     "quoi": "niemand (weder lnb noch Rechnungsstelle) wird benachrichtigt, dass ein abrechenbarer Zeitraum wieder ohne LN ist",
      "devrait": true
     }
    ],
@@ -1570,7 +1570,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "le déposant n'est pas prévenu que sa pièce est à la corbeille",
+     "quoi": "wer eingereicht hat, wird nicht benachrichtigt, dass sein Dokument im Papierkorb liegt",
      "devrait": true
     }
    ],
@@ -2239,7 +2239,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "le Kraftstoff (propriétaire de state:fuelreq) n'est pas prévenu qu'une pièce d'argent est détachée",
+     "quoi": "Kraftstoff (Eigentümer von state:fuelreq) wird nicht benachrichtigt, dass ein Geldbeleg abgelöst ist",
      "devrait": true
     }
    ],
@@ -2378,7 +2378,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "remplacer une proposition de la machine la rend comptable sans la cloche de Freigabe au Kraftstoff",
+     "quoi": "einen Vorschlag der Maschine zu ersetzen macht ihn abrechenbar, ohne die Freigabe-Glocke an Kraftstoff",
      "devrait": true
     }
    ],
@@ -2878,7 +2878,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "un Zahlungseingang retiré n'est signalé à personne d'autre que l'écran",
+     "quoi": "ein zurückgenommener Zahlungseingang wird niemandem außer dem Bildschirm gemeldet",
      "devrait": true
     }
    ],
@@ -2950,7 +2950,7 @@
     {
      "type": "toast",
      "ou": "src/modules/ln/hooks.js:1269",
-     "quoi": "« Rechnung … → n Baustellen » + Kästen sans LN accepté exclus",
+     "quoi": "« Rechnung … → n Baustellen » + Kästen ohne angenommenen LN ausgeschlossen",
      "devrait": false
     }
    ],
@@ -3030,7 +3030,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "un message adressé nommément (an) à un Sakra ne sonne pas chez lui : seul le badge non-lu (kanalBilanz) le montre",
+     "quoi": "eine namentlich (an) an einen Sakra gerichtete Nachricht klingelt bei ihm nicht: nur das Ungelesen-Abzeichen (kanalBilanz) zeigt sie",
      "devrait": true
     }
    ],
@@ -3374,7 +3374,7 @@
     }
    ],
    "ecran": "LnDrehAnsicht src/modules/ln/components/LnDrehAnsicht.jsx:71",
-   "bouton": "« ↻ 90° » puis « Speichern »",
+   "bouton": "« ↻ 90° » dann « Speichern »",
    "declencheur": "clic",
    "suivants": [
     "ln.lnAkzeptieren"

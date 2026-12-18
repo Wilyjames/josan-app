@@ -30,19 +30,19 @@
     {
      "type": "cloche",
      "ou": "src/modules/einsatzsteuerung/entferntWieder.js:77",
-     "quoi": "retrait de la cloche « Aus Schicht entfernt » quand l'homme est de nouveau planifié (interrupteur entfernt_wieder_senden_1121, AUS)",
+     "quoi": "Rücknahme der Glocke « Aus Schicht entfernt », wenn die Person wieder eingeplant wird (Schalter entfernt_wieder_senden_1121, AUS)",
      "devrait": false
     },
     {
      "type": "verlauf",
      "ou": "src/modules/einsatzsteuerung/nachweisSperre1213.js:71",
-     "quoi": "plan.nachweis_abgelaufen_freigegeben : motif de la GF pour envoyer une Schicht après échéance d'un Nachweis (interrupteur business:nachweis_abgelaufen_sperre_1213, AUS)",
+     "quoi": "plan.nachweis_abgelaufen_freigegeben: Begründung der GF, eine Schicht nach Ablauf eines Nachweises zu senden (Schalter business:nachweis_abgelaufen_sperre_1213, AUS)",
      "devrait": false
     },
     {
      "type": "verlauf",
      "ou": null,
-     "quoi": "aucune ligne de Verlauf « Plan gesendet (wer, wann, an wen) » côté client ; la trace n'existe que par state:wa/state:msgs",
+     "quoi": "keine Verlaufszeile « Plan gesendet (wer, wann, an wen) » im Client; die Spur besteht nur über state:wa/state:msgs",
      "devrait": true
     }
    ],
@@ -175,7 +175,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/einsatzsteuerung/repository.js:316",
-     "quoi": "distanz_gesetzt avec km avant → après et motif (Pflicht)",
+     "quoi": "distanz_gesetzt mit km vorher → nachher und Begründung (Pflicht)",
      "devrait": false
     }
    ],
@@ -598,7 +598,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "l'infobulle promet « Benachrichtigung geht raus » (AssistentPanel.jsx:466) alors que l'affectation est muette (planStille.js:49) : l'avis ne part qu'à Plan senden",
+     "quoi": "der Tooltip verspricht « Benachrichtigung geht raus » (AssistentPanel.jsx:466), obwohl die Zuweisung still ist (planStille.js:49): die Nachricht geht erst mit Plan senden raus",
      "devrait": false
     }
    ],
@@ -772,7 +772,7 @@
     {
      "type": "verlauf",
      "ou": null,
-     "quoi": "Verlauf écrit par le serveur (commentaire lib/planung/kontingentDurchgehend.js:112), pas de ligne client",
+     "quoi": "Verlauf vom Server geschrieben (Kommentar lib/planung/kontingentDurchgehend.js:112), keine Zeile im Client",
      "devrait": false
     }
    ],
@@ -1351,7 +1351,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/durchfuehrung/repository.js:384",
-     "quoi": "avis au Mitarbeiter (ça touche sa paie) — émis par le repository, pas par la commande (meldungen OHNE)",
+     "quoi": "Hinweis an den Mitarbeiter (betrifft seinen Lohn) — vom Repository gesendet, nicht vom Befehl (meldungen OHNE)",
      "devrait": false
     }
    ],
@@ -1422,7 +1422,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/fahrgemeinschaft/repository.js:864",
-     "quoi": "cloche fg-abgelehnt au profil (dispo:drole) — alors que la commande déclare « aucune » (befehle.metier.js:373)",
+     "quoi": "Glocke fg-abgelehnt an das Profil (dispo:drole) — obwohl der Befehl « keine » erklärt (befehle.metier.js:373)",
      "devrait": false
     }
    ],
@@ -1521,7 +1521,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/unterkunft/repository.js:468",
-     "quoi": "uk-belegt au Mitarbeiter avec l'adresse et la période",
+     "quoi": "uk-belegt an den Mitarbeiter mit Adresse und Zeitraum",
      "devrait": false
     },
     {
@@ -1655,7 +1655,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "commande : « la cloche part à la proposition » ; aucun avis au proposant quand sa proposition est umgesetzt/abgelehnt",
+     "quoi": "Befehl: « die Glocke geht beim Vorschlag raus »; kein Hinweis an den Vorschlagenden, wenn sein Vorschlag umgesetzt/abgelehnt wird",
      "devrait": true
     }
    ],
