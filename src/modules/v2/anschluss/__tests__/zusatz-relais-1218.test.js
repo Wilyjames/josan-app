@@ -60,10 +60,13 @@ describe("relais partiel", () => {
     appStandTeilMelden({ unterkuenfte: [] }, { an: AN });
     expect(appStand()).toBe(null);
   });
-  it("hôte : laden.js garde 314 lignes, la ligne qui ouvre sGet passe la porte au relais", () => {
-    const src = readFileSync(join(process.cwd(), "src/modules/zwillingRegler/leitstand/laden.js"), "utf8");
-    expect(src.split("\n").length - 1).toBe(314);
-    expect(src).toMatch(/await import\("\.\.\/\.\.\/\.\.\/lib\/storage\.js"\); v2ZusatzMelden\(sGet, /);
+  it("aucune ligne dans les hôtes : laden.js intouché ; le déclencheur est dans anschluss (QuellenBand.jsx), clé AUS = rien", async () => {
+    const laden = readFileSync(join(process.cwd(), "src/modules/zwillingRegler/leitstand/laden.js"), "utf8");
+    expect(laden).not.toMatch(/v2ZusatzMelden|v2\/anschluss/);
+    const band = readFileSync(join(process.cwd(), "src/modules/v2/anschluss/QuellenBand.jsx"), "utf8");
+    expect(band).toMatch(/import\("\.\.\/\.\.\/\.\.\/lib\/storage\.js"\)/);
+    const { zusatzAnstossen } = await import("../QuellenBand.jsx");
+    expect(zusatzAnstossen({ an: () => false })).toBe(null);
     expect(readFileSync(join(process.cwd(), "src/modules/v2/anschluss/zusatz.js"), "utf8")).not.toMatch(/^import .*(storage|zwillingRegler|supabase)/m);
   });
 });

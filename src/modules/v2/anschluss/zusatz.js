@@ -4,7 +4,8 @@
 //  chaque module les lit quand SON écran est ouvert). Ils sont lus ici, en LECTURE SEULE, par la porte de lecture que
 //  l'hôte INJECTE (`lesen(clé, défaut)` = lib/storage.js `sGet` ; le catalogue : la file déjà tenue par
 //  zwillingRegler/stand.js), parce que ces modules tirent la paie par leur graphe : la V2 ne les importe pas (keine-paie).
-//  Hôte : zwillingRegler/leitstand/laden.js `leitstandLesen` (ligne existante complétée), qui ouvre déjà sGet.
+//  Déclencheur : anschluss/QuellenBand.jsx `zusatzAnstossen` (charge à la demande lib/storage.js et zwillingRegler/stand.js) —
+//  décision de la coordination : lecture dédiée côté anschluss, aucune ligne dans les hôtes.
 //  Clé concept:v2_echte_daten_1217 AUS : rien n'est lu, rien n'est déposé. Une lecture par 5 minutes au plus.
 //  Vertretungsplan (Büro) : non lu — sa source (tagesbericht) passe par woche.js / vertretungQuelle.js (paie) → « nicht gelesen ».
 //  Une erreur = la source reste « nicht gelesen », jamais une donnée inventée.
