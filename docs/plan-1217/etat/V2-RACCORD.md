@@ -113,7 +113,11 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   sur sa branche). Build rc 0, 139 assets, 0 hôte.
 
 ## PRÉSENT
-- LOT 4d livré ; en attente de la coordination.
+- LOT 4e (sécurité, filtre de droits avant tout allumage d'écran V2), branche reprise/v2-raccord-rechte-1218 (depuis e3b8bcbfbb).
+  Fait : anschluss/sicht.js (droits du Verlauf par domaine, table role_permissions de l'app + profil courant, sans paie ;
+  jamais montant de paie ni motif d'absence) branché sur Lage, Wochenplan, Dossier, Vergleich, Krise, bande des sources,
+  Josan, Meine Signale. Banc sicht-1218 (un cas par profil) 16/16 UTC + Berlin ; les 2 bancs chromium verts.
+  En cours : batterie complète UTC + Berlin, fiche du concept, REGISTRE, build.
 
 ## FUTUR
 - Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).
