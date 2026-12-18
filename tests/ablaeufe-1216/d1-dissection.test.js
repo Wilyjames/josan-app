@@ -13,6 +13,7 @@ import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { inventar, dateien } from "../../docs/ablaeufe-1216/dissection/d1-inventar.mjs";
+import { manques } from "../../docs/ablaeufe-1216/dissection/d1-nachlesen.mjs";
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const D1_PFAD = path.join(RACINE, "docs/ablaeufe-1216/dissection/D1.json");
@@ -105,20 +106,8 @@ describe("DISSECTION-1 · D1.json couvre le code réel", () => {
 
 describe("DISSECTION-1 · lecture intégrale prouvée (docs/LECTURE-INTEGRALE.md)", () => {
   it("le registre couvre chaque fichier du périmètre de la ligne 1 à la dernière, avec un constat réel par tranche" + NON_PREUVE, () => {
-    const R = JSON.parse(readFileSync(path.join(RACINE, "docs/ablaeufe-1216/dissection/registre-lecture-d1.json"), "utf8")).fichiers;
-    const fautes = [];
-    for (const f of dateien()) {
-      const s = readFileSync(path.join(RACINE, f), "utf8"); const n = s.split("\n").length - (s.endsWith("\n") ? 1 : 0);
-      const e = R[f]; if (!e) { fautes.push(`${f} absent`); continue; }
-      if (e.lignes !== n) fautes.push(`${f} lignes ${e.lignes} ≠ ${n}`);
-      let att = 1;
-      for (const [d, fin, c] of [...e.tranches].sort((a, b) => a[0] - b[0])) {
-        if (d > att) fautes.push(`${f} ${att}-${d - 1} sautées`);
-        if (!c || String(c).trim().length < 12 || /^(ok|rien|idem|r\.a\.s\.?|-)$/i.test(String(c).trim())) fautes.push(`${f} ${d}-${fin} sans constat`);
-        att = Math.max(att, fin + 1);
-      }
-      if (att <= n) fautes.push(`${f} ${att}-${n} sautées`);
-    }
+    // registre de D1 + lecture complémentaire 18.12 (d1-nachlesen-1218-*.json), fusionnés par d1-nachlesen.mjs
+    const fautes = manques();
     expect(fautes).toEqual(RESTE.registre);
   });
 });
