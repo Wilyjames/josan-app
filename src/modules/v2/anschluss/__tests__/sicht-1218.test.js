@@ -19,6 +19,11 @@ import { echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echt
 import { v2Lage } from "../lage.js";
 import { v2Antworten } from "../assistent.js";
 import { v2MeineSignale } from "../signaleTor.js";
+import { createElement as h } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+import { appStandMelden, _appStandLeeren } from "../appStand.js";
+import { EchtWochenplan, EchtDossier, EchtVergleich, EchtKrise } from "../EchtAnsicht.jsx";
 
 const ANSCHLUSS = resolve(__dirname, "..");
 const SRC = resolve(__dirname, "../../../..");
@@ -184,5 +189,28 @@ describe("④ une seule porte : nul ne lit le calcul sans le filtre", () => {
   });
   it("chaque sortie vers un humain (écrans, Josan, Meine Signale) importe le filtre", () => {
     for (const n of AUSGAENGE) expect(readFileSync(join(ANSCHLUSS, n), "utf8")).toMatch(/from "\.\/sicht\.js"/);
+  });
+});
+
+describe("⑤ à l'écran (clé AN) : le même filtre, rendu", () => {
+  it("Mitarbeiter : chaque vue réelle dit le refus, sans personne, sans lieu ; Einsatzleiter : le plan", () => {
+    schalterLeserSetzen(() => ({ "concept:v2_echte_daten_1217": "an" }));
+    try {
+      appStandMelden(STAND, { an: () => true });
+      const vues = [EchtWochenplan, EchtDossier, EchtVergleich, EchtKrise];
+      alsProfil("mitarbeiter");
+      for (const V of vues) {
+        const html = renderToStaticMarkup(h(V, null));
+        expect(html).toContain(KEIN_RECHT);
+        for (const n of NAMEN) expect(html).not.toContain(n);
+        for (const b of new Set(echteVerdikte(STAND, { heute: HEUTE }).map((x) => x.baustelle))) expect(html).not.toContain(b);
+      }
+      rechteLeeren();
+      expect(renderToStaticMarkup(h(EchtWochenplan, null))).toContain(RECHTE_NICHT_GELESEN);
+      alsProfil("einsatzleiter");
+      const plan = renderToStaticMarkup(h(EchtWochenplan, null));
+      expect(plan).not.toContain(KEIN_RECHT);
+      expect(plan).toContain("data-tabelle=\"wochenplan-v2-echt\"");
+    } finally { schalterLeserSetzen(null); _appStandLeeren(); }
   });
 });
