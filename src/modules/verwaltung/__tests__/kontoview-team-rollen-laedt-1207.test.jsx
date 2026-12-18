@@ -19,7 +19,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { mkdtempSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { chromiumOeffnen } from "../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+import { chromiumOeffnen, einSkript } from "../../../__tests__/mod-gemeinsam-1111/_chromium.js";
 
 const WURZEL = process.cwd().split("\\").join("/");
 
@@ -56,7 +56,7 @@ async function buendeln() {
   const eingang = path.join(dir, "eingang.jsx");
   writeFileSync(eingang, EINGANG.replace(/from "src\//g, `from "${WURZEL}/src/`));
   try {
-    const b = await rolldown({
+    return await einSkript((zusatz) => rolldown({   // LOT 3d : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)
       input: eingang,
       transform: { jsx: "react-jsx", define: {
         "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"',
@@ -64,16 +64,14 @@ async function buendeln() {
         "import.meta.env.VITE_SUPABASE_URL_PRODUKTION": '"https://fiktiv.invalid"', "import.meta.env.VITE_SUPABASE_KEY_PRODUKTION": '"fiktiver-schluessel"',
         "import.meta.env.VITE_SUPABASE_URL_STAGING": '"https://fiktiv-staging.invalid"', "import.meta.env.VITE_SUPABASE_KEY_STAGING": '"fiktiver-schluessel"',
       } },
-      plugins: [
+      plugins: [...zusatz, 
         { name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
           resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null) },
         // Nur der Bank sieht KontoView : ein Export mehr, hinten angehängt (die Quelle bleibt wie sie ist).
         { name: "kontoview-export", transform(code, id) { return id.split("\\").join("/").endsWith("/src/legacy/App.jsx") ? { code: code + "\nexport { KontoView };\n", map: null } : null; } },
       ],
       logLevel: "silent",
-    });
-    const { output } = await b.generate({ format: "iife", codeSplitting: false });
-    return output[0].code;
+    }));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
