@@ -58,8 +58,16 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   Rouge PRÉEXISTANT hors périmètre : hotfix-profil-1213-transversal-pglite 1 failed/21 (garde « droles » : adminTuer.js,
   vernetzung/ich.js, zugangTuer.js — fichiers de la base, non touchés). Build factice rc 0, 139 assets, 0 hôte.
 
+- LOT 5 PRÊT @ 4868f05092 (reprise/v2-raccord-l5-1218), signalé à la coordination.
+- LOT 6 (16.1–16.2, 16.7), branche reprise/v2-raccord-l6-1218 (depuis 4868f05092) : `lauf` (echt.js) = UN calcul mémorisé par
+  version d'état + jour (cache 4) pour écrans, Meine Signale (MZ, Terrain compris) et Josan ; `v2Lage` (lage.js) = enveloppe
+  commune (date, fenêtre, sources manquantes, variante, rechnungsId) ; `fuerBaustelle` filtre après calcul ; registre VERBRAUCHER
+  (Selbst : propre trace d'autonomie, id de dossier commun quand le serveur le portera). Fiche echte-daten complétée, REGISTRE régénéré.
+  Tests UTC + Berlin : lot6-konvergenz-1218 10/10, lot5 17/17, ecrans-echt-1218 20/20, ecrans-echt chromium 4/4, keine-paie 131/131,
+  registre 6/6. Build factice rc 0, 139 assets, 0 hôte.
+
 ## PRÉSENT
-- LOT 5 livré ; suivant : LOT 6 (16.1–16.2, 16.7 : convergence des consommateurs sur anschluss).
+- LOT 6 livré ; suivant : LOT 7 (16.4 : progression, interruption, p50/p95 sur un état réaliste).
 
 ## FUTUR
 - LOT 6 convergence (écrans, Selbst, MZ, Terrain → anschluss) ; LOT 7 performance 16.4 (progression, interruption, p50/p95).
