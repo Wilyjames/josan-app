@@ -4,6 +4,7 @@
 //     « nicht gemessen » avec la donnée qui manque ; les cinq conditions de sortie (messen/ausgang.js, lues sur la recette) ;
 //   · « Stufe 4 je Familie » (concept 14.5) : autonomie/niveau4.js (c2-niveau4) — la politique lue par famille, ce qui
 //     reste « bei dir » (Projekte, eigene Regel, Lohn), et l'activité du jour seulement si elle est lue (sinon « nicht gelesen »).
+//  Monté dans pilot/V2Pilot.jsx (écran Pilot de la GF, c2-pilot) par une enveloppe sur la ligne de signature.
 //  Clé concept:v2_ecran_nutzen_1219 (AUS ou autre profil que chefin/master : `nutzenDazu(el)` rend `el` LUI-MÊME).
 //  Les deux moteurs gardent leur propre clé (concept:v2_messen_1219, concept:v2_niveau4_1219) : moteur AUS → la carte le dit.
 //  LECTURE seule : rien n'est écrit ni envoyé ; aucun montant de paie, aucun nom, aucun motif. Pas de liste déroulante.
@@ -91,13 +92,13 @@ export function NutzenAnsicht({ eingaben = {}, geprueft = undefined, katalog = n
 }
 
 /** L'écran seul : clé AUS ou autre profil → null. */
-export function V2Nutzen(p = {}) {
-  if (!ecranNutzenAn() || !darfNutzenSehen()) return null;
+export function V2Nutzen({ ich = undefined, ...p } = {}) {
+  if (!ecranNutzenAn() || !darfNutzenSehen(ich)) return null;
   return <NutzenAnsicht {...p} />;
 }
 
 /** Le relais de l'hôte : clé AUS ou autre profil → `el` LUI-MÊME (même objet) ; AN + chefin/master → l'écran dessous. */
-export function nutzenDazu(el) {
-  if (!ecranNutzenAn() || !darfNutzenSehen()) return el;
+export function nutzenDazu(el, ich = undefined) {
+  if (!ecranNutzenAn() || !darfNutzenSehen(ich)) return el;
   return <>{el}<NutzenAnsicht /></>;
 }

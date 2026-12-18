@@ -5,9 +5,9 @@
 **Clé** : `read_from["concept:v2_ecran_nutzen_1219"] = "an"` — AUS par défaut, client seulement. Lue par `src/modules/v2/ansicht/nutzen/schalter.js` (`ecranNutzenAn`).
 
 **Empfehlung: an** (ordre du Chef du 18.12 « tout eingestellt ») — lecture seule : rien n'est écrit, envoyé ni affecté ; aucune migration.
-À allumer avec `concept:v2_messen_1219` et `concept:v2_niveau4_1219` (les deux moteurs) : sans eux, chaque carte dit que son moteur est éteint (« nicht gemessen » / « nicht gelesen »).
+À allumer avec `concept:v2_pilot_1219` (l'écran hôte), `concept:v2_messen_1219` et `concept:v2_niveau4_1219` (les deux moteurs) : sans eux, chaque carte dit que son moteur est éteint (« nicht gemessen » / « nicht gelesen »).
 
-**Rückweg** : clé absente, illisible ou ≠ "an", ou profil autre que chefin/master → `nutzenDazu(el)` rend `el` LUI-MÊME ; aucun calcul,
+**Rückweg** : clé absente, illisible ou ≠ "an", ou profil autre que chefin/master → `nutzenDazu(el)` rend `el` LUI-MÊME (V2Pilot identique) ; aucun calcul,
 aucune lecture. App identique à l'octet (banc `src/modules/v2/ansicht/nutzen/__tests__/ecran-nutzen-1219.test.jsx`).
 
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucun montant de paie n'est lu ni montré ; Lohn reste Stufe 1, Projekte reste manuel (moteur `autonomie/niveau4.js`).
@@ -26,8 +26,10 @@ aucune lecture. App identique à l'octet (banc `src/modules/v2/ansicht/nutzen/__
 | Seuil du niveau 4 | Stufe ≥ 4 | fiche `concept-v2-niveau4-1219.md` (concept 14.6) |
 
 ## Montage
-Hôte : `src/modules/v2/ansicht/V2Selbst.jsx` (onglet « Selbstständigkeit » de la Zwilling-Steuerung), ligne de signature existante complétée
-(`nutzenDazu(...)`), aucune ligne ajoutée. Aucun fichier épinglé touché.
+Hôte : `src/modules/v2/ansicht/pilot/V2Pilot.jsx` (écran « Pilot » de la Geschäftsführung, branche C2 c2-pilot, onglet Übersicht de la
+Zwilling-Steuerung via `pilotHost.jsx`), ligne de signature existante complétée (`nutzenDazu(<V2PilotKern …/>)`), import sur une ligne
+existante. L'écran demande donc aussi la clé `concept:v2_pilot_1219`. Aucun fichier épinglé ni du compte 1 touché (V2Selbst.jsx et
+ReglerSeite.jsx inchangés par ce lot).
 
 ## Signaux
 Aucun signal nouveau : `v2_falsch_bereit` est déjà demandé par la fiche `concept-v2-messen-1219.md` (BESOIN COMPTE 1).

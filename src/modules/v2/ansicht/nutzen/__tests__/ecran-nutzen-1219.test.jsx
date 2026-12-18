@@ -14,8 +14,8 @@ import { V2_ECRAN_NUTZEN, darfNutzenSehen, ecranNutzenAn } from "../schalter.js"
 import { nutzenDazu, V2Nutzen, NutzenAnsicht } from "../V2Nutzen.jsx";
 import { V2_MESSEN } from "../../../messen/schalter.js";
 import { NIVEAU4_SCHALTER } from "../../../autonomie/niveau4.js";
-import { V2Selbst } from "../../V2Selbst.jsx";
-import { V2_ECRAN_SELBST } from "../../schalter.js";
+import { V2Pilot } from "../../pilot/V2Pilot.jsx";
+import { V2_PILOT_SCHALTER } from "../../../pilot/schalter.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -59,29 +59,33 @@ describe("concept 18.6 · concept 14.5 · ① clé AUS = hôte identique", () =>
   });
 });
 
-describe("concept 18.6 · concept 14.5 · hôte V2Selbst.jsx (ligne de signature complétée)", () => {
-  const porten = { lesen: () => new Promise(() => {}), heute: () => new Promise(() => {}), setzen: () => new Promise(() => {}) };
-  it("clé AUS : V2Selbst rend exactement ce qu'il rendait, Selbst AN ou AUS, tout profil", () => {
-    for (const selbst of [{}, { [V2_ECRAN_SELBST]: "an" }]) for (const d of ["chefin", "master", "disposition", null]) {
-      als(d);
-      karte({ ...selbst });
-      const vorher = r(h(V2Selbst, { porten }));
-      karte({ ...selbst, [V2_ECRAN_NUTZEN]: "aus", [V2_MESSEN]: "an", [NIVEAU4_SCHALTER]: "an" });
-      expect(r(h(V2Selbst, { porten }))).toBe(vorher);
-      expect(vorher).not.toMatch(/data-v2-nutzen/);
+describe("concept 18.6 · concept 14.5 · hôte pilot/V2Pilot.jsx (ligne de signature complétée)", () => {
+  const HEUTE = "2026-12-19";
+  const P = { [V2_PILOT_SCHALTER]: "an" };
+  const pilot = (ich, k = P) => r(h(V2Pilot, { ich, karte: k, heute: HEUTE }));
+  it("clé AUS : V2Pilot rend exactement ce qu'il rendait, pour tout profil (chefin, master, union de profils, autres)", () => {
+    for (const ich of [{ drole: "chefin" }, { drole: "master" }, { droles: ["disposition", "chefin"] }, { drole: "disposition" }, { drole: "mitarbeiter" }, null]) {
+      for (const aus of [{}, { [V2_ECRAN_NUTZEN]: "aus" }, { [V2_ECRAN_NUTZEN]: "AN" }]) {
+        karte({ ...P, [V2_MESSEN]: "an", [NIVEAU4_SCHALTER]: "an", ...aus });
+        const mit = pilot(ich);
+        karte({ ...P });
+        expect(mit).toBe(pilot(ich));
+        expect(mit).not.toMatch(/data-v2-nutzen/);
+      }
     }
   });
-  it("clé AN : chefin et master voient l'écran sous la Selbstständigkeit ; les autres profils, l'hôte d'avant", () => {
-    karte({ [V2_ECRAN_SELBST]: "an" }); als("disposition");
-    const vorher = r(h(V2Selbst, { porten }));
-    karte({ ...ALLE, [V2_ECRAN_SELBST]: "an" });
-    expect(r(h(V2Selbst, { porten }))).toBe(vorher);
-    for (const d of ["chefin", "master"]) {
-      als(d);
-      const html = r(h(V2Selbst, { porten }));
-      expect(html.startsWith(vorher)).toBe(true);
-      expect(html).toMatch(/data-v2-nutzen/);
+  it("clé AN : chefin, master (et un compte qui porte chefin parmi ses profils) voient l'écran SOUS le Pilot ; les autres, rien de plus", () => {
+    karte({ ...P });
+    const vorher = { chefin: pilot({ drole: "chefin" }), dispo: pilot({ drole: "disposition" }) };
+    expect(vorher.dispo).toBe("");
+    karte({ ...P, ...ALLE });
+    for (const ich of [{ drole: "chefin" }, { drole: "master" }, { droles: ["disposition", "chefin"] }]) {
+      const html = pilot(ich);
+      expect(vorher.chefin).toMatch(/data-anker="v2.pilot"/);
+      expect(html.startsWith(vorher.chefin)).toBe(true);
+      expect(html).toMatch(/data-anker="v2.pilot"[^]*data-anker="v2.nutzen"/);
     }
+    for (const ich of [{ drole: "disposition" }, { drole: "lohn" }, null]) expect(pilot(ich)).toBe("");
   });
 });
 
