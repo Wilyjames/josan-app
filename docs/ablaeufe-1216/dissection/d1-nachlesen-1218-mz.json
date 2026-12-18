@@ -786,6 +786,181 @@
      "n°181 (clé bestaetigung:zuruecknehmen_refus_bleibt_1121, AUS → null) : nurAblehnungenBehalten garde les seules Schichten « abgelehnt » de l'entrée de semaine lors d'une reprise ; sans refus, l'entrée part entière. Pur."
     ]
    ]
+  },
+  "src/modules/durchfuehrung/abschluss.js": {
+   "lignes": 291,
+   "tranches": [
+    [
+     1,
+     98,
+     "Feu du Schichtabschluss : imports (zeitbefund/leser karteOder, rechteSpeicher), ISTZEIT_PFLICHT_AB 2026-09-01, abschlussAmpel (bloquants : Durchführung, statut, équipe, Ist-Zeiten, coûts sans affectation ; points : LN, Tankbelege, matériel, incidents, tâches) → rot/gelb/grün. Pur."
+    ],
+    [
+     99,
+     168,
+     "korrekturPruefen : droit nommé sonder.schicht_nachbearbeiten (rôles par défaut einsatzleiter, master, chefin, teamleiter), motif obligatoire, après la clôture mensuelle → « nachtrag » si de l'argent est en jeu sinon « spät », wirktAuf Lohn/Statistik/Verlauf. Pur."
+    ],
+    [
+     169,
+     291,
+     "abschlussUebersicht (compteurs, quote, cinq motifs les plus fréquents) ; abschlussDatenJeSchicht (par Kasten-jour : Durchführung complète, statut, équipe, Ist-Zeiten via la carte du Zeitbefund — exigées pour chaque présent à partir du 01.09). Pur."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/bestaetigenPruefung.js": {
+   "lignes": 54,
+   "tranches": [
+    [
+     1,
+     54,
+     "AUD-D07-G2-007 : « Situation bestätigen » refusé avant le début planifié (heure de Berlin via berlinWandMs) ; après : nomme les non contrôlés et les présents malgré une absence accordée (Krank/Urlaub) ; l'Einsatzleitung tranche. Pur."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/checkinAbgleich.js": {
+   "lignes": 63,
+   "tranches": [
+    [
+     1,
+     63,
+     "C06 (clé praesenz:checkin_abgleich_1130, AUS = check-in non lu) : met côte à côte le check-in du téléphone (ma_status_lesen, réf weekTag:block:tag:maId) et la Präsenz du Sakra ; contradiction « vor Ort / abwesend » classée « Abweichung gemeldet » sans rouvrir une décision ; n'écrit rien (seule la Präsenz du Sakra va au Zeitbefund)."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx": {
+   "lignes": 683,
+   "tranches": [
+    [
+     1,
+     140,
+     "Board Durchführung : imports (woche.js effektiveZelle, lib/lohn.js maByName, lohn/klaerung.js — fichiers de paie NON ouverts, paie : B), état local, requêtes Klärungen LN et Lohn, droit rechteDienst(durchfuehrung), mois clos, contradictions et différences calculées depuis la logique pure, feux par Schicht."
+    ],
+    [
+     141,
+     330,
+     "Gestes : setze → befehl durchfuehrungAbschliessen (planRef, maId par nom, droits, garde contre la ligne déjà en cours), avertissement si la cloche Krankmeldung est tombée ; nicht durchgeführt (motif de liste, boîte qui dit « nicht vergütet ») ; Feststellung zurücknehmen (motif obligatoire) ; alle bestätigen (mois clos sautés et dits). Écriture : state:durchfuehrung par le befehl."
+    ],
+    [
+     331,
+     560,
+     "Rendu : bandeau mois clos (correction motivée), ABSCHLUSS (quote, motifs), WAS ANDERS WAR, Widersprüche, réponses aux Klärungen du LN-Management (klaerungRepository.antworten) et du Lohnbüro (lohnKlaerungRepository.antworten — module de paie appelé, non ouvert, paie : B), filtre offen/alle, bouton « Alle offenen »."
+    ],
+    [
+     561,
+     683,
+     "Lignes du board : chips de statut et d'origine, Durchgeführt (hakenSetzen ; mois clos → correction motivée), Nicht durchgeführt, zurücknehmen (ancres df.zuruecknehmen / einsatzleiter-durch-zuruecknehmen), saisie de correction ; clé durchfuehrung.haken_mit_grund (séparateur « . », schalterAn sans === true) : retirer un « nicht durchgeführt » demande un motif sous la clé."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx": {
+   "lignes": 751,
+   "tranches": [
+    [
+     1,
+     120,
+     "Präsenz-Kontrolle (Planung ⇄ réel) : imports (ln/klaerung praesenzVergleich, kontrolle, logic, repository, differenz, abschluss, zeitbefund, woche.js weekEinsaetze — appel seulement, paie : B, checkinAbgleich) ; écriture anwesen par mutiereAnwesen sinon setAnwesen ; lectures Klärungen, contrôle, Durchführung, Abschluss ; check-in sous clé."
+    ],
+    [
+     121,
+     330,
+     "Statut par Kasten-jour : abschließen refusé si un absent n'a pas de constat (la Schicht serait payée) ; sous la garde de pruefungGilt, bestätigen/abschließen passent par bestaetigenPruefung (absences via deckung) ; mois clos → motif ; abschließen → boîte qui dit le gel des Ist-Zeiten ; réouverture motivée sous clé ; kontrolleRepository.setzen."
+    ],
+    [
+     331,
+     500,
+     "Klärung vers l'Einsatzleitung (LN-Management), trace Verlauf, rendu des cartes par Schicht (personnes, statut, prévu/réel, contradictions check-in), droit de geste (darf, pas de mois clos, pas d'avenir)."
+    ],
+    [
+     501,
+     751,
+     "Saisie des Ist-Zeiten (HH:MM, durée 0 refusée, > 14 Std. confirmée, correction motivée en mois clos, marque st recalculée par istMarkeNachKorrektur, cloche d'Ist) → setIst (state:ist) ; Präsenz anwesend/abwesend avec motif → state:anwesen + trace ; clé durchfuehrung.abschluss_pruefung (séparateur « . », sans === true) : pruefungGilt."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/differenz.js": {
+   "lignes": 335,
+   "tranches": [
+    [
+     1,
+     150,
+     "Durchführung par différence (§5.1), pur : minutes, spanneMinuten (nuit, base de date), abweichungText ±h:mm, istAbweichung, istMeldung (ancienne/nouvelle plage), forme d'une personne."
+    ],
+    [
+     151,
+     223,
+     "schichtDifferenz : absents, fonctions changées (funktionsSchluessel), heure prévue de la Schicht pour chaque personne sans heure propre (audit G08), remplaçants non planifiés, heure et véhicule de la Schicht, « wie geplant » si rien ne diffère ; comptes."
+    ],
+    [
+     224,
+     335,
+     "widersprueche : les sept contradictions montrées, jamais corrigées (absent avec heures, présent non planifié, fonction sans Schein, véhicule autre, fin avant début, Ausfallschicht avec activité, Erfolgreich sans personne) ; istJeSchicht (seules les Ist-Zeiten confirmées st ok entrent, S119-2)."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/hooks.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "useDurchfuehrung : liste du board depuis la logique pure (arbeitsliste, bilanz, badge, abgesagte), état state:durchfuehrung par requête DURCH_QK, horloge à la minute, tri-état de la semaine (welt) ; actions setzen et alleDurchgefuehrt via durchfuehrungRepository (écriture state:durchfuehrung)."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/kontrolle.js": {
+   "lignes": 243,
+   "tranches": [
+    [
+     1,
+     106,
+     "Contrôle de l'Einsatzleitung (state:elkontrolle) : imports (lib/lohn.js statusWirkung — appel seulement, paie : B), clés, six statuts, hatAbweichung (absent, non fait, remplaçant, heures autres), kontrollStatus (abgeschlossen > bestätigt par rôle > in Klärung > Abweichung > gemeldet > nicht gemeldet)."
+    ],
+    [
+     107,
+     243,
+     "unbesetzteSchichten (jour planifié comptant sans nom abgerechnet/gemeldet), mitAutor (profil affiché, AUD-D07-G2-008), repository : liste (lecture), setzen (statuts bestätigt/abgeschlossen/offen, contexte de correction du mois clos, auteur, trace kontrolle_/korrektur_, invalidation) ; dépôt sériel avec garde torWache(durchfuehrung) ; clé durchfuehrung.wiederoeffnen_mit_grund (séparateur « . » et schalterAn sans === true — écart de forme)."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/krankZurueck.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "H3 (clé durchfuehrung:krank_zurueck_melden, AUS) : un constat « Krank gemeldet » corrigé ou repris sonne la Verwaltung (krank_aus_durchfuehrung_zurueck) pour vérifier la Krankmeldung ouverte automatiquement ; sous krankDfZuruecknehmenAn, le retour à offen suit le seul chemin ba04-8 (1 geste = 1 avis) ; cloche tombée rendue false."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/logic.js": {
+   "lignes": 475,
+   "tranches": [
+    [
+     1,
+     130,
+     "Logique pure de la Durchführung : clés (state:durchfuehrung, dwKey/dsKey par position b:t:p), statuts et libellés, motifs d'Ausfall (motif obligatoire, liste fermée), motif d'absence obligatoire pour la Präsenz, praesenzAktion (gesetzt/korrigiert), wortlaut ; imports statusWirkung de lib/lohn.js (appel seulement, paie : B)."
+    ],
+    [
+     131,
+     300,
+     "Trace Sakra (praesenz_sakra_gemeldet), anwesenVorher, eintragVon/statusVon, istFaellig (fin de Schicht, nuit au lendemain — calculée sur l'horloge LOCALE du poste par setHours, pas explicitement Berlin : constat), istAbgesagt/abgesagteEinsaetze, arbeitsliste (fällige non annulées, tri offen d'abord), bilanz, badge, wirkungVon (nicht durchgeführt = rien payé)."
+    ],
+    [
+     301,
+     475,
+     "offeneAbwesenheiten (absent sans constat : la paie paierait), normierteIstZeit (HH:MM strict), istDauerPruefung (0 Std. refusé, > 14 Std. demande confirmation), AUSFALL_OHNE_NOTE et ausfallNoteDelta (−5 sauf krank/storniert). Pur."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/planTor.js": {
+   "lignes": 74,
+   "tranches": [
+    [
+     1,
+     74,
+     "DURCH-1 (clé durchfuehrung:plan_tor_1121, AUS = aucune lecture) : empreinte de la ligne (jour, heure, Baustelle, Treffpunkt, fonction, maId) jointe au geste ; la porte relit la semaine du magasin (planWocheLesen) et rend la clé du moment, refus « Der Plan wurde geändert » si introuvable ou ambiguë ; version de masse : une ligne ambiguë refuse tout."
+    ]
+   ]
   }
  }
 }
