@@ -127,7 +127,7 @@ export function dossierAusAdresse(adresse) {
  * Tout vient du dossier stocké (R6) et de l'ordre lu par jointure ; ce qui manque est dit « nicht gelesen », rien n'est déduit.
  * @returns {{ versprochen: string, getan: string, belege: string }}
  */
-export function dreiFragen(d) {
+export function dreiFragen(d, messungen = null) {   // G3 (clé v2audit:g3_messung_1218) : `messungen` = les observations du dossier ; null = sans G3, comme avant
   if (!d || typeof d !== "object") return { versprochen: "nicht gelesen", getan: "nicht gelesen", belege: "nicht gelesen" };
   const m = d.mandat && typeof d.mandat === "object" ? d.mandat : {};
   const ziel = String(m.ziel || "").trim();
@@ -135,7 +135,11 @@ export function dreiFragen(d) {
   const versprochen = [ziel ? `Ziel: ${ziel}` : "Ziel: nicht gelesen", o ? `gewählt: ${o.name || o.id}` : ""].filter(Boolean).join(" · ");
   const z = ausfuehrungsZustand(d);
   const wann = d.auftrag ? zeitBerlin(d.auftrag.ausgefuehrt_am) : "";
-  const getan = z.zustand === "erfolgreich" && wann ? `${z.text} am ${wann}` : z.text;
+  let getan = z.zustand === "erfolgreich" && wann ? `${z.text} am ${wann}` : z.text;
+  if (Array.isArray(messungen) && ["erfolgreich", "ohne_wirkung"].includes(z.zustand)) {   // G3 : le résultat mesuré, la dernière observation
+    const m = messungen[messungen.length - 1];
+    getan += m ? ` · gemessen: ${m.ergebnis} (${m.population}, ${m.referenzzeit}; Quelle: ${m.quelle})` : " · Ergebnis nicht gemessen";
+  }
   const q = d.diagnose && typeof d.diagnose.quellen === "object" && d.diagnose.quellen ? d.diagnose.quellen : {};
   const gelesen = Object.keys(q).filter((k) => q[k] === "gelesen").sort();
   const fehlt = Object.keys(q).filter((k) => q[k] !== "gelesen").sort();

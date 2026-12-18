@@ -4052,6 +4052,16 @@
    "fiche": "docs/schalter/v2audit-g6-wohnort-1218.md",
    "migration": "20261218540000_v2_dossier_wohnort.sql",
    "bemerkung": "18.12 (fenêtre DOSSIER, AUDIT §19 G6) : garde lue par 20261218540000_v2_dossier_wohnort.sql (public.v2_dossier_verbotene_schluessel) : une clé de lieu de vie (wohnort, anschrift…) dans un dossier de décision est refusée. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "v2audit:g3_messung_1218",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/v2audit-g3-messung-1218.md",
+   "migration": "20261218540100_v2_dossier_messung.sql",
+   "bemerkung": "18.12 (fenêtre DOSSIER, AUDIT §19 G3) : garde lue par 20261218540100_v2_dossier_messung.sql (public.v2_dossier_messung_an, avec v2_dossier_an) : mesure du résultat d'une décision exécutée (population, période, résultat, source). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
   }
  ]
 }
