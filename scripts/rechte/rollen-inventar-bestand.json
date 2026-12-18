@@ -3,9 +3,9 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 59,
+  "tor": 115,
   "admin_fest": 65,
-  "empfaenger": 73,
+  "empfaenger": 98,
   "kein_recht": 55,
   "standardliste": 33,
   "zuordnung": 36
@@ -3698,6 +3698,951 @@
    "einordnung": "kein_recht",
    "recht": "—",
    "notiz": "13.12.2026 · Z1 fusion (F5b ligne 201, « Was wäre wenn? ») : dans la simulation d'une absence (Vertretung), le profil supposé absent est celui de l'écran s'il est un profil de bureau, sinon celui de l'entrée ou le premier de BUERO_PROFILE — un choix de scénario simulé, ne décide d'aucun accès. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/lib/adminTuer.js#vergleich#r === \"master\"#1",
+   "art": "vergleich",
+   "ort": "src/lib/adminTuer.js:125",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/lib/adminTuer.js#vergleich#r === \"chefin\"#1",
+   "art": "vergleich",
+   "ort": "src/lib/adminTuer.js:125",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/lib/fixProfileSicht1216.js#konstante#REGLER_SICHT = [\"master\", \"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/fixProfileSicht1216.js:21",
+   "rollen": [
+    "master",
+    "chefin"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/lib/fixProfileSicht1216.js#konstante#VORAUS_PERSONAL_SICHT = [\"master\", \"chefin\", \"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/fixProfileSicht1216.js:22",
+   "rollen": [
+    "master",
+    "chefin",
+    "einsatzleiter"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. Recht hors des quatre règles de l'arbitrage : rangé au plus proche (liste de profils de bureau), à confirmer."
+  },
+  {
+   "sig": "src/lib/vernetzung/leserRpc.js#konstante#BUERO_LISTE = [\"master\", \"chefin\", \"teamleiter\", \"einsatzleiter\", \"statistiker\", \"kraftstoff\", \"fuhrpark\", \"verwaltung\", \"lohn\", \"material\", \"lnb\", \"projektmanager\", \"unterkunft\", \"fahrgemeinschaft\", \"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/vernetzung/leserRpc.js:27",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Lohn — nur Ausschluss",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/lib/vernetzung/wirkung/planReprise.js#vergleich#e.drole === \"master\"#1",
+   "art": "vergleich",
+   "ort": "src/lib/vernetzung/wirkung/planReprise.js:230",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/gesten/autonomie.js#konstante#PROFILE = [\"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/gesten/autonomie.js:18",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/gesten/rechte.js#konstante#LEITUNG = [\"master\", \"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/gesten/rechte.js:9",
+   "rollen": [
+    "master",
+    "chefin"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/gesten/selbst.js#konstante#PROFILE = [\"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/gesten/selbst.js:17",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/planspiel.gen.js#konstante#segFarbe = [\"projektmanager\", \"einsatzleiter\", \"einsatzleiter\", \"einsatzleiter\", \"lnb\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/host/planspiel.gen.js:2060",
+   "rollen": [
+    "projektmanager",
+    "einsatzleiter",
+    "lnb"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Fachbezug, kein Recht",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. segFarbe : couleurs des segments par profil (affichage), rangée « Fachbezug, kein Recht »."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/planspiel.gen.js#konstante#ABLAUF_PROFILE = [ \"einsatzleiter\", \"teamleiter\", \"lnb\", \"kraftstoff\", \"unterkunft\", \"fahrgemeinschaft\", \"fuhrpark\", \"material\", \"verwaltung\", \"lohn\", \"projektmanager\", \"qm\", \"statistiker\", \"master\" ]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/host/planspiel.gen.js:7528",
+   "rollen": [
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "kraftstoff",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "fuhrpark",
+    "material",
+    "verwaltung",
+    "lohn",
+    "projektmanager",
+    "qm",
+    "statistiker",
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Lohn — nur Ausschluss",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/planspiel.gen.js#konstante#BED_PROFIL = [\"verwaltung\", \"qm\", \"fuhrpark\", \"fahrgemeinschaft\", \"unterkunft\", \"material\", \"kraftstoff\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/host/planspiel.gen.js:14611",
+   "rollen": [
+    "verwaltung",
+    "qm",
+    "fuhrpark",
+    "fahrgemeinschaft",
+    "unterkunft",
+    "material",
+    "kraftstoff",
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. Recht hors des quatre règles de l'arbitrage : rangé au plus proche (liste de profils de bureau), à confirmer."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/planspiel.gen.js#konstante#PROFILE = [\"chefin\", \"teamleiter\", \"master\", \"einsatzleiter\", \"lohn\", \"verwaltung\", \"lnb\", \"projektmanager\", \"kraftstoff\", \"fuhrpark\", \"material\", \"unterkunft\", \"fahrgemeinschaft\", \"qm\", \"statistiker\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/host/planspiel.gen.js:14721",
+   "rollen": [
+    "chefin",
+    "teamleiter",
+    "master",
+    "einsatzleiter",
+    "lohn",
+    "verwaltung",
+    "lnb",
+    "projektmanager",
+    "kraftstoff",
+    "fuhrpark",
+    "material",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm",
+    "statistiker"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Lohn — nur Ausschluss",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/planspiel.gen.js#konstante#LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/host/planspiel.gen.js:15193",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/schalter.js#konstante#PLANSPIEL_PROFILE = [\"chefin\", \"master\", \"teamleiter\", \"einsatzleiter\", \"unterkunft\", \"fahrgemeinschaft\", \"statistiker\", \"projektmanager\", \"lohn\", \"kraftstoff\", \"fuhrpark\", \"verwaltung\", \"material\", \"lnb\", \"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/host/schalter.js:10",
+   "rollen": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "lohn",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "qm"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Lohn — nur Ausschluss",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/schalter.js#konstante#PLANSPIEL_LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/host/schalter.js:12",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/vues/schalter.js#konstante#VUES_LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/host/vues/schalter.js:9",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/ablaeufe.js#einzelkonstante#LOHN = \"lohn\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/ablaeufe.js:41",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Lohn — nur Ausschluss",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/fiche.js#konstante#LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/fiche.js:216",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/geschichten.js#einzelkonstante#LOHN = \"lohn\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/geschichten.js:131",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Lohn — nur Ausschluss",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/geschichten.js#konstante#BUERO = [\"master\", \"chefin\", \"teamleiter\", \"einsatzleiter\", \"statistiker\", \"kraftstoff\", \"fuhrpark\", \"verwaltung\", \"lohn\", \"material\", \"lnb\", \"projektmanager\", \"unterkunft\", \"fahrgemeinschaft\", \"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/geschichten.js:77",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Lohn — nur Ausschluss",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/laeuft.js#konstante#LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/laeuft.js:161",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/regelkreis.js#konstante#REGELN_PROFILE = [\"master\", \"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/regelkreis.js:49",
+   "rollen": [
+    "master",
+    "chefin"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/signale.js#konstante#BUERO = [\"master\", \"chefin\", \"teamleiter\", \"einsatzleiter\", \"statistiker\", \"kraftstoff\", \"fuhrpark\", \"verwaltung\", \"lohn\", \"material\", \"lnb\", \"projektmanager\", \"unterkunft\", \"fahrgemeinschaft\", \"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/signale.js:45",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Lohn — nur Ausschluss",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/wasWaere.js#konstante#LEITUNG = [\"master\", \"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/wasWaere.js:52",
+   "rollen": [
+    "master",
+    "chefin"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/wasWaere.js#konstante#NUR_GF = [\"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/wasWaere.js:53",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/signale1216/signalPlan.js#konstante#BUERO = [\"chefin\", \"master\", \"teamleiter\", \"einsatzleiter\", \"unterkunft\", \"fahrgemeinschaft\", \"statistiker\", \"projektmanager\", \"lohn\", \"kraftstoff\", \"fuhrpark\", \"verwaltung\", \"material\", \"lnb\", \"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/signale1216/signalPlan.js:40",
+   "rollen": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "lohn",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "qm"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Lohn — nur Ausschluss",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/tagesbericht/schalter.js#vergleich#drole === \"chefin\"#2",
+   "art": "vergleich",
+   "ort": "src/modules/tagesbericht/schalter.js:334",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/dossier/lesen/fuhrpark.js#einzelkonstante#QUELLE = \"fuhrpark\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/v2/dossier/lesen/fuhrpark.js:14",
+   "rollen": [
+    "fuhrpark"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Fachbezug, kein Recht",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/dossier/lesen/unterkunft.js#einzelkonstante#QUELLE = \"unterkunft\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/v2/dossier/lesen/unterkunft.js:15",
+   "rollen": [
+    "unterkunft"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Fachbezug, kein Recht",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/gedaechtnis/lesen/register.js#einzelkonstante#STANDARD_PROFIL = \"einsatzleiter\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/v2/gedaechtnis/lesen/register.js:22",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Fachbezug, kein Recht",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/gedaechtnis/lesen/register.js#einzelkonstante#LOHN = \"lohn\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/v2/gedaechtnis/lesen/register.js:27",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Lohn — nur Ausschluss",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/gedaechtnis/lesen/register.js#konstante#PROFILE = [\"einsatzleiter\", \"chefin\", \"kraftstoff\", \"fuhrpark\", \"verwaltung\", \"statistiker\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/gedaechtnis/lesen/register.js:24",
+   "rollen": [
+    "einsatzleiter",
+    "chefin",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "statistiker"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. Recht hors des quatre règles de l'arbitrage : rangé au plus proche (liste de profils de bureau), à confirmer."
+  },
+  {
+   "sig": "src/modules/v2/propagation/benachrichtigung.js#einzelkonstante#ESKALATION_AN = \"chefin\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/v2/propagation/benachrichtigung.js:28",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Fachbezug, kein Recht",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/propagation/sichtbarkeit.js#konstante#LEITUNG = [\"chefin\", \"einsatzleiter\", \"teamleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/propagation/sichtbarkeit.js:22",
+   "rollen": [
+    "chefin",
+    "einsatzleiter",
+    "teamleiter"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. Recht hors des quatre règles de l'arbitrage : rangé au plus proche (liste de profils de bureau), à confirmer."
+  },
+  {
+   "sig": "src/modules/v2/propagation/sichtbarkeit.js#konstante#GELD_PROFILE = [\"chefin\", \"statistiker\", \"projektmanager\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/propagation/sichtbarkeit.js:23",
+   "rollen": [
+    "chefin",
+    "statistiker",
+    "projektmanager"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. Recht hors des quatre règles de l'arbitrage : rangé au plus proche (liste de profils de bureau), à confirmer."
+  },
+  {
+   "sig": "src/modules/v2/ressourcen/material.js#einzelkonstante#DOMAENE_MATERIAL = \"material\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/v2/ressourcen/material.js:22",
+   "rollen": [
+    "material"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Fachbezug, kein Recht",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/szenario/profile.js#konstante#OHNE_BEREICH = [\"lohn\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/szenario/profile.js:23",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Lohn — nur Ausschluss",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/verwaltung/autopilot/sicherheit.js#konstante#SICHERHEIT_EMPFAENGER = [\"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/verwaltung/autopilot/sicherheit.js:14",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/verwaltung/kontoOhneAkte1214.js#konstante#KONTO_OHNE_AKTE_PROFILE = [\"master\", \"chefin\", \"verwaltung\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/verwaltung/kontoOhneAkte1214.js:32",
+   "rollen": [
+    "master",
+    "chefin",
+    "verwaltung"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. Recht hors des quatre règles de l'arbitrage : rangé au plus proche (liste de profils de bureau), à confirmer."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/leitstand/reglerMessung.js#konstante#REGLER_MESSUNG_ROLLEN = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/zwillingRegler/leitstand/reglerMessung.js:21",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/lib/vernetzung/leserRpc.js#verwendung#BUERO_LISTE.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/lib/vernetzung/leserRpc.js:45",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/gesten/rechte.js#verwendung#LEITUNG.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/gesten/rechte.js:19",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/PlanspielTor.jsx#verwendung#PLANSPIEL_LEITUNG.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/PlanspielTor.jsx:46",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/PlanspielTor.jsx#verwendung#PLANSPIEL_PROFILE.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/PlanspielTor.jsx:168",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/appDaten.jsx#verwendung#PLANSPIEL_LEITUNG.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/appDaten.jsx:38",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/einstellen/steuerung.js#verwendung#LEITUNG.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/einstellen/steuerung.js:121",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/einstellen/steuerung.js#verwendung#LEITUNG.includes(profil)#2",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/einstellen/steuerung.js:144",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/planspiel.gen.js#verwendung#LEITUNG.includes(rolle)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/planspiel.gen.js:15194",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/pupitre/pupitreDaten.js#verwendung#PLANSPIEL_LEITUNG.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/pupitre/pupitreDaten.js:41",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/quellen.js#verwendung#PLANSPIEL_LEITUNG.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/quellen.js:36",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. zu prüfen (Namensregel 18.12) : la Chefin veut que tout le bureau voie les noms ; PLANSPIEL les change."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/quellen.js#verwendung#PLANSPIEL_LEITUNG.includes(profil)#2",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/quellen.js:39",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. zu prüfen (Namensregel 18.12) : la Chefin veut que tout le bureau voie les noms ; PLANSPIEL les change."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/quellen.js#verwendung#PLANSPIEL_LEITUNG.includes(profil)#3",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/quellen.js:68",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. zu prüfen (Namensregel 18.12) : la Chefin veut que tout le bureau voie les noms ; PLANSPIEL les change."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/quellenLeser.js#verwendung#PLANSPIEL_LEITUNG.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/quellenLeser.js:180",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. zu prüfen (Namensregel 18.12) : la Chefin veut que tout le bureau voie les noms ; PLANSPIEL les change."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/vues/filter.js#verwendung#VUES_LEITUNG.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/vues/filter.js:55",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/fiche.js#verwendung#LEITUNG.includes(viewer)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/fiche.js:238",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/geschichten.js#verwendung#BUERO.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/geschichten.js:151",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/geschichten.js#verwendung#BUERO.includes(p)#2",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/geschichten.js:468",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/geschichten.js#verwendung#BUERO.indexOf(x[0])#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/geschichten.js:526",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/geschichten.js#verwendung#BUERO.indexOf(y[0])#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/geschichten.js:526",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/laeuft.js#verwendung#LEITUNG.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/laeuft.js:175",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/regelkreis.js#verwendung#REGELN_PROFILE.includes(txt(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/regelkreis.js:96",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/signale.js#verwendung#BUERO.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/signale.js:117",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/signale.js#verwendung#BUERO.includes(x)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/signale.js:342",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/signale.js#verwendung#BUERO.indexOf(x)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/signale.js:344",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/signale.js#verwendung#BUERO.indexOf(y)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/signale.js:344",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/signale1216/signalPlan.js#verwendung#BUERO.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/signale1216/signalPlan.js:391",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/signale1216/signalPlan.js#verwendung#BUERO.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/signale1216/signalPlan.js:399",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/gedaechtnis/lektion.js#verwendung#PROFILE.includes(txt(verantwortlich)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/gedaechtnis/lektion.js:26",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/gedaechtnis/lesen/register.js#verwendung#PROFILE.includes(m[1])#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/gedaechtnis/lesen/register.js:38",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/gedaechtnis/lesen/register.js#verwendung#PROFILE.includes(v)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/gedaechtnis/lesen/register.js:39",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/propagation/sichtbarkeit.js#verwendung#GELD_PROFILE.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/propagation/sichtbarkeit.js:49",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/propagation/sichtbarkeit.js#verwendung#LEITUNG.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/propagation/sichtbarkeit.js:80",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/szenario/profile.js#verwendung#OHNE_BEREICH.has(txt(quelle.bereich)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/szenario/profile.js:46",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Lohn — nur Ausschluss",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/verwaltung/autopilot/SicherheitsAlarm.jsx#verwendung#SICHERHEIT_EMPFAENGER.includes(String(drole || \"\")#1",
+   "art": "verwendung",
+   "ort": "src/modules/verwaltung/autopilot/SicherheitsAlarm.jsx:24",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/freigabe1216.js#verwendung#BUERO_PROFILE.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/freigabe1216.js:50",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/freigabe1216.js#verwendung#BUERO_PROFILE.includes(p)#2",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/freigabe1216.js:60",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/leitstand/laden.js#verwendung#KONTO_OHNE_AKTE_PROFILE.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/leitstand/laden.js:138",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/leitstand/reglerMessung.js#verwendung#REGLER_MESSUNG_ROLLEN.includes(drole)#1",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/leitstand/reglerMessung.js:28",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "sql:funktion:autopilot_terrain_1214_ist_gf#and p_uid = any (coalesce(public.zwilling_verteil_konten('chefin'), '{}'::uuid[]))); end#1",
+   "art": "sql",
+   "ort": "sql:funktion:autopilot_terrain_1214_ist_gf(p_uid uuid):4",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "sql:funktion:fix_unterkunft_1217_gesperrt#and rp.rolle::text not in ('statistiker', 'ln_manager'));#1",
+   "art": "sql",
+   "ort": "sql:funktion:fix_unterkunft_1217_gesperrt():11",
+   "rollen": [
+    "statistiker",
+    "ln_manager"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. Recht hors des quatre règles de l'arbitrage : rangé au plus proche (liste de profils de bureau), à confirmer."
   }
  ],
  "nachtraege": [
@@ -3886,6 +4831,12 @@
    "basis": "z1/zwilling-fusion-1213 @ 4ae32e55bd",
    "stellen": 1,
    "grund": "Z1 fusion : F5b ligne 201 (wasWaereJeAnsicht.js, BUERO_PROFILE.includes(drole)) — profil supposé absent dans la simulation « Was wäre wenn? », ne décide d'aucun accès ; kein_recht 54 → 55 ; rien d'élargi"
+  },
+  {
+   "am": "2026-12-18",
+   "basis": "reprise/pose-1217-k @ 84201a787f",
+   "stellen": 81,
+   "grund": "C24 · arbitrage de la coordination (18.12) : 81 stellen des lots 1214–1218 (planspiel1215, v2, signale1216, zwillingRegler, C25 leserRpc…) rangées avec la catégorie de rollen-inventar.mjs (tor 56, empfaenger 25) ; Anzeige-Tor im Client, Server-Recht maßgeblich ; tor 59 → 115, empfaenger 73 → 98 ; aucun code changé, rien d'élargi"
   }
  ]
 }

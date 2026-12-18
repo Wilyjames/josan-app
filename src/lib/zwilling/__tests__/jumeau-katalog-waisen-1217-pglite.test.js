@@ -15,7 +15,7 @@ import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen } from "../../../__tests__/m2-s-droits/_welt.js";
-import { zeilen } from "../../../../scripts/adapt-jumeau-1216/katalog-sql.mjs";
+import { zeilen, zeilenGepostet } from "../../../../scripts/adapt-jumeau-1216/katalog-sql.mjs"; import { DELTAS_1218 } from "../../../../scripts/adapt-jumeau-1216/deltas-1218.mjs";   // ROUGES 1218
 import { prodZustand, waisen, PLAN, ERSATZ } from "../../../../scripts/adapt-jumeau-1216/katalog-waisen-sql.mjs";
 
 const DATEI = "20261217201400_jumeau_katalog_waisen.sql";
@@ -37,14 +37,16 @@ const rest = async () => ({
   folgen: await q("select von, nach, schritt, signal from public.vernetzung_folgen order by 1, 2"),
 });
 const PROD = sortiert([...prodZustand().values()]);
-const CODE = sortiert(zeilen());
+const CODE = sortiert(zeilen());   // le code d'aujourd'hui : une base neuve (deltas compris) le porte
+// ROUGES 1218 : 201400 a été écrite sur le code DE SON TEMPS = le code + les lignes qu'un delta a retirées depuis
+const CODE_POSE = sortiert(zeilenGepostet());
 // C8 K4 (17.12) : en prod (201000 figée), les 6 pas « Tagesbericht schreiben » portent encore « mitarbeiter » jusqu'à 201600 ;
 // une base neuve passe par 201600 et porte le code exactement
 const VOR_K4 = (r) => (r.ablauf_id === "d2_tagesbericht_tagesbericht_schreiben" && r.nr >= 1 && r.nr <= 6 ? { ...r, profil: "mitarbeiter", auch: [] } : r);
-const CODE_PROD = CODE.map(VOR_K4);
+const CODE_PROD = CODE_POSE.map(VOR_K4);
 
 beforeAll(async () => {
-  W = await weltAufbauen({ ohne: [DATEI] });
+  W = await weltAufbauen({ ohne: [DATEI, ...DELTAS_1218.map((d) => `${d.migration}.sql`)] });   // ROUGES 1218 : 201400 jugée seule, sans les deltas posés après
   await W.exec("delete from public.jumeau_katalog_1216");   // banc seulement (PGlite) : la table remplacée par l'état prod reconstruit
   await W.exec(`insert into public.jumeau_katalog_1216 (ablauf_id, ablauf_name, nr, titel, profil, auch, frist_werktage) values ${PROD.map(ZEILE).join(",\n")}`);
   await W.exec(PLAN_ALT);   // les 12 anciens renvois du plan, comme en prod

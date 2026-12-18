@@ -4035,6 +4035,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "concept:v2_ueberwachung_1218",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/concept-v2-ueberwachung-1218.md",
+   "migration": "20261218200000_v2_ueberwachung.sql",
+   "bemerkung": "18.12 (V2-TERRAIN, R8) : garde lue par 20261218200000_v2_ueberwachung.sql (public.v2_ueberwachung_an) : fermeture datée des faits Zwilling, pouls de surveillance. Entrée ajoutée à l'état du dépôt par la coordination (null = clé absente = AUS ; lu en prod le 18.12 20:33Z par la sonde EINSTELLUNG : absente)."
+  },
+  {
+   "quelle": "read_from",
    "cle": "concept:v2_zwilling_echt_1218",
    "prod": null,
    "staging": null,

@@ -74,8 +74,8 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
           </div>
           <div className="v2e-reihe">
             {onGehZu ? <button type="button" className="v2e-knopf" data-haupt="" data-geste="v2-schichten-pruefen" onClick={() => onGehZu({ view: "unbest", anker: null })}>{tt("Schichten prüfen")}</button> : null}
-            <button type="button" className="v2e-knopf" aria-pressed={liste69 === "alle"} data-geste="v2l-offen" disabled={!offen.gelesen} onClick={() => setListe69(liste69 === "alle" ? null : "alle")}>{tt("Offene Schichten")}</button>
-            <button type="button" className="v2e-knopf" aria-pressed={liste69 === "ueberfaellig"} data-geste="v2l-ueberfaellig" disabled={!offen.gelesen} onClick={() => setListe69(liste69 === "ueberfaellig" ? null : "ueberfaellig")}>{tt("Überfällige")}{offen.gelesen ? ` · ${offen.ueberfaellig}` : ""}</button>
+            <button type="button" className="v2e-knopf" aria-pressed={liste69 === "alle"} data-geste="v2l-offen" disabled={!offen.gelesen} title={offen.gelesen ? undefined : tt("Offene Schichten noch nicht gelesen")} onClick={() => setListe69(liste69 === "alle" ? null : "alle")}>{tt("Offene Schichten")}</button>
+            <button type="button" className="v2e-knopf" aria-pressed={liste69 === "ueberfaellig"} data-geste="v2l-ueberfaellig" disabled={!offen.gelesen} title={offen.gelesen ? undefined : tt("Offene Schichten noch nicht gelesen")} onClick={() => setListe69(liste69 === "ueberfaellig" ? null : "ueberfaellig")}>{tt("Überfällige")}{offen.gelesen ? ` · ${offen.ueberfaellig}` : ""}</button>
           </div>
         </div>
         {zeig69 ? (zeig69.length ? <ul className="v2l-offen" data-v2l-liste69={liste69}>{zeig69.map((s) => (

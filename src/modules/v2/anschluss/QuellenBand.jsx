@@ -79,7 +79,7 @@ function QuellenZeit({ q, stand, L }) {
       {z.wochen ? <p className="v2e-leise" data-v2-nachbarwochen="">{tt(z.wochen.text)}</p> : null}
       {z.gueltigkeit ? <p className="v2e-leise" data-v2-gueltigkeit="">{tt(z.gueltigkeit)}</p> : null}
       <p className="v2e-leise">
-        <button type="button" className="v2e-knopf" data-v2-neu-lesen="" disabled={liest} onClick={neuLesen}>{tt(liest ? "Wird gelesen …" : "Neu lesen")}</button>
+        <button type="button" className="v2e-knopf" data-v2-neu-lesen="" disabled={liest} title={liest ? tt("Die Quellen werden gerade gelesen.") : undefined} onClick={neuLesen}>{tt(liest ? "Wird gelesen …" : "Neu lesen")}</button>
         {" "}{tt("Fuhrpark, Material, Unterkünfte, Verwaltung und Katalog werden neu gelesen; den Wochenplan liest die App beim Öffnen der Woche.")}
         {versuch != null ? ` · ${tt("letzter Versuch")} ${uhrText(Math.floor(versuch / 60000))}` : ""}
       </p>

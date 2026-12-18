@@ -151,7 +151,7 @@ function Inhalt({ porten, nurLesen }) {
         {meldung ? (
           <div data-v2s-meldung="" {...(meldung.fehler ? { "data-fehler": "" } : {})} role={meldung.fehler ? "alert" : "status"}>
             <span>{tt(meldung.text)}</span>
-            {meldung.rueck && m.darf ? <button type="button" className="v2e-knopf" data-klein="" data-geste="v2s-rueckgaengig" disabled={laeuft != null} onClick={() => rueckgaengig(meldung.rueck)}>{tt("Rückgängig")}</button> : null}
+            {meldung.rueck && m.darf ? <button type="button" className="v2e-knopf" data-klein="" data-geste="v2s-rueckgaengig" disabled={laeuft != null} title={laeuft != null ? tt("Läuft gerade") : undefined} onClick={() => rueckgaengig(meldung.rueck)}>{tt("Rückgängig")}</button> : null}
           </div>
         ) : null}
 
