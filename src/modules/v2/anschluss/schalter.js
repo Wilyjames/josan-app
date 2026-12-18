@@ -22,3 +22,9 @@ export function datenWahl({ fiktiv, echt, an = v2EchteDatenAn } = {}) {
     return { daten: kopie(), echt: false, grund: `Echte Daten nicht gelesen: ${String((e && e.message) || e)}` };
   }
 }
+
+// LOT 5 (concept 12.3 et 15.3) — deux clés de plus, livrées AUS.
+export const V2_SIGNALE = "concept:v2_signale_1218";
+export const V2_ASSISTENT = "concept:v2_assistent_1218";
+export const v2SignaleAn = () => { try { return schalterAn(V2_SIGNALE) === true; } catch { return false; } };
+export const v2AssistentAn = () => { try { return schalterAn(V2_ASSISTENT) === true; } catch { return false; } };
