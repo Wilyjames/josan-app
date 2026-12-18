@@ -88,7 +88,7 @@ Référence : docs/v2-1216/COUVERTURE.md (chaque section du concept → un propr
 - Encore AUS : hotfix:signal_trous_1217 (K7), planspiel:pupitre_1217 (P1), vernetzung:wirkung_lohn_1217, perf:vendor_export_1216.
 - Staging : aligné sur la prod pour alt_weg ; vérifier l'alignement complet des clés avant la pose k (copie du jsonb read_from de prod).
 
-### 00.7 CE QUE TU FAIS, DANS L'ORDRE (vendredi 18.12 à partir de 14:00 — pas avant, ordre de la Chefin)
+### 00.7 CE QUE TU FAIS, DANS L'ORDRE (points 1 et 2 FAITS le 18.12 à 14:03 — voir 00.9)
 
 0. Avant 14:00 : rien sauf urgence de la Chefin (capture « hotfix » = prioritaire, même avant 14:00).
 1. **Préparer** (avant de lancer les fenêtres) : `git fetch` ; relire etat/<X>.md sur chaque branche (§00.5) ; worktree du plan ; outils copiés dans ton scratchpad ; SUPABASE_ACCESS_TOKEN présent (ne jamais l'imprimer).
@@ -102,6 +102,18 @@ Référence : docs/v2-1216/COUVERTURE.md (chaque section du concept → un propr
 5. **Fin de la V2** = toutes les lignes de COUVERTURE.md cochées avec test + écrans §10 en prod et allumés ; ensuite pilote ch. 17 (lecture parallèle, aucun acte automatique nouveau).
 6. **Toutes les 10 min** pendant le travail : etat/COORD.md + ce fichier (python3 outils/refresh-reprise.py), commit + push ; fenêtre muette > 15 min → get_session/list_events puis relance.
 7. **Décisions encore ouvertes pour la Chefin** (§7, à lui poser UNE fois, brièvement, ou trancher selon sa règle « tranche ») : Lexoffice / autopilot:geld_1214 ; purge des notifications ; dédoublonnage file:* ; ArbZG strict (d1 reste « gesperrt » tant que planung:arbzg_streng est verrouillée) ; Treffpunkt ; Notation (3 pas à 1, Art. 22 DSGVO) ; les 3 défauts de paie ; remplacement de dokument:nachfuehren_auf_kommando.
+
+### 00.9 FENÊTRES RELANCÉES le 18.12.2026 à 14:03 (même compte que la coordination, modèle Opus, tags plan-1217)
+
+| Fenêtre | Session | Branche de départ | Mission |
+|---|---|---|---|
+| B | session_016ocQJZoDkm3LW5tC9Qteu2 | reprise/ablaeufe-katalog-1217 | LOT 53 (delta 202200 auto-max), puis C5 (reprise/c8-c5-machbarkeit-1217) |
+| V2 | session_016ocQJcMCAdqwkvxNXAmM1S | reprise/c8-k7-trous-1217 | finir K7 ; puis ÉCRANS V2 (§10) sur reprise/v2-ecrans-1217 depuis sw-assets-1217 : tranche 17.2 d'abord |
+| C | session_016ocQJXmhffccMSMvcKJwi6 | reprise/c24-garde-f-1217 | C24 suite complète depuis 0 ; puis C26 vérification de couverture V2 (docs/plan-1217/C26-couverture-v2.md) |
+| P | session_016ocQJbcY8Busuxhj93vzqZ | reprise/p1-pupitre-1217 | finir P1 (purge v1 hôte, banc), puis P2, P3 |
+
+Elles rendent compte à la coordination session_016ocQJatBBaZirdExaWcnyL par send_message (« <X> LOT n PRÊT <branche> <sha> »). Si la coordination change de session : leur écrire le nouvel id. Les anciennes sessions 01XpNVG… sont mortes.
+Prochaine étape coordination : pose k dès K7 + P1 (+ LOT 52/53) prêts, avec sw-assets-1217 (§00.7 point 3).
 
 ### 00.8 Façon de faire attendue par la Chefin (à respecter sans qu'elle le redise)
 
