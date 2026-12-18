@@ -81,7 +81,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
         {zeig69 ? (zeig69.length ? <ul className="v2l-offen" data-v2l-liste69={liste69}>{zeig69.map((s) => (
           <li key={s.id}><span>{s.iso} · {tt("Baustelle")} {s.baustelle}</span><span>{s.stunden}{s.ueberfaellig ? <> · <b>{tt("überfällig")}</b></> : null}</span></li>))}</ul>
           : <p className="v2l-leer" data-v2l-liste69={liste69}>{tt(liste69 === "ueberfaellig" ? "Keine überfällige Antwort." : "Keine offene Schicht.")}</p>) : null}
-        {!offen.gelesen ? <p className="v2e-leise">{tt("Einzelne Schichten nicht gelesen · Stornos stehen in « Schichten prüfen »")}</p> : null}
+        {!offen.gelesen ? <p className="v2e-leise">{tt("Einzelne Schichten nicht gelesen · Stornos stehen in „Schichten prüfen“")}</p> : null}
       </div>
 
       <div className="v2l-raster">
