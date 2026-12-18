@@ -144,6 +144,78 @@
    "horizontal": false,
    "fokusSichtbar": true,
    "fehler": []
+  },
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/profil-chefin-hell-390.png",
+   "d": "profilChefin",
+   "breite": 390,
+   "thema": "hell",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
+  },
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/profil-chefin-dunkel-390.png",
+   "d": "profilChefin",
+   "breite": 390,
+   "thema": "dunkel",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
+  },
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/profil-chefin-hell-1280.png",
+   "d": "profilChefin",
+   "breite": 1280,
+   "thema": "hell",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
+  },
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/profil-chefin-dunkel-1280.png",
+   "d": "profilChefin",
+   "breite": 1280,
+   "thema": "dunkel",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
+  },
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/profil-einsatzleiter-hell-390.png",
+   "d": "profilEinsatzleiter",
+   "breite": 390,
+   "thema": "hell",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
+  },
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/profil-einsatzleiter-dunkel-390.png",
+   "d": "profilEinsatzleiter",
+   "breite": 390,
+   "thema": "dunkel",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
+  },
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/profil-einsatzleiter-hell-1280.png",
+   "d": "profilEinsatzleiter",
+   "breite": 1280,
+   "thema": "hell",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
+  },
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/profil-einsatzleiter-dunkel-1280.png",
+   "d": "profilEinsatzleiter",
+   "breite": 1280,
+   "thema": "dunkel",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
   }
  ]
 }

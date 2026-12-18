@@ -65,7 +65,7 @@ export function wochenplanGitter(innen) {
 }
 
 /** Titres allemands des domaines pour le fil d'Ariane (LOT 11b : « Stadt › Baustelle › BS Nord », jamais un nom brut). */
-export const DOMAENE_TITEL = Object.freeze({ baustelle: "Baustelle", mitarbeiter: "Mitarbeiter", wochenplan: "Wochenplan" });
+export const DOMAENE_TITEL = Object.freeze({ baustelle: "Baustelle", mitarbeiter: "Mitarbeiter", wochenplan: "Wochenplan", profil: "Profile" });
 /**
  * Fil d'Ariane par défaut quand l'hôte n'en passe pas : Stadt › <Domaine> › <élément>. L'hôte garde la main (prop pfad).
  * L'élément : le titre de l'intérieur (Baustelle), la personne seule (Mitarbeiter), la KW (Wochenplan).
@@ -78,6 +78,7 @@ export function pfadVon(domaene, innen) {
   if (domaene === "baustelle" && I.uebersicht) return [pfad[0], { titel: "Baustellen", ziel: "innen:baustelle" }, { titel: kwText(I.kw) }];
   if (domaene === "baustelle") el = I.titel && I.titel !== d ? I.titel : null;
   if (domaene === "mitarbeiter") el = Array.isArray(I.objekte) && I.objekte.length === 1 ? I.objekte[0].anzeige || null : I.kw ? kwText(I.kw) : null;
+  if (domaene === "profil") el = I.titel && I.titel !== d ? I.titel : null;
   if (domaene === "wochenplan") el = I.stand && typeof I.stand === "object" && I.stand.kw ? kwText(I.stand.kw) : null;
   if (el) pfad.push({ titel: el });
   else pfad[1] = { titel: d };
@@ -118,6 +119,11 @@ a.p3a-schicht:hover{border-color:var(--p3a-akzent)}
 .p3a-zust[data-z=storniert],.p3a-zust[data-z=gesperrt],.p3a-zust[data-z=leer]{color:var(--p3a-aus);background:var(--p3a-aus-grund)}
 .p3a-gitter{width:100%;border-collapse:collapse;font-size:.875rem}
 .p3a-gitter th,.p3a-gitter td{border:1px solid var(--p3a-linie);padding:.35rem;vertical-align:top;text-align:left}
+.p3a-teil{border:1px solid var(--p3a-linie);border-radius:.5rem;background:var(--p3a-flaeche);margin:0 0 .75rem;padding:.25rem .75rem}
+.p3a-teil>summary{cursor:pointer;font-weight:600;padding:.6rem 0;min-height:2.75rem;display:flex;gap:.5rem;align-items:center;justify-content:space-between}
+.p3a-teilinhalt{padding:0 0 .6rem}
+.p3a-abl{margin:0;padding-left:1.1rem}
+.p3a-abl>li{margin:0 0 .45rem}
 .p3a-namen{list-style:none;margin:.2rem 0 0;padding:0}
 .p3a-gitter th[data-heute=ja]{color:var(--p3a-akzent)}
 .p3a-gitter th{background:var(--p3a-flaeche)}

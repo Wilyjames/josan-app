@@ -8,6 +8,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 const { default: BaustelleAnsicht, BaustelleFrise } = await import("../baustelle.jsx");
 const { default: MitarbeiterAnsicht } = await import("../mitarbeiter.jsx");
 const { default: WochenplanAnsicht } = await import("../wochenplan.jsx");
+const { default: ProfilAnsicht } = await import("../profil.jsx");
 const { bank, PIEGES, QUELLEN_MITARBEITER, HEUTE } = await import("./bankdaten.js");
 const { lesenInnenMitarbeiter } = await import("../../mitarbeiter.js");
 const { SPEZIAL_CSS, wochenplanGitter } = await import("../_spezial.js");
@@ -19,7 +20,7 @@ const sichtbar = (h) => h.replace(/<[^>]+>/g, " ");
 describe("vues spéciales — règles UI", () => {
   it("pas de <select>, pas de px sauf 1px, focus visible, jetons de stil.js", () => {
     const dir = path.resolve(__dirname, "..");
-    for (const f of ["baustelle.jsx", "mitarbeiter.jsx", "wochenplan.jsx", "_spezial.js"]) {
+    for (const f of ["baustelle.jsx", "mitarbeiter.jsx", "wochenplan.jsx", "profil.jsx", "_spezial.js"]) {
       const src = fs.readFileSync(path.join(dir, f), "utf8");
       expect(src, f).not.toMatch(/<select/i);
       expect([...src.matchAll(/(\d*\.?\d+)px/g)].map((m) => m[1]).filter((n) => n !== "1"), f).toEqual([]);
@@ -98,5 +99,36 @@ describe("LOT 11b : fil d'Ariane allemand, aperçu sans ziel", () => {
     expect(h).not.toContain('data-teil="baustelle-frise"');
     expect(h).toContain("BS Nord – Gleis 4");
     expect(sichtbar(h)).not.toMatch(/Anna|Bert|Cem/);
+  });
+});
+
+describe("Profil (ordre de COORD : vue spéciale, les Abläufe et l'Austausch ne se perdent plus)", () => {
+  it("Meine Abläufe / Beteiligt / Laufend · Kommend · Erledigt / Austausch / Schirme ; tous les Abläufe présents", () => {
+    const I = B.profilEinsatzleiter;
+    const h = html(<ProfilAnsicht innen={I} />);
+    for (const t of ["Meine Abläufe", "Beteiligt", "Laufend · Kommend · Erledigt", "Austausch", "Schirme", "Woche anlegen", "Frist 17.12."]) expect(h, t).toContain(t);
+    const n = (re) => (h.match(re) || []).length;
+    const eigen = I.ablaeufe.eigen.filter((a) => !a.lohn).length, bet = I.ablaeufe.beteiligt.filter((a) => !a.lohn).length;
+    expect(n(/<li><strong>/g)).toBe(eigen + bet);                       // aucun Ablauf perdu (repliés au-delà de 24, mais rendus)
+    expect(n(/<tr><th scope="row">/g)).toBe(I.objekte.austausch.length);   // les échanges
+    expect(h).not.toContain("Ablauf 0");
+  });
+  it("paie : objekte.lohn jamais affiché, aucun Ablauf de paie nommé ; aucun montant", () => {
+    const I = B.profilChefin;
+    expect(typeof I.objekte.lohn === "string" || I.objekte.lohn === null).toBe(true);   // le lecteur : un texte fixe ou null, jamais un montant
+    expect(String(I.objekte.lohn || "")).not.toMatch(/\d|€/);
+    const lohnI = { ...I, objekte: { ...I.objekte, lohn: "GEHEIM-LOHN" } };
+    const h = sichtbar(html(<ProfilAnsicht innen={lohnI} />));
+    expect(h).not.toContain("GEHEIM-LOHN");
+    expect(h).not.toContain("Lohn Monat");
+    expect(h).not.toContain("Lohn prüfen");
+    expect(h).not.toMatch(/\d[\d.,]*\s?€|€\s?\d/);   // aucun montant (les libellés du catalogue « € abrechnen » sont du code, pas des faits)
+  });
+  it("sans dossiers : « nicht gelesen », jamais 0 ; refus transmis tel quel", async () => {
+    const { PROFIL_INNEN } = await import("../../profil/index.js");
+    const h = html(<ProfilAnsicht innen={PROFIL_INNEN.einsatzleiter({}, { profil: "chefin", heute: "2026-12-16" })} />);
+    expect(h).toContain("nicht gelesen · nicht gelesen · nicht gelesen");
+    const v = html(<ProfilAnsicht innen={{ verweigert: true, text: "nein" }} />);
+    expect(v).not.toContain('data-teil="profil"');
   });
 });

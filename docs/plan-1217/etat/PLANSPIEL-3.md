@@ -1,4 +1,4 @@
-# PLANSPIEL-3 — état (20:40 UTC, 18.12.2026)
+# PLANSPIEL-3 — état (21:07 UTC, 18.12.2026)
 - Branche reprise/planspiel3-profile-1218 (depuis pose-1217-k ; fusionne reprise/planspiel2-innen-1218 @ 8b2c4df3fe pour _innen.js).
 - LOT 1 180fba0e6e : intérieur des 16 profils (lesen/innen/profil/**, kw.js).
 - LOT 2 887cfbde8f : intérieur Mitarbeiter (lesen/innen/mitarbeiter.js).
@@ -16,4 +16,10 @@
 - schichtenAusWeeks 71e40a9940 : lesen/innen/_schichten.js (weeks de l'app → schichten à plat) pour le branchement de PLANSPIEL.
 - LOT 11 4d46e9a94b : vues spéciales lesen/innen/ansicht/{baustelle,mitarbeiter,wochenplan}.jsx + _spezial.js sur InnenAnsicht.jsx de PLANSPIEL-2 (fusion efce0c871d, jetons --pi-* de stil.js) ; banc ansicht-spezial.test.jsx ; 12 captures Chromium 390/1280 clair/sombre dans docs/planspiel-1215/jumeau-1218/captures/innen/ (scripts/planspiel-1218/ansicht-captures.mjs, messungen-p3.json : 0 hôte, pas de défilement horizontal, focus visible). Table unique regénérée : 1 412, 85 kein Inneres (KEIN/MANQUE de PLANSPIEL-2).
 - Bancs innen/** (21) + ansicht (1) + gardes H4 (6) verts UTC + Berlin (58/58) ; build factice 142 assets, 0 hôte.
-- Bloqué : non. Attente de l'ordre de COORD.
+- LOT 11b (reprise/planspiel3-profile-1218 da628988a7 → b17142eb37) : Abläufe/Gesten de la Baustelle, aperçu sans ziel, fil d'Ariane allemand, table d'affichage de PLANSPIEL-2, bs.A/B/C sans ziel inventé.
+- Branche reprise/planspiel3-e8-1218 (depuis b17142eb37) :
+  · vue spéciale Profil 6426bcee53 (Meine Abläufe, Beteiligt, Laufend · Kommend · Erledigt, Austausch, Schirme, Schwerpunkt ; lohn jamais affiché) ;
+  · E8 (1) inventaire de la maquette 8ed8c6d3a9 (scripts/planspiel-1218/maquette-inventar.py → docs/plan-1217/PLANSPIEL-MAQUETTE-INVENTAR.md, 325 endroits, 320 chez PLANSPIEL) ;
+  · E8 (2) lesen/fiche.js sous planspiel:ohne_maquette_1218 9c0b1f07cb (option ohneMaquette passée par l'hôte ; AUS identique à l'octet) ;
+  · étapes traduites de PLANSPIEL-2 fusionnées, 24 captures refaites 7c5ad4ed24.
+- Bloqué : non. Partie host/** de E8 : attente de PLANSPIEL (pose lui-même ou accord écrit).

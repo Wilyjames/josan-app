@@ -20,10 +20,10 @@ const bankPlugin = {
   load(id) {
     if (id !== "\0" + EINSTIEG) return null;
     return `import React from "react"; import { createRoot } from "react-dom/client";
-import BaustelleAnsicht from "${A}/baustelle.jsx"; import MitarbeiterAnsicht from "${A}/mitarbeiter.jsx"; import WochenplanAnsicht from "${A}/wochenplan.jsx";
+import BaustelleAnsicht from "${A}/baustelle.jsx"; import MitarbeiterAnsicht from "${A}/mitarbeiter.jsx"; import WochenplanAnsicht from "${A}/wochenplan.jsx"; import ProfilAnsicht from "${A}/profil.jsx";
 import { bank } from "${A}/__tests__/bankdaten.js"; import { JETONS } from "${A}/stil.js";
 const p = new URLSearchParams(location.search); const d = p.get("d"), thema = p.get("thema");
-const V = { baustelle: BaustelleAnsicht, baustellen: BaustelleAnsicht, mitarbeiter: MitarbeiterAnsicht, wochenplan: WochenplanAnsicht }[d];
+const V = { profilChefin: ProfilAnsicht, profilEinsatzleiter: ProfilAnsicht, baustelle: BaustelleAnsicht, baustellen: BaustelleAnsicht, mitarbeiter: MitarbeiterAnsicht, wochenplan: WochenplanAnsicht }[d];
 document.documentElement.style.colorScheme = thema === "dunkel" ? "dark" : "light";
 document.body.style.background = thema === "dunkel" ? JETONS.dunkel.grund : JETONS.hell.grund; document.body.style.margin = "0";
 createRoot(document.getElementById("w")).render(React.createElement("main", { style: { padding: "0", maxWidth: "90rem", margin: "0 auto" } },
@@ -44,8 +44,9 @@ const basis = "http://127.0.0.1:" + server.httpServer.address().port;
 const browser = await chromium.launch();
 fs.mkdirSync(OUT, { recursive: true });
 const fremd = [], befunde = [];
+const DATEI = { profilChefin: "profil-chefin", profilEinsatzleiter: "profil-einsatzleiter" };
 const HOEHE = { 390: 844, 1280: 900 };
-for (const d of ["baustelle", "baustellen", "mitarbeiter", "wochenplan"]) for (const breite of [390, 1280]) for (const thema of ["hell", "dunkel"]) {
+for (const d of (process.env.NUR ? process.env.NUR.split(",") : ["baustelle", "baustellen", "mitarbeiter", "wochenplan", "profilChefin", "profilEinsatzleiter"])) for (const breite of [390, 1280]) for (const thema of ["hell", "dunkel"]) {
   const ctx = await browser.newContext({ viewport: { width: breite, height: HOEHE[breite] }, colorScheme: thema === "dunkel" ? "dark" : "light", timezoneId: "Europe/Berlin", locale: "de-DE", reducedMotion: "reduce", deviceScaleFactor: 1 });
   const page = await ctx.newPage();
   const fehler = [];
@@ -57,7 +58,7 @@ for (const d of ["baustelle", "baustellen", "mitarbeiter", "wochenplan"]) for (c
   const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
   await page.keyboard.press("Tab");
   const fokus = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const s = getComputedStyle(e); return s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0; });
-  const datei = path.join(OUT, `${d}-${thema}-${breite}.png`);
+  const datei = path.join(OUT, `${DATEI[d] || d}-${thema}-${breite}.png`);
   await page.screenshot({ path: datei, fullPage: true });
   befunde.push({ datei: path.relative(WURZEL, datei), d, breite, thema, horizontal: m.sw > m.cw, fokusSichtbar: fokus, fehler });
   await ctx.close();
