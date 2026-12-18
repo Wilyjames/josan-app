@@ -4,7 +4,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { fileURLToPath } from "node:url";
-import { dirname, resolve, join } from "node:path";
+import { dirname, resolve, join, relative } from "node:path";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import * as Z from "../index.js";
 import * as kern from "../../kern/index.js";
@@ -288,11 +288,17 @@ describe("pureté, paie, AUS", () => {
       expect(r.dateien.filter((d) => /lohn|AbwesenheitenView/i.test(d)), f).toEqual([]);
     }
   });
-  it("AUS = l'app identique : aucun fichier hors src/modules/v2 n'importe v2", () => {
+  it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2 (liste fermée)", () => {
+    // 18.12 (coordination) : la garde lisait le TEXTE « modules/v2/ » partout, bancs compris → rouge sur un banc qui
+    // lit une feuille V2 (design.klassen) et muette sur les imports relatifs. Elle suit maintenant les VRAIES instructions
+    // import / from / import() résolues vers src/modules/v2, hors __tests__, et n'admet que les hôtes nommés ci-dessous :
+    // chacun monte la V2 derrière sa clé (AUS = l'élément d'hier, banc « clé AUS = rien rendu » de chaque écran).
+    const HOTES = ["src/lib/assistent/wissen/stellen.js", "src/modules/ma-design/MaHeute.jsx", "src/modules/planspiel1215/host/PlanspielTor.jsx", "src/modules/signale1216/anbindung.js", "src/modules/tagesbericht/components/MeinZwilling.jsx", "src/modules/zwillingRegler/etape7/ReglerSeite.jsx", "src/modules/zwillingRegler/f5bAppHosts.js", "src/modules/zwillingRegler/leitstand/Leitstand.jsx"];
     const treffer = [];
-    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (p.startsWith(V2)) continue; if (statSync(p).isDirectory()) { if (f !== "node_modules") lauf(p); } else if (/\.(jsx?|mjs)$/.test(f) && /modules\/v2\//.test(readFileSync(p, "utf8"))) treffer.push(p); } };
+    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (p.startsWith(V2)) continue; if (statSync(p).isDirectory()) { if (f !== "node_modules" && f !== "__tests__") lauf(p); } else if (/\.(jsx?|mjs)$/.test(f)) { const ziele = [...readFileSync(p, "utf8").matchAll(/(?:from\s*|import\s*\(\s*|import\s+)["']([^"']+)["']/g)].map((m) => m[1]); if (ziele.some((z) => (z.startsWith(".") ? resolve(dirname(p), z) : z).replace(/\\/g, "/").includes("/src/modules/v2/") || /(^|\/)modules\/v2\//.test(z))) treffer.push(relative(WURZEL, p).replace(/\\/g, "/")); } } };
     lauf(SRC);
-    expect(treffer).toEqual([]);
+    expect(treffer.filter((t) => !HOTES.includes(t))).toEqual([]);
+    expect(treffer.length).toBeGreaterThan(0);
     expect(Z.ZEIT_SCHLUESSEL).toBe("concept:v2_zeit_1216");
   });
   it("§20 / ADAPTATION : chaque référence fichier:ligne citée existe et a au moins cette ligne", () => {
