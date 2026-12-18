@@ -4,6 +4,7 @@ import { mkdtempSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { FAUX_URL, FAUX_KEY } from "../../../../scripts/lib/banc-ohne-prod.mjs";
+import { einSkript } from "../../mod-gemeinsam-1111/_chromium.js";   // LOT 3c : un seul morceau
 
 const WURZEL = process.cwd().split("\\").join("/");
 export const PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR42mP8z8DwnwEJMDKgAQBxNgL+m0x7GQAAAABJRU5ErkJggg==";
@@ -47,12 +48,12 @@ export async function buendelnMitStubs(quelle) {
   const hooks = path.join(WURZEL, "src/modules/material/hooks.js").split("\\").join("/");
   const files = path.join(WURZEL, "src/lib/files.js").split("\\").join("/");
   try {
-    const b = await rolldown({
+    return await einSkript((zusatz) => rolldown({   // LOT 3c : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"',
         ...Object.fromEntries(["URL", "URL_PRODUKTION", "URL_STAGING"].map((k) => ["import.meta.env.VITE_SUPABASE_" + k, JSON.stringify(FAUX_URL)])),   // adresse morte du garde banc-ohne-prod
         ...Object.fromEntries(["KEY", "ANON_KEY", "KEY_PRODUKTION", "KEY_STAGING"].map((k) => ["import.meta.env.VITE_SUPABASE_" + k, JSON.stringify(FAUX_KEY)])) } },
-      plugins: [{ name: "a2-ma-stubs", resolveId(src) { return /\?(url|raw|worker)$/.test(src) ? "\0leer:" + src : null; }, load(id) {
+      plugins: [...zusatz, { name: "a2-ma-stubs", resolveId(src) { return /\?(url|raw|worker)$/.test(src) ? "\0leer:" + src : null; }, load(id) {
         if (id.startsWith("\0leer:")) return { code: "export default ''", moduleType: "js" };
         const n = id.split("\\").join("/").split("?")[0];
         if (/\.css$/.test(n)) return { code: "export default ''", moduleType: "js" };
@@ -64,9 +65,7 @@ export async function buendelnMitStubs(quelle) {
         return null;
       } }],
       logLevel: "silent",
-    });
-    const { output } = await b.generate({ format: "iife", codeSplitting: false });
-    return output[0].code;
+    }));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 

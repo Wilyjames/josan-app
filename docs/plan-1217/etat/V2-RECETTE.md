@@ -23,7 +23,10 @@ Mis à jour : 18.12.2026 ~16:40 UTC (17:40 Berlin) — horloge de la machine
 - Remède (aucun code d'app touché) : _chromium.js `buendeln` — sonde esm ; s'il reste des morceaux, réassemblage où seuls les import() littéraux visant CES modules deviennent statiques (même remède que _dynStatisch.js, cibles calculées). Assemblage impossible → script qui lève l'erreur dans la page (window.__buendelFehler) + stderr : chaque test échoue, jamais skipped.
 - Banc src/__tests__/mod-gemeinsam-1111/buendeln-1218.test.js (3, dont contre-épreuve) : UTC 3/3, Berlin 3/3. terrain-1218-chromium 4/4 et ecrans-echt-1218-chromium 4/4 (UTC), plus skipped.
 - recette-lauf.sh lit aussi « Test Files » ; recette-bericht : suite tombée = échec au chargement ; registre --tests tolère le nouveau format.
-- En cours : rejeu des 88 bancs qui assemblent une scène (UTC puis Berlin).
+- `einSkript(bauen)` + `dynStatischFuer(ziele)` exportés par _chromium.js ; 4 harnais locaux déjà rouges sur pose-k pour la même cause (« 3/4/8/6 skipped ») passent désormais : a2-ma-06-07-material-browser 3/3, buerotage-r9 4/4, tag-absage-r9 8/8, diag-1119-fuhrpark-pdf 6/6 (UTC + Berlin).
+- Rejeu des 88 bancs qui assemblent une scène (UTC puis Berlin) : seuls rouges = ces 4 (avant correctif, UTC) et terrain-recette-1218 (le mien : LOT 4e a mis le Wochenplan réel derrière les droits) → banc mis à jour (profil + droit ansicht.plan) + contre-épreuve sans droit : 6/6 UTC + Berlin.
+- buendeln-1218 3/3 UTC + Berlin ; terrain-1218-chromium 4/4 et ecrans-echt-1218-chromium 4/4 (plus skipped) ; ecrans-172-1217-chromium, mobil-a/p1-alt-safari-chromium verts.
+- Générés inchangés ; build factice 142 assets, 0 hôte.
 
 ## PASSÉ (suite) — LOT 3 livré : reprise/v2-recette2-1218 @ fb8bfc0a927a (fusionné dans pose-k 77a4fd9070) ; coordination : porten.js corrigé (533fe87f9c, inclus), maEcht.js chez V2-TERRAIN, chiffres_lage_1215 = an en prod.
 

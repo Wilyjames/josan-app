@@ -26,6 +26,8 @@ import { createElement as h, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
+import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
+import { setRechteZeilen } from "src/lib/rechteSpeicher.js";
 import { TerrainMaKarte } from "src/modules/v2/ansicht/terrain/V2TerrainMa.jsx";
 import { maSicht } from "src/modules/v2/ansicht/terrain/maModell.js";
 import { useOnline } from "src/modules/v2/ansicht/terrain/netz.js";
@@ -70,7 +72,13 @@ const W52 = (() => { const w = JSON.parse(JSON.stringify(echtWoche())); w.tag = 
 const basis = echtStand();
 const verf = Object.fromEntries(Object.entries(basis.verf).map(([id, t]) => [id, { ...t, "2026-12-21": "ja", "2026-12-22": "ja", "2026-12-23": "ja", "2026-12-24": "ja" }]));
 const stand = (week) => ({ ...basis, verf, weeks: [W51, W52], week });
-window.__plan = () => { _appStandLeeren(); appStandMelden(stand(W51)); mount(h(V2WochenplanBand)); };
+// LOT 4e (pose k) : le Wochenplan réel passe par le filtre de droits — profil courant et table des droits posés ici
+const RECHTE = [{ rolle: "einsatzleiter", permission: "ansicht.plan" }];
+window.__plan = (mitRecht = true) => {
+  akteurLeserSetzen(() => ({ name: "", rolle: "einsatzleiter", drole: "einsatzleiter" }));
+  setRechteZeilen(mitRecht ? RECHTE : [{ rolle: "einsatzleiter", permission: "ansicht.antr" }]);
+  _appStandLeeren(); appStandMelden(stand(W51)); mount(h(V2WochenplanBand));
+};
 window.__woche = (n) => appStandMelden(stand(n === 52 ? W52 : W51));
 window.__hinUndHer = () => { appStandMelden(stand(W51)); appStandMelden(stand(W52)); appStandMelden(stand(W51)); appStandMelden(stand(W52)); };
 `;
@@ -260,6 +268,21 @@ describe("Terrain · bancs de recette (clés AN)", () => {
     for (const e of unter52) expect(e.offen.filter((d) => /^(1[4-9]|20)\.12\.$/.test(d)), "date de KW51 sous KW52").toEqual([]);
     expect(await page.locator(B).innerText()).not.toMatch(/Dieselbe Kennung/);
     expect(page.anfragen).toEqual([]);
+    expect(page.fehler).toEqual([]);
+    await page.ctx.close();
+  }, 60000);
+
+  it("R28 · contre-épreuve : sans droit « plan », le Wochenplan réel refuse — aucune ligne, aucune semaine à réétiqueter", async (ctx) => {
+    if (!c.browser) return ctx.skip(c.grund);
+    const page = await seite({ breite: 390 });
+    await page.evaluate(() => window.__plan(false));
+    const B = '[data-anker="v2.wochenplan.band"]';
+    await page.locator(`${B} [data-v2-verweigert]`).first().waitFor();
+    expect(await page.locator(`${B} [data-engagement]`).count()).toBe(0);
+    await page.evaluate(() => window.__woche(52));
+    await page.waitForTimeout(100);
+    expect(await page.locator(`${B} [data-engagement]`).count()).toBe(0);
+    expect(await page.locator(B).innerText()).not.toMatch(/\b(1[4-9]|2[0-7])\.12\./);
     expect(page.fehler).toEqual([]);
     await page.ctx.close();
   }, 60000);
