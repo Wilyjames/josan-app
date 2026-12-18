@@ -6,7 +6,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { v2DossierAn } from "./schalter.js";
+import { v2SichtbarFuerIch, V2_ECRAN_DOSSIER } from "./schalter.js";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */
 import { dossier172, SZENARIEN } from "./tranche172.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { useDossierWarum } from "./warum/DossierWarum.jsx";   /* V2-MZ Lot C : « Warum? » du dossier (concept:v2_warum_1218 ; AUS : rien) */ import { datenWahl } from "../anschluss/schalter.js"; import { EchtDossier } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
 
@@ -47,7 +47,7 @@ export function V2Dossier({ zu = null, start = "normal" }) {
   const [szenario, setSzenario] = useState(start);
   const [mitY, setMitY] = useState(false);
   const d = useMemo(() => dossier172({ szenario, mitY }), [szenario, mitY]); const W = useDossierWarum(arguments[0], { d, szenario, mitY });   // V2-MZ Lot C (AUS : { panel: null })
-  if (!v2DossierAn()) return null; const echt = datenWahl({ fiktiv: () => null, echt: () => <EchtDossier zu={zu} /> }).daten; if (echt) return echt;
+  if (!v2SichtbarFuerIch(V2_ECRAN_DOSSIER)) return null; const echt = datenWahl({ fiktiv: () => null, echt: () => <EchtDossier zu={zu} /> }).daten; if (echt) return echt;
   return (
     <section className="v2e" aria-label={tt("Zwei Baustellen, ein Mitarbeiter")} data-anker="v2.dossier.172" data-kopie="">
       <V2Stil />

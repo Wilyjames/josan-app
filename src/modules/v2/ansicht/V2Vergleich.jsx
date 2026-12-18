@@ -8,7 +8,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { v2VergleichAn } from "./schalter.js";
+import { v2SichtbarFuerIch, V2_ECRAN_VERGLEICH } from "./schalter.js";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */
 import { vergleichRechnen, auswahlUmschalten } from "./vergleich.js"; import { mitStrategie } from "./inverse/StrategieGF.jsx"; import { mitChoix } from "./choix/Choix.jsx";   /* C2-INVERSE (8.5) puis C2-ECRAN-CHOIX (7.5 + 8.2, concept:v2_ecran_choix_1219) : AUS = le même élément ; aucune ligne ajoutée */
 import { PLAENE } from "./kriseWelt.js"; import { mitBerichtZeile } from "./berichtZeile.jsx";   /* C2-AUDIT-RESTE : concept 2.4 (concept:v2_audit_reste_1219 ; AUS : les mêmes lignes) */
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtVergleich } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
@@ -63,6 +63,6 @@ function Inhalt() {
 }
 
 export function V2Vergleich() {
-  if (!v2VergleichAn()) return null;
+  if (!v2SichtbarFuerIch(V2_ECRAN_VERGLEICH)) return null;
   return mitChoix(mitStrategie(datenWahl({ fiktiv: () => <Inhalt />, echt: () => <EchtVergleich /> }).daten));   /* C2-INVERSE : concept 8.5, concept:v2_inverse_1219 (AUS ou autre profil : le même élément) */
 }

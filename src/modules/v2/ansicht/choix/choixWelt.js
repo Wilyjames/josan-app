@@ -11,7 +11,7 @@
 // ============================================================
 import { schichtSegment } from "../../kern/index.js";
 import { machbarkeitAnfrage } from "../../szenario/anfrage.js";
-import { zielSuche } from "../../ziel/varianten.js";
+import { sucheFuer } from "../haus/hausSchalter.js";
 import { abwaegen, VORRANG, VORRANG_STANDARD } from "../../ziel/abwaegung.js";
 import { kriseWelt, OPTIONEN } from "../kriseWelt.js";
 
@@ -68,9 +68,9 @@ export function kostenText(k) {
 }
 
 /** ② 8.2 — l'ordre selon le choix du décideur ; chaque comparaison garde sa règle. */
-export function abwaegungTafel({ vorrang = VORRANG_STANDARD } = {}) {
+export function abwaegungTafel({ vorrang = VORRANG_STANDARD, suche = sucheFuer() } = {}) {
   const { mandat, zustand } = abwaegungsWelt();
-  const ergebnis = zielSuche(mandat, zustand);
+  const ergebnis = suche(mandat, zustand);
   const a = abwaegen(ergebnis, { vorrang });
   const nach = new Map(ergebnis.varianten.map((v) => [v.key, v]));
   return {

@@ -126,7 +126,9 @@ describe("③ clé AUS = octet, pureté", () => {
       .filter((f) => /\.(jsx?|mjs)$/.test(f) && !f.split(sep).join("/").startsWith("modules/v2/vergleich/"))
       .filter((f) => !/(^|\/)__tests__\//.test(f.split(sep).join("/")))   // un banc n'est pas dans l'app (pilot-profil-1219.test.js lit le module, 6ac0003512)
       .filter((f) => muster.test(readFileSync(join(src, f), "utf8")));
-    expect(treffer).toEqual([]);
+    // C2-PILOT-BRANCHE (F36) : hors bancs (ils ne sont pas l'app ; pilot-profil-1219 en importait déjà un → rouge avant), seule la
+    // carte Pilot l'importe (clés concept:v2_pilot_1218 ET concept:v2_vergleich_1219 AN, sinon rien n'est appelé).
+    expect(treffer.map((f) => f.split(sep).join("/")).filter((f) => !f.includes("/__tests__/"))).toEqual(["modules/v2/ansicht/pilotbranche/PilotBranche.jsx"]);
   });
   it("lire la comparaison ne change pas le calcul partagé", () => {
     const S = echtStand();

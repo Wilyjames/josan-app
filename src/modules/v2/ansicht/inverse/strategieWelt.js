@@ -10,6 +10,7 @@
 // ============================================================
 import { berlinMinuten, plusTage, schichtSegment } from "../../kern/index.js";
 import { strategieVergleich } from "../../ziel/strategie.js";
+import { sucheFuer } from "../haus/hausSchalter.js";
 
 export const HORIZONTE = Object.freeze([30, 90]);
 export const START_TAG = 21, DAUER_TAGE = 28;
@@ -56,9 +57,9 @@ export function optionFuer(o, heute) {
 }
 
 /** Le tableau de l'écran : moteur 8.5 sur la Übungswelt. */
-export function strategieTafel({ heute, horizontTage = 30, optionen = STANDARD_OPTIONEN } = {}) {
+export function strategieTafel({ heute, horizontTage = 30, optionen = STANDARD_OPTIONEN, suche = sucheFuer() } = {}) {
   const { mandat, zustand } = uebungsWelt(heute);
-  return strategieVergleich({ mandat, zustand, heute, horizontTage, optionen: optionen.map((o) => optionFuer(o, heute)) });
+  return strategieVergleich({ mandat, zustand, heute, horizontTage, optionen: optionen.map((o) => optionFuer(o, heute)), suche });
 }
 
 /** « AAAA-MM-JJ » → « JJ.MM.AAAA ». */

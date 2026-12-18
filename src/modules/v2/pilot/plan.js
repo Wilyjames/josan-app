@@ -68,6 +68,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_equipe_1219", phase: "referenz", sieht: MOTOR, was: "Motor Team-Nachweis" },
   { key: "concept:v2_faisable_1219", phase: "referenz", sieht: MOTOR, was: "Motor Machbarkeit" },
   { key: "concept:v2_l0_1216", phase: "referenz", sieht: MOTOR, was: "Motor L0" },
+  { key: "concept:v2_maxalter_1219", phase: "referenz", sieht: MOTOR, was: "Gültigkeitsdauer der Quellen (maxAlter)" },   // C2-MONTAGES-C2 (F33)
   { key: "concept:v2_messen_1219", phase: "referenz", sieht: MOTOR, was: "Motor Nutzen-Kennzahlen" },
   { key: "concept:v2_modell_ebenen_1219", phase: "referenz", sieht: MOTOR, was: "Motor Modell-Ebenen" },
   { key: "concept:v2_niveau4_1219", phase: "referenz", sieht: MOTOR, was: "Motor Stufe 4" },
@@ -83,6 +84,8 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_vergleich_1219", phase: "referenz", sieht: MOTOR, was: "Motor Vergleich V1 ↔ V2" },
   { key: "concept:v2_versprechen_1219", phase: "referenz", sieht: MOTOR, was: "Motor Versprechen" },
   { key: "concept:v2_verstehen_1219", phase: "referenz", sieht: MOTOR, was: "Motor Verstehen" },
+  { key: "concept:v2_pilot_1218", phase: "referenz", sieht: LEITUNG, was: "Pilot: Korrekturen Audit 17.3/17.4 (im Pilot-Bildschirm)" },
+  { key: "concept:v2_population_1219", phase: "referenz", sieht: MOTOR, was: "Aktivierung je Population (Hauptschlüssel ; Population = Bildschirm)" },
   // Vergleich — fiktive Krise und Vergleich, nur Zwilling-Steuerung
   { key: "concept:v2_ecran_krise_1217", phase: "vergleich", sieht: LEITUNG, was: "Krise A · B · C" },
   { key: "concept:v2_ecran_vergleich_1217", phase: "vergleich", sieht: LEITUNG, was: "Vergleich P0 · P1 · P2" },
@@ -92,6 +95,8 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_audit_reste_1219", phase: "vergleich", sieht: LEITUNG, was: "Zeile „Neu berechnet“ im Vergleich" },
   { key: "concept:v2_ecran_choix_1219", phase: "vergleich", sieht: LEITUNG, was: "Wahl im Vergleich" },
   { key: "concept:v2_ziel_rahmen_1219", phase: "vergleich", sieht: LEITUNG, was: "Ziel-Rahmen mit Beträgen" },
+  { key: "concept:v2_ecran_steuerung_1218", phase: "vergleich", sieht: LEITUNG, was: "Zwilling-Steuerung: vier Wege" },
+  { key: "concept:v2_inverse_reel_1219", phase: "vergleich", sieht: LEITUNG, was: "Ziel suchen und Strategie mit dem echten Plan (angespannteste Nacht als Vorschlag)" },
   // Pilot auf Lesen — echte Daten, nur lesen, nur Leitung
   { key: "concept:v2_echte_daten_1217", phase: "pilot", sieht: LEITUNG, was: "Echte Daten lesen (in den Leitungs-Bildschirmen)" },
   { key: "concept:v2_ecran_dossier_1217", phase: "pilot", sieht: LEITUNG, was: "Dossier aus der Lage" },
@@ -123,6 +128,16 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_wahrheit06_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Wahrheit der Kennzahlen in der Tafel" },
   { key: "concept:v2_zeit_audit13_1219", phase: "vorbereitung", sieht: PLAN, was: "Zeitschnitt, Quellenstand, Prognosefehler" },
   { key: "concept:v2_zugang_1219", phase: "vorbereitung", sieht: PLAN, was: "Fingerziele 2.75rem auf allen V2-Bildschirmen" },
+  { key: "concept:v2_audit_10_4_1219", phase: "vorbereitung", sieht: PLAN, was: "Mein Zwilling: Heute zuerst (Audit 10.4)" },
+  { key: "concept:v2_audit_zwilling_1218", phase: "vorbereitung", sieht: PLAN, was: "Korrekturen Audit 09/10 (Digitaler Zwilling)" },
+  { key: "concept:v2_ecran_modi_1218", phase: "vorbereitung", sieht: PLAN, was: "Digitaler Zwilling in vier Modi" },
+  { key: "concept:v2_ecran_szenarien_1218", phase: "vorbereitung", sieht: PLAN, was: "Szenarien: eine Frage, ein Eingang" },
+  { key: "concept:v2_fristen_fragil_1219", phase: "vorbereitung", sieht: PLAN, was: "Fristen und Fragilität in der Krise" },
+  { key: "concept:v2_ziel_haus_1219", phase: "vorbereitung", sieht: PLAN, was: "Ziel suchen mit den Regeln des Hauses" },
+  { key: "concept:v2_zwilling_echt_1218", phase: "vorbereitung", sieht: PLAN, was: "Büro und Strategie 30/90 auf echten Daten" },
+  { key: "concept:v2_zwilling_graphe_1219", phase: "vorbereitung", sieht: PLAN, was: "Karte und Abhängigkeiten als Graph" },
+  { key: "concept:v2_zwilling_reel_1219", phase: "vorbereitung", sieht: PLAN, was: "Unternehmen und Karte auf dem echten Plan" },
+  { key: "concept:v2_zwilling_suite_1218", phase: "vorbereitung", sieht: PLAN, was: "Szenarien und Steuerung auf den vier Modi" },
   // Erweiterung — Selbstständigkeit je Bereich, mit Stopp und Überwachung
   { key: "concept:v2_ecran_selbst_1217", phase: "erweiterung", sieht: GF, was: "Selbstständigkeit je Bereich" },
   { key: "concept:v2_selbst_faelle_1217", phase: "erweiterung", sieht: GF, was: "Fälle je Bereich, Stopp" },
