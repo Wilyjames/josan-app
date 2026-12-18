@@ -5,7 +5,8 @@
 -- CLÉ planspiel:pupitre_stopp_1217 (read_from, AUS par défaut). Clé AUS : la table peut exister, rien n'est lu,
 -- vernetzung_stufe rend exactement ce qu'elle rendait (le corps d'avant, renommé, est appelé tel quel) ; setters 55000.
 --  ① public.zwilling_bereich_stopp (domaene PK, gesetzt_von, gesetzt_am, grund) — un Stopp posé = une ligne ;
---  ② vernetzung_stufe : le corps d'avant (20261217120300) RENOMMÉ vernetzung_stufe_basis (rien n'y change) ; la nouvelle
+--  ② vernetzung_stufe : le corps EN PLACE au moment de la pose (en prod : celui de 20261217202300_vernetzung_paie, posée
+--     avant) RENOMMÉ vernetzung_stufe_basis (rien n'y change) ; la nouvelle
 --     vernetzung_stufe, au premier appel (p_tiefe = 0), clé AN et Bereich stoppé → { stufe 0, quelle « stopp », wirksam 0 } ;
 --     sinon elle rend vernetzung_stufe_basis(…). Le Bereich : p_domaene, sinon zwilling_ablauf_domaene de l'Ablauf.
 --     Tout appel passe par là (exécuteurs V5/V6, suites V7, trous V8, autopilot_darf et zwilling_autonomie_darf sous V2) :
