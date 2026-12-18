@@ -1,0 +1,58 @@
+// ============================================================
+//  V2 · ÉCRANS · couche de la ville du Planspiel (plan 1217, fenêtre V2) : clé AUS rien ; AN la couche allumée par défaut,
+//  mêmes ids que Lage / Wochenplan / Krise, entrées « Was wäre, wenn? » selon leurs clés ; montage sans ligne de plus ;
+//  la ville générée intouchée. Données INVENTÉES.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { describe, it, expect, afterEach } from "vitest";
+import { createElement as h } from "react";
+import { renderToStaticMarkup as r } from "react-dom/server";
+import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+import { V2_ECRAN_STADT, V2_ECRAN_DOSSIER, V2_ECRAN_KRISE } from "../../schalter.js";
+import { V2StadtSchicht } from "../V2StadtSchicht.jsx";
+import { referenzVerdikte } from "../../tranche172.js";
+import { kriseBild } from "../../krise.js";
+
+const WURZEL = path.resolve(__dirname, "../../../../../..");
+const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
+const basisP1 = (p) => execFileSync("git", ["show", `020c7d086e:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });   // la tête de reprise/p1-pupitre-1217 fusionnée
+afterEach(() => schalterLeserSetzen(null));
+
+describe("la couche de la ville", () => {
+  it.each([[undefined], ["aus"], ["AN"], ["true"], [""], ["ein"]])("clé %s : rien", (v) => {
+    schalterLeserSetzen(() => (v === undefined ? {} : { [V2_ECRAN_STADT]: v }));
+    expect(r(h(V2StadtSchicht))).toBe("");
+  });
+  it("AN : allumée par défaut, A et B (mêmes ids que la Lage) et le lit de C (même id que la Krise), Kopie", () => {
+    schalterLeserSetzen(() => ({ [V2_ECRAN_STADT]: "an" }));
+    const html = r(h(V2StadtSchicht));
+    expect(html).toContain('aria-pressed="true" data-geste="v2-stadt-schicht"');
+    expect(html).toContain("Verdikte auf den Baustellen: an");
+    for (const v of [...referenzVerdikte(), kriseBild().bett]) expect(html).toContain(`data-verdikt-id="${v.id}"`);
+    expect(html).toContain("Kopie · nichts wird gespeichert");
+    expect(html).not.toContain("Was wäre, wenn?");   // sans les clés Dossier / Krise : pas d'entrée
+  });
+  it("les entrées « Was wäre, wenn? » suivent les clés du Dossier et de la Krise", () => {
+    schalterLeserSetzen(() => ({ [V2_ECRAN_STADT]: "an", [V2_ECRAN_DOSSIER]: "an", [V2_ECRAN_KRISE]: "an" }));
+    const html = r(h(V2StadtSchicht));
+    expect(html).toContain("Zwei Baustellen, ein Mitarbeiter");
+    expect(html).toContain("Krise A · B · C");
+  });
+  it("montage : PlanspielTor.jsx (base P1 020c7d086e) sans ligne de plus, deux lignes existantes complétées seulement ; planspiel.gen.js identique", () => {
+    const p = "src/modules/planspiel1215/host/PlanspielTor.jsx";
+    const jetzt = lies(p).split("\n"), vorher = basisP1(p).split("\n");
+    expect(jetzt.length).toBe(vorher.length);
+    const anders = jetzt.map((z, i) => [z, vorher[i]]).filter(([z, v]) => z !== v);
+    expect(anders).toHaveLength(2);
+    for (const [z, v] of anders) expect(z.startsWith(v), z).toBe(true);   // complétée : la ligne d'hier, intacte, en tête
+    expect(anders.map(([z]) => z).join("\n")).toMatch(/stadt\/stadtHost\.jsx[\s\S]*<V2StadtTor \/>/);
+    const g = "src/modules/planspiel1215/host/planspiel.gen.js";
+    expect(lies(g) === basisP1(g)).toBe(true);
+  });
+  it("la fiche dit son Rückweg, l'index la porte", () => {
+    expect(lies("docs/schalter/concept-v2-ecran-stadt-1217.md")).toMatch(/Rückweg/);
+    expect(JSON.parse(lies("src/modules/zwillingRegler/leitstand/fichenIndex.json")).keys[V2_ECRAN_STADT]).toBe(true);
+  });
+});

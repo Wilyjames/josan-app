@@ -7,6 +7,7 @@
 export const V2E_CSS = `
 .v2e{display:flex;flex-direction:column;gap:.75rem;min-width:0;color:var(--tinte);box-sizing:border-box;container-type:inline-size;container-name:v2e}
 .v2e *,.v2e *::before,.v2e *::after{box-sizing:border-box}
+.ps1215-tor .v2e{--linie-weich:var(--linie)}
 .v2e p{margin:0}
 .v2e h2,.v2e h3{margin:0;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--tinte)}
 .v2e h2{font-size:var(--fs-xl)}
