@@ -1,6 +1,6 @@
 # État V2-RECETTE (session_016ocQJarDNJwT9T71E5Qs6N)
 
-Mis à jour : 18.12.2026 ~15:20 UTC
+Mis à jour : 18.12.2026 ~15:40 UTC
 
 ## PASSÉ
 - LOT 1 livré : reprise/v2-recette-1217 @ c959ef5c1a6f (68 cas verts UTC + Berlin ; R36 ziel corrigé ; R25 gedaechtnis/wirtschaft.js). Fusionné par la coordination dans reprise/pose-1217-k.
@@ -9,8 +9,12 @@ Mis à jour : 18.12.2026 ~15:20 UTC
 - Pièges notés : color-mix rend oklab() en style calculé (lecteur canvas obligatoire, sinon faux contraste 3,13) ; l'app coupe le débordement du document (contrôle élément par élément) ; l'app ouvre IndexedDB josan-dateien au chargement (src/lib/files.js, lecture de la file hors ligne) → noté à part, seules put/add/delete/clear comptent.
 - Vergleich/Krise : monde du ch. 09 (autres engagements), leurs pastilles n'ont pas d'id (data-verdikt-id="") : pas le même objet que la tranche 17.2 ; étape 5 prouvée sur Lage/Wochenplan/Dossier (le comparateur de la tranche = tableau einzeln/zusammen du Dossier).
 
+- R34 étendu à la Selbstständigkeit (porte de banc, « setzen » noté comme écriture) : r34-ecrans-chromium 14/14 UTC.
+- R33 écrit : src/modules/v2/recette/__tests__/r33-recette-pglite.test.js — base entière (weltAufbauen), read_from simulé : ① exercice V2 + domaines AN (alarme verw part, tic komm tourne) ② V2 coupé au milieu : aucune migration ni fonction ne lit concept:v2_*, parcours d'hier identique ③ clés de domaine absentes / AUS / maîtresse seule / maîtresse AUS / valeurs illisibles / read_from supprimé : 55000 et { an: false }, rien écrit ④ GF relit faits (zwilling_fakten_lesen), cloches (glocke_meldungen), trace automatisch. 4/4 UTC.
+- katalog : R33 → r33-recette-pglite, R34 → ansicht + r34-ecrans-chromium ; beweise VORBEHALT R33/R34 mis à jour ; générateur : §17.2 avec les tests écrans. Commit d7009ff599.
+
 ## PRÉSENT
-- R33 : clés de domaine en environnement de recette (pglite + read_from simulé) — faisabilité.
+- Série complète lauf2 (54 fichiers V2 + hf1) UTC puis Berlin, sur d7009ff599.
 
 ## FUTUR
-- beweise/katalog (R34 → écrans), série complète UTC + Berlin, RECETTE.md régénéré, build, « V2-RECETTE LOT 2 PRÊT ».
+- Contrôle, RECETTE.md régénéré, build, push, « V2-RECETTE LOT 2 PRÊT ».
