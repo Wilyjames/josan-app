@@ -1,0 +1,152 @@
+diff --git a/docs/schalter/concept-v2-maxalter-1219.md b/docs/schalter/concept-v2-maxalter-1219.md
+new file mode 100644
+index 0000000000..16f0244e82
+--- /dev/null
++++ b/docs/schalter/concept-v2-maxalter-1219.md
+@@ -0,0 +1,24 @@
++# concept:v2_maxalter_1219 — V2 · Gültigkeitsdauer der Quellen (maxAlter, concept 13.3 ; compte 2, F6 + C2-BESOINS)
++
++**Clé** : `read_from["concept:v2_maxalter_1219"] = "an"` — livrée AUS (absente).
++Lue par `src/modules/v2/anschluss/maxAlter.js` (`v2MaxAlterAn`, `maxAlterFuer`) ; passée à `quellenZeit` par
++`src/modules/v2/anschluss/QuellenBand.jsx` (ligne existante complétée, sous `concept:v2_quellen_zeit_1218`).
++
++**Profil** : Büro mit Planrecht (wer den Quellen-Streifen der V2 sieht: Geschäftsführung, Administrator, Disposition) — nur lesend; Mitarbeiter-Konten sehen den Streifen nicht.
++
++**Empfehlung: an** — après la pose de la table (branche reprise/c2-maxalter-1219) et l'accord des propriétaires des sources.
++
++**Rückweg** : clé absente ou ≠ "an" → `maxAlterFuer()` rend `{}`, exactement l'argument d'avant : aucune source « veraltet »,
++le texte « Gültigkeitsdauer der Quellen nicht festgelegt » reste (banc `src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js`).
++Aucune migration, aucune écriture.
++
++## Valeurs par défaut posées (source : docs/v2-1216/quellen/MAXALTER.md, table générée maxalter.gen.json)
++| Palier | maxAlter | Source |
++|---|---|---|
++| Handeln (Zwilling-Katalog) | 30 Min. | `zwillingRegler/conceptReste/frische.js:22` |
++| Betrieb (Wochenplan, Abwesenheiten, Verfügbarkeit, Zuordnungen, Unterkünfte, Bewegungen, Vertretungsplan) | 24 Std. | `zwillingRegler/stundenKette.js:115` |
++| Stamm (Stammdaten, Qualifikationen, Dokumente, Schulungen, Fahrzeuge, Führerscheine, Material) | 7 Tage | `v2/zeit/zeitachse.js:29` |
++
++Signal : `quelle_veraltet` (patch 09, même clé) → le profil propriétaire de la source, digest.
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs** — aucune source de paie ni de projet dans le registre ; rien n'est allumé ici.
+diff --git a/src/modules/v2/anschluss/QuellenBand.jsx b/src/modules/v2/anschluss/QuellenBand.jsx
+index 2e04854af1..53e01ba237 100644
+--- a/src/modules/v2/anschluss/QuellenBand.jsx
++++ b/src/modules/v2/anschluss/QuellenBand.jsx
+@@ -10,7 +10,7 @@ import { echtLesen } from "./echt.js";
+ import { pflichtQuellen } from "./quellen.js";
+ import { tagVon } from "../kern/index.js";
+ import { v2ZusatzMelden, zusatzZuletzt } from "./zusatz.js";
+-import { quellenZeit, v2QuellenZeitAn, uhrText } from "./quellenZeit.js";   // R3 (clé AUS : rien de changé)
++import { quellenZeit, v2QuellenZeitAn, uhrText } from "./quellenZeit.js"; import { maxAlterFuer } from "./maxAlter.js";   // R3 (clé AUS : rien de changé) ; C2-BESOINS maxAlter (clé AUS : {})
+ import { v2WerkzeugeSetzen } from "./werkzeugTor.js";
+ import { v2EchteDatenAn } from "./schalter.js";
+ import { useLeser } from "./leserHook.js";   // LOT 4f : le hook vit dans un .js (react-refresh)
+@@ -66,7 +66,7 @@ export function QuellenBand() {
+ function QuellenZeit({ q, stand, L }) {
+   const [liest, setLiest] = useState(false);
+   const [versuch, setVersuch] = useState(() => zusatzZuletzt());
+-  const z = useMemo(() => quellenZeit(q.a, { zeiten: appStandZeiten(), weeks: stand ? stand.weeks : null, von: q.von, L }), [q, stand, L]);
++  const z = useMemo(() => quellenZeit(q.a, { zeiten: appStandZeiten(), weeks: stand ? stand.weeks : null, von: q.von, L, maxAlter: maxAlterFuer() }), [q, stand, L]);
+   const neuLesen = () => {
+     setLiest(true);
+     Promise.resolve(zusatzAnstossen({ sofort: true })).finally(() => { setLiest(false); setVersuch(zusatzZuletzt()); });
+diff --git a/src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js b/src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js
+new file mode 100644
+index 0000000000..8188797b80
+--- /dev/null
++++ b/src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js
+@@ -0,0 +1,42 @@
++// C2-BESOINS (compte 2) — concept 13.3 : la table maxAlter (F6) passée à quellenZeit par QuellenBand, clé AUS = {}.
++// TZ=UTC et TZ=Europe/Berlin.
++import { describe, it, expect, afterEach } from "vitest";
++import { readFileSync } from "node:fs";
++import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
++import { V2_MAXALTER_SCHALTER, v2MaxAlterAn, maxAlterFuer, MAX_ALTER } from "../maxAlter.js";
++import { quellenZeit } from "../quellenZeit.js";
++import { QUELLEN } from "../quellen.js";
++import TABELLE from "../../../../../docs/v2-1216/quellen/maxalter.gen.json";
++
++afterEach(() => schalterLeserSetzen(null));
++const karte = (k) => schalterLeserSetzen(() => k);
++const L = { darf: { plan: true, buero: true } };
++const a = { stand: QUELLEN.map(({ name }) => ({ quelle: name, stand: "gelesen" })) };
++const T0 = 29_000_000;
++const zeiten = { weeks: T0, sd: T0, verf: T0, antraege: T0, qualis: T0, week: T0, fuhrpark: T0, material: T0, unterkuenfte: T0, katalog: T0 };
++
++describe("concept 13.3 — maxAlter dans le bandeau des sources", () => {
++  it("clé AUS, absente, autre valeur, lecteur qui lève : {} (l'argument d'avant)", () => {
++    for (const k of [{}, { [V2_MAXALTER_SCHALTER]: "aus" }, { [V2_MAXALTER_SCHALTER]: "AN" }]) { karte(k); expect(v2MaxAlterAn()).toBe(false); expect(maxAlterFuer()).toEqual({}); }
++    schalterLeserSetzen(() => { throw new Error("x"); }); expect(maxAlterFuer()).toEqual({});
++  });
++  it("clé AUS : quellenZeit rend à l'octet ce qu'il rendait sans maxAlter, même 30 jours plus tard", () => {
++    const ohne = quellenZeit(a, { zeiten, L, jetzt: T0 + 43200 });
++    const mit = quellenZeit(a, { zeiten, L, jetzt: T0 + 43200, maxAlter: maxAlterFuer() });
++    expect(JSON.stringify(mit)).toBe(JSON.stringify(ohne));
++    expect(mit.gueltigkeit).toMatch(/nicht festgelegt/);
++  });
++  it("clé AN : la table générée, telle quelle ; une source au-delà de son maxAlter devient « veraltet »", () => {
++    karte({ [V2_MAXALTER_SCHALTER]: "an" });
++    expect(maxAlterFuer()).toBe(MAX_ALTER);
++    expect(MAX_ALTER).toEqual(TABELLE.maxAlter);
++    const z = quellenZeit(a, { zeiten, L, jetzt: T0 + 1441, maxAlter: maxAlterFuer() });
++    expect(z.gueltigkeit).toBeNull();
++    expect(z.zeilen.find((r) => r.quelle === "Wochenplan").zustand).toBe("veraltet");
++  });
++  it("QuellenBand complète sa ligne existante (aucune ligne ajoutée) et passe maxAlterFuer()", () => {
++    const src = readFileSync("src/modules/v2/anschluss/QuellenBand.jsx", "utf8");
++    expect(src).toMatch(/quellenZeit\(q\.a, \{ zeiten: appStandZeiten\(\), weeks: stand \? stand\.weeks : null, von: q\.von, L, maxAlter: maxAlterFuer\(\) \}\)/);
++    expect(src.split("\n").filter((l) => l.length).length).toBe(84);   // autant de lignes qu'avant le patch
++  });
++});
+diff --git a/src/modules/v2/anschluss/maxAlter.js b/src/modules/v2/anschluss/maxAlter.js
+new file mode 100644
+index 0000000000..766b67f3d4
+--- /dev/null
++++ b/src/modules/v2/anschluss/maxAlter.js
+@@ -0,0 +1,21 @@
++// ============================================================
++//  V2 · ANSCHLUSS · maxAlter.js (C2-BESOINS, compte 2 → compte 1 ; concept 13.3) — la durée de validité de chaque source,
++//  passée à `quellenZeit` par QuellenBand.jsx. Clé concept:v2_maxalter_1219, livrée AUS : `maxAlterFuer()` rend `{}`,
++//  exactement ce que QuellenBand passait (aucun « veraltet », texte « Gültigkeitsdauer … nicht festgelegt » inchangé).
++//  La table est GÉNÉRÉE (node scripts/c2-maxalter/maxalter.mjs → docs/v2-1216/quellen/maxalter.gen.json, F6) : lue, jamais
++//  recopiée. Fiche : docs/schalter/concept-v2-maxalter-1219.md. Rien n'est écrit ni envoyé ; aucune paie.
++// ============================================================
++import { schalterAn } from "../../../lib/schalterKarte.js";
++import TABELLE from "../../../../docs/v2-1216/quellen/maxalter.gen.json";
++
++export const V2_MAXALTER_SCHALTER = "concept:v2_maxalter_1219";
++export const v2MaxAlterAn = () => { try { return schalterAn(V2_MAXALTER_SCHALTER) === true; } catch { return false; } };
++
++const LEER = Object.freeze({});
++/** Les minutes par source (noms du registre anschluss/quellen.js), entiers seulement. */
++export const MAX_ALTER = Object.freeze(Object.fromEntries(Object.entries((TABELLE && TABELLE.maxAlter) || {}).filter(([, m]) => Number.isInteger(m) && m > 0)));
++
++/** Clé AN → la table ; AUS, absente, illisible → `{}` (= aujourd'hui). */
++export function maxAlterFuer({ an = v2MaxAlterAn } = {}) {
++  try { return an() ? MAX_ALTER : LEER; } catch { return LEER; }
++}
+diff --git a/src/modules/v2/zeit/__tests__/maxalter-1219.test.js b/src/modules/v2/zeit/__tests__/maxalter-1219.test.js
+index 67fb20ef42..f08c240776 100644
+--- a/src/modules/v2/zeit/__tests__/maxalter-1219.test.js
++++ b/src/modules/v2/zeit/__tests__/maxalter-1219.test.js
+@@ -80,7 +80,9 @@ describe("aucune activation : sans la table, l'app reste comme avant", () => {
+     expect(z.zeilen.every((x) => x.zustand === "gelesen")).toBe(true);
+     expect(z.gueltigkeit).toMatch(/nicht festgelegt/);
+   });
+-  it("aucun fichier de src/ (hors bancs) ne lit la table", () => {
++  // C2-BESOINS patch 12 (posé par le compte 1) : UN seul lecteur, anschluss/maxAlter.js, derrière concept:v2_maxalter_1219 AUS
++  // (banc anschluss/__tests__/maxalter-band-1219.test.js : clé AUS = {} = l'argument d'avant).
++  it("un seul fichier de src/ (hors bancs) lit la table : anschluss/maxAlter.js, sous sa clé", () => {
+     const treffer = [];
+     const gehe = (d) => {
+       for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+@@ -90,7 +92,8 @@ describe("aucune activation : sans la table, l'app reste comme avant", () => {
+       }
+     };
+     gehe(path.join(WURZEL, "src"));
+-    expect(treffer).toEqual([]);
++    expect(treffer.map((p) => path.relative(WURZEL, p))).toEqual(["src/modules/v2/anschluss/maxAlter.js"]);
++    expect(fs.readFileSync(treffer[0], "utf8")).toMatch(/an\(\) \? MAX_ALTER : LEER/);
+   });
+ });
+ 

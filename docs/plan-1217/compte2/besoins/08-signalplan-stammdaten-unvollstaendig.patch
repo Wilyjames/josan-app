@@ -1,0 +1,16 @@
+diff --git a/src/modules/signale1216/signalPlan.js b/src/modules/signale1216/signalPlan.js
+index 797e55857c..d969371a53 100644
+--- a/src/modules/signale1216/signalPlan.js
++++ b/src/modules/signale1216/signalPlan.js
+@@ -246,6 +246,11 @@ export const SIGNALE = Object.freeze([
+     { moment: { art: "ereignis" }, frist: { wt: 2 }, vorher: ["glocke:nachweis_eingereicht", "glocke:ma_nachweis_eingereicht"], grund: "Die Kopien an master, lohn, qm fallen weg." }),
+   T("dokument_auffaelligkeit", "Auffälligkeit in einem Dokument", "d4_verwaltung_personalakte_dokument#2", ["verwaltung"], "digest", "Einmal am Tag",
+     { moment: { art: "daten" }, vorher: ["regel:dokument_auffaelligkeit"], grund: "Drei verschiedene Ziele (teamleiter, master, verwaltung) → der Träger." }),
++  // C2-STAMMDATEN-QUALITAET (compte 2) : des Stammdaten incomplets bloquent « bereit » ; sous concept:v2_stammqualitaet_1219 (AUS).
++  T("stammdaten_unvollstaendig", "Stammdaten unvollständig", null, ["verwaltung", "einsatzleiter"], "digest", "Einmal am Tag, solange Pflichtangaben eines Mitarbeiters fehlen",
++    { moment: { art: "daten" }, frist: { wt: 5 }, schalter: "concept:v2_stammqualitaet_1219", ende: "Pflichtangaben ergänzt",
++      ohneAblauf: "Die Liste der fehlenden Stammdaten (v2/stammqualitaet) ist eine Lesung des Zwillings, kein Schritt im Katalog.",
++      grund: "Verwaltung pflegt die Stammdaten, die Disposition plant damit: beide sehen, was fehlt. Frist 7 Tage = 5 Werktage." }),
+   T("unterweisung_faellig", "Unterweisung fällig", "d1_ma_team_b2_gruppe#1", ["mitarbeiter"], "sofort", "14 und 3 Tage vorher und am Tag",
+     { moment: { art: "vor_frist", tage: [14, 3, 0] }, vorher: ["server:ma-fristen-glocken#unterweisung", "glocke:unterweisung_faellig"], grund: "Unverändert." }),
+   T("psa_ausgabe", "PSA-Ausgabe unterschreiben", "d1_ma_psa_ausgabe#1", ["mitarbeiter"], "sofort", "Am Morgen nach der Ausgabe, wenn noch nicht unterschrieben",

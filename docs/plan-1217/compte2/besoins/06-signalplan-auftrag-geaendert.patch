@@ -1,0 +1,17 @@
+diff --git a/src/modules/signale1216/signalPlan.js b/src/modules/signale1216/signalPlan.js
+index 797e55857c..1a82872da5 100644
+--- a/src/modules/signale1216/signalPlan.js
++++ b/src/modules/signale1216/signalPlan.js
+@@ -223,6 +223,12 @@ export const SIGNALE = Object.freeze([
+     { moment: { art: "ereignis" }, frist: { wt: 3 }, eigene: true, vorher: ["glocke:nachtrag_eingereicht"], grund: "Unverändert: die Entscheidung der GF." }),
+   T("nachtrag_entschieden", "Nachtrag entschieden", "d1_befehle_nachtrag_einreichen#1", ["projektmanager"], "sofort", "Bei der Entscheidung",
+     { moment: { art: "ereignis" }, vorher: ["glocke:nachtrag_entschieden"], grund: "Unverändert." }),
++  // C2-EVENTS-FACTURES (compte 2, concept 12.1) : le changement de commande rendu lisible ; MANUELL (Projekte) : ni frist,
++  // ni son. Sous concept:v2_events_factures_1219 (AUS).
++  T("auftrag_geaendert", "Auftrag geändert", null, ["einsatzleiter", "projektmanager", "lnb"], "still", "Wenn eine Änderung des Auftrags gelesen wird",
++    { moment: { art: "ereignis" }, schalter: "concept:v2_events_factures_1219",
++      ohneAblauf: "Projekte und Aufträge bleiben manuell (Wunsch des Chefs): nur zur Kenntnis, kein Schritt des Zwillings.",
++      grund: "Die Zeile „Auftrag geändert“ des Katalogs (concept 12.1) hatte keinen Leser: Einsatzleitung, Projekt und LN sehen sie, ohne Ton, ohne Erinnerung." }),
+   T("statistik_daten_unvollstaendig", "Daten für die Statistik unvollständig", "d4_statistik_befund#1", ["statistiker"], "digest", "Einmal in der Woche",
+     { moment: { art: "daten" }, vorher: ["glocke:statistik_daten_unvollstaendig"], grund: "Ging an master und chefin, nie an den Statistiker." }),
+   T("bericht_kritisch", "Kritischer Bericht", "d1_koordination_bericht_lesen_und_bearbeiten#1", ["teamleiter"], "sofort", "Wenn ein Bericht als kritisch gemeldet wird",

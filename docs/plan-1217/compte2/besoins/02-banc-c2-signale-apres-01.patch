@@ -1,0 +1,30 @@
+diff --git a/src/modules/v2/propagation/__tests__/signal-eintraege-1219.test.js b/src/modules/v2/propagation/__tests__/signal-eintraege-1219.test.js
+index ad036b0644..8c4acc34b6 100644
+--- a/src/modules/v2/propagation/__tests__/signal-eintraege-1219.test.js
++++ b/src/modules/v2/propagation/__tests__/signal-eintraege-1219.test.js
+@@ -41,15 +41,22 @@ describe("concept 12.3 — clé AUS : rien ne change", () => {
+     const src = readFileSync(join(HIER, "../index.js"), "utf8");
+     expect(src).not.toMatch(/signalEintraege/);
+   });
+-  it("signalPlan.js n'est pas touché : aucun des quatre types n'y est encore (BESOIN COMPTE 1 : un import)", () => {
+-    for (const t of TYPEN) expect(signalVon(t)).toBeNull();
++  // C2-BESOINS patch 01 (posé par le compte 1) : les quatre types sont dans signalPlan.js, recopiés (le module n'importe rien)
++  // et portés par la clé de ce lot ; sans elle, aucune lecture de signalPlan.js ne les voit.
++  it("signalPlan.js porte les quatre types sous la clé de ce lot, chacun recopié de l'entrée d'ici", () => {
++    for (const t of TYPEN) {
++      const s = signalVon(t), e = V2_SIGNAL_EINTRAEGE.find((x) => x.typ === t);
++      expect([t, s && s.schalter]).toEqual([t, V2_SIGNAL_EINTRAEGE_SCHALTER]);
++      expect([t, s.name, s.kanal, s.wann, s.ablauf, s.frist, s.moment.art, s.ende]).toEqual([t, e.name, e.kanal, e.wann, e.ablauf, e.frist, e.moment.art, e.ende]);
++      expect(s.an[0]).toBe(e.an[0]);
++    }
+   });
+ });
+ 
+ describe("concept 12.3 — les quatre entrées, forme de signalPlan.js", () => {
+   it("les quatre types demandés en vague 1, uniques, jamais en double avec un type existant", () => {
+     expect(V2_SIGNAL_EINTRAEGE.map((e) => e.typ)).toEqual(TYPEN);
+-    const existants = new Set(SIGNALE.map((s) => s.typ));
++    const existants = new Set(SIGNALE.filter((s) => s.schalter !== V2_SIGNAL_EINTRAEGE_SCHALTER).map((s) => s.typ));
+     for (const e of V2_SIGNAL_EINTRAEGE) expect(existants.has(e.typ)).toBe(false);
+     expect(Object.isFrozen(V2_SIGNAL_EINTRAEGE)).toBe(true);
+   });

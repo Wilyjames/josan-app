@@ -1,0 +1,48 @@
+diff --git a/src/modules/v2/ansicht/__tests__/schalter-profil-c2-1219.test.js b/src/modules/v2/ansicht/__tests__/schalter-profil-c2-1219.test.js
+new file mode 100644
+index 0000000000..3fcaec2289
+--- /dev/null
++++ b/src/modules/v2/ansicht/__tests__/schalter-profil-c2-1219.test.js
+@@ -0,0 +1,30 @@
++// C2-BESOINS (compte 2) — concept 17.3 : ansicht/schalter.js expose v2SichtbarFuer (pilote par profil) sans rien changer
++// aux lecteurs d'écran existants. TZ=UTC et TZ=Europe/Berlin.
++import { describe, it, expect, afterEach } from "vitest";
++import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
++import * as S from "../schalter.js";
++import { v2SichtbarFuer as tor } from "../../pilot/profilTor.js";
++
++afterEach(() => schalterLeserSetzen(null));
++const karte = (k) => schalterLeserSetzen(() => k);
++
++describe("concept 17.3 — ansicht/schalter.js · v2SichtbarFuer", () => {
++  it("c'est la porte de pilot/profilTor.js, rien d'autre", () => {
++    expect(S.v2SichtbarFuer).toBe(tor);
++  });
++  it("clé maître AUS : identique à la lecture d'écran d'aujourd'hui, pour chaque écran et chaque valeur", () => {
++    const ECRANE = [S.V2_ECRAN_LAGE, S.V2_ECRAN_WOCHENPLAN, S.V2_ECRAN_DOSSIER, S.V2_ECRAN_VERGLEICH, S.V2_ECRAN_KRISE, S.V2_ECRAN_SELBST, S.V2_ECRAN_STADT];
++    for (const v of [undefined, "an", "aus", "pilot", "AN"]) {
++      for (const k of ECRANE) {
++        karte(v === undefined ? {} : { [k]: v });
++        const heute = { lage: S.v2LageAn(), wp: S.v2WochenplanAn(), d: S.v2DossierAn(), v: S.v2VergleichAn(), kr: S.v2KriseAn(), s: S.v2SelbstAn(), st: S.v2StadtAn() };
++        for (const p of ["chefin", "einsatzleiter", "mitarbeiter"]) expect([k, v, p, S.v2SichtbarFuer(k, p)]).toEqual([k, v, p, v === "an"]);
++        expect(Object.values(heute).filter(Boolean).length).toBe(v === "an" ? 1 : 0);
++      }
++    }
++  });
++  it("les lecteurs d'écran existants sont inchangés (mêmes noms exportés, plus un)", () => {
++    expect(Object.keys(S).sort()).toEqual(["V2_ECRAN_DOSSIER", "V2_ECRAN_KRISE", "V2_ECRAN_LAGE", "V2_ECRAN_SELBST", "V2_ECRAN_STADT", "V2_ECRAN_VERGLEICH", "V2_ECRAN_WOCHENPLAN",
++      "v2DossierAn", "v2KriseAn", "v2LageAn", "v2SelbstAn", "v2SichtbarFuer", "v2StadtAn", "v2VergleichAn", "v2WochenplanAn"]);
++  });
++});
+diff --git a/src/modules/v2/ansicht/schalter.js b/src/modules/v2/ansicht/schalter.js
+index 5750f9254b..2f9d688e8b 100644
+--- a/src/modules/v2/ansicht/schalter.js
++++ b/src/modules/v2/ansicht/schalter.js
+@@ -23,3 +23,7 @@ export const v2VergleichAn = () => an(V2_ECRAN_VERGLEICH);
+ export const v2KriseAn = () => an(V2_ECRAN_KRISE);
+ export const v2SelbstAn = () => an(V2_ECRAN_SELBST);
+ export const v2StadtAn = () => an(V2_ECRAN_STADT);
++/** C2-PILOT-PROFIL (compte 2, concept 17.3) : la MÊME clé d'écran lue pour UN profil, pour les hôtes de la phase pilote
++ *  (`v2SichtbarFuer(V2_ECRAN_LAGE, profil)`). Clé maître concept:v2_pilot_profil_1219 AUS → exactement `schalterAn(clé)` :
++ *  rien ne change. N'élargit aucun droit : un profil hors de la population de l'écran reste dehors (profilSchalter.js). */
++export { v2SichtbarFuer } from "../pilot/profilTor.js";

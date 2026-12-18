@@ -1,0 +1,18 @@
+diff --git a/scripts/v2-registre/registre.mjs b/scripts/v2-registre/registre.mjs
+index 7a6f74b138..09a51e7d2e 100644
+--- a/scripts/v2-registre/registre.mjs
++++ b/scripts/v2-registre/registre.mjs
+@@ -190,8 +190,12 @@ for (const d of dirs) {
+     continue;
+   }
+   const text = code.map(lies).join("\n");
+-  const eigen = [...new Set([...text.matchAll(/["'`](concept:v2_[a-z0-9_]+_121[67])["'`]/g)].map((m) => m[1]))]
++  // C2-BESOINS (compte 2) : les clés _1218/_1219 (compte 2) sont reconnues ; un module qui a déjà une clé _1216/_1217 garde
++  // SEULEMENT celle-là (la plus ancienne) : sinon une clé 1219 AUS ferait perdre « aktiviert » à un moteur en prod (zeit).
++  const alleEigen = [...new Set([...text.matchAll(/["'`](concept:v2_[a-z0-9_]+_121\d)["'`]/g)].map((m) => m[1]))]
+     .filter((k) => k.includes(`v2_${d}_`) || k.includes(`v2_${{ anschluss: "echte_daten" }[d] || d}_`));
++  const alt = alleEigen.filter((k) => /_121[67]$/.test(k));
++  const eigen = alt.length ? alt : alleEigen;
+   FUNKTIONEN.push(funktion({ id: d, dateien: code, tests, schluessel: eigen, dir: join(V2, d) }));
+ }
+ // le registre lui-même (4.4) : un script du dépôt, sans clé

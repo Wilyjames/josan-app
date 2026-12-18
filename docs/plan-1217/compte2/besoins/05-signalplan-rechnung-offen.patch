@@ -1,0 +1,17 @@
+diff --git a/src/modules/signale1216/signalPlan.js b/src/modules/signale1216/signalPlan.js
+index 797e55857c..24b0e607af 100644
+--- a/src/modules/signale1216/signalPlan.js
++++ b/src/modules/signale1216/signalPlan.js
+@@ -211,6 +211,12 @@ export const SIGNALE = Object.freeze([
+     { moment: { art: "nach_ereignis", werktage: 1 }, frist: { wt: 2 }, vorher: ["regel:rechnung_fehlt"], grund: "Kam schon in der laufenden Woche, bevor eine Rechnung entstehen kann (C.1) ; master fällt weg." }),
+   T("rechnung_ueberfaellig", "Rechnung überfällig", "d1_app_manuelle_rechnung#1", ["chefin"], "digest", "Wenn eine erfasste Rechnung über das Zahlungsziel ist",
+     { moment: { art: "nach_frist", werktage: 0 }, eigene: true, vorher: ["regel:rechnung_ueberfaellig"], grund: "Die GF setzt laut Code bezahlt/offen: ihre eigene Entscheidung. Jetzt im Register." }),
++  // C2-EVENTS-FACTURES (compte 2, concept 12.1) : la facture rendue lisible ; MANUELL (Projekte, auf Wunsch des Chefs) :
++  // ni frist, ni palier utile, ni son. Sous concept:v2_events_factures_1219 (AUS).
++  T("rechnung_offen", "Rechnung offen", null, ["projektmanager", "statistiker"], "still", "Wenn eine Rechnung offen gelesen wird",
++    { moment: { art: "ereignis" }, schalter: "concept:v2_events_factures_1219",
++      ohneAblauf: "Projekte und Rechnungen bleiben manuell (Wunsch des Chefs): nur zur Kenntnis, kein Schritt des Zwillings.",
++      grund: "Die Zeile „Rechnung“ des Katalogs (concept 12.1) hatte keinen Leser: jetzt sichtbar für die Geld-Profile, ohne Ton, ohne Erinnerung." }),
+ 
+   // ---- Projektmanager, Statistiker, GF --------------------------------------------------------------------------------------
+   T("lv_alarm", "Leistungsverzeichnis fast aufgebraucht", "d1_befehle_nachtrag_einreichen#1", ["projektmanager"], "digest", "Einmal am Morgen, wenn Rest/Soll unter der Schwelle ist",

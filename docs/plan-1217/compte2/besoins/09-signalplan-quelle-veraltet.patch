@@ -1,0 +1,17 @@
+diff --git a/src/modules/signale1216/signalPlan.js b/src/modules/signale1216/signalPlan.js
+index 797e55857c..c4b6782ff0 100644
+--- a/src/modules/signale1216/signalPlan.js
++++ b/src/modules/signale1216/signalPlan.js
+@@ -301,6 +301,12 @@ export const SIGNALE = Object.freeze([
+   T("kette_schritt_wartet", "Ein Schritt wartet auf dich", "*", ["traeger"], "still", "Wenn ein Schritt an dich übergeben wird",
+     { moment: { art: "ereignis" }, traegerGrund: "Wer den Schritt trägt (Profil des Schritts im Katalog).", vorher: ["regel:kette_schritt_wartet"],
+       grund: "„Wartet auf dich“ ging nur an master und einsatzleiter ; er steht schon in „Du bist dran“: ohne Ton." }),
++  // C2-MAXALTER (compte 2, concept 13.3) : une source obligatoire au-delà de son maxAlter ; sous concept:v2_maxalter_1219 (AUS).
++  T("quelle_veraltet", "Quelle veraltet", null, ["traeger"], "digest", "Wenn eine Pflichtquelle älter als ihr Höchstalter ist (30 Min., 24 Std. oder 7 Tage je Quelle)",
++    { moment: { art: "daten" }, schalter: "concept:v2_maxalter_1219", ende: "Quelle neu gelesen",
++      traegerGrund: "Das Profil, das die Quelle pflegt (Eigentümer der Quelle im Register anschluss/quellen.js).",
++      ohneAblauf: "Technik der Lesung: das Alter einer Quelle ist kein Schritt im Katalog.",
++      grund: "Eine veraltete Pflichtquelle zählt nicht mehr als gelesen (concept 13.3): der Verdikt kann nicht mehr „bereit“ sagen. Der Eigentümer liest sie neu." }),
+   T("netz_motor", "Erinnerung des Zwillings", "*", ["traeger"], "digest", "Stufen: Frist-Tag, +1 Werktag, +3 Werktage (dringend: +0, +4, +8 Std.)",
+     { moment: { art: "frist" }, traegerGrund: "Wer den Schritt trägt ; Stufe 2 die Vertretung, Stufe 3 die GF.", vorher: ["glocke:netz_motor", "server:netz-motor"],
+       grund: "Stufen 1/2/3/5 Werktage auch für dringende Schritte (C.3): die GF kam erst nach 5 Werktagen." }),

@@ -1,0 +1,15 @@
+diff --git a/src/modules/signale1216/signalPlan.js b/src/modules/signale1216/signalPlan.js
+index 797e55857c..7dca2c62c1 100644
+--- a/src/modules/signale1216/signalPlan.js
++++ b/src/modules/signale1216/signalPlan.js
+@@ -141,6 +141,10 @@ export const SIGNALE = Object.freeze([
+     { moment: { art: "daten" }, vorher: ["server:planungsfall-offen-erinnern"], grund: "Unverändert an die Einsatzleitung; als Sammelmeldung." }),
+   T("ist_abweichung", "Ist weicht vom Plan ab", "d1_app_ist_zeit_entscheiden#1", ["einsatzleiter"], "digest", "Einmal am Morgen für den Vortag",
+     { moment: { art: "daten" }, frist: { wt: 1 }, vorher: ["glocke:ist_abweichung"], grund: "336 in 30 Tagen zu gleichen Teilen an chefin, einsatzleiter, master; 15 von 1 986 gelesen." }),
++  // C2-VERGLEICH (compte 2, R11) : un écart important sans décision motivée ; sous concept:v2_vergleich_1219 (AUS).
++  T("v2_vergleich_abweichung", "Abweichung Plan/Ist ohne Entscheidung", "d1_app_dossier#2", ["einsatzleiter"], "digest", "Wenn ein wichtiger Unterschied zwischen Zwilling und Wirklichkeit keine begründete Entscheidung hat, einmal am Tag gesammelt",
++    { moment: { art: "daten" }, frist: { wt: 1 }, schalter: "concept:v2_vergleich_1219", ende: "Entscheidung mit Grund im Dossier festgehalten",
++      grund: "Der Vergleich (src/modules/v2/vergleich) zählt die Abweichungen; die Einsatzleitung hält die Entscheidung im Dossier fest. Die GF kommt auf der 3. Stufe, nicht als zweite Empfängerin (③)." }),
+   T("checkin_fehlt", "Check-in fehlt", "d1_durchfuehrung_praesenz_kontrolle#1", ["einsatzleiter"], "sofort", "30 Min. nach Schichtbeginn ohne Check-in",
+     { moment: { art: "nach_ereignis", std: 0.5 }, frist: { std: 1 }, vorher: ["glocke:ma_checkin_fehlt"], grund: "Die Kopie an den Mitarbeiter fällt weg: er hat seine eigene Erinnerung." }),
+   T("checkin_erinnerung", "Erinnerung: Check-in", "d1_ma_schicht_tag#1", ["mitarbeiter"], "sofort", "Zum Schichtbeginn",

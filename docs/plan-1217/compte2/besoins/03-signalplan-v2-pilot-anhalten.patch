@@ -1,0 +1,16 @@
+diff --git a/src/modules/signale1216/signalPlan.js b/src/modules/signale1216/signalPlan.js
+index 797e55857c..b68c71c0d6 100644
+--- a/src/modules/signale1216/signalPlan.js
++++ b/src/modules/signale1216/signalPlan.js
+@@ -233,6 +233,11 @@ export const SIGNALE = Object.freeze([
+     { moment: { art: "daten" }, eigene: true, vorher: ["server:zwilling-kette-woche-mahnen", "glocke:zwilling_kette_woche_fehlt"], grund: "Ging an chefin und master ; festhalten tut laut Code der Admin." }),
+   T("traeger_ohne_recht", "Träger ohne Recht", "lib_rechte#1", ["master"], "digest", "Wenn ein Träger eines Schritts das Recht nicht hat",
+     { moment: { art: "daten" }, eigene: true, vorher: ["regel:traeger_ohne_recht"], grund: "Rechte setzt der Admin: seine eigene Entscheidung. Jetzt im Register." }),
++  // C2-PILOT (compte 2, concept 17.3/17.4) : src/modules/v2/pilot/plan.js SIGNAL_ANHALTEN, recopié ; sous concept:v2_pilot_1219 (AUS).
++  T("v2_pilot_anhalten", "V2-Pilot angehalten", null, ["chefin"], "sofort", "Sobald ein Anhaltegrund gezählt ist",
++    { moment: { art: "daten" }, frist: { std: 4 }, eigene: true, schalter: "concept:v2_pilot_1219",
++      ohneAblauf: "Technik: Pilot-Steuerung der V2, kein Schritt im Katalog aus dem Code.",
++      grund: "Anhalten oder Weiterlaufen des Pilots entscheidet die Geschäftsführung selbst (concept 17.3, fünf Anhaltegründe): ihre eigene Entscheidung, in 4 Std." }),
+ 
+   // ---- Verwaltung, Nachweise (famille 11), Anträge ------------------------------------------------------------------------
+   T("dokument_ablauf", "Nachweis läuft ab", "d1_app_dokument_ablauf#1", ["verwaltung", "mitarbeiter"], "digest", "30 und 7 Tage vor dem Ablauf, je einmal",

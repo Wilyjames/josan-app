@@ -1,0 +1,16 @@
+diff --git a/src/modules/signale1216/signalPlan.js b/src/modules/signale1216/signalPlan.js
+index 797e55857c..f6bce56232 100644
+--- a/src/modules/signale1216/signalPlan.js
++++ b/src/modules/signale1216/signalPlan.js
+@@ -167,6 +167,11 @@ export const SIGNALE = Object.freeze([
+       grund: "5 Wege → einer ; die Regel ging an teamleiter (Träger: Einsatzleitung, catalogue v), qm fällt weg." }),
+   T("ma_notfall", "Notfall eines Mitarbeiters", "d1_app_dossier#1", ["einsatzleiter"], "sofort", "Sofort bei der Meldung",
+     { moment: { art: "ereignis" }, frist: { std: 1 }, vorher: ["glocke:ma_notfall"], grund: "Ein Notfall ist kein „Problem“: eigener Typ, Stufen in Std." }),
++  // C2-CHAT-EREIGNIS (compte 2) : le fait « chat_problem » du serveur (20261219503600) ; sous zwilling:chat_ereignis_1219 (AUS).
++  // La source « regel:problem_gemeldet » reste à problem_gemeldet (①, une source = un type) : ici aucun « vorher ».
++  T("chat_problem", "Problem im Chat gemeldet", "d1_app_dossier#1", ["einsatzleiter"], "sofort", "Wenn im Chat ein Problem einer Baustelle gemeldet wird",
++    { moment: { art: "ereignis" }, frist: { std: 4 }, schalter: "zwilling:chat_ereignis_1219",
++      grund: "Gleiche Frist wie „Problem auf der Baustelle“: die Einsatzleitung legt das Dossier an (③ Träger des Schritts); der Projektmanager liest den Fakt im Zwilling, ohne eigenen Signal." }),
+ 
+   // ---- Aufgaben (famille 9) -------------------------------------------------------------------------------------------------
+   T("aufgabe_faellig", "Aufgabe fällig", "d1_app_ln_eskalation#1", ["traeger"], "sofort", "Am Frist-Tag, einmal; danach die Stufen",

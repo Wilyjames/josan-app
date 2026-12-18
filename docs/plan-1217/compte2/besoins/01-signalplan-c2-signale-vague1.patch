@@ -1,0 +1,29 @@
+diff --git a/src/modules/signale1216/signalPlan.js b/src/modules/signale1216/signalPlan.js
+index 797e55857c..c063516073 100644
+--- a/src/modules/signale1216/signalPlan.js
++++ b/src/modules/signale1216/signalPlan.js
+@@ -324,6 +324,24 @@ export const SIGNALE = Object.freeze([
+     { moment: { art: "ereignis" }, schalter: TROUS_SCHALTER, traegerGrund: "Das Profil, an das Josan die Frage weitergibt (im Katalog: Teamleiter).",
+       grund: "Die Glocke gab es schon (assistent_relais), ohne Platz im Plan: jetzt dem Schritt „Weitergegebene Frage beantworten“ zugeordnet; kein Eintrag beim Server." }),
+ 
++  // C2-SIGNALE (compte 2, concept 12.3) : les quatre entrées de la vague 1, telles que src/modules/v2/propagation/signalEintraege.js
++  // les prépare (V2_SIGNAL_EINTRAEGE), RECOPIÉES ici et non importées (le module n'importe rien, banc ⑦). Sous la clé
++  // concept:v2_signal_eintraege_1219 (AUS par défaut) : absentes de toute lecture tant qu'elle n'est pas « an ».
++  // Destinataire = le porteur du pas (③) : la Teamleitung, citée en plus par la vague 1, voit le dossier dans l'app, sans signal.
++  T("lektion_revision", "Lektion zur Revision fällig", null, ["einsatzleiter", "statistiker"], "digest", "Am Revisionstag der Lektion (12 Wochen nach der Annahme, Europe/Berlin), einmal am Tag gesammelt",
++    { moment: { art: "frist" }, frist: { wt: 5 }, schalter: "concept:v2_signal_eintraege_1219", ende: "Lektion bestätigt, angepasst oder zurückgezogen",
++      ohneAblauf: "Gedächtnis des Zwillings (concept 15.2): die Revision einer Lektion ist kein Schritt im Katalog.",
++      grund: "Eine Lektion ohne Revision bleibt stillschweigend gültig: der Einsatzleiter entscheidet, die Statistik liefert die Zahlen; eine Information, kein Notfall." }),
++  T("v2_falsch_bereit", "Als bereit gemeldet, war es nicht", "d1_app_dossier#4", ["einsatzleiter"], "digest", "Wenn eine als „bereit“ gemeldete Lage sich als nicht bereit erweist, einmal am Tag gesammelt",
++    { moment: { art: "daten" }, frist: { wt: 1 }, schalter: "concept:v2_signal_eintraege_1219", ende: "Dossier wieder geöffnet und die Ursache vermerkt",
++      grund: "Jede falsche Bereitschaft ist ein Messfehler des Zwillings (concept 18.6, Soll 0): die Einsatzleitung öffnet das Dossier wieder; die GF erst auf der 3. Stufe." }),
++  T("v2_nachweis_neu_pruefen", "Machbarkeitsnachweis neu prüfen", "d1_app_dossier_abgleich#1", ["einsatzleiter"], "still", "Wenn sich eine Annahme des Machbarkeitsnachweises ändert; 1 Werktag vor der ersten gefährdeten Frist",
++    { moment: { art: "vor_frist", werktage: 1 }, frist: { wt: 1 }, schalter: "concept:v2_signal_eintraege_1219", ende: "Nachweis neu gerechnet und bestätigt",
++      grund: "Der Nachweis geht an die Disposition (concept 7.9, die Einsatzleitung trägt den Abgleich); er steht schon im Bildschirm: ohne Ton, aber mit Frist vor der ersten gefährdeten Schicht." }),
++  T("team_posten_ohne_loesung", "Posten ohne Lösung", "d1_app_ersatz_kette#1", ["einsatzleiter"], "sofort", "Bei der Feststellung; wieder 2 Werktage vor der Schicht, wenn noch ohne Lösung",
++    { moment: { art: "vor_frist", werktage: 2 }, frist: { std: 8 }, schalter: "concept:v2_signal_eintraege_1219", ende: "Posten besetzt (Zusage) oder Schicht umgeplant",
++      grund: "Gleicher Fall wie eine Schicht ohne Ersatz (concept 7.6/7.7): sofort an die Einsatzleitung, wieder 2 Werktage vorher, die GF auf der 3. Stufe." }),
++
+   // ---- hors Planspiel : technique et communication (aucun pas du catalogue) ---------------------------------------------------
+   T("push_fehlt", "Push ist nicht eingerichtet", null, ["jedes"], "still", "Montags, solange Push fehlt",
+     { moment: { art: "daten" }, ohneAblauf: "Technik: betrifft jedes Konto selbst.", vorher: ["glocke:push_fehlt", "server:push-abo-erinnerung", "glocke:push_probe"], grund: "Ohne Push hilft ein Push-Ton nicht: still." }),
