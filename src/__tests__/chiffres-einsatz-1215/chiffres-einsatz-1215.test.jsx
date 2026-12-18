@@ -187,7 +187,7 @@ describe("② AUS = la base cea39e9d30, à l'octet", () => {
     // morceaux ; le reste doit rester la ligne d'aujourd'hui. Sous AUS, useChatEreignisse ne calcule rien (prouvé plus bas : chatEreignisAn() faux).
     const ohneF16 = (t) => t.replace("  const c2W = useMemo(() => {", "  return useMemo(() => {")
       .replace(" useChatEreignisse(c2W.problemGemeldet); return c2W;   /* V2 F16 · zwilling:chat_ereignis_1219 (AUS : aucun effet) */", "")
-      .replace(/\nimport \{ useChatEreignisse \} from "\.\.\/modules\/v2\/kanal\/chatEreignis\.js";[^\n]*\/\/ V2 F16 \(19\.12\) : import en bas \(aucune ligne décalée\)\n$/, "\n");
+      .replace(/\nimport \{ useChatEreignisse, einmalTorSetzen \} from "\.\.\/modules\/v2\/ansicht\/kanal\/chatHost\.js";[^\n]*\/\/ V2 F16 \(19\.12\) : import en bas \(aucune ligne décalée\)\n$/, "\n");
     const c2 = ohneF16(lies("src/hooks/useC2Quellen.js")), c2Alt = basis("src/hooks/useC2Quellen.js");
     expect(c2.split("\n").length).toBe(c2Alt.split("\n").length);
     expect(c2.replace(' import { rechnungWoche } from "../lib/hotfixChiffresEinsatz1215.js"; import { weekIndexForDate } from "../lib/woche.js";   // hotfix:chiffres_einsatz_1215', "")
