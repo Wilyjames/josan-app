@@ -73,6 +73,7 @@ function SteuerungInhalt({ tabs, zuTab }) {
             {w.ziele.length
               ? <div className="v2e-reihe">{w.ziele.map((x) => <button key={x.tab} type="button" className="v2e-knopf" data-klein="" data-geste={`v2-steuerung-${x.tab}`} disabled={typeof zuTab !== "function"} onClick={() => zuTab(x.tab)}>{tt(x.label)}</button>)}</div>
               : <p className="v2e-leise">{tt("Kein Reiter dafür eingeschaltet.")}</p>}
+            {w.link ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" data-ziel-anker={w.link.anker} disabled={!w.link.verfuegbar}>{tt(w.link.label)}</button>{w.link.verfuegbar ? null : <span className="v2e-leise" data-nicht-verfuegbar="">{tt("noch nicht verfügbar")}</span>}</div> : null}
             {w.hinweis ? <p className="v2e-leise">{tt(w.hinweis)}</p> : null}
           </div>
         ))}

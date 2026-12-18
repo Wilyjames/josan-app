@@ -60,6 +60,9 @@ describe("Zwilling-Steuerung : 4 choix (E1-392) et gleiches Ziel (E1-394)", () =
     const html = r(h(V2Steuerung, { tabs: TABS, zuTab: () => {} }));
     for (const t of ["Ziele", "Verantwortliche und Vertretung", "Handlungsregeln", "Ergebniskontrolle", "Gleiches Ziel, vier Blickwinkel", "nicht gemessen", "Simulation · keine Änderungen am Einsatzplan", "Kein Reiter dafür eingeschaltet."]) expect(html).toContain(t);
     expect(html).toContain('data-geste="v2-steuerung-planspiel"');
+    // Ergebniskontrolle → l'écran V2 « v2.ergebnis » : pas encore dans la base, lien désactivé qui le dit
+    expect(html).toMatch(/data-ziel-anker="v2.ergebnis" disabled=""/);
+    expect(html).toContain("noch nicht verfügbar");
   });
 });
 
