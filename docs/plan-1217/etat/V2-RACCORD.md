@@ -69,8 +69,16 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   Rouge PRÉEXISTANT : keine-paie × ansicht/selbst/porten.js (V2-SELBST cd0f8379ba → modules/lohn/lohnGruppeQuelle.js…).
   Build rc 0, 139 assets, 0 hôte.
 
+- LOT 4b partie 3 : appStand `appStandTeilMelden` (parts d'autres hôtes, fusion stable) ; anschluss/zusatz.js lit state:fuhrpark,
+  state:material, state:unterkunft par la porte sGet INJECTÉE + le Katalog (file de zwillingRegler/stand.js), 1×/5 min, clé AUS = rien ;
+  hôte zwillingRegler/leitstand/laden.js (ligne sGet complétée + import sur ligne existante ; 314 lignes gardées). Vertretungsplan
+  (Büro) non lu (source via woche.js/vertretungQuelle.js). NICHT_GEPRUEFT → « in den Verdikten noch nicht geprüft (nur Personal) ».
+  Tests UTC + Berlin : zusatz-relais 6/6, 25 bancs Leitstand chargeant laden.js 50/50, juges 58/58, ecrans-echt 21/21, chromium 4/4,
+  lot5 17/17, anschluss-lesen 19/19, neuberechnen 18/18, registre 6/6 ; keine-paie 138/139 (rouge préexistant ansicht/selbst/porten.js).
+  Build rc 0, 139 assets, 0 hôte.
+
 ## PRÉSENT
-- LOT 4b partie 3 (relais Fahrzeuge/Unterkunft/Material/Büro/Katalog) : recherche des hôtes qui tiennent ces données.
+- LOT 4b livré (1–3) ; en attente : ordre de fusion / rebase des LOTS 6–7 sur 4b.
 
 ## FUTUR
 - LOT 6 convergence (écrans, Selbst, MZ, Terrain → anschluss) ; LOT 7 performance 16.4 (progression, interruption, p50/p95).
