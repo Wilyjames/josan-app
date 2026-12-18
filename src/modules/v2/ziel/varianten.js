@@ -227,7 +227,7 @@ export function zielSuche(mandatRoh = {}, zustand = {}, { analyse = true, limitJ
   const ruheMinuten = zustand.regeln && Number.isFinite(zustand.regeln.ruheMinuten) ? zustand.regeln.ruheMinuten : 0;
   const planFest = mandatRoh.planFest === true;
   const opt = { hebel: M.hebel, pruefer, cache: new Map(), index: typIndex(ressourcen), rIndex: new Map(ressourcen.map((r, i) => [r.id, i])), ruheMinuten,
-    festVon: festJe.size ? (id) => festJe.get(id) || null : null, festVertrauen: planFest, belegtBasis: null };
+    festVon: festJe.size ? (id) => festJe.get(id) || null : null, festVertrauen: planFest, belegtBasis: null, ...(zustand.regeln && zustand.regeln.fahrerRegel === true ? { fahrerRegel: true } : {}) };
   const zielIds = [...new Set([...M.geschuetzt, ...M.neue])].filter((id) => eng.has(id));
   const gSet = new Set(M.geschuetzt.filter((id) => eng.has(id)));
   // mode plan réel : une promesse ferme dont TOUS les postes sont tenus au plan n'entre pas dans la recherche ; ses
