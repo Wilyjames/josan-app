@@ -4,7 +4,7 @@
 // Sections : « Meine Abläufe », « Beteiligt », « Laufend · Kommend · Erledigt », Austausch, Schirme, Schwerpunkt.
 // Paie : objekte.lohn n'est JAMAIS affiché ; un Ablauf ou un pas de paie n'est pas nommé (seulement « bleibt in der
 // Lohnbuchhaltung », avec leur nombre). Lecture seule. Clé planspiel:innen_ansicht_1218 (AUS), lue par l'hôte.
-import InnenAnsicht, { label, umlautText, WERT_TEXT } from "./InnenAnsicht.jsx";
+import InnenAnsicht, { label, umlautText, schrittText, WERT_TEXT } from "./InnenAnsicht.jsx";
 import { pfadOder, SPEZIAL_CSS, tagKurz, liste, gelesen, NICHT_GELESEN } from "./_spezial.js";
 
 const ZEIGEN = 24;   // au-delà, le reste est replié (même seuil que OFFEN_MAX de la vue générique)
@@ -26,7 +26,7 @@ function AblaufListe({ liste: l }) {
     <li key={a.id}>
       <strong>{t(a.name) || "Ablauf"}</strong>
       {liste(a.meineSchritte).filter((s) => !s.lohn).length ? (
-        <ul className="p3a-namen">{liste(a.meineSchritte).filter((s) => !s.lohn).map((s) => <li key={s.nr}>{s.nr}. {t(s.titel)}</li>)}</ul>
+        <ul className="p3a-namen">{liste(a.meineSchritte).filter((s) => !s.lohn).map((s) => <li key={s.nr}>{s.nr}. {schrittText(String(s.titel || ""))}</li>)}</ul>
       ) : null}
     </li>
   );
