@@ -16,7 +16,7 @@ export const SERVER_JOBS = Object.freeze([
   "notify-auto-taeglich", "papierkorb-frist", "planungsfall-offen-erinnern", "psa-ausgabe-erinnern", "push-abo-erinnerung", "push-uhr",
   "push-uhr-kehraus", "s2-aufbewahrung", "s2-profil-austritt", "sicherung-taeglich", "signale-v2-digest", "smart-dauerauftraege",
   "tagesbericht-auto-erinnerung-morgen", "tagesbericht-auto-erinnerung-nachmittag", "team-anforderung-auto-erinnern", "unterkunft-fristen-glocken",
-  "v2-ereignisse-r10", "verlauf-archiv-tage", "vernetzung-tick", "waechter-uhr", "waisen-berechnen-stuendlich", "zwilling-kette-woche-mahnen",
+  "v2-befund-l2", "v2-ereignisse-r10", "verlauf-archiv-tage", "vernetzung-tick", "waechter-uhr", "waisen-berechnen-stuendlich", "zwilling-kette-woche-mahnen",
 ]);
 
 /** Le Bereich d'un job, lu dans son nom (préfixe) ; inconnu → « System ». */

@@ -16,6 +16,7 @@
 //  Rien n'est retiré : une ligne sans source reste dans le catalogue, avec son état.
 // ============================================================
 
+import { l2DefId } from "./l2.js";   // V2-TERRAIN L2 (18.12) : clé concept:v2_befund_l2_1218, AUS = rien ne change
 import { r10DefId } from "./r10.js";   // V2-TERRAIN R10 (18.12) : clé concept:v2_ereignisse_r10_1218, AUS = rien ne change
 
 /** Les profils qui réagissent, recopiés de `zwilling_ereignis_profile` (branche `v_alt`, la liste sûre). */
@@ -111,7 +112,7 @@ export const EREIGNISSE = Object.freeze([
 ]);
 
 export const ereignisDef = (id) => EREIGNISSE.find((e) => e.id === id) || null;
-export const ereignisDefFuerArt = (art) => EREIGNISSE.find((e) => e.art === art) || ereignisDef(r10DefId(art)) || null;   // R10 (18.12) : + les arts du serveur R10, clé AN seulement (AUS : null comme hier)
+export const ereignisDefFuerArt = (art) => EREIGNISSE.find((e) => e.art === art) || ereignisDef(r10DefId(art)) || ereignisDef(l2DefId(art)) || null;   // R10 (18.12) : + les arts du serveur R10, clé AN seulement (AUS : null comme hier)
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
