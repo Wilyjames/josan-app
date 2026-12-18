@@ -12,7 +12,7 @@ import { tagVon } from "../kern/index.js";
 
 export const heuteIso = () => tagVon(Math.floor(Date.now() / 60000));
 export const useAppStand = () => useSyncExternalStore(appStandAbonnieren, appStand, appStand);
-const ZEIGEN = [...pflichtQuellen(["personal"]), "Verfügbarkeit"];
+const ZEIGEN = [...pflichtQuellen(["personal"]), "Verfügbarkeit", "Mitarbeiter-Dokumente", "Schulungen"];   // LOT 4b : les deux dernières empêchent encore « bereit »
 
 export function QuellenBand() {
   const stand = useAppStand();

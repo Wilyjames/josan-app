@@ -8,6 +8,7 @@
 //  PUR : aucune horloge (le jour « heute » est passé par l'écran).
 // ============================================================
 import { anschlussLesen } from "./lesen.js";
+import { RICHTER_OHNE_LOHN } from "./juges/index.js";
 import { mitDatenstand, zustandZeile, fehlendeQuellen } from "./datenFehlen.js";
 import { personalPruefen } from "../personal/motor.js";
 import { koennenTeilen } from "../personal/fragen.js";
@@ -48,7 +49,7 @@ export function segmentText(s) {
 export function echtLesen(stand, { heute = "" } = {}) {
   const { von, bis } = wocheWaehlen(stand, heute);
   const s = stand || {};
-  const a = anschlussLesen({ weeks: s.weeks ?? null, sd: s.sd ?? null, verf: s.verf ?? null, antraege: s.antraege ?? null, qualis: s.qualis ?? null }, { von, bis });
+  const a = anschlussLesen({ weeks: s.weeks ?? null, sd: s.sd ?? null, verf: s.verf ?? null, antraege: s.antraege ?? null, qualis: s.qualis ?? null }, { von, bis, richter: RICHTER_OHNE_LOHN });   // LOT 4b : juges sans paie
   return { a, von, bis, gelesen: !!stand };
 }
 
@@ -162,7 +163,8 @@ export function echteKrise(stand, opt = {}) {
   const ereignisse = [
     ...p0.verdikte.filter((v) => v.zustand === "nicht_moeglich").map((v) => ({ art: "fehlt", text: `${v.baustelle} · ${v.tag}: ${v.fehlend.join(", ") || "Team unvollständig"}` })),
     ...doppelt.map((d) => ({ art: "fehlt", text: `${d.person} zweimal eingeplant · ${d.zeit} (${d.baustellen.join(" und ")})` })),
-    ...vg.fehlend.map((q) => ({ art: "offen", text: `Quelle nicht gelesen: ${q}` })),
+    ...[...new Set([...vg.fehlend, ...p0.verdikte.flatMap((v) => Object.entries(v.quellen || {}).filter(([, z]) => z !== "gelesen").map(([q]) => q))])]   // LOT 4b : aussi ce qui bloque « bereit »
+      .map((q) => ({ art: "offen", text: `Quelle nicht gelesen: ${q}` })),
     { art: "offen", text: NICHT_GEPRUEFT },
   ];
   return {

@@ -66,7 +66,8 @@ async function knipsen(page, name) {
 const pruefe = async (page, wo, anker) => {
   const t = await page.locator(`[data-anker="${anker}"]`).innerText();
   expect(t, `${wo} ${anker}`).toContain("Echte Daten · nur lesen");
-  expect(t, `${wo} ${anker}`).toMatch(/Qualifikationen: nicht gelesen/);
+  expect(t, `${wo} ${anker}`).toMatch(/Qualifikationen: gelesen/);
+  expect(t, `${wo} ${anker}`).toMatch(/Schulungen: nicht gelesen/);   // LOT 4b : ce qui bloque encore « bereit »
   expect(t, `${wo} ${anker}`).not.toContain("alle Daten erfunden");
   expect(await page.locator(`[data-anker="${anker}"] [data-zustand="bereit"]`).count(), `${wo} ${anker} : jamais bereit`).toBe(0);
   expect(await page.evaluate(breitOk), `${wo} ${anker} : pas de défilement en largeur`).toSatisfy(([a, b]) => a <= b);
@@ -85,7 +86,7 @@ describe("V2-RACCORD LOT 4 · écrans sur données réelles dans Chromium (clé 
       await pruefe(page, wo, "v2.wochenplan.band");
       await page.locator('tr[data-engagement="KW51-2026|2|2"] button.v2e-vd').click();
       const wpId = await page.locator('[data-anker="v2.wochenplan.band"] [data-verdikt]').getAttribute("data-verdikt");
-      expect(await page.locator('[data-anker="v2.wochenplan.band"] [data-verdikt]').innerText()).toMatch(/Daten fehlen/);
+      expect(await page.locator('[data-anker="v2.wochenplan.band"] [data-verdikt]').innerText()).toMatch(/zu bestätigen/);   // LOT 4b : sources obligatoires lues ; Dokumente/Schulungen bloquent encore « bereit »
       await knipsen(page, `echt-wochenplan-${wo}`);
       // ② Lage : mêmes ids
       await page.evaluate(() => window.__zeigen("lage"));

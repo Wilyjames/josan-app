@@ -24,3 +24,12 @@ V2 sont identiques à l'octet (bandeau « alle Daten erfunden »).
   « nicht gelesen » → aucun verdict réel n'est « bereit » ; Fahrzeug, Unterkunft, Material, Büro, Katalog : non lus, dit à l'écran.
 
 Paie : rien lu (ni woche.js, ni lohn*, ni vertretungQuelle.js ; banc `anschluss-lesen-1217.test.js`). Aucun message, aucune affectation.
+
+## Juges sans paie (V2-RACCORD LOT 4b)
+- `src/modules/v2/anschluss/juges/` : `qualifikationAm`, `abwesendAm` (oui/non, jamais le motif), `inSchulungAm`, écrits à partir des
+  données déjà passées au relais (state:qualis, state:antraege) avec les briques pures de la maison ; donnée manquante →
+  « nicht gelesen ». Injectés dans la lecture réelle (`RICHTER_OHNE_LOHN`) : Qualifikationen et Abwesenheiten deviennent « gelesen ».
+- Cas d'équivalence (attendus explicites) : `juges/__tests__/_faelle.js` (22 Qualifikationen, 24 Abwesenheiten, 9 Schulungen) —
+  à rejouer contre les juges de la maison par la fenêtre autorisée à lire la paie. Table des titres recopiée, gardée contre la source.
+- « bereit » reste impossible : le moteur personal compte aussi « Mitarbeiter-Dokumente » (juge `maPlanbar`) et « Schulungen »
+  (données non tenues par l'hôte du plan) ; le bandeau et la Krise le disent.

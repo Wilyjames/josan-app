@@ -11,10 +11,10 @@
 export const QUELLEN = Object.freeze([
   { name: "Wochenplan", feld: "weeks", herkunft: "app_state plan:week:<tag>", lot: "personal (R-B), dossier (T-A), ziel (T-B)", pflicht: ["personal", "fahrzeug", "betten", "material"] },
   { name: "Stammdaten", feld: "sd", herkunft: "app_state app:stammdaten (mitarbeiter[].id/name/kuerzel)", lot: "personal (R-B)", pflicht: ["personal"] },
-  { name: "Qualifikationen", feld: "qualis", herkunft: "app_state state:qualis + Richter qualifikationFuer", lot: "personal (R-B)", pflicht: ["personal"] },
+  { name: "Qualifikationen", feld: "qualis", herkunft: "app_state state:qualis + Richter qualifikationFuer (Echtdaten: anschluss/juges qualifikationAm, ohne Lohn)", lot: "personal (R-B)", pflicht: ["personal"] },
   { name: "Mitarbeiter-Dokumente", feld: "maDokumente", herkunft: "app_state state:dokumente + Richter maPlanbar", lot: "personal (R-B)", pflicht: [] },
-  { name: "Abwesenheiten", feld: "antraege", herkunft: "app_state state:antraege + Richter abwesenheitAm (nur ob, nie warum)", lot: "personal (R-B)", pflicht: ["personal"] },
-  { name: "Schulungen", feld: "schulungen", herkunft: "Schulungen + Richter schulungAm", lot: "personal (R-B)", pflicht: [] },
+  { name: "Abwesenheiten", feld: "antraege", herkunft: "app_state state:antraege + Richter abwesenheitAm (nur ob, nie warum; Echtdaten: anschluss/juges abwesendAm, ohne Lohn)", lot: "personal (R-B)", pflicht: ["personal"] },
+  { name: "Schulungen", feld: "schulungen", herkunft: "Schulungen + Richter schulungAm (anschluss/juges inSchulungAm, ohne Lohn; Daten noch nicht im Relais)", lot: "personal (R-B)", pflicht: [] },
   { name: "Verfügbarkeit", feld: "verf", herkunft: "app_state state:verf", lot: "personal (R-B)", pflicht: [] },
   { name: "Fahrzeuge", feld: "fahrzeuge", herkunft: "app_state state:fuhrpark (fahrzeuge)", lot: "ressourcen (R-C)", pflicht: ["fahrzeug"] },
   { name: "Fahrzeug-Zuordnungen", feld: "fahrzeugZuordnungen", herkunft: "app_state state:fuhrpark (zuordnungen)", lot: "ressourcen (R-C), dossier (T-A)", pflicht: ["fahrzeug"] },
