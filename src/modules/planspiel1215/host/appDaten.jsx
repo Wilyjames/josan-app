@@ -14,7 +14,7 @@ import { baustellenQuellen, baustellenNamenLesen, lesezeit } from "./baustellenQ
 import { einstellenBauen, eingabeAus, einstellenZusatz, autonomieWert, sollZusatz, sollGestenAn, sollGestenWert } from "./gestenBruecke.js";
 import { autopilotNetzAn, autopilotZusatz, netzZusatz, a3Wert } from "./gestenBruecke.js";
 import { tor } from "../../zwillingRegler/leitstand/laden.js";
-import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, jumeauLiveAn, baustellenAn } from "./schalter.js"; import { pulsRelesenBauen } from "./pulsLesen.js";   /* JUMEAU LIVE 1218 · E2 (AUS : rien) */ import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js";
+import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, jumeauLiveAn, baustellenAn } from "./schalter.js"; import { seitBlickAn } from "../seit/schalter.js";   /* JUMEAU LIVE 1218 · E3 (AUS : rien) */ import { pulsRelesenBauen } from "./pulsLesen.js";   /* JUMEAU LIVE 1218 · E2 (AUS : rien) */ import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js";
 import { createRoot } from "react-dom/client";
 import Einstellen from "./einstellen/Einstellen.jsx";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
 import { innenMotorAn, innenQuellen, innenStammdatenLesen } from "./innen.js"; import { innenMotorBauen } from "./innenMotor.jsx";   // INTÉRIEURS 1218 (AUS : rien)
@@ -41,6 +41,9 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   // PLANSPIEL A3 17.12. (clé planspiel:autopilot_netz_1217, AUS : rien n'est lu) : les niveaux de l'Autopilot, Leitung seulement
   const teil = q._teil instanceof Set ? q._teil : null; if (teil) delete q._teil;   // JUMEAU LIVE 1218 · E2 : relecture ciblée (AUS : jamais posé)
   if (autopilotNetzAn(q.karte) && PLANSPIEL_LEITUNG.includes(profil) && (!teil || teil.has("autopilotStufen"))) { try { const s = await tor("autopilot_stufen_lesen", {}); q.autopilotStufen = s && !s.fehler ? s : null; } catch { q.autopilotStufen = null; } }
+  // JUMEAU LIVE 1218 · E3 (planspiel:seit_blick_1218) : le Verlauf, par la porte de l'app tabelleLesen, depuis la dernière heure lue — à
+  // l'ouverture, à chaque relecture complète et à chaque réveil du pouls (« fil » dans _teil) ; AUS : rien n'est lu, q.fil n'existe pas
+  if (seitBlickAn() && PLANSPIEL_PROFILE.includes(profil) && (!teil || teil.has("fil"))) { try { const { seitLesen } = await import("./seitHost.jsx"); q.fil = await seitLesen(app, profil); } catch { q.fil = { verlauf: null }; } }
   const lesen = alleLesen(q, { profil, heute });
   const rechte = rechteAus(q, profil);
   const w = werteAus({ soll: q.soll, regler: q.regler, selbst: q.selbst });
@@ -59,6 +62,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
     } catch { app.baustellen = null; }
   }
   app.lesen = lesen;
+  if (app._seit && seitBlickAn()) { try { const { seitZeigen } = await import("./seitHost.jsx"); seitZeigen(app); } catch { /* ville pas prête : la lecture suivante montera le journal */ } }   // E3 : le journal dans l'en-tête de la ville
   // O7 : un chunk à part (fiche.js + son relevé, ≈ 140 ko gz), attendu à l'ouverture de l'onglet. KORREKTUR 16.12 (lot 3) : le
   // chargement « à la demande » du lot 1 est retiré — tant que la fiche n'était pas là, la ville retombait sur le nom de la
   // maquette (« Sakra vor Ort », « Übungswelt » : banc planspiel-1215-sicherheit rouge). La fiche est là avant le premier clic.
@@ -75,13 +79,14 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
       if (document.hidden || !document.querySelector(".ps1215 .pl-svg")) return;
       const puls = jumeauLiveAn() ? window.PL_PULS || null : null; if (puls && puls.lebt()) { puls.zeigen(); return; }   // JUMEAU LIVE 1218 · E2 : canal vivant = les sonnettes suffisent ; sinon ce battement est le filet (AUS : null)
       try { const d = await LESER.dossiers({ profil: app._profil, heute: app._heute }); if (d && !d.fehler) { app._q = { ...app._q, dossiers: d }; app.lesen = alleLesen(app._q, { profil: app._profil, heute: app._heute }); neuMalen(); if (puls) puls.gelesen(); } } catch { /* lecture tombée : rien ne bouge */ }
+      if (app._seit && seitBlickAn()) { try { const { seitLesen, seitZeigen } = await import("./seitHost.jsx"); app._q = { ...app._q, fil: await seitLesen(app, app._profil) }; app.lesen = alleLesen(app._q, { profil: app._profil, heute: app._heute }); seitZeigen(app); } catch { /* lecture tombée : la dernière image reste */ } }   // E3 : le filet de 60 s relit aussi le Verlauf
     };
     app._relesen = setTimeout(tick, 60000);
   }
   const nachher = () => appDatenLaden(app, profil, (laden && laden.voll) || laden).then(neuMalen);   // JUMEAU LIVE 1218 · E2 : après une relecture ciblée, « Ja » relit toujours TOUT (AUS : laden.voll n'existe pas)
   if (jumeauLiveAn()) {   // JUMEAU LIVE 1218 · E2 (planspiel:jumeau_live_1218) : la relecture ciblée que le pouls demande ; AUS : rien
     const voll = (laden && laden.voll) || laden;
-    app.pulsRelesen = pulsRelesenBauen({ app, leser: LESER, voll: nachher, teil: (qq) => appDatenLaden(app, profil, Object.assign(async () => qq, { voll })).then(neuMalen) });
+    app.pulsRelesen = pulsRelesenBauen({ app, leser: LESER, voll: nachher, teil: (qq) => appDatenLaden(app, profil, Object.assign(async () => qq, { voll })).then(neuMalen), fil: seitBlickAn() && PLANSPIEL_PROFILE.includes(profil) });
     try { if (typeof window !== "undefined" && window.PL_PULS) window.PL_PULS.gelesen(); } catch { /* pouls arrêté */ }
   }
   app.einstellen = einstellenBauen({ profil, quellen: q, rechte, nachher });

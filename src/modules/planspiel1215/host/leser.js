@@ -13,6 +13,7 @@ import { lesenWasWaere } from "../lesen/wasWaere.js";     // O4 fusionné (15.12
 import { lesenLaeuft } from "../lesen/laeuft.js";
 import { lesenGeschichten } from "../lesen/geschichten.js";   // O9 fusionné (15.12.)         // O8 fusionné (15.12.) ; O7 (fiche.js) : chargé par import() à l'ouverture (fiche.gen.json 1,4 Mo)
 import { quellenFuer } from "./quellenLeser.js";
+import { lesenFil } from "../lesen/fil.js";   // JUMEAU LIVE 1218 · E3 (planspiel:seit_blick_1218) : le fil, seulement si l'hôte a lu le Verlauf
 
 const FAKTISCH = "faktisch";
 
@@ -44,6 +45,10 @@ export function alleLesen(quellen, { profil, heute, versuche = [] }, leser = LES
       const r = f(je[n] || q, { profil, heute });
       aus[n] = r && Array.isArray(r.eintraege) ? r : { stand: "fehler", eintraege: [], nichtGemessen: [n] };
     } catch { aus[n] = { stand: "fehler", eintraege: [], nichtGemessen: [n] }; }
+  }
+  // JUMEAU LIVE 1218 · E3 : q.fil n'existe que clé planspiel:seit_blick_1218 AN (host/seitHost.jsx) ; AUS : les six lectures d'hier
+  if (q.fil && typeof q.fil === "object") {
+    try { aus.fil = lesenFil(q.fil, { profil, heute, selbst: null }); } catch { aus.fil = { stand: "nicht gelesen", eintraege: [], gebaeude: {}, anzahl: null, ausgeblendet: null, nichtGemessen: ["verlauf"] }; }
   }
   return aus;
 }
