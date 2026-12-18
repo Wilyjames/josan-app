@@ -1,0 +1,79 @@
+// ============================================================
+//  V2 · ÜBERWACHUNG · V2Ueberwachung.jsx (plan 1217, V2-TERRAIN LOT R8, concept 13.3 et 14.7) — par Bereich : ce qui « läuft am
+//  Server » et ce qui ne tourne « nur mit offenem Browser » ; la dernière publication d'un navigateur ; « nicht mehr gemeldet »
+//  compté à part de « geschlossen ». LECTURE seule (zwilling_ueberwachung_stand, Geschäftsführung) ; rien n'est écrit ni envoyé.
+//  Clé concept:v2_ueberwachung_1218 : `ueberwachungDazu(el)` rend `el` LUI-MÊME quand elle est AUS (aucune lecture).
+// ============================================================
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { tt } from "../../../../i18n.js";
+import { V2Stil, NeuMarke } from "../Teile.jsx";
+import { ueberwachungAn } from "./schalter.js";
+import { ueberwachungBild, standLesen } from "./modell.js";
+
+async function echtesRpc(name, args) {
+  const { supabase } = await import("../../../../supabase.js");
+  const { data, error } = await supabase.rpc(name, args);
+  if (error) throw error;
+  return data;
+}
+const online = () => (typeof navigator === "undefined" || navigator.onLine !== false);
+
+export function UeberwachungAnsicht({ roh, laedt = false, onNeu = null }) {
+  const b = useMemo(() => ueberwachungBild(roh && !roh.fehler ? roh : null), [roh]);
+  const fehler = roh && roh.fehler ? roh.text : null;
+  return (
+    <section className="v2e" aria-label={tt("Überwachung ohne offenen Browser")} data-anker="v2.ueberwachung" data-gelesen={b.gelesen ? "ja" : "nein"}>
+      <V2Stil />
+      <div className="v2e-karte v2e-neu" data-held="">
+        <NeuMarke />
+        <p className="v2e-ueber">{tt("Selbstständigkeit · Überwachung")}{b.stand ? ` · ${tt("Stand")} ${b.stand}` : ""}</p>
+        <h2>{tt("Was läuft ohne offenen Browser?")}</h2>
+        <p className="v2e-kopie" role="note" data-v2u-band="">{tt(laedt ? "Wird gelesen …" : fehler || b.band)}</p>
+        <p data-v2u-faelle=""><b>{tt("Befunde")}:</b> {tt(b.faelleText)}</p>
+        <p className="v2e-leise">{tt(b.nichtMehrGemeldetSatz)}</p>
+        {onNeu ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-geste="v2-ueberwachung-neu" onClick={onNeu} disabled={laedt}>{tt("Neu lesen")}</button></div> : null}
+      </div>
+      {b.bereiche.map((x) => (
+        <details key={x.bereich} className="v2e-karte" data-bereich={x.bereich}>
+          <summary><b>{tt(x.bereich)}</b> · {x.server.length} {tt("am Server")}{x.browser.length ? <> · <b>{x.browser.length} {tt("nur mit offenem Browser")}</b></> : null}</summary>
+          <div className="v2e-stapel">
+            {x.browser.map((p) => (
+              <div key={p.id} className="v2e-ergebnis" data-ton="warn" data-laeuft="browser" data-produzent={p.id}>
+                <p><b>{tt(p.text)}</b> · {tt(p.laeuft)}</p>
+                {p.zuletzt ? <p className="v2e-leise">{tt("Letzte Meldung")}: {tt(p.zuletzt)}</p> : null}
+                {p.hinweis ? <p className="v2e-leise">{tt(p.hinweis)}</p> : null}
+              </div>
+            ))}
+            {x.server.map((s) => (
+              <div key={s.name} className="v2e-vgl-zeile" data-laeuft="server" data-job={s.name} data-zustand={s.zustand}>
+                <span>{s.name}</span>
+                <span>{s.zustand === "nicht gelesen" ? <span className="v2e-ng">{tt("nicht gelesen")}</span> : tt(s.zustand)}{s.zuletzt ? ` · ${tt("zuletzt")} ${s.zuletzt}` : ""}{s.status ? ` · ${tt(s.status)}` : ""}</span>
+              </div>
+            ))}
+          </div>
+        </details>
+      ))}
+      <p className="v2e-leise">{tt("Bereich nach dem Namen des Server-Jobs. Ob ein Job wirklich läuft, sagt nur seine letzte Ausführung.")}</p>
+    </section>
+  );
+}
+
+/** `rpc` : bancs (sinon le client serveur de l'app, chargé au premier appel). Hors ligne : rien n'est lu, l'écran le dit. */
+export function V2Ueberwachung({ rpc = null } = {}) {
+  const [roh, setRoh] = useState(null);
+  const [laedt, setLaedt] = useState(false);
+  const lesen = useCallback(async () => {
+    if (!online()) { setRoh({ fehler: true, code: "offline", text: "Offline: nicht gelesen." }); return; }
+    setLaedt(true);
+    setRoh(await standLesen(rpc || echtesRpc));
+    setLaedt(false);
+  }, [rpc]);
+  useEffect(() => { lesen(); }, [lesen]);
+  return <UeberwachungAnsicht roh={roh} laedt={laedt} onNeu={lesen} />;
+}
+
+/** Le relais de l'onglet Autonomie : clé AUS → `el` lui-même ; AN → la surveillance sous la Selbstständigkeit. */
+export function ueberwachungDazu(el) {
+  if (!ueberwachungAn()) return el;
+  return <>{el}<V2Ueberwachung /></>;
+}

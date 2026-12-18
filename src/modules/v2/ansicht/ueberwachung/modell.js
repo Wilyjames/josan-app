@@ -54,3 +54,15 @@ export function ueberwachungBild(stand) {
     schreibt: false,
   };
 }
+
+const FEHLT = new Set(["42883", "PGRST202"]);
+/** La porte de lecture : `rpc` injecté par l'écran (jamais importé ici : keine-paie). Refus / absence → { fehler, code, text }. */
+export async function standLesen(rpc) {
+  if (typeof rpc !== "function") return { fehler: true, code: "", text: "nicht gelesen" };
+  try { const d = await rpc("zwilling_ueberwachung_stand", {}); return d && Array.isArray(d.quellen) ? d : { fehler: true, code: "", text: "nicht gelesen" }; }
+  catch (e) {
+    const code = String((e && e.code) || "");
+    return { fehler: true, code, text: code === "55000" ? "Die Überwachung ist am Server aus." : code === "42501" ? "Nur die Geschäftsführung sieht die Überwachung."
+      : FEHLT.has(code) ? "Die Lesefunktion fehlt am Server (Migration nicht gesetzt): nicht gelesen." : "nicht gelesen" };
+  }
+}

@@ -84,7 +84,7 @@ function Inhalt({ porten, nurLesen }) {
 
 /** `porten` : bancs (sinon les portes de la page). Clé AUS : null, aucune lecture. */
 export function V2Selbst({ porten = null, nurLesen = false } = {}) {
-  if (!v2SelbstAn()) return null; if (selbstFaelleAn()) return <SelbstFaelle porten={porten} nurLesen={nurLesen} />;   /* V2-SELBST (`concept:v2_selbst_faelle_1217` ; AUS : la suite telle quelle) */
-  return <Inhalt porten={porten} nurLesen={nurLesen} />;
+  if (!v2SelbstAn()) return null; if (selbstFaelleAn()) return ueberwachungDazu(<SelbstFaelle porten={porten} nurLesen={nurLesen} />);   /* V2-SELBST (`concept:v2_selbst_faelle_1217` ; AUS : la suite telle quelle) */
+  return ueberwachungDazu(<Inhalt porten={porten} nurLesen={nurLesen} />);   // V2-TERRAIN R8 : concept:v2_ueberwachung_1218 AN → la surveillance dessous ; AUS : l'élément tel quel
 }
-import { selbstFaelleAn } from "./selbst/schalter.js"; import { SelbstFaelle } from "./selbst/SelbstFaelle.jsx";   // V2-SELBST (fenêtre V2-SELBST, 18.12) — import en bas
+import { selbstFaelleAn } from "./selbst/schalter.js"; import { SelbstFaelle } from "./selbst/SelbstFaelle.jsx"; import { ueberwachungDazu } from "./ueberwachung/V2Ueberwachung.jsx";   // V2-SELBST (fenêtre V2-SELBST, 18.12) — import en bas
