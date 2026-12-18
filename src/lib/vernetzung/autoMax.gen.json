@@ -1094,7 +1094,7 @@
   },
   "D2.ln.erloes": {
    "domaene": "ln",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 2,
    "paie": false
   },
@@ -1130,7 +1130,7 @@
   },
   "D2.ln.pruefung": {
    "domaene": "ln",
-   "deckel": 2,
+   "deckel": 4,
    "gesten": 6,
    "paie": false
   },
@@ -1226,19 +1226,19 @@
   },
   "D2.projektierung.planErneuern": {
    "domaene": "projekte",
-   "deckel": 2,
+   "deckel": 4,
    "gesten": 1,
    "paie": false
   },
   "D2.projektierung.planLesen": {
    "domaene": "projekte",
-   "deckel": 2,
+   "deckel": 4,
    "gesten": 2,
    "paie": false
   },
   "D2.projektierung.pruefung": {
    "domaene": "projekte",
-   "deckel": 2,
+   "deckel": 4,
    "gesten": 2,
    "paie": false
   },
@@ -1250,7 +1250,7 @@
   },
   "D2.projektierung.tafelAufgaben": {
    "domaene": "projekte",
-   "deckel": 2,
+   "deckel": 4,
    "gesten": 1,
    "paie": false
   },
