@@ -106,6 +106,22 @@ export function umlautText(t) {
   return o;
 }
 
+/** Étapes du catalogue qui arrivent en ids bruts (« ersatz_schichten_suchen (Kern) »). */
+export const SCHRITT_TEXT = {
+  ersatz_schichten_suchen: "Ersatz für die Schichten suchen",
+  ersatz_nachweis_pruefen: "Nachweise des Ersatzes prüfen",
+};
+/** Titre d'étape → allemand : un id snake_case passe par SCHRITT_TEXT puis label(), le profil entre
+ *  parenthèses prend une majuscule ; tout autre texte passe par umlautText. */
+export function schrittText(t) {
+  const m = typeof t === "string" ? /^([a-z0-9]+(?:_[a-z0-9]+)+)(?:\s*\(([^)]*)\))?$/.exec(t.trim()) : null;
+  if (!m) return umlautText(t);
+  const basis = SCHRITT_TEXT[m[1]] || umlautText(label({}, m[1]));
+  if (!m[2]) return basis;
+  const p = umlautText(label({}, m[2]));
+  return `${basis} (${p})`;
+}
+
 /** Une date ISO → « 18.12.2026 » ; tout autre texte tel quel. */
 export function datumText(v) {
   const m = typeof v === "string" ? ISO.exec(v) : null;
@@ -251,7 +267,7 @@ function AblaufListe({ liste }) {
         {Array.isArray(a.schritte) && a.schritte.length > 0 && (
           <ol className="pi-schritte">{a.schritte.map((s, i) => (
             <li key={`${s.nr}-${i}`} className="pi-schritt" data-offen={istZahl(s.offen) && s.offen > 0 ? "" : undefined}>
-              {s.nr}. {umlautText(s.titel)}{istZahl(s.offen) && s.offen > 0 ? <> · <b>{zahlText(s.offen)} offen</b></> : null}
+              {s.nr}. {schrittText(s.titel)}{istZahl(s.offen) && s.offen > 0 ? <> · <b>{zahlText(s.offen)} offen</b></> : null}
             </li>
           ))}</ol>
         )}

@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
-import InnenAnsicht, { ZEILEN_MAX, ART_TEXT, WERT_TEXT, label, umlautText, zielDomaene, ZIEL_DOMAENE, trifft, INNEN_ANSICHT_SCHALTER, wertText, kwText, datumText, zielName, KARTEN_MAX, OFFEN_MAX } from "../InnenAnsicht.jsx";
+import InnenAnsicht, { ZEILEN_MAX, ART_TEXT, WERT_TEXT, label, umlautText, schrittText, zielDomaene, ZIEL_DOMAENE, trifft, INNEN_ANSICHT_SCHALTER, wertText, kwText, datumText, zielName, KARTEN_MAX, OFFEN_MAX } from "../InnenAnsicht.jsx";
 import { innenCss, JETONS } from "../stil.js";
 import { regelUi, regelPaie } from "../../../../__tests__/planspiel-1215-garde/_regeln.js";
 import { DOMAENEN, PFADE } from "./_daten.js";
@@ -155,6 +155,11 @@ describe("Vue d'un intérieur", () => {
   });
   it("umlauts du catalogue à l'affichage (liste de mots sûrs), libellés du Wochenplan", () => {
     expect(umlautText("Ersatz fuer Anna")).toBe("Ersatz für Anna");
+    expect(schrittText("ersatz_schichten_suchen (Kern)")).toBe("Ersatz für die Schichten suchen (Kern)");
+    expect(schrittText("ersatz_nachweis_pruefen (einsatzleiter)")).toBe("Nachweise des Ersatzes prüfen (Einsatzleiter)");
+    expect(schrittText("unbekannt_schritt_fuer_tuev")).toBe("Unbekannt schritt für tuev");
+    expect(schrittText("Ersatz fuer Anna")).toBe("Ersatz für Anna");
+    expect(html({ titel: "T", stand: {}, objekte: [], ablaeufe: [{ name: "Ersatz fuer betroffene Schichten", laufend: 1, schritte: [{ nr: 1, titel: "ersatz_schichten_suchen (Kern)" }] }] })).not.toMatch(/ersatz_schichten_suchen|fuer/);
     expect(umlautText("Rueckgabe pruefen, faellig, Aenderung, Groesse")).toBe("Rückgabe prüfen, fällig, Änderung, Größe");
     expect(umlautText("Feuer, neue Quelle, aktuell, Dauer")).toBe("Feuer, neue Quelle, aktuell, Dauer");
     for (const k of ["kasten", "schicht", "sperre", "woche"]) expect(ART_TEXT[k]).toBeTruthy();
