@@ -1,6 +1,7 @@
 // ============================================================
 //  V2 · KRISE · RESPONSABLE PAR CONFIRMATION dans Chromium (compte 2, lot F37 = audit P lot P-C, concept 9.5 l. 694 / l. 821) —
-//  le vrai V2Krise, clés AN (ecran_krise, krise_voll, bestaetigung_verantwortlich), 390 sombre et 1280 clair, avec les vrais gestes :
+//  les vrais blocs de ansicht/verantwortlich/ sur la vraie journée (chronikBild), clé AN, 390 sombre et 1280 clair, vrais gestes
+//  (KriseChronik est en zone interdite : son branchement est le patch docs/plan-1217/compte2/besoins/verantwortlich-kriseChronik.patch) :
 //  ① « Verantwortlich festlegen » sur le Mietwagen → « Einsatzleitung » « festgelegt » (sur la copie) ;
 //  ② 16:25 : « Gescheitert: Bett … » et « übernimmt Unterkunft (vorgeschlagen) » ; ③ 0 requête, 0 erreur, pas de défilement en largeur,
 //  pas de <select>. DONNÉES INVENTÉES (ch. 09).
@@ -11,14 +12,23 @@ import { chromiumOeffnen, buendeln } from "../../../../../__tests__/mod-gemeinsa
 
 const SCHRIFT = "html,body{margin:0;font-family:var(--jf);background:var(--grund)}#wurzel{padding:1rem;max-width:120rem;margin:0 auto;display:flex;flex-direction:column;gap:1rem}";
 const BUEHNE = `
-import { createElement as h } from "react";
+import { createElement as h, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
-import { V2Krise } from "src/modules/v2/ansicht/V2Krise.jsx";
-const KARTE = { "concept:v2_ecran_krise_1217": "an", "concept:v2_krise_voll_1218": "an", "concept:v2_bestaetigung_verantwortlich_1219": "an" };
+import { chronikBild } from "src/modules/v2/ansicht/krise/uebung.js";
+import { BedingungenVerantwortlich, TeilstandVier } from "src/modules/v2/ansicht/verantwortlich/KriseVerantwortlich.jsx";
+const KARTE = { "concept:v2_bestaetigung_verantwortlich_1219": "an" };
 _readFromFuerBank(KARTE); schalterLeserSetzen(() => KARTE);
-window.__zeigen = () => { const w = document.getElementById("wurzel"); if (window.__root) window.__root.unmount(); window.__root = createRoot(w); window.__root.render(h(V2Krise)); };
+const c = chronikBild();
+function Probe() {
+  const [stellen, setStellen] = useState({}); const [n, setN] = useState(3);
+  return h("div", { className: "v2e-karte", "data-anker": "v2.krise.chronik" },
+    h(BedingungenVerantwortlich, { c, n, stellen, setzen: setStellen }),
+    h("ol", null, c.schritte.map((x) => h("li", { key: x.i, "data-schritt": x.i }, h("button", { type: "button", onClick: () => setN(x.i) }, x.zeit)))),
+    h("div", { className: "v2e-ergebnis" }, h(TeilstandVier, { c, n, stellen })));
+}
+window.__zeigen = () => { const w = document.getElementById("wurzel"); if (window.__root) window.__root.unmount(); window.__root = createRoot(w); window.__root.render(h(Probe)); };
 `;
 
 let c, skript;

@@ -1,6 +1,9 @@
 // ============================================================
-//  V2 · KRISE · RESPONSABLE PAR CONFIRMATION (compte 2, lot F37 = audit P lot P-C) — concept 9.5 l. 694 et concept 9.5 l. 821.
-//  ① clé AUS (absente, « aus », « AN », « true », « », « ein ») : KriseChronik rend, à l'octet, le fichier de la base 975579de5c ;
+//  V2 · RESPONSABLE PAR CONFIRMATION (compte 2, lot F37 = audit P lot P-C) — concept 9.5 l. 694 et concept 9.5 l. 821.
+//  Fichiers à moi : src/modules/v2/ansicht/verantwortlich/** ; ansicht/krise/** est une zone interdite : son branchement est le
+//  patch docs/plan-1217/compte2/besoins/verantwortlich-kriseChronik.patch (pour le compte 1).
+//  ① KriseChronik.jsx = la base à l'octet ; le patch s'applique ; KriseChronik patché, clé AUS (absente, « aus », « AN », « true »,
+//     « », « ein ») = la base à l'octet au rendu, et clé AN montre les blocs ;
 //  ② concept 9.5 (16:12) : chaque confirmation a une Stelle (défaut + source), le geste la fixe SUR LA COPIE ;
 //  ③ concept 9.5 (échec partiel) : erhalten / gescheitert / offen / ohne Antwort, chiffrés sur la journée du ch. 09 ;
 //  ④ clé AN : le rendu porte le geste, les quatre états et le responsable de reprise ; ni <select>, ni px, rien d'écrit.
@@ -12,8 +15,7 @@ import { describe, it, expect, afterEach, afterAll } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
-import { chronikBild, BEDINGUNGEN } from "../uebung.js";
-import { KriseChronik } from "../KriseChronik.jsx";
+import { chronikBild, BEDINGUNGEN } from "../../krise/uebung.js";
 import { BedingungenVerantwortlich, TeilstandVier } from "../KriseVerantwortlich.jsx";
 import {
   V2_BESTAETIGUNG_VERANTWORTLICH, verantwortlichAn, bestaetigungsStand, verantwortlichSetzen, stelleVon, minuteVon,
@@ -23,28 +25,65 @@ import {
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const BASIS = "975579de5c";
 const DATEI = "src/modules/v2/ansicht/krise/KriseChronik.jsx";
-const TMP = path.join(WURZEL, "src/modules/v2/ansicht/krise", `_basisChronik.${process.pid}.tmp.jsx`);
+const PATCH = path.join(WURZEL, "docs/plan-1217/compte2/besoins/verantwortlich-kriseChronik.patch");
+const KRISE = path.join(WURZEL, "src/modules/v2/ansicht/krise");
+const ANSICHT = path.join(WURZEL, "src/modules/v2/ansicht");
+const TMP = (n) => path.join(__dirname, `_${n}.${process.pid}.tmp.jsx`);
+const tmpDateien = [];
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
-afterAll(() => { try { fs.unlinkSync(TMP); } catch { /* déjà parti */ } });
+afterAll(() => { for (const f of tmpDateien) try { fs.unlinkSync(f); } catch { /* déjà parti */ } });
 
+const basisText = () => execFileSync("git", ["show", `${BASIS}:${DATEI}`], { cwd: WURZEL, encoding: "utf8" });
+/** Le texte de KriseChronik, posé hors de la zone (imports relatifs rendus absolus), puis importé. */
+async function laden(name, text) {
+  const f = TMP(name);
+  fs.writeFileSync(f, text.replace(/from "\.\//g, `from "${KRISE}/`).replace(/from "\.\.\//g, `from "${ANSICHT}/`));
+  tmpDateien.push(f);
+  return (await import(/* @vite-ignore */ f)).KriseChronik;
+}
+function gepatcht() {
+  const ein = TMP("basisRoh"), aus = TMP("gepatchtRoh");
+  fs.writeFileSync(ein, basisText()); tmpDateien.push(ein, aus);
+  execFileSync("patch", ["-s", "-o", aus, ein, PATCH]);
+  return fs.readFileSync(aus, "utf8");
+}
 const c = chronikBild();
 const idx = (zeit, art) => c.schritte.findIndex((s) => s.zeit.endsWith(zeit) && (!art || s.art === art));
 
-describe("① concept 9.5 · clé AUS = la chronologie d'avant, à l'octet", () => {
+describe("① concept 9.5 · KriseChronik intact sur ma branche ; patché et clé AUS = la base à l'octet", () => {
   it("la clé se lit seulement « an »", () => {
     for (const v of [undefined, "aus", "AN", "true", "", "ein"]) { karte(v === undefined ? {} : { [V2_BESTAETIGUNG_VERANTWORTLICH]: v }); expect(verantwortlichAn()).toBe(false); }
     karte({ [V2_BESTAETIGUNG_VERANTWORTLICH]: "an" }); expect(verantwortlichAn()).toBe(true);
   });
-  it("KriseChronik (start 0 → 9) = le fichier de la base, pour chaque valeur AUS", async () => {
-    fs.writeFileSync(TMP, execFileSync("git", ["show", `${BASIS}:${DATEI}`], { cwd: WURZEL, encoding: "utf8" }));
-    const { KriseChronik: Basis } = await import(/* @vite-ignore */ TMP);
+  it("KriseChronik.jsx = la base à l'octet tant que personne d'autre ne l'a changé ; sinon le patch y est en entier ou pas du tout", () => {
+    const jetzt = fs.readFileSync(path.join(WURZEL, DATEI), "utf8");
+    const letzter = execFileSync("git", ["log", "-1", "--format=%H", "--", DATEI], { cwd: WURZEL, encoding: "utf8" }).trim();
+    let unveraendert = true;
+    try { execFileSync("git", ["merge-base", "--is-ancestor", letzter, BASIS], { cwd: WURZEL }); } catch { unveraendert = false; }
+    const dirty = execFileSync("git", ["status", "--porcelain", "--", DATEI], { cwd: WURZEL, encoding: "utf8" }).trim();
+    if (unveraendert && !dirty) expect(jetzt).toBe(basisText());   // ma branche : à l'octet
+    const plus = fs.readFileSync(PATCH, "utf8").split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++")).map((l) => l.slice(1));
+    const da = plus.filter((l) => jetzt.includes(l)).length;
+    expect([0, plus.length]).toContain(da);
+  });
+  it("le patch s'applique sur la base et ne touche que KriseChronik.jsx", () => {
+    const p = fs.readFileSync(PATCH, "utf8");
+    expect([...p.matchAll(/^diff --git a\/(\S+)/gm)].map((m) => m[1])).toEqual([DATEI]);
+    expect(gepatcht()).not.toBe(basisText());
+  });
+  it("KriseChronik patché (start 0 → 9) = la base au rendu, pour chaque valeur AUS ; AN montre les blocs", async () => {
+    const Basis = await laden("basis", basisText());
+    const Neu = await laden("gepatcht", gepatcht());
     for (const v of [undefined, "aus", "AN", "true", "", "ein"]) {
       karte(v === undefined ? {} : { [V2_BESTAETIGUNG_VERANTWORTLICH]: v });
-      for (let s = 0; s < 10; s++) expect(r(h(KriseChronik, { start: s }))).toBe(r(h(Basis, { start: s })));
+      for (let s = 0; s < 10; s++) expect(r(h(Neu, { start: s }))).toBe(r(h(Basis, { start: s })));
     }
     karte({ [V2_BESTAETIGUNG_VERANTWORTLICH]: "an" });
-    expect(r(h(KriseChronik, { start: 5 }))).not.toBe(r(h(Basis, { start: 5 })));
+    const an = r(h(Neu, { start: 5 }));
+    expect(an).not.toBe(r(h(Basis, { start: 5 })));
+    expect(an.match(/Verantwortlich festlegen/g)).toHaveLength(3);
+    expect(an).toMatch(/übernimmt Unterkunft \(vorgeschlagen\)/);
   });
 });
 
@@ -109,9 +148,9 @@ describe("③ concept 9.5 (échec partiel) · erhalten / gescheitert / offen / o
 });
 
 describe("④ concept 9.5 · clé AN : le rendu", () => {
-  it("16:25 : trois gestes « Verantwortlich festlegen », les Stellen, « Gescheitert », « Bett C …: übernimmt Unterkunft »", () => {
-    karte({ [V2_BESTAETIGUNG_VERANTWORTLICH]: "an" });
-    const html = r(h(KriseChronik, { start: idx("16:25", "gescheitert") }));
+  it("16:25 : trois gestes « Verantwortlich festlegen », les Stellen, « Gescheitert », « … übernimmt Unterkunft (vorgeschlagen) »", () => {
+    const n = idx("16:25", "gescheitert");
+    const html = r(h("div", null, h(BedingungenVerantwortlich, { c, n, stellen: {}, setzen: () => {} }), h(TeilstandVier, { c, n, stellen: {} })));
     expect(html.match(/Verantwortlich festlegen/g)).toHaveLength(3);
     expect(html).toContain("Fuhrpark");
     expect(html).toContain("vorgeschlagen: Zuständigkeit des Profils Unterkunft");

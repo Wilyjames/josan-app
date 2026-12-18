@@ -14,12 +14,10 @@ const NAME = Object.fromEntries(OPTIONEN.map((o) => [o.id, o.text]));
 const name = (id) => NAME[id] || id;
 const TEIL = { offen: "offen", teilweise: "teilweise erreicht", ausgefuehrt: "alles bestätigt", gescheitert: "gescheitert" };
 const Liste = ({ titel, ids, ton }) => (ids.length ? <p className="v2e-leise" data-liste={ton}><b>{tt(titel)}:</b> {ids.map((x) => tt(name(x))).join(", ")}</p> : null);
-import { verantwortlichAn } from "./verantwortlich.js"; import { BedingungenVerantwortlich, TeilstandVier } from "./KriseVerantwortlich.jsx";   /* compte 2 F37 (P-C) : AUS → rien de rendu, à l'octet */
 
 export function KriseChronik({ start = 0 } = {}) {
   const c = useMemo(() => chronikBild(), []);
   const [i, setI] = useState(start);
-  const [stellen, setStellen] = useState({}); const vAn = verantwortlichAn();
   if (!c) return null;
   const n = Math.max(0, Math.min(i, c.schritte.length - 1));
   const s = c.schritte[n];
@@ -33,7 +31,6 @@ export function KriseChronik({ start = 0 } = {}) {
         <summary>{tt(`Quellen: ${c.quellen.length} Ereignisse`)}</summary>
         <ul>{c.quellen.map((q) => <li key={q.text}>{tt(q.text)}</li>)}</ul>
       </details>
-      {vAn ? <BedingungenVerantwortlich c={c} n={n} stellen={stellen} setzen={setStellen} /> : (
       <div className="v2e-stapel" data-anker="v2.krise.bedingungen">
         {c.bedingungen.map((b) => (
           <div key={b.option} className="v2e-vgl-zeile" data-bedingung={b.option}>
@@ -42,18 +39,15 @@ export function KriseChronik({ start = 0 } = {}) {
           </div>
         ))}
       </div>
-      )}
       <ol className="v2k-zeit" aria-label={tt("Zeitleiste")}>
         {c.schritte.map((x) => <li key={x.i} aria-current={x.i === n ? "step" : undefined} data-schritt={x.i}><button type="button" onClick={() => setI(x.i)}>{tt(x.zeit)}</button></li>)}
       </ol>
       <div className="v2e-ergebnis" data-schritt-art={s.art} data-teil={s.teil}>
         <p><b>{tt(s.zeit)}</b> · {tt(TEIL[s.teil] || s.teil)}</p>
         <p>{tt(s.text)}</p>
-        {vAn ? <TeilstandVier c={c} n={n} stellen={stellen} /> : (<>
         <Liste titel="Erhalten" ids={s.erhalten} ton="erhalten" />
         <Liste titel="Offen" ids={s.offen} ton="offen" />
         <Liste titel="Gescheitert" ids={s.gescheitert} ton="gescheitert" />
-        </>)}
         {s.reprise.length ? <p className="v2e-leise" data-reprise="">{s.reprise.map((r) => tt(r.vorschlag)).join(" ")}</p> : null}
       </div>
       {naechster ? (

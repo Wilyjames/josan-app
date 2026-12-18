@@ -2,13 +2,14 @@
 
 **Clé** : `read_from["concept:v2_bestaetigung_verantwortlich_1219"] = "an"` — AUS par défaut. **Empfehlung: an** (après la pose, avec
 `concept:v2_krise_voll_1218`). Effective seulement là où la chronologie de crise est montée (`concept:v2_krise_voll_1218` AN, onglet
-« Szenarien » de la Zwilling-Steuerung, sur la copie). Lue par `src/modules/v2/ansicht/krise/verantwortlich.js` (`verantwortlichAn`) ;
-rendue par `src/modules/v2/ansicht/krise/KriseChronik.jsx` (deux blocs de `KriseVerantwortlich.jsx`).
+« Szenarien » de la Zwilling-Steuerung, sur la copie). Lue par `src/modules/v2/ansicht/verantwortlich/verantwortlich.js` (`verantwortlichAn`) ;
+rendue par `src/modules/v2/ansicht/krise/KriseChronik.jsx` (deux blocs de `ansicht/verantwortlich/KriseVerantwortlich.jsx`) une fois posé le
+patch `docs/plan-1217/compte2/besoins/verantwortlich-kriseChronik.patch` (ansicht/krise/** = zone interdite du compte 2 : le compte 1 l'applique).
 
 **Profil** : wie der Verlauf des Dossiers (Bildschirm Krise, Zwilling-Steuerung, Reiter Szenarien) ; nur Stellen und Rollen, keine Personennamen, keine Beträge der Lohnabrechnung.
 
 **Rückweg** : clé absente ou ≠ "an" (« aus », « AN », « true », « », « ein ») → `KriseChronik` rend ses blocs d'avant, **à l'octet**
-(banc ①, comparé au fichier de la base `975579de5c`). Rien n'est écrit : éteindre la clé ne laisse aucune trace. Aucune migration.
+(banc ① : KriseChronik patché, rendu comparé au fichier de la base `975579de5c`). Rien n'est écrit : éteindre la clé ne laisse aucune trace. Aucune migration.
 
 ## Ce que fait la clé (concept 9.5, l. 694 et l. 821)
 - **16:12 « le responsable de chaque confirmation »** : chaque Zusage (E-A, V-L, Bett-C) montre sa Stelle, marquée « vorgeschlagen »

@@ -1,10 +1,11 @@
 // ============================================================
 //  V2 · KRISE · KriseVerantwortlich.jsx (compte 2, lot F37 = audit P lot P-C, concept 9.5 l. 694 et l. 821) — deux blocs
-//  rendus par KriseChronik SEULEMENT clé concept:v2_bestaetigung_verantwortlich_1219 AN :
+//  rendus par KriseChronik (via le patch docs/plan-1217/compte2/besoins/verantwortlich-kriseChronik.patch, krise/** = zone
+//  interdite du compte 2) SEULEMENT clé concept:v2_bestaetigung_verantwortlich_1219 AN :
 //   · Bedingungen : chaque confirmation, sa stelle (vorgeschlagen / festgelegt), sa Frist, son état, et le geste
 //     « Verantwortlich festlegen » (boutons, SUR LA COPIE : rien n'est enregistré) ;
 //   · Teilstand : erhalten / gescheitert / offen / ohne Antwort, avec la stelle qui reprend.
-//  Clé AUS : KriseChronik n'importe que ce fichier et ne le rend pas → l'écran d'avant, à l'octet (banc).
+//  Clé AUS : KriseChronik patché importe ce fichier sans le rendre → l'écran d'avant, à l'octet (banc ①).
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../../i18n.js";
