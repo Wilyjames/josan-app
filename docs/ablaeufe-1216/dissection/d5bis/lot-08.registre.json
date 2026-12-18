@@ -56,12 +56,12 @@
    ]
   },
   "src/modules/zwillingRegler/reglerPremium/modell.js": {
-   "lignes": 300,
+   "lignes": 301,
    "tranches": [
     [
      1,
      30,
-     "Kopf und Hilfsfunktionen; KETTE_HEBEL: Texte und Ziel-View je Kettenglied 2–7 (Glied 6 ohne View, 6/7 ohne Messquelle) — reine Anzeige-Konstanten."
+     "Kopf und Hilfsfunktionen; KETTE_HEBEL: Texte und Ziel-View je Kettenglied 2–7 (Glied 6 ohne View, 6/7 ohne Messquelle) — reine Anzeige-Konstanten. · Nachgelesen 18.12 (Diff seit e44a3b6e0c): C8 17.12 C4 — verlaufWert nennt die gespeicherte Einheit (sollEinheitText). Rein."
     ],
     [
      31,
@@ -80,8 +80,8 @@
     ],
     [
      231,
-     300,
-     "Berliner Datum/Uhr-Formatierer, VERLAUF_ARTEN (frist/soll/autonomie/szenario), verlaufZiel (Glied/Modell/Schritt lesbar), verlaufWert, verlaufGruppen (Chronologie nach Tag), kwVon — Anzeige der Regler-Historie, schreibt nichts."
+     301,
+     "Berliner Datum/Uhr-Formatierer, VERLAUF_ARTEN (frist/soll/autonomie/szenario), verlaufZiel (Glied/Modell/Schritt lesbar), verlaufWert, verlaufGruppen (Chronologie nach Tag), kwVon — Anzeige der Regler-Historie, schreibt nichts. · Nachgelesen 18.12 (Diff seit e44a3b6e0c): C8 17.12 C4 — verlaufWert nennt die gespeicherte Einheit (sollEinheitText). Rein."
     ]
    ]
   },

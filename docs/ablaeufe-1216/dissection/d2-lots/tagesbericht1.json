@@ -492,17 +492,17 @@
    ]
   },
   "src/modules/tagesbericht/components/MeinZwilling.jsx": {
-   "lignes": 266,
+   "lignes": 268,
    "tranches": [
     [
      1,
-     130,
-     "« Mein digitaler Zwilling » (zwilling:mein_zwilling_1205, vue mein_zwilling, src/legacy/App.jsx:6129) : UNE lecture filtrée au serveur (tagesberichtRepository.meinZwillingLesen l.74, ou la file par profil sous zwilling:q2) ; catalogue des étapes (meineAblaeufeLesen) et cartes de réglage (VerteilungKarte Leitung, ReglerKarte zwilling:regler_1213) ; melden → gesten.weitergeben (l.113, relais de chaîne) ; quittieren → tagesberichtRepository.auftragUebernehmen (l.122) : RPC seule, SANS le patch du todo que fait auftragDienst.auftragQuittieren."
+     131,
+     "« Mein digitaler Zwilling » (zwilling:mein_zwilling_1205, vue mein_zwilling, src/legacy/App.jsx:6129) : UNE lecture filtrée au serveur (tagesberichtRepository.meinZwillingLesen l.74, ou la file par profil sous zwilling:q2) ; catalogue des étapes (meineAblaeufeLesen) et cartes de réglage (VerteilungKarte Leitung, ReglerKarte zwilling:regler_1213) ; melden → gesten.weitergeben (l.113, relais de chaîne) ; quittieren → tagesberichtRepository.auftragUebernehmen (l.122) : RPC seule, SANS le patch du todo que fait auftragDienst.auftragQuittieren. · Relu 18.12 (diff depuis 2dbb830839) : imports mzSignaleJumeau/profileZeile ; holen passe par meinZwillingSignale (clé AN) ; FIX-SERVEUR B1 « frei » = nicht freigegeben (zwilling:freigabe_vorab_1216) ; textes des signaux par mzSignalText. Aucune écriture nouvelle : mêmes appels (meinZwillingLesen, melden, quittieren)."
     ],
     [
-     130,
-     266,
-     "Rendu selon les clés (Fokus 08.12, D1 premium, premium 05.12, sinon d'hier) : en-tête des fonctions du jour, cartes Meine Schritte (Erledigt melden / weitergeben), Meine Aufträge (Übernehmen ; « nur durch Träger »), Meine Signale (lecture : signalText depuis VORRAT_STANDARD), Meine Vertretung (ich vertrete / mich vertreten, rang) ; « nicht gelesen » avec Erneut laden sous netz:audit_fix_1208. AutopilotNurTitel pour paie/geld."
+     132,
+     268,
+     "Rendu selon les clés (Fokus 08.12, D1 premium, premium 05.12, sinon d'hier) : en-tête des fonctions du jour, cartes Meine Schritte (Erledigt melden / weitergeben), Meine Aufträge (Übernehmen ; « nur durch Träger »), Meine Signale (lecture : signalText depuis VORRAT_STANDARD), Meine Vertretung (ich vertrete / mich vertreten, rang) ; « nicht gelesen » avec Erneut laden sous netz:audit_fix_1208. AutopilotNurTitel pour paie/geld. · Relu 18.12 (diff depuis 2dbb830839) : imports mzSignaleJumeau/profileZeile ; holen passe par meinZwillingSignale (clé AN) ; FIX-SERVEUR B1 « frei » = nicht freigegeben (zwilling:freigabe_vorab_1216) ; textes des signaux par mzSignalText. Aucune écriture nouvelle : mêmes appels (meinZwillingLesen, melden, quittieren)."
     ]
    ]
   },
@@ -567,12 +567,12 @@
    ]
   },
   "src/modules/tagesbericht/components/MeineSchritteV2.jsx": {
-   "lignes": 26,
+   "lignes": 37,
    "tranches": [
     [
      1,
-     26,
-     "Sous hotfix:meine_schritte_v2_1215 : « Deine Schritte nach Profil » selon la répartition v2 (meineSchritteSicht), étapes sans profil fixe (Lohn, vier Augen) comptées à part. Affichage seul, aucune écriture."
+     37,
+     "Sous hotfix:meine_schritte_v2_1215 : « Deine Schritte nach Profil » selon la répartition v2 (meineSchritteSicht), étapes sans profil fixe (Lohn, vier Augen) comptées à part. Affichage seul, aucune écriture. · Relu 18.12 (diff depuis f3a5952189) : ADAPT JUMEAU — profileVon (jumeauAn, kontoProfile, verlaufAkteur) ; texte selon la clé. Lecture seule, aucune écriture."
     ]
    ]
   },
@@ -957,7 +957,7 @@
     "src/modules/tagesbericht/ablaufRepository.js:197",
     "src/modules/tagesbericht/ablaufRepository.js:201",
     "src/modules/tagesbericht/components/MeineAblaufSchritte.jsx:73",
-    "src/modules/tagesbericht/components/MeinZwilling.jsx:113"
+    "src/modules/tagesbericht/components/MeinZwilling.jsx:114"
    ],
    "ecrit": [
     {
@@ -969,7 +969,7 @@
      "cible": "tagesbericht_ablauf_weitergabe_eintragen → state:ketten (relais inscrit)"
     }
    ],
-   "ecran": "MeineAblaufSchritte src/modules/tagesbericht/components/MeineAblaufSchritte.jsx:73 ; MeinZwilling src/modules/tagesbericht/components/MeinZwilling.jsx:113",
+   "ecran": "MeineAblaufSchritte src/modules/tagesbericht/components/MeineAblaufSchritte.jsx:73 ; MeinZwilling src/modules/tagesbericht/components/MeinZwilling.jsx:114",
    "bouton": "« Erledigt melden » / « Erledigt melden und an ‹Funktion› weitergeben »",
    "declencheur": "clic",
    "suivants": [
@@ -1519,12 +1519,12 @@
   {
    "id": "tagesbericht.meinZwillingAuftragUebernehmen",
    "titre_de": "Auftrag in Mein Zwilling übernehmen",
-   "fichier_ligne": "src/modules/tagesbericht/components/MeinZwilling.jsx:120",
+   "fichier_ligne": "src/modules/tagesbericht/components/MeinZwilling.jsx:121",
    "appels": [
-    "src/modules/tagesbericht/components/MeinZwilling.jsx:122"
+    "src/modules/tagesbericht/components/MeinZwilling.jsx:123"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/repository.js:366"
+    "src/modules/tagesbericht/repository.js:369"
    ],
    "ecrit": [
     {
@@ -1532,7 +1532,7 @@
      "cible": "tagesbericht_auftrag_uebernehmen → empfang (quittance)"
     }
    ],
-   "ecran": "MeinZwilling src/modules/tagesbericht/components/MeinZwilling.jsx:219 (et MeinZwillingFokus :241, MeinZwillingPremium :208)",
+   "ecran": "MeinZwilling src/modules/tagesbericht/components/MeinZwilling.jsx:221 (et MeinZwillingFokus :241, MeinZwillingPremium :208)",
    "bouton": "« Übernehmen »",
    "declencheur": "clic",
    "suivants": [],
@@ -1558,7 +1558,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/tagesbericht/components/MeinZwilling.jsx:124",
+     "ou": "src/modules/tagesbericht/components/MeinZwilling.jsx:125",
      "quoi": "« Auftrag übernommen. » à l'écran",
      "devrait": false
     }
@@ -1587,7 +1587,7 @@
    "stufen": {
     "1": {
      "tut": "le porteur clique « Übernehmen »",
-     "pfad": "src/modules/tagesbericht/components/MeinZwilling.jsx:122"
+     "pfad": "src/modules/tagesbericht/components/MeinZwilling.jsx:123"
     },
     "ref": "keiner",
     "regler": "aucun"
@@ -1602,7 +1602,7 @@
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzLeitung.jsx:56",
-    "src/modules/tagesbericht/netzVorschlaege.js:523",
+    "src/modules/tagesbericht/netzVorschlaege.js:524",
     "supabase/migrations/20261202000310_netz_perf_lesen.sql:567"
    ],
    "ecrit": [
@@ -1685,7 +1685,7 @@
     "src/modules/tagesbericht/components/NetzCockpit.jsx:267"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/netzVorschlaege.js:457",
+    "src/modules/tagesbericht/netzVorschlaege.js:458",
     "supabase/migrations/20261205101100_netz_steuerung_zurueck_garde_bis.sql:23",
     "src/modules/tagesbericht/components/NetzPauseFragtKarte.jsx:66"
    ],
@@ -1761,7 +1761,7 @@
     "src/modules/tagesbericht/components/NetzCockpit.jsx:285"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/netzVorschlaege.js:462",
+    "src/modules/tagesbericht/netzVorschlaege.js:463",
     "supabase/migrations/20261202000800_netz_echt_fortsetzen.sql:122"
    ],
    "ecrit": [
@@ -2192,7 +2192,7 @@
  ],
  "bugs": [
   "src/modules/koordination/repository.js:420 — une tâche de chaîne adressée à une PERSONNE (besitzerId, porteur de la fonction) ne déclenche aucune cloche « Aufgabe zugewiesen » : le porteur suivant n'est pas prévenu (seules les tâches à besitzerRolle sonnent).",
-  "src/modules/tagesbericht/components/MeinZwilling.jsx:122 — « Übernehmen » d'un Auftrag par Mein Zwilling n'appelle que la RPC de quittance : le todo koordination n'est pas mis à in_arbeit / besitzerId (le chemin AuftraegeBlock → auftragDienst.js:88 le fait) ; deux états divergents pour le même geste."
+  "src/modules/tagesbericht/components/MeinZwilling.jsx:123 — « Übernehmen » d'un Auftrag par Mein Zwilling n'appelle que la RPC de quittance : le todo koordination n'est pas mis à in_arbeit / besitzerId (le chemin AuftraegeBlock → auftragDienst.js:88 le fait) ; deux états divergents pour le même geste."
  ],
  "regler_ohne_wirkung": [
   {

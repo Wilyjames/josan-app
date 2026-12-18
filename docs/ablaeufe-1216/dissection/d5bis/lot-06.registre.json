@@ -186,17 +186,17 @@
    ]
   },
   "src/modules/zwillingRegler/messung/laden.js": {
-   "lignes": 101,
+   "lignes": 103,
    "tranches": [
     [
      1,
-     40,
-     "echtesRpc via supabase.rpc; GESTE_REFUS-Texte (55000 Schalter aus, 42501 falsches Profil, 22023 ungueltig); messungPorten: lesen -> zwilling_messung_lesen, gesteSetzen -> zwilling_messung_geste_setzen, stundenSetzen -> zwilling_messung_stunden_setzen (Stunden je Fakt), imSpiel -> zwilling_messung_im_spiel, alle ueber tor()."
+     42,
+     "echtesRpc via supabase.rpc; GESTE_REFUS-Texte (55000 Schalter aus, 42501 falsches Profil, 22023 ungueltig); messungPorten: lesen -> zwilling_messung_lesen, gesteSetzen -> zwilling_messung_geste_setzen, stundenSetzen -> zwilling_messung_stunden_setzen (Stunden je Fakt), imSpiel -> zwilling_messung_im_spiel, alle ueber tor(). · Nachgelesen 18.12 (Diff seit ff64813df0): FIX-SERVEUR 16.12 B1 — messung lesen über freigabeTor/messungDarf; nichtFreigegeben weitergegeben. Nur Lesen."
     ],
     [
-     41,
-     101,
-     "ausserLvMessen (rein): Projekte x Wochenplan x Nachtraege, nachtragKandidaten typ funktion_fremd -> Faelle 'Std. ohne LV-Position'; schalterFicheMessen aus Build-Manifest; alleWochen liest planungRepository; messungLesen ruft Server-Lesung und lokale Quellen (projektmanager: ausser_lv; master: schalter_fiche). Nur Lesen, kein Schreiben ausser den Porten oben."
+     43,
+     103,
+     "ausserLvMessen (rein): Projekte x Wochenplan x Nachtraege, nachtragKandidaten typ funktion_fremd -> Faelle 'Std. ohne LV-Position'; schalterFicheMessen aus Build-Manifest; alleWochen liest planungRepository; messungLesen ruft Server-Lesung und lokale Quellen (projektmanager: ausser_lv; master: schalter_fiche). Nur Lesen, kein Schreiben ausser den Porten oben. · Nachgelesen 18.12 (Diff seit ff64813df0): FIX-SERVEUR 16.12 B1 — messung lesen über freigabeTor/messungDarf; nichtFreigegeben weitergegeben. Nur Lesen."
     ]
    ]
   },
@@ -356,27 +356,27 @@
    ]
   },
   "src/modules/zwillingRegler/premium/MaZwillingPremium.jsx": {
-   "lignes": 100,
+   "lignes": 103,
    "tranches": [
     [
      1,
-     100,
-     "MaZwillingPremium: Band und Schublade 'Mein Zwilling' des Mitarbeiters (maStand): naechste Schicht, Zaehler bei dir/beim Buero (maOffen -> nicht gelesen statt 0), Faeden mit Status, 'Nur zum Lesen', keine Betraege. Gesten nur Oeffnen/Schliessen (useState), keine Schreibung, keine Stufe."
+     103,
+     "MaZwillingPremium: Band und Schublade 'Mein Zwilling' des Mitarbeiters (maStand): naechste Schicht, Zaehler bei dir/beim Buero (maOffen -> nicht gelesen statt 0), Faeden mit Status, 'Nur zum Lesen', keine Betraege. Gesten nur Oeffnen/Schliessen (useState), keine Schreibung, keine Stufe. · Nachgelesen 18.12 (Diff seit 501ecc6bd1): ADAPT-JUMEAU-2 Lot 6 — MaJumeauTeile im Schubfach (Schlüssel AN). Nur Anzeige."
     ]
    ]
   },
   "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx": {
-   "lignes": 146,
+   "lignes": 147,
    "tranches": [
     [
      1,
-     52,
-     "MeinZwillingD1 Kopf: Funktionen-Chips (Vertretung markiert), Hinweis-Rahmen fuer Laden/Fehler, ZusatzRahmen fuer Regler/Verteilung/Netz-Karten. Reine Anzeige."
+     53,
+     "MeinZwillingD1 Kopf: Funktionen-Chips (Vertretung markiert), Hinweis-Rahmen fuer Laden/Fehler, ZusatzRahmen fuer Regler/Verteilung/Netz-Karten. Reine Anzeige. · Nachgelesen 18.12 (Diff seit 2ab9ddb486): VERNETZUNG V5 (vernetzung:ausfuehrer_1217) — ZwillingAuftraege im Zusatzrahmen. Nur Anzeige; die Aufträge haben ihre eigenen Türen (V5)."
     ],
     [
-     53,
-     146,
-     "MeinZwillingD1: Schritte laufender Abläufe der eigenen Funktionen (tagesbericht_mein_zwilling_lesen), Knoepfe 'weitergeben' (melden(z,true) an naechste Funktion) und 'erledigt' (melden(z,false)), Auftraege 'Uebernehmen' (quittieren, nur_traeger gesperrt), Signale, Vertretung 14 Tage. Schreibcallbacks kommen vom Aufrufer (tagesbericht), keine Stufenabfrage: Kettenschritt nur manuell."
+     54,
+     147,
+     "MeinZwillingD1: Schritte laufender Abläufe der eigenen Funktionen (tagesbericht_mein_zwilling_lesen), Knoepfe 'weitergeben' (melden(z,true) an naechste Funktion) und 'erledigt' (melden(z,false)), Auftraege 'Uebernehmen' (quittieren, nur_traeger gesperrt), Signale, Vertretung 14 Tage. Schreibcallbacks kommen vom Aufrufer (tagesbericht), keine Stufenabfrage: Kettenschritt nur manuell. · Nachgelesen 18.12 (Diff seit 2ab9ddb486): VERNETZUNG V5 (vernetzung:ausfuehrer_1217) — ZwillingAuftraege im Zusatzrahmen. Nur Anzeige; die Aufträge haben ihre eigenen Türen (V5)."
     ]
    ]
   },
@@ -916,16 +916,16 @@
    ]
   },
   "src/modules/zwillingRegler/q2/bandPrognose.js": {
-   "lignes": 104,
+   "lignes": 105,
    "tranches": [
     [
      1,
-     41,
-     "Ablage des letzten Vorausblick-Ergebnisses im Browser (vorausblickMelden, LETZTER, Hoerer), Zuordnung Ansicht -> Prognoseart (abdeckung, abwesenheit, ablauf, lv). Kein Server-Schreiben."
+     42,
+     "Ablage des letzten Vorausblick-Ergebnisses im Browser (vorausblickMelden, LETZTER, Hoerer), Zuordnung Ansicht -> Prognoseart (abdeckung, abwesenheit, ablauf, lv). Kein Server-Schreiben. · Nachgelesen 18.12 (Diff seit 4a832222b9): FIX-PROFILS G2 — vorausblickSicht auf die gemeldete Prognose. Rein."
     ],
     [
-     42,
-     104,
+     43,
+     105,
      "bandPrognose: Prognosesatz fuer das Modul-Band (Luecke KW, Abwesenheit trifft Schichten, Nachweise laufen vor Einsatz ab, LV-Budget erschoepft); schutz 'lohn' -> nichts (Lohn-Schutz), ohne Lage-Recht nichts; useBandPrognose abonniert Ablage. Reine Anzeige, kein Ablaufstart."
     ]
    ]
