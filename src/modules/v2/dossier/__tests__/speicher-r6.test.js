@@ -15,7 +15,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
 import { dossierOeffnen, varianteHinzufuegen } from "../entscheidung.js";
-import { SPEICHER_SCHALTER, speicherAn, zumSpeichern, dossierSpeichern, entscheiden, verwerfen, dossierLesen, auftragSchluessel, ausfuehrungText, istLohn, verboteneSchluessel } from "../speicher.js";
+import { SPEICHER_SCHALTER, speicherAn, zumSpeichern, dossierSpeichern, entscheiden, verwerfen, dossierLesen, auftragSchluessel, ausfuehrungText, istLohn, verboteneSchluessel, letzterDossierFuer } from "../speicher.js";
 import { VERNETZUNG_SCHALTER } from "../../../../lib/vernetzung/stufe.js";
 import { vernetzungLeserKarteSetzen, AUSFUEHRER_SCHALTER } from "../../../../lib/vernetzung/leser.js";
 import { gesteRegistrieren, _bancGestenLeeren } from "../../../../lib/vernetzung/gesten.js";
@@ -171,6 +171,21 @@ describe("R6 · ③ décider par l'exécuteur de la Vernetzung", () => {
     const v = await verwerfen(g, "nicht nötig", { rpc: S.rpc, karte: AN });
     expect(ausfuehrungText(v.dossier)).toBe("Verworfen (ohne Wirkung)");
     expect(S.porten.anlegen).not.toHaveBeenCalled();
+  });
+});
+
+describe("R6 · ⑤ dernier dossier pour un objet (lecture seule, V2-MZ « version courante »)", () => {
+  it("le plus récent pour l'objet ; aucun → null ; AUS → rien lu", async () => {
+    const rpc = vi.fn(async () => [
+      { id: "ent-0000000000000001", objekt: "v:fall-1", erstellt_am: "2026-12-18T10:00:00Z" },
+      { id: "ent-0000000000000002", objekt: "v:fall-1", erstellt_am: "2026-12-18T12:00:00Z" },
+      { id: "ent-0000000000000003", objekt: "v:fall-2", erstellt_am: "2026-12-18T13:00:00Z" }]);
+    expect((await letzterDossierFuer("v:fall-1", { rpc, karte: AN })).dossier.id).toBe("ent-0000000000000002");
+    expect(await letzterDossierFuer("v:fall-9", { rpc, karte: AN })).toEqual({ lief: true, dossier: null });
+    expect(await letzterDossierFuer("", { rpc, karte: AN })).toEqual({ lief: false, grund: "ohne_objekt" });
+    expect(rpc).toHaveBeenCalledTimes(2);
+    expect(await letzterDossierFuer("v:fall-1", { rpc, karte: AUS })).toEqual({ lief: false, grund: "aus" });
+    expect(rpc).toHaveBeenCalledTimes(2);
   });
 });
 

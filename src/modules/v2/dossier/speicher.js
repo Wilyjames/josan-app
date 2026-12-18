@@ -138,3 +138,19 @@ export function ausfuehrungText(gespeichert) {
   const a = gespeichert.auftrag;
   return a && AUFTRAG_TEXT[a.status] ? AUFTRAG_TEXT[a.status] : "nicht gelesen";
 }
+
+/**
+ * Le dernier dossier stocké pour un objet (ex. le verdict.id d'un cas mis dans mandat.objekt) : lecture seule, sans
+ * paramètre serveur neuf — parmi les 200 derniers que rend zwilling_entscheidungen_lesen. Plus ancien : { lief: true,
+ * dossier: null } (l'écran dit « nicht gelesen »). → { lief, dossier?, grund? }
+ */
+export async function letzterDossierFuer(objekt, { rpc, karte } = {}) {
+  const o = txt(objekt);
+  if (!speicherAn(karte)) return { lief: false, grund: "aus" };
+  if (!o) return { lief: false, grund: "ohne_objekt" };
+  const r = await dossierLesen(null, { rpc, karte });
+  if (!r.lief) return r;
+  const treffer = r.dossiers.filter((d) => d && txt(d.objekt) === o)
+    .sort((a, b) => String(b.erstellt_am || "").localeCompare(String(a.erstellt_am || "")) || String(b.id).localeCompare(String(a.id)));
+  return { lief: true, dossier: treffer[0] || null };
+}
