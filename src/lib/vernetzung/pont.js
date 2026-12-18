@@ -1,31 +1,46 @@
 // ============================================================
 //  LOT 56 (18.12.2026, B) — LE PONT : un Ablauf fini À LA MAIN lance ses suites (V7), au niveau réglé, comme un Ablauf fini
 //  par le Zwilling. Chargé seulement clé vernetzung:pont_1218 AN (pontHoerer.js · pontKarteGekommen), jamais avant.
-//  Le registre pont.gen.js (généré de la dissection) dit, pour 92 Abläufe, quel écrivain fait leur dernier pas — exclusif,
-//  un seul par Ablauf, jamais la paie. Trois points de passage, chacun posé une fois :
+//  Deux sources :
+//    · le registre GÉNÉRÉ pont.gen.js (LOT 56) : pour 67 Abläufe, l'écrivain exclusif de leur dernier pas (Verlauf, RPC, dépôt) ;
+//    · les tables PAR DOMAINE pontDomaenen/*.js (LOT 57 et suivants) : relues à la main, une ligne par Ablauf, avec la méthode
+//      de dépôt (et sa condition quand la méthode sert plusieurs pas) ou le RPC ; et, quand la fin est une fonction exportée
+//      (qu'on ne peut pas envelopper du dehors), un appel explicite pontEnde(ablauf, ref, objekt) dans le module.
+//  Points de passage, chacun posé une fois :
 //    · Verlauf : lib/verlauf.js · logEreignis appelle pontGemeldet("verlauf", aktion, entrée) ;
 //    · RPC     : supabase.rpc enveloppé — la réponse sans erreur est signalée (la requête part UNE fois, rien d'autre change) ;
-//    · dépôts  : les méthodes du registre enveloppées sur l'objet exporté (le module chargé par l'app est le même).
+//    · dépôts  : les méthodes enveloppées sur l'objet exporté (le module chargé par l'app est le même) — une seule enveloppe
+//      par méthode, plusieurs oreilles possibles.
 //  Quand un écrivain réussit hors Zwilling : ereignisMelden({ art: "ablauf_ende", ref, ablauf, objekt }) pour chaque Ablauf
 //  qu'il finit. Le reste est le chemin de V7 : niveau réglé (pupitre), plafond du geste, « kreis » ≤ 3, paie ≤ 3 avec Ja
-//  (clé lohn AUS : rien), clé du domaine AUS : rien. Un échec, un refus, une exception : rien n'est signalé.
+//  (clé lohn AUS : rien), clé du domaine AUS : rien. Un échec, un refus, une exception : rien. Une fin de RETOUR
+//  (PONT_RETOUR, LOT 57) : rien.
 // ============================================================
-import { PONT_VERLAUF, PONT_RPC, PONT_REPO, PONT_LADER } from "./pont.gen.js";
+import { PONT_VERLAUF, PONT_RPC, PONT_REPO, PONT_LADER, PONT_RETOUR } from "./pont.gen.js";
+import { ENDE } from "./ereignisse.gen.js";
+import { PONT_DOMAENEN } from "./pontDomaenen/index.js";
 import { ereignisMelden } from "./ereignis.js";
 import { pontHoererSetzen, pontGemeldet, zwillingAm } from "./pontHoerer.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const einfach = (o) => (o && typeof o === "object" && !Array.isArray(o) ? Object.fromEntries(Object.entries(o).filter(([, v]) => v === null || ["number", "string", "boolean"].includes(typeof v))) : {});
 const TABELLE = Object.freeze({ verlauf: PONT_VERLAUF, rpc: PONT_RPC, repo: PONT_REPO });
-/** Les Abläufe que cet écrivain finit (registre). */
-export const pontZiele = (art, name) => [...((TABELLE[art] || {})[txt(name)] || [])];
-/** Un résultat qui dit l'échec (forme des portes de l'app). */
-const gescheitert = (v) => !!v && typeof v === "object" && (v.error || v.fehler === true || v.ok === false || v.lief === false);
+const RETOUR = new Set(PONT_RETOUR);
+/** Les Abläufe que cet écrivain finit (registre) ; « ende » : l'Ablauf nommé, s'il a une suite et que sa fin n'est pas un retour. */
+export const pontZiele = (art, name) => (art === "ende"
+  ? (Object.prototype.hasOwnProperty.call(ENDE, txt(name)) && !RETOUR.has(txt(name)) ? [txt(name)] : [])
+  : [...((TABELLE[art] || {})[txt(name)] || [])].filter((a) => !RETOUR.has(a)));
+/** Un résultat qui dit l'échec (formes des portes de l'app, dont la garde de seriellesRepository). */
+export const gescheitert = (v) => !!v && typeof v === "object" && !Array.isArray(v)
+  && (!!v.error || v.fehler === true || v.ok === false || v.lief === false || v.gesetzt === false || v.verweigert === true || v.still === true);
 
 /** La référence et l'objet de l'événement, selon le point de passage. */
 export function pontObjekt(art, args, ergebnis) {
   let ref = ""; let objekt = {};
-  if (art === "verlauf") {
+  if (art === "ende") {
+    const a = args || {};
+    objekt = einfach(a.objekt); ref = txt(a.ref);
+  } else if (art === "verlauf") {
     const e = args || {};
     objekt = { ...einfach(e.details), ...(e.ref != null && typeof e.ref !== "object" ? { ref: e.ref } : {}) };
     ref = txt(typeof e.ref === "object" ? "" : e.ref) || txt(e.details && e.details.id) || txt(e.id);
@@ -55,30 +70,50 @@ export async function pontMelden(art, name, args, ergebnis, melden = ereignisMel
   return aus;
 }
 
-/** Enveloppe une fonction : l'appel part tel quel ; sa réussite est signalée (Zwilling lu AU MOMENT DE L'APPEL). */
-function umhuellen(f, art, name, nachricht = (args, wert) => [args, wert]) {
-  if (typeof f !== "function" || f.__pont) return f;
+/** Une enveloppe par fonction, plusieurs oreilles : l'appel part tel quel, la valeur revient telle quelle ; à la réussite,
+ *  chaque oreille reçoit (args, valeur, vonZwilling) — le Zwilling lu AU MOMENT DE L'APPEL. */
+function umhuellen(f, ohr) {
+  if (typeof f !== "function") return f;
+  if (f.__pont) { f.__pont.push(ohr); return f; }
+  const ohren = [ohr];
   const h = function pontHuelle(...args) {
     const z = zwillingAm();
     const wert = f.apply(this, args);
-    if (wert && typeof wert.then === "function") wert.then((v) => { if (!gescheitert(v)) pontGemeldet(art, name, ...nachricht(args, v), z); }, () => {});
-    else if (!gescheitert(wert)) pontGemeldet(art, name, ...nachricht(args, wert), z);
+    const fertig = (v) => { if (gescheitert(v)) return; for (const o of ohren) { try { o(args, v, z); } catch { /* jamais vers le geste */ } } };
+    if (wert && typeof wert.then === "function") wert.then(fertig, () => {}); else fertig(wert);
     return wert;
   };
-  h.__pont = true;
+  h.__pont = ohren;
   return h;
 }
 
+/** L'oreille d'une ligne de table de domaine : sa condition, sa référence, son objet (rien si `geheim`). */
+const domaenenOhr = (e) => (args, wert, z) => {
+  if (e.wenn && !e.wenn(args, wert)) return;
+  let ref = ""; try { ref = txt(e.ref ? e.ref(args, wert) : ""); } catch { ref = ""; }
+  const { objekt } = e.geheim ? { objekt: {} } : pontObjekt("repo", args, wert);
+  pontGemeldet("ende", e.ablauf, { ref: ref || (e.geheim ? e.ablauf : ""), objekt }, undefined, z);
+};
+
+/** Les RPC suivis : ceux du registre et ceux des tables de domaine. */
+function rpcOhren(domaenen) {
+  const m = new Map();
+  for (const name of Object.keys(PONT_RPC)) m.set(name, [(args, data, z) => pontGemeldet("rpc", name, args, data, z)]);
+  for (const zeilen of Object.values(domaenen)) for (const e of zeilen) if (e.rpc) { if (!m.has(e.rpc)) m.set(e.rpc, []); m.get(e.rpc).push(domaenenOhr(e)); }
+  return m;
+}
+
 /** supabase.rpc : la réponse passe par `then` de la requête — on observe ce `then` sans relancer la requête. */
-export function rpcUmhuellen(client) {
+export function rpcUmhuellen(client, domaenen = PONT_DOMAENEN) {
   if (!client || typeof client.rpc !== "function" || client.rpc.__pont) return false;
+  const ohren = rpcOhren(domaenen);
   const orig = client.rpc;
   const h = function pontRpc(name, args, ...rest) {
     const z = zwillingAm();
     const q = orig.call(this, name, args, ...rest);
-    if (!Object.prototype.hasOwnProperty.call(PONT_RPC, name) || !q || typeof q.then !== "function") return q;
+    if (!ohren.has(name) || !q || typeof q.then !== "function") return q;
     const then = q.then.bind(q);
-    q.then = (ok, nein) => then((r) => { if (r && !r.error) pontGemeldet("rpc", name, args, r.data, z); return ok ? ok(r) : r; }, nein);
+    q.then = (ok, nein) => then((r) => { if (r && !r.error) for (const o of ohren.get(name)) { try { o(args, r.data, z); } catch { /* rien */ } } return ok ? ok(r) : r; }, nein);
     return q;
   };
   h.__pont = true;
@@ -86,27 +121,34 @@ export function rpcUmhuellen(client) {
   return true;
 }
 
-/** Les dépôts du registre : chaque méthode retenue, enveloppée sur l'objet exporté. → { gesetzt, fehlt } */
-export async function repoUmhuellen(lader = PONT_LADER) {
+/** Les dépôts : le registre (PONT_REPO) et les tables de domaine. → { gesetzt, fehlt } */
+export async function repoUmhuellen(lader = PONT_LADER, domaenen = PONT_DOMAENEN) {
   let gesetzt = 0; const fehlt = [];
+  const setzen = async (laden, objName, methode, ohr, name) => {
+    try {
+      const mod = laden ? await laden() : null;
+      const obj = mod && mod[objName];
+      if (!obj || typeof obj[methode] !== "function" || Object.isFrozen(obj)) { fehlt.push(name); return; }
+      obj[methode] = umhuellen(obj[methode], ohr);
+      gesetzt += 1;
+    } catch { fehlt.push(name); }
+  };
   for (const schluessel of Object.keys(PONT_REPO)) {
     const [objName, methode] = schluessel.split(".");
-    try {
-      const mod = lader[objName] ? await lader[objName]() : null;
-      const obj = mod && mod[objName];
-      if (!obj || typeof obj[methode] !== "function" || Object.isFrozen(obj)) { fehlt.push(schluessel); continue; }
-      obj[methode] = umhuellen(obj[methode], "repo", schluessel, (args, wert) => [args, wert]);
-      gesetzt += 1;
-    } catch { fehlt.push(schluessel); }
+    await setzen(lader[objName], objName, methode, (args, wert, z) => pontGemeldet("repo", schluessel, args, wert, z), schluessel);
+  }
+  for (const zeilen of Object.values(domaenen)) for (const e of zeilen) {
+    if (!e.objekt) continue;
+    await setzen(e.lader, e.objekt, e.methode, domaenenOhr(e), `${e.ablauf} (${e.objekt}.${e.methode})`);
   }
   return { gesetzt, fehlt };
 }
 
 /** Installation (une fois, clé AN) : l'oreille, puis RPC et dépôts. */
-export async function pontInstallieren({ lader = PONT_LADER, client = null, melden = ereignisMelden } = {}) {
+export async function pontInstallieren({ lader = PONT_LADER, client = null, melden = ereignisMelden, domaenen = PONT_DOMAENEN } = {}) {
   pontHoererSetzen((art, name, args, ergebnis) => pontMelden(art, name, args, ergebnis, melden));
   let rpc = false;
-  try { const c = client || (await import("../../supabase.js")).supabase; rpc = rpcUmhuellen(c); } catch { rpc = false; }
-  const repo = await repoUmhuellen(lader);
+  try { const c = client || (await import("../../supabase.js")).supabase; rpc = rpcUmhuellen(c, domaenen); } catch { rpc = false; }
+  const repo = await repoUmhuellen(lader, domaenen);
   return { rpc, ...repo };
 }
