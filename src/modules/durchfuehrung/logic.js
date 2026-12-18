@@ -19,7 +19,7 @@
 //  Logique pure (aucun React, aucune écriture).
 // ============================================================
 import { clean, namensSchluessel } from "../../lib/format.js";
-import { dayDate } from "../../lib/dates.js";
+import { dayDate } from "../../lib/dates.js"; import { zeitBerlinMaAn, istFaelligBerlin } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
 import { statusWirkung } from "../../lib/lohn.js";
 
 export const DURCH_KEY = "state:durchfuehrung";
@@ -198,7 +198,7 @@ export function statusVon(state, tag, name, schichtKey) {
 
 /** Un constat n'a de sens qu'une fois la Schicht TERMINÉE : avant, on ne peut
  *  pas savoir. Sans heure de fin exploitable, on se rabat sur la fin du jour. */
-export function istFaellig(einsatz, monday, jetzt = new Date()) {
+export function istFaellig(einsatz, monday, jetzt = new Date()) { if (zeitBerlinMaAn()) return istFaelligBerlin(einsatz, monday, jetzt);   // clé AN : la fin murale de Berlin, pas l'heure du poste
   const d = dayDate(monday, einsatz.tag);
   if (!d) return false;
   const ende = new Date(d);
