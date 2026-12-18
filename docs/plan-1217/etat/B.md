@@ -73,7 +73,7 @@
 | 55 | 487a32765e | b55-bout-en-bout | preuve de bout en bout, 11 domaines ; objet porté par V7 ; pupitre ouvert à la paie (plafond 3) | 20261217202400 | vernetzung:wirkung_lohn_1217 |
 | 56 | 6ae446eddb | b56-pont | le pont : un Ablauf fini à la main lance ses suites (92 Abläufe, Verlauf/RPC/dépôts) | — | vernetzung:pont_1218 |
 | 57 | 448d5f3d32 | b57-pont-res | le pont, domaine res : 28 fins à la main (table + 2 appels explicites), 17 automatiques ; 57 fins de retour sans suite | — | vernetzung:pont_1218 |
-| 58 | (en cours) | b58-pont-plan | le pont, domaine plan : commandes (lib/befehle.js), 16 fins à la main ; 20 non suivies (App.jsx 9, automatiques 9, doublon, orpheline) | — | vernetzung:pont_1218 |
+| 58 | 8138db4110 | b58-pont-plan | le pont, domaine plan : commandes (lib/befehle.js), 16 fins à la main ; 20 non suivies (App.jsx 9, automatiques 9, doublon, orpheline) | — | vernetzung:pont_1218 |
 Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md` (LOT 53 : sur b53). Toutes les clés sont AUS par défaut. Toutes les migrations sont ÉCRITES ; c'est la coordination qui les applique.
 
 ## PRÉSENT
