@@ -19,9 +19,12 @@ constats de lecture D1 (V2-MZ) sur le Planungsassistent. Clé lue côté client 
 2. La porte du Zwilling est enregistrée une fois au montage, retirée au démontage ; elle lit le dernier état
    (`vorschlagen`, `linieVon`) par une référence. Même brouillon, même périmètre (jour d'un Kasten ou ligne entière).
 
-**Non changé, voulu** : `satzAbholen()` retire la phrase déposée par le Josan-Assistent au montage du panneau.
-C'est la règle écrite du concept (KONZEPT-PLANUNGSASSISTENT-V2 §9, `lib/planung/satzPost.js`) : l'assistant dépose,
-puis mène au plan (`gehZu({ view: "plan" })`), le panneau qui se monte retire la phrase UNE fois.
+3. La phrase du Josan-Assistent, panneau DÉJÀ monté : `satzAbholen()` au montage reste la règle voulue (concept §9,
+   `lib/planung/satzPost.js` : l'assistant dépose puis mène au plan). Mais ouvert depuis la page du plan elle-même, le
+   panneau déjà monté ne lisait la phrase qu'au montage suivant. Sous la clé, il s'inscrit (`satzHoeren`) et, prévenu
+   d'un dépôt, retire lui-même la phrase : un seul retrait, jamais deux (le second panneau trouve la boîte vide) ;
+   démonté, il se désinscrit et la phrase attend le montage suivant. Clé AUS : personne ne s'inscrit, la boîte se
+   comporte comme hier.
 
 **Bancs** : `src/modules/einsatzsteuerung/__tests__/planungspanel-1218.test.jsx` (UTC et Europe/Berlin).
 

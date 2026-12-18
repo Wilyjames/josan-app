@@ -23,6 +23,7 @@ import PlanungsPanel from "../components/PlanungsPanel.jsx";
 import { alleBisZumErstenNein, planungsPanelFixAn, PLANUNGSPANEL_SCHALTER } from "../planungsPanel1218.js";
 import { MQ_SUCHE, suchBlattAn, MA_SUCHE_BLATT_SCHALTER } from "../../ma-suche/mq.js";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
+import { satzAblegen, satzAbholen, satzHoeren } from "../../../lib/planung/satzPost.js";
 import { medizinProfilSetzen, medizinRpcSetzen, medizinZuruecksetzen } from "../../verwaltung/medizinUrteil.js";
 
 const leer7 = () => Array.from({ length: 7 }, () => ({}));
@@ -31,7 +32,7 @@ const week = { tag: "KWt", monday: new Date(2026, 10, 16), blocks: [{ addr: "", 
 const ctxFuer = () => ({ stammdaten: { mitarbeiter: [] }, sd: { mitarbeiter: [] }, qualis: [], monatsMinuten: {}, wochenMinuten: {}, arbzg: {}, verfuegbar: () => "" });
 const karte = (k) => schalterLeserSetzen(() => k);
 
-beforeEach(() => { zuruecksetzen(); medizinZuruecksetzen(); aufrufe.length = 0; schalterLeserSetzen(null);
+beforeEach(() => { satzAbholen(); zuruecksetzen(); medizinZuruecksetzen(); aufrufe.length = 0; schalterLeserSetzen(null);
   medizinProfilSetzen("einsatzleiter"); medizinRpcSetzen(async (f) => f.map((x) => ({ maId: x.maId, datum: x.datum, planbar: true, gruende: [] }))); });
 afterEach(() => { abbauen(); medizinZuruecksetzen(); schalterLeserSetzen(null); });
 
@@ -130,6 +131,64 @@ describe("② la porte du Zwilling", () => {
     const r = zeichnen(el);
     expect(r.anker("planung.vorschlag-umfang").length).toBe(1);
     expect(r.text(r.anker("planung.vorschlag-umfang")[0])).toContain("Baustelle Nord");
+  });
+});
+
+describe("②bis la phrase de l'Assistent, panneau DÉJÀ monté (satzAbholen)", () => {
+  const SATZ = "Plane Baustelle Nord am Montag, 22 bis 6, eine SA";
+  const feld = (r) => r.anker("planung.satz-feld").map((k) => k.props.value);
+
+  it("au montage, comme hier : la phrase déposée AVANT est retirée une fois (voulu, concept §9)", () => {
+    satzAblegen(SATZ);
+    const r = zeichnen(<PlanungsPanel week={week} ctxFuer={ctxFuer} />);
+    expect(feld(r)).toEqual([SATZ]);
+    expect(satzAbholen()).toBe("");
+  });
+
+  it("AN : panneau monté → il lit la phrase déposée ensuite ; la boîte est vide après (un seul retrait)", () => {
+    karte({ [PLANUNGSPANEL_SCHALTER]: "an" });
+    const el = <PlanungsPanel week={week} ctxFuer={ctxFuer} />;
+    expect(feld(zeichnen(el))).toEqual([""]);
+    satzAblegen(SATZ);
+    const r = zeichnen(el);
+    expect(feld(r)).toEqual([SATZ]);
+    expect(r.anker("planung.satz-antwort").length).toBe(1);
+    expect(satzAbholen()).toBe("");
+  });
+
+  it("AN : deux panneaux montés → un seul la retire, jamais deux", () => {
+    karte({ [PLANUNGSPANEL_SCHALTER]: "an" });
+    const el = <>{[<PlanungsPanel key="a" week={week} ctxFuer={ctxFuer} />, <PlanungsPanel key="b" week={week} ctxFuer={ctxFuer} />]}</>;
+    zeichnen(el);
+    satzAblegen(SATZ);
+    const werte = feld(zeichnen(el));
+    expect(werte.filter((v) => v === SATZ)).toHaveLength(1);
+    expect(werte.filter((v) => v === "")).toHaveLength(1);
+  });
+
+  it("AN : démonté → plus inscrit ; la phrase attend le montage suivant", () => {
+    karte({ [PLANUNGSPANEL_SCHALTER]: "an" });
+    zeichnen(<PlanungsPanel week={week} ctxFuer={ctxFuer} />);
+    abbauen();
+    satzAblegen(SATZ);
+    expect(satzAbholen()).toBe(SATZ);
+  });
+
+  it("AUS : comme hier — le panneau monté ne la voit pas, elle reste dans la boîte", () => {
+    const el = <PlanungsPanel week={week} ctxFuer={ctxFuer} />;
+    zeichnen(el);
+    satzAblegen(SATZ);
+    expect(feld(zeichnen(el))).toEqual([""]);
+    expect(satzAbholen()).toBe(SATZ);
+  });
+
+  it("satzHoeren : la désinscription tient ; un auditeur qui lève ne casse pas le dépôt", () => {
+    let n = 0; const weg = satzHoeren(() => { n += 1; });
+    const boese = satzHoeren(() => { throw new Error("x"); });
+    expect(satzAblegen("eins")).toBe(true); expect(n).toBe(1);
+    weg(); boese(); satzAblegen("zwei"); expect(n).toBe(1);
+    expect(satzAbholen()).toBe("zwei");
+    expect(satzHoeren(null)()).toBeUndefined();
   });
 });
 

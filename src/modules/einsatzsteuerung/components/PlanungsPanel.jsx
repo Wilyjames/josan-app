@@ -37,7 +37,7 @@ import { zeilenBilden } from "../../../lib/schichtSpuren.js";
 import { STRATEGIE_REIHENFOLGE, STRATEGIE_LABEL, STRATEGIE_SATZ } from "../logic.js";
 import { relaisVorschlagen, relaisAlsAuftrag } from "../../../lib/assistent/staffelstab.js";
 import { auftragAusfuehren } from "../../../lib/assistent/auftragLauf.js";
-import { satzAbholen } from "../../../lib/planung/satzPost.js"; import { planungsPanelFixAn, alleBisZumErstenNein } from "../planungsPanel1218.js";   // fix:planungspanel_1218 (AUS : rien ne change)
+import { satzAbholen, satzHoeren } from "../../../lib/planung/satzPost.js"; import { planungsPanelFixAn, alleBisZumErstenNein } from "../planungsPanel1218.js";   // fix:planungspanel_1218 (AUS : rien ne change)
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { zwillingBlaseLesen } from "../zwillingBlase.js";
 import { relaisStellen } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11)
@@ -116,7 +116,7 @@ export default function PlanungsPanel({
   const [ersatz, setErsatz] = useState({ tag: null, zeilen: {} });
   // Lot H : la phrase tapée, et ce que la maison en a lu.
   // §9 : une phrase déposée par le Josan-Assistent est retirée UNE fois, ici.
-  const [post] = useState(() => satzAbholen());
+  const [post, setPost] = useState(() => satzAbholen());
   const [postWeg, setPostWeg] = useState(false);
   const [satz, setSatz] = useState(post);
   // Lot I (Wortlaut 343) : au téléphone, le contenu du panneau vit dans un
@@ -200,6 +200,14 @@ export default function PlanungsPanel({
       else vs({ art: "baustelle", kaesten: lv(o.bi), baustelle: o.baustelle || "" });
     });
     return () => { melde(null); };
+  }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {   // fix:planungspanel_1218 ③ AN : le panneau DÉJÀ monté lit la phrase que l'Assistent dépose (un seul retrait)
+    if (!fixPP) return undefined;
+    return satzHoeren(() => {
+      const t = satzAbholen();
+      if (!t) return;
+      setPost(t); setSatz(t); setGelesen(null); setPostWeg(false); setTiroir(true);
+    });
   }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   // Les jours qui ont un poste ouvert : « Tag vorschlagen » ne s'offre que là.
   const offeneTage = new Set(liste.gemessen ? liste.punkte.filter((p) => p.art === ZU_TUN.OFFEN).map((p) => p.d) : []);
