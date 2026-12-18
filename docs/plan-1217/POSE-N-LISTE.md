@@ -22,9 +22,9 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 14 | reprise/planspiel2-ablauf-innen-1218 | 3250f1c3e0 | PLANSPIEL-2 | 700 intérieurs |
 | 15 | reprise/planspiel2-kw-leser-1218 | ddaa7e6a87 | PLANSPIEL-2 | 6 lecteurs KW |
 | 16 | reprise/planspiel2-f43-1218 | 596332e33f | PLANSPIEL-2 | AVANT planspiel3-f43 |
-| 17 | reprise/planspiel3-f43-1218 | (nouveau sha à venir) | PLANSPIEL-3 | garde commune _innen.js |
+| 17 | reprise/planspiel3-f43-1218 | 5b91f0027e (rebase garde commune à venir) | PLANSPIEL-3 | garde commune _innen.js |
 | 18 | reprise/planspiel3-abdeckung-1218 | 12f3fdad8d | PLANSPIEL-3 | |
-| 19 | reprise/p-liste-1218 | 4c6e7dec13 (+ suite) | P | liste suit KW + couche |
+| 19 | reprise/p-liste-1218 | 3637b76e14 | P | liste suit KW + couche |
 | 20 | reprise/v2-mz-lotc-1218 | 48b34b50f5 | MZ | |
 | 21 | reprise/v2-mz-audit104-1218 | 6d32d6b8d7 | MZ | |
 | 22 | reprise/terrain-ma-echt-1218 | a131179421 | TERRAIN | crash Heute MA + Lage 0 |
@@ -35,10 +35,15 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 27 | reprise/rouges-403-1218 | (à venir) | ROUGES | migration 560000 |
 | 28 | reprise/c-couverture-1218 | d063044788 (+ suite) | C | bancs seulement |
 | 29 | reprise/fuhrpark-gleichzeitig-1218 | (à venir) | TERRAIN | |
-| 30 | reprise/b-projekte-deckel-1218 | (à venir) | B | avant tout pont_1218 |
-| 31 | reprise/v2-mz-e7-1218 | (à venir) | MZ | |
+| 30 | reprise/b-projekte-deckel-1218 | 1c6f486e6e (pas encore PRÊT) | B | avant tout pont_1218 |
+| 31 | reprise/v2-mz-e7-1218 | 26ad4b7318 | MZ | |
 | 32 | reprise/dossier-signale-sicht-1218 | 92745bcddb | DOSSIER | |
 | 33 | reprise/b-k4 — sans objet (K4 déjà dans pose m) | — | — | |
+| 34 | reprise/quellen-verboten-1218 | 76659753e6 | QUELLEN | lookbehindErsatz.js + ficheSaeubern.js |
+| 35 | reprise/dossier-signale-alle-1218 | 22ea1e50d6 | DOSSIER | contient 9593aed09e ; KOORD_ENTSCHEIDUNG_1219 (11 types) |
+| 36 | reprise/selbst-vitesse3-1218 | 89cbbcb48e (pas encore PRÊT) | SELBST | |
+| 37 | reprise/dossier-wochen-montag-1218 | (à venir) | DOSSIER | bug prod zwilling/echt.js:97 lundi UTC |
+| 38 | reprise/planspiel3-sicht-ma-1218 | (à venir) | PLANSPIEL-3 | après 17 ; fuites MA F52 |
 
 ## Compte 2
-Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie vert (c2-relecture 9e4af07e67 obligatoire dans la chaîne). Rouges ouverts c2 : chiffres-einsatz (useC2Quellen.js 143 lignes), t12 (ETAT-CIBLE chat_ereignis_1219), zeit (useC2Quellen hôte non nommé), pilot-173-174.
+Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie vert (c2-relecture 9e4af07e67 obligatoire dans la chaîne). Rouges ouverts c2 : chiffres-einsatz (useC2Quellen.js 143 lignes), t12 (ETAT-CIBLE chat_ereignis_1219), zeit (useC2Quellen hôte non nommé), pilot-173-174, maxalter-band-1219, sicht-1218 (pris par C2-ROUGES-POSE-N) ; warum-dossier-aus-1218 (F53) + warum-fahrten-1218 (F54).

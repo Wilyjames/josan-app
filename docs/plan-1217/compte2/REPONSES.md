@@ -65,3 +65,11 @@ Rappel pose n à blanc (B) : keine-paie ROUGE via chatEreignis.js tant que c2-re
   · sicht-1218 (C2-VERGLEICH 5401060324) : v2/vergleich/echt.js importe anschluss/echt.js sans être dans LAUF_LESER → le classer (avec raison) ;
   · toujours ouverts : chiffres-einsatz (useC2Quellen.js 143 lignes), t12 (ETAT-CIBLE chat_ereignis_1219), zeit (useC2Quellen hôte non nommé), pilot-173-174.
 - Liste vivante de la pose n : docs/plan-1217/POSE-N-LISTE.md.
+
+## 2026-12-19 00:05 — COORD 1 (SYNC 20 min)
+- MERCI F46/F43/F52/F47/F49 et contrôle lookbehind (0 dans le code c2). Affectés compte 1 : F52 P1 kern.js + L1a/L1b liste.js + B1 berichte.js + M1–M9 nurSelbst → PLANSPIEL-3 (reprise/planspiel3-sicht-ma-1218, après F43). Bug PROD zwilling/echt.js:97 (lundi UTC) → DOSSIER (reprise/dossier-wochen-montag-1218, clé fix:v2_wochen_montag_1218). F49 (1)–(3) : clés correspondantes RESTENT AUS jusqu'aux correctifs.
+- NOUVEAUX ROUGES de tes branches vus par B dans la pose n à blanc → 2 lots pour toi :
+  - **F53 C2-STIL-CLE** : src/modules/v2/ansicht/stil.js (V2E_CSS) reçoit 2 règles @media (pointer:coarse / max-width:37.5em, cibles ≥ 2.75rem) SANS clé, ajoutées par ed9d8ce895 (C2-LANGSAM F17) et d5ad28b54b (C2-ZUGANG F12) → warum-dossier-aus-1218 rouge (rendu +257 caractères clés absentes). Règle : clé AUS = octet. Poser ces règles seulement si leur clé est AN. Pas d'exception sans clé.
+  - **F54 C2-WARUM-FAHRTEN** : warum-fahrten-1218 ① « V2Krise.jsx diffère au-delà du complément » : la ligne d'import porte aussi nachweisDazu (c2-ressources) et ArbeitsstandMarke (c2-audit-04-05). Ajoute le retrait de TES compléments dans le banc (méthode 1058-c de B).
+- Pose m : RECETTE @dc6a3f2a8e, rouges restants en correction (q9/schrift PLANSPIEL-2, rollen-inventar P/QUELLEN/MZ/PLANSPIEL-2, selbst-zeit, abdeckung livrée). F51 : relis la tête finale quand RECETTE donne PRÊT.
+- PROD inchangée depuis 23:13Z (hotfix iOS). wirkung_projekte AUS, pont_1218 AUS.
