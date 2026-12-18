@@ -69,16 +69,16 @@
 | C5 | 15171199df | c8-c5-machbarkeit | formule du Erlös de la Machbarkeit : « 7,83 Std. » (2 déc., virgule) ; aucun écran ne la rend | — | hotfix:chiffres_c5_1217 |
 | 54 | 6ef9c22729 | b54-lohn-reliee | Lohn reliée : domaine lohn, 177 gestes, 35 exécuteurs sur portes existantes ; plafond 0 levé clé AN | 20261217202300 | vernetzung:wirkung_lohn_1217 |
 | 55 | 487a32765e | b55-bout-en-bout | preuve de bout en bout, 11 domaines ; objet porté par V7 ; pupitre ouvert à la paie (plafond 3) | 20261217202400 | vernetzung:wirkung_lohn_1217 |
-| 56 | (en cours) | b56-pont | le pont : un Ablauf fini à la main lance ses suites (92 Abläufe, Verlauf/RPC/dépôts) | — | vernetzung:pont_1218 |
+| 56 | 6ae446eddb | b56-pont | le pont : un Ablauf fini à la main lance ses suites (92 Abläufe, Verlauf/RPC/dépôts) | — | vernetzung:pont_1218 |
 Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md` (LOT 53 : sur b53). Toutes les clés sont AUS par défaut. Toutes les migrations sont ÉCRITES ; c'est la coordination qui les applique.
 
 ## PRÉSENT
 - LOT 55 : reçu par la coordination (46694d7ed4), entre dans la pose k avec 202400 après 202300.
-- **LOT 56 « le pont »** sur `reprise/b56-pont-1218` (WIP c553631327 poussé).
-  - Registre `pont.gen.js` (pont-bauen.mjs --check) : 92 Abläufe ; pontHoerer.js (toujours chargé, minuscule) + pont.js (clé AN seulement) ; ajouts en bout de ligne dans verlauf.js, ausfuehren.js, leser.js (aucune ligne ajoutée).
-  - Bancs : pont.test.js 8/8, b56 pont-pglite 14/14, UTC et Berlin. Cassé trouvé et corrigé : l'oreille ne revenait pas après AUS → AN.
-  - Rapport `docs/plan-1217/B56-pont.md`. Fiche `docs/schalter/vernetzung-pont-1218.md`. Fichiers générés régénérés.
-  - Étape exacte : série UTC + Berlin en cours (vernetzung, 29 bancs de logEreignis, vertretung, glocke, garde-paie, t34, sim5-x04, auto-max, T12, wache1/2, autopilot) ; puis build, cmp paie, « B LOT 56 PRÊT ».
+- **LOT 56 « le pont » PRÊT** sur `reprise/b56-pont-1218` (pose-1217-k 0879ecaa5a + LOT 55).
+  - Registre `pont.gen.js` (92 Abläufe : Verlauf 35, RPC 28, dépôts 24 ; exclusif, jamais la paie) ; pontHoerer.js + pont.js (clé AN seulement) ; ajouts en bout de ligne dans verlauf.js, ausfuehren.js, leser.js.
+  - Bancs UTC ET Berlin : 116 fichiers, 1177 tests verts chacun. Build factice 140, 0 hôte. Paie 896 fichiers identiques. Aucune migration.
+  - Reste : 232 Abläufe (KV seul ou écrivain partagé) → un lot par domaine ; fins de catalogue qui sont des pas de retour (D1).
+  - Étape exacte : « B LOT 56 PRÊT » envoyé ; attendre le lot suivant.
 
 ## FUTUR (dans l'ordre)
 1. Lot suivant demandé à la coordination.
