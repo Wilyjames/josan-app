@@ -28,3 +28,40 @@ export const ABLAEUFE_V2_SCHALTER = "concept:ablaeufe_v2_1216";
 export function ablaeufeV2An(karte) {
   try { return !!karte && typeof karte === "object" && karte[ABLAEUFE_V2_SCHALTER] === "an"; } catch { return false; }
 }
+
+// ============================================================
+//  PUPITRE 1217 (planspiel:pupitre_1217) — le « Steuerpult » du Zwilling sous la ville (fenêtre P, ordre de la Chefin) :
+//  voir et régler l'autonomie de chaque Ablauf, sauf la paie (« Lohn: manuell »). Clé absente ou ≠ "an" = AUS : rien ne se
+//  monte, rien n'est lu, l'onglet Planspiel d'hier à l'octet. Fiche : docs/schalter/planspiel-pupitre-1217.md.
+// ============================================================
+export const PUPITRE_SCHALTER = "planspiel:pupitre_1217";
+/** La clé, lue comme toutes les autres (read_from). */
+export function pupitreAn(an = schalterAn) {
+  try { return an(PUPITRE_SCHALTER) === true; } catch { return false; }
+}
+
+// ============================================================
+//  PUPITRE 1217 · P2 RÉGLER (planspiel:pupitre_regeln_1217) — depuis le Steuerpult, la Geschäftsführung SEULE règle
+//  l'autonomie : par Ablauf (0 … plafond du code), par Bereich, « Alles auf Maximum » (Lohn: manuell, jamais réglé), avec
+//  Rückgängig. Par les portes serveur EXISTANTES (zwilling_ablauf_stufe_setzen, zwilling_selbststaendigkeit_setzen).
+//  N'agit que si planspiel:pupitre_1217 est AN. Clé absente ou ≠ "an" = AUS : le Steuerpult de P1, à l'octet (rendu).
+//  Fiche : docs/schalter/planspiel-pupitre-regeln-1217.md.
+// ============================================================
+export const PUPITRE_REGELN_SCHALTER = "planspiel:pupitre_regeln_1217";
+/** La clé, lue comme toutes les autres (read_from). */
+export function pupitreRegelnAn(an = schalterAn) {
+  try { return an(PUPITRE_REGELN_SCHALTER) === true; } catch { return false; }
+}
+
+// ============================================================
+//  PUPITRE 1217 · P3 MOTEUR (planspiel:pupitre_motor_1217) — depuis le Steuerpult, la Geschäftsführung SEULE règle le moteur :
+//  le Netz-Motor (Testmodus, höchste Stufe, Einspruchsfrist, Stufe de chaque signal déclencheur : Grund → Probe → Übernehmen,
+//  le geste « netz » existant ; Rückgängig = retour à la version d'avant, netz_steuerung_zurueck) et les Ketten (enchaînements :
+//  zwilling_kette_stufe_setzen). Lohn jamais. N'agit que si planspiel:pupitre_1217 est AN. AUS : le Steuerpult d'avant, à l'octet.
+//  Fiche : docs/schalter/planspiel-pupitre-motor-1217.md.
+// ============================================================
+export const PUPITRE_MOTOR_SCHALTER = "planspiel:pupitre_motor_1217";
+/** La clé, lue comme toutes les autres (read_from). */
+export function pupitreMotorAn(an = schalterAn) {
+  try { return an(PUPITRE_MOTOR_SCHALTER) === true; } catch { return false; }
+}

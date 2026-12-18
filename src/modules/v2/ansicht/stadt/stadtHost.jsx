@@ -4,7 +4,7 @@
 //  « Mein Zwilling » ne grossit pas. AN : la couche, chargée à la première ouverture de l'onglet Planspiel.
 // ============================================================
 import { lazy, Suspense } from "react";
-import { v2StadtAn } from "./schalter.js";
+import { v2StadtAn } from "../schalter.js";
 
 const Schicht = lazy(() => import("./V2StadtSchicht.jsx").then((m) => ({ default: m.V2StadtSchicht })));
 

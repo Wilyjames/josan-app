@@ -9,16 +9,15 @@ import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
-import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
-import { V2_ECRAN_STADT, V2_ECRAN_DOSSIER, V2_ECRAN_KRISE } from "../schalter.js";
+import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+import { V2_ECRAN_STADT, V2_ECRAN_DOSSIER, V2_ECRAN_KRISE } from "../../schalter.js";
 import { V2StadtSchicht } from "../V2StadtSchicht.jsx";
-import { referenzVerdikte } from "../tranche172.js";
-import { kriseBild } from "../krise.js";
+import { referenzVerdikte } from "../../tranche172.js";
+import { kriseBild } from "../../krise.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
-const basis = (p) => execFileSync("git", ["show", `5c0eafa262:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });
-const WC = (s) => (s.match(/\n/g) || []).length;
+const basisP1 = (p) => execFileSync("git", ["show", `020c7d086e:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });   // la tête de reprise/p1-pupitre-1217 fusionnée
 afterEach(() => schalterLeserSetzen(null));
 
 describe("la couche de la ville", () => {
@@ -41,12 +40,16 @@ describe("la couche de la ville", () => {
     expect(html).toContain("Zwei Baustellen, ein Mitarbeiter");
     expect(html).toContain("Krise A · B · C");
   });
-  it("montage : PlanspielTor.jsx sans ligne de plus ; planspiel.gen.js identique à la base", () => {
+  it("montage : PlanspielTor.jsx (base P1 020c7d086e) sans ligne de plus, deux lignes existantes complétées seulement ; planspiel.gen.js identique", () => {
     const p = "src/modules/planspiel1215/host/PlanspielTor.jsx";
-    expect(WC(lies(p))).toBe(WC(basis(p)));
-    expect(lies(p)).toContain("<V2StadtTor />");
+    const jetzt = lies(p).split("\n"), vorher = basisP1(p).split("\n");
+    expect(jetzt.length).toBe(vorher.length);
+    const anders = jetzt.map((z, i) => [z, vorher[i]]).filter(([z, v]) => z !== v);
+    expect(anders).toHaveLength(2);
+    for (const [z, v] of anders) expect(z.startsWith(v), z).toBe(true);   // complétée : la ligne d'hier, intacte, en tête
+    expect(anders.map(([z]) => z).join("\n")).toMatch(/stadt\/stadtHost\.jsx[\s\S]*<V2StadtTor \/>/);
     const g = "src/modules/planspiel1215/host/planspiel.gen.js";
-    expect(lies(g) === basis(g)).toBe(true);
+    expect(lies(g) === basisP1(g)).toBe(true);
   });
   it("la fiche dit son Rückweg, l'index la porte", () => {
     expect(lies("docs/schalter/concept-v2-ecran-stadt-1217.md")).toMatch(/Rückweg/);

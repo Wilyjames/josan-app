@@ -9,13 +9,17 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
-import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG } from "./schalter.js";
+import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, pupitreAn } from "./schalter.js";
 // La ville (planspiel.gen.js, ≈ 4 Mo) n'est PAS importée ici : chargée à la première ouverture de l'onglet seulement
 // (O12 · finition : avant, elle entrait dans le morceau « tagesbericht » et pesait sur chaque « Mein Tagesbericht », clé AUS
 // comprise). Un seul import() par session ; une erreur de chargement laisse une phrase, jamais une page blanche.
 let GEN = null;
 const genLaden = () => (GEN = GEN || import("./planspiel.gen.js").catch((e) => { GEN = null; throw e; }));
-import { neuMalen } from "./neuMalen.js"; import { V2StadtTor } from "../../v2/ansicht/stadtHost.jsx";   /* V2 écrans (concept:v2_ecran_stadt_1217 ; AUS : rien, rien chargé) */
+import { neuMalen } from "./neuMalen.js"; import { V2StadtTor } from "../../v2/ansicht/stadt/stadtHost.jsx";   /* V2 (concept:v2_ecran_stadt_1217 ; AUS : rien, rien chargé) */
+// PUPITRE 1217 · purge des Modelle v1 (K8, « les anciens Abläufe complètement effacés ») : la liste générée
+// (src/lib/altWeg1217.gen.json, déjà dans l'app par netzVorschlaege.js) posée sur app.ohneAlt SEULEMENT clé pupitre AN ;
+// la ville (adapter.js) filtre alors ablaeufe, starter, rattachement, registre et moteur. Clé AUS : rien n'est chargé ni posé.
+export const altLaden = (an) => (an() ? import("../../../lib/altWeg1217.gen.json").then((m) => new Set(((m.default || m).alt) || []), () => null) : Promise.resolve(null));
 // Les données de la ville (quellen.js, lecteurs, pont des gestes, O5) : chargées PAR import() à l'ouverture de l'onglet seulement
 // (clé AUS : rien de tout cela dans les morceaux de l'app). Un seul import() ; une erreur laisse la ville sans données (« nicht gelesen »).
 let DATEN = null;
@@ -34,7 +38,7 @@ function stilSetzen(css) {
 
 // `blick` (O6, vues Leitstand / Regler) : "ausnahmen" | "einstellen" | undefined — posé sur app.blick avant le démarrage.
 // `starten` : la porte des bancs (sans elle, la ville générée, chargée à la demande).
-export function PlanspielBuehne({ profil, starten = null, laden = null, zuMeinZwilling = null, blick = undefined }) {
+export function PlanspielBuehne({ profil, starten = null, laden = null, zuMeinZwilling = null, blick = undefined, altAn = pupitreAn }) {
   const ref = useRef(null);
   useEffect(() => {
     if (!HALTER) { HALTER = document.createElement("div"); HALTER.className = "ps1215"; }
@@ -44,8 +48,9 @@ export function PlanspielBuehne({ profil, starten = null, laden = null, zuMeinZw
     app.blick = blick === "ausnahmen" || blick === "einstellen" ? blick : undefined;
     let lebt = true;
     if (!HALTER.firstChild) HALTER.textContent = tt("Die Stadt wird geladen …");
-    Promise.resolve(starten ? { planspielStarten: starten, PS_CSS: "" } : genLaden()).then((gen) => {
+    Promise.all([starten ? { planspielStarten: starten, PS_CSS: "" } : genLaden(), altLaden(altAn)]).then(([gen, alt]) => {
       if (!lebt) return;
+      if (alt) app.ohneAlt = alt; else if (app.ohneAlt) delete app.ohneAlt;
       stilSetzen(gen.PS_CSS);
       try { gen.planspielStarten(HALTER, app); } catch (e) { console.error(e); }
       try { window.dispatchEvent(new Event("resize")); } catch { /* sans fenêtre */ }
@@ -55,7 +60,7 @@ export function PlanspielBuehne({ profil, starten = null, laden = null, zuMeinZw
       return appDatenLaden(app, profil, laden).then(() => { if (lebt) neuMalen(); }, () => {});
     }, () => { if (lebt && HALTER && !window.PL_LAEUFT) HALTER.textContent = tt("Die Stadt lädt gerade nicht. Prüfe die Verbindung und öffne den Reiter noch einmal."); });
     return () => { lebt = false; if (HALTER && HALTER.parentNode) HALTER.parentNode.removeChild(HALTER); };
-  }, [profil, starten, laden, zuMeinZwilling, blick]);
+  }, [profil, starten, laden, zuMeinZwilling, blick, altAn]);
   return <div ref={ref} className="ps1215-platz" data-anker="planspiel-1215" />;
 }
 
@@ -146,7 +151,17 @@ function finitionSetzen() {
   const s = document.createElement("style"); s.id = "ps1215-finition"; s.textContent = FINITION_CSS; document.head.appendChild(s);
 }
 
-function PlanspielReiter({ Inner, props, akteur, starten, laden }) {
+// PUPITRE 1217 (clé planspiel:pupitre_1217) : le Steuerpult sous la ville, dans SON morceau (Pupitre.jsx + son relevé),
+// chargé par import() seulement clé AN : clé AUS, ce composant n'est pas rendu (null) et rien n'est téléchargé de plus.
+let PULT = null;
+const pultLaden = () => (PULT = PULT || import("./pupitre/Pupitre.jsx").catch((e) => { PULT = null; throw e; }));
+function PultPlatz({ profil, pult = null }) {
+  const [C, setC] = useState(() => pult);
+  useEffect(() => { if (C) return undefined; let lebt = true; pultLaden().then((M) => { if (lebt && M.default) setC(() => M.default); }, () => {}); return () => { lebt = false; }; }, [C]);
+  return C ? <C profil={profil} /> : null;
+}
+
+function PlanspielReiter({ Inner, props, akteur, starten, laden, pult, pultAn }) {
   const [reiter, setReiter] = useState("zwilling");
   const [zurueck] = useState(() => () => setReiter("zwilling"));
   const profil = akteur && akteur.drole;
@@ -159,17 +174,18 @@ function PlanspielReiter({ Inner, props, akteur, starten, laden }) {
         <button type="button" role="tab" aria-selected={reiter === "zwilling"} className={reiter === "zwilling" ? "on" : ""} data-geste="planspiel-reiter-zwilling" onClick={() => setReiter("zwilling")}>{tt("Mein Zwilling")}</button>
         <button type="button" role="tab" aria-selected={reiter === "planspiel"} className={reiter === "planspiel" ? "on" : ""} data-geste="planspiel-reiter-planspiel" onClick={() => setReiter("planspiel")}>{tt("Planspiel")}</button>
       </div>
-      {reiter === "planspiel" ? <V2StadtTor /> : null}{reiter === "planspiel" ? <PlanspielBuehne profil={profil} zuMeinZwilling={zurueck} {...(starten ? { starten } : {})} {...(laden ? { laden } : {})} /> : <Inner {...props} />}
+      {reiter === "planspiel" ? <PlanspielBuehne profil={profil} zuMeinZwilling={zurueck} {...(starten ? { starten } : {})} {...(laden ? { laden } : {})} /> : <Inner {...props} />}
+      {reiter === "planspiel" && pultAn() ? <PultPlatz profil={profil} pult={pult} /> : null}{reiter === "planspiel" ? <V2StadtTor /> : null}
     </div>
   );
 }
 
-/** Enveloppe « Mein Zwilling ». `an`, `akteur`, `starten`, `laden` : les portes des bancs. */
-export function mitPlanspiel(Inner, { an = planspielAn, akteur = verlaufAkteur, starten = null, laden = null } = {}) {
+/** Enveloppe « Mein Zwilling ». `an`, `akteur`, `starten`, `laden`, `pultAn`, `pult` (PUPITRE 1217) : les portes des bancs. */
+export function mitPlanspiel(Inner, { an = planspielAn, akteur = verlaufAkteur, starten = null, laden = null, pultAn = pupitreAn, pult = null } = {}) {
   function MeinZwillingMitPlanspiel(props) {
     if (!an() || (props && props.eingebettet)) return <Inner {...props} />;
     let a = null; try { a = akteur(); } catch { a = null; }
-    return <PlanspielReiter Inner={Inner} props={props} akteur={a} starten={starten} laden={laden} />;
+    return <PlanspielReiter Inner={Inner} props={props} akteur={a} starten={starten} laden={laden} pult={pult} pultAn={pultAn} />;
   }
   return MeinZwillingMitPlanspiel;
 }

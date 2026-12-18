@@ -49,7 +49,7 @@ import { V2Dossier } from "src/modules/v2/ansicht/V2Dossier.jsx";
 import { V2Vergleich } from "src/modules/v2/ansicht/V2Vergleich.jsx";
 import { V2Krise } from "src/modules/v2/ansicht/V2Krise.jsx";
 import { V2Selbst } from "src/modules/v2/ansicht/V2Selbst.jsx";
-import { V2StadtSchicht } from "src/modules/v2/ansicht/V2StadtSchicht.jsx";
+import { V2StadtSchicht } from "src/modules/v2/ansicht/stadt/V2StadtSchicht.jsx";
 import { FINITION_CSS } from "src/modules/planspiel1215/host/PlanspielTor.jsx";
 const SELBST = { global: 3, darf: true, bereiche: [["planung", null], ["terrain", 4], ["leistung", null], ["projekte", null], ["ressourcen", null], ["konformitaet", null], ["kommunikation", null], ["ablaeufe", null], ["zentral", null]].map(([bereich, stufe]) => ({ bereich, stufe, wirksam: stufe == null ? 3 : stufe })) };
 const selbstPortenBank = () => { const d = JSON.parse(JSON.stringify(SELBST)); window.__gesetzt = [];

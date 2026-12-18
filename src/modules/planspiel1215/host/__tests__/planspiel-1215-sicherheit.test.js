@@ -28,16 +28,18 @@ beforeAll(async () => {
 }, 120000);
 afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
 
-async function alleTexte(p) {
+async function alleTexte(p, zusatz = "") {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const fehler = []; page.on("pageerror", (e) => fehler.push(e.message));
+  // PUPITRE 1217 : une couche de la ville qui tombe ne lève pas (kern.js l'attrape et l'écrit en console) : comptée aussi
+  page.on("console", (m) => { if (zusatz && m.type() === "error" && /TypeError|ReferenceError|RangeError|is not a function|Cannot read/.test(m.text())) fehler.push(`console: ${m.text().slice(0, 200)}`); });
   await page.route("**/*", (r) => (new URL(r.request().url()).hostname === "127.0.0.1" ? r.continue() : r.abort()));
-  await page.goto(`${basis}${SEITE}?p=${p}&an=1`, { timeout: 120000 });
+  await page.goto(`${basis}${SEITE}?p=${p}&an=1${zusatz}`, { timeout: 120000 });
   await page.waitForSelector('[data-anker="mein-zwilling"]', { timeout: 90000 });
   await page.click('[data-geste="planspiel-reiter-planspiel"]');
   await page.waitForFunction(() => window.PL_BEREIT === true && window.PL_APP && window.PL_APP.lesen, null, { timeout: 90000 });
   await page.waitForTimeout(800);
-  const texte = await page.evaluate(() => {
+  const texte = await page.evaluate((mitIds) => {
     const W = document.querySelector(".ps1215"), T = [["start", W.innerText]];
     for (const f of ["ueberblick", "laeuft", "platz", "wenn", "stellen"]) { window.PL_SEITE.frage(f, true); T.push([`frage:${f}`, W.innerText]); }
     window.PL_SEITE.frage(null);
@@ -53,8 +55,9 @@ async function alleTexte(p) {
       } catch (e) { T.push([`${k}`, `FEHLER ${e.message}`]); }
     }
     T.push(["ende", W.innerText]);
+    if (mitIds) T.push(["ids", JSON.stringify(window.PL.ids())]);
     return T;
-  });
+  }, !!zusatz);
   await page.close();
   return { texte, fehler };
 }
@@ -75,6 +78,23 @@ describe("Planspiel 1215 · Sicherheit : kein Wert der Maquette im Rendu der App
       expect(fehler).toEqual([]);
     }, 600000);
   }
+  // PUPITRE 1217 (clé planspiel:pupitre_1217 AN) : la ville sans les anciens Modelle v1 (app.ohneAlt) — même parcours entier
+  it("chefin · pupitre AN : aucun motif interdit, aucune erreur (console comprise), aucun ancien Ablauf dans la ville", async () => {
+    const { texte, fehler } = await alleTexte("chefin", "&pult=1");
+    expect(texte.length).toBeGreaterThan(400);
+    const treffer = [];
+    for (const v of [...VERBOTEN, ...IMMER]) {
+      const re = new RegExp(v.muster);
+      for (const [wo, t] of texte) { if (wo === "ids") continue; const m = re.exec(t || ""); if (m) { treffer.push(`${v.id} @ ${wo}`); break; } }
+    }
+    expect(treffer).toEqual([]);
+    expect(texte.filter(([, t]) => /^FEHLER /.test(t))).toEqual([]);
+    expect(texte.filter(([w, t]) => w !== "ids" && /undefined|NaN|\[object Object\]/.test(t)).map(([w]) => w)).toEqual([]);
+    expect(fehler).toEqual([]);
+    const ALT = JSON.parse(fs.readFileSync(path.join(WURZEL, "src/lib/altWeg1217.gen.json"), "utf8")).alt;
+    const ids = JSON.parse(texte.find(([w]) => w === "ids")[1]);
+    expect(ids.filter((id) => /^abl\./.test(id) && ALT.includes(id.slice(4)))).toEqual([]);
+  }, 600000);
   it("mitarbeiter : le Planspiel est absent (aucun onglet, aucune ville)", async () => {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await page.route("**/*", (r) => (new URL(r.request().url()).hostname === "127.0.0.1" ? r.continue() : r.abort()));

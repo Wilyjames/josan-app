@@ -7,13 +7,13 @@
 //  Mêmes verdicts, mêmes ids que la Lage et le Wochenplan (A, B) et que la Krise (lit de C). Tout sur COPIE.
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
-import { v2StadtAn, v2DossierAn, v2KriseAn } from "./schalter.js";
-import { referenzVerdikte } from "./tranche172.js";
-import { kriseBild } from "./krise.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx";
-import { V2Dossier } from "./V2Dossier.jsx";
-import { V2Krise } from "./V2Krise.jsx";
+import { tt } from "../../../../i18n.js";
+import { v2StadtAn, v2DossierAn, v2KriseAn } from "../schalter.js";
+import { referenzVerdikte } from "../tranche172.js";
+import { kriseBild } from "../krise.js";
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "../Teile.jsx";
+import { V2Dossier } from "../V2Dossier.jsx";
+import { V2Krise } from "../V2Krise.jsx";
 
 function Inhalt() {
   const [an, setAn] = useState(true);
