@@ -185,8 +185,14 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   (Fahrzeuge, Artikel, Unterkünfte) → donnés à TERRAIN (fix:fuhrpark_gleichzeitig_1218). 16.6 : constat + proposition
   docs/plan-1217/audit/V2-RACCORD-16-6-ausfuehrer.md (mains V2 = ordres Vernetzung, dossier gardé par zwilling_auftraege, sans migration).
 
+- 18.12 22:45 : AUDIT-16(a) Unterkunft. Faux rouge « même maison » = INSTRUMENT (maison test à 0 Plätze, refusée par
+  Ändern « Plätze: positive Zahl ») → défaut 2 Plätze ; juge : geste raté partout = « nicht gemessen ». À sec : même lit VERT
+  (règle 15, B averti « ⚠ Bett B1 ×2 »), deux maisons VERT, même maison ROUGE réel (A écrasé par B sans message).
+  Remarques TERRAIN intégrées : Verbrauch vise « Auto » (plus `following::` → Bus) ; MELDUNG + « inzwischen geändert / bitte neu öffnen ».
+  16.6 classé par DOSSIER : (a)(b) couverts, (c) vorAnwendung vrai écart → lot G7 proposé à COORD.
+
 ## PRÉSENT
-- AUDIT-16 PRÊT envoyé ; en attente d'ordre. Non joué : Unterkunft même maison (le geste « ändern » remplit le formulaire du haut).
+- AUDIT-16(a) : banc à sec ×2 TZ, commit/push, rouge « même maison » → TERRAIN, PRÊT à COORD (+ ce qu'il faut pour le staging).
 
 ## FUTUR
 - Si COORD le veut : accélérer le moteur (personal/motor konflikt/score/passt, ziel/loeser) pour la Lage gross < 2 s.
