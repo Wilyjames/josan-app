@@ -8,8 +8,11 @@
 //     un niveau d'avant se rouvre (onZiel("ebene:<i>")), un objet qui a son propre univers s'ouvre par-dessus (onZiel(<id>)) ;
 //     « Zurück » (onZurueck) et Échap remontent d'un niveau ;
 //   · l'état de la lecture tant qu'aucune vue n'est montée, dit tel quel : « Wird gelesen … », « nicht gelesen », « kein Inneres » ;
-//   · « Einstellen » (premier niveau d'un élément de la ville) : la fiche d'hier sur son onglet Einstellen — la porte des
-//     gestes existants reste la même (Steuern : même porte, mêmes droits, même confirmation).
+//   · « Einstellen » (premier niveau d'un élément de la ville, dans la barre de la vue : `aktionen`) : la fiche d'hier sur son
+//     onglet Einstellen — la porte des
+//     gestes existants reste la même (Steuern : même porte, mêmes droits, même confirmation) ;
+//   · ce que la table donne à l'élément : `anker` (l'hôte descend à la section #pi-<anker>), `filter` (la vue marque et met en tête) ;
+//     les listes au-delà de 24 lignes : « Alle n zeigen » (`alle` / `onAlle`, retenu par niveau).
 //  Aucune donnée n'est calculée ici, aucune minuterie, rien n'est écrit. Une relecture de l'app (sonnettes E2) relit le niveau
 //  affiché (`stand`). Clé planspiel:innen_ansicht_1218 (AUS : jamais montée). Pas de <select>, pas de px sauf 1px.
 // ============================================================
@@ -29,9 +32,9 @@ export const SCHICHT_CSS = `
 .ps1215 .pli-pfad span{padding:0 .375rem;color:var(--tx-body,#B9CEDC)}
 .ps1215 .pli-pfad [aria-current]{color:var(--tinte,#F2F7FA);font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ps1215 .pli-stand{margin:0;padding:1rem;border:1px solid var(--ps-rand,#1D3549);border-radius:1rem;background:var(--ps-kn,#13283A);color:var(--tx-body,#B9CEDC);line-height:1.5}
-.ps1215 .pli-einst{margin-left:.75rem;vertical-align:middle;font-size:.875rem;letter-spacing:0}
+.ps1215 .pli-einst{font-size:.875rem;letter-spacing:0}
 .ps1215 .pli :focus-visible{outline:.125rem solid var(--ps-cyan,#9FEAFF);outline-offset:.125rem}
-@media (max-width:47.5rem){.ps1215 .pli-rumpf{padding:.5rem}.ps1215 .pli-einst{margin:.375rem 0 0;display:flex}}
+@media (max-width:47.5rem){.ps1215 .pli-rumpf{padding:.5rem}}
 @media (prefers-reduced-motion:no-preference){.ps1215 .pli{animation:pli-auf .18s ease-out}}
 @keyframes pli-auf{from{opacity:0}to{opacity:1}}
 `;
@@ -86,6 +89,7 @@ export function pfadAus(stapel, { viertel = null, titel = null } = {}) {
 export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, ansichtLaden, thema = "dunkel", stand = 0, zu, einstellen = null }) {
   const [stapel, setStapel] = useState(() => [{ ref: start, titel: txt(startTitel) || null }]);
   const [anzeige, setAnzeige] = useState(null);   // { ebene, ergebnis, Ansicht }
+  const [alleJe, setAlleJe] = useState({});   // par niveau : les listes que l'utilisateur a dépliées en entier (« Alle n zeigen »)
   const wurzelRef = useRef(null);
   const oben = stapel.length - 1;
   const ref = stapel[oben].ref;
@@ -111,7 +115,10 @@ export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, 
   const angekommen = da ? ebene : null;
   useEffect(() => {
     try { const b = wurzelRef.current && wurzelRef.current.querySelector("button"); if (b) b.focus({ preventScroll: true }); } catch { /* sans focus */ }
-  }, [angekommen]);
+    // l'ancre de la table (zuordnung.gen.json) : la vue déplie la section et lui donne id="pi-<anker>" ; l'hôte y descend, une fois
+    const a = da && da.ergebnis && da.ergebnis.anker;
+    if (a) { try { const z = wurzelRef.current && wurzelRef.current.querySelector(`#pi-${a}`); if (z && z.scrollIntoView) z.scrollIntoView({ block: "start" }); } catch { /* sans défilement */ } }
+  }, [angekommen]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const oeffnen = useCallback((ziel) => { if (ziel) setStapel((s) => [...s, { ref: ziel, titel: null }]); }, []);
   const zurueck = () => { if (stapel.length > 1) setStapel((s) => s.slice(0, -1)); else if (zu) zu(); };
@@ -153,11 +160,13 @@ export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, 
   if (!da) rumpf = eigen(TEXT.laden);
   else if (da.Ansicht && e && (e.art === "innen" || e.art === "verweigert")) {
     const Ansicht = da.Ansicht;
-    const zusatz = oben === 0 && einstellen ? <button type="button" className="pli-kn pli-einst" onClick={einstellen}>Einstellen</button> : null;
+    const aktionen = oben === 0 && einstellen ? <button type="button" className="pli-kn pli-einst" onClick={einstellen}>Einstellen</button> : null;
+    const alle = alleJe[ebene] || [];
+    const onAlle = (k) => setAlleJe((a) => ({ ...a, [ebene]: [...new Set([...(a[ebene] || []), String(k)])] }));
     rumpf = (
       <AnsichtGrenze key={`${ebene}|${stand}`} ersatz={eigen(TEXT.ansicht)}>
-        <Ansicht innen={e.modell} pfad={pfad} onZiel={onZiel} onZurueck={zurueck} nacht thema={thema} titelZusatz={zusatz}
-          anker={e.anker || null} filter={e.filter || null} hinweis={e.hinweis || null} />
+        <Ansicht innen={e.modell} pfad={pfad} onZiel={onZiel} onZurueck={zurueck} nacht thema={thema} aktionen={aktionen}
+          anker={e.anker || null} filter={e.filter || null} hinweis={e.hinweis || null} alle={alle} onAlle={onAlle} />
       </AnsichtGrenze>
     );
   } else rumpf = eigen(e && (e.art === "innen" || e.art === "verweigert") ? (e.art === "verweigert" ? standText(e) : TEXT.ansicht) : standText(e));

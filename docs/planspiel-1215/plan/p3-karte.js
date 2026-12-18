@@ -540,7 +540,9 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   }
   const zuWelt = (cx, cy) => { const r = host.getBoundingClientRect(), f = frei(); return { x: (cx - r.left - einsatz.l - f.w / 2) / cam.k + cam.x, y: (cy - r.top - einsatz.o - f.h / 2) / cam.k + cam.y }; };
   const zuSchirm = (x, y) => { const f = frei(); return { x: einsatz.l + f.w / 2 + (x - cam.x) * cam.k, y: einsatz.o + f.h / 2 + (y - cam.y) * cam.k }; };
-  function zoomAn(cx, cy, faktor) { rahmenArt = null; const vor = zuWelt(cx, cy), k = Math.max(kMin(), Math.min(4.2, cam.k * faktor)); cam.k = k; const nach = zuWelt(cx, cy); cam.x += vor.x - nach.x; cam.y += vor.y - nach.y; cam = grenzen(cam); ziel = null; setzen(); }
+  function zoomAn(cx, cy, faktor) { const anschlag = cam.k >= 4.2 - 1e-6 && faktor > 1.02; rahmenArt = null; const vor = zuWelt(cx, cy), k = Math.max(kMin(), Math.min(4.2, cam.k * faktor)); cam.k = k; const nach = zuWelt(cx, cy); cam.x += vor.x - nach.x; cam.y += vor.y - nach.y; cam = grenzen(cam); ziel = null; setzen();
+    // INTÉRIEURS 1218 : au zoom maximal, zoomer encore sur un élément « entre » dedans (p6 : son univers, clé AN ; AUS : personne n'agit)
+    if (anschlag) { const t = document.elementFromPoint(cx, cy), o = t && t.closest ? t.closest(".o") : null; if (o && o.dataset.o) ruf("hinein", o.dataset.o); } }
   // la ville peinte : une image de toute la ville (faite une fois) suit la caméra ; dès qu'on s'arrête de près, la partie visible est repeinte nette
   function cacheBauen() { S0 = host.clientWidth < 700 ? 0.85 : 1.25; cache = document.createElement("canvas"); cache.width = Math.round(W * S0); cache.height = Math.round(H * S0); const g = cache.getContext("2d"); g.setTransform(S0, 0, 0, S0, 0, 0); stadtMalen(g, null); }
   function leinwand(scharf) {

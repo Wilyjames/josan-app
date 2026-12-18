@@ -15856,7 +15856,9 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   }
   const zuWelt = (cx, cy) => { const r = host.getBoundingClientRect(), f = frei(); return { x: (cx - r.left - einsatz.l - f.w / 2) / cam.k + cam.x, y: (cy - r.top - einsatz.o - f.h / 2) / cam.k + cam.y }; };
   const zuSchirm = (x, y) => { const f = frei(); return { x: einsatz.l + f.w / 2 + (x - cam.x) * cam.k, y: einsatz.o + f.h / 2 + (y - cam.y) * cam.k }; };
-  function zoomAn(cx, cy, faktor) { rahmenArt = null; const vor = zuWelt(cx, cy), k = Math.max(kMin(), Math.min(4.2, cam.k * faktor)); cam.k = k; const nach = zuWelt(cx, cy); cam.x += vor.x - nach.x; cam.y += vor.y - nach.y; cam = grenzen(cam); ziel = null; setzen(); }
+  function zoomAn(cx, cy, faktor) { const anschlag = cam.k >= 4.2 - 1e-6 && faktor > 1.02; rahmenArt = null; const vor = zuWelt(cx, cy), k = Math.max(kMin(), Math.min(4.2, cam.k * faktor)); cam.k = k; const nach = zuWelt(cx, cy); cam.x += vor.x - nach.x; cam.y += vor.y - nach.y; cam = grenzen(cam); ziel = null; setzen();
+    // INTÉRIEURS 1218 : au zoom maximal, zoomer encore sur un élément « entre » dedans (p6 : son univers, clé AN ; AUS : personne n'agit)
+    if (anschlag) { const t = document.elementFromPoint(cx, cy), o = t && t.closest ? t.closest(".o") : null; if (o && o.dataset.o) ruf("hinein", o.dataset.o); } }
   // la ville peinte : une image de toute la ville (faite une fois) suit la caméra ; dès qu'on s'arrête de près, la partie visible est repeinte nette
   function cacheBauen() { S0 = host.clientWidth < 700 ? 0.85 : 1.25; cache = document.createElement("canvas"); cache.width = Math.round(W * S0); cache.height = Math.round(H * S0); const g = cache.getContext("2d"); g.setTransform(S0, 0, 0, S0, 0, 0); stadtMalen(g, null); }
   function leinwand(scharf) {
@@ -17161,6 +17163,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     }
     K.an("klick", (id, e) => { if (innenAuf(id)) return; oeffne(id, null, { vonKarte: true }); if (e && e.type === "keydown") requestAnimationFrame(() => { const z = seite.hidden ? null : seite.querySelector(".pl-blatt .pl-zu"); if (z) z.focus(); }); });   // O12 : au clavier, la fiche ouverte reçoit le focus (sinon 59 bâtiments avant elle)
     K.an("haus", (z) => { if (z.id && innenAuf(z.id)) return; if (z.id) oeffne(z.id, null, { vonKarte: true }); else oeffneZeile(z.zeile, true); });
+    K.an("hinein", (id) => { innenAuf(id); });   // INTÉRIEURS 1218 : zoomer au-delà du maximum sur un élément ouvre son univers (AUS : rien)
     K.an("leer", () => { if (S.aktiv()) return; if (offenKarte()) B.schliessen(); });
     document.addEventListener("keydown", (e) => {
       if (!wurzel.isConnected || INNEN_EL) return;   // dans l'app : la page n'est pas affichée ; INTÉRIEURS 1218 : la couche a ses touches
@@ -17174,7 +17177,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     // ---------- départ ----------
     kopfMalen(); fragenMalen(); markenSetzen(); seiteZeigen(true);
     if (!merkLesen().start) { startEl.hidden = false; startEl.innerHTML = `<button class="pl-zu" data-zu="1" aria-label="Schließen">×</button><span class="pl-start-k"><i>${K.bild("stadt", 14)}</i>Planspiel · So geht's</span><b>Dein Betrieb als Stadt</b><p>Tippe ein Gebäude an: die Stadt zeigt seine Verbindungen, und daneben steht, was dort passiert und was du einstellen kannst.</p><div><button class="pl-kn haupt" data-spiel="tour">${K.bild("spiel", 15)} Rundgang</button><button class="pl-kn" data-spiel="kreis">${K.bild("regler", 15)} Der Regelkreis</button></div>`; }
-    window.PL_SEITE = { frage, oeffne, oeffneZeile, bezuegeVon, dauerStart, fragenMalen, einsatz: () => einsatz(), ich: (p) => { if (!APP && p && hat(p) && p !== "lohn") { ICH = p; M.rolle(p); kopfMalen(); } return ICH; }, stand: () => ({ frage: FRAGE, ich: ICH, karte: B.id(), zeile: B.zeile(), spielt: S.aktiv(), dauer: !!DAUER }) };
+    window.PL_SEITE = { frage, oeffne, oeffneZeile, innen: (id) => innenAuf(id), bezuegeVon, dauerStart, fragenMalen, einsatz: () => einsatz(), ich: (p) => { if (!APP && p && hat(p) && p !== "lohn") { ICH = p; M.rolle(p); kopfMalen(); } return ICH; }, stand: () => ({ frage: FRAGE, ich: ICH, karte: B.id(), zeile: B.zeile(), spielt: S.aktiv(), dauer: !!DAUER }) };
     window.PL_BEREIT = true;
   } catch (e) { console.error(e); app.textContent = `Fehler: ${e.message}`; }
 })();
@@ -17213,7 +17216,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
   {
 // ============================================================
 //  Planspiel 1215 · BAUSTELLEN 1218 (clé planspiel:baustellen_1218) — toutes les Baustellen réelles, KW par KW.
-//  Demande de la Chefin (18.12.) : « montre-moi toutes les Baustellen dans le Planspiel » ; « les Baustellen varient en fonction
+//  Demande du Chef (18.12.) : « montre-moi toutes les Baustellen dans le Planspiel » ; « les Baustellen varient en fonction
 //  du Kalenderwoche … je ne veux pas quelque chose de figé ». Les données : PL.appBaustellen() (lesen/baustellen.js, lu par l'hôte).
 //   · le quartier (p3-karte.js bauMalen) : une maison par Baustelle de la KW choisie — orange = au moins une Schicht geplant,
 //     sombre = nommée par le plan d'une autre KW, un projet ou le carnet des Stammdaten, mais aucune Schicht cette KW ;
@@ -17322,8 +17325,12 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
         ...(tageText(b.tage) ? [["Tage", tageText(b.tage)]] : []), ["Im Baustellen-Adressbuch", b.imAdressbuch == null ? NG : b.imAdressbuch ? "ja (nur der Name wird gelesen)" : "nein"]]
       : [["Kalenderwoche", kwZeile(w)], ["Schichten", "keine in dieser KW"], ["Zuletzt", b.zuletzt || "in den gelesenen Wochen nicht"], ["Wieder", b.naechste || "in den gelesenen Wochen nicht"], ["Projekt", projektKurz(b.projekt)],
         ["Genannt von", b.quellen.map((q) => (q === "plan" ? "Wochenplan (andere KW)" : q === "projekt" ? "Projekt" : "Baustellen-Adressbuch")).join(", ")]];
-    return `<div class="pl-echt">${kwLeiste(w)}${dl(z)}${mit ? werArbeitet(w, b) : ""}${quelleText(d)}</div>`;
+    return `<div class="pl-echt">${kwLeiste(w)}${dl(z)}${mit ? (innenDa(b.id) ? innenKnopf(b.id) : werArbeitet(w, b)) : ""}${quelleText(d)}</div>`;
   }
+  // INTÉRIEURS 1218 (planspiel:innen_ansicht_1218) : la Baustelle a son univers (lesenInnenBaustelle, la règle des noms
+  // namenRegel) — la fiche n'en recopie pas les personnes, elle y mène. AUS : PL_APP.innen n'existe pas, « Wer arbeitet hier » reste.
+  const innenDa = (id) => { try { const I = window.PL_APP && window.PL_APP.innen, x = I && I.was(id); return !!(x && x.art === "innen"); } catch (e) { return false; } };
+  const innenKnopf = (id) => `<h4 class="pl-h4">Wer arbeitet hier</h4><div class="pl-liste"><button type="button" class="pl-z pl-bau-z" data-bauinnen="${esc(id)}"><span class="pl-bau-n"><b>Das Innere der Baustelle öffnen</b><small>Schichten, Personen und Abläufe der KW</small></span></button></div>`;
   // qui travaille sur cette Baustelle dans la KW choisie : le nom (compte du bureau), les jours, Schichten et Std. nettes,
   // bestätigt ou pas — rien d'autre de la personne (ni fonction, ni motif, ni montant)
   function werArbeitet(w, b) {
@@ -17382,9 +17389,11 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
   const wurzel = window.PL_WURZEL;
   if (wurzel && wurzel.addEventListener) wurzel.addEventListener("click", (e) => {
     if (!an()) return;
-    const t = e.target && e.target.closest ? e.target.closest("[data-bau],[data-bauwoche]") : null; if (!t) return;
+    const t = e.target && e.target.closest ? e.target.closest("[data-bau],[data-bauwoche],[data-bauinnen]") : null; if (!t) return;
+    if (t.hasAttribute("data-bauinnen")) { if (window.PL_SEITE && window.PL_SEITE.innen) window.PL_SEITE.innen(t.getAttribute("data-bauinnen")); return; }   // INTÉRIEURS 1218
     if (t.hasAttribute("data-bauwoche")) { const m = t.getAttribute("data-bauwoche"); if (!m) return; WOCHE = m; neu(); const auf = t.getAttribute("data-bauauf"); if (auf && window.PL_SEITE) window.PL_SEITE.oeffne(auf, "was"); return; }
     const id = t.getAttribute("data-bau"); if (!id || !window.PL_SEITE) return;
+    if (window.PL_SEITE.innen && window.PL_SEITE.innen(id)) return;   // INTÉRIEURS 1218 : l'univers de la Baustelle (AUS : false, la fiche)
     window.PL_SEITE.oeffne(id, "was");   // la fiche ; p6-seite.js montre la maison si elle n'est pas à l'écran
   });
 

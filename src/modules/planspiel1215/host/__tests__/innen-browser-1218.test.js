@@ -9,7 +9,10 @@
 //   ④ AN : un bâtiment (prof.chefin) : « Einstellen » ferme la couche et ouvre la fiche d'hier sur l'onglet Einstellen ;
 //   ⑤ AN : un élément « kein Inneres » (prof.lohn) et un domaine AUS (?innenAus=baustelle) : la fiche d'hier, aucune couche ;
 //   ⑥ AN, 390 / 768 / 1440 / 1920, clair et sombre : la couche couvre la ville, aucun défilement horizontal ;
-//   ⑦ RELEVES=<dossier> : les captures (390, 768, 1280, 1440, 1920 ; clair et sombre).
+//   ⑦ RELEVES=<dossier> : les captures (390, 768, 1280, 1440, 1920 ; clair et sombre) ;
+//   ⑧ AN : une ligne de la liste « Baustellen » ouvre l'univers ; la fiche d'une Baustelle n'en recopie plus les personnes,
+//      elle y mène (« Das Innere der Baustelle öffnen ») ; AUS : la liste ouvre la fiche, « Wer arbeitet hier » reste ;
+//   ⑨ AN : zoomer au-delà du maximum sur une maison ouvre son univers ; AUS : la ville reste au maximum, rien ne s'ouvre.
 //  DONNÉES INVENTÉES (Baustellen, personnes : « (erfunden) »).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -180,6 +183,47 @@ describe("INTÉRIEURS 1218 · Chromium", () => {
       } finally { await context.close(); }
     }
   }, 900000);
+
+  it("⑧ la liste « Baustellen » et la fiche d'une Baustelle mènent à l'univers (AUS : la fiche et « Wer arbeitet hier »)", async () => {
+    for (const innen of [true, false]) {
+      const { context, page, fehler } = await oeffnen({ innen });
+      try {
+        await page.evaluate(() => window.PL_SEITE.frage("baustellen", true)); await page.waitForTimeout(300);
+        const reihe = page.locator(".ps1215 [data-bau]", { hasText: "Nordring 12 (erfunden)" }).first();
+        await reihe.click(); await page.waitForTimeout(innen ? 0 : 400);
+        if (innen) { await geladen(page); const z = await zustand(page); expect([innen, z.schicht, z.h1]).toEqual([innen, true, "Nordring 12 (erfunden)"]); await page.keyboard.press("Escape"); await page.waitForTimeout(300); }
+        else { const z = await zustand(page); expect([innen, z.schicht, z.seite]).toEqual([innen, false, true]); }
+        // la fiche, ouverte comme le fait la recherche (« Alles finden ») : AN, un bouton vers l'univers ; AUS, les personnes
+        const id = await ersteBau(page);
+        await page.evaluate((i) => window.PL_SEITE.oeffne(i, "was"), id); await page.waitForTimeout(400);
+        const blatt = await page.evaluate(() => document.querySelector(".ps1215 .pl-blatt").textContent);   // (innerText suit text-transform)
+        if (innen) {
+          expect(blatt).toMatch(/Das Innere der Baustelle öffnen/); expect(blatt).not.toMatch(/Person [ABC] \(erfunden\)/);
+          await page.locator(".ps1215 [data-bauinnen]").click(); await geladen(page);
+          expect((await zustand(page)).schicht).toBe(true);
+        } else { expect(blatt).toMatch(/Wer arbeitet hier · KW/); expect(blatt).not.toMatch(/Das Innere/); }
+        expect([innen, fehler]).toEqual([innen, []]);
+      } finally { await context.close(); }
+    }
+  }, 600000);
+
+  it("⑨ zoomer au-delà du maximum sur une maison ouvre son univers (AUS : rien ne s'ouvre)", async () => {
+    for (const innen of [true, false]) {
+      const { context, page, fehler } = await oeffnen({ innen });
+      try {
+        const id = await ersteBau(page);
+        const mitte = async () => page.evaluate((i) => { const r = document.querySelector(`.ps1215 .o[data-o="${i}"]`).getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, id);
+        for (let n = 0; n < 40 && !(await page.evaluate(() => !!document.querySelector(".ps1215 .pl-innen"))); n += 1) {
+          const p = await mitte(); await page.mouse.move(p.x, p.y); await page.mouse.wheel(0, -240); await page.waitForTimeout(60);
+        }
+        await page.waitForTimeout(600);
+        const z = await zustand(page);
+        expect([innen, z.schicht]).toEqual([innen, innen]);
+        if (innen) expect(z.h1).toBe(await page.evaluate((i) => window.PL.info(i).name, id));
+        expect([innen, fehler]).toEqual([innen, []]);
+      } finally { await context.close(); }
+    }
+  }, 600000);
 
   it.skipIf(!RELEVES)("⑦ captures (RELEVES)", async () => {
     fs.mkdirSync(RELEVES, { recursive: true });

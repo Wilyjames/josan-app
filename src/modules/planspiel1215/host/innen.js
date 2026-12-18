@@ -207,7 +207,7 @@ export function innenWas(id, { an = schalterAn, tabelle = ZUORDNUNG, appBaustell
  * → { art: "innen" | "verweigert" | "kein" | "aus" | "fehler", … } ; null = élément hors table.
  */
 export async function innenLesen(ref, { profil = null, heute = null, q = null, kw = null, quellen = null, an = schalterAn, module = INNEN_MODULE, tabelle = ZUORDNUNG } = {}) {
-  const e = typeof ref === "string" ? innenEintrag(ref, tabelle) : istObj(ref) && INNEN_SCHALTER[ref.domaene] ? { art: "innen", domaene: ref.domaene, leser: null, anker: null, filter: null, ziel: ref.ziel == null ? null : txt(ref.ziel), hinweis: null } : null;
+  const e = typeof ref === "string" ? innenEintrag(ref, tabelle) : istObj(ref) && INNEN_SCHALTER[ref.domaene] ? { art: "innen", domaene: ref.domaene, leser: null, anker: txt(ref.anker) || null, filter: istObj(ref.filter) ? ref.filter : null, ziel: ref.ziel == null ? null : txt(ref.ziel), hinweis: null } : null;
   if (!e) return null;
   if (e.art === "kein") return { art: "kein", id: typeof ref === "string" ? ref : null, text: e.text };
   if (!innenDomaeneAn(e.domaene, an)) return { art: "aus", domaene: e.domaene };

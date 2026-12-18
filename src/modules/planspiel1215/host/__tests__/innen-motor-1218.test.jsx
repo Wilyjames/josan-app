@@ -142,6 +142,15 @@ describe("⑪ le pont donné à la ville", () => {
     expect(refAus("innen:fuhrpark")).toEqual({ domaene: "fuhrpark", ziel: null });
     expect(refAus("innen:gibtsnicht")).toBe("innen:gibtsnicht");
     expect(refAus("fahrzeug:F-XY 12")).toBe("fahrzeug:F-XY 12");
+    expect(refAus("kraftstoff:a1")).toEqual({ domaene: "kraftstoff", ziel: null, filter: { element: "kraftstoff:a1" }, anker: "objekte" });
+  });
+  it("une sorte de lien de la vue (PLANSPIEL-2 zielDomaene) : l'intérieur de son domaine, l'objet marqué ; sans domaine : tel quel", async () => {
+    const { zielDomaene } = await import("../../lesen/innen/ansicht/InnenAnsicht.jsx");
+    expect(refAus("fahrzeug:F-XY 12", zielDomaene)).toEqual({ domaene: "fuhrpark", ziel: null, filter: { element: "fahrzeug:F-XY 12" }, anker: "objekte" });
+    expect(refAus("rechnung:R-1", zielDomaene)).toMatchObject({ domaene: "finanzen", filter: { element: "rechnung:R-1" } });
+    expect(refAus("mitarbeiter:m1", zielDomaene)).toEqual({ domaene: "mitarbeiter", ziel: "m1" });
+    expect(refAus("protokoll:p1", zielDomaene)).toBe("protokoll:p1");
+    expect(refAus("innen:zwilling", zielDomaene)).toEqual({ domaene: "zwilling", ziel: null });
   });
   it("rien à ouvrir : false, rien monté ; « kat » : la couche montée avec le titre de la ville", () => {
     const { app, I, wurzeln } = bauen();

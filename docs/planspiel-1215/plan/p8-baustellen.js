@@ -1,6 +1,6 @@
 // ============================================================
 //  Planspiel 1215 · BAUSTELLEN 1218 (clé planspiel:baustellen_1218) — toutes les Baustellen réelles, KW par KW.
-//  Demande de la Chefin (18.12.) : « montre-moi toutes les Baustellen dans le Planspiel » ; « les Baustellen varient en fonction
+//  Demande du Chef (18.12.) : « montre-moi toutes les Baustellen dans le Planspiel » ; « les Baustellen varient en fonction
 //  du Kalenderwoche … je ne veux pas quelque chose de figé ». Les données : PL.appBaustellen() (lesen/baustellen.js, lu par l'hôte).
 //   · le quartier (p3-karte.js bauMalen) : une maison par Baustelle de la KW choisie — orange = au moins une Schicht geplant,
 //     sombre = nommée par le plan d'une autre KW, un projet ou le carnet des Stammdaten, mais aucune Schicht cette KW ;
@@ -109,8 +109,12 @@
         ...(tageText(b.tage) ? [["Tage", tageText(b.tage)]] : []), ["Im Baustellen-Adressbuch", b.imAdressbuch == null ? NG : b.imAdressbuch ? "ja (nur der Name wird gelesen)" : "nein"]]
       : [["Kalenderwoche", kwZeile(w)], ["Schichten", "keine in dieser KW"], ["Zuletzt", b.zuletzt || "in den gelesenen Wochen nicht"], ["Wieder", b.naechste || "in den gelesenen Wochen nicht"], ["Projekt", projektKurz(b.projekt)],
         ["Genannt von", b.quellen.map((q) => (q === "plan" ? "Wochenplan (andere KW)" : q === "projekt" ? "Projekt" : "Baustellen-Adressbuch")).join(", ")]];
-    return `<div class="pl-echt">${kwLeiste(w)}${dl(z)}${mit ? werArbeitet(w, b) : ""}${quelleText(d)}</div>`;
+    return `<div class="pl-echt">${kwLeiste(w)}${dl(z)}${mit ? (innenDa(b.id) ? innenKnopf(b.id) : werArbeitet(w, b)) : ""}${quelleText(d)}</div>`;
   }
+  // INTÉRIEURS 1218 (planspiel:innen_ansicht_1218) : la Baustelle a son univers (lesenInnenBaustelle, la règle des noms
+  // namenRegel) — la fiche n'en recopie pas les personnes, elle y mène. AUS : PL_APP.innen n'existe pas, « Wer arbeitet hier » reste.
+  const innenDa = (id) => { try { const I = window.PL_APP && window.PL_APP.innen, x = I && I.was(id); return !!(x && x.art === "innen"); } catch (e) { return false; } };
+  const innenKnopf = (id) => `<h4 class="pl-h4">Wer arbeitet hier</h4><div class="pl-liste"><button type="button" class="pl-z pl-bau-z" data-bauinnen="${esc(id)}"><span class="pl-bau-n"><b>Das Innere der Baustelle öffnen</b><small>Schichten, Personen und Abläufe der KW</small></span></button></div>`;
   // qui travaille sur cette Baustelle dans la KW choisie : le nom (compte du bureau), les jours, Schichten et Std. nettes,
   // bestätigt ou pas — rien d'autre de la personne (ni fonction, ni motif, ni montant)
   function werArbeitet(w, b) {
@@ -169,9 +173,11 @@
   const wurzel = window.PL_WURZEL;
   if (wurzel && wurzel.addEventListener) wurzel.addEventListener("click", (e) => {
     if (!an()) return;
-    const t = e.target && e.target.closest ? e.target.closest("[data-bau],[data-bauwoche]") : null; if (!t) return;
+    const t = e.target && e.target.closest ? e.target.closest("[data-bau],[data-bauwoche],[data-bauinnen]") : null; if (!t) return;
+    if (t.hasAttribute("data-bauinnen")) { if (window.PL_SEITE && window.PL_SEITE.innen) window.PL_SEITE.innen(t.getAttribute("data-bauinnen")); return; }   // INTÉRIEURS 1218
     if (t.hasAttribute("data-bauwoche")) { const m = t.getAttribute("data-bauwoche"); if (!m) return; WOCHE = m; neu(); const auf = t.getAttribute("data-bauauf"); if (auf && window.PL_SEITE) window.PL_SEITE.oeffne(auf, "was"); return; }
     const id = t.getAttribute("data-bau"); if (!id || !window.PL_SEITE) return;
+    if (window.PL_SEITE.innen && window.PL_SEITE.innen(id)) return;   // INTÉRIEURS 1218 : l'univers de la Baustelle (AUS : false, la fiche)
     window.PL_SEITE.oeffne(id, "was");   // la fiche ; p6-seite.js montre la maison si elle n'est pas à l'écran
   });
 
