@@ -82,8 +82,8 @@ if (fs.existsSync(PROD)) {
   const neu = { ...((rf && rf.value) || {}), ...prodSchluessel };
   await db.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify(neu)]);
 }
-for (const k of String(arg("an", "")).split(",").filter(Boolean)) prodSchluessel[k] = "an";   // VITESSE 3 : --an perf:start_schlank_1218
-if (arg("an", "")) { const rf = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0]; await db.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify({ ...((rf && rf.value) || {}), ...prodSchluessel })]); }
+for (const k of String(arg("an", "")).split(",").filter(Boolean)) prodSchluessel[k] = "an"; for (const k of String(arg("aus", "")).split(",").filter(Boolean)) prodSchluessel[k] = "aus";   // START-RPC : --aus <clés>   // VITESSE 3 : --an perf:start_schlank_1218
+if (arg("an", "") || arg("aus", "")) { const rf = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0]; await db.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify({ ...((rf && rf.value) || {}), ...prodSchluessel })]); }
 console.error(`[welt] clés de prod posées : ${Object.keys(prodSchluessel).length}`);
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 const rest = new PgRest(db, nutzer);
@@ -95,7 +95,7 @@ const supa = http.createServer(async (req, res) => {
   const body = teile.length ? Buffer.concat(teile).toString("utf8") : undefined;
   let a; try { a = await rest.behandeln({ method: req.method, url: SUPA + req.url, headers: req.headers, body }); }
   catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
-  try { const u = new URL(SUPA + req.url); const name = u.pathname.replace(/^\/rest\/v1\//, ""); if (/^rpc\/|^(zwilling|autopilot|netz|vernetzung)/.test(name)) { let code = null; if (a.status >= 400) { try { code = JSON.parse(a.body || "{}").code || null; } catch { code = null; } } RPC_LOG.push({ ms: Date.now(), m: req.method, name, status: a.status, code }); } } catch { /* journal du banc seulement */ }   // START-RPC : chaque RPC, statut + code PostgREST
+  try { const u = new URL(SUPA + req.url); const name = u.pathname.replace(/^\/rest\/v1\//, ""); if (/^rpc\/|^(zwilling|autopilot|netz|vernetzung)/.test(name)) { let code = null; if (a.status >= 400) { try { code = JSON.parse(a.body || "{}").code || null; } catch { code = null; } } RPC_LOG.push({ ms: Date.now(), m: req.method, name, status: a.status, code, body: (body || "").slice(0, 8000) }); } } catch { /* journal du banc seulement */ }   // START-RPC : chaque RPC, statut + code PostgREST
   res.writeHead(a.status, { "content-type": "application/json", ...cors, ...(a.headers || {}) });
   res.end(a.body || "");
 });
