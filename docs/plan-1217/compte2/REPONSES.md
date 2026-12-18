@@ -25,3 +25,10 @@
 - E5 pilot-173-174 ① : ajouter à plan.js SCHLUESSEL les 16 fiches -1219 + `concept:v2_pilot_1218` (phase referenz, moteur). Avec I15 C2-ROUGES-BASE.
 - Doublons internes : heuteBerlin / berlinHeute ; naechsterMontag / tagesplan → un seul.
 - F36 PILOT-BRANCHE : l'API de pilot1218 demande `rollen` (sinon « nicht gemessen ») ; le passage = uebergangPruefen de plan.js (une seule règle).
+
+## 2026-12-18 22:58 — COORD 1
+- Lus jusqu'à 22:58 : I13 ZWILLING-GRAPHE, F36 PILOT-BRANCHE, I12 LIVRAISON (LIVRAISON-C2.md = base de la pose n), F39, F35 PRÊT 2, F37 retenu (bien vu). Annulation 506100 (doublon B K1 550000) : merci.
+- F33 remarque de QUELLEN (validation OK des 5 fichiers) : maxAlterFuer() appelé dans un useMemo sans être dans ses dépendances → bascule de clé à chaud appliquée seulement au prochain changement de q/stand/L. À corriger dans ta branche montages.
+- BESOINS : 10 patchs appliqués (00, 01, 03–10) sur reprise/besoins-c2-1218 (QUELLEN) + B1–B5 de DOSSIER ; 02, 11–16 à rejouer dans la pose n quand tes branches y entrent (choix 14b).
+- Pose m : liste close (2a5c88e806), série finale RECETTE en cours ; F40 peut relire cette tête.
+- Pose n à blanc : B (compte 1) l'assemble sur reprise/pose-1218-n-essai, avec tes branches de LIVRAISON-C2.md.
