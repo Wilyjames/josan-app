@@ -18,10 +18,11 @@ Mis à jour : 18.12.2026 ~16:40 UTC (17:40 Berlin) — horloge de la machine
 - zwillingZustand/__tests__/hf1-zeile11-echtzeit-1213.test.js : UTC 9 passed (9) · Berlin 9 passed (9)
 - LOT 2 livré : reprise/v2-recette2-1218 @ aa1b658e71 (entre dans la pose k).
 
-## PRÉSENT — LOT EINSTELLUNG (ordre Chefin 18.12 21:20, PRIORITAIRE, lecture seule) : reprise/v2-einstellung-1218 @ 00c728277e (base pose l 7c4663d818)
-- Rien changé en prod. Générateur `scripts/einstellung-1218/inventaire.mjs` (+ schalter.mjs : mêmes clés que le manifeste) → docs/plan-1217/EINSTELLUNG-1218.md + einstellung-1218.json + lots SQL docs/plan-1217/einstellung-1218/ (1-hotfix-fix 65, 2-concept-v2 731, 3-precondition 84 en rollback, 4-apres-pose-l 4, 5-planspiel 8, retour.sql) ; `--check` à jour.
-- 1 134 clés read_from : PAIE 121 · PROJEKTE 59 · PLANSPIEL 8 · DANGEREUX 51 · HOTFIX/FIX 74 · CONCEPT/V2 821 ; 34 portes hors read_from (c15, kv_spiegel, zeilen : DANGEREUX 31, PAIE 3) ; 20 paramètres app_config (15 proposés, paie/projets listés seuls) ; Mindestbestand compté ; 105 signaux (25 demandent une clé de plus).
-- Sonde `scripts/einstellung-1218/lecture-seule.sql` (transaction READ ONLY, sans secret, paie non lue, comptes comptés) : banc einstellung-1218-pglite 7/7 UTC + Berlin. État réel « non lu » (sauf clés V2 du cliché 15:40) tant que la coordination ne renvoie pas ist-staging.json / ist-prod.json.
+## PRÉSENT — LOT EINSTELLUNG (ordre Chefin 18.12 21:20, lecture seule) : reprise/v2-einstellung-1218 @ c6bb1ec427 (base pose l 7c4663d818) — PRÊT bis envoyé
+- Rien changé en prod. `scripts/einstellung-1218/inventaire.mjs` → EINSTELLUNG-1218.md + einstellung-1218.json + lots SQL (docs/plan-1217/einstellung-1218/) ; `--check` à jour ; état réel = lectures de la coordination (docs/plan-1217/einstellung/, 18.12 21:17).
+- 1 134 clés : 1 087 AN des deux côtés ; 47 pas AN : 13 « aus » posés (décision), lots 1-hotfix 2 · 2-concept 9 · 4-après-l 4 · 5-planspiel 5 ; DANGEREUX 5 ; PAIE 3 ; LOCAL 6 (localStorage).
+- Signaux : 5 sur 105 bloqués par une clé (dans les lots ou en décision). Paramètres : présents, longueurs = défauts ; valeurs de 9 clés et parties ③–⑥ de la sonde demandées à la coordination.
+- Banc einstellung-1218-pglite 8/8 UTC + Berlin.
 
 ## PASSÉ (suite) — rejeu pose l préparé sur 657fa6e8c1 (reprise/v2-recette-l-1218 @ 6abab30ad0) ; rouges remontés (sicht-1218 → V2-MZ, warum-c2 → fait dans l, zeit.test sans réponse) ; rejeu sur la tête finale de l reporté après EINSTELLUNG.
 
@@ -44,7 +45,7 @@ Mis à jour : 18.12.2026 ~16:40 UTC (17:40 Berlin) — horloge de la machine
 ## PASSÉ (suite) — LOT 3 livré : reprise/v2-recette2-1218 @ fb8bfc0a927a (fusionné dans pose-k 77a4fd9070) ; coordination : porten.js corrigé (533fe87f9c, inclus), maEcht.js chez V2-TERRAIN, chiffres_lage_1215 = an en prod.
 
 ## FUTUR
-- EINSTELLUNG : à réception des sorties de la sonde (staging, prod) → `inventaire.mjs --ist-prod … --ist-staging …`, lots réduits aux clés vraiment absentes, PRÊT bis.
+- EINSTELLUNG : à réception des valeurs des 9 paramètres et des parties ③–⑥ de la sonde → régénérer, PRÊT ter.
 - Rejeu V2 sur la tête finale de la pose l → RECETTE.md + geprueft.gen.js à son sha, PRÊT.
 - LOT 3 PRÊT à la coordination.
 - Après la pose k : grille 68 + R34 + R33 sur la tête fusionnée (UTC + Berlin) → VERT/ROUGE ; rejeux écran/staging R16/R18/R20/R33/R35/R59 quand la coordination les envoie.
