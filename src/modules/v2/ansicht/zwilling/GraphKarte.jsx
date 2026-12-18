@@ -7,7 +7,7 @@
 //  choisit, et son étiquette annonce sa conséquence. La liste accessible reste à un geste (bascule Graph | Liste).
 //  Rien n'est écrit, rien n'est envoyé. Jamais une ville ni une adresse de Mitarbeiter (graph.js n'en reçoit pas).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { graphDaten, graphLayout, nachbarn, startKnoten, knotenAnsage, artWort, ZUSTAND_WORT, MASS } from "./graph.js";
 
@@ -51,6 +51,7 @@ export function GraphListeSchalter({ ansicht, setzen }) {
 export function GraphAnsicht({ k }) {
   const layout = useMemo(() => graphLayout(graphDaten(k)), [k]);
   const [wahl, setWahl] = useState(null);
+  const svgRef = useRef(null);   // I24 (relecture, B-G2) : pour rendre le focus au nœud choisi depuis le panneau des voisins
   const fokus = wahl && layout.knoten.some((n) => n.id === wahl) ? wahl : startKnoten(layout);
   if (!layout.knoten.length) return <p className="v2e-leise" data-graph="leer">{tt("Kein Ort mit diesem Filter.")}</p>;
   const nah = new Set(nachbarn(layout, fokus).map((n) => n.id));
@@ -58,11 +59,13 @@ export function GraphAnsicht({ k }) {
   const titel = { start: tt("Startpunkte"), ort: tt("Baustellen"), ressource: tt("Ressourcen") };
   const spaltenX = { start: MASS.rand, ort: MASS.rand + MASS.breite + MASS.abstandX, ressource: MASS.rand + 2 * (MASS.breite + MASS.abstandX) };
   const kopf = 24;
+  // le bouton du voisin disparaît (un nœud n'est pas son propre voisin) : le focus passe au nœud du graphe, toujours là
+  const zumKnoten = (id) => { const g = svgRef.current ? [...svgRef.current.querySelectorAll("[data-knoten]")].find((x) => x.getAttribute("data-knoten") === id) : null; if (g && g.focus) g.focus(); };
   const taste = (id) => (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setWahl(id); } };
   return (
     <div className="v2e-stapel" data-graph="" data-fokus={fokus}>
       <div className="v2g-rahmen">
-        <svg className="v2g-svg" viewBox={`0 0 ${layout.breite} ${layout.hoehe + kopf}`} role="group" aria-label={tt("Graph der Orte und Abhängigkeiten")} data-graph-svg="">
+        <svg ref={svgRef} className="v2g-svg" viewBox={`0 0 ${layout.breite} ${layout.hoehe + kopf}`} role="group" aria-label={tt("Graph der Orte und Abhängigkeiten")} data-graph-svg="">
           {Object.entries(titel).map(([s, t]) => <text key={s} className="v2g-spalte" fontSize={13} x={spaltenX[s]} y={17} aria-hidden="true">{t}</text>)}
           <g transform={`translate(0 ${kopf})`}>
             <g aria-hidden="true">
@@ -92,7 +95,7 @@ export function GraphAnsicht({ k }) {
         {f.art === "ort" && (f.fahrzeugeText || f.startText) ? <p className="v2e-leise" data-graph-hinweis="">{[f.fahrzeugeText, f.startText].filter(Boolean).map(tt).join(" · ")}</p> : null}
         <p className="v2e-leise">{tt("Abhängigkeiten")} ({nah.size}) — {tt("wählen, um den Weg weiter aufzuklappen")}:</p>
         <div className="v2g-nachbarn">
-          {nachbarn(layout, fokus).map((n) => <button key={n.id} type="button" className="v2g-nachbar" data-nachbar={n.id} onClick={() => setWahl(n.id)}>{n.name} ({tt(artWort(n))})</button>)}
+          {nachbarn(layout, fokus).map((n) => <button key={n.id} type="button" className="v2g-nachbar" data-nachbar={n.id} onClick={() => { setWahl(n.id); zumKnoten(n.id); }}>{n.name} ({tt(artWort(n))})</button>)}
         </div>
       </div>
     </div>
