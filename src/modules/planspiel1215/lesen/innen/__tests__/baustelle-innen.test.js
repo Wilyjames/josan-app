@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
 import { lesenInnenBaustelle, NICHT_GELESEN, INNEN_BAUSTELLE_SCHALTER } from "../baustelle.js";
+import { BUERO } from "../../signale.js";
 
 const Q = {
   baustellen: [{ id: "b1", name: "BS Nord", adresse: "Bahnhofstraße 1" }, { id: "b2", name: "BS Leer" }],
@@ -55,7 +56,7 @@ describe("contrat et KW de heute", () => {
   it("heute en KW 52 → autre lecture", () => {
     const r = lesenInnenBaustelle(Q, { heute: "2026-12-22", ziel: "b1", profil: "einsatzleiter" });
     expect(r.objekte.schichten).toHaveLength(1);
-    expect(r.objekte.schichten[0].mitarbeiter).toEqual([{ anzeige: "Mitarbeiter 1" }]);
+    expect(r.objekte.schichten[0].mitarbeiter).toEqual([{ anzeige: "Anna Muster" }]);
   });
   it("Baustelle sans Schicht dans la KW : intérieur vide mais réel", () => {
     const r = lesenInnenBaustelle(Q, { ...OPT, ziel: "b2", profil: "einsatzleiter" });
@@ -90,11 +91,15 @@ describe("droits, noms, vie privée", () => {
     expect(lesenInnenBaustelle(Q, { ...OPT, profil: "chefin", rechte: { innen: false } })).toMatchObject({ verweigert: true });
     expect(lesenInnenBaustelle(Q, { heute: "2026-12-18", profil: "chefin" })).toMatchObject({ verweigert: true });
   });
-  it("noms : Leitung + namen seulement", () => {
-    for (const [p, n] of [["master", false], ["einsatzleiter", true], ["teamleiter", true]]) {
-      const s = JSON.stringify(lesenInnenBaustelle(Q, { ...OPT, profil: p, namen: n }));
-      expect(s, p).not.toMatch(/Anna|Bert|Muster|Beispiel|"m1"|"m2"/);
+  it("noms (règle de la Chefin 18.12 19:23) : tout le bureau les voit (namenRegel) ; un MA jamais", () => {
+    for (const p of BUERO) {
+      const r = lesenInnenBaustelle(Q, { ...OPT, profil: p });
+      expect(r.objekte.schichten[1].mitarbeiter.map((m) => m.anzeige), p).toEqual(["Anna Muster", "Bert Beispiel"]);
     }
+    expect(lesenInnenBaustelle(Q, { ...OPT, profil: "qm" }).namen).toEqual({ "mitarbeiter:m1": "Anna Muster", "mitarbeiter:m2": "Bert Beispiel" });
+    const m = lesenInnenBaustelle(Q, { ...OPT, profil: "mitarbeiter", selbst: "m1", namen: true });
+    expect(m.objekte.schichten[1].mitarbeiter.map((x) => x.anzeige)).toEqual(["Du", "Mitarbeiter 2"]);
+    expect(JSON.stringify(m)).not.toMatch(/Anna|Bert|Muster|Beispiel/);
   });
   it("aucun motif, prix, montant, ville de MA, champ inconnu", () => {
     for (const p of ["chefin", "einsatzleiter", "material"]) {

@@ -19,14 +19,17 @@
 //   · dossiers       { ketten: [{ kette, lage }] }                  ablaufGesten.liste() ; la Baustelle : kette.kontext.baustelle
 //  Une source absente → « nicht gelesen » (jamais 0). Une Baustelle sans Schicht dans la KW → un intérieur vide mais réel :
 //  « Keine Schicht in KW n », jamais une erreur.
-//  Règles : noms des MA seulement pour la Leitung (chefin, master) avec `namen`, sinon « Mitarbeiter n » ; une absence
+//  Règles : noms des MA pour tout profil du bureau (règle de la Chefin 18.12 19:23, _innen.js#namenRegel) ; un
+//  Mitarbeiter voit « Du » pour lui-même et « Mitarbeiter n » pour les autres ; une absence
 //  s'écrit « abwesend » ; aucun montant, aucun prix ; seuls les champs nommés ici sortent (liste blanche).
 //  Droits : les profils du bureau lisent ; le Mitarbeiter (option `selbst` = son id) seulement s'il a une Schicht sur la
 //  Baustelle dans la KW ; sinon { verweigert: true } ; `rechte` de l'hôte ne fait que restreindre.
 // ============================================================
 import { kwGrenzen, kwVon, inKw, ueberlapptKw } from "./kw.js";
 import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js";
+// BUERO = leserRpc.js#BUERO_LISTE (comparées au banc ; leserRpc.js tire Supabase, il n'est pas importé).
 import { BUERO } from "../signale.js";
+import { namenRegel } from "./_innen.js";   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
 
 export const INNEN_BAUSTELLE_SCHALTER = "planspiel:innen_baustelle_1218";
 export const NICHT_GELESEN = "nicht gelesen";
@@ -45,7 +48,8 @@ const zahl = (v) => (txt(v) !== "" && Number.isFinite(Number(v)) ? Number(v) : n
 const quelle = (q, k) => (k === "dossiers" ? (istObj(q.dossiers) && Array.isArray(q.dossiers.ketten) ? q.dossiers.ketten : null) : Array.isArray(q[k]) ? q[k].filter(istObj) : null);
 const istAbwesend = (z) => z.abwesend === true || /abwesen|urlaub|krank/i.test(txt(z.art));
 
-export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null, rechte = null, namen = false, ziel = null, selbst = null, kw = null } = {}) {
+export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null, rechte = null, namen = null, ziel = null, selbst = null, kw = null } = {}) {
+  void namen;   // la règle des noms est namenRegel
   const b = txt(profil), id = txt(ziel);
   const q = istObj(quellen) ? quellen : {};
   const verboten = istObj(rechte) && (rechte.innen === false || rechte.lesen === false || rechte.verweigert === true);
@@ -58,13 +62,11 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
   const inW = (z) => !!g && inKw(tag(z.datum), g);
 
   // droits
-  const leitung = LEITUNG.includes(b);
   if (!BUERO.includes(b)) {
     const s = txt(selbst);
     const hat = b === "mitarbeiter" && s && Array.isArray(meine("schichten")) && meine("schichten").some((z) => txt(z.ma) === s && inW(z));
     if (!hat) return nein;
   }
-  const mitNamen = leitung && namen === true;
 
   const nichtGelesen = [];
   if (!g) nichtGelesen.push({ id: "kw", text: "Keine Kalenderwoche: das heutige Datum fehlt." });
@@ -78,8 +80,13 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
   const sch = meine("schichten");
   const schW = Array.isArray(sch) && g ? sch.filter(inW) : null;
   const maIds = schW ? [...new Set(schW.map((z) => txt(z.ma)).filter(Boolean))].sort() : [];
-  const nr = new Map(maIds.map((m, i) => [m, i + 1]));
-  const anzeige = (m) => (mitNamen && nameVon.get(m) ? nameVon.get(m) : b === "mitarbeiter" && m === txt(selbst) ? "Du" : `Mitarbeiter ${nr.get(m) || "?"}`);
+  const untIds = (meine("unterkunft") || []).map((z) => txt(z.ma)).filter((m) => m && !maIds.includes(m));
+  const alleMa = [...maIds, ...[...new Set(untIds)].sort()];
+  const nr = new Map(alleMa.map((m, i) => [m, i + 1]));
+  const NR = namenRegel(b, { selbst, mitarbeiter: Q.mitarbeiter });
+  for (const m of alleMa) NR.add(m, nameVon.get(m));
+  const namenKarte = NR.karte();
+  const anzeige = (m) => (namenKarte && namenKarte[`mitarbeiter:${m}`]) || `Mitarbeiter ${nr.get(m) || "?"}`;
 
   const montag = g ? g.von : null;
   const kastenLink = (k) => (g && k != null ? linkAdresse(adresseBauen({ view: "plan", montag, objekt: { art: "kasten", bi: k } })) : null);
@@ -99,8 +106,10 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
       if (txt(z.ma)) e.mitarbeiter.push(istAbwesend(z) ? { anzeige: anzeige(txt(z.ma)), abwesend: true, text: ABWESEND } : { anzeige: anzeige(txt(z.ma)) });
     }
     const mat = meine("material"), fz = meine("fahrzeuge");
+    // tri : une Schicht sans Kasten passe après les autres (aucun numéro inventé)
+    const kastenFolge = (x, y) => (x == null ? (y == null ? 0 : 1) : y == null ? -1 : x - y);
     const passt = (e, z) => tag(z.datum) === e.datum && (ganz(z.kasten) == null || e.kasten == null || ganz(z.kasten) === e.kasten);
-    schichten = [...m.values()].sort((a, c) => `${a.datum}${a.von || ""}`.localeCompare(`${c.datum}${c.von || ""}`) || (a.kasten ?? 0) - (c.kasten ?? 0)).map((e) => ({
+    schichten = [...m.values()].sort((a, c) => `${a.datum}${a.von || ""}`.localeCompare(`${c.datum}${c.von || ""}`) || kastenFolge(a.kasten, c.kasten)).map((e) => ({
       ...e,
       mitarbeiter: e.mitarbeiter.sort((x, y) => x.anzeige.localeCompare(y.anzeige)),
       material: Array.isArray(mat) ? mat.filter((z) => passt(e, z)).map((z) => {
@@ -168,5 +177,6 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
     signale,
     gesten: [],
     nichtGelesen,
+    ...(namenKarte ? { namen: namenKarte } : {}),
   };
 }
