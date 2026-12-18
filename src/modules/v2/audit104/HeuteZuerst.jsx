@@ -12,7 +12,6 @@ import { tt } from "../../../i18n.js";
 import { v2Audit104An } from "./schalter.js";
 import { v2MzAn } from "../ansicht/mz/schalter.js";
 import { mzModell, kopieVerdikte, KOPIE_JETZT, PROFIL_NAME } from "../ansicht/mz/modell.js";
-import { useV2Verdikte } from "../anschluss/EchtAnsicht.jsx";
 import { tagVon } from "../kern/index.js";
 import { tagesziel, ersterSchirm } from "./erster.js";
 
@@ -59,7 +58,11 @@ export function HeuteZuerstBlock({ rolle = [], vertretung = [], ziel, schirm, on
 
 const jetztMin = () => Math.floor(Date.now() / 60000);
 
-function MitDaten({ ich = null, start = null, lesen = null, zieleLesen = null, gemeinsamQuelle = null }) {
+/** Sans hook réel injecté : la copie (mêmes verdicts que la Lage fictive). Le hook réel (`useV2Verdikte`, porte filtrée
+ *  d'anschluss) est passé par l'hôte au montage : ce fichier n'importe pas anschluss (chaîne de paie, banc graphe c2-paie). */
+function useKopie(fiktiv) { return useMemo(() => ({ daten: fiktiv(), echt: false, grund: null }), [fiktiv]); }
+
+function MitDaten({ ich = null, start = null, lesen = null, zieleLesen = null, gemeinsamQuelle = null, useVerdikte = useKopie }) {
   const [daten, setDaten] = useState(start);
   const [ziele, setZiele] = useState(null);
   const [runde, setRunde] = useState(0);
@@ -71,7 +74,7 @@ function MitDaten({ ich = null, start = null, lesen = null, zieleLesen = null, g
     return () => { lebt = false; };
   }, [start, lesen, zieleLesen, drole, runde]);
   const heute = (daten && typeof daten.heute === "string" && daten.heute) || tagVon(jetztMin());
-  const gw = useV2Verdikte(kopieVerdikte, { heute, runde, voll: true });
+  const gw = useVerdikte(kopieVerdikte, { heute, runde, voll: true });
   const mz = useMemo(() => mzModell({ profile: drole ? [drole] : [], verdikte: gw.daten || [], jetzt: gw.echt ? jetztMin() : KOPIE_JETZT,
     vertretung: daten && daten.vertretung, heute, echt: gw.echt, grund: gw.grund, gelesen: true }), [drole, gw, daten, heute]);
   let gemeinsam = null;
@@ -82,11 +85,11 @@ function MitDaten({ ich = null, start = null, lesen = null, zieleLesen = null, g
 }
 
 /** Enveloppe l'écran (même voie que mz/host.jsx). AUS → l'élément d'hier, tel quel. */
-export function mitAudit104(Schirm, { lesen = null, zieleLesen = null, gemeinsamQuelle = null } = {}) {
+export function mitAudit104(Schirm, { lesen = null, zieleLesen = null, gemeinsamQuelle = null, useVerdikte = useKopie } = {}) {
   function MeinZwillingAudit104(props) {
     if (!v2Audit104An() || !v2MzAn() || (props && props.eingebettet)) return <Schirm {...props} />;
     const p = props || {};
-    return <><MitDaten ich={p.ich || null} start={p.start || null} lesen={p.lesen || lesen} zieleLesen={zieleLesen} gemeinsamQuelle={gemeinsamQuelle} /><Schirm {...props} /></>;
+    return <><MitDaten ich={p.ich || null} start={p.start || null} lesen={p.lesen || lesen} zieleLesen={zieleLesen} gemeinsamQuelle={gemeinsamQuelle} useVerdikte={useVerdikte} /><Schirm {...props} /></>;
   }
   return MeinZwillingAudit104;
 }

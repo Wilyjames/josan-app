@@ -15,7 +15,7 @@
 //                « Im Blick » ; tâches → la première liste où le profil agit ; zéro → la liste commune.
 //  La paie n'est pas lue (Lohn : rien). Aucun motif d'absence. Rien n'est écrit ni envoyé.
 // ============================================================
-import { zieleDerPeriode, zielStatusInfo } from "../../koordination/logic.js";
+import { zieleDerPeriode, zielStatusInfo } from "./zielPur.js";   // copie pure : koordination/logic.js tire la paie (keine-paie)
 
 export const PRIO_MAX = 3;
 const liste = (v) => (Array.isArray(v) ? v : []);

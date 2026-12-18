@@ -204,3 +204,26 @@ describe("gardes", () => {
     expect(fiche).toMatch(/\*\*Rückweg\*\*/);
   });
 });
+
+describe("zielPur.js = koordination/logic.js (copie sans paie, entrées tirées au hasard)", () => {
+  it("zieleDerPeriode et zielStatusInfo : même sortie que l'original sur 400 tirages (graine fixe)", async () => {
+    const orig = await import("../../../koordination/logic.js");   // seuls les bancs importent l'original
+    const pur = await import("../zielPur.js");
+    let s = 1219;
+    const rnd = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
+    const pick = (a) => a[Math.floor(rnd() * a.length)];
+    const STATUS = ["offen", "erreicht", "verfehlt", "gemeldet", "unzureichend", undefined, "x"];
+    const datum = () => (rnd() < 0.05 ? pick([null, "", "kaputt"]) : new Date(Date.UTC(2026, Math.floor(rnd() * 12), 1 + Math.floor(rnd() * 28), Math.floor(rnd() * 24), Math.floor(rnd() * 60))).toISOString());
+    for (let i = 0; i < 400; i += 1) {
+      const ziele = Array.from({ length: Math.floor(rnd() * 8) }, (_, k) => ({ id: `z${k}`, periode: pick(["tag", "woche", "monat"]), datum: datum(), status: pick(STATUS), rolle: pick(["einsatzleiter", "qm"]) }));
+      const periode = pick(["tag", "woche"]);
+      const anker = rnd() < 0.1 ? null : datum();
+      expect(pur.zieleDerPeriode(ziele, periode, anker)).toEqual(orig.zieleDerPeriode(ziele, periode, anker));
+      const st = pick(STATUS);
+      expect(pur.zielStatusInfo(st)).toEqual(orig.zielStatusInfo(st));
+    }
+  });
+  it("zielPur.js n'importe rien", () => {
+    expect(lies("src/modules/v2/audit104/zielPur.js")).not.toMatch(/^\s*import\s|\bfrom\s+["']|import\(/m);
+  });
+});

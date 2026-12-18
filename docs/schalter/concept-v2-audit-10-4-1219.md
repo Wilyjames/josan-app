@@ -29,4 +29,4 @@ Elle n'agit qu'avec `concept:v2_ecran_mz_1217` (V2-MZ) allumée, et seulement un
 Aucun signal créé : le bloc lit et montre, il ne déclenche rien.
 
 ## BESOIN COMPTE 1 (montage)
-`src/modules/tagesbericht/index.js` ligne 19 : compléter `mitV2Mz(MeinZwillingSchirm, …)` en `mitAudit104(mitV2Mz(MeinZwillingSchirm, …), { lesen: () => tagesberichtRepository.meinZwillingLesen(), zieleLesen: (drole) => koordinationRepository.uebersicht({ drole }), gemeinsamQuelle })` (ligne existante complétée), et adapter les gardes `mz-1218.test.jsx` ⑥ (zone V2-MZ) et `zeit.test.js:304`.
+`src/modules/tagesbericht/index.js` ligne 19 : compléter `mitV2Mz(MeinZwillingSchirm, …)` en `mitAudit104(mitV2Mz(MeinZwillingSchirm, …), { lesen: () => tagesberichtRepository.meinZwillingLesen(), zieleLesen: (drole) => koordinationRepository.uebersicht({ drole }), gemeinsamQuelle, useVerdikte: useV2Verdikte })` (ligne existante complétée ; le hook réel `useV2Verdikte` est injecté par l'hôte : `audit104/` n'importe ni `anschluss/` ni `koordination/logic.js`, qui tirent la paie ; sans lui, la copie), et adapter les gardes `mz-1218.test.jsx` ⑥ (zone V2-MZ) et `zeit.test.js:304`.
