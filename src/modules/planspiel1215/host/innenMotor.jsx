@@ -23,7 +23,7 @@ export const MONTAGE_LESER = Object.freeze({
   zentrale: () => Promise.all([import("./pupitre/pupitreDaten.js"), import("../../../lib/vernetzung/leser.js"), import("../lesen/zentrale.js"), import("../lesen/pupitre.gen.json")])
     .then(([P, V, Z, G]) => ({ roh: P.pultRohLesen, schutz: V.schutzRegler, lesen: Z.lesenZentrale, gen: G.default || G })),
   quartiere: () => Promise.all([import("../../v2/anschluss/appStand.js"), import("../../v2/anschluss/echt.js"), import("../lesen/quartiere.js")])
-    .then(([A, E, Q]) => ({ stand: A.appStand, laufen: E.lauf, lesen: Q.lesenQuartiere })),
+    .then(([A, E, Q]) => ({ stand: A.appStand, laufen: E.lauf, montag: E.montagVon, lesen: Q.lesenQuartiere })),
 });
 
 /** QUELLEN (concept:v2_quellen_1218) : un tampon par source de l'intérieur, sous sa ligne « Stand » ; clé AUS ou rien lu : null. */
@@ -119,7 +119,8 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
       if (!quartiereAn(profil, ...(an ? [an] : []))) return { art: "aus", domaene: "quartiere" };
       let L = null; try { L = await montageLeser.quartiere(); } catch { return { art: "fehler", domaene: "quartiere" }; }
       let rechte = null; try { rechte = ansichtenVon(profil) || []; } catch { rechte = []; }
-      return gelesenUm(await quartiereLesen(ref, { profil, heute, rechte, quellen: app._innenQ || null, ...L }));
+      const woche = app.zeit && typeof app.zeit.montag === "string" ? app.zeit.montag : null;   // ZEIT 1218 : la semaine de la ville (AUS : app.zeit absent)
+      return gelesenUm(await quartiereLesen(ref, { profil, heute, rechte, quellen: app._innenQ || null, woche, ...L }));
     }
     let zd = null;
     if (typeof ref === "string" && /^[a-z]+:/.test(ref.trim())) { try { zd = (await zielTabelle()).zielDomaene || null; } catch { zd = null; } }
