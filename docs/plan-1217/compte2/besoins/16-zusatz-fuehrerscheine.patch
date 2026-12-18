@@ -1,0 +1,76 @@
+diff --git a/src/modules/v2/anschluss/__tests__/zusatz-fuehrerscheine-1219.test.js b/src/modules/v2/anschluss/__tests__/zusatz-fuehrerscheine-1219.test.js
+new file mode 100644
+index 0000000000..ec1ebd4607
+--- /dev/null
++++ b/src/modules/v2/anschluss/__tests__/zusatz-fuehrerscheine-1219.test.js
+@@ -0,0 +1,39 @@
++// C2-BESOINS 16 (compte 2) — F14 « Vom Büro zu erfassen » : zusatzLesen porte fuhrpark.fuehrerscheine (dossiers de permis
++// déjà dans state:fuhrpark), seulement clé concept:v2_stammqualitaet_1219 AN. AUS : la lecture d'avant, à l'octet.
++// TZ=UTC et TZ=Europe/Berlin.
++import { describe, it, expect, afterEach } from "vitest";
++import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
++import { zusatzLesen, ZUSATZ_SCHLUESSEL } from "../zusatz.js";
++import { V2_STAMMQUALITAET } from "../../stammqualitaet/schalter.js";
++import { stammQualitaet } from "../../stammqualitaet/stammQualitaet.js";
++
++afterEach(() => schalterLeserSetzen(null));
++const FS = { e01: { klassen: ["B"], bis: "2027-05-01" } };
++const DATEN = { [ZUSATZ_SCHLUESSEL.fuhrpark]: { fahrzeuge: [{ id: "F1" }], zuordnungen: [], fuehrerscheine: FS, kfzKosten: [{ betrag: 1 }] } };
++const lesen = async (k, d) => (k in DATEN ? DATEN[k] : d);
++
++describe("F14 — Führerscheine dans la lecture dédiée", () => {
++  it("clé AUS (absente, « aus », « AN ») : la sortie d'avant, sans fuehrerscheine", async () => {
++    for (const k of [{}, { [V2_STAMMQUALITAET]: "aus" }, { [V2_STAMMQUALITAET]: "AN" }]) {
++      schalterLeserSetzen(() => k);
++      const t = await zusatzLesen({ lesen });
++      expect(t.fuhrpark).toEqual({ fahrzeuge: [{ id: "F1" }], zuordnungen: [] });
++    }
++  });
++  it("clé AN : les dossiers de permis passent (même référence), rien d'autre (ni coûts)", async () => {
++    schalterLeserSetzen(() => ({ [V2_STAMMQUALITAET]: "an" }));
++    const t = await zusatzLesen({ lesen });
++    expect(Object.keys(t.fuhrpark).sort()).toEqual(["fahrzeuge", "fuehrerscheine", "zuordnungen"]);
++    expect(t.fuhrpark.fuehrerscheine).toBe(FS);
++  });
++  it("clé AN : la famille « Führerschein-Klassen » passe de « nicht gelesen » à lue", async () => {
++    const sd = { mitarbeiter: [{ id: "e01", name: "A", aktiv: true }] };
++    schalterLeserSetzen(() => ({}));
++    const aus = await zusatzLesen({ lesen });
++    schalterLeserSetzen(() => ({ [V2_STAMMQUALITAET]: "an" }));
++    const an = await zusatzLesen({ lesen });
++    const fam = (fp) => stammQualitaet({ sd, qualis: {}, fuhrpark: fp, heute: "2026-12-18" }).familien.find((f) => f.art === "fuehrerschein");
++    expect(fam(aus.fuhrpark).quelle).toBe("nicht gelesen");
++    expect(fam(an.fuhrpark).quelle).toBe("gelesen");
++  });
++});
+diff --git a/src/modules/v2/anschluss/zusatz.js b/src/modules/v2/anschluss/zusatz.js
+index 6229feb603..60075fac6b 100644
+--- a/src/modules/v2/anschluss/zusatz.js
++++ b/src/modules/v2/anschluss/zusatz.js
+@@ -12,7 +12,7 @@
+ //  Une erreur = la source reste « nicht gelesen », jamais une donnée inventée.
+ // ============================================================
+ import { appStandTeilMelden } from "./appStand.js";
+-import { v2EchteDatenAn } from "./schalter.js";
++import { v2EchteDatenAn } from "./schalter.js"; import { stammQualitaetAn } from "../stammqualitaet/schalter.js";   // C2-BESOINS 16 : Führerscheine pour « Vom Büro zu erfassen » (AUS : rien)
+ 
+ export const ZUSATZ_SCHLUESSEL = Object.freeze({ fuhrpark: "state:fuhrpark", material: "state:material", unterkunft: "state:unterkunft", verwaltung: "state:verwaltung" });
+ export const NEU_LESEN_MS = 5 * 60 * 1000;
+@@ -23,7 +23,7 @@ const objekt = (x) => !!x && typeof x === "object" && !Array.isArray(x);
+  * LOT 4c : state:verwaltung → dokumentTypen, schulungen, et le dossier `maDokumente` SEULEMENT si l'hôte dit que les pièces
+  * médicales sont visibles pour ce profil (`dossierSichtbar`) ; sinon l'ancien juge demanderait au serveur → ici « nicht gelesen ».
+  */
+-export async function zusatzLesen({ lesen, katalog = null, dossierSichtbar = () => false } = {}) {
++export async function zusatzLesen({ lesen, katalog = null, dossierSichtbar = () => false, fuehrerscheineMit = stammQualitaetAn } = {}) {
+   const eins = async (k) => { if (typeof lesen !== "function") return null; try { const v = await lesen(k, null); return objekt(v) ? v : null; } catch { return null; } };
+   const [fp, mt, uk, vw] = await Promise.all([eins(ZUSATZ_SCHLUESSEL.fuhrpark), eins(ZUSATZ_SCHLUESSEL.material), eins(ZUSATZ_SCHLUESSEL.unterkunft), eins(ZUSATZ_SCHLUESSEL.verwaltung)]);
+   let sichtbar = false;
+@@ -31,7 +31,7 @@ export async function zusatzLesen({ lesen, katalog = null, dossierSichtbar = ()
+   let kat = null;
+   try { const k = typeof katalog === "function" ? katalog() : null; kat = Array.isArray(k) ? k : null; } catch { kat = null; }
+   return {
+-    fuhrpark: fp && Array.isArray(fp.fahrzeuge) ? { fahrzeuge: fp.fahrzeuge, zuordnungen: Array.isArray(fp.zuordnungen) ? fp.zuordnungen : [] } : null,
++    fuhrpark: fp && Array.isArray(fp.fahrzeuge) ? { fahrzeuge: fp.fahrzeuge, zuordnungen: Array.isArray(fp.zuordnungen) ? fp.zuordnungen : [], ...(fuehrerscheineMit() && objekt(fp.fuehrerscheine) ? { fuehrerscheine: fp.fuehrerscheine } : {}) } : null,
+     material: mt && Array.isArray(mt.inventar) && Array.isArray(mt.bewegungen) ? { inventar: mt.inventar, bewegungen: mt.bewegungen } : null,
+     unterkuenfte: uk && Array.isArray(uk.unterkuenfte) ? uk.unterkuenfte : null,
+     katalog: kat,

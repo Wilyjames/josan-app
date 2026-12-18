@@ -1,0 +1,105 @@
+diff --git a/src/modules/v2/ansicht/V2LageKopf.jsx b/src/modules/v2/ansicht/V2LageKopf.jsx
+index 1b6e1d7d13..b7d3f50c59 100644
+--- a/src/modules/v2/ansicht/V2LageKopf.jsx
++++ b/src/modules/v2/ansicht/V2LageKopf.jsx
+@@ -14,7 +14,7 @@ import { v2LageAn, v2DossierAn } from "./schalter.js";
+ import { lageKopf } from "./lageKopf.js";
+ import { referenzVerdikte, verdikteZaehlen } from "./tranche172.js";
+ import { V2Stil, NeuMarke, KopieBand, VerdiktBlock } from "./Teile.jsx"; import { FallHinweis } from "./warum/Warum.jsx"; import { fallStart } from "./warum/adresse.js";   /* V2-MZ Lot C2 : lien ?v2fall= (concept:v2_warum_1218 ; AUS : rien) */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
+-import { V2Dossier } from "./V2Dossier.jsx"; import { v2TerrainLeitungDazu } from "./terrain/V2TerrainLeitung.jsx"; import { lageVollAn } from "./lage/schalter.js"; import { V2LageVoll } from "./lage/V2LageVoll.jsx";   /* V2-TERRAIN LOT 3 : concept:v2_ecran_lage_voll_1218 (AUS : le haut de Lage, tel quel) */ import { useV2Verdikte } from "../anschluss/EchtAnsicht.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { tafelDazu } from "./tafel/tafelHost.jsx";   /* C2-ECRAN-TAFEL : concept:v2_ecran_tafel_1219 + concept:v2_chiffres_1219 AN → le tableau 6.4/6.2 sous la Lage ; AUS : l'élément tel quel, rien chargé */
++import { V2Dossier } from "./V2Dossier.jsx"; import { v2TerrainLeitungDazu } from "./terrain/V2TerrainLeitung.jsx"; import { lageVollAn } from "./lage/schalter.js"; import { V2LageVoll } from "./lage/V2LageVoll.jsx";   /* V2-TERRAIN LOT 3 : concept:v2_ecran_lage_voll_1218 (AUS : le haut de Lage, tel quel) */ import { useV2Verdikte } from "../anschluss/EchtAnsicht.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { tafelDazu } from "./tafel/tafelHost.jsx";   /* C2-ECRAN-TAFEL : concept:v2_ecran_tafel_1219 + concept:v2_chiffres_1219 AN → le tableau 6.4/6.2 sous la Lage ; AUS : l'élément tel quel, rien chargé */ import { stammQualitaetDazu } from "./stammqualitaet/stammQualitaetHost.jsx";   /* C2-BESOINS 14 : concept:v2_stammqualitaet_1219 AN → « Vom Büro zu erfassen » sous la Lage ; AUS : l'élément tel quel, rien chargé */
+ 
+ function Inhalt({ daten, faelle, heute, onGehZu }) {
+   const [dossier, setDossier] = useState(false);
+@@ -55,5 +55,5 @@ function Inhalt({ daten, faelle, heute, onGehZu }) {
+ /** Monté au-dessus de la Lage. Clé AUS : null, rien n'est calculé. */
+ export function V2LageKopf(p) {
+   if (!v2LageAn()) return null;
+-  return tafelDazu(v2TerrainLeitungDazu(lageVollAn() ? <V2LageVoll {...p} /> : <Inhalt {...p} />, { onGehZu: p.onGehZu || null, ort: "lage" }));   /* V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 AN → les verdicts du jour en cartes, au téléphone ; AUS : l'élément tel quel */
++  return stammQualitaetDazu(tafelDazu(v2TerrainLeitungDazu(lageVollAn() ? <V2LageVoll {...p} /> : <Inhalt {...p} />, { onGehZu: p.onGehZu || null, ort: "lage" })), { onGehZu: p.onGehZu || null });   /* V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 AN → les verdicts du jour en cartes, au téléphone ; AUS : l'élément tel quel */
+ }
+diff --git a/src/modules/v2/ansicht/stammqualitaet/__tests__/stammqualitaet-montage-1219.test.jsx b/src/modules/v2/ansicht/stammqualitaet/__tests__/stammqualitaet-montage-1219.test.jsx
+new file mode 100644
+index 0000000000..8f06a9d63f
+--- /dev/null
++++ b/src/modules/v2/ansicht/stammqualitaet/__tests__/stammqualitaet-montage-1219.test.jsx
+@@ -0,0 +1,40 @@
++// C2-BESOINS 14 (compte 2) — montage de « Vom Büro zu erfassen » (F14) sous la Lage. Clé AUS : l'hôte identique à l'octet.
++// TZ=UTC et TZ=Europe/Berlin.
++import { describe, it, expect, afterEach } from "vitest";
++import { createElement as h, isValidElement } from "react";
++import { renderToStaticMarkup as r } from "react-dom/server";
++import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
++import { stammQualitaetDazu } from "../stammQualitaetHost.jsx";
++import { V2_STAMMQUALITAET } from "../../../stammqualitaet/schalter.js";
++import { V2LageKopf } from "../../V2LageKopf.jsx";
++import { V2_ECRAN_LAGE } from "../../schalter.js";
++
++afterEach(() => schalterLeserSetzen(null));
++const karte = (k) => schalterLeserSetzen(() => k);
++
++describe("Stammqualität sous la Lage — montage", () => {
++  it("clé AUS (absente, « aus », « AN », lecteur qui lève) : l'élément LUI-MÊME", () => {
++    const el = h("div", { id: "x" });
++    for (const k of [{}, { [V2_STAMMQUALITAET]: "aus" }, { [V2_STAMMQUALITAET]: "AN" }]) { karte(k); expect(stammQualitaetDazu(el, { onGehZu: () => {} })).toBe(el); }
++    schalterLeserSetzen(() => { throw new Error("x"); }); expect(stammQualitaetDazu(el)).toBe(el);
++  });
++  it("clé AN : l'élément puis la liste (chargée à la demande), un nouvel élément", () => {
++    karte({ [V2_STAMMQUALITAET]: "an" });
++    const el = h("div", { id: "x" });
++    const an = stammQualitaetDazu(el);
++    expect(an).not.toBe(el);
++    expect(isValidElement(an)).toBe(true);
++  });
++  it("V2LageKopf : clé AUS → même HTML qu'avec le relais absent ; Lage AUS → rien", () => {
++    const p = { daten: null, faelle: [], heute: "2026-12-14" };
++    karte({ [V2_ECRAN_LAGE]: "an" });
++    const ohne = r(h(V2LageKopf, p));
++    for (const w of ["aus", "AN", undefined]) {
++      karte(w === undefined ? { [V2_ECRAN_LAGE]: "an" } : { [V2_ECRAN_LAGE]: "an", [V2_STAMMQUALITAET]: w });
++      expect(r(h(V2LageKopf, p))).toBe(ohne);
++    }
++    expect(ohne).toContain('data-anker="v2.lage.kopf"');
++    karte({ [V2_STAMMQUALITAET]: "an" });
++    expect(r(h(V2LageKopf, p))).toBe("");
++  });
++});
+diff --git a/src/modules/v2/ansicht/stammqualitaet/stammQualitaetHost.jsx b/src/modules/v2/ansicht/stammqualitaet/stammQualitaetHost.jsx
+new file mode 100644
+index 0000000000..697cccc464
+--- /dev/null
++++ b/src/modules/v2/ansicht/stammqualitaet/stammQualitaetHost.jsx
+@@ -0,0 +1,17 @@
++// ============================================================
++//  V2 · ÉCRANS · stammqualitaet/stammQualitaetHost.jsx (C2-BESOINS 14, compte 2 → compte 1) — le relais de
++//  « Vom Büro zu erfassen » (F14) sous la Lage (V2LageKopf.jsx : ligne du retour complétée, import sur une ligne existante,
++//  aucune ligne ajoutée). Clé concept:v2_stammqualitaet_1219 AUS : `stammQualitaetDazu(el)` rend `el` LUI-MÊME et l'écran
++//  n'est même pas chargé (import à la demande) → app identique à l'octet. La Lage est un écran du bureau (population de
++//  concept:v2_ecran_lage_1217 : Geschäftsführung, Administrator) : `buero` vrai, les noms y sont visibles (règle du 18.12).
++// ============================================================
++import { faul } from "../../../../components/FaulerBildschirm.jsx";
++import { stammQualitaetAn } from "../../stammqualitaet/schalter.js";
++
++const Bildschirm = faul(() => import("./V2StammQualitaet.jsx").then((m) => ({ default: m.V2StammQualitaet })), { still: true });
++
++/** Clé AUS : l'élément de l'hôte tel quel. AN : l'élément, puis la liste « Vom Büro zu erfassen » en dessous. */
++export function stammQualitaetDazu(el, { onGehZu = null } = {}) {
++  if (!stammQualitaetAn()) return el;
++  return <>{el}<Bildschirm buero onGehZu={onGehZu} /></>;
++}
+diff --git a/src/modules/v2/ansicht/tafel/__tests__/tafel-1219.test.jsx b/src/modules/v2/ansicht/tafel/__tests__/tafel-1219.test.jsx
+index 2ed5d863c1..4668fa7738 100644
+--- a/src/modules/v2/ansicht/tafel/__tests__/tafel-1219.test.jsx
++++ b/src/modules/v2/ansicht/tafel/__tests__/tafel-1219.test.jsx
+@@ -138,8 +138,9 @@ describe("③ clé AUS = hôte identique", () => {
+     expect(neu.length).toBe(alt.length);
+     const anders = neu.map((l, i) => (l === alt[i] ? null : i)).filter((i) => i != null);
+     expect(anders.length).toBe(2);
+-    expect(neu[anders[0]]).toBe(`${alt[anders[0]]} import { tafelDazu } from "./tafel/tafelHost.jsx";   /* C2-ECRAN-TAFEL : concept:v2_ecran_tafel_1219 + concept:v2_chiffres_1219 AN → le tableau 6.4/6.2 sous la Lage ; AUS : l'élément tel quel, rien chargé */`);
+-    expect(neu[anders[1]]).toBe(alt[anders[1]].replace("return v2TerrainLeitungDazu(", "return tafelDazu(v2TerrainLeitungDazu(").replace('ort: "lage" });', 'ort: "lage" }));'));
++    expect(neu[anders[0]]).toBe(`${alt[anders[0]]} import { tafelDazu } from "./tafel/tafelHost.jsx";   /* C2-ECRAN-TAFEL : concept:v2_ecran_tafel_1219 + concept:v2_chiffres_1219 AN → le tableau 6.4/6.2 sous la Lage ; AUS : l'élément tel quel, rien chargé */ import { stammQualitaetDazu } from "./stammqualitaet/stammQualitaetHost.jsx";   /* C2-BESOINS 14 : concept:v2_stammqualitaet_1219 AN → « Vom Büro zu erfassen » sous la Lage ; AUS : l\'élément tel quel, rien chargé */`);   // C2-BESOINS 14 : + l'import du relais Stammqualität, même ligne
++    // C2-BESOINS 14 : la même ligne du retour porte aussi le relais « Vom Büro zu erfassen » (stammQualitaetDazu, clé AUS : el)
++    expect(neu[anders[1]]).toBe(alt[anders[1]].replace("return v2TerrainLeitungDazu(", "return stammQualitaetDazu(tafelDazu(v2TerrainLeitungDazu(").replace('ort: "lage" });', 'ort: "lage" })), { onGehZu: p.onGehZu || null });'));
+     expect(typeof v2TerrainLeitungDazu).toBe("function");
+   });
+ });
