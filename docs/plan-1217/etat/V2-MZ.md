@@ -13,8 +13,14 @@ Mission : §10.4 « Mein digitaler Zwilling » pour le bureau (trou T2 de C26). 
 - Captures : docs/v2-1217/mz/captures (20, 390/1280 clair/sombre).
 - Build factice : 139 assets, 0 hôte.
 
-## En cours
-- rien : LOT 1 PRÊT.
+## En cours — LOT 2 (demande COORD 18.12 ~17:13)
+- §10.2 « Wo werde ich gebraucht? » monté au-dessus du bloc MZ : `mzLibell` + `libellDazu` de V2-TERRAIN (clé concept:v2_libellen_1218, AUS : rien).
+  eigene = les actions du bloc ; liste commune comptée à part, passée par l'hôte (tagesbericht/index.js : gemeinsamOffen + file unique) — v2/ansicht n'importe ni zustand ni backendFlag.
+- Branche : pose-1217-k 13661f917b fusionnée (fichenIndex régénéré) ; commit 4b1bd12d3f. mz 27/27 + Chromium 4/4 UTC+Berlin. Build 142, 0 hôte.
+- Chromium : depuis la pose k, verlauf.js → pontHoerer → import("./pont.js") empêche l'IIFE de rolldown ; mon banc remplace pont.js par un module vide (clé vernetzung:pont_1218 non posée).
+- Série 237 fichiers (UTC puis Berlin) en cours ; contrôle grep -E 'failed|skipped|:: *$' sur « Test Files » ET « Tests ».
+
+## Réponse COORD (1) : les 14 « skipped » du LOT 1 = ROUGES cachés (beforeAll : migration 20261217201400, netz_motor_stufen absente) — hérités, transmis.
 
 ## À signaler
 - Garde zeit.test.js « aucun fichier hors v2 n'importe v2 » : nouvel hôte src/modules/tagesbericht/index.js (relais mz/host.jsx) (à admettre par ROUGES).
