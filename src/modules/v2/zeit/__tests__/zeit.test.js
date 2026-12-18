@@ -300,7 +300,7 @@ describe("pureté, paie, AUS", () => {
   // Tout autre importeur, ou une autre cible chez un hôte nommé, est rouge.
   const V2_HOSTS = {
     "src/modules/zwillingRegler/leitstand/Leitstand.jsx": ["ansicht/V2LageKopf.jsx"],   // concept:v2_ecran_lage_1217
-    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx": ["ansicht/V2Vergleich.jsx", "ansicht/V2Krise.jsx", "ansicht/V2Selbst.jsx", "ansicht/pilot/pilotHost.jsx"],   // concept:v2_ecran_vergleich_1217 / _krise / _selbst ; C2-PILOT : concept:v2_pilot_1219 (concept 17.3, 17.4)
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx": ["ansicht/V2Vergleich.jsx", "ansicht/V2Krise.jsx", "ansicht/V2Selbst.jsx", "ansicht/pilot/pilotHost.jsx", "ansicht/zwilling/V2Zwilling.jsx"], "src/modules/tagesbericht/components/TagesberichteTeam.jsx": ["ansicht/zwilling/V2Zwilling.jsx"],   // concept:v2_ecran_vergleich_1217 / _krise / _selbst ; C2-PILOT : concept:v2_pilot_1219 (concept 17.3, 17.4) ; fenêtre P D-2 (ReglerSeite et TagesberichteTeam → V2Zwilling.jsx) : concept:v2_ecran_steuerung / _szenarien / _modi_1218 (AUS : null, banc zwilling-d2-1218) — repris de pose-1218-m:zeit.test.js:298
     "src/modules/zwillingRegler/f5bAppHosts.js": ["ansicht/planHost.jsx"],   // concept:v2_ecran_wochenplan_1217
     "src/modules/planspiel1215/host/PlanspielTor.jsx": ["ansicht/stadt/stadtHost.jsx"],   // concept:v2_ecran_stadt_1217
     "src/modules/ma-design/MaHeute.jsx": ["ansicht/terrain/V2TerrainMa.jsx"],   // V2-TERRAIN (AUS : rien rendu, rien lu)
