@@ -197,6 +197,27 @@ export function quellenStand(quellen, namen) {
   return r;
 }
 
+/**
+ * GARDE COMMUNE DU MOTIF D'ABSENCE (F43 B3, ordre COORD 19.12) — sur le modèle de zentrale.js (« jamais le texte du pas »).
+ * Un Ablauf d'absence (Krankmeldung, Urlaub, AU, Arbeitsunfall, Abwesenheit…) ne dit jamais son motif, surtout pas à côté d'un nom :
+ * il s'appelle « Abwesenheit », sans pas ni id de modèle. Un seul endroit : tous les lecteurs passent par ici.
+ */
+const MOTIV_ABWESENHEIT = /abwesen|krank|urlaub|arbeitsunf|\bau[-_ ]?(mahnung|bescheinigung|nachreich|fehlt)/i;
+const MOTIV_AU = /\bAU\b/;   // « AU » en capitales seulement (un « au » ordinaire n'en est pas)
+export const ABWESENHEIT_TITEL = "Abwesenheit";
+/** Vrai si l'un des textes (id du modèle, nom, titre du pas, geste…) désigne un Ablauf d'absence. */
+export function istAbwesenheitsAblauf(...texte) {
+  return texte.some((t) => { const s = txt(t); return !!s && (MOTIV_ABWESENHEIT.test(s) || MOTIV_AU.test(s)); });
+}
+/** Le titre à montrer d'un Ablauf : « Abwesenheit » si son titre (ou l'un des `auch` : id, pas…) désigne une absence, sinon le titre. */
+export function ablaufTitelSicher(titel, ...auch) {
+  return istAbwesenheitsAblauf(titel, ...auch) ? ABWESENHEIT_TITEL : titel;
+}
+/** Un Ablauf lu (dossier, kette…) rendu sûr : { modellId, name, schritt } → absence : { modellId: null, name: "Abwesenheit", schritt: null }. */
+export function ablaufSicher({ modellId = null, name = null, schritt = null } = {}) {
+  return istAbwesenheitsAblauf(modellId, name, schritt) ? { modellId: null, name: ABWESENHEIT_TITEL, schritt: null } : { modellId, name, schritt };
+}
+
 /** Une entrée de nichtGelesen. */
 export const nichtGelesenEintrag = (id) => ({ id, text: `${id}: nicht gelesen.` });
 

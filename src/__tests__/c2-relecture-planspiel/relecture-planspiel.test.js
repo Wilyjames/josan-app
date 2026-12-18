@@ -90,7 +90,8 @@ describe("C2-RELECTURE-PLANSPIEL · B4 homonymes — la Schicht est donnée à l
 });
 
 describe("C2-RELECTURE-PLANSPIEL · B5 finanzen.js — une facture dont « offen » est vide est dite « bezahlt »", () => {
-  fall("offen vide ou null → pas « bezahlt » (Number('') = 0)", () => {
+  // corrigé par le compte 1 (PLANSPIEL-2, reprise/planspiel2-f43-1218) : `.fails` retiré
+  it("offen vide ou null → pas « bezahlt » (Number('') = 0)", () => {
     const rows = [
       { nr: "R-1", datum: "2026-12-01", netto: 1000, brutto: 1190, offen: "", faellig: "2026-12-10" },
       { nr: "R-2", datum: "2026-12-01", netto: 1000, brutto: 1190, offen: null, faellig: "2026-12-10" },
