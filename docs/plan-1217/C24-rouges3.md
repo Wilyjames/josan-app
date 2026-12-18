@@ -13,6 +13,7 @@ AssistentFrage.jsx et les fichiers épinglés non touchés.
 | preuves-1111/p016-radar-karte-person | la démo se recale sur aujourd'hui, le banc vit le 02.11.2026 | horloge feinte au jour du banc pendant la construction (comme p016-tl-radar-ablauf) ; aucune assertion touchée |
 | rechte/rollen-inventar-wache | 81 stellen neuves (lots 1214–1218) | rangées dans rollen-inventar-bestand.json selon l'arbitrage de la coordination ; aucun code changé ; liste : C24-rollen-inventar-neu.md |
 | lauf4/liens ② ⑧ | le relevé prenait les flèches `() => import()` du préchargement `leitstandVorladen` (schnell.js:26, hotfix:leitstand_schnell_1214) pour des composants paresseux → lecteurs fictifs | liens.mjs : une flèche élément d'un tableau n'est pas un composant ; registre + table régénérés (7428 liens, seuls les lecteurs schnell.js:26 tombent) |
+| audit-knopf-ohne-grund (contrôle final sur k) | 10 boutons neufs de pose-k (pupitre planspiel MotorPult/PultRegler, V2 Dossier/Selbst/LageVoll/SelbstFaelle/TerrainMa) refusent sans motif | `title` en allemand sur la MÊME ligne, `undefined` quand le bouton est actif (HTML actif identique) |
 | a16c-ausfuehren-marken, hotfix-profil-1213-transversal | déjà corrigés sur k | rejoués verts |
 | profils-1111/verw-c-sondes | ENVIRONNEMENT : exige `SONDES_DIST` (un dist construit AVANT vitest) | non contourné ; joué avec un dist factice (voir ci-dessous) |
 
@@ -31,6 +32,8 @@ AssistentFrage.jsx et les fichiers épinglés non touchés.
 | preuves-1111/p016-radar-karte-person · koordination p016-f2 | 2/2 · 3/3 | 2/2 · 3/3 |
 | lauf4 liens / liens-format / deckung-plan / bilan | 11/11 · 10/10 · 21/21 · 11/11 | 11/11 · 10/10 · 21/21 · 11/11 |
 | profils-1111/verw-c-sondes (SONDES_DIST = dist factice) | 1/1 | 1/1 |
+| audit-knopf 3/3, v10.loi 8/8, rollen-inventar-wache 13/13 | verts | verts |
+| écrans touchés : pupitre ×4, V2 écrans/lage/selbst/terrain/anschluss/recette (dont 8 chromium), design.klassen, buendeln — 21 fichiers | 21/21 verts | 21/21 verts |
 
 Build factice : 142 assets (≤ 400), 0 hôte de production ou de staging dans dist. Sans `SONDES_DIST`, verw-c-sondes
 tombe sur sa garde « pas de dist construit AVANT vitest » : dépendance d'environnement, non contournée.
