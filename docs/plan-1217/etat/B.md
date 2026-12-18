@@ -1,6 +1,6 @@
 # État de la fenêtre B (SESSION B, colonne B) — mis à jour toutes les 10 min
 
-**Mise à jour** : 18.12.2026, 22:31 UTC (AUDIT §17 PRÊT 2731ac02db ; K1 PRÊT dcd5d96544 ; allumage § 12 pont écrit)
+**Mise à jour** : 18.12.2026, 22:38 UTC (K4 déjà fait par QUELLEN ; PILOT-COHÉRENCE PRÊT a67f20eaa8)
 **Branches** :
 - `reprise/ablaeufe-katalog-1217` : B1 à LOT 52 (3293bf48d9) ;
 - `reprise/b51-auto-max-1217` : LOT 51 et 51b, partie de pose-1217-i (202000 et 202100 POSÉES en prod, clé auto_max AN) ;
@@ -23,6 +23,8 @@
 - `reprise/b-k1-zweiter-1218` : K1 PRÊT dcd5d96544 — 20261218550000 second responsable (clé v2audit:k1_zweiter_1218 AUS) + ETAT-CIBLE ueberwachung rendue ; série 15 × 2 verte ; build 142 ;
 - `reprise/plan-1217` docs/plan-1217/allumage-pose-m.md § 12 (pont, 65e7aa839a) : écrit, rien allumé ;
 - ROUGE PRÉEXISTANT pose l (signalé 22:14) : les épingles de src/styles.js (chiffres-einsatz, einsatz-ruhig, gewohnheit-ruhig, hotfix-wochenplan, lager-zuordnen, uhrzeit-lesen 1215) sont rouges à cause de 4d335bf1ec ;
+- `reprise/b-pilot-coherence-1218` : depuis c2-population 5dc7987ade + audit-17, PRÊT a67f20eaa8 — relecture pilot1218 ↔ compte 2 : droits tenus ; E1 (population élargie par profil inconnu) et E2 (correction sans rejeu) dans des fichiers c2, non touchés ; E3/E4 corrigés chez moi ; rapport PILOT-COHERENCE-1218.md ;
+- K4 : déjà dans pose m (QUELLEN 9b206245ab, concept:v2_vergleich_tranche_1218), pas refait ;
 - `reprise/plan-1217` : seulement ce fichier.
 **Mise en prod** : je n'ai aucun accès. Ce que je sais vient de la coordination : verw était déjà AN en prod ; les lots 45 et 46 sont dans pose-1217-h ; pose-1217-i contient les lots jusqu'au 49. Le reste dépend de ses poses.
 
