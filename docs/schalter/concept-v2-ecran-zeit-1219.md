@@ -2,14 +2,14 @@
 
 **Clé** : `read_from["concept:v2_ecran_zeit_1219"] = "an"` — AUS par défaut (absente). **Empfehlung: an**.
 Il faut AUSSI `read_from["concept:v2_zeit_genau_1219"] = "an"` (le moteur, fiche `concept-v2-zeit-genau-1219.md`), et l'hôte :
-`concept:v2_ecran_lage_1217` (la Lage V2). Lue par `src/modules/v2/ansicht/zeit/V2ZeitBand.jsx` (`v2ZeitAn()`).
+`concept:v2_ecran_wochenplan_1217` (la bande Wochenplan V2). Lue par `src/modules/v2/ansicht/zeit/V2ZeitBand.jsx` (`v2ZeitAn()`).
 Aucune migration, aucune écriture, aucun appel réseau.
 
-**Profil** : jedes Bürokonto, das die Lage V2 sieht (Geschäftsführung, Disposition, Bauleitung, Büro); ein Mitarbeiter-Konto sieht die Lage nicht; keine Namen, keine Abwesenheitsgründe, keine Orte von Mitarbeitern, kein Lohn.
+**Profil** : jedes Bürokonto, das den Wochenplan V2 sieht (Geschäftsführung, Disposition, Bauleitung, Büro); ein Mitarbeiter-Konto sieht nur sich selbst; keine Namen, keine Abwesenheitsgründe, keine Orte von Mitarbeitern, kein Lohn.
 
 **Concept** : ch. 13.1, 13.2, 13.5 (`docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md`), à partir de `v2/zeit/genau.js`.
 
-**AN** — au-dessus de la Lage (V2LageKopf.jsx, ligne `return` existante complétée par `v2ZeitDazu(…)`) :
+**AN** — au-dessus de la bande Wochenplan V2 (V2WochenplanBand.jsx, ligne `return` existante complétée par `v2ZeitDazu(…)`) :
 - 13.1 bande **collée en haut** (position sticky), toujours visible : « Aktueller Stand · Bezugszeit Mo 14.12.2026 18:00
   (Europe/Berlin) », ce qui est exact à cet horizon, et hors présent « Vor jeder Ausführung wird der heutige Stand neu
   gelesen. ». Boutons (pas de liste déroulante) : Rückblick 7 Tage · Jetzt · 24 Std. · 7 Tage · 30 Tage · 90 Tage. À 30 Tage :

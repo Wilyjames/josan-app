@@ -4,7 +4,7 @@
 //  ② 13.2 les quatre dates d'un fait ; une date absente → « nicht gelesen ».
 //  ③ 13.5 prévision juste : chaque cible à sa maturité, correction tardive à part, sinon « nicht gemessen ».
 //  ④ clés AUS (absentes, « aus », « AN », « true », vide, « ein », une seule des deux) : l'hôte rend EXACTEMENT ce qu'il
-//    rendait (même élément, même HTML de V2LageKopf) ; données réelles : rien d'inventé.
+//    rendait (même élément, même HTML de V2WochenplanBand) ; données réelles : rien d'inventé.
 //  ⑤ gardes : pas de <select>, pas de px hors 1px, « Std. » jamais « h », aucun import paie ni supabase.
 //  Données INVENTÉES (copie 17.2), aucune personne réelle.
 // ============================================================
@@ -15,8 +15,8 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { berlinMinuten } from "../../../kern/zeit.js";
-import { V2_ECRAN_LAGE } from "../../schalter.js";
-import { V2LageKopf } from "../../V2LageKopf.jsx";
+import { V2_ECRAN_WOCHENPLAN } from "../../schalter.js";
+import { V2WochenplanBand } from "../../V2WochenplanBand.jsx";
 import { V2_ECRAN_ZEIT, v2ZeitAn, v2ZeitDazu, zeitModell, ZeitAnsicht, SICHTEN } from "../V2ZeitBand.jsx";
 import { ZEIT_KOPIE_JETZT } from "../kopie.js";
 
@@ -25,7 +25,6 @@ const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
 const GENAU = "concept:v2_zeit_genau_1219";
 const ZEIT_AN = { [V2_ECRAN_ZEIT]: "an", [GENAU]: "an" };
-const LAGE_P = { daten: null, faelle: [], heute: "2026-12-14" };
 const J = ZEIT_KOPIE_JETZT;
 
 describe("concept 13.1 — Bezugszeit permanente (Europe/Berlin)", () => {
@@ -110,25 +109,25 @@ describe("clés : AUS = hôte identique", () => {
     schalterLeserSetzen(() => { throw new Error("Karte kaputt"); });
     expect(v2ZeitDazu(el)).toBe(el);
   });
-  it("V2LageKopf clé zeit AUS : même HTML qu'avec la seule clé de la Lage (aucun nœud zeit)", () => {
-    karte({ [V2_ECRAN_LAGE]: "an" });
-    const vorher = r(h(V2LageKopf, LAGE_P));
+  it("V2WochenplanBand clé zeit AUS : même HTML qu'avec la seule clé du Wochenplan (aucun nœud zeit)", () => {
+    karte({ [V2_ECRAN_WOCHENPLAN]: "an" });
+    const vorher = r(h(V2WochenplanBand));
     for (const v of ["aus", "AN", ""]) {
-      karte({ [V2_ECRAN_LAGE]: "an", [V2_ECRAN_ZEIT]: v, [GENAU]: "an" });
-      expect(r(h(V2LageKopf, LAGE_P))).toBe(vorher);
+      karte({ [V2_ECRAN_WOCHENPLAN]: "an", [V2_ECRAN_ZEIT]: v, [GENAU]: "an" });
+      expect(r(h(V2WochenplanBand))).toBe(vorher);
     }
     expect(vorher).not.toContain("v2.zeit");
-    karte({}); expect(r(h(V2LageKopf, LAGE_P))).toBe("");
+    karte({}); expect(r(h(V2WochenplanBand))).toBe("");
   });
-  it("clés AN : la bande au-dessus de la Lage, puis la Lage elle-même inchangée", () => {
-    karte({ [V2_ECRAN_LAGE]: "an" });
-    const lage = r(h(V2LageKopf, LAGE_P));
-    karte({ [V2_ECRAN_LAGE]: "an", ...ZEIT_AN });
-    const html = r(h(V2LageKopf, LAGE_P));
+  it("clés AN : la bande au-dessus du Wochenplan V2, puis le Wochenplan lui-même inchangé", () => {
+    karte({ [V2_ECRAN_WOCHENPLAN]: "an" });
+    const wp = r(h(V2WochenplanBand));
+    karte({ [V2_ECRAN_WOCHENPLAN]: "an", ...ZEIT_AN });
+    const html = r(h(V2WochenplanBand));
     expect(html.slice(0, html.indexOf(">"))).toContain('data-anker="v2.zeit"');
-    expect(html.endsWith(lage)).toBe(true);
+    expect(html.endsWith(wp)).toBe(true);
     expect(html).toContain("Bezugszeit Mo 14.12.2026 18:00 (Europe/Berlin)");
-    karte({ ...ZEIT_AN }); expect(r(h(V2LageKopf, LAGE_P))).toBe("");
+    karte({ ...ZEIT_AN }); expect(r(h(V2WochenplanBand))).toBe("");
   });
 });
 

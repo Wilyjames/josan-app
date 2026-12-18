@@ -1,7 +1,7 @@
 // ============================================================
 //  V2 · ÉCRAN ZEIT · kopie.js (plan 1217, compte 2, C2-ECRAN-ZEIT, lot 25) — la COPIE de référence de l'écran (inventée,
-//  aucune personne réelle) : deux faits datés de la tranche 17.2 et une prévision, lus à l'instant fixe de la copie de la
-//  Lage (KOPIE_JETZT, lundi 14.12.2026, 18:00 Berlin). Toutes les dates : berlinMinuten (Europe/Berlin explicitement).
+//  aucune personne réelle) : deux faits datés de la tranche 17.2 et une prévision, lus à l'instant fixe de la copie V2
+//  (KOPIE_JETZT de la Lage, lundi 14.12.2026, 18:00 Berlin). Toutes les dates : berlinMinuten (Europe/Berlin explicitement).
 //  Une date non conservée reste ABSENTE (l'écran dit « nicht gelesen ») : rien n'est complété. PUR.
 // ============================================================
 import { berlinMinuten } from "../../kern/zeit.js";

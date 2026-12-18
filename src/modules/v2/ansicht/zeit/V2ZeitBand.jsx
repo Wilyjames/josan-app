@@ -1,14 +1,14 @@
 // ============================================================
 //  V2 · ÉCRAN ZEIT · V2ZeitBand.jsx (plan 1217, compte 2, C2-ECRAN-ZEIT, lot 25) — l'écran du ch. 13, à partir de
 //  v2/zeit/genau.js (c2-zeit) :
-//   13.1 la Bezugszeit PERMANENTE (bande collée en haut de la Lage) : Rückblick / Aktueller Stand / Vorausschau, date en
+//   13.1 la Bezugszeit PERMANENTE (bande collée en haut du Wochenplan V2) : Rückblick / Aktueller Stand / Vorausschau, date en
 //        Europe/Berlin, ce qui est exact à cet horizon ; à 30 Tage, veröffentlichter Plan, Planentwurf, Annahme à part ;
 //        hors présent : « Vor jeder Ausführung wird der heutige Stand neu gelesen. »
 //   13.2 les quatre dates d'un fait (Wirkung, Meldung, Eingang bei Josan, Letzte Prüfung), absente → « nicht gelesen » ;
 //   13.5 la prévision juste : chaque cible Ist à sa maturité, correction tardive à part, écart documentaire ; sinon
 //        « nicht gemessen ».
 //  Clés : concept:v2_ecran_zeit_1219 ET concept:v2_zeit_genau_1219, toutes deux « an » ; sinon v2ZeitDazu rend
-//  l'élément de l'hôte TEL QUEL (aucun nœud, aucun calcul). Monté par V2LageKopf.jsx (ligne existante complétée).
+//  l'élément de l'hôte TEL QUEL (aucun nœud, aucun calcul). Monté par V2WochenplanBand.jsx (ligne existante complétée).
 //  Données : copie de référence (kopie.js) ; données réelles (concept:v2_echte_daten_1217) : l'horloge pour la
 //  Bezugszeit, et ni fait ni prévision inventés (« nicht gelesen » / « nicht gemessen »). Rien n'est écrit ni envoyé.
 // ============================================================
