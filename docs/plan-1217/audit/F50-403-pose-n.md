@@ -39,3 +39,12 @@ répondre vide au lieu de 42501 pour MA / sans profil.
 2. `v2/dossier/zweiter.js` (vos 3 RPC) : avant de monter un écran qui l'appelle, garde client « compte du bureau » ou, côté
    serveur, `zwilling_regler_garde` → réponse vide pour MA / sans profil au lieu de 42501. Rien d'urgent : aucun appel aujourd'hui.
 3. Les 11 P1 de AUDIT-403.md (pose m) sont toujours là dans n.
+
+## Contre-épreuve demandée : `scan.mjs --branche=origin/reprise/pose-1218-n-essai --gegen=origin/reprise/pose-1218-m`
+Front AJOUTÉ par n (157 fichiers, 64 imports nouveaux, 23 appels, 18 cibles), monde = migrations de n. Refus trouvés :
+- les **3 mêmes nouveaux** (zweiter.js, compte 1) ;
+- déjà refusés dans m, atteints par du code ajouté : `zwilling_ereignis_melden`, `zwilling_fakten_lesen` (+ `fakten_melden`,
+  `ausfall_melden`, présents dans laden.js mais non appelés) — compte 2, gardés côté client (AUDIT-403-C2.md) ;
+  `zwilling_entscheidung_speichern/_entscheiden/_verwerfen/_messen`, `zwilling_entscheidungen_lesen`,
+  `zwilling_entscheidung_messungen_lesen` (speicher.js, importé par zweiter.js) — compte 1, latents comme zweiter.js.
+Même conclusion : **3 nouveaux 403, compte 1, aucun appel aujourd'hui.**
