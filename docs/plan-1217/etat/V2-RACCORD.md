@@ -44,9 +44,32 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   vergleich-1217 15/15, krise-selbst 22/22, anschluss-lesen 19/19, neuberechnen 18/18, registre 6/6, keine-paie 127/127.
   Captures : docs/v2-1217/ecrans/captures-echt (20). Build factice rc 0, 139 assets, 0 hôte. Générés à jour.
 
+- LOT 5 (12.3 + 15.3), branche reprise/v2-raccord-l5-1218 (depuis 5e018910da).
+  12.3 : anschluss/signale.js (pur : verdict personal « nicht möglich » → événement nicht_verfuegbar → dossier → signaleBilden →
+  lignes « Meine Signale » canal still, sans nom ni motif) ; signaleTor.js `v2MeineSignale` ; porte EXISTANTE SIGNALE
+  (signale1216/anbindung.js `meinZwillingSignale`, ligne de retour complétée + import sur ligne existante) ; clé
+  concept:v2_signale_1218 AUS → []. Aucun envoi : ni Push, ni son, ni écriture.
+  15.3 : anschluss/assistent.js domaine Josan « v2_verdikte » (vue plan, lecture, cadre T-D antwortRahmen, ausgefuehrt false,
+  limites dites) ; porte wissen/stellen.js `aktiveDomaenen` complétée par v2DomaeneDazu ; clé concept:v2_assistent_1218 AUS →
+  même liste (même objet). AssistentFrage.jsx, MeinZwilling.jsx, App.jsx : intouchés. Fiches + fichenIndex (script), REGISTRE régénéré.
+  Tests UTC + Berlin : lot5-signale-assistent-1218 17/17, anbindung-1216 7/7, signalPlan-1216 43/43, katalog-ziel-1214 6/6,
+  keine-paie 130/130, jumeau-fonctions-1216 20/20, wissen gruppe-betrieb 102/102, kaufmaennisch 78/78, ressourcen 123/123,
+  eine-skala 6/6, anschluss-lesen 19/19, neuberechnen 18/18, registre 6/6, ecrans-echt-1218 20/20.
+  Rouge PRÉEXISTANT hors périmètre : hotfix-profil-1213-transversal-pglite 1 failed/21 (garde « droles » : adminTuer.js,
+  vernetzung/ich.js, zugangTuer.js — fichiers de la base, non touchés). Build factice rc 0, 139 assets, 0 hôte.
+
+- LOT 5 PRÊT @ 4868f05092 (reprise/v2-raccord-l5-1218), signalé à la coordination.
+- LOT 6 (16.1–16.2, 16.7), branche reprise/v2-raccord-l6-1218 (depuis 4868f05092) : `lauf` (echt.js) = UN calcul mémorisé par
+  version d'état + jour (cache 4) pour écrans, Meine Signale (MZ, Terrain compris) et Josan ; `v2Lage` (lage.js) = enveloppe
+  commune (date, fenêtre, sources manquantes, variante, rechnungsId) ; `fuerBaustelle` filtre après calcul ; registre VERBRAUCHER
+  (Selbst : propre trace d'autonomie, id de dossier commun quand le serveur le portera). Fiche echte-daten complétée, REGISTRE régénéré.
+  Tests UTC + Berlin : lot6-konvergenz-1218 10/10, lot5 17/17, ecrans-echt-1218 20/20, ecrans-echt chromium 4/4, keine-paie 131/131,
+  registre 6/6. Build factice rc 0, 139 assets, 0 hôte.
+
 ## PRÉSENT
-- LOT 4 livré ; en attente de la coordination.
+- LOT 6 livré ; suivant : LOT 7 (16.4 : progression, interruption, p50/p95 sur un état réaliste).
 
 ## FUTUR
+- LOT 6 convergence (écrans, Selbst, MZ, Terrain → anschluss) ; LOT 7 performance 16.4 (progression, interruption, p50/p95).
 - Si la coordination le veut : rendre Qualifikationen/Abwesenheiten lisibles sans la paie (juges purs ou lecture serveur), et passer
   Fuhrpark/Unterkunft/Material au relais (hôte hors v2 → ligne complétée), pour que « bereit » devienne possible.

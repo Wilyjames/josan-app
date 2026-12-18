@@ -22,8 +22,13 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   Verwaltung → event_log sicherheitsrisiko_gemeldet + zwilling_fakten fermé ; Ressourcen → event_log autopilot_ressourcen.
   Leistungsnachweise : aucun exécuteur ne lit autopilot:ln_1214 → rien ne part seul, dit à l'écran (pas de trace à écrire).
 
-## PRÉSENT
-- Bancs voisins LOT 2 (11 fichiers) EN COURS UTC puis Berlin ; puis build ; puis « V2-SELBST LOT 2 PRÊT ».
+## PRÉSENT — LOT 2 PRÊT (rapporté à la coordination)
+- Bancs UTC ET Europe/Berlin, un fichier à la fois, --maxWorkers=1, grep -E 'failed|:: *$' vide (0 rouge) :
+  selbst-faelle-1217 28/28 · selbst-faelle-1217-pglite 5/5 (150000 seule) · selbst-faelle-2-1218-pglite 7/7 (delta + inverse) ·
+  selbst-faelle-1217-chromium 4/4 · krise-selbst-1217 22/22 · ecrans-172-1217-chromium 4/4 · design.klassen 7/7 ·
+  vertretung-pglite 24/24 · automatik-alle-1216-pglite 6/6 · autopilot-verw-1214-pglite 5/5 · komm-autopilot-1214-pglite 14/14.
+- Build factice 139 assets, 0 hôte.
+- À POSER PAR LA COORDINATION : 20261218160000_v2_selbst_faelle_2.sql (après 150000) ; inverse supabase/rollback/20261218160000_v2_selbst_faelle_2_inverse.sql.
 
 ## FUTUR
 - Rien d'autre d'assigné. Restent « nicht gemessen » faute de trace : réponse/preuve Planung, Terrain, Ressourcen ; preuve Verwaltung.
