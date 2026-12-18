@@ -59,6 +59,14 @@ Lecture rapide :
 - **La lenteur vient du poids chargé**, pas du calcul. À 180 000 o/s, 100 Ko gzip coûtent environ 0,6 s.
 - **Aucune requête en double.** Avec `modulepreload`, aucune cascade au premier affichage. Sans `modulepreload`, l'écart est inférieur à 1 s.
 
+**Re-mesure sur la tête suivante de pose m** (`99486d59bc`, qui a fusionné `InnenAnsicht.jsx`, `v2/ansicht/stil.js` et `anschluss/sicht.js`) : 9/9 verts en UTC et en Berlin. Tous les écarts restent sous 6 %. Par exemple :
+- Lage voll : 6 529 ms app ouverte ;
+- Ausführung : 17 341 ms app ouverte ;
+- Steuerpult : 23 816 ms au premier affichage froid ;
+- Reiter → Stadt : 16 804 ms en UTC, 16 892 ms à Berlin ;
+- Baustelle öffnen : 2 895 ms.
+La tête `d25b2dccd9` n'a changé que des tailles de police (`_spezial.js`, CSS) : elle est fusionnée sans nouvelle mesure, car elle ne change ni le poids ni le calcul.
+
 ## Les 3 pires
 1. **Planspiel, Reiter → Stadt : 17,8 s** (19,0 s à Berlin), dont 1 009 Ko de JS chargés au clic.
 2. **Steuerpult : 24,1 s au premier affichage froid**, et 20,8 s app ouverte, pour 1 697 Ko de JS (dans l'app, payés au clic sur le Reiter).
