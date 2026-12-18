@@ -11,6 +11,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { v2ChoixAn } from "./schalter.js";
+import { v2AbwaegungRangAn } from "../rang/schalter.js";
 import { gewissheitTafel, abwaegungTafel, VORRANG, VORRANG_STANDARD, anzeige } from "./choixWelt.js";
 import { STUFE_TEXT } from "../../szenario/anfrage.js";
 
@@ -53,7 +54,8 @@ export function Gewissheit() {
 
 export function Abwaegung() {
   const [vorrang, setVorrang] = useState(VORRANG_STANDARD);
-  const t = useMemo(() => abwaegungTafel({ vorrang }), [vorrang]);
+  const rangAn = v2AbwaegungRangAn();   // C2-ABWAEGUNG-RANG : AUS → même calcul qu'avant
+  const t = useMemo(() => abwaegungTafel({ vorrang, rang: rangAn }), [vorrang, rangAn]);
   return (
     <div className="v2e-karte v2e-neu" data-choix="abwaegung" data-vorrang={t.vorrang}>
       <NeuMarke />

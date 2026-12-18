@@ -15,6 +15,7 @@ import { angespanntesteNacht, TAGE_STANDARD } from "../../ziel/angespannt.js";
 import { sucheFuer } from "../haus/hausSchalter.js";
 import { strategieVergleich } from "../../ziel/strategie.js";
 import { betraegeFuer, BETRAEGE_STANDARD } from "../../ziel/rahmen.js";
+import { rangReihenfolge } from "../../ziel/abwaegungRang.js";
 import { plusTage } from "../../kern/index.js";
 
 /** Délais par défaut des options GF : ceux de l'écran Strategie (strategieWelt.js STANDARD_OPTIONEN, fiche
@@ -49,8 +50,11 @@ const varianteZeile = (v) => (v ? { key: v.key, titel: v.titel, stunden: v.volum
  * @param o.heute        « AAAA-MM-JJ » (Europe/Berlin)
  * @param o.mitStoerung  true (défaut) : la proposition entre dans le mandat ; false : le décideur l'a retirée
  * @param o.rolle        profil qui regarde (montants : chefin, master)
+ * @param o.rang         C2-ABWAEGUNG-RANG (clé concept:v2_abwaegung_rang_1219) : true = variantes dans l'ordre 8.2 complet
+ *                       (`rang82`, calculé sur les coûts non masqués : même ordre pour tous les profils) avec `platz` ;
+ *                       false (défaut) = sortie inchangée.
  */
-export function zielEcht(stand, { heute, mitStoerung = true, rolle = null, suche = sucheFuer() } = {}) {
+export function zielEcht(stand, { heute, mitStoerung = true, rolle = null, rang = false, suche = sucheFuer() } = {}) {
   if (!geladen(stand)) return Object.freeze({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
   const bis = plusTage(heute, TAGE_STANDARD);
   const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis });
@@ -65,7 +69,9 @@ export function zielEcht(stand, { heute, mitStoerung = true, rolle = null, suche
     stand: rz.stand,
     quellenFehlen: Object.entries(rz.zustand.quellen || {}).filter(([, v]) => v !== "gelesen").map(([k]) => k).sort(),
     nacht, vorschlagAktiv: mitStoerung && !!nacht.stoerung,
-    varianten: e ? [e.referenz, e.sparsam, e.robust].map(varianteZeile).filter(Boolean) : [],
+    varianten: !e ? [] : rang === true
+      ? rangReihenfolge(roh).map((v, i) => ({ ...varianteZeile(e[v.key]), platz: i + 1 }))
+      : [e.referenz, e.sparsam, e.robust].map(varianteZeile).filter(Boolean),
     offenePosten: e ? liste(e.offenePosten).length : 0,
     hinweise: e ? liste(e.hinweise) : [],
     satz: e ? e.satz : "nicht gelesen: keine Schicht in dieser Woche",
