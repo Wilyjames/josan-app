@@ -169,6 +169,9 @@ describe("MONTAGES 1218 · Chromium", () => {
         for (const was of ["zentrale", "quartiere"]) {
           const { context, page, fehler } = await oeffnen({ breite, hoehe: breite < 600 ? 844 : 900, dark, skala: ziel ? 2 : 1 });
           try {
+            if (was === "quartiere") {   // le bouton est visible ET au-dessus de tout à cette largeur (pas sous les onglets)
+              expect(await page.evaluate(() => { const b = document.querySelector(".ps1215 .pl-werk [data-quartiere]"); if (!b) return false; const r = b.getBoundingClientRect(); const o = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return r.width > 0 && !!o && b.contains(o); })).toBe(true);
+            }
             if (was === "zentrale") await klick(page, "ap.geld"); else await page.click(".ps1215 .pl-werk [data-quartiere]");
             await geladen(page); await page.waitForTimeout(500);
             const z = await zustand(page);
