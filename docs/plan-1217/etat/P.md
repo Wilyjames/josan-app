@@ -1,3 +1,11 @@
+# LOT P-A Probe du pupitre — PRÊT 0e7fefbfbd (18.12.2026, ~23:00 UTC)
+
+Branche reprise/p-lots-09-1218 (après P-B fdd0b7c3a4). Option (A) : clé AUS planspiel:pupitre_probe_1218 — avant un niveau
+d'Ablauf, Bereich, Kette ou un Stopp, la Probe (règle, modification, données lues, ce qui change, limites « Kein Nachspielen … »)
+avant tout appel, sans nouveau moteur. Gardes H4 + bancs du pupitre UTC + Berlin verts ; build 143, 0 hôte. FUTUR : COORD.
+
+---
+
 # LOT P-B finitions crise — PRÊT fdd0b7c3a4 (18.12.2026, ~22:45 UTC)
 
 Branche reprise/p-lots-09-1218 (6a43136fc0 + audit + P-B). Clé AUS concept:v2_krise_finition_1218 : une seule vérité sur les
