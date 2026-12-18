@@ -16,7 +16,8 @@ import { V2Krise } from "../V2Krise.jsx";
 import { V2Vergleich } from "../V2Vergleich.jsx";
 import { v2KriseAn, v2VergleichAn } from "../schalter.js";
 import { verlaufAkteur } from "../../../../lib/akteurKarte.js";
-import { v2SteuerungAn, v2SzenarienAn, v2ModiAn, v2ZwillingSuiteAn, v2ZwillingEchtAn, v2AuditZwillingAn } from "./schalter.js";
+import { v2SteuerungAn, v2SzenarienAn, v2ModiAn, v2ZwillingSuiteAn, v2ZwillingEchtAn, v2AuditZwillingAn, v2ZwillingReelAn } from "./schalter.js";
+import { UnternehmenEcht, KarteEcht } from "./ReelModi.jsx";   // F28 C2-ZWILLING-REEL : Unternehmen et Karte sur le plan réel (clé concept:v2_zwilling_reel_1219)
 import { strategieEcht, OPTION_WAHL, AB_WAHL } from "./echt.js";
 import { appStand } from "../../anschluss/appStand.js";
 import { BueroEcht } from "./BueroEcht.jsx";
@@ -359,6 +360,7 @@ function ModiInhalt() {
   const [modus, setModus] = useState("unternehmen");
   const profil = String((verlaufAkteur() || {}).drole || "");
   const m = MODI.find((x) => x.id === modus);
+  const reel = v2ZwillingReelAn();
   return (
     <section className="v2e" aria-label={tt("Digitaler Zwilling")} data-anker="v2.modi">
       <Stil />
@@ -369,10 +371,10 @@ function ModiInhalt() {
           {MODI.map((x) => <button key={x.id} type="button" aria-pressed={modus === x.id} data-modus-wahl={x.id} onClick={() => setModus(x.id)}>{tt(x.titel)}</button>)}
         </div>
         <p className="v2e-leise">{tt(m.satz)}</p>
-        {modus !== "organisation" ? <UebungBand /> : null}
+        {modus !== "organisation" && !(reel && (modus === "unternehmen" || modus === "karte")) ? <UebungBand /> : null}
       </div>
-      {modus === "unternehmen" ? <Unternehmen profil={profil} /> : null}
-      {modus === "karte" ? <Karte /> : null}
+      {modus === "unternehmen" ? (reel ? <UnternehmenEcht profil={profil} /> : <Unternehmen profil={profil} />) : null}
+      {modus === "karte" ? (reel ? <KarteEcht /> : <Karte />) : null}
       {modus === "szenarien" ? (v2SzenarienAn() ? <SzenarienInhalt hier /> : <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>) : null}
     </section>
   );

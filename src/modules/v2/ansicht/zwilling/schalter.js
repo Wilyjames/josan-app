@@ -30,3 +30,8 @@ export const v2ZwillingEchtAn = () => an(V2_ZWILLING_ECHT);
 // AUS : les écrans d'hier à l'octet.
 export const V2_AUDIT_ZWILLING = "concept:v2_audit_zwilling_1218";
 export const v2AuditZwillingAn = () => an(V2_AUDIT_ZWILLING);
+
+// F28 C2-ZWILLING-REEL (compte 2, 19.12) — clé livrée AUS : les modes « Unternehmen » et « Karte und Abhängigkeiten » sur la
+// lecture réelle (appStand → anschluss/echt.js lauf ; échéances : zwilling_buero_offen_lesen). AUS : l'exercice fictif, à l'octet.
+export const V2_ZWILLING_REEL = "concept:v2_zwilling_reel_1219";
+export const v2ZwillingReelAn = () => an(V2_ZWILLING_REEL);
