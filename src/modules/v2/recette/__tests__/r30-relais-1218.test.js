@@ -15,8 +15,9 @@ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { V2_ASSISTENT } from "../../anschluss/schalter.js";
 import { wissenStellen } from "../../../../lib/assistent/wissen/stellen.js";
 import { echtStand } from "../../anschluss/__tests__/_echtWelt.js";
+import { alsProfil, rechteLeeren } from "../../anschluss/__tests__/_rechte.js";
 
-afterEach(() => schalterLeserSetzen(null));
+afterEach(() => { schalterLeserSetzen(null); rechteLeeren(); });
 
 const BEGINN = berlinMinuten("2026-12-14", "06:00");
 const ENDE = berlinMinuten("2026-12-18", "18:00");
@@ -75,12 +76,17 @@ describe("R30 · relais expiré : même règle par l'écran, l'ancien lien et l'
 
   it("R30 · par la VRAIE porte de Josan (clé AN) : la réponse V2 du relais vient du Wochenplan (sa propre vue), jamais d'un dossier délégué", () => {
     schalterLeserSetzen(() => ({ [V2_ASSISTENT]: "an" }));
+    // V2-RACCORD 4e (fiche concept-v2-echte-daten-1217 : « Sans profil ou sans table lue : rien n'est montré ») : comme dans
+    // l'app, la session a un profil (akteurKarte) et la table des droits est lue (rechteSpeicher) — ici le standard du code.
+    alsProfil("einsatzleiter");
     const s = echtStand();
     const welt = { data: { weeks: s.weeks, stammdaten: s.sd }, verfuegbarkeit: s.verf, antraege: s.antraege, qualis: s.qualis, jetzt: new Date(Date.UTC(2026, 11, 18, 18, 30)) };
     const r = wissenStellen("Welche Verdikte sind diese Woche nicht möglich?", { drole: "einsatzleiter" }, welt);
     expect(r.antwort).toMatchObject({ domain: "v2_verdikte", gemessen: true });
     const text = JSON.stringify(r.antwort);
-    expect(text).not.toMatch(/D-1|D-2|vt-1|Vertretung|vertraulich/);           // aucun objet de la passation dans la réponse
+    // aucun objet de la passation dans la réponse. « Vertretungsplan » est le NOM d'une source du registre (anschluss/quellen.js,
+    // le plan du Büro, LOT 4f : « Büro: nicht geprüft (Vertretungsplan nicht gelesen) »), pas la passation : il ne compte pas.
+    expect(text).not.toMatch(/D-1|D-2|vt-1|Vertretung(?!splan)|vertraulich/);
     expect(text).not.toMatch(/krank|Urlaub|€/);
     expect(r.antwort.rahmen).toBeTruthy();                                     // date, périmètre, source : la réponse dit d'où elle vient
     // clé AUS : la conversation n'a plus le domaine V2 du tout
