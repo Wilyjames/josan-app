@@ -28,5 +28,7 @@ Mission : lesen/innen/<domaene>.js (Kraftstoff, Fuhrpark, Material, Unterkunft, 
 - 18.12 19:52Z : LOT 7 ZWILLING PRÊT. lesen/innen/zwilling.js (clé planspiel:innen_zwilling_1218 AUS) : UN intérieur par famille (15 quartiers : 7 Organe, Regler, Netz, Katalog, Zeit, Umsetzung, Störungen, Fenster, Kanal), choisi par `ziel` (clé de famille ou id du quartier) ; chaque maison du quartier (relevé fiche.gen.json, heim) : phrase (klar() de fiche.js), programmiert/geplant, lien vers l'écran, liens, univers du domaine (récursion innen) ; paie retirée et comptée ; Live-Zustand « nicht gelesen ». Bancs UTC et Berlin : 14 fichiers verts (zwilling-innen 7/7 + les 13 précédents) ; manifeste 1138 ; build 142 assets, 0 hôte.
 - Inventaire mis à jour : 1 060 servis, 271 MANQUE (tous P3 sauf Statistik : 1), 20 paie, 61 sans maison dans la ville (heim vide).
 
+- 18.12 19:54Z : inventaire mis à jour — PLANSPIEL-3 a livré wochenplan, berichte, projekte, qm, verwaltung, kommunikation (reprise/planspiel3-profile-1218 @ 99a52f1eee ; _innen.js et kw.js identiques aux miens, vérifié). ww.1309 (Statistik) habite le quartier Gedächtnis → servi par zwilling.js (tranché). Bilan : 1 331 servis, 0 MANQUE, 20 paie sans intérieur, 61 sans maison dans la ville. Partiels connus : Finanzen (Kosten, Defizit, Eingangsrechnungen), Fuhrpark (6 écrans), Material (PSA).
+
 ## Prochain point
-Statistik (1 élément) selon ordre de COORD ; sinon attente.
+Tous mes lots livrés ; en attente d'ordre de COORD.
