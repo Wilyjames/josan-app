@@ -1,0 +1,56 @@
+// ============================================================
+//  AUDIT §17 K1 (18.12.2026) — zweiter.js : clé AUS (rien appelé), clé AN sans dossier stocké = AUS, validations, appels RPC.
+//  Aucun écran n'importe zweiter.js (clé AUS = app identique).
+// ============================================================
+import { execFileSync } from "node:child_process";
+import path from "node:path";
+import { describe, it, expect } from "vitest";
+import { ZWEITER_SCHALTER, zweiterAn, zweiterSetzen, meineDossiers, zweiteLesen, zweiterText } from "../zweiter.js";
+
+const WURZEL = path.resolve(__dirname, "../../../../..");
+const D = { id: "ent-00000000000000a1", erstellt_von: "00000000-0000-0000-0000-000000000003" };
+const Z = "00000000-0000-0000-0000-000000000004";
+const karte = (an) => (k) => an.includes(k);
+const AN = karte(["concept:v2_dossier_1218", ZWEITER_SCHALTER]);
+const spion = (antwort) => { const f = async (name, args) => { f.rufe.push([name, args]); return antwort; }; f.rufe = []; return f; };
+
+describe("AUDIT 17 · K1 · zweiter.js", () => {
+  it("clé AUS, ou dossier AUS : rien n'est appelé", async () => {
+    const rpc = spion({});
+    expect(ZWEITER_SCHALTER).toBe("v2audit:k1_zweiter_1218");
+    expect(zweiterAn(karte([]))).toBe(false);
+    expect(zweiterAn(karte([ZWEITER_SCHALTER]))).toBe(false);
+    expect(await zweiterSetzen(D, Z, { rpc, karte: karte([]) })).toEqual({ lief: false, grund: "aus" });
+    expect(await meineDossiers({ rpc, karte: karte([ZWEITER_SCHALTER]) })).toEqual({ lief: false, grund: "aus" });
+    expect(await zweiteLesen([D.id], { rpc })).toEqual({ lief: false, grund: "aus" });
+    expect(rpc.rufe).toEqual([]);
+  });
+  it("validations avant le serveur", async () => {
+    const rpc = spion({});
+    expect((await zweiterSetzen({ id: "x" }, Z, { rpc, karte: AN })).fehler).toBe("Dossier ohne gültige Kennung");
+    expect((await zweiterSetzen(D, "", { rpc, karte: AN })).fehler).toBe("Zweite Person fehlt");
+    expect((await zweiterSetzen(D, D.erstellt_von, { rpc, karte: AN })).fehler).toBe("Zweite Person muss eine andere Person sein");
+    expect(rpc.rufe).toEqual([]);
+  });
+  it("appels RPC et réponses du serveur", async () => {
+    const ok = spion({ entscheidung_id: D.id, zweiter: Z, neu: true });
+    expect(await zweiterSetzen(D, Z, { rpc: ok, karte: AN })).toEqual({ lief: true, zweite: { entscheidung_id: D.id, zweiter: Z, neu: true } });
+    expect(ok.rufe).toEqual([["zwilling_entscheidung_zweiter_setzen", { p_id: D.id, p_zweiter: Z }]]);
+    expect(await zweiterSetzen(D, Z, { rpc: spion({ code: "42501" }), karte: AN })).toEqual({ lief: false, grund: "server", code: "42501" });
+    expect(await meineDossiers({ rpc: spion([{ id: D.id, rolle: "zweiter" }]), karte: AN })).toEqual({ lief: true, dossiers: [{ id: D.id, rolle: "zweiter" }] });
+    const l = spion([{ entscheidung_id: D.id, zweiter: Z }]);
+    expect(await zweiteLesen([D.id, D.id, ""], { rpc: l, karte: AN })).toEqual({ lief: true, je: { [D.id]: { entscheidung_id: D.id, zweiter: Z } } });
+    expect(l.rufe).toEqual([["zwilling_entscheidung_zweite_lesen", { p_ids: [D.id] }]]);
+    expect(await zweiteLesen([], { rpc: l, karte: AN })).toEqual({ lief: true, je: {} });
+  });
+  it("texte : jamais de nom deviné", () => {
+    expect(zweiterText(null)).toBe("Keine zweite Verantwortung");
+    expect(zweiterText({ zweiter: Z })).toBe("Zweite Verantwortung: Büro-Konto");
+    expect(zweiterText({ zweiter: Z }, "Disposition 2")).toBe("Zweite Verantwortung: Disposition 2");
+  });
+  it("aucun fichier de l'app n'importe zweiter.js (hors bancs)", () => {
+    let out = "";
+    try { out = execFileSync("git", ["grep", "-l", "dossier/zweiter", "--", "src"], { cwd: WURZEL, encoding: "utf8" }); } catch { out = ""; }
+    expect(out.split("\n").filter(Boolean).filter((f) => !f.includes("/__tests__/"))).toEqual([]);
+  });
+});
