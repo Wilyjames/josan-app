@@ -38,3 +38,17 @@ Clé : concept:v2_ecran_terrain_1217 (AUS = octet) · code : src/modules/v2/ansi
 - **LOT 2 PRÊT** — tests UTC ET Berlin (contrôle grep vide) : terrain-1218 23/23 · terrain chromium 4/4 · juges-ohne-lohn · ecrans-echt-1218 21/21 ·
   ecrans-echt-1218-chromium 4/4 · lot5-signale-assistent · ecrans-172 24/24 + chromium 4/4 · design.klassen 7/7 · k2 14/14 · dein-stand 13/13 ·
   heute-ordre 2/2 · gespraech-termin-2 17/17 · mq2-heute-lage 3/3 · heute-aufgaben-palette 7/7. Build 139 assets, 0 hôte. Générés : rien à régénérer.
+
+## LOT 3 (branche reprise/v2-terrain-3-1218, depuis reprise/v2-raccord-abdeckung-1218 @ e3b8bcbfbb + v2-terrain-2-1218)
+Mission : étude V2-1 §16 Lot B. Découpage : **3a = la Lage V2 complète** (fait) ; **3b = les libellés §10.2 dans les écrans V1**
+(Deckung « Nach Tag aufteilen », Machbarkeit adaptée, Digitaler Zwilling « Fällige Berichte », Kraftstoff, Selbstständigkeit 661/104, MZ) : à faire.
+- 3a : src/modules/v2/ansicht/lage/ (schalter, modell, kopie, stil, V2LageVoll), clé concept:v2_ecran_lage_voll_1218 AUS (+ clé de la Lage).
+  Hôte : V2LageKopf.jsx, ligne `return …` + ligne d'import complétées (0 ligne ajoutée) ; Leitstand.jsx à l'octet.
+  Fiche docs/schalter/concept-v2-ecran-lage-voll-1218.md ; captures docs/plan-1217/v2-lage/captures/ (24).
+- **LOT 3a PRÊT** — tests UTC ET Berlin (contrôle grep vide, 24 lignes) : lage-voll-1218 17/17 · lage chromium 8/8 · terrain 23/23 + chromium 4/4 ·
+  ecrans-172 24/24 + chromium 4/4 · ecrans-echt-1218 21/21 + chromium 4/4 · juges-ohne-lohn · design.klassen 7/7 · k2 14/14 · krise-selbst · vergleich.
+  Build 139 assets, 0 hôte. Générés : fichenIndex régénéré (fiche lage_voll).
+- 3b (libellés §10.2 dans les écrans V1) : commencé ensuite, même branche.
+- **LOT 3b-1 PRÊT** (4b10c52394) : libellés §10.2 = modèle pur + ligne commune (`libellDazu`), clé concept:v2_libellen_1218 AUS ;
+  libellen-1218 8/8 UTC ET Berlin (R53, R54, Machbarkeit adaptée). Montage dans les écrans V1 (3b-2) : NON fait — hôtes gardés à l'octet
+  (AppZwilling.jsx) ou dossiers d'autres fenêtres (selbst/, mz/) : proposé à la coordination (fiche concept-v2-libellen-1218.md).
