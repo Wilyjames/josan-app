@@ -1,59 +1,31 @@
 // ============================================================
-//  PUPITRE 1217 · LOT 4 STOPP JE BEREICH (clé planspiel:pupitre_stopp_1217) — le plan, sans accès serveur ici.
-//  Décision de la Chefin (maquette V2 « Selbstständigkeit », tranchée le 17.12) : le Stopp par domaine = Geschäftsführung seule.
-//  « Ein Stopp hält neue Starts an ; was schon gesendet ist, bleibt nachprüfbar. » Lohn : kein Stopp nötig (jamais réglé).
-//  Par les portes EXISTANTES, aucune migration :
-//   · chaque Ablauf du Bereich (hors paie) → Stufe 0 « Aus » (zwilling_ablauf_stufe_setzen, ligne propre) ;
-//   · la Selbstständigkeit du Bereich → 1 « Ich informiere » (zwilling_selbststaendigkeit_setzen ; 0 n'existe pas au serveur) ;
-//     Geld : jamais la Selbstständigkeit (décision Lexoffice), ses Abläufe oui.
-//  État lu (aucune donnée de plus) : « gestoppt » = chaque Ablauf réglable du Bereich a sa ligne propre à 0.
-//  « Wieder starten » : dans la même session, les valeurs d'avant le Stopp (exactes) ; sinon (page rechargée, valeurs d'avant
-//  non gardées par le serveur pour nous) chaque Ablauf à son plafond et le Bereich à 4 — l'aperçu le dit en toutes lettres.
+//  PUPITRE 1217 · STOPP JE BEREICH (clé planspiel:pupitre_stopp_1217) — la lecture et les textes, sans accès serveur ici.
+//  Décision de la Chefin : le Stopp par domaine = Geschäftsführung seule ; « un Stopp doit tout arrêter » ; « Wieder starten »
+//  rend exactement l'état d'avant (gardé côté serveur).
+//  LOT 5 (20261218450000) : le Stopp est DUR et serveur — une ligne zwilling_bereich_stopp ; tant qu'elle est posée,
+//  vernetzung_stufe rend 0 pour tout le Bereich (lignes Netz des pas, Katalogzeilen, lignes propres, chaînes, Selbstständigkeit).
+//  AUCUNE ligne de réglage n'est touchée : lever le Stopp rend exactement l'état d'avant. Lohn : jamais (kein Stopp nötig).
+//  (LOT 4, remplacé : mettait chaque Ablauf à 0 ; ne recouvrait ni les pas ni les Katalogzeilen.)
 //  PUR : ni React, ni réseau, ni horloge.
 // ============================================================
-import { reglerDeckel } from "../../lesen/pupitre.js";
-import { BEREICH_VON, BEREICH_MAX } from "./regeln.js";
 
-export const STOPP_BEREICH_STUFE = 1;
-const regelbar = (g) => ((g && g.ablaeufe) || []).filter((a) => a && !a.paie && reglerDeckel(a) != null);
-const istAus = (a) => !!a.eigen && a.eigen.quelle === "eigen" && a.eigen.stufe === 0;
+export const STOPP_BEREICHE = Object.freeze(["verw", "plan", "terrain", "res", "komm", "netz", "geld", "ln", "projekte", "notation"]);
 
-/** L'état du Bereich : { zustand: "laeuft" | "gestoppt" | "teilweise" | "leer", aus, gesamt }. */
-export function stoppZustand(gruppe) {
-  const r = regelbar(gruppe);
-  const aus = r.filter(istAus).length;
-  return { zustand: !r.length ? "leer" : aus === r.length ? "gestoppt" : aus ? "teilweise" : "laeuft", aus, gesamt: r.length };
+/** La lecture du serveur (zwilling_bereich_stopp_lesen) → { gelesen, gestoppt: Set, seit: {Bereich: iso}, darf } ; refus → non lu. */
+export function stoppAus(r) {
+  if (!r || typeof r !== "object" || r.fehler || !r.gestoppt || typeof r.gestoppt !== "object") return { gelesen: false, gestoppt: new Set(), seit: {}, darf: false };
+  const ids = Object.keys(r.gestoppt).filter((d) => STOPP_BEREICHE.includes(d));
+  return { gelesen: true, gestoppt: new Set(ids), seit: Object.fromEntries(ids.map((d) => [d, (r.gestoppt[d] && r.gestoppt[d].seit) || null])), darf: r.darf === true };
 }
 
-/** Le plan du Stopp d'un Bereich (forme de regeln.js : { bereiche, ablaeufe }) ; Lohn ou Bereich vide → plan vide. */
-export function stoppPlan(gruppe) {
-  const plan = { bereiche: [], ablaeufe: [] };
-  if (!gruppe || gruppe.id === "lohn") return plan;
-  if (BEREICH_VON[gruppe.id] && Number.isInteger(gruppe.autopilot) && gruppe.autopilot !== STOPP_BEREICH_STUFE)
-    plan.bereiche.push({ domaene: gruppe.id, bereich: BEREICH_VON[gruppe.id], von: gruppe.autopilot, nach: STOPP_BEREICH_STUFE });
-  for (const a of regelbar(gruppe)) if (!istAus(a)) plan.ablaeufe.push({ id: a.id, titel: a.titel, domaene: gruppe.id, von: a.stufe, nach: 0 });
-  return plan;
-}
-
-/**
- * Le plan de « Wieder starten ». `gemacht` : ce que le Stopp de cette session a fait (planAnwenden) — alors les valeurs
- * d'avant, exactes ; sans lui : chaque Ablauf arrêté à son plafond, le Bereich à 4 (jamais baisser). → { plan, genau }
- */
-export function startPlan(gruppe, gemacht = null) {
-  if (Array.isArray(gemacht) && gemacht.length) {
-    const r = [...gemacht].reverse();
-    return { genau: true, plan: {
-      bereiche: r.filter((x) => x.art === "bereich" && Number.isInteger(x.vorher)).map((x) => ({ domaene: x.domaene, bereich: x.bereich, von: x.nach, nach: x.vorher })),
-      ablaeufe: r.filter((x) => x.art === "ablauf" && Number.isInteger(x.vorher)).map((x) => ({ id: x.id, titel: x.titel, von: x.nach, nach: x.vorher })),
-    } };
-  }
-  const plan = { bereiche: [], ablaeufe: [] };
-  if (!gruppe || gruppe.id === "lohn") return { genau: false, plan };
-  if (BEREICH_VON[gruppe.id] && Number.isInteger(gruppe.autopilot) && gruppe.autopilot < BEREICH_MAX)
-    plan.bereiche.push({ domaene: gruppe.id, bereich: BEREICH_VON[gruppe.id], von: gruppe.autopilot, nach: BEREICH_MAX });
-  for (const a of regelbar(gruppe)) if (istAus(a) && reglerDeckel(a) > 0) plan.ablaeufe.push({ id: a.id, titel: a.titel, domaene: gruppe.id, von: 0, nach: reglerDeckel(a) });
-  return { genau: false, plan };
-}
-
-/** Le Grund envoyé au serveur (3–300 signes) : « Stopp <Bereich>: <Grund> » / « Wieder gestartet <Bereich>: <Grund> ». */
+/** Le Grund (facultatif, ≤ 300) : « Stopp <Bereich>: … » / « Wieder gestartet <Bereich>: … ». */
 export const stoppGrund = (art, name, grund) => `${art === "start" ? "Wieder gestartet" : "Stopp"} ${name}: ${String(grund == null ? "" : grund).trim()}`.trim().slice(0, 300);
+
+/** « seit 18.12., 14:05 » en heure de Berlin ; null → "". */
+export function seitText(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const t = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(d);
+  return `seit ${t.replace(", ", ", ")}`;
+}

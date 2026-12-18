@@ -17,9 +17,12 @@
 //    voir rbPruefer.js) ; ni la fonction ni `verfuegbar` ne sont rejugés ici.
 //  POURQUOI un calcul propre et pas machbarkeit.js / simulator.js / besetzungVorschlag.js : ils importent supabase et la
 //  paie transitivement (preuve : kern/__tests__/reinheit.js), le contrat exige un moteur PUR.
-//  PUR : importe seulement ../kern.
+//  · Lot F2 (18.12.2026) : le parcours est le solveur commun ./loeser.js (le même que personal/motor.js et
+//    resilienz/ersatz.js) ; ce fichier garde ses slots, son juge, ses symétries et sa borne `limit`.
+//  PUR : importe seulement ../kern et ./loeser.js.
 // ============================================================
 import { nacht, enthaelt, ueberlappt, dauer, istSegment } from "../kern/index.js";
+import { durchsuchen } from "./loeser.js";
 
 export const LIMIT = 20000;
 
@@ -164,25 +167,23 @@ export function alleLoesungen(engagements, ressourcen, opt = {}) {
     const ruhe = r.typ === "person" ? ruheMinuten : 0;          // le poste tenu au plan n'est pas jugé contre la base (il y est)
     return !kollidiert(belegt.get(r.id), seg, ruhe) && !(belegtBasis && !eigenerPosten && kollidiert(belegtBasis.get(r.id), seg, ruhe)) && !(belegtLokal && kollidiert(belegtLokal.get(r.id), seg, ruhe));
   };
-  const lauf = (k) => {
-    if (loesungen.length >= limit) { vollstaendig = false; return; }
-    if (k === ordnung.length) {
+  const { abgebrochen } = durchsuchen({
+    tiefe: ordnung.length,
+    kandidaten: (k) => kand[ordnung[k]],
+    frei: (k, c) => {
+      const si = ordnung[k];
+      const prev = k > 0 && slots[ordnung[k - 1]].s.gruppe === slots[si].s.gruppe ? wahl[ordnung[k - 1]].i : -1;
+      if (c.i <= prev) return false;                          // symétrie : slots identiques en ordre croissant d'index
+      return frei(c.r, slots[si].s.segment, !!slots[si].s.fest && slots[si].s.fest === c.r.id);
+    },
+    setzen: (k, c) => { const si = ordnung[k]; wahl[si] = c; const l = belegt.get(c.r.id) || []; l.push(slots[si].s.segment); belegt.set(c.r.id, l); },
+    loesen: (k, c) => { belegt.get(c.r.id).pop(); },
+    blatt: () => {
       loesungen.push({ zuteilungen: slots.map(({ s }, i) => ({ ressourceId: wahl[i].r.id, engagementId: s.engagementId, segment: s.segment, rolle: s.art === "person" ? s.funktion : s.art, slot: s, unsicher: wahl[i].p.unsicher })) });
-      return;
-    }
-    const si = ordnung[k];
-    const prev = k > 0 && slots[ordnung[k - 1]].s.gruppe === slots[si].s.gruppe ? wahl[ordnung[k - 1]].i : -1;
-    for (const c of kand[si]) {
-      if (c.i <= prev) continue;                               // symétrie : slots identiques en ordre croissant d'index
-      if (!frei(c.r, slots[si].s.segment, !!slots[si].s.fest && slots[si].s.fest === c.r.id)) continue;
-      wahl[si] = c;
-      const l = belegt.get(c.r.id) || []; l.push(slots[si].s.segment); belegt.set(c.r.id, l);
-      lauf(k + 1);
-      l.pop();
-      if (loesungen.length >= limit) { vollstaendig = false; return; }
-    }
-  };
-  lauf(0);
+    },
+    stopp: () => loesungen.length >= limit,
+  });
+  if (abgebrochen) vollstaendig = false;
   return { loesungen, vollstaendig, kandidaten: slots.map(({ s }, i) => ({ slot: s, ids: kand[i].map((x) => x.r.id) })) };
 }
 

@@ -43,15 +43,17 @@ export async function zusatzLesen({ lesen, katalog = null, dossierSichtbar = () 
 
 let zuletzt = -Infinity;
 let laeuft = null;
+/** R3 : le dernier essai de lecture (ms epoch), pour « letzter Versuch hh:mm ». */
+export const zusatzZuletzt = () => (Number.isFinite(zuletzt) ? zuletzt : null);
 /**
  * L'appel de l'hôte : lit (au plus une fois par NEU_LESEN_MS) et dépose dans le relais. Clé AUS → rien (false).
  * Ne lève jamais ; rend la promesse de la lecture (ou false).
  */
-export function v2ZusatzMelden(lesen, { katalog = null, dossierSichtbar = () => false, an = v2EchteDatenAn, jetzt = () => Date.now() } = {}) {
+export function v2ZusatzMelden(lesen, { katalog = null, dossierSichtbar = () => false, an = v2EchteDatenAn, jetzt = () => Date.now(), sofort = false } = {}) {
   try {
     if (!an()) return false;
     const t = jetzt();
-    if (laeuft || t - zuletzt < NEU_LESEN_MS) return laeuft || false;
+    if (laeuft || (!sofort && t - zuletzt < NEU_LESEN_MS)) return laeuft || false;   // R3 : « neu lesen » (sofort) passe la limite des 5 min
     zuletzt = t;
     laeuft = zusatzLesen({ lesen, katalog, dossierSichtbar })
       .then((teil) => { appStandTeilMelden(teil, { an }); return teil; }, () => null)

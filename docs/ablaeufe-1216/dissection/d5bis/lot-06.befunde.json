@@ -641,12 +641,12 @@
     "beleg": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx:34"
    },
    "erkennung": {
-    "heute": "vorausblickRechnen (etape6, ausserhalb Lot) -> src/modules/zwillingRegler/q2/bandPrognose.js:20 vorausblickMelden",
+    "heute": "vorausblickRechnen (etape6, ausserhalb Lot) -> src/modules/zwillingRegler/q2/bandPrognose.js:21 vorausblickMelden",
     "fehlt_de": "Kein Ablaufstart nachweis_ablauf; Berechnung nur im Browser nach erstem Zeichnen der Lage."
    },
    "signal": {
     "name": "vorausblick.ablauf.treffer",
-    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:83"
+    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:84"
    },
    "schritte": [
     {
@@ -659,7 +659,7 @@
      "auch": [
       "verwaltung"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/q2/bandPrognose.js:45",
+     "rechtZeile": "src/modules/zwillingRegler/q2/bandPrognose.js:46",
      "schirm": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx:71",
      "stufen": {
       "1": "Informiert (Karte, Band-Satz)",
@@ -669,7 +669,7 @@
       "5": "Regler ohne Wirkung: kein Lernen"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/q2/bandPrognose.js:87",
+      "1": "src/modules/zwillingRegler/q2/bandPrognose.js:88",
       "2": null,
       "3": null,
       "4": null,
@@ -678,7 +678,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:42"
+      "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:43"
      },
      "schutz": "lohn_band_prognose"
     }
@@ -971,7 +971,7 @@
    "id": "nachweis_ablauf",
    "urteil": "ersetzt",
    "durch": "D5.vorausblick.nachweisVorEinsatz",
-   "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:80"
+   "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:81"
   },
   {
    "id": "nachtrag",
@@ -1045,17 +1045,17 @@
   },
   {
    "id": "kette.schrittMelden",
-   "beleg": "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:75",
+   "beleg": "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:76",
    "schreibt": "melden(z, weitergeben|erledigt) des Aufrufers (tagesbericht)",
    "profil": "Traeger der Funktion",
    "rechtZeile": null
   },
   {
    "id": "kette.auftragQuittieren",
-   "beleg": "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:107",
+   "beleg": "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:108",
    "schreibt": "quittieren(a) des Aufrufers",
    "profil": "Traeger der Funktion (nur_traeger gesperrt)",
-   "rechtZeile": "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:107"
+   "rechtZeile": "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:108"
   },
   {
    "id": "planung.einplanen",

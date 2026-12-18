@@ -11,22 +11,22 @@
    ]
   },
   "src/lib/autopilot/autopilot.js": {
-   "lignes": 72,
+   "lignes": 81,
    "tranches": [
     [
      1,
-     30,
-     "Client-Leser Autopilot: Meisterschalter zwilling:autopilot_1214, Domaenen netz/plan/terrain/ln/geld/res/verw/komm, Schalter autopilot:<domaene>_1214 ueber schalterAn; Leser fuer Baenke austauschbar. Kein Lohn-Domaene (Lohn bleibt menschlich)."
+     31,
+     "Client-Leser Autopilot: Meisterschalter zwilling:autopilot_1214, Domaenen netz/plan/terrain/ln/geld/res/verw/komm, Schalter autopilot:<domaene>_1214 ueber schalterAn; Leser fuer Baenke austauschbar. Kein Lohn-Domaene (Lohn bleibt menschlich). · Nachgelesen 18.12 (Diff seit dec072f24d): VERNETZUNG V2 — autopilotStufe liest bei vernetzung:leser_1217 AN den einen Leser (domaeneStufe); autopilotKarteGekommen/autopilotNachReglung lesen die Stufen neu (nur Browser). Nur Lesen, kein Schreiben."
     ],
     [
-     31,
-     50,
+     32,
+     51,
      "autopilotMeisterAn/autopilotAn: netz folgt nur Meister, andere Domaenen Meister UND Domaene; unbekannte Domaene -> false. AUTOPILOT_REGEL VORSCHLAG 2, NACH_JA 3, ALLEIN 4 - Stufe 5 (Lernt selbst) hat keine eigene Regel, wirkt wie 4."
     ],
     [
-     51,
-     72,
-     "autopilotStufenLaden ruft RPC autopilot_stufen_lesen einmal (Fehler -> null); autopilotStufe 1..5 je Domaene nur wenn Schalter an; autopilotDarf(domaene, noetig) vergleicht n>=noetig. autopilotKarteGekommen liest Stufen nur beim Wechsel AUS->AN, spaetere Aenderungen der Stufe im Regler werden bis Neuladen der Seite nicht nachgelesen (veraltete Stufe)."
+     52,
+     81,
+     "autopilotStufenLaden ruft RPC autopilot_stufen_lesen einmal (Fehler -> null); autopilotStufe 1..5 je Domaene nur wenn Schalter an; autopilotDarf(domaene, noetig) vergleicht n>=noetig. autopilotKarteGekommen liest Stufen nur beim Wechsel AUS->AN, spaetere Aenderungen der Stufe im Regler werden bis Neuladen der Seite nicht nachgelesen (veraltete Stufe). · Nachgelesen 18.12 (Diff seit dec072f24d): VERNETZUNG V2 — autopilotStufe liest bei vernetzung:leser_1217 AN den einen Leser (domaeneStufe); autopilotKarteGekommen/autopilotNachReglung lesen die Stufen neu (nur Browser). Nur Lesen, kein Schreiben."
     ]
    ]
   },
@@ -356,21 +356,21 @@
    ]
   },
   "src/lib/zwilling/ablaufNetz.js": {
-   "lignes": 358,
+   "lignes": 378,
    "tranches": [
     [
      1,
-     130,
-     "Reines Ablauf-Netz (keine I/O, kein Schreiben): verbindet Funktionen, Ablauf-Modelle (tagesbericht_ablaeufe), SIGNAL_VORSCHLAEGE, KETTEN_DEFINITIONEN und Verknuepfungen startet/meldet/ergaenzt. Im Realen schlaegt ein Link nur das naechste Ablauf vor, Starten bleibt menschlich (P5, keine Rekursion). BEFUND-Codes; kreislaeufe; netzPruefen meldet unbekannte Funktionen, Signal ohne Aufgabe/Ablauf, Ablauf ohne Ausloeser/Folge, Kreislauf, ungenutzte Funktion; nicht_gelesen bei fehlender Quelle."
+     150,
+     "Reines Ablauf-Netz (keine I/O, kein Schreiben): verbindet Funktionen, Ablauf-Modelle (tagesbericht_ablaeufe), SIGNAL_VORSCHLAEGE, KETTEN_DEFINITIONEN und Verknuepfungen startet/meldet/ergaenzt. Im Realen schlaegt ein Link nur das naechste Ablauf vor, Starten bleibt menschlich (P5, keine Rekursion). BEFUND-Codes; kreislaeufe; netzPruefen meldet unbekannte Funktionen, Signal ohne Aufgabe/Ablauf, Ablauf ohne Ausloeser/Folge, Kreislauf, ungenutzte Funktion; nicht_gelesen bei fehlender Quelle. · Nachgelesen 18.12 (Diff seit 209384d560): ADAPT-JUMEAU-2 Lot 4 — netzBauen über die Tür des Katalogs (jumeauAn, jumeauNetzErgaenzen; AUS = Kern unverändert); netzPruefen kennt Profil-Träger (istProfilTraeger). Rein, kein Schreiben."
     ],
     [
-     131,
-     240,
+     151,
+     260,
      "netzStand: aus funktion_folge-Dossiers (state:ketten) und Todos (folgeLage) Stand je Lauf laeuft/wartet/ueberfaellig/erledigt/abgebrochen und Last je Funktion; heute wird uebergeben. SIM_MAX_TIEFE 6; simuliereSignal Beginn: Optionen dauer/verfuegbar/unter/folgeBlockiert/kapazitaet (Schalter zwilling:was_waere_komplett_1204 bei Aufrufern), Kapazitaets-Warteschlange platz, dahinter."
     ],
     [
-     241,
-     358,
+     261,
+     378,
      "simuliereSignal Kaskade: ablaufLaufen plant Schritte nach Werktagsfrist, Ausfall/verfuegbar blockiert, Unter-Ablaeufe ueber schritt:<id>#<nr>, Endsignale (meldet) starten Folge-Ablaeufe bis Tiefe; Ergebnis schreibt:false mit Annahmen. ausfallWirkung je Funktion. ausfuehrendeKette: deklarierte ergaenzt-Kante sonst katalogKette (katalog.js). Reine Simulation, keine Autonomiestufe."
     ]
    ]
@@ -461,22 +461,22 @@
    ]
   },
   "src/lib/zwilling/katalog.js": {
-   "lignes": 422,
+   "lignes": 424,
    "tranches": [
     [
      1,
-     148,
-     "Einheitlicher Katalog (rein): Modelle aus katalogModelle.gen.json (28.11) bzw. -1204 (Schalter zwilling:katalog_1204), KATALOG_KETTEN. AKTION-Standardstufen erinnern 3, schliessen 3, starten 2, weitergeben 2, vorbereiten 1. SCHUTZ_ARTEN paie/person/signatur/kunde/geld/unumkehrbar, NIVEAU_SCHUTZ_MAX 1, NIVEAU_MAX 3 (Stufen 4/5 im Katalog nicht vorgesehen). FUSION Modell->Kette (abwesenheit_ersatz, neue_baustelle, neueinstellung, baustellenende, audit_probe, nachweis_ablauf, fuehrerschein_kontrolle, fahrzeug) sonst Modul-Fluss ohne Kette. ENDE_FAKT schliesst Schritte ueber Glocken."
+     149,
+     "Einheitlicher Katalog (rein): Modelle aus katalogModelle.gen.json (28.11) bzw. -1204 (Schalter zwilling:katalog_1204), KATALOG_KETTEN. AKTION-Standardstufen erinnern 3, schliessen 3, starten 2, weitergeben 2, vorbereiten 1. SCHUTZ_ARTEN paie/person/signatur/kunde/geld/unumkehrbar, NIVEAU_SCHUTZ_MAX 1, NIVEAU_MAX 3 (Stufen 4/5 im Katalog nicht vorgesehen). FUSION Modell->Kette (abwesenheit_ersatz, neue_baustelle, neueinstellung, baustellenende, audit_probe, nachweis_ablauf, fuehrerschein_kontrolle, fahrzeug) sonst Modul-Fluss ohne Kette. ENDE_FAKT schliesst Schritte ueber Glocken. · Nachgelesen 18.12 (Diff seit 4ae5a5d348): VERNETZUNG V2 — niveauMax liest bei Schlüssel AN katalogNiveauMax (der eine Leser). Rein."
     ],
     [
-     149,
-     300,
+     150,
+     301,
      "Schutz je Ablauf (monatsabschluss_lohn, urlaub_antrag paie), je Funktion (personal_lohn paie = Lohn als Schwarzer Kasten) und je Schritt (kunde/geld/person/signatur/unumkehrbar fuer viele Modellschritte), SCHUTZ_KETTE. ROLLE_FUNKTION beschreibend. bauen(): je Modellschritt ende (ENDE_FAKT oder bedingung), aktion (Schutz -> vorbereiten), endSignal schritt:<id>#<nr+1> bzw. ende:<id>; Kettenschritte mit Schutz unumkehrbar wenn nicht umkehrbar/ohne Tuer. KATALOG aus 28.11-Modellen."
     ],
     [
-     301,
-     422,
-     "KATALOG_GEMEINSAM (ersatz_schichten einmal). Schalter zwilling:katalog_1204 waehlt Stand 1204 (bei jeder Lesung schalterAn). katalogEintrag/katalogSchritte, niveauMax (Schutz -> 1, sonst 3), niveauDefaut = min(AKTION, niveauMax), katalogKette, katalogVerknuepfungen (ergaenzt), katalogPruefen (id_doppelt, modell_ohne_zeile, funktion_unbekannt, frist, aktion, schutz_ueber_1, ende-Schluessel, kette_ohne_zeile). Rein beschreibend, setzt keine Stufe."
+     302,
+     424,
+     "KATALOG_GEMEINSAM (ersatz_schichten einmal). Schalter zwilling:katalog_1204 waehlt Stand 1204 (bei jeder Lesung schalterAn). katalogEintrag/katalogSchritte, niveauMax (Schutz -> 1, sonst 3), niveauDefaut = min(AKTION, niveauMax), katalogKette, katalogVerknuepfungen (ergaenzt), katalogPruefen (id_doppelt, modell_ohne_zeile, funktion_unbekannt, frist, aktion, schutz_ueber_1, ende-Schluessel, kette_ohne_zeile). Rein beschreibend, setzt keine Stufe. · Nachgelesen 18.12 (Diff seit 4ae5a5d348): VERNETZUNG V2 — niveauMax liest bei Schlüssel AN katalogNiveauMax (der eine Leser). Rein."
     ]
    ]
   },

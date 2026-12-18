@@ -34,7 +34,7 @@ import { execFileSync } from "node:child_process";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { css, C } from "../../../styles.js";
-import { chromiumOeffnen } from "../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+import { chromiumOeffnen, einSkript } from "../../../__tests__/mod-gemeinsam-1111/_chromium.js";
 
 const BASIS = "50274fbde6";   // la veille du lot M9 (30.11) — le rendu ⑥ et hintFehlerPaie.js se jugent toujours contre elle
 // 10.12 (rot-d) — LA BASE DE LA GARDE ⑥ SE DÉPLACE. Le lot M9 = c461fec2d7 puis 9bba50fb6c (sa pointe). Depuis, des cinq JSX, seul
@@ -158,15 +158,13 @@ async function buendeln(q) {
   const eingang = path.join(dir, "eingang.jsx");
   fs.writeFileSync(eingang, q.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
   try {
-    const b = await rolldown({
+    return await einSkript((zusatz) => rolldown({   // LOT 3d : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
-      plugins: [{ name: "leer", resolveId(id, _von, extra) { return extra && extra.kind === "dynamic-import" ? { id, external: true } : null; },
+      plugins: [...zusatz, { name: "leer", resolveId(id, _von, extra) { return extra && extra.kind === "dynamic-import" ? { id, external: true } : null; },
         load(id) { return /\.css$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],
       logLevel: "silent",
-    });
-    const { output } = await b.generate({ format: "iife", codeSplitting: false });
-    return output[0].code;
+    }));
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 

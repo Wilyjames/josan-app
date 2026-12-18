@@ -50,7 +50,7 @@ describe("la couche de la ville", () => {
     expect(stadt).toHaveLength(2);   // la ville : l'import et le montage, rien d'autre
     expect(stadt.map(([z]) => z).join("\n")).toMatch(/stadt\/stadtHost\.jsx[\s\S]*<V2StadtTor \/>/);
     const g = "src/modules/planspiel1215/host/planspiel.gen.js";
-    expect(lies(g) === basisP1(g)).toBe(true);
+    expect(lies(g)).not.toMatch(/V2Stadt|v2\/ansicht|v2_ecran_stadt/);   // 18.12 (COORD) : la couche V2 n'entre jamais dans la ville générée ; le Planspiel, lui, régénère planspiel.gen.js à chaque lot (E2…), l'égalité avec P1 n'est plus le bon témoin
   });
   it("la fiche dit son Rückweg, l'index la porte", () => {
     expect(lies("docs/schalter/concept-v2-ecran-stadt-1217.md")).toMatch(/Rückweg/);

@@ -578,7 +578,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Öffnen des Leitstands mit Karte Monat/Soll-Kaskade (keine Monatsfrist, kein Cron).",
-    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:167"
+    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:168"
    },
    "erkennung": {
     "heute": null,
@@ -593,12 +593,12 @@
      "nr": 1,
      "geste": "leitstand.gesamtSollSetzen",
      "titel_de": "Vorgeschlagenes Gesamt-Soll übernehmen",
-     "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:84",
+     "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:85",
      "schreibt": "RPC zwilling_leitstand_soll_setzen (ziel gesamt)",
      "profil": "chefin",
      "auch": [],
      "rechtZeile": "supabase/migrations/20261213140000_zwilling_leitstand_voll.sql:138",
-     "schirm": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:153",
+     "schirm": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:154",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Stufe gelesen; fest auf Vorschlag.",
       "2": "Vorschlagen: Vorschlag erstes/anziehen/zurücknehmen, Übernahme nur per Knopf wenn darf.",
@@ -608,7 +608,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:84",
+      "2": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:85",
       "3": null,
       "4": null,
       "5": null
@@ -616,14 +616,14 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:152"
+      "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:153"
      },
      "schutz": null
     }
    ],
    "endSignal": {
     "name": "Meldung „Gesamt-Soll gespeichert“",
-    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:86"
+    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:87"
    },
    "weiter": [],
    "weiter_soll": [

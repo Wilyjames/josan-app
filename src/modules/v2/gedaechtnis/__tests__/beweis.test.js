@@ -100,6 +100,17 @@ describe("§15.1 · exemple fictif 75 Std. : 39 ciblées, 8 hors intervention", 
     expect(mit.stufe).toBe("effekt_geschaetzt");
     expect(mit.zugeschriebenMinuten).toBe(20 * H);
   });
+  it("R9.4 (E2-227) : sur 75 Std. ouvertes, 47 Std. d'amélioration mesurée et 28 Std. encore ouvertes, sans attribution", () => {
+    const beob = [
+      { id: "b1", schicht: "s1", minuten: 20 * H, am: "2026-12-14T11:00:00Z" }, { id: "b2", schicht: "s2", minuten: 19 * H, am: "2026-12-14T12:00:00Z" },
+      { id: "b3", schicht: "x1", minuten: 8 * H, am: "2026-12-14T12:00:00Z" },
+    ];
+    const D = dossierMit([{ schritt: "nachfassen:s1", ziel: "s1", antwort: "bestaetigt" }, { schritt: "nachfassen:s2", ziel: "s2" }]);
+    const b = beweisLesen({ dossier: D, beobachtungen: beob, offenVorher: 75 * H });
+    expect(b.bilanz).toEqual({ offenVorher: 75 * H, verbessert: 47 * H, rest: 28 * H, text: "47 Std. Verbesserung gemessen (ohne Zuschreibung) · 28 Std. weiter offen" });
+    expect(b.zugeschriebenMinuten).toBeNull();
+    expect(beweisLesen({ dossier: D, beobachtungen: beob })).not.toHaveProperty("bilanz");
+  });
   it("résultat économique : seulement avec exécution attestée ; un statut « Umgesetzt » n'est pas une exécution", () => {
     const reg = { id: "E1", status: "Umgesetzt", erreicht: null };
     const d = gedaechtnisDossier({ dossier: dossierMit([{ schritt: "x", antwort: "gesendet" }]), register: reg });

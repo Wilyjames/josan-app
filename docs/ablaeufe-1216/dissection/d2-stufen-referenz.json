@@ -169,9 +169,9 @@
  ],
  "schutz_als_regler": "Vœu de la Chefin : chaque plafond ci-dessus devient un réglage (défaut = valeur d'aujourd'hui), montable jusqu'à 5, paie comprise. Branchement : une table zwilling_grenze_regler(bereich|modul|anker, grenze) lue par zwilling_autonomie_grenze au lieu des constantes 1/2/3/4, réglée par la Geschäftsführung avec trace zwilling_regler_verlauf.",
  "netz_skalen": {
-  "befund": "Le Netz a DEUX échelles qui ne se parlent pas : la Steuerung 0–3 par élément (signal, Ablauf, pas, fonction ; 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch — src/modules/tagesbericht/netzSteuerung.js:22, plafonds paie 0 / protégé 1 / sinon 3 schrittSteuerung.js:181-191) et le curseur 1–5 « Selbstständigkeit » (bereich ablaeufe). Le 3 du Netz est « automatique », le 3 de la référence est « nach Ja » (stand.js:98).",
+  "befund": "Le Netz a DEUX échelles qui ne se parlent pas : la Steuerung 0–3 par élément (signal, Ablauf, pas, fonction ; 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch — src/modules/tagesbericht/netzSteuerung.js:23, plafonds paie 0 / protégé 1 / sinon 3 schrittSteuerung.js:181-191) et le curseur 1–5 « Selbstständigkeit » (bereich ablaeufe). Le 3 du Netz est « automatique », le 3 de la référence est « nach Ja » (stand.js:98).",
   "belege": [
-   "src/modules/tagesbericht/netzSteuerung.js:22",
+   "src/modules/tagesbericht/netzSteuerung.js:23",
    "src/modules/tagesbericht/schrittSteuerung.js:56, 181-191",
    "src/modules/tagesbericht/stufe3Vorschlag.js:2-10, 107",
    "src/modules/zwillingRegler/etape7/stand.js:95-101"
@@ -323,7 +323,7 @@
    },
    {
     "lot": "tagesbericht3",
-    "text": "Le Netz a DEUX échelles : la Steuerung 0–3 par élément (signal, Ablauf, étape, fonction : src/modules/tagesbericht/netzSteuerung.js:22 — 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch) et le curseur 1–5 « Selbstständigkeit » (bereich ablaeufe). Correspondance lue dans le code du Cockpit : Stufe 1 = « fragt vorher » (src/modules/tagesbericht/netzCockpit.js:72), Pause = tout ramené à « fragt vorher » (netzCockpit.js:100). La référence d2-stufen-referenz.json devrait dire comment 1–5 se projette sur 0–3 : 1–2 → 1, 3 → 1 avec Ja (carte Stufe 3), 4 → 2 (Einspruch, einspruch_stunden 1–168 : netzSteuerung.js:225), 5 → 3 ?"
+    "text": "Le Netz a DEUX échelles : la Steuerung 0–3 par élément (signal, Ablauf, étape, fonction : src/modules/tagesbericht/netzSteuerung.js:23 — 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch) et le curseur 1–5 « Selbstständigkeit » (bereich ablaeufe). Correspondance lue dans le code du Cockpit : Stufe 1 = « fragt vorher » (src/modules/tagesbericht/netzCockpit.js:72), Pause = tout ramené à « fragt vorher » (netzCockpit.js:100). La référence d2-stufen-referenz.json devrait dire comment 1–5 se projette sur 0–3 : 1–2 → 1, 3 → 1 avec Ja (carte Stufe 3), 4 → 2 (Einspruch, einspruch_stunden 1–168 : netzSteuerung.js:225), 5 → 3 ?"
    },
    {
     "lot": "tagesbericht3",

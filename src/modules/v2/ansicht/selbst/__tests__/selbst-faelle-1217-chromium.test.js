@@ -15,7 +15,27 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { css } from "../../../../../styles.js";
-import { chromiumOeffnen, buendeln } from "../../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+import { chromiumOeffnen } from "../../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+
+// L'assembleur du banc ecrans-172 (fenêtre V2) : les imports DYNAMIQUES restent hors du paquet (client serveur de
+// SelbstFaelle, lectures à la demande d'anschluss/QuellenBand) — ce banc injecte ses portes, il ne les appelle jamais.
+async function buendeln(quelle) {
+  const { rolldown } = await import("rolldown");
+  const dir = fs.mkdtempSync(path.join(process.cwd(), "node_modules", ".v2-selbst-"));
+  const eingang = path.join(dir, "eingang.jsx");
+  fs.writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
+  try {
+    const b = await rolldown({
+      input: eingang,
+      transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
+      plugins: [{ name: "leer", resolveId(id, _von, extra) { return extra && extra.kind === "dynamic-import" ? { id, external: true } : null; },
+        load(id) { return /\.css$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],
+      logLevel: "silent",
+    });
+    const { output } = await b.generate({ format: "iife", codeSplitting: false });
+    return output[0].code;
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+}
 
 const SCHRIFT = "html,body{margin:0;font-family:var(--jf);background:var(--grund)}#wurzel{padding:1rem;max-width:80rem;margin:0 auto;display:flex;flex-direction:column;gap:1rem}";
 const BUEHNE = `
@@ -24,7 +44,7 @@ import { createRoot } from "react-dom/client";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { V2Selbst } from "src/modules/v2/ansicht/V2Selbst.jsx";
-const SEITE = { global: 3, bereiche: [["planung", null], ["terrain", 4], ["leistung", null], ["ressourcen", null], ["konformitaet", null], ["kommunikation", 1], ["ablaeufe", null], ["projekte", 2], ["geld", 1]].map(
+const SEITE = { global: 3, vorschau: [{ stufe: 3, aktionen: 1483, allein: 2, nach_ja: 1467, bleiben: 1481 }, { stufe: 4, aktionen: 1483, allein: 1469, nach_ja: 0, bleiben: 14 }], bereiche: [["planung", null], ["terrain", 4], ["leistung", null], ["ressourcen", null], ["konformitaet", null], ["kommunikation", 1], ["ablaeufe", null], ["projekte", 2], ["geld", 1]].map(
   ([bereich, stufe]) => ({ bereich, stufe, wirksam: stufe == null ? 3 : stufe })) };
 const FAELLE = (tage) => ({ tage, von: "2026-12-18", bis: "2026-12-18", bereiche: {
   ablaeufe: tage === 1 ? { losgeschickt: 12, versuche: 15, beantwortet: 6, geschlossen: 4 } : { losgeschickt: 41, versuche: 57, beantwortet: 30, geschlossen: 22 },
@@ -36,8 +56,8 @@ const FAELLE = (tage) => ({ tage, von: "2026-12-18", bis: "2026-12-18", bereiche
 const bank = (darf) => { const d = JSON.parse(JSON.stringify({ ...SEITE, darf })); window.__gesetzt = []; window.__tage = [];
   return { lesen: async () => JSON.parse(JSON.stringify(d)), faelle: async (t) => { window.__tage.push(t); return FAELLE(t); },
     setzen: async ({ stufe, bereich }) => { window.__gesetzt.push({ stufe, bereich }); const b = d.bereiche.find((x) => x.bereich === bereich); const vorher = b.stufe; b.stufe = stufe; b.wirksam = stufe == null ? d.global : stufe; return { bereich, stufe, vorher }; } }; };
-window.__zeigen = ({ darf = true, nurLesen = false } = {}) => {
-  const karte = { "concept:v2_ecran_selbst_1217": "an", "concept:v2_selbst_faelle_1217": "an" };
+window.__zeigen = ({ darf = true, nurLesen = false, libellen = false } = {}) => {
+  const karte = { "concept:v2_ecran_selbst_1217": "an", "concept:v2_selbst_faelle_1217": "an", ...(libellen ? { "concept:v2_libellen_1218": "an" } : {}) };
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
   const w = document.getElementById("wurzel");
   if (window.__root) window.__root.unmount();
@@ -122,6 +142,17 @@ describe("V2-SELBST · Fälle je Bereich dans Chromium (clés AN)", () => {
       const ring = await page.evaluate(() => { const s = getComputedStyle(document.activeElement); return parseFloat(s.outlineWidth) > 0 && s.outlineStyle !== "none"; });
       expect(ring, `${wo} : focus visible`).toBe(true);
       expect(await page.evaluate(breitOk)).toSatisfy(([a, b]) => a <= b);
+      // ⑧ LOT 5 : libellé §10.2 (clé AUS ci-dessus : absent) ; AN : chiffres du catalogue lu, « Ausführung ansehen » → la liste
+      expect(await page.locator('[data-anker="v2.libell"]').count()).toBe(0);
+      await page.evaluate(() => window.__zeigen({ libellen: true }));
+      await page.locator('[data-anker="v2.libell"][data-ort="selbst"]').waitFor();
+      expect(await page.locator('[data-anker="v2.libell"]').innerText()).toMatch(/2 Aktionen laut Einstellung automatisch[\s\S]*1481 bleiben bei dir/);
+      expect(await page.locator('[data-anker="v2.libell"]').innerText()).not.toMatch(/661|104/);
+      await page.locator(`${Z("ablaeufe")} [data-spalte="losgeschickt"]`, { hasText: "12 Fälle" }).waitFor();
+      expect(await page.evaluate(breitOk), `${wo} : libellé sans défilement en largeur`).toSatisfy(([a, b]) => a <= b);
+      await knipsen(page, `selbst-libell-${wo}`);
+      await page.locator('[data-geste="v2-libell-aktion"]').click();
+      expect(await page.evaluate(() => document.activeElement && document.activeElement.getAttribute("data-tabelle"))).toBe("selbst-faelle");
       // ⑥ hors Geschäftsführung, et Übung
       await page.evaluate(() => window.__zeigen({ darf: false }));
       await page.locator("[data-nur-gf]").waitFor();

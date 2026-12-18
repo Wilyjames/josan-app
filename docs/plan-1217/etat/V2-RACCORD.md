@@ -142,8 +142,14 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   szenario, keine-paie 164/164) 33 fichiers, 1384 tests UTC+Berlin, 0 rouge ; ziel/reinheit, recette/rejeu verts.
   Build factice rc 0, 142 assets, 0 hôte. Lint : V2LageVoll.jsx garde l'erreur Date.now() de la base (non introduite).
 
+- R4 PRÊT (LISTE-RESTE §3.E, signaux complets, concept 12.2/12.3) — branche reprise/v2-raccord-signale-1218 (ff5f0ed15b +
+  merge pose k 84201a787f). Migration 20261218170000_v2_signal_marken (+ inverse rollback/, liste NACH) ; marken.js,
+  SignalMarken.jsx (4 gestes dans le dossier = verdict de la Schicht du Wochenplan V2), Meine Signale : état + lien (plan seul),
+  cloche V1 EL avec identifiant de Schicht sous clé (décision COORD), rattachement par identifiant seulement.
+  Clé concept:v2_signal_zustaende_1218 AUS. Bancs verts UTC+Berlin ; build rc 0, 142 assets, 0 hôte.
+
 ## PRÉSENT
-- LOT 4g livré ; en attente de la coordination.
+- R4 livré ; en attente de la coordination. SYNC toutes les 15 min (rappel programmé).
 
 ## FUTUR
 - Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).

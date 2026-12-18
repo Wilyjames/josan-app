@@ -9,15 +9,15 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { v2WochenplanAn, v2DossierAn } from "./schalter.js";
-import { dossier172 } from "./tranche172.js";
+import { dossier172 } from "./tranche172.js"; import { fallStart } from "./warum/adresse.js"; import { useWochenplanRueck } from "./warum/DossierWarum.jsx";   /* V2-MZ Lot C2 : lien ?v2fall= → la ligne du cas ouverte (concept:v2_warum_1218 ; AUS : null, comme hier) */
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx";
 import { V2Dossier } from "./V2Dossier.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtWochenplan } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
 function Inhalt() {
   const d = useMemo(() => dossier172(), []);
-  const [auf, setAuf] = useState(null);
+  const [auf, setAuf] = useState(() => fallStart(d.bedarf.map((b) => [b.id, d.verdikte[b.id] && d.verdikte[b.id].id])));
   const [dossier, setDossier] = useState(false);
-  const dossierAn = v2DossierAn();
+  const dossierAn = v2DossierAn(); const W = useWochenplanRueck({ auf, setAuf, dossier, setDossier });   // V2-MZ Lot C : retour Dossier → Wochenplan (AUS : null)
   const v = auf ? d.verdikte[auf] : null;
   return (
     <section className="v2e" aria-label={tt("Wochenplan · Verdikte")} data-anker="v2.wochenplan.band">
@@ -49,11 +49,11 @@ function Inhalt() {
         {v ? (
           <VerdiktBlock v={v} titel={`${tt("Baustelle")} ${v.baustelle} · ${d.tag}`}>
             <p className="v2e-leise">{tt("Dieselbe Kennung wie in der Lage")}: <span className="v2e-id">{v.kurz}</span></p>
-            {dossierAn ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" data-geste="v2-dossier" aria-expanded={dossier} onClick={() => setDossier(!dossier)}>{tt(dossier ? "Dossier schließen" : "Im Dossier ansehen")}</button></div> : null}
+            {dossierAn ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" data-geste="v2-dossier" aria-expanded={dossier} {...(W ? W.start : {})} onClick={W ? W.hin : () => setDossier(!dossier)}>{tt(dossier ? "Dossier schließen" : "Im Dossier ansehen")}</button></div> : null}
           </VerdiktBlock>
         ) : <p className="v2e-leise">{tt("Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.")}</p>}
       </div>
-      {dossier && dossierAn ? <V2Dossier zu={() => setDossier(false)} /> : null}
+      {dossier && dossierAn ? <V2Dossier zu={W ? W.zu : () => setDossier(false)} {...(W ? { schicht: W.schicht } : {})} /> : null}
     </section>
   );
 }
