@@ -12,7 +12,7 @@
 //  PUR : aucune horloge (`jetzt` en minutes est passé par l'appelant).
 // ============================================================
 import { lauf, segmentText } from "./echt.js";
-import { ereignisseAusVerdikten } from "../propagation/ereignisse.js";
+import { ereignisseAusVerdikten, ereignisDef } from "../propagation/ereignisse.js";
 import { dossiersBilden } from "../propagation/dossier.js";
 import { signaleBilden } from "../propagation/benachrichtigung.js";
 import { ZUSTAND_WORT } from "./marken.js";   // R4
@@ -39,13 +39,13 @@ export function ereignisseAusEchten(verdikte = []) {
  * @param o      { jetzt (minutes), heute, marken, antworten, erinnerungen }
  * → { signale, dossiers, baustelle: { [engagementId]: { baustelle, zeit } } }
  */
-export function v2Signale(stand, { jetzt, heute = "", marken = {}, antworten = {}, erinnerungen = {}, fakten = null } = {}) {
+export function v2Signale(stand, { jetzt, heute = "", marken = {}, antworten = {}, erinnerungen = {}, fakten = null, getan = null } = {}) {
   if (!Number.isInteger(jetzt)) throw new TypeError("v2Signale: jetzt (Minuten) fehlt");
   const { a, r, woche } = lauf(stand, { heute });   // LOT 6 : le MÊME calcul que les écrans (mémorisé)
   const verdikte = r.verdikte.filter((v) => !woche || woche.has(v.engagementId)).map((v) => ({ ...v, domaene: "personal" }));   // LOT 4f : la semaine, sans les bords
   const ereignisse = [...ereignisseAusEchten(verdikte), ...(fakten && auditTerrainAn() ? ereignisseAusFakten(fakten, { fristMin: (iso) => berlinMinuten(iso, "00:00") }) : [])];   // AUDIT 18.12 (A3) : + les faits « ereignis » du serveur, clé AN et fakten fournis
   const segmenteJeEngagement = Object.fromEntries(a.eingabe.bedarfe.map((b) => [b.engagementId, [{ ...b.segment }]]));
-  const { dossiers } = dossiersBilden({ ereignisse, zuteilungen: a.eingabe.zuteilungen, segmenteJeEngagement });
+  const { dossiers } = dossiersBilden({ ereignisse, zuteilungen: a.eingabe.zuteilungen, segmenteJeEngagement, ...(getan ? { getan } : {}) });   // L1 : getan (moteur A2 : clé audit AUS → ignoré)
   const signale = signaleBilden(dossiers, { jetzt, marken, antworten, erinnerungen });
   const baustelle = Object.fromEntries(a.eingabe.bedarfe.map((b) => [b.engagementId, { baustelle: txt(b.baustelle) || "—", zeit: segmentText(b.segment) }]));
   return { signale, dossiers, baustelle };
@@ -57,7 +57,7 @@ const fristText = (min) => (Number.isInteger(min) ? segmentText({ von: min, bis:
  * Les lignes de « Meine Signale » d'UN profil (forme de signale1216 : { typ, signalName, funktion, kanal, ablauf }).
  * Un profil ne voit que les signaux qui lui sont adressés ; l'escalade n'apparaît qu'au profil d'escalade, à l'échéance.
  */
-export function meineV2Signale({ signale = [], dossiers = [], baustelle = {} } = {}, profil, { zustaende = false, glocke = null } = {}) {
+export function meineV2Signale({ signale = [], dossiers = [], baustelle = {} } = {}, profil, { zustaende = false, glocke = null, l1 = false } = {}) {
   const zuordnung = glockeZuordnen(glocke);   // R4 : null (Glocke non lue) → aucun rattachement affirmé
   const p = txt(profil);
   if (!p) return [];
@@ -68,8 +68,8 @@ export function meineV2Signale({ signale = [], dossiers = [], baustelle = {} } =
     const wo = d ? d.engagements.map((id) => baustelle[id]).filter(Boolean) : [];
     const ort = wo.length ? ` · ${wo.map((x) => `${x.baustelle} · ${x.zeit}`).join("; ")}` : "";
     if (s.an.profil === p && s.zustand !== "ergebnis_geprueft") {
-      const z = { typ: `v2:${s.id}`, signalName: `Schicht ohne Besetzung${ort}`, kanal: "still", ablauf: null, v2: true,
-        funktion: `ohne Ton · ${s.handeln === "du" ? "du handelst" : `handelt: ${s.handeln}`} · bis ${fristText(s.bis)}${s.anzahl > 1 ? ` · ${s.anzahl} Meldungen` : ""}` };
+      const z = { typ: `v2:${s.id}`, signalName: `${l1 ? l1Titel(d) : "Schicht ohne Besetzung"}${ort}`, kanal: "still", ablauf: null, v2: true,
+        funktion: `ohne Ton · ${s.handeln === "du" ? "du handelst" : `handelt: ${s.handeln}`} · bis ${fristText(s.bis)}${s.anzahl > 1 ? ` · ${s.anzahl} Meldungen` : ""}${l1 ? l1Zusatz(d) : ""}` };   // L1 (clé concept:v2_terrain_l1_1218) : titre du catalogue, critère de fin, déjà fait
       // R4 (clé concept:v2_signal_zustaende_1218) : l'état (4 marques, 12.3 r. 3), le dossier et le lien vers lui (12.3 r. 1)
       if (zustaende) {
         const v1 = d ? d.engagements.flatMap((id) => (zuordnung.jeEngagement[id] || [])) : [];
@@ -87,6 +87,21 @@ export function meineV2Signale({ signale = [], dossiers = [], baustelle = {} } =
     }
   }
   return out;
+}
+
+/** L1 — le titre du catalogue §12.1 (santé : toujours « Schicht ohne Besetzung », jamais le motif). */
+function l1Titel(d) {
+  if (!d || d.gesundheit) return "Schicht ohne Besetzung";
+  const t = [...new Set((d.ursachen || []).map((u) => (ereignisDef(u.typ) || {}).titel).filter(Boolean))];
+  return t.length ? t.join(" · ") : "Schicht ohne Besetzung";
+}
+/** L1 — « Erledigt, wenn … » (A1) et « Schon getan: … » (A2) ; non lu : « Schon getan: nicht gelesen ». Absent (clé audit AUS) : rien. */
+function l1Zusatz(d) {
+  if (!d) return "";
+  const teile = [];
+  if (Array.isArray(d.abschluss) && d.abschluss.length) teile.push(`Erledigt, wenn: ${d.abschluss.join("; ")}`);
+  if (d.getan && typeof d.getan === "object") teile.push(d.getan.gelesen ? (d.getan.aktionen.length ? `Schon getan: ${d.getan.aktionen.join(", ")}` : "Schon getan: noch nichts") : "Schon getan: nicht gelesen");
+  return teile.length ? ` · ${teile.join(" · ")}` : "";
 }
 
 // ------------------------------------------------------------
