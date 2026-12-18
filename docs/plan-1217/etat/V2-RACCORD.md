@@ -14,8 +14,14 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   Tests : anschluss-lesen-1217.test.js 18/18 UTC, 18/18 Berlin ; v2/__tests__/keine-paie 124/124 UTC.
   Build factice : rc 0, 139 assets, 0 hôte.
 
+- LOT 2 (§16.8, 16.4) PRÊT @ 742a00a64f : anschluss/neuberechnen.js — neuRechnenNoetig (versions/horizon), rechnungsId/ergebnisGilt
+  (résultat tardif ignoré), aenderungenErkennen (objet par objet → ligne 16.8 : zeit_quali/bestand/befund/recht/bezeichnung),
+  invalidierung (directs + voisins < 11 Std. + concurrents pour zeit_quali ; consommations aux mêmes dates pour bestand),
+  freigabePruefen → T-A vorAnwendung (op touchée = neue Freigabe ; libellé garde ; source non relue bloque ; LN = révision ;
+  concurrence via belegt), ausgangAus (dossier T-A depuis une lecture réelle).
+  Tests : anschluss-neuberechnen-1217 18/18 UTC, 18/18 Berlin ; anschluss-lesen-1217 19/19 UTC/Berlin ; keine-paie 125/125 UTC/Berlin.
+
 ## PRÉSENT
-- LOT 2 (§16.8) : anschluss/neuberechnen.js.
 
 ## FUTUR
 - LOT 3 (§4.4) : scripts/v2-registre-livraison.mjs → docs/v2-1216/REGISTRE-LIVRAISON.md.
