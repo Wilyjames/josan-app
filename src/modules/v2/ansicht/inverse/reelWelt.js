@@ -12,7 +12,7 @@
 // ============================================================
 import { realZustand } from "../../ziel/lesen/realZustand.js";
 import { angespanntesteNacht, TAGE_STANDARD } from "../../ziel/angespannt.js";
-import { zielSuche } from "../../ziel/varianten.js";
+import { sucheFuer } from "../haus/hausSchalter.js";
 import { strategieVergleich } from "../../ziel/strategie.js";
 import { betraegeFuer, BETRAEGE_STANDARD } from "../../ziel/rahmen.js";
 import { plusTage } from "../../kern/index.js";
@@ -50,14 +50,14 @@ const varianteZeile = (v) => (v ? { key: v.key, titel: v.titel, stunden: v.volum
  * @param o.mitStoerung  true (défaut) : la proposition entre dans le mandat ; false : le décideur l'a retirée
  * @param o.rolle        profil qui regarde (montants : chefin, master)
  */
-export function zielEcht(stand, { heute, mitStoerung = true, rolle = null } = {}) {
+export function zielEcht(stand, { heute, mitStoerung = true, rolle = null, suche = sucheFuer() } = {}) {
   if (!geladen(stand)) return Object.freeze({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
   const bis = plusTage(heute, TAGE_STANDARD);
   const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis });
   const nacht = angespanntesteNacht(rz.zustand, { von: heute, tage: TAGE_STANDARD });
   const mandat = { ...rz.mandat, robustheit: mitStoerung && nacht.stoerung ? [nacht.stoerung] : [],
     empfaenger: { ...rz.mandat.empfaenger, betraegeSehen: [...BETRAEGE_STANDARD] } };
-  const roh = rz.zustand.engagements.length ? zielSuche(mandat, rz.zustand, { analyse: false }) : null;
+  const roh = rz.zustand.engagements.length ? suche(mandat, rz.zustand, { analyse: false }) : null;
   const e = roh ? betraegeFuer(roh, { rolle, betraegeSehen: mandat.empfaenger.betraegeSehen }) : null;
   return Object.freeze({
     gelesen: true, schreibt: false, kopie: true,
@@ -78,14 +78,14 @@ export function zielEcht(stand, { heute, mitStoerung = true, rolle = null } = {}
  * @param o.optionen  [{ id, art, ab (jours), anzahl, annahme }] — défaut ECHT_OPTIONEN
  * @param o.funktion  la fonction visée (défaut : le goulot de la nuit la plus tendue, sinon la première du plan)
  */
-export function strategieReal(stand, { heute, horizontTage = 30, optionen = ECHT_OPTIONEN, funktion = null, rolle = null } = {}) {
+export function strategieReal(stand, { heute, horizontTage = 30, optionen = ECHT_OPTIONEN, funktion = null, rolle = null, suche = sucheFuer() } = {}) {
   if (!geladen(stand)) return Object.freeze({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
   const bis = plusTage(heute, horizontTage);
   const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis, mitRichter: false });
   const funktionen = [...new Set(rz.zustand.engagements.flatMap((e) => e.posten.map((p) => txt(p.funktion))))].filter(Boolean).sort();
   const f = txt(funktion) || funktionen[0] || "";
   const opt = liste(optionen).map((o) => ({ id: o.id, art: o.art, funktion: f, anzahl: o.anzahl, verfuegbarAb: plusTage(heute, o.ab), annahmen: o.annahme ? [o.annahme] : [] }));
-  const r = strategieVergleich({ mandat: rz.mandat, zustand: rz.zustand, heute, horizontTage, optionen: opt });
+  const r = strategieVergleich({ mandat: rz.mandat, zustand: rz.zustand, heute, horizontTage, optionen: opt, suche });
   return Object.freeze({ gelesen: true, schreibt: false, kopie: true, funktion: f, funktionen,
     wochen: wochenGelesen(stand.weeks, heute, horizontTage), ergebnis: betraegeFuer(r, { rolle }),
     nichtGelesen: ["Langzeitmiete (Fahrzeuge nicht gelesen)", "Umorganisation (Standorte nicht gelesen)"] });

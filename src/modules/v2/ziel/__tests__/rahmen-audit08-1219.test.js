@@ -95,6 +95,7 @@ describe("clé AUS : rien n'importe rahmen.js hors de ses bancs", () => {
     const SRC = resolve(__dirname, "../../../..");
     const alle = (d) => readdirSync(d).flatMap((n) => { const f = join(d, n); return statSync(f).isDirectory() ? (n === "node_modules" ? [] : alle(f)) : /\.(m?jsx?)$/.test(n) ? [f] : []; });
     const importeure = alle(SRC).filter((f) => !f.includes("__tests__") && !f.endsWith("/ziel/rahmen.js") && /ziel\/rahmen(\.js)?["']|\.\/rahmen(\.js)?["']/.test(readFileSync(f, "utf8")));
-    expect(importeure).toEqual([]);
+    // C2-INVERSE-REEL (I9) lit betraegeFuer/BETRAEGE_STANDARD derrière sa clé concept:v2_inverse_reel_1219 (AUS) : seuls importeurs admis
+    expect(importeure.map((f) => f.slice(SRC.length + 1)).filter((f) => !/^modules\/v2\/ansicht\/inverse\/reel(Welt|Schalter)\.js$/.test(f))).toEqual([]);
   });
 });
