@@ -417,7 +417,7 @@
         {
           "type": "nachricht",
           "ou": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:345",
-          "quoi": "Mitteilung in-app (planErinnerung) à chaque MA joignable",
+          "quoi": "Mitteilung in der App (planErinnerung) an jeden erreichbaren MA",
           "devrait": false
         },
         {

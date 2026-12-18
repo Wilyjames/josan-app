@@ -20,8 +20,9 @@
 //    · src/diagnose/seiten-abdeckung.json, src/diagnose/gate-sweep.json : tables générées par scripts/v10/kampagne,
 //      lues par l'écran technique Diagnose (écran de développement) : laissées en français ;
 //    · src/modules/planspiel1215/lesen/fiche.gen.json : zone de PLANSPIEL (liste envoyée) ;
-//    · ablaeufeV2_1216.gen.json : traduit à la source (dissections D*.json, accord de B) SAUF les 3 textes que la
-//      migration POSÉE 20261217120600_vernetzung_ereignis.sql porte mot pour mot (une migration posée ne se réécrit pas).
+//    · ablaeufeV2_1216.gen.json : traduit à la source (dissections D*.json, accord de B), sans reste. Les 4 signaux
+//      que la migration POSÉE 20261217120600 porte en français passent par 20261218530000_vernetzung_folgen_deutsch.sql
+//      (UPDATE, coordination 21:44), générée par scripts/vernetzung/ereignisse-bauen.mjs (POSE_120600).
 //
 //  Usage :  node scripts/sprache-1218/francais-sichtbar.mjs            → fichier:ligne  [contexte]  texte
 //           node scripts/sprache-1218/francais-sichtbar.mjs --json     → la liste en JSON

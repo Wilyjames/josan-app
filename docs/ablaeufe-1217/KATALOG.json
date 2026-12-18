@@ -2637,7 +2637,7 @@
     }
    ],
    "endSignal": {
-    "was": "nachricht Mitteilung in-app « dein Plan » (from: dispo) à chaque homme servi, dans la langue de sa fiche",
+    "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
     "beleg": "src/modules/einsatzsteuerung/planSenden.js:896",
     "abgeleitet": "signal du dernier geste"
    },
@@ -2731,7 +2731,7 @@
     }
    ],
    "endSignal": {
-    "was": "nachricht Mitteilung in-app « dein Plan » (from: dispo) à chaque homme servi, dans la langue de sa fiche",
+    "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
     "beleg": "src/modules/einsatzsteuerung/planSenden.js:896",
     "abgeleitet": "signal du dernier geste"
    },
@@ -3047,7 +3047,7 @@
     }
    ],
    "endSignal": {
-    "was": "nachricht Mitteilung in-app « dein Plan » (from: dispo) à chaque homme servi, dans la langue de sa fiche",
+    "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
     "beleg": "src/modules/einsatzsteuerung/planSenden.js:896",
     "abgeleitet": "signal du dernier geste"
    },
@@ -3321,7 +3321,7 @@
     }
    ],
    "endSignal": {
-    "was": "nachricht Mitteilung in-app « dein Plan » (from: dispo) à chaque homme servi, dans la langue de sa fiche",
+    "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
     "beleg": "src/modules/einsatzsteuerung/planSenden.js:896",
     "abgeleitet": "signal du dernier geste"
    },
@@ -3462,7 +3462,7 @@
     }
    ],
    "endSignal": {
-    "was": "nachricht Mitteilung in-app « dein Plan » (from: dispo) à chaque homme servi, dans la langue de sa fiche",
+    "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
     "beleg": "src/modules/einsatzsteuerung/planSenden.js:896",
     "abgeleitet": "signal du dernier geste"
    },
@@ -3530,7 +3530,7 @@
     }
    ],
    "endSignal": {
-    "was": "cloche fahrgemeinschaft_bestaetigt aux passagers et au conducteur (meldeTeilnehmer)",
+    "was": "cloche fahrgemeinschaft_bestaetigt an Mitfahrer und Fahrer (meldeTeilnehmer)",
     "beleg": "src/modules/fahrgemeinschaft/repository.js:838",
     "abgeleitet": "signal du dernier geste"
    },
@@ -3865,7 +3865,7 @@
     }
    ],
    "endSignal": {
-    "was": "nachricht Mitteilung in-app (planErinnerung) à chaque MA joignable",
+    "was": "nachricht Mitteilung in der App (planErinnerung) an jeden erreichbaren MA",
     "beleg": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:345",
     "abgeleitet": "signal du dernier geste"
    },
@@ -5401,7 +5401,7 @@
     }
    ],
    "endSignal": {
-    "was": "nachricht Mitteilung in-app « dein Plan » (from: dispo) à chaque homme servi, dans la langue de sa fiche",
+    "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
     "beleg": "src/modules/einsatzsteuerung/planSenden.js:896",
     "abgeleitet": "signal du dernier geste"
    },
@@ -5493,7 +5493,7 @@
     }
    ],
    "endSignal": {
-    "was": "nachricht Mitteilung in-app « dein Plan » (from: dispo) à chaque homme servi, dans la langue de sa fiche",
+    "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
     "beleg": "src/modules/einsatzsteuerung/planSenden.js:896",
     "abgeleitet": "signal du dernier geste"
    },
@@ -8209,7 +8209,7 @@
     }
    ],
    "endSignal": {
-    "was": "cloche « Rechnung einer Baustelle zugeordnet » à chefin et projektmanager, RE posé au plan",
+    "was": "Glocke « Rechnung einer Baustelle zugeordnet » an chefin und projektmanager, RE im Plan gesetzt",
     "beleg": "src/modules/ln/rechnungRepository.js:66"
    },
    "weiter": [

@@ -6826,7 +6826,7 @@
     {
      "type": "nachricht",
      "ou": "src/modules/einsatzsteuerung/planSenden.js:896",
-     "quoi": "Mitteilung in-app « dein Plan » (from: dispo) à chaque homme servi, dans la langue de sa fiche",
+     "quoi": "Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
      "devrait": false
     },
     {
@@ -8250,7 +8250,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/fahrgemeinschaft/repository.js:838",
-     "quoi": "fahrgemeinschaft_bestaetigt aux passagers et au conducteur (meldeTeilnehmer)",
+     "quoi": "fahrgemeinschaft_bestaetigt an Mitfahrer und Fahrer (meldeTeilnehmer)",
      "devrait": false
     }
    ],
@@ -13807,7 +13807,7 @@
     {
      "type": "nachricht",
      "ou": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:345",
-     "quoi": "Mitteilung in-app (planErinnerung) à chaque MA joignable",
+     "quoi": "Mitteilung in der App (planErinnerung) an jeden erreichbaren MA",
      "devrait": false
     },
     {

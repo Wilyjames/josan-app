@@ -21375,7 +21375,7 @@
     "brancher": "après l'import du registre (FinanzenView#upReg, App.jsx), calculer vorschlaegeAndereWochen + rechnungFehltAlleWochen et pousser une cloche à lnb"
    },
    "endSignal": {
-    "was": "cloche « Rechnung einer Baustelle zugeordnet » à chefin et projektmanager, RE posé au plan",
+    "was": "Glocke « Rechnung einer Baustelle zugeordnet » an chefin und projektmanager, RE im Plan gesetzt",
     "beleg": "src/modules/ln/rechnungRepository.js:66",
     "soll": ""
    },

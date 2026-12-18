@@ -1363,7 +1363,7 @@
      "meldet": [
       {
        "art": "nachricht",
-       "typ": "Mitteilung in-app « dein Plan » (from: dispo) à chaque homme servi, dans la langue de sa fiche",
+       "typ": "Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
        "an": [],
        "beleg": "src/modules/einsatzsteuerung/planSenden.js:896"
       },
@@ -7881,7 +7881,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "fahrgemeinschaft_bestaetigt aux passagers et au conducteur (meldeTeilnehmer)",
+       "typ": "fahrgemeinschaft_bestaetigt an Mitfahrer und Fahrer (meldeTeilnehmer)",
        "an": [],
        "beleg": "src/modules/fahrgemeinschaft/repository.js:838"
       }
@@ -12729,7 +12729,7 @@
      "meldet": [
       {
        "art": "nachricht",
-       "typ": "Mitteilung in-app (planErinnerung) à chaque MA joignable",
+       "typ": "Mitteilung in der App (planErinnerung) an jeden erreichbaren MA",
        "an": [],
        "beleg": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:345"
       },
