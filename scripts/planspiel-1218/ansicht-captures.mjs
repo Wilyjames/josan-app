@@ -52,7 +52,7 @@ for (const d of ["baustelle", "baustellen", "mitarbeiter", "wochenplan"]) for (c
   page.on("pageerror", (e) => fehler.push(String(e)));
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:") return r.continue(); fremd.push(u.href); return r.abort(); });
   await page.goto(`${basis}${SEITE}?d=${d}&thema=${thema}`);
-  await page.waitForSelector(".p3a", { timeout: 120000 });
+  await page.waitForSelector(".pi-innen", { timeout: 120000 });
   await page.waitForTimeout(400);
   const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
   await page.keyboard.press("Tab");
