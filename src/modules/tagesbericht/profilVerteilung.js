@@ -16,7 +16,7 @@ import { DEMO } from "../../lib/storage.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import { tagesberichtNetzAn } from "./schalter.js";
 import { verteilungDarf } from "./zwillingVerteilung.js";
-import { fehlerAus } from "./repository.js";
+import { fehlerAus } from "./repository.js"; import { vorabRpc, REGEL } from "../../lib/refusVorab1218.js";
 
 export const PROFIL_VERTEILUNG_SCHALTER = "netz:profil_verteilung_1207";
 
@@ -110,7 +110,7 @@ async function aufruf(generisch, rufen) {
 
 export const profilVerteilungRepository = Object.freeze({
   /** → { an, stand, elemente, nicht_anwendbar, hinweise, zaehler, versionen } | { fehler, code } */
-  lesen() { return aufruf(LESEN_NICHT, (s) => s.rpc("netz_profil_verteilung_lesen", {})); },
+  lesen() { return aufruf(LESEN_NICHT, (s) => vorabRpc("netz_profil_verteilung_lesen", REGEL.LEITUNG, () => s.rpc("netz_profil_verteilung_lesen", {}))); },
   /** Übernehmen : l'empreinte de l'état lu ; tout ce qui est anwendbar, en une fois (le serveur rejuge). */
   uebernehmen({ stand } = {}) { return aufruf(GESPEICHERT_NICHT, (s) => s.rpc("netz_profil_verteilung_uebernehmen", { p_stand: stand || null })); },
   /** Zurücknehmen de la dernière version appliquée. */
