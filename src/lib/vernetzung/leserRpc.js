@@ -27,9 +27,24 @@ export const FREIGABE_SCHALTER_1216 = "zwilling:freigabe_vorab_1216";
 export const BUERO_LISTE = Object.freeze(["master", "chefin", "teamleiter", "einsatzleiter", "statistiker", "kraftstoff", "fuhrpark", "verwaltung",
   "lohn", "material", "lnb", "projektmanager", "unterkunft", "fahrgemeinschaft", "qm"]);
 const ABGELEHNT = new Set();
+// ROUGE PROD 18.12 (journaux edge 18:50–19:30Z, après la pose k) : des comptes Mitarbeiter NEUFS recevaient encore le 403.
+// La première carte des clés arrive AVANT qu'App.jsx pose l'acteur (effet de session) : bueroKonto(null) = null → l'appel
+// partait, le serveur refusait. Clé fix:leser_akteur_1218 (AUS) : acteur inconnu → on ATTEND l'acteur (lecture synchrone
+// de akteurKarte.js, toutes les 250 ms, 15 s au plus) ; toujours inconnu → AUCUN appel, rien n'est affirmé (la lecture vaut
+// un échec : null, les constantes d'aujourd'hui). Clé AUS : l'appel d'aujourd'hui, au même tour.
+export const AKTEUR_WARTEN_SCHALTER = "fix:leser_akteur_1218";
+const schlafen = (ms) => new Promise((r) => setTimeout(r, ms));
+async function bueroAbwarten(q) {
+  const ende = Date.now() + (q.frist ?? 15000);
+  for (;;) {
+    let b = null; try { b = bueroKonto(q.akteur()); } catch { b = null; }
+    if (b !== null || Date.now() >= ende) return b;
+    await (q.schlafen || schlafen)(q.schritt ?? 250);
+  }
+}
 // Lectures synchrones de modules purs (la carte que pose backendFlag.js, l'acteur courant) : même règle que
 // freigabe1216.js#zwillingBuero, sans l'importer (il importe backendFlag.js, qui importe ce fichier).
-const ECHT = Object.freeze({ an: () => readFromKarte()[FREIGABE_SCHALTER_1216] === "an", akteur: verlaufAkteur });
+const ECHT = Object.freeze({ an: () => readFromKarte()[FREIGABE_SCHALTER_1216] === "an", akteur: verlaufAkteur, warten: () => readFromKarte()[AKTEUR_WARTEN_SCHALTER] === "an" });
 let quellen = ECHT;
 let rufen = async (n, a) => { const { supabase } = await import("../../supabase.js"); return supabase.rpc(n, a); };
 /** Bancs seulement : la clé et l'acteur ({ an, akteur }) et l'appel injectés ; null = les vrais. Vide la mémoire des refus. */
@@ -52,6 +67,8 @@ export async function leserAufruf(n, a) {
     try { an = quellen.an() === true; } catch { an = false; }
     let buero = null;
     if (an) { try { buero = bueroKonto(quellen.akteur()); } catch { buero = null; } }
+    let warten = false; if (an && buero === null) { try { warten = typeof quellen.warten === "function" && quellen.warten() === true; } catch { warten = false; } }
+    if (warten) { buero = await bueroAbwarten(quellen); if (buero === null) throw freigabeFehler(); }   // fix:leser_akteur_1218
     if (an && (buero === false || ABGELEHNT.has(n))) throw freigabeFehler();
   }
   const { data, error } = await rufen(n, a);
