@@ -108,7 +108,7 @@ describe("③ l'hôte V2Krise.jsx", () => {
     const p = "src/modules/v2/ansicht/V2Krise.jsx";
     const neu = lies(p), alt = amBasis(p);
     expect(neu.split("\n").length).toBe(alt.split("\n").length);
-    const ohne = neu.replace(' import FahrzeugFahrten from "./warum/FahrzeugFahrten.jsx";', "").replace("<FahrzeugFahrten planId={planId} />", "");
+    const ohne = neu.replace(' import FahrzeugFahrten from "./warum/FahrzeugFahrten.jsx";', "").replace("<FahrzeugFahrten planId={planId} />", "").replace(' import { KostenZelle } from "./zwilling/kriseFinition.jsx"; import { kriseFinitionAn, festSatz } from "./zwilling/kriseFinition.js";   /* fenêtre P lot P-B : concept:v2_krise_finition_1218 (AUS : à l\'octet) */', "").replace("festSatz(k.bedeutungSatz)", "k.bedeutungSatz").replace("kriseFinitionAn() ? <KostenZelle planId={planId} /> : ", "");   // + complément P lot P-B (concept:v2_krise_finition_1218), mêmes lignes, fusion pose m
     expect(ohne === alt ? "" : "V2Krise.jsx diffère au-delà du complément").toBe("");
   });
 });

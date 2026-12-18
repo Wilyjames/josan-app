@@ -23,6 +23,9 @@ import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dr
 
 /** G3 : les quatre champs d'une mesure (zeit/vertraege.js pruefeMessung + la source). */
 const MESS_FELDER = Object.freeze([["ergebnis", "Ergebnis"], ["population", "Wer oder was (Population)"], ["referenzzeit", "Zeitraum"], ["quelle", "Quelle"]]);
+// La feuille du formulaire de mesure (G3), posée en <style> avec le formulaire seulement (clé AUS : rien de plus dans le DOM).
+// rem seulement ; .zp-feld vient de zwillingRegler/premium/stil.js.
+const FELDER_CSS = ".zp-felder{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.5rem}.zp-felder>p{flex-basis:100%;margin:0}";
 const STAND = { erfolgreich: "ok", abgelehnt: "warn", wartet: "ungemessen", rueckgaengig: "ungemessen", ohne_wirkung: "ungemessen", offen: "ungemessen", verworfen: "ungemessen", nicht_gelesen: "ungemessen" };
 
 /** Le client serveur de l'app, chargé au premier appel (comme SelbstFaelle.jsx). */
@@ -126,6 +129,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
                 )}
                 mehr={mess && formular && formular.id === d.id ? (
                   <div className="zp-felder" data-messung={d.id}>
+                    <style>{FELDER_CSS}</style>
                     <p>{tt("Was wurde gemessen? Kein persönlicher Betrag, kein Name.")}</p>
                     {MESS_FELDER.map(([k, l]) => (
                       <label key={k} className="zp-feld">{tt(l)}<input type="text" value={formular.werte[k] || ""} onChange={(e) => feld(k, e.target.value)} aria-label={tt(l)} data-feld={k} /></label>
