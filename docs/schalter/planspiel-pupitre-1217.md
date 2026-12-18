@@ -12,6 +12,8 @@ N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel »
 - Lohn : un onglet à part, « Lohn: manuell », en lecture seule ; aucun fichier de paie n'est lu (seulement le catalogue).
 - Lectures (portes existantes, chacune peut tomber seule → « nicht gemessen ») : `zwilling_ablauf_stufen_lesen` (comme « Ketten », clé `vernetzung:kette_1217` AN seulement), `autopilot_stufen_lesen` (comme le Planspiel A3, Leitung seulement), `zwilling_auftraege_lesen` (`AUFTRAG_PORTEN.lesen`, clé des exécuteurs AN seulement), `steuerungRepository.verlauf(28)`.
 
+- Purge des anciens « Modelle » v1 (ordre K8 de la Chefin, « complètement effacés ») : clé AN, l'hôte (`PlanspielTor.jsx`, `altLaden`) pose `app.ohneAlt` = la liste générée `src/lib/altWeg1217.gen.json` (`node scripts/alt-weg-1217/alt-weg.mjs`) avant de démarrer la ville ; la ville (`docs/planspiel-1215/adapter.js`, reprise dans `planspiel.gen.js` par `node scripts/planspiel-1215/app-bauen.mjs`) retire ces Abläufe des listes, des starters, du rattachement, du registre et du moteur. Clé AUS : rien chargé, rien posé, la ville d'hier.
+
 **Ce que la clé ne fait PAS** : aucune clé du moteur allumée ou éteinte, aucune écriture au lot P1, jamais la paie.
 
 **Bancs** : `src/modules/planspiel1215/lesen/__tests__/pupitre.test.js`, `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-1217.test.jsx`, gardes `planspiel-1215-garde/*` et `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`. Relevé : `node scripts/pupitre-1217/bauen.mjs --check`.
