@@ -59,3 +59,15 @@ Paie : rien lu (ni woche.js, ni lohn*, ni vertretungQuelle.js ; banc `anschluss-
 - Mesure p50/p95 : `node scripts/v2-mess/messen.mjs` → docs/v2-1217/perf/MESSUNG-16-4.md (GÉNÉRÉ ; états inventés
   `anschluss/mess/grosseWelt.js`). Limite mesurée : le pas « Plan prüfen » d'une semaine pleine bloque ~0,8–1,2 s d'un tenant
   (cible 300 ms non atteinte) ; prochain levier : Worker ou recalcul des seuls objets modifiés (16.8).
+
+## Dossier personnel et Schulungen (V2-RACCORD LOT 4c)
+- `anschluss/juges/dokumente.js` `maPlanbarOhneLohn` : la règle locale de `maPlanbar` (verwaltung/logic.js) réécrite sans paie —
+  par type (un exemplaire valable ET contrôlé suffit), Bestand avant 04.08.2026, régimes nur_abgelaufen / auch_fehlend, case
+  « streng » par fonction (plansperre.je_funktion), exemption Pflicht Bahnarzt/Psycho (Helfer, BAE, SAS), enveloppe Sipo⇒425 de la
+  maison (`sipoPlanbarBauen`). Briques pures importées ; le reste recopié et gardé par une EMPREINTE des fonctions sources
+  (une modification de verwaltung/logic.js ou plansperreFunktion.js fait rougir le banc). 32 cas d'équivalence :
+  `juges/__tests__/_dokumente-faelle.js` (D01–D32 ; D29 dépend du fuseau, comme la maison).
+- Relais : state:verwaltung (dokumentTypen, schulungen ; maDokumente SEULEMENT si les pièces médicales sont visibles au profil —
+  sinon l'ancien juge demande au serveur : ici la source reste « nicht gelesen »). Lecture des données : même porte storage.
+- Effet : avec Wochenplan, Stammdaten, Qualifikationen, Abwesenheiten, Dokumente et Schulungen lus, un verdict réel peut être
+  « bereit » (la Schicht complète, titrée, disponible, sans conflit).

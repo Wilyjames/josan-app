@@ -56,7 +56,7 @@ export function echtLesen(stand, opt = {}) {
 // une nouvelle version = un nouvel objet) + le jour. Petit cache (4 entrées) : rien ne s'accumule.
 const CACHE = [];
 let zaehler = 0;
-const FELDER = ["weeks", "sd", "verf", "antraege", "qualis", "fuhrpark", "material", "unterkuenfte", "katalog", "schulungen"];   // + parts du relais (LOT 4b)
+const FELDER = ["weeks", "sd", "verf", "antraege", "qualis", "fuhrpark", "material", "unterkuenfte", "katalog", "schulungen", "maDokumente", "dokumentTypen"];   // + parts du relais (LOT 4b, 4c)
 /** La lecture ET le calcul personal de la semaine, mémorisés : → { a, von, bis, gelesen, r }. Ne pas muter le résultat. */
 export function lauf(stand, { heute = "" } = {}) {
   const s = stand || {};
@@ -65,7 +65,8 @@ export function lauf(stand, { heute = "" } = {}) {
   if (hit) return hit.wert;
   const { von, bis } = wocheWaehlen(stand, heute);
   const a = anschlussLesen({ weeks: s.weeks ?? null, sd: s.sd ?? null, verf: s.verf ?? null, antraege: s.antraege ?? null, qualis: s.qualis ?? null,
-    fuhrpark: s.fuhrpark ?? null, material: s.material ?? null, unterkuenfte: s.unterkuenfte ?? null, katalog: s.katalog ?? null, schulungen: s.schulungen ?? null },
+    fuhrpark: s.fuhrpark ?? null, material: s.material ?? null, unterkuenfte: s.unterkuenfte ?? null, katalog: s.katalog ?? null, schulungen: s.schulungen ?? null,
+    maDokumente: s.maDokumente ?? null, dokumentTypen: s.dokumentTypen ?? null },
   { von, bis, richter: RICHTER_OHNE_LOHN });   // LOT 4b : juges sans paie + parts du relais
   const r = personalPruefen(a.eingabe);
   zaehler += 1;

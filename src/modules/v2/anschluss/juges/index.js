@@ -20,6 +20,8 @@ import { voraussetzungAuchVon } from "../../../verwaltung/sipo425.js";
 import { abwesenheitInKraft } from "../../../abwesenheit/regeln.js";
 import { slug, clean } from "../../../../lib/format.js";
 import { isoDay } from "../../../../lib/dates.js";
+import { maPlanbarOhneLohn } from "./dokumente.js";
+export { maPlanbarOhneLohn, maPlanbarLokal } from "./dokumente.js";
 
 export const NICHT_GELESEN = "nicht gelesen";
 
@@ -103,6 +105,7 @@ export const RICHTER_OHNE_LOHN = Object.freeze({
     const antraege = Array.isArray(quelle) ? quelle : quelle && quelle.antraege;
     return abwesendAm(ma, antraege, iso) === true ? Object.freeze({ abwesend: true }) : null;   // l'objet ne porte pas le motif
   },
+  maPlanbar: maPlanbarOhneLohn,   // LOT 4c : le dossier personnel (juges/dokumente.js)
   schulungAm: (quelle, ma, iso) => {
     const schulungen = Array.isArray(quelle) ? quelle : quelle && quelle.schulungen;
     return inSchulungAm(ma, schulungen, iso) === true ? Object.freeze({ schulung: true }) : null;

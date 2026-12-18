@@ -17,14 +17,15 @@ import { v2EchteDatenAn } from "./schalter.js";
  *  .js de la V2 n'importent rien qui tire la paie (keine-paie). Clé AUS : rien chargé, rien lu. Aucune ligne dans les hôtes. */
 export function zusatzAnstossen({ an = v2EchteDatenAn } = {}) {
   if (!an()) return null;
-  return Promise.all([import("../../../lib/storage.js"), import("../../zwillingRegler/stand.js")])
-    .then(([st, ks]) => v2ZusatzMelden(st.sGet, { an, katalog: () => { const k = ks.verteilungStand(); return k ? [...k.zeilen].map(([id, profile]) => ({ id, profile })) : null; } }))
+  return Promise.all([import("../../../lib/storage.js"), import("../../zwillingRegler/stand.js"), import("../../verwaltung/medizinUrteil.js")])
+    .then(([st, ks, mz]) => v2ZusatzMelden(st.sGet, { an, katalog: () => { const k = ks.verteilungStand(); return k ? [...k.zeilen].map(([id, profile]) => ({ id, profile })) : null; },
+      dossierSichtbar: () => !mz.medizinVerdeckt() }))   // LOT 4c : pièces médicales masquées → dossier non passé
     .catch(() => null);
 }
 
 export const heuteIso = () => tagVon(Math.floor(Date.now() / 60000));
 export const useAppStand = () => useSyncExternalStore(appStandAbonnieren, appStand, appStand);
-const ZEIGEN = [...pflichtQuellen(["personal"]), "Verfügbarkeit", "Mitarbeiter-Dokumente", "Schulungen"];   // LOT 4b : les deux dernières empêchent encore « bereit »
+const ZEIGEN = [...pflichtQuellen(["personal"]), "Verfügbarkeit", "Mitarbeiter-Dokumente", "Schulungen"];   // les deux dernières : lues par le relais (LOT 4c) ; non lues, elles empêchent « bereit »
 
 export function QuellenBand() {
   const stand = useAppStand();

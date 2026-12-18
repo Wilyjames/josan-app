@@ -52,11 +52,11 @@ describe("relais partiel", () => {
     await v2ZusatzMelden(leser(log), { an: AN, jetzt: () => t });
     t = 60 * 1000; expect(v2ZusatzMelden(leser(log), { an: AN, jetzt: () => t })).toBe(false);
     t = 6 * 60 * 1000; await v2ZusatzMelden(leser(log), { an: AN, jetzt: () => t });
-    expect(log).toHaveLength(6);
+    expect(log).toHaveLength(8);   // 4 clés × 2 lectures (LOT 4c : + state:verwaltung)
   });
   it("erreur de lecture : la source reste « nicht gelesen », rien d'inventé ; sans plan déposé : rien", async () => {
     const t = await zusatzLesen({ lesen: async () => { throw new Error("403"); }, katalog: () => { throw new Error("x"); } });
-    expect(t).toEqual({ fuhrpark: null, material: null, unterkuenfte: null, katalog: null });
+    expect(t).toEqual({ fuhrpark: null, material: null, unterkuenfte: null, katalog: null, dokumentTypen: null, maDokumente: null, schulungen: null });
     appStandTeilMelden({ unterkuenfte: [] }, { an: AN });
     expect(appStand()).toBe(null);
   });

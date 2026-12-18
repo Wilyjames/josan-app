@@ -36,7 +36,7 @@ export function appStandMelden(p, { an = v2EchteDatenAn } = {}) {
   return true;
 }
 
-const TEIL_FELDER = ["fuhrpark", "material", "unterkuenfte", "katalog", "schulungen"];
+const TEIL_FELDER = ["fuhrpark", "material", "unterkuenfte", "katalog", "schulungen", "maDokumente", "dokumentTypen"];
 let TEIL = null;
 let MIT = null;
 /** Une part déposée par un autre hôte (clé AUS : rien). Mêmes références → rien. */
