@@ -1,0 +1,413 @@
+diff --git a/src/modules/planspiel1215/lesen/innen/_innen.js b/src/modules/planspiel1215/lesen/innen/_innen.js
+index ad621a7fd4..868f9e29d7 100644
+--- a/src/modules/planspiel1215/lesen/innen/_innen.js
++++ b/src/modules/planspiel1215/lesen/innen/_innen.js
+@@ -216,3 +216,20 @@ export function baustellenIndex(baustellen) {
+   for (const b of baustellen) if (istObj(b) && txt(b.id) && txt(b.name)) k.set(norm(b.name), txt(b.id));
+   return (name) => k.get(norm(name)) || null;
+ }
++
++/**
++ * C2-PATCH-NURSELBST (SICHT-MA M1–M9, F52) — LE FILTRE DES PERSONNES pour un compte Mitarbeiter, PAR ID (jamais par nom :
++ * deux homonymes ont deux ids). Chaque lecteur l'appelle AVANT de pousser un objet ou un lien qui vise une personne.
++ *  · profil « mitarbeiter » avec `selbst` (son id) : vrai seulement pour lui ;
++ *  · profil « mitarbeiter » sans `selbst` : toujours faux (rien d'une personne) ;
++ *  · tout autre profil (le bureau et les autres) : toujours vrai — leur sortie reste identique à l'octet.
++ * Rend (maId) → boolean ; `.aktiv` = vrai quand le filtre agit (compte Mitarbeiter) : les compteurs d'équipe ne sortent pas.
++ */
++export function nurSelbst(profil, selbst) {
++  const ma = txt(profil) === "mitarbeiter", s = txt(selbst);
++  const f = !ma ? () => true : s ? (maId) => txt(maId) === s : () => false;
++  f.aktiv = ma;
++  return f;
++}
++/** Un Ablauf d'absence (règle de lesen/zentrale.js, + « AU ») : hors bureau, ni son nom, ni ses compteurs. */
++export const ABWESENHEIT_ABLAUF = /abwesen|krank|urlaub|arbeitsunf|\bAU\b/i;
+diff --git a/src/modules/planspiel1215/lesen/innen/antraege.js b/src/modules/planspiel1215/lesen/innen/antraege.js
+index f30d701c34..65cb99a839 100644
+--- a/src/modules/planspiel1215/lesen/innen/antraege.js
++++ b/src/modules/planspiel1215/lesen/innen/antraege.js
+@@ -18,6 +18,7 @@ import {
+   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, innenSchluessel,
+   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
+ } from "./_innen.js";
++import { nurSelbst } from "./_innen.js";   // C2-PATCH-NURSELBST (SICHT-MA M1) : un compte MA ne reçoit que ses Anträge
+ import { kwGrenzen, kwVon, inKw } from "./kw.js";
+ 
+ export const DOMAENE = "antraege";
+@@ -67,19 +68,21 @@ export function lesenInnenAntraege(quellen = {}, { profil = null, heute = null,
+   const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
+ 
+   const objekte = [], links = [];
++  const darf = nurSelbst(profil, selbst);   // M1 : par id ; bureau → toujours vrai (sortie inchangée)
+   const ab = { beantragen: [], kollege: [], entscheiden: [], entfallen: [], entscheidung: [] };
+   for (const a of liste(A)) {
+     if (!txt(a.id) || a.geloescht || !g) continue;
+     const art = antragArtText(a.typ);
+     if (!art) continue;                                   // paie : ne sort jamais
++    if (!darf(a.mitarbeiterId) && !(art === "Schichttausch" && darf(a.zielMitarbeiterId))) continue;   // M1 : le sien, ou un Tausch qui le vise
+     const st = txt(a.status), erstellt = isoTag(a.createdAt), geaendert = isoTag(a.updatedAt);
+     const inWoche = inKw(erstellt, g) || inKw(geaendert, g) || (OFFEN.includes(st) && (!erstellt || erstellt <= g.bis));
+     if (!inWoche) continue;
+     const id = `antrag:${txt(a.id)}`;
+     objekte.push({ id, art: "antrag", titel: art, zustand: st || NICHT_GELESEN, zustandText: STATUS_TEXT[st] || st || NICHT_GELESEN,
+       stand: txt(a.updatedAt || a.createdAt) || NICHT_GELESEN, werte: { erstellt: erstellt || NICHT_GELESEN }, innen: null });
+-    if (txt(a.mitarbeiterId)) { links.push({ von: id, nach: `mitarbeiter:${txt(a.mitarbeiterId)}`, art: "beantragt_von" }); N.add(txt(a.mitarbeiterId), txt(a.name)); }
+-    if (art === "Schichttausch" && txt(a.zielMitarbeiterId)) { links.push({ von: id, nach: `mitarbeiter:${txt(a.zielMitarbeiterId)}`, art: "tausch_mit" }); N.add(txt(a.zielMitarbeiterId), ""); }
++    if (txt(a.mitarbeiterId) && darf(a.mitarbeiterId)) { links.push({ von: id, nach: `mitarbeiter:${txt(a.mitarbeiterId)}`, art: "beantragt_von" }); N.add(txt(a.mitarbeiterId), txt(a.name)); }
++    if (art === "Schichttausch" && txt(a.zielMitarbeiterId) && darf(a.zielMitarbeiterId)) { links.push({ von: id, nach: `mitarbeiter:${txt(a.zielMitarbeiterId)}`, art: "tausch_mit" }); N.add(txt(a.zielMitarbeiterId), ""); }
+     if (art === "Schichttausch") {
+       if (OFFEN.includes(st)) ab.beantragen.push(id);
+       if (st === "kollege") ab.kollege.push(id);
+diff --git a/src/modules/planspiel1215/lesen/innen/fahrgemeinschaft.js b/src/modules/planspiel1215/lesen/innen/fahrgemeinschaft.js
+index 0f725a2b15..f20e1c9f7a 100644
+--- a/src/modules/planspiel1215/lesen/innen/fahrgemeinschaft.js
++++ b/src/modules/planspiel1215/lesen/innen/fahrgemeinschaft.js
+@@ -19,6 +19,7 @@ import {
+   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, innenSchluessel,
+   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
+ } from "./_innen.js";
++import { nurSelbst } from "./_innen.js";   // C2-PATCH-NURSELBST (SICHT-MA M6) : un compte MA ne voit que ses Fahrgemeinschaften
+ import { kwGrenzen, kwVon, inKw } from "./kw.js";
+ 
+ export const DOMAENE = "fahrgemeinschaft";
+@@ -60,12 +61,14 @@ export function lesenInnenFahrgemeinschaft(quellen = {}, { profil = null, heute
+   const objekte = [], links = [];
+   const ab = { vorschlag: [], pflege: [], probleme: [] };
+   const imKw = new Set();
++  const darf = nurSelbst(profil, selbst);   // M6 : par id ; bureau → toujours vrai (sortie inchangée)
+   const fahrt = (f, art) => {
+     if (!txt(f.id) || !g || !inKw(isoTag(f.datum), g)) return;
+     const id = `${art}:${txt(f.id)}`;
+     imKw.add(txt(f.id));
+     const mit = liste(f.mitfahrer).filter(istObj);
+     const fahrer = istObj(f.fahrer) ? f.fahrer : { maId: f.fahrerId, name: "" };
++    if (darf.aktiv && !darf(fahrer.maId) && !mit.some((m) => darf(m.maId))) { imKw.delete(txt(f.id)); return; }   // M6 : fahrer ou mitfahrer
+     objekte.push({ id, art, titel: art === "vorschlag" ? "Vorschlag Fahrgemeinschaft" : "Fahrgemeinschaft",
+       zustand: stat(f.status || (art === "vorschlag" ? "Vorschlag" : "")), zustandText: stat(f.status || (art === "vorschlag" ? "Vorschlag" : "")),
+       stand: NICHT_GELESEN,
+@@ -73,8 +76,8 @@ export function lesenInnenFahrgemeinschaft(quellen = {}, { profil = null, heute
+       innen: null });
+     const bs = txt(f.baustelle), bid = bs && bauId ? bauId(bs) : null;
+     if (bid) links.push({ von: id, nach: `baustelle:${bid}`, art: "fahrt_zu" });
+-    if (txt(fahrer.maId)) { links.push({ von: id, nach: `mitarbeiter:${txt(fahrer.maId)}`, art: "fahrer" }); N.add(txt(fahrer.maId), txt(fahrer.name)); }
+-    for (const m of mit) if (txt(m.maId)) { links.push({ von: id, nach: `mitarbeiter:${txt(m.maId)}`, art: "mitfahrer" }); N.add(txt(m.maId), txt(m.name)); }
++    if (txt(fahrer.maId) && darf(fahrer.maId)) { links.push({ von: id, nach: `mitarbeiter:${txt(fahrer.maId)}`, art: "fahrer" }); N.add(txt(fahrer.maId), txt(fahrer.name)); }
++    for (const m of mit) if (txt(m.maId) && darf(m.maId)) { links.push({ von: id, nach: `mitarbeiter:${txt(m.maId)}`, art: "mitfahrer" }); N.add(txt(m.maId), txt(m.name)); }
+     if (txt(f.fahrzeugId)) links.push({ von: id, nach: `fahrzeug:${txt(f.fahrzeugId)}`, art: "mit_fahrzeug" });
+     const st = txt(f.status);
+     if (art === "vorschlag" || st === "Vorschlag" || st === "Änderung erforderlich") ab.vorschlag.push(id);
+@@ -87,6 +90,7 @@ export function lesenInnenFahrgemeinschaft(quellen = {}, { profil = null, heute
+     if (!txt(p.id)) continue;
+     const zuKw = txt(p.fgId) && imKw.has(txt(p.fgId));
+     const offen = txt(p.status) !== "geklaert";
++    if (darf.aktiv && !zuKw) continue;   // M6 : seulement les problèmes de ses Fahrgemeinschaften
+     if (!zuKw && !(offen && g && (!isoTag(p.ts || p.createdAt) || isoTag(p.ts || p.createdAt) <= g.bis))) continue;
+     const id = `problem:${txt(p.id)}`;
+     const typ = txt(p.typ).replace(/^fahrgemeinschaft_/, "");
+diff --git a/src/modules/planspiel1215/lesen/innen/fuhrpark.js b/src/modules/planspiel1215/lesen/innen/fuhrpark.js
+index df2291db89..f0ffc68597 100644
+--- a/src/modules/planspiel1215/lesen/innen/fuhrpark.js
++++ b/src/modules/planspiel1215/lesen/innen/fuhrpark.js
+@@ -21,6 +21,7 @@ import {
+   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel,
+   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
+ } from "./_innen.js";
++import { nurSelbst } from "./_innen.js";   // C2-PATCH-NURSELBST (SICHT-MA M8) : un compte MA ne voit que ses liens à un véhicule
+ 
+ export const DOMAENE = "fuhrpark";
+ export const INNEN_FUHRPARK_SCHALTER = "planspiel:innen_fuhrpark_1218";
+@@ -86,8 +87,9 @@ export function lesenInnenFuhrpark(quellen = {}, { profil = null, heute = null,
+   if (!Array.isArray(q.mitarbeiter)) nichtGelesen.push(nichtGelesenEintrag("mitarbeiter"));
+   const imAblauf = new Map(ABLAUF_IDS.map((id) => [id, U ? [] : null]));
+   const add = (ab, id) => { const l = imAblauf.get(ab); if (l && !l.includes(id)) l.push(id); };
++  const darf = nurSelbst(profil, selbst);   // M8 : par id ; bureau → toujours vrai (sortie inchangée)
+   const ma = (von, maId, art, name) => {
+-    if (!txt(maId)) return;
++    if (!txt(maId) || !darf(maId)) return;   // M8 : aucun lien vers un collègue
+     links.push({ von, nach: `mitarbeiter:${txt(maId)}`, art });
+     N.add(maId, name);
+   };
+@@ -109,7 +111,7 @@ export function lesenInnenFuhrpark(quellen = {}, { profil = null, heute = null,
+   }
+ 
+   for (const z of liste(U && U.zuordnungen)) {
+-    if (!istObj(z) || !txt(z.fahrzeugId)) continue;
++    if (!istObj(z) || !txt(z.fahrzeugId) || !darf(z.mitarbeiterId)) continue;   // M8
+     const bis = isoTag(z.bis);
+     if (bis && tag && bis < tag) continue;   // seulement les Zuordnungen en cours ou à venir
+     const id = `zuordnung:${txt(z.id || `${z.fahrzeugId}-${isoTag(z.von) || "offen"}`)}`;
+@@ -134,7 +136,7 @@ export function lesenInnenFuhrpark(quellen = {}, { profil = null, heute = null,
+   }
+ 
+   for (const a of liste(U && U.fahrzeugAnfragen)) {
+-    if (!istObj(a) || !txt(a.id)) continue;
++    if (!istObj(a) || !txt(a.id) || !darf(a.maId)) continue;   // M8
+     const id = `fahrzeuganfrage:${txt(a.id)}`, st = txt(a.status) || "offen";
+     objekte.push({ id, art: "fahrzeuganfrage", titel: "Fahrzeug-Anfrage", zustand: st,
+       zustandText: st === "erledigt" ? "beantwortet" : "offen", stand: txt(a.erledigtAm || a.createdAt) || NICHT_GELESEN,
+@@ -145,7 +147,7 @@ export function lesenInnenFuhrpark(quellen = {}, { profil = null, heute = null,
+   }
+ 
+   for (const p of liste(U && U.protokolle)) {
+-    if (!istObj(p) || !txt(p.id)) continue;
++    if (!istObj(p) || !txt(p.id) || !darf(p.maId)) continue;   // M8
+     const id = `protokoll:${txt(p.id)}`, art = txt(p.art);
+     objekte.push({ id, art: "protokoll", titel: art === "rueckgabe" ? "Rückgabe-Protokoll" : "Übernahme-Protokoll",
+       zustand: p.widerrufen ? "widerrufen" : "unterschrieben", zustandText: p.widerrufen ? "widerrufen" : "unterschrieben",
+diff --git a/src/modules/planspiel1215/lesen/innen/kraftstoff.js b/src/modules/planspiel1215/lesen/innen/kraftstoff.js
+index 2ccaade7d3..985a8a8384 100644
+--- a/src/modules/planspiel1215/lesen/innen/kraftstoff.js
++++ b/src/modules/planspiel1215/lesen/innen/kraftstoff.js
+@@ -20,6 +20,7 @@ import {
+   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel,
+   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
+ } from "./_innen.js";
++import { nurSelbst } from "./_innen.js";   // C2-PATCH-NURSELBST (SICHT-MA M5) : un compte MA ne voit que ses Tankanfragen
+ 
+ export const DOMAENE = "kraftstoff";
+ export const INNEN_KRAFTSTOFF_SCHALTER = "planspiel:innen_kraftstoff_1218";
+@@ -100,9 +101,11 @@ export function lesenInnenKraftstoff(quellen = {}, { profil = null, heute = null
+   const imAblauf = new Map(ABLAUF_IDS.map((id) => [id, L ? [] : null]));
+   const add = (ablauf, id) => { const l = imAblauf.get(ablauf); if (l && !l.includes(id)) l.push(id); };
+   const fahrzeugIds = new Set();
++  const darf = nurSelbst(profil, selbst), eigene = new Set();   // M5 : par id ; bureau → toujours vrai (sortie inchangée)
+ 
+   for (const a of liste(L && L.anfragen)) {
+-    if (!istObj(a) || !txt(a.id) || a.geloescht) continue;
++    if (!istObj(a) || !txt(a.id) || a.geloescht || !darf(a.maId)) continue;   // M5 : les siennes seulement
++    eigene.add(txt(a.id));
+     const id = `anfrage:${txt(a.id)}`, st = txt(a.status);
+     const bz = belegZustand(a, verlorenFuer.has(txt(a.id)), tag);
+     objekte.push({
+@@ -141,7 +144,7 @@ export function lesenInnenKraftstoff(quellen = {}, { profil = null, heute = null
+   }
+ 
+   for (const r of liste(L && L.rueckzahlungen)) {
+-    if (!istObj(r) || !txt(r.anfrageId)) continue;
++    if (!istObj(r) || !txt(r.anfrageId) || (darf.aktiv && !eigene.has(txt(r.anfrageId)))) continue;   // M5
+     const id = `rueckzahlung:${txt(r.id || r.anfrageId)}`;
+     objekte.push({
+       id, art: "rueckzahlung", titel: "Rückzahlung", zustand: txt(r.status) || NICHT_GELESEN,
+@@ -152,7 +155,7 @@ export function lesenInnenKraftstoff(quellen = {}, { profil = null, heute = null
+     if (r.status === "offen") add("kraftstoff_ablauf_rueckforderung", id);
+   }
+ 
+-  for (const b of liste(L && L.tankbelegPapierkorb)) {
++  for (const b of liste(darf.aktiv ? null : L && L.tankbelegPapierkorb)) {   // M5 : sans personne lisible, rien pour un MA
+     if (!istObj(b) || !txt(b.id)) continue;
+     const id = `papierkorb:${txt(b.id)}`;
+     objekte.push({ id, art: "papierkorb", titel: "Tankbeleg im Papierkorb", zustand: "papierkorb", zustandText: BELEG_TEXT.papierkorb,
+@@ -174,7 +177,7 @@ export function lesenInnenKraftstoff(quellen = {}, { profil = null, heute = null
+ 
+   const kat = katalogAblaeufe(ABLAUF_IDS, quellen);
+   const objVon = (aid) => imAblauf.get(aid);
+-  const signalObjekt = (e) => (txt(e.anfrageId) ? `anfrage:${txt(e.anfrageId)}` : txt(e.objektId) || null);
++  const signalObjekt = (e) => (txt(e.anfrageId) ? (darf.aktiv && !eigene.has(txt(e.anfrageId)) ? null : `anfrage:${txt(e.anfrageId)}`) : txt(e.objektId) || null);
+ 
+   const aus = {
+     domaene: DOMAENE, titel: "Kraftstoff",
+diff --git a/src/modules/planspiel1215/lesen/innen/material.js b/src/modules/planspiel1215/lesen/innen/material.js
+index 8d995896fc..10b3ed84f0 100644
+--- a/src/modules/planspiel1215/lesen/innen/material.js
++++ b/src/modules/planspiel1215/lesen/innen/material.js
+@@ -22,6 +22,7 @@ import {
+   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, baustellenIndex,
+   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
+ } from "./_innen.js";
++import { nurSelbst } from "./_innen.js";   // C2-PATCH-NURSELBST (SICHT-MA M9) : un compte MA ne voit que son Material
+ 
+ export const DOMAENE = "material";
+ export const INNEN_MATERIAL_SCHALTER = "planspiel:innen_material_1218";
+@@ -96,7 +97,8 @@ export function lesenInnenMaterial(quellen = {}, { profil = null, heute = null,
+   const imAblauf = new Map(ABLAUF_IDS.map((id) => [id, U ? [] : null]));
+   const add = (ab, id) => { const l = imAblauf.get(ab); if (l && !l.includes(id)) l.push(id); };
+   const zuBaustelle = (von, name, art) => { const b = txt(name) && bauId ? bauId(name) : null; if (b) links.push({ von, nach: `baustelle:${b}`, art }); };
+-  const zuMa = (von, maId, art, name) => { if (!txt(maId)) return; links.push({ von, nach: `mitarbeiter:${txt(maId)}`, art }); N.add(maId, name); };
++  const darf = nurSelbst(profil, selbst);   // M9 : par id ; bureau → toujours vrai (sortie inchangée)
++  const zuMa = (von, maId, art, name) => { if (!txt(maId) || !darf(maId)) return; links.push({ von, nach: `mitarbeiter:${txt(maId)}`, art }); N.add(maId, name); };
+   const artikelIds = new Set();
+   const unterMindest = [];
+ 
+@@ -122,7 +124,8 @@ export function lesenInnenMaterial(quellen = {}, { profil = null, heute = null,
+   for (const b of bew) {
+     const typ = txt(b.typ), id = `bewegung:${txt(b.id)}`;
+     if (b.einheitNr != null && txt(b.artikelId) && !b.storniert && EINHEIT_TEXT[typ]) einheitLetzte.set(`${txt(b.artikelId)}#${txt(b.einheitNr)}`, b);
+-    if (typ === "ausgabe") {
++    const fremd = !darf(b.empfaengerId);   // M9 : Ausgabe, Verlust, Schaden d'un collègue → rien pour un MA
++    if (typ === "ausgabe" && !fremd) {
+       const [z, zt] = ausgabeZustand(b);
+       objekte.push({ id, art: "ausgabe", titel: "Ausgabe", zustand: z, zustandText: zt, stand: txt(b.ts || b.createdAt) || NICHT_GELESEN,
+         werte: { menge: zahl(b.menge), einheitNr: b.einheitNr == null ? NICHT_GELESEN : b.einheitNr }, innen: null });
+@@ -131,7 +134,7 @@ export function lesenInnenMaterial(quellen = {}, { profil = null, heute = null,
+       zuMa(id, b.empfaengerId, "empfaenger", b.empfaenger);
+       if (z === "offen") { add("material_ablauf_ma_uebernahme", id); add("d1_ma_b3_material_uebergabe", id); }
+       if (z === "teilweise" || z === "abgelehnt" || z === "fehlgeschlagen") add("material_ablauf_uebergabe_nachsorge", id);
+-    } else if (typ === "verlust" || typ === "schaden") {
++    } else if ((typ === "verlust" || typ === "schaden") && !fremd) {
+       objekte.push({ id, art: typ, titel: typ === "verlust" ? "Verlust" : "Schaden", zustand: b.storniert ? "storniert" : typ === "verlust" ? "verloren" : "defekt",
+         zustandText: b.storniert ? "storniert" : typ === "verlust" ? "verloren" : "defekt", stand: txt(b.ts || b.createdAt) || NICHT_GELESEN,
+         werte: { menge: zahl(b.menge), einheitNr: b.einheitNr == null ? NICHT_GELESEN : b.einheitNr }, innen: null });
+@@ -142,6 +145,7 @@ export function lesenInnenMaterial(quellen = {}, { profil = null, heute = null,
+   }
+   for (const [k, b] of einheitLetzte) {
+     const id = `einheit:${k}`, typ = txt(b.typ);
++    if (typ === "ausgabe" && !darf(b.empfaengerId)) continue;   // M9 : une pièce chez un collègue
+     objekte.push({ id, art: "einheit", titel: `Inventar-Nr. ${txt(b.einheitNr)}`, zustand: typ, zustandText: EINHEIT_TEXT[typ] || typ,
+       stand: txt(b.ts || b.createdAt) || NICHT_GELESEN, werte: { einheitNr: b.einheitNr }, innen: null });
+     links.push({ von: id, nach: `artikel:${txt(b.artikelId)}`, art: "stueck_von" });
+@@ -149,7 +153,7 @@ export function lesenInnenMaterial(quellen = {}, { profil = null, heute = null,
+   }
+ 
+   for (const r of liste(U && U.rueckgaben)) {
+-    if (!istObj(r) || !txt(r.id)) continue;
++    if (!istObj(r) || !txt(r.id) || !darf(r.maId)) continue;   // M9
+     const id = `rueckgabe:${txt(r.id)}`, st = txt(r.status) || NICHT_GELESEN;
+     objekte.push({ id, art: "rueckgabe", titel: "Rückgabe", zustand: st, zustandText: RUECKGABE_TEXT[st] || st,
+       stand: txt(r.createdAt) || NICHT_GELESEN, werte: { menge: zahl(r.menge), zustand: txt(r.zustand) || NICHT_GELESEN }, innen: null });
+diff --git a/src/modules/planspiel1215/lesen/innen/qm.js b/src/modules/planspiel1215/lesen/innen/qm.js
+index 603cae5502..afcc27addc 100644
+--- a/src/modules/planspiel1215/lesen/innen/qm.js
++++ b/src/modules/planspiel1215/lesen/innen/qm.js
+@@ -21,6 +21,7 @@ import {
+   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, innenSchluessel,
+   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
+ } from "./_innen.js";
++import { nurSelbst } from "./_innen.js";   // C2-PATCH-NURSELBST (SICHT-MA M7) : un compte MA ne voit que ses Schulungen et Einweisungen
+ import { kwGrenzen, kwVon, inKw, ueberlapptKw } from "./kw.js";
+ 
+ export const DOMAENE = "qm";
+@@ -65,6 +66,7 @@ export function lesenInnenQm(quellen = {}, { profil = null, heute = null, rechte
+   const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
+   const objekte = [], links = [];
+   const ab = { kontrolle: [], schulung: [] };
++  const darf = nurSelbst(profil, selbst);   // M7 : par id ; bureau → toujours vrai (sortie inchangée)
+   const bau = (name) => { const id = txt(name) && bauId ? bauId(name) : null; return id ? `baustelle:${id}` : null; };
+ 
+   if (g) {
+@@ -91,7 +93,7 @@ export function lesenInnenQm(quellen = {}, { profil = null, heute = null, rechte
+         stand: NICHT_GELESEN, werte: { von: isoTag(a.von) || NICHT_GELESEN, bis: isoTag(a.bis) || NICHT_GELESEN }, innen: null });
+     }
+     for (const s of liste(SC)) {
+-      if (!txt(s.id)) continue;
++      if (!txt(s.id) || !darf(s.mitarbeiterId)) continue;   // M7
+       const ablauf = isoTag(s.ablaufAm), datum = isoTag(s.datum);
+       const faellig = !!ablauf && ablauf <= g.bis;
+       if (!faellig && !inKw(datum, g)) continue;
+@@ -102,7 +104,7 @@ export function lesenInnenQm(quellen = {}, { profil = null, heute = null, rechte
+       if (faellig) ab.schulung.push(id);
+     }
+     for (const e of liste(EW)) {
+-      if (!txt(e.id) || !(inKw(isoTag(e.datum), g) || e.erledigt !== true)) continue;
++      if (!txt(e.id) || !darf(e.maId) || !(inKw(isoTag(e.datum), g) || e.erledigt !== true)) continue;   // M7
+       const id = `einweisung:${txt(e.id)}`;
+       objekte.push({ id, art: "einweisung", titel: "Einweisung", zustand: e.erledigt === true ? "erledigt" : "fehlt", zustandText: e.erledigt === true ? "erledigt" : "fehlt",
+         stand: isoTag(e.datum) || NICHT_GELESEN, werte: {}, innen: null });
+diff --git a/src/modules/planspiel1215/lesen/innen/unterkunft.js b/src/modules/planspiel1215/lesen/innen/unterkunft.js
+index a0a5506e4f..4ad5e9959e 100644
+--- a/src/modules/planspiel1215/lesen/innen/unterkunft.js
++++ b/src/modules/planspiel1215/lesen/innen/unterkunft.js
+@@ -17,6 +17,7 @@ import {
+   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, innenSchluessel,
+   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
+ } from "./_innen.js";
++import { nurSelbst } from "./_innen.js";   // C2-PATCH-NURSELBST (SICHT-MA M3) : un compte MA ne voit que sa Belegung
+ import { kwGrenzen, kwVon, ueberlapptKw } from "./kw.js";
+ 
+ export const DOMAENE = "unterkunft";
+@@ -64,17 +65,18 @@ export function lesenInnenUnterkunft(quellen = {}, { profil = null, heute = null
+ 
+   const objekte = [], links = [];
+   const belegungIds = U && g ? [] : null;
++  const darf = nurSelbst(profil, selbst);   // M3 : par id ; bureau → toujours vrai (sortie inchangée)
+   for (const u of liste(U)) {
+     if (!txt(u.id)) continue;
+     const hid = `haus:${txt(u.id)}`;
+     const imKw = g ? liste(u.belegungen).filter((b) => istObj(b) && ueberlapptKw(isoTag(b.von), isoTag(b.bis) || null, g)) : [];
+     const plaetze = typeof u.plaetze === "number" && Number.isFinite(u.plaetze) && u.plaetze > 0 ? u.plaetze : NICHT_GELESEN;
+     objekte.push({ id: hid, art: "haus", titel: txt(u.name) || "Unterkunft", zustand: txt(u.status) || NICHT_GELESEN, zustandText: txt(u.status) || NICHT_GELESEN,
+-      stand: NICHT_GELESEN, werte: { plaetze, belegtInKw: g ? imKw.length : NICHT_GELESEN }, innen: null });
++      stand: NICHT_GELESEN, werte: darf.aktiv ? { plaetze } : { plaetze, belegtInKw: g ? imKw.length : NICHT_GELESEN }, innen: null });   // M3 : pas de compte d'équipe pour un MA
+     const bs = txt(u.baustelle);
+     if (bs) { const id = bauId ? bauId(bs) : null; if (id) links.push({ von: hid, nach: `baustelle:${id}`, art: "fuer_baustelle" }); }
+     for (const b of imKw) {
+-      if (!txt(b.id)) continue;
++      if (!txt(b.id) || !darf(b.maId)) continue;   // M3 : la sienne seulement
+       const bid = `belegung:${txt(b.id)}`, z = belegungZustand(b, g);
+       objekte.push({ id: bid, art: "belegung", titel: "Belegung", zustand: z, zustandText: ZUSTAND_TEXT[z],
+         stand: NICHT_GELESEN, werte: { von: isoTag(b.von) || NICHT_GELESEN, bis: isoTag(b.bis) || "offen", belegt: true }, innen: null });
+diff --git a/src/modules/planspiel1215/lesen/innen/verwaltung.js b/src/modules/planspiel1215/lesen/innen/verwaltung.js
+index 8e74612394..9f7c24e8c7 100644
+--- a/src/modules/planspiel1215/lesen/innen/verwaltung.js
++++ b/src/modules/planspiel1215/lesen/innen/verwaltung.js
+@@ -18,6 +18,7 @@ import {
+   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, innenSchluessel,
+   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
+ } from "./_innen.js";
++import { nurSelbst } from "./_innen.js";   // C2-PATCH-NURSELBST (SICHT-MA M4) : un compte MA ne voit que ses Nachweise
+ import { kwGrenzen, kwVon, inKw } from "./kw.js";
+ 
+ export const DOMAENE = "verwaltung";
+@@ -58,9 +59,10 @@ export function lesenInnenVerwaltung(quellen = {}, { profil = null, heute = null
+   const erlaubt = (t) => !!t && t.medizinisch !== true && !GESPERRT_TYP.test(txt(t.name));
+   const objekte = [], links = [];
+   const ab = { nachweis: [] };
++  const darf = nurSelbst(profil, selbst);   // M4 : par id ; bureau → toujours vrai (sortie inchangée)
+   if (g) {
+     for (const d of liste(V && V.dokumente)) {
+-      if (!istObj(d) || !txt(d.id) || d.geloescht) continue;
++      if (!istObj(d) || !txt(d.id) || d.geloescht || !darf(d.mitarbeiterId)) continue;   // M4 : les siens seulement
+       const t = typ.get(txt(d.typId));
+       if (!erlaubt(t)) continue;                                   // paie, santé, Personalakte ou type inconnu : ne sort pas
+       const ablauf = isoTag(d.ablaufAm), aus = isoTag(d.ausgestelltAm);
+@@ -74,7 +76,7 @@ export function lesenInnenVerwaltung(quellen = {}, { profil = null, heute = null
+       if (txt(d.mitarbeiterId)) { links.push({ von: id, nach: `mitarbeiter:${txt(d.mitarbeiterId)}`, art: "von" }); N.add(txt(d.mitarbeiterId), ""); }
+       if (faellig) ab.nachweis.push(id);
+     }
+-    for (const m of liste(MA)) {
++    for (const m of liste(darf.aktiv ? null : MA)) {   // M4 : Eintritt / Austritt, aucun objet pour un MA
+       if (!txt(m.id)) continue;
+       for (const [k, wort] of [["eintritt", "Neueinstellung"], ["austritt", "Austritt"]]) {
+         const d = isoTag(m[k]);
+diff --git a/src/modules/planspiel1215/lesen/innen/wochenplan.js b/src/modules/planspiel1215/lesen/innen/wochenplan.js
+index aa710781c3..4116aa4d69 100644
+--- a/src/modules/planspiel1215/lesen/innen/wochenplan.js
++++ b/src/modules/planspiel1215/lesen/innen/wochenplan.js
+@@ -48,6 +48,7 @@ export const lueckenText = (n) => `${n} ${n === 1 ? "Lücke" : "Lücken"}`;
+ const SPUR = Object.freeze({ F: "Früh", T: "Tag", S: "Spät", N: "Nacht" });
+ const storniert = (d) => /storn|abgesagt|entf/i.test(txt(d && d.status));
+ const norm = (n) => txt(n).normalize("NFC").toLowerCase().replace(/\s+/g, " ");
++import { nurSelbst } from "./_innen.js";   // C2-PATCH-NURSELBST (SICHT-MA M2)
+ 
+ export function lesenInnenWochenplan(quellen = {}, { profil = null, heute = null, rechte = null, namen = null, selbst = null } = {}) {
+   void namen;   // la règle des noms est namenRegel
+@@ -73,6 +74,7 @@ export function lesenInnenWochenplan(quellen = {}, { profil = null, heute = null
+   const ab = { luecken: [], storniert: [], besetzt: [] };
+   const gesperrt = new Set(liste(SP).filter((s) => g && inKw(isoTag(s.datum), g) && txt(s.maId)).map((s) => `${txt(s.maId)}|${isoTag(s.datum)}`));
+   let schichten = 0, luecken = 0, besetzteSchichten = 0;
++  const darf = nurSelbst(profil, selbst);   // C2-PATCH-NURSELBST (SICHT-MA M2) : par id ; bureau → toujours vrai (sortie inchangée)
+ 
+   liste(woche && woche.blocks).forEach((b, bi) => {
+     if (!istObj(b)) return;
+@@ -97,9 +99,10 @@ export function lesenInnenWochenplan(quellen = {}, { profil = null, heute = null
+       if (!st) { schichten++; if (luecke) { luecken++; kLuecken++; } else besetzteSchichten++; }
+       objekte.push({ id: sid, art: "schicht", titel: `${titel}${spur ? ` · ${spur}` : ""}`,
+         zustand: st ? "storniert" : luecke ? "luecke" : "besetzt", zustandText: st ? "storniert" : luecke ? "Lücke: niemand eingeteilt" : "besetzt",
+-        stand: NICHT_GELESEN, werte: { tag: datum, uhrzeit: txt(day.uhrzeit) || NICHT_GELESEN, personen: leute.length, gesperrt: SP ? ges : NICHT_GELESEN }, innen: "baustelle" });
++        stand: NICHT_GELESEN, werte: darf.aktiv ? { tag: datum, uhrzeit: txt(day.uhrzeit) || NICHT_GELESEN }   // M2 : un MA ne voit pas les comptes de l'équipe
++          : { tag: datum, uhrzeit: txt(day.uhrzeit) || NICHT_GELESEN, personen: leute.length, gesperrt: SP ? ges : NICHT_GELESEN }, innen: "baustelle" });
+       links.push({ von: sid, nach: kid, art: "im_kasten" });
+-      for (const l of leute) if (l.maId) {
++      for (const l of leute) if (l.maId && darf(l.maId)) {   // M2 : le lien eingeteilt* vers lui seul
+         links.push({ von: sid, nach: `mitarbeiter:${l.maId}`, art: gesperrt.has(`${l.maId}|${datum}`) ? "eingeteilt_gesperrt" : "eingeteilt" });
+         N.add(l.maId, l.name);
+       }
+@@ -111,7 +114,7 @@ export function lesenInnenWochenplan(quellen = {}, { profil = null, heute = null
+     if (bid) links.push({ von: kid, nach: `baustelle:${bid}`, art: "baustelle" });
+   });
+   for (const s of liste(SP)) {
+-    if (!g || !inKw(isoTag(s.datum), g) || !txt(s.maId)) continue;
++    if (!g || !inKw(isoTag(s.datum), g) || !txt(s.maId) || !darf(s.maId)) continue;   // M2 : ses Sperren seulement
+     const id = `sperre:${txt(s.maId)}-${isoTag(s.datum)}`;
+     objekte.push({ id, art: "sperre", titel: `Gesperrt am ${isoTag(s.datum).slice(8, 10)}.${isoTag(s.datum).slice(5, 7)}.`, zustand: "gesperrt", zustandText: "gesperrt", stand: NICHT_GELESEN, werte: { tag: isoTag(s.datum) }, innen: null });
+     links.push({ von: id, nach: `mitarbeiter:${txt(s.maId)}`, art: "gesperrt" });

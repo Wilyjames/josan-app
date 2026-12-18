@@ -1,0 +1,78 @@
+diff --git a/src/modules/planspiel1215/lesen/liste.js b/src/modules/planspiel1215/lesen/liste.js
+index d2e5f8feec..71068281a4 100644
+--- a/src/modules/planspiel1215/lesen/liste.js
++++ b/src/modules/planspiel1215/lesen/liste.js
+@@ -15,9 +15,10 @@
+ //   elle est passée (ce qui a été lu), courante ou future (le plan). Ce que la ville n'a pas pour cette KW → « nicht gelesen ».
+ //   Changer de KW ne relit RIEN : tout vient des lectures déjà faites.
+ //   quellen.mitarbeiter, quellen.selbst : pour namenRegel (bureau : les noms ; Mitarbeiter : « Du » ; sinon aucun nom)
++//   quellen.selbstId (C2-PATCH-NURSELBST) : l'id du compte MA ; hors bureau, seules ses Baustellen sortent, et aucun compteur de dossiers
+ //  Ce qui n'est pas fourni → la catégorie est « nicht gelesen », jamais 0.
+ // ============================================================
+-import { namenRegel } from "./innen/_innen.js";
++import { namenRegel, nurSelbst, BUERO } from "./innen/_innen.js";   // + C2-PATCH-NURSELBST (SICHT-MA-PLANSPIEL L1a, L1b)
+ 
+ import { NICHT_GELESEN } from "../liste/tor.js";
+ import { kwVon, kwGrenzen, inKw } from "./innen/kw.js";
+@@ -111,7 +112,24 @@ function ereignisKw(starts, fakt, lage) {
+ }
+ 
+ // --- Baustellen ------------------------------------------------------------------------------------------------------
+-function baustellenZeilen(b, lage, namen) {
++/** C2-PATCH-NURSELBST (L1b) : « cette personne de la ligne est-ce le compte MA ? ». Par id (quellen.selbstId contre maId|id de la
++ *  ligne) ; sans id des deux côtés, par le nom, SEULEMENT s'il n'a pas d'homonyme dans quellen.mitarbeiter. Hors MA : jamais.
++ *  null (aucun filtre) quand le profil n'est pas « mitarbeiter » ou qu'il n'a aucune identité (ni selbstId ni selbst) : l'hôte
++ *  doit la passer avant d'ouvrir la liste à un compte MA (contrat inchangé pour liste.test.js). */
++function selbstErkennen(q, p) {
++  const n = (s) => txt(s).normalize("NFC").toLowerCase().replace(/\s+/g, " ");
++  const sid = txt(q.selbstId), name = n(q.selbst), darf = nurSelbst(p, sid || null);
++  if (p !== "mitarbeiter" || (!sid && !name)) return null;
++  const homonym = liste(q.mitarbeiter).filter((m) => istObj(m) && n(m.name) === name).length > 1;
++  return (l) => {
++    if (p !== "mitarbeiter" || !istObj(l)) return false;
++    const id = txt(l.maId || l.id);
++    if (sid && id) return darf(id);
++    return !!name && !homonym && n(l.name) === name;
++  };
++}
++
++function baustellenZeilen(b, lage, namen, meine = null) {
+   if (!istObj(b) || !Array.isArray(b.wochen)) return null;
+   const montag = lage.montag;
+   const w = montag ? b.wochen.find((x) => istObj(x) && x.montag === montag) || null : null;
+@@ -119,6 +137,7 @@ function baustellenZeilen(b, lage, namen) {
+   const zeilen = [];
+   for (const x of liste(w.mit)) {
+     if (!istObj(x) || !txt(x.id)) continue;
++    if (meine && !(Array.isArray(x.leute) && x.leute.some(meine))) continue;   // L1b : hors bureau, ses Baustellen seulement
+     const z = istObj(x.zustand) ? x.zustand : null;
+     const leute = Array.isArray(x.leute) ? x.leute : null;
+     const wer = leute && namen ? leute.map((l) => namen(l && l.name)).filter(Boolean) : [];
+@@ -129,11 +148,11 @@ function baustellenZeilen(b, lage, namen) {
+       ...(wer.length ? { wer } : {}),
+     });
+   }
+-  if (istObj(w.ohneName) && Number.isInteger(w.ohneName.schichten) && w.ohneName.schichten > 0) {
++  if (!meine && istObj(w.ohneName) && Number.isInteger(w.ohneName.schichten) && w.ohneName.schichten > 0) {
+     zeilen.push({ id: "bau.ohne-name", ziel: "bau.ohne-name", art: "baustelle", titel: "Ohne Baustellenname", zustand: "offen", zeichen: "!",
+       wort: "Baustelle nicht eingetragen", text: `${mehr(w.ohneName.schichten, "Schicht", "Schichten")} ohne Baustelle` });
+   }
+-  for (const x of liste(w.ohne)) {
++  for (const x of liste(meine ? null : w.ohne)) {   // L1b : les chantiers sans Schicht ne sont pas les siens
+     if (!istObj(x) || !txt(x.id)) continue;
+     const wann = [x.zuletzt ? `zuletzt KW ${x.zuletzt}` : "", x.naechste ? `wieder KW ${x.naechste}` : ""].filter(Boolean).join(" · ");
+     zeilen.push({ id: x.id, ziel: x.id, art: "baustelle", titel: txt(x.name) || NICHT_GELESEN, zustand: "ohne", zeichen: "○",
+@@ -235,8 +254,11 @@ export function lesenListe(quellen = {}, { profil = null, heute = null } = {}) {
+     return k ? k[`mitarbeiter:${txt(n)}`] || null : null;
+   };
+   const lage = kwLage(q, heute);
+-  const b = baustellenZeilen(q.baustellen, lage, namen);
+-  const a = ablaufZeilen(q.ablaeufe, elemente, q.ablaufInnen, lage, dossiersJeAblauf(q.dossiers, heute));
++  // C2-PATCH-NURSELBST (L1a, L1b) : hors bureau, aucun compteur de dossiers (un Ablauf d'absence dirait le motif et l'équipe : « nicht
++  //  gelesen ») et, pour un compte Mitarbeiter, seulement SES Baustellen. Un profil du bureau : inchangé, à l'octet.
++  const buero = BUERO.includes(p);
++  const b = baustellenZeilen(q.baustellen, lage, namen, buero ? null : selbstErkennen(q, p));
++  const a = ablaufZeilen(q.ablaeufe, elemente, q.ablaufInnen, lage, buero ? dossiersJeAblauf(q.dossiers, heute) : null);
+   const s = signalZeilen(q.signale, elemente, q.namen, lage, q.ereignisStarts);
+   const teile = { baustelle: b ? b.zeilen : null, ablauf: a, signal: s };
+   const zeilen = ARTEN.flatMap((k) => teile[k] || []);

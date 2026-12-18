@@ -1,0 +1,69 @@
+// Vidage des sorties pour TOUT profil sauf « mitarbeiter » (bureau, null, inconnu), mondes piégés + mondes des bancs.
+import { it } from "vitest";
+import { writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import * as I from "../modules/planspiel1215/lesen/innen/antraege.js";
+import * as W from "../modules/planspiel1215/lesen/innen/wochenplan.js";
+import * as K from "../modules/planspiel1215/lesen/innen/kraftstoff.js";
+import * as F from "../modules/planspiel1215/lesen/innen/fahrgemeinschaft.js";
+import * as Q from "../modules/planspiel1215/lesen/innen/qm.js";
+import * as P from "../modules/planspiel1215/lesen/innen/fuhrpark.js";
+import * as U from "../modules/planspiel1215/lesen/innen/unterkunft.js";
+import * as V from "../modules/planspiel1215/lesen/innen/verwaltung.js";
+import * as M from "../modules/planspiel1215/lesen/innen/material.js";
+import * as B from "../modules/planspiel1215/lesen/innen/berichte.js";
+import { PROFIL_INNEN } from "../modules/planspiel1215/lesen/innen/profil/index.js";
+import { PROFILE } from "../modules/planspiel1215/lesen/innen/profil/kern.js";
+import { wocheKw51 } from "../modules/planspiel1215/lesen/innen/__tests__/_domaenen-hilfe.js";
+
+const LEUTE = [{ id: "m1", name: "Anna Selbst", austritt: "2026-12-17", eintritt: "2026-12-15" }, { id: "m2", name: "Bruno Fremd", austritt: "2026-12-17" }, { id: "m3", name: "Anna Selbst" }];
+const zeile = (ma, i) => ({ id: `x${i}`, ma, maId: ma, mitarbeiterId: ma, mitarbeiter: ma, personId: ma, fahrerId: ma, empfaengerId: ma, meldungMaId: ma,
+  zielMitarbeiterId: ma === "m1" ? "m2" : "m1", name: LEUTE.find((p) => p.id === ma).name, typ: i % 2 ? "tausch" : "krankmeldung", status: i % 2 ? "kollege" : "beantragt",
+  datum: "2026-12-15", tag: "2026-12-15", von: "2026-12-15", bis: "2026-12-16", createdAt: "2026-12-15T08:00:00Z", ts: "2026-12-15T08:00:00Z",
+  betrag: 12.5, baustelleId: "b1", baustelle: "Baustelle Eins", fahrzeugId: "f1", kennzeichen: "B-XY 1", teilnehmer: [ma], mitfahrer: [{ maId: ma, name: "x" }],
+  fahrer: { maId: ma, name: "y" }, plaetze: 3, schichtInfo: { datum: "2026-12-15", baustelle: "Baustelle Eins" }, beleg: { betrag: 3 }, besonderheit: false, erledigt: false,
+  anfrageId: `x${i}`, objektId: `antrag:x${i}`, code: "antrag_neu", regel: "x", fgId: `x${i}`, ablaufAm: "2026-12-18", einheitNr: i, artikelId: "art1", menge: 1 });
+const zeilen = () => ["m1", "m2", "m3"].map((m, i) => zeile(m, i + 1));
+function welt() {
+  const q = {}; for (const k of ["antraege", "weeks", "sperren", "signale", "fahrgemeinschaften", "vorschlaege", "probleme", "nichtkonformitaeten", "auditmappen", "schulungen", "einweisungen", "unfaelle", "fahrten"]) q[k] = zeilen();
+  q.mitarbeiter = LEUTE; q.baustellen = [{ id: "b1", name: "Baustelle Eins" }];
+  q.weeks = wocheKw51();
+  q.leitstand = { anfragen: zeilen(), rueckzahlungen: zeilen().map((z) => ({ ...z, status: "offen" })), tankbelegPapierkorb: zeilen(), belegverluste: [] };
+  q.fahrzeuge = [{ id: "f1", kennzeichen: "B-XY 1", status: "aktiv" }];
+  q.unterkuenfte = [{ id: "u1", name: "Haus", plaetze: 4, status: "aktiv", baustelle: "Baustelle Eins", belegungen: ["m1", "m2", "m3"].map((m, i) => ({ id: `bel${i + 1}`, maId: m, name: "n", von: "2026-12-14", bis: "2026-12-18" })) }];
+  q.verwaltung = { typen: [{ id: "t1", name: "Staplerschein", pflicht: true }], dokumente: ["m1", "m2", "m3"].map((m, i) => ({ id: `d${i + 1}`, mitarbeiterId: m, typId: "t1", status: "vorhanden", ablaufAm: "2026-12-18", ausgestelltAm: "2024-01-01" })) };
+  q.uebersicht = { fahrzeuge: zeilen().map((z) => ({ ...z, id: `f${z.id}`, tuevBis: "2026-12-20" })), zuordnungen: zeilen(), ereignisse: zeilen().map((z) => ({ ...z, typ: "panne" })), fahrzeugAnfragen: zeilen(), protokolle: zeilen(),
+    inventar: [{ id: "art1", name: "Helm", bestand: 5, mindest: 1 }], bewegungen: zeilen().flatMap((z) => [{ ...z, typ: "ausgabe" }, { ...z, id: `v${z.id}`, typ: "verlust" }]), rueckgaben: zeilen().map((z) => ({ ...z, status: "pruefung" })), nichtErhalten: zeilen(), verbrauch: [] };
+  q.tbStand = { personen: [{ profil_id: "m1", soll: 20, erfasst: 18, offen: ["2026-12-15"], letzter_tag: "2026-12-17" }, { profil_id: "m2", soll: 20, erfasst: 20, offen: [], letzter_tag: "2026-12-17" }] };
+  const kette = (id, modell, ma, nr, profil) => ({ kette: { id, kontext: { ma, folge: { modell, schritte: [{ nr: 1, profil }, { nr: 2, profil: "einsatzleiter" }] } } }, lage: [{ nr: 1, titel: modell.name, stand: "offen", aufgabe: { deadline: "2026-12-17" } }, { nr: 2, titel: "z", stand: "erledigt", aufgabe: { erledigtAm: "2026-12-15" } }] });
+  q.dossiers = { ketten: PROFILE.flatMap((p, i) => [kette(`k${i}a`, { id: "d1_app_krankmeldung", name: "Krankmeldung bestätigen" }, "m2", 1, p), kette(`k${i}b`, { id: "d4_antraege_tausch_beantragen", name: "Tausch" }, "m1", 1, p)]) };
+  q.schalter = {};
+  return q;
+}
+const LISTE_Q = (selbst) => ({ kw: "2026-12-14", selbst, selbstId: "m1", mitarbeiter: LEUTE,
+  baustellen: { standard: "2026-12-14", wochen: [{ montag: "2026-12-14", kw: "51", gelesen: true, mit: [
+    { id: "bau.nord", name: "BS Nord", schichten: 3, stunden: 24, leute: [{ name: "Anna Selbst" }], zustand: { art: "ok", zeichen: "✓", wort: "ok" } },
+    { id: "bau.sued", name: "BS Süd", schichten: 4, stunden: 32, leute: [{ name: "Bruno Fremd", maId: "m2" }], zustand: { art: "offen", zeichen: "!", wort: "2 offen" } }],
+    ohneName: { schichten: 2 }, ohne: [{ id: "bau.leer", name: "Leer", zuletzt: "49" }] }] },
+  ablaeufe: { eintraege: [{ art: "ablauf", id: "d1_app_krankmeldung", name: "Krankmeldung bestätigen", von: 2 }, { art: "ablauf", id: "d4_antraege_tausch_beantragen", name: "Tausch", von: 3 }] },
+  dossiers: welt().dossiers, signale: { eintraege: [] } });
+
+const LESER = [["antraege", I.lesenInnenAntraege, I.ANSICHTEN], ["wochenplan", W.lesenInnenWochenplan, W.ANSICHTEN], ["kraftstoff", K.lesenInnenKraftstoff, K.ANSICHTEN],
+  ["fahrgemeinschaft", F.lesenInnenFahrgemeinschaft, F.ANSICHTEN], ["qm", Q.lesenInnenQm, Q.ANSICHTEN], ["fuhrpark", P.lesenInnenFuhrpark, P.ANSICHTEN],
+  ["unterkunft", U.lesenInnenUnterkunft, U.ANSICHTEN], ["verwaltung", V.lesenInnenVerwaltung, V.ANSICHTEN], ["material", M.lesenInnenMaterial, M.ANSICHTEN], ["berichte", B.lesenInnenBerichte, B.ANSICHTEN]];
+const PROFILE_OHNE_MA = [...PROFILE.filter((p) => p !== "mitarbeiter"), null, "unbekannt"];
+
+it("vidage", () => {
+  const out = {};
+  for (const p of PROFILE_OHNE_MA) for (const selbst of [null, "m1", "m2"]) for (const heute of ["2026-12-16", "2026-12-20"]) {
+    for (const [n, fn, A] of LESER) {
+      out[`${n}|${p}|${selbst}|${heute}`] = JSON.stringify(fn(welt(), { profil: p, selbst, heute, rechte: [...A] }));
+      if (n === "material") { const q = welt(); q.uebersicht = q.uebersicht; out[`${n}-uebersicht|${p}|${selbst}|${heute}`] = JSON.stringify(fn({ ...q, uebersicht: { ...q.uebersicht } }, { profil: p, selbst, heute, rechte: [...A] })); }
+    }
+    for (const z of Object.keys(PROFIL_INNEN)) out[`profil:${z}|${p}|${selbst}|${heute}`] = JSON.stringify(PROFIL_INNEN[z](welt(), { profil: p, selbst, heute }));
+  }
+  const h = (s) => createHash("sha256").update(s).digest("hex");
+  const keys = Object.keys(out).sort();
+  writeFileSync(process.env.DUMP_OUT, keys.map((k) => `${h(out[k])}  ${k}`).join("\n") + "\n");
+  writeFileSync(process.env.DUMP_OUT + ".gesamt", h(keys.map((k) => `${k}\n${out[k]}`).join("\n")) + "\n");
+});

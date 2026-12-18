@@ -1,0 +1,94 @@
+diff --git a/src/modules/planspiel1215/lesen/innen/berichte.js b/src/modules/planspiel1215/lesen/innen/berichte.js
+index 23191e592b..dc0c3f43ae 100644
+--- a/src/modules/planspiel1215/lesen/innen/berichte.js
++++ b/src/modules/planspiel1215/lesen/innen/berichte.js
+@@ -17,6 +17,7 @@ import {
+   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, innenSchluessel,
+   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
+ } from "./_innen.js";
++import { nurSelbst } from "./_innen.js";   // C2-PATCH-NURSELBST (SICHT-MA-PLANSPIEL B1) : un compte MA ne lit que son Tagesbericht
+ import { kwGrenzen, kwVon, inKw } from "./kw.js";
+ 
+ export const DOMAENE = "berichte";
+@@ -45,7 +46,7 @@ const LN_TEXT = Object.freeze({ angefordert: "angefordert", eingereicht: "einger
+   in_korrektur: "in Korrektur", archiviert: "archiviert" });
+ const zahl = (v) => (typeof v === "number" && Number.isFinite(v) ? v : NICHT_GELESEN);
+ 
+-export function lesenInnenBerichte(quellen = {}, { profil = null, heute = null, rechte = null, namen = null } = {}) {
++export function lesenInnenBerichte(quellen = {}, { profil = null, heute = null, rechte = null, namen = null, selbst = null } = {}) {
+   void namen;   // aucun nom de personne ici
+   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
+   const tbRecht = rechte.includes("berichte"), lnRecht = rechte.includes("ln");
+@@ -65,8 +66,9 @@ export function lesenInnenBerichte(quellen = {}, { profil = null, heute = null,
+   const objekte = [], links = [];
+   const ab = { tbOffen: [], lnAngefordert: [], lnEingereicht: [], lnAbgelehnt: [] };
+   // Tagesberichte : le Stand de la KW, par compte (id seul)
++  const darf = nurSelbst(profil, selbst);   // B1 : `selbst` = son profil_id ; bureau → toujours vrai (sortie inchangée)
+   for (const p of liste(TB && TB.personen)) {
+-    if (!istObj(p) || !txt(p.profil_id) || !g) continue;
++    if (!istObj(p) || !txt(p.profil_id) || !g || !darf(p.profil_id)) continue;   // B1 : le sien seulement
+     const offenKw = liste(p.offen).map(isoTag).filter((d) => inKw(d, g)).length;
+     const id = `tagesbericht:${txt(p.profil_id)}`;
+     objekte.push({ id, art: "tagesbericht", titel: "Tagesbericht", zustand: offenKw ? "offen" : "vollstaendig",
+diff --git a/src/modules/planspiel1215/lesen/innen/profil/kern.js b/src/modules/planspiel1215/lesen/innen/profil/kern.js
+index 20e5754e22..5a1090fb48 100644
+--- a/src/modules/planspiel1215/lesen/innen/profil/kern.js
++++ b/src/modules/planspiel1215/lesen/innen/profil/kern.js
+@@ -31,7 +31,7 @@ import { katalog1217Angereichert } from "../../katalog1217.js";
+ import { dranLesen } from "../../ablaeufe.js";
+ import { lesenSignale, BUERO } from "../../signale.js";
+ import { kwGrenzen, kwVon, inKw } from "../kw.js";
+-import { linkVonSchirm } from "../_innen.js";
++import { linkVonSchirm, nurSelbst, ABWESENHEIT_ABLAUF } from "../_innen.js";   // + C2-PATCH-NURSELBST (SICHT-MA-PLANSPIEL P1)
+ import { SCHIRME as S_ANTR } from "../antraege.js";
+ import { SCHIRME as S_BAU } from "../baustelle.js";
+ import { SCHIRME as S_BER } from "../berichte.js";
+@@ -172,7 +172,7 @@ function erledigtInKw(ketten, p, g) {
+ }
+ 
+ /** L'intérieur brut (forme de travail) : { ziel, kw, betrachter, heute }. Voir lesenProfilInnen pour le contrat. */
+-export function profilInnenRoh(quellen = {}, { ziel = null, kw = null, betrachter = null, heute = null } = {}) {
++export function profilInnenRoh(quellen = {}, { ziel = null, kw = null, betrachter = null, heute = null, selbst = null } = {}) {
+   const p = txt(ziel);
+   if (!PROFILE.includes(p)) return { verweigert: true, grund: "unbekanntes Profil" };
+   if (!darfProfilInnen(betrachter, p)) return { verweigert: true, text: INNEN_TEXT.verweigert };
+@@ -186,16 +186,21 @@ export function profilInnenRoh(quellen = {}, { ziel = null, kw = null, betrachte
+   // dossiers réels de la KW
+   let laufend = NICHT_GELESEN, kommend = NICHT_GELESEN, erledigt = NICHT_GELESEN, arbeit = NICHT_GELESEN;
+   const d = q.dossiers;
++  // C2-PATCH-NURSELBST (SICHT-MA-PLANSPIEL P1) : un compte Mitarbeiter ne lit que SES dossiers (kontext.ma === selbst, par id ;
++  //  sans selbst : aucun) ; un Ablauf d'absence y dit « Abwesenheit », sans pas ni modèle (règle de zentrale.js). Bureau : inchangé.
++  const maSicht = txt(betrachter) === "mitarbeiter", darf = nurSelbst(betrachter, selbst);
++  const eigene = (ketten) => (maSicht ? liste(ketten).filter((e) => istObj(e && e.kette) && istObj(e.kette.kontext) && darf(e.kette.kontext.ma)) : ketten);
++  const abw = (e) => (maSicht && ABWESENHEIT_ABLAUF.test(`${txt(e.ablaufId)} ${txt(e.name)} ${txt(e.schritt)}`) ? { ...e, ablaufId: null, name: "Abwesenheit", schritt: null } : e);
+   if (!g) nichtGelesen.push({ id: "kw", text: INNEN_TEXT.keineKw });
+   else if (istObj(d) && !istFehler(d) && Array.isArray(d.ketten)) {
+     if (!h) nichtGelesen.push({ id: "heute", text: INNEN_TEXT.heute });
+     const teileAn = istObj(q.schalter) && q.schalter["netz:profil_teile_1206"] === true;
+-    const D = dranLesen(d.ketten, { heute: h, teileAn });
++    const D = dranLesen(eigene(d.ketten), { heute: h, teileAn });
+     const hk = h ? kwVon(h) : null;
+     const maske = (e) => (lohnProfil || (e.ablaufId && /lohn/i.test(e.ablaufId)) ? { ...e, schritt: e.schritt, lohn: true } : e);
+-    laufend = D.dran.filter((e) => e.profil === p && dossierInKw(e, g, hk)).map(maske);
+-    kommend = D.bald.filter((e) => e.profil === p && dossierInKw(e, g, hk)).map(maske);
+-    erledigt = erledigtInKw(d.ketten, p, g);
++    laufend = D.dran.filter((e) => e.profil === p && dossierInKw(e, g, hk)).map(maske).map(abw);
++    kommend = D.bald.filter((e) => e.profil === p && dossierInKw(e, g, hk)).map(maske).map(abw);
++    erledigt = erledigtInKw(eigene(d.ketten), p, g).map(abw);
+     arbeit = laufend.map((e) => ({ ketteId: e.ketteId, ablauf: e.name, schritt: e.schritt, frist: e.frist, fristLage: e.fristLage, lohn: !!e.lohn }));
+   } else nichtGelesen.push({ id: "dossiers", text: istFehler(d) ? `${INNEN_TEXT.dossiers} (${txt(d.fehler)})` : INNEN_TEXT.dossiers });
+ 
+@@ -260,11 +265,11 @@ export function rechteErlauben(rechte) {
+  *   · profil = le profil QUI REGARDE ; ziel = le profil regardé ; la KW se déduit de « heute » (le curseur KW fixe heute) ;
+  *     `kw` explicite reste accepté (banc, et une KW sans « heute »).
+  */
+-export function lesenProfilInnen(quellen = {}, { profil = null, ziel = null, heute = null, rechte = null, namen = false, kw = null } = {}) {
++export function lesenProfilInnen(quellen = {}, { profil = null, ziel = null, heute = null, rechte = null, namen = false, kw = null, selbst = null } = {}) {
+   void namen;   // un intérieur de profil ne porte aucun nom de personne
+   if (!rechteErlauben(rechte)) return { verweigert: true, text: INNEN_TEXT.verweigert };
+   const h = typeof heute === "string" && /^\d{4}-\d{2}-\d{2}/.test(heute) ? heute.slice(0, 10) : null;
+-  const r = profilInnenRoh(quellen, { ziel, betrachter: profil, heute: h, kw: kw || (h ? kwVon(h) : null) });
++  const r = profilInnenRoh(quellen, { ziel, betrachter: profil, heute: h, kw: kw || (h ? kwVon(h) : null), selbst });
+   if (r.verweigert) return r;
+   const links = r.gesten.map((g) => ({ art: "geste", titel: g.titel, gesteId: g.id, schirm: g.schirm, link: g.link, ablauf: g.ablauf }));
+   return {
