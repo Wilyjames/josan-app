@@ -10,7 +10,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { v2WochenplanAn, v2DossierAn } from "./schalter.js";
 import { dossier172 } from "./tranche172.js"; import { fallStart } from "./warum/adresse.js"; import { useWochenplanRueck } from "./warum/DossierWarum.jsx";   /* V2-MZ Lot C2 : lien ?v2fall= → la ligne du cas ouverte (concept:v2_warum_1218 ; AUS : null, comme hier) */
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx";
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { v2ZeitDazu } from "./zeit/V2ZeitBand.jsx";   /* C2-ECRAN-ZEIT (lot 25) : Bezugszeit, vier Daten, Prognose (concept:v2_ecran_zeit_1219 + concept:v2_zeit_genau_1219 ; AUS : l'élément tel quel) */
 import { V2Dossier } from "./V2Dossier.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtWochenplan } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
 function Inhalt() {
@@ -60,5 +60,5 @@ function Inhalt() {
 
 export function V2WochenplanBand() {
   if (!v2WochenplanAn()) return null;
-  return datenWahl({ fiktiv: () => <Inhalt />, echt: () => <EchtWochenplan /> }).daten;
+  return v2ZeitDazu(datenWahl({ fiktiv: () => <Inhalt />, echt: () => <EchtWochenplan /> }).daten);
 }
