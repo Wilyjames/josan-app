@@ -101,6 +101,15 @@ export function berlinZeit(ts) {
   return { datum: `${t.year}-${t.month}-${t.day}`, zeit: `${t.hour}:${t.minute}` };
 }
 
+/** Marge de relecture (C1, audit) : après une reconnexion, l'hôte relit le Verlauf depuis le dernier regard MOINS 2 min ;
+ *  les ids déjà montrés (`gesehen`) écartent les doublons. */
+export const MARGE_MINUTEN = 2;
+/** L'heure « von » à demander au Verlauf : dernier regard moins la marge (ISO), ou null (première fois : l'hôte lit le jour). */
+export function vonFuer(letzterBlick) {
+  const t = typeof letzterBlick === "string" && letzterBlick ? Date.parse(letzterBlick) : NaN;
+  return Number.isFinite(t) ? new Date(t - MARGE_MINUTEN * 60000).toISOString() : null;
+}
+
 /** Une entrée du Verlauf → sa ligne de fil, ou { aus: "paie" | "technik" | "glocke" | "demo" }. */
 export function filZeile(e, { name = () => "" } = {}) {
   if (!e || typeof e !== "object") return { aus: "technik" };
