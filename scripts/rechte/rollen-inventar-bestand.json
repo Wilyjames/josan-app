@@ -6,7 +6,7 @@
   "tor": 115,
   "admin_fest": 65,
   "empfaenger": 98,
-  "kein_recht": 55,
+  "kein_recht": 57,
   "standardliste": 33,
   "zuordnung": 36
  },
@@ -4643,6 +4643,30 @@
    "einordnung": "tor",
    "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
    "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. Recht hors des quatre règles de l'arbitrage : rangé au plus proche (liste de profils de bureau), à confirmer."
+  },
+  {
+   "sig": "src/modules/v2/ansicht/mz/modell.js#konstante#VOLLER_BLICK = [\"chefin\", \"master\", \"einsatzleiter\", \"teamleiter\", \"projektmanager\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/ansicht/mz/modell.js:33",
+   "rollen": [
+    "chefin",
+    "master",
+    "einsatzleiter",
+    "teamleiter",
+    "projektmanager"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Mein Zwilling (V2) : welche Gründe eines Verdikts der Block ZEIGT — Planung und Leitung alle, andere die ihres Fachs (+ Zahl der verborgenen). Reine Anzeige-Einengung : die echten Gründe sind vorher durch das Rechte-Tor gefiltert (v2/anschluss/sicht.js verdiktFuerLeser → texte(v.gruende, L)), die Kopie ist erfunden ; der Rollenname öffnet nichts, er verbirgt nur Erlaubtes"
+  },
+  {
+   "sig": "src/modules/v2/ansicht/mz/modell.js#verwendung#VOLLER_BLICK.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/ansicht/mz/modell.js:92",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "gruendeFuer : Verwendung von VOLLER_BLICK — Anzeige-Filter, kein Zugang (siehe Konstante)"
   }
  ],
  "nachtraege": [
@@ -4837,6 +4861,12 @@
    "basis": "reprise/pose-1217-k @ 84201a787f",
    "stellen": 81,
    "grund": "C24 · arbitrage de la coordination (18.12) : 81 stellen des lots 1214–1218 (planspiel1215, v2, signale1216, zwillingRegler, C25 leserRpc…) rangées avec la catégorie de rollen-inventar.mjs (tor 56, empfaenger 25) ; Anzeige-Tor im Client, Server-Recht maßgeblich ; tor 59 → 115, empfaenger 73 → 98 ; aucun code changé, rien d'élargi"
+  },
+  {
+   "am": "2026-12-18",
+   "basis": "reprise/pose-1217-l (cea0b203ea, pose m)",
+   "stellen": 2,
+   "grund": "V2-MZ (ordre COORD, pose m) : mz/modell.js VOLLER_BLICK + VOLLER_BLICK.includes(profil) — filtre d'affichage des raisons (Mein Zwilling), aucune donnée ouverte par le nom de rôle : le serveur et sicht.js ont déjà filtré ; kein_recht 55 → 57 ; aucun code changé, rien d'élargi"
   }
  ]
 }
