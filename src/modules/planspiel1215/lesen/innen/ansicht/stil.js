@@ -51,8 +51,8 @@ const vars = (t) => `--pi-grund:${t.grund};--pi-fl:${t.flaeche};--pi-hoch:${t.ho
 /** La feuille de la vue, confinée à .pi-innen. */
 export function innenCss(J = JETONS, N = JETONS_NACHT) {
   return `
-.pi-innen{${vars(J.hell)}color-scheme:light;font-family:var(--jf,${J.schrift});color:var(--pi-text);background:var(--pi-grund);
-  min-height:100%;padding:1rem;box-sizing:border-box;line-height:1.45;font-size:1rem}
+.pi-innen{${vars(J.hell)}color-scheme:light;font-family:var(--jf);color:var(--pi-text);background:var(--pi-grund);
+  min-height:100%;padding:1rem;box-sizing:border-box;line-height:1.45;font-size:var(--fs-xl,1.0625rem)}
 .pi-innen[data-thema=dunkel]{${vars(J.dunkel)}color-scheme:dark}
 @media (prefers-color-scheme:dark){.pi-innen:not([data-thema]){${vars(J.dunkel)}color-scheme:dark}}
 .pi-innen[data-nacht]{${vars(geerbt(N))}color-scheme:dark;background:transparent}
@@ -77,52 +77,52 @@ export function innenCss(J = JETONS, N = JETONS_NACHT) {
 .pi-innen .pi-krumel:hover{color:var(--pi-tinte)}
 .pi-innen .pi-krumel[aria-current]{color:var(--pi-tinte);font-weight:700;cursor:default}
 .pi-innen .pi-sep{color:var(--pi-leise);opacity:.6}
-.pi-innen .pi-kw{font-family:${J.mono};font-size:.875rem;color:var(--pi-akzent);border:1px solid var(--pi-ln2);border-radius:999rem;padding:.25rem .75rem;white-space:nowrap}
+.pi-innen .pi-kw{font-family:var(--jf-mono);font-size:var(--fs-lg,0.9375rem);color:var(--pi-akzent);border:1px solid var(--pi-ln2);border-radius:999rem;padding:.25rem .75rem;white-space:nowrap}
 .pi-innen .pi-kopf{background:linear-gradient(135deg,var(--pi-hoch),var(--pi-fl));border:1px solid var(--pi-ln);border-radius:${J.r3};padding:1.25rem 1.25rem 1rem;box-shadow:var(--pi-sch2)}
-.pi-innen .pi-kopf h1{margin:0;font-size:1.75rem;font-weight:800;letter-spacing:-.02em;color:var(--pi-tinte);display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
-.pi-innen .pi-stand{margin:.375rem 0 0;color:var(--pi-leise);font-size:.9375rem}
+.pi-innen .pi-kopf h1{margin:0;font-size:var(--fs-5xl,1.875rem);font-weight:800;letter-spacing:-.02em;color:var(--pi-tinte);display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+.pi-innen .pi-stand{margin:.375rem 0 0;color:var(--pi-leise);font-size:var(--fs-lg,0.9375rem)}
 .pi-innen .pi-zahlen{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.875rem}
 .pi-innen .pi-zahl{background:var(--pi-grund);border:1px solid var(--pi-ln);border-radius:${J.r};padding:.5rem .75rem;min-width:7rem}
-.pi-innen .pi-zahl b{display:block;font-size:1.375rem;color:var(--pi-tinte);font-variant-numeric:tabular-nums}
-.pi-innen .pi-zahl span{font-size:.8125rem;color:var(--pi-leise)}
+.pi-innen .pi-zahl b{display:block;font-size:var(--fs-3xl,1.375rem);color:var(--pi-tinte);font-variant-numeric:tabular-nums}
+.pi-innen .pi-zahl span{font-size:var(--fs-md,0.8125rem);color:var(--pi-leise)}
 .pi-innen details.pi-teil{background:var(--pi-fl);border:1px solid var(--pi-ln);border-radius:${J.r2};box-shadow:var(--pi-sch)}
 .pi-innen details.pi-teil>summary{min-height:2.75rem;padding:.625rem 1rem;cursor:pointer;list-style:none;display:flex;align-items:center;gap:.5rem;
   font-weight:700;color:var(--pi-tinte);border-radius:${J.r2}}
 .pi-innen details.pi-teil>summary::-webkit-details-marker{display:none}
-.pi-innen details.pi-teil>summary::before{content:"›";display:inline-block;transition:transform .15s;color:var(--pi-akzent);font-size:1.25rem;line-height:1}
+.pi-innen details.pi-teil>summary::before{content:"›";display:inline-block;transition:transform .15s;color:var(--pi-akzent);font-size:var(--fs-2xl,1.1875rem);line-height:1}
 .pi-innen details.pi-teil[open]>summary::before{transform:rotate(90deg)}
 .pi-innen .pi-anz{margin-left:auto;font-weight:600;color:var(--pi-leise);font-variant-numeric:tabular-nums}
 .pi-innen .pi-inhalt{padding:0 1rem 1rem}
 .pi-innen .pi-karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.75rem}
 .pi-innen .pi-karte{background:var(--pi-hoch);border:1px solid var(--pi-ln);border-left:.25rem solid var(--pi-z,var(--pi-ln2));border-radius:${J.r};padding:.75rem .875rem;display:flex;flex-direction:column;gap:.375rem;min-width:0}
-.pi-innen .pi-karte h3{margin:0;font-size:1rem;color:var(--pi-tinte);overflow-wrap:anywhere}
-.pi-innen .pi-art{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--pi-leise)}
-.pi-innen .pi-zustand{align-self:flex-start;font-size:.8125rem;font-weight:700;color:var(--pi-z,var(--pi-text));border:1px solid currentColor;border-radius:999rem;padding:.125rem .625rem}
-.pi-innen dl.pi-werte{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.125rem .75rem;font-size:.875rem}
+.pi-innen .pi-karte h3{margin:0;font-size:var(--fs-xl,1.0625rem);color:var(--pi-tinte);overflow-wrap:anywhere}
+.pi-innen .pi-art{font-size:var(--fs-sm,0.75rem);letter-spacing:.06em;text-transform:uppercase;color:var(--pi-leise)}
+.pi-innen .pi-zustand{align-self:flex-start;font-size:var(--fs-md,0.8125rem);font-weight:700;color:var(--pi-z,var(--pi-text));border:1px solid currentColor;border-radius:999rem;padding:.125rem .625rem}
+.pi-innen dl.pi-werte{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.125rem .75rem;font-size:var(--fs-lg,0.9375rem)}
 .pi-innen dl.pi-werte dt{color:var(--pi-leise)}
 .pi-innen dl.pi-werte dd{margin:0;color:var(--pi-text);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .pi-innen .pi-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .pi-innen .pi-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem;padding:.5rem .25rem;border-top:1px solid var(--pi-ln);min-height:2.75rem}
 .pi-innen .pi-zeile:first-child{border-top:0}
 .pi-innen .pi-zeile .pi-t{font-weight:600;color:var(--pi-tinte);flex:1 1 10rem;min-width:0;overflow-wrap:anywhere}
-.pi-innen .pi-zeile .pi-k{font-size:.875rem;color:var(--pi-leise)}
+.pi-innen .pi-zeile .pi-k{font-size:var(--fs-lg,0.9375rem);color:var(--pi-leise)}
 .pi-innen .pi-links{display:flex;flex-wrap:wrap;gap:.375rem;margin-top:.25rem}
 .pi-innen .pi-link{min-height:2.75rem;display:inline-flex;align-items:center;gap:.25rem;padding:0 .75rem;border-radius:999rem;border:1px solid var(--pi-ln2);
-  background:transparent;color:var(--pi-link);font:inherit;font-size:.875rem;cursor:pointer;text-decoration:none}
+  background:transparent;color:var(--pi-link);font:inherit;font-size:var(--fs-lg,0.9375rem);cursor:pointer;text-decoration:none}
 .pi-innen .pi-link:hover{border-color:var(--pi-link)}
 .pi-innen .pi-schritte{list-style:none;margin:.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.375rem}
-.pi-innen .pi-schritt{font-size:.8125rem;border:1px solid var(--pi-ln);border-radius:${J.r};padding:.25rem .5rem;color:var(--pi-leise)}
+.pi-innen .pi-schritt{font-size:var(--fs-md,0.8125rem);border:1px solid var(--pi-ln);border-radius:${J.r};padding:.25rem .5rem;color:var(--pi-leise)}
 .pi-innen .pi-schritt[data-offen]{border-color:var(--pi-warn);color:var(--pi-tinte)}
 .pi-innen .pi-schritt b{color:var(--pi-warn)}
-.pi-innen .pi-leer{color:var(--pi-leise);font-size:.875rem;margin:0}
-.pi-innen .pi-nicht{color:var(--pi-leise);font-size:.8125rem;margin:0;padding:.25rem .25rem 0;opacity:.85}
+.pi-innen .pi-leer{color:var(--pi-leise);font-size:var(--fs-lg,0.9375rem);margin:0}
+.pi-innen .pi-nicht{color:var(--pi-leise);font-size:var(--fs-md,0.8125rem);margin:0;padding:.25rem .25rem 0;opacity:.85}
 .pi-innen .pi-verweigert{background:var(--pi-fl);border:1px dashed var(--pi-ln2);border-radius:${J.r2};padding:1.5rem;color:var(--pi-leise);text-align:center}
 .pi-innen :is(details.pi-teil,.pi-kopf){scroll-margin-top:4.5rem}
 .pi-innen .pi-aktionen{display:inline-flex;gap:.375rem;align-items:center}
 .pi-innen .pi-auswahl{margin:0;padding:.625rem 1rem;border-radius:${J.r2};border:1px solid var(--pi-akzent);color:var(--pi-tinte);background:var(--pi-fl);font-weight:600}
 .pi-innen .pi-treffer{outline:.125rem solid var(--pi-akzent);outline-offset:.125rem}
 .pi-innen .pi-treffer-block{border-left:.25rem solid var(--pi-akzent);padding-left:.5rem;margin-bottom:.5rem}
-@media (max-width:30rem){.pi-innen{padding:.5rem}.pi-innen .pi-kopf{padding:1rem}.pi-innen .pi-kopf h1{font-size:1.375rem}.pi-innen .pi-krumel{max-width:8rem}}
+@media (max-width:30rem){.pi-innen{padding:.5rem}.pi-innen .pi-kopf{padding:1rem}.pi-innen .pi-kopf h1{font-size:var(--fs-3xl,1.375rem)}.pi-innen .pi-krumel{max-width:8rem}}
 @media (prefers-reduced-motion:reduce){.pi-innen *{transition:none!important}}
 `;
 }
