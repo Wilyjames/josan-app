@@ -27,6 +27,7 @@ Seuls les conflits ont été résolus, toujours par union (imports sur la même 
 | 17 | PLANSPIEL-2 D1+E3 | e454bb7716 | registre seul (après e8b, comme demandé) |
 | 18 | V2-MZ lot C | 48b34b50f5 | sicht.js LAUF_LESER : + heuteDatiert.js (union) ; V2LageKopf.jsx : import `wiederDa` ajouté à la ligne 1 HEAD (ArbeitsstandMarke, tafelDazu gardés) |
 | 19 | besoins-c2 (QUELLEN) | af7f886ac3 | signalPlan-1216.test.js : version de la branche besoins (c'est le dédoublonnage ; diff vs HEAD : ⑨ sans filtre BESOINS, B3 avec son pas d1_app_dossier#2, C2_SCHALTER sans pilot/vergleich, ⑩→⑫) ; 54/54. da6937693e essayée d'abord et annulée (pas la tête finale) |
+| 20 | P H6 p-liste, nouvelle tête (liste suit la KW + mode couche) | 4c6e7dec13 | aucun (par-dessus 9efa53a6ff, ordre COORD 22:57) ; le correctif design.klassen de P suivra sur cette branche |
 
 « registre seul » = fichenIndex.json / schalterManifest.json régénérés par leurs générateurs.
 
