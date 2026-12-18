@@ -46,12 +46,13 @@ export function mitfahrtPruefen({ fahrzeug = null, fahrer = null, mitfahrer = []
   else if (bord.length) gruende.push(`${bord.length} Mitfahrende bleiben an Bord: ${freiePlaetze} Plätze frei`);
   // le trajet : sans trajet possible, aucune place n'est utilisable (7.8)
   let fahrtOk = null;
+  const puffer = ganz(pufferMin) ? pufferMin : 0;   // C2-RELECTURE : la même marge pour le contrôle et pour le texte
   if (!istObjekt(fahrt) || !Number.isInteger(fahrt.abfahrt) || !Number.isInteger(fahrt.ankunft) || !Number.isInteger(fahrt.dienstBeginn)) {
     gruende.push("Keine mögliche Fahrt: freie Plätze bleiben unbrauchbar"); fahrtOk = false;
   } else if (fahrt.ankunft < fahrt.abfahrt) {
     gruende.push("Fahrt unstimmig: Ankunft vor Abfahrt"); fahrtOk = false;
-  } else if (fahrt.ankunft + (ganz(pufferMin) ? pufferMin : 0) > fahrt.dienstBeginn) {
-    gruende.push(`Ankunft ${stundenText(fahrt.ankunft + pufferMin - fahrt.dienstBeginn)} nach Dienstbeginn: Plätze unbrauchbar`); fahrtOk = false;
+  } else if (fahrt.ankunft + puffer > fahrt.dienstBeginn) {
+    gruende.push(`Ankunft ${stundenText(fahrt.ankunft + puffer - fahrt.dienstBeginn)} nach Dienstbeginn: Plätze unbrauchbar`); fahrtOk = false;
   } else if (Number.isInteger(fahrt.dienstEnde) && Number.isInteger(fahrt.rueckkehr) && fahrt.rueckkehr < fahrt.dienstEnde) {
     gruende.push("Rückfahrt vor Dienstende geplant: Rückweg nicht gesichert"); fahrtOk = false;
   } else if (!Number.isInteger(fahrt.rueckkehr)) { gruende.push("Rückfahrt nicht gelesen"); fahrtOk = null; }

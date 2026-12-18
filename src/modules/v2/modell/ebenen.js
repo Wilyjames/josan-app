@@ -62,9 +62,11 @@ export function ebenePruefen(art, obj) {
   if (!e) return { art, titel: "", zustand: "unbekannt", nichtGelesen: [], offen: [], hinweise: ["Ebene unbekannt"], objekt: null };
   const o = obj && typeof obj === "object" ? obj : {};
   const objekt = {};
-  for (const [k, v] of Object.entries(o)) if (!(VERBOTEN[art] || []).includes(k)) objekt[k] = v;
+  // C2-RELECTURE : une Personne ne garde QUE ses champs connus (liste blanche) — un motif sous un autre nom ne sort jamais
+  const erlaubt = art === "person" ? new Set([...e.identitaet, ...e.fakten, "name", "anzeige"]) : null;
+  for (const [k, v] of Object.entries(o)) if (!(VERBOTEN[art] || []).includes(k) && (!erlaubt || erlaubt.has(k))) objekt[k] = v;
   const hinweise = [];
-  if (art === "person" && (o.abwesend || da(o.abwesenheitGrund) || da(o.grund))) { objekt.abwesend = true; hinweise.push("abwesend"); }
+  if (art === "person" && (o.abwesend || da(o.abwesenheitGrund) || da(o.grund) || da(o.abwesenheit))) { objekt.abwesend = true; hinweise.push("abwesend"); }
   const nichtGelesen = e.identitaet.filter((f) => !da(o[f]));
   const offen = e.fakten.filter((f) => !da(o[f]));
   if (art === "projekt" && Array.isArray(o.losKandidaten) && o.losKandidaten.length > 1) {
