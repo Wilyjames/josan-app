@@ -312,6 +312,9 @@ describe("pureté, paie, AUS", () => {
     "src/modules/einsatzsteuerung/components/WochePruefen.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Machbarkeit au-dessus du résultat
     "src/modules/tagesbericht/components/TeamCockpit.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Tagesberichte (cockpitDaten().gesamt)
     "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Kraftstoff (Anfragen déjà lues)
+    // C2-CHAT-EREIGNIS (F16) : zwilling:chat_ereignis_1219 — un fait chat_problem par Baustelle, jamais le texte ni un nom ; AUS : rien lu,
+    // rien rendu (banc chat-ereignis-1219). Hôte oublié par l'intégration c2, relevé par C2-RECETTE-AN (19.12).
+    "src/hooks/useC2Quellen.js": ["kanal/chatEreignis.js"],
   };
   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
     const treffer = [];
