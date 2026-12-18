@@ -3,6 +3,8 @@
 **Clé** : `read_from["concept:v2_krise_finition_1218"] = "an"` — AUS par défaut (absente). Lue côté écran seulement par
 `src/modules/v2/ansicht/zwilling/kriseFinition.js` (`kriseFinitionAn`). Aucune migration, aucune lecture serveur.
 
+**Profil** : wer die V2-Krise sieht — keine neue Sichtbarkeit; Beträge nur für die Geld-Profile (`src/modules/v2/anschluss/sicht.js`, `src/modules/v2/ansicht/zwilling/kriseFinition.js`).
+
 **Audit** : `docs/plan-1217/audit/AUDIT-09-10.md` (lot P-B). Règle des montants : `fix:v2_geld_sicht_1218` (concept 16.5) — profils
 Geld = `GELD_PROFILE` de `anschluss/sicht.js` (chefin, statistiker, projektmanager), lus pour le profil courant.
 
