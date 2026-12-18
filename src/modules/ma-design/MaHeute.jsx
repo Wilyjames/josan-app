@@ -492,7 +492,7 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
       onUnterschrift={zuZeigen} onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null} fgText={fgText} anr={ms && ms.einsatz ? ms.einsatz.anr : ""} />
     : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}
       fristHeute={fristHeuteZahl({ aufgaben: liste, fuerDich: null, gelesen, jetzt: zeit })} />;
-  const held = stand ? <>{heldKern}{stand}</> : heldKern;
+  const held = v2TerrainHeld(stand ? <>{heldKern}{stand}</> : heldKern, { q, name, meId, zeit, onPlan, nurLesen });   // V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 — AN : « Was sich für dich geändert hat » sous l'en-tête ; AUS : `held` lui-même
   const aushaenge = aushaengeListe ? <AushaengeKarte offen={aushaengeListe} onLesen={onAushaenge} /> : null;
   // Für dich / Vor deiner Schicht ne compte qu'une fois TOUT lu : les sources de la liste (gelesen) et la liste des
   // Aushänge, qui retire la ligne « Unterweisung » (null tant qu'elle n'est pas lue).
@@ -539,4 +539,4 @@ import GespraechTerminHeuteKarte from "../abwesenheit/components/GespraechTermin
 // HOTFIX 5 (13.12.2026) : « Dein Stand » (ma:zwilling_einfach_1213), import STATIQUE ; AUS = null.
 import { DeinStandKette, maEinfachAn } from "../maHeute/components/DeinStand.jsx";
 // K2 (05.12.2026) : Mein digitaler Zwilling app MA (zwilling:mein_zwilling_ma_1205), import STATIQUE — aucun chunk neuf ; AUS = null.
-import MeinZwillingPlatz from "../maHeute/components/MeinZwillingPlatz.jsx";
+import MeinZwillingPlatz from "../maHeute/components/MeinZwillingPlatz.jsx"; import { v2TerrainHeld } from "../v2/ansicht/terrain/V2TerrainMa.jsx";   // V2-TERRAIN (18.12) : import STATIQUE, aucun chunk neuf ; AUS : rien rendu, rien lu
