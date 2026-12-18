@@ -14,7 +14,10 @@ import { VerdiktChip } from "../Teile.jsx";
 
 const ZUSTAND = { geprueft: ["✓", "geprüft"], offen: ["⏳", "offen"], unbekannt: ["?", "unbekannt"], noch_nicht: ["—", "noch nicht"] };
 const TAG_ISO = { normal: "2026-12-14", tausch: "2026-12-14", sonntag: "2026-12-13", quelle: "2026-12-14" };
+const LISTE = { listStyle: "none", paddingLeft: 0, margin: 0 };
 const sitzung = () => { try { return typeof window !== "undefined" ? window.sessionStorage : null; } catch { return null; } };
+
+const reserveText = (z) => Object.entries(z.reserve).map(([f, n]) => `${f}: ${n}`).join(" · ") || tt("nicht gemessen");
 
 function Zustand({ z }) {
   const [ic, wort] = ZUSTAND[z] || ZUSTAND.unbekannt;
@@ -49,6 +52,7 @@ export function V2Warum({ d, szenario = "normal", mitY = false, start = null, da
   if (!v2WarumAn()) return null;
   const v = d.verdikte[wahl];
   const kette = warumKette(d, wahl, { darf, nachweis });
+  const spaeter = kette.filter((k) => k.zustand === "noch_nicht");
   const bed = bedingungen(d, wahl, { darf });
   const abh = person ? haengtAb(d, person, { szenario, mitY, darf }) : null;
   const link = linkBauen({ tag: TAG_ISO[szenario] || TAG_ISO.normal, baustelle: wahl, schicht: v ? v.id : "", szenario, mitY });
@@ -72,8 +76,15 @@ export function V2Warum({ d, szenario = "normal", mitY = false, start = null, da
         {d.bedarf.map((b) => <button key={b.id} type="button" aria-pressed={wahl === b.id} data-warum-baustelle={b.id} onClick={() => setWahl(b.id)}>{tt("Baustelle")} {b.id}</button>)}
       </div>
       <p className="v2e-reihe"><VerdiktChip v={v} vor={`${wahl} · `} /><span className="v2e-id" title={v ? v.id : ""}>{v ? v.kurz : ""}</span><span className="v2e-leise">{d.tag}</span></p>
-      <ol className="v2e-stapel" data-warum-kette="">
-        {kette.map((k) => <li key={k.schritt} data-schritt={k.schritt} data-zustand={k.zustand}><div className="v2e-reihe"><Zustand z={k.zustand} /><b>{tt(k.titel)}</b></div><p className="v2e-leise">{tt(k.text)}</p></li>)}
+      <ol className="v2e-stapel" data-warum-kette="" style={LISTE}>
+        {kette.filter((k) => k.zustand !== "noch_nicht").map((k) => <li key={k.schritt} data-schritt={k.schritt} data-zustand={k.zustand}><div className="v2e-reihe"><Zustand z={k.zustand} /><b>{tt(k.titel)}</b></div><p className="v2e-leise">{tt(k.text)}</p></li>)}
+        {spaeter.length ? (
+          <li data-schritt="danach" data-zustand="noch_nicht">
+            <div className="v2e-reihe"><Zustand z="noch_nicht" /><b>{tt("Danach")}</b></div>
+            <p className="v2e-reihe">{spaeter.map((k) => <span key={k.schritt} className="v2e-chip" data-schritt={k.schritt}>{tt(k.titel)}</span>)}</p>
+            <p className="v2e-leise">{tt(spaeter[0].text)}</p>
+          </li>
+        ) : null}
       </ol>
       <div className="v2e-raster">
         <Liste titel="Geprüft" z="geprueft" eintraege={bed.geprueft} onGehZu={onGehZu} />
@@ -94,14 +105,24 @@ export function V2Warum({ d, szenario = "normal", mitY = false, start = null, da
         ) : <p className="v2e-leise" data-nicht-freigegeben="">{tt(NICHT_FREIGEGEBEN)}</p>}
       </div>
       <details data-nachweis=""><summary>{tt("Machbarkeitsnachweis (für die Disposition)")}</summary>
-        <div className="v2e-scroll"><table data-tabelle="nachweis">
+        <div className="v2e-vgl-tabelle" data-ansicht="tabelle"><div className="v2e-scroll"><table data-tabelle="nachweis">
           <thead><tr><th scope="col">{tt("Baustelle")}</th><th scope="col">{tt("Stand")}</th><th scope="col">{tt("Mit wem")}</th><th scope="col">{tt("Reserve")}</th><th scope="col">{tt("Erste Frist mit Risiko")}</th></tr></thead>
           <tbody>{nachweis.zeilen.map((z) => (
             <tr key={z.baustelle}><td>{z.baustelle}</td><td><VerdiktChip v={{ zustand: z.zustand }} /><div className="v2e-leise">{tt(z.gewissheit)}</div></td>
-              <td>{z.mitWem.join(" · ") || tt("niemand")}</td><td>{Object.entries(z.reserve).map(([f, n]) => `${f}: ${n}`).join(" · ") || tt("nicht gemessen")}</td>
+              <td>{z.mitWem.join(" · ") || tt("niemand")}</td><td>{reserveText(z)}</td>
               <td>{z.ersteRisikoFrist || "—"}{z.konflikt ? <div className="v2e-leise">{tt(z.konflikt.alternative)}</div> : null}</td></tr>
           ))}</tbody>
-        </table></div>
+        </table></div></div>
+        <div className="v2e-vgl-karten" data-ansicht="karten">
+          {nachweis.zeilen.map((z) => (
+            <div key={z.baustelle} className="v2e-block" data-nachweis-karte={z.baustelle}>
+              <div className="v2e-reihe"><VerdiktChip v={{ zustand: z.zustand }} vor={`${z.baustelle} · `} /></div>
+              <p className="v2e-leise">{tt(z.gewissheit)}</p>
+              {[["Mit wem", z.mitWem.join(" · ") || tt("niemand")], ["Reserve", reserveText(z)], ["Erste Frist mit Risiko", z.ersteRisikoFrist || "—"]].map(([t, w]) => <div key={t} className="v2e-vgl-zeile"><span className="v2e-leise">{tt(t)}</span><span>{w}</span></div>)}
+              {z.konflikt ? <p className="v2e-leise">{tt(z.konflikt.alternative)}</p> : null}
+            </div>
+          ))}
+        </div>
         <p className="v2e-leise">{tt(nachweis.zusammenfassung)}</p>
       </details>
       <div className="v2e-reihe">
