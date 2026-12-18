@@ -10,15 +10,16 @@
 //  Données : datenWahl (concept:v2_echte_daten_1217) — copie de référence 17.2 ou `v2Lage` réel APRÈS le filtre des droits
 //  (lageTor.js). Lecture seule : rien n'est écrit, envoyé ni affecté. Aucun nom, aucune ville, aucun montant de paie.
 // ============================================================
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";
 import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
 import { useLeser } from "../../anschluss/leserHook.js";
 import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";
+import { appStandZeiten } from "../../anschluss/appStand.js";
 import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "../lage/kopie.js";
-import { tafelBild } from "./tafelWelt.js";
+import { tafelBild, lageGelesenAm } from "./tafelWelt.js";
 import { v2Wahrheit06An } from "../../modell/wahrheit06Schalter.js";
 import { V2T_CSS } from "./stil.js";
 
@@ -86,12 +87,21 @@ export function V2Tafel() {
   const stand = useAppStand();
   const an = v2EchteDatenAn();
   const leser = useLeser();
-  const quelle = useMemo(() => datenWahl({
+  // C2-RELECTURE-ECRANS : l'horloge avance (une minute) et l'heure de lecture vient du relais — une valeur lue il y a
+  // plus de 60 Min. devient « veraltet » et ne porte plus de décision (6.2). Copie : instant fixe, aucune minuterie.
+  const [uhr, setUhr] = useState(() => Math.floor(Date.now() / 60000));
+  useEffect(() => {
+    if (!an) return undefined;
+    const t = setInterval(() => setUhr(Math.floor(Date.now() / 60000)), 60000);
+    return () => clearInterval(t);
+  }, [an]);
+  const basis = useMemo(() => datenWahl({
     an: () => an,
     fiktiv: () => ({ verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND, quellen: {} }),
     echt: () => { const l = v2LageFuerLeser(stand, { heute: heuteIso(), leser });
-      return { verdikte: l.verdikte, kopie: false, jetzt: Math.floor(Date.now() / 60000), stand: l.kopf ? l.kopf.datum : null, quellen: l.quellen || {} }; },
+      return { verdikte: l.verdikte, kopie: false, stand: l.kopf ? l.kopf.datum : null, quellen: l.quellen || {}, gelesenAm: lageGelesenAm(appStandZeiten()) }; },
   }).daten, [an, stand, leser]);
+  const quelle = useMemo(() => (basis && !basis.kopie ? { ...basis, jetzt: uhr } : basis), [basis, uhr]);
   const luecke = v2Wahrheit06An();
   const bild = useMemo(() => tafelBild(quelle, { luecke }), [quelle, luecke]);
   return <TafelAnsicht bild={bild} />;

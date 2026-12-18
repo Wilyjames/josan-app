@@ -3,7 +3,7 @@
 **Profil** : kein Bildschirm — reiner Motor, von keinem Profil direkt sichtbar (nur über die V2-Bildschirme, die ihn rufen). Namen der Mitarbeiter: jedes Büroprofil (Regel des Chefs vom 18.12) ; mit eingeschränkten Rechten nur die freigegebenen Baustellen.
 
 **Clé** : `read_from["concept:v2_equipe_1219"]` = "an" (AUS par défaut), client seulement.
-Rückweg : clé absente ou ≠ "an" → `teamPruefen` (`src/modules/v2/personal/equipe.js`) et `aenderungBeziffern` / `annahmenAB` (`src/modules/v2/szenario/equipe.js`) rendent `null` ; aucun écran n'importe ces fichiers, l'app est identique à l'octet. Aucune donnée, aucun stockage, aucune migration.
+**Rückweg** : clé absente ou ≠ "an" → `teamPruefen` (`src/modules/v2/personal/equipe.js`) et `aenderungBeziffern` / `annahmenAB` (`src/modules/v2/szenario/equipe.js`) rendent `null` ; aucun écran n'importe ces fichiers, l'app est identique à l'octet. Aucune donnée, aucun stockage, aucune migration.
 
 **Empfehlung: an** (ordre du Chef du 18.12, 21:20 : tout est eingestellt, la COORDINATION 1 l'allume après la pose).
 

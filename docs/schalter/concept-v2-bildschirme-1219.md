@@ -3,7 +3,7 @@
 **Profil** : kein Bildschirm — reiner Motor (`src/modules/v2/bildschirme/bildschirme.js`); was später daraus gezeigt wird, läuft über den Rechtefilter der V2 (`src/modules/v2/anschluss/sicht.js`). Geschäftsführung und Disposition: Abläufe je Dossier, Prognose gegen Ist, Inventarvergleich; jedes Büroprofil: seine drei Listen in „Mein digitaler Zwilling“; Mitarbeiter: nichts.
 
 **Clé** : `read_from["concept:v2_bildschirme_1219"]` = "an" (AUS par défaut), client seulement. Lue par `src/modules/v2/bildschirme/schalter.js` (`v2BildschirmeAn`). **Empfehlung: an** (après la pose, par la COORDINATION 1 : sans appelant, l'allumer ne change rien à l'écran ; elle autorise les futurs appelants listés en BESOIN COMPTE 1 du rapport).
-Rückweg : clé absente ou ≠ "an" → personne n'appelle le moteur ; aucun fichier de `src` ne l'importe (banc `src/modules/v2/bildschirme/__tests__/bildschirme-1219.test.js`, « AUS = l'app identique à l'octet »). Aucune donnée, aucun stockage, aucune migration.
+**Rückweg** : clé absente ou ≠ "an" → personne n'appelle le moteur ; aucun fichier de `src` ne l'importe (banc `src/modules/v2/bildschirme/__tests__/bildschirme-1219.test.js`, « AUS = l'app identique à l'octet »). Aucune donnée, aucun stockage, aucune migration.
 
 **Ce que fait la clé** (lot C2-AUDIT-02-03, rapport `docs/plan-1217/audit/AUDIT-02-03.md`) :
 - **concept 2.1 · Entscheidungen & Abläufe** (`ablaeufeNachDossier`) : étapes ouvertes regroupées par dossier ; processus, étapes et décisions comptés séparément ; « verspätet » seulement avec une échéance.

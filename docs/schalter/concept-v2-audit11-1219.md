@@ -5,7 +5,7 @@
 **Empfehlung: an** (nach der Pose durch die COORDINATION 1).
 
 **Clé** : `read_from["concept:v2_audit11_1219"]` = "an" (AUS par défaut), client seulement.
-Rückweg : clé absente ou ≠ "an" → les 5 entrées de `src/modules/v2/szenario/arbeit11Tor.js` rendent `null` ; aucun
+**Rückweg** : clé absente ou ≠ "an" → les 5 entrées de `src/modules/v2/szenario/arbeit11Tor.js` rendent `null` ; aucun
 fichier de l'app n'importe ce module (banc `arbeit11.test.js`), l'app est identique à l'octet. `profile.js` n'est pas
 modifié. Aucune donnée écrite, aucun stockage, aucune migration, aucune permission créée (`rechteZusaetzlich` = []).
 

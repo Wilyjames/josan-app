@@ -34,7 +34,9 @@ Sous la Lage V2 (Leitstand) : `V2LageKopf.jsx`, ligne du retour complétée par 
 Aucun signal créé (écran de lecture) : aucune entrée à ajouter dans `signale1216/signalPlan.js`.
 
 ## Rückweg
-Une des deux clés absente ou ≠ "an" → `tafelDazu(el)` rend l'élément de l'hôte lui-même, l'écran n'est pas chargé : app identique à l'octet.
+
+**Rückweg** : Une des deux clés absente ou ≠ "an" → `tafelDazu(el)` rend l'élément de l'hôte lui-même, l'écran n'est pas chargé : app identique à l'octet.
+En base : rien n'est écrit, aucune migration ni table — après l'arrêt de la clé, rien ne reste et rien n'est à défaire.
 
 **Banc** : `src/modules/v2/ansicht/tafel/__tests__/tafel-1219.test.jsx` (concept 6.4, concept 6.2 ; clé AUS = hôte identique ; gardes).
 Aucune migration.

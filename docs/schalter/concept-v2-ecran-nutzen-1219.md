@@ -9,6 +9,7 @@
 
 **Rückweg** : clé absente, illisible ou ≠ "an", ou profil autre que chefin/master → `nutzenDazu(el)` rend `el` LUI-MÊME (V2Pilot identique) ; aucun calcul,
 aucune lecture. App identique à l'octet (banc `src/modules/v2/ansicht/nutzen/__tests__/ecran-nutzen-1219.test.jsx`).
+En base : rien n'est écrit, aucune migration ni table — après l'arrêt de la clé, rien ne reste et rien n'est à défaire.
 
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucun montant de paie n'est lu ni montré ; Lohn reste Stufe 1, Projekte reste manuel (moteur `autonomie/niveau4.js`).
 

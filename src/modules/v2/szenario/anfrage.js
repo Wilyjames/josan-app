@@ -145,6 +145,8 @@ export function optionenUndPaare(optionen = [], paareBis = STANDARD.paareBis) {
     paare.push({ id: `${x.id} + ${y.id}`,
       plusRessourcen: [...liste(x.plusRessourcen), ...liste(y.plusRessourcen)], plusFahrzeuge: [...liste(x.plusFahrzeuge), ...liste(y.plusFahrzeuge)],
       ohneRessourcen: [...liste(x.ohneRessourcen), ...liste(y.ohneRessourcen)], ohneFahrzeuge: [...liste(x.ohneFahrzeuge), ...liste(y.ohneFahrzeuge)],
+      // C2-RELECTURE : les engagements ajoutés / retirés (gesamt.js `variante`) de chaque option restent dans la paire
+      plusEngagements: [...liste(x.plusEngagements), ...liste(y.plusEngagements)], ohneEngagements: [...liste(x.ohneEngagements), ...liste(y.ohneEngagements)],
       ...(x.aendern || y.aendern ? { aendern: (w) => { if (x.aendern) x.aendern(w); if (y.aendern) y.aendern(w); } } : {}),
       kosten: betrag == null ? null : { betrag, quelle: [x.kosten.quelle, y.kosten.quelle].filter(Boolean).join(" + ") || null } });
   }

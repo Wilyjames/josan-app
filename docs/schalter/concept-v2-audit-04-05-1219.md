@@ -6,6 +6,7 @@
 **Profil** : wie die Hosts — Lage (Geschäftsführung, Administrator), Wochenplan (Profile mit der Ansicht „plan“), Dossier, Vergleich und Krise (Zwilling-Steuerung), Planspiel-Stadt. Kein eigenes Recht, keine Namen, keine Beträge.
 
 **Rückweg** : clé absente ou ≠ "an" → `ArbeitsstandMarke` rend `null` ; `tauschVerlauf` et `belegStand` ne sont importés par aucun fichier de l'app → app identique à l'octet (banc `src/modules/v2/ansicht/__tests__/audit-04-05-1219.test.jsx`). `Teile.jsx` n'est pas touché.
+En base : rien n'est écrit, aucune migration ni table — après l'arrêt de la clé, rien ne reste et rien n'est à défaire.
 
 ## Ce que la clé ouvre
 - **Concept 5.5 · `ansicht/arbeitsstand.js` + `ansicht/ArbeitsstandMarke.jsx`** : chaque écran V2 affiche en permanence son état de travail, avec les trois mots du contrat `zeit/vertraege.js` ARBEITSSTAENDE : « Arbeitsstand: Real festgestellt » · « Arbeitsstand: Annahme auf Kopie » · « Arbeitsstand: Entscheidung zur Anwendung ». Monté à côté de `<KopieBand />` dans V2Dossier, V2Vergleich, V2Krise, V2LageKopf, V2WochenplanBand, lage/V2LageVoll, stadt/V2StadtSchicht (lignes existantes complétées, aucune ligne ajoutée).
