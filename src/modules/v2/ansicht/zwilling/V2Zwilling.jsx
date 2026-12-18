@@ -31,7 +31,7 @@ import { Krise1640OhneGeld } from "./kriseFinition.jsx";
 import { V2ErgebnisTor } from "../ergebnis/ergebnisHost.jsx";
 import { v2ErgebnisAn, ERGEBNIS_ANKER } from "../ergebnis/schalter.js";
 import { zielBild, HEBEL_WAHL, OBERGRENZEN } from "./zielUebung.js";
-import { V2Z_CSS } from "./stil.js";
+import { V2Z_CSS } from "./stil.js"; import { useZielEcht, zielBand } from "./zielEcht.jsx";
 import { tagText, steuerungWahl, zielVergleich, fragenListe, ergebnisLink, OFFEN_SATZ, neueBaustelleBild, MODI, unternehmenBild, seitBesuch, besuchSchluessel, karteListe,
   UEBUNG_SATZ, ERFUNDEN_SATZ, NICHT_GEMESSEN, fragenMitAudit, plaeneNebeneinander } from "./modell.js";
 
@@ -47,13 +47,13 @@ function UebungBand() {
 
 // ---------------------------------------------------------------- Gleiches Ziel, vier Blickwinkel
 function ZielVier() {
-  const z = useMemo(() => zielVergleich(), []);
+  const z = useZielEcht(useMemo(() => zielVergleich(), []));   // QUELLEN P-F (concept:v2_ziel_echt_1218 ; AUS : l'exercice, le même objet)
   return (
     <div className="v2e-karte v2e-neu" data-anker="v2.steuerung.ziel">
       <NeuMarke />
       <h3>{tt("Gleiches Ziel, vier Blickwinkel")}</h3>
       <p className="v2e-leise">{tt(z.ziel)}</p>
-      <UebungBand />
+      {zielBand(z, <UebungBand />)}
       <div className="v2z-vier">
         {z.spalten.map((s) => (
           <div key={s.id} className="v2z-feld" data-spalte={s.id}>
