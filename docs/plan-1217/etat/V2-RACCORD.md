@@ -7,9 +7,15 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
 - 18.12 ~14:55 : lecture REPRISE-PROMPT (00, §1, §2bis), concept ch. 04 et 16, CONTRAT, ADAPTATION §3, COUVERTURE ;
   lecteurs existants (personal/lesen, ressourcen/lesen, dossier/lesen, ziel/lesen), écrans (tranche172.js, kriseWelt.js).
 
+- LOT 1 (§16.7) PRÊT @ 918983f5fe : src/modules/v2/anschluss/ (quellen.js registre de 15 sources, lesen.js `anschlussLesen`
+  → eingabe (Personal) + welt (gesamt/Krise/Vergleich) + katalog + stand par source + basis.versionen ; datenFehlen.js
+  `mitDatenstand` → « zu bestätigen · Daten fehlen: … » ; schalter.js concept:v2_echte_daten_1217 AUS, `datenWahl` ;
+  fingerabdruck.js). Fiche docs/schalter/concept-v2-echte-daten-1217.md ; fichenIndex régénéré par script.
+  Tests : anschluss-lesen-1217.test.js 18/18 UTC, 18/18 Berlin ; v2/__tests__/keine-paie 124/124 UTC.
+  Build factice : rc 0, 139 assets, 0 hôte.
+
 ## PRÉSENT
-- LOT 1 (§16.7) : module unique src/modules/v2/anschluss/ (quellen.js, lesen.js, schalter.js), tests.
+- LOT 2 (§16.8) : anschluss/neuberechnen.js.
 
 ## FUTUR
-- LOT 2 (§16.8) : anschluss/neuberechnen.js (recalcul par source/version, invalidation d'accord via T-A vorAnwendung), tests.
 - LOT 3 (§4.4) : scripts/v2-registre-livraison.mjs → docs/v2-1216/REGISTRE-LIVRAISON.md.
