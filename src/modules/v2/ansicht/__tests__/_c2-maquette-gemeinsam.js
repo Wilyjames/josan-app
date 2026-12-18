@@ -63,6 +63,7 @@ export async function pruefen(page, wurzel, { breite }) {
     if (document.documentElement.scrollWidth > window.innerWidth) e.push(`défilement en largeur : ${document.documentElement.scrollWidth} > ${window.innerWidth}`);
     const text = z.innerText;
     const h = text.match(/\b\d+(?:,\d+)?\s?h\b/g); if (h) e.push(`unité « h » : ${h.join(", ")}`);
+    const iso = text.match(/\b\d{4}-\d\d-\d\d\b/g); if (iso) e.push(`date AAAA-MM-JJ à l'écran (maquette : TT.MM.JJJJ) : ${iso.slice(0, 3).join(", ")}`);
     if (/(^|[^\d,.])0(?:,0+)?\s?€/.test(text)) e.push("0 € affiché au lieu de « nicht gemessen »");
     for (const b of z.querySelectorAll("button,summary,[role=button]")) {
       if (!sichtbar(b)) continue;
@@ -110,7 +111,8 @@ export function quellePruefen(dateien) {
     const q = lies(d).split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
     if (/<select\b/.test(q)) e.push(`${d} : <select>`);
     for (const m of q.match(/\b\d*\.?\d+px\b/g) || []) if (m !== "1px") e.push(`${d} : ${m}`);
-    if (/["'`]\s*\d+\s?h\b|\$\{[^}]+\}\s?h\b/.test(q)) e.push(`${d} : unité « h »`);
+    // un identifiant interne (`key: "24h"`) n'est pas affiché : seul un texte visible compte
+    if (/(?<!key:\s*)["'`]\s*\d+\s?h\b|\$\{[^}]+\}\s?h\b/.test(q)) e.push(`${d} : unité « h »`);
   }
   return e;
 }

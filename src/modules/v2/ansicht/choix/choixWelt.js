@@ -18,6 +18,12 @@ import { kriseWelt, OPTIONEN } from "../kriseWelt.js";
 export { VORRANG, VORRANG_STANDARD };
 
 /** Lecture : le moteur écrit « Es fehlen Fahrzeuge nicht gelesen » ; l'écran dit « Es fehlen Fahrzeuge ». */
+/** C2-MAQUETTE (lot 29) : pour l'AFFICHAGE seulement (le modèle et son banc gardent le texte du moteur) — dates en
+ *  « TT.MM.JJJJ » comme partout à l'écran, domaines en mots allemands. */
+const DOMAENE_WORT = { personal: "Personal", fahrzeug: "Fahrzeug", betten: "Unterkunft", material: "Material", buero: "Büro" };
+export const anzeige = (t) => String(t)
+  .replace(/\b(\d{4})-(\d\d)-(\d\d)\b/g, "$3.$2.$1")
+  .replace(/(geprüft: )([a-z, ]+)/, (_m, v, l) => v + l.split(", ").map((x) => DOMAENE_WORT[x] || x).join(", "));
 export const lesbar = (t) => String(t).replace(/(Es fehlen|nicht gelesen:) ([^.;]+?) nicht gelesen/g, "$1 $2");
 
 /** ① 7.5 — la demande du ch. 09 ; `fuhrparkGelesen: false` retire le Fuhrpark de la copie (source manquante). */

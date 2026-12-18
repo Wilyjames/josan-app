@@ -11,7 +11,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { v2ChoixAn } from "./schalter.js";
-import { gewissheitTafel, abwaegungTafel, VORRANG, VORRANG_STANDARD } from "./choixWelt.js";
+import { gewissheitTafel, abwaegungTafel, VORRANG, VORRANG_STANDARD, anzeige } from "./choixWelt.js";
 import { STUFE_TEXT } from "../../szenario/anfrage.js";
 
 const STUFEN = [3, 2, 1];
@@ -30,21 +30,21 @@ export function Gewissheit() {
         <button type="button" aria-pressed={fuhrpark} data-fuhrpark="gelesen" onClick={() => setFuhrpark(true)}>{tt("Fuhrpark gelesen")}</button>
         <button type="button" aria-pressed={!fuhrpark} data-fuhrpark="fehlt" onClick={() => setFuhrpark(false)}>{tt("Fuhrpark nicht gelesen")}</button>
       </div>
-      <ol className="v2e-stapel" aria-label={tt("Stufen der Gewissheit")} style={{ gap: ".25rem", listStyle: "none", padding: 0 }}>
+      <ol className="v2e-stapel" aria-label={tt("Stufen der Gewissheit")} style={{ gap: ".25rem", listStyle: "none", padding: "0rem" }}>
         {STUFEN.map((s) => (
           <li key={s} data-stufe-zeile={s} aria-current={s === g.stufe ? "step" : undefined}>
             {s === g.stufe ? <b>{`${tt("Stufe")} ${s} · ${tt(STUFE_TEXT[s])}`}</b> : <span className="v2e-leise">{`${tt("Stufe")} ${s} · ${tt(STUFE_TEXT[s])}`}</span>}
           </li>
         ))}
       </ol>
-      <p className="v2e-satz" data-gewissheit-text="">{tt(g.text)}</p>
+      <p className="v2e-satz" data-gewissheit-text="">{tt(anzeige(g.text))}</p>
       {t.bester ? <p className="v2e-leise" data-bester="">{tt("Beste geprüfte Variante")}: <b>{tt(t.bester.name)}</b> · {tt(t.bester.abdeckung)}</p> : null}
       <p className="v2e-leise">{tt("Für die nächste Stufe")}:</p>
       {g.fuerNaechsteStufe.length
-        ? <ul className="v2e-leise" data-naechste="">{g.fuerNaechsteStufe.map((x) => <li key={x}>{tt(x)}</li>)}</ul>
+        ? <ul className="v2e-leise" data-naechste="">{g.fuerNaechsteStufe.map((x) => <li key={x}>{tt(anzeige(x))}</li>)}</ul>
         : <p className="v2e-leise" data-naechste="">{tt("Nichts: die höchste Stufe ist erreicht.")}</p>}
       <p className="v2e-leise" data-optimal={g.optimal ? "ja" : "nein"}>{tt(g.optimalText)}</p>
-      <p className="v2e-leise" data-geltung="">{tt(t.geltung)}</p>
+      <p className="v2e-leise" data-geltung="">{tt(anzeige(t.geltung))}</p>
     </div>
   );
 }
@@ -63,7 +63,7 @@ export function Abwaegung() {
           <button key={k} type="button" aria-pressed={t.vorrang === k} data-vorrang-knopf={k} onClick={() => setVorrang(k)}>{tt(text)}</button>
         ))}
       </div>
-      <ol className="v2e-stapel" aria-label={tt("Reihenfolge der Varianten")} style={{ gap: ".5rem" }}>
+      <ol className="v2e-stapel" aria-label={tt("Reihenfolge der Varianten")} style={{ gap: ".5rem", listStyle: "none", padding: "0rem" }}>{/* C2-MAQUETTE : le rang est dans le titre (« 1. Sparsam ») — pas de double numéro */}
         {t.zeilen.map((z) => (
           <li key={z.key} data-variante={z.key}>
             <b>{`${z.platz}. ${tt(z.titel)}`}</b>
