@@ -191,8 +191,11 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   Remarques TERRAIN intégrées : Verbrauch vise « Auto » (plus `following::` → Bus) ; MELDUNG + « inzwischen geändert / bitte neu öffnen ».
   16.6 classé par DOSSIER : (a)(b) couverts, (c) vorAnwendung vrai écart → lot G7 proposé à COORD.
 
+- 18.12 23:00 : AUDIT-16(a) PRÊT. Banc zwei-tabs-schirme-trocken 10/10 UTC + Berlin ; build 143 assets, 0 hôte.
+  Instrument corrigé : material-gleicher-artikel passe VERT (B voit « inzwischen geändert »). Rouge « même maison » donné à TERRAIN.
+
 ## PRÉSENT
-- AUDIT-16(a) : banc à sec ×2 TZ, commit/push, rouge « même maison » → TERRAIN, PRÊT à COORD (+ ce qu'il faut pour le staging).
+- AUDIT-16(a) PRÊT envoyé ; en attente d'ordre. Staging non lancé (4 variables manquantes, voir PRÊT).
 
 ## FUTUR
 - Si COORD le veut : accélérer le moteur (personal/motor konflikt/score/passt, ziel/loeser) pour la Lage gross < 2 s.
