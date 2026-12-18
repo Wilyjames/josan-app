@@ -24,5 +24,7 @@ Base : origin/reprise/pose-1217-k @ d6d256a42d.
 
 - 19:00 UTC : fiche + ligne « Profil » (6fd3508b20) ; pose k @84201a787f (EN PROD) mergée → b3f5adb9ef (fichenIndex régénéré). Après merge : lot7-fortschritt-chromium 4/4, registre-recette 8/8, chiffres-einsatz 20/20, bancs warum verts, UTC + Berlin. Série r6 : UTC 302 fichiers finie (seuls rouges : ces 3, corrigés depuis par la k) ; Berlin en cours.
 
+- 19:20 UTC : série r6 finie — UTC 302 (rouges lot7-fortschritt, registre-recette, chiffres-einsatz : tous verts après merge k) ; Berlin 302 (code mergé k) : 0 rouge (2 skips individuels hérités, fichiers verts). Build après merge : voir PRÊT. → LOT C PRÊT.
+
 ## Rouges hérités connus (pose k)
 - COORD (18.12 17:28) : sur pose k @ d6d256a42d garde-lecteurs, pglite tagesbericht (201400) et zeit.test corrigés ; chiffres-einsatz et garde paie hotfix-wochenplan chez B.
