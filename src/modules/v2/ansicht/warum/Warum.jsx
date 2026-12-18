@@ -17,7 +17,7 @@ export const WARUM_CSS = `
 .v2w-kopf b{color:var(--tinte)}
 .v2w-ast{margin:0;padding:0 0 0 .875rem;list-style:none;display:flex;flex-direction:column;gap:.25rem;border-left:1px solid color-mix(in oklab,var(--akzent) 50%,var(--linie-weich))}
 .v2w-knoten{display:flex;flex-wrap:wrap;align-items:center;gap:.375rem .5rem;width:100%;min-height:2.75rem;padding:.375rem .625rem;border:1px solid var(--linie-weich);border-radius:.75rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);text-align:left;cursor:pointer}
-.v2w-knoten:focus-visible,.v2w-knopf:focus-visible{outline:.125rem solid var(--fokus,var(--akzent-tx));outline-offset:.125rem}
+.v2w-knoten:focus-visible,.v2w-knopf:focus-visible,.v2w-knopf[data-warum-start]:focus{outline:.125rem solid var(--fokus,var(--akzent-tx));outline-offset:.125rem}
 .v2w-knoten[aria-expanded=true]{border-color:var(--akzent)}
 .v2w-zu{display:inline-flex;align-items:center;gap:.25rem;padding:.0625rem .5rem;border:1px solid;border-radius:62.5rem;font-size:var(--fs-xs);font-weight:700;white-space:nowrap}
 .v2w-zu svg{width:.875rem;height:.875rem;flex:none}
@@ -30,7 +30,7 @@ export const WARUM_CSS = `
 .v2w-folge span{padding:.0625rem .5rem;border:1px dashed var(--linie);border-radius:62.5rem}
 .v2w-knopf{display:inline-flex;align-items:center;gap:.375rem;min-height:2.25rem;padding:0 .875rem;border:1px solid var(--linie);border-radius:62.5rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);font-weight:650;cursor:pointer}
 .v2w-knopf[data-haupt]{border-color:var(--akzent-tx);color:var(--akzent-tx)}
-.v2w-link{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--fs-xs);color:var(--tx-muted);overflow-wrap:anywhere}
+.v2w-link{font-size:var(--fs-xs);color:var(--tx-muted);overflow-wrap:anywhere}
 `;
 
 const IKON = {
@@ -84,7 +84,7 @@ export function Warum({ v }) {
             {baum.folge.map((f) => <span key={f.titel} title={tt(f.zustand)}>{tt(f.titel)} · {tt(f.zustand)}</span>)}
           </div>
           {baum.uebrig.length ? <ul className="v2e-leise">{baum.uebrig.map((g) => <li key={g}>{tt(g)}</li>)}</ul> : null}
-          <p className="v2w-link" data-fall-link="">{tt("Link zu diesem Fall")}: {link}</p>
+          <p className="v2w-link" data-fall-link={link}>{tt("Link zu diesem Fall")}: {tt("Baustelle")} {baum.kopf.baustelle}{baum.kopf.schicht ? ` · ${baum.kopf.schicht}` : ""}</p>
           <div className="v2e-reihe">
             <button type="button" className="v2w-knopf" data-geste="v2-warum-link" onClick={kopieren}>{tt(kopiert ? "Link kopiert" : "Link kopieren")}</button>
             <button type="button" className="v2w-knopf" data-haupt="" data-geste="v2-warum-zurueck" onClick={zu}>{tt("Zurück zum Verdikt")}</button>
