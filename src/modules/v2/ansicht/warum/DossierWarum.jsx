@@ -127,7 +127,7 @@ export function useWochenplanRueck({ auf, setAuf, dossier, setDossier }) {
   if (!warumAn()) return null;
   const zu = () => {
     setDossier(false);
-    const r = zurueckholen();
+    let r = zurueckholen(); while (r && !String(r.anker).startsWith("wochenplan:")) r = zurueckholen();   // Lot C·F : ce qui a été ouvert DANS le dossier (un « Warum? » arrivé par le lien) se ferme avec lui
     if (!r) return;
     if (r.auswahl) setAuf(r.auswahl);
     setTimeout(() => anwenden(r), 0);

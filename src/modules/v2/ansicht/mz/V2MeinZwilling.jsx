@@ -15,7 +15,7 @@ import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "../Teile.jsx";
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";
-import { useV2Verdikte } from "../../anschluss/EchtAnsicht.jsx"; import ModulKnopf from "./ModulKnopf.jsx"; import { fallZielId } from "../warum/adresse.js";   // pose l : la porte unique filtrée (sicht.js), jamais echt.js en direct ; Lot C·B (concept:v2_warum_1218, AUS : rien)
+import { useV2Verdikte } from "../../anschluss/EchtAnsicht.jsx"; import ModulKnopf from "./ModulKnopf.jsx"; import { fallZielId } from "../warum/adresse.js"; import { warumAn } from "../warum/schalter.js";   // pose l : la porte unique filtrée (sicht.js), jamais echt.js en direct ; Lot C·B (concept:v2_warum_1218, AUS : rien)
 import { tagVon } from "../../kern/index.js";
 import { meineProfile } from "../../../../lib/fixProfileSicht1216.js";
 import { mzModell, kopieVerdikte, KOPIE_JETZT } from "./modell.js";
@@ -110,7 +110,7 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
   const d = typeof daten === "function" ? (() => { try { return daten(); } catch { return null; } })() : daten;
   const heute = (d && typeof d.heute === "string" && d.heute) || heuteIso();
   const meine = profile || (() => { const p = meineProfile(ich || undefined); return p.length ? p : ich && ich.drole ? [ich.drole] : []; })();
-  const gw = useV2Verdikte(kopieVerdikte, { heute, runde, voll: true }); const wahl = useMemo(() => {
+  const gw = useV2Verdikte(kopieVerdikte, { heute, runde, voll: true, heuteWoche: warumAn() }); const wahl = useMemo(() => {
     void runde;
     if (echtAn && !stand) return { daten: [], echt: true, grund: null, gelesen: false };
     const w = gw;   // le choix copie / réel et le filtre de droits faits par la porte (même datenWahl qu'avant)
