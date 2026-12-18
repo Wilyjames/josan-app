@@ -1,3 +1,24 @@
+# LOT D-2 (18.12.2026, ~18:45 UTC) — Digitaler Zwilling 4 modes, Szenarien, Steuerung
+
+Branche : reprise/p-lotd-1218, depuis origin/reprise/pose-1217-k (ff5f0ed15b). Dernier push : edb31fab22.
+
+## PASSÉ
+- Découpe envoyée à COORD (D2-1 Steuerung 4 choix + gleiches Ziel ; D2-2 Szenarien entrée unique ; D2-3 4 modes ; D2-4 lecture pure du Stopp).
+- Codé : src/modules/v2/ansicht/zwilling/ (schalter, modell PUR, stil, V2Zwilling.jsx) ; 3 clés AUS concept:v2_ecran_steuerung/szenarien/modi_1218 ;
+  hôtes = lignes existantes (ReglerSeite 524, TagesberichteTeam 573, aucune ligne ajoutée) ; pupitre/lesenPur.js (lecture pure du Stopp pour TERRAIN) ;
+  3 fiches docs/schalter + fichenIndex régénéré. Aucune migration. Données : moteurs V2 sur le monde d'exercice kriseWelt (« erfunden »), sans source « nicht gemessen ».
+- Bancs : zwilling-d2-1218 21/21 UTC+Berlin ; lesen-pur-1218 4/4 UTC+Berlin ; Chromium 390/1280 clair/sombre 4/4 (0 requête, 0 erreur, pas de défilement en largeur, focus visible).
+- Build factice : 142 assets (≤ 400, base sw-assets), 0 hôte.
+- Rouge ANTÉRIEUR vu : chiffres-einsatz-1215 « fichiers épinglés » (11 fichiers Lohn de la pose k dans le diff : vernetzung_lohn, juges V2) — pas à moi, non touché.
+
+## PRÉSENT
+- Série voisine (259 fichiers) en UTC en arrière-plan, puis Berlin.
+
+## FUTUR
+- Rouges de la série → corriger ; PRÊT à COORD. Brancher Büro / Ziel suchen / Strategie quand leurs entrées existent (aujourd'hui l'écran dit « noch nicht angeschlossen »).
+
+---
+
 # État P (fenêtre P, pupitre Planspiel 1217) — 17.12.2026, 14:55 UTC
 
 Branche : reprise/p1-pupitre-1217, depuis reprise/pose-1217-i (f0f94a710b). Sha : voir `git log -1` de la branche (commit WIP P1 qui suit ce fichier).
