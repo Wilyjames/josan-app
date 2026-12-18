@@ -44,3 +44,17 @@ Tous mes lots livrés ; en attente d'ordre de COORD.
 - 18.12 20:49Z : LOT 10b PRÊT @ 38bb649c3a : libellés allemands par table (sortes + champs des 15 domaines, majuscule, ä/ö/ü/ß ; banc : aucune clé brute), tuile/section Objekte absente quand objekte n'est pas une liste (jamais 0), clés React uniques (banc : 0 avertissement), « Zurück » toujours présent (onZurueck, sinon étape précédente, sinon inerte), « Fällig », preuve « Du » (captures fuhrpark-ma, profil-ma), banc Finanzen sans droit (mitarbeiter, material, lohn, fuhrpark → verweigert). 72 captures, 0 défilement, 0 cible < 44 px, focus visible. 28 fichiers × UTC/Berlin verts (466 tests) ; build factice 142 / 0 hôte.
 
 - 18.12 20:54Z : LOT 10c @ d3e35accbb : props anker (section dépliée, id pi-<anker>) / filter (ligne zuordnung : éléments marqués et en tête) / aktionen ; ZIEL_DOMAENE + zielDomaene (liens cliquables seulement vers un intérieur, sinon « Kein eigenes Inneres ») ; umlautText (liste de mots sûrs) ; libellés Wochenplan ; nuit héritée des variables de la porte (repli recopié) + var(--jf). 28 fichiers × UTC/Berlin verts (474 tests), build factice 142 / 0 hôte, 72 captures (16 changées).
+
+## LOT E5 — quartiers V2 réels (branche reprise/planspiel2-e5-1218)
+- 18.12 21:04Z : correctif catalogue 7844664e72 (innen) : SCHRITT_TEXT + schrittText, étapes « ersatz_schichten_suchen (Kern) » → « Ersatz für die Schichten suchen (Kern) ». PLANSPIEL-3 prévenu.
+- Lecteur pur lesen/quartiere.js : lesenQuartiere({ lauf, mitarbeiter, baustellen }, { profil, heute, rechte, selbst }) → six quartiers Woche (personnel), Garage (véhicules), Gästehäuser (lits), Lager (matériel), Rathaus (bureau), Katalog (catalogue, Leitung seule). Chaque `innen` suit le contrat des intérieurs (InnenAnsicht).
+- Vue sans état lesen/innen/ansicht/QuartiereAnsicht.jsx : props quartiere, auswahl, onAuswahl(id|null), onZiel, onZurueck, pfad, thema, nacht, aktionen.
+- Clés : planspiel:quartiere_echt_1218 (AUS) ET concept:v2_echte_daten_1217 — les deux lues par l'hôte ; l'une éteinte = pas de quartier.
+- CE QUE PLANSPIEL (hôte) DOIT PASSER :
+  - `lauf` = résultat de `lauf(stand, { heute })` de src/modules/v2/anschluss/echt.js (cache + drapeaux : c'est l'hôte qui l'appelle, jamais le lecteur).
+  - Les juges qualifikationFuer et abwesenheitAm sont injectés DANS echt.js#lauf : `richter: RICHTER_OHNE_LOHN` (src/modules/v2/anschluss/juges/index.js, juges sans paie). Si l'hôte appelle anschlussLesen lui-même, il DOIT passer `richter: RICHTER_OHNE_LOHN` ; sans juges, le quartier Woche écrit « Daten fehlen: Qualifikationen, Abwesenheiten » (jamais 0, jamais un motif).
+  - `mitarbeiter` = [{ id, name }] (pour la règle des noms : bureau BUERO = tous les noms ; compte MA = « Du » seulement) ; `baustellen` = [{ id, name }].
+  - `profil`, `rechte` (ansichten), `selbst` (maId du compte MA), `heute` (ISO).
+- Règles : aucun motif d'absence (seulement « nicht verfügbar » en nombre et en lien), aucun texte `gruende` du moteur, aucune paie, aucun prix ni occupant de lit ; source non lue → « nicht gelesen » / zaehler null, jamais 0.
+- Bancs UTC et Berlin : quartiere 9/9, quartiere-ansicht 4/4 (Leitung, bureau einsatzleiter = noms, compte MA = « Du »).
+- Captures : docs/planspiel-1215/jumeau-1218/captures/quartiere/ (36 : 390/1280, hell/dunkel/nacht ; Leitung, fuhrpark, bureau, MA) — 0 défilement horizontal, 0 cible < 44px, focus visible.
