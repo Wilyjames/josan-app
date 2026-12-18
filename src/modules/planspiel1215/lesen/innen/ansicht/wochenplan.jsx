@@ -2,31 +2,11 @@
 // Les Kästen de la KW sur 7 jours, la couverture de chaque Schicht (besetzt / Lücke / storniert), les personnes
 // eingeteilt (noms par innen.namen = namenRegel), « gesperrt » sans motif. Sur téléphone (390 de large) : une carte par Kasten.
 // Lecture seule. Clé planspiel:innen_ansicht_1218 (AUS), lue par l'hôte.
-import React from "react";
 import InnenAnsicht from "./InnenAnsicht.jsx";
-import { SPEZIAL_CSS, wochenTage, kwText, tagKurz, liste, nameVon, zahl } from "./_spezial.js";
+import { SPEZIAL_CSS, wochenTage, kwText, tagKurz, zahl, wochenplanGitter } from "./_spezial.js";
+
 
 const ZUSTAND = { besetzt: "besetzt", luecke: "Lücke", storniert: "storniert" };
-
-/** Lit la sortie du lecteur : Kästen, Schichten par Kasten et par jour, personnes, Sperren. */
-export function wochenplanGitter(innen) {
-  const objekte = liste(innen && innen.objekte), links = liste(innen && innen.links);
-  const kaesten = objekte.filter((o) => o.art === "kasten");
-  const schichten = objekte.filter((o) => o.art === "schicht");
-  const woche = objekte.find((o) => o.art === "woche") || null;
-  const imKasten = new Map(links.filter((l) => l.art === "im_kasten").map((l) => [l.von, l.nach]));
-  const personen = (sid) => links.filter((l) => l.von === sid && /^eingeteilt/.test(l.art))
-    .map((l) => ({ name: nameVon(innen, l.nach), gesperrt: l.art === "eingeteilt_gesperrt" }));
-  const sperren = objekte.filter((o) => o.art === "sperre").map((o) => {
-    const l = links.find((x) => x.von === o.id && x.art === "gesperrt");
-    return { tag: o.werte && o.werte.tag, name: l ? nameVon(innen, l.nach) : "Mitarbeiter" };
-  });
-  const zeilen = kaesten.map((k) => ({
-    kasten: k,
-    schichten: schichten.filter((s) => imKasten.get(s.id) === k.id).map((s) => ({ ...s, personen: personen(s.id) })),
-  }));
-  return { zeilen, woche, sperren };
-}
 
 function Zelle({ s }) {
   if (!s) return <span className="p3a-leise">—</span>;
@@ -41,7 +21,7 @@ function Zelle({ s }) {
   );
 }
 
-export function WochenplanGitter({ innen, thema }) {
+export function WochenplanGitter({ innen }) {
   const kw = innen && innen.stand && typeof innen.stand === "object" ? innen.stand.kw : null;
   const heute = innen && innen.stand && typeof innen.stand === "object" ? innen.stand.heute : null;
   const tage = wochenTage(kw);
@@ -49,7 +29,7 @@ export function WochenplanGitter({ innen, thema }) {
   const w = (woche && woche.werte) || {};
   const amTag = (z, d) => z.schichten.find((s) => s.werte && s.werte.tag === d) || null;
   return (
-    <div className="p3a" data-thema={thema || undefined} data-teil="wochenplan-gitter">
+    <div className="p3a" data-teil="wochenplan-gitter">
       <style>{SPEZIAL_CSS}</style>
       <h3>{kwText(kw)} · Abdeckung</h3>
       <div className="p3a-zahlen" aria-label="Abdeckung der Woche">
@@ -91,5 +71,5 @@ export function WochenplanGitter({ innen, thema }) {
 
 /** La vue Wochenplan complète : InnenAnsicht (PLANSPIEL-2) + la grille des Kästen en tête. */
 export default function WochenplanAnsicht(props) {
-  return <InnenAnsicht {...props} vorObjekten={<WochenplanGitter innen={props.innen} thema={props.thema} />} />;
+  return <InnenAnsicht {...props} vorObjekten={<WochenplanGitter innen={props.innen} />} />;
 }

@@ -77,14 +77,7 @@
    }
   },
   "abl.eingangsrechnung": {
-   "domaene": "finanzen",
-   "datei": "lesen/innen/finanzen.js",
-   "leser": "lesenInnenFinanzen",
-   "anker": "ablaeufe",
-   "filter": {
-    "element": "abl.eingangsrechnung"
-   },
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "keinInneres": "kein Inneres (keine Quelle in der App)"
   },
   "abl.einsatz_zur_rechnung": {
    "domaene": "finanzen",
@@ -93,8 +86,7 @@
    "anker": "ablaeufe",
    "filter": {
     "element": "abl.einsatz_zur_rechnung"
-   },
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   }
   },
   "abl.fahrgemeinschaft_ausfall": {
    "domaene": "fahrgemeinschaft",
@@ -157,8 +149,7 @@
    "anker": "ablaeufe",
    "filter": {
     "element": "abl.jahresabschluss"
-   },
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   }
   },
   "abl.ln_anforderung": {
    "domaene": "berichte",
@@ -324,8 +315,7 @@
    "anker": "ablaeufe",
    "filter": {
     "element": "abl.rechnung_verfolgung"
-   },
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   }
   },
   "abl.schicht_tausch": {
    "domaene": "antraege",
@@ -352,8 +342,7 @@
    "anker": "ablaeufe",
    "filter": {
     "element": "abl.steuer_finanzamt"
-   },
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   }
   },
   "abl.storno_ausgangsrechnung": {
    "domaene": "finanzen",
@@ -362,8 +351,7 @@
    "anker": "ablaeufe",
    "filter": {
     "element": "abl.storno_ausgangsrechnung"
-   },
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   }
   },
   "abl.strafzettel": {
    "domaene": "fuhrpark",
@@ -463,8 +451,7 @@
    "anker": "ablaeufe",
    "filter": {
     "element": "abl.ust_bwa"
-   },
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   }
   },
   "abl.vorschuss": {
    "keinInneres": "kein Inneres (Lohn)"
@@ -1039,8 +1026,7 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "as.L5": {
    "keinInneres": "kein Inneres (Lohn)"
@@ -1105,8 +1091,7 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "as.LN8": {
    "domaene": "zwilling",
@@ -1647,8 +1632,7 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "as.S9": {
    "domaene": "zwilling",
@@ -1664,8 +1648,7 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "as.ST2": {
    "domaene": "zwilling",
@@ -2343,8 +2326,7 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "auf.sicherung.1": {
    "domaene": "qm",
@@ -3117,15 +3099,13 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "bilanz.schluss": {
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "blk": {
    "domaene": "zwilling",
@@ -3277,8 +3257,7 @@
    "anker": "ablaeufe",
    "filter": {
     "element": "dossier.einsatz_zur_rechnung"
-   },
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   }
   },
   "dossier.fahrzeug_schaden": {
    "domaene": "fuhrpark",
@@ -3555,15 +3534,13 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "fn.buchhaltung": {
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "fn.einsatzleitung": {
    "domaene": "zwilling",
@@ -3624,8 +3601,7 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "fn.sicherung": {
    "domaene": "qm",
@@ -3637,8 +3613,7 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "fn.tank_ln": {
    "domaene": "kraftstoff",
@@ -3881,15 +3856,13 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "g7": {
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "gewicht.einsatzleiter": {
    "domaene": "profil",
@@ -5935,8 +5908,7 @@
    "anker": "objekte",
    "filter": {
     "ansicht": "bilanz"
-   },
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   }
   },
   "mod.cockpit": {
    "domaene": "signale",
@@ -5958,14 +5930,7 @@
    }
   },
   "mod.defizit": {
-   "domaene": "finanzen",
-   "datei": "lesen/innen/finanzen.js",
-   "leser": "lesenInnenFinanzen",
-   "anker": "objekte",
-   "filter": {
-    "ansicht": "defizit"
-   },
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "keinInneres": "kein Inneres (Lohn)"
   },
   "mod.diagnose": {
    "domaene": "zwilling",
@@ -6029,8 +5994,7 @@
    "anker": "objekte",
    "filter": {
     "ansicht": "finanzen"
-   },
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   }
   },
   "mod.fuel": {
    "domaene": "kraftstoff",
@@ -6048,8 +6012,7 @@
    "anker": "objekte",
    "filter": {
     "ansicht": "fzadac"
-   },
-   "hinweis": "teilweise: ADAC nicht gelesen"
+   }
   },
   "mod.fzereignis": {
    "domaene": "fuhrpark",
@@ -6067,18 +6030,10 @@
    "anker": "objekte",
    "filter": {
     "ansicht": "fzfahrten"
-   },
-   "hinweis": "teilweise: Fahrten nicht gelesen"
+   }
   },
   "mod.fzfuehrerschein": {
-   "domaene": "fuhrpark",
-   "datei": "lesen/innen/fuhrpark.js",
-   "leser": "lesenInnenFuhrpark",
-   "anker": "objekte",
-   "filter": {
-    "ansicht": "fzfuehrerschein"
-   },
-   "hinweis": "teilweise: Führerscheine nicht gelesen (persönliche Daten)"
+   "keinInneres": "kein Inneres (persönliches Dokument)"
   },
   "mod.fzkosten": {
    "domaene": "fuhrpark",
@@ -6087,8 +6042,7 @@
    "anker": "objekte",
    "filter": {
     "ansicht": "fzkosten"
-   },
-   "hinweis": "teilweise: Kfz-Kosten nicht gelesen"
+   }
   },
   "mod.fzliste": {
    "domaene": "fuhrpark",
@@ -6106,8 +6060,7 @@
    "anker": "objekte",
    "filter": {
     "ansicht": "fzpostfach"
-   },
-   "hinweis": "teilweise: Fahrzeugdokumente nicht gelesen"
+   }
   },
   "mod.fzprotokoll": {
    "domaene": "fuhrpark",
@@ -6125,8 +6078,7 @@
    "anker": "objekte",
    "filter": {
     "ansicht": "fzversicherung"
-   },
-   "hinweis": "teilweise: Versicherungen nicht gelesen"
+   }
   },
   "mod.fzwartung": {
    "domaene": "fuhrpark",
@@ -6184,14 +6136,7 @@
    }
   },
   "mod.kosten": {
-   "domaene": "finanzen",
-   "datei": "lesen/innen/finanzen.js",
-   "leser": "lesenInnenFinanzen",
-   "anker": "objekte",
-   "filter": {
-    "ansicht": "kosten"
-   },
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "keinInneres": "kein Inneres (Lohn)"
   },
   "mod.lage": {
    "domaene": "signale",
@@ -6260,8 +6205,7 @@
    "anker": "objekte",
    "filter": {
     "ansicht": "monat"
-   },
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   }
   },
   "mod.msgs": {
    "domaene": "kommunikation",
@@ -6309,8 +6253,7 @@
    "anker": "objekte",
    "filter": {
     "ansicht": "psakleidung"
-   },
-   "hinweis": "teilweise: PSA-Kleidung nicht gelesen"
+   }
   },
   "mod.qmcockpit": {
    "domaene": "qm",
@@ -6328,18 +6271,10 @@
    "anker": "objekte",
    "filter": {
     "ansicht": "quartal"
-   },
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   }
   },
   "mod.rentab": {
-   "domaene": "finanzen",
-   "datei": "lesen/innen/finanzen.js",
-   "leser": "lesenInnenFinanzen",
-   "anker": "objekte",
-   "filter": {
-    "ansicht": "rentab"
-   },
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "keinInneres": "kein Inneres (Lohn)"
   },
   "mod.schulungen": {
    "domaene": "qm",
@@ -6379,24 +6314,10 @@
    }
   },
   "mod.statkosten": {
-   "domaene": "finanzen",
-   "datei": "lesen/innen/finanzen.js",
-   "leser": "lesenInnenFinanzen",
-   "anker": "objekte",
-   "filter": {
-    "ansicht": "statkosten"
-   },
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "keinInneres": "kein Inneres (Lohn)"
   },
   "mod.statzuord": {
-   "domaene": "finanzen",
-   "datei": "lesen/innen/finanzen.js",
-   "leser": "lesenInnenFinanzen",
-   "anker": "objekte",
-   "filter": {
-    "ansicht": "statzuord"
-   },
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "keinInneres": "kein Inneres (Lohn)"
   },
   "mod.tagesbericht": {
    "domaene": "berichte",
@@ -7799,8 +7720,7 @@
    "anker": "signale",
    "filter": {
     "code": "rechnung_fehlt"
-   },
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   }
   },
   "sig.schicht_problem": {
    "domaene": "baustelle",
@@ -8485,8 +8405,7 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "verh.cockpit_stundenkette": {
    "domaene": "signale",
@@ -8498,15 +8417,13 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "verh.defizit_ursache_kette": {
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "verh.diagnose_gesundheit": {
    "domaene": "zwilling",
@@ -8552,8 +8469,7 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "verh.fuhrpark_eingang_fahrzeug": {
    "domaene": "fuhrpark",
@@ -8606,8 +8522,7 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "verh.kraftstoff_plan": {
    "domaene": "kraftstoff",
@@ -8703,8 +8618,7 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "verh.plan_abdeckung": {
    "domaene": "wochenplan",
@@ -8870,15 +8784,13 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "weiche.buchhaltung": {
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "weiche.einsatzleitung": {
    "domaene": "zwilling",
@@ -8939,8 +8851,7 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "weiche.sicherung": {
    "domaene": "qm",
@@ -8952,8 +8863,7 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "weiche.tank_ln": {
    "domaene": "kraftstoff",
@@ -9231,8 +9141,7 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "ww.1160": {
    "domaene": "zwilling",
@@ -9316,8 +9225,7 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "ww.1228": {
    "domaene": "signale",
@@ -10390,8 +10298,7 @@
    "domaene": "finanzen",
    "datei": "lesen/innen/finanzen.js",
    "leser": "lesenInnenFinanzen",
-   "anker": "stand",
-   "hinweis": "nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen)"
+   "anker": "stand"
   },
   "zeit.montag": {
    "domaene": "zwilling",

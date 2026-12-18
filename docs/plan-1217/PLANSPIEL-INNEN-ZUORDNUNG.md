@@ -3,7 +3,7 @@
 Généré par `scripts/planspiel-1218/zuordnung.py` (classement : `inventar.py` de PLANSPIEL-2 ; surcharge : `zuordnung-p2.json`). Ne pas éditer à la main.
 Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.json`.
 
-**1412 éléments** : 1334 vers un intérieur, 78 « kein Inneres ».
+**1412 éléments** : 1327 vers un intérieur, 85 « kein Inneres ».
 
 | Intérieur | éléments servis |
 |---|---|
@@ -11,8 +11,8 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | baustelle | 15 |
 | berichte | 59 |
 | fahrgemeinschaft | 10 |
-| finanzen | 52 |
-| fuhrpark | 41 |
+| finanzen | 46 |
+| fuhrpark | 40 |
 | kommunikation | 12 |
 | kraftstoff | 26 |
 | material | 30 |
@@ -29,9 +29,11 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | kein Inneres : raison | éléments |
 |---|---|
 | kein Inneres (kein Haus in der Stadt, nur die Fiche) | 48 |
-| kein Inneres (Lohn) | 24 |
+| kein Inneres (Lohn) | 29 |
 | kein Inneres (keine Familie des Zwillings) | 3 |
 | kein Inneres (keine Bewertung von Personen) | 2 |
+| kein Inneres (keine Quelle in der App) | 1 |
+| kein Inneres (persönliches Dokument) | 1 |
 | kein Inneres (Gesundheitsdaten) | 1 |
 
 ## Élément par élément
@@ -46,15 +48,15 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `abl.ausschreibung_angebot` | projekte | ablaeufe | {"element": "abl.ausschreibung_angebot"} |  |
 | `abl.austritt` | verwaltung | ablaeufe | {"element": "abl.austritt"} |  |
 | `abl.baustellenende` | baustelle | ablaeufe | {"element": "abl.baustellenende"} |  |
-| `abl.eingangsrechnung` | finanzen | ablaeufe | {"element": "abl.eingangsrechnung"} | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
-| `abl.einsatz_zur_rechnung` | finanzen | ablaeufe | {"element": "abl.einsatz_zur_rechnung"} | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `abl.eingangsrechnung` | — | — | — | kein Inneres (keine Quelle in der App) |
+| `abl.einsatz_zur_rechnung` | finanzen | ablaeufe | {"element": "abl.einsatz_zur_rechnung"} |  |
 | `abl.fahrgemeinschaft_ausfall` | fahrgemeinschaft | ablaeufe | {"element": "abl.fahrgemeinschaft_ausfall"} |  |
 | `abl.fahrzeug` | fuhrpark | ablaeufe | {"element": "abl.fahrzeug"} |  |
 | `abl.fahrzeug_nehmen` | fuhrpark | ablaeufe | {"element": "abl.fahrzeug_nehmen"} |  |
 | `abl.fahrzeug_rueckgabe` | fuhrpark | ablaeufe | {"element": "abl.fahrzeug_rueckgabe"} |  |
 | `abl.fahrzeug_schaden` | fuhrpark | ablaeufe | {"element": "abl.fahrzeug_schaden"} |  |
 | `abl.fuehrerschein_kontrolle` | fuhrpark | ablaeufe | {"element": "abl.fuehrerschein_kontrolle"} |  |
-| `abl.jahresabschluss` | finanzen | ablaeufe | {"element": "abl.jahresabschluss"} | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `abl.jahresabschluss` | finanzen | ablaeufe | {"element": "abl.jahresabschluss"} |  |
 | `abl.ln_anforderung` | berichte | ablaeufe | {"element": "abl.ln_anforderung"} |  |
 | `abl.material_qr` | material | ablaeufe | {"element": "abl.material_qr"} |  |
 | `abl.material_verlust` | material | ablaeufe | {"element": "abl.material_verlust"} |  |
@@ -73,11 +75,11 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `abl.prozess_verbesserung` | zwilling | objekte | {"element": "abl.prozess_verbesserung"} · ziel netz |  |
 | `abl.qm_jahresbewertung` | qm | ablaeufe | {"element": "abl.qm_jahresbewertung"} |  |
 | `abl.qualitaet_baustelle` | qm | ablaeufe | {"element": "abl.qualitaet_baustelle"} |  |
-| `abl.rechnung_verfolgung` | finanzen | ablaeufe | {"element": "abl.rechnung_verfolgung"} | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `abl.rechnung_verfolgung` | finanzen | ablaeufe | {"element": "abl.rechnung_verfolgung"} |  |
 | `abl.schicht_tausch` | antraege | ablaeufe | {"element": "abl.schicht_tausch"} |  |
 | `abl.sicherungsplan` | qm | ablaeufe | {"element": "abl.sicherungsplan"} |  |
-| `abl.steuer_finanzamt` | finanzen | ablaeufe | {"element": "abl.steuer_finanzamt"} | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
-| `abl.storno_ausgangsrechnung` | finanzen | ablaeufe | {"element": "abl.storno_ausgangsrechnung"} | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `abl.steuer_finanzamt` | finanzen | ablaeufe | {"element": "abl.steuer_finanzamt"} |  |
+| `abl.storno_ausgangsrechnung` | finanzen | ablaeufe | {"element": "abl.storno_ausgangsrechnung"} |  |
 | `abl.strafzettel` | fuhrpark | ablaeufe | {"element": "abl.strafzettel"} |  |
 | `abl.tank_beleg_fehlt` | kraftstoff | ablaeufe | {"element": "abl.tank_beleg_fehlt"} |  |
 | `abl.tank_kontrolle` | kraftstoff | ablaeufe | {"element": "abl.tank_kontrolle"} |  |
@@ -88,7 +90,7 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `abl.unterkunft_problem` | unterkunft | ablaeufe | {"element": "abl.unterkunft_problem"} |  |
 | `abl.unterweisung_schulung` | qm | ablaeufe | {"element": "abl.unterweisung_schulung"} |  |
 | `abl.urlaub_antrag` | antraege | objekte | {"titel": "Abwesenheit"} | nur der Zustand « abwesend », nie der Grund |
-| `abl.ust_bwa` | finanzen | ablaeufe | {"element": "abl.ust_bwa"} | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `abl.ust_bwa` | finanzen | ablaeufe | {"element": "abl.ust_bwa"} |  |
 | `abl.vorschuss` | — | — | — | kein Inneres (Lohn) |
 | `abl.wochenplan_bestaetigung` | wochenplan | ablaeufe | {"element": "abl.wochenplan_bestaetigung"} |  |
 | `anschl.1` | zwilling | objekte | {"element": "anschl.1"} · ziel zw.tuerme |  |
@@ -154,7 +156,7 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `as.L1` | — | — | — | kein Inneres (Lohn) |
 | `as.L2` | zwilling | objekte | {"element": "as.L2"} · ziel org.sinne |  |
 | `as.L3` | zwilling | objekte | {"element": "as.L3"} · ziel org.sinne |  |
-| `as.L4` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `as.L4` | finanzen | stand |  |  |
 | `as.L5` | — | — | — | kein Inneres (Lohn) |
 | `as.LN1` | zwilling | objekte | {"element": "as.LN1"} · ziel org.sinne |  |
 | `as.LN2` | verwaltung | stand |  |  |
@@ -162,7 +164,7 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `as.LN4` | zwilling | objekte | {"element": "as.LN4"} · ziel org.haende |  |
 | `as.LN5` | zwilling | objekte | {"element": "as.LN5"} · ziel org.haende |  |
 | `as.LN6` | zwilling | objekte | {"element": "as.LN6"} · ziel org.vorschlag |  |
-| `as.LN7` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `as.LN7` | finanzen | stand |  |  |
 | `as.LN8` | zwilling | objekte | {"element": "as.LN8"} · ziel org.vorschlag |  |
 | `as.M1` | material | stand |  |  |
 | `as.M2` | material | stand |  |  |
@@ -225,9 +227,9 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `as.S5` | zwilling | objekte | {"element": "as.S5"} · ziel org.stimme |  |
 | `as.S6` | zwilling | objekte | {"element": "as.S6"} · ziel org.stimme |  |
 | `as.S7` | zwilling | objekte | {"element": "as.S7"} · ziel org.gedaechtnis |  |
-| `as.S8` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `as.S8` | finanzen | stand |  |  |
 | `as.S9` | zwilling | objekte | {"element": "as.S9"} · ziel org.gedaechtnis |  |
-| `as.ST1` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `as.ST1` | finanzen | stand |  |  |
 | `as.ST2` | zwilling | objekte | {"element": "as.ST2"} · ziel org.sinne |  |
 | `as.ST3` | signale | stand |  |  |
 | `as.ST4` | zwilling | objekte | {"element": "as.ST4"} · ziel org.voraus |  |
@@ -307,7 +309,7 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `auf.material_logistik.3` | material | stand |  |  |
 | `auf.qm.1` | qm | stand |  |  |
 | `auf.rechnung_unterkunft.1` | unterkunft | stand |  |  |
-| `auf.rechnungswesen.1` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `auf.rechnungswesen.1` | finanzen | stand |  |  |
 | `auf.sicherung.1` | qm | stand |  |  |
 | `auf.tank_ln.1` | kraftstoff | stand |  |  |
 | `auf.tank_ln.2` | kraftstoff | stand |  |  |
@@ -423,8 +425,8 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `ber.7` | kommunikation | objekte | {"art": "faden"} |  |
 | `ber.8` | zwilling | objekte | {"element": "ber.8"} · ziel kat |  |
 | `ber.9` | zwilling | objekte | {"element": "ber.9"} · ziel kat |  |
-| `bilanz.korrektur` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
-| `bilanz.schluss` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `bilanz.korrektur` | finanzen | stand |  |  |
+| `bilanz.schluss` | finanzen | stand |  |  |
 | `blk` | zwilling | objekte | {"element": "blk"} · ziel netz |  |
 | `blk.ablauf` | zwilling | objekte | {"element": "blk.ablauf"} · ziel netz |  |
 | `blk.abteilung` | zwilling | objekte | {"element": "blk.abteilung"} · ziel netz |  |
@@ -440,7 +442,7 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `bs.B` | baustelle | objekte | ziel Baustelle B | die Baustelle, die die Stadt an dieser Stelle zeigt |
 | `bs.C` | baustelle | objekte | ziel Baustelle C | die Baustelle, die die Stadt an dieser Stelle zeigt |
 | `dossier.arbeitsunfall` | qm | ablaeufe | {"element": "dossier.arbeitsunfall"} |  |
-| `dossier.einsatz_zur_rechnung` | finanzen | ablaeufe | {"element": "dossier.einsatz_zur_rechnung"} | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `dossier.einsatz_zur_rechnung` | finanzen | ablaeufe | {"element": "dossier.einsatz_zur_rechnung"} |  |
 | `dossier.fahrzeug_schaden` | fuhrpark | ablaeufe | {"element": "dossier.fahrzeug_schaden"} |  |
 | `dossier.ln_anforderung` | berichte | ablaeufe | {"element": "dossier.ln_anforderung"} |  |
 | `dossier.neue_baustelle` | projekte | ablaeufe | {"element": "dossier.neue_baustelle"} |  |
@@ -474,8 +476,8 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `faehig.9` | zwilling | objekte | {"element": "faehig.9"} · ziel zw.tuerme |  |
 | `fakt.trifft` | wochenplan | stand | {"element": "fakt.trifft"} | im Haus bed.gleis |
 | `fn.ausschreibung_qm` | projekte | stand |  |  |
-| `fn.bilanz_eingang` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
-| `fn.buchhaltung` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `fn.bilanz_eingang` | finanzen | stand |  |  |
+| `fn.buchhaltung` | finanzen | stand |  |  |
 | `fn.einsatzleitung` | zwilling | objekte | {"element": "fn.einsatzleitung"} · ziel netz |  |
 | `fn.fuhrpark_uebergabe` | fuhrpark | stand |  |  |
 | `fn.lager_fuhrpark` | fuhrpark | stand |  |  |
@@ -485,9 +487,9 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `fn.projekt_altlasten_steuer` | projekte | stand |  |  |
 | `fn.qm` | qm | stand |  |  |
 | `fn.rechnung_unterkunft` | unterkunft | stand |  |  |
-| `fn.rechnungswesen` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `fn.rechnungswesen` | finanzen | stand |  |  |
 | `fn.sicherung` | qm | stand |  |  |
-| `fn.steuer` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `fn.steuer` | finanzen | stand |  |  |
 | `fn.tank_ln` | kraftstoff | stand |  |  |
 | `fn.verwaltung` | verwaltung | stand |  |  |
 | `frische.g1` | projekte | objekte | {"element": "frische.g1"} | im Haus g1 |
@@ -516,8 +518,8 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `g5.s7` | berichte | objekte | {"art": "ln"} |  |
 | `g5.s8` | berichte | objekte | {"art": "ln"} |  |
 | `g5.s9` | berichte | objekte | {"art": "ln"} |  |
-| `g6` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
-| `g7` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `g6` | finanzen | stand |  |  |
+| `g7` | finanzen | stand |  |  |
 | `gewicht.einsatzleiter` | profil | stand | ziel einsatzleiter |  |
 | `gewicht.fahrgemeinschaft` | profil | stand | ziel fahrgemeinschaft |  |
 | `gewicht.fuhrpark` | profil | stand | ziel fuhrpark |  |
@@ -764,34 +766,34 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `mod.auditmappe` | qm | objekte | {"ansicht": "auditmappe"} |  |
 | `mod.berichte` | berichte | objekte | {"ansicht": "berichte"} |  |
 | `mod.bestaetigungen` | wochenplan | objekte | {"ansicht": "bestaetigungen"} |  |
-| `mod.bilanz` | finanzen | objekte | {"ansicht": "bilanz"} | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `mod.bilanz` | finanzen | objekte | {"ansicht": "bilanz"} |  |
 | `mod.cockpit` | signale | objekte | {"ansicht": "cockpit"} |  |
 | `mod.datencenter` | zwilling | objekte | {"element": "mod.datencenter"} · ziel ort.fenster |  |
-| `mod.defizit` | finanzen | objekte | {"ansicht": "defizit"} | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `mod.defizit` | — | — | — | kein Inneres (Lohn) |
 | `mod.diagnose` | zwilling | objekte | {"element": "mod.diagnose"} · ziel ort.kanal |  |
 | `mod.dokumentation` | verwaltung | objekte | {"ansicht": "dokumentation"} |  |
 | `mod.dokumente` | verwaltung | objekte | {"ansicht": "dokumente"} |  |
 | `mod.durchfuehrung` | berichte | objekte | {"ansicht": "durchfuehrung"} |  |
 | `mod.entscheidungen` | signale | objekte | {"ansicht": "entscheidungen"} |  |
 | `mod.fahrgemeinschaft` | fahrgemeinschaft | objekte | {"ansicht": "fahrgemeinschaft"} |  |
-| `mod.finanzen` | finanzen | objekte | {"ansicht": "finanzen"} | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `mod.finanzen` | finanzen | objekte | {"ansicht": "finanzen"} |  |
 | `mod.fuel` | kraftstoff | objekte | {"ansicht": "fuel"} |  |
-| `mod.fzadac` | fuhrpark | objekte | {"ansicht": "fzadac"} | teilweise: ADAC nicht gelesen |
+| `mod.fzadac` | fuhrpark | objekte | {"ansicht": "fzadac"} |  |
 | `mod.fzereignis` | fuhrpark | objekte | {"ansicht": "fzereignis"} |  |
-| `mod.fzfahrten` | fuhrpark | objekte | {"ansicht": "fzfahrten"} | teilweise: Fahrten nicht gelesen |
-| `mod.fzfuehrerschein` | fuhrpark | objekte | {"ansicht": "fzfuehrerschein"} | teilweise: Führerscheine nicht gelesen (persönliche Daten) |
-| `mod.fzkosten` | fuhrpark | objekte | {"ansicht": "fzkosten"} | teilweise: Kfz-Kosten nicht gelesen |
+| `mod.fzfahrten` | fuhrpark | objekte | {"ansicht": "fzfahrten"} |  |
+| `mod.fzfuehrerschein` | — | — | — | kein Inneres (persönliches Dokument) |
+| `mod.fzkosten` | fuhrpark | objekte | {"ansicht": "fzkosten"} |  |
 | `mod.fzliste` | fuhrpark | objekte | {"ansicht": "fzliste"} |  |
-| `mod.fzpostfach` | fuhrpark | objekte | {"ansicht": "fzpostfach"} | teilweise: Fahrzeugdokumente nicht gelesen |
+| `mod.fzpostfach` | fuhrpark | objekte | {"ansicht": "fzpostfach"} |  |
 | `mod.fzprotokoll` | fuhrpark | objekte | {"ansicht": "fzprotokoll"} |  |
-| `mod.fzversicherung` | fuhrpark | objekte | {"ansicht": "fzversicherung"} | teilweise: Versicherungen nicht gelesen |
+| `mod.fzversicherung` | fuhrpark | objekte | {"ansicht": "fzversicherung"} |  |
 | `mod.fzwartung` | fuhrpark | objekte | {"ansicht": "fzwartung"} |  |
 | `mod.fzzuord` | fuhrpark | objekte | {"ansicht": "fzzuord"} |  |
 | `mod.gfcockpit` | signale | objekte | {"ansicht": "gfcockpit"} |  |
 | `mod.konto` | verwaltung | objekte | {"ansicht": "konto"} |  |
 | `mod.konzept` | zwilling | objekte | {"element": "mod.konzept"} · ziel ort.fenster |  |
 | `mod.koord` | signale | objekte | {"ansicht": "koord"} |  |
-| `mod.kosten` | finanzen | objekte | {"ansicht": "kosten"} | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `mod.kosten` | — | — | — | kein Inneres (Lohn) |
 | `mod.lage` | signale | objekte | {"ansicht": "lage"} |  |
 | `mod.ln` | berichte | objekte | {"ansicht": "ln"} |  |
 | `mod.loehne` | — | — | — | kein Inneres (Lohn) |
@@ -802,22 +804,22 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `mod.matverfolgung` | material | objekte | {"ansicht": "matverfolgung"} |  |
 | `mod.medizinisch` | — | — | — | kein Inneres (Gesundheitsdaten) |
 | `mod.mein_zwilling` | mitarbeiter | objekte | {"ansicht": "mein_zwilling"} |  |
-| `mod.monat` | finanzen | objekte | {"ansicht": "monat"} | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `mod.monat` | finanzen | objekte | {"ansicht": "monat"} |  |
 | `mod.msgs` | kommunikation | objekte | {"ansicht": "msgs"} |  |
 | `mod.notation` | — | — | — | kein Inneres (keine Bewertung von Personen) |
 | `mod.plan` | wochenplan | objekte | {"ansicht": "plan"} |  |
 | `mod.postfach` | verwaltung | objekte | {"ansicht": "postfach"} |  |
 | `mod.projekte` | projekte | objekte | {"ansicht": "projekte"} |  |
-| `mod.psakleidung` | material | objekte | {"ansicht": "psakleidung"} | teilweise: PSA-Kleidung nicht gelesen |
+| `mod.psakleidung` | material | objekte | {"ansicht": "psakleidung"} |  |
 | `mod.qmcockpit` | qm | objekte | {"ansicht": "qmcockpit"} |  |
-| `mod.quartal` | finanzen | objekte | {"ansicht": "quartal"} | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
-| `mod.rentab` | finanzen | objekte | {"ansicht": "rentab"} | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `mod.quartal` | finanzen | objekte | {"ansicht": "quartal"} |  |
+| `mod.rentab` | — | — | — | kein Inneres (Lohn) |
 | `mod.schulungen` | qm | objekte | {"ansicht": "schulungen"} |  |
 | `mod.showroom` | zwilling | objekte | {"element": "mod.showroom"} · ziel ort.fenster |  |
 | `mod.speicher` | verwaltung | objekte | {"ansicht": "speicher"} |  |
 | `mod.stamm` | verwaltung | objekte | {"ansicht": "stamm"} |  |
-| `mod.statkosten` | finanzen | objekte | {"ansicht": "statkosten"} | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
-| `mod.statzuord` | finanzen | objekte | {"ansicht": "statzuord"} | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `mod.statkosten` | — | — | — | kein Inneres (Lohn) |
+| `mod.statzuord` | — | — | — | kein Inneres (Lohn) |
 | `mod.tagesbericht` | berichte | objekte | {"ansicht": "tagesbericht"} |  |
 | `mod.tagesbericht_stand` | berichte | objekte | {"ansicht": "tagesbericht_stand"} |  |
 | `mod.tagesberichte_team` | berichte | objekte | {"ansicht": "tagesberichte_team"} |  |
@@ -980,7 +982,7 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `sig.nk_wirksamkeit_offen` | qm | signale | {"code": "nk_wirksamkeit_offen"} |  |
 | `sig.ohne` | signale | signale | {"code": "ohne"} | nur die Fiche (kein Haus in der Stadt) |
 | `sig.pflicht_vor_einsatz` | qm | signale | {"code": "pflicht_vor_einsatz"} |  |
-| `sig.rechnung_fehlt` | finanzen | signale | {"code": "rechnung_fehlt"} | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `sig.rechnung_fehlt` | finanzen | signale | {"code": "rechnung_fehlt"} |  |
 | `sig.schicht_problem` | baustelle | signale | {"code": "schicht_problem"} |  |
 | `sig.schicht_unbestaetigt` | wochenplan | signale | {"code": "schicht_unbestaetigt"} |  |
 | `sig.tausch_offen` | antraege | signale | {"code": "tausch_offen"} |  |
@@ -1071,17 +1073,17 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `verh.bestaetigung_akte_risiko` | wochenplan | stand |  |  |
 | `verh.bestaetigung_erinnerung` | wochenplan | stand |  |  |
 | `verh.bestaetigung_risiko` | wochenplan | stand |  |  |
-| `verh.bilanz_verhindert` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `verh.bilanz_verhindert` | finanzen | stand |  |  |
 | `verh.cockpit_stundenkette` | signale | stand |  |  |
-| `verh.datencenter_eingang_objekt` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
-| `verh.defizit_ursache_kette` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `verh.datencenter_eingang_objekt` | finanzen | stand |  |  |
+| `verh.defizit_ursache_kette` | finanzen | stand |  |  |
 | `verh.diagnose_gesundheit` | zwilling | objekte | {"element": "verh.diagnose_gesundheit"} · ziel ort.fenster |  |
 | `verh.diagnose_vorhersage` | wochenplan | stand |  |  |
 | `verh.dokumentation_leitfaeden` | verwaltung | stand |  |  |
 | `verh.dokumentation_objekt` | verwaltung | stand |  |  |
 | `verh.durchfuehrung_abgleich` | berichte | stand |  |  |
 | `verh.fahrgemeinschaft_plan` | fahrgemeinschaft | stand |  |  |
-| `verh.finanzen_wirtschaftlichkeit` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `verh.finanzen_wirtschaftlichkeit` | finanzen | stand |  |  |
 | `verh.fuhrpark_eingang_fahrzeug` | fuhrpark | stand |  |  |
 | `verh.fuhrpark_fahrten_plan` | fuhrpark | stand |  |  |
 | `verh.fuhrpark_kosten_prognose` | fuhrpark | stand |  |  |
@@ -1089,7 +1091,7 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `verh.gf_kette` | zwilling | objekte | {"element": "verh.gf_kette"} · ziel ort.fenster |  |
 | `verh.kontrolle_risiko` | qm | stand |  |  |
 | `verh.kosten_je_baustelle_prognose` | baustelle | objekte |  | die Baustelle des Elements |
-| `verh.kosten_zuordnung_vorschlag` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `verh.kosten_zuordnung_vorschlag` | finanzen | stand |  |  |
 | `verh.kraftstoff_plan` | kraftstoff | stand |  |  |
 | `verh.listen_nach_stunden` | zwilling | objekte | {"element": "verh.listen_nach_stunden"} · ziel ort.fenster |  |
 | `verh.ln_postfach_erwartet` | berichte | stand |  |  |
@@ -1103,7 +1105,7 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `verh.nachweis_gegen_plan` | wochenplan | stand |  |  |
 | `verh.nk_wirksamkeit` | zwilling | objekte | {"element": "verh.nk_wirksamkeit"} · ziel ort.fenster |  |
 | `verh.notation_fakten` | — | — | — | kein Inneres (keine Bewertung von Personen) |
-| `verh.periode_prognose` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `verh.periode_prognose` | finanzen | stand |  |  |
 | `verh.plan_abdeckung` | wochenplan | stand |  |  |
 | `verh.plan_ablauf` | wochenplan | stand |  |  |
 | `verh.plan_auffaellig` | wochenplan | stand |  |  |
@@ -1128,8 +1130,8 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `verh.ziele_ist` | zwilling | objekte | {"element": "verh.ziele_ist"} · ziel ort.fenster |  |
 | `verteilung.geldschritte` | zwilling | objekte | {"element": "verteilung.geldschritte"} · ziel org.stimme |  |
 | `weiche.ausschreibung_qm` | projekte | stand |  |  |
-| `weiche.bilanz_eingang` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
-| `weiche.buchhaltung` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `weiche.bilanz_eingang` | finanzen | stand |  |  |
+| `weiche.buchhaltung` | finanzen | stand |  |  |
 | `weiche.einsatzleitung` | zwilling | objekte | {"element": "weiche.einsatzleitung"} · ziel org.sinne |  |
 | `weiche.fuhrpark_uebergabe` | fuhrpark | stand |  |  |
 | `weiche.lager_fuhrpark` | fuhrpark | stand |  |  |
@@ -1139,9 +1141,9 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `weiche.projekt_altlasten_steuer` | projekte | stand |  |  |
 | `weiche.qm` | qm | stand |  |  |
 | `weiche.rechnung_unterkunft` | unterkunft | stand |  |  |
-| `weiche.rechnungswesen` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `weiche.rechnungswesen` | finanzen | stand |  |  |
 | `weiche.sicherung` | qm | stand |  |  |
-| `weiche.steuer` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `weiche.steuer` | finanzen | stand |  |  |
 | `weiche.tank_ln` | kraftstoff | stand |  |  |
 | `weiche.verwaltung` | verwaltung | stand |  |  |
 | `wochenplan.zwilling` | wochenplan | stand |  |  |
@@ -1180,7 +1182,7 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `ww.1145` | wochenplan | stand |  |  |
 | `ww.1146` | wochenplan | stand |  |  |
 | `ww.1147` | zwilling | objekte | {"element": "ww.1147"} · ziel org.haende |  |
-| `ww.1149` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `ww.1149` | finanzen | stand |  |  |
 | `ww.1160` | zwilling | objekte | {"element": "ww.1160"} · ziel org.sinne |  |
 | `ww.1172` | zwilling | objekte | {"element": "ww.1172"} · ziel org.haende |  |
 | `ww.1179` | zwilling | objekte | {"element": "ww.1179"} · ziel org.sinne |  |
@@ -1190,7 +1192,7 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `ww.1207` | wochenplan | stand |  |  |
 | `ww.1221` | wochenplan | stand |  |  |
 | `ww.1222` | zwilling | objekte | {"element": "ww.1222"} · ziel netz |  |
-| `ww.1227` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `ww.1227` | finanzen | stand |  |  |
 | `ww.1228` | signale | stand |  |  |
 | `ww.1229` | zwilling | objekte | {"element": "ww.1229"} · ziel kat |  |
 | `ww.1233` | — | — | — | kein Inneres (kein Haus in der Stadt, nur die Fiche) |
@@ -1341,7 +1343,7 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `zeit.kw53` | zwilling | objekte | {"element": "zeit.kw53"} · ziel org.voraus |  |
 | `zeit.leiter` | zwilling | objekte | {"element": "zeit.leiter"} · ziel ort.zeit |  |
 | `zeit.lernband` | zwilling | objekte | {"element": "zeit.lernband"} · ziel zw.tuerme |  |
-| `zeit.monat` | finanzen | stand |  | nur Rechnungen und Erlöse (Kosten, Defizit, Eingangsrechnungen: nicht gelesen) |
+| `zeit.monat` | finanzen | stand |  |  |
 | `zeit.montag` | zwilling | objekte | {"element": "zeit.montag"} · ziel ort.zeit |  |
 | `zeit.montag.ersatz` | zwilling | objekte | {"element": "zeit.montag.ersatz"} · ziel ort.zeit |  |
 | `zeit.naechste` | zwilling | objekte | {"element": "zeit.naechste"} · ziel ort.zeit |  |

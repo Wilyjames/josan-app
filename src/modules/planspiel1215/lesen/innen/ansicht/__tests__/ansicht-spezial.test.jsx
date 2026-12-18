@@ -1,30 +1,23 @@
 // PLANSPIEL-3 · 18.12.2026 — banc des vues spéciales (LOT 11). InnenAnsicht (PLANSPIEL-2) est remplacée par un témoin
 // minimal : le banc ne teste que MES parties (frise, semaine, grille) et ce qu'elles affichent.
-import React from "react";
 import fs from "node:fs";
 import path from "node:path";
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-
-vi.mock("../InnenAnsicht.jsx", () => ({
-  default: ({ innen, vorObjekten, objektRender }) => (
-    <div data-zeuge="innen">{vorObjekten}{Array.isArray(innen.objekte) && objektRender ? innen.objekte.map((o, i) => <div key={i}>{objektRender(o, {})}</div>) : null}</div>
-  ),
-}));
 
 const { default: BaustelleAnsicht, BaustelleFrise } = await import("../baustelle.jsx");
 const { default: MitarbeiterAnsicht } = await import("../mitarbeiter.jsx");
-const { default: WochenplanAnsicht, wochenplanGitter } = await import("../wochenplan.jsx");
+const { default: WochenplanAnsicht } = await import("../wochenplan.jsx");
 const { bank, PIEGES, QUELLEN_MITARBEITER, HEUTE } = await import("./bankdaten.js");
 const { lesenInnenMitarbeiter } = await import("../../mitarbeiter.js");
-const { SPEZIAL_CSS } = await import("../_spezial.js");
+const { SPEZIAL_CSS, wochenplanGitter } = await import("../_spezial.js");
 
 const html = (el) => renderToStaticMarkup(el).replace(/<style>[\s\S]*?<\/style>/g, "");
 const B = bank("chefin");
 const sichtbar = (h) => h.replace(/<[^>]+>/g, " ");
 
 describe("vues spéciales — règles UI", () => {
-  it("pas de <select>, pas de px sauf 1px, focus visible, deux thèmes", () => {
+  it("pas de <select>, pas de px sauf 1px, focus visible, jetons de stil.js", () => {
     const dir = path.resolve(__dirname, "..");
     for (const f of ["baustelle.jsx", "mitarbeiter.jsx", "wochenplan.jsx", "_spezial.js"]) {
       const src = fs.readFileSync(path.join(dir, f), "utf8");
@@ -33,8 +26,9 @@ describe("vues spéciales — règles UI", () => {
       for (const i of [...src.matchAll(/from\s+"([^"]+)"/g)].map((m) => m[1])) expect(i, f).toMatch(/^(react|\.\/InnenAnsicht\.jsx|\.\/_spezial\.js|\.\.\/kw\.js)$/);
     }
     expect(SPEZIAL_CSS).toMatch(/:focus-visible/);
-    expect(SPEZIAL_CSS).toMatch(/data-thema=dunkel/);
-    expect(SPEZIAL_CSS).toMatch(/prefers-color-scheme: dark/);
+    for (const j of ["--pi-hoch", "--pi-fl", "--pi-tinte", "--pi-leise", "--pi-ln", "--pi-akzent", "--pi-ok", "--pi-warn"]) expect(SPEZIAL_CSS, j).toContain(`var(${j},`);
+    const stil = fs.readFileSync(path.resolve(__dirname, "../stil.js"), "utf8");
+    for (const j of ["--pi-hoch", "--pi-fl", "--pi-tinte", "--pi-leise", "--pi-ln", "--pi-akzent", "--pi-ok", "--pi-warn"]) expect(stil, j).toContain(`${j}:`);
   });
 });
 

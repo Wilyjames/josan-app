@@ -1,0 +1,113 @@
+{
+ "fremdeHosts": [],
+ "befunde": [
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/baustelle-hell-390.png",
+   "d": "baustelle",
+   "breite": 390,
+   "thema": "hell",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
+  },
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/baustelle-dunkel-390.png",
+   "d": "baustelle",
+   "breite": 390,
+   "thema": "dunkel",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
+  },
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/baustelle-hell-1280.png",
+   "d": "baustelle",
+   "breite": 1280,
+   "thema": "hell",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
+  },
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/baustelle-dunkel-1280.png",
+   "d": "baustelle",
+   "breite": 1280,
+   "thema": "dunkel",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
+  },
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/mitarbeiter-hell-390.png",
+   "d": "mitarbeiter",
+   "breite": 390,
+   "thema": "hell",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
+  },
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/mitarbeiter-dunkel-390.png",
+   "d": "mitarbeiter",
+   "breite": 390,
+   "thema": "dunkel",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
+  },
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/mitarbeiter-hell-1280.png",
+   "d": "mitarbeiter",
+   "breite": 1280,
+   "thema": "hell",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
+  },
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/mitarbeiter-dunkel-1280.png",
+   "d": "mitarbeiter",
+   "breite": 1280,
+   "thema": "dunkel",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
+  },
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/wochenplan-hell-390.png",
+   "d": "wochenplan",
+   "breite": 390,
+   "thema": "hell",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
+  },
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/wochenplan-dunkel-390.png",
+   "d": "wochenplan",
+   "breite": 390,
+   "thema": "dunkel",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
+  },
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/wochenplan-hell-1280.png",
+   "d": "wochenplan",
+   "breite": 1280,
+   "thema": "hell",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
+  },
+  {
+   "datei": "docs/planspiel-1215/jumeau-1218/captures/innen/wochenplan-dunkel-1280.png",
+   "d": "wochenplan",
+   "breite": 1280,
+   "thema": "dunkel",
+   "horizontal": false,
+   "fokusSichtbar": true,
+   "fehler": []
+  }
+ ]
+}
