@@ -9,6 +9,7 @@ Règles :
   - ligne ajoutée à App.jsx, à AssistentFrage.jsx ou à un fichier épinglé : modifier sur place, ou créer un fichier ;
   - stash, --no-verify, force-push, PR.
 - Toute nouveauté passe sous une clé AUS. Une migration est seulement ÉCRITE, jamais appliquée. Build ≤ 140 assets avec de fausses variables VITE_SUPABASE_* (y compris _PRODUKTION et _STAGING). Vitest avec --maxWorkers ≤ 2.
+- RÈGLE CHEFIN 18.12 : toutes les 15 min (au plus tard 20) ReadNotifications + « SYNC C hh:mm UTC : lot · étape · prochain point · bloqué ? » à la coordination (rappel send_later replanifié à chaque fois) ; séries longues en arrière-plan.
 - État publié toutes les 10 min : sur la branche courante ET sur reprise/plan-1217 (docs/plan-1217/etat/C.md seul).
 
 ## PASSÉ — tous les lots de C (« PROD » = contenu dans la pose en prod reprise/pose-1217-i f0f94a710b)
@@ -92,4 +93,4 @@ progress : 2026-12-18T17:08:51Z debut UTC 3/4
 4. « C LOT 24 PRÊT reprise/c24-garde-f-1217 <sha> » à session_016ocQJatBBaZirdExaWcnyL : UTC, Berlin, build, tableau des rouges restants.
 5. C26 LIVRÉ (b3d060a6f5, message envoyé). Ne pas coder les trous sans accord de la coordination.
 
-_Mis à jour : 2026-12-18T18:28:28Z UTC — 19:28 Berlin_
+_Mis à jour : 2026-12-18T18:38:36Z UTC — 19:38 Berlin_

@@ -27,7 +27,7 @@ Commits : d7db601e73 (1-4), (5), 6e53cc698e (6), 4a91a82c3b (7), 94a848ee8d (8).
 - Aucune migration delta : rien à poser en base.
 
 ## PRÉSENT (18.12 ~18:05 UTC)
-reprise/rouges-1218 @ 8e1aacca51. ⚠ outils/run-tests.sh ne garde que « Tests » : un échec de suite s'y lit « skipped » (signalé à la coordination). Banc large 236 fichiers relancé avec scratchpad/run2.sh (garde « Test Files »), UTC (L2-utc.txt) puis Berlin (L2-ber.txt).
+reprise/rouges-1218 @ 8e1aacca51. ⚠ outils/run-tests.sh ne garde que « Tests » : un échec de suite s'y lit « skipped » (signalé à la coordination). Banc large 236 fichiers relancé avec scratchpad/run2.sh (garde « Test Files »), UTC (L2-utc.txt) puis Berlin (L2-ber.txt). — UTC 105/236 à 18:30 UTC
 
 ## FUTUR
 Rapport final « ROUGES LOT 1 PRÊT » après le banc large ; à la pose : banc sicherheit Planspiel.
