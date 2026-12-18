@@ -1,6 +1,6 @@
 // PLANSPIEL-3 · 18.12.2026 — banc de l'intérieur Projekte / Aufträge (lesen/innen/projekte.js).
 import { describe, it, expect } from "vitest";
-import { lesenInnenProjekte, INNEN_SCHLUESSEL } from "../projekte.js";
+import { lesenInnenProjekte, INNEN_SCHLUESSEL, INNEN_PROJEKTE_SCHALTER } from "../projekte.js";
 import { NICHT_GELESEN } from "../_innen.js";
 import { VERTRAG, quellePur, daten, wocheKw51 } from "./_domaenen-hilfe.js";
 
@@ -23,6 +23,7 @@ const O = { heute: "2026-12-18", rechte: ["projekte"] };
 describe("Projekte / Aufträge", () => {
   it("contrat, clé ; KW 51 : p1 (4 Schichten A-100) et p3 ; p2 hors KW ; Nachtrag eingereicht", () => {
     expect(INNEN_SCHLUESSEL).toBe("planspiel:innen_projekte_1218");
+    expect(INNEN_PROJEKTE_SCHALTER).toBe(INNEN_SCHLUESSEL);
     const r = lesenInnenProjekte(Q, { ...O, profil: "projektmanager" });
     for (const k of VERTRAG) expect(r).toHaveProperty(k);
     expect(r.objekte.map((o) => o.id)).toEqual(["nachtrag:n1", "projekt:p1", "projekt:p3"]);

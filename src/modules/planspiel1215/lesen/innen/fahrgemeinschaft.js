@@ -22,6 +22,7 @@ import {
 import { kwGrenzen, kwVon, inKw } from "./kw.js";
 
 export const DOMAENE = "fahrgemeinschaft";
+export const INNEN_FAHRGEMEINSCHAFT_SCHALTER = "planspiel:innen_fahrgemeinschaft_1218";   // littérale : scripts/messung-schalter-manifest.mjs la lit
 export const INNEN_SCHLUESSEL = innenSchluessel(DOMAENE);
 export const ANSICHTEN = Object.freeze(["fahrgemeinschaft"]);
 export const QUELLEN = Object.freeze(["fahrgemeinschaften", "vorschlaege", "probleme", "baustellen", "mitarbeiter", "signale"]);

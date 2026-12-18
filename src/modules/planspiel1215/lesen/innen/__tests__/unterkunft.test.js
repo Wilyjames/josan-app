@@ -1,6 +1,6 @@
 // PLANSPIEL-3 · 18.12.2026 — banc de l'intérieur Unterkunft (lesen/innen/unterkunft.js).
 import { describe, it, expect } from "vitest";
-import { lesenInnenUnterkunft, INNEN_SCHLUESSEL } from "../unterkunft.js";
+import { lesenInnenUnterkunft, INNEN_SCHLUESSEL, INNEN_UNTERKUNFT_SCHALTER } from "../unterkunft.js";
 import { NICHT_GELESEN } from "../_innen.js";
 import { VERTRAG, quellePur, daten } from "./_domaenen-hilfe.js";
 
@@ -21,6 +21,7 @@ const O = { heute: "2026-12-18", rechte: ["unterkunft", "plan"] };
 describe("Unterkunft", () => {
   it("contrat, clé, KW de heute : 2 Belegungen en KW 51 (période + belegt), lien Baustelle", () => {
     expect(INNEN_SCHLUESSEL).toBe("planspiel:innen_unterkunft_1218");
+    expect(INNEN_UNTERKUNFT_SCHALTER).toBe(INNEN_SCHLUESSEL);
     const r = lesenInnenUnterkunft(Q, { ...O, profil: "unterkunft" });
     for (const k of VERTRAG) expect(r).toHaveProperty(k);
     expect(r.stand.kw).toBe("2026-W51");

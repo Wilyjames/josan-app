@@ -1,6 +1,6 @@
 // PLANSPIEL-3 · 18.12.2026 — banc de l'intérieur Anträge (lesen/innen/antraege.js).
 import { describe, it, expect } from "vitest";
-import { lesenInnenAntraege, antragArtText, INNEN_SCHLUESSEL, ABLAUF_IDS } from "../antraege.js";
+import { lesenInnenAntraege, antragArtText, INNEN_SCHLUESSEL, INNEN_ANTRAEGE_SCHALTER, ABLAUF_IDS } from "../antraege.js";
 import { NICHT_GELESEN } from "../_innen.js";
 import { VERTRAG, quellePur, daten } from "./_domaenen-hilfe.js";
 
@@ -20,6 +20,7 @@ const O = { heute: "2026-12-18", rechte: ["antr"] };
 describe("Anträge", () => {
   it("contrat, clé ; KW 51 : a1, a3, a5 (Abwesenheit) ; jamais a2 (Vorschuss)", () => {
     expect(INNEN_SCHLUESSEL).toBe("planspiel:innen_antraege_1218");
+    expect(INNEN_ANTRAEGE_SCHALTER).toBe(INNEN_SCHLUESSEL);
     const r = lesenInnenAntraege(Q, { ...O, profil: "verwaltung" });
     for (const k of VERTRAG) expect(r).toHaveProperty(k);
     expect(r.objekte.map((o) => [o.id, o.titel, o.zustandText])).toEqual([

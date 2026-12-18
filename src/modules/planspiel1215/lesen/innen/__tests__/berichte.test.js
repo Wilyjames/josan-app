@@ -1,6 +1,6 @@
 // PLANSPIEL-3 · 18.12.2026 — banc de l'intérieur Tagesberichte / LN (lesen/innen/berichte.js).
 import { describe, it, expect } from "vitest";
-import { lesenInnenBerichte, INNEN_SCHLUESSEL, KEIN_RECHT } from "../berichte.js";
+import { lesenInnenBerichte, INNEN_SCHLUESSEL, INNEN_BERICHTE_SCHALTER, KEIN_RECHT } from "../berichte.js";
 import { NICHT_GELESEN } from "../_innen.js";
 import { VERTRAG, quellePur, daten, wocheKw51 } from "./_domaenen-hilfe.js";
 
@@ -18,6 +18,7 @@ const O = { heute: "2026-12-18" };
 describe("Tagesberichte / LN", () => {
   it("contrat, clé ; les deux parties avec les deux écrans", () => {
     expect(INNEN_SCHLUESSEL).toBe("planspiel:innen_berichte_1218");
+    expect(INNEN_BERICHTE_SCHALTER).toBe(INNEN_SCHLUESSEL);
     const r = lesenInnenBerichte(Q, { ...O, profil: "chefin", rechte: ["berichte", "ln"] });
     for (const k of VERTRAG) expect(r).toHaveProperty(k);
     const o = Object.fromEntries(r.objekte.map((x) => [x.id, x]));

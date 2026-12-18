@@ -1,6 +1,6 @@
 // PLANSPIEL-3 · 18.12.2026 — banc de l'intérieur Wochenplan (lesen/innen/wochenplan.js).
 import { describe, it, expect } from "vitest";
-import { lesenInnenWochenplan, INNEN_SCHLUESSEL } from "../wochenplan.js";
+import { lesenInnenWochenplan, INNEN_SCHLUESSEL, INNEN_WOCHENPLAN_SCHALTER } from "../wochenplan.js";
 import { NICHT_GELESEN } from "../_innen.js";
 import { VERTRAG, quellePur, daten, wocheKw51 } from "./_domaenen-hilfe.js";
 
@@ -16,6 +16,7 @@ const O = { heute: "2026-12-18", rechte: ["plan"] };
 describe("Wochenplan", () => {
   it("contrat, clé ; KW 51 : Kästen, Schichten, couverture, Lücken, storniert", () => {
     expect(INNEN_SCHLUESSEL).toBe("planspiel:innen_wochenplan_1218");
+    expect(INNEN_WOCHENPLAN_SCHALTER).toBe(INNEN_SCHLUESSEL);
     const r = lesenInnenWochenplan(Q, { ...O, profil: "einsatzleiter" });
     for (const k of VERTRAG) expect(r).toHaveProperty(k);
     const o = Object.fromEntries(r.objekte.map((x) => [x.id, x]));

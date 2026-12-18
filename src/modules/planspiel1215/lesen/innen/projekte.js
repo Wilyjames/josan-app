@@ -19,6 +19,7 @@ import {
 import { kwGrenzen, kwVon, inKw, ueberlapptKw } from "./kw.js";
 
 export const DOMAENE = "projekte";
+export const INNEN_PROJEKTE_SCHALTER = "planspiel:innen_projekte_1218";   // littérale : scripts/messung-schalter-manifest.mjs la lit
 export const INNEN_SCHLUESSEL = innenSchluessel(DOMAENE);
 export const ANSICHTEN = Object.freeze(["projekte"]);
 export const QUELLEN = Object.freeze(["projekte", "nachtraege", "weeks", "baustellen", "signale"]);

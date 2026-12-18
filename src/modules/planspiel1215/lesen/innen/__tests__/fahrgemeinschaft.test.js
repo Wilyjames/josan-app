@@ -1,6 +1,6 @@
 // PLANSPIEL-3 · 18.12.2026 — banc de l'intérieur Fahrgemeinschaft (lesen/innen/fahrgemeinschaft.js).
 import { describe, it, expect } from "vitest";
-import { lesenInnenFahrgemeinschaft, INNEN_SCHLUESSEL } from "../fahrgemeinschaft.js";
+import { lesenInnenFahrgemeinschaft, INNEN_SCHLUESSEL, INNEN_FAHRGEMEINSCHAFT_SCHALTER } from "../fahrgemeinschaft.js";
 import { NICHT_GELESEN } from "../_innen.js";
 import { VERTRAG, quellePur, daten } from "./_domaenen-hilfe.js";
 
@@ -21,6 +21,7 @@ const O = { heute: "2026-12-18", rechte: ["fahrgemeinschaft"] };
 describe("Fahrgemeinschaft", () => {
   it("contrat, clé, KW 51 : f1 + Vorschlag v1 + Problem, liens", () => {
     expect(INNEN_SCHLUESSEL).toBe("planspiel:innen_fahrgemeinschaft_1218");
+    expect(INNEN_FAHRGEMEINSCHAFT_SCHALTER).toBe(INNEN_SCHLUESSEL);
     const r = lesenInnenFahrgemeinschaft(Q, { ...O, profil: "fahrgemeinschaft" });
     for (const k of VERTRAG) expect(r).toHaveProperty(k);
     expect(r.objekte.map((o) => o.id)).toEqual(["fahrgemeinschaft:f1", "problem:p1", "vorschlag:v1"]);

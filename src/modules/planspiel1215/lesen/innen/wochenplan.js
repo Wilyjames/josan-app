@@ -23,6 +23,7 @@ import {
 import { kwGrenzen, kwVon, inKw } from "./kw.js";
 
 export const DOMAENE = "wochenplan";
+export const INNEN_WOCHENPLAN_SCHALTER = "planspiel:innen_wochenplan_1218";   // littérale : scripts/messung-schalter-manifest.mjs la lit
 export const INNEN_SCHLUESSEL = innenSchluessel(DOMAENE);
 export const ANSICHTEN = Object.freeze(["plan"]);
 export const QUELLEN = Object.freeze(["weeks", "sperren", "baustellen", "mitarbeiter", "signale"]);
