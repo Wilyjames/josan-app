@@ -95,3 +95,17 @@ describe("③ les exécuteurs restent, plafonnés", () => {
     }
   });
 });
+
+describe("④ ln : seul le Nachtrag est plafonné (décision COORD 23:16) — Nachtrag = Projekt", () => {
+  it("« Nachtrag abrechnen » ≤ 2 sous chaque porte, exécuteur gardé ; la facturation LN reste comme avant", async () => {
+    const ln = await import("../wirkung/ln.js");
+    for (const keys of FAELLE) {
+      wirkungKarteSetzen((k) => keys.includes(k)); _bancGestenLeeren(); ln.registrieren();
+      const g = gesteVon(ln.LN_NACHTRAG_ID);
+      expect([keys.join("+"), typeof g.ausfuehren, g.deckelGrund]).toEqual([keys.join("+"), "function", ln.LN_NACHTRAG_GRUND]);
+      expect(CTX.map((c) => gesteDeckel(g, c)).every((d) => d <= 2)).toBe(true);
+      expect(gestenAlle().filter((x) => x.deckelGrund === ln.LN_NACHTRAG_GRUND).map((x) => x.id)).toEqual([ln.LN_NACHTRAG_ID]);
+    }
+    expect(gesteDeckel(gesteVon("ln.ln.rechnungBestaetigen.rechnungBestaetigenMitPlan"), {})).toBe(4);   // inchangé : facturation, ni paie ni projet
+  });
+});
