@@ -52,3 +52,9 @@ Mission : étude V2-1 §16 Lot B. Découpage : **3a = la Lage V2 complète** (fa
 - **LOT 3b-1 PRÊT** (4b10c52394) : libellés §10.2 = modèle pur + ligne commune (`libellDazu`), clé concept:v2_libellen_1218 AUS ;
   libellen-1218 8/8 UTC ET Berlin (R53, R54, Machbarkeit adaptée). Montage dans les écrans V1 (3b-2) : NON fait — hôtes gardés à l'octet
   (AppZwilling.jsx) ou dossiers d'autres fenêtres (selbst/, mz/) : proposé à la coordination (fiche concept-v2-libellen-1218.md).
+- keine-paie (pose k 533fe87f9c) : **PRÊT** reprise/v2-terrain-paie-1218 @ 04754feca4 (maEcht.js pur, porte injectée) ; fusionné dans v2-terrain-3-1218 (5d2a49b44b).
+- **3b-2 (18.12)** : libellés montés en complétant des lignes existantes (0 ligne ajoutée, AUS = l'élément lui-même) :
+  Wochenplan → planHost.jsx + libellen/PlanAbdeckung.jsx (prévision calculée UNE fois, passée par la prop `abdeckung` existante ; AppZwilling.jsx à l'octet ; geste = la semaine du plan) ·
+  Machbarkeit → WochePruefen.jsx (résultat déjà calculé ; « gemeinsam » si `fehlen` présent) · Digitaler Zwilling → TeamCockpit.jsx (R53, geste = tuile « offene Tage ») ·
+  Kraftstoff → KraftstoffLeitstand.jsx (R54, 192 lignes gardées, geste = « Belege & Konten »). Selbst → V2-SELBST, MZ → V2-MZ (pas moi).
+  libellen-1218 15/15 UTC ET Berlin ; woche-pruefen, paar, design-cockpit-jahr, f5b, ecrans-echt, ecrans-172, keine-paie 159, terrain, lage-voll, audit-schirm 620 : verts. Build 142 assets, 0 hôte.
