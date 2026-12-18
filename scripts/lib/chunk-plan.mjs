@@ -87,6 +87,16 @@ export const VENDOR_EXPORT = /node_modules\/(xlsx|pdf-lib|@pdf-lib\/[^/]+|pako)\
 export const VENDOR_EXPORT_MIT = ["/src/lib/excel.js", "/src/lib/dokument/original/index.js", "/src/lib/dokument/original/checkliste.js", "/src/lib/dokument/original/kontrolle.js", "/src/lib/dokument/original/lnw.js", "/src/lib/dokument/original/werkzeug.js", "/src/lib/dokument/original/laden.js"];
 /** FIX-VITESSE 1216 : sous AN, l'import « xlsx » de registerV5.js (démarrage) va vers les adresses de cellules recopiées. */
 export const VENDOR_EXPORT_UMLEITUNG = { von: "/src/modules/ln/registerV5.js", nach: "/src/lib/xlsxZellen.js" };
+/** VITESSE 1218 (coordination, ordre de la Chefin du 18.12 : « les écrans du jumeau doivent être ultra rapides … surtout au
+ *  démarrage ») — interrupteur de BUILD `VITE_PERF_VITESSE_1218` (« an » seul ; build-schalter.json). Sous AN, deux imports
+ *  STATIQUES d'App.jsx (fichier épinglé : son texte ne bouge pas) sont résolus vers leur relais à la demande (voisins,
+ *  `faul(…, { still: true })` + préchargement `nachDemStart`) : la bande Zwilling des écrans et les hôtes f5b quittent
+ *  `geteilt`, chargé à chaque démarrage. AUS : la résolution d'avant, le même découpage, octet pour octet. Sous vitest :
+ *  jamais (build seulement) — les bancs lisent les sources telles quelles. Mesure : docs/plan-1217/vitesse/. */
+export const VITESSE_1218_UMLEITUNGEN = Object.freeze([
+  { von: "/src/legacy/App.jsx", quelle: "../modules/zwillingRegler/etape5/ZwillingModulBand.jsx", nach: "/src/modules/zwillingRegler/etape5/ZwillingModulBandFaul.js" },
+  { von: "/src/legacy/App.jsx", quelle: "../modules/zwillingRegler/f5bAppHosts.js", nach: "/src/modules/zwillingRegler/f5bAppHostsFaul.jsx" },
+]);
 const NM = /node_modules|^\0@oxc-project\+runtime@/;   // HF-IOS 30.11 : les aides de compilation (build.target safari14) comptent comme node_modules — aucun morceau de plus
 const SRC = /\/src\//;
 const norm = (id) => String(id).split("\\").join("/");
@@ -177,7 +187,15 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
       if (source === "xlsx" && importer && norm(importer).endsWith(VENDOR_EXPORT_UMLEITUNG.von)) return this.resolve("." + VENDOR_EXPORT_UMLEITUNG.nach, process.cwd() + "/index.html", { skipSelf: true });
       return null;
     } };
-  return { plugin: exportAn ? [plugin, umleitung] : plugin, gruppen, plan: () => plan };
+  // VITESSE 1218 (AN seulement) : même mécanisme que la redirection xlsx ci-dessus (`enforce: "pre"`, build seulement).
+  const vitesseAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_VITESSE_1218 === "an";
+  const vitesse = { name: "vitesse-1218-faul-hosts", apply: "build", enforce: "pre",
+    resolveId(source, importer) {
+      const u = importer && VITESSE_1218_UMLEITUNGEN.find((x) => x.quelle === source && norm(importer).endsWith(x.von));
+      return u ? this.resolve("." + u.nach, process.cwd() + "/index.html", { skipSelf: true }) : null;
+    } };
+  const plugins = [plugin, ...(exportAn ? [umleitung] : []), ...(vitesseAn ? [vitesse] : [])];
+  return { plugin: plugins.length === 1 ? plugin : plugins, gruppen, plan: () => plan };
 }
 
 /** Die Grenze des Service Workers (`public/sw.js`, MAX_ASSETS) aus seinem Text. */

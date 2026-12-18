@@ -127,7 +127,7 @@ if (CPU > 1) await cdp.send("Emulation.setCPUThrottlingRate", { rate: CPU });
 // journal réseau (horloge du banc, ms)
 const T = () => performance.now();
 const netz = new Map();   // requestId → { url, s, e, b, typ }
-cdp.on("Network.requestWillBeSent", (e) => { if (!netz.has(e.requestId)) netz.set(e.requestId, { url: e.request.url, s: T(), e: -1, b: 0, typ: e.type }); });
+cdp.on("Network.requestWillBeSent", (e) => { if (!netz.has(e.requestId)) netz.set(e.requestId, { url: e.request.url, s: T(), e: -1, b: 0, typ: e.type, m: e.request.method, body: (e.request.postData || "").slice(0, 160) }); });
 cdp.on("Network.loadingFinished", (e) => { const x = netz.get(e.requestId); if (x) { x.e = T(); x.b = e.encodedDataLength; } });
 cdp.on("Network.loadingFailed", (e) => { const x = netz.get(e.requestId); if (x) { x.e = T(); x.fehl = true; } });
 const offen = () => [...netz.values()].some((x) => x.e < 0 && !/websocket/i.test(x.typ || ""));
@@ -214,5 +214,8 @@ for (const name of String(arg("schirme", "")).split("|").filter(Boolean)) {
 aus.fremd_abgewiesen = [...netz.values()].filter((x) => x.fehl && !x.url.startsWith(APP) && !x.url.startsWith(SUPA)).length;
 await browser.close(); statisch.close(); supa.close();
 if (arg("json")) fs.writeFileSync(arg("json"), JSON.stringify(aus, null, 1));
+// --protokoll <fichier> : chaque requête Supabase (ms depuis la connexion, méthode, chemin, clé, début du corps)
+if (arg("protokoll")) fs.writeFileSync(arg("protokoll"), [...netz.values()].filter((x) => x.url.startsWith(SUPA)).sort((a, b) => a.s - b.s)
+  .map((x) => { const u = new URL(x.url); return `${Math.round(x.s - t0)}\t${x.m}\t${u.pathname.replace(/^\/(rest|auth)\/v1\//, "")}\t${decodeURIComponent(u.search).slice(0, 140)}\t${x.body}`; }).join("\n") + "\n");
 console.log(JSON.stringify(aus, null, 1));
 process.exit(0);
