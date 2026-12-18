@@ -13,7 +13,7 @@ const BUEHNE = `
 import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
-import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
+import { setVerlaufAkteur } from "src/lib/verlauf.js";
 import { setRechteZeilen } from "src/lib/rechteSpeicher.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { V2Vergleich } from "src/modules/v2/ansicht/V2Vergleich.jsx";
@@ -21,13 +21,20 @@ import { V2Krise } from "src/modules/v2/ansicht/V2Krise.jsx";
 import { appStandMelden } from "src/modules/v2/anschluss/appStand.js";
 import { _rechnenPauseSetzen } from "src/modules/v2/anschluss/rechnen.js";
 import { _laufZaehler } from "src/modules/v2/anschluss/echt.js";
+import { v2WerkzeugVersion } from "src/modules/v2/anschluss/werkzeugTor.js";
+import { appStandVersion } from "src/modules/v2/anschluss/appStand.js";
 import { grosseWelt } from "src/modules/v2/anschluss/mess/grosseWelt.js";
 const STAND = grosseWelt({ kaesten: 12, personen: 36, seed: 7, doppelt: 0.1 });
 window.__rechnungen = () => _laufZaehler();
+// LOT 4f : la bande des sources charge à la demande les outils des métiers (werkzeugTor) et les parts lues (appStand) ;
+// chaque arrivée est une NOUVELLE version des entrées, donc un calcul de plus (un calcul par version, LOT 6/7).
+window.__versionen = () => v2WerkzeugVersion() + appStandVersion();
 window.__zeigen = (ansicht) => {
   const karte = { "concept:v2_ecran_vergleich_1217": "an", "concept:v2_ecran_krise_1217": "an", "concept:v2_echte_daten_1217": "an" };
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
-  akteurLeserSetzen(() => ({ name: "", rolle: "einsatzleiter", drole: "einsatzleiter" }));   // LOT 4e : le filtre de droits lit le profil courant et la table
+  // LOT 4e : le filtre de droits lit le profil courant et la table. Le profil passe par la porte de l'app (verlauf.js
+  // setVerlaufAkteur) : verlauf.js, chargé plus tard par la bande des sources, re-pose le lecteur d'acteur (akteurKarte) sur SON acteur.
+  setVerlaufAkteur({ name: "", rolle: "einsatzleiter", drole: "einsatzleiter" });
   setRechteZeilen([{ rolle: "einsatzleiter", permission: "ansicht.plan" }, { rolle: "einsatzleiter", permission: "ansicht.antr" }]);
   _rechnenPauseSetzen(() => new Promise((ok) => setTimeout(ok, 400)));
   appStandMelden(STAND, { an: () => true });
@@ -68,6 +75,7 @@ describe("V2-RACCORD LOT 7 · progression et interruption dans Chromium (clé AN
       if (!c.browser) return ctx.skip(c.grund);
       const page = await seite({ breite, dunkel });
       await page.evaluate(() => window.__zeigen("krise"));
+      const versionen0 = await page.evaluate(() => window.__versionen());
       const band = page.locator('[data-anker="v2.krise"][data-v2-wartet] [data-v2-rechnen="laeuft"]');
       await band.waitFor();
       expect(await band.getAttribute("role")).toBe("status");
@@ -88,12 +96,15 @@ describe("V2-RACCORD LOT 7 · progression et interruption dans Chromium (clé AN
       expect(await page.locator("[data-v2-wartet]").count()).toBe(0);
       await knipsen(page, `fortschritt-fertig-${wo}`);
       // retour : tout est dans le cache partagé, aucune attente ni second calcul
+      // un calcul pour la semaine, plus un au plus par version d'entrée arrivée pendant le calcul (outils, parts du relais)
       const vorher = await page.evaluate(() => window.__rechnungen());
-      expect(vorher).toBe(1);
+      const neueVersionen = (await page.evaluate(() => window.__versionen())) - versionen0;
+      expect(vorher).toBeGreaterThanOrEqual(1);
+      expect(vorher - 1, `${wo} : calculs sans nouvelle version d'entrée`).toBeLessThanOrEqual(neueVersionen);
       await page.evaluate(() => window.__zeigen("vergleich"));
       await page.locator('[data-anker="v2.vergleich"][data-echt] [data-tabelle="vergleich"]').waitFor({ state: "attached" });
       expect(await page.locator("[data-v2-wartet]").count()).toBe(0);
-      expect(await page.evaluate(() => window.__rechnungen())).toBe(1);
+      expect(await page.evaluate(() => window.__rechnungen())).toBe(vorher);   // Vergleich : aucun second calcul
       expect(page.anfragen, wo).toEqual([]);
       expect(page.fehler, wo).toEqual([]);
       await page.context().close();
