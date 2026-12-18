@@ -144,6 +144,9 @@ describe("INTÉRIEURS 1218 · Chromium", () => {
       await klick(page, "prof.chefin"); await geladen(page); await page.waitForTimeout(300);
       const z = await zustand(page);
       expect(z.schicht).toBe(true);
+      // la vue spéciale du profil (PLANSPIEL-3) : ses Abläufe et ses échanges, jamais la paie
+      expect(z.text).toMatch(/Meine Abläufe/); expect(z.text).toMatch(/Austausch/);
+      expect(z.text).not.toMatch(/Stundenlohn|IBAN|99[.,]99/);
       await page.locator(".ps1215 .pli .pli-einst", { hasText: "Einstellen" }).click(); await page.waitForTimeout(400);
       const n = await zustand(page);
       expect(n.schicht).toBe(false); expect(n.seite).toBe(true); expect(n.reiter).toBe("stellen");
