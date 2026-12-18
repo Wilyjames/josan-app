@@ -64,6 +64,27 @@ export function wochenplanGitter(innen) {
   return { zeilen, woche, sperren };
 }
 
+/** Titres allemands des domaines pour le fil d'Ariane (LOT 11b : « Stadt › Baustelle › BS Nord », jamais un nom brut). */
+export const DOMAENE_TITEL = Object.freeze({ baustelle: "Baustelle", mitarbeiter: "Mitarbeiter", wochenplan: "Wochenplan" });
+/**
+ * Fil d'Ariane par défaut quand l'hôte n'en passe pas : Stadt › <Domaine> › <élément>. L'hôte garde la main (prop pfad).
+ * L'élément : le titre de l'intérieur (Baustelle), la personne seule (Mitarbeiter), la KW (Wochenplan).
+ */
+export function pfadVon(domaene, innen) {
+  const d = DOMAENE_TITEL[domaene] || "Innen";
+  const pfad = [{ titel: "Stadt", ziel: "stadt" }, { titel: d, ziel: `innen:${domaene}` }];
+  const I = innen && typeof innen === "object" ? innen : {};
+  let el = null;
+  if (domaene === "baustelle") el = I.uebersicht ? `Übersicht ${kwText(I.kw)}` : I.titel && I.titel !== d ? I.titel : null;
+  if (domaene === "mitarbeiter") el = Array.isArray(I.objekte) && I.objekte.length === 1 ? I.objekte[0].anzeige || null : I.kw ? kwText(I.kw) : null;
+  if (domaene === "wochenplan") el = I.stand && typeof I.stand === "object" && I.stand.kw ? kwText(I.stand.kw) : null;
+  if (el) pfad.push({ titel: el });
+  else pfad[1] = { titel: d };
+  return pfad;
+}
+const hatPfad = (p) => Array.isArray(p) && p.length > 0;
+export const pfadOder = (props, domaene) => (hatPfad(props.pfad) ? props.pfad : pfadVon(domaene, props.innen));
+
 /** Feuille de style des vues spéciales : rem seulement (1px pour les traits), focus visible. Couleurs = jetons --pi-* de
  *  stil.js (PLANSPIEL-2) : le thème clair / sombre suit InnenAnsicht ; repli = jetons clairs de l'app. */
 export const SPEZIAL_CSS = `

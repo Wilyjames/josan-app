@@ -38,11 +38,13 @@ export const SIGNALE = Object.freeze({
   pflicht_vor_einsatz: "Pflicht vor dem Einsatz", anforderung_ueberfaellig_bestaetigung: "Bestätigung überfällig",
   anforderung_ueberfaellig_verfuegbarkeit: "Verfügbarkeit überfällig",
 });
-const SCHIRME = [
+export const SCHIRME = [
   [/^src\/modules\/(einsatzsteuerung|wochenplan|bestaetigung)\//, { view: "plan" }],
   [/^src\/modules\/(ma|maB3|maHeute|ma-design|maDesign2)\//, { ma: "plan" }],
   [/./, null],
 ];
+/** « 1 Lücke » / « 2 Lücken » (LOT 11b). */
+export const lueckenText = (n) => `${n} ${n === 1 ? "Lücke" : "Lücken"}`;
 const SPUR = Object.freeze({ F: "Früh", T: "Tag", S: "Spät", N: "Nacht" });
 const storniert = (d) => /storn|abgesagt|entf/i.test(txt(d && d.status));
 const norm = (n) => txt(n).normalize("NFC").toLowerCase().replace(/\s+/g, " ");
@@ -103,7 +105,7 @@ export function lesenInnenWochenplan(quellen = {}, { profil = null, heute = null
       }
       (st ? ab.storniert : luecke ? ab.luecken : ab.besetzt).push(sid);
     }
-    objekte.push({ id: kid, art: "kasten", titel: titel || "Kasten", zustand: kLuecken ? "luecken" : "ok", zustandText: kLuecken ? `${kLuecken} Lücke(n)` : "besetzt",
+    objekte.push({ id: kid, art: "kasten", titel: titel || "Kasten", zustand: kLuecken ? "luecken" : "ok", zustandText: kLuecken ? lueckenText(kLuecken) : "besetzt",
       stand: NICHT_GELESEN, werte: { tage: tage.length, spur: spur || "—", luecken: kLuecken }, innen: "baustelle" });
     const bid = titel && bauId ? bauId(titel) : null;
     if (bid) links.push({ von: kid, nach: `baustelle:${bid}`, art: "baustelle" });
@@ -116,7 +118,7 @@ export function lesenInnenWochenplan(quellen = {}, { profil = null, heute = null
     N.add(txt(s.maId), "");
   }
   if (woche) objekte.push({ id: `woche:${g.kw}`, art: "woche", titel: `KW ${Number(g.kw.slice(-2))}`, zustand: luecken ? "luecken" : "ok",
-    zustandText: luecken ? `${luecken} Lücke(n)` : "alle Schichten besetzt", stand: NICHT_GELESEN,
+    zustandText: luecken ? lueckenText(luecken) : "alle Schichten besetzt", stand: NICHT_GELESEN,
     werte: { schichten, besetzt: besetzteSchichten, luecken }, innen: null });
   if (W && g && !woche) nichtGelesen.push({ id: "woche", text: `KW ${Number(g.kw.slice(-2))}: keine Woche im Plan angelegt.` });
 

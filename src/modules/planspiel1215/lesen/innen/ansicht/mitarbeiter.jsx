@@ -3,7 +3,7 @@
 // (période seulement, jamais le lieu), sa Fahrgemeinschaft. Absence : « abwesend », jamais le motif.
 // Lecture seule. Clé planspiel:innen_ansicht_1218 (AUS), lue par l'hôte.
 import InnenAnsicht from "./InnenAnsicht.jsx";
-import { SPEZIAL_CSS, wochenTage, kwText, zeitraum, tagKurz, liste, gelesen, NICHT_GELESEN } from "./_spezial.js";
+import { pfadOder, SPEZIAL_CSS, wochenTage, kwText, zeitraum, tagKurz, liste, gelesen, NICHT_GELESEN } from "./_spezial.js";
 
 const ROLLE = { fahrer: "Fahrer", mitfahrer: "Mitfahrer" };
 
@@ -75,5 +75,5 @@ export default function MitarbeiterAnsicht(props) {
   const kw = innen && innen.kw;
   const heute = innen && innen.stand && typeof innen.stand === "object" ? innen.stand.heute : null;
   const objektRender = (o, ctx) => (istMa(o) ? <MitarbeiterWoche ma={o} kw={kw} heute={heute} /> : props.objektRender ? props.objektRender(o, ctx) : null);
-  return <InnenAnsicht {...props} objektRender={objektRender} />;
+  return <InnenAnsicht {...props} pfad={pfadOder(props, "mitarbeiter")} objektRender={objektRender} />;
 }

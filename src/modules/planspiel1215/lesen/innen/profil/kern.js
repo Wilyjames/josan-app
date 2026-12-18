@@ -30,6 +30,22 @@ import KATALOG from "../../ablaeufeV2_1216.gen.json";
 import { dranLesen } from "../../ablaeufe.js";
 import { lesenSignale, BUERO } from "../../signale.js";
 import { kwGrenzen, kwVon, inKw } from "../kw.js";
+import { linkVonSchirm } from "../_innen.js";
+import { SCHIRME as S_ANTR } from "../antraege.js";
+import { SCHIRME as S_BAU } from "../baustelle.js";
+import { SCHIRME as S_BER } from "../berichte.js";
+import { SCHIRME as S_FG } from "../fahrgemeinschaft.js";
+import { SCHIRME as S_KOM } from "../kommunikation.js";
+import { SCHIRME as S_PJ } from "../projekte.js";
+import { SCHIRME as S_QM } from "../qm.js";
+import { SCHIRME as S_UNT } from "../unterkunft.js";
+import { SCHIRME as S_VW } from "../verwaltung.js";
+import { SCHIRME as S_WP } from "../wochenplan.js";
+
+// LOT 11b (PLANSPIEL-2) : le lien d'un geste est une adresse profonde (« /?ort=… ») ; les tables des domaines de PLANSPIEL-3,
+// mises bout à bout (sans leur « tout le reste → null »), puis « tout le reste → null » (« nicht gelesen »).
+export const SCHIRME_PROFIL = Object.freeze([...[S_WP, S_BAU, S_ANTR, S_BER, S_FG, S_KOM, S_PJ, S_QM, S_UNT, S_VW]
+  .flatMap((t) => t.filter(([re]) => re.source !== ".")), [/./, null]]);
 
 export const INNEN_PROFILE_SCHALTER = "planspiel:innen_profile_1218";
 export const NICHT_GELESEN = "nicht gelesen";
@@ -101,7 +117,8 @@ export function katalogFuer(p, katalog = KATALOG) {
     for (const s of meine) {
       if (istLohn(a, s) || !txt(s.gesteId)) continue;
       gesten.push({ id: txt(s.gesteId), titel: txt(s.titel), ablauf: txt(a.id), nr: Number(s.nr), art: txt(s.ausloeser && s.ausloeser.art) || null,
-        link: { gesteId: txt(s.gesteId), schirm: txt(s.schirm) || null, recht: txt(s.recht) || null } });
+        schirm: txt(s.schirm) || null, recht: txt(s.recht) || null,
+        link: linkVonSchirm(s.schirm, SCHIRME_PROFIL) || NICHT_GELESEN });
     }
     // passages de pas : un pas de p suivi d'un pas d'un autre profil (et l'inverse) ; « meldet … an »
     for (let i = 0; i < ss.length; i++) {
@@ -248,7 +265,7 @@ export function lesenProfilInnen(quellen = {}, { profil = null, ziel = null, heu
   const h = typeof heute === "string" && /^\d{4}-\d{2}-\d{2}/.test(heute) ? heute.slice(0, 10) : null;
   const r = profilInnenRoh(quellen, { ziel, betrachter: profil, heute: h, kw: kw || (h ? kwVon(h) : null) });
   if (r.verweigert) return r;
-  const links = r.gesten.map((g) => ({ art: "geste", titel: g.titel, gesteId: g.id, schirm: g.link.schirm, ablauf: g.ablauf }));
+  const links = r.gesten.map((g) => ({ art: "geste", titel: g.titel, gesteId: g.id, schirm: g.schirm, link: g.link, ablauf: g.ablauf }));
   return {
     domaene: "profil",
     titel: r.name,

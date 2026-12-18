@@ -50,8 +50,17 @@ describe("contrat et KW de heute", () => {
     expect(r.objekte.ln).toEqual([{ datum: "2026-12-16", status: "geprueft" }]);
     expect(r.objekte.unterkunft).toEqual([{ anzeige: "Anna Muster", von: "2026-12-13", bis: "2026-12-19", belegt: true }]);
     expect(r.signale).toEqual([{ id: "ln_fehlt", name: "LN fehlt", datum: "2026-12-16" }]);
-    expect(r.ablaeufe).toEqual([{ ketteId: "k1", name: "Baustellenende", schritt: "Material zurück", frist: "2026-12-17", fertig: 0, gesamt: 1 }]);
-    expect(r.gesten).toEqual([]);
+    expect(r.ketten).toEqual([{ ketteId: "k1", modellId: "d2_baustellenende", name: "Baustellenende", schritt: "Material zurück", frist: "2026-12-17", fertig: 0, gesamt: 1 }]);
+    // LOT 11b : Abläufe du catalogue reliés aux Schichten (forme du contrat), gestes existants
+    const a = Object.fromEntries(r.ablaeufe.map((x) => [x.ablaufId, x]));
+    expect(a.d1_app_kasten_ausstatten).toMatchObject({ laufend: 2, objekte: ["schicht:2026-12-14-3", "schicht:2026-12-15-3"] });
+    expect(a.d5_ketten_ersatz_schichten).toMatchObject({ laufend: 1, objekte: ["schicht:2026-12-15-3"] });
+    expect(a.d1_app_wochenplan_aufbauen.laufend).toBe(0);
+    expect(a.d1_app_material_planen.objekte).toEqual(["schicht:2026-12-15-3"]);
+    expect(a.d2_ln_pruefung.laufend).toBe(0);
+    for (const x of r.ablaeufe) expect(x.ablaufId, x.ablaufId).not.toMatch(/lohn/i);
+    expect(r.gesten.length).toBeGreaterThan(0);
+    for (const g of r.gesten) expect(g.link === "nicht gelesen" || /^\/\?/.test(g.link), g.gesteId).toBe(true);
   });
   it("heute en KW 52 → autre lecture", () => {
     const r = lesenInnenBaustelle(Q, { heute: "2026-12-22", ziel: "b1", profil: "einsatzleiter" });
@@ -71,7 +80,8 @@ describe("contrat et KW de heute", () => {
     expect(r.titel).toBe("Baustelle");
     for (const k of ["schichten", "unterkunft", "tagesberichte", "ln", "adresse"]) expect(r.objekte[k], k).toBe(NICHT_GELESEN);
     expect(r.signale).toBe(NICHT_GELESEN);
-    expect(r.ablaeufe).toBe(NICHT_GELESEN);
+    expect(r.ketten).toBe(NICHT_GELESEN);
+    for (const x of r.ablaeufe) expect(x.laufend, x.ablaufId).toBe(NICHT_GELESEN);   // jamais 0 sur une source non lue
     expect(r.stand.zahlen.mitarbeiter).toBe(NICHT_GELESEN);
     expect(r.stand.leer).toBe(false);
     const o = lesenInnenBaustelle(Q, { ziel: "b1", profil: "chefin" });
@@ -89,7 +99,7 @@ describe("droits, noms, vie privée", () => {
     expect(lesenInnenBaustelle(Q, { ...OPT, profil: "mitarbeiter" })).toMatchObject({ verweigert: true });
     expect(lesenInnenBaustelle(Q, { ...OPT, profil: "gast" })).toMatchObject({ verweigert: true });
     expect(lesenInnenBaustelle(Q, { ...OPT, profil: "chefin", rechte: { innen: false } })).toMatchObject({ verweigert: true });
-    expect(lesenInnenBaustelle(Q, { heute: "2026-12-18", profil: "chefin" })).toMatchObject({ verweigert: true });
+    expect(lesenInnenBaustelle(Q, { heute: "2026-12-18", profil: "chefin" })).toMatchObject({ uebersicht: true });   // sans ziel : aperçu, plus un refus
   });
   it("noms (règle de la Chefin 18.12 19:23) : tout le bureau les voit (namenRegel) ; un MA jamais", () => {
     for (const p of BUERO) {
@@ -103,7 +113,8 @@ describe("droits, noms, vie privée", () => {
   });
   it("aucun motif, prix, montant, ville de MA, champ inconnu", () => {
     for (const p of ["chefin", "einsatzleiter", "material"]) {
-      const s = JSON.stringify(lesenInnenBaustelle(Q, { ...OPT, profil: p, namen: true }));
+      const r = lesenInnenBaustelle(Q, { ...OPT, profil: p, namen: true });
+      const s = JSON.stringify({ ...r, ablaeufe: null, gesten: null });   // libellés du catalogue = code de l'app, pas des faits
       expect(s, p).not.toMatch(/Krankheit|grund|preis|"lohn"|Pension|Kassel|rang|score/i);
     }
   });
@@ -111,5 +122,28 @@ describe("droits, noms, vie privée", () => {
     const src = fs.readFileSync(path.resolve(__dirname, "../baustelle.js"), "utf8");
     for (const i of [...src.matchAll(/from\s+"([^"]+)"/g)].map((m) => m[1])) expect(i).not.toMatch(/react|supabase|backendFlag|(^|\/)lohn|AbwesenheitenView|vertretungQuelle|woche\.js/i);
     expect(src).not.toMatch(/\bfetch\(|localStorage|new Date\(\)|Date\.now\(/);
+  });
+});
+
+describe("sans ziel : aperçu des Baustellen de la KW (demande de PLANSPIEL)", () => {
+  it("bureau : une ligne par Baustelle avec Schicht, link baustelle:<id>, aucun nom de personne", () => {
+    const r = lesenInnenBaustelle(Q, { heute: "2026-12-18", profil: "chefin" });
+    expect(r.verweigert).toBeUndefined();
+    expect(r.uebersicht).toBe(true);
+    expect(r.titel).toBe("Baustellen");
+    expect(r.objekte).toEqual([{ id: "baustelle:b1", art: "baustelle", titel: "BS Nord", zustand: "ok", zustandText: "besetzt", stand: "nicht gelesen",
+      werte: { schichten: 2, mitarbeiter: 2, luecken: 0 }, innen: "baustelle" }]);
+    expect(r.links).toEqual([{ von: "baustelle:b1", nach: "baustelle:b1", art: "baustelle" }]);
+    expect(JSON.stringify({ ...r, ablaeufe: null, gesten: null })).not.toMatch(/Anna|Bert|Krankheit|Pension|preis/);
+  });
+  it("Mitarbeiter : seulement ses Baustellen ; autre profil : refus ; KW sans Schicht : phrase, jamais 0 inventé", () => {
+    expect(lesenInnenBaustelle(Q, { heute: "2026-12-18", profil: "mitarbeiter", selbst: "m9" }).objekte).toEqual([]);
+    expect(lesenInnenBaustelle(Q, { heute: "2026-12-18", profil: "mitarbeiter", selbst: "m1" }).objekte.map((o) => o.id)).toEqual(["baustelle:b1"]);
+    expect(lesenInnenBaustelle(Q, { heute: "2026-12-18", profil: "mitarbeiter" }).verweigert).toBe(true);
+    const leer = lesenInnenBaustelle(Q, { heute: "2027-03-01", profil: "chefin" });
+    expect(leer.stand.satz).toMatch(/^Keine Baustelle mit Schicht in KW/);
+    const ohne = lesenInnenBaustelle({}, { heute: "2026-12-18", profil: "chefin" });
+    expect(ohne.stand.zahlen.baustellen).toBe("nicht gelesen");
+    for (const a of ohne.ablaeufe) expect(a.laufend).toBe("nicht gelesen");
   });
 });

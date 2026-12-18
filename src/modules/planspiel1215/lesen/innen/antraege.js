@@ -32,7 +32,7 @@ export const ABLAUF_IDS = Object.freeze([
   "d4_antraege_antrag_korrigieren", "d4_antraege_entfallen_kaskade", "d4_antraege_checkin", "d4_antraege_checkin_korrigieren",
 ]);
 export const SIGNALE = Object.freeze({ tausch_offen: "Schichttausch offen" });
-const SCHIRME = [
+export const SCHIRME = [
   [/^src\/modules\/antraege\//, { view: "antr" }],
   [/^src\/modules\/(ma|maB3|ma-einreichen)\//, { ma: "antr" }],
   [/./, null],

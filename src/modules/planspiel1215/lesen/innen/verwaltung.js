@@ -29,7 +29,7 @@ export const ABLAUF_IDS = Object.freeze([
   "d1_app_nachweis_verwaltung", "d1_ma_profil_nachweise", "d1_app_ma_nachweise", "d4_datencenter_dokument_schicht",
 ]);
 export const SIGNALE = Object.freeze({ nachweis_laeuft_ab: "Nachweis läuft ab", dokument_auffaelligkeit: "Dokument auffällig" });
-const SCHIRME = [
+export const SCHIRME = [
   [/^src\/modules\/(verwaltung|stammdaten)\//, { view: "dokumente" }],
   [/^src\/modules\/datencenter\//, { view: "datencenter" }],
   [/^src\/modules\/(ma|maB3|ma-profil)\//, { ma: "profil" }],

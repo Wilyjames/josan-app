@@ -1,6 +1,6 @@
 // PLANSPIEL-3 · 18.12.2026 — LOT 11 : captures des vues spéciales (Baustelle, Mitarbeiter, Wochenplan) avec les données
 // de banc (lesen/innen/ansicht/__tests__/bankdaten.js, KW 51, inventées). Hors de l'app : une page de banc servie par vite
-// (module virtuel), rien dans host/**. Chromium 390 / 1280, clair / sombre. Aucune requête hors 127.0.0.1.
+// (module virtuel), rien dans host/**. Chromium 390 / 1280, clair / sombre ; « baustellen » = l'aperçu sans ziel. Fil d'Ariane : celui des vues (pfadVon), avec « Zurück ». Aucune requête hors 127.0.0.1.
 // Mesures : largeur de défilement = largeur de la fenêtre (pas de défilement horizontal), focus visible au clavier.
 // Usage : node scripts/planspiel-1218/ansicht-captures.mjs [sortie]   (défaut docs/planspiel-1215/jumeau-1218/captures/innen)
 import { createServer } from "vite";
@@ -23,11 +23,11 @@ const bankPlugin = {
 import BaustelleAnsicht from "${A}/baustelle.jsx"; import MitarbeiterAnsicht from "${A}/mitarbeiter.jsx"; import WochenplanAnsicht from "${A}/wochenplan.jsx";
 import { bank } from "${A}/__tests__/bankdaten.js"; import { JETONS } from "${A}/stil.js";
 const p = new URLSearchParams(location.search); const d = p.get("d"), thema = p.get("thema");
-const V = { baustelle: BaustelleAnsicht, mitarbeiter: MitarbeiterAnsicht, wochenplan: WochenplanAnsicht }[d];
+const V = { baustelle: BaustelleAnsicht, baustellen: BaustelleAnsicht, mitarbeiter: MitarbeiterAnsicht, wochenplan: WochenplanAnsicht }[d];
 document.documentElement.style.colorScheme = thema === "dunkel" ? "dark" : "light";
 document.body.style.background = thema === "dunkel" ? JETONS.dunkel.grund : JETONS.hell.grund; document.body.style.margin = "0";
 createRoot(document.getElementById("w")).render(React.createElement("main", { style: { padding: "0", maxWidth: "90rem", margin: "0 auto" } },
-  React.createElement(V, { innen: bank("chefin")[d], thema, pfad: [{ titel: "Stadt", ziel: "stadt" }, { titel: d }] })));`;
+  React.createElement(V, { innen: bank("chefin")[d], thema, onZurueck: () => {}, onZiel: () => {} })));`;
   },
   configureServer(server) {
     server.middlewares.use(async (req, res, next) => {
@@ -45,7 +45,7 @@ const browser = await chromium.launch();
 fs.mkdirSync(OUT, { recursive: true });
 const fremd = [], befunde = [];
 const HOEHE = { 390: 844, 1280: 900 };
-for (const d of ["baustelle", "mitarbeiter", "wochenplan"]) for (const breite of [390, 1280]) for (const thema of ["hell", "dunkel"]) {
+for (const d of ["baustelle", "baustellen", "mitarbeiter", "wochenplan"]) for (const breite of [390, 1280]) for (const thema of ["hell", "dunkel"]) {
   const ctx = await browser.newContext({ viewport: { width: breite, height: HOEHE[breite] }, colorScheme: thema === "dunkel" ? "dark" : "light", timezoneId: "Europe/Berlin", locale: "de-DE", reducedMotion: "reduce", deviceScaleFactor: 1 });
   const page = await ctx.newPage();
   const fehler = [];

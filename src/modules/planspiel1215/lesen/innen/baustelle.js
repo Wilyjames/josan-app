@@ -29,7 +29,19 @@ import { kwGrenzen, kwVon, inKw, ueberlapptKw } from "./kw.js";
 import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js";
 // BUERO = leserRpc.js#BUERO_LISTE (comparées au banc ; leserRpc.js tire Supabase, il n'est pas importé).
 import { BUERO } from "../signale.js";
-import { namenRegel } from "./_innen.js";   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
+import { namenRegel, katalogAblaeufe, ablaeufeBauen, gestenBauen } from "./_innen.js";   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
+
+// Abläufe du catalogue qui vivent sur une Baustelle (LOT 11b, COORD : « une Baustelle avec des Schichten a des Abläufe »).
+// Les objets d'un Ablauf sont des ids « schicht:<datum>-<kasten> » de cette KW ; une source non lue → « nicht gelesen ».
+export const ABLAUF_IDS = Object.freeze([
+  "d1_app_wochenplan_aufbauen", "d1_app_kasten_ausstatten", "d1_einsatzsteuerung_schicht_detail_pflegen", "d5_ketten_ersatz_schichten",
+  "d1_app_material_planen", "d1_app_unterkunft_bedarf", "d2_tagesbericht_tagesbericht_schreiben", "d2_ln_einreichung", "d2_ln_pruefung",
+]);
+export const SCHIRME = [
+  [/^src\/modules\/(einsatzsteuerung|wochenplan|bestaetigung)\//, { view: "plan" }],
+  [/^src\/modules\/(ma|maB3|maHeute|ma-design|maDesign2)\//, { ma: "plan" }],
+  [/./, null],
+];
 
 export const INNEN_BAUSTELLE_SCHALTER = "planspiel:innen_baustelle_1218";
 export const NICHT_GELESEN = "nicht gelesen";
@@ -48,16 +60,64 @@ const zahl = (v) => (txt(v) !== "" && Number.isFinite(Number(v)) ? Number(v) : n
 const quelle = (q, k) => (k === "dossiers" ? (istObj(q.dossiers) && Array.isArray(q.dossiers.ketten) ? q.dossiers.ketten : null) : Array.isArray(q[k]) ? q[k].filter(istObj) : null);
 const istAbwesend = (z) => z.abwesend === true || /abwesen|urlaub|krank/i.test(txt(z.art));
 
+/**
+ * Sans ziel (demande de PLANSPIEL, 18.12) : l'APERÇU des Baustellen de la KW, pour que le bureau choisisse.
+ * Une ligne par Baustelle qui a une Schicht dans la KW (objekte, forme du contrat) + links « baustelle:<id> ».
+ * Mêmes sources, même liste blanche, aucun nom de personne (des nombres seulement). Mitarbeiter (selbst) : ses Baustellen.
+ */
+function baustellenUebersicht(Q, { b, h, g, selbst, nein }) {
+  const s = txt(selbst);
+  const buero = BUERO.includes(b);
+  if (!buero && !(b === "mitarbeiter" && s)) return nein;
+  const nichtGelesen = [];
+  if (!g) nichtGelesen.push({ id: "kw", text: "Keine Kalenderwoche: das heutige Datum fehlt." });
+  if (!Q.schichten) nichtGelesen.push({ id: "schichten", text: "schichten: nicht gelesen." });
+  if (!Q.baustellen) nichtGelesen.push({ id: "baustellen", text: "baustellen: nicht gelesen." });
+  const name = new Map((Q.baustellen || []).map((x) => [txt(x.id), txt(x.name)]));
+  const schW = Q.schichten && g ? Q.schichten.filter((z) => txt(z.baustelle) && inKw(tag(z.datum), g)) : null;
+  const ids = schW ? [...new Set(schW.map((z) => txt(z.baustelle)))].filter((bid) => buero || schW.some((z) => txt(z.baustelle) === bid && txt(z.ma) === s)).sort() : [];
+  const objekte = [], links = [];
+  for (const bid of ids) {
+    const z = schW.filter((x) => txt(x.baustelle) === bid);
+    const schicht = new Map();
+    for (const x of z) { const k = `${tag(x.datum)}|${ganz(x.kasten) ?? ""}`; if (!schicht.has(k)) schicht.set(k, []); if (txt(x.ma)) schicht.get(k).push(txt(x.ma)); }
+    const luecken = [...schicht.values()].filter((l) => l.length === 0).length;
+    const oid = `baustelle:${bid}`;
+    objekte.push({ id: oid, art: "baustelle", titel: name.get(bid) || "Baustelle", zustand: luecken ? "luecken" : "ok",
+      zustandText: luecken ? `${luecken} ${luecken === 1 ? "Lücke" : "Lücken"}` : "besetzt", stand: NICHT_GELESEN,
+      werte: { schichten: schicht.size, mitarbeiter: new Set(z.map((x) => txt(x.ma)).filter(Boolean)).size, luecken }, innen: "baustelle" });
+    links.push({ von: oid, nach: oid, art: "baustelle" });
+  }
+  const imAblauf = new Map([
+    ["d1_app_wochenplan_aufbauen", schW ? objekte.filter((o) => o.werte.luecken > 0).map((o) => o.id) : null],
+    ["d1_app_kasten_ausstatten", schW ? objekte.map((o) => o.id) : null],
+  ]);
+  const kat = katalogAblaeufe([...imAblauf.keys()]);
+  const objVon = (aid) => imAblauf.get(aid) ?? null;
+  const kwNr = g ? Number(g.kw.slice(-2)) : null;
+  return {
+    domaene: "baustelle", titel: "Baustellen", ziel: null, uebersicht: true,
+    kw: g ? g.kw : NICHT_GELESEN, von: g ? g.von : null, bis: g ? g.bis : null,
+    stand: { kw: g ? g.kw : NICHT_GELESEN, heute: h, betrachter: b, leer: !!schW && !objekte.length,
+      satz: schW && !objekte.length ? `Keine Baustelle mit Schicht in KW ${kwNr}.` : null,
+      zahlen: { baustellen: schW ? objekte.length : NICHT_GELESEN } },
+    objekte, links,
+    ablaeufe: ablaeufeBauen(kat, objVon), signale: NICHT_GELESEN, gesten: gestenBauen(kat, SCHIRME, objVon),
+    nichtGelesen,
+  };
+}
+
 export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null, rechte = null, namen = null, ziel = null, selbst = null, kw = null } = {}) {
   void namen;   // la règle des noms est namenRegel
   const b = txt(profil), id = txt(ziel);
   const q = istObj(quellen) ? quellen : {};
   const verboten = istObj(rechte) && (rechte.innen === false || rechte.lesen === false || rechte.verweigert === true);
   const nein = { verweigert: true, text: "Das Innere dieser Baustelle darf dein Profil nicht sehen." };
-  if (verboten || !id) return nein;
+  if (verboten) return nein;
   const h = tag(heute);
   const g = kwGrenzen(kw || (h ? kwVon(h) : null));
   const Q = Object.fromEntries(QUELLEN.map((k) => [k, quelle(q, k)]));
+  if (!id) return baustellenUebersicht(Q, { b, h, g, selbst, nein });
   const meine = (k) => (Q[k] ? Q[k].filter((z) => txt(z.baustelle) === id) : null);
   const inW = (z) => !!g && inKw(tag(z.datum), g);
 
@@ -130,10 +190,10 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
   const sig = meine("signale");
   const signale = Array.isArray(sig) && g ? sig.filter((z) => !tag(z.datum) || inW(z)).map((z) => ({ id: txt(z.id), name: txt(z.name), datum: tag(z.datum) })) : NICHT_GELESEN;
 
-  let ablaeufe = NICHT_GELESEN;
+  let ketten = NICHT_GELESEN;
   if (Q.dossiers && g) {
     const hk = h ? kwVon(h) : null;
-    ablaeufe = [];
+    ketten = [];
     for (const e of Q.dossiers) {
       const k = e && e.kette;
       if (!istObj(k) || k.abgebrochen || txt(k.kontext && k.kontext.baustelle) !== id) continue;
@@ -143,10 +203,32 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
       const jetzt = lage.find((z) => z.stand === "offen" || z.stand === "wartet") || null;
       const frist = jetzt && jetzt.aufgabe ? tag(jetzt.aufgabe.deadline) : null;
       if (!(frist ? inKw(frist, g) : hk === g.kw)) continue;
-      ablaeufe.push({ ketteId: txt(k.id), name: txt(folge.modell && folge.modell.name) || "Ablauf", schritt: jetzt && !/lohn/i.test(mid) ? txt(jetzt.titel) : null,
+      ketten.push({ ketteId: txt(k.id), modellId: /lohn/i.test(mid) ? null : mid || null, name: txt(folge.modell && folge.modell.name) || "Ablauf", schritt: jetzt && !/lohn/i.test(mid) ? txt(jetzt.titel) : null,
         frist, fertig: lage.filter((z) => z.stand === "erledigt").length, gesamt: lage.length });
     }
   }
+
+  // Abläufe (forme du contrat, ablaeufeBauen) : catalogue de la Baustelle + modèles des ketten en cours ; `ketten` garde le détail.
+  const sid = (x) => `schicht:${x.datum}-${x.kasten == null ? "x" : x.kasten}`;
+  const S = Array.isArray(schichten) ? schichten : null;
+  const nurS = (f) => (S ? S.filter(f).map(sid) : null);
+  const dokIds = (l, art) => (Array.isArray(l) ? l.map((z, i) => `${art}:${z.datum || i}`) : null);
+  const imAblauf = new Map([
+    ["d1_app_wochenplan_aufbauen", nurS((x) => x.mitarbeiter.length === 0)],
+    ["d1_app_kasten_ausstatten", nurS(() => true)],
+    ["d1_einsatzsteuerung_schicht_detail_pflegen", nurS(() => true)],
+    ["d5_ketten_ersatz_schichten", nurS((x) => x.mitarbeiter.some((p) => p.abwesend))],
+    ["d1_app_material_planen", S && S.every((x) => Array.isArray(x.material)) ? nurS((x) => x.material.length > 0) : null],
+    ["d1_app_unterkunft_bedarf", Array.isArray(unterkunft) ? unterkunft.map((u, i) => `unterkunft:${u.von || i}`) : null],
+    ["d2_tagesbericht_tagesbericht_schreiben", dokIds(tagesberichte, "tagesbericht")],
+    ["d2_ln_einreichung", dokIds(ln, "ln")],
+    ["d2_ln_pruefung", Array.isArray(ln) ? dokIds(ln.filter((z) => !/gepr|akzept|erledigt/i.test(txt(z.status))), "ln") : null],
+  ]);
+  if (Array.isArray(ketten)) for (const k of ketten) if (k.modellId) imAblauf.set(k.modellId, [...(imAblauf.get(k.modellId) || []), `kette:${k.ketteId}`]);
+  const kat = katalogAblaeufe([...imAblauf.keys()]);
+  const objVon = (aid) => imAblauf.get(aid) ?? null;
+  const ablaeufe = ablaeufeBauen(kat, objVon);
+  const gesten = gestenBauen(kat, SCHIRME, objVon);
 
   const leer = Array.isArray(schichten) && !schichten.length;
   const kwNr = g ? Number(g.kw.slice(-2)) : null;
@@ -174,8 +256,9 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
     links: g ? [{ art: "wochenplan", titel: `Wochenplan KW ${kwNr}`, link: linkAdresse(adresseBauen({ view: "plan", montag })) },
       ...(Array.isArray(schichten) ? schichten.filter((s) => s.link).map((s) => ({ art: "schicht", titel: `Schicht ${s.datum.slice(8, 10)}.${s.datum.slice(5, 7)}.`, link: s.link })) : [])] : [],
     ablaeufe,
+    ketten,
     signale,
-    gesten: [],
+    gesten,
     nichtGelesen,
     ...(namenKarte ? { namen: namenKarte } : {}),
   };
