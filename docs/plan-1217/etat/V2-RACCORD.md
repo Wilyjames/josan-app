@@ -134,7 +134,14 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   IIFE refusé) — non causé par 4f, non réparé (zone paie). Build rc 0, 142 assets, 0 hôte.
 
 ## PRÉSENT
-- LOT 4f livré ; en attente de la coordination.
+- LOT 4g (ordre de la Chefin 16:05/16:20 : « ne propose pas SI ET SEULEMENT SI gesperrt selon les réglages de l'app »),
+  branche reprise/v2-raccord-sperre-1218 (pose-1217-k 92e21a201f + 4f 3d890c3ea4). WIP @ 2b256e8168 poussé.
+  Fait : personenLesen `nurAppSperre` (défaut true par anschlussLesen) — titre périmé/absent → « offen » + remarque
+  (NACHWEIS_ABGELAUFEN_OFFEN / NACHWEIS_FEHLT_OFFEN, zu bestätigen) ; maPlanbar (réglages sd) consulté même titre périmé ;
+  plan.sperre_serveur → mitarbeiter.gesperrteFunktionen ferme ; clé du calcul mémorisé suit les clés de la Plansperre.
+  Base : V2LageVoll.jsx (V2-TERRAIN) lisait lage.js sans filtre des droits (rouge sicht-1218 ④) → lageTor.js.
+  Banc sperre-1218 : 2688 combinaisons + D01–D31, 36/36 UTC, 36/36 Berlin ; abdeckung-1218 mis à la règle.
+  Étape exacte : batterie complète UTC/Berlin, keine-paie, registre, build, fiche concept, puis PRÊT.
 
 ## FUTUR
 - Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).
