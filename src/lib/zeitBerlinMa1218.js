@@ -73,3 +73,17 @@ export function morgenBerlin(jetzt) {
   const m = NUR_TAG.exec(berlinTagPlus(berlinTag(jetzt), 1));
   return m ? new Date(+m[1], +m[2] - 1, +m[3], 12, 0, 0, 0) : null;
 }
+
+/** « Diese Woche » (maHeute/logic.js wocheMoSo) : l'instant `jetzt` rendu comme une Date LOCALE à midi portant les chiffres
+ *  du jour de Berlin — la semaine lundi–dimanche de Berlin, quel que soit le fuseau du poste ; null si illisible. */
+export function berlinLokalMittag(jetzt) {
+  const m = NUR_TAG.exec(berlinTag(jetzt));
+  return m ? new Date(+m[1], +m[2] - 1, +m[3], 12, 0, 0, 0) : null;
+}
+
+/** Le jour de Berlin « AAAA-MM-JJ » d'une Schicht (`tag` 0–6 depuis le lundi de sa semaine) ; "" si illisible. */
+export function schichtTagBerlin(monday, tag) {
+  const m0 = montagBerlin(monday);
+  const t = Number(tag);
+  return m0 && Number.isFinite(t) ? berlinTagPlus(m0, t) : "";
+}

@@ -8,6 +8,8 @@ import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { ZEIT_BERLIN_MA, zeitBerlinMaAn, istFaelligBerlin, schichtEndeBerlin, montagBerlin, uhrBerlin, kurzTagBerlin, sonntagBerlin, morgenBerlin } from "../../lib/zeitBerlinMa1218.js";
 import { istFaellig } from "../../modules/durchfuehrung/logic.js";
 import { dayDate } from "../../lib/dates.js";
+import { wocheMoSo } from "../../modules/maHeute/logic.js";
+import { berlinLokalMittag, schichtTagBerlin } from "../../lib/zeitBerlinMa1218.js";
 
 const WURZEL = path.resolve(__dirname, "../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -94,6 +96,45 @@ describe("③ MaHeute : l'heure, le jour, « Ab morgen » à Berlin", () => {
     expect(s).toContain("(zeitBerlinMaAn() ? sonntagBerlin(zeit) : zeit.getDay() === 0)");
     expect(s).toContain("(zeitBerlinMaAn() && morgenBerlin(zeit)) || (() => { const m = new Date(zeit); m.setDate(m.getDate() + 1); return m; })()");
     expect(s.split("\n").length).toBe(543);   // 542 lignes + la fin de fichier : aucune ligne ajoutée
+  });
+});
+
+describe("⑤ « Diese Woche » (wocheMoSo) : la semaine lundi–dimanche de Berlin, même résultat sur 4 fuseaux", () => {
+  const zelle = (name) => ({ perDay: [{ gemeldet: name, funktion: "150" }, {}, {}, {}, {}, {}, {}] });
+  const block = (bs) => ({ titles: [bs, "", "", "", "", "", ""], days: [{ uhrzeit: "07:00-16:00" }, {}, {}, {}, {}, {}, {}], pers: [zelle("Erika Muster")] });
+  const daten = (mo51) => ({ stammdaten: { mitarbeiter: [] }, weeks: [
+    { tag: "KW51", monday: mo51, blocks: [block("BS-014")] }, { tag: "KW52", monday: "2026-12-21", blocks: [block("BS-021")] }] });
+  const kurz = (w) => w.map((t) => [t.tag, t.heute, t.weekTag, t.schichten.map((x) => x.baustelle).join("+")]);
+  for (const mo51 of ["2026-12-14", "2026-12-13T23:00:00.000Z"]) {
+    it(`dimanche 23:30 à Berlin : KW51, aujourd'hui = dimanche (lundi ${mo51})`, () => {
+      an();
+      const w = kurz(wocheMoSo(daten(mo51), "Erika Muster", T("2026-12-20T22:30:00Z")));
+      expect(w[0]).toEqual(["2026-12-14", false, "KW51", "BS-014"]);
+      expect(w[6]).toEqual(["2026-12-20", true, "KW51", ""]);
+      expect(w.filter((x) => x[1]).length).toBe(1);
+    });
+  }
+  it("lundi 00:30 à Berlin (dimanche en UTC, à l'ouest) : déjà KW52, aujourd'hui = lundi", () => {
+    an();
+    const w = kurz(wocheMoSo(daten("2026-12-14"), "Erika Muster", T("2026-12-20T23:30:00Z")));
+    expect(w[0]).toEqual(["2026-12-21", true, "KW52", "BS-021"]);
+    expect(w[6][0]).toBe("2026-12-27");
+  });
+  it("lundi 07:00 à Berlin (dimanche 22:00 à Los Angeles, lundi 15:00 à Tokyo) : même semaine partout", () => {
+    an();
+    expect(kurz(wocheMoSo(daten("2026-12-14"), "Erika Muster", T("2026-12-14T06:00:00Z")))[0]).toEqual(["2026-12-14", true, "KW51", "BS-014"]);
+  });
+  it("aides : le midi local du jour de Berlin, le jour de Berlin d'une Schicht", () => {
+    const m = berlinLokalMittag(T("2026-12-20T23:30:00Z"));
+    expect([m.getFullYear(), m.getMonth() + 1, m.getDate(), m.getHours()]).toEqual([2026, 12, 21, 12]);
+    expect(schichtTagBerlin("2026-12-13T23:00:00.000Z", 6)).toBe("2026-12-20");
+    expect(schichtTagBerlin("2026-12-14", "x")).toBe("");
+    expect(berlinLokalMittag("nichts")).toBe(null);
+  });
+  it("maHeute/logic.js complète ses lignes existantes (nombre de lignes de la base) ; clé AUS = les expressions d'hier", () => {
+    const s = lies("src/modules/maHeute/logic.js");
+    expect(s).toContain("const berlin = zeitBerlinMaAn(); if (berlin) jetzt = berlinLokalMittag(jetzt) || jetzt; const week = aktuelleWoche(data, jetzt);");
+    expect(s).toContain("if (berlin) return schichtTagBerlin(week.monday, e.tag) === iso; const x = dayDate(week.monday, e.tag); return x && isoDay(x) === iso;");
   });
 });
 
