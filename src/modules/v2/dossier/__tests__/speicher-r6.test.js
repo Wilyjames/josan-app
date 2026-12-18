@@ -125,9 +125,9 @@ describe("R6 · ② stocker", () => {
     expect(verboteneSchluessel({ a: [{ b: { Stundensatz: 1 } }] })).toBe(true);
     expect(verboteneSchluessel({ quellen: { wochenplan: "gelesen" }, kosten: { wert: null } })).toBe(false);
     const krank = varianteHinzufuegen(d, { name: "Ersatz", ergebnis: { abwesenheitsgrund: "x" } });
-    expect(zumSpeichern(krank)).toEqual({ ok: false, fehler: "Lohn oder Abwesenheitsgrund ist tabu" });
+    expect(zumSpeichern(krank)).toEqual({ ok: false, fehler: "Lohn, Abwesenheitsgrund oder Wohnort ist tabu" });
     const lohn = { ...d, ausgang: { ...d.ausgang, versionen: { lohnsaetze: "v1" } } };
-    expect(zumSpeichern(lohn)).toEqual({ ok: false, fehler: "Lohn oder Abwesenheitsgrund ist tabu" });
+    expect(zumSpeichern(lohn)).toEqual({ ok: false, fehler: "Lohn, Abwesenheitsgrund oder Wohnort ist tabu" });
     expect((await dossierSpeichern({ id: "x" }, { rpc: S.rpc, karte: AN })).grund).toBe("ungueltig");
     expect(S.rpc).not.toHaveBeenCalled();
     expect(await entscheiden({ id: d.id, optionen: [{ id: "o", geste: "paie.x" }] }, "o", { handeln: vi.fn(), rpc: S.rpc, karte: AN })).toEqual({ lief: false, grund: "lohn" });
