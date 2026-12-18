@@ -117,6 +117,7 @@ Référence : docs/v2-1216/COUVERTURE.md (chaque section du concept → un propr
 | V2-SELBST | session_016ocQJZ6TZzFfqxxtqqzf8L | reprise/v2-ecrans-1217 → reprise/v2-selbst-1217 | écran Selbstständigkeit + Stopp par domaine (GF seule), src/modules/v2/ansicht/selbst/** |
 | V2-RACCORD | session_016ocQJZAfZzfrqrDHY3B5dx | reprise/v2-ecrans-1217 → reprise/v2-raccord-1217 | §16.7 raccordements réels, §16.8 recalcul, §4.4 registre de livraison, src/modules/v2/anschluss/** |
 | V2-RECETTE | session_016ocQJarDNJwT9T71E5Qs6N | reprise/sw-assets-1217 → reprise/v2-recette-1217 | grille de recette R01–R60 (§18), 26 cas à rejouer, R34 |
+| ROUGES | session_016ocQJaZeiNVPxK57X79wLu | reprise/pose-1217-k → reprise/rouges-1218 | corriger les 6 rouges hérités de la pose j (motor-id-1217, jumeau-motor-ids, katalog-waisen, erinnerung-buero, hotfix-profil-1213, audit2-f2) ; deltas si la base doit changer ; la pose k attend ce lot |
 
 ORDRE DE LA CHEFIN (18.12, ~14:45) : « Tu n'as pas besoin de t'arrêter à 4 fenêtres. Tu peux lancer 10 fenêtres. » → MAXIMUM 10 FENÊTRES (remplace « 3 à 4 au maximum » du §0). 7 en cours ; les suivantes d'après le rapport C26 (trous du concept).
 
