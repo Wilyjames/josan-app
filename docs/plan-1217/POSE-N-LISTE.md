@@ -41,12 +41,13 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 33 | reprise/b-k4 — sans objet (K4 déjà dans pose m) | — | — | |
 | 34 | reprise/quellen-verboten-1218 | 76659753e6 | QUELLEN | lookbehindErsatz.js + ficheSaeubern.js |
 | 35 | reprise/dossier-signale-alle-1218 | 22ea1e50d6 | DOSSIER | contient 9593aed09e ; KOORD_ENTSCHEIDUNG_1219 (11 types) |
-| 36 | reprise/selbst-vitesse3-1218 | 89cbbcb48e (pas encore PRÊT) | SELBST | |
+| 36 | reprise/vitesse3-1218 | 967427600f | SELBST | perf:start_schlank_1218 ; Leitstand via LEITSTAND_ERGAENZUNGEN |
 | 37 | reprise/dossier-wochen-montag-1218 | 3482bb771c | DOSSIER | bug prod zwilling/echt.js:97 lundi UTC |
 | 38 | reprise/planspiel3-sicht-ma-1218 | (à venir) | PLANSPIEL-3 | après 17 ; fuites MA F52 |
 | 39 | reprise/dossier-k1-zweiter-fix-1218 | (à venir) | DOSSIER | migration 570000, après 1 (F49-2) |
 | 40 | reprise/dossier-lage-umfang-fix-1218 | (à venir) | DOSSIER | après 4 (F49-3) |
 | 41 | reprise/dossier-g5-number-1218 | (à venir) | DOSSIER | après 11 (F49-4) |
+| 42 | reprise/c-probe-fix-1218 | (à venir) | C | après P-A 0e7fefbfbd (F49-1) |
 
 ## Compte 2
 Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie vert (c2-relecture 9e4af07e67 obligatoire dans la chaîne). Rouges ouverts c2 : chiffres-einsatz (useC2Quellen.js 143 lignes), t12 (ETAT-CIBLE chat_ereignis_1219), zeit (useC2Quellen hôte non nommé), pilot-173-174, maxalter-band-1219, sicht-1218 (pris par C2-ROUGES-POSE-N) ; warum-dossier-aus-1218 (F53) + warum-fahrten-1218 (F54) + ereignisse-r10-pglite (F55).
