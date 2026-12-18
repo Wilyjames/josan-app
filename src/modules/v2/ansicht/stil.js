@@ -67,10 +67,19 @@ button.v2e-vd{cursor:pointer}
 .v2e-wahl{display:flex;flex-wrap:wrap;gap:.375rem}
 .v2e-wahl button{min-height:2.25rem;padding:0 .875rem;border:1px solid var(--linie);border-radius:62.5rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);cursor:pointer}
 .v2e-wahl button[aria-pressed=true]{border-color:var(--akzent);background:color-mix(in oklab,var(--akzent) 16%,var(--flaeche));color:var(--akzent-tx);font-weight:700}
-.v2e-plan{min-width:30rem}
+.v2e-plan{width:100%}
 .v2e-plan td,.v2e-plan th{border:1px solid var(--linie-weich)}
 .v2e-plan th{background:var(--grund)}
 .v2e-slot{display:block;margin:.125rem 0;padding:.125rem .375rem;border:1px solid var(--linie-weich);border-radius:.5rem;background:var(--grund);font-size:var(--fs-xs)}
 .v2e-slot[data-offen]{border-style:dashed;color:var(--st-gefahr)}
 .v2e-scroll{overflow-x:auto;min-width:0}
+.v2e-vgl-karten{display:flex;flex-direction:column;gap:.75rem}
+.v2e-vgl-tabelle{display:none}
+@container v2e (min-width:46rem){.v2e-vgl-karten{display:none}.v2e-vgl-tabelle{display:flex}}
+.v2e-vgl-zeile{display:flex;justify-content:space-between;gap:.75rem;padding:.5rem 0;border-top:1px solid var(--linie-weich);font-size:var(--fs-sm)}
+.v2e-vgl-zeile>:last-child{text-align:right}
+.v2e-stapel>.v2e-vd{align-self:flex-start}
+.v2e-vgl-zeile .v2e-stapel{align-items:flex-end}
+.v2e-vgl-zeile .v2e-stapel>.v2e-vd{align-self:flex-end}
+.v2e table th[scope=row]{font-size:var(--fs-sm);color:var(--tx-muted);white-space:nowrap}
 `;

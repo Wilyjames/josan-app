@@ -1,0 +1,68 @@
+// ============================================================
+//  V2 · ÉCRANS · V2Vergleich.jsx — Zwilling-Steuerung › Vergleich : jusqu'à trois variantes (P0, P1, P2), au moins deux
+//  (maquette #varianten ; concept 9.3, 10.1, L4). Clé concept:v2_ecran_vergleich_1217 (AUS : rien, aucun calcul).
+//  Ordinateur : tableau côte à côte ; téléphone : une carte par variante (pas de défilement latéral). Choix des variantes
+//  par boutons (aucune liste déroulante). Lignes : verdict + raison, Std. possibles, équipes, véhicules, lit, coûts par poste,
+//  total. Un prix seulement s'il existe dans l'app (le lit) ; sinon « nicht gemessen » ; un total partiel n'est jamais
+//  un total. Calcul : vergleich.js → moteurs V2 en prod, sur COPIE. Monté dans etape7/ReglerSeite.jsx (onglet Vergleich).
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { v2VergleichAn } from "./schalter.js";
+import { vergleichRechnen, auswahlUmschalten } from "./vergleich.js";
+import { PLAENE } from "./kriseWelt.js";
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "./Teile.jsx";
+
+const ng = (t = "nicht gemessen") => <span className="v2e-ng">{tt(t)}</span>;
+const Total = ({ t }) => (t.gemessen ? <b>{t.text}</b> : <span>{ng()}<br /><small className="v2e-leise">{tt(t.hinweis)}</small></span>);
+
+const ZEILEN = [
+  ["Verdikt", (v) => <span className="v2e-stapel" style={{ gap: ".25rem" }}><VerdiktChip v={v} /><small className="v2e-leise">{tt(v.grund)}</small></span>],
+  ["Std. möglich, wenn bestätigt", (v) => <b>{v.stunden}</b>],
+  ["Teams", (v) => tt(v.teams)],
+  ["Fahrzeuge", (v) => tt(v.fahrzeuge)],
+  ["Bett", (v) => tt(v.bett)],
+  ["Kosten je Posten", (v) => <span className="v2e-stapel" style={{ gap: ".125rem" }}>{v.kosten.map((k) => <span key={k.id}>{tt(k.text)}: {k.betrag ? <b>{k.betrag}</b> : ng()}</span>)}</span>],
+  ["Gesamt", (v) => <Total t={v.total} />],
+];
+
+function Inhalt() {
+  const [auswahl, setAuswahl] = useState(Object.keys(PLAENE));
+  const r = useMemo(() => vergleichRechnen(auswahl), [auswahl]);
+  return (
+    <section className="v2e" aria-label={tt("Varianten vergleichen")} data-anker="v2.vergleich">
+      <V2Stil />
+      <div className="v2e-karte v2e-neu" data-held="">
+        <NeuMarke />
+        <p className="v2e-ueber">{tt("Vergleich · bis zu drei Varianten")}</p>
+        <h2>{tt("Welche Variante trägt?")}</h2>
+        <p className="v2e-leise">{tt("Krise A · B · C, Montag 14.12., 22–6 Uhr. Mindestens zwei Varianten; tippe eine an, um sie aus- oder einzublenden.")}</p>
+        <KopieBand />
+        <div className="v2e-wahl" role="group" aria-label={tt("Varianten")}>
+          {Object.entries(PLAENE).map(([id, p]) => <button key={id} type="button" aria-pressed={auswahl.includes(id)} data-variante={id} title={tt(p.name)}
+            disabled={auswahl.includes(id) && auswahl.length <= 2} onClick={() => setAuswahl(auswahlUmschalten(auswahl, id))}>{id}</button>)}
+        </div>
+      </div>
+      <div className="v2e-karte v2e-vgl-tabelle" data-ansicht="tabelle">
+        <div className="v2e-scroll"><table data-tabelle="vergleich">
+          <thead><tr><th scope="col" />{r.varianten.map((v) => <th key={v.id} scope="col" data-variante={v.id}>{tt(v.name)}</th>)}</tr></thead>
+          <tbody>{ZEILEN.map(([titel, f]) => <tr key={titel}><th scope="row">{tt(titel)}</th>{r.varianten.map((v) => <td key={v.id}>{f(v)}</td>)}</tr>)}</tbody>
+        </table></div>
+      </div>
+      <div className="v2e-vgl-karten" data-ansicht="karten">
+        {r.varianten.map((v) => (
+          <div key={v.id} className="v2e-karte" data-variante={v.id}>
+            <h3>{tt(v.name)}</h3>
+            {ZEILEN.map(([titel, f]) => <div key={titel} className="v2e-vgl-zeile"><span className="v2e-leise">{tt(titel)}</span><span>{f(v)}</span></div>)}
+          </div>
+        ))}
+      </div>
+      <p className="v2e-leise">{tt("Ein Preis steht hier nur, wenn die App ihn kennt (Bett: Preis pro Nacht). Für Verstärkung und Mietwagen gibt es in der App keinen Preis: „nicht gemessen“, nie geschätzt. Josan bucht nie selbst.")}</p>
+    </section>
+  );
+}
+
+export function V2Vergleich() {
+  if (!v2VergleichAn()) return null;
+  return <Inhalt />;
+}

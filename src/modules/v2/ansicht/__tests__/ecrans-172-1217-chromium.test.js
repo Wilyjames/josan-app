@@ -26,11 +26,12 @@ import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.wel
 import { LeitstandPremiumAnsicht } from "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
 import { V2Dossier } from "src/modules/v2/ansicht/V2Dossier.jsx";
+import { V2Vergleich } from "src/modules/v2/ansicht/V2Vergleich.jsx";
 import * as ZwVh from "src/modules/zwillingRegler/f5bAppHosts.js";
 window.__zeigen = (ansicht) => {
   const karte = { "zwilling:leitstand_voll_1213": "an", "zwilling:leitstand_premium_1213": "an", "zwilling:q1_konzept_1213": "an",
     "zwilling:stundenkette_1213": "an", "fix:stundenkette_wahrheit_1213": "an", "zwilling:messung_alles_1213": "an",
-    "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_wochenplan_1217": "an", "concept:v2_ecran_dossier_1217": "an" };
+    "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_wochenplan_1217": "an", "concept:v2_ecran_dossier_1217": "an", "concept:v2_ecran_vergleich_1217": "an" };
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
   window.__geh = [];
   const w = document.getElementById("wurzel");
@@ -41,6 +42,7 @@ window.__zeigen = (ansicht) => {
   const el = ansicht === "lage"
     ? h(Fragment, null, h(V2LageKopf, { daten, faelle: [], heute: KW.HEUTE, onGehZu: geh }), h(LeitstandPremiumAnsicht, { daten, faelle: [], heute: KW.HEUTE, jetzt: new Date(KW.JETZT), darf: true, porten: { autonomieMelden: () => {} }, onGehZu: geh }))
     : ansicht === "wochenplan" ? h(ZwVh.PlanZwilling, { weeks: [], week: null, sd: { mitarbeiter: [] } })
+    : ansicht === "vergleich" ? h(V2Vergleich, null)
     : h(V2Dossier, null);
   window.__root.render(el);
 };
@@ -125,6 +127,17 @@ describe("V2 · tranche 17.2 dans Chromium (clés AN)", () => {
       const ring = await page.evaluate(() => { const s = getComputedStyle(document.activeElement); return parseFloat(s.outlineWidth) > 0 && s.outlineStyle !== "none"; });
       expect(ring, `${wo} : focus visible`).toBe(true);
       expect(await page.evaluate(breitOk)).toSatisfy(([a, b]) => a <= b);
+      // ⑤ Vergleich : téléphone = cartes, ordinateur = tableau ; au moins deux variantes
+      await page.evaluate(() => window.__zeigen("vergleich"));
+      await page.locator('[data-anker="v2.vergleich"]').waitFor();
+      const sicht = await page.evaluate(() => ["tabelle", "karten"].map((a) => getComputedStyle(document.querySelector(`[data-ansicht="${a}"]`)).display !== "none"));
+      expect(sicht, `${wo} : tableau / cartes`).toEqual(breite < 600 ? [false, true] : [true, false]);
+      expect(await page.evaluate(breitOk), `${wo} : Vergleich sans défilement en largeur`).toSatisfy(([a, b]) => a <= b);
+      await knipsen(page, `vergleich-${wo}`);
+      await page.locator('.v2e-wahl [data-variante="P1"]').click();
+      expect(await page.locator('[data-ansicht="karten"] > [data-variante]').count()).toBe(2);
+      expect(await page.locator('.v2e-wahl [data-variante="P0"]').isDisabled()).toBe(true);
+      expect(await page.locator('[data-tabelle="vergleich"]').innerText()).toContain("nicht gemessen");
       expect(page.anfragen, wo).toEqual([]);
       expect(page.fehler, wo).toEqual([]);
       await page.context().close();

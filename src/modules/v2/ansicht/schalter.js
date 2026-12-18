@@ -9,9 +9,11 @@ import { schalterAn } from "../../../lib/schalterKarte.js";
 export const V2_ECRAN_LAGE = "concept:v2_ecran_lage_1217";
 export const V2_ECRAN_WOCHENPLAN = "concept:v2_ecran_wochenplan_1217";
 export const V2_ECRAN_DOSSIER = "concept:v2_ecran_dossier_1217";
+export const V2_ECRAN_VERGLEICH = "concept:v2_ecran_vergleich_1217";
 
 const an = (k) => { try { return schalterAn(k) === true; } catch { return false; } };
 export const v2LageAn = () => an(V2_ECRAN_LAGE);
 export const v2WochenplanAn = () => an(V2_ECRAN_WOCHENPLAN);
 /** Le dossier 17.2 s'ouvre depuis la Lage et le Wochenplan : il faut SA clé en plus de celle de l'hôte. */
 export const v2DossierAn = () => an(V2_ECRAN_DOSSIER);
+export const v2VergleichAn = () => an(V2_ECRAN_VERGLEICH);
