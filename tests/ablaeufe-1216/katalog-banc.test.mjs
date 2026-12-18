@@ -48,7 +48,7 @@ test("doublons : chaque fusion décidée est appliquée ; aucun absorbé ne surv
 });
 
 test("ancien catalogue : chaque ancien id tranché (ersetzt / identisch / veraltet), cible existante", () => {
-  const srcs = ["docs/ablaeufe-1217/alt-katalog-v2-1216.json", "src/lib/zwilling/katalogModelle.gen.json", "src/modules/tagesbericht/profilVerteilungV2.json", "src/modules/tagesbericht/profilVerteilungV3.json"];
+  const srcs = ["docs/ablaeufe-1216/katalog-v2-1216.json", "src/lib/zwilling/katalogModelle.gen.json", /* ablaeufeV2_1216.gen.json porte le NOUVEAU catalogue depuis 6a8a093350 (17.12) : ses 58 anciens ids sont ceux de katalog-v2-1216.json */ "src/modules/tagesbericht/profilVerteilungV2.json", "src/modules/tagesbericht/profilVerteilungV3.json"];
   const alt = new Set(srcs.flatMap((s) => { const j = lies(s); return (j.ablaeufe || j.modelle).map((a) => a.id); }));
   assert.deepEqual(K.alt.map((a) => a.id).sort(), [...alt].sort());
   for (const a of K.alt) {

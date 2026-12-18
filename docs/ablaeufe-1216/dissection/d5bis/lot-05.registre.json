@@ -146,12 +146,12 @@
    ]
   },
   "src/modules/zwillingRegler/etape5/zwillingStand.js": {
-   "lignes": 26,
+   "lignes": 34,
    "tranches": [
     [
      1,
-     26,
-     "Modulglobaler Speicher des Band-Stands (profil, view, welt, band): zwillingMelden setzt/löscht und benachrichtigt Hörer, useZwillingStand via useSyncExternalStore. Nur Speicher im Browser, keine Persistenz, keine Stufe."
+     34,
+     "Modulglobaler Speicher des Band-Stands (profil, view, welt, band): zwillingMelden setzt/löscht und benachrichtigt Hörer, useZwillingStand via useSyncExternalStore. Nur Speicher im Browser, keine Persistenz, keine Stufe. · Nachgelesen 18.12 (Diff seit 39e2e824a1): FIX-VITESSE 1216 (perf:zwilling_schnell_1216) — lokaler Stand: Löschen um eine Mikroaufgabe verzögert, zwillingMeldenWennNeu meldet nur bei Änderung. Nur Speicher im Browser-Modul, kein Schreiben."
     ]
    ]
   },
@@ -231,7 +231,7 @@
    ]
   },
   "src/modules/zwillingRegler/etape7/ReglerSeite.jsx": {
-   "lignes": 520,
+   "lignes": 524,
    "tranches": [
     [
      1,
@@ -241,7 +241,7 @@
     [
      134,
      210,
-     "ReglerKarte öffnet Portal; ReglerPanel lädt über P.lesen (RPC via reglerPorten), Übungswelt entzieht Rechte (uebungsPorten/ohneRechte); Tabs abhängig von leitstandAn, fristenWirkenAn, q6An, schwellenAn, vuesAn, selbstAn (zwilling:autopilot_1214: SelbstWahl), eineSeiteAn, erweitertAn. Verteilt nur auf Unter-Komponenten."
+     "ReglerKarte öffnet Portal; ReglerPanel lädt über P.lesen (RPC via reglerPorten), Übungswelt entzieht Rechte (uebungsPorten/ohneRechte); Tabs abhängig von leitstandAn, fristenWirkenAn, q6An, schwellenAn, vuesAn, selbstAn (zwilling:autopilot_1214: SelbstWahl), eineSeiteAn, erweitertAn. Verteilt nur auf Unter-Komponenten. · Nachgelesen 18.12 (Diff seit 68ca6ae63c): V2-Schirme (V2Krise, V2Selbst, V2Vergleich, je Schlüssel); nach autonomieSetzen (bestehend) autopilotNachReglung (Neulesen); SchutzRegler/KettenRegler (VERNETZUNG V3/V4) nur bei Schlüssel AN; Marke zeileWirksamText. Kein neuer Schreibweg hier."
     ],
     [
      211,
@@ -255,32 +255,32 @@
     ],
     [
      412,
-     470,
-     "Autonomie-Tab: liest P.autonomieLesen (Zeilen des Katalogs mit stufe, grenze, verlauf), setzt Stufe 1–5 über P.autonomieSetzen nur bei darf_autonomie; Sperren: n>grenze, Stufe>2 nur nach verlauf.erlaubt, Stufe 5 nur mit stufe5Frei (zwilling:stufe5_1213); Hinweistext 'Lohn bleibt bei 1'. Netz-Stufe angezeigt (useNetzStufen). Dies ist der Regler je Katalogzeile."
+     473,
+     "Autonomie-Tab: liest P.autonomieLesen (Zeilen des Katalogs mit stufe, grenze, verlauf), setzt Stufe 1–5 über P.autonomieSetzen nur bei darf_autonomie; Sperren: n>grenze, Stufe>2 nur nach verlauf.erlaubt, Stufe 5 nur mit stufe5Frei (zwilling:stufe5_1213); Hinweistext 'Lohn bleibt bei 1'. Netz-Stufe angezeigt (useNetzStufen). Dies ist der Regler je Katalogzeile. · Nachgelesen 18.12 (Diff seit 68ca6ae63c): V2-Schirme (V2Krise, V2Selbst, V2Vergleich, je Schlüssel); nach autonomieSetzen (bestehend) autopilotNachReglung (Neulesen); SchutzRegler/KettenRegler (VERNETZUNG V3/V4) nur bei Schlüssel AN; Marke zeileWirksamText. Kein neuer Schreibweg hier."
     ],
     [
-     471,
-     520,
-     "Übersicht (Matrix Profil/Konten/Vertretung/Fristen/Zeilen/Stufen), Verlauf der Einstellungen (wer, wann, vorher/nachher), ReglerAnsicht nur unter reglerAn mit simAbsichtNehmen; Importe am Dateiende (leitstand, planspiel1215 vues, q6, eineSeite, selbst, schwellen, stufe5). Kein eigenes Schreiben."
+     474,
+     524,
+     "Übersicht (Matrix Profil/Konten/Vertretung/Fristen/Zeilen/Stufen), Verlauf der Einstellungen (wer, wann, vorher/nachher), ReglerAnsicht nur unter reglerAn mit simAbsichtNehmen; Importe am Dateiende (leitstand, planspiel1215 vues, q6, eineSeite, selbst, schwellen, stufe5). Kein eigenes Schreiben. · Nachgelesen 18.12 (Diff seit 68ca6ae63c): V2-Schirme (V2Krise, V2Selbst, V2Vergleich, je Schlüssel); nach autonomieSetzen (bestehend) autopilotNachReglung (Neulesen); SchutzRegler/KettenRegler (VERNETZUNG V3/V4) nur bei Schlüssel AN; Marke zeileWirksamText. Kein neuer Schreibweg hier."
     ]
    ]
   },
   "src/modules/zwillingRegler/etape7/stand.js": {
-   "lignes": 107,
+   "lignes": 109,
    "tranches": [
     [
      1,
-     45,
-     "Schalter zwilling:regler_1213; REFUS-Texte (55000 Regler aus, 42501 kein Recht, 23514 Stufe über Grenze, 23P01 zu wenig Verlauf, 0A000 Übung/Stufe 5, PT409 Grundlage geändert); tor() kapselt RPC-Fehler; verlauf() schreibt zusätzlich App-Verlauf über logEreignis (domaene system)."
+     47,
+     "Schalter zwilling:regler_1213; REFUS-Texte (55000 Regler aus, 42501 kein Recht, 23514 Stufe über Grenze, 23P01 zu wenig Verlauf, 0A000 Übung/Stufe 5, PT409 Grundlage geändert); tor() kapselt RPC-Fehler; verlauf() schreibt zusätzlich App-Verlauf über logEreignis (domaene system). · Nachgelesen 18.12 (Diff seit f3e643a62a): FIX-SERVEUR 16.12 B1 — lesen/autonomieLesen über freigabeTor (zwilling:freigabe_vorab_1216; AUS = der Aufruf von gestern); Refus FREIGABE. Nur Lesen."
     ],
     [
-     46,
-     93,
-     "reglerPorten: RPCs zwilling_regler_lesen, zwilling_regler_ziel, zwilling_autonomie_lesen, zwilling_frist_setzen, zwilling_regler_soll_setzen, zwilling_autonomie_setzen (p_id, p_stufe — die Stufe je Katalogzeile), zwilling_szenario_vorschau/speichern/annehmen/uebernehmen/angewendet/verwerfen; jede Schreibung zusätzlich in Verlauf. Recht serverseitig (zwilling_regler_garde)."
+     48,
+     95,
+     "reglerPorten: RPCs zwilling_regler_lesen, zwilling_regler_ziel, zwilling_autonomie_lesen, zwilling_frist_setzen, zwilling_regler_soll_setzen, zwilling_autonomie_setzen (p_id, p_stufe — die Stufe je Katalogzeile), zwilling_szenario_vorschau/speichern/annehmen/uebernehmen/angewendet/verwerfen; jede Schreibung zusätzlich in Verlauf. Recht serverseitig (zwilling_regler_garde). · Nachgelesen 18.12 (Diff seit f3e643a62a): FIX-SERVEUR 16.12 B1 — lesen/autonomieLesen über freigabeTor (zwilling:freigabe_vorab_1216; AUS = der Aufruf von gestern); Refus FREIGABE. Nur Lesen."
     ],
     [
-     94,
-     107,
+     96,
+     109,
      "STUFEN 1 Informieren, 2 Vorschlagen, 3 Nach Ja ausführen, 4 Selbst in Grenzen, 5 Lernt selbst ('Noch nicht verfügbar'); rejeuText. Definition der Stufen, keine Ausführung."
     ]
    ]
@@ -476,17 +476,17 @@
    ]
   },
   "src/modules/zwillingRegler/laden.js": {
-   "lignes": 136,
+   "lignes": 139,
    "tranches": [
     [
      1,
-     80,
-     "Katalog-Verteilung lesen (Schlüssel über verteilungAn): verteilungLesen ruft RPC zwilling_katalog_stand und setzt verteilungStandSetzen (Zeilen, vertreten, meine); verteilungNeuLesen entprellt; stempelPruefen (zwilling:verteilung_sofort_1213) prüft alle 30 s RPC zwilling_verteilung_stempel; useZwillingVerteilung liest alle 5 min, bei Sichtbarkeit und bei Server-Echtzeitsignal (zwillingEchtzeit, ein_zustand_1213). Erkennung von Reglerwechsel, im Browser."
+     82,
+     "Katalog-Verteilung lesen (Schlüssel über verteilungAn): verteilungLesen ruft RPC zwilling_katalog_stand und setzt verteilungStandSetzen (Zeilen, vertreten, meine); verteilungNeuLesen entprellt; stempelPruefen (zwilling:verteilung_sofort_1213) prüft alle 30 s RPC zwilling_verteilung_stempel; useZwillingVerteilung liest alle 5 min, bei Sichtbarkeit und bei Server-Echtzeitsignal (zwillingEchtzeit, ein_zustand_1213). Erkennung von Reglerwechsel, im Browser. · Nachgelesen 18.12 (Diff seit cc7daa157e): FIX-SERVEUR 16.12 B1 — verteilungLesen/meineAblaeufeLesen hinter vorabGesperrt/freigabeTor, refusMerken. Nur Lesen."
     ],
     [
-     81,
-     136,
-     "REFUS-Texte (42501: nur Geschäftsführung/Administrator); katalogLesen (RPC zwilling_katalog_lesen); zeileSetzen schreibt Profile einer Katalogzeile (RPC zwilling_katalog_setzen) + App-Verlauf + Neulesen; vertretungSetzen schreibt Vertretung eines Profils (RPC zwilling_vertretung_setzen); meineAblaeufeLesen (RPC zwilling_meine_ablaeufe) offene Schritte meiner Profile. Menschliche Schreibgesten der Leitung."
+     83,
+     139,
+     "REFUS-Texte (42501: nur Geschäftsführung/Administrator); katalogLesen (RPC zwilling_katalog_lesen); zeileSetzen schreibt Profile einer Katalogzeile (RPC zwilling_katalog_setzen) + App-Verlauf + Neulesen; vertretungSetzen schreibt Vertretung eines Profils (RPC zwilling_vertretung_setzen); meineAblaeufeLesen (RPC zwilling_meine_ablaeufe) offene Schritte meiner Profile. Menschliche Schreibgesten der Leitung. · Nachgelesen 18.12 (Diff seit cc7daa157e): FIX-SERVEUR 16.12 B1 — verteilungLesen/meineAblaeufeLesen hinter vorabGesperrt/freigabeTor, refusMerken. Nur Lesen."
     ]
    ]
   },
@@ -616,17 +616,17 @@
    ]
   },
   "src/modules/zwillingRegler/leitstand/fristenWirken.js": {
-   "lignes": 180,
+   "lignes": 219,
    "tranches": [
     [
      1,
-     74,
-     "Fristen wirken (zwilling:fristen_wirken_1213): Cache der RPC zwilling_fristen_wirksam 10 min, nach 403 nie wieder gelesen (VERWEIGERT), in der Mitarbeiter-Welt (localStorage josan:anmelde-welt) nie gelesen; fristGefunden Profil vor Projekt vor Firma; fristWirkt gibt eingestellten Wert nur wenn Einheit exakt passt, sonst still den Code-Wert 'hier' (Regler ohne Wirkung bei falscher Einheit aus dem FristenTab)."
+     78,
+     "Fristen wirken (zwilling:fristen_wirken_1213): Cache der RPC zwilling_fristen_wirksam 10 min, nach 403 nie wieder gelesen (VERWEIGERT), in der Mitarbeiter-Welt (localStorage josan:anmelde-welt) nie gelesen; fristGefunden Profil vor Projekt vor Firma; fristWirkt gibt eingestellten Wert nur wenn Einheit exakt passt, sonst still den Code-Wert 'hier' (Regler ohne Wirkung bei falscher Einheit aus dem FristenTab). · Nachgelesen 18.12 (Diff seit b94fbf8651): VERNETZUNG V6.netz.3 (vernetzung:frist_einheit_1217) — fristWirkt rechnet exakt um (Tage ↔ Std.), Werktage nie; fristEinheitenFuer/fristEinheitZumSpeichern: Einheit des Katalogs. Rein."
     ],
     [
-     75,
-     180,
-     "fristOrt (zwilling:fristen_portee_1213) liefert Projekt/Profil nur unter Schlüssel, sonst nur Firma-Reichweite; FRISTEN_KATALOG (11 Fristen, u.a. vorschuss_2t Ziel Lohn), F2B_FRISTEN (Relancen Netz/Bestätigung, TÜV/Führerschein-Stufen) unter zwilling:f2b_fristen_1213, Q1_FRISTEN; fristenKatalog, q1FristWirkt, q1Portee, BEDINGUNG_FRISTEN, bedingungVorlauf 1–90 Tage. Lesende Wirkung der Frist-Regler."
+     79,
+     219,
+     "fristOrt (zwilling:fristen_portee_1213) liefert Projekt/Profil nur unter Schlüssel, sonst nur Firma-Reichweite; FRISTEN_KATALOG (11 Fristen, u.a. vorschuss_2t Ziel Lohn), F2B_FRISTEN (Relancen Netz/Bestätigung, TÜV/Führerschein-Stufen) unter zwilling:f2b_fristen_1213, Q1_FRISTEN; fristenKatalog, q1FristWirkt, q1Portee, BEDINGUNG_FRISTEN, bedingungVorlauf 1–90 Tage. Lesende Wirkung der Frist-Regler. · Nachgelesen 18.12 (Diff seit b94fbf8651): VERNETZUNG V6.netz.3 (vernetzung:frist_einheit_1217) — fristWirkt rechnet exakt um (Tage ↔ Std.), Werktage nie; fristEinheitenFuer/fristEinheitZumSpeichern: Einheit des Katalogs. Rein."
     ]
    ]
   },

@@ -116,7 +116,7 @@ geste("zwillingRegler.regler_soll_setzen", "Soll eines Ziels setzen (oder wieder
 geste("zwillingRegler.leitstand_soll_setzen", "Soll der Stundenkette (gesamt / Glied / Bedingung) setzen", "RPC zwilling_leitstand_soll_setzen → zwilling_soll_setzen → zwilling_soll + zwilling_soll_verlauf ; " + VL,
       "Leitstand (Leitstand.jsx, LeitstandPremium ×2, ReglerF2b.jsx), Tempo (q5t7/TempoKarte.jsx), Einstellen (q6/Einstellen.jsx), Soll-Ziele (eineSeite/SollZiele.jsx Bedingung), Planspiel (geste soll)", "clic", "chefin", R["darf_regeln"],
       [(Z + "leitstand/laden.js", r"zwilling_leitstand_soll_setzen|await logEreignis"), (Z + "leitstand/Leitstand.jsx", r"P\.sollSetzen\("), (Z + "leitstandPremium/LeitstandPremium.jsx", r"P\.sollSetzen\("), (Z + "premium/LeitstandPremium.jsx", r"P\.sollSetzen\("),
-       (Z + "leitstand/ReglerF2b.jsx", r"P\.sollSetzen\("), (Z + "q5t7/TempoKarte.jsx", r"P\.sollSetzen\("), (Z + "q6/Einstellen.jsx", r"LP\.sollSetzen\("), (Z + "eineSeite/sollZiele.js", r"lp\.sollSetzen\("), (Z + "eineSeite/SollZiele.jsx", r"P\.bedingungSetzen\(")],
+       (Z + "leitstand/ReglerF2b.jsx", r"P\.sollSetzen\("), (Z + "q5t7/TempoKarte.jsx", r"P\.sollSetzen\("), (Z + "q6/Einstellen.jsx", r"LP\.sollSetzen\("), (Z + "eineSeite/sollZiele.js", r"lp\.sollSetzen\("), (Z + "eineSeite/SollZiele.jsx", r"P\.bedingungSetzen\("), ("src/modules/planspiel1215/gesten/soll.js", r"P\.sollSetzen\(")],   # 18.12 B : « alle bestätigen » du Planspiel, le même setter par Bahnhof
       peutAussi=["master"], signale=["zwilling_soll_verlauf (serveur)", "Verlauf « zwilling_soll »"])
 geste("zwillingRegler.stundenkette_soll_setzen", "Soll der Stundenkette (Etappe 3) setzen", "RPC zwilling_soll_setzen → zwilling_soll + zwilling_soll_verlauf ; " + VL,
       "Regler › Kettenziele (etape7/KettenZiele.jsx, components/StundenKette.jsx)", "clic", "chefin", R["darf_regeln"],
@@ -332,7 +332,7 @@ geste("planspiel1215.einstellen_ja", "Im Planspiel einstellen (Probe, dann « Ja
       folge=["zwillingRegler.leitstand_soll_setzen", "zwillingRegler.selbststaendigkeit_setzen", "zwillingRegler.frist_setzen", "zwillingRegler.vertretung_setzen", "planspiel1215.netz_steuern"], peutAussi=["master"])
 geste("planspiel1215.netz_steuern", "Netz steuern (simulieren, dann übernehmen)", "RPC netz_steuerung_simulation_melden → netz_steuerung_simulationen ; netz_steuerung_anwenden → netz_steuerung_versionen",
       "Planspiel › Einstellen (geste netzSteuerung)", "clic", "chefin", R["netz_leitung"],
-      [("src/modules/planspiel1215/gesten/netzSteuerung.js", r"repo\.simulationMelden\(|repo\.anwenden\(")], peutAussi=["master"])
+      [("src/modules/planspiel1215/gesten/netzSteuerung.js", r"repo\.simulationMelden\(|repo\.anwenden\("), ("src/modules/planspiel1215/host/pupitre/MotorPult.jsx", r"\(\) => setzen\(s\.key, n\)")], peutAussi=["master"])   # 18.12 B : P3 Motor einstellen — le brouillon, puis Übernehmen (netzJa → ce geste)
 
 # ---------------------------------------------------------------- tâches planifiées et fonctions serveur
 def cron_liste():

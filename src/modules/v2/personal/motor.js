@@ -38,6 +38,7 @@
 //   regeln      : { ruheMinuten = 660 } ; grenzeKnoten : borne de la recherche (défaut 200 000).
 // ============================================================
 import { istSegment, ueberlappt, enthaelt, minutenEinmal, stundenText, verdikt, datenFehlen, ZUSTAENDE } from "../kern/index.js";
+import { durchsuchen } from "../ziel/loeser.js";   // Lot F2 : le parcours est le solveur commun (même que ziel/suche, resilienz/ersatz)
 
 /** Les trois états du contrat (kern/vertrag.js `ZUSTAENDE`), nommés. */
 export const ZUSTAND = Object.freeze({ BEREIT: ZUSTAENDE[0], ZU_BESTAETIGEN: ZUSTAENDE[1], NICHT_MOEGLICH: ZUSTAENDE[2] });
@@ -224,8 +225,6 @@ function suchen({ slots, teams, fest, kandidaten, ruhe, grenze }) {
   }
   const leerProTeam = new Map(teams.map((t) => [t.key, 0]));
   const teamVon = new Map(slots.map((s) => [s.key, s.teamKey]));
-  let knoten = 0;
-  let abgebrochen = false;
   let best = null;
   let bestScore = null;
 
@@ -247,30 +246,29 @@ function suchen({ slots, teams, fest, kandidaten, ruhe, grenze }) {
     for (const x of personSegs.get(rid) || []) if (konflikt(slot.segment, x.segment, ruhe)) return false;
     return true;
   };
-  const tiefe = (i, gefuellt, sicher) => {
-    if (abgebrochen) return;
-    if (++knoten > grenze) { abgebrochen = true; return; }
-    if (i === offen.length) {
-      const sc = score(gefuellt, sicher);
-      if (!bestScore || besser(sc, bestScore)) { bestScore = sc; best = new Map(belegung); }
-      return;
-    }
-    if (bestScore && !besser(obergrenze(gefuellt, sicher, offen.length - i), bestScore)) return;
-    const slot = offen[i];
-    for (const k of kandidaten.get(slot.key)) {
-      if (!passt(k.rid, slot)) continue;
+  let gefuellt = gefuellt0, sicher = sicher0;              // compteurs du chemin courant (le solveur commun pose et enlève)
+  const { knoten, abgebrochen } = durchsuchen({
+    tiefe: offen.length,
+    kandidaten: (i) => kandidaten.get(offen[i].key),
+    frei: (i, k) => passt(k.rid, offen[i]),
+    setzen: (i, k) => {
+      const slot = offen[i];
       belegung.set(slot.key, { rid: k.rid, sicher: k.sicher });
       const l = personSegs.get(k.rid) || []; l.push({ segment: slot.segment, engagementId: slot.engagementId }); personSegs.set(k.rid, l);
-      tiefe(i + 1, gefuellt + 1, sicher + (k.sicher ? 1 : 0));
-      l.pop(); belegung.delete(slot.key);
-      if (abgebrochen) return;
-    }
-    const t = teamVon.get(slot.key);
-    leerProTeam.set(t, leerProTeam.get(t) + 1);
-    tiefe(i + 1, gefuellt, sicher);
-    leerProTeam.set(t, leerProTeam.get(t) - 1);
-  };
-  tiefe(0, gefuellt0, sicher0);
+      gefuellt += 1; if (k.sicher) sicher += 1;
+    },
+    loesen: (i, k) => { personSegs.get(k.rid).pop(); belegung.delete(offen[i].key); gefuellt -= 1; if (k.sicher) sicher -= 1; },
+    blatt: () => {
+      const sc = score(gefuellt, sicher);
+      if (!bestScore || besser(sc, bestScore)) { bestScore = sc; best = new Map(belegung); }
+    },
+    schranke: (i) => !!bestScore && !besser(obergrenze(gefuellt, sicher, offen.length - i), bestScore),
+    leer: {
+      rein: (i) => { const t = teamVon.get(offen[i].key); leerProTeam.set(t, leerProTeam.get(t) + 1); },
+      raus: (i) => { const t = teamVon.get(offen[i].key); leerProTeam.set(t, leerProTeam.get(t) - 1); },
+    },
+    grenze,
+  });
   return { belegung: best || new Map(fest), vollstaendig: !abgebrochen, knoten };
 }
 

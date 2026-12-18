@@ -45,7 +45,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     },
@@ -76,7 +76,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     },
@@ -107,7 +107,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     },
@@ -138,7 +138,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     },
@@ -169,7 +169,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     },
@@ -200,7 +200,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     },
@@ -231,7 +231,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     },
@@ -262,7 +262,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     }
@@ -331,7 +331,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     },
@@ -362,7 +362,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     },
@@ -393,7 +393,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     }
@@ -461,7 +461,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     }
@@ -524,7 +524,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     }
@@ -587,7 +587,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294"
+      "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300"
      },
      "schutz": "S5.ketten.eigenesJa"
     }
@@ -782,7 +782,7 @@
    "id": "ROW.planspiel.maquetteOhneGeste",
    "art": "nie_gelesen",
    "regler": "Einstellungen der Planspiel-Maquette ohne Gesten-Adapter (stand 'nicht')",
-   "beleg": "src/modules/planspiel1215/host/einstellen/steuerung.js:131",
+   "beleg": "src/modules/planspiel1215/host/einstellen/steuerung.js:140",
    "anschluss_de": "Jede Maquette-Einstellung entweder auf eine bestehende Geste abbilden (gesten/index.js zuordnen) oder aus der Stadt entfernen."
   },
   {
@@ -803,14 +803,14 @@
    "id": "ROW.planspiel.netzInStadt",
    "art": "gelesen_ohne_wirkung",
    "regler": "netz.steuerung.* in der Stadt-Bruecke (eingabeAus kennt netz nicht, ja antwortet 'Das wird in der App eingestellt')",
-   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:10",
+   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:13",
    "anschluss_de": "netz in gestenBruecke.eingabeAus aufnehmen wie in einstellen/steuerung.js:88."
   },
   {
    "id": "ROW.ketten.bereichsstufe",
    "art": "gelesen_ohne_wirkung",
    "regler": "Selbststaendigkeit Bereich ablaeufe / autopilotStufe('netz')",
-   "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294",
+   "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300",
    "anschluss_de": "Die Stufe wird im Planspiel nur erzaehlt (laeuft.js:297, geschichten.js:272-280); ErsatzKetteHost und KetteSteuerung lesen sie nie. Stufe an kettenRepository.vorschau/schrittAusfuehren uebergeben und ab Stufe 4 Schritte ohne Klick ausfuehren lassen."
   },
   {
@@ -1089,7 +1089,7 @@
   },
   {
    "id": "planspiel.soll",
-   "beleg": "src/modules/planspiel1215/gesten/soll.js:82",
+   "beleg": "src/modules/planspiel1215/gesten/soll.js:161",
    "schreibt": "RPC zwilling_leitstand_soll_setzen",
    "profil": "master/chefin mit sollRegeln",
    "rechtZeile": "src/modules/planspiel1215/gesten/rechte.js:18"
@@ -1106,21 +1106,21 @@
    "beleg": "src/modules/planspiel1215/gesten/netzSteuerung.js:72",
    "schreibt": "RPC netz_steuerung_simulation_melden (Zeile 67) und netz_steuerung_anwenden (werte, stufen 0-3)",
    "profil": "master/chefin (netzLeitung)",
-   "rechtZeile": "src/modules/planspiel1215/host/quellen.js:64"
+   "rechtZeile": "src/modules/planspiel1215/host/quellen.js:68"
   },
   {
    "id": "planspiel.einstellen.ja",
-   "beleg": "src/modules/planspiel1215/host/einstellen/steuerung.js:198",
+   "beleg": "src/modules/planspiel1215/host/einstellen/steuerung.js:208",
    "schreibt": "geste.ja der obigen Gesten, Ruecknahme Zeile 213",
    "profil": "master/chefin mit Serverrecht",
-   "rechtZeile": "src/modules/planspiel1215/host/einstellen/steuerung.js:193"
+   "rechtZeile": "src/modules/planspiel1215/host/einstellen/steuerung.js:203"
   },
   {
    "id": "planspiel.stadt.ja",
-   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:62",
+   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:77",
    "schreibt": "geste.ja aus der Stadt",
    "profil": "master/chefin mit Serverrecht",
-   "rechtZeile": "src/modules/planspiel1215/host/gestenBruecke.js:54"
+   "rechtZeile": "src/modules/planspiel1215/host/gestenBruecke.js:69"
   }
  ],
  "zweifel": [

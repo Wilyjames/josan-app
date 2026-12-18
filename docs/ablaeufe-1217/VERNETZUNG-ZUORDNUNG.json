@@ -20596,7 +20596,7 @@
    "fall": "gelesen_ohne_wirkung",
    "regler": "autopilot_stufen_lesen Stufe 5",
    "brancher": "AUTOPILOT_REGEL kennt nur 2/3/4; Stufe 5 (lernt selbst) wirkt wie 4 - eigene Regel (z.B. Vorschlag aus Erfahrung/Statistik) anschliessen.",
-   "beleg": "src/lib/autopilot/autopilot.js:51",
+   "beleg": "src/lib/autopilot/autopilot.js:52",
    "domaene": "netz",
    "lot": "V12",
    "gruppe": "autopilot"
@@ -20610,7 +20610,7 @@
    "fall": "gelesen_ohne_wirkung",
    "regler": "autopilot_stufen_lesen nach Aenderung im Regler",
    "brancher": "Stufen werden nur beim Wechsel AUS->AN gelesen; nach Aenderung der Stufe (Regler) bis zum Neuladen veraltet - bei Karten-Refresh (5 min) oder nach Regler-Ja neu lesen.",
-   "beleg": "src/lib/autopilot/autopilot.js:45",
+   "beleg": "src/lib/autopilot/autopilot.js:46",
    "domaene": "netz",
    "lot": "V6.netz.2",
    "gruppe": "autopilot"
@@ -20624,7 +20624,7 @@
    "fall": "gelesen_ohne_wirkung",
    "regler": "katalog niveauDefaut / NIVEAU_MAX",
    "brancher": "Katalog-Standard reicht nur bis 3; Stufen 4/5 sind im Katalog nicht darstellbar - NIVEAU_MAX an STUFEN 1-5 angleichen.",
-   "beleg": "src/lib/zwilling/katalog.js:76",
+   "beleg": "src/lib/zwilling/katalog.js:77",
    "domaene": "netz",
    "lot": "V6.netz.3",
    "gruppe": "zwilling"
@@ -20708,7 +20708,7 @@
    "fall": "nie_gelesen",
    "regler": "Einstellungen der Planspiel-Maquette ohne Gesten-Adapter (stand 'nicht')",
    "brancher": "Jede Maquette-Einstellung entweder auf eine bestehende Geste abbilden (gesten/index.js zuordnen) oder aus der Stadt entfernen.",
-   "beleg": "src/modules/planspiel1215/host/einstellen/steuerung.js:131",
+   "beleg": "src/modules/planspiel1215/host/einstellen/steuerung.js:140",
    "domaene": "netz",
    "lot": "V6.netz.2",
    "gruppe": "planspiel1215"
@@ -20750,7 +20750,7 @@
    "fall": "gelesen_ohne_wirkung",
    "regler": "netz.steuerung.* in der Stadt-Bruecke (eingabeAus kennt netz nicht, ja antwortet 'Das wird in der App eingestellt')",
    "brancher": "netz in gestenBruecke.eingabeAus aufnehmen wie in einstellen/steuerung.js:88.",
-   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:10",
+   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:13",
    "domaene": "netz",
    "lot": "V6.netz.2",
    "gruppe": "planspiel1215"
@@ -20764,7 +20764,7 @@
    "fall": "gelesen_ohne_wirkung",
    "regler": "Selbststaendigkeit Bereich ablaeufe / autopilotStufe('netz')",
    "brancher": "Die Stufe wird im Planspiel nur erzaehlt (laeuft.js:297, geschichten.js:272-280); ErsatzKetteHost und KetteSteuerung lesen sie nie. Stufe an kettenRepository.vorschau/schrittAusfuehren uebergeben und ab Stufe 4 Schritte ohne Klick ausfuehr…",
-   "beleg": "src/modules/planspiel1215/lesen/laeuft.js:294",
+   "beleg": "src/modules/planspiel1215/lesen/laeuft.js:300",
    "domaene": "netz",
    "lot": "V6.netz.2",
    "gruppe": "planspiel1215"
@@ -20834,7 +20834,7 @@
    "fall": "gelesen_ohne_wirkung",
    "regler": "Soll 'ablauf_fristgerecht:<modell>' (P.sollSetzen in Profil einstellen)",
    "brancher": "Im Lot nur als Ist/Soll-Zeile angezeigt; Unterschreitung sollte Fristen/Erinnerungen des Ablaufs verschärfen.",
-   "beleg": "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:94",
+   "beleg": "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:95",
    "domaene": "netz",
    "lot": "V6.netz.3",
    "gruppe": "zwillingRegler"
@@ -21198,7 +21198,7 @@
    "fall": "nie_gelesen",
    "regler": "Autonomie-Stufe der Ereignis-Abläufe (ausfall, neuer_auftrag, baustellenende, aufnahme, nachweis_ablauf, ln_abgelehnt, planaenderung)",
    "brancher": "Client meldet nur das Ereignis; die Stufe muss im Server-Ablauf gelesen werden und Schritt 2–4 (Vorschlag, nach Ja, selbst) auslösen.",
-   "beleg": "src/modules/zwillingZustand/laden.js:53",
+   "beleg": "src/modules/zwillingZustand/laden.js:55",
    "domaene": "netz",
    "lot": "V6.netz.3",
    "gruppe": "zwillingZustand"

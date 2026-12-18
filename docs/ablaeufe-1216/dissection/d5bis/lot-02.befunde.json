@@ -494,7 +494,7 @@
       "marke": "Lohn — D-LOHN"
     },
     {
-      "beleg": "src/lib/zwilling/reglerSimulation.js:965",
+      "beleg": "src/lib/zwilling/reglerSimulation.js:966",
       "text_de": "lohnGezaehlt: Lohnzeilen des Verlaufs nur als Anzahl",
       "marke": "Lohn — D-LOHN"
     }

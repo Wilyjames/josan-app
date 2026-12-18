@@ -113,7 +113,7 @@ export function weltAusLesung(a, stand, { werkzeuge = {} } = {}) {
 
 /** Le calcul commun : → { g (gesamtPruefen), pruef }. `g.personal` = le résultat du moteur personnel (même forme qu'avant). */
 export function gesamtRechnen(a, stand, opt = {}) {
-  const { welt, pruef } = weltAusLesung(a, stand, opt);
+  const { welt: w0, pruef } = weltAusLesung(a, stand, opt); const welt = opt.modell ? { ...w0, modell: opt.modell } : w0;   // F : clé concept:v2_modell_1218 (posée par echt.js)
   return { g: gesamtPruefen(welt), pruef, welt };
 }
 

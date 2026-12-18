@@ -23637,8 +23637,8 @@
       "qm"
      ],
      "gesteId": "tagesbericht.meinZwillingAuftragUebernehmen",
-     "geste": "src/modules/tagesbericht/components/MeinZwilling.jsx:122",
-     "schirm": "src/modules/tagesbericht/components/MeinZwilling.jsx:219",
+     "geste": "src/modules/tagesbericht/components/MeinZwilling.jsx:123",
+     "schirm": "src/modules/tagesbericht/components/MeinZwilling.jsx:221",
      "rechtZeile": "supabase/migrations/20261125260000_tagesbericht_auftrag.sql:458",
      "ausloeser": {
       "art": "klick"
@@ -23648,7 +23648,7 @@
        "art": "toast",
        "typ": "« Auftrag übernommen. » à l'écran",
        "an": [],
-       "beleg": "src/modules/tagesbericht/components/MeinZwilling.jsx:124"
+       "beleg": "src/modules/tagesbericht/components/MeinZwilling.jsx:125"
       }
      ],
      "quelle": "D2"
@@ -23687,7 +23687,7 @@
       "lohn"
      ],
      "gesteId": "tagesbericht.tagSpeichern",
-     "geste": "src/modules/tagesbericht/repository.js:222",
+     "geste": "src/modules/tagesbericht/repository.js:223",
      "schirm": "src/modules/tagesbericht/components/TagEditor.jsx:1084",
      "rechtZeile": "supabase/migrations/20261126100000_tagesbericht_kompakt.sql:335",
      "ausloeser": {
@@ -23742,7 +23742,7 @@
       "lohn"
      ],
      "gesteId": "tagesbericht.vorschlagHerkunftSetzen",
-     "geste": "src/modules/tagesbericht/repository.js:395",
+     "geste": "src/modules/tagesbericht/repository.js:398",
      "schirm": "src/modules/tagesbericht/components/VorschlagPanel.jsx:215",
      "rechtZeile": "supabase/migrations/20261125280000_tagesbericht_vorschlag.sql:296",
      "ausloeser": {
@@ -23785,7 +23785,7 @@
       "lohn"
      ],
      "gesteId": "tagesbericht.vorschlagAbschalten",
-     "geste": "src/modules/tagesbericht/repository.js:401",
+     "geste": "src/modules/tagesbericht/repository.js:404",
      "schirm": "src/modules/tagesbericht/components/VorschlagPanel.jsx:207",
      "rechtZeile": "supabase/migrations/20261125280000_tagesbericht_vorschlag.sql:353",
      "ausloeser": {
@@ -24041,7 +24041,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.leitungSchwaerzen",
-     "geste": "src/modules/tagesbericht/repository.js:330",
+     "geste": "src/modules/tagesbericht/repository.js:331",
      "schirm": "src/modules/tagesbericht/components/PersonLeser.jsx:167",
      "rechtZeile": "src/modules/tagesbericht/components/PersonLeser.jsx:16",
      "ausloeser": {
@@ -24241,7 +24241,7 @@
       "mitarbeiter"
      ],
      "gesteId": "tagesbericht.vertretungHeuteEintragen",
-     "geste": "src/modules/tagesbericht/repository.js:527",
+     "geste": "src/modules/tagesbericht/repository.js:530",
      "schirm": "src/modules/tagesbericht/components/Vertretungsplan.jsx:138",
      "rechtZeile": "supabase/migrations/20261125200000_tagesbericht_vertretung.sql:368",
      "ausloeser": {
@@ -24425,7 +24425,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.netzSteuerungUebernehmen",
-     "geste": "src/modules/tagesbericht/netzVorschlaege.js:446",
+     "geste": "src/modules/tagesbericht/netzVorschlaege.js:447",
      "schirm": "src/modules/tagesbericht/components/NetzSteuerung.jsx:300",
      "rechtZeile": "supabase/migrations/20261201003100_netz_steuerung.sql:111",
      "ausloeser": {
@@ -24659,7 +24659,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.netzSchutzEinstufen",
-     "geste": "src/modules/tagesbericht/netzVorschlaege.js:491",
+     "geste": "src/modules/tagesbericht/netzVorschlaege.js:492",
      "schirm": "src/modules/tagesbericht/components/NetzSchutzEinstufung.jsx:94",
      "rechtZeile": "supabase/migrations/20261202000480_netz_schutz_erweitert.sql:1081",
      "ausloeser": {
@@ -24975,7 +24975,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.netzSteuerungZuruecksetzen",
-     "geste": "src/modules/tagesbericht/netzVorschlaege.js:457",
+     "geste": "src/modules/tagesbericht/netzVorschlaege.js:458",
      "schirm": "src/modules/tagesbericht/components/NetzSteuerung.jsx:348",
      "rechtZeile": "supabase/migrations/20261201003100_netz_steuerung.sql:111",
      "ausloeser": {
@@ -25295,7 +25295,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.zielAnlegen",
-     "geste": "src/modules/tagesbericht/repository.js:650",
+     "geste": "src/modules/tagesbericht/repository.js:653",
      "schirm": "src/modules/tagesbericht/components/ZieleTeam.jsx:258",
      "rechtZeile": "supabase/migrations/20261125240000_tagesbericht_ziele.sql:352",
      "ausloeser": {
@@ -25325,7 +25325,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.zielFortschreiben",
-     "geste": "src/modules/tagesbericht/repository.js:655",
+     "geste": "src/modules/tagesbericht/repository.js:658",
      "schirm": "src/modules/tagesbericht/components/ZieleTeam.jsx:47",
      "rechtZeile": "supabase/migrations/20261125240000_tagesbericht_ziele.sql:641",
      "ausloeser": {
@@ -25355,7 +25355,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.zielAbschliessen",
-     "geste": "src/modules/tagesbericht/repository.js:650",
+     "geste": "src/modules/tagesbericht/repository.js:653",
      "schirm": "src/modules/tagesbericht/components/ZieleTeam.jsx:70",
      "rechtZeile": "supabase/migrations/20261125240000_tagesbericht_ziele.sql:352",
      "ausloeser": {
@@ -25563,7 +25563,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.erinnerungSenden",
-     "geste": "src/modules/tagesbericht/repository.js:252",
+     "geste": "src/modules/tagesbericht/repository.js:253",
      "schirm": "src/modules/tagesbericht/components/ErfassungsStand.jsx:207",
      "rechtZeile": "supabase/migrations/20261124230000_tagesbericht_erinnerung.sql:184",
      "ausloeser": {
@@ -25574,7 +25574,7 @@
        "art": "cloche",
        "typ": "message direct du Dispo-Team au nom de l'expéditeur, avec sa cloche (dispo_nachricht_senden)",
        "an": [],
-       "beleg": "src/modules/tagesbericht/repository.js:615"
+       "beleg": "src/modules/tagesbericht/repository.js:618"
       }
      ],
      "quelle": "D2"
@@ -25634,7 +25634,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.lernenAnnehmen",
-     "geste": "src/modules/tagesbericht/repository.js:471",
+     "geste": "src/modules/tagesbericht/repository.js:474",
      "schirm": "src/modules/tagesbericht/components/LernVorschlaege.jsx:148",
      "rechtZeile": "supabase/migrations/20261125230000_tagesbericht_lernen.sql:205",
      "ausloeser": {
@@ -25656,7 +25656,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.lernenAblehnen",
-     "geste": "src/modules/tagesbericht/repository.js:487",
+     "geste": "src/modules/tagesbericht/repository.js:490",
      "schirm": "src/modules/tagesbericht/components/LernVorschlaege.jsx:148",
      "rechtZeile": "supabase/migrations/20261125230000_tagesbericht_lernen.sql:266",
      "ausloeser": {
@@ -25762,7 +25762,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.hinweisAngabenSchreiben",
-     "geste": "src/modules/tagesbericht/repository.js:313",
+     "geste": "src/modules/tagesbericht/repository.js:314",
      "schirm": "src/modules/tagesbericht/components/HinweisAngaben.jsx:195",
      "rechtZeile": "supabase/migrations/20261125330000_tagesbericht_hinweis_angaben.sql:179",
      "ausloeser": {
@@ -25796,7 +25796,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.hinweisBestaetigen",
-     "geste": "src/modules/tagesbericht/repository.js:298",
+     "geste": "src/modules/tagesbericht/repository.js:299",
      "schirm": "src/modules/tagesbericht/components/DatenschutzHinweis.jsx:67",
      "rechtZeile": "supabase/migrations/20261125330000_tagesbericht_hinweis_angaben.sql:391",
      "ausloeser": {
@@ -25823,7 +25823,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "tagesbericht.verlaufSchwaerzen",
-     "geste": "src/modules/tagesbericht/repository.js:330",
+     "geste": "src/modules/tagesbericht/repository.js:331",
      "schirm": "src/modules/tagesbericht/components/MeineDaten.jsx:174",
      "rechtZeile": "supabase/migrations/20261126100000_tagesbericht_kompakt.sql:334",
      "ausloeser": {
@@ -25846,7 +25846,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.stufenSchwaerzen",
-     "geste": "src/modules/tagesbericht/repository.js:700",
+     "geste": "src/modules/tagesbericht/repository.js:703",
      "schirm": "src/modules/tagesbericht/components/MeineDatenStufen.jsx:49",
      "rechtZeile": "supabase/migrations/20261125310000_tagesbericht_dsgvo_etapes.sql:332",
      "ausloeser": {
@@ -25873,7 +25873,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "tagesbericht.vertretungAbsagen",
-     "geste": "src/modules/tagesbericht/repository.js:528",
+     "geste": "src/modules/tagesbericht/repository.js:531",
      "schirm": "src/modules/tagesbericht/components/MeineVertretung.jsx:269",
      "rechtZeile": "supabase/migrations/20261125200000_tagesbericht_vertretung.sql:539",
      "ausloeser": {
@@ -25911,7 +25911,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "tagesbericht.zielStandMelden",
-     "geste": "src/modules/tagesbericht/repository.js:650",
+     "geste": "src/modules/tagesbericht/repository.js:653",
      "schirm": "src/modules/tagesbericht/components/MeineZiele.jsx:68",
      "rechtZeile": "supabase/migrations/20261125240000_tagesbericht_ziele.sql:641",
      "ausloeser": {
@@ -25944,7 +25944,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.auftragAbteilungSetzen",
-     "geste": "src/modules/tagesbericht/repository.js:336",
+     "geste": "src/modules/tagesbericht/repository.js:337",
      "schirm": "src/modules/tagesbericht/components/AuftraegeLeitung.jsx:98",
      "rechtZeile": "supabase/migrations/20261125260000_tagesbericht_auftrag.sql:303",
      "ausloeser": {
@@ -51525,7 +51525,7 @@
      "gesteId": "vorausblick.anzeigen",
      "geste": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx:76",
      "schirm": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx:71",
-     "rechtZeile": "src/modules/zwillingRegler/q2/bandPrognose.js:45",
+     "rechtZeile": "src/modules/zwillingRegler/q2/bandPrognose.js:46",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -51692,8 +51692,8 @@
      ],
      "profil": "chefin",
      "gesteId": "leitstand.gesamtSollSetzen",
-     "geste": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:84",
-     "schirm": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:153",
+     "geste": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:85",
+     "schirm": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:154",
      "rechtZeile": "supabase/migrations/20261213140000_zwilling_leitstand_voll.sql:138",
      "ausloeser": {
       "art": "ereignis"
@@ -53017,27 +53017,26 @@
    ]
   },
   {
-   "id": "tagesbericht_vertretungrpc",
-   "name": "Vertretung Rpc",
-   "profil": "jedes",
-   "ausloeser": "Ein Geste im Schirm MeineVertretung.jsx",
+   "id": "v2_signalmarken",
+   "name": "Signal Marken",
+   "profil": null,
+   "ausloeser": "Ein Geste im Schirm SignalMarken.jsx",
    "schritte": [
     {
      "nr": 1,
-     "titel": "Vertretung Rpc: Kann Nicht",
+     "titel": "Signal Marken: Schreiben",
      "kennung": [
       {
        "funktion_id": null,
-       "titel": "Vertretung Rpc: Kann Nicht"
+       "titel": "Signal Marken: Schreiben"
       }
      ],
-     "profil": "jedes",
-     "gesteId": "scan.src/modules/tagesbericht/repository.js:531",
-     "geste": "src/modules/tagesbericht/repository.js:531",
-     "schirm": "src/modules/tagesbericht/components/MeineVertretung.jsx:292",
-     "bereich": "koordination",
-     "recht": "module",
-     "rechtZeile": "src/lib/roles.js:1567",
+     "profil": null,
+     "gesteId": "scan.src/modules/v2/anschluss/SignalMarken.jsx:25",
+     "geste": "src/modules/v2/anschluss/SignalMarken.jsx:25",
+     "schirm": "src/modules/v2/anschluss/SignalMarken.jsx:25",
+     "bereich": null,
+     "recht": null,
      "ausloeser": {
       "art": "klick"
      },
@@ -54020,7 +54019,7 @@
   {
    "gesteId": "zwillingRegler.verteilungNeuLesen",
    "titel": "Verteilung auf allen Arbeitsplätzen neu lesen",
-   "geste": "src/modules/zwillingRegler/laden.js:58",
+   "geste": "src/modules/zwillingRegler/laden.js:60",
    "ablauf": "d5_zwilling_regler_katalog_verteilung_sofort",
    "quelle": "D5"
   },
@@ -54242,6 +54241,13 @@
    "quelle": "D5"
   },
   {
+   "gesteId": "server.cron.notifications-gelesen-purge",
+   "titel": "Zeitplan notifications-gelesen-purge (29 3 * * *)",
+   "geste": "supabase/migrations/20261216100100_notifications_muster_index_purge.sql:87",
+   "ablauf": "d5_server_cron_notifications_gelesen_purge",
+   "quelle": "D5"
+  },
+  {
    "gesteId": "server.cron.notify-auto-taeglich",
    "titel": "Zeitplan notify-auto-taeglich (41 6 * * *)",
    "geste": "supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:170",
@@ -54312,6 +54318,13 @@
    "quelle": "D5"
   },
   {
+   "gesteId": "server.cron.signale-v2-digest",
+   "titel": "Zeitplan signale-v2-digest (13 5,6 * * *)",
+   "geste": "supabase/migrations/20261216300000_signale_v2.sql:264",
+   "ablauf": "d5_server_cron_signale_v2_digest",
+   "quelle": "D5"
+  },
+  {
    "gesteId": "server.cron.smart-dauerauftraege",
    "titel": "Zeitplan smart-dauerauftraege (*/15 * * * *)",
    "geste": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:329",
@@ -54351,6 +54364,13 @@
    "titel": "Zeitplan verlauf-archiv-tage (23 4 * * *)",
    "geste": "supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:165",
    "ablauf": "d5_server_cron_verlauf_archiv_tage",
+   "quelle": "D5"
+  },
+  {
+   "gesteId": "server.cron.vernetzung-tick",
+   "titel": "Zeitplan vernetzung-tick (*/15 * * * *)",
+   "geste": "supabase/migrations/20261217120400_vernetzung_auftraege.sql:188",
+   "ablauf": "d5_server_cron_vernetzung_tick",
    "quelle": "D5"
   },
   {

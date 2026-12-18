@@ -28,3 +28,8 @@ export const V2_SIGNALE = "concept:v2_signale_1218";
 export const V2_ASSISTENT = "concept:v2_assistent_1218";
 export const v2SignaleAn = () => { try { return schalterAn(V2_SIGNALE) === true; } catch { return false; } };
 export const v2AssistentAn = () => { try { return schalterAn(V2_ASSISTENT) === true; } catch { return false; } };
+
+// V2-RACCORD R4 (concept 12.3) — les quatre marques des signaux V2 (table v2_signal_marken), le lien vers le dossier ;
+// livrée AUS : rien lu, rien écrit, « Meine Signale » à l'octet.
+export const V2_SIGNAL_ZUSTAENDE = "concept:v2_signal_zustaende_1218";
+export const v2SignalZustaendeAn = () => { try { return schalterAn(V2_SIGNAL_ZUSTAENDE) === true; } catch { return false; } };

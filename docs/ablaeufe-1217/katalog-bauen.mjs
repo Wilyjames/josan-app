@@ -121,7 +121,7 @@ for (const a of KAT.values()) a.von = von.get(a.id) || [];
 for (const a of KAT.values()) if (!a.ereignis.beleg) { const b = a.schritte.map((s) => zeile(s.ecran) || s.beleg).find(Boolean); if (b) { a.ereignis.beleg = b; a.ereignis.beleg_art = "écran ou ligne du premier pas"; } }
 
 // ---------- ancien catalogue : table ancien id → nouveau ou périmé ----------
-const ALTQ = ["docs/ablaeufe-1217/alt-katalog-v2-1216.json", "src/lib/zwilling/katalogModelle.gen.json", "src/modules/tagesbericht/profilVerteilungV2.json", "src/modules/tagesbericht/profilVerteilungV3.json"];
+const ALTQ = ["docs/ablaeufe-1216/katalog-v2-1216.json", "src/lib/zwilling/katalogModelle.gen.json", /* ablaeufeV2_1216.gen.json porte le NOUVEAU catalogue depuis 6a8a093350 (17.12) : ses 58 anciens ids sont ceux de katalog-v2-1216.json */ "src/modules/tagesbericht/profilVerteilungV2.json", "src/modules/tagesbericht/profilVerteilungV3.json"];
 const altIds = [...new Set(ALTQ.flatMap((q) => { const j = lies(path.join(WURZEL, q)); return (j.ablaeufe || j.modelle).map((a) => a.id); }))].sort();
 const urteile = new Map(altIds.map((id) => [id, []]));
 const sag = (id, quelle, urteil, durch, grund) => { if (urteile.has(id)) urteile.get(id).push({ quelle, urteil, durch: uniq([].concat(durch || [])), grund: kurz(grund, 300) }); };

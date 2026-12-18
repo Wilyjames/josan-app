@@ -39,7 +39,7 @@
   },
   "alt_widerspruch": 2,
   "gestes_ohne_ablauf": {
-   "D5": 213,
+   "D5": 216,
    "DL": 16
   }
  },
@@ -9381,7 +9381,7 @@
    ],
    "endSignal": {
     "was": "Abteilung écrite (aucun signal)",
-    "beleg": "src/modules/tagesbericht/repository.js:336"
+    "beleg": "src/modules/tagesbericht/repository.js:337"
    },
    "weiter": [
     "D2.tagesbericht.auftragGeben"
@@ -9500,7 +9500,7 @@
    ],
    "endSignal": {
     "was": "texte noirci, relu",
-    "beleg": "src/modules/tagesbericht/repository.js:330"
+    "beleg": "src/modules/tagesbericht/repository.js:331"
    },
    "weiter": [],
    "suite_hors": [],
@@ -9624,7 +9624,7 @@
    ],
    "endSignal": {
     "was": "message Team + cloche au Mitarbeiter",
-    "beleg": "src/modules/tagesbericht/repository.js:615"
+    "beleg": "src/modules/tagesbericht/repository.js:618"
    },
    "weiter": [
     "D2.tagesbericht.tagesberichtSchreiben"
@@ -9750,7 +9750,7 @@
    ],
    "endSignal": {
     "was": "Bestätigung écrite (cache local relu)",
-    "beleg": "src/modules/tagesbericht/repository.js:298"
+    "beleg": "src/modules/tagesbericht/repository.js:299"
    },
    "weiter": [],
    "suite_hors": [],
@@ -20203,7 +20203,7 @@
    ],
    "endSignal": {
     "was": "ende:abwesenheit_ersatz (nur Katalog-Form; die Kette selbst meldet kein Ende-Signal)",
-    "beleg": "src/lib/zwilling/katalog.js:257"
+    "beleg": "src/lib/zwilling/katalog.js:258"
    },
    "weiter": [],
    "suite_hors": [],
@@ -21749,18 +21749,18 @@
      "geste": "regler.szenarioSpeichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:324",
-     "beleg": "src/modules/zwillingRegler/etape7/stand.js:69"
+     "beleg": "src/modules/zwillingRegler/etape7/stand.js:71"
     },
     {
      "geste": "regler.szenarioAnnehmen",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:400",
-     "beleg": "src/modules/zwillingRegler/etape7/stand.js:74"
+     "beleg": "src/modules/zwillingRegler/etape7/stand.js:76"
     }
    ],
    "endSignal": {
     "was": "Szenario angenommen (Verlauf zwilling_szenario)",
-    "beleg": "src/modules/zwillingRegler/etape7/stand.js:76"
+    "beleg": "src/modules/zwillingRegler/etape7/stand.js:78"
    },
    "weiter": [],
    "suite_hors": [],
@@ -23011,7 +23011,7 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Zustände in Konten, Stammdaten, Ablauf-Vorlagen, Netz-Schritten, Anträgen, LN, Kraftstoff-Lohnabzügen und Glocken.",
-    "beleg": "src/modules/zwillingMa/kette.js:402"
+    "beleg": "src/modules/zwillingMa/kette.js:404"
    },
    "schritte": [
     {
@@ -23192,31 +23192,31 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Leitung ändert Profile einer Katalogzeile oder die Vertretung eines Profils",
-    "beleg": "src/modules/zwillingRegler/laden.js:113"
+    "beleg": "src/modules/zwillingRegler/laden.js:115"
    },
    "schritte": [
     {
      "geste": "zwillingRegler.zeileSetzen",
      "profil": "chefin",
      "ecran": null,
-     "beleg": "src/modules/zwillingRegler/laden.js:113"
+     "beleg": "src/modules/zwillingRegler/laden.js:115"
     },
     {
      "geste": "zwillingRegler.vertretungSetzen",
      "profil": "chefin",
      "ecran": null,
-     "beleg": "src/modules/zwillingRegler/laden.js:122"
+     "beleg": "src/modules/zwillingRegler/laden.js:124"
     },
     {
      "geste": "zwillingRegler.verteilungNeuLesen",
      "profil": "system",
      "ecran": null,
-     "beleg": "src/modules/zwillingRegler/laden.js:58"
+     "beleg": "src/modules/zwillingRegler/laden.js:60"
     }
    ],
    "endSignal": {
     "was": "verteilungVersion (Repaint)",
-    "beleg": "src/modules/zwillingRegler/laden.js:78"
+    "beleg": "src/modules/zwillingRegler/laden.js:80"
    },
    "weiter": [],
    "suite_hors": [],
@@ -23237,19 +23237,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Öffnen des Leitstands mit Karte Monat/Soll-Kaskade (keine Monatsfrist, kein Cron).",
-    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:167"
+    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:168"
    },
    "schritte": [
     {
      "geste": "leitstand.gesamtSollSetzen",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:153",
-     "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:84"
+     "ecran": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:154",
+     "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:85"
     }
    ],
    "endSignal": {
     "was": "Meldung „Gesamt-Soll gespeichert“",
-    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:86"
+    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:87"
    },
    "weiter": [],
    "suite_hors": [],
@@ -23481,19 +23481,19 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Ein Büroprofil hat keine Vertretung (Matrix aus zwilling_katalog_lesen.vertretungen), ggf. heute abwesend.",
-    "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:363"
+    "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:364"
    },
    "schritte": [
     {
      "geste": "zwillingRegler.vertretungSetzen",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:419",
-     "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:380"
+     "ecran": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:420",
+     "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:381"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : RPC zwilling_vertretung_setzen (Matrix vertretung) (aucun signal de fin)",
-    "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:380",
+    "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:381",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -33809,6 +33809,11 @@
     "profil": "system"
    },
    {
+    "id": "server.cron.notifications-gelesen-purge",
+    "titel_de": "Zeitplan notifications-gelesen-purge (29 3 * * *)",
+    "profil": "system"
+   },
+   {
     "id": "server.cron.notify-auto-taeglich",
     "titel_de": "Zeitplan notify-auto-taeglich (41 6 * * *)",
     "profil": "system"
@@ -33859,6 +33864,11 @@
     "profil": "system"
    },
    {
+    "id": "server.cron.signale-v2-digest",
+    "titel_de": "Zeitplan signale-v2-digest (13 5,6 * * *)",
+    "profil": "system"
+   },
+   {
     "id": "server.cron.smart-dauerauftraege",
     "titel_de": "Zeitplan smart-dauerauftraege (*/15 * * * *)",
     "profil": "system"
@@ -33886,6 +33896,11 @@
    {
     "id": "server.cron.verlauf-archiv-tage",
     "titel_de": "Zeitplan verlauf-archiv-tage (23 4 * * *)",
+    "profil": "system"
+   },
+   {
+    "id": "server.cron.vernetzung-tick",
+    "titel_de": "Zeitplan vernetzung-tick (*/15 * * * *)",
     "profil": "system"
    },
    {

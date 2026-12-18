@@ -441,17 +441,17 @@
    ]
   },
   "src/modules/zwillingRegler/vorSpeichern/WirkungVorab.jsx": {
-   "lignes": 96,
+   "lignes": 99,
    "tranches": [
     [
      1,
-     65,
-     "Schalter concept:impakt_vor_speichern_1214 (Fehler = AUS); vorschauFunktion wählt fehlende Soll-Funktion (sollAbgleich) sonst häufigste; wocheMitPerson baut die Woche 'als ob' mit einer Vorschau-Person; wirkungVorab rechnet stundenWirkung und abdeckungWirkung. Reine Berechnung, keine Schreibung."
+     67,
+     "Schalter concept:impakt_vor_speichern_1214 (Fehler = AUS); vorschauFunktion wählt fehlende Soll-Funktion (sollAbgleich) sonst häufigste; wocheMitPerson baut die Woche 'als ob' mit einer Vorschau-Person; wirkungVorab rechnet stundenWirkung und abdeckungWirkung. Reine Berechnung, keine Schreibung. · Nachgelesen 18.12 (Diff seit 51c790cd43): FIX-VITESSE 1216 (perf:wochenplan_impakt_1216) — nur die eine Person « als ob » (personWirkungSchnell). Rein, nur Anzeige."
     ],
     [
-     66,
-     96,
-     "React-Komponente WirkungVorab unter '+ Mitarbeiter': zeigt Besetzung fehlt vorher → nachher und geplante Stunden, Hinweis ArbZG erst nach Wahl; CSS zvs-. Nur Anzeige vor dem Klick, schreibt nichts, kein Stufenbezug."
+     68,
+     99,
+     "React-Komponente WirkungVorab unter '+ Mitarbeiter': zeigt Besetzung fehlt vorher → nachher und geplante Stunden, Hinweis ArbZG erst nach Wahl; CSS zvs-. Nur Anzeige vor dem Klick, schreibt nichts, kein Stufenbezug. · Nachgelesen 18.12 (Diff seit 51c790cd43): FIX-VITESSE 1216 (perf:wochenplan_impakt_1216) — nur die eine Person « als ob » (personWirkungSchnell). Rein, nur Anzeige."
     ]
    ]
   },
@@ -511,12 +511,12 @@
    ]
   },
   "src/modules/zwillingZustand/echtzeit.js": {
-   "lignes": 24,
+   "lignes": 28,
    "tranches": [
     [
      1,
-     24,
-     "zwillingEchtzeit abonniert den privaten Broadcast-Topic 'zwilling' (subscribeBroadcast), den der Server nach jeder Schreibung der Zwilling-Tabellen leer sendet; beiSignal löst Neulesen aus; Schalter über an(), sonst kein Abo. Nur Lesen/Signal, keine Schreibung."
+     28,
+     "zwillingEchtzeit abonniert den privaten Broadcast-Topic 'zwilling' (subscribeBroadcast), den der Server nach jeder Schreibung der Zwilling-Tabellen leer sendet; beiSignal löst Neulesen aus; Schalter über an(), sonst kein Abo. Nur Lesen/Signal, keine Schreibung. · Nachgelesen 18.12 (Diff seit cc7daa157e): FIX-SERVEUR 16.12 (zwilling:echo_still_1216) — Neulesen höchstens alle 2 s (signalDrossel). Kein Schreiben."
     ]
    ]
   },
@@ -531,16 +531,16 @@
    ]
   },
   "src/modules/zwillingZustand/laden.js": {
-   "lignes": 89,
+   "lignes": 91,
    "tranches": [
     [
      1,
-     49,
-     "Warteschlange lesen und melden (zwilling:ein_zustand_1213): echtesRpc via supabase.rpc; zustandLesen ruft RPC zwilling_fakten_lesen und setzt den Zustand; zustandNeuLesen bündelt; assistentMelden schreibt per RPC zwilling_fakten_melden (p_quelle assistent, Name-Regex, katalog_id ausser bei GESCHUETZT-Regeln). Profil = angemeldeter Nutzer, Recht prüft der Server."
+     51,
+     "Warteschlange lesen und melden (zwilling:ein_zustand_1213): echtesRpc via supabase.rpc; zustandLesen ruft RPC zwilling_fakten_lesen und setzt den Zustand; zustandNeuLesen bündelt; assistentMelden schreibt per RPC zwilling_fakten_melden (p_quelle assistent, Name-Regex, katalog_id ausser bei GESCHUETZT-Regeln). Profil = angemeldeter Nutzer, Recht prüft der Server. · Nachgelesen 18.12 (Diff seit cc7daa157e): FIX-SERVEUR 16.12 B1 — zwilling_fakten_lesen nur mit Büro-Profil (vorabGesperrt). Nur Lesen."
     ],
     [
-     50,
-     89,
+     52,
+     91,
      "ereignisMelden ruft RPC zwilling_ereignis_melden (art, objekt_art, objekt_ref, titel, frist) und liest neu; ausfallMelden ruft RPC zwilling_ausfall_melden (gehashte Schicht, Tag, handelt einsatzleiter); useZwillingZustand liest beim Mount, alle 2 min, bei Sichtbarkeit und bei Broadcast-Signal, setzt das Tor (q2An: nach zwilling_fakten_melden neu lesen) und lädt die Ausfall-Brücke."
     ]
    ]
@@ -626,7 +626,7 @@
    ]
   },
   "supabase/functions/_shared/einladungMs.js": {
-   "lignes": 101,
+   "lignes": 116,
    "tranches": [
     [
      1,
@@ -635,8 +635,8 @@
     ],
     [
      57,
-     101,
-     "einladungOderHeute (für admin-accounts, Profil system mit Service-Client): liest app_config, ln_mail_einstellungen, ln_mail_absender; generateLink invite/recovery, sendet per Graph; bei Fehlschlag wird ein in diesem Aufruf neu angelegtes Auth-Konto gelöscht (deleteUser), kein stiller Rückfall. Link nie geloggt."
+     116,
+     "einladungOderHeute (für admin-accounts, Profil system mit Service-Client): liest app_config, ln_mail_einstellungen, ln_mail_absender; generateLink invite/recovery, sendet per Graph; bei Fehlschlag wird ein in diesem Aufruf neu angelegtes Auth-Konto gelöscht (deleteUser), kein stiller Rückfall. Link nie geloggt. · Nachgelesen 18.12 (Diff seit 689583b92b): HOTFIX 18.12 (auth:einladung_tokenhash_1218) — einladungsLink: bei AN führt der Link in die App mit token_hash (der Scanner verbraucht nichts); AUS, ohne Token oder ohne erlaubte Rückkehr: der Link von gestern. Versand unverändert."
     ]
    ]
   },
