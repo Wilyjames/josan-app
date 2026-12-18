@@ -756,12 +756,12 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 <div className="fgrid no-print" style={{ marginTop: 8 }}>
                   <UkFelder werte={aendern} setzen={setAendern} baustellen={baustellen}
                     kmBerechnen={kmBerechnen} toast={toast} id={u.id} vertragGesperrt={!!lebenderVertrag(u.id, vertraege)} zuVertraegen={zuVertraegen} />
-                  <div className="fakt">
+                  {gzU ? <GleichzeitigFrage konflikte={gzU} onWahl={gzUWahl} /> : null}<div className="fakt">
                     {/* 04.09.2026, ronde RESPONSIVE — la largeur nommee de la
                         maison remplace `style={{width:"auto"}}` : `.btn-prim
                         .fp-einst-btn` porte width:auto ET le plancher de
                         44 px sous 640 px (loi du pouce, L2). */}
-                    {gzU ? <GleichzeitigFrage konflikte={gzU} onWahl={gzUWahl} /> : null}<button className="btn-prim fp-einst-btn" data-anker="unterkunft.haeuser.aendern.speichern"
+                    <button className="btn-prim fp-einst-btn" data-anker="unterkunft.haeuser.aendern.speichern"
                       onClick={aenderungSpeichern}>
                       {tt("Speichern")}</button>
                     <button className="btn-ghost sm" onClick={() => { setAendern(null); setGzU(null); }}>{tt("Abbrechen")}</button>

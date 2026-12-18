@@ -9,21 +9,30 @@ Deux onglets du même compte ouvrent Fuhrpark › Fahrzeugliste. A enregistre un
 d'avant, enregistre le même champ : la valeur de B reste, celle de A disparaît, et aucun onglet ne dit rien.
 Les deux cas rouges sont reproduits ici, clé AUS :
 
+Banc à sec de RACCORD, `99de7f7958` (8 cas ; juge corrigé : Verbrauch vise « Auto », MELDUNG reconnaît « inzwischen geändert ») :
+
 | Cas | Clé AUS | Clé AN |
 |---|---|---|
-| fuhrpark-verbrauch (même réglage l/100 km) | ❌ « 7.3 » de A écrasé par « 9,4 », sans message | ✅ un effet (A) ; B voit « Gleichzeitig geändert … Meine behalten / Die andere behalten » |
-| fuhrpark-zwei-fahrzeuge (deux ajouts) | ✅ | ✅ |
-| fuhrpark-gleiches-fahrzeug (même Kennzeichen renommé) | ❌ X de A écrasé par Y, sans message | ✅ un effet (A) ; B voit la question |
+| fuhrpark-verbrauch (Auto l/100 km) | ❌ « 7.3 » de A écrasé par « 9,4 », sans message | ✅ un effet (A) ; B voit « Gleichzeitig geändert … Meine behalten / Die andere behalten » |
+| fuhrpark-zwei-fahrzeuge | ✅ | ✅ |
+| fuhrpark-gleiches-fahrzeug (Kennzeichen) | ❌ X de A écrasé par Y, sans message | ✅ un effet (A) ; B voit la question |
+| material-zwei-artikel | ✅ | ✅ |
+| unterkunft-zwei-haeuser | ✅ | ✅ |
+| unterkunft-gleiches-haus (nom) | ❌ X de A écrasé par Y, sans message | ✅ un effet (A) ; B voit la question |
+| unterkunft-gleiches-bett | ✅ (règle 15) | ✅ |
+| material-gleicher-artikel | ✅ (« inzwischen geändert — bitte neu öffnen ») | ✅ |
+
+Rapports : `an/rapport.md` (code 0) et `aus/rapport.md` (code 1).
 
 Commandes, avec le script de RACCORD repris **tel quel** (`8610f56e26`) :
 
     # AUS (comme livré)
-    node scripts/recette-r7-1218/zwei-tabs-schirme.mjs --trocken --faelle fuhrpark-verbrauch,fuhrpark-zwei-fahrzeuge,fuhrpark-gleiches-fahrzeug --sortie /tmp/x-aus
+    node scripts/recette-r7-1218/zwei-tabs-schirme.mjs --trocken --sortie /tmp/x-aus
     # AN : le crochet allume la clé dans le monde PGlite r33, sans toucher au script
     SCHALTER_AN=fix:fuhrpark_gleichzeitig_1218 node --import ./scripts/recette-r7-1218/schalter-an/register.mjs \
-      scripts/recette-r7-1218/zwei-tabs-schirme.mjs --trocken --faelle fuhrpark-verbrauch,fuhrpark-zwei-fahrzeuge,fuhrpark-gleiches-fahrzeug --sortie /tmp/x-an
+      scripts/recette-r7-1218/zwei-tabs-schirme.mjs --trocken --sortie /tmp/x-an
 
-Résultat : AUS code 1 (deux rouges, comme RACCORD), AN code 0 (trois verts).
+Résultat : AUS code 1 (trois rouges, comme RACCORD), AN code 0 (huit verts).
 
 ## La correction
 
