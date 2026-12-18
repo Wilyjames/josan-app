@@ -22,6 +22,7 @@ import {
   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, baustellenIndex,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
 } from "./_innen.js";
+import { mitKw, standTag } from "./_kw.js";   // la semaine (option kw, ordre COORD 22:52)
 
 export const DOMAENE = "material";
 export const INNEN_MATERIAL_SCHALTER = "planspiel:innen_material_1218";
@@ -74,7 +75,7 @@ function ausgabeZustand(b) {
   return [a, a];
 }
 
-export function lesenInnenMaterial(quellen = {}, { profil = null, heute = null, rechte = null, selbst = null } = {}) {
+function lesenInnenMaterialOhneKw(quellen = {}, { profil = null, heute = null, rechte = null, selbst = null } = {}) {
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
   const tag = isoTag(heute) || null;
@@ -236,4 +237,13 @@ export function lesenInnenMaterial(quellen = {}, { profil = null, heute = null, 
   const namenKarte = N.karte();
   if (namenKarte) aus.namen = namenKarte;
   return aus;
+}
+
+/** La semaine (option `kw`, contrat de ./_kw.js) : mouvements datés (passé) ; aucun plan lu (futur : « plan: nicht gelesen »). */
+export const KW_REGEL = Object.freeze({
+  datum: (o) => (o.art === "artikel" || o.art === "psaartikel" ? null : standTag(o)),
+});
+/** L'intérieur ; `kw` absent → la sortie d'aujourd'hui, même référence. */
+export function lesenInnenMaterial(quellen = {}, opts = {}) {
+  return mitKw(lesenInnenMaterialOhneKw(quellen, opts), opts, KW_REGEL);
 }
