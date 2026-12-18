@@ -82,6 +82,8 @@ if (fs.existsSync(PROD)) {
   const neu = { ...((rf && rf.value) || {}), ...prodSchluessel };
   await db.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify(neu)]);
 }
+for (const k of String(arg("an", "")).split(",").filter(Boolean)) prodSchluessel[k] = "an";   // VITESSE 3 : --an perf:start_schlank_1218
+if (arg("an", "")) { const rf = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0]; await db.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify({ ...((rf && rf.value) || {}), ...prodSchluessel })]); }
 console.error(`[welt] clés de prod posées : ${Object.keys(prodSchluessel).length}`);
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 const rest = new PgRest(db, nutzer);
