@@ -27,6 +27,21 @@ La clé n'agit que là où `concept:planspiel_1215` est « an » : onglet « Pla
   - « Simulation · keine Änderungen am Einsatzplan » dès qu'un Spiel tourne dans la ville (`PL_SEITE.stand().spielt`). C'est la phrase du bandeau de Mein Zwilling.
   - Un état inconnu dit « Echt oder Simulation: nicht gelesen », jamais « Echt » par défaut.
 
+**La liste suit la KW** (ordre du Chef : tout le Planspiel suit le curseur KW, passé et futur) :
+- La KW de la liste est celle du **curseur de la ville** (`PL.bauWoche()`, les semaines −12 … +4 que le Leitstand a lues). Les boutons ‹ › de la liste déplacent ce même curseur ; si la ville le déplace, la liste suit.
+- Changer de KW **ne relit rien** : la ville repeint, la liste regarde autrement les lectures déjà faites (`app._q`). Le banc Chromium le vérifie : 0 requête.
+- Une KW passée montre ce qui a été lu, la KW courante montre ce qui est en cours, une KW future montre le plan.
+- Par art :
+  - **Baustelle** : la semaine du Leitstand, avec ou sans Schicht. Une semaine non lue dit « nicht gelesen ».
+  - **Ablauf** : les dossiers en cours déjà lus (`dossiers.ketten`, par `dranLesen`) dont la Frist du pas ouvert tombe dans la KW. Cela donne, selon la KW :
+    - KW passée : « Frist verpasst, noch offen » et « Erledigtes: nicht gelesen » ; aucun historique n'est lu ;
+    - KW courante : « offene Fristen · n laufen » ;
+    - KW future : « Fristen geplant ».
+    - Pour un Ablauf de la paie, seulement « Lohn: manuell », sans compte.
+  - **Ereignis** : les starts déjà lus (`n3_ereignis_starts_lesen`, les 50 derniers), datés à l'heure de Berlin. Une KW plus ancienne que le plus ancien start lu dit « nicht gelesen ». Une KW future dit « noch nicht geschehen ».
+  - **Signal** : aucune lecture datée n'existe, donc « Auftreten nicht gelesen ».
+- **Poids** : `PlanspielListe.jsx` ne porte que le bandeau et la bascule (`liste/tor.js`, `stadt.js`, `stil.js`). La liste (`liste/ListeInhalt.jsx`) et le lecteur, avec ses catalogues (≈ 2 Mo de JSON), ne se chargent par `import()` qu'au premier clic sur « Liste ».
+
 **Ce que la clé ne fait PAS** :
 - aucune écriture et aucun réglage ;
 - aucune lecture réseau : le composant ne lit que la ville déjà chargée ;
@@ -35,14 +50,18 @@ La clé n'agit que là où `concept:planspiel_1215` est « an » : onglet « Pla
 - aucune clé interdite lue ;
 - aucun fichier épinglé touché.
 
-**Lignes de l'hôte** : ce sont les lignes de `host/**` que PLANSPIEL complète, sans ajouter de ligne :
-- `PlanspielTor.jsx` :
-  - la ligne des imports `neuMalen` / `V2StadtTor` reçoit `import { ListeTor } from "../liste/PlanspielListe.jsx";` ;
-  - la ligne du rendu de `PlanspielBuehne` l'entoure de `<ListeTor profil={profil}>…</ListeTor>` ;
-- `appDaten.jsx` : la ligne `app.lesen = lesen;` reçoit `app.gelesenAm = new Date().toISOString();`, l'heure du bandeau.
+**Montage par l'hôte — mode « couche »** (décision COORD 18.12. : `PlanspielTor.jsx` n'est pas modifié, sa garde n'admet que 2 lignes et elles sont prises par le pouls) :
+- PLANSPIEL appelle `listeSchichtSetzen(ort, { profil })` (`src/modules/planspiel1215/liste/schicht.js`) depuis `host/appDaten.jsx`, en complétant une ligne existante.
+  - `ort` est le conteneur de la ville, `[data-anker="planspiel-1215"]`.
+  - La couche, une petite racine React, se pose en PREMIER enfant de `ort` : bandeau + bascule.
+  - En « Liste », l'élément de la ville (`.ps1215`, ou `stadt` donné) est caché par `display:none`, jamais démonté ; « Karte » le rend.
+  - L'appel est idempotent (même poignée à chaque ouverture de l'onglet). `abbauen()` retire la couche et rend la ville.
+  - AUS : `null`, rien n'est créé, le conteneur n'est pas touché.
+- Toujours dans `appDaten.jsx`, la ligne `app.lesen = lesen;` reçoit `app.gelesenAm = new Date().toISOString();` : c'est l'heure du bandeau.
+- `ListeTor` garde aussi le mode « enveloppe » (enfants), pour un hôte qui la monterait autour de la ville.
 
 **Bancs** :
-- `src/modules/planspiel1215/lesen/__tests__/liste.test.js` : le lecteur, les noms, « nur in der Liste », `ablaufInnen`, tri et filtre, le bandeau, la clé ;
+- `src/modules/planspiel1215/lesen/__tests__/liste.test.js` : le lecteur, les noms, « nur in der Liste », `ablaufInnen`, tri et filtre, le bandeau, la clé, et les trois KW (passée, courante, future), la KW non lue, la paie, la limite des 50 starts ;
 - `src/modules/planspiel1215/liste/__tests__/liste-1218.test.jsx` : AUS à l'octet, bandeau, liste, la ville ;
-- `src/modules/planspiel1215/liste/__tests__/liste-1218-chromium.test.js` : Chromium 390 / 1280, clair et sombre, gestes réels, 0 requête, 0 erreur ;
+- `src/modules/planspiel1215/liste/__tests__/liste-1218-chromium.test.js` : Chromium 390 / 1280, clair et sombre, gestes réels, KW 50 / 51 / 52 (boutons et curseur de la ville), 0 requête, 0 erreur ;
 - les gardes `planspiel-1215-garde/*`.

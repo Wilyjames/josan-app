@@ -1,3 +1,25 @@
+# LOT « LA LISTE SUIT LA KW » + MODE COUCHE (18.12.2026, ~23:25 UTC)
+
+Branche : reprise/p-liste-1218 (pose m 2a5c88e806 fusionnée, sans conflit). Même clé planspiel:liste_1218 (AUS = octet).
+
+## PASSÉ
+- La liste suit le curseur KW de la ville (PL.bauWoche ; ‹ › dans la liste = même curseur) ; aucune relecture au changement de KW.
+  Baustellen : la semaine lue ; Abläufe : Fristen des dossiers en cours (verpasst / offen · laufen / geplant ; Erledigtes « nicht gelesen ») ;
+  Ereignisse : starts lus (Berlin ; au-delà des 50 derniers « nicht gelesen » ; futur « noch nicht geschehen ») ; Signale : « Auftreten nicht gelesen » ;
+  Lohn : « Lohn: manuell », sans compte.
+- Mode couche (décision COORD : PlanspielTor.jsx intact) : liste/schicht.js listeSchichtSetzen(ort, { profil }) ; API envoyée à PLANSPIEL.
+- Poids : ListeTor léger (tor.js, stadt.js, stil.js) ; ListeInhalt.jsx + lecteur + catalogues par import() au 1er clic « Liste ».
+- Bancs UTC + Berlin : liste 26, liste-1218 17, Chromium 8 (couche ×4, enveloppe ×4 ; KW 50/51/52 ; 0 requête), gardes ×11, baustellen 21,
+  signale 27. Build factice 156, 0 hôte. Aucune migration.
+
+## PRÉSENT
+- PRÊT rendu à COORD.
+
+## FUTUR
+- PLANSPIEL pose les lignes appDaten (import, app.gelesenAm, listeSchichtSetzen) ; PLANSPIEL-2 : app.ablaufInnen(id).
+
+---
+
 # LOT H6 AUDIT PLANSPIEL — vue Liste + bandeau Echt / Simulation (18.12.2026, ~22:55 UTC)
 
 Branche : reprise/p-liste-1218, depuis origin/reprise/pose-1218-m (7d53278782).

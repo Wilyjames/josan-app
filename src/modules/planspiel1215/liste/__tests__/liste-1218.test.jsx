@@ -11,9 +11,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
-import ListeTor, { PlanspielListe, ArbeitsBand } from "../PlanspielListe.jsx";
-import { ausDerStadt, inDerStadtOeffnen } from "../stadt.js";
+import ListeTor, { ArbeitsBand } from "../PlanspielListe.jsx";
+import PlanspielListe from "../ListeInhalt.jsx";
+import { ausDerStadt, inDerStadtOeffnen, kwInDerStadt } from "../stadt.js";
 import { LISTE_CSS } from "../stil.js";
+import { listeSchichtSetzen } from "../schicht.js";
 import { LISTE_SCHALTER } from "../../lesen/liste.js";
 
 const AN = (k) => k === LISTE_SCHALTER;
@@ -34,6 +36,22 @@ describe("① AUS : rien ne change", () => {
     const html = r(h(ListeTor, { an: AUS, holen: () => { gelesen += 1; return {}; } }, KIND));
     expect(html).toBe(r(KIND));
     expect(gelesen).toBe(0);
+  });
+});
+
+describe("① AUS, mode couche : rien n'est créé", () => {
+  it("listeSchichtSetzen rend null et ne touche pas le conteneur ; AN sans conteneur : null", () => {
+    let beruehrt = 0;
+    const ort = { insertBefore: () => { beruehrt += 1; }, querySelector: () => { beruehrt += 1; return null; } };
+    expect(listeSchichtSetzen(ort, { an: AUS, wurzel: () => { beruehrt += 1; } })).toBeNull();
+    expect(beruehrt).toBe(0);
+    expect(listeSchichtSetzen(null, { an: AN })).toBeNull();
+  });
+  it("couche : sans enfants, ListeTor ne rend que le bandeau et la bascule (aucune enveloppe de la ville)", () => {
+    const html = r(h(ListeTor, { an: AN, stadt: { style: {} }, holen: () => ({ quellen: Q, modus: "echt", stand: "22:40" }) }));
+    expect(html).toContain("Echte Daten · Stand 22:40");
+    expect(html).not.toMatch(/<div hidden|\shidden=""/);
+    expect(html).toMatch(/^<div class="ps-liste-tor" data-blick="karte"><p class="ps-liste-band"/);
   });
 });
 
@@ -60,7 +78,8 @@ describe("② AN : bandeau et bascule", () => {
 describe("③ la liste", () => {
   const html = r(h(PlanspielListe, { profil: "chefin", quellen: Q, oeffnen: () => {} }));
   it("trois arts, tri par boutons, aucun <select>", () => {
-    expect(html).toContain("Baustellen der KW 51");
+    expect(html).toContain("in der KW 51");
+    expect(html).toContain('data-anker="planspiel-liste.kw"');
     for (const t of [">Art<", ">Name<", ">Zustand<", "Baustellen", "Abläufe", "Signale"]) expect(html).toContain(t);
     expect(html).not.toMatch(/<select/i);
     expect(html).toContain('type="search"');
@@ -109,8 +128,29 @@ describe("④ la ville", () => {
     expect(log).toEqual(["innen:sig.x", "innen:sig.y", "fiche:sig.y"]);
     expect(inDerStadtOeffnen("sig.z", {})).toBe(false);
   });
+  it("kwInDerStadt : le curseur de la ville (PL.bauWoche), rien d'autre ; sans ville : rien", () => {
+    const log = [];
+    expect(kwInDerStadt("2026-12-07", { PL: { bauWoche: (m) => log.push(m) } })).toBe(true);
+    expect(log).toEqual(["2026-12-07"]);
+    expect(kwInDerStadt("2026-12-07", {})).toBe(false);
+    expect(kwInDerStadt("", { PL: { bauWoche: () => {} } })).toBe(false);
+  });
+  it("ausDerStadt : dossiers, starts et heute de la lecture déjà faite (app._q, app._heute)", () => {
+    const a = ausDerStadt({ PL_APP: { _q: { dossiers: { ketten: [] }, ereignisStarts: { starts: [] } }, _heute: "2026-12-18" } });
+    expect(a.heute).toBe("2026-12-18");
+    expect(a.quellen.dossiers).toEqual({ ketten: [] });
+    expect(a.quellen.ereignisStarts).toEqual({ starts: [] });
+  });
+  it("le léger : ListeTor n'importe ni le lecteur ni les catalogues (la liste vient par import())", () => {
+    const src = fs.readFileSync(path.resolve(__dirname, "../PlanspielListe.jsx"), "utf8");
+    expect(src).not.toMatch(/from "\.\.\/lesen\//);
+    expect(src).not.toMatch(/from "\.\/ListeInhalt\.jsx"/);
+    expect(src).toContain('import("./ListeInhalt.jsx")');
+    const tor = fs.readFileSync(path.resolve(__dirname, "../tor.js"), "utf8");
+    expect(tor).not.toMatch(/^import /m);
+  });
   it("hors host/** ; aucune lecture réseau dans le composant", () => {
-    const src = fs.readFileSync(path.resolve(__dirname, "../PlanspielListe.jsx"), "utf8") + fs.readFileSync(path.resolve(__dirname, "../stadt.js"), "utf8");
+    const src = fs.readFileSync(path.resolve(__dirname, "../PlanspielListe.jsx"), "utf8") + fs.readFileSync(path.resolve(__dirname, "../stadt.js"), "utf8") + fs.readFileSync(path.resolve(__dirname, "../ListeInhalt.jsx"), "utf8");
     expect(src).not.toMatch(/supabase|fetch\(|\.rpc\(|localStorage/);
   });
 });
