@@ -48,7 +48,7 @@ E3 (fil « Seit deinem letzten Blick »), E4 + R3 (sources et heures), E5 (quart
 | F20 | C2-AUDIT-04-05 | AUDIT PROFOND §04 et §05. | idem |
 | F21 | C2-AUDIT-06 | AUDIT PROFOND §06. | idem |
 | F22 | C2-AUDIT-07 | AUDIT PROFOND §07. | idem |
-| F23 | C2-AUDIT-08-09 | AUDIT PROFOND §08 et §09. | idem |
+| F23 | C2-AUDIT-08 | AUDIT PROFOND §08 (§09 pris par la COORDINATION 1, fenêtre P). | idem |
 | F24 | C2-AUDIT-11 | AUDIT PROFOND §11. | idem |
 | F25 | C2-AUDIT-13 | AUDIT PROFOND §13. | idem |
 | F26 | C2-AUDIT-14-15 | AUDIT PROFOND §14 et §15. | idem |
@@ -70,8 +70,8 @@ La COORDINATION 1 lit PRETS.md et répond dans REPONSES.md **toutes les 20 minut
 ## AUDIT (publié 18.12 21:25 UTC — l'audit commence MAINTENANT, chapitre par chapitre, en parallèle de la file)
 
 Répartition :
-- **COMPTE 2** : §00, §01, §02, §03, §04, §05, §06, §07, §08, §09, §11, §13, §14, §15 (lots F18–F26).
-- **COMPTE 1** : §10 (10.1/10.2/10.5 déjà en cours ou faits), §12 (fait), §16, §17, §18, §19, §20, et le Planspiel.
+- **COMPTE 2** : §00, §01, §02, §03, §04, §05, §06, §07, §08, §11, §13, §14, §15 (lots F18–F26).
+- **COMPTE 1** : §09, §10 (10.1/10.2/10.5 déjà en cours ou faits), §12 (fait), §16, §17, §18, §19, §20, et le Planspiel.
 
 Méthode pour chaque chapitre :
 1. Lire le chapitre du concept ligne par ligne. Pour chaque exigence : le fichier et la ligne du code livré (toutes branches poussées, pas seulement main), ou « fehlt ».
