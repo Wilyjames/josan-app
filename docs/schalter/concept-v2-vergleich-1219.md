@@ -5,6 +5,7 @@
 **Empfehlung: an** — calcul en lecture seule : rien n'est écrit, envoyé ni affecté ; aucun écran n'appelle encore le module.
 
 **Rückweg** : clé absente ou ≠ "an" → personne n'appelle `src/modules/v2/vergleich/` (aucun fichier hors du module ne l'importe, prouvé par banc) → app identique à l'octet.
+En base : rien n'est écrit, aucune migration ni table — après l'arrêt de la clé, rien ne reste et rien n'est à défaire.
 
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucun montant de paie n'est lu ni calculé ; aucun projet, Auftrag, Nachtrag ni Angebot n'est touché.
 

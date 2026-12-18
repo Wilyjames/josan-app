@@ -3,7 +3,7 @@
 **Profil** : Geschäftsführung (drole `chefin`) und Administrator (`master`) — sonst niemand. Sichtbar unter Zwilling-Steuerung › Vergleich.
 
 **Clé** : `read_from["concept:v2_inverse_1219"]` = "an" (AUS par défaut), client seulement. **Empfehlung: an** (après la pose, par la COORDINATION 1).
-Rückweg : clé absente ou ≠ "an" → `mitStrategie` rend l'élément de l'hôte V2Vergleich tel quel (même objet), rien n'est calculé ;
+**Rückweg** : clé absente ou ≠ "an" → `mitStrategie` rend l'élément de l'hôte V2Vergleich tel quel (même objet), rien n'est calculé ;
 l'app est identique à l'octet (banc `src/modules/v2/ansicht/inverse/__tests__/strategie-gf-1219.test.jsx`). Aucune donnée, aucun stockage, aucune migration.
 
 **Ce que fait la clé** (lot C2-INVERSE, concept V2 ch. 08) :

@@ -6,10 +6,11 @@
 
 **Empfehlung: an** (ordre du Chef du 18.12 « tout eingestellt ») — aucune donnée, aucun stockage, aucune migration, aucun geste.
 
-Rückweg : clé absente, illisible ou ≠ "an" → `niveau4Bild` et `nachweisBild` rendent `{ aktiv: false }` ; aucun écran n'importe
+**Rückweg** : clé absente, illisible ou ≠ "an" → `niveau4Bild` et `nachweisBild` rendent `{ aktiv: false }` ; aucun écran n'importe
 `src/modules/v2/autonomie/niveau4.js` ni `src/modules/v2/ausfuehrung/nachweis.js` ; `autonomie/index.js` et `ausfuehrung/index.js`
 gardent leurs exports d'avant (moteur ausfuehrung aktiviert : même sortie qu'avant). App identique à l'octet. Bancs :
 `src/modules/v2/autonomie/__tests__/niveau4-1219.test.js`, `src/modules/v2/ausfuehrung/__tests__/nachweis-1219.test.js`.
+En base : rien n'est écrit, aucune migration ni table — après l'arrêt de la clé, rien ne reste et rien n'est à défaire.
 
 **Ce que fait la clé** (concept V2 14.5 et 14.7, lot C2-NIVEAU4 du compte 2) :
 - 14.5 — le niveau 4 observé sur le catalogue LU, par famille (neuf familles avec leur lecture), et les entrées qui restent

@@ -13,6 +13,7 @@
 import { kennzahlenTafel } from "../../modell/tafel64.js";
 import { qualifizieren, qualifizierenText, gemeinsamTragfaehig, STANDARD_FRISCHE } from "../../modell/achsen62.js";
 import { FRISCHE_TEXT } from "../../modell/messung.js";
+import { bedarfsDeckungLuecke } from "../../modell/wahrheit06.js";
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const std = (v) => (v && v.segment && Number.isFinite(v.segment.von) && Number.isFinite(v.segment.bis) && v.segment.bis > v.segment.von ? (v.segment.bis - v.segment.von) / 60 : 0);
@@ -71,15 +72,24 @@ const zahlAus = (t) => { const n = Number(String(t || "").replace(/[^\d,.-]/g, "
 
 /**
  * Tout ce que l'écran montre. `quelle` = { verdikte, kopie, jetzt, stand, quellen } (la même que la Lage).
+ * `o.luecke` (C2-AUDIT-06, A06-3, concept 6.4) : true seulement si la clé concept:v2_wahrheit06_1219 est « an » → la ligne
+ * Bedarfsdeckung dit aussi la couverture manquante (« fehlende Deckung: 20 Std. »). Absent/false → sortie identique à avant.
  * @returns { kopie, stand, umfang, zeilen (8, ordre du concept), prozente (Dokumentdeckung comprise), achsen, tragfaehig, quellen, gelesen }
  */
-export function tafelBild(quelle = {}) {
+export function tafelBild(quelle = {}, { luecke = false } = {}) {
   const verdikte = Array.isArray(quelle.verdikte) ? quelle.verdikte : [];
   const jetzt = Number.isFinite(quelle.jetzt) ? quelle.jetzt : null;
   // C2-RELECTURE-ECRANS : l'heure de LECTURE de la source (réel : appStandZeiten), pas l'horloge de l'écran — sinon une
   // valeur lue il y a 2 Std. reste « aktuell ». Copie : son instant fixe. Réel sans heure de lecture : « nicht gelesen ».
   const gelesenAm = Number.isFinite(quelle.gelesenAm) ? quelle.gelesenAm : quelle.kopie ? jetzt : null;
-  const t = kennzahlenTafel(tafelEingabe(verdikte), jetzt);
+  const eingabe = tafelEingabe(verdikte);
+  const t = kennzahlenTafel(eingabe, jetzt);
+  if (luecke === true && eingabe.bedarf) {
+    const l = bedarfsDeckungLuecke(eingabe.bedarf);
+    const text = l.fehlendStunden == null ? "fehlende Deckung: nicht gemessen" : `fehlende Deckung: ${String(l.fehlendStunden).replace(".", ",")} Std.`;
+    t.zeilen = t.zeilen.map((z) => (z.key === "bedarf" ? { ...z, fehlendeDeckung: l.fehlendStunden, satz: `${z.satz} · ${text}` } : z));
+    t.prozente = t.prozente.map((z) => (z.key === "bedarf" ? t.zeilen.find((x) => x.key === "bedarf") : z));
+  }
   const quellen = quellenStand(verdikte, quelle.quellen);
   const gelesen = quellen.filter((q) => q.frische === "frisch").map((q) => q.k);
   const umfang = quelle.kopie ? "Kopie 17.2 · alle Daten erfunden" : `${verdikte.length} ${verdikte.length === 1 ? "Einsatz" : "Einsätze"} dieser Woche (gelesener Umfang)`;

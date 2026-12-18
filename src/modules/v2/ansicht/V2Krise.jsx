@@ -7,10 +7,10 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { v2KriseAn } from "./schalter.js";
+import { v2SichtbarFuerIch, V2_ECRAN_KRISE } from "./schalter.js";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */
 import { kriseBild } from "./krise.js";
 import { PLAENE } from "./kriseWelt.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtKrise } from "../anschluss/EchtAnsicht.jsx"; import { kriseVollDazu } from "./krise/Krise1640.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { nachweisDazu } from "./ressourcen/nachweisHost.jsx";   /* C2-RESSOURCES : concept:v2_ressourcen_1219 AN → le Machbarkeitsnachweis (7.9) dessous ; AUS : l'élément tel quel, rien chargé */
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtKrise } from "../anschluss/EchtAnsicht.jsx"; import { kriseVollDazu } from "./krise/Krise1640.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { nachweisDazu } from "./ressourcen/nachweisHost.jsx";   /* C2-RESSOURCES : concept:v2_ressourcen_1219 AN → le Machbarkeitsnachweis (7.9) dessous ; AUS : l'élément tel quel, rien chargé */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */ import { fristenDazu } from "./fristen/fristenHost.jsx";   /* C2-FRISTEN-FRAGIL : concept 8.3, 8.4 (concept:v2_fristen_fragil_1219 ; AUS : l'élément tel quel, rien chargé) */
 
 const werkzeuge = () => import("../../unterkunft/entscheidung.js");
 
@@ -61,7 +61,7 @@ function Inhalt() {
         <h2>{tt(k.titel)}</h2>
         <p className="v2e-leise">{tt("Ein Fall, vier Ereignisse · Mo 14.12. 22 Uhr bis Di 15.12. 6 Uhr · je Team R + SI, unteilbar")}</p>
         <p className="v2e-kopie" role="note">{tt("Simulation · keine Änderungen am Einsatzplan")}</p>
-        <KopieBand />
+        <KopieBand /><ArbeitsstandMarke stand="kopie" />
       </div>
       <div className="v2e-raster" data-zwei="">
         <div className="v2e-karte"><h3>{tt("Was passiert ist")}</h3>
@@ -90,7 +90,7 @@ function Inhalt() {
   );
 }
 
-export function V2Krise() {
-  if (!v2KriseAn()) return null;
+export function V2Krise() { return fristenDazu(V2KriseKern()); } function V2KriseKern() {   // C2-FRISTEN-FRAGIL : clé AUS → V2KriseKern() tel quel (même objet)
+  if (!v2SichtbarFuerIch(V2_ECRAN_KRISE)) return null;
   return nachweisDazu(datenWahl({ fiktiv: () => kriseVollDazu(<Inhalt />), echt: () => <EchtKrise /> }).daten);   // V2-TERRAIN LOT 4 : concept:v2_krise_voll_1218 AN → l'écran de 16:40 sur la copie ; AUS : <Inhalt /> tel quel
 }

@@ -38,7 +38,9 @@ Un appelant peut donner d'autres seuils (`frischMin`, `veraltetMin`) ; sans eux,
 Ce lot ne crée aucun signal (moteurs de calcul seulement) : aucune entrée à ajouter dans `signale1216/signalPlan.js`.
 
 ## Rückweg
-Clé absente ou ≠ "an" → personne n'appelle ces moteurs ; `modell/index.js` ne les ré-exporte pas : app identique à l'octet.
+
+**Rückweg** : Clé absente ou ≠ "an" → personne n'appelle ces moteurs ; `modell/index.js` ne les ré-exporte pas : app identique à l'octet.
+En base : rien n'est écrit, aucune migration ni table — après l'arrêt de la clé, rien ne reste et rien n'est à défaire.
 
 **Banc** : `src/modules/v2/modell/__tests__/chiffres-1219.test.js` (concept 6.2, 6.3, 6.4, 6.7 ; clé AUS ; pureté).
 Aucune migration. Rien n'est écrit, envoyé ni affecté. Paie : rien lu.

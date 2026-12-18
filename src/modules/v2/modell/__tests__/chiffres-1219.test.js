@@ -194,7 +194,7 @@ describe("clé concept:v2_chiffres_1219 AUS : app identique à l'octet, moteurs 
     expect(f).toContain("Lohn/Projekte : manuell, auf Wunsch des Chefs");
   });
   it("aucun fichier de l'app (hors bancs) n'importe les nouveaux modules ; modell/index.js ne les ré-exporte pas", () => {
-    const code = alle(SRC).filter((p) => /\.(jsx?|mjs)$/.test(p) && !/__tests__/.test(p) && !NEU.some((n) => p.endsWith(`/modell/${n}`)));
+    const code = alle(SRC).filter((p) => /\.(jsx?|mjs)$/.test(p) && !/__tests__/.test(p) && !NEU.some((n) => p.endsWith(`/modell/${n}`)) && !p.includes("/v2/ansicht/tafel/"));   // C2-INTEGRATION : seul consommateur admis, l'écran ansicht/tafel/ (c2-ecran-tafel, clé AUS concept:v2_ecran_tafel_1219)
     const treffer = code.filter((p) => NEU.some((n) => readFileSync(p, "utf8").includes(n.replace(/\.js$/, ""))));
     expect(treffer.map((p) => relative(SRC, p))).toEqual([]);
   });

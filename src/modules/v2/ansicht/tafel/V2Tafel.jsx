@@ -20,6 +20,7 @@ import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";
 import { appStandZeiten } from "../../anschluss/appStand.js";
 import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "../lage/kopie.js";
 import { tafelBild, lageGelesenAm } from "./tafelWelt.js";
+import { v2Wahrheit06An } from "../../modell/wahrheit06Schalter.js";
 import { V2T_CSS } from "./stil.js";
 
 const JA = <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
@@ -101,6 +102,7 @@ export function V2Tafel() {
       return { verdikte: l.verdikte, kopie: false, stand: l.kopf ? l.kopf.datum : null, quellen: l.quellen || {}, gelesenAm: lageGelesenAm(appStandZeiten()) }; },
   }).daten, [an, stand, leser]);
   const quelle = useMemo(() => (basis && !basis.kopie ? { ...basis, jetzt: uhr } : basis), [basis, uhr]);
-  const bild = useMemo(() => tafelBild(quelle), [quelle]);
+  const luecke = v2Wahrheit06An();
+  const bild = useMemo(() => tafelBild(quelle, { luecke }), [quelle, luecke]);
   return <TafelAnsicht bild={bild} />;
 }
