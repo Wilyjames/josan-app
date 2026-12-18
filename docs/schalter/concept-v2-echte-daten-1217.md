@@ -6,6 +6,8 @@ aucune lecture réseau de plus : le lecteur `anschlussLesen` (`src/modules/v2/an
 a DÉJÀ chargé (Wochenplan, Stammdaten, Qualifikationen, Abwesenheiten, Fuhrpark, Unterkünfte, Material, Vertretungsplan,
 Zwilling-Katalog) et le rend au format du kern (CONTRAT §2), avec l'état de lecture de chaque source.
 
+**Profil** : wie die V2-Bildschirme, die rechnen (Lage, Wochenplan, Dossier, Vergleich, Krise), nur lesend.
+
 **Rückweg** : clé absente ou ≠ "an" → `datenWahl` rend la copie fictive et n'appelle jamais le lecteur réel : les écrans
 V2 sont identiques à l'octet (bandeau « alle Daten erfunden »).
 

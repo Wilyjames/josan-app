@@ -8,6 +8,8 @@ complétée) — donc seulement quand `concept:signale_v2_1216` est AN — ajout
 (`src/modules/v2/anschluss/signaleTor.js`). Il faut aussi un état réel déposé par le relais du Wochenplan
 (`concept:v2_echte_daten_1217` AN) ; sinon : rien.
 
+**Profil** : chefin und einsatzleiter — Signale je Profil (`propagation/benachrichtigung.js`) ; Eskalation nur an die chefin.
+
 **Rückweg** : clé absente ou ≠ "an" → `v2MeineSignale` rend `[]` : « Meine Signale » identique (mêmes lignes, même ordre).
 
 ## Ce que fait la clé

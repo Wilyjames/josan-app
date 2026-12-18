@@ -6,6 +6,8 @@
 //  Chaque agent y verse ses cas en complétant `test` (chemin du fichier de test qui le prouve).
 // ============================================================
 
+import { GEPRUEFT } from "./geprueft.gen.js";
+
 const f = (id, abschnitt, titel, erwartet, agent, modul, test = null, mit = []) =>
   Object.freeze({ id, abschnitt, titel, erwartet, motor: Object.freeze({ agent, modul }), test, mit: Object.freeze(mit) });
 
@@ -108,6 +110,12 @@ export const FAELLE = Object.freeze([
 ]);
 
 export const ALLE = Object.freeze([...SECHS_VERSUCHE, ...HISTORISCH, ...FAELLE]);
+
+/**
+ * Le sha testé PAR CAS (E1-128) : révision, date, UTC et Berlin (tests verts / tests), verdict du dernier lauf de recette.
+ * Fichier généré par recette-bericht.mjs ; un cas absent du dernier lauf → null (« nicht geprüft »), jamais deviné.
+ */
+export function geprueft(id) { return GEPRUEFT[id] || null; }
 
 /** §18.5 — les preuves à conserver pour chaque livraison. */
 export const LIEFERUNG = Object.freeze({

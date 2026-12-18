@@ -38,4 +38,6 @@ export const VORBEHALT = Object.freeze({
   R25: "Moteur ajouté le 18.12 (gedaechtnis/wirtschaft.js, clé concept:v2_gedaechtnis_1216 AUS) : aucune lecture des factures réelles n'est branchée.",
   R33: "Environnement de recette = PGlite, arbre entier des migrations, read_from simulé ; deux domaines serveur rejoués (verw : alarme Sicherheitsrisiko, komm : tic). Les autres domaines (plan, terrain, ln, geld, res) gardent leurs propres bancs pglite de clés, non rejoués ici.",
   R59: "Environnement isolé simulé en mémoire ; aucune transmission réelle tentée.",
+  R28: "Moteur (zeit/antwortGilt) ET écran : Wochenplan V2 sur données réelles dans Chromium (recette/…/terrain-recette-1218-chromium.test.js), chaque état du DOM relevé pendant les changements de semaine. Les calculs V2 de l'écran sont synchrones (useMemo) : la réponse tardive d'un calcul asynchrone n'existe qu'au moteur.",
+  R30: "Moteur sur tous les canaux (écran, ancien lien, assistant, export) et porte réelle de Josan (wissenStellen, clé concept:v2_assistent_1218 AN) : la réponse V2 vient du Wochenplan, jamais d'un dossier délégué. Les droits serveur (RLS) d'une Vertretung ne sont pas rejoués (aucune base).",
 });

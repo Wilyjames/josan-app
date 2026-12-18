@@ -4,6 +4,8 @@
 Lue par `src/modules/v2/ansicht/schalter.js` (`v2WochenplanAn`) ; montée par `src/modules/zwillingRegler/f5bAppHosts.js`
 (relais existant d'App.jsx) : `PlanZwilling` passe par `src/modules/v2/ansicht/planHost.jsx`. App.jsx intouché.
 
+**Profil** : Profile mit der Ansicht „plan“ (Wochenplan, `src/legacy/App.jsx:5724` über `PlanZwilling`) — die Profilliste des Menüs (NAVG) ist hier nicht ausgewertet.
+
 **Rückweg** : clé absente ou ≠ "an" → `planHost.jsx` rend exactement l'élément d'hier (`PlanZwilling` d'AppZwilling.jsx,
 mêmes props) : le Wochenplan est identique à l'octet.
 

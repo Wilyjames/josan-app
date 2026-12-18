@@ -1,5 +1,7 @@
 # concept:v2_ressourcen_1216 — V2 · L2 Ressourcen (R-C)
 
+**Profil** : kein Bildschirm — reiner Motor, von keinem Profil direkt sichtbar (nur über die V2-Bildschirme, die ihn rufen).
+
 **Livrée : AUS.** Lot R-C du concept V2 (docs/v2-1216/CONTRAT.md, rapport docs/v2-1216/rapports/R-C.md).
 
 ## Ce que la clé couvre
