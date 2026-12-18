@@ -28,13 +28,18 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   (concordance sur le texte de lib/vernetzung) ; plus de « Bereichsschalter autopilot:ln_1214 ist aus ». Phrase LN de l'écran
   corrigée : ses pas passent par la Vernetzung et ne sont PAS comptés sous Abläufe & Netz (le lot 2 le disait à tort).
 
-## PRÉSENT — LOT 3 PRÊT
-- 22 fichiers v2 (autonomie, selbst, et ceux qui importent l'autonomie), UTC ET Berlin : 21 verts ; 1 ROUGE HÉRITÉ
-  v2/zeit/__tests__/zeit.test.js (1/33 « aucun fichier hors v2 n'importe v2 ») : design.klassen-existieren.test.js et
-  lib/assistent/wissen/stellen.js importent v2 DÉJÀ sur pose-1217-k (non touchés ici, hors périmètre).
-  Nouveau : zulaessigkeit-ln-vernetzung-1218 7/7 ; zulaessigkeit 17/17 ; selbst-faelle 28/28 ; selbst-faelle-chromium 4/4.
-- Build factice 139 assets, 0 hôte.
+- LOT 3 PRÊT 34f658a2aa (zulaessigkeit ln par la vernetzung).
+- LOT 3b (ordre coordination, PRIORITAIRE, bloquait la pose k) : a343359bca + suivant :
+  · keine-paie : selbst/porten.js devient une brique pure (rpc injecté par SelbstFaelle.jsx, comme selbstPorten de la page) ;
+    plus aucun v2/*.js n'atteint supabase.js → ni lohnGruppeQuelle, ni lohnEntscheide1111, ni lohnKontoProfile ;
+  · tore.js : ln lu par la vernetzung (mêmes trois clés que zulaessigkeit) ;
+  · registre 4.4 (V2-RACCORD) : ma clé citée entre backticks sur la ligne de montage de V2Selbst.jsx (aucune ligne ajoutée).
+
+## PRÉSENT — LOT 3b PRÊT
+- UTC ET Berlin : keine-paie 137/137, registre-1217 6/6, krise-selbst 22/22, selbst-faelle 28/28, -chromium 4/4,
+  tore-ln-vernetzung-1218 5/5, tore 15/15, zulaessigkeit-ln-vernetzung-1218 7/7, zulaessigkeit 17/17.
+  Tout src/modules/v2 (64 fichiers × 2 fuseaux) : seul rouge restant v2/zeit/zeit.test.js (garde « hors v2 n'importe v2 »,
+  hérité, chez ROUGES). Build factice 139 assets, 0 hôte.
 
 ## FUTUR
-- Signalé, non fait : v2/ausfuehrung/tore.js lit aussi autopilot:ln_1214 de façon générique (même confusion possible) ;
-  compter les dossiers LN de la Vernetzung dans v2_selbst_faelle (ordres du Zwilling) ; le rouge zeit.test (garde v2).
+- Compter les dossiers LN de la Vernetzung dans v2_selbst_faelle (ordres du Zwilling) — non assigné.
