@@ -100,6 +100,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_signal_zustaende_1218", phase: "vorbereitung", sieht: PLAN, was: "Signal-Zustände je Profil" },
   { key: "concept:v2_signale_1218", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "V2-Signale" },
   { key: "concept:v2_zeit_genau_1219", phase: "vorbereitung", sieht: PLAN, was: "Bezugszeit und vier Daten" },
+  { key: "concept:v2_zugang_1219", phase: "vorbereitung", sieht: PLAN, was: "Fingerziele 2.75rem auf allen V2-Bildschirmen" },
   // Erweiterung — Selbstständigkeit je Bereich, mit Stopp und Überwachung
   { key: "concept:v2_ecran_selbst_1217", phase: "erweiterung", sieht: GF, was: "Selbstständigkeit je Bereich" },
   { key: "concept:v2_selbst_faelle_1217", phase: "erweiterung", sieht: GF, was: "Fälle je Bereich, Stopp" },

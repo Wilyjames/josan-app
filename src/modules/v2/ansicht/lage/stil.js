@@ -7,12 +7,12 @@ export const V2L_CSS = `
 .v2l-kopf h2{font-size:var(--fs-xl)}
 .v2l-meta{display:flex;flex-wrap:wrap;gap:.375rem .75rem;align-items:center;font-size:var(--fs-sm);color:var(--tx-muted)}
 .v2l-seg{display:inline-flex;padding:.1875rem;border:1px solid var(--linie-weich);border-radius:62.5rem;background:var(--grund);gap:.125rem}
-.v2l-seg button{min-height:2.75rem;padding:0 .875rem;border:0;border-radius:62.5rem;background:none;color:var(--tx-body,var(--tinte));font:inherit;font-size:var(--fs-sm);font-weight:600;cursor:pointer}
+.v2l-seg button{min-height:2.5rem;padding:0 .875rem;border:0;border-radius:62.5rem;background:none;color:var(--tx-body,var(--tinte));font:inherit;font-size:var(--fs-sm);font-weight:600;cursor:pointer}
 .v2l-seg button[aria-pressed=true]{background:var(--flaeche);color:var(--akzent-tx);font-weight:750;box-shadow:0 .0625rem .25rem color-mix(in srgb,var(--tinte) 14%,transparent)}
 .v2l-seg button:focus-visible,.v2l-zeile:focus-visible,.v2l-chip:focus-visible{outline:.125rem solid var(--fokus,var(--akzent-tx));outline-offset:.125rem}
-.v2l-umfang summary{min-height:2.75rem;font-size:var(--fs-sm)}
+.v2l-umfang summary{min-height:2.5rem;font-size:var(--fs-sm)}
 .v2l-chips{display:flex;flex-wrap:wrap;gap:.375rem;padding:.25rem 0}
-.v2l-chip{min-height:2.75rem;padding:0 .875rem;border:1px solid var(--linie);border-radius:62.5rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);cursor:pointer}
+.v2l-chip{min-height:2.5rem;padding:0 .875rem;border:1px solid var(--linie);border-radius:62.5rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);cursor:pointer}
 .v2l-chip[aria-pressed=true]{border-color:var(--akzent);background:color-mix(in oklab,var(--akzent) 16%,var(--flaeche));color:var(--akzent-tx);font-weight:700}
 .v2l-sim{display:flex;align-items:center;gap:.5rem;padding:.625rem .875rem;border-radius:.75rem;border:1px dashed var(--akzent-tx);background:color-mix(in oklab,var(--akzent) 12%,var(--flaeche));color:var(--akzent-tx);font-weight:700;font-size:var(--fs-sm)}
 .v2l-sim svg{flex:none;width:1.125rem;height:1.125rem}
@@ -35,7 +35,7 @@ export const V2L_CSS = `
 .v2l-kz>div{display:flex;flex-direction:column;gap:.125rem;padding:.75rem .875rem;border:1px solid var(--linie-weich);border-radius:.875rem;background:var(--grund)}
 .v2l-kz b{font-size:var(--fs-lg,1.125rem);font-variant-numeric:tabular-nums}
 .v2l-kz small{font-size:var(--fs-xs);color:var(--tx-muted)}
-.v2l-kette{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.5rem;counter-reset:gl}
+.v2l-kette{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.5rem;counter-reset:gl}
 .v2l-glied{position:relative;display:flex;flex-direction:column;gap:.125rem;padding:.625rem .75rem;border:1px solid var(--linie-weich);border-radius:.75rem;background:var(--grund);font-size:var(--fs-sm)}
 .v2l-glied[data-gemessen=nein]{border-style:dashed}
 .v2l-glied span{font-size:var(--fs-xs);color:var(--tx-muted)}
