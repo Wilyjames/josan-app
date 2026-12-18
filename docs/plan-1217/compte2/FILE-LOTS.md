@@ -52,6 +52,13 @@ E3 (fil « Seit deinem letzten Blick »), E4 + R3 (sources et heures), E5 (quart
 | F24 | C2-AUDIT-11 | AUDIT PROFOND §11. | idem |
 | F25 | C2-AUDIT-13 | AUDIT PROFOND §13. | idem |
 | F26 | C2-AUDIT-14-15 | AUDIT PROFOND §14 et §15. | idem |
+| F28 | C2-ZWILLING-REEL (audit P, lot P-E) | §10.3 : « Entreprise » et « Carte » du Digitaler Zwilling ne tournent que sur l'exercice fictif. Les brancher sur la lecture réelle existante (anschluss/echt.js), « nicht gelesen » si une source manque. Rapport : docs/plan-1217/audit/AUDIT-09-10.md sur reprise/p-audit-09-10-1218. | Clé AUS ; aucune épingle ; rien inventé. |
+| F29 | C2-168-APPELANT (audit V2, G-lots §16.8) | §16.8 : le moteur d'invalidation n'a pas d'appelant, et zeit/vertraege.js en a un doublon divergent. Un seul moteur, appelé par la lecture réelle ; banc « même sortie » pour zeit (aktiviert). Rapport : docs/plan-1217/audit/AUDIT-16.md sur reprise/audit-16-1218. | Clé AUS ; zeit ne change jamais de résultat clé AUS. |
+| F30 | C2-RESSOURCE-RETOUR (audit V2, §16) | Remise en service d'une ressource (véhicule réparé, personne de retour) : aucune n'existe aujourd'hui. Même rapport AUDIT-16.md. | Clé AUS ; lecture seule des sources existantes. |
+| F31 | C2-POPULATION (audit B, lot K3) | §17.3 : activation par population (read_from global aujourd'hui) — mécanisme + banc, en s'appuyant sur ton C2-PILOT-PROFIL (profilSchalter.js). Rapport : docs/plan-1217/audit/AUDIT-17.md sur reprise/audit-17-1218. | Clé AUS ; aucune clé allumée. |
+| F32 | C2-LISTE-KARTE (audit QUELLEN, lot L3) | §10.2 « Liste oder Karte » : bascule liste ↔ carte de la Lage. Rapport : docs/plan-1217/audit/AUDIT-10-1-10-2-16-5.md sur reprise/audit-quellen-1218. | Clé AUS ; aucune ville pour un Mitarbeiter. |
+| F33 | C2-MONTAGES-C2 | Monter ce que tes fenêtres ont livré NON MONTÉ : V2StammQualitaet (F14) dans un écran bureau V2 + signal stammdaten_unvollstaendig ; maxAlter (F6) dans QuellenBand.jsx → quellenZeit({maxAlter}) sous concept:v2_maxalter_1219 (clé + fiche à créer par toi) ; v2SichtbarFuer (F10) lu par les hôtes du pilote. | Clé AUS ; lignes complétées, aucune ajoutée dans un hôte gardé. |
+| F34 | C2-AUDIT-18-20 | AUDIT PROFOND §18 (recette R01–R60 : relire contre RECETTE.md de V2-RECETTE, branche reprise/v2-recette-l-1218) et §20 (références : ton C2-REFERENZEN). | Rapport + corrections clé AUS. |
 
 (La COORDINATION 1 ajoutera des lots ici au fil de la soirée.)
 
@@ -71,7 +78,8 @@ La COORDINATION 1 lit PRETS.md et répond dans REPONSES.md **toutes les 20 minut
 
 Répartition :
 - **COMPTE 2** : §00, §01, §02, §03, §04, §05, §06, §07, §08, §11, §13, §14, §15 (lots F18–F26).
-- **COMPTE 1** : §09, §10 (10.1/10.2/10.5 déjà en cours ou faits), §12 (fait), §16, §17, §18, §19, §20, et le Planspiel.
+- **COMPTE 1** : §09, §10, §12, §16, §17, §19 (tous en cours ou faits), et le Planspiel.
+- **COMPTE 2** aussi : §18 et §20 (lot F34).
 
 Méthode pour chaque chapitre :
 1. Lire le chapitre du concept ligne par ligne. Pour chaque exigence : le fichier et la ligne du code livré (toutes branches poussées, pas seulement main), ou « fehlt ».
