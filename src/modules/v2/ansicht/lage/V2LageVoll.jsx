@@ -15,7 +15,8 @@ import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx";
 import { V2Dossier } from "../V2Dossier.jsx";
 import { v2DossierAn } from "../schalter.js";
 import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
-import { v2Lage } from "../../anschluss/lage.js";
+import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
+import { useLeser } from "../../anschluss/leserHook.js";
 import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";
 import { MODI, SIMULATION_BAND, perimeterListe, einsatzListe, entscheidung, kette7, offeneSchichten, kennzahlen, zeitleiste, experte } from "./modell.js";
 import { kopieVerdikte, simulationVerdikte, KOPIE_JETZT, KOPIE_STAND } from "./kopie.js";
@@ -144,11 +145,12 @@ export function V2LageVoll({ daten, faelle, heute, onGehZu = null }) {
   const r = useMemo(() => { try { return leitstandRechnen(daten, faelle || [], heute, "woche"); } catch { return null; } }, [daten, faelle, heute]);
   const stand = useAppStand();
   const an = v2EchteDatenAn();
+  const leser = useLeser();   // V2-RACCORD 4g : la Lage passe le filtre des droits (sicht.js), relue quand la table change
   const quelle = useMemo(() => datenWahl({
     an: () => an,
     fiktiv: () => ({ verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, bis: null, stand: KOPIE_STAND, kopf: null, quellen: {} }),
-    echt: () => { const tag = heuteIso(); const l = v2Lage(stand, { heute: tag }); const jetzt = Math.floor(Date.now() / 60000);
-      return { verdikte: l.verdikte, kopie: false, jetzt, bis: null, stand: l.kopf.datum, kopf: l.kopf, quellen: l.quellen }; },
-  }).daten, [an, stand]);
+    echt: () => { const tag = heuteIso(); const l = v2LageFuerLeser(stand, { heute: tag, leser }); const jetzt = Math.floor(Date.now() / 60000);
+      return { verdikte: l.verdikte, kopie: false, jetzt, bis: null, stand: l.kopf ? l.kopf.datum : null, kopf: l.kopf, quellen: l.quellen || {} }; },
+  }).daten, [an, stand, leser]);
   return <LageVollAnsicht quelle={quelle} kette={r ? r.kette : null} einsaetze={r && Array.isArray(r.einsaetze) ? r.einsaetze : null} heute={heute} onGehZu={onGehZu} dossierAn={v2DossierAn()} />;
 }

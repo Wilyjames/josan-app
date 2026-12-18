@@ -21,6 +21,7 @@ import { abwesenheitInKraft } from "../../../abwesenheit/regeln.js";
 import { slug, clean } from "../../../../lib/format.js";
 import { isoDay } from "../../../../lib/dates.js";
 import { maPlanbarOhneLohn } from "./dokumente.js";
+import { readFromKarte } from "../../../../lib/schalterKarte.js";
 export { maPlanbarOhneLohn, maPlanbarLokal } from "./dokumente.js";
 import * as ABDECKUNG from "./abdeckung.js";   // cycle sûr : utilisé à l'appel seulement
 export { scheinLage, nurNichtGeprueft, pruefungDeckt, hfAbdeckungAn, HF_ABDECKUNG_SCHALTER } from "./abdeckung.js";
@@ -97,6 +98,23 @@ export function inSchulungAm(person, schulungen, tag) {
   return schulungen.some((s) => s && deckt(s) && (clean(s.mitarbeiterId) ? clean(s.mitarbeiterId) === p.id : true));
 }
 
+// LOT 4g — la Plansperre côté serveur (planung.js : read_from["plan.sperre_serveur"] = "ein") : le serveur refuse
+// l'écriture d'une personne dont `mitarbeiter.gesperrte_funktionen` (trg_60_planbar, réglages de l'app) porte la fonction.
+export const SERVER_SPERRE_SCHALTER = "plan.sperre_serveur";
+const karte = () => { try { return readFromKarte() || {}; } catch { return {}; } };
+export const serverSperreAn = () => karte()[SERVER_SPERRE_SCHALTER] === "ein";
+/** Les clés qui changent le verdict « gesperrt » (pour la clé du calcul mémorisé). */
+// (clés lues par la règle du dossier : streng, Prüfung nach Änderung, AV-02 Bestandsschutz, Sipo⇒425)
+const SPERR_SCHALTER = [SERVER_SPERRE_SCHALTER, "plansperre.je_funktion", "verwaltung:pruefung_nach_aenderung", "verwaltung:av02_bestandsschutz_erneuerung", "funktion.sipo_425"];
+export const sperrSchalterStand = () => { const k = karte(); return SPERR_SCHALTER.map((n) => String(k[n] ?? "")).join("|"); };
+/** La fonction est-elle dans la liste « gesperrt » que le serveur tient pour cette personne ? (liste absente = rien) */
+export function serverGesperrt(ma, funktion) {
+  const l = ma && Array.isArray(ma.gesperrteFunktionen) ? ma.gesperrteFunktionen : null;
+  if (!l || !l.length) return false;
+  const c = funktionsCode(funktion) || clean(funktion).toUpperCase();
+  return !!c && l.some((x) => (funktionsCode(x) || clean(x).toUpperCase()) === c);
+}
+
 /** Les juges à la forme injectée de personal/lesen/personenLesen.js (`richter`). */
 export const RICHTER_OHNE_LOHN = Object.freeze({
   qualifikationFuer: (qualis, name, code, datum, maId = "") => {
@@ -107,6 +125,7 @@ export const RICHTER_OHNE_LOHN = Object.freeze({
     const antraege = Array.isArray(quelle) ? quelle : quelle && quelle.antraege;
     return abwesendAm(ma, antraege, iso) === true ? Object.freeze({ abwesend: true }) : null;   // l'objet ne porte pas le motif
   },
+  serverGesperrt,   // LOT 4g : lu seulement sous plan.sperre_serveur
   maPlanbar: maPlanbarOhneLohn,   // LOT 4c : le dossier personnel (juges/dokumente.js)
   // LOT 4d : hotfix:abdeckung_1214 — utilisés par personal/lesen SEULEMENT quand abdeckungAn (clé lue par echt.js)
   scheinLage: (...a) => ABDECKUNG.scheinLage(...a),

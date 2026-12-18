@@ -13,6 +13,14 @@
 //     `sperren` ; l'objet rendu (type, motif) est jeté sans être lu ;
 //   · `state:verf` : « nein » → `nein` ; vide ou non lu → `unsicher` (machbarkeit : « ni oui ni non »).
 //  Aucune donnée de paie, aucun taux, aucun motif.
+//  LOT 4g (ordre de la Chefin, 18.12) — `nurAppSperre` : « on ne propose pas SI ET SEULEMENT SI l'app dit gesperrt ».
+//   · le titre périmé / absent / non contrôlé n'exclut plus : la fonction reste ouverte (« offen », à confirmer) et le
+//     segment est aussi noté `abgelaufen` ou `fehlt` (remarque du moteur, jamais un refus) ;
+//   · `maPlanbar` (le verdict de l'app, avec les réglages de `sd` : régime, Prüfung, Stichtag, streng) est consulté
+//     MÊME pour un titre périmé ou absent : refus → `gesperrt` (seule exclusion de pièce) ;
+//   · `serverSperreAn` (plan.sperre_serveur) : la liste du serveur `ma.gesperrteFunktionen` ferme aussi
+//     (`richter.serverGesperrt(ma, code)`), tous les jours — c'est elle que le serveur oppose à l'écriture du plan.
+//  Sans `nurAppSperre` : la règle d'avant, bit pour bit.
 // ============================================================
 import { tagSegment } from "../../kern/index.js";
 import { personSchluessel } from "./planLesen.js";
@@ -33,7 +41,7 @@ const tagSeg = (iso) => { try { const s = tagSegment(iso); return { von: s.von, 
  */
 export function personenLesen({
   mitarbeiter = null, sd = null, qualis = null, antraege = null, schulungen = null, maDokumente = null, dokumentTypen = null,
-  verf = null, tage = [], funktionen = [], richter = {}, abdeckungAn = false,
+  verf = null, tage = [], funktionen = [], richter = {}, abdeckungAn = false, nurAppSperre = false, serverSperreAn = false,
 } = {}) {
   const r = richter || {};
   const qualiLesbar = Array.isArray(qualis) && fn(r.qualifikationFuer);
@@ -72,7 +80,12 @@ export function personenLesen({
         const e = fk[c] || (fk[c] = { gueltig: [], offen: [], abgelaufen: [], gesperrt: [] });
         const q = schein === "scheinLage" ? r.scheinLage(qualis, ma, maId, c, datum, iso, docs, dokumentTypen) : r.qualifikationFuer(qualis, ma.name, c, datum, maId);
         let lage = q === "ja" || q === "unbekannt" ? "gueltig" : q === "abgelaufen" ? "abgelaufen" : q === "ungelesen" || q === "offen" ? "offen" : "fehlt";
-        if (docsLesbar && lage !== "fehlt" && lage !== "abgelaufen") {
+        if (nurAppSperre) {
+          if (!e.fehlt) e.fehlt = [];
+          if (lage === "abgelaufen" || lage === "fehlt") { e[lage].push({ ...s }); lage = "offen"; }
+          if (serverSperreAn && fn(r.serverGesperrt) && r.serverGesperrt(ma, c)) lage = "gesperrt";
+        }
+        if (docsLesbar && lage !== "fehlt" && lage !== "abgelaufen" && lage !== "gesperrt") {
           const u = r.maPlanbar(docs, dokumentTypen, [c], datum, sd, { maId });
           if (!(u && u.planbar)) {
             if (abdeckungAn && fn(r.nurNichtGeprueft) && r.nurNichtGeprueft(u)) lage = "offen";
