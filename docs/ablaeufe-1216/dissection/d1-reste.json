@@ -9,20 +9,6 @@
   "D1.ma.istZeit : ma.istKorrekturNachAbschluss"
  ],
  "registre": [
-  "src/legacy/App.jsx 12581-14248 sautées",
-  "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx absent",
-  "src/modules/ma-design/DeineLage.jsx absent",
-  "src/modules/ma-design/MaHeute.jsx absent",
-  "src/modules/ma-design/MaHeuteTor.jsx absent",
-  "src/modules/ma-design/MaKopf.jsx absent",
-  "src/modules/ma-design/MaKopfSlot.jsx absent",
-  "src/modules/ma-profil/nachweisStand.js absent",
-  "src/modules/ma-profil/profilStil.js absent",
-  "src/modules/ma-profil/seedPalette.profil.js absent",
-  "src/modules/ma-profil/spalten.js absent",
-  "src/modules/ma-suche/MaC2Suche.jsx absent",
-  "src/modules/ma-suche/MaC2SucheTor.jsx absent",
-  "src/modules/ma-suche/auswahl.js absent",
-  "src/modules/ma-suche/mq.js absent"
+  "src/legacy/App.jsx 12581-14248 sautées"
  ]
 }

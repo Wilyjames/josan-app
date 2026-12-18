@@ -961,6 +961,181 @@
      "DURCH-1 (clé durchfuehrung:plan_tor_1121, AUS = aucune lecture) : empreinte de la ligne (jour, heure, Baustelle, Treffpunkt, fonction, maId) jointe au geste ; la porte relit la semaine du magasin (planWocheLesen) et rend la clé du moment, refus « Der Plan wurde geändert » si introuvable ou ambiguë ; version de masse : une ligne ambiguë refuse tout."
     ]
    ]
+  },
+  "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx": {
+   "lignes": 762,
+   "tranches": [
+    [
+     1,
+     62,
+     "En-tête (n'écrit rien, pose au clic par onUebernehmen), imports planung/assistent/zwillingRegler r36 et medizinUrteil, SATZ_FEHLT, tagText (T12:00 local), schluessel bi|pi|d, isoAus."
+    ],
+    [
+     63,
+     147,
+     "Props (portes de l'hôte, telefon) et états : brouillon repris de zwillingBlaseLesen si la semaine concorde, satzAbholen retire UNE fois la phrase du Josan-Assistent au montage (useState initialiseur)."
+    ],
+    [
+     148,
+     321,
+     "Logique : liste Zu tun + abgelehnteDerWoche, attente du serveur médical (medizinVerdeckt/medizinVorab), uebernehmen/zuruecknehmen/ersetzen par la porte ; alleUebernehmen enchaîne sans s'arrêter au premier refus ; useEffect sans dépendances réenregistre onZwillingBereit à chaque rendu ; relaisSchicken via auftragAusfuehren puis relaisStellen."
+    ],
+    [
+     322,
+     762,
+     "Rendu : tiroir téléphone, champ phrase (Lot H) et Kasten anlegen, onglets Zu tun / Vorschlag / Vergleich / Einstellungen, filtres et chips frei, r36 (LueckeStunden, VorschlagWirkung), adresses, matrice, Verantwortung ; pas de <select>, gestes absents ou désactivés en nurLesen."
+    ]
+   ]
+  },
+  "src/modules/ma-design/DeineLage.jsx": {
+   "lignes": 81,
+   "tranches": [
+    [
+     1,
+     81,
+     "Carte « Deine Lage » : horizons et dimensions, « nicht gemessen » si absent ; état replié dans localStorage ma.heute.lage (préférence locale, pas de donnée métier)."
+    ]
+   ]
+  },
+  "src/modules/ma-design/MaHeute.jsx": {
+   "lignes": 542,
+   "tranches": [
+    [
+     1,
+     44,
+     "En-tête et imports : tout vient des sources d'avant (maHeute/logic, aufgabenQuellen, Sakra-Mappe, Aushänge, checkinAusfuehren) ; Ic pose IC[n] en dangerouslySetInnerHTML (table interne, pas d'entrée utilisateur)."
+    ],
+    [
+     45,
+     105,
+     "COL/SANFT/fristKlasse, uhr/kurzTag sans timeZone explicite (heure de l'hôte, pas Europe/Berlin forcé), dauer en « Std. »/« Min. », useBreit (≥1200), Ring ; CheckinKnopf : seule écriture de l'écran, par checkinAusfuehren, absent en nurLesen."
+    ],
+    [
+     106,
+     258,
+     "Cartes HeldSchicht, HeldFrei, AushaengeKarte (+useAushaengeOffen), AufgabenKarte (squelette tant que non lu), ZurUnterschriftKarte : gestes passés par l'hôte, boutons absents en nurLesen, aucune écriture propre."
+    ],
+    [
+     259,
+     433,
+     "kontaktZeile, massnahmeZeile, materialZeile (compte « davon bei dir » sur les postes attendus), PanelInhalt, Sheet, AllesZurSchichtKarte, WocheKarte (code Baustelle à 3 chiffres), NeuInTeamKarte ; lecture seule."
+    ],
+    [
+     434,
+     542,
+     "Page MaHeute : `vorgabe` réservé au seed DEV ; absences accordées masquent la Schicht ; filtre des lignes déjà en carte ; Fahrgemeinschaft lue (useQuery) ; Dein Stand derrière maEinfachAn, v2TerrainHeld, MeinZwillingPlatz et GespraechTermin en imports statiques AUS=null ; « Ab morgen » le dimanche via getDay() de l'hôte."
+    ]
+   ]
+  },
+  "src/modules/ma-design/MaHeuteTor.jsx": {
+   "lignes": 98,
+   "tranches": [
+    [
+     1,
+     98,
+     "Porte Heute avec repli alt : construit basis/naechste/josanHinweis, deineLageSetzen, UnterwegsLeiste ; Kopf, demoSaatKette et palettePastille statiques ; aucune écriture hors des portes de l'hôte."
+    ]
+   ]
+  },
+  "src/modules/ma-design/MaKopf.jsx": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "En-tête MA : date, salutation, cloche, avatar par initiales ; affichage seul, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ma-design/MaKopfSlot.jsx": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "Emplacement en portail de l'en-tête via useSyncExternalStore (store module) ; aucun accès aux données."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/nachweisStand.js": {
+   "lignes": 99,
+   "tranches": [
+    [
+     1,
+     99,
+     "Verdict nachweisPruefung lu de la Verwaltung, qualisDateiNachgereicht, clé ma:nachreichen_unklar_1130, dateiNachreichenMoeglich et nachreichenZiel ; calcul pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/profilStil.js": {
+   "lignes": 157,
+   "tranches": [
+    [
+     1,
+     157,
+     "Feuille PROFIL_STIL en chaîne (classes mx-prof-*, .mx-plak nowrap, grille 4+3 sous 390, bascule sombre fp1208) : jetons seulement, aucun hex/rgba ; les px n'apparaissent que dans les commentaires et les @container/max-width."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/seedPalette.profil.js": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "Données de seed DEV seulement (profilPalette) : pseudonymes MA-13, numéros de test +4900000000xx ; aucun nom réel, aucune écriture en base."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/spalten.js": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "Constantes de mise en page du Profil bureau : BUERO_SPALTEN (deux colonnes), HOEHEN_1440, SPALTEN_BORNE 250 ; aucune donnée métier."
+    ]
+   ]
+  },
+  "src/modules/ma-suche/MaC2Suche.jsx": {
+   "lignes": 90,
+   "tranches": [
+    [
+     1,
+     90,
+     "Feuille de recherche de la palette (maSuchTreffer) : flèches ↑/↓, Entrée, Échap, useRueckTaste, useMaterial ; aucune écriture, lecture seule des sources passées par l'hôte."
+    ]
+   ]
+  },
+  "src/modules/ma-suche/MaC2SucheTor.jsx": {
+   "lignes": 10,
+   "tranches": [
+    [
+     1,
+     10,
+     "Porte de la recherche : MQ_SUCHE.blatt vrai → MaC2Suche, sinon le MaSearch d'avant en remplacement ; aucun état propre, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ma-suche/auswahl.js": {
+   "lignes": 6,
+   "tranches": [
+    [
+     1,
+     6,
+     "Fonctions pures de sélection clavier (aktivIndex, schritt, zeigen) bornées à la liste ; aucune donnée lue ni écrite."
+    ]
+   ]
+  },
+  "src/modules/ma-suche/mq.js": {
+   "lignes": 3,
+   "tranches": [
+    [
+     1,
+     3,
+     "Constante MQ_SUCHE { blatt: true } : la recherche en feuille est câblée en dur, pas derrière une clé de schalter."
+    ]
+   ]
   }
  }
 }
