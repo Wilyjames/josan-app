@@ -36,7 +36,7 @@ const { ZeitLeiste, ZEIT_CSS, ZEIT_TEXT } = await import("../ZeitLeiste.jsx");
 const ZH = await import("../zeitHost.jsx");
 const { ketteAus } = await import("../quellenLeser.js");
 const { quartiereLesen } = await import("../montagen.js");
-const { innenMotorBauen } = await import("../innenMotor.jsx");
+const { innenMotorBauen, ZEIT_ZEILE_CSS } = await import("../innenMotor.jsx");
 const { INNEN_MOTOR_SCHALTER } = await import("../innen.js");
 const { InnenSchicht } = await import("../innenSchicht.jsx");
 const { QUARTIERE_ECHT_SCHALTER } = await import("../montagen.js");
@@ -328,7 +328,7 @@ describe("⑪ AUS : rien n'est chargé ni posé", () => {
   it("les lignes posées dans l'hôte ne s'allument que par app.zeit (absent sans la clé)", () => {
     const t = lies("src/modules/planspiel1215/host/appDaten.jsx");
     for (const l of t.split("\n").filter((x) => /ZEIT 1218/.test(x) && !/^\s*\/\//.test(x) && !/^import/.test(x))) expect(l).toMatch(/app\.zeit|zeitAn\(\)/);
-    const m = lies("src/modules/planspiel1215/host/innenMotor.jsx").split("\n").filter((x) => /ZEIT 1218/.test(x) && !/^\s*\/\//.test(x) && !/^import/.test(x));
+    const m = lies("src/modules/planspiel1215/host/innenMotor.jsx").split("\n").filter((x) => /ZEIT 1218/.test(x) && !/^\s*(\/\/|\/\*|\*)/.test(x) && !/^import/.test(x));   // commentaires exclus
     expect(m.length).toBe(3);   // la semaine des Quartiere, la Zentrale hors « Jetzt », la ligne de la semaine
     for (const l of m) expect(l).toMatch(/app\.zeit &&/);
   });
@@ -363,6 +363,11 @@ describe("⑫ un intérieur hors « Jetzt »", () => {
     expect(h).toContain('class="pli-zeit"'); expect(h).toContain('data-art="vergangenheit"'); expect(h).toContain('role="status"');
     expect(h).toContain(`${Z.ZEIT_ART.vergangenheit.zeichen}`); expect(h).toContain("Vergangenheit · KW 49"); expect(h).toContain(Z.ZEIT_NUR_LESEN);
     expect(h).not.toMatch(/<button/);
+    expect(h.indexOf("<style>")).toBeGreaterThan(-1); expect(h.indexOf("<style>")).toBeLessThan(h.indexOf('class="pli-zeit"'));   // la feuille vient avec la ligne
+    expect(ZEIT_CSS).not.toMatch(/pli-zeit/);
+    const regeln = ZEIT_ZEILE_CSS.split("\n").filter((l) => l.trim());
+    expect(regeln.length).toBe(5);
+    for (const r of regeln) { expect(r.startsWith(".ps1215 .pli-zeit")).toBe(true); expect(r.replace(/1px/g, "")).not.toMatch(/\d+px/); }
     app.zeit = Z.zeitLage("w:1", DO); I.neu();
     expect(renderToStaticMarkup(gerendert[3].props.kopfZeile)).toContain('data-art="vorschau"');
   });
@@ -385,10 +390,16 @@ describe("⑫ un intérieur hors « Jetzt »", () => {
     await I.lesen({ domaene: "zentrale" });
     expect(roh).toBe(1); expect(schutz).toBe(1); expect(vu[1].karte).toEqual({ k: 1 });
   });
-  it("« Einstellen » hors « Jetzt » : les mêmes mots (zeit.js), une seule source", () => {
-    const t = fs.readFileSync(path.join(WURZEL, "src/modules/planspiel1215/host/appDaten.jsx"), "utf8");
-    const l = t.split("\n").find((x) => /data-zeit-nur-lesen/.test(x));
-    expect(l).toMatch(/ZEIT_ART\[app\.zeit\.art\]/); expect(l).toMatch(/\$\{ZEIT_NUR_LESEN\}/);
+  it("« Einstellen » hors « Jetzt » : l'hôte ne monte aucun geste ; la ville dit « Nur lesen » à sa place (p4-blatt.js)", () => {
+    const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
+    const t = lies("src/modules/planspiel1215/host/appDaten.jsx");
+    const l = t.split("\n").find((x) => /ZEIT 1218 : hors « Jetzt », aucun geste monté/.test(x));
+    expect(l).toMatch(/if \(app\.zeit && app\.zeit\.jetzt === false\) return;/);
+    expect(t).not.toMatch(/pl-nurlesen/);
+    const p4 = lies("docs/planspiel-1215/plan/p4-blatt.js");
+    expect((p4.match(/<p class="pl-nurlesen" data-zeit-nur-lesen="1">\$\{ic\("schloss", 15\)\}<span>\$\{esc\(PL\.NUR_JETZT\)\}<\/span><\/p>/g) || []).length).toBe(2);   // la fiche et la ligne du catalogue
+    expect(p4).toMatch(/if \(O5 && !NL5\) window\.PL_APP\.einstellenMontieren/);
+    expect(p4).toMatch(/if \(ZO5 && !ZNL\) PA\.einstellenMontieren/);
     expect(Z.ZEIT_ART.vergangenheit.wort).toBe(ZEIT_TEXT.vergangenheit.wort); expect(Z.ZEIT_ART.vorschau.zeichen).toBe(ZEIT_TEXT.vorschau.zeichen);
   });
 });

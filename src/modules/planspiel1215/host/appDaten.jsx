@@ -18,7 +18,7 @@ import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, jumeauLiveAn, baustellenAn } from
 import { createRoot } from "react-dom/client";
 import Einstellen from "./einstellen/Einstellen.jsx";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
 import { innenMotorAn, innenQuellen, innenStammdatenLesen } from "./innen.js"; import { innenMotorBauen } from "./innenMotor.jsx";   // INTÉRIEURS 1218 (AUS : rien)
-import { zeitAn, ZEIT_ART, ZEIT_NUR_LESEN } from "./zeit.js";   // ZEIT 1218 (AUS : rien n'est chargé ; l'hôte du Zeitregler arrive par import(), host/zeitHost.jsx)
+import { zeitAn } from "./zeit.js";   // ZEIT 1218 (AUS : rien n'est chargé ; l'hôte du Zeitregler arrive par import(), host/zeitHost.jsx)
 // les vues des intérieurs (PLANSPIEL-2 / PLANSPIEL-3) : un morceau à part, chargé à la première ouverture d'un intérieur
 const innenAnsichtLaden = (domaene) => import("./innenAnsichten.js").then((m) => m.ansichtFuer(domaene));
 
@@ -110,7 +110,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   app.einstellenMontieren = (el, element) => {
     try { if (app._o5) { app._o5.unmount(); app._o5 = null; } } catch { app._o5 = null; }
     if (!el) return;
-    if (app.zeit && app.zeit.jetzt === false) { try { app._o5 = createRoot(el); app._o5.render(<p className="pl-nurlesen" data-zeit-nur-lesen="1"><span>{`${(ZEIT_ART[app.zeit.art] || ZEIT_ART.vergangenheit).wort} · ${app.zeit.kw}. ${ZEIT_NUR_LESEN}`}</span></p>); } catch (e) { console.error(e); } return; }   // ZEIT 1218 : aucune écriture hors de « Jetzt » (AUS : app.zeit absent)
+    if (app.zeit && app.zeit.jetzt === false) return;   // ZEIT 1218 : hors « Jetzt », aucun geste monté — la ville dit « Nur lesen » (p4-blatt.js) (AUS : app.zeit absent)
     let zusatz = app.einstellenZusatz(element && element.id, { lohn: element && element.lohn });
     // PLANSPIEL A2 17.12. (clé planspiel:soll_gesten_1217, AUS : []) : bestätigen / zurück / alle sur les Bahnhöfe
     try { const s = sollZusatz(element, app._q || q, { an: sollGestenAn(q.karte) }); if (s.length) zusatz = [...zusatz, ...s]; } catch { /* rien de plus */ }

@@ -94,13 +94,23 @@ describe("ZEIT 1218 · Chromium", () => {
     expect(b.band).toMatch(/Stand (\d\d\.\d\d\. \d\d:\d\d|nicht gelesen)/);
     expect(b.nurLesen).toBe(true); expect(b.plZeit).toBe("vergangenheit"); expect(b.rechteAlleAus).toBe(true);
     expect(b.bauWoche).toBe(b.zeit.montag); expect(b.bauKw).toBe(b.zeit.kw); expect(b.bauJetzt).toBe(true);
-    // un réglage refusé : le moteur de la ville le dit (jamais une écriture)
+    // un réglage refusé : le moteur de la ville le dit (jamais une écriture) ; l'onglet « Einstellen » d'un lieu : « Nur lesen » de la
+    // ville à la place des gestes (aucun composant O5 monté hors « Jetzt »)
     expect(await page.evaluate(() => window.PL.nurLesen() && typeof window.PL.NUR_JETZT === "string")).toBe(true);
+    const ort = await page.evaluate(() => [...window.PL.ORT.keys()].find((k) => { const i = window.PL.info(k); return i && !i.lohn; }));
+    expect(ort).toBeTruthy();
+    await page.evaluate((id) => window.PL_SEITE.oeffne(id, "stellen"), ort);
+    await page.waitForSelector('.ps1215 .pl-blatt [data-zeit-nur-lesen="1"]', { timeout: 15000 });
+    const stellen = await page.evaluate(() => ({ text: document.querySelector('.ps1215 .pl-blatt [data-zeit-nur-lesen="1"]').textContent, o5: !!document.querySelector(".ps1215 .pl-blatt .pl-o5") }));
+    expect(stellen.text).toContain("Nur lesen"); expect(stellen.o5).toBe(false);
     await page.click(".ps1215 .pl-zeitband .pl-zeit-jetzt");
     await page.waitForFunction(() => !document.querySelector(".ps1215 .pl-zeitband"), null, { timeout: 15000 });
     const c = await zustand(page);
     expect(c.zeit.jetzt).toBe(true); expect(c.nurLesen).toBe(false); expect(c.plZeit).toBe(null); expect(c.rechteAlleAus).toBe(false);
     expect(c.zeit.montag).toBe(a.zeit.montag); expect(c.bauWoche).toBe(a.zeit.montag);
+    await page.evaluate((id) => window.PL_SEITE.oeffne(id, "stellen"), ort);   // « Jetzt » : les gestes reviennent
+    await page.waitForSelector(".ps1215 .pl-blatt .pl-o5", { timeout: 15000 });
+    expect(await page.evaluate(() => !!document.querySelector('.ps1215 .pl-blatt [data-zeit-nur-lesen="1"]'))).toBe(false);
     expect(fehler).toEqual([]);
     await context.close();
   }, 240000);
