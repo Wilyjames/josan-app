@@ -5,7 +5,7 @@
 //   ③ la lecture du serveur (zwilling_bereich_stopp_lesen) ; refus → « nicht gemessen », jamais un état inventé ;
 //   ④ les portes : zwilling_bereich_stopp_setzen / _aufheben / _lesen, nommées en clair, présentes dans les migrations ;
 //      aucune ligne de réglage écrite par le Stopp (plus d'appel zwilling_ablauf_stufe_setzen).
-//  Le serveur est prouvé par src/lib/vernetzung/__tests__/bereich-stopp-pglite.test.js. DONNÉES INVENTÉES, aucun nom.
+//  Le serveur est prouvé par le banc pglite « bereich-stopp-pglite » (vernetzung). DONNÉES INVENTÉES, aucun nom.
 // ============================================================
 import { describe, it, expect, vi } from "vitest";
 import fs from "node:fs";

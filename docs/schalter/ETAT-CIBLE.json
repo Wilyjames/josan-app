@@ -4002,6 +4002,16 @@
    "fiche": "docs/schalter/planspiel-pupitre-stopp-1217.md",
    "migration": "20261218450000_bereich_stopp.sql",
    "bemerkung": "18.12 (fenêtre P, LOT 5) : garde lue par 20261218450000_bereich_stopp.sql (public.zwilling_bereich_stopp_an) : Bereich gestoppt → vernetzung_stufe rend 0 ; gestes Stopp / Wieder starten (Geschäftsführung). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "hotfix:alt_weg_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/hotfix-alt-weg-1217.md",
+   "migration": "20261217201900_alt_ablaeufe_weg.sql",
+   "bemerkung": "18.12 (fenêtre P, rouge t12 trouvé dans la série du lot 5) : garde lue par 20261217201900_alt_ablaeufe_weg.sql (public.alt_ablauf_weg_an). Entrée manquante ajoutée à l'état du dépôt (null = valeur de départ du monde neuf, comme les autres entrées ; la clé est AN en prod et staging depuis la pose j, consigné par la coordination)."
   }
  ]
 }
