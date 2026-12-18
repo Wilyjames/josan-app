@@ -1,0 +1,2931 @@
+{
+ "_quelle": "scripts/planspiel-1218/maquette-inventar.py",
+ "anzahl": 325,
+ "treffer": [
+  {
+   "datei": "docs/planspiel-1215/katalog-1213.json",
+   "zeile": null,
+   "art": "figé (copie du 13.12.)",
+   "text": "1 535 lignes du catalogue copiées le 13.12. (fiches de ligne, p4-blatt.js)",
+   "rolle": "copie du catalogue du 13.12.",
+   "ersatz": "lesen/ablaeufeV2_1216.gen.json / zwilling_katalog_stand lu",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/zahlen-register.json",
+   "zeile": null,
+   "art": "figé (copie du 13.12.)",
+   "text": "84 chiffres « d'or » du registre 1215",
+   "rolle": "registre des chiffres du 13.12.",
+   "ersatz": "lecteurs O3 (gares) / « nicht gelesen »",
+   "quelle": "en partie"
+  },
+  {
+   "datei": "docs/planspiel-1215/element-motor.json",
+   "zeile": null,
+   "art": "figé (relevé)",
+   "text": "éléments → fichier/fonction de l'app au moment du relevé",
+   "rolle": "relevé élément → code",
+   "ersatz": "lesen/innen/zuordnung.gen.json (élément → lecteur)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt.json",
+   "zeile": null,
+   "art": "figé (généré)",
+   "text": "rôles, objectifs, « last » des profils (stadt-daten.mjs)",
+   "rolle": "profils de la ville (généré)",
+   "ersatz": "lesen/innen/profil/** (intérieur des 16 profils)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/adapter.js",
+   "zeile": 18,
+   "art": "chiffre en dur",
+   "text": "// Katalog 1213 (1535 Zeilen, Wortlaut der Seed-Datei) : facultatif, la page marche sans lui",
+   "rolle": "adaptateur du monde factice fixe",
+   "ersatz": "lecteurs lesen/** (contrat innen)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/daten.json",
+   "zeile": 1,
+   "art": "inventé",
+   "text": "s/planspiel-1215/zahlen.mjs — monde factice fixe (erfunden), calculé par stundenKette.js#ketteSumme ; ne pas éditer à la main\",\"welt\":{\"name",
+   "rolle": "Übungswelt (chaîne, 3 Baustellen, Abläufe, signaux)",
+   "ersatz": "lectures réelles (gares O3, projets, dossiers) + quartiers V2 (E5)",
+   "quelle": "en partie"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p1-daten.js",
+   "zeile": 143,
+   "art": "chiffre en dur",
+   "text": "n\", name: \"Netz der Abläufe\", kurz: \"53 Abläufe · 17 Funktionen\", wer: \"beide\", satz: \"Jeder Ablauf ist ein fester Weg mit Schritten und Fri",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p1-daten.js",
+   "zeile": 144,
+   "art": "chiffre en dur",
+   "text": "id: \"kat\", typ: \"boden\", name: \"Katalog\", kurz: \"1535 Zeilen: wer bekommt was\", wer: \"zwilling\", satz: \"Der Katalog ist die eine Verteiltab",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p1-daten.js",
+   "zeile": 316,
+   "art": "inventé",
+   "text": "\"; } else { o.name = `Baustelle ${b}`; o.kurz = \"(erfunden)\"; } });   // HOTFIX 16.12 : dans l'app, jamais un chantier inventé (le vrai nom",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p1a-korrektur.js",
+   "zeile": 35,
+   "art": "inventé",
+   "text": "icht bis zum Ende der Kette gekommen sind. In der Übungswelt: 69 Std.\", quelle: \"src/lib/hotfixPruefenStattVerlust1215.js:153\" },",
+   "rolle": "corrections de texte à la main du 15.12.",
+   "ersatz": "phrase lue (catalogue, carte des clés) ou description sans quantité",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p1a-korrektur.js",
+   "zeile": 36,
+   "art": "inventé",
+   "text": "mit dem Fuß „X Std. unter dem Soll von …“. In der Übungswelt: Bestätigt, 69 Std. unter dem Ziel.\", quelle: \"src/modules/zwillingRegler/premi",
+   "rolle": "corrections de texte à la main du 15.12.",
+   "ersatz": "phrase lue (catalogue, carte des clés) ou description sans quantité",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p1a-korrektur.js",
+   "zeile": 38,
+   "art": "inventé",
+   "text": "n der App: „Sonderfälle mit Handlungsbedarf“. Die Übungswelt hat keine Fallliste: „nicht gelesen“, keine falsche Null.\", quelle: \"src/module",
+   "rolle": "corrections de texte à la main du 15.12.",
+   "ersatz": "phrase lue (catalogue, carte des clés) ou description sans quantité",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p1a-korrektur.js",
+   "zeile": 50,
+   "art": "chiffre en dur",
+   "text": "\"kat.art.aktion\": { satz: \"Aktion: 765 Zeilen des Katalogs haben diese Farbe. Ihre Stufe ist der eigene Wert der Zeile; fehlt er, gilt d",
+   "rolle": "corrections de texte à la main du 15.12.",
+   "ersatz": "phrase lue (catalogue, carte des clés) ou description sans quantité",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p1b-app.js",
+   "zeile": 16,
+   "art": "inventé",
+   "text": "tellen? [ABC]\\b/g, \"Viertel der Baustellen\"], [/\\bBaustellen A · B · C\\b/g, \"Projekte der Woche\"], [/\\bBaustellen? [ABC]\\b/g, \"Baustelle\"],",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p1b-app.js",
+   "zeile": 80,
+   "art": "inventé",
+   "text": "// une phrase de l'Übungswelt (chiffres inventés) n'a rien à faire dans l'app",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p1b-app.js",
+   "zeile": 81,
+   "art": "inventé",
+   "text": "([.!?])\\s+/g, \"$1\\n\").split(\"\\n\").filter((x) => !/Übungswelt¦\\(erfunden\\)/.test(x)).join(\" \") : s);",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p1b-app.js",
+   "zeile": 85,
+   "art": "inventé",
+   "text": "const VB = [...(window.PL_VERBOTEN ¦¦ []), \"Übungswelt\", \"\\\\(erfunden\\\\)\"].map((x) => { const m = typeof x === \"string\" ? x : x && x.m; co",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p1b-app.js",
+   "zeile": 115,
+   "art": "inventé",
+   "text": "fiche lue (O7), passée au crible : sans phrase d'Übungswelt, avec les mots de l'app",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p1b-app.js",
+   "zeile": 148,
+   "art": "inventé",
+   "text": "vrai projet de la semaine (Leitstand) ; jamais « Baustelle A/B/C »",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p1b-app.js",
+   "zeile": 207,
+   "art": "inventé",
+   "text": "// l'Übungswelt. Gare non mesurée (ou Regelkreis non lu) → grise ; pas de goulot mesuré → pas d'anneau rouge.",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p1b-app.js",
+   "zeile": 218,
+   "art": "inventé",
+   "text": "Was läuft? »), jamais les dossiers inventés de l'Übungswelt.",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p2-motor.js",
+   "zeile": 106,
+   "art": "inventé",
+   "text": "g.nr, g.gemessen ? { stunden: g.stunden, quelle: \"Übungswelt\", stand: \"2026-12-14T05:30:00+01:00\" } : {}])) }; });",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p2-motor.js",
+   "zeile": 163,
+   "art": "figé (date de copie)",
+   "text": "E.kette.mitSollEngpass(k, soll), aus: [], jetzt: \"2026-12-14T06:00:00.000Z\" });",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p2-motor.js",
+   "zeile": 164,
+   "art": "figé (date de copie)",
+   "text": "=== \"vorschlag\") z = E.regelschleife.starten(z, \"2026-12-14T06:10:00.000Z\");",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p3-karte.js",
+   "zeile": 24,
+   "art": "inventé",
+   "text": "(conditions) ne montrent jamais l'« offen » de l'Übungswelt : la file du Kompass n'est",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p3-karte.js",
+   "zeile": 375,
+   "art": "inventé",
+   "text": "&& !zwN) { if (bst !== \"B\") return null; name = \"Baustellen A · B · C\"; } Z.push([\"(erfunden)\", \"z-leise\"]); }",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p4-blatt.js",
+   "zeile": 76,
+   "art": "inventé",
+   "text": "sh(`<p class=\"pl-hinweis\">Erfundene Baustelle der Übungswelt.</p>`, bewohnerFaecher(id)); }",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p4-blatt.js",
+   "zeile": 120,
+   "art": "inventé",
+   "text": "e ist ein Dossier, das dort wartet. Beispiele der Übungswelt (erfunden).</p>`);",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p4-blatt.js",
+   "zeile": 170,
+   "art": "chiffre en dur",
+   "text": "T.push(fach(\"nz2\", \"Die 17 Funktionen\", A.funktionen().length, `<div class=\"pl-liste\">${A.funktionen().map((f) => zeile(`fn.${f.id}`, f.",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p4-blatt.js",
+   "zeile": 214,
+   "art": "inventé",
+   "text": "is\">Gerechnet mit den Funktionen der App, auf der Übungswelt (erfunden).</p>`; }",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p5-spiel.js",
+   "zeile": 236,
+   "art": "inventé",
+   "text": "{zuerst.map((x) => x[1]).join(\" · \")}.` : \"In der Übungswelt wartet bei dir gerade nichts.\", licht: [id, ...zuerst.map((x) => x[0])], zustan",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p5-spiel.js",
+   "zeile": 300,
+   "art": "minuterie / hasard",
+   "text": "F.i, 1) < 0 && !wartet) { if (LAUF.dauer) timer = setTimeout(fertig, 3200); else fertig(); return; }",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p5-spiel.js",
+   "zeile": 417,
+   "art": "inventé",
+   "text": "} Dossiers`, `<p class=\"pl-hinweis\">Beispiele der Übungswelt (erfunden). Jeder Zug im Bild ist eines dieser Dossiers.</p><div class=\"pl-list",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p6-seite.js",
+   "zeile": 39,
+   "art": "inventé",
+   "text": ": dans l'app, les dossiers lus (jamais ceux de l'Übungswelt)",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/plan/p6-seite.js",
+   "zeile": 188,
+   "art": "inventé",
+   "text": "v>`).join(\"\")}<p class=\"pl-hinweis\">Beispiele der Übungswelt (erfunden). Jeder kleine Zug steht vor dem Gebäude, bei dem das Dossier gerade",
+   "rolle": "plan de la ville (arcs, histoires sur l'Übungswelt)",
+   "ersatz": "arcs des relations réelles ; histoires rejouées depuis le fil E3",
+   "quelle": "non (E3)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/kern.js",
+   "zeile": 162,
+   "art": "minuterie / hasard",
+   "text": "e().lerp(b, i / 8); if (i > 0 && i < 8) { p.x += (Math.random() - 0.5) * 0.8; p.z += (Math.random() - 0.5) * 0.8; } pts.push(p); }",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/mitarbeiter-app.json",
+   "zeile": 2,
+   "art": "figé (date de copie)",
+   "text": "Prüfung des Codes der App (Produktion 68cdb3a561, 15.12.2026): wer was vom Mitarbeiter bekommt und was an ihn geht. Jede Zeile nennt ihre St",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/motor-echt.gen.js",
+   "zeile": 1,
+   "art": "figé (date de copie)",
+   "text": "scripts/planspiel-1215/motor-eingang.mjs), Stand 2026-12-15T14:34:17Z — ne pas éditer à la main. Le vrai code de l'app, empaqueté tel quel",
+   "rolle": "copie des fonctions pures du 15.12.",
+   "ersatz": "modules purs de l'app importés par les lecteurs",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/motor-echt.gen.js",
+   "zeile": 9125,
+   "art": "figé (date de copie)",
+   "text": "stand: \"2026-12-15T14:34:17Z\",",
+   "rolle": "copie des fonctions pures du 15.12.",
+   "ersatz": "modules purs de l'app importés par les lecteurs",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/motor-kern.json",
+   "zeile": 1068,
+   "art": "inventé",
+   "text": "\"datei\": \"src/modules/zwillingRegler/leitstand/uebungswelt.js\",",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/motor-kern.json",
+   "zeile": 1069,
+   "art": "inventé",
+   "text": "\"funktion\": \"Übungswelt\",",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/motor-kern.json",
+   "zeile": 2789,
+   "art": "inventé",
+   "text": "\"datei\": \"src/modules/zwillingRegler/leitstand/uebungswelt.js\",",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/motor-kern.json",
+   "zeile": 2790,
+   "art": "inventé",
+   "text": "\"funktion\": \"Übungswelt (die Stadt als Regelstrecke)\",",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/motor-netz.json",
+   "zeile": 3906,
+   "art": "inventé",
+   "text": "\"funktion\": \"Übungswelt W11: Kästen A 15 · B 9 · C 9 Personen (gezählt, nie genannt)\",",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/motor-zeit.json",
+   "zeile": 390,
+   "art": "inventé",
+   "text": "\"datei\": \"src/modules/zwillingRegler/leitstand/uebungswelt.js\",",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/motor-zeit.json",
+   "zeile": 391,
+   "art": "inventé",
+   "text": "\"funktion\": \"uebungswelt · uebungsPorten · alsUebung (Modus „training“) · lib/tutorial/welt.js#auftragLesen\",",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/motor-zeit.json",
+   "zeile": 392,
+   "art": "inventé",
+   "text": "\"schirm\": \"Tutorial › Übungswelt (Regler im Übungsmodus)\",",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/motor-zeit.json",
+   "zeile": 607,
+   "art": "inventé",
+   "text": "\"datei\": \"src/modules/zwillingRegler/leitstand/uebungswelt.js\",",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/motor-zeit.json",
+   "zeile": 608,
+   "art": "inventé",
+   "text": "\"funktion\": \"uebungswelt · alsUebung (Modus „training“) · lib/impakt.js#abwesenheitsImpakt · lib/ketten/abwesenheit.js\",",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/motor-zeit.json",
+   "zeile": 609,
+   "art": "inventé",
+   "text": "\"schirm\": \"Tutorial › Übungswelt\",",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 5,
+   "art": "chiffre en dur",
+   "text": "m, fünfte Schleife) · 7 Organ-Pavillons mit allen 184 Assistenten (Inventar 6) · die Störungswolke ·",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 7,
+   "art": "chiffre en dur",
+   "text": "//  (1535 Zeilen, 11 Verteilregeln, Selbstständigkeit 1–5).",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 9,
+   "art": "chiffre en dur",
+   "text": ": erzeugt aus inventar/6-assistenten.md (Teil A, 184 Zeilen).",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 13,
+   "art": "inventé",
+   "text": "euerung\",\"r\":\"/zwilling_regler\"},{\"id\":\"Z23\",\"n\":\"Übungswelt\",\"o\":\"SIM\",\"s\":\"ja\",\"a\":\"4\",\"f\":\"src/modules/zwillingRegler/leitstand/uebungswe",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 45,
+   "art": "figé (date de copie)",
+   "text": "// Anschlüsse : im Code geprüft (15.12.) — Statut ici = code, pas le concept (voir le rapport : stadt-daten.mjs à corriger).",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 58,
+   "art": "inventé",
+   "text": "· q5t7/tempo.js\", \"Antworten und üben\": \"Josan · Übungswelt (Z23)\",",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 117,
+   "art": "chiffre en dur",
+   "text": "rbeitsunfall: feste Liste (mig 20261213170000)\", \"76 Zeilen an cockpit\", \"betroffene_person: true\", \"zwilling_vertretung · zwilling_vertrete",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 259,
+   "art": "chiffre en dur",
+   "text": "z: \"Der Kompass rechnet im Browser jedes Profils: 52 Regeln sind in der Produktion an (33 der Liste, 2 Schalter, 11 aus C2, 4 aus N3, 1 aus",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 281,
+   "art": "inventé",
+   "text": "en sind und welche Ausnahmen eine Handlung haben. Übungswelt: ${K ? zahl(K.luecke) + \" Std. fehlen\" : \"nicht gelesen\"}.`,",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 292,
+   "art": "inventé",
+   "text": "m Bahnhof, der Stunden verliert, zum Regler hoch. Übungswelt: ${K ? zahl(K.luecke) + \" Std. Lücke\" : \"nicht gelesen\"}, am meisten bei ${K ?",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 329,
+   "art": "inventé",
+   "text": "fakten: [[\"Fälle (Übungswelt)\", d.faelle], [\"Regel\", d.regel], [\"Bedingung\", d.bed ¦¦ \"keine\"]], datei: \"src/modules/zwillingRegler/",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 333,
+   "art": "inventé",
+   "text": "on hat noch keine eigene Katalogzeile (wird nicht erfunden)\"}.`}`,",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 341,
+   "art": "chiffre en dur",
+   "text": ", gruppe: \"Katalog\", zustand: \"ok\", zustandText: \"1535 Zeilen\",",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 372,
+   "art": "inventé",
+   "text": "hl(K.luecke) + \" Std.\" : \"nicht gemessen\"} in der Übungswelt.`, [\"Z-LEI-07\", \"Z-LEI-13\"]],",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 373,
+   "art": "inventé",
+   "text": "rlust)} Std. verloren` : \"nicht gemessen\"} in der Übungswelt.`, [\"Z-LEI-08\", \"Z-LEI-12\"]],",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 375,
+   "art": "inventé",
+   "text": "elesen\", \"nm\", \"Ausnahmen mit einer Handlung: die Übungswelt hat keine Fallliste, darum „nicht gelesen“ — keine falsche Null.\", undefined],",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 378,
+   "art": "inventé",
+   "text": "eitstand/ausnahmen.js#zustandKacheln\"], [\"Welt\", \"Übungswelt (erfunden)\"]], register: T_[4], datei: \"src/modules/zwillingRegler/leitstand/au",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 539,
+   "art": "inventé",
+   "text": "W_ - 0.2, 0.42, (c, W, H) => text(c, \"LEITSTAND · Übungswelt \" + (A.welt ? A.welt().kw : \"\"), W / 2, H / 2, passend(c, \"LEITSTAND · Übungswe",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 666,
+   "art": "chiffre en dur",
+   "text": "// ===== 3 · Organ-Pavillons + 184 Assistenten =====",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 734,
+   "art": "inventé",
+   "text": "gewicht: 800 }); text(c, \"Regel · Profil · Fälle (Übungswelt)                         Fahrkarten = Optionen (Katalogzeile)\", 12, H * 0.76, 2",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 903,
+   "art": "chiffre en dur",
+   "text": "\": [[\"E-0539\", \"11 Felder je Zeile\"], [\"E-0540\", \"91 Zeilen „von der Inhaberin gewählt“\"], [\"E-0542\", \"77 Quell-Module\"], [\"E-0543\", \"Anker",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 914,
+   "art": "chiffre en dur",
+   "text": "\"zw.tuerme\": [[\"E-0638\", \"~90 Bausteine / 184 Zeilen in 7 Organen\"]],",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 974,
+   "art": "inventé",
+   "text": "satz: `Hier wird Soll gegen Ist gelegt. Übungswelt: ${K ? zahl(K.luecke) + \" Std. zu prüfen\" : \"nicht gemessen\"}${g ? `, am meiste",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 975,
+   "art": "inventé",
+   "text": "` : \"—\"], [\"Tendenz\", \"nicht gemessen (eine Woche Übungswelt)\"], [\"Prognose\", \"Vorausblick (etape6/vorausblick.js) · hier gestrichelt\"]], da",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 982,
+   "art": "inventé",
+   "text": "ruppe: \"Regelkreis\", zustand: \"ok\", zustandText: \"Übungswelt\",",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 987,
+   "art": "inventé",
+   "text": "st wird nie eingetippt: es kommt aus den Modulen. Übungswelt: ${gem} Glieder gemessen, ${ges} geschätzt, der Rest nicht gemessen. Stand ${((",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 995,
+   "art": "inventé",
+   "text": "icht). Die heutige Stufe kommt vom Server: in der Übungswelt nicht gelesen.\",",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 1070,
+   "art": "inventé",
+   "text": ") && W) out.push({ t: W.stand, text: `Messung der Übungswelt (${W.kw}).`, ids: [\"ring.ist\", ...mit(\"g\")] });",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kern.js",
+   "zeile": 1071,
+   "art": "inventé",
+   "text": "t gemessen (zwilling_autonomie_messung ist in der Übungswelt leer).\", ids: [id, \"auto.verlauf\"] });",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 6,
+   "art": "inventé",
+   "text": "métier calculé ici : tout vient de l'adaptateur (Übungswelt, erfunden).",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 154,
+   "art": "inventé",
+   "text": "// ===== Baustellen (Übungswelt, erfunden) → Schichten nach g1 =====",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 165,
+   "art": "inventé",
+   "text": "\"klein\">${pr ? std(pr.basis) : \"nicht gelesen\"} · erfunden</span>`, 2.6, 1.9, z + 0.6, { k: id, lod: 3, cls: \"t\" });",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 203,
+   "art": "inventé",
+   "text": "// Sanduhr der Totzeit (in der Übungswelt nicht gemessen → grau)",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 214,
+   "art": "inventé",
+   "text": "Postamt : 9 Schalter = LN-Schritte (Stufen in der Übungswelt nicht gelesen → graue Lampen)",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 430,
+   "art": "inventé",
+   "text": "// Frische (Regel 1) : nur gelesen. Die Übungswelt misst alles zu ihrem eigenen Stand → frisch ; ohne Stand : keine Messung.",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 432,
+   "art": "inventé",
+   "text": "53-157 : höchstens 3, nach Stunden) : nur was die Übungswelt liest",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 468,
+   "art": "inventé",
+   "text": "er möglich“ (sollBewertung : 4 Wochen gehalten) — Übungswelt ohne Historie → grau, nicht ausgelöst",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 554,
+   "art": "inventé",
+   "text": "füllt sich mit den Abrufen am LV-Tracker. In der Übungswelt nicht gemessen; die LV-Hülle daneben ist nur geschätzt.\",",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 563,
+   "art": "inventé",
+   "text": "t Rang 6, der Startwert aus dem Code, weil in der Übungswelt keine Leitung, kein Vertrag und keine Historie ein Soll setzt.`, fakten: [[\"Sol",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 565,
+   "art": "inventé",
+   "text": "emessen wird (Schicht: Minuten, LN: Tage). In der Übungswelt nicht gemessen, darum grau.`, fakten: [[\"Totzeit\", \"nicht gemessen\"], [\"Grenze",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 566,
+   "art": "inventé",
+   "text": "r Engpass.`, fakten: [[\"Wert\", \"geschätzt, in der Übungswelt nicht gelesen\"], [\"Regel\", \"unter 2 Wochen Historie: nicht gemessen\"]], schlues",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 570,
+   "art": "inventé",
+   "text": "eistungsnachweis im Schritt „${s[1]}“ ist. In der Übungswelt nicht gelesen.`, fakten: [[\"Stunden in diesem Schritt\", \"nicht gelesen\"], [\"Bah",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 578,
+   "art": "inventé",
+   "text": "Engpass.\", fakten: [[\"Hülle\", \"geschätzt · in der Übungswelt nicht gelesen\"], [\"Ton\", \"über / knapp / im Rahmen\"]], schluessel: \"zwilling:me",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 581,
+   "art": "inventé",
+   "text": "return { name: `Baustelle ${m[1]} (erfunden)`, art: \"Baustelle der Übungswelt\", gruppe: \"Baustellen\", zustand: pr && pr.luecke > 0 ? \"",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 617,
+   "art": "inventé",
+   "text": "i.hebel.length} Hebel wirken darauf.`} Ist in der Übungswelt: nicht gelesen.`, fakten: [[\"Gemessen mit\", zi.regeln.join(\", \") ¦¦ \"keiner Reg",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 635,
+   "art": "inventé",
+   "text": ", fakten: [[\"Je Profil\", \"Soll × Glied 1 (Std.) · Übungswelt: nicht gelesen\"], [\"Je Bedingung\", \"0 Std. blockiert erlaubt (Startwert)\"], [\"I",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 636,
+   "art": "inventé",
+   "text": "die Abweichung seiner Glieder, in Stunden. In der Übungswelt: ${k13()} bei „${e.label}“. „Bestätigt“ bremst die Kette am stärksten.`, fakten",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 638,
+   "art": "inventé",
+   "text": "ode misst das aus der Historie (querwirkung); die Übungswelt hat keine Historie: nicht gemessen, nie eine erfundene Quote.\", fakten: [[\"Quot",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 639,
+   "art": "inventé",
+   "text": "e Plätze. Was bei diesem Profil wartet, liest die Übungswelt nicht. „Alles erledigt“ leuchtet nur, wenn es wahr ist — also hier nicht.`, fak",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 640,
+   "art": "inventé",
+   "text": "fil hält den Engpass: der Faden ist dick.\" : \"Die Übungswelt liefert das Gewicht nicht: dünner Faden, „nicht gelesen“.\"} „Dein Gewicht in de",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 646,
+   "art": "inventé",
+   "text": "itergeführt — nie in einem Sammel-Nachzug. In der Übungswelt nicht gelesen.\", fakten: [[\"Grenze\", \"30 Tage ohne Bewegung\"], [\"Liste\", \"nur l",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 651,
+   "art": "inventé",
+   "text": "\"Kette der Stunde\", zustand: \"ok\", zustandText: \"Übungswelt\", satz: \"Eine Schicht trägt ihre Stunden (net ÷ 60) durch die Kette, Glied für",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 652,
+   "art": "inventé",
+   "text": "n. Ihre Stunden gelten dann als blockiert. In der Übungswelt: Stunden nicht gemessen.\", fakten: [[\"Treffer\", \"sid · Baustelle + Tag (+ Perso",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 654,
+   "art": "inventé",
+   "text": "dar, „LN fehlt“) — ohne das Ist zu ändern. In der Übungswelt nicht gelesen.\", fakten: [[\"Quelle\", \"zwilling_fakten\"], [\"Inventar\", \"E-0109 ·",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 655,
+   "art": "inventé",
+   "text": "ten Wochen — angezeigt, nicht geschrieben. In der Übungswelt: noch keine abgerufenen Stunden, die Bilanz wartet.\", fakten: [[\"Ergebnis\", \"ni",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 716,
+   "art": "inventé",
+   "text": "ne Hauptursache. Beides braucht Historie, die die Übungswelt nicht hat.\"; }",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 744,
+   "art": "inventé",
+   "text": "g = A.glied(+m[1]); out.unshift({ t: w.stand ¦¦ \"Übungswelt\", text: g.gemessen ? `Gemessen: ${std(g.stunden)} (Quelle ${g.quelle}, Stand ${",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 745,
+   "art": "inventé",
+   "text": "if (!out.length) out.push({ t: w.stand ¦¦ \"Übungswelt\", text: \"Kein Ereignis dieses Objekts in den gespielten Szenarien.\", ids: [id] }",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 755,
+   "art": "inventé",
+   "text": "Regler spielt es auf den letzten 4 Wochen durch (Übungswelt: keine Historie).\", ids: [id, \"luecke\"], simulator: \"uw.2\" };",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 913,
+   "art": "inventé",
+   "text": "Z.szenario({ id: \"kette.montag1600\", titel: \"Montag 16:00 → 17:00\", schritte: [",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 914,
+   "art": "inventé",
+   "text": "{ t: \"16:00\", text: \"Schichtende auf Baustelle A (erfunden): die Stunden warten auf die Meldung „durchgeführt“.\", licht: [\"bs.A\", \"g4\",",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-kette.js",
+   "zeile": 932,
+   "art": "inventé",
+   "text": "{ t: \"—\", text: \"⟳ auf einer Baustellen-Zeile (Baustelle A, erfunden): der Entwurf des Planungsassistenten liegt in einer Glasblase, die",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 3,
+   "art": "chiffre en dur",
+   "text": "//  1) Das Josan-Netz (z 43..57): 17 Funktionen als Bahnhöfe, 53 Abläufe als Linien (Bögen von Bahnhof zu Bahnhof, jede",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 17,
+   "art": "figé (date de copie)",
+   "text": "ode (generiert von scratchpad/netz/gen.py, Lesung 15.12.2026) ----------",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 55,
+   "art": "inventé",
+   "text": "// Beispiel-Vorgänge (Züge) — Übungswelt, erfunden ; Zustände und Gründe = die des Codes (ablaufNetz.js LAUF_STAND, netzLeitstand.js MOTIV",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 132,
+   "art": "inventé",
+   "text": "// Übungswelt W11 (scripts/planspiel-1215/zahlen.mjs, Kommentar der 3 Kästen) : Personen mit Schicht am Mo 14.12. und davon nicht bestätig",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 138,
+   "art": "chiffre en dur",
+   "text": "// Ereignis → bestehende Ketten (Kap. 13 : „die 10 Ketten bewegen sich“)",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 180,
+   "art": "chiffre en dur",
+   "text": "in Draht erzeugt heute immer nur einen Vorschlag (160 Drähte entschieden: 149 Vorschlagen, 11 Aus; 23 noch ohne Entscheidung). Je Verbindung",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 381,
+   "art": "chiffre en dur",
+   "text": "ext-transform:none;color:#AEB8C6;font-weight:600\">17 Funktionen · ${N.abl.size} Abläufe · ${[...N.abl.values()].reduce((s2, a) => s2 + a.a.s",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 481,
+   "art": "inventé",
+   "text": "// --- Züge = Vorgänge (Übungswelt, erfunden) ---",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 544,
+   "art": "chiffre en dur",
+   "text": "add(G, lab(\"Bereiche<br>72 Module\", -4.6, 0.4, 63.4, { k: \"ber.1\", lod: 1, cls: \"gross\" }), null);",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 690,
+   "art": "inventé",
+   "text": "// Personen : ein Punkt je Person mit Schicht am Mo 14.12. (Übungswelt W11), grün = bestätigt, orange = noch nicht",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 696,
+   "art": "inventé",
+   "text": "ch((b, i) => add(G, lab(zeile(`Baustelle ${b.bs} (erfunden)`, `${b.n} Personen${b.offen ? ` · ${b.offen} nicht bestätigt` : \"\"}`), x0 + 4.7",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 728,
+   "art": "chiffre en dur",
+   "text": "p. 13 — jedes Ereignis trifft seine Gebäude ; die 10 Ketten bewegen, der Rest gestrichelt",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 858,
+   "art": "inventé",
+   "text": "satz: \"Ein Punkt je Person mit Schicht am Mo 14.12. in der Übungswelt (erfunden): grün = Schicht bestätigt, orange = noch nicht bestät",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 901,
+   "art": "inventé",
+   "text": "{ t: \"Beispiel · Mo 05:40\", text: \"Eine Person tippt „Kann nicht mitfahren“ und nennt den Grund (Pflicht).\", ids: [\"ter.punkte\", \"ter.",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 1091,
+   "art": "figé (date de copie)",
+   "text": ".schritte.length, 0)}`], [\"Aufgaben offen\", \"178 (Prod 28.11., Konzept Netz)\"]], register: ABL_REG };",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 1099,
+   "art": "inventé",
+   "text": "length)], [\"Träger · Vertretung\", \"nicht gelesen (Übungswelt ohne Stammdaten; zwilling_vertretung in Prod leer)\"]),",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 1128,
+   "art": "figé (date de copie)",
+   "text": "FN_NAME[a.fn]], [\"Offene Aufgaben im Netz\", \"178 (Prod 28.11.)\"]], datei: \"src/lib/zwilling/netzBasis.js\", funktion: \"normAufgabe\" }; }",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 1129,
+   "art": "inventé",
+   "text": "est), s = a.a.schritte[z.nr - 1]; return { name: `Vorgang · ${kurzAbl(rest)}`, art: \"Zug = ein Vorgang (erfunden)\", gruppe: \"Vorgänge\", zust",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 1130,
+   "art": "inventé",
+   "text": "satz: `Ein Vorgang des Ablaufs „${kurzAbl(rest)}“ steht bei Schritt ${z.nr} (${FN_NAME[s.f]}): ${z.text}. Beispiel der Übungswelt, erf",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 1134,
+   "art": "inventé",
+   "text": "stand: \"nm\", zustandText: \"Zahlen: nicht gelesen (Übungswelt)\", satz: \"Was blockiert, auf welcher Ebene: Schritt → Ablauf → Funktion → Abtei",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 1135,
+   "art": "inventé",
+   "text": "ezählt.`, fakten: [[\"Zahl heute\", \"nicht gelesen (Übungswelt)\"]], datei: \"src/modules/tagesbericht/netzLeitstand.js\", funktion: \"MOTIV_TEXT\"",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-netz.js",
+   "zeile": 1140,
+   "art": "chiffre en dur",
+   "text": "Im Konzept, noch nicht im Code. Es gilt der Code: 72 Module (MODUL_KARTE); das Konzept zählt 73; der Katalog nennt 77 Module, das Konzept 13",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-stell.js",
+   "zeile": 2,
+   "art": "inventé",
+   "text": "er nächsten Woche.\",\"Im Bild keine echten Namen: „Baustelle A/B/C (erfunden)“.\"],\"abl\":[\"Im Plan der nächsten Woche steht noch keine Baustel",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-wechsel.js",
+   "zeile": 152,
+   "art": "chiffre en dur",
+   "text": "\"],\"Zeile ‚cockpit‘ entfaltet sich in 15 Profile (76 Zeilen)\",\"—\",\"OK\",\"Bündel zerfällt\",\"zwilling_zeile_profile:157\"],",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-wechsel.js",
+   "zeile": 354,
+   "art": "inventé",
+   "text": "dung am Freitag: eine Störung trifft die Schicht (erfunden).\", licht: [\"rk.stoerung\", \"prof.mitarbeiter\", \"bed.person_regel\", \"kette.abwesen",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 24,
+   "art": "inventé",
+   "text": "// ---------- l'échelle du temps (semaines depuis Mo 14.12.2026 = début de la KW 51) ----------",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 47,
+   "art": "inventé",
+   "text": "// Monatsanfänge der Vorschau (Wochen ab Mo 14.12.2026)",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 59,
+   "art": "inventé",
+   "text": "{ id: \"montag\", t: \"Lage am Montag · Mo 14.12.\", w0: 0, w1: 1 / 7, reg: [\"Z-MON-01\", \"Z-MON-02\", \"Z-MON-03\", \"Z-MON-04\", \"Z-MZ-01\"], far",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 100,
+   "art": "inventé",
+   "text": "{ n: 7, name: \"Übungswelt\", kurz: \"Übungswelt\", code: \"Z23\", band: \"ja\", farbe: \"zw-gold\",",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 101,
+   "art": "inventé",
+   "text": "satz: \"In der Übungswelt des Tutorials rechnet der gemeinsame Simulator mit Beispieldaten im Modus „Übung“: alles lässt sich durchspie",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 102,
+   "art": "inventé",
+   "text": "g“ — annehmbar: nein\"], [\"Daten\", \"Beispieldaten (erfunden), Baustellen A–C\"], [\"Dazu\", \"Übung mit der Vorwoche (Fragen zur geschlossenen Wo",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 407,
+   "art": "inventé",
+   "text": "const RB_SATZ = \"In der Übungswelt nicht nachgespielt: der Zug zeigt den Weg, nicht die Zahl.\";",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 414,
+   "art": "inventé",
+   "text": "Rang 5\", \"Median der 4 besten von 12 Wochen\"], [\"Übungswelt\", \"kein Verlauf · nicht gelesen\"], [\"Grenze des Servers\", `${C.historie} Wochen",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 415,
+   "art": "inventé",
+   "text": "e · Woche nachspielen · Schwellen-Vorschläge\"], [\"Übungswelt\", \"nicht nachgespielt\"]], register: [\"Z-REG-03\", \"Z-ABL-08\"], schluessel: \"zwil",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 418,
+   "art": "inventé",
+   "text": ": [[\"Zeitraum\", datum], [\"Fälle\", \"nicht gelesen (Übungswelt)\"], [\"Geisterzug\", `zeit.geist.${m.id}`]], register: m.id === \"kw50\" ? [\"Z-LEI-",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 423,
+   "art": "inventé",
+   "text": "tz: `Die goldene Säule ist der Moment, in dem die Übungswelt gemessen wurde (${welt.stand}); links davon ist alles gemessen oder nachgespiel",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 424,
+   "art": "inventé",
+   "text": "{C.frisch} Std. (Frist „veraltet · Messung“)`], [\"Übungswelt\", `gelesen ${welt.stand} · frisch`], [\"Einstellbar\", \"Regler › Fristen\"]], schl",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 426,
+   "art": "inventé",
+   "text": "[\"Vorlauf\", \"Nachweis: 30 Tage vorher melden\"], [\"Übungswelt\", \"nicht gelesen\"]], schluessel: \"n3:q2_reste_1213\", datei: \"src/lib/vorschauAb",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 463,
+   "art": "inventé",
+   "text": "\": { datei: \"src/modules/zwillingRegler/leitstand/uebungswelt.js\", funktion: \"uebungswelt · uebungsPorten · alsUebung (Modus „training“)\" },",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 520,
+   "art": "inventé",
+   "text": "spielt: ein Geisterzug fährt die Kette ab. In der Übungswelt nicht nachgespielt — der Zug zeigt den Weg, nicht die Zahl.\", licht: RB(\"kw47\")",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 542,
+   "art": "inventé",
+   "text": "projekt: { was: \"die Linie einer Baustelle (Baustelle B, erfunden)\", ziel: () => Z.V(48, 0, 22), abstand: 70 },",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 602,
+   "art": "inventé",
+   "text": "ntag\": [\"E-0781 Zeitfenster Montag 05:40 → 05:52 (Übungswelt, Schritt für Schritt)\", \"E-0786 Objekt Unterkunft / Bett (05:40 wird ein Bett f",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 607,
+   "art": "inventé",
+   "text": ": [\"E-0773 Fähigkeit 12: Antworten und ausbilden (Übungswelt)\"],",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 686,
+   "art": "inventé",
+   "text": "// (7) Kap. 16 · ▶ Montag auf dem Zeitband (Mo 14.12., 05:40) und die drei Geisterzüge am Bahnsteig der Einsatzleitung",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 690,
+   "art": "inventé",
+   "text": "Montag 05:40 → 05:52</b><br><span class=\\\"klein\\\">Übungswelt · erfunden</span>\", xm + 2.6, YB - 1.0, ZB + 1.9, { k: \"zeit.montag\", lod: 3, c",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 700,
+   "art": "minuterie / hasard",
+   "text": "setInterval(sync, 400); }",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 750,
+   "art": "inventé",
+   "text": "name(p), traeger: \"gezählt im Regler › Übersicht (Übungswelt: nicht gelesen)\", vertretung: `${pname(VERTRETUNG[p])} (Vorschlag)`, ziele: pr.",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 767,
+   "art": "inventé",
+   "text": "×2, 05:41, 05:43, 05:44, 05:52). „Ledermuseum“ → Baustelle B (erfunden).",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 769,
+   "art": "inventé",
+   "text": "meldet sich in der Mitarbeiter-App krank für die Baustelle B (erfunden). Ein Blitz der Störung, dann steigt ein Licht zum Turm.\", licht: [\"",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 837,
+   "art": "inventé",
+   "text": "6)\", gruppe: \"Zeit\", zustand: \"ok\", zustandText: \"Übungswelt · erfunden\", satz: \"Der Knopf spielt den Montagmorgen Minute für Minute in der",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schicht-zeit.js",
+   "zeile": 905,
+   "art": "inventé",
+   "text": "\"Und wenn die Vorwoche anders gelaufen wäre? Die Übungswelt spielt sie nach, ohne etwas zu übernehmen.\", ids: da([\"uw.7\", \"uw.5\", \"zeit.kw5",
+   "rolle": "calendrier figé « KW 51 = jetzt »",
+   "ersatz": "heute réel passé par l'hôte (lesen/innen/kw.js)",
+   "quelle": "oui"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/schluessel.gen.json",
+   "zeile": 1,
+   "art": "figé (date de copie)",
+   "text": "r la maquette ; ne pas éditer à la main\",\"stand\":\"15.12.2026, 16:37 UTC\",\"karteGesamt\":1631,\"genannt\":215,\"zaehler\":{\"an\":191,\"ein\":19,\"aus\"",
+   "rolle": "clés lues le 15.12.",
+   "ersatz": "schalterAn / carte des clés lue",
+   "quelle": "oui (déjà dans l'app)"
+  },
+  {
+   "datei": "docs/planspiel-1215/stadt/signale-app.json",
+   "zeile": 2,
+   "art": "figé (date de copie)",
+   "text": "Prüfung des Codes der App (Produktion 68cdb3a561, 15.12.2026): wer jedes der 46 Signale bekommt. Regel: die Zeile des Katalogs nennt den Emp",
+   "rolle": "couches figées de l'ancienne ville 3D (phrases, entités inventées)",
+   "ersatz": "un bâtiment par objet réel (E5) ; relations réelles ; sinon « nicht gelesen »",
+   "quelle": "non (E5)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/appDaten.jsx",
+   "zeile": 49,
+   "art": "inventé",
+   "text": "// maquette (« Sakra vor Ort », « Übungswelt » : banc planspiel-1215-sicherheit rouge). La fiche est là avant le premier clic.",
+   "rolle": "relecture des dossiers toutes les 60 s",
+   "ersatz": "pouls E1/E2 (sonnette app_state_rt, regroupé 2 s) ; 60 s = filet seulement",
+   "quelle": "oui (E1/E2 lancés)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/appDaten.jsx",
+   "zeile": 59,
+   "art": "minuterie / hasard",
+   "text": "app._relesen = setTimeout(tick, 60000);",
+   "rolle": "relecture des dossiers toutes les 60 s",
+   "ersatz": "pouls E1/E2 (sonnette app_state_rt, regroupé 2 s) ; 60 s = filet seulement",
+   "quelle": "oui (E1/E2 lancés)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/appDaten.jsx",
+   "zeile": 63,
+   "art": "minuterie / hasard",
+   "text": "app._relesen = setTimeout(tick, 60000);",
+   "rolle": "relecture des dossiers toutes les 60 s",
+   "ersatz": "pouls E1/E2 (sonnette app_state_rt, regroupé 2 s) ; 60 s = filet seulement",
+   "quelle": "oui (E1/E2 lancés)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 12,
+   "art": "inventé",
+   "text": "s/planspiel-1215/zahlen.mjs — monde factice fixe (erfunden), calculé par stundenKette.js#ketteSumme ; ne pas éditer à la main\\\",\\\"welt\\\":{\\\"",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 13,
+   "art": "inventé",
+   "text": "{\\\"datei\\\":\\\"src/modules/zwillingRegler/leitstand/uebungswelt.js\\\",\\\"funktion\\\":\\\"Übungswelt\\\",\\\"schirm\\\":\\\"Tutorial\\\",\\\"route\\\":null,\\\"komp",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 15,
+   "art": "inventé",
+   "text": "W2, W4 übernommen ; W3, W5–W12 neu) — alle Daten erfunden\\\",\\\"uhr\\\":\\\"Bänke mit fester Uhr (vi.setSystemTime), je einmal TZ=UTC und TZ=Euro",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 17,
+   "art": "figé (date de copie)",
+   "text": "maquette ; ne pas éditer à la main\\\",\\\"stand\\\":\\\"15.12.2026, 16:37 UTC\\\",\\\"karteGesamt\\\":1631,\\\"genannt\\\":215,\\\"zaehler\\\":{\\\"an\\\":191,\\\"ein",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 18,
+   "art": "chiffre en dur",
+   "text": "(?!\\\\\\\\d)¦\\\\\\\\b22 Zeilen des Katalogs\\\",\\\"bekommt 190 Zeilen des Katalogs\\\",\\\"Zeilen im Katalog\\\\\\\\W{0,3}186(?!\\\\\\\\d)¦\\\\\\\\(186 Zeilen des Ka",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 77,
+   "art": "chiffre en dur",
+   "text": "// Katalog 1213 (1535 Zeilen, Wortlaut der Seed-Datei) : facultatif, la page marche sans lui",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 321,
+   "art": "minuterie / hasard",
+   "text": "e().lerp(b, i / 8); if (i > 0 && i < 8) { p.x += (Math.random() - 0.5) * 0.8; p.z += (Math.random() - 0.5) * 0.8; } pts.push(p); }",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 670,
+   "art": "chiffre en dur",
+   "text": "m, fünfte Schleife) · 7 Organ-Pavillons mit allen 184 Assistenten (Inventar 6) · die Störungswolke ·",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 672,
+   "art": "chiffre en dur",
+   "text": "//  (1535 Zeilen, 11 Verteilregeln, Selbstständigkeit 1–5).",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 674,
+   "art": "chiffre en dur",
+   "text": ": erzeugt aus inventar/6-assistenten.md (Teil A, 184 Zeilen).",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 678,
+   "art": "inventé",
+   "text": "euerung\",\"r\":\"/zwilling_regler\"},{\"id\":\"Z23\",\"n\":\"Übungswelt\",\"o\":\"SIM\",\"s\":\"ja\",\"a\":\"4\",\"f\":\"src/modules/zwillingRegler/leitstand/uebungswe",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 710,
+   "art": "figé (date de copie)",
+   "text": "// Anschlüsse : im Code geprüft (15.12.) — Statut ici = code, pas le concept (voir le rapport : stadt-daten.mjs à corriger).",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 723,
+   "art": "inventé",
+   "text": "· q5t7/tempo.js\", \"Antworten und üben\": \"Josan · Übungswelt (Z23)\",",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 782,
+   "art": "chiffre en dur",
+   "text": "rbeitsunfall: feste Liste (mig 20261213170000)\", \"76 Zeilen an cockpit\", \"betroffene_person: true\", \"zwilling_vertretung · zwilling_vertrete",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 924,
+   "art": "chiffre en dur",
+   "text": "z: \"Der Kompass rechnet im Browser jedes Profils: 52 Regeln sind in der Produktion an (33 der Liste, 2 Schalter, 11 aus C2, 4 aus N3, 1 aus",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 946,
+   "art": "inventé",
+   "text": "en sind und welche Ausnahmen eine Handlung haben. Übungswelt: ${K ? zahl(K.luecke) + \" Std. fehlen\" : \"nicht gelesen\"}.`,",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 957,
+   "art": "inventé",
+   "text": "m Bahnhof, der Stunden verliert, zum Regler hoch. Übungswelt: ${K ? zahl(K.luecke) + \" Std. Lücke\" : \"nicht gelesen\"}, am meisten bei ${K ?",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 994,
+   "art": "inventé",
+   "text": "fakten: [[\"Fälle (Übungswelt)\", d.faelle], [\"Regel\", d.regel], [\"Bedingung\", d.bed ¦¦ \"keine\"]], datei: \"src/modules/zwillingRegler/",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 998,
+   "art": "inventé",
+   "text": "on hat noch keine eigene Katalogzeile (wird nicht erfunden)\"}.`}`,",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 1006,
+   "art": "chiffre en dur",
+   "text": ", gruppe: \"Katalog\", zustand: \"ok\", zustandText: \"1535 Zeilen\",",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 1037,
+   "art": "inventé",
+   "text": "hl(K.luecke) + \" Std.\" : \"nicht gemessen\"} in der Übungswelt.`, [\"Z-LEI-07\", \"Z-LEI-13\"]],",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 1038,
+   "art": "inventé",
+   "text": "rlust)} Std. verloren` : \"nicht gemessen\"} in der Übungswelt.`, [\"Z-LEI-08\", \"Z-LEI-12\"]],",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 1040,
+   "art": "inventé",
+   "text": "elesen\", \"nm\", \"Ausnahmen mit einer Handlung: die Übungswelt hat keine Fallliste, darum „nicht gelesen“ — keine falsche Null.\", undefined],",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 1043,
+   "art": "inventé",
+   "text": "eitstand/ausnahmen.js#zustandKacheln\"], [\"Welt\", \"Übungswelt (erfunden)\"]], register: T_[4], datei: \"src/modules/zwillingRegler/leitstand/au",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 1204,
+   "art": "inventé",
+   "text": "W_ - 0.2, 0.42, (c, W, H) => text(c, \"LEITSTAND · Übungswelt \" + (A.welt ? A.welt().kw : \"\"), W / 2, H / 2, passend(c, \"LEITSTAND · Übungswe",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 1331,
+   "art": "chiffre en dur",
+   "text": "// ===== 3 · Organ-Pavillons + 184 Assistenten =====",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 1399,
+   "art": "inventé",
+   "text": "gewicht: 800 }); text(c, \"Regel · Profil · Fälle (Übungswelt)                         Fahrkarten = Optionen (Katalogzeile)\", 12, H * 0.76, 2",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 1568,
+   "art": "chiffre en dur",
+   "text": "\": [[\"E-0539\", \"11 Felder je Zeile\"], [\"E-0540\", \"91 Zeilen „von der Inhaberin gewählt“\"], [\"E-0542\", \"77 Quell-Module\"], [\"E-0543\", \"Anker",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 1579,
+   "art": "chiffre en dur",
+   "text": "\"zw.tuerme\": [[\"E-0638\", \"~90 Bausteine / 184 Zeilen in 7 Organen\"]],",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 1639,
+   "art": "inventé",
+   "text": "satz: `Hier wird Soll gegen Ist gelegt. Übungswelt: ${K ? zahl(K.luecke) + \" Std. zu prüfen\" : \"nicht gemessen\"}${g ? `, am meiste",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 1640,
+   "art": "inventé",
+   "text": "` : \"—\"], [\"Tendenz\", \"nicht gemessen (eine Woche Übungswelt)\"], [\"Prognose\", \"Vorausblick (etape6/vorausblick.js) · hier gestrichelt\"]], da",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 1647,
+   "art": "inventé",
+   "text": "ruppe: \"Regelkreis\", zustand: \"ok\", zustandText: \"Übungswelt\",",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 1652,
+   "art": "inventé",
+   "text": "st wird nie eingetippt: es kommt aus den Modulen. Übungswelt: ${gem} Glieder gemessen, ${ges} geschätzt, der Rest nicht gemessen. Stand ${((",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 1660,
+   "art": "inventé",
+   "text": "icht). Die heutige Stufe kommt vom Server: in der Übungswelt nicht gelesen.\",",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 1735,
+   "art": "inventé",
+   "text": ") && W) out.push({ t: W.stand, text: `Messung der Übungswelt (${W.kw}).`, ids: [\"ring.ist\", ...mit(\"g\")] });",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 1736,
+   "art": "inventé",
+   "text": "t gemessen (zwilling_autonomie_messung ist in der Übungswelt leer).\", ids: [id, \"auto.verlauf\"] });",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 1897,
+   "art": "inventé",
+   "text": "métier calculé ici : tout vient de l'adaptateur (Übungswelt, erfunden).",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2045,
+   "art": "inventé",
+   "text": "// ===== Baustellen (Übungswelt, erfunden) → Schichten nach g1 =====",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2056,
+   "art": "inventé",
+   "text": "\"klein\">${pr ? std(pr.basis) : \"nicht gelesen\"} · erfunden</span>`, 2.6, 1.9, z + 0.6, { k: id, lod: 3, cls: \"t\" });",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2094,
+   "art": "inventé",
+   "text": "// Sanduhr der Totzeit (in der Übungswelt nicht gemessen → grau)",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2105,
+   "art": "inventé",
+   "text": "Postamt : 9 Schalter = LN-Schritte (Stufen in der Übungswelt nicht gelesen → graue Lampen)",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2321,
+   "art": "inventé",
+   "text": "// Frische (Regel 1) : nur gelesen. Die Übungswelt misst alles zu ihrem eigenen Stand → frisch ; ohne Stand : keine Messung.",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2323,
+   "art": "inventé",
+   "text": "53-157 : höchstens 3, nach Stunden) : nur was die Übungswelt liest",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2359,
+   "art": "inventé",
+   "text": "er möglich“ (sollBewertung : 4 Wochen gehalten) — Übungswelt ohne Historie → grau, nicht ausgelöst",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2445,
+   "art": "inventé",
+   "text": "füllt sich mit den Abrufen am LV-Tracker. In der Übungswelt nicht gemessen; die LV-Hülle daneben ist nur geschätzt.\",",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2454,
+   "art": "inventé",
+   "text": "t Rang 6, der Startwert aus dem Code, weil in der Übungswelt keine Leitung, kein Vertrag und keine Historie ein Soll setzt.`, fakten: [[\"Sol",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2456,
+   "art": "inventé",
+   "text": "emessen wird (Schicht: Minuten, LN: Tage). In der Übungswelt nicht gemessen, darum grau.`, fakten: [[\"Totzeit\", \"nicht gemessen\"], [\"Grenze",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2457,
+   "art": "inventé",
+   "text": "r Engpass.`, fakten: [[\"Wert\", \"geschätzt, in der Übungswelt nicht gelesen\"], [\"Regel\", \"unter 2 Wochen Historie: nicht gemessen\"]], schlues",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2461,
+   "art": "inventé",
+   "text": "eistungsnachweis im Schritt „${s[1]}“ ist. In der Übungswelt nicht gelesen.`, fakten: [[\"Stunden in diesem Schritt\", \"nicht gelesen\"], [\"Bah",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2469,
+   "art": "inventé",
+   "text": "Engpass.\", fakten: [[\"Hülle\", \"geschätzt · in der Übungswelt nicht gelesen\"], [\"Ton\", \"über / knapp / im Rahmen\"]], schluessel: \"zwilling:me",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2472,
+   "art": "inventé",
+   "text": "return { name: `Baustelle ${m[1]} (erfunden)`, art: \"Baustelle der Übungswelt\", gruppe: \"Baustellen\", zustand: pr && pr.luecke > 0 ? \"",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2508,
+   "art": "inventé",
+   "text": "i.hebel.length} Hebel wirken darauf.`} Ist in der Übungswelt: nicht gelesen.`, fakten: [[\"Gemessen mit\", zi.regeln.join(\", \") ¦¦ \"keiner Reg",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2526,
+   "art": "inventé",
+   "text": ", fakten: [[\"Je Profil\", \"Soll × Glied 1 (Std.) · Übungswelt: nicht gelesen\"], [\"Je Bedingung\", \"0 Std. blockiert erlaubt (Startwert)\"], [\"I",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2527,
+   "art": "inventé",
+   "text": "die Abweichung seiner Glieder, in Stunden. In der Übungswelt: ${k13()} bei „${e.label}“. „Bestätigt“ bremst die Kette am stärksten.`, fakten",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2529,
+   "art": "inventé",
+   "text": "ode misst das aus der Historie (querwirkung); die Übungswelt hat keine Historie: nicht gemessen, nie eine erfundene Quote.\", fakten: [[\"Quot",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2530,
+   "art": "inventé",
+   "text": "e Plätze. Was bei diesem Profil wartet, liest die Übungswelt nicht. „Alles erledigt“ leuchtet nur, wenn es wahr ist — also hier nicht.`, fak",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2531,
+   "art": "inventé",
+   "text": "fil hält den Engpass: der Faden ist dick.\" : \"Die Übungswelt liefert das Gewicht nicht: dünner Faden, „nicht gelesen“.\"} „Dein Gewicht in de",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2537,
+   "art": "inventé",
+   "text": "itergeführt — nie in einem Sammel-Nachzug. In der Übungswelt nicht gelesen.\", fakten: [[\"Grenze\", \"30 Tage ohne Bewegung\"], [\"Liste\", \"nur l",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2542,
+   "art": "inventé",
+   "text": "\"Kette der Stunde\", zustand: \"ok\", zustandText: \"Übungswelt\", satz: \"Eine Schicht trägt ihre Stunden (net ÷ 60) durch die Kette, Glied für",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2543,
+   "art": "inventé",
+   "text": "n. Ihre Stunden gelten dann als blockiert. In der Übungswelt: Stunden nicht gemessen.\", fakten: [[\"Treffer\", \"sid · Baustelle + Tag (+ Perso",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2545,
+   "art": "inventé",
+   "text": "dar, „LN fehlt“) — ohne das Ist zu ändern. In der Übungswelt nicht gelesen.\", fakten: [[\"Quelle\", \"zwilling_fakten\"], [\"Inventar\", \"E-0109 ·",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2546,
+   "art": "inventé",
+   "text": "ten Wochen — angezeigt, nicht geschrieben. In der Übungswelt: noch keine abgerufenen Stunden, die Bilanz wartet.\", fakten: [[\"Ergebnis\", \"ni",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2607,
+   "art": "inventé",
+   "text": "ne Hauptursache. Beides braucht Historie, die die Übungswelt nicht hat.\"; }",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2635,
+   "art": "inventé",
+   "text": "g = A.glied(+m[1]); out.unshift({ t: w.stand ¦¦ \"Übungswelt\", text: g.gemessen ? `Gemessen: ${std(g.stunden)} (Quelle ${g.quelle}, Stand ${",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2636,
+   "art": "inventé",
+   "text": "if (!out.length) out.push({ t: w.stand ¦¦ \"Übungswelt\", text: \"Kein Ereignis dieses Objekts in den gespielten Szenarien.\", ids: [id] }",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2646,
+   "art": "inventé",
+   "text": "Regler spielt es auf den letzten 4 Wochen durch (Übungswelt: keine Historie).\", ids: [id, \"luecke\"], simulator: \"uw.2\" };",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2804,
+   "art": "inventé",
+   "text": "Z.szenario({ id: \"kette.montag1600\", titel: \"Montag 16:00 → 17:00\", schritte: [",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2805,
+   "art": "inventé",
+   "text": "{ t: \"16:00\", text: \"Schichtende auf Baustelle A (erfunden): die Stunden warten auf die Meldung „durchgeführt“.\", licht: [\"bs.A\", \"g4\",",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2823,
+   "art": "inventé",
+   "text": "{ t: \"—\", text: \"⟳ auf einer Baustellen-Zeile (Baustelle A, erfunden): der Entwurf des Planungsassistenten liegt in einer Glasblase, die",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2837,
+   "art": "chiffre en dur",
+   "text": "//  1) Das Josan-Netz (z 43..57): 17 Funktionen als Bahnhöfe, 53 Abläufe als Linien (Bögen von Bahnhof zu Bahnhof, jede",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2851,
+   "art": "figé (date de copie)",
+   "text": "ode (generiert von scratchpad/netz/gen.py, Lesung 15.12.2026) ----------",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2889,
+   "art": "inventé",
+   "text": "// Beispiel-Vorgänge (Züge) — Übungswelt, erfunden ; Zustände und Gründe = die des Codes (ablaufNetz.js LAUF_STAND, netzLeitstand.js MOTIV",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2966,
+   "art": "inventé",
+   "text": "// Übungswelt W11 (scripts/planspiel-1215/zahlen.mjs, Kommentar der 3 Kästen) : Personen mit Schicht am Mo 14.12. und davon nicht bestätig",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 2972,
+   "art": "chiffre en dur",
+   "text": "// Ereignis → bestehende Ketten (Kap. 13 : „die 10 Ketten bewegen sich“)",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 3014,
+   "art": "chiffre en dur",
+   "text": "in Draht erzeugt heute immer nur einen Vorschlag (160 Drähte entschieden: 149 Vorschlagen, 11 Aus; 23 noch ohne Entscheidung). Je Verbindung",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 3215,
+   "art": "chiffre en dur",
+   "text": "ext-transform:none;color:#AEB8C6;font-weight:600\">17 Funktionen · ${N.abl.size} Abläufe · ${[...N.abl.values()].reduce((s2, a) => s2 + a.a.s",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 3315,
+   "art": "inventé",
+   "text": "// --- Züge = Vorgänge (Übungswelt, erfunden) ---",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 3378,
+   "art": "chiffre en dur",
+   "text": "add(G, lab(\"Bereiche<br>72 Module\", -4.6, 0.4, 63.4, { k: \"ber.1\", lod: 1, cls: \"gross\" }), null);",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 3524,
+   "art": "inventé",
+   "text": "// Personen : ein Punkt je Person mit Schicht am Mo 14.12. (Übungswelt W11), grün = bestätigt, orange = noch nicht",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 3530,
+   "art": "inventé",
+   "text": "ch((b, i) => add(G, lab(zeile(`Baustelle ${b.bs} (erfunden)`, `${b.n} Personen${b.offen ? ` · ${b.offen} nicht bestätigt` : \"\"}`), x0 + 4.7",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 3562,
+   "art": "chiffre en dur",
+   "text": "p. 13 — jedes Ereignis trifft seine Gebäude ; die 10 Ketten bewegen, der Rest gestrichelt",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 3692,
+   "art": "inventé",
+   "text": "satz: \"Ein Punkt je Person mit Schicht am Mo 14.12. in der Übungswelt (erfunden): grün = Schicht bestätigt, orange = noch nicht bestät",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 3735,
+   "art": "inventé",
+   "text": "{ t: \"Beispiel · Mo 05:40\", text: \"Eine Person tippt „Kann nicht mitfahren“ und nennt den Grund (Pflicht).\", ids: [\"ter.punkte\", \"ter.",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 3925,
+   "art": "figé (date de copie)",
+   "text": ".schritte.length, 0)}`], [\"Aufgaben offen\", \"178 (Prod 28.11., Konzept Netz)\"]], register: ABL_REG };",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 3933,
+   "art": "inventé",
+   "text": "length)], [\"Träger · Vertretung\", \"nicht gelesen (Übungswelt ohne Stammdaten; zwilling_vertretung in Prod leer)\"]),",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 3962,
+   "art": "figé (date de copie)",
+   "text": "FN_NAME[a.fn]], [\"Offene Aufgaben im Netz\", \"178 (Prod 28.11.)\"]], datei: \"src/lib/zwilling/netzBasis.js\", funktion: \"normAufgabe\" }; }",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 3963,
+   "art": "inventé",
+   "text": "est), s = a.a.schritte[z.nr - 1]; return { name: `Vorgang · ${kurzAbl(rest)}`, art: \"Zug = ein Vorgang (erfunden)\", gruppe: \"Vorgänge\", zust",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 3964,
+   "art": "inventé",
+   "text": "satz: `Ein Vorgang des Ablaufs „${kurzAbl(rest)}“ steht bei Schritt ${z.nr} (${FN_NAME[s.f]}): ${z.text}. Beispiel der Übungswelt, erf",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 3968,
+   "art": "inventé",
+   "text": "stand: \"nm\", zustandText: \"Zahlen: nicht gelesen (Übungswelt)\", satz: \"Was blockiert, auf welcher Ebene: Schritt → Ablauf → Funktion → Abtei",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 3969,
+   "art": "inventé",
+   "text": "ezählt.`, fakten: [[\"Zahl heute\", \"nicht gelesen (Übungswelt)\"]], datei: \"src/modules/tagesbericht/netzLeitstand.js\", funktion: \"MOTIV_TEXT\"",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 3974,
+   "art": "chiffre en dur",
+   "text": "Im Konzept, noch nicht im Code. Es gilt der Code: 72 Module (MODUL_KARTE); das Konzept zählt 73; der Katalog nennt 77 Module, das Konzept 13",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4003,
+   "art": "inventé",
+   "text": "er nächsten Woche.\",\"Im Bild keine echten Namen: „Baustelle A/B/C (erfunden)“.\"],\"abl\":[\"Im Plan der nächsten Woche steht noch keine Baustel",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4184,
+   "art": "chiffre en dur",
+   "text": "\"],\"Zeile ‚cockpit‘ entfaltet sich in 15 Profile (76 Zeilen)\",\"—\",\"OK\",\"Bündel zerfällt\",\"zwilling_zeile_profile:157\"],",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4386,
+   "art": "inventé",
+   "text": "dung am Freitag: eine Störung trifft die Schicht (erfunden).\", licht: [\"rk.stoerung\", \"prof.mitarbeiter\", \"bed.person_regel\", \"kette.abwesen",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4421,
+   "art": "inventé",
+   "text": "// ---------- l'échelle du temps (semaines depuis Mo 14.12.2026 = début de la KW 51) ----------",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4444,
+   "art": "inventé",
+   "text": "// Monatsanfänge der Vorschau (Wochen ab Mo 14.12.2026)",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4456,
+   "art": "inventé",
+   "text": "{ id: \"montag\", t: \"Lage am Montag · Mo 14.12.\", w0: 0, w1: 1 / 7, reg: [\"Z-MON-01\", \"Z-MON-02\", \"Z-MON-03\", \"Z-MON-04\", \"Z-MZ-01\"], far",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4497,
+   "art": "inventé",
+   "text": "{ n: 7, name: \"Übungswelt\", kurz: \"Übungswelt\", code: \"Z23\", band: \"ja\", farbe: \"zw-gold\",",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4498,
+   "art": "inventé",
+   "text": "satz: \"In der Übungswelt des Tutorials rechnet der gemeinsame Simulator mit Beispieldaten im Modus „Übung“: alles lässt sich durchspie",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4499,
+   "art": "inventé",
+   "text": "g“ — annehmbar: nein\"], [\"Daten\", \"Beispieldaten (erfunden), Baustellen A–C\"], [\"Dazu\", \"Übung mit der Vorwoche (Fragen zur geschlossenen Wo",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4804,
+   "art": "inventé",
+   "text": "const RB_SATZ = \"In der Übungswelt nicht nachgespielt: der Zug zeigt den Weg, nicht die Zahl.\";",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4811,
+   "art": "inventé",
+   "text": "Rang 5\", \"Median der 4 besten von 12 Wochen\"], [\"Übungswelt\", \"kein Verlauf · nicht gelesen\"], [\"Grenze des Servers\", `${C.historie} Wochen",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4812,
+   "art": "inventé",
+   "text": "e · Woche nachspielen · Schwellen-Vorschläge\"], [\"Übungswelt\", \"nicht nachgespielt\"]], register: [\"Z-REG-03\", \"Z-ABL-08\"], schluessel: \"zwil",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4815,
+   "art": "inventé",
+   "text": ": [[\"Zeitraum\", datum], [\"Fälle\", \"nicht gelesen (Übungswelt)\"], [\"Geisterzug\", `zeit.geist.${m.id}`]], register: m.id === \"kw50\" ? [\"Z-LEI-",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4820,
+   "art": "inventé",
+   "text": "tz: `Die goldene Säule ist der Moment, in dem die Übungswelt gemessen wurde (${welt.stand}); links davon ist alles gemessen oder nachgespiel",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4821,
+   "art": "inventé",
+   "text": "{C.frisch} Std. (Frist „veraltet · Messung“)`], [\"Übungswelt\", `gelesen ${welt.stand} · frisch`], [\"Einstellbar\", \"Regler › Fristen\"]], schl",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4823,
+   "art": "inventé",
+   "text": "[\"Vorlauf\", \"Nachweis: 30 Tage vorher melden\"], [\"Übungswelt\", \"nicht gelesen\"]], schluessel: \"n3:q2_reste_1213\", datei: \"src/lib/vorschauAb",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4860,
+   "art": "inventé",
+   "text": "\": { datei: \"src/modules/zwillingRegler/leitstand/uebungswelt.js\", funktion: \"uebungswelt · uebungsPorten · alsUebung (Modus „training“)\" },",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4917,
+   "art": "inventé",
+   "text": "spielt: ein Geisterzug fährt die Kette ab. In der Übungswelt nicht nachgespielt — der Zug zeigt den Weg, nicht die Zahl.\", licht: RB(\"kw47\")",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4939,
+   "art": "inventé",
+   "text": "projekt: { was: \"die Linie einer Baustelle (Baustelle B, erfunden)\", ziel: () => Z.V(48, 0, 22), abstand: 70 },",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 4999,
+   "art": "inventé",
+   "text": "ntag\": [\"E-0781 Zeitfenster Montag 05:40 → 05:52 (Übungswelt, Schritt für Schritt)\", \"E-0786 Objekt Unterkunft / Bett (05:40 wird ein Bett f",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 5004,
+   "art": "inventé",
+   "text": ": [\"E-0773 Fähigkeit 12: Antworten und ausbilden (Übungswelt)\"],",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 5083,
+   "art": "inventé",
+   "text": "// (7) Kap. 16 · ▶ Montag auf dem Zeitband (Mo 14.12., 05:40) und die drei Geisterzüge am Bahnsteig der Einsatzleitung",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 5087,
+   "art": "inventé",
+   "text": "Montag 05:40 → 05:52</b><br><span class=\\\"klein\\\">Übungswelt · erfunden</span>\", xm + 2.6, YB - 1.0, ZB + 1.9, { k: \"zeit.montag\", lod: 3, c",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 5097,
+   "art": "minuterie / hasard",
+   "text": "setInterval(sync, 400); }",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 5147,
+   "art": "inventé",
+   "text": "name(p), traeger: \"gezählt im Regler › Übersicht (Übungswelt: nicht gelesen)\", vertretung: `${pname(VERTRETUNG[p])} (Vorschlag)`, ziele: pr.",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 5164,
+   "art": "inventé",
+   "text": "×2, 05:41, 05:43, 05:44, 05:52). „Ledermuseum“ → Baustelle B (erfunden).",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 5166,
+   "art": "inventé",
+   "text": "meldet sich in der Mitarbeiter-App krank für die Baustelle B (erfunden). Ein Blitz der Störung, dann steigt ein Licht zum Turm.\", licht: [\"",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 5234,
+   "art": "inventé",
+   "text": "6)\", gruppe: \"Zeit\", zustand: \"ok\", zustandText: \"Übungswelt · erfunden\", satz: \"Der Knopf spielt den Montagmorgen Minute für Minute in der",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 5302,
+   "art": "inventé",
+   "text": "\"Und wenn die Vorwoche anders gelaufen wäre? Die Übungswelt spielt sie nach, ohne etwas zu übernehmen.\", ids: da([\"uw.7\", \"uw.5\", \"zeit.kw5",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 5327,
+   "art": "figé (date de copie)",
+   "text": "scripts/planspiel-1215/motor-eingang.mjs), Stand 2026-12-15T14:34:17Z — ne pas éditer à la main. Le vrai code de l'app, empaqueté tel quel",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 14451,
+   "art": "figé (date de copie)",
+   "text": "stand: \"2026-12-15T14:34:17Z\",",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 14605,
+   "art": "chiffre en dur",
+   "text": "n\", name: \"Netz der Abläufe\", kurz: \"53 Abläufe · 17 Funktionen\", wer: \"beide\", satz: \"Jeder Ablauf ist ein fester Weg mit Schritten und Fri",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 14606,
+   "art": "chiffre en dur",
+   "text": "id: \"kat\", typ: \"boden\", name: \"Katalog\", kurz: \"1535 Zeilen: wer bekommt was\", wer: \"zwilling\", satz: \"Der Katalog ist die eine Verteiltab",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 14778,
+   "art": "inventé",
+   "text": "\"; } else { o.name = `Baustelle ${b}`; o.kurz = \"(erfunden)\"; } });   // HOTFIX 16.12 : dans l'app, jamais un chantier inventé (le vrai nom",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 14832,
+   "art": "inventé",
+   "text": "icht bis zum Ende der Kette gekommen sind. In der Übungswelt: 69 Std.\", quelle: \"src/lib/hotfixPruefenStattVerlust1215.js:153\" },",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 14833,
+   "art": "inventé",
+   "text": "mit dem Fuß „X Std. unter dem Soll von …“. In der Übungswelt: Bestätigt, 69 Std. unter dem Ziel.\", quelle: \"src/modules/zwillingRegler/premi",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 14835,
+   "art": "inventé",
+   "text": "n der App: „Sonderfälle mit Handlungsbedarf“. Die Übungswelt hat keine Fallliste: „nicht gelesen“, keine falsche Null.\", quelle: \"src/module",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 14847,
+   "art": "chiffre en dur",
+   "text": "\"kat.art.aktion\": { satz: \"Aktion: 765 Zeilen des Katalogs haben diese Farbe. Ihre Stufe ist der eigene Wert der Zeile; fehlt er, gilt d",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 14894,
+   "art": "inventé",
+   "text": "tellen? [ABC]\\b/g, \"Viertel der Baustellen\"], [/\\bBaustellen A · B · C\\b/g, \"Projekte der Woche\"], [/\\bBaustellen? [ABC]\\b/g, \"Baustelle\"],",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 14958,
+   "art": "inventé",
+   "text": "// une phrase de l'Übungswelt (chiffres inventés) n'a rien à faire dans l'app",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 14959,
+   "art": "inventé",
+   "text": "([.!?])\\s+/g, \"$1\\n\").split(\"\\n\").filter((x) => !/Übungswelt¦\\(erfunden\\)/.test(x)).join(\" \") : s);",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 14963,
+   "art": "inventé",
+   "text": "const VB = [...(window.PL_VERBOTEN ¦¦ []), \"Übungswelt\", \"\\\\(erfunden\\\\)\"].map((x) => { const m = typeof x === \"string\" ? x : x && x.m; co",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 14993,
+   "art": "inventé",
+   "text": "fiche lue (O7), passée au crible : sans phrase d'Übungswelt, avec les mots de l'app",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 15026,
+   "art": "inventé",
+   "text": "vrai projet de la semaine (Leitstand) ; jamais « Baustelle A/B/C »",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 15085,
+   "art": "inventé",
+   "text": "// l'Übungswelt. Gare non mesurée (ou Regelkreis non lu) → grise ; pas de goulot mesuré → pas d'anneau rouge.",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 15096,
+   "art": "inventé",
+   "text": "Was läuft? »), jamais les dossiers inventés de l'Übungswelt.",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 15236,
+   "art": "inventé",
+   "text": "g.nr, g.gemessen ? { stunden: g.stunden, quelle: \"Übungswelt\", stand: \"2026-12-14T05:30:00+01:00\" } : {}])) }; });",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 15293,
+   "art": "figé (date de copie)",
+   "text": "E.kette.mitSollEngpass(k, soll), aus: [], jetzt: \"2026-12-14T06:00:00.000Z\" });",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 15294,
+   "art": "figé (date de copie)",
+   "text": "=== \"vorschlag\") z = E.regelschleife.starten(z, \"2026-12-14T06:10:00.000Z\");",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 15334,
+   "art": "inventé",
+   "text": "(conditions) ne montrent jamais l'« offen » de l'Übungswelt : la file du Kompass n'est",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 15685,
+   "art": "inventé",
+   "text": "&& !zwN) { if (bst !== \"B\") return null; name = \"Baustellen A · B · C\"; } Z.push([\"(erfunden)\", \"z-leise\"]); }",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 16028,
+   "art": "inventé",
+   "text": "sh(`<p class=\"pl-hinweis\">Erfundene Baustelle der Übungswelt.</p>`, bewohnerFaecher(id)); }",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 16072,
+   "art": "inventé",
+   "text": "e ist ein Dossier, das dort wartet. Beispiele der Übungswelt (erfunden).</p>`);",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 16122,
+   "art": "chiffre en dur",
+   "text": "T.push(fach(\"nz2\", \"Die 17 Funktionen\", A.funktionen().length, `<div class=\"pl-liste\">${A.funktionen().map((f) => zeile(`fn.${f.id}`, f.",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 16166,
+   "art": "inventé",
+   "text": "is\">Gerechnet mit den Funktionen der App, auf der Übungswelt (erfunden).</p>`; }",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 16542,
+   "art": "inventé",
+   "text": "{zuerst.map((x) => x[1]).join(\" · \")}.` : \"In der Übungswelt wartet bei dir gerade nichts.\", licht: [id, ...zuerst.map((x) => x[0])], zustan",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 16606,
+   "art": "minuterie / hasard",
+   "text": "F.i, 1) < 0 && !wartet) { if (LAUF.dauer) timer = setTimeout(fertig, 3200); else fertig(); return; }",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 16723,
+   "art": "inventé",
+   "text": "} Dossiers`, `<p class=\"pl-hinweis\">Beispiele der Übungswelt (erfunden). Jeder Zug im Bild ist eines dieser Dossiers.</p><div class=\"pl-list",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 16777,
+   "art": "inventé",
+   "text": ": dans l'app, les dossiers lus (jamais ceux de l'Übungswelt)",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/planspiel.gen.js",
+   "zeile": 16926,
+   "art": "inventé",
+   "text": "v>`).join(\"\")}<p class=\"pl-hinweis\">Beispiele der Übungswelt (erfunden). Jeder kleine Zug steht vor dem Gebäude, bei dem das Dossier gerade",
+   "rolle": "ville générée (app-bauen.mjs) : embarque daten.json, stadt/schicht-*.js, katalog-1213, motor-echt",
+   "ersatz": "lecteurs innen (lesen/innen/zuordnung.gen.json) + quartiers E5 (PLANSPIEL-2) + fil E3 ; sinon « nicht gelesen »",
+   "quelle": "en partie (1 327 éléments servis par un lecteur innen)"
+  },
+  {
+   "datei": "src/modules/planspiel1215/host/quellenLeser.js",
+   "zeile": 91,
+   "art": "inventé",
+   "text": "* HOTFIX 16.12 (Chefin : « Baustelle A / B / C » fictives) — les VRAIS projets de la semaine du Leitstand : la chaîne de ketteAus",
+   "rolle": "hôte (lit la maquette à l'affichage)",
+   "ersatz": "PL.appLeben() / lecteurs innen",
+   "quelle": "en partie"
+  },
+  {
+   "datei": "src/modules/planspiel1215/lesen/fiche.gen.json",
+   "zeile": null,
+   "art": "figé (relevé V23)",
+   "text": "1412 fiches figées, dont 9 portent un mot de l'Übungswelt ou une date de copie",
+   "rolle": "relevé figé V23 des fiches (nettoyé par hilfe/ficheSaeubern.js)",
+   "ersatz": "lecteur innen de l'élément (zuordnung.gen.json), clé planspiel:ohne_maquette_1218",
+   "quelle": "oui pour 1 327 / 1 412"
+  },
+  {
+   "datei": "src/modules/v2/ansicht/stadt/V2StadtSchicht.jsx",
+   "zeile": 39,
+   "art": "inventé",
+   "text": "<p className=\"v2e-ueber\">{tt(\"Planspiel · Baustellen A · B · C (erfunden)\")}</p>",
+   "rolle": "couche V2E « Baustellen A·B·C (erfunden) » (hors Planspiel)",
+   "ersatz": "verdicts réels anschlussLesen (concept:v2_echte_daten_1217)",
+   "quelle": "oui (clé AUS)"
+  },
+  {
+   "datei": "src/modules/v2/ansicht/tranche172.js",
+   "zeile": 7,
+   "art": "inventé",
+   "text": "//   Baustelle A : Team R + SI ; Baustelle B : Team R + SA ; même nuit, lundi 14.12.2026, 22–6 Uhr ; les deux fermes.",
+   "rolle": "données de la tranche 17.2 inventées (hors Planspiel)",
+   "ersatz": "anschlussLesen",
+   "quelle": "oui (clé AUS)"
+  },
+  {
+   "datei": "src/modules/v2/ansicht/tranche172.js",
+   "zeile": 25,
+   "art": "inventé",
+   "text": "eichert, niemand wird benachrichtigt · alle Daten erfunden\";",
+   "rolle": "données de la tranche 17.2 inventées (hors Planspiel)",
+   "ersatz": "anschlussLesen",
+   "quelle": "oui (clé AUS)"
+  },
+  {
+   "datei": "src/modules/v2/ansicht/tranche172.js",
+   "zeile": 29,
+   "art": "inventé",
+   "text": "const TAG_TEXT = { \"2026-12-14\": \"Mo 14.12., 22–6 Uhr\", \"2026-12-13\": \"So 13.12., 22–6 Uhr\" };",
+   "rolle": "données de la tranche 17.2 inventées (hors Planspiel)",
+   "ersatz": "anschlussLesen",
+   "quelle": "oui (clé AUS)"
+  }
+ ]
+}

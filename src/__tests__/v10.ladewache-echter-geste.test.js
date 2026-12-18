@@ -565,7 +565,11 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       // sur document (stadt/schicht-zeit.js : syncHook) qui LIT la cible (.zw-chip) et recale la vue 3D — aucun preventDefault, aucun
       // stopPropagation. preventDefault seulement sur le contextmenu du calque 3D et la molette / les flèches DANS la carte.
       // Fond neutre relu.
-      "modules/planspiel1215/host/planspiel.gen.js": ["click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "contextmenu", "dblclick", "pointerdown", "pointerdown", "pointerdown", "pointerdown", "pointermove", "pointermove", "pointermove", "pointerup", "pointerup"],
+      // 18.12.2026 · PLANSPIEL BAUSTELLEN 1218 (planspiel:baustellen_1218, AUS : rien n est posé) : un `click` de plus, sur la
+      // RACINE de la ville (window.PL_WURZEL, son propre nœud, docs/planspiel-1215/plan/p8-baustellen.js) : il LIT la cible
+      // ([data-bau], [data-bauwoche]) et ouvre la fiche ou change la KW de la ville — aucun preventDefault, aucun stopPropagation,
+      // rien sur window ni document. Fond neutre relu.
+      "modules/planspiel1215/host/planspiel.gen.js": ["click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "contextmenu", "dblclick", "pointerdown", "pointerdown", "pointerdown", "pointerdown", "pointermove", "pointermove", "pointermove", "pointerup", "pointerup"],
       // Poses seulement pendant le glisser de la poignee de la mosaique.
       "legacy/App.jsx": ["mousemove", "mouseup", "touchend"],
       // 14.11.2026 · couloir RAPPELS, FEHLER 14 (K3-PRUEFER-G #36 6525197971) : la tour des

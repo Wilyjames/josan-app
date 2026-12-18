@@ -218,6 +218,12 @@
   // (« nicht gelesen » dans « Was läuft? »), jamais les dossiers inventés de l'Übungswelt.
   // HOTFIX 16.12 (Chefin) : plus aucun chantier inventé — les vrais projets de la semaine (Leitstand), null = pas lu
   PL.appProjekte = () => { const A = APP(); return A ? (Array.isArray(A.projekte) ? A.projekte : null) : undefined; };
+  // BAUSTELLEN 1218 (clé planspiel:baustellen_1218) : toutes les Baustellen réelles, KW par KW (lesen/baustellen.js) ; undefined = clé
+  // AUS ou hors app (l'hôte ne pose jamais le champ) : la ville d'hier, à l'octet ; null = posé mais pas lu (« nicht gelesen »)
+  PL.appBaustellen = () => { const A = APP(); if (!A || !Object.prototype.hasOwnProperty.call(A, "baustellen")) return undefined; return A.baustellen && typeof A.baustellen === "object" ? A.baustellen : null; };
+  // DESIGN PREMIUM 1218 (planspiel:design_premium_1218) : l'hôte pose sa feuille (host/design.js) AVANT le démarrage, clé AN
+  //  seulement ; la ville la voit au démarrage et se dessine d'emblée en premium (forme seulement). Clé AUS : false, rien ne change.
+  PL.design = (() => { try { const s = document.getElementById("ps1215-design"); return !!(APP() && s && s.getAttribute("data-design") === "premium"); } catch (e) { return false; } })();
   PL.appLeben = () => {
     const A = APP(); if (!A || !A.lesen) return null;
     const L = A.lesen.laeuft, st = L && L.stand, hat = (p) => !!p && PL.ORT.has(`prof.${p}`);
