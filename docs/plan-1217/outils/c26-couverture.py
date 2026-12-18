@@ -7,10 +7,11 @@ import json, os, re, sys, glob
 R = '/home/user/josan-app'; V = 'src/modules/v2/'
 WTS = [x for x in os.environ.get('C26_WT', '').split(':') if x]  # worktrees des branches livrées (lecture)
 T = lambda f, p: (f, p)
+A = 'ansicht/__tests__/'
 # (section, contenu, propriétaire, [fichier:export…], [tests], remarque)
 ROWS = [
  ("1.1–1.4", "promesse, 4 décisions, usage, critère", "R-A", ["kern/vertrag.js:pruefeBedarf", "kern/verdikt.js:verdikt"],
-  [T("kern/__tests__/kern.test.js", "kern · Formen des Vertrags"), T("kern/__tests__/kern.test.js", "kern · Verdikt")], "1.3 (usage quotidien) n'existe qu'à l'écran : voir §10"),
+  [T("kern/__tests__/kern.test.js", "kern · Formen des Vertrags"), T("kern/__tests__/kern.test.js", "kern · Verdikt")], "partiel : moteurs couverts ; 1.3 (usage quotidien) suppose les écrans §10 encore incomplets"),
  ("2.1", "même jour, plusieurs questions, un verdict", "R-A", ["zeit/lage.js:frageSchluessel", "zeit/lage.js:gemeinsamerVerdikt"], [T("zeit/__tests__/zeit.test.js", "2.1")], ""),
  ("2.2", "les 69 Std. du lundi", "R-A", ["zeit/lage.js:bestaetigungsLuecke"], [T("zeit/__tests__/zeit.test.js", "2.2")], ""),
  ("2.3", "−53 et « 6 offen · machbar »", "R-A", ["zeit/lage.js:deckungUndMachbarkeit"], [T("zeit/__tests__/zeit.test.js", "2.3")], ""),
@@ -20,7 +21,7 @@ ROWS = [
   [T("l0/__tests__/sechs-versuche.test.js", "a ·"), T("l0/__tests__/sechs-versuche.test.js", "b ·"), T("l0/__tests__/sechs-versuche.test.js", "c ·"), T("l0/__tests__/sechs-versuche.test.js", "d ·"), T("l0/__tests__/sechs-versuche.test.js", "e ·"), T("l0/__tests__/sechs-versuche.test.js", "f ·"), T("recette/__tests__/recette.test.js", "")], ""),
  ("3.4", "2 essais historiques rejoués (H1 = R04, H2 = R07)", "R-C/R-B", ["recette/katalog.js:HISTORISCH", "ressourcen/betten.js:bettenPruefen", "personal/motor.js:personalPruefen"],
   [T("recette/__tests__/recette.test.js", ""), T("personal/__tests__/motor.test.js", "R-B · qualifications à la date, repos")], "H1 : le catalogue de recette le dit encore « moteur livré — à rejouer » (test présent : motor.test R04, mais `test` non renseigné dans katalog.js)"),
- ("4.1–4.2", "évolution entre revues, parcours à conserver", "REPRISE", [], [], "documentaire ; aucun code attendu en V2 moteurs, à reprendre avec les écrans"),
+ ("4.1–4.2", "évolution entre revues, parcours à conserver", "REPRISE", [], [], "documentaire : état des revues du 14–15.12 ; ce qui reste utile est repris par les sections 5–17 (aucun code propre attendu)"),
  ("4.3", "correctif de couverture hotfix:abdeckung_1214 rejoué", "R-B", ["personal/lesen/personenLesen.js:personenLesen"], [T("personal/__tests__/lesen.test.js", "R-B · lecteur du personnel")], ""),
  ("4.4", "registre de livraison (documenté → codé → intégré → testé → activé → observé)", "V2-RACCORD", ["anschluss/index.js", "../../../scripts/v2-registre/registre.mjs", "../../../docs/v2-1216/REGISTRE-LIVRAISON.md"], [T("anschluss/__tests__/registre-1217.test.js", "")], "v2-raccord-1217 LOT 3 (93d2127881), pas dans pose-1217-k ; colonnes « Tests » et « C26 » encore « nicht gelesen »"),
  ("5.1, 5.4", "objets, identité et continuité", "R-A/T-A", ["kern/vertrag.js:pruefeSegment", "kern/verdikt.js:stabileId", "dossier/identitaet.js:zuordnen"],
@@ -67,7 +68,7 @@ ROWS = [
  ("11.3", "passation et retour", "R-B", ["szenario/profile.js:passationAnlegen", "szenario/profile.js:rueckkehr"], [T("szenario/__tests__/profile.test.js", "§11.3")], ""),
  ("12.1", "événements entre modules", "R-C", ["propagation/ereignisse.js:EREIGNISSE", "propagation/ereignisse.js:ereignisseAusVerdikten"], [T("propagation/__tests__/propagation.test.js", "§12.1")], ""),
  ("12.2", "un dossier par incident", "R-C/T-A", ["propagation/dossier.js:dossiersBilden", "dossier/vorfall.js:vorfaelleBuendeln"], [T("propagation/__tests__/propagation.test.js", "§12.2"), T("dossier/__tests__/segmente.test.js", "R22 ·")], ""),
- ("12.3", "règles de notification", "R-C", ["propagation/benachrichtigung.js:signaleBilden"], [T("propagation/__tests__/propagation.test.js", "§12.3")], "signaux formés, aucun envoi : le raccord à SIGNALE reste à faire"),
+ ("12.3", "règles de notification", "R-C", ["propagation/benachrichtigung.js:signaleBilden"], [T("propagation/__tests__/propagation.test.js", "§12.3")], "partiel : signaux formés, aucun envoi ; raccord à SIGNALE (concept:signale_v2_1216) non fait"),
  ("13.1–13.6", "horizons, 4 dates, fiabilité, prévisions, prévision juste, semaine illisible", "R-A/T-D", ["zeit/zeitachse.js:horizontVon", "zeit/zeitachse.js:fakt", "zeit/zeitachse.js:quelleBewerten", "zeit/zeitachse.js:prognose", "zeit/zeitachse.js:prognoseGegenIst", "zeit/zeitachse.js:naechsteWoche", "gedaechtnis/nachspielen.js:wertZumZeitpunkt"],
   [T("zeit/__tests__/zeit.test.js", "§13"), T("kern/__tests__/kern.test.js", "kern · Berlin")], ""),
  ("14.1–14.2", "dossier de décision, cycle de vie", "T-A", ["dossier/entscheidung.js:dossierOeffnen", "dossier/entscheidung.js:uebergang", "dossier/einsatzDossier.js:einsatzDossier"],
@@ -80,13 +81,13 @@ ROWS = [
  ("15.1", "mémoire de résultat (+ alignement des semaines)", "T-D", ["gedaechtnis/wochen.js:methodenVergleich", "gedaechtnis/beweis.js:hebelBewerten", "gedaechtnis/nachspielen.js:wochenRejeu", "gedaechtnis/profil.js:profilGedaechtnis"],
   [T("gedaechtnis/__tests__/wochen-q6.test.js", ""), T("gedaechtnis/__tests__/beweis.test.js", "")], ""),
  ("15.2", "fiche d'une leçon", "T-D", ["gedaechtnis/lektion.js:lektionAnlegen"], [T("gedaechtnis/__tests__/register-profil.test.js", "§15.2")], ""),
- ("15.3", "Josan-Assistent (logique, lecture)", "T-D", ["gedaechtnis/assistent.js:antwortRahmen"], [T("gedaechtnis/__tests__/register-profil.test.js", "§15.3")], "logique seule ; l'accès dans l'Assistent est un écran (§10) et AssistentFrage.jsx est gelé"),
- ("16.1–16.2", "architecture fonctionnelle, où construire", "R-A", ["kern/index.js", "l0/index.js"], [T("kern/__tests__/kern.test.js", "kern · Reinheit"), T("__tests__/keine-paie.test.js", "")], "couche pure en place ; les « extensions délimitées » dans les modules métier (16.2, col. 3) ne sont pas branchées"),
+ ("15.3", "Josan-Assistent (logique, lecture)", "T-D", ["gedaechtnis/assistent.js:antwortRahmen"], [T("gedaechtnis/__tests__/register-profil.test.js", "§15.3")], "partiel : logique seule ; aucun accès dans l'Assistent (AssistentFrage.jsx gelé : voie fichier voisin)"),
+ ("16.1–16.2", "architecture fonctionnelle, où construire", "R-A", ["kern/index.js", "l0/index.js"], [T("kern/__tests__/kern.test.js", "kern · Reinheit"), T("__tests__/keine-paie.test.js", "")], "partiel : couche pure en place ; extensions délimitées dans les modules métier (16.2, col. 3) non branchées hors lecteur 16.7"),
  ("16.3", "contrats de données", "R-A", ["zeit/vertraege.js:pruefeFakt", "zeit/vertraege.js:pruefeSlot", "zeit/vertraege.js:operationEinmal"], [T("zeit/__tests__/zeit.test.js", "§16.3")], "formes en mémoire seulement (pas de migration, voulu par 16.3)"),
  ("16.4", "calcul et performance", "T-B/V2-RACCORD", ["ziel/suche.js:komponenten", "anschluss/neuberechnen.js"], [T("ziel/__tests__/vague2.test.js", "découpage en groupes"), T("anschluss/__tests__/anschluss-neuberechnen-1217.test.js", "16.4")], "partiel : recalcul seulement si la base change et résultat tardif ignoré (raccord LOT 2) ; progression/interruption d'une comparaison longue et mesure médiane/p95 (300 ms / 5 s) : aucun test"),
  ("16.5", "droits, confidentialité, audit", "R-C", ["propagation/sichtbarkeit.js:verdiktFuer", "propagation/sichtbarkeit.js:fuerKanal", "propagation/sichtbarkeit.js:auditEintrag"], [T("propagation/__tests__/propagation.test.js", "§16.5")], ""),
  ("16.6", "compatibilité, réversibilité (clé AUS = identique)", "tous", ["personal/schalter.js:v2PersonalAn", "ressourcen/index.js:v2RessourcenAn", "propagation/index.js:v2PropagationAn", "szenario/schalter.js:v2SzenarioAn"],
-  [T("personal/__tests__/lesen.test.js", "R-B · clé"), T("szenario/__tests__/schalter.test.js", ""), T("ausfuehrung/__tests__/ausfuehren.test.js", "R33"), T("autonomie/__tests__/zulaessigkeit.test.js", "R33"), T("zeit/__tests__/zeit.test.js", "pureté, paie, AUS")], "vrai par construction tant qu'aucun écran n'importe la V2 ; à reprouver à chaque raccord"),
+  [T("personal/__tests__/lesen.test.js", "R-B · clé"), T("szenario/__tests__/schalter.test.js", ""), T("ausfuehrung/__tests__/ausfuehren.test.js", "R33"), T("autonomie/__tests__/zulaessigkeit.test.js", "R33"), T("zeit/__tests__/zeit.test.js", "pureté, paie, AUS")], "garde zeit.test:290 périmé depuis les écrans (voir trous)"),
  ("16.7", "raccordements précis", "V2-RACCORD", ["anschluss/lesen.js", "anschluss/quellen.js"], [T("anschluss/__tests__/anschluss-lesen-1217.test.js", "")], "partiel : lecteur unique des données réelles (clé concept:v2_echte_daten_1217 AUS) ; convergence des consommateurs (Deckung, Machbarkeit, Ziele, vue personnelle, assistant, Abläufe, statistique) : non faite"),
  ("16.8", "recalculer / nouvel accord", "R-A/T-A/V2-RACCORD", ["zeit/vertraege.js:neuBewerten", "ausfuehrung/vorpruefung.js:vorAnwendung", "anschluss/neuberechnen.js"], [T("zeit/__tests__/zeit.test.js", "§16.8"), T("ausfuehrung/__tests__/wirkung.test.js", "14.3"), T("anschluss/__tests__/anschluss-neuberechnen-1217.test.js", "16.8")], ""),
  ("17.1–17.2", "ordre, première tranche (deux chantiers, un agent)", "V2", ["personal/fragen.js:koennenTeilen", "ansicht/tranche172.js"], [T("personal/__tests__/fragen.test.js", "R-B · ch. 17.2"), T(A+"ecrans-172-1217.test.jsx", ""), T(A+"ecrans-172-1217-chromium.test.js", "")], "tranche à l'écran sous 3 clés AUS ; pas encore en prod"),
@@ -140,11 +141,11 @@ if __name__ == "__main__":
             good = s["UTC"][1] > 0 and s["UTC"][0] == s["UTC"][1] and s["Berlin"][1] > 0 and s["Berlin"][0] == s["Berlin"][1]
             okt &= good
             tl.append(f"`{f.split('/')[0]}/{f.split('/')[-1]}`" + (f" « {pre} »" if pre else "") + ("" if good else " ✗"))
-        if not files and not tests: v = "TROU"
+        if not files and not tests: v = "hors code" if rem.startswith("documentaire") else "TROU"
         elif not tests: v = "TROU (sans test)"
         elif miss: v = "TROU (fichier/export absent : " + ", ".join(miss) + ")"
         elif not okt: v = "TROU (test absent ou rouge)"
-        elif rem.startswith("TROU"): v = "partiel"
+        elif rem.startswith(("TROU", "partiel")): v = "partiel"
         else: v = "couvert"
         fs = "<br>".join(f"`{x}`" for x in files) or "—"
         print(f"| {sec} | {inh} | {own} | {fs} | {'<br>'.join(tl) or '—'} | {su[0]}/{su[1]} | {sb[0]}/{sb[1]} | {v} | {rem} |")
