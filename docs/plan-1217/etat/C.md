@@ -58,4 +58,4 @@ progress : 2026-12-18T13:12:59Z debut UTC 1/4
 4. « C LOT 24 PRÊT reprise/c24-garde-f-1217 <sha> » à session_016ocQJatBBaZirdExaWcnyL : UTC, Berlin, build, tableau des rouges restants.
 5. C26 : vérification de couverture V2 → docs/plan-1217/C26-couverture-v2.md ; « C LOT 26 PRÊT <sha> ». Ne pas coder les trous sans accord.
 
-_Mis à jour : 2026-12-18T13:24:11Z UTC — 14:24 Berlin_
+_Mis à jour : 2026-12-18T13:34:18Z UTC — 14:34 Berlin_
