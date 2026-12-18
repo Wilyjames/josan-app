@@ -1,7 +1,9 @@
 # RECETTE « tout allumé » du compte 2 sur l'ESSAI de la pose n
 
 Fenêtre C2-RECETTE-POSE-N (lot interne I23, COORDINATION 2), 19.12.2026.
-Essai relu : `origin/reprise/pose-1218-n-essai` @ `fb80c7f245` (dernière fusion : c2-relecture 9e4af07e67).
+Essai relu : `origin/reprise/pose-1218-n-essai` @ `fb80c7f245` (dernière fusion : c2-relecture 9e4af07e67). Refetch avant le
+PRÊT : tête `58cd803f58` = fb80c7f245 + `docs/plan-1217/POSE-N-VERTS.md` seulement (aucun fichier de code) → résultats inchangés ;
+cette tête est fusionnée dans la branche.
 Branche : `reprise/c2-recette-pose-n-1219`, créée depuis cette tête. **Aucun fichier de l'app modifié** : un banc, sa liste de
 noms, ce rapport. La paie n'a pas été ouverte (le graphe c2-paie ne lit que des chemins).
 
