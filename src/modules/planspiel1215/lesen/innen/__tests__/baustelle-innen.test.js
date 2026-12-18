@@ -91,13 +91,12 @@ describe("droits, noms, vie privée", () => {
     expect(lesenInnenBaustelle(Q, { ...OPT, profil: "chefin", rechte: { innen: false } })).toMatchObject({ verweigert: true });
     expect(lesenInnenBaustelle(Q, { heute: "2026-12-18", profil: "chefin" })).toMatchObject({ verweigert: true });
   });
-  it("noms (règle de la Chefin 18.12 19:23) : tout le bureau les voit ; namen:false les retire ; un MA jamais", () => {
+  it("noms (règle de la Chefin 18.12 19:23) : tout le bureau les voit (namenRegel) ; un MA jamais", () => {
     for (const p of BUERO) {
       const r = lesenInnenBaustelle(Q, { ...OPT, profil: p });
       expect(r.objekte.schichten[1].mitarbeiter.map((m) => m.anzeige), p).toEqual(["Anna Muster", "Bert Beispiel"]);
     }
-    const s = JSON.stringify(lesenInnenBaustelle(Q, { ...OPT, profil: "einsatzleiter", namen: false }));
-    expect(s).not.toMatch(/Anna|Bert|Muster|Beispiel|"m1"|"m2"/);
+    expect(lesenInnenBaustelle(Q, { ...OPT, profil: "qm" }).namen).toEqual({ "mitarbeiter:m1": "Anna Muster", "mitarbeiter:m2": "Bert Beispiel" });
     const m = lesenInnenBaustelle(Q, { ...OPT, profil: "mitarbeiter", selbst: "m1", namen: true });
     expect(m.objekte.schichten[1].mitarbeiter.map((x) => x.anzeige)).toEqual(["Du", "Mitarbeiter 2"]);
     expect(JSON.stringify(m)).not.toMatch(/Anna|Bert|Muster|Beispiel/);

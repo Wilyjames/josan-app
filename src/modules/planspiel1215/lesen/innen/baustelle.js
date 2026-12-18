@@ -19,7 +19,7 @@
 //   · dossiers       { ketten: [{ kette, lage }] }                  ablaufGesten.liste() ; la Baustelle : kette.kontext.baustelle
 //  Une source absente → « nicht gelesen » (jamais 0). Une Baustelle sans Schicht dans la KW → un intérieur vide mais réel :
 //  « Keine Schicht in KW n », jamais une erreur.
-//  Règles : noms des MA pour tout profil du bureau (règle de la Chefin 18.12 19:23 ; `namen: false` les retire) ; un
+//  Règles : noms des MA pour tout profil du bureau (règle de la Chefin 18.12 19:23, _innen.js#namenRegel) ; un
 //  Mitarbeiter voit « Du » pour lui-même et « Mitarbeiter n » pour les autres ; une absence
 //  s'écrit « abwesend » ; aucun montant, aucun prix ; seuls les champs nommés ici sortent (liste blanche).
 //  Droits : les profils du bureau lisent ; le Mitarbeiter (option `selbst` = son id) seulement s'il a une Schicht sur la
@@ -29,6 +29,7 @@ import { kwGrenzen, kwVon, inKw, ueberlapptKw } from "./kw.js";
 import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js";
 // BUERO = leserRpc.js#BUERO_LISTE (comparées au banc ; leserRpc.js tire Supabase, il n'est pas importé).
 import { BUERO } from "../signale.js";
+import { namenRegel } from "./_innen.js";   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
 
 export const INNEN_BAUSTELLE_SCHALTER = "planspiel:innen_baustelle_1218";
 export const NICHT_GELESEN = "nicht gelesen";
@@ -47,7 +48,8 @@ const zahl = (v) => (txt(v) !== "" && Number.isFinite(Number(v)) ? Number(v) : n
 const quelle = (q, k) => (k === "dossiers" ? (istObj(q.dossiers) && Array.isArray(q.dossiers.ketten) ? q.dossiers.ketten : null) : Array.isArray(q[k]) ? q[k].filter(istObj) : null);
 const istAbwesend = (z) => z.abwesend === true || /abwesen|urlaub|krank/i.test(txt(z.art));
 
-export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null, rechte = null, namen = true, ziel = null, selbst = null, kw = null } = {}) {
+export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null, rechte = null, namen = null, ziel = null, selbst = null, kw = null } = {}) {
+  void namen;   // la règle des noms est namenRegel
   const b = txt(profil), id = txt(ziel);
   const q = istObj(quellen) ? quellen : {};
   const verboten = istObj(rechte) && (rechte.innen === false || rechte.lesen === false || rechte.verweigert === true);
@@ -65,7 +67,6 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
     const hat = b === "mitarbeiter" && s && Array.isArray(meine("schichten")) && meine("schichten").some((z) => txt(z.ma) === s && inW(z));
     if (!hat) return nein;
   }
-  const mitNamen = BUERO.includes(b) && namen !== false;   // règle de la Chefin 18.12 19:23 : le bureau voit les noms
 
   const nichtGelesen = [];
   if (!g) nichtGelesen.push({ id: "kw", text: "Keine Kalenderwoche: das heutige Datum fehlt." });
@@ -79,8 +80,13 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
   const sch = meine("schichten");
   const schW = Array.isArray(sch) && g ? sch.filter(inW) : null;
   const maIds = schW ? [...new Set(schW.map((z) => txt(z.ma)).filter(Boolean))].sort() : [];
-  const nr = new Map(maIds.map((m, i) => [m, i + 1]));
-  const anzeige = (m) => (mitNamen && nameVon.get(m) ? nameVon.get(m) : b === "mitarbeiter" && m === txt(selbst) ? "Du" : `Mitarbeiter ${nr.get(m) || "?"}`);
+  const untIds = (meine("unterkunft") || []).map((z) => txt(z.ma)).filter((m) => m && !maIds.includes(m));
+  const alleMa = [...maIds, ...[...new Set(untIds)].sort()];
+  const nr = new Map(alleMa.map((m, i) => [m, i + 1]));
+  const NR = namenRegel(b, { selbst, mitarbeiter: Q.mitarbeiter });
+  for (const m of alleMa) NR.add(m, nameVon.get(m));
+  const namenKarte = NR.karte();
+  const anzeige = (m) => (namenKarte && namenKarte[`mitarbeiter:${m}`]) || `Mitarbeiter ${nr.get(m) || "?"}`;
 
   const montag = g ? g.von : null;
   const kastenLink = (k) => (g && k != null ? linkAdresse(adresseBauen({ view: "plan", montag, objekt: { art: "kasten", bi: k } })) : null);
@@ -169,5 +175,6 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
     signale,
     gesten: [],
     nichtGelesen,
+    ...(namenKarte ? { namen: namenKarte } : {}),
   };
 }

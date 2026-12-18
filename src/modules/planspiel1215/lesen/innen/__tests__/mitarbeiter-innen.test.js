@@ -40,16 +40,15 @@ describe("droits et noms (règle de la Chefin 18.12 19:23 : le bureau voit les n
     expect(BUERO_LISTE.length).toBe(15);
     expect([...BUERO]).toEqual(BUERO_LISTE);
   });
-  it("tout profil du bureau voit les vrais noms ; namen:false les retire", () => {
+  it("tout profil du bureau voit les vrais noms (namenRegel)", () => {
     expect(INNEN_MITARBEITER_SCHALTER).toBe("planspiel:innen_mitarbeiter_1218");
     for (const p of BUERO_LISTE) {
       const r = lesenInnenMitarbeiter(Q, { ...OPT, profil: p });
       expect(r.namenSichtbar, p).toBe(true);
       expect(r.objekte.map((m) => m.anzeige), p).toEqual(["Anna Muster", "Bert Beispiel"]);
     }
-    const b = lesenInnenMitarbeiter(Q, { ...OPT, profil: "einsatzleiter", namen: false });
-    expect(b.objekte.map((m) => m.anzeige)).toEqual(["Mitarbeiter 1", "Mitarbeiter 2"]);
-    expect(JSON.stringify(b)).not.toMatch(/Anna|Bert|Muster|Beispiel|"m1"|"m2"/);
+    const b = lesenInnenMitarbeiter(Q, { ...OPT, profil: "einsatzleiter" });
+    expect(b.namen).toEqual({ "mitarbeiter:m1": "Anna Muster", "mitarbeiter:m2": "Bert Beispiel" });
   });
   it("le Mitarbeiter se voit seul (« Du »), jamais un autre nom ; hors bureau : verweigert", () => {
     const r = lesenInnenMitarbeiter(Q, { ...OPT, profil: "mitarbeiter", selbst: "m2", namen: true });
@@ -57,6 +56,7 @@ describe("droits et noms (règle de la Chefin 18.12 19:23 : le bureau voit les n
     expect(r.objekte[0].anzeige).toBe("Du");
     expect(r.objekte[0].baustellen).toEqual(["BS Süd"]);
     expect(JSON.stringify(r)).not.toMatch(/Anna|Bert|Muster|Beispiel/);
+    expect(r.namen).toEqual({ "mitarbeiter:m2": "Du" });
     expect(lesenInnenMitarbeiter(Q, { ...OPT, profil: "mitarbeiter" })).toMatchObject({ verweigert: true });
     expect(lesenInnenMitarbeiter(Q, { ...OPT, profil: "gast" })).toMatchObject({ verweigert: true });
     expect(maSicht("gast")).toBeNull();
