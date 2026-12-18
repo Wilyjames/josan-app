@@ -32,6 +32,7 @@ const ISO = /^(\d{4})-(\d{2})-(\d{2})(T.*)?$/;
 
 /** Table d'affichage allemande des SORTES d'objets (jamais la clé brute ; banc : toutes les sortes des 15 domaines y sont). */
 export const ART_TEXT = Object.freeze({
+  bereich: "Bereich",
   baustelle: "Baustelle", mitarbeiter: "Mitarbeiter", fahrzeug: "Fahrzeug", kunde: "Kunde", auftrag: "Auftrag",
   rechnung: "Rechnung", artikel: "Artikel", einheit: "Inventar", bewegung: "Bewegung", rueckgabe: "Rückgabe",
   anfrage: "Tankanfrage", beleg: "Tankbeleg", rueckzahlung: "Rückzahlung", papierkorb: "Papierkorb", zuordnung: "Zuordnung",
@@ -52,6 +53,10 @@ export const ART_TEXT = Object.freeze({
 });
 /** Table d'affichage allemande des CHAMPS (majuscule, ä/ö/ü/ß ; banc : tous les champs des 15 domaines y sont). */
 export const WERT_TEXT = Object.freeze({
+  selbststaendigkeit: "Selbstständigkeit", amMaximum: "An der Obergrenze", darunter: "Unter der Obergrenze", gestoppt: "Gestoppt (Abläufe)",
+  wirkung: "Wirkung", lexoffice: "Lexoffice", stopp: "Stopp", lohnGrenze: "Grenze Lohn", schutzGrenze: "Grenze mit Schutz", ohneSchutz: "Grenze ohne Schutz",
+  bereich: "Bereich", einspruchBis: "Einspruch bis", ausgefuehrt: "Ausgeführt am", entschieden: "Entschieden am", zurueckgenommen: "Zurückgenommen am",
+  ablaeufe: "Abläufe",
   typ: "Typ", tuevBis: "TÜV bis", tuev: "TÜV", fahrer: "Fahrer", adac: "ADAC", adacBis: "ADAC bis", fahrten: "Fahrten",
   von: "Von", bis: "Bis", datum: "Datum", km: "Kilometer", beitrag: "Beitrag", betrag: "Betrag", status: "Status", art: "Art",
   netto: "Netto", brutto: "Brutto", eingegangen: "Eingegangen", offen: "Offen", kunde: "Kunde", faellig: "Fällig",
@@ -82,9 +87,9 @@ export function label(tabelle, k) {
 }
 const GELD = /^(betrag\w*|beitrag|netto|brutto|eingegangen|offen|summe|erloes|kosten)$/i;
 const ZUSTAND_TON = [
-  [/nicht möglich|nicht verfügbar|abgelaufen|verloren|ueberfaellig|überfällig|fehlt|abgelehnt|unfall|storniert|defekt|schaden|gesperrt|fehler/i, "gefahr"],
-  [/bald|offen|niedrig|pruefung|prüfung|leitung|erwartet|wartet|gemeldet|befristet|künftig|unterwegs|werkstatt|bestellt|zu bestätigen|knapp|zugeordnet|nicht geprüft/i, "warn"],
-  [/gültig|gueltig|bezahlt|erledigt|akzeptiert|vorhanden|vorrätig|laufend|eingereicht|verfuegbar|verfügbar|geliefert|abgelegt|unterschrieben|bereit|frei|\baktiv/i, "ok"],
+  [/(?<!teilweise )gestoppt|nicht möglich|nicht verfügbar|abgelaufen|verloren|ueberfaellig|überfällig|fehlt|abgelehnt|unfall|storniert|defekt|schaden|gesperrt|fehler/i, "gefahr"],
+  [/bald|offen|niedrig|pruefung|prüfung|leitung|erwartet|wartet|gemeldet|befristet|künftig|unterwegs|werkstatt|bestellt|zu bestätigen|knapp|zugeordnet|nicht geprüft|teilweise gestoppt|nicht belegt|einspruch|fällig|vorschlag/i, "warn"],
+  [/gültig|gueltig|bezahlt|erledigt|akzeptiert|vorhanden|vorrätig|laufend|eingereicht|verfuegbar|verfügbar|geliefert|abgelegt|unterschrieben|bereit|frei|\baktiv|läuft|ausgeführt|eingestellt/i, "ok"],
 ];
 
 const istZahl = (v) => typeof v === "number" && Number.isFinite(v);
