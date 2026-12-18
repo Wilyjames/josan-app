@@ -156,7 +156,7 @@
       "droit": "src/modules/stammdaten/StammdatenSchirm.jsx:777 (darfSchreiben(\"plan\")) ; src/lib/roles.js:922 (plan)",
       "peutAussi": ["master", "chefin"],
       "signaux": [
-        {"type": "notification", "ou": null, "quoi": "Les Mitarbeiter dont toutes les Schichten disparaissent ne sont pas prévenus (la cascade efface au contraire leurs notifications)", "devrait": true}
+        {"type": "notification", "ou": null, "quoi": "Die Mitarbeiter, deren Schichten alle wegfallen, werden nicht benachrichtigt (die Kaskade löscht im Gegenteil ihre Benachrichtigungen)", "devrait": true}
       ],
       "doutes": "Mot à saisir « LÖSCHEN », bouton « OK, löschen » (l.2951-2959). Aucun logEreignis dans App.jsx pour ce geste destructeur (la cascade reçoit wer/grund ; journal éventuel côté baustelleCascade non vérifié)."
     },
@@ -196,7 +196,7 @@
       "droit": "src/lib/roles.js:1101 (bestaetigung — tauschAntwortFehler App.jsx:3734) ; src/lib/roles.js:922 (plan, updateWeek) ; src/lib/roles.js:1540 (antraege, kannBearbeiten)",
       "peutAussi": ["master", "chefin"],
       "signaux": [
-        {"type": "notification", "ou": null, "quoi": "Ni le demandeur ni le repreneur ne reçoivent de cloche « Tausch im Plan eingetragen » depuis ce geste (le module antraege ne fait que retirer la cloche einsatzleiter)", "devrait": true}
+        {"type": "notification", "ou": null, "quoi": "Weder Antragsteller noch Übernehmer erhalten durch diese Geste eine Glocke « Tausch im Plan eingetragen » (das Modul antraege nimmt nur die Glocke einsatzleiter zurück)", "devrait": true}
       ],
       "doutes": "Appelé par antraege.tauschUmsetzen (src/modules/antraege/repository.js:677) qui marque ensuite l'Antrag « umgesetzt » ; aussi en automatique par useTauschAutoUmsetzen (SonstigeAntraegeBereich.jsx:99). Mois clos : zentralerMonatsStopp l.5054 refuse. Retour arrière du plan si la Bestätigung échoue (planZurueck)."
     },
@@ -424,7 +424,7 @@
       "peutAussi": ["master", "chefin"],
       "signaux": [
         {"type": "cloche", "ou": "src/legacy/App.jsx:5990", "quoi": "schichtZuweisungNotif au Mitarbeiter planifié (src/lib/assistent/planTuer.js:313)", "devrait": false},
-        {"type": "verlauf", "ou": "src/lib/assistent/auftragLauf.js:255", "quoi": "schicht_zugewiesen signé Josan + la personne qui a dit oui", "devrait": false}
+        {"type": "verlauf", "ou": "src/lib/assistent/auftragLauf.js:255", "quoi": "schicht_zugewiesen, gezeichnet Josan + die Person, die zugestimmt hat", "devrait": false}
       ],
       "doutes": "Mois clos : abschlussRepository.istGeschlossen refuse. L'id du geste de confirmation côté MA (bestdurch.schichtBestaetigen) est deviné."
     },

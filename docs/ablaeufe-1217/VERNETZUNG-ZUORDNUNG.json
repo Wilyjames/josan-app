@@ -34390,7 +34390,7 @@
   {
    "ablauf": "D2.ln.rechnungBestaetigen",
    "nr": 1,
-   "text": "Aucun déclencheur à l'import du Rechnungsausgang : les Vorschläge et les Kästen « Rechnung fehlt » n'apparaissent qu'à l'ouverture de l'écran ; brancher un Wächter post-import avec cloche lnb.",
+   "text": "Kein Auslöser beim Import des Rechnungsausgangs: die Vorschläge und die Kästen « Rechnung fehlt » erscheinen erst, wenn der Bildschirm im Browser geöffnet wird; einen Wächter nach dem Import mit Glocke an lnb anschließen.",
    "art": "E2 Server-Takt",
    "ziel": null,
    "domaene": "ln",
@@ -36560,7 +36560,7 @@
   {
    "ablauf": "D4.stammdaten.sperrregel",
    "nr": 1,
-   "text": "aucune suite lancée par le code dans le catalogue ; la dissection nomme : Wochenplan : les MA nouvellement bloqués ne sont plus planifiables (hors lot)",
+   "text": "aucune suite lancée par le code dans le catalogue ; la dissection nomme : Wochenplan: die neu gesperrten MA sind nicht mehr planbar (außerhalb des Pakets)",
    "art": "E1 Endsignal als Ereignis",
    "ziel": null,
    "domaene": "verw",

@@ -9,11 +9,11 @@ Dissections rassemblées : **D1, D2, D3, D4, D5**. Pas encore livrées : aucune 
 |  | nombre |
 |---|---|
 | gestes des dissections (ids uniques) | 1797 |
-| Schritte du catalogue (un geste = un Schritt) | 1376 |
+| Schritte du catalogue (un geste = un Schritt) | 1375 |
 | … dont tirés d'une dissection | 1330 |
-| … dont tirés du scan | 46 |
+| … dont tirés du scan | 45 |
 | Schritte de paie (titre seul, gris) | 16 |
-| Abläufe (un profil chacun) | 534 |
+| Abläufe (un profil chacun) | 533 |
 | gestes du système (pas un Schritt) | 196 |
 | gestes sans écran de l'app (pas un Schritt) | 254 |
 | préférences d'appareil (techniques, pas un Schritt) | 1 |
@@ -50,11 +50,11 @@ Dissections rassemblées : **D1, D2, D3, D4, D5**. Pas encore livrées : aucune 
 | D3 | 212 |
 | D4 | 378 |
 | D5 | 57 |
-| scanner | 46 |
+| scanner | 45 |
 
 ## Écarts scanner ↔ dissections (tranchés)
 
-Le scan voit 456 gestes. **374** sont repris par une dissection (une ligne de leur fonction est citée).
+Le scan voit 455 gestes. **374** sont repris par une dissection (une ligne de leur fonction est citée).
 
 ### Du scan, classés techniques ou lectures par une dissection : 36 — TRANCHÉ : hors catalogue (la dissection a lu le code et dit pourquoi)
 
@@ -110,11 +110,11 @@ Le scan voit 456 gestes. **374** sont repris par une dissection (une ligne de le
 | `src/modules/tagesbericht/netzVorschlaege.js:437` | verlauf | `src/modules/tagesbericht/components/AutopilotTeile1215.jsx:19` | jedes | D2 |
 | `src/modules/zwillingRegler/verhalten/vorhersageRepository.js:36` | festhalten | `src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:32` | master | D5 |
 
-### Du scan, hors des dissections livrées : 38 — TRANCHÉ : gardés du scan jusqu'à la dissection qui les couvre
+### Du scan, hors des dissections livrées : 37 — TRANCHÉ : gardés du scan jusqu'à la dissection qui les couvre
 
 | en attente de | gestes |
 |---|---|
-| hors périmètre | 38 |
+| hors périmètre | 37 |
 
 ### Des dissections, absents du scan : 1319 — TRANCHÉ : gardés (la dissection a lu le code ; le scan est mécanique)
 
@@ -1951,38 +1951,38 @@ Le scan voit 456 gestes. **374** sont repris par une dissection (une ligne de le
 | weiter | fuhrpark_ablauf_schaden | écran de paie (non lu) | weiterOffen |
 | weiter | d4_verwaltung_dokument_ablauf | Mitarbeiter › Profil : dépôt du Nachweis (qualis) — hors lot | weiterOffen |
 | weiter | d4_verwaltung_dokument_ablauf | Einsatzleitung › Wochenplan : la personne redevient planbar (maPlanbar) — hors lot | weiterOffen |
-| weiter | d4_verwaltung_dokument_ablauf | Paie : porte maPlanbarFuerEinsaetze (src/modules/verwaltung/logic.js:353) lue par la libération du salaire — Lohn — à disséquer après décision de la Chefin | weiterOffen |
+| weiter | d4_verwaltung_dokument_ablauf | Lohn: Tor maPlanbarFuerEinsaetze (src/modules/verwaltung/logic.js:353), gelesen von der Lohnfreigabe — Lohn — zu zerlegen nach Entscheidung der Chefin | weiterOffen |
 | weiter | d4_verwaltung_dokument_register | Wochenplan : maPlanbar/darfEingeplantWerden lit la règle — hors lot | weiterOffen |
 | weiter | d4_verwaltung_funktionen_zuordnen | Wochenplan : funktionenVon/maPlanbar lisent la Zuordnung — hors lot | weiterOffen |
 | weiter | d4_verwaltung_schulung | Wochenplan : inSchulung bloque la cellule — hors lot | weiterOffen |
 | weiter | d4_verwaltung_schulung | Statistik : schulungenKosten (Gewinn je Baustelle) — hors lot | weiterOffen |
-| weiter | d4_verwaltung_schulung | Paie : les jours UP de formation (belegteTageAusFakten) — Lohn — à disséquer après décision de la Chefin | weiterOffen |
-| weiter | d4_verwaltung_schulung | Lohn — à disséquer après décision de la Chefin : les heures de Schulung (stundenProTag) partent vers la paie | weiterOffen |
+| weiter | d4_verwaltung_schulung | Lohn: die UP-Tage der Schulung (belegteTageAusFakten) — Lohn — zu zerlegen nach Entscheidung der Chefin | weiterOffen |
+| weiter | d4_verwaltung_schulung | Lohn — zu zerlegen nach Entscheidung der Chefin: die Schulungsstunden (stundenProTag) gehen in den Lohn | weiterOffen |
 | weiter | d4_verwaltung_schulung | avis au MA et lecture des conflits du plan (repository.js:1911) | weiterOffen |
 | weiter | d4_verwaltung_urlaub_konto | Antraege : la décision d'un Urlaubsantrag débite le compte (urlaubVerbuchen) — hors lot | weiterOffen |
-| weiter | d4_verwaltung_urlaub_konto | Paie : le compte Urlaub est lu par la Lohnbuchhaltung — Lohn — à disséquer après décision de la Chefin | weiterOffen |
-| weiter | d4_verwaltung_urlaub_konto | Lohn — à disséquer après décision de la Chefin : le compte de congé alimente la paie | weiterOffen |
+| weiter | d4_verwaltung_urlaub_konto | Lohn: das Urlaubskonto wird von der Lohnbuchhaltung gelesen — Lohn — zu zerlegen nach Entscheidung der Chefin | weiterOffen |
+| weiter | d4_verwaltung_urlaub_konto | Lohn — zu zerlegen nach Entscheidung der Chefin: das Urlaubskonto speist den Lohn | weiterOffen |
 | weiter | d4_verwaltung_kosten | Statistik : kostenPositionen et Zuordnungen — hors lot | weiterOffen |
 | weiter | d4_verwaltung_kosten | Statistik : répartition des coûts (state:statistik.zuordnungen) | weiterOffen |
 | weiter | d4_verwaltung_psa_bestand | Statistik : Kosten psa_kleidung — hors lot | weiterOffen |
-| weiter | d4_verwaltung_psa_bestand | Statistik : le coût psa_kleidung entre dans la répartition | weiterOffen |
+| weiter | d4_verwaltung_psa_bestand | Statistik: die Kosten psa_kleidung gehen in die Verteilung ein | weiterOffen |
 | weiter | d4_verwaltung_psa_ausgabe | Mitarbeiter › Profil › Meine Unterschriften : psa_ausgabe_unterschreiben — hors lot | weiterOffen |
 | weiter | d4_verwaltung_austritt_dokumente | StammdatenSchirm : Austritt (mitarbeiterEntfernt) — hors lot | weiterOffen |
 | weiter | d4_verwaltung_sicherheitsrisiko | GfCockpit › SicherheitsAlarm (chefin) — hors lot (src/modules/koordination/components/GfCockpit.jsx:507) | weiterOffen |
 | weiter | d4_verwaltung_kunden_stamm | Leistungsnachweis : composition selon le LNW-Typ — hors lot | weiterOffen |
-| weiter | d4_verwaltung_neueinstellung | Lohn — à disséquer après décision de la Chefin : la fiche nourrit la paie (Stammdaten) | weiterOffen |
-| weiter | d4_verwaltung_austritt | Lohn — à disséquer après décision de la Chefin : Austritt → papiers et dernier salaire | weiterOffen |
+| weiter | d4_verwaltung_neueinstellung | Lohn — zu zerlegen nach Entscheidung der Chefin: die Akte speist den Lohn (Stammdaten) | weiterOffen |
+| weiter | d4_verwaltung_austritt | Lohn — zu zerlegen nach Entscheidung der Chefin: Austritt → Papiere und letzter Lohn | weiterOffen |
 | weiter | d4_verwaltung_austritt | branches Fuhrpark, Fahrgemeinschaft, Unterkunft, Material (hors lot) | weiterOffen |
-| weiter | d4_statistik_kosten_zuordnung | Rentabilität je Baustelle relit les décisions (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1366) — écran Rentabilität/Wirtschaft (lot statistikA) | weiterOffen |
+| weiter | d4_statistik_kosten_zuordnung | Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1366) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA) | weiterOffen |
 | weiter | d4_statistik_kosten_zuordnung | Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22) | weiterOffen |
 | weiter | d4_statistik_eigene_kosten | Sous dualSchreiben, kosten_positionen → trg_40_vorschlag crée la ligne Vorschlag serveur (supabase/migrations/20260718700000_p7_statistik_rentabilitaet.sql:136) | weiterOffen |
-| weiter | d4_statistik_eigene_kosten | La position entre dans la file D4.statistik.kostenZuordnung (même profil) | weiterOffen |
+| weiter | d4_statistik_eigene_kosten | Die Position kommt in die Liste D4.statistik.kostenZuordnung (gleiches Profil) | weiterOffen |
 | weiter | d4_statistik_leistungszeitraum | ln : Rechnungsausgang (rechnreg) — le registre d'où vient le Vorschlag | weiterOffen |
-| weiter | d4_statistik_leistungszeitraum | buildGeld répartit l'Erlös de la facture sur les Einsätze de [von, bis] (F.regZeit, lib/geld.js) → Rentabilität et Cockpit | weiterOffen |
+| weiter | d4_statistik_leistungszeitraum | buildGeld verteilt den Erlös der Rechnung auf die Einsätze von [von, bis] (F.regZeit, lib/geld.js) → Rentabilität und Cockpit | weiterOffen |
 | weiter | d4_statistik_datev_einstellungen | Export DATEV Buchungsstapel (téléchargement, hors app) | weiterOffen |
 | weiter | d4_statistik_datev_einstellungen | Export Buchungsstapel EXTF (buchungsstapelExtf, lib/export/datevBuchungsstapel.js, importé StatistikBereich.jsx:80) | weiterOffen |
-| weiter | d4_statistik_befund | koordination : la tâche (todoSpeichern, src/modules/statistik/befunde.js:301) est traitée par le profil porteur dans « Meine Aufgaben » | weiterOffen |
-| weiter | d4_statistik_entscheidung_umsetzen | Rentabilität / Cockpit relus à l'ouverture (aucun signal) | weiterOffen |
+| weiter | d4_statistik_befund | koordination: die Aufgabe (todoSpeichern, src/modules/statistik/befunde.js:301) bearbeitet das tragende Profil in « Meine Aufgaben » | weiterOffen |
+| weiter | d4_statistik_entscheidung_umsetzen | Rentabilität / Cockpit beim Öffnen neu gelesen (kein Signal) | weiterOffen |
 | weiter | d4_notifications_schicht_avis_entscheiden | bestaetigung (Schicht bestätigt / abgesagt, src/modules/bestaetigung/repository.js:407) | weiterOffen |
 | weiter | d4_notifications_glocke_dispo_bearbeiten__2 | smart : relaisBeantworten ferme la ligne de la Lage (src/modules/notifications/components/NotificationBell.jsx:226) | weiterOffen |
 | weiter | d4_notifications_meldung_an_dispo | plan : Ersatz einplanen (abwesenheit_ersatz) | weiterOffen |
@@ -1993,7 +1993,7 @@ Le scan voit 456 gestes. **374** sont repris par une dissection (une ligne de le
 | weiter | d4_chat_faeden_verschieben | plan (Wochenplan) : le Kasten dupliqué, hors lot | weiterOffen |
 | weiter | d4_chat_fakt_faden | koordination : le profil d'en face décide le fait (Entscheidungsfeld) | weiterOffen |
 | weiter | d4_zeitbefund_praesenz_qualifizieren | clôture du mois : wasFehlt réclame présence et motif (src/modules/zeitbefund/logic.js:347), Monat abschließen par l'hôte | weiterOffen |
-| weiter | d4_zeitbefund_ist_erfassung | Lohn : cloche ist_nach_abrechnung à dispo:lohn quand la case est déjà décomptée (src/modules/zeitbefund/repository.js:549) | weiterOffen |
+| weiter | d4_zeitbefund_ist_erfassung | Lohn: Glocke ist_nach_abrechnung an dispo:lohn, wenn das Feld schon abgerechnet ist (src/modules/zeitbefund/repository.js:549) | weiterOffen |
 | weiter | d4_zeitbefund_durchfuehrung_befund | durchfuehrungRepository.setzen : cloche kritisch au MA, fiabilité, Fahrgemeinschaft, Krankmeldung (src/modules/durchfuehrung/repository.js, hors lot) | weiterOffen |
 | weiter | d4_zeitbefund_durchfuehrung_befund | paie : « Lohn erst nach Durchführung » (wirkungFuer leser.js:208) | weiterOffen |
 | weiter | d4_zeitbefund_abwesenheit_zeitraum | abwesenheitWirkung (src/modules/abwesenheit/wirkung.js) : compte d'Urlaub, Einsatzleitung, message au MA | weiterOffen |
@@ -2008,10 +2008,10 @@ Le scan voit 456 gestes. **374** sont repris par une dissection (une ligne de le
 | weiter | d4_zeitbefund_namen_umhaengen | en équipe : mitarbeiter_umbenennen côté serveur (src/lib/bugs947/umbenennenServer.js) | weiterOffen |
 | weiter | d4_datencenter_vorschlag_klaeren | Dossiers et couverture (blicke.js:131, deckungLage.js:157) lisent le Zeiger confirmé | weiterOffen |
 | weiter | d4_datencenter_auffaelligkeit_behandeln | file de décision dokument_auffaelligkeit (src/lib/entscheidungen.js:855) | weiterOffen |
-| weiter | d4_datencenter_pflicht_deckung | Mitarbeiter : dépôt de la nouvelle pièce dans sa Personalakte (onglet profil, module verwaltung/ma) ; puis contrôle par la Verwaltung | weiterOffen |
+| weiter | d4_datencenter_pflicht_deckung | Mitarbeiter: Ablage des neuen Dokuments in seiner Personalakte (Reiter Profil, Modul verwaltung/ma); dann Prüfung durch die Verwaltung | weiterOffen |
 | weiter | d4_datencenter_nachweis_paket | Audit-Mappe / QM (src/modules/audit/mappePaket.js utilise le même moteur) | weiterOffen |
 | weiter | d4_dateien_ln_postfach_ablage | LN-Management (src/modules/ln) : contrôle du LN déposé (geprüft/akzeptiert) | weiterOffen |
-| weiter | d4_dateien_ln_postfach_ablage | Statistik/Finanzen : la Zuordnung compte dans la rentabilité | weiterOffen |
+| weiter | d4_dateien_ln_postfach_ablage | Statistik/Finanzen: die Zuordnung zählt für die Rentabilität | weiterOffen |
 | weiter | d4_dateien_tankbeleg_postfach | Kraftstoff-Leitstand (src/modules/kraftstoff) : Beleg freigeben / Lexoffice | weiterOffen |
 | weiter | d4_dateien_foto_dossier__3 | Datencenter (src/modules/datencenter) : la photo apparaît comme pièce à suivre | weiterOffen |
 | weiter | d4_dateien_foto_dossier__3 | Akte/Checkliste Phase C (BaustellenPostfach.jsx:1334) | weiterOffen |
@@ -2019,7 +2019,7 @@ Le scan voit 456 gestes. **374** sont repris par une dissection (une ligne de le
 | weiter | d4_dateien_dokument_archiv | planFolger (src/lib/dokument/planFolger.js) reprend la chaîne au changement de plan | weiterOffen |
 | weiter | d4_dateien_ln_digital_manager | LN-Postfach (src/modules/ln) | weiterOffen |
 | weiter | d4_dateien_dokument_sakra | LN-Management « Zurückgemeldete Leistungsnachweise » (src/modules/ln) | weiterOffen |
-| weiter | d4_papierkorb_zurueckholen | l'objet revient dans son écran (invalidation PAPIERKORB_ZIEL_QK) | weiterOffen |
+| weiter | d4_papierkorb_zurueckholen | das Objekt kehrt in seinen Bildschirm zurück (Invalidierung PAPIERKORB_ZIEL_QK) | weiterOffen |
 | weiter | d4_papierkorb_endgueltig | purge quotidienne papierkorb-frist (supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:160) | weiterOffen |
 | weiter | d4_rueckgaengig_schicht_avis | Mitarbeiter : confirme de nouveau la Schicht (bestaetigung) | weiterOffen |
 | weiter | d4_anforderungen_fuer_dich_beantworten | onglet plan / tank / profil de la MA-App (onZiel, src/modules/anforderungen/components/MaFuerDich.jsx:95) | weiterOffen |
@@ -2042,28 +2042,28 @@ Le scan voit 456 gestes. **374** sont repris par une dissection (une ligne de le
 | weiter | d4_audit_audit_mappe_vorbereiten | datencenter : Nachweis-Paket (AuditMappe.jsx:522, mappePaket.js:93) | weiterOffen |
 | weiter | d4_assistent_auftrag_mit_ja | Wochenplan : cellule écrite par planSchreiben (src/lib/assistent/planTuer.js) → Abläufe du plan (D1) | weiterOffen |
 | weiter | d4_assistent_auftrag_mit_ja | Notifications : la cloche envoyée par la porte sende (module notifications) | weiterOffen |
-| weiter | d4_assistent_szenario | Regler (zwillingRegler/etape7) : appliquer l'Entwurf avec son propre Ja | weiterOffen |
-| weiter | d4_assistent_relais | Profil porteur : réponse par smart_relais_beantworten (src/modules/smart/relaisRepository.js:46), revenue dans le fil du demandeur | weiterOffen |
+| weiter | d4_assistent_szenario | Regler (zwillingRegler/etape7): den Entwurf mit eigenem Ja anwenden | weiterOffen |
+| weiter | d4_assistent_relais | Tragendes Profil: Antwort über smart_relais_beantworten (src/modules/smart/relaisRepository.js:46), zurück im Faden des Antragstellers | weiterOffen |
 | weiter | d4_assistent_geste | Cloche du destinataire (module notifications) | weiterOffen |
 | weiter | d4_assistent_auftragsliste | Portes de l'hôte (cloche, plan) comme D4.assistent.auftragMitJa | weiterOffen |
-| weiter | d4_mitteilungen_ma_nachricht_beantworten | Le MA lit la cloche mitteilungNotif dans sa Mappe (hors lot) | weiterOffen |
-| weiter | d4_mitteilungen_an_alle | Chaque MA reçoit la cloche (Mappe, hors lot) | weiterOffen |
-| weiter | d4_rechte_rollen_rechte | Les comptes du rôle voient leur menu changer (rechteAbonnieren) — aucune cloche | weiterOffen |
+| weiter | d4_mitteilungen_ma_nachricht_beantworten | Der MA liest die Glocke mitteilungNotif in seiner Mappe (außerhalb des Pakets) | weiterOffen |
+| weiter | d4_mitteilungen_an_alle | Jeder MA erhält die Glocke (Mappe, außerhalb des Pakets) | weiterOffen |
+| weiter | d4_rechte_rollen_rechte | Die Konten der Rolle sehen ihr Menü sich ändern (rechteAbonnieren) — keine Glocke | weiterOffen |
 | weiter | d4_rechte_je_konto | La personne reçoit recht_geaendert (cloche, module notifications) | weiterOffen |
-| weiter | d4_todo_vorschlag_uebernehmen | Le geste réel qui lève l'anomalie se fait dans le module source (kraftstoff Beleg, verwaltung Dokument, ln, bestaetigung) — hors lot | weiterOffen |
+| weiter | d4_todo_vorschlag_uebernehmen | Die echte Geste, die die Auffälligkeit behebt, geschieht im Quellmodul (kraftstoff Beleg, verwaltung Dokument, ln, bestaetigung) — außerhalb des Pakets | weiterOffen |
 | weiter | d4_todo_zugewiesene_aufgabe_bearbeiten | koordination › Überwachung : todoOrganisationAkzeptieren (src/modules/koordination/repository.js:791) | weiterOffen |
 | weiter | d4_todo_frist_erinnerung | serveur T44 notify_auto_taeglich (même cloche, côté serveur) | weiterOffen |
 | weiter | d4_todo_bericht_an_die_leitung | koordination › BerichtEingang : GF/Teamleiter lisent et marquent gelesen (berichtAlsGelesen, src/modules/koordination/repository.js:1555) | weiterOffen |
-| weiter | d4_verlauf_richtigstellen | La boîte du rôle de la ligne et master reçoivent la cloche verlauf_richtiggestellt (lecture seule, aucune suite écrite) | weiterOffen |
+| weiter | d4_verlauf_richtigstellen | Das Fach der Rolle der Zeile und master erhalten die Glocke verlauf_richtiggestellt (nur lesend, keine geschriebene Folge) | weiterOffen |
 | weiter | d4_stammdaten_neueinstellung | Mitarbeiter : annahme der Einladung, Passwort setzen (Konto, hors lot) | weiterOffen |
 | weiter | d4_stammdaten_neueinstellung | Verwaltung › Personalakte : Nachweise übernehmen (module verwaltung, hors lot) | weiterOffen |
-| weiter | d4_stammdaten_konten_pflegen | Mitarbeiter : nouvelle connexion avec le compte relié (hors lot) | weiterOffen |
+| weiter | d4_stammdaten_konten_pflegen | Mitarbeiter: neue Anmeldung mit dem verknüpften Konto (außerhalb des Pakets) | weiterOffen |
 | weiter | d4_stammdaten_austritt | Lohn › Schlussabrechnung (Lohnmonat) — paie, hors dissection | weiterOffen |
 | weiter | d4_stammdaten_austritt | Einsatzleitung : Schichten neu besetzen (Wochenplan, hors lot) | weiterOffen |
-| weiter | d4_stammdaten_sperrregel | Wochenplan : les MA nouvellement bloqués ne sont plus planifiables (hors lot) | weiterOffen |
+| weiter | d4_stammdaten_sperrregel | Wochenplan: die neu gesperrten MA sind nicht mehr planbar (außerhalb des Pakets) | weiterOffen |
 | weiter | d4_stammdaten_schreibrechte | Profils touchés : cloche recht_geaendert, Mein Konto (hors lot) | weiterOffen |
 | weiter | d4_stammdaten_funktions_katalog | Wochenplan : menu Funktion (hors lot) | weiterOffen |
-| weiter | d4_stammdaten_funktions_katalog | Lohn-Nachweis : une colonne de plus par fonction (paie) | weiterOffen |
+| weiter | d4_stammdaten_funktions_katalog | Lohn-Nachweis: eine Spalte mehr je Funktion (Lohn) | weiterOffen |
 | weiter | d4_stammdaten_vorschau_horizont | Verwaltung › Vorschau des Nachweis-Ablaufs (hors lot) | weiterOffen |
 | weiter | d4_stammdaten_arbzg_regelung | Wochenplan, Einsatzsteuerung, Assistent : avertissements ArbZG (hors lot) | weiterOffen |
 | weiter | d4_stammdaten_parameter | Profil Mitarbeiter (Josan folgen), Nächste-Schicht-Karte (PSA) — hors lot | weiterOffen |
@@ -2073,7 +2073,7 @@ Le scan voit 456 gestes. **374** sont repris par une dissection (une ligne de le
 | weiter | d4_abschluss_monat_schliessen | Dokumentationen : dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js) | weiterOffen |
 | weiter | d4_abschluss_monat_schliessen | Lohn-Monat : la paie lit le verrou (istGeschlossen) — hors dissection | weiterOffen |
 | weiter | d4_abschluss_monat_oeffnen | Lohn / Durchführung / Zeitbefund : les corrections du mois redeviennent possibles (hors dissection) | weiterOffen |
-| weiter | d4_demo_globale_demo | tous les navigateurs basculent vers demo:* (storage.js setGlobalDemo, temps réel + boot) | weiterOffen |
+| weiter | d4_demo_globale_demo | alle Browser wechseln zu demo:* (storage.js setGlobalDemo, Echtzeit + Start) | weiterOffen |
 | weiter | d4_phasec_akte_und_checkliste | AkteAnsicht (src/modules/projekte/components/AkteAnsicht.jsx) : audit-probe, fin de chantier | weiterOffen |
 | weiter | d4_phasec_kontrolle | Mängel → registre des Nichtkonformitäten (src/lib/audit/nichtkonformitaeten.js) | weiterOffen |
 | weiter | d4_phasec_ln_buero | module ln (facturation) | weiterOffen |

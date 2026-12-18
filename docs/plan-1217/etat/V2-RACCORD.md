@@ -161,10 +161,28 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   t36 E1 3/3, k4-einladung 14/14, sim5 8/8, agenten-r22 11/11, S21 17/17, konten-hotfix 17/17, f5b 15/15, Abläufe 22/22.
   Rejeu app (?dev=dispo) clé AN et AUS. Build factice rc 0, 142 assets, 0 hôte.
 
+- 18.12 ~20:50 : LADEWACHE ⑦ PRÊT reprise/raccord-ladewache-l-1218 @164d54c901 (onClickCapture local au lieu d'un écouteur document) — intégré pose l.
+- R7 (A) PRÊT-en-cours reprise/v2-raccord-r7-1218 @f79e20668d : scripts/recette-r7-1218/rechnen-blockiert-nicht.mjs (+ buehne.html, rechnen-pruefung.mjs,
+  ziel.mjs), banc rechnen-blockiert-nicht-trocken. CONSTAT : le pas 1 (lauf/Lage) bloque l'écran d'un bloc (CPU×1 : 0,33 / 0,88 / 2,8 s ;
+  ×4 : 1,6 / 3,6 / 12 s) → COORD : lot PERF-LAUF après (B).
+- 21:20 : KLASSEN PRÊT reprise/raccord-klassen-l-1218 @4d335bf1ec (.ma-name-feld dans styles.js, 2 lignes remplacées 1:1) ; design.klassen
+  reste rouge pour 8 classes v2e-eg-* (R9.3 Ergebniskontrolle, pas à moi) — dit à COORD.
+- R7 (B)+(C) : scripts/recette-r7-1218/zwei-tabs.mjs + zwei-tabs-pruefung.mjs + banc zwei-tabs-trocken (double PGlite r33, deux onglets,
+  semaine de test 06.01-12.01.31). CONSTAT à sec : même champ → STILLER VERLUST (le texte du second onglet disparaît sans message, aucun
+  envoi) ; simultané → idem ; Kästen différents → vert ; onglet fermé < 400 ms après la frappe → VERLOREN ; fermé pendant l'envoi → vert.
+
+- 21:26 R7 PRÊT f9301fa7a9 (A + B/C). COORD 21:31 : rouges ①②(C) → lot R7-FIX chez ROUGES ; staging lancé par COORD après correctif.
+- PERF-LAUF (branche reprise/v2-raccord-perf-lauf-1218, depuis R7) : paie vérifiée absente des graphes (lauf 54, rechnen 61, Worker) ;
+  gesamtPruefen (pas 1 + Vergleich P1) dans laufWorker.js via laufHintergrund.js, clé perf:lauf_worker_1218 AUS ; echt.js lauf en trois
+  temps (AUS = octet) ; Fortschritt/QuellenBand ne calculent plus au rendu sous AN. CPU×1 AUS→AN : plus longue tâche 342/893/3109 →
+  0/0/157 ms ; Lage 395/868/2668 ms (gross > 2 s = temps du moteur) ; texte final identique. Banc perf-lauf-worker 12/12 ×2 TZ, voisins verts,
+  build 143 assets 0 hôte.
+
 ## PRÉSENT
-- Panel MA livré (PRÊT envoyé) ; en attente de la coordination. SYNC toutes les 15 min.
+- PERF-LAUF : mesure CPU×4 puis PRÊT.
 
 ## FUTUR
+- Si COORD le veut : accélérer le moteur (personal/motor konflikt/score/passt, ziel/loeser) pour la Lage gross < 2 s.
 - Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).
 - Si la coordination le veut : rendre Qualifikationen/Abwesenheiten lisibles sans la paie (juges purs ou lecture serveur), et passer
   Fuhrpark/Unterkunft/Material au relais (hôte hors v2 → ligne complétée), pour que « bereit » devienne possible.

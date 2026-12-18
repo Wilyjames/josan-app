@@ -1,3 +1,76 @@
+# LOT P-B finitions crise (18.12.2026, ~22:40 UTC)
+
+Branche : reprise/p-lots-09-1218 = 6a43136fc0 (pose l finale) + merge de reprise/p-audit-09-10-1218 (c876b4e0f6 ; conflits NACH,
+ETAT-CIBLE, design.klassen, fichenIndex résolus) + P-B.
+
+## PASSÉ
+- Clé AUS concept:v2_krise_finition_1218 (fiche docs/schalter/concept-v2-krise-finition-1218.md). Code : zwilling/kriseFinition.js et .jsx ;
+  lignes complétées (sans ligne ajoutée) dans V2Krise.jsx, krise/Krise1640.jsx, KriseChronik.jsx, KriseBelastung.jsx.
+- Une seule vérité : profil Geld → exemple marqué « Beispielpreis (Testdaten) » (320/465/545 €) ; hors Geld (fix:v2_geld_sicht_1218,
+  GELD_PROFILE) → aucun € dans Krise, 16:40 (vue sans montant), chronologie, Belastung, Drei Pläne, Ziel suchen, Strategie.
+- Finitions : « A oder B » (9.2) ; dieselbe Lösung + « vorher +225 € » (9.4) ; repli + prix dès 16:25 (9.5) ; titres en mots (9.6).
+- Garde zeit (pose l) : mes hôtes D-2 ReglerSeite et TagesberichteTeam → V2Zwilling.jsx inscrits (ligne complétée).
+- Bancs UTC + Berlin : finition 15/15, finition Chromium 4/4, audit 14/14 + 4/4, d2 21, suite 14, echt 16, Chromium ×3, buero 5,
+  krise-voll 24 + 6, ecrans-172 4, krise-selbst 22, zeit 33, ecrans-echt 21 + 4, lot7 4, r34 19, geld-sicht 4, sicht 17,
+  keine-paie 200, design.klassen 7/7, vertretung 24, t12 6. Build factice 143, 0 hôte.
+
+## PRÉSENT
+- PRÊT P-B rendu ; état des lieux P-A (rejeu des niveaux du pupitre).
+
+---
+
+# LOT E1-393 → AUDIT §09/§10 (18.12.2026, ~21:30 UTC)
+
+Branche : reprise/p-audit-09-10-1218, depuis reprise/p-buero-strategie-1218 (b88110eda9).
+
+## PASSÉ
+- E1-393 « modification préparée avec rejeu » : déjà couvert par le rejeu V1 en prod (rejeu_reglage_1203 / rejeu_global_1204 AN,
+  NetzRegelTest) → dit à COORD en 3 lignes ; seul écart : pas de rejeu des niveaux V2 du pupitre (lot P-A proposé).
+- Audit docs/plan-1217/audit/AUDIT-09-10.md (modèle TERRAIN) : §9.1–9.6, §10.1, 10.3, 10.6, 10.7 ; chiffres du §9 vérifiés en
+  exécutant les moteurs. Lots proposés P-A à P-F.
+- Corrigé sous concept:v2_audit_zwilling_1218 (AUS) : 9.3 « Drei Pläne nebeneinander » + lecture de direction ; Büro « Gelesen um »
+  + « Erneut lesen » ; doc 10.6. Fiche docs/schalter/concept-v2-audit-zwilling-1218.md, fichenIndex régénéré. Aucune migration.
+
+- Bancs UTC + Berlin : audit 14/14, audit Chromium 4/4, d2 21/21, suite 14/14, echt 16/16, trois Chromium 4/4, buero pglite 5/5,
+  keine-paie 199/199 ; design.klassen : le seul rouge connu (v2e-eg-*, ma-name-feld, donné à V2/RACCORD). Build factice 143, 0 hôte.
+
+## PRÉSENT
+- PRÊT rendu à COORD.
+
+## FUTUR
+- Lots P-A à P-F selon le choix de COORD.
+
+---
+
+# LOT D-2 (18.12.2026, ~18:45 UTC) — Digitaler Zwilling 4 modes, Szenarien, Steuerung
+
+Branche : reprise/p-lotd-1218, depuis origin/reprise/pose-1217-k (ff5f0ed15b). Dernier push : edb31fab22.
+
+## PASSÉ
+- Découpe envoyée à COORD (D2-1 Steuerung 4 choix + gleiches Ziel ; D2-2 Szenarien entrée unique ; D2-3 4 modes ; D2-4 lecture pure du Stopp).
+- Codé : src/modules/v2/ansicht/zwilling/ (schalter, modell PUR, stil, V2Zwilling.jsx) ; 3 clés AUS concept:v2_ecran_steuerung/szenarien/modi_1218 ;
+  hôtes = lignes existantes (ReglerSeite 524, TagesberichteTeam 573, aucune ligne ajoutée) ; pupitre/lesenPur.js (lecture pure du Stopp pour TERRAIN) ;
+  3 fiches docs/schalter + fichenIndex régénéré. Aucune migration. Données : moteurs V2 sur le monde d'exercice kriseWelt (« erfunden »), sans source « nicht gemessen ».
+- Bancs : zwilling-d2-1218 21/21 UTC+Berlin ; lesen-pur-1218 4/4 UTC+Berlin ; Chromium 390/1280 clair/sombre 4/4 (0 requête, 0 erreur, pas de défilement en largeur, focus visible).
+- Build factice : 142 assets (≤ 400, base sw-assets), 0 hôte.
+- Rouge ANTÉRIEUR vu : chiffres-einsatz-1215 « fichiers épinglés » (11 fichiers Lohn de la pose k dans le diff : vernetzung_lohn, juges V2) — pas à moi, non touché.
+
+## PASSÉ (suite, 18.12 ~20:20 UTC)
+- Fusion pose k (84201a787f, en prod) dans reprise/p-lotd-1218 : sans conflit. Ergebniskontrolle → bouton vers l'écran V2 « v2.ergebnis »
+  (V2ErgebnisTor, branche reprise/v2-modell-1218), DÉSACTIVÉ « noch nicht verfügbar » tant qu'il n'est pas dans la base.
+- Série voisine 259 fichiers sur l'arbre final 2eea965e07 : UTC 259/259, Berlin 259/259 (chiffres-einsatz corrigé par k) ; Chromium 4/4 UTC+Berlin ; build 142, 0 hôte.
+- À côté (ordre COORD) : reprise/p1-pupitre-1217 @ 53179076ba — fusion pose k (NACH, SANS_AUCH, ETAT-CIBLE réconciliés) + commentaire 450000 corrigé
+  (_basis = corps en place, en prod 202300 ; SQL inchangé) ; banc ⑥ 202300 → 450000 → inverse = corps de 202300. 6/6 UTC+Berlin ; t12, g6, vertretung, pupitre verts.
+
+## PRÉSENT
+- LOT D-2 PRÊT, rendu à COORD.
+
+## FUTUR
+- Quand reprise/v2-modell-1218 sera dans ma base : rendre <V2ErgebnisTor onGehZu> et activer le bouton (ancre ERGEBNIS_ANKER).
+- Büro / Ziel suchen / Strategie : brancher leurs entrées (aujourd'hui « noch nicht angeschlossen »).
+
+---
+
 # État P (fenêtre P, pupitre Planspiel 1217) — 17.12.2026, 14:55 UTC
 
 Branche : reprise/p1-pupitre-1217, depuis reprise/pose-1217-i (f0f94a710b). Sha : voir `git log -1` de la branche (commit WIP P1 qui suit ce fichier).

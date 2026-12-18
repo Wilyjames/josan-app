@@ -4,7 +4,7 @@
 //  publication d'un navigateur ; « nicht mehr gemeldet » compté À PART de « geschlossen », jamais comme résolu (13.3, R23).
 //  Une lecture absente → « nicht gelesen », jamais 0 ni « läuft ». PUR.
 // ============================================================
-import { SERVER_JOBS, BROWSER, bereichVonJob } from "./register.js";
+import { SERVER_JOBS, BROWSER, DURCH, bereichVonJob } from "./register.js";
 
 const TAG = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 /** « Mo 14.12., 18:00 » en heure de Berlin ; illisible → null. */
@@ -25,9 +25,11 @@ export function ueberwachungBild(stand) {
   const jobsGelesen = !!(stand && Array.isArray(stand.jobs));
   const jobDaten = new Map(jobsGelesen ? stand.jobs.map((j) => [j.name, j]) : []);
   const server = SERVER_JOBS.map((name) => {
-    const j = jobDaten.get(name);
-    return { name, bereich: bereichVonJob(name), laeuft: "am Server",
-      zustand: !jobsGelesen ? "nicht gelesen" : !j ? "nicht eingeplant" : j.aktiv === false ? "ausgeschaltet" : "eingeplant",
+    const eigen = jobDaten.get(name);
+    const durch = !eigen && DURCH[name] ? DURCH[name].job : null;   // enquête cron 18.12 : sans job propre, mené par un autre job
+    const j = eigen || (durch ? jobDaten.get(durch) : undefined);
+    return { name, bereich: bereichVonJob(name), laeuft: "am Server", durch: durch && j ? durch : null,
+      zustand: !jobsGelesen ? "nicht gelesen" : !j ? "nicht eingeplant" : j.aktiv === false ? (durch ? `durch ${durch} · ausgeschaltet` : "ausgeschaltet") : durch ? `durch ${durch}` : "eingeplant",
       zeitplan: j ? j.zeitplan : null, zuletzt: j ? zeitText(j.zuletzt) : null, status: j && j.status ? STATUS[j.status] || j.status : null };
   });
   const quellen = gelesen ? stand.quellen : [];

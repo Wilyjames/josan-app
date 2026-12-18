@@ -167,7 +167,7 @@
     [
      1,
      119,
-     "Sous rechnung.register_v5 : tableau des Schichten avec plusieurs numéros de facture (puces retirables si darf → onEntfernen), champ NummerFeld (saisie + datalist du Rechnungsausgang, fiche rechnungFelder, vorschlaegeFuerSchicht par A-Nr.) → onZuordnen([s.key], nr) ; second tableau « Rechnung für alle Schichten der Baustelle » (onZuordnen de toutes les keys). Aucune écriture propre : les callbacks sont ceux d'ErloesSchirm.setzen."
+     "Unter rechnung.register_v5: Tabelle der Schichten mit mehreren Rechnungsnummern (entfernbare Marken, wenn darf → onEntfernen), Feld NummerFeld (Eingabe + datalist des Rechnungsausgangs, Akte rechnungFelder, vorschlaegeFuerSchicht nach A-Nr.) → onZuordnen([s.key], nr); zweite Tabelle « Rechnung für alle Schichten der Baustelle » (onZuordnen aller keys). Kein eigenes Schreiben: die Callbacks sind die von ErloesSchirm.setzen."
     ]
    ]
   },
@@ -767,7 +767,7 @@
     }
    ],
    "ecran": "eintragKarte src/modules/ln/components/EintragKarte.jsx:278 (LnManagementView.jsx:556)",
-   "bouton": "« Einsatzleitung fragen » puis « Fragen »",
+   "bouton": "« Einsatzleitung fragen » dann « Fragen »",
    "declencheur": "clic",
    "suivants": [
     "durchfuehrung.klaerungAntworten",
@@ -913,7 +913,7 @@
     }
    ],
    "ecran": "ErloesSchirm src/modules/ln/components/ErloesSchirm.jsx:94 (LnManagementView.jsx:811 seg rechnung ; StatistikBereich.jsx:2156)",
-   "bouton": "sélecteur « Rechnung (Schicht) » ou « Zuordnen » (ErloesMehrfach.jsx:52)",
+   "bouton": "Auswahl « Rechnung (Schicht) » oder « Zuordnen » (ErloesMehrfach.jsx:52)",
    "declencheur": "clic",
    "suivants": [],
    "profil": "lnb",
@@ -1107,7 +1107,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/postfachRepository.js:224",
-     "quoi": "« Woche dokumentarisch abgeschlossen » à chaque profil qui voit ln",
+     "quoi": "« Woche dokumentarisch abgeschlossen » an jedes Profil, das ln sieht",
      "devrait": false
     }
    ],
@@ -1189,7 +1189,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/postfachRepository.js:273",
-     "quoi": "réouverture annoncée aux profils ln",
+     "quoi": "Wiedereröffnung an die Profile ln gemeldet",
      "devrait": false
     }
    ],
@@ -1347,7 +1347,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/postfachRepository.js:368",
-     "quoi": "retrait annoncé aux profils ln",
+     "quoi": "Rücknahme an die Profile ln gemeldet",
      "devrait": false
     }
    ],
@@ -1422,7 +1422,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/components/LnPostfach.jsx:1106",
-     "quoi": "aucune cloche : l'exception n'est vue que par lnb",
+     "quoi": "keine Glocke: die Ausnahme sieht nur lnb",
      "devrait": true
     }
    ],
@@ -1634,7 +1634,7 @@
     {
      "type": "toast",
      "ou": "src/modules/ln/components/LnwTab.jsx:296",
-     "quoi": "plusieurs Akten touchées : « ein Mensch entscheidet » — personne n'est prévenu",
+     "quoi": "mehrere Akten betroffen: « ein Mensch entscheidet » — niemand wird benachrichtigt",
      "devrait": true
     }
    ],
@@ -1699,7 +1699,7 @@
     }
    ],
    "ecran": "NachtraegeAbrechenbar src/modules/ln/components/NachtraegeAbrechenbar.jsx:53 (LnManagementView.jsx:808, onglet rechnung)",
-   "bouton": "« € abrechnen … » puis « abgerechnet »",
+   "bouton": "« € abrechnen … » dann « abgerechnet »",
    "declencheur": "clic",
    "suivants": [],
    "profil": "lnb",
@@ -1787,7 +1787,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/components/ZahlungseingangFeld.jsx:21",
-     "quoi": "aucune cloche : la Geschäftsführung n'apprend pas l'encaissement",
+     "quoi": "keine Glocke: die Geschäftsführung erfährt den Zahlungseingang nicht",
      "devrait": true
     }
    ],

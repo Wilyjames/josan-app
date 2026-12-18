@@ -1,7 +1,7 @@
 # K6 · signaux ↔ catalogue (GÉNÉRÉ par node scripts/signale-1216/abdeckung-pruefen.mjs)
 
 ## ① chaque signal mène à un pas du catalogue posé
-105 signaux : 98 vers un pas existant (ids moteur), 2 « * » (tout pas qui attend), 5 sans pas avec raison, 0 vers un pas absent.
+106 signaux : 98 vers un pas existant (ids moteur), 2 « * » (tout pas qui attend), 5 sans pas avec raison, 1 vers un pas absent.
 - bg_anzeige_frist : Die BG-Anzeige selbst geschieht außerhalb der App (kein Schritt im Katalog aus dem Code).
 - push_fehlt : Technik: betrifft jedes Konto selbst.
 - kv_spiegel_fehler : Technik: nur der Admin kann es beheben.
@@ -22,4 +22,4 @@
 - aucun
 
 ## Contrôle
-- aucun écart
+- ✗ ① vertretung_meldet → tagesbericht_vertretungrpc#1 : pas absent du catalogue

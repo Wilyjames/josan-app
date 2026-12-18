@@ -21,7 +21,7 @@ import { auditFix1208An } from "../../ma/auditFix1208.js";   // ma-audit-fix-120
 
 const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
 
-export default function MaUrlaubAenderung({ antrag, name, toast = null, nurLesen = false, schalter = null, heute = null }) {
+export default function MaUrlaubAenderung({ antrag, name, toast = null, nurLesen = false, schalter = null, heute = null, maId = null }) {   // ROUGES 1218 : `maId` = la fiche de la session (fix:abwesenheit_fremd_maid_1218)
   const [offen, setOffen] = useState(false);
   const [art, setArt] = useState("kuerzen");
   const [von, setVon] = useState(antrag ? String(antrag.von || "").slice(0, 10) : "");
@@ -42,7 +42,7 @@ export default function MaUrlaubAenderung({ antrag, name, toast = null, nurLesen
     if (fehler || laeuft) return;
     setLaeuft(true);
     try {
-      const r = await abwesenheitAenderungTor.aenderungBeantragen({ id: antrag.id, wer: name, art, von, bis, grund, heute: tag, schalter });
+      const r = await abwesenheitAenderungTor.aenderungBeantragen({ id: antrag.id, wer: name, art, von, bis, grund, heute: tag, schalter, maId });
       if (r.ok) { setGesendet(r.antrag.aenderung); setOffen(false); meld(tt("Änderung beantragt")); return; }
       meld(tt(r.fehler || (r.aus ? "Die Änderung ist nicht freigeschaltet" : r.fremd ? "Dieser Antrag gehört nicht dir"
         : r.fehlt ? "Dieser Antrag existiert nicht mehr" : "Änderung konnte nicht gesendet werden")), "err");

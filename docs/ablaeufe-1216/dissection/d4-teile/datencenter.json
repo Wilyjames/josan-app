@@ -1686,7 +1686,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/datencenter/components/DatencenterNachweisPaket.jsx:57",
-     "quoi": "aucune trace de l'export du paquet lui-même",
+     "quoi": "keine Spur des Exports des Pakets selbst",
      "devrait": true
     }
    ],
@@ -1786,7 +1786,7 @@
      "geste": "datencenter.registerNachfuehren",
      "profil": "kraftstoff",
      "ecran": "aucun écran (src/main.jsx:190)",
-     "frist": "1,5 s de silence après la dernière écriture (warteMs, registerNachfuehrung.js:61)",
+     "frist": "1,5 s Ruhe nach dem letzten Tippen (warteMs, registerNachfuehrung.js:61)",
      "auto": "automatisch",
      "auto_beleg": "src/modules/datencenter/registerNachfuehrung.js:99 (aufSchreiben → plane → registerSaen dry:false, registerNachfuehrung.js:73)",
      "stufen": {
@@ -2348,7 +2348,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "Mitarbeiter : dépôt de la nouvelle pièce dans sa Personalakte (onglet profil, module verwaltung/ma) ; puis contrôle par la Verwaltung"
+    "Mitarbeiter: Ablage des neuen Dokuments in seiner Personalakte (Reiter Profil, Modul verwaltung/ma); dann Prüfung durch die Verwaltung"
    ],
    "schritte": [
     {

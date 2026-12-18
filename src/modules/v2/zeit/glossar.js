@@ -1,7 +1,9 @@
 // ============================================================
 //  V2 · ZEIT · glossar.js (R-A, vague 2) — GLOSSAIRE = NOMS DU KERN (concept 19.2) ET ARBITRAGES TRANCHÉS (19.1).
 //  Chaque terme du glossaire pointe vers le nom de code qui le porte (module + export). Le banc vérifie que chaque nom existe.
-//  Les arbitrages de 19.1 sont des constantes utilisées par le code V2 ; ADAPTATION.md §5 les explique.
+//  Les arbitrages de 19.1 sont des constantes de RÉFÉRENCE ; ADAPTATION.md §5 les explique. AUDIT 19 (18.12) : aucun code ne lit
+//  ARBITRAGE (seuls les bancs) — chaque décision est appliquée par la constante de son moteur (p. ex. kern/vertrag.js `teilbar`,
+//  zeit/zahlen.js `quelleUnabhaengig`) ; `erstesBild` n'est appliqué par aucun écran (lot F10). Voir docs/plan-1217/audit/AUDIT-19.md.
 //  PUR : aucun import.
 // ============================================================
 

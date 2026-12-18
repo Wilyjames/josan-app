@@ -4,7 +4,7 @@
 //   ② chaque Ablauf déclenchable est cité par un signal ou classé avec sa raison ; les trous réels sont nommés ;
 //   ③ le rapport généré est à jour.
 // ============================================================
-import fs from "node:fs";
+import fs from "node:fs"; import { signalePlanNachDeltas } from "../../../../scripts/adapt-jumeau-1216/deltas-1218.mjs";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect } from "vitest";
 import { pruefen } from "../../../../scripts/signale-1216/abdeckung-pruefen.mjs";
@@ -21,7 +21,7 @@ describe("K6 : signaux ↔ catalogue", () => {
     expect(r.offen.length).toBe(Object.keys(KLASSEN.ablaeufe).length);
   });
   it("① le plan du serveur (300000, base neuve) : chaque renvoi est un pas du catalogue (ids moteur, comme 200800)", () => {
-    const sql = fs.readFileSync("supabase/migrations/20261216300000_signale_v2.sql", "utf8");
+    const sql = signalePlanNachDeltas(fs.readFileSync("supabase/migrations/20261216300000_signale_v2.sql", "utf8"));   // ROUGES 1218 : 300000 posée + les deltas (deltas-1218.mjs)
     const s = new Set(zeilen().map((r) => `${r.ablauf_id}#${r.nr}`));
     const refs = [...sql.matchAll(/^\s*\('[a-z0-9_-]+', '[a-z0-9_-]+', array\[[^\]]*\]::text\[\], '[a-z]+', '([^']+)'/gm)].map((m) => m[1]).filter((x) => x !== "*");
     expect(refs.length).toBeGreaterThan(90);

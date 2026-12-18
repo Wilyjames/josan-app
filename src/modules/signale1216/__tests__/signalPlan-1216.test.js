@@ -244,7 +244,7 @@ describe("⑧ le Planspiel lit la source sous la clé, AUS à l'octet", async ()
 describe("⑨ C8 K7 : les trous de K6 sous hotfix:signal_trous_1217 (AUS par défaut)", () => {
   const MIT = { ...AN, [TROUS_SCHALTER]: "an" };
   it("seul assistent_relais porte la clé ; le pas d4 existe ; aucune source d'avant reprise (la cloche reste telle quelle)", () => {
-    expect(SIGNALE.filter((s) => s.schalter).map((s) => [s.typ, s.schalter])).toEqual([["assistent_relais", TROUS_SCHALTER]]);
+    expect(SIGNALE.filter((s) => s.schalter).map((s) => [s.typ, s.schalter])).toEqual([["assistent_relais", TROUS_SCHALTER], ["entscheidung_auftrag", "concept:v2_ausfuehrung_1218"]]);   // + R4 (18.12) : voir ⑩
     const s = signalVon("assistent_relais");
     expect([s.ablauf, s.an, s.kanal, s.vorher]).toEqual(["d4_smart_relais_antwort#1", ["traeger"], "sofort", undefined]);
     expect(schrittVon(s.ablauf).profil).toBe("teamleiter");
@@ -265,5 +265,31 @@ describe("⑨ C8 K7 : les trous de K6 sous hotfix:signal_trous_1217 (AUS par dé
   });
   it("aucune ligne au serveur : le plan 20261216300000 ne nomme pas assistent_relais (master garde ses questions)", () => {
     expect(readFileSync("supabase/migrations/20261216300000_signale_v2.sql", "utf8")).not.toContain("assistent_relais");
+  });
+});
+
+describe("⑩ R4 (18.12) : le signal d'un dossier de décision, sous concept:v2_ausfuehrung_1218 (AUS par défaut)", () => {
+  const K = "concept:v2_ausfuehrung_1218";
+  const MIT = { ...AN, [K]: "an" };
+  it("le pas existe (Einsatzleitung : stopper un pas automatique) ; lien ?v2dossier= ; aucune source d'avant ; 24 Std.", () => {
+    const s = signalVon("entscheidung_auftrag");
+    expect([s.ablauf, s.an, s.kanal, s.vorher, s.frist, s.link]).toEqual(["d1_ma_heute_autopilot_einspruch#1", ["traeger"], "sofort", undefined, { std: 24 }, "?v2dossier=<ent-…>"]);
+    expect(schrittVon(s.ablauf).profil).toBe("einsatzleiter");
+  });
+  it("clé AUS (absente, « aus », « AN ») : chaque lecture rend ce qu'elle rendait sans le signal", () => {
+    for (const v of [undefined, "aus", "AN", "ein"]) {
+      const k = v === undefined ? AN : { ...AN, [K]: v };
+      expect(kanalFuer("entscheidung_auftrag", k)).toBeNull();
+      expect(planspielPlan(k).map((z) => z.typ)).not.toContain("entscheidung_auftrag");
+      for (const p of BUERO) expect(signaleFuerProfil(p, k).map((x) => x.typ)).not.toContain("entscheidung_auftrag");
+    }
+  });
+  it("clé AN : « sofort », au porteur du pas ; sans concept:signale_v2_1216 : rien", () => {
+    expect(kanalFuer("entscheidung_auftrag", MIT)).toBe("sofort");
+    expect(planspielPlan(MIT).find((z) => z.typ === "entscheidung_auftrag")).toMatchObject({ profile: ["traeger"], kanal: "sofort", ablauf: "d1_ma_heute_autopilot_einspruch#1" });
+    expect(kanalFuer("entscheidung_auftrag", { [K]: "an" })).toBeNull();
+  });
+  it("aucune ligne au serveur : le plan 20261216300000 ne nomme pas entscheidung_auftrag", () => {
+    expect(readFileSync("supabase/migrations/20261216300000_signale_v2.sql", "utf8")).not.toContain("entscheidung_auftrag");
   });
 });

@@ -35,7 +35,8 @@ afterAll(async () => { if (W) await W.close(); });
 describe("SIGNALE v2 serveur", () => {
   it("la migration est la sortie du générateur", async () => {
     const { migrationSql, inverseSql } = await import("../../../../scripts/signale-1216/migration-schreiben.mjs");
-    expect(fs.readFileSync("supabase/migrations/20261216300000_signale_v2.sql", "utf8")).toBe(migrationSql());
+    const { signalePlanNachDeltas } = await import("../../../../scripts/adapt-jumeau-1216/deltas-1218.mjs");   // ROUGES 1218 : 300000 posée (jamais réécrite) + les deltas = le générateur
+    expect(signalePlanNachDeltas(fs.readFileSync("supabase/migrations/20261216300000_signale_v2.sql", "utf8"))).toBe(migrationSql());
     expect(fs.readFileSync("supabase/rollback/20261216300000_signale_v2_inverse.sql", "utf8")).toBe(inverseSql());
   });
 
