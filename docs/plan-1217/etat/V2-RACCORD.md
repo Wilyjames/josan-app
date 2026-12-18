@@ -21,7 +21,21 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   concurrence via belegt), ausgangAus (dossier T-A depuis une lecture réelle).
   Tests : anschluss-neuberechnen-1217 18/18 UTC, 18/18 Berlin ; anschluss-lesen-1217 19/19 UTC/Berlin ; keine-paie 125/125 UTC/Berlin.
 
+- LOT 3 (§4.4) PRÊT @ 93d2127881 : scripts/v2-registre/registre.mjs → docs/v2-1216/REGISTRE-LIVRAISON.md (GÉNÉRÉ ; `--check`).
+  22 fonctions (lots v2 + 6 écrans + registre) × colonnes 4.4 ; 106 sections ; échelle dokumentiert→beobachtet (beobachtet
+  jamais déduit). read_from : instantané filtré docs/v2-1216/registre/read_from.json (21 clés citées par la V2, prod + staging,
+  lu en LECTURE SEULE le 18.12 15:40 par qfull.mjs ; régénérer : `registre.mjs --schnappschuss prod.raw staging.raw <date>`).
+  Options : --prod/--integration (défaut pose-1217-j / pose-1217-k), --c26 <rapport C26>, --tests <r-utc,r-ber>.
+  Constat : 13 lots moteurs « aktiviert » (code en prod, clé an) mais sans écran ; 6 écrans + anschluss « codiert »
+  (pas en prod, clés AUS) ; autonomie, kern, recette « getestet » (sans clé).
+- Contrôle final (tête 93d2127881) : anschluss-lesen 19/19, anschluss-neuberechnen 18/18, registre 6/6, keine-paie 125/125,
+  f2b-leitstand-1213 16/16, vergleich-1217 15/15, ecrans-172-1217 24/24 — UTC ET Berlin, 0 rouge.
+  Générés à jour (fichen-index, manifest, echtzeit, rassembler --check 0), git status vide. Build factice rc 0, 139 assets, 0 hôte.
+  Aucune migration, aucun fichier interdit (App.jsx, AssistentFrage, paie, woche.js, ansicht/** : intouchés).
+
 ## PRÉSENT
+- Les 3 lots sont livrés ; en attente de la coordination.
 
 ## FUTUR
-- LOT 3 (§4.4) : scripts/v2-registre-livraison.mjs → docs/v2-1216/REGISTRE-LIVRAISON.md.
+- Raccorder les écrans (fenêtre V2, une ligne signalée par écran) : `datenWahl({ fiktiv: () => eingabe(sz), echt: () => anschlussLesen(état, opt).eingabe })`,
+  verdicts passés par `mitDatenstand(v, a, domaines)` ; puis registre régénéré à chaque pose (`--integration`/`--prod` à jour).
