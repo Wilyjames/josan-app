@@ -7,21 +7,16 @@
 //     démarrage est fini (première action de la personne, ou nachDerWelle). Sert à
 //     la vue Planspiel « Ausnahmen » en bas de la Lage : son morceau (spaet + geteilt-spaet, ≈ 790 Ko bruts) et
 //     ses lectures ne partent plus au démarrage, mais quand on fait défiler jusqu'à elle.
-//   · gleicheLesung.js : une lecture identique encore en vol est partagée (pas de cache, toute écriture vide la table).
 //   · nachDerWelle : un préchargement attend la fin du démarrage (document chargé, puis SCHLANK_WARTE_MS, puis repos).
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { perfSchalterAn } from "./imLeerlauf.js";
-import { gleicheLesungEinbauen } from "./gleicheLesung.js";
 
 export const START_SCHLANK_SCHALTER = "perf:start_schlank_1218";
 export const SCHLANK_WARTE_MS = 30000;
 
 export function startSchlankAn() { return perfSchalterAn(START_SCHLANK_SCHALTER); }
 
-// (b) UNE lecture en vol, jamais deux (src/lib/gleicheLesung.js) : posée au chargement de ce module (App.jsx le charge au
-// démarrage par kraftstoffVorladen.js) ; la clé est lue à chaque requête — AUS : la fonction d'origine, appelée telle quelle.
-if (import.meta.env?.MODE !== "test") gleicheLesungEinbauen(startSchlankAn);
 
 /** Lance `fn` après le démarrage : `load`, puis `warte` ms, puis un vrai repos (requestIdleCallback sans délai forcé). */
 export function nachDerWelle(fn, warte = SCHLANK_WARTE_MS) {
