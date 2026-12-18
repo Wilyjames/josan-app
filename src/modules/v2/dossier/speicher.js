@@ -90,7 +90,7 @@ export async function dossierSpeichern(d, { gesten = {}, rpc, karte } = {}) {
  * @param deps { handeln: stufeHandeln (Vernetzung, ausfuehren.js), rpc, ctx, karte }
  * @returns { lief, wirkung?, auftrag?, dossier?, grund? }
  */
-export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {}, karte } = {}) {
+export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {}, karte, relesen } = {}) {
   if (!speicherAn(karte)) return { lief: false, grund: "aus" };
   if (!gespeichert || !Array.isArray(gespeichert.optionen)) return { lief: false, grund: "ohne_dossier" };
   const o = gespeichert.optionen.find((x) => x && x.id === optionId);
@@ -99,6 +99,10 @@ export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {
   if (!o.geste) return { lief: false, grund: "ohne_geste" };
   if (typeof handeln !== "function" || typeof rpc !== "function") return { lief: false, grund: "ohne_hand" };
   const schluessel = auftragSchluessel(gespeichert.id, o.id);
+  if (vorpruefungAn(karte)) {   // G7 (clé AN seulement) : relire les sources juste avant ; écart ou source non lue → aucun ordre
+    const v = await vorpruefen(gespeichert, { relesen, rpc, karte });
+    if (!v.lief || !v.gueltig) return { lief: false, grund: "neu_pruefen", vorpruefung: v };
+  }
   let h;
   try { h = await handeln({ geste: o.geste, ablauf: o.ablauf, schritt: o.schritt, ctx, schluessel, ausgeloestVon: "v2_dossier" }); }
   catch { return { lief: false, grund: "vernetzung" }; }
@@ -191,4 +195,40 @@ export async function messungenLesen(ids = [], { rpc, karte } = {}) {
   const je = {};
   for (const x of r) if (x && x.entscheidung_id) (je[x.entscheidung_id] = je[x.entscheidung_id] || []).push(x);
   return { lief: true, je };
+}
+
+// ---------- lot G7 (18.12, AUDIT-16 relu par V2-RACCORD ; concept 14.3/16.4/16.8, v2/ausfuehrung/vorpruefung.js vorAnwendung) ----------
+// Juste avant d'exécuter, l'appelant relit les sources du diagnostic (`relesen(gespeichert)` → { quelle: version }) ; le serveur
+// compare aux versions stockées (diagnose.versionen) et note la relecture. Écart, source non lue ou diagnostic sans version →
+// « neu_pruefen » : nouvel accord, AUCUN ordre de la Vernetzung n'est posé. Le serveur refuse aussi entscheiden sans relecture
+// valide de moins de 15 minutes (migration 20261218540200). Clé AUS : entscheiden fait exactement ce qu'il faisait.
+export const VORPRUEFUNG_SCHALTER = "v2audit:g7_vorpruefung_1218";
+export function vorpruefungAn(karte = schalterAn) {
+  try { return speicherAn(karte) && karte(VORPRUEFUNG_SCHALTER) === true; } catch { return false; }
+}
+
+/** Relit les sources et demande au serveur si le dossier est encore valable. → { lief, gueltig?, geaendert?, nichtGelesen?, grund? } */
+export async function vorpruefen(gespeichert, { relesen, rpc, karte } = {}) {
+  if (!vorpruefungAn(karte)) return { lief: false, grund: "aus" };
+  if (!gespeichert || !txt(gespeichert.id)) return { lief: false, grund: "ohne_dossier" };
+  if (typeof relesen !== "function" || typeof rpc !== "function") return { lief: false, grund: "ohne_lesung" };
+  let gelesen;
+  try { gelesen = await relesen(gespeichert); } catch { return { lief: false, grund: "nicht_gelesen" }; }
+  if (!gelesen || typeof gelesen !== "object" || Array.isArray(gelesen)) return { lief: false, grund: "nicht_gelesen" };
+  const flach = Object.fromEntries(Object.entries(gelesen).map(([k, v]) => [k, v == null ? null : String(v)]));
+  if (verboteneSchluessel(flach)) return { lief: false, grund: "ungueltig", fehler: "Lohn, Abwesenheitsgrund oder Wohnort ist tabu" };
+  const r = await rpc("zwilling_entscheidung_vorpruefen", { p_id: gespeichert.id, p_relesen: flach });
+  if (serverFehler(r)) return { lief: false, grund: "server", code: r ? r.code || "" : "" };
+  return { lief: true, gueltig: r.gueltig === true, geaendert: Array.isArray(r.geaendert) ? r.geaendert : [],
+    nichtGelesen: Array.isArray(r.nicht_gelesen) ? r.nicht_gelesen : [], ohneQuellen: r.ohne_quellen === true };
+}
+
+/** Phrase allemande pour un refus « neu_pruefen » (aucun montant, aucun nom). */
+export function neuPruefenText(v) {
+  if (!v || !v.lief) return "Quellen nicht gelesen: erst neu lesen, dann neu freigeben.";
+  if (v.ohneQuellen) return "Die Diagnose nennt keine Quelle: neue Freigabe nötig.";
+  const teile = [];
+  if (v.geaendert.length) teile.push(`geändert: ${v.geaendert.map((g) => g.quelle).join(", ")}`);
+  if (v.nichtGelesen.length) teile.push(`nicht gelesen: ${v.nichtGelesen.join(", ")}`);
+  return teile.length ? `Seit der Diagnose ${teile.join("; ")}. Neue Freigabe nötig.` : "Quellen unverändert.";
 }

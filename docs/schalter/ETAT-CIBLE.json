@@ -4095,6 +4095,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "v2audit:g7_vorpruefung_1218",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/v2audit-g7-vorpruefung-1218.md",
+   "migration": "20261218540200_v2_dossier_vorpruefung.sql",
+   "bemerkung": "18.12 (fenêtre DOSSIER, lot G7, AUDIT-16 relu par V2-RACCORD) : garde lue par 20261218540200_v2_dossier_vorpruefung.sql (public.v2_dossier_vorpruefung_an, avec v2_dossier_an) : relecture des sources juste avant l'exécution d'une décision ; écart ou source non lue = nouvel accord, aucun ordre. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
    "cle": "concept:v2_ereignisse_r10_1218",
    "prod": null,
    "staging": null,
