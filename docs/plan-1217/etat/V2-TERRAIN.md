@@ -56,5 +56,5 @@ Mission : étude V2-1 §16 Lot B. Découpage : **3a = la Lage V2 complète** (fa
 - **3b-2 (18.12)** : libellés montés en complétant des lignes existantes (0 ligne ajoutée, AUS = l'élément lui-même) :
   Wochenplan → planHost.jsx + libellen/PlanAbdeckung.jsx (prévision calculée UNE fois, passée par la prop `abdeckung` existante ; AppZwilling.jsx à l'octet ; geste = la semaine du plan) ·
   Machbarkeit → WochePruefen.jsx (résultat déjà calculé ; « gemeinsam » si `fehlen` présent) · Digitaler Zwilling → TeamCockpit.jsx (R53, geste = tuile « offene Tage ») ·
-  Kraftstoff → KraftstoffLeitstand.jsx (R54, 192 lignes gardées, geste = « Belege & Konten »). Selbst → V2-SELBST, MZ → V2-MZ (pas moi).
-  libellen-1218 15/15 UTC ET Berlin ; woche-pruefen, paar, design-cockpit-jahr, f5b, ecrans-echt, ecrans-172, keine-paie 159, terrain, lage-voll, audit-schirm 620 : verts. Build 142 assets, 0 hôte.
+  Kraftstoff → zwillingRegler/verhalten/KraftstoffZwilling.jsx (panneau déjà monté en tête du Leitstand ; R54 ; KraftstoffLeitstand.jsx reste à l'octet : md5 gardé par lexoffice-tab-1212 ; pas de geste ; aucune Anfrage → pas de ligne). Selbst → V2-SELBST, MZ → V2-MZ (pas moi).
+  libellen-1218 16/16 UTC ET Berlin ; lexoffice-tab-1212 14/14 ; 52 tests voisins des hôtes ; woche-pruefen, paar, design-cockpit-jahr, f5b, ecrans-echt, ecrans-172, keine-paie 159, terrain, lage-voll, audit-schirm 620 : verts. Build 142 assets, 0 hôte.
