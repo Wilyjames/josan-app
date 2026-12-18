@@ -1,0 +1,71 @@
+// ============================================================
+//  V2 · KRISE · RESPONSABLE PAR CONFIRMATION dans Chromium (compte 2, lot F37 = audit P lot P-C, concept 9.5 l. 694 / l. 821) —
+//  le vrai V2Krise, clés AN (ecran_krise, krise_voll, bestaetigung_verantwortlich), 390 sombre et 1280 clair, avec les vrais gestes :
+//  ① « Verantwortlich festlegen » sur le Mietwagen → « Einsatzleitung » « festgelegt » (sur la copie) ;
+//  ② 16:25 : « Gescheitert: Bett … » et « übernimmt Unterkunft (vorgeschlagen) » ; ③ 0 requête, 0 erreur, pas de défilement en largeur,
+//  pas de <select>. DONNÉES INVENTÉES (ch. 09).
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { css } from "../../../../../styles.js";
+import { chromiumOeffnen, buendeln } from "../../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+
+const SCHRIFT = "html,body{margin:0;font-family:var(--jf);background:var(--grund)}#wurzel{padding:1rem;max-width:120rem;margin:0 auto;display:flex;flex-direction:column;gap:1rem}";
+const BUEHNE = `
+import { createElement as h } from "react";
+import { createRoot } from "react-dom/client";
+import { _readFromFuerBank } from "src/data/backendFlag.js";
+import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
+import { V2Krise } from "src/modules/v2/ansicht/V2Krise.jsx";
+const KARTE = { "concept:v2_ecran_krise_1217": "an", "concept:v2_krise_voll_1218": "an", "concept:v2_bestaetigung_verantwortlich_1219": "an" };
+_readFromFuerBank(KARTE); schalterLeserSetzen(() => KARTE);
+window.__zeigen = () => { const w = document.getElementById("wurzel"); if (window.__root) window.__root.unmount(); window.__root = createRoot(w); window.__root.render(h(V2Krise)); };
+`;
+
+let c, skript;
+beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = await buendeln(BUEHNE); }, 180000);
+afterAll(async () => { if (c && c.browser) await c.browser.close(); });
+
+async function seite({ breite, dunkel }) {
+  const ctx = await c.browser.newContext({ viewport: { width: breite, height: 1000 }, hasTouch: breite < 600, isMobile: breite < 600, deviceScaleFactor: 1 });
+  const anfragen = [];
+  await ctx.route(/^https?:\/\//, (r) => { anfragen.push(r.request().url()); return r.abort(); });
+  const page = await ctx.newPage();
+  const fehler = [];
+  page.on("pageerror", (e) => { const t = String(e && e.message); if (!/^Failed to resolve module specifier /.test(t)) fehler.push(t); });
+  await page.setContent(`<!doctype html><html data-theme="${dunkel ? "dark" : "light"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${SCHRIFT}</style></head><body><div id="wurzel"></div></body></html>`);
+  await page.addScriptTag({ content: skript });
+  page.fehler = fehler; page.anfragen = anfragen;
+  return page;
+}
+const breitOk = () => [document.documentElement.scrollWidth, window.innerWidth];
+const CH = '[data-anker="v2.krise.chronik"]';
+
+describe("V2 · Krise · Verantwortlich festlegen dans Chromium (clés AN)", () => {
+  for (const [breite, dunkel] of [[390, true], [1280, false]]) {
+    const wo = `${breite}-${dunkel ? "dunkel" : "hell"}`;
+    it(`concept 9.5 · geste et « ohne Antwort »-Block · ${wo}`, async () => {
+      expect(c.browser, c.grund).toBeTruthy();
+      const page = await seite({ breite, dunkel });
+      await page.evaluate(() => window.__zeigen());
+      await page.locator(CH).waitFor();
+      // ① le geste, sur le Mietwagen
+      const vl = page.locator(`${CH} [data-bedingung="V-L"]`);
+      expect(await vl.getAttribute("data-stand")).toBe("vorgeschlagen");
+      await vl.locator('[data-geste="v2-krise-verantwortlich"]').click();
+      await vl.locator('[data-stelle="Einsatzleitung"]').click();
+      expect(await vl.getAttribute("data-stand")).toBe("festgelegt");
+      expect(await vl.innerText()).toContain("Einsatzleitung");
+      expect(await page.locator(`${CH} [role="status"]`).first().innerText()).toContain("nichts wird gespeichert");
+      // ② 16:25 : l'échec partiel et qui reprend
+      await page.locator(`${CH} [data-schritt="5"] button`).click();
+      expect(await page.locator(`${CH} [data-liste="gescheitert"]`).innerText()).toContain("Gescheitert");
+      expect(await page.locator(`${CH} [data-reprise-stelle]`).innerText()).toContain("übernimmt Unterkunft (vorgeschlagen)");
+      expect(await page.locator(`${CH} [data-bedingung="Bett-C"]`).getAttribute("data-zustand")).toBe("gescheitert");
+      // ③ propre
+      expect(await page.locator("select").count()).toBe(0);
+      expect(await page.evaluate(breitOk), `${wo} : pas de défilement en largeur`).toSatisfy(([a, b]) => a <= b);
+      expect(page.fehler).toEqual([]); expect(page.anfragen).toEqual([]);
+      await page.context().close();
+    }, 120000);
+  }
+});
