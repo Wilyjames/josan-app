@@ -22,13 +22,19 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   Verwaltung → event_log sicherheitsrisiko_gemeldet + zwilling_fakten fermé ; Ressourcen → event_log autopilot_ressourcen.
   Leistungsnachweise : aucun exécuteur ne lit autopilot:ln_1214 → rien ne part seul, dit à l'écran (pas de trace à écrire).
 
-## PRÉSENT — LOT 2 PRÊT (rapporté à la coordination)
-- Bancs UTC ET Europe/Berlin, un fichier à la fois, --maxWorkers=1, grep -E 'failed|:: *$' vide (0 rouge) :
-  selbst-faelle-1217 28/28 · selbst-faelle-1217-pglite 5/5 (150000 seule) · selbst-faelle-2-1218-pglite 7/7 (delta + inverse) ·
-  selbst-faelle-1217-chromium 4/4 · krise-selbst-1217 22/22 · ecrans-172-1217-chromium 4/4 · design.klassen 7/7 ·
-  vertretung-pglite 24/24 · automatik-alle-1216-pglite 6/6 · autopilot-verw-1214-pglite 5/5 · komm-autopilot-1214-pglite 14/14.
+- LOT 2 PRÊT reprise/v2-selbst2-1218 a5ba9f5114 (delta 160000 + écran).
+- LOT 3 (ordre coordination 18.12) sur reprise/v2-selbst3-1218 depuis origin/reprise/pose-1217-k : 5374fd907b
+  v2/autonomie/zulaessigkeit.js ③ pour ln = concept:vernetzung_1217 + vernetzung:ausfuehrer_1217 + vernetzung:wirkung_ln_1217
+  (concordance sur le texte de lib/vernetzung) ; plus de « Bereichsschalter autopilot:ln_1214 ist aus ». Phrase LN de l'écran
+  corrigée : ses pas passent par la Vernetzung et ne sont PAS comptés sous Abläufe & Netz (le lot 2 le disait à tort).
+
+## PRÉSENT — LOT 3 PRÊT
+- 22 fichiers v2 (autonomie, selbst, et ceux qui importent l'autonomie), UTC ET Berlin : 21 verts ; 1 ROUGE HÉRITÉ
+  v2/zeit/__tests__/zeit.test.js (1/33 « aucun fichier hors v2 n'importe v2 ») : design.klassen-existieren.test.js et
+  lib/assistent/wissen/stellen.js importent v2 DÉJÀ sur pose-1217-k (non touchés ici, hors périmètre).
+  Nouveau : zulaessigkeit-ln-vernetzung-1218 7/7 ; zulaessigkeit 17/17 ; selbst-faelle 28/28 ; selbst-faelle-chromium 4/4.
 - Build factice 139 assets, 0 hôte.
-- À POSER PAR LA COORDINATION : 20261218160000_v2_selbst_faelle_2.sql (après 150000) ; inverse supabase/rollback/20261218160000_v2_selbst_faelle_2_inverse.sql.
 
 ## FUTUR
-- Rien d'autre d'assigné. Restent « nicht gemessen » faute de trace : réponse/preuve Planung, Terrain, Ressourcen ; preuve Verwaltung.
+- Signalé, non fait : v2/ausfuehrung/tore.js lit aussi autopilot:ln_1214 de façon générique (même confusion possible) ;
+  compter les dossiers LN de la Vernetzung dans v2_selbst_faelle (ordres du Zwilling) ; le rouge zeit.test (garde v2).
