@@ -4,7 +4,7 @@ Branche `reprise/b55-bout-en-bout-1218`, partie de `origin/reprise/pose-1217-k` 
 
 ## Le monde de la preuve
 
-- PGlite avec **toutes** les migrations de la pose k, plus `20261217202400_vernetzung_lohn_setzen` (ce lot).
+- PGlite avec **toutes** les migrations de la pose k, plus `20261217202400_vernetzung_paie_setzen` (ce lot).
 - `read_from` : la carte de prod du banc (`carte-prod-entlasten-aus-plus5.json`, 1627 clés), plus les clés `_1217` AN en prod (REPRISE §00.6), plus celles de la pose k :
   - `concept:vernetzung_1217`, `zwilling:regler_1213`, `zwilling:einheitlich_ensemble_1217` ;
   - `vernetzung:{admin_tuer, ausfuehrer, auto_max, autonomie_beleg, entwurf_objekt, ereignis, frist_einheit, ich, kette, leser, schutz_regler}_1217` ;
@@ -16,7 +16,7 @@ Branche `reprise/b55-bout-en-bout-1218`, partie de `origin/reprise/pose-1217-k` 
 - Le niveau est réglé **par la porte du pupitre** (`zwilling_ablauf_stufe_setzen`, P2). Le lecteur du client est ensuite rechargé (`zwilling_ablauf_stufen_lesen`).
 - Bancs :
   - `src/__tests__/b55-bout-en-bout/bout-en-bout-pglite.test.js` (55 tests) ;
-  - `src/lib/vernetzung/__tests__/stufe-lohn-setzen-pglite.test.js` (3 tests).
+  - `src/lib/vernetzung/__tests__/stufe-paie-setzen-pglite.test.js` (3 tests).
 
 ## Chaîne prouvée, pour chaque domaine
 
@@ -53,10 +53,10 @@ Précisions sur le tableau :
    - `ablaufEndeMelden` y met le brouillon et le résultat de l'ordre fini.
    - Clés AUS : rien ne change (le code n'est atteint que sous `vernetzung:ereignis_1217`).
 2. **La paie n'était pas réglable au pupitre**. `zwilling_ablauf_stufe_setzen` refusait tout Ablauf de paie (0A000), même avec la clé lohn AN.
-   - Correction : migration delta `20261217202400_vernetzung_lohn_setzen`, avec son inverse, ajoutée à la liste NACH.
+   - Correction : migration delta `20261217202400_vernetzung_paie_setzen`, avec son inverse, ajoutée à la liste NACH.
    - Clé `vernetzung:wirkung_lohn_1217` AUS : refus comme avant, corps identique pour le reste.
    - Clé AN : la paie se règle de 0 à 3 ; un 4 demandé est **enregistré 3** (`gedeckelt:true, gewuenscht:4`).
-   - Banc : `stufe-lohn-setzen-pglite` (avant/après, inverse à l'octet via `pg_get_functiondef`).
+   - Banc : `stufe-paie-setzen-pglite` (avant/après, inverse à l'octet via `pg_get_functiondef`).
 
 ## Vérification demandée : `autopilot:ln_1214` (constat V2-SELBST)
 
@@ -86,7 +86,7 @@ Précisions sur le tableau :
 Résultats, en UTC et en Europe/Berlin :
 
 - **73 fichiers, 616 tests verts** dans chaque fuseau.
-- Les fichiers : `b55-bout-en-bout` 55/55, `stufe-lohn-setzen-pglite` 3/3, tout `src/lib/vernetzung/__tests__`, `vertretung-pglite` 24/24, `kette-v4` 5/5, `schutz-v3` 5/5, `glocke-push-noetig` 11/11, `garde-paie` 4/4, `t34-keine-lohndaten` 3/3, `sim5-x04` ×9, `auto-max-pglite` 6/6, T12 6/6, wache1 9/9, wache2 8/8, `autopilot-1214` ×8.
+- Les fichiers : `b55-bout-en-bout` 55/55, `stufe-paie-setzen-pglite` 3/3, tout `src/lib/vernetzung/__tests__`, `vertretung-pglite` 24/24, `kette-v4` 5/5, `schutz-v3` 5/5, `glocke-push-noetig` 11/11, `garde-paie` 4/4, `t34-keine-lohndaten` 3/3, `sim5-x04` ×9, `auto-max-pglite` 6/6, T12 6/6, wache1 9/9, wache2 8/8, `autopilot-1214` ×8.
 - Fichiers générés, `--check` : tous « à jour » (wirkung, ereignisse, ketten, domaenen, luecken, schutz-regler, auto-max, rassembler). Index des fiches, manifeste et echtzeit régénérés : aucun écart.
 - Build factice : 139 assets (limite 400), aucune occurrence des hôtes réels.
 - Paie : 896 fichiers (lohn*, lohnsaetze*, src/lib/lohn*, src/modules/lohn/**, woche.js, vertretungQuelle.js, lohnPruefung.js, AbwesenheitenView.jsx) identiques à l'octet à pose-1217-k.

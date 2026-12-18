@@ -12,7 +12,7 @@
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { DEMO } from "../../lib/storage.js";
 import { tagesberichtNetzAn } from "./schalter.js";
-import { fehlerAus } from "./repository.js";
+import { fehlerAus } from "./repository.js"; import { vorabRpc, REGEL } from "../../lib/refusVorab1218.js";
 
 export const ESKALATION_SCHALTER = "zwilling:eskalation_1204";
 /** Vrai seulement si `tagesbericht:netz` ET `zwilling:eskalation_1204` disent « an » ; toute erreur = AUS. */
@@ -45,7 +45,7 @@ async function aufruf(generisch, rufen) {
 
 export const ketteRepository = Object.freeze({
   /** → { standard, ketten: [{ ablauf_id, nr, kette, version }], schutz: { "ablauf#nr": classe | null }, liste, max_werktage, paliers } | { fehler, code } */
-  lesen() { return aufruf(LESEN_NICHT, (s) => s.rpc("netz_eskalation_lesen", {})); },
+  lesen() { return aufruf(LESEN_NICHT, (s) => vorabRpc("netz_eskalation_lesen", REGEL.LEITUNG, () => s.rpc("netz_eskalation_lesen", {}))); },
   /** Übernehmen : le brouillon fermé { art, ablauf_id, nr, wert, quelle }, le motif, la version lue avant le rejeu, le résumé chiffré. */
   anwenden({ entwurf, grund, stand, ergebnis } = {}) {
     return aufruf(GESPEICHERT_NICHT, (s) => s.rpc("netz_eskalation_anwenden",
