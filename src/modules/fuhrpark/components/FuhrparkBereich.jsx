@@ -126,11 +126,11 @@ const ANTWORT_FRIST_MS = 6000;
 function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
   const [auto, setAuto] = useState(einstellungen.verbrauchAuto == null ? "" : String(einstellungen.verbrauchAuto));
   const [bus, setBus] = useState(einstellungen.verbrauchBus == null ? "" : String(einstellungen.verbrauchBus));
-  const [busy, setBusy] = useState(false); const gzBasis = useRef({ verbrauchAuto: einstellungen.verbrauchAuto ?? null, verbrauchBus: einstellungen.verbrauchBus ?? null }); const [gzE, setGzE] = useState(null); const gzEingabe = useRef(null); const gzWahl = (feld, wahl) => { const k = (gzE || []).find((x) => x.feld === feld); if (!k) return; const neu = gleichzeitigAufloesen(gzEingabe.current, [k], { [feld]: wahl }); gzEingabe.current = neu; const rest = gzE.filter((x) => x.feld !== feld); setGzE(rest.length ? rest : null); if (!rest.length) tuSpeichern({ ...neu, gleichzeitigNeu: true }); };   /* fix:fuhrpark_gleichzeitig_1218 (AUS : jamais lu) */
-  const tuSpeichern = async (gzUeber) => { const gzNeu = gzUeber && gzUeber.gleichzeitigNeu ? gzUeber : null; // busy VOR dem ersten await (K4-PLUS ①) : die Rückfrage AUD-D10-302 wartet, der zweite Klick trifft einen gesperrten Knopf
+  const [busy, setBusy] = useState(false); const gzBasis = useRef({ verbrauchAuto: einstellungen.verbrauchAuto ?? null, verbrauchBus: einstellungen.verbrauchBus ?? null }); const [gzE, setGzE] = useState(null); const gzEingabe = useRef(null); const gzNeuRef = useRef(null); const gzWahl = (feld, wahl) => { const k = (gzE || []).find((x) => x.feld === feld); if (!k) return; const neu = gleichzeitigAufloesen(gzEingabe.current, [k], { [feld]: wahl }); gzEingabe.current = neu; const rest = gzE.filter((x) => x.feld !== feld); setGzE(rest.length ? rest : null); if (!rest.length) { gzNeuRef.current = neu; tuSpeichern(); } };   /* fix:fuhrpark_gleichzeitig_1218 (AUS : jamais lu) */
+  const tuSpeichern = async () => { // busy VOR dem ersten await (K4-PLUS ①) : die Rückfrage AUD-D10-302 wartet, der zweite Klick trifft einen gesperrten Knopf
     setBusy(true); if (!await plausibelBestaetigt(verbrauchPlausibelFrage(zahl(auto)) || verbrauchPlausibelFrage(zahl(bus)))) { setBusy(false); return; }
     try {
-      const gzGesendet = gzNeu ? { verbrauchAuto: gzNeu.verbrauchAuto, verbrauchBus: gzNeu.verbrauchBus, vorher: gzNeu.vorher } : { verbrauchAuto: zahl(auto), verbrauchBus: zahl(bus), ...(gleichzeitigAn() ? { vorher: gzBasis.current } : {}) }; gzEingabe.current = gzGesendet; const gzErg = await speichern(gzGesendet); if (gleichzeitigAn() && gzErg) { gzBasis.current = { verbrauchAuto: gzErg.verbrauchAuto ?? null, verbrauchBus: gzErg.verbrauchBus ?? null }; setAuto(gzErg.verbrauchAuto == null ? "" : String(gzErg.verbrauchAuto)); setBus(gzErg.verbrauchBus == null ? "" : String(gzErg.verbrauchBus)); setGzE(null); }
+      const gzNeu = gzNeuRef.current; gzNeuRef.current = null; const gzGesendet = gzNeu ? { verbrauchAuto: gzNeu.verbrauchAuto, verbrauchBus: gzNeu.verbrauchBus, vorher: gzNeu.vorher } : { verbrauchAuto: zahl(auto), verbrauchBus: zahl(bus), ...(gleichzeitigAn() ? { vorher: gzBasis.current } : {}) }; gzEingabe.current = gzGesendet; const gzErg = await speichern(gzGesendet); if (gleichzeitigAn() && gzErg) { gzBasis.current = { verbrauchAuto: gzErg.verbrauchAuto ?? null, verbrauchBus: gzErg.verbrauchBus ?? null }; setAuto(gzErg.verbrauchAuto == null ? "" : String(gzErg.verbrauchAuto)); setBus(gzErg.verbrauchBus == null ? "" : String(gzErg.verbrauchBus)); setGzE(null); }
       toast && toast(fz4Toast("✓", tt("Einstellungen gespeichert")));
     } catch (e) { if (gleichzeitigAn() && istGleichzeitig(e)) { setGzE(e.gleichzeitig); toast && toast(tt(GLEICHZEITIG_MELDUNG), "err"); } else toast && toast(tt(e.message), "err"); }
     setBusy(false);
@@ -240,7 +240,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
 
 // ---------- Formulaire ajout / édition d'un véhicule ----------
 function FahrzeugFormular({ start, speichern, schliessen, toast }) {
-  const [f, setF] = useState(() => (start && start.id ? { ...start, vorher: start } : start)); const [gz, setGz] = useState(null); const fJetzt = useRef(null); fJetzt.current = f; const gzWahl = (feld, wahl) => { const k = (gz || []).find((x) => x.feld === feld); if (!k) return; const neu = gleichzeitigAufloesen(fJetzt.current, [k], { [feld]: wahl }); if (wahl === "server" && typeof neu[feld] === "number") neu[feld] = String(neu[feld]); fJetzt.current = neu; setF(neu); const rest = gz.filter((x) => x.feld !== feld); setGz(rest.length ? rest : null); if (!rest.length) tuSpeichern(); };   /* fix:fuhrpark_gleichzeitig_1218 (AUS : jamais lu) */
+  const [f, setF] = useState(() => (start && start.id ? { ...start, vorher: start } : start)); const [gz, setGz] = useState(null); const fJetzt = useRef(null); fJetzt.current = f; const [gzNochmal, setGzNochmal] = useState(0); useEffect(() => { if (gzNochmal) tuSpeichern(); }, [gzNochmal]); const gzWahl = (feld, wahl) => { const k = (gz || []).find((x) => x.feld === feld); if (!k) return; const neu = gleichzeitigAufloesen(fJetzt.current, [k], { [feld]: wahl }); if (wahl === "server" && typeof neu[feld] === "number") neu[feld] = String(neu[feld]); fJetzt.current = neu; setF(neu); const rest = gz.filter((x) => x.feld !== feld); setGz(rest.length ? rest : null); if (!rest.length) setGzNochmal((n) => n + 1); };   /* fix:fuhrpark_gleichzeitig_1218 (AUS : jamais lu) */
   const [busy, setBusy] = useState(false);
   // ============================================================
   //  BUGS-947 S136-1 — LE FORMULAIRE QUI FERMAIT CELUI DU VOISIN.
@@ -307,7 +307,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
   const wartUhr = useRef(null);
   useEffect(() => () => { if (wartUhr.current) clearTimeout(wartUhr.current); }, []);
   const patch = (p) => { setFehler(""); setF((x) => ({ ...x, ...p })); };
-  const tuSpeichern = async () => { const f = fJetzt.current;
+  const tuSpeichern = async () => {
     setBusy(true); if (!await plausibelBestaetigt(verbrauchPlausibelFrage(zahl(f.verbrauch)))) { setBusy(false); return; } // K4-PLUS ① : busy VOR dem ersten await, auch vor der Rückfrage AUD-D10-302
     setFehler("");
     setWartet(false);
