@@ -136,6 +136,9 @@ describe("④ gardes", () => {
   const alt = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString();
   const WC = (s) => (s.match(/\n/g) || []).length;
   it("V2WochenplanBand.jsx, V2LageKopf.jsx, EchtAnsicht.jsx : aucune ligne ajoutée", () => {
-    for (const p of ["src/modules/v2/ansicht/V2WochenplanBand.jsx", "src/modules/v2/ansicht/V2LageKopf.jsx", "src/modules/v2/anschluss/EchtAnsicht.jsx"]) expect(WC(lies(p)), p).toBe(WC(alt(p)));
+    //  COORD pose l (18.12) : EchtAnsicht.jsx porte 2 lignes du lot R4 de V2-RACCORD (import SignalMarken + <SignalMarken …/>, clé concept:v2_signal_zustaende_1218),
+    //  posées par un AUTRE lot validé. La garde reste « V2-MZ n'ajoute aucune ligne » : base + ces 2 lignes connues, et rien d'autre.
+    const R4_ZEILEN = { "src/modules/v2/anschluss/EchtAnsicht.jsx": 2 };
+    for (const p of ["src/modules/v2/ansicht/V2WochenplanBand.jsx", "src/modules/v2/ansicht/V2LageKopf.jsx", "src/modules/v2/anschluss/EchtAnsicht.jsx"]) expect(WC(lies(p)), p).toBe(WC(alt(p)) + (R4_ZEILEN[p] || 0));
   });
 });
