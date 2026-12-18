@@ -10,5 +10,9 @@ Mission : lesen/innen/<domaene>.js (Kraftstoff, Fuhrpark, Material, Unterkunft, 
 - 18.12 19:15Z : PLANSPIEL sans réponse (relancé une fois) → Kraftstoff codé sur le contrat proposé (adaptable).
 - 18.12 19:25Z : LOT 1 KRAFTSTOFF PRÊT. lesen/innen/_innen.js (aide commune du contrat) + lesen/innen/kraftstoff.js (lesenInnenKraftstoff, clé planspiel:innen_kraftstoff_1218 AUS) + banc lesen/innen/__tests__/kraftstoff.test.js 17/17 UTC et Berlin ; garde-lecteurs 6/6, garde-paie 4/4, garde-cles 4/4 UTC et Berlin ; build factice 142 assets, 0 hôte réel. Sources : kraftstoffRepository.leitstand() (anfragen, rueckzahlungen, belegverluste, tankbelegPapierkorb ; JAMAIS lohnabzuege/konten/bewegungen), fahrzeuge(), file des signaux.
 
+- 18.12 19:20Z : COORD fixe le partage : PLANSPIEL-2 = Kraftstoff, Fuhrpark, Material ; PLANSPIEL-3 = Unterkunft, Fahrgemeinschaft, Anträge (il importe _innen.js). Branche PLANSPIEL-3 (reprise/planspiel3-profile-1218 @ 11455404df) fusionnée ici pour kw.js (une seule source).
+- 18.12 19:23Z : règle de la Chefin « le bureau voit le nom de tous les Mitarbeiter » → _innen.js#namenRegel (BUERO de lesen/signale.js = BUERO_LISTE de leserRpc.js, vérifié par banc ; leserRpc.js non importable : tire Supabase). MA : « Du » pour lui-même seulement.
+- 18.12 ~19:45Z : LOT 2 FUHRPARK PRÊT + Kraftstoff aligné (liens Baustelle par baustelleId via quellen.baustellen, stand.kw via kw.js, nichtGelesen [{id,text}], liens profonds linkAdresse, clés INNEN_<D>_SCHALTER littérales, manifeste des clés régénéré par script). Bancs kraftstoff 20/20, fuhrpark 10/10, baustelle/mitarbeiter/profil-innen 8/11/13, garde-lecteurs 6/6, garde-paie 4/4, garde-cles 4/4, messung-alles 25/25 — UTC et Berlin. Build factice 142 assets, 0 hôte.
+
 ## Prochain point
-LOT 2 Fuhrpark.
+LOT 3 Material.
