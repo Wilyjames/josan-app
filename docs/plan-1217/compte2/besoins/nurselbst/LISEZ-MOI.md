@@ -1,5 +1,14 @@
 # C2-PATCH-NURSELBST (lot interne I34, compte 2) — correctif « un compte Mitarbeiter ne voit que lui-même »
 
+> **Proposition pour PLANSPIEL-3, le compte 1 décide.** COORDINATION 2 (19.12, 00:28 Berlin) : le compte 1 a confié les correctifs F52 (M1–M9, P1, L1a, L1b, B1) à PLANSPIEL-3, branche `reprise/planspiel3-sicht-ma-1218`, qui n'est pas encore poussée au 19.12, 00:50. Ce dossier est une proposition prouvée, pas un lot à fusionner tel quel.
+>
+> `git apply --check`, refait au 19.12, 00:50 :
+> - patchs 1 et 2 : ok sur `pose-1218-m` @ `d25b2dccd9` et sur `planspiel3-f43-1218` @ `e862459bef` ;
+> - patchs 1, 2 et 3 : ok sur l'ancienne `pose-1218-n-essai` @ `fb80c7f245` ;
+> - sur la **nouvelle** `pose-1218-n-essai` @ `de296ca9b4`, qui a reçu planspiel3-f43 et planspiel3-abdeckung, ils ne s'appliquent plus tels quels. Avec `--3way`, il reste des conflits d'en-tête (imports `quellenStand`, `standKw`…) dans antraege, fahrgemeinschaft, fuhrpark, kraftstoff, material, berichte, kern et liste. La logique, elle, ne change pas.
+>
+> PLANSPIEL-3 peut reprendre la règle (`nurSelbst` par id, appel avant chaque objet et chaque lien) et les bancs de `bancs/`.
+
 Écrit le 19.12.2026. Ce sont des **patchs pour le compte 1**. `src/modules/planspiel1215/**` est une zone interdite au compte 2 : aucun de ces fichiers n'est modifié sur la branche `reprise/c2-patch-nurselbst-1219`, qui ne contient que des docs.
 
 Déjà là (non refait) :
