@@ -24,7 +24,7 @@ export const txt = (v) => (v == null ? "" : String(v).trim());
 export const liste = (v) => (Array.isArray(v) ? v : []);
 export const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 export const istFehler = (v) => istObj(v) && typeof v.fehler === "string";
-const IST_LOHN = /lohn|gehalt|abwesenheit/i;
+const IST_LOHN = /lohn|gehalt|abwesenheit|abzug/i;
 
 /** La clé AUS d'un domaine. */
 export const innenSchluessel = (domaene) => `planspiel:innen_${domaene}_1218`;
@@ -73,7 +73,7 @@ export function ablaeufeBauen(ablaeufe, objekteVon, offenJeSchritt = () => null)
       ablaufId: a.id,
       name: txt(a.name),
       laufend: Array.isArray(ob) ? ob.length : NICHT_GELESEN,
-      schritte: liste(a.schritte).map((s) => {
+      schritte: liste(a.schritte).filter((s) => !IST_LOHN.test(txt(s.gesteId)) && !IST_LOHN.test(txt(s.titel))).map((s) => {
         const o = offenJeSchritt(a.id, s.nr);
         return { nr: s.nr, titel: txt(s.titel), offen: Array.isArray(o) ? o.length : NICHT_GELESEN };
       }),
@@ -88,7 +88,7 @@ export function gestenBauen(ablaeufe, tabelle, objekteVon) {
   for (const a of ablaeufe) {
     for (const s of liste(a.schritte)) {
       const id = txt(s.gesteId);
-      if (!id || IST_LOHN.test(id)) continue;
+      if (!id || IST_LOHN.test(id) || IST_LOHN.test(txt(s.titel))) continue;   // paie : aucun geste de Lohnabzug / Lohn
       const ob = objekteVon(a.id);
       const g = gesehen.get(id) || { gesteId: id, titel: txt(s.titel), link: linkVonSchirm(s.schirm, tabelle), fuer: new Set() };
       if (Array.isArray(ob)) for (const o of ob) g.fuer.add(o);
