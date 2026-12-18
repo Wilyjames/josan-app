@@ -14,6 +14,9 @@ import { aktuellerLeser } from "../../anschluss/sicht.js";
 import { bueroPorten, bueroFehlerText } from "./echt.js";
 import { seitBesuch, NICHT_GEMESSEN } from "./modell.js";
 import { unternehmenEcht, fristenEcht, karteEcht, karteFiltern, ECHT_SATZ } from "./reel.js";
+import { v2ZwillingGrapheAn } from "./schalter.js";   // I13 C2-ZWILLING-GRAPHE : graphe SVG + bascule Graph | Liste (clé concept:v2_zwilling_graphe_1219)
+import { GraphAnsicht, GraphListeSchalter, V2G_CSS } from "./GraphKarte.jsx";
+import { graphDaten, standardAnsicht } from "./graph.js";
 
 const Chip = ({ z }) => <VerdiktChip v={{ zustand: z }} />;
 const ZUSTAND_WORT = { bereit: "bereit", zu_bestaetigen: "zu bestätigen", nicht_moeglich: "nicht möglich" };
@@ -115,6 +118,9 @@ function OrtAbhaengig({ o }) {
   );
 }
 
+/** Le téléphone : même seuil que la feuille V2 (40rem). Sans fenêtre (rendu serveur, banc) : pas un téléphone. */
+const schmalJetzt = () => { try { return typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(max-width: 40rem)").matches; } catch { return false; } };
+
 export function KarteEcht({ stand = undefined, heute = undefined, leser = undefined }) {
   const s = useStand(stand);
   const L = leser === undefined ? aktuellerLeser() : leser;
@@ -122,10 +128,14 @@ export function KarteEcht({ stand = undefined, heute = undefined, leser = undefi
   const k0 = useMemo(() => karteEcht(s, { heute: tag, leser: L }), [s, tag, L]);
   const [filter, setFilter] = useState({ tag: null, funktion: null });
   const [offen, setOffen] = useState(() => new Set());
+  const [ansichtWahl, setAnsicht] = useState(null);   // I13 : null = la vue par défaut (graphe, liste au téléphone si trop de nœuds)
+  const [schmal] = useState(schmalJetzt);
   if (!k0.gelesen) return <div className="v2e-karte" data-modus="karte" data-echt="nicht-gelesen"><EchtBand /><p className="v2e-leise">{tt(k0.grund)}</p></div>;
   if (k0.verweigert) return <div className="v2e-karte" data-modus="karte" data-echt="verweigert"><p className="v2e-leise">{tt(k0.text)}</p></div>;
   const k = karteFiltern(k0, filter);
   const auf = (id) => { const n = new Set(offen); if (n.has(id)) n.delete(id); else n.add(id); setOffen(n); };
+  const graph = v2ZwillingGrapheAn();
+  const ansicht = !graph ? "liste" : ansichtWahl || standardAnsicht({ knoten: graphDaten(k).knoten.length, schmal });
   return (
     <div className="v2e-karte" data-modus="karte" data-echt="">
       <EchtBand />
@@ -140,7 +150,8 @@ export function KarteEcht({ stand = undefined, heute = undefined, leser = undefi
         <button type="button" aria-pressed={!filter.funktion} data-filter-funktion="alle" onClick={() => setFilter({ ...filter, funktion: null })}>{tt("alle Dienste")}</button>
         {k0.funktionen.map((f) => <button key={f} type="button" aria-pressed={filter.funktion === f} data-filter-funktion={f} onClick={() => setFilter({ ...filter, funktion: f })}>{f}</button>)}
       </div>
-      {k.orte.length ? k.orte.map((o) => (
+      {graph ? <><style>{V2G_CSS}</style><GraphListeSchalter ansicht={ansicht} setzen={setAnsicht} /></> : null}
+      {ansicht === "graph" ? <GraphAnsicht k={k} /> : k.orte.length ? k.orte.map((o) => (
         <div key={o.id} className="v2e-stapel" data-ort={o.id}>
           <div className="v2z-zeile">
             <span><b>{o.ort}</b> · {o.adresse ? o.adresse : <span className="v2e-ng">{tt("Adresse fehlt")}</span>} · {o.schichten.length} {tt(o.schichten.length === 1 ? "Schicht" : "Schichten")}</span>

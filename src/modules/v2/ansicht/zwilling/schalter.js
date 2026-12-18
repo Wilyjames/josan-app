@@ -35,3 +35,9 @@ export const v2AuditZwillingAn = () => an(V2_AUDIT_ZWILLING);
 // lecture réelle (appStand → anschluss/echt.js lauf ; échéances : zwilling_buero_offen_lesen). AUS : l'exercice fictif, à l'octet.
 export const V2_ZWILLING_REEL = "concept:v2_zwilling_reel_1219";
 export const v2ZwillingReelAn = () => an(V2_ZWILLING_REEL);
+
+// I13 C2-ZWILLING-GRAPHE (compte 2, 19.12) — clé livrée AUS : le graphe SVG du mode « Karte und Abhängigkeiten » (lieux,
+// ressources, dépendances), bascule Graph | Liste. Agit seulement sous concept:v2_zwilling_reel_1219. AUS : la liste, à l'octet.
+export const V2_ZWILLING_GRAPHE_SCHALTER = "concept:v2_zwilling_graphe_1219";   // nom en …_SCHALTER : compté par messung-schalter-manifest
+export const V2_ZWILLING_GRAPHE = V2_ZWILLING_GRAPHE_SCHALTER;
+export const v2ZwillingGrapheAn = () => an(V2_ZWILLING_GRAPHE);
