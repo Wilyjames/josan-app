@@ -2,8 +2,8 @@
 //  V2 · LIBELLÉ « BEDINGUNGEN » (concept 10.2 ; audit QUELLEN L4) — la ligne « N Std. nach Ursache · … » au-dessus de la
 //  liste des conditions de la Lage, et « Betroffene Schichten » : la réconciliation (heures par cause, Schichten touchées,
 //  total distinct ou « Überschneidungen noch offen »). Clé concept:v2_bedingungen_libell_1218 AUS → null (octet).
-//  À monter par zwillingRegler/leitstand/Leitstand.jsx (ligne « Bedingungen » complétée), seul fichier qui tient `bed` :
-//  la V2 ne peut pas le recalculer (stundenKette.js tire la paie). Rien n'est écrit ni envoyé.
+//  Monté par zwillingRegler/leitstand/Leitstand.jsx (ligne « Bedingungen » complétée, arbitrage COORD 21:55), seul fichier
+//  qui tient `bed` : la V2 ne peut pas le recalculer (stundenKette.js tire la paie). Rien n'est écrit ni envoyé.
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../../i18n.js";

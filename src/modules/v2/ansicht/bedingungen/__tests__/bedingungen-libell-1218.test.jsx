@@ -49,14 +49,14 @@ describe("écran et clé", () => {
     schalterLeserSetzen(() => ({}));
     expect(bedingungenLibellDazu(KONZEPT)).toBe(null);
   });
-  it("AN : la ligne et le geste ; pas encore monté (Leitstand.jsx figé par les gardes V2-RACCORD/V2-TERRAIN/zeit : BESOIN COORD)", () => {
+  it("AN : la ligne et le geste ; monté par Leitstand.jsx (ligne « Bedingungen » complétée, aucune ajoutée)", () => {
     schalterLeserSetzen(() => ({ [V2_BEDINGUNGEN_LIBELL_SCHALTER]: "an" }));
     const html = r(h(BedingungenLibell, { bed: KONZEPT }));
     expect(html).toContain("107 Std. nach Ursache");
     expect(html).toContain("Überschneidungen noch offen");
     expect(html).toContain("Betroffene Schichten");
     const src = fs.readFileSync(path.resolve(process.cwd(), "src/modules/zwillingRegler/leitstand/Leitstand.jsx"), "utf8");
-    expect(src).not.toContain("bedingungenLibellDazu");   // à monter après l'accord de COORD (une ligne complétée)
+    expect(src).toContain('{tt("Bedingungen")}</h3>{bedingungenLibellDazu(bed)}');
     for (const f of ["../BedingungenLibell.jsx", "../modell.js"]) {
       const s = fs.readFileSync(path.resolve(__dirname, f), "utf8");
       expect(s).not.toMatch(/<select/);

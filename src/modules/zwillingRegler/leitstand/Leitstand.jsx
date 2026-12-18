@@ -315,7 +315,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
               ))}
             </ul>
           ) : <p className="zlv-leer">{tt("Noch kein Verlust zu verteilen.")}</p>}
-          <h3 style={{ marginTop: "var(--tbd-s4)" }}>{tt("Bedingungen")}</h3>
+          <h3 style={{ marginTop: "var(--tbd-s4)" }}>{tt("Bedingungen")}</h3>{bedingungenLibellDazu(bed)}{/* QUELLEN L4 (concept:v2_bedingungen_libell_1218 ; AUS : rien) */}
           <ul className="zlv-bed" aria-label={tt("Bedingungen")}>
             {bed.map((b) => {
               const ohneRegel = b.key === "system" || b.ungelesen === true;
@@ -347,4 +347,4 @@ import { leitstandPremiumAn } from "../leitstandPremium/schalter.js"; import { L
 import { q1Rechnen } from "../q1Konzept/rechnen.js"; import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx"; import { ketteMitSollEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 (zwilling:q1_konzept_1213)
 import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx"; import { kachelGehZu, kachelRueckZeitraum } from "../../v2/ansicht/warum/kachelWeg.js";   // Q1 #3 (zwilling:q1_konzept_1213)
 import TempoKarte from "../q5t7/TempoKarte.jsx"; import { leitstandSchnellAn, useStabilNachInhalt } from "./schnell.js"; /* HOTFIX 14.12 hotfix:leitstand_schnell_1214 (AUS : rien) */   // t7 · Q5 (13.12) : Monat · Soll-Kaskade · Monatsschleife (zwilling:q5_t7_1213 ; AUS : rien)
-import { V2LageKopf } from "../../v2/ansicht/V2LageKopf.jsx";   /* V2 · écrans (concept:v2_ecran_lage_1217 ; AUS : rien) */ import { useEngpassMelden } from "../q2rest/engpassFuehrt.js"; import { zwillingSchnell1216An } from "../perfVitesse1216.js";   // Z1 N3 (13.12) ligne 24 (n3:q2_reste_1213) · FIX-VITESSE 1216 (perf:zwilling_schnell_1216 ; AUS : rien)
+import { V2LageKopf } from "../../v2/ansicht/V2LageKopf.jsx"; import { bedingungenLibellDazu } from "../../v2/ansicht/bedingungen/BedingungenLibell.jsx";   /* V2 · écrans (concept:v2_ecran_lage_1217 ; AUS : rien) */ import { useEngpassMelden } from "../q2rest/engpassFuehrt.js"; import { zwillingSchnell1216An } from "../perfVitesse1216.js";   // Z1 N3 (13.12) ligne 24 (n3:q2_reste_1213) · FIX-VITESSE 1216 (perf:zwilling_schnell_1216 ; AUS : rien)

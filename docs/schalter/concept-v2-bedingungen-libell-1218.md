@@ -5,8 +5,9 @@ Lue par `src/modules/v2/ansicht/bedingungen/schalter.js`. Aucune migration, aucu
 
 **Profil** : wer die Lage sieht (Geschäftsführung, Administrator — Rechte der Lage, unverändert); keine Namen, kein Lohn, kein Abwesenheitsgrund.
 
-**Montage** : PAS ENCORE MONTÉ. Hôte prévu : `zwillingRegler/leitstand/Leitstand.jsx`, ligne « Bedingungen » complétée par
-`{bedingungenLibellDazu(bed)}` — fichier figé à l'octet par les gardes de V2-RACCORD, V2-TERRAIN et zeit (BESOIN COORD).
+**Montage** : `zwillingRegler/leitstand/Leitstand.jsx`, ligne « Bedingungen » (l.318) complétée par
+`{bedingungenLibellDazu(bed)}`, import sur la l.350 (arbitrage COORD 21:55) ; compléments inscrits dans la liste nommée
+`src/modules/v2/__tests__/_leitstandErgaenzungen.js` (lot QUELLEN-L4).
 
 **Ce que ça fait (AN)** — au-dessus de la liste « Bedingungen » de la Lage :
 - la ligne du concept 10.2 : « **N Std. nach Ursache** · Überschneidungen noch offen » ; dès que le total distinct est
