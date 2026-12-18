@@ -13,6 +13,7 @@ import { ichTuerGesten } from "./ichTuer.js";   // V9c : les pas IDENTITAET par 
 import { objektTuerGesten, OBJEKT_SCHALTER } from "./objektTuer.js";   // V9b : le brouillon structuré, sous sa clé (AUS)
 import { ICH_SCHALTER } from "../ich.js";
 import { PROJEKTE_REPRISE } from "./projekteReprise.js";   // V6.reprise (LOT 45) : le plafond = ce que la porte permet
+import { ABLAUF_DOMAENE } from "../domaenen.gen.js";   // LOT projekte-deckel : un pas de paie → signal seul
 
 export const D = "projekte";
 const MA = "Handlung des Mitarbeiters selbst";
@@ -54,12 +55,28 @@ const ZEILEN = [
   ["projekte.ablauf.nachtragKreislauf", "projekte.nachtragStatusSetzen", "Status des Nachtrags setzen", GELD],
 ];
 
-export const PROJEKTE_GESTEN = zeilenGesten("pj", ZEILEN, PROJEKTE_REPRISE);
+// LOT projekte-deckel (18.12, ordre COORD) : règle du Chef — tout automatique SAUF paie et projets. Tout pas pj.* est plafonné à 2 :
+// au plus un brouillon (ordre « vorschlag », aucune écriture métier) ; jamais « wartet_ja » (3) ni « einspruch_frist » (4, départ
+// sans Ja). Appliqué ici ET à l'enregistrement des portes V9c/V9b (ichTuer, objektTuer), qui remplacent un geste par-dessus.
+export const PROJEKTE_DECKEL = 2;
+export const PROJEKTE_DECKEL_GRUND = "Projekte bleiben in Menschenhand (Wunsch des Chefs): der Zwilling legt höchstens einen Entwurf vor";
+// Un pas pj.* dont l'Ablauf est de la paie (domaenen.gen.js : « lohn », p. ex. D2.dokumentation.monatArchiv) : signal seul (1).
+export const PROJEKTE_PAIE_DECKEL = 1;
+export const PROJEKTE_PAIE_GRUND = "Gehört zur Lohnabrechnung (Wunsch des Chefs): der Zwilling meldet nur";
+/** Le geste avec un plafond fixe ≤ PROJEKTE_DECKEL (≤ 1 pour un Ablauf de paie) ; un plafond déjà plus bas garde sa raison. */
+export function projekteDeckeln(g) {
+  if (!g) return g;
+  const paie = ABLAUF_DOMAENE[g.ablauf] === "lohn";
+  const max = paie ? PROJEKTE_PAIE_DECKEL : PROJEKTE_DECKEL;
+  if (Number.isInteger(g.deckel) && g.deckel <= max) return g;
+  return Object.freeze({ ...g, deckel: max, deckelGrund: paie ? PROJEKTE_PAIE_GRUND : PROJEKTE_DECKEL_GRUND });
+}
+export const PROJEKTE_GESTEN = Object.freeze(zeilenGesten("pj", ZEILEN, PROJEKTE_REPRISE).map(projekteDeckeln));
 export const PROJEKTE_AUSLOESER = Object.freeze([]);
 
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */
 export function registrieren() {
   for (const g of PROJEKTE_GESTEN) gesteRegistrieren(g);
-  if (wirkungKarteLesen(ICH_SCHALTER)) for (const g of ichTuerGesten(PROJEKTE_GESTEN)) gesteRegistrieren(g);   // V9c : par-dessus, même id
-  if (wirkungKarteLesen(OBJEKT_SCHALTER)) for (const g of objektTuerGesten(PROJEKTE_GESTEN)) gesteRegistrieren(g);   // V9b : par-dessus, même id
+  if (wirkungKarteLesen(ICH_SCHALTER)) for (const g of ichTuerGesten(PROJEKTE_GESTEN)) gesteRegistrieren(projekteDeckeln(g));   // V9c : par-dessus, même id
+  if (wirkungKarteLesen(OBJEKT_SCHALTER)) for (const g of objektTuerGesten(PROJEKTE_GESTEN)) gesteRegistrieren(projekteDeckeln(g));   // V9b : par-dessus, même id
 }
