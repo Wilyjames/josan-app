@@ -14,8 +14,14 @@
 
 Commits : d7db601e73 (1-4), (5), 6e53cc698e (6), 4a91a82c3b (7), 94a848ee8d (8). Build factice : rc 0, 139 assets, 0 hôte.
 
+## Banc K7 (sur-ensemble, 154 fichiers : tests de signale1216 + planspiel1215 hors sicherheit + lib/zwilling + vertretung-pglite + hotfix-profil + audit2-f2 ; la liste 77 de V2 n'était pas conservée)
+- UTC : 152/154 verts ; les 2 rouges (a16c-ausfuehren-marken, zwilling-katalog-1204) ont tourné AVANT leur correction → refaits seuls après correction : 4/4 et 7/7.
+- Berlin (toutes corrections en place) : 154/154 verts (149 dans la série, 5 derniers relancés après la limite de 2 h de la tâche de fond).
+- Contrôle : grep -E 'failed|:: *$' ; build factice rc 0, 139 assets, 0 hôte.
+- Aucune migration delta : rien à poser en base.
+
 ## PRÉSENT
-Banc K7 : UTC FINI 154 fichiers, 152 verts + 2 rouges passés AVANT leur correction (a16c, zwilling-katalog-1204 ; refaits verts à part UTC + Berlin). Berlin en cours (104/154 à 15:47 UTC, 0 rouge).
+Rapport « ROUGES LOT 1 PRÊT » envoyé à la coordination.
 
 ## FUTUR
-Rapport « ROUGES LOT 1 PRÊT » à la coordination.
+Rien (attente de la coordination).
