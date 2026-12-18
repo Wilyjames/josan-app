@@ -225,6 +225,7 @@ describe("concept 17.3 · ⑤ défauts, fiche, clé AUS = app identique", () => 
     const dateien = execSync("git ls-files src", { cwd: WURZEL, encoding: "utf8" }).split("\n")
       .filter((f) => /\.(js|jsx|mjs)$/.test(f) && !f.includes("__tests__") && !PAIE.test(f) && !/v2\/pilot\/population(Tor)?\.js$/.test(f));
     const treffer = dateien.filter((f) => { try { return /from\s+["'][^"']*\/population(Tor)?(\.js)?["']/.test(lies(f)); } catch { return false; } });
-    expect(treffer).toEqual([]);
+    // C2-PILOT-BRANCHE (F36) : seul le modèle pur de la carte Pilot (lecture, derrière concept:v2_pilot_1218 AUS → null) le lit.
+    expect(treffer).toEqual(["src/modules/v2/pilot/branche.js"]);
   });
 });
