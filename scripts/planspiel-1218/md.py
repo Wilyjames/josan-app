@@ -2,8 +2,8 @@ import json, sys, collections
 rows = json.load(open(sys.argv[1])); out = sys.argv[2]
 NAME = {"K":"Kraftstoff","F":"Fuhrpark","M":"Material","U":"Unterkunft","FG":"Fahrgemeinschaft","A":"Anträge","B":"Baustelle","MA":"Mitarbeiter","PR":"Profil",
  "WP":"Wochenplan / Disposition","TB":"Tagesberichte / LN","PJ":"Projekte / Aufträge","VW":"Verwaltung / Dokumente","RE":"Kunden / Rechnungen / Finanzen","ST":"Statistik","QM":"QM",
- "SG":"Signale / Koordination","KO":"Kommunikation","ZW":"Zwilling (Maschinerie)","PAIE":"Paie"}
-WER = {"ST":"P2"}
+ "SG":"Signale / Koordination","KO":"Kommunikation","ZW":"Zwilling (Maschinerie)","PAIE":"Paie","ER":"Eingangsrechnungen"}
+WER = {"ST":"P2","ER":"— (aucune source)"}
 L = []; w = L.append
 by = collections.defaultdict(list)
 for r in rows: by[r[4]].append(r)
@@ -27,14 +27,14 @@ w("")
 w("## 2. Résumé")
 w("")
 w("| Statut | Éléments |"); w("|---|---|")
-w("| servi par un intérieur existant | %d |" % st["DA"]); w("| **MANQUE** | %d |" % st["MANQUE"]); w("| paie : aucun intérieur, jamais | %d |" % st["PAIE"]); w("| sans maison dans la ville (fiche seule) | %d |" % st["NK"])
+w("| servi par un intérieur existant | %d |" % st["DA"]); w("| **MANQUE** | %d |" % st["MANQUE"]); w("| paie : aucun intérieur, jamais | %d |" % st["PAIE"]); w("| kein Inneres, décidé (document personnel ; Lohnanteil) | %d |" % st["KEIN"]); w("| sans maison dans la ville (fiche seule) | %d |" % st["NK"])
 w("")
 w("| Domaine | Éléments | Intérieur | Lot |"); w("|---|---|---|---|")
-for c in ["K","F","M","U","FG","A","B","MA","PR","WP","TB","PJ","VW","RE","ST","QM","SG","KO","ZW","PAIE"]:
+for c in ["K","F","M","U","FG","A","B","MA","PR","WP","TB","PJ","VW","RE","ST","QM","SG","KO","ZW","ER","PAIE"]:
     n = len(by[c]);
     if not n: continue
     if c in WER: w("| %s | %d | **MANQUE** | %s |" % (NAME[c], n, WER[c]))
-    elif c == "RE": w("| %s | %d | finanzen.js (P2) — factures et recettes seulement ; Kosten, Defizit, Eingangsrechnungen non lus | fait (partiel) |" % (NAME[c], n))
+    elif c == "RE": w("| %s | %d | finanzen.js (P2) — factures et recettes ; %d écran(s) Statistik « kein Inneres (Lohnanteil) », voir §4 | fait |" % (NAME[c], n, sum(1 for r in by[c] if r[6] == "KEIN")))
     elif c == "PAIE": w("| Paie | %d | aucun (paie intouchable) | — |" % n)
     else: w("| %s | %d | %s%s | fait |" % (NAME[c], n, by[c][0][5].split(" — ")[0] if c != "PR" else "profil/<p>.js (P3)", (" — partiel pour %d écran(s), voir §4" % sum(1 for r in by[c] if "partiel" in r[5])) if any("partiel" in r[5] for r in by[c]) else ""))
 w("")
@@ -67,10 +67,12 @@ w("PLANSPIEL-3 : `wochenplan.js`, `berichte.js`, `projekte.js`, `qm.js`, `verwal
 w("")
 w("PLANSPIEL-2 : `signale.js`, `finanzen.js`, `zwilling.js` FAITS. L'unique élément Statistik (`ww.1309`) habite le quartier Gedächtnis : `zwilling.js` le sert (tranché le 18.12).")
 w("")
+w("Partiels comblés (COORD 19:58) : Fuhrpark = Versicherung, ADAC, Fahrten (somme), Fahrzeugpostfach, Kfz-Kosten ; Material = PSA & Kleidung (Größen agrégées, jamais de nom). Restent sans intérieur, décidé : `mod.fzfuehrerschein` (« kein Inneres : persönliches Dokument ») ; `mod.kosten`, `mod.statkosten`, `mod.defizit`, `mod.rentab`, `mod.statzuord` (« kein Inneres (Lohnanteil) » : StatistikBereich lit lohnkosten.js / firmenkosten.js). `abl.eingangsrechnung` : **MANQUE**, aucune source d'Eingangsrechnungen dans l'app.")
+w("")
 w("Paie (%d éléments) : aucun intérieur, jamais ; le banc `lesen/innen/__tests__/paie-ohne-innen.test.js` le prouve." % len(by["PAIE"]))
 w("")
 w("## 9. Annexe — chaque élément, par intérieur"); w("")
-for c in ["K","F","M","U","FG","A","B","MA","PR","WP","TB","PJ","VW","RE","ST","QM","SG","KO","ZW","PAIE"]:
+for c in ["K","F","M","U","FG","A","B","MA","PR","WP","TB","PJ","VW","RE","ST","QM","SG","KO","ZW","ER","PAIE"]:
     if not by[c]: continue
     w("**%s%s (%d)** : %s" % (NAME[c], " — MANQUE " + WER[c] if c in WER else "", len(by[c]), ", ".join("`%s`" % r[0] for r in sorted(by[c]))))
     w("")

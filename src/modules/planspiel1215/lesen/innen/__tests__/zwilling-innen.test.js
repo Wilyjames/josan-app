@@ -24,6 +24,13 @@ describe("Intérieur Zwilling — une famille à la fois", () => {
       expect(JSON.stringify(a)).toBe(JSON.stringify(b));
     }
   });
+  it("l'id d'une maison ouvre le quartier de son heim ; une id hors familles reste « nicht gelesen »", () => {
+    for (const quartier of Object.values(FAMILIEN)) {
+      const haus = Object.keys(FICHE.elemente).find((k) => k !== quartier && FICHE.elemente[k].heim === quartier);
+      if (haus) expect(JSON.stringify(lies(haus)), haus).toBe(JSON.stringify(lies(quartier)));
+    }
+    expect(lies("gibt.es.nicht").familie).toBe("nicht gelesen");
+  });
   it("les maisons d'un quartier : toutes celles dont le relevé dit heim = quartier, paie retirée et comptée", () => {
     for (const quartier of Object.values(FAMILIEN)) {
       const r = lies(quartier);

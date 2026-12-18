@@ -68,7 +68,7 @@ export function lesenInnenZwilling(quellen = {}, { profil = null, heute = null, 
   const Q = { profilNamen: istObj(q.profilNamen) ? q.profilNamen : null };
   const tag = isoTag(heute) || null;
   const z = txt(ziel);
-  const familie = FAMILIEN[z] ? z : QUARTIER_ZU_FAMILIE.get(z) || null;
+  const familie = FAMILIEN[z] ? z : QUARTIER_ZU_FAMILIE.get(z) || (E[z] && QUARTIER_ZU_FAMILIE.get(E[z].heim)) || null;
   const quartier = familie ? FAMILIEN[familie] : null;
   const nichtGelesen = [nichtGelesenEintrag("live")];
   if (!Q.profilNamen) nichtGelesen.push(nichtGelesenEintrag("profilNamen"));

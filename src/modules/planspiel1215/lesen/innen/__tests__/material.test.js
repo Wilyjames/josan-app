@@ -101,7 +101,8 @@ describe("Intérieur Material", () => {
   it("sans source : nicht gelesen ; KW ; déterministe", () => {
     const leer = lesenInnenMaterial({}, { profil: "material", heute: HEUTE, rechte: RECHTE });
     expect(leer.objekte).toEqual([]);
-    expect(leer.nichtGelesen.map((x) => x.id)).toEqual(["uebersicht", "baustellen", "mitarbeiter", "signale"]);
+    expect(leer.nichtGelesen.map((x) => x.id)).toEqual(["uebersicht", "verwaltung", "baustellen", "mitarbeiter", "signale"]);
+    expect(leer.nichtGelesen[1].text).toBe("verwaltung: kein Recht auf PSA & Kleidung.");
     for (const a of leer.ablaeufe) expect(a.laufend).toBe("nicht gelesen");
     expect(leer.stand.kw).toBe("2026-W51");
     expect(JSON.stringify(voll())).toBe(JSON.stringify(r));
@@ -111,5 +112,49 @@ describe("Intérieur Material", () => {
     expect(regelLeserDirekt(d, src)).toEqual([]);
     expect(regelLeserTransitiv(d)).toEqual([]);
     expect(regelPaie(d, src)).toEqual([]);
+  });
+});
+
+describe("Intérieur Material — PSA & Kleidung (COORD 18.12 19:58 : stock, sorties, tailles agrégées ; jamais de nom lié à une taille)", () => {
+  const verwaltung = () => ({
+    psaArtikel: [
+      { id: "p1", name: "Warnweste", kategorie: "Kleidung", groesse: "L", bestand: 2, mindest: 5, einheit: "Stk", betrag: 12.34,
+        ausgabeBuchungen: { a1: { menge: 1, abgebucht: 1 }, a2: { menge: 2, abgebucht: 2, zurueck: true } } },
+      { id: "p2", name: "Warnweste", kategorie: "Kleidung", groesse: "XL", bestand: 7, mindest: 3 },
+      { id: "p3", name: "Helm", kategorie: "PSA", groesse: "L", bestand: 4 },
+    ],
+    psaBestellungen: [{ id: "o1", artikelId: "p1", menge: 10, status: "bestellt", datum: "2026-12-16", lieferant: "Geheim GmbH", betrag: 99.99, notiz: "für Erika" },
+      { id: "o2", artikelId: "p2", menge: 5, status: "geliefert", datum: "2026-12-01" }],
+    psaAusgaben: [{ id: "a1", maId: "ma-1", maName: "Erika Muster", artikelId: "p1", groesse: "L" }],
+  });
+  const R = ["material", "psakleidung"];
+  const r = lesenInnenMaterial({ uebersicht: uebersicht(), verwaltung: verwaltung(), baustellen, mitarbeiter, signale }, { profil: "verwaltung", heute: HEUTE, rechte: R });
+  const ob = (id) => r.objekte.find((o) => o.id === id);
+  it("articles PSA : stock, Mindestbestand, sorties agrégées ; tailles agrégées", () => {
+    expect(ob("psaartikel:p1").zustandText).toBe("unter Mindestbestand");
+    expect(ob("psaartikel:p1").werte).toMatchObject({ groesse: "L", ausgaben: 2, ausgegebeneMenge: 3, zurueckgebucht: 1 });
+    expect(r.stand.psa).toEqual({ ausgaben: 2, zurueckgebucht: 1, bestandJeGroesse: { L: 6, XL: 7 } });
+    expect(ob("psabestellung:o1").zustand).toBe("bestellt");
+    expect(r.links).toContainEqual({ von: "psabestellung:o1", nach: "psaartikel:p1", art: "artikel" });
+    const ab = r.ablaeufe.find((a) => a.ablaufId === "d4_verwaltung_psa_bestand");
+    expect(ab.objekte).toEqual(["psaartikel:p1", "psabestellung:o1"]);
+    expect(r.ablaeufe.find((a) => a.ablaufId === "d4_verwaltung_psa_ausgabe").laufend).toBe("nicht gelesen");
+    const g = Object.fromEntries(r.gesten.map((x) => [x.gesteId, x]));
+    expect(g["verwaltung.psaBestellungLiefern"].link).toBe("/?ort=%2Fpsakleidung");
+  });
+  it("jamais de nom, de prix, de fournisseur ni de remise à une personne", () => {
+    const { namen, ...rest } = r;
+    const s = JSON.stringify(rest);
+    for (const v of ["12.34", "99.99", "Geheim GmbH", "für Erika", "psaAusgaben", "maName"]) expect(s).not.toContain(v);
+    expect(r.objekte.some((o) => o.art === "psaartikel" && r.links.some((l) => l.von === o.id && l.nach.startsWith("mitarbeiter:")))).toBe(false);
+    void namen;
+  });
+  it("droits par section : sans psakleidung, pas de PSA ; avec psakleidung seul, pas de Lager", () => {
+    const ohnePsa = lesenInnenMaterial({ uebersicht: uebersicht(), verwaltung: verwaltung() }, { profil: "material", heute: HEUTE, rechte: ["material"] });
+    expect(ohnePsa.objekte.some((o) => o.art.startsWith("psa"))).toBe(false);
+    expect(ohnePsa.stand.psa).toBe("nicht gelesen");
+    const nurPsa = lesenInnenMaterial({ uebersicht: uebersicht(), verwaltung: verwaltung() }, { profil: "verwaltung", heute: HEUTE, rechte: ["psakleidung"] });
+    expect(nurPsa.objekte.every((o) => o.art.startsWith("psa"))).toBe(true);
+    expect(nurPsa.nichtGelesen[0]).toEqual({ id: "uebersicht", text: "uebersicht: kein Recht auf das Lager." });
   });
 });

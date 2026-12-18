@@ -5,14 +5,14 @@ DA = {  # intérieurs existants
  "K": "kraftstoff.js (P2)", "F": "fuhrpark.js (P2)", "M": "material.js (P2)",
  "U": "unterkunft.js (P3)", "FG": "fahrgemeinschaft.js (P3)", "A": "antraege.js (P3)",
  "B": "baustelle.js (P3)", "MA": "mitarbeiter.js (P3)", "PR": "profil/<p>.js (P3)",
- "SG": "signale.js (P2)", "RE": "finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus)",
+ "SG": "signale.js (P2)", "RE": "finanzen.js (P2) — factures et recettes seulement",
  "ZW": "zwilling.js (P2) — intérieur de la famille (quartier) de l'élément",
  "WP": "wochenplan.js (P3)", "TB": "berichte.js (P3)", "PJ": "projekte.js (P3)",
  "QM": "qm.js (P3)", "VW": "verwaltung.js (P3)", "KO": "kommunikation.js (P3)",
 }
 MANQUE = {
  "WP": ("P3", "Wochenplan / Disposition"), "TB": ("P3", "Tagesberichte / LN"), "PJ": ("P3", "Projekte / Aufträge"),
- "VW": ("P3", "Verwaltung / Dokumente"), "ST": ("P2", "Statistik"),
+ "VW": ("P3", "Verwaltung / Dokumente"), "ST": ("P2", "Statistik"), "ER": ("—", "Eingangsrechnungen : aucune source dans l'app"),
  "QM": ("P3", "QM"), "KO": ("P3", "Kommunikation"),
 }
 REGELN = [  # (code, regex sur l'id ; ou sur le nom pour les familles conceptuelles)
@@ -57,15 +57,23 @@ def klasse(k, v):
             if code in ("B",) : continue
             if re.search(rx, nom): return code, None
     return "ZW", None
-PARTIEL = {
- "mod.fzfuehrerschein": "fuhrpark.js (P2) — partiel : Führerscheine non lus (données personnelles)",
- "mod.fzkosten": "fuhrpark.js (P2) — partiel : Kfz-Kosten non lues",
- "mod.fzversicherung": "fuhrpark.js (P2) — partiel : Versicherungen non lues",
- "mod.fzadac": "fuhrpark.js (P2) — partiel : ADAC non lu",
- "mod.fzpostfach": "fuhrpark.js (P2) — partiel : documents du véhicule non lus",
- "mod.fzfahrten": "fuhrpark.js (P2) — partiel : Fahrten non lues",
- "mod.psakleidung": "material.js (P2) — partiel : PSA-Kleidung non lue",
+PARTIEL = {   # COORD 19:58 « combler les partiels » : servis en entier
+ "mod.fzkosten": "fuhrpark.js (P2) — Kfz-Kosten (art, Betrag, Datum ; Lohn/Abzug/Bußgeld écartés)",
+ "mod.fzversicherung": "fuhrpark.js (P2) — Versicherungen (Beitrag, Laufzeit, Status ; jamais la Nummer)",
+ "mod.fzadac": "fuhrpark.js (P2) — ADAC (ja/nein, bis ; jamais la Nummer)",
+ "mod.fzpostfach": "fuhrpark.js (P2) — Fahrzeugpostfach (art et date ; ni titre, ni fichier, ni nom)",
+ "mod.fzfahrten": "fuhrpark.js (P2) — Fahrten (somme par véhicule ; jamais la liste des trajets)",
+ "mod.psakleidung": "material.js (P2) — PSA & Kleidung (Bestand, Ausgaben, Größen agrégées ; jamais de nom lié à une taille)",
 }
+KEIN = {   # aucun intérieur, décidé (COORD 19:58)
+ "mod.fzfuehrerschein": "kein Inneres : persönliches Dokument",
+ "mod.kosten": "kein Inneres (Lohnanteil) — StatistikBereich mêle Lohnkosten (lohnkosten.js, firmenkosten.js)",
+ "mod.statkosten": "kein Inneres (Lohnanteil) — Kostenmodell avec Lohnkosten-Ablage",
+ "mod.defizit": "kein Inneres (Lohnanteil) — defizitAnalyse lit les Lohnkosten",
+ "mod.rentab": "kein Inneres (Lohnanteil) — rentabilitaetGesamt intègre l'agrégat Lohn (les factures restent dans finanzen.js)",
+ "mod.statzuord": "kein Inneres (Lohnanteil) — Zuordnung des coûts avec Lohnkosten",
+}
+UMLEITEN_ER = {"abl.eingangsrechnung"}
 UMLEITEN = {"mod.konto": "VW", "fuehrerschein_laeuft_ab": None}
 FAMILIEN_QUARTIERE = {"org.sinne","org.haende","org.stimme","org.gedaechtnis","org.sim","org.voraus","org.vorschlag","zw.tuerme","netz","kat","ort.zeit","ort.umsetzung","rk.stoerung","ort.fenster","ort.kanal"}
 rows = []
@@ -75,7 +83,9 @@ for k, v in e.items():
     if k in PARTIEL: wer = PARTIEL[k]
     if c not in DA and c != "PAIE" and v.get("heim") in FAMILIEN_QUARTIERE:   # maison d'un quartier du Zwilling : zwilling.js la sert
         c, wer = "ZW", "zwilling.js (P2) — maison du quartier " + v.get("heim")
-    if not v.get("heim") and not v.get("typ"): dienst, status = "pas de maison dans la ville (heim vide : viertelBauen le saute) — fiche seule", "NK"
+    if k in KEIN: dienst, status = KEIN[k], "KEIN"
+    elif k in UMLEITEN_ER: c, dienst, status = "ER", f"MANQUE → {MANQUE['ER'][1]}", "MANQUE"
+    elif not v.get("heim") and not v.get("typ"): dienst, status = "pas de maison dans la ville (heim vide : viertelBauen le saute) — fiche seule", "NK"
     elif c == "PAIE": dienst, status = "aucun intérieur : paie intouchable", "PAIE"
     elif c in DA: dienst, status = wer or DA[c], "DA"
     else: dienst, status = f"MANQUE → {MANQUE[c][0]} : {MANQUE[c][1]}", "MANQUE"
