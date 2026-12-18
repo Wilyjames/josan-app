@@ -20,7 +20,7 @@ import { useLeser } from "../../anschluss/leserHook.js";
 import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";
 import { MODI, SIMULATION_BAND, perimeterListe, einsatzListe, entscheidung, kette7, offeneSchichten, kennzahlen, zeitleiste, experte } from "./modell.js";
 import { kopieVerdikte, simulationVerdikte, KOPIE_JETZT, KOPIE_STAND } from "./kopie.js";
-import { V2L_CSS } from "./stil.js"; import { stempelDazu, quellenKopfDazu } from "../../quellen/montage.jsx"; import { wocheDazu, folgeDazu, quellenPruefenDazu } from "../lagekopf/LageKopfDetails.jsx";   /* QUELLEN L1 (concept:v2_lage_kopf_details_1218 ; AUS : rien) */   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
+import { V2L_CSS } from "./stil.js"; import { stempelDazu, quellenKopfDazu } from "../../quellen/montage.jsx"; import { wocheDazu, folgeDazu, quellenPruefenDazu } from "../lagekopf/LageKopfDetails.jsx"; import { lageGestenDazu } from "../lagegesten/LageGesten.jsx";   /* QUELLEN L1 (concept:v2_lage_kopf_details_1218 ; AUS : rien) */   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 const SIM = <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M6 8h8M6 11h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>;
 
@@ -75,7 +75,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
           <div className="v2e-reihe">
             {onGehZu ? <button type="button" className="v2e-knopf" data-haupt="" data-geste="v2-schichten-pruefen" onClick={() => onGehZu({ view: "unbest", anker: null })}>{tt("Schichten prüfen")}</button> : null}
             <button type="button" className="v2e-knopf" aria-pressed={liste69 === "alle"} data-geste="v2l-offen" disabled={!offen.gelesen} title={offen.gelesen ? undefined : tt("Offene Schichten noch nicht gelesen")} onClick={() => setListe69(liste69 === "alle" ? null : "alle")}>{tt("Offene Schichten")}</button>
-            <button type="button" className="v2e-knopf" aria-pressed={liste69 === "ueberfaellig"} data-geste="v2l-ueberfaellig" disabled={!offen.gelesen} title={offen.gelesen ? undefined : tt("Offene Schichten noch nicht gelesen")} onClick={() => setListe69(liste69 === "ueberfaellig" ? null : "ueberfaellig")}>{tt("Überfällige")}{offen.gelesen ? ` · ${offen.ueberfaellig}` : ""}</button>
+            <button type="button" className="v2e-knopf" aria-pressed={liste69 === "ueberfaellig"} data-geste="v2l-ueberfaellig" disabled={!offen.gelesen} title={offen.gelesen ? undefined : tt("Offene Schichten noch nicht gelesen")} onClick={() => setListe69(liste69 === "ueberfaellig" ? null : "ueberfaellig")}>{tt("Überfällige")}{offen.gelesen ? ` · ${offen.ueberfaellig}` : ""}</button>{lageGestenDazu({ eintraege: alle, setWahl, dossierAn, setDossier })}{/* QUELLEN L2 (concept:v2_lage_gesten_1218 ; AUS : rien) */}
           </div>
         </div>
         {zeig69 ? (zeig69.length ? <ul className="v2l-offen" data-v2l-liste69={liste69}>{zeig69.map((s) => (
