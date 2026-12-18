@@ -10302,43 +10302,43 @@
    "schritte": [
     {
      "geste": "tagesbericht.tagSpeichern",
-     "profil": "mitarbeiter",
+     "profil": "teamleiter",
      "ecran": "Mein Tagesbericht › Tag",
      "beleg": null
     },
     {
      "geste": "tagesbericht.vorschlagHerkunftSetzen",
-     "profil": "mitarbeiter",
+     "profil": "teamleiter",
      "ecran": null,
      "beleg": null
     },
     {
      "geste": "tagesbericht.vorschlagAbschalten",
-     "profil": "mitarbeiter",
+     "profil": "teamleiter",
      "ecran": null,
      "beleg": null
     },
     {
      "geste": "tagesbericht.zielbezugSetzen",
-     "profil": "mitarbeiter",
+     "profil": "teamleiter",
      "ecran": null,
      "beleg": null
     },
     {
      "geste": "tagesbericht.vorratAlsAufgabe",
-     "profil": "mitarbeiter",
+     "profil": "teamleiter",
      "ecran": null,
      "beleg": null
     },
     {
      "geste": "tagesbericht.gfPunktSetzen",
-     "profil": "mitarbeiter",
+     "profil": "teamleiter",
      "ecran": "Mein Tagesbericht › Tag › Braucht GF",
      "beleg": null
     },
     {
      "geste": "tagesbericht.gfPunktZurueckziehen",
-     "profil": "mitarbeiter",
+     "profil": "teamleiter",
      "ecran": null,
      "beleg": null
     }
@@ -20237,7 +20237,7 @@
      "geste": "ketten.baustelle_anlegen",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:150"
+     "beleg": "src/lib/ketten/neuerAuftrag.js:56"
     },
     {
      "geste": "ketten.machbarkeit_entscheiden",
@@ -30881,7 +30881,9 @@
    "urteil": "veraltet",
    "durch": [],
    "spuren": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/modules/planspiel1215/host/planspiel.gen.js",
@@ -30893,6 +30895,7 @@
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
    ],
    "quellen": [
@@ -31059,12 +31062,13 @@
    "urteil": "veraltet",
    "durch": [],
    "spuren": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
     "src/modules/planspiel1215/host/planspiel.gen.js",
-    "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/tagesbericht/netzVorschlaege.js",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -31073,6 +31077,7 @@
     "supabase/migrations/20261202000520_netz_echt_alles.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
    ],
    "quellen": [
@@ -31089,6 +31094,8 @@
    "urteil": "veraltet",
    "durch": [],
    "spuren": [
+    "src/lib/altWeg1217.gen.json",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/modules/planspiel1215/host/planspiel.gen.js",
@@ -31111,13 +31118,20 @@
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261208021000_netz_frist_mindest.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261214120900_netz_wortliste_schnell.sql",
+    "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
+    "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
     "supabase/rollback/20261204100040_netz_reglage_schutz_5_inverse.sql",
     "supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql",
     "supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql",
-    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
+    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
+    "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
+    "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
    ],
    "quellen": [
     {
@@ -31263,7 +31277,9 @@
    "urteil": "veraltet",
    "durch": [],
    "spuren": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
@@ -31275,6 +31291,7 @@
     "supabase/migrations/20261204200500_netz_verteilung.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
    ],
    "quellen": [
@@ -31532,9 +31549,7 @@
    "id": "inventur",
    "urteil": "veraltet",
    "durch": [],
-   "spuren": [
-    "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json"
-   ],
+   "spuren": [],
    "quellen": [
     {
      "quelle": "B3",
@@ -31549,7 +31564,9 @@
    "urteil": "veraltet",
    "durch": [],
    "spuren": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
@@ -31573,13 +31590,20 @@
     "supabase/migrations/20261208000700_netz_profil_verteilung_v3.sql",
     "supabase/migrations/20261208021000_netz_frist_mindest.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261214120900_netz_wortliste_schnell.sql",
+    "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
+    "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
     "supabase/rollback/20261204100040_netz_reglage_schutz_5_inverse.sql",
     "supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql",
     "supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql",
-    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
+    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
+    "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
+    "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
    ],
    "quellen": [
     {
@@ -32058,11 +32082,12 @@
    "urteil": "veraltet",
    "durch": [],
    "spuren": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/modules/planspiel1215/host/planspiel.gen.js",
-    "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
@@ -32070,6 +32095,7 @@
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
    ],
    "quellen": [
@@ -32086,7 +32112,9 @@
    "urteil": "veraltet",
    "durch": [],
    "spuren": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
     "src/modules/planspiel1215/host/planspiel.gen.js",
@@ -32096,6 +32124,7 @@
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
    ],
    "quellen": [
@@ -32112,11 +32141,12 @@
    "urteil": "veraltet",
    "durch": [],
    "spuren": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/modules/planspiel1215/host/planspiel.gen.js",
-    "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
@@ -32124,6 +32154,7 @@
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
    ],
    "quellen": [
@@ -32176,7 +32207,9 @@
    "urteil": "veraltet",
    "durch": [],
    "spuren": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
@@ -32199,13 +32232,20 @@
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261208000700_netz_profil_verteilung_v3.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261214120900_netz_wortliste_schnell.sql",
+    "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
+    "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
     "supabase/rollback/20261204100040_netz_reglage_schutz_5_inverse.sql",
     "supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql",
     "supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql",
-    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
+    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
+    "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
+    "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
    ],
    "quellen": [
     {
@@ -32285,6 +32325,8 @@
    "urteil": "veraltet",
    "durch": [],
    "spuren": [
+    "src/lib/altWeg1217.gen.json",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/modules/planspiel1215/host/planspiel.gen.js",
@@ -32308,13 +32350,20 @@
     "supabase/migrations/20261208000700_netz_profil_verteilung_v3.sql",
     "supabase/migrations/20261208021000_netz_frist_mindest.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261214120900_netz_wortliste_schnell.sql",
+    "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
+    "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
     "supabase/rollback/20261204100040_netz_reglage_schutz_5_inverse.sql",
     "supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql",
     "supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql",
-    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
+    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
+    "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
+    "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
    ],
    "quellen": [
     {
@@ -32330,7 +32379,9 @@
    "urteil": "veraltet",
    "durch": [],
    "spuren": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
@@ -32343,6 +32394,7 @@
     "supabase/migrations/20261206110300_netz_kunde_stufe3_rechnung.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
    ],
    "quellen": [
@@ -32359,12 +32411,13 @@
    "urteil": "veraltet",
    "durch": [],
    "spuren": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
     "src/modules/planspiel1215/host/planspiel.gen.js",
-    "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/tagesbericht/profilVerteilungV3.json",
@@ -32384,13 +32437,20 @@
     "supabase/migrations/20261208000700_netz_profil_verteilung_v3.sql",
     "supabase/migrations/20261208021000_netz_frist_mindest.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261214120900_netz_wortliste_schnell.sql",
+    "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
+    "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261201001300_netz_motor_schutz_stufen_inverse.sql",
     "supabase/rollback/20261201001500_netz_motor_schutz_einstellungen_3_inverse.sql",
     "supabase/rollback/20261201003500_netz_motor_schutz_4_inverse.sql",
     "supabase/rollback/20261202000480_netz_schutz_erweitert_inverse.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql",
-    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
+    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
+    "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
+    "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
    ],
    "quellen": [
     {
@@ -32649,7 +32709,9 @@
    "urteil": "veraltet",
    "durch": [],
    "spuren": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
@@ -32672,13 +32734,20 @@
     "supabase/migrations/20261208000700_netz_profil_verteilung_v3.sql",
     "supabase/migrations/20261208021000_netz_frist_mindest.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261214120900_netz_wortliste_schnell.sql",
+    "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
+    "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
     "supabase/rollback/20261204100040_netz_reglage_schutz_5_inverse.sql",
     "supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql",
     "supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql",
-    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
+    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
+    "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
+    "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
    ],
    "quellen": [
     {
@@ -32847,7 +32916,9 @@
   {
    "id": "altfall_klaerung",
    "dateien": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/modules/planspiel1215/host/planspiel.gen.js",
@@ -32859,18 +32930,20 @@
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
    ]
   },
   {
    "id": "auslagen",
    "dateien": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
     "src/modules/planspiel1215/host/planspiel.gen.js",
-    "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/tagesbericht/netzVorschlaege.js",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -32879,12 +32952,15 @@
     "supabase/migrations/20261202000520_netz_echt_alles.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
    ]
   },
   {
    "id": "ausschreibung_angebot",
    "dateien": [
+    "src/lib/altWeg1217.gen.json",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/modules/planspiel1215/host/planspiel.gen.js",
@@ -32907,19 +32983,28 @@
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261208021000_netz_frist_mindest.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261214120900_netz_wortliste_schnell.sql",
+    "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
+    "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
     "supabase/rollback/20261204100040_netz_reglage_schutz_5_inverse.sql",
     "supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql",
     "supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql",
-    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
+    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
+    "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
+    "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
    ]
   },
   {
    "id": "eingangsrechnung",
    "dateien": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
@@ -32931,19 +33016,20 @@
     "supabase/migrations/20261204200500_netz_verteilung.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
    ]
   },
   {
    "id": "inventur",
-   "dateien": [
-    "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json"
-   ]
+   "dateien": []
   },
   {
    "id": "jahresabschluss",
    "dateien": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
@@ -32967,13 +33053,20 @@
     "supabase/migrations/20261208000700_netz_profil_verteilung_v3.sql",
     "supabase/migrations/20261208021000_netz_frist_mindest.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261214120900_netz_wortliste_schnell.sql",
+    "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
+    "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
     "supabase/rollback/20261204100040_netz_reglage_schutz_5_inverse.sql",
     "supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql",
     "supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql",
-    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
+    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
+    "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
+    "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
    ],
    "nicht_anfassen": [
     "src/modules/tagesbericht/demo.js"
@@ -32982,11 +33075,12 @@
   {
    "id": "projekt_wochenstatus",
    "dateien": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/modules/planspiel1215/host/planspiel.gen.js",
-    "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
@@ -32994,13 +33088,16 @@
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
    ]
   },
   {
    "id": "prozess_verbesserung",
    "dateien": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
     "src/modules/planspiel1215/host/planspiel.gen.js",
@@ -33010,17 +33107,19 @@
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
    ]
   },
   {
    "id": "qm_jahresbewertung",
    "dateien": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/modules/planspiel1215/host/planspiel.gen.js",
-    "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
@@ -33028,13 +33127,16 @@
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
    ]
   },
   {
    "id": "rechnung_verfolgung",
    "dateien": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
@@ -33057,18 +33159,27 @@
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261208000700_netz_profil_verteilung_v3.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261214120900_netz_wortliste_schnell.sql",
+    "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
+    "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
     "supabase/rollback/20261204100040_netz_reglage_schutz_5_inverse.sql",
     "supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql",
     "supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql",
-    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
+    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
+    "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
+    "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
    ]
   },
   {
    "id": "steuer_finanzamt",
    "dateien": [
+    "src/lib/altWeg1217.gen.json",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/modules/planspiel1215/host/planspiel.gen.js",
@@ -33092,19 +33203,28 @@
     "supabase/migrations/20261208000700_netz_profil_verteilung_v3.sql",
     "supabase/migrations/20261208021000_netz_frist_mindest.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261214120900_netz_wortliste_schnell.sql",
+    "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
+    "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
     "supabase/rollback/20261204100040_netz_reglage_schutz_5_inverse.sql",
     "supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql",
     "supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql",
-    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
+    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
+    "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
+    "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
    ]
   },
   {
    "id": "storno_ausgangsrechnung",
    "dateien": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
@@ -33117,18 +33237,20 @@
     "supabase/migrations/20261206110300_netz_kunde_stufe3_rechnung.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
    ]
   },
   {
    "id": "strafzettel",
    "dateien": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
     "src/modules/planspiel1215/host/planspiel.gen.js",
-    "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/tagesbericht/profilVerteilungV3.json",
@@ -33148,13 +33270,20 @@
     "supabase/migrations/20261208000700_netz_profil_verteilung_v3.sql",
     "supabase/migrations/20261208021000_netz_frist_mindest.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261214120900_netz_wortliste_schnell.sql",
+    "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
+    "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261201001300_netz_motor_schutz_stufen_inverse.sql",
     "supabase/rollback/20261201001500_netz_motor_schutz_einstellungen_3_inverse.sql",
     "supabase/rollback/20261201003500_netz_motor_schutz_4_inverse.sql",
     "supabase/rollback/20261202000480_netz_schutz_erweitert_inverse.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql",
-    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
+    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
+    "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
+    "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
    ],
    "nicht_anfassen": [
     "src/modules/tagesbericht/rejeuReglage.js",
@@ -33164,7 +33293,9 @@
   {
    "id": "ust_bwa",
    "dateien": [
+    "src/lib/altWeg1217.gen.json",
     "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
@@ -33187,13 +33318,20 @@
     "supabase/migrations/20261208000700_netz_profil_verteilung_v3.sql",
     "supabase/migrations/20261208021000_netz_frist_mindest.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/migrations/20261214120900_netz_wortliste_schnell.sql",
+    "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
+    "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
+    "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
     "supabase/rollback/20261204100040_netz_reglage_schutz_5_inverse.sql",
     "supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql",
     "supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql",
-    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
+    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql",
+    "supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql",
+    "supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql",
+    "supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql"
    ]
   }
  ],
