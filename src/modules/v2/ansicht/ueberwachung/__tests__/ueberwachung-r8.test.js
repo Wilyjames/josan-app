@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
-import { SERVER_JOBS, BROWSER, bereichVonJob } from "../register.js";
+import { SERVER_JOBS, BROWSER, DURCH, bereichVonJob } from "../register.js";
 import { ueberwachungBild, zeitText } from "../modell.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
@@ -63,6 +63,24 @@ describe("image", () => {
     expect(s["push-uhr"].zustand).toBe("nicht eingeplant");
     expect(b.bereiche.find((x) => x.bereich === "Zwilling und Vernetzung").browser.map((x) => x.id)).toEqual(["vernetzung-faellig"]);
   });
+  it("enquête cron 18.12 : dokumente-ablauf et erinnerungen-verarbeiten sans job propre → « durch waechter-uhr » (preuve dans le tick)", () => {
+    expect(Object.keys(DURCH).sort()).toEqual(["dokumente-ablauf", "erinnerungen-verarbeiten"]);
+    const tick = fs.readFileSync(path.join(WURZEL, "supabase/migrations/20261130194100_material_rueckgabe_server.sql"), "utf8");
+    expect(tick).toContain("select public.dokumente_ablauf_pruefen()");
+    expect(tick).toContain("select public.erinnerungen_verarbeiten()");
+    for (const n of Object.keys(DURCH)) expect(SERVER_JOBS).toContain(n);
+    const lauf = (jobs) => Object.fromEntries(ueberwachungBild({ stand: "2026-12-18T18:00:00Z", quellen: [], jobs }).bereiche.flatMap((x) => x.server).map((x) => [x.name, x]));
+    const an = lauf([{ name: "waechter-uhr", zeitplan: "*/5 * * * *", aktiv: true, zuletzt: "2026-12-18T17:55:00Z", status: "succeeded" }]);
+    expect(an["dokumente-ablauf"]).toMatchObject({ zustand: "durch waechter-uhr", durch: "waechter-uhr", zeitplan: "*/5 * * * *", zuletzt: "Fr 18.12., 18:55", status: "erfolgreich" });
+    expect(an["erinnerungen-verarbeiten"].zustand).toBe("durch waechter-uhr");
+    expect(an["waechter-uhr"].zustand).toBe("eingeplant");
+    expect(an["push-uhr"]).toMatchObject({ zustand: "nicht eingeplant", durch: null });
+    expect(lauf([{ name: "waechter-uhr", zeitplan: "*/5 * * * *", aktiv: false }])["dokumente-ablauf"].zustand).toBe("durch waechter-uhr · ausgeschaltet");
+    expect(lauf([])["erinnerungen-verarbeiten"]).toMatchObject({ zustand: "nicht eingeplant", durch: null });
+    const eigen = lauf([{ name: "dokumente-ablauf", zeitplan: "0 7 * * *", aktiv: true }, { name: "waechter-uhr", zeitplan: "*/5 * * * *", aktiv: true }]);
+    expect(eigen["dokumente-ablauf"]).toMatchObject({ zustand: "eingeplant", durch: null, zeitplan: "0 7 * * *" });
+  });
+
   it("zeitText : heure d'hiver et d'été de Berlin", () => {
     expect(zeitText("2026-12-14T17:00:00Z")).toBe("Mo 14.12., 18:00");
     expect(zeitText("2026-07-13T16:00:00Z")).toBe("Mo 13.07., 18:00");

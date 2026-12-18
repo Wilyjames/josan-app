@@ -9,13 +9,17 @@ export { quellenLesen } from "./quellen.js";
 import { werteAus } from "./werte.js";
 import { quellenLesen, rechteAus, schritteAus, LESER } from "./quellen.js";
 import { alleLesen, ficheLeser } from "./leser.js";
-import { projekteDerWoche } from "./quellenLeser.js";
+import { projekteDerWoche, ketteAus } from "./quellenLeser.js";
+import { baustellenQuellen, baustellenNamenLesen, lesezeit } from "./baustellenQuelle.js"; import { lesenBaustellen } from "../lesen/baustellen.js";   // BAUSTELLEN 1218 (AUS : rien)
 import { einstellenBauen, eingabeAus, einstellenZusatz, autonomieWert, sollZusatz, sollGestenAn, sollGestenWert } from "./gestenBruecke.js";
 import { autopilotNetzAn, autopilotZusatz, netzZusatz, a3Wert } from "./gestenBruecke.js";
 import { tor } from "../../zwillingRegler/leitstand/laden.js";
-import { PLANSPIEL_LEITUNG, jumeauLiveAn } from "./schalter.js"; import { pulsRelesenBauen } from "./pulsLesen.js";   /* JUMEAU LIVE 1218 · E2 (AUS : rien) */ import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js";
+import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, jumeauLiveAn, baustellenAn } from "./schalter.js"; import { pulsRelesenBauen } from "./pulsLesen.js";   /* JUMEAU LIVE 1218 · E2 (AUS : rien) */ import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js";
 import { createRoot } from "react-dom/client";
 import Einstellen from "./einstellen/Einstellen.jsx";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
+import { innenMotorAn, innenQuellen, innenStammdatenLesen } from "./innen.js"; import { innenMotorBauen } from "./innenMotor.jsx";   // INTÉRIEURS 1218 (AUS : rien)
+// les vues des intérieurs (PLANSPIEL-2 / PLANSPIEL-3) : un morceau à part, chargé à la première ouverture d'un intérieur
+const innenAnsichtLaden = (domaene) => import("./innenAnsichten.js").then((m) => m.ansichtFuer(domaene));
 
 // « Du bist dran » : les entrées « dran » du lecteur des Abläufe ; null = pas lu (« nicht gelesen »), jamais une liste inventée.
 // « Du bist dran » : d'abord le lecteur O1 (dossiers en cours, { art: "dran", name, nr, von, schritt, frist }) ; s'il n'a pas pu
@@ -44,6 +48,16 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   app.meineSchritte = schritteAusLesen(lesen.ablaeufe, q.meinZwilling);
   // HOTFIX 16.12 : les vrais projets de la semaine (au plus 3) à la place des chantiers inventés ; null = pas lu
   try { app.projekte = projekteDerWoche(q.leitstand || null, heute); } catch { app.projekte = null; }
+  // BAUSTELLEN 1218 (planspiel:baustellen_1218) : toutes les Baustellen réelles, KW par KW, sans aucun nom de personne ; le carnet
+  // des Stammdaten (noms seulement) est relu à chaque lecture complète, gardé lors d'une relecture ciblée. AUS : rien n'est lu, aucun champ.
+  if (baustellenAn()) {
+    if (!teil || !Object.prototype.hasOwnProperty.call(q, "baustellenNamen")) { q.baustellenNamen = await baustellenNamenLesen(); q.baustellenNamenAm = new Date().toISOString(); }
+    try {
+      const v = ketteAus(q.leitstand || null, heute);
+      app.baustellen = lesenBaustellen({ baustellen: baustellenQuellen({ leitstand: q.leitstand || null, namenBuch: q.baustellenNamen, standard: v && v.fenster ? v.fenster.montag : null, gelesenAm: lesezeit(q.leitstand), namen: PLANSPIEL_PROFILE.includes(profil) /* le bureau voit les noms (le Chef, 18.12. 19:23) */ }) }, { profil, heute });
+      app.baustellen.adressbuchAm = Array.isArray(q.baustellenNamen) ? q.baustellenNamenAm || null : null;
+    } catch { app.baustellen = null; }
+  }
   app.lesen = lesen;
   // O7 : un chunk à part (fiche.js + son relevé, ≈ 140 ko gz), attendu à l'ouverture de l'onglet. KORREKTUR 16.12 (lot 3) : le
   // chargement « à la demande » du lot 1 est retiré — tant que la fiche n'était pas là, la ville retombait sur le nom de la
@@ -103,5 +117,15 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
     const el2 = zusatz.length ? { ...element, einstellungen: [...((element && element.einstellungen) || []), ...zusatz] } : element;
     try { app._o5 = createRoot(el); app._o5.render(<Einstellen element={el2} profil={profil} rechte={rechte} porten={porten} />); } catch (e) { console.error(e); }
   };
+  // INTÉRIEURS 1218 (planspiel:innen_ansicht_1218, AUS : rien n'est lu ni posé) : un clic sur un élément de la ville → son univers.
+  // Une lecture de plus, le carnet des Stammdaten (noms des Baustellen, [{ id, name }] des Mitarbeiter ; la même que la ville),
+  // gardée lors d'une relecture ciblée ; les autres sources sont celles déjà lues (q). Une couche ouverte se relit (E2).
+  if (innenMotorAn()) {
+    if (!teil || !Object.prototype.hasOwnProperty.call(q, "innenStamm")) q.innenStamm = await innenStammdatenLesen();
+    const st = q.innenStamm || {};
+    app._innenQ = innenQuellen(q, { stammdatenMitarbeiter: st.mitarbeiter || null, baustellenNamen: st.carnet || null });
+    app.innen = innenMotorBauen({ app, profil, heute, ansichtLaden: innenAnsichtLaden });
+    if (app._innenSchicht) app.innen.neu();
+  }
   return app;
 }

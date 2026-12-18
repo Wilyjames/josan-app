@@ -26,7 +26,7 @@
 //  arrive en argument (`bedarfMelden({ repo })`), et le banc
 //  (t8-bedarf-vom-plan) lit tout cela sans écran.
 // ============================================================
-import { clean, gleicherName } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js"; import { pontEnde } from "../../lib/vernetzung/pontHoerer.js";   // LOT 57 : le pont (clé vernetzung:pont_1218, AUS : rien)
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { niemandVorOrt, effektiveZelle } from "../../lib/woche.js";
 import { tageInFolge, istNachtschicht } from "./entscheidung.js";
@@ -136,7 +136,7 @@ export async function bedarfMelden({ repo, dossier, akteur = "", kreis = planKre
   const alle = await repo.liste();
   const da = bedarfDejaOffen(alle, { maId: dossier.mitarbeiterId, name: dossier.mitarbeiterName }, dossier.baustelle);
   if (da) return { status: "laeuft", eintrag: da };
-  const eintrag = await repo.entscheidungFesthalten(dossier, clean(akteur) || dossier.entschiedenVon);
+  const eintrag = await repo.entscheidungFesthalten(dossier, clean(akteur) || dossier.entschiedenVon); pontEnde("unterkunft.ablauf.wochenplanBedarf", eintrag && eintrag.id, eintrag);
   return { status: "angelegt", eintrag };
 }
 
@@ -240,6 +240,6 @@ export async function bedarfMeldenKreis({ repo, dossier, akteur = "" } = {}) {
     return { status: "laeuft", eintrag: da };
   }
   const neu = { ...dossier, von: rest.von, bis: rest.bis };
-  const eintrag = await repo.entscheidungFesthalten(neu, clean(akteur) || dossier.entschiedenVon);
+  const eintrag = await repo.entscheidungFesthalten(neu, clean(akteur) || dossier.entschiedenVon); pontEnde("unterkunft.ablauf.wochenplanBedarf", eintrag && eintrag.id, eintrag);
   return { status: "angelegt", eintrag };
 }

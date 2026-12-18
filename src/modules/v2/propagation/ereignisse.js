@@ -16,6 +16,9 @@
 //  Rien n'est retiré : une ligne sans source reste dans le catalogue, avec son état.
 // ============================================================
 
+import { l2DefId } from "./l2.js";   // V2-TERRAIN L2 (18.12) : clé concept:v2_befund_l2_1218, AUS = rien ne change
+import { r10DefId } from "./r10.js";   // V2-TERRAIN R10 (18.12) : clé concept:v2_ereignisse_r10_1218, AUS = rien ne change
+
 /** Les profils qui réagissent, recopiés de `zwilling_ereignis_profile` (branche `v_alt`, la liste sûre). */
 export const SERVER_PROFILE = Object.freeze({
   krankmeldung: ["einsatzleiter", "lohn", "fahrgemeinschaft", "unterkunft"],
@@ -109,7 +112,7 @@ export const EREIGNISSE = Object.freeze([
 ]);
 
 export const ereignisDef = (id) => EREIGNISSE.find((e) => e.id === id) || null;
-export const ereignisDefFuerArt = (art) => EREIGNISSE.find((e) => e.art === art) || null;
+export const ereignisDefFuerArt = (art) => EREIGNISSE.find((e) => e.art === art) || ereignisDef(r10DefId(art)) || ereignisDef(l2DefId(art)) || null;   // R10 (18.12) : + les arts du serveur R10, clé AN seulement (AUS : null comme hier)
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
@@ -120,7 +123,7 @@ export function ereignisNormalisieren(e) {
   if (!e || typeof e !== "object") return null;
   const def = ereignisDef(txt(e.typ)) || ereignisDefFuerArt(txt(e.art));
   if (!def) return null;
-  const art = def.art || def.id;
+  const art = def.art || (r10DefId(txt(e.art)) === def.id ? txt(e.art) : def.id);   // R10 (18.12) : l'art du serveur garde son nom (id = celui du serveur) ; AUS : def.art || def.id comme hier
   const objektArt = txt(e.objektArt) || def.objektArt;
   const objektRef = txt(e.objektRef);
   if (!objektRef) return null;

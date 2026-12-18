@@ -1,0 +1,67 @@
+{
+ "viewport": 1280,
+ "rolle": "chefin",
+ "cpu": 4,
+ "netz": "fast3g",
+ "prod_schluessel": 275,
+ "anmeldung": {
+  "formular_ms": 4026,
+  "lcp_ms": 3828,
+  "interaktiv_ms": 39855,
+  "js_kb": 4133,
+  "js_n": 8,
+  "req_n": 16,
+  "lange": {
+   "n": 10,
+   "summe": 1539,
+   "max": 689
+  }
+ },
+ "start": {
+  "menue_ms": 6813,
+  "ruhe_ms": 126764,
+  "js_kb_bis_menue": 770,
+  "js_n_bis_menue": 7,
+  "req_n_bis_menue": 50,
+  "js_kb_bis_ruhe": 5179,
+  "req_n_bis_ruhe": 323,
+  "lange": {
+   "n": 50,
+   "summe": 8814,
+   "max": 601
+  }
+ },
+ "schirme": [
+  {
+   "schirm": "view:plan",
+   "gefunden": true,
+   "ms": 90493,
+   "netz_ms": 90493,
+   "js_kb": 35,
+   "js_n": 3,
+   "req_n": 94,
+   "lange": {
+    "n": 31,
+    "summe": 5734,
+    "max": 654
+   },
+   "titel": "Disposition"
+  },
+  {
+   "schirm": "view:lage",
+   "gefunden": true,
+   "ms": 89689,
+   "netz_ms": 89689,
+   "js_kb": 0,
+   "js_n": 0,
+   "req_n": 197,
+   "lange": {
+    "n": 23,
+    "summe": 5064,
+    "max": 985
+   },
+   "titel": "Assistenz"
+  }
+ ],
+ "fremd_abgewiesen": 0
+}
