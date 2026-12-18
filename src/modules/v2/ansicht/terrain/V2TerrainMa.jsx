@@ -62,7 +62,7 @@ export function TerrainMaKarte({ sicht, kopie = false, onZiel = null, onPlan = n
         {sicht.zustand === "nicht_gelesen" ? (
           <div className="v2t-m" data-art="offen"><svg viewBox="0 0 20 20" aria-hidden="true">{IKON.offen}</svg>
             <div><span className="v2t-wort">{tt("Noch nicht geprüft")}</span><p className="v2t-satz">{tt(MA_TEXTE.nichtGelesen)}</p>
-              <button type="button" className="v2e-knopf" data-haupt="" data-geste="v2t-erneut" disabled={!onErneut} onClick={() => onErneut && onErneut()}>{tt(MA_TEXTE.erneut)}</button></div></div>
+              <button type="button" className="v2e-knopf" data-haupt="" data-geste="v2t-erneut" disabled={!onErneut} title={onErneut ? undefined : tt("Gerade nicht möglich")} onClick={() => onErneut && onErneut()}>{tt(MA_TEXTE.erneut)}</button></div></div>
         ) : sicht.leer ? <p className="v2t-leer" data-v2t-leer="">{OK}{tt(MA_TEXTE.leer)}</p> : null}
         {sicht.meldungen.length ? (
           <ul className="v2t-liste">
