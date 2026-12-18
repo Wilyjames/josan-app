@@ -562,7 +562,7 @@ Calculé par programme à partir de la colonne « lignes » de ce document (scri
 | PARTIEL | 301 | dont **44 « moteur prod invisible »** au sens strict (règle codée et testée en prod, aucun écran) ; les autres : une partie existe (moteur ou V1), il manque l'écran, une donnée réelle ou un morceau de règle |
 | PAS FAIT | 36 | rien dans le code |
 | CONTREDIT | 2 | E1-150 (V2 réelle sans le correctif `hotfix:abdeckung_1214`), E1-402 (langues : la maison ne parle qu'allemand) |
-| NON VÉRIFIABLE | 29 | documentaire (21), paie → fenêtre B (2 : E1-205, E1-412), données de prod interdites ou parcours d'écran non rejoué (6) |
+| NON VÉRIFIABLE | 29 | documentaire, renvoi ou exemple (22) ; paie → fenêtre B (1 : E1-412 ; E1-205 est classé PARTIEL avec la même réserve paie) ; données de prod interdites ou parcours d'écran non rejoué (6 : E1-066, 093, 096, 115, 142, 143) |
 
 **Ce qu'il faut retenir, en une phrase par point :**
 1. **En production, la V2 ne se voit pas.** Les 13 moteurs sont en prod avec leurs clés AN, mais aucun fichier hors `src/modules/v2` ne les importe (vérifié sur `de7348af1b`).
