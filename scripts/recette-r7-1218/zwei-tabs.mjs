@@ -45,6 +45,7 @@ const GEHEIM = [ENV.pw, ENV.key];
 const log = (...t) => console.log(maskieren(t.join(" "), GEHEIM));
 const raus = (code, grund) => { console.error(maskieren(grund, GEHEIM)); process.exit(code); };
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
+const SCHALTER = String(opt("--schalter", "")).split(",").filter(Boolean).map((x) => x.split("=")).filter(([k, v]) => k && v);   // ROUGES R7-FIX : interrupteurs posés dans le monde À SEC (« clé=valeur », virgules)
 const WAHL = String(opt("--faelle", FAELLE.map((f) => f.id).join(","))).split(",").filter((id) => FAELLE.some((f) => f.id === id));
 
 {
@@ -73,6 +74,7 @@ async function serverTrocken() {
   const { weltBauen, KONTEN, PASSWORT } = await import("../r33/boot-bank/welt.mjs");
   const { PgRest } = await import("../r33/boot-bank/pgrest.mjs");
   const { db } = await weltBauen({ log: (s) => log("[welt] " + s) });
+  for (const [k, v] of SCHALTER) await db.query("update public.app_config set value = value || jsonb_build_object($1::text, $2::text) where key = 'read_from'", [k, v]);   // ROUGES R7-FIX : --schalter k=v (à sec seulement)
   const konto = KONTEN.find((k) => k.drole === "master");
   const rest = new PgRest(db, new Map(KONTEN.map((k) => [k.email, k])));
   const rpc = (name, a) => db.transaction(async (tx) => {
