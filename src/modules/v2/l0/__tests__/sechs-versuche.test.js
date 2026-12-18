@@ -1,5 +1,6 @@
 // ============================================================
 //  V2 · L0 (R-A, 16.12.2026) — LES SIX ESSAIS DU CONCEPT (ch. 03.3), REJOUÉS SUR DONNÉES FICTIVES.
+//  concept 3.3 (les six essais de la recette) — rejoués ici ; cité pour le registre (C2-MODELL, 19.12.2026).
 //  Pour chaque essai :
 //   ① AUS — le VRAI code avec les clés hotfix 1215 éteintes : le défaut d'ORIGINE, ligne citée. Ce n'est PAS l'état de prod :
 //      en prod (carte du 16.12 00:37Z) ces clés sont AN, correctif actif ;
