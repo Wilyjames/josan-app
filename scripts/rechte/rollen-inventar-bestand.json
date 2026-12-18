@@ -6,7 +6,7 @@
   "tor": 115,
   "admin_fest": 65,
   "empfaenger": 98,
-  "kein_recht": 55,
+  "kein_recht": 57,
   "standardliste": 33,
   "zuordnung": 36
  },
@@ -4643,6 +4643,28 @@
    "einordnung": "tor",
    "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
    "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. Recht hors des quatre règles de l'arbitrage : rangé au plus proche (liste de profils de bureau), à confirmer."
+  },
+  {
+   "sig": "sql:funktion:zwilling_buero_offen_lesen#and not ('lohn' = any (z.inhaber))#1",
+   "art": "sql",
+   "ort": "sql:funktion:zwilling_buero_offen_lesen():23",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "FILTRE qui EXCLUT la paie (ne décide d'aucun accès) : le lecteur du bureau (accès = zwilling_buero_garde(), 42501 sinon, sous concept:v2_zwilling_echt_1218) retire tout fait ouvert dont l'inhaber touche « lohn » ; le bureau voit MOINS, aucun rôle ne gagne de droit"
+  },
+  {
+   "sig": "sql:funktion:zwilling_buero_offen_lesen#and not ('lohn' = any (coalesce(public.zwilling_zeile_profile(k.profile), '{}'::text[])))), '[]'::jsonb),#1",
+   "art": "sql",
+   "ort": "sql:funktion:zwilling_buero_offen_lesen():24",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "FILTRE qui EXCLUT la paie (ne décide d'aucun accès) : le lecteur du bureau (accès = zwilling_buero_garde(), 42501 sinon, sous concept:v2_zwilling_echt_1218) retire tout fait ouvert dont la ligne de catalogue (profils) touche « lohn » ; le bureau voit MOINS, aucun rôle ne gagne de droit"
   }
  ],
  "nachtraege": [
@@ -4837,6 +4859,12 @@
    "basis": "reprise/pose-1217-k @ 84201a787f",
    "stellen": 81,
    "grund": "C24 · arbitrage de la coordination (18.12) : 81 stellen des lots 1214–1218 (planspiel1215, v2, signale1216, zwillingRegler, C25 leserRpc…) rangées avec la catégorie de rollen-inventar.mjs (tor 56, empfaenger 25) ; Anzeige-Tor im Client, Server-Recht maßgeblich ; tor 59 → 115, empfaenger 73 → 98 ; aucun code changé, rien d'élargi"
+  },
+  {
+   "am": "2026-12-19",
+   "basis": "reprise/pose-m-ergebnis-1218 @ b208e89f60",
+   "stellen": 2,
+   "grund": "P · pose m (arbitrage COORD) : migration 20261218510000 zwilling_buero_offen_lesen() l.23-24 — filtre qui exclut la paie (« lohn » = la donnée retirée, pas un rôle qui reçoit un droit ; l'accès reste zwilling_buero_garde()) ; kein_recht 55 → 57 ; rien d'élargi"
   }
  ]
 }
