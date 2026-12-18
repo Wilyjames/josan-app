@@ -121,7 +121,12 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   Build rc 0, 139 assets, 0 hôte.
 
 ## PRÉSENT
-- LOT 4e livré ; en attente de la coordination.
+- LOT 4f, branche reprise/v2-raccord-gesamt-1218 (depuis origin/reprise/pose-1217-k 533fe87f9c, qui porte le 4e).
+  Fait : (1) hook useLeser dans leserHook.js (lint = base) ; (2) gesamtEcht.js : gesamtPruefen sur le chemin réel, besoins
+  tirés de l'app (Zuordnung Fuhrpark, maison rattachée à la Baustelle, lignes de matériel du Kasten), Büro par fonction × jour,
+  « Geprüft: … · nicht geprüft: … (raison) » à la place de « nur Personal », lecture J−1/J+1 (affichage : la semaine),
+  V1 wochePruefen à côté, outils injectés (werkzeugTor.js), sicht par domaine. Banc gesamt-1218 13/13 UTC + Berlin.
+  En cours : affichage V1/Büro à l'écran, fiche (Planspiel), batterie, build.
 
 ## FUTUR
 - Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).
