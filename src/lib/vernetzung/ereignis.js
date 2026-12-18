@@ -20,7 +20,7 @@ import { FOLGEN_V8, ENDE_V8, KETTENENDE } from "./luecken.gen.js";   // V8 · so
 import { ereignisAn, lueckenAn } from "./leser.js";
 import { gestenAlle } from "./gesten.js";
 import { stufeHandeln, AUFTRAG_PORTEN } from "./ausfuehren.js";
-import { laufQuellen } from "./lauf.js";
+import { laufQuellen, wirkungAn } from "./lauf.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 async function rpc(name, args) {
@@ -80,7 +80,7 @@ export async function ereignisMelden({ art, ref, ablauf, ausgeloestVon = null } 
   const quellen = laufQuellen();
   const folgen = [];
   for (const f of folgenVon(a)) {
-    if (f.paie) { folgen.push({ folge: f.nach, tun: "paie", stufe: 0 }); continue; }
+    if (f.paie && !wirkungAn("lohn")) { folgen.push({ folge: f.nach, tun: "paie", stufe: 0 }); continue; }   // LOT 54 : clé vernetzung:wirkung_lohn_1217 AN → la suite de paie part comme les autres
     const g = gestenAlle().find((x) => x.ablauf === f.nach && x.schritt === f.schritt);
     if (!g) { folgen.push({ folge: f.nach, tun: "ohne_geste", stufe: null }); continue; }
     const h = await stufeHandeln({ geste: g.id, ablauf: f.nach, schritt: f.schritt, ausgeloestVon: a,

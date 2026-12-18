@@ -16,14 +16,14 @@ import { ABLAUF_DOMAENE } from "./domaenen.gen.js";
 import { autopilotStufe, AUTOPILOT_DOMAENEN } from "../autopilot/autopilot.js";
 import { DOMAENE as WIRKUNG_DOMAENE } from "./wirkung/index.js";
 
-export const WIRKUNG_DOMAENEN = Object.freeze(["verw", "plan", "terrain", "ln", "projekte", "res", "komm", "netz", "geld", "notation"]);
+export const WIRKUNG_DOMAENEN = Object.freeze(["verw", "plan", "terrain", "ln", "projekte", "res", "komm", "netz", "geld", "notation", "lohn"]);   // LOT 54 (18.12) : + lohn, sous sa propre clé (AUS : comme avant)
 export const wirkungSchalter = (domaene) => `vernetzung:wirkung_${domaene}_1217`;
 let karte = (k) => schalterAn(k);
 /** Bancs seulement : remplace le lecteur de la carte (null = le vrai). */
 export const wirkungKarteLesen = (k) => !!karte(k);   // V9a : les clés fines d'un domaine (ex. vernetzung:admin_tuer_1217), lues par la même carte
 export function wirkungKarteSetzen(f) { karte = typeof f === "function" ? f : (k) => schalterAn(k); }
 const an = (k) => { try { return karte(k) === true; } catch { return false; } };
-/** Vrai si la maîtresse, les exécuteurs (V5) ET la clé du domaine sont « an ». La paie n'a pas de domaine ici (V11). */
+/** Vrai si la maîtresse, les exécuteurs (V5) ET la clé du domaine sont « an ». La paie : sa clé vernetzung:wirkung_lohn_1217 (LOT 54). */
 export function wirkungAn(domaene) {
   return WIRKUNG_DOMAENEN.includes(domaene) && an(VERNETZUNG_SCHALTER) && ausfuehrerAn() && an(wirkungSchalter(domaene));
 }
@@ -34,7 +34,7 @@ export function wirkungAn(domaene) {
 export function laufQuellen() {
   const domaenen = {};
   for (const d of AUTOPILOT_DOMAENEN) { const n = autopilotStufe(d); if (n != null) domaenen[d] = n; }
-  return vernetzungQuellen({ ablaufDomaene: ABLAUF_DOMAENE, domaenen });
+  return vernetzungQuellen({ ablaufDomaene: ABLAUF_DOMAENE, domaenen, ...(wirkungAn("lohn") ? { lohnWirkung: true } : {}) });   // LOT 54 : paie reliée → plus de plafond 0 « Schutz: Lohn » (clé AUS : la source d'hier)
 }
 
 /** Les fichiers de branchement, chargés seulement sous leur clé. */
@@ -50,6 +50,7 @@ const LADER = Object.freeze({
   ln: domaeneLaden("ln"),   // V6.ln
   projekte: domaeneLaden("projekte"),   // V6.projekte
   notation: domaeneLaden("notation"),   // V6.notation
+  lohn: domaeneLaden("lohn"),   // V6.lohn (LOT 54)
 });
 const geladen = new Set();
 /** Charge les fichiers des domaines allumés (une fois chacun). → la liste des domaines chargés. */

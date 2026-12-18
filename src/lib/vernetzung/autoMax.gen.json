@@ -554,6 +554,12 @@
    "gesten": 1,
    "paie": false
   },
+  "D1.bestaetigung.istzeitNachholen": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true
+  },
   "D1.bestaetigung.maAntwortet": {
    "domaene": "plan",
    "deckel": 1,
@@ -1071,7 +1077,7 @@
   "D2.dokumentation.monatArchiv": {
    "domaene": "lohn",
    "deckel": 3,
-   "gesten": 1,
+   "gesten": 2,
    "paie": true
   },
   "D2.ln.anfordern": {
@@ -2077,6 +2083,12 @@
    "gesten": 9,
    "paie": false
   },
+  "D4.verwaltung.einsatzFreigabe": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true
+  },
   "D4.verwaltung.funktionenZuordnen": {
    "domaene": "verw",
    "deckel": 4,
@@ -2197,11 +2209,27 @@
    "gesten": 2,
    "paie": false
   },
+  "D4.zeitbefund.istFreigabe": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true
+  },
   "D4.zeitbefund.korrektur": {
    "domaene": "terrain",
    "deckel": 1,
    "gesten": 1,
    "paie": false
+  },
+  "D4.zeitbefund.lohnAbrechnung": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.zeitbefund.lohnAbrechnung.abrechnungSetzen",
+    "lo.zeitbefund.lohnAbrechnung.abrechnungZuruecknehmen"
+   ]
   },
   "D4.zeitbefund.namenUmhaengen": {
    "domaene": "terrain",
@@ -2221,11 +2249,705 @@
    "gesten": 2,
    "paie": false
   },
+  "D4.zeitbefund.stundenOhnePerson": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true
+  },
   "D5.assistent.dauerauftragVorbereiten": {
    "domaene": "netz",
    "deckel": 1,
    "gesten": 4,
    "paie": false
+  },
+  "DL.abwesenheit.auNachreichen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true
+  },
+  "DL.dateien.lohnExportAblegen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.dateien.lohnExportAblegen.lohnExportHinterlegen"
+   ]
+  },
+  "DL.lohn.abrechnungAblegen": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.abrechnungAblegen.abgerechnetHaken",
+    "lo.DL.lohn.abrechnungAblegen.abrechnungLesen"
+   ]
+  },
+  "DL.lohn.abrechnungLoeschenGlocke": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.abrechnungLoeschenGlocke.abrechnungGlockeZurueckziehen"
+   ]
+  },
+  "DL.lohn.abwesenheitHinweise": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.abwesenheitHinweise.abwesenheitHinweisZeigen",
+    "lo.DL.lohn.abwesenheitHinweise.krankSiebteWocheHinweis"
+   ]
+  },
+  "DL.lohn.ausgleichFolgemonat": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.ausgleichFolgemonat.ausgleichRechnen"
+   ]
+  },
+  "DL.lohn.azkEinstellungenPflegen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.azkEinstellungenPflegen.azkAuszahlungSetzen",
+    "lo.DL.lohn.azkEinstellungenPflegen.azkEinstellungSetzen",
+    "lo.DL.lohn.azkEinstellungenPflegen.azkModusSetzen"
+   ]
+  },
+  "DL.lohn.azkKorrektur": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 4,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.azkKorrektur.azkKorrekturZuruecknehmen",
+    "lo.DL.lohn.azkKorrektur.azkKorrigieren",
+    "lo.DL.lohn.azkKorrektur.azkVormonatGrundFragen",
+    "lo.DL.lohn.azkKorrektur.azkVormonatSetzen"
+   ]
+  },
+  "DL.lohn.azkMonatsentscheid": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 5,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.azkMonatsentscheid.azkEntscheiden",
+    "lo.DL.lohn.azkMonatsentscheid.azkMonatsentscheid",
+    "lo.DL.lohn.azkMonatsentscheid.azkSchlussauszahlung",
+    "lo.DL.lohn.azkMonatsentscheid.azkVorschlagAnwenden",
+    "lo.DL.lohn.azkMonatsentscheid.azkVorschlagRechnen"
+   ]
+  },
+  "DL.lohn.baustelleLoeschenLohnmonatSperre": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.baustelleLoeschenLohnmonatSperre.baustelleLoeschen"
+   ]
+  },
+  "DL.lohn.bueroDatevExport": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.bueroDatevExport.bueroDatevExportieren"
+   ]
+  },
+  "DL.lohn.bueroKonditionSetzen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.bueroKonditionSetzen.bueroKonditionEntfernen",
+    "lo.DL.lohn.bueroKonditionSetzen.bueroKonditionSetzen",
+    "lo.DL.lohn.bueroKonditionSetzen.bueroKonditionenSetzen"
+   ]
+  },
+  "DL.lohn.bueroMonatSchliessen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.bueroMonatSchliessen.bueroMonatOeffnen",
+    "lo.DL.lohn.bueroMonatSchliessen.bueroMonatSchliessen"
+   ]
+  },
+  "DL.lohn.bueroMonatUebernehmen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.bueroMonatUebernehmen.bueroKalenderVorschlag",
+    "lo.DL.lohn.bueroMonatUebernehmen.bueroMonatUebernehmen",
+    "lo.DL.lohn.bueroMonatUebernehmen.urlaubHalbtagVerbuchen"
+   ]
+  },
+  "DL.lohn.bueroPersonalPflegen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 4,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.bueroPersonalPflegen.bueroFicheAendern",
+    "lo.DL.lohn.bueroPersonalPflegen.bueroPersonAnlegen",
+    "lo.DL.lohn.bueroPersonalPflegen.bueroPersonLoeschen",
+    "lo.DL.lohn.bueroPersonalPflegen.bueroPersonWiederherstellen"
+   ]
+  },
+  "DL.lohn.bueroStundenErfassen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 4,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.bueroStundenErfassen.bueroBearbeiten",
+    "lo.DL.lohn.bueroStundenErfassen.bueroEintragen",
+    "lo.DL.lohn.bueroStundenErfassen.bueroLoeschen",
+    "lo.DL.lohn.bueroStundenErfassen.bueroWiederherstellen"
+   ]
+  },
+  "DL.lohn.bueroStundenPruefen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.bueroStundenPruefen.bueroMonatPruefen",
+    "lo.DL.lohn.bueroStundenPruefen.bueroPruefen",
+    "lo.DL.lohn.bueroStundenPruefen.bueroPruefungAufheben"
+   ]
+  },
+  "DL.lohn.datevPnrPflegen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.datevPnrPflegen.datevPnrSetzen",
+    "lo.DL.lohn.datevPnrPflegen.datevPnrUebernehmen"
+   ]
+  },
+  "DL.lohn.einsatzbereichUmstellen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.einsatzbereichUmstellen.einsatzbereichSetzen"
+   ]
+  },
+  "DL.lohn.einstellungSetzen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.einstellungSetzen.einstellungSetzen",
+    "lo.DL.lohn.einstellungSetzen.einstellungVersionAnlegen",
+    "lo.DL.lohn.einstellungSetzen.einstellungVorschau"
+   ]
+  },
+  "DL.lohn.feiertageListePflegen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.feiertageListePflegen.feiertagListeAendern"
+   ]
+  },
+  "DL.lohn.freigabe": {
+   "domaene": "lohn",
+   "deckel": 4,
+   "gesten": 5,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.freigabe.freigabeMelden",
+    "lo.DL.lohn.freigabe.freigabeSperrenPruefen",
+    "lo.DL.lohn.freigabe.freigabeSpiegeln",
+    "lo.DL.lohn.freigabe.freigabeZuruecknehmen",
+    "lo.DL.lohn.freigabe.freigeben"
+   ]
+  },
+  "DL.lohn.freigabeZuruecknehmen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.freigabeZuruecknehmen.freigabeZuruecknehmen",
+    "lo.DL.lohn.freigabeZuruecknehmen.sammelZuruecknehmen"
+   ]
+  },
+  "DL.lohn.fuhrparkAbzugEntscheiden": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 4,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.fuhrparkAbzugEntscheiden.fuhrparkAbzugAblehnen",
+    "lo.DL.lohn.fuhrparkAbzugEntscheiden.fuhrparkAbzugBestaetigen",
+    "lo.DL.lohn.fuhrparkAbzugEntscheiden.fuhrparkAbzugGlocke",
+    "lo.DL.lohn.fuhrparkAbzugEntscheiden.lohnEntscheidungenLesen"
+   ]
+  },
+  "DL.lohn.istzeitFehltHinweis": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.istzeitFehltHinweis.istzeitFehltZeigen"
+   ]
+  },
+  "DL.lohn.klaerungFall": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 8,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.klaerungFall.klaerungAnlegen",
+    "lo.DL.lohn.klaerungFall.klaerungAntworten",
+    "lo.DL.lohn.klaerungFall.klaerungFragen",
+    "lo.DL.lohn.klaerungFall.klaerungFreigeben",
+    "lo.DL.lohn.klaerungFall.klaerungGeklaert",
+    "lo.DL.lohn.klaerungFall.klaerungNummerVergeben",
+    "lo.DL.lohn.klaerungFall.klaerungSpiegeln",
+    "lo.DL.lohn.klaerungFall.klaerungVerwerfen"
+   ]
+  },
+  "DL.lohn.klaerungRueckweg": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.klaerungRueckweg.klaerungFreigabeZuruecknehmen",
+    "lo.DL.lohn.klaerungRueckweg.klaerungVerwerfen",
+    "lo.DL.lohn.klaerungRueckweg.klaerungVerwerfenZuruecknehmen"
+   ]
+  },
+  "DL.lohn.klaerungUeberfaellig": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.klaerungUeberfaellig.klaerungUeberfaelligZeigen"
+   ]
+  },
+  "DL.lohn.konditionDatiertWirken": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.konditionDatiertWirken.konditionenAnwenden"
+   ]
+  },
+  "DL.lohn.konditionSetzen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.konditionSetzen.konditionenSetzen",
+    "lo.DL.lohn.konditionSetzen.konditionenZuruecknehmen",
+    "lo.DL.lohn.konditionSetzen.stundenlohnSetzen"
+   ]
+  },
+  "DL.lohn.konditionenPflegen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 7,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.konditionenPflegen.aussendienstMarkieren",
+    "lo.DL.lohn.konditionenPflegen.datevPnrUebernehmen",
+    "lo.DL.lohn.konditionenPflegen.konditionenSetzen",
+    "lo.DL.lohn.konditionenPflegen.konfigSetzen",
+    "lo.DL.lohn.konditionenPflegen.vmaRegelSetzen",
+    "lo.DL.lohn.konditionenPflegen.wochenstundenSetzen",
+    "lo.DL.lohn.konditionenPflegen.zuschlagSatzEintragen"
+   ]
+  },
+  "DL.lohn.kraftstoffAbzugEntscheiden": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 6,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.kraftstoffAbzugEntscheiden.abzugBestaetigen",
+    "lo.DL.lohn.kraftstoffAbzugEntscheiden.abzugFolgemonat",
+    "lo.DL.lohn.kraftstoffAbzugEntscheiden.abzugVorschlagen",
+    "lo.DL.lohn.kraftstoffAbzugEntscheiden.lohnabzugAblehnen",
+    "lo.DL.lohn.kraftstoffAbzugEntscheiden.lohnabzugBestaetigen",
+    "lo.DL.lohn.kraftstoffAbzugEntscheiden.lohnabzugStornieren"
+   ]
+  },
+  "DL.lohn.kraftstoffNachreichenGutschrift": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.kraftstoffNachreichenGutschrift.belegNachreichen"
+   ]
+  },
+  "DL.lohn.lohnExport": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.lohnExport.datevExport",
+    "lo.DL.lohn.lohnExport.exportSpur"
+   ]
+  },
+  "DL.lohn.lohnRechnen": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.lohnRechnen.lohnVoll",
+    "lo.DL.lohn.lohnRechnen.weekEinsaetze"
+   ]
+  },
+  "DL.lohn.lohnmonatAbrechnen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 7,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.lohnmonatAbrechnen.abzuegeAnwenden",
+    "lo.DL.lohn.lohnmonatAbrechnen.abzuegeDatev",
+    "lo.DL.lohn.lohnmonatAbrechnen.abzuegeLesen",
+    "lo.DL.lohn.lohnmonatAbrechnen.datevExport",
+    "lo.DL.lohn.lohnmonatAbrechnen.freigabeRueckfrage",
+    "lo.DL.lohn.lohnmonatAbrechnen.lohnmonatBerechnen",
+    "lo.DL.lohn.lohnmonatAbrechnen.sammelNachweisPdf"
+   ]
+  },
+  "DL.lohn.mindestGrundPflicht": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.mindestGrundPflicht.mindestGrundPruefen"
+   ]
+  },
+  "DL.lohn.monatAbschluss": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 6,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.monatAbschluss.monatSchliessen",
+    "lo.DL.lohn.monatAbschluss.monatsabschlussOhnePersonen",
+    "lo.DL.lohn.monatAbschluss.monatsabschlussSpiegeln",
+    "lo.DL.lohn.monatAbschluss.monatsabschlussSpur",
+    "lo.DL.lohn.monatAbschluss.monatsbuecherArchivieren",
+    "lo.DL.lohn.monatAbschluss.vorschauMelden"
+   ]
+  },
+  "DL.lohn.monatsabschlussOeffnen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.monatsabschlussOeffnen.monatOeffnen",
+    "lo.DL.lohn.monatsabschlussOeffnen.monatSchluesselZuerst"
+   ]
+  },
+  "DL.lohn.monatsgrundlagenKorrigieren": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.monatsgrundlagenKorrigieren.azkVormonatSetzen",
+    "lo.DL.lohn.monatsgrundlagenKorrigieren.monatslistenSchreiben"
+   ]
+  },
+  "DL.lohn.nachweisAusgeben": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.nachweisAusgeben.nachweisErzeugt",
+    "lo.DL.lohn.nachweisAusgeben.nachweisSammelErzeugt"
+   ]
+  },
+  "DL.lohn.pruefAnomalien": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.pruefAnomalien.anomalienErkennen",
+    "lo.DL.lohn.pruefAnomalien.beifahrerKopf",
+    "lo.DL.lohn.pruefAnomalien.pruefungMelden"
+   ]
+  },
+  "DL.lohn.rechnungsausgangImport": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.rechnungsausgangImport.rechnungsausgangImportieren",
+    "lo.DL.lohn.rechnungsausgangImport.registerEinlesen"
+   ]
+  },
+  "DL.lohn.sammelFreigabe": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.sammelFreigabe.sammelFreigeben",
+    "lo.DL.lohn.sammelFreigabe.sammelPruefen",
+    "lo.DL.lohn.sammelFreigabe.sammelZuruecknehmen"
+   ]
+  },
+  "DL.lohn.sonderfaelleUmhaengen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.sonderfaelleUmhaengen.sonderfaelleUmhaengen"
+   ]
+  },
+  "DL.lohn.sonderfallAufheben": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.sonderfallAufheben.sonderfallAufheben"
+   ]
+  },
+  "DL.lohn.sonderfallSetzen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.sonderfallSetzen.sonderfallSetzen"
+   ]
+  },
+  "DL.lohn.stundenAbrechnen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.stundenAbrechnen.abrechnen"
+   ]
+  },
+  "DL.lohn.uezUmwandeln": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.uezUmwandeln.uezUmwandelnEintragen"
+   ]
+  },
+  "DL.lohn.urlaubKuerzungEntscheiden": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.urlaubKuerzungEntscheiden.urlaubKuerzungEntscheiden",
+    "lo.DL.lohn.urlaubKuerzungEntscheiden.urlaubKuerzungZuruecknehmen"
+   ]
+  },
+  "DL.lohn.vertragVerlaufNachtragen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.vertragVerlaufNachtragen.vertragVerlaufNachtragen"
+   ]
+  },
+  "DL.lohn.vorschussAbziehen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 5,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.vorschussAbziehen.abzugBestaetigenMitAusweg",
+    "lo.DL.lohn.vorschussAbziehen.abzugStornieren",
+    "lo.DL.lohn.vorschussAbziehen.abzugVerfuegbar",
+    "lo.DL.lohn.vorschussAbziehen.vorschussAbziehen",
+    "lo.DL.lohn.vorschussAbziehen.vorschussZielMonat"
+   ]
+  },
+  "DL.lohn.vorschussEntscheiden": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.vorschussEntscheiden.vorschussAbziehen",
+    "lo.DL.lohn.vorschussEntscheiden.vorschussAbzugMonatPruefen",
+    "lo.DL.lohn.vorschussEntscheiden.vorschussEntscheiden"
+   ]
+  },
+  "DL.lohnmonat.schreibversuchGeschlossen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohnmonat.schreibversuchGeschlossen.monatOeffnen",
+    "lo.DL.lohnmonat.schreibversuchGeschlossen.sperreAuswerten"
+   ]
+  },
+  "DL.lohnsaetze.stundensaetzeSpeichern": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 9,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohnsaetze.stundensaetzeSpeichern.blobSchreiben",
+    "lo.DL.lohnsaetze.stundensaetzeSpeichern.loehneAusStammdatenEntfernen",
+    "lo.DL.lohnsaetze.stundensaetzeSpeichern.saetzeSchreiben",
+    "lo.DL.lohnsaetze.stundensaetzeSpeichern.satzSchreiben",
+    "lo.DL.lohnsaetze.stundensaetzeSpeichern.satzSpiegeln",
+    "lo.DL.lohnsaetze.stundensaetzeSpeichern.satzZeileSetzen",
+    "lo.DL.lohnsaetze.stundensaetzeSpeichern.tabellenSpiegel",
+    "lo.DL.lohnsaetze.stundensaetzeSpeichern.zuschlaegeSchreiben",
+    "lo.DL.lohnsaetze.stundensaetzeSpeichern.zuschlaegeSpiegeln"
+   ]
+  },
+  "DL.lohnsaetze.tabellenAbgleichen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohnsaetze.tabellenAbgleichen.fichenAbgleichen",
+    "lo.DL.lohnsaetze.tabellenAbgleichen.lohnAbgleichen"
+   ]
+  },
+  "DL.netz.lohnSchrittZuteilen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.netz.lohnSchrittZuteilen.ablaufSchreiben",
+    "lo.DL.netz.lohnSchrittZuteilen.verteilungUebernehmen"
+   ]
+  },
+  "DL.netz.monatsabschlussLohn": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 4,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.netz.monatsabschlussLohn.monatsabschlussLohn.lnAbgleich",
+    "lo.DL.netz.monatsabschlussLohn.monatsabschlussLohn.lohnjournal",
+    "lo.DL.netz.monatsabschlussLohn.monatsabschlussLohn.lohnzahlungen",
+    "lo.DL.netz.monatsabschlussLohn.monatsabschlussLohn.tankAbzuege"
+   ]
+  },
+  "DL.netz.vorschuss": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.netz.vorschuss.messungVorschuss",
+    "lo.DL.netz.vorschuss.vorschuss.auszahlen"
+   ]
+  },
+  "DL.statistik.lohnkostenAblegen": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.statistik.lohnkostenAblegen.lohnkostenHinterlegen"
+   ]
+  },
+  "DL.statistik.lohnkostenBeimAbschluss": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.statistik.lohnkostenBeimAbschluss.lohnkostenBeimAbschluss"
+   ]
+  },
+  "DL.statistik.lohnkostenJeBaustelle": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.statistik.lohnkostenJeBaustelle.lohnkostenLesen"
+   ]
+  },
+  "DL.tagesbericht.lohnSignalZuteilen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.tagesbericht.lohnSignalZuteilen.signalSetzen"
+   ]
+  },
+  "DL.verwaltung.mitarbeiterUmbenennenLohnspur": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.verwaltung.mitarbeiterUmbenennenLohnspur.mitarbeiterUmbenennen"
+   ]
+  },
+  "DL.vorschau.monatAbschlussFrist": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.vorschau.monatAbschlussFrist.lohnbuchAuffaelligkeit"
+   ]
+  },
+  "DL.zeitbefund.sakraMeldungFremd": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": true
   },
   "fahrgemeinschaft.ablauf.aktualitaet": {
    "domaene": "res",
