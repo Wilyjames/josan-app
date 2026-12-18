@@ -15,7 +15,7 @@
 //                « Im Blick » ; tâches → la première liste où le profil agit ; zéro → la liste commune.
 //  La paie n'est pas lue (Lohn : rien). Aucun motif d'absence. Rien n'est écrit ni envoyé.
 // ============================================================
-import { zieleDerPeriode, zielStatusInfo, berlinTag } from "./zielPur.js";   // copie pure : koordination/logic.js tire la paie (keine-paie)
+import { zieleDerPeriode, zielStatusInfo } from "./zielPur.js";   // copie pure : koordination/logic.js tire la paie (keine-paie)
 
 export const PRIO_MAX = 3;
 const liste = (v) => (Array.isArray(v) ? v : []);
@@ -49,13 +49,10 @@ function zugewiesen(x, art, heute) {
     verb: art === "schritt" ? "Schritt erledigen" : "Auftrag übernehmen",
   };
 }
-/** I24 (relecture, B-A1) : l'échéance d'une action V2 = `frist` de mzModell (minute epoch), en jour de Berlin ; il n'y a
- *  pas de champ `datum` (lu avant : toujours null → action triée « sans échéance »). */
-const v2Tag = (a) => (Number.isInteger(a.frist) ? berlinTag(new Date(a.frist * 60000)) || null : iso(a.datum));
 /** Une action V2 de mzModell → la même forme (son urgence est celle de mzModell). */
 function ausV2(a) {
   return { key: `v2:${a.key}`, art: "v2", titel: `${a.verb} · Baustelle ${a.baustelle}`, funktion: a.fuer || "", fristText: a.fristText,
-    ergebnis: a.ergebnis, dringend: !!a.dringend, ueberfaellig: !!a.ueberschritten, frist: v2Tag(a), anker: "v2.mz.aufgaben", verb: a.verb, verdiktId: a.verdiktId };
+    ergebnis: a.ergebnis, dringend: !!a.dringend, ueberfaellig: !!a.ueberschritten, frist: a.datum || null, anker: "v2.mz.aufgaben", verb: a.verb, verdiktId: a.verdiktId };
 }
 const ordnen = (a, b) => (b.dringend - a.dringend) || (b.ueberfaellig - a.ueberfaellig)
   || String(a.frist || "9999").localeCompare(String(b.frist || "9999")) || (a.key < b.key ? -1 : 1);
