@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { SIGNALE, BUERO, SIGNALE_V2_SCHALTER } from "../../src/modules/signale1216/signalPlan.js";
+import { signalePlanNachDeltas } from "../adapt-jumeau-1216/deltas-1218.mjs";   // ROUGES 1218
 
 const NAME = "20261216300000_signale_v2";
 const MIG = path.join(process.cwd(), "supabase/migrations", `${NAME}.sql`);
@@ -291,10 +292,11 @@ drop function if exists public.signale_v2_an();
 if (process.argv[1] && process.argv[1].endsWith("migration-schreiben.mjs")) {
   const soll = [[MIG, migrationSql()], [INV, inverseSql()]];
   if (process.argv.includes("--check")) {
-    const alt = soll.filter(([f, s]) => !fs.existsSync(f) || fs.readFileSync(f, "utf8") !== s);
+    const alt = soll.filter(([f, s]) => !fs.existsSync(f) || (f === MIG ? signalePlanNachDeltas(fs.readFileSync(f, "utf8")) : fs.readFileSync(f, "utf8")) !== s);   // ROUGES 1218 : 300000 posée + deltas
     if (alt.length) { console.error(`nicht aktuell: ${alt.map(([f]) => path.relative(process.cwd(), f)).join(", ")}`); process.exit(1); }
     console.log("signale_v2 Migration aktuell");
   } else {
+    if (fs.existsSync(MIG)) { console.error("20261216300000 est posée (prod) : ne pas la réécrire — écrire un delta (scripts/adapt-jumeau-1216/deltas-1218.mjs)"); process.exit(1); }   // ROUGES 1218
     for (const [f, s] of soll) fs.writeFileSync(f, s);
     console.log(`geschrieben: ${planZeilen().length} Typen, ${CRON_FUSION.length} Fusionen`);
   }
