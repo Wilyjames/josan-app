@@ -11,7 +11,8 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { tt } from "../../../i18n.js";
 import { v2SignalZustaendeAn } from "./schalter.js";
 import { MARKEN, ZUSTAND_WORT, markenStand, markenAbonnieren, markenTorSetzen, markenTorDa, markenLaden, markeSetzen } from "./marken.js";
-import { v2Signale } from "./signale.js";
+import { v2Signale, glockeZuordnen } from "./signale.js";
+import { v2Glocke } from "./signaleTor.js";
 import { tagVon } from "../kern/index.js";
 
 const SPALTEN = "dossier_id,profil,gelesen_am,uebernommen_am,ausgefuehrt_am,ergebnis_geprueft_am,version";
@@ -45,6 +46,8 @@ export function SignalMarken({ stand, engagementId, profil }) {
   }, [an, stand, profil, engagementId, jetzt, marken]);
   if (!sig) return null;
   const m = marken[`${sig.dossierId}|${profil}`] || {};
+  const zu = glockeZuordnen(v2Glocke());   // 12.2 : rattachement par identifiant seulement ; Glocke non lue → rien affirmé
+  const v1 = zu.jeEngagement[engagementId] || [];
   const setzen = (art) => {
     setLaeuft(art); setFehler("");
     markeSetzen(sig.dossierId, profil, art, { jetztIso: new Date().toISOString() })
@@ -60,6 +63,8 @@ export function SignalMarken({ stand, engagementId, profil }) {
             disabled={!!m[x.art] || !!laeuft} aria-pressed={!!m[x.art]} onClick={() => setzen(x.art)}>{tt(m[x.art] ? `${x.wort} ✓` : x.wort)}</button>
         ))}
       </div>
+      {v1.length ? <p className="v2e-leise" data-v2-glocke="zugeordnet">{tt("Dieselbe Meldung wie in der Glocke (gleiche Schicht-Kennung).")}</p> : null}
+      {zu.ohneKennung ? <p className="v2e-leise" data-v2-glocke="ohne-kennung">{tt(`Glocke: ${zu.ohneKennung} ältere Meldung(en) „Abwesenheit trifft eine Schicht“ ohne Schicht-Kennung — nicht zugeordnet.`)}</p> : null}
       {fehler ? <p className="v2e-leise" role="status" data-v2-marke-fehler="">{tt(fehler)}</p> : null}
     </div>
   );

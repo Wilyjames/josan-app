@@ -76,7 +76,7 @@ export const P48_SCHALTER = "abwesenheit:kollision_zukunft_abgelehnt";
 /** AUS par défaut, et AUS dès que la lecture tombe : jamais de bascule dans le doute. */
 export function zukunftAbgelehntAn() {
   try { return schalterAn(P48_SCHALTER) === true; } catch { return false; }
-}
+} const r4IdAn = () => { try { return schalterAn("concept:v2_signal_zustaende_1218") === true; } catch { return false; } };   // V2-RACCORD R4 (clé écrite en toutes lettres : aucun import de la V2 hors des hôtes nommés, banc zeit)
 
 /** LE STATUT QUE LE CONFLIT ÉCRIT : « abgelehnt » pour un jour STRICTEMENT à venir
  *  (sous la clé), « pendeln » partout ailleurs.
@@ -110,7 +110,7 @@ export const abwesenheitGrundFuer = (k, st = "pendeln") =>
 /** Notification à l'Einsatzleiter (routage strict — SEUL ce profil). */
 export function abwesenheitNotif(k, st = "pendeln") {
   return {
-    an: "dispo:einsatzleiter",
+    an: "dispo:einsatzleiter", ...(r4IdAn() ? { id: `abwesenheit-konflikt:${k.tag}:${k.schichtKey}` } : {}),   // V2-RACCORD R4 (12.2, clé concept:v2_signal_zustaende_1218) : l'identifiant de la Schicht (même forme que la cloche MA, aucun motif) — rattachement au signal V2 ; AUS : la cloche d'hier
     typ: "abwesenheit_konflikt",
     prioritaet: "wichtig",
     titel: "Abwesenheit kollidiert mit Zuweisung",

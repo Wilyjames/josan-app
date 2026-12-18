@@ -23,9 +23,16 @@ suppression. Une marque ne recule jamais (déclencheur). Aucune donnée de perso
   boutons (`SignalMarken.jsx`). La base est chargée à la demande ; une erreur dit « nicht gespeichert ».
 - une réponse sur une version dépassée est montrée sans fermer la demande actuelle (12.3 r. 4, règle du moteur).
 - pas de doublon V1/V2 (12.2) : une ligne par dossier et par profil ; aucune ligne V2 dans la Glocke (canal « still »).
-  Rattachement à une cloche V1 seulement si les identifiants concordent. La cloche V1 à l'Einsatzleitung
-  (`bestaetigung/absenz.js` `abwesenheitNotif`) ne porte AUCUN identifiant de Schicht : aucun rapprochement (jamais par
-  texte). Un banc garde ce constat ; si un identifiant y apparaît, le rattachement devient possible.
+  Rattachement à une cloche V1 SEULEMENT si les identifiants concordent, jamais par texte (décision COORD 18.12) :
+  · sous cette clé, la cloche V1 à l'Einsatzleitung (`bestaetigung/absenz.js` `abwesenheitNotif`, ligne existante complétée)
+    porte l'identifiant de la Schicht `abwesenheit-konflikt:<Woche>:b<Block>:t<Tag>:p<n>` (même forme que la cloche MA ;
+    aucun motif dans l'identifiant ; texte inchangé). AUS : la cloche d'hier, à l'octet. Avec un identifiant, une réémission
+    pour la même Schicht remplace au lieu d'empiler (règle du dépôt des cloches, comme pour la cloche MA) ;
+  · la couche SIGNALE (`signale1216/anbindung.js` `glockeKanalAnbringen`, ligne existante complétée) passe la dernière liste
+    de la Glocke à la V2 (`signaleTor.js` `v2GlockeMelden`, gardée seulement sous la clé) ;
+  · « Meine Signale » dit « dieselbe Meldung wie in der Glocke » et le dossier le redit ; les anciennes cloches du même type
+    SANS identifiant ne sont pas rattachées et le dossier les compte : « … ohne Schicht-Kennung — nicht zugeordnet » ;
+    Glocke non lue : rien n'est affirmé.
 
 **Rückweg** : clé absente ou ≠ "an" → rien n'est lu ni écrit, « Meine Signale » identique à l'octet, aucun bouton.
 Migration : l'inverse retire table, déclencheur et fonctions (les marques sont perdues ; les signaux redeviennent « neu »).

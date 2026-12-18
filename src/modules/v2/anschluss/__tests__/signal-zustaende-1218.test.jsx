@@ -9,17 +9,21 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import { echtStand } from "./_echtWelt.js";
 import { alsProfil } from "./_rechte.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+import { _readFromFuerBank } from "../../../../data/backendFlag.js";
 import { V2_SIGNAL_ZUSTAENDE, v2SignalZustaendeAn } from "../schalter.js";
 import { MARKEN, markenAusZeilen, markenStand, markenTorSetzen, markenLaden, markeSetzen, _markenLeeren } from "../marken.js";
 import { v2Signale, meineV2Signale } from "../signale.js";
-import { v2MeineSignale } from "../signaleTor.js";
+import { v2MeineSignale, v2Glocke, v2GlockeMelden, _v2GlockeLeeren } from "../signaleTor.js";
+import { glockeZuordnen } from "../signale.js";
+import { abwesenheitNotif, abwesenheitMaNotif } from "../../../bestaetigung/absenz.js";
+import { glockeKanalAnbringen } from "../../../signale1216/anbindung.js";
 import { leserAus } from "../sicht.js";
 import { SignalMarken } from "../SignalMarken.jsx";
 import { glockeMitKanal } from "../../../signale1216/anbindung.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
 
 alsProfil("chefin");
-afterEach(() => { schalterLeserSetzen(null); _markenLeeren(); });
+afterEach(() => { schalterLeserSetzen(null); _readFromFuerBank({}); _markenLeeren(); _v2GlockeLeeren(); });
 const AN = () => true, AUS = () => false;
 const MITTWOCH_NEIN = () => { const s = echtStand(); for (const [id, t] of Object.entries(s.verf)) if (id !== "e04") t["2026-12-16"] = "nein"; return s; };
 const min = (iso) => Math.floor(Date.parse(iso) / 60000);
@@ -102,12 +106,40 @@ describe("③ 12.2 — pas de doublon V1/V2", () => {
     const glocke = [{ id: "g1", typ: "abwesenheit_konflikt", created_at: "2026-12-15T10:00:00Z" }];
     expect(glockeMitKanal(glocke, true).map((x) => x.id)).toEqual(["g1"]);   // la Glocke ne reçoit rien de la V2
   });
-  it("la cloche V1 à l'Einsatzleitung n'a pas d'identifiant de Schicht : aucun rapprochement par texte (constat gardé)", () => {
-    const t = readFileSync(join(process.cwd(), "src/modules/bestaetigung/absenz.js"), "utf8");
-    const a = t.indexOf("export function abwesenheitNotif(");
-    const koerper = t.slice(a, t.indexOf("\n}", a));
-    expect(koerper).not.toMatch(/\bid:/);                      // si un identifiant apparaît, le rattachement devient possible : revoir R4
-    expect(koerper).toMatch(/an: "dispo:einsatzleiter"/);
+  const K = { name: "Person MA-05", maId: "e05", tag: "KW51-2026", day: 2, tagIso: "2026-12-16", schichtKey: "b2:t2:p0", baustelle: "Ost", grund: "Urlaub genehmigt" };
+  it("cloche V1 de l'Einsatzleitung : clé AUS → identique à l'octet (aucun id) ; AN → l'identifiant de la Schicht, sans motif", () => {
+    const aus = abwesenheitNotif(K);
+    expect(aus).not.toHaveProperty("id");
+    expect(Object.keys(aus)).toEqual(["an", "typ", "prioritaet", "titel", "text", "ziel"]);
+    _readFromFuerBank({ [V2_SIGNAL_ZUSTAENDE]: "an" });   // absenz.js lit la carte par data/backendFlag.js (comme P48)
+    const an = abwesenheitNotif(K);
+    expect(an.id).toBe("abwesenheit-konflikt:KW51-2026:b2:t2:p0");
+    expect(an.id).not.toMatch(/urlaub|krank|genehmigt/i);                         // aucun motif dans l'identifiant
+    expect({ ...an, id: undefined }).toEqual({ ...aus, id: undefined });          // le reste : la cloche d'hier
+    expect(abwesenheitMaNotif(K).id).toBe("abwesenheit-konflikt-ma:KW51-2026:b2:t2:p0");   // même forme que la cloche MA
+  });
+  it("rattachement par IDENTIFIANT seulement ; anciennes cloches sans identifiant : non rattachées, comptées", () => {
+    const g = [{ id: "abwesenheit-konflikt:KW51-2026:b2:t2:p0", typ: "abwesenheit_konflikt", text: "x" },
+      { id: "nx-1-abc", typ: "abwesenheit_konflikt", text: "Ost · Mi 16.12." },                 // ancienne : même texte, pas d'identifiant
+      { id: "nx-2", typ: "ma_absage" }];
+    expect(glockeZuordnen(g)).toEqual({ jeEngagement: { [OST]: ["abwesenheit-konflikt:KW51-2026:b2:t2:p0"] }, ohneKennung: 1, gelesen: true });
+    expect(glockeZuordnen(null)).toEqual({ jeEngagement: {}, ohneKennung: 0, gelesen: false });
+    const z = (glocke) => v2MeineSignale("chefin", { an: AN, stand: () => MITTWOCH_NEIN(), jetzt: () => DI_MITTAG, leser: PLAN, zustaende: AN, marken: () => ({}), glocke: () => glocke })[0];
+    expect(z(g).funktion).toMatch(/ · dieselbe Meldung wie in der Glocke$/);
+    expect(z(g).glocke).toEqual(["abwesenheit-konflikt:KW51-2026:b2:t2:p0"]);
+    expect(z([g[1]])).not.toHaveProperty("glocke");                                // jamais par texte
+    expect(z(null)).not.toHaveProperty("glocke");                                  // Glocke non lue : rien affirmé
+  });
+  it("la couche SIGNALE passe la liste de la Glocke à la V2 seulement sous la clé", async () => {
+    const liste = [{ id: "abwesenheit-konflikt:KW51-2026:b2:t2:p0", typ: "abwesenheit_konflikt" }];
+    const repo = glockeKanalAnbringen({ list: async () => liste }, () => true);
+    await repo.list({ drole: "einsatzleiter" });
+    expect(v2Glocke()).toBeNull();                                                  // clé V2 AUS : rien gardé
+    schalterLeserSetzen(() => ({ [V2_SIGNAL_ZUSTAENDE]: "an" }));
+    await repo.list({ drole: "einsatzleiter" });
+    expect(v2Glocke()).toBe(liste);
+    v2GlockeMelden("pas une liste");
+    expect(v2Glocke()).toBe(liste);
   });
 });
 
