@@ -1,0 +1,129 @@
+// ============================================================
+//  V2 · ÉCRANS · inverse/InverseEcht.jsx (C2-INVERSE-REEL, I9, 19.12.2026) — « Ziel suchen · echter Plan » (concept 8.1)
+//  et, pour la Geschäftsführung, « Strategie · echter Plan » (8.5), sous le Vergleich. Clé concept:v2_inverse_reel_1219
+//  (AUS : `mitInverseEcht` rend l'hôte tel quel, même objet ; rien n'est calculé).
+//  · La nuit la plus tendue de la semaine est PROPOSÉE comme perturbation du mandat (bouton : la garder ou la retirer) ;
+//    rien n'est décidé, rien n'est écrit, rien n'est envoyé.
+//  · Montants : chefin et master seulement (ziel/rahmen.js betraegeFuer) ; sinon « Betrag verborgen ».
+//  · Plan non chargé : « nicht gelesen » ; la Strategie GF retombe alors sur l'Übung existante (StrategieGF).
+//  Aucune liste déroulante, aucun nom, aucune ville, aucun montant de paie.
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../../i18n.js";
+import { V2Stil, NeuMarke } from "../Teile.jsx";
+import { useAppStand } from "../../anschluss/QuellenBand.jsx";
+import { v2InverseReelAn, betragRolle } from "./reelSchalter.js";
+import { zielEcht, strategieReal, ECHT_OPTIONEN, GRUNDLAGE, datumText } from "./reelWelt.js";
+
+const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+const ZUSTAND = { bereit: "bereit", zu_bestaetigen: "zu bestätigen", nicht_moeglich: "nicht möglich" };
+const HORIZONTE = [30, 90];
+
+function Strategie({ stand, heute, rolle, funktion }) {
+  const [horizont, setHorizont] = useState(HORIZONTE[0]);
+  const [optionen, setOptionen] = useState(() => ECHT_OPTIONEN.map((o) => ({ ...o })));
+  const s = useMemo(() => strategieReal(stand, { heute, horizontTage: horizont, optionen, funktion, rolle }), [stand, heute, horizont, optionen, funktion, rolle]);
+  const aendern = (id, feld, d) => setOptionen((l) => l.map((o) => (o.id === id ? { ...o, [feld]: Math.max(feld === "ab" ? 0 : 1, (o[feld] || 0) + d) } : o)));
+  if (!s.gelesen) return null;
+  const roh = (id) => optionen.find((o) => o.id === id) || {};
+  return (
+    <div className="v2e-karte" data-anker="v2.inverse.echt.strategie">
+      <p className="v2e-ueber">{tt("Strategie · echter Plan · nur Geschäftsführung")}</p>
+      <h3>{tt("Was bringt welche Option in 30 oder 90 Tagen?")}</h3>
+      <div className="v2e-wahl" role="group" aria-label={tt("Zeitraum")}>
+        {HORIZONTE.map((h) => <button key={h} type="button" aria-pressed={horizont === h} data-horizont={h} onClick={() => setHorizont(h)}>{`${h} ${tt("Tage")}`}</button>)}
+      </div>
+      <p className="v2e-satz">{tt("Funktion")}: <b>{s.funktion || tt("nicht gelesen")}</b> · {tt("Ohne Option")}: <b>{s.ergebnis.basisText}</b> {tt("Dienst im Zeitraum")}</p>
+      {s.wochen.fehlt.length ? <p className="v2e-leise" data-fehlt="">{tt("nicht gelesen")}: {tt("Wochen ab")} {s.wochen.fehlt.map(datumText).join(", ")}</p> : null}
+      {s.ergebnis.optionen.map((o) => {
+        const r = roh(o.id);
+        return (
+          <div key={o.id} className="v2e-vgl-zeile" data-option={o.id}>
+            <span>{tt(o.label)} · {tt("ab")} {datumText(o.verfuegbarAb)}</span>
+            <span><b data-gewinn={o.gewonnenMinuten}>{o.text.split(" mehr")[0]}</b> {tt("mehr")} · {tt("Kosten")}: {o.kosten.betrag == null ? tt("nicht gemessen") : o.kosten.text}</span>
+            <span className="v2e-leise">{o.annahmen.map((a) => tt(a)).join(" ")}</span>
+            <span className="v2e-wahl" role="group" aria-label={tt("Annahme ändern")}>
+              <button type="button" data-schritt="ab-" disabled={!r.ab} onClick={() => aendern(o.id, "ab", -7)}>{tt("7 Tage früher")}</button>
+              <button type="button" data-schritt="ab+" onClick={() => aendern(o.id, "ab", 7)}>{tt("7 Tage später")}</button>
+              <button type="button" data-schritt="n-" disabled={r.anzahl <= 1} onClick={() => aendern(o.id, "anzahl", -1)}>{tt("eine weniger")}</button>
+              <button type="button" data-schritt="n+" onClick={() => aendern(o.id, "anzahl", 1)}>{`${tt("eine mehr")} (${r.anzahl})`}</button>
+            </span>
+          </div>
+        );
+      })}
+      <p className="v2e-leise">{s.nichtGelesen.map((x) => `${tt("nicht gelesen")}: ${tt(x)}`).join(" · ")}</p>
+    </div>
+  );
+}
+
+export function InverseEcht({ gf = false, uebung = null, stand: standVon = undefined, heute: heuteVon = undefined, rolle: rolleVon = undefined }) {
+  const live = useAppStand();
+  const stand = standVon === undefined ? live : standVon;
+  const heute = heuteVon || heuteBerlin();
+  const rolle = rolleVon === undefined ? betragRolle() : rolleVon;
+  const [mitStoerung, setMitStoerung] = useState(true);
+  const z = useMemo(() => zielEcht(stand, { heute, mitStoerung, rolle }), [stand, heute, mitStoerung, rolle]);
+  if (!z.gelesen) {
+    return (
+      <>
+        <section className="v2e" aria-label={tt("Ziel suchen mit dem echten Plan")} data-anker="v2.inverse.echt" data-v2-inverse-echt="nicht-gelesen">
+          <V2Stil />
+          <div className="v2e-karte v2e-neu"><NeuMarke /><p className="v2e-ueber">{tt("Ziel suchen · echter Plan")}</p><p className="v2e-satz">{tt(z.grund)}</p></div>
+        </section>
+        {uebung}
+      </>
+    );
+  }
+  const n = z.nacht;
+  return (
+    <section className="v2e" aria-label={tt("Ziel suchen mit dem echten Plan")} data-anker="v2.inverse.echt" data-v2-inverse-echt="">
+      <V2Stil />
+      <div className="v2e-karte v2e-neu">
+        <NeuMarke />
+        <p className="v2e-ueber">{tt("Ziel suchen · echter Plan · nur lesen")}</p>
+        <h2>{tt("Welche Nacht ist diese Woche am engsten?")}</h2>
+        <p className="v2e-satz" data-nacht={n.angespannt ? n.angespannt.tag : ""}>{tt(n.text)}</p>
+        {n.stoerung ? (
+          <div className="v2e-wahl" role="group" aria-label={tt("Vorschlag für das Mandat")}>
+            <button type="button" aria-pressed={mitStoerung} data-vorschlag="an" onClick={() => setMitStoerung(true)}>{tt("Vorschlag ins Mandat übernehmen")}</button>
+            <button type="button" aria-pressed={!mitStoerung} data-vorschlag="aus" onClick={() => setMitStoerung(false)}>{tt("ohne diese Störung rechnen")}</button>
+          </div>
+        ) : null}
+        {n.stoerung ? <p className="v2e-leise">{tt(n.stoerung.text)} {tt("Du entscheidest.")}</p> : null}
+        <p className="v2e-leise">{tt(GRUNDLAGE)}</p>
+      </div>
+      <div className="v2e-karte" data-naechte="">
+        {n.naechte.map((x) => (
+          <div key={x.tag} className="v2e-vgl-zeile" data-tag={x.tag} data-angespannt={n.angespannt && n.angespannt.tag === x.tag ? "" : undefined}>
+            <span>{x.datum}</span>
+            <span>{x.spielraum == null ? tt("keine Nachtschicht") : `${x.schichten} ${tt("Schichten")} · ${tt("Engpass")} ${x.engpass}: ${x.funktionen[0].reserve} ${tt("frei")}, ${x.funktionen[0].offen} ${tt("offen")}`}</span>
+          </div>
+        ))}
+      </div>
+      <div className="v2e-karte" data-varianten="">
+        <p className="v2e-satz">{tt(z.satz)}</p>
+        {z.varianten.map((v) => (
+          <div key={v.key} className="v2e-vgl-zeile" data-variante={v.key}>
+            <span><b>{tt(v.titel)}</b> · {tt(ZUSTAND[v.zustand] || v.zustand)}</span>
+            <span>{v.stunden} {tt("möglich, wenn bestätigt")} · {tt("Kosten")}: <span data-kosten="">{tt(v.kosten || "nicht gemessen")}</span></span>
+            {z.vorschlagAktiv ? <span className="v2e-leise">{v.widersteht ? tt("hält die vorgeschlagene Störung") : tt("hält die vorgeschlagene Störung nicht")}</span> : null}
+          </div>
+        ))}
+        {z.hinweise.map((h) => <p key={h} className="v2e-leise">{tt(h)}</p>)}
+        <p className="v2e-leise" data-quellen="">{tt("nicht gelesen")}: {z.quellenFehlen.map((q) => tt(q)).join(", ") || "—"}{z.wochen.fehlt.length ? ` · ${tt("Wochen ab")} ${z.wochen.fehlt.map(datumText).join(", ")}` : ""}</p>
+      </div>
+      {gf ? <Strategie stand={stand} heute={heute} rolle={rolle} funktion={n.angespannt ? n.angespannt.engpass : null} /> : null}
+    </section>
+  );
+}
+
+/**
+ * Le raccord, appelé par StrategieGF.mitStrategie (aucune ligne ajoutée dans l'hôte V2Vergleich).
+ * @param element  l'élément de l'hôte
+ * @param o.uebung l'Übung GF (StrategieGF) si la clé concept:v2_inverse_1219 est AN et le profil est la GF, sinon null
+ * Clé AUS : exactement ce que mitStrategie rendait avant (l'élément seul = même objet, ou élément + Übung).
+ */
+export function mitInverseEcht(element, { uebung = null } = {}) {
+  if (!v2InverseReelAn()) return uebung ? <>{element}{uebung}</> : element;
+  return <>{element}<InverseEcht gf={!!uebung} uebung={uebung} /></>;
+}
