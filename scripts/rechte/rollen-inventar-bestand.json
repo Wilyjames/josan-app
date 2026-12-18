@@ -3,7 +3,7 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 115,
+  "tor": 119,
   "admin_fest": 65,
   "empfaenger": 98,
   "kein_recht": 55,
@@ -4643,6 +4643,52 @@
    "einordnung": "tor",
    "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
    "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. Recht hors des quatre règles de l'arbitrage : rangé au plus proche (liste de profils de bureau), à confirmer."
+  },
+  {
+   "sig": "src/modules/v2/anschluss/sicht.js#konstante#GELD_PROFILE = [\"chefin\", \"statistiker\", \"projektmanager\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/anschluss/sicht.js:32",
+   "rollen": [
+    "chefin",
+    "statistiker",
+    "projektmanager"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. Copie de propagation/sichtbarkeit.js GELD_PROFILE (déjà « tor »), recopiée pour que sicht.js reste une feuille (fix:v2_geld_sicht_1218) : décide si un MONTANT s'affiche (sinon « Betrag nicht freigegeben ») ; n'ouvre aucune donnée de plus. Banc geld-sicht-1218 : égalité avec sichtbarkeit.js."
+  },
+  {
+   "sig": "src/modules/v2/ansicht/mz/modell.js#konstante#VOLLER_BLICK = [\"chefin\", \"master\", \"einsatzleiter\", \"teamleiter\", \"projektmanager\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/ansicht/mz/modell.js:33",
+   "rollen": [
+    "chefin",
+    "master",
+    "einsatzleiter",
+    "teamleiter",
+    "projektmanager"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. Mein Zwilling (V2-MZ) : quels profils voient TOUTES les raisons de personnel d'un verdict (motif d'absence toujours masqué : privatFrei) ; les autres voient les raisons de leur métier. Filtre d'affichage, aucune donnée de plus."
+  },
+  {
+   "sig": "src/modules/v2/anschluss/sicht.js#verwendung#GELD_PROFILE.includes(L.profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/anschluss/sicht.js:119",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. darfGeld(L) : montants affichés seulement aux profils Geld (concept 16.5)."
+  },
+  {
+   "sig": "src/modules/v2/ansicht/mz/modell.js#verwendung#VOLLER_BLICK.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/ansicht/mz/modell.js:92",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. gruendeFuer : filtre d'affichage des raisons (VOLLER_BLICK)."
   }
  ],
  "nachtraege": [
