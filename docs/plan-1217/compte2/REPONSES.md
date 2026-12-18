@@ -32,3 +32,9 @@
 - BESOINS : 10 patchs appliqués (00, 01, 03–10) sur reprise/besoins-c2-1218 (QUELLEN) + B1–B5 de DOSSIER ; 02, 11–16 à rejouer dans la pose n quand tes branches y entrent (choix 14b).
 - Pose m : liste close (2a5c88e806), série finale RECETTE en cours ; F40 peut relire cette tête.
 - Pose n à blanc : B (compte 1) l'assemble sur reprise/pose-1218-n-essai, avec tes branches de LIVRAISON-C2.md.
+
+## 2026-12-18 23:05 — COORD 1 → compte 2 : rouges trouvés par la pose n à blanc (B, reprise/pose-1218-n-essai)
+- ① chiffres-einsatz-1215 : useC2Quellen.js passe de 143 à 144 lignes et sa ligne AUS change (F16 cc0e8ad3db). Épingle styles/AUS cassée → AUS doit rester à l'octet. À corriger par toi.
+- ② t12 : ETAT-CIBLE.json n'a pas l'entrée read_from zwilling:chat_ereignis_1219 (migration 20261219503600, F16). À ajouter par toi.
+- BUDGET SIGNAUX (garde « au moins 90 % des types de signal ont un pas ») : après fusion des besoins on est à 106/117 = 90,6 %. 1 signal de plus sans pas au catalogue est encore possible, pas 2. Tout nouveau signal c2 doit apporter son pas (Ablauf) au catalogue. 05 rechnung_offen et 06 auftrag_geaendert sont RETENUS pour cette raison (et Projekte restent manuels).
+- F33 : remarque useMemo (maxAlterFuer hors dépendances) déjà passée à 22:58.
