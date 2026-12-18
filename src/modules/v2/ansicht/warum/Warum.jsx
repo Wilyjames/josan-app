@@ -2,12 +2,15 @@
 //  V2-MZ · Lot C · Warum.jsx — le geste « Warum? » sous chaque verdict V2 (concept 5.2) et le lien du cas (10.1).
 //  Clé concept:v2_warum_1218 : `warumDazu(v)` rend null quand la clé est AUS (le bloc de verdict d'hier, à l'octet).
 //  Monté par ansicht/Teile.jsx VerdiktBlock (ligne existante complétée) : Lage, Wochenplan, Dossier, Mein Zwilling.
-//  Lecture seule : rien n'est écrit ni envoyé ; « Link kopieren » met le texte du lien dans le presse-papiers local.
+//  Lecture seule : rien n'est écrit ni envoyé ; « Link kopieren » met l'adresse du cas dans le presse-papiers local.
+//  C2 : arrivé par l'adresse `?v2fall=` (warum/adresse.js), le cas visé s'ouvre de lui-même, « aktuell » ou « veraltet »
+//  avec le résumé des changements ; au retour, le paramètre est retiré et le focus revient au geste du cas.
 // ============================================================
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { warumAn } from "./schalter.js";
-import { warumBaum, fallLink, ZUSTAND_TEXT } from "./modell.js";
+import { warumBaum, fallLink, fallOeffnen, ZUSTAND_TEXT } from "./modell.js";
+import { fallAusAdresse, fallUrl, fallAdresseVergessen } from "./adresse.js";
 import { merken, zurueckholen, anwenden } from "./ruecksprung.js";
 
 export const WARUM_CSS = `
@@ -30,6 +33,9 @@ export const WARUM_CSS = `
 .v2w-folge span{padding:.0625rem .5rem;border:1px dashed var(--linie);border-radius:62.5rem}
 .v2w-knopf{display:inline-flex;align-items:center;gap:.375rem;min-height:2.25rem;padding:0 .875rem;border:1px solid var(--linie);border-radius:62.5rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);font-weight:650;cursor:pointer}
 .v2w-knopf[data-haupt]{border-color:var(--akzent-tx);color:var(--akzent-tx)}
+.v2w-ankunft{display:flex;flex-direction:column;gap:.125rem;padding:.5rem .75rem;border-radius:.625rem;border:1px solid color-mix(in oklab,var(--akzent) 50%,var(--linie-weich));background:color-mix(in oklab,var(--akzent) 10%,var(--flaeche));font-size:var(--fs-sm)}
+.v2w-ankunft[data-status=veraltet]{border-color:var(--st-warn);background:var(--st-warn-fl)}
+.v2w-ankunft ul{margin:0;padding-left:1.125rem}
 .v2w-link{font-size:var(--fs-xs);color:var(--tx-muted);overflow-wrap:anywhere}
 `;
 
@@ -42,22 +48,31 @@ const Zustand = ({ z }) => <span className="v2w-zu" data-zustand={z}><svg viewBo
 
 /** Le geste et l'arbre. `start` : l'ancre du geste (le point de départ, qui reprend le focus au retour). */
 export function Warum({ v }) {
-  const [offen, setOffen] = useState(false);
+  const [ankunft] = useState(() => { const l = fallAusAdresse(); return l && v && l.id === v.id ? fallOeffnen(l, [v]) : null; });   // C2 : arrivé par un lien
+  const [offen, setOffen] = useState(() => !!ankunft);
+  const ref = useRef(null);
+  useEffect(() => { if (ankunft && ref.current && ref.current.scrollIntoView) { merken({ anker: `warum:${v.id}`, auswahl: v.id }); ref.current.scrollIntoView({ block: "start" }); } }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const [wahl, setWahl] = useState(null);
   const [kopiert, setKopiert] = useState(false);
   const baum = offen ? warumBaum(v) : null;
   const anker = `warum:${v && v.id}`;
   const auf = () => { merken({ anker, auswahl: v && v.id }); setOffen(true); };
-  const zu = () => { setOffen(false); setWahl(null); const p = zurueckholen(); if (p && typeof window !== "undefined") requestAnimationFrame(() => anwenden(p)); };
+  const zu = () => { setOffen(false); setWahl(null); if (ankunft) fallAdresseVergessen(); const p = zurueckholen(); if (p && typeof window !== "undefined") requestAnimationFrame(() => anwenden(p)); };
   const link = fallLink(v);
-  const kopieren = async () => { try { await navigator.clipboard.writeText(link); setKopiert(true); } catch { setKopiert(false); } };
+  const kopieren = async () => { try { await navigator.clipboard.writeText(fallUrl(v) || link); setKopiert(true); } catch { setKopiert(false); } };
   return (
     <div className="v2w-wurzel" data-anker="v2.warum">
       <style>{WARUM_CSS}</style>
       {!offen ? (
         <button type="button" className="v2w-knopf" data-haupt="" data-geste="v2-warum" data-warum-start={anker} aria-expanded="false" onClick={auf}>{tt("Warum?")}</button>
       ) : (
-        <section className="v2w" aria-label={tt("Warum?")} data-warum={v.id}>
+        <section className="v2w" aria-label={tt("Warum?")} data-warum={v.id} ref={ref}>
+          {ankunft ? (
+            <div className="v2w-ankunft" role="status" data-status={ankunft.status} data-fall-ankunft="">
+              <b>{tt(ankunft.status === "aktuell" ? "Über einen Link geöffnet · aktuell" : "Der Link zeigt eine ältere Fassung · hier die aktuelle")}</b>
+              {ankunft.aenderungen.length ? <ul>{ankunft.aenderungen.map((x) => <li key={x}>{tt(x)}</li>)}</ul> : null}
+            </div>
+          ) : null}
           <div className="v2w-kopf">
             <b>{tt("Baustelle")} {baum.kopf.baustelle}</b>{baum.kopf.team ? <span>· {tt(baum.kopf.team)}</span> : null}
             {baum.kopf.schicht ? <span>── {tt("Schicht")} {baum.kopf.schicht}</span> : null}
@@ -93,6 +108,14 @@ export function Warum({ v }) {
       )}
     </div>
   );
+}
+
+/** Un lien vers un cas qu'aucun verdict de cet écran ne porte : une phrase, aucun libellé du cas (droits, version). */
+export function FallHinweis({ verdikte = [] }) {
+  const l = fallAusAdresse();
+  if (!l) return null;
+  if ((Array.isArray(verdikte) ? verdikte : []).some((x) => x && x.id === l.id)) return null;
+  return <p className="v2e-leise" role="status" data-fall-unsichtbar="">{tt("Der verlinkte Fall ist hier nicht sichtbar.")}</p>;
 }
 
 /** Le relais du bloc de verdict : clé AUS → null (aucun nœud) ; AN → le geste « Warum? ». */

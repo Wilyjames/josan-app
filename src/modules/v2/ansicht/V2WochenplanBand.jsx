@@ -9,13 +9,13 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { v2WochenplanAn, v2DossierAn } from "./schalter.js";
-import { dossier172 } from "./tranche172.js";
+import { dossier172 } from "./tranche172.js"; import { fallStart } from "./warum/adresse.js";   /* V2-MZ Lot C2 : lien ?v2fall= → la ligne du cas ouverte (concept:v2_warum_1218 ; AUS : null, comme hier) */
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx";
 import { V2Dossier } from "./V2Dossier.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtWochenplan } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
 function Inhalt() {
   const d = useMemo(() => dossier172(), []);
-  const [auf, setAuf] = useState(null);
+  const [auf, setAuf] = useState(() => fallStart(d.bedarf.map((b) => [b.id, d.verdikte[b.id] && d.verdikte[b.id].id])));
   const [dossier, setDossier] = useState(false);
   const dossierAn = v2DossierAn();
   const v = auf ? d.verdikte[auf] : null;

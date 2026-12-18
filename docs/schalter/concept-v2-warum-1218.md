@@ -14,6 +14,12 @@ Dossier, Mein Zwilling), avec les écrans dont la clé est déjà AN.
   « nicht gemessen ». Le motif privé d'une absence ne sort jamais.
 - Lien du cas (10.1) : jour, Baustelle, Schicht, empreinte ; un lien périmé rouvre la version courante avec le résumé des
   changements ; un cas devenu invisible ne montre aucun libellé. « Link kopieren » : presse-papiers local seulement.
-- Retour : la position de lecture et le focus reviennent au geste de départ.
+- Lien planning ↔ dossier (C2) : l'adresse du cas est `?v2fall=<lien>` (jamais le # : la bibliothèque d'auth le
+  consomme). L'écran qui porte ce verdict l'ouvre de lui-même — Wochenplan copie et réel (la ligne du cas), Lage (verdicts
+  dépliés) — « Warum? » ouvert avec « aktuell » ou « veraltet » + résumé des changements ; cas invisible : « Der verlinkte
+  Fall ist hier nicht sichtbar. », aucun libellé. Hôtes : V2WochenplanBand.jsx, V2LageKopf.jsx, anschluss/EchtAnsicht.jsx
+  (lignes existantes complétées, aucune ajoutée). Clé AUS : l'adresse n'est pas lue.
+- Retour : la position de lecture et le focus reviennent au geste de départ ; arrivé par un lien, le paramètre v2fall est
+  retiré de l'adresse (history.replaceState, sans rechargement).
 
 Rien n'est écrit ni envoyé. Paie : rien lu. Aucune migration.

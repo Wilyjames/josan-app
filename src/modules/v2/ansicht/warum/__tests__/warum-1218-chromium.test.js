@@ -3,7 +3,9 @@
 //   ① Lage (verdicts dépliés) : « Warum? » sous B → cinq conditions (offen / geprüft / unbekannt), toucher « Fahrzeug »
 //      montre ses sources et ce qui en dépend ; « Zurück zum Verdikt » rend le focus au geste de départ (même id) ;
 //   ② Dossier 17.2 : « Warum? » présent sous les verdicts ;
-//   ③ aucune requête réseau, aucune erreur, pas de défilement en largeur, focus visible.
+//   ③ C2 : arrivée par le lien ?v2fall= dans le Wochenplan : la ligne B ouverte, « Warum? » ouvert, « aktuell » ;
+//      « Zurück zum Verdikt » retire le paramètre de l'adresse et rend le focus au geste du cas ;
+//   ④ aucune requête réseau, aucune erreur, pas de défilement en largeur, focus visible.
 //  Captures : seulement si V2_CAPTURES=<dossier>. DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -43,14 +45,17 @@ import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
 import { V2Dossier } from "src/modules/v2/ansicht/V2Dossier.jsx";
+import { V2WochenplanBand } from "src/modules/v2/ansicht/V2WochenplanBand.jsx";
+import { fallUrl } from "src/modules/v2/ansicht/warum/adresse.js";
 import { referenzVerdikte } from "src/modules/v2/ansicht/tranche172.js";
 window.__ids = referenzVerdikte().map((v) => v.id);
 window.__zeigen = (szene) => {
-  const karte = { "concept:v2_warum_1218": "an", "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_dossier_1217": "an" };
+  const karte = { "concept:v2_warum_1218": "an", "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_dossier_1217": "an", "concept:v2_ecran_wochenplan_1217": "an" };
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
   if (window.__root) window.__root.unmount();
   window.__root = createRoot(document.getElementById("wurzel"));
-  window.__root.render(szene === "lage" ? h(V2LageKopf, { daten: null, faelle: [], heute: "2026-12-14" }) : h(V2Dossier, null));
+  if (szene === "link") { const u = new URL(fallUrl(referenzVerdikte()[1])); history.replaceState(null, "", u.pathname + u.search); }   // C2 : arrivée par le lien du cas B
+  window.__root.render(szene === "lage" ? h(V2LageKopf, { daten: null, faelle: [], heute: "2026-12-14" }) : szene === "link" ? h(V2WochenplanBand) : h(V2Dossier, null));
 };
 `;
 
@@ -66,7 +71,9 @@ async function seite({ breite, dunkel }) {
   const page = await ctx.newPage();
   const fehler = [];
   page.on("pageerror", (e) => { const t = String(e && e.message); if (!/^Failed to resolve module specifier /.test(t)) fehler.push(t); });
-  await page.setContent(`<!doctype html><html data-theme="${dunkel ? "dark" : "light"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${SCHRIFT}</style></head><body><div id="wurzel"></div></body></html>`);
+  // une vraie adresse (fictive, servie ici, aucun réseau) : le lien ?v2fall= et history.replaceState en ont besoin
+  await page.route("https://josan.test/**", (rr) => rr.fulfill({ contentType: "text/html", body: `<!doctype html><html data-theme="${dunkel ? "dark" : "light"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${SCHRIFT}</style></head><body><div id="wurzel"></div></body></html>` }));
+  await page.goto("https://josan.test/");
   await page.addScriptTag({ content: skript });
   page.fehler = fehler; page.anfragen = anfragen;
   return page;
@@ -117,6 +124,17 @@ describe("V2-MZ Lot C1 · « Warum? » dans Chromium (clé AN)", () => {
       await page.locator("[data-warum]").first().waitFor();
       expect(await page.evaluate(breitOk)).toSatisfy(([a, b]) => a <= b);
       await knipsen(page, `warum-dossier-${wo}`);
+      // ③ C2 : arrivée par le lien
+      await page.evaluate(() => window.__zeigen("link"));
+      const ziel = page.locator(`[data-warum="${ids[1]}"]`);
+      await ziel.waitFor();
+      expect(await ziel.locator("[data-fall-ankunft]").innerText()).toContain("Über einen Link geöffnet · aktuell");
+      expect(await page.evaluate(() => location.search)).toMatch(/^\?v2fall=/);
+      expect(await page.evaluate(breitOk)).toSatisfy(([a, b]) => a <= b);
+      await knipsen(page, `warum-link-${wo}`);
+      await ziel.locator('[data-geste="v2-warum-zurueck"]').click();
+      await page.waitForFunction((id) => document.activeElement && document.activeElement.getAttribute("data-warum-start") === `warum:${id}`, ids[1]);
+      expect(await page.evaluate(() => location.search)).toBe("");
       expect(page.anfragen, wo).toEqual([]);
       expect(page.fehler, wo).toEqual([]);
       await page.context().close();
