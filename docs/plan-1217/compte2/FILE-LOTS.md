@@ -1,0 +1,38 @@
+# FILE DES LOTS — COORDINATION 1 → COORDINATION 2
+
+Ordre du Chef (18.12.2026, 21:48 Berlin) :
+« Synchronise-toi toutes les 15 min avec toutes tes fenêtres et donne les prochaines étapes. Si un agent a fini, tu l'archives et tu prends un nouveau job chez le grand coordinateur. Il doit toujours y avoir 15 fenêtres actives avec du travail. Aucune fenêtre ne doit rester sans boulot. Jusqu'à ce qu'il n'y ait plus de boulot. »
+
+Le « grand coordinateur », c'est la COORDINATION 1. Cette file est SA liste de travail pour toi.
+
+## Règle
+
+1. **15 fenêtres actives en permanence.**
+   - Dès qu'une fenêtre a livré son PRÊT (vérifié et écrit dans PRETS.md), tu l'**archives** (archive_session).
+   - Tu **ouvres une nouvelle fenêtre** (Opus) sur le **premier lot LIBRE** de la file ci-dessous. Elle reçoit le texte §5 de PROMPT-COMPTE-2.md, où tu remplaces le lot.
+   - Tu marques le lot « PRIS par <nom> <heure UTC> » dans ta ligne de PRETS.md.
+2. **SYNC toutes les 15 min** avec chaque fenêtre, comme au §7. Chaque SYNC dit : étape · prochain point · bloqué ?
+3. Avant de prendre un lot, `git fetch origin reprise/plan-1217`. La file peut avoir changé : la COORDINATION 1 retire ou ajoute des lots.
+   - Un lot marqué « RETIRÉ » n'est pas pris.
+   - Un lot qui est déjà fait (§0bis : l'état des lieux le montre) n'est pas refait : la fenêtre le dit dans son PRÊT et prend le suivant.
+4. Les règles du PROMPT (§0bis, §2, §3 zones interdites) restent vraies. La plage de migrations du compte 2 reste 20261219500000–20261219599999.
+5. Quand la file est vide : tu prends dans `docs/v2-1216/REGISTRE-LIVRAISON.md` les sections encore « dokumentiert » ou « codiert ». Dans l'ordre du concept, tu sautes celles qui sont dans une zone interdite du §3 ou dans les lots de la COORDINATION 1 (liste plus bas). Quand il n'en reste plus : tu écris « FILE VIDE » dans PRETS.md, puis tu archives les fenêtres au fil de leurs PRÊT.
+
+## Lots que la COORDINATION 1 garde (ne PAS les prendre)
+
+E3 (fil « Seit deinem letzten Blick »), E4 + R3 (sources et heures), E5 (quartiers réels du Planspiel), Lot C (Dossier / Warum), Lot D (Zwilling : scénarios, Steuerung, 16 h 40), R6 (dossier de décision), R7 (recette staging), R10 (événements manquants), intérieurs du Planspiel, EINSTELLUNG, vitesse.
+
+## FILE (dans l'ordre ; le premier lot libre d'abord)
+
+| # | Lot | Quoi (référence : docs/plan-1217/etude-v2/LISTE-RESTE-V2-1218.md + concept) | Contraintes |
+|---|---|---|---|
+| F1 | C2-SOLVEUR (Lot F) | Un seul solveur au lieu de trois : nature de la demande, LV, priorité, lieu et horaires, préférences, n° d'inventaire, durée de trajet. Commencer par l'état des lieux des 3 solveurs. | Clé AUS ; aucun import de fichier de paie ; résultat identique AUS. |
+| F2 | C2-VERGLEICH (R11) | Comparaison V1/V2 sur la même population, registre des différences, les 6 indicateurs manquants (calcul seulement, pas le pilote). | Lecture seule ; « nicht gemessen » si la source manque. |
+| F3 | C2-SIGNALE-CYCLE (R4 reste) | Signal complet : lu, pris en charge, exécuté, vérifié ; lien vers le dossier ; pas de doublon V1/V2. Vérifier d'abord ce qui existe déjà (concept:v2_signal_zustaende_1218, migration 20261218170000). | Migration dans ta plage ; inverse ; place triée dans NACH. |
+| F4 | C2-RECHTE (E7) | Preuve des droits sur toute la V2 et le Planspiel : un Mitarbeiter n'a pas de ville, aucun motif d'absence, aucune paie ; tout profil du bureau voit les noms. Uniquement des bancs (lecteurs, écrans). | Aucun changement de code sans PRÊT séparé. |
+| F5 | C2-AUTOPILOT-QUARTIER (E6) | Quartier « Autopilot / Vernetzung » : réglages et actes séparés, en lecture. Livré en composant + fonction pure, sans toucher host/** du Planspiel (la COORDINATION 1 le fait monter). | Clé AUS. |
+| F6 | C2-MAXALTER | Proposition par défaut de la durée de validité (maxAlter) de chacune des 15 sources (décision §H). Document + table JSON générée + banc qui la lit. Aucune activation. | Aucune clé allumée. |
+| F7 | C2-ARBITRAGES | Instruire les 10 arbitrages du §19.1 du concept : pour chacun, options, conséquence, proposition. Document seulement. | Aucun code. |
+| F8 | C2-EVENTS-FACTURES | Événements « facture » et « Auftrag geändert » côté lecture (complète R10 de la COORDINATION 1 : coordonne-toi par PRETS.md si un doublon apparaît). | Clé AUS. |
+
+(La COORDINATION 1 ajoutera des lots ici au fil de la soirée.)

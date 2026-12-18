@@ -161,6 +161,7 @@ Si une section exige un fichier d'une zone interdite : fais tout le reste, et é
 
 ## 7. Ton rythme de coordination
 
+- **ORDRE DU CHEF (18.12, 21:48 Berlin)** : toujours **15 fenêtres actives** avec du travail. Une fenêtre qui a fini est **archivée**, et une nouvelle est ouverte sur le prochain lot libre de `docs/plan-1217/compte2/FILE-LOTS.md`, jusqu'à ce qu'il n'y ait plus de travail.
 - Toutes les 15 minutes : chaque fenêtre a-t-elle envoyé un SYNC ? Sinon, relance-la tout de suite (priorité « now »).
 - Vérifie chaque PRÊT toi-même avant de l'écrire dans PRETS.md, SANS relancer ses tests (§0bis.5) :
   - fetch ;
