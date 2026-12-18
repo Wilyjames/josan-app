@@ -10,6 +10,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { v2VergleichAn } from "./schalter.js";
 import { vergleichRechnen, auswahlUmschalten } from "./vergleich.js";
+import { mitStrategie } from "./inverse/StrategieGF.jsx";
 import { PLAENE } from "./kriseWelt.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtVergleich } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
@@ -64,5 +65,5 @@ function Inhalt() {
 
 export function V2Vergleich() {
   if (!v2VergleichAn()) return null;
-  return datenWahl({ fiktiv: () => <Inhalt />, echt: () => <EchtVergleich /> }).daten;
+  return mitStrategie(datenWahl({ fiktiv: () => <Inhalt />, echt: () => <EchtVergleich /> }).daten);   /* C2-INVERSE : concept 8.5, concept:v2_inverse_1219 (AUS ou autre profil : le même élément) */
 }
