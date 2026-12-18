@@ -15,11 +15,17 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   « von N » de la synthèse = dossiers des seuls domaines où la colonne est mesurée ; mise en page 390 resserrée ;
   captures docs/v2-1217/ecrans/captures/selbst-faelle-{390,1280}-{hell,dunkel}.png et selbst-stopp-*.png.
 
-## PRÉSENT
-- Bancs voisins (11 fichiers : mes 3, krise-selbst, ecrans-172 (+chromium), vergleich, design.klassen, f2b-leitstand,
-  vertretung-pglite, automatik-alle-1216-pglite) EN COURS UTC puis Berlin ; puis build factice.
+## PRÉSENT — LOT 1 PRÊT (rapporté à la coordination)
+- Bancs, UTC ET Europe/Berlin, un fichier à la fois, --maxWorkers=1, contrôle grep -E 'failed|:: *$' = vide (0 rouge) :
+  selbst-faelle-1217 27/27 · selbst-faelle-1217-pglite 5/5 · selbst-faelle-1217-chromium 4/4 · krise-selbst-1217 22/22 ·
+  ecrans-172-1217 24/24 · vergleich-1217 15/15 · ecrans-172-1217-chromium 4/4 · design.klassen-existieren 7/7 ·
+  f2b-leitstand-1213 16/16 · vertretung-pglite 24/24 · automatik-alle-1216-pglite 6/6.
+- Build factice : 139 assets (≤ 400), 0 hôte prod/staging dans dist.
+- À FAIRE PAR LA COORDINATION (pas par moi) : poser 20261218150000_v2_selbst_faelle.sql (staging → prod ; inverse
+  supabase/rollback/20261218150000_v2_selbst_faelle_inverse.sql) ; clé concept:v2_selbst_faelle_1217 reste AUS jusqu'à la
+  porte visuelle (elle n'agit qu'avec concept:v2_ecran_selbst_1217 AN). Fichier partagé touché : V2Selbst.jsx (fenêtre V2),
+  1 ligne complétée + 1 import en bas.
 
 ## FUTUR
-1. Bancs voisins (krise-selbst-1217, design.klassen, fichen, vertretung-pglite) UTC + Berlin.
-2. Build factice (≤ 400 assets, 0 hôte).
-3. « V2-SELBST LOT 1 PRÊT reprise/v2-selbst-1217 <sha> » à la coordination.
+- Rien d'autre d'assigné. Pistes (non faites) : sources par dossier pour Leistungsnachweise / Ressources / Verwaltung
+  (aujourd'hui « nicht gemessen ») ; « beantwortet » pour Planung/Terrain/Kommunikation (aucune trace de réponse).
