@@ -73,15 +73,15 @@
 | 55 | 487a32765e | b55-bout-en-bout | preuve de bout en bout, 11 domaines ; objet porté par V7 ; pupitre ouvert à la paie (plafond 3) | 20261217202400 | vernetzung:wirkung_lohn_1217 |
 | 56 | 6ae446eddb | b56-pont | le pont : un Ablauf fini à la main lance ses suites (92 Abläufe, Verlauf/RPC/dépôts) | — | vernetzung:pont_1218 |
 | 57 | 448d5f3d32 | b57-pont-res | le pont, domaine res : 28 fins à la main (table + 2 appels explicites), 17 automatiques ; 57 fins de retour sans suite | — | vernetzung:pont_1218 |
-| 58 | (en cours) | b58-pont-plan | le pont, domaine plan : commandes (lib/befehle.js), 16 fins à la main ; 20 non suivies (App.jsx 9, automatiques 9, doublon, orpheline) | — | vernetzung:pont_1218 |
+| 58 | 8138db4110 | b58-pont-plan | le pont, domaine plan : commandes (lib/befehle.js), 16 fins à la main ; 20 non suivies (App.jsx 9, automatiques 9, doublon, orpheline) | — | vernetzung:pont_1218 |
 Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md` (LOT 53 : sur b53). Toutes les clés sont AUS par défaut. Toutes les migrations sont ÉCRITES ; c'est la coordination qui les applique.
 
 ## PRÉSENT
 - LOT 57 « pont res » PRÊT (71a7763f27), envoyé.
-- **LOT 58 « pont plan »** sur `reprise/b58-pont-plan-1218` (WIP poussé).
-  - Nouveau point de passage : lib/befehle.js signale chaque commande écrite. Table pontDomaenen/plan.js (15) + pontEnde dans planSenden.js (1) ; 20 non suivies avec raison.
-  - Bancs : pont-plan 6/6 (UTC, Berlin), b58 pont-plan-pglite 6/6 (UTC).
-  - Série : UTC vert (260 fichiers, 2555 tests) ; Berlin en cours. Puis build, cmp paie, « B LOT 58 PRÊT » ; puis domaine suivant : netz (30).
+- **LOT 58 « pont plan » PRÊT** sur `reprise/b58-pont-plan-1218` (depuis b57 71a7763f27).
+  - Commandes : lib/befehle.js signale chaque commande écrite. plan : 16 fins à la main reconnues (table 15 + pontEnde planSenden.js) ; 20 non suivies avec raison (App.jsx 9, automatiques 9, doublon 1, orpheline 1).
+  - Bancs UTC ET Berlin : 260 fichiers, 2555 tests verts chacun. Build 140, 0 hôte. Paie 896 identiques.
+  - Étape exacte : « B LOT 58 PRÊT » envoyé ; domaine suivant : netz (30), LOT 59.
 
 ## FUTUR (dans l'ordre)
 1. Lot suivant demandé à la coordination.
