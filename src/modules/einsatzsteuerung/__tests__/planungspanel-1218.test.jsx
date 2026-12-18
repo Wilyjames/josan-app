@@ -1,5 +1,5 @@
 // ============================================================
-//  REPRISE 18.12 (fenêtre V2, lot DÉFAUTS) — fix:planungspanel_1218 et fix:ma_suche_blatt_1218.
+//  REPRISE 18.12 (fenêtre V2, lot DÉFAUTS) — fix:planungspanel_1218 et fix:ma_suche_ersatz_1218.
 //  Constats de lecture D1 (V2-MZ) : ① « Alle übernehmen » continuait après un refus de l'hôte ;
 //  ② la porte du Zwilling était retirée puis ré-enregistrée chez l'hôte à CHAQUE rendu ;
 //  ③ MQ_SUCHE.blatt était câblé à true.
@@ -21,7 +21,7 @@ vi.mock("../../../lib/planung/wochenVorschlag.js", async (orig) => {
 import { zeichnen, zuruecksetzen, abbauen, ruhe } from "./mod-1111-mini.js";
 import PlanungsPanel from "../components/PlanungsPanel.jsx";
 import { alleBisZumErstenNein, planungsPanelFixAn, PLANUNGSPANEL_SCHALTER } from "../planungsPanel1218.js";
-import { MQ_SUCHE, suchBlattAn, MA_SUCHE_BLATT_SCHALTER } from "../../ma-suche/mq.js";
+import { MQ_SUCHE, suchBlattAn, MA_SUCHE_ERSATZ_SCHALTER } from "../../ma-suche/mq.js";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { satzAblegen, satzAbholen, satzHoeren } from "../../../lib/planung/satzPost.js";
 import { medizinProfilSetzen, medizinRpcSetzen, medizinZuruecksetzen } from "../../verwaltung/medizinUrteil.js";
@@ -192,17 +192,17 @@ describe("②bis la phrase de l'Assistent, panneau DÉJÀ monté (satzAbholen)",
   });
 });
 
-describe("③ fix:ma_suche_blatt_1218 · MQ_SUCHE.blatt sous une clé, défaut AN", () => {
-  it("absente, carte illisible, « an », toute valeur ≠ « aus » → true (comme hier)", () => {
-    expect(MA_SUCHE_BLATT_SCHALTER).toBe("fix:ma_suche_blatt_1218");
+describe("③ fix:ma_suche_ersatz_1218 · MQ_SUCHE.blatt sous une clé, livrée AUS", () => {
+  it("AUS (absente, carte illisible, toute valeur ≠ « an ») → true : la feuille, comme hier", () => {
+    expect(MA_SUCHE_ERSATZ_SCHALTER).toBe("fix:ma_suche_ersatz_1218");
     expect(MQ_SUCHE.blatt).toBe(true); expect(suchBlattAn()).toBe(true);
     karte({}); expect(MQ_SUCHE.blatt).toBe(true);
-    karte({ [MA_SUCHE_BLATT_SCHALTER]: "an" }); expect(MQ_SUCHE.blatt).toBe(true);
-    karte({ [MA_SUCHE_BLATT_SCHALTER]: "ein" }); expect(MQ_SUCHE.blatt).toBe(true);
+    karte({ [MA_SUCHE_ERSATZ_SCHALTER]: "aus" }); expect(MQ_SUCHE.blatt).toBe(true);
+    karte({ [MA_SUCHE_ERSATZ_SCHALTER]: "ein" }); expect(MQ_SUCHE.blatt).toBe(true);
     schalterLeserSetzen(() => { throw new Error("x"); }); expect(MQ_SUCHE.blatt).toBe(true);
   });
-  it("« aus » → false : le Tor monte le repli MaSearch", () => {
-    karte({ [MA_SUCHE_BLATT_SCHALTER]: "aus" });
+  it("AN → false : le Tor monte le repli MaSearch", () => {
+    karte({ [MA_SUCHE_ERSATZ_SCHALTER]: "an" });
     expect(MQ_SUCHE.blatt).toBe(false);
   });
   it("l'objet reste gelé : personne ne le recâble à la main", () => {
