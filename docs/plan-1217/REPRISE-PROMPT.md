@@ -107,6 +107,7 @@ Référence : docs/v2-1216/COUVERTURE.md (chaque section du concept → un propr
 7. **Décisions encore ouvertes pour la Chefin** (§7, à lui poser UNE fois, brièvement, ou trancher selon sa règle « tranche ») : Lexoffice / autopilot:geld_1214 ; purge des notifications ; dédoublonnage file:* ; ArbZG strict (d1 reste « gesperrt » tant que planung:arbzg_streng est verrouillée) ; Treffpunkt ; Notation (3 pas à 1, Art. 22 DSGVO) ; les 3 défauts de paie ; remplacement de dokument:nachfuehren_auf_kommando.
 
 ### 00.9 FENÊTRES RELANCÉES le 18.12.2026 à 14:03 (même compte que la coordination, modèle Opus, tags plan-1217)
+- **18.12, 15:04Z — 3 fenêtres d'ÉTUDE (ordre de la Chefin, en plus des 10)** : ÉTUDE-V2-1 session_016ocQJYEnqN1HmfoL9ZZX69 (concept l.1–877, branche reprise/etude-v2-1-1218) ; ÉTUDE-V2-2 session_016ocQJZW8rT1gpNGC2xKunk (concept l.878–1800, reprise/etude-v2-2-1218) ; ÉTUDE-V2-3 session_016ocQJbax8dc99zSSvrYXnT (Planspiel = jumeau temps réel de toute l'app, reprise/etude-v2-3-1218). Lecture seule, aucune écriture de code. Référence prod : docs/plan-1217/etude-v2/PROD-STAND-1218.md. À leur retour : la coordination fond les 3 en UNE liste de ce qui reste et la donne à la Chefin.
 
 | Fenêtre | Session | Branche de départ | Mission |
 |---|---|---|---|
