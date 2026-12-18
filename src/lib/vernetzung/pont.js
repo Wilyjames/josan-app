@@ -9,6 +9,7 @@
 //  Points de passage, chacun posé une fois :
 //    · Verlauf : lib/verlauf.js · logEreignis appelle pontGemeldet("verlauf", aktion, entrée) ;
 //    · RPC     : supabase.rpc enveloppé — la réponse sans erreur est signalée (la requête part UNE fois, rien d'autre change) ;
+//    · commandes (LOT 58) : lib/befehle.js signale chaque commande écrite (pontGemeldet("befehl", nom, ctx, résultat)) ;
 //    · dépôts  : les méthodes enveloppées sur l'objet exporté (le module chargé par l'app est le même) — une seule enveloppe
 //      par méthode, plusieurs oreilles possibles.
 //  Quand un écrivain réussit hors Zwilling : ereignisMelden({ art: "ablauf_ende", ref, ablauf, objekt }) pour chaque Ablauf
@@ -95,6 +96,22 @@ const domaenenOhr = (e) => (args, wert, z) => {
   pontGemeldet("ende", e.ablauf, { ref: ref || (e.geheim ? e.ablauf : ""), objekt }, undefined, z);
 };
 
+/** LOT 58 : les commandes (lib/befehle.js · ausfuehren, après l'écriture réussie) → les lignes `befehl` des tables de domaine.
+ *  Une ligne : { ablauf, befehl, wenn?(ctx, ergebnis), ref?(ctx, ergebnis), geheim? }. → les signaux partis */
+export async function befehlMelden(name, ctx, ergebnis, domaenen = PONT_DOMAENEN, melden = ereignisMelden) {
+  if (gescheitert(ergebnis)) return [];
+  const aus = [];
+  for (const zeilen of Object.values(domaenen)) for (const e of zeilen) {
+    if (e.befehl !== name) continue;
+    try { if (e.wenn && !e.wenn(ctx || {}, ergebnis)) continue; } catch { continue; }
+    let ref = ""; try { ref = txt(e.ref ? e.ref(ctx || {}, ergebnis) : ""); } catch { ref = ""; }
+    const objekt = e.geheim ? {} : { ...einfach(ctx), ...einfach(ergebnis) };
+    delete objekt.befehl; delete objekt.bereich;
+    aus.push(...(await pontMelden("ende", e.ablauf, { ref, objekt }, undefined, melden)));
+  }
+  return aus;
+}
+
 /** Les RPC suivis : ceux du registre et ceux des tables de domaine. */
 function rpcOhren(domaenen) {
   const m = new Map();
@@ -146,7 +163,7 @@ export async function repoUmhuellen(lader = PONT_LADER, domaenen = PONT_DOMAENEN
 
 /** Installation (une fois, clé AN) : l'oreille, puis RPC et dépôts. */
 export async function pontInstallieren({ lader = PONT_LADER, client = null, melden = ereignisMelden, domaenen = PONT_DOMAENEN } = {}) {
-  pontHoererSetzen((art, name, args, ergebnis) => pontMelden(art, name, args, ergebnis, melden));
+  pontHoererSetzen((art, name, args, ergebnis) => (art === "befehl" ? befehlMelden(name, args, ergebnis, domaenen, melden) : pontMelden(art, name, args, ergebnis, melden)));
   let rpc = false;
   try { const c = client || (await import("../../supabase.js")).supabase; rpc = rpcUmhuellen(c, domaenen); } catch { rpc = false; }
   const repo = await repoUmhuellen(lader, domaenen);
