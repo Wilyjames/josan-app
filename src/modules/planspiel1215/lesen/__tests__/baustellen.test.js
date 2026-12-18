@@ -152,3 +152,35 @@ describe("⑧ les dates de KW, à l'heure d'été et au changement d'année", ()
     expect(r.wochen[0].mit[0].tage).toEqual([6]);
   });
 });
+
+describe("⑨ les noms des Mitarbeiter : pour le bureau seulement (règle de la Chefin, 18.12. 19:23)", () => {
+  const plan = [W("2026-12-14", "KW 51", [
+    E("2026-12-14", "Nord (erfunden)", { person: "Person A (erfunden)" }),
+    E("2026-12-15", "Nord (erfunden)", { person: "person  a (erfunden)", bestaetigt: false }),   // même personne, autre casse et blancs
+    E("2026-12-15", "Nord (erfunden)", { person: "Person B (erfunden)", stunden: 4 }),
+    E("2026-12-16", "West (erfunden)", { person: "Person B (erfunden)" }),
+    E("2026-12-16", "West (erfunden)", { person: "" }),   // une Schicht sans nom : comptée à la Baustelle, pas une personne
+    E("2026-12-17", "West (erfunden)", { person: "Person C (erfunden)", geplant: false }),   // pas « Geplant » : ne compte pas
+  ])];
+  it("namen: true → chaque Baustelle dit qui y travaille (jours, Schichten, Std., bestätigt / offen), la plus chargée d'abord", () => {
+    const w = lies({ wochen: plan, namen: true }).wochen[0];
+    const nord = w.mit.find((b) => b.name === "Nord (erfunden)"), west = w.mit.find((b) => b.name === "West (erfunden)");
+    expect(nord.leute.map((l) => [l.name, l.tage, l.schichten, l.stunden, l.bestaetigt.schichten, l.offen.schichten, l.zustand.art])).toEqual([
+      ["Person A (erfunden)", [0, 1], 2, 16, 1, 1, "offen"], ["Person B (erfunden)", [1], 1, 4, 1, 0, "ok"]]);
+    expect(west.schichten).toBe(2);   // la Schicht sans nom reste une Schicht de la Baustelle
+    expect(west.leute.map((l) => l.name)).toEqual(["Person B (erfunden)"]);
+    expect(w.leute).toBe(2);   // deux personnes distinctes dans la KW (A, B ; C n'a pas de Schicht « Geplant »)
+    expect(JSON.stringify(w)).not.toContain("Person C");
+  });
+  it("sans « namen » (ou namen ≠ true) → aucune liste de personnes, aucun nom, même si le plan en porte", () => {
+    for (const namen of [undefined, false, "ja", 1]) {
+      const w = lies({ wochen: plan, namen }).wochen[0];
+      expect(w.leute).toBeNull();
+      expect(w.mit.every((b) => b.leute === null)).toBe(true);
+      expect(JSON.stringify(w)).not.toContain("Person");
+    }
+  });
+  it("une semaine non lue n'a pas de personnes (null, jamais 0)", () => {
+    expect(lies({ wochen: [W("2026-12-14", "KW 51", null)], namen: true }).wochen[0].leute).toBeNull();
+  });
+});

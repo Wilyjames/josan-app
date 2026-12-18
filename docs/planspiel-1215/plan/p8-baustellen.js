@@ -62,6 +62,7 @@
   };
 
   // ---------- la liste complète (question « Baustellen », fiche du quartier) ----------
+  const leute = (n) => `${n} Mitarbeiter`;   // BAUSTELLEN · NAMEN (singulier et pluriel identiques en allemand)
   const knopf = (id, haupt, unter, st) => `<button type="button" class="pl-z pl-bau-z" data-bau="${esc(id)}"><span class="pl-bau-n"><b>${esc(haupt)}</b>${unter ? `<small>${esc(unter)}</small>` : ""}</span>${st ? `<em class="pl-bau-st ${esc(st.art)}"><i aria-hidden="true">${esc(st.zeichen)}</i>${esc(st.wort)}</em>` : ""}</button>`;
   function kwLeiste(w) {
     const W = wochen(), i = w ? W.findIndex((x) => x.montag === w.montag) : -1, d = D(), standard = d && d.standard;
@@ -76,7 +77,8 @@
     const plan = q.plan && q.plan.gelesen && W.length ? `Wochenplan wie im Leitstand (Schichten „Geplant“, „Bestätigt“), ${W[0].kw || ""}–${W[W.length - 1].kw || ""} gelesen${d.gelesenAm && uhr(d.gelesenAm) ? ` am ${uhr(d.gelesenAm)}` : ""}` : `Wochenplan: ${NG}`;
     const proj = q.projekte && q.projekte.gelesen ? "Projekte: gelesen (Zuordnung wie im Leitstand)" : `Projekte: ${NG} (für dein Profil nicht freigegeben oder nicht erreichbar)`;
     const buch = q.adressbuch && q.adressbuch.gelesen ? `Baustellen-Adressbuch der Stammdaten (nur Namen): ${q.adressbuch.anzahl} ${q.adressbuch.anzahl === 1 ? "Name" : "Namen"}${d.adressbuchAm && uhr(d.adressbuchAm) ? `, gelesen am ${uhr(d.adressbuchAm)}` : ""}` : `Baustellen-Adressbuch der Stammdaten: ${NG}`;
-    return `<p class="pl-quelle pl-bau-q">Quelle: ${esc(plan)} · ${esc(proj)} · ${esc(buch)}. Ohne Personennamen, ohne Adressen, ohne Beträge.</p>`;
+    const namen = wochen().some((w) => w.leute != null) ? "Namen der Mitarbeiter aus dem Wochenplan (für das Büro)" : "Ohne Personennamen";
+    return `<p class="pl-quelle pl-bau-q">Quelle: ${esc(plan)} · ${esc(proj)} · ${esc(buch)}. ${esc(namen)}, ohne Adressen, ohne Beträge, ohne Abwesenheitsgründe.</p>`;
   }
   function liste() {
     const d = D();
@@ -85,9 +87,9 @@
     if (!w) return `<div class="pl-echt">${T.join("")}<p class="pl-satz">Keine Woche gelesen.</p>${quelleText(d)}</div>`;
     if (!w.gelesen) return `<div class="pl-echt">${T.join("")}<p class="pl-satz">Wochenplan dieser KW: ${NG}.</p>${quelleText(d)}</div>`;
     const M = mitListe(w), offen = M.reduce((s, b) => s + b.offen.schichten, 0), st = M.reduce((s, b) => s + b.stunden, 0);
-    T.push(`<p class="pl-satz">${esc(`${M.length} ${M.length === 1 ? "Baustelle" : "Baustellen"} mit Schichten · ${schichten(M.reduce((s, b) => s + b.schichten, 0))} · ${std(st)} geplant${offen ? ` · ${schichten(offen)} nicht bestätigt` : ""}. ${w.ohne.length} weitere ${w.ohne.length === 1 ? "Baustelle" : "Baustellen"} ohne Schicht in dieser KW.`)}</p>`);
+    T.push(`<p class="pl-satz">${esc(`${M.length} ${M.length === 1 ? "Baustelle" : "Baustellen"} mit Schichten · ${schichten(M.reduce((s, b) => s + b.schichten, 0))} · ${std(st)} geplant${offen ? ` · ${schichten(offen)} nicht bestätigt` : ""}${w.leute != null ? ` · ${leute(w.leute)} eingeplant` : ""}. ${w.ohne.length} weitere ${w.ohne.length === 1 ? "Baustelle" : "Baustellen"} ohne Schicht in dieser KW.`)}</p>`);
     T.push(`<h4 class="pl-h4">Mit Schichten · ${M.length}</h4>`);
-    T.push(M.length ? `<div class="pl-liste">${M.map((b) => knopf(b.id, b.name, `${schichten(b.schichten)} · ${std(b.stunden)}${tageText(b.tage) ? ` · ${tageText(b.tage)}` : ""} · ${b.projekt.text}`, b.zustand)).join("")}</div>` : `<p class="pl-hinweis">In dieser KW ist keine Schicht geplant.</p>`);
+    T.push(M.length ? `<div class="pl-liste">${M.map((b) => knopf(b.id, b.name, `${schichten(b.schichten)} · ${std(b.stunden)}${tageText(b.tage) ? ` · ${tageText(b.tage)}` : ""}${Array.isArray(b.leute) ? ` · ${leute(b.leute.length)}` : ""} · ${b.projekt.text}`, b.zustand)).join("")}</div>` : `<p class="pl-hinweis">In dieser KW ist keine Schicht geplant.</p>`);
     T.push(`<h4 class="pl-h4">Ohne Schicht in dieser KW · ${w.ohne.length}</h4>`);
     T.push(w.ohne.length ? `<div class="pl-liste">${w.ohne.map((o) => knopf(o.id, o.name, [o.zuletzt ? `zuletzt ${o.zuletzt}` : "", o.naechste ? `wieder ${o.naechste}` : "", o.projekt.text, o.quellen.includes("adressbuch") ? "im Adressbuch" : ""].filter(Boolean).join(" · "), { art: "ruhig", zeichen: "–", wort: "keine Schicht" })).join("")}</div>` : `<p class="pl-hinweis">Keine weitere Baustelle bekannt.</p>`);
     T.push(quelleText(d));
@@ -107,7 +109,15 @@
         ...(tageText(b.tage) ? [["Tage", tageText(b.tage)]] : []), ["Im Baustellen-Adressbuch", b.imAdressbuch == null ? NG : b.imAdressbuch ? "ja (nur der Name wird gelesen)" : "nein"]]
       : [["Kalenderwoche", kwZeile(w)], ["Schichten", "keine in dieser KW"], ["Zuletzt", b.zuletzt || "in den gelesenen Wochen nicht"], ["Wieder", b.naechste || "in den gelesenen Wochen nicht"], ["Projekt", projektKurz(b.projekt)],
         ["Genannt von", b.quellen.map((q) => (q === "plan" ? "Wochenplan (andere KW)" : q === "projekt" ? "Projekt" : "Baustellen-Adressbuch")).join(", ")]];
-    return `<div class="pl-echt">${kwLeiste(w)}${dl(z)}${quelleText(d)}</div>`;
+    return `<div class="pl-echt">${kwLeiste(w)}${dl(z)}${mit ? werArbeitet(w, b) : ""}${quelleText(d)}</div>`;
+  }
+  // qui travaille sur cette Baustelle dans la KW choisie : le nom (compte du bureau), les jours, Schichten et Std. nettes,
+  // bestätigt ou pas — rien d'autre de la personne (ni fonction, ni motif, ni montant)
+  function werArbeitet(w, b) {
+    if (!Array.isArray(b.leute)) return "";
+    const kopf = `<h4 class="pl-h4">Wer arbeitet hier · ${esc(w.kw || "KW")} · ${b.leute.length}</h4>`;
+    if (!b.leute.length) return `${kopf}<p class="pl-hinweis">Im Wochenplan steht zu diesen Schichten kein Name.</p>`;
+    return `${kopf}<div class="pl-liste pl-bau-leute">${b.leute.map((l) => `<div class="pl-z pl-bau-ma"><span class="pl-bau-n"><b>${esc(l.name)}</b><small>${esc([tageText(l.tage), schichten(l.schichten), std(l.stunden)].filter(Boolean).join(" · "))}</small></span><em class="pl-bau-st ${esc(l.zustand.art)}"><i aria-hidden="true">${esc(l.zustand.zeichen)}</i>${esc(l.zustand.art === "ok" ? "bestätigt" : `${schichten(l.offen.schichten)} offen`)}</em></div>`).join("")}</div>`;
   }
   function verlauf(id) {
     const W = wochen(), d = D(), R = [];
