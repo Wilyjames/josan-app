@@ -13,7 +13,7 @@
 //  Ajouté ici : les 9 autres profils, les secrets de Stammdaten (ville, adresse, téléphone, PIN, taux), l'Antrag avec
 //  motif, et les 10 montages (Lage, Wochenplan, Dossier, Vergleich, Krise, Echt*) rendus, pas seulement leurs fonctions.
 // ============================================================
-import { describe, it, expect, beforeEach, afterAll } from "vitest";
+import { describe, it, expect, beforeEach, afterAll, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
@@ -67,8 +67,8 @@ const ECRANS = () => [
   ["EchtKrise", () => r(h(EchtKrise))],
 ];
 
-beforeEach(() => { _appStandLeeren(); schalterLeserSetzen(() => AN); appStandMelden(stand(), { an: () => true }); });
-afterAll(() => { schalterLeserSetzen(null); _appStandLeeren(); rechteLeeren(); });
+beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-16T09:00:00Z")); _appStandLeeren(); schalterLeserSetzen(() => AN); appStandMelden(stand(), { an: () => true }); });
+afterAll(() => { vi.useRealTimers(); schalterLeserSetzen(null); _appStandLeeren(); rechteLeeren(); });
 
 describe("① les 16 profils de l'app, et la règle du 18.12", () => {
   it("16 profils, dont 15 du bureau ; chacun du bureau a le droit plan (table standard) ; le Mitarbeiter, non", () => {
