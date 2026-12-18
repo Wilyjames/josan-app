@@ -11,11 +11,19 @@ Branche : reprise/p-lotd-1218, depuis origin/reprise/pose-1217-k (ff5f0ed15b). D
 - Build factice : 142 assets (≤ 400, base sw-assets), 0 hôte.
 - Rouge ANTÉRIEUR vu : chiffres-einsatz-1215 « fichiers épinglés » (11 fichiers Lohn de la pose k dans le diff : vernetzung_lohn, juges V2) — pas à moi, non touché.
 
+## PASSÉ (suite, 18.12 ~20:20 UTC)
+- Fusion pose k (84201a787f, en prod) dans reprise/p-lotd-1218 : sans conflit. Ergebniskontrolle → bouton vers l'écran V2 « v2.ergebnis »
+  (V2ErgebnisTor, branche reprise/v2-modell-1218), DÉSACTIVÉ « noch nicht verfügbar » tant qu'il n'est pas dans la base.
+- Série voisine 259 fichiers sur l'arbre final 2eea965e07 : UTC 259/259, Berlin 259/259 (chiffres-einsatz corrigé par k) ; Chromium 4/4 UTC+Berlin ; build 142, 0 hôte.
+- À côté (ordre COORD) : reprise/p1-pupitre-1217 @ 53179076ba — fusion pose k (NACH, SANS_AUCH, ETAT-CIBLE réconciliés) + commentaire 450000 corrigé
+  (_basis = corps en place, en prod 202300 ; SQL inchangé) ; banc ⑥ 202300 → 450000 → inverse = corps de 202300. 6/6 UTC+Berlin ; t12, g6, vertretung, pupitre verts.
+
 ## PRÉSENT
-- Série voisine (259 fichiers) en UTC en arrière-plan, puis Berlin.
+- LOT D-2 PRÊT, rendu à COORD.
 
 ## FUTUR
-- Rouges de la série → corriger ; PRÊT à COORD. Brancher Büro / Ziel suchen / Strategie quand leurs entrées existent (aujourd'hui l'écran dit « noch nicht angeschlossen »).
+- Quand reprise/v2-modell-1218 sera dans ma base : rendre <V2ErgebnisTor onGehZu> et activer le bouton (ancre ERGEBNIS_ANKER).
+- Büro / Ziel suchen / Strategie : brancher leurs entrées (aujourd'hui « noch nicht angeschlossen »).
 
 ---
 

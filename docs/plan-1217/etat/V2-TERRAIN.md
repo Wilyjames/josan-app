@@ -70,3 +70,15 @@ Mission : étude V2-1 §16 Lot B. Découpage : **3a = la Lage V2 complète** (fa
   Prix : ceux du concept, « Testdaten », nommés à l'écran ; sur données réelles l'écran n'apparaît pas (lot H).
   Tests UTC ET Berlin : krise-voll 24/24 + chromium 6/6 · krise-selbst 22 · krise (moteur) 13 · design.klassen 7 · ecrans-echt 21 + chromium 4 ·
   ecrans-172 24 + chromium 4 · r34-ecrans-chromium 19 · lot7-fortschritt-chromium 4 · zeit 33 · keine-paie 167 · voisins fiches/tagesbericht verts. Build 142 assets, 0 hôte.
+- **LOT R8 (attribué par COORD 19:00)** — branche reprise/v2-terrain-r8-1218 depuis pose k EN PROD 84201a787f. Clé concept:v2_ueberwachung_1218 AUS
+  (client ET serveur). R8-1 migration 20261218200000_v2_ueberwachung (+ inverse gardé md5, + NACH) : colonne `ende` (nicht_mehr_gemeldet ≠ geschlossen),
+  pouls des producteurs, déclencheur « geschlossen » (aucune porte de droits redéfinie), lecture zwilling_ueberwachung_stand (Leitung). R8-2 registre :
+  53 jobs pg_cron = migrations (banc d'égalité), 3 producteurs navigateur avec preuve. R8-3 écran « Was läuft ohne offenen Browser? » sous V2Selbst
+  (ligne de signature complétée seulement). Chromium 7/7, 7 captures docs/plan-1217/v2-ueberwachung/captures, fiche concept-v2-ueberwachung-1218.md.
+  Gardes d'autres fenêtres mises à jour selon leur procédure : material-objekt-1213-pglite (R8 déclarée par-dessus 730000, son inverse d'abord).
+  Hors lot : exécution serveur des ordres « fällig » (décision de sécurité) ; erreurs/reprises/oppositions par domaine (V2-SELBST).
+
+## 18.12 20:46 UTC — ENQUÊTE CRON (5 émetteurs) : livrée
+- Branche reprise/v2-terrain-cron-1218 @ 97ca42b684 (depuis pose l c1199a796e).
+- Constat : les 5 sont menés par des jobs présents en prod (waechter-uhr : erinnerungen, dokumente-ablauf, l7-eskalation ; netz-vorschlaege : nk-fristen, res-psa). Pas de migration de rattrapage (doublerait les appels).
+- Doc docs/plan-1217/v2-cron/enquete-5-emetteurs.md ; banc cron-emetteurs-1218 6/6 UTC + Berlin.
