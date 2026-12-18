@@ -14,7 +14,7 @@ Rien de déjà prouvé n'a été relancé (§0bis) ; seuls les écarts corrigés
 | corrigés ici (clé `concept:v2_audit_04_05_1219`, AUS) | 1 | 0 | 2 | — |
 | signalés (zone interdite, lot gardé ou banc d'un autre lot) | 0 | 1 | 4 | — |
 
-Corrections : `src/modules/v2/ansicht/arbeitsstand.js`, `src/modules/v2/ansicht/ArbeitsstandMarke.jsx` (+ une ligne complétée dans 8 écrans V2),
+Corrections : `src/modules/v2/ansicht/arbeitsstand.js`, `src/modules/v2/ansicht/ArbeitsstandMarke.jsx` (+ une ligne complétée dans 7 écrans V2),
 `src/modules/v2/ausfuehrung/tauschVerlauf.js`, `src/modules/v2/dossier/belegStand.js`.
 Banc : `src/modules/v2/ansicht/__tests__/audit-04-05-1219.test.jsx` (10 tests, UTC + Europe/Berlin). Fiche : `docs/schalter/concept-v2-audit-04-05-1219.md`.
 
@@ -81,11 +81,11 @@ Déjà prouvé (non refait) : `reprise/c2-reprise4-1219` `src/modules/v2/persona
 | 5.4 identifiants natifs, copie distincte avec origine, homonyme jamais fusionné, « nicht zugeordnet » avec candidats et fonction | `dossier/identitaet.js:19`, `:31`, `:49`, `:67` ; `dossier/lesen/projekte.js:7` | OK |
 | 5.4 un déplacement de bloc ne fait pas disparaître l'historique | `modell/entscheidung.js:198` | OK |
 | 5.5 trois états de travail (réel, copie, décision) ; une copie n'écrit jamais | `zeit/vertraege.js:20` ARBEITSSTAENDE | OK |
-| 5.5 « Toute vue affiche en permanence son état de travail » | le contrat ARBEITSSTAENDE n'était lu par aucun écran ; le bandeau « Kopie » devient le bandeau des sources quand les données réelles sont lues, sans mot d'état → **ajout** `ansicht/ArbeitsstandMarke.jsx` dans 8 écrans V2 | MANQUE → **corrigé** |
+| 5.5 « Toute vue affiche en permanence son état de travail » | le contrat ARBEITSSTAENDE n'était lu par aucun écran ; le bandeau « Kopie » devient le bandeau des sources quand les données réelles sont lues, sans mot d'état → **ajout** `ansicht/ArbeitsstandMarke.jsx` dans 7 écrans V2 | MANQUE → **corrigé** |
 | 5.5 une publication différée porte un libellé spécifique | `zeit/zeitachse.js:172` (« Woche nicht veröffentlicht ») | OK |
 | LANGUE : textes visibles des moteurs §5 | aucun mot français dans les chaînes de `dossier/*`, `zeit/vertraege.js`, `modell/ebenen.js`, `dossier/warumSchema.js` | OK |
 
-Écrans non montés (zones d'autres lots) : `ansicht/mz/V2MeinZwilling.jsx`, `ansicht/terrain/V2TerrainLeitung.jsx`, `ansicht/terrain/V2TerrainMa.jsx` — la marque y est à poser par leurs lots (une ligne complétée à côté de `<KopieBand />`).
+Écrans non montés (zones d'autres lots) : `ansicht/ergebnis/V2Ergebniskontrolle.jsx` (lot 9 de la COORDINATION 1), `ansicht/mz/V2MeinZwilling.jsx`, `ansicht/terrain/V2TerrainLeitung.jsx`, `ansicht/terrain/V2TerrainMa.jsx` — la marque y est à poser par leurs lots (une ligne complétée à côté de `<KopieBand />`).
 
 ## BESOIN COMPTE 1
 1. `src/modules/v2/ansicht/warum/modell.js:91` `fallLink` — ajouter l'échéance et le retour attendu au lien du cas (4.1 « LN »).
@@ -93,7 +93,7 @@ Déjà prouvé (non refait) : `reprise/c2-reprise4-1219` `src/modules/v2/persona
 3. `src/modules/kraftstoff/geldAutopilot1214.js:50` — retirer la phrase des 72 h (avec son banc `geld-autopilot-karte.test.jsx`) ou la garder seulement derrière l'inverse de 20261214160200 (4.1 « Argent »).
 4. `projekte/components/LvWaechter.jsx` — relier les alertes LV d'une même cause au dossier d'incident V2 (4.2 T12 ; projets : manuel).
 5. Un seul vocabulaire de relation (5.3) : `zeit/vertraege.js` RELATION_ARTEN vs `dossier/beziehung.js` BINDUNGEN — avec F29.
-6. Monter `ArbeitsstandMarke` dans `ansicht/mz` et `ansicht/terrain` (5.5).
+6. Monter `ArbeitsstandMarke` dans `ansicht/ergebnis`, `ansicht/mz` et `ansicht/terrain` (5.5) : une ligne complétée à côté de `<KopieBand />`, `stand="auto"` pour ergebnis.
 7. T08 : banc de largeur de la bande premium (F12 ou F17).
 
 Lohn/Projekte : manuell, auf Wunsch des Chefs — aucun fichier de paie ouvert ; aucun projet automatisé.

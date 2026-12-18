@@ -12,7 +12,7 @@
 import { useMemo } from "react";
 import { tt } from "../../../../i18n.js";
 import { stundenText } from "../../kern/zeit.js";
-import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
+import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { ERGEBNIS_CSS } from "./stil.js";
 import { ergebnisInhalt } from "./beispiel.js";
@@ -169,7 +169,7 @@ export function V2Ergebniskontrolle({ onGehZu = null } = {}) {
           </div>
         </div>
       </div>
-      <KopieBand /><ArbeitsstandMarke stand="auto" />
+      <KopieBand />
       <div className="v2e-eg-gitter">
         <Beweis beweis={d.beweis} stufen={d.stufen} />
         <Kette kette={d.kette} versatz={d.versatz} />

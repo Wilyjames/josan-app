@@ -34,6 +34,8 @@ describe("① concept 5.5 · l'état de travail affiché en permanence", () => {
     karte({});
     for (const s of ["kopie", "auto", "real", "entscheidung"]) expect(r(h(ArbeitsstandMarke, { stand: s }))).toBe("");
     expect(fs.readFileSync(path.join(WURZEL, "src/modules/v2/ansicht/Teile.jsx"), "utf8")).not.toContain("rbeitsstand");
+    // zone interdite (lot 9 de la COORDINATION 1) : la marque n'y est pas posée par ce lot
+    expect(fs.readFileSync(path.join(WURZEL, "src/modules/v2/ansicht/ergebnis/V2Ergebniskontrolle.jsx"), "utf8")).not.toContain("ArbeitsstandMarke");
   });
   it("clé AUS : l'écran Vergleich ne porte aucune marque d'état de plus", () => {
     karte({ [V2_ECRAN_VERGLEICH]: "an" });
