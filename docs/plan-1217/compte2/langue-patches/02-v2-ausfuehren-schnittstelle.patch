@@ -1,0 +1,13 @@
+diff --git a/src/modules/v2/ausfuehrung/ausfuehren.js b/src/modules/v2/ausfuehrung/ausfuehren.js
+index 0145c8b5a1..c6adcbe6b5 100644
+--- a/src/modules/v2/ausfuehrung/ausfuehren.js
++++ b/src/modules/v2/ausfuehrung/ausfuehren.js
+@@ -69,7 +69,7 @@ export async function ausfuehren(dossier, deps = {}) {
+     const tor = torPruefen(op, lage, { recht: rechte[op.id], ...(freigaben[op.id] || {}) });
+     if (tor.modus !== "allein") { melde(op, tor.modus, tor.grund); continue; }
+     const hand = haende[op.geste];
+-    if (typeof hand !== "function") { melde(op, "ohne_hand", "Keine Tür des Moduls angeschlossen."); continue; }
++    if (typeof hand !== "function") { melde(op, "ohne_hand", "Keine Schnittstelle des Moduls angeschlossen."); continue; }
+     if (gesendet >= max) { melde(op, "naechster_lauf", "Höchstzahl je Lauf erreicht."); continue; }
+     gesendet += 1;
+     d = antwortEmpfangen(d, { schluessel: op.schluessel, status: "gesendet", antwortId: `${op.schluessel}#${op.versuche + 1}`, zeit: lage.jetzt ?? null }).dossier;

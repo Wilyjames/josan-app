@@ -1,0 +1,29 @@
+diff --git a/src/modules/v2/ausfuehrung/tore.js b/src/modules/v2/ausfuehrung/tore.js
+index 815a37f821..028141f52d 100644
+--- a/src/modules/v2/ausfuehrung/tore.js
++++ b/src/modules/v2/ausfuehrung/tore.js
+@@ -41,7 +41,7 @@ const RES_MODULE = new Set(["fuhrpark", "material", "unterkunft", "fahrgemeinsch
+ /** Gestes existants HORS inventaire des ressources, avec leur domaine et la règle propre qui prime. */
+ export const WEITERE_GESTEN = Object.freeze({
+   // autopilotPlanung/tauschAuto.js:21 — TAUSCH_AUTO_FREIGEGEBEN = false : même autopilote allumé, le bouton reste humain.
+-  tausch_umsetzen: { domaene: "plan", regel: "mensch", grund: "Tausch: die Inhaberin hat „Vorschlag, dann Bestätigung“ gewählt (TAUSCH_AUTO_FREIGEGEBEN = false)." },
++  tausch_umsetzen: { domaene: "plan", regel: "mensch", grund: "Tausch: die Inhaberin hat „Vorschlag, dann Bestätigung“ gewählt." },
+   // verwaltung/autopilot/dokumentAnfordernAuto.js:6-11, :26-28 — niveau ≥ 4, idempotent (une demande identique rend « unveraendert »).
+   dokument_anfordern: { domaene: "verw", regel: "stufe" },
+   // verwaltung/autopilot/sicherheit.js:25-30 — porte serveur verw_sicherheitsrisiko_melden, clé du domaine seulement.
+@@ -101,7 +101,7 @@ export function torPruefen(op, lage = {}, { recht, version = null, ja = null, an
+   if (/lexoffice/i.test(`${txt(op && op.geste)} ${txt(op && op.modul)}`)) return r("mensch", WEITERE_GESTEN.lexoffice_freigabe.grund);
+   if (g.domaene === "geld" || /(^|[:_\-\s])geld([:_\-\s]|$)/i.test(`${txt(op && op.geste)} ${txt(op && op.modul)}`)) return r("mensch", "Geld-Autopilot bleibt aus (autopilot:geld_1214): ein Mensch gibt frei.");
+   if (op && op.extern) return r("mensch", "Externer Anbieter: Anfrage durch einen Menschen, dann auf Bestätigung warten.");
+-  if (g.regel === "unbekannt") return r("verboten", `Kein bestehender Autopilot-Geste „${g.geste || "leer"}“: die V2 erfindet keinen neuen.`);
++  if (g.regel === "unbekannt") return r("verboten", `Keine bestehende Autopilot-Geste „${g.geste || "leer"}“: die V2 erfindet keine neue.`);
+   if (g.regel === "mensch" || (op && op.nurMensch)) return r("mensch", g.grund || "Dieser Schritt bleibt beim Menschen.");
+   if (g.regel === "netz") return r("netz", "Der Netz führt diesen Schritt (eine Hand): die V2 löst ihn nicht aus.");
+   if (g.regel === "server") return r("server", "Eine Server-Familie führt diesen Schritt unter ihrem eigenen Schlüssel.");
+@@ -126,5 +126,5 @@ export function torPruefen(op, lage = {}, { recht, version = null, ja = null, an
+     if (ankuendigung.nein) return r("mensch", "Einspruch erhalten: der Schritt bleibt beim Menschen.");
+     if (!Number.isInteger(lage.jetzt) || lage.jetzt < ankuendigung.zeit + EINSPRUCH_MINUTEN) return r("warten_einspruch", "Einspruchsfrist läuft noch.", { bis: ankuendigung.zeit + EINSPRUCH_MINUTEN });
+   }
+-  return r("allein", `Stufe ${n}: Josan führt den bestehenden Geste aus.`);
++  return r("allein", `Stufe ${n}: Josan führt die bestehende Geste aus.`);
+ }

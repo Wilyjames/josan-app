@@ -1,0 +1,87 @@
+diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
+index 8fecbb3818..83caf3e460 100644
+--- a/src/legacy/App.jsx
++++ b/src/legacy/App.jsx
+@@ -6811,7 +6811,7 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
+                 <button key={code} type="button" title={tt(SPUREN[code].name)+" · "+tt("anlegen")}
+                   onClick={e=>{e.stopPropagation();onSpuren(L.kopf.bi,[code]);}}><b className="wm-kurz">＋ </b>{tt(SPUREN[code].kurz)}</button>))}
+               <button type="button" title={tt("Rund um die Uhr: zwei oder drei Schichten")}
+-                onClick={e=>{e.stopPropagation();onSpuren(L.kopf.bi,["F","S","N"]);}}><span className="wm-lang">{tt("Rund um die Uhr")}</span><span className="wm-kurz">◷ {tt("24 h")}</span></button>
++                onClick={e=>{e.stopPropagation();onSpuren(L.kopf.bi,["F","S","N"]);}}><span className="wm-lang">{tt("Rund um die Uhr")}</span><span className="wm-kurz">◷ {tt("24 Std.")}</span></button>
+             </span>}
+             {/* Wortlaut 455, lot E (concept §2.4) : « le planificateur peut les
+                 déplacer à la main, et cet ordre est retenu ». Pas sous un
+@@ -7790,7 +7790,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
+   // n°321 : `weekAuslastung` pose désormais ses clés sous l'autorité unique —
+   // cette porte-ci les demande de la même façon, quel que soit l'appelant.
+   const auslChip=(name,voll=false)=>{const ku=kontingentFuerName({week,sd:data.stammdaten,name,auslastung:weekH});const km=ku?<KontingentMarke urteil={ku} tt={tt} voll={voll} kontext={kontingentDurchgehendAn()?{name,week,sd:data.stammdaten,drole,toast,vonName:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole||"",oeffnen:oeffneZiel?()=>oeffneZiel({view:"stamm"}):null}:null}/>:null;/* 20.11 (clé durchgehend, AUS = null) : la pastille cliquable *//* HOTFIX 19.11 · Planung nach Vertrag : AUS → ku = null, la pastille d hier, seule */const wh=name&&weekH[namensSchluessel(name)];if(!wh)return km;
+-    const sigma=<span className="wchip" title={`${tt("Auslastung diese Woche")} — ${tt("Referenz ArbZG")} ${AUSLASTUNG_SEUIL_H} h/W`}
++    const sigma=<span className="wchip" title={`${tt("Auslastung diese Woche")} — ${tt("Referenz ArbZG")} ${AUSLASTUNG_SEUIL_H} Std./Woche`}
+       style={{background:"var(--flaeche-tief)",color:AUSL_C[auslastungStufe(wh)]}}>Σ {fmtH(wh)} {tt("h/W")}</span>;return km?<>{sigma}{km}</>:sigma;};
+   // RUHEZEIT — ArbZG §5 : onze heures entre la fin d'une Schicht et le début
+   // de la suivante. `ruheVerstoesse` calculait cela depuis toujours et
+@@ -7833,7 +7833,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
+   // n°321 : clé de personne des deux côtés — l'avertissement de repos ne peut
+   // pas dépendre d'une espace.
+   const ruheChip=(name,weekTag,tag)=>{if(!arbzgRegelungAn())return null;const r=name&&ruheJeTag[`${namensSchluessel(name)}|${weekTag}|${tag}`];if(!r)return null;
+-    return<span className="wchip" title={`${tt("Ruhezeit unter 11 h zwischen zwei Schichten")} — ${tt("Referenz ArbZG")} §5`}
++    return<span className="wchip" title={`${tt("Ruhezeit unter 11 Std. zwischen zwei Schichten")} — ${tt("Referenz ArbZG")} §5`}
+       style={{background:"var(--flaeche-tief)",color:"var(--st-gefahr)"}}>⏱ {stunden(r.min)}</span>;};/* AUD-D17-007 : heures au format de-DE */
+   // Leistungsnote als Chip (★, Ampel). Nur Dispo/Leitung — nie beim Mitarbeiter.
+   // U0.1 : quand la cellule est connue, la note se rattache par l'IDENTIFIANT.
+@@ -11825,8 +11825,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
+           const std=Math.round(E.reduce((a,e)=>a+(e.net||0),0)/60*10)/10;
+           const kp=korrigiertePrognose(std,k);
+           return(<span key={"k"+b.gruppe} className="wchip amber"
+-            title={`${korrekturText(k,tt)}${kp.aktiv?` · ${kp.roh} h → ${kp.korrigiert} h`:""}`}>
+-            {kp.aktiv?`✎ ${kp.roh} h → ${kp.korrigiert} h`:`✎ ×${k.faktor}`}</span>);})}
++            title={`${korrekturText(k,tt)}${kp.aktiv?` · ${kp.roh} Std. → ${kp.korrigiert} Std.`:""}`}>
++            {kp.aktiv?`✎ ${kp.roh} Std. → ${kp.korrigiert} Std.`:`✎ ×${k.faktor}`}</span>);})}
+       </div></DispoFalte>);
+     })()}
+     {/* E6 · LE BANDEAU DE SIMULATION. Il porte la MARQUE, le compte des
+@@ -11992,7 +11992,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
+             <div className="lbl">{tt("Rund um die Uhr")}</div>
+             <div className="dup-schnell">
+               <button type="button" className="pa2-chip" onClick={()=>setWahl(["F","S","N"])}>{tt("3 Schichten: Früh, Spät, Nacht")}</button>
+-              <button type="button" className="pa2-chip" onClick={()=>setWahl(["T","N"])}>{tt("2 Schichten: Tag und Nacht (12 h)")}</button>
++              <button type="button" className="pa2-chip" onClick={()=>setWahl(["T","N"])}>{tt("2 Schichten: Tag und Nacht (12 Std.)")}</button>
+               <button type="button" className="pa2-chip" onClick={()=>setWahl(["F","S"])}>{tt("2 Schichten: Früh und Spät")}</button>
+             </div>
+             <div className="lbl">{tt("Oder einzeln wählen")}</div>
+@@ -12912,7 +12912,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
+     if(await abschlussRepository.istGeschlossen(mon)){
+       toast(`${monthLabel(mon)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`,"err");return;}
+     const a=await frage({titel:tt("Bestätigung dieses Tages zurücknehmen?"),gefahr:false,
+-      text:`${cur} · ${tt(DAYS[z.tag])} — ${tt("nur dieser Tag geht auf « offen » zurück. Die übrige Woche bleibt bestätigt.")}`,
++      text:`${cur} · ${tt(DAYS[z.tag])} — ${tt("nur dieser Tag geht auf „offen“ zurück. Die übrige Woche bleibt bestätigt.")}`,
+       eingabe:{label:tt("Grund (Pflicht)"),pflicht:true,mehrzeilig:true},
+       okLabel:tt("Zurücknehmen")});
+     if(!a||!a.ok)return;
+@@ -13125,7 +13125,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
+               <span className={"wax-tagst st-"+z.st}>{tt(z.st==="bestaetigt"?"bestätigt":z.st==="abgelehnt"?"abgelehnt":"offen")}</span>
+               <span className="grow"/>
+               <button className="btn-ghost sm" disabled={z.st!=="bestaetigt"}
+-                title={tt("Nur diesen Tag auf « offen » zurücksetzen — Grund Pflicht.")}
++                title={tt("Nur diesen Tag auf „offen“ zurücksetzen — Grund Pflicht.")}
+                 onClick={()=>tagRuecknahme(z)}>{tt("↩ Tag zurücknehmen")}</button>
+             </div>))}
+         </div>}
+@@ -14125,7 +14125,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
+               onChange={e=>{const v3=e.target.value,alt3=m.vertrag;if(!ft3())journal("vertragsart_geaendert",{mitarbeiter:m.name},m.vertrag,e.target.value);
+                 Promise.resolve(setMa(m.id,vertragWechsel(m,e.target.value,ft3Heute(ft3())))).then(ok=>{if(ft3()&&ok!==false)journal("vertragsart_geaendert",{mitarbeiter:m.name},alt3,v3);});}}>
+               <option value="">{tt("— kein Vertrag —")}</option>
+-              {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}{volumenVon(v)?` → ${volumenVon(v)} h`:""}</option>)}</JosanWahl></td>
++              {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}{volumenVon(v)?` → ${volumenVon(v)} Std.`:""}</option>)}</JosanWahl></td>
+             {/* n°102 : les six classes portent leur libellé légal (§38b EStG) —
+                 la largeur est BORNÉE (classe stkl), le libellé complet vit
+                 dans le title et le menu déroulant. */}
+@@ -14478,7 +14478,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
+     const m=wer&&maByName(data.stammdaten,wer);
+     const a=await frage({titel:tt("Akzeptanz dieses LN zurücknehmen?"),gefahr:false,
+       text:`${r.title||"—"}${r.dd?" · "+dateLabel(r.dd):""}`,
+-      details:tt("Der Nachweis geht zurück auf « eingereicht ». Nichts wird gelöscht — wer akzeptiert hatte, bleibt im Verlauf."),
++      details:tt("Der Nachweis geht zurück auf „eingereicht“. Nichts wird gelöscht — wer akzeptiert hatte, bleibt im Verlauf."),
+       eingabe:{label:tt("Grund (Pflicht)"),pflicht:true,mehrzeilig:true},
+       okLabel:tt("Zurücknehmen")});
+     if(!a||!a.ok)return;

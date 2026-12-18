@@ -1,0 +1,41 @@
+diff --git a/src/__tests__/hotfix-wochenplan-1215/rueckbau.js b/src/__tests__/hotfix-wochenplan-1215/rueckbau.js
+index f7ef9c8b25..ecc6033c6e 100644
+--- a/src/__tests__/hotfix-wochenplan-1215/rueckbau.js
++++ b/src/__tests__/hotfix-wochenplan-1215/rueckbau.js
+@@ -17,6 +17,35 @@ export const RUECKBAU_APP = [
+ export function ohneWochenplan1215(rel, text) {
+   if (!/src\/legacy\/App\.jsx$/.test(String(rel))) return text;
+   let t = String(text);
+-  for (const [neu, alt] of RUECKBAU_APP) if (t.split(neu).length === 2) t = t.replace(neu, alt);
++  for (const [neu, alt] of [...RUECKBAU_APP, ...RUECKBAU_SPRACHE_1219]) if (t.split(neu).length === 2) t = t.replace(neu, alt);
+   return t;
+ }
++
++// ============================================================
++//  C2-LANGUE-PATCHES (19.12.2026) — langue-patches/05 : dix lignes d'App.jsx dont SEUL le texte affiché change
++//  (« h » → « Std. », « » → „ “). Lignes complétées, aucune ajoutée. Les bancs qui exigent « App.jsx = leur base, à
++//  l'octet » comparent App.jsx SANS ce texte : chaque ligne doit figurer UNE fois, telle quelle ; le reste reste
++//  vérifié octet pour octet.
++// ============================================================
++export const RUECKBAU_SPRACHE_1219 = [
++  ["                onClick={e=>{e.stopPropagation();onSpuren(L.kopf.bi,[\"F\",\"S\",\"N\"]);}}><span className=\"wm-lang\">{tt(\"Rund um die Uhr\")}</span><span className=\"wm-kurz\">◷ {tt(\"24 Std.\")}</span></button>",
++    "                onClick={e=>{e.stopPropagation();onSpuren(L.kopf.bi,[\"F\",\"S\",\"N\"]);}}><span className=\"wm-lang\">{tt(\"Rund um die Uhr\")}</span><span className=\"wm-kurz\">◷ {tt(\"24 h\")}</span></button>"],   // l.6814
++  ["    const sigma=<span className=\"wchip\" title={`${tt(\"Auslastung diese Woche\")} — ${tt(\"Referenz ArbZG\")} ${AUSLASTUNG_SEUIL_H} Std./Woche`}",
++    "    const sigma=<span className=\"wchip\" title={`${tt(\"Auslastung diese Woche\")} — ${tt(\"Referenz ArbZG\")} ${AUSLASTUNG_SEUIL_H} h/W`}"],   // l.7793
++  ["    return<span className=\"wchip\" title={`${tt(\"Ruhezeit unter 11 Std. zwischen zwei Schichten\")} — ${tt(\"Referenz ArbZG\")} §5`}",
++    "    return<span className=\"wchip\" title={`${tt(\"Ruhezeit unter 11 h zwischen zwei Schichten\")} — ${tt(\"Referenz ArbZG\")} §5`}"],   // l.7836
++  ["            title={`${korrekturText(k,tt)}${kp.aktiv?` · ${kp.roh} Std. → ${kp.korrigiert} Std.`:\"\"}`}>",
++    "            title={`${korrekturText(k,tt)}${kp.aktiv?` · ${kp.roh} h → ${kp.korrigiert} h`:\"\"}`}>"],   // l.11828
++  ["            {kp.aktiv?`✎ ${kp.roh} Std. → ${kp.korrigiert} Std.`:`✎ ×${k.faktor}`}</span>);})}",
++    "            {kp.aktiv?`✎ ${kp.roh} h → ${kp.korrigiert} h`:`✎ ×${k.faktor}`}</span>);})}"],   // l.11829
++  ["              <button type=\"button\" className=\"pa2-chip\" onClick={()=>setWahl([\"T\",\"N\"])}>{tt(\"2 Schichten: Tag und Nacht (12 Std.)\")}</button>",
++    "              <button type=\"button\" className=\"pa2-chip\" onClick={()=>setWahl([\"T\",\"N\"])}>{tt(\"2 Schichten: Tag und Nacht (12 h)\")}</button>"],   // l.11995
++  ["      text:`${cur} · ${tt(DAYS[z.tag])} — ${tt(\"nur dieser Tag geht auf „offen“ zurück. Die übrige Woche bleibt bestätigt.\")}`,",
++    "      text:`${cur} · ${tt(DAYS[z.tag])} — ${tt(\"nur dieser Tag geht auf « offen » zurück. Die übrige Woche bleibt bestätigt.\")}`,"],   // l.12915
++  ["                title={tt(\"Nur diesen Tag auf „offen“ zurücksetzen — Grund Pflicht.\")}",
++    "                title={tt(\"Nur diesen Tag auf « offen » zurücksetzen — Grund Pflicht.\")}"],   // l.13128
++  ["              {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}{volumenVon(v)?` → ${volumenVon(v)} Std.`:\"\"}</option>)}</JosanWahl></td>",
++    "              {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}{volumenVon(v)?` → ${volumenVon(v)} h`:\"\"}</option>)}</JosanWahl></td>"],   // l.14128
++  ["      details:tt(\"Der Nachweis geht zurück auf „eingereicht“. Nichts wird gelöscht — wer akzeptiert hatte, bleibt im Verlauf.\"),",
++    "      details:tt(\"Der Nachweis geht zurück auf « eingereicht ». Nichts wird gelöscht — wer akzeptiert hatte, bleibt im Verlauf.\"),"],   // l.14481
++];
