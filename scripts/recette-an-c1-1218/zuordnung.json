@@ -1,0 +1,3 @@
+[
+  { "muster": "^mitarbeiter@\\d+ ma/(heute|plan) |^mitarbeiter@\\d+ \\(Sitzung\\) schreibt bei AN POST rpc/(verlauf_anhaengen|app_state_schreibbar)", "schluessel": "concept:v2_ecran_terrain_1217 + concept:v2_echte_daten_1217", "eigner": "V2-TERRAIN (corrigé : reprise/terrain-ma-echt-1218 @37181e7807)" }
+]
