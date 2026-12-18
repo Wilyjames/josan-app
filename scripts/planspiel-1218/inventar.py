@@ -1,0 +1,77 @@
+import json, re, sys, collections
+e = json.load(open(sys.argv[1]))['elemente']
+PROFILE = ["chefin","einsatzleiter","fahrgemeinschaft","fuhrpark","kraftstoff","lnb","lohn","master","material","mitarbeiter","projektmanager","qm","statistiker","teamleiter","unterkunft","verwaltung"]
+DA = {  # intérieurs existants
+ "K": "kraftstoff.js (P2)", "F": "fuhrpark.js (P2)", "M": "material.js (P2)",
+ "U": "unterkunft.js (P3)", "FG": "fahrgemeinschaft.js (P3)", "A": "antraege.js (P3)",
+ "B": "baustelle.js (P3)", "MA": "mitarbeiter.js (P3)", "PR": "profil/<p>.js (P3)",
+}
+MANQUE = {
+ "WP": ("P3", "Wochenplan / Disposition"), "TB": ("P3", "Tagesberichte / LN"), "PJ": ("P3", "Projekte / Aufträge"),
+ "VW": ("P2", "Verwaltung / Dokumente"), "RE": ("P2", "Kunden / Rechnungen / Finanzen"), "ST": ("P2", "Statistik"),
+ "QM": ("P2", "QM"), "SG": ("P2", "Signale / Koordination"), "KO": ("P2", "Kommunikation"), "ZW": ("P2", "Zwilling (Maschinerie : Organe, Regler, Netz, Katalog, Zeit, Schalter)"),
+}
+REGELN = [  # (code, regex sur l'id ; ou sur le nom pour les familles conceptuelles)
+ ("QM", r"qualitaet|sicherungsplan"),
+ ("WP", r"abwesenheit_ersatz|kette\.abwesenheit"),
+ ("PJ", r"neue_baustelle"),
+ ("PAIE", r"lohn|loehne|monat_nicht_abschliessbar"),
+ ("K", r"kraftstoff|tank|fuel|beleg|lex"),
+ ("F", r"fahrzeug|\.fz|fuehrerschein|strafzettel|fuhrpark"),
+ ("M", r"material|bestand|miet|matverfolgung|psa|lager"),
+ ("U", r"unterkunft"),
+ ("FG", r"fahrgemeinschaft|\.fahrt|fahrt_|\.fg|mitfahr|ter\.licht"),
+ ("A", r"antr|urlaub|vorschuss|tausch|auslagen|mitarbeitergespraech|abwesen|einreichen"),
+ ("B", r"^bs\.|baustelle|schicht_problem"),
+ ("TB", r"(^|[._])ln($|[._])|tagesbericht|bericht|durchfuehrung|checkliste|anschlaege|bautagebuch|^g4|^g5"),
+ ("PJ", r"projekt|auftrag|nachtrag|ausschreibung|angebot|^lv|^g1"),
+ ("WP", r"plan|woche|unbest|bestaetig|^mod\.wa$|verfuegbarkeit|planbar|schicht|gleis|^g2|^g3"),
+ ("RE", r"rechnung|finanz|rentab|defizit|kosten|bilanz|monat|quartal|(^|[._])ust|steuer(?!ung)|jahresabschluss|konto|buchhaltung|statzuord|eingang|^g6|^g7"),
+ ("ST", r"statist|statkosten"),
+ ("QM", r"qm|audit|schulung|unterweis|^sig\.nk_|nichtkonform|qualitaet|sicherung|einweisung|pflicht|medizin|notation|ziele$|kontrolle|unfall|aushang"),
+ ("VW", r"dokument|stamm|postfach|speicher|verwaltung|neueinstellung|austritt|nachweis|person_regel|altfall"),
+ ("KO", r"msgs|kanal|stimme|komm|chat"),
+ ("SG", r"^sig\.|todos|koord|entscheid|lage|cockpit|ueberwachung|verlauf|^kette|aufgabe|^esk|^frist|^aus(\.|$)|^karte|^stoer|^ev\.|^start\."),
+ ("MA", r"^ter\.|^ma\.|mein_zwilling"),
+]
+def klasse(k, v):
+    m = re.match(r"^(hebel|ziel|karte|gewicht|matrix|ver)\.([a-z]+)(\.|$)", k)
+    if k.startswith("prof."):
+        p = k[5:]
+        if p == "lohn": return "PR", "profil/buchhaltung.js (P3) — nom seul, aucun contenu de paie"
+        if p in PROFILE: return "PR", f"profil/{p}.js (P3)" + (" + mitarbeiter.js (P3)" if p == "mitarbeiter" else "")
+        return "ZW", None
+    if m and m.group(2) in PROFILE + ["einsatzleitung"]:
+        p = "einsatzleiter" if m.group(2) == "einsatzleitung" else m.group(2)
+        if p == "lohn": return "PAIE", None
+        return "PR", f"profil/{p}.js (P3)"
+    for code, rx in REGELN:
+        if re.search(rx, k): return code, None
+    nom = (v.get("name") or "").lower()
+    if re.match(r"^(as|ww|verh|uw|dossier|hand|kachel|weiche|fn|ber)\.", k):
+        for code, rx in REGELN:
+            if code in ("B",) : continue
+            if re.search(rx, nom): return code, None
+    return "ZW", None
+PARTIEL = {
+ "mod.fzfuehrerschein": "fuhrpark.js (P2) — partiel : Führerscheine non lus (données personnelles) → MANQUE P2 (Verwaltung)",
+ "mod.fzkosten": "fuhrpark.js (P2) — partiel : Kfz-Kosten non lues → MANQUE P2 (Finanzen)",
+ "mod.fzversicherung": "fuhrpark.js (P2) — partiel : Versicherungen non lues → MANQUE P2 (Finanzen)",
+ "mod.fzadac": "fuhrpark.js (P2) — partiel : ADAC non lu",
+ "mod.fzpostfach": "fuhrpark.js (P2) — partiel : documents du véhicule non lus",
+ "mod.fzfahrten": "fuhrpark.js (P2) — partiel : Fahrten non lues",
+ "mod.psakleidung": "material.js (P2) — partiel : PSA-Kleidung non lue",
+}
+UMLEITEN = {"mod.konto": "VW", "fuehrerschein_laeuft_ab": None}
+rows = []
+for k, v in e.items():
+    c, wer = klasse(k, v)
+    if k in UMLEITEN and UMLEITEN[k]: c, wer = UMLEITEN[k], None
+    if k in PARTIEL: wer = PARTIEL[k]
+    if c == "PAIE": dienst, status = "aucun intérieur : paie intouchable", "PAIE"
+    elif c in DA: dienst, status = wer or DA[c], "DA"
+    else: dienst, status = f"MANQUE → {MANQUE[c][0]} : {MANQUE[c][1]}", "MANQUE"
+    rows.append((k, v.get("name") or "", v.get("typ") or "", v.get("heim") or "", c, dienst, status))
+json.dump(rows, open(sys.argv[2], "w"), ensure_ascii=False)
+cnt = collections.Counter(r[6] for r in rows); print(cnt)
+print(collections.Counter(r[4] for r in rows))
