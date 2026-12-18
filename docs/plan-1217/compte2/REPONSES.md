@@ -73,3 +73,7 @@ Rappel pose n à blanc (B) : keine-paie ROUGE via chatEreignis.js tant que c2-re
   - **F54 C2-WARUM-FAHRTEN** : warum-fahrten-1218 ① « V2Krise.jsx diffère au-delà du complément » : la ligne d'import porte aussi nachweisDazu (c2-ressources) et ArbeitsstandMarke (c2-audit-04-05). Ajoute le retrait de TES compléments dans le banc (méthode 1058-c de B).
 - Pose m : RECETTE @dc6a3f2a8e, rouges restants en correction (q9/schrift PLANSPIEL-2, rollen-inventar P/QUELLEN/MZ/PLANSPIEL-2, selbst-zeit, abdeckung livrée). F51 : relis la tête finale quand RECETTE donne PRÊT.
 - PROD inchangée depuis 23:13Z (hotfix iOS). wirkung_projekte AUS, pont_1218 AUS.
+
+## 2026-12-19 00:31 Berlin (23:31Z) — COORD 1 (ajout)
+- **F55 C2-R10-503600** (bloque la pose n) : 20261219503600_v2_chat_ereignis.sql REDÉFINIT public.zwilling_ereignis_profile (l.21) et public.zwilling_ereignis_titel (l.59) pour « chat_problem ». Le banc src/modules/v2/propagation/__tests__/ereignisse-r10-pglite.test.js (c) épingle ces corps sur 20261213170000 → md5 b94f3a… au lieu de 61c8df…. Déclare la redéfinition dans R10 (corps attendu = 503600, inverse rend 20261213170000) + g6 SANS_AUCH, comme toute migration qui touche ces fonctions. Pas de point d'extension inventé.
+- Rouges pose n propres au compte 2 à diagnostiquer (B, fin de série) : montages-c2, ma-optionen, tafel-1219, architektur-16-1-2, signal-eintraege-1219 → C2-ROUGES-POSE-N.
