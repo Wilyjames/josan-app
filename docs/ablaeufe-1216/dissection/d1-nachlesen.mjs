@@ -67,7 +67,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const m = manques();
   if (process.argv.includes("--reste")) {
     const p = path.join(HIER, "d1-reste.json"); const raw = readFileSync(p, "utf8"); const j = JSON.parse(raw);
-    const neu = m.filter((x) => !(j.registre || []).includes(x));
+    // Un trou « sautées » qui RÉTRÉCIT (contenu dans un trou du RESTE, même fichier) n'est pas nouveau : c'est la lecture qui avance.
+    const plage = (x) => { const r = /^(.*) (\d+)-(\d+) sautées$/.exec(x); return r ? { f: r[1], a: +r[2], b: +r[3] } : null; };
+    const dedans = (x) => { const p = plage(x); return !!p && (j.registre || []).some((y) => { const q = plage(y); return q && q.f === p.f && q.a <= p.a && p.b <= q.b; }); };
+    const neu = m.filter((x) => !(j.registre || []).includes(x) && !dedans(x));
     if (neu.length) { console.error(`manque(s) NOUVEAU(X), absent(s) du RESTE figé — rien n'est écrit :\n${neu.join("\n")}`); process.exit(1); }
     j.registre = m; writeFileSync(p, JSON.stringify(j, null, 1) + "\n");
     console.log(`d1-reste.json : registre = ${m.length} manque(s)`);
