@@ -22,7 +22,17 @@ revoke all on function public.vernetzung_wirkung_an(text) from public, anon, aut
 grant execute on function public.vernetzung_wirkung_an(text) to service_role;
 
 
-create or replace function public.vernetzung_stufe(p_ablauf text, p_schritt text default null, p_katalog_id text default null,
+-- 18.12 (B, décision COORD, pose l) : 20261218450000_bereich_stopp RENOMME vernetzung_stufe en vernetzung_stufe_basis et pose
+-- une enveloppe « stopp » sous le nom vernetzung_stufe. Posée APRÈS 202300, _basis porte le corps de 202300 (la paie). Si
+-- _basis existe : le corps de 20261217120300 revient dans _basis et l'enveloppe reste en place (le Stopp je Bereich tient) ;
+-- sinon : le corps de 120300 dans vernetzung_stufe, comme avant. Le corps est le même texte dans les deux cas (l'appel
+-- récursif de la chaîne reste public.vernetzung_stufe, comme dans le corps renommé par 450000).
+do $inv$
+declare
+  v_ziel text := case when to_regprocedure('public.vernetzung_stufe_basis(text, text, text, text, text, int)') is not null
+                      then 'vernetzung_stufe_basis' else 'vernetzung_stufe' end;
+begin
+  execute replace($body$create or replace function public.__ZIEL__(p_ablauf text, p_schritt text default null, p_katalog_id text default null,
                                                    p_domaene text default null, p_ausgeloest_von text default null, p_tiefe int default 0)
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare
@@ -83,4 +93,7 @@ begin
   return jsonb_build_object('stufe', v_stufe, 'quelle', v_quelle, 'deckel', v_deckel, 'deckel_quelle', v_dq,
     'wirksam', least(v_stufe, v_deckel), 'ohne_einspruch', v_ohne and least(v_stufe, v_deckel) >= 4);
 end;
-$$;
+$$
+$body$, '__ZIEL__', v_ziel);
+end;
+$inv$;
