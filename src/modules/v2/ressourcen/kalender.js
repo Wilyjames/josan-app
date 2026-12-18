@@ -46,28 +46,30 @@ export function mitfahrtPruefen({ fahrzeug = null, fahrer = null, mitfahrer = []
   else if (bord.length) gruende.push(`${bord.length} Mitfahrende bleiben an Bord: ${freiePlaetze} Plätze frei`);
   // le trajet : sans trajet possible, aucune place n'est utilisable (7.8)
   let fahrtOk = null;
+  const puffer = ganz(pufferMin) ? pufferMin : 0;   // C2-RELECTURE : la même marge pour le contrôle et pour le texte
   if (!istObjekt(fahrt) || !Number.isInteger(fahrt.abfahrt) || !Number.isInteger(fahrt.ankunft) || !Number.isInteger(fahrt.dienstBeginn)) {
     gruende.push("Keine mögliche Fahrt: freie Plätze bleiben unbrauchbar"); fahrtOk = false;
   } else if (fahrt.ankunft < fahrt.abfahrt) {
     gruende.push("Fahrt unstimmig: Ankunft vor Abfahrt"); fahrtOk = false;
-  } else if (fahrt.ankunft + (ganz(pufferMin) ? pufferMin : 0) > fahrt.dienstBeginn) {
-    gruende.push(`Ankunft ${stundenText(fahrt.ankunft + pufferMin - fahrt.dienstBeginn)} nach Dienstbeginn: Plätze unbrauchbar`); fahrtOk = false;
+  } else if (fahrt.ankunft + puffer > fahrt.dienstBeginn) {
+    gruende.push(`Ankunft ${stundenText(fahrt.ankunft + puffer - fahrt.dienstBeginn)} nach Dienstbeginn: Plätze unbrauchbar`); fahrtOk = false;
   } else if (Number.isInteger(fahrt.dienstEnde) && Number.isInteger(fahrt.rueckkehr) && fahrt.rueckkehr < fahrt.dienstEnde) {
     gruende.push("Rückfahrt vor Dienstende geplant: Rückweg nicht gesichert"); fahrtOk = false;
   } else if (!Number.isInteger(fahrt.rueckkehr)) { gruende.push("Rückfahrt nicht gelesen"); fahrtOk = null; }
   else fahrtOk = true;
-  const nutzbarePlaetze = fahrtOk === false ? 0 : freiePlaetze;
+  const ohneFahrer = !fahrer || !txt(fahrer.id) || fahrer.zulaessig === false;   // C2-RELECTURE : sans conducteur, personne ne part
+  const nutzbarePlaetze = fahrtOk === false || ohneFahrer ? 0 : freiePlaetze;
   const mitgenommen = nutzbarePlaetze == null ? [] : passagiere.slice(0, nutzbarePlaetze);
   const bleiben = passagiere.filter((p) => !mitgenommen.includes(p));
   // le conducteur : sans conducteur admissible, personne ne part (7.4, R09)
   let zustand;
-  if (!fahrer || !txt(fahrer.id) || fahrer.zulaessig === false) { gruende.push("Kein zulässiger Fahrer: die ganze Fahrgemeinschaft ist betroffen"); zustand = NICHT_MOEGLICH; }
+  if (ohneFahrer) { gruende.push("Kein zulässiger Fahrer: die ganze Fahrgemeinschaft ist betroffen"); zustand = NICHT_MOEGLICH; }
   else if (fahrtOk === false) zustand = NICHT_MOEGLICH;
   else if (fahrer.zulaessig !== true) { gruende.push("Führerschein nicht gelesen"); zustand = ZU_BESTAETIGEN; }
   else if (sitze == null || fahrtOk == null) zustand = ZU_BESTAETIGEN;
   else if (bleiben.length) { gruende.push(`${bleiben.length} Mitfahrende ohne Platz`); zustand = NICHT_MOEGLICH; }
   else zustand = BEREIT;
-  return { zustand, freiePlaetze, nutzbarePlaetze, mitgenommen, bleiben: fahrer && fahrer.zulaessig === false ? passagiere : bleiben, gruende, kopie: true };
+  return { zustand, freiePlaetze, nutzbarePlaetze, mitgenommen, bleiben, gruende, kopie: true };
 }
 
 // ------------------------------------------------------------
