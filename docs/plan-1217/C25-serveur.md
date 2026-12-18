@@ -104,3 +104,18 @@ Aucune règle SQL fausse → aucune migration.
   `tagesbericht/zwillingEskalation.js`, `tagesbericht/profilVerteilung.js`, `tagesbericht/netzVorschlaege.js`.
 - Générés par script : `schalterManifest.json`, `fichenIndex.json`.
 - App.jsx, AssistentFrage.jsx et les fichiers épinglés ne sont pas touchés. Paie ni lue ni touchée.
+
+## Résultats (18.12, tête 06c43d6381)
+- Les 152 bancs qui importent un fichier touché ont tourné un à la fois, --maxWorkers=1, en UTC puis en Berlin :
+  - UTC : 1 518 passed, 1 failed, 16 skipped ;
+  - Berlin : 1 519 passed, 0 failed, 16 skipped.
+- Le failed d'UTC est hotfix-profil-1213-transversal-pglite : l'instantané CLIENT_DROLES (revue avant d'y entrer).
+  Les deux fichiers y sont entrés comme exceptions étroites (06c43d6381) ; le banc est vert à 21/21 en UTC et en
+  Berlin.
+- Les 16 skipped sont tous dans audit-fix-modA-1208/css-browser : son assemblage rolldown (iife) échoue dans mes
+  arbres de travail, dont node_modules est un lien symbolique vers le dépôt principal. Il échoue de même sur la base
+  pose-1217-k (92e21a201f, sans C25) et il est vert à 16/16 dans le dépôt principal. C'est un artefact de
+  l'environnement, sans rapport avec C25.
+- Bancs neufs : c25-refus-vorab-1218 19/19 et c25-leser-nur-buero 10/10, en UTC et en Berlin.
+- Build factice : rc 0, 142 assets (≤ 400), 0 hôte prod ou staging dans dist.
+- rassembler --check est à jour. Générés par script : schalterManifest.json, fichenIndex.json.
