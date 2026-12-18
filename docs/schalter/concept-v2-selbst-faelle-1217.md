@@ -4,6 +4,8 @@
 Lue par `src/modules/v2/ansicht/selbst/schalter.js` (`selbstFaelleAn`) ; montée dans `src/modules/v2/ansicht/V2Selbst.jsx`
 (ligne existante complétée + un import en bas) : elle n'agit que si `concept:v2_ecran_selbst_1217` est AUSSI « an ».
 
+**Profil** : Geschäftsführung — `v2_selbst_faelle` liest nur für `tagesbericht_ablauf_konto() = 'leitung'`.
+
 **Rückweg** : clé absente ou ≠ "an" → `V2Selbst` rend l'écran de la fenêtre V2 tel quel (aucune lecture de
 `v2_selbst_faelle`). Un Stopp se défait par « Rückgängig » (la valeur d'avant, rendue par la porte) ou « Wieder starten ».
 Migration : inverse `supabase/rollback/20261218150000_v2_selbst_faelle_inverse.sql` (retire la fonction de lecture ;

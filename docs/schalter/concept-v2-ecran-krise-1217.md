@@ -4,6 +4,8 @@
 Lue par `src/modules/v2/ansicht/schalter.js` (`v2KriseAn`) ; montée dans `src/modules/zwillingRegler/etape7/ReglerSeite.jsx`
 (onglet « Szenarien » de la Zwilling-Steuerung, ligne existante complétée), au-dessus des scénarios d'aujourd'hui.
 
+**Profil** : Zwilling-Steuerung (`zwilling_regler`) : Seite über `zwilling_regler_garde` ; Regeln nur die Leitung (Geschäftsführung, Administrator, `zwilling_regler_leitung`).
+
 **Rückweg** : clé absente ou ≠ "an" → `V2Krise` rend `null` avant tout calcul : l'onglet est identique à l'octet.
 
 ## Ce que fait la clé (maquette `#krise`)

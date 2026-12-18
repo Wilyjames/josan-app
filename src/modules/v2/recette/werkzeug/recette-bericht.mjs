@@ -3,7 +3,7 @@
 //  V2-RECETTE — génère docs/v2-1216/RECETTE.md à partir des résultats RÉELS des tests (JSON de vitest, UTC et Berlin,
 //  produits par recette-lauf.sh). Ne jamais éditer RECETTE.md à la main : relancer ce script.
 //  Usage (racine du dépôt) :
-//    node src/modules/v2/recette/werkzeug/recette-bericht.mjs <dossier de recette-lauf> [--rev <sha>] [--datum <texte>] [--aus <fichier>]
+//    node src/modules/v2/recette/werkzeug/recette-bericht.mjs <dossier de recette-lauf> [--rev <sha>] [--datum <texte>] [--aus <fichier>] [--geprueft <fichier .js>]
 //  Définitions : tirées du concept (docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md) — tableaux §3.3 et §18.1–18.4.
 //  Preuve d'un cas : voir ../beweise.js (identifiant dans le titre du test, EXTRA, VERWEIS).
 // ============================================================
@@ -21,6 +21,8 @@ if (!DIR || !existsSync(DIR)) { console.error("usage: recette-bericht.mjs <dossi
 const BRANCHE = opt("--branche", (() => { try { return execFileSync("git", ["rev-parse", "--abbrev-ref", "HEAD"], { cwd: WURZEL, encoding: "utf8" }).trim(); } catch { return "?"; } })());
 const REV = opt("--rev", "?"), DATUM = opt("--datum", new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC");
 const AUS = opt("--aus", join(WURZEL, "docs/v2-1216/RECETTE.md"));
+// sha testé PAR CAS (E1-128) : écrit à côté du catalogue, lu par katalog.js et par le registre
+const GEPRUEFT = opt("--geprueft", join(WURZEL, "src/modules/v2/recette/geprueft.gen.js"));
 const ZONEN = [["UTC", "UTC"], ["Berlin", "Europe/Berlin"]];
 
 // ---------- résultats : zone → fichier → [{ titel, kette, status }] ----------
@@ -168,6 +170,11 @@ ${Object.entries(LIEFERUNG).map(([lot, l]) => `| ${lot} | ${l.ids.join(", ")} | 
 ${dateienGesamt.map((d) => `- \`${d}\``).join("\n")}
 `;
 writeFileSync(AUS, md);
+const gp = Object.fromEntries(zeilen.map((r) => [r.fall.id, { rev: REV, datum: DATUM, utc: zahl(r.u), berlin: zahl(r.b), ergebnis: r.e }]));
+writeFileSync(GEPRUEFT, `// GÉNÉRÉ par src/modules/v2/recette/werkzeug/recette-bericht.mjs — ne pas modifier à la main.
+// Par cas de recette : révision testée, date, résultats UTC/Berlin (tests verts / tests), verdict. PUR, données seulement.
+export const GEPRUEFT = Object.freeze(${JSON.stringify(gp, null, 1)});
+`);
 console.log(`RECETTE.md : ${zeilen.length} cas — ${Object.entries(decompte).map(([k, n]) => `${k} ${n}`).join(" · ")}`);
 if (ausserhalb.length) console.log(`rouges hors grille : ${ausserhalb.length}`);
 if (rote.length) console.log(`non verts : ${rote.map((r) => `${r.fall.id}=${r.e}`).join(" ")}`);

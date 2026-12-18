@@ -40,8 +40,8 @@ const SELBST = { global: 3, darf: true, bereiche: [["planung", null], ["terrain"
 const selbstPorten = () => ({ lesen: async () => JSON.parse(JSON.stringify(SELBST)), heute: async () => ({ automatisch_heute: 3, alle: { terrain: 44, geld: 0, kommunikation: 2, planung: 1 } }),
   setzen: async (x) => { window.__schreiben.push("selbst.setzen " + JSON.stringify(x)); return x; } });
 window.__sprachen = LANGS.map((l) => l[0]);
-window.__zeigen = (ansicht) => {
-  const karte = { "zwilling:leitstand_voll_1213": "an", "zwilling:leitstand_premium_1213": "an", "zwilling:q1_konzept_1213": "an",
+window.__zeigen = (ansicht, extra = {}) => {
+  const karte = { ...extra, "zwilling:leitstand_voll_1213": "an", "zwilling:leitstand_premium_1213": "an", "zwilling:q1_konzept_1213": "an",
     "zwilling:stundenkette_1213": "an", "fix:stundenkette_wahrheit_1213": "an", "zwilling:messung_alles_1213": "an",
     "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_wochenplan_1217": "an", "concept:v2_ecran_dossier_1217": "an",
     "concept:v2_ecran_vergleich_1217": "an", "concept:v2_ecran_krise_1217": "an", "concept:v2_ecran_selbst_1217": "an" };
@@ -321,4 +321,43 @@ describe("§17.2 · première tranche de bout en bout sur les écrans", () => {
       expect(page.anfragen.length).toBeGreaterThan(0);
     } finally { await page.context().close(); }
   }, 60000);
+});
+
+// E1-140 (étude ETUDE-1, lot G) : la bande premium V1 du Leitstand (LeitstandPremiumAnsicht, T08), sous la tête V2 de la Lage,
+// visible et entière à chaque largeur — 390, 768, 1280, 1440, 1920 — clair et sombre ; contre-épreuve : contenu forcé trop large.
+// Clé V1 hotfix:chiffres_lage_1215 AN dans ce banc : sans elle, la boucle du Regelkreis dit « 180 h » (signalé à la coordination).
+const PREMIUM = '[data-anker="zwilling.leitstand.premium"]';
+const PREMIUM_RAUS = () => [...document.querySelectorAll('[data-anker="zwilling.leitstand.premium"] *')].filter((e) => e.offsetParent && e.getClientRects().length)
+  .filter((e) => { const r = e.getBoundingClientRect(); let p = e.parentElement; while (p) { const o = getComputedStyle(p).overflowX; if (o === "auto" || o === "scroll") return false; p = p.parentElement; } return r.width > 0 && (r.right > window.innerWidth + 1 || r.left < -1); })
+  .map((e) => `${e.tagName.toLowerCase()}.${e.className}`.slice(0, 50));
+const PREMIUM_KARTEN = () => [...document.querySelectorAll('[data-anker="zwilling.leitstand.premium"] section, [data-anker="zwilling.leitstand.premium"] .zpl-karte')]
+  .filter((e) => e.offsetParent).map((e) => { const r = e.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), t: (e.getAttribute("aria-label") || "").slice(0, 30) }; });
+
+describe("E1-140 · la bande premium du Leitstand à chaque largeur", () => {
+  for (const breite of [390, 768, 1280, 1440, 1920]) it(`E1-140 · bande premium · ${breite} px, clair et sombre : visible, entière, aucune écriture`, async (ctx) => {
+    if (!c.browser) return ctx.skip(c.grund);
+    for (const dunkel of [false, true]) {
+      const page = await seite({ breite, dunkel });
+      const wo = `${breite} px · ${dunkel ? "dunkel" : "hell"}`;
+      try {
+        await page.evaluate(() => window.__zeigen("lage", { "hotfix:chiffres_lage_1215": "an" }));   // correctif V1 « Std. » (fiche hotfix-chiffres-lage-1215) ; AUS, RegelSchleife.jsx:32 écrit « h »
+        await page.locator(PREMIUM).waitFor();
+        expect(await page.locator(PREMIUM).isVisible(), wo).toBe(true);
+        const karten = await page.evaluate(PREMIUM_KARTEN);
+        expect(karten.length, `${wo} : cartes`).toBeGreaterThan(0);
+        expect(karten.filter((k) => k.w < 40 || k.h < 20), `${wo} : cartes écrasées`).toEqual([]);
+        const [sw, iw] = await page.evaluate(breitOk);
+        expect(sw, `${wo} : défilement en largeur`).toBeLessThanOrEqual(iw);
+        expect(await page.evaluate(PREMIUM_RAUS), `${wo} : hors fenêtre`).toEqual([]);
+        { const t = await page.locator(PREMIUM).innerText(); expect(t.match(/.{0,40}\d\s?h\b.{0,20}/g), `${wo} : « Std. », jamais « h »`).toEqual(null); }
+        expect(await page.evaluate(() => window.__schreiben), `${wo} : portes d'écriture`).toEqual([]);
+        expect(page.anfragen, wo).toEqual([]);
+        expect(page.fehler, wo).toEqual([]);
+        if (breite === 390 && !dunkel) {
+          await page.addStyleTag({ content: '[data-anker="zwilling.leitstand.premium"] section{min-width:2000px !important}' });
+          expect((await page.evaluate(PREMIUM_RAUS)).length, "contre-épreuve : trop large → vu").toBeGreaterThan(0);
+        }
+      } finally { await page.context().close(); }
+    }
+  }, 240000);
 });
