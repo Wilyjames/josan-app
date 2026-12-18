@@ -14,4 +14,9 @@ Rückweg : clé AUS → la formule rend ce qu'elle rend aujourd'hui, à l'octet 
 lot. Seul le TEXTE de la formule change : le montant du Erlös, ses heures (`stunden`) et tout le reste du résultat sont
 identiques clé AN et clé AUS (banc ③). Aucun calcul de paie touché.
 
+**Écran** : aujourd'hui, AUCUN écran ne rend ce texte. `MachbarkeitPanel.jsx` (Wirtschaft) n'affiche que le montant du Erlös ;
+l'infobulle de sa cellule lit `z.formel`, que la ligne « erloes » ne porte pas (seules Fahrten et Übernachtung en ont une).
+La formule vit dans le résultat de `machbarkeit()` (lu par les bancs, le Zwilling et les clichés de variante). Pas de capture :
+rien de visible ne change, clé AN ou AUS (vérifié dans le code de pose-1217-j).
+
 Banc : `src/__tests__/fix-chiffres-1217/c5-machbarkeit-formel.test.js` (UTC et Europe/Berlin).
