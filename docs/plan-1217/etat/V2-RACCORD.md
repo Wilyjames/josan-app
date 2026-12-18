@@ -148,8 +148,17 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   cloche V1 EL avec identifiant de Schicht sous clé (décision COORD), rattachement par identifiant seulement.
   Clé concept:v2_signal_zustaende_1218 AUS. Bancs verts UTC+Berlin ; build rc 0, 142 assets, 0 hôte.
 
+- PRIORITÉ 1 panel Mitarbeiter (19:10, COORD) — branche reprise/v2-raccord-ma-panel-1218 (depuis pose-1217-k 84201a787f).
+  Rejeu Chromium ?dev=dispo : clé AUS, le nom tient si le champ est quitté ; cause prod (Verlauf COORD) : nom dans le brouillon
+  StammTextFeld, écrit seulement au blur → perdu sans blur ; invitation en parallèle du blur ; Geburtstag écrit à chaque chiffre.
+  Clé stammdaten:ma_anlage_1218 (AUS) : maAnlage.js, MaNameFeld.jsx (blur/Entrée/démontage/pagehide, refus dit, droit dit),
+  MaEntwurf.jsx (brouillon, fiche née avec le nom), GeburtstagFeld.jsx (une écriture), inviteMA attend les écritures,
+  Einladen fermé sans nom+e-mail, « Ein neuer Link ersetzt den alten ». 11 endroits du Schirm + paires t36/_1218-ma-anlage-stamm.js.
+  WIP @ 255c03855e. Bancs : ma-anlage-1218-browser 13/13 UTC+Berlin ; t36 E1 3/3 UTC+Berlin.
+
 ## PRÉSENT
-- R4 livré ; en attente de la coordination. SYNC toutes les 15 min (rappel programmé).
+- 19:35 UTC : panel MA — série de 50 bancs liés (Stammdaten, t36, agenten S21/r22, k4, m16, ablaeufe) en tâche de fond ;
+  ensuite build factice, commit, PRÊT. SYNC toutes les 15 min.
 
 ## FUTUR
 - Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).
