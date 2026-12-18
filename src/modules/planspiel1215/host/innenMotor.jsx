@@ -27,9 +27,36 @@ export const MONTAGE_LESER = Object.freeze({
 });
 
 /** QUELLEN (concept:v2_quellen_1218) : un tampon par source de l'intérieur, sous sa ligne « Stand » ; clé AUS ou rien lu : null. */
+/** QUELLEN : le mot allemand de chaque source que les lecteurs des intérieurs nomment par sa clé de code (lesen/innen/*.js QUELLEN,
+ *  lesen/zentrale.js). Une source déjà nommée en allemand (lesen/quartiere.js : « Wochenplan », « Fahrzeuge »…) passe telle quelle ;
+ *  une clé de code sans mot ici n'est JAMAIS montrée (banc : chaque clé des QUELLEN a son mot). */
+export const QUELLE_WORT = Object.freeze({
+  signale: "Signale", mitarbeiter: "Mitarbeiter", baustellen: "Baustellen", weeks: "Wochenplan", verwaltung: "Verwaltung",
+  unterkunft: "Unterkunft", unterkuenfte: "Unterkünfte", uebersicht: "Übersicht", tagesberichte: "Tagesberichte", tbStand: "Tagesberichte",
+  schichten: "Schichten", nachrichten: "Nachrichten", faeden: "Unterhaltungen", ln: "Leistungsnachweise", fahrzeuge: "Fahrzeuge",
+  fahrten: "Fahrten", dossiers: "Dossiers", antraege: "Anträge", vorschlaege: "Vorschläge", unfaelle: "Unfälle", tankanfragen: "Tankanfragen",
+  sperren: "Sperren", schulungen: "Schulungen", einweisungen: "Einweisungen", rechnreg: "Rechnungsausgang", projekte: "Projekte",
+  profilNamen: "Profile", probleme: "Probleme", nichtkonformitaeten: "Nichtkonformitäten", nachtraege: "Nachträge", meldungen: "Meldungen",
+  material: "Material", leitstand: "Leitstand", lager: "Lager", karte: "Schalter", fahrgemeinschaften: "Fahrgemeinschaften",
+  fahrgemeinschaft: "Fahrgemeinschaft", auditmappen: "Auditmappen",
+  ablaufStufen: "Stufen der Abläufe", selbststaendigkeit: "Selbstständigkeit", schutzRegler: "Schutzregler", auftraege: "Aufträge",
+});
+export function quelleWort(k) {
+  const t = txt(k); if (!t) return null;
+  if (Object.prototype.hasOwnProperty.call(QUELLE_WORT, t)) return QUELLE_WORT[t];
+  return /^[A-ZÄÖÜ]/.test(t) ? t : null;
+}
+const istGelesen = (v) => { const t = txt(v); return t === "gelesen" || /^\d+ gelesen\b/.test(t); };   // « 12 gelesen (höchstens 200) » (lesen/zentrale.js)
+const istVerweigert = (v) => { const t = txt(v); return t === "verweigert" || t === "nicht erlaubt"; };
 export function standZusatzAus(modell, { minute = null, an = quellenStempelAn, jetzt = null } = {}) {
   if (!an() || !modell || typeof modell !== "object" || !modell.stand || typeof modell.stand.quellen !== "object" || !modell.stand.quellen) return null;
-  const st = stempelAusInnen(modell.stand, { zeiten: quellenZeiten(Object.fromEntries(Object.entries(modell.stand.quellen).filter(([, v]) => v === "gelesen")), minute), jetzt });
+  const quellen = {}, gelesen = {};
+  for (const [k, v] of Object.entries(modell.stand.quellen)) {
+    const w = quelleWort(k); if (!w || Object.prototype.hasOwnProperty.call(quellen, w)) continue;
+    quellen[w] = istGelesen(v) ? "gelesen" : istVerweigert(v) ? "verweigert" : "nicht gelesen";
+    if (quellen[w] === "gelesen") gelesen[w] = true;
+  }
+  const st = stempelAusInnen({ quellen }, { zeiten: quellenZeiten(gelesen, minute), jetzt });
   const namen = Object.keys(st);
   if (!namen.length) return null;
   return <span className="pli-quellen" data-pli-quellen="">{namen.map((n) => <QuellStempel key={n} stempel={st[n]} an={an} />)}</span>;
@@ -71,17 +98,20 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     try { const z = innenMotorAn(an) ? zentraleWas(id, { profil, ...(an ? { an } : {}) }) : null; if (z) return z; } catch { /* son intérieur */ }
     try { return innenWas(id, optWas()); } catch { return null; }
   };
+  // QUELLEN : la minute de lecture d'un modèle lu à l'ouverture (Zentrale, Quartiere) ; les autres : celle de la lecture de l'hôte
+  const LESEMINUTE = new WeakMap();
+  const gelesenUm = (r) => { try { if (r && r.modell && typeof r.modell === "object") LESEMINUTE.set(r.modell, Math.floor(Date.now() / 60000)); } catch { /* modèle gelé */ } return r; };
   const lesen = async (ref) => {
     if (ref && typeof ref === "object" && ref.domaene === "zentrale") {   // MONTAGES · E6
       if (!zentraleAn(profil, ...(an ? [an] : []))) return { art: "aus", domaene: "zentrale" };
       let L = null; try { L = await montageLeser.zentrale(); } catch { return { art: "fehler", domaene: "zentrale" }; }
-      return zentraleLesen(ref, { profil, heute, ...L });
+      return gelesenUm(await zentraleLesen(ref, { profil, heute, ...L }));
     }
     if (ref && typeof ref === "object" && ref.domaene === "quartiere") {   // MONTAGES · E5
       if (!quartiereAn(profil, ...(an ? [an] : []))) return { art: "aus", domaene: "quartiere" };
       let L = null; try { L = await montageLeser.quartiere(); } catch { return { art: "fehler", domaene: "quartiere" }; }
       let rechte = null; try { rechte = ansichtenVon(profil) || []; } catch { rechte = []; }
-      return quartiereLesen(ref, { profil, heute, rechte, quellen: app._innenQ || null, ...L });
+      return gelesenUm(await quartiereLesen(ref, { profil, heute, rechte, quellen: app._innenQ || null, ...L }));
     }
     let zd = null;
     if (typeof ref === "string" && /^[a-z]+:/.test(ref.trim())) { try { zd = (await zielTabelle()).zielDomaene || null; } catch { zd = null; } }
@@ -89,7 +119,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     if (typeof r === "string") { const w = was(r); if (w && w.art === "kein") return { art: "kein", id: r, text: w.text }; r = w && w.art === "innen" ? w.ref : r; }
     return innenLesen(r, { profil, heute, quellen: app._innenQ || {}, kw: app._innenKw || null, an });
   };
-  const standZusatz = (modell) => { try { return standZusatzAus(modell, { minute: Number.isInteger(app._innenMinute) ? app._innenMinute : null }); } catch { return null; } };
+  const standZusatz = (modell) => { try { const m = modell && typeof modell === "object" ? LESEMINUTE.get(modell) : undefined; return standZusatzAus(modell, { minute: Number.isInteger(m) ? m : Number.isInteger(app._innenMinute) ? app._innenMinute : null }); } catch { return null; } };
   const malen = () => {
     const s = app._innenSchicht; if (!s) return;
     s.wurzel.render(<InnenSchicht {...s.props} lesen={lesen} ansichtLaden={ansichtLaden} standZusatz={standZusatz} />);
