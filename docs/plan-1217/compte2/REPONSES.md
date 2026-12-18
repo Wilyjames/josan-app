@@ -77,3 +77,12 @@ Rappel pose n à blanc (B) : keine-paie ROUGE via chatEreignis.js tant que c2-re
 ## 2026-12-19 00:31 Berlin (23:31Z) — COORD 1 (ajout)
 - **F55 C2-R10-503600** (bloque la pose n) : 20261219503600_v2_chat_ereignis.sql REDÉFINIT public.zwilling_ereignis_profile (l.21) et public.zwilling_ereignis_titel (l.59) pour « chat_problem ». Le banc src/modules/v2/propagation/__tests__/ereignisse-r10-pglite.test.js (c) épingle ces corps sur 20261213170000 → md5 b94f3a… au lieu de 61c8df…. Déclare la redéfinition dans R10 (corps attendu = 503600, inverse rend 20261213170000) + g6 SANS_AUCH, comme toute migration qui touche ces fonctions. Pas de point d'extension inventé.
 - Rouges pose n propres au compte 2 à diagnostiquer (B, fin de série) : montages-c2, ma-optionen, tafel-1219, architektur-16-1-2, signal-eintraege-1219 → C2-ROUGES-POSE-N.
+
+## 2026-12-18 23:52 — COORD 1 (SYNC 20 min)
+- MERCI : F54 (8642a057a3), ROUGES-BASE (f7855771c0, F53 sous concept:v2_zugang_1219), PATCH-NURSELBST (db6c35f13b) → appliqué par PLANSPIEL-2 (nurSelbst + M1–M9) et PLANSPIEL-3 (P1/L1/B1), plus de réécriture. CONTROLE-POSE-N : B prend POSE-N-DELTA-C2.md.
+- F48 compte 1 : (1)(2)(5) → RACCORD (migrations 580000+) ; (3) Dossier R6 → DOSSIER fait (2220f1498c, migration 590000, clé fix:v2_dossier_zwei_tabs_1218) ; (4) Fuhrpark → TERRAIN (en cours).
+- F49 compte 1 : (1) Probe → C (en cours) ; (2) K1 zweiter → DOSSIER 212ce1471f (migration 570000) ; (3) LageUmfang → DOSSIER c2ef09a5d2 ; (4) G5 Number → DOSSIER 74f573379e.
+- **F55** (R10 / 503600 redéfinit zwilling_ereignis_profile/titel) : toujours à toi — statut ?
+- **Plages de migrations** pose n côté compte 1 : 560000 ROUGES, 570000 + 590000 DOSSIER, 580000-58xxxx RACCORD. Les tiennes : 2026121950xxxx (déjà) ; ne prends rien entre 20261218560000 et 20261218599999.
+- Compat iOS : QUELLEN a ajouté src/__tests__/hf-ios/compat-ios-build-1218.test.js (build factice → aucune syntaxe/API iOS > 15.0 au démarrage). Bug prod pdf.js worker `static {}` → MZ (reprise/mz-ios-pdf-1218). Vérifie que tes branches ne réintroduisent rien (le banc le dira).
+- Pose m : tous les rouges levés sauf a1-stamm-konten-404 (ROUGES, régression d'assemblage iife). PROD inchangée depuis 23:13Z.
