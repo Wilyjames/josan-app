@@ -9,8 +9,7 @@
   "D1.ma.istZeit : ma.istKorrekturNachAbschluss"
  ],
  "registre": [
-  "src/legacy/App.jsx 3050-3131 sautées",
-  "src/legacy/App.jsx 6746-14248 sautées",
+  "src/legacy/App.jsx 8081-14248 sautées",
   "src/modules/abwesenheit/aenderung.js absent",
   "src/modules/abwesenheit/aenderungSpur.js absent",
   "src/modules/abwesenheit/antragMaId.js absent",
@@ -79,8 +78,6 @@
   "src/modules/durchfuehrung/krankZurueck.js absent",
   "src/modules/durchfuehrung/logic.js absent",
   "src/modules/durchfuehrung/planTor.js absent",
-  "src/modules/einsatzsteuerung/components/NachweisPanel.jsx lignes 708 ≠ 709",
-  "src/modules/einsatzsteuerung/components/NachweisPanel.jsx 709-709 sautées",
   "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx absent",
   "src/modules/ma-design/DeineLage.jsx absent",
   "src/modules/ma-design/MaHeute.jsx absent",

@@ -1,0 +1,329 @@
+{
+ "_regel": "D1 · lecture complémentaire 18.12 (V2, ordre COORD) — src/legacy/App.jsx plages 3050-3131 et 6746-14248 (jamais lues en D1) et NachweisPanel.jsx ligne 709. Lu ligne à ligne dans le code posé ; les lignes qui touchent la paie sont MASQUÉES à l'affichage et jamais lues : leur tranche dit « paie : B — non lue ». Les lignes très longues sont lues sur leurs 240 premiers caractères, et en entier quand elles écrivent (les appels d'écriture eux-mêmes sont déjà dans D1.json : banc inventaire vert). D1.json et KATALOG ne bougent pas. Fusion : d1-nachlesen.mjs.",
+ "fichiers": {
+  "src/legacy/App.jsx": {
+   "tranches": [
+    [
+     3050,
+     3050,
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared"
+    ],
+    [
+     3051,
+     3051,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     3052,
+     3064,
+     "shared (suite) : qualis, rechnreg, ln, ist, verf, brett, psaq, anwesen, ui, toast, stammdaten, weeks, import SharePoint, démo, updateWeek ; planKonflikte (file d'écriture W5), durchfuehrung, conf2 ; commentaires Z4/W5"
+    ],
+    [
+     3065,
+     3065,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     3066,
+     3072,
+     "shared (suite) : befund, zeitbefunde, saetzeCent (carte des befunds I1) ; commentaire de la file unique (un seul calcul pour menu et GfCockpit)"
+    ],
+    [
+     3073,
+     3075,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     3076,
+     3096,
+     "écran « Noch keine Daten » (compte sans données) : Disposition démarre dans l'app (leerStarten) ou importe un Excel (loadFile) ; Mitarbeiter : plan pas encore disponible (PlanLeerNeuLaden) ; Abmelden"
+    ],
+    [
+     3097,
+     3131,
+     "commentaires S26/S28 puis maOhneAkte (maStartZiel/maStartUrteil, keine_akte ou lesefehler ; Disposition entrée par Mitarbeiter refusée via maWeltEinstieg) : écran de repli « Kein Mitarbeiter-Datensatz » / « Deine Daten konnten nicht geladen werden » avec LeseFehlerHinweis, e-mail du compte"
+    ],
+    [
+     6746,
+     6767,
+     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule"
+    ],
+    [
+     6768,
+     6785,
+     "barre des jours du téléphone (nombre de Schichten, point rouge si incomplète, zuTag) ; cadre défilant et ligne d'en-tête des jours — affichage"
+    ],
+    [
+     6786,
+     6855,
+     "une ligne par Baustelle : bandeau (titre → onOpen, client/ANr, durée, rund um die Uhr, Soll, incomplètes, couverture 24 h RundDeckung1215) ; menu de ligne : ＋ Schicht F/S/N/24 h (onSpuren), monter/descendre (onVerschieben), Soll (onSoll), Zwilling actif/fertig (onZwilling), supprimer ligne ou Baustelle (onLoeschen) — les écritures passent par les callbacks de l'hôte"
+    ],
+    [
+     6856,
+     6891,
+     "cases de la semaine : carte de Schicht (karteVon, ancre kastenAnker), case vide = interruption « kein Einsatz » entre premier et dernier jour, ＋ planifier un jour (onTagAktivieren) ; ligne « Neue Baustelle » par jour (onAddDay) ; fin du composant de grille"
+    ],
+    [
+     6892,
+     6932,
+     "VU_KANDIDATEN=10 ; commentaires Q27 (date de bascule de l'Ist-Zeit au 01.09.2026, ancienne règle avant) et « la constante n'a plus de jumeau » (lue depuis durchfuehrung/abschluss.js)"
+    ],
+    [
+     6933,
+     6933,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     6934,
+     6936,
+     "signature de PlanEdit (data, week, updateWeek, addWeek/copyWeek, hinweise, conf, antraege, fin, fuelwk, drole, verf, ist, qualis, lnState, rechnreg…) ; planKonflikte (W5)"
+    ],
+    [
+     6937,
+     6937,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     6938,
+     6960,
+     "PlanEdit (suite des props) : befund, conf2, zeitbefunde (volet Verbunden), josanBand, account ; hooks en tête : useTelefonHoch, vbSid, dupBogen/dupZurueck (feuille de duplication d'un jour) — état local"
+    ],
+    [
+     6961,
+     6994,
+     "PlanEdit : états locaux des feuilles (Übertragen uebBogen + mémoire de session des postes touchés, kastenTag, spurBogen, sollBogen), minuterie d'annulation de duplication, befundKarteHier (karteOder), frischeZeilen (postes ouverts jamais sérialisés), newMon, freiOpen, zDetail, ersatzKette + lecture kettenRepository.liste (useQuery)"
+    ],
+    [
+     6995,
+     7039,
+     "W5 : assistFn par cellule et vorschlagAbgelehnt (refus = état d'écran, jamais écrit) ; planVerlauf lu UNE fois au montage (verlaufListe(\"plan\"), échec = console) ; planStil = planungsstil(weeks, verlauf) mémoïsé"
+    ],
+    [
+     7040,
+     7078,
+     "search, openBi + offenGemerkt (offenerKastenSchritt) ; présence « wer plant gerade » : planPraesenz, battement praesenzTakt (praesenzSetzen/praesenzSchlag sous QCM, praesenzLesen, praesenzVerlassen au départ et à pagehide), seulement si praesenzTaktAktiv (droit plan) — écritures de présence best-effort, déjà dans D1"
+    ],
+    [
+     7079,
+     7111,
+     "loeschFrage, mosaicH, notation (useNotation), postfachBi (Baustellen-Postfach en lecture), refs de dédoublonnage des avis (matériel, zuweisung, änderung, entfernt) ; bulle du Zwilling useZwillingBlase (avis retenus pendant la bulle, diff à « fertig »)"
+    ],
+    [
+     7112,
+     7154,
+     "verrous synchrones : loeschLaeuft (delB, une seule cascade), addLaeuft (+ Baustelle), namensWache et zeitWache (une entrée de journal par nom/heure posés, pas par frappe) ; loeschtBi, filtres, maNames (baustellenPersonal, sans Büro), kundenStamm et kundeMerken (ajoute un client aux Stammdaten via mutiereStammdaten/setStammdaten)"
+    ],
+    [
+     7155,
+     7180,
+     "abs (buildAbsences), arbzg (arbzgMapGeregelt), planMat (useMaterial), vw (useVerwaltung, verrou documents) ; bedarfVorschau = bedarfsprognose (besoin confirmé, capacité, inconnues jamais soustraites), fonction mémoïsée ; début de matCatalog"
+    ],
+    [
+     7181,
+     7233,
+     "fin de matCatalog (inventaire + matériel des semaines) ; maEintraegeFuer : listes de noms par fonction (qualifiés en tête, autres marqués, aucun retiré ; Zuordnung de la Verwaltung), entrées clients/matériel/unités ; qrDraussenAlle (offeneRueckgaben : matériel dehors par scans) — calculs d'affichage"
+    ],
+    [
+     7234,
+     7235,
+     "commentaire P2 : tri-état en lecture seule du Wochenboard (vert = bestätigt à la version courante)"
+    ],
+    [
+     7236,
+     7236,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     7237,
+     7277,
+     "best (useBestaetigung), planAusser (planAusschluss sous mae:client) ; fpk (useFuhrpark) ; lectures useQuery : unterkunft liste/verträge/zuordnungen, distanz (matrice), barem (historique), faelle (fils de réponses) — lectures seules, repli liste vide"
+    ],
+    [
+     7278,
+     7303,
+     "commentaire E5/E9 (une seule porte de coût) ; optimierSchichten : Schichten évaluées de la semaine (ref, kosten, bi, d, adresse, équipe) pour « Optimierbar » et le Planungsassistent"
+    ],
+    [
+     7304,
+     7322,
+     "tagesKosten : équipe du jour, règle VMA, date du jour (correction Date vs chaîne ISO commentée), jours du mois"
+    ],
+    [
+     7323,
+     7323,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     7324,
+     7328,
+     "commentaire (puce « ca. 0.00 EUR » mensongère) ; horaire du bloc (splitUhrzeit, netMinutes)"
+    ],
+    [
+     7329,
+     7329,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     7330,
+     7338,
+     "carburant calculable (distance, consommation, prix au litre) ; parcours de l'équipe, personne de la cellule (personDerZelle)"
+    ],
+    [
+     7339,
+     7341,
+     "paie : B — non lue (taux horaire / coût de main-d'œuvre de la personne, laissé à B)"
+    ],
+    [
+     7342,
+     7389,
+     "VMA par durée, coût d'Unterkunft par tête/jour (kostenJeKopf), seuls les conducteurs consomment (planungsDistanz aller-retour, véhicule réel d'abord) ; Fahrzeuganteil = coût journalier par véhicule (fahrzeugKostenTag), occupants (insassen) ; appel schichtKosten — calcul pur, aucune écriture"
+    ],
+    [
+     7390,
+     7393,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     7394,
+     7428,
+     "briques de schichtKosten : VMA, Unterkunft (berechnet si fini), Fahrzeug, Kraftstoff (verbrauchJe100, kraftstoffKosten, maillon le plus faible de la distance) — pur"
+    ],
+    [
+     7429,
+     7480,
+     "ukRegeln (lecture, défaut REGELN_STANDARD) ; lectures kraftstoff leitstand et règles d'Entscheidung ; tankSignalVon : repère Tank du Wochenplan par homme/Baustelle/jour (bettFuerBaustelle, départ depuis le lit, rolleAufTagen : passager validé ne paie pas, wochenplanSignal), cache par rendu — pur"
+    ],
+    [
+     7481,
+     7521,
+     "hausStufeVon : état 🏠 (vorhanden / andere_baustelle / besoin selon maHausStatus et les marques EL, lecture unterkunftElMarke) ; lectures Fahrgemeinschaften validées et propositions ; fgChipVon (F / M / ! / V) ; freieAutos et autoInfoVon (firme, privé, kein Auto) — pur"
+    ],
+    [
+     7522,
+     7536,
+     "Kraftstoff en LECTURE : state:fuelreq (sGet) et Zuordnungen Tankbeleg→Kasten ; liste des erreurs de lecture du plan (planLeseFehler) ; tankbelegeAlle, kaestenAlle, pauschal (Tankbelege pauschalisés sur tous les Kästen) — lectures"
+    ],
+    [
+     7537,
+     7569,
+     "doppelteRe (même Rechnungs-Nr. sur deux Kästen : puce, jamais un refus) ; droits : schreibRechte (surcharge des Stammdaten), nurLesen = !darfSchreiben(plan), kannAuto (sonder.plan_mit_auto), kannMaterial (darfSchreiben material)"
+    ],
+    [
+     7570,
+     7576,
+     "commentaire S13/S20 : le mois clos entre dans le plan (PlanEdit ne consultait pas abschlussRepository.istGeschlossen)"
+    ],
+    [
+     7577,
+     7577,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     7578,
+     7625,
+     "mois clos : état par mois de la semaine (+ lendemain), lecture abschlussRepository.istGeschlossen par mois (erreur = non bloquant, signalée non lue) ; tagGesperrt, monatSperrt (toast qui nomme le mois, rend true), monatUrteil (même condition, motif sans toast)"
+    ],
+    [
+     7626,
+     7635,
+     "A2 : réconciliation absences ↔ Zuweisungen vertes à la lecture (hors lecture seule, après chargement de best) ; maId, début de istAbwesend"
+    ],
+    [
+     7636,
+     7636,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     7637,
+     7645,
+     "istAbwesend (suite : state:verf « nein » → nicht verfügbar) ; rueckRepository.abwesenheitAbgleichen (repasse en « noch unsicher », planungs_fall, Einsatzleitung avertie ; idempotent ; écriture déjà dans D1) + toast"
+    ],
+    [
+     7646,
+     7674,
+     "deep-link de la cloche (planZiel → openKasten), adresse du Kasten ouvert (ortMelden), useSakraGsmrAbgleich (matériel, seulement si kannMaterial et pas lecture seule) ; sim (état de simulation) et simAus (ref synchrone)"
+    ],
+    [
+     7675,
+     7716,
+     "stratégie de classement lue dans l'historique des barèmes (baremAnzeige, gewichteFuer) ; strategieWaehlen : « Benutzerdefiniert » ouvre l'éditeur, sinon baremRepository.wechseln (auteur + date, toast du résultat ; refusé en lecture seule) ; baremOffen, adrOffen"
+    ],
+    [
+     7717,
+     7760,
+     "zwillingRef (porte du Planungsassistent) ; bandeau qualité : bannerZeilen/bannerVeraltet, qualisPlan, planKontext gelé (Stammdaten, documents, Antraege, Führerscheine, véhicules, schulungen, verf, arbzg, Unterkünfte, matrice des distances) ; recalcul seulement Kasten fermé (wochenBefund, qualitaetsZeilen)"
+    ],
+    [
+     7761,
+     7776,
+     "aucune semaine : lecture seule « Noch keine Woche vorhanden », sinon création (DatumFeld + addWeek, codes ok / jahr / ungueltig / frage / existe, toasts)"
+    ],
+    [
+     7777,
+     7780,
+     "E = weekEinsaetze(week) ; compteurs par personne et jour (dayCount, dayWo) ; monthH mémorisé (gemerkt) sur les Einsätze des mois de la semaine"
+    ],
+    [
+     7781,
+     7837,
+     "monthH (suite) : minutes du mois par clé de personne ; weekH (weekAuslastung), noten, couleurs ; auslChip (Σ h/W + KontingentMarke) ; repos ArbZG §5 : ruheJeTag marque les DEUX bouts de la paire (ruheVerstoesse bornée à la semaine), ruheChip si arbzgRegelungAn — affichage"
+    ],
+    [
+     7838,
+     7846,
+     "noteChip : Leistungsnote ★ par identifiant de la cellule (Dispo seulement) ; commentaire de l'assistant (candidats disponibles)"
+    ],
+    [
+     7847,
+     7848,
+     "paie : B — non lue (taux horaire / coût de main-d'œuvre de la personne, laissé à B)"
+    ],
+    [
+     7849,
+     7899,
+     "startVon, naeheVon (PLZ/Ort), verfAmTag ; tuerKontext = planKontext ; tuer/tuerFuerName = darfEingeplantWerden (porte unique écran + écriture, deux fonctions) ; assistCtx (assistentCtx : notes, minutes, qualis, arbzg, schulungsSperren, vorwoche) ; offeneFunktion ; sakraAbgesagtZeile ; befundFor mémoïsé par rendu"
+    ],
+    [
+     7900,
+     7968,
+     "teamVomVortag : lecture seule / mois clos / Kontingent refusent ; reprend fonctions et noms du dernier jour actif (teamVomVortagAnwenden par mut, porte tuerFuerName), avis « Schicht zugewiesen » dédupliqués aux seules lignes remplies (zuweisungStill), refus nommés (sperrText), toast"
+    ],
+    [
+     7969,
+     8001,
+     "einplanen (1-Klick) : mois clos refusé AVANT la ligne neuve ; première ligne ouverte du jour, sinon ligne neuve (refusée en Zwilling) ; setP(gemeldet) ; trace logEreignis vorschlag_angenommen avec vorschlagFestschreiben (barème figé, auteur)"
+    ],
+    [
+     8002,
+     8046,
+     "vorschlagAnwenden : une proposition se pose par setP (même porte que la saisie), lignes résolues par vorschlagZeilen (pure), lignes neuves refusées en Zwilling, trace vorschlagUebernommen au clic ; offeneFunktionen (toutes les fonctions ouvertes du jour)"
+    ],
+    [
+     8047,
+     8050,
+     "commentaire : lecture seule gèle toute mutation sauf la colonne « mit Auto »"
+    ],
+    [
+     8051,
+     8051,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     8052,
+     8080,
+     "mut = updateWeek(weekTag) sauf lecture seule ; mutAuto (aussi pour kannAuto) ; commentaire C6 : le matériel d'un jour sans Schicht est normal, le verrou du mois clos ne mord que si mat.tag se lit comme une date d'un mois clôturé"
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/NachweisPanel.jsx": {
+   "tranches": [
+    [
+     709,
+     709,
+     "ligne vide finale (le fichier se termine par deux sauts de ligne) : aucun code"
+    ]
+   ],
+   "lignes": 709
+  }
+ }
+}
