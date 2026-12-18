@@ -98,8 +98,16 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   ecrans-echt chromium 4, lot7-fortschritt chromium 4, anbindung-1216 7, katalog-ziel 6 — tous verts ; keine-paie 141/142 (rouge
   préexistant ansicht/selbst/porten.js, confié à V2-SELBST). Build rc 0, 139 assets, 0 hôte. App.jsx, laden.js, MeinZwilling.jsx intouchés.
 
+- LOT 4c, branche reprise/v2-raccord-dokumente-1218 (depuis final 9c804ba8ac) : juges/dokumente.js maPlanbarOhneLohn (règle locale
+  de maPlanbar sans paie + enveloppe Sipo⇒425 de la maison ; empreinte des fonctions sources) ; 32 cas D01–D32 ; RICHTER_OHNE_LOHN.maPlanbar ;
+  relais state:verwaltung (dokumentTypen, schulungen ; maDokumente seulement si pièces médicales visibles, via medizinUrteil chargé à la
+  demande par QuellenBand.jsx). Effet : « bereit » réel possible quand tout le personal est lu.
+  Tests UTC + Berlin : dokumente 38/38, juges 58/58, zusatz 6/6, anschluss-lesen 19, neuberechnen 18, ecrans-echt 21, lot5 17, lot6 10,
+  lot7 8, registre 6, anbindung-1216 7, katalog-ziel 6, chromium ecrans-echt 4 + lot7-fortschritt 4 ; keine-paie 142/143 (rouge V2-SELBST).
+  Build rc 0, 139 assets, 0 hôte. App.jsx, laden.js intouchés.
+
 ## PRÉSENT
-- Branche finale livrée ; en attente de la coordination (fusion dans pose k).
+- LOT 4c livré ; en attente de la coordination.
 
 ## FUTUR
 - Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).
