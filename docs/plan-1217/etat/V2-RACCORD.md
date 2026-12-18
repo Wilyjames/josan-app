@@ -178,8 +178,24 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   0/0/157 ms ; Lage 395/868/2668 ms (gross > 2 s = temps du moteur) ; texte final identique. Banc perf-lauf-worker 12/12 ×2 TZ, voisins verts,
   build 143 assets 0 hôte.
 
+- 21:54 PERF-LAUF PRÊT 0213a2c6aa (→ pose m). 22:24 styles-pin PRÊT 728bd2d8f4 (styles.js à l'octet de 7eb635dc20, .ma-name-feld posée
+  par MaNameFeld.jsx) — ma classe dans styles.js cassait 3 gardes épinglées (leçon : chercher les gardes à l'octet avant de toucher styles.js).
+- AUDIT-16 (branche reprise/v2-raccord-audit16-1218) : zwei-tabs-schirme.mjs + juge + banc à sec 8/8 ×2 TZ. Constats à sec : Fuhrpark même
+  réglage ROUGE, même Fahrzeug ROUGE (écrasé sans message), Material même Artikel JAUNE (sans effet ni message), ajouts distincts VERTS
+  (Fahrzeuge, Artikel, Unterkünfte) → donnés à TERRAIN (fix:fuhrpark_gleichzeitig_1218). 16.6 : constat + proposition
+  docs/plan-1217/audit/V2-RACCORD-16-6-ausfuehrer.md (mains V2 = ordres Vernetzung, dossier gardé par zwilling_auftraege, sans migration).
+
+- 18.12 22:45 : AUDIT-16(a) Unterkunft. Faux rouge « même maison » = INSTRUMENT (maison test à 0 Plätze, refusée par
+  Ändern « Plätze: positive Zahl ») → défaut 2 Plätze ; juge : geste raté partout = « nicht gemessen ». À sec : même lit VERT
+  (règle 15, B averti « ⚠ Bett B1 ×2 »), deux maisons VERT, même maison ROUGE réel (A écrasé par B sans message).
+  Remarques TERRAIN intégrées : Verbrauch vise « Auto » (plus `following::` → Bus) ; MELDUNG + « inzwischen geändert / bitte neu öffnen ».
+  16.6 classé par DOSSIER : (a)(b) couverts, (c) vorAnwendung vrai écart → lot G7 proposé à COORD.
+
+- 18.12 23:00 : AUDIT-16(a) PRÊT. Banc zwei-tabs-schirme-trocken 10/10 UTC + Berlin ; build 143 assets, 0 hôte.
+  Instrument corrigé : material-gleicher-artikel passe VERT (B voit « inzwischen geändert »). Rouge « même maison » donné à TERRAIN.
+
 ## PRÉSENT
-- PERF-LAUF : mesure CPU×4 puis PRÊT.
+- AUDIT-16(a) PRÊT envoyé ; en attente d'ordre. Staging non lancé (4 variables manquantes, voir PRÊT).
 
 ## FUTUR
 - Si COORD le veut : accélérer le moteur (personal/motor konflikt/score/passt, ziel/loeser) pour la Lage gross < 2 s.

@@ -17,7 +17,7 @@ Steuerung, Szenarien, Planspiel, R10, L2, L3, perf…) ne sont **pas** dans ce d
 
 | # | Clé | Côté | Prérequis (doivent être `an`) |
 |---|-----|------|-------------------------------|
-| 1 | `fix:v2_geld_sicht_1218` | client | — (correctif de confidentialité : **en premier**) |
+| 1 | `fix:v2_geld_sicht_1218` | client | **FAIT** : allumée par COORD en staging et en prod à 22:19:22Z (la clé est déjà dans la pose l) |
 | 2 | `concept:v2_quellen_1218` | client | — |
 | 3 | `concept:v2_bedingungen_libell_1218` | client | la Lage (écran déjà monté) ; `hotfix:stunden_einmal_1215` pour le total distinct |
 | 4 | `concept:v2_lage_kopf_details_1218` | client | `concept:v2_ecran_lage_voll_1218` |
@@ -28,6 +28,7 @@ Steuerung, Szenarien, Planspiel, R10, L2, L3, perf…) ne sont **pas** dans ce d
 | 9 | `concept:v2_ausfuehrung_1218` | client | 7 (dossier stocké) ; la Vernetzung (comme 7) |
 | 10 | `concept:v2_audit_19_1218` | client | 9 (la carte qui la porte) |
 | 11 | `v2audit:g3_messung_1218` | **serveur + client** | migration 20261218540100 ; 7 ; à l'écran 9 et 10 |
+| 12 | `vernetzung:pont_1218` (B, LOTs 56–60, dont le pont projekte) | client | `concept:vernetzung_1217`, `vernetzung:ausfuehrer_1217`, `vernetzung:ereignis_1217`, `vernetzung:leser_1217` ; `vernetzung:wirkung_projekte_1217` **AUS** |
 
 Pourquoi cet ordre : 1 d'abord (il retire des montants, il ne montre rien de plus) ; 2–6 sont des compléments d'écran en
 lecture seule ; 8 précède 7 (la règle « pas de lieu de vie » doit être là au premier dossier stocké) — 8 sans 7 est sans
@@ -77,6 +78,10 @@ select
 ---
 
 ## 1. `fix:v2_geld_sicht_1218` (client seulement)
+
+**FAIT — allumée par COORD en staging et en prod le 18.12 à 22:19:22Z.** La clé est déjà dans la pose l. Contrôle après,
+à reporter ici : bloc 0 → `fix:v2_geld_sicht_1218 = an`, rien d'autre de changé. À l'écran, un profil hors Geld ne voit aucun
+« € » dans le Vergleich et la Krise ; chefin les voit. Les autres clés suivent dans l'ordre à partir de 2.
 
 **Effet** : hors des profils Geld (`chefin`, `statistiker`, `projektmanager` — la liste `GELD_PROFILE` existante, aucune
 nouvelle), aucun montant n'est montré dans le Vergleich, la Krise et le Josan-Assistent, **à toute profondeur** (avant :
@@ -362,6 +367,114 @@ update public.app_config set value = value - 'v2audit:g3_messung_1218' where key
 
 Les mesures restent (nie löschen). Retour complet seulement sur décision :
 `supabase/rollback/20261218540100_v2_dossier_messung_inverse.sql` (fonctions retirées, la table reste).
+
+---
+
+## 12. `vernetzung:pont_1218` — le pont : un Ablauf fini à la main lance ses suites (client ; aucune migration ; section de B, 18.12 22:40)
+
+Lots B 56 à 60, tous dans la pose m : 56 (socle), 57 (res), 58 (plan, et la route `befehl` de `lib/befehle.js`), 59 (netz),
+60 (projekte, `a1de317ec3`). Fiche : `docs/schalter/vernetzung-pont-1218.md`.
+
+**Effet** :
+- *Sans la clé*, une fin d'Ablauf ne déclenche la Vernetzung (V7) que si c'est le Zwilling qui a exécuté le dernier pas.
+- *Avec la clé*, une fin faite **à la main** par le bureau la déclenche aussi. Ces fins sont reconnues à un point de passage
+  unique de l'app : une `aktion` du Verlauf, un RPC, une méthode d'un dépôt, un `befehl`, ou un appel explicite `pontEnde` dans
+  le module.
+- Le client appelle alors `ereignisMelden({ art: "ablauf_ende", ref: "hand:<objet>", ablauf })`, qui suit le chemin de V7 :
+  - le journal serveur `public.vernetzung_ereignis_melden` écrit une ligne par suite dans `public.vernetzung_ereignis` ;
+  - le premier pas de chaque suite passe par l'exécuteur commun `stufeHandeln` (niveau réglé au pupitre, plafond du geste,
+    « kreis » ≤ 3).
+  - Si la clé du domaine de la suite (`vernetzung:wirkung_<domaine>_1217`) est AUS, aucun ordre ne part (« ohne_geste ») : il
+    ne reste que la ligne du journal.
+- Ce qui est exclu :
+  - la paie : jamais suivie (exclue du registre) ; une suite de paie a `tun = 'paie'` et rien ne part ;
+  - les fins de retour (`PONT_RETOUR`) ne lancent jamais de suite ;
+  - ce que le Zwilling exécute lui-même (`alsZwilling`) ne repasse pas par le pont.
+- **Pont projekte (LOT 60)** : 10 Abläufe suivis.
+  - 7 en table : `D2.bautagebuch.eintrag` (RPC `bautagebuch_schreiben`), `D2.bautagebuch.freigabe`, `akteAnlegen`,
+    `akteWaehlen`, `nachtragBeantragen`, `nachtragEntscheiden` et `projektModusSetzen` de `projekte.ablauf.*`.
+  - 3 explicites : `D2.anschlaege.erinnern`, `D2.projektierung.schichtAusPlan`, `D2.projektierung.planLesen`.
+  - 11 sont non suivis, avec leur raison dans `pontDomaenen/projekte.js`.
+  - **Toutes leurs suites sont dans le domaine `projekte`**, entre autres `projekte.ablauf.nachtragAbrechnen` (saisie de
+    paiement), `lvLoseFuehren` et `lnVersandEinrichten`. Projekte reste **manuel** sur ordre du Chef (§ D) : avec
+    `vernetzung:wirkung_projekte_1217` AUS, le pont projekte **ne crée aucun ordre**. Il ne laisse qu'une ligne de journal par
+    suite (`tun` = ce que le niveau commanderait).
+  - **Ne pas allumer `vernetzung:wirkung_projekte_1217` avec ce lot.**
+
+**Prérequis** (tous `an`, sinon le pont est muet) :
+- `concept:vernetzung_1217` (la maîtresse) ;
+- `vernetzung:ausfuehrer_1217`, car `vernetzung_ereignis_an()` l'exige ;
+- `vernetzung:ereignis_1217` (V7) ;
+- `vernetzung:leser_1217`, pour que la clé soit relue à chaque carte. Sans elle, le pont ne s'arme qu'au premier chargement de
+  la carte : allumage effectif au rechargement de la page.
+
+Migrations déjà posées : `20261217120400` (ordres), `20261217120600` (journal V7).
+
+Le pont arme aussi les domaines déjà allumés : `res`, `plan`, `netz` et `befehl` peuvent créer des ordres si leur clé
+`vernetzung:wirkung_<domaine>_1217` est AN. C'est voulu (B 56–59), mais à constater dans le contrôle ② ci-dessous.
+
+**Contrôle avant** :
+
+```sql
+-- les clés du pont et de ses prérequis
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['vernetzung:pont_1218', 'concept:vernetzung_1217', 'vernetzung:ausfuehrer_1217', 'vernetzung:ereignis_1217',
+                  'vernetzung:leser_1217', 'vernetzung:wirkung_projekte_1217', 'vernetzung:wirkung_res_1217',
+                  'vernetzung:wirkung_plan_1217', 'vernetzung:wirkung_netz_1217', 'vernetzung:wirkung_lohn_1217']) as k
+where c.key = 'read_from'
+order by k;
+-- attendu : les 4 prérequis = an ; wirkung_projekte_1217 et wirkung_lohn_1217 absentes (AUS)
+
+select public.vernetzung_ereignis_an() as v7_an,                                      -- attendu true (sinon NE PAS allumer)
+       (select count(*) from public.vernetzung_ereignis where ref like 'hand:%') as hand_vorher;   -- noter (0 attendu)
+```
+
+**Contrôle après** (après une fin faite à la main par le bureau, par ex. un Bautagebuch-Eintrag ; sans trafic : « non mesuré ») :
+
+```sql
+-- ① les fins à la main depuis l'allumage, par Ablauf, suite et ce que le niveau a commandé
+select ablauf_id, folge, tun, count(*) as n, max(am) as zuletzt
+from public.vernetzung_ereignis
+where ref like 'hand:%' and am >= :T_AN
+group by ablauf_id, folge, tun
+order by ablauf_id, folge, tun;
+-- attendu : seulement des Abläufe du registre (pont.gen.js + pontDomaenen) ; aucune ligne tun = 'paie' qui ait un ordre (②)
+
+-- ② aucun ordre dans un domaine dont la clé est AUS ; aucun ordre de paie ; pas d'ordre Projekte
+select a.ablauf, d.domaene, a.status, count(*) as n
+from public.zwilling_auftraege a
+left join public.zwilling_ablauf_domaene d on d.ablauf_id = a.ablauf
+where a.erstellt_am >= :T_AN
+group by a.ablauf, d.domaene, a.status
+order by d.domaene, a.ablauf;
+-- attendu : aucune ligne domaene = 'projekte' ni 'lohn' ; les autres domaines seulement si leur clé wirkung_* est AN
+
+-- ③ un même signal rejoué n'écrit rien de plus (unique (ablauf_id, ref, folge))
+select ablauf_id, ref, folge, count(*) from public.vernetzung_ereignis
+where am >= :T_AN group by ablauf_id, ref, folge having count(*) > 1;
+-- attendu : 0 ligne
+```
+
+**Ne casse pas** : les écritures du bureau elles-mêmes. Les enveloppes observent la réponse et ne relancent jamais la requête ;
+un échec ou un refus de l'écrivain n'est pas signalé. Contrôle : aucune hausse des erreurs client (`fehlerZaehler`) sur la
+fenêtre.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'vernetzung:pont_1218' where key = 'read_from';
+```
+
+- À la carte suivante (avec `vernetzung:leser_1217`), sinon au rechargement : l'oreille est vidée ; les enveloppes posées
+  restent, muettes.
+- Les lignes du journal restent (nie löschen). Les ordres déjà créés suivent leur propre retour : Ja, Einspruch, Rückgängig
+  de la Vernetzung.
+- Aucune migration à défaire.
+
+**Place dans l'ordre** : **12, après 1 à 11**, et pas avant que V7 (`vernetzung:ereignis_1217`) ait tourné une journée sans
+écart (§ 0), parce que le pont multiplie les signaux de fin de V7. Il est indépendant des clés V2 7 à 11. Les clés de domaine
+`vernetzung:wirkung_*` restent hors de ce document : `projekte` et `lohn` restent AUS, sur ordre du Chef.
 
 ---
 

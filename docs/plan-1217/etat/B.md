@@ -1,6 +1,6 @@
 # État de la fenêtre B (SESSION B, colonne B) — mis à jour toutes les 10 min
 
-**Mise à jour** : 18.12.2026, 22:20 UTC (bancs audit-17 en cours ; K1 second responsable codé, série en cours)
+**Mise à jour** : 18.12.2026, 22:38 UTC (K4 déjà fait par QUELLEN ; PILOT-COHÉRENCE PRÊT a67f20eaa8)
 **Branches** :
 - `reprise/ablaeufe-katalog-1217` : B1 à LOT 52 (3293bf48d9) ;
 - `reprise/b51-auto-max-1217` : LOT 51 et 51b, partie de pose-1217-i (202000 et 202100 POSÉES en prod, clé auto_max AN) ;
@@ -19,9 +19,12 @@
 - **RESTE D1 (décision COORD 18.12 : pas maintenant)** : d1-dissection 8/9. La lecture D1 n'a jamais été finie (les lots abwma1, app3, app4 et bestdurch2 n'ont jamais été commités) : environ 80 fichiers (abwesenheit, bestaetigung, durchfuehrung, ma-*) et App.jsx 6746-14248, ≈ 26 000 lignes ; abwesenheit reste fermé. Les 2 petits écarts sont NON corrigés : le moindre changement de D1.json change KATALOG, puis les migrations posées 120300/120500/120600/120700 et domaenen.gen.js. D1.json est aussi décalé de ses entrées (482 gestes contre 488 en régénérant).
 - `reprise/b60-pont-projekte-1218` : LOT 60 pont projekte, PRÊT a1de317ec3 — série 468 fichiers × UTC + Berlin verte (1058-c et stufe-v1 classés, aucune garde affaiblie) ; build 142, 0 hôte ;
 - `reprise/b-l-paie-banc-1218` : depuis pose-1217-l @ 657fa6e8c1, PRÊT 63b960e2fe — inverse 202300 compatible 450000 (c8c496960b, wirkung-paie-pglite 4/4) + ordre NACH de vertretung-pglite (rouge préexistant de l, 24/24) ; gardes paie UTC + Berlin vertes ;
-- `reprise/audit-17-1218` : depuis pose-1217-l @ 21031e1076, AUDIT §17 (5a344916a4) — docs/plan-1217/audit/AUDIT-17.md, 45 constats ; concept:v2_pilot_1218 AUS (P1-P4), banc 11/11 ; lots K1-K4 proposés ; bancs de garde + build à faire ;
-- `reprise/b-k1-zweiter-1218` : depuis audit-19-g @ 5eb0235223 (R6 + G3 de DOSSIER), K1 de l'AUDIT-17 (7f0fdb10ef) — migration 20261218550000 (+ inverse, NACH, ETAT-CIBLE), clé v2audit:k1_zweiter_1218 AUS ; k1-zweiter 5/5 et pglite 4/4 UTC ; série UTC + Berlin en cours ;
+- `reprise/audit-17-1218` : AUDIT §17 PRÊT 2731ac02db — AUDIT-17.md (45 constats), concept:v2_pilot_1218 AUS ; série de garde 69 × 2 verte hors épingles styles.js (préexistant pose l, RACCORD) ; build 142 ;
+- `reprise/b-k1-zweiter-1218` : K1 PRÊT dcd5d96544 — 20261218550000 second responsable (clé v2audit:k1_zweiter_1218 AUS) + ETAT-CIBLE ueberwachung rendue ; série 15 × 2 verte ; build 142 ;
+- `reprise/plan-1217` docs/plan-1217/allumage-pose-m.md § 12 (pont, 65e7aa839a) : écrit, rien allumé ;
 - ROUGE PRÉEXISTANT pose l (signalé 22:14) : les épingles de src/styles.js (chiffres-einsatz, einsatz-ruhig, gewohnheit-ruhig, hotfix-wochenplan, lager-zuordnen, uhrzeit-lesen 1215) sont rouges à cause de 4d335bf1ec ;
+- `reprise/b-pilot-coherence-1218` : depuis c2-population 5dc7987ade + audit-17, PRÊT a67f20eaa8 — relecture pilot1218 ↔ compte 2 : droits tenus ; E1 (population élargie par profil inconnu) et E2 (correction sans rejeu) dans des fichiers c2, non touchés ; E3/E4 corrigés chez moi ; rapport PILOT-COHERENCE-1218.md ;
+- K4 : déjà dans pose m (QUELLEN 9b206245ab, concept:v2_vergleich_tranche_1218), pas refait ;
 - `reprise/plan-1217` : seulement ce fichier.
 **Mise en prod** : je n'ai aucun accès. Ce que je sais vient de la coordination : verw était déjà AN en prod ; les lots 45 et 46 sont dans pose-1217-h ; pose-1217-i contient les lots jusqu'au 49. Le reste dépend de ses poses.
 
