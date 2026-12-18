@@ -78,10 +78,10 @@ Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md` (LOT
 
 ## PRÉSENT
 - LOT 57 « pont res » PRÊT (71a7763f27), envoyé.
-- **LOT 58 « pont plan »** sur `reprise/b58-pont-plan-1218` (WIP poussé).
-  - Nouveau point de passage : lib/befehle.js signale chaque commande écrite. Table pontDomaenen/plan.js (15) + pontEnde dans planSenden.js (1) ; 20 non suivies avec raison.
-  - Bancs : pont-plan 6/6 (UTC, Berlin), b58 pont-plan-pglite 6/6 (UTC).
-  - Série : UTC vert (260 fichiers, 2555 tests) ; Berlin en cours. Puis build, cmp paie, « B LOT 58 PRÊT » ; puis domaine suivant : netz (30).
+- **LOT 58 « pont plan » PRÊT** sur `reprise/b58-pont-plan-1218` (depuis b57 71a7763f27).
+  - Commandes : lib/befehle.js signale chaque commande écrite. plan : 16 fins à la main reconnues (table 15 + pontEnde planSenden.js) ; 20 non suivies avec raison (App.jsx 9, automatiques 9, doublon 1, orpheline 1).
+  - Bancs UTC ET Berlin : 260 fichiers, 2555 tests verts chacun. Build 140, 0 hôte. Paie 896 identiques.
+  - Étape exacte : « B LOT 58 PRÊT » envoyé ; domaine suivant : netz (30), LOT 59.
 
 ## FUTUR (dans l'ordre)
 1. Lot suivant demandé à la coordination.

@@ -67,4 +67,15 @@ Le banc `pont-plan.test.js` ① vérifie que chaque Ablauf est à une seule plac
 
 ## Résultats
 
-Voir `docs/plan-1217/etat/B.md`.
+Résultats, en UTC et en Europe/Berlin :
+
+- **260 fichiers, 2555 tests verts** dans chaque fuseau.
+- Les fichiers :
+  - b58 6/6, `pont-plan` 6/6, `pont-res` 6/6, `pont` 8/8, b57 9/9, b56 14/14, b55 55/55 ;
+  - tout `src/lib/vernetzung/__tests__` ;
+  - les **142 bancs** qui touchent `lib/befehle.js`, `befehle.metier.js`, `bestaetigung/befehle.js` ou `planSenden.js` ;
+  - les 29 bancs de `logEreignis`, `vertretung-pglite`, `glocke-push-noetig`, `garde-paie`, `t34-keine-lohndaten`, `sim5-x04` ×9, `auto-max-pglite`, T12, wache1, wache2, `autopilot-1214` ×8.
+- `pont-bauen --check` : à jour. Index des fiches, manifeste des clés et echtzeit : inchangés.
+- Build factice : 140 assets (limite 400), aucune occurrence des hôtes réels.
+- Paie : 896 fichiers identiques à l'octet à pose-1217-k.
+- App.jsx, AssistentFrage.jsx et les fichiers épinglés : non touchés.
