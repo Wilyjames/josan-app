@@ -338,6 +338,14 @@ export const SIGNALE = Object.freeze([
       ohneAblauf: "Technisch: Pilot-Steuerung der V2, eigene Entscheidung der Geschäftsführung (kein Schritt im Katalog).",
       grund: "Neu (C2-PILOT, concept 17.3/17.4): ein gezählter Anhaltegrund stoppt den Pilot; die GF entscheidet binnen 4 Std., ob er weiterläuft." }),
 
+  // BESOIN C2 B3 (C2-VERGLEICH F2 = R11, reprise/c2-vergleich-1219 @ a2d5626186) : le jumeau s'écarte du réel. Destinataire la
+  // Disposition (einsatzleiter) ; la GF n'est PAS au 1er palier (règle ③ : seulement sa propre décision) — elle arrive au 3e palier.
+  // Sous la clé concept:v2_vergleich_1219 seulement ; aucune source d'avant ; aucune ligne au serveur.
+  T("v2_vergleich_abweichung", "Zwilling weicht von der Wirklichkeit ab", null, ["einsatzleiter"], "digest", "Wenn der Vergleich Zwilling gegen Wirklichkeit eine Abweichung findet, einmal am Tag gesammelt",
+    { moment: { art: "daten" }, frist: { wt: 1 }, schalter: "concept:v2_vergleich_1219",
+      ohneAblauf: "Vergleich des Zwillings mit der Wirklichkeit (concept R11): kein Schritt im Katalog.",
+      grund: "Neu (C2-VERGLEICH): die Disposition prüft die Abweichung und begründet die Entscheidung im Dossier (R6); die GF erst auf der 3. Stufe." }),
+
   // ---- hors Planspiel : technique et communication (aucun pas du catalogue) ---------------------------------------------------
   T("push_fehlt", "Push ist nicht eingerichtet", null, ["jedes"], "still", "Montags, solange Push fehlt",
     { moment: { art: "daten" }, ohneAblauf: "Technik: betrifft jedes Konto selbst.", vorher: ["glocke:push_fehlt", "server:push-abo-erinnerung", "glocke:push_probe"], grund: "Ohne Push hilft ein Push-Ton nicht: still." }),
