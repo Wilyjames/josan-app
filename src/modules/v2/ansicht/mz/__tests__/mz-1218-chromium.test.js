@@ -6,6 +6,7 @@
 //   ② Einsatzleitung + métiers : trois en tête, « Alle anzeigen » déplie le reste ;
 //   ③ Statistiker : « Keine eigene Aufgabe offen » + « Im Blick behalten » ;
 //   ④ données réelles AN sans Wochenplan : « Noch nicht vollständig geprüft » + « Erneut prüfen » ;
+//   ⑥ LOT 2 · §10.2 : la ligne « une phrase, une valeur » au-dessus du bloc dans chaque scène, son geste marche ;
 //   ⑤ aucune requête réseau, aucune erreur, pas de défilement en largeur, focus visible.
 //  Captures : seulement si V2_CAPTURES=<dossier>. DONNÉES INVENTÉES.
 // ============================================================
@@ -16,7 +17,29 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { css } from "../../../../../styles.js";
-import { chromiumOeffnen, buendeln } from "../../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { chromiumOeffnen } from "../../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+
+// L'assemblage du banc commun (_chromium.buendeln), avec UNE différence : le pont de la vernetzung (lib/vernetzung/pont.js,
+// chargé par import() depuis pontHoerer.js, que verlauf.js tire depuis la pose k) est remplacé par un module vide ; sa clé
+// (vernetzung:pont_1218) n'est pas posée ici, il ne serait jamais chargé. Sans cela rolldown refuse l'IIFE (code-splitting).
+async function buendeln(quelle) {
+  const { rolldown } = await import("rolldown");
+  const dir = mkdtempSync(path.join(process.cwd(), "node_modules", ".mz-1218-"));
+  const eingang = path.join(dir, "eingang.jsx");
+  writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
+  try {
+    const b = await rolldown({
+      input: eingang,
+      transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
+      plugins: [{ name: "leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+        resolveId: (src, von) => (/\?(url|raw|worker|inline)$/.test(src) || (src === "./pont.js" && /pontHoerer\.js$/.test(String(von || ""))) ? "\0leer:" + src : null) }],
+      logLevel: "silent",
+    });
+    const { output } = await b.generate({ format: "iife", codeSplitting: false, inlineDynamicImports: true });
+    return output[0].code;
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
 import { ZP_CSS } from "../../../../zwillingRegler/premium/stil.js";
 
 vi.mock("../../../../../supabase.js", () => ({ supabase: { from: () => ({ select: () => ({ order: () => ({ limit: async () => ({ data: [], error: null }) }) }) }), rpc: async () => ({ data: null, error: null }) } }));
@@ -26,7 +49,7 @@ const HEUTE = "2026-12-14";
 const DATEN = { heute: HEUTE, funktionen: [{ funktion_id: "fk-fuhrpark", name: "Fuhrpark", als: "titular" }, { funktion_id: "unterkunft", name: "Unterkunft", als: "vertretung" }],
   schritte: [], schritte_gelesen: true, auftraege: [], signale: [], vertretung: { ich_vertrete: [{ funktion_id: "unterkunft", funktion: "Unterkunft", datum: HEUTE, titular: "Titular U" }], mich_vertreten: [] } };
 async function hostHtml(an) {
-  const k = { ...PROD, ...(an ? { "concept:v2_ecran_mz_1217": "an" } : {}) };
+  const k = { ...PROD, ...(an ? { "concept:v2_ecran_mz_1217": "an", "concept:v2_libellen_1218": "an" } : {}) };
   (await import("../../../../../data/backendFlag.js"))._readFromFuerBank(k);
   (await import("../../../../../lib/schalterKarte.js")).schalterLeserSetzen(() => k);
   const { MeinZwilling: MZ } = await import("../../../../tagesbericht/index.js");   // l'écran tel que la coque le prend : relais V2-MZ compris
@@ -44,7 +67,7 @@ import { referenzVerdikte } from "src/modules/v2/ansicht/tranche172.js";
 window.__ids = referenzVerdikte().map((v) => v.id);
 const DATEN = { heute: "2026-12-14", vertretung: { ich_vertrete: [{ funktion_id: "unterkunft", funktion: "Unterkunft", datum: "2026-12-14", titular: "Titular U" }], mich_vertreten: [] } };
 window.__zeigen = (szene) => {
-  const karte = { "concept:v2_ecran_mz_1217": "an", "zwilling:mein_fokus_1208": "an", ...(szene === "echt" ? { "concept:v2_echte_daten_1217": "an" } : {}) };
+  const karte = { "concept:v2_ecran_mz_1217": "an", "concept:v2_libellen_1218": "an", "zwilling:mein_fokus_1208": "an", ...(szene === "echt" ? { "concept:v2_echte_daten_1217": "an" } : {}) };
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
   const w = document.getElementById("wurzel");
   if (window.__root) window.__root.unmount();
@@ -99,6 +122,8 @@ describe("V2-MZ · Mein Zwilling pour le bureau dans Chromium (clé AN)", () => 
       expect(vorne, `${wo} : le bloc V2 en tête, l'écran d'aujourd'hui dessous`).toBe(true);
       const text = await page.locator('[data-anker="v2.mz"]').innerText();
       expect(text).toMatch(/4 eigene Aufgaben offen/);
+      const ordnung = await page.evaluate(() => { const l = document.querySelector('[data-anker="v2.libell"]'); const v = document.querySelector('[data-anker="v2.mz"]'); return !!(l && v && (l.compareDocumentPosition(v) & Node.DOCUMENT_POSITION_FOLLOWING)); });
+      expect(ordnung, `${wo} : la ligne §10.2 au-dessus du bloc`).toBe(true);
       expect(text).toContain("Fuhrpark");
       expect(text).toMatch(/Rückgabe heute um 24 Uhr an Unterkunft/);
       expect(text).toContain("16 Std. betroffen, weitere Bedingung offen");
@@ -125,17 +150,24 @@ describe("V2-MZ · Mein Zwilling pour le bureau dans Chromium (clé AN)", () => 
       expect(await page.locator('[data-anker="v2.mz.aufgaben"] > .v2mz-aufgabe').count()).toBe(3);
       await page.locator('[data-v2mz="weitere"] > summary').click();
       expect(await page.locator('[data-v2mz="weitere"] .v2mz-aufgabe').count()).toBe(5);
+      expect(await page.locator('[data-anker="v2.libell"]').innerText()).toMatch(/8 eigene Schritte heute offen[\s\S]*gemeinsame Liste nicht gelesen/);
+      await page.locator('[data-anker="v2.libell"] [data-geste="v2-libell-aktion"]').click();
       expect(await page.evaluate(breitOk)).toSatisfy(([a, b]) => a <= b);
       await knipsen(page, `mz-leitung-${wo}`);
       // ③ zéro réel, alertes partagées à part
       await page.evaluate(() => window.__zeigen("blick"));
       await page.locator('[data-v2mz="leer"]').waitFor();
       expect(await page.locator('[data-anker="v2.mz.blick"]').innerText()).toContain("Kosten und Erlös: nicht gemessen");
+      expect(await page.locator('[data-anker="v2.libell"]').innerText()).toContain("Heute keine eigenen Schritte oder Aufträge offen");
+      expect(await page.locator('[data-anker="v2.libell"] [data-geste="v2-libell-aktion"]').innerText()).toBe("Wo werde ich gebraucht?");
+      await page.locator('[data-anker="v2.libell"] [data-geste="v2-libell-aktion"]').click();
       await knipsen(page, `mz-statistiker-${wo}`);
       // ④ réel sans Wochenplan
       await page.evaluate(() => window.__zeigen("echt"));
       await page.locator('[data-v2mz="unvollstaendig"]').waitFor();
       expect(await page.locator('[data-v2mz="satz"]').innerText()).toBe("Noch nicht vollständig geprüft");
+      expect(await page.locator('[data-anker="v2.libell"]').innerText()).toContain("Eigene Aufgaben noch nicht vollständig geprüft");
+      await page.locator('[data-anker="v2.libell"] [data-geste="v2-libell-aktion"]').click();
       await page.locator('[data-geste="v2-mz-erneut"]').click();
       await knipsen(page, `mz-echt-leer-${wo}`);
       // ⑤ focus visible, aucune requête, aucune erreur

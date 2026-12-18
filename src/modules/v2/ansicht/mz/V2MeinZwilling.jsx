@@ -6,6 +6,9 @@
 //  Données : `datenWahl` — copie fictive (clé concept:v2_echte_daten_1217 AUS) ou réel (AN, module anschluss).
 //  Le bouton ouvre le cas d'origine sur place (verdict, raisons permises, sources) : rien n'est écrit ni envoyé.
 //  Monté par mz/host.jsx `mitV2Mz`, posé par tagesbericht/index.js (ligne existante complétée) ; MeinZwilling.jsx intouché.
+//  LOT 2 · §10.2 (clé concept:v2_libellen_1218, AUS : rien) : au-dessus, la ligne « une phrase, une valeur » de V2-TERRAIN
+//  (`mzLibell`) : eigene = les actions de ce bloc ; la liste commune comptée À PART, par la source que l'hôte passe
+//  (`gemeinsamQuelle` : la file unique, même règle que « Auch in deiner Liste ») ; lecture incomplète → « Eigene Aufgaben noch nicht vollständig geprüft » + « Erneut prüfen ».
 // ============================================================
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { tt } from "../../../../i18n.js";
@@ -16,6 +19,8 @@ import { echteVerdikte } from "../../anschluss/echt.js";
 import { tagVon } from "../../kern/index.js";
 import { meineProfile } from "../../../../lib/fixProfileSicht1216.js";
 import { mzModell, kopieVerdikte, KOPIE_JETZT } from "./modell.js";
+import { mzLibell } from "../libellen/modell.js";
+import { libellDazu } from "../libellen/LibellZeile.jsx";
 
 export const MZ_CSS = `
 .v2mz-kopf{display:flex;flex-direction:column;gap:.25rem}
@@ -87,8 +92,18 @@ function Abschnitt({ titel, anzahl = null, anker, children }) {
   );
 }
 
+/** La liste commune : `quelle` = { liste(), abonnieren, version } passée par l'hôte ; absente ou non lue → null (« nicht gelesen »). */
+export function gemeinsamZahl(quelle = null) {
+  try { const l = quelle && typeof quelle.liste === "function" ? quelle.liste() : null; return Array.isArray(l) ? l.length : null; } catch { return null; }
+}
+const OHNE = () => () => {};
+const NULL_VERSION = () => 0;
+const hinScrollen = (anker) => { try { const e = document.querySelector(`[data-anker="${anker}"]`); if (e && e.scrollIntoView) e.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* rien */ } };
+
 /** Le bloc V2 de « Mein digitaler Zwilling ». `daten` : la réponse de l'écran (ou une fonction qui la rend). Bancs : `profile`, `jetzt`. */
-export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt = null }) {
+export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt = null, gemeinsamQuelle = null }) {
+  const gq = gemeinsamQuelle || {};
+  useSyncExternalStore(gq.abonnieren || OHNE, gq.version || NULL_VERSION, gq.version || NULL_VERSION);
   const stand = useSyncExternalStore(appStandAbonnieren, appStand, appStand);
   const echtAn = v2EchteDatenAn();
   const [runde, setRunde] = useState(0);
@@ -107,7 +122,11 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
   }), [meine.join("|"), wahl, jetzt, d, heute]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const imVertreten = m.vertretungen.map((x) => x.funktion);
-  return (
+  const libell = mzLibell({ eigene: m.eigene, gemeinsam: gemeinsamZahl(gemeinsamQuelle), vollstaendig: !m.unvollstaendig });
+  const libellAktion = () => (libell.aktion === "Erneut prüfen" ? setRunde(runde + 1)
+    : libell.aktion === "Meine Aufgaben öffnen" ? hinScrollen("v2.mz.aufgaben")
+    : hinScrollen(m.imBlick.length ? "v2.mz.blick" : "zwilling.gemeinsame-liste"));
+  return libellDazu(
     <section className="v2e v2mz" aria-label={tt("Mein Zwilling · V2")} data-anker="v2.mz" data-echt={m.echt ? "ja" : "nein"}>
       <V2Stil /><style>{MZ_CSS}</style>
       <div className="v2e-karte v2e-neu" data-held="">
@@ -180,5 +199,5 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
         <p className="v2mz-fuss">{tt("Dieselben Verdikte und Kennungen wie in Lage und Wochenplan · nur lesen.")}</p>
       </div>
     </section>
-  );
+  , libell, { onAktion: libellAktion, ort: "mein-zwilling" });
 }

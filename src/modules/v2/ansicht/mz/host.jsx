@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { v2MzAn } from "./schalter.js";
 import { V2MeinZwilling } from "./V2MeinZwilling.jsx";
 
-function MitDaten({ ich = null, start = null, lesen = null }) {
+function MitDaten({ ich = null, start = null, lesen = null, gemeinsamQuelle = null }) {
   const [daten, setDaten] = useState(start);
   useEffect(() => {
     if (start || typeof lesen !== "function") return undefined;
@@ -17,15 +17,16 @@ function MitDaten({ ich = null, start = null, lesen = null }) {
     Promise.resolve().then(lesen).then((r) => { if (lebt) setDaten(r || { fehler: "nicht gelesen" }); }, () => { if (lebt) setDaten({ fehler: "nicht gelesen" }); });
     return () => { lebt = false; };
   }, [start, lesen]);
-  return <V2MeinZwilling ich={ich} daten={daten} />;
+  return <V2MeinZwilling ich={ich} daten={daten} gemeinsamQuelle={gemeinsamQuelle} />;
 }
 
-/** Enveloppe l'écran. `lesenStd` : la lecture de l'écran (sa porte serveur, filtrée par profil). */
-export function mitV2Mz(Schirm, lesenStd = null) {
+/** Enveloppe l'écran. `lesenStd` : la lecture de l'écran (sa porte serveur, filtrée par profil).
+ *  `gemeinsamQuelle` : { liste(), abonnieren, version } — la liste commune (file unique), pour la ligne §10.2 (LOT 2). */
+export function mitV2Mz(Schirm, lesenStd = null, gemeinsamQuelle = null) {
   function MeinZwillingV2(props) {
     if (!v2MzAn() || (props && props.eingebettet)) return <Schirm {...props} />;
     const p = props || {};
-    return <><MitDaten ich={p.ich || null} start={p.start || null} lesen={p.lesen || lesenStd} /><Schirm {...props} /></>;
+    return <><MitDaten ich={p.ich || null} start={p.start || null} lesen={p.lesen || lesenStd} gemeinsamQuelle={gemeinsamQuelle} /><Schirm {...props} /></>;
   }
   return MeinZwillingV2;
 }

@@ -8,6 +8,8 @@
 //  ⑤ clé AUS (absente, « aus », « AN », « true », vide) : le relais rend l'écran d'hier (même type, mêmes props) ; AN : le bloc en tête.
 //  ⑥ gardes : MeinZwilling.jsx à l'octet (relais tagesbericht/index.js, lignes existantes complétées) ; App.jsx, AssistentFrage.jsx intouchés ;
 //    textes (pas de <select>, pas de px hors 1px, « Std. » jamais « h ») ; aucune paie, aucun supabase ; fiche.
+//  ⑦ LOT 2 · §10.2 (clé concept:v2_libellen_1218) : la ligne « Wo werde ich gebraucht? » au-dessus ; liste commune à part ;
+//    lecture incomplète dite (« Eigene Aufgaben noch nicht vollständig geprüft ») ; clé AUS : aucune ligne.
 //  Données INVENTÉES (copie 17.2 : A, B, X ; _echtWelt.js), aucune personne réelle.
 // ============================================================
 import fs from "node:fs";
@@ -19,7 +21,9 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { V2_ECRAN_MZ, v2MzAn } from "../schalter.js";
 import { mzModell, kopieVerdikte, KOPIE_JETZT, REGELN, PROFIL_NAME, privatFrei, gruendeFuer, unsicherText, restText, zeitpunktText, profilVonFunktion, PRIO_MAX } from "../modell.js";
-import { V2MeinZwilling } from "../V2MeinZwilling.jsx";
+import { V2MeinZwilling, gemeinsamZahl } from "../V2MeinZwilling.jsx";
+import { V2_LIBELLEN } from "../../libellen/schalter.js";
+import { gemeinsamOffen } from "../../../../zwillingRegler/conceptReste/EinZustand.jsx";
 import { mitV2Mz } from "../host.jsx";
 import { referenzVerdikte, dossier172 } from "../../tranche172.js";
 import { V2_ECHTE_DATEN } from "../../../anschluss/schalter.js";
@@ -244,8 +248,9 @@ describe("⑥ gardes", () => {
     const i = "src/modules/tagesbericht/index.js";
     const neu = lies(i).split("\n"), vor = alt(i).split("\n");
     expect(neu.length).toBe(vor.length);
-    const zurueck = (z) => z.replace(' import { mitV2Mz } from "../v2/ansicht/mz/host.jsx"; import { tagesberichtRepository } from "./repository.js";', "")
-      .replace("mitV2Mz(MeinZwillingSchirm, () => tagesberichtRepository.meinZwillingLesen())", "MeinZwillingSchirm")
+    const zurueck = (z) => z.replace(' import { mitV2Mz } from "../v2/ansicht/mz/host.jsx"; import { tagesberichtRepository } from "./repository.js"; import { zustandAn, zustandStand, zustandAbonnieren, zustandVersion } from "../zwillingZustand/zustand.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js";', "")
+      .replace("{ mitGemeinsamerListe, gemeinsamOffen }", "{ mitGemeinsamerListe }")
+      .replace("mitV2Mz(MeinZwillingSchirm, () => tagesberichtRepository.meinZwillingLesen(), { liste: () => (conceptResteAn() && zustandAn() ? gemeinsamOffen(zustandStand()) : null), abonnieren: zustandAbonnieren, version: zustandVersion })", "MeinZwillingSchirm")
       .replace("   // V2-MZ : concept:v2_ecran_mz_1217 (AUS : l'écran d'hier ; MeinZwilling.jsx à l'octet)", "");
     neu.forEach((z, k) => expect(zurueck(z), `ligne ${k + 1}`).toBe(vor[k]));
   });
@@ -257,7 +262,7 @@ describe("⑥ gardes", () => {
     const dir = path.join(WURZEL, "src/modules/v2/ansicht/mz");
     for (const f of fs.readdirSync(dir).filter((x) => /\.jsx?$/.test(x))) {
       const s = fs.readFileSync(path.join(dir, f), "utf8");
-      expect(s, f).not.toMatch(/supabase|\/lohn|lohn\.js|woche\.js|AbwesenheitenView|vertretungQuelle|lohnPruefung/i);
+      expect(s, f).not.toMatch(/zwillingZustand|backendFlag|supabase|\/lohn|lohn\.js|woche\.js|AbwesenheitenView|vertretungQuelle|lohnPruefung/i);
       expect(s, f).not.toMatch(/<select/);
       expect(s.replace(/\b1px\b/g, ""), f).not.toMatch(/\d+px\b/);
       expect(s, f).not.toMatch(/\d\s?h\b(?!\w)/);
@@ -267,5 +272,47 @@ describe("⑥ gardes", () => {
     const fiche = lies("docs/schalter/concept-v2-ecran-mz-1217.md");
     expect(fiche).toContain("concept:v2_ecran_mz_1217");
     expect(fiche).toMatch(/Rückweg/);
+  });
+});
+
+describe("⑦ LOT 2 · §10.2 « Wo werde ich gebraucht? » (clé concept:v2_libellen_1218)", () => {
+  const MZ = { [V2_ECRAN_MZ]: "an" };
+  const STAND = { fakten: [{ id: "k1", quelle: "kompass", titel: "Erfunden 1", schwere: "info" }, { id: "k2", quelle: "assistent", titel: "Erfunden 2", schwere: "orange" },
+    { id: "k3", quelle: "ereignis", titel: "Erfunden 3", schwere: "rot" }, { id: "n1", quelle: "netz", titel: "Netz-Schritt" }] };
+  const QUELLE = { liste: () => gemeinsamOffen(STAND), abonnieren: () => () => {}, version: () => 1 };
+  it("clé AUS (absente, « aus », « AN », vide) : aucune ligne, le bloc d'hier", () => {
+    for (const w of [undefined, "aus", "AN", ""]) {
+      karte({ ...MZ, ...(w === undefined ? {} : { [V2_LIBELLEN]: w }) });
+      const html = r(h(V2MeinZwilling, { profile: ["einsatzleiter"], gemeinsamQuelle: QUELLE }));
+      expect(html).not.toContain('data-anker="v2.libell"');
+      expect(html).toContain('data-anker="v2.mz"');
+    }
+  });
+  it("AN : la ligne au-dessus du bloc ; eigene = les actions ; liste commune comptée à part (hors Netz), jamais additionnée", () => {
+    karte({ ...MZ, [V2_LIBELLEN]: "an" });
+    expect(gemeinsamZahl(QUELLE)).toBe(3);   // la file unique, hors étapes du Netz (même règle que « Auch in deiner Liste »)
+    const html = r(h(V2MeinZwilling, { profile: ["einsatzleiter"], gemeinsamQuelle: QUELLE }));
+    expect(html.indexOf('data-anker="v2.libell"')).toBeLessThan(html.indexOf('data-anker="v2.mz"'));
+    expect(html).toContain('data-ort="mein-zwilling"');
+    expect(html).toContain("2 eigene Schritte heute offen");
+    expect(html).toContain("3 Punkte in der gemeinsamen Liste");
+    expect(html).toContain("Meine Aufgaben öffnen");
+  });
+  it("zéro réel : « Heute keine eigenen Schritte oder Aufträge offen » et « Wo werde ich gebraucht? » ; liste non lue dite", () => {
+    karte({ ...MZ, [V2_LIBELLEN]: "an" });
+    const html = r(h(V2MeinZwilling, { profile: ["statistiker"] }));
+    expect(html).toContain("Heute keine eigenen Schritte oder Aufträge offen");
+    expect(html).toContain("Wo werde ich gebraucht?");
+    expect(html).toContain("gemeinsame Liste nicht gelesen");
+    expect(gemeinsamZahl()).toBe(null);
+    expect(gemeinsamZahl({ liste: () => null })).toBe(null);
+    expect(gemeinsamZahl({ liste: () => { throw new Error("x"); } })).toBe(null);
+  });
+  it("lecture incomplète (réel AN, aucun Wochenplan) : « Eigene Aufgaben noch nicht vollständig geprüft » + « Erneut prüfen », jamais « keine »", () => {
+    karte({ ...MZ, [V2_LIBELLEN]: "an", [V2_ECHTE_DATEN]: "an" });
+    const html = r(h(V2MeinZwilling, { profile: ["statistiker"] }));
+    expect(html).toContain("Eigene Aufgaben noch nicht vollständig geprüft");
+    expect(html).toContain('data-ton="ungemessen"');
+    expect(html).not.toContain("Heute keine eigenen Schritte");
   });
 });
