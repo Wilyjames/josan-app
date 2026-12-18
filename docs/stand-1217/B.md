@@ -1259,3 +1259,16 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
 - Banc v9b : 13 tests. Vernetzung : 281/281 en UTC et en Berlin.
 - Build : 139 assets, reel 0.
 - Aucune migration.
+
+## LOT 53 · AUTO-MAX Nachzug (18.12.2026, fenêtre B relancée)
+
+- **Branche** : `reprise/b53-auto-max-nachzug-1217`, partie de `reprise/b51-auto-max-1217` @ 17d1cc9495 ; merge du LOT 52 (3293bf48d9) puis de `origin/reprise/pose-1217-j` (de7348af1b, base de la pose k).
+- **202000 figée** : elle est posée en prod (clé `vernetzung:auto_max_1217` AN). Le script l'écrit désormais depuis le gel `src/lib/vernetzung/autoMax.202000.json` (copie à l'octet de autoMax.gen.json @ 17d1cc9495) : 202000 et 202100 restent identiques à l'octet (`--check` vert). Elle ne se régénère ni ne se rejoue plus.
+- **`--deckel`** après le LOT 52 : 6 Abläufe hors paie montent — D2.ln.erloes 3→4, D2.ln.pruefung 2→4, D2.projektierung.planErneuern, planLesen, pruefung, tafelAufgaben 2→4. Aucun Ablauf ne descend, aucun ne passe en paie (le script s'arrête si c'était le cas).
+- **Migration delta** `20261217202200_auto_max_nachzug.sql` + `supabase/rollback/20261217202200_auto_max_nachzug_inverse.sql` (générées, `--check`) :
+  - clé AUS ou 202000 absente : AUCUNE donnée écrite ;
+  - clé AN : sauvegarde au premier passage (`zwilling_auto_max_nachzug_vorher`, classe system) des lignes deckel et stufe des 6 Abläufe ; `zwilling_ablauf_deckel` = nouveau plafond (le trigger de 202000 rabat désormais à celui-ci) ; ligne « eigen » = plafond ;
+  - paie : aucune ligne (drapeau paie du code ET de zwilling_ablauf_kette) ;
+  - retour : inverse 202200, puis 202100, puis 202000 ; 202000 ne se rejoue pas après 202200.
+- **Constat réparé (pose k)** : avec la garde C24b de pose-j, `wache1` levait sur 202000/202100 (forme tabellen_klassen sans « where to_regclass », déjà posée). Le lecteur `_katalogAuswahlWerte.mjs` accepte cette forme (clause facultative), témoin étendu (4/4) ; wache1 9/9.
+- vertretung-pglite : 202000, 202100, 202200 ajoutées à NACH (après 201900).
