@@ -46,3 +46,12 @@
 **Bancs** (UTC et Europe/Berlin) :
 - `src/lib/vernetzung/__tests__/pont.test.js` ;
 - `src/__tests__/b56-pont/pont-pglite.test.js` (un Ablauf fini à la main → la suite au niveau réglé, dans le monde de la pose k).
+
+## LOT 57 (18.12.2026) : tables par domaine, fins de retour
+
+- **Fins de retour** : une « fin » du catalogue qui défait un pas d'avant ne lance jamais de suite. `PONT_RETOUR` est généré : 57 Abläufe, liste dans `docs/plan-1217/B57-pont-res.md`.
+  - Le registre généré passe de 92 à **67** Abläufe.
+- **Tables par domaine** : `src/lib/vernetzung/pontDomaenen/<domaine>.js`, relues à la main. Une ligne par Ablauf donne la méthode du dépôt exporté, la condition si la méthode sert plusieurs pas, la référence, ou le RPC. `geheim` : l'objet n'est pas porté.
+- Quand la fin est une fonction exportée : appel explicite `pontEnde(ablauf, ref, objekt)` dans le module, en bout de ligne existante.
+- **res** : 28 fins à la main (26 en table, 2 appels explicites dans `unterkunft/repository.js` et `unterkunft/planBedarf.js`) ; 17 fins automatiques, non suivies.
+- Bancs : `src/lib/vernetzung/__tests__/pont-res.test.js`, `src/__tests__/b57-pont-res/pont-res-pglite.test.js`.
