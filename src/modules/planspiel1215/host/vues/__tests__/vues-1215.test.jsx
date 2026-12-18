@@ -183,10 +183,12 @@ describe("③ rendu, clé AN", () => {
 
 // 15.12 (H1, intégration) : la porte importée par Leitstand.jsx / ReglerSeite.jsx ne tire que React ; le reste arrive par import().
 describe("O6 · la porte des vues est légère", () => {
-  it("PlanspielVues.jsx n'importe statiquement que react", async () => {
+  // ROUGES 1218 : audit2 F2 (aucun React.lazy nu) → la porte passe par faul() ; FaulerBildschirm.jsx est déjà dans le morceau
+  // d'entrée (App.jsx), il n'alourdit rien — la seule importation statique admise en plus de rien.
+  it("PlanspielVues.jsx n'importe statiquement que faul() (FaulerBildschirm.jsx, déjà dans l'entrée)", async () => {
     const fs = await import("node:fs");
     const src = fs.readFileSync(new URL("../PlanspielVues.jsx", import.meta.url), "utf8");
-    expect([...src.matchAll(/^import .* from "([^"]+)";/gm)].map((m) => m[1])).toEqual(["react"]);
+    expect([...src.matchAll(/^import .* from "([^"]+)";/gm)].map((m) => m[1])).toEqual(["../../../../components/FaulerBildschirm.jsx"]);
     expect(src).toContain('import("../spaet.js")');
   });
 });

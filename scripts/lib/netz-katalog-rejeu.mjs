@@ -56,6 +56,10 @@ export const INVENTAR = Object.freeze({
   // M3-P3 (07.12) lot 3 : « Profil-Verteilung (v2) » — fonctions de l'app sous clé AUS (netz:profil_verteilung_1207) qui écrivent
   // par la porte tagesbericht_ablauf_schreiben sur le geste de la Leitung ; la migration elle-même n'écrit aucune donnée
   "20261207120700_netz_profil_verteilung.sql": "app",
+  // FIX-CHIFFRES (16.12, revue ROUGES 18.12) : trigger de l'app sous clé AUS (hotfix:frist_eine_1216) — une Frist réglée au
+  // Regler (zwilling_frist, firma) est recopiée dans l'étape du modèle (frist_werktage seul, version + 1) ; la migration
+  // elle-même n'écrit aucune donnée
+  "20261216110200_frist_eine_quelle.sql": "app",
 });
 
 /** Ce qui, dans une migration (commentaires retirés), écrit un Ablauf, une étape ou une fonction. */
