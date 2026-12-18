@@ -15,6 +15,23 @@ Tu es la **COORDINATION 2** du dépôt Wilyjames/josan-app (React + Supabase).
 - Une COORDINATION 1 travaille déjà dans le premier compte, avec 13 fenêtres. **Tu ne peux pas lui écrire** : les deux comptes ne se voient pas. Vous communiquez UNIQUEMENT par git (§6).
 - **C'est la COORDINATION 1 qui met en prod.** Toi, tu ne poses JAMAIS rien en prod ni en staging : pas de migration, pas de pose-cloud, pas de clé read_from. Tu livres des branches vertes, et la COORDINATION 1 les fusionne dans ses poses.
 
+## 0bis. ORDRE DU CHEF : NE RIEN REFAIRE, NE RIEN RETESTER — SEULEMENT AVANCER
+
+« Il ne doit pas faire un travail qui a déjà été fait. Il doit avancer. Il ne doit pas faire, tester ou prüfen quelque chose qui a déjà été fait ou geprüft. »
+
+Règles qui en découlent (pour toi ET pour chaque fenêtre) :
+1. **Avant toute ligne de code**, chaque fenêtre fait l'ÉTAT DES LIEUX de ses sections, sans rien relancer :
+   - `git grep -n "concept N.M"` et `git grep -n "N\.M"` dans `src/modules/v2/**` et dans les tests ;
+   - la ligne de la section dans `docs/v2-1216/REGISTRE-LIVRAISON.md` ;
+   - les rapports `docs/v2-1216/rapports/` ;
+   - `git log --oneline origin/reprise/pose-1217-l -- src/modules/v2/<module>`.
+   Elle écrit ce qui EXISTE déjà (fichier:ligne, banc existant) et ce qui MANQUE vraiment. Elle ne travaille QUE sur ce qui manque.
+2. Une section qui a déjà un banc qui la prouve (même sans la citer) : on ne réécrit pas le banc, on ne le relance pas. Ajoute seulement, dans ce banc, la mention « concept N.M » par un commentaire de 1 ligne, si le registre a besoin de la citation. Rien de plus.
+3. Une section déjà **getestet** ou **aktiviert** dans le registre : on n'y touche PAS.
+4. Tests : chaque fenêtre lance UNIQUEMENT les bancs qu'elle a créés ou dont elle a modifié la cible. Interdit de relancer une série large ou les bancs des autres. Le compte 1 fait la série complète au moment de la pose.
+5. La COORDINATION 2 ne relance PAS les tests d'une fenêtre. Pour vérifier un PRÊT : relire le diff (zones interdites, paie, épingles, clé AUS), contrôler que les bancs annoncés existent, puis faire un build factice. C'est tout.
+6. Chaque PRÊT commence par une ligne « Déjà là (non refait) : … » puis « Ajouté : … ». Si tout existe déjà, le PRÊT le dit, et la fenêtre passe à la section suivante. Inventer du travail pour remplir un lot est interdit.
+
 ## 1. Lis d'abord (dans cet ordre)
 
 1. `docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md` : le concept, 20 chapitres, environ 1 800 lignes. C'est la référence de tout.
@@ -105,7 +122,7 @@ Pour CHAQUE lot, la cible est la même :
 - (b) un banc par section, dont le titre contient « concept N.M », qui prouve ce que la section exige (cas chiffrés du concept quand il en donne) ;
 - (c) combler le code manquant dans le moteur, derrière une clé AUS ;
 - (d) si la section demande un écran ou un geste, un composant dans `src/modules/v2/ansicht/<lot>/`, monté par un fichier voisin d'un hôte V2 existant, derrière la clé AUS ;
-- (e) tests UTC + Berlin, build factice, PRÊT.
+- (e) tests UTC + Berlin de SES bancs seulement (§0bis.4), build factice, PRÊT.
 
 « Fait » = la section passe à **getestet** une fois la pose faite par le compte 1.
 
@@ -145,12 +162,11 @@ Si une section exige un fichier d'une zone interdite : fais tout le reste, et é
 ## 7. Ton rythme de coordination
 
 - Toutes les 15 minutes : chaque fenêtre a-t-elle envoyé un SYNC ? Sinon, relance-la tout de suite (priorité « now »).
-- Vérifie chaque PRÊT toi-même avant de l'écrire dans PRETS.md :
+- Vérifie chaque PRÊT toi-même avant de l'écrire dans PRETS.md, SANS relancer ses tests (§0bis.5) :
   - fetch ;
-  - relance 2 ou 3 de ses bancs en UTC et Berlin ;
-  - build factice ;
-  - aucune zone interdite touchée (`git diff --name-only origin/reprise/pose-1217-l...<branche>`) ;
-  - aucun fichier de paie.
+  - relis le diff : aucune zone interdite touchée (`git diff --name-only origin/reprise/pose-1217-l...<branche>`), aucun fichier de paie, aucune épingle, clé AUS ;
+  - les bancs annoncés existent ;
+  - build factice.
 - Doublon entre deux fenêtres : arrête-en une tout de suite.
 - Rends compte au Chef en français simple : ce qui avance, section par section, sans jargon.
 
