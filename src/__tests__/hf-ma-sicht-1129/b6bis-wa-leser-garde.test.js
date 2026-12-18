@@ -57,6 +57,7 @@ export const LESER = {
   "src/lib/ladeplan.js": [1, "nennt", "défaut {}"],
   "src/lib/storage.js": [1, "nennt", "commentaire (valeurs aux lignes simples) ; lignes par clé : l'objet est une ligne"],
   "src/lib/umzug/d6Ziele.js": [1, "nennt", "registre D6"],
+  "src/lib/vernetzung/pontDomaenen/plan.js": [1, "nennt", "LOT 59 (18.12, pont) : libellé de la table PLAN_NICHT (« App.jsx (state:wa) ») ; ne lit pas la valeur"],
   "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx": [4, "nom", "useUnbestaetigt (rueck.js) ; frei(n) = schichtFreigegeben sans maId (session Dispo)"],
   "src/modules/bestaetigung/hooks.js": [3, "nom", "useUnbestaetigt → rueck.js"],
   "src/modules/bestaetigung/logic.js": [3, "objet", "l.614-617 wocheAnMaIdGesendet (L1 30.11) : lit « <tag>#<maId> » et son objet { am, s } — typeof object, Array.isArray(s), s non vide, am string (même lecture que waMaIdWoche) ; l.612 commentaire — M9, fusion b6bis-l1-garde"],
