@@ -1,6 +1,6 @@
 # État de la fenêtre B (SESSION B, colonne B) — mis à jour toutes les 10 min
 
-**Mise à jour** : 18.12.2026, 16:40 UTC (LOT 57)
+**Mise à jour** : 18.12.2026, 18:10 UTC (LOT 58)
 **Branches** :
 - `reprise/ablaeufe-katalog-1217` : B1 à LOT 52 (3293bf48d9) ;
 - `reprise/b51-auto-max-1217` : LOT 51 et 51b, partie de pose-1217-i (202000 et 202100 POSÉES en prod, clé auto_max AN) ;
@@ -10,6 +10,7 @@
 - `reprise/b55-bout-en-bout-1218` : depuis pose-1217-k @ c765798394, LOT 55 ;
 - `reprise/b56-pont-1218` : depuis pose-1217-k @ 0879ecaa5a + merge du LOT 55 (46694d7ed4), LOT 56 ;
 - `reprise/b57-pont-res-1218` : depuis b56 (607b77687f), LOT 57 ;
+- `reprise/b58-pont-plan-1218` : depuis b57 (71a7763f27), LOT 58 ;
 - `reprise/plan-1217` : seulement ce fichier.
 **Mise en prod** : je n'ai aucun accès. Ce que je sais vient de la coordination : verw était déjà AN en prod ; les lots 45 et 46 sont dans pose-1217-h ; pose-1217-i contient les lots jusqu'au 49. Le reste dépend de ses poses.
 
@@ -72,14 +73,15 @@
 | 55 | 487a32765e | b55-bout-en-bout | preuve de bout en bout, 11 domaines ; objet porté par V7 ; pupitre ouvert à la paie (plafond 3) | 20261217202400 | vernetzung:wirkung_lohn_1217 |
 | 56 | 6ae446eddb | b56-pont | le pont : un Ablauf fini à la main lance ses suites (92 Abläufe, Verlauf/RPC/dépôts) | — | vernetzung:pont_1218 |
 | 57 | 448d5f3d32 | b57-pont-res | le pont, domaine res : 28 fins à la main (table + 2 appels explicites), 17 automatiques ; 57 fins de retour sans suite | — | vernetzung:pont_1218 |
+| 58 | (en cours) | b58-pont-plan | le pont, domaine plan : commandes (lib/befehle.js), 16 fins à la main ; 20 non suivies (App.jsx 9, automatiques 9, doublon, orpheline) | — | vernetzung:pont_1218 |
 Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md` (LOT 53 : sur b53). Toutes les clés sont AUS par défaut. Toutes les migrations sont ÉCRITES ; c'est la coordination qui les applique.
 
 ## PRÉSENT
-- LOT 56 : reçu (607b77687f), entre dans la pose k. Décision de la coordination : un lot par domaine pour les Abläufe non reconnus ; les fins de retour ne lancent rien.
-- **LOT 57 « pont res » PRÊT** sur `reprise/b57-pont-res-1218` (depuis b56 607b77687f).
-  - res = domaine le plus grand (45 sur 200) ; 28 fins à la main reconnues (pontDomaenen/res.js 26 + 2 pontEnde explicites), 17 automatiques listées ; PONT_RETOUR (57) : jamais de suite ; registre LOT 56 → 67.
-  - Bancs UTC ET Berlin : 319 fichiers, 3223 tests verts chacun. Build 140, 0 hôte. Paie 896 identiques. Aucune migration.
-  - Étape exacte : « B LOT 57 PRÊT » envoyé ; domaine suivant : plan (36), LOT 58.
+- LOT 57 « pont res » PRÊT (71a7763f27), envoyé.
+- **LOT 58 « pont plan »** sur `reprise/b58-pont-plan-1218` (WIP poussé).
+  - Nouveau point de passage : lib/befehle.js signale chaque commande écrite. Table pontDomaenen/plan.js (15) + pontEnde dans planSenden.js (1) ; 20 non suivies avec raison.
+  - Bancs : pont-plan 6/6 (UTC, Berlin), b58 pont-plan-pglite 6/6 (UTC).
+  - Étape exacte : série UTC + Berlin en cours (142 bancs des commandes + vernetzung + gardes) ; puis build, cmp paie, « B LOT 58 PRÊT » ; puis domaine suivant : netz (30).
 
 ## FUTUR (dans l'ordre)
 1. Lot suivant demandé à la coordination.
