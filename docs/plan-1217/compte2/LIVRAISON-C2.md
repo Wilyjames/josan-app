@@ -78,7 +78,7 @@ Légende : **PRETS** = dernière sha inscrite dans PRETS.md ; **origin** = `git 
 | reprise/c2-rechte-1219 | `34045e5f0e` | — | oui | — | PRETS l.58 |
 | reprise/c2-ma-optionen-1219 | `30e53ca546` | — | oui | maquette | PRETS l.59, l.70 |
 | reprise/c2-stammqualitaet-1219 | `8a11ec2b68` | — | oui | maquette | PRETS l.60, l.70 |
-| reprise/c2-chat-ereignis-1219 | `cc0e8ad3db` | — | **oui (rouge keine-paie, voir (b))** | — | PRETS l.65, l.101 |
+| reprise/c2-chat-ereignis-1219 | `cc0e8ad3db` | — | **oui (rouge keine-paie, voir (b))** | **à NE PAS fusionner seule : prendre c2-relecture-1219 @ `9e4af07e67`** (contient chat-ereignis + correctif) | PRETS l.65, l.101, l.113 |
 | reprise/c2-solveur-schnell-1219 | `059a6eb9b8` | c2-perf `b233e7a9f3` | **non** | — | PRETS l.67 |
 | reprise/c2-audit-06-1219 | `206b3d17ef` | c2-maquette `1f6d900660` | oui | — (remplace `be9e018d42`) | PRETS l.69, l.73 |
 | reprise/c2-audit-11-1219 | `86a73951d3` | — | oui | — | PRETS l.75 |
@@ -164,7 +164,7 @@ Contrôle sans écriture : `git merge-tree --write-tree` contre la pose `975579d
 
 ### (b5) Retenues / exclues
 
-14. `c2-chat-ereignis-1219` @ `cc0e8ad3db` : RETENUE (keine-paie rouge) ; décision migration au Chef (voir (f)). Source : PRETS l.65, l.101 ; REPONSES 22:15.
+14. `c2-chat-ereignis-1219` @ `cc0e8ad3db` : **à NE PAS fusionner seule, prendre c2-relecture-1219 @ `9e4af07e67`** (keine-paie 222/222) ; décision migration au Chef (voir (f)). Source : PRETS l.65, l.101, l.113 ; REPONSES 22:15.
 15. `c2-einstellen-a/b-1219` : exclues de l'intégration, reprises par ton lot EINSTELLUNG. Source : PRETS l.35, l.36, l.72 ; REPONSES 21:25.
 
 ---
