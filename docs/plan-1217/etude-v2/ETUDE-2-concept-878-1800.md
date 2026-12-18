@@ -639,7 +639,7 @@ Méthode : pour chaque lien des l.1694-1800, `git show <commit>:<chemin>` (exist
 | E2-554b | 1533 | « Les liens ouvrent le dépôt privé Wilyjames/josan-app avec les droits du lecteur » | EN PROD (vrai) | Liens `https://github.com/Wilyjames/josan-app/blob/<sha>/…` (l.1694-1800). | — |
 | E2-554c | 1533 | « Chaque lien pointe vers une révision figée afin que l'analyse reste relisible après les fusions ultérieures » | EN PROD (vrai) | Tous les liens portent un sha complet (e81c9f001b…, cbc2c5caef…, ce5534b662…). | — |
 | E2-554d | 1533 | « Les chemins abrégés servent de repères. Les liens contiennent les chemins complets » | EN PROD (vrai) | Ex. l.1555 `zwillingZustand/echtzeit.js` ↔ l.1697 `src/modules/zwillingZustand/echtzeit.js#L1-L14`. | — |
-| E2-554e | 1535 | « 20.1 Photographie de travail » (titre) | — | — | — |
+| E2-554e | 1535-1538 | « 20.1 Photographie de travail » (titre et en-tête du tableau) | — | — | — |
 | E2-554f | 1539 | « Copie locale de base du 2 novembre » → 96c9acc95a | EN PROD (vérifié) | `git log -1 96c9acc95a` : 2026-11-02 08:26 « RESTAURATION PROD : main reprend le track de production ». | — |
 | E2-554g | 1539 | « Plusieurs évolutions du jumeau n'y figurent pas encore » | NON VÉRIFIABLE (sans intérêt pratique) | Énoncé historique. | — |
 | E2-554h | 1540 | « Révision du 27 novembre » → b06fb79635 « Référence du banc historique » | EN PROD (vérifié) | `git log -1` : 2026-11-27 09:10 « Merge branch 'm3/tb-hotfix-vorrat' into m3/tb-train12 ». | — |
@@ -773,3 +773,136 @@ Méthode : pour chaque lien des l.1694-1800, `git show <commit>:<chemin>` (exist
 | E2-672 | 1690-1692 | Pied de page : « JOSAN Cockpit · Concept V2 du jumeau numérique · Révision 2.1 du 15 décembre 2026 » | EN PROD (vrai) | Le fichier est identique dans j et k (md5 identique). | — |
 | E2-673 | 1694-1800 | Bloc des 107 définitions de liens [S01]…[N31] | EN PROD (vérifié) | Lignes E2-554…660 ci-dessus. | — |
 
+
+---
+
+## 21. Contrôle de couverture (lignes 878 → 1800)
+
+Plages, sans trou : **878–921** (§12) · **922–989** (§13) · **990–1108** (§14) · **1109–1181** (§15) · **1182–1290** (§16) · **1291–1349** (§17) · **1350–1471** (§18) · **1472–1528** (§19) · **1529–1800** (§20 et définitions de liens).
+
+Contrôle automatique fait sur ce fichier : chaque ligne non vide du concept entre 878 et 1800 est citée par au moins une ligne E2-… (colonne « l. »). Lignes sans exigence, exclues du contrôle : lignes vides, ancres `<a id="chap-13|14|15|16|17|18|19|20|autonomie|alignement|pilote|nouveaux-tests">`, liens « [↑ Sommaire] » (l.920, 988, 1107, 1180, 1289, 1348, 1470, 1527), clôtures de blocs ``` (l.1012, 1027, 1190, 1210), séparateur `---` (l.1690) et lignes de séparation `|---|` des tableaux. Résultat du contrôle : **0 ligne non couverte**.
+
+## 22. Totaux
+
+690 lignes de tableau (E2-001 → E2-673, avec E2-554a…q) :
+
+| Statut | Nombre | Dont |
+|---|---:|---|
+| EN PROD | 188 | 106 = références du §20 dont le fichier est présent en prod ; **64 exigences fonctionnelles en prod** dans §12–§19 (surtout V1 : Autopilot 1214, Vernetzung 1217, Lexoffice, Q6 daté, file `zwilling_fakten`, rejeu) + 18 constats du §20 |
+| FAIT HORS PROD (k, clés AUS) | 17 | tranche 17.2, signaux V2, Assistent V2, interrupteurs |
+| PARTIEL (moteur seul : code pur dans j, importé par aucun écran) | 187 | |
+| PARTIEL (banc moteur vert, données inventées) | 49 | recette R01–R60 |
+| PARTIEL (autre : une partie existe, le manque est dit) | 126 | |
+| PAS FAIT | 45 | |
+| CONTREDIT | 4 | E2-073 (V1 ferme un fait non redit), E2-170 (Projekte niveau 2 vs AUTO-MAX), E2-289 (exécuteur V2 parallèle vs exécuteur unique), E2-554n (lien du diagnostic cassé) ; + 1 nuance E2-514 |
+| NON VÉRIFIABLE | 8 | paie (fenêtre B), pg_cron en prod, clé `n3:q2_reste_1213` hors photo, chiffres 661/104 actuels, clés par compte, observation d'écran |
+| Titres / notes / renvois | 66 | |
+
+Par chapitre (exigences hors titres) : §12 = 45 · §13 = 60 · §14 = 90 · §15 = 56 · §16 = 65 · §17 = 57 · §18 = 87 · §19 = 40 · §20 = 133.
+
+## 23. Les 10 manques les plus graves
+
+1. **Rien de la V2 n'est visible en prod.** Dans j, aucun fichier hors `src/modules/v2` n'importe la V2 (§0) : les 13 clés `concept:v2_*_1216` AN n'allument rien. Les écrans existent dans k seulement, sous des clés AUS.
+2. **Le garde « clé AUS = app identique » est rouge** : `src/modules/v2/zeit/__tests__/zeit.test.js:291` sur k ET sur `reprise/rouges-1218` (E2-327). La pose k part avec un rouge tant qu'il n'est pas réécrit.
+3. **Le dossier de décision n'est stocké nulle part et son exécuteur V2 double celui de la prod** (E2-120, E2-289, E2-375) : pas de second responsable qui retrouve un dossier, R20 seulement en mémoire, risque de deux propriétaires d'exécution si on le branche tel quel.
+4. **Aucun écran, signal ni réponse de l'Assistent V2 ne filtre par droits** (`verdiktFuer`/`fuerKanal` jamais appelés, E2-315/317) : à corriger AVANT d'allumer `concept:v2_echte_daten_1217`, `concept:v2_signale_1218`, `concept:v2_assistent_1218`.
+5. **La recette des 60 cas n'est prouvée qu'en mémoire** (RECETTE.md l.7-8, révision `f05fd75837`) : rien en staging (R16, R18, R33, R35, R59), rien sur les écrans (R34 sur la maquette), RECETTE.md pas regénéré sur la pose k.
+6. **Surveillance sans navigateur non garantie** : la Vernetzung exécute les ordres « à l'ouverture de Mein Zwilling » (`wj src/lib/vernetzung/ausfuehren.js:7-8`) ; présence du job pg_cron non vérifiée ; aucune annonce « période non surveillée » (E2-083, E2-212, R35).
+7. **En V1, un fait disparaît quand plus personne ne le redit et se ferme** (fiche `zwilling-ein-zustand-1213.md` l.11-12), contraire à 13.3 et R23 (E2-073).
+8. **Autonomie : le concept et le moteur V2 sont en retard sur la prod** : Projekte n'est plus « au niveau 2 » depuis AUTO-MAX 202100 (E2-170) ; 661/104/765 sont périmés (E2-154) ; `autopilot:ln_1214` est AUS en prod alors que 41 entrées LN sont comptées au niveau 4 (E2-188).
+9. **Ni comparaison V1/V2, ni pilote, ni période de référence** (E2-325, E2-398…413, E2-494) ; 6 indicateurs sur 10 du §18.6 ne sont que des formules (E2-497…501, 506).
+10. **Signaux 12.3 incomplets** : les 4 états (lu / pris / exécuté / vérifié) ne sont jamais stockés, réponses et rappels jamais lus, pas de lien vers le dossier, pas de dédoublonnage avec les signaux V1 (E2-041…046, E2-084).
+
+Suivent de près : `maxAlter = null` partout → l'état « périmé » ne se déclenche jamais (E2-519) ; aucun calcul en arrière-plan ni mesure de performance (E2-307, 312, 313) ; essai de concurrence jamais fait sur une vraie réservation (E2-349) ; lien du diagnostic cassé (E2-554n).
+
+## 24. LISTE ULTRA DÉTAILLÉE DE CE QUI RESTE (lignes 878–1800), en lots, dans l'ordre conseillé
+
+Règles communes à chaque lot : code dans un fichier voisin (App.jsx, AssistentFrage.jsx et fichiers épinglés : aucune ligne ajoutée) ; **une clé neuve livrée AUS = app identique à l'octet** (banc ③ « AUS = rien rendu ») ; paie jamais lue ; bancs UTC + Berlin ; captures 390/1280 clair/sombre pour tout écran ; rapport « LOT PRÊT <branche> <sha> ». **Estimations = estimation grossière** (heures de fenêtre Opus), fondée sur le nombre de fichiers à toucher et de bancs à écrire, comparée aux lots V2-RACCORD déjà livrés ; non mesurée.
+
+### LOT R0 — Débloquer la pose k (avant tout) · ~3 h
+- **Objectif** : zéro rouge, documents justes.
+- (1) Réécrire le garde `src/modules/v2/zeit/__tests__/zeit.test.js:291` : suivre les imports relatifs réels, ignorer `__tests__`, liste FERMÉE des hôtes autorisés (`zwillingRegler/leitstand/Leitstand.jsx`, `zwillingRegler/etape7/ReglerSeite.jsx`, `zwillingRegler/f5bAppHosts.js`, `signale1216/anbindung.js`, `lib/assistent/wissen/stellen.js`), chacun avec son banc « clé AUS = rien ». Étendre `recette/__tests__/recette.test.js:138` (R33) aux dossiers `v2/ansicht` et `v2/anschluss`. (Fenêtre ROUGES ou V2 : non fait sur `rouges-1218`.)
+- (2) `autonomie/zulaessigkeit.js:29,63` : Projekte n'a plus de départ fixe à 2 (AUTO-MAX 202100, décision du 17.12) ; `autonomie/katalog.js:10-14` : témoin 765/661/104 marqué « Stand 14.12 », l'écran lit le vrai catalogue. Test R56 mis à jour.
+- (3) `zeit/glossar.js:23` : Selbstständigkeit → `autonomie/zulaessigkeit.js#effektiveStufe`.
+- (4) Copier `travail/DOK/REPRISE-1215/revue/JOSAN-Limites-jumeau-2026-12-15.md` (commit 5faf4ff784) à `docs/v2-1216/concept/` (lien l.1546).
+- (5) Regénérer `docs/v2-1216/RECETTE.md` sur la pose k exacte (`recette-lauf.sh` puis `recette-bericht.mjs`).
+- Clé : aucune. Migration : aucune. Dépendances : aucune.
+
+### LOT R1 — Pose k et allumage progressif (coordination) · selon procédure §3 de REPRISE
+- Migrations : `20261218150000_v2_selbst_faelle` puis `20261218160000_v2_selbst_faelle_2` (staging → smoke → prod).
+- Ordre d'allumage conseillé, après porte visuelle de la Chefin : `concept:v2_ecran_lage_1217` + `…_wochenplan_` + `…_dossier_` (tranche 17.2, données fictives) → `concept:v2_ecran_vergleich_1217`, `…_krise_` → `concept:v2_ecran_selbst_1217` + `concept:v2_selbst_faelle_1217` → **seulement après le LOT R2** : `concept:v2_echte_daten_1217` → après R4 : `concept:v2_signale_1218` → après R2 et R9 : `concept:v2_assistent_1218`.
+- Pendant un pilote en lecture : `concept:v2_signale_1218` reste AUS (E2-408).
+
+### LOT R2 — Droits partout (§16.5, R30–R32) · ~5 h
+- Passer chaque verdict montré par `propagation/sichtbarkeit.js fuerKanal` : `anschluss/echt.js` (écrans), `anschluss/signale.js meineV2Signale`, `anschluss/assistent.js v2Antworten` ; brancher `zugriff` (suppléance expirée) au chargement d'un dossier par lien.
+- Tests : un banc par profil (chefin, einsatzleiter, teamleiter, fuhrpark, unterkunft, material, mitarbeiter) : site invisible → « Auf diesem Zeitfenster nicht verfügbar », motif jamais montré, aucun montant < 3 éléments ; R30 avec un lien enregistré.
+- Clé : sous `concept:v2_echte_daten_1217` (déjà AUS). Migration : aucune.
+
+### LOT R3 — Sources et temps à l'écran (§13) · ~7 h
+- `anschluss/echt.js` / `anschluss/QuellenBand.jsx` : remplacer « gelesen / nicht gelesen » par `zeit/zeitachse.js quelleBewerten` (6 états), heure de lecture par source, dernière valeur datée gardée dans `anschluss/appStand.js`, `gesamtFrisch` sur `pflichtQuellen` ; date de référence permanente sur toute vue ≠ maintenant ; service responsable et dernière tentative.
+- Lire S−1 (dimanche) et S+1 (lundi) dans `anschluss/lesen.js` (repos aux frontières, E2-057).
+- `V2Vergleich.jsx` : `naechsteWoche` + bouton « neu lesen » ; `antwortGilt` dans le lecteur.
+- Prévisions : `fehlerMasse` par horizon (E2-092) ; une date de maturité par cible Ist (E2-101) ; écart « Durchführung − LN » (E2-103).
+- Pré-requis humain : `maxAlter` par source (15 sources de `anschluss/quellen.js`) fixé par chaque propriétaire (19.1, E2-519).
+- Clé : `concept:v2_echte_daten_1217`. Tests : unitaire + Chromium 390/1280.
+
+### LOT R4 — Signaux complets (§12.3) · ~9 h, 1 migration
+- Stocker les 4 marques par signal (lu, pris en charge, exécuté, résultat vérifié) : table neuve ou colonne d'une table SIGNALE existante (migration + inverse) ; gestes dans « Meine Signale ».
+- Lire réponses et rappels réels (push_kette) → `antworten`, `erinnerungen` ; appeler `buendeln` ; fournir `aenderung` depuis les versions (`anschluss/fingerabdruck.js`) ; lien profond vers le dossier (`V2Dossier.jsx`) ; dédoublonnage avec la ligne V1 « Schicht ohne Besetzung » (même Schicht = une ligne).
+- Étendre `v2Signale` aux verdicts véhicule / lit / matériel réels (`fahrer_fehlt`, `unterkunft_weg`, `material_fehlt`).
+- Clé : `concept:v2_signale_1218`. Tests : PGlite (marques), unitaire (dédoublonnage), anbindung inchangée clé AUS.
+
+### LOT R5 — Ressources sur données réelles (tranche 17.2-b, §16.7) · ~7 h
+- `anschluss/echt.js` : calculer `ressourcen/{fahrzeug,betten,material}.js` sur les lecteurs déjà écrits (`fahrzeugeLesen`, `materialLesen`, `bettenLesen`) ; retirer « nur Personal geprüft » seulement quand les trois sources sont lues.
+- Montrer à côté la réponse V1 existante (Machbarkeit) pour la même question (E2-387) ; même id dans le Vergleich (E2-390).
+- Clé : `concept:v2_echte_daten_1217`. Tests + captures.
+
+### LOT R6 — Dossier de décision réel, un seul exécuteur (§14, §16.2, L6–L7) · ~14 h + décision Chefin
+- **Décision à prendre** (proposition : réutiliser la Vernetzung) : chaque opération d'un dossier V2 devient un ordre `zwilling_auftrag_anlegen` avec `p_schluessel = operationsSchluessel` ; l'exécuteur V2 `ausfuehrung/ausfuehren.js` est réduit à un planificateur (aucun second exécuteur) ; `tore.js` lit le niveau par le lecteur unique (`lib/vernetzung/stufe.js`) au lieu de sa copie.
+- Stockage du dossier (mandat, état de départ, variantes, choix, opérations, vérification, suite) : table `v2_entscheidung` (migration + inverse + RLS par profil) ou JSON dans l'ordre Vernetzung — à trancher.
+- Porte `nachsehen(schluessel)` par module (existe-t-il déjà une opération ?), lecteur `relesen` réel pour `vorAnwendung` (droits, versions, `belegt`).
+- Écrans : dossier à 7 parties, bouton « annuler » qui dit ce qu'il restaure (`wasRueckgaengig`), reprise d'une opération partielle avec responsable.
+- Tests : PGlite (ordre rejoué deux fois = un effet ; clé AUS = ordres déjà partis rapprochables), R17/R18/R20 sur base.
+- Clé neuve `concept:v2_entscheidung_1218` (AUS). Dépend de R2.
+
+### LOT R7 — Recette réelle et performance (§16.4, §16.8, §18) · ~9 h (+ accès staging)
+- Staging : R16 / essai de concurrence 16.8 (deux dossiers, même lit ou véhicule, porte réelle), R18, R33 (clés de domaine coupées), R35 (tous navigateurs fermés pendant une échéance ; relever `cron.job` « vernetzung-tick »), R59 (clé geld rallumée en staging : aucun envoi).
+- R34 sur `ansicht/*` à 390 / 768 / 1 440 / 1 920, clair/sombre, clavier.
+- Performance : calcul lourd en Web Worker ou par tranches (`ziel/suche.js`), progression + bouton « abbrechen » dans le Vergleich ; banc consigné médiane / p95 sur un jeu représentatif (`scripts/v2-ziel/perf.mjs` + test), cibles 300 ms / 5 s seulement comme repère.
+- Exclusivité réelle d'une ressource pour deux demandes différentes (contrainte ou verrou dans les tables Unterkunft / Fuhrpark, test PGlite).
+
+### LOT R8 — Surveillance hors navigateur (§13.3, §14.7) · ~6 h, 1 migration possible
+- Liste par domaine « läuft am Server / nur mit offenem Browser » ; bandeau « Nicht überwacht seit … » ; calcul serveur ciblé pour les alertes critiques (option : exécuter les ordres « faellig » par une fonction serveur au lieu de l'ouverture de Mein Zwilling — décision de sécurité à prendre).
+- V1 `zwilling_fakten` : nouvel état « nicht mehr gemeldet » distinct de « geschlossen » (sous clé, migration + inverse) → corrige E2-073 / R23.
+- Surveillance par domaine (V2-SELBST k) : ajouter erreurs, reprises, oppositions (`zwilling_auftrag_nein`), corrections humaines, prochaine échéance.
+
+### LOT R9 — Apprentissage et Assistent (§15) · ~9 h
+- Exécuter `gedaechtnis/wochen.js methodenVergleich` sur `zwilling_kette_woche` réel, garder le résultat versionné, signaler les suggestions à revoir au profil responsable (via R4).
+- `WirktAuf.jsx` (V1) : afficher aussi une association négative et « n von m gemeinsame Wochen · kleine Stichprobe » (E2-242) ; garde « aucun ajustement de seuil sur < N paires » pour le niveau 5 (E2-243).
+- Hypothèse « +1 semaine de décalage » déclarée avant calcul (E2-244) ; lecteur LN : semaine de prestation + date de réception (E2-245, E2-207).
+- Leçons : stockage + écran « Contrôle des résultats » (Zwilling-Steuerung) ; première leçon réelle (départs de nuit, avec contrôle de charge).
+- Assistent : type de question « Personal einstellen? » (−53 / 6 offene Stellen, `zeit/lage.js deckungUndMachbarkeit`) avec bouton vers le contrôle commun de la semaine (E2-274…276) ; bouton « als Übung öffnen » ; circuit d'autorisation = lecteur unique Vernetzung ; test du contexte filtré par droits à la 2e question.
+- Test `beweis.test.js` : ajouter 28 h restantes et 47 h d'amélioration (E2-227).
+
+### LOT R10 — Événements manquants (§12.1) · ~10 h, migrations
+- Émetteurs : « Auftrag geändert » (Projekte, versions de commande), `panne` depuis `fuhrpark/hooks.js:112 panneMelden`, « Schichtende » (Durchführung) avec dossier d'écart attribué, « Rechnung offen/korrigiert » (profils Geld).
+- Critère de fin (`abschluss`) relu avant de fermer un dossier ; geste « Restfolge annehmen » ; offre conditionnelle / ferme / refus daté (Projekte) ; liste de clôture de chantier ; conditions d'annulation Unterkunft lues.
+- Chaque émetteur sous sa clé AUS ; `zwilling_ereignis_profile` inchangé pour la santé.
+
+### LOT R11 — Comparaison V1/V2, pilote et mesure de l'intérêt (§16.6, §17.3–17.4, §18.6) · ~12 h + humains
+- Banc V1/V2 sur la même population (Deckung, Machbarkeit, `wochePruefen` vs `personalPruefen`), lecture seule, KW réelles anonymisées ; chaque divergence expliquée.
+- Garde d'accès par profil pour les écrans V2 (pilote restreint) ; registre des différences (proposition actuelle, variante V2, versions lues, décision motivée, motif parmi 6) ; grille de décision de passage ; quatre compteurs d'arrêt (affectation protégée déplacée, double effet, dossier hors droits, simulation qui modifie le réel).
+- §18.6 : période de référence choisie et décrite ; calcul des 6 indicateurs manquants (faux « prêts », heures non assurées, délai de réaction, anticipation, stabilité du plan, facilité de décision) dès que leurs données existent.
+- Convergence des consommateurs 16.7 (un flux par sous-lot, après le banc V1/V2) : Deckung, Machbarkeit, Ziele, vue personnelle, Abläufe, statistique.
+
+### LOT R12 — Décisions humaines à obtenir (aucun code) · coordination + Chefin
+- Instruire les 10 arbitrages 19.1 avec les propriétaires nommés (E2-512…522), dont : `teilbar` par type de prestation (E2-514), `maxAlter` par source (E2-519), information conservée (RGPD).
+- `autopilot:ln_1214` : allumer ou dire pourquoi LN reste AUS (E2-188).
+- Confirmer que `20261217202100` n'a passé aucune ligne `entscheidung` de la Centrale à 4 (E2-164).
+- **Paie (fenêtre B)** : LOT 54 `20261217202300_vernetzung_lohn` (k) ne rend aucun geste de paie automatique ; aucune autorisation d'un autre domaine ne se propage à la paie ; aucun module V2 ne qualifie la journée comptable (E2-069, E2-171, E2-199, E2-200, R32, R59).
+- Clés « par compte » : existent-elles ? (E2-665). Job pg_cron en prod (E2-083).
+
+### Ordre conseillé
+R0 → R1 (allumage des écrans fictifs seulement) → R2 → R3 → R5 → R1 (allumage `concept:v2_echte_daten_1217`) → R4 → R8 → R6 (après la décision de R12) → R7 → R9 → R10 → R11. R12 en parallèle dès maintenant. Les écrans §10.4 (V2-MZ) et §10.5 (V2-TERRAIN) conditionnent R26, le premier écran « terrain » et « gestionnaire » de 19.1, et une partie du pilote.
+
+Estimation totale (grossière) : ~100 h de fenêtre pour R0–R11, hors décisions humaines et hors écrans §10 (périmètre ÉTUDE-V2-1).
