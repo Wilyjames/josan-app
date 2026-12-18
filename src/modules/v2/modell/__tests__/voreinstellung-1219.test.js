@@ -1,0 +1,105 @@
+// C2-EINSTELLEN-A (lot 22) — concept 6.2 · 13.1 : les seuils du modèle sont « eingestellt » (§2bis).
+// Prouve : (1) chaque valeur par défaut = celle de sa source (texte relu, échoue si elle y change) ; (2) donner la valeur
+// par défaut à la main = l'ancien résultat exact ; (3) une valeur donnée par l'appelant n'est jamais remplacée ;
+// (4) clé AUS : aucun fichier de l'app n'importe voreinstellung.js → app identique à l'octet.
+import { describe, it, expect } from "vitest";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { VOREINSTELLUNG, frischeEingestellt, wiederkehrEingestellt, rechtzeitigEingestellt } from "../voreinstellung.js";
+import { frische } from "../messung.js";
+import { wiederkehr } from "../entscheidung.js";
+import { rechtzeitig } from "../ressourcen.js";
+
+const SRC = resolve(__dirname, "../../../..");
+const lies = (p) => readFileSync(join(SRC, p), "utf8");
+const zeile = (p, n) => lies(p).split("\n")[n - 1];
+
+describe("concept 6.2 · 13.1 — sources des valeurs par défaut (modell)", () => {
+  it("frisch ≤ 30 Min. = REGELKREIS_FRISCH_MIN (conceptReste/frische.js:22)", () => {
+    expect(zeile("modules/zwillingRegler/conceptReste/frische.js", 22)).toMatch(/REGELKREIS_FRISCH_MIN = 30;/);
+    expect(VOREINSTELLUNG.frischMin.wert).toBe(30);
+  });
+  it("veraltet ab 24 Std. = FRISCH_STUNDEN (stundenKette.js:115)", () => {
+    expect(zeile("modules/zwillingRegler/stundenKette.js", 115)).toMatch(/FRISCH_STUNDEN = 24;/);
+    expect(VOREINSTELLUNG.veraltetMin.wert).toBe(24 * 60);
+  });
+  it("Wiederkehr-Fenster 28 Tage = WIEDERKEHR_TAGE (koordination/logic.js:2396)", () => {
+    expect(zeile("modules/koordination/logic.js", 2396)).toMatch(/WIEDERKEHR_TAGE = 28;/);
+    expect(VOREINSTELLUNG.wiederkehrFensterMin.wert).toBe(28 * 1440);
+  });
+  it("Vorbereitung 0 = Standard des Motors (ressourcen.js:103)", () => {
+    expect(zeile("modules/v2/modell/ressourcen.js", 103)).toMatch(/vorbereitungMin = 0/);
+    expect(VOREINSTELLUNG.vorbereitungMin.wert).toBe(0);
+  });
+  it("jede Voreinstellung nennt ihre Quelle", () => {
+    for (const v of Object.values(VOREINSTELLUNG)) expect(v.quelle.length).toBeGreaterThan(10);
+  });
+});
+
+describe("concept 6.2 — frische eingestellt", () => {
+  const J = 100000;
+  it.each([[0, "frisch"], [30, "frisch"], [31, "alternd"], [1439, "alternd"], [1440, "veraltet"], [5000, "veraltet"]])("Alter %i Min. → %s", (alter, stufe) => {
+    const r = frischeEingestellt({ gelesenAm: J - alter, jetzt: J });
+    expect(r).toEqual({ stufe, voreingestellt: ["frischMin", "veraltetMin"] });
+    expect(r.stufe).toBe(frische({ gelesenAm: J - alter, jetzt: J, frischMin: 30, veraltetMin: 1440 }));
+  });
+  it("ohne Voreinstellung bleibt der Motor « unbekannt » (vorher)", () => {
+    expect(frische({ gelesenAm: J - 10, jetzt: J })).toBe("unbekannt");
+  });
+  it("gegebene Schwellen bleiben, Ergebnis = Motor", () => {
+    const o = { gelesenAm: J - 100, jetzt: J, frischMin: 50, veraltetMin: 90 };
+    expect(frischeEingestellt(o)).toEqual({ stufe: frische(o), voreingestellt: [] });
+    expect(frische(o)).toBe("veraltet");
+  });
+  it("nicht gelesen / widerspruch / nicht erlaubt bleiben vorrangig", () => {
+    expect(frischeEingestellt({ gelesenAm: null, jetzt: J }).stufe).toBe("nicht gelesen");
+    expect(frischeEingestellt({ gelesenAm: J, jetzt: J, widerspruch: true }).stufe).toBe("widerspruch");
+    expect(frischeEingestellt({ gelesenAm: J, jetzt: J, erlaubt: false }).stufe).toBe("nicht erlaubt");
+  });
+});
+
+describe("concept 6.2 — wiederkehr eingestellt (vier Wochen)", () => {
+  const J = 10_000_000, T = 1440;
+  const E = [
+    { id: "1", art: "luecke", objekt: "A", zeit: J - 40 * T },
+    { id: "2", art: "luecke", objekt: "A", zeit: J - 20 * T },
+    { id: "3", art: "luecke", objekt: "A", zeit: J - 2 * T },
+    { id: "4", art: "luecke", objekt: "B", zeit: J - 29 * T },
+  ];
+  it("Ereignisse älter als 28 Tage fallen heraus ; = Motor mit 28 Tagen", () => {
+    const r = wiederkehrEingestellt(E, { jetzt: J });
+    expect(r.voreingestellt).toEqual(["wiederkehrFensterMin"]);
+    expect(r.liste).toEqual(wiederkehr(E, { fensterMin: 28 * T, jetzt: J }));
+    expect(r.liste.map((x) => [x.signatur, x.anzahl, x.einstufung])).toEqual([["luecke|A", 2, "wiederkehrend"]]);
+  });
+  it("gegebenes Fenster bleibt", () => {
+    expect(wiederkehrEingestellt(E, { fensterMin: 50 * T, jetzt: J })).toEqual({ liste: wiederkehr(E, { fensterMin: 50 * T, jetzt: J }), voreingestellt: [] });
+  });
+  it("ohne jetzt: wie vorher, kein Fenster", () => {
+    expect(wiederkehrEingestellt(E).liste).toEqual(wiederkehr(E));
+  });
+});
+
+describe("rechtzeitig eingestellt (Vorbereitung 0 wie bisher)", () => {
+  const o = { frei: 100, beginn: 400, fahrzeit: { minuten: 120 } };
+  it("ohne Angabe = Motor-Standard", () => {
+    expect(rechtzeitigEingestellt(o)).toEqual({ ...rechtzeitig(o), voreingestellt: ["vorbereitungMin"] });
+  });
+  it("gegeben bleibt", () => {
+    expect(rechtzeitigEingestellt({ ...o, vorbereitungMin: 200 })).toEqual({ ...rechtzeitig({ ...o, vorbereitungMin: 200 }), voreingestellt: [] });
+  });
+});
+
+describe("Schlüssel AUS — App identisch", () => {
+  const dateien = [];
+  const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (f === "__tests__" || f === "node_modules") continue; const s = statSync(p); if (s.isDirectory()) lauf(p); else if (/\.(jsx?|mjs)$/.test(f)) dateien.push(p); } };
+  lauf(SRC);
+  it("kein Quellfile importiert modell/voreinstellung.js", () => {
+    const hier = join(SRC, "modules/v2/modell");
+    const treffer = dateien.filter((p) => p !== join(hier, "voreinstellung.js")).filter((p) => {
+      const t = readFileSync(p, "utf8");
+      return /modell\/voreinstellung(\.js)?["']/.test(t) || (p.startsWith(hier + "/") && /\.\/voreinstellung(\.js)?["']/.test(t));
+    });
+    expect(treffer).toEqual([]);
+  });
+});
