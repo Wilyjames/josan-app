@@ -40,11 +40,6 @@ export const ZEIT_CSS = `
 .ps1215 .pl-zeitband-q{grid-column:1/-1;font-size:.6875rem;line-height:1.35;color:var(--tx-muted)}
 .ps1215 .pl-zeit-jetzt{display:inline-flex;align-items:center;justify-content:center;min-height:2.25rem;padding:0 .875rem;border-radius:999rem;border:1px solid var(--akzent);background:var(--akzent);color:var(--akzent-tinte);font:inherit;font-size:.8125rem;font-weight:800;cursor:pointer}
 .ps1215 .pl-zeit-jetzt:hover{filter:brightness(1.08)}
-.ps1215 .pli-zeit{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;margin:.75rem .75rem 0;padding:.5rem .75rem;border:1px solid var(--st-warn);border-radius:.875rem;background:linear-gradient(var(--st-warn-fl),var(--st-warn-fl)),var(--flaeche-hoch);color:var(--tx-body);font-size:.8125rem;line-height:1.35}
-.ps1215 .pli-zeit[data-art="vorschau"]{border-color:var(--st-info);background:linear-gradient(var(--st-info-fl),var(--st-info-fl)),var(--flaeche-hoch)}
-.ps1215 .pli-zeit i{font-style:normal;color:var(--st-warn)}
-.ps1215 .pli-zeit[data-art="vorschau"] i{color:var(--st-info)}
-.ps1215 .pli-zeit b{font-weight:800;color:var(--tinte);white-space:nowrap}
 @media (pointer:coarse){.ps1215 .pl-zeitleiste .zqz-pfeil{width:2.75rem;min-height:2.75rem}.ps1215 .pl-zeit-jetzt{min-height:2.75rem}}
 @media (max-width:47.5rem){.ps1215 .pl-zeit{flex-basis:100%;order:5}.ps1215 .pl-zeitleiste,.ps1215 .pl-zeitleiste .zqz,.ps1215 .pl-zeitband{width:100%;max-width:none}.ps1215 .pl-zeitleiste .zqz-woche{flex:1}}
 `;

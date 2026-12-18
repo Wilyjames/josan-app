@@ -258,18 +258,19 @@
     const stufe = lohn ? "Lohn: immer Stufe 1, bleibt bei dir" : z.eig ? "Zeile der Inhaberin: bleibt immer bei dir" : z.art !== "aktion" ? "" : st ? `Bereich „${st.name}“ · Stufe ${st.stufe} · ${({ allein: "der Zwilling macht es selbst", ja: "der Zwilling wartet auf dein Ja", vorschlag: "der Zwilling schlägt nur vor", aus: "Autopilot aus: wie heute" })[st.art] || "entscheidet die App"}` : "Dieser Bereich läuft nicht automatisch";
     // dans l'app (REPRISE 16.12., Chefin) : « Wie selbstständig bei dieser Zeile », le geste autonomie de l'app (O5) ; hors app : rien
     const PA = window.PL_APP, ZO5 = !!(PA && typeof PA.einstellenMontieren === "function" && typeof PA.einstellenZusatz === "function" && z.id && PA.einstellenZusatz(`kat.${z.id}`, { lohn }).length);
+    const ZNL = ZO5 && !!(PL.nurLesen && PL.nurLesen());   // ZEIT 1218 : hors « Jetzt », la ville dit « Nur lesen » à la place des gestes (AUS : faux)
     wurzel.hidden = false;
     wurzel.innerHTML = `<header class="pl-blatt-k"><div class="pl-blatt-t"><span class="pl-fam">Zeile im Katalog · ${esc(ber)}</span><h2>${esc(name)}</h2></div>${lohn ? pille("Lohn · nur sichtbar", "grau") : pille(art[0], art[1])}<button class="pl-zu" data-zu="1" aria-label="Schließen">×</button></header>
 <div class="pl-blatt-i" tabindex="0"><p class="pl-satz">${esc(z.art === "aktion" ? "Eine Aktion der App: jemand führt sie aus, oder der Zwilling, wenn du es erlaubst." : z.art === "entscheidung" ? "Eine Entscheidung: sie wartet im Entscheidungsfeld des Profils, das sie treffen darf." : "Eine Meldung: sie sagt dem Profil, was passiert ist.")}</p>
 ${lohn ? `<p class="pl-schutz">${ic("schloss", 16)} Lohn bleibt außen: nur sichtbar. Der Zwilling spielt diese Zeile nie durch und führt sie nie aus.</p>` : ""}
 ${dl([["Fenster der App", PL.klar(z.b)], ["Kommt über", kn.name], ["Ausgelöst durch", PL.klar(z.a)], ["Heute zuständig", PL.klar(String(z.h || "").replace(/\b([a-z_]+)\b/g, (w) => (PL.A.profilName(w) ? PL.pname(w) : w)))], ["Selbstständigkeit", stufe]])}
-${ZO5 ? `<div class="pl-o5" data-anker="planspiel-1215.einstellen"></div>` : ""}
+${ZNL ? `<p class="pl-nurlesen" data-zeit-nur-lesen="1">${ic("schloss", 15)}<span>${esc(PL.NUR_JETZT)}</span></p>` : ZO5 ? `<div class="pl-o5" data-anker="planspiel-1215.einstellen"></div>` : ""}
 ${wer.length ? `<h4 class="pl-h4">Wer es bekommt</h4><div class="pl-liste">${wer.map((p) => zeile(`prof.${p}`, p === wer[0] ? "zuerst" : "auch")).join("")}</div>` : ""}
 <div class="pl-liste">${knopf("Haus dieser Zeile zeigen", { haus: `kat:${ZEILE}` }, "pl-z breit")}${st && !lohn && z.art === "aktion" ? knopf("Selbstständigkeit einstellen", { geh: "org.haende", reiter: "stellen" }, "pl-z breit") : ""}</div>
 <p class="pl-hinweis">Eine von ${PL.kat().length} Zeilen des Katalogs: die eine Verteiltabelle der App.</p>
 ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)], ["Modul", z.m], ["Zeile", z.id]])}</div>`;
     if (PL.sauber) PL.sauber(wurzel);   // dans l'app : les mots de la ville, avant toute lecture
-    if (ZO5) PA.einstellenMontieren(wurzel.querySelector(".pl-o5"), { id: `kat.${z.id}`, name, einstellungen: [], lohn });
+    if (ZO5 && !ZNL) PA.einstellenMontieren(wurzel.querySelector(".pl-o5"), { id: `kat.${z.id}`, name, einstellungen: [], lohn });
     else if (PA && typeof PA.einstellenMontieren === "function") PA.einstellenMontieren(null);
   }
   function malen() { zeichnen(); PL.ruf("stand"); }
@@ -282,7 +283,8 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
     // dans l'app (REPRISE 16.12., Chefin) : un élément hors du dessin (un signal « sig.* ») reçoit aussi O5 quand l'app y ajoute une ligne
     const ZUS = REITER === "stellen" && !PL.ORT.has(ID) && window.PL_APP && typeof window.PL_APP.einstellenZusatz === "function" ? window.PL_APP.einstellenZusatz(ID) : [];
     const O5 = REITER === "stellen" && window.PL_APP && typeof window.PL_APP.einstellenMontieren === "function" && !PL.info(ID).lohn && (PL.ORT.has(ID) || ZUS.length > 0);   // dans l'app : l'onglet « Einstellen » = le composant O5 (gestes existants)
-    let inhalt = O5 ? `<div class="pl-o5" data-anker="planspiel-1215.einstellen"></div>${PL.ORT.has(ID) ? "" : stellen(ID)}` : REITER === "stellen" ? stellen(ID) : null;
+    const NL5 = O5 && !!(PL.nurLesen && PL.nurLesen());   // ZEIT 1218 : hors « Jetzt », la ville dit « Nur lesen » à la place des gestes (AUS : faux)
+    let inhalt = O5 ? `${NL5 ? `<p class="pl-nurlesen" data-zeit-nur-lesen="1">${ic("schloss", 15)}<span>${esc(PL.NUR_JETZT)}</span></p>` : `<div class="pl-o5" data-anker="planspiel-1215.einstellen"></div>`}${PL.ORT.has(ID) ? "" : stellen(ID)}` : REITER === "stellen" ? stellen(ID) : null;
     const AB = PL.app && PL.app.an() ? PL.app.blatt(ID, REITER) : null;   // dans l'app : uniquement les lecteurs (O7 fiche, O4)
     if (AB) { if (inhalt == null) inhalt = AB.inhalt; i = { ...i, name: AB.name || i.name, kurz: AB.kurz, gruppe: AB.familie || i.gruppe, fakten: [] }; zw = AB.pille || ""; zk = AB.lohn ? "grau" : AB.pilleKlasse || ""; }   /* BAUSTELLEN 1218 : pilleKlasse (clé AUS : jamais posée) */
     else if (inhalt == null) inhalt = REITER === "was" ? wasIst(ID, i) : REITER === "passiert" ? passiert(ID, i) : wenn(ID, i);
@@ -293,7 +295,7 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
 <footer class="pl-blatt-f">${i.lohn || AB ? "" : `${knopf("Warum?", { spiel: `warum:${ID}` }, "leise")}${knopf("Verlauf", { spiel: `verlauf:${ID}` }, "leise")}${i.oeffnen ? `<span class="pl-app" title="In der App">${ic("ort.fenster", 15)} ${esc(PL.kurz(PL.klar(i.oeffnen.label), 40))}</span>` : ""}`}</footer>`;
     if (PL.sauber) PL.sauber(wurzel);   // dans l'app : les mots de la ville, avant toute lecture
     if (gleich) { const neu = wurzel.querySelector(".pl-blatt-i"); if (neu) neu.scrollTop = st; }
-    if (O5) window.PL_APP.einstellenMontieren(wurzel.querySelector(".pl-o5"), { id: ID, name: i.name, einstellungen: stListe(ID) });
+    if (O5 && !NL5) window.PL_APP.einstellenMontieren(wurzel.querySelector(".pl-o5"), { id: ID, name: i.name, einstellungen: stListe(ID) });
     else if (window.PL_APP && typeof window.PL_APP.einstellenMontieren === "function") window.PL_APP.einstellenMontieren(null);
     if (AB && REITER === "stellen" && !O5) PL.app.textOhneZahl(wurzel.querySelector(".pl-blatt-i"));   // dans l'app : les réglages de la maquette sans quantité non lue
   }

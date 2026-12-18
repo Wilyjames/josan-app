@@ -49,6 +49,14 @@ export function quelleWort(k) {
 }
 const istGelesen = (v) => { const t = txt(v); return t === "gelesen" || /^\d+ gelesen\b/.test(t); };   // « 12 gelesen (höchstens 200) » (lesen/zentrale.js)
 const istVerweigert = (v) => { const t = txt(v); return t === "verweigert" || t === "nicht erlaubt"; };
+/** ZEIT 1218 : la feuille de la ligne de la semaine dans un intérieur (rem seulement, 1px pour le trait), posée AVEC elle. */
+export const ZEIT_ZEILE_CSS = `
+.ps1215 .pli-zeit{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;margin:.75rem .75rem 0;padding:.5rem .75rem;border:1px solid var(--st-warn);border-radius:.875rem;background:linear-gradient(var(--st-warn-fl),var(--st-warn-fl)),var(--flaeche-hoch);color:var(--tx-body);font-size:.8125rem;line-height:1.35}
+.ps1215 .pli-zeit[data-art="vorschau"]{border-color:var(--st-info);background:linear-gradient(var(--st-info-fl),var(--st-info-fl)),var(--flaeche-hoch)}
+.ps1215 .pli-zeit i{font-style:normal;color:var(--st-warn)}
+.ps1215 .pli-zeit[data-art="vorschau"] i{color:var(--st-info)}
+.ps1215 .pli-zeit b{font-weight:800;color:var(--tinte);white-space:nowrap}
+`;
 /** La feuille des tampons (rem seulement, 1px pour le trait), posée AVEC eux : clé AUS ou rien lu → ni tampon ni feuille (la couche
  *  des intérieurs garde sa feuille d'hier, à l'octet). */
 export const QUELLEN_CSS = `
@@ -137,10 +145,11 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
         jetzt: Math.floor(Date.now() / 60000), ...(an ? { an: () => quellenStempelAn(an) } : {}) });   // jetzt : « Stand hh:mm » le jour même
     } catch { return null; }
   };
-  // ZEIT 1218 (CV:937) : hors « Jetzt », la semaine choisie reste visible dans l'intérieur (la couche couvre la barre de la ville)
+  // ZEIT 1218 (CV:937) : hors « Jetzt », la semaine choisie reste visible dans l'intérieur (la couche couvre la barre de la ville) ;
+  // sa feuille est posée avec elle (AUS ou « Jetzt » : ni ligne ni feuille)
   const zeitZeile = () => {
     const z = app.zeit && app.zeit.jetzt === false ? app.zeit : null, w = z ? ZEIT_ART[z.art] : null;   // ZEIT 1218 (AUS : app.zeit absent → rien)
-    return w ? <p className="pli-zeit" role="status" data-art={z.art}><i aria-hidden="true">{w.zeichen}</i><b>{`${w.wort} · ${z.kw}`}</b><span>{ZEIT_NUR_LESEN}</span></p> : null;
+    return w ? <><style>{ZEIT_ZEILE_CSS}</style><p className="pli-zeit" role="status" data-art={z.art}><i aria-hidden="true">{w.zeichen}</i><b>{`${w.wort} · ${z.kw}`}</b><span>{ZEIT_NUR_LESEN}</span></p></> : null;
   };
   const malen = () => {
     const s = app._innenSchicht; if (!s) return;
