@@ -65,3 +65,15 @@ export const PUPITRE_MOTOR_SCHALTER = "planspiel:pupitre_motor_1217";
 export function pupitreMotorAn(an = schalterAn) {
   try { return an(PUPITRE_MOTOR_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  PUPITRE 1217 · LOT 4 STOPP (planspiel:pupitre_stopp_1217) — « Stopp je Bereich » dans le Steuerpult (décision de la Chefin :
+//  Geschäftsführung seule). Par les portes existantes : chaque Ablauf du Bereich à 0, la Selbstständigkeit du Bereich à 1 ;
+//  « Wieder starten ». Lohn jamais. N'agit que si planspiel:pupitre_1217 est AN. AUS : le Steuerpult d'avant, à l'octet.
+//  Fiche : docs/schalter/planspiel-pupitre-stopp-1217.md.
+// ============================================================
+export const PUPITRE_STOPP_SCHALTER = "planspiel:pupitre_stopp_1217";
+/** La clé, lue comme toutes les autres (read_from). */
+export function pupitreStoppAn(an = schalterAn) {
+  try { return an(PUPITRE_STOPP_SCHALTER) === true; } catch { return false; }
+}

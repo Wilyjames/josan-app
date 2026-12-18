@@ -9,7 +9,8 @@ import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { pultLesen } from "./pupitreDaten.js";
 import { STUFE_NAME, STATUS_TEXT, reglerDeckel } from "../../lesen/pupitre.js";
-import { pupitreRegelnAn, pupitreMotorAn } from "../schalter.js";
+import { pupitreRegelnAn, pupitreMotorAn, pupitreStoppAn } from "../schalter.js";
+import StoppLeiste from "./StoppLeiste.jsx";   // LOT 4 STOPP JE BEREICH (planspiel:pupitre_stopp_1217)
 import MotorPult from "./MotorPult.jsx";   // P3 MOTEUR (planspiel:pupitre_motor_1217)
 import { useRegler, ReglerLeiste, StufenKnoepfe } from "./PultRegler.jsx";   // P2 RÉGLER (planspiel:pupitre_regeln_1217)
 
@@ -105,11 +106,12 @@ function AblaufZeile({ a, offen, umschalten, knoepfe = null }) {
 
 const FILTER = [["alle", "Alle"], ["darunter", "Unter dem Maximum"], ["auftraege", "Mit Aufträgen"]];
 
-export default function Pupitre({ profil = null, lesen = null, start = null, bereich = "plan", regelnAn = pupitreRegelnAn, porten = null, motorAn = pupitreMotorAn, motorPorten = null }) {
+export default function Pupitre({ profil = null, lesen = null, start = null, bereich = "plan", regelnAn = pupitreRegelnAn, porten = null, motorAn = pupitreMotorAn, motorPorten = null, stoppAn = pupitreStoppAn, stoppPorten = null }) {
   const [pult, setPult] = useState(start);
   const [stand, setStand] = useState(0);   // P2 : relire après un réglage
   const [regeln] = useState(() => { try { return regelnAn() === true; } catch { return false; } });
   const [motor] = useState(() => { try { return motorAn() === true; } catch { return false; } });
+  const [stopp] = useState(() => { try { return stoppAn() === true; } catch { return false; } });
   const [fehler, setFehler] = useState(false);
   const [wahl, setWahl] = useState(bereich);
   const [filter, setFilter] = useState("alle");
@@ -152,6 +154,7 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
         <div className="pp-kachel"><b>{zahl(sm.ausgefuehrt)}</b><span>{tt("selbst ausgeführt")}</span></div>
         <div className="pp-kachel"><b>{zahl(sm.rueckgaengig)}</b><span>{tt("Rückgängig möglich")}</span></div>
       </div>
+      {stopp ? <StoppLeiste pult={pult} profil={profil} porten={stoppPorten} neuLesen={async () => setStand((n) => n + 1)} /> : null}
       <div className="pp-reiter" role="group" aria-label={tt("Bereich")}>
         {pult.domaenen.map((d) => (
           <button key={d.id} type="button" aria-pressed={wahl === d.id} data-bereich={d.id} onClick={() => { setWahl(d.id); setOffen(null); setZeigen(SEITE); }}>

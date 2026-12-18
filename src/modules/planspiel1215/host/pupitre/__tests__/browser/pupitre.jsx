@@ -34,6 +34,7 @@ const autopilot = { plan: 2, verw: 3, res: 2 };
 const BEREICH_ZU = { ablaeufe: "netz", planung: "plan", terrain: "terrain", leistung: "ln", ressourcen: "res", konformitaet: "verw", kommunikation: "komm" };
 // ?motor=1 : P3 ; la Netz-Steuerung et les portes du moteur INVENTÉES (en mémoire)
 const MOTOR = q.get("motor") === "1";
+const STOPP = q.get("stopp") === "1";   // LOT 4 : Stopp je Bereich (mêmes portes inventées que P2)
 const netz = { stichtag: "2026-12-18", version: 3, einstellungen: { version: 3, werte: { testmodus: true, stufe_max: 2, einspruch_stunden: 24 } },
   stufen: [{ art: "signal", element: "krank_gemeldet", aktion: "alle", stufe: 1 }],
   schutz: { "signal:krank_gemeldet": null, "signal:baustelle_neu": null, "signal:rechnung_offen": "geld", "signal:urlaub_beantragt": null, "signal:lohn_lauf": "paie" } };
@@ -49,7 +50,7 @@ const motorPorten = {
   netzZurueck: async () => ({ version: netz.einstellungen.version + 1 }),
 };
 window.PULT_BANK = { stufen, autopilot, netz };
-const PultMitDaten = ({ profil }) => <Pupitre start={daten} profil={profil} {...(REGELN || MOTOR ? { lesen: async () => lesenJetzt() } : {})} {...(REGELN ? { regelnAn: () => true, porten } : {})} {...(MOTOR ? { motorAn: () => true, motorPorten } : {})} />;
+const PultMitDaten = ({ profil }) => <Pupitre start={daten} profil={profil} {...(REGELN || MOTOR || STOPP ? { lesen: async () => lesenJetzt() } : {})} {...(REGELN ? { regelnAn: () => true, porten } : {})} {...(MOTOR ? { motorAn: () => true, motorPorten } : {})} {...(STOPP ? { stoppAn: () => true, stoppPorten: porten } : {})} />;
 const Gestern = () => <section className="tb-modul tb-mz" data-anker="mein-zwilling"><h2>Mein digitaler Zwilling</h2></section>;
 const laden = async () => ({ soll: { soll: [], darf_regeln: true }, regler: { fristen: [], matrix: [], darf_regeln: true }, selbst: { global: 2, bereiche: [], darf: true }, meinZwilling: { schritte: [] } });
 const Tor = mitPlanspiel(Gestern, { akteur: () => ({ name: "Person A", drole: PROFIL }), laden, pult: PultMitDaten });
