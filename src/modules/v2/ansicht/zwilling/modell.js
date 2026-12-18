@@ -1,6 +1,6 @@
 // ============================================================
 //  V2 · ÉCRANS · LOT D-2 · modell.js (fenêtre P, 18.12.2026) — le modèle PUR des trois écrans :
-//   · l'accueil « Zwilling-Steuerung » à 4 choix (concept 10.5, E1-392) : chaque choix OUVRE des onglets existants,
+//   · l'accueil « Zwilling-Steuerung » à 4 choix (concept 10.6, E1-392) : chaque choix OUVRE des onglets existants,
 //     aucun réglage n'est doublé (les niveaux se règlent au pupitre du Planspiel, Geschäftsführung seule) ;
 //   · « Gleiches Ziel, vier Blickwinkel » (E1-394) : angestrebt / beste Woche / künftig berechnet / bei Störung ;
 //   · l'entrée unique « Szenarien · Was willst du wissen? » (E1-380) ; neue Baustelle (szenario/neueBaustelle.js) ;
@@ -87,6 +87,44 @@ export function fragenListe(suite = false) {
     }
   }
   return out;
+}
+
+/** Audit §09/§10 (clé concept:v2_audit_zwilling_1218) : la question « Drei Pläne nebeneinander » juste après la crise (9.3). */
+export const PLAENE_FRAGE = Object.freeze({ id: "plaene", frage: "Drei Pläne nebeneinander: was kostet C wirklich?", art: "hier" });
+export function fragenMitAudit(liste, audit = false) {
+  if (!audit) return liste;
+  const i = liste.findIndex((f) => f.id === "krise");
+  return [...liste.slice(0, i + 1), PLAENE_FRAGE, ...liste.slice(i + 1)];
+}
+
+/** 9.3 — Les trois plans côte à côte (moteurs V2, prix de l'exemple « Testdaten ») et la lecture de direction : l'écart P1/P2 et
+ *  le surcoût attribuable à C, sans imputer deux fois la référence. `vergleich` : `plaeneRechnen()` de krise/uebung.js. */
+const DOMAENE = { personal: "Personal", fahrzeug: "Fahrzeug", bett: "Bett", material: "Material" };
+export function plaeneNebeneinander(vergleich) {
+  const z = Object.fromEntries((vergleich && Array.isArray(vergleich.zeilen) ? vergleich.zeilen : []).map((x) => [x.id, x]));
+  const NAMEN = { P0: "A und B halten", P1: "C annehmen, günstigste bekannte Kosten", P2: "C annehmen, andere Verstärkung" };
+  const spalten = ["P0", "P1", "P2"].map((id) => {
+    const p = z[id];
+    if (!p || !p.anwendbar) return { id, name: NAMEN[id], anwendbar: false };
+    return { id, name: NAMEN[id], anwendbar: true, optionen: p.optionen,
+      teams: Object.entries(p.teams).map(([e, r]) => `${e}: ${r.join(" + ")}`),
+      fahrzeuge: Object.entries(p.fahrzeuge).map(([e, f]) => `${e}: ${f || "—"}`),
+      stunden: std(p.volumenMinuten), kosten: p.kosten, gegenP0: id === "P0" ? null : p.gegenReferenz,
+      offen: p.risiken.map((r) => { const [e, d] = r.split(":"); return `${e} · ${DOMAENE[d] || d}`; }) };
+  });
+  const [p0, p1, p2] = spalten;
+  const ok = p0.anwendbar && p1.anwendbar && p2.anwendbar;
+  const doppelt = vergleich && Array.isArray(vergleich.doppelt) ? vergleich.doppelt : [];
+  return {
+    spalten,
+    lesung: ok ? [
+      `P1 kostet ${p2.kosten - p1.kosten} € weniger als P2.`,
+      `Die ${p0.kosten} € Verstärkung braucht es schon in P0, um A und B zu halten: sie werden C nicht ein zweites Mal angerechnet. Auf C entfallen ${p1.gegenP0} €.`,
+      "Ohne Erlöse, volle Kosten und Verteilungsregel ist keine Aussage über die Marge von C möglich. P2 ist nicht von sich aus robuster: es hängt an Fristen, Zusagen und der anderen Verstärkung.",
+    ] : ["Mindestens ein Plan ist mit den verfügbaren Optionen nicht anwendbar."],
+    doppelt: doppelt.map((d) => `${d[0]} und ${d[1]} sind dieselbe Lösung, keine zwei Alternativen.`),
+    uebung: true,
+  };
 }
 
 /** Le lien Ergebniskontrolle : actif seulement si la suite ET l'écran V2 (concept:v2_ergebnis_1218) sont allumés. */

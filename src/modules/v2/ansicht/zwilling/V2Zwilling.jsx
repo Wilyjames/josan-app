@@ -16,7 +16,7 @@ import { V2Krise } from "../V2Krise.jsx";
 import { V2Vergleich } from "../V2Vergleich.jsx";
 import { v2KriseAn, v2VergleichAn } from "../schalter.js";
 import { verlaufAkteur } from "../../../../lib/akteurKarte.js";
-import { v2SteuerungAn, v2SzenarienAn, v2ModiAn, v2ZwillingSuiteAn, v2ZwillingEchtAn } from "./schalter.js";
+import { v2SteuerungAn, v2SzenarienAn, v2ModiAn, v2ZwillingSuiteAn, v2ZwillingEchtAn, v2AuditZwillingAn } from "./schalter.js";
 import { strategieEcht, OPTION_WAHL, AB_WAHL } from "./echt.js";
 import { appStand } from "../../anschluss/appStand.js";
 import { BueroEcht } from "./BueroEcht.jsx";
@@ -25,12 +25,13 @@ import { kriseVollAn } from "../krise/schalter.js";
 import { Krise1640 } from "../krise/Krise1640.jsx";
 import { KriseBelastung } from "../krise/KriseBelastung.jsx";
 import { V2K_CSS } from "../krise/stil.js";
+import { plaeneRechnen, PREISQUELLE } from "../krise/uebung.js";
 import { V2ErgebnisTor } from "../ergebnis/ergebnisHost.jsx";
 import { v2ErgebnisAn, ERGEBNIS_ANKER } from "../ergebnis/schalter.js";
 import { zielBild, HEBEL_WAHL, OBERGRENZEN } from "./zielUebung.js";
 import { V2Z_CSS } from "./stil.js";
 import { tagText, steuerungWahl, zielVergleich, fragenListe, ergebnisLink, OFFEN_SATZ, neueBaustelleBild, MODI, unternehmenBild, seitBesuch, besuchSchluessel, karteListe,
-  UEBUNG_SATZ, ERFUNDEN_SATZ, NICHT_GEMESSEN } from "./modell.js";
+  UEBUNG_SATZ, ERFUNDEN_SATZ, NICHT_GEMESSEN, fragenMitAudit, plaeneNebeneinander } from "./modell.js";
 
 const Stil = () => <><V2Stil /><style>{V2Z_CSS}</style></>;
 const Chip = ({ z }) => <VerdiktChip v={{ zustand: z }} />;
@@ -215,7 +216,39 @@ export function StrategieEcht({ stand = undefined, heute = undefined }) {
   );
 }
 
+// ---------------------------------------------------------------- Audit §09/§10 · 9.3 côte à côte (clé concept:v2_audit_zwilling_1218)
+const DREI_CSS = "@container v2e (min-width:60rem){.v2z-vier[data-drei]{grid-template-columns:repeat(3,minmax(0,1fr))}}";
+export function PlaeneNebeneinander() {
+  const b = useMemo(() => plaeneNebeneinander(plaeneRechnen()), []);
+  const eur = (n) => `${Number(n).toLocaleString("de-DE")} €`;
+  return (
+    <div className="v2e-karte" data-anker="v2.szenarien.plaene">
+      <style>{DREI_CSS}</style>
+      <h3>{tt("Drei Pläne nebeneinander")}</h3>
+      <p className="v2e-leise">{tt(PREISQUELLE)}</p>
+      <div className="v2z-vier" data-drei="">
+        {b.spalten.map((p) => (
+          <div key={p.id} className="v2z-feld" data-plan-spalte={p.id}>
+            <h3>{p.id} · {tt(p.name)}</h3>
+            {p.anwendbar ? <>
+              <p className="v2z-wert">{eur(p.kosten)}</p>
+              <p className="v2e-leise">{p.gegenP0 == null ? tt("Referenz") : `${p.gegenP0 >= 0 ? "+" : "−"}${eur(Math.abs(p.gegenP0))} ${tt("gegenüber P0")}`}</p>
+              <div className="v2z-zeile"><span>{tt("Std. möglich, wenn bestätigt")}</span><b>{tt(p.stunden)}</b></div>
+              <div className="v2z-zeile"><span>{tt("Teams")}</span><span>{p.teams.join(" · ")}</span></div>
+              <div className="v2z-zeile"><span>{tt("Fahrzeuge")}</span><span>{p.fahrzeuge.join(" · ")}</span></div>
+              <div className="v2z-zeile"><span>{tt("Noch zu bestätigen")}</span><span>{p.offen.map((x) => tt(x)).join(", ")}</span></div>
+            </> : <p className="v2z-wert v2e-ng">{tt("nicht anwendbar")}</p>}
+          </div>
+        ))}
+      </div>
+      <div className="v2e-stapel" data-lesung="">{b.lesung.map((l) => <p key={l}><b>{tt(l)}</b></p>)}</div>
+      {b.doppelt.map((d) => <p key={d} className="v2e-leise" data-doppelt="">{tt(d)}</p>)}
+    </div>
+  );
+}
+
 function Antwort({ f, zuTab, hier }) {
+  if (f.id === "plaene") return <PlaeneNebeneinander />;
   if (f.id === "buero" && v2ZwillingEchtAn()) return <BueroEcht />;
   if (f.id === "strategie" && v2ZwillingEchtAn()) return <StrategieEcht />;
   if (f.id === "krise") {
@@ -237,7 +270,7 @@ function Antwort({ f, zuTab, hier }) {
 
 function SzenarienInhalt({ zuTab = null, hier = false }) {
   const [wahl, setWahl] = useState(null);
-  const fragen = fragenListe(v2ZwillingSuiteAn());
+  const fragen = fragenMitAudit(fragenListe(v2ZwillingSuiteAn()), v2AuditZwillingAn());
   const f = fragen.find((x) => x.id === wahl) || null;
   return (
     <section className="v2e" aria-label={tt("Szenarien")} data-anker="v2.szenarien">

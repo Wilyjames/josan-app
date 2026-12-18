@@ -24,3 +24,9 @@ export const v2ZwillingSuiteAn = () => an(V2_ZWILLING_SUITE);
 // migration 20261218510000, même clé côté serveur) et Strategie 30/90 sur le plan réel chargé (appStand). AUS : « nicht angeschlossen ».
 export const V2_ZWILLING_ECHT = "concept:v2_zwilling_echt_1218";
 export const v2ZwillingEchtAn = () => an(V2_ZWILLING_ECHT);
+
+// Audit §09/§10 (fenêtre P, 18.12) — clé livrée AUS : les écarts corrigés par l'audit docs/plan-1217/audit/AUDIT-09-10.md :
+// les trois plans du ch. 09 côte à côte (9.3) dans l'entrée Szenarien, et « Erneut lesen » + heure de lecture dans Büro (10.7).
+// AUS : les écrans d'hier à l'octet.
+export const V2_AUDIT_ZWILLING = "concept:v2_audit_zwilling_1218";
+export const v2AuditZwillingAn = () => an(V2_AUDIT_ZWILLING);

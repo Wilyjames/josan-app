@@ -9,6 +9,7 @@ import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { tagText } from "./modell.js";
 import { bueroPorten, bueroFehlerText, bueroKonten, bueroBild } from "./echt.js";
+import { v2AuditZwillingAn } from "./schalter.js";
 
 async function rpcLesen(name, args) {
   if (name !== "zwilling_buero_offen_lesen") throw Object.assign(new Error("nur lesen"), { code: "42501" });
@@ -32,19 +33,27 @@ function BueroListe({ titel, zeilen, anker, mitDurch = false }) {
   );
 }
 
+// Audit §09/§10 · 10.7 (clé concept:v2_audit_zwilling_1218) : l'heure de la lecture et « Erneut lesen » si elle a échoué.
+const uhrBerlin = (d) => new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(d);
+
 export function BueroEcht({ porten = null }) {
   const P = useMemo(() => porten || bueroPorten(rpcLesen), [porten]);
   const [antwort, setAntwort] = useState(null);
   const [weg, setWeg] = useState([]);
-  useEffect(() => { let lebt = true; P.lesen().then((r) => { if (lebt) setAntwort(r); }); return () => { lebt = false; }; }, [P]);
+  const [runde, setRunde] = useState(0);
+  const [um, setUm] = useState(null);
+  const audit = v2AuditZwillingAn();
+  useEffect(() => { let lebt = true; P.lesen().then((r) => { if (lebt) { setAntwort(r); setUm(new Date()); } }); return () => { lebt = false; }; }, [P, runde]);
   if (!antwort) return <div className="v2e-karte" data-anker="v2.szenarien.buero"><p className="v2e-leise" role="status">{tt("Wird gelesen …")}</p></div>;
-  if (antwort.fehler) return <div className="v2e-karte" data-anker="v2.szenarien.buero"><p className="v2z-wert v2e-ng">{tt("nicht gelesen")}</p><p className="v2e-leise">{tt(bueroFehlerText(antwort))}</p></div>;
+  if (antwort.fehler) return <div className="v2e-karte" data-anker="v2.szenarien.buero"><p className="v2z-wert v2e-ng">{tt("nicht gelesen")}</p><p className="v2e-leise">{tt(bueroFehlerText(antwort))}</p>
+    {audit ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-geste="v2-buero-erneut" onClick={() => { setAntwort(null); setRunde(runde + 1); }}>{tt("Erneut lesen")}</button></div> : null}</div>;
   const konten = bueroKonten(antwort);
   const b = bueroBild(antwort, weg);
   return (
     <div className="v2e-karte" data-anker="v2.szenarien.buero">
       <h3>{tt("Wer fehlt im Büro?")}</h3>
       <p className="v2e-leise">{tt("Echte offene Punkte des Büros; die Abwesenheit ist nur angenommen, nichts wird eingetragen.")}</p>
+      {audit && um ? <p className="v2e-leise" data-gelesen-um="">{tt("Gelesen um")} {uhrBerlin(um)} · <button type="button" className="v2e-knopf" data-klein="" data-geste="v2-buero-erneut" onClick={() => { setAntwort(null); setRunde(runde + 1); }}>{tt("Erneut lesen")}</button></p> : null}
       <div className="v2e-wahl" role="group" aria-label={tt("Wer fehlt")}>
         {konten.map((k) => <button key={k.id} type="button" aria-pressed={weg.includes(k.id)} data-konto={k.id} onClick={() => setWeg(weg.includes(k.id) ? weg.filter((x) => x !== k.id) : [...weg, k.id])}>{k.name}</button>)}
       </div>

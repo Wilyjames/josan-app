@@ -79,7 +79,7 @@ describe("20261218510000 · zwilling_buero_offen_lesen", () => {
     expect(r.offen[0]).toMatchObject({ titel: eintrag, frist: "2026-12-21" });          // le libellé du CATALOGUE, pas le titre libre
     expect(r.offen.find((x) => x.id === "banc:ohne-katalog").titel).toBe("Offener Punkt ohne Katalogzeile");
     // ni montant, ni motif, ni nom, ni texte libre du fait, ni ses données
-    const roh = J(r.offen.map(({ id, ...rest }) => rest));   // l'id est celui du banc ; le reste ne porte rien du fait
+    const roh = J(r.offen.map((x) => Object.fromEntries(Object.entries(x).filter(([k]) => k !== "id"))));   // l'id est celui du banc ; le reste ne porte rien du fait
     expect(roh).not.toMatch(/Anna|Arndt|krank|Attest|420|Vorschuss|Müller|Grund privat|Ersatz für Schicht|Fahrzeug prüfen|"betrag"|"grund"|"daten"/);
     expect(Object.keys(r.offen[0]).sort()).toEqual(["domaene", "frist", "id", "inhaber", "profile", "schwere", "titel"]);
     expect(r.offen[0].profile).toContain("einsatzleiter");
