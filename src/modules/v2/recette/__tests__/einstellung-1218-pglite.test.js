@@ -96,3 +96,22 @@ describe("EINSTELLUNG 1218 · inventaire relu avec l'état lu, SQL d'allumage", 
     expect((await db.query("select value from public.app_config where key = 'read_from'")).rows[0].value).toEqual(vorher);
   }, 120000);
 });
+
+describe("EINSTELLUNG 1218 · lecture des valeurs (sans base)", () => {
+  it("Notschalter absent = AN ; « ein » acceptée par le code = AN ; « aus » posé = décision, hors lots", () => {
+    const d = mkdtempSync(path.join(os.tmpdir(), "einst-"));
+    const ist = { gelesen_am: "T", read_from: { "ln:ordre_entscheid_ln": "ein", "planung:arbzg_streng": "aus" }, app_config: [] };
+    writeFileSync(path.join(d, "ist.json"), JSON.stringify(ist));
+    execFileSync("node", ["scripts/einstellung-1218/inventaire.mjs", "--ist-prod", path.join(d, "ist.json"), "--ist-staging", path.join(d, "ist.json"), "--aus", d], { encoding: "utf8" });
+    const inv = JSON.parse(readFileSync(path.join(d, "einstellung-1218.json"), "utf8"));
+    const z = (k) => inv.schalter.find((s) => s.cle === k);
+    expect(z("bestaetigung:erinnerung_ep_server").prod).toBe("AN");           // coalesce(…, 'an') = 'aus' : absente = AN
+    expect(z("bestaetigung:erinnerung_ep_server").a_allumer).toBe(false);
+    expect(z("ln:ordre_entscheid_ln").prod).toMatch(/^AN/);                    // le client accepte « an » OU « ein »
+    expect(z("planung:arbzg_streng").aus_explicite).toBe(true);
+    const lots = ["1-hotfix-fix.sql", "2-concept-v2.sql", "5-planspiel.sql"].map((n) => readFileSync(path.join(d, "einstellung-1218", n), "utf8")).join("\n");
+    expect(lots).not.toContain("'planung:arbzg_streng'");                       // contre-épreuve : un « aus » posé n'entre dans aucun lot
+    expect(lots).not.toContain("'bestaetigung:erinnerung_ep_server'");
+    expect(lots).toContain("'hotfix:signal_trous_1217'");                       // absente et sans réserve : dans le lot
+  }, 120000);
+});

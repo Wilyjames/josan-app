@@ -45,7 +45,8 @@ function dossierLesen(d, ort, am) {
 }
 const DOSSIER = arg("--dossier-ist", fs.existsSync(path.join(W, "docs/plan-1217/einstellung/read_from-prod.json")) ? path.join(W, "docs/plan-1217/einstellung") : null);
 const DOSSIER_AM = arg("--dossier-am", "18.12 21:17 (coordination, docs/plan-1217/einstellung)");
-const IST = { prod: istLesen(arg("--ist-prod")) || dossierLesen(DOSSIER, "prod", DOSSIER_AM), staging: istLesen(arg("--ist-staging")) || dossierLesen(DOSSIER, "staging", DOSSIER_AM) };
+const istStandard = (o) => { const f = path.join(W, `docs/plan-1217/einstellung/ist-${o}.json`); return fs.existsSync(f) ? f : null; };
+const IST = { prod: istLesen(arg("--ist-prod", istStandard("prod"))) || dossierLesen(DOSSIER, "prod", DOSSIER_AM), staging: istLesen(arg("--ist-staging", istStandard("staging"))) || dossierLesen(DOSSIER, "staging", DOSSIER_AM) };
 // le cliché V2 du 18.12 15:40 (lu par la coordination, clés citées par src/modules/v2 seulement)
 const SCHNAPP = (() => { try { return JSON.parse(fs.readFileSync(path.join(W, "docs/v2-1216/registre/read_from.json"), "utf8")); } catch { return null; } })();
 function istWert(ort, k) {
@@ -163,8 +164,9 @@ const schalter = roh.map((e) => {
     if (/^(présumé|read_from\[)/.test(e.einQuelle)) { e.ein = v; e.einQuelle = `valeur posée lue (${x.quelle}) ; avant : ${e.einQuelle}`; }
   }
   const code = [...e.migrations, ...e.client];
-  const zustand = (x) => x.wert === undefined ? "non lu" : x.wert === null ? "absente (AUS)" : x.wert === e.ein ? "AN" : `« ${x.wert} » (pas la valeur d'allumage)`;
+  const zustand = (x) => x.wert === undefined ? "non lu" : x.wert === null ? (e.standardAn ? "AN" : "absente (AUS)") : x.wert === e.ein ? "AN" : (e.autresValeurs || []).includes(x.wert) ? `AN (« ${x.wert} », aussi acceptée par le code)` : `« ${x.wert} » (pas la valeur d'allumage)`;
   const risiko = [];
+  if (e.standardAn) risiko.push("Notschalter : absente = AN (la migration lit coalesce(…, 'an')) ; seule « aus » coupe");
   if (e.migrations.length) risiko.push(`garde serveur (${e.migrations.length} migration(s), 1re ${path.basename(e.migrations[0])}) : la migration doit être posée`);
   else risiko.push("clé client seule : aucune migration");
   const inProd = inPose(code, PROD, e.k), inInt = inPose(code, INT, e.k);
@@ -174,14 +176,14 @@ const schalter = roh.map((e) => {
   if (prod.wert === "aus" || staging.wert === "aus") risiko.push("« aus » POSÉ explicitement (retour voulu ?) : décision avant de rallumer");
   if (fa.profil) risiko.push(`visible : ${fa.profil}`);
   else if (!e.client.length) risiko.push("aucun écran : effet au serveur seulement");
-  for (const [o, x] of [["prod", prod], ["staging", staging]]) if (typeof x.wert === "string" && x.wert !== "aus" && x.wert !== e.ein) risiko.push(`${o} porte « ${x.wert} », le code allume avec « ${e.ein} » : à trancher`);
+  for (const [o, x] of [["prod", prod], ["staging", staging]]) if (typeof x.wert === "string" && x.wert !== "aus" && x.wert !== e.ein && !(e.autresValeurs || []).includes(x.wert)) risiko.push(`${o} porte « ${x.wert} », le code allume avec « ${e.ein} » : à trancher`);
   if (e.einQuelle.startsWith("présumé")) risiko.push("valeur d'allumage présumée « an » (aucune comparaison lue) : vérifier dans la fiche");
   return {
     cle: e.k, domaine: e.k.split(/[:.]/)[0], klasse: kl, klasse_warum: warum,
     fiche: e.fiche, titel: fa.titel, empfehlung: fa.empfehlung, wirkung: fa.wirkung, abhaengig: fa.abhaengig,
     valeur_ein: e.ein, valeur_ein_quelle: e.einQuelle, autres_valeurs: e.autresValeurs,
     prod: zustand(prod), prod_quelle: prod.quelle, staging: zustand(staging), staging_quelle: staging.quelle,
-    a_allumer: !["AN"].includes(zustand(prod)) || !["AN"].includes(zustand(staging)),
+    a_allumer: !/^AN/.test(zustand(prod)) || !/^AN/.test(zustand(staging)),
     code_en_prod: inProd, code_en_l: inInt,
     aus_explicite: e.ein !== "aus" && (prod.wert === "aus" || staging.wert === "aus"),
     precondition: vor || null,
@@ -233,7 +235,7 @@ function paramZeile(p) {
   const klasse = p.paie ? "PAIE" : p.projekt ? "PROJEKTE" : /DANGEREUX/.test(p.hinweis || "") ? "DANGEREUX" : "PARAMETER";
   const ist = (ort) => { const i = IST[ort]; if (!i || !i.app_config) return { wert: undefined, text: "non lu" };
     const z = i.app_config.find((x) => x.key === p.key); if (!z) return { wert: null, text: "absente" };
-    if (z.wert == null) return { wert: undefined, text: z.typ ? `${z.typ}, ${z.taille} signes (masqué)` : `présente, ${z.taille} signes (valeur non lue)` };
+    if (z.wert == null) return { wert: undefined, text: z.typ ? `${z.typ}, ${z.taille} signes (masqué${z.masque ? ` : ${z.masque}` : ""})` : `présente, ${z.taille} signes (valeur non lue)` };
     const leer = z.wert === 0 || z.wert === "" || (typeof z.wert === "object" && !Object.keys(z.wert).length);
     return { wert: z.wert, text: `${JSON.stringify(z.wert)}${leer ? " (VIDE/0)" : ""}` }; };
   const prod = ist("prod"), staging = ist("staging");
@@ -248,7 +250,8 @@ const andereZeilen = [...new Set(["prod", "staging"].flatMap((o) => (IST[o] && I
 const mindest = { prod: IST.prod && IST.prod.mindest || "non lu", staging: IST.staging && IST.staging.mindest || "non lu",
   was: "Mindestbestand je Artikel (PSA in state:verwaltung.psaArtikel[].mindest ; Material in state:material.artikel[].mindest) : un Artikel ohne Mindestbestand löst nie « Bestand niedrig » aus.",
   vorschlag: "pas de valeur inventée : la Material-/PSA-Verantwortung saisit le Mindestbestand des articles comptés « ohne_mindest » (écran Material / PSA) ; source = consommation réelle (Ausgaben der letzten 90 Tage), pas le code",
-  sql_ein: null };
+  sql_ein: null,
+  hinweis: "la sonde lit psaArtikel dans state:verwaltung et artikel dans state:material ; 0 article des deux côtés en prod = rien d'enregistré à ces chemins (ou les articles Material vivent ailleurs) : à confirmer avant de conclure « rien à régler »" };
 
 // ---- partie 3 : les signaux V2 ----------------------------------------------------------------------------------------------
 const schalterVon = new Map(schalter.map((s) => [s.cle, s]));
@@ -264,6 +267,10 @@ function schluesselFuerJob(job) {
   }
   const r = [...ks]; jobSchluessel.set(job, r); return r;
 }
+// fusions de tâches cron (signale_v2_cron_fusion) : ancien job → nouveau
+const FUSION = new Map();
+for (const n of migAlle) { const t = fs.readFileSync(path.join(W, "supabase/migrations", n), "utf8"); if (!t.includes("signale_v2_cron_fusion")) continue;
+  for (const m of t.matchAll(/\(\s*'([a-z0-9-]+)'\s*,\s*'[^']*'\s*,\s*array\[([^\]]*)\]/g)) for (const a of m[2].matchAll(/'([a-z0-9-]+)'/g)) FUSION.set(a[1], m[1]); }
 const signale = SIGNALE.map((s) => {
   const profile = s.ablauf === "*" ? BUERO.filter((p) => p !== "lohn") : s.an.filter((p) => BUERO.includes(p));
   const sonder = s.an.filter((p) => !BUERO.includes(p));
@@ -272,12 +279,19 @@ const signale = SIGNALE.map((s) => {
   for (const j of jobs) for (const k of schluesselFuerJob(j)) if (!schl.includes(k)) schl.push(k);
   const ohne = (ort) => { const i = IST[ort]; if (!i || !i.profile_aktiv) return null; return profile.filter((p) => !(i.profile_aktiv[p] > 0)); };
   const plan = (ort) => { const i = IST[ort]; if (!i || !i.signale_plan) return null; return i.signale_plan.includes(s.typ); };
-  const cron = (ort) => { const i = IST[ort]; if (!i || !i.cron) return null; return jobs.map((j) => ({ job: j, aktiv: j in i.cron ? i.cron[j] : "absent" })); };
-  const aus = (ort) => schl.filter((k) => { const z = schalterVon.get(k); return !z || !/^AN$/.test(z[ort]); });
+  const cron = (ort) => { const i = IST[ort]; if (!i || !i.cron) return null; return jobs.map((j) => {
+    if (j in i.cron) return { job: j, aktiv: i.cron[j] };
+    const neu = FUSION.get(j); if (neu && neu in i.cron) return { job: j, aktiv: i.cron[neu], wie: `fusionné dans ${neu}` };
+    const nach = Object.keys(i.cron).filter((n) => n.startsWith(`${j}-`)); if (nach.length) return { job: j, aktiv: nach.every((n) => i.cron[n]), wie: `remplacé par ${nach.join(", ")}` };
+    return { job: j, aktiv: "absent" }; }); };
+  const aus = (ort) => schl.filter((k) => { const z = schalterVon.get(k); return !z || !/^AN/.test(z[ort]); });
   const paie = s.an.includes("lohn") && s.an.length === 1;
   const braucht = [];
   braucht.push(`clé(s) : ${schl.join(", ")}`);
   if (s.typ === "assistent_relais") braucht.push("aucune ligne serveur voulue (signale_v2_plan) : la cloche existe déjà");
+  const cp = cron("prod"); if (cp) for (const c of cp) if (c.aktiv === "absent") braucht.push(`émetteur « ${c.job} » absent de cron.job (prod) : peut-être appelé par un autre job — à vérifier`); else if (c.aktiv === false) braucht.push(`tâche cron « ${c.job} » INACTIVE en prod`);
+  const nurRegel = (s.vorher || []).every((v) => /^(regel|browser):/.test(v));
+  if (plan("prod") === false) braucht.push(nurRegel ? "règle de la file (client) : pas de ligne serveur attendue" : "absent de signale_v2_plan (prod) : routé comme aujourd'hui");
   if (sonder.length) braucht.push(`destinataire relatif (${sonder.join(", ")}) : résolu à l'événement, pas de réglage`);
   return { typ: s.typ, name: s.name, kanal: s.kanal, ablauf: s.ablauf, an: s.an, profile_bureau: profile,
     frist: s.frist || null, schluessel: schl, schluessel_nicht_an_prod: aus("prod"), schluessel_nicht_an_staging: aus("staging"),
@@ -324,6 +338,7 @@ function md() {
   L.push("| Fichier | Contenu | Clés |", "|---|---|---|");
   for (const [n, v] of Object.entries(json.lots)) L.push(`| \`${n}\` | ${v.titre} | ${v.cles} |`);
   L.push("| `retour.sql` | retire les clés des lots | — |", "");
+  if (json.incertain.length) L.push(`**Liste incertaine (hors SQL)** — valeur d'allumage présumée, pas lue dans le code : ${json.incertain.map((z) => `\`${z.cle}\` (${z.klasse})`).join(" · ")}.`, "");
   const cell = (x) => String(x == null ? "—" : x).replace(/\|/g, "\\|").replace(/\n/g, " ");
   const zeile = (s) => `| \`${s.cle}\` | ${s.klasse} | ${s.fiche ? `[${path.basename(s.fiche)}](../schalter/${path.basename(s.fiche)})` : "aucune"} | ${cell(s.titel || s.wirkung)} | ${cell(s.empfehlung)}${s.abhaengig.length ? ` · liée : ${s.abhaengig.map((x) => `\`${x}\``).join(", ")}` : ""} | ${cell(s.klasse === "DANGEREUX" || s.klasse === "LOCAL" ? `**${s.klasse_warum}** · ${s.risque}` : s.risque)} | ${cell(s.prod)} | ${cell(s.staging)} | ${s.toucher && !s.aus_explicite && s.klasse !== "DANGEREUX" ? `\`${cell(s.sql_ein)}\`` : "— (pas de lot)"} |`;
   const KOPF = ["| Clé | Classe | Fiche | Effet de l'allumage | Empfehlung / ordre | Risque | Prod | Staging | SQL d'allumage |", "|---|---|---|---|---|---|---|---|---|"];
@@ -351,7 +366,7 @@ function md() {
   L.push("| Clé | Classe | Rôle | Prod | Staging | Proposé | Source | Note | SQL |", "|---|---|---|---|---|---|---|---|---|");
   for (const p of parameter) L.push(`| \`${p.key}\` | ${p.klasse} | ${p.was} | ${p.prod} | ${p.staging} | ${p.vorschlag == null ? "—" : `\`${JSON.stringify(p.vorschlag)}\``} | ${p.quelle || "—"} | ${p.hinweis || ""} | ${p.sql_ein ? `\`${p.sql_ein}\`` : "—"} |`);
   if (andereZeilen.length) L.push("", `Autres lignes app_config lues (hors liste ci-dessus, non proposées : technique ou données) : ${andereZeilen.map((k) => `\`${k}\``).join(", ")}.`);
-  L.push("", `**Mindestbestand** — ${mindest.was} Prod : ${JSON.stringify(mindest.prod)} · staging : ${JSON.stringify(mindest.staging)}. Proposition : ${mindest.vorschlag}.`, "");
+  L.push("", `**Mindestbestand** — ${mindest.was} Prod : ${JSON.stringify(mindest.prod)} · staging : ${JSON.stringify(mindest.staging)}. Proposition : ${mindest.vorschlag}. Note : ${mindest.hinweis}.`, "");
   L.push("## 3. Signaux V2 (signalPlan.js)", "");
   L.push(`Tous les signaux ne partent que sous \`${SIGNALE_V2_SCHALTER}\` = « an » ; un signal porté par une clé de plus ne part qu'avec elle. « Sans destinataire » = aucun compte actif du profil (lu par la sonde, \`profile_aktiv\`). Les signaux de paie restent exactement ceux d'aujourd'hui : ${PAIE_UNVERAENDERT.map((x) => `\`${x}\``).join(", ")}.`, "");
   L.push("| Type | Nom | Canal | Destinataires | Clés nécessaires | Clés pas AN (prod) | Profils sans titulaire (prod) | Ce qu'il faut |", "|---|---|---|---|---|---|---|---|");
@@ -367,7 +382,9 @@ function lot(titel, zeilen, ort) {
   L.push(ort === "kommentiert" ? "rollback;   -- à remplacer par commit après vérification de CHAQUE précondition" : "commit;");
   return `${L.join("\n")}\n`;
 }
-const allumable = (z) => z.toucher && z.a_allumer && !z.aus_explicite;
+const sicher = (z) => !z.valeur_ein_quelle.startsWith("présumé");
+const allumable = (z) => z.toucher && z.a_allumer && !z.aus_explicite && sicher(z);
+const INCERTAIN = schalter.filter((z) => z.toucher && z.a_allumer && !z.aus_explicite && !sicher(z) && z.klasse !== "DANGEREUX");
 const LOTE = {
   "1-hotfix-fix.sql": ["HOTFIX/FIX, code en prod, sans précondition", schalter.filter((z) => allumable(z) && z.klasse === "HOTFIX/FIX" && z.code_en_prod !== false && !z.precondition)],
   "2-concept-v2.sql": ["CONCEPT/V2, code en prod, sans précondition", schalter.filter((z) => allumable(z) && z.klasse === "CONCEPT/V2" && z.code_en_prod !== false && !z.precondition)],
@@ -379,6 +396,7 @@ const LOT_DIR = path.join(AUS, "einstellung-1218");
 const lotDateien = Object.fromEntries(Object.entries(LOTE).map(([n, [t, z, o]]) => [n, lot(t, z, o)]));
 const alleZ = Object.values(LOTE).flatMap(([, z]) => z);
 lotDateien["retour.sql"] = `-- EINSTELLUNG 1218 — RETOUR de tous les lots (retire les clés ; absente = AUS). NON APPLIQUÉ.\n-- Attention : retire aussi une clé qui était déjà AN avant le lot ; ne lancer que les lignes du lot à défaire.\nbegin;\n${alleZ.map((z) => z.sql_retour).join("\n")}\ncommit;\n`;
+json.incertain = INCERTAIN.map((z) => ({ cle: z.cle, klasse: z.klasse, raison: "valeur d'allumage présumée « an » : aucune comparaison lue dans le code ; à vérifier avant tout lot", fiche: z.fiche }));
 json.lots = Object.fromEntries(Object.entries(LOTE).map(([n, [t, z]]) => [n, { titre: t, cles: z.length }]));
 const neuJson = `${JSON.stringify(json, null, 1)}\n`;
 const neuMd = md();

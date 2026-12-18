@@ -38,6 +38,8 @@ export function schalterInventar(w) {
       const kz = [...vor.matchAll(/key\s*=\s*'([a-z0-9_]+)'/gi)].pop();
       e.zeilen.add(kz ? kz[1] : "read_from");
       const nach = m.s.slice(mm.index + mm[0].length, mm.index + mm[0].length + 120);
+      const nd = /^[^;]{0,120}?\)\s*,\s*'([a-z]+)'\s*\)\s*(=|<>|is\s+distinct\s+from|is\s+not\s+distinct\s+from)\s*'([a-z]+)'/i.exec(nach);
+      if (nd) { e.defaults = e.defaults || []; e.defaults.push({ standard: nd[1], op: nd[2].toLowerCase(), wert: nd[3] }); }
       const c = /^\s*\)?(?:\s*,\s*'[^']*'\s*\))?\s*(?:=|is\s+not\s+distinct\s+from)\s*'([^']+)'/i.exec(nach);
       if (c) plus(e.werte, c[1]);
       const i = /^\s*\)?\s*in\s*\(([^)]*)\)/i.exec(nach);
@@ -45,6 +47,14 @@ export function schalterInventar(w) {
     }
   }
   for (const c of src) {
+    // constantes : X = "<clé>" puis schalterAn(X) / an(X) (fichier qui importe schalterAn) / karte[X] === "<v>"
+    const mitSchalterAn = /schalterAn/.test(c.s);
+    for (const mm of c.s.matchAll(/\b([A-Za-z_][A-Za-z0-9_]*)\s*=\s*["']([a-z][a-z0-9_]*[:.][a-z0-9_.:]+)["']/g)) {
+      const [, name, k] = mm; if (!keySet.has(k)) continue;
+      const n = name.replace(/[$]/g, "\\$");
+      if (mitSchalterAn && new RegExp(`(schalterAn\\w*|\\ban)\\(\\s*${n}\\s*\\)`).test(c.s)) { const e = get(k); e.clients.add(c.f); plus(e.werte, "an"); }
+      for (const v of c.s.matchAll(new RegExp(`\\[\\s*${n}\\s*\\]\\s*===\\s*["']([^"']+)["']`, "g"))) { const e = get(k); e.clients.add(c.f); plus(e.werte, v[1]); }
+    }
     for (const mm of c.s.matchAll(/schalterAn\w*\(\s*["']([^"']+)["']\s*\)/g)) if (keySet.has(mm[1])) { const e = get(mm[1]); e.clients.add(c.f); plus(e.werte, "an"); }
     for (const mm of c.s.matchAll(/SCHALTER[A-Z0-9_]*\s*=\s*["']([^"']+)["']/g)) if (keySet.has(mm[1])) get(mm[1]).clients.add(c.f);
     for (const mm of c.s.matchAll(/\[\s*["']([^"']+)["']\s*\]\s*===\s*["']([^"']+)["']/g)) if (keySet.has(mm[1])) { const e = get(mm[1]); e.clients.add(c.f); plus(e.werte, mm[2]); }
@@ -58,6 +68,8 @@ export function schalterInventar(w) {
   for (const k of keys) {
     const ek = esc(k);
     const e = get(k); const werte = e.werte; const zeilen = e.zeilen; const migs = [...e.migs]; const clients = [...e.clients];
+    // Notschalter : coalesce(<clé>, 'an') = 'aus' → absente = AN ; seule « aus » coupe. Rien à allumer.
+    const nots = (e.defaults || []).length > 0 && e.defaults.every((d) => d.standard !== "aus" && (d.wert === "aus" && /^=|is not/.test(d.op)));
     const ce = cibleVon.get(k);
     let ein = null, einQuelle = null;
     const aus = new Set(["aus", "off", "false", "0", ""]);
@@ -70,7 +82,8 @@ export function schalterInventar(w) {
     if (!ein && docVal.has(k)) { const d = [...docVal.get(k).entries()].filter(([v]) => v !== "aus").sort((x, y) => y[1] - x[1]); if (d.length) { ein = d[0][0]; einQuelle = "read_from[…] écrit dans le code ou la fiche"; } }
     if (!ein) { ein = "an"; einQuelle = "présumé (convention schalterAn)"; }
     const zeile = zeilen.size ? [...zeilen] : ["read_from"];
-    out.push({ k, ein, einQuelle, autresValeurs: kand.slice(1).map(([v]) => v), zeile, migrations: migs, client: clients.slice(0, 4), fiche: f ? `docs/schalter/${f.n}` : null, ficheTexte: f ? f.s : "", keySet });
+    if (nots) { ein = (e.defaults[0] || {}).standard || "an"; einQuelle = "Notschalter : absente = « an » par défaut (coalesce dans la migration), seule « aus » coupe"; }
+    out.push({ k, ein, einQuelle, standardAn: nots, autresValeurs: kand.slice(1).map(([v]) => v), zeile, migrations: migs, client: clients.slice(0, 4), fiche: f ? `docs/schalter/${f.n}` : null, ficheTexte: f ? f.s : "", keySet });
   }
   return out;
 }
