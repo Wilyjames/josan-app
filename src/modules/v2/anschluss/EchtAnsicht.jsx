@@ -14,7 +14,7 @@ import { useMemo, useState } from "react"; import { fallStart } from "../ansicht
 import { tt } from "../../../i18n.js";
 import { V2Stil, NeuMarke, VerdiktChip, VerdiktBlock } from "../ansicht/Teile.jsx";
 import { datenWahl, v2EchteDatenAn } from "./schalter.js";
-import { echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise } from "./echt.js";
+import { echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise } from "./echt.js"; import { heuteVerdikte } from "./heuteDatiert.js"; import { appStandZeiten } from "./appStand.js";
 import { QuellenBand, useAppStand, heuteIso, Verweigert } from "./QuellenBand.jsx";
 import { useLeser } from "./leserHook.js";
 import { verdikteSicht, planSicht, doppeltSicht, vergleichSicht, kriseSicht } from "./sicht.js";   // LOT 4e : tout passe par le filtre de droits
@@ -22,11 +22,11 @@ import { MitFortschritt } from "./Fortschritt.jsx";
 import { SignalMarken } from "./SignalMarken.jsx"; import SeitSimulation from "./SeitSimulation.jsx";   // V2-MZ Lot C·D (concept:v2_warum_1218, AUS : null) ;   // R4 : les quatre gestes du signal V2 de la Schicht (clé AUS : rien)
 
 /** Lage : les verdicts réels (clé AN) ou la copie (`fiktiv`, clé AUS : exactement l'appel d'avant). */
-export function useV2Verdikte(fiktiv, { heute = null, runde = 0, voll = false } = {}) {   // pose l (V2MeinZwilling) : jour lu, « Erneut prüfen », choix entier ; défauts = l'appel d'avant
+export function useV2Verdikte(fiktiv, { heute = null, runde = 0, voll = false, heuteWoche = false } = {}) {   // pose l (V2MeinZwilling) : jour lu, « Erneut prüfen », choix entier ; défauts = l'appel d'avant
   const stand = useAppStand();
   const an = v2EchteDatenAn();
   const L = useLeser();
-  return useMemo(() => { void runde; const w = datenWahl({ an: () => an, fiktiv, echt: () => (L.darf.plan ? verdikteSicht(echteVerdikte(stand, { heute: heute || heuteIso() }), L) : []) }); return voll ? w : w.daten; }, [an, stand, fiktiv, L, heute, runde, voll]);
+  return useMemo(() => { void runde; const rechnen = (s) => (L.darf.plan ? verdikteSicht(echteVerdikte(s, { heute: heute || heuteIso() }), L) : []); let hw = null; const w = datenWahl({ an: () => an, fiktiv, echt: () => (heuteWoche ? (hw = heuteVerdikte(stand, heute || heuteIso(), L, rechnen, { am: appStandZeiten().weeks })).daten : rechnen(stand)) }); const w2 = hw && hw.grund && w.echt ? { ...w, grund: hw.grund } : w; return voll ? w2 : w2.daten; }, [an, stand, fiktiv, L, heute, runde, voll, heuteWoche]);   // V2-MZ Lot C·E (E1-396) : `heuteWoche` (Mein Zwilling, clé concept:v2_warum_1218) — jamais la semaine d'un autre écran sous « heute »
 }
 
 const Leer = ({ text }) => <p className="v2e-leise" data-v2-leer="">{tt(text)}</p>;
