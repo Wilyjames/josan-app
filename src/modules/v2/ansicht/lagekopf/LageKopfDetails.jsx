@@ -17,8 +17,10 @@ export function folgeDazu(glieder, { an = lageKopfDetailsAn } = {}) {
   return <span style={{ display: "block" }} data-v2-lage-folge="">{tt(folgeText(glieder))}</span>;   // dans le <p> de la ligne « davon fällig »
 }
 
-export function quellenPruefenDazu(verdikte, onWahl = null, { an = lageKopfDetailsAn } = {}) {
+export function quellenPruefenDazu(verdikte, onWahl = null, { an = lageKopfDetailsAn, gelesen = true } = {}) {
   if (!an()) return null;
+  // audit « nicht gelesen ≠ 0 » (18.12) : la Lage non lue n'a pas « 0 » source à vérifier — elle n'est pas lue
+  if (!gelesen) return <span className="v2e-leise" data-v2-lage-quellen-pruefen="nicht-gelesen">{`${tt("Quellen prüfen")} · ${tt("nicht gelesen")}`}</span>;
   const q = quellenPruefen(verdikte);
   const text = `${tt("Quellen prüfen")} · ${q.anzahl}`;
   return q.anzahl && onWahl
