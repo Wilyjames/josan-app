@@ -1,6 +1,6 @@
 // Banc du lecteur lesen/liste.js (FENÊTRE P · H6, clé planspiel:liste_1218).
 import { describe, it, expect } from "vitest";
-import { lesenListe, sortiere, filtere, arbeitsStand, listeAn, LISTE_SCHALTER, NUR_LISTE, SIMULATION_SATZ } from "../liste.js";
+import { lesenListe, kwLage, sortiere, filtere, arbeitsStand, listeAn, LISTE_SCHALTER, NUR_LISTE, SIMULATION_SATZ } from "../liste.js";
 import { lesenSignale } from "../signale.js";
 import { lesenAblaeufe } from "../ablaeufe.js";
 import Z from "../innen/zuordnung.gen.json";
@@ -160,5 +160,84 @@ describe("la clé", () => {
     expect(listeAn(() => "an")).toBe(false);
     expect(listeAn(() => { throw new Error("x"); })).toBe(false);
     expect(listeAn(null)).toBe(false);
+  });
+});
+
+// ---- LA LISTE SUIT LA KW (curseur de la ville) : passée = lu, courante, future = plan ; rien n'est relu ----------------------
+describe("la KW du curseur : passée, courante, future", () => {
+  const HEUTE = "2026-12-18";   // KW 51
+  const WOCHEN = { standard: "2026-12-14", wochen: [
+    { montag: "2026-12-07", kw: "50", gelesen: true, mit: [{ id: "bau.alt", name: "Altweg", schichten: 2, stunden: 16, projekt: { text: "ohne Projekt" }, zustand: { art: "ok", zeichen: "✓", wort: "alle Schichten bestätigt" }, leute: null }], ohne: [], ohneName: null },
+    { montag: "2026-12-14", kw: "51", gelesen: true, mit: [{ id: "bau.jetzt", name: "Jetztweg", schichten: 1, stunden: 8, projekt: { text: "ohne Projekt" }, zustand: { art: "offen", zeichen: "!", wort: "1 Schicht nicht bestätigt" }, leute: null }], ohne: [], ohneName: null },
+    { montag: "2026-12-21", kw: "52", gelesen: true, mit: [{ id: "bau.neu", name: "Neuweg", schichten: 3, stunden: 24, projekt: { text: "ohne Projekt" }, zustand: { art: "offen", zeichen: "!", wort: "3 Schichten nicht bestätigt" }, leute: null }], ohne: [], ohneName: null },
+    { montag: "2026-12-28", kw: "53", gelesen: false },
+  ] };
+  const k = (id, frist) => ({ kette: { id, kette: "funktion_folge", kontext: { folge: { modell: { id: "a_test", name: "Test-Ablauf A" }, schritte: [{ nr: 1, titel: "Erfassen", profil: "teamleiter" }, { nr: 2, titel: "Prüfen", profil: "chefin" }] } } },
+    lage: [{ nr: 1, stand: "erledigt" }, { nr: 2, stand: "offen", titel: "Prüfen", aufgabe: { deadline: frist } }] });
+  const DOSSIERS = { ketten: [k("k1", "2026-12-09"), k("k2", "2026-12-16"), k("k3", "2026-12-17"), k("k4", "2026-12-22")] };
+  const STARTS = { starts: [{ art: "planaenderung", am: "2026-12-16T09:00:00Z", gestartet: true }, { art: "planaenderung", am: "2026-12-08T09:00:00Z", gestartet: true },
+    { art: "neuer_auftrag", am: "2026-12-13T23:30:00Z", gestartet: true } /* dimanche 00:30 à Berlin = KW 51 */] };
+  const Q = (kw) => ({ baustellen: WOCHEN, kw,
+    ablaeufe: { eintraege: [{ art: "ablauf", id: "a_test", name: "Test-Ablauf A", von: 2, schritte: [] }, { art: "ablauf", id: "a_lohn", name: "Lohnlauf", von: 3, geschuetzt: true, schritte: [] }] },
+    signale: { eintraege: [{ art: "signal", id: "aufgabe_blockiert", name: "Aufgabe blockiert", an: ["chefin"], anzahl: 1 },
+      { art: "ereignis", id: "planaenderung", fakt: "planaenderung", bild: "planaenderung", name: "Planänderung", an: ["chefin"], anzahl: 1 },
+      { art: "ereignis", id: "neuer_auftrag", fakt: "neuer_auftrag", bild: "auftrag", name: "Neuer Auftrag", an: ["chefin"], anzahl: 1 }] },
+    dossiers: DOSSIERS, ereignisStarts: STARTS });
+  const zeile = (r, id) => r.zeilen.find((z) => z.id === id);
+
+  it("kwLage : la KW du curseur, sinon la semaine de départ ; passée / courante / future d'après heute", () => {
+    expect(kwLage(Q("2026-12-07"), HEUTE)).toMatchObject({ montag: "2026-12-07", kw: "50", zeit: "vergangen" });
+    expect(kwLage(Q(null), HEUTE)).toMatchObject({ montag: "2026-12-14", kw: "51", zeit: "aktuell" });
+    expect(kwLage(Q("2026-12-21"), HEUTE)).toMatchObject({ kw: "52", zeit: "zukunft" });
+    expect(kwLage(Q("2026-12-21"), null).zeit).toBeNull();
+    expect(kwLage(Q(null), HEUTE).wochen.map((w) => w.kw)).toEqual(["50", "51", "52", "53"]);
+    expect(kwLage({}, HEUTE)).toMatchObject({ montag: null, kw: null, wochen: [] });
+  });
+  it("KW passée : les Baustellen lues de cette KW ; Fristen verpasst encore ouvertes ; l'erledigt « nicht gelesen » ; starts lus", () => {
+    const r = lesenListe(Q("2026-12-07"), { profil: "chefin", heute: HEUTE });
+    expect(r).toMatchObject({ kw: "50", zeit: "vergangen" });
+    expect(r.zeilen.filter((z) => z.art === "baustelle").map((z) => z.id)).toEqual(["bau.alt"]);
+    expect(zeile(r, "ablauf:a_test")).toMatchObject({ zustand: "offen", kwZahl: 1, kwWort: "KW 50: 1 Frist verpasst, noch offen · Erledigtes: nicht gelesen" });
+    expect(zeile(r, "ereignis:planaenderung")).toMatchObject({ kwZahl: 1, kwWort: "KW 50: 1 Start" });
+    expect(zeile(r, "ereignis:neuer_auftrag").kwWort).toBe("KW 50: kein Start");
+  });
+  it("KW courante : Fristen ouvertes et dossiers en cours ; l'heure de Berlin range un start de dimanche soir", () => {
+    const r = lesenListe(Q("2026-12-14"), { profil: "chefin", heute: HEUTE });
+    expect(r.zeilen.filter((z) => z.art === "baustelle").map((z) => z.id)).toEqual(["bau.jetzt"]);
+    expect(zeile(r, "ablauf:a_test")).toMatchObject({ zustand: "offen", kwWort: "KW 51: 2 offene Fristen · 4 laufen" });
+    expect(zeile(r, "ereignis:planaenderung").kwWort).toBe("KW 51: 1 Start");
+    expect(zeile(r, "ereignis:neuer_auftrag").kwWort).toBe("KW 51: 1 Start");
+    expect(zeile(r, "signal:aufgabe_blockiert").kwWort).toBe("KW 51: Auftreten nicht gelesen");
+  });
+  it("KW future : le plan des Baustellen ; Fristen geplant ; un événement n'est pas encore arrivé", () => {
+    const r = lesenListe(Q("2026-12-21"), { profil: "chefin", heute: HEUTE });
+    expect(r.zeilen.filter((z) => z.art === "baustelle").map((z) => z.id)).toEqual(["bau.neu"]);
+    expect(zeile(r, "ablauf:a_test")).toMatchObject({ zustand: "katalog", kwWort: "KW 52: 1 Frist geplant" });
+    expect(zeile(r, "ereignis:planaenderung")).toMatchObject({ kwZahl: null, kwWort: "KW 52: noch nicht geschehen" });
+  });
+  it("KW non lue (53) : Baustellen « nicht gelesen », jamais 0", () => {
+    const r = lesenListe(Q("2026-12-28"), { profil: "chefin", heute: HEUTE });
+    expect(r.kw).toBe("53");
+    expect(r.zahl.baustelle).toBeNull();
+    expect(r.nichtGelesen.map((x) => x.art)).toEqual(["baustelle"]);
+  });
+  it("la paie : « Lohn: manuell », aucun compte ; dossiers ou starts non lus : « nicht gelesen »", () => {
+    const r = lesenListe({ ...Q("2026-12-14"), dossiers: null, ereignisStarts: { fehler: true } }, { profil: "chefin", heute: HEUTE });
+    expect(zeile(r, "ablauf:a_lohn")).toMatchObject({ kwWort: "KW 51: Lohn: manuell", kwZahl: null });
+    expect(zeile(r, "ablauf:a_test")).toMatchObject({ kwWort: "KW 51: nicht gelesen", kwZahl: null, zustand: "katalog" });
+    expect(zeile(r, "ereignis:planaenderung").kwWort).toBe("KW 51: Starts nicht gelesen");
+  });
+  it("les 50 derniers starts : une KW plus ancienne que le plus ancien lu = « nicht gelesen »", () => {
+    const viele = { starts: Array.from({ length: 50 }, (_, i) => ({ art: "planaenderung", am: `2026-12-${String(15 + (i % 3)).padStart(2, "0")}T08:00:00Z` })) };
+    const r = lesenListe({ ...Q("2026-12-07"), ereignisStarts: viele }, { profil: "chefin", heute: HEUTE });
+    expect(zeile(r, "ereignis:planaenderung")).toMatchObject({ kwZahl: null, kwWort: "KW 50: Starts nicht gelesen (älter als die letzten 50)" });
+    expect(zeile(lesenListe({ ...Q("2026-12-14"), ereignisStarts: viele }, { profil: "chefin", heute: HEUTE }), "ereignis:planaenderung").kwZahl).toBeNull();
+    const gedeckt = { starts: [...viele.starts.slice(1), { art: "planaenderung", am: "2026-12-10T08:00:00Z" }] };
+    expect(zeile(lesenListe({ ...Q("2026-12-14"), ereignisStarts: gedeckt }, { profil: "chefin", heute: HEUTE }), "ereignis:planaenderung")).toMatchObject({ kwZahl: 49, kwWort: "KW 51: 49 Starts" });
+  });
+  it("changer de KW ne touche pas aux entrées (même lecture, regardée autrement)", () => {
+    const q = Q("2026-12-07"); const avant = JSON.stringify(q);
+    for (const kw of ["2026-12-07", "2026-12-14", "2026-12-21"]) lesenListe({ ...q, kw }, { profil: "chefin", heute: HEUTE });
+    expect(JSON.stringify(q)).toBe(avant);
   });
 });

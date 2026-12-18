@@ -17,10 +17,13 @@ export function ausDerStadt(w = typeof window !== "undefined" ? window : {}) {
   const elemente = versuch(() => (typeof PL.ids === "function" ? PL.ids() : null), null);
   const spielt = versuch(() => !!(S && typeof S.stand === "function" && S.stand().spielt), false);
   const lesen = app.lesen || {};
+  const q = app._q && typeof app._q === "object" ? app._q : {};
   return {
     quellen: { baustellen: app.baustellen || null, kw, ablaeufe: lesen.ablaeufe || null, signale: lesen.signale || null, elemente,
+      dossiers: q.dossiers || null, ereignisStarts: q.ereignisStarts || null,
       namen: (id) => { try { const i = typeof PL.info === "function" ? PL.info(id) : null; return i && i.name ? i.name : null; } catch { return null; } },
       ...(typeof app.ablaufInnen === "function" ? { ablaufInnen: app.ablaufInnen } : {}), ...(app.selbst ? { selbst: app.selbst } : {}) },
+    heute: typeof app._heute === "string" ? app._heute : null,
     modus: spielt ? "spiel" : "echt",
     stand: uhr(app.gelesenAm || (app.baustellen && app.baustellen.gelesenAm) || null),
   };
@@ -32,4 +35,10 @@ export function inDerStadtOeffnen(id, w = typeof window !== "undefined" ? window
   try { if (typeof S.innen === "function" && S.innen(id)) return true; } catch { /* la fiche d'hier */ }
   try { if (typeof S.oeffne === "function") { S.oeffne(id); return true; } } catch { return false; }
   return false;
+}
+
+/** Choisit la KW dans la ville (son curseur, PL.bauWoche) : la ville repeint, aucune lecture. Sans ville : rien. */
+export function kwInDerStadt(montag, w = typeof window !== "undefined" ? window : {}) {
+  const PL = w.PL; if (!PL || typeof PL.bauWoche !== "function" || typeof montag !== "string" || !montag) return false;
+  try { PL.bauWoche(montag); return true; } catch { return false; }
 }

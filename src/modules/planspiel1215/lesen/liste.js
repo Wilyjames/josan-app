@@ -9,15 +9,23 @@
 //   quellen.ablaufInnen (id d'Ablauf) → id d'élément de la ville | null : l'intérieur d'un Ablauf du catalogue (PLANSPIEL-2) ;
 //                       absent ou null → la ligne dit « nur in der Liste », rien n'est inventé
 //   quellen.namen       (id d'élément) → le nom que la ville lui donne (PL.info) : pour un signal sans nom propre
+//   quellen.dossiers    app._q.dossiers (les dossiers en cours, déjà lus pour lesenAblaeufe) : les Fristen d'un Ablauf dans la KW
+//   quellen.ereignisStarts app._q.ereignisStarts (n3_ereignis_starts_lesen, déjà lu : les 50 derniers starts, `am`, `art`)
+//   LA KW : quellen.kw = le lundi du curseur de la ville (PL.bauWoche), sinon la semaine de départ des Baustellen ; `heute` dit si
+//   elle est passée (ce qui a été lu), courante ou future (le plan). Ce que la ville n'a pas pour cette KW → « nicht gelesen ».
+//   Changer de KW ne relit RIEN : tout vient des lectures déjà faites.
 //   quellen.mitarbeiter, quellen.selbst : pour namenRegel (bureau : les noms ; Mitarbeiter : « Du » ; sinon aucun nom)
 //  Ce qui n'est pas fourni → la catégorie est « nicht gelesen », jamais 0.
 // ============================================================
 import { namenRegel } from "./innen/_innen.js";
 
-export const LISTE_SCHALTER = "planspiel:liste_1218";
-export const NICHT_GELESEN = "nicht gelesen";
+import { NICHT_GELESEN } from "../liste/tor.js";
+import { kwVon, kwGrenzen, inKw } from "./innen/kw.js";
+import { dranLesen } from "./ablaeufe.js";
+import { id1217 } from "./katalog1217.js";
+export { LISTE_SCHALTER, NICHT_GELESEN, SIMULATION_SATZ, listeAn, arbeitsStand } from "../liste/tor.js";
+
 export const NUR_LISTE = "nur in der Liste";
-export const SIMULATION_SATZ = "Simulation · keine Änderungen am Einsatzplan";
 export const ARTEN = Object.freeze(["baustelle", "ablauf", "signal"]);
 export const ART_WORT = Object.freeze({ baustelle: "Baustelle", ablauf: "Ablauf", signal: "Signal" });
 export const SORTIERUNGEN = Object.freeze([
@@ -33,23 +41,81 @@ const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 const liste = (v) => (Array.isArray(v) ? v : []);
 const mehr = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 
-/** La clé, lue par la fonction de l'hôte (schalterAn). Seul `true` allume. */
-export function listeAn(an) {
-  try { return typeof an === "function" && an(LISTE_SCHALTER) === true; } catch { return false; }
-}
-
 function elementSet(e) {
   if (e instanceof Set) return e;
   if (Array.isArray(e)) return new Set(e.map(txt).filter(Boolean));
   return null;
 }
 
+// --- La KW -----------------------------------------------------------------------------------------------------------
+const START_GRENZE = 50;   // n3_ereignis_starts_lesen rend les 50 derniers starts (migration 20261213661000)
+const versuch = (f, sonst) => { try { return f(); } catch { return sonst; } };
+const kwNr = (montag) => { const k = kwVon(montag); return k ? String(Number(k.slice(6))) : null; };
+/** Le jour (Berlin) d'un horodatage ISO ; illisible → null. Pur : aucune horloge, seulement la date donnée. */
+function berlinTag(ts) {
+  if (typeof ts !== "string" || !ts) return null;
+  const d = new Date(ts); if (Number.isNaN(d.getTime())) return null;
+  try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(d); } catch { return null; }
+}
+
+/** La KW montrée : { montag, kw, zeit: vergangen | aktuell | zukunft | null, wochen: [{ montag, kw, gelesen }] (le curseur), grenzen }. */
+export function kwLage(quellen = {}, heute = null) {
+  const q = istObj(quellen) ? quellen : {};
+  const b = istObj(q.baustellen) ? q.baustellen : null;
+  const g = kwGrenzen(txt(q.kw) || (b ? txt(b.standard) : ""));
+  const h = typeof heute === "string" ? kwGrenzen(heute.slice(0, 10)) : null;
+  const zeit = g && h ? (g.von < h.von ? "vergangen" : g.von > h.von ? "zukunft" : "aktuell") : null;
+  const wochen = b && Array.isArray(b.wochen) ? b.wochen.filter((w) => istObj(w) && kwGrenzen(txt(w.montag)))
+    .map((w) => ({ montag: w.montag, kw: txt(w.kw) || kwNr(w.montag), gelesen: w.gelesen === true })) : [];
+  return { montag: g ? g.von : null, kw: g ? kwNr(g.von) : null, zeit, wochen, grenzen: g };
+}
+
+/** Les dossiers en cours par Ablauf (id du catalogue, 1216 ou 1217) : Map(id → Map(ketteId → pas ouvert)) ; non lu → null. */
+function dossiersJeAblauf(dossiers, heute) {
+  if (!istObj(dossiers) || !Array.isArray(dossiers.ketten)) return null;
+  const D = versuch(() => dranLesen(dossiers.ketten, { heute }), null);
+  if (!D) return null;
+  const m = new Map();
+  for (const x of liste(D && D.dran)) {
+    if (!x || !txt(x.ablaufId)) continue;
+    const neu = versuch(() => id1217(x.ablaufId), null);
+    for (const id of new Set([x.ablaufId, neu].filter(Boolean))) { const e = m.get(id) || new Map(); e.set(x.ketteId, x); m.set(id, e); }
+  }
+  return m;
+}
+
+function ablaufKw(je, id, lage, geschuetzt) {
+  if (!lage.grenzen) return { wort: `KW: ${NICHT_GELESEN}`, zahl: null };
+  const K = `KW ${lage.kw}`;
+  if (geschuetzt) return { wort: `${K}: Lohn: manuell`, zahl: null };
+  if (!je) return { wort: `${K}: ${NICHT_GELESEN}`, zahl: null };
+  const l = [...(je.get(id) || new Map()).values()];
+  const n = l.filter((x) => x.frist && inKw(x.frist, lage.grenzen)).length;
+  if (lage.zeit === "vergangen") return { wort: `${K}: ${n ? `${mehr(n, "Frist", "Fristen")} verpasst, noch offen` : "keine offene Frist"} · Erledigtes: ${NICHT_GELESEN}`, zahl: n };
+  if (lage.zeit === "zukunft") return { wort: `${K}: ${n ? `${mehr(n, "Frist", "Fristen")} geplant` : "keine Frist geplant"}`, zahl: n };
+  if (lage.zeit === "aktuell") return { wort: `${K}: ${n ? mehr(n, "offene Frist", "offene Fristen") : "keine offene Frist"} · ${l.length} ${l.length === 1 ? "läuft" : "laufen"}`, zahl: n };
+  return { wort: `${K}: ${n ? mehr(n, "Frist", "Fristen") : "keine Frist"}`, zahl: n };
+}
+
+function ereignisKw(starts, fakt, lage) {
+  if (!lage.grenzen) return { wort: `KW: ${NICHT_GELESEN}`, zahl: null };
+  const K = `KW ${lage.kw}`;
+  if (lage.zeit === "zukunft") return { wort: `${K}: noch nicht geschehen`, zahl: null };
+  if (!istObj(starts) || !Array.isArray(starts.starts)) return { wort: `${K}: Starts ${NICHT_GELESEN}`, zahl: null };
+  const l = starts.starts.filter(istObj).map((x) => ({ art: txt(x.art), tag: berlinTag(x.am) }));
+  const tage = l.map((x) => x.tag).filter(Boolean).sort();
+  // la lecture s'arrête aux 50 derniers : la KW n'est couverte que si le plus ancien start lu est AVANT son lundi
+  if (l.length >= START_GRENZE && tage.length && tage[0] >= lage.grenzen.von) return { wort: `${K}: Starts ${NICHT_GELESEN} (älter als die letzten ${START_GRENZE})`, zahl: null };
+  const n = l.filter((x) => x.art === txt(fakt) && x.tag && inKw(x.tag, lage.grenzen)).length;
+  return { wort: `${K}: ${n ? mehr(n, "Start", "Starts") : "kein Start"}`, zahl: n };
+}
+
 // --- Baustellen ------------------------------------------------------------------------------------------------------
-function baustellenZeilen(b, kw, namen) {
+function baustellenZeilen(b, lage, namen) {
   if (!istObj(b) || !Array.isArray(b.wochen)) return null;
-  const montag = txt(kw) || txt(b.standard);
-  const w = b.wochen.find((x) => istObj(x) && x.montag === montag) || null;
-  if (!w || w.gelesen !== true) return { kw: w ? txt(w.kw) || null : null, montag: montag || null, zeilen: null };
+  const montag = lage.montag;
+  const w = montag ? b.wochen.find((x) => istObj(x) && x.montag === montag) || null : null;
+  if (!w || w.gelesen !== true) return { kw: (w && txt(w.kw)) || lage.kw, montag, zeilen: null };
   const zeilen = [];
   for (const x of liste(w.mit)) {
     if (!istObj(x) || !txt(x.id)) continue;
@@ -73,11 +139,11 @@ function baustellenZeilen(b, kw, namen) {
     zeilen.push({ id: x.id, ziel: x.id, art: "baustelle", titel: txt(x.name) || NICHT_GELESEN, zustand: "ohne", zeichen: "○",
       wort: "keine Schicht in dieser KW", text: [wann, istObj(x.projekt) ? txt(x.projekt.text) : ""].filter(Boolean).join(" · ") || "keine Schicht in dieser KW" });
   }
-  return { kw: txt(w.kw) || null, montag, zeilen };
+  return { kw: txt(w.kw) || lage.kw, montag, zeilen };
 }
 
 // --- Abläufe ---------------------------------------------------------------------------------------------------------
-function ablaufZeilen(a, elemente, ablaufInnen) {
+function ablaufZeilen(a, elemente, ablaufInnen, lage, je) {
   if (!istObj(a) || !Array.isArray(a.eintraege)) return null;
   const zeilen = [];
   for (const e of a.eintraege) {
@@ -90,9 +156,11 @@ function ablaufZeilen(a, elemente, ablaufInnen) {
     const geschuetzt = e.geschuetzt === true;
     const teils = !geschuetzt && Array.isArray(e.schritte) && e.schritte.some((s) => s && s.geschuetzt === true);
     const zahlWort = n == null ? `Schritte: ${NICHT_GELESEN}` : mehr(n, "Schritt", "Schritte");
+    const kw = ablaufKw(je, e.id, lage, geschuetzt);
+    const drang = !geschuetzt && kw.zahl > 0 && lage.zeit !== "zukunft";   // une Frist offene dans cette KW : à voir d'abord
     zeilen.push({
       id: `ablauf:${e.id}`, ziel, art: "ablauf", titel: txt(e.name) || e.id,
-      zustand: geschuetzt ? "geschuetzt" : "katalog", zeichen: geschuetzt ? "🔒" : "≡",
+      zustand: geschuetzt ? "geschuetzt" : drang ? "offen" : "katalog", zeichen: geschuetzt ? "🔒" : drang ? "!" : "≡", kwWort: kw.wort, kwZahl: kw.zahl,
       wort: geschuetzt ? "Lohn: manuell" : zahlWort,
       text: [txt(e.text), geschuetzt ? zahlWort : "", teils ? "Geschützte Schritte bleiben manuell" : ""].filter(Boolean).join(" · "),
       ...(ziel ? {} : { hinweis: NUR_LISTE }),
@@ -111,7 +179,7 @@ function signalTitel(e, ziel, namen) {
 }
 
 // --- Signale et événements -------------------------------------------------------------------------------------------
-function signalZeilen(s, elemente, namen) {
+function signalZeilen(s, elemente, namen, lage, starts) {
   if (!istObj(s) || !Array.isArray(s.eintraege)) return null;
   const zeilen = [];
   for (const e of s.eintraege) {
@@ -121,7 +189,10 @@ function signalZeilen(s, elemente, namen) {
     const wort = zustand === "geschuetzt" ? "Lohn: manuell" : zustand === "nicht_gemessen" ? "Wer das bekommt: nicht gemessen"
       : zustand === "fuer_mich" ? "Kommt zu dir" : Number.isInteger(e.anzahl) ? `Geht an ${mehr(e.anzahl, "Profil", "Profile")}` : `Empfänger: ${NICHT_GELESEN}`;
     const offen = !elemente || elemente.has(ziel);
+    const kw = !lage.grenzen ? { wort: `KW: ${NICHT_GELESEN}`, zahl: null } : zustand === "geschuetzt" ? { wort: `KW ${lage.kw}: Lohn: manuell`, zahl: null }
+      : e.art === "ereignis" ? ereignisKw(starts, e.fakt, lage) : { wort: `KW ${lage.kw}: Auftreten ${NICHT_GELESEN}`, zahl: null };
     zeilen.push({
+      kwWort: kw.wort, kwZahl: kw.zahl,
       id: `${e.art}:${e.id}`, ziel: offen ? ziel : null, art: "signal", titel: signalTitel(e, ziel, namen),
       zustand, zeichen: { geschuetzt: "🔒", nicht_gemessen: "?", fuer_mich: "●", an: "→" }[zustand], wort,
       text: e.art === "ereignis" ? "Ereignis" : "Signal",
@@ -147,11 +218,11 @@ export function sortiere(zeilen, nach = "art") {
 export function filtere(zeilen, { art = null, suche = "" } = {}) {
   const q = txt(suche).toLocaleLowerCase("de");
   return liste(zeilen).filter((z) => (!ARTEN.includes(art) || z.art === art)
-    && (!q || [z.titel, z.wort, z.text, ...(z.wer || [])].some((t) => txt(t).toLocaleLowerCase("de").includes(q))));
+    && (!q || [z.titel, z.wort, z.text, z.kwWort, ...(z.wer || [])].some((t) => txt(t).toLocaleLowerCase("de").includes(q))));
 }
 
 /** Contrat des lecteurs : la liste des éléments de la ville. */
-export function lesenListe(quellen = {}, { profil = null, heute = null } = {}) {   // eslint-disable-line no-unused-vars
+export function lesenListe(quellen = {}, { profil = null, heute = null } = {}) {
   const q = istObj(quellen) ? quellen : {};
   const p = txt(profil);
   const elemente = elementSet(q.elemente);
@@ -163,32 +234,23 @@ export function lesenListe(quellen = {}, { profil = null, heute = null } = {}) {
     const k = r.karte();
     return k ? k[`mitarbeiter:${txt(n)}`] || null : null;
   };
-  const b = baustellenZeilen(q.baustellen, q.kw, namen);
-  const a = ablaufZeilen(q.ablaeufe, elemente, q.ablaufInnen);
-  const s = signalZeilen(q.signale, elemente, q.namen);
+  const lage = kwLage(q, heute);
+  const b = baustellenZeilen(q.baustellen, lage, namen);
+  const a = ablaufZeilen(q.ablaeufe, elemente, q.ablaufInnen, lage, dossiersJeAblauf(q.dossiers, heute));
+  const s = signalZeilen(q.signale, elemente, q.namen, lage, q.ereignisStarts);
   const teile = { baustelle: b ? b.zeilen : null, ablauf: a, signal: s };
   const zeilen = ARTEN.flatMap((k) => teile[k] || []);
   const zahl = Object.fromEntries(ARTEN.map((k) => [k, Array.isArray(teile[k]) ? teile[k].length : null]));
   const nichtGelesen = ARTEN.filter((k) => !Array.isArray(teile[k]));
   return {
     stand: zeilen.length ? "ok" : nichtGelesen.length === ARTEN.length ? "nicht_gelesen" : "leer",
-    kw: b ? b.kw : null,
-    montag: b ? b.montag : null,
+    kw: b ? b.kw : lage.kw,
+    montag: lage.montag,
+    zeit: lage.zeit,
+    wochen: lage.wochen,
     zeilen: sortiere(zeilen, "art"),
     zahl,
     ohneInnen: zeilen.filter((z) => !z.ziel).length,
     nichtGelesen: nichtGelesen.map((k) => ({ art: k, satz: `${ART_WORT[k]}: ${NICHT_GELESEN}` })),
   };
-}
-
-/** Le bandeau de l'état de travail : on regarde le réel, ou une simulation (« Was wäre », Probe, Spiel).
- *  modus "echt" | "simulation" | "probe" | "spiel" ; autre → « nicht gelesen » (jamais « Echt » par défaut). */
-export function arbeitsStand({ modus = null, stand = null } = {}) {
-  const m = txt(modus);
-  if (m === "echt") return { art: "echt", zeichen: "●", wort: "Echt", satz: stand ? `Echte Daten · Stand ${txt(stand)}` : `Echte Daten · Stand: ${NICHT_GELESEN}` };
-  if (m === "simulation" || m === "probe" || m === "spiel") {
-    const was = { simulation: "Was wäre", probe: "Probe", spiel: "Spiel" }[m];
-    return { art: "simulation", zeichen: "◐", wort: was, satz: SIMULATION_SATZ };
-  }
-  return { art: "nicht_gelesen", zeichen: "?", wort: "Arbeitsstand", satz: `Echt oder Simulation: ${NICHT_GELESEN}` };
 }

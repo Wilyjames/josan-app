@@ -33,6 +33,15 @@ export const LISTE_CSS = `.ps-liste-tor{display:block}
 .ps-liste .pl-wort{display:block;color:#E8F0F6}
 .ps-liste .pl-leer,.ps-liste .pl-nicht{color:#B9CEDC;font-size:.875rem;margin:.5rem 0 0}
 .ps-liste .pl-mehr{margin-top:.75rem}
+.ps-liste .pl-kwwahl{gap:.5rem;padding:.375rem .5rem;border-radius:.75rem;background:#101F2B;border:1px solid #1C3345}
+.ps-liste .pl-kwwahl b{min-width:4.5rem;text-align:center;color:#FFD27A}
+.ps-liste .pl-kwwahl button.kn{min-width:2.5rem;font-size:1.125rem}
+.ps-liste .pl-kwwahl button.kn:disabled{opacity:.4;cursor:default}
+.ps-liste .pl-kwwahl span{color:#B9CEDC;font-size:.8125rem;margin:0}
+.ps-liste .pl-kwwahl span[data-zeit="zukunft"]{color:#9FEAFF}
+.ps-liste .pl-kwwahl span[data-zeit="vergangen"]{color:#8FA6B8}
+.ps-liste .pl-kw{display:block;color:#9FEAFF}
+.ps-liste-laedt{color:#B9CEDC;font-size:.875rem;margin:.5rem 0}
 @media (max-width:30rem){.ps-liste{padding:.75rem}.ps-liste .pl-zeile{grid-template-columns:2rem 1fr}.ps-liste .pl-zeile em{grid-column:2}}`;
 const STIL_ID = "ps-liste-stil";
 export function stilSetzen() {

@@ -19,6 +19,7 @@ const BUEHNE = `
 import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import ListeTor from "src/modules/planspiel1215/liste/PlanspielListe.jsx";
+import { listeSchichtSetzen } from "src/modules/planspiel1215/liste/schicht.js";
 import { lesenSignale } from "src/modules/planspiel1215/lesen/signale.js";
 import { lesenAblaeufe } from "src/modules/planspiel1215/lesen/ablaeufe.js";
 const BAU = { standard: "2026-12-14", gelesenAm: "2026-12-18T21:40:00Z", wochen: [{ montag: "2026-12-14", kw: "51", gelesen: true,
@@ -26,14 +27,28 @@ const BAU = { standard: "2026-12-14", gelesenAm: "2026-12-18T21:40:00Z", wochen:
     { id: "bau.nord", name: "Nordbahnhof", schichten: 3, stunden: 24.5, projekt: { text: "Projekt: Testprojekt" }, zustand: { art: "offen", zeichen: "!", wort: "1 Schicht nicht bestätigt" }, leute: [{ name: "Test Person A" }, { name: "Test Person B" }] },
     { id: "bau.ahorn", name: "Ahornweg", schichten: 1, stunden: 8, projekt: { text: "ohne Projekt" }, zustand: { art: "ok", zeichen: "✓", wort: "alle Schichten bestätigt" }, leute: [{ name: "Test Person C" }] },
   ],
-  ohne: [{ id: "bau.zeder", name: "Zederstraße", zuletzt: "50", naechste: null, projekt: { text: "ohne Projekt" } }], ohneName: { schichten: 2 } }] };
+  ohne: [{ id: "bau.zeder", name: "Zederstraße", zuletzt: "50", naechste: null, projekt: { text: "ohne Projekt" } }], ohneName: { schichten: 2 } },
+  { montag: "2026-12-07", kw: "50", gelesen: true, mit: [{ id: "bau.alt", name: "Altweg", schichten: 2, stunden: 16, projekt: { text: "ohne Projekt" }, zustand: { art: "ok", zeichen: "✓", wort: "alle Schichten bestätigt" }, leute: null }], ohne: [], ohneName: null },
+  { montag: "2026-12-21", kw: "52", gelesen: true, mit: [{ id: "bau.neu", name: "Neuweg", schichten: 3, stunden: 24, projekt: { text: "ohne Projekt" }, zustand: { art: "offen", zeichen: "!", wort: "3 Schichten nicht bestätigt" }, leute: null }], ohne: [], ohneName: null }].sort((a, b) => a.montag.localeCompare(b.montag)) };
+const kette = (id, frist) => ({ kette: { id, kette: "funktion_folge", kontext: { folge: { modell: { id: ablaeufe.eintraege[0].id, name: "x" }, schritte: [{ nr: 1, titel: "Erfassen", profil: "teamleiter" }] } } }, lage: [{ nr: 1, stand: "offen", titel: "Erfassen", aufgabe: { deadline: frist } }] });
 const ablaeufe = lesenAblaeufe({}, { profil: null, heute: "2026-12-18" });
 const signale = lesenSignale({}, { profil: "chefin", heute: "2026-12-18" });
 const ids = ["bau.nord", "bau.ahorn", "bau.zeder", "bau.ohne-name", ...ablaeufe.eintraege.slice(0, 20).map((a) => "abl." + a.id), ...signale.eintraege.map((s) => s.art === "signal" ? "sig." + s.id : "ev." + s.bild)];
 window.__offen = []; window.__spielt = false;
-window.PL_APP = { baustellen: BAU, lesen: { ablaeufe, signale }, gelesenAm: "2026-12-18T21:40:00Z" };
-window.PL = { bauWoche: () => "2026-12-14", ids: () => ids, info: (id) => (id === "sig.bestand_niedrig" ? { name: "Bestand niedrig" } : null) };
+window.PL_APP = { baustellen: BAU, lesen: { ablaeufe, signale }, gelesenAm: "2026-12-18T21:40:00Z", _heute: "2026-12-18",
+  _q: { dossiers: { ketten: [kette("k1", "2026-12-09"), kette("k2", "2026-12-16"), kette("k3", "2026-12-22")] }, ereignisStarts: { starts: [{ art: "planaenderung", am: "2026-12-16T09:00:00Z" }, { art: "planaenderung", am: "2026-12-08T09:00:00Z" }] } } };
+window.__woche = "2026-12-14";
+window.PL = { bauWoche: (m) => { if (m === undefined) return window.__woche; window.__woche = m; return m; }, ids: () => ids, info: (id) => (id === "sig.bestand_niedrig" ? { name: "Bestand niedrig" } : null) };
 window.PL_SEITE = { innen: (id) => { window.__offen.push("innen:" + id); return true; }, oeffne: (id) => window.__offen.push("fiche:" + id), stand: () => ({ spielt: window.__spielt }) };
+// mode couche (monté par appDaten) : le conteneur de la ville, la ville dedans ; aucune enveloppe React
+window.__schicht = (an) => {
+  const w = document.getElementById("wurzel"); if (window.__root) { window.__root.unmount(); window.__root = null; }
+  w.innerHTML = '<div class="tor"><div class="ps1215-platz" data-anker="planspiel-1215"><div class="ps1215 stadt" data-anker="stadt">Karte der Stadt</div></div></div>';
+  const ort = w.querySelector('[data-anker="planspiel-1215"]');
+  const p1 = listeSchichtSetzen(ort, { profil: "chefin", an: () => an, takt: 100 });
+  const p2 = listeSchichtSetzen(ort, { profil: "chefin", an: () => an, takt: 100 });
+  window.__poignee = p1; return { null: p1 === null, gleich: p1 === p2 };
+};
 window.__zeigen = (an) => {
   const w = document.getElementById("wurzel"); if (window.__root) window.__root.unmount(); window.__root = createRoot(w);
   window.__root.render(h("div", { className: "tor" }, h(ListeTor, { profil: "chefin", an: () => an, takt: 100 }, h("div", { className: "stadt", "data-anker": "stadt" }, "Karte der Stadt"))));
@@ -65,6 +80,39 @@ async function knipsen(page, name) {
 }
 const L = '[data-anker="planspiel-liste"]';
 const BAND = '[data-anker="planspiel-liste.band"]';
+
+describe("Planspiel · Liste en couche (montée par appDaten) dans Chromium", () => {
+  for (const breite of [390, 1280]) for (const dunkel of [false, true]) {
+    const wo = `${breite}-${dunkel ? "dunkel" : "hell"}`;
+    it(`AUS rien ; AN bandeau + bascule au-dessus de la ville, ville cachée puis rendue, KW, abbauen · ${wo}`, async (ctx) => {
+      if (!c.browser) return ctx.skip(c.grund);
+      const page = await seite({ breite, dunkel });
+      const vorher = '<div class="tor"><div class="ps1215-platz" data-anker="planspiel-1215"><div class="ps1215 stadt" data-anker="stadt">Karte der Stadt</div></div></div>';
+      expect(await page.evaluate(() => window.__schicht(false))).toEqual({ null: true, gleich: true });
+      expect(await page.locator("#wurzel").innerHTML()).toBe(vorher);
+      expect(await page.evaluate(() => window.__schicht(true))).toEqual({ null: false, gleich: true });
+      await page.locator(BAND).waitFor();
+      expect(await page.locator("[data-ps-liste-schicht]").count()).toBe(1);
+      expect(await page.locator('[data-anker="planspiel-1215"] > :first-child').getAttribute("data-ps-liste-schicht")).toBe("");
+      await page.getByRole("button", { name: "Liste", exact: true }).click();
+      await page.locator(L).waitFor();
+      expect(await page.locator('[data-anker="stadt"]').isVisible()).toBe(false);
+      await page.getByRole("button", { name: "Vorige KW" }).click();
+      await page.locator('[data-anker="planspiel-liste.kw"]:has-text("KW 50")').waitFor();
+      await knipsen(page, `schicht-liste-${wo}`);
+      await page.locator(`${L} [data-art="baustelle"]`).click();
+      await page.locator(`${L} .pl-zeile`).first().click();
+      await page.locator('[data-anker="stadt"]').waitFor({ state: "visible" });
+      await page.waitForFunction(() => window.__offen.includes("innen:bau.alt"));
+      expect(await page.evaluate(breitOk).then(([s, w]) => s <= w)).toBe(true);
+      await page.evaluate(() => window.__poignee.abbauen());
+      expect(await page.locator("#wurzel").innerHTML()).toBe(vorher.replace('data-anker="stadt">', 'data-anker="stadt" style="">'));
+      expect(page.fehler).toEqual([]);
+      expect(page.anfragen).toEqual([]);
+      await page.context().close();
+    }, 120000);
+  }
+});
 
 describe("Planspiel · Liste dans Chromium", () => {
   for (const breite of [390, 1280]) for (const dunkel of [false, true]) {
@@ -109,6 +157,30 @@ describe("Planspiel · Liste dans Chromium", () => {
       if (await nur.count()) { await nur.click({ force: true }); expect(await page.locator(L).count()).toBe(1); expect(await page.evaluate(() => window.__offen.length)).toBe(1); }
       await page.locator(`${L} [data-art="signal"]`).click();
       for (const t of ["Lohn: manuell", "Bestand niedrig"]) expect(await page.locator(L).innerText()).toContain(t);
+      // ⑤ LA KW : le curseur de la liste = celui de la ville ; passée, future ; la ville déplacée → la liste suit ; 0 requête
+      await page.locator(`${L} [data-art="baustelle"]`).click();
+      const KWW = '[data-anker="planspiel-liste.kw"]';
+      expect(await page.locator(KWW).innerText()).toContain("KW 51");
+      await page.getByRole("button", { name: "Vorige KW" }).click();
+      await page.waitForFunction(() => window.__woche === "2026-12-07");
+      await page.locator(`${KWW}:has-text("KW 50")`).waitFor();
+      expect(await page.locator(KWW).innerText()).toContain("Vergangene KW · was gelesen wurde");
+      expect(await page.locator(`${L} .pl-zeile b`).allInnerTexts()).toEqual(["Altweg"]);
+      await page.locator(`${L} [data-art="ablauf"]`).click();
+      expect(await page.locator(L).innerText()).toContain("KW 50: 1 Frist verpasst, noch offen · Erledigtes: nicht gelesen");
+      await knipsen(page, `liste-kw50-${wo}`);
+      await page.evaluate(() => window.PL.bauWoche("2026-12-21"));   // la ville bouge son curseur
+      await page.locator(`${KWW}:has-text("KW 52")`).waitFor();
+      expect(await page.locator(KWW).innerText()).toContain("Kommende KW · der Plan");
+      expect(await page.locator(L).innerText()).toContain("KW 52: 1 Frist geplant");
+      expect(await page.getByRole("button", { name: "Nächste KW" }).isDisabled()).toBe(true);
+      await page.locator(`${L} [data-art="signal"]`).click();
+      expect(await page.locator(L).innerText()).toContain("KW 52: noch nicht geschehen");
+      await knipsen(page, `liste-kw52-${wo}`);
+      await page.getByRole("button", { name: "Vorige KW" }).click();
+      await page.locator(`${KWW}:has-text("KW 51")`).waitFor();
+      expect(await page.locator(L).innerText()).toContain("KW 51: 1 Start");
+      expect(page.anfragen).toEqual([]);
       // ③ un Spiel dans la ville
       await page.evaluate(() => { window.__spielt = true; });
       await page.waitForFunction(() => document.querySelector('[data-anker="planspiel-liste.band"]').getAttribute("data-art") === "simulation");
