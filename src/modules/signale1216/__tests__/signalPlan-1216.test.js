@@ -244,7 +244,7 @@ describe("⑧ le Planspiel lit la source sous la clé, AUS à l'octet", async ()
 describe("⑨ C8 K7 : les trous de K6 sous hotfix:signal_trous_1217 (AUS par défaut)", () => {
   const MIT = { ...AN, [TROUS_SCHALTER]: "an" };
   it("seul assistent_relais porte la clé ; le pas d4 existe ; aucune source d'avant reprise (la cloche reste telle quelle)", () => {
-    expect(SIGNALE.filter((s) => s.schalter).map((s) => [s.typ, s.schalter])).toEqual([["assistent_relais", TROUS_SCHALTER]]);
+    expect(SIGNALE.filter((s) => s.schalter && !(s.typ in C2_SCHALTER)).map((s) => [s.typ, s.schalter])).toEqual([["assistent_relais", TROUS_SCHALTER]]);
     const s = signalVon("assistent_relais");
     expect([s.ablauf, s.an, s.kanal, s.vorher]).toEqual(["d4_smart_relais_antwort#1", ["traeger"], "sofort", undefined]);
     expect(schrittVon(s.ablauf).profil).toBe("teamleiter");
@@ -265,5 +265,42 @@ describe("⑨ C8 K7 : les trous de K6 sous hotfix:signal_trous_1217 (AUS par dé
   });
   it("aucune ligne au serveur : le plan 20261216300000 ne nomme pas assistent_relais (master garde ses questions)", () => {
     expect(readFileSync("supabase/migrations/20261216300000_signale_v2.sql", "utf8")).not.toContain("assistent_relais");
+  });
+});
+
+// C2-BESOINS (compte 2, docs/plan-1217/compte2/besoins/BESOINS.md) : les signaux des branches C2, chacun sous SA clé
+// (AUS par défaut). Liste fermée : un signal sous une autre clé fait rougir ⑨ ; ici, chaque type présent porte la sienne.
+const C2_SCHALTER = Object.freeze({
+  lektion_revision: "concept:v2_signal_eintraege_1219", v2_falsch_bereit: "concept:v2_signal_eintraege_1219",
+  v2_nachweis_neu_pruefen: "concept:v2_signal_eintraege_1219", team_posten_ohne_loesung: "concept:v2_signal_eintraege_1219",
+  v2_pilot_anhalten: "concept:v2_pilot_1219", v2_vergleich_abweichung: "concept:v2_vergleich_1219",
+  rechnung_offen: "concept:v2_events_factures_1219", auftrag_geaendert: "concept:v2_events_factures_1219",
+  chat_problem: "zwilling:chat_ereignis_1219", stammdaten_unvollstaendig: "concept:v2_stammqualitaet_1219",
+  quelle_veraltet: "concept:v2_maxalter_1219",
+});
+
+describe("⑩ C2-BESOINS : chaque signal C2 sous sa clé, AUS à l'octet", () => {
+  const c2 = SIGNALE.filter((s) => s.typ in C2_SCHALTER);
+  it("chaque signal C2 présent porte exactement sa clé ; aucun ne reprend une source d'avant", () => {
+    for (const s of c2) expect([s.typ, s.schalter, (s.vorher || []).length]).toEqual([s.typ, C2_SCHALTER[s.typ], 0]);
+  });
+  it("clé C2 absente, « aus » ou autre : aucune lecture ne le voit (signale_v2 AN ou non)", () => {
+    for (const v of [undefined, "aus", "AN", "ein"]) {
+      for (const s of c2) {
+        const k = v === undefined ? AN : { ...AN, [s.schalter]: v };
+        expect(kanalFuer(s.typ, k)).toBeNull();
+        expect(planspielPlan(k).map((z) => z.typ)).not.toContain(s.typ);
+        for (const p of BUERO) expect(signaleFuerProfil(p, k).map((x) => x.typ)).not.toContain(s.typ);
+      }
+    }
+    expect(planspielPlan().map((z) => z.typ).filter((t) => t in C2_SCHALTER)).toEqual([]);
+  });
+  it("clé C2 « an » (et signale_v2 « an ») : le signal arrive au porteur, jamais à Lohn", () => {
+    for (const s of c2) {
+      const k = { ...AN, [s.schalter]: "an" };
+      expect(kanalFuer(s.typ, k)).toBe(s.kanal);
+      for (const p of s.an.filter((x) => BUERO.includes(x))) expect(signaleFuerProfil(p, k).map((x) => x.typ)).toContain(s.typ);
+      expect(signaleFuerProfil("lohn", k).map((x) => x.typ)).not.toContain(s.typ);
+    }
   });
 });

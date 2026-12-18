@@ -67,6 +67,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_equipe_1219", phase: "referenz", sieht: MOTOR, was: "Motor Team-Nachweis" },
   { key: "concept:v2_faisable_1219", phase: "referenz", sieht: MOTOR, was: "Motor Machbarkeit" },
   { key: "concept:v2_l0_1216", phase: "referenz", sieht: MOTOR, was: "Motor L0" },
+  { key: "concept:v2_maxalter_1219", phase: "referenz", sieht: MOTOR, was: "Gültigkeitsdauer der Quellen (maxAlter)" },   // C2-MONTAGES-C2 (F33)
   { key: "concept:v2_messen_1219", phase: "referenz", sieht: MOTOR, was: "Motor Nutzen-Kennzahlen" },
   { key: "concept:v2_modell_ebenen_1219", phase: "referenz", sieht: MOTOR, was: "Motor Modell-Ebenen" },
   { key: "concept:v2_niveau4_1219", phase: "referenz", sieht: MOTOR, was: "Motor Stufe 4" },
