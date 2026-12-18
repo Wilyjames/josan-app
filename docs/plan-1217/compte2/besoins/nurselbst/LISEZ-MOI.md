@@ -92,7 +92,7 @@ Le détail est dans `preuve/empreintes-resume.md`.
 
 ## Bancs
 
-Chaque fichier a été lancé seul, avec `--maxWorkers=1`, en `TZ=UTC` puis en `TZ=Europe/Berlin`. Contrôle `grep -E 'failed|skipped|:: *$'`. Les journaux sont dans `preuve/`.
+Chaque fichier a été lancé seul, avec `--maxWorkers=1`, en `TZ=UTC` puis en `TZ=Europe/Berlin`. Contrôle `grep -E 'failed|skipped|:: *$'`. Les journaux sont dans `preuve/bancs-*-journal.txt`.
 
 Liste lancée :
 - les 23 lecteurs innen (`lesen/innen/__tests__/*`) ;
