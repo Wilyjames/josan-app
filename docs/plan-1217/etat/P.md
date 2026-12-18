@@ -84,7 +84,8 @@ Sha de test : **4b5d042964** (P1 + P2 + P3, toutes les nouveautés derrière des
   24/24 ; pupitre-regeln (liste des RPC + 3 gestes) 17/17 ; t12-etat-cible (entrée hotfix:alt_weg_1217 manquante, rouge DÉJÀ
   sur pose j) 6/6. Berlin (arbre corrigé) : 110/111, seul rouge = signale1216 tagesbericht-erinnerung-buero (connu, corrigé
   par V2 1089c3e20f). Sha code 817138b754.
-  EN COURS : planspiel-1215-sicherheit UTC puis Berlin.
+  planspiel-1215-sicherheit (arbre 817138b754, client = 646816066f) : UTC 9/9 (1 049 s), Berlin 9/9 (1 044 s).
+  → « P LOT 5 PRÊT ». Pose : migration 20261218450000 staging puis prod (clé AUS = sans effet), puis la clé quand voulue.
 
 ## FUTUR
 1. Résultats du banc et de la série → consigner ici → « P LOT 1 PRÊT », « P LOT 2 PRÊT », « P LOT 3 PRÊT » (même sha).
