@@ -71,3 +71,10 @@ Paie : rien lu (ni woche.js, ni lohn*, ni vertretungQuelle.js ; banc `anschluss-
   sinon l'ancien juge demande au serveur : ici la source reste « nicht gelesen »). Lecture des données : même porte storage.
 - Effet : avec Wochenplan, Stammdaten, Qualifikationen, Abwesenheiten, Dokumente et Schulungen lus, un verdict réel peut être
   « bereit » (la Schicht complète, titrée, disponible, sans conflit).
+
+## Correctif de couverture sur le chemin réel (V2-RACCORD LOT 4d)
+- `hotfix:abdeckung_1214` (AN en prod) est appliqué par la lecture réelle (`echt.js` `lauf` → `anschlussLesen({ abdeckungAn })`),
+  la clé lue par la carte read_from déjà chargée (lib/schalterKarte.js), aucune ligne dans les hôtes. La clé entre dans la clé du cache.
+- `anschluss/juges/abdeckung.js` : `scheinLage` (ja : registre OU Prüfung valable et contrôlée au dossier ; abgelaufen : titre expiré
+  sans Prüfung ; offen : rien → « zu bestätigen ») et `nurNichtGeprueft`, réécrits sans paie ; empreinte de lib/hotfixAbdeckung1214.js.
+  Cas : `juges/__tests__/abdeckung-1218.test.js` (S01–S16, N01–N06). AUS : la règle d'avant, bit pour bit.

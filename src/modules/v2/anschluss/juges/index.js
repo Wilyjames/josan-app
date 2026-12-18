@@ -22,6 +22,8 @@ import { slug, clean } from "../../../../lib/format.js";
 import { isoDay } from "../../../../lib/dates.js";
 import { maPlanbarOhneLohn } from "./dokumente.js";
 export { maPlanbarOhneLohn, maPlanbarLokal } from "./dokumente.js";
+import * as ABDECKUNG from "./abdeckung.js";   // cycle sûr : utilisé à l'appel seulement
+export { scheinLage, nurNichtGeprueft, pruefungDeckt, hfAbdeckungAn, HF_ABDECKUNG_SCHALTER } from "./abdeckung.js";
 
 export const NICHT_GELESEN = "nicht gelesen";
 
@@ -106,6 +108,9 @@ export const RICHTER_OHNE_LOHN = Object.freeze({
     return abwesendAm(ma, antraege, iso) === true ? Object.freeze({ abwesend: true }) : null;   // l'objet ne porte pas le motif
   },
   maPlanbar: maPlanbarOhneLohn,   // LOT 4c : le dossier personnel (juges/dokumente.js)
+  // LOT 4d : hotfix:abdeckung_1214 — utilisés par personal/lesen SEULEMENT quand abdeckungAn (clé lue par echt.js)
+  scheinLage: (...a) => ABDECKUNG.scheinLage(...a),
+  nurNichtGeprueft: (u) => ABDECKUNG.nurNichtGeprueft(u),
   schulungAm: (quelle, ma, iso) => {
     const schulungen = Array.isArray(quelle) ? quelle : quelle && quelle.schulungen;
     return inSchulungAm(ma, schulungen, iso) === true ? Object.freeze({ schulung: true }) : null;

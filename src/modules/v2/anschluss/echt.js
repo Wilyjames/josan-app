@@ -8,7 +8,7 @@
 //  PUR : aucune horloge (le jour « heute » est passé par l'écran).
 // ============================================================
 import { anschlussLesen } from "./lesen.js";
-import { RICHTER_OHNE_LOHN } from "./juges/index.js";
+import { RICHTER_OHNE_LOHN, hfAbdeckungAn } from "./juges/index.js";
 import { mitDatenstand, zustandZeile, fehlendeQuellen } from "./datenFehlen.js";
 import { personalPruefen } from "../personal/motor.js";
 import { koennenTeilen } from "../personal/fragen.js";
@@ -60,14 +60,15 @@ const FELDER = ["weeks", "sd", "verf", "antraege", "qualis", "fuhrpark", "materi
 /** La lecture ET le calcul personal de la semaine, mémorisés : → { a, von, bis, gelesen, r }. Ne pas muter le résultat. */
 export function lauf(stand, { heute = "" } = {}) {
   const s = stand || {};
-  const k = [...FELDER.map((f) => s[f] ?? null), String(heute || ""), !!stand];
+  const abdeckungAn = hfAbdeckungAn();   // LOT 4d : hotfix:abdeckung_1214, carte read_from déjà lue (AN en prod)
+  const k = [...FELDER.map((f) => s[f] ?? null), String(heute || ""), !!stand, abdeckungAn];
   const hit = CACHE.find((e) => e.k.every((x, i) => x === k[i]));
   if (hit) return hit.wert;
   const { von, bis } = wocheWaehlen(stand, heute);
   const a = anschlussLesen({ weeks: s.weeks ?? null, sd: s.sd ?? null, verf: s.verf ?? null, antraege: s.antraege ?? null, qualis: s.qualis ?? null,
     fuhrpark: s.fuhrpark ?? null, material: s.material ?? null, unterkuenfte: s.unterkuenfte ?? null, katalog: s.katalog ?? null, schulungen: s.schulungen ?? null,
     maDokumente: s.maDokumente ?? null, dokumentTypen: s.dokumentTypen ?? null },
-  { von, bis, richter: RICHTER_OHNE_LOHN });   // LOT 4b : juges sans paie + parts du relais
+  { von, bis, richter: RICHTER_OHNE_LOHN, abdeckungAn });   // LOT 4b : juges sans paie + parts du relais ; LOT 4d : correctif de couverture
   const r = personalPruefen(a.eingabe);
   zaehler += 1;
   const wert = Object.freeze({ a, von, bis, gelesen: !!stand, r });
