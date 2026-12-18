@@ -6,7 +6,8 @@
 //  Module PUR (garde H4 ④) : ni React, ni Supabase, ni fetch, ni horloge, ni paie. Tout arrive dans `quellen`, déjà lu par
 //  l'app ; l'hôte le passe sous cette forme (une ligne par fait ; champ `ma` = l'id du Mitarbeiter, jamais son nom) :
 //   · mitarbeiter      [{ id, name }]                         Stammdaten (la liste des Mitarbeiter de l'app)
-//   · schichten        [{ ma, datum, baustelle, abwesend }]   Wochenplan (Einsatztabelle) ; une absence : abwesend = true
+//   · schichten        [{ ma, datum, baustelle, baustelleName?, abwesend }]   Wochenplan (Einsatztabelle, ou _schichten.js#schichtenAusWeeks :
+//                      baustelleName prime pour l'affichage) ; une absence : abwesend = true
 //   · antraege         [{ ma, art, status, datum | von, bis }] Anträge
 //   · tankanfragen     [{ ma, datum, status }]                Kraftstoff (Tankanfragen)
 //   · tagesberichte    [{ ma, datum, status }]                Tagesberichte
@@ -121,7 +122,7 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
     const anzeige = (namenKarte && namenKarte[`mitarbeiter:${id}`]) || `Mitarbeiter ${nummer.get(id) || "?"}`;
     const schichten = map(von("schichten", id, inW), (z) => (z.abwesend === true || /abwesen|urlaub|krank/i.test(txt(z.art))
       ? { datum: tag(z.datum), abwesend: true, text: ABWESEND }
-      : { datum: tag(z.datum), baustelle: txt(z.baustelle) || null }));
+      : { datum: tag(z.datum), baustelle: txt(z.baustelleName) || txt(z.baustelle) || null }));
     const baustellen = Array.isArray(schichten) ? [...new Set(schichten.map((s) => s.baustelle).filter(Boolean))].sort() : NICHT_GELESEN;
     const antraege = map(von("antraege", id, imZeitraum), (z) => { const art = antragArt(z.art); return art ? { art, status: txt(z.status) || null, datum: tag(z.datum) || tag(z.von) } : null; });
     const kraftstoff = map(von("tankanfragen", id, inW), (z) => ({ datum: tag(z.datum), status: txt(z.status) || null }));
