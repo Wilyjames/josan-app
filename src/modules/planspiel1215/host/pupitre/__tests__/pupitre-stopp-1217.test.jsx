@@ -1,11 +1,11 @@
 // ============================================================
-//  PUPITRE 1217 · LOT 4 STOPP JE BEREICH (clé planspiel:pupitre_stopp_1217) — banc.
+//  PUPITRE 1217 · STOPP JE BEREICH (clé planspiel:pupitre_stopp_1217) — banc client (LOT 5 : Stopp dur, serveur).
 //   ① AUS : le Steuerpult d'avant à l'octet (rendu) ;
-//   ② qui stoppe : la Geschäftsführung seule (et darf du serveur) ; Lohn : « kein Stopp nötig », jamais réglé ;
-//   ③ le plan : chaque Ablauf réglable à 0, la Selbstständigkeit du Bereich à 1 (Geld jamais) ; état lu « gestoppt » ;
-//   ④ « Wieder starten » : exact dans la session ; sinon au plafond et Bereich à 4 (jamais baisser) ;
-//   ⑤ exécution par les portes existantes, Grund « Stopp <Bereich>: … », arrêt au premier refus.
-//  DONNÉES INVENTÉES, aucun nom.
+//   ② qui stoppe : la Geschäftsführung seule (profil + darf du serveur) ; Lohn « kein Stopp nötig » ;
+//   ③ la lecture du serveur (zwilling_bereich_stopp_lesen) ; refus → « nicht gemessen », jamais un état inventé ;
+//   ④ les portes : zwilling_bereich_stopp_setzen / _aufheben / _lesen, nommées en clair, présentes dans les migrations ;
+//      aucune ligne de réglage écrite par le Stopp (plus d'appel zwilling_ablauf_stufe_setzen).
+//  Le serveur est prouvé par le banc pglite « bereich-stopp-pglite » (vernetzung). DONNÉES INVENTÉES, aucun nom.
 // ============================================================
 import { describe, it, expect, vi } from "vitest";
 import fs from "node:fs";
@@ -14,18 +14,18 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import Pupitre from "../Pupitre.jsx";
 import StoppLeiste, { STOPP_CSS } from "../StoppLeiste.jsx";
-import { STOPP_BEREICH_STUFE, stoppZustand, stoppPlan, startPlan, stoppGrund } from "../stopp.js";
-import { planAnwenden, grundOk } from "../regeln.js";
-import { pupitreLesen, DOMAENEN, reglerDeckel } from "../../../lesen/pupitre.js";
+import { STOPP_BEREICHE, stoppAus, stoppGrund, seitText } from "../stopp.js";
+import { pultPorten } from "../../../../zwillingRegler/vernetzung/pultPorten.js";
+import { pupitreLesen, DOMAENEN } from "../../../lesen/pupitre.js";
 import GEN from "../../../lesen/pupitre.gen.json";
 import { PUPITRE_STOPP_SCHALTER, pupitreStoppAn } from "../../schalter.js";
 
 vi.setConfig({ testTimeout: 120000 });
 const WURZEL = path.resolve(__dirname, "../../../../../..");
-const AN = { "concept:vernetzung_1217": "an", "vernetzung:ausfuehrer_1217": "an", "vernetzung:ereignis_1217": "an", "vernetzung:kette_1217": "an", ...Object.fromEntries(DOMAENEN.map((d) => [`vernetzung:wirkung_${d}_1217`, "an"])) };
-const lesen = (stufen = {}, darf = true, autopilot = { plan: 3, geld: 2, verw: 4 }) => pupitreLesen({ gen: GEN, karte: AN, ablaufStufen: { stufen, darf }, autopilot, auftraege: [] });
-const gruppe = (p, id) => p.domaenen.find((g) => g.id === id);
-const nullen = (ids) => Object.fromEntries(ids.map((id) => [id, { stufe: 0, quelle: "eigen" }]));
+const AN = { "concept:vernetzung_1217": "an", "vernetzung:ausfuehrer_1217": "an", "vernetzung:kette_1217": "an", ...Object.fromEntries(DOMAENEN.map((d) => [`vernetzung:wirkung_${d}_1217`, "an"])) };
+const pult = () => pupitreLesen({ gen: GEN, karte: AN, ablaufStufen: { stufen: {}, darf: true }, autopilot: { plan: 3 }, auftraege: [] });
+const LESEN = { an: true, gestoppt: { plan: { seit: "2026-12-18T13:05:00Z", grund: "Banc" } }, darf: true };
+const leiste = (profil, start = LESEN) => r(h(StoppLeiste, { pult: pult(), profil, start, porten: {}, neuLesen: async () => {} }));
 
 describe("① AUS : rien ne change", () => {
   it("la clé : seul « an » allume", () => {
@@ -35,100 +35,70 @@ describe("① AUS : rien ne change", () => {
     expect(pupitreStoppAn((k) => k === PUPITRE_STOPP_SCHALTER)).toBe(true);
   });
   it("Steuerpult : même HTML sans la clé et clé AUS ; clé AN : « Stopp je Bereich »", () => {
-    const p = lesen();
+    const p = pult();
     const ohne = r(h(Pupitre, { start: p, profil: "chefin" }));
     expect(r(h(Pupitre, { start: p, profil: "chefin", stoppAn: () => false }))).toBe(ohne);
     expect(ohne).not.toContain("Stopp je Bereich");
-    const an = r(h(Pupitre, { start: p, profil: "chefin", stoppAn: () => true }));
-    expect(an).toContain("Stopp je Bereich");
-    expect(an).not.toMatch(/<select/i);
+    expect(r(h(Pupitre, { start: p, profil: "chefin", stoppAn: () => true, stoppPorten: { stoppLesen: async () => LESEN } }))).toContain("Stopp je Bereich");
   });
 });
 
 describe("② qui stoppe", () => {
-  it("Geschäftsführung + darf : un bouton « Stopp » par Bereich (10), Lohn « kein Stopp nötig »", () => {
-    const html = r(h(StoppLeiste, { pult: lesen(), profil: "chefin", porten: {}, neuLesen: async () => {} }));
-    expect((html.match(/data-geste="pupitre-stopp"/g) || []).length).toBe(DOMAENEN.length);
+  it("Geschäftsführung + darf : 9 « Stopp », 1 « Wieder starten » (Planung, avec l'heure de Berlin), Lohn « kein Stopp nötig »", () => {
+    const html = leiste("chefin");
+    expect((html.match(/data-geste="pupitre-stopp"/g) || []).length).toBe(STOPP_BEREICHE.length - 1);
+    expect((html.match(/data-geste="pupitre-start"/g) || []).length).toBe(1);
+    expect(html).toContain('data-bereich="plan" data-zustand="gestoppt"');
+    expect(html).toContain("seit 18.12., 14:05");
     expect(html).toContain("kein Stopp nötig");
-    expect(html).toContain("Ein Stopp hält neue Starts an; was schon gesendet ist, bleibt nachprüfbar.");
+    expect(html).not.toMatch(/<select/i);
   });
   it("Administrator, autre profil, darf false : l'état se voit, aucun bouton", () => {
-    for (const [profil, darf] of [["master", true], ["teamleiter", true], ["chefin", false]]) {
-      const html = r(h(StoppLeiste, { pult: lesen({}, darf), profil, porten: {}, neuLesen: async () => {} }));
+    for (const [profil, start] of [["master", LESEN], ["teamleiter", LESEN], ["chefin", { ...LESEN, darf: false }]]) {
+      const html = leiste(profil, start);
       expect(html).not.toContain("<button");
+      expect(html).toContain("gestoppt");
       expect(html).toContain(profil === "chefin" ? "der Server hat das Recht nicht bestätigt" : "Stoppen: nur die Geschäftsführung.");
-      expect(html).toContain("läuft");
     }
   });
 });
 
-describe("③ le plan du Stopp", () => {
-  it("chaque Ablauf réglable du Bereich à 0, la Selbstständigkeit à 1 ; jamais la paie", () => {
-    const p = lesen();
-    const g = gruppe(p, "plan");
-    const plan = stoppPlan(g);
-    const regelbar = g.ablaeufe.filter((a) => !a.paie && reglerDeckel(a) != null);
-    expect(plan.ablaeufe.map((x) => x.id).sort()).toEqual(regelbar.map((a) => a.id).sort());
-    expect(plan.ablaeufe.every((x) => x.nach === 0)).toBe(true);
-    expect(plan.bereiche).toEqual([{ domaene: "plan", bereich: "planung", von: 3, nach: STOPP_BEREICH_STUFE }]);
-    expect(stoppPlan({ id: "lohn", ablaeufe: p.lohn.ablaeufe })).toEqual({ bereiche: [], ablaeufe: [] });
-    for (const a of p.lohn.ablaeufe) expect(stoppPlan(g).ablaeufe.some((x) => x.id === a.id)).toBe(false);
+describe("③ la lecture", () => {
+  it("refus du serveur ou réponse vide → « nicht gemessen », aucun bouton", () => {
+    for (const x of [null, { fehler: true, code: "55000" }, {}]) {
+      expect(stoppAus(x).gelesen).toBe(false);
+      const html = leiste("chefin", x || { fehler: true });
+      expect(html).toContain("Stopp je Bereich: nicht gemessen");
+      expect(html).not.toContain("<button");
+    }
+    expect([...stoppAus({ gestoppt: { plan: {}, lohn: {}, x: {} }, darf: true }).gestoppt]).toEqual(["plan"]);
   });
-  it("Geld : jamais la Selbstständigkeit (décision Lexoffice), ses Abläufe oui", () => {
-    const g = gruppe(lesen(), "geld");
-    const plan = stoppPlan(g);
-    expect(plan.bereiche).toEqual([]);
-    expect(plan.ablaeufe.length).toBe(g.ablaeufe.filter((a) => !a.paie).length);
-  });
-  it("état lu : läuft → teilweise → gestoppt ; un Bereich arrêté n'a plus rien à arrêter", () => {
-    const ids = gruppe(lesen(), "plan").ablaeufe.filter((a) => !a.paie).map((a) => a.id);
-    expect(stoppZustand(gruppe(lesen(), "plan")).zustand).toBe("laeuft");
-    const teil = stoppZustand(gruppe(lesen(nullen(ids.slice(0, 2))), "plan"));
-    expect([teil.zustand, teil.aus, teil.gesamt]).toEqual(["teilweise", 2, ids.length]);
-    const ganz = gruppe(lesen(nullen(ids), true, { plan: 1 }), "plan");
-    expect(stoppZustand(ganz).zustand).toBe("gestoppt");
-    expect(stoppPlan(ganz)).toEqual({ bereiche: [], ablaeufe: [] });
-    const html = r(h(StoppLeiste, { pult: lesen(nullen(ids), true, { plan: 1 }), profil: "chefin", porten: {}, neuLesen: async () => {} }));
-    expect(html).toContain("Wieder starten");
-  });
-});
-
-describe("④ Wieder starten", () => {
-  it("dans la session : exactement les valeurs d'avant, ordre inverse", () => {
-    const gemacht = [{ art: "bereich", domaene: "plan", bereich: "planung", vorher: 3, nach: 1 }, { art: "ablauf", id: "a1", titel: "A", vorher: 2, nach: 0 }, { art: "ablauf", id: "a2", titel: "B", vorher: null, nach: 0 }];
-    const s = startPlan(null, gemacht);
-    expect(s.genau).toBe(true);
-    expect(s.plan).toEqual({ bereiche: [{ domaene: "plan", bereich: "planung", von: 1, nach: 3 }], ablaeufe: [{ id: "a1", titel: "A", von: 0, nach: 2 }] });
-  });
-  it("après rechargement : chaque Ablauf arrêté à son plafond, Bereich à 4 ; dit « nicht mehr bekannt »", () => {
-    const ids = gruppe(lesen(), "plan").ablaeufe.filter((a) => !a.paie).map((a) => a.id);
-    const g = gruppe(lesen(nullen(ids), true, { plan: 1 }), "plan");
-    const s = startPlan(g, null);
-    expect(s.genau).toBe(false);
-    expect(s.plan.bereiche).toEqual([{ domaene: "plan", bereich: "planung", von: 1, nach: 4 }]);
-    for (const x of s.plan.ablaeufe) expect(x.nach).toBe(reglerDeckel(g.ablaeufe.find((a) => a.id === x.id)));
-    expect(startPlan(gruppe(lesen({}, true, { verw: 4 }), "verw"), null).plan.bereiche).toEqual([]);
-  });
-});
-
-describe("⑤ exécution", () => {
-  it("Grund « Stopp <Bereich>: … » toujours valide (3–300), même sans Grund saisi ; arrêt au premier refus", async () => {
+  it("Grund facultatif, toujours ≤ 300 ; heure de Berlin", () => {
     expect(stoppGrund("stopp", "Planung", "")).toBe("Stopp Planung:");
-    expect(grundOk(stoppGrund("stopp", "Planung", ""))).toBe(true);
     expect(stoppGrund("start", "Planung", "x")).toBe("Wieder gestartet Planung: x");
     expect(stoppGrund("stopp", "P", "x".repeat(400)).length).toBe(300);
-    const plan = { bereiche: [{ domaene: "plan", bereich: "planung", von: 3, nach: 1 }], ablaeufe: [{ id: "a1", von: 2, nach: 0 }, { id: "a2", von: 2, nach: 0 }] };
-    const ruf = [];
-    const porten = { bereich: async (a) => { ruf.push(["b", a]); return {}; }, ablauf: async (a) => { ruf.push(["a", a]); return a.ablauf === "a2" ? { fehler: true, code: "42501" } : { vorher: null }; } };
-    const res = await planAnwenden(plan, stoppGrund("stopp", "Planung", ""), porten);
-    expect(ruf).toEqual([["b", { bereich: "planung", stufe: 1 }], ["a", { ablauf: "a1", stufe: 0, grund: "Stopp Planung:" }], ["a", { ablauf: "a2", stufe: 0, grund: "Stopp Planung:" }]]);
-    expect(res.fehler).toEqual({ code: "42501", art: "ablauf", id: "a2" });
-    expect(res.gemacht.length).toBe(2);
+    expect(seitText("2026-07-01T10:00:00Z")).toBe("seit 01.07., 12:00");
+    expect(seitText(null)).toBe("");
   });
-  it("aucune fonction serveur neuve, aucune migration ; écran : rem seulement", () => {
+});
+
+describe("④ les portes", () => {
+  it("lesen / setzen / aufheben : les trois fonctions du LOT 5, arguments p_domaene / p_grund", async () => {
+    const stopp = vi.fn(async (n, a) => ({ n, a }));
+    const P = pultPorten({ stopp, selbst: { setzen: async () => ({}) }, nachher: async () => {} });
+    await P.stoppLesen(); await P.stoppSetzen({ bereich: "plan", grund: "Stopp Planung:" }); await P.stoppAufheben({ bereich: "plan", grund: "" });
+    expect(stopp.mock.calls).toEqual([["lesen", {}], ["setzen", { p_domaene: "plan", p_grund: "Stopp Planung:" }], ["aufheben", { p_domaene: "plan", p_grund: null }]]);
+    const src = fs.readFileSync(path.join(WURZEL, "src/modules/zwillingRegler/vernetzung/pultPorten.js"), "utf8");
+    const mig = fs.readFileSync(path.join(WURZEL, "supabase/migrations/20261218450000_bereich_stopp.sql"), "utf8");
+    for (const n of ["zwilling_bereich_stopp_lesen", "zwilling_bereich_stopp_setzen", "zwilling_bereich_stopp_aufheben"]) {
+      expect(src).toContain(`.rpc("${n}"`);
+      expect(mig).toMatch(new RegExp(`function public\\.${n}\\(`));
+    }
+  });
+  it("le Stopp n'écrit aucune ligne de réglage ; écran : rem seulement, aucune liste déroulante", () => {
     for (const f of ["src/modules/planspiel1215/host/pupitre/stopp.js", "src/modules/planspiel1215/host/pupitre/StoppLeiste.jsx"]) {
       const t = fs.readFileSync(path.join(WURZEL, f), "utf8");
-      expect(t).not.toMatch(/\.rpc\(|\.from\(|<select/);
+      expect(t).not.toMatch(/\.rpc\(|\.from\(|<select|planAnwenden|ablauf_stufe_setzen/);
     }
     expect([...STOPP_CSS.matchAll(/(\d*\.?\d+)px/g)].filter((m) => Number(m[1]) !== 1)).toEqual([]);
   });

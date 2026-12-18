@@ -4022,6 +4022,16 @@
    "fiche": "docs/schalter/vernetzung-wirkung-1217.md",
    "migration": "20261217202300_vernetzung_paie.sql",
    "bemerkung": "18.12 (B, LOT 54 « Lohn reliée ») : garde du domaine lohn, lue par 20261217202300_vernetzung_paie.sql (public.vernetzung_wirkung_an, EN PLUS de concept:vernetzung_1217 et vernetzung:ausfuehrer_1217 ; vernetzung_stufe lève le plafond 0 de la paie) et par le client (src/lib/vernetzung/lauf.js, stufe.js, ereignis.js). Aucun calcul de paie touché. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "planspiel:pupitre_stopp_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/planspiel-pupitre-stopp-1217.md",
+   "migration": "20261218450000_bereich_stopp.sql",
+   "bemerkung": "18.12 (fenêtre P, LOT 5) : garde lue par 20261218450000_bereich_stopp.sql (public.zwilling_bereich_stopp_an) : Bereich gestoppt → vernetzung_stufe rend 0 ; gestes Stopp / Wieder starten (Geschäftsführung). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
   }
  ]
 }

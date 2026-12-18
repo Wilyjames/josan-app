@@ -1,21 +1,21 @@
 # planspiel:pupitre_stopp_1217
 
-**Clé** : `read_from["planspiel:pupitre_stopp_1217"]` = "an". AUS par défaut, côté client seulement (aucune fonction serveur neuve, aucune migration).
-Retour : clé absente ou différente de "an" → le Steuerpult tel quel, à l'octet (rendu), aucune écriture.
-N'agit que là où `planspiel:pupitre_1217` est « an » (le Steuerpult sous la ville du Planspiel).
+**Clé** : `read_from["planspiel:pupitre_stopp_1217"]` = "an". AUS par défaut. Clé **client ET serveur** (lue aussi par la migration `20261218450000_bereich_stopp.sql`, `public.zwilling_bereich_stopp_an()`).
+Retour : clé absente ou différente de "an" → le Steuerpult tel quel, à l'octet (rendu) ; au serveur, `vernetzung_stufe` rend exactement ce qu'elle rendait (même si une ligne de Stopp existe) et les gestes refusent (55000).
+Côté écran, n'agit que là où `planspiel:pupitre_1217` est « an ».
 
-**Pourquoi** : manque relevé par la fenêtre B (« planspiel:pupitre_1217 n'a aucun Stopp par Bereich ») ; maquette V2 « Selbstständigkeit » (« ein Stopp je Bereich ») ; décision de la Chefin déjà tranchée : le Stopp par domaine = Geschäftsführung seule.
+**Pourquoi** : manque relevé par la fenêtre B (aucun Stopp par Bereich dans le pupitre) ; maquette V2 « Selbstständigkeit » (« ein Stopp je Bereich ») ; décisions de la Chefin relayées par la coordination : le Stopp par domaine = Geschäftsführung seule ; « un Stopp doit tout arrêter » ; « Wieder starten » rend exactement l'état d'avant, gardé côté serveur.
 
-**Ce que fait la clé** (lot P4) : au-dessus des onglets des Bereiche, « Stopp je Bereich ».
-- Une case par Bereich de la Vernetzung (10) avec son état lu : « läuft », « teilweise gestoppt (n von m) », « gestoppt » (= chaque Ablauf réglable du Bereich a sa ligne propre à 0). Lohn : « kein Stopp nötig », jamais réglé.
-- Qui : profil « chefin » ET `darf` du serveur ; les autres profils voient l'état, sans bouton.
-- « Stopp » → aperçu (« n Abläufe auf Stufe 0 (Aus) · Selbstständigkeit des Bereichs auf 1. Neue Starts halten an; was schon gesendet ist, bleibt nachprüfbar. ») → « Ja, stoppen (n) ». Portes existantes : `zwilling_ablauf_stufe_setzen` (chaque Ablauf hors paie → 0) et `zwilling_selbststaendigkeit_setzen` (le Bereich → 1 ; 0 n'existe pas au serveur ; Geld : jamais, décision Lexoffice). Grund facultatif (un arrêt n'attend pas) : le serveur reçoit « Stopp <Bereich>: … ». Arrêt au premier refus, la phrase dit combien sont déjà arrêtés.
-- « Wieder starten » : dans la même session, les valeurs exactes d'avant le Stopp ; après rechargement (le serveur ne nous rend pas les valeurs d'avant), chaque Ablauf arrêté à son plafond et le Bereich à 4 — l'aperçu le dit en toutes lettres avant le « Ja ».
+**Ce que fait la clé** (lots P4 puis P5, Stopp DUR) :
+- Serveur (`20261218450000_bereich_stopp.sql`, inverse `supabase/rollback/20261218450000_bereich_stopp_inverse.sql`) : table `zwilling_bereich_stopp` (une ligne = un Bereich stoppé). Le corps d'avant de `vernetzung_stufe` est renommé `vernetzung_stufe_basis` (inchangé) ; la nouvelle `vernetzung_stufe`, clé AN et Bereich stoppé (paramètre `p_domaene`, sinon `zwilling_ablauf_domaene`), rend `{ stufe 0, quelle « stopp », wirksam 0 }` — ligne propre, ligne Netz d'un pas, Katalogzeile, chaîne et Selbstständigkeit du Bereich comprises. Aucune ligne de réglage n'est touchée : lever le Stopp rend exactement l'état d'avant. Gestes : `zwilling_bereich_stopp_setzen`, `zwilling_bereich_stopp_aufheben` (Geschäftsführung seule 42501, Lohn jamais 0A000, Bereich inconnu 22023, Grund facultatif ≤ 300, Verlauf `stopp:<Bereich>`), `zwilling_bereich_stopp_lesen` (bureau).
+- Écran : au-dessus des onglets des Bereiche, « Stopp je Bereich » : une case par Bereich (10) « läuft » / « gestoppt · seit … » ; Lohn « kein Stopp nötig ». « Stopp » → « Ja, stoppen » ; « Wieder starten » → « Ja, wieder starten ». Les autres profils voient l'état, sans bouton.
 
-**Limite connue** : le Stopp agit sur les niveaux des Abläufe et du Bereich (le lecteur unique). Une ligne de Netz-Steuerung posée sur un PAS (« schritt ») ou une Katalogzeile passent avant la ligne de l'Ablauf (`vernetzung_stufe`) ; elles se règlent dans « Motor einstellen » (P3) ou la Netz-Steuerung.
+**Limite** : le moteur Netz v1 (`netz_motor_stufe`) lit ses propres lignes et travaille sur des Abläufe v1 hors `zwilling_ablauf_domaene` (effacés par K8) ; il n'est pas recouvert par ce Stopp. L'affichage des Stufen dans la liste du Steuerpult (lecteur client `src/lib/vernetzung/stufe.js`) ne connaît pas le Stopp : la case du Bereich dit « gestoppt ».
 
-**Ce que la clé ne fait PAS** : aucune clé du moteur allumée ou éteinte, aucune fonction serveur neuve, aucune écriture directe, jamais la paie.
+**Pose** : jouer la migration (staging puis prod), PUIS allumer la clé quand le Stopp doit pouvoir servir. Clé AUS : rien ne change.
 
-**Fichiers** : `src/modules/planspiel1215/host/pupitre/{stopp.js, StoppLeiste.jsx}`, `host/schalter.js` (`pupitreStoppAn`), `host/pupitre/Pupitre.jsx`.
+**Ce que la clé ne fait PAS** : aucune autre clé du moteur, aucune écriture directe, jamais la paie.
 
-**Bancs** : `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-stopp-1217.test.jsx` (+ pupitre-1217, -regeln-1217, -motor-1217), gardes `planspiel-1215-garde/*`, `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`.
+**Fichiers** : `supabase/migrations/20261218450000_bereich_stopp.sql`, `supabase/rollback/20261218450000_bereich_stopp_inverse.sql`, `src/modules/planspiel1215/host/pupitre/{stopp.js, StoppLeiste.jsx}`, `src/modules/zwillingRegler/vernetzung/pultPorten.js`, `host/schalter.js` (`pupitreStoppAn`), `docs/schalter/ETAT-CIBLE.json`.
+
+**Bancs** : `src/lib/vernetzung/__tests__/bereich-stopp-pglite.test.js` (serveur), `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-stopp-1217.test.jsx` (écran), `vertretung-pglite` (NACH), `m2-t12`, vernetzung, gardes Planspiel, `planspiel-1215-sicherheit`, en `TZ=UTC` et `TZ=Europe/Berlin`.
