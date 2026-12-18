@@ -150,7 +150,7 @@ describe("⑥ gardes", () => {
   it("Teile.jsx : aucune ligne ajoutée ; seules la ligne d'import et `{children}` complétées", () => {
     const p = "src/modules/v2/ansicht/Teile.jsx";
     expect(WC(lies(p))).toBe(WC(alt(p)));
-    const zurueck = lies(p).replace(' import { warumDazu } from "./warum/Warum.jsx";   /* V2-MZ Lot C : « Warum? » sous chaque verdict (concept:v2_warum_1218 ; AUS : rien) */', "").replace("{children}{warumDazu(v)}", "{children}");
+    const zurueck = lies(p).replace(' import { warumDazu } from "./warum/Warum.jsx";   /* V2-MZ Lot C : « Warum? » sous chaque verdict (concept:v2_warum_1218 ; AUS : rien) */', "").replace(' import { stempelDazu } from "../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */', "").replace("{stempelDazu(v.quellen)}{children}", "{children}").replace("{children}{warumDazu(v)}", "{children}");
     expect(zurueck).toBe(alt(p));
   });
   it("App.jsx, AssistentFrage.jsx, fichiers épinglés : identiques à la base", () => {

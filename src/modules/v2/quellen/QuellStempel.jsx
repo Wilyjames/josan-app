@@ -8,6 +8,9 @@
 import { tt } from "../../../i18n.js";
 import { quellStempel, v2QuellenAn } from "./stempel.js";
 
+/** Un tampon long (plusieurs sources) passe à la ligne au lieu d'être coupé (la puce v2e-chip est sur une ligne). */
+const UMBRUCH = { whiteSpace: "normal", overflowWrap: "anywhere", height: "auto" };
+
 /**
  * @param stempel  tampon déjà calculé (stempel.js) — ou `quelle` (entrée de quellStempel) + `jetzt`
  * @param wochen   résultat de nachbarText (S−1 / S+1), facultatif
@@ -18,7 +21,7 @@ export function QuellStempel({ stempel = null, quelle = null, jetzt = null, woch
   const s = stempel || quellStempel(quelle || {}, { jetzt });
   return (
     <span className="v2e-quellstempel" data-v2-stempel="" data-quelle={s.quelle} data-zustand={s.zustand}>
-      <span className="v2e-chip" title={tt(s.schluss)}>{tt(s.text)}</span>
+      <span className="v2e-chip" style={UMBRUCH} title={tt(s.schluss)}>{tt(s.text)}</span>
       {wochen && wochen.text ? <span className="v2e-leise" data-v2-stempel-wochen="">{" "}{tt(wochen.text)}</span> : null}
       {typeof onNeuLesen === "function" && s.neuLesen && !s.lohn
         ? <>{" "}<button type="button" className="v2e-knopf" data-v2-stempel-neu-lesen="" disabled={liest} onClick={onNeuLesen}>{tt(liest ? "Wird gelesen …" : "Neu lesen")}</button></>

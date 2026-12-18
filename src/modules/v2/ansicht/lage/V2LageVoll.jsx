@@ -20,7 +20,7 @@ import { useLeser } from "../../anschluss/leserHook.js";
 import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";
 import { MODI, SIMULATION_BAND, perimeterListe, einsatzListe, entscheidung, kette7, offeneSchichten, kennzahlen, zeitleiste, experte } from "./modell.js";
 import { kopieVerdikte, simulationVerdikte, KOPIE_JETZT, KOPIE_STAND } from "./kopie.js";
-import { V2L_CSS } from "./stil.js";
+import { V2L_CSS } from "./stil.js"; import { stempelDazu } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 const SIM = <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M6 8h8M6 11h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>;
 
@@ -113,7 +113,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
               <dt>{tt("Reihenfolge")}</dt><dd>{tt(e.regel || "—")}</dd>
             </dl>
             {e.gruende.length ? <details><summary>{tt("Warum?")} ({e.gruende.length})</summary><ul>{e.gruende.map((x) => <li key={x}>{tt(x)}</li>)}</ul></details> : null}
-            <div className="v2e-quellen">{e.quellen.map((x) => <span key={x.k} className="v2e-chip" data-gelesen={x.s === "gelesen" ? "ja" : "nein"}>{tt(x.k)}: {tt(x.s)}</span>)}</div>
+            <div className="v2e-quellen">{e.quellen.map((x) => <span key={x.k} className="v2e-chip" data-gelesen={x.s === "gelesen" ? "ja" : "nein"}>{tt(x.k)}: {tt(x.s)}</span>)}</div>{stempelDazu(e.quellen, { kopie: q.kopie })}
             {dossierAn ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-haupt="" aria-expanded={dossier} data-geste="v2l-varianten" onClick={() => setDossier(!dossier)}>{tt(dossier ? "Varianten schließen" : "Varianten öffnen")}</button></div> : null}
           </> : <p className="v2l-leer">{tt("Kein Einsatz ausgewählt.")}</p>}
         </aside>
@@ -121,7 +121,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
       {dossier && dossierAn ? <V2Dossier zu={() => setDossier(false)} /> : null}
 
       <div className="v2e-karte">
-        <h3>{tt("Kennzahlen")}</h3>
+        <h3>{tt("Kennzahlen")}</h3>{stempelDazu({ Wochenplan: (q.quellen || {}).Wochenplan || "nicht gelesen" }, { kopie: q.kopie })}
         <div className="v2l-kz">{kz.map((x) => <div key={x.key} data-v2l-kz={x.key}><span className="v2e-leise">{tt(x.name)}</span><b>{tt(x.wert)}</b>{x.basis ? <small>{tt(x.basis)}</small> : null}</div>)}</div>
         <h3>{tt("Kette der Stunde")}</h3>
         <ol className="v2l-kette" style={{ listStyle: "none", margin: 0, padding: 0 }}>{glieder.map((g) => (
