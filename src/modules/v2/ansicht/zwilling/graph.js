@@ -26,6 +26,20 @@ export const SCHMAL_MAX_KNOTEN = 10;
 export const MASS = Object.freeze({ breite: 150, hoehe: 56, abstandY: 16, abstandX: 64, rand: 8 });
 const SPALTEN = ["start", "ort", "ressource"];
 
+const SCHLECHTER = (a, b) => ((RANG[b] ?? 1) > (RANG[a] ?? 1) ? b : a);
+/** I24 (relecture, B-G1) : un lieu vu À TRAVERS le filtre Tag / Dienst. karteFiltern ne réduit que ses Schichten : l'état, la
+ *  « Nächste Folge » et les personnes sont ici tirés des Schichten restantes (mêmes règles que reel.js karteEcht). Sans
+ *  `personen` par Schicht (ancienne entrée), les personnes du lieu restent celles reçues. */
+function imFilter(o) {
+  const sch = Array.isArray(o.schichten) ? o.schichten : [];
+  const naechste = sch.find((s) => s.zustand !== "bereit") || null;
+  const mitLeuten = sch.length > 0 && sch.every((s) => Array.isArray(s.personen));
+  return { ...o,
+    zustand: sch.reduce((z, s) => SCHLECHTER(z, s.zustand), "bereit"),
+    folge: naechste ? `${naechste.zeit}: ${naechste.zustand === "nicht_moeglich" ? "nicht möglich" : "zu bestätigen"}` : "keine offene Schicht diese Woche",
+    personen: mitLeuten ? [...new Set(sch.flatMap((s) => s.personen))].sort((a, b) => a.localeCompare(b, "de")) : o.personen };
+}
+
 /**
  * Les nœuds et les liens du graphe.
  * @param k  karteEcht (gelesen, non verweigert), éventuellement filtrée
@@ -38,7 +52,8 @@ export function graphDaten(k) {
   const hinweise = new Set();
   const orte = [...k.orte].sort((a, b) => ordne(a.id, b.id));
   const add = (id, n) => { if (!knoten.has(id)) knoten.set(id, { id, ...n, orte: [] }); return knoten.get(id); };
-  for (const o of orte) {
+  for (const o0 of orte) {
+    const o = imFilter(o0);
     const oid = `ort:${o.id}`;
     add(oid, { art: "ort", spalte: "ort", name: o.ort, zustand: o.zustand, adresse: o.adresse || NICHT_GELESEN,
       folge: o.folge, schichten: o.schichten.length,
@@ -58,7 +73,7 @@ export function graphDaten(k) {
       link(`uk:${s.name}`, "start");
     } else hinweise.add(knoten.get(oid).startText);
   }
-  const zust = new Map(orte.map((o) => [o.id, o]));
+  const zust = new Map(orte.map((o) => [o.id, imFilter(o)]));
   for (const n of knoten.values()) {
     if (n.art === "ort") continue;
     n.orte.sort(ordne);

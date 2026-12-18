@@ -16,7 +16,7 @@ import { sucheFuer } from "../haus/hausSchalter.js";
 import { strategieVergleich } from "../../ziel/strategie.js";
 import { betraegeFuer, BETRAEGE_STANDARD } from "../../ziel/rahmen.js";
 import { rangReihenfolge } from "../../ziel/abwaegungRang.js";
-import { plusTage } from "../../kern/index.js";
+import { plusTage, berlinTeile } from "../../kern/index.js";
 
 /** Délais par défaut des options GF : ceux de l'écran Strategie (strategieWelt.js STANDARD_OPTIONEN, fiche
  *  concept-v2-inverse-1219.md) — affichés comme hypothèses, modifiables par boutons. Location et réorganisation : les
@@ -33,11 +33,25 @@ const txt = (v) => (v == null ? "" : String(v)).trim();
 const geladen = (stand) => !!stand && Array.isArray(stand.weeks) && stand.weeks.length > 0;
 const montag = (iso) => { const [y, m, d] = iso.split("-").map(Number); const w = (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7; return plusTage(iso, -w); };
 
+const ISO_TAG = /^\d{4}-\d{2}-\d{2}$/;
+/** I24 (relecture, B-I1) : le lundi d'une semaine de l'app, lu en heure de Berlin comme le moteur (anschluss/echt.js
+ *  montagVon) : `monday` est rangé à minuit de Berlin (« 2026-12-13T23:00:00.000Z ») ou en Date ; jamais `slice` d'UTC. */
+function montagBerlin(w) {
+  const m = w && w.monday;
+  if (m) {
+    if (typeof m === "string" && ISO_TAG.test(m)) return montag(m);
+    const d = new Date(m);
+    if (!Number.isNaN(d.getTime())) return montag(berlinTeile(Math.floor(d.getTime() / 60000)).tag);
+  }
+  const t = txt(w && w.tag).slice(0, 10);
+  return ISO_TAG.test(t) ? montag(t) : null;
+}
+
 /** Les semaines (lundi) de [heute, heute + tage[ et celles que l'app a chargées. */
 export function wochenGelesen(weeks, heute, tage) {
   const bis = plusTage(heute, tage), soll = [];
   for (let d = montag(heute); d < bis; d = plusTage(d, 7)) soll.push(d);
-  const da = new Set(liste(weeks).map((w) => txt(w && (w.monday || w.tag))).filter((x) => x.length >= 10).map((x) => montag(x.slice(0, 10))));
+  const da = new Set(liste(weeks).map(montagBerlin).filter(Boolean));
   return { soll, fehlt: soll.filter((d) => !da.has(d)) };
 }
 
