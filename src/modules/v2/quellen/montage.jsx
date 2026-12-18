@@ -61,3 +61,31 @@ export function stempelEinzeln({ quelle, gelesen, um, vollstaendig, kopie = fals
 
 /** À la place d'un « Stand … » existant : AUS → l'ancien élément tel quel (`alt`) ; AN → le tampon. */
 export function standOder(alt, q, o) { return (o && o.an ? o.an : v2QuellenAn)() ? stempelEinzeln(q, o) : alt; }
+
+/**
+ * L'« État des sources » de l'en-tête (concept 10.2 : « JOSAN / Lage … État des sources ») : le compte par état, replié ;
+ * déplié : le tampon de chaque source. Copie → la phrase de la copie. AUS → null.
+ * @returns { zaehlung: { [zustand]: n }, satz, stempel[] } (pur, hors horloge et relais)
+ */
+export function quellenKopf(quellen, { kopie = !v2EchteDatenAn(), jetzt = jetztMinute() } = {}) {
+  if (kopie) return { zaehlung: {}, satz: KOPIE_STEMPEL.text, stempel: [] };
+  const z = zeiten();
+  const stempel = paare(quellen).map(([k, s]) => quellStempel(eintrag(String(k || ""), s, z), { jetzt }));
+  if (!stempel.length) return { zaehlung: {}, satz: "Quellen: nicht gelesen", stempel: [] };
+  const zaehlung = {};
+  for (const s of stempel) zaehlung[s.zustand] = (zaehlung[s.zustand] || 0) + 1;
+  const satz = `Quellen: ${Object.entries(zaehlung).map(([k, n]) => `${n} ${k}`).join(" · ")}`;
+  return { zaehlung, satz, stempel };
+}
+
+export function quellenKopfDazu(quellen, { kopie, an = v2QuellenAn } = {}) {
+  if (!an()) return null;
+  const k = quellenKopf(quellen, kopie === undefined ? {} : { kopie });
+  if (!k.stempel.length) return <span data-v2-quellen-kopf="">{k.satz}</span>;
+  return (
+    <details data-v2-quellen-kopf="">
+      <summary>{k.satz}</summary>
+      <span className="v2e-quellen">{k.stempel.map((s) => <QuellStempel key={s.quelle} an={an} stempel={s} />)}</span>
+    </details>
+  );
+}
