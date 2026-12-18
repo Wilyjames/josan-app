@@ -22,11 +22,11 @@ import { MitFortschritt } from "./Fortschritt.jsx";
 import { SignalMarken } from "./SignalMarken.jsx";   // R4 : les quatre gestes du signal V2 de la Schicht (clé AUS : rien)
 
 /** Lage : les verdicts réels (clé AN) ou la copie (`fiktiv`, clé AUS : exactement l'appel d'avant). */
-export function useV2Verdikte(fiktiv) {
+export function useV2Verdikte(fiktiv, { heute = null, runde = 0, voll = false } = {}) {   // pose l (V2MeinZwilling) : jour lu, « Erneut prüfen », choix entier ; défauts = l'appel d'avant
   const stand = useAppStand();
   const an = v2EchteDatenAn();
   const L = useLeser();
-  return useMemo(() => datenWahl({ an: () => an, fiktiv, echt: () => (L.darf.plan ? verdikteSicht(echteVerdikte(stand, { heute: heuteIso() }), L) : []) }).daten, [an, stand, fiktiv, L]);
+  return useMemo(() => { void runde; const w = datenWahl({ an: () => an, fiktiv, echt: () => (L.darf.plan ? verdikteSicht(echteVerdikte(stand, { heute: heute || heuteIso() }), L) : []) }); return voll ? w : w.daten; }, [an, stand, fiktiv, L, heute, runde, voll]);
 }
 
 const Leer = ({ text }) => <p className="v2e-leise" data-v2-leer="">{tt(text)}</p>;
