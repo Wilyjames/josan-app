@@ -102,3 +102,8 @@ Mission : étude V2-1 §16 Lot B. Découpage : **3a = la Lage V2 complète** (fa
 - L2 : reprise/terrain-l2-1218 @ cf1de4405f (concept:v2_befund_l2_1218 AUS, migration 20261218525000 + inverse) — 4 faits « befund » serveur (fahrer fehlt, Aufenthalt entfernt, LV-Verbrauch, Funktion ungedeckt). Bancs befund-l2-pglite 8/8, befund-l2 3/3.
 - L3 option 3 : reprise/terrain-l3-1218 @ 37fb90fb64 (sur L2 ; concept:v2_erinnerung_sofort_1218 AUS, migration 20261218520000 + inverse) — déclencheur v2_erinnerung_sofort retire aussitôt les rappels de confirmation devenus sans objet. Limite notée : version de la confirmation « nicht gelesen ».
 - Gardes L3 : 45 fichiers × UTC+Berlin verts ; acte de registre c-eventlog app_state 132 → 133 (v2_erinnerung_sofort vérifié par son nom). Build factice 142 assets, 0 hôte.
+
+## 18.12 22:3x UTC — FUHRPARK-GLEICHZEITIG en cours
+- Branche reprise/fuhrpark-gleichzeitig-1218 (depuis d454b85b13). Clé fix:fuhrpark_gleichzeitig_1218 (AUS), fiche docs/schalter/fix-fuhrpark-gleichzeitig-1218.md.
+- Même champ changé dans deux onglets (Fahrzeug, Einstellungen Auto/Bus) → rien ne s'écrit, question « Gleichzeitig geändert … Meine behalten / Die andere behalten » ; champs différents → fusion. Banc gleichzeitig-1218 13/13 UTC + Berlin.
+- En attente : script à sec de RACCORD (zwei-tabs-schirme.mjs) ; Material / Unterkunft selon son verdict. Gardes Fuhrpark (328 fichiers) en cours.
