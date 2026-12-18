@@ -73,3 +73,10 @@ Tous mes lots livrés ; en attente d'ordre de COORD.
   + { profil, heute }. Le banc host/__tests__/planspiel-1215.test.jsx (app.lesen) est à mettre à jour par PLANSPIEL s'il ajoute `zentrale`.
 - Libellés ajoutés à InnenAnsicht (ART_TEXT bereich ; WERT_TEXT selbststaendigkeit…ablaeufe) ; tons : gestoppt = gefahr, teilweise gestoppt / nicht belegt / Einspruch / fällig / Vorschlag = warn, läuft / ausgeführt / eingestellt = ok.
 - Bancs : zentrale 9/9, zentrale-ansicht 4/4 (UTC et Berlin). Captures : docs/planspiel-1215/jumeau-1218/captures/zentrale/ (22 : 390/1440, hell/dunkel/nacht ; Leitung et hors Leitung) — 0 défilement, 0 cible < 44px, focus visible.
+
+## LOT AUDIT PROFOND DU PLANSPIEL (branche reprise/audit-planspiel-1218)
+- 18.12 21:31Z : ordre COORD. Arbre d'intégration de toutes les branches poussées : e9 (⊃ pose l, e8, profile, innen) + planspiel-v2 (ba8ccee193) + e6 (6565bec98f) ; seuls conflits : fichenIndex.json et schalterManifest.json, refaits par script.
+- Rapport : docs/plan-1217/audit/AUDIT-PLANSPIEL.md (modèle TERRAIN) : 7 ordres du Chef, lots E1-E10, exigences du concept.
+- Écarts majeurs : montage des intérieurs/quartiers/Zentrale non poussé (HOST) ; deux catalogues d'Abläufe (1216 : 533 ; 1217 : 700 ; 0 id commun) → décision D1 ; E8 maquette encore lue (108 « Übungswelt / erfunden » dans planspiel.gen.js ; ohne_maquette lu par fiche.js seul) ; E3 et E4 sans lecteur.
+- Corrigé (clé planspiel:audit_1218, AUS ; lecteurs purs, non montés) : C1 lesen/fil.js (E3), C2 lesen/quellenStand.js (E4, 6 états), C3 banc audit-rechte-1218 (E7 : MA, bureau, Leitung, noms, motif, paie).
+- Liste HOST pour PLANSPIEL : H1-H7 (§5 du rapport).
