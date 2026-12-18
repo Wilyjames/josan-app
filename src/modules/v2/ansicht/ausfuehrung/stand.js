@@ -1,0 +1,122 @@
+// ============================================================
+//  V2 · AUSFÜHRUNG (plan 1217, LOT E, 18.12.2026) · stand.js — BRIQUE PURE de l'écran d'exécution d'un dossier de décision.
+//  Concept 14.1 (« Exécution », « Vérification »), 14.2 (cycle de vie), 14.4 (« une annulation dit ce qu'elle restaure »).
+//  L'état vient de l'ORDRE de la Vernetzung lu par jointure (zwilling_entscheidungen_lesen, R6) — jamais d'une copie :
+//    erfolgreich (ausgefuehrt) · abgelehnt (fehler, abgelehnt, einspruch, verworfen) · wartet (vorschlag, wartet_ja,
+//    einspruch_frist, faellig) · rueckgaengig · ohne_wirkung (niveau 0/1) · offen (non décidé) · verworfen (dossier) ·
+//    nicht_gelesen (ordre absent de la lecture).
+//  Les gestes permis (Ja, Nein, Einspruch, Verwerfen, Rückgängig, Neu entscheiden) suivent les passages de la migration
+//  20261217120400 ; « Rückgängig » seulement si le geste de la Vernetzung sait défaire (gesten.js rueckgaengig).
+//  Reprise : un ordre en échec ne se rejoue pas (un schluessel = un ordre) → « Neu entscheiden » = un nouveau dossier.
+//  Clé concept:v2_ausfuehrung_1218 ; AUS : l'écran n'est pas monté. Aucun import.
+// ============================================================
+
+export const ZUSTAND_TEXT = Object.freeze({
+  erfolgreich: "Ausgeführt",
+  abgelehnt: "Nicht ausgeführt",
+  wartet: "Wartet",
+  rueckgaengig: "Rückgängig gemacht",
+  ohne_wirkung: "Ohne Wirkung",
+  offen: "Noch nicht entschieden",
+  verworfen: "Verworfen (ohne Wirkung)",
+  nicht_gelesen: "nicht gelesen",
+});
+const AUS_AUFTRAG = Object.freeze({
+  ausgefuehrt: "erfolgreich", fehler: "abgelehnt", abgelehnt: "abgelehnt", einspruch: "abgelehnt", verworfen: "abgelehnt",
+  vorschlag: "wartet", wartet_ja: "wartet", einspruch_frist: "wartet", faellig: "wartet", rueckgaengig: "rueckgaengig",
+});
+const GRUND_TEXT = Object.freeze({
+  vorschlag: "Vorschlag: nichts geschrieben, bis jemand ihn übernimmt",
+  wartet_ja: "Wartet auf dein Ja",
+  einspruch_frist: "Läuft selbst nach der Einspruchsfrist",
+  faellig: "Wird beim nächsten Öffnen ausgeführt",
+  ausgefuehrt: "Vom Ausführer der Vernetzung erledigt",
+  fehler: "Beim Ausführen gescheitert",
+  abgelehnt: "Mit Nein beantwortet",
+  einspruch: "Einspruch eingelegt",
+  verworfen: "Vorschlag verworfen",
+  rueckgaengig: "Wieder zurückgenommen",
+});
+
+/** « 18.12. 21:05 » en heure de Berlin (indépendant du fuseau de l'appareil) ; "" si illisible. */
+export function zeitBerlin(iso) {
+  const d = new Date(iso);
+  if (iso == null || Number.isNaN(d.getTime())) return "";
+  const t = Object.fromEntries(new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false })
+    .formatToParts(d).map((p) => [p.type, p.value]));
+  return `${t.day}.${t.month}. ${t.hour}:${t.minute}`;
+}
+
+/**
+ * L'état d'exécution d'un dossier stocké.
+ * @returns {{ zustand: string, text: string, grund: string, auftragStatus: string|null }}
+ */
+export function ausfuehrungsZustand(d) {
+  const r = (zustand, grund = "", auftragStatus = null) => ({ zustand, text: ZUSTAND_TEXT[zustand], grund, auftragStatus });
+  if (!d || typeof d !== "object") return r("nicht_gelesen");
+  if (d.phase === "verworfen") return r("verworfen", d.grund ? String(d.grund) : "");
+  if (d.phase !== "entschieden") return r("offen");
+  if (d.effekt === "nichts") return r("ohne_wirkung", "Stufe 0: der Zwilling tut hier nichts");
+  if (d.effekt === "signal") return r("ohne_wirkung", "Stufe 1: nur ein Hinweis, kein Auftrag");
+  const a = d.auftrag;
+  if (!a || !AUS_AUFTRAG[a.status]) return r("nicht_gelesen", "Auftrag nicht gelesen");
+  return r(AUS_AUFTRAG[a.status], GRUND_TEXT[a.status] || "", a.status);
+}
+
+/**
+ * Les gestes permis sur un dossier (dans l'ordre d'affichage).
+ * @param geste le geste de la Vernetzung (gesten.js gesteVon) ou null
+ * @returns {string[]} parmi "ja", "nein", "einspruch", "verwerfen", "rueckgaengig", "neu_entscheiden"
+ */
+export function erlaubteAktionen(d, geste = null) {
+  const z = ausfuehrungsZustand(d);
+  const s = z.auftragStatus;
+  if (s === "wartet_ja") return ["ja", "nein"];
+  if (s === "einspruch_frist") return ["einspruch"];
+  if (s === "vorschlag") return ["verwerfen"];
+  if (s === "ausgefuehrt") return geste && typeof geste.rueckgaengig === "function" ? ["rueckgaengig"] : [];
+  if (z.zustand === "abgelehnt") return ["neu_entscheiden"];
+  return [];
+}
+
+/**
+ * Ce que l'annulation restaure et ce qui demeure (14.4). Ce qui est restauré = le geste de la Vernetzung, défait par son
+ * propre `rueckgaengig` ; ce qui demeure, le registre des gestes ne le dit pas aujourd'hui → « nicht gelesen » (rien d'inventé).
+ * @returns {{ moeglich: boolean, stelltHer: string, bleibt: string }}
+ */
+export function rueckgaengigSatz(d, geste = null) {
+  const ok = ausfuehrungsZustand(d).auftragStatus === "ausgefuehrt" && !!geste && typeof geste.rueckgaengig === "function";
+  if (!ok) return { moeglich: false, stelltHer: "", bleibt: "" };
+  return { moeglich: true, stelltHer: `Nimmt zurück: ${geste.text}`, bleibt: "nicht gelesen" };
+}
+
+/** Une ligne du dossier pour l'écran : option choisie, quand (Berlin), état. Aucun nom, aucun montant. */
+export function dossierZeile(d) {
+  const z = ausfuehrungsZustand(d);
+  const o = d && Array.isArray(d.optionen) ? d.optionen.find((x) => x && x.id === d.gewaehlt) : null;
+  const fehlend = d && d.diagnose && Array.isArray(d.diagnose.fehlendeLesung) ? d.diagnose.fehlendeLesung : [];
+  return {
+    id: d && d.id ? String(d.id) : "",
+    objekt: d && d.objekt ? String(d.objekt) : "nicht gelesen",
+    option: o ? String(o.name || o.id) : (d && d.phase === "entschieden" ? "nicht gelesen" : ""),
+    entschiedenAm: d ? zeitBerlin(d.entschieden_am) : "",
+    ausgefuehrtAm: d && d.auftrag ? zeitBerlin(d.auftrag.ausgefuehrt_am) : "",
+    einspruchBis: d && d.auftrag ? zeitBerlin(d.auftrag.einspruch_bis) : "",
+    nichtGelesen: fehlend.map(String),
+    ...z,
+  };
+}
+
+/** Le lien d'un dossier (signal → dossier, R4) : « ?v2dossier=ent-… ». "" si l'id n'est pas un id de dossier. */
+export const DOSSIER_PARAM = "v2dossier";
+export function dossierAdresse(id) {
+  const s = String(id || "");
+  return /^ent-[0-9a-f]{16}$/.test(s) ? `?${DOSSIER_PARAM}=${s}` : "";
+}
+/** L'id de dossier lu dans une adresse (search ou URL complète) ; null s'il n'y en a pas ou s'il est invalide. */
+export function dossierAusAdresse(adresse) {
+  const m = /[?&]v2dossier=([^&#]*)/.exec(String(adresse || ""));
+  if (!m) return null;
+  let v; try { v = decodeURIComponent(m[1]); } catch { return null; }
+  return /^ent-[0-9a-f]{16}$/.test(v) ? v : null;
+}
