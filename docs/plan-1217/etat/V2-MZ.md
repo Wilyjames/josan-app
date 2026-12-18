@@ -1,34 +1,22 @@
 # État V2-MZ (plan 1217) — session_016ocQJbMfBHSM8ds3y5gbYd
 
-Branche : reprise/v2-mz-1218 (depuis reprise/pose-1217-k @ 6fb9bc2b2b).
-Mission : §10.4 « Mein digitaler Zwilling » pour le bureau (trou T2 de C26). Clé concept:v2_ecran_mz_1217 (AUS).
+## LOT 1 PRÊT — reprise/v2-mz-1218 a875754236 (§10.4 Mein Zwilling bureau, concept:v2_ecran_mz_1217) → pose l
+## LOT 2 PRÊT — reprise/v2-mz-1218 238fce2a2c (§10.2 « Wo werde ich gebraucht? », concept:v2_libellen_1218) → pose l
 
-## Fait
-- src/modules/v2/ansicht/mz/{schalter.js, modell.js, V2MeinZwilling.jsx} ; fiche docs/schalter/concept-v2-ecran-mz-1217.md ; fichenIndex régénéré.
-- Modèle : REGELN par profil (15 profils ; UN profil agit par résultat ; verbes métier), limite utile = début de Schicht,
-  ≤ 3 en tête + urgentes, six blocs 10.4, Vertretung + retour (passationAnlegen/rueckkehr), motif privé filtré,
-  raisons de personnel cachées hors planification. Mêmes ids que la Lage (copie) ; réel par datenWahl/echteVerdikte.
-- Hôte : MeinZwilling.jsx, 268 lignes inchangées (l. 69 `ms2 = mzVorne(...)` complétée ; import sur l. 25).
-- Tests : mz-1218.test.jsx 23/23 UTC+Berlin ; mz-1218-chromium.test.js 4/4 UTC+Berlin (hôte réel tagesbericht/index.js rendu avec la carte de clés prod) — sha 77344881e0.
-- Captures : docs/v2-1217/mz/captures (20, 390/1280 clair/sombre).
-- Build factice : 139 assets, 0 hôte.
+## Lot C (LISTE-RESTE-V2-1218 : Dossier, « Warum? », liens planning ↔ dossier et retour) — branche reprise/v2-mz-c-1218
+Base : origin/reprise/pose-1217-k @ d6d256a42d.
 
-## LOT 2 PRÊT (demande COORD 18.12 ~17:13)
-- §10.2 « Wo werde ich gebraucht? » monté au-dessus du bloc MZ : `mzLibell` + `libellDazu` de V2-TERRAIN (clé concept:v2_libellen_1218, AUS : rien).
-  eigene = les actions du bloc ; liste commune comptée à part, passée par l'hôte (tagesbericht/index.js : gemeinsamOffen + file unique) — v2/ansicht n'importe ni zustand ni backendFlag.
-- Branche : pose-1217-k 13661f917b fusionnée (fichenIndex régénéré) ; commit 4b1bd12d3f. mz 27/27 + Chromium 4/4 UTC+Berlin. Build 142, 0 hôte.
-- Chromium : depuis la pose k, verlauf.js → pontHoerer → import("./pont.js") empêche l'IIFE de rolldown ; mon banc remplace pont.js par un module vide (clé vernetzung:pont_1218 non posée).
-- Série 237 fichiers : UTC FINIE — 0 rouge nouveau. Rouges hérités (aussi sur la pose k) : chiffres-einsatz-1215, classeur-ops, zeit.test, les 14 pglite tagesbericht (migration 201400), garde-lecteurs planspiel (2/6, rouge sur 13661f917b : wasWaere → … → pontHoerer → pont.js → supabase ; signalé à COORD). « skipped » légitimes : app-pruefung-1215 (9+1), parcours-complet (44+1), fichiers verts. Berlin FINIE — les mêmes 20 fichiers qu'en UTC (18 rouges hérités + 2 skipped légitimes), 0 rouge nouveau.
+### C1 (en test)
+- src/modules/v2/ansicht/warum/{schalter.js, modell.js, ruecksprung.js, Warum.jsx} ; clé concept:v2_warum_1218 (AUS) ; fiche docs/schalter/concept-v2-warum-1218.md.
+- « Warum? » §5.2 : Baustelle · Team ── Schicht ; conditions Besetzung, Abwesenheiten (nur ob), Fahrzeug, Material, Bett : geprüft / offen / unbekannt (source non lue → jamais geprüft), sources, « Davon hängt ab » ; suite Ausführung → LN → Freigabe → Bilanz → Rechnung « nicht gemessen ». Motif privé filtré.
+- Lien du cas (10.1) : v2fall:1|id|empreinte|état|sources ouvertes|Baustelle|Schicht ; fallOeffnen → aktuell / veraltet (résumé des changements) / nicht_sichtbar (aucun libellé) / ungueltig.
+- Retour : pile merken/zurueckholen/anwenden (position + focus au geste de départ, marqué visiblement).
+- Hôte : Teile.jsx VerdiktBlock — import sur la l. 6 et `{children}{warumDazu(v)}` l. 48 (51 lignes, aucune ajoutée) → Lage, Wochenplan, Dossier, MZ.
+- Tests : warum-1218 14/14 + Chromium 4/4 (Lage, Dossier ; 390/1280 clair/sombre) UTC et Berlin ; captures docs/v2-1217/warum/captures (8). Build 142, 0 hôte. Commit 8c7f782de0.
+- Série 299 fichiers (L3 + tous les tests v2) UTC puis Berlin, en cours ; contrôle « Test Files » ET « Tests ».
 
-## Réponse COORD (1) : les 14 « skipped » du LOT 1 = ROUGES cachés (beforeAll : migration 20261217201400, netz_motor_stufen absente) — hérités, transmis.
+### C2 (à faire)
+- Raccord Wochenplan ↔ dossier réel (EchtDossier) : ouvrir le dossier au jour / Baustelle / Schicht du lien, et retour.
 
-## À signaler
-- Garde zeit.test.js « aucun fichier hors v2 n'importe v2 » : nouvel hôte src/modules/tagesbericht/index.js (relais mz/host.jsx) (à admettre par ROUGES).
-
-## Série voisine (code 77344881e0, 236 fichiers, un à la fois, --maxWorkers=1)
-- UTC : 222 verts, 14 « skipped » (pglite tagesbericht, sautés par conception), 3 rouges hérités.
-- Berlin : 222 verts, 14 « skipped », les mêmes 3 rouges hérités.
-- Rouges hérités (rouges aussi sur pose-1217-k @ 6fb9bc2b2b) : chiffres-einsatz-1215 (1/20 : fichiers lohn du LOT 54), zeit.test.js (1/33 : garde des hôtes → admettre tagesbericht/index.js), classeur-ops (1/11 : migration 20261217201400, netz_motor_stufen absente) → ROUGES.
-- Build factice : 139 assets, 0 hôte. Aucune migration. Paie : rien lu, rien écrit.
-
-## LOT 1 PRÊT
+## Rouges hérités connus (pose k)
+- COORD (18.12 17:28) : sur pose k @ d6d256a42d garde-lecteurs, pglite tagesbericht (201400) et zeit.test corrigés ; chiffres-einsatz et garde paie hotfix-wochenplan chez B.
