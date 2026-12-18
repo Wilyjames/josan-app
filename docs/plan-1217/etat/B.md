@@ -71,15 +71,15 @@
 | 54 | 6ef9c22729 | b54-lohn-reliee | Lohn reliée : domaine lohn, 177 gestes, 35 exécuteurs sur portes existantes ; plafond 0 levé clé AN | 20261217202300 | vernetzung:wirkung_lohn_1217 |
 | 55 | 487a32765e | b55-bout-en-bout | preuve de bout en bout, 11 domaines ; objet porté par V7 ; pupitre ouvert à la paie (plafond 3) | 20261217202400 | vernetzung:wirkung_lohn_1217 |
 | 56 | 6ae446eddb | b56-pont | le pont : un Ablauf fini à la main lance ses suites (92 Abläufe, Verlauf/RPC/dépôts) | — | vernetzung:pont_1218 |
-| 57 | (en cours) | b57-pont-res | le pont, domaine res : 28 fins à la main (table + 2 appels explicites), 17 automatiques ; 57 fins de retour sans suite | — | vernetzung:pont_1218 |
+| 57 | 448d5f3d32 | b57-pont-res | le pont, domaine res : 28 fins à la main (table + 2 appels explicites), 17 automatiques ; 57 fins de retour sans suite | — | vernetzung:pont_1218 |
 Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md` (LOT 53 : sur b53). Toutes les clés sont AUS par défaut. Toutes les migrations sont ÉCRITES ; c'est la coordination qui les applique.
 
 ## PRÉSENT
 - LOT 56 : reçu (607b77687f), entre dans la pose k. Décision de la coordination : un lot par domaine pour les Abläufe non reconnus ; les fins de retour ne lancent rien.
-- **LOT 57 « pont res »** sur `reprise/b57-pont-res-1218` (WIP 7921da1e27 poussé).
-  - res = domaine le plus grand (45 sur 200) ; 28 à la main reconnus (pontDomaenen/res.js 26 + 2 pontEnde explicites), 17 automatiques listés ; PONT_RETOUR (57) généré, registre LOT 56 → 67.
-  - Bancs : pont-res 6/6, b57 pont-res-pglite 9/9, pont 8/8, b56 14/14 (UTC et Berlin).
-  - Série : UTC vert (319 fichiers, 3223 tests) ; Berlin en cours. Puis build, cmp paie, « B LOT 57 PRÊT » ; puis domaine suivant : plan (36).
+- **LOT 57 « pont res » PRÊT** sur `reprise/b57-pont-res-1218` (depuis b56 607b77687f).
+  - res = domaine le plus grand (45 sur 200) ; 28 fins à la main reconnues (pontDomaenen/res.js 26 + 2 pontEnde explicites), 17 automatiques listées ; PONT_RETOUR (57) : jamais de suite ; registre LOT 56 → 67.
+  - Bancs UTC ET Berlin : 319 fichiers, 3223 tests verts chacun. Build 140, 0 hôte. Paie 896 identiques. Aucune migration.
+  - Étape exacte : « B LOT 57 PRÊT » envoyé ; domaine suivant : plan (36), LOT 58.
 
 ## FUTUR (dans l'ordre)
 1. Lot suivant demandé à la coordination.
