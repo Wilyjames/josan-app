@@ -215,7 +215,7 @@ Avant les modules, les **cinq canaux** par lesquels un événement de l'app devi
 
 | Canal | Ce qu'il porte | Temps réel ? | Droits | Preuve |
 |---|---|---|---|---|
-| **① `app_state_signal`** (canal Realtime `app_state_rt`) | pour chaque clé `app_state` écrite : `key`, `version`, `updated_at` — **sans la valeur** ; posé par un déclencheur | **oui**, ouvert dans chaque session, « +0,3 s » mesuré | RLS `app_state_lesbar(key)` : qui ne peut pas lire la clé n'apprend pas qu'elle a bougé | `supabase/migrations/20261021234500_cpu_2110_app_state_signal.sql:74-95` ; `src/supabase.js:513-540` (commentaire n°342 l. 486-495 : « +7,7 s au lieu de +0,3 s ») |
+| **① `app_state_signal`** (canal Realtime `app_state_rt`) | pour chaque clé `app_state` écrite : `key`, `version`, `updated_at` — **sans la valeur** ; posé par un déclencheur | **oui**, ouvert dans chaque session, « +0,3 s » mesuré | RLS `app_state_lesbar(key)` : qui ne peut pas lire la clé n'apprend pas qu'elle a bougé | `supabase/migrations/20261021234500_cpu_2110_app_state_signal.sql:74-95` ; `src/supabase.js:511-540` (commentaire n°342 l. 486-495 : « +7,7 s au lieu de +0,3 s ») |
 | **② `role_permissions`** (canal `rechte_rt`) | changement des droits | oui | — | `src/lib/rechte.js:205-220` |
 | **③ Le Verlauf** (`event_log`, portes `verlauf_anhaengen` / `verlauf_seite`) | **la trace universelle** : `{ ts, domaene, aktion, akteur, rolle, vorher, nachher, grund, ref }` pour chaque opération ; 40 domaines écrivent | **non** (table hors publication) ; lecture paginée par curseur (`verlauf_seite`) | par domaine selon le menu (`verlauf_domaene_recht`) ; montants de paie masqués (`verlauf_ohne_betraege`) | `src/lib/verlauf.js:1-25,427` ; `src/lib/verlaufTabelle.js:1-25` ; `supabase/migrations/20261029180400_r35_verlauf_je_domaene.sql:16-24` ; `…/20261101563800_r3638_verlauf_maske_tief.sql:1-25` |
 | **④ `zwilling_fakten`** (« Ein Zustand », le journal du Zwilling) | les faits du Zwilling : `quelle` (kompass, netz, assistent, ereignis), `objekt_art`, `titel`, `frist`, `schwere` (rot/orange/info), `inhaber`, `geschuetzt` | non (hors publication) | par `inhaber` (profils) | `supabase/migrations/20261213050000_zwilling_ein_zustand.sql:20-34` ; écrit par `src/modules/zwillingZustand/zustand.js:156` (`zwilling_fakten_melden`) |
@@ -224,7 +224,7 @@ Avant les modules, les **cinq canaux** par lesquels un événement de l'app devi
 Deux faits mesurés qui pèsent sur l'architecture (partie D) :
 - « 43 % der DB-Zeit = realtime list_changes » quand 61 tables étaient publiées
   (`supabase/migrations/20261103120300_perf_realtime_publikation.sql:5-8`) ; depuis, la publication ne garde que
-  `app_state_signal`, `role_permissions` et 11 tables (`…:53-60`), puis ces 11 tables sont retirées le 05.11. sur décision
+  `app_state_signal`, `role_permissions` et 11 tables (`…:51-57`), puis ces 11 tables sont retirées le 05.11. sur décision
   du propriétaire (`20261105030400_audit_e4_g6_022_realtime_publikation.sql:1-31`). **Ajouter une table à la publication
   a donc un coût mesuré et demande une décision.**
 - Le registre des sources (`src/data/quellenRegister.js`, état du 26.10.) dit, pour chaque domaine, où vit la donnée et
@@ -329,8 +329,8 @@ Chaque dossier est rangé dans une ligne de B.2 (relevé par `ls src/modules` su
 | zeitbefund | Freigabe | zwillingMa | Zwilling | zwillingRechner | Zwilling |
 | zwillingRegler | Zwilling | zwillingZustand | Zwilling | | |
 
-83 / 83 rangés. Comptes du relevé (fichiers hors bancs, sans les fichiers de paie) : `docs` de travail de la fenêtre,
-non publiés ; refaits par `node <scratchpad>/tools/inv.cjs` sur PROD.
+83 / 83 rangés. Le relevé brut (fichiers hors bancs, sans les fichiers de paie : portes serveur, clés écrites, domaines du
+Verlauf, écritures directes) a été fait par un script de lecture dans le brouillon de la fenêtre ; il n'est pas publié.
 
 ### B.4 Bilan de B
 
