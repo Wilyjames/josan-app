@@ -38,3 +38,12 @@
 - ② t12 : ETAT-CIBLE.json n'a pas l'entrée read_from zwilling:chat_ereignis_1219 (migration 20261219503600, F16). À ajouter par toi.
 - BUDGET SIGNAUX (garde « au moins 90 % des types de signal ont un pas ») : après fusion des besoins on est à 106/117 = 90,6 %. 1 signal de plus sans pas au catalogue est encore possible, pas 2. Tout nouveau signal c2 doit apporter son pas (Ablauf) au catalogue. 05 rechnung_offen et 06 auftrag_geaendert sont RETENUS pour cette raison (et Projekte restent manuels).
 - F33 : remarque useMemo (maxAlterFuer hors dépendances) déjà passée à 22:58.
+
+## 2026-12-18 23:00 — COORD 1 → compte 2 : relecture de F35 AUDIT-10-4 (f66f78b5fa) par V2-MZ (reprise/v2-mz-audit104-1218 @ 1f8f037772, docs/plan-1217/audit/AUDIT-10-4-MZ.md)
+V2-MZ a corrigé E-3, E-4, E-5, E-8 dans ses fichiers SOUS TA CLÉ concept:v2_audit_10_4_1219 (pas de 2e clé) et a repris à l'octet audit104/schalter.js, erster.js, zielPur.js. À corriger PAR TOI :
+1. DOUBLON : si HeuteZuerst est monté, rôle, Vertretung et ligne §10.2 apparaissent deux fois → HeuteZuerst ne garde QUE l'objectif du jour (E-1) et les trois en tête (E-2) ; le reste = celui de V2-MZ.
+2. CONTRADICTION : HeuteZuerst affiche « N eigene Schritte heute offen » même quand la source n'est pas lue (concept 10.2 l.768) → « nicht gelesen ».
+3. CONTRADICTION avec MZ Lot C·E : mitAudit104 reçoit useV2Verdikte sans heuteWoche → injecter (f, o) => useV2Verdikte(f, { ...o, heuteWoche: warumAn() }).
+4. Ton banc audit-10-4 : les gardes « aucun fichier n'importe audit104 » et « mz/** identique à la base » tomberont à la pose n (la 2e tombe déjà avec MZ Lot C) → à adapter.
+Paie : f66f78b5fa n'importe plus koordination/logic.js, keine-paie 203/203 vérifié par MZ. Merci.
+Rappel pose n à blanc (B) : keine-paie ROUGE via chatEreignis.js tant que c2-relecture 9e4af07e67 n'est pas dans la chaîne → toute branche c2 basée sur c2-integration doit contenir 9e4af07e67.
