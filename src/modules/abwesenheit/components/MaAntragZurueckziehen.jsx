@@ -36,7 +36,7 @@ export default function MaAntragZurueckziehen({ antrag, name, toast = null, nurL
   let an;
   try { an = schalterAn(SELBSTRUECKZUG_SCHALTER) === true; } catch { an = false; }
   if (weg) return <span className="hint" data-anker="ma-antrag-zurueckgezogen">{tt("zurückgezogen")}</span>;
-  if (antrag && antrag.typ === "urlaub" && antrag.status === "genehmigt" && aenderungAn()) return <MaUrlaubAenderung antrag={antrag} name={name} toast={toast} nurLesen={nurLesen} />;   /* T06 : derrière son propre interrupteur (AUS → rien) */ if (!an || nurLesen || !antrag || !abwesenheitUnentschieden(antrag.status)) return null;
+  if (antrag && antrag.typ === "urlaub" && antrag.status === "genehmigt" && aenderungAn()) return <MaUrlaubAenderung antrag={antrag} name={name} toast={toast} nurLesen={nurLesen} maId={maId} />;   /* T06 : derrière son propre interrupteur (AUS → rien) */ if (!an || nurLesen || !antrag || !abwesenheitUnentschieden(antrag.status)) return null;
   const meld = (t, art) => { if (toast) toast(t, art); };
   const los = async () => {
     try {
