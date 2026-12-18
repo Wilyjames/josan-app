@@ -18,7 +18,7 @@ Banc : `src/components/__tests__/wochenplan-gleichzeitig-1218.test.js` ; preuve 
 
 ## Câblage
 - `StabilesFeld.jsx` : 1 ligne (le crochet) + l'import sur la ligne d'import existante.
-- `App.jsx` : 0 ligne ajoutée (import sur une ligne existante ; `planHinweiseMelden(planHinweiseFuerMeldung(…))` et la prop `gleichzeitig={titelKonflikt(…)}` du champ kasten-titel remplacés en place).
+- `App.jsx` : 0 ligne ajoutée (import sur une ligne existante ; le filtre `planHinweiseFuerMeldung` dans `planHinweiseMelden` et la prop `gleichzeitig={titelKonflikt(…)}` du champ kasten-titel remplacés en place).
 - `planung.js` : abonnement (b) en fin de fichier.
 - `PlanKonflikte.jsx` : import et libellé remplacés en place.
 

@@ -97,7 +97,7 @@ describe("④ câblage", () => {
   it("StabilesFeld, App.jsx, PlanKonflikte ; App.jsx sans ligne ajoutée ; fiche", () => {
     expect(lies("src/components/StabilesFeld.jsx")).toMatch(/useLetzterAtem\(spaet, spaetMs\)/);
     const app = lies("src/legacy/App.jsx");
-    expect(app).toContain("planHinweiseMelden(planHinweiseFuerMeldung(r&&r.hinweise),tag,toast);");
+    expect(app).toContain('(Array.isArray(hinweise)?(typeof planHinweiseFuerMeldung==="function"?planHinweiseFuerMeldung(hinweise):hinweise):[])');
     expect(app.split("\n").length - 1).toBe(22520);   // wc -l
     expect(lies("src/modules/einsatzsteuerung/components/PlanKonflikte.jsx")).toMatch(/konfliktFeldName\(ort\) \? tt\(konfliktFeldName\(ort\)\)/);
     expect(app).toContain('spaetMs={400} gleichzeitig={titelKonflikt(planKonflikte,week&&week.tag,bi)}');
