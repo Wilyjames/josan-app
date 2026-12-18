@@ -10,6 +10,9 @@
 // ============================================================
 import { gesteRegistrieren } from "../gesten.js";
 import { zeilenGesten } from "./zeilen.js";
+import { wirkungKarteLesen } from "../lauf.js";
+import { ichTuerGesten } from "./ichTuer.js";   // V9c : les pas IDENTITAET par la porte ich, sous sa clé (AUS)
+import { ICH_SCHALTER } from "../ich.js";
 import { LN_REPRISE } from "./lnReprise.js";
 
 export const D = "ln";
@@ -77,4 +80,5 @@ export const LN_AUSLOESER = Object.freeze([]);
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */
 export function registrieren() {
   for (const g of LN_GESTEN) gesteRegistrieren(g);
+  if (wirkungKarteLesen(ICH_SCHALTER)) for (const g of ichTuerGesten(LN_GESTEN)) gesteRegistrieren(g);   // V9c : par-dessus, même id
 }

@@ -1,0 +1,62 @@
+# État de la fenêtre B (SESSION B, colonne B, lots B5+) — mis à jour toutes les 10 min
+
+**Mise à jour** : 17.12.2026, 12:15 UTC.
+**Branche** : `reprise/ablaeufe-katalog-1217`. Dernier lot poussé : `de07d39b0b` (LOT 49, V9b res). ls-remote = local : OUI.
+
+## Lots faits (V6.reprise : le plafond = ce que le code permet)
+| LOT | sha | domaine | plafonds (1/2/3/4) |
+|---|---|---|---|
+| 36 | e3b04e168d | verw | 16 à 4 (après LOT 38) |
+| 37 | 8a4c6e2958 | plan r1 | — |
+| 38 | 5038b955b5 | plan r2 | plan 221/10/23/17 |
+| 39 | c035709f90 | terrain | 72/1/3/2 |
+| 40 | 86635566cd | res | 68/26/54/14 |
+| 41 | 7a02de062f | komm | 75/26/23/15 (entre dans reprise/pose-1217-g) |
+| 42 | 561f75fb1f | netz | tous à 1, raisons structurelles |
+| 43 | 054dc90cf2 | geld | 9/7/10/14 |
+| 44 | 58db2633ad | ln | 11/14/14/8 (paie intouchée) |
+| 45 | 70ba1b4c53 | projekte | 8/14/3/4 |
+| 46 | d36d872554 | notation | 4/0/1/2 (Art. 22 DSGVO garde les décisions) |
+| 47 | 71e8a14e54 | V9a admin-accounts | aktiv 4, Rollen 4, einladen 3, löschen 3, Passwort 1 (clé vernetzung:admin_tuer_1217) |
+| 48 | 9a4e6eacde | V9c ich | Kanal senden 4, Hausregel 4, Dossier löschen 3, Kanal zurücknehmen 3, Doku erstellen 3, Aushang 2 (clé vernetzung:ich_1217) |
+| 49 | de07d39b0b | V9b res | 3 à 4, 16 à 3, 4 restent à 2 (clé vernetzung:entwurf_objekt_1217) |
+V6.reprise est TERMINÉE pour les 10 domaines. Vernetzung : 253/253 tests en UTC et en Berlin. Build factice : 139 assets, reel 0.
+Le détail de chaque lot est dans docs/stand-1217/B.md ; les comptes et les bancs dans docs/schalter/vernetzung-wirkung-1217.md.
+
+## Lot en cours : V9b komm, ln et projekte (LOT 50), début ; aucun fichier modifié
+Même mécanisme (objektTuer.js : objektEntwurf et objektAus). Pour chaque pas OBJEKT, lire sa porte et choisir 4 avec un rückweg sûr, sinon 3, sinon 2 avec la raison ZUSTAND.
+- komm, 7 pas : alleProfilRepository.setzen(a), dispoGruppeRepository.profilSetzen(meinIch, a), markiertUmschalten(roh, an), postfachAktionen.schulungZuweisen(maId, neuS, o), erledigteAufraeumen, vorschlagUebernehmen.
+- ln : 14 pas ; projekte : 9 pas.
+Après V9b : C5, sur la branche reprise/c8-c5-machbarkeit-1217.
+
+## Ensuite
+- (V9a faite, LOT 47.) V9b : brouillon structuré (objet JSON validé par la porte), sous une clé AUS ; les pas « OBJEKT » (res, komm, ln, projekte) montent à 3 ou 4 selon leur rückweg.
+- V9c : porte de lecture de l'identité de session (ich), avec V9b ; elle relève les pas IDENTITAET (ln : kanalSenden ; projekte : Aushang, Doku erstellen, Dossier löschen, Hausregeln).
+- C5, sur la branche `reprise/c8-c5-machbarkeit-1217`, sous la clé `hotfix:chiffres_c5_1217` (AUS) : `src/lib/zwilling/machbarkeit.js` importe lib/lohn.js et lib/woche.js ; corriger le défaut C5 de docs/plan-1217 (FIX-CHIFFRES) ; aucun calcul de paie modifié.
+
+## Décisions reçues
+- demo.reset reste à 1 ; rg.annehmen passe à 3 quand une porte serveur existera ; dc.wiederherstellen à 3 ; st.arbzg a un plafond 4, niveau réglé inchangé.
+- ln et geld : la paie passe par ses portes existantes, sans modifier un calcul.
+- Les nouvelles migrations partent de 20261217202000. Ne pas toucher tagesbericht_erinnerung.
+
+## Choix notés
+- Aucune personne n'est inventée pour le Zwilling : les pas IDENTITAET attendent V9c.
+- V9a : le monde du Vorführmodus de adminTuer.js est propre au module ; KontoView garde le sien.
+
+## Migrations
+Aucune écrite.
+
+## Clés à allumer (toutes AUS aujourd'hui)
+- `vernetzung:wirkung_<domaine>_1217` (10 domaines) ;
+- `vernetzung:admin_tuer_1217` (V9a, faite ; client seulement, pas d'entrée ETAT-CIBLE) ;
+- `vernetzung:ich_1217` (V9c, faite ; client seulement) ;
+- `vernetzung:entwurf_objekt_1217` (V9b, res faite).
+
+## Blocages
+Aucun. Constat hors lot : `t12-etat-cible-pglite` est déjà rouge. Il manque à ETAT-CIBLE 13 gardes de migrations d'autres lots : fix:*_1216/1217, hotfix:*_1216, sicherheit:*_1217. `/scratchpad.log` est toujours à la racine : signalé, pas supprimé.
+
+## Règles de travail
+- Commits : `git -c user.name=REPRISE -c user.email=reprise@bus commit`, chemins explicites.
+- Build factice seulement, jamais `npm run build` nu. La commande est dans le résumé de la consigne.
+- Tests avec `NODE_OPTIONS=--max-old-space-size=4096` et `--maxWorkers=3`.
+- Aucun sous-agent.
