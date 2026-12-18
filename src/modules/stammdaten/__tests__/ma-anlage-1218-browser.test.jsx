@@ -74,11 +74,13 @@ describe("MA-Anlage 1218 · le Schirm : AUS = les cellules d'avant ; AN = les vo
     for (const e of MA_ANLAGE_1218_STAMM_TEXT) {
       expect(SCHIRM.split(e.neu).length - 1, e.neu.slice(0, 60)).toBe(1);
     }
-    expect(SCHIRM).toContain(':<StammTextFeld className="inp cell" wert={m.name} title={m.name} disabled={!maDarf||!personalaktenDarf} onSpeichern={v=>upd(m.id,"name",v)}/>}');
+    expect(SCHIRM).toContain(':<td data-lbl={tt("Name")}><StammTextFeld className="inp cell" wert={m.name} title={m.name} disabled={!maDarf||!personalaktenDarf} onSpeichern={v=>upd(m.id,"name",v)}/><BearbeitetGerade art="mitarbeiter" id={m.id} ich={maDarf&&maFokus===m.id}/></td>}');
     expect(SCHIRM).toContain(':<DatumFeld className="inp cell" disabled={!maDarf} value={m.geburtstag||""} onChange={e=>upd(m.id,"geburtstag",e.target.value)}/>}');
     expect(SCHIRM).toContain('speichern={v=>updM(m.id,"name",v)}');
     expect(SCHIRM).toContain("const einladenNachSchreiben=async(m)=>{await ausstehendAbwarten();const f=ficheNachSchreiben(m);const sp=einladenSperre(f);if(sp)return toast&&toast(tt(sp),\"warn\");return inviteMA(f);};");
-    expect(SCHIRM).toContain("onClick={()=>maAnlage?einladenNachSchreiben(m):inviteMA(m)}");
+    expect(SCHIRM, "« Einladen » d'avant intact (S21) ; sous la clé le clic est capté au document").toContain('data-anker="master-einladen" data-id={m.id} onClick={()=>inviteMA(m)}>');
+    expect(SCHIRM).toContain('if(b.getAttribute("data-anker")==="master-einladen"){');
+    expect(SCHIRM.split("\n").length, "nombre de lignes = la base (f5b)").toBe(1342);
     expect(SCHIRM, "inviteMA intact (k4 en extrait le corps)").toContain("const inviteMA=async(m)=>{if(!m.email)return toast");
     expect(SCHIRM.match(/onClick=\{add\}>\{tt\("\+ Mitarbeiter"\)\}/g), "les deux « + Mitarbeiter » d'avant, intacts (sim5)").toHaveLength(2);
     expect(SCHIRM, "le corps de `add` est intact (bancs agenten-r22 / S21 / m16)").toContain("const add=()=>{const m=neuerMitarbeiterMitSpur();");
