@@ -16,7 +16,7 @@ Banc : `scripts/vitesse-1218/messen.mjs`, avec :
 | Quoi | Avant | AN |
 |---|---|---|
 | Vue Planspiel « Ausnahmen », en bas de la Lage (`spaet`, 56 Ko, et ses lectures) | montée au premier rendu | montée quand sa place est à l'écran ET que le démarrage est fini (1re action de la personne, ou +30 s) |
-| Préchargement Kraftstoff-Leitstand (63 Ko) | +6,7 s | après la vague (load, +30 s, repos) |
+| Préchargement Kraftstoff-Leitstand (63 Ko) | +6,7 s | après la vague (load, +30 s, repos) — seulement si `perf:start_nach_laden` est AUS (AN : son propre chemin, inchangé) |
 | `faulVorladen` (fichiers de 15 écrans pour le hors-ligne, ≈ 4,4 Mo bruts) | +8 s | +8 s puis encore +30 s |
 
 ### Séries (a) seule
