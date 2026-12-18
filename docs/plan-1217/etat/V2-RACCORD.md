@@ -161,8 +161,14 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   t36 E1 3/3, k4-einladung 14/14, sim5 8/8, agenten-r22 11/11, S21 17/17, konten-hotfix 17/17, f5b 15/15, Abläufe 22/22.
   Rejeu app (?dev=dispo) clé AN et AUS. Build factice rc 0, 142 assets, 0 hôte.
 
+- RECETTE STAGING panel MA (ordre COORD 20:28Z) — branche reprise/v2-raccord-ma-recette-1218 (depuis f37b537ba3), PRÊT @ 744dfedd64,
+  NON lancée (feu vert COORD, lancée par COORD depuis son conteneur). scripts/recette-1218/ma-panel-staging.mjs (+ ma-panel-pruefung.mjs pur) :
+  staging seulement (prod → code 2), variables VITE_SUPABASE_URL_STAGING / SUPABASE_SERVICE_KEY_STAGING|VITE_SUPABASE_KEY_STAGING /
+  RECETTE_ADMIN_EMAIL / RECETTE_ADMIN_PASSWORT (manquante → code 3 + nom), compte @josan-test.invalid, 12 cases, nettoyage fiche + compte.
+  Banc à sec ma-panel-staging-trocken 13/13 UTC+Berlin ; sentinelles banc-ohne-prod / écluse / noms / f8 / zeit vertes UTC+Berlin.
+
 ## PRÉSENT
-- Panel MA livré (PRÊT envoyé) ; en attente de la coordination. SYNC toutes les 15 min.
+- Panel MA (pose l) et recette staging PRÊTS ; en attente du feu vert / d'un ordre. SYNC toutes les 15 min.
 
 ## FUTUR
 - Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).
