@@ -85,7 +85,8 @@ function baustellenUebersicht(Q, { b, h, g, selbst, nein }) {
     const oid = `baustelle:${bid}`;
     objekte.push({ id: oid, art: "baustelle", titel: name.get(bid) || "Baustelle", zustand: luecken ? "luecken" : "ok",
       zustandText: luecken ? `${luecken} ${luecken === 1 ? "Lücke" : "Lücken"}` : "besetzt", stand: NICHT_GELESEN,
-      werte: { schichten: schicht.size, mitarbeiter: new Set(z.map((x) => txt(x.ma)).filter(Boolean)).size, luecken }, innen: "baustelle" });
+      // pas de « innen » : il ouvrirait l'aperçu lui-même (boucle) ; le lien vers la Baustelle est dans links (PLANSPIEL)
+      werte: { schichten: schicht.size, mitarbeiter: new Set(z.map((x) => txt(x.ma)).filter(Boolean)).size, luecken }, innen: null });
     links.push({ von: oid, nach: oid, art: "baustelle" });
   }
   const imAblauf = new Map([
