@@ -13,7 +13,7 @@ import { projekteDerWoche } from "./quellenLeser.js";
 import { einstellenBauen, eingabeAus, einstellenZusatz, autonomieWert, sollZusatz, sollGestenAn, sollGestenWert } from "./gestenBruecke.js";
 import { autopilotNetzAn, autopilotZusatz, netzZusatz, a3Wert } from "./gestenBruecke.js";
 import { tor } from "../../zwillingRegler/leitstand/laden.js";
-import { PLANSPIEL_LEITUNG } from "./schalter.js"; import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js";
+import { PLANSPIEL_LEITUNG } from "./schalter.js"; import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js"; import { jumeauLiveAn } from "./schalter.js"; import { pulsLebt } from "./puls.js";   // JUMEAU LIVE 1218 E2 (planspiel:jumeau_live_1218)
 import { createRoot } from "react-dom/client";
 import Einstellen from "./einstellen/Einstellen.jsx";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
 
@@ -52,17 +52,17 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   app.rechte = rechte;
   // FIDÉLITÉ 16.12 : la relecture des dossiers en cours (la même lecture, ablaufRepository.liste) toutes les 60 s, seulement
   // quand la ville est à l'écran et l'onglet visible ; elle s'arrête d'elle-même quand la ville n'existe plus. Aucun canal neuf.
-  app._q = q; app._profil = profil; app._heute = heute;
+  app._q = q; app._profil = profil; app._heute = heute; if (jumeauLiveAn()) app._dossiersRelesen = async () => { try { const d = await LESER.dossiers({ profil: app._profil, heute: app._heute }); if (d && !d.fehler) { app._q = { ...app._q, dossiers: d }; app.lesen = alleLesen(app._q, { profil: app._profil, heute: app._heute }); neuMalen(); return true; } } catch { /* lecture tombée : rien ne bouge */ } return false; };   // JUMEAU LIVE E2 : la même relecture, réveillée par le pouls
   if (!app._relesen && typeof window !== "undefined") {
     const tick = async () => {
       if (!document.querySelector(".ps1215")) { app._relesen = null; return; }
       app._relesen = setTimeout(tick, 60000);
-      if (document.hidden || !document.querySelector(".ps1215 .pl-svg")) return;
+      if (document.hidden || !document.querySelector(".ps1215 .pl-svg")) return; if (pulsLebt()) return;   // JUMEAU LIVE E2 : canal vivant, le pouls relit ; sinon (ou clé AUS) le filet de 60 s d'hier
       try { const d = await LESER.dossiers({ profil: app._profil, heute: app._heute }); if (d && !d.fehler) { app._q = { ...app._q, dossiers: d }; app.lesen = alleLesen(app._q, { profil: app._profil, heute: app._heute }); neuMalen(); } } catch { /* lecture tombée : rien ne bouge */ }
     };
     app._relesen = setTimeout(tick, 60000);
   }
-  const nachher = () => appDatenLaden(app, profil, laden).then(neuMalen);
+  const nachher = () => appDatenLaden(app, profil, laden).then(neuMalen); if (jumeauLiveAn()) app._allesRelesen = nachher;   // JUMEAU LIVE E2 : droits changés → tout l'onglet relu (portes d'aujourd'hui)
   app.einstellen = einstellenBauen({ profil, quellen: q, rechte, nachher });
   // O5 : la ville pose un conteneur dans l'onglet « Einstellen » d'une fiche ; l'hôte y monte <Einstellen/> (un seul à la fois)
   const d = q.leitstand || null;

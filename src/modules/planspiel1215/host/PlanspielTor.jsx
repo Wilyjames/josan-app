@@ -9,7 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
-import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, pupitreAn } from "./schalter.js"; import { pulsStarten } from "./puls.js";   /* JUMEAU LIVE 1218 (planspiel:jumeau_live_1218 ; AUS : rien) */
+import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, pupitreAn } from "./schalter.js"; import { pulsStarten, PulsBand } from "./puls.js";   /* JUMEAU LIVE 1218 (planspiel:jumeau_live_1218 ; AUS : rien) */
 // La ville (planspiel.gen.js, ≈ 4 Mo) n'est PAS importée ici : chargée à la première ouverture de l'onglet seulement
 // (O12 · finition : avant, elle entrait dans le morceau « tagesbericht » et pesait sur chaque « Mein Tagesbericht », clé AUS
 // comprise). Un seul import() par session ; une erreur de chargement laisse une phrase, jamais une page blanche.
@@ -173,7 +173,7 @@ function PlanspielReiter({ Inner, props, akteur, starten, laden, pult, pultAn })
       <div role="tablist" aria-label={tt("Ansicht")} className="seg2" style={REIHE}>
         <button type="button" role="tab" aria-selected={reiter === "zwilling"} className={reiter === "zwilling" ? "on" : ""} data-geste="planspiel-reiter-zwilling" onClick={() => setReiter("zwilling")}>{tt("Mein Zwilling")}</button>
         <button type="button" role="tab" aria-selected={reiter === "planspiel"} className={reiter === "planspiel" ? "on" : ""} data-geste="planspiel-reiter-planspiel" onClick={() => setReiter("planspiel")}>{tt("Planspiel")}</button>
-      </div>
+      </div>{reiter === "planspiel" ? <PulsBand /> : null}
       {reiter === "planspiel" ? <PlanspielBuehne profil={profil} zuMeinZwilling={zurueck} {...(starten ? { starten } : {})} {...(laden ? { laden } : {})} /> : <Inner {...props} />}
       {reiter === "planspiel" && pultAn() ? <PultPlatz profil={profil} pult={pult} /> : null}{reiter === "planspiel" ? <V2StadtTor /> : null}
     </div>
