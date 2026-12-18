@@ -92,9 +92,11 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 
 ## Vollständig zu löschende alte Abläufe
 
-### `altfall_klaerung` — 13 Datei(en)
+### `altfall_klaerung` — 16 Datei(en)
 
+- `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
+- `src/lib/zwilling/entsprechung1216.gen.json`
 - `src/lib/zwilling/katalog.js`
 - `src/lib/zwilling/katalogModelle-1204.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
@@ -106,16 +108,18 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261202000480_netz_schutz_erweitert.sql`
 - `supabase/migrations/20261207120700_netz_profil_verteilung.sql`
 - `supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql`
+- `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `auslagen` — 15 Datei(en)
+### `auslagen` — 17 Datei(en)
 
+- `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
+- `src/lib/zwilling/entsprechung1216.gen.json`
 - `src/lib/zwilling/katalog.js`
 - `src/lib/zwilling/katalogModelle-1204.gen.json`
 - `src/lib/zwilling/katalogModelle.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
-- `src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
 - `src/modules/tagesbericht/netzVorschlaege.js`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
@@ -124,10 +128,13 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261202000520_netz_echt_alles.sql`
 - `supabase/migrations/20261207120700_netz_profil_verteilung.sql`
 - `supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql`
+- `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `ausschreibung_angebot` — 29 Datei(en)
+### `ausschreibung_angebot` — 38 Datei(en)
 
+- `src/lib/altWeg1217.gen.json`
+- `src/lib/zwilling/entsprechung1216.gen.json`
 - `src/lib/zwilling/katalog.js`
 - `src/lib/zwilling/katalogModelle-1204.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
@@ -150,6 +157,10 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261207120700_netz_profil_verteilung.sql`
 - `supabase/migrations/20261208021000_netz_frist_mindest.sql`
 - `supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql`
+- `supabase/migrations/20261214120900_netz_wortliste_schnell.sql`
+- `supabase/migrations/20261214121000_netz_schutz_einmal.sql`
+- `supabase/migrations/20261214121100_netz_woerter_schnell.sql`
+- `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261202000520_netz_echt_alles_inverse.sql`
 - `supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql`
 - `supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql`
@@ -157,10 +168,15 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql`
 - `supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
+- `supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql`
+- `supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql`
+- `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
 
-### `eingangsrechnung` — 13 Datei(en)
+### `eingangsrechnung` — 16 Datei(en)
 
+- `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
+- `src/lib/zwilling/entsprechung1216.gen.json`
 - `src/lib/zwilling/katalog.js`
 - `src/lib/zwilling/katalogModelle-1204.gen.json`
 - `src/lib/zwilling/katalogModelle.gen.json`
@@ -172,15 +188,17 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261204200500_netz_verteilung.sql`
 - `supabase/migrations/20261207120700_netz_profil_verteilung.sql`
 - `supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql`
+- `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `inventur` — 1 Datei(en)
+### `inventur` — 0 Datei(en)
 
-- `src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json`
 
-### `jahresabschluss` — 31 Datei(en)
+### `jahresabschluss` — 40 Datei(en)
 
+- `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
+- `src/lib/zwilling/entsprechung1216.gen.json`
 - `src/lib/zwilling/katalog.js`
 - `src/lib/zwilling/katalogModelle-1204.gen.json`
 - `src/lib/zwilling/katalogModelle.gen.json`
@@ -204,6 +222,10 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261208000700_netz_profil_verteilung_v3.sql`
 - `supabase/migrations/20261208021000_netz_frist_mindest.sql`
 - `supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql`
+- `supabase/migrations/20261214120900_netz_wortliste_schnell.sql`
+- `supabase/migrations/20261214121000_netz_schutz_einmal.sql`
+- `supabase/migrations/20261214121100_netz_woerter_schnell.sql`
+- `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261202000520_netz_echt_alles_inverse.sql`
 - `supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql`
 - `supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql`
@@ -211,15 +233,19 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql`
 - `supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
+- `supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql`
+- `supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql`
+- `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
 - nicht anfassen (Wort, kein Ablauf): `src/modules/tagesbericht/demo.js`
 
-### `projekt_wochenstatus` — 13 Datei(en)
+### `projekt_wochenstatus` — 15 Datei(en)
 
+- `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
+- `src/lib/zwilling/entsprechung1216.gen.json`
 - `src/lib/zwilling/katalog.js`
 - `src/lib/zwilling/katalogModelle-1204.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
-- `src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/zwillingRegler/anker.js`
@@ -227,11 +253,14 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261202000480_netz_schutz_erweitert.sql`
 - `supabase/migrations/20261207120700_netz_profil_verteilung.sql`
 - `supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql`
+- `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `prozess_verbesserung` — 11 Datei(en)
+### `prozess_verbesserung` — 14 Datei(en)
 
+- `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
+- `src/lib/zwilling/entsprechung1216.gen.json`
 - `src/lib/zwilling/katalogModelle-1204.gen.json`
 - `src/lib/zwilling/katalogModelle.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
@@ -241,15 +270,17 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261202000480_netz_schutz_erweitert.sql`
 - `supabase/migrations/20261207120700_netz_profil_verteilung.sql`
 - `supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql`
+- `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `qm_jahresbewertung` — 13 Datei(en)
+### `qm_jahresbewertung` — 15 Datei(en)
 
+- `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
+- `src/lib/zwilling/entsprechung1216.gen.json`
 - `src/lib/zwilling/katalog.js`
 - `src/lib/zwilling/katalogModelle-1204.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
-- `src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/zwillingRegler/anker.js`
@@ -257,11 +288,14 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261202000480_netz_schutz_erweitert.sql`
 - `supabase/migrations/20261207120700_netz_profil_verteilung.sql`
 - `supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql`
+- `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `rechnung_verfolgung` — 30 Datei(en)
+### `rechnung_verfolgung` — 39 Datei(en)
 
+- `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
+- `src/lib/zwilling/entsprechung1216.gen.json`
 - `src/lib/zwilling/katalog.js`
 - `src/lib/zwilling/katalogModelle-1204.gen.json`
 - `src/lib/zwilling/katalogModelle.gen.json`
@@ -284,6 +318,10 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261207120700_netz_profil_verteilung.sql`
 - `supabase/migrations/20261208000700_netz_profil_verteilung_v3.sql`
 - `supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql`
+- `supabase/migrations/20261214120900_netz_wortliste_schnell.sql`
+- `supabase/migrations/20261214121000_netz_schutz_einmal.sql`
+- `supabase/migrations/20261214121100_netz_woerter_schnell.sql`
+- `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261202000520_netz_echt_alles_inverse.sql`
 - `supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql`
 - `supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql`
@@ -291,9 +329,14 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql`
 - `supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
+- `supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql`
+- `supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql`
+- `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
 
-### `steuer_finanzamt` — 30 Datei(en)
+### `steuer_finanzamt` — 39 Datei(en)
 
+- `src/lib/altWeg1217.gen.json`
+- `src/lib/zwilling/entsprechung1216.gen.json`
 - `src/lib/zwilling/katalog.js`
 - `src/lib/zwilling/katalogModelle-1204.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
@@ -317,6 +360,10 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261208000700_netz_profil_verteilung_v3.sql`
 - `supabase/migrations/20261208021000_netz_frist_mindest.sql`
 - `supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql`
+- `supabase/migrations/20261214120900_netz_wortliste_schnell.sql`
+- `supabase/migrations/20261214121000_netz_schutz_einmal.sql`
+- `supabase/migrations/20261214121100_netz_woerter_schnell.sql`
+- `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261202000520_netz_echt_alles_inverse.sql`
 - `supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql`
 - `supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql`
@@ -324,10 +371,15 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql`
 - `supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
+- `supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql`
+- `supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql`
+- `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
 
-### `storno_ausgangsrechnung` — 14 Datei(en)
+### `storno_ausgangsrechnung` — 17 Datei(en)
 
+- `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
+- `src/lib/zwilling/entsprechung1216.gen.json`
 - `src/lib/zwilling/katalog.js`
 - `src/lib/zwilling/katalogModelle-1204.gen.json`
 - `src/lib/zwilling/katalogModelle.gen.json`
@@ -340,16 +392,18 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261206110300_netz_kunde_stufe3_rechnung.sql`
 - `supabase/migrations/20261207120700_netz_profil_verteilung.sql`
 - `supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql`
+- `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `strafzettel` — 32 Datei(en)
+### `strafzettel` — 40 Datei(en)
 
+- `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
+- `src/lib/zwilling/entsprechung1216.gen.json`
 - `src/lib/zwilling/katalog.js`
 - `src/lib/zwilling/katalogModelle-1204.gen.json`
 - `src/lib/zwilling/katalogModelle.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
-- `src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/tagesbericht/profilVerteilungV3.json`
@@ -369,6 +423,10 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261208000700_netz_profil_verteilung_v3.sql`
 - `supabase/migrations/20261208021000_netz_frist_mindest.sql`
 - `supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql`
+- `supabase/migrations/20261214120900_netz_wortliste_schnell.sql`
+- `supabase/migrations/20261214121000_netz_schutz_einmal.sql`
+- `supabase/migrations/20261214121100_netz_woerter_schnell.sql`
+- `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261201001300_netz_motor_schutz_stufen_inverse.sql`
 - `supabase/rollback/20261201001500_netz_motor_schutz_einstellungen_3_inverse.sql`
 - `supabase/rollback/20261201003500_netz_motor_schutz_4_inverse.sql`
@@ -376,11 +434,16 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261202000520_netz_echt_alles_inverse.sql`
 - `supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
+- `supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql`
+- `supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql`
+- `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
 - nicht anfassen (Wort, kein Ablauf): `src/modules/tagesbericht/rejeuReglage.js`, `src/modules/tagesbericht/zwillingLernen.js`
 
-### `ust_bwa` — 30 Datei(en)
+### `ust_bwa` — 39 Datei(en)
 
+- `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
+- `src/lib/zwilling/entsprechung1216.gen.json`
 - `src/lib/zwilling/katalog.js`
 - `src/lib/zwilling/katalogModelle-1204.gen.json`
 - `src/lib/zwilling/katalogModelle.gen.json`
@@ -403,6 +466,10 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261208000700_netz_profil_verteilung_v3.sql`
 - `supabase/migrations/20261208021000_netz_frist_mindest.sql`
 - `supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql`
+- `supabase/migrations/20261214120900_netz_wortliste_schnell.sql`
+- `supabase/migrations/20261214121000_netz_schutz_einmal.sql`
+- `supabase/migrations/20261214121100_netz_woerter_schnell.sql`
+- `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261202000520_netz_echt_alles_inverse.sql`
 - `supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql`
 - `supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql`
@@ -410,6 +477,9 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql`
 - `supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
+- `supabase/rollback/20261214120900_netz_wortliste_schnell_inverse.sql`
+- `supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql`
+- `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
 
 ## Gesten ohne Ablauf (meist Einstellungen → Regler, B4)
 
@@ -696,7 +766,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 | `D2.tagesbericht.netzVorschlagEntscheiden` | Netz-Vorschlag annehmen oder verwerfen | eingabe: proposition insérée par tagesbericht_netz_ticken <sub>supabase/migrations/20261128900300_netz_vorschlaege.sql:203</sub> | tagesbericht.netzVorschlagAnnehmen (chefin) → tagesbericht.netzVorschlagVerwerfen (chefin) | proposition acceptée → Ablauf démarré (autopilot sous clé) <sub>supabase/migrations/20261214120100_autopilot_netz.sql:266</sub> | `D2.tagesbericht.ablaufSchritt` | — |
 | `D2.tagesbericht.signalWegEinstellen` | Signalweg einstellen: Kanal, Schwellen in Tagen, Wartezeit | eingabe: la Leitung ajuste comment un signal sonne (canal, paliers, attente) après un rejeu de 4 semaines | tagesbericht.signalKanalUebernehmen (chefin) → tagesbericht.signalReglerUebernehmen (chefin) → tagesbericht.signalSchwelleUebernehmen (chefin) | réglage versionné lu par le moteur (canal supabase/migrations/20261204200800_netz_signal_kanal.sql:691, Schwelle supaba… <sub>supabase/migrations/20261204200800_netz_signal_kanal.sql:691</sub> | `D2.tagesbericht.ablaufFuehren` | Fuhrpark du navigateur : réglage des paliers lu sans effet (signalRegler.js:48). · Aucune mesure ne propose seule un réglage de signal : brancher le comptage des cloches plafonnées et des faux départ… |
 | `D2.tagesbericht.stammPflegen` | Funktionen, Aufgaben, Zuordnungen und Signale pflegen | eingabe: changement d'organisation (nouvelle fonction, arrivée/départ, remplaçant) | tagesbericht.stammSpeichern (chefin) → tagesbericht.signalZuordnungSpeichern (chefin) | référentiel versionné ; tâches du jour recalculées (themen_am) <sub>supabase/migrations/20261125220000_tagesbericht_dialog.sql:447</sub> | — | Une fonction sans titulaire n'alerte personne avant le jour même (stammLage le dit à l'affichage, digzwLage.js:257) : brancher une cloche Leitung à la clôture d'une affectation haupt sans successeur. |
-| `D2.tagesbericht.tagesberichtSchreiben` | Tagesbericht schreiben (mit Vorschlag, Zielbezug, Wochenvorrat, Punkt für die GF) | frist: jour ouvré dû sans rapport saisi <sub>supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:308</sub> | tagesbericht.tagSpeichern (mitarbeiter) → tagesbericht.vorschlagHerkunftSetzen (mitarbeiter) → tagesbericht.vorschlagAbschalten (mitarbeiter) → tagesbericht.zielbezugSetzen (mitarbeiter) → tagesbericht.vorratAlsAufgabe (mitarbeiter) → tagesbericht.gfPunktSetzen (mitarbeiter) → tagesbericht.gfPunktZurueckziehen (mitarbeiter) | jour saisi (tagErfasst) ; la cloche de rappel est retirée par le trigger nachziehen <sub>supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:251</sub> | `D2.tagesbericht.dialogGF` | Un rapport abgegeben sans point « Braucht GF » ne prévient pas la GF (lecture seule dans TagesberichteTeam) : brancher une cloche optionnelle « neue Berichte » ou une file « ungelesen » côté serveur.… |
+| `D2.tagesbericht.tagesberichtSchreiben` | Tagesbericht schreiben (mit Vorschlag, Zielbezug, Wochenvorrat, Punkt für die GF) | frist: jour ouvré dû sans rapport saisi <sub>supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:308</sub> | tagesbericht.tagSpeichern (teamleiter) → tagesbericht.vorschlagHerkunftSetzen (teamleiter) → tagesbericht.vorschlagAbschalten (teamleiter) → tagesbericht.zielbezugSetzen (teamleiter) → tagesbericht.vorratAlsAufgabe (teamleiter) → tagesbericht.gfPunktSetzen (teamleiter) → tagesbericht.gfPunktZurueckziehen (teamleiter) | jour saisi (tagErfasst) ; la cloche de rappel est retirée par le trigger nachziehen <sub>supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:251</sub> | `D2.tagesbericht.dialogGF` | Un rapport abgegeben sans point « Braucht GF » ne prévient pas la GF (lecture seule dans TagesberichteTeam) : brancher une cloche optionnelle « neue Berichte » ou une file « ungelesen » côté serveur.… |
 | `D2.tagesbericht.uebergabe` | Übergabe-Notiz schreiben, quittieren, Rückgabe schreiben | frist: fenêtre d'absence à venir pour une fonction tenue <sub>supabase/migrations/20261214190000_komm_autopilot_1214.sql:456</sub> | tagesbericht.uebergabeNotizSchreiben (mitarbeiter) → tagesbericht.uebergabeQuittieren (mitarbeiter) → tagesbericht.rueckgabeSchreiben (mitarbeiter) | Rückgabe-Notiz lisible du titulaire à son retour | — | Rückgabe écrite : aucune cloche au titulaire — il ne la voit qu'en ouvrant « Mein Tagesbericht ». |
 | `D2.tagesbericht.uebergabeAbwesenheit` | Übergabe bei Abwesenheit: Notiz schreiben | eingabe: fenêtre d'absence posée (tagesbericht_fenster) pour un titulaire qui porte des fonctions | tagesbericht.uebergabeNotizSchreiben (mitarbeiter) | note écrite (tagesbericht_uebergaben, version ≥ 1) lisible par le remplaçant les jours portés <sub>supabase/migrations/20261125320000_tagesbericht_uebergabe.sql:410</sub> | `D2.tagesbericht.uebergabeUebernehmen` | Rien ne déclenche l'écriture de la note quand la fenêtre est posée : brancher une ligne « Übergabe-Notiz schreiben » au titulaire dans komm_autopilot_1214_tb_zusatz (supabase/migrations/2026121419000… |
 | `D2.tagesbericht.uebergabeUebernehmen` | Vertretung: Übergabe lesen, bestätigen, Rückgabe schreiben | signal: cloche « Funktion X heute zu vertreten » (tagesbericht_uebergabe_glocken) puis « Übergabe offen » <sub>supabase/migrations/20261214190000_komm_autopilot_1214.sql:142</sub> | tagesbericht.uebergabeQuittieren (mitarbeiter) → tagesbericht.rueckgabeSchreiben (mitarbeiter) | Rückgabe écrite (tagesbericht_rueckgaben) : la ligne disparaît et la cloche « Übergabe offen » se retire <sub>supabase/migrations/20261214190000_komm_autopilot_1214.sql:397</sub> | — | La Rückgabe n'est signalée à personne : le/la titulaire de retour ne reçoit aucune cloche (brancher notification_upsert dans tagesbericht_rueckgabe_schreiben, supabase/migrations/20261126230000_tages… |
