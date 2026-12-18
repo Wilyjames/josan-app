@@ -43,6 +43,7 @@ const KONTEXTE = [
 ];
 // Pour la boucle sur TOUTES les clés : un profil Leitung, un profil Disposition, un profil sans écran V2 Leitung, le Mitarbeiter, rien.
 const KURZ = [KONTEXTE[1], KONTEXTE[3], KONTEXTE[8], KONTEXTE[15], null];
+const MAITRES = [POPULATION_SCHALTER, PROFIL_SCHALTER];   // les deux clés maîtres restent AUS dans ①
 const JETZT = new Date("2026-12-22T10:00:00Z");
 const LEITUNG_KEYS = SCHLUESSEL.filter((s) => s.sieht.length && s.sieht.every((p) => ["chefin", "master"].includes(p))).map((s) => s.key);
 const HEUTE = "2026-12-22";
@@ -55,7 +56,7 @@ describe("concept 17.3 · ① clé AUS = schalterAn identique pour toutes les cl
     it(`valeur ${JSON.stringify(w)} : deux clés maîtres AUS → égal à schalterAn`, () => {
       for (const m of [undefined, "aus", "AN", "ein", POPULATION_WERT]) {
         const k = {}; if (m !== undefined) { k[POPULATION_SCHALTER] = m; k[PROFIL_SCHALTER] = m; }
-        for (const key of APP_KEYS) { if (w !== undefined) k[key] = w; k[populationSchluessel(key)] = VOLL; }
+        for (const key of APP_KEYS) { if (w !== undefined && !MAITRES.includes(key)) k[key] = w; k[populationSchluessel(key)] = VOLL; }
         for (const pk of ALLE_PROFIL_SCHLUESSEL) k[pk] = "an";
         schalterLeserSetzen(() => k);
         const abw = [];
