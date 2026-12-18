@@ -29,11 +29,11 @@ describe("C2-LIVRAISON · lecture du document (pur)", () => {
 
   it("compte les sections (a2) branches, (c1) clés, (d) migrations, (e) BESOIN et patchs", () => {
     const z = zaehlen(text);
-    expect(z.branchen).toBe(62);
-    expect(z.schluessel).toBe(39);
+    expect(z.branchen).toBe(71);
+    expect(z.schluessel).toBe(44);
     expect(z.migrationen).toBe(1);
-    expect(z.besoin).toBe(63);
-    expect(z.mitPatch).toBe(11);
+    expect(z.besoin).toBe(72);
+    expect(z.mitPatch).toBe(15);
   });
 
   it("le document cite la seule migration du compte 2 et son inverse", () => {
