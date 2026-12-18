@@ -16,6 +16,7 @@
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { vertragPruefen } from "./audit16.js";
+import { betragLesen } from "../resilienz/kosten.js";   // F49 (G5) : la même lecture des montants que summe
 
 export const V2_VERTRAEGE_ECHT = "concept:v2_vertraege_echt_1218";
 export const vertraegeEchtAn = () => { try { return schalterAn(V2_VERTRAEGE_ECHT) === true; } catch { return false; } };
@@ -86,7 +87,9 @@ export const ABGLEICH_TEXT = Object.freeze({
  */
 export function kostenAbgleich(s, posten = []) {
   if (!s || s.vollstaendig !== true || !Number.isFinite(s.bekannt)) return { stimmt: null, text: ABGLEICH_TEXT.offen };
-  const detail = (Array.isArray(posten) ? posten : []).reduce((acc, p) => acc + (Number.isFinite(p && p.betrag) ? p.betrag : 0), 0);
+  // F49 (relecture compte 2, G5 ; fenêtre DOSSIER) : chaque montant lu comme summe le lit (resilienz/kosten.js betragLesen,
+  // Number(p.betrag) avec sa source) — « 70 » compte 70 des deux côtés : plus de fausse alerte « weicht ab » sur une somme juste.
+  const detail = (Array.isArray(posten) ? posten : []).reduce((acc, p) => { const b = betragLesen(p); return acc + (b ? b.betrag : 0); }, 0);
   const stimmt = r2(detail) === r2(s.bekannt);
   return { stimmt, text: stimmt ? ABGLEICH_TEXT.stimmt : ABGLEICH_TEXT.weicht };
 }
