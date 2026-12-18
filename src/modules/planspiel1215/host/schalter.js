@@ -65,3 +65,14 @@ export const PUPITRE_MOTOR_SCHALTER = "planspiel:pupitre_motor_1217";
 export function pupitreMotorAn(an = schalterAn) {
   try { return an(PUPITRE_MOTOR_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  JUMEAU LIVE 1218 (planspiel:jumeau_live_1218) — la ville en temps réel (étude V2·3, lots E1-E2) : le « pouls » (host/puls.js)
+//  écoute les sonnettes qui sonnent déjà dans l'app et ne relit que ce qui a bougé. Clé absente, illisible ou ≠ "an" = AUS :
+//  aucun abonnement, aucune minuterie, aucun import, la ville d'aujourd'hui à l'octet. Fiche : docs/schalter/planspiel-jumeau-live-1218.md.
+// ============================================================
+export const JUMEAU_LIVE_SCHALTER = "planspiel:jumeau_live_1218";
+/** La clé, lue comme toutes les autres (read_from). */
+export function jumeauLiveAn(an = schalterAn) {
+  try { return an(JUMEAU_LIVE_SCHALTER) === true; } catch { return false; }
+}

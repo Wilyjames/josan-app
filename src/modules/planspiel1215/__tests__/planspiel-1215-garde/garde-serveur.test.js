@@ -18,10 +18,14 @@ const migrationen = () => fs.readdirSync(MIG).filter((f) => f.endsWith(".sql")).
 
 if (process.env.PSG_DUMP) {
   const s = [...serverFunktionen(migrationen().map((f) => fs.readFileSync(path.join(MIG, f), "utf8")))].sort();
-  fs.writeFileSync(FIX, `${JSON.stringify({ basis: "6346443653", migrationen: migrationen().length, funktionen: s }, null, 0)}\n`);
+  const alt = JSON.parse(fs.readFileSync(FIX, "utf8"));   // le nachtrag (décisions écrites) survit au relevé
+  fs.writeFileSync(FIX, `${JSON.stringify({ basis: "6346443653", migrationen: migrationen().length, funktionen: s, ...(alt.nachtrag_1218 ? { nachtrag_1218: alt.nachtrag_1218 } : {}) }, null, 0)}\n`);
 }
 const REF = JSON.parse(fs.readFileSync(FIX, "utf8"));
-const FUNKTIONEN = new Set(REF.funktionen);
+// JUMEAU LIVE 1218 E1 (décision coordination 18.12, étude V2·3 E0) : deux lectures ajoutées au relevé, chacune avec sa
+// justification écrite dans le relevé (`nachtrag_1218`) ; aucune autre fonction.
+const NACHTRAG = Object.freeze(["zwilling_auftraege_lesen", "zwilling_ablauf_stufen_lesen"]);
+const FUNKTIONEN = new Set([...REF.funktionen, ...Object.keys(REF.nachtrag_1218 || {})]);
 
 const F = "src/modules/planspiel1215/gesten/soll.js";
 describe("H4 ③ serveur — la règle mord", () => {
@@ -53,6 +57,28 @@ describe("H4 ③ serveur — la règle mord", () => {
     expect(regelServer(F, 'await supabase.storage.from("b").upload("p", f);', FUNKTIONEN).length).toBe(1);
     expect(regelServer(F, 'fetch(`${URL}/rest/v1/zwilling_soll`, { method: "POST" });', FUNKTIONEN).length).toBe(1);
     expect(regelServer(F, "const l = liste.filter(Boolean); m.delete(k); s.update(x);", FUNKTIONEN)).toEqual([]);
+  });
+});
+
+describe("H4 ③ serveur — le nachtrag du 18.12 (JUMEAU LIVE E1)", () => {
+  it("exactement les deux lectures décidées, chacune justifiée, aucune de paie", () => {
+    expect(Object.keys(REF.nachtrag_1218 || {}).sort()).toEqual([...NACHTRAG].sort());
+    for (const n of NACHTRAG) {
+      expect(REF.funktionen.includes(n), `${n} n'était pas au relevé de 6346443653`).toBe(false);
+      expect(REF.nachtrag_1218[n], n).toMatch(/lecture seule[\s\S]*droits jugés au serveur/);
+      expect(n).not.toMatch(/lohn/);
+    }
+  });
+  it("chacune existe dans les migrations, en lecture seule (stable) et jamais pour anon", () => {
+    const sql = migrationen().map((f) => fs.readFileSync(path.join(MIG, f), "utf8")).join("\n");
+    for (const n of NACHTRAG) {
+      const k = sql.lastIndexOf(`create or replace function public.${n}(`);
+      expect(k, n).toBeGreaterThan(-1);
+      const kopf = sql.slice(k, sql.indexOf("$$", k));
+      expect(kopf, n).toMatch(/\bstable\b/);
+      expect(kopf, n).not.toMatch(/\bvolatile\b/);
+      expect(sql, n).toMatch(new RegExp(`revoke all on function public\\.${n}\\([^)]*\\) from public, anon`));
+    }
   });
 });
 
