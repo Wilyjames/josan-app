@@ -1,7 +1,7 @@
 # V2 · Registre de livraison (concept 4.4) — GÉNÉRÉ
 
 > Généré par `node scripts/v2-registre/registre.mjs` — ne pas modifier à la main. `--check` vérifie qu'il est à jour.
-> Production (code) : `origin/reprise/pose-1217-j` @ de7348af1b · Intégration : `origin/reprise/pose-1217-k` @ 563d1d7823.
+> Production (code) : `origin/reprise/pose-1217-j` @ de7348af1b · Intégration : `origin/reprise/pose-1217-k` @ 61332ed191.
 > read_from : `docs/v2-1216/registre/read_from.json` (lu le 2026-12-18T15:40+01:00, prod et staging, lecture seule).
 > Tests : Lauf nicht gelesen (seule la présence des bancs dans la production est démontrée) · C26 : nicht gelesen.
 
@@ -13,7 +13,7 @@ aktiviert = la clé principale vaut « an » dans read_from de prod ; beobachtet
 
 | Fonction | Stand | Revision | Module · Écran (hôte) | Clé principale | Clés dépendantes | Profil (Fiche) | Migration | Bancs (dans prod / total) | Staging | Prod (Aktivierung) | Intégration | Rückweg | Cas de recette (sha testé, UTC · Berlin) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| anschluss | **codiert** | 2b256e8168 2026-12-18 | 27 Dateien · `src/lib/assistent/wissen/stellen.js`, `src/modules/signale1216/anbindung.js` | `concept:v2_echte_daten_1217` | `concept:v2_assistent_1218`, `concept:v2_ecran_selbst_1217`, `concept:v2_signale_1218`, `hotfix:abdeckung_1214` | wie die V2-Bildschirme, die rechnen (Lage, Wochenplan, Dossier, Vergleich, Krise), nur lesend. | keine | 0/16 | AUS | AUS | nein | Schlüssel AUS (Fiche: Rückweg) | kein Fall im Katalog |
+| anschluss | **codiert** | 2b256e8168 2026-12-18 | 28 Dateien · `src/lib/assistent/wissen/stellen.js`, `src/modules/signale1216/anbindung.js` | `concept:v2_echte_daten_1217` | `concept:v2_assistent_1218`, `concept:v2_ecran_selbst_1217`, `concept:v2_quellen_zeit_1218`, `concept:v2_signale_1218`, `hotfix:abdeckung_1214` | wie die V2-Bildschirme, die rechnen (Lage, Wochenplan, Dossier, Vergleich, Krise), nur lesend. | keine | 0/17 | AUS | AUS | nein | Schlüssel AUS (Fiche: Rückweg) | kein Fall im Katalog |
 | ansicht · lage | **codiert** | 2b256e8168 2026-12-18 | 4 Dateien · `src/modules/zwillingRegler/leitstand/Leitstand.jsx` | `concept:v2_ecran_lage_1217` | — | Geschäftsführung und Administrator — der Leitstand, über dem die Zeile steht, erscheint nur für die Profile chefin und master (`src/modules/smart/components/Lage.jsx:432`). | keine | 0/6 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) | vert @33499e503f : R34 20/20·20/20 |
 | ansicht · wochenplan | **codiert** | e5db98a1ad 2026-12-18 | 4 Dateien · `src/modules/zwillingRegler/f5bAppHosts.js` | `concept:v2_ecran_wochenplan_1217` | — | Profile mit der Ansicht „plan“ (Wochenplan, `src/legacy/App.jsx:5724` über `PlanZwilling`) — die Profilliste des Menüs (NAVG) ist hier nicht ausgewertet. | keine | 0/3 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) | vert @33499e503f : R34 20/20·20/20 |
 | ansicht · dossier | **codiert** | 2b256e8168 2026-12-18 | 6 Dateien · `src/modules/zwillingRegler/leitstand/Leitstand.jsx` | `concept:v2_ecran_dossier_1217` | — | wie seine Hosts: Lage (Geschäftsführung, Administrator) und Wochenplan (Profile mit der Ansicht „plan“) — nur auf der Kopie, schreibt nichts. | keine | 0/7 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) | vert @33499e503f : R34 20/20·20/20 |
@@ -112,7 +112,7 @@ Stand de la section = le plus bas de ses fonctions. « observé en usage » : ni
 | 12.3 | Règles de notification | R-C (avec SIGNALE pour les notifications) | anschluss, ansicht · lage, ansicht · wochenplan, ansicht · dossier, ansicht/terrain, ausfuehrung, dossier, propagation | codiert | `ansicht/terrain/__tests__/terrain-1218.test.jsx`, `propagation/__tests__/propagation.test.js` |
 | 13.1 | La même entreprise à plusieurs horizons | R-A | ansicht · lage, ansicht · dossier, ansicht/lage, gedaechtnis | codiert | `ansicht/lage/__tests__/lage-voll-1218.test.jsx` |
 | 13.2 | Les quatre dates d’un fait | R-A | gedaechtnis, kern | codiert | `gedaechtnis/__tests__/beweis.test.js` |
-| 13.3 | La fiabilité d’une source | R-A | l0 | aktiviert | kein Banc nennt die Section |
+| 13.3 | La fiabilité d’une source | R-A | anschluss, l0 | codiert | kein Banc nennt die Section |
 | 13.4 | Prévisions vérifiables | R-A | kern, l0, zeit (COUVERTURE) | getestet | kein Banc nennt die Section |
 | 13.5 | Qu’est-ce qu’une prévision juste ? | R-A | gedaechtnis, l0, zeit | codiert | `gedaechtnis/__tests__/beweis.test.js`, `zeit/__tests__/zeit.test.js` |
 | 13.6 | Que faire quand la semaine suivante reste illisible ? | R-A | kern, l0, zeit (COUVERTURE) | getestet | kein Banc nennt die Section |

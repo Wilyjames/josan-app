@@ -3,13 +3,14 @@
 //  « Kopie · alle Daten erfunden », l'état des sources réellement lues (gelesen / nicht gelesen) et ce qui n'est pas
 //  vérifié. Rien n'est écrit ni envoyé : le bandeau le redit. Monté par ansicht/Teile.jsx (KopieBand, ligne complétée).
 // ============================================================
-import { useEffect, useMemo, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { tt } from "../../../i18n.js";
-import { appStand, appStandAbonnieren } from "./appStand.js";
+import { appStand, appStandAbonnieren, appStandZeiten } from "./appStand.js";
 import { echtLesen } from "./echt.js";
 import { pflichtQuellen } from "./quellen.js";
 import { tagVon } from "../kern/index.js";
-import { v2ZusatzMelden } from "./zusatz.js";
+import { v2ZusatzMelden, zusatzZuletzt } from "./zusatz.js";
+import { quellenZeit, v2QuellenZeitAn, uhrText } from "./quellenZeit.js";   // R3 (clé AUS : rien de changé)
 import { v2WerkzeugeSetzen } from "./werkzeugTor.js";
 import { v2EchteDatenAn } from "./schalter.js";
 import { useLeser } from "./leserHook.js";   // LOT 4f : le hook vit dans un .js (react-refresh)
@@ -18,7 +19,7 @@ import { quellenSicht, verweigertText } from "./sicht.js";
 /** LOT 4b (décision coordination 18.12) : LECTURE DÉDIÉE côté anschluss par la porte storage EXISTANTE (lib/storage.js
  *  `sGet`) et la file du catalogue (zwillingRegler/stand.js), chargées à la demande ici (composant d'écran) : les modules
  *  .js de la V2 n'importent rien qui tire la paie (keine-paie). Clé AUS : rien chargé, rien lu. Aucune ligne dans les hôtes. */
-export function zusatzAnstossen({ an = v2EchteDatenAn } = {}) {
+export function zusatzAnstossen({ an = v2EchteDatenAn, sofort = false } = {}) {
   if (!an()) return null;
   // LOT 4f : les règles des métiers (véhicule, places, stock, plan matériel, recherche de logement) et la réponse V1
   // (Machbarkeit) — chargées ici, à la demande, déposées dans werkzeugTor.js ; un échec laisse l'outil absent (« nicht gelesen »).
@@ -29,7 +30,7 @@ export function zusatzAnstossen({ an = v2EchteDatenAn } = {}) {
       wochePruefen: wp.wochePruefen }))
     .catch(() => null);
   return Promise.all([import("../../../lib/storage.js"), import("../../zwillingRegler/stand.js"), import("../../verwaltung/medizinUrteil.js"), werkzeuge])
-    .then(([st, ks, mz]) => v2ZusatzMelden(st.sGet, { an, katalog: () => { const k = ks.verteilungStand(); return k ? [...k.zeilen].map(([id, profile]) => ({ id, profile })) : null; },
+    .then(([st, ks, mz]) => v2ZusatzMelden(st.sGet, { an, sofort, katalog: () => { const k = ks.verteilungStand(); return k ? [...k.zeilen].map(([id, profile]) => ({ id, profile })) : null; },
       dossierSichtbar: () => !mz.medizinVerdeckt() }))   // LOT 4c : pièces médicales masquées → dossier non passé
     .catch(() => null);
 }
@@ -51,11 +52,37 @@ export function QuellenBand() {
     <div className="v2e-kopie" role="note" style={{ flexDirection: "column", alignItems: "flex-start" }} data-v2-quellen="" data-gelesen={q.gelesen ? "ja" : "nein"}>
       <p><b>{tt("Echte Daten · nur lesen")}</b> · {tt("nichts wird gespeichert, niemand wird benachrichtigt")}{q.von ? ` · ${q.von} – ${q.bis}` : ""}</p>
       {q.gelesen ? null : <p>{tt("Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen.")}</p>}
-      <div className="v2e-quellen" aria-label={tt("Quellen")}>
+      {v2QuellenZeitAn() ? <QuellenZeit q={q} stand={stand} L={L} /> : <div className="v2e-quellen" aria-label={tt("Quellen")}>
         {ZEIGEN.map((k) => { const s = qs[k] === "gelesen" ? "gelesen" : "nicht gelesen"; return <span key={k} className="v2e-chip" data-quelle={k} data-gelesen={s === "gelesen" ? "ja" : "nein"}>{tt(k)}: {tt(s)}</span>; })}
-      </div>
+      </div>}
       <p className="v2e-leise" data-v2-nicht-geprueft="">{tt(q.nichtGeprueft)}</p>
       <p className="v2e-leise" data-v2-v1="">{tt(q.v1)}</p>
+    </div>
+  );
+}
+
+/** R3 (concept:v2_quellen_zeit_1218 AN) : chaque source avec son état (6 états), son heure de lecture, les semaines voisines,
+ *  et « Neu lesen » (les sources que la V2 lit elle-même ; le Wochenplan, l'app le relit en ouvrant la semaine). */
+function QuellenZeit({ q, stand, L }) {
+  const [liest, setLiest] = useState(false);
+  const [versuch, setVersuch] = useState(() => zusatzZuletzt());
+  const z = useMemo(() => quellenZeit(q.a, { zeiten: appStandZeiten(), weeks: stand ? stand.weeks : null, von: q.von, L }), [q, stand, L]);
+  const neuLesen = () => {
+    setLiest(true);
+    Promise.resolve(zusatzAnstossen({ sofort: true })).finally(() => { setLiest(false); setVersuch(zusatzZuletzt()); });
+  };
+  return (
+    <div data-v2-quellen-zeit="">
+      <div className="v2e-quellen" aria-label={tt("Quellen")}>
+        {z.zeilen.map((r) => <span key={r.quelle} className="v2e-chip" data-quelle={r.quelle} data-zustand={r.zustand} data-gelesen={r.zustand === "gelesen" ? "ja" : "nein"} title={tt(r.schluss)}>{tt(r.text)}</span>)}
+      </div>
+      {z.wochen ? <p className="v2e-leise" data-v2-nachbarwochen="">{tt(z.wochen.text)}</p> : null}
+      {z.gueltigkeit ? <p className="v2e-leise" data-v2-gueltigkeit="">{tt(z.gueltigkeit)}</p> : null}
+      <p className="v2e-leise">
+        <button type="button" className="v2e-knopf" data-v2-neu-lesen="" disabled={liest} onClick={neuLesen}>{tt(liest ? "Wird gelesen …" : "Neu lesen")}</button>
+        {" "}{tt("Fuhrpark, Material, Unterkünfte, Verwaltung und Katalog werden neu gelesen; den Wochenplan liest die App beim Öffnen der Woche.")}
+        {versuch != null ? ` · ${tt("letzter Versuch")} ${uhrText(Math.floor(versuch / 60000))}` : ""}
+      </p>
     </div>
   );
 }
