@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { v2VergleichAn } from "./schalter.js";
 import { vergleichRechnen, auswahlUmschalten } from "./vergleich.js";
 import { PLAENE } from "./kriseWelt.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "./Teile.jsx";
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtVergleich } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
 const ng = (t = "nicht gemessen") => <span className="v2e-ng">{tt(t)}</span>;
 const Total = ({ t }) => (t.gemessen ? <b>{t.text}</b> : <span>{ng()}<br /><small className="v2e-leise">{tt(t.hinweis)}</small></span>);
@@ -64,5 +64,5 @@ function Inhalt() {
 
 export function V2Vergleich() {
   if (!v2VergleichAn()) return null;
-  return <Inhalt />;
+  return datenWahl({ fiktiv: () => <Inhalt />, echt: () => <EchtVergleich /> }).daten;
 }

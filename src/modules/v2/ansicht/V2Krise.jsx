@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { v2KriseAn } from "./schalter.js";
 import { kriseBild } from "./krise.js";
 import { PLAENE } from "./kriseWelt.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx";
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtKrise } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
 const werkzeuge = () => import("../../unterkunft/entscheidung.js");
 
@@ -92,5 +92,5 @@ function Inhalt() {
 
 export function V2Krise() {
   if (!v2KriseAn()) return null;
-  return <Inhalt />;
+  return datenWahl({ fiktiv: () => <Inhalt />, echt: () => <EchtKrise /> }).daten;
 }

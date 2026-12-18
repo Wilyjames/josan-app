@@ -1,7 +1,7 @@
 # V2 · Registre de livraison (concept 4.4) — GÉNÉRÉ
 
 > Généré par `node scripts/v2-registre/registre.mjs` — ne pas modifier à la main. `--check` vérifie qu'il est à jour.
-> Production (code) : `origin/reprise/pose-1217-j` @ de7348af1b · Intégration : `origin/reprise/pose-1217-k` @ 539d7a079a.
+> Production (code) : `origin/reprise/pose-1217-j` @ de7348af1b · Intégration : `origin/reprise/pose-1217-k` @ c765798394.
 > read_from : `docs/v2-1216/registre/read_from.json` (lu le 2026-12-18T15:40+01:00, prod et staging, lecture seule).
 > Tests : Lauf nicht gelesen (seule la présence des bancs dans la production est démontrée) · C26 : nicht gelesen.
 
@@ -13,12 +13,12 @@ aktiviert = la clé principale vaut « an » dans read_from de prod ; beobachtet
 
 | Fonction | Stand | Revision | Module · Écran (hôte) | Clé principale | Clés dépendantes | Profil (Fiche) | Migration | Bancs (dans prod / total) | Staging | Prod (Aktivierung) | Intégration | Rückweg |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| anschluss | **codiert** | 742a00a64f 2026-12-18 | 7 Dateien · kein Bildschirm | `concept:v2_echte_daten_1217` | — | in der Fiche nicht genannt | keine | 0/3 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
-| ansicht · lage | **codiert** | 1b1bd2249e 2026-12-18 | 2 Dateien · `src/modules/zwillingRegler/leitstand/Leitstand.jsx` | `concept:v2_ecran_lage_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
-| ansicht · wochenplan | **codiert** | 1b1bd2249e 2026-12-18 | 3 Dateien · `src/modules/zwillingRegler/f5bAppHosts.js` | `concept:v2_ecran_wochenplan_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
-| ansicht · dossier | **codiert** | 1b1bd2249e 2026-12-18 | 4 Dateien · `src/modules/zwillingRegler/leitstand/Leitstand.jsx` | `concept:v2_ecran_dossier_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
-| ansicht · vergleich | **codiert** | 1b1bd2249e 2026-12-18 | 2 Dateien · `src/modules/zwillingRegler/etape7/ReglerSeite.jsx` | `concept:v2_ecran_vergleich_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
-| ansicht · krise | **codiert** | 1b1bd2249e 2026-12-18 | 2 Dateien · `src/modules/zwillingRegler/etape7/ReglerSeite.jsx` | `concept:v2_ecran_krise_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
+| anschluss | **codiert** | 1d319db8b0 2026-12-18 | 11 Dateien · kein Bildschirm | `concept:v2_echte_daten_1217` | — | in der Fiche nicht genannt | keine | 0/5 | AUS | AUS | nein | Schlüssel AUS (Fiche: Rückweg) |
+| ansicht · lage | **codiert** | d25c2b3916 2026-12-18 | 2 Dateien · `src/modules/zwillingRegler/leitstand/Leitstand.jsx` | `concept:v2_ecran_lage_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
+| ansicht · wochenplan | **codiert** | d25c2b3916 2026-12-18 | 3 Dateien · `src/modules/zwillingRegler/f5bAppHosts.js` | `concept:v2_ecran_wochenplan_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
+| ansicht · dossier | **codiert** | d25c2b3916 2026-12-18 | 4 Dateien · `src/modules/zwillingRegler/leitstand/Leitstand.jsx` | `concept:v2_ecran_dossier_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
+| ansicht · vergleich | **codiert** | d25c2b3916 2026-12-18 | 2 Dateien · `src/modules/zwillingRegler/etape7/ReglerSeite.jsx` | `concept:v2_ecran_vergleich_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
+| ansicht · krise | **codiert** | d25c2b3916 2026-12-18 | 2 Dateien · `src/modules/zwillingRegler/etape7/ReglerSeite.jsx` | `concept:v2_ecran_krise_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
 | ansicht · selbst | **codiert** | 1b1bd2249e 2026-12-18 | 2 Dateien · `src/modules/zwillingRegler/etape7/ReglerSeite.jsx` | `concept:v2_ecran_selbst_1217` | — | Geschäftsführung | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
 | ausfuehrung | **aktiviert** | 93f12f389a 2026-12-17 | 6 Dateien · kein Bildschirm | `concept:v2_ausfuehrung_1216` | `zwilling:autopilot_1214` | in der Fiche nicht genannt | keine | 4/4 | an | an | ja | Schlüssel AUS (Fiche: Rückweg) |
 | autonomie | **getestet** | 0ec46fe05b 2026-12-16 | 3 Dateien · kein Bildschirm | kein Schlüssel | `zwilling:autopilot_1214`, `zwilling:stufe5_1213` | in der Fiche nicht genannt | keine | 1/1 | — | — | ja | kein Schlüssel |
@@ -34,7 +34,7 @@ aktiviert = la clé principale vaut « an » dans read_from de prod ; beobachtet
 | szenario | **aktiviert** | 307762086e 2026-12-16 | 7 Dateien · kein Bildschirm | `concept:v2_szenario_1216` | — | Disposition | keine | 5/5 | an | an | ja | Schlüssel AUS (Fiche: Rückweg) |
 | zeit | **aktiviert** | 8865ff3eb3 2026-12-16 | 7 Dateien · kein Bildschirm | `concept:v2_zeit_1216` | — | in der Fiche nicht genannt | keine | 1/1 | an | an | ja | Schlüssel AUS (Fiche ohne Rückweg) |
 | ziel | **aktiviert** | 1135828f5d 2026-12-17 | 15 Dateien · kein Bildschirm | `concept:v2_ziel_1216` | — | in der Fiche nicht genannt | keine | 3/3 | an | an | ja | Schlüssel AUS (Fiche: Rückweg) |
-| registre (4.4) | **codiert** | add3bfd119 2026-12-18 | 1 Dateien · kein Bildschirm | kein Schlüssel | — | in der Fiche nicht genannt | keine | 0/1 | — | — | nein | kein Schlüssel |
+| registre (4.4) | **codiert** | add3bfd119 2026-12-18 | 1 Dateien · kein Bildschirm | kein Schlüssel | — | in der Fiche nicht genannt | keine | 0/1 | — | — | ja | kein Schlüssel |
 
 ## 2. Une ligne par section du concept
 

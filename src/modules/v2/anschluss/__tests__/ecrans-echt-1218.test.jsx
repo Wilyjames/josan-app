@@ -1,0 +1,215 @@
+// ============================================================
+//  V2-RACCORD LOT 4 (plan 1217) — les écrans V2 sur les DONNÉES RÉELLES, clé concept:v2_echte_daten_1217.
+//  ① le modèle réel (echt.js) : semaine lue, verdicts du moteur personal, jamais « bereit » sans les sources obligatoires,
+//    mêmes ids dans Lage, Wochenplan, Dossier, Vergleich ; Doppelbelegung ; P1 avec Verstärkung fictive ; Krise ; Berlin.
+//  ② le magasin (appStand.js) : AUS = rien ; AN = références déposées, réveil en microtâche, rien de copié.
+//  ③ clé AUS (absente, « aus », « AN », « true », vide) : chaque écran rend sa copie, identique même avec un état déposé.
+//  ④ clé AN : bandeau des sources au lieu de « Kopie », vues réelles, aucun « bereit », rien écrit.
+//  ⑤ gardes : écrans de v2/ansicht sans ligne de plus ; App.jsx et fichiers épinglés intouchés ; textes ; aucune paie.
+//  Données INVENTÉES (_echtWelt.js).
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { describe, it, expect, afterEach, beforeEach } from "vitest";
+import { createElement as h } from "react";
+import { renderToStaticMarkup as r } from "react-dom/server";
+import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+import { V2_ECRAN_LAGE, V2_ECRAN_WOCHENPLAN, V2_ECRAN_DOSSIER, V2_ECRAN_VERGLEICH, V2_ECRAN_KRISE } from "../../ansicht/schalter.js";
+import { V2_ECHTE_DATEN } from "../schalter.js";
+import { appStandMelden, appStand, appStandAbonnieren, _appStandLeeren } from "../appStand.js";
+import { echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise, segmentText, wocheWaehlen } from "../echt.js";
+import { V2LageKopf } from "../../ansicht/V2LageKopf.jsx";
+import { V2WochenplanBand } from "../../ansicht/V2WochenplanBand.jsx";
+import { V2Dossier } from "../../ansicht/V2Dossier.jsx";
+import { V2Vergleich } from "../../ansicht/V2Vergleich.jsx";
+import { V2Krise } from "../../ansicht/V2Krise.jsx";
+import { PlanZwilling as PlanHost } from "../../ansicht/planHost.jsx";
+import { KOPIE_SATZ } from "../../ansicht/tranche172.js";
+import { reinheit } from "../../kern/__tests__/reinheit.js";
+import { echtStand, echtWoche } from "./_echtWelt.js";
+
+const WURZEL = path.resolve(__dirname, "../../../../..");
+const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
+const karte = (k) => schalterLeserSetzen(() => k);
+const ECRANS = { [V2_ECRAN_LAGE]: "an", [V2_ECRAN_WOCHENPLAN]: "an", [V2_ECRAN_DOSSIER]: "an", [V2_ECRAN_VERGLEICH]: "an", [V2_ECRAN_KRISE]: "an" };
+const AN = { ...ECRANS, [V2_ECHTE_DATEN]: "an" };
+beforeEach(() => _appStandLeeren());
+afterEach(() => { schalterLeserSetzen(null); _appStandLeeren(); });
+const melden = (s) => appStandMelden(s, { an: () => true });
+const OST_MI = "KW51-2026|2|2";
+// mercredi : seul MA-04 (déjà à Ost) est disponible → le poste SAKRA (code 150) d'Ost n'a personne
+const MITTWOCH_NEIN = () => { const s = echtStand(); for (const [id, t] of Object.entries(s.verf)) if (id !== "e04") t["2026-12-16"] = "nein"; return s; };
+
+describe("① le modèle réel", () => {
+  it("la semaine affichée, les heures en Berlin", () => {
+    expect(wocheWaehlen(echtStand(), "")).toMatchObject({ von: "2026-12-14", bis: "2026-12-20" });
+    expect(wocheWaehlen({ weeks: [echtWoche()] }, "2026-12-16").von).toBe("2026-12-14");
+    const p = echterPlan(echtStand());
+    expect(p.zeilen.map((z) => z.zeit)).toEqual(["Mo 14.12., 22–6 Uhr", "Mo 14.12., 22–6 Uhr", "Di 15.12., 22–6 Uhr", "Mi 16.12., 6–14 Uhr", "Do 17.12., 8–16:30 Uhr"]);
+    expect(segmentText(p.zeilen[0].verdikt.segment)).toBe("Mo 14.12., 22–6 Uhr");
+  });
+  it("sans les juges de la maison : Qualifikationen et Abwesenheiten « nicht gelesen », AUCUN « bereit »", () => {
+    const v = echteVerdikte(echtStand());
+    expect(v).toHaveLength(5);
+    expect(v.some((x) => x.zustand === "bereit")).toBe(false);
+    for (const x of v) {
+      expect(x.quellen).toMatchObject({ Wochenplan: "gelesen", Stammdaten: "gelesen", Qualifikationen: "nicht gelesen", Abwesenheiten: "nicht gelesen" });
+      expect(x.zeile).toMatch(/^(zu bestätigen|nicht möglich) · Daten fehlen: /);
+      expect(x.gruende.some((g) => /^Quelle nicht gelesen/.test(g))).toBe(false);   // les pastilles le disent déjà
+    }
+    // Ost : le poste SAKRA est ouvert au plan ; sans registre des qualifications, chacun est « à confirmer »
+    const ost = v.find((x) => x.engagementId === OST_MI);
+    expect(ost.zustand).toBe("zu_bestaetigen");
+    expect(ost.gruende.join(" ")).toMatch(/Team besetzbar, aber noch zu bestätigen/);
+  });
+  it("mêmes ids dans Lage, Wochenplan, Dossier, Vergleich", () => {
+    const s = echtStand();
+    const lage = echteVerdikte(s).map((x) => x.id).sort();
+    expect(echterPlan(s).zeilen.map((z) => z.verdikt.id).sort()).toEqual(lage);
+    expect(echterVergleich(s).varianten[0].verdikte.map((x) => x.id).sort()).toEqual(lage);
+    const d = echteDoppelbelegungen(s).faelle;
+    for (const v of d[0].verdikte) expect(lage).toContain(v.id);
+  });
+  it("Dossier : MA-01 deux fois lundi soir (Nord et Süd) ; la solution commune le dit", () => {
+    const d = echteDoppelbelegungen(echtStand());
+    expect(d.faelle.map((f) => [f.person, f.zeit, f.baustellen])).toEqual([["MA-01", "Mo 14.12., 22–6 Uhr", ["Nord", "Süd"]]]);
+    expect(d.faelle[0].satz.length).toBeGreaterThan(10);
+  });
+  it("Vergleich : P1 comble le poste ouvert avec une Verstärkung fictive ; aucun prix", () => {
+    const ost = echteVerdikte(MITTWOCH_NEIN()).find((x) => x.engagementId === OST_MI);
+    expect(ost).toMatchObject({ zustand: "nicht_moeglich", fehlend: ["1 × 150"] });
+    const [p0, p1] = echterVergleich(MITTWOCH_NEIN()).varianten;
+    expect(p0.posten).toBe("9 von 10");
+    expect(p1.posten).toBe("10 von 10");
+    expect(p0.zustand).toBe("nicht_moeglich");
+    expect(p1.zustand).toBe("zu_bestaetigen");
+    expect(p1.zusatz).toMatch(/Verstärkung.*auf der Kopie · Kosten: nicht gemessen/);
+    expect(JSON.stringify([p0, p1])).not.toMatch(/€/);
+  });
+  it("Krise : les manques réels, la Doppelbelegung, les sources non lues, le repli", () => {
+    const k = echteKrise(MITTWOCH_NEIN());
+    expect(k.titel).toBe("Diese Woche fehlt etwas.");
+    const t = k.ereignisse.map((e) => e.text);
+    expect(t).toContain("MA-01 zweimal eingeplant · Mo 14.12., 22–6 Uhr (Nord und Süd)");
+    expect(t).toContain("Quelle nicht gelesen: Qualifikationen");
+    expect(t).toContain("Ost · Mi 16.12., 6–14 Uhr: 1 × 150");
+    expect(k.bedeutung[0]).toEqual({ was: "Dienst-Std. im Plan (alle Posten)", wert: "81 Std." });   // 5 Schichten × 2 Posten : 4 × 8 + 8,5 = 40,5 Std. par poste
+  });
+  it("rien de lu : tout « nicht gelesen », aucune ligne inventée", () => {
+    expect(echteVerdikte(null)).toEqual([]);
+    expect(echterPlan(null).zeilen).toEqual([]);
+    expect(echteKrise(null).titel).toBe("Diese Woche fehlt nichts Gemessenes.");
+  });
+});
+
+describe("② le magasin", () => {
+  it("clé AUS : rien n'est déposé", () => {
+    expect(appStandMelden(echtStand())).toBe(false);
+    expect(appStand()).toBe(null);
+  });
+  it("clé AN : références déposées ; mêmes références → personne réveillé ; réveil en microtâche", async () => {
+    const s = echtStand();
+    let n = 0; const ab = appStandAbonnieren(() => { n += 1; });
+    expect(melden(s)).toBe(true);
+    expect(appStand().weeks).toBe(s.weeks);
+    expect(n).toBe(0);
+    await Promise.resolve();
+    expect(n).toBe(1);
+    expect(melden({ ...s })).toBe(false);
+    ab();
+  });
+  it("le relais du Wochenplan dépose ce que l'app lui passe (clé AN seulement)", () => {
+    const s = echtStand();
+    karte({}); r(h(PlanHost, { an: false, ...s }));
+    expect(appStand()).toBe(null);
+    karte({ [V2_ECHTE_DATEN]: "an" }); r(h(PlanHost, { an: false, ...s }));
+    expect(appStand().sd).toBe(s.sd);
+  });
+});
+
+const ALLE = () => [
+  ["lage", () => r(h(V2LageKopf, { daten: null, faelle: [], heute: "2026-12-16" }))],
+  ["wochenplan", () => r(h(V2WochenplanBand))],
+  ["dossier", () => r(h(V2Dossier))],
+  ["vergleich", () => r(h(V2Vergleich))],
+  ["krise", () => r(h(V2Krise))],
+];
+
+describe("③ clé AUS : la copie, identique", () => {
+  for (const wert of [undefined, "aus", "AN", "true", ""]) it(`concept:v2_echte_daten_1217 = ${JSON.stringify(wert)}`, () => {
+    karte({ ...ECRANS, ...(wert === undefined ? {} : { [V2_ECHTE_DATEN]: wert }) });
+    const leer = ALLE().map(([n, f]) => [n, f()]);
+    melden(echtStand());   // même un état déposé ne change rien
+    const mit = ALLE().map(([n, f]) => [n, f()]);
+    expect(mit).toEqual(leer);
+    for (const [n, html] of mit) {
+      expect(html, n).toContain(KOPIE_SATZ);
+      expect(html, n).not.toContain("data-echt");
+      expect(html, n).not.toContain("data-v2-quellen");
+    }
+  });
+});
+
+describe("④ clé AN : les vues réelles", () => {
+  it("avant tout Wochenplan : sources « nicht gelesen », aucune donnée inventée", () => {
+    karte(AN);
+    const html = r(h(V2WochenplanBand));
+    expect(html).toContain("Noch kein Wochenplan geöffnet");
+    expect(html).toContain("In dieser Woche ist keine Schicht mit Uhrzeit geplant.");
+    expect(html).not.toContain(KOPIE_SATZ);
+  });
+  it("Lage, Wochenplan, Dossier, Vergleich, Krise : réels, bandeau des sources, jamais « bereit »", () => {
+    karte(AN); melden(echtStand());
+    const ids = echteVerdikte(echtStand()).map((v) => v.id);
+    for (const [n, f] of ALLE()) {
+      const html = f();
+      expect(html, n).toContain("data-v2-quellen");
+      expect(html, n).toContain("Qualifikationen: nicht gelesen");
+      expect(html, n).toContain("Echte Daten · nur lesen");
+      expect(html, n).not.toContain(KOPIE_SATZ);
+      expect(html, n).not.toContain('data-zustand="bereit"');
+      expect(html, n).not.toMatch(/Mitarbeiter X|Verstärkung Y|Krise A · B · C/);
+    }
+    const [lage, wp, dossier, vgl, krise] = ALLE().map(([, f]) => f());
+    expect(lage).toContain("Einsätze dieser Woche");
+    for (const id of ids) { expect(lage).toContain(`data-verdikt="${id}"`); expect(wp).toContain(`data-verdikt-id="${id}"`); }
+    expect(wp).toContain("Ost · Mi 16.12., 6–14 Uhr");
+    expect(wp).toMatch(/150 · offen/);   // le code de fonction de la maison (normFunktion : SAKRA → 150)
+    expect(dossier).toContain("MA-01 · Mo 14.12., 22–6 Uhr");
+    expect(vgl).toContain("P1 · mit Verstärkung je offenem Posten");
+    expect(vgl).toContain("nicht gemessen");
+    expect(krise).toContain("Diese Woche fehlt etwas.");
+  });
+});
+
+const BASIS = "6ac04942a6";   // reprise/pose-1217-k au départ du LOT 4
+const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });
+const WC = (s) => (s.match(/\n/g) || []).length;
+describe("⑤ gardes", () => {
+  it("écrans de v2/ansicht : aucune ligne ajoutée (lignes existantes complétées)", () => {
+    for (const f of ["Teile.jsx", "V2LageKopf.jsx", "V2WochenplanBand.jsx", "V2Dossier.jsx", "V2Vergleich.jsx", "V2Krise.jsx", "planHost.jsx"]) {
+      const p = `src/modules/v2/ansicht/${f}`;
+      expect(WC(lies(p)), f).toBe(WC(basis(p)));
+    }
+  });
+  it("App.jsx, AssistentFrage.jsx et les fichiers épinglés : identiques à la base", () => {
+    for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+      "src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/MeinZwilling.jsx",
+      "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/zwillingRegler/leitstand/Leitstand.jsx", "src/modules/zwillingRegler/f5bAppHosts.js"]) expect(lies(p) === basis(p) ? "" : `${p} modifié`).toBe("");
+  });
+  it("anschluss : textes (pas de <select>, pas de px hors 1px, « Std. » jamais « h ») ; aucune paie ni supabase", () => {
+    for (const f of ["EchtAnsicht.jsx", "QuellenBand.jsx", "echt.js", "appStand.js"]) {
+      const s = lies(`src/modules/v2/anschluss/${f}`);
+      expect(s, f).not.toMatch(/<select|createElement\(["']select/);
+      expect(s.replace(/\b1px\b/g, ""), f).not.toMatch(/\d(\.\d+)?px\b/);
+      expect(s, f).not.toMatch(/\d\s?h\b(?![-\w])/);
+      expect(s, f).not.toMatch(/supabase|\/lohn|lohn\.js|woche\.js|AbwesenheitenView|vertretungQuelle/i);
+    }
+    for (const f of ["echt.js", "appStand.js"]) {
+      const x = reinheit(path.join(WURZEL, "src/modules/v2/anschluss", f));
+      expect(x.verboten, f).toEqual([]);
+      expect(x.dateien.filter((d) => /lohn|woche\.js|vertretungQuelle|AbwesenheitenView/.test(d)), f).toEqual([]);
+    }
+  });
+});
