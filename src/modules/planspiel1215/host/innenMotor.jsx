@@ -48,6 +48,14 @@ export function quelleWort(k) {
 }
 const istGelesen = (v) => { const t = txt(v); return t === "gelesen" || /^\d+ gelesen\b/.test(t); };   // « 12 gelesen (höchstens 200) » (lesen/zentrale.js)
 const istVerweigert = (v) => { const t = txt(v); return t === "verweigert" || t === "nicht erlaubt"; };
+/** La feuille des tampons (rem seulement, 1px pour le trait), posée AVEC eux : clé AUS ou rien lu → ni tampon ni feuille (la couche
+ *  des intérieurs garde sa feuille d'hier, à l'octet). */
+export const QUELLEN_CSS = `
+.ps1215 .pli-quellen{display:flex;flex-wrap:wrap;gap:.25rem .375rem;margin:.375rem 0 0}
+.ps1215 .pli-quellen .v2e-quellstempel{display:inline-flex;align-items:center;max-width:100%}
+.ps1215 .pli-quellen .v2e-chip{display:inline-block;padding:.125rem .5rem;border:1px solid var(--ps-rand2,#2A4A61);border-radius:999rem;background:var(--ps-kn,#13283A);color:var(--tx-body,#B9CEDC);font-size:.75rem;line-height:1.4}
+.ps1215 .pli-quellen .v2e-quellstempel:not([data-zustand="gelesen"]) .v2e-chip{border-style:dashed;color:var(--tx-muted,#8FA6B8)}
+`;
 export function standZusatzAus(modell, { minute = null, an = quellenStempelAn, jetzt = null } = {}) {
   if (!an() || !modell || typeof modell !== "object" || !modell.stand || typeof modell.stand.quellen !== "object" || !modell.stand.quellen) return null;
   const quellen = {}, gelesen = {};
@@ -59,7 +67,7 @@ export function standZusatzAus(modell, { minute = null, an = quellenStempelAn, j
   const st = stempelAusInnen({ quellen }, { zeiten: quellenZeiten(gelesen, minute), jetzt });
   const namen = Object.keys(st);
   if (!namen.length) return null;
-  return <span className="pli-quellen" data-pli-quellen="">{namen.map((n) => <QuellStempel key={n} stempel={st[n]} an={an} />)}</span>;
+  return <span className="pli-quellen" data-pli-quellen=""><style>{QUELLEN_CSS}</style>{namen.map((n) => <QuellStempel key={n} stempel={st[n]} an={an} />)}</span>;
 }
 
 // la table « sorte de lien → domaine » de la vue (PLANSPIEL-2, lesen/innen/ansicht/InnenAnsicht.jsx#zielDomaene), chargée avec elle

@@ -33,10 +33,6 @@ export const SCHICHT_CSS = `
 .ps1215 .pli-pfad [aria-current]{color:var(--tinte,#F2F7FA);font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ps1215 .pli-stand{margin:0;padding:1rem;border:1px solid var(--ps-rand,#1D3549);border-radius:1rem;background:var(--ps-kn,#13283A);color:var(--tx-body,#B9CEDC);line-height:1.5}
 .ps1215 .pli-einst{font-size:.875rem;letter-spacing:0}
-.ps1215 .pli-quellen{display:flex;flex-wrap:wrap;gap:.25rem .375rem;margin:.375rem 0 0}
-.ps1215 .pli-quellen .v2e-quellstempel{display:inline-flex;align-items:center;max-width:100%}
-.ps1215 .pli-quellen .v2e-chip{display:inline-block;padding:.125rem .5rem;border:1px solid var(--ps-rand2,#2A4A61);border-radius:999rem;background:var(--ps-kn,#13283A);color:var(--tx-body,#B9CEDC);font-size:.75rem;line-height:1.4}
-.ps1215 .pli-quellen .v2e-quellstempel:not([data-zustand="gelesen"]) .v2e-chip{border-style:dashed;color:var(--tx-muted,#8FA6B8)}
 .ps1215 .pli :focus-visible{outline:.125rem solid var(--ps-cyan,#9FEAFF);outline-offset:.125rem}
 @media (max-width:47.5rem){.ps1215 .pli-rumpf{padding:.5rem}}
 @media (prefers-reduced-motion:no-preference){.ps1215 .pli{animation:pli-auf .18s ease-out}}

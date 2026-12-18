@@ -27,7 +27,7 @@ import * as SK from "../../../../lib/schalterKarte.js";
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const WURZEL = path.resolve(HIER, "../../../../..");
 const M = await import("../montagen.js");
-const { innenMotorBauen, standZusatzAus, QUELLE_WORT, quelleWort } = await import("../innenMotor.jsx");
+const { innenMotorBauen, standZusatzAus, QUELLE_WORT, quelleWort, QUELLEN_CSS } = await import("../innenMotor.jsx");
 const { INNEN_MOTOR_SCHALTER, innenQuellen } = await import("../innen.js");
 const { SCHICHT_CSS } = await import("../innenSchicht.jsx");
 const { KATALOG_1217_SCHALTER, katalog1217An } = await import("../schalter.js");
@@ -212,8 +212,14 @@ describe("⑤ le moteur : Zentrale, Quartiere, minute de lecture", () => {
 });
 
 describe("⑥ la feuille des tampons", () => {
+  it("posée avec les tampons seulement : la feuille de la couche n'en a aucune règle (clé AUS = la couche d'hier)", () => {
+    expect(SCHICHT_CSS).not.toMatch(/pli-quellen|v2e-/);
+    const h = renderToStaticMarkup(standZusatzAus({ stand: { quellen: { weeks: "gelesen" } } }, { minute: 1, an: () => true, jetzt: 1 }));
+    expect(h.indexOf("<style>")).toBeGreaterThan(h.indexOf('class="pli-quellen"'));
+    expect(standZusatzAus({ stand: { quellen: { weeks: "gelesen" } } }, { minute: 1, an: () => false, jetzt: 1 })).toBe(null);
+  });
   it("rem seulement (1px pour le trait), tout sous .ps1215", () => {
-    const regeln = SCHICHT_CSS.split("\n").filter((l) => /pli-quellen/.test(l));
+    const regeln = QUELLEN_CSS.split("\n").filter((l) => /pli-quellen/.test(l));
     expect(regeln.length).toBeGreaterThanOrEqual(3);
     for (const r of regeln) {
       expect(r.startsWith(".ps1215 ")).toBe(true);
