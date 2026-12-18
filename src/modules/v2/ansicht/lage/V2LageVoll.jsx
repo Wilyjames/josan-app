@@ -11,7 +11,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { leitstandRechnen } from "../../../zwillingRegler/leitstandPremium/modell.js";
 import { lageKopf } from "../lageKopf.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx";
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
 import { V2Dossier } from "../V2Dossier.jsx";
 import { v2DossierAn } from "../schalter.js";
 import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
@@ -60,7 +60,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
           </div>
         </div>
         {sim ? <p className="v2l-sim" role="note" data-v2l-simulation="">{SIM}{tt(SIMULATION_BAND)}</p> : null}
-        {q.kopie ? <KopieBand /> : null}
+        {q.kopie ? <><KopieBand /><ArbeitsstandMarke stand="kopie" /></> : null}
         <details className="v2l-umfang"><summary>{tt("Umfang")}: {baustelle || tt("Unternehmen")}</summary>
           <div className="v2l-chips" role="group" aria-label={tt("Umfang")}>
             <button type="button" className="v2l-chip" aria-pressed={!baustelle} onClick={() => setBaustelle("")}>{tt("Unternehmen")}</button>

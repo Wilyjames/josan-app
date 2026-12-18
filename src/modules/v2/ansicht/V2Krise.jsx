@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { v2KriseAn } from "./schalter.js";
 import { kriseBild } from "./krise.js";
 import { PLAENE } from "./kriseWelt.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtKrise } from "../anschluss/EchtAnsicht.jsx"; import { kriseVollDazu } from "./krise/Krise1640.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtKrise } from "../anschluss/EchtAnsicht.jsx"; import { kriseVollDazu } from "./krise/Krise1640.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
 
 const werkzeuge = () => import("../../unterkunft/entscheidung.js");
 
@@ -61,7 +61,7 @@ function Inhalt() {
         <h2>{tt(k.titel)}</h2>
         <p className="v2e-leise">{tt("Ein Fall, vier Ereignisse · Mo 14.12. 22 Uhr bis Di 15.12. 6 Uhr · je Team R + SI, unteilbar")}</p>
         <p className="v2e-kopie" role="note">{tt("Simulation · keine Änderungen am Einsatzplan")}</p>
-        <KopieBand />
+        <KopieBand /><ArbeitsstandMarke stand="kopie" />
       </div>
       <div className="v2e-raster" data-zwei="">
         <div className="v2e-karte"><h3>{tt("Was passiert ist")}</h3>
