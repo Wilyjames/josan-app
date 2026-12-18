@@ -11,7 +11,8 @@ import { lesenInnenWochenplan } from "../../modules/planspiel1215/lesen/innen/wo
 import { lesenInnenFinanzen } from "../../modules/planspiel1215/lesen/innen/finanzen.js";
 
 const ROUGE = process.env.C2_ROUGE === "1";
-const fall = ROUGE ? it : it.fails;
+const fall = it;   // F43 : B1–B4 corrigés par PLANSPIEL-3 (lesen/innen/mitarbeiter.js, baustelle.js, _schichten.js, wochenplan.js, _abwesenheit.js)
+const fallB5 = ROUGE ? it : it.fails;   // B5 : finanzen.js, lecteur de PLANSPIEL-2 — pas corrigé ici
 
 const HEUTE = "2026-12-16";           // KW 51 : 14.12. – 20.12.
 const MA = [{ id: "m1", name: "Person A (erfunden)" }, { id: "m2", name: "Person B (erfunden)" }, { id: "m3", name: "Person C (erfunden)" }];
@@ -90,7 +91,7 @@ describe("C2-RELECTURE-PLANSPIEL · B4 homonymes — la Schicht est donnée à l
 });
 
 describe("C2-RELECTURE-PLANSPIEL · B5 finanzen.js — une facture dont « offen » est vide est dite « bezahlt »", () => {
-  fall("offen vide ou null → pas « bezahlt » (Number('') = 0)", () => {
+  fallB5("offen vide ou null → pas « bezahlt » (Number('') = 0)", () => {
     const rows = [
       { nr: "R-1", datum: "2026-12-01", netto: 1000, brutto: 1190, offen: "", faellig: "2026-12-10" },
       { nr: "R-2", datum: "2026-12-01", netto: 1000, brutto: 1190, offen: null, faellig: "2026-12-10" },

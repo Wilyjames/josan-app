@@ -21,6 +21,7 @@ import {
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
 import { kwGrenzen, kwVon, inKw } from "./kw.js";
+import { idVonNameEindeutig } from "./_schichten.js";
 
 export const DOMAENE = "wochenplan";
 export const INNEN_WOCHENPLAN_SCHALTER = "planspiel:innen_wochenplan_1218";   // littérale : scripts/messung-schalter-manifest.mjs la lit
@@ -66,7 +67,7 @@ export function lesenInnenWochenplan(quellen = {}, { profil = null, heute = null
   if (!Array.isArray(q.signale)) nichtGelesen.push(nichtGelesenEintrag("signale"));
   if (!g) nichtGelesen.push(nichtGelesenEintrag("kw"));
   const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
-  const idVonName = new Map(liste(q.mitarbeiter).filter((m) => istObj(m) && txt(m.id) && txt(m.name)).map((m) => [norm(m.name), txt(m.id)]));
+  const idVonName = idVonNameEindeutig(q.mitarbeiter);   // F43 B4 : un homonyme n'a pas d'id (jamais deviné)
 
   const woche = W && g ? W.find((w) => inKw(isoTag(w.monday), g)) || null : null;
   const objekte = [], links = [];
