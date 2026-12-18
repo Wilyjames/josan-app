@@ -72,7 +72,7 @@ export async function quartiereLesen(ref, { profil = null, heute = null, rechte 
   try {
     let s = stand();
     if (s && woche) { const w = Array.isArray(s.weeks) && typeof montag === "function" ? s.weeks.find((x) => montag(x) === woche) : null; s = w ? { ...s, week: w } : null; }
-    l = s ? laufen(s, { heute: woche || heute || "" }) : null;
+    l = s ? laufen(s, { heute: heute || "" }) : null;   // `heute` ne choisit la semaine que si le relais n'en a pas (echt.js#wocheWaehlen)
   } catch { l = null; }
   const q = { lauf: l, mitarbeiter: quellen && Array.isArray(quellen.mitarbeiter) ? quellen.mitarbeiter : null, baustellen: quellen && Array.isArray(quellen.baustellen) ? quellen.baustellen : null };
   let modell = null; try { modell = lesen(q, { profil, heute, rechte, selbst: null }); } catch { modell = null; }

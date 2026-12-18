@@ -17,6 +17,7 @@ import { ansichtenVon } from "../../../lib/roles.js";
 import { zentraleWas, zentraleAn, zentraleLesen, quartiereAn, quartiereLesen, quellenStempelAn, quellenZeiten } from "./montagen.js";
 import { stempelAusInnen } from "../../v2/quellen/stempel.js";
 import { QuellStempel } from "../../v2/quellen/QuellStempel.jsx";
+import { ZEIT_ART, ZEIT_NUR_LESEN } from "./zeit.js";   // ZEIT 1218 : les mots de la semaine choisie (zeit.js est déjà lu par appDaten.jsx)
 
 // les lecteurs des vues montées, chargés à la première ouverture seulement (clés AUS : jamais chargés)
 export const MONTAGE_LESER = Object.freeze({
@@ -113,7 +114,8 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     if (ref && typeof ref === "object" && ref.domaene === "zentrale") {   // MONTAGES · E6
       if (!zentraleAn(profil, ...(an ? [an] : []))) return { art: "aus", domaene: "zentrale" };
       let L = null; try { L = await montageLeser.zentrale(); } catch { return { art: "fehler", domaene: "zentrale" }; }
-      return gelesenUm(await zentraleLesen(ref, { profil, heute, ...L }));
+      const nurJetzt = app.zeit && app.zeit.jetzt === false ? { roh: async () => null, schutz: () => null } : {};   // ZEIT 1218 : hors « Jetzt », le Steuerpult et les plafonds (lus pour maintenant) ne sont pas passés → « nicht gelesen » (AUS : app.zeit absent)
+      return gelesenUm(await zentraleLesen(ref, { profil, heute, ...L, ...nurJetzt }));
     }
     if (ref && typeof ref === "object" && ref.domaene === "quartiere") {   // MONTAGES · E5
       if (!quartiereAn(profil, ...(an ? [an] : []))) return { art: "aus", domaene: "quartiere" };
@@ -135,9 +137,14 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
         jetzt: Math.floor(Date.now() / 60000), ...(an ? { an: () => quellenStempelAn(an) } : {}) });   // jetzt : « Stand hh:mm » le jour même
     } catch { return null; }
   };
+  // ZEIT 1218 (CV:937) : hors « Jetzt », la semaine choisie reste visible dans l'intérieur (la couche couvre la barre de la ville)
+  const zeitZeile = () => {
+    const z = app.zeit && app.zeit.jetzt === false ? app.zeit : null, w = z ? ZEIT_ART[z.art] : null;   // ZEIT 1218 (AUS : app.zeit absent → rien)
+    return w ? <p className="pli-zeit" role="status" data-art={z.art}><i aria-hidden="true">{w.zeichen}</i><b>{`${w.wort} · ${z.kw}`}</b><span>{ZEIT_NUR_LESEN}</span></p> : null;
+  };
   const malen = () => {
     const s = app._innenSchicht; if (!s) return;
-    s.wurzel.render(<InnenSchicht {...s.props} lesen={lesen} ansichtLaden={ansichtLaden} standZusatz={standZusatz} />);
+    s.wurzel.render(<InnenSchicht {...s.props} lesen={lesen} ansichtLaden={ansichtLaden} standZusatz={standZusatz} kopfZeile={zeitZeile()} />);
   };
   const schliessen = () => {
     const s = app._innenSchicht; app._innenSchicht = null;

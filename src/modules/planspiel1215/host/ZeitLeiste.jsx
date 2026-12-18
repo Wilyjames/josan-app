@@ -7,15 +7,17 @@
 //  Le raccourci « Diese Woche » du Zeitregler n'est pas montré ici : « Jetzt » ramène au départ du Leitstand.
 // ============================================================
 import { Zeitregler } from "../../zwillingRegler/q6/Zeitregler.jsx";
+import { ZEIT_ART } from "./zeit.js";
 
 export const ZEIT_TEXT = Object.freeze({
-  vergangenheit: { zeichen: "↶", wort: "Vergangenheit" },
-  vorschau: { zeichen: "↷", wort: "Vorschau" },
+  vergangenheit: ZEIT_ART.vergangenheit,
+  vorschau: ZEIT_ART.vorschau,
   quelle: "Zahlen dieser Woche wie im Leitstand · alles andere nicht gelesen · nur lesen",
   jetzt: "Jetzt",
 });
 
-// rem seulement (1px pour les traits), sous .ps1215 : la ville, toujours sombre (jetons NACHT de PlanspielTor.jsx)
+// rem seulement (1px pour les traits), sous .ps1215 : la ville, toujours sombre (jetons NACHT de PlanspielTor.jsx). Le bandeau flotte
+// sur la carte (en-tête premium) : fond OPAQUE (la teinte d'état sur --flaeche-hoch), jamais la ville lue à travers le texte
 export const ZEIT_CSS = `
 .ps1215 .pl-zeit{display:flex;align-items:center;flex:0 1 auto;min-width:0;max-width:100%}
 .ps1215 .pl-zeitleiste{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;min-width:0;max-width:100%}
@@ -28,17 +30,23 @@ export const ZEIT_CSS = `
 .ps1215 .pl-zeitleiste .zqz-woche b{font-size:.875rem;font-weight:750;color:var(--tinte);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ps1215 .pl-zeitleiste .zqz-woche small{font-size:.6875rem;line-height:1.3;color:var(--tx-muted);white-space:nowrap}
 .ps1215 .pl-zeitleiste .zqz-heute{display:none}
-.ps1215 .pl-zeitband{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .625rem;padding:.375rem .375rem .375rem .75rem;border-radius:.875rem;border:1px solid var(--st-warn);background:var(--st-warn-fl);color:var(--tx-body);min-width:0;max-width:100%}
-.ps1215 .pl-zeitband[data-art="vorschau"]{border-color:var(--st-info);background:var(--st-info-fl)}
+.ps1215 .pl-zeitband{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;flex:1 1 24rem;gap:.25rem .75rem;padding:.5rem .5rem .5rem .875rem;border-radius:.875rem;border:1px solid var(--st-warn);background:linear-gradient(var(--st-warn-fl),var(--st-warn-fl)),var(--flaeche-hoch);box-shadow:0 .5rem 1.5rem rgba(2,6,10,.45);color:var(--tx-body);min-width:0;max-width:44rem}
+.ps1215 .pl-zeitband[data-art="vorschau"]{border-color:var(--st-info);background:linear-gradient(var(--st-info-fl),var(--st-info-fl)),var(--flaeche-hoch)}
+.ps1215 .pl-zeitband-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:.125rem .625rem;min-width:0}
 .ps1215 .pl-zeitband-t{display:inline-flex;align-items:center;gap:.375rem;font-size:.8125rem;font-weight:800;color:var(--tinte);white-space:nowrap}
 .ps1215 .pl-zeitband-t i{font-style:normal;color:var(--st-warn)}
 .ps1215 .pl-zeitband[data-art="vorschau"] .pl-zeitband-t i{color:var(--st-info)}
 .ps1215 .pl-zeitband-s{font-size:.8125rem;line-height:1.35;min-width:0}
-.ps1215 .pl-zeitband-q{flex-basis:100%;order:3;font-size:.6875rem;line-height:1.35;color:var(--tx-muted)}
-.ps1215 .pl-zeit-jetzt{display:inline-flex;align-items:center;justify-content:center;min-height:2.25rem;margin-left:auto;padding:0 .875rem;border-radius:999rem;border:1px solid var(--akzent);background:var(--akzent);color:var(--akzent-tinte);font:inherit;font-size:.8125rem;font-weight:800;cursor:pointer}
+.ps1215 .pl-zeitband-q{grid-column:1/-1;font-size:.6875rem;line-height:1.35;color:var(--tx-muted)}
+.ps1215 .pl-zeit-jetzt{display:inline-flex;align-items:center;justify-content:center;min-height:2.25rem;padding:0 .875rem;border-radius:999rem;border:1px solid var(--akzent);background:var(--akzent);color:var(--akzent-tinte);font:inherit;font-size:.8125rem;font-weight:800;cursor:pointer}
 .ps1215 .pl-zeit-jetzt:hover{filter:brightness(1.08)}
+.ps1215 .pli-zeit{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;margin:.75rem .75rem 0;padding:.5rem .75rem;border:1px solid var(--st-warn);border-radius:.875rem;background:linear-gradient(var(--st-warn-fl),var(--st-warn-fl)),var(--flaeche-hoch);color:var(--tx-body);font-size:.8125rem;line-height:1.35}
+.ps1215 .pli-zeit[data-art="vorschau"]{border-color:var(--st-info);background:linear-gradient(var(--st-info-fl),var(--st-info-fl)),var(--flaeche-hoch)}
+.ps1215 .pli-zeit i{font-style:normal;color:var(--st-warn)}
+.ps1215 .pli-zeit[data-art="vorschau"] i{color:var(--st-info)}
+.ps1215 .pli-zeit b{font-weight:800;color:var(--tinte);white-space:nowrap}
 @media (pointer:coarse){.ps1215 .pl-zeitleiste .zqz-pfeil{width:2.75rem;min-height:2.75rem}.ps1215 .pl-zeit-jetzt{min-height:2.75rem}}
-@media (max-width:47.5rem){.ps1215 .pl-zeit{flex-basis:100%;order:5}.ps1215 .pl-zeitleiste,.ps1215 .pl-zeitleiste .zqz,.ps1215 .pl-zeitband{width:100%}.ps1215 .pl-zeitleiste .zqz-woche{flex:1}}
+@media (max-width:47.5rem){.ps1215 .pl-zeit{flex-basis:100%;order:5}.ps1215 .pl-zeitleiste,.ps1215 .pl-zeitleiste .zqz,.ps1215 .pl-zeitband{width:100%;max-width:none}.ps1215 .pl-zeitleiste .zqz-woche{flex:1}}
 `;
 
 /** La barre : le curseur, puis, hors « Jetzt », le bandeau. `stand` : l'heure de lecture du Leitstand (« 18.12. 21:40 ») ou null. */
@@ -50,10 +58,12 @@ export function ZeitLeiste({ lage, heute, setzen, stand = null }) {
       <Zeitregler wert={lage.wert} heute={heute} zu={lage.zu} setzen={setzen} />
       {lage.jetzt || !t ? null : (
         <div className="pl-zeitband" role="status" aria-live="polite" data-art={lage.art}>
-          <span className="pl-zeitband-t"><i aria-hidden="true">{t.zeichen}</i><b>{`${t.wort} · ${lage.kw}`}</b></span>
-          {lage.satz ? <span className="pl-zeitband-s">{lage.satz}</span> : null}
-          <small className="pl-zeitband-q">{`${ZEIT_TEXT.quelle} · ${stand ? `Stand ${stand}` : "Stand nicht gelesen"}`}</small>
+          <span className="pl-zeitband-k">
+            <span className="pl-zeitband-t"><i aria-hidden="true">{t.zeichen}</i><b>{`${t.wort} · ${lage.kw}`}</b></span>
+            {lage.satz ? <span className="pl-zeitband-s">{lage.satz}</span> : null}
+          </span>
           <button type="button" className="pl-zeit-jetzt" data-geste="zeit-jetzt" onClick={() => setzen(lage.start)}>{ZEIT_TEXT.jetzt}</button>
+          <small className="pl-zeitband-q">{`${ZEIT_TEXT.quelle} · ${stand ? `Stand ${stand}` : "Stand nicht gelesen"}`}</small>
         </div>
       )}
     </div>
