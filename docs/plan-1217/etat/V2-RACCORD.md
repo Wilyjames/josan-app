@@ -143,7 +143,12 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   Build factice rc 0, 142 assets, 0 hôte. Lint : V2LageVoll.jsx garde l'erreur Date.now() de la base (non introduite).
 
 ## PRÉSENT
-- LOT 4g livré ; en attente de la coordination.
+- 4g fusionné par la coordination dans pose k (@61332ed191). Ordre suivant : prochain lot de LISTE-RESTE-V2-1218 §B → R3
+  (sources et temps à l'écran). Branche reprise/v2-raccord-quellen-1218 depuis pose-1217-k 61332ed191 ; WIP @ 0ed2c669a9.
+  Fait : quellenZeit.js (6 états via zeitachse.quelleBewerten, heure de lecture tenue par appStand, S−1/S+1, « teilweise »
+  si voisine non lue, « veraltet » seulement avec maxAlter décidé — aucun décidé, « nicht erlaubt » par droit de domaine) ;
+  QuellenBand : rendu sous clé concept:v2_quellen_zeit_1218 AUS + « Neu lesen » (zusatz sofort). Fiche + fichenIndex.
+  Banc quellen-zeit-1218 14/14 UTC + Berlin. Étape exacte : batterie, build, PRÊT.
 
 ## FUTUR
 - Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).
