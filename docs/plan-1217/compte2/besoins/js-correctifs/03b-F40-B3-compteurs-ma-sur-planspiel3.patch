@@ -1,0 +1,30 @@
+From db9c36ea0fd5a9d8b60746eac6f2bd50437d1b81 Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 00:37:36 +0100
+Subject: [PATCH] =?UTF-8?q?fix(planspiel/innen):=20compteurs=20Mitarbeiter?=
+ =?UTF-8?q?=20aussi=20limit=C3=A9s=20quand=20le=20bureau=20a=20choisi=20un?=
+ =?UTF-8?q?e=20personne=20(F40=20B3,=20sur=20PLANSPIEL-3=20F43)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ src/modules/planspiel1215/lesen/innen/mitarbeiter.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/modules/planspiel1215/lesen/innen/mitarbeiter.js b/src/modules/planspiel1215/lesen/innen/mitarbeiter.js
+index 9220492c3a..ea17a59025 100644
+--- a/src/modules/planspiel1215/lesen/innen/mitarbeiter.js
++++ b/src/modules/planspiel1215/lesen/innen/mitarbeiter.js
+@@ -179,7 +179,7 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
+   const raus = eintraege.map(({ key, ...r }) => (sicht.namen ? { id: key, ...r } : r));
+   // F43 B1 : un compte qui ne voit que lui-même (Mitarbeiter, « Du ») ne compte que lui-même — jamais les absences ni les
+   //  chiffres des collègues
+-  const gezeigt = sicht.alle ? null : new Set(alle);
++  const gezeigt = sicht.alle && !txt(ma) ? null : new Set(alle);   // F40 B3 : aussi le bureau qui a choisi `ma`
+   const meins = (z) => !gezeigt || gezeigt.has(txt(z.ma));
+   const zahl = (k) => (Q[k] ? Q[k].filter((z) => meins(z) && (k === "unterkunft" || k === "antraege" ? imZeitraum(z) : inW(z))).length : NICHT_GELESEN);
+   const ablaeufe = raus.flatMap((m) => (Array.isArray(m.ablaeufe) ? m.ablaeufe.map((a) => ({ ...a, bei: m.anzeige })) : []));
+-- 
+2.43.0
+

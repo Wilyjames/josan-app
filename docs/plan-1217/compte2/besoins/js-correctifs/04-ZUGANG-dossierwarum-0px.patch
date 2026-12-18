@@ -1,0 +1,29 @@
+From f5a474d12b01754ba33808fa3532709750d79784 Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 00:29:38 +0100
+Subject: [PATCH] =?UTF-8?q?fix(v2/warum):=20DossierWarum,=20liste=20sans?=
+ =?UTF-8?q?=20=C2=AB=200px=20=C2=BB=20en=20ligne=20(ZUGANG-C1)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ src/modules/v2/ansicht/warum/DossierWarum.jsx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/modules/v2/ansicht/warum/DossierWarum.jsx b/src/modules/v2/ansicht/warum/DossierWarum.jsx
+index 851107d79e..35254570c0 100644
+--- a/src/modules/v2/ansicht/warum/DossierWarum.jsx
++++ b/src/modules/v2/ansicht/warum/DossierWarum.jsx
+@@ -15,7 +15,7 @@ import { merken, zurueckholen, anwenden } from "./ruecksprung.js";
+ import { VerdiktChip } from "../Teile.jsx";
+ 
+ const ZUSTAND = { geprueft: ["✓", "geprüft"], offen: ["⏳", "offen"], unbekannt: ["?", "unbekannt"], noch_nicht: ["—", "noch nicht"] };
+-const LISTE = { listStyle: "none", paddingLeft: 0, margin: 0 };
++const LISTE = { listStyle: "none", paddingLeft: "0rem", margin: "0rem" };   // ZUGANG-C1 : « 0rem », jamais « 0px » en ligne
+ 
+ const reserveText = (z) => Object.entries(z.reserve).map(([f, n]) => `${f}: ${n}`).join(" · ") || tt("nicht gemessen");
+ 
+-- 
+2.43.0
+

@@ -1,0 +1,42 @@
+From cf1f788d3f3632a0f2d627055aa2b5b76cd6a781 Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 00:36:42 +0100
+Subject: [PATCH] =?UTF-8?q?fix(v2/dossier):=20entscheiden=20refus=C3=A9=20?=
+ =?UTF-8?q?car=20d=C3=A9cid=C3=A9=20ailleurs=20=E2=86=92=20l'ordre=20cr?=
+ =?UTF-8?q?=C3=A9=C3=A9=20est=20retir=C3=A9=20(ZWEI-TABS-C1=20=C2=A73,=20D?=
+ =?UTF-8?q?ossier=20R6=20wartet=5Fja)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ src/modules/v2/dossier/speicher.js | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/src/modules/v2/dossier/speicher.js b/src/modules/v2/dossier/speicher.js
+index 852f03d0c6..16ea852683 100644
+--- a/src/modules/v2/dossier/speicher.js
++++ b/src/modules/v2/dossier/speicher.js
+@@ -109,7 +109,18 @@ export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {
+   if (!["nichts", "signal"].includes(wirkung) && (!auftragId || h.auftrag.schluessel !== schluessel)) return { lief: false, grund: "vernetzung" };
+   const r = await rpc("zwilling_entscheidung_entscheiden", { p_id: gespeichert.id, p_option: o.id, p_effekt: wirkung,
+     p_auftrag_id: ["nichts", "signal"].includes(wirkung) ? null : auftragId });
+-  if (serverFehler(r)) return { lief: false, grund: "server", code: r ? r.code || "" : "", wirkung, auftrag: h.auftrag || null };
++  if (serverFehler(r)) {
++    // ZWEI-TABS-C1 §3 : refusé parce que le dossier a été décidé AILLEURS (autre option) ou abandonné entre-temps →
++    // l'ordre que l'on vient de créer est retiré (« Nein »), il ne reste pas vivant hors du dossier. Panne réseau : rien.
++    if (auftragId && !["nichts", "signal"].includes(wirkung)) {
++      try {
++        const l = await rpc("zwilling_entscheidungen_lesen", { p_id: gespeichert.id });
++        const e = Array.isArray(l) ? l.find((x) => x && x.id === gespeichert.id) : null;
++        if (e && e.phase !== "gespeichert" && e.gewaehlt !== o.id) await rpc("zwilling_auftrag_nein", { p_id: auftragId, p_grund: "Entscheidung inzwischen anders getroffen" });
++      } catch { /* l'ordre reste lisible et refusable à la main */ }
++    }
++    return { lief: false, grund: "server", code: r ? r.code || "" : "", wirkung, auftrag: h.auftrag || null };
++  }
+   return { lief: true, wirkung, auftrag: h.auftrag || null, dossier: r };
+ }
+ 
+-- 
+2.43.0
+
