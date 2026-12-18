@@ -7,6 +7,7 @@
 //  Sources reproduites (sans les importer : elles tirent la carte / supabase) — un banc vérifie l'égalité :
 //   · src/lib/autopilot/autopilot.js:11-13 (clé maîtresse, huit domaines, autopilot:<code>_1214), :27 (netz = maîtresse
 //     seule), :37 AUTOPILOT_REGEL (≤ 2 propose · 3 après un Ja · ≥ 4 seul) ;
+//   · lib/vernetzung/lauf.js wirkungAn (LOT 3 : ln par la vernetzung, clés concept:vernetzung_1217 + ausfuehrer + wirkung_ln) ;
 //   · migration 20261214120200:175-186 (autopilot_bereich, autopilot_stufe : bereich, sinon global, sinon 2) — LUE, intouchée ;
 //   · migration 20261214120400:17-23 (autopilot_darf : maîtresse ET domaine « an » ET niveau ≥ nötig) — LUE, intouchée ;
 //   · zwillingRegler/selbst/selbst.js:20-25 (bereiche, « Lohn: immer Stufe 1 »), stufe5/stand.js:9 (zwilling:stufe5_1213) ;
@@ -22,11 +23,21 @@ export const MEISTER = "zwilling:autopilot_1214";
 export const DOMAENEN = Object.freeze(["netz", "plan", "terrain", "ln", "geld", "res", "verw", "komm"]);
 export const EIGENE_BEREICHE = Object.freeze(["zentral", "projekte"]);   // pas de clé de domaine : leur propre réglage
 export const domaeneSchluessel = (d) => `autopilot:${d}_1214`;
+// LOT 3 V2-SELBST (18.12) : les pas LN partent par la VERNETZUNG (B55), pas par autopilot:ln_1214 (aucun exécuteur ne la lit,
+// la prod ne l'a pas). Pour ces domaines, ③ lit les clés de la vernetzung, recopiées de src/lib/vernetzung/lauf.js `wirkungAn`
+// (maîtresse concept:vernetzung_1217 + exécuteurs vernetzung:ausfuehrer_1217 + vernetzung:wirkung_<d>_1217) — banc de concordance.
+export const VERNETZUNG_DOMAENEN = Object.freeze(["ln"]);
+export const VERNETZUNG_MEISTER = "concept:vernetzung_1217";
+export const VERNETZUNG_AUSFUEHRER = "vernetzung:ausfuehrer_1217";
+export const vernetzungSchluessel = (d) => `vernetzung:wirkung_${d}_1217`;
 export const REGEL = Object.freeze({ VORSCHLAG: 2, NACH_JA: 3, ALLEIN: 4 });
 export const STUFE5_SCHLUESSEL = "zwilling:stufe5_1213";
 /** autopilot_bereich (migration 20261214120200:175) : domaine → bereich de la page Selbstständigkeit. */
 export const BEREICH = Object.freeze({ netz: "ablaeufe", plan: "planung", terrain: "terrain", ln: "leistung", geld: "geld", res: "ressourcen", verw: "konformitaet", komm: "kommunikation", zentral: "zentral", projekte: "projekte" });
-export const STANDARD_STUFE = Object.freeze({ projekte: 2, _sonst: 2 });   // 120200 : coalesce(…, 2) ; Projekte part de 2
+// 120200 : coalesce(…, 2). AUTO-MAX (20261217202100, décision de la Chefin du 17.12 « tout au maximum sauf la paie ») :
+// Projekte n'a plus de départ fixe à 2 — comme le serveur (zwilling_selbst_stufe_mit : ligne, sinon Bereich, sinon global,
+// sinon 2 ; plafond par ligne), Projekte suit son Bereich puis le réglage « für alle Bereiche ».
+export const STANDARD_STUFE = Object.freeze({ _sonst: 2 });
 export const EINSPRUCH_STUNDEN = 24;
 export const LOHN_SATZ = "Lohn: immer Stufe 1, menschlich";
 
@@ -60,7 +71,7 @@ export function effektiveStufe(domaene, seite, { stufe5Verfuegbar = false } = {}
   const ok = (n) => Number.isInteger(n) && n >= 1 && n <= 5;
   let wert, herkunft;
   if (ok(seite[bereich])) { wert = seite[bereich]; herkunft = `Selbstständigkeit · Bereich ${bereich}`; }
-  else if (bereich !== "projekte" && ok(seite.global)) { wert = seite.global; herkunft = "Selbstständigkeit · für alle Bereiche"; }
+  else if (ok(seite.global)) { wert = seite.global; herkunft = "Selbstständigkeit · für alle Bereiche"; }
   else { wert = STANDARD_STUFE[bereich] || STANDARD_STUFE._sonst; herkunft = "Grundeinstellung (nicht eingestellt)"; }
   let gedeckelt = false;
   if (wert === 5 && stufe5Verfuegbar !== true) { wert = 4; gedeckelt = true; }   // le niveau 5 indisponible ne se force pas
@@ -122,8 +133,13 @@ export function gesteZulaessig(geste = {}, lage = {}) {
   const k = L.karte && typeof L.karte === "object" ? L.karte : null;
   if (!k) blockaden.push(b(3, "karte_nicht_gelesen", "Schalter nicht gelesen", "app_config read_from"));
   else {
-    if (k[MEISTER] !== "an") blockaden.push(b(3, "meister_aus", `Hauptschalter ${MEISTER} ist aus`, "autopilot.js:11"));
-    if (DOMAENEN.includes(domaene) && domaene !== "netz" && k[domaeneSchluessel(domaene)] !== "an") blockaden.push(b(3, "domaene_aus", `Bereichsschalter ${domaeneSchluessel(domaene)} ist aus`, "autopilot.js:13"));
+    if (VERNETZUNG_DOMAENEN.includes(domaene)) {   // LOT 3 : la vernetzung, seule voie de ces pas (B55)
+      for (const [sk, code, was] of [[VERNETZUNG_MEISTER, "vernetzung_meister_aus", "Hauptschalter der Vernetzung"], [VERNETZUNG_AUSFUEHRER, "vernetzung_ausfuehrer_aus", "Ausführer der Vernetzung"], [vernetzungSchluessel(domaene), "vernetzung_aus", "Vernetzung des Bereichs"]])
+        if (k[sk] !== "an") blockaden.push(b(3, code, `${was} ${sk} ist aus`, "lib/vernetzung/lauf.js wirkungAn"));
+    } else {
+      if (k[MEISTER] !== "an") blockaden.push(b(3, "meister_aus", `Hauptschalter ${MEISTER} ist aus`, "autopilot.js:11"));
+      if (DOMAENEN.includes(domaene) && domaene !== "netz" && k[domaeneSchluessel(domaene)] !== "an") blockaden.push(b(3, "domaene_aus", `Bereichsschalter ${domaeneSchluessel(domaene)} ist aus`, "autopilot.js:13"));
+    }
   }
 
   // ④ niveau effectif + origine, niveau 5, sources

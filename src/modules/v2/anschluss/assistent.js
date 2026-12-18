@@ -13,6 +13,7 @@ import { echteDoppelbelegungen, echterVergleich, NICHT_GEPRUEFT } from "./echt.j
 import { v2Lage } from "./lage.js";
 import { antwortRahmen, absichtErkennen, frageTyp } from "../gedaechtnis/assistent.js";
 import { berlinTeile } from "../kern/index.js";
+import { aktuellerLeser, lageSicht, doppeltSicht, vergleichSicht, verweigertText } from "./sicht.js";   // LOT 4e : filtre de droits du profil courant
 
 const liste = (x) => (Array.isArray(x) ? x : []);
 const PLAN = { view: "plan" };
@@ -40,11 +41,16 @@ export function v2Antworten(p = {}, welt = {}) {
     return { gemessen: false, kopf: "Verdikte des Zwillings: der Wochenplan ist nicht gelesen.", zeilen: [], grenze, ziel: PLAN,
       rahmen: antwortRahmen({ datum: jm, umfang: "Wochenplan", quelle: "", rechnung: "", fehlendeDaten: ["Wochenplan nicht gelesen"] }) };
   }
-  const lage = v2Lage(stand, { heute });   // LOT 6 : la même enveloppe (même calcul) que les écrans et Meine Signale
+  const L = (welt && welt.leser) || aktuellerLeser();   // LOT 4e : `welt.leser` pour les bancs ; sinon le profil de la session
+  if (!L.darf.plan) {
+    return { gemessen: false, kopf: verweigertText(L), zeilen: [], grenze, ziel: PLAN, verweigert: true,
+      rahmen: antwortRahmen({ datum: jm, umfang: "Wochenplan", quelle: "", rechnung: "", fehlendeDaten: [verweigertText(L)] }) };
+  }
+  const lage = lageSicht(v2Lage(stand, { heute }), L);   // LOT 6 : la même enveloppe (même calcul) que les écrans et Meine Signale
   const v = lage.verdikte;
   const ungelesen = [...new Set(v.flatMap((x) => Object.entries(x.quellen || {}).filter(([, z]) => z !== "gelesen").map(([q]) => q)))].sort();   // LOT 4b : calculé, jamais écrit en dur
   grenze = grenzeMit(ungelesen);
-  const doppelt = echteDoppelbelegungen(stand, { heute }).faelle;
+  const doppelt = doppeltSicht(echteDoppelbelegungen(stand, { heute }), L).faelle;
   const offen = v.filter((x) => x.zustand === "nicht_moeglich");
   const zuBest = v.filter((x) => x.zustand === "zu_bestaetigen");
   const zeilen = [
@@ -53,7 +59,7 @@ export function v2Antworten(p = {}, welt = {}) {
   ];
   const typ = frageTyp(p.text || "");
   if (typ && typ.typ === "investition") {
-    const [p0, p1] = echterVergleich(stand, { heute }).varianten;
+    const [p0, p1] = vergleichSicht(echterVergleich(stand, { heute }), L).varianten;
     zeilen.push({ text: `Mit Verstärkung je offenem Posten: Posten besetzt ${p0.posten} → ${p1.posten} (Kopie, Kosten nicht gemessen)`, ziel: PLAN });
   }
   const kopf = v.length

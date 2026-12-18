@@ -78,3 +78,18 @@ Paie : rien lu (ni woche.js, ni lohn*, ni vertretungQuelle.js ; banc `anschluss-
 - `anschluss/juges/abdeckung.js` : `scheinLage` (ja : registre OU Prüfung valable et contrôlée au dossier ; abgelaufen : titre expiré
   sans Prüfung ; offen : rien → « zu bestätigen ») et `nurNichtGeprueft`, réécrits sans paie ; empreinte de lib/hotfixAbdeckung1214.js.
   Cas : `juges/__tests__/abdeckung-1218.test.js` (S01–S16, N01–N06). AUS : la règle d'avant, bit pour bit.
+
+## Filtre de droits avant tout écran (V2-RACCORD LOT 4e)
+- Écart relevé par ÉTUDE-V2-1 (E1-278, E1-054, E1-377) et ÉTUDE-V2-2 : `propagation/sichtbarkeit.js verdiktFuer` n'était appelé
+  par aucun écran réel. Désormais TOUT ce que `lauf` / `v2Lage` rendent passe par `anschluss/sicht.js` avant un humain : Lage,
+  Wochenplan, Dossier 17.2, Vergleich, Krise, bande des sources, Josan (`assistent.js`), Meine Signale (`signaleTor.js`).
+  Selbst et Stadt ne lisent pas `lauf` ; un lecteur nouveau doit passer par cette porte (banc : liste fermée `LAUF_LESER`).
+- Règle : les droits du Verlauf, par domaine (`verlauf_domaene_recht`, migration 20261029180400, recopiée et vérifiée ligne
+  à ligne) jugés sur la table `role_permissions` que l'app a lue (lib/rechteSpeicher.js), pour le profil courant
+  (lib/akteurKarte.js). `plan` ouvre les verdicts, personnes, lieux et chiffres du plan ; `antraege` dit qu'une personne est
+  indisponible (jamais pourquoi) ; `verwaltung` / `personalakte` ce que dit la Personalakte ; sinon « nicht einsetzbar ».
+  Pour tous, GF comprise : aucun montant de paie, aucun motif d'absence (la ligne part entière), aucun champ d'argent.
+- Sans profil ou sans table lue : rien n'est montré (« Rechte nicht gelesen »), jamais le standard du code. Ce filtre n'a pas
+  de clé : il ne s'éteint pas ; les écrans eux-mêmes restent derrière leurs clés AUS (AUS : app identique à l'octet).
+- Banc `anschluss/__tests__/sicht-1218.test.js` : un cas par profil (Mitarbeiter, Teamleiter, Einsatzleiter, Verwaltung,
+  Lohn, GF, Statistiker) sur la semaine réelle inventée ; ce qu'il voit et ce qu'il ne voit pas.

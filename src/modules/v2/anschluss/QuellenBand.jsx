@@ -11,6 +11,8 @@ import { pflichtQuellen } from "./quellen.js";
 import { tagVon } from "../kern/index.js";
 import { v2ZusatzMelden } from "./zusatz.js";
 import { v2EchteDatenAn } from "./schalter.js";
+import { rechteAbonnieren, rechteStand } from "../../../lib/rechteSpeicher.js";
+import { aktuellerLeser, quellenSicht, verweigertText } from "./sicht.js";
 
 /** LOT 4b (décision coordination 18.12) : LECTURE DÉDIÉE côté anschluss par la porte storage EXISTANTE (lib/storage.js
  *  `sGet`) et la file du catalogue (zwillingRegler/stand.js), chargées à la demande ici (composant d'écran) : les modules
@@ -25,18 +27,28 @@ export function zusatzAnstossen({ an = v2EchteDatenAn } = {}) {
 
 export const heuteIso = () => tagVon(Math.floor(Date.now() / 60000));
 export const useAppStand = () => useSyncExternalStore(appStandAbonnieren, appStand, appStand);
+/** LOT 4e : le lecteur du profil courant (sicht.js), relu quand la table des droits ou le profil change. */
+export function useLeser() {
+  useSyncExternalStore(rechteAbonnieren, rechteStand, rechteStand);   // relu à chaque pose de la table
+  return aktuellerLeser();   // même objet tant que le profil et la table ne changent pas
+}
+/** LOT 4e : le refus (sans profil, sans droit plan, ou droits pas lus) : une phrase, aucun chiffre, aucun lieu. */
+export const Verweigert = ({ L }) => <p className="v2e-leise" data-v2-verweigert="">{tt(verweigertText(L))}</p>;
 const ZEIGEN = [...pflichtQuellen(["personal"]), "Verfügbarkeit", "Mitarbeiter-Dokumente", "Schulungen"];   // les deux dernières : lues par le relais (LOT 4c) ; non lues, elles empêchent « bereit »
 
 export function QuellenBand() {
   const stand = useAppStand();
-  useEffect(() => { if (stand) zusatzAnstossen(); }, [stand]);
-  const q = useMemo(() => echtLesen(stand, { heute: heuteIso() }), [stand]);
+  const L = useLeser();
+  useEffect(() => { if (stand && L.darf.plan) zusatzAnstossen(); }, [stand, L]);
+  const q = useMemo(() => (L.darf.plan ? echtLesen(stand, { heute: heuteIso() }) : null), [stand, L]);
+  if (!q) return <div className="v2e-kopie" role="note" data-v2-quellen="" data-gelesen="nein"><Verweigert L={L} /></div>;
+  const qs = quellenSicht(q.a.quellen, L);
   return (
     <div className="v2e-kopie" role="note" style={{ flexDirection: "column", alignItems: "flex-start" }} data-v2-quellen="" data-gelesen={q.gelesen ? "ja" : "nein"}>
       <p><b>{tt("Echte Daten · nur lesen")}</b> · {tt("nichts wird gespeichert, niemand wird benachrichtigt")}{q.von ? ` · ${q.von} – ${q.bis}` : ""}</p>
       {q.gelesen ? null : <p>{tt("Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen.")}</p>}
       <div className="v2e-quellen" aria-label={tt("Quellen")}>
-        {ZEIGEN.map((k) => { const s = q.a.quellen[k] === "gelesen" ? "gelesen" : "nicht gelesen"; return <span key={k} className="v2e-chip" data-quelle={k} data-gelesen={s === "gelesen" ? "ja" : "nein"}>{tt(k)}: {tt(s)}</span>; })}
+        {ZEIGEN.map((k) => { const s = qs[k] === "gelesen" ? "gelesen" : "nicht gelesen"; return <span key={k} className="v2e-chip" data-quelle={k} data-gelesen={s === "gelesen" ? "ja" : "nein"}>{tt(k)}: {tt(s)}</span>; })}
       </div>
       <p className="v2e-leise">{tt(NICHT_GEPRUEFT)}</p>
     </div>

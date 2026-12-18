@@ -13,6 +13,8 @@ const BUEHNE = `
 import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
+import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
+import { setRechteZeilen } from "src/lib/rechteSpeicher.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { V2Vergleich } from "src/modules/v2/ansicht/V2Vergleich.jsx";
 import { V2Krise } from "src/modules/v2/ansicht/V2Krise.jsx";
@@ -25,6 +27,8 @@ window.__rechnungen = () => _laufZaehler();
 window.__zeigen = (ansicht) => {
   const karte = { "concept:v2_ecran_vergleich_1217": "an", "concept:v2_ecran_krise_1217": "an", "concept:v2_echte_daten_1217": "an" };
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
+  akteurLeserSetzen(() => ({ name: "", rolle: "einsatzleiter", drole: "einsatzleiter" }));   // LOT 4e : le filtre de droits lit le profil courant et la table
+  setRechteZeilen([{ rolle: "einsatzleiter", permission: "ansicht.plan" }, { rolle: "einsatzleiter", permission: "ansicht.antr" }]);
   _rechnenPauseSetzen(() => new Promise((ok) => setTimeout(ok, 400)));
   appStandMelden(STAND, { an: () => true });
   const w = document.getElementById("wurzel");

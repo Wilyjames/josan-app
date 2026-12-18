@@ -15,21 +15,24 @@ import { tt } from "../../../i18n.js";
 import { V2Stil, NeuMarke, VerdiktChip, VerdiktBlock } from "../ansicht/Teile.jsx";
 import { datenWahl, v2EchteDatenAn } from "./schalter.js";
 import { echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise } from "./echt.js";
-import { QuellenBand, useAppStand, heuteIso } from "./QuellenBand.jsx";
+import { QuellenBand, useAppStand, heuteIso, useLeser, Verweigert } from "./QuellenBand.jsx";
+import { verdikteSicht, planSicht, doppeltSicht, vergleichSicht, kriseSicht } from "./sicht.js";   // LOT 4e : tout passe par le filtre de droits
 import { MitFortschritt } from "./Fortschritt.jsx";
 
 /** Lage : les verdicts réels (clé AN) ou la copie (`fiktiv`, clé AUS : exactement l'appel d'avant). */
 export function useV2Verdikte(fiktiv) {
   const stand = useAppStand();
   const an = v2EchteDatenAn();
-  return useMemo(() => datenWahl({ an: () => an, fiktiv, echt: () => echteVerdikte(stand, { heute: heuteIso() }) }).daten, [an, stand, fiktiv]);
+  const L = useLeser();
+  return useMemo(() => datenWahl({ an: () => an, fiktiv, echt: () => (L.darf.plan ? verdikteSicht(echteVerdikte(stand, { heute: heuteIso() }), L) : []) }).daten, [an, stand, fiktiv, L]);
 }
 
 const Leer = ({ text }) => <p className="v2e-leise" data-v2-leer="">{tt(text)}</p>;
 
 export function EchtWochenplan() {
   const stand = useAppStand();
-  const d = useMemo(() => echterPlan(stand, { heute: heuteIso() }), [stand]);
+  const L = useLeser();
+  const d = useMemo(() => planSicht(L.darf.plan ? echterPlan(stand, { heute: heuteIso() }) : null, L), [stand, L]);
   const [auf, setAuf] = useState(null);
   const z = auf ? d.zeilen.find((x) => x.id === auf) : null;
   return (
@@ -42,7 +45,7 @@ export function EchtWochenplan() {
           <h3>{d.von ? `${d.von} – ${d.bis}` : tt("Keine Woche gelesen")}</h3>
         </div>
         <QuellenBand />
-        {d.zeilen.length ? (
+        {d.verweigert ? <Verweigert L={L} /> : d.zeilen.length ? (
           <div className="v2e-scroll">
             <table className="v2e-plan" data-tabelle="wochenplan-v2-echt">
               <thead><tr><th scope="col">{tt("Schicht · Posten · Verdikt")}</th></tr></thead>
@@ -62,7 +65,7 @@ export function EchtWochenplan() {
           <VerdiktBlock v={z.verdikt} titel={`${z.baustelle} · ${z.zeit}`}>
             <p className="v2e-leise">{tt("Dieselbe Kennung wie in der Lage")}: <span className="v2e-id">{z.verdikt.kurz}</span></p>
           </VerdiktBlock>
-        ) : d.zeilen.length ? <p className="v2e-leise">{tt("Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.")}</p> : null}
+        ) : d.zeilen.length && !d.verweigert ? <p className="v2e-leise">{tt("Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.")}</p> : null}
       </div>
     </section>
   );
@@ -70,7 +73,8 @@ export function EchtWochenplan() {
 
 function DossierInhalt({ zu = null }) {
   const stand = useAppStand();
-  const d = useMemo(() => echteDoppelbelegungen(stand, { heute: heuteIso() }), [stand]);
+  const L = useLeser();
+  const d = useMemo(() => doppeltSicht(echteDoppelbelegungen(stand, { heute: heuteIso() }), L), [stand, L]);
   return (
     <section className="v2e" aria-label={tt("Zwei Baustellen, ein Mitarbeiter")} data-anker="v2.dossier.172" data-echt="">
       <V2Stil />
@@ -98,7 +102,8 @@ function DossierInhalt({ zu = null }) {
 
 function VergleichInhalt() {
   const stand = useAppStand();
-  const r = useMemo(() => echterVergleich(stand, { heute: heuteIso() }), [stand]);
+  const L = useLeser();
+  const r = useMemo(() => vergleichSicht(echterVergleich(stand, { heute: heuteIso() }), L), [stand, L]);
   const ZEILEN = [
     ["Verdikt", (v) => <span className="v2e-stapel" style={{ gap: ".25rem" }}><VerdiktChip v={v} /><small className="v2e-leise">{tt(v.grund)}</small></span>],
     ["Std. möglich, wenn bestätigt", (v) => <b>{v.stunden}</b>],
@@ -137,7 +142,8 @@ function VergleichInhalt() {
 
 function KriseInhalt() {
   const stand = useAppStand();
-  const k = useMemo(() => echteKrise(stand, { heute: heuteIso() }), [stand]);
+  const L = useLeser();
+  const k = useMemo(() => kriseSicht(echteKrise(stand, { heute: heuteIso() }), L), [stand, L]);
   const [planId, setPlanId] = useState("P0");
   const p = k.plaene[planId];
   return (
@@ -175,14 +181,21 @@ function KriseInhalt() {
 }
 
 /** LOT 7 : grande semaine → calcul par étapes avec progression (Fortschritt.jsx). */
+/** LOT 4e : sans droit plan, rien n'est calculé ni montré (pas même la bande de calcul). */
+function MitRecht({ titel, anker, children }) {
+  const L = useLeser();
+  if (L.darf.plan) return children();
+  return <section className="v2e" aria-label={tt(titel)} data-anker={anker} data-echt="" data-v2-verweigert=""><V2Stil /><div className="v2e-karte"><Verweigert L={L} /></div></section>;
+}
+
 export function EchtDossier({ zu = null } = {}) {
-  return <MitFortschritt titel="Zwei Baustellen, ein Mitarbeiter" anker="v2.dossier.172">{() => <DossierInhalt zu={zu} />}</MitFortschritt>;
+  return <MitRecht titel="Zwei Baustellen, ein Mitarbeiter" anker="v2.dossier.172">{() => <MitFortschritt titel="Zwei Baustellen, ein Mitarbeiter" anker="v2.dossier.172">{() => <DossierInhalt zu={zu} />}</MitFortschritt>}</MitRecht>;
 }
 
 export function EchtVergleich() {
-  return <MitFortschritt titel="Vergleich" anker="v2.vergleich">{() => <VergleichInhalt />}</MitFortschritt>;
+  return <MitRecht titel="Vergleich" anker="v2.vergleich">{() => <MitFortschritt titel="Vergleich" anker="v2.vergleich">{() => <VergleichInhalt />}</MitFortschritt>}</MitRecht>;
 }
 
 export function EchtKrise() {
-  return <MitFortschritt titel="Krise" anker="v2.krise">{() => <KriseInhalt />}</MitFortschritt>;
+  return <MitRecht titel="Krise" anker="v2.krise">{() => <MitFortschritt titel="Krise" anker="v2.krise">{() => <KriseInhalt />}</MitFortschritt>}</MitRecht>;
 }

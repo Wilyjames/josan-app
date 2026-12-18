@@ -4,7 +4,8 @@
 //   1. le geste exact et sa règle la plus récente : protections spécifiques d'abord (paie, Lexoffice, geld, fournisseur externe,
 //      inventaire « mensch » / « netz ») ; un geste qui n'existe pas dans l'app est refusé (aucun nouveau geste V2) ;
 //   2. le droit du responsable / de l'exécutant (injecté) et la version de la demande ;
-//   3. les clés : clé V2 concept:v2_ausfuehrung_1216, puis maîtresse zwilling:autopilot_1214 et domaine autopilot:<code>_1214 ;
+//   3. les clés : clé V2 concept:v2_ausfuehrung_1216, puis maîtresse zwilling:autopilot_1214 et domaine autopilot:<code>_1214
+//      (ln : les clés de la vernetzung, LOT 3 V2-SELBST) ;
 //   4. le niveau effectif du domaine (1–5), lu au serveur par l'app et INJECTÉ ici ;
 //   5. l'accord requis : niveau 3 = un « Ja » valable pour CETTE version ; niveau ≥ 4 = seul, sauf client / irréversible :
 //      annonce puis délai d'opposition de 24 Std. sans « Nein » (docs/autopilot/INTERFACE-1214.md:95-101) ;
@@ -23,6 +24,13 @@ export const AUTOPILOT_SCHALTER = "zwilling:autopilot_1214";
 export const AUTOPILOT_DOMAENEN = Object.freeze(["netz", "plan", "terrain", "ln", "geld", "res", "verw", "komm"]);
 export const autopilotDomaeneSchalter = (domaene) => `autopilot:${domaene}_1214`;
 export const AUTOPILOT_REGEL = Object.freeze({ VORSCHLAG: 2, NACH_JA: 3, ALLEIN: 4 });
+// LOT 3 V2-SELBST (18.12) : les pas LN partent par la VERNETZUNG (B55), jamais par autopilot:ln_1214 (aucun exécuteur ne la
+// lit, la prod ne l'a pas). Pour ces domaines, la clé est celle de la vernetzung — copie de src/lib/vernetzung/lauf.js
+// `wirkungAn` (maîtresse + exécuteurs + domaine) ; banc tore-ln-vernetzung-1218 : mêmes noms que la source.
+export const VERNETZUNG_DOMAENEN = Object.freeze(["ln"]);
+export const VERNETZUNG_MEISTER = "concept:vernetzung_1217";
+export const VERNETZUNG_AUSFUEHRER = "vernetzung:ausfuehrer_1217";
+export const vernetzungSchluessel = (d) => `vernetzung:wirkung_${d}_1217`;
 /** Délai d'opposition d'un geste vers un client ou irréversible (INTERFACE-1214.md:13 et :99) : 24 Std., en minutes. */
 export const EINSPRUCH_MINUTEN = 24 * 60;
 /** Plafond par passage, le même que l'exécuteur des ressources (autopilotRessourcen/ausfuehren.js:16). */
@@ -52,7 +60,8 @@ export function autopilotLage({ karte = {}, stufen = null } = {}) {
   const k = karte && typeof karte === "object" ? karte : {};
   const an = (s) => k[s] === "an";
   const meister = () => an(AUTOPILOT_SCHALTER);
-  const domaeneAn = (d) => AUTOPILOT_DOMAENEN.includes(d) && (d === "netz" ? meister() : meister() && an(autopilotDomaeneSchalter(d)));
+  const vernetzungAn = (d) => an(VERNETZUNG_MEISTER) && an(VERNETZUNG_AUSFUEHRER) && an(vernetzungSchluessel(d));
+  const domaeneAn = (d) => AUTOPILOT_DOMAENEN.includes(d) && (VERNETZUNG_DOMAENEN.includes(d) ? vernetzungAn(d) : d === "netz" ? meister() : meister() && an(autopilotDomaeneSchalter(d)));
   const stufe = (d) => {
     if (!domaeneAn(d) || !stufen || typeof stufen !== "object") return null;
     const n = stufen[d];
@@ -101,7 +110,7 @@ export function torPruefen(op, lage = {}, { recht, version = null, ja = null, an
   if (version != null && op && op.version != null && txt(op.version) !== txt(version)) return r("vorschlag", "Die Anfrage hat sich geändert: neu prüfen.");
   // 3. Clés.
   if (!L.v2An) return r("aus", "Schlüssel concept:v2_ausfuehrung_1216 ist aus: kein neuer Start.");
-  if (!g.domaene || !L.domaeneAn(g.domaene)) return r("vorschlag", `Autopilot für „${g.domaene || "?"}“ ist aus: nur Vorschlag.`);
+  if (!g.domaene || !L.domaeneAn(g.domaene)) return r("vorschlag", VERNETZUNG_DOMAENEN.includes(g.domaene) ? `Vernetzung für „${g.domaene}“ ist aus (${vernetzungSchluessel(g.domaene)}): nur Vorschlag.` : `Autopilot für „${g.domaene || "?"}“ ist aus: nur Vorschlag.`);
   // 4. Niveau.
   const n = L.stufe(g.domaene);
   if (n == null) return r("vorschlag", "Stufe nicht gelesen: nur Vorschlag.");

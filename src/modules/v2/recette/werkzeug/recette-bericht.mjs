@@ -9,6 +9,7 @@
 // ============================================================
 import { readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { execFileSync } from "node:child_process";
 import { ALLE, LIEFERUNG } from "../katalog.js";
 import { EXTRA, VERWEIS, VORBEHALT, AUSGESCHLOSSEN } from "../beweise.js";
 
@@ -17,6 +18,7 @@ const args = process.argv.slice(2);
 const opt = (k, d = null) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const DIR = args[0];
 if (!DIR || !existsSync(DIR)) { console.error("usage: recette-bericht.mjs <dossier> [--rev sha] [--datum texte] [--aus fichier]"); process.exit(2); }
+const BRANCHE = opt("--branche", (() => { try { return execFileSync("git", ["rev-parse", "--abbrev-ref", "HEAD"], { cwd: WURZEL, encoding: "utf8" }).trim(); } catch { return "?"; } })());
 const REV = opt("--rev", "?"), DATUM = opt("--datum", new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC");
 const AUS = opt("--aus", join(WURZEL, "docs/v2-1216/RECETTE.md"));
 const ZONEN = [["UTC", "UTC"], ["Berlin", "Europe/Berlin"]];
@@ -103,11 +105,19 @@ for (const r of zeilen) { const k = r.e.startsWith("ROUGE") ? "rouge" : r.e; dec
 const dateienGesamt = [...new Set(zeilen.flatMap((r) => r.dateien))].sort();
 const dateiZeilen = ZONEN.map(([k]) => { let ok = 0, n = 0; for (const [, l] of ergebnisse[k]) { n += l.length; ok += l.filter((x) => x.status === "passed").length; } return `${k} : ${ergebnisse[k].size} fichiers, ${ok}/${n} tests verts`; });
 const rote = zeilen.filter((r) => r.e !== "vert");
-const FRAGEN = "src/modules/v2/personal/__tests__/fragen.test.js";
+// tests rouges qui ne prouvent aucun cas de la grille : dits à part, jamais cachés
+const imFall = new Set(zeilen.flatMap((r) => [...r.z.UTC, ...r.z.Berlin].map((x) => `${x.datei}::${x.voll}`)));
+const ausserhalb = [];
+for (const [k] of ZONEN) for (const [datei, l] of ergebnisse[k]) for (const a of l) {
+  const voll = a.kette.join(" > ");
+  if (a.status === "failed" && !imFall.has(`${datei}::${voll}`)) ausserhalb.push(`${k} · \`${datei}\` · ${voll}`);
+}
+for (const d of ladefehler) ausserhalb.push(`échec au chargement · \`${d}\``);
+const TRANCHE_DATEIEN = ["src/modules/v2/personal/__tests__/fragen.test.js", "src/modules/v2/recette/__tests__/r34-ecrans-chromium.test.js"];
 const tranche = [];
-for (const [k] of ZONEN) for (const a of ergebnisse[k].get(FRAGEN) || []) {
+for (const [k] of ZONEN) for (const datei of TRANCHE_DATEIEN) for (const a of ergebnisse[k].get(datei) || []) {
   if (!a.kette.some((t) => t.includes("17.2"))) continue;
-  const titel = a.kette.join(" › ");
+  const titel = `${kurz(datei)} — ${a.kette.join(" › ")}`;
   let t = tranche.find((x) => x.titel === titel);
   if (!t) tranche.push(t = { titel, UTC: "non joué", Berlin: "non joué" });
   t[k] = a.status === "passed" ? "vert" : `**${a.status}**`;
@@ -119,11 +129,11 @@ const md = `# V2 · Recette R01–R60 (concept ch. 18, §3.3, §3.4)
 > \`bash src/modules/v2/recette/werkzeug/recette-lauf.sh\` (vitest, un fichier à la fois, \`--maxWorkers=1\`, TZ=UTC puis
 > TZ=Europe/Berlin). Ne pas éditer à la main.
 
-- Révision testée : \`${REV}\` (branche reprise/v2-recette-1217) · généré le ${DATUM}
-- Profil : bancs en mémoire, données inventées (sites A/B/C, personnes P-…), aucun nom réel ; clés V2 AUS (modules purs, appelés directement)
+- Révision testée : \`${REV}\` (branche ${BRANCHE}) · généré le ${DATUM}
+- Profil : bancs en mémoire, données inventées (sites A/B/C, personnes P-…), aucun nom réel ; moteurs V2 appelés directement (clés AUS dans l'app) ; bancs d'écrans (R34, §17.2) avec les clés concept:v2_ecran_*_1217 AN ; R33 en PGlite (base entière, read_from simulé)
 - Exécutions : ${dateiZeilen.join(" · ")}
 - **Décompte (${zeilen.length} cas) : ${Object.entries(decompte).map(([k, n]) => `${k} ${n}`).join(" · ")}**
-${rote.length ? `- Cas non verts : ${rote.map((r) => `${r.fall.id} (${r.e})`).join(", ")}` : "- Aucun cas rouge, aucun cas sans test."}
+${ausserhalb.length ? `- **Tests rouges hors grille (ne prouvent aucun cas, signalés à la coordination)** :\n${ausserhalb.map((x) => `  - ${x}`).join("\n")}\n` : "- Aucun test rouge hors grille.\n"}${rote.length ? `- Cas non verts : ${rote.map((r) => `${r.fall.id} (${r.e})`).join(", ")}` : "- Aucun cas rouge, aucun cas sans test."}
 
 Règle de lecture : un cas est **vert** si tous les tests qui le prouvent (identifiant dans le titre du test, ou preuve
 déclarée dans \`src/modules/v2/recette/beweise.js\`) passent en UTC **et** à Berlin ; un essai du §3.3/§3.4 n'est vert que
@@ -141,11 +151,11 @@ ${zeilen.filter((r) => /^R/.test(r.fall.id)).map(zeile).join("\n")}
 
 ## Première tranche (§17.2) — moteur de la question « deux chantiers, un agent »
 
-| Test (personal/…/fragen.test.js) | UTC | Berlin |
+| Test | UTC | Berlin |
 |---|---|---|
 ${tranche.map((t) => `| ${t.titel} | ${t.UTC} | ${t.Berlin} |`).join("\n") || "| (aucun test trouvé) | — | — |"}
 
-Réserve : étapes 5 (affichage sur Lage, planning, comparateur) et 7 (personne ne reçoit de message) relèvent des écrans V2 (§10), à rejouer à leur livraison.
+Moteur : personal/…/fragen.test.js. Écrans réels : recette/…/r34-ecrans-chromium.test.js — étape 5 (même identifiant sur Lage, Wochenplan et Dossier ; le comparateur de la tranche est le tableau « einzeln / zusammen » du Dossier) et étape 7 (espions sur toutes les portes d'écriture du navigateur et sur le réseau : aucune). Les écrans Vergleich et Krise montrent le monde du ch. 09 (autres engagements) : leurs pastilles ne portent pas d'identifiant de la tranche.
 
 ## Preuves par livraison (§18.5)
 
@@ -159,4 +169,5 @@ ${dateienGesamt.map((d) => `- \`${d}\``).join("\n")}
 `;
 writeFileSync(AUS, md);
 console.log(`RECETTE.md : ${zeilen.length} cas — ${Object.entries(decompte).map(([k, n]) => `${k} ${n}`).join(" · ")}`);
+if (ausserhalb.length) console.log(`rouges hors grille : ${ausserhalb.length}`);
 if (rote.length) console.log(`non verts : ${rote.map((r) => `${r.fall.id}=${r.e}`).join(" ")}`);

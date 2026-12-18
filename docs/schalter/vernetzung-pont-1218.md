@@ -1,0 +1,48 @@
+# vernetzung:pont_1218
+
+**Clé** : `read_from["vernetzung:pont_1218"]` = "an", **avec** la maîtresse `concept:vernetzung_1217` et `vernetzung:ereignis_1217` (V7) = "an". AUS par défaut. LOT 56 de la fenêtre B (18.12.2026), suite du LOT 55 (manque (a) : « aucun événement humain ne nourrit V7 »).
+
+**Ce que fait la clé** : un Ablauf **fini à la main** lance ses suites, comme un Ablauf fini par le Zwilling (V7).
+
+- **Registre** : `src/lib/vernetzung/pont.gen.js`, généré par `scripts/vernetzung/pont-bauen.mjs` (`--check`) depuis la dissection (`docs/ablaeufe-1216/dissection/D1…D5.json`) et le registre des fins (`ereignisse.gen.js`).
+  - Il couvre **92 Abläufe** sur les 324 qui ont une suite.
+  - Pour chacun, il donne **un** écrivain de son dernier pas, reconnu à un point de passage unique de l'app :
+    - une `aktion` du Verlauf (35) ;
+    - un RPC (28) ;
+    - une méthode de dépôt (24).
+  - L'écrivain doit être **exclusif** : aucun autre geste de la dissection ne l'utilise.
+  - Sont exclus :
+    - la paie (nom contenant « lohn », dépôts sous `src/modules/lohn`, `src/lib/lohn*`) ;
+    - les écrivains trop larges (`planungRepository.writeWeekZusammengefuehrt`).
+- **Client** :
+  - `src/lib/vernetzung/pontHoerer.js` (toujours chargé, petit, sans dépendance) :
+    - l'oreille `pontGemeldet` ;
+    - `alsZwilling` : ce que le Zwilling exécute ne repasse pas par le pont, car sa fin est déjà signalée par `ablaufEndeMelden` ;
+    - `pontKarteGekommen` : appelé par `leser.js` à chaque carte.
+  - `src/lib/vernetzung/pont.js` (chargé seulement clé AN) : `pontInstallieren` pose l'oreille, enveloppe `supabase.rpc` et les méthodes des dépôts du registre, sur l'objet exporté.
+    - Une enveloppe observe la réponse sans relancer la requête.
+    - Un écrivain qui réussit hors Zwilling déclenche `ereignisMelden({ art: "ablauf_ende", ref: "hand:<objet>", ablauf, objekt })`.
+  - Points de passage touchés, chacun en ajout sur une ligne existante (aucune ligne ajoutée) :
+    - `lib/verlauf.js` (`logEreignis`) ;
+    - `lib/vernetzung/ausfuehren.js` (`alsZwilling`) ;
+    - `lib/vernetzung/leser.js` (`pontKarteGekommen`).
+- La suite suit le chemin de V7 :
+  - niveau réglé au pupitre ;
+  - plafond du geste ;
+  - « kreis » ≤ 3 ;
+  - clé du domaine AUS : rien ;
+  - **paie : ≤ 3, jamais d'écriture sans Ja** (clé `vernetzung:wirkung_lohn_1217` AUS : rien).
+
+**Ce que la clé ne fait PAS** :
+- les 232 autres Abläufe : leur dernier pas n'écrit que dans le KV (`state:…`), ou par un écrivain partagé avec d'autres gestes. Les reconnaître demande un appel explicite dans leur module ; ce sera un lot par domaine ;
+- aucun calcul, aucune donnée de paie ;
+- un échec, un refus ou une exception de l'écrivain : rien n'est signalé.
+
+**Retour en arrière** :
+- clé AUS → l'oreille est vidée à la carte suivante ; les enveloppes posées restent, muettes ;
+- clé jamais AN → `pont.js` n'est jamais chargé, l'app est la même.
+- Aucune migration.
+
+**Bancs** (UTC et Europe/Berlin) :
+- `src/lib/vernetzung/__tests__/pont.test.js` ;
+- `src/__tests__/b56-pont/pont-pglite.test.js` (un Ablauf fini à la main → la suite au niveau réglé, dans le monde de la pose k).

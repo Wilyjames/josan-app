@@ -31,6 +31,6 @@ export function ohneAlteAblaeufe(liste, idVon = (x) => x && x.ablauf_id, karte =
 /** K8b : la sorte d'une demande de la MA-App (zwillingMa/kette.js ABLAUF_ZU) → l'Ablauf ACTUEL qui la reprend
  *  ({ id, name, schritte }), null si le catalogue n'en a aucun, undefined pour une sorte inconnue. Clé non lue ici. */
 export function maAblaufZu(sorte) {
-  const z = ALT.ma_zu || {};
-  return Object.prototype.hasOwnProperty.call(z, sorte) ? z[sorte] : undefined;
+  const z = ALT.ma_zu;   // écrit par scripts/alt-weg-1217/alt-weg.mjs ; absent → undefined (même réponse qu'hier)
+  return z && Object.prototype.hasOwnProperty.call(z, sorte) ? z[sorte] : undefined;
 }
