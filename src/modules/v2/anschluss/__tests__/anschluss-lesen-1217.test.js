@@ -110,7 +110,7 @@ describe("16.7 · clé concept:v2_echte_daten_1217 (AUS = la copie fictive, le l
 });
 
 describe("16.7 · lecture seule, sans paie", () => {
-  for (const f of ["index.js", "lesen.js", "quellen.js", "datenFehlen.js", "schalter.js", "fingerabdruck.js"]) {
+  for (const f of ["index.js", "lesen.js", "quellen.js", "datenFehlen.js", "schalter.js", "fingerabdruck.js", "neuberechnen.js"]) {
     it(`${f} : aucune chaîne vers la paie, woche.js, supabase, réseau`, () => {
       const r = reinheit(resolve(__dirname, "..", f));
       expect(r.dateien.filter((x) => PAIE.test(x))).toEqual([]);

@@ -145,19 +145,18 @@ export function invalidierung(alt, neu, aenderungen = []) {
   const zut = [...liste(alt && alt.eingabe && alt.eingabe.zuteilungen), ...liste(neu && neu.eingabe && neu.eingabe.zuteilungen)];
   const personenVon = (id) => [...new Set(zut.filter((z) => String(z.engagementId) === id).map((z) => String(z.ressourceId)))];
   const engagementsVon = (pid) => [...new Set(zut.filter((z) => String(z.ressourceId) === pid).map((z) => String(z.engagementId)))];
-  const direkt = new Set();
-  const nachDatum = (von, bis, baustelle = null) => {
-    for (const [id, b] of alle) {
-      if (baustelle && txt(b.baustelle).toLowerCase() !== txt(baustelle).toLowerCase()) continue;
-      if (von == null || ueberlappt(b.segment, { von, bis })) direkt.add(id);
-    }
-  };
+  const direkt = new Set();   // zeit_quali : le groupe entier (voisins et concurrents) sera repris
+  const verbrauch = new Set();   // bestand / befund : seulement ce qui consomme la réservation ou l'article aux mêmes dates
+  let ziel = direkt;
+  const nachDatum = (von, bis) => { for (const [id, b] of alle) if (ueberlappt(b.segment, { von, bis })) ziel.add(id); };
   for (const x of aenderungen) {
     if (x.zeile === "bezeichnung" || x.zeile === "recht") continue;
+    ziel = x.zeile === "zeit_quali" ? direkt : verbrauch;
+    const add = (id) => ziel.add(id);
     const [art, ...rest] = txt(x.objekt).split(":"); const id = rest.join(":");
-    for (const e of liste(x.engagements)) direkt.add(String(e));
-    if (art === "engagement") direkt.add(id);
-    else if (art === "person") { for (const e of engagementsVon(id)) direkt.add(e); }
+    for (const e of liste(x.engagements)) add(String(e));
+    if (art === "engagement") add(id);
+    else if (art === "person") { for (const e of engagementsVon(id)) add(e); }
     else if (art === "fahrzeug") {
       const bel = [alt, neu].flatMap((a) => liste(a && a.welt && a.welt.fahrzeug && a.welt.fahrzeug.belegt)).filter((b) => String(b.ressourceId) === id);
       for (const b of bel) nachDatum(b.segment.von, b.segment.bis);
@@ -167,9 +166,9 @@ export function invalidierung(alt, neu, aenderungen = []) {
         const tage = liste(u.belegungen).map((b) => tagSpanne(b.von, b.bis)).filter(Boolean);
         for (const [id2, b] of alle) {
           if (txt(b.baustelle).toLowerCase() !== txt(u.baustelle).toLowerCase()) continue;
-          if (!tage.length) { direkt.add(id2); continue; }
+          if (!tage.length) { add(id2); continue; }
           const tag = tagVon(b.segment.von);   // une nuit de logement couvre le jour local (Berlin) où l'engagement commence
-          if (tage.some(([v, bis]) => tag >= v && tag <= bis)) direkt.add(id2);
+          if (tage.some(([v, bis]) => tag >= v && tag <= bis)) add(id2);
         }
       }
     } else if (art === "artikel") {
@@ -178,7 +177,7 @@ export function invalidierung(alt, neu, aenderungen = []) {
     }
   }
   // enchaînements voisins : la même personne à moins du repos légal ; sites en concurrence : même créneau, même fonction
-  const neuRechnen = new Set(direkt);
+  const neuRechnen = new Set([...direkt, ...verbrauch]);
   for (const id of direkt) {
     const b = alle.get(id);
     if (!b) continue;
