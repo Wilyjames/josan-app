@@ -14,5 +14,8 @@ Mission : lesen/innen/<domaene>.js (Kraftstoff, Fuhrpark, Material, Unterkunft, 
 - 18.12 19:23Z : règle de la Chefin « le bureau voit le nom de tous les Mitarbeiter » → _innen.js#namenRegel (BUERO de lesen/signale.js = BUERO_LISTE de leserRpc.js, vérifié par banc ; leserRpc.js non importable : tire Supabase). MA : « Du » pour lui-même seulement.
 - 18.12 ~19:45Z : LOT 2 FUHRPARK PRÊT + Kraftstoff aligné (liens Baustelle par baustelleId via quellen.baustellen, stand.kw via kw.js, nichtGelesen [{id,text}], liens profonds linkAdresse, clés INNEN_<D>_SCHALTER littérales, manifeste des clés régénéré par script). Bancs kraftstoff 20/20, fuhrpark 10/10, baustelle/mitarbeiter/profil-innen 8/11/13, garde-lecteurs 6/6, garde-paie 4/4, garde-cles 4/4, messung-alles 25/25 — UTC et Berlin. Build factice 142 assets, 0 hôte.
 
+- 18.12 19:29Z : LOT 3 MATERIAL PRÊT. lesen/innen/material.js (articles + Mindestbestand, chaque pièce par n° d'inventaire = dernier mouvement, Ausgaben/Übergaben, Verlust/Schaden, Rückgaben à contrôler, nicht erhalten, Verbrauch ; aucun prix). Bancs UTC et Berlin : material 10/10, kraftstoff 20/20, fuhrpark 10/10, baustelle-innen 8/8, mitarbeiter-innen 11/11, profil-innen 13/13, garde-lecteurs 6/6, garde-paie 4/4, garde-cles 4/4, messung-alles 25/25. Manifeste des clés régénéré par script (1135, --pruefen 0). Build factice 142 assets, 0 hôte.
+- NB : l'heure « 19:48 » de la SYNC précédente était fausse (horloge machine 19:25) ; heures prises désormais par `date -u`.
+
 ## Prochain point
-LOT 3 Material.
+Mes 3 domaines (Kraftstoff, Fuhrpark, Material) sont livrés. Unterkunft, Fahrgemeinschaft, Anträge = PLANSPIEL-3. En attente d'ordre de COORD.
