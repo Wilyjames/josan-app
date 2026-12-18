@@ -9,11 +9,11 @@ Dissections rassemblées : **D1, D2, D3, D4, D5**. Pas encore livrées : aucune 
 |  | nombre |
 |---|---|
 | gestes des dissections (ids uniques) | 1794 |
-| Schritte du catalogue (un geste = un Schritt) | 1377 |
+| Schritte du catalogue (un geste = un Schritt) | 1376 |
 | … dont tirés d'une dissection | 1330 |
-| … dont tirés du scan | 47 |
+| … dont tirés du scan | 46 |
 | Schritte de paie (titre seul, gris) | 16 |
-| Abläufe (un profil chacun) | 535 |
+| Abläufe (un profil chacun) | 534 |
 | gestes du système (pas un Schritt) | 193 |
 | gestes sans écran de l'app (pas un Schritt) | 254 |
 | préférences d'appareil (techniques, pas un Schritt) | 1 |
@@ -39,7 +39,7 @@ Dissections rassemblées : **D1, D2, D3, D4, D5**. Pas encore livrées : aucune 
 | fahrgemeinschaft | 22 | 6 |
 | qm | 31 | 13 |
 | mitarbeiter | 246 | 99 |
-| jedes | 9 | 9 |
+| jedes | 8 | 8 |
 
 ## Par source
 
@@ -50,11 +50,11 @@ Dissections rassemblées : **D1, D2, D3, D4, D5**. Pas encore livrées : aucune 
 | D3 | 212 |
 | D4 | 378 |
 | D5 | 57 |
-| scanner | 47 |
+| scanner | 46 |
 
 ## Écarts scanner ↔ dissections (tranchés)
 
-Le scan voit 455 gestes. **372** sont repris par une dissection (une ligne de leur fonction est citée).
+Le scan voit 455 gestes. **373** sont repris par une dissection (une ligne de leur fonction est citée).
 
 ### Du scan, classés techniques ou lectures par une dissection : 36 — TRANCHÉ : hors catalogue (la dissection a lu le code et dit pourquoi)
 
@@ -97,7 +97,7 @@ Le scan voit 455 gestes. **372** sont repris par une dissection (une ligne de le
 | `src/modules/tagesbericht/repository.js:359` | meinZwillingProfilLesen | D2 | zwilling_mein_zwilling_spiegeln (supabase/migrations/20261213731000_q2_mein_zwilling_profil.sql:267) : miroir des faits (zwilling_fakten) juste avant la lecture de Mein Zwilling — projection techniqu… |
 | `src/modules/tagesbericht/repository.js:369` | auftragUebernehmen | D2 | Porte partagée des Aufträge (tagesbericht_auftrag_anlegen / _uebernehmen) : les gestes sont chez les appelants du lot tagesbericht1 — tagesbericht.auftragSenden (auftragDienst.js:64-65), tagesbericht… |
 
-### Du scan, dans le périmètre d'une dissection livrée mais absents d'elle : 10 — TRANCHÉ : gardés tels que le scan les donne (quelle « scanner »), rien ne se perd
+### Du scan, dans le périmètre d'une dissection livrée mais absents d'elle : 9 — TRANCHÉ : gardés tels que le scan les donne (quelle « scanner »), rien ne se perd
 
 | geste du scan | fonction | écran | profil (scan) | dissection |
 |---|---|---|---|---|
@@ -107,8 +107,7 @@ Le scan voit 455 gestes. **372** sont repris par une dissection (une ligne de le
 | `src/lib/ketten/repository.js:835` | starten | `src/modules/ketten/components/ErsatzKetteHost.jsx:255` | einsatzleiter | D5 |
 | `src/lib/ketten/repository.js:968` | schrittWiederholen | `src/modules/ketten/components/ErsatzKetteHost.jsx:245` | einsatzleiter | D5 |
 | `src/lib/ketten/repository.js:1087` | abbrechen | `src/modules/ketten/components/ErsatzKetteHost.jsx:242` | einsatzleiter | D5 |
-| `src/modules/tagesbericht/netzVorschlaege.js:447` | simulationMelden | `src/modules/tagesbericht/components/NetzRegelTest.jsx:251` | jedes | D2 |
-| `src/modules/tagesbericht/netzVorschlaege.js:492` | einstufen | `src/modules/tagesbericht/components/NetzSchutzEinstufung.jsx:83` | jedes | D2 |
+| `src/modules/tagesbericht/netzVorschlaege.js:437` | verlauf | `src/modules/tagesbericht/components/AutopilotTeile1215.jsx:19` | jedes | D2 |
 | `src/modules/tagesbericht/repository.js:531` | kannNicht | `src/modules/tagesbericht/components/MeineVertretung.jsx:292` | jedes | D2 |
 | `src/modules/zwillingRegler/verhalten/vorhersageRepository.js:36` | festhalten | `src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:32` | master | D5 |
 
@@ -118,7 +117,7 @@ Le scan voit 455 gestes. **372** sont repris par une dissection (une ligne de le
 |---|---|
 | hors périmètre | 37 |
 
-### Des dissections, absents du scan : 1318 — TRANCHÉ : gardés (la dissection a lu le code ; le scan est mécanique)
+### Des dissections, absents du scan : 1317 — TRANCHÉ : gardés (la dissection a lu le code ; le scan est mécanique)
 
 | geste | fichier:ligne | dissection | pourquoi le scan ne le voit pas | dans le catalogue |
 |---|---|---|---|---|
@@ -618,7 +617,6 @@ Le scan voit 455 gestes. **372** sont repris par une dissection (une ligne de le
 | tagesbericht.weitergabeZurueckziehen | `src/modules/tagesbericht/dialogRepository.js:111` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | tagesbericht.stammSpeichern | `src/modules/tagesbericht/components/StammEditor.jsx:165` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | tagesbericht.netzSchrittErledigt | `src/modules/tagesbericht/zwillingSchrittEnde.js:71` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| tagesbericht.netzSchutzEinstufen | `src/modules/tagesbericht/netzVorschlaege.js:491` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | tagesbericht.leitungSchwaerzen | `src/modules/tagesbericht/repository.js:330` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | tagesbericht.profilVerteilungUebernehmen | `src/modules/tagesbericht/profilVerteilung.js:115` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | tagesbericht.signalZuordnungSpeichern | `src/modules/tagesbericht/components/Signale.jsx:99` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |

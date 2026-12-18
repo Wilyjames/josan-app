@@ -52988,53 +52988,24 @@
    ]
   },
   {
-   "id": "tagesbericht_einstufungrepository",
-   "name": "Einstufung",
-   "profil": "jedes",
-   "ausloeser": "Ein Geste im Schirm NetzSchutzEinstufung.jsx",
-   "schritte": [
-    {
-     "nr": 1,
-     "titel": "Einstufung: Einstufen",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Einstufung: Einstufen"
-      }
-     ],
-     "profil": "jedes",
-     "gesteId": "scan.src/modules/tagesbericht/netzVorschlaege.js:492",
-     "geste": "src/modules/tagesbericht/netzVorschlaege.js:492",
-     "schirm": "src/modules/tagesbericht/components/NetzSchutzEinstufung.jsx:83",
-     "bereich": "koordination",
-     "recht": "module",
-     "rechtZeile": "src/lib/roles.js:1567",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "quelle": "scanner"
-    }
-   ]
-  },
-  {
    "id": "tagesbericht_steuerungrepository",
    "name": "Steuerung",
    "profil": "jedes",
-   "ausloeser": "Ein Geste im Schirm NetzRegelTest.jsx",
+   "ausloeser": "Ein Geste im Schirm AutopilotTeile1215.jsx",
    "schritte": [
     {
      "nr": 1,
-     "titel": "Steuerung: Simulation Melden",
+     "titel": "Steuerung: Verlauf",
      "kennung": [
       {
        "funktion_id": null,
-       "titel": "Steuerung: Simulation Melden"
+       "titel": "Steuerung: Verlauf"
       }
      ],
      "profil": "jedes",
-     "gesteId": "scan.src/modules/tagesbericht/netzVorschlaege.js:447",
-     "geste": "src/modules/tagesbericht/netzVorschlaege.js:447",
-     "schirm": "src/modules/tagesbericht/components/NetzRegelTest.jsx:251",
+     "gesteId": "scan.src/modules/tagesbericht/netzVorschlaege.js:437",
+     "geste": "src/modules/tagesbericht/netzVorschlaege.js:437",
+     "schirm": "src/modules/tagesbericht/components/AutopilotTeile1215.jsx:19",
      "bereich": "koordination",
      "recht": "module",
      "rechtZeile": "src/lib/roles.js:1567",
