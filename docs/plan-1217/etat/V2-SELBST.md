@@ -52,10 +52,16 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   Banc Chromium : buendeln local (imports dynamiques externes, comme ecrans-172) — anschluss/QuellenBand.jsx (V2-RACCORD,
   via Teile.jsx) fait import() et casse l'IIFE du buendeln commun de _chromium.js.
 
-## PRÉSENT — LOT 5 : passage complet de src/modules/v2 en UTC et Berlin en cours
+## PRÉSENT — LOT 5 PRÊT reprise/v2-selbst5-1218 (code 4a89c4aaba)
 - Verts UTC+Berlin : selbst-faelle 32, chromium 4 (captures selbst-libell-*), krise-selbst 22, libellen 8, registre 6,
-  design.klassen 7. keine-paie 158/159 : rouge ansicht/terrain/maEcht.js (V2-TERRAIN) HÉRITÉ de la base 533fe87f9c
-  (vérifié sur la base seule) ; mes fichiers selbst/* verts. Build factice 142 assets, 0 hôte.
+  design.klassen 7. Tout src/modules/v2 (80 fichiers) × 2 fuseaux : 72 verts ; 8 rouges TOUS HÉRITÉS (rejoués sur la base
+  533fe87f9c et sur la fusion a61f38b795, avant mon code) :
+  · keine-paie 158/159 : ansicht/terrain/maEcht.js (V2-TERRAIN) — rouge sur la base ;
+  · ecrans-echt, lot7-fortschritt, terrain-1218, r34-ecrans, lage-voll (chromium) : « IIFE … code-splitting » du buendeln
+    commun (_chromium.js) depuis anschluss/QuellenBand.jsx (import()) ; remède : buendeln local à imports dynamiques externes ;
+  · sicht-1218 ④ : ansicht/lage/V2LageVoll.jsx lit echt/lage hors LAUF_LESER — arrive avec la fusion de v2-terrain-3 ;
+  · zeit.test : garde « hors v2 n'importe v2 » (ROUGES).
+- Build factice 142 assets, 0 hôte. Générés : scripts relancés, aucun écart.
 
 ## FUTUR
 - Envoyer LOT 5 PRÊT à la coordination. Reste (étude) : R0 point 5, compter les dossiers LN de la Vernetzung.
