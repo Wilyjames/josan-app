@@ -88,7 +88,8 @@ function PilotBranche({ karte = null, heute = null, ich = undefined }) {
   const stand = useAppStand();
   const L = useLeser();
   const echt = v2EchteDatenAn() && v2VergleichAn() && !!(L && L.darf && L.darf.plan);   // les trois : données réelles, comparaison V1/V2, droit « plan »
-  const vergleich = useMemo(() => { if (!echt) return null; try { return vergleichEcht(stand, { heute: heuteIso() }); } catch { return null; } }, [echt, stand]);
+  const tag = heute || heuteIso();   // I24 (B-P1) : le MÊME jour que la population, et la comparaison suit minuit (jour dans les dépendances)
+  const vergleich = useMemo(() => { if (!echt) return null; try { return vergleichEcht(stand, { heute: tag }); } catch { return null; } }, [echt, stand, tag]);
   const m = useMemo(() => brancheModell({ karte, heute, ich: wer, vergleich }), [karte, heute, wer, vergleich]);
   return <PilotBrancheInhalt m={m} />;
 }
