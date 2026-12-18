@@ -13,7 +13,7 @@ aktiviert = la clé principale vaut « an » dans read_from de prod ; beobachtet
 
 | Fonction | Stand | Revision | Module · Écran (hôte) | Clé principale | Clés dépendantes | Profil (Fiche) | Migration | Bancs (dans prod / total) | Staging | Prod (Aktivierung) | Intégration | Rückweg |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| anschluss | **codiert** | 1d319db8b0 2026-12-18 | 11 Dateien · kein Bildschirm | `concept:v2_echte_daten_1217` | — | in der Fiche nicht genannt | keine | 0/5 | AUS | AUS | nein | Schlüssel AUS (Fiche: Rückweg) |
+| anschluss | **codiert** | 5f7329c9d2 2026-12-18 | 14 Dateien · `src/lib/assistent/wissen/stellen.js`, `src/modules/signale1216/anbindung.js` | `concept:v2_echte_daten_1217` | `concept:v2_assistent_1218`, `concept:v2_signale_1218` | in der Fiche nicht genannt | keine | 0/6 | AUS | AUS | nein | Schlüssel AUS (Fiche: Rückweg) |
 | ansicht · lage | **codiert** | d25c2b3916 2026-12-18 | 2 Dateien · `src/modules/zwillingRegler/leitstand/Leitstand.jsx` | `concept:v2_ecran_lage_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
 | ansicht · wochenplan | **codiert** | d25c2b3916 2026-12-18 | 3 Dateien · `src/modules/zwillingRegler/f5bAppHosts.js` | `concept:v2_ecran_wochenplan_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
 | ansicht · dossier | **codiert** | d25c2b3916 2026-12-18 | 4 Dateien · `src/modules/zwillingRegler/leitstand/Leitstand.jsx` | `concept:v2_ecran_dossier_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
@@ -104,7 +104,7 @@ Stand de la section = le plus bas de ses fonctions. « observé en usage » : ni
 | 11.3 | Passation et retour | R-B (+ catalogue Abläufe par profil d'ABL) | szenario | aktiviert | `szenario/__tests__/profile.test.js` |
 | 12.1 | Les événements qui doivent traverser Josan | R-C (avec SIGNALE pour les notifications) | propagation, resilienz | aktiviert | `propagation/__tests__/propagation.test.js` |
 | 12.2 | Un seul dossier pour un incident et ses conséquences | R-C (avec SIGNALE pour les notifications) | dossier, propagation | aktiviert | `propagation/__tests__/propagation.test.js` |
-| 12.3 | Règles de notification | R-C (avec SIGNALE pour les notifications) | ausfuehrung, dossier, propagation | aktiviert | `propagation/__tests__/propagation.test.js` |
+| 12.3 | Règles de notification | R-C (avec SIGNALE pour les notifications) | anschluss, ausfuehrung, dossier, propagation | codiert | `propagation/__tests__/propagation.test.js` |
 | 13.1 | La même entreprise à plusieurs horizons | R-A | gedaechtnis | aktiviert | kein Banc nennt die Section |
 | 13.2 | Les quatre dates d’un fait | R-A | gedaechtnis, kern | getestet | `gedaechtnis/__tests__/beweis.test.js` |
 | 13.3 | La fiabilité d’une source | R-A | l0 | aktiviert | kein Banc nennt die Section |
@@ -120,7 +120,7 @@ Stand de la section = le plus bas de ses fonctions. « observé en usage » : ni
 | 14.7 | Distinguer une action d’un résultat | T-A (ausfuehrung) | ansicht · selbst, ausfuehrung, gedaechtnis | codiert | `ausfuehrung/__tests__/wirkung.test.js`, `gedaechtnis/__tests__/beweis.test.js` |
 | 15.1 | Construire une mémoire de résultat | T-D (gedaechtnis) | gedaechtnis | aktiviert | `gedaechtnis/__tests__/beweis.test.js`, `gedaechtnis/__tests__/register-profil.test.js`, `gedaechtnis/__tests__/wochen-q6.test.js` |
 | 15.2 | La fiche d’une leçon | T-D | gedaechtnis | aktiviert | `gedaechtnis/__tests__/register-profil.test.js` |
-| 15.3 | Josan-Assistent comme accès au modèle | T-D (logique), écran en vague 3 | gedaechtnis | aktiviert | `gedaechtnis/__tests__/register-profil.test.js` |
+| 15.3 | Josan-Assistent comme accès au modèle | T-D (logique), écran en vague 3 | anschluss, gedaechtnis | codiert | `gedaechtnis/__tests__/register-profil.test.js` |
 | 16.1 | Architecture fonctionnelle proposée | R-A (contrats) + T-B (perf) | kern, l0, zeit, ziel (COUVERTURE) | getestet | kein Banc nennt die Section |
 | 16.2 | Où construire chaque responsabilité | R-A (contrats) + T-B (perf) | kern, l0, zeit, ziel (COUVERTURE) | getestet | kein Banc nennt die Section |
 | 16.3 | Contrats de données conceptuels | R-A (contrats) + T-B (perf) | dossier, gedaechtnis, zeit | aktiviert | `zeit/__tests__/zeit.test.js` |
