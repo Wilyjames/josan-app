@@ -15,7 +15,7 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 7 | reprise/dossier-g7-1218 | 35762a32ed | DOSSIER | migration 540200 |
 | 8 | reprise/dossier-540300-1218 | db527c919e | DOSSIER | migration 540300 (après 540200 ; son banc c2 remplace la version it.fails) |
 | 9 | reprise/besoins-c2-1218 | af7f886ac3 | QUELLEN+DOSSIER | |
-| 10 | reprise/v2-raccord-audit16-1218 | aba672498a | RACCORD | |
+| 10 | reprise/v2-raccord-audit16-1218 | 0e38f41661 | RACCORD | |
 | 11 | reprise/v2-g3-parallel-1218 | 5b38f54e1f | V2 | contient G5 |
 | 12 | reprise/planspiel3-e8b-1218 | 67b698fb5f | PLANSPIEL-3 | |
 | 13 | reprise/planspiel2-d1-1218 | e454bb7716 | PLANSPIEL-2 | APRÈS e8b ; contient E3 |
@@ -53,6 +53,7 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 45 | reprise/planspiel2-nurselbst-1218 | (à venir) | PLANSPIEL-2 | M1–M9 |
 | 46 | reprise/p-f37-1218 | 1a2fe5e05a | P | concept:v2_bestaetigung_verantwortlich_1219 ; KriseChronik 6 lignes complétées |
 | 47 | reprise/p-signal-innen-1218 | (à venir) | P | intérieurs des 5 signaux sans intérieur |
+| 48 | reprise/raccord-zwei-tabs-c1-1218 | (à venir) | RACCORD | F48 a/b/c, migrations 580000+ |
 
 ## Compte 2
 Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie vert (c2-relecture 9e4af07e67 obligatoire dans la chaîne). Rouges ouverts c2 : chiffres-einsatz (useC2Quellen.js 143 lignes), t12 (ETAT-CIBLE chat_ereignis_1219), zeit (useC2Quellen hôte non nommé), pilot-173-174, maxalter-band-1219, sicht-1218 (pris par C2-ROUGES-POSE-N) ; warum-dossier-aus-1218 (F53) + warum-fahrten-1218 (F54) + ereignisse-r10-pglite (F55).
