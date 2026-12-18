@@ -25,7 +25,7 @@ const ROH = [
   { id: "a4", ts: "2027-03-27T21:00:00Z", domaene: "ketten", aktion: "eskalation", ref: { ketteId: "K1" } },
   { id: "a5", ts: "2027-03-27T20:00:00Z", domaene: "lohn", aktion: "abrechnung_erstellt", ref: { betrag: 999 } },
 ];
-const fil = (profil = "einsatzleiter", extra = {}) => lesenFil({ verlauf: ROH, seit: "2027-03-27T23:00:00Z", ...extra }, { profil });
+const fil = (profil = "einsatzleiter", extra = {}, selbst = null) => lesenFil({ verlauf: ROH, seit: "2027-03-27T23:00:00Z", ...extra }, { profil, selbst });
 
 /** Parcourt l'arbre rendu par la fonction (composant sans état) : les boutons et leurs onClick. */
 function knoepfe(el, out = []) {
@@ -68,7 +68,7 @@ describe("E3 · le journal", () => {
     expect(html).toContain("×2");
     expect(html).toContain("nachgereicht");
     expect(html).toContain("Nord");
-    expect(html).not.toMatch(/Grippe|krank|Lohn|lohn|999|Person/);
+    expect(html).not.toMatch(/Grippe|krank|Lohn|lohn|999|Person Zwei/);   // l'auteur d'une absence n'est jamais nommé
   });
   it("les bâtiments touchés : un bouton chacun, qui appelle onGebaeude", () => {
     const vu = [];
@@ -93,9 +93,12 @@ describe("E3 · le journal", () => {
   it("lecture coupée : le compte le dit", () => {
     expect(renderToStaticMarkup(h(SeitBlick, { fil: fil("chefin", { abgeschnitten: true }), an: AN }))).toContain("nur die neuesten");
   });
-  it("le nom de la personne : seulement pour la Leitung", () => {
-    expect(renderToStaticMarkup(h(SeitBlick, { fil: fil("chefin"), offen: true, an: AN }))).toContain("Person Eins");
-    expect(renderToStaticMarkup(h(SeitBlick, { fil: fil("teamleiter"), offen: true, an: AN }))).not.toContain("Person");
+  it("les noms (namenRegel) : le bureau, Leitung ou non, voit le nom ; un Mitarbeiter voit « Du » ; un autre profil, rien", () => {
+    for (const p of ["chefin", "teamleiter", "einsatzleiter", "lohn"]) expect(renderToStaticMarkup(h(SeitBlick, { fil: fil(p), offen: true, an: AN })), p).toContain("Person Eins");
+    const ma = renderToStaticMarkup(h(SeitBlick, { fil: fil("mitarbeiter", {}, "Person Eins"), offen: true, an: AN }));
+    expect(ma).toContain("Nord · Du");
+    expect(ma).not.toContain("Person");
+    expect(renderToStaticMarkup(h(SeitBlick, { fil: fil("inconnu"), offen: true, an: AN }))).not.toContain("Person");
   });
   it("aucun motif interdit de la ville dans le rendu", () => {
     const html = renderToStaticMarkup(h(SeitBlick, { fil: fil("chefin"), offen: true, an: AN }));

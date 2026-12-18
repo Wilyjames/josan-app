@@ -7,6 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, it, expect } from "vitest";
 import { lesenFil, filZeile, berlinZeit, DOMAENE_GEBAEUDE, GEBAEUDE } from "../fil.js";
+import { BUERO, LEITUNG } from "../innen/_innen.js";
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const VERBOTEN = JSON.parse(fs.readFileSync(path.join(HIER, "../../host/__tests__/fixtures/verboten-1215.json"), "utf8")).eintraege.filter((e) => !e.aufgehoben);
@@ -92,15 +93,29 @@ describe("fil · ce qui ne sort jamais", () => {
     expect(s).not.toContain("Person Vier");
     expect(s).toContain("Süd");   // un chantier est un objet, pas une personne
   });
-  it("le nom de la personne : seulement pour la Leitung (chefin, master)", () => {
+  it("les noms suivent namenRegel : tout profil du bureau voit le nom, y compris hors Leitung", () => {
     const roh = () => [E({ id: "x1", akteur: "Person Eins" })];
-    expect(lesenFil({ verlauf: roh() }, { profil: "chefin" }).eintraege[0].akteur).toBe("Person Eins");
-    expect(lesenFil({ verlauf: roh() }, { profil: "master" }).eintraege[0].akteur).toBe("Person Eins");
-    for (const p of ["einsatzleiter", "teamleiter", "fuhrpark", null]) {
-      const z = lesenFil({ verlauf: roh() }, { profil: p }).eintraege[0];
+    for (const p of BUERO) expect(lesenFil({ verlauf: roh() }, { profil: p }).eintraege[0].akteur, p).toBe("Person Eins");
+    for (const p of ["einsatzleiter", "teamleiter", "lohn", "qm", "fuhrpark"]) expect(LEITUNG).not.toContain(p);   // le cas non-Leitung est bien couvert
+  });
+  it("un compte Mitarbeiter : « Du » pour ses propres entrées, aucun autre nom", () => {
+    const roh = () => [E({ id: "m1", akteur: "Person Eins" }), E({ id: "m2", akteur: "Person Zwei" })];
+    const r = lesenFil({ verlauf: roh() }, { profil: "mitarbeiter", selbst: "Person Eins" });
+    expect(Object.fromEntries(r.eintraege.map((z) => [z.id, z.akteur]))).toEqual({ m1: "Du", m2: "" });
+    expect(JSON.stringify(r)).not.toMatch(/Person (Eins|Zwei)/);
+    expect(lesenFil({ verlauf: roh() }, { profil: "mitarbeiter" }).eintraege.map((z) => z.akteur)).toEqual(["", ""]);   // sans `selbst` : rien
+  });
+  it("un profil hors bureau et hors Mitarbeiter : aucun nom ; la rôle reste", () => {
+    for (const p of ["inconnu", null, ""]) {
+      const z = lesenFil({ verlauf: [E({ id: "y1", akteur: "Person Eins" })] }, { profil: p }).eintraege[0];
       expect(z.akteur, String(p)).toBe("");
       expect(z.rolle).toBe("einsatzleiter");
     }
+  });
+  it("une seule règle des noms : fil.js passe par namenRegel, sans liste de profils à lui", () => {
+    const src = fs.readFileSync(path.join(HIER, "../fil.js"), "utf8");
+    expect(src).toMatch(/import \{ namenRegel \} from "\.\/innen\/_innen\.js"/);
+    expect(src).not.toMatch(/PLANSPIEL_LEITUNG|BUERO|"chefin"|"master"/);
   });
   it("les motifs interdits de la ville (verboten-1215.json) n'apparaissent pas, même placés dans grund / details", () => {
     expect(VERBOTEN.length).toBeGreaterThan(10);

@@ -12,10 +12,12 @@
 //   nachgereicht, geschuetzt, anzahl } — `anzahl` > 1 quand plusieurs entrées du même dossier sont regroupées (R22).
 //  Ce qui ne sort JAMAIS : la paie (domaines lohn*, zeitbefund, geld, abschluss…, demandes Vorschuss / Reklamation /
 //  Nachmeldung) — retirée et seulement comptée ; un motif ou un type d'absence (une absence devient « abwesend ») ; le texte
-//  d'un message ; `grund`, `details`, `vorher`, `nachher` ; un montant ; un nom de personne hors Leitung (chefin, master).
+//  d'un message ; `grund`, `details`, `vorher`, `nachher` ; un montant. Les noms suivent namenRegel (lesen/innen/_innen.js) :
+//  profil du bureau → le nom de l'auteur ; Mitarbeiter → « Du » pour ses propres entrées (option `selbst` = le nom d'auteur
+//  de son compte dans le Verlauf), rien d'autre ; tout autre profil → aucun nom. Jamais de nom sur une absence.
 //  Pur : ni React, ni réseau, ni horloge, ni stockage (l'heure du dernier regard arrive en entrée).
 // ============================================================
-import { PLANSPIEL_LEITUNG } from "../host/schalter.js";
+import { namenRegel } from "./innen/_innen.js";
 
 /** Les bâtiments de la ville (étude §D.9), avec leur nom allemand. */
 export const GEBAEUDE = Object.freeze({
@@ -100,7 +102,7 @@ export function berlinZeit(ts) {
 }
 
 /** Une entrée du Verlauf → sa ligne de fil, ou { aus: "paie" | "technik" | "glocke" | "demo" }. */
-export function filZeile(e, { leitung = false } = {}) {
+export function filZeile(e, { name = () => "" } = {}) {
   if (!e || typeof e !== "object") return { aus: "technik" };
   if (e.demo) return { aus: "demo" };
   const domaene = textOf(e.domaene).trim().toLowerCase();
@@ -126,24 +128,26 @@ export function filZeile(e, { leitung = false } = {}) {
   return {
     id: textOf(e.id) || textOf(e._server && e._server.id), ts: e.ts, datumBerlin: datum, zeitBerlin: zeit,
     gebaeude, gebaeudeName: GEBAEUDE[gebaeude] || "ohne Gebäude", domaene, aktion: aktion.replace(/_/g, " "),
-    objekt, rolle: textOf(e.rolle) || "", akteur: leitung && !geschuetzt ? textOf(e.akteur) : "",
+    objekt, rolle: textOf(e.rolle) || "", akteur: geschuetzt ? "" : name(textOf(e.akteur).trim()),
     geschuetzt, dossier, anzahl: 1,
   };
 }
 
 const zeitWert = (ts) => { const t = new Date(ts).getTime(); return Number.isNaN(t) ? null : t; };
 
-export function lesenFil(quellen = {}, { profil = null, heute = "" } = {}) {   // eslint-disable-line no-unused-vars
+export function lesenFil(quellen = {}, { profil = null, heute = "", selbst = null } = {}) {   // eslint-disable-line no-unused-vars
   const roh = quellen && Array.isArray(quellen.verlauf) ? quellen.verlauf : null;
   if (!roh) return { stand: "nicht gelesen", eintraege: [], gebaeude: {}, anzahl: null, ausgeblendet: null, nichtGemessen: ["verlauf"] };
-  const leitung = PLANSPIEL_LEITUNG.includes(profil);
+  // La règle des noms : UNE seule source (namenRegel). Le Verlauf ne porte que le nom d'auteur : il sert d'identifiant.
+  const regel = namenRegel(profil, { selbst });
+  const name = (a) => { if (!a) return ""; regel.add(a, a); const k = regel.karte(); return (k && k[`mitarbeiter:${a}`]) || ""; };
   const seit = zeitWert(quellen.seit);
   const gesehen = new Set((Array.isArray(quellen.gesehen) ? quellen.gesehen : []).map(String));
   const ausgeblendet = { paie: 0, technik: 0, glocke: 0 };
   const ids = new Set();
   const zeilen = [];
   for (const e of roh) {
-    const z = filZeile(e, { leitung });
+    const z = filZeile(e, { name });
     if (z.aus) { if (z.aus === "demo") ausgeblendet.technik += 1; else ausgeblendet[z.aus] += 1; continue; }
     if (!z.id || ids.has(z.id) || gesehen.has(z.id)) continue;   // R35 : relecture avec marge, reconnexion — jamais deux fois
     ids.add(z.id);
