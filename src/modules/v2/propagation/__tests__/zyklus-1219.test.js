@@ -7,10 +7,7 @@ import { reinheit } from "../../kern/__tests__/reinheit.js";
 import { berlinMinuten } from "../../kern/zeit.js";
 import { dossiersBilden } from "../dossier.js";
 import { signaleBilden } from "../benachrichtigung.js";
-import { markenAusSpuren as ausNiveaus, zyklusAn, ZYKLUS_SCHALTER, ZYKLUS_NIVEAUX } from "../zyklus.js";
-import { aktionUndErgebnis, NIVEAUX } from "../../ausfuehrung/wirkung.js";
-// L'appelant classe chaque opération avec ausfuehrung/wirkung.js (règle 16.1 §1b n°4 : propagation n'importe pas ausfuehrung).
-const markenAusSpuren = (m, d, spuren) => ausNiveaus(m, d, spuren.map((s) => ({ dossierId: s.dossierId, niveau: aktionUndErgebnis(s.op, s.relesen || {}).niveau })));
+import { markenAusSpuren, zyklusAn, ZYKLUS_SCHALTER } from "../zyklus.js";
 
 const T0 = berlinMinuten("2026-12-14", "06:00");
 const { dossiers } = dossiersBilden({ ereignisse: [
@@ -61,10 +58,6 @@ describe("concept 12.3 · cycle du signal alimenté par la trace (14.7 action �
       { dossierId: "dossier:unbekannt", op: op("bestaetigt") },
     ]);
     expect(r.abgeleitet.map((a) => a.art)).toEqual(["ausgefuehrt", "ergebnisGeprueft"]);
-  });
-  it("l'ordre des niveaux est celui de ausfuehrung/wirkung.js ; une spur sans niveau connu n'est pas une exécution", () => {
-    expect(ZYKLUS_NIVEAUX).toEqual(NIVEAUX);
-    expect(ausNiveaus({}, dossiers, [{ dossierId: panne.id }, { dossierId: panne.id, niveau: "bestaetigt" }]).abgeleitet).toEqual([]);
   });
   it("Lohn/Projekte : un dossier Geld (rechnung) ne reçoit aucune marque déduite (manuell)", () => {
     const r = markenAusSpuren({}, dossiers, [{ dossierId: rechnung.id, op: op("bestaetigt"), relesen: { antwort: true, ergebnis: true } }]);
