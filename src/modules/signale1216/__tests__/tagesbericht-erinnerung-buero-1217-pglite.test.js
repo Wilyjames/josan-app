@@ -13,7 +13,7 @@ import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen } from "../../../__tests__/m2-s-droits/_welt.js";
 import { prodZustand } from "../../../../scripts/adapt-jumeau-1216/katalog-waisen-sql.mjs";
-import { zeilen } from "../../../../scripts/adapt-jumeau-1216/katalog-sql.mjs";
+import { zeilen } from "../../../../scripts/adapt-jumeau-1216/katalog-sql.mjs"; import { DELTAS_1218 } from "../../../../scripts/adapt-jumeau-1216/deltas-1218.mjs";
 import { SIGNALE } from "../signalPlan.js";
 import { ALLE_PROFILE } from "../../../lib/roles.js";
 
@@ -37,7 +37,7 @@ const tb = async () => (await q("select profile, ablauf from public.signale_v2_p
 const schritte = () => q("select nr, profil, auch from public.jumeau_katalog_1216 where ablauf_id = $1 order by nr", [AB]);
 
 beforeAll(async () => {
-  W = await weltAufbauen({ ohne: ["20261217201400_jumeau_katalog_waisen.sql", "20261217201500_signale_v2_verteilung.sql", DATEI] });
+  W = await weltAufbauen({ ohne: ["20261217201400_jumeau_katalog_waisen.sql", "20261217201500_signale_v2_verteilung.sql", DATEI, ...DELTAS_1218.map((d) => `${d.migration}.sql`)] });   // ROUGES 1218 : les deltas posés après, joués plus bas dans leur ordre
   await W.exec("delete from public.jumeau_katalog_1216");   // banc seulement (PGlite) : l'état prod reconstruit
   await W.exec(`insert into public.jumeau_katalog_1216 (ablauf_id, ablauf_name, nr, titel, profil, auch, frist_werktage) values ${[...prodZustand().values()].map(ZEILE).join(",\n")}`);
   await W.exec(PLAN_ALT);
@@ -66,16 +66,20 @@ describe("201600 : la relance du Tagesbericht va aux profils du bureau, chacun p
     expect(nach.plan.filter((r, i) => typ(vorher)[i] !== JSON.stringify(r)).map((r) => r.typ)).toEqual(["tagesbericht_erinnerung"]);
     expect(nach.katalog.filter((r, i) => JSON.stringify(vorher.katalog[i]) !== JSON.stringify(r)).map((r) => `${r.ablauf_id}#${r.nr}`))
       .toEqual([1, 2, 3, 4, 5, 6].map((n) => `${AB}#${n}`));
+    for (const d of DELTAS_1218) await W.exec(fs.readFileSync(`supabase/migrations/${d.migration}.sql`, "utf8"));   // ROUGES 1218 : puis les deltas, comme la prod
+    const nachDeltas = await bild();
     const neu = await weltAufbauen();
     try {
       const b = await bild(neu);
-      expect(b.plan).toEqual(nach.plan);
-      expect(b.katalog).toEqual(nach.katalog);
+      expect(b.plan).toEqual(nachDeltas.plan);
+      expect(b.katalog).toEqual(nachDeltas.katalog);
       // une base neuve porte exactement le catalogue du code (400000 régénérée ; 201000 figée remise d'aplomb par 201600)
       const code = zeilen().map(({ ablauf_id, ablauf_name, nr, titel, profil, auch, frist_werktage }) => ({ ablauf_id, ablauf_name, nr, titel, profil, auch, frist_werktage }))
         .sort((a, c) => (a.ablauf_id < c.ablauf_id ? -1 : a.ablauf_id > c.ablauf_id ? 1 : a.nr - c.nr));
       expect(b.katalog).toEqual(code);
     } finally { await neu.close(); }
+    for (const d of [...DELTAS_1218].reverse()) await W.exec(fs.readFileSync(`supabase/rollback/${d.migration}_inverse.sql`, "utf8"));   // ROUGES 1218 : W revient à l'après-201600 (④)
+    expect(await bild()).toEqual(nach);
   }, 900000);
 
   it("③ la cloche reste à la personne : envoyée « konto:<id> » ; la liste des profils ne joue que pour « dispo:<profil> »", async () => {
