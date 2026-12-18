@@ -53,6 +53,12 @@ describe("E6 — vue Autopilot / Vernetzung", () => {
     innen.find((e) => e.type === "button" && e.props.className === "pi-knopf").props.onClick();
     expect(onAuswahl).toHaveBeenCalledWith(null);
   });
+  it("anker et filter passent à l'intérieur (élément ap.geld → bereich:geld mis en avant)", () => {
+    const mit = html({ zentrale: z, auswahl: "quartier:eingestellt", onAuswahl: () => {}, filter: { element: "ap.geld" }, anker: "objekte" });
+    const ohne = html({ zentrale: z, auswahl: "quartier:eingestellt", onAuswahl: () => {} });
+    expect(mit).not.toBe(ohne);
+    expect(mit).toContain("Geld");
+  });
   it("hors Leitung : « nicht freigegeben », aucun compte", () => {
     const s = html({ zentrale: demoZentrale({}, { profil: "einsatzleiter" }), onAuswahl: () => {} });
     expect((s.match(/nicht freigegeben/g) || []).length).toBe(2);
