@@ -30,6 +30,7 @@ import { V2_ECHTE_DATEN } from "../../../anschluss/schalter.js";
 import { appStandMelden, _appStandLeeren } from "../../../anschluss/appStand.js";
 import { echteVerdikte } from "../../../anschluss/echt.js";
 import { echtStand } from "../../../anschluss/__tests__/_echtWelt.js";
+import { alsProfil, rechteLeeren } from "../../../anschluss/__tests__/_rechte.js";   // pose l : la porte filtrée lit les droits
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -195,9 +196,31 @@ describe("④ données : copie ou réel (anschluss, même voie que la Lage)", ()
     const heute = "2026-12-16";
     const ids = echteVerdikte(s, { heute }).filter((v) => v.zustand !== "bereit").map((v) => v.id);
     expect(ids.length).toBeGreaterThan(0);
-    const html = r(h(V2MeinZwilling, { profile: ["einsatzleiter"], daten: { heute }, jetzt: 0 }));
-    expect(html).toContain('data-echt="ja"');
-    for (const id of ids) expect(html).toContain(`data-verdikt-id="${id}"`);
+    alsProfil("einsatzleiter");
+    try {
+      const html = r(h(V2MeinZwilling, { profile: ["einsatzleiter"], daten: { heute }, jetzt: 0 }));
+      expect(html).toContain('data-echt="ja"');
+      for (const id of ids) expect(html).toContain(`data-verdikt-id="${id}"`);
+    } finally { rechteLeeren(); }
+  });
+  it("pose l · une seule porte : sans droit Plan (mitarbeiter) ou sans table lue, aucun verdict réel, aucun id", () => {
+    karte({ ...AN, [V2_ECHTE_DATEN]: "an" });
+    const s = echtStand();
+    appStandMelden(s, { an: () => true });
+    const heute = "2026-12-16";
+    const ids = echteVerdikte(s, { heute }).map((v) => v.id);
+    for (const als of [() => alsProfil("mitarbeiter"), () => rechteLeeren()]) {
+      als();
+      try {
+        const html = r(h(V2MeinZwilling, { profile: ["einsatzleiter"], daten: { heute }, jetzt: 0 }));
+        for (const id of ids) expect(html).not.toContain(`data-verdikt-id="${id}"`);
+      } finally { rechteLeeren(); }
+    }
+  });
+  it("pose l · le fichier ne lit plus echt.js : il passe par useV2Verdikte (EchtAnsicht → sicht.js)", () => {
+    const src = lies("src/modules/v2/ansicht/mz/V2MeinZwilling.jsx");
+    expect(src).not.toMatch(/from\s+"[^"]*anschluss\/(echt|lage|index)\.js"/);
+    expect(src).toMatch(/import \{ useV2Verdikte \} from "\.\.\/\.\.\/anschluss\/EchtAnsicht\.jsx"/);
   });
 });
 
