@@ -8,6 +8,7 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { STUFE_NAME } from "../../lesen/pupitre.js";
+import { pultPorten } from "../../../zwillingRegler/vernetzung/pultPorten.js";
 import { PULT_FEHLER, BEREICH_VON, BEREICH_MAX, grundOk, darfRegeln, stufenWahl, einzelPlan, bereichPlan, maximumPlanFuer, planGroesse, planAnwenden, rueckPlan, rueckGrund } from "./regeln.js";
 
 export const REGELN_CSS = `.ps-pult .pp-regeln{margin:0 0 .875rem;background:var(--ps-kn,#13283A);border:1px solid #25435A;border-radius:.875rem;padding:.75rem}
@@ -33,8 +34,9 @@ function stilSetzen() {
   const s = document.createElement("style"); s.id = "ps-pult-regeln-stil"; s.textContent = REGELN_CSS; document.head.appendChild(s);
 }
 
+// les portes : dans le morceau du Steuerpult (lui-même chargé seulement clé planspiel:pupitre_1217 AN) ; créées au premier réglage
 let PORTEN = null;
-const portenLaden = () => (PORTEN = PORTEN || import("../../../zwillingRegler/vernetzung/pultPorten.js").then((m) => m.pultPorten()).catch((e) => { PORTEN = null; throw e; }));
+const portenLaden = async () => (PORTEN = PORTEN || pultPorten());
 
 const anzahl = (n, eins, viele) => `${n} ${tt(n === 1 ? eins : viele)}`;
 const planSatz = (p) => `${anzahl(p.ablaeufe.length, "Ablauf", "Abläufe")} · ${anzahl(p.bereiche.length, "Bereich", "Bereiche")}`;
