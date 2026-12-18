@@ -8,7 +8,7 @@ Aucun serveur, aucune écriture, aucune paie.
 **Ce que fait la clé AN** (audit : `docs/plan-1217/audit/AUDIT-17.md`) :
 - P1 (17.4, l. 1344) — la fiche d'une différence : proposition actuelle, variante V2, versions lues, décision motivée, motif classé parmi les six
   du concept ; une correction (données, règle, solution manquée, explication) doit être rejouée avec le cas qui l'a révélée.
-- P2 (17.3, l. 1330) — les différences V1 (« Diese Woche prüfen ») / V2 Schicht par Schicht ; « nicht beurteilbar » compté à part.
+- P2 (17.3, l. 1331) — les différences V1 (« Diese Woche prüfen ») / V2 Schicht par Schicht ; « nicht beurteilbar » compté à part.
 - P3 (17.3, l. 1336) — les quatre motifs de suspension de l'extension ; une mesure absente = « nicht gemessen » → « unklar », jamais « weiter ».
 - P4 (17.4, l. 1346) — la décision de passage pilote en lecture → préparation (cas critiques expliqués, recettes vertes, arrêt testé).
 
