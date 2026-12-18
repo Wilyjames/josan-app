@@ -19,9 +19,15 @@ saisie de B telle quelle.
   réponse renvoie l'écriture.
 Un nombre se compare en valeur : 9,4 et 9.4 sont la même valeur, ce n'est pas un conflit.
 
-**Portée** : Fahrzeug (formulaire « Fahrzeug speichern », et aussi ADAC et TÜV, qui passent déjà `vorher` ; ces deux-là
-reçoivent le message en toast) et Einstellungen Verbrauch Auto/Bus. Material et Unterkunft : selon le banc à sec de
-RACCORD.
+**Portée** :
+- Fahrzeug : formulaire « Fahrzeug speichern ». ADAC et TÜV passent déjà `vorher` ; pour eux, le message arrive en
+  toast.
+- Einstellungen Verbrauch Auto/Bus.
+- Unterkunft › Häuser « Ändern » (même clé) : `unterkunftRepository.aendern(id, patch, akteur, { basis, behalten })`.
+  `basis` est la photo d'ouverture, que l'écran ne passe que sous AN ; `behalten` liste les champs pour lesquels on
+  a répondu « Meine behalten ».
+- Material « même Artikel » : déjà non muet (« Der Artikel wurde inzwischen geändert — bitte neu öffnen »). Rien n'y
+  change.
 
 **Banc** : `src/modules/fuhrpark/__tests__/gleichzeitig-1218.test.jsx` (AUS = comme avant ; AN = question, choix,
 fusion, 9,4 / 9.4).

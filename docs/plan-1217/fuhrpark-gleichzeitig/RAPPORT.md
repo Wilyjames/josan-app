@@ -59,7 +59,13 @@ Résultat : AUS code 1 (deux rouges, comme RACCORD), AN code 0 (trois verts).
     avant la capture.
   - C'est un écart du juge, pas de l'app ; RACCORD est prévenu. Aucune modification ici (App.jsx : aucune ligne
     ajoutée).
-- **Unterkunft** : seul l'ajout est joué, et il est vert. « Même maison modifiée » n'est pas encore joué chez RACCORD.
+- **Unterkunft, même maison changée** : rouge chez RACCORD (`unterkunft-gleiches-haus`, 99de7f7958). L'écran
+  comparait la photo d'ouverture à son état LOCAL, sans relire, puis `aendern` écrivait sans contrôle. Corrigé sous
+  la même clé :
+  - `aendern(id, patch, akteur, { basis, behalten })` compare la photo d'ouverture à l'état relu ;
+  - l'écran pose la même question ;
+  - « Die andere behalten » reprend la valeur enregistrée ; « Meine behalten » ajoute le champ à `behalten`.
+  - Clé AUS : l'écran ne passe pas le 4e argument, et rien n'est comparé.
 
 ## Remarque sur le banc
 
