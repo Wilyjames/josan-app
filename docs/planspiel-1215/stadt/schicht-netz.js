@@ -53,7 +53,8 @@
     aufnahme: ["neueinstellung"], ablauf: ["nachweis_ablauf"], ln_abgelehnt: [], unfall: ["arbeitsunfall"] };
   const EV_KETTE = { abwesenheit: "abwesenheit", neuerAuftrag: "neuer_auftrag", baustellenende: "baustellenende", aufnahme: "aufnahme", erneuerung: "erneuerung_nachweis" };
   // Beispiel-Vorgänge (Züge) — Übungswelt, erfunden ; Zustände und Gründe = die des Codes (ablaufNetz.js LAUF_STAND, netzLeitstand.js MOTIVE)
-  const ZUEGE = [
+  // PUPITRE 1217 : sans les anciens Abläufe (app.ohneAlt, filtrés par l'adaptateur), seuls les Züge dont l'Ablauf est lu (lesen)
+  const ZUEGE_ALLE = [
     { abl: "wochenplan_bestaetigung", nr: 2, zustand: "ok", stand: "laeuft", text: "läuft" },
     { abl: "urlaub_antrag", nr: 2, zustand: "ok", stand: "laeuft", text: "läuft" },
     { abl: "neue_baustelle", nr: 3, zustand: "ok", stand: "laeuft", text: "läuft" },
@@ -63,6 +64,7 @@
     { abl: "einsatz_zur_rechnung", nr: 7, zustand: "eng", stand: "wartet", grund: "wartet_fakt", text: "blockiert: wartet auf ein Ereignis (Rechnung zugeordnet)", steht: true },
     { abl: "arbeitsunfall", nr: 3, zustand: "eng", stand: "wartet", grund: "wartet_mensch", text: "blockiert: wartet auf einen Menschen (Unfallanzeige an die BG)", steht: true },
   ];
+  let ZUEGE = ZUEGE_ALLE;
   const GRUENDE = [["verspaetet", "verspätet", "zb"], ["kein_traeger", "heute ohne Träger", "eng"], ["wartet_mensch", "wartet auf einen Menschen", "eng"], ["wartet_fakt", "wartet auf ein Ereignis", "eng"]];
   const EBENEN = [["schritt", "Schritt"], ["ablauf", "Ablauf"], ["funktion", "Funktion"], ["abteilung", "Abteilung"], ["unternehmen", "Unternehmen"]];
   const ESK = [
@@ -222,6 +224,7 @@
       N.abl.set(a.id, e);
       a.schritte.forEach((sx) => { const f = N.fn.get(sx.f); if (f) { f.schritte += 1; f.ablaeufe.add(a.id); } });
     });
+    ZUEGE = ZUEGE_ALLE.filter((zg) => N.abl.has(zg.abl));
     sig.forEach((x) => { N.sig.set(x.typ, x); const f = x.funktion_id && N.fn.get(x.funktion_id); if (f && x.stand !== "paie") { f.signale.push(x.typ); if (x.aufgabe && !f.aufgaben.includes(x.aufgabe)) f.aufgaben.push(x.aufgabe); } });
     N.fn.forEach((f) => f.aufgaben.forEach((t, i) => N.auf.push({ id: `auf.${f.id}.${i + 1}`, fn: f.id, t })));
     st.forEach((x, i) => { const e = { ...x, n: i + 1, id: `start.${i + 1}` }; N.start.push(e); const a = N.abl.get(x.ablauf); if (a) a.starter.push(e.id); });
