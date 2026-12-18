@@ -26,3 +26,9 @@ Clé : concept:v2_ecran_terrain_1217 (AUS = octet) · code : src/modules/v2/ansi
 - Build factice : 139 assets, 0 hôte.
 - Rouge PRÉ-EXISTANT (pas de ce lot) : v2/zeit zeit.test.js « AUS = l'app identique » (design.klassen-existieren cite déjà src/modules/v2/ansicht/stil.js à la base 76c59a76b5) → ROUGES (T1). Hôtes à admettre dans sa liste : MaHeute.jsx, Leitstand.jsx, planHost.jsx.
 - Incident : 20 lignes de src/lib/woche.js lues par erreur (exploration) ; rien utilisé ni modifié.
+
+## LOT 2 (branche reprise/v2-terrain-2-1218, depuis reprise/v2-raccord-juges-1218 @ fa7091f9f8 + v2-terrain-1218)
+- Jours d'absence ACCORDÉE retirés des Meldungen (« Antwort erwartet » et autres) : maEcht `ohneAbwesenheit`, juge `abwesendAm`
+  (v2/anschluss/juges, sans paie, jamais le motif). Anträge = `antraegeH` déjà lus par Heute (A2-ma-15), passés au relais sur la
+  MÊME ligne `held` de MaHeute.jsx (0 ligne ajoutée). Non lus (null) ou « nicht gelesen » → rien retiré. woche.js ni lu ni importé ici.
+- Conflit fichenIndex.json à la fusion : theirs + régénéré par script.
