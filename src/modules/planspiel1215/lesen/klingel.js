@@ -63,3 +63,13 @@ export function klingelDomaene(s, tabelle = TABELLE) {
   if (art === "app_state") return schluesselDomaene(s.key, tabelle);
   return SONSTIGES;
 }
+
+/** Le contrat des lecteurs : `quellen.klingeln` (les sonnettes d'une fenêtre de regroupement) → les domaines réveillés,
+ *  triés, sans doublon, la paie retirée, et le compte des sonnettes reçues (paie comprise, jamais montrée). Pur. */
+export function lesenKlingel(quellen, { profil = null, heute = null } = {}) {
+  void profil; void heute;   // le domaine ne dépend ni du profil ni du jour (les droits restent au serveur)
+  const liste = quellen && Array.isArray(quellen.klingeln) ? quellen.klingeln : [];
+  const domaenen = new Set();
+  for (const s of liste) { const d = klingelDomaene(s); if (d != null) domaenen.add(d); }
+  return { domaenen: [...domaenen].sort(), anzahl: liste.length };
+}

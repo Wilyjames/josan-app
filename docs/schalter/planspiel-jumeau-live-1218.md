@@ -19,4 +19,4 @@ N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel »
 
 **Ce que la clé ne fait PAS** : aucune écriture, aucun fait ni alerte produit (CV:958), jamais la paie, aucune clé interdite lue, aucune table ajoutée au Realtime.
 
-**Bancs** : `src/modules/planspiel1215/host/__tests__/puls-1218.test.js`, `puls-live-1218.test.js` (horloge simulée), `puls-1218-chromium.test.js` (captures `docs/v2-1217/live/captures`), `src/modules/planspiel1215/lesen/__tests__/klingel-1218.test.js`, gardes `planspiel-1215-garde/*` (dont `garde-serveur.test.js` et `garde-aus-octet-live.test.jsx`) et `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`.
+**Bancs** : `src/modules/planspiel1215/host/__tests__/puls-1218.test.js`, `puls-live-1218.test.js` (horloge simulée), `puls-1218-chromium.test.js` (captures `docs/v2-1217/live/captures`), `src/modules/planspiel1215/lesen/__tests__/klingel.test.js`, gardes `planspiel-1215-garde/*` (dont `garde-serveur.test.js` et `garde-aus-octet-live.test.jsx`) et `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`.

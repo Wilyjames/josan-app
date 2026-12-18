@@ -4,7 +4,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { QUELLEN_REGISTER } from "../../../../data/quellenRegister.js";
-import { klingelTabelle, schluesselDomaene, klingelDomaene, SONSTIGES } from "../klingel.js";
+import { klingelTabelle, schluesselDomaene, klingelDomaene, lesenKlingel, SONSTIGES } from "../klingel.js";
 
 describe("la table vient du registre", () => {
   const T = klingelTabelle();
@@ -51,5 +51,20 @@ describe("les quatre sonnettes", () => {
     expect(klingelDomaene({ art: "app_state", key: "state:lohnsaetze" })).toBe(null);
     expect(klingelDomaene({ art: "?" })).toBe(SONSTIGES);
     expect(klingelDomaene(null)).toBe(SONSTIGES);
+  });
+});
+
+describe("le contrat des lecteurs : lesenKlingel(quellen, { profil, heute })", () => {
+  it("une fenêtre de sonnettes → ses domaines, triés, sans doublon, paie retirée", () => {
+    const klingeln = [{ art: "app_state", key: "state:fuhrpark" }, { art: "zwilling" }, { art: "zustand" }, { art: "app_state", key: "state:lohnsaetze" }, { art: "app_state", key: "plan:week:2026-12-14" }];
+    expect(lesenKlingel({ klingeln }, { profil: "chefin", heute: "2026-12-18" })).toEqual({ domaenen: ["Fuhrpark", "Plan", "Zwilling"], anzahl: 5 });
+  });
+  it("rien lu → aucune domaine, 0 (jamais inventé)", () => {
+    expect(lesenKlingel(null)).toEqual({ domaenen: [], anzahl: 0 });
+    expect(lesenKlingel({ klingeln: "x" })).toEqual({ domaenen: [], anzahl: 0 });
+  });
+  it("le même résultat pour chaque profil et chaque jour", () => {
+    const q = { klingeln: [{ art: "rechte" }] };
+    expect(lesenKlingel(q, { profil: "lohn", heute: "2027-03-28" })).toEqual(lesenKlingel(q, { profil: "qm", heute: "2026-12-14" }));
   });
 });
