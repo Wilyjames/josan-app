@@ -40,6 +40,9 @@ E3 (fil « Seit deinem letzten Blick »), E4 + R3 (sources et heures), E5 (quart
 | F12 | C2-ZUGANG | Accessibilité de TOUS les écrans V2 : cibles ≥ 44 px, focus visible, contrastes, lecteurs d'écran (aria), clavier seul. Bancs chromium + corrections. | Aucune épingle ; zones du §3 : signaler seulement. |
 | F14 | C2-STAMMDATEN-QUALITAET | Qualité des Stammdaten vue par la V2 : fiches incomplètes (Qualifikationen, Führerschein-Klassen, Fahrzeug-Typen, Mindestbestand Material — 15 articles sur 16 sans valeur en prod) → liste « à saisir par le bureau » dans la V2, sans rien inventer, avec un lien vers la fiche. | Lecture seule ; aucun nom hors bureau ; clé AUS. |
 | F13 | C2-SOLVEUR-SCHNELL | Suite de F1 si F1 ne le fait pas : le solveur atteint toujours la borne de 200 000 nœuds (ton constat C2-PERF). Élagage et cache des scores d'équipe, résultat identique (banc d'égalité). | Clé AUS ; mesure avant/après. |
+| F15 | C2-MA-OPTIONEN (audit L4) | Sur la carte MA (§10.5) : « Verhinderung melden » et « Rückfrage stellen » comme options directes, chacune avec son geste réel existant (Antrag / Chat), sans nouvelle écriture serveur. Source : docs/plan-1217/audit/AUDIT-10-5-12.md (branche reprise/audit-terrain-1218). | Clé AUS ; aucune épingle (App.jsx interdit : passe par l'hôte voisin) ; pas de motif d'absence affiché. |
+| F16 | C2-CHAT-EREIGNIS (audit L5) | Canal chat → événement V2 (§12) : un message marqué « Problem » dans le chat d'une Baustelle devient un fait ereignis (même porte zwilling_ereignis_melden), jamais le texte du message. | Migration dans ta plage ; aucun texte de chat copié. |
+| F17 | C2-LANGSAM (audit L6) | Banc « connexion lente + une main » des écrans MA et V2 (Fast 3G, 390 px, pouce) : temps d'affichage, cibles ≥ 44 px dans la zone du pouce. Banc + corrections simples. | Aucune épingle. |
 
 (La COORDINATION 1 ajoutera des lots ici au fil de la soirée.)
 
