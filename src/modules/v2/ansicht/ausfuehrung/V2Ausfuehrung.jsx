@@ -20,6 +20,7 @@ import { AUFTRAG_PORTEN, jaSagen, neinSagen, rueckgaengigMachen } from "../../..
 import { dossierLesen, messungAn, messungenLesen, messungErfassen } from "../../dossier/speicher.js";
 import { v2AusfuehrungAn, audit19An } from "./schalter.js";
 import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dreiFragen } from "./stand.js";
+import { INZWISCHEN_GEAENDERT } from "../../../../lib/zweiTabs1218/schalter.js";   // RACCORD C1 §2
 
 /** G3 : les quatre champs d'une mesure (zeit/vertraege.js pruefeMessung + la source). */
 const MESS_FELDER = Object.freeze([["ergebnis", "Ergebnis"], ["population", "Wer oder was (Population)"], ["referenzzeit", "Zeitraum"], ["quelle", "Quelle"]]);
@@ -78,7 +79,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
   useEffect(() => { lesen(); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const tun = async (f, gut) => {
     setLaeuft(true);
-    try { const r = await f(); setMeldung(r && r.lief ? { fehler: false, text: gut } : { fehler: true, text: "Nicht ausgeführt — bitte erneut versuchen." }); setFrage(null); await lesen(); }
+    try { const r = await f(); setMeldung(r && r.lief ? { fehler: false, text: gut } : { fehler: true, text: r && r.grund === "vergeben" ? INZWISCHEN_GEAENDERT : "Nicht ausgeführt — bitte erneut versuchen." }); setFrage(null); await lesen(); }   // RACCORD C1 §2 : « vergeben » n'existe que clé fix:vernetzung_rueckgaengig_1218 AN
     finally { setLaeuft(false); }
   };
   const zurueck = async (d) => {
