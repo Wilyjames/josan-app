@@ -24,7 +24,10 @@ const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js
   "src/modules/anschlaege/hooks.js", "src/modules/projektierung/components/PlanungAusSipla.jsx", "src/modules/projektierung/components/ProjektierungBereich.jsx",
   "src/lib/verlauf.js", "src/modules/v2/" + "ausfuehrung/tore.js", "src/modules/v2/" + "autonomie/zulaessigkeit.js",
   // + 18.12 (LOT E, fenêtre DOSSIER) : l'écran d'exécution des dossiers agit par l'exécuteur UNIQUE de la Vernetzung (ausfuehren.js, gesten.js) — clé concept:v2_ausfuehrung_1218
-  "src/modules/v2/" + "ansicht/ausfuehrung/V2Ausfuehrung.jsx"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
+  "src/modules/v2/" + "ansicht/ausfuehrung/V2Ausfuehrung.jsx",
+  // + 18.12 (PLANSPIEL-2 E6, clé planspiel:quartier_autopilot_1218 AUS) : le quartier Autopilot / Vernetzung lit le plafond réel des
+  //   Schutz-Regler (stufe.js#netzDeckel, fichier pur) — lecteur pur du Planspiel, aucune écriture, aucun exécuteur
+  "src/modules/planspiel1215/lesen/zentrale.js"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
 
 describe("VERNETZUNG V1 · stufeFuer : un ordre, une réponse", () => {
   for (const f of FAELLE) it(`cas ${f.nr} — ${f.was}`, () => {

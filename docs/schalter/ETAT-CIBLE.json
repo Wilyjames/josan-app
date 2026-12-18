@@ -4092,6 +4092,36 @@
    "fiche": "docs/schalter/v2audit-g3-messung-1218.md",
    "migration": "20261218540100_v2_dossier_messung.sql",
    "bemerkung": "18.12 (fenêtre DOSSIER, AUDIT §19 G3) : garde lue par 20261218540100_v2_dossier_messung.sql (public.v2_dossier_messung_an, avec v2_dossier_an) : mesure du résultat d'une décision exécutée (population, période, résultat, source). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "concept:v2_ereignisse_r10_1218",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/concept-v2-ereignisse-r10-1218.md",
+   "migration": "20261218500000_v2_ereignisse_r10.sql",
+   "bemerkung": "18.12 (fenêtre V2-TERRAIN, R10) : garde lue par 20261218500000_v2_ereignisse_r10.sql (v2_ereignisse_r10_ticken, cron v2-ereignisse-r10) : AUS → le tick ne lit rien et n'écrit aucun fait (panne, material_defekt, schicht_offen, schicht_ende) dans zwilling_fakten. Entrée de l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "concept:v2_erinnerung_sofort_1218",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/concept-v2-erinnerung-sofort-1218.md",
+   "migration": "20261218520000_v2_erinnerung_sofort_l3.sql",
+   "bemerkung": "18.12 (fenêtre V2-TERRAIN, L3 option 3) : garde lue par 20261218520000_v2_erinnerung_sofort_l3.sql (déclencheur v2_erinnerung_sofort sur app_state, state:conf2) : AUS → rien n'est lu ; AN → les rappels de confirmation devenus sans objet sont retirés aussitôt, aucune cloche émise. Entrée de l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "concept:v2_befund_l2_1218",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/concept-v2-befund-l2-1218.md",
+   "migration": "20261218525000_v2_befund_l2.sql",
+   "bemerkung": "18.12 (fenêtre V2-TERRAIN, L2) : garde lue par 20261218525000_v2_befund_l2.sql (v2_befund_l2_ticken, cron v2-befund-l2) : AUS → le tick ne lit rien et n'ouvre ni ne ferme aucun fait « befund ». Entrée de l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
   }
  ]
 }
