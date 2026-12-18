@@ -438,9 +438,9 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `blk.schritt` | zwilling | objekte | {"element": "blk.schritt"} · ziel netz |  |
 | `blk.unternehmen` | zwilling | objekte | {"element": "blk.unternehmen"} · ziel netz |  |
 | `boulevard` | zwilling | objekte | {"element": "boulevard"} · ziel ort.umsetzung |  |
-| `bs.A` | baustelle | objekte | ziel Baustelle A | die Baustelle, die die Stadt an dieser Stelle zeigt |
-| `bs.B` | baustelle | objekte | ziel Baustelle B | die Baustelle, die die Stadt an dieser Stelle zeigt |
-| `bs.C` | baustelle | objekte | ziel Baustelle C | die Baustelle, die die Stadt an dieser Stelle zeigt |
+| `bs.A` | baustelle | objekte |  | Übersicht der Baustellen der KW (die Stadt zeigt hier ein Beispiel) |
+| `bs.B` | baustelle | objekte |  | Übersicht der Baustellen der KW (die Stadt zeigt hier ein Beispiel) |
+| `bs.C` | baustelle | objekte |  | Übersicht der Baustellen der KW (die Stadt zeigt hier ein Beispiel) |
 | `dossier.arbeitsunfall` | qm | ablaeufe | {"element": "dossier.arbeitsunfall"} |  |
 | `dossier.einsatz_zur_rechnung` | finanzen | ablaeufe | {"element": "dossier.einsatz_zur_rechnung"} |  |
 | `dossier.fahrzeug_schaden` | fuhrpark | ablaeufe | {"element": "dossier.fahrzeug_schaden"} |  |
