@@ -24,15 +24,27 @@ P1 VOIR · P2 RÉGLER par Ablauf / domaine / « Alles auf Maximum » (Lohn: manu
 - Vérifié : bancs pupitre 11+8 verts ; gardes planspiel-1215-garde 8 fichiers verts UTC et Berlin ; build factice 140 assets,
   0 hôte réel ; morceau spaet (chargé clé AUS) inchangé en taille ; générateur --check à jour ; echtzeit-karte et rassembler --check OK.
 
-## PRÉSENT (18.12, 14:25 UTC — fenêtre P relancée, session_016ocQJbcY8Busuxhj93vzqZ)
+## PRÉSENT (18.12, 13:35 UTC — fenêtre P relancée, session_016ocQJbcY8Busuxhj93vzqZ)
 - Fusion de origin/reprise/pose-1217-j (de7348af1b) : 461c85f5f8 (sans conflit).
-- PURGE v1 côté hôte FAITE : fe817761fd — PlanspielTor.jsx `altLaden(an)` (exporté) : clé pupitre AN → import() de
+- PURGE v1 côté hôte : fe817761fd — PlanspielTor.jsx `altLaden(an)` (exporté) : clé pupitre AN → import() de
   src/lib/altWeg1217.gen.json → app.ohneAlt = Set(.alt) AVANT planspielStarten ; clé AUS → rien chargé, rien posé.
-  PlanspielBuehne a une porte `altAn` (défaut pupitreAn). Banc pupitre-1217 ④ (2 tests) : 10/10 UTC et Berlin.
-- Contrôles : app-bauen.mjs (n'a PAS de --check : il écrit dans le chemin donné) → sortie identique octet à planspiel.gen.js ;
-  pupitre bauen --check à jour ; fichen-index / manifest / echtzeit / rassembler --check : rien à commiter.
-- Build factice (fe817761fd) : 140 assets (base sans sw-assets → ≤ 140 OK), 0 hôte réel.
-- EN COURS : banc planspiel-1215-sicherheit UTC (lancé 14:20 UTC, timeout 3600), puis Berlin, puis gardes + captures.
+  Banc pupitre-1217 ④ : 10/10 UTC et Berlin. Fiche P1 complétée (0089267189).
+- ROUGE TROUVÉ (scène navigateur, clé AN) : la couche « netz » de la ville tombait (console « Cannot read … 'a' ») : les
+  Züge d'exemple (ZUEGE, schicht-netz.js) visent des Abläufe v1 retirés. CORRIGÉ dans la SOURCE
+  docs/planspiel-1215/stadt/schicht-netz.js (ZUEGE = ZUEGE_ALLE filtré sur N.abl dans lesen ; AUS = identité) ;
+  planspiel.gen.js régénéré (`node scripts/planspiel-1215/app-bauen.mjs src/modules/planspiel1215/host/planspiel.gen.js`
+  — ce script n'a PAS de --check : l'argument est le fichier de sortie).
+- Banc planspiel-1215-sicherheit ÉTENDU : test « chefin · pupitre AN » (scène ?pult=1 ; parcours entier ; erreurs de console
+  comptées ; aucun abl.<ancien> dans PL.ids()). Le banc avait tourné 15 min en UTC sur l'ancien code : arrêté (pas de
+  résultat), à relancer en entier UTC puis Berlin.
+- P2 écrit (WIP 9f631f5adb) : clé planspiel:pupitre_regeln_1217 (AUS) ; host/pupitre/regeln.js (plan pur : par Ablauf 0…plafond
+  ≤ 4, Bereich 1…4 par le geste selbst, « Alles auf Maximum (außer Lohn) », jamais baisser un Bereich, Geld sans Bereich,
+  arrêt au 1er refus, Rückgängig) ; PultRegler.jsx (barre « Einstellen », aperçu + « Ja, anheben (n) », boutons de Stufe) ;
+  zwillingRegler/vernetzung/pultPorten.js (zwilling_ablauf_stufe_setzen + selbstPorten ; hors planspiel1215 à cause de la
+  garde H4 ③ figée à 6346443653) ; fiche docs/schalter/planspiel-pupitre-regeln-1217.md ; index/manifest régénérés.
+  Bancs : pupitre-regeln-1217 17/17 UTC+Berlin ; pupitre-1217 10/10 UTC+Berlin ; gardes planspiel-1215-garde 8/8 fichiers UTC (9f631f5adb).
+- Captures (scène navigateur, données inventées) faites dans le scratchpad : P1 et P2, 390/1280, clair/sombre ; parcours
+  P2 vérifié : « Alles auf Maximum » → 78 réglages → Rückgängig remet les Bereiche (plan 2, verw 3, res 2).
 
 ## FUTUR
 1. P1 fin : purge v1 (hôte + banc), build factice, sicherheit 8/8 UTC+Berlin, captures, « P LOT 1 PRÊT <sha> ».
