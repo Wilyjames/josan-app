@@ -1027,6 +1027,281 @@
      12580,
      12580,
      "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     12581,
+     12591,
+     "MonatView rendu : mode Monat / Gesamt ; commentaire de la barre des mois nommée"
+    ],
+    [
+     12592,
+     12592,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     12593,
+     12605,
+     "commentaire : flèche ouverte ⟺ nommée (cas mk hors months)"
+    ],
+    [
+     12606,
+     12606,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     12607,
+     12616,
+     "barre des mois (‹ › nommées par le mois cible, « Kein früherer / späterer Monat mit Daten »), Gesamt, KPI Einsätze avec les non constatés"
+    ],
+    [
+     12617,
+     12618,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     12619,
+     12627,
+     "KPI Aktive Mitarbeiter, Erfolgreich, Kritisch, Auto-Einsätze, Doppel ; section Mitarbeiter — Stunden"
+    ],
+    [
+     12628,
+     12628,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     12629,
+     12631,
+     "lignes par personne : nombre, heures planifiées, heures Ist si istH (sinon —)"
+    ],
+    [
+     12632,
+     12632,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     12633,
+     12652,
+     "Funktionen (barres), Top Baustellen (8), Status ; commentaire S79 de l'état du mois"
+    ],
+    [
+     12653,
+     12653,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     12654,
+     12667,
+     "commentaire : écran monat pour les quatorze profils, boutons seulement sous rechteDienst.darf(abschluss), nurZustand (pas de clôture ici)"
+    ],
+    [
+     12668,
+     12668,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     12669,
+     12673,
+     "MonatsAbschluss : état, photo déjà prise, réouverture avec motif ; rien sur Gesamt"
+    ],
+    [
+     12674,
+     12674,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     12675,
+     12677,
+     "schreibRechte des Stammdaten ; fin de MonatView"
+    ],
+    [
+     12678,
+     12756,
+     "QuartalView : semaines planifiées (geplanteSchicht), archive automatique après 8 semaines (rouvrable, archivAbrufen), noms dédoublonnés par namensSchluessel, cellules nombre + heures, semaines futures proposées (zukunftAnker, zukunftsWochen : les trous d'abord, +12 sans fin, clic = créer et ouvrir), recherche de personne, totaux ; heat"
+    ],
+    [
+     12757,
+     12798,
+     "commentaire WhatsApp : geplanteSchicht au lieu de wirk.zaehlt ; relance et saisie de confirmation renvoyées aux Bestätigungen"
+    ],
+    [
+     12799,
+     12842,
+     "WhatsAppExport : droit sonder.wa_bestaetigen, reprise de confirmation avec motif obligatoire (bestaetigungRepository.zuruecknehmen, noms de cellule, best.refresh), Einsätze prévus (personenKanon sous maeClientAn), destinataires planEmpfaenger, téléphone par maByName, copier, texte de tous"
+    ],
+    [
+     12843,
+     12900,
+     "envoi à tous par le fabricant unique planAnAlleSenden (lignes 12864-12867 vides conservées) ; message de la personne dans sa langue, envoyé (waPersonGesendet), compte des Einsätze qui ont lieu ; commentaire du retrait d'un seul jour (antwort offen, trois gardes) ; useBestaetigung"
+    ],
+    [
+     12901,
+     12932,
+     "retrait d'un seul jour (tagRuecknahme) : droit bestaetigung, mois clos refusé (abschlussRepository.istGeschlossen), motif obligatoire, bestaetigungRepository.antwort status offen (quelle dispo-tag), notification « bitte erneut bestätigen » à la personne, best.refresh"
+    ],
+    [
+     12933,
+     12978,
+     "commentaires (ordre des const, même juge que le board) ; état par personne depuis best.statusMap (offen / ok / abgelehnt), verts, envoyés, à relancer"
+    ],
+    [
+     12979,
+     13064,
+     "plan en image : planModell dans la langue de la fiche, planBildBlob (mois localisé, URL révoquées), envoi en un clic (téléphone : partage système avec légende ; PC : presse-papiers ou téléchargement puis chat du bon numéro, consigne Strg+V affichée), texte formaté même geste, gesendet()"
+    ],
+    [
+     13065,
+     13144,
+     "rendu WhatsApp : ZwillingWaErinnerung, Plan an alle senden (darfConf), « Unbestätigte erinnern » mène au board, copier tous / TXT, progrès envoyés / confirmés ; liste des personnes avec l'état des réponses ; détail : reprise (darfBest), Rückmeldung erfassen mène au board, Kopieren, WhatsApp, Als Bild senden, retrait jour par jour, aperçu texte / image ; vide dit en clair"
+    ],
+    [
+     13145,
+     13162,
+     "ANTRAG_META (Urlaub, Abwesenheit, Krank, Gespräch, Vorschuss, Tausch, Sonstige, Nachmeldung, Reklamation…) ; Antraege"
+    ],
+    [
+     13163,
+     13163,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     13164,
+     13169,
+     "droit de décider par type (Zeitmeldung, tausch/vorschuss, abwesenheit, Krank par l'Einsatzleitung : sonder.antrag_krank)"
+    ],
+    [
+     13170,
+     13170,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     13171,
+     13220,
+     "droit Sonstige ; AU vues et aperçu ; wirkungKontext pour abwesenheitWirkung (modules/abwesenheit/wirkung.js) ; commentaires : libération chaînée au succès de la réservation, matrice porte × suite, idempotence, mois clos avec motif ; lignes 13216-13220 vides conservées"
+    ],
+    [
+     13221,
+     13253,
+     "lignes vides conservées ; commentaire n°111 : quand le compte d'Urlaub et le Nachweis divergent, la Verwaltung est prévenue (règle dans abwesenheit/logic.js puis wirkung.js), l'id de l'avis porte le destinataire"
+    ],
+    [
+     13254,
+     13254,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     13255,
+     13280,
+     "commentaires (§ 9 BUrlG : l'AU décide via krankMitAU ; lignes vides conservées) ; saisie téléphonique : état du formulaire"
+    ],
+    [
+     13281,
+     13338,
+     "telErfassen : personne et date exigées, forme de la période (abwesenheitDatumFehler), Urlaub dans le passé confirmé, chevauchement refusé et nommé, effet immédiat si le rôle décide (verrou du mois abwesenheitMonatsWache), entrée quelle buero, porte abwesenheitTor.erfassen (relit avant d'écrire, rejeu doppelt sans suite), logEreignis antrag_telefonisch, abwesenheitWirkung (herkunft telefon), toast immédiat / en attente"
+    ],
+    [
+     13339,
+     13368,
+     "sees (Zeitmeldung ou siehtAltAntrag) ; antragAblehnen : motif obligatoire par frage (champ vide), puis setStatus abgelehnt"
+    ],
+    [
+     13369,
+     13407,
+     "setStatus : accord face à une absence en vigueur → Rückfrage avec la période nommée (ueberschneidungVerdikt, décision 15) ; commentaire de la garde dans la porte"
+    ],
+    [
+     13408,
+     13408,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     13409,
+     13432,
+     "abwesenheitTor.entscheiden (Rückfrage, fehlt, unverändert) ; commentaire A7 : le storno part d'abord, la phrase dit ce qui a été rendu"
+    ],
+    [
+     13433,
+     13433,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     13434,
+     13484,
+     "suite unique abwesenheitWirkung (storno, décompte, libération, message), toast selon statut, logEreignis antrag_<statut> avec motif et fichiers, message de refus au demandeur dans sa langue (maVonAntrag par maId d'abord, clé avec l'heure de décision) ; commentaires de l'historique"
+    ],
+    [
+     13485,
+     13501,
+     "openAU : AU libérée ou absente dite, aperçu, marquée vue ; groupes Offen / In Prüfung / Rückfrage / Genehmigt / Abgelehnt / Storniert ; rendu Antraege"
+    ],
+    [
+     13502,
+     13502,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     13503,
+     13504,
+     "saisie téléphonique visible seulement avec le droit d'écrire abwesenheit"
+    ],
+    [
+     13505,
+     13505,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     13506,
+     13530,
+     "formulaire : Mitarbeiter (id sous ft3), Art Krank / Urlaub, von / bis (bis ≥ von), Notiz, Abbrechen / Erfassen"
+    ],
+    [
+     13531,
+     13540,
+     "groupes d'Anträge visibles par sees : icône du type, nom, détail (type traduit, texte de la personne tel quel), décision de date pour Gespräch accordé"
+    ],
+    [
+     13541,
+     13541,
+     "paie : B — non lue (ligne de méta de l'Antrag avec le montant d'un Vorschuss, avance sur salaire : laissé à B)"
+    ],
+    [
+     13542,
+     13560,
+     "impact avant décision (Urlaub/Krank ouverts, en Prüfung ou en Rückfrage) : abwesenheitsImpakt sur les Einsätze (mémorisé), touchés et propositions ; le motif médical ne quitte pas l'écran"
+    ],
+    [
+     13561,
+     13581,
+     "libellé de la pièce jointe selon le type (AU ou Dokument), deux appels tt littéraux pour le garde i18n"
+    ],
+    [
+     13582,
+     13642,
+     "boutons : AU à ouvrir d'abord (locked), → in Prüfung, Genehmigen (urlaubVorschau), Ablehnen ; sans droit « Entscheidung » en attente ; décidés : pilule, genehmigen avec confirmation et détail (genehmigungDetails), ablehnen, stornieren avec motif obligatoire (stornoDetails), Entscheidung zurücknehmen ; DateiVorschau ; note : Krank et Urlaub entrent dans la planification"
+    ],
+    [
+     13643,
+     13651,
+     "MsgsView importé de modules/mitteilungen et réexporté avec Avatar, SchwarzesBrett"
+    ],
+    [
+     13652,
+     13846,
+     "lignes vides conservées (bloc MsgsView déplacé, stabilité des numéros)"
+    ],
+    [
+     13847,
+     13937,
+     "paie : B — non lue (section LOHNABRECHNUNGEN : dépôt et téléchargement des bulletins, laissée à B en entier)"
+    ],
+    [
+     13938,
+     14238,
+     "paie : B — non lue (section STUNDENLÖHNE : taux horaires des Stammdaten, laissée à B en entier)"
+    ],
+    [
+     14239,
+     14248,
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B)"
     ]
    ]
   },
