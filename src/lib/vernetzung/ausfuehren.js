@@ -10,7 +10,7 @@
 // ============================================================
 import { stufeFuer } from "./stufe.js";
 import { ausfuehrerAn, vernetzungQuellen, ereignisAn } from "./leser.js";
-import { gesteVon, gesteDeckel } from "./gesten.js";
+import { gesteVon, gesteDeckel } from "./gesten.js"; import { alsZwilling } from "./pontHoerer.js";   // LOT 56
 import { ablaufEndeMelden } from "./ereignis.js";   // V7 : import statique (règle de la pose : aucun import dynamique)
 
 async function rpc(name, args) {
@@ -65,7 +65,7 @@ export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORT
   const g = gesteVon(auftrag.geste);
   if (!g || !g.ausfuehren) { await porten.erledigt({ p_id: auftrag.id, p_ok: false, p_ergebnis: { fehler: "ohne_ausfuehrer" } }); return { lief: false, grund: "ohne_ausfuehrer" }; }
   let ergebnis;
-  try { ergebnis = await g.ausfuehren(auftrag.entwurf || {}, ctx); }
+  try { ergebnis = await alsZwilling(() => g.ausfuehren(auftrag.entwurf || {}, ctx)); }   // LOT 56 : ce que fait le Zwilling ne repasse pas par le pont
   catch { await porten.erledigt({ p_id: auftrag.id, p_ok: false, p_ergebnis: { fehler: "ausfuehren" } }); return { lief: false, grund: "fehler" }; }
   const r = await porten.erledigt({ p_id: auftrag.id, p_ok: true, p_ergebnis: flach(ergebnis) });
   if (r && !r.fehler) endeMelden(auftrag, porten);   // V7 : clé vernetzung:ereignis_1217 AUS → rien
@@ -96,7 +96,7 @@ export async function rueckgaengigMachen(auftrag, ctx = {}, porten = AUFTRAG_POR
   if (!auftrag || auftrag.status !== "ausgefuehrt") return { lief: false, grund: "nicht_ausgefuehrt" };
   const g = gesteVon(auftrag.geste);
   if (!g || !g.rueckgaengig) return { lief: false, grund: "ohne_rueckweg" };
-  try { await g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {}); } catch { return { lief: false, grund: "fehler" }; }
+  try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); } catch { return { lief: false, grund: "fehler" }; }
   const r = await porten.rueckgaengig({ p_id: auftrag.id, p_grund: null });
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server" };
 }
