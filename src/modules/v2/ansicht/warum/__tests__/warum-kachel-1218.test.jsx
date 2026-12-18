@@ -6,11 +6,9 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { createElement as h } from "react";
-import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { V2_WARUM } from "../schalter.js";
-import { kachelGehZu, kachelWeg, kachelPfad, kachelRueckZeitraum, _kachelPunkt, _kachelLeeren } from "../kachelWeg.js";
+import { kachelGehZu, kachelWeg, kachelPfad, kachelRueckZeitraum, montagVersetzt, versatzLesen, _kachelPunkt, _kachelLeeren } from "../kachelWeg.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -123,29 +121,35 @@ describe("③ AN : aller vers le module puis retour à la liste", () => {
   });
 });
 
-describe("④ le Leitstand : deux lignes existantes complétées ; AUS et AN au repos = le même rendu", () => {
-  it("LeitstandPremium.jsx : la période au retour et la porte enveloppée, sur des lignes d'hier", () => {
-    const s = lies("src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx");
-    expect(s).toContain("useState(() => kachelRueckZeitraum() || zeitraumHotfix(zeitraumStart, heute));");
-    expect(s).toContain("onGehZu = kachelGehZu(onGehZu, { montag: r && r.fenster ? r.fenster.montag : null, zeitraum });");
-    expect(s.split("\n").length).toBe(237);   // 236 lignes à la base (pose l 80b7e6fb5a) + la fin de fichier : aucune ajoutée
+describe("④ la période lue AU CLIC au curseur de semaine du Leitstand (q6/Zeitregler : .zqz[data-versatz])", () => {
+  it("montagVersetzt : le lundi de la semaine, décalé de n semaines", () => {
+    expect(montagVersetzt("2026-12-16", 0)).toBe("2026-12-14");
+    expect(montagVersetzt("2026-12-16", -1)).toBe("2026-12-07");
+    expect(montagVersetzt("2026-12-20", 2)).toBe("2026-12-28");
+    expect(montagVersetzt("kein Tag", 0)).toBe(null);
   });
-  it("le rendu du Leitstand premium est le même clé AUS et clé AN (rien en attente) : seule la porte change", async () => {
-    const HEUTE = "2026-12-16";
-    const karte = { "zwilling:leitstand_voll_1213": "an", "zwilling:leitstand_premium_1213": "an", "hotfix:texte_1214": "an" };
-    const rendu = async (k) => {
-      vi.resetModules();
-      const S = await import("../../../../../lib/schalterKarte.js");
-      S.schalterLeserSetzen(() => k);
-      const W = await import("../../../../zwillingRegler/__tests__/hotfix-regler-1213.welt.js");
-      const { LeitstandPremiumAnsicht } = await import("../../../../zwillingRegler/leitstandPremium/LeitstandPremium.jsx");
-      const html = r(h(LeitstandPremiumAnsicht, { daten: W.leitstand(HEUTE), faelle: [], heute: HEUTE, darf: true, onGehZu: () => {} }));
-      S.schalterLeserSetzen(null);
-      return html;
-    };
-    const aus = await rendu(karte);
-    const mit = await rendu({ ...karte, [V2_WARUM]: "an" });
-    expect(aus.length).toBeGreaterThan(1000);
-    expect(mit).toBe(aus);
+  it("{ heute } de l'hôte + curseur à « Vorwoche » : le module s'ouvre une semaine avant, la période gardée est « vorwoche »", () => {
+    an();
+    const f = fenster("/zwilling");
+    const curseur = { getAttribute: (k) => (k === "data-versatz" ? "-1" : null) };
+    f.document.querySelector = (sel) => (sel === ".zqz[data-versatz]" ? curseur : null);
+    kachelGehZu(vi.fn(), { heute: "2026-12-16" }, f)({ view: "durchfuehrung" });
+    expect(f.location.pathname).toBe("/durchfuehrung/kw50-2026");
+    expect(_kachelPunkt().zeitraum).toBe("vorwoche");
+    expect(versatzLesen(f)).toBe(-1);
+  });
+  it("sans curseur (Leitstand sans q6) : la semaine de heute, « woche »", () => {
+    an();
+    const f = fenster("/zwilling");
+    f.document.querySelector = () => null;
+    kachelGehZu(vi.fn(), { heute: "2026-12-16" }, f)({ view: "ln" });
+    expect(f.location.pathname).toBe("/ln/kw51-2026");
+    expect(_kachelPunkt().zeitraum).toBe("woche");
+  });
+});
+
+describe("⑤ fichiers épinglés : Leitstand.jsx et LeitstandPremium.jsx ne montent pas encore la porte (arbitrage COORD)", () => {
+  it("aucun des deux ne lit kachelWeg", () => {
+    for (const p of ["src/modules/zwillingRegler/leitstand/Leitstand.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx"]) expect(lies(p), p).not.toMatch(/kachelWeg|kachelGehZu/);
   });
 });

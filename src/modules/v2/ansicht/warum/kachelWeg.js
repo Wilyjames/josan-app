@@ -36,7 +36,8 @@ function anwenden(p, f) {
     if (typeof f.scrollTo === "function") f.scrollTo({ top: p.scrollY || 0 });
     const doc = f.document;
     if (p.titel && doc) {
-      const el = [...doc.querySelectorAll('[data-geste="kachel-oeffnen"]')].find((x) => x.getAttribute("title") === p.titel);
+      const geste = String(p.geste || "kachel-oeffnen").replace(/"/g, "");
+      const el = [...doc.querySelectorAll(`[data-geste="${geste}"]`)].find((x) => x.getAttribute("title") === p.titel);
       if (el && typeof el.focus === "function") el.focus({ preventScroll: true });
     }
   } catch { /* rien */ }
@@ -50,11 +51,12 @@ function anwenden(p, f) {
 export function kachelWeg(o, lage = {}, fenster = fensterStd()) {
   const f = fenster;
   if (!o || !o.view || !f || !f.history || typeof f.history.pushState !== "function") return false;
+  lage = lageLesen(lage, f);
   const pfad = kachelPfad({ view: o.view, montag: lage.montag || null, objekt: o.objekt || null }, f.location ? f.location.search : "");
   if (!pfad) return false;
   const von = hier(f);
   const ae = f.document ? f.document.activeElement : null;
-  punkt = { zurueckAm: null, von, zeitraum: lage.zeitraum == null ? null : lage.zeitraum, titel: ae && ae.getAttribute ? ae.getAttribute("title") || "" : "", scrollY: Number.isFinite(f.scrollY) ? f.scrollY : 0 };
+  punkt = { zurueckAm: null, von, zeitraum: lage.zeitraum == null ? null : lage.zeitraum, titel: ae && ae.getAttribute ? ae.getAttribute("title") || "" : "", geste: ae && ae.getAttribute ? ae.getAttribute("data-geste") || "" : "", scrollY: Number.isFinite(f.scrollY) ? f.scrollY : 0 };
   const merk = punkt;
   const zurueck = () => {
     if (hier(f) !== von) return;
@@ -67,6 +69,28 @@ export function kachelWeg(o, lage = {}, fenster = fensterStd()) {
   try { f.history.pushState(f.history.state, "", pfad); } catch { f.removeEventListener("popstate", zurueck); punkt = null; return false; }
   try { f.dispatchEvent(new f.PopStateEvent("popstate", { state: null })); } catch { /* la coque relira au prochain rendu */ }
   return true;
+}
+
+const WOCHE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+/** Le lundi de `heute` décalé de `n` semaines (« AAAA-MM-JJ »), arithmétique en UTC (seule la date compte). */
+export function montagVersetzt(heute, n = 0) {
+  const m = WOCHE_RE.exec(String(heute || "").slice(0, 10));
+  if (!m) return null;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7) + 7 * (Number(n) || 0));
+  return d.toISOString().slice(0, 10);
+}
+/** Le décalage choisi au curseur de semaine du Leitstand (`.zqz[data-versatz]`, q6/Zeitregler.jsx), lu AU CLIC ; 0 sans curseur. */
+export function versatzLesen(f) {
+  try { const el = f && f.document ? f.document.querySelector(".zqz[data-versatz]") : null; const n = el ? Number(el.getAttribute("data-versatz")) : 0; return Number.isInteger(n) ? n : 0; } catch { return 0; }
+}
+const zeitraumVon = (n) => (n === 0 ? "woche" : n === -1 ? "vorwoche" : n === 1 ? "naechste" : `w:${n}`);
+/** { heute } (l'hôte) → { montag, zeitraum } : la semaine et la période que l'écran montre au moment du clic. */
+function lageLesen(lage, f) {
+  const l = typeof lage === "function" ? lage() || {} : lage || {};
+  if (l.montag || l.zeitraum != null || !l.heute) return l;
+  const n = versatzLesen(f);
+  return { montag: montagVersetzt(l.heute, n), zeitraum: zeitraumVon(n) };
 }
 
 /** La porte des tuiles du Leitstand. AUS : la porte de l'hôte elle-même (même fonction). */

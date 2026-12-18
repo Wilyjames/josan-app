@@ -29,7 +29,7 @@ import { faktenPrognose } from "../q6/prognose.js"; import { leitstandSchnellAn 
 import { FaktenPrognoseKarte } from "../q6/FaktenPrognose.jsx";
 import { BilanzSchluss } from "../q1Konzept/BilanzSchluss.jsx";   // Q1 #33
 import { Zeitregler } from "../q6/Zeitregler.jsx";
-import { zeitraumSatz } from "../q6/zeitraum.js"; import { kachelGehZu, kachelRueckZeitraum } from "../../v2/ansicht/warum/kachelWeg.js";   // V2-MZ Lot C·A (E1-155)
+import { zeitraumSatz } from "../q6/zeitraum.js";
 import { ErsatzOptionenKarte } from "../q6/ErsatzOptionen.jsx";
 import { FaktenVorausblickKarte } from "../q6/FaktenVorausblick.jsx";
 
@@ -103,9 +103,9 @@ function GliedDetail({ g, s, basis, verl, darf, P, neu, hist = [], faelle = null
 /** La vue pure (bancs, scène) — mêmes props que LeitstandAnsicht. */
 export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new Date(), darf = false, porten = null, neu = () => {}, onGehZu = null, zeitraumStart = "woche", offenStart = null }) {
   const P = useMemo(() => porten || leitstandPorten(), [porten]);
-  const [zeitraum, setZeitraum] = useState(() => kachelRueckZeitraum() || zeitraumHotfix(zeitraumStart, heute));   // V2-MZ Lot C·A (concept:v2_warum_1218 ; AUS : null) : au retour d'un module, la période choisie
+  const [zeitraum, setZeitraum] = useState(() => zeitraumHotfix(zeitraumStart, heute));
   const [offen, setOffen] = useState(offenStart);
-  const r = useMemo(() => leitstandRechnen(daten, faelle, heute, zeitraum), [daten, faelle, heute, zeitraum]); const schnell = leitstandSchnellAn(); const rWoche = zeitraum === "woche" ? r : null; const fpMemo = useMemo(() => (schnell && daten && q6An() ? faktenPrognose(daten, faelle, heute, rWoche) : null), [schnell, daten, faelle, heute, rWoche]); onGehZu = kachelGehZu(onGehZu, { montag: r && r.fenster ? r.fenster.montag : null, zeitraum });   // V2-MZ Lot C·A : AUS = la même porte
+  const r = useMemo(() => leitstandRechnen(daten, faelle, heute, zeitraum), [daten, faelle, heute, zeitraum]); const schnell = leitstandSchnellAn(); const rWoche = zeitraum === "woche" ? r : null; const fpMemo = useMemo(() => (schnell && daten && q6An() ? faktenPrognose(daten, faelle, heute, rWoche) : null), [schnell, daten, faelle, heute, rWoche]);
   if (!daten) return <Huelle><Skelett zeilen={5} /></Huelle>;
   if (!r) return <Huelle><Leer ton="fehler" ikon="fehler" role="alert" titel={tt("Der Wochenplan ist nicht gelesen")} text={tt("Keine Zahl wird geschätzt, solange der Plan fehlt.")} aktion={<button type="button" className="zpl-knopf" onClick={neu}>{tt("Erneut lesen")}</button>} /></Huelle>;
 
