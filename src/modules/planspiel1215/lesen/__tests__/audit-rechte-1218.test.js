@@ -54,14 +54,15 @@ describe("C3 · droits des lecteurs PLANSPIEL-2", () => {
       expect(s, p).toContain("Anna Muster");
     }
   });
-  it("fil : nom de l'auteur pour la Leitung seule ; paie jamais", () => {
+  it("fil (lecteur E3 de V2) : ⑥ nom de l'auteur pour les 15 profils du bureau ; ⑦ Mitarbeiter sans nom d'autrui ; paie jamais", () => {
     const v = [{ id: "a", ts: "2026-12-18T07:00:00Z", domaene: "planung", aktion: "x", akteur: "Anna Muster", rolle: "chefin" },
       { id: "b", ts: "2026-12-18T07:00:00Z", domaene: "lohn", aktion: "lohn_freigabe", akteur: "Anna Muster" }];
     for (const p of BUERO) {
       const s = JSON.stringify(lesenFil({ verlauf: v }, { profil: p }));
-      expect(s.includes("Anna Muster"), p).toBe(LEITUNG.includes(p));
+      expect(s, p).toContain("Anna Muster");
       expect(s, p).not.toMatch(/lohn_freigabe/);
     }
+    expect(JSON.stringify(lesenFil({ verlauf: v }, { profil: "mitarbeiter", selbst: "Bert Beispiel" }))).not.toContain("Anna Muster");
   });
   it("aucun motif d'absence ni élément de paie dans les sorties (Leitung, toutes les données de démo)", () => {
     const s = JSON.stringify([demoQuartiere(), demoZentrale()]);
