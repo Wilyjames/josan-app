@@ -27,7 +27,7 @@
 // ============================================================
 import { frage } from "../../lib/frage.js"; import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js";
 import { tt } from "../../i18n.js"; import { schalterAn as karteSchalterAn } from "../../lib/schalterKarte.js"; import { planNichtGespeichert } from "./planSendenGespeichert.js"; export const NICHT_GESENDET_PLAN_AM = "plan:nicht_gesendet_plan_am"; const planAmAn = () => { try { return karteSchalterAn(NICHT_GESENDET_PLAN_AM) === true; } catch { return false; } };   // HF5 (16.11) : AUS = la marque d'hier
-import { uid, namensSchluessel, gleicherName } from "../../lib/format.js";
+import { uid, namensSchluessel, gleicherName } from "../../lib/format.js"; import { pontEnde } from "../../lib/vernetzung/pontHoerer.js";
 import { maByName } from "../../lib/lohn.js";
 import { planNachricht, planEmpfaenger } from "../../lib/planNachricht.js";
 import { weekEinsaetze, geplanteSchicht, bestaetigungsTorLesen } from "../../lib/woche.js";
@@ -793,7 +793,7 @@ export async function waGesendet({ week, eins, name, stammdaten, waState, setWaS
   });
   if (!ok) return false;
   if (!Object.keys(e).length) return true; Object.assign(e, waMaIdEintraege(week, eins, [{ name, maId: (ficheFuer(stammdaten, name, eins) || {}).id }], Object.keys(e), t));   // M9 B6bis (29.11) : + la clé par maId des cases parties (hier : les clés par nom seules)
-  return setWaState((p) => ({ ...(p || {}), ...e }));
+  return Promise.resolve(setWaState((p) => ({ ...(p || {}), ...e }))).then((r) => { if (r !== false) pontEnde("D1.einsatzsteuerung.planPerWhatsapp", `${(week && week.tag) || ""}:${name || ""}`, { tag: (week && week.tag) || null }); return r; });   // LOT 58 : le pont (clé vernetzung:pont_1218, AUS : rien)
 }
 /** Ce que la ligne de la personne doit dire en plus : « ohneAkte » (nicht zustellbar),
  *  « inApp » (le wa.me ne peut pas solder une clé partagée — limite m1), ou null. */

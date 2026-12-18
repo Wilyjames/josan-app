@@ -351,7 +351,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/notation/repository.js:533",
-     "quoi": "aucune cloche : la proposition n'est vue que sur l'écran Notation",
+     "quoi": "keine Glocke: der Vorschlag ist nur im Bildschirm Notation zu sehen",
      "devrait": true
     }
    ],
@@ -514,7 +514,7 @@
     }
    ],
    "ecran": "Formular src/modules/notation/components/StellungnahmeBereich.jsx:68",
-   "bouton": "« ＋ Erfassen » puis « Speichern »",
+   "bouton": "« ＋ Erfassen » dann « Speichern »",
    "declencheur": "clic",
    "suivants": [
     "notation.stellungnahmeAntworten",
@@ -530,7 +530,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/notation/repository.js:122",
-     "quoi": "« Stellungnahme erbeten » à chaque Mitarbeiter nommé (ziel antr / modal gespraech, ou carte sous notation:bitte_zur_karte)",
+     "quoi": "« Stellungnahme erbeten » an jeden genannten Mitarbeiter (ziel antr / Modal gespraech, oder Karte unter notation:bitte_zur_karte)",
      "devrait": false
     },
     {
@@ -703,7 +703,7 @@
     }
    ],
    "ecran": "SchuldZeile src/modules/notation/components/StellungnahmeBereich.jsx:322",
-   "bouton": "« 💬 Antwort erfassen » puis « ✓ Antwort speichern »",
+   "bouton": "« 💬 Antwort erfassen » dann « ✓ Antwort speichern »",
    "declencheur": "clic",
    "suivants": [
     "notation.schuldEntscheiden"
@@ -724,7 +724,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/notation/repository.js:809",
-     "quoi": "la Disposition se notifie elle-même « beantwortet »",
+     "quoi": "die Disposition benachrichtigt sich selbst « beantwortet »",
      "devrait": false
     }
    ],
@@ -817,7 +817,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/notation/repository.js:990",
-     "quoi": "« Stellungnahme abgeschlossen » au Mitarbeiter (wichtig si verschuldet), jamais le chiffre",
+     "quoi": "« Stellungnahme abgeschlossen » an den Mitarbeiter (wichtig, wenn verschuldet), nie die Zahl",
      "devrait": false
     },
     {
@@ -917,7 +917,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/notation/repository.js:886",
-     "quoi": "aucune cloche au Mitarbeiter : l'affaire close sans décision ne lui dit rien (la bitte est seulement retirée)",
+     "quoi": "keine Glocke an den Mitarbeiter: der ohne Entscheidung abgeschlossene Fall sagt ihm nichts (die Bitte wird nur zurückgenommen)",
      "devrait": true
     }
    ],
@@ -1073,7 +1073,7 @@
     }
    ],
    "ecran": "RegelnPanel src/modules/notation/components/StellungnahmeBereich.jsx:174",
-   "bouton": "« ⚙ Bewertungsregeln » puis « Speichern »",
+   "bouton": "« ⚙ Bewertungsregeln » dann « Speichern »",
    "declencheur": "clic",
    "suivants": [
     "notation.regelnZuruecksetzen"
@@ -1094,7 +1094,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/notation/repository.js:236",
-     "quoi": "aucune : le barème de toute la maison change sans prévenir la Geschäftsführung",
+     "quoi": "keine: die Bewertungsskala des ganzen Hauses ändert sich, ohne die Geschäftsführung zu benachrichtigen",
      "devrait": true
     }
    ],
@@ -1262,7 +1262,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/notation/repository.js:307",
-     "quoi": "bewertung_hinzugefuegt (total avant/après)",
+     "quoi": "bewertung_hinzugefuegt (Summe vorher/nachher)",
      "devrait": false
     }
    ],
@@ -1345,7 +1345,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/notation/repository.js:1057",
-     "quoi": "bewertung_geloescht (grund, total avant/après)",
+     "quoi": "bewertung_geloescht (grund, Summe vorher/nachher)",
      "devrait": false
     }
    ],

@@ -96,6 +96,12 @@ Zurücksetzen. Seul écart : les niveaux V2 du pupitre (Ablauf / Kette / Stopp) 
 - **C3 · doc** : `modell.js` cite 10.6 (et non plus 10.5).
 - Clé AUS : les trois écrans D-2 sont identiques à l’octet à la clé absente pour « aus », « AN », « true », « » et « ein » (banc ①) ; dans Chromium, l'échec Büro reste sans bouton et l'entrée garde 8 questions.
 
+## Lot P-B livré (clé `concept:v2_krise_finition_1218`, AUS)
+- Une seule vérité sur les montants : exemple marqué « Beispielpreis (Testdaten) » pour les profils Geld ; hors Geld, aucun € dans
+  Krise, 16:40, chronologie, Belastungsprobe, Drei Pläne, Ziel suchen, Strategie (règle `fix:v2_geld_sicht_1218`).
+- « A oder B » (9.2) ; dieselbe Lösung + « vorher +225 € » (9.4) ; repli et prix dès 16:25 (9.5) ; titres en mots (9.6).
+- Bancs `zwilling-finition-1218.test.jsx`, `zwilling-finition-1218-chromium.test.js`.
+
 ## Gros écarts → lots proposés
 | Lot | Contenu | Concept | Taille |
 |---|---|---|---|

@@ -7250,10 +7250,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
     min-width:0;min-height:var(--tap);font-size:var(--fs-md)}
   .tbl.tbl-karten.stamm-mitarbeiter .datum-feld input[type=date]{min-width:0}
   .tbl.tbl-karten.stamm-mitarbeiter .konto-st{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
-  .tbl.tbl-karten.stamm-mitarbeiter td[data-lbl]>.btn-ghost{min-height:var(--tap)} .tbl.tbl-karten.stamm-mitarbeiter tbody td[data-lbl]>.ma-name-feld>.inp{width:100%;max-width:100%;min-width:0;min-height:var(--tap);font-size:var(--fs-md)}
+  .tbl.tbl-karten.stamm-mitarbeiter td[data-lbl]>.btn-ghost{min-height:var(--tap)}
 }
 @media(min-width:621px){
-  .stamm-mitarbeiter td:nth-child(1)>.inp{min-width:28ch} .stamm-mitarbeiter td:nth-child(1)>.ma-name-feld>.inp{min-width:28ch}
+  .stamm-mitarbeiter td:nth-child(1)>.inp{min-width:28ch}
   .stamm-mitarbeiter td:nth-child(2)>.inp{min-width:22ch}
   .stamm-mitarbeiter td:nth-child(3)>.inp{min-width:17ch}
   .stamm-mitarbeiter td:nth-child(4)>.datum-feld{min-width:calc(16ch + 36px)}

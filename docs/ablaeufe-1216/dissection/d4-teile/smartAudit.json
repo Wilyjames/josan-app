@@ -1148,7 +1148,7 @@
     {
      "type": "glocke",
      "ou": "src/lib/audit/nichtkonformitaeten.js:616",
-     "quoi": "aucune cloche à l'Einsatzleitung quand un écart est jugé « wesentlich » : la mesure attendue n'est pas annoncée",
+     "quoi": "keine Glocke an die Einsatzleitung, wenn eine Abweichung als « wesentlich » eingestuft wird: die erwartete Maßnahme wird nicht angekündigt",
      "devrait": true
     }
    ],
@@ -1548,7 +1548,7 @@
     {
      "type": "glocke",
      "ou": "src/lib/audit/nichtkonformitaeten.js:1031",
-     "quoi": "aucune cloche au QM qui a vérifié : la clôture ne lui est pas annoncée",
+     "quoi": "keine Glocke an QM, der geprüft hat: der Abschluss wird ihm nicht gemeldet",
      "devrait": true
     }
    ],
@@ -1591,7 +1591,7 @@
     {
      "type": "glocke",
      "ou": "src/lib/audit/nichtkonformitaeten.js:1059",
-     "quoi": "aucune cloche au QM ni à l'Einsatzleitung : le dossier rouvert attend une nouvelle vérification sans que personne en soit averti",
+     "quoi": "keine Glocke an QM oder Einsatzleitung: die wieder geöffnete Akte wartet auf eine neue Prüfung, ohne dass jemand benachrichtigt wird",
      "devrait": true
     }
    ],
@@ -1633,7 +1633,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/audit/nachfassenRepository.js:159",
-     "quoi": "qm_nachfass qm-nachfass:<art>:<refId>[#n]:<rolle> aux décideurs (kraftstoff / antraege)",
+     "quoi": "qm_nachfass qm-nachfass:<art>:<refId>[#n]:<rolle> an die Entscheidenden (kraftstoff / antraege)",
      "devrait": false
     },
     {
@@ -2328,7 +2328,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/smart/dossierRepository.js:141",
-     "quoi": "aucune cloche quand un report expire ou qu'une solution est constatée",
+     "quoi": "keine Glocke, wenn ein Aufschub abläuft oder eine Lösung festgestellt wird",
      "devrait": true
     }
    ],
@@ -2417,7 +2417,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/smart/dossierRepository.js:195",
-     "quoi": "dossier_entschieden au besitzer (décision sans clôture)",
+     "quoi": "dossier_entschieden an den besitzer (Entscheidung ohne Abschluss)",
      "devrait": false
     },
     {
@@ -2503,7 +2503,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/smart/dossierRepository.js:245",
-     "quoi": "dossier_weitergegeben « Dossier wieder geöffnet » à celui qui avait clos",
+     "quoi": "dossier_weitergegeben « Dossier wieder geöffnet » an die Person, die abgeschlossen hatte",
      "devrait": false
     }
    ],

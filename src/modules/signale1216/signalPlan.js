@@ -323,6 +323,13 @@ export const SIGNALE = Object.freeze([
   T("assistent_relais", "Weitergegebene Frage", "d4_smart_relais_antwort#1", ["traeger"], "sofort", "Wenn Josan dir eine Frage weitergibt, die nur du beantworten kannst",
     { moment: { art: "ereignis" }, schalter: TROUS_SCHALTER, traegerGrund: "Das Profil, an das Josan die Frage weitergibt (im Katalog: Teamleiter).",
       grund: "Die Glocke gab es schon (assistent_relais), ohne Platz im Plan: jetzt dem Schritt „Weitergegebene Frage beantworten“ zugeordnet; kein Eintrag beim Server." }),
+  // R4 (18.12, fenêtre DOSSIER, LOT E) : un dossier de décision stocké (R6) dont l'ordre de la Vernetzung attend un Ja, court
+  // dans son délai d'Einspruch ou a échoué — le lien mène à SON dossier (« ?v2dossier=ent-… », V2Ausfuehrung.jsx / stand.js
+  // dossierAdresse). Sous la clé concept:v2_ausfuehrung_1218 seulement ; aucune source d'avant reprise ; aucune ligne au serveur.
+  T("entscheidung_auftrag", "Entscheidung wartet auf dich", "d1_ma_heute_autopilot_einspruch#1", ["traeger"], "sofort", "Wenn ein entschiedener Auftrag auf dein Ja wartet, seine Einspruchsfrist läuft oder er scheitert",
+    { moment: { art: "ereignis" }, frist: { std: 24 }, schalter: "concept:v2_ausfuehrung_1218", link: "?v2dossier=<ent-…>",
+      traegerGrund: "Das Profil, das den automatischen Schritt stoppen kann (im Katalog: Einsatzleitung).",
+      grund: "Neu (R4): ein Signal je Entscheidungsdossier, mit dem Link auf sein Dossier; Frist 24 Std. = Einspruchsfrist des Gestes." }),
 
   // ---- hors Planspiel : technique et communication (aucun pas du catalogue) ---------------------------------------------------
   T("push_fehlt", "Push ist nicht eingerichtet", null, ["jedes"], "still", "Montags, solange Push fehlt",

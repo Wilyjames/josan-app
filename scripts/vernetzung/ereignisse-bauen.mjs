@@ -5,6 +5,7 @@
 //     suites (FOLGEN_ROH : Ablauf suivant, son premier pas, paie), en tableaux pour rester léger. Les textes des signaux de fin restent au serveur (table vernetzung_folgen), pas dans le client ;
 //   - supabase/migrations/20261217120600_vernetzung_ereignis.sql et son inverse : table vernetzung_folgen (les mêmes
 //     données, avec le signal de fin), journal vernetzung_ereignis, vernetzung_ereignis_an(), vernetzung_ereignis_melden().
+//   - SPRACHE 1218 : supabase/migrations/20261218530000_vernetzung_folgen_deutsch.sql et son inverse (voir POSE_120600).
 //  Usage : node scripts/vernetzung/ereignisse-bauen.mjs [--check]
 // ============================================================
 import fs from "node:fs";
@@ -16,6 +17,23 @@ const lies = (f) => fs.readFileSync(path.join(RACINE, f), "utf8");
 const GEN = "src/lib/vernetzung/ereignisse.gen.js";
 const MIG = "supabase/migrations/20261217120600_vernetzung_ereignis.sql";
 const INV = "supabase/rollback/20261217120600_vernetzung_ereignis_inverse.sql";
+const MIG_DE = "supabase/migrations/20261218530000_vernetzung_folgen_deutsch.sql";
+const INV_DE = "supabase/rollback/20261218530000_vernetzung_folgen_deutsch_inverse.sql";
+// SPRACHE 1218 : 20261217120600 est POSÉE (appliquée) avec ces quatre signaux de fin en français ; le catalogue les dit
+// désormais en allemand. Une migration posée ne se réécrit pas : 120600 se régénère à l'octet avec le texte posé, et
+// 20261218530000 met les lignes concernées de vernetzung_folgen à jour (UPDATE seul ; inverse = le texte posé).
+// Paires [texte allemand du catalogue, texte posé dans 120600].
+export const POSE_120600 = Object.freeze([
+  ["Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
+   "Mitteilung in-app « dein Plan » (from: dispo) à chaque homme servi, dans la langue de sa fiche"],
+  ["fahrgemeinschaft_bestaetigt an Mitfahrer und Fahrer (meldeTeilnehmer)",
+   "fahrgemeinschaft_bestaetigt aux passagers et au conducteur (meldeTeilnehmer)"],
+  ["Mitteilung in der App (planErinnerung) an jeden erreichbaren MA",
+   "Mitteilung in-app (planErinnerung) à chaque MA joignable"],
+  ["Glocke « Rechnung einer Baustelle zugeordnet » an chefin und projektmanager, RE im Plan gesetzt",
+   "cloche « Rechnung einer Baustelle zugeordnet » à chefin et projektmanager, RE posé au plan"],
+]);
+const gepostet = (s) => POSE_120600.reduce((t, [de, fr]) => (t == null ? t : t.split(de).join(fr)), s);
 const sq = (v) => (v == null ? "null" : `'${String(v).replace(/'/g, "''")}'`);
 const kurz = (s, n = 300) => { const t = String(s || "").replace(/\s+/g, " ").trim(); return t.length > n ? `${t.slice(0, n - 1)}…` : t; };
 
@@ -56,7 +74,7 @@ export function bauen() {
 export const ENDE = Object.freeze(${JSON.stringify(ENDE)});
 export const FOLGEN_ROH = Object.freeze(${JSON.stringify(kompakt)});
 `;
-  const werte = zeilen.map((z) => `  (${sq(z.von)}, ${sq(z.nach)}, ${sq(z.schritt)}, ${z.paie ? "true" : "false"}, ${sq(z.signal)})`).join(",\n");
+  const werte = zeilen.map((z) => `  (${sq(z.von)}, ${sq(z.nach)}, ${sq(z.schritt)}, ${z.paie ? "true" : "false"}, ${sq(gepostet(z.signal))})`).join(",\n");
   const mig = `-- ============================================================
 --  VERNETZUNG V7 (17.12.2026, B5) — L'ÉVÉNEMENT DE FIN DEVIENT UN DÉPART. FICHIER GÉNÉRÉ par
 --  scripts/vernetzung/ereignisse-bauen.mjs (--check). ÉCRITE, PAS APPLIQUÉE : la coordination l'applique.
@@ -157,17 +175,35 @@ grant execute on function public.vernetzung_ereignis_melden(text, text, text, te
 drop function if exists public.vernetzung_ereignis_melden(text, text, text, text);
 drop function if exists public.vernetzung_ereignis_an();
 `;
-  return { gen, mig, inv };
+  const neu = zeilen.filter((z) => gepostet(z.signal) !== z.signal);
+  const upd = (z, von, nach) => `update public.vernetzung_folgen set signal = ${sq(nach)}\n  where von = ${sq(z.von)} and nach = ${sq(z.nach)} and signal = ${sq(von)};`;
+  const migDe = `-- ============================================================
+--  SPRACHE 1218 — signaux de fin de vernetzung_folgen en allemand. FICHIER GÉNÉRÉ par
+--  scripts/vernetzung/ereignisse-bauen.mjs (--check). ÉCRITE, PAS APPLIQUÉE : la coordination l'applique, APRÈS 20261217120600.
+--  20261217120600 est posée avec ${POSE_120600.length} textes français (${neu.length} lignes) ; le catalogue les dit en allemand.
+--  UPDATE de la seule colonne signal, ligne par ligne, et seulement si elle porte encore le texte posé.
+--  Aucune fonction, aucune table, aucun DELETE. Inverse : supabase/rollback/20261218530000_vernetzung_folgen_deutsch_inverse.sql.
+-- ============================================================
+${neu.map((z) => upd(z, gepostet(z.signal), z.signal)).join("\n")}
+`;
+  const invDe = `-- ============================================================
+--  INVERSE de 20261218530000_vernetzung_folgen_deutsch.sql (SPRACHE 1218). FICHIER GÉNÉRÉ par scripts/vernetzung/ereignisse-bauen.mjs.
+--  Remet le texte posé par 20261217120600.
+-- ============================================================
+${neu.map((z) => upd(z, z.signal, gepostet(z.signal))).join("\n")}
+`;
+  return { gen, mig, inv, migDe, invDe };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { gen, mig, inv } = bauen();
+  const { gen, mig, inv, migDe, invDe } = bauen();
+  const DATEIEN = [[GEN, gen], [MIG, mig], [INV, inv], [MIG_DE, migDe], [INV_DE, invDe]];
   if (process.argv.includes("--check")) {
-    const alt = [[GEN, gen], [MIG, mig], [INV, inv]].filter(([f, t]) => !fs.existsSync(path.join(RACINE, f)) || lies(f) !== t).map(([f]) => f);
+    const alt = DATEIEN.filter(([f, t]) => !fs.existsSync(path.join(RACINE, f)) || lies(f) !== t).map(([f]) => f);
     if (alt.length) { console.error(`pas à jour : ${alt.join(", ")}`); process.exit(1); }
     console.log("ereignisse : à jour");
   } else {
-    fs.writeFileSync(path.join(RACINE, GEN), gen); fs.writeFileSync(path.join(RACINE, MIG), mig); fs.writeFileSync(path.join(RACINE, INV), inv);
-    console.log(`ereignisse : ${GEN}, ${MIG}, ${INV}`);
+    for (const [f, t] of DATEIEN) fs.writeFileSync(path.join(RACINE, f), t);
+    console.log(`ereignisse : ${DATEIEN.map(([f]) => f).join(", ")}`);
   }
 }

@@ -13,7 +13,7 @@ import {
   hatGueltigGelesen, lesungenBilanz, ungeleseneAnzahl, anschlagEmpfaenger, anschlagZiel,
   offeneLeser, dispoGelesenAnzahl, istGueltig, lesungGueltig, maGelesenAnzahl,
 } from "./logic.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { pontEnde } from "../../lib/vernetzung/pontHoerer.js";   // LOT 60 (vernetzung:pont_1218)
 import { anschlagNotif } from "../notifications/ereignisse.js"; import { glockeImHintergrund } from "./glockeHintergrund.js"; import { gesehenerStand } from "./versionSigniert.js"; import { aushangAnforderungSchliessen } from "./anforderungSchliessen.js";   // NUIT 21.11 (n°87) : un geste n'attend pas sa cloche
 
 // ------------------------------------------------------------
@@ -269,7 +269,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         const offen = offeneLeser(a, lesungen, Q || {});
         const notifs = erinnerungNotifs(a, offen);
         if (!notifs.length) return { erinnert: 0 };
-        await notificationsRepository.sendeAlle(notifs);
+        await notificationsRepository.sendeAlle(notifs); pontEnde("D2.anschlaege.erinnern", String(id));   // LOT 60 : le pont (clé AUS : rien)
         return { erinnert: notifs.length };
       },
       dispoGelesen: (id) => {

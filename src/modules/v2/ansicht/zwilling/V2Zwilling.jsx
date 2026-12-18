@@ -26,6 +26,8 @@ import { Krise1640 } from "../krise/Krise1640.jsx";
 import { KriseBelastung } from "../krise/KriseBelastung.jsx";
 import { V2K_CSS } from "../krise/stil.js";
 import { plaeneRechnen, PREISQUELLE } from "../krise/uebung.js";
+import { kriseFinitionAn, geldErlaubt, bildFuerProfil, betragVerborgen, NICHT_FREIGEGEBEN, GELD_HINWEIS } from "./kriseFinition.js";
+import { Krise1640OhneGeld } from "./kriseFinition.jsx";
 import { V2ErgebnisTor } from "../ergebnis/ergebnisHost.jsx";
 import { v2ErgebnisAn, ERGEBNIS_ANKER } from "../ergebnis/schalter.js";
 import { zielBild, HEBEL_WAHL, OBERGRENZEN } from "./zielUebung.js";
@@ -130,10 +132,11 @@ function NeueBaustelle() {
 }
 
 // ---------------------------------------------------------------- Ziel suchen (suite) : le jumeau inversé sur l'exercice
-function ZielSuchen() {
+export function ZielSuchen() {
   const [hebel, setHebel] = useState(() => HEBEL_WAHL.map((h) => h.id));
   const [grenze, setGrenze] = useState(null);
-  const b = useMemo(() => zielBild({ hebel, obergrenze: grenze }), [hebel, grenze]);
+  const zu = betragVerborgen();
+  const b = useMemo(() => bildFuerProfil(zielBild({ hebel, obergrenze: zu ? null : grenze }), { geld: !zu }), [hebel, grenze, zu]);
   const umschalten = (id) => setHebel(hebel.includes(id) ? hebel.filter((x) => x !== id) : [...hebel, id]);
   return (
     <div className="v2e-karte" data-anker="v2.szenarien.ziel">
@@ -142,10 +145,11 @@ function ZielSuchen() {
       <div className="v2e-wahl" role="group" aria-label={tt("Hebel")}>
         {HEBEL_WAHL.map((h) => <button key={h.id} type="button" aria-pressed={hebel.includes(h.id)} data-hebel={h.id} onClick={() => umschalten(h.id)}>{tt(h.label)}</button>)}
       </div>
+      {zu ? <p className="v2e-leise" data-geld-hinweis="">{tt(GELD_HINWEIS)}</p> : <>
       <p className="v2e-leise">{tt("Bis zu welchem Betrag darfst du ohne neue Freigabe entscheiden?")}</p>
       <div className="v2e-wahl" role="group" aria-label={tt("Kostengrenze")}>
         {OBERGRENZEN.map((g) => <button key={String(g)} type="button" aria-pressed={grenze === g} data-grenze={g == null ? "keine" : g} onClick={() => setGrenze(g)}>{g == null ? tt("keine") : `${g} €`}</button>)}
-      </div>
+      </div></>}
       <p data-ziel-satz=""><b>{tt(b.satz)}</b></p>
       {b.varianten.map((v) => (
         <div key={v.key} className="v2z-feld" data-variante={v.key}>
@@ -203,7 +207,7 @@ export function StrategieEcht({ stand = undefined, heute = undefined }) {
           {funktionen.length ? <div className="v2e-wahl" role="group" aria-label={tt("Funktion")}>
             {funktionen.map((fn) => <button key={fn} type="button" aria-pressed={(o.funktion || funktionen[0]) === fn} data-funktion={fn} onClick={() => setze(i, "funktion", fn)}>{fn}</button>)}
           </div> : null}
-          <label className="v2e-leise">{tt("Kosten in €, wenn bekannt")} <input type="number" min="0" inputMode="numeric" data-kosten={o.art} value={o.kosten} onChange={(e) => setze(i, "kosten", e.target.value)} /></label>
+          {betragVerborgen() ? null : <label className="v2e-leise">{tt("Kosten in €, wenn bekannt")} <input type="number" min="0" inputMode="numeric" data-kosten={o.art} value={o.kosten} onChange={(e) => setze(i, "kosten", e.target.value)} /></label>}
         </div>
       ))}
       <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-haupt="" data-geste="v2-strategie-rechnen" onClick={rechnen}>{tt("Auf dem Plan rechnen")}</button></div>
@@ -214,7 +218,7 @@ export function StrategieEcht({ stand = undefined, heute = undefined }) {
         {r.ergebnis.optionen.map((x) => (
           <div key={x.id} className="v2z-zeile" data-option-ergebnis={x.art}>
             <span><b>{tt(x.label)}</b> · +{stundenText(x.gewonnenMinuten)} {tt("ab")} {tagText(x.verfuegbarAb)}</span>
-            <span>{x.kosten.betrag == null ? <span className="v2e-ng">{tt("nicht gemessen")}</span> : <b>{x.kosten.text}</b>}</span>
+            <span>{betragVerborgen() ? <span className="v2e-ng">{tt(NICHT_FREIGEGEBEN)}</span> : x.kosten.betrag == null ? <span className="v2e-ng">{tt("nicht gemessen")}</span> : <b>{x.kosten.text}</b>}</span>
           </div>
         ))}
         {r.ergebnis.optionen.flatMap((x) => x.annahmen).filter((a, i, l) => l.indexOf(a) === i).map((a) => <p key={a} className="v2e-leise">{tt(a)}</p>)}
@@ -229,19 +233,20 @@ export function StrategieEcht({ stand = undefined, heute = undefined }) {
 const DREI_CSS = "@container v2e (min-width:60rem){.v2z-vier[data-drei]{grid-template-columns:repeat(3,minmax(0,1fr))}}";
 export function PlaeneNebeneinander() {
   const b = useMemo(() => plaeneNebeneinander(plaeneRechnen()), []);
+  const zu = betragVerborgen();
   const eur = (n) => `${Number(n).toLocaleString("de-DE")} €`;
   return (
     <div className="v2e-karte" data-anker="v2.szenarien.plaene">
       <style>{DREI_CSS}</style>
       <h3>{tt("Drei Pläne nebeneinander")}</h3>
-      <p className="v2e-leise">{tt(PREISQUELLE)}</p>
+      <p className="v2e-leise" data-geld-hinweis={zu ? "" : undefined}>{tt(zu ? GELD_HINWEIS : PREISQUELLE)}</p>
       <div className="v2z-vier" data-drei="">
         {b.spalten.map((p) => (
           <div key={p.id} className="v2z-feld" data-plan-spalte={p.id}>
             <h3>{p.id} · {tt(p.name)}</h3>
             {p.anwendbar ? <>
-              <p className="v2z-wert">{eur(p.kosten)}</p>
-              <p className="v2e-leise">{p.gegenP0 == null ? tt("Referenz") : `${p.gegenP0 >= 0 ? "+" : "−"}${eur(Math.abs(p.gegenP0))} ${tt("gegenüber P0")}`}</p>
+              {zu ? <p className="v2z-wert v2e-ng">{tt(NICHT_FREIGEGEBEN)}</p> : <p className="v2z-wert">{eur(p.kosten)}</p>}
+              {zu ? null : <p className="v2e-leise">{p.gegenP0 == null ? tt("Referenz") : `${p.gegenP0 >= 0 ? "+" : "−"}${eur(Math.abs(p.gegenP0))} ${tt("gegenüber P0")}`}</p>}
               <div className="v2z-zeile"><span>{tt("Std. möglich, wenn bestätigt")}</span><b>{tt(p.stunden)}</b></div>
               <div className="v2z-zeile"><span>{tt("Teams")}</span><span>{p.teams.join(" · ")}</span></div>
               <div className="v2z-zeile"><span>{tt("Fahrzeuge")}</span><span>{p.fahrzeuge.join(" · ")}</span></div>
@@ -250,7 +255,7 @@ export function PlaeneNebeneinander() {
           </div>
         ))}
       </div>
-      <div className="v2e-stapel" data-lesung="">{b.lesung.map((l) => <p key={l}><b>{tt(l)}</b></p>)}</div>
+      <div className="v2e-stapel" data-lesung="">{(zu ? b.lesung.filter((l) => !/€/.test(l)) : b.lesung).map((l) => <p key={l}><b>{tt(l)}</b></p>)}</div>
       {b.doppelt.map((d) => <p key={d} className="v2e-leise" data-doppelt="">{tt(d)}</p>)}
     </div>
   );
@@ -271,7 +276,7 @@ function Antwort({ f, zuTab, hier }) {
   if (f.id === "neu") return <NeueBaustelle />;
   if (f.art === "krise-teil") {
     if (!kriseVollAn()) return <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>;
-    return f.id === "belastung" ? <><style>{V2K_CSS}</style><KriseBelastung /></> : <Krise1640 />;
+    return f.id === "belastung" ? <><style>{V2K_CSS}</style><KriseBelastung /></> : kriseFinitionAn() && !geldErlaubt() ? <Krise1640OhneGeld /> : <Krise1640 />;
   }
   if (f.id === "ziel" && f.art === "hier") return <ZielSuchen />;
   return <div className="v2e-karte" data-offen={f.id}><p className="v2e-leise">{tt(OFFEN_SATZ)}</p><p className="v2e-id">{f.kern}</p></div>;
