@@ -58,3 +58,18 @@ Tous mes lots livrés ; en attente d'ordre de COORD.
 - Règles : aucun motif d'absence (seulement « nicht verfügbar » en nombre et en lien), aucun texte `gruende` du moteur, aucune paie, aucun prix ni occupant de lit ; source non lue → « nicht gelesen » / zaehler null, jamais 0.
 - Bancs UTC et Berlin : quartiere 9/9, quartiere-ansicht 4/4 (Leitung, bureau einsatzleiter = noms, compte MA = « Du »).
 - Captures : docs/planspiel-1215/jumeau-1218/captures/quartiere/ (36 : 390/1280, hell/dunkel/nacht ; Leitung, fuhrpark, bureau, MA) — 0 défilement horizontal, 0 cible < 44px, focus visible.
+
+## LOT E6 — quartier « Autopilot / Vernetzung » (branche reprise/planspiel2-e6-1218, depuis e5 5d5a356e3e)
+- 18.12 21:20Z : état des lieux envoyé à COORD (10 lignes).
+- Lecteur pur lesen/zentrale.js : lesenZentrale(quellen, { profil, heute }) → { domaene "zentrale", titel, stand, quartiere: [Eingestellt, Getan] } (contrat des quartiers E5, `seite` = eingestellt | getan).
+  - Eingestellt (réglé) : par Bereich la Selbstständigkeit, l'état du Stopp (règle de host/pupitre/stopp.js#stoppZustand recopiée), Abläufe au plafond ou dessous, Wirkung an/aus ; Lohn « manuell », kein Stopp ; Schutz-Regler (plafonds réels par netzDeckel).
+  - Getan (fait) : ordres du Zwilling, 10 états → offen / ausgeführt / abgelehnt / Fehler / zurückgenommen ; « ausgeführt » seulement avec ausgefuehrt_am (sinon « nicht belegt ») ; jour de Berlin ; « n heute angelegt » (0 heute si lu et vide).
+  - Jamais entwurf, ergebnis ni grund ; un Ablauf d'absence → « Schritt einer Abwesenheit » (jamais le texte du pas) ; ordre de la paie → « Lohn: manuell ». Leitung seule.
+- Vue sans état lesen/innen/ansicht/ZentraleAnsicht.jsx : props zentrale, auswahl, onAuswahl(id|null), onZiel, onZurueck, pfad, thema, nacht, aktionen. Deux bandes séparées (trait plein = réglé, trait double = fait), 2 colonnes dès 60rem.
+- Clé : planspiel:quartier_autopilot_1218 (AUS), exportée QUARTIER_AUTOPILOT_SCHALTER.
+- CE QUE PLANSPIEL (hôte) DOIT PASSER : les MÊMES lectures que host/pupitre/pupitreDaten.js#pultLesen —
+  { pupitreGen: lesen/pupitre.gen.json, karte: readFromKarte(), ablaufStufen: zwilling_ablauf_stufen_lesen, autopilotStufen: autopilot_stufen_lesen (Leitung),
+    auftraege: zwilling_auftraege_lesen (tableau brut, null si non lu), netzVerlauf: steuerungRepository.verlauf(28), schutzRegler: schutzRegler() de src/lib/vernetzung/leser.js } ;
+  + { profil, heute }. Le banc host/__tests__/planspiel-1215.test.jsx (app.lesen) est à mettre à jour par PLANSPIEL s'il ajoute `zentrale`.
+- Libellés ajoutés à InnenAnsicht (ART_TEXT bereich ; WERT_TEXT selbststaendigkeit…ablaeufe) ; tons : gestoppt = gefahr, teilweise gestoppt / nicht belegt / Einspruch / fällig / Vorschlag = warn, läuft / ausgeführt / eingestellt = ok.
+- Bancs : zentrale 9/9, zentrale-ansicht 4/4 (UTC et Berlin). Captures : docs/planspiel-1215/jumeau-1218/captures/zentrale/ (22 : 390/1440, hell/dunkel/nacht ; Leitung et hors Leitung) — 0 défilement, 0 cible < 44px, focus visible.
