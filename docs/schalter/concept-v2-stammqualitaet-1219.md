@@ -6,7 +6,7 @@ moteur pur `src/modules/v2/stammqualitaet/stammQualitaet.js`.
 
 **Profil** : Büro (Disposition, Verwaltung, Geschäftsführung, Administrator) — Namen der Mitarbeiter nur mit `buero`; ohne: nur Zahlen. Mitarbeiter-Konten sehen die Liste nicht.
 
-**Empfehlung: an** — nach der Montage durch den Compte 1 (BESOIN COMPTE 1 : Montage in einem Büro-Bildschirm der V2, z. B. unter dem Lage-Kopf, mit `buero` und `onGehZu` des Hosts).
+**Empfehlung: an** — montiert unter dem Lage-Kopf (C2-MONTAGES-C2, lot F33 : `v2/ansicht/stammqualitaet/stammHost.jsx`, `stammDazu` in der bestehenden Rückgabezeile von `V2LageKopf.jsx`, mit `onGehZu` des Hosts ; `buero` = das Konto hat ein Büro-Profil).
 
 **Rückweg** : clé absente ou ≠ "an" → `V2StammQualitaet` rend `null` avant tout calcul, sans abonnement au relais : l'hôte est identique à l'octet (banc `stammqualitaet-1219.test.jsx`).
 
@@ -28,6 +28,6 @@ Quatre familles, lues dans l'état DÉJÀ chargé par l'app (`anschluss/appStand
 - Constat de départ (FILE-LOTS F14) : 15 articles sur 16 sans Mindestbestand en prod — la liste les nommera, sans proposer de valeur.
 
 ## Signal
-Aucun signal créé (liste de lecture). BESOIN COMPTE 1 si l'on veut un signal : type V2 « stammdaten_unvollstaendig » dans `signale1216/signalPlan.js`, destinataires Verwaltung + Disposition, délai 7 Tage.
+Type V2 « stammdaten_unvollstaendig » dans `signale1216/signalPlan.js` (patch C2-BESOINS 08, posé par C2-MONTAGES-C2), sous la MÊME clé : destinataires Verwaltung + Disposition (`verwaltung`, `einsatzleiter`), digest « Einmal am Tag », Frist 5 Werktage = 7 Tage. Clé AUS : aucune lecture ne le voit (banc `signalPlan-1216.test.js` ⑩).
 
 Rien n'est écrit ni envoyé. Paie : rien lu. Aucune ville, aucun motif d'absence, aucun montant.

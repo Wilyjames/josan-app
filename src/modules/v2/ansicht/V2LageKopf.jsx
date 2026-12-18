@@ -10,7 +10,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { leitstandRechnen } from "../../zwillingRegler/leitstandPremium/modell.js";
-import { v2LageAn, v2DossierAn } from "./schalter.js";
+import { v2SichtbarFuerIch, V2_ECRAN_LAGE, V2_ECRAN_DOSSIER } from "./schalter.js"; import { stammDazu } from "./stammqualitaet/stammHost.jsx";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) ; « Vom Büro zu erfassen » (concept:v2_stammqualitaet_1219 AUS : l'élément tel quel) */
 import { lageKopf } from "./lageKopf.js";
 import { referenzVerdikte, verdikteZaehlen } from "./tranche172.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktBlock } from "./Teile.jsx"; import { FallHinweis } from "./warum/Warum.jsx"; import { fallStart } from "./warum/adresse.js";   /* V2-MZ Lot C2 : lien ?v2fall= (concept:v2_warum_1218 ; AUS : rien) */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
@@ -21,7 +21,7 @@ function Inhalt({ daten, faelle, heute, onGehZu }) {
   const r = useMemo(() => { try { return leitstandRechnen(daten, faelle || [], heute, "woche"); } catch { return null; } }, [daten, faelle, heute]);
   const k = useMemo(() => lageKopf(r ? r.kette : null), [r]);
   const verdikte = useV2Verdikte(referenzVerdikte);
-  const dossierAn = v2DossierAn();
+  const dossierAn = v2SichtbarFuerIch(V2_ECRAN_DOSSIER);
   return (
     <section className="v2e" aria-label={tt("Lage · noch zu klären")} data-anker="v2.lage.kopf">
       <V2Stil />
@@ -54,6 +54,6 @@ function Inhalt({ daten, faelle, heute, onGehZu }) {
 
 /** Monté au-dessus de la Lage. Clé AUS : null, rien n'est calculé. */
 export function V2LageKopf(p) {
-  if (!v2LageAn()) return null;
-  return tafelDazu(v2TerrainLeitungDazu(lageVollAn() ? <V2LageVoll {...p} /> : <Inhalt {...p} />, { onGehZu: p.onGehZu || null, ort: "lage" }));   /* V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 AN → les verdicts du jour en cartes, au téléphone ; AUS : l'élément tel quel */
+  if (!v2SichtbarFuerIch(V2_ECRAN_LAGE)) return null;
+  return stammDazu(tafelDazu(v2TerrainLeitungDazu(lageVollAn() ? <V2LageVoll {...p} /> : <Inhalt {...p} />, { onGehZu: p.onGehZu || null, ort: "lage" })), { onGehZu: p.onGehZu || null });   /* V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 AN → les verdicts du jour en cartes, au téléphone ; AUS : l'élément tel quel */
 }

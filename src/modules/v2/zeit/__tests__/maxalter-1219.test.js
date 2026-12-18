@@ -80,7 +80,9 @@ describe("aucune activation : sans la table, l'app reste comme avant", () => {
     expect(z.zeilen.every((x) => x.zustand === "gelesen")).toBe(true);
     expect(z.gueltigkeit).toMatch(/nicht festgelegt/);
   });
-  it("aucun fichier de src/ (hors bancs) ne lit la table", () => {
+  // C2-BESOINS patch 12 (posé par le compte 1) : UN seul lecteur, anschluss/maxAlter.js, derrière concept:v2_maxalter_1219 AUS
+  // (banc anschluss/__tests__/maxalter-band-1219.test.js : clé AUS = {} = l'argument d'avant).
+  it("un seul fichier de src/ (hors bancs) lit la table : anschluss/maxAlter.js, sous sa clé", () => {
     const treffer = [];
     const gehe = (d) => {
       for (const e of fs.readdirSync(d, { withFileTypes: true })) {
@@ -90,7 +92,8 @@ describe("aucune activation : sans la table, l'app reste comme avant", () => {
       }
     };
     gehe(path.join(WURZEL, "src"));
-    expect(treffer).toEqual([]);
+    expect(treffer.map((p) => path.relative(WURZEL, p))).toEqual(["src/modules/v2/anschluss/maxAlter.js"]);
+    expect(fs.readFileSync(treffer[0], "utf8")).toMatch(/an\(\) \? MAX_ALTER : LEER/);
   });
 });
 
