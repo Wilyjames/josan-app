@@ -11,8 +11,13 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   faelle pur, SelbstFaelle.jsx, stil) ; clé concept:v2_selbst_faelle_1217 AUS + fiche + fichenIndex (script) ;
   montage : V2Selbst.jsx (fichier de V2) 1 ligne complétée + 1 import en bas.
 
+- 79cdac7be7 : bancs écrits et VERTS en UTC (selbst-faelle-1217 27/27, -pglite 5/5 [aussi Berlin 5/5], -chromium 4/4) ;
+  « von N » de la synthèse = dossiers des seuls domaines où la colonne est mesurée ; mise en page 390 resserrée ;
+  captures docs/v2-1217/ecrans/captures/selbst-faelle-{390,1280}-{hell,dunkel}.png et selbst-stopp-*.png.
+
 ## PRÉSENT
-- Tests unitaires + PGlite de la fonction, puis Chromium 390/1280 clair/sombre + captures.
+- Bancs voisins (11 fichiers : mes 3, krise-selbst, ecrans-172 (+chromium), vergleich, design.klassen, f2b-leitstand,
+  vertretung-pglite, automatik-alle-1216-pglite) EN COURS UTC puis Berlin ; puis build factice.
 
 ## FUTUR
 1. Bancs voisins (krise-selbst-1217, design.klassen, fichen, vertretung-pglite) UTC + Berlin.
