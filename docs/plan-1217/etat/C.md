@@ -1,6 +1,6 @@
 # État session C — plan 1217 (reprise sans lire la fenêtre)
 
-Dépôt josan-app. Coordination : session_01XpNVG6GcYKFZtTFzbKcbPz (« @parent »).
+Dépôt josan-app. Coordination : session_016ocQJatBBaZirdExaWcnyL (depuis le 18.12 14:00 ; l'ancienne session_01XpNVG6… est morte). Fenêtre C relancée le 18.12 14:03 : session_016ocQJXmhffccMSMvcKJwi6.
 Règles :
 - 1 lot = 1 branche `reprise/c<n>-<nom>-1217`. Commit avec `git -c user.name=REPRISE -c user.email=reprise@bus commit`, chemins explicites seulement. Puis push, vérification `ls-remote` = local, et message « C LOT n PRÊT <branche> <sha> » avec les résultats UTC et Berlin et le build.
 - Interdits :
@@ -40,22 +40,22 @@ Règles :
 | C24b | reprise/c24-garde-f-1217 | ca34c4dcce | merge pose-1217-i ; le lecteur _katalog lit la forme de 200600 (migration non modifiée), +13 tables dans SPAETER_KLASSIERT → wache1 vert | — | — | non (à poser) |
 Chaque lot a sa note dans docs/plan-1217/C<n>.md (C24 : C24.md).
 
-## PRÉSENT — C24 (branche reprise/c24-garde-f-1217, base pose-1217-i)
-- Suite complète lancée sur ca34c4dcce : `scratchpad/c24/run.sh` lance les 4 tranches `--shard=i/4` avec `--maxWorkers=2` et le reporter JSON, à la suite, d'abord en UTC puis en Berlin (en parallèle, les runs se disputent les fichiers temporaires).
-- Rouges trouvés et corrigés : t12-etat-cible (24a), wache1-jede-tabelle-sagt-ihre-klasse (24b). Les suites précédentes ont été arrêtées pour les merges h et i.
-- Fichiers non commités : voir l'en-tête automatique ci-dessous.
-- Non commités (non suivis) : aucun
+## PRÉSENT — C24 relancé depuis 0 (18.12, session_016ocQJXmhffccMSMvcKJwi6)
+- Merge de origin/reprise/pose-1217-j (de7348af1b) dans reprise/c24-garde-f-1217 → 9896431c89 (générés à jour, rassembler --check ok, git status vide).
+- Build factice sur 9896431c89 : rc 0, 139 assets (≤ 140, sw-assets non fusionné ici), 0 hôte.
+- Suite complète lancée sur 9896431c89 : scratchpad/c24/run.sh = `TZ=<tz> timeout 14400 npx vitest run --shard=i/4 --maxWorkers=2 --reporter=json --outputFile=<tz>-i.json`, i = 1..4, UTC puis Berlin, une tranche à la fois (détaché par setsid nohup).
+- Les résultats de chaque tranche terminée sont recopiés ci-dessous (auto, toutes les 10 min).
 
 ### Avancement des tranches C24 (automatique)
 ```
-aucune tranche terminée (tranche UTC 1/4 en cours)
+progress : 2026-12-18T13:12:59Z debut UTC 1/4
 ```
 
 ## FUTUR — dans l'ordre
-1. Laisser finir les 4 tranches UTC puis les 4 tranches Berlin (sur une session neuve : recréer run.sh comme décrit, sur la tête de reprise/c24-garde-f-1217).
-2. Lister les tests en échec du JSON. Rejouer chaque rouge SEUL : gewohnheit-ruhig et hotfix-wochenplan « manifeste » sont des courses connues.
-3. Corriger par paquets les rouges hors paie et hors App.jsx (la cause, pas le test, sauf autorisation de la coordination), commit et push par paquet.
-4. Envoyer « C LOT 24 PRÊT <sha> » avec les résultats UTC et Berlin, le build et le tableau des rouges restants (paie, App.jsx, non résolus).
-5. Ensuite : ordres suivants de la coordination. Blocages : aucun.
+1. Laisser finir UTC 1–4 puis Berlin 1–4 (si la session meurt : relancer run.sh ci-dessus sur la tête de la branche ; les tranches consignées ici ne sont PAS à refaire).
+2. Rejouer chaque rouge SEUL (TZ du rouge, --maxWorkers=1) ; courses connues : gewohnheit-ruhig, hotfix-wochenplan « manifeste ».
+3. Corriger les rouges hors paie / hors App.jsx (code ou test périmé, expliqué), commit + push par paquet.
+4. « C LOT 24 PRÊT reprise/c24-garde-f-1217 <sha> » à session_016ocQJatBBaZirdExaWcnyL : UTC, Berlin, build, tableau des rouges restants.
+5. C26 : vérification de couverture V2 → docs/plan-1217/C26-couverture-v2.md ; « C LOT 26 PRÊT <sha> ». Ne pas coder les trous sans accord.
 
-_Mis à jour : 2026-12-17T13:47:08Z UTC — 14:47 Berlin — branche 
+_Mis à jour : 2026-12-18T13:13:46Z UTC — 14:13 Berlin_

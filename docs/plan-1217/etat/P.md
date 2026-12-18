@@ -1,6 +1,6 @@
 # État P (fenêtre P, pupitre Planspiel 1217) — 17.12.2026, 14:55 UTC
 
-Branche : reprise/p1-pupitre-1217, depuis reprise/pose-1217-i (f0f94a710b). Sha branche reprise/p1-pupitre-1217 : 5dbcb29e1a (ls-remote = local).
+Branche : reprise/p1-pupitre-1217, depuis reprise/pose-1217-i (f0f94a710b). Sha : voir `git log -1` de la branche (commit WIP P1 qui suit ce fichier).
 
 ## Mission
 Le Planspiel (src/modules/planspiel1215/**) devient le PUPITRE du jumeau, clé neuve `planspiel:pupitre_1217` (AUS par défaut).
@@ -24,16 +24,15 @@ P1 VOIR · P2 RÉGLER par Ablauf / domaine / « Alles auf Maximum » (Lohn: manu
 - Vérifié : bancs pupitre 11+8 verts ; gardes planspiel-1215-garde 8 fichiers verts UTC et Berlin ; build factice 140 assets,
   0 hôte réel ; morceau spaet (chargé clé AUS) inchangé en taille ; générateur --check à jour ; echtzeit-karte et rassembler --check OK.
 
-## PRÉSENT (15:45 UTC)
-- Fusion de reprise/pose-1217-j (091d4d69da : K8 alt_weg, C24b) faite : 9ea47f3912 (conflit fichenIndex.json résolu par son script).
-- AUTO-MAX (B, LOT 51, en prod) écrit zwilling_ablauf_stufe et zwilling_autonomie : le pupitre lit déjà zwilling_ablauf_stufe
-  (zwilling_ablauf_stufen_lesen) → il montre les niveaux réels. Le catalogue Zwilling (zwilling_autonomie 4/5) : à ajouter en résumé.
-- PURGE v1 (WIP, commit suivant) : filtre écrit dans la SOURCE docs/planspiel-1215/adapter.js (ablaeufe, starter, rattachement,
-  registerListe, motor sur abl.*/kette.*), lu sur window.PL_APP.ohneAlt ; planspiel.gen.js RÉGÉNÉRÉ par
-  scripts/planspiel-1215/app-bauen.mjs (diff = ces seules lignes ; sans ohneAlt : comportement d'hier).
-- RESTE pour la purge : l'hôte (PlanspielTor.jsx, PlanspielBuehne) pose app.ohneAlt = new Set(altWeg1217.gen.json .alt)
-  SEULEMENT si pupitreAn() (la liste est déjà dans l'app via netzVorschlaege.js → aucun poids de plus) ; banc ; captures.
-- Banc planspiel-1215-sicherheit : en cours (lancé avant la fusion ; à relancer après la purge, UTC et Berlin).
+## PRÉSENT (18.12, 14:25 UTC — fenêtre P relancée, session_016ocQJbcY8Busuxhj93vzqZ)
+- Fusion de origin/reprise/pose-1217-j (de7348af1b) : 461c85f5f8 (sans conflit).
+- PURGE v1 côté hôte FAITE : fe817761fd — PlanspielTor.jsx `altLaden(an)` (exporté) : clé pupitre AN → import() de
+  src/lib/altWeg1217.gen.json → app.ohneAlt = Set(.alt) AVANT planspielStarten ; clé AUS → rien chargé, rien posé.
+  PlanspielBuehne a une porte `altAn` (défaut pupitreAn). Banc pupitre-1217 ④ (2 tests) : 10/10 UTC et Berlin.
+- Contrôles : app-bauen.mjs (n'a PAS de --check : il écrit dans le chemin donné) → sortie identique octet à planspiel.gen.js ;
+  pupitre bauen --check à jour ; fichen-index / manifest / echtzeit / rassembler --check : rien à commiter.
+- Build factice (fe817761fd) : 140 assets (base sans sw-assets → ≤ 140 OK), 0 hôte réel.
+- EN COURS : banc planspiel-1215-sicherheit UTC (lancé 14:20 UTC, timeout 3600), puis Berlin, puis gardes + captures.
 
 ## FUTUR
 1. P1 fin : purge v1 (hôte + banc), build factice, sicherheit 8/8 UTC+Berlin, captures, « P LOT 1 PRÊT <sha> ».

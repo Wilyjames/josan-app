@@ -1,9 +1,10 @@
 # État de la fenêtre B (SESSION B, colonne B) — mis à jour toutes les 10 min
 
-**Mise à jour** : 17.12.2026, 13:07 UTC.
+**Mise à jour** : 18.12.2026, 13:25 UTC (fenêtre B relancée le 18.12 à 14:00 Berlin, session_016ocQJZoDkm3LW5tC9Qteu2 ; coordination session_016ocQJatBBaZirdExaWcnyL).
 **Branches** :
 - `reprise/ablaeufe-katalog-1217` : B1 à LOT 50, puis le WIP du LOT 52 ;
-- `reprise/b51-auto-max-1217` : LOT 51 et 51b, partie de pose-1217-i ;
+- `reprise/b51-auto-max-1217` : LOT 51 et 51b, partie de pose-1217-i (202000 et 202100 POSÉES en prod, clé auto_max AN) ;
+- `reprise/b53-auto-max-nachzug-1217` : depuis b51 @ 17d1cc9495 + merge du LOT 52 (3293bf48d9), LOT 53 ;
 - `reprise/plan-1217` : seulement ce fichier.
 **Mise en prod** : je n'ai aucun accès. Ce que je sais vient de la coordination : verw était déjà AN en prod ; les lots 45 et 46 sont dans pose-1217-h ; pose-1217-i contient les lots jusqu'au 49. Le reste dépend de ses poses.
 
@@ -59,54 +60,32 @@
 | 50 | ef72c8b123 | ablaeufe-katalog | V9b komm | — | entwurf_objekt |
 | 51 | 104db61896 | b51-auto-max | AUTO-MAX : Abläufe hors paie au plafond du code, trigger qui rabat | 20261217202000 | vernetzung:auto_max_1217 |
 | 51b | 3d3cfdd538 (+17d1cc9495) | b51-auto-max | merge du LOT 50 (c61294aaa6), --deckel, catalogue du Zwilling à la grenze | 20261217202100 | auto_max |
+| 52 | 3293bf48d9 | ablaeufe-katalog | V9b ln et projekte, brouillon structuré (PRÊT, pas en prod : pose k) | — | entwurf_objekt |
 Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md`. Toutes les clés sont AUS par défaut. Toutes les migrations sont ÉCRITES ; c'est la coordination qui les applique.
 
 ## PRÉSENT
-- **LOT 52** (V9b ln et projekte) sur `reprise/ablaeufe-katalog-1217`, WIP **4340aac734** poussé. Aucun fichier non commité, à part ce fichier.
-  - Fait :
-    - les entrées ln et projekte dans `src/lib/vernetzung/wirkung/objektTuer.js` ; ln.js et projekte.js enregistrent par-dessus sous OBJEKT_SCHALTER ; lint OK ;
-    - ln : akzeptieren ↔ Akzeptanz zurücknehmen et l'inverse, Datei löschen ↔ wiederherstellen et l'inverse, Erlös zuordnen ↔ entfernen (4) ; entkoppeln, boxNeuZuordnen (3) ; sakraAnschreiben, unterschriftAnfordern, lnArtWaehlen et reSetzen restent à 2 (porte non trouvée hors de la vue) ;
-    - projekte : Dossier speichern ×4 (neu 4 ↔ loeschen, existant 3, au nom de la session) ; Nachweis (3) ; Schicht aus Plan, Positionen, Wochenplan, Serie, Lager melden (2, ZUSTAND).
-  - Étape exacte : étendre `src/lib/vernetzung/__tests__/wirkung-v9b-objekt.test.js` (mocks des quatre repositories ; ln et projekte dans `laden`).
+- **LOT 53** (delta AUTO-MAX) sur `reprise/b53-auto-max-nachzug-1217`, WIP **0b6bc26e91** poussé.
+  - Fait : merge du LOT 52 (e0d9f1d7a1) ; `--deckel` : 6 Abläufe montent (D2.ln.erloes 3→4, D2.ln.pruefung 2→4, D2.projektierung.planErneuern/planLesen/pruefung/tafelAufgaben 2→4) ;
+    202000 FIGÉE : le script l'écrit depuis le gel `src/lib/vernetzung/autoMax.202000.json` (= autoMax.gen.json @ 17d1cc9495, à l'octet) ; 202000 et 202100 inchangées à l'octet ;
+    `20261217202200_auto_max_nachzug.sql` + `supabase/rollback/…_inverse.sql` générés (clé AN seulement, sauvegarde `zwilling_auto_max_nachzug_vorher`, paie exclue) ;
+    banc `auto-max-pglite` étendu (⑤) : 6/6 UTC et 6/6 Berlin ; 202000/202100/202200 dans NACH de vertretung-pglite ; ETAT-CIBLE + fiche à jour.
+  - Étape exacte : bancs en cours (vertretung-pglite, autopilot-1214, T12, wache1, einheitlich, l349, feld-merge, src/lib/vernetzung), UTC puis Berlin ; puis build factice, stand-1217/B.md, commit, « B LOT 53 PRÊT ».
 
 ## FUTUR (dans l'ordre)
-1. Finir le LOT 52 :
-   - banc ;
-   - fiche `vernetzung-entwurf-objekt-1217.md` ;
-   - vernetzung en UTC et en Berlin ;
-   - build factice ;
-   - B.md ;
-   - commit, push, « B LOT 52 PRÊT ».
-2. LOT 51b est livré. Décisions de la coordination :
-   - poser `vernetzung:auto_max_1217`, PUIS 202000, PUIS 202100 ; retour : inverse de 202100, puis inverse de 202000 ;
-   - la décision du 17.12 remplace « Projekte garde son niveau » et « lignes de la Leitung gardées » ;
-   - un plafond 1 reste « Standard » ;
-   - après chaque pose qui ajoute des gestes (LOT 52 compris) : merger le lot dans la branche AUTO-MAX, puis `node scripts/vernetzung/auto-max-bauen.mjs --deckel`, puis régénérer et rejouer 202000.
-3. **C5**, sur `reprise/c8-c5-machbarkeit-1217`, sous la clé `hotfix:chiffres_c5_1217` (AUS) :
+1. Finir le LOT 53 (ci-dessus). Retour en prod : inverse 202200, puis 202100, puis 202000. 202000 ne se rejoue plus après 202200.
+2. **C5**, sur `reprise/c8-c5-machbarkeit-1217` depuis `origin/reprise/pose-1217-j`, sous la clé `hotfix:chiffres_c5_1217` (AUS) :
    - `src/lib/zwilling/machbarkeit.js` importe lib/lohn.js et lib/woche.js ;
    - corriger le défaut C5 de docs/plan-1217 (FIX-CHIFFRES) ;
-   - aucun calcul de paie modifié ; lohn* et woche.js intouchés.
-4. Recadrage V6.reprise (Chefin), appliqué partout :
-   - plafond = ce que le code permet ;
-   - plafond 1 seulement pour une raison technique (état dans App.jsx) ou légale (Art. 9, Art. 22, signature, fait constaté sur place) ;
-   - 4 avec Rückgängig, 3 sans ; messages : brouillon au 2, envoi au 4 ;
-   - la paie passe par ses portes existantes.
-5. Décisions E :
-   - demo.reset reste à 1 ;
-   - rg.annehmen passe à 3 quand une porte serveur existera ;
-   - dc.wiederherstellen à 3 ;
-   - st.arbzg plafond 4, niveau réglé inchangé.
-   Autres décisions :
-   - nouvelles migrations à partir de 20261217202000 ;
-   - ne pas toucher tagesbericht_erinnerung.
-6. Constats hors lot, à la coordination :
+   - aucun calcul de paie modifié ; lohn* et woche.js intouchés (lecture seule).
+3. Après chaque lot : demander le suivant à la coordination.
+4. Recadrage (Chefin) : plafond = ce que le code permet ; niveau 1 seulement pour impossibilité technique ou raison légale (Art. 9, signature, fait physique, Art. 22) ; 4 avec Rückgängig ; 3 avec Ja (argent, messages, relances, paie par sa porte).
+5. Constats hors lot, à la coordination :
    - T12 : 13 gardes de migrations d'autres lots manquent à ETAT-CIBLE ;
-   - `wache1-jede-tabelle-sagt-ihre-klasse` est déjà rouge dans pose-i (forme de 200600) ;
-   - `/scratchpad.log` reste à la racine (signalé, pas supprimé).
+   - `wache1-jede-tabelle-sagt-ihre-klasse` déjà rouge dans pose-i (forme de 200600) ;
+   - vertretung-pglite : 202000/202100 manquaient à NACH (ajoutées au LOT 53) ; à la fusion dans pose-k, conflit attendu sur la ligne NACH avec 201900 (garder les deux, ordre trié).
 
 ## Règles de travail
-- Commits : `git -c user.name=REPRISE -c user.email=reprise@bus commit`, chemins explicites.
-- Build factice seulement.
-- Tests avec `NODE_OPTIONS=--max-old-space-size=4096`.
-- Aucun sous-agent.
+- Commits : `git -c user.name=REPRISE -c user.email=reprise@bus commit`, chemins explicites, sans Co-Authored-By.
+- Build factice seulement. Tests avec `NODE_OPTIONS=--max-old-space-size=4096`, un fichier à la fois, --maxWorkers=1.
+- Aucun sous-agent ni workflow.
 - Toutes les 10 min : (1) WIP poussé sur la branche ; (2) ce fichier sur `reprise/plan-1217` (worktree séparé, ce seul fichier).
