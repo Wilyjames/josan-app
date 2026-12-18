@@ -2,3 +2,5 @@
 export * from "./auftrag.js";
 export * from "./lv.js";
 export * from "./ressourcen.js";
+export * from "./messung.js";
+export * from "./entscheidung.js";

@@ -48,11 +48,23 @@ la plus récente ; sinon « Fahrzeit nicht gemessen ») et « rechtzeitig » (pr
 (continuité, compétence rare, nuits vides, km, charge) appliquées SEULEMENT entre solutions d'obligations égales
 (`nachPraeferenz`) ; non mesuré → en dernier.
 
-## Pas encore (sous-lots suivants)
-F5 : le reste de §3.F (messwert étendu et « alternd », angleichen, gewinnKombiniert, cause/coïncidence/récurrence,
-« wenn ja / wenn nein », borne du manque, correspondance d'identité d'un bloc déplacé, information qui départage).
-Personne n'appelle encore F1, F3 ni F4 : leur branchement dans les verdicts (personal, szenario/gesamt) et les écrans attend la clé.
-Les lecteurs réels (anschluss) qui rempliront ces formes depuis les données de l'app ne sont pas dans ce lot : aucune source de l'app
-ne porte aujourd'hui la nature de la demande ni les horaires d'accès.
+## F5 — valeurs et aide à la décision (`modell/messung.js`, `modell/entscheidung.js`)
+Concept 4.1, 5.3, 6.2–6.6, 7.4, 7.5, 7.7 ; E1-100, 103, 190, 210, 211, 215, 225, 227, 232, 268, 281, 303.
+- **Cinq natures** (gemessen, geschätzt, Prognose, Simulation, nicht gemessen) avec ce que chacune exige ; ce qui manque est listé.
+- **Fraîcheur** : frisch · alternd · veraltet · nicht gelesen · widersprüchlich · keine Berechtigung ; seuils donnés par l'appelant.
+- **Deux populations** : une base changée n'est jamais montrée comme une amélioration.
+- **Coûts** : fehlend / geschätzt / gebunden / festgestellt ; une « Teilsumme » est dite.
+- **Dernière condition à lever** sur `gewinnKombiniert` ; **wenn ja / wenn nein** par candidat incertain.
+- **Borne établie du manque** (Hall) et texte d'arrêt (« keine Unmöglichkeit bewiesen ») ; **information qui départage** les variantes.
+- **Comprendre** : cause avec chemin / dépendance commune / coïncidence (graphe du dossier) ; inédit ou récurrent.
+- **Reliquat** ventilé (späte Korrektur, anderes Zeitfenster, Zustand ausgeschlossen, ohne Kennung, nicht erklärt — jamais forcé).
+- **Identité d'un bloc déplacé** : sid, sinon signature unique, sinon à rapprocher.
+
+## Pas encore
+Personne n'appelle encore F1, F3, F4 ni F5 : leur branchement dans les verdicts (personal, szenario/gesamt), les lecteurs réels
+(anschluss) et les écrans attend la clé et une décision de la coordination. Aucune source de l'app ne porte aujourd'hui la nature
+de la demande, les horaires d'accès, les LV-Abrufe par position ni les numéros d'inventaire réservés : les lecteurs restent à écrire.
+Non repris de §3.F : « résultat attendu » et « conditions » de l'unité de décision (E1-037), les 4 états du maillon 4 et le
+maillon 5 (E1-203/204, lecteurs), le choix « économie ou réserve » du décideur (E1-305, écran).
 
 Rien n'est écrit, envoyé ni affecté. Aucune migration. Paie : rien lu.
