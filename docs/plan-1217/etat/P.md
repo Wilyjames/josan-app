@@ -1,3 +1,24 @@
+# LOT D-2 (18.12.2026, ~18:45 UTC) — Digitaler Zwilling 4 modes, Szenarien, Steuerung
+
+Branche : reprise/p-lotd-1218, depuis origin/reprise/pose-1217-k (ff5f0ed15b). Dernier push : edb31fab22.
+
+## PASSÉ
+- Découpe envoyée à COORD (D2-1 Steuerung 4 choix + gleiches Ziel ; D2-2 Szenarien entrée unique ; D2-3 4 modes ; D2-4 lecture pure du Stopp).
+- Codé : src/modules/v2/ansicht/zwilling/ (schalter, modell PUR, stil, V2Zwilling.jsx) ; 3 clés AUS concept:v2_ecran_steuerung/szenarien/modi_1218 ;
+  hôtes = lignes existantes (ReglerSeite 524, TagesberichteTeam 573, aucune ligne ajoutée) ; pupitre/lesenPur.js (lecture pure du Stopp pour TERRAIN) ;
+  3 fiches docs/schalter + fichenIndex régénéré. Aucune migration. Données : moteurs V2 sur le monde d'exercice kriseWelt (« erfunden »), sans source « nicht gemessen ».
+- Bancs : zwilling-d2-1218 21/21 UTC+Berlin ; lesen-pur-1218 4/4 UTC+Berlin ; Chromium 390/1280 clair/sombre 4/4 (0 requête, 0 erreur, pas de défilement en largeur, focus visible).
+- Build factice : 142 assets (≤ 400, base sw-assets), 0 hôte.
+- Rouge ANTÉRIEUR vu : chiffres-einsatz-1215 « fichiers épinglés » (11 fichiers Lohn de la pose k dans le diff : vernetzung_lohn, juges V2) — pas à moi, non touché.
+
+## PRÉSENT
+- Série voisine (259 fichiers) en UTC en arrière-plan, puis Berlin.
+
+## FUTUR
+- Rouges de la série → corriger ; PRÊT à COORD. Brancher Büro / Ziel suchen / Strategie quand leurs entrées existent (aujourd'hui l'écran dit « noch nicht angeschlossen »).
+
+---
+
 # État P (fenêtre P, pupitre Planspiel 1217) — 17.12.2026, 14:55 UTC
 
 Branche : reprise/p1-pupitre-1217, depuis reprise/pose-1217-i (f0f94a710b). Sha : voir `git log -1` de la branche (commit WIP P1 qui suit ce fichier).
@@ -67,6 +88,25 @@ Sha de test : **4b5d042964** (P1 + P2 + P3, toutes les nouveautés derrière des
   clair/sombre (Stopp → gestoppt → Wieder starten : Bereich 2→1→2). Sha cbe3a69ba5.
   Résultats (cbe3a69ba5) : 17 fichiers (pupitre ×4, gardes ×8, lesen pupitre, stufe-v1, audit-gesten, planspiel-1215,
   chiffres-einsatz) verts UTC et Berlin ; planspiel-1215-sicherheit UTC 9/9 (1 060 s), Berlin 9/9 (1 054 s). → « P LOT 4 PRÊT ».
+
+- Rouge design.klassen-existieren (demandé par la coordination 15:32) : CORRIGÉ 380d05ec87 — le banc lit PULT_CSS (Pupitre.jsx) et
+  REGELN_CSS (PultRegler.jsx), sur la ligne existante (195 lignes) ; 7/7 UTC+Berlin.
+- LOT 5 (coordination 15:38 : « un Stopp doit tout arrêter », état d'avant gardé côté serveur) : 646816066f.
+  Migration supabase/migrations/20261218450000_bereich_stopp.sql + inverse supabase/rollback/20261218450000_bereich_stopp_inverse.sql :
+  table zwilling_bereich_stopp ; vernetzung_stufe d'avant RENOMMÉE vernetzung_stufe_basis (inchangée) ; nouvelle vernetzung_stufe :
+  clé planspiel:pupitre_stopp_1217 AN + Bereich stoppé (p_domaene ou zwilling_ablauf_domaene) → 0 « stopp » à p_tiefe 0, sinon basis ;
+  gestes zwilling_bereich_stopp_setzen / _aufheben / _lesen (chefin, Lohn 0A000) ; aucune ligne de réglage touchée → « Wieder
+  starten » exact. Ajoutée à NACH de vertretung-pglite ; clé dans ETAT-CIBLE.json. Écran StoppLeiste réécrit sur le serveur
+  (le LOT 4 « Abläufe à 0 » est remplacé). Bancs : bereich-stopp-pglite 5/5 UTC ; pupitre-stopp-1217 8/8 UTC ; build 140 / 0 hôte ;
+  captures 390/1280 clair/sombre (Stopp → gestoppt · seit … → Wieder starten). Limite écrite : moteur Netz v1 (netz_motor_stufe).
+  Série 111 fichiers (vernetzung dont pglite, pupitre, gardes Planspiel, vertretung-pglite, t12, tests lisant les migrations,
+  design.klassen, audit-gesten, signale1216…) : UTC (646816066f) 4 rouges + 1 connu, tous corrigés et rejoués UTC+Berlin :
+  g6-inverse-gardes (20261218450000 ajoutée à SANS_AUCH sur sa ligne, même règle) 10/10 ; stufe-v1 (commentaire du banc stopp)
+  24/24 ; pupitre-regeln (liste des RPC + 3 gestes) 17/17 ; t12-etat-cible (entrée hotfix:alt_weg_1217 manquante, rouge DÉJÀ
+  sur pose j) 6/6. Berlin (arbre corrigé) : 110/111, seul rouge = signale1216 tagesbericht-erinnerung-buero (connu, corrigé
+  par V2 1089c3e20f). Sha code 817138b754.
+  planspiel-1215-sicherheit (arbre 817138b754, client = 646816066f) : UTC 9/9 (1 049 s), Berlin 9/9 (1 044 s).
+  → « P LOT 5 PRÊT ». Pose : migration 20261218450000 staging puis prod (clé AUS = sans effet), puis la clé quand voulue.
 
 ## FUTUR
 1. Résultats du banc et de la série → consigner ici → « P LOT 1 PRÊT », « P LOT 2 PRÊT », « P LOT 3 PRÊT » (même sha).
