@@ -65,7 +65,7 @@ describe("ids moteur (C8 lot 4)", () => {
   });
   it("③ le serveur : les mêmes ids moteur ; le fichier = le générateur", () => {
     const f = fs.readFileSync("supabase/migrations/20261216400000_jumeau_katalog_1216.sql", "utf8");
-    expect(f).toBe(migration());
+    expect(f).toBe(migration());   // ROUGES 1218 : le générateur lit le catalogue POSÉ (code + lignes retirées depuis par un delta, deltas-1218.mjs)
     for (const [l, kz] of Object.entries(KURZ)) { expect(f).not.toContain(`'${l}'`); expect(f).toContain(`'${kz}'`); }
     const ids = [...f.matchAll(/^\s+\('([a-z0-9_]+)', /gm)].map((m) => m[1]);
     expect(ids.length).toBeGreaterThan(900);
