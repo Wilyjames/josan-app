@@ -21,11 +21,14 @@ export function echtWoche() {
     kasten("West", [[3, "08:00-16:30"]], [["SIPO", PERSONEN[4]], ["SAKRA", PERSONEN[5]]], [{ funktion: "SIPO", anzahl: 1 }, { funktion: "SAKRA", anzahl: 1 }]),
   ] };
 }
+// LOT 4b : le registre des titres (juges sans paie) — SIPO pour MA-01/04/05, SAKRA pour MA-02/03/06, valables jusqu'en 2027.
+export const QUALIS = [["e01", "SIPO"], ["e04", "SIPO"], ["e05", "SIPO"], ["e02", "SAKRA"], ["e03", "SAKRA"], ["e06", "SAKRA"]]
+  .map(([maId, name]) => ({ maId, name: `Prüfungsschein ${name}`, ablauf: "2027-06-30" }));
 export function echtStand(extra = {}) {
   const weeks = [echtWoche()];
   return {
     weeks, week: weeks[0], sd: { mitarbeiter: PERSONEN.map(([k, id]) => ({ id, name: `Person ${k}`, kuerzel: k })) },
     verf: Object.fromEntries(PERSONEN.map(([, id]) => [id, { "2026-12-14": "ja", "2026-12-15": "ja", "2026-12-16": "ja", "2026-12-17": "ja" }])),
-    antraege: [], qualis: [], ...extra,
+    antraege: [], qualis: QUALIS.map((q) => ({ ...q })), ...extra,
   };
 }

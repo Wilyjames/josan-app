@@ -9,7 +9,8 @@
 //  `anwendungPruefen` — Josan n'exécute rien (ausgefuehrt: false). Aucun nom inventé, aucun montant, aucune paie.
 //  PUR (l'heure vient de welt.jetzt).
 // ============================================================
-import { echteVerdikte, echteDoppelbelegungen, echterVergleich, NICHT_GEPRUEFT } from "./echt.js";
+import { echteDoppelbelegungen, echterVergleich, NICHT_GEPRUEFT } from "./echt.js";
+import { v2Lage } from "./lage.js";
 import { antwortRahmen, absichtErkennen, frageTyp } from "../gedaechtnis/assistent.js";
 import { berlinTeile } from "../kern/index.js";
 
@@ -33,12 +34,16 @@ export function v2Antworten(p = {}, welt = {}) {
   const jm = jetztMin(welt);
   const heute = jm != null ? berlinTeile(jm).tag : "";
   const absicht = absichtErkennen(p.text || "");
-  const grenze = `Nur lesen: Josan führt nichts aus. ${NICHT_GEPRUEFT} Qualifikationen und Abwesenheiten liest dieser Weg nicht: kein Verdikt ist „bereit“.`;
+  const grenzeMit = (offen) => `Nur lesen: Josan führt nichts aus. ${NICHT_GEPRUEFT}${offen.length ? ` Nicht gelesen: ${offen.join(", ")} — solange ist kein Verdikt „bereit“.` : ""}`;
+  let grenze = grenzeMit([]);
   if (!stand) {
     return { gemessen: false, kopf: "Verdikte des Zwillings: der Wochenplan ist nicht gelesen.", zeilen: [], grenze, ziel: PLAN,
       rahmen: antwortRahmen({ datum: jm, umfang: "Wochenplan", quelle: "", rechnung: "", fehlendeDaten: ["Wochenplan nicht gelesen"] }) };
   }
-  const v = echteVerdikte(stand, { heute });
+  const lage = v2Lage(stand, { heute });   // LOT 6 : la même enveloppe (même calcul) que les écrans et Meine Signale
+  const v = lage.verdikte;
+  const ungelesen = [...new Set(v.flatMap((x) => Object.entries(x.quellen || {}).filter(([, z]) => z !== "gelesen").map(([q]) => q)))].sort();   // LOT 4b : calculé, jamais écrit en dur
+  grenze = grenzeMit(ungelesen);
   const doppelt = echteDoppelbelegungen(stand, { heute }).faelle;
   const offen = v.filter((x) => x.zustand === "nicht_moeglich");
   const zuBest = v.filter((x) => x.zustand === "zu_bestaetigen");
@@ -56,13 +61,13 @@ export function v2Antworten(p = {}, welt = {}) {
     : "Diese Woche ist keine Schicht mit Uhrzeit geplant.";
   const rahmen = antwortRahmen({
     datum: jm, umfang: "Wochenplan dieser Woche", quelle: "Wochenplan, Stammdaten, Verfügbarkeit (gelesen)", rechnung: "V2 personal: gemeinsame Besetzung aller Schichten",
-    fehlendeDaten: ["Qualifikationen nicht gelesen", "Abwesenheiten nicht gelesen"], aktion: { text: "Im Wochenplan ansehen", geste: null },
+    fehlendeDaten: ungelesen.map((q) => `${q} nicht gelesen`), aktion: { text: "Im Wochenplan ansehen", geste: null },
     zahlen: [{ name: "Schichten", wert: v.length, einheit: "", quelle: "motor" }, { name: "nicht möglich", wert: offen.length, einheit: "", quelle: "motor" }],
   });
   return {
     gemessen: true, kopf: absicht === "anwendung" ? `${kopf} Ausführen kann ich das nicht: du entscheidest im Wochenplan.` : kopf,
     zeilen: zeilen.length ? zeilen : [{ text: "Keine Schicht ist nicht möglich, niemand doppelt eingeplant.", ziel: PLAN }],
-    grenze, ziel: PLAN, rahmen,
+    grenze, ziel: PLAN, rahmen, lage: lage.kopf,
   };
 }
 

@@ -112,8 +112,8 @@ describe("③ 15.3 — Josan lit le modèle V2", () => {
     expect(a.gemessen).toBe(true);
     expect(a.kopf).toBe("Diese Woche: 5 Schichten · 1 nicht möglich · 4 zu bestätigen · 1 Doppelbelegung.");
     expect(a.zeilen.map((z) => z.text)).toEqual(["Nicht möglich: Ost · Mi 16.12., 6–14 Uhr · fehlt 1 × 150", "Zweimal eingeplant: MA-01 · Mo 14.12., 22–6 Uhr (Nord und Süd)"]);
-    expect(a.rahmen).toMatchObject({ ausgefuehrt: false, vollstaendig: true, fehlendeDaten: ["Qualifikationen nicht gelesen", "Abwesenheiten nicht gelesen"] });
-    expect(a.grenze).toMatch(/Josan führt nichts aus.*kein Verdikt ist „bereit“/);
+    expect(a.rahmen).toMatchObject({ ausgefuehrt: false, vollstaendig: true, fehlendeDaten: ["Mitarbeiter-Dokumente nicht gelesen", "Schulungen nicht gelesen"] });   // LOT 4b : Qualifikationen/Abwesenheiten lues par les juges sans paie
+    expect(a.grenze).toMatch(/Josan führt nichts aus.*Nicht gelesen: Mitarbeiter-Dokumente, Schulungen — solange ist kein Verdikt „bereit“/);
     expect(a.ziel).toEqual({ view: "plan" });
   });
   it("une demande d'action : rien exécuté ; investissement : P0/P1 sans coût", () => {

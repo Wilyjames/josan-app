@@ -11,8 +11,7 @@
 //  c'est une information, déjà dans l'écran (12.3 règle 2).
 //  PUR : aucune horloge (`jetzt` en minutes est passé par l'appelant).
 // ============================================================
-import { echtLesen, segmentText } from "./echt.js";
-import { personalPruefen } from "../personal/motor.js";
+import { lauf, segmentText } from "./echt.js";
 import { ereignisseAusVerdikten } from "../propagation/ereignisse.js";
 import { dossiersBilden } from "../propagation/dossier.js";
 import { signaleBilden } from "../propagation/benachrichtigung.js";
@@ -39,8 +38,7 @@ export function ereignisseAusEchten(verdikte = []) {
  */
 export function v2Signale(stand, { jetzt, heute = "", marken = {}, antworten = {}, erinnerungen = {} } = {}) {
   if (!Number.isInteger(jetzt)) throw new TypeError("v2Signale: jetzt (Minuten) fehlt");
-  const { a } = echtLesen(stand, { heute });
-  const r = personalPruefen(a.eingabe);
+  const { a, r } = lauf(stand, { heute });   // LOT 6 : le MÊME calcul que les écrans (mémorisé)
   const verdikte = r.verdikte.map((v) => ({ ...v, domaene: "personal" }));
   const ereignisse = ereignisseAusEchten(verdikte);
   const segmenteJeEngagement = Object.fromEntries(a.eingabe.bedarfe.map((b) => [b.engagementId, [{ ...b.segment }]]));

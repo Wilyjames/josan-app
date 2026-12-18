@@ -9,3 +9,7 @@ export * from "./appStand.js";
 export * from "./echt.js";
 export * from "./signale.js";
 export * from "./assistent.js";
+export * from "./zusatz.js";
+export * from "./juges/index.js";
+export * from "./lage.js";
+export * from "./rechnen.js";

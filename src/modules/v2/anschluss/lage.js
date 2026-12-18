@@ -1,0 +1,62 @@
+// ============================================================
+//  V2 · ANSCHLUSS · lage.js (plan 1217, V2-RACCORD LOT 6) — CONCEPT 16.1–16.2, 16.7 : LES CONSOMMATEURS CONVERGENT.
+//  « Une mesure commune réutilise la même population et le même calcul. Chaque résultat renvoie sa date de référence, sa
+//  fenêtre, ses sources manquantes et l'identité de sa variante » (16.7, principe de transition).
+//  `v2Lage` = l'enveloppe commune, sur le calcul mémorisé `lauf` (echt.js) : un seul calcul par version de l'état et par
+//  jour, que lisent les écrans (Lage, Wochenplan, Dossier, Vergleich, Krise), Mein Zwilling (Meine Signale, pour tous les
+//  profils, Terrain compris : les signaux ne visent jamais une personne) et Josan. `VERBRAUCHER` = le registre des
+//  consommateurs, de leur porte et de ce qu'ils lisent (banc `lot6-konvergenz-1218`).
+//  « Un filtre d'affichage ne libère aucune ressource consommée hors écran » : le calcul porte TOUJOURS sur la semaine
+//  entière ; une vue filtre l'affichage après coup (`fuerBaustelle`), jamais l'entrée.
+//  PUR : aucune horloge.
+// ============================================================
+import { lauf, anzeigeEcht, NICHT_GEPRUEFT } from "./echt.js";
+import { fehlendeQuellen } from "./datenFehlen.js";
+import { rechnungsId } from "./neuberechnen.js";
+
+const DOMAENEN = ["personal"];
+const ZUSTAND_RANG = { bereit: 0, zu_bestaetigen: 1, nicht_moeglich: 2 };
+
+/** L'en-tête commun (16.7) d'un résultat. */
+export function lageKopf(l, { heute = "", variante = "P0" } = {}) {
+  const { a, von, bis, r } = l;
+  // sources manquantes = obligatoires non lues + celles que les verdicts marquent « nicht gelesen » (elles bloquent « bereit », LOT 4b)
+  const fehlend = [...new Set([...fehlendeQuellen(a, DOMAENEN), ...(r ? r.verdikte : []).flatMap((v) => Object.entries(v.quellen || {}).filter(([, z]) => z !== "gelesen").map(([q]) => q))])].sort();
+  return Object.freeze({
+    datum: String(heute || "") || "nicht gelesen", von, bis, fehlend, nichtGeprueft: NICHT_GEPRUEFT,
+    variante, rechnungsId: rechnungsId(a.basis), basis: a.basis,
+  });
+}
+
+/**
+ * L'enveloppe commune de la semaine réelle : → { kopf, verdikte, summe, quellen, kopie, schreibt }.
+ * verdikte : forme des écrans (anzeigeEcht), ids du kern (les MÊMES partout), ordonnés par le temps.
+ */
+export function v2Lage(stand, { heute = "" } = {}) {
+  const l = lauf(stand, { heute });
+  const verdikte = l.r.verdikte.map((v) => anzeigeEcht(v, l.a))
+    .sort((x, y) => (x.segment ? x.segment.von : 0) - (y.segment ? y.segment.von : 0) || (x.baustelle < y.baustelle ? -1 : 1));
+  const zaehle = (z) => verdikte.filter((v) => v.zustand === z).length;
+  return {
+    kopf: lageKopf(l, { heute }),
+    verdikte,
+    summe: { schichten: verdikte.length, bereit: zaehle("bereit"), zuBestaetigen: zaehle("zu_bestaetigen"), nichtMoeglich: zaehle("nicht_moeglich"),
+      schlimmster: verdikte.reduce((s, v) => (ZUSTAND_RANG[v.zustand] > ZUSTAND_RANG[s] ? v.zustand : s), verdikte.length ? "bereit" : "zu_bestaetigen") },
+    quellen: { ...l.a.quellen }, kopie: true, schreibt: false,
+  };
+}
+
+/** Le filtre d'une vue (une Baustelle) : APRÈS le calcul commun, sur l'affichage seulement. */
+export function fuerBaustelle(lage, baustelle) {
+  const b = String(baustelle || "").trim();
+  return { ...lage, verdikte: b ? lage.verdikte.filter((v) => v.baustelle === b) : lage.verdikte, gefiltert: !!b };
+}
+
+/** Les consommateurs du modèle V2 : leur porte (fichier hors v2 → ligne complétée), ce qu'ils lisent, leur clé. */
+export const VERBRAUCHER = Object.freeze([
+  { id: "bildschirme", name: "Lage, Wochenplan, Dossier, Vergleich, Krise", porte: "v2/ansicht (lignes complétées, LOT 4)", liest: "echt.js → lauf", schluessel: "concept:v2_echte_daten_1217" },
+  { id: "mein_zwilling", name: "Mein Zwilling · Meine Signale (alle Profile, Terrain eingeschlossen)", porte: "signale1216/anbindung.js meinZwillingSignale", liest: "signale.js → lauf", schluessel: "concept:v2_signale_1218" },
+  { id: "josan", name: "Josan-Assistent", porte: "lib/assistent/wissen/stellen.js aktiveDomaenen", liest: "assistent.js → v2Lage", schluessel: "concept:v2_assistent_1218" },
+  { id: "selbst", name: "Selbstständigkeit", porte: "etape7/ReglerSeite.jsx (LOT 4 des écrans)", liest: "eigene Spur (zwilling_selbststaendigkeit_lesen, Automatik heute) — kein Personal-Modell", schluessel: "concept:v2_ecran_selbst_1217",
+    grenze: "Zählt Dossiers der Autonomie-Spur; die Spur trägt noch keine Dossier-Id des Modells: gemeinsame Id erst mit einer Server-Lesung." },
+]);

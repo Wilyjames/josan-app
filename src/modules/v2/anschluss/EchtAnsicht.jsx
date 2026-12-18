@@ -16,6 +16,7 @@ import { V2Stil, NeuMarke, VerdiktChip, VerdiktBlock } from "../ansicht/Teile.js
 import { datenWahl, v2EchteDatenAn } from "./schalter.js";
 import { echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise } from "./echt.js";
 import { QuellenBand, useAppStand, heuteIso } from "./QuellenBand.jsx";
+import { MitFortschritt } from "./Fortschritt.jsx";
 
 /** Lage : les verdicts réels (clé AN) ou la copie (`fiktiv`, clé AUS : exactement l'appel d'avant). */
 export function useV2Verdikte(fiktiv) {
@@ -67,7 +68,7 @@ export function EchtWochenplan() {
   );
 }
 
-export function EchtDossier({ zu = null }) {
+function DossierInhalt({ zu = null }) {
   const stand = useAppStand();
   const d = useMemo(() => echteDoppelbelegungen(stand, { heute: heuteIso() }), [stand]);
   return (
@@ -95,7 +96,7 @@ export function EchtDossier({ zu = null }) {
   );
 }
 
-export function EchtVergleich() {
+function VergleichInhalt() {
   const stand = useAppStand();
   const r = useMemo(() => echterVergleich(stand, { heute: heuteIso() }), [stand]);
   const ZEILEN = [
@@ -134,7 +135,7 @@ export function EchtVergleich() {
   );
 }
 
-export function EchtKrise() {
+function KriseInhalt() {
   const stand = useAppStand();
   const k = useMemo(() => echteKrise(stand, { heute: heuteIso() }), [stand]);
   const [planId, setPlanId] = useState("P0");
@@ -171,4 +172,17 @@ export function EchtKrise() {
       </div>
     </section>
   );
+}
+
+/** LOT 7 : grande semaine → calcul par étapes avec progression (Fortschritt.jsx). */
+export function EchtDossier({ zu = null } = {}) {
+  return <MitFortschritt titel="Zwei Baustellen, ein Mitarbeiter" anker="v2.dossier.172">{() => <DossierInhalt zu={zu} />}</MitFortschritt>;
+}
+
+export function EchtVergleich() {
+  return <MitFortschritt titel="Vergleich" anker="v2.vergleich">{() => <VergleichInhalt />}</MitFortschritt>;
+}
+
+export function EchtKrise() {
+  return <MitFortschritt titel="Krise" anker="v2.krise">{() => <KriseInhalt />}</MitFortschritt>;
 }

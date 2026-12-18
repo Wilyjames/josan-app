@@ -24,3 +24,57 @@ V2 sont identiques à l'octet (bandeau « alle Daten erfunden »).
   « nicht gelesen » → aucun verdict réel n'est « bereit » ; Fahrzeug, Unterkunft, Material, Büro, Katalog : non lus, dit à l'écran.
 
 Paie : rien lu (ni woche.js, ni lohn*, ni vertretungQuelle.js ; banc `anschluss-lesen-1217.test.js`). Aucun message, aucune affectation.
+
+## Juges sans paie (V2-RACCORD LOT 4b)
+- `src/modules/v2/anschluss/juges/` : `qualifikationAm`, `abwesendAm` (oui/non, jamais le motif), `inSchulungAm`, écrits à partir des
+  données déjà passées au relais (state:qualis, state:antraege) avec les briques pures de la maison ; donnée manquante →
+  « nicht gelesen ». Injectés dans la lecture réelle (`RICHTER_OHNE_LOHN`) : Qualifikationen et Abwesenheiten deviennent « gelesen ».
+- Cas d'équivalence (attendus explicites) : `juges/__tests__/_faelle.js` (22 Qualifikationen, 24 Abwesenheiten, 9 Schulungen) —
+  à rejouer contre les juges de la maison par la fenêtre autorisée à lire la paie. Table des titres recopiée, gardée contre la source.
+- « bereit » reste impossible : le moteur personal compte aussi « Mitarbeiter-Dokumente » (juge `maPlanbar`) et « Schulungen »
+  (données non tenues par l'hôte du plan) ; le bandeau et la Krise le disent.
+- Relais partiel (LOT 4b, partie 3 ; décision de la coordination : lecture dédiée côté anschluss) : Fuhrpark, Material,
+  Unterkünfte (state:fuhrpark, state:material, state:unterkunft) par la porte storage EXISTANTE (lib/storage.js `sGet`) et le
+  Zwilling-Katalog (file de zwillingRegler/stand.js), chargés à la demande par `anschluss/QuellenBand.jsx` (`zusatzAnstossen`)
+  et lus par `anschluss/zusatz.js` (porte injectée : les modules .js de la V2 restent sans paie), au plus une fois par 5 minutes,
+  déposés par `appStandTeilMelden`. Aucune ligne dans les hôtes. Clé AUS : rien chargé, rien lu. Vertretungsplan (Büro) : non lu
+  (sa source passe par la paie). Ces sources apparaissent « gelesen » ; les verdicts restent ceux du moteur personal.
+## Convergence des consommateurs (V2-RACCORD LOT 6, concept 16.1–16.2, 16.7)
+- UN calcul par version de l'état et par jour (`lauf`, `src/modules/v2/anschluss/echt.js`, cache borné à 4) : écrans,
+  Mein Zwilling · Meine Signale (clé concept:v2_signale_1218, tous profils, Terrain compris) et Josan (clé
+  concept:v2_assistent_1218) lisent la même population et le même calcul ; les ids de verdict sont les mêmes partout.
+  Hypothèse : l'app ne mute pas son état en place (une nouvelle version = un nouvel objet, comme React l'exige).
+- Enveloppe commune `v2Lage` (`anschluss/lage.js`) : date de référence, fenêtre, sources manquantes, variante,
+  identifiant de calcul (`rechnungsId` de la base lue ; un résultat d'une base plus ancienne ne vaut plus).
+- Un filtre d'affichage (`fuerBaustelle`) agit après le calcul de la semaine entière : il ne libère rien.
+- Registre `VERBRAUCHER` : porte et lecture de chaque consommateur. Selbstständigkeit garde sa propre trace (autonomie,
+  pas le modèle personal) : id de dossier commun seulement quand la trace serveur le portera.
+
+## Calcul et performance (V2-RACCORD LOT 7, concept 16.4)
+- Calcul par étapes (`anschluss/rechnen.js`) : premier résultat (Lage), chaque Doppelbelegung, Vergleich P1, Krise ; la main
+  est rendue entre deux étapes ; progression « n von m · … » ; « Abbrechen » → Teilergebnis qualifié (« … nicht gerechnet »),
+  « Weiter rechnen » reprend ; demande plus récente → l'ancienne est « veraltet » et ignorée ; durée de chaque étape.
+- Écrans : semaine ≤ 40 Schichten → calcul direct (comme au LOT 4) ; au-delà, Dossier 17.2, Vergleich et Krise montrent la
+  bande de progression (`anschluss/Fortschritt.jsx`). Les dérivés (Doppelbelegungen, P1) sont gardés une fois par calcul.
+- Mesure p50/p95 : `node scripts/v2-mess/messen.mjs` → docs/v2-1217/perf/MESSUNG-16-4.md (GÉNÉRÉ ; états inventés
+  `anschluss/mess/grosseWelt.js`). Limite mesurée : le pas « Plan prüfen » d'une semaine pleine bloque ~0,8–1,2 s d'un tenant
+  (cible 300 ms non atteinte) ; prochain levier : Worker ou recalcul des seuls objets modifiés (16.8).
+
+## Dossier personnel et Schulungen (V2-RACCORD LOT 4c)
+- `anschluss/juges/dokumente.js` `maPlanbarOhneLohn` : la règle locale de `maPlanbar` (verwaltung/logic.js) réécrite sans paie —
+  par type (un exemplaire valable ET contrôlé suffit), Bestand avant 04.08.2026, régimes nur_abgelaufen / auch_fehlend, case
+  « streng » par fonction (plansperre.je_funktion), exemption Pflicht Bahnarzt/Psycho (Helfer, BAE, SAS), enveloppe Sipo⇒425 de la
+  maison (`sipoPlanbarBauen`). Briques pures importées ; le reste recopié et gardé par une EMPREINTE des fonctions sources
+  (une modification de verwaltung/logic.js ou plansperreFunktion.js fait rougir le banc). 32 cas d'équivalence :
+  `juges/__tests__/_dokumente-faelle.js` (D01–D32 ; D29 dépend du fuseau, comme la maison).
+- Relais : state:verwaltung (dokumentTypen, schulungen ; maDokumente SEULEMENT si les pièces médicales sont visibles au profil —
+  sinon l'ancien juge demande au serveur : ici la source reste « nicht gelesen »). Lecture des données : même porte storage.
+- Effet : avec Wochenplan, Stammdaten, Qualifikationen, Abwesenheiten, Dokumente et Schulungen lus, un verdict réel peut être
+  « bereit » (la Schicht complète, titrée, disponible, sans conflit).
+
+## Correctif de couverture sur le chemin réel (V2-RACCORD LOT 4d)
+- `hotfix:abdeckung_1214` (AN en prod) est appliqué par la lecture réelle (`echt.js` `lauf` → `anschlussLesen({ abdeckungAn })`),
+  la clé lue par la carte read_from déjà chargée (lib/schalterKarte.js), aucune ligne dans les hôtes. La clé entre dans la clé du cache.
+- `anschluss/juges/abdeckung.js` : `scheinLage` (ja : registre OU Prüfung valable et contrôlée au dossier ; abgelaufen : titre expiré
+  sans Prüfung ; offen : rien → « zu bestätigen ») et `nurNichtGeprueft`, réécrits sans paie ; empreinte de lib/hotfixAbdeckung1214.js.
+  Cas : `juges/__tests__/abdeckung-1218.test.js` (S01–S16, N01–N06). AUS : la règle d'avant, bit pour bit.
