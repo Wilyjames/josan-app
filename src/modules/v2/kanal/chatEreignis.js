@@ -14,7 +14,8 @@
 // ============================================================
 import { useEffect } from "react";
 import { readFromKarte } from "../../../lib/schalterKarte.js";
-import { kurzHash, ereignisEinmal } from "../../zwillingZustand/assistenten.js";
+import { kurzHash } from "../../zwillingZustand/kurzHash.js";   // C2-RELECTURE : pur (assistenten.js tirait la paie)
+import { ereignisEinmal } from "./einmal.js";   // C2-RELECTURE : même logique, sans la paie (banc einmal-1219)
 
 export const CHAT_EREIGNIS_SCHALTER = "zwilling:chat_ereignis_1219";
 export const chatEreignisAn = () => { try { return readFromKarte()[CHAT_EREIGNIS_SCHALTER] === "an"; } catch { return false; } };
