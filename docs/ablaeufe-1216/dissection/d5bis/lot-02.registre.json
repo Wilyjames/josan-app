@@ -51,7 +51,7 @@
       ]
     },
     "src/lib/zwilling/reglerSimulation.js": {
-      "lignes": 1118,
+      "lignes": 1119,
       "tranches": [
         [
           1,
@@ -85,42 +85,42 @@
         ],
         [
           457,
-          565,
-          "rejoue(): Einstellung, Fenster, Testmodus (auch wenn echtbetrieb_freigabe false), Plafonds maxA/maxG/maxE, Einspruchsstunden; fin() Beobachtung des Schrittendes; oeffnen() (Lohnschritt nie verfolgt ausser allesFrei); Altschritte vor Fensterbeginn; Empfaenger-Rollen (traeger/vertretung/leitung/gf, ohne Personen); anlegen(): Stufe 0 -> nichts, 1 vorgeschlagen, 2 wartet (faellig nach Einspruchsfrist), 3 sofort faellig; Testmodus -> simuliert. Simulierte Gesten, keine echte Schreibwirkung."
-        ],
-        [
           566,
-          650,
-          "aBlanc (Testmodus: Schliessen trocken, Relais simuliert, wuerde_laeuten), vorschlagOffen, faktWeg; ausfuehren() simuliert netz_motor_ausfuehren: schliessen (Relais weitergeben auf naechsten Schritt), starten (oeffnet Schritt 1, Vorschlag zu ausser G3), weitergeben, erinnern; Glocken-Empfaenger zaehlen, kein_empfaenger; menschliche Entscheidungen sortiert (halt vor ja). Nur Rechnung im Browser."
+          "rejoue(): Einstellung, Fenster, Testmodus (auch wenn echtbetrieb_freigabe false), Plafonds maxA/maxG/maxE, Einspruchsstunden; fin() Beobachtung des Schrittendes; oeffnen() (Lohnschritt nie verfolgt ausser allesFrei); Altschritte vor Fensterbeginn; Empfaenger-Rollen (traeger/vertretung/leitung/gf, ohne Personen); anlegen(): Stufe 0 -> nichts, 1 vorgeschlagen, 2 wartet (faellig nach Einspruchsfrist), 3 sofort faellig; Testmodus -> simuliert. Simulierte Gesten, keine echte Schreibwirkung. · Nachgelesen 18.12 (Diff seit 48482a6821): ADAPT-JUMEAU-2 Lot 5 — nrGrenze: die Relais-Grenze kommt aus verlauf.nr_max statt fest 8. Rein, kein Schreiben."
         ],
         [
+          567,
           651,
-          740,
+          "aBlanc (Testmodus: Schliessen trocken, Relais simuliert, wuerde_laeuten), vorschlagOffen, faktWeg; ausfuehren() simuliert netz_motor_ausfuehren: schliessen (Relais weitergeben auf naechsten Schritt), starten (oeffnet Schritt 1, Vorschlag zu ausser G3), weitergeben, erinnern; Glocken-Empfaenger zaehlen, kein_empfaenger; menschliche Entscheidungen sortiert (halt vor ja). Nur Rechnung im Browser. · Nachgelesen 18.12 (Diff seit 48482a6821): ADAPT-JUMEAU-2 Lot 5 — nrGrenze: die Relais-Grenze kommt aus verlauf.nr_max statt fest 8. Rein, kein Schreiben."
+        ],
+        [
+          652,
+          741,
           "Takt-Schleife je 15 min: menschliche Entscheidungen aus Historie anwenden (halt, erledigt, ja/nein; im Test keine), menschliche Schliessungen, b) Dossiers beobachten, c) beobachtete Schliessung -> schliessen-Geste (Kappung maxA), d) Vorschlag mit verschwundenem Fakt -> schliessen signal_weg, e) Start nur wenn stufe('starten') >= 2 und Schwelle abgelaufen -> starten-Geste. Bildet Autonomiestufe 2/3 des Servermotors nach."
         ],
         [
-          741,
-          799,
+          742,
+          800,
           "f) Eskalation: Rueckstau-Glaettung, Sperre bei offenem Vorschlag/Einspruch, naechster Palier (Kette oder paliers-Werktage), Plafond je Empfaenger und Tag im Test; g) Ausfuehrung faelliger wartet-Gesten (nicht im Test, zwei Runden, Kappung Aktionen/Glocken/je Empfaenger); Hypothese alle Vorschlaege ja; Rueckgabe summe, aktionen, bericht."
         ],
         [
-          800,
-          880,
+          801,
+          881,
           "aktionAus serialisiert Gesten (Rolle statt Person); summierenSchritte zaehlt Zustaende je Aktion, angelegte Stufen 1/2/3, Schutzbremsungen, Glocken je Palier/Art/Funktion, GF-Tage, Lohn nur gezaehlt, Schritte geoeffnet/geschlossen/ueberfaellig, Dauer je Funktion. Reine Statistik."
         ],
         [
-          881,
-          947,
+          882,
+          948,
           "differenz (neu minus alt rekursiv); stufenWechsel listet Elemente die auf Stufe >= 2 steigen (hoch), fallen (runter) oder vom Schutz auf 1 gehalten werden (geschuetzt); simuliereEinstellung rejoue alt+neu, geaenderte Gesten, Bericht. Anzeigewerkzeug fuer den Regler, schreibt nichts in DB."
         ],
         [
-          948,
-          1013,
+          949,
+          1014,
           "beobachtungen-Generator (Schliessbeobachtungen je vorgang_id), lohnGezaehlt (nur Anzahl der Lohnzeilen aus verlauf.paie, keine Inhalte), reihe (Ordnung in g wie netz_motor_ticken: Frist nulls last, ohne UUID), ohneKennung/ohneUuid (UUID- und pt_-Token entfernt), echtbetriebVerweigert (schalter.echtbetrieb_freigabe false -> Testmodus)."
         ],
         [
-          1014,
-          1118,
+          1015,
+          1119,
           "Simulationsbericht: glockenBericht (Glocken je Berliner Tag und Rolle, UUID -> ?), rolleTeile/rolleOrd, berichtVergleich (alt/neu je Rolle und Tag), annahme (keine/alle), jederVorschlagJa (bis 20 Runden), simuliereEchtbetrieb (Echtbetrieb-Rejeu unter beiden Hypothesen, nichts geschrieben), _intern exportiert Teile fuer reglerSimulationSchnell."
         ]
       ]

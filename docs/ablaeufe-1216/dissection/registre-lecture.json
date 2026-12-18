@@ -6122,17 +6122,17 @@
    ]
   },
   "src/modules/tagesbericht/components/MeinZwilling.jsx": {
-   "lignes": 266,
+   "lignes": 268,
    "tranches": [
     [
      1,
-     130,
-     "« Mein digitaler Zwilling » (zwilling:mein_zwilling_1205, vue mein_zwilling, src/legacy/App.jsx:6129) : UNE lecture filtrée au serveur (tagesberichtRepository.meinZwillingLesen l.74, ou la file par profil sous zwilling:q2) ; catalogue des étapes (meineAblaeufeLesen) et cartes de réglage (VerteilungKarte Leitung, ReglerKarte zwilling:regler_1213) ; melden → gesten.weitergeben (l.113, relais de chaîne) ; quittieren → tagesberichtRepository.auftragUebernehmen (l.122) : RPC seule, SANS le patch du todo que fait auftragDienst.auftragQuittieren."
+     131,
+     "« Mein digitaler Zwilling » (zwilling:mein_zwilling_1205, vue mein_zwilling, src/legacy/App.jsx:6129) : UNE lecture filtrée au serveur (tagesberichtRepository.meinZwillingLesen l.74, ou la file par profil sous zwilling:q2) ; catalogue des étapes (meineAblaeufeLesen) et cartes de réglage (VerteilungKarte Leitung, ReglerKarte zwilling:regler_1213) ; melden → gesten.weitergeben (l.113, relais de chaîne) ; quittieren → tagesberichtRepository.auftragUebernehmen (l.122) : RPC seule, SANS le patch du todo que fait auftragDienst.auftragQuittieren. · Relu 18.12 (diff depuis 2dbb830839) : imports mzSignaleJumeau/profileZeile ; holen passe par meinZwillingSignale (clé AN) ; FIX-SERVEUR B1 « frei » = nicht freigegeben (zwilling:freigabe_vorab_1216) ; textes des signaux par mzSignalText. Aucune écriture nouvelle : mêmes appels (meinZwillingLesen, melden, quittieren)."
     ],
     [
-     130,
-     266,
-     "Rendu selon les clés (Fokus 08.12, D1 premium, premium 05.12, sinon d'hier) : en-tête des fonctions du jour, cartes Meine Schritte (Erledigt melden / weitergeben), Meine Aufträge (Übernehmen ; « nur durch Träger »), Meine Signale (lecture : signalText depuis VORRAT_STANDARD), Meine Vertretung (ich vertrete / mich vertreten, rang) ; « nicht gelesen » avec Erneut laden sous netz:audit_fix_1208. AutopilotNurTitel pour paie/geld."
+     132,
+     268,
+     "Rendu selon les clés (Fokus 08.12, D1 premium, premium 05.12, sinon d'hier) : en-tête des fonctions du jour, cartes Meine Schritte (Erledigt melden / weitergeben), Meine Aufträge (Übernehmen ; « nur durch Träger »), Meine Signale (lecture : signalText depuis VORRAT_STANDARD), Meine Vertretung (ich vertrete / mich vertreten, rang) ; « nicht gelesen » avec Erneut laden sous netz:audit_fix_1208. AutopilotNurTitel pour paie/geld. · Relu 18.12 (diff depuis 2dbb830839) : imports mzSignaleJumeau/profileZeile ; holen passe par meinZwillingSignale (clé AN) ; FIX-SERVEUR B1 « frei » = nicht freigegeben (zwilling:freigabe_vorab_1216) ; textes des signaux par mzSignalText. Aucune écriture nouvelle : mêmes appels (meinZwillingLesen, melden, quittieren)."
     ]
    ]
   },
@@ -6197,12 +6197,12 @@
    ]
   },
   "src/modules/tagesbericht/components/MeineSchritteV2.jsx": {
-   "lignes": 26,
+   "lignes": 37,
    "tranches": [
     [
      1,
-     26,
-     "Sous hotfix:meine_schritte_v2_1215 : « Deine Schritte nach Profil » selon la répartition v2 (meineSchritteSicht), étapes sans profil fixe (Lohn, vier Augen) comptées à part. Affichage seul, aucune écriture."
+     37,
+     "Sous hotfix:meine_schritte_v2_1215 : « Deine Schritte nach Profil » selon la répartition v2 (meineSchritteSicht), étapes sans profil fixe (Lohn, vier Augen) comptées à part. Affichage seul, aucune écriture. · Relu 18.12 (diff depuis f3a5952189) : ADAPT JUMEAU — profileVon (jumeauAn, kontoProfile, verlaufAkteur) ; texte selon la clé. Lecture seule, aucune écriture."
     ]
    ]
   },
@@ -7097,7 +7097,7 @@
     [
      1,
      21,
-     "Porte du module chargée à la demande par la coque : exporte MeinTagesbericht, TagesberichteTeam, MeinZwilling (enveloppé par mitPlanspiel et mitGemeinsamerListe, clés concept:planspiel_1215 / zwilling:concept_reste_1213) et schalter.js (tagesbericht:modul). Aucune écriture."
+     "Porte du module chargée à la demande par la coque : exporte MeinTagesbericht, TagesberichteTeam, MeinZwilling (enveloppé par mitPlanspiel, mitGemeinsamerListe et mitV2Mz — clés concept:planspiel_1215 / zwilling:concept_reste_1213 / concept:v2_ecran_mz_1217 ; mitV2Mz reçoit la LECTURE tagesberichtRepository.meinZwillingLesen et la liste gemeinsam lue dans zwillingZustand) et schalter.js (tagesbericht:modul). Aucune écriture."
     ]
    ]
   },
@@ -7216,6 +7216,16 @@
     ]
    ]
   },
+  "src/modules/tagesbericht/meinZwillingJumeau.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "Lu 18.12 (ADAPT JUMEAU 16.12 lot 2, nouveau fichier) : mzSignaleJumeau (l.23) — clés concept:jumeau_ablaeufe_1216 + concept:signale_v2_1216 (jumeauSignaleAn) ; AN : les signaux de chaque profil du compte (kontoProfile, verlaufAkteur) via meinZwillingSignale (signale1216/anbindung.js), dédoublonnés par type ; AUS ou erreur : le même objet. mzSignalText (l.38) : signalName sinon le texte d'hier. Pur : aucune écriture, aucune lecture serveur, aucun signal Lohn."
+    ]
+   ]
+  },
   "src/modules/tagesbericht/meinZwillingTag.js": {
    "lignes": 16,
    "tranches": [
@@ -7227,12 +7237,12 @@
    ]
   },
   "src/modules/tagesbericht/meineSchritteV2.js": {
-   "lignes": 177,
+   "lignes": 182,
    "tranches": [
     [
      1,
-     177,
-     "Hotfix meine_schritte_v2_1215 (AUS par défaut) : compte les étapes par PROFIL selon profilVerteilungV2.json (l.15) au lieu de fonction→Abteilung ; étapes nicht_anwendbar (7 Lohn, 2 vier Augen) sans profil fixe, servies au porteur du jour (ueberFunktion l.74) ; meineSchritteSicht (l.118), leitstandProfile (l.144) recompte les motifs verspaetet/kein_traeger/wartet_mensch/wartet_fakt du Leitstand. Affichage seul, aucun routage changé, rien lu ni écrit au serveur (l.11)."
+     182,
+     "Hotfix meine_schritte_v2_1215 (AUS par défaut) : compte les étapes par PROFIL selon profilVerteilungV2.json (l.15) au lieu de fonction→Abteilung ; étapes nicht_anwendbar (7 Lohn, 2 vier Augen) sans profil fixe, servies au porteur du jour (ueberFunktion l.74) ; meineSchritteSicht (l.118), leitstandProfile (l.144) recompte les motifs verspaetet/kein_traeger/wartet_mensch/wartet_fakt du Leitstand. Affichage seul, aucun routage changé, rien lu ni écrit au serveur (l.11). · Relu 18.12 (diff depuis f3a5952189) : la table vient de la porte katalogTor (katalogFuer/katalogTabelle ; AUS = profilVerteilungV2.json) ; vue par compte à plusieurs profils (meineSchritteSichtKonto) ; GF avec ses pas sous jumeau. Lecture seule, aucune écriture."
     ]
    ]
   },
@@ -7312,16 +7322,21 @@
    ]
   },
   "src/modules/tagesbericht/netzSteuerung.js": {
-   "lignes": 359,
+   "lignes": 369,
    "tranches": [
     [
      1,
-     300,
-     "Vue pure de la « Steuerung des Netzes » (serveur 20261201003100, clé zwilling:steuerung_1201, Leitung seule) : cycle brouillon + motif → Simulieren (jumeau 4 semaines, annoncé au serveur) → Übernehmen (55000 sans simulation) → versions/Zurücksetzen (l.6-9). ÉCHELLE DU NETZ 0–3 (STUFE_TEXT l.22 : 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch) ; garde-fous stufenGrenze (l.64 : paie → 0, élément protégé → max 1, sinon 3), stufeOptionen (l.70). steuerungElemente (l.81 : signaux, Abläufe, étapes, fonctions avec jours sans porteur), funktionSetzen, entwurfAuswerten (l.119 → p_werte/p_stufen), ergebnisKurz/Zeilen (gestes, Einspruch, cloches par palier/fonction, plafonds par lauf et par destinataire), versionZeilen, GLOBAL_FELDER (l.222 : testmodus, stufe_max, einspruch_stunden 1–168, max_aktionen/max_glocken_pro_lauf, stufen_standard ≤ 1 global, paliers 1–60 Werktage). Les écritures sont tagesbericht.netzSteuerungUebernehmen/Zuruecksetzen (netzVorschlaege.js:446-457)."
+     78,
+     "Vue pure de la « Steuerung des Netzes » (serveur 20261201003100, clé zwilling:steuerung_1201, Leitung seule) : cycle brouillon + motif → Simulieren (jumeau 4 semaines, annoncé au serveur) → Übernehmen (55000 sans simulation) → versions/Zurücksetzen (l.6-9). ÉCHELLE DU NETZ 0–3 (STUFE_TEXT l.22 : 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch) ; garde-fous stufenGrenze (l.64 : paie → 0, élément protégé → max 1, sinon 3), stufeOptionen (l.70). steuerungElemente (l.81 : signaux, Abläufe, étapes, fonctions avec jours sans porteur), funktionSetzen, entwurfAuswerten (l.119 → p_werte/p_stufen), ergebnisKurz/Zeilen (gestes, Einspruch, cloches par palier/fonction, plafonds par lauf et par destinataire), versionZeilen, GLOBAL_FELDER (l.222 : testmodus, stufe_max, einspruch_stunden 1–168, max_aktionen/max_glocken_pro_lauf, stufen_standard ≤ 1 global, paliers 1–60 Werktage). Les écritures sont tagesbericht.netzSteuerungUebernehmen/Zuruecksetzen (netzVorschlaege.js:446-457). · Relu 18.12 (diff depuis 05e4c58f44) : VERNETZUNG V2 — stufenGrenze lit le plafond du lecteur unique (leserAn, netzGrenzeMax) ; stufenGrenzeVernetzt rend le texte. Lecture seule, aucune écriture."
     ],
     [
-     301,
-     359,
+     79,
+     310,
+     "Vue pure de la « Steuerung des Netzes » (serveur 20261201003100, clé zwilling:steuerung_1201, Leitung seule) : cycle brouillon + motif → Simulieren (jumeau 4 semaines, annoncé au serveur) → Übernehmen (55000 sans simulation) → versions/Zurücksetzen (l.6-9). ÉCHELLE DU NETZ 0–3 (STUFE_TEXT l.22 : 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch) ; garde-fous stufenGrenze (l.64 : paie → 0, élément protégé → max 1, sinon 3), stufeOptionen (l.70). steuerungElemente (l.81 : signaux, Abläufe, étapes, fonctions avec jours sans porteur), funktionSetzen, entwurfAuswerten (l.119 → p_werte/p_stufen), ergebnisKurz/Zeilen (gestes, Einspruch, cloches par palier/fonction, plafonds par lauf et par destinataire), versionZeilen, GLOBAL_FELDER (l.222 : testmodus, stufe_max, einspruch_stunden 1–168, max_aktionen/max_glocken_pro_lauf, stufen_standard ≤ 1 global, paliers 1–60 Werktage). Les écritures sont tagesbericht.netzSteuerungUebernehmen/Zuruecksetzen (netzVorschlaege.js:446-457). (suite, lignes 79-310 inchangées depuis la lecture)"
+    ],
+    [
+     311,
+     369,
      "zurueckZiel (l.289 : une ligne née après la version visée est ramenée à 1, paie à 0 — l.298) ; rapport jours × rôles berichtTabelle (l.311), BERICHT_ECHT_TEXT et berichtAnsichten (l.348 : Testmodus, Echtbetrieb « keiner/jeder angenommen »). Pur, aucune écriture."
     ]
    ]
@@ -7337,17 +7352,17 @@
    ]
   },
   "src/modules/tagesbericht/netzVorschlaege.js": {
-   "lignes": 578,
+   "lignes": 579,
    "tranches": [
     [
      1,
      290,
-     "Porte du Netz (clé tagesbericht:netz) : « rien ne démarre seul » côté client (l.5). netzRepository : lesen (l.60), entscheiden (l.63 tagesbericht_netz_vorschlag_entscheiden), echtStatus (l.67), stand + leitstand (l.68). Textes Echtbetrieb (l.52-56 : « frei » automatique, neu/geändert demande, Lohn seulement proposé). standText (l.90), tables EREIGNIS_TEXT (faits D2 par groupe : fuhrpark, rechnung, plan, material…), GLOCKE_TEXT (types de cloches lus comme événements l.172), kalenderZeitraum, vorschlagText (l.240 : starten/melden/beenden). Début du garde NACHTRAGEN en localStorage (l.289)."
+     "Porte du Netz (clé tagesbericht:netz) : « rien ne démarre seul » côté client (l.5). netzRepository : lesen (l.60), entscheiden (l.63 tagesbericht_netz_vorschlag_entscheiden), echtStatus (l.67), stand + leitstand (l.68). Textes Echtbetrieb (l.52-56 : « frei » automatique, neu/geändert demande, Lohn seulement proposé). standText (l.90), tables EREIGNIS_TEXT (faits D2 par groupe : fuhrpark, rechnung, plan, material…), GLOCKE_TEXT (types de cloches lus comme événements l.172), kalenderZeitraum, vorschlagText (l.240 : starten/melden/beenden). Début du garde NACHTRAGEN en localStorage (l.289). · Relu 18.12 (diff depuis c9b2e63b5e) : import ligne 26 (katalogTor, altWeg1217, vorabRpc) ; lesen() filtre les anciens Modelle (ohneAlteAblaeufe) ; netz_zwilling_verlauf passe par la garde vorabRpc (REGEL.LEITUNG) ; jumeauVerlauf sous clé. Lectures seulement : aucune écriture nouvelle, les appels d'écriture sont les mêmes, décalés d'une ligne."
     ],
     [
      291,
-     578,
-     "annehmen (l.321) : départ existant gesten.starten (l.332) puis décision angenommen (l.337), idempotence localStorage 14 jours ; verwerfen (l.351) ; vieillissement sans verworfen automatique (NETZ_ALT_TAGE 14, nachAlter l.371). Repositories : verbindungen (lecture l.404, entscheiden l.412 bornée 0–1), steuerung (verlauf l.438-439, versionen l.443, simulationMelden l.446, anwenden l.452 exige la simulation, zurueck l.457, fortsetzen l.462 netz_echt_fortsetzen), schutzListe (l.479), einstufung (lesen l.488, einstufen l.491 « frei » exige bestaetigt), automatik (l.500), messung (l.507), leitung (lesen l.519, entscheiden l.523 sur UN jeton pt_…). Clés des liens S100–S112 lues par schalterAn (l.533-566), fristText ADAC/Miete (l.573)."
+     579,
+     "annehmen (l.321) : départ existant gesten.starten (l.332) puis décision angenommen (l.337), idempotence localStorage 14 jours ; verwerfen (l.351) ; vieillissement sans verworfen automatique (NETZ_ALT_TAGE 14, nachAlter l.371). Repositories : verbindungen (lecture l.404, entscheiden l.412 bornée 0–1), steuerung (verlauf l.438-439, versionen l.443, simulationMelden l.446, anwenden l.452 exige la simulation, zurueck l.457, fortsetzen l.462 netz_echt_fortsetzen), schutzListe (l.479), einstufung (lesen l.488, einstufen l.491 « frei » exige bestaetigt), automatik (l.500), messung (l.507), leitung (lesen l.519, entscheiden l.523 sur UN jeton pt_…). Clés des liens S100–S112 lues par schalterAn (l.533-566), fristText ADAC/Miete (l.573). · Relu 18.12 (diff depuis c9b2e63b5e) : import ligne 26 (katalogTor, altWeg1217, vorabRpc) ; lesen() filtre les anciens Modelle (ohneAlteAblaeufe) ; netz_zwilling_verlauf passe par la garde vorabRpc (REGEL.LEITUNG) ; jumeauVerlauf sous clé. Lectures seulement : aucune écriture nouvelle, les appels d'écriture sont les mêmes, décalés d'une ligne."
     ]
    ]
   },
@@ -7452,21 +7467,21 @@
    ]
   },
   "src/modules/tagesbericht/repository.js": {
-   "lignes": 703,
+   "lignes": 706,
    "tranches": [
     [
      1,
-     210,
-     "En-tête-contrat de la porte : lots 5 (Stand/Erinnerung : RPC puis message Team au nom de l'expéditeur, puis canal), A+2/A+2b (Datenschutz), G3 (Lernen, droit sonder.tagesbericht_lernen_entscheiden), D2 (Vertretung, PT409→KONFLIKT_CODE), G1 (Auftrag), F2 (Vorschlag, toujours soi). fehlerAus (l.145) traduit PT409/42501/22023/55000 (textes Probelauf/Steuerung sous netz:cockpit_1202). demoAktiv (l.136), tagNutzlast (l.191). Aucune paie importée."
-    ],
-    [
      211,
-     460,
-     "tagesberichtRepository : lectures (lesen l.215, team, stamm, stand, vorrat, hinweis, angaben, auskunft, auftraege, mein_zwilling) ; écritures tag_schreiben (l.222), stamm_schreiben (l.238), erinnern (l.252) + envoi Team (teamSendenEcht) + kanalVermerken, hinweis_bestaetigen (l.298), hinweis_angaben_schreiben (l.313), text_schwaerzen (l.330), auftrag_abteilung_setzen (l.336), auftrag_anlegen (l.342), zwilling_mein_zwilling_spiegeln avant la lecture par profil (l.361, écrit zwilling_fakten), auftrag_uebernehmen (l.369), herkunft_setzen (l.395), vorschlag_abwahl (l.401). G3 : lernQuellenLesen (l.425) lit chaque rapport ; démo lernen."
+     "En-tête-contrat de la porte : lots 5 (Stand/Erinnerung : RPC puis message Team au nom de l'expéditeur, puis canal), A+2/A+2b (Datenschutz), G3 (Lernen, droit sonder.tagesbericht_lernen_entscheiden), D2 (Vertretung, PT409→KONFLIKT_CODE), G1 (Auftrag), F2 (Vorschlag, toujours soi). fehlerAus (l.145) traduit PT409/42501/22023/55000 (textes Probelauf/Steuerung sous netz:cockpit_1202). demoAktiv (l.136), tagNutzlast (l.191). Aucune paie importée. · Relu 18.12 (diff depuis 8113e575a1) : import freigabe1216 (l.114) ; meinZwillingLesen refuse avant l'envoi si la porte n'est pas libérée (vorabGesperrt) et retient le refus (refusMerken). Lecture seule ; les appels d'écriture sont les mêmes, décalés de 1 à 3 lignes."
     ],
     [
-     461,
-     703,
+     212,
+     463,
+     "tagesberichtRepository : lectures (lesen l.215, team, stamm, stand, vorrat, hinweis, angaben, auskunft, auftraege, mein_zwilling) ; écritures tag_schreiben (l.222), stamm_schreiben (l.238), erinnern (l.252) + envoi Team (teamSendenEcht) + kanalVermerken, hinweis_bestaetigen (l.298), hinweis_angaben_schreiben (l.313), text_schwaerzen (l.330), auftrag_abteilung_setzen (l.336), auftrag_anlegen (l.342), zwilling_mein_zwilling_spiegeln avant la lecture par profil (l.361, écrit zwilling_fakten), auftrag_uebernehmen (l.369), herkunft_setzen (l.395), vorschlag_abwahl (l.401). G3 : lernQuellenLesen (l.425) lit chaque rapport ; démo lernen. · Relu 18.12 (diff depuis 8113e575a1) : import freigabe1216 (l.114) ; meinZwillingLesen refuse avant l'envoi si la porte n'est pas libérée (vorabGesperrt) et retient le refus (refusMerken). Lecture seule ; les appels d'écriture sont les mêmes, décalés de 1 à 3 lignes."
+    ],
+    [
+     464,
+     706,
      "G3 lernen_annehmen (l.471) et _ablehnen (l.487). D2 vertretungRpc (l.524) : lesen, plan, fenster_schreiben (l.527), kann_nicht (l.528) ; rangSetzen/geteiltSetzen (l.559/563) passent par stamm_schreiben. Canal Team : kanalVermerken deux essais (l.589, rpc l.594), teamSendenEcht → dispoNachrichtenRepository.senden (l.615, cloche du message direct). Ziele : ziele_schreiben (l.650), messpunkt (l.655), zielbezug (l.665), lectures jauge/auszuege. A+3 stufen_schwaerzen (l.700). Aucun niveau d'autonomie lu, aucun événement émis hors cloche Team."
     ]
    ]

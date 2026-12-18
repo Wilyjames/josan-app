@@ -226,7 +226,7 @@
    ],
    "endSignal": {
     "name": "ende:abwesenheit_ersatz (nur Katalog-Form; die Kette selbst meldet kein Ende-Signal)",
-    "beleg": "src/lib/zwilling/katalog.js:257"
+    "beleg": "src/lib/zwilling/katalog.js:258"
    },
    "weiter": [],
    "weiter_soll": [
@@ -2160,21 +2160,21 @@
    "id": "RW3",
    "art": "gelesen_ohne_wirkung",
    "regler": "autopilot_stufen_lesen Stufe 5",
-   "beleg": "src/lib/autopilot/autopilot.js:51",
+   "beleg": "src/lib/autopilot/autopilot.js:52",
    "anschluss_de": "AUTOPILOT_REGEL kennt nur 2/3/4; Stufe 5 (lernt selbst) wirkt wie 4 - eigene Regel (z.B. Vorschlag aus Erfahrung/Statistik) anschliessen."
   },
   {
    "id": "RW4",
    "art": "gelesen_ohne_wirkung",
    "regler": "autopilot_stufen_lesen nach Aenderung im Regler",
-   "beleg": "src/lib/autopilot/autopilot.js:82",
+   "beleg": "src/lib/autopilot/autopilot.js:91",
    "anschluss_de": "Stufen werden nur beim Wechsel AUS->AN gelesen; nach Aenderung der Stufe (Regler) bis zum Neuladen veraltet - bei Karten-Refresh (5 min) oder nach Regler-Ja neu lesen."
   },
   {
    "id": "RW5",
    "art": "gelesen_ohne_wirkung",
    "regler": "katalog niveauDefaut / NIVEAU_MAX",
-   "beleg": "src/lib/zwilling/katalog.js:76",
+   "beleg": "src/lib/zwilling/katalog.js:77",
    "anschluss_de": "Katalog-Standard reicht nur bis 3; Stufen 4/5 sind im Katalog nicht darstellbar - NIVEAU_MAX an STUFEN 1-5 angleichen."
   },
   {
@@ -2338,49 +2338,49 @@
    "id": "abwesenheit_ersatz",
    "urteil": "ersetzt",
    "durch": "D5.ketten.ersatzVorbereiten",
-   "beleg": "src/lib/zwilling/katalog.js:91"
+   "beleg": "src/lib/zwilling/katalog.js:92"
   },
   {
    "id": "neue_baustelle",
    "urteil": "ersetzt",
    "durch": "D5.ketten.neuerAuftrag",
-   "beleg": "src/lib/zwilling/katalog.js:92"
+   "beleg": "src/lib/zwilling/katalog.js:93"
   },
   {
    "id": "neueinstellung",
    "urteil": "ersetzt",
    "durch": "D5.ketten.aufnahme",
-   "beleg": "src/lib/zwilling/katalog.js:93"
+   "beleg": "src/lib/zwilling/katalog.js:94"
   },
   {
    "id": "baustellenende",
    "urteil": "ersetzt",
    "durch": "D5.ketten.baustellenende",
-   "beleg": "src/lib/zwilling/katalog.js:94"
+   "beleg": "src/lib/zwilling/katalog.js:95"
   },
   {
    "id": "audit_probe",
    "urteil": "ersetzt",
    "durch": "D5.ketten.auditProbe",
-   "beleg": "src/lib/zwilling/katalog.js:95"
+   "beleg": "src/lib/zwilling/katalog.js:96"
   },
   {
    "id": "nachweis_ablauf",
    "urteil": "ersetzt",
    "durch": "D5.ketten.erneuerungNachweis",
-   "beleg": "src/lib/zwilling/katalog.js:96"
+   "beleg": "src/lib/zwilling/katalog.js:97"
   },
   {
    "id": "fuehrerschein_kontrolle",
    "urteil": "ersetzt",
    "durch": "D5.ketten.erneuerungFuehrerschein",
-   "beleg": "src/lib/zwilling/katalog.js:98"
+   "beleg": "src/lib/zwilling/katalog.js:99"
   },
   {
    "id": "monatsabschluss_lohn",
    "urteil": "veraltet",
    "durch": null,
-   "beleg": "src/lib/zwilling/katalog.js:122"
+   "beleg": "src/lib/zwilling/katalog.js:123"
   }
  ],
  "schreibgesten": [

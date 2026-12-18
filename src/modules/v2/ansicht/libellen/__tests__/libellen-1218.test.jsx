@@ -71,3 +71,96 @@ describe("clé", () => {
     }
   });
 });
+
+// ------------------------------------------------------------------------------------------------
+//  3b-2 : montage dans les écrans V1 — Wochenplan (planHost), Machbarkeit, Digitaler Zwilling, Kraftstoff
+// ------------------------------------------------------------------------------------------------
+import { deckungAusAbdeckung, machbarkeitAusErgebnis, berichteAusGesamt, kraftstoffAusAnfragen } from "../modell.js";
+import { PlanMitAbdeckung, wocheIndex } from "../PlanAbdeckung.jsx";
+import { PlanZwilling as PlanHost } from "../../planHost.jsx";
+import { WochePruefenErgebnis } from "../../../../einsatzsteuerung/components/WochePruefen.jsx";
+import { execFileSync } from "node:child_process";
+import KraftstoffZwillingPanel from "../../../../zwillingRegler/verhalten/KraftstoffZwilling.jsx";
+
+const BASIS = "5d2a49b44b";
+const amBasis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
+const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
+const HOSTS = {
+  "src/modules/v2/ansicht/planHost.jsx": "concept:v2_libellen_1218",
+  "src/modules/einsatzsteuerung/components/WochePruefen.jsx": "machbarkeitAusErgebnis(e)",
+  "src/modules/tagesbericht/components/TeamCockpit.jsx": "berichteAusGesamt(daten.gesamt)",
+  "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx": "kraftstoffAusAnfragen(anfragen)",
+};
+
+describe("3b-2 · depuis les valeurs DÉJÀ calculées par l'hôte", () => {
+  it("Deckung : en calcul → aucune ligne ; non mesuré → nicht gemessen ; la première semaine en déficit", () => {
+    expect(deckungAusAbdeckung(null)).toBe(null);
+    expect(deckungAusAbdeckung({ rechnet: true })).toBe(null);
+    expect(deckungAusAbdeckung({ stand: "nicht gemessen", wochen: [] }).libell.zahl).toBe("nicht gemessen");
+    const d = deckungAusAbdeckung({ stand: "gemessen", wochen: [{ kw: 51, defizit: 0, unsicher: 0 }, { kw: 52, defizit: 53, unsicher: 2 }] });
+    expect(d.libell).toMatchObject({ satz: "53 Personentage fehlen rechnerisch", zahl: "KW 52 · nach Funktion", aktion: "Nach Tag aufteilen" });
+    expect(d.woche.kw).toBe(52);
+    expect(deckungAusAbdeckung({ wochen: [{ kw: 51, defizit: 0, unsicher: 3 }] }).libell).toMatchObject({ satz: "KW 51 rechnerisch gedeckt", zahl: "3 Personentage unsicher" });
+  });
+  it("Machbarkeit : `fehlen` présent = commun lancé ; absent = « einzeln » ; non lu → nicht gemessen", () => {
+    expect(machbarkeitAusErgebnis({ gelesen: true, posten: 6, fehlen: 2, zeilen: [] })).toMatchObject({ satz: "6 offene Stellen gemeinsam geprüft", zahl: "4 von 6 Posten gemeinsam besetzbar · 2 fehlen" });
+    expect(machbarkeitAusErgebnis({ gelesen: true, posten: 6, zeilen: [] }).zahl).toBe("gemeinsame Besetzung noch offen");
+    expect(machbarkeitAusErgebnis({ gelesen: false }).zahl).toBe("nicht gemessen");
+  });
+  it("R53 depuis le Cockpit : 43 / 176 → 24 %, 133 offen ; jamais un reste négatif", () => {
+    expect(berichteAusGesamt({ erfasst: 43, soll: 176, offen: 20 })).toMatchObject({ satz: "43 von 176 Berichtstagen erfasst", zahl: "24 % · 133 offen", umfang: "20 schon fällig" });
+    expect(berichteAusGesamt({ erfasst: 5, soll: 4, offen: 0 }).zahl).toMatch(/· 0 offen$/);
+    expect(berichteAusGesamt(null).zahl).toBe("nicht gemessen");
+  });
+  it("R54 depuis les Anfragen : Beleg « fehlt » ignoré, montant absent ≠ 0 ; non lu → nicht gelesen", () => {
+    const a = (st, b) => ({ beleg: { status: st, belegBetrag: b } });
+    expect(kraftstoffAusAnfragen([a("eingereicht", null), a("geprueft", 0), a("geprueft", "12.5"), a("fehlt", null), {}])).toMatchObject({ satz: "Gesamtkosten offen", zahl: "1 Betrag fehlt · bekannt: 12,50 € · 1 × 0 € (erfasst)" });
+    expect(kraftstoffAusAnfragen(Array.from({ length: 7 }, () => a("eingereicht", null))).zahl).toBe("7 Beträge fehlen · kein Betrag bekannt");
+    expect(kraftstoffAusAnfragen(null).zahl).toBe("nicht gelesen");
+  });
+});
+
+describe("3b-2 · les hôtes", () => {
+  it("AUS : planHost rend l'élément d'hier ; WochePruefenErgebnis rend le même HTML", () => {
+    karte({});
+    const p = { an: false, weeks: [] };
+    const el = PlanHost(p);
+    expect(el.type).not.toBe(PlanMitAbdeckung);
+    expect(r(el)).toBe("");
+    const e = { gelesen: true, posten: 6, fehlen: 2, luecken: 1, zeilen: [{ block: "b", iso: "2026-12-14", code: "SV", baustelle: "Baustelle A", label: "SV", status: "luecke", offen: 1, fehlt: 1, mobilisierbar: 0, zuBestaetigen: 0, vorbehalt: [] }] };
+    const aus = r(h(WochePruefenErgebnis, { ergebnis: e }));
+    expect(aus).not.toContain("v2.libell");
+    karte({ [V2_LIBELLEN]: "an" });
+    const an = r(h(WochePruefenErgebnis, { ergebnis: e }));
+    expect(an).toContain("6 offene Stellen gemeinsam geprüft");
+    expect(an).toContain('data-ort="machbarkeit"');
+    expect(an.endsWith(aus)).toBe(true);
+  });
+  it("AN : le Wochenplan reçoit la prévision passée (aucun second calcul) et la ligne Deckung ; geste = la semaine du plan", () => {
+    karte({ [V2_LIBELLEN]: "an" });
+    const el = PlanHost({ an: false, weeks: [] });
+    expect(el.type).toBe(PlanMitAbdeckung);
+    const html = r(h(PlanMitAbdeckung, { an: false, weeks: [{ monday: "2026-12-14" }, { monday: "2026-12-21" }], waehlen: () => {}, abdeckung: { stand: "gemessen", wochen: [{ kw: 52, defizit: 4, unsicher: 0 }] } }));
+    expect(html).toContain("4 Personentage fehlen rechnerisch");
+    expect(html).toContain('data-ort="wochenplan"');
+    expect(html).toContain("v2-libell-aktion");
+    expect(wocheIndex([{ monday: "2026-12-14" }, { monday: "2026-12-21" }], 52)).toBe(1);
+    expect(r(h(PlanMitAbdeckung, { an: false, weeks: [], abdeckung: { rechnet: true } }))).toBe("");
+  });
+  it("Kraftstoff : AUS → le panneau d'hier (null hors profil) ; AN → la ligne R54 même hors profil Kraftstoff, rien sans Anfragen", () => {
+    const A = [{ beleg: { status: "eingereicht", belegBetrag: null } }];
+    karte({});
+    expect(KraftstoffZwillingPanel({ drole: "leitung", anfragen: A, an: false })).toBe(null);
+    karte({ [V2_LIBELLEN]: "an" });
+    expect(r(KraftstoffZwillingPanel({ drole: "leitung", anfragen: A, an: false }))).toContain("Gesamtkosten offen");
+    expect(KraftstoffZwillingPanel({ drole: "leitung", anfragen: [], an: false })).toBe(null);
+  });
+  it("montés en complétant des lignes existantes : nombre de lignes = la base, relais présent", () => {
+    for (const [p, marke] of Object.entries(HOSTS)) {
+      const s = lies(p);
+      expect(s.split("\n").length, p).toBe(amBasis(p).split("\n").length);
+      expect(s, p).toContain(marke);
+    }
+    for (const p of ["src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"]) expect(lies(p), p).toBe(amBasis(p));
+  });
+});

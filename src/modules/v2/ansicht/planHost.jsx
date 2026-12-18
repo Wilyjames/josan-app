@@ -5,9 +5,9 @@
 // ============================================================
 import { PlanZwilling as PlanZwillingHeute } from "../../zwillingRegler/verhalten/AppZwilling.jsx";
 import { v2WochenplanAn } from "./schalter.js";
-import { V2WochenplanBand } from "./V2WochenplanBand.jsx"; import { v2TerrainLeitungDazu } from "./terrain/V2TerrainLeitung.jsx"; import { appStandMelden } from "../anschluss/appStand.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 AN → l'état déjà chargé va aux écrans V2 (AUS : rien) */
+import { V2WochenplanBand } from "./V2WochenplanBand.jsx"; import { v2TerrainLeitungDazu } from "./terrain/V2TerrainLeitung.jsx"; import { appStandMelden } from "../anschluss/appStand.js"; import { libellenAn } from "./libellen/schalter.js"; import { PlanMitAbdeckung } from "./libellen/PlanAbdeckung.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 AN → l'état déjà chargé va aux écrans V2 (AUS : rien) */
 
 export function PlanZwilling(p) { appStandMelden(p);
-  const heute = <PlanZwillingHeute {...p} />;
+  const heute = libellenAn() ? <PlanMitAbdeckung {...p} /> : <PlanZwillingHeute {...p} />;   /* V2-TERRAIN 3b-2 : concept:v2_libellen_1218 AN → la ligne Deckung, la prévision calculée une fois ; AUS : l'élément d'hier */
   return v2TerrainLeitungDazu(v2WochenplanAn() ? <><V2WochenplanBand />{heute}</> : heute, { ort: "plan" });   /* V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 AN → les verdicts du jour en cartes, au téléphone ; AUS : l'élément tel quel */
 }

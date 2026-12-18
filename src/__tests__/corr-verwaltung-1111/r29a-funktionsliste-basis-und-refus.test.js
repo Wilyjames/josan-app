@@ -14,6 +14,7 @@
 //  que P069-11). Attendu : le refus se lit dans la carte où l'on a cliqué.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { einSkript } from "../mod-gemeinsam-1111/_chromium.js";   // LOT 3d : un seul morceau
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import process from "node:process";
@@ -36,10 +37,12 @@ window.__rufe = [];
 window.__start = (stamm, refus) => createRoot(document.getElementById("w")).render(createElement(F, { stammdaten: stamm, qualis: [], wochen: [], heute: "2026-11-11", maFunktionen: null, darfSchreiben: true, toast: () => {},
   onUebernehmen: async (a) => { window.__rufe.push(JSON.parse(JSON.stringify(a))); if (window.__refus) throw new Error(window.__refus); return {}; },
   onZuruecknehmen: async () => ({}) }));`);
-    const { build } = await import("rolldown");
-    await build({ input: eintrag, cwd: WURZEL, platform: "browser", logLevel: "silent",
-      define: { "process.env.NODE_ENV": JSON.stringify("production"), "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": JSON.stringify("production") },
-      moduleTypes: { ".js": "jsx" }, output: { file: path.join(dir, "b.js"), format: "iife" } });   // r29a 16.11 : l'entrée tire backendFlag.js en STATIQUE — sinon rolldown garde un 2e chunk (supabase) et refuse le format IIFE ; mesuré : codeSplitting:false / inlineDynamicImports ne suffisent pas
+    const { rolldown } = await import("rolldown");
+    writeFileSync(path.join(dir, "b.js"), await einSkript((zusatz) => rolldown({ input: eintrag, cwd: WURZEL, platform: "browser", logLevel: "silent",
+      transform: { define: { "process.env.NODE_ENV": JSON.stringify("production"), "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": JSON.stringify("production") } },   // LOT 3d : rolldown 1.x lit define ici (au premier niveau : ignoré, avec avertissement)
+      moduleTypes: { ".js": "jsx" },
+      // LOT 3d : le graphe de FunktionsListe tire du CSS et le worker de pdf.js (?worker, ?url) : modules vides, comme mod-gemeinsam-1111/_chromium.js
+      plugins: [...zusatz, { name: "leer", resolveId: (src) => (/\?(url|raw|worker|inline)$/.test(src) ? "\0leer:" + src : null), load: (id) => (/\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null) }] })));   // LOT 3d : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)   // r29a 16.11 : l'entrée tire backendFlag.js en STATIQUE — sinon rolldown garde un 2e chunk (supabase) et refuse le format IIFE ; mesuré : codeSplitting:false / inlineDynamicImports ne suffisent pas
     const { chromium } = await import("playwright");
     browser = await chromium.launch({ ...(PFAD ? { executablePath: PFAD } : {}), args: ["--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });

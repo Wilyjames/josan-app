@@ -316,12 +316,12 @@
    ]
   },
   "src/modules/planspiel1215/gesten/index.js": {
-   "lignes": 79,
+   "lignes": 93,
    "tranches": [
     [
      1,
-     79,
-     "GESTEN-Tabelle der Planspiel-Einstellungen: soll (zwilling_leitstand_soll_setzen), selbst (zwilling_selbststaendigkeit_setzen, Stufe 1-5 global/Bereich, nur Geschaeftsfuehrung), fristen (zwilling_frist_setzen), vertretung (zwilling_vertretung_setzen), netz (netz_steuerung_simulation_melden + netz_steuerung_anwenden). GRAU: Lohn, Machbarkeit (Mensch entscheidet), Lexoffice (nie automatisch) nie einstellbar (Zeile 50-59); zuordnen (68) bildet Maquette-Schluessel auf Gesten ab, lohn/paie/glied.6 grau (73), autopilot.domaene.geld -> Lexoffice grau (72)."
+     93,
+     "GESTEN-Tabelle der Planspiel-Einstellungen: soll (zwilling_leitstand_soll_setzen), selbst (zwilling_selbststaendigkeit_setzen, Stufe 1-5 global/Bereich, nur Geschaeftsfuehrung), fristen (zwilling_frist_setzen), vertretung (zwilling_vertretung_setzen), netz (netz_steuerung_simulation_melden + netz_steuerung_anwenden). GRAU: Lohn, Machbarkeit (Mensch entscheidet), Lexoffice (nie automatisch) nie einstellbar (Zeile 50-59); zuordnen (68) bildet Maquette-Schluessel auf Gesten ab, lohn/paie/glied.6 grau (73), autopilot.domaene.geld -> Lexoffice grau (72). · Nachgelesen 18.12 (Diff seit 0674587441): REPRISE 16.12 — neue Geste autonomie (zwilling_autonomie_setzen über reglerPorten().autonomieSetzen, bestehende Tür, nur Geschäftsführung); zuordnen kennt autonomie.*, soll.bestaetigen/zurueck/alle (planspiel:soll_gesten_1217), autopilot.stufe.* (Geste selbst) und netz.signal.* (Geste netz) — nur wenn der Host die Zeilen hinzufügt (Schlüssel AN)."
     ]
    ]
   },
@@ -356,12 +356,12 @@
    ]
   },
   "src/modules/planspiel1215/gesten/soll.js": {
-   "lignes": 86,
+   "lignes": 170,
    "tranches": [
     [
      1,
-     86,
-     "Planspiel-Geste Ziel der Stunden: GESPERRT glied:1 (Vertrag) und glied:6 (Freigabe-Status, Lohn bleibt aussen, Zeile 20-21); pruefen Wertebereich 0<w<=1; zeilenNach/probe berechnen sollJeGliederVoll vorher/nachher fuer Bahnhof 2-7 ohne 6 (Zeile 61); ja (76) nur Leitung mit sollRegeln, ruft leitstandPorten().sollSetzen -> RPC zwilling_leitstand_soll_setzen (Zeile 82). Zielwerte, keine Autonomiestufe."
+     170,
+     "Planspiel-Geste Ziel der Stunden: GESPERRT glied:1 (Vertrag) und glied:6 (Freigabe-Status, Lohn bleibt aussen, Zeile 20-21); pruefen Wertebereich 0<w<=1; zeilenNach/probe berechnen sollJeGliederVoll vorher/nachher fuer Bahnhof 2-7 ohne 6 (Zeile 61); ja (76) nur Leitung mit sollRegeln, ruft leitstandPorten().sollSetzen -> RPC zwilling_leitstand_soll_setzen (Zeile 82). Zielwerte, keine Autonomiestufe. · Nachgelesen 18.12 (Diff seit aebd8d82f0): PLANSPIEL A2 (planspiel:soll_gesten_1217) — abgeleitetJeBahnhof/alleListe (rein, Regel des Leitstands); alleProbe schreibt nichts; alleJa ruft je Bahnhof denselben Setter leitstandPorten().sollSetzen (RPC zwilling_leitstand_soll_setzen), Halt beim ersten Nein; nie Bahnhof 1 und 6. D5: Geste zwillingRegler.leitstand_soll_setzen."
     ]
    ]
   },
@@ -376,67 +376,67 @@
    ]
   },
   "src/modules/planspiel1215/host/PlanspielTor.jsx": {
-   "lignes": 115,
+   "lignes": 191,
    "tranches": [
     [
      1,
-     121,
-     "Tor Planspiel in Mein Zwilling (Schalter concept:planspiel_1215): laedt planspiel.gen.js und spaet.js per import() erst bei Oeffnen des Reiters, appDatenLaden fuellt die Stadt aus bestehenden Lesungen, PlanspielBuehne haengt Container ein, setzt app.blick (ausnahmen/einstellen) und ruft neuMalen nach jeder Lesung. Schreibt nichts."
+     197,
+     "Tor Planspiel in Mein Zwilling (Schalter concept:planspiel_1215): laedt planspiel.gen.js und spaet.js per import() erst bei Oeffnen des Reiters, appDatenLaden fuellt die Stadt aus bestehenden Lesungen, PlanspielBuehne haengt Container ein, setzt app.blick (ausnahmen/einstellen) und ruft neuMalen nach jeder Lesung. Schreibt nichts. · Nachgelesen 18.12 (Diff seit f1677c774b): PUPITRE 1217 — altLaden (altWeg1217.gen.json, nur planspiel:pupitre_1217 AN) filtert alte Modelle v1; Steuerpult (pupitre/Pupitre.jsx) nur bei Schlüssel AN per import(); HOTFIX 16.12 Nacht-CSS und .seg2-Reiter; V2StadtTor. Kein Schreiben hier."
     ],
     [
-     122,
-     176,
+     198,
+     191,
      "Reiter-Stile, FINITION_CSS, PlanspielReiter nur fuer PLANSPIEL_PROFILE (Profil aus verlaufAkteur().drole), sonst altes Mein-Zwilling-Bild; mitPlanspiel umhuellt Inner nur wenn planspielAn() und nicht eingebettet. Reine Anzeige-Weiche, keine Stufe."
     ]
    ]
   },
   "src/modules/planspiel1215/host/appDaten.jsx": {
-   "lignes": 60,
+   "lignes": 107,
    "tranches": [
     [
      1,
-     60,
-     "appDatenLaden: liest Quellen (quellenLesen), alleLesen, rechteAus, werteAus (soll/regler/selbst), meineSchritte aus Ablaeufe-Leser (dran) oder Mein Zwilling, Fiche per import, einstellenBauen mit nachher-Neulesung; porten fuer Einstellen (soll, selbst, fristen, vertretung, netz); einstellenMontieren rendert <Einstellen/> per createRoot. Schreibt selbst nichts."
+     107,
+     "appDatenLaden: liest Quellen (quellenLesen), alleLesen, rechteAus, werteAus (soll/regler/selbst), meineSchritte aus Ablaeufe-Leser (dran) oder Mein Zwilling, Fiche per import, einstellenBauen mit nachher-Neulesung; porten fuer Einstellen (soll, selbst, fristen, vertretung, netz); einstellenMontieren rendert <Einstellen/> per createRoot. Schreibt selbst nichts. · Nachgelesen 18.12 (Diff seit 92a029a9c9): Lesen: autopilot_stufen_lesen (nur planspiel:autopilot_netz_1217 AN, nur Leitung), projekteDerWoche, Neulesen der Dossiers alle 60 s (dieselbe Lektüre, nur sichtbar); einstellenZusatz/sollZusatz/autopilotZusatz fügen Zeilen an (nur bei Schlüssel AN). Kein Schreiben: das Ja geht durch die bestehenden Gesten. · Nachgelesen 18.12 (2) (Diff seit 970af80c2d): JUMEAU LIVE 1218 · E2 — Import jumeauLiveAn/pulsRelesenBauen ; gezielte Neulesung (q._teil : nur die genannten Lektüren, autopilot_stufen_lesen nur wenn verlangt) ; der 60-s-Takt ruht, wenn der Puls lebt (puls.zeigen), sonst dieselbe Dossier-Lektüre und puls.gelesen() ; nachher liest nach einem « Ja » immer ALLES (laden.voll) ; app.pulsRelesen nur bei Schlüssel AN. Nur Lesen, kein Schreiben."
     ]
    ]
   },
   "src/modules/planspiel1215/host/einstellen/Einstellen.jsx": {
-   "lignes": 190,
+   "lignes": 193,
    "tranches": [
     [
      1,
-     74,
-     "Einstellen-Reiter einer Fiche (Anzeige): Farbstile, Zeile (grau = Lohn/Machbarkeit/Lexoffice nicht klickbar, Schloss), Regler-Komponente (Zeile 52) mit -/+ fuer Zahl oder Optionsknoepfe fuer stufe/wahl/schalter, gesperrte Optionen mit Schloss. Keine eigene Schreiblogik."
+     77,
+     "Einstellen-Reiter einer Fiche (Anzeige): Farbstile, Zeile (grau = Lohn/Machbarkeit/Lexoffice nicht klickbar, Schloss), Regler-Komponente (Zeile 52) mit -/+ fuer Zahl oder Optionsknoepfe fuer stufe/wahl/schalter, gesperrte Optionen mit Schloss. Keine eigene Schreiblogik. · Nachgelesen 18.12 (Diff seit aebd8d82f0): PLANSPIEL A3 — eine Zeile netz.signal.<regel> wählt ihre Stufe hier (netzWahl), sonst Entwurf des Hosts. Das Ja bleibt die Geste netz (simulieren → übernehmen)."
     ],
     [
-     75,
-     190,
-     "Einstellen-Hauptkomponente (76): zeilenFuer, Probe (probeMachen) fuer Admin/GF auch ohne gelesenes Recht, Ja nur bei z.darf === true und erfolgreicher Probe (Zeile 101, 132) mit Bestaetigungsdialog, jaMachen (103) schreibt ueber den Gesten-Adapter, Verlauf lokal mit Zuruecknehmen (111). Menschliche Eingabe der Leitung; der Stufenregler selbst wird hier gesetzt."
+     78,
+     193,
+     "Einstellen-Hauptkomponente (76): zeilenFuer, Probe (probeMachen) fuer Admin/GF auch ohne gelesenes Recht, Ja nur bei z.darf === true und erfolgreicher Probe (Zeile 101, 132) mit Bestaetigungsdialog, jaMachen (103) schreibt ueber den Gesten-Adapter, Verlauf lokal mit Zuruecknehmen (111). Menschliche Eingabe der Leitung; der Stufenregler selbst wird hier gesetzt. · Nachgelesen 18.12 (Diff seit aebd8d82f0): PLANSPIEL A3 — eine Zeile netz.signal.<regel> wählt ihre Stufe hier (netzWahl), sonst Entwurf des Hosts. Das Ja bleibt die Geste netz (simulieren → übernehmen)."
     ]
    ]
   },
   "src/modules/planspiel1215/host/einstellen/steuerung.js": {
-   "lignes": 240,
+   "lignes": 250,
    "tranches": [
     [
      1,
-     116,
-     "Reine Einstellen-Logik: normEinstellung (Lohn-Optionen zu, Zeile 50), LOHN_RE lohn|paie|vorschuss|soll.glied.6 grau (58), gesteFuer (Lohn zuerst grau, dann zuordnen, dann frist.<art>.<element>), eingabeAus bildet Schluessel soll.gesamt/glied, selbst.global, selbst.bereich.<x>, profil.<x>.vertretung, frist.*, netz.steuerung.* auf Gesten ab; zuruecknehmenEingabe (soll zuruecksetzen, Frist entfernen, Vertretung/Selbst auf vorher, Netz nie); grundNurLesen."
+     125,
+     "Reine Einstellen-Logik: normEinstellung (Lohn-Optionen zu, Zeile 50), LOHN_RE lohn|paie|vorschuss|soll.glied.6 grau (58), gesteFuer (Lohn zuerst grau, dann zuordnen, dann frist.<art>.<element>), eingabeAus bildet Schluessel soll.gesamt/glied, selbst.global, selbst.bereich.<x>, profil.<x>.vertretung, frist.*, netz.steuerung.* auf Gesten ab; zuruecknehmenEingabe (soll zuruecksetzen, Frist entfernen, Vertretung/Selbst auf vorher, Netz nie); grundNurLesen. · Nachgelesen 18.12 (Diff seit aebd8d82f0): eingabeAus kennt soll.bestaetigen/zurueck/alle (A2), autopilot.stufe.*/netz.signal.* (A3, a3Eingabe) und autonomie.<id>; zuruecknehmenEingabe für alle/autonomie; jaOptionen liest autonomie. Schreiben nur über die bestehenden Gesten (f.g.ja)."
     ],
     [
-     117,
-     240,
-     "zeilenFuer: jede Maquette-Einstellung ohne Gesten-Adapter oder ohne direkte Eingabe wird stand 'nicht' (Zeile 131: wird hier nicht eingestellt) — diese Regler der Stadt haben keine Wirkung; probeMachen ruft geste.probe ohne Schreiben; jaMachen verlangt darf und erfolgreiche Probe derselben Eingabe, ruft geste.ja (schreibt ueber RPC), dann nachher-Neulesung und Rueckweg-Eintrag; zuruecknehmen ruft geste.ja mit Rueckweg-Eingabe; wertText/schrittWert Anzeige."
+     126,
+     250,
+     "zeilenFuer: jede Maquette-Einstellung ohne Gesten-Adapter oder ohne direkte Eingabe wird stand 'nicht' (Zeile 131: wird hier nicht eingestellt) — diese Regler der Stadt haben keine Wirkung; probeMachen ruft geste.probe ohne Schreiben; jaMachen verlangt darf und erfolgreiche Probe derselben Eingabe, ruft geste.ja (schreibt ueber RPC), dann nachher-Neulesung und Rueckweg-Eintrag; zuruecknehmen ruft geste.ja mit Rueckweg-Eingabe; wertText/schrittWert Anzeige. · Nachgelesen 18.12 (Diff seit aebd8d82f0): eingabeAus kennt soll.bestaetigen/zurueck/alle (A2), autopilot.stufe.*/netz.signal.* (A3, a3Eingabe) und autonomie.<id>; zuruecknehmenEingabe für alle/autonomie; jaOptionen liest autonomie. Schreiben nur über die bestehenden Gesten (f.g.ja)."
     ]
    ]
   },
   "src/modules/planspiel1215/host/gestenBruecke.js": {
-   "lignes": 68,
+   "lignes": 296,
    "tranches": [
     [
      1,
-     68,
-     "Bruecke Stadt -> Gesten (window.PL_APP.einstellen): eingabeAus fuer soll.gesamt/glied 2-5,7 (nie 6), selbst.global/bereich, frist.*, profil.*.vertretung; netz.* hat hier keine Eingabe (null). einstellenBauen: art/darf/probe/ja; LOHN_RE grau (Zeile 40); ja ruft geste.ja mit profil/rechte (Zeile 62) und nachher-Neulesung. Schluessel ohne Geste: nur Probe in der Stadt, nichts gespeichert."
+     296,
+     "Bruecke Stadt -> Gesten (window.PL_APP.einstellen): eingabeAus fuer soll.gesamt/glied 2-5,7 (nie 6), selbst.global/bereich, frist.*, profil.*.vertretung; netz.* hat hier keine Eingabe (null). einstellenBauen: art/darf/probe/ja; LOHN_RE grau (Zeile 40); ja ruft geste.ja mit profil/rechte (Zeile 62) und nachher-Neulesung. Schluessel ohne Geste: nur Probe in der Stadt, nichts gespeichert. · Nachgelesen 18.12 (Diff seit c4d845953b): Rein: autonomieEinstellung/autonomieWert/einstellenZusatz (Stufe einer Katalogzeile, Lohn grau, Stufe 5 und über der Grenze gesperrt); sollQuellen/sollGestenWert/sollZusatz (A2, Bahnhof 2-5 und 7); a3Eingabe/a3Wert/autopilotZusatz/netzZusatz (A3: Autopilot = Selbstständigkeit des Bereichs über Geste selbst, Netz-Stufe 0-3 über Geste netz, Grenze vom Server, Lohn nie). Das einzige Schreiben bleibt f.g.ja (Zeile der Brücke), jaLesen wählt die Lektüre."
     ]
    ]
   },
@@ -451,47 +451,47 @@
    ]
   },
   "src/modules/planspiel1215/host/neuMalen.js": {
-   "lignes": 5,
+   "lignes": 12,
    "tranches": [
     [
      1,
-     5,
-     "neuMalen: setzt window.PL.motor.liveSetzen mit PL_APP.werte und malt die offene Frage der Stadt neu; Fehler werden geschluckt. Nur Anzeige."
+     12,
+     "neuMalen: setzt window.PL.motor.liveSetzen mit PL_APP.werte und malt die offene Frage der Stadt neu; Fehler werden geschluckt. Nur Anzeige. · Nachgelesen 18.12 (Diff seit 92a029a9c9): HOTFIX/FIDÉLITÉ 16.12 — die Karte wird nach den Lektüren neu gezeichnet; Dossiers und beobachtete Fakten werden angezeigt. Nur Anzeige."
     ]
    ]
   },
   "src/modules/planspiel1215/host/quellen.js": {
-   "lignes": 73,
+   "lignes": 77,
    "tranches": [
     [
      1,
-     73,
-     "LESER der Planspiel-Stadt: soll (zwilling_soll_lesen), regler (zwilling_regler_lesen), selbst (zwilling_selbststaendigkeit_lesen), meinZwilling, dossiers (ablaufGesten.liste: state:ketten + koordination), modelle nur Leitung (tagesbericht_ablaeufe_lesen) plus LESER_PLUS; quellenLesen parallel mit null bei Fehler, Schalterkarte; rechteAus: sollRegeln/reglerRegeln/selbstDarf aus Serverantwort, netzLeitung = master/chefin lokal (Zeile 64); schritteAus. Rein lesend."
+     77,
+     "LESER der Planspiel-Stadt: soll (zwilling_soll_lesen), regler (zwilling_regler_lesen), selbst (zwilling_selbststaendigkeit_lesen), meinZwilling, dossiers (ablaufGesten.liste: state:ketten + koordination), modelle nur Leitung (tagesbericht_ablaeufe_lesen) plus LESER_PLUS; quellenLesen parallel mit null bei Fehler, Schalterkarte; rechteAus: sollRegeln/reglerRegeln/selbstDarf aus Serverantwort, netzLeitung = master/chefin lokal (Zeile 64); schritteAus. Rein lesend. · Nachgelesen 18.12 (Diff seit 8cba4a8774): Neuer Leser autonomie: reglerPorten().autonomieLesen() nur für die Leitung; rechteAus.autonomieDarf aus darf_autonomie. Nur Lesen."
     ]
    ]
   },
   "src/modules/planspiel1215/host/quellenLeser.js": {
-   "lignes": 156,
+   "lignes": 188,
    "tranches": [
     [
      1,
      75,
-     "LESER_PLUS (leitstand, eskalation netz_eskalation_lesen, draehte, netzVerlauf 28 Tage, verteilung zwilling_katalog_stand, ereignisStarts, katalog zwilling_katalog_lesen, verteilungLesung, traeger nur unter concept:ablaeufe_v2_1216 und fix:nur_hauptprofil_1213) mit vielen Importen (autopilotAn/autopilotStufe, ZWILLING_GESCHUETZT, KATALOG_KETTEN, PROFIL_REGELKREISE); traegerOhneNamen entfernt Namen; ketteAus wie Leitstand."
+     "LESER_PLUS (leitstand, eskalation netz_eskalation_lesen, draehte, netzVerlauf 28 Tage, verteilung zwilling_katalog_stand, ereignisStarts, katalog zwilling_katalog_lesen, verteilungLesung, traeger nur unter concept:ablaeufe_v2_1216 und fix:nur_hauptprofil_1213) mit vielen Importen (autopilotAn/autopilotStufe, ZWILLING_GESCHUETZT, KATALOG_KETTEN, PROFIL_REGELKREISE); traegerOhneNamen entfernt Namen; ketteAus wie Leitstand. · Nachgelesen 18.12 (Diff seit 42da15917a): KORREKTUR 16.12 — ketteAus über das Modell des Leitstands (leitstandRechnen, zeitraumHotfix; unter hotfix:eine_quelle_1216 wocheQuelle), Cache je Lektüre; projekteDerWoche (echte Projekte, höchstens 3); verantwortung.js und Träger-Lektüre entfernt; signalPlanFuer (katalogTor). Nur Lesen und Rechnen."
     ],
     [
      76,
-     156,
-     "quellenFuer baut je Leser die Quellen: ablaeufe (Katalog V2 oder V2_1216 je Schalter), signale, regelkreis, wasWaere, fiche (soll ohne glied:6, geschuetzt ZWILLING_GESCHUETZT, Vertretung gesetzt), laeuft mit autopilot { an: autopilotAn('netz'), stufe: autopilotStufe('netz') } (Zeile 145) — nur die Domaene netz wird gelesen —, stufe5An aus Schalter zwilling:stufe5_1213, geschichten. modelleFuerFiche nur bei netz:profil_verteilung_1207 und netz:profil_empfang_1206. Rein lesend."
+     188,
+     "quellenFuer baut je Leser die Quellen: ablaeufe (Katalog V2 oder V2_1216 je Schalter), signale, regelkreis, wasWaere, fiche (soll ohne glied:6, geschuetzt ZWILLING_GESCHUETZT, Vertretung gesetzt), laeuft mit autopilot { an: autopilotAn('netz'), stufe: autopilotStufe('netz') } (Zeile 145) — nur die Domaene netz wird gelesen —, stufe5An aus Schalter zwilling:stufe5_1213, geschichten. modelleFuerFiche nur bei netz:profil_verteilung_1207 und netz:profil_empfang_1206. Rein lesend. · Nachgelesen 18.12 (Diff seit 42da15917a): KORREKTUR 16.12 — ketteAus über das Modell des Leitstands (leitstandRechnen, zeitraumHotfix; unter hotfix:eine_quelle_1216 wocheQuelle), Cache je Lektüre; projekteDerWoche (echte Projekte, höchstens 3); verantwortung.js und Träger-Lektüre entfernt; signalPlanFuer (katalogTor). Nur Lesen und Rechnen."
     ]
    ]
   },
   "src/modules/planspiel1215/host/schalter.js": {
-   "lignes": 30,
+   "lignes": 90,
    "tranches": [
     [
      1,
-     30,
-     "Schalter concept:planspiel_1215 (planspielAn, AUS = altes Mein Zwilling), PLANSPIEL_PROFILE (15 Bueroprofile inkl. lohn), PLANSPIEL_LEITUNG chefin/master; ABLAEUFE_V2_SCHALTER concept:ablaeufe_v2_1216 (ablaeufeV2An liest Karte, nur 'an'). Keine Schreibgeste."
+     90,
+     "Schalter concept:planspiel_1215 (planspielAn, AUS = altes Mein Zwilling), PLANSPIEL_PROFILE (15 Bueroprofile inkl. lohn), PLANSPIEL_LEITUNG chefin/master; ABLAEUFE_V2_SCHALTER concept:ablaeufe_v2_1216 (ablaeufeV2An liest Karte, nur 'an'). Keine Schreibgeste. · Nachgelesen 18.12 (Diff seit 0da70f4e0c): PUPITRE 1217 — vier Schlüssel (pupitre, pupitre_regeln, pupitre_motor, pupitre_stopp), je ein reiner Leser der Karte. Kein Schreiben. · Nachgelesen 18.12 (2) (Diff seit 970af80c2d): JUMEAU LIVE 1218 — neuer Schlüssel planspiel:jumeau_live_1218 (JUMEAU_LIVE_SCHALTER) und sein reiner Leser jumeauLiveAn (nur « an » zählt). Kein Schreiben."
     ]
    ]
   },
@@ -576,27 +576,27 @@
    ]
   },
   "src/modules/planspiel1215/lesen/ablaeufe.js": {
-   "lignes": 315,
+   "lignes": 311,
    "tranches": [
     [
      1,
-     131,
-     "Leser O1 Ablaeufe (rein): Quellen profilVerteilungV2.json, Schalter netz:profil_verteilung_1207/empfang_1206/teile_1206, modelle (tagesbericht_ablaeufe_lesen), dossiers (state:ketten), meinZwilling; ablaufModelle baut 53 Ablaeufe/252 Schritte mit traeger profil/teile/funktion, Frist aus v2-1216 oder Vorlage, geschuetzt = Lohn-Schritt (Zeile 110); profilSchritte filtert Schritte eines Profils. Schreibt nichts."
+     136,
+     "Leser O1 Ablaeufe (rein): Quellen profilVerteilungV2.json, Schalter netz:profil_verteilung_1207/empfang_1206/teile_1206, modelle (tagesbericht_ablaeufe_lesen), dossiers (state:ketten), meinZwilling; ablaufModelle baut 53 Ablaeufe/252 Schritte mit traeger profil/teile/funktion, Frist aus v2-1216 oder Vorlage, geschuetzt = Lohn-Schritt (Zeile 110); profilSchritte filtert Schritte eines Profils. Schreibt nichts. · Nachgelesen 18.12 (Diff seit 42da15917a): Katalog aus dem Code: JEDES (« Jedes Profil, für sich »), geste/schirm/auch je Schritt; verantwortung-Zweig entfernt. Rein."
     ],
     [
-     132,
+     137,
+     239,
+     "dranLesen: aktueller Schritt eines Dossiers (offen/wartet) aus folgeLage, Profile mit offenen Teilen, Fristlage ueberfaellig/heute, bald = naechster Schritt; lesenAblaeufe: Schalter- und v3-Pruefung (Vorlagen), nicht gemessen bei fehlenden Quellen, Ueberblick aller Ablaeufe mit Verantwortung (v2-1216) oder Schritte des Profils mit Fristtext. · Nachgelesen 18.12 (Diff seit 42da15917a): Katalog aus dem Code: JEDES (« Jedes Profil, für sich »), geste/schirm/auch je Schritt; verantwortung-Zweig entfernt. Rein."
+    ],
+    [
      240,
-     "dranLesen: aktueller Schritt eines Dossiers (offen/wartet) aus folgeLage, Profile mit offenen Teilen, Fristlage ueberfaellig/heute, bald = naechster Schritt; lesenAblaeufe: Schalter- und v3-Pruefung (Vorlagen), nicht gemessen bei fehlenden Quellen, Ueberblick aller Ablaeufe mit Verantwortung (v2-1216) oder Schritte des Profils mit Fristtext."
-    ],
-    [
-     241,
-     315,
-     "Du bist dran: (1) eigene Liste aus zwilling_mein_zwilling_profil_lesen inkl. schritte_nur_titel als 'Bleibt bei dir' (Lohn/Geld, Zeile 262), (2) sonst Dossiers; Lohnbuchhaltung bleibt aussen, geschuetzte Schritte werden 'bleibt' (Zeile 273-282, Schutz Lohn); Kommt bald zu dir; stand-Objekt mit Zaehlern. Nur Anzeige — kein Ausloesen, keine Stufe."
+     311,
+     "Du bist dran: (1) eigene Liste aus zwilling_mein_zwilling_profil_lesen inkl. schritte_nur_titel als 'Bleibt bei dir' (Lohn/Geld, Zeile 262), (2) sonst Dossiers; Lohnbuchhaltung bleibt aussen, geschuetzte Schritte werden 'bleibt' (Zeile 273-282, Schutz Lohn); Kommt bald zu dir; stand-Objekt mit Zaehlern. Nur Anzeige — kein Ausloesen, keine Stufe. · Nachgelesen 18.12 (Diff seit 42da15917a): Katalog aus dem Code: JEDES (« Jedes Profil, für sich »), geste/schirm/auch je Schritt; verantwortung-Zweig entfernt. Rein."
     ]
    ]
   },
   "src/modules/planspiel1215/lesen/fiche.js": {
-   "lignes": 409,
+   "lignes": 411,
    "tranches": [
     [
      1,
@@ -605,18 +605,18 @@
     ],
     [
      141,
-     281,
-     "zeilenAn, istLohnZeile; zeileFiche je Katalogzeile mit einstellen-Schluessel {ort org.haende, zeile} bzw. Lohn ohne Schluessel (Zeile 162) — dieser Schluessel hat in gesten/index.js zuordnen keinen Adapter; elementName, bahnhofKreis (Bahnhof 6 nur Schutzsatz), EIGENE_ANSICHTEN, profilEigenes (Ziele, Hebel, Kompass, Vertretung gesetzt/Vorschlag, Getragen von nur Leitung, Bleibt bei dir fuer Lohn/Geld-Schritte), passiertProfil, passiertAblauf. Nur Anzeige."
+     283,
+     "zeilenAn, istLohnZeile; zeileFiche je Katalogzeile mit einstellen-Schluessel {ort org.haende, zeile} bzw. Lohn ohne Schluessel (Zeile 162) — dieser Schluessel hat in gesten/index.js zuordnen keinen Adapter; elementName, bahnhofKreis (Bahnhof 6 nur Schutzsatz), EIGENE_ANSICHTEN, profilEigenes (Ziele, Hebel, Kompass, Vertretung gesetzt/Vorschlag, Getragen von nur Leitung, Bleibt bei dir fuer Lohn/Geld-Schritte), passiertProfil, passiertAblauf. Nur Anzeige. · Nachgelesen 18.12 (Diff seit 027b848095): KORREKTUR 16.12 — Ist des Bahnhofs wie im Leitstand (istQuelle, sonst ist/wirksam). Rein."
     ],
     [
-     282,
-     409,
+     284,
+     411,
      "geschuetztEmpfaenger und passiertSignal: die vier geschuetzten Signale GESCHUETZT_STANDARD (lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen, Zeile 315) gehen nie ueber den Katalog; Verbot der Quelle katalogModelle-1204; elementFiche mit Lohn-Abschnitt 'Selbststaendigkeit immer Stufe 1, Autopilot keine Domaene fuer Lohn' (361-362); lesenFiche fuer Element, Katalogzeile oder alle. Rein lesend."
     ]
    ]
   },
   "src/modules/planspiel1215/lesen/geschichten.js": {
-   "lignes": 604,
+   "lignes": 608,
    "tranches": [
     [
      1,
@@ -625,18 +625,18 @@
     ],
     [
      151,
-     282,
-     "normDraht, drahtKatalogFuer (wie Edge-Funktion netz-vorschlaege), ablaufModelle (grau = Lohn), lesenGeschichten-Anfang: Verteilungsschalter, Draht-Pruefung (Quelle/Ziel gueltig, Lohn-Regel -> Schutz paie, Zeile 256), Selbststaendigkeit Bereich ablaeufe; startSatz (272-280) beschreibt die Stufen: paie -> nie, Schutz -> Mensch startet, Autopilot aus -> Vorschlag, Stufe >=4 startet selbst, 3 wartet auf Ja, <=2 meldet/schlaegt vor. Nur Erzaehlung, die Ausfuehrung liegt nicht hier."
+     286,
+     "normDraht, drahtKatalogFuer (wie Edge-Funktion netz-vorschlaege), ablaufModelle (grau = Lohn), lesenGeschichten-Anfang: Verteilungsschalter, Draht-Pruefung (Quelle/Ziel gueltig, Lohn-Regel -> Schutz paie, Zeile 256), Selbststaendigkeit Bereich ablaeufe; startSatz (272-280) beschreibt die Stufen: paie -> nie, Schutz -> Mensch startet, Autopilot aus -> Vorschlag, Stufe >=4 startet selbst, 3 wartet auf Ja, <=2 meldet/schlaegt vor. Nur Erzaehlung, die Ausfuehrung liegt nicht hier. · Nachgelesen 18.12 (Diff seit 0da70f4e0c): KORREKTUR 16.12 — kat (Nummer im Katalog) neben nr (Platz am Schirm); Drähte und Ereignisse werden über schrittKat gepaart. Rein."
     ],
     [
-     283,
-     422,
-     "faktName, ablaufTeil (Lohn grau, vier_augen beim Funktionstraeger, meldet/startet-Draehte), ablaufGeschichte, erkennenTeil (Lohn handelt nie, Freigabe der Verbindung durch GF aus tagesbericht_draehte_lesen), drahtGeschichte; signalEmpfaenger (geschuetzt -> Zielschirm, sonst Katalogzeile, Recht nurRecht), signalGeschichte: Lohn-Signal grau, sonst Draht oder 'Kein Ablauf verdrahtet' (Zeile 419). Rein lesend."
+     287,
+     426,
+     "faktName, ablaufTeil (Lohn grau, vier_augen beim Funktionstraeger, meldet/startet-Draehte), ablaufGeschichte, erkennenTeil (Lohn handelt nie, Freigabe der Verbindung durch GF aus tagesbericht_draehte_lesen), drahtGeschichte; signalEmpfaenger (geschuetzt -> Zielschirm, sonst Katalogzeile, Recht nurRecht), signalGeschichte: Lohn-Signal grau, sonst Draht oder 'Kein Ablauf verdrahtet' (Zeile 419). Rein lesend. · Nachgelesen 18.12 (Diff seit 0da70f4e0c): KORREKTUR 16.12 — kat (Nummer im Katalog) neben nr (Platz am Schirm); Drähte und Ereignisse werden über schrittKat gepaart. Rein."
     ],
     [
-     423,
-     604,
-     "ketteTeil: Handlungsketten mit Ja pro Schritt, Machbarkeit nie gespielt (435), Lohn grau; ereignisProfile/ereignisGeschichte: Arbeitsunfall direkt an GF, Start nur bei n3:q2_reste_1213 an, START_ZIEL melden oder starten, Lohn-Erstschritt nur mit Ja (485); profilGeschichte/ausfallGeschichte mit Vertretung (eingestellt oder Vorschlag, Leitung setzt ein); Zusammenbau, zusehen-Reihen, durchspielen. Nur Erzaehlung, keine Schreibgeste."
+     427,
+     608,
+     "ketteTeil: Handlungsketten mit Ja pro Schritt, Machbarkeit nie gespielt (435), Lohn grau; ereignisProfile/ereignisGeschichte: Arbeitsunfall direkt an GF, Start nur bei n3:q2_reste_1213 an, START_ZIEL melden oder starten, Lohn-Erstschritt nur mit Ja (485); profilGeschichte/ausfallGeschichte mit Vertretung (eingestellt oder Vorschlag, Leitung setzt ein); Zusammenbau, zusehen-Reihen, durchspielen. Nur Erzaehlung, keine Schreibgeste. · Nachgelesen 18.12 (Diff seit 0da70f4e0c): KORREKTUR 16.12 — kat (Nummer im Katalog) neben nr (Platz am Schirm); Drähte und Ereignisse werden über schrittKat gepaart. Rein."
     ]
    ]
   },
@@ -651,27 +651,27 @@
    ]
   },
   "src/modules/planspiel1215/lesen/laeuft.js": {
-   "lignes": 348,
+   "lignes": 354,
    "tranches": [
     [
      1,
-     150,
-     "Leser O8 Was laeuft (rein): Quellen ablaufRepository.liste (state:ketten), modelle, Verteilung v2, GLIEDER/BEDINGUNGEN, autopilot {an, stufe} der Domaene netz, stufe5An; ART_TEXT; artVonStufe(n) uebersetzt Stufe mit AUTOPILOT_REGEL (ALLEIN, NACH_JA) in vorschlag/ja/allein, Autopilot aus -> aus, Stufe 5 ohne Freischaltung unbekannt; verteilungIndex, schrittProfile (ueber Funktion), dossierLesen (laufende Dossiers, ueberfaellig, du bist dran), werMacht (Lohn immer nur zeigen, Zeile 144). Nur Anzeige."
+     156,
+     "Leser O8 Was laeuft (rein): Quellen ablaufRepository.liste (state:ketten), modelle, Verteilung v2, GLIEDER/BEDINGUNGEN, autopilot {an, stufe} der Domaene netz, stufe5An; ART_TEXT; artVonStufe(n) uebersetzt Stufe mit AUTOPILOT_REGEL (ALLEIN, NACH_JA) in vorschlag/ja/allein, Autopilot aus -> aus, Stufe 5 ohne Freischaltung unbekannt; verteilungIndex, schrittProfile (ueber Funktion), dossierLesen (laufende Dossiers, ueberfaellig, du bist dran), werMacht (Lohn immer nur zeigen, Zeile 144). Nur Anzeige. · Nachgelesen 18.12 (Diff seit ab4d0a1fda): FIDÉLITÉ 16.12 — Uhrzeit des letzten erledigten Schritts aus der gelesenen Aufgabe (zeitVon), sonst null. Rein."
     ],
     [
-     151,
-     260,
+     157,
+     266,
      "Mein Platz: ansichtenVon (Regelkreis, Mein Zwilling, Cockpit, MA-Ansichten), maPlatz, platzLesen (Glieder/Bedingungen aus PROFIL_REGELKREISE, Ziele, Schritte, weiterAn; Lohnbuchhaltung bleibt aussen); Alles finden: indexBauen und finden ueber Profile, Glieder, Ablaeufe, Schritte, Dossiers, Stufen, Katalog. Rein lesend."
     ],
     [
-     261,
-     348,
+     267,
+     354,
      "lesenLaeuft: nicht gemessen fuer fehlende Quellen, laufende Dossiers sortiert, Zaehler Vorgaenge/abgeschlossen/abgebrochen, Stufe = gewaehlter cran oder autopilotStufe('netz') (Zeile 294-297), Stufenliste mit Wirkungstext, Zusehen pro Schritt werMacht, Mein Platz, Index. Erzaehlt die Stufenwirkung nur; Ausfuehrung liegt im Autopilot/Server, nicht hier."
     ]
    ]
   },
   "src/modules/planspiel1215/lesen/regelkreis.js": {
-   "lignes": 426,
+   "lignes": 439,
    "tranches": [
     [
      1,
@@ -680,17 +680,17 @@
     ],
     [
      132,
-     236,
-     "regelkreisTeil: Eintraege Gesamt-Ziel und Glieder 2-7 mit darfEinstellen = Leitung && darf_regeln && Garde frei, Bedingungen gesperrt, Luecke/Engpass/Ist aus ketteSumme; SELBST_STUFE_SATZ 1-5; selbstSatz; selbstTeil: globale Stufe und Bereichsstufen (wirksam, eigene), darfEinstellen nur chefin mit darf, Lohn immer Stufe 1 gesperrt (Zeile 228-229, Schutz), Vorschau allein/nach_ja/bleiben."
+     249,
+     "regelkreisTeil: Eintraege Gesamt-Ziel und Glieder 2-7 mit darfEinstellen = Leitung && darf_regeln && Garde frei, Bedingungen gesperrt, Luecke/Engpass/Ist aus ketteSumme; SELBST_STUFE_SATZ 1-5; selbstSatz; selbstTeil: globale Stufe und Bereichsstufen (wirksam, eigene), darfEinstellen nur chefin mit darf, Lohn immer Stufe 1 gesperrt (Zeile 228-229, Schutz), Vorschau allein/nach_ja/bleiben. · Nachgelesen 18.12 (Diff seit aebd8d82f0): KORREKTUR 16.12 — Σ, Engpass und Ist je Glied aus leitstandRechnen (Regel unter_soll/verlust, KW, offen, geschätzt); Selbstständigkeit mit dem Satz des Regler-Schirms. Rein."
     ],
     [
-     237,
-     326,
+     250,
+     339,
      "fristGilt (Profil vor Firma) und fristenTeil (Katalog vs. eingestellte Frist, Projekte, darfEinstellen Leitung); standardKette, eskalationJeSchritt: auf geschuetzten Schritten (Lohn, Geld, Kunde, nicht frei) sind Paliers 2 Vertretung und 4 GF zu (Zeile 293-295, Schutz); eskalationTeil: Standard-Kette, geschuetzte Schritte, eigene Ketten nur GF bei zwilling:eskalation_1204. Nur Anzeige."
     ],
     [
-     327,
-     426,
+     340,
+     439,
      "drahtKatalogFuer wie Verbindungen-Schirm, D1_ZEILEN (Entscheidungen 28.11), drahtZahlen (ja vorschlagen/aus, nein, offen); draehteTeil: Text 'Ein Draht erzeugt heute immer nur einen Vorschlag' (Zeile 362), nur GF entscheidet; regelnZahlen/regelnTeil zaehlt aktive Regeln; lesenRegelkreis setzt alle Teile zusammen. Rein lesend, keine Schreibgeste."
     ]
    ]

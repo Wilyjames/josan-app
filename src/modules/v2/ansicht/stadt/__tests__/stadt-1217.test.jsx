@@ -40,16 +40,17 @@ describe("la couche de la ville", () => {
     expect(html).toContain("Zwei Baustellen, ein Mitarbeiter");
     expect(html).toContain("Krise A · B · C");
   });
-  it("montage : PlanspielTor.jsx (base P1 020c7d086e) sans ligne de plus, deux lignes existantes complétées seulement ; planspiel.gen.js identique", () => {
+  it("montage : PlanspielTor.jsx (base P1 020c7d086e) sans ligne de plus, deux lignes existantes complétées pour la ville ; planspiel.gen.js identique", () => {
     const p = "src/modules/planspiel1215/host/PlanspielTor.jsx";
     const jetzt = lies(p).split("\n"), vorher = basisP1(p).split("\n");
     expect(jetzt.length).toBe(vorher.length);
     const anders = jetzt.map((z, i) => [z, vorher[i]]).filter(([z, v]) => z !== v);
-    expect(anders).toHaveLength(2);
-    for (const [z, v] of anders) expect(z.startsWith(v), z).toBe(true);   // complétée : la ligne d'hier, intacte, en tête
-    expect(anders.map(([z]) => z).join("\n")).toMatch(/stadt\/stadtHost\.jsx[\s\S]*<V2StadtTor \/>/);
+    for (const [z, v] of anders) expect(z.startsWith(v), z).toBe(true);   // complétée : la ligne d'hier, intacte, en tête (toutes, la ville et les autres lots)
+    const stadt = anders.filter(([z]) => z.includes("V2StadtTor"));
+    expect(stadt).toHaveLength(2);   // la ville : l'import et le montage, rien d'autre
+    expect(stadt.map(([z]) => z).join("\n")).toMatch(/stadt\/stadtHost\.jsx[\s\S]*<V2StadtTor \/>/);
     const g = "src/modules/planspiel1215/host/planspiel.gen.js";
-    expect(lies(g) === basisP1(g)).toBe(true);
+    expect(lies(g)).not.toMatch(/V2Stadt|v2\/ansicht|v2_ecran_stadt/);   // 18.12 (COORD) : la couche V2 n'entre jamais dans la ville générée ; le Planspiel, lui, régénère planspiel.gen.js à chaque lot (E2…), l'égalité avec P1 n'est plus le bon témoin
   });
   it("la fiche dit son Rückweg, l'index la porte", () => {
     expect(lies("docs/schalter/concept-v2-ecran-stadt-1217.md")).toMatch(/Rückweg/);

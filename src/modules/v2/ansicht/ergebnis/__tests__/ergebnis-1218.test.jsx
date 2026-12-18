@@ -1,0 +1,70 @@
+// V2 · R9.3 (fenêtre V2, 18.12.2026) — écran « Ergebniskontrolle » sous concept:v2_ergebnis_1218 (AUS).
+import { describe, it, expect, afterEach } from "vitest";
+import { createElement as h } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { readFileSync, readdirSync } from "node:fs";
+import { resolve } from "node:path";
+import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+import { V2_ERGEBNIS, v2ErgebnisAn, ERGEBNIS_ANKER } from "../schalter.js";
+import { V2ErgebnisTor } from "../ergebnisHost.jsx";
+import { V2Ergebniskontrolle } from "../V2Ergebniskontrolle.jsx";
+import { ergebnisInhalt } from "../beispiel.js";
+
+afterEach(() => schalterLeserSetzen(null));
+const html = (props = {}) => renderToStaticMarkup(h(V2Ergebniskontrolle, props));
+const sichtbar = (t) => t.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<svg[\s\S]*?<\/svg>/g, "");
+
+describe("① clé AUS = rien", () => {
+  it("seul « an » allume ; AUS : l'hôte rend null", () => {
+    expect(V2_ERGEBNIS).toBe("concept:v2_ergebnis_1218");
+    for (const [w, an] of [[undefined, false], ["aus", false], ["ja", false], ["an", true]]) {
+      schalterLeserSetzen(() => (w === undefined ? {} : { [V2_ERGEBNIS]: w }));
+      expect(v2ErgebnisAn()).toBe(an);
+      if (!an) expect(renderToStaticMarkup(h(V2ErgebnisTor))).toBe("");
+    }
+  });
+  it("aucun fichier hors de ergebnis/ n'importe l'écran (le lien est posé par la Steuerung)", () => {
+    const src = resolve(__dirname, "../../../../..");
+    const treffer = [];
+    const lauf = (d) => { for (const n of readdirSync(d, { withFileTypes: true })) {
+      const p = resolve(d, n.name);
+      if (n.isDirectory()) { if (n.name !== "node_modules" && !p.includes("/v2/ansicht/ergebnis")) lauf(p); continue; }
+      if (/\.(jsx?|mjs)$/.test(n.name) && /ansicht\/ergebnis\//.test(readFileSync(p, "utf8"))) treffer.push(p);
+    } };
+    lauf(src);
+    expect(treffer).toEqual([]);
+  });
+});
+
+describe("② la copie : trois questions, rien d'attribué, rien d'adopté", () => {
+  it("bilan 47 / 28 Std., six niveaux, suggestion à revoir, versatz annoncé, leçon par groupe, règles", () => {
+    const t = html();
+    expect(t).toContain(`data-anker="${ERGEBNIS_ANKER}"`);
+    expect(t).toContain("47 Std. besser · 28 Std. offen");
+    expect((t.match(/data-stufe=/g) || []).length).toBe(6);
+    expect((sichtbar(t).match(/data-erreicht="ja"/g) || []).length).toBe(4);
+    expect(t).toContain("Glied 5: alte Methode r = 1, ausgerichtet gegenläufig (r = -1) · Vorschlag prüfen");
+    expect(t).toContain("Annahme vor der Rechnung: Wirkung 1 Woche später (Versatz), getrennt vom Hauptergebnis");
+    expect(t).toContain("Autobahn · Bus");
+    expect(t).toContain("Nachher weniger Last (43 → 32): der Gewinn kann aus der ruhigeren Zeit kommen");
+    expect(t).toContain("Eine nötige Maßnahme wird nie verzögert, um eine Vergleichsgruppe zu schaffen.");
+    expect(t).toContain("alle Daten erfunden");
+  });
+  it("données réelles demandées sans lecteur : « nicht gelesen » partout, jamais l'exemple", () => {
+    schalterLeserSetzen(() => ({ "concept:v2_echte_daten_1217": "an" }));
+    const d = ergebnisInhalt({ echt: true });
+    expect([d.beweis, d.kette.gelesen, d.lektion.gelesen, d.last.zustand]).toEqual([null, false, false, "nicht_gemessen"]);
+    const t = html();
+    expect(t).not.toContain("47 Std.");
+    expect((t.match(/data-nicht-gelesen/g) || []).length).toBe(3);
+    expect(t).toContain("nicht gemessen");
+  });
+  it("règles d'écran : allemand, pas de <select>, pas de px sauf 1px, « Std. » jamais « h », geste désactivé hors app", () => {
+    const t = html();
+    expect(t).not.toMatch(/<select/);
+    expect(t.replace(/\b1px\b/g, "")).not.toMatch(/\d(\.\d+)?px/);
+    expect(sichtbar(t).replace(/<[^>]*>/g, " ")).not.toMatch(/\d\s?h\b/);
+    expect(t).toMatch(/data-geste="v2-ergebnis-wochenplan" disabled=""/);
+    expect(html({ onGehZu: () => {} })).not.toMatch(/data-geste="v2-ergebnis-wochenplan" disabled=""/);
+  });
+});

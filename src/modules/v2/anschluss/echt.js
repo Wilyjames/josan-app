@@ -13,7 +13,7 @@ import { mitDatenstand, zustandZeile, fehlendeQuellen } from "./datenFehlen.js";
 import { koennenTeilen } from "../personal/fragen.js";
 import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/index.js";
 import { gesamtRechnen, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pflichtDomaenen, SCHICHT_DOMAENEN, DOMAENE_NAME } from "./gesamtEcht.js";   // LOT 4f
-import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js";
+import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
 import { gesamtPruefen } from "../szenario/gesamt.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -68,7 +68,7 @@ export function lauf(stand, { heute = "" } = {}) {
   const abdeckungAn = hfAbdeckungAn();   // LOT 4d : hotfix:abdeckung_1214, carte read_from déjà lue (AN en prod)
   const { week, von, bis } = wocheWaehlen(stand, heute);
   // la semaine choisie entre par son lundi (Josan n'a pas `week`, les écrans l'ont : même semaine → même calcul)
-  const k = [...FELDER.map((f) => s[f] ?? null), String(heute || ""), !!stand, abdeckungAn, sperrSchalterStand(), v2WerkzeugVersion(), von];
+  const k = [...FELDER.map((f) => s[f] ?? null), String(heute || ""), !!stand, abdeckungAn, sperrSchalterStand(), v2WerkzeugVersion(), von, v2ModellAn()];
   const hit = CACHE.find((e) => e.k.every((x, i) => x === k[i]));
   if (hit) return hit.wert;
   const W = v2Werkzeuge();
@@ -76,7 +76,7 @@ export function lauf(stand, { heute = "" } = {}) {
     fuhrpark: s.fuhrpark ?? null, material: s.material ?? null, unterkuenfte: s.unterkuenfte ?? null, katalog: s.katalog ?? null, schulungen: s.schulungen ?? null,
     maDokumente: s.maDokumente ?? null, dokumentTypen: s.dokumentTypen ?? null, vertretungsplan: s.vertretungsplan ?? null },
   { von: von ? plusTage(von, -1) : "", bis: bis ? plusTage(bis, 1) : "", richter: RICHTER_OHNE_LOHN, abdeckungAn, serverSperreAn: serverSperreAn(), werkzeuge: W });   // LOT 4b juges sans paie ; 4d couverture ; 4f J−1/J+1 + outils
-  const { g, pruef, welt } = gesamtRechnen(a, s, { werkzeuge: W });   // LOT 4f : tous les domaines sur le même calendrier
+  const { g, pruef, welt } = gesamtRechnen(a, s, { werkzeuge: W, ...(v2ModellAn() ? { modell: modellLesung({ von, bis }) } : {}) });   // LOT 4f : tous les domaines sur le même calendrier
   const r = g.personal;
   const woche = new Set(a.eingabe.bedarfe.filter((b) => { const t = berlinTeile(b.segment.von).tag; return !von || (t >= von && t <= bis); }).map((b) => b.engagementId));
   zaehler += 1;

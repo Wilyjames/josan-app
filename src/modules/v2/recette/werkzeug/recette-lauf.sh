@@ -13,7 +13,7 @@ for paar in "UTC:UTC" "Berlin:Europe/Berlin"; do
   mkdir -p "$OUT/$name"; : > "$OUT/$name.txt"
   for f in $DATEIEN; do
     j="$OUT/$name/$(echo "$f" | tr '/' '_').json"; rm -f "$j"
-    zeile=$(TZ=$tz timeout 1200 npx vitest run "$f" --maxWorkers=1 --reporter=default --reporter=json --outputFile.json="$j" 2>&1 | grep -E '^ +Tests ' | tail -1 | sed 's/^ *//')
+    zeile=$(TZ=$tz timeout 1200 npx vitest run "$f" --maxWorkers=1 --reporter=default --reporter=json --outputFile.json="$j" 2>&1 | grep -E '^ +(Test Files|Tests) ' | tail -2 | sed 's/^ *//' | tr '\n' ' ' | sed 's/ *$//')   # LOT 3c : « Test Files … failed » aussi — une suite tombée au chargement ne se lit plus « skipped »
     echo "$f :: $zeile" >> "$OUT/$name.txt"
   done
   echo FINI >> "$OUT/$name.txt"

@@ -15,7 +15,7 @@
 //     depuis la sortie de `qfull.mjs <ref> "select value from public.app_config where key='read_from'"` (lecture seule) ;
 //   · optionnel : --c26 <rapport C26 .md> (verdict de couverture par section, fenêtre C) et --tests <r-utc.txt,r-ber.txt>
 //     (sorties de run-tests.sh « fichier :: Tests n passed (n) »).
-//  Usage : node scripts/v2-registre/registre.mjs [--prod origin/reprise/pose-1217-j] [--integration origin/reprise/pose-1217-k]
+//  Usage : node scripts/v2-registre/registre.mjs [--prod origin/reprise/pose-1217-k] [--integration origin/reprise/pose-1217-l]   (défauts : la k en prod depuis le 18.12, la l en intégration)
 //          [--c26 f.md] [--tests a.txt,b.txt] [--check]
 //  --check : n'écrit rien ; code 1 si docs/v2-1216/REGISTRE-LIVRAISON.md n'est pas à jour.
 // ============================================================
@@ -62,8 +62,8 @@ if (process.argv.includes("--schnappschuss")) {
 }
 
 // ---------- entrées ----------
-const PROD = arg("--prod", "origin/reprise/pose-1217-j");
-const INTEG = arg("--integration", "origin/reprise/pose-1217-k");
+const PROD = arg("--prod", "origin/reprise/pose-1217-k");
+const INTEG = arg("--integration", "origin/reprise/pose-1217-l");
 const rf = existsSync(RF) ? JSON.parse(lies(RF)) : null;
 const konzept = lies(join(R, "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md"));
 const SEKTIONEN = [...konzept.matchAll(/^### (\d{1,2})\.(\d) (.+)$/gm)].map((m) => ({ nr: `${Number(m[1])}.${m[2]}`, titel: m[3].replace(/\*/g, "").trim() }));
@@ -109,7 +109,7 @@ const HOSTS = alleDateien(join(R, "src"), (p) => istCode(p) && !p.startsWith(V2)
 const testErgebnis = new Map();
 for (const f of (arg("--tests", "") || "").split(",").filter(Boolean)) {
   for (const z of lies(f).split("\n")) {
-    const m = z.match(/^(\S+)\s+::\s+Tests\s+(.*)$/);
+    const m = z.match(/^(\S+)\s+::\s+(?:Test Files\s+.*?\s+)?Tests\s+(.*)$/);   // LOT 3c : « Test Files … » peut précéder
     if (m) { const k = m[1].replace(/^.*?(src\/)/, "$1"); testErgebnis.set(k, [...(testErgebnis.get(k) || []), m[2].trim()]); }
   }
 }

@@ -9,10 +9,11 @@
 //  `anwendungPruefen` — Josan n'exécute rien (ausgefuehrt: false). Aucun nom inventé, aucun montant, aucune paie.
 //  PUR (l'heure vient de welt.jetzt).
 // ============================================================
-import { echteDoppelbelegungen, echterVergleich, NICHT_GEPRUEFT } from "./echt.js";   // NICHT_GEPRUEFT : avant tout calcul (semaine non lue)
+import { echteDoppelbelegungen, echterVergleich, NICHT_GEPRUEFT, lauf } from "./echt.js";   // NICHT_GEPRUEFT : avant tout calcul (semaine non lue)
 import { v2Lage } from "./lage.js";
 import { antwortRahmen, absichtErkennen, frageTyp } from "../gedaechtnis/assistent.js";
 import { berlinTeile } from "../kern/index.js";
+import { istEinstellenFrage, einstellenAntwort, ZIEL_GEMEINSAM, ZIEL_UEBUNG } from "../gedaechtnis/einstellen.js";   // R9.1 « Personal einstellen? »
 import { aktuellerLeser, lageSicht, doppeltSicht, vergleichSicht, verweigertText } from "./sicht.js";   // LOT 4e : filtre de droits du profil courant
 
 const liste = (x) => (Array.isArray(x) ? x : []);
@@ -58,6 +59,7 @@ export function v2Antworten(p = {}, welt = {}) {
     ...doppelt.map((d) => ({ text: `Zweimal eingeplant: ${d.person} · ${d.zeit} (${d.baustellen.join(" und ")})`, ziel: PLAN })),
   ];
   const typ = frageTyp(p.text || "");
+  if (!typ && istEinstellenFrage(p.text || "")) return einstellenV2({ welt, stand, heute, jm, absicht, lage, v, L, grenze });   // les six types du tableau 15.3 d'abord
   if (typ && typ.typ === "investition") {
     const [p0, p1] = vergleichSicht(echterVergleich(stand, { heute }), L).varianten;
     zeilen.push({ text: `Mit Verstärkung je offenem Posten: Posten besetzt ${p0.posten} → ${p1.posten} (Kopie, Kosten nicht gemessen)`, ziel: PLAN });
@@ -78,13 +80,31 @@ export function v2Antworten(p = {}, welt = {}) {
   };
 }
 
+/** R9.1 : « Personal einstellen? » (concept 15.3, E2-273…277) — chiffres du moteur seulement, droits du lecteur appliqués. */
+function einstellenV2({ welt, stand, heute, jm, absicht, lage, v, L, grenze }) {
+  const l = lauf(stand, { heute });
+  let vergleich = null;
+  try { const [p0, p1] = vergleichSicht(echterVergleich(stand, { heute }), L).varianten; if (p0 && p1) vergleich = { vorher: p0.posten, nachher: p1.posten }; } catch { vergleich = null; }
+  const a = einstellenAntwort({ deckung: (welt && welt.deckung) || null, v1: l.v1 || null, verdikte: v, vergleich, folgewochen: null });
+  const ziel = absicht === "uebung" ? ZIEL_UEBUNG : ZIEL_GEMEINSAM;
+  return {
+    gemessen: true,
+    kopf: absicht === "anwendung" ? `${a.kopf} Einstellen kann ich nicht: du entscheidest.` : a.kopf,
+    zeilen: [...a.zeilen, { text: a.schluss, ziel: ZIEL_GEMEINSAM }, ...a.aktionen.map((x) => ({ text: x.text, ziel: x.ziel }))],
+    grenze, ziel, lage: lage.kopf, offen: a.offen,
+    rahmen: antwortRahmen({ datum: jm, umfang: "Wochenplan dieser Woche", quelle: "Wochenplan, Stammdaten, Verfügbarkeit (gelesen); V1 Machbarkeit; Deckung je Funktion",
+      rechnung: "Deckung je Funktion · V1 einzeln je Block · V2 gemeinsame Besetzung aller Schichten", fehlendeDaten: a.fehlendeDaten,
+      aktion: { text: a.aktionen[0].text, geste: null }, zahlen: a.zahlen }),
+  };
+}
+
 /** Le domaine, au contrat des domaines de Josan. Droit : la vue « plan » (Wochenplan) du profil. */
 export const V2_DOMAENE = Object.freeze({
   id: "v2_verdikte",
   titel: "Verdikte des Zwillings (V2)",
   ansicht: "plan",
   objekte: Object.freeze({
-    de: ["verdikt", "verdikte", "zwilling v2", "nicht besetzbar", "doppelt eingeplant", "zweimal eingeplant", "doppelbelegung", "nicht möglich", "besetzbar"],
+    de: ["verdikt", "verdikte", "zwilling v2", "nicht besetzbar", "doppelt eingeplant", "zweimal eingeplant", "doppelbelegung", "nicht möglich", "besetzbar", "einstellen", "einstellung", "rekrutieren", "neue mitarbeiter", "mehr personal"],
     fr: ["verdict", "verdicts", "double affectation", "pas possible"],
     en: ["verdict", "verdicts", "double booked", "not possible"],
     tr: ["karar"], pl: ["werdykt"], ro: ["verdict"],

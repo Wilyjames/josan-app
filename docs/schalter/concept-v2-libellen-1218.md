@@ -13,8 +13,12 @@
   bei dir », *Ausführung ansehen*), Mein digitaler Zwilling (*Wo werde ich gebraucht?*, lecture incomplète dite, file commune à part).
 - `libellen/LibellZeile.jsx` : la ligne commune et le relais `libellDazu` pour les hôtes.
 
-## Montage (3b-2, à attribuer)
-Hôtes : Wochenplan Abdeckung (verhalten/AppZwilling.jsx est gardé à l'octet → passer par planHost.jsx avec la prévision déjà calculée),
-Machbarkeit (« Diese Woche prüfen »), Digitaler Zwilling (tagesberichte_team), Kraftstoff (Leitstand Kraftstoff), Selbstständigkeit
-(v2/ansicht/selbst — fenêtre V2-SELBST), Mein Zwilling bureau (v2/ansicht/mz — fenêtre V2-MZ). Chaque montage : ligne existante complétée.
+## Montage (3b-2, fait)
+Chaque montage complète une ligne existante (0 ligne ajoutée) ; AUS → l'élément d'hier, même objet.
+- Wochenplan Abdeckung : `v2/ansicht/planHost.jsx` → `libellen/PlanAbdeckung.jsx` calcule la prévision UNE fois (mêmes entrées que le Zwilling)
+  et la passe par la prop `abdeckung` existante (AppZwilling.jsx à l'octet, aucun second calcul). Geste : la semaine du plan.
+- Machbarkeit : `einsatzsteuerung/components/WochePruefen.jsx`, sur le résultat déjà calculé de « Diese Woche prüfen ».
+- Digitaler Zwilling : `tagesbericht/components/TeamCockpit.jsx` (R53), geste = la tuile « offene Tage ».
+- Kraftstoff : `zwillingRegler/verhalten/KraftstoffZwilling.jsx` (le panneau en tête du Leitstand, R54) ; KraftstoffLeitstand.jsx à l'octet (md5 gardé). Aucune Anfrage → pas de ligne.
+- Selbstständigkeit → fenêtre V2-SELBST ; Mein Zwilling bureau → fenêtre V2-MZ (elles réutilisent `libellen/modell.js`).
 Aucun envoi, aucune écriture, aucune migration. Paie : rien lu.

@@ -39,14 +39,15 @@ for (const [z] of ZONEN) {
       gelaufen[z].add(datei);
       const l = ergebnisse[z].get(datei) || [];
       for (const a of tr.assertionResults || []) l.push({ kette: [...(a.ancestorTitles || []), a.title], status: a.status });
-      if (!(tr.assertionResults || []).length && tr.status === "failed") ladefehler.add(datei);
+      if (tr.status === "failed" && !(tr.assertionResults || []).some((x) => x.status === "failed")) ladefehler.add(datei);   // LOT 3c : suite tombée (beforeAll), tests « skipped » → échec au chargement
       ergebnisse[z].set(datei, l);
     }
   }
 }
 
 // ---------- preuves d'un cas ----------
-const wort = (id) => new RegExp(`(^|[^A-Za-z0-9])${id}([^0-9]|$)`);
+// « E1-156 », « E1-391 » (identifiants de l'étude ETUDE-1) ne sont PAS le cas E1 : un id suivi de « -chiffre » est exclu
+const wort = (id) => new RegExp(`(^|[^A-Za-z0-9])${id}(?![0-9]|-[0-9])`);
 function belege(id, z) {
   const out = [];
   for (const [datei, l] of ergebnisse[z]) {

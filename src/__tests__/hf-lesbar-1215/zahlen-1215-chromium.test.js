@@ -18,7 +18,7 @@ import process from "node:process";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { css } from "../../styles.js";
-import { chromiumOeffnen } from "../mod-gemeinsam-1111/_chromium.js";
+import { chromiumOeffnen, einSkript } from "../mod-gemeinsam-1111/_chromium.js";
 
 vi.setConfig({ testTimeout: 240000 });
 const ZR = "../../modules/zwillingRegler";
@@ -102,17 +102,15 @@ async function buendeln(quelle) {
   const eingang = path.join(dir, "eingang.jsx");
   fs.writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
   try {
-    const b = await rolldown({
+    return await einSkript((zusatz) => rolldown({   // LOT 3d : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
-      plugins: [{ name: "leer", resolveId(id, _von, extra) { return extra && extra.kind === "dynamic-import" ? { id, external: true } : (/\?(url|raw|worker|inline)$/.test(id) ? "\0leer:" + id : null); },
+      plugins: [...zusatz, { name: "leer", resolveId(id, _von, extra) { return extra && extra.kind === "dynamic-import" ? { id, external: true } : (/\?(url|raw|worker|inline)$/.test(id) ? "\0leer:" + id : null); },
         load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
         // import.meta.glob (Vite) n'existe pas hors de Vite : les inscriptions de fenêtres (SelbstWahl) restent vides ici.
         transform(code) { return code.includes("import.meta.glob(") ? { code: code.replace(/import\.meta\.glob\((?:[^()]|\([^()]*\))*\)/g, "({})") } : null; } }],
       logLevel: "silent",
-    });
-    const { output } = await b.generate({ format: "iife", codeSplitting: false });
-    return output[0].code;
+    }));
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 

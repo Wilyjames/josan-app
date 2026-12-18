@@ -6,6 +6,7 @@
 // Banc de comportement dans un vrai navigateur : l'écran empaqueté par rolldown, rendu par react-dom,
 // magasin en mémoire avec deux Fahrten du jour (4 places libres ; 1 place libre).
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { einSkript } from "../mod-gemeinsam-1111/_chromium.js";   // LOT 3d : un seul morceau
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import process from "node:process";
@@ -23,12 +24,11 @@ beforeAll(async () => {
 import { QueryClientProvider } from "@tanstack/react-query"; import { queryClient } from ${imp("src/data/queryClient.js")};
 import { setDemo, MEM } from ${imp("src/lib/storage.js")}; import { heuteIso } from ${imp("src/lib/dates.js")}; import E from ${imp("src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx")};
 window.__start = () => { setDemo(true); const d = heuteIso(); const F = (id, plaetze, mit) => ({ id, datum: d, baustelle: "BÜ Testdorf " + id, abfahrtZeit: "06:30", fahrerName: "Fahrer " + id, plaetze, mitfahrer: mit.map((n) => ({ maId: null, name: n })) });\n  MEM["state:fahrgemeinschaft"] = { fahrten: [F("a", 4, []), F("b", 4, ["Eins", "Zwei", "Drei"])] };\n  createRoot(document.getElementById("w")).render(h(QueryClientProvider, { client: queryClient }, h(E, { toast: () => {}, akteur: "banc", drole: "master", startSeg: "fahrten" }))); };`);
-    const { build } = await import("rolldown");
-    await build({ input: path.join(dir, "e.jsx"), cwd: W, platform: "browser", logLevel: "silent", resolve: { modules: [path.join(W, "node_modules"), "node_modules"] },
+    const { rolldown } = await import("rolldown");
+    writeFileSync(path.join(dir, "b.js"), await einSkript((zusatz) => rolldown({ input: path.join(dir, "e.jsx"), cwd: W, platform: "browser", logLevel: "silent", resolve: { modules: [path.join(W, "node_modules"), "node_modules"] },
       define: { "process.env.NODE_ENV": JSON.stringify("production"), "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": JSON.stringify("production"), "import.meta.env.VITE_SUPABASE_URL": "undefined", "import.meta.env.VITE_SUPABASE_KEY": "undefined" },
       moduleTypes: { ".js": "jsx" },
-      plugins: [{ name: "vite-suffixe", transform: (code, id) => (/ma-design[\\/]seedPalette\.js$/.test(id) ? code.replace("? await (async", "? (async") : null), resolveId: (id) => (/\?(worker|url|raw|inline)$|\.css$/.test(id) ? "\0leer:" + id.replace(/\.css$/, "_css") : null), load: (id) => (id.startsWith("\0leer:") ? "export default function Leer() {}" : null) }],
-      output: { file: path.join(dir, "b.js"), format: "iife", inlineDynamicImports: true } });
+      plugins: [...zusatz, { name: "vite-suffixe", transform: (code, id) => (/ma-design[\\/]seedPalette\.js$/.test(id) ? code.replace("? await (async", "? (async") : null), resolveId: (id) => (/\?(worker|url|raw|inline)$|\.css$/.test(id) ? "\0leer:" + id.replace(/\.css$/, "_css") : null), load: (id) => (id.startsWith("\0leer:") ? "export default function Leer() {}" : null) }] })));   // LOT 3d : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)
     const { chromium } = await import("playwright");
     browser = await chromium.launch({ ...(PFAD ? { executablePath: PFAD } : {}), args: ["--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
     const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, locale: "de-DE", timezoneId: "Europe/Berlin" });
