@@ -1,0 +1,315 @@
+diff --git a/docs/schalter/concept-v2-assistent-1218.md b/docs/schalter/concept-v2-assistent-1218.md
+index 79919ff7400989e5720791620f3cfe640dfbddff..e2b4d1cc26ed1e88e9b31d377ead965a3baab5b8 100644
+--- a/docs/schalter/concept-v2-assistent-1218.md
++++ b/docs/schalter/concept-v2-assistent-1218.md
+@@ -33,3 +33,5 @@ complétée par `v2DomaeneDazu`). `AssistentFrage.jsx` : aucune ligne touchée.
+ ## Restes notés (ordre COORD 18:36 : pas maintenant)
+ - `WirktAuf.jsx` (V1) : montrer aussi une association négative et « n von m gemeinsame Wochen · kleine Stichprobe » (E2-242).
+ - Garde serveur du niveau 5 : aucun ajustement de seuil fondé sur moins de N paires (E2-243).
++
++**Empfehlung: an** — après `concept:v2_echte_daten_1217`. Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 27.
+diff --git a/docs/schalter/concept-v2-echte-daten-1217.md b/docs/schalter/concept-v2-echte-daten-1217.md
+index 64d2c5d1e697742fd3fecb5f1e37baecee931256..7245a58ace3eef5e951038e496208aa65300a571 100644
+--- a/docs/schalter/concept-v2-echte-daten-1217.md
++++ b/docs/schalter/concept-v2-echte-daten-1217.md
+@@ -162,3 +162,5 @@ Banc : `anschluss/__tests__/gesamt-1218.test.js` ⑥.
+   contre-épreuve D01–D31 sur la lecture V2.
+ - Au passage : l'écran Lage complet (ansicht/lage/V2LageVoll.jsx) lit la Lage par `anschluss/lageTor.js`, donc par le
+   filtre des droits (sicht.js) — il lisait lage.js en direct.
++
++**Empfehlung: an** — après tous les écrans V2 (les écrans passent de la copie aux données réelles). Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 24.
+diff --git a/docs/schalter/concept-v2-ecran-dossier-1217.md b/docs/schalter/concept-v2-ecran-dossier-1217.md
+index 2f6762f2df0bcae6b0916b5e93794c890ca74bfa..ac774f845b82c4d86b9f22c3893e6a000a78d66d 100644
+--- a/docs/schalter/concept-v2-ecran-dossier-1217.md
++++ b/docs/schalter/concept-v2-ecran-dossier-1217.md
+@@ -20,3 +20,5 @@ Calcul : `src/modules/v2/ansicht/tranche172.js` → moteur `v2/personal` (`koenn
+ L'état (Y, contre-épreuve) ne vit que dans le composant : aucun message, aucune affectation réelle, aucune écriture.
+ 
+ Paie : rien lu, rien écrit.
++
++**Empfehlung: an** — après l'un de ses hôtes, `concept:v2_ecran_lage_1217` ou `concept:v2_ecran_wochenplan_1217`. Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 5.
+diff --git a/docs/schalter/concept-v2-ecran-lage-1217.md b/docs/schalter/concept-v2-ecran-lage-1217.md
+index a7c1a2c1edc3253eae699460f7b02faf4274ccf9..00cc63690fc317c8a0268a1c74d6755599b512f3 100644
+--- a/docs/schalter/concept-v2-ecran-lage-1217.md
++++ b/docs/schalter/concept-v2-ecran-lage-1217.md
+@@ -19,3 +19,5 @@ Lue par `src/modules/v2/ansicht/schalter.js` (`v2LageAn`) ; montée par `src/mod
+ - Marque « neu · V2 » et cadre pointillé or sur l'ajout.
+ 
+ Paie : rien lu, rien écrit. Aucun message, aucune affectation.
++
++**Empfehlung: an** — aucun prérequis. Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 2.
+diff --git a/docs/schalter/concept-v2-ecran-lage-voll-1218.md b/docs/schalter/concept-v2-ecran-lage-voll-1218.md
+index df786fa2aaccd65478220dda7bdd71248acf7ea8..6459f51fd6ae19fd67b2cd5d621438b7fe2e10c4 100644
+--- a/docs/schalter/concept-v2-ecran-lage-voll-1218.md
++++ b/docs/schalter/concept-v2-ecran-lage-voll-1218.md
+@@ -25,3 +25,5 @@ Lue par `src/modules/v2/ansicht/lage/schalter.js` (`lageVollAn`) ; montée par `
+ 
+ Données : `datenWahl` (concept:v2_echte_daten_1217) — copie 17.2 (lue « Mo 14.12.2026, 18:00 ») ou `v2Lage` réel.
+ Rien n'est écrit, envoyé ni affecté. Aucune migration. Paie : rien lu.
++
++**Empfehlung: an** — avec `concept:v2_ecran_lage_1217` (effective seulement avec elle). Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 3.
+diff --git a/docs/schalter/concept-v2-ecran-mz-1217.md b/docs/schalter/concept-v2-ecran-mz-1217.md
+index 3899c14db772e9d67c62d6ef8e2e42f8abca1036..dd27ab0a85def8913684e35501f0872b875acd6f 100644
+--- a/docs/schalter/concept-v2-ecran-mz-1217.md
++++ b/docs/schalter/concept-v2-ecran-mz-1217.md
+@@ -24,3 +24,5 @@ n'est calculé, l'écran est identique à l'octet.
+ - Passation et retour (11.3) : `passationAnlegen` / `rueckkehr` du moteur szenario ; la paie n'est jamais transférée.
+ 
+ Rien n'est écrit, envoyé, réservé ni affecté. Paie : rien lu, rien écrit. Aucune migration.
++
++**Empfehlung: an** — avec `zwilling:mein_zwilling_1205` (déjà « an » en prod). Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 9.
+diff --git a/docs/schalter/concept-v2-ecran-selbst-1217.md b/docs/schalter/concept-v2-ecran-selbst-1217.md
+index 030e75161321ec6c8b9fe91ee959fda33d1e3ea0..24571e7c8cde5ab42499a8a460c983be1c92ed1d 100644
+--- a/docs/schalter/concept-v2-ecran-selbst-1217.md
++++ b/docs/schalter/concept-v2-ecran-selbst-1217.md
+@@ -20,3 +20,5 @@ posé se défait par « Wieder starten » (la valeur d'avant) ou par les choix d
+ - Lohn (toujours Stufe 1) et Geld · Lexoffice (jamais automatique) : « ausgeschlossen », sans Stopp.
+ 
+ Paie : rien lu, rien écrit.
++
++**Empfehlung: an** — aucun prérequis ; le Stopp reste à la Geschäftsführung seule. Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 10.
+diff --git a/docs/schalter/concept-v2-ecran-stadt-1217.md b/docs/schalter/concept-v2-ecran-stadt-1217.md
+index 708420f1db215b2c6c927e38826f6273d5ec6ac9..d449e3aa01fd71f1e2092bb2ea29908de6a5fe4f 100644
+--- a/docs/schalter/concept-v2-ecran-stadt-1217.md
++++ b/docs/schalter/concept-v2-ecran-stadt-1217.md
+@@ -18,3 +18,5 @@ Lue par `src/modules/v2/ansicht/schalter.js` (`v2StadtAn`) ; la couche vit dans
+ - Les couleurs viennent de la nuit du Planspiel (jetons redéfinis sous `.ps1215-tor`).
+ 
+ Rien n'est écrit ni envoyé. Paie : rien lu.
++
++**Empfehlung: an** — avec `concept:planspiel_1215` (déjà « an » en prod). Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 12.
+diff --git a/docs/schalter/concept-v2-ecran-terrain-1217.md b/docs/schalter/concept-v2-ecran-terrain-1217.md
+index cba7c9f71791ea6a7b3883740ee5019846f90109..2589ae13ef094c6762950f70040d5389f437983b 100644
+--- a/docs/schalter/concept-v2-ecran-terrain-1217.md
++++ b/docs/schalter/concept-v2-ecran-terrain-1217.md
+@@ -28,3 +28,5 @@ Lue par `src/modules/v2/ansicht/terrain/schalter.js` (`terrainAn`). Trois hôtes
+ Mitarbeiter = `useBestaetigung` (la même requête que le Plan, lecture seule), Leitung = verdicts réels de la semaine.
+ 
+ Aucun envoi de message ni de notification, aucune écriture, aucune migration. Paie : rien lu, rien écrit.
++
++**Empfehlung: an** — aucun prérequis (aussi Heute de l'app Mitarbeiter). Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 13.
+diff --git a/docs/schalter/concept-v2-ecran-vergleich-1217.md b/docs/schalter/concept-v2-ecran-vergleich-1217.md
+index 602a044d639dffe2484d6d0aa80485c026f9efdb..859c10feedc6f93234f6e28d6c2773bde68ecc3c 100644
+--- a/docs/schalter/concept-v2-ecran-vergleich-1217.md
++++ b/docs/schalter/concept-v2-ecran-vergleich-1217.md
+@@ -19,3 +19,5 @@ Lue par `src/modules/v2/ansicht/schalter.js` (`v2VergleichAn`) ; montée dans `s
+   location : « nicht gemessen ». Total partiel jamais montré comme total : « nicht gemessen · 2 von 3 Preisen fehlen ».
+ 
+ Rien n'est réservé ni envoyé. Paie : rien lu, rien écrit.
++
++**Empfehlung: an** — aucun prérequis. Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 7.
+diff --git a/docs/schalter/concept-v2-ecran-wochenplan-1217.md b/docs/schalter/concept-v2-ecran-wochenplan-1217.md
+index 351350f3bd5f556f2c95079c46886719b332a849..51c9ebf313a5a887b7430eced5fb3a7e82b119dc 100644
+--- a/docs/schalter/concept-v2-ecran-wochenplan-1217.md
++++ b/docs/schalter/concept-v2-ecran-wochenplan-1217.md
+@@ -16,3 +16,5 @@ mêmes props) : le Wochenplan est identique à l'octet.
+ - Le plan réel n'est pas annoté : la V2 n'a encore que l'état de référence (concept 17.3, phase « Référence »).
+ 
+ Paie : rien lu, rien écrit. Aucun message, aucune affectation.
++
++**Empfehlung: an** — aucun prérequis. Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 4.
+diff --git a/docs/schalter/concept-v2-ergebnis-1218.md b/docs/schalter/concept-v2-ergebnis-1218.md
+index 342a3a9cc56da35089a89b5b79cc73a3f1b50381..e617a43686a76ea339312d38e768f48f808273e0 100644
+--- a/docs/schalter/concept-v2-ergebnis-1218.md
++++ b/docs/schalter/concept-v2-ergebnis-1218.md
+@@ -24,3 +24,5 @@ Lecture réelle (`echt`) non branchée : chaque valeur affiche « nicht gelesen
+ 
+ **Preuves** : `ergebnis/__tests__/ergebnis-1218.test.jsx` (5) et `ergebnis-1218-chromium.test.js` (4, captures 390 et 1280, hell et
+ dunkel, dans `docs/v2-1217/ergebnis/captures/`), verts en UTC et Europe/Berlin.
++
++**Empfehlung: aus** — ⚠ Ne PAS allumer avant qu'une lecture réelle du dossier, de la chaîne et des leçons n'alimente l'écran (aujourd'hui copie seule ; ALLUMAGE-ORDRE E5).
+diff --git a/docs/schalter/concept-v2-libellen-1218.md b/docs/schalter/concept-v2-libellen-1218.md
+index 63044f23a07bf0fc564c188fe062fb53172bd8a3..87e6bc3bdcfbe13e10d56aa2b26d4beb82b738ed 100644
+--- a/docs/schalter/concept-v2-libellen-1218.md
++++ b/docs/schalter/concept-v2-libellen-1218.md
+@@ -22,3 +22,5 @@ Chaque montage complète une ligne existante (0 ligne ajoutée) ; AUS → l'él
+ - Kraftstoff : `zwillingRegler/verhalten/KraftstoffZwilling.jsx` (le panneau en tête du Leitstand, R54) ; KraftstoffLeitstand.jsx à l'octet (md5 gardé). Aucune Anfrage → pas de ligne.
+ - Selbstständigkeit → fenêtre V2-SELBST ; Mein Zwilling bureau → fenêtre V2-MZ (elles réutilisent `libellen/modell.js`).
+ Aucun envoi, aucune écriture, aucune migration. Paie : rien lu.
++
++**Empfehlung: an** — aucun prérequis. Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 14.
+diff --git a/docs/schalter/concept-v2-modell-1218.md b/docs/schalter/concept-v2-modell-1218.md
+index 5a3fddb3fbdeed432e812a92d1ef51bc624611a1..c292859257f9ab27ddfce43ef41c7dd028c979b8 100644
+--- a/docs/schalter/concept-v2-modell-1218.md
++++ b/docs/schalter/concept-v2-modell-1218.md
+@@ -81,3 +81,5 @@ Non repris de §3.F : « résultat attendu » et « conditions » de l'unité de
+ maillon 5 (E1-203/204, lecteurs), le choix « économie ou réserve » du décideur (E1-305, écran).
+ 
+ Rien n'est écrit, envoyé ni affecté. Aucune migration. Paie : rien lu.
++
++**Empfehlung: aus** — ⚠ Ne PAS allumer tant que les lecteurs réels du projet et des LV n'existent pas : clé AN sans eux → domaine `projekt` « zu bestätigen » partout → plus aucune Schicht « bereit » (ordre COORD 18:36 ; ALLUMAGE-ORDRE E4). Lohn/Projekte : manuell, auf Wunsch des Chefs.
+diff --git a/docs/schalter/concept-v2-quellen-zeit-1218.md b/docs/schalter/concept-v2-quellen-zeit-1218.md
+index 0bf54fe1be1e16ef9fbe6c2355f1859af2388d69..9991f8af255fc6e2a42775a0c5aab1cd0b03c8b3 100644
+--- a/docs/schalter/concept-v2-quellen-zeit-1218.md
++++ b/docs/schalter/concept-v2-quellen-zeit-1218.md
+@@ -28,3 +28,5 @@ L'affichage ne change AUCUN verdict (la règle « une source non lue empêche be
+ L'heure de réception est tenue par le relais quelle que soit cette clé (état interne, rien d'affiché).
+ 
+ **Banc** : `src/modules/v2/anschluss/__tests__/quellen-zeit-1218.test.jsx`.
++
++**Empfehlung: an** — après `concept:v2_echte_daten_1217` (effet seulement avec elle). Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 25.
+diff --git a/docs/schalter/concept-v2-selbst-faelle-1217.md b/docs/schalter/concept-v2-selbst-faelle-1217.md
+index 3baf28657936cbee6c5d93f9cf40709a5154e37e..5271e892817e9bcdda742a3660306d19f5137d0a 100644
+--- a/docs/schalter/concept-v2-selbst-faelle-1217.md
++++ b/docs/schalter/concept-v2-selbst-faelle-1217.md
+@@ -54,3 +54,5 @@ Inverse : `supabase/rollback/20261218160000_v2_selbst_faelle_2_inverse.sql` (rem
+   → `vorschau` du niveau global → `autonomie/katalog.js` `katalogStand` (« laut Einstellung automatisch » / « bleiben bei
+   dir »). Jamais les chiffres du témoin (661/104) ; catalogue non lu ou non cohérent → le libellé dit « nicht gemessen ».
+ - Geste « Ausführung ansehen » : amène la liste des cas par domaine à l'écran et lui donne le focus (aucune écriture).
++
++**Empfehlung: an** — après `concept:v2_ecran_selbst_1217` (elle n'agit que si celle-ci est AUSSI « an »). Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 11.
+diff --git a/docs/schalter/concept-v2-signale-1218.md b/docs/schalter/concept-v2-signale-1218.md
+index 70cf1845742bca023e8e252305dbb69f32390981..9ceb0700203c3a797b7db6300cdb63cfa4d559b3 100644
+--- a/docs/schalter/concept-v2-signale-1218.md
++++ b/docs/schalter/concept-v2-signale-1218.md
+@@ -19,3 +19,5 @@ complétée) — donc seulement quand `concept:signale_v2_1216` est AN — ajout
+ - Lignes ajoutées à « Meine Signale » : `typ` « v2:… », canal **still** (« ohne Ton ») : visible dans l'app, ni son,
+   ni Push, ni message : aucun envoi nouveau. « zu bestätigen » ne fait pas de signal (déjà à l'écran).
+ - Ni nom, ni motif, ni paie. Erreur de calcul : `[]`.
++
++**Empfehlung: an** — avec `concept:signale_v2_1216` (déjà « an » en prod) et après `concept:v2_echte_daten_1217`. Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 26.
+diff --git a/docs/schalter/concept-v2-warum-1218.md b/docs/schalter/concept-v2-warum-1218.md
+index 8cb358392c67aae79da3c952f7a60ce654696c87..0dff081ff11d43531e916b4ca5e3d37e7f2d8cec 100644
+--- a/docs/schalter/concept-v2-warum-1218.md
++++ b/docs/schalter/concept-v2-warum-1218.md
+@@ -68,3 +68,5 @@ Rien n'est écrit ni envoyé. Paie : rien lu. Aucune migration.
+   annoncée (`aria-live`). Hôte `ansicht/V2Krise.jsx` : l.13 (import) et l.82 (rangée « Fahrzeuge ») complétées, aucune ligne
+   ajoutée. AUS : null, l'écran Krise est celui d'avant.
+ - Banc : `src/modules/v2/ansicht/warum/__tests__/warum-fahrten-1218.test.jsx`.
++
++**Empfehlung: an** — après `concept:v2_ecran_lage_1217` (« avec les écrans dont la clé est déjà AN »). Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 6.
+diff --git a/docs/schalter/fix-abwesenheit-fremd-maid-1218.md b/docs/schalter/fix-abwesenheit-fremd-maid-1218.md
+index f34482a9b85b0d6fdbd67dd8f92d1e3c3d0f4f38..5e8017ddd8be2a6e82a726e6b44fe043d7da5bb3 100644
+--- a/docs/schalter/fix-abwesenheit-fremd-maid-1218.md
++++ b/docs/schalter/fix-abwesenheit-fremd-maid-1218.md
+@@ -23,3 +23,7 @@ De la ligne, seuls `name` et `maId` sont lus (la clé d'appartenance) : ni motif
+ update public.app_config set value = value || '{"fix:abwesenheit_fremd_maid_1218": "an"}'::jsonb where key = 'read_from';
+ ```
+ Retour en arrière : `value - 'fix:abwesenheit_fremd_maid_1218'` ; complet : l'inverse de 20261218470000.
++
++**Rückweg** : `value - 'fix:abwesenheit_fremd_maid_1218'` → garde par nom seulement, les verdicts d'avant, identiques (banc pglite : « AUS = verdicts d'avant, inverse à l'octet ») ; retour complet : l'inverse de la migration 20261218470000 (`supabase/rollback/`).
++
++**Empfehlung: an** — déjà « an » en prod (marquée FAIT dans `docs/plan-1217/audit/ALLUMAGE-ORDRE.md`, point (g)) ; la clé ne fait que REFUSER, rien n'est ouvert que le nom refusait.
+diff --git a/docs/schalter/planspiel-jumeau-live-1218.md b/docs/schalter/planspiel-jumeau-live-1218.md
+index 8d3d3a0d983c5c233b434ee614b63b32ba3296b2..b503d9ca261cf51f0a28155f569a4d68ccd46c97 100644
+--- a/docs/schalter/planspiel-jumeau-live-1218.md
++++ b/docs/schalter/planspiel-jumeau-live-1218.md
+@@ -20,3 +20,5 @@ N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel »
+ **Ce que la clé ne fait PAS** : aucune écriture, aucun fait ni alerte produit (CV:958), jamais la paie, aucune clé interdite lue, aucune table ajoutée au Realtime.
+ 
+ **Bancs** : `src/modules/planspiel1215/host/__tests__/puls-1218.test.js`, `puls-sonnettes-1218.test.js`, `lesen/__tests__/klingel.test.js`, gardes `planspiel-1215-garde/*` (dont `garde-serveur.test.js` et `garde-aus-octet-live.test.jsx`) et `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`.
++
++**Empfehlung: an** — avec `concept:planspiel_1215` (déjà « an » en prod) ; aucune écriture. Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 30.
+diff --git a/docs/schalter/planspiel-pupitre-1217.md b/docs/schalter/planspiel-pupitre-1217.md
+index bc48e7771d5a1a6c292004b587b0fefc3deef366..e3d397128168ac0b4afa6a1ecc80e59845af62e5 100644
+--- a/docs/schalter/planspiel-pupitre-1217.md
++++ b/docs/schalter/planspiel-pupitre-1217.md
+@@ -2,6 +2,9 @@
+ 
+ **Clé** : `read_from["planspiel:pupitre_1217"]` = "an". AUS par défaut, côté client seulement (aucune fonction serveur neuve, aucune migration).
+ Retour : clé absente ou différente de "an" → le Steuerpult n'est pas rendu, son morceau n'est pas téléchargé, aucune lecture de plus : l'onglet Planspiel d'hier, à l'octet (rendu).
++
++**Rückweg** : clé absente ou différente de "an" → le Steuerpult n'est pas rendu, son morceau n'est pas téléchargé, aucune lecture de plus : l'onglet Planspiel d'hier, identique à l'octet ; purge des Modelle v1 : rien chargé, rien posé. Aucune migration, aucune écriture.
++
+ N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel » de « Mein Zwilling », profils du bureau).
+ 
+ **Pourquoi** : ordre de la Chefin (17.12, plan 1217, fenêtre P) — « Tout doit se faire selon l'autonomie la plus élevée, sauf la paie. On doit le voir sur le Planspiel, et depuis le Planspiel régler tout le système, tout le moteur. »
+@@ -17,3 +20,5 @@ N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel »
+ **Ce que la clé ne fait PAS** : aucune clé du moteur allumée ou éteinte, aucune écriture au lot P1, jamais la paie.
+ 
+ **Bancs** : `src/modules/planspiel1215/lesen/__tests__/pupitre.test.js`, `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-1217.test.jsx`, gardes `planspiel-1215-garde/*` et `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`. Relevé : `node scripts/pupitre-1217/bauen.mjs --check`.
++
++**Empfehlung: an** — avec `concept:planspiel_1215` (déjà « an » en prod) ; le Steuerpult n'écrit rien par cette clé. Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 28.
+diff --git a/docs/schalter/planspiel-pupitre-motor-1217.md b/docs/schalter/planspiel-pupitre-motor-1217.md
+index 059ad4f017b035c61e810918e0a2f5ba8126662f..83512fad91613019b569efc44f316a1ab0831048 100644
+--- a/docs/schalter/planspiel-pupitre-motor-1217.md
++++ b/docs/schalter/planspiel-pupitre-motor-1217.md
+@@ -2,6 +2,9 @@
+ 
+ **Clé** : `read_from["planspiel:pupitre_motor_1217"]` = "an". AUS par défaut, côté client seulement (aucune fonction serveur neuve, aucune migration).
+ Retour : clé absente ou différente de "an" → le Steuerpult tel quel, à l'octet (rendu), aucune écriture.
++
++**Rückweg** : clé absente ou différente de "an" → le Steuerpult tel quel, identique à l'octet, aucune écriture. Aucune migration ; un réglage déjà fait se remet par « Rückgängig » (Netz : `netz_steuerung_zurueck`, version d'avant ; Ketten : valeur commune d'avant).
++
+ N'agit que là où `planspiel:pupitre_1217` est « an » (le Steuerpult sous la ville du Planspiel).
+ 
+ **Pourquoi** : ordre de la Chefin (17.12, plan 1217, fenêtre P, lot P3) — « Sur le Planspiel, on doit pouvoir régler tout le système, tout le moteur également. C'est ça le but du jumeau numérique. » Seule la Geschäftsführung règle.
+@@ -17,3 +20,5 @@ N'agit que là où `planspiel:pupitre_1217` est « an » (le Steuerpult sous la
+ **Fichiers** : `src/modules/planspiel1215/host/pupitre/{motor.js, MotorPult.jsx}`, `src/modules/zwillingRegler/vernetzung/pultPorten.js` (porte `kette`), `host/pupitre/pupitreDaten.js` (lecture brute `netzVerlauf` jointe), `host/schalter.js` (`pupitreMotorAn`).
+ 
+ **Bancs** : `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-motor-1217.test.jsx`, `pupitre-regeln-1217.test.jsx`, `pupitre-1217.test.jsx`, gardes `planspiel-1215-garde/*`, `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`.
++
++**Empfehlung: aus** — « Alle Ketten auf Maximum » monte aussi les chaînes du Bereich Projekte : la clé touche les projets (ALLUMAGE-ORDRE E6). Lohn/Projekte : manuell, auf Wunsch des Chefs. À revoir par le compte 1 si ce geste exclut Projekte.
+diff --git a/docs/schalter/planspiel-pupitre-regeln-1217.md b/docs/schalter/planspiel-pupitre-regeln-1217.md
+index ffb6b9cda8775b643d6060216517e42935004dd5..f2c6438db9eb1df343b4e417e8ddafeceb6ba125 100644
+--- a/docs/schalter/planspiel-pupitre-regeln-1217.md
++++ b/docs/schalter/planspiel-pupitre-regeln-1217.md
+@@ -2,6 +2,9 @@
+ 
+ **Clé** : `read_from["planspiel:pupitre_regeln_1217"]` = "an". AUS par défaut, côté client seulement (aucune fonction serveur neuve, aucune migration).
+ Retour : clé absente ou différente de "an" → le Steuerpult de `planspiel:pupitre_1217` tel quel, à l'octet (rendu), aucune feuille de style de plus, aucune écriture.
++
++**Rückweg** : clé absente ou différente de "an" → le Steuerpult de `planspiel:pupitre_1217` tel quel, identique à l'octet, aucune feuille de style de plus, aucune écriture. Aucune migration ; un réglage déjà fait se remet par « Rückgängig » (valeurs d'avant, ordre inverse).
++
+ N'agit que là où `planspiel:pupitre_1217` est « an » (le Steuerpult sous la ville du Planspiel).
+ 
+ **Pourquoi** : ordre de la Chefin (17.12, plan 1217, fenêtre P, lot P2) — « Tout doit se faire selon l'autonomie la plus élevée, sauf la paie. On doit le voir sur le Planspiel. Sur le Planspiel, on doit pouvoir régler tout le système. » Seule la Geschäftsführung règle.
+@@ -19,3 +22,5 @@ N'agit que là où `planspiel:pupitre_1217` est « an » (le Steuerpult sous la
+ **Fichiers** : `src/modules/planspiel1215/host/pupitre/{regeln.js, PultRegler.jsx}`, `src/modules/zwillingRegler/vernetzung/pultPorten.js`, `host/schalter.js` (`pupitreRegelnAn`).
+ 
+ **Bancs** : `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-regeln-1217.test.jsx`, `pupitre-1217.test.jsx`, gardes `planspiel-1215-garde/*`, `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`.
++
++**Empfehlung: aus** — « Bereich auf Maximum » et « Alles auf Maximum (außer Lohn) » montent aussi le Bereich Projekte à 4 : la clé touche les projets (ALLUMAGE-ORDRE E6). Lohn/Projekte : manuell, auf Wunsch des Chefs. À revoir par le compte 1 si ces gestes excluent Projekte.
+diff --git a/docs/schalter/planspiel-pupitre-stopp-1217.md b/docs/schalter/planspiel-pupitre-stopp-1217.md
+index 48a9400a4f63f1400f9e51c9d3b7c300d951d6a2..c81ceeb408cdd5fa2bebb8d39541bd54abf99825 100644
+--- a/docs/schalter/planspiel-pupitre-stopp-1217.md
++++ b/docs/schalter/planspiel-pupitre-stopp-1217.md
+@@ -2,6 +2,9 @@
+ 
+ **Clé** : `read_from["planspiel:pupitre_stopp_1217"]` = "an". AUS par défaut. Clé **client ET serveur** (lue aussi par la migration `20261218450000_bereich_stopp.sql`, `public.zwilling_bereich_stopp_an()`).
+ Retour : clé absente ou différente de "an" → le Steuerpult tel quel, à l'octet (rendu) ; au serveur, `vernetzung_stufe` rend exactement ce qu'elle rendait (même si une ligne de Stopp existe) et les gestes refusent (55000).
++
++**Rückweg** : clé absente ou différente de "an" → le Steuerpult tel quel, identique à l'octet ; au serveur, `vernetzung_stufe` rend exactement ce qu'elle rendait (même si une ligne de Stopp existe en base) et les gestes refusent (55000). Retour complet : la migration inverse `supabase/rollback/20261218450000_bereich_stopp_inverse.sql`.
++
+ Côté écran, n'agit que là où `planspiel:pupitre_1217` est « an ».
+ 
+ **Pourquoi** : manque relevé par la fenêtre B (aucun Stopp par Bereich dans le pupitre) ; maquette V2 « Selbstständigkeit » (« ein Stopp je Bereich ») ; décisions de la Chefin relayées par la coordination : le Stopp par domaine = Geschäftsführung seule ; « un Stopp doit tout arrêter » ; « Wieder starten » rend exactement l'état d'avant, gardé côté serveur.
+@@ -19,3 +22,5 @@ Côté écran, n'agit que là où `planspiel:pupitre_1217` est « an ».
+ **Fichiers** : `supabase/migrations/20261218450000_bereich_stopp.sql`, `supabase/rollback/20261218450000_bereich_stopp_inverse.sql`, `src/modules/planspiel1215/host/pupitre/{stopp.js, StoppLeiste.jsx}`, `src/modules/zwillingRegler/vernetzung/pultPorten.js`, `host/schalter.js` (`pupitreStoppAn`), `docs/schalter/ETAT-CIBLE.json`.
+ 
+ **Bancs** : `src/lib/vernetzung/__tests__/bereich-stopp-pglite.test.js` (serveur), `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-stopp-1217.test.jsx` (écran), `vertretung-pglite` (NACH), `m2-t12`, vernetzung, gardes Planspiel, `planspiel-1215-sicherheit`, en `TZ=UTC` et `TZ=Europe/Berlin`.
++
++**Empfehlung: an** — après la migration 20261218450000 (posée) et `planspiel:pupitre_1217` ; le Stopp ne fait que freiner. Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 29.
+diff --git a/docs/schalter/stammdaten-ma-anlage-1218.md b/docs/schalter/stammdaten-ma-anlage-1218.md
+index 6406a3a486781d1f9850db961913f79cdd7125a0..12426dc76aaaa9274138267f0c2840aa8ee31598 100644
+--- a/docs/schalter/stammdaten-ma-anlage-1218.md
++++ b/docs/schalter/stammdaten-ma-anlage-1218.md
+@@ -11,4 +11,9 @@ AN :
+ Lien d'invitation : la forme `?token_hash=…&type=invite` vers l'app, échangée au clic (lib/ankunft.js, AuthGate verifyOtp) est déjà dans le code (hotfix 18.12) ; mailer_otp_exp prod = 86400 (COORD). Rien de changé ici côté serveur.
+ AUS : les cellules et gestes d'avant, octet pour octet (branche de repli dans StammdatenSchirm.jsx ; paires de retour t36 `_1218-ma-anlage-stamm.js`).
+ Allumage : `value || jsonb_build_object('stammdaten:ma_anlage_1218','an')`. Retour : `'aus'`. Aucune migration. Paie : rien lu, rien touché.
++
++**Rückweg** : clé à `'aus'` → les cellules et gestes d'avant, identiques à l'octet (branche de repli dans StammdatenSchirm.jsx ; paires de retour t36 `_1218-ma-anlage-stamm.js`). Aucune migration ; paie : rien lu, rien touché.
++
+ Banc : `src/modules/stammdaten/__tests__/ma-anlage-1218-browser.test.jsx` (Chromium + règles) ; E1 Stammdaten : `src/__tests__/t36/_1218-ma-anlage-stamm.js`.
++
++**Empfehlung: an** — correctif PRIORITÄT 1 (COORD 18.12) ; seulement après la recette MA au staging (COORD 22:36). Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 1.
+diff --git a/docs/schalter/vernetzung-pont-1218.md b/docs/schalter/vernetzung-pont-1218.md
+index 9f2b689542bafea6f777dd184363480ff52eb396..fe1b0049d88b21e2c3bd75f7596699e55bbf6894 100644
+--- a/docs/schalter/vernetzung-pont-1218.md
++++ b/docs/schalter/vernetzung-pont-1218.md
+@@ -43,6 +43,8 @@
+ - clé jamais AN → `pont.js` n'est jamais chargé, l'app est la même.
+ - Aucune migration.
+ 
++**Rückweg** : clé AUS → l'oreille est vidée à la carte suivante, les enveloppes posées restent, muettes ; clé jamais AN → `pont.js` n'est jamais chargé, l'app est identique. Aucune migration.
++
+ **Bancs** (UTC et Europe/Berlin) :
+ - `src/lib/vernetzung/__tests__/pont.test.js` ;
+ - `src/__tests__/b56-pont/pont-pglite.test.js` (un Ablauf fini à la main → la suite au niveau réglé, dans le monde de la pose k).
+@@ -55,3 +57,5 @@
+ - Quand la fin est une fonction exportée : appel explicite `pontEnde(ablauf, ref, objekt)` dans le module, en bout de ligne existante.
+ - **res** : 28 fins à la main (26 en table, 2 appels explicites dans `unterkunft/repository.js` et `unterkunft/planBedarf.js`) ; 17 fins automatiques, non suivies.
+ - Bancs : `src/lib/vernetzung/__tests__/pont-res.test.js`, `src/__tests__/b57-pont-res/pont-res-pglite.test.js`.
++
++**Empfehlung: aus** — le pont lance aussi les suites Projekte, et `vernetzung:wirkung_projekte_1217` vaut « an » en prod (relevé 20:30Z) : l'allumer automatiserait les projets (ALLUMAGE-ORDRE E1–E3). Lohn/Projekte : manuell, auf Wunsch des Chefs. À allumer seulement avec `vernetzung:wirkung_projekte_1217` AUS (décision du compte 1).

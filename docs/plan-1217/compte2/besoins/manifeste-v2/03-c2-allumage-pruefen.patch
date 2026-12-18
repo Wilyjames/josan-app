@@ -1,0 +1,32 @@
+diff --git a/scripts/c2-allumage/pruefen.mjs b/scripts/c2-allumage/pruefen.mjs
+index 0737871..bd9ff8a 100644
+--- a/scripts/c2-allumage/pruefen.mjs
++++ b/scripts/c2-allumage/pruefen.mjs
+@@ -111,6 +111,19 @@ function dateien(dir, ok) {
+   return out;
+ }
+ 
++// C2-MANIFESTE-V2 (19.12.2026) — copie conforme de `konstantenSchluessel` de scripts/messung-schalter-manifest.mjs (patché) :
++//  (A) `const V2_… = "<clé>"` ; (B) `const NOM = "<ns>:<nom>"` passée telle quelle à `schalterAn…(NOM)` dans le même fichier.
++export function konstantenSchluessel(s) {
++  const out = new Set();
++  for (const m of s.matchAll(/\bconst\s+(V2_[A-Z0-9_]*)\s*=\s*["']([^"']+)["']/g)) if (KEY.test(m[2])) out.add(m[2]);
++  const gelesen = new Set([...s.matchAll(/schalterAn\w*\(\s*([A-Z][A-Z0-9_]*)\s*\)/g)].map((m) => m[1]));
++  for (const m of s.matchAll(/\bconst\s+([A-Z][A-Z0-9_]*)\s*=\s*["']([^"']+)["']/g)) {
++    const [name, k] = [m[1], m[2]];
++    if (KEY.test(k) && gelesen.has(name) && name === k.slice(k.search(/[:.]/) + 1).toUpperCase()) out.add(k);
++  }
++  return out;
++}
++
+ export function depotLesen(root) {
+   const dir = path.join(root, "docs/schalter");
+   const fiches = fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => n.endsWith(".md")).map((n) => ({ n, s: fs.readFileSync(path.join(dir, n), "utf8") })) : [];
+@@ -126,6 +139,7 @@ export function depotLesen(root) {
+   for (const f of code) {
+     for (const m of f.s.matchAll(/schalterAn\w*\(\s*["']([^"']+)["']\s*\)/g)) if (KEY.test(m[1])) gezaehlt.add(m[1]);
+     for (const m of f.s.matchAll(/[A-Z0-9_]*SCHALTER[A-Z0-9_]*\s*=\s*["']([^"']+)["']/g)) if (KEY.test(m[1])) gezaehlt.add(m[1]);
++    for (const k of konstantenSchluessel(f.s)) gezaehlt.add(k);   // C2-MANIFESTE-V2 : même ajout que le collecteur (E13)
+   }
+   return { fiches, code, sql, manifest, gezaehlt };
+ }

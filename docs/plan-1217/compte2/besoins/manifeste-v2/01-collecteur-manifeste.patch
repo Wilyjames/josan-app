@@ -1,0 +1,99 @@
+diff --git a/scripts/messung-schalter-manifest.mjs b/scripts/messung-schalter-manifest.mjs
+index 83e0a0fb47ffb6b3e88d2e0903522a40e17a102a..0bd5d1f33a96e5cc41558f1ddba9dfcfc46d582c 100644
+--- a/scripts/messung-schalter-manifest.mjs
++++ b/scripts/messung-schalter-manifest.mjs
+@@ -5,7 +5,8 @@
+ //  en écrivant src/modules/zwillingRegler/messung/schalterManifest.json.
+ //  Méthode (dite dans le manifeste) :
+ //   · les clés = celles que le CODE lit : côté serveur `read_from ->> '<clé>'` / `value ->> '<clé>'` dans les migrations,
+-//     côté écran `schalterAn("<clé>")` et les constantes `…_SCHALTER = "<clé>"` (tests exclus) ;
++//     côté écran `schalterAn("<clé>")`, les constantes `…_SCHALTER = "<clé>"`, `V2_… = "<clé>"` et la constante qui porte
++//     le nom de sa clé passée à `schalterAn(NOM)` (tests exclus) ;
+ //   · la fiche d'une clé = docs/schalter/<clé avec « : . _ » → « - »>.md, ou toute fiche qui cite la clé en entier ;
+ //   · le retour = la fiche nomme le chemin d'arrêt (AUS, Rückweg, retour, inverse, rollback).
+ //  Dans le manifeste, une clé n'est jamais écrite en clair : une empreinte (sha1, 10 signes) — l'écran ne montre que le
+@@ -31,6 +32,22 @@ function dateien(dir, ok) {
+   return out;
+ }
+ 
++// C2-MANIFESTE-V2 (19.12.2026, écart E13) — deux formes de déclaration que le collecteur ne voyait pas :
++//  (A) les constantes des clés V2 : `export const V2_… = "<clé>"` (écrans, signale, quellen_zeit, assistent, modell…) ;
++//  (B) une constante qui porte le NOM de sa clé (`MA_ANLAGE_1218 = "stammdaten:ma_anlage_1218"`) ET que le même fichier
++//      passe telle quelle à `schalterAn…(NOM)`.
++//  Pas de faux positif : (A) ne retient qu'une chaîne en forme de clé, (B) exige les deux conditions à la fois.
++export function konstantenSchluessel(s) {
++  const out = new Set();
++  for (const m of s.matchAll(/\bconst\s+(V2_[A-Z0-9_]*)\s*=\s*["']([^"']+)["']/g)) if (KEY.test(m[2])) out.add(m[2]);
++  const gelesen = new Set([...s.matchAll(/schalterAn\w*\(\s*([A-Z][A-Z0-9_]*)\s*\)/g)].map((m) => m[1]));
++  for (const m of s.matchAll(/\bconst\s+([A-Z][A-Z0-9_]*)\s*=\s*["']([^"']+)["']/g)) {
++    const [name, k] = [m[1], m[2]];
++    if (KEY.test(k) && gelesen.has(name) && name === k.slice(k.search(/[:.]/) + 1).toUpperCase()) out.add(k);
++  }
++  return out;
++}
++
+ export function schluesselSammeln(wurzel = WURZEL) {
+   const keys = new Set();
+   for (const f of dateien(path.join(wurzel, "supabase/migrations"), (n) => n.endsWith(".sql"))) {
+@@ -41,6 +58,7 @@ export function schluesselSammeln(wurzel = WURZEL) {
+     const s = fs.readFileSync(f, "utf8");
+     for (const m of s.matchAll(/schalterAn\w*\(\s*["']([^"']+)["']\s*\)/g)) if (KEY.test(m[1])) keys.add(m[1]);
+     for (const m of s.matchAll(/[A-Z0-9_]*SCHALTER[A-Z0-9_]*\s*=\s*["']([^"']+)["']/g)) if (KEY.test(m[1])) keys.add(m[1]);
++    for (const k of konstantenSchluessel(s)) keys.add(k);
+   }
+   return [...keys].sort();
+ }
+@@ -60,7 +78,7 @@ export function manifestBauen(wurzel = WURZEL) {
+   const id = (k) => crypto.createHash("sha1").update(k).digest("hex").slice(0, 10);
+   if (process.argv.includes("--liste")) console.log(JSON.stringify({ ohneFiche, ohneRueckweg }, null, 1));
+   return {
+-    methode: "Schlüssel, die der Code liest (Migrationen: read_from; App: schalterAn, …_SCHALTER) × Fiche in docs/schalter (Dateiname oder Zitat) × Rückweg in der Fiche (AUS, Rückweg, Inverse).",
++    methode: "Schlüssel, die der Code liest (Migrationen: read_from; App: schalterAn, …_SCHALTER, V2_…, NAME = Schlüssel in schalterAn(NAME)) × Fiche in docs/schalter (Dateiname oder Zitat) × Rückweg in der Fiche (AUS, Rückweg, Inverse).",
+     schalter: keys.length, mitFiche: keys.length - ohneFiche.length, ohneFiche: ohneFiche.map(id), ohneRueckweg: ohneRueckweg.map(id),
+   };
+ }
+diff --git a/src/modules/zwillingRegler/messung/schalterManifest.json b/src/modules/zwillingRegler/messung/schalterManifest.json
+index 656870868d8b1c250f1bc8cb50d3a6bc14d1424d..2eb462654c30bc559a101989270d114cd1d749c8 100644
+--- a/src/modules/zwillingRegler/messung/schalterManifest.json
++++ b/src/modules/zwillingRegler/messung/schalterManifest.json
+@@ -1,7 +1,7 @@
+ {
+- "methode": "Schlüssel, die der Code liest (Migrationen: read_from; App: schalterAn, …_SCHALTER) × Fiche in docs/schalter (Dateiname oder Zitat) × Rückweg in der Fiche (AUS, Rückweg, Inverse).",
+- "schalter": 1178,
+- "mitFiche": 1094,
++ "methode": "Schlüssel, die der Code liest (Migrationen: read_from; App: schalterAn, …_SCHALTER, V2_…, NAME = Schlüssel in schalterAn(NAME)) × Fiche in docs/schalter (Dateiname oder Zitat) × Rückweg in der Fiche (AUS, Rückweg, Inverse).",
++ "schalter": 1243,
++ "mitFiche": 1155,
+  "ohneFiche": [
+   "389a7c2d06",
+   "ddc5fc5d51",
+@@ -10,11 +10,13 @@
+   "567b655306",
+   "f6a57ed740",
+   "43274de25b",
++  "0d588fd37c",
+   "2888cef7b4",
+   "01f3b4c39a",
+   "5c02b9352d",
+   "3a1e938c1b",
+   "404eb4c9bc",
++  "799800b062",
+   "4444767fb2",
+   "05d3341ffe",
+   "a1d3144a91",
+@@ -51,6 +53,7 @@
+   "8e5866dd15",
+   "85c14352d3",
+   "5f6e16489f",
++  "937ac52602",
+   "05cdeba978",
+   "ab3ff58191",
+   "edb835f6a6",
+@@ -76,6 +79,7 @@
+   "c083402380",
+   "4a9fe55fef",
+   "c0d9a66ff5",
++  "fc956c89bb",
+   "b33886a1e7",
+   "a1ac1fe187",
+   "261bd74dd0",
