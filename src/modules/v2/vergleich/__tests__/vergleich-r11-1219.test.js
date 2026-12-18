@@ -124,7 +124,8 @@ describe("③ clé AUS = octet, pureté", () => {
       .filter((f) => /\.(jsx?|mjs)$/.test(f) && !f.startsWith("modules/v2/vergleich/") && !f.includes("/__tests__/"))
       .filter((f) => muster.test(readFileSync(join(src, f), "utf8")));
     // A31 (audit DOSSIER 17.3b) : pilotDaten.js appelle vergleichEcht ; V2Pilot.jsx ne l'appelle que si v2VergleichAn().
-    expect(treffer.sort()).toEqual(["modules/v2/ansicht/pilot/V2Pilot.jsx", "modules/v2/ansicht/pilot/pilotDaten.js"]);
+    // C2-PILOT-BRANCHE (F36) : + la carte Pilot (clés concept:v2_pilot_1218 ET concept:v2_vergleich_1219 AN, sinon rien n'est appelé). Union I142.
+    expect(treffer.sort()).toEqual(["modules/v2/ansicht/pilot/V2Pilot.jsx", "modules/v2/ansicht/pilot/pilotDaten.js", "modules/v2/ansicht/pilotbranche/PilotBranche.jsx"]);
     const pilot = readFileSync(join(src, "modules/v2/ansicht/pilot/V2Pilot.jsx"), "utf8");
     expect(pilot).toContain("v2VergleichAn() ? <V2PilotEcht {...p} /> : <V2PilotKern {...p} />");
     expect(pilot.match(/pilotDaten\(/g)).toHaveLength(1);
