@@ -21,8 +21,8 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 13 | reprise/planspiel2-d1-1218 | e454bb7716 | PLANSPIEL-2 | APRÈS e8b ; contient E3 |
 | 14 | reprise/planspiel2-ablauf-innen-1218 | 3250f1c3e0 | PLANSPIEL-2 | 700 intérieurs |
 | 15 | reprise/planspiel2-kw-leser-1218 | ddaa7e6a87 | PLANSPIEL-2 | 6 lecteurs KW |
-| 16 | reprise/planspiel2-f43-1218 | 596332e33f | PLANSPIEL-2 | AVANT planspiel3-f43 |
-| 17 | reprise/planspiel3-f43-1218 | 5b91f0027e (rebase garde commune à venir) | PLANSPIEL-3 | garde commune _innen.js |
+| 16 | reprise/planspiel2-f43-1218 | 596332e33f | PLANSPIEL-2 | contenu dans 17 (ne pas fusionner seul) |
+| 17 | reprise/planspiel3-f43-1218 | e862459bef | PLANSPIEL-3 | garde commune _innen.js |
 | 18 | reprise/planspiel3-abdeckung-1218 | 12f3fdad8d | PLANSPIEL-3 | |
 | 19 | reprise/p-liste-1218 | 3637b76e14 | P | liste suit KW + couche |
 | 20 | reprise/v2-mz-lotc-1218 | 48b34b50f5 | MZ | |
@@ -33,7 +33,7 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 25 | reprise/wochenplan-gleichzeitig-1218 | cb1335c8dc | ROUGES | |
 | 26 | reprise/rouges-chunk-1218 | 0746dbb384 | ROUGES | |
 | 27 | reprise/rouges-403-1218 | (à venir) | ROUGES | migration 560000 |
-| 28 | reprise/c-couverture-1218 | d063044788 (+ suite) | C | bancs seulement |
+| 28 | reprise/c-couverture-1218 | cf7c38990f | C | bancs seulement |
 | 29 | reprise/fuhrpark-gleichzeitig-1218 | (à venir) | TERRAIN | |
 | 30 | reprise/b-projekte-deckel-1218 | 1c6f486e6e (pas encore PRÊT) | B | avant tout pont_1218 |
 | 31 | reprise/v2-mz-e7-1218 | 26ad4b7318 | MZ | |
