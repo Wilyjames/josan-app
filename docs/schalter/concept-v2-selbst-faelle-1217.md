@@ -44,3 +44,11 @@ Inverse : `supabase/rollback/20261218160000_v2_selbst_faelle_2_inverse.sql` (rem
   (`vernetzung:wirkung_ln_1217`, B55), pas par le moteur du Netz — donc NON comptés ici (ni sous Abläufe & Netz).
   L'écran le dit en toutes lettres au lieu d'un compte (LOT 3, 18.12 : phrase corrigée ; diagnostic L7 corrigé aussi).
 - Chaque domaine dit à l'écran ce qui est compté et ce qui manque (`faelle.js` `HINWEIS`).
+
+## LOT 5 (18.12.2026) — libellé §10.2 au-dessus de l'écran
+- Clé de V2-TERRAIN `concept:v2_libellen_1218` (AUS : l'écran rendu est le même objet que sans le libellé).
+- Modèle pur de V2-TERRAIN réutilisé : `libellen/modell.js` `selbstLibell` + `LibellZeile.jsx` `libellDazu` ; mon adaptateur
+  `faelle.js` `selbstKatalogLibell(seite)` lit les chiffres dans le catalogue réel : `zwilling_selbststaendigkeit_lesen`
+  → `vorschau` du niveau global → `autonomie/katalog.js` `katalogStand` (« laut Einstellung automatisch » / « bleiben bei
+  dir »). Jamais les chiffres du témoin (661/104) ; catalogue non lu ou non cohérent → le libellé dit « nicht gemessen ».
+- Geste « Ausführung ansehen » : amène la liste des cas par domaine à l'écran et lui donne le focus (aucune écriture).

@@ -8,12 +8,13 @@
 //  Monté par V2Selbst.jsx quand concept:v2_ecran_selbst_1217 ET concept:v2_selbst_faelle_1217 sont « an » (sinon : rien).
 //  Übung (nurLesen) : lecture seule, aucun bouton.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { selbstPorten } from "../../../zwillingRegler/selbst/selbst.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { faellePorten } from "./porten.js";
-import { faelleLesen, faelleZeilen, zahlText, versucheText, anteil, stoppPlan, ZEITRAUM, SPALTEN } from "./faelle.js";
+import { faelleLesen, faelleZeilen, zahlText, versucheText, anteil, stoppPlan, ZEITRAUM, SPALTEN, selbstKatalogLibell } from "./faelle.js";
+import { libellDazu } from "../libellen/LibellZeile.jsx";   // LOT 5 : libellé §10.2 (concept:v2_libellen_1218 ; AUS : l'élément tel quel, le même objet)
 import { V2S_CSS } from "./stil.js";
 
 /** Le client serveur de l'app, chargé au premier appel (comme selbstPorten de la page) ; injecté dans la brique pure porten.js. */
@@ -43,6 +44,7 @@ function Inhalt({ porten, nurLesen }) {
   const [tage, setTage] = useState(1);
   const [laeuft, setLaeuft] = useState(null);
   const [meldung, setMeldung] = useState(null);   // { text, fehler?, rueck?: { bereich, stufe, name } }
+  const listeRef = useRef(null);
 
   const seiteLesen = async () => { try { setSeite(await P.lesen()); } catch { setSeite({ fehler: true }); } };
   useEffect(() => {
@@ -80,7 +82,8 @@ function Inhalt({ porten, nurLesen }) {
   const s = m.summe;
   const zeitraumText = tage === 1 ? "Heute" : `Letzte ${tage} Tage`;
 
-  return (
+  const ansehen = () => { const el = listeRef.current; if (el) { try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* ancien navigateur */ } try { el.focus({ preventScroll: true }); } catch { /* idem */ } } };
+  return libellDazu(
     <section className="v2e" data-v2s="" aria-label={tt("Losgeschickt, beantwortet, mit Nachweis geschlossen")} data-anker="v2.selbst.faelle">
       <V2Stil /><style>{V2S_CSS}</style>
       <div className="v2e-karte v2e-neu" data-held="">
@@ -110,7 +113,7 @@ function Inhalt({ porten, nurLesen }) {
         {!m.darf ? <p className="v2e-leise" data-nur-gf="">{tt("Nur die Geschäftsführung kann einen Bereich stoppen.")}</p> : null}
 
         <div data-v2s-kopfzeile="" aria-hidden="true"><span>{tt("Bereich · Stufe")}</span>{SPALTEN.map((sp) => <span key={sp.key}>{tt(sp.titel)}</span>)}<span /></div>
-        <ul data-v2s-liste="" data-tabelle="selbst-faelle">
+        <ul data-v2s-liste="" data-tabelle="selbst-faelle" ref={listeRef} tabIndex={-1} aria-label={tt("Fälle je Bereich")}>
           {m.zeilen.map((z) => {
             const plan = stoppPlan(z);
             const vt = versucheText(z);
@@ -157,7 +160,8 @@ function Inhalt({ porten, nurLesen }) {
           <span>{tt("Ohne Spur: „nicht gemessen“, nie 0. Lohn wird nie gelesen.")}</span>
         </p>
       </div>
-    </section>
+    </section>,
+    selbstKatalogLibell(seite), { onAktion: ansehen, ort: "selbst" },
   );
 }
 
