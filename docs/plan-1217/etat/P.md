@@ -58,6 +58,16 @@ Sha de test : **4b5d042964** (P1 + P2 + P3, toutes les nouveautés derrière des
 - Build factice 7d33544958 : 140 assets, 0 hôte. Aucune migration, aucun App.jsx/AssistentFrage, aucune paie dans le diff.
 - RENDU : « P LOT 1/2/3 PRÊT » reprise/p1-pupitre-1217 (code 7d33544958).
 
+- LOT 4 (demandé par la coordination 14:51 UTC : manque (b) relevé par B) : « Stopp je Bereich », clé planspiel:pupitre_stopp_1217
+  AUS. host/pupitre/{stopp.js, StoppLeiste.jsx} ; portes existantes (Abläufe du Bereich → 0 par zwilling_ablauf_stufe_setzen ;
+  Selbstständigkeit du Bereich → 1 par zwilling_selbststaendigkeit_setzen, Geld jamais) ; état lu (gestoppt = toutes les lignes
+  propres à 0) ; « Wieder starten » exact dans la session, sinon au plafond + Bereich 4 (dit dans l'aperçu) ; Lohn « kein Stopp
+  nötig » ; Geschäftsführung seule ; aucune migration. Limite écrite dans la fiche : une ligne Netz d'un PAS ou une Katalogzeile
+  passent avant l'Ablauf (vernetzung_stufe). Banc pupitre-stopp-1217 11/11 UTC+Berlin ; build 140 / 0 hôte ; captures 390/1280
+  clair/sombre (Stopp → gestoppt → Wieder starten : Bereich 2→1→2). Sha cbe3a69ba5.
+  EN COURS : 17 fichiers (pupitre ×4, gardes ×8, lesen pupitre, stufe-v1, audit-gesten, planspiel-1215, chiffres-einsatz) UTC+Berlin,
+  puis planspiel-1215-sicherheit UTC puis Berlin. Puis « P LOT 4 PRÊT ».
+
 ## FUTUR
 1. Résultats du banc et de la série → consigner ici → « P LOT 1 PRÊT », « P LOT 2 PRÊT », « P LOT 3 PRÊT » (même sha).
-2. Pour la pose : clés à allumer dans l'ordre planspiel:pupitre_1217, puis _regeln_1217, puis _motor_1217 (chacune AUS = octet).
+2. Pour la pose : clés à allumer dans l'ordre planspiel:pupitre_1217, puis _regeln_1217, _motor_1217, _stopp_1217 (chacune AUS = octet).
