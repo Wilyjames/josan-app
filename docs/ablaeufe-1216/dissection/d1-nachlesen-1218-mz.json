@@ -591,6 +591,201 @@
      "M3.w12c (clé abwesenheit:zurueckziehen_maid_1122, AUS) : fichenDesNamens (vivants, sinon départs), zurueckziehenFicheFremd lit app:stammdaten — Antrag avec maId : seule cette fiche ; sans maId : refus si le nom est partagé. Lecture seule."
     ]
    ]
+  },
+  "src/modules/bestaetigung/repository.js": {
+   "lignes": 1166,
+   "tranches": [
+    [
+     1,
+     100,
+     "Porte des confirmations (state:conf2, state:warueck, state:planungsfaelle, state:erinner) : imports (storage, torwache, d6 positions, dates, woche.js weekEinsaetze/setBestaetigungsTor — appels seulement, paie : B — notifications, logic, rueck, versionierung, zellnameFiche, verlauf, rôles), spure (journal sans attendre), melde, v1 (lecture legacy sous A22), clés, antwortRechtFehler (MA : seulement sa Schicht, nom ou maId ; sinon droit bestaetigung du rôle), REJEU_FENSTER_MS."
+    ],
+    [
+     101,
+     281,
+     "bestaetigungBackend, uid, nurWoche, materialisiereLegacy (une confirmation v1 devient tri-état par Schicht) ; kv.list (pose le Bestätigungstor de woche.js) ; kv.antwort (motif obligatoire pour abgelehnt, clé fiche CONF2-2, rejeu hors ligne, refus si l'Einsatzleitung a écrit plus récemment, empreinte+snap, stellvertretend, gedeckt, trace schicht_<statut>) ; kv.wocheBestaetigen (lot, gedeckt de la semaine, trace woche_bestaetigt). Écriture : state:conf2."
+    ],
+    [
+     282,
+     365,
+     "Accès tables : sb (supabase dynamique), isoJahrKw, zuweisungIdFinden (schichten.source_key → zuweisungen de eigene_mitarbeiter_id), rpcAntwort (schicht_bestaetigen/ablehnen/pendeln), rpcWoche (woche_bestaetigen), clé bestaetigung:woche_nur_gezeigt_1213 (lue par schalterAn sans === true — mineur) → une RPC par Schicht montrée ; wocheAblehnungNurKommend, positionenNachziehen."
+    ],
+    [
+     366,
+     470,
+     "_bestaetigungRepositoryRoh.antwort (droit, motif, planTor, écriture KV puis RPC en double écriture, cloche de statut avec instant, cloches de la Schicht soldées) ; wocheBestaetigen (même porte planTorWoche, RPC semaine, cloche « Ganze Woche ») ; zuruecknehmen (motif obligatoire, refus gardés sous la clé n°181, trace, cloche « bitte bestätigen » reposée par zurueckGlocke)."
+    ],
+    [
+     471,
+     630,
+     "bloeckeVerschieben (renumérotation b>=ab avec clientRequestId mémorisé, gedeckt suivi, positionsUmbau U6, retours et cas suivis, trace) ; zeileEntfernt (motif obligatoire, réindexation d'une ligne supprimée, trace) ; bestaetigungRepository = seriellesRepository(state:conf2, garde torWache(bestaetigung)) ; gesteTs posé au geste."
+    ],
+    [
+     631,
+     760,
+     "File des retours WhatsApp : AUSSTEHEND (saisis mais pas encore rangés, garde beforeunload « Rückmeldung noch nicht gespeichert »), uebersicht/offeneFaelleAlle (lectures), erfassen (rétroactif réservé à l'Einsatzleiter avec motif et source, doublon par id et clientRequestId, mode nachConf2 sous clé, trace whatsapp_rueckmeldung_erfasst). Écriture : state:warueck."
+    ],
+    [
+     761,
+     976,
+     "erinnern (une relance par minute au plus, REJEU_FENSTER_MS, trace) ; zuruecknehmen d'un retour validé (motif, nimmRueckZurueck, mois clos, statut zurueckgenommen, cloche reposée) ; validieren (rétroactif, Schichten couvertes, refus de semaine seulement à venir sous clé, last-write-wins, mois clos sur toutes les Schichten sous sperreAlleSchichten, cloches soldées) ; verwerfen ; fallErledigt. Écritures : state:conf2, state:warueck, state:planungsfaelle."
+    ],
+    [
+     977,
+     1105,
+     "abwesenheitAbgleichen (après la fenêtre de chargement : Schichten confirmées en conflit avec une absence → pendeln/abgelehnt selon P48, motif, planungs_fall, cloches Dispo et MA, double écriture planungs_faelle, invalidation des requêtes ; mois clos jamais touchés) ; rueckRepository sériel avec garde (lectures sans garde) ; annonce au pont Ausfall du Zwilling."
+    ],
+    [
+     1106,
+     1166,
+     "seedeDemoBestaetigung : semaine de démonstration (noms inventés, retours WhatsApp et téléphone fictifs) écrite par sSet sans attendre — démo seulement."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/rueck.js": {
+   "lignes": 252,
+   "tranches": [
+    [
+     1,
+     119,
+     "Logique pure du board « Wer hat nicht bestätigt » : délai 24 h, étage de relance (1..3), unbestaetigteZeilen (une ligne par clé de groupe n°149, comptées/à confirmer, « Kein Bestellung » exclu, refus stellvertretend décidés à part, deadline depuis state:wa, en retard), vorZeit."
+    ],
+    [
+     120,
+     252,
+     "Retours WhatsApp : neueRueckmeldung (id, umfang woche/schicht, source parmi BESTAETIGUNG_QUELLEN, empfangen_am), istRueckwirkend, gedeckteEinsaetze, wendeRueckAn (last-write-wins par horodatage, empreinte pour bestaetigt, stellvertretend, rueck_id, état d'avant à un niveau), zuruecknehmbar, nimmRueckZurueck (seulement les Schichten encore écrites par ce retour). Pur."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/rueckMaId.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "n°149 sous ma:homonym_kein_namensrueckfall (AUS) : clé de groupe id:<maId> de la cellule, fiche par maId sinon maByName (lib/lohn.js — appel seulement, paie : B). Pur."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/rueckzug.js": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "rueckzugGrund : motif d'une confirmation remise en pendeln par la réconciliation d'absence (pas un pendeln sans motif du MA, pas une procuration §3.4). Pur."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/sendeSchluessel.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "Clé d'envoi d'une transcription (jour, clé de nom, étendue, Schicht, réponse) et clé de la réponse opposée (M10-B1) : un même geste rejoué garde sa clé, une réponse différente en a une autre. Pur."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/sperreAlleSchichtenSchalter.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Clé rueck:sperre_alle_schichten (AUS = garde du mois clos seulement sur les Schichten écrites ; AN = sur toutes les Schichten couvertes) ; forçage réservé aux bancs."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/sucheQuellen.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "Source de recherche « Wer hat nicht bestätigt » depuis les lignes déjà calculées (useUnbestaetigt) : Baustellen, état (offen/pendeln/geändert/abgelehnt), en retard ; clé ub:<name> ; rien lu, rien écrit."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/verdiktSetter.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Fabricant de setter qui rend son verdict (forme de setAntraege) : affichage optimiste, écriture, et retour à la valeur d'avant le geste sur un refus si aucun geste suivant n'a écrit entre-temps (state:wa, planAnAlleSenden)."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/versionierung.js": {
+   "lignes": 233,
+   "tranches": [
+    [
+     1,
+     71,
+     "Ré-confirmation : réexports de normalisation depuis lib/woche.js (appel seulement, paie : B), FELD_WORT, bestaetigungErneutNoetig (date, lieu, Baustelle, Treffpunkt, Funktion, condition ; l'heure et les écarts de forme sont « unwesentlich »)."
+    ],
+    [
+     72,
+     185,
+     "ablehnungGrundFehler (refus = motif obligatoire) ; échelle de relance (keine → einfach → prioritär → EL-Alarm → Ersatz, 96/48/24/8 h par défaut) ; stundenBisNaechste (Schicht passée la plus récente si aucune à venir) ; relanceStufe ; relanceRang. Pur."
+    ],
+    [
+     186,
+     233,
+     "bestaetigungDeckt (clés connues sinon date de création ≤ confirmation) ; sources (app, whatsapp, telefon, manuell, tausch) ; rueckwirkendFehler (après la fin de Schicht : Einsatzleiter, motif et source obligatoires). Pur."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/wochenplanBestaetigen.js": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     53,
+     "Ordre propriétaire 06.11 : un seul bouton « Wochenplan bestätigen » ; wochenplanListe (faellige, et en mode update seulement offen + aktualisiert « geändert » autorisées), wochenplanBestaetigen (lot puis une par une) ; une Schicht déjà confirmée n'est jamais réécrite."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/zellnameFiche.js": {
+   "lignes": 101,
+   "tranches": [
+    [
+     1,
+     36,
+     "CONF2-2 (clé bestaetigung:zellname_fiche_1121, AUS) : cellule au maId dont le nom diffère de la fiche → écriture sous wKey(tag, nom de la fiche) ; l'en-tête cite un nom d'exemple dans un commentaire ; ficheSchluessel."
+    ],
+    [
+     37,
+     101,
+     "ficheNameVon (compte qui répond pour lui, sinon app:stammdaten), ficheFelder, zellEintrag et mitFicheEintrag (fusion cellule + fiche, Schicht par Schicht la réponse la plus récente, à égalité la cellule). Lecture seule, ne lève jamais."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/zurueckGlocke.js": {
+   "lignes": 93,
+   "tranches": [
+    [
+     1,
+     62,
+     "Reprise d'une confirmation : repose « bitte bestätigen » (n°63) ; imports (woche.js weekEinsaetze et lohnsaetze.js STAMMDATEN_KEY — appels seulement, paie : B) ; wiederOffenNachRueck/Woche, ursprung (cloche retirée d'origine), einzigeFiche (homonyme = personne)."
+    ],
+    [
+     63,
+     93,
+     "bitteBestaetigenWiederSetzen : seulement les Schichten redevenues offen encore au plan, plan déjà envoyé (schichtFreigegeben ou semaine envoyée), cloches illisibles → rien, pas de jumeau, id de la cloche d'origine ; zuweisungAvise ; ne jette jamais. Écriture : notifications."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/zuruecknehmenRefus.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "n°181 (clé bestaetigung:zuruecknehmen_refus_bleibt_1121, AUS → null) : nurAblehnungenBehalten garde les seules Schichten « abgelehnt » de l'entrée de semaine lors d'une reprise ; sans refus, l'entrée part entière. Pur."
+    ]
+   ]
   }
  }
 }
