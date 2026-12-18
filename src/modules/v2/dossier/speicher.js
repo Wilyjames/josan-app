@@ -1,0 +1,130 @@
+// ============================================================
+//  V2 · DOSSIER (plan 1217, LOT R6, 18.12.2026) · speicher.js — LE DOSSIER DE DÉCISION STOCKÉ, EXÉCUTÉ PAR UN SEUL EXÉCUTEUR.
+//  Concept 14.1 (diagnostic, options, choix, qui, quand, exécution), 14.2 (cycle de vie). Décision du 18.12 (LISTE-RESTE-V2 §H) :
+//  « réutiliser l'ordre de la Vernetzung, un seul exécuteur ».
+//  Clé concept:v2_dossier_1218 (AUS par défaut). Serveur : migration 20261218490000_v2_entscheidungsdossier.sql.
+//   · speichern : le diagnostic (état de départ du dossier pur, entscheidung.js dossierOeffnen) et les options (varianten) sont
+//     stockés une fois ; même id → le même dossier (rien n'est réécrit).
+//   · entscheiden : la variante choisie passe par la MAIN de la Vernetzung (`handeln` = src/lib/vernetzung/ausfuehren.js
+//     stufeHandeln, injectée par l'appelant : la V2 n'importe pas la couche d'I/O) avec la clé « v2dossier:<id>:<option> » ;
+//     puis le serveur note le choix, QUI (auth.uid) et QUAND (now), et la référence à l'ordre. Le serveur n'accepte qu'un ordre
+//     EXISTANT de zwilling_auftraege portant exactement cette clé : aucun second chemin d'écriture. L'exécution (Ja, délai,
+//     Rückgängig) reste celle de la Vernetzung ; ce fichier n'appelle jamais v2/ausfuehrung.
+//   · Paie : aucune option dont le geste ou l'Ablauf touche la paie (refus ici ET au serveur).
+//  Clé AUS : chaque fonction rend { lief: false, grund: "aus" } sans rien appeler. Aucun écran n'importe ce fichier (Lot E, plus
+//  tard) : clé AUS = app identique à l'octet.
+//  PUR : n'importe que la carte des clés (schalterKarte.js, sans import) ; les appels serveur passent par `rpc` injecté.
+// ============================================================
+import { schalterAn } from "../../../lib/schalterKarte.js";
+
+export const SPEICHER_SCHALTER = "concept:v2_dossier_1218";
+export const SCHLUESSEL_PREFIX = "v2dossier";
+const NIE = /(^|[-:_.\s])(lohn|paie|gehalt|lohnsaetze)([-:_.\s]|$)/i;
+const WIRKUNGEN = Object.freeze(["nichts", "signal", "vorschlag", "wartet_ja", "einspruch_frist"]);
+const txt = (v) => (v == null ? "" : String(v)).trim();
+
+/** Vrai si la clé du lot est « an » (lecteur injectable pour les bancs). */
+export function speicherAn(karte = schalterAn) {
+  try { return karte(SPEICHER_SCHALTER) === true; } catch { return false; }
+}
+
+/** La clé d'ordre de la Vernetzung pour une option d'un dossier. */
+export const auftragSchluessel = (dossierId, optionId) => `${SCHLUESSEL_PREFIX}:${txt(dossierId)}:${txt(optionId)}`;
+
+/** Une option est-elle de la paie ? (geste, ablauf ou modul) */
+export const istLohn = (o) => !!o && [o.geste, o.ablauf, o.modul].some((x) => NIE.test(txt(x)));
+
+/**
+ * Forme stockée d'un dossier pur (entscheidung.js) : diagnostic = état de départ ; options = variantes, chacune avec son geste
+ * Vernetzung (`gesten[varianteId] = { geste, ablauf?, schritt? }`). Une variante sans geste reste une option à lire seulement.
+ * PURE ; rend { ok, zeile?, fehler? }.
+ */
+export function zumSpeichern(d, gesten = {}) {
+  if (!d || !/^ent-[0-9a-f]{16}$/.test(txt(d.id))) return { ok: false, fehler: "Dossier ohne gültige Kennung" };
+  if (!d.mandat || !txt(d.mandat.objekt)) return { ok: false, fehler: "Objekt fehlt" };
+  if (!Array.isArray(d.varianten) || !d.varianten.length) return { ok: false, fehler: "Keine Option" };
+  const optionen = d.varianten.map((v) => {
+    const g = gesten[v.id] || {};
+    return { id: v.id, name: txt(v.name), hypothesen: [...(v.hypothesen || [])], abgelehnt: [...(v.abgelehnt || [])],
+      ergebnis: { ...(v.ergebnis || {}) }, kosten: v.kosten || { wert: null, text: "nicht gemessen" },
+      geste: txt(g.geste) || null, ablauf: txt(g.ablauf) || null, schritt: txt(g.schritt) || null };
+  });
+  if (optionen.some(istLohn)) return { ok: false, fehler: "Lohn ist tabu: keine Option" };
+  const a = d.ausgang || {};
+  const diagnose = { stichtag: a.stichtag ?? null, versionen: { ...(a.versionen || {}) }, quellen: { ...(a.quellen || {}) },
+    fehlendeLesung: [...(a.fehlendeLesung || [])], einheiten: [...(a.einheiten || [])] };
+  return { ok: true, zeile: { p_id: d.id, p_objekt: txt(d.mandat.objekt), p_diagnose: diagnose, p_mandat: { ...d.mandat }, p_optionen: optionen } };
+}
+
+const serverFehler = (r) => !r || r.fehler;
+
+/** Stocke le dossier (diagnostic + options). → { lief, dossier?, grund? } */
+export async function dossierSpeichern(d, { gesten = {}, rpc, karte } = {}) {
+  if (!speicherAn(karte)) return { lief: false, grund: "aus" };
+  const z = zumSpeichern(d, gesten);
+  if (!z.ok) return { lief: false, grund: "ungueltig", fehler: z.fehler };
+  if (typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+  const r = await rpc("zwilling_entscheidung_speichern", z.zeile);
+  return serverFehler(r) ? { lief: false, grund: "server", code: r ? r.code || "" : "" } : { lief: true, dossier: r };
+}
+
+/**
+ * Décide : la variante passe par l'exécuteur de la Vernetzung, puis le serveur note le choix et l'ordre.
+ * @param gespeichert  le dossier tel que le serveur l'a rendu (dossierSpeichern / dossierLesen)
+ * @param deps { handeln: stufeHandeln (src/lib/vernetzung/ausfuehren.js), rpc, ctx, karte }
+ * @returns { lief, wirkung?, auftrag?, dossier?, grund? }
+ */
+export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {}, karte } = {}) {
+  if (!speicherAn(karte)) return { lief: false, grund: "aus" };
+  if (!gespeichert || !Array.isArray(gespeichert.optionen)) return { lief: false, grund: "ohne_dossier" };
+  const o = gespeichert.optionen.find((x) => x && x.id === optionId);
+  if (!o) return { lief: false, grund: "option_unbekannt" };
+  if (istLohn(o)) return { lief: false, grund: "lohn" };
+  if (!o.geste) return { lief: false, grund: "ohne_geste" };
+  if (typeof handeln !== "function" || typeof rpc !== "function") return { lief: false, grund: "ohne_hand" };
+  const schluessel = auftragSchluessel(gespeichert.id, o.id);
+  let h;
+  try { h = await handeln({ geste: o.geste, ablauf: o.ablauf, schritt: o.schritt, ctx, schluessel, ausgeloestVon: "v2_dossier" }); }
+  catch { return { lief: false, grund: "vernetzung" }; }
+  if (!h || !h.lief) return { lief: false, grund: "vernetzung", vernetzung: h ? h.grund || "" : "" };
+  const wirkung = WIRKUNGEN.includes(h.effekt) ? h.effekt : null;
+  if (!wirkung) return { lief: false, grund: "vernetzung" };
+  const auftragId = h.auftrag && h.auftrag.id ? h.auftrag.id : null;
+  if (!["nichts", "signal"].includes(wirkung) && (!auftragId || h.auftrag.schluessel !== schluessel)) return { lief: false, grund: "vernetzung" };
+  const r = await rpc("zwilling_entscheidung_entscheiden", { p_id: gespeichert.id, p_option: o.id, p_effekt: wirkung,
+    p_auftrag_id: ["nichts", "signal"].includes(wirkung) ? null : auftragId });
+  if (serverFehler(r)) return { lief: false, grund: "server", code: r ? r.code || "" : "", wirkung, auftrag: h.auftrag || null };
+  return { lief: true, wirkung, auftrag: h.auftrag || null, dossier: r };
+}
+
+/** Abandonne un dossier non décidé, sans effet métier. */
+export async function verwerfen(gespeichert, grund = "", { rpc, karte } = {}) {
+  if (!speicherAn(karte)) return { lief: false, grund: "aus" };
+  if (!gespeichert || typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+  const r = await rpc("zwilling_entscheidung_verwerfen", { p_id: gespeichert.id, p_grund: txt(grund) || null });
+  return serverFehler(r) ? { lief: false, grund: "server", code: r ? r.code || "" : "" } : { lief: true, dossier: r };
+}
+
+/** Lit un dossier (id) ou les derniers, avec l'état de l'ordre lu à la source. */
+export async function dossierLesen(id = null, { rpc, karte } = {}) {
+  if (!speicherAn(karte)) return { lief: false, grund: "aus" };
+  if (typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+  const r = await rpc("zwilling_entscheidungen_lesen", { p_id: id });
+  return Array.isArray(r) ? { lief: true, dossiers: r } : { lief: false, grund: "server", code: r ? r.code || "" : "" };
+}
+
+/** Ce que le dossier dit de son exécution (allemand) — l'état vient de l'ordre de la Vernetzung, jamais d'une copie. */
+const AUFTRAG_TEXT = Object.freeze({
+  vorschlag: "Vorschlag (keine Schreibung)", wartet_ja: "Wartet auf Ja", einspruch_frist: "Einspruchsfrist läuft",
+  faellig: "Fällig", ausgefuehrt: "Ausgeführt", fehler: "Fehler bei der Ausführung", abgelehnt: "Abgelehnt", einspruch: "Einspruch",
+  rueckgaengig: "Rückgängig gemacht", verworfen: "Verworfen",
+});
+export function ausfuehrungText(gespeichert) {
+  if (!gespeichert) return "nicht gelesen";
+  if (gespeichert.phase === "verworfen") return "Verworfen (ohne Wirkung)";
+  if (gespeichert.phase !== "entschieden") return "Noch nicht entschieden";
+  if (gespeichert.effekt === "nichts") return "Entschieden: keine Wirkung (Stufe 0)";
+  if (gespeichert.effekt === "signal") return "Entschieden: nur Hinweis (Stufe 1)";
+  const a = gespeichert.auftrag;
+  return a && AUFTRAG_TEXT[a.status] ? AUFTRAG_TEXT[a.status] : "nicht gelesen";
+}
