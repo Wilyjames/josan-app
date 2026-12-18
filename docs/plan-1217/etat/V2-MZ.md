@@ -19,5 +19,8 @@ Base : origin/reprise/pose-1217-k @ d6d256a42d.
 - Série commune 300 fichiers (L3 + tous les tests v2 + warum) UTC puis Berlin, en cours ; contrôle « Test Files » ET « Tests ».
 - Coordination : V2 n'a rien codé sur reprise/v2-warum-1218 (2b5f2bb689, état seul) ; demandé qu'il s'arrête (même dossier ansicht/warum/).
 
+- REPRISE du Lot C de V2 (ordre coord 18:04 ; reprise/v2-warum-1218 @341f01f673 lu et comparé) : repris sous la SEULE clé concept:v2_warum_1218, une seule fiche, un seul lien (?v2fall=) — warum/dossier.js (chaîne Bedarf → … → Zahlungseingang « noch nicht », conditions + « zur Quelle », « Was hängt davon ab? » par graph.js, Machbarkeitsnachweis, refus de droit « nicht freigegeben ») ; warum/DossierWarum.jsx (section « 6 · Warum? » du Dossier ; retour Dossier → Wochenplan, sélection + focus rendus, via ruecksprung.js). Hôtes V2Dossier.jsx (l. 11/49/94) et V2WochenplanBand.jsx (l. 12/20/52/56) : lignes complétées, 97 et 64 lignes. Non repris : link.js/version172 (doublon de mon lien), clé concept:v2_ecran_warum_1218.
+- Bancs : warum-dossier 24/24, warum-dossier-aus 4/4 (à l'octet, fixture V2 relevée sur d6d256a42d), warum 14/14, c2 9/9, Chromium 4/4 (+ scène Wochenplan → Dossier → retour) ; gardes ecrans-172 / ecrans-echt / r34 / terrain verts ; UTC + Berlin. Build 142, 0 hôte. Commit 46892ad945. Série 302 fichiers relancée (r6).
+
 ## Rouges hérités connus (pose k)
 - COORD (18.12 17:28) : sur pose k @ d6d256a42d garde-lecteurs, pglite tagesbericht (201400) et zeit.test corrigés ; chiffres-einsatz et garde paie hotfix-wochenplan chez B.
