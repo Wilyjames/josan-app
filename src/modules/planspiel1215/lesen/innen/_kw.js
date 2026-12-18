@@ -59,7 +59,9 @@ export function mitKw(aus, opts, regel) {
   const F = istObj(opts) ? kwFenster(opts.kw, opts.heute) : null;
   if (!F || !istObj(aus) || aus.verweigert) return aus;
   const woche = { kw: F.kw, vor: F.vor, nach: F.nach, heute: F.heute, zeit: F.zeit };
-  if (F.zeit === "aktuell") return { ...aus, woche: { ...woche, datiert: NICHT_GELESEN, ohneDatum: NICHT_GELESEN } };
+  // le curseur se lit aussi dans stand.kw (même règle que les lecteurs de PLANSPIEL-3, kw.js#standKw)
+  const stand = istObj(aus.stand) ? { ...aus.stand, kw: F.kw } : aus.stand;
+  if (F.zeit === "aktuell") return { ...aus, stand, woche: { ...woche, datiert: NICHT_GELESEN, ohneDatum: NICHT_GELESEN } };
 
   const zeitlos = regel.zeitlos || new Set();
   const kuenftig = F.zeit === "kuenftig";
@@ -96,5 +98,5 @@ export function mitKw(aus, opts, regel) {
   const links = Array.isArray(aus.links) ? aus.links.filter((l) => !istObj(l) || da.has(l.von) || !liste(aus.objekte).some((o) => o && o.id === l.von)) : aus.links;
   const nichtGelesen = [...liste(aus.nichtGelesen)];
   if (planFehlt) nichtGelesen.push(nichtGelesenEintrag("plan"));
-  return { ...aus, objekte, links, ablaeufe, signale, gesten, nichtGelesen, woche: { ...woche, datiert, ohneDatum } };
+  return { ...aus, stand, objekte, links, ablaeufe, signale, gesten, nichtGelesen, woche: { ...woche, datiert, ohneDatum } };
 }

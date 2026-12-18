@@ -69,12 +69,14 @@ describe("la semaine des six lecteurs", () => {
         const r = lies({ kw: "2026-W51" });
         expect(r.woche).toEqual({ kw: "2026-W51", vor: "2026-W50", nach: "2026-W52", heute: "2026-W51", zeit: "aktuell", datiert: "nicht gelesen", ohneDatum: "nicht gelesen" });
         expect(JSON.stringify(ohneWoche(r))).toBe(JSON.stringify(lies()));
+        expect(r.stand.kw).toBe("2026-W51");
       });
       for (const [kw, zeit] of [["2026-W50", "vergangen"], ["2027-W01", "kuenftig"]]) {
         it(`KW ${zeit} (${kw}) : seulement le ${zeit === "vergangen" ? "daté" : "planifié"} de la KW ; le présent → « nicht gelesen »`, () => {
           const r = lies({ kw });
           const g = kwGrenzen(kw);
           expect(r.woche).toMatchObject({ kw, zeit });
+          expect(r.stand.kw).toBe(kw);   // le curseur de la ville se lit dans stand.kw
           const zeitlos = regel.zeitlos || new Set();
           for (const o of r.objekte) {
             if (zeitlos.has(o.art)) continue;
