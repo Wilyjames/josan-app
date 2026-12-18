@@ -101,6 +101,7 @@ describe("kern · Formen des Vertrags", () => {
     expect(pruefeRessource({ typ: "auto", id: "", verfuegbar: null }).fehler.length).toBe(4);
     expect(pruefeZuteilung({ ressourceId: "p1", engagementId: "A", segment: s, rolle: "SI" }).ok).toBe(true);
   });
+  // concept 1.1 : l'engagement de service est l'unité de décision ; mêmes ressources testées contre tous les engagements
   it("eine Ressource, ein Zeitpunkt, ein Engagement", () => {
     const k = zuteilungKonflikte([
       { ressourceId: "X", engagementId: "A", segment: segment(0, 480), rolle: "SI" },
@@ -121,6 +122,7 @@ describe("kern · Verdikt", () => {
     expect(stabileId("b:A|2026-12-14|22:00", segment(s.von, s.bis + 1), "personal")).not.toBe(a);
     expect(fnv64("")).toBe("cbf29ce484222325");
   });
+  // concept 1.4 : sans information lue, pas de « bereit » — la recommandation reste à vérifier
   it("Regel 1 : „bereit“ mit einer nicht gelesenen Quelle wird „zu_bestaetigen“", () => {
     const v = verdikt({ engagementId: "A", segment: s, domaene: "personal", zustand: "bereit", quellen: { wochenplan: "gelesen", unterkunft: "nicht gelesen" } });
     expect(v.zustand).toBe("zu_bestaetigen");
