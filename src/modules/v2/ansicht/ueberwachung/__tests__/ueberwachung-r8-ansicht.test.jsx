@@ -65,10 +65,11 @@ describe("clé concept:v2_ueberwachung_1218 et hôte", () => {
     karte({ [V2_UEBERWACHUNG]: "an" });
     expect(r(h(V2Selbst))).toBe("");
   });
-  it("V2Selbst.jsx : même nombre de lignes que la base (lignes existantes complétées)", () => {
+  it("V2Selbst.jsx : même nombre de lignes, seule la ligne de signature complétée ; les lignes de V2-SELBST intactes", () => {
     const p = "src/modules/v2/ansicht/V2Selbst.jsx";
     expect(lies(p).split("\n").length).toBe(amBasis(p).split("\n").length);
-    expect(lies(p).match(/ueberwachungDazu\(/g).length).toBe(2);
+    expect(lies(p).match(/ueberwachungDazu\(/g).length).toBe(1);
+    expect(lies(p)).toContain("if (!v2SelbstAn()) return null; if (selbstFaelleAn()) return <SelbstFaelle porten={porten} nurLesen={nurLesen} />;");   // la ligne de V2-SELBST, intacte
   });
   it("textes : pas de px hors 1px, pas de « h »", () => {
     for (const f of ["schalter.js", "register.js", "modell.js", "V2Ueberwachung.jsx"]) {

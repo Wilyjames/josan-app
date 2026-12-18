@@ -8,7 +8,7 @@ ET par le serveur (`public.v2_ueberwachung_an()`, migration `20261218200000_v2_u
 recopiés, colonne et pouls retirés, faits gardés).
 
 **Profil** : Geschäftsführung (`tagesbericht_ablauf_konto() = 'leitung'`) ; onglet « Autonomie » de la Zwilling-Steuerung, sous la Selbstständigkeit
-(`src/modules/v2/ansicht/V2Selbst.jsx`, deux lignes `return` complétées).
+(`src/modules/v2/ansicht/V2Selbst.jsx` : seule la ligne de signature est complétée — `V2Selbst` enveloppe le noyau d’hier ; les lignes de V2-SELBST restent intactes).
 
 ## Serveur (migration additive)
 - `zwilling_fakten.ende` : `nicht_mehr_gemeldet` (plus aucun témoin ne redit le fait — ce n'est PAS une résolution, 13.3 / R23 / E2-073) ou

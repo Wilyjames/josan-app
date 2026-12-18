@@ -74,6 +74,6 @@ export function V2Ueberwachung({ rpc = null } = {}) {
 
 /** Le relais de l'onglet Autonomie : clé AUS → `el` lui-même ; AN → la surveillance sous la Selbstständigkeit. */
 export function ueberwachungDazu(el) {
-  if (!ueberwachungAn()) return el;
+  if (!ueberwachungAn() || el == null) return el;   // Selbstständigkeit AUS : rien du tout
   return <>{el}<V2Ueberwachung /></>;
 }
