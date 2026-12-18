@@ -127,7 +127,7 @@ function ladeAppConfigFlag({ erzwingen = false, frist = 3000 } = {}) {
       const supabase = await sb(); const geteilt = await (await import("../backendFlag.js")).appConfigZeilen().catch(() => undefined);   // K4-WELLE 30.10 (Audit 34 Nr. 6) : la lecture groupée de backendFlag (une requête au démarrage, pas deux) ; sans elle, la nôtre comme avant
       // Clé unique 'read_from' = objet par domaine (§6), seedée par seed.sql :
       // { "planung": "kv" | "dual" | "tables", ... }.
-      const { data, error } = geteilt ? { data: geteilt.find((z) => z && z.key === "read_from") || null, error: null } : !(await sitzungDa(supabase.auth)) ? { data: null, error: { message: "keine Sitzung (L-REFUS : app_config sans GRANT anon, pas de requête)" } } : await supabase
+      const { data, error } = geteilt ? { data: geteilt.find((z) => z && z.key === "read_from") || null, error: null } : !(await sitzungDa(supabase.auth)) ? { data: null, error: { message: "keine Sitzung (L-REFUS: app_config ohne GRANT für anon, keine Abfrage)" } } : await supabase
         .from("app_config").select("value").eq("key", "read_from").maybeSingle();
       const v = data && data.value && data.value.planung;
       archivSchalter = !!(data && data.value && data.value.archive_auf_abruf === true);   // R3.5.5 EXT-27 P17 : même ligne, aucune lecture de plus
