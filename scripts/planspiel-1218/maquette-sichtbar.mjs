@@ -46,6 +46,7 @@ try {
   });
   aus.dom.stadt = await domTreffer();
   const ids = await page.evaluate(() => [...new Set([...document.querySelectorAll(".ps1215 .o[data-o]")].map((e) => e.dataset.o))]);
+  aus.elemente = ids.length;
   for (const id of ids) {
     for (const reiter of ["was", "passiert", "wenn"]) {
       await page.evaluate(([i, r]) => { try { window.PL_SEITE.oeffne(i, r); } catch { /* relevé */ } }, [id, reiter]);
