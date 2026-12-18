@@ -8,6 +8,7 @@
 //  Pur : ni React, ni réseau, ni horloge.
 // ============================================================
 import K1217 from "./ablaeufeKatalog1217.gen.json";
+import K1216 from "./ablaeufeV2_1216.gen.json";
 
 export const KATALOG_1217_SCHALTER = "planspiel:katalog_1217_1218";
 export const KATALOG_1217 = K1217;
@@ -29,6 +30,21 @@ export function id1217(id) {
   if (K1217.ablaeufe.some((a) => a.id === s)) return s;
   const p = passage1216(s);
   return p ? p.nach : null;
+}
+
+/** Le catalogue 1217 enrichi pour les intérieurs : chaque pas reprend l'écran (schirm, chemin du code), le droit et le
+ *  déclencheur du pas 1216 qui porte le MÊME geste (les liens profonds des intérieurs en dépendent) ; sans pendant : schirm null
+ *  (le lien dit « nicht gelesen »). Le nom d'écran du 1217 reste dans `ecran`. Calculé une fois (déterministe). */
+let ANGEREICHERT = null;
+export function katalog1217Angereichert() {
+  if (ANGEREICHERT) return ANGEREICHERT;
+  const g = new Map();
+  for (const a of K1216.ablaeufe || []) for (const s of a.schritte || []) if (s.gesteId && !g.has(s.gesteId)) g.set(s.gesteId, s);
+  ANGEREICHERT = { ...K1217, ablaeufe: K1217.ablaeufe.map((a) => ({ ...a, schritte: a.schritte.map((s) => {
+    const alt = g.get(s.gesteId);
+    return { ...s, ecran: s.schirm, schirm: alt ? alt.schirm || null : null, ...(alt && alt.recht ? { recht: alt.recht } : {}), ...(alt && alt.ausloeser ? { ausloeser: alt.ausloeser } : {}), ...(alt && Array.isArray(alt.auch) && alt.auch.length ? { auch: alt.auch } : {}) };
+  }) })) };
+  return ANGEREICHERT;
 }
 
 /** Contrat des lecteurs (garde H4 ④) : l'état du catalogue de la ville. */

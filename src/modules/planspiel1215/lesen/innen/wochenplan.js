@@ -128,7 +128,7 @@ export function lesenInnenWochenplan(quellen = {}, { profil = null, heute = null
     imAblauf.set("d1_app_schicht_stornieren", ab.storniert);
     imAblauf.set("d5_ketten_ersatz_schichten", ab.luecken);
   }
-  const kat = katalogAblaeufe(ABLAUF_IDS);
+  const kat = katalogAblaeufe(ABLAUF_IDS, quellen);
   const objVon = (aid) => imAblauf.get(aid);
   const aus = {
     domaene: DOMAENE, titel: "Wochenplan",

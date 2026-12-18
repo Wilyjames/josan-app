@@ -133,7 +133,7 @@ export function lesenInnenSignale(quellen = {}, { profil = null, heute = null, r
   }
   for (const o of objekte) if (o.art === "signaltyp" && M) o.werte.offen = (jeTyp.get(o.id.slice("signaltyp:".length)) || []).length;
 
-  const kat = katalogAblaeufe([...jeAblauf.keys()]);
+  const kat = katalogAblaeufe([...jeAblauf.keys()], quellen);
   const objVon = (aid) => (jeAblauf.has(aid) ? jeAblauf.get(aid) : null);
   const offen = (aid, nr) => (M ? jeSchritt.get(`${aid}#${nr}`) || [] : null);
 

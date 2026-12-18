@@ -104,7 +104,7 @@ export function lesenInnenBerichte(quellen = {}, { profil = null, heute = null, 
     imAblauf.set("d2_ln_pruefung", ab.lnEingereicht); imAblauf.set("d1_app_ln_eskalation", ab.lnAbgelehnt);
   }
   const ids = ABLAUF_IDS.filter((id) => (TB_ABLAEUFE.includes(id) ? tbRecht : lnRecht));
-  const kat = katalogAblaeufe(ids);
+  const kat = katalogAblaeufe(ids, quellen);
   const objVon = (aid) => imAblauf.get(aid);
   return {
     domaene: DOMAENE, titel: "Tagesberichte und LN",

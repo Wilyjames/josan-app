@@ -121,7 +121,7 @@ export function lesenInnenProjekte(quellen = {}, { profil = null, heute = null, 
     imAblauf.set("projekte_ablauf_nachtrag_beantragen", ab.beantragen); imAblauf.set("d1_befehle_nachtrag_einreichen", ab.beantragen);
     imAblauf.set("projekte_ablauf_nachtrag_entscheiden", ab.entscheiden); imAblauf.set("projekte_ablauf_nachtrag_abrechnen", ab.abrechnen);
   }
-  const kat = katalogAblaeufe(ABLAUF_IDS);
+  const kat = katalogAblaeufe(ABLAUF_IDS, quellen);
   const objVon = (aid) => imAblauf.get(aid);
   return {
     domaene: DOMAENE, titel: "Projekte und Aufträge",

@@ -27,6 +27,7 @@
 //  Aucun nom de personne, aucun montant, aucun motif d'absence ne sort d'ici.
 // ============================================================
 import KATALOG from "../../ablaeufeV2_1216.gen.json";
+import { katalog1217Angereichert } from "../../katalog1217.js";
 import { dranLesen } from "../../ablaeufe.js";
 import { lesenSignale, BUERO } from "../../signale.js";
 import { kwGrenzen, kwVon, inKw } from "../kw.js";
@@ -179,7 +180,7 @@ export function profilInnenRoh(quellen = {}, { ziel = null, kw = null, betrachte
   const g = kwGrenzen(kw);
   const h = typeof heute === "string" && /^\d{4}-\d{2}-\d{2}/.test(heute) ? heute.slice(0, 10) : null;
   const nichtGelesen = [];
-  const K = katalogFuer(p);
+  const K = katalogFuer(p, q.katalog1217 === true ? katalog1217Angereichert() : KATALOG);   // D1 : clé planspiel:katalog_1217_1218
   const lohnProfil = p === LOHN;
 
   // dossiers réels de la KW

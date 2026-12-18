@@ -195,7 +195,7 @@ export function lesenInnenFuhrpark(quellen = {}, { profil = null, heute = null, 
 
   for (const id of ["fuhrpark_ablauf_austritt", "d1_app_ma_fahrzeug", "d1_ma_profil_fahrzeug"]) imAblauf.set(id, null);
 
-  const kat = katalogAblaeufe(ABLAUF_IDS);
+  const kat = katalogAblaeufe(ABLAUF_IDS, quellen);
   const objVon = (aid) => imAblauf.get(aid);
   const offen = (aid, nr) => (aid === "fuhrpark_ablauf_flotte" ? (nr === 10 && U ? tuevFaellig : null) : null);
   const signalObjekt = (e) => (txt(e.fahrzeugId) ? `fahrzeug:${txt(e.fahrzeugId)}` : txt(e.objektId) || null);
