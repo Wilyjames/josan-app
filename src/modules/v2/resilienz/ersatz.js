@@ -4,8 +4,9 @@
 //  chercher une AUTRE affectation complète, ressources secondaires comprises) et de l'épreuve de résistance (9.4).
 //
 //  INTERFACE LOCALE (CONTRAT §4) : l'affectation détaillée des personnes appartient à R-B (v2/personal) et celle des
-//  ressources à R-C (v2/ressourcen). Leurs branches n'existaient pas au moment de ce lot : ce solveur est une interface
-//  locale, volontairement petite, à remplacer par leurs fonctions dès qu'elles sont livrées (même entrée Welt, même sortie).
+//  ressources à R-C (v2/ressourcen). Lot F2 (18.12.2026) : le PARCOURS est désormais le solveur commun ziel/loeser.js
+//  (le même que personal/motor.js et ziel/suche.js) ; ce fichier n'en garde que son juge, sa règle de conflit
+//  (retour/contrôle, R08) et son critère (8.2). Même entrée Welt, même sortie, mêmes nœuds (banc ziel/loeser-1218).
 //
 //  Règles tenues :
 //   · une ressource × un instant = un seul engagement (kern zuteilungKonflikte), retour/contrôle compris (R08) ;
@@ -15,10 +16,11 @@
 //   · ordre (8.2) : engagements protégés d'abord, puis le volume du reste, puis le coût CONNU ; un coût « nicht gemessen »
 //     n'est jamais compté comme 0, il est listé à part ;
 //   · borne de calcul : au-delà de `maxKnoten`, « abgebrochen » (7.5 recherche interrompue, jamais une fausse impossibilité).
-//  PUR : kern + modell.
+//  PUR : kern + modell + ziel/loeser.js.
 // ============================================================
 import { zuteilungKonflikte } from "../kern/index.js";
 import { liste, passt, verfuegbarFuer, stoertSich, unbrauchbar, preisVon, engagementsVon } from "./modell.js";
+import { durchsuchen } from "../ziel/loeser.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
@@ -65,7 +67,7 @@ export function besteZuteilung(welt = {}, { engagements = null, geschuetzt = [],
 
   const wahl = new Map();            // postenKey → ressourceId
   const belegt = new Map();          // ressourceId → [segments]
-  let best = null, knoten = 0, abgebrochen = false;
+  let best = null;
 
   const bewerten = () => {
     const gedeckt = ids.filter((e) => posten.filter((p) => p.engagementId === e).every((p) => wahl.has(p.key)));
@@ -87,22 +89,17 @@ export function besteZuteilung(welt = {}, { engagements = null, geschuetzt = [],
     return a.sig < b.sig;                                   // égalité : départage stable et explicable (R02)
   };
 
-  const tief = (i) => {
-    knoten += 1;
-    if (knoten > maxKnoten) { abgebrochen = true; return; }
-    if (i === reihe.length) { const s = bewerten(); if (besser(s, best)) best = s; return; }
-    const p = reihe[i];
-    for (const r of kandidaten.get(p.key)) {
-      const segs = belegt.get(r.id) || [];
-      if (segs.some((s) => stoertSich(r, s, p.segment))) continue;
-      wahl.set(p.key, r.id); belegt.set(r.id, [...segs, p.segment]);
-      tief(i + 1);
-      wahl.delete(p.key); belegt.set(r.id, segs);
-      if (abgebrochen) return;
-    }
-    tief(i + 1);                                            // le poste peut rester vide (l'engagement sera alors non couvert)
-  };
-  tief(0);
+  const vorher = [];                                         // pile : les segments de la ressource avant le choix
+  const { knoten, abgebrochen } = durchsuchen({
+    tiefe: reihe.length,
+    kandidaten: (i) => kandidaten.get(reihe[i].key),
+    frei: (i, r) => !(belegt.get(r.id) || []).some((s) => stoertSich(r, s, reihe[i].segment)),
+    setzen: (i, r) => { const segs = belegt.get(r.id) || []; vorher.push(segs); wahl.set(reihe[i].key, r.id); belegt.set(r.id, [...segs, reihe[i].segment]); },
+    loesen: (i, r) => { wahl.delete(reihe[i].key); belegt.set(r.id, vorher.pop()); },
+    blatt: () => { const s = bewerten(); if (besser(s, best)) best = s; },
+    leer: { rein: () => {}, raus: () => {} },               // le poste peut rester vide (l'engagement sera alors non couvert)
+    grenze: maxKnoten,
+  });
 
   const gedeckt = best ? best.gedeckt : [];
   const zuteilungen = [];
