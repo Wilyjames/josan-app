@@ -58,3 +58,22 @@ Mission : étude V2-1 §16 Lot B. Découpage : **3a = la Lage V2 complète** (fa
   Machbarkeit → WochePruefen.jsx (résultat déjà calculé ; « gemeinsam » si `fehlen` présent) · Digitaler Zwilling → TeamCockpit.jsx (R53, geste = tuile « offene Tage ») ·
   Kraftstoff → zwillingRegler/verhalten/KraftstoffZwilling.jsx (panneau déjà monté en tête du Leitstand ; R54 ; KraftstoffLeitstand.jsx reste à l'octet : md5 gardé par lexoffice-tab-1212 ; pas de geste ; aucune Anfrage → pas de ligne). Selbst → V2-SELBST, MZ → V2-MZ (pas moi).
   libellen-1218 16/16 UTC ET Berlin ; lexoffice-tab-1212 14/14 ; 52 tests voisins des hôtes ; woche-pruefen, paar, design-cockpit-jahr, f5b, ecrans-echt, ecrans-172, keine-paie 159, terrain, lage-voll, audit-schirm 620 : verts. Build 142 assets, 0 hôte.
+
+## 18.12 soir
+- 3b-2 PRÊT 99fb15d574 (pose k c9049894b5 fusionnée, 4g gardée ; pour la pose l). R3 : STOP de COORD (fait par V2-RACCORD), branche locale supprimée, jamais poussée.
+- **LOT 4 = Lot D partie 1 (attribué par COORD)** — branche reprise/v2-terrain-4-1218 depuis pose k ff5f0ed15b. Clé concept:v2_krise_voll_1218 AUS ;
+  code src/modules/v2/ansicht/krise/ ; hôte V2Krise.jsx (ligne `return datenWahl(…)` complétée, 0 ligne ajoutée). Pupitre et Stopp : non touchés.
+  D1-1 écran 16:40 (entscheidungsBild : 480 €, +160, +15, Freigabe 470 dépassée de 10, Rückzug 320/410, vermeidbar 160/70, P2 560, 4 Befehle sur copie) ·
+  D1-2 Verlauf du dossier (dossierOeffnen + chronik : ent-…, 4 sources, Stelle/Frist — seul « Disposition » vient du concept, le reste « nicht festgelegt »,
+  « Zusage erfasst » sur copie, 32/48 Std.) · D1-3 Belastungsprobe (6 perturbations : 400/+145, P1-P2 nicht anwendbar, 16 Std. exponiert, 720/865, V-R, C abgelehnt) ·
+  D1-4 Chromium 390/768/1280 clair/sombre 6/6, 12 captures docs/plan-1217/v2-krise/captures, fiche concept-v2-krise-voll-1218.md, fichenIndex régénéré.
+  Prix : ceux du concept, « Testdaten », nommés à l'écran ; sur données réelles l'écran n'apparaît pas (lot H).
+  Tests UTC ET Berlin : krise-voll 24/24 + chromium 6/6 · krise-selbst 22 · krise (moteur) 13 · design.klassen 7 · ecrans-echt 21 + chromium 4 ·
+  ecrans-172 24 + chromium 4 · r34-ecrans-chromium 19 · lot7-fortschritt-chromium 4 · zeit 33 · keine-paie 167 · voisins fiches/tagesbericht verts. Build 142 assets, 0 hôte.
+- **LOT R8 (attribué par COORD 19:00)** — branche reprise/v2-terrain-r8-1218 depuis pose k EN PROD 84201a787f. Clé concept:v2_ueberwachung_1218 AUS
+  (client ET serveur). R8-1 migration 20261218200000_v2_ueberwachung (+ inverse gardé md5, + NACH) : colonne `ende` (nicht_mehr_gemeldet ≠ geschlossen),
+  pouls des producteurs, déclencheur « geschlossen » (aucune porte de droits redéfinie), lecture zwilling_ueberwachung_stand (Leitung). R8-2 registre :
+  53 jobs pg_cron = migrations (banc d'égalité), 3 producteurs navigateur avec preuve. R8-3 écran « Was läuft ohne offenen Browser? » sous V2Selbst
+  (ligne de signature complétée seulement). Chromium 7/7, 7 captures docs/plan-1217/v2-ueberwachung/captures, fiche concept-v2-ueberwachung-1218.md.
+  Gardes d'autres fenêtres mises à jour selon leur procédure : material-objekt-1213-pglite (R8 déclarée par-dessus 730000, son inverse d'abord).
+  Hors lot : exécution serveur des ordres « fällig » (décision de sécurité) ; erreurs/reprises/oppositions par domaine (V2-SELBST).
