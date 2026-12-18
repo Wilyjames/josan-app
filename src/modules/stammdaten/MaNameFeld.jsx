@@ -10,7 +10,18 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import { NAME_NICHT_GESPEICHERT, NAME_OHNE_RECHT, nameNormal, nameUrteil } from "./maAnlage.js";
 
+// La feuille du champ (voie C22 : styles.js est épinglé à l'octet) — posée UNE fois dans <head> au premier montage,
+// donc seulement clé AN (le champ n'existe pas AUS : DOM d'hier). Le champ Name garde la largeur de la colonne
+// comme l'ancien `td > .inp` (mobile : pleine largeur ; bureau : 28ch).
+const MA_NAME_FELD_CSS = "@media(max-width:620px){.tbl.tbl-karten.stamm-mitarbeiter tbody td[data-lbl]>.ma-name-feld>.inp{width:100%;max-width:100%;min-width:0;min-height:var(--tap);font-size:var(--fs-md)}}"
+  + "@media(min-width:621px){.stamm-mitarbeiter td:nth-child(1)>.ma-name-feld>.inp{min-width:28ch}}";
+function stilEinsetzen() {
+  if (typeof document === "undefined" || document.getElementById("ma-name-feld-stil")) return;
+  const st = document.createElement("style"); st.id = "ma-name-feld-stil"; st.textContent = MA_NAME_FELD_CSS; document.head.appendChild(st);
+}
+
 export default function MaNameFeld({ wert = "", darf = true, speichern, melden, className = "inp cell" }) {
+  useEffect(stilEinsetzen, []);
   const gespeichert = String(wert ?? "");
   const [entwurf, setEntwurf] = useState(null);
   const [hinweis, setHinweis] = useState("");
