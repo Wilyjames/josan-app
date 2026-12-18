@@ -9,4 +9,5 @@ export * from "./profil.js";
 export * from "./lektion.js";
 export * from "./assistent.js";
 export * from "./nutzen.js";
+export * from "./wirtschaft.js";
 export * from "./lesen/register.js";
