@@ -14,9 +14,15 @@ Mission : §10.4 « Mein digitaler Zwilling » pour le bureau (trou T2 de C26). 
 - Build factice : 139 assets, 0 hôte.
 
 ## En cours
-- Série voisine relancée sur 77344881e0 (236 fichiers : MeinZwilling, tagesbericht/index, épingles, v2/ansicht, anschluss, zeit, design.klassen, vertretung-pglite…) UTC puis Berlin.
-- Rouges HÉRITÉS (déjà rouges sur pose-1217-k @ 6fb9bc2b2b, vérifié) : chiffres-einsatz-1215 (1/20 : fichiers lohn du LOT 54 hors liste admise) ; zeit.test.js (1/33 : garde des hôtes, ROUGES) ; tagesbericht/classeur-ops (1/11 : migration 20261217201400 → netz_motor_stufen absente, ROUGES).
-- Série UTC 236 fichiers : FINIE, 0 rouge nouveau (seulement les 3 hérités). Berlin : 192/236, 0 rouge nouveau (chiffres-einsatz, classeur-ops : hérités).
+- rien : LOT 1 PRÊT.
 
 ## À signaler
 - Garde zeit.test.js « aucun fichier hors v2 n'importe v2 » : nouvel hôte src/modules/tagesbericht/index.js (relais mz/host.jsx) (à admettre par ROUGES).
+
+## Série voisine (code 77344881e0, 236 fichiers, un à la fois, --maxWorkers=1)
+- UTC : 222 verts, 14 « skipped » (pglite tagesbericht, sautés par conception), 3 rouges hérités.
+- Berlin : 222 verts, 14 « skipped », les mêmes 3 rouges hérités.
+- Rouges hérités (rouges aussi sur pose-1217-k @ 6fb9bc2b2b) : chiffres-einsatz-1215 (1/20 : fichiers lohn du LOT 54), zeit.test.js (1/33 : garde des hôtes → admettre tagesbericht/index.js), classeur-ops (1/11 : migration 20261217201400, netz_motor_stufen absente) → ROUGES.
+- Build factice : 139 assets, 0 hôte. Aucune migration. Paie : rien lu, rien écrit.
+
+## LOT 1 PRÊT
