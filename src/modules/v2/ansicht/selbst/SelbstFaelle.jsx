@@ -16,6 +16,7 @@ import { faellePorten } from "./porten.js";
 import { faelleLesen, faelleZeilen, zahlText, versucheText, anteil, stoppPlan, ZEITRAUM, SPALTEN, selbstKatalogLibell } from "./faelle.js";
 import { libellDazu } from "../libellen/LibellZeile.jsx";   // LOT 5 : libellé §10.2 (concept:v2_libellen_1218 ; AUS : l'élément tel quel, le même objet)
 import { V2S_CSS } from "./stil.js";
+import { stempelEinzeln } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 /** Le client serveur de l'app, chargé au premier appel (comme selbstPorten de la page) ; injecté dans la brique pure porten.js. */
 async function echtesRpc(name, args) {
@@ -109,6 +110,7 @@ function Inhalt({ porten, nurLesen }) {
           ))}
         </div>
 
+        {stempelEinzeln({ quelle: "Fälle je Bereich", gelesen: !!m.gelesen })}
         {!m.gelesen ? <p className="v2e-leise" data-v2s-nicht-gelesen="">{tt("Die Fälle je Bereich sind noch nicht lesbar — überall „nicht gemessen“, nie 0.")}</p> : null}
         {!m.darf ? <p className="v2e-leise" data-nur-gf="">{tt("Nur die Geschäftsführung kann einen Bereich stoppen.")}</p> : null}
 
@@ -151,7 +153,7 @@ function Inhalt({ porten, nurLesen }) {
         {meldung ? (
           <div data-v2s-meldung="" {...(meldung.fehler ? { "data-fehler": "" } : {})} role={meldung.fehler ? "alert" : "status"}>
             <span>{tt(meldung.text)}</span>
-            {meldung.rueck && m.darf ? <button type="button" className="v2e-knopf" data-klein="" data-geste="v2s-rueckgaengig" disabled={laeuft != null} onClick={() => rueckgaengig(meldung.rueck)}>{tt("Rückgängig")}</button> : null}
+            {meldung.rueck && m.darf ? <button type="button" className="v2e-knopf" data-klein="" data-geste="v2s-rueckgaengig" disabled={laeuft != null} title={laeuft != null ? tt("Läuft gerade") : undefined} onClick={() => rueckgaengig(meldung.rueck)}>{tt("Rückgängig")}</button> : null}
           </div>
         ) : null}
 

@@ -7,7 +7,7 @@ complétée : `kriseVollDazu(<Inhalt />)`).
 
 **Rückweg** : clé absente ou ≠ "an" → `kriseVollDazu` rend `<Inhalt />` lui-même : l'écran Krise d'aujourd'hui, à l'octet.
 
-**Profil** : celui de l'écran Krise (Zwilling-Steuerung, onglet Szenarien) ; aucun nom de personne, des rôles seulement.
+**Profil** : wie der Bildschirm Krise (Zwilling-Steuerung, Reiter Szenarien) ; keine Personennamen, nur Rollen.
 
 ## Ce que fait la clé (étude V2-1 §16 Lot D partie 1 ; E1-336 à E1-352)
 - **Entscheidung um 16:40** (`entscheidungsBild`) : « A und B bleiben geschützt. Für C fehlt noch: Bett-C und eine neue Freigabe. » ;

@@ -21,7 +21,7 @@ import { KONTEN_HOTFIX_1213, kontenHotfixAn, istTestkonto, nieAngemeldet, appAkt
   aktenSuchen, kontoAnzeige, kontenFehlerText, FEHLER_ALLGEMEIN, ficheAktiv } from "../kontenHotfix1213.js";
 import KontenPruefung from "../KontenPruefung.jsx";
 import { KONTEN_PRUEFUNG_CSS } from "../kontenPruefungStil.js";
-import { KONTEN_HOTFIX_1213_STAMM_TEXT } from "../../../__tests__/t36/_1213-konten-stamm.js";
+import { KONTEN_HOTFIX_1213_STAMM_TEXT } from "../../../__tests__/t36/_1213-konten-stamm.js"; import { MA_ANLAGE_1218_STAMM_TEXT } from "../../../__tests__/t36/_1218-ma-anlage-stamm.js";   /* 18.12 PRIORITÄT 1 : stammdaten:ma_anlage_1218 (AUS) */
 import { welt, HEUTE } from "./konten-hotfix-1213-faelle.js";
 
 const SCHIRM = fs.readFileSync(path.join(process.cwd(), "src/modules/stammdaten/StammdatenSchirm.jsx"), "utf8");
@@ -41,6 +41,7 @@ describe("① la clé", () => {
 describe("② AUS = l'écran d'hier, à l'octet", () => {
   it("les six ajouts ramenés, StammdatenSchirm.jsx est le fichier d'avant (empreinte)", () => {
     let s = SCHIRM;
+    for (const r of MA_ANLAGE_1218_STAMM_TEXT) { expect(s.split(r.neu).length - 1, r.neu.slice(0, 60)).toBe(1); s = s.split(r.neu).join(r.alt); }   // 18.12 : le panel MA (clé AUS) ramené d abord
     for (const r of KONTEN_HOTFIX_1213_STAMM_TEXT) { expect(s.split(r.neu).length - 1, r.neu.slice(0, 60)).toBe(r.anzahl); s = s.split(r.neu).join(r.alt); }
     // Z1 fusion (13.12) : F5b (95514f58ce) a monté StammZwilling sur le même écran (clé zwilling:modul_verhalten_1213, AUS = rien rendu) —
     // ses deux insertions, nommées et exigées une fois chacune, sont ôtées avant l'empreinte ; les six de HF5 restent jugées comme avant.

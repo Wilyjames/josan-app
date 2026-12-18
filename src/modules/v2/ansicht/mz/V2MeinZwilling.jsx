@@ -13,14 +13,14 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "../Teile.jsx";
-import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
+import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";
-import { echteVerdikte } from "../../anschluss/echt.js";
+import { useV2Verdikte } from "../../anschluss/EchtAnsicht.jsx";   // pose l : la porte unique filtrée (sicht.js), jamais echt.js en direct
 import { tagVon } from "../../kern/index.js";
 import { meineProfile } from "../../../../lib/fixProfileSicht1216.js";
 import { mzModell, kopieVerdikte, KOPIE_JETZT } from "./modell.js";
 import { mzLibell } from "../libellen/modell.js";
-import { libellDazu } from "../libellen/LibellZeile.jsx";
+import { libellDazu } from "../libellen/LibellZeile.jsx"; import { stempelEinzeln } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 export const MZ_CSS = `
 .v2mz-kopf{display:flex;flex-direction:column;gap:.25rem}
@@ -110,12 +110,12 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
   const d = typeof daten === "function" ? (() => { try { return daten(); } catch { return null; } })() : daten;
   const heute = (d && typeof d.heute === "string" && d.heute) || heuteIso();
   const meine = profile || (() => { const p = meineProfile(ich || undefined); return p.length ? p : ich && ich.drole ? [ich.drole] : []; })();
-  const wahl = useMemo(() => {
+  const gw = useV2Verdikte(kopieVerdikte, { heute, runde, voll: true }); const wahl = useMemo(() => {
     void runde;
     if (echtAn && !stand) return { daten: [], echt: true, grund: null, gelesen: false };
-    const w = datenWahl({ an: () => echtAn, fiktiv: kopieVerdikte, echt: () => echteVerdikte(stand, { heute }) });
+    const w = gw;   // le choix copie / réel et le filtre de droits faits par la porte (même datenWahl qu'avant)
     return { ...w, gelesen: true };
-  }, [echtAn, stand, heute, runde]);
+  }, [echtAn, stand, gw, runde]);
   const m = useMemo(() => mzModell({
     profile: meine, verdikte: wahl.daten || [], jetzt: jetzt ?? (wahl.echt ? jetztMin() : KOPIE_JETZT),
     vertretung: d && d.vertretung, heute, echt: wahl.echt, grund: wahl.grund, gelesen: wahl.gelesen,
@@ -175,6 +175,7 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
                 {x.rueckgabe ? <p className="v2e-leise" data-v2mz="rueckgabe">{tt(x.rueckgabe.text)}</p> : null}
               </div>
             ))}
+            {stempelEinzeln({ quelle: "Vertretungsplan", gelesen: !!d && !d.fehler })}
             {d && d.fehler ? <p className="v2e-leise" data-v2mz="vertretung-nicht-gelesen">{tt("Vertretung: nicht gelesen.")}</p> : null}
             {m.michVertreten ? <p className="v2e-leise" data-v2mz="mich-vertreten">{tt("Heute vertritt dich jemand: deine Aufgaben liegen auch dort. Bei deiner Rückkehr bekommst du Entscheidungen und offene Punkte zusammengefasst.")}</p> : null}
           </Abschnitt>

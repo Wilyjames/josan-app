@@ -59,7 +59,7 @@ export default function SchutzRegler({ porten = null }) {
       {!z.leser ? <small className="zrg-hinweis">{tt("Noch ohne Wirkung: diese Stelle liest den Wert noch nicht.")}</small> : null}
       {d.darf && z.art === "stufe" && z.leser ? (
         <ul className="zrg-chips" aria-label={tt("Stufe wählen")}>
-          {[0, 1, 2, 3, 4, 5].map((n) => <li key={n}><button type="button" className="zrg-chip" aria-pressed={String(n) === z.wert} disabled={!grundOk} onClick={() => stellen(z, n)}>{n}</button></li>)}
+          {[0, 1, 2, 3, 4, 5].map((n) => <li key={n}><button type="button" className="zrg-chip" aria-pressed={String(n) === z.wert} disabled={!grundOk} title={grundOk ? "" : `Erst einen Grund schreiben (${GRUND_MIN} bis ${GRUND_MAX} Zeichen)`} onClick={() => stellen(z, n)}>{n}</button></li>)}
         </ul>
       ) : null}
     </li>

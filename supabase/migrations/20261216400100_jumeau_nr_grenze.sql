@@ -77,3 +77,5 @@ begin
     execute format('alter table %s add constraint %I %s', r.tab, r.conname, v_neu);
   end loop;
 end $t$;
+-- C24 (18.12.2026) : l'aide de session retirée à la fin — la session qui joue la suite reste nue (image du banc PGlite, lot H).
+drop function pg_temp.jumeau_ersetzen(regprocedure, text, text);
