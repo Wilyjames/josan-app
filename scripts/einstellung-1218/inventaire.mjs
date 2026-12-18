@@ -85,6 +85,8 @@ function paieLeser(e) {
   }
   return null;
 }
+// décisions de la coordination (18.12) : la clé n'entre dans aucun lot
+const ENTSCHIEDEN = { "d8:arbzg_zeilen": "coordination 20:44Z : non appliquée (aucun effet tant que planung:arbzg_streng = aus ; proche de la paie)" };
 const RE_PLAN = /^planspiel[:.]|^concept:planspiel|innen/;
 // DANGEREUX : l'allumage coupe, purge, bascule un stockage, envoie hors de l'app, ou change le modèle de droits
 function gefahr(e) {
@@ -192,6 +194,7 @@ const schalter = roh.map((e) => {
   if (vor) risiko.push(`PRÉCONDITION (fiche) : ${vor}`);
   if (prod.wert === "aus" || staging.wert === "aus") risiko.push("« aus » POSÉ explicitement (retour voulu ?) : décision avant de rallumer");
   if (SPAETER[e.k]) risiko.push(`ATTEND : ${SPAETER[e.k]}`);
+  if (ENTSCHIEDEN[e.k]) risiko.push(`DÉCISION : ${ENTSCHIEDEN[e.k]}`);
   if (fa.profil) risiko.push(`visible : ${fa.profil}`);
   else if (!e.client.length) risiko.push("aucun écran : effet au serveur seulement");
   for (const [o, x] of [["prod", prod], ["staging", staging]]) if (typeof x.wert === "string" && x.wert !== "aus" && x.wert !== e.ein && !(e.autresValeurs || []).includes(x.wert)) risiko.push(`${o} porte « ${x.wert} », le code allume avec « ${e.ein} » : à trancher`);
@@ -204,6 +207,7 @@ const schalter = roh.map((e) => {
     a_allumer: !/^AN/.test(zustand(prod)) || !/^AN/.test(zustand(staging)),
     code_en_prod: inProd, code_en_l: inInt,
     aus_explicite: e.ein !== "aus" && (prod.wert === "aus" || staging.wert === "aus"),
+    entschieden: ENTSCHIEDEN[e.k] || null,
     precondition: vor || null,
     risque: risiko.join(" · "),
     sql_ein: sqlReadFrom(e.k, e.ein), sql_retour: sqlZurueck(e.k),
@@ -265,11 +269,13 @@ function paramZeile(p) {
 const parameter = PARAM.map(paramZeile);
 const bekannt = new Set(PARAM.map((p) => p.key).concat(["read_from"]));
 const andereZeilen = [...new Set(["prod", "staging"].flatMap((o) => (IST[o] && IST[o].app_config ? IST[o].app_config.map((x) => x.key) : [])))].filter((k) => !bekannt.has(k)).sort();
-const mindest = { prod: IST.prod && IST.prod.mindest || "non lu", staging: IST.staging && IST.staging.mindest || "non lu",
+// relecture READ ONLY par la coordination (18.12 20:44Z) avec la sonde corrigée (state:material.inventar)
+const MINDEST_PROD_1218 = { material: { gesamt: 16, ohne_mindest: 15 }, psa: { gesamt: 0, ohne_mindest: 0 }, quelle: "coordination 18.12 20:44Z, READ ONLY" };
+const mindest = { prod: MINDEST_PROD_1218, staging: IST.staging && IST.staging.mindest || "non lu",
   was: "Mindestbestand je Artikel (PSA in state:verwaltung.psaArtikel[].mindest ; Material in state:material.inventar[].mindest (src/modules/material/repository.js:8)) : un Artikel ohne Mindestbestand löst nie « Bestand niedrig » aus.",
-  vorschlag: "pas de valeur inventée : la Material-/PSA-Verantwortung saisit le Mindestbestand des articles comptés « ohne_mindest » (écran Material / PSA) ; source = consommation réelle (Ausgaben der letzten 90 Tage), pas le code",
+  vorschlag: "À SAISIR PAR LE BUREAU — en prod 15 articles Material sur 16 n'ont pas de Mindestbestand : le signal bestand_niedrig ne peut presque jamais partir. Pas de valeur inventée : la Material-/PSA-Verantwortung saisit le Mindestbestand des articles comptés « ohne_mindest » (écran Material / PSA) ; source = consommation réelle (Ausgaben der letzten 90 Tage), pas le code",
   sql_ein: null,
-  hinweis: "la 1re sonde (20:30Z) lisait state:material.artikel, chemin FAUX : les articles Material vivent dans state:material.inventar[] (repository.js:8) ; sonde corrigée, à relancer pour la partie ⑥" };
+  hinweis: "prod relue avec la sonde corrigée (16 articles, 15 sans mindest) ; la 1re sonde (20:30Z) lisait state:material.artikel, chemin FAUX : les articles Material vivent dans state:material.inventar[] (repository.js:8) ; sonde corrigée, à relancer pour la partie ⑥" };
 
 // ---- partie 3 : les signaux V2 ----------------------------------------------------------------------------------------------
 const schalterVon = new Map(schalter.map((s) => [s.cle, s]));
@@ -363,11 +369,11 @@ function md() {
   const offen = schalter.filter((s) => s.a_allumer);
   L.push("## 1. Clés read_from pas AN (prod ou staging)", "");
   L.push(`${offen.length} clés sur ${schalter.length}. Les autres (${schalter.length - offen.length}) sont AN des deux côtés : liste compacte en 1c, détail dans le JSON.`, "");
-  L.push("### 1a. « aus » posé explicitement — décision avant tout rallumage", "");
-  const ae = offen.filter((s) => s.aus_explicite);
+  L.push("### 1a. Décisions : « aus » posé explicitement, ou clé écartée par la coordination", "");
+  const ae = offen.filter((s) => s.aus_explicite || s.entschieden);
   L.push(...KOPF, ...ae.map(zeile), "");
   for (const k of KLASSEN) {
-    const z = offen.filter((s) => s.klasse === k && !s.aus_explicite);
+    const z = offen.filter((s) => s.klasse === k && !s.aus_explicite && !s.entschieden);
     if (!z.length) continue;
     L.push(`### ${k} — absentes ou autre valeur (${z.length})`, "");
     if (k === "PAIE" || k === "PROJEKTE") { L.push("Ne pas toucher. Liste seule : " + z.map((s) => `\`${s.cle}\` (prod ${s.prod})`).join(" · "), ""); continue; }
@@ -401,7 +407,7 @@ function lot(titel, zeilen, ort) {
   return `${L.join("\n")}\n`;
 }
 const sicher = (z) => !z.valeur_ein_quelle.startsWith("présumé");
-const allumable = (z) => z.toucher && z.a_allumer && !z.aus_explicite && sicher(z) && !SPAETER[z.cle];
+const allumable = (z) => z.toucher && z.a_allumer && !z.aus_explicite && sicher(z) && !SPAETER[z.cle] && !ENTSCHIEDEN[z.cle];
 const INCERTAIN = schalter.filter((z) => z.toucher && z.a_allumer && !z.aus_explicite && !sicher(z) && z.klasse !== "DANGEREUX");
 const LOTE = {
   "1-hotfix-fix.sql": ["HOTFIX/FIX, code en prod, sans précondition", schalter.filter((z) => allumable(z) && z.klasse === "HOTFIX/FIX" && z.code_en_prod !== false && !z.precondition)],
