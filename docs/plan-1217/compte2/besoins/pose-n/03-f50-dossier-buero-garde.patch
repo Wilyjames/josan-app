@@ -1,0 +1,276 @@
+diff --git a/src/modules/v2/dossier/__tests__/c2-f50-buero-garde-1219.test.js b/src/modules/v2/dossier/__tests__/c2-f50-buero-garde-1219.test.js
+new file mode 100644
+index 0000000000..8d25976118
+--- /dev/null
++++ b/src/modules/v2/dossier/__tests__/c2-f50-buero-garde-1219.test.js
+@@ -0,0 +1,82 @@
++// ============================================================
++//  C2-PATCHS-POSE-N (compte 2, I38, 19.12.2026) · F50 — garde client « compte du bureau » du dossier (zweiter.js + speicher.js).
++//  Le scan C2-403 (docs/plan-1217/audit/F50-403-pose-n.md) : zwilling_entscheidung_zweiter_setzen, zwilling_entscheidungen_meine,
++//  zwilling_entscheidung_zweite_lesen (et les 7 RPC de speicher.js, dont zwilling_entscheidung_vorpruefen, G7) répondent 42501 au Mitarbeiter et au compte sans profil.
++//  Exigé : pour ces comptes AUCUN appel, état vide (lecture) ou refus sans appel (écriture) ; bureau : appels inchangés ;
++//  pas d'acteur (hors app) : comme avant ; clé AUS : « aus », l'acteur n'est même pas lu.
++// ============================================================
++import { describe, it, expect, afterEach } from "vitest";
++import { akteurLeserSetzen } from "../../../../lib/akteurKarte.js";
++import { ZWEITER_SCHALTER, zweiterSetzen, meineDossiers, zweiteLesen } from "../zweiter.js";
++import { dossierSpeichern, entscheiden, verwerfen, dossierLesen, letzterDossierFuer, messungErfassen, messungenLesen, MESSUNG_SCHALTER, vorpruefen, VORPRUEFUNG_SCHALTER } from "../speicher.js";
++
++afterEach(() => akteurLeserSetzen(null));
++const D = { id: "ent-00000000000000a1", erstellt_von: "00000000-0000-0000-0000-000000000003", optionen: [{ id: "o1", geste: "x" }] };
++const Z = "00000000-0000-0000-0000-000000000004";
++const AN = (k) => ["concept:v2_dossier_1218", ZWEITER_SCHALTER, MESSUNG_SCHALTER, VORPRUEFUNG_SCHALTER].includes(k);
++const AUS = () => false;
++const spion = (antwort) => { const f = async (name, args) => { f.rufe.push([name, args]); return antwort; }; f.rufe = []; return f; };
++const MA = { name: "M", rolle: "mitarbeiter", drole: "mitarbeiter", droles: [] };
++const OHNE_PROFIL = { name: "X", rolle: "dispo", drole: "", droles: [] };
++const BUERO = { name: "B", rolle: "dispo", drole: "dispo", droles: ["dispo"] };
++
++async function alleZehn(rpc, extra = {}) {
++  const handeln = async () => { handeln.n = (handeln.n || 0) + 1; return { lief: true, effekt: "nichts" }; };
++  const relesen = async () => { relesen.n = (relesen.n || 0) + 1; return { a: "1" }; };
++  const o = { rpc, karte: AN, ...extra };
++  return {
++    handeln, relesen,
++    r: [
++      await zweiterSetzen(D, Z, o), await meineDossiers(o), await zweiteLesen([D.id], o),
++      await dossierSpeichern({}, o), await entscheiden(D, "o1", { ...o, handeln, relesen }), await verwerfen(D, "", o),
++      await dossierLesen(null, o), await letzterDossierFuer("v1", o), await messungErfassen(D, { population: "a", referenzzeit: "b", ergebnis: "c", quelle: "d" }, o),
++      await messungenLesen([D.id], o), await vorpruefen(D, { ...o, relesen }),
++    ],
++  };
++}
++
++describe("C2 F50 · dossier : garde « compte du bureau » avant toute RPC", () => {
++  for (const [name, akteur] of [["Mitarbeiter", MA], ["connecté sans profil", OHNE_PROFIL], ["Mitarbeiter (chaîne)", "mitarbeiter"]]) {
++    it(`${name} (injecté) : aucun appel, état vide en lecture, refus sans appel en écriture`, async () => {
++      const rpc = spion([]);
++      const { r, handeln, relesen } = await alleZehn(rpc, { akteur });
++      expect(rpc.rufe).toEqual([]); expect(handeln.n || 0).toBe(0); expect(relesen.n || 0).toBe(0);
++      const [setzen, meine, zweite, speichern, entsch, verw, lesen, letzter, messen, messungen, vorp] = r;
++      expect(vorp).toEqual({ lief: false, grund: "nicht_buero" });
++      expect(setzen).toEqual({ lief: false, grund: "nicht_buero" });
++      expect(meine).toEqual({ lief: true, dossiers: [], grund: "nicht_buero" });
++      expect(zweite).toEqual({ lief: true, je: {}, grund: "nicht_buero" });
++      for (const x of [speichern, entsch, verw, messen]) expect(x).toEqual({ lief: false, grund: "nicht_buero" });
++      expect(lesen).toEqual({ lief: true, dossiers: [], grund: "nicht_buero" });
++      expect(letzter).toEqual({ lief: true, dossier: null });
++      expect(messungen).toEqual({ lief: true, je: {}, grund: "nicht_buero" });
++    });
++  }
++  it("acteur courant de l'app (akteurKarte) Mitarbeiter : aucun appel aux 3 RPC de zweiter.js", async () => {
++    akteurLeserSetzen(() => MA);
++    const rpc = spion([]);
++    await zweiterSetzen(D, Z, { rpc, karte: AN }); await meineDossiers({ rpc, karte: AN }); await zweiteLesen([D.id], { rpc, karte: AN });
++    expect(rpc.rufe).toEqual([]);
++  });
++  it("compte du bureau : les appels partent comme avant", async () => {
++    akteurLeserSetzen(() => BUERO);
++    const rpc = spion([]);
++    await zweiterSetzen(D, Z, { rpc, karte: AN }); await meineDossiers({ rpc, karte: AN }); await zweiteLesen([D.id], { rpc, karte: AN });
++    expect(rpc.rufe.map((x) => x[0])).toEqual(["zwilling_entscheidung_zweiter_setzen", "zwilling_entscheidungen_meine", "zwilling_entscheidung_zweite_lesen"]);
++    const rpc2 = spion([]);
++    await alleZehn(rpc2, { akteur: { drole: "mitarbeiter", droles: ["mitarbeiter", "einsatzleiter"] } });
++    expect(rpc2.rufe.length).toBeGreaterThan(0);   // un profil du bureau parmi les profils du compte suffit
++  });
++  it("pas d'acteur (hors app, banc) : comportement d'avant, le serveur juge", async () => {
++    const rpc = spion([]);
++    await zweiterSetzen(D, Z, { rpc, karte: AN }); await meineDossiers({ rpc, karte: AN }); await zweiteLesen([D.id], { rpc, karte: AN });
++    expect(rpc.rufe.length).toBe(3);
++  });
++  it("clé AUS : « aus », aucun appel, l'acteur n'est pas lu", async () => {
++    let gelesen = 0; akteurLeserSetzen(() => { gelesen += 1; return MA; });
++    const rpc = spion([]);
++    for (const x of [await zweiterSetzen(D, Z, { rpc, karte: AUS }), await meineDossiers({ rpc, karte: AUS }), await zweiteLesen([D.id], { rpc, karte: AUS }),
++      await dossierLesen(null, { rpc, karte: AUS }), await messungenLesen([D.id], { rpc, karte: AUS })]) expect(x).toEqual({ lief: false, grund: "aus" });
++    expect(rpc.rufe).toEqual([]); expect(gelesen).toBe(0);
++  });
++});
+diff --git a/src/modules/v2/dossier/speicher.js b/src/modules/v2/dossier/speicher.js
+index 99d5392b80..42afc7f385 100644
+--- a/src/modules/v2/dossier/speicher.js
++++ b/src/modules/v2/dossier/speicher.js
+@@ -14,9 +14,10 @@
+ //     le mandat ou les options (refus ici ET au serveur).
+ //  Clé AUS : chaque fonction rend { lief: false, grund: "aus" } sans rien appeler. Aucun écran n'importe ce fichier (Lot E, plus
+ //  tard) : clé AUS = app identique à l'octet.
+-//  PUR : n'importe que la carte des clés (schalterKarte.js, sans import) ; les appels serveur passent par `rpc` injecté.
++//  PUR : n'importe que la carte des clés et l'acteur (schalterKarte.js, akteurKarte.js, sans import) ; les appels serveur passent par `rpc` injecté.
+ // ============================================================
+ import { schalterAn } from "../../../lib/schalterKarte.js";
++import { verlaufAkteur } from "../../../lib/akteurKarte.js";
+ 
+ export const SPEICHER_SCHALTER = "concept:v2_dossier_1218";
+ export const SCHLUESSEL_PREFIX = "v2dossier";
+@@ -37,6 +38,23 @@ export function verboteneSchluessel(x, mitWohnort = wohnortAn()) {
+ const WIRKUNGEN = Object.freeze(["nichts", "signal", "vorschlag", "wartet_ja", "einspruch_frist"]);
+ const txt = (v) => (v == null ? "" : String(v)).trim();
+ 
++/**
++ * F50 (C2-PATCHS-POSE-N, 19.12.2026) — GARDE CLIENT « compte du bureau », même méthode que v2/ansicht/zwilling/bueroTor.js
++ * (C2-403-C2) : la porte serveur (zwilling_regler_garde, « Nur für das Büro ») répond 42501 au Mitarbeiter et au compte
++ * connecté sans profil. Un tel compte n'appelle donc AUCUNE RPC du dossier : lecture → état vide, écriture → refus sans appel.
++ * `akteur` injectable (bancs) ; absent → l'acteur courant (lib/akteurKarte.js, aucun import). Pas d'acteur du tout (hors app,
++ * banc sans acteur) : rien n'est jugé ici, le serveur juge comme avant. Toujours APRÈS la clé : clé AUS = app identique.
++ */
++export function nichtBuero(akteur) {
++  let a = akteur;
++  if (a === undefined) { try { a = verlaufAkteur(); } catch { a = null; } }
++  if (a == null) return false;
++  if (typeof a === "string") a = { drole: a };
++  const l = Array.isArray(a.droles) && a.droles.length ? a.droles : [a.drole];
++  return !l.map(txt).some((d) => d !== "" && d !== "mitarbeiter");
++}
++const NICHT_BUERO = Object.freeze({ lief: false, grund: "nicht_buero" });
++
+ /** Vrai si la clé du lot est « an » (lecteur injectable pour les bancs). */
+ export function speicherAn(karte = schalterAn) {
+   try { return karte(SPEICHER_SCHALTER) === true; } catch { return false; }
+@@ -75,8 +93,9 @@ export function zumSpeichern(d, gesten = {}) {
+ const serverFehler = (r) => !r || r.fehler;
+ 
+ /** Stocke le dossier (diagnostic + options). → { lief, dossier?, grund? } */
+-export async function dossierSpeichern(d, { gesten = {}, rpc, karte } = {}) {
++export async function dossierSpeichern(d, { gesten = {}, rpc, karte, akteur } = {}) {
+   if (!speicherAn(karte)) return { lief: false, grund: "aus" };
++  if (nichtBuero(akteur)) return { ...NICHT_BUERO };
+   const z = zumSpeichern(d, gesten);
+   if (!z.ok) return { lief: false, grund: "ungueltig", fehler: z.fehler };
+   if (typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+@@ -90,8 +109,9 @@ export async function dossierSpeichern(d, { gesten = {}, rpc, karte } = {}) {
+  * @param deps { handeln: stufeHandeln (Vernetzung, ausfuehren.js), rpc, ctx, karte }
+  * @returns { lief, wirkung?, auftrag?, dossier?, grund? }
+  */
+-export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {}, karte, relesen } = {}) {
++export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {}, karte, relesen, akteur } = {}) {
+   if (!speicherAn(karte)) return { lief: false, grund: "aus" };
++  if (nichtBuero(akteur)) return { ...NICHT_BUERO };   // avant `handeln` : aucun ordre de la Vernetzung pour un compte hors bureau
+   if (!gespeichert || !Array.isArray(gespeichert.optionen)) return { lief: false, grund: "ohne_dossier" };
+   const o = gespeichert.optionen.find((x) => x && x.id === optionId);
+   if (!o) return { lief: false, grund: "option_unbekannt" };
+@@ -100,7 +120,7 @@ export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {
+   if (typeof handeln !== "function" || typeof rpc !== "function") return { lief: false, grund: "ohne_hand" };
+   const schluessel = auftragSchluessel(gespeichert.id, o.id);
+   if (vorpruefungAn(karte)) {   // G7 (clé AN seulement) : relire les sources juste avant ; écart ou source non lue → aucun ordre
+-    const v = await vorpruefen(gespeichert, { relesen, rpc, karte });
++    const v = await vorpruefen(gespeichert, { relesen, rpc, karte, akteur });
+     if (!v.lief || !v.gueltig) return { lief: false, grund: "neu_pruefen", vorpruefung: v };
+   }
+   let h;
+@@ -118,16 +138,18 @@ export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {
+ }
+ 
+ /** Abandonne un dossier non décidé, sans effet métier. */
+-export async function verwerfen(gespeichert, grund = "", { rpc, karte } = {}) {
++export async function verwerfen(gespeichert, grund = "", { rpc, karte, akteur } = {}) {
+   if (!speicherAn(karte)) return { lief: false, grund: "aus" };
++  if (nichtBuero(akteur)) return { ...NICHT_BUERO };
+   if (!gespeichert || typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+   const r = await rpc("zwilling_entscheidung_verwerfen", { p_id: gespeichert.id, p_grund: txt(grund) || null });
+   return serverFehler(r) ? { lief: false, grund: "server", code: r ? r.code || "" : "" } : { lief: true, dossier: r };
+ }
+ 
+ /** Lit un dossier (id) ou les derniers, avec l'état de l'ordre lu à la source. */
+-export async function dossierLesen(id = null, { rpc, karte } = {}) {
++export async function dossierLesen(id = null, { rpc, karte, akteur } = {}) {
+   if (!speicherAn(karte)) return { lief: false, grund: "aus" };
++  if (nichtBuero(akteur)) return { lief: true, dossiers: [], grund: "nicht_buero" };
+   if (typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+   const r = await rpc("zwilling_entscheidungen_lesen", { p_id: id });
+   return Array.isArray(r) ? { lief: true, dossiers: r } : { lief: false, grund: "server", code: r ? r.code || "" : "" };
+@@ -154,11 +176,11 @@ export function ausfuehrungText(gespeichert) {
+  * paramètre serveur neuf — parmi les 200 derniers que rend zwilling_entscheidungen_lesen. Plus ancien : { lief: true,
+  * dossier: null } (l'écran dit « nicht gelesen »). → { lief, dossier?, grund? }
+  */
+-export async function letzterDossierFuer(objekt, { rpc, karte } = {}) {
++export async function letzterDossierFuer(objekt, { rpc, karte, akteur } = {}) {
+   const o = txt(objekt);
+   if (!speicherAn(karte)) return { lief: false, grund: "aus" };
+   if (!o) return { lief: false, grund: "ohne_objekt" };
+-  const r = await dossierLesen(null, { rpc, karte });
++  const r = await dossierLesen(null, { rpc, karte, akteur });
+   if (!r.lief) return r;
+   const treffer = r.dossiers.filter((d) => d && txt(d.objekt) === o)
+     .sort((a, b) => String(b.erstellt_am || "").localeCompare(String(a.erstellt_am || "")) || String(b.id).localeCompare(String(a.id)));
+@@ -175,8 +197,9 @@ export function messungAn(karte = schalterAn) {
+ }
+ const MESS_FELDER = Object.freeze(["population", "referenzzeit", "ergebnis", "quelle"]);
+ /** Enregistre une observation pour un dossier décidé et exécuté. → { lief, messung?, grund?, fehlt? } */
+-export async function messungErfassen(gespeichert, m = {}, { rpc, karte } = {}) {
++export async function messungErfassen(gespeichert, m = {}, { rpc, karte, akteur } = {}) {
+   if (!messungAn(karte)) return { lief: false, grund: "aus" };
++  if (nichtBuero(akteur)) return { ...NICHT_BUERO };
+   if (!gespeichert || !gespeichert.id || typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+   const fehlt = MESS_FELDER.filter((k) => !txt(m[k]) || txt(m[k]).length > 300);
+   if (fehlt.length) return { lief: false, grund: "ungueltig", fehlt };
+@@ -185,8 +208,9 @@ export async function messungErfassen(gespeichert, m = {}, { rpc, karte } = {})
+   return serverFehler(r) ? { lief: false, grund: "server", code: r ? r.code || "" : "" } : { lief: true, messung: r };
+ }
+ /** Les observations de ces dossiers, groupées par id. → { lief, je?: { [id]: Messung[] }, grund? } */
+-export async function messungenLesen(ids = [], { rpc, karte } = {}) {
++export async function messungenLesen(ids = [], { rpc, karte, akteur } = {}) {
+   if (!messungAn(karte)) return { lief: false, grund: "aus" };
++  if (nichtBuero(akteur)) return { lief: true, je: {}, grund: "nicht_buero" };
+   if (typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+   const l = [...new Set((Array.isArray(ids) ? ids : []).map(txt).filter(Boolean))].slice(0, 200);
+   if (!l.length) return { lief: true, je: {} };
+@@ -208,8 +232,9 @@ export function vorpruefungAn(karte = schalterAn) {
+ }
+ 
+ /** Relit les sources et demande au serveur si le dossier est encore valable. → { lief, gueltig?, geaendert?, nichtGelesen?, grund? } */
+-export async function vorpruefen(gespeichert, { relesen, rpc, karte } = {}) {
++export async function vorpruefen(gespeichert, { relesen, rpc, karte, akteur } = {}) {
+   if (!vorpruefungAn(karte)) return { lief: false, grund: "aus" };
++  if (nichtBuero(akteur)) return { ...NICHT_BUERO };
+   if (!gespeichert || !txt(gespeichert.id)) return { lief: false, grund: "ohne_dossier" };
+   if (typeof relesen !== "function" || typeof rpc !== "function") return { lief: false, grund: "ohne_lesung" };
+   let gelesen;
+diff --git a/src/modules/v2/dossier/zweiter.js b/src/modules/v2/dossier/zweiter.js
+index c5ecb9e164..967aabb819 100644
+--- a/src/modules/v2/dossier/zweiter.js
++++ b/src/modules/v2/dossier/zweiter.js
+@@ -4,10 +4,10 @@
+ //  (speicher.js, migration 20261218490000) ; ce fichier n'ajoute que le second responsable (migration 20261218550000).
+ //  Clé v2audit:k1_zweiter_1218, AUS par défaut, AVEC concept:v2_dossier_1218. Clé AUS : chaque fonction rend
+ //  { lief: false, grund: "aus" } sans rien appeler. Aucun écran n'importe ce fichier : clé AUS = app identique à l'octet.
+-//  PUR : n'importe que la carte des clés et speicher.js ; les appels serveur passent par `rpc` injecté.
++//  PUR : n'importe que la carte des clés et speicher.js (garde « compte du bureau » nichtBuero, F50) ; les appels serveur passent par `rpc` injecté.
+ // ============================================================
+ import { schalterAn } from "../../../lib/schalterKarte.js";
+-import { speicherAn } from "./speicher.js";
++import { speicherAn, nichtBuero } from "./speicher.js";
+ 
+ export const ZWEITER_SCHALTER = "v2audit:k1_zweiter_1218";
+ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+@@ -20,8 +20,9 @@ export function zweiterAn(karte = schalterAn) {
+ }
+ 
+ /** Nomme (ou change) le second responsable d'un dossier stocké. → { lief, zweite?, grund?, code? } */
+-export async function zweiterSetzen(gespeichert, zweiter, { rpc, karte } = {}) {
++export async function zweiterSetzen(gespeichert, zweiter, { rpc, karte, akteur } = {}) {
+   if (!zweiterAn(karte)) return { lief: false, grund: "aus" };
++  if (nichtBuero(akteur)) return { lief: false, grund: "nicht_buero" };   // F50 : MA / sans profil → aucun appel (sinon 42501)
+   if (!gespeichert || !/^ent-[0-9a-f]{16}$/.test(txt(gespeichert.id))) return { lief: false, grund: "ungueltig", fehler: "Dossier ohne gültige Kennung" };
+   if (!UUID.test(txt(zweiter))) return { lief: false, grund: "ungueltig", fehler: "Zweite Person fehlt" };
+   if (txt(zweiter) === txt(gespeichert.erstellt_von)) return { lief: false, grund: "ungueltig", fehler: "Zweite Person muss eine andere Person sein" };
+@@ -31,16 +32,18 @@ export async function zweiterSetzen(gespeichert, zweiter, { rpc, karte } = {}) {
+ }
+ 
+ /** Les dossiers dont je suis le premier ou le second responsable (avec `rolle`). → { lief, dossiers?, grund? } */
+-export async function meineDossiers({ rpc, karte } = {}) {
++export async function meineDossiers({ rpc, karte, akteur } = {}) {
+   if (!zweiterAn(karte)) return { lief: false, grund: "aus" };
++  if (nichtBuero(akteur)) return { lief: true, dossiers: [], grund: "nicht_buero" };
+   if (typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+   const r = await rpc("zwilling_entscheidungen_meine", {});
+   return Array.isArray(r) ? { lief: true, dossiers: r } : { lief: false, grund: "server", code: r ? r.code || "" : "" };
+ }
+ 
+ /** Le second responsable de ces dossiers, par id. → { lief, je?: { [id]: zweite }, grund? } */
+-export async function zweiteLesen(ids = [], { rpc, karte } = {}) {
++export async function zweiteLesen(ids = [], { rpc, karte, akteur } = {}) {
+   if (!zweiterAn(karte)) return { lief: false, grund: "aus" };
++  if (nichtBuero(akteur)) return { lief: true, je: {}, grund: "nicht_buero" };
+   if (typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+   const l = [...new Set((Array.isArray(ids) ? ids : []).map(txt).filter(Boolean))].slice(0, 200);
+   if (!l.length) return { lief: true, je: {} };

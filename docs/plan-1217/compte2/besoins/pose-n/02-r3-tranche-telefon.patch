@@ -1,0 +1,134 @@
+diff --git a/src/modules/v2/ansicht/tranchevgl/TrancheVergleich.jsx b/src/modules/v2/ansicht/tranchevgl/TrancheVergleich.jsx
+index 4373f6f44b..c0938e2e17 100644
+--- a/src/modules/v2/ansicht/tranchevgl/TrancheVergleich.jsx
++++ b/src/modules/v2/ansicht/tranchevgl/TrancheVergleich.jsx
+@@ -9,11 +9,12 @@ import { tt } from "../../../../i18n.js";
+ import { VerdiktChip } from "../Teile.jsx";
+ import { trancheVergleich } from "./modell.js";
+ import { vergleichTrancheAn } from "./schalter.js";
++import { TV_CSS } from "./stil.js";
+ 
+ export function TrancheVergleich() {
+   const t = useMemo(() => trancheVergleich(), []);
+   return (
+-    <div className="v2e-karte" data-v2-tranche-vergleich="">
++    <div className="v2e-karte" data-v2-tranche-vergleich=""><style>{TV_CSS}</style>
+       <p className="v2e-ueber">{tt("Erste Tranche · gleiche Kennung wie Lage, Wochenplan und Dossier")}</p>
+       <h3>{tt(t.frage)}</h3>
+       <p className="v2e-leise">{tt(t.tag)} · {tt("Kopie")}</p>
+@@ -22,14 +23,14 @@ export function TrancheVergleich() {
+         <tbody>{t.zeilen.map((z) => (
+           <tr key={z.baustelle} data-baustelle={z.baustelle} data-verdikt-id={z.verdiktId || ""}>
+             <th scope="row">{tt("Baustelle")} {z.baustelle} · {z.funktion}</th>
+-            <td>{z.zustand ? <VerdiktChip v={{ id: z.verdiktId, zustand: z.zustand }} /> : null} <span className="v2e-id" title={z.verdiktId || ""}>{z.kurz || tt("nicht gelesen")}</span></td>
+-            <td>{tt(z.einzeln)}</td><td>{tt(z.zusammen)}</td>
++            <td data-label={tt("Kennung")}>{z.zustand ? <VerdiktChip v={{ id: z.verdiktId, zustand: z.zustand }} /> : null} <span className="v2e-id" title={z.verdiktId || ""}>{z.kurz || tt("nicht gelesen")}</span></td>
++            <td data-label={tt("heute (einzeln)")}>{tt(z.einzeln)}</td><td data-label={tt("zusammen (V2)")}>{tt(z.zusammen)}</td>
+           </tr>
+         ))}</tbody>
+       </table></div>
+       <div className="v2e-scroll"><table data-tabelle="tranche-verstaerkung">
+         <thead><tr><th scope="col" /><th scope="col">{tt("ohne Verstärkung")}</th><th scope="col">{tt("mit Verstärkung Y (Kopie)")}</th></tr></thead>
+-        <tbody>{t.mitVerstaerkung.map((z) => <tr key={z.was}><th scope="row">{tt(z.was)}</th><td>{tt(z.ohne)}</td><td>{z.mit === "nicht gemessen" ? <span className="v2e-ng">{tt(z.mit)}</span> : tt(z.mit)}</td></tr>)}</tbody>
++        <tbody>{t.mitVerstaerkung.map((z) => <tr key={z.was}><th scope="row">{tt(z.was)}</th><td data-label={tt("ohne Verstärkung")}>{tt(z.ohne)}</td><td data-label={tt("mit Verstärkung Y (Kopie)")}>{z.mit === "nicht gemessen" ? <span className="v2e-ng">{tt(z.mit)}</span> : tt(z.mit)}</td></tr>)}</tbody>
+       </table></div>
+     </div>
+   );
+diff --git a/src/modules/v2/ansicht/tranchevgl/__tests__/c2-r3-tranche-telefon-1219-chromium.test.js b/src/modules/v2/ansicht/tranchevgl/__tests__/c2-r3-tranche-telefon-1219-chromium.test.js
+new file mode 100644
+index 0000000000..7f046ed246
+--- /dev/null
++++ b/src/modules/v2/ansicht/tranchevgl/__tests__/c2-r3-tranche-telefon-1219-chromium.test.js
+@@ -0,0 +1,74 @@
++// C2-PATCHS-POSE-N (compte 2, I38, 19.12.2026) · défaut R3 de la recette pose n : à 390 px, les deux tableaux de la
++// « Erste Tranche » (TrancheVergleich.jsx:20,30) font 416 et 357 px, plus larges que l'écran (défilement caché dans
++// .v2e-scroll). Correctif : au téléphone (conteneur ≤ 40rem) disposition empilée, une carte par ligne avec l'en-tête de
++// colonne devant chaque valeur ; au bureau (1440) le tableau reste un tableau. Pas de px hors 1px ; toute cible tactile
++// du bloc ≥ 2.75rem. Clé AUS → rien. DONNÉES INVENTÉES (kopie). Même mesure que le banc c2-recette-pose-n-1219.
++import fs from "node:fs";
++import path from "node:path";
++import { describe, it, expect, beforeAll, afterAll } from "vitest";
++import { css } from "../../../../../styles.js";
++import { chromiumOeffnen, buendeln } from "../../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
++
++const BUEHNE = `
++import { createElement as h } from "react";
++import { createRoot } from "react-dom/client";
++import { _readFromFuerBank } from "src/data/backendFlag.js";
++import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
++import { V2Vergleich } from "src/modules/v2/ansicht/V2Vergleich.jsx";
++const K = { "concept:v2_ecran_vergleich_1217": "an", "concept:v2_vergleich_tranche_1218": "an" };
++_readFromFuerBank(K); schalterLeserSetzen(() => K);
++createRoot(document.getElementById("wurzel")).render(h(V2Vergleich));
++`;
++let c, skript;
++beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = await buendeln(BUEHNE); }, 180000);
++afterAll(async () => { if (c && c.browser) await c.browser.close(); });
++
++async function messen(breite) {
++  const kx = await c.browser.newContext({ viewport: { width: breite, height: 900 }, hasTouch: breite < 600, isMobile: breite < 600, deviceScaleFactor: 1 });
++  const anfragen = []; await kx.route(/^https?:\/\//, (q) => { anfragen.push(q.request().url()); return q.abort(); });
++  const page = await kx.newPage(); const fehler = [];
++  page.on("pageerror", (e) => { const t = String(e && e.message); if (!/^Failed to resolve module specifier /.test(t)) fehler.push(t); });
++  await page.setContent(`<!doctype html><html lang="de"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\nhtml,body{margin:0}#wurzel{padding:1rem}</style></head><body><div id="wurzel"></div></body></html>`);
++  await page.addScriptTag({ content: skript });
++  await page.locator("[data-v2-tranche-vergleich]").waitFor();
++  const r = await page.evaluate(() => {
++    const k = document.querySelector("[data-v2-tranche-vergleich]");
++    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
++    return {
++      breit: [...k.querySelectorAll("table")].map((t) => t.getBoundingClientRect()).filter((b) => b.width > 0 && (b.right > window.innerWidth + 0.5 || b.left < -0.5)).map((b) => Math.round(b.width)),
++      kopfSichtbar: [...k.querySelectorAll("thead")].map((x) => getComputedStyle(x).display !== "none"),
++      zeilen: k.querySelectorAll('[data-tabelle="tranche-einzeln-zusammen"] tbody tr').length,
++      kennungen: [...k.querySelectorAll(".v2e-id")].filter((x) => x.getBoundingClientRect().width > 0).length,
++      etiketten: [...k.querySelectorAll("td[data-label]")].length,
++      kleineZiele: [...k.querySelectorAll("button,a[href],[role=button],input")].map((x) => x.getBoundingClientRect()).filter((b) => b.width > 0 && (b.height < 2.75 * rem - 0.5 || b.width < 2.75 * rem - 0.5)).length,
++      seite: [document.documentElement.scrollWidth, window.innerWidth],
++    };
++  });
++  await kx.close();
++  return { ...r, anfragen, fehler };
++}
++
++describe("C2 R3 · Erste Tranche au téléphone : aucun tableau plus large que l'écran (Chromium)", () => {
++  it("390 : tableaux empilés dans l'écran, valeurs étiquetées, Kennungen visibles, cibles ≥ 2.75rem", async (ctx) => {
++    if (!c.browser) return ctx.skip(c.grund);
++    const r = await messen(390);
++    expect(r.breit, "tableaux plus larges que 390").toEqual([]);
++    expect(r.kopfSichtbar.every((x) => x === false)).toBe(true);
++    expect(r.zeilen).toBeGreaterThan(0); expect(r.kennungen).toBe(r.zeilen); expect(r.etiketten).toBeGreaterThan(0);
++    expect(r.kleineZiele).toBe(0);
++    expect(r.seite[0]).toBeLessThanOrEqual(r.seite[1]);
++    expect(r.anfragen).toEqual([]); expect(r.fehler).toEqual([]);
++  }, 60000);
++  it("1440 : le tableau reste un tableau (en-têtes visibles), rien ne déborde", async (ctx) => {
++    if (!c.browser) return ctx.skip(c.grund);
++    const r = await messen(1440);
++    expect(r.breit).toEqual([]); expect(r.kopfSichtbar.every((x) => x === true)).toBe(true);
++    expect(r.anfragen).toEqual([]); expect(r.fehler).toEqual([]);
++  }, 60000);
++  it("feuille du bloc : pas de px hors 1px, pas de <select>", () => {
++    for (const x of ["../stil.js", "../TrancheVergleich.jsx"]) {
++      const s = fs.readFileSync(path.resolve(__dirname, x), "utf8");
++      expect(s).not.toMatch(/<select/); expect(s.replace(/\b1px\b/g, "")).not.toMatch(/\d+px\b/);
++    }
++  });
++});
+diff --git a/src/modules/v2/ansicht/tranchevgl/stil.js b/src/modules/v2/ansicht/tranchevgl/stil.js
+new file mode 100644
+index 0000000000..7b5bdcfad7
+--- /dev/null
++++ b/src/modules/v2/ansicht/tranchevgl/stil.js
+@@ -0,0 +1,12 @@
++// V2 · « ERSTE TRANCHE » · stil.js — au téléphone (conteneur v2e ≤ 40rem) les deux tableaux s'empilent : une carte par ligne,
++// l'en-tête de colonne repris devant chaque valeur (data-label). Aucune unité px hors 1px. (C2 R3, recette pose n.)
++export const TV_CSS = `
++@container v2e (max-width:40rem){
++.v2e table[data-tabelle^=tranche-] thead{display:none}
++.v2e table[data-tabelle^=tranche-],.v2e table[data-tabelle^=tranche-] tbody{display:block;width:100%}
++.v2e table[data-tabelle^=tranche-] tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .75rem;padding:.625rem 0;border-top:1px solid var(--linie-weich)}
++.v2e table[data-tabelle^=tranche-] th,.v2e table[data-tabelle^=tranche-] td{border:0;padding:.125rem 0;min-width:0;overflow-wrap:anywhere}
++.v2e table[data-tabelle^=tranche-] th[scope=row]{grid-column:1/-1;white-space:normal;color:var(--tinte);font-weight:700}
++.v2e table[data-tabelle^=tranche-] td[data-label]::before{content:attr(data-label);display:block;font-size:var(--fs-xs);color:var(--tx-muted)}
++}
++`;

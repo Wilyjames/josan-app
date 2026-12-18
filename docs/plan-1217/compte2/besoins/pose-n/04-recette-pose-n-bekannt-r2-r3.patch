@@ -1,0 +1,17 @@
+diff --git a/src/modules/v2/ansicht/__tests__/c2-recette-pose-n-1219-chromium.test.jsx b/src/modules/v2/ansicht/__tests__/c2-recette-pose-n-1219-chromium.test.jsx
+index 64738e38d2..2bd94eb370 100644
+--- a/src/modules/v2/ansicht/__tests__/c2-recette-pose-n-1219-chromium.test.jsx
++++ b/src/modules/v2/ansicht/__tests__/c2-recette-pose-n-1219-chromium.test.jsx
+@@ -172,10 +172,8 @@ const BEFUNDE = {};
+ export const BEKANNT = [
+   { id: "R1", szene: "wochenplan", muster: /ville « Berlin » : .*\(Europe\/Berlin\)/,
+     wo: "ansicht/zeit (identifiant « (Europe/Berlin) » à l'écran)", branche: "manque c2-recette-an-1219 @ 8d813bc928 (« (Berliner Zeit) »)" },
+-  { id: "R2", szene: "lage", muster: /« 0 Std\. » affiché sans dénominateur .*Nachweise 0 Std\./,
+-    wo: "lagekopf/LageKopfDetails.jsx:17 + lagekopf/modell.js:31 (folgeText)", branche: "pose m (concept:v2_lage_kopf_details_1218)" },
+-  { id: "R3", szene: "vergleich", muster: /^390-\w+ · plus large que l'écran : table \d+ \(« (Baustelle\tKennung|ohne Verstärkung)/,
+-    wo: "tranchevgl/TrancheVergleich.jsx:20,30", branche: "pose m (QUELLEN K4 9b206245ab, concept:v2_vergleich_tranche_1218)" },
++  // R2 et R3 retirés (C2-PATCHS-POSE-N, docs/plan-1217/compte2/besoins/pose-n/ patchs 01 et 02) : une fois ces patchs posés, les
++  // hôtes Lage et Vergleich sont verts même avec C2_ROUGE=1.
+ ];
+ const ROUGE = process.env.C2_ROUGE === "1";
+ const GESEHEN_BEKANNT = new Set();
