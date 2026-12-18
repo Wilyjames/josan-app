@@ -1,4 +1,4 @@
-# État V2-SELBST (fenêtre V2-SELBST, session_016ocQJZ6TZzFfqxxtqqzf8L) — branche reprise/v2-selbst-1217
+# État V2-SELBST (fenêtre V2-SELBST, session_016ocQJZ6TZzFfqxxtqqzf8L) — branche reprise/v2-selbst5-1218
 
 Mis à jour : 18.12.2026 (voir horodatage du commit).
 
@@ -43,10 +43,19 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   · zeit/glossar.js : Selbstständigkeit → autonomie/zulaessigkeit.js#effektiveStufe (zeit.test : module autonomie ajouté) ;
   · docs/v2-1216/concept/JOSAN-Limites-jumeau-2026-12-15.md copié du commit 5faf4ff784 (lien l.1546 résolu).
 
-## PRÉSENT — LOT 4 PRÊT
-- Tout src/modules/v2 (64 fichiers), UTC ET Berlin : 63 verts ; seul rouge v2/zeit/zeit.test.js 1/33 = la garde
-  « hors v2 n'importe v2 » (héritée, LOT R0 point 1, chez ROUGES) ; le glossaire y est vert.
-- Build factice 139 assets, 0 hôte.
+- LOT 4 PRÊT f510f245e9 (état 13578aaa8a).
+- LOT 5 (ordre coordination 18.12) sur reprise/v2-selbst5-1218 depuis origin/reprise/pose-1217-k 533fe87f9c + fusion de
+  origin/reprise/v2-terrain-3-1218 (a61f38b795 ; conflits : fichenIndex.json régénéré par script ; design.klassen-existieren :
+  union des deux lignes). 4a89c4aaba : libellé §10.2 au-dessus de l'écran (selbstLibell + libellDazu de V2-TERRAIN, clé
+  concept:v2_libellen_1218 AUS = le même objet) ; faelle.js selbstKatalogLibell : chiffres = katalogStand sur la vorschau du
+  niveau global (catalogue réel, jamais 661/104) ; geste « Ausführung ansehen » = la liste des cas à l'écran + focus.
+  Banc Chromium : buendeln local (imports dynamiques externes, comme ecrans-172) — anschluss/QuellenBand.jsx (V2-RACCORD,
+  via Teile.jsx) fait import() et casse l'IIFE du buendeln commun de _chromium.js.
+
+## PRÉSENT — LOT 5 : passage complet de src/modules/v2 en UTC et Berlin en cours
+- Verts UTC+Berlin : selbst-faelle 32, chromium 4 (captures selbst-libell-*), krise-selbst 22, libellen 8, registre 6,
+  design.klassen 7. keine-paie 158/159 : rouge ansicht/terrain/maEcht.js (V2-TERRAIN) HÉRITÉ de la base 533fe87f9c
+  (vérifié sur la base seule) ; mes fichiers selbst/* verts. Build factice 142 assets, 0 hôte.
 
 ## FUTUR
-- Rien d'assigné. Reste (étude) : R0 point 5 (RECETTE.md régénérée sur la pose k), compter les dossiers LN de la Vernetzung.
+- Envoyer LOT 5 PRÊT à la coordination. Reste (étude) : R0 point 5, compter les dossiers LN de la Vernetzung.
