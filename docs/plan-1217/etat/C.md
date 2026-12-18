@@ -42,6 +42,7 @@ Règles :
 | C26 | reprise/c24-garde-f-1217 | b3d060a6f5 | vérification de couverture V2 : docs/plan-1217/C26-couverture-v2.md (pose-k src/modules/v2 52 fichiers 855/856 UTC et Berlin, rouge = garde zeit.test:290 périmé ; selbst 36/36, recette 210/210, registre et stadt verts) ; trous T1–T4, partiels P1–P10 | — | — | non (document) |
 | C24-PROD | reprise/c24-prod-rouges-1218 | 92e21a201f | rouges de prod sortis à part (ordre de la Chefin) sur pose-1217-k : 20261218100000 (anon sur alt_ablauf_weg_tor), EntlastenFalte police, 201400 garde ; bancs verts UTC+Berlin sauf schrift (part V2 stil.js) ; build 142/400, 0 hôte ; + les 15 bancs pglite tagesbericht (beforeAll 201400) verts UTC+Berlin sur pose-k 92e21a201f, 0 failed/skipped | 20261218100000 | — | non (à poser) |
 | C25-SERVEUR | reprise/c25-serveur-1218 | 94a0d97436 | erreurs serveur prod (403/42501) : point 1 leserRpc.js (clé zwilling:freigabe_vorab_1216), points 2–4 src/lib/refusVorab1218.js (clé NEUVE fix:refus_vorab_1218 AUS), point 5 bruit normal ; rapport docs/plan-1217/C25-serveur.md ; 152 bancs liés UTC 1518/1(revue droles corrigée)/16 skip (css-browser, artefact worktree) Berlin 1519/0/16 ; build 142/400 0 hôte ; PRÊT envoyé | — | fix:refus_vorab_1218 | non (à poser) |
+| C27 PRIORITÉ 1 | reprise/c27-material-gsmr-1218 | b69fa6c079 | GSM-R → std-gmsr : outil scripts/dispo/material-rattacher.mjs (patron woche-ersetzen-tabellen) + clé fix:material_gsmr_1218 (AUS) ; banc PGlite 6/6 UTC+Berlin ; essai staging 06.09-12.09.27 aller+retour rc 0 ; essais prod sans écriture KW50 11, KW51 19, KW52 +7 bloc 4 Mühlberg ; photo réelle 19-06-02-890Z ; PRÊT envoyé avec commandes (19:2x UTC) ; réplique 173 bancs UTC en cours | — | fix:material_gsmr_1218 | coordination exécute |
 Chaque lot a sa note dans docs/plan-1217/C<n>.md (C24 : C24.md).
 
 ## PRÉSENT — C24 relancé depuis 0 (18.12, session_016ocQJXmhffccMSMvcKJwi6)
@@ -81,7 +82,24 @@ UTC 2/4 sur 9896431c89 : fichiers 2790, tests 25794 passed / 21 failed / 125 ski
    ROUGE src/modules/tagesbericht/__tests__/dsgvo-etapes-pglite.test.js
    ROUGE src/modules/tagesbericht/__tests__/netz-simulationsbericht-2-browser.test.js
    ROUGE src/modules/tagesbericht/__tests__/uebergabe-pglite.test.js
-progress : 2026-12-18T17:08:51Z debut UTC 3/4
+UTC 3/4 sur 9896431c89 : fichiers 2790, tests 25540 passed / 22 failed / 54 skipped|todo ; fichiers rouges 16
+   ROUGE src/__tests__/audit-knopf-ohne-grund.test.js
+   ROUGE src/__tests__/v10.loi.test.js
+   ROUGE tests/ablaeufe-1216/d2-alt-zuordnung.test.mjs
+   ROUGE tests/ablaeufe-1216/d5-abdeckung.test.mjs
+   ROUGE tests/ablaeufe-1216/katalog-banc.test.mjs
+   ROUGE src/__tests__/lauf4/liens.test.js
+   ROUGE src/__tests__/lot-f-lesen-1111/dokumente-seit-pglite.test.js
+   ROUGE src/__tests__/lot-h/pglite-modell.test.js
+   ROUGE src/__tests__/m2-dok-archiv-1112/dok-archiv-ohne-warten-pglite.test.js
+   ROUGE src/__tests__/profils-1111/verw-c-sondes.rouge.test.js
+   ROUGE src/__tests__/preuves-1111/p016-radar-karte-person.test.jsx
+   ROUGE src/__tests__/rechte/rollen-inventar-wache.test.js
+   ROUGE src/__tests__/w2/m02-manifest-rekonstruktion-pglite.test.js
+   ROUGE src/__tests__/w4/k3-dokumente-vorversionen-pglite.test.js
+   ROUGE src/lib/zwilling/__tests__/a16c-ausfuehren-marken-1204-pglite.test.js
+   ROUGE src/modules/tagesbericht/__tests__/hotfix-profil-1213-transversal-pglite.test.js
+progress : 2026-12-18T18:52:31Z debut UTC 4/4
 ```
 - Tri des rouges, tranche par tranche : docs/plan-1217/C24.md (UTC 2/4 trié : paquet c2787676a4 ; UTC 1/4 trié : 4 paquets de correction cc48dba94b, 1b3b83ca8f, 826b75b967, 5aedae09e2 ; NOUVELLE migration 20261218100000 écrite ; restent 3 bancs de B).
 - Les tranches 2–4 tournent sur l'arbre de travail : elles voient déjà ces corrections.
@@ -93,4 +111,4 @@ progress : 2026-12-18T17:08:51Z debut UTC 3/4
 4. « C LOT 24 PRÊT reprise/c24-garde-f-1217 <sha> » à session_016ocQJatBBaZirdExaWcnyL : UTC, Berlin, build, tableau des rouges restants.
 5. C26 LIVRÉ (b3d060a6f5, message envoyé). Ne pas coder les trous sans accord de la coordination.
 
-_Mis à jour : 2026-12-18T18:48:46Z UTC — 19:48 Berlin_
+_Mis à jour : 2026-12-18T19:21:19Z UTC — 20:21 Berlin_
