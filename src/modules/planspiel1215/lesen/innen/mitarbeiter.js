@@ -34,8 +34,8 @@ import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js
 // BUERO = la même liste que la BUERO_LISTE du lecteur RPC de la Vernetzung (le banc compare les deux) ; leserRpc.js n'est pas
 // importé : il tire Supabase (garde H4 ④).
 import { BUERO } from "../signale.js";
-import { namenRegel, quellenStand } from "./_innen.js";   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
-import { istAbwesenheitsAblauf, ABWESENHEIT_NAME, ABWESENHEIT_SCHRITT } from "./_abwesenheit.js";
+import { namenRegel, quellenStand, istAbwesenheitsAblauf, ABWESENHEIT_TITEL } from "./_innen.js";   // LA règle des noms et la garde d'absence F43 B3 (PLANSPIEL-2)
+const ABWESENHEIT_SCHRITT = "Schritt einer Abwesenheit";   // le pas d'une absence, comme lesen/zentrale.js
 
 export const INNEN_MITARBEITER_SCHALTER = "planspiel:innen_mitarbeiter_1218";
 export const NICHT_GELESEN = "nicht gelesen";
@@ -159,7 +159,7 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
         const mid = txt(folge.modell && folge.modell.id);
         // F43 B3 : un Ablauf d'absence ne dit jamais son motif à côté du nom — « Abwesenheit », « Schritt einer Abwesenheit »
         const abw = istAbwesenheitsAblauf(mid, folge.modell && folge.modell.name, jetzt && jetzt.titel);
-        const name = abw ? ABWESENHEIT_NAME : txt(folge.modell && folge.modell.name) || "Ablauf";
+        const name = abw ? ABWESENHEIT_TITEL : txt(folge.modell && folge.modell.name) || "Ablauf";
         ablaeufe.push({ ketteId: txt(k.id), name, lohn: /lohn/i.test(mid) || undefined,
           schritt: jetzt && !/lohn/i.test(mid) ? (abw ? ABWESENHEIT_SCHRITT : txt(jetzt.titel)) : null, frist,
           fertig: lage.filter((z) => z.stand === "erledigt").length, gesamt: lage.length });
