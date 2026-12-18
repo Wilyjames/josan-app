@@ -70,6 +70,21 @@ const INT = baum(INT_REF);
 const KLASSEN = ["PAIE", "PROJEKTE", "PLANSPIEL", "DANGEREUX", "HOTFIX/FIX", "CONCEPT/V2", "LOCAL"];
 const RE_PAIE = /(^|[:._])(gehalt|stundensatz|stundensaetze|zielstunden|verdienst|abrechnung|zuschlag|zuschlaege|vorschuss)($|[:._])|lohn|loehne|paie|^abschluss[.:]|^netz:geld/;
 const RE_PROJ = /^(projekte|projektierung|rechnung)[:.]|projekt(?!ion)|angebot|_auftraege|auftraege_|:auftrag$|frist_pflicht_auftrag|_lv_|lv_db|lv_summe|lv_alarm|lv_position|lv_zuordnung|marge|ln:freigabe_buero_lnprojekt/;
+// fichiers de paie (règle du plan 1217 : ni lus ni touchés) — une clé qu'ils lisent est PAIE
+const PAIE_DATEI = /^src\/(modules\/lohn\/|lib\/lohn|lib\/woche\.js$|lib\/vertretungQuelle\.js$|lib\/lohnPruefung\.js$|modules\/abwesenheit\/components\/AbwesenheitenView\.jsx$)/;
+// code complet seulement dans une pose plus tardive (dit par la coordination, 18.12 20:40Z) : la clé attend cette pose
+const SPAETER = { "vernetzung:pont_1218": "pose m (lot 57-59 de B, 0a800931b5) : en k et l seul le pont existe, ses émetteurs (planSenden, unterkunft) arrivent avec m" };
+// recherche mécanique (aucun contenu affiché) : un fichier de paie qui cite la clé ou importe un module qui la lit
+const PAIE_TEXTE = (() => { const out = []; const geh = (d) => { for (const x of fs.readdirSync(d, { withFileTypes: true })) { const q = path.join(d, x.name);
+  if (x.isDirectory()) { if (x.name !== "__tests__" && x.name !== "node_modules") geh(q); } else if (/\.(js|jsx|mjs)$/.test(x.name) && !/\.test\./.test(x.name) && PAIE_DATEI.test(path.relative(W, q))) out.push({ f: path.relative(W, q), t: fs.readFileSync(q, "utf8") }); } };
+  geh(path.join(W, "src")); return out; })();
+function paieLeser(e) {
+  for (const p of PAIE_TEXTE) {
+    if (p.t.includes(`"${e.k}"`) || p.t.includes(`'${e.k}'`)) return p.f;
+    for (const c of e.clientAlle || []) { const b = path.basename(c).replace(/\.(js|jsx|mjs)$/, ""); if (new RegExp(`from\\s+["'][^"']*\\/${b}(\\.jsx?|\\.mjs)?["']`).test(p.t)) return `${p.f} (importe ${c})`; }
+  }
+  return null;
+}
 const RE_PLAN = /^planspiel[:.]|^concept:planspiel|innen/;
 // DANGEREUX : l'allumage coupe, purge, bascule un stockage, envoie hors de l'app, ou change le modèle de droits
 function gefahr(e) {
@@ -101,6 +116,8 @@ function lokal(e) {
 function klasse(e) {
   const k = e.k;
   if (lokal(e)) return { klasse: "LOCAL", warum: "bascule du navigateur (localStorage/sessionStorage), pas une clé read_from : rien à régler au serveur ; absente = comportement voulu" }; const titel = (e.ficheTexte.match(/^#\s*(.*)/m) || [, ""])[1];
+  const paieDatei = (e.clientAlle || []).find((f) => PAIE_DATEI.test(f)) || paieLeser(e);
+  if (paieDatei) return { klasse: "PAIE", warum: `lue par ${paieDatei} (chemin de paie de la règle 1217) : effet sur la paie non exclu` };
   if (RE_PAIE.test(k) || /Lohnabrechnung|Lohnrechnung|Lohnkosten|Lohn auf Stufe|Lohn je |chemins de paie|dans la paie|\bpaie\b/.test(titel) && !/hors paie|keine Lohn/i.test(titel)) return { klasse: "PAIE", warum: "touche la paie (nom de clé ou titre de fiche)" };
   if (RE_PROJ.test(k)) return { klasse: "PROJEKTE", warum: "Projekte / Aufträge / Nachträge / Angebote / LV / Rechnungen" };
   if (RE_PLAN.test(k)) return { klasse: "PLANSPIEL", warum: "Planspiel innen : allumer après la pose qui le contient" };
@@ -174,6 +191,7 @@ const schalter = roh.map((e) => {
   const vor = satz(e.ficheTexte || "", /ne pas allumer|NE PAS ALLUMER|nicht einschalten|NICHT EINSCHALTEN|avant que|bevor .* (liegt|gesetzt)|erst (wenn|nach)|seulement (si|quand|après)/);
   if (vor) risiko.push(`PRÉCONDITION (fiche) : ${vor}`);
   if (prod.wert === "aus" || staging.wert === "aus") risiko.push("« aus » POSÉ explicitement (retour voulu ?) : décision avant de rallumer");
+  if (SPAETER[e.k]) risiko.push(`ATTEND : ${SPAETER[e.k]}`);
   if (fa.profil) risiko.push(`visible : ${fa.profil}`);
   else if (!e.client.length) risiko.push("aucun écran : effet au serveur seulement");
   for (const [o, x] of [["prod", prod], ["staging", staging]]) if (typeof x.wert === "string" && x.wert !== "aus" && x.wert !== e.ein && !(e.autresValeurs || []).includes(x.wert)) risiko.push(`${o} porte « ${x.wert} », le code allume avec « ${e.ein} » : à trancher`);
@@ -248,10 +266,10 @@ const parameter = PARAM.map(paramZeile);
 const bekannt = new Set(PARAM.map((p) => p.key).concat(["read_from"]));
 const andereZeilen = [...new Set(["prod", "staging"].flatMap((o) => (IST[o] && IST[o].app_config ? IST[o].app_config.map((x) => x.key) : [])))].filter((k) => !bekannt.has(k)).sort();
 const mindest = { prod: IST.prod && IST.prod.mindest || "non lu", staging: IST.staging && IST.staging.mindest || "non lu",
-  was: "Mindestbestand je Artikel (PSA in state:verwaltung.psaArtikel[].mindest ; Material in state:material.artikel[].mindest) : un Artikel ohne Mindestbestand löst nie « Bestand niedrig » aus.",
+  was: "Mindestbestand je Artikel (PSA in state:verwaltung.psaArtikel[].mindest ; Material in state:material.inventar[].mindest (src/modules/material/repository.js:8)) : un Artikel ohne Mindestbestand löst nie « Bestand niedrig » aus.",
   vorschlag: "pas de valeur inventée : la Material-/PSA-Verantwortung saisit le Mindestbestand des articles comptés « ohne_mindest » (écran Material / PSA) ; source = consommation réelle (Ausgaben der letzten 90 Tage), pas le code",
   sql_ein: null,
-  hinweis: "la sonde lit psaArtikel dans state:verwaltung et artikel dans state:material ; 0 article des deux côtés en prod = rien d'enregistré à ces chemins (ou les articles Material vivent ailleurs) : à confirmer avant de conclure « rien à régler »" };
+  hinweis: "la 1re sonde (20:30Z) lisait state:material.artikel, chemin FAUX : les articles Material vivent dans state:material.inventar[] (repository.js:8) ; sonde corrigée, à relancer pour la partie ⑥" };
 
 // ---- partie 3 : les signaux V2 ----------------------------------------------------------------------------------------------
 const schalterVon = new Map(schalter.map((s) => [s.cle, s]));
@@ -383,13 +401,14 @@ function lot(titel, zeilen, ort) {
   return `${L.join("\n")}\n`;
 }
 const sicher = (z) => !z.valeur_ein_quelle.startsWith("présumé");
-const allumable = (z) => z.toucher && z.a_allumer && !z.aus_explicite && sicher(z);
+const allumable = (z) => z.toucher && z.a_allumer && !z.aus_explicite && sicher(z) && !SPAETER[z.cle];
 const INCERTAIN = schalter.filter((z) => z.toucher && z.a_allumer && !z.aus_explicite && !sicher(z) && z.klasse !== "DANGEREUX");
 const LOTE = {
   "1-hotfix-fix.sql": ["HOTFIX/FIX, code en prod, sans précondition", schalter.filter((z) => allumable(z) && z.klasse === "HOTFIX/FIX" && z.code_en_prod !== false && !z.precondition)],
   "2-concept-v2.sql": ["CONCEPT/V2, code en prod, sans précondition", schalter.filter((z) => allumable(z) && z.klasse === "CONCEPT/V2" && z.code_en_prod !== false && !z.precondition)],
   "3-precondition.sql": ["HOTFIX/FIX et CONCEPT/V2 avec PRÉCONDITION de fiche (à vérifier une à une ; fichier en rollback)", schalter.filter((z) => allumable(z) && ["HOTFIX/FIX", "CONCEPT/V2"].includes(z.klasse) && z.code_en_prod !== false && z.precondition), "kommentiert"],
   "4-apres-pose-l.sql": ["HOTFIX/FIX et CONCEPT/V2 dont le code n'est pas encore en prod : après la pose l", schalter.filter((z) => allumable(z) && ["HOTFIX/FIX", "CONCEPT/V2"].includes(z.klasse) && z.code_en_prod === false)],
+  "6-apres-pose-m.sql": ["clés dont le code complet n'arrive qu'avec la pose m", schalter.filter((z) => z.toucher && z.a_allumer && !z.aus_explicite && SPAETER[z.cle])],
   "5-planspiel.sql": ["PLANSPIEL innen : après la pose qui le contient", schalter.filter((z) => allumable(z) && z.klasse === "PLANSPIEL")],
 };
 const LOT_DIR = path.join(AUS, "einstellung-1218");

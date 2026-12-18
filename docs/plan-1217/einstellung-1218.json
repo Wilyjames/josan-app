@@ -13,18 +13,18 @@
  "regle_application": "Rien n'est appliqué ici. Ordre : staging, smoke, prod, PAR CLASSE ; jamais PAIE ni PROJEKTE ; PLANSPIEL après la pose qui le contient ; DANGEREUX seulement sur décision.",
  "compte": {
   "schalter": {
-   "PAIE": 121,
-   "CONCEPT/V2": 814,
-   "DANGEREUX": 52,
-   "HOTFIX/FIX": 74,
-   "PROJEKTE": 59,
+   "PAIE": 225,
+   "CONCEPT/V2": 724,
+   "DANGEREUX": 47,
+   "HOTFIX/FIX": 69,
+   "PROJEKTE": 55,
    "PLANSPIEL": 8,
    "LOCAL": 6
   },
   "schalter_a_allumer": {
-   "CONCEPT/V2": 16,
+   "CONCEPT/V2": 13,
+   "PAIE": 7,
    "HOTFIX/FIX": 5,
-   "PAIE": 4,
    "LOCAL": 6,
    "DANGEREUX": 5,
    "PLANSPIEL": 5
@@ -50,7 +50,7 @@
    "cle": "abschluss.durchfuehrung_pflicht",
    "domaine": "abschluss",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/abschluss/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/abschluss-durchfuehrung-pflicht.md",
    "titel": "Interrupteur `read_from[\"abschluss.durchfuehrung_pflicht\"]` — FAUTE-A2-partiels-21 (M2.a2-durch, 13.11.2026, OUI M1 …anq7)",
    "empfehlung": null,
@@ -77,7 +77,7 @@
    "cle": "abschluss.erzwungen_mit_notiz",
    "domaine": "abschluss",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/abschluss/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/abschluss-erzwungen-mit-notiz.md",
    "titel": "Interrupteur `read_from[\"abschluss.erzwungen_mit_notiz\"]` — FAUTE-A2-partiels-25 (M2.a2-durch, 13.11.2026)",
    "empfehlung": null,
@@ -104,7 +104,7 @@
    "cle": "abschluss.laufender_monat_zu",
    "domaine": "abschluss",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/abschluss/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/abschluss-laufender-monat-zu.md",
    "titel": "Interrupteur `read_from[\"abschluss.laufender_monat_zu\"]` — FAUTE-A2-partiels-20 (M2.a2-durch, 13.11.2026, OUI M1 …4q8n)",
    "empfehlung": "Mois courant (jour de Berlin) : refus « Monat schließen — erst nach dem Monatsende möglich » (le texte de l'écran). Rien n'est fermé.",
@@ -131,7 +131,7 @@
    "cle": "abschluss:lohnkosten_beim_abschluss",
    "domaine": "abschluss",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/components/LohnBereich.jsx (importe src/modules/statistik/lohnkosten.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/abschluss-lohnkosten-beim-abschluss.md",
    "titel": "Schalter `read_from[\"abschluss:lohnkosten_beim_abschluss\"]` — Lohnkosten je Baustelle beim Lohn-Monatsabschluss (P33 = ST-03, QCM A4)",
    "empfehlung": "fehlt / alles ausser `\"an\"` (**Standard: AUS**) | Der Monatsabschluss ist wie heute. Die Lohnkosten je Baustelle werden nur abgelegt, wenn jemand mit Sätzen die Rentabilität öffnet. |",
@@ -294,8 +294,8 @@
   {
    "cle": "abwesenheit:selbstrueckzug",
    "domaine": "abwesenheit",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/abwesenheit/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/abwesenheit-rueckzug-glocke-1130.md",
    "titel": "Runbook · Schalter `abwesenheit:rueckzug_glocke_1130` — der zurückgezogene Abwesenheitsantrag läutet bei den Entscheidern",
    "empfehlung": "30.11.2026, M9 (Los L5, Kreise C20 Urlaub / C21 Krank, Schritt 4). Nur Client, keine Migration. Neuer Schlüssel, Standard AUS.",
@@ -316,7 +316,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('abwesenheit:selbstrueckzug', to_jsonb('an'::text)) where key = 'read_from' and value -> 'abwesenheit:selbstrueckzug' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'abwesenheit:selbstrueckzug' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "abwesenheit:waechter_nicht_beim_lesen_1121",
@@ -514,8 +514,8 @@
   {
    "cle": "anschlaege:erstellt_spur_1123",
    "domaine": "anschlaege",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/anschlaege/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/anschlaege-erstellt-spur-1123.md",
    "titel": "Interrupteur `anschlaege:erstellt_spur_1123` — la publication d'un Aushang dit ce qu'elle publie (n°606, d3-09)",
    "empfehlung": null,
@@ -536,13 +536,13 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('anschlaege:erstellt_spur_1123', to_jsonb('an'::text)) where key = 'read_from' and value -> 'anschlaege:erstellt_spur_1123' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'anschlaege:erstellt_spur_1123' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "anschlaege:nur_besetzte_rollen",
    "domaine": "anschlaege",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/anschlaege/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/anschlaege-nur-besetzte-rollen.md",
    "titel": "Interrupteur `read_from[\"anschlaege:nur_besetzte_rollen\"] = \"an\"` (M1.a2-gestes, AUDIT2-1113 A2-gestes-10)",
    "empfehlung": null,
@@ -563,7 +563,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('anschlaege:nur_besetzte_rollen', to_jsonb('an'::text)) where key = 'read_from' and value -> 'anschlaege:nur_besetzte_rollen' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'anschlaege:nur_besetzte_rollen' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "antraege.form_check",
@@ -676,8 +676,8 @@
   {
    "cle": "antraege:gespraech_teamleiter",
    "domaine": "antraege",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/antraege/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/antraege-gespraech-teamleiter.md",
    "titel": "Interrupteur `read_from[\"antraege:gespraech_teamleiter\"] = \"an\"` (GF-25, train 42)",
    "empfehlung": null,
@@ -701,7 +701,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('antraege:gespraech_teamleiter', to_jsonb('an'::text)) where key = 'read_from' and value -> 'antraege:gespraech_teamleiter' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'antraege:gespraech_teamleiter' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "antraege:gespraech_termin_2_1201",
@@ -1097,8 +1097,8 @@
   {
    "cle": "arbeitsunfall:bearbeitung_1130",
    "domaine": "arbeitsunfall",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/arbeitsunfall/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/arbeitsunfall-bearbeitung-1130.md",
    "titel": "`arbeitsunfall:bearbeitung_1130` — la suite du Verbandbuch (bearbeitet, BG-Unfallanzeige)",
    "empfehlung": null,
@@ -1121,7 +1121,7 @@
    "risque": "garde serveur (1 migration(s), 1re 20261130160200_arbeitsunfall_bearbeitung.sql) : la migration doit être posée",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('arbeitsunfall:bearbeitung_1130', to_jsonb('an'::text)) where key = 'read_from' and value -> 'arbeitsunfall:bearbeitung_1130' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'arbeitsunfall:bearbeitung_1130' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "arbeitsunfall:foto_nur_verbandbuch",
@@ -1182,8 +1182,8 @@
   {
    "cle": "arbeitsunfall:unfall_ohne_fileindex",
    "domaine": "arbeitsunfall",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/lib/files.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/arbeitsunfall-unfall-ohne-fileindex.md",
    "titel": "Interrupteur `arbeitsunfall:unfall_ohne_fileindex` — une photo d'accident n'entre pas dans l'index commun des fichiers (FAUTE-ARBEITSUNFALL-01c)",
    "empfehlung": "Ordre : code en prod → staging → preuve → prod.",
@@ -1206,7 +1206,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('arbeitsunfall:unfall_ohne_fileindex', to_jsonb('an'::text)) where key = 'read_from' and value -> 'arbeitsunfall:unfall_ohne_fileindex' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'arbeitsunfall:unfall_ohne_fileindex' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "assistent:handbuch_deutsch_titel_1121",
@@ -1774,8 +1774,8 @@
   {
    "cle": "bestaetigung:gehalten_glocke_erledigt_1121",
    "domaine": "bestaetigung",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/notifications/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/bestaetigung-gehalten-glocke-erledigt-1121.md",
    "titel": "Interrupteur `bestaetigung:gehalten_glocke_erledigt_1121` — la cloche « bitte bestätigen » se solde aussi pour une réponse donnée hors ligne (21.11.2026, lot n…",
    "empfehlung": null,
@@ -1796,7 +1796,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('bestaetigung:gehalten_glocke_erledigt_1121', to_jsonb('an'::text)) where key = 'read_from' and value -> 'bestaetigung:gehalten_glocke_erledigt_1121' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'bestaetigung:gehalten_glocke_erledigt_1121' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "bestaetigung:gehalten_verlauf_1121",
@@ -1966,8 +1966,8 @@
   {
    "cle": "bestaetigung:schicht_ohne_ende_1201",
    "domaine": "bestaetigung",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/bestaetigung/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/bestaetigung-schicht-ohne-ende-1201.md",
    "titel": "bestaetigung:schicht_ohne_ende_1201 — F4 : une Schicht sans heure de fin n'est pas « jamais finie »",
    "empfehlung": null,
@@ -1988,13 +1988,13 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('bestaetigung:schicht_ohne_ende_1201', to_jsonb('an'::text)) where key = 'read_from' and value -> 'bestaetigung:schicht_ohne_ende_1201' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'bestaetigung:schicht_ohne_ende_1201' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "bestaetigung:zellname_fiche_1121",
    "domaine": "bestaetigung",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/lib/woche.js (importe src/modules/bestaetigung/zellnameFiche.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/bestaetigung-zellname-fiche-1121.md",
    "titel": "Interrupteur `bestaetigung:zellname_fiche_1121` — la cellule au maId dont le nom n'est pas celui de la fiche (21.11.2026)",
    "empfehlung": null,
@@ -2015,7 +2015,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('bestaetigung:zellname_fiche_1121', to_jsonb('an'::text)) where key = 'read_from' and value -> 'bestaetigung:zellname_fiche_1121' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'bestaetigung:zellname_fiche_1121' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "bestaetigung:zuruecknehmen_refus_bleibt_1121",
@@ -2074,8 +2074,8 @@
   {
    "cle": "buero:datev_vermerk_monat",
    "domaine": "buero",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/bueroExportVermerk.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/buero-datev-vermerk-monat.md",
    "titel": "Interrupteur `read_from[\"buero:datev_vermerk_monat\"]` — P1 P29 (train 41, couloir LE-a, 14.11.2026)",
    "empfehlung": null,
@@ -2096,13 +2096,13 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('buero:datev_vermerk_monat', to_jsonb('an'::text)) where key = 'read_from' and value -> 'buero:datev_vermerk_monat' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'buero:datev_vermerk_monat' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "buero:monat_uebernehmen_sammel",
    "domaine": "buero",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/buero.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/buero-monat-uebernehmen-sammel.md",
    "titel": "Interrupteur `read_from[\"buero:monat_uebernehmen_sammel\"]` — P1 P30 (train 41, couloir LE-a avec LM, 14.11.2026)",
    "empfehlung": null,
@@ -2125,7 +2125,7 @@
    "risque": "clé client seule : aucune migration · valeur d'allumage présumée « an » (aucune comparaison lue) : vérifier dans la fiche",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('buero:monat_uebernehmen_sammel', to_jsonb('an'::text)) where key = 'read_from' and value -> 'buero:monat_uebernehmen_sammel' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'buero:monat_uebernehmen_sammel' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "business:bg_unfallanzeige_frist_1213",
@@ -3509,8 +3509,8 @@
   {
    "cle": "datei:groesse_4mb",
    "domaine": "datei",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/lib/files.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/datei-groesse-4mb.md",
    "titel": "datei:groesse_4mb",
    "empfehlung": null,
@@ -3531,7 +3531,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('datei:groesse_4mb', to_jsonb('an'::text)) where key = 'read_from' and value -> 'datei:groesse_4mb' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'datei:groesse_4mb' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "datencenter:fakt_ohne_ids",
@@ -3617,8 +3617,8 @@
   {
    "cle": "datum:klartext_gespeicherte_texte_1121",
    "domaine": "datum",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/buero.js (importe src/lib/datumKlartext1121.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/datum-klartext-gespeicherte-texte-1121.md",
    "titel": "Interrupteur `read_from[\"datum:klartext_gespeicherte_texte_1121\"]` — n°211 (nuit 21.11.2026, M8.projektierung)",
    "empfehlung": null,
@@ -3639,7 +3639,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('datum:klartext_gespeicherte_texte_1121', to_jsonb('an'::text)) where key = 'read_from' and value -> 'datum:klartext_gespeicherte_texte_1121' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'datum:klartext_gespeicherte_texte_1121' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "db:pflichten",
@@ -3779,8 +3779,8 @@
   {
    "cle": "doku:bautagebuch",
    "domaine": "doku",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/bautagebuch/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/doku-bautagebuch.md",
    "titel": "Runbook · Schalter `doku:bautagebuch` — Bautagebuch der Baustelle (T48)",
    "empfehlung": "Reihenfolge: Code in Produktion → Migration `20261113432760` Staging → Produktion → Schalter EIN → Beobachtung.",
@@ -3801,7 +3801,7 @@
    "risque": "garde serveur (1 migration(s), 1re 20261113432760_t48_bautagebuch_eintrag.sql) : la migration doit être posée",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('doku:bautagebuch', to_jsonb('an'::text)) where key = 'read_from' and value -> 'doku:bautagebuch' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'doku:bautagebuch' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "doku:fix_gros2_1208",
@@ -4250,8 +4250,8 @@
   {
    "cle": "durchfuehrung.kontrolle_cadenas",
    "domaine": "durchfuehrung",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/durchfuehrung/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/durchfuehrung-kontrolle-cadenas.md",
    "titel": "Interrupteur `read_from[\"durchfuehrung.kontrolle_cadenas\"]` — FAUTE-A2-partiels-08 (M2.a2-durch, 13.11.2026)",
    "empfehlung": null,
@@ -4272,13 +4272,13 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('durchfuehrung.kontrolle_cadenas', to_jsonb('an'::text)) where key = 'read_from' and value -> 'durchfuehrung.kontrolle_cadenas' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'durchfuehrung.kontrolle_cadenas' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "durchfuehrung.masse_gesehen",
    "domaine": "durchfuehrung",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/durchfuehrung/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/durchfuehrung-masse-gesehen.md",
    "titel": "Interrupteur `read_from[\"durchfuehrung.masse_gesehen\"]` — FAUTE-A2-partiels-22 (M2.a2-durch, 13.11.2026, OUI M1 …anq7)",
    "empfehlung": null,
@@ -4299,7 +4299,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('durchfuehrung.masse_gesehen', to_jsonb('an'::text)) where key = 'read_from' and value -> 'durchfuehrung.masse_gesehen' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'durchfuehrung.masse_gesehen' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "durchfuehrung.wiederoeffnen_mit_grund",
@@ -4659,8 +4659,8 @@
   {
    "cle": "fahrgemeinschaft:handfahrten_ma",
    "domaine": "fahrgemeinschaft",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/fahrgemeinschaft/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/fahrgemeinschaft-handfahrten-ma.md",
    "titel": "Runbook · Schalter `fahrgemeinschaft:handfahrten_ma` — der MA sieht seine Hand-Fahrten und wird benachrichtigt",
    "empfehlung": null,
@@ -4684,7 +4684,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('fahrgemeinschaft:handfahrten_ma', to_jsonb('an'::text)) where key = 'read_from' and value -> 'fahrgemeinschaft:handfahrten_ma' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'fahrgemeinschaft:handfahrten_ma' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "fahrgemeinschaft:handfahrten_ma_profil",
@@ -4746,8 +4746,8 @@
   {
    "cle": "fahrgemeinschaft:plaetze_deckel",
    "domaine": "fahrgemeinschaft",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/fahrgemeinschaft/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/fahrgemeinschaft-plaetze-deckel.md",
    "titel": "Runbook · Schalter `fahrgemeinschaft:plaetze_deckel` — nicht mehr Plätze als Sitze",
    "empfehlung": null,
@@ -4768,7 +4768,7 @@
    "risque": "clé client seule : aucune migration · valeur d'allumage présumée « an » (aucune comparaison lue) : vérifier dans la fiche",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('fahrgemeinschaft:plaetze_deckel', to_jsonb('an'::text)) where key = 'read_from' and value -> 'fahrgemeinschaft:plaetze_deckel' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'fahrgemeinschaft:plaetze_deckel' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "fahrgemeinschaft:retraits_1121",
@@ -4800,8 +4800,8 @@
   {
    "cle": "fahrgemeinschaft:vorschlag_glocke_weg_1121",
    "domaine": "fahrgemeinschaft",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/fahrgemeinschaft/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/fahrgemeinschaft-vorschlag-glocke-weg-1121.md",
    "titel": "Runbook · Schalter `fahrgemeinschaft:vorschlag_glocke_weg_1121` — „Fahrgemeinschaft möglich“ geht mit dem letzten Vorschlag",
    "empfehlung": null,
@@ -4822,13 +4822,13 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('fahrgemeinschaft:vorschlag_glocke_weg_1121', to_jsonb('an'::text)) where key = 'read_from' and value -> 'fahrgemeinschaft:vorschlag_glocke_weg_1121' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'fahrgemeinschaft:vorschlag_glocke_weg_1121' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "fehler:klartext_breit",
    "domaine": "fehler",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/components/BueroPersonal.jsx (importe src/lib/klartextBreit.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": null,
    "titel": null,
    "empfehlung": null,
@@ -4849,7 +4849,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('fehler:klartext_breit', to_jsonb('an'::text)) where key = 'read_from' and value -> 'fehler:klartext_breit' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'fehler:klartext_breit' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "fehler:leere_liste_erneut_laden",
@@ -4962,8 +4962,8 @@
   {
    "cle": "fix:ks_glocken_badge_1213",
    "domaine": "fix",
-   "klasse": "HOTFIX/FIX",
-   "klasse_warum": "correctif",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/kraftstoff/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/fix-ks-glocken-badge-1213.md",
    "titel": "fix:ks_glocken_badge_1213 — les deux cloches d'action Kraftstoff comptent au badge (Z1, lot N3, 13.12.2026)",
    "empfehlung": null,
@@ -4984,7 +4984,7 @@
    "risque": "garde serveur (1 migration(s), 1re 20261213200500_n3_ks_badge.sql) : la migration doit être posée",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('fix:ks_glocken_badge_1213', to_jsonb('an'::text)) where key = 'read_from' and value -> 'fix:ks_glocken_badge_1213' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'fix:ks_glocken_badge_1213' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "fix:leser_akteur_1218",
@@ -5157,8 +5157,8 @@
   {
    "cle": "fix:stundenkette_wahrheit_1213",
    "domaine": "fix",
-   "klasse": "HOTFIX/FIX",
-   "klasse_warum": "correctif",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/components/LohnBereich.jsx (importe src/modules/fuhrpark/hooks.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/fix-stundenkette-wahrheit-1213.md",
    "titel": "fix:stundenkette_wahrheit_1213",
    "empfehlung": null,
@@ -5181,7 +5181,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('fix:stundenkette_wahrheit_1213', to_jsonb('an'::text)) where key = 'read_from' and value -> 'fix:stundenkette_wahrheit_1213' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'fix:stundenkette_wahrheit_1213' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "fix:traeger_profil_1217",
@@ -5546,8 +5546,8 @@
   {
    "cle": "fuhrpark:anfrage_glocke_weg_1121",
    "domaine": "fuhrpark",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/fuhrpark/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/fuhrpark-anfrage-glocke-weg-1121.md",
    "titel": "fuhrpark:anfrage_glocke_weg_1121",
    "empfehlung": null,
@@ -5568,13 +5568,13 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('fuhrpark:anfrage_glocke_weg_1121', to_jsonb('an'::text)) where key = 'read_from' and value -> 'fuhrpark:anfrage_glocke_weg_1121' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'fuhrpark:anfrage_glocke_weg_1121' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "fuhrpark:audit_fix_1208",
    "domaine": "fuhrpark",
-   "klasse": "HOTFIX/FIX",
-   "klasse_warum": "correctif",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/abzugVerfuegbar.js (importe src/modules/fuhrpark/auditFix1208.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/fuhrpark-audit-fix-1208.md",
    "titel": "`fuhrpark:audit_fix_1208`: le visible de l'audit Fuhrpark / Material / Kraftstoff du 08.12",
    "empfehlung": null,
@@ -5595,7 +5595,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('fuhrpark:audit_fix_1208', to_jsonb('an'::text)) where key = 'read_from' and value -> 'fuhrpark:audit_fix_1208' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'fuhrpark:audit_fix_1208' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "fuhrpark:bedarf_glocke",
@@ -5658,8 +5658,8 @@
   {
    "cle": "fuhrpark:bussgeld_abzug",
    "domaine": "fuhrpark",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/fuhrpark-bussgeld-abzug.md",
    "titel": "Schalter `fuhrpark:bussgeld_abzug` — Bußgeld, Fahrer zur Tatzeit, Lohnabzug vorschlagen",
    "empfehlung": null,
@@ -5680,7 +5680,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('fuhrpark:bussgeld_abzug', to_jsonb('an'::text)) where key = 'read_from' and value -> 'fuhrpark:bussgeld_abzug' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'fuhrpark:bussgeld_abzug' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "fuhrpark:emoji_lot4_1205",
@@ -6015,8 +6015,8 @@
   {
    "cle": "fuhrpark:glocke_gegenteil_zurueck_1121",
    "domaine": "fuhrpark",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/fuhrpark/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/fuhrpark-glocke-gegenteil-zurueck-1121.md",
    "titel": "fuhrpark:glocke_gegenteil_zurueck_1121",
    "empfehlung": null,
@@ -6037,7 +6037,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('fuhrpark:glocke_gegenteil_zurueck_1121', to_jsonb('an'::text)) where key = 'read_from' and value -> 'fuhrpark:glocke_gegenteil_zurueck_1121' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'fuhrpark:glocke_gegenteil_zurueck_1121' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "fuhrpark:glocke_lot2_1205",
@@ -6654,8 +6654,8 @@
   {
    "cle": "gf:kachel_nicht_gemessen",
    "domaine": "gf",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/koordination/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/gf-kachel-nicht-gemessen.md",
    "titel": "Interrupteur `read_from[\"gf:kachel_nicht_gemessen\"] = \"an\"` (GF-07 K23.16, GF-08 K23.17 · train 41, C1a)",
    "empfehlung": null,
@@ -6676,13 +6676,13 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('gf:kachel_nicht_gemessen', to_jsonb('an'::text)) where key = 'read_from' and value -> 'gf:kachel_nicht_gemessen' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'gf:kachel_nicht_gemessen' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "gf:profil_v2",
    "domaine": "gf",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/lib/lohn.js (importe src/lib/roles.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/gf-profil-v2.md",
    "titel": "Interrupteur `read_from[\"gf:profil_v2\"] = \"an\"` (M3.gf38, L1-L4)",
    "empfehlung": null,
@@ -6703,7 +6703,7 @@
    "risque": "clé client seule : aucune migration · PRÉCONDITION (fiche) : vue `gfkontrolle` → **Lagebild** (Ampel globale, Gewinn, Abteilungen « handeln », décisions ouvertes) + **Abteilungen im Blick** : une Kachel par Abteilung (les 8 tuiles existantes + Projektmanagement si lu, Qualitätsma… · « aus » POSÉ explicitement (retour voulu ?) : décision avant de rallumer",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('gf:profil_v2', to_jsonb('an'::text)) where key = 'read_from' and value -> 'gf:profil_v2' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'gf:profil_v2' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "glocke:absage_zurueckziehen_1124",
@@ -6764,8 +6764,8 @@
   {
    "cle": "glocke:erinnerung_homonym_refus",
    "domaine": "glocke",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/notifications/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/glocke-erinnerung-homonym-refus.md",
    "titel": "Runbook · Schalter `glocke:erinnerung_homonym_refus` — eine Erinnerung an einen DOPPELTEN Namen wird verweigert, nicht geraten (P100 m-S3b)",
    "empfehlung": null,
@@ -6786,13 +6786,13 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('glocke:erinnerung_homonym_refus', to_jsonb('an'::text)) where key = 'read_from' and value -> 'glocke:erinnerung_homonym_refus' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'glocke:erinnerung_homonym_refus' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "glocke:erledigt_raeumt_1123",
    "domaine": "glocke",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/klaerung.js (importe src/modules/notifications/erledigtRaeumt.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/glocke-erledigt-raeumt-1123.md",
    "titel": "Switch `glocke:erledigt_raeumt_1123`: the cloche goes out when the element is erledigt (n°1061-a, 23.11.2026)",
    "empfehlung": null,
@@ -6813,7 +6813,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('glocke:erledigt_raeumt_1123', to_jsonb('an'::text)) where key = 'read_from' and value -> 'glocke:erledigt_raeumt_1123' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'glocke:erledigt_raeumt_1123' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "glocke:keine_auferstehung_1064",
@@ -8696,8 +8696,8 @@
   {
    "cle": "ics:alt_uid_bereinigung_1122",
    "domaine": "ics",
-   "klasse": "DANGEREUX",
-   "klasse_warum": "envoie hors de l'app (service externe, Push ou courriel réel)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/lib/woche.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/ics-alt-uid-bereinigung-1122.md",
    "titel": "ics:alt_uid_bereinigung_1122",
    "empfehlung": null,
@@ -8718,7 +8718,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('ics:alt_uid_bereinigung_1122', to_jsonb('an'::text)) where key = 'read_from' and value -> 'ics:alt_uid_bereinigung_1122' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'ics:alt_uid_bereinigung_1122' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "josan.antrag_arten",
@@ -9292,8 +9292,8 @@
   {
    "cle": "josan:wissen_voll_1213",
    "domaine": "josan",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/lib/lohn.js (importe src/lib/assistent/wissen/vertrag.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/josan-wissen-voll-1213.md",
    "titel": "josan:wissen_voll_1213 — Josan voll (Z1, 13.12.2026)",
    "empfehlung": null,
@@ -9319,7 +9319,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('josan:wissen_voll_1213', to_jsonb('an'::text)) where key = 'read_from' and value -> 'josan:wissen_voll_1213' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'josan:wissen_voll_1213' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "josan:wochentag_frage_1121",
@@ -9432,8 +9432,8 @@
   {
    "cle": "ketten.ja_an_ersatz",
    "domaine": "ketten",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/lib/ketten/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/ketten-ja-an-ersatz.md",
    "titel": "Interrupteur `read_from[\"ketten.ja_an_ersatz\"]` — FAUTE-A2-partiels-13 (M2.a2-durch, 13.11.2026, OUI M1 …zgkh)",
    "empfehlung": null,
@@ -9454,7 +9454,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('ketten.ja_an_ersatz', to_jsonb('an'::text)) where key = 'read_from' and value -> 'ketten.ja_an_ersatz' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'ketten.ja_an_ersatz' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "ketten.vorbereitet_nicht_laeuft",
@@ -9486,8 +9486,8 @@
   {
    "cle": "ketten:bestaetigung_nach_senden_1130",
    "domaine": "ketten",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/lib/ketten/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/ketten-bestaetigung-nach-senden-1130.md",
    "titel": "Interrupteur `read_from[\"ketten:bestaetigung_nach_senden_1130\"]` — L1 (nuit du 30.11.2026, C03-ERSATZ)",
    "empfehlung": null,
@@ -9510,7 +9510,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('ketten:bestaetigung_nach_senden_1130', to_jsonb('an'::text)) where key = 'read_from' and value -> 'ketten:bestaetigung_nach_senden_1130' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'ketten:bestaetigung_nach_senden_1130' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "ketten:ersatz_abgelehnt_1130",
@@ -9733,8 +9733,8 @@
   {
    "cle": "koordination:befund_wiederkehr",
    "domaine": "koordination",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/koordination/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/koordination-befund-wiederkehr.md",
    "titel": "Interrupteur `read_from[\"koordination:befund_wiederkehr\"] = \"an\"` (GF-21, K23.7, train 41)",
    "empfehlung": null,
@@ -9755,7 +9755,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('koordination:befund_wiederkehr', to_jsonb('an'::text)) where key = 'read_from' and value -> 'koordination:befund_wiederkehr' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'koordination:befund_wiederkehr' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "koordination:bericht_kennzahlen",
@@ -9789,8 +9789,8 @@
   {
    "cle": "koordination:eskalation_ab_uebergabe_1130",
    "domaine": "koordination",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/koordination/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/koordination-eskalation-ab-uebergabe-1130.md",
    "titel": "Schalter `koordination:eskalation_ab_uebergabe_1130` — die 24 Stunden einer Eskalation zählen ab der Neuvergabe",
    "empfehlung": "(`aufgabeEskalationAb`). Standard AUS.",
@@ -9811,7 +9811,7 @@
    "risque": "garde serveur (3 migration(s), 1re 20261130196100_eskalation_ab_uebergabe.sql) : la migration doit être posée",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('koordination:eskalation_ab_uebergabe_1130', to_jsonb('an'::text)) where key = 'read_from' and value -> 'koordination:eskalation_ab_uebergabe_1130' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'koordination:eskalation_ab_uebergabe_1130' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "koordination:eskalation_episode_1130",
@@ -9872,8 +9872,8 @@
   {
    "cle": "koordination:frist_pflicht_auftrag",
    "domaine": "koordination",
-   "klasse": "PROJEKTE",
-   "klasse_warum": "Projekte / Aufträge / Nachträge / Angebote / LV / Rechnungen",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/koordination/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/koordination-frist-pflicht-auftrag.md",
    "titel": "Interrupteur `read_from[\"koordination:frist_pflicht_auftrag\"] = \"an\"` (GF-19, K23.9, train 41)",
    "empfehlung": null,
@@ -10041,8 +10041,8 @@
   {
    "cle": "kraftstoff:anfrage_glocke_weg_1121",
    "domaine": "kraftstoff",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/kraftstoff/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/kraftstoff-anfrage-glocke-weg-1121.md",
    "titel": "Runbook · Schalter `kraftstoff:anfrage_glocke_weg_1121` — die entschiedene Anfrage verlässt die Glocke des Kraftstoff-Managers",
    "empfehlung": null,
@@ -10063,7 +10063,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('kraftstoff:anfrage_glocke_weg_1121', to_jsonb('an'::text)) where key = 'read_from' and value -> 'kraftstoff:anfrage_glocke_weg_1121' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'kraftstoff:anfrage_glocke_weg_1121' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "kraftstoff:anfrage_korrektur",
@@ -10122,8 +10122,8 @@
   {
    "cle": "kraftstoff:beleg_nur_eigene",
    "domaine": "kraftstoff",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/kraftstoff/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": null,
    "titel": null,
    "empfehlung": null,
@@ -10144,7 +10144,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('kraftstoff:beleg_nur_eigene', to_jsonb('an'::text)) where key = 'read_from' and value -> 'kraftstoff:beleg_nur_eigene' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'kraftstoff:beleg_nur_eigene' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "kraftstoff:beleg_stellvertretend",
@@ -10726,7 +10726,7 @@
    "cle": "kraftstoff:lohnabzug_recht_streng",
    "domaine": "kraftstoff",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/kraftstoff/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/kraftstoff-lohnabzug-recht-streng.md",
    "titel": "Interrupteur · `read_from[\"kraftstoff:lohnabzug_recht_streng\"]` — la proposition de retenue sur salaire demande le droit Kraftstoff (KS-10, AB-60)",
    "empfehlung": "Standard AUS. Ce document ne bascule rien.** Seul le propriétaire bascule, staging d'abord. Pas de migration.",
@@ -10833,8 +10833,8 @@
   {
    "cle": "kraftstoff:notfall_beleg_uebernehmen",
    "domaine": "kraftstoff",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/kraftstoff/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/kraftstoff-notfall-beleg-uebernehmen.md",
    "titel": "Interrupteur · Le ticket d'une Notfall-Tankung acceptée est son Tankbeleg · `read_from[\"kraftstoff:notfall_beleg_uebernehmen\"]`",
    "empfehlung": "HF9, 17.11.2026, ordre du propriétaire (« corriger en profondeur le circuit Tank »). **Standard AUS. Ce document ne bascule rien.**",
@@ -10855,7 +10855,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('kraftstoff:notfall_beleg_uebernehmen', to_jsonb('ein'::text)) where key = 'read_from' and value -> 'kraftstoff:notfall_beleg_uebernehmen' is distinct from to_jsonb('ein'::text);",
    "sql_retour": "update public.app_config set value = value - 'kraftstoff:notfall_beleg_uebernehmen' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "kraftstoff:offline_vorbehalt_1121",
@@ -10914,8 +10914,8 @@
   {
    "cle": "kraftstoff:pruefung_glocke_immer",
    "domaine": "kraftstoff",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/kraftstoff/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/kraftstoff-pruefung-glocke-immer.md",
    "titel": "Interrupteur · `read_from[\"kraftstoff:pruefung_glocke_immer\"]` — la Prüfung du Tankbeleg sonne aussi sans correction (KS-11)",
    "empfehlung": "Standard AUS. Ce document ne bascule rien.** Seul le propriétaire bascule, staging d'abord. Pas de migration.",
@@ -10936,7 +10936,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('kraftstoff:pruefung_glocke_immer', to_jsonb('ein'::text)) where key = 'read_from' and value -> 'kraftstoff:pruefung_glocke_immer' is distinct from to_jsonb('ein'::text);",
    "sql_retour": "update public.app_config set value = value - 'kraftstoff:pruefung_glocke_immer' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "kraftstoff:rueckzahlung_ausnahme",
@@ -10968,8 +10968,8 @@
   {
    "cle": "kraftstoff:rueckzahlung_nur_genehmigt",
    "domaine": "kraftstoff",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/kraftstoff/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/kraftstoff-rueckzahlung-nur-genehmigt.md",
    "titel": "Schalter `kraftstoff:rueckzahlung_nur_genehmigt` (M2.a2-droits, 13.11.2026 — Zug 39, D4 rueckzahlung-garde)",
    "empfehlung": null,
@@ -10990,7 +10990,7 @@
    "risque": "clé client seule : aucune migration · PRÉCONDITION (fiche) : Nicht einschalten, bevor 20261113432930 liegt (Staging, dann Prod), Sonde A.mig vorher/nachher.",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('kraftstoff:rueckzahlung_nur_genehmigt', to_jsonb('an'::text)) where key = 'read_from' and value -> 'kraftstoff:rueckzahlung_nur_genehmigt' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'kraftstoff:rueckzahlung_nur_genehmigt' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "kraftstoff:server_eingang",
@@ -11211,8 +11211,8 @@
   {
    "cle": "leerstand:eine_regel",
    "domaine": "leerstand",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/unterkunft/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/leerstand-eine-regel.md",
    "titel": "Schalter `read_from[\"leerstand:eine_regel\"]` — eine einzige Regel für das leere Haus",
    "empfehlung": "fehlt / alles ausser `\"an\"` (**Standard : AUS**) | beide Hälften wie heute : zwei Lesungen, und die Übersicht nennt den Unterschied. |",
@@ -11233,13 +11233,13 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('leerstand:eine_regel', to_jsonb('an'::text)) where key = 'read_from' and value -> 'leerstand:eine_regel' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'leerstand:eine_regel' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "lesen:fehler_gnade",
    "domaine": "lesen",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/nachweisQuellen.js (importe src/lib/leseFehler.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lesen-fehler-gnade.md",
    "titel": "Schalter `read_from[\"lesen:fehler_gnade\"]` — ein vorübergehender Leseausfall wird erst einmal neu gelesen",
    "empfehlung": "fehlt / alles ausser `\"an\"` (**Standard: AUS**) | wie bisher : jeder Leseausfall (online, mit Profil) geht sofort ans Band. Bank ① grün vorher wie nachher. |",
@@ -11260,7 +11260,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('lesen:fehler_gnade', to_jsonb('an'::text)) where key = 'read_from' and value -> 'lesen:fehler_gnade' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'lesen:fehler_gnade' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "lesen:frische_15s",
@@ -11650,8 +11650,8 @@
   {
    "cle": "ln:audit_fix_1208",
    "domaine": "ln",
-   "klasse": "HOTFIX/FIX",
-   "klasse_warum": "correctif",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/abzugVerfuegbar.js (importe src/modules/ln/auditFix1208.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/ln-audit-fix-1208.md",
    "titel": "ln:audit_fix_1208",
    "empfehlung": null,
@@ -11676,7 +11676,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('ln:audit_fix_1208', to_jsonb('an'::text)) where key = 'read_from' and value -> 'ln:audit_fix_1208' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'ln:audit_fix_1208' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "ln:auf_kommando",
@@ -11708,8 +11708,8 @@
   {
    "cle": "ln:bestellung_gebiert",
    "domaine": "ln",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/components/LohnBereich.jsx (importe src/lib/lnPapier.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/ln-bestellung-gebiert.md",
    "titel": "ln:bestellung_gebiert",
    "empfehlung": null,
@@ -11733,7 +11733,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('ln:bestellung_gebiert', to_jsonb('an'::text)) where key = 'read_from' and value -> 'ln:bestellung_gebiert' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'ln:bestellung_gebiert' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "ln:buero_kopf_1212",
@@ -11821,8 +11821,8 @@
   {
    "cle": "ln:dossier_monatssperre",
    "domaine": "ln",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/components/nachweis/AussendienstKnopf.jsx (importe src/modules/ln/dossierRepository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/ln-dossier-monatssperre.md",
    "titel": "Runbook · Schalter `ln:dossier_monatssperre` (12.11.2026 · Lot ln-dossier-props, M3 INVENTAIRE §D)",
    "empfehlung": null,
@@ -11843,7 +11843,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('ln:dossier_monatssperre', to_jsonb('ein'::text)) where key = 'read_from' and value -> 'ln:dossier_monatssperre' is distinct from to_jsonb('ein'::text);",
    "sql_retour": "update public.app_config set value = value - 'ln:dossier_monatssperre' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "ln:drehen",
@@ -11962,8 +11962,8 @@
   {
    "cle": "ln:foto_pdf",
    "domaine": "ln",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/components/LohnBereich.jsx (importe src/lib/lnPapier.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/ln-foto-pdf.md",
    "titel": "Interrupteur `ln:foto_pdf` (train 41, P3 P75 D9, 14.11.2026)",
    "empfehlung": null,
@@ -11986,7 +11986,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('ln:foto_pdf', to_jsonb('an'::text)) where key = 'read_from' and value -> 'ln:foto_pdf' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'ln:foto_pdf' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "ln:freigabe_buero_lnprojekt_1204",
@@ -12428,8 +12428,8 @@
   {
    "cle": "ln:offenbach_signal_1208",
    "domaine": "ln",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/rechnungsausgangImport.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/ln-offenbach-signal-1208.md",
    "titel": "Interrupteur `ln:offenbach_signal_1208` — LN Offenbach : cloche du retour signé, signal de sa confirmation, filet « LN der KW noch nicht erzeugt », import du R…",
    "empfehlung": null,
@@ -12452,7 +12452,7 @@
    "risque": "garde serveur (1 migration(s), 1re 20261208003400_ln_offenbach_signal.sql) : la migration doit être posée · PRÉCONDITION (fiche) : puis, seulement si l'on veut retirer le code : supabase/rollback/20261208003400_ln_offenbach_signal_inverse.sql",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('ln:offenbach_signal_1208', to_jsonb('an'::text)) where key = 'read_from' and value -> 'ln:offenbach_signal_1208' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'ln:offenbach_signal_1208' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "ln:ordre_css",
@@ -12648,8 +12648,8 @@
   {
    "cle": "ln:papier_haken_ln_1128",
    "domaine": "ln",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/dateien/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/ln-papier-haken-ln-1128.md",
    "titel": "Interrupteur `ln:papier_haken_ln_1128` — le LN papier du Postfach pose la croix LN pour le LN-Management",
    "empfehlung": null,
@@ -12672,7 +12672,7 @@
    "risque": "clé client seule : aucune migration · valeur d'allumage présumée « an » (aucune comparaison lue) : vérifier dans la fiche",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('ln:papier_haken_ln_1128', to_jsonb('an'::text)) where key = 'read_from' and value -> 'ln:papier_haken_ln_1128' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'ln:papier_haken_ln_1128' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "ln:papier_pruefen",
@@ -13096,8 +13096,8 @@
   {
    "cle": "ln:vorbereitet_nur_auf_wunsch",
    "domaine": "ln",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/components/LohnBereich.jsx (importe src/lib/lnPapier.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/ln-vorbereitet-nur-auf-wunsch.md",
    "titel": "Interrupteur `ln:vorbereitet_nur_auf_wunsch` (HOTFIX LN-PAPIER, 12.11.2026)",
    "empfehlung": "(b) Schicht-Detail → « Auftrag und Nachweis » : une case « LN vorbereitet (App) » par Kasten. Défaut : NON.",
@@ -13118,7 +13118,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('ln:vorbereitet_nur_auf_wunsch', to_jsonb('an'::text)) where key = 'read_from' and value -> 'ln:vorbereitet_nur_auf_wunsch' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'ln:vorbereitet_nur_auf_wunsch' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "ln:zeitraum_baustelle",
@@ -13235,7 +13235,7 @@
    "cle": "lohn.aussendienst_monatssperre",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/components/nachweis/AussendienstKnopf.jsx (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-aussendienst-monatssperre.md",
    "titel": "Runbook · Schalter `lohn.aussendienst_monatssperre` (13.11.2026 · M1.a3-app, faute A3-app-T10-01)",
    "empfehlung": null,
@@ -13343,7 +13343,7 @@
    "cle": "lohn:abrechnung_fenster_nur_ok_1117",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/lib/lohn.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-abrechnung-fenster-nur-ok-1117.md",
    "titel": "Interrupteur `lohn:abrechnung_fenster_nur_ok_1117` — C1, vérification Lohn (17.11.2026)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord (essai réel R9 paie), puis prod.",
@@ -13370,7 +13370,7 @@
    "cle": "lohn:abrechnung_gilt_bestaetigt_1117",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/istGilt.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-abrechnung-gilt-bestaetigt-1117.md",
    "titel": "Interrupteur `lohn:abrechnung_gilt_bestaetigt_1117` — C1, vérification Lohn (17.11.2026)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord (essai réel R9 paie), puis prod.",
@@ -13399,7 +13399,7 @@
    "cle": "lohn:abrechnung_loeschen_glocke_1121",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/abrechnungGlocke.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-abrechnung-loeschen-glocke-1121.md",
    "titel": "Runbook · Schalter `lohn:abrechnung_loeschen_glocke_1121` — eine gelöschte Lohnabrechnung nimmt ihre Glocke mit",
    "empfehlung": "21.11.2026, M8.lohn (Nacht 20→21.11). Ja von M3 (Bus 607w, Punkt 5 : Bulletin B). Nur Client, keine Migration. Standard AUS.",
@@ -13453,7 +13453,7 @@
    "cle": "lohn:abzug_verfuegbar_alles_1117",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/abzugVerfuegbar.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-abzug-verfuegbar-alles-1117.md",
    "titel": "Interrupteur `lohn:abzug_verfuegbar_alles_1117` — D2, vérification Lohn (17.11.2026)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord (essai réel R9 paie), puis prod.",
@@ -13482,7 +13482,7 @@
    "cle": "lohn:abzug_verfuegbar_altformat",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/abzugVerfuegbar.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-ba03-l11.md",
    "titel": "Schalter Lohn L11 (M1.ba-03, 12.11.2026) — Runbook für A",
    "empfehlung": null,
@@ -13509,7 +13509,7 @@
    "cle": "lohn:audit_fix_1208",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/auditFix1208.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-audit-fix-1208.md",
    "titel": "Interrupteur `lohn:audit_fix_1208` — audit Lohn, correctifs visibles (M3, 08.12.2026)",
    "empfehlung": "Ordre : staging d'abord, puis prod. **État livré : AN** (règle de la propriétaire du 08.12). La clé reste le bouton de retour.",
@@ -13596,7 +13596,7 @@
    "cle": "lohn:azk_journal_berlintag_1117",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/azkJournalTag.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-azk-journal-berlintag-1117.md",
    "titel": "Interrupteur `lohn:azk_journal_berlintag_1117` — D7, vérification Lohn (17.11.2026)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord (essai réel R9 paie), puis prod.",
@@ -13623,7 +13623,7 @@
    "cle": "lohn:azk_lesefehler_sperre",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/useAzkAuszahlung.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-c-lohn1-1111.md",
    "titel": "Schalter Lohn (c-lohn1, 11.11.2026) — Runbook für A",
    "empfehlung": null,
@@ -13657,7 +13657,7 @@
    "cle": "lohn:azk_vormonat_grund_folgemonat",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/azkVormonatGrund.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-c-lohn1-1111.md",
    "titel": "Schalter Lohn (c-lohn1, 11.11.2026) — Runbook für A",
    "empfehlung": null,
@@ -13691,7 +13691,7 @@
    "cle": "lohn:azk_vormonat_monat_zu",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/components/NachweisTab.jsx (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-ba03-l17.md",
    "titel": "Schalter Lohn L16 / L17 / L18 / L23 (M1.ba-03, 12.11.2026) — Runbook für A",
    "empfehlung": null,
@@ -13722,7 +13722,7 @@
    "cle": "lohn:bestaetigt_ein_richter",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/lib/woche.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-bestaetigt-ein-richter.md",
    "titel": "Interrupteur `lohn:bestaetigt_ein_richter` — un seul juge de « bestätigt » (planning et paie) · DÉFAUT 1, gestes É4 ET É1",
    "empfehlung": null,
@@ -13749,7 +13749,7 @@
    "cle": "lohn:brutto_hinweis",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/bruttoHinweis.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-brutto-hinweis.md",
    "titel": "Interrupteur `read_from[\"lohn:brutto_hinweis\"]` — P1 P24 (train 41, couloir LE-a, 14.11.2026)",
    "empfehlung": null,
@@ -13776,7 +13776,7 @@
    "cle": "lohn:buero_freigabe_tueren",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/buero.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-c-lohn1-1111.md",
    "titel": "Schalter Lohn (c-lohn1, 11.11.2026) — Runbook für A",
    "empfehlung": null,
@@ -13810,7 +13810,7 @@
    "cle": "lohn:buero_kondition_datiert",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/bueroDatiert.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-ba03-l04.md",
    "titel": "Schalter Lohn L04 (M1.ba-03, 12.11.2026) — Runbook für A",
    "empfehlung": null,
@@ -13837,7 +13837,7 @@
    "cle": "lohn:buero_korrektur_uhr",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/buero.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-c-lohn1-1111.md",
    "titel": "Schalter Lohn (c-lohn1, 11.11.2026) — Runbook für A",
    "empfehlung": null,
@@ -13871,7 +13871,7 @@
    "cle": "lohn:buero_satz_ein_ort",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/bueroExportVermerk.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-buero-satz-ein-ort.md",
    "titel": "Interrupteur `read_from[\"lohn:buero_satz_ein_ort\"]` — P1 P31 (train 41, couloir LE-a, 14.11.2026)",
    "empfehlung": null,
@@ -13898,7 +13898,7 @@
    "cle": "lohn:buero_ueberlappung_server",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/lib/lohnSchalter1114.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-buero-ueberlappung-server.md",
    "titel": "Interrupteur · read_from[\"lohn:buero_ueberlappung_server\"] — deux heures de bureau qui se chevauchent sont refusées au serveur",
    "empfehlung": "M1.a3-sql, train 39, E7 (audit trains 1–37). Migration `20261113432990_e7_w1d1_buero_ueberlappung_server.sql` (reprise de 20261031142900_qcm_w1d1, jamais posée ; numéro A.mig). **Touche la paie (heures de bureau). Stand…",
@@ -13925,7 +13925,7 @@
    "cle": "lohn:doppelzeile_einmal_1117",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/doppelzeile.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-doppelzeile-einmal-1117.md",
    "titel": "Interrupteur `lohn:doppelzeile_einmal_1117` — C2, vérification Lohn (17.11.2026)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord (essai réel R9 paie), puis prod.",
@@ -13952,7 +13952,7 @@
    "cle": "lohn:einstellungen",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/lib/lohnEinstellungenWirkung.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-einstellungen.md",
    "titel": "Interrupteur `lohn:einstellungen` — l'écran Lohn › Einstellungen (P1 P49, train 42)",
    "empfehlung": null,
@@ -13979,7 +13979,7 @@
    "cle": "lohn:export_gesamt_csv",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/buero.js (importe src/modules/dateien/lohnexport.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-export-gesamt-csv.md",
    "titel": "Interrupteur `read_from[\"lohn:export_gesamt_csv\"]` — P11 (train 40, couloir LE-a, 14.11.2026)",
    "empfehlung": null,
@@ -14006,7 +14006,7 @@
    "cle": "lohn:feiertag_alteditor_kalender_1117",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/feiertagAltEditor.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-feiertag-alteditor-kalender-1117.md",
    "titel": "Interrupteur `lohn:feiertag_alteditor_kalender_1117` — A1, correctif de fond, vérification Lohn (17.11.2026)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord (essai réel R9 paie), puis prod.",
@@ -14035,7 +14035,7 @@
    "cle": "lohn:feiertag_arbeitsort",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/lib/lohn.js (importe src/lib/feiertageLand.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-feiertag-arbeitsort.md",
    "titel": "Interrupteur `lohn:feiertag_arbeitsort` — le FZ suit le férié du lieu de travail (T44, option A)",
    "empfehlung": null,
@@ -14062,7 +14062,7 @@
    "cle": "lohn:feiertag_im_urlaub_1117",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/feiertagImUrlaub.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-feiertag-im-urlaub-1117.md",
    "titel": "Interrupteur `lohn:feiertag_im_urlaub_1117` — B3, vérification Lohn (17.11.2026)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord (essai réel R9 paie), puis prod.",
@@ -14089,7 +14089,7 @@
    "cle": "lohn:feiertag_stundengenau",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/lib/lohn.js (importe src/lib/lnOptimierung.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-feiertag-stundengenau.md",
    "titel": "Interrupteur `lohn:feiertag_stundengenau` — FZ heure par heure, coupé à minuit (T47)",
    "empfehlung": null,
@@ -14116,7 +14116,7 @@
    "cle": "lohn:feiertag_zusatz_behaelt_kalender_1117",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/lib/lohn.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-feiertag-zusatz-behaelt-kalender-1117.md",
    "titel": "Interrupteur `lohn:feiertag_zusatz_behaelt_kalender_1117` — A1 côté lecture, vérification Lohn (17.11.2026)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord (essai réel R9 paie), puis prod.",
@@ -14170,7 +14170,7 @@
    "cle": "lohn:freigabe_sperre_401_1122",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/repository.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-freigabe-sperre-401-1122.md",
    "titel": "Interrupteur `lohn:freigabe_sperre_401_1122`. Une Freigabe tombée en 401 ne rouvre plus le verrou (22.11.2026)",
    "empfehlung": null,
@@ -14199,7 +14199,7 @@
    "cle": "lohn:freigabe_sperre_lesefehler",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/repository.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-c-lohn1-1111.md",
    "titel": "Schalter Lohn (c-lohn1, 11.11.2026) — Runbook für A",
    "empfehlung": null,
@@ -14233,7 +14233,7 @@
    "cle": "lohn:fz_beginn_plantag_1117",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/lib/lohn.js (importe src/lib/lnOptimierung.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-fz-beginn-plantag-1117.md",
    "titel": "Interrupteur `lohn:fz_beginn_plantag_1117` — A4, vérification Lohn (17.11.2026)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord (essai réel R9 paie), puis prod.",
@@ -14262,7 +14262,7 @@
    "cle": "lohn:fz_ganze_schicht_okt_1117",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/lib/lohn.js (importe src/lib/lnOptimierung.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-fz-ganze-schicht-okt-1117.md",
    "titel": "Interrupteur `lohn:fz_ganze_schicht_okt_1117` — FZ sur toute la Schicht du férié, dès octobre (17.11.2026)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord (essai réel R9), puis prod.",
@@ -14291,7 +14291,7 @@
    "cle": "lohn:gilt_case_nach_plan_1119",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/istGilt.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-gilt-case-nach-plan-1119.md",
    "titel": "Interrupteur `lohn:gilt_case_nach_plan_1119` — la case confirmée par un décompte est trouvée PAR LE PLAN (19.11.2026)",
    "empfehlung": null,
@@ -14322,7 +14322,7 @@
    "cle": "lohn:gruppe_maid_1122",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/lohnGruppeMaId.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-gruppe-maid-1122.md",
    "titel": "Interrupteur `lohn:gruppe_maid_1122`. La ligne de paie suit la fiche MA, pas le nom (22.11.2026)",
    "empfehlung": null,
@@ -14349,7 +14349,7 @@
    "cle": "lohn:gutschrift_personentage",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/stundenkontoGutschrift.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-gutschrift-personentage.md",
    "titel": "Interrupteur `read_from[\"lohn:gutschrift_personentage\"]` — le crédit AZK suit les jours de la personne",
    "empfehlung": null,
@@ -14408,7 +14408,7 @@
    "cle": "lohn:ist_gilt_bestaetigt_1117",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/istGilt.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-ist-gilt-bestaetigt-1117.md",
    "titel": "Interrupteur `lohn:ist_gilt_bestaetigt_1117` — décision du propriétaire du 17.11.2026 (question 1 = A)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord (essai réel R9 paie), puis prod.",
@@ -14465,7 +14465,7 @@
    "cle": "lohn:klaerung_monat_real",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/klaerungMonatSchalter.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-klaerung-monat-real.md",
    "titel": "Interrupteur · `lohn:klaerung_monat_real` — un cas sans « monat » n'échappe plus au mois clos (T42, mois clos)",
    "empfehlung": "M1.a2-ma, T42 (ordre M4 lp05 via M5). Client seul, **aucune migration**, aucune correction de données. **Standard AUS.**",
@@ -14492,7 +14492,7 @@
    "cle": "lohn:krank_kette_feiertag_1117",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/abwesenheitHinweise.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-krank-kette-feiertag-1117.md",
    "titel": "Interrupteur `lohn:krank_kette_feiertag_1117` — B4, vérification Lohn (17.11.2026)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord (essai réel R9 paie), puis prod.",
@@ -14519,7 +14519,7 @@
    "cle": "lohn:ln_versionen_marke_1117",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/lnVersionenMarke.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-ln-versionen-marke-1117.md",
    "titel": "Interrupteur `lohn:ln_versionen_marke_1117` — A2, vérification Lohn (17.11.2026)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord (essai réel R9 paie), puis prod.",
@@ -14546,7 +14546,7 @@
    "cle": "lohn:ln_versionen_uez_schutz_1117",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/lib/lohn.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-ln-versionen-uez-schutz-1117.md",
    "titel": "Interrupteur `lohn:ln_versionen_uez_schutz_1117` — A3, vérification Lohn (17.11.2026) — PROTECTION SEULE",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord, puis prod.",
@@ -14573,7 +14573,7 @@
    "cle": "lohn:minijob_baustelle_mindest",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/minijobMindest.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-minijob-baustelle-mindest.md",
    "titel": "Interrupteur `lohn:minijob_baustelle_mindest` — le Minijobber de la Baustelle a lui aussi le plancher de 8 h (T47 d)",
    "empfehlung": null,
@@ -14600,7 +14600,7 @@
    "cle": "lohn:monat_export_geldspalten_1117",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/monatExportSpalten.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-monat-export-geldspalten-1117.md",
    "titel": "Interrupteur `lohn:monat_export_geldspalten_1117` — D5, vérification Lohn (17.11.2026)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord (essai réel R9 paie), puis prod.",
@@ -14627,7 +14627,7 @@
    "cle": "lohn:monat_geteilt",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/components/monatGeteilt.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-monat-geteilt.md",
    "titel": "Interrupteur `read_from[\"lohn:monat_geteilt\"]` — P1 P28 (train 41, couloir LE-a, 14.11.2026)",
    "empfehlung": null,
@@ -14654,7 +14654,7 @@
    "cle": "lohn:monat_liste_lueckenlos_1118",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/monatListe.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-monat-liste-lueckenlos-1118.md",
    "titel": "Interrupteur `lohn:monat_liste_lueckenlos_1118` — barre des mois du Lohn-Monat (18.11.2026)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord, puis prod.",
@@ -14735,7 +14735,7 @@
    "cle": "lohn:nachtschicht_gestern_1117",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/nachtGestern.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-nachtschicht-gestern-1117.md",
    "titel": "Interrupteur `lohn:nachtschicht_gestern_1117` — C5, vérification Lohn (17.11.2026)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord (essai réel R9 paie), puis prod.",
@@ -14762,7 +14762,7 @@
    "cle": "lohn:nachweis_feiertag_unbezahlte_schicht",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/nachweis.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-ba03-l14-l15.md",
    "titel": "Schalter Lohn L14 / L15 (M1.ba-03, 11.11.2026) — Runbook für A",
    "empfehlung": null,
@@ -14792,7 +14792,7 @@
    "cle": "lohn:nachweis_feiertag_vertrag_am",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/nachweis.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-c-lohn1-1111.md",
    "titel": "Schalter Lohn (c-lohn1, 11.11.2026) — Runbook für A",
    "empfehlung": null,
@@ -14826,7 +14826,7 @@
    "cle": "lohn:nachweis_pause_abrechnung_1117",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/nachweisPauseAbrechnung.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-nachweis-pause-abrechnung-1117.md",
    "titel": "Interrupteur `lohn:nachweis_pause_abrechnung_1117` — C3, vérification Lohn (17.11.2026)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord, puis prod.",
@@ -14853,7 +14853,7 @@
    "cle": "lohn:nachweis_pause_gelebt",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/nachweis.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-ba03-l14-l15.md",
    "titel": "Schalter Lohn L14 / L15 (M1.ba-03, 11.11.2026) — Runbook für A",
    "empfehlung": null,
@@ -14883,7 +14883,7 @@
    "cle": "lohn:nachweis_pdf_azk_folgemonat",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/nachweisVorlage.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-ba03-l17.md",
    "titel": "Schalter Lohn L16 / L17 / L18 / L23 (M1.ba-03, 12.11.2026) — Runbook für A",
    "empfehlung": null,
@@ -14914,7 +14914,7 @@
    "cle": "lohn:nachweis_verlauf_feiertage_berechnet",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/nachweis.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-c-lohn1-1111.md",
    "titel": "Schalter Lohn (c-lohn1, 11.11.2026) — Runbook für A",
    "empfehlung": null,
@@ -14948,7 +14948,7 @@
    "cle": "lohn:nachweis_zuschlag_vertrag_tag",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/nachweis.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-ba03-l14-l15.md",
    "titel": "Schalter Lohn L14 / L15 (M1.ba-03, 11.11.2026) — Runbook für A",
    "empfehlung": null,
@@ -14978,7 +14978,7 @@
    "cle": "lohn:nz_ohne_pause_1117",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/lib/lohn.js (importe src/lib/lnOptimierung.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-nz-ohne-pause-1117.md",
    "titel": "Interrupteur `lohn:nz_ohne_pause_1117` — NZ sans retrait de la pause (17.11.2026)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord (essai réel R9), puis prod.",
@@ -15005,7 +15005,7 @@
    "cle": "lohn:ohne_pause_schicht",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/lib/lohn.js (importe src/lib/ohnePauseSchicht.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-ohne-pause-schicht.md",
    "titel": "Interrupteur `lohn:ohne_pause_schicht` — poste « ohne Pause » payé sans déduction de pause (hotfix 13.11)",
    "empfehlung": null,
@@ -15032,7 +15032,7 @@
    "cle": "lohn:pruef_vertrag_volumen",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/pruefassistent.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-c-lohn1-1111.md",
    "titel": "Schalter Lohn (c-lohn1, 11.11.2026) — Runbook für A",
    "empfehlung": null,
@@ -15066,7 +15066,7 @@
    "cle": "lohn:pruef_vorschuss_faellig",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/pruefassistent.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-pruef-vorschuss-faellig.md",
    "titel": "Interrupteur `read_from[\"lohn:pruef_vorschuss_faellig\"]` — la règle ⑦ du Prüfassistent suit l'échéance du Vorschuss",
    "empfehlung": "M9 · lot L4 « Paie et bureau », 30.11.2026. Client seul (aucune migration). Défaut : **AUS** (clé absente).",
@@ -15149,7 +15149,7 @@
    "cle": "lohn:sammelruecknahme",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/sammelfreigabe.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": null,
    "titel": null,
    "empfehlung": null,
@@ -15176,7 +15176,7 @@
    "cle": "lohn:segment_merken",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/lohnSegmentMerken.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-segment-merken.md",
    "titel": "Interrupteur `read_from[\"lohn:segment_merken\"]` — P1 P32 (train 41, couloir LE-a, 14.11.2026)",
    "empfehlung": null,
@@ -15203,7 +15203,7 @@
    "cle": "lohn:sperre_failclosed",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/auditFix1208.js (importe src/lib/sperrLesung.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-sperre-failclosed.md",
    "titel": "Interrupteur `read_from[\"lohn:sperre_failclosed\"]` — P1 P27 (train 41, couloir LE-a, 14.11.2026)",
    "empfehlung": null,
@@ -15230,7 +15230,7 @@
    "cle": "lohn:teamleiter_lesen",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/lib/lohn.js (importe src/lib/roles.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-teamleiter-lesen.md",
    "titel": "Schalter `read_from[\"lohn:teamleiter_lesen\"]` (Client-Teil) — Teamleiter sieht die Lohn-Ansichten, nur lesend",
    "empfehlung": null,
@@ -15286,7 +15286,7 @@
    "cle": "lohn:uez_editor_sperre_1118",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/uezEditorSperre.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-uez-editor-sperre-1118.md",
    "titel": "Interrupteur `lohn:uez_editor_sperre_1118` — l'éditeur des Zuschläge refuse une ÜZ « Wochentag Mo–So » active (18.11.2026)",
    "empfehlung": null,
@@ -15315,7 +15315,7 @@
    "cle": "lohn:uez_wochentag_sperre_1118",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/lib/lohn.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-uez-wochentag-sperre-1118.md",
    "titel": "Interrupteur `lohn:uez_wochentag_sperre_1118` — une ÜZ « jour de semaine Mo–So » ne paie jamais (18.11.2026)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord, puis prod.",
@@ -15396,7 +15396,7 @@
    "cle": "lohn:urlaub_kuerzung_ausblenden",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/abwesenheitHinweise.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-urlaub-kuerzung-ausblenden.md",
    "titel": "Interrupteur `lohn:urlaub_kuerzung_ausblenden` — le Lohn-Monat ne montre plus de réduction au prorata du droit à l'Urlaub",
    "empfehlung": null,
@@ -15425,7 +15425,7 @@
    "cle": "lohn:urlaub_kuerzung_entscheidung",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/urlaubKuerzung.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-urlaub-kuerzung-entscheidung.md",
    "titel": "Interrupteur `lohn:urlaub_kuerzung_entscheidung` — le Lohnmanager décide de la réduction du droit à l'Urlaub (B5)",
    "empfehlung": null,
@@ -15479,7 +15479,7 @@
    "cle": "lohn:urlaub_ohne_vertrag_unbezahlt",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/lib/lohn.js (importe src/lib/vertrag.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-urlaub-ohne-vertrag-unbezahlt.md",
    "titel": "Interrupteur `lohn:urlaub_ohne_vertrag_unbezahlt` — pas d'Urlaub payé sans Vertragsart (BA06-B2)",
    "empfehlung": null,
@@ -15506,7 +15506,7 @@
    "cle": "lohn:urlaub_regel",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/einstellungen/katalog.js (importe src/lib/urlaubRegel.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-urlaub-regel.md",
    "titel": "Interrupteur `read_from[\"lohn:urlaub_regel\"]` — la règle du droit à congés devient réglable",
    "empfehlung": null,
@@ -15536,7 +15536,7 @@
    "cle": "lohn:urlaub_regel_tage",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/arbeitstageFeld.js (importe src/lib/arbeitstage.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-urlaub-regel-tage.md",
    "titel": "Interrupteur `read_from[\"lohn:urlaub_regel_tage\"]` — les jours de travail de la personne comptent",
    "empfehlung": null,
@@ -15565,7 +15565,7 @@
    "cle": "lohn:urlaubsentgelt_nur_bezahlt",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/urlaubsentgelt.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-ba03-l17.md",
    "titel": "Schalter Lohn L16 / L17 / L18 / L23 (M1.ba-03, 12.11.2026) — Runbook für A",
    "empfehlung": null,
@@ -15596,7 +15596,7 @@
    "cle": "lohn:verlauf_jahr_monatssumme_1117",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/verlaufJahrSumme.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-verlauf-jahr-monatssumme-1117.md",
    "titel": "Interrupteur `lohn:verlauf_jahr_monatssumme_1117` — D6, vérification Lohn (17.11.2026)",
    "empfehlung": "Seul M6 allume.** Ordre : staging d'abord (essai réel R9 paie), puis prod.",
@@ -15623,7 +15623,7 @@
    "cle": "lohn:vma_regel_geschlossen",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/repository.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-c-lohn1-1111.md",
    "titel": "Schalter Lohn (c-lohn1, 11.11.2026) — Runbook für A",
    "empfehlung": null,
@@ -15657,7 +15657,7 @@
    "cle": "lohn:vws_zeile_eingabe_1121",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/components/VertragsWochenstunden.jsx (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-vws-zeile-eingabe-1121.md",
    "titel": "lohn:vws_zeile_eingabe_1121",
    "empfehlung": null,
@@ -15684,7 +15684,7 @@
    "cle": "lohn:wochenstunden_vertrag_am",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/vertragsWochen.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-ba03-l17.md",
    "titel": "Schalter Lohn L16 / L17 / L18 / L23 (M1.ba-03, 12.11.2026) — Runbook für A",
    "empfehlung": null,
@@ -15715,7 +15715,7 @@
    "cle": "lohn:zb_fremd_schreiben_1118",
    "domaine": "lohn",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/zeitbefund/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-zb-fremd-schreiben-1118.md",
    "titel": "Interrupteur `lohn:zb_fremd_schreiben_1118` — state:zeitbefunde : sur l'entrée d'un collègue, le Mitarbeiter n'écrit que la Meldung (18.11.2026, HOTFIX)",
    "empfehlung": "Un client d'AVANT (onglet resté ouvert sur l'ancien bundle) verrait sa Meldung refusée sur l'entrée d'un collègue sous AN : c'est pourquoi on allume seulement après le déploiement.",
@@ -15946,8 +15946,8 @@
   {
    "cle": "ma:arbeitsunfall",
    "domaine": "ma",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/arbeitsunfall/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/ma-arbeitsunfall.md",
    "titel": "Runbook · Schalter `ma:arbeitsunfall` (T01 · Arbeitsunfall melden + Verbandbuch, 12.11.2026)",
    "empfehlung": "Voraussetzung: die Migration 20261113432240 ist gelegt (Staging vor Prod, nach dem OUI von A.mig). Ohne Migration bleibt EIN wirkungslos: die RPC fehlen, und der Client zeigt den Fehler an.",
@@ -15968,7 +15968,7 @@
    "risque": "garde serveur (1 migration(s), 1re 20261113432240_t01_arbeitsunfall_verbandbuch.sql) : la migration doit être posée",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('ma:arbeitsunfall', to_jsonb('an'::text)) where key = 'read_from' and value -> 'ma:arbeitsunfall' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'ma:arbeitsunfall' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "ma:buerotage_anzeige",
@@ -16027,8 +16027,8 @@
   {
    "cle": "ma:homonym_kein_namensrueckfall",
    "domaine": "ma",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/lib/woche.js (importe src/lib/wochenEintrag.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/ma-homonym-kein-namensrueckfall.md",
    "titel": "`ma:homonym_kein_namensrueckfall` — deux homonymes, deux clés de semaine (AUS)",
    "empfehlung": null,
@@ -16049,7 +16049,7 @@
    "risque": "garde serveur (10 migration(s), 1re 20261113433730_a22_restes_audit_droits.sql) : la migration doit être posée",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('ma:homonym_kein_namensrueckfall', to_jsonb('an'::text)) where key = 'read_from' and value -> 'ma:homonym_kein_namensrueckfall' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'ma:homonym_kein_namensrueckfall' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "ma:lohn_neu_marke_1121",
@@ -16889,8 +16889,8 @@
   {
    "cle": "material:miete_zeilen",
    "domaine": "material",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/lib/lohnsaetze.js (importe src/modules/material/schreibZeile.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/material-miete-zeilen.md",
    "titel": "Runbook · Mietmaterial: eine Zeile je Mietvorgang · Schalter `material:miete_zeilen`",
    "empfehlung": "Voraussetzung wie für jede Zeilen-Domäne: `schreib_zeile.material` = `\"ein\"` (auf Prod seit 31.10.) und",
@@ -16911,7 +16911,7 @@
    "risque": "garde serveur (1 migration(s), 1re 20261111101000_lot_a_miete_zeilen.sql) : la migration doit être posée",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('material:miete_zeilen', to_jsonb('an'::text)) where key = 'read_from' and value -> 'material:miete_zeilen' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'material:miete_zeilen' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "material:rueckgabe_nachholen",
@@ -17136,8 +17136,8 @@
   {
    "cle": "n3:q2_reste_1213",
    "domaine": "n3",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/projekte/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/n3-q2-reste-1213.md",
    "titel": "n3:q2_reste_1213 — les quatre manques du contre-audit Q2 (Z1, lot N3, 13.12.2026)",
    "empfehlung": null,
@@ -17163,7 +17163,7 @@
    "risque": "garde serveur (4 migration(s), 1re 20261213660000_n3_prognose_ist.sql) : la migration doit être posée",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('n3:q2_reste_1213', to_jsonb('an'::text)) where key = 'read_from' and value -> 'n3:q2_reste_1213' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'n3:q2_reste_1213' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "nav:ordnung_premium_1214",
@@ -17253,8 +17253,8 @@
   {
    "cle": "netz:audit_fix_1208",
    "domaine": "netz",
-   "klasse": "HOTFIX/FIX",
-   "klasse_warum": "correctif",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/abzugVerfuegbar.js (importe src/modules/tagesbericht/auditFix1208.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/netz-audit-fix-1208.md",
    "titel": "Schalter `netz:audit_fix_1208` — Audit Dispo/Verwaltung 08.12: neue Gesten (Bestätigung vor « Übernehmen »)",
    "empfehlung": "`ETAT-CIBLE.json`. Standard AUS (Schlüssel fehlt). Nur « an » schaltet ein; fehlend, « aus », unlesbare Karte: AUS.",
@@ -17275,13 +17275,13 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('netz:audit_fix_1208', to_jsonb('an'::text)) where key = 'read_from' and value -> 'netz:audit_fix_1208' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'netz:audit_fix_1208' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "netz:cockpit_1202",
    "domaine": "netz",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/tagesbericht/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/netz-cockpit-1202.md",
    "titel": "Schalter `netz:cockpit_1202` (Client) — das Cockpit der Abläufe",
    "empfehlung": "technique … même pour un bébé de 2 ans“ + Nachtrag „le plus explicatif possible“). **Standard AUS** (fehlt in `read_from`).",
@@ -17309,7 +17309,7 @@
    "risque": "clé client seule : aucune migration · visible : AN** (nur Leitung — der Team-Bildschirm wird nur für sie montiert, `leitung === true`): oben das **Cockpit**; der ganze",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('netz:cockpit_1202', to_jsonb('an'::text)) where key = 'read_from' and value -> 'netz:cockpit_1202' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'netz:cockpit_1202' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "netz:cockpit_alle_1204",
@@ -18690,8 +18690,8 @@
   {
    "cle": "notation:abzug_nach_grund",
    "domaine": "notation",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/durchfuehrung/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/notation-abzug-nach-grund.md",
    "titel": "Runbook · Schalter `notation:abzug_nach_grund` — Krankheit und Stornierung kosten die Note nichts",
    "empfehlung": null,
@@ -18712,13 +18712,13 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('notation:abzug_nach_grund', to_jsonb('an'::text)) where key = 'read_from' and value -> 'notation:abzug_nach_grund' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'notation:abzug_nach_grund' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "notation:bewertet_schliesst",
    "domaine": "notation",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/notation/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/notation-bewertet-schliesst.md",
    "titel": "Interrupteur `read_from[\"notation:bewertet_schliesst\"] = \"an\"` (M1.a2-gestes, AUDIT2-1113 A2-gestes-13)",
    "empfehlung": null,
@@ -18739,13 +18739,13 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('notation:bewertet_schliesst', to_jsonb('an'::text)) where key = 'read_from' and value -> 'notation:bewertet_schliesst' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'notation:bewertet_schliesst' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "notation:bitte_zur_karte",
    "domaine": "notation",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/notation/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/notation-bitte-zur-karte.md",
    "titel": "Interrupteur `read_from[\"notation:bitte_zur_karte\"] = \"an\"` (M1.a2-gestes, AUDIT2-1113 A2-gestes-07)",
    "empfehlung": null,
@@ -18766,7 +18766,7 @@
    "risque": "garde serveur (1 migration(s), 1re 20261130110000_l2_fristen_glocken_server.sql) : la migration doit être posée",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('notation:bitte_zur_karte', to_jsonb('an'::text)) where key = 'read_from' and value -> 'notation:bitte_zur_karte' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'notation:bitte_zur_karte' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "notation:dispo_ohne_stellungnahme",
@@ -18879,8 +18879,8 @@
   {
    "cle": "notation:objektiv_mit_punkten",
    "domaine": "notation",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/notation/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/notation-objektiv-mit-punkten.md",
    "titel": "Interrupteur `read_from[\"notation:objektiv_mit_punkten\"] = \"an\"` (M1.a2-gestes, AUDIT2-1113 A2-gestes-08)",
    "empfehlung": null,
@@ -18901,13 +18901,13 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('notation:objektiv_mit_punkten', to_jsonb('an'::text)) where key = 'read_from' and value -> 'notation:objektiv_mit_punkten' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'notation:objektiv_mit_punkten' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "notation:relecture_attendue",
    "domaine": "notation",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/components/LohnBereich.jsx (importe src/modules/notation/hooks.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/notation-relecture-attendue.md",
    "titel": "Runbook · Schalter `notation:relecture_attendue` — die Notation-Ansicht wartet auf das Neuladen",
    "empfehlung": null,
@@ -18928,7 +18928,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('notation:relecture_attendue', to_jsonb('an'::text)) where key = 'read_from' and value -> 'notation:relecture_attendue' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'notation:relecture_attendue' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "notation:stellungnahme_erinnerung_1130",
@@ -18963,8 +18963,8 @@
   {
    "cle": "notation:vorschlag_null_weglassen",
    "domaine": "notation",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/notation/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": null,
    "titel": null,
    "empfehlung": null,
@@ -18985,7 +18985,7 @@
    "risque": "garde serveur (1 migration(s), 1re 20261111309000_rev33_notation_ma_vorschlag_null_weglassen.sql) : la migration doit être posée",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('notation:vorschlag_null_weglassen', to_jsonb('an'::text)) where key = 'read_from' and value -> 'notation:vorschlag_null_weglassen' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'notation:vorschlag_null_weglassen' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "notifications:ma_ziel_unterkunft_1121",
@@ -19048,8 +19048,8 @@
   {
    "cle": "notifications:postfach_ohne_ziel_kein_plan",
    "domaine": "notifications",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/notifications/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/notifications-postfach-ohne-ziel-kein-plan.md",
    "titel": "Interrupteur `read_from[\"notifications:postfach_ohne_ziel_kein_plan\"]` — dans la boîte d'un autre, pas d'« Im Plan öffnen » sans cible (⑥ sim5-postfach, T41)",
    "empfehlung": "absente / tout sauf `\"an\"` (**Standard : AUS**) | **L'écran d'aujourd'hui, octet pour octet.** Dans la boîte d'un autre, un avis de Schicht SANS cible garde son bouton de repli « Im Plan öffnen ». |",
@@ -19072,7 +19072,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('notifications:postfach_ohne_ziel_kein_plan', to_jsonb('an'::text)) where key = 'read_from' and value -> 'notifications:postfach_ohne_ziel_kein_plan' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'notifications:postfach_ohne_ziel_kein_plan' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "notifications:purge_gelesen_1216",
@@ -19131,8 +19131,8 @@
   {
    "cle": "notifications:schicht_ziel_teil_1122",
    "domaine": "notifications",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/notifications/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/notifications-schicht-ziel-teil-1122.md",
    "titel": "Interrupteur `read_from[\"notifications:schicht_ziel_teil_1122\"]` — un avis de Schicht à ziel PARTIEL ne propose plus « Bestätigen / Ablehnen » (K11, 22.11.2026)",
    "empfehlung": "absente / tout sauf `\"an\"` (**Standard : AUS**) | **L'écran d'aujourd'hui, octet pour octet.** Un ziel partiel (`{view}`, `{tab:\"plan\"}`, `{view, weekTag, tag:null}`, `{weekTag}`) garde « Bestätigen / Neu bestätigen / A…",
@@ -19155,7 +19155,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('notifications:schicht_ziel_teil_1122', to_jsonb('an'::text)) where key = 'read_from' and value -> 'notifications:schicht_ziel_teil_1122' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'notifications:schicht_ziel_teil_1122' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "notify:auto_taeglich",
@@ -19245,8 +19245,8 @@
   {
    "cle": "offline:ausstand_verfall",
    "domaine": "offline",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/lib/lohnsaetze.js (importe src/lib/storage.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/offline-ausstand_verfall.md",
    "titel": "Interrupteur `offline:ausstand_verfall` — une saisie hors ligne de plus de 7 jours est retenue",
    "empfehlung": null,
@@ -19267,7 +19267,7 @@
    "risque": "clé client seule : aucune migration · valeur d'allumage présumée « an » (aucune comparaison lue) : vérifier dans la fiche",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('offline:ausstand_verfall', to_jsonb('an'::text)) where key = 'read_from' and value -> 'offline:ausstand_verfall' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'offline:ausstand_verfall' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "offline_leiste:halt_online",
@@ -19326,8 +19326,8 @@
   {
    "cle": "perf:akte_nur_mit_recht",
    "domaine": "perf",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/meineAbrechnungen.js (importe src/lib/imLeerlauf.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/perf-akte-nur-mit-recht.md",
    "titel": "`perf:akte_nur_mit_recht` — le démarrage du salarié ne demande plus la Personalakte qu'il n'a pas le droit de lire",
    "empfehlung": null,
@@ -19348,7 +19348,7 @@
    "risque": "clé client seule : aucune migration · PRÉCONDITION (fiche) : `akteNoetig()` rend `false` — donc « ne demande pas » — seulement si tout ceci est vrai · valeur d'allumage présumée « an » (aucune comparaison lue) : vérifier dans la fiche",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('perf:akte_nur_mit_recht', to_jsonb('an'::text)) where key = 'read_from' and value -> 'perf:akte_nur_mit_recht' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'perf:akte_nur_mit_recht' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "perf:datei_ansicht_merken",
@@ -19490,8 +19490,8 @@
   {
    "cle": "perf:profil_merken_5min",
    "domaine": "perf",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/meineAbrechnungen.js (importe src/lib/imLeerlauf.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/perf-profil-merken-5min.md",
    "titel": "`perf:profil_merken_5min` — le Profil du salarié garde ses deux listes 5 min",
    "empfehlung": null,
@@ -19512,7 +19512,7 @@
    "risque": "clé client seule : aucune migration · valeur d'allumage présumée « an » (aucune comparaison lue) : vérifier dans la fiche",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('perf:profil_merken_5min', to_jsonb('an'::text)) where key = 'read_from' and value -> 'perf:profil_merken_5min' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'perf:profil_merken_5min' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "perf:sicherung_nur_kopf_1119",
@@ -19625,8 +19625,8 @@
   {
    "cle": "perf:start_nach_laden",
    "domaine": "perf",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/meineAbrechnungen.js (importe src/lib/imLeerlauf.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/perf-start-nach-laden.md",
    "titel": "Interrupteur `read_from[\"perf:start_nach_laden\"]` — H4 (fenêtre PERF, train 41, 14.11.2026)",
    "empfehlung": null,
@@ -19647,7 +19647,7 @@
    "risque": "clé client seule : aucune migration · PRÉCONDITION (fiche) : Pourquoi un lecteur posé et non un import : `imLeerlauf.js` est lu au démarrage, avant que la carte `read_from` du serveur soit là, et `data/backendFlag.js` tire le magasin, le client Supabase et react-query. Même forme…",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('perf:start_nach_laden', to_jsonb('an'::text)) where key = 'read_from' and value -> 'perf:start_nach_laden' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'perf:start_nach_laden' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "personal:lese_reprise_1122",
@@ -20265,8 +20265,8 @@
   {
    "cle": "planung:fahrer_fuehrerschein_warnung_1130",
    "domaine": "planung",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/einsatzsteuerung/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/planung-fahrer-fuehrerschein-warnung-1130.md",
    "titel": "`planung:fahrer_fuehrerschein_warnung_1130` — le Fahrer au permis expiré averti à la planification",
    "empfehlung": null,
@@ -20287,13 +20287,13 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('planung:fahrer_fuehrerschein_warnung_1130', to_jsonb('an'::text)) where key = 'read_from' and value -> 'planung:fahrer_fuehrerschein_warnung_1130' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'planung:fahrer_fuehrerschein_warnung_1130' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "planung:fahrzeug_tuev_warnung_1130",
    "domaine": "planung",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/einsatzsteuerung/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/planung-fahrzeug-tuev-warnung-1130.md",
    "titel": "`planung:fahrzeug_tuev_warnung_1130` — le véhicule du Fahrer au TÜV échu, averti à la planification",
    "empfehlung": null,
@@ -20314,7 +20314,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('planung:fahrzeug_tuev_warnung_1130', to_jsonb('an'::text)) where key = 'read_from' and value -> 'planung:fahrzeug_tuev_warnung_1130' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'planung:fahrzeug_tuev_warnung_1130' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "planung:fond_lesen_ohne_cas_1204",
@@ -20879,7 +20879,7 @@
    "cle": "postfach:lohn",
    "domaine": "postfach",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/lohnPostfach.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/postfach-lohn.md",
    "titel": "Runbook · Schalter `postfach:lohn` (M2.reste-non-fait · 12.11.2026 · Wortlaut 525)",
    "empfehlung": null,
@@ -21047,8 +21047,8 @@
   {
    "cle": "projekte:ist_korrektur_perioden",
    "domaine": "projekte",
-   "klasse": "PROJEKTE",
-   "klasse_warum": "Projekte / Aufträge / Nachträge / Angebote / LV / Rechnungen",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/projekte/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": null,
    "titel": null,
    "empfehlung": null,
@@ -21267,8 +21267,8 @@
   {
    "cle": "projekte:nachtrag_g24_1122",
    "domaine": "projekte",
-   "klasse": "PROJEKTE",
-   "klasse_warum": "Projekte / Aufträge / Nachträge / Angebote / LV / Rechnungen",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/projekte/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/projekte-nachtrag-g24-1122.md",
    "titel": "Runbook · Schalter `projekte:nachtrag_g24_1122` — storniert gibt den Kandidaten frei, keine negative Menge",
    "empfehlung": "22.11.2026, M8 (Nacht 21→22.11), Befund n°669 (G24, Messung E2). Nur Client, keine Migration, kein neues Recht. Standard AUS.",
@@ -21294,8 +21294,8 @@
   {
    "cle": "projekte:nachtrag_glocken_1121",
    "domaine": "projekte",
-   "klasse": "PROJEKTE",
-   "klasse_warum": "Projekte / Aufträge / Nachträge / Angebote / LV / Rechnungen",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/projekte/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/projekte-nachtrag-glocken-1121.md",
    "titel": "Runbook · Schalter `projekte:nachtrag_glocken_1121` — die Glocken eines Nachtrags enden mit ihrem Sachverhalt",
    "empfehlung": "21.11.2026, M8.projektierung (Nacht 20→21.11, Kreis Projektierung ↔ Geschäftsführung / LN-Management), Los n°12. Nur Client, keine Migration. Standard AUS.",
@@ -22581,8 +22581,8 @@
   {
    "cle": "rechte.je_konto",
    "domaine": "rechte",
-   "klasse": "DANGEREUX",
-   "klasse_warum": "change le modèle de droits / de connexion : un compte peut perdre un accès ; à tester par profil sur le staging",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/lib/lohnsaetze.js (importe src/lib/rechte.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/rechte-je-konto.md",
    "titel": "Schalter `rechte.je_konto` (M2, 12.11.2026 — Q6)",
    "empfehlung": null,
@@ -22603,7 +22603,7 @@
    "risque": "garde serveur (1 migration(s), 1re 20261113432720_m2_rechte_je_konto.sql) : la migration doit être posée · PRÉCONDITION (fiche) : NICHT EINSCHALTEN, BEVOR 20261113432720 LIEGT** (Staging, dann Prod).",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('rechte.je_konto', to_jsonb('ein'::text)) where key = 'read_from' and value -> 'rechte.je_konto' is distinct from to_jsonb('ein'::text);",
    "sql_retour": "update public.app_config set value = value - 'rechte.je_konto' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "rechte:gesundheit_lesen_katalog_1122",
@@ -22662,8 +22662,8 @@
   {
    "cle": "rechte:menue_erst_nach_tabelle",
    "domaine": "rechte",
-   "klasse": "DANGEREUX",
-   "klasse_warum": "change le modèle de droits / de connexion : un compte peut perdre un accès ; à tester par profil sur le staging",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/lib/lohnsaetze.js (importe src/lib/rechteSpeicher.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/rechte-menue-erst-nach-tabelle.md",
    "titel": "Schalter `rechte:menue_erst_nach_tabelle` (FAUTE-A2-droits-04, 13.11.2026 — OUI M1 ; Bascule : M1 / propriétaire)",
    "empfehlung": "es ist ein Menü zu viel. Das Menü zu schließen ist ein RETRAIT de vue → Schalter, Standard AUS.",
@@ -22684,7 +22684,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('rechte:menue_erst_nach_tabelle', to_jsonb('an'::text)) where key = 'read_from' and value -> 'rechte:menue_erst_nach_tabelle' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'rechte:menue_erst_nach_tabelle' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "rechte:modul_kein_gemeinsam",
@@ -23581,8 +23581,8 @@
   {
    "cle": "statistik.aktion_wartet_relesen",
    "domaine": "statistik",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/components/LohnBereich.jsx (importe src/modules/statistik/hooks.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/statistik-aktion-wartet-relesen.md",
    "titel": "Interrupteur `read_from[\"statistik.aktion_wartet_relesen\"]` — ST-11 (M2.s-wagons37b, train 41, C2b Statistik, 14.11.2026)",
    "empfehlung": null,
@@ -23603,7 +23603,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('statistik.aktion_wartet_relesen', to_jsonb('an'::text)) where key = 'read_from' and value -> 'statistik.aktion_wartet_relesen' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'statistik.aktion_wartet_relesen' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "statistik.befund_nach_abschluss",
@@ -23717,7 +23717,7 @@
    "cle": "statistik.lohn_unbekannt_export",
    "domaine": "statistik",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/statistik/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/statistik-lohn-unbekannt-export.md",
    "titel": "Interrupteur `read_from[\"statistik.lohn_unbekannt_export\"]` — GF-10 (train 41, couloir C2a, K4-Lücke G15)",
    "empfehlung": null,
@@ -23743,8 +23743,8 @@
   {
    "cle": "statistik.perioden_berlin_tag",
    "domaine": "statistik",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/statistik/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/statistik-perioden-berlin-tag.md",
    "titel": "Interrupteur `read_from[\"statistik.perioden_berlin_tag\"]` — ST-06 (train 41, couloir C2a)",
    "empfehlung": null,
@@ -23765,7 +23765,7 @@
    "risque": "clé client seule : aucune migration · valeur d'allumage présumée « an » (aucune comparaison lue) : vérifier dans la fiche",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('statistik.perioden_berlin_tag', to_jsonb('an'::text)) where key = 'read_from' and value -> 'statistik.perioden_berlin_tag' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'statistik.perioden_berlin_tag' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "statistik:alarm_glocken_raeumen_1121",
@@ -23824,8 +23824,8 @@
   {
    "cle": "statistik:datum_klartext",
    "domaine": "statistik",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/statistik/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/statistik-datum-klartext.md",
    "titel": "Interrupteur `read_from[\"statistik:datum_klartext\"]` — n°242 (nuit 21.11.2026, M8.projektierung, lot `m8/nuit-datum-iso-reste-1121`)",
    "empfehlung": null,
@@ -23846,7 +23846,7 @@
    "risque": "clé client seule : aucune migration · valeur d'allumage présumée « an » (aucune comparaison lue) : vérifier dans la fiche",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('statistik:datum_klartext', to_jsonb('an'::text)) where key = 'read_from' and value -> 'statistik:datum_klartext' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'statistik:datum_klartext' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "statistik:eingang_gedeckelt",
@@ -23879,7 +23879,7 @@
    "cle": "statistik:lohnkosten_server",
    "domaine": "statistik",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/components/LohnBereich.jsx (importe src/modules/statistik/lohnkosten.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/statistik-lohnkosten-server.md",
    "titel": "Interrupteur `read_from[\"statistik:lohnkosten_server\"]` — ST-12 côté client (M2.s-wagons37b, train 41, C2b Statistik, 14.11.2026)",
    "empfehlung": "fehlt / alles ausser `\"an\"` (**Standard: AUS**) | `lohnkosten_je_baustelle` gibt nichts zurück. Der Client liest wie heute `state:lohnkosten`. |",
@@ -23905,8 +23905,8 @@
   {
    "cle": "statistik:perioden_berlin_1122",
    "domaine": "statistik",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/statistik/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/statistik-perioden-berlin-1122.md",
    "titel": "Interrupteur `read_from[\"statistik:perioden_berlin_1122\"]` — G16 (M3.w6, 22.11.2026)",
    "empfehlung": null,
@@ -23929,7 +23929,7 @@
    "risque": "clé client seule : aucune migration · valeur d'allumage présumée « an » (aucune comparaison lue) : vérifier dans la fiche",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('statistik:perioden_berlin_1122', to_jsonb('an'::text)) where key = 'read_from' and value -> 'statistik:perioden_berlin_1122' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'statistik:perioden_berlin_1122' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "statistik:regeln_lesen",
@@ -23962,7 +23962,7 @@
    "cle": "statistik:teil_ablage_ehrlich_1122",
    "domaine": "statistik",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/components/LohnBereich.jsx (importe src/modules/statistik/lohnkosten.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/statistik-teil-ablage-ehrlich-1122.md",
    "titel": "Schalter `read_from[\"statistik:teil_ablage_ehrlich_1122\"]` — eine Marge ohne Lohnkosten ist keine Marge (G15 « Teil-Ablage »)",
    "empfehlung": "M3, Nacht 22.11.2026 (Paie/Statistik). Neu geschrieben aus den alten Losen n°676 (`fix/luecken-statistik`) und n°674 (`fix/cockpit-k23-kachel-luecke`), G15 « Teil-Ablage », auf der Produktion 1b24a72e31 rot gemessen. Nu…",
@@ -24156,8 +24156,8 @@
   {
    "cle": "sync:server_gewonnen_neu_lesen_1210",
    "domaine": "sync",
-   "klasse": "DANGEREUX",
-   "klasse_warum": "bascule de stockage (KV / lignes) : plan T22, pas un réglage métier",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/lib/lohnsaetze.js (importe src/lib/storage.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/sync-server-gewonnen-neu-lesen-1210.md",
    "titel": "sync:server_gewonnen_neu_lesen_1210 (client) — le serveur a gagné : l'écran reprend le Stand enregistré",
    "empfehlung": null,
@@ -24178,7 +24178,7 @@
    "risque": "clé client seule : aucune migration · valeur d'allumage présumée « an » (aucune comparaison lue) : vérifier dans la fiche",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('sync:server_gewonnen_neu_lesen_1210', to_jsonb('an'::text)) where key = 'read_from' and value -> 'sync:server_gewonnen_neu_lesen_1210' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'sync:server_gewonnen_neu_lesen_1210' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "tagesbericht:ablauf",
@@ -25525,8 +25525,8 @@
   {
    "cle": "todo:team_person_allein",
    "domaine": "todo",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/todo/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/todo-team-person-allein.md",
    "titel": "Interrupteur `read_from[\"todo:team_person_allein\"] = \"an\"` (M1.a2-gestes, AUDIT2-1113 A2-gestes-14)",
    "empfehlung": null,
@@ -25547,7 +25547,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('todo:team_person_allein', to_jsonb('an'::text)) where key = 'read_from' and value -> 'todo:team_person_allein' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'todo:team_person_allein' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "uebernahme:rueckgabe_gesperrt",
@@ -25666,8 +25666,8 @@
   {
    "cle": "ui:barrierefrei",
    "domaine": "ui",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/components/LohnBereich.jsx (importe src/modules/gemeinsam/barrierefrei.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/ui-barrierefrei.md",
    "titel": "Schalter `ui:barrierefrei` (M3.css37b, 13.11.2026 — T31 Rest, Zug 38)",
    "empfehlung": null,
@@ -25688,7 +25688,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('ui:barrierefrei', to_jsonb('an'::text)) where key = 'read_from' and value -> 'ui:barrierefrei' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'ui:barrierefrei' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "ui:bereich_pastille_ziel",
@@ -26303,8 +26303,8 @@
   {
    "cle": "unterkunft:austritt_monat_zu",
    "domaine": "unterkunft",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/unterkunft/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": null,
    "titel": null,
    "empfehlung": null,
@@ -26325,7 +26325,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('unterkunft:austritt_monat_zu', to_jsonb('an'::text)) where key = 'read_from' and value -> 'unterkunft:austritt_monat_zu' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'unterkunft:austritt_monat_zu' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "unterkunft:bett_glocke_ein_traeger_1121",
@@ -26385,7 +26385,7 @@
    "cle": "unterkunft:kaution_lohn_entscheid_1130",
    "domaine": "unterkunft",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/notifications/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/unterkunft-kaution-lohn-entscheid-1130.md",
    "titel": "`unterkunft:kaution_lohn_entscheid_1130` — Kaution → Lohn : la proposition a une réponse",
    "empfehlung": null,
@@ -26438,8 +26438,8 @@
   {
    "cle": "unterkunft:leere_eingabe_1123",
    "domaine": "unterkunft",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/unterkunft/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/unterkunft-leere-eingabe-1123.md",
    "titel": "Interrupteur `unterkunft:leere_eingabe_1123` — appelées à vide, `belegen` et `zahlungErfassen` refusent par leur nom (n°606, d3-05)",
    "empfehlung": null,
@@ -26460,7 +26460,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('unterkunft:leere_eingabe_1123', to_jsonb('an'::text)) where key = 'read_from' and value -> 'unterkunft:leere_eingabe_1123' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'unterkunft:leere_eingabe_1123' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "unterkunft:melden_nur_mit_haus_1122",
@@ -26519,8 +26519,8 @@
   {
    "cle": "unterkunft:miete_anteilig",
    "domaine": "unterkunft",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/unterkunft/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": null,
    "titel": null,
    "empfehlung": null,
@@ -26541,7 +26541,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('unterkunft:miete_anteilig', to_jsonb('an'::text)) where key = 'read_from' and value -> 'unterkunft:miete_anteilig' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'unterkunft:miete_anteilig' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "unterkunft:monat_garde",
@@ -26600,8 +26600,8 @@
   {
    "cle": "unterkunft:problem_keine_dublette",
    "domaine": "unterkunft",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/unterkunft/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/unterkunft-problem-keine-dublette.md",
    "titel": "unterkunft:problem_keine_dublette",
    "empfehlung": null,
@@ -26622,7 +26622,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('unterkunft:problem_keine_dublette', to_jsonb('an'::text)) where key = 'read_from' and value -> 'unterkunft:problem_keine_dublette' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'unterkunft:problem_keine_dublette' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "unterkunft:schreibrechte",
@@ -26654,8 +26654,8 @@
   {
    "cle": "unterkunft:tag_haus_fehlt_1123",
    "domaine": "unterkunft",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/unterkunft/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/unterkunft-tag-haus-fehlt-1123.md",
    "titel": "Interrupteur `unterkunft:tag_haus_fehlt_1123` — `tagSetzen` refuse une maison introuvable (n°606, d3-04)",
    "empfehlung": null,
@@ -26676,7 +26676,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('unterkunft:tag_haus_fehlt_1123', to_jsonb('an'::text)) where key = 'read_from' and value -> 'unterkunft:tag_haus_fehlt_1123' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'unterkunft:tag_haus_fehlt_1123' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "unterkunft:zahlung_klaerung_1130",
@@ -26710,8 +26710,8 @@
   {
    "cle": "unterkunft:zahlung_monat_fallback",
    "domaine": "unterkunft",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/unterkunft/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": null,
    "titel": null,
    "empfehlung": null,
@@ -26732,7 +26732,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('unterkunft:zahlung_monat_fallback', to_jsonb('an'::text)) where key = 'read_from' and value -> 'unterkunft:zahlung_monat_fallback' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'unterkunft:zahlung_monat_fallback' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "unterkunft:zwei_klicks_ein_eintrag_1123",
@@ -27069,8 +27069,8 @@
   {
    "cle": "verlauf:kv",
    "domaine": "verlauf",
-   "klasse": "DANGEREUX",
-   "klasse_warum": "bascule de stockage (KV / lignes) : plan T22, pas un réglage métier",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/lib/lohnsaetze.js (importe src/data/backendFlag.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/tagesbericht-aufbewahrung-loeschen.md",
    "titel": "tagesbericht:aufbewahrung_loeschen",
    "empfehlung": "Der echte Lauf (`p_ausfuehren => true`) sperrt die **16 Tabellen** der geschlossenen Liste (Stand `20261125430000`, siehe „Geschlossene Liste — 16 Tabellen und die Ablauf-Spuren“ unten; SHARE ROW EXCLUSIVE bis zum Ende …",
@@ -27098,7 +27098,7 @@
    "risque": "garde serveur (2 migration(s), 1re 20261031161400_u1_eventlog_v2.sql) : la migration doit être posée · « aus » POSÉ explicitement (retour voulu ?) : décision avant de rallumer",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('verlauf:kv', to_jsonb('aus'::text)) where key = 'read_from' and value -> 'verlauf:kv' is distinct from to_jsonb('aus'::text);",
    "sql_retour": "update public.app_config set value = value - 'verlauf:kv' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "verlauf:lohn_verdeckt",
@@ -27216,8 +27216,8 @@
   {
    "cle": "vernetzung:ausfuehrer_1217",
    "domaine": "vernetzung",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/logic.js (importe src/lib/vernetzung/leser.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/vernetzung-ausfuehrer-1217.md",
    "titel": "vernetzung:ausfuehrer_1217",
    "empfehlung": "3** : brouillon et « Ja » ; l'écriture vient seulement après le Ja ;",
@@ -27240,7 +27240,7 @@
    "risque": "garde serveur (1 migration(s), 1re 20261217120400_vernetzung_auftraege.sql) : la migration doit être posée · PRÉCONDITION (fiche) : 3** : brouillon et « Ja » ; l'écriture vient seulement après le Ja ;",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('vernetzung:ausfuehrer_1217', to_jsonb('an'::text)) where key = 'read_from' and value -> 'vernetzung:ausfuehrer_1217' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'vernetzung:ausfuehrer_1217' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "vernetzung:auto_max_1217",
@@ -27333,8 +27333,8 @@
   {
    "cle": "vernetzung:ereignis_1217",
    "domaine": "vernetzung",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/logic.js (importe src/lib/vernetzung/leser.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/vernetzung-ereignis-1217.md",
    "titel": "vernetzung:ereignis_1217",
    "empfehlung": null,
@@ -27358,7 +27358,7 @@
    "risque": "garde serveur (1 migration(s), 1re 20261217120600_vernetzung_ereignis.sql) : la migration doit être posée",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('vernetzung:ereignis_1217', to_jsonb('an'::text)) where key = 'read_from' and value -> 'vernetzung:ereignis_1217' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'vernetzung:ereignis_1217' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "vernetzung:frist_einheit_1217",
@@ -27426,8 +27426,8 @@
   {
    "cle": "vernetzung:kette_1217",
    "domaine": "vernetzung",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/logic.js (importe src/lib/vernetzung/leser.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/vernetzung-kette-1217.md",
    "titel": "vernetzung:kette_1217",
    "empfehlung": null,
@@ -27450,13 +27450,13 @@
    "risque": "garde serveur (1 migration(s), 1re 20261217120300_vernetzung_kette.sql) : la migration doit être posée",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('vernetzung:kette_1217', to_jsonb('an'::text)) where key = 'read_from' and value -> 'vernetzung:kette_1217' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'vernetzung:kette_1217' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "vernetzung:leser_1217",
    "domaine": "vernetzung",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/logic.js (importe src/lib/vernetzung/leser.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/vernetzung-leser-1217.md",
    "titel": "vernetzung:leser_1217",
    "empfehlung": null,
@@ -27479,7 +27479,7 @@
    "risque": "garde serveur (1 migration(s), 1re 20261217120100_vernetzung_leser.sql) : la migration doit être posée",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('vernetzung:leser_1217', to_jsonb('an'::text)) where key = 'read_from' and value -> 'vernetzung:leser_1217' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'vernetzung:leser_1217' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "vernetzung:luecken_geld_1217",
@@ -27847,7 +27847,7 @@
    "code_en_l": true,
    "aus_explicite": false,
    "precondition": null,
-   "risque": "clé client seule : aucune migration",
+   "risque": "clé client seule : aucune migration · ATTEND : pose m (lot 57-59 de B, 0a800931b5) : en k et l seul le pont existe, ses émetteurs (planSenden, unterkunft) arrivent avec m",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('vernetzung:pont_1218', to_jsonb('an'::text)) where key = 'read_from' and value -> 'vernetzung:pont_1218' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'vernetzung:pont_1218' where key = 'read_from';",
    "toucher": true
@@ -27855,8 +27855,8 @@
   {
    "cle": "vernetzung:schutz_regler_1217",
    "domaine": "vernetzung",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/logic.js (importe src/lib/vernetzung/leser.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/vernetzung-schutz-regler-1217.md",
    "titel": "vernetzung:schutz_regler_1217",
    "empfehlung": null,
@@ -27880,7 +27880,7 @@
    "risque": "garde serveur (1 migration(s), 1re 20261217120200_vernetzung_schutz_regler.sql) : la migration doit être posée",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('vernetzung:schutz_regler_1217', to_jsonb('an'::text)) where key = 'read_from' and value -> 'vernetzung:schutz_regler_1217' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'vernetzung:schutz_regler_1217' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "vernetzung:wirkung_geld_1217",
@@ -28436,7 +28436,7 @@
    "cle": "verwaltung:loehne_nicht_purgen",
    "domaine": "verwaltung",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/lib/lohnsaetze.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/verwaltung-loehne-nicht-purgen.md",
    "titel": "Schalter `read_from[\"verwaltung:loehne_nicht_purgen\"]` — die Verwaltung entfernt die Lohnfelder nicht mehr aus dem Blob (VW-15)",
    "empfehlung": "fehlt / alles außer `\"an\"` (**Standard: AUS**) | Genau wie heute : der Blob wird wie bisher ohne die Lohnfelder abgelegt. Nichts ändert sich. |",
@@ -28736,8 +28736,8 @@
   {
    "cle": "verwaltung:urlaub_saisie_fest",
    "domaine": "verwaltung",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/bueroPersonal.js (importe src/modules/verwaltung/urlaubSaisieFest.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/verwaltung-urlaub-saisie-fest.md",
    "titel": "Urlaub: der Anspruch ist die Eingabe (`verwaltung:urlaub_saisie_fest`)",
    "empfehlung": null,
@@ -28758,7 +28758,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('verwaltung:urlaub_saisie_fest', to_jsonb('ein'::text)) where key = 'read_from' and value -> 'verwaltung:urlaub_saisie_fest' is distinct from to_jsonb('ein'::text);",
    "sql_retour": "update public.app_config set value = value - 'verwaltung:urlaub_saisie_fest' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "verwaltung:urlaub_unter_minimum",
@@ -28876,8 +28876,8 @@
   {
    "cle": "zahlfeld:illisible_zurueck",
    "domaine": "zahlfeld",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/components/AzkEinstellungen.jsx (importe src/components/ZahlFeld.jsx) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/urlaub-nicht-negativ-1201.md",
    "titel": "urlaub:nicht_negativ_1201 — cases Urlaub : Anspruch et Genommen ≥ 0",
    "empfehlung": null,
@@ -28900,7 +28900,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('zahlfeld:illisible_zurueck', to_jsonb('an'::text)) where key = 'read_from' and value -> 'zahlfeld:illisible_zurueck' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'zahlfeld:illisible_zurueck' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "ze:sakra_rolle_knoepfe_aus",
@@ -28962,8 +28962,8 @@
   {
    "cle": "zeit:ist_bestreiten_1121",
    "domaine": "zeit",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/antraege/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/zeit-ist-bestreiten-1121.md",
    "titel": "zeit:ist_bestreiten_1121",
    "empfehlung": null,
@@ -28986,7 +28986,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('zeit:ist_bestreiten_1121', to_jsonb('an'::text)) where key = 'read_from' and value -> 'zeit:ist_bestreiten_1121' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'zeit:ist_bestreiten_1121' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "zeit:ist_hinweis_strikt",
@@ -29076,7 +29076,7 @@
    "cle": "zeit:lohn_pause_deklariert_1122",
    "domaine": "zeit",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/lib/lohnPauseDeklariert.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/zeit-lohn-pause-deklariert-1122.md",
    "titel": "Interrupteur `zeit:lohn_pause_deklariert_1122` — la pause DÉCLARÉE dans la paie (lot paie n°1012, décision M3 j3ot)",
    "empfehlung": null,
@@ -29134,8 +29134,8 @@
   {
    "cle": "zeit:nachmeldung_reklamation",
    "domaine": "zeit",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/zeitMeldung/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/zeit-nachmeldung-reklamation.md",
    "titel": "Interrupteur · `zeit:nachmeldung_reklamation` — le Mitarbeiter déclare un jour non planifié et réclame une heure (T05)",
    "empfehlung": "Aucune migration.** **Standard AUS.**",
@@ -29156,7 +29156,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('zeit:nachmeldung_reklamation', to_jsonb('an'::text)) where key = 'read_from' and value -> 'zeit:nachmeldung_reklamation' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'zeit:nachmeldung_reklamation' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "zeit:schicht_fahrt_nachtrag",
@@ -29188,8 +29188,8 @@
   {
    "cle": "zeit:zf_mineurs",
    "domaine": "zeit",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/lib/lohnSchalter1114.js (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/zeit-zf-mineurs.md",
    "titel": "Interrupteur `zeit:zf_mineurs` (T41 · P1 P17 · ZF-mineurs)",
    "empfehlung": null,
@@ -29210,13 +29210,13 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('zeit:zf_mineurs', to_jsonb('an'::text)) where key = 'read_from' and value -> 'zeit:zf_mineurs' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'zeit:zf_mineurs' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "zeitbefund:abrechnung_ohne_sid",
    "domaine": "zeitbefund",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/istGilt.js (importe src/modules/zeitbefund/adapter.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-zb-fremd-schreiben-1118.md",
    "titel": "Interrupteur `lohn:zb_fremd_schreiben_1118` — state:zeitbefunde : sur l'entrée d'un collègue, le Mitarbeiter n'écrit que la Meldung (18.11.2026, HOTFIX)",
    "empfehlung": "Un client d'AVANT (onglet resté ouvert sur l'ancien bundle) verrait sa Meldung refusée sur l'entrée d'un collègue sous AN : c'est pourquoi on allume seulement après le déploiement.",
@@ -29247,8 +29247,8 @@
   {
    "cle": "zeitbefund:anwesen_folgt_person_1121",
    "domaine": "zeitbefund",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/istGilt.js (importe src/modules/zeitbefund/adapter.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/zeitbefund-anwesen-folgt-person-1121.md",
    "titel": "Interrupteur `zeitbefund:anwesen_folgt_person_1121` — la présence suit la PERSONNE, pas la case (21.11.2026)",
    "empfehlung": null,
@@ -29271,7 +29271,7 @@
    "risque": "clé client seule : aucune migration · valeur d'allumage présumée « an » (aucune comparaison lue) : vérifier dans la fiche",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('zeitbefund:anwesen_folgt_person_1121', to_jsonb('an'::text)) where key = 'read_from' and value -> 'zeitbefund:anwesen_folgt_person_1121' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'zeitbefund:anwesen_folgt_person_1121' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "zeitbefund:durchfuehrung_erwartet_pflicht_1121",
@@ -29362,7 +29362,7 @@
    "cle": "zeitbefund:ist_folgt_person",
    "domaine": "zeitbefund",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/istGilt.js (importe src/modules/zeitbefund/adapter.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/lohn-gruppe-maid-1122-releve-noms.md",
    "titel": "Relevé des lectures PAR NOM restantes dans les chemins de paie (M3.w13, 22.11.2026)",
    "empfehlung": null,
@@ -29393,8 +29393,8 @@
   {
    "cle": "zeitbefund:ist_glocke_rueckwirkend_sammeln",
    "domaine": "zeitbefund",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/zeitbefund/repository.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/zeitbefund-ist-glocke-rueckwirkend-sammeln.md",
    "titel": "Schalter `read_from[\"zeitbefund:ist_glocke_rueckwirkend_sammeln\"]` — rückwirkende Ist-Zeiten: eine Glocke je Autor und Erfassungstag",
    "empfehlung": "fehlt / alles ausser `\"an\"` (**Standard: AUS**) | genau wie heute: eine Glocke je Zelle. |",
@@ -29415,7 +29415,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('zeitbefund:ist_glocke_rueckwirkend_sammeln', to_jsonb('an'::text)) where key = 'read_from' and value -> 'zeitbefund:ist_glocke_rueckwirkend_sammeln' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'zeitbefund:ist_glocke_rueckwirkend_sammeln' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "zeitbefund:ma_lohn_glocke_1130",
@@ -30285,8 +30285,8 @@
   {
    "cle": "zwilling:katalog_1204",
    "domaine": "zwilling",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/lohn/einstellungen/LohnEinstellungen.jsx (importe src/lib/zwilling/katalog.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/zwilling-katalog-1204.md",
    "titel": "Schalter `zwilling:katalog_1204` — Der Katalog des Zwillings auf dem Stand vom 04.12 (Los T13)",
    "empfehlung": "Schlüssel **nur Client** (`read_from`), Standard AUS (Schlüssel fehlt). Nur « an » schaltet ein (`schalterAn`).",
@@ -30307,7 +30307,7 @@
    "risque": "clé client seule : aucune migration",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('zwilling:katalog_1204', to_jsonb('an'::text)) where key = 'read_from' and value -> 'zwilling:katalog_1204' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'zwilling:katalog_1204' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "zwilling:katalog_ueberall_1213",
@@ -30608,7 +30608,7 @@
    "cle": "zwilling:lohn_pruefung_1213",
    "domaine": "zwilling",
    "klasse": "PAIE",
-   "klasse_warum": "touche la paie (nom de clé ou titre de fiche)",
+   "klasse_warum": "lue par src/modules/lohn/components/PruefassistentPanel.jsx (importe src/modules/zwillingZustand/lohnPruefung.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": null,
    "titel": null,
    "empfehlung": null,
@@ -31242,8 +31242,8 @@
   {
    "cle": "zwilling:q5_t7_1213",
    "domaine": "zwilling",
-   "klasse": "CONCEPT/V2",
-   "klasse_warum": "fonction (concept, V2, module)",
+   "klasse": "PAIE",
+   "klasse_warum": "lue par src/modules/abwesenheit/components/AbwesenheitenView.jsx (importe src/modules/arbeitsunfall/logic.js) (chemin de paie de la règle 1217) : effet sur la paie non exclu",
    "fiche": "docs/schalter/zwilling-q5-t7-1213.md",
    "titel": "zwilling:q5_t7_1213",
    "empfehlung": null,
@@ -31266,7 +31266,7 @@
    "risque": "garde serveur (2 migration(s), 1re 20261213627100_q5_t7_szenario_genau.sql) : la migration doit être posée",
    "sql_ein": "update public.app_config set value = value || jsonb_build_object('zwilling:q5_t7_1213', to_jsonb('an'::text)) where key = 'read_from' and value -> 'zwilling:q5_t7_1213' is distinct from to_jsonb('an'::text);",
    "sql_retour": "update public.app_config set value = value - 'zwilling:q5_t7_1213' where key = 'read_from';",
-   "toucher": true
+   "toucher": false
   },
   {
    "cle": "zwilling:q6_konzept_1213",
@@ -32866,10 +32866,10 @@
     "ohne_mindest": 0
    }
   },
-  "was": "Mindestbestand je Artikel (PSA in state:verwaltung.psaArtikel[].mindest ; Material in state:material.artikel[].mindest) : un Artikel ohne Mindestbestand löst nie « Bestand niedrig » aus.",
+  "was": "Mindestbestand je Artikel (PSA in state:verwaltung.psaArtikel[].mindest ; Material in state:material.inventar[].mindest (src/modules/material/repository.js:8)) : un Artikel ohne Mindestbestand löst nie « Bestand niedrig » aus.",
   "vorschlag": "pas de valeur inventée : la Material-/PSA-Verantwortung saisit le Mindestbestand des articles comptés « ohne_mindest » (écran Material / PSA) ; source = consommation réelle (Ausgaben der letzten 90 Tage), pas le code",
   "sql_ein": null,
-  "hinweis": "la sonde lit psaArtikel dans state:verwaltung et artikel dans state:material ; 0 article des deux côtés en prod = rien d'enregistré à ces chemins (ou les articles Material vivent ailleurs) : à confirmer avant de conclure « rien à régler »"
+  "hinweis": "la 1re sonde (20:30Z) lisait state:material.artikel, chemin FAUX : les articles Material vivent dans state:material.inventar[] (repository.js:8) ; sonde corrigée, à relancer pour la partie ⑥"
  },
  "signale": [
   {
@@ -36129,7 +36129,7 @@
   },
   "2-concept-v2.sql": {
    "titre": "CONCEPT/V2, code en prod, sans précondition",
-   "cles": 4
+   "cles": 1
   },
   "3-precondition.sql": {
    "titre": "HOTFIX/FIX et CONCEPT/V2 avec PRÉCONDITION de fiche (à vérifier une à une ; fichier en rollback)",
@@ -36138,6 +36138,10 @@
   "4-apres-pose-l.sql": {
    "titre": "HOTFIX/FIX et CONCEPT/V2 dont le code n'est pas encore en prod : après la pose l",
    "cles": 4
+  },
+  "6-apres-pose-m.sql": {
+   "titre": "clés dont le code complet n'arrive qu'avec la pose m",
+   "cles": 1
   },
   "5-planspiel.sql": {
    "titre": "PLANSPIEL innen : après la pose qui le contient",

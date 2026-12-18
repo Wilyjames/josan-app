@@ -49,7 +49,7 @@ select jsonb_build_object(
                                                                  then nullif(s.value, '')::jsonb -> 'psaArtikel' else '[]'::jsonb end) a
              where s.key = 'state:verwaltung' and coalesce(a ->> 'deletedAt', '') = ''),
     'material', (select jsonb_build_object('gesamt', count(*), 'ohne_mindest', count(*) filter (where coalesce(a ->> 'mindest', '') in ('', '0')))
-              from public.app_state s, jsonb_array_elements(case when jsonb_typeof(nullif(s.value, '')::jsonb -> 'artikel') = 'array'
-                                                                 then nullif(s.value, '')::jsonb -> 'artikel' else '[]'::jsonb end) a
+              from public.app_state s, jsonb_array_elements(case when jsonb_typeof(nullif(s.value, '')::jsonb -> 'inventar') = 'array'
+                                                                 then nullif(s.value, '')::jsonb -> 'inventar' else '[]'::jsonb end) a
              where s.key = 'state:material' and coalesce(a ->> 'deletedAt', '') = ''))
 ) as ist;

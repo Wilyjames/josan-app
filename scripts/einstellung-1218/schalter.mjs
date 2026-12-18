@@ -83,7 +83,7 @@ export function schalterInventar(w) {
     if (!ein) { ein = "an"; einQuelle = "présumé (convention schalterAn)"; }
     const zeile = zeilen.size ? [...zeilen] : ["read_from"];
     if (nots) { ein = (e.defaults[0] || {}).standard || "an"; einQuelle = "Notschalter : absente = « an » par défaut (coalesce dans la migration), seule « aus » coupe"; }
-    out.push({ k, ein, einQuelle, standardAn: nots, autresValeurs: kand.slice(1).map(([v]) => v), zeile, migrations: migs, client: clients.slice(0, 4), fiche: f ? `docs/schalter/${f.n}` : null, ficheTexte: f ? f.s : "", keySet });
+    out.push({ k, ein, einQuelle, standardAn: nots, autresValeurs: kand.slice(1).map(([v]) => v), zeile, migrations: migs, client: clients.slice(0, 4), clientAlle: clients, fiche: f ? `docs/schalter/${f.n}` : null, ficheTexte: f ? f.s : "", keySet });
   }
   return out;
 }
