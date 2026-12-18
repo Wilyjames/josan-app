@@ -11,7 +11,7 @@ allumages de COORD : `hotfix:chiffres_c5_1217` et `hotfix:signal_trous_1217` (20
 (22:19:22Z pour la dernière).
 
 **Relevé** : les 77 fiches `docs/schalter/*.md` ajoutées à partir du 16.12 dans la pose l. Pour chacune, j'ai pris sa clé et je
-l'ai comparée à l'état de prod ci-dessus : 48 sont déjà `an`, **29 sont absentes**.
+l'ai comparée à l'état de prod ci-dessus : 47 sont déjà `an` (dont les 7 allumages de COORD), **30 sont absentes** : 28 clés `read_from` (ci-dessous) et 2 fiches qui ne sont pas des clés (§ E).
 - **Le critère littéral « Empfehlung: an » ne suffit pas.** Dans la pose l, seule `fix:v2_geld_sicht_1218` l'écrit, et elle est
   allumée. Les autres fiches de la pose l ne donnent pas de recommandation écrite : elles décrivent la clé, son retour et son
   banc.
@@ -34,8 +34,8 @@ B.1 et B.15.
 
 | # | Clé | Nature | Côté | Prérequis (doivent être `an`) |
 |---|-----|--------|------|-------------------------------|
-| A.1 | `stammdaten:ma_anlage_1218` | **correctif** (PRIORITÄT 1, panel Mitarbeiter) | client | — |
-| A.2 | `fix:abwesenheit_fremd_maid_1218` | **correctif** (sécurité) | **client + serveur** (greffe 470000) | — |
+| A.1 | `stammdaten:ma_anlage_1218` | **correctif** (PRIORITÄT 1, panel Mitarbeiter) | client | — · **EN ATTENTE** : recette MA sur le staging (COORD 22:36) |
+| A.2 | `fix:abwesenheit_fremd_maid_1218` | **correctif** (sécurité) | **client + serveur** (greffe 470000) | — · **FAIT** 22:26:03Z, staging puis prod |
 | B.1 | `concept:v2_echte_daten_1217` | fonction (V2 sur données réelles) — **décision** | client | — |
 | B.2 | `concept:v2_ecran_lage_1217` | fonction (écran) | client | — |
 | B.3 | `concept:v2_ecran_lage_voll_1218` | fonction (écran) | client | B.2 |
@@ -122,6 +122,8 @@ select count(*) as tabellen from pg_class c join pg_namespace n on n.oid = c.rel
 
 ### A.1 `stammdaten:ma_anlage_1218` (client seulement) — à allumer
 
+**EN ATTENTE (COORD 22:36)** : pas allumée à l'aveugle. Il faut d'abord la recette MA sur le staging, avec un identifiant admin de test.
+
 **Effet** : demande PRIORITÄT 1 de la Chefin (« le panel où on enregistre les Mitarbeiter, rien ne fonctionne ») :
 - **« + Mitarbeiter »** ouvre un brouillon.
 - **Le nom** s'écrit au blur, à Entrée, et au démontage ou à la fermeture de page. Il ne se perd plus si l'on quitte la vue
@@ -149,6 +151,8 @@ update public.app_config set value = value - 'stammdaten:ma_anlage_1218' where k
 Les cellules et gestes d'avant, octet pour octet.
 
 ### A.2 `fix:abwesenheit_fremd_maid_1218` (client ET serveur ; greffe `20261218470000_abwesenheit_fremd_maid.sql`) — à allumer
+
+**FAIT — allumée par COORD à 22:26:03Z, staging puis prod.** Contrôle avant : greffe = true, droits fermés. Smoke 8/8.
 
 **Effet** : avec deux fiches au même nom, l'une pouvait demander l'annulation ou la réduction de l'Urlaub accordé de l'autre :
 `state:antraege` se garde par le **nom**. AN : une ligne qui porte un `maId` n'est à soi que pour la session de **cette**
