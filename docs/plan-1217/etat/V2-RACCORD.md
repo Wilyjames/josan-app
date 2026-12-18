@@ -58,29 +58,21 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   Rouge PRÉEXISTANT hors périmètre : hotfix-profil-1213-transversal-pglite 1 failed/21 (garde « droles » : adminTuer.js,
   vernetzung/ich.js, zugangTuer.js — fichiers de la base, non touchés). Build factice rc 0, 139 assets, 0 hôte.
 
-- LOT 5 PRÊT @ 4868f05092 (reprise/v2-raccord-l5-1218), signalé à la coordination.
-- LOT 6 (16.1–16.2, 16.7), branche reprise/v2-raccord-l6-1218 (depuis 4868f05092) : `lauf` (echt.js) = UN calcul mémorisé par
-  version d'état + jour (cache 4) pour écrans, Meine Signale (MZ, Terrain compris) et Josan ; `v2Lage` (lage.js) = enveloppe
-  commune (date, fenêtre, sources manquantes, variante, rechnungsId) ; `fuerBaustelle` filtre après calcul ; registre VERBRAUCHER
-  (Selbst : propre trace d'autonomie, id de dossier commun quand le serveur le portera). Fiche echte-daten complétée, REGISTRE régénéré.
-  Tests UTC + Berlin : lot6-konvergenz-1218 10/10, lot5 17/17, ecrans-echt-1218 20/20, ecrans-echt chromium 4/4, keine-paie 131/131,
-  registre 6/6. Build factice rc 0, 139 assets, 0 hôte.
-
-- LOT 6 PRÊT @ ee056bbba6 (reprise/v2-raccord-l6-1218), signalé.
-- LOT 7 (16.4), branche reprise/v2-raccord-l7-1218 (depuis ee056bbba6) : rechnen.js `rechnenSchrittweise` (premier résultat,
-  Doppelbelegungen une à une, Vergleich P1, Krise ; pause entre étapes, progression, Abbrechen → Teilergebnis qualifié,
-  neueAnfrage → veraltet, durées) ; cache des dérivés (doppelt, P1 ; P1 = P0 sans poste ouvert) ; Fortschritt.jsx (bande,
-  Abbrechen / Weiter rechnen ; ≤ 40 Schichten : direct) ; mess/grosseWelt.js (état inventé déterministe) ;
-  scripts/v2-mess/messen.mjs → docs/v2-1217/perf/MESSUNG-16-4.md (20 runs/taille) : premier résultat p95 134 ms / 1184 ms /
-  2718 ms (klein / réaliste 30 Baustellen-90 pers. / groß) < 5 s ; relecture cache p95 ≤ 7 ms ; bloc le plus long p95 1184 ms
-  (réaliste) : cible 300 ms NON atteinte (pas « Plan prüfen » d'un tenant → Worker ou recalcul partiel 16.8).
-  Tests UTC + Berlin : lot7-rechnen 8/8, lot7-fortschritt chromium 4/4 (12 captures fortschritt-*), ecrans-echt chromium 4/4,
-  ecrans-echt 20/20, lot6 10/10, lot5 17/17, keine-paie 133/133, registre 6/6, anschluss-lesen 19/19. Build rc 0, 139 assets, 0 hôte.
+- 18.12 15:44 : reçu (en retard) « LOT 4b avant LOT 6 » ; LOT 6 (ee056bbba6) et LOT 7 (b4d6821fb0) déjà livrés, signalés.
+- LOT 4b parties 1–2, branche reprise/v2-raccord-juges-1218 (depuis pose-1217-k 0879ecaa5a) : anschluss/juges/ — qualifikationAm,
+  abwesendAm (oui/non, jamais le motif), inSchulungAm, sans paie (briques pures funktionen/scheinTitel/sipo425/abwesenheit-regeln/format/
+  dates), table FUNKTION_SCHEIN recopiée + gardée contre le texte source ; 55 cas d'équivalence à attendus explicites (_faelle.js :
+  Q01–Q22, A01–A24, S01–S09) ; RICHTER_OHNE_LOHN injecté dans echtLesen → Qualifikationen/Abwesenheiten « gelesen ».
+  « bereit » encore impossible : Mitarbeiter-Dokumente (maPlanbar) et Schulungen (données hors hôte) ; bandeau + Krise + Josan le disent.
+  registre.mjs : sous-dossiers ansicht/<x>/schalter.js → une fonction (ansicht/selbst de V2-SELBST).
+  Tests UTC + Berlin : juges 58/58, ecrans-echt 21/21, ecrans-echt chromium 4/4, lot5 17/17, anschluss-lesen 19/19, registre 6/6.
+  Rouge PRÉEXISTANT : keine-paie × ansicht/selbst/porten.js (V2-SELBST cd0f8379ba → modules/lohn/lohnGruppeQuelle.js…).
+  Build rc 0, 139 assets, 0 hôte.
 
 ## PRÉSENT
-- LOTS 5, 6, 7 livrés ; file d'attente vide ; en attente de la coordination.
+- LOT 4b partie 3 (relais Fahrzeuge/Unterkunft/Material/Büro/Katalog) : recherche des hôtes qui tiennent ces données.
 
 ## FUTUR
-- Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).
+- LOT 6 convergence (écrans, Selbst, MZ, Terrain → anschluss) ; LOT 7 performance 16.4 (progression, interruption, p50/p95).
 - Si la coordination le veut : rendre Qualifikationen/Abwesenheiten lisibles sans la paie (juges purs ou lecture serveur), et passer
   Fuhrpark/Unterkunft/Material au relais (hôte hors v2 → ligne complétée), pour que « bereit » devienne possible.
