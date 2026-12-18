@@ -3,9 +3,8 @@
 // matériel et Fahrzeuge sous chaque Schicht, Unterkunft en bandeau (période + belegt, jamais le lieu).
 // Lecture seule : aucun geste nouveau, les seuls liens sont ceux du lecteur (<a href>). Clé planspiel:innen_ansicht_1218 (AUS),
 // lue par l'hôte. Rien d'importé hors de lesen/** et react.
-import React from "react";
 import InnenAnsicht from "./InnenAnsicht.jsx";
-import { SPEZIAL_CSS, wochenTage, kwText, zeitraum, tagKurz, liste, gelesen, NICHT_GELESEN, NICHT_GEMESSEN } from "./_spezial.js";
+import { SPEZIAL_CSS, wochenTage, kwText, zeitraum, liste, gelesen, NICHT_GELESEN, NICHT_GEMESSEN } from "./_spezial.js";
 
 function Menge({ m }) {
   const zahlTxt = typeof m.menge === "number" && Number.isFinite(m.menge) ? `${m.menge}${m.einheit ? " " + m.einheit : ""}` : NICHT_GEMESSEN;
@@ -13,7 +12,7 @@ function Menge({ m }) {
 }
 
 export function SchichtKarte({ s }) {
-  const zeit = s.von || s.bis ? `${s.von || "—"}–${s.bis || "—"} Uhr` : "Zeit nicht gemessen";
+  const zeit = s.von || s.bis ? `${s.von || "—"}–${s.bis || "—"}` : "Zeit nicht gemessen";
   const kopf = (
     <>
       <div><strong>{zeit}</strong>{s.kasten != null ? <span className="p3a-leise"> · Kasten {s.kasten}</span> : null}</div>
@@ -31,14 +30,14 @@ export function SchichtKarte({ s }) {
 }
 
 /** Frise de la semaine : un bloc par jour ; sur téléphone (390 de large) les jours s'empilent. */
-export function BaustelleFrise({ innen, thema }) {
+export function BaustelleFrise({ innen }) {
   const o = innen && innen.objekte && !Array.isArray(innen.objekte) ? innen.objekte : {};
   const tage = wochenTage(innen && innen.kw);
   const heute = innen && innen.stand && typeof innen.stand === "object" ? innen.stand.heute : null;
   const schichten = liste(o.schichten);
   const unterkunft = o.unterkunft;
   return (
-    <div className="p3a" data-thema={thema || undefined} data-teil="baustelle-frise">
+    <div className="p3a" data-teil="baustelle-frise">
       <style>{SPEZIAL_CSS}</style>
       <div className="p3a-band" aria-label="Unterkunft">
         <strong>Unterkunft</strong>
@@ -68,6 +67,5 @@ export function BaustelleFrise({ innen, thema }) {
 
 /** La vue Baustelle complète : InnenAnsicht (PLANSPIEL-2) + la frise en tête. */
 export default function BaustelleAnsicht(props) {
-  const { innen, thema } = props;
-  return <InnenAnsicht {...props} vorObjekten={<BaustelleFrise innen={innen} thema={thema} />} />;
+  return <InnenAnsicht {...props} vorObjekten={<BaustelleFrise innen={props.innen} />} />;
 }

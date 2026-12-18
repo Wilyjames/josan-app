@@ -44,15 +44,33 @@ export function nameVon(innen, id) {
   return typeof n === "string" && n.trim() ? n : "Mitarbeiter";
 }
 
-/** Feuille de style des vues spéciales : rem seulement (1px pour les traits), clair / sombre, focus visible. */
+/** Lit la sortie du lecteur : Kästen, Schichten par Kasten et par jour, personnes, Sperren. */
+export function wochenplanGitter(innen) {
+  const objekte = liste(innen && innen.objekte), links = liste(innen && innen.links);
+  const kaesten = objekte.filter((o) => o.art === "kasten");
+  const schichten = objekte.filter((o) => o.art === "schicht");
+  const woche = objekte.find((o) => o.art === "woche") || null;
+  const imKasten = new Map(links.filter((l) => l.art === "im_kasten").map((l) => [l.von, l.nach]));
+  const personen = (sid) => links.filter((l) => l.von === sid && /^eingeteilt/.test(l.art))
+    .map((l) => ({ name: nameVon(innen, l.nach), gesperrt: l.art === "eingeteilt_gesperrt" }));
+  const sperren = objekte.filter((o) => o.art === "sperre").map((o) => {
+    const l = links.find((x) => x.von === o.id && x.art === "gesperrt");
+    return { tag: o.werte && o.werte.tag, name: l ? nameVon(innen, l.nach) : "Mitarbeiter" };
+  });
+  const zeilen = kaesten.map((k) => ({
+    kasten: k,
+    schichten: schichten.filter((s) => imKasten.get(s.id) === k.id).map((s) => ({ ...s, personen: personen(s.id) })),
+  }));
+  return { zeilen, woche, sperren };
+}
+
+/** Feuille de style des vues spéciales : rem seulement (1px pour les traits), focus visible. Couleurs = jetons --pi-* de
+ *  stil.js (PLANSPIEL-2) : le thème clair / sombre suit InnenAnsicht ; repli = jetons clairs de l'app. */
 export const SPEZIAL_CSS = `
-.p3a{--p3a-grund:#ffffff;--p3a-flaeche:#f4f6f8;--p3a-text:#1b2430;--p3a-leise:#5a6675;--p3a-linie:#d5dbe3;
-  --p3a-ok:#1f7a4d;--p3a-ok-grund:#e3f4ea;--p3a-luecke:#a4461b;--p3a-luecke-grund:#fbe9df;--p3a-aus:#6b7280;--p3a-aus-grund:#eceef1;
-  --p3a-akzent:#1d5fbf;color:var(--p3a-text);font-size:1rem;line-height:1.4}
-.p3a[data-thema=dunkel]{--p3a-grund:#141a22;--p3a-flaeche:#1d2530;--p3a-text:#e8edf3;--p3a-leise:#a3afbd;--p3a-linie:#334052;
-  --p3a-ok:#6fd29c;--p3a-ok-grund:#173827;--p3a-luecke:#f2a27a;--p3a-luecke-grund:#3e2418;--p3a-aus:#a3a9b3;--p3a-aus-grund:#2a313b;--p3a-akzent:#7fb0ff}
-@media (prefers-color-scheme: dark){.p3a:not([data-thema=hell]){--p3a-grund:#141a22;--p3a-flaeche:#1d2530;--p3a-text:#e8edf3;--p3a-leise:#a3afbd;--p3a-linie:#334052;
-  --p3a-ok:#6fd29c;--p3a-ok-grund:#173827;--p3a-luecke:#f2a27a;--p3a-luecke-grund:#3e2418;--p3a-aus:#a3a9b3;--p3a-aus-grund:#2a313b;--p3a-akzent:#7fb0ff}}
+.p3a{--p3a-grund:var(--pi-hoch,#FBFAF6);--p3a-flaeche:var(--pi-fl,#FFFFFF);--p3a-text:var(--pi-tinte,#1C2027);--p3a-leise:var(--pi-leise,#5F6672);
+  --p3a-linie:var(--pi-ln,#E6E1D6);--p3a-akzent:var(--pi-akzent,#8A6A1F);--p3a-ok:var(--pi-ok,#2A6B45);--p3a-luecke:var(--pi-warn,#7A5A12);--p3a-aus:var(--pi-leise,#5F6672);
+  --p3a-ok-grund:color-mix(in srgb,var(--p3a-ok) 16%,transparent);--p3a-luecke-grund:color-mix(in srgb,var(--p3a-luecke) 18%,transparent);
+  --p3a-aus-grund:color-mix(in srgb,var(--p3a-aus) 16%,transparent);color:var(--p3a-text);font-size:1rem;line-height:1.4}
 .p3a *{box-sizing:border-box}
 .p3a h3{font-size:1.05rem;margin:0 0 .5rem}
 .p3a h4{font-size:.95rem;margin:0 0 .35rem}

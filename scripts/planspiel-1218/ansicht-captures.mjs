@@ -21,12 +21,12 @@ const bankPlugin = {
     if (id !== "\0" + EINSTIEG) return null;
     return `import React from "react"; import { createRoot } from "react-dom/client";
 import BaustelleAnsicht from "${A}/baustelle.jsx"; import MitarbeiterAnsicht from "${A}/mitarbeiter.jsx"; import WochenplanAnsicht from "${A}/wochenplan.jsx";
-import { bank } from "${A}/__tests__/bankdaten.js";
+import { bank } from "${A}/__tests__/bankdaten.js"; import { JETONS } from "${A}/stil.js";
 const p = new URLSearchParams(location.search); const d = p.get("d"), thema = p.get("thema");
 const V = { baustelle: BaustelleAnsicht, mitarbeiter: MitarbeiterAnsicht, wochenplan: WochenplanAnsicht }[d];
 document.documentElement.style.colorScheme = thema === "dunkel" ? "dark" : "light";
-document.body.style.background = thema === "dunkel" ? "#141a22" : "#ffffff"; document.body.style.margin = "0"; document.body.style.fontFamily = "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif";
-createRoot(document.getElementById("w")).render(React.createElement("main", { style: { padding: "1rem", maxWidth: "90rem", margin: "0 auto" } },
+document.body.style.background = thema === "dunkel" ? JETONS.dunkel.grund : JETONS.hell.grund; document.body.style.margin = "0";
+createRoot(document.getElementById("w")).render(React.createElement("main", { style: { padding: "0", maxWidth: "90rem", margin: "0 auto" } },
   React.createElement(V, { innen: bank("chefin")[d], thema, pfad: [{ titel: "Stadt", ziel: "stadt" }, { titel: d }] })));`;
   },
   configureServer(server) {
@@ -57,11 +57,11 @@ for (const d of ["baustelle", "mitarbeiter", "wochenplan"]) for (const breite of
   const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
   await page.keyboard.press("Tab");
   const fokus = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const s = getComputedStyle(e); return s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0; });
-  const datei = path.join(OUT, `${d}-${breite}-${thema}.png`);
+  const datei = path.join(OUT, `${d}-${thema}-${breite}.png`);
   await page.screenshot({ path: datei, fullPage: true });
   befunde.push({ datei: path.relative(WURZEL, datei), d, breite, thema, horizontal: m.sw > m.cw, fokusSichtbar: fokus, fehler });
   await ctx.close();
 }
 await browser.close(); await server.close();
-fs.writeFileSync(path.join(OUT, "messungen.json"), JSON.stringify({ fremdeHosts: fremd, befunde }, null, 1) + "\n");
+fs.writeFileSync(path.join(OUT, "messungen-p3.json"), JSON.stringify({ fremdeHosts: fremd, befunde }, null, 1) + "\n");
 console.log(JSON.stringify({ fremd: fremd.length, horizontal: befunde.filter((b) => b.horizontal).map((b) => b.datei), fehler: befunde.flatMap((b) => b.fehler), fokus: befunde.map((b) => b.fokusSichtbar) }));

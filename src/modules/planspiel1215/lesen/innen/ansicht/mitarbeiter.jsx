@@ -2,7 +2,6 @@
 // La semaine de la personne (Schichten, Baustellen), ses Anträge (jamais de paie : le lecteur les retire), son Unterkunft
 // (période seulement, jamais le lieu), sa Fahrgemeinschaft. Absence : « abwesend », jamais le motif.
 // Lecture seule. Clé planspiel:innen_ansicht_1218 (AUS), lue par l'hôte.
-import React from "react";
 import InnenAnsicht from "./InnenAnsicht.jsx";
 import { SPEZIAL_CSS, wochenTage, kwText, zeitraum, tagKurz, liste, gelesen, NICHT_GELESEN } from "./_spezial.js";
 
@@ -18,11 +17,11 @@ function Abschnitt({ titel, wert, leer, children }) {
 }
 
 /** La semaine d'une personne : 7 jours, puis Anträge, Unterkunft, Fahrgemeinschaft. */
-export function MitarbeiterWoche({ ma, kw, heute, thema }) {
+export function MitarbeiterWoche({ ma, kw, heute }) {
   const tage = wochenTage(kw);
   const schichten = ma.schichten;
   return (
-    <div className="p3a" data-thema={thema || undefined} data-teil="mitarbeiter-woche">
+    <div className="p3a" data-teil="mitarbeiter-woche">
       <style>{SPEZIAL_CSS}</style>
       <h3>{ma.anzeige || "Mitarbeiter"} · {kwText(kw)}</h3>
       {ma.link || ma.planLink ? (
@@ -40,7 +39,7 @@ export function MitarbeiterWoche({ ma, kw, heute, thema }) {
                 {am.length === 0 ? <span className="p3a-leise">keine Schicht</span> : am.map((s, i) => (
                   <div className="p3a-schicht" key={i}>
                     {s.abwesend ? <span className="p3a-zust" data-z="abwesend">abwesend</span> : <span>{s.baustelle || "Baustelle"}</span>}
-                    {s.von || s.bis ? <div className="p3a-leise">{s.von || "—"}–{s.bis || "—"} Uhr</div> : null}
+                    {s.von || s.bis ? <div className="p3a-leise">{s.von || "—"}–{s.bis || "—"}</div> : null}
                   </div>
                 ))}
               </section>
@@ -72,9 +71,9 @@ const istMa = (o) => o && typeof o === "object" && "anzeige" in o && ("schichten
 
 /** La vue Mitarbeiter complète : InnenAnsicht (PLANSPIEL-2), chaque personne rendue par MitarbeiterWoche. */
 export default function MitarbeiterAnsicht(props) {
-  const { innen, thema } = props;
+  const { innen } = props;
   const kw = innen && innen.kw;
   const heute = innen && innen.stand && typeof innen.stand === "object" ? innen.stand.heute : null;
-  const objektRender = (o, ctx) => (istMa(o) ? <MitarbeiterWoche ma={o} kw={kw} heute={heute} thema={thema} /> : props.objektRender ? props.objektRender(o, ctx) : null);
+  const objektRender = (o, ctx) => (istMa(o) ? <MitarbeiterWoche ma={o} kw={kw} heute={heute} /> : props.objektRender ? props.objektRender(o, ctx) : null);
   return <InnenAnsicht {...props} objektRender={objektRender} />;
 }

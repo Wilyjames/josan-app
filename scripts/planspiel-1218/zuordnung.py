@@ -111,6 +111,10 @@ aus = {}
 # 1) tout ce qui n'est pas Zwilling
 for k, name, typ, heim, code, dienst, status in rows:
     if code == "PAIE": aus[k] = {"keinInneres": "kein Inneres (Lohn)"}; continue
+    if status == "KEIN":   # décision de PLANSPIEL-2 (inventar.py) : raison traduite, jamais servi
+        aus[k] = {"keinInneres": "kein Inneres (Lohn)" if re.search(r"lohn", dienst, re.I) else
+                  "kein Inneres (persönliches Dokument)" if re.search(r"persönlich", dienst, re.I) else "kein Inneres (gesperrt)"}; continue
+    if status == "MANQUE": aus[k] = {"keinInneres": "kein Inneres (keine Quelle in der App)"}; continue
     if code == "ZW": continue
     if code in P3:
         z = zuordnen(k, name, code)
