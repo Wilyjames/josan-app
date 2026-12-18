@@ -90,3 +90,12 @@ Tous mes lots livrés ; en attente d'ordre de COORD.
 - Bancs : katalog1217 6/6 ; ensemble lesen + innen + ansicht + gardes 54 fichiers × UTC/Berlin = 108/108 ; gardes refaites après H7 ; v2 ecrans-172 24/24, krise-selbst 22/22 ; manifeste aktuell ; build factice 142 assets, 0 hôte réel.
 - 18.12 22:08Z : D1b (ordre COORD) — les intérieurs sur le 1217 sous la MÊME clé (quellen.katalog1217 === true) : _innen.js#katalogAblaeufe(ids, quellen) traduit par id1217, garde `alte` (ids 1216) et `alt` par pas (même geste) → objets et « offen » indexés en 1216 toujours comptés ; profil/kern.js : katalogFuer sur katalog1217Angereichert() (écran, droit, déclencheur, auch repris du pas 1216 du même geste). 15 lecteurs de domaine : un argument de plus (quellen). Paie : titre seul, aucun pas. Banc katalog1217-innen 5/5 (AN : chaque ablaufId ∈ 700 ; AUS = octet). Ensemble 55 fichiers × UTC/Berlin = 110/110 ; manifeste aktuell ; build 142 assets, 0 hôte. Hôte : passer `katalog1217: katalog1217An()` dans les quellen des intérieurs (host/innenMotor.jsx).
 - 18.12 22:25Z : e9 (50cf7a5205) fusionnée dans d1 sans conflit ; InnenAnsicht : prop standZusatz (nœud sous « Stand: gelesen am … · KW », demande PLANSPIEL pour les tampons de source concept:v2_quellen_1218 ; absente = octet), banc innen-ansicht 39/39 ; ensemble 110/110. fil.js (C1) : décision COORD 22:18, le lecteur du fil est celui de V2 (E3), je n'y touche plus.
+- 18.12 22:37Z : fusion v2-e3-seit-1218 dans d1 → 042613382f (fil.js/fil.test.js de E3, AUDIT_PLANSPIEL_SCHALTER dans quellenStand.js, audit-rechte sur la signature E3 ; gen régénérés) ; 112/112.
+
+## LOT ROUGES POSE M (branche reprise/pose-m-rouges-p2-1218, depuis 708cfca6f6) — a3830bcbfd
+- stufe-v1 : zentrale.js déclaré dans V2_LESER ; commentaires _innen.js / mitarbeiter.js sans chemin → 24/24.
+- zeit : V2_HOSTS lesen/quartiere.js → kern/zeit.js → 33/33.
+- design.klassen-existieren : stil.js (.pi-*) et _spezial.js (.p3a-*) lus dans STYLE_MA + témoin .pi-krumel → 7/8 ; le rouge restant n'est pas à moi : V2Ausfuehrung.jsx .zp-felder (5eb0235223, AUDIT §19 G3).
+- UTC et Berlin. PRÊT envoyé à COORD et RECETTE.
+
+## LOT 700 INTÉRIEURS (ordre COORD 22:31) — à démarrer depuis reprise/pose-1218-m ; clé planspiel:ablauf_innen_1218 (AUS).
