@@ -12,12 +12,12 @@
 //  Deuxième écart, le conducteur : R-C exige dans l'équipe affectée un permis « gueltig » (ou « unbekannt », à confirmer) ;
 //  c'est une règle entre postes, pas un jugement de créneau : `regeln.fahrerRegel` l'allume dans ziel/suche.js (`fahrerDa`,
 //  appliquée aux solutions complètes), absent partout ailleurs = sortie identique.
-//  Clé concept:v2_banc_croise_1219 (AUS) : aucun écran ni moteur n'importe ce fichier (banc).
+//  Clé concept:v2_banc_croise_1219 (AUS) : seul l'aiguillage ansicht/haus/hausSchalter.js l'importe, et ne l'appelle que si la
+//  clé est « an » (I37b) ; AUS, `sucheFuer()` reste zielSuche lui-même.
 //  PUR : v2 seulement (ziel, ressources/fahrzeug.js, kern).
 // ============================================================
 import { rbPruefer } from "../ziel/rbPruefer.js";
-import { hausZustand } from "../ziel/hausregeln.js";
-import { zielSuche } from "../ziel/varianten.js";
+import { hausZustand, zielSucheHaus } from "../ziel/hausregeln.js";
 import { fahrzeugEignung } from "../ressourcen/fahrzeug.js";
 
 export const KREUZ_REGELN = Object.freeze(["Personal: Prüfung von R-B", "Fahrzeug: Prüfung von R-C", "Ruhezeit 11 Std.", "Führerschein im Team (R-C)"]);
@@ -43,4 +43,4 @@ export function kreuzZustand(zustand = {}) {
 }
 
 /** Le jumeau inversé avec les mêmes règles que le direct (KREUZ_REGELN). */
-export const zielSucheKreuz = (mandat, zustand, opt) => zielSuche(mandat, kreuzZustand(zustand), opt);
+export const zielSucheKreuz = (mandat, zustand, opt) => zielSucheHaus(mandat, kreuzZustand(zustand), opt);   // la règle de repos est déjà posée : hausZustand la garde

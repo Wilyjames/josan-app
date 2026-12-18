@@ -247,10 +247,12 @@ describe("concept 8.1 · clé concept:v2_banc_croise_1219 AUS = sortie identique
   it("sans regeln.fahrerRegel, le jumeau inversé rend exactement la même chose qu'avant ce lot (empreinte de 600 tirages, ch. 09, 8.2)", () => {
     expect(abdruck()).toBe(ABDRUCK_VORHER);
   });
-  it("aucun écran ni moteur n'importe weltBruecke.js ou kreuzRichter.js ; seul kreuzRichter.js allume fahrerRegel", () => {
+  it("aucun écran ni moteur n'importe weltBruecke.js ; kreuzRichter.js seulement par l'aiguillage hausSchalter.js ; seul kreuzRichter.js allume fahrerRegel", () => {
     const wurzel = path.resolve(__dirname, "../../../../..");
     const grep = (re) => { try { return execFileSync("git", ["grep", "--untracked", "-lE", re, "--", "src"], { cwd: wurzel, encoding: "utf8" }).trim().split("\n").filter((f) => f && !f.includes("/__tests__/")); } catch { return []; } };
-    expect(grep("from \"[./a-z0-9]*(weltBruecke|kreuzRichter)(\\.js)?\"")).toEqual([]);
+    expect(grep("from \"[./a-z0-9]*weltBruecke(\\.js)?\"")).toEqual([]);
+    // I37b : le seul importeur est l'aiguillage de clé (concept:v2_banc_croise_1219, AUS = zielSuche lui-même)
+    expect(grep("from \"[./a-zA-Z0-9]*kreuzRichter(\\.js)?\"")).toEqual(["src/modules/v2/ansicht/haus/hausSchalter.js"]);
     expect(grep("fahrerRegel").sort()).toEqual(["src/modules/v2/szenario/kreuzRichter.js", "src/modules/v2/ziel/suche.js", "src/modules/v2/ziel/varianten.js"]);
     expect(fs.readFileSync(path.join(wurzel, "src/modules/v2/ziel/index.js"), "utf8")).not.toMatch(/weltBruecke|kreuzRichter/);
   });

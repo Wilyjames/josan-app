@@ -6,13 +6,19 @@
 //  à l'octet. AN : `zielSucheHaus` (ziel/hausregeln.js) — repos de 11 Std. (RUHE_STANDARD de R-B) quand l'état n'en porte pas.
 //  Les moteurs purs de ziel/ (strategie, gewinn, probe, rahmen) et versprechen/ ne lisent aucune clé : ils reçoivent la
 //  recherche en option `suche` (défaut zielSuche). Seuls les écrans (choixWelt, strategieWelt, reelWelt) lisent la clé ici.
+//  C2-BANC-CROISE (I37b) : clé concept:v2_banc_croise_1219 (AUS, fiche concept-v2-banc-croise-1219.md). AN : `zielSucheKreuz`
+//  (szenario/kreuzRichter.js) — repos de la maison ET véhicules jugés par R-C, permis dans l'équipe (mêmes règles que le
+//  calcul direct, banc ziel/__tests__/banc-croise-8-1-1219.test.js). AUS : rien ne change (ci-dessus).
 // ============================================================
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { zielSuche } from "../../ziel/varianten.js";
 import { zielSucheHaus } from "../../ziel/hausregeln.js";
+import { zielSucheKreuz } from "../../szenario/kreuzRichter.js";
 
 export const V2_ZIEL_HAUS = "concept:v2_ziel_haus_1219";
 export const zielHausAn = () => { try { return schalterAn(V2_ZIEL_HAUS) === true; } catch { return false; } };
+export const V2_BANC_CROISE = "concept:v2_banc_croise_1219";
+export const kreuzAn = () => { try { return schalterAn(V2_BANC_CROISE) === true; } catch { return false; } };
 
 /** La recherche du jumeau inversé selon la clé (argument pour les bancs ; défaut : la carte des clés). */
-export const sucheFuer = (an = zielHausAn()) => (an === true ? zielSucheHaus : zielSuche);
+export const sucheFuer = (an = zielHausAn(), kreuz = kreuzAn()) => (kreuz === true ? zielSucheKreuz : an === true ? zielSucheHaus : zielSuche);

@@ -44,7 +44,7 @@ d'hiver, 200 heure d'été). Chaque fichier lancé seul, `--maxWorkers=1`, sous 
 3. **Inversé → direct** : chaque variante non vide (la moitié des mondes au moins), rejouée dans le direct sur ses seules
    ressources, est couverte (véhicule et conducteur compris) et compte **les minutes annoncées**.
 4. **Clé AUS = sortie identique** : empreinte de la sortie de `zielSuche` (600 tirages + ch. 09 + 8.2) `f826907b256c5925`, relevée
-   sur `suche.js`/`varianten.js` d'avant ce lot, identique après. Aucun écran ni moteur n'importe `weltBruecke.js` ni `kreuzRichter.js`.
+   sur `suche.js`/`varianten.js` d'avant ce lot, identique après. Aucun écran ni moteur n'importe `weltBruecke.js` ni `kreuzRichter.js`.  (I37b : `kreuzRichter.js` est désormais lu par l'aiguillage `hausSchalter.js`, seulement clé « an ».)
 
 ## Écarts réels
 
@@ -66,11 +66,23 @@ d'hiver, 200 heure d'été). Chaque fichier lancé seul, `--maxWorkers=1`, sous 
   aucun moteur aktiviert modifié (ziel et szenario ne sont pas aktiviert ; `ressourcen/fahrzeug.js` est seulement importé).
 - Build factice (VITE_SUPABASE_* = https://faux.supabase.co) : voir le PRÊT.
 
+## Lot I37b · l'aiguillage de la clé
+
+- `ansicht/haus/hausSchalter.js` : `V2_BANC_CROISE`, `kreuzAn()` ; `sucheFuer(an = zielHausAn(), kreuz = kreuzAn())` rend
+  `zielSucheKreuz` si la clé est « an », sinon exactement comme avant (`zielSucheHaus` si seule la clé maison est « an »,
+  sinon `zielSuche` lui-même). Les écrans choix (8.2), stratégie (8.5) et réel suivent sans ligne ajoutée chez eux.
+- `szenario/kreuzRichter.js` appelle `zielSucheHaus` (plus `zielSuche(` en direct : la garde de `ziel-haus-1219` reste vraie).
+- Banc `ansicht/haus/__tests__/banc-croise-an-1219.test.js` (13 cas) : clé AUS sous 5 valeurs de carte + carte illisible =
+  `zielSuche` lui-même, écrans au même JSON ; clé AN : une équipe sans permis valide n'est plus proposée, un véhicule à
+  l'atelier non plus, le bon véhicule est choisi quand il existe — et le calcul direct, sur le même état traduit, dit pareil.
+- **Correction d'un oubli du premier PRÊT** : `kreuz-8-1-1219` (« seul hausSchalter.js importe hausregeln.js ») échouait depuis
+  0e63348f06, car `kreuzRichter.js` importe `hausregeln.js` ; je ne l'avais vu qu'avant le commit (fichier non suivi, invisible
+  pour `git grep`). La liste attendue nomme maintenant `szenario/kreuzRichter.js` (derrière la clé AUS) ; banc vert UTC + Berlin.
+
 ## BESOIN COMPTE 1
 
-- Après la pose : allumer `concept:v2_ziel_haus_1219` puis `concept:v2_banc_croise_1219`. Pour que l'allumage serve, l'appelant
-  de `zielSucheHaus` (`ansicht/haus/hausSchalter.js`, c2) passe à `zielSucheKreuz` quand la clé est « an » — petit lot c2 à
-  ouvrir APRÈS la pose (fichier voisin, aucune épingle). Le lecteur réel `ziel/lesen/realZustand.js` lit les véhicules
+- Après la pose : allumer `concept:v2_banc_croise_1219` (avec ou sans `concept:v2_ziel_haus_1219`, ordre libre) ; l'aiguillage
+  est livré (I37b). Le lecteur réel `ziel/lesen/realZustand.js` lit les véhicules
   « nicht gelesen » : rien à changer côté données tant que le Fuhrpark n'y est pas branché.
 - Registre : 8.1 reste « codiert » jusqu'à la pose ; ce banc est la preuve « getestet » de la phrase « mêmes règles et même état
   de départ ».
