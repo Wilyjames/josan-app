@@ -30,3 +30,16 @@ l'écran retombe sur « nicht gemessen »).
 - Lohn (toujours Stufe 1, jamais lu) et Geld · Lexoffice (jamais automatique) : « ausgeschlossen », sans Stopp.
 
 Paie : rien lu, rien écrit.
+
+## LOT 2 (18.12.2026) — delta `20261218160000_v2_selbst_faelle_2.sql` (150000 posée, jamais modifiée)
+Inverse : `supabase/rollback/20261218160000_v2_selbst_faelle_2_inverse.sql` (remet le corps de 150000 à l'identique).
+- **Kommunikation** : `tagesbericht_weitergaben` — beantwortet = décidée par la personne elle-même (statut + `entschieden_am`,
+  sans décision automatique tracée) ; mit Nachweis geschlossen = décidée et datée, par la personne ou automatiquement.
+- **Verwaltung & Nachweise** : `event_log` « sicherheitsrisiko_gemeldet » (`verw_sicherheitsrisiko_melden`) ; dossier = le
+  fait de la file unique ; beantwortet = fait fermé par un titulaire (`zwilling_fakt_schliessen`) ; « mit Nachweis » :
+  « nicht gemessen » (aucune pièce). Les NK et les documents passent par le Netz (comptés sous Abläufe & Netz).
+- **Ressourcen** : `event_log` « autopilot_ressourcen », akteur « automatisch » (Verlauf du pilote) ; dossier = la référence ;
+  réponse et preuve : « nicht gemessen ».
+- **Leistungsnachweise** : aucun exécuteur ne lit `autopilot:ln_1214` (ni serveur ni client) — rien ne part seul ; ses étapes
+  passent par le Netz. L'écran le dit en toutes lettres au lieu d'un compte.
+- Chaque domaine dit à l'écran ce qui est compté et ce qui manque (`faelle.js` `HINWEIS`).
