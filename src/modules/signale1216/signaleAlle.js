@@ -7,7 +7,7 @@
 //    ① le profil du pas, s'il est du bureau ;  ② sinon le `nachfasser` du signal (le bureau qui relance) ;
 //    ③ sinon les profils « auch » du pas, sans GF ni Admin (la GF : seulement sa propre décision) ;
 //    ④ un signal sans pas, adressé à chacun pour lui-même (push_fehlt, dauerauftrag, nachricht) : chaque profil du bureau.
-//    ⑤ un signal de Mitarbeiter sans porteur du bureau dans le catalogue : le profil qui le SURVEILLE (Entscheidung des Chefs 19.12).
+//    ⑤ un signal de Mitarbeiter sans porteur du bureau dans le catalogue : le profil qui le SURVEILLE (Entscheidung der Koordination 19.12).
 //  C'est une liste de TYPES (nom, canal, moment) : aucune personne, aucun contenu de cloche, aucun motif d'absence, aucun
 //  montant. Lohn : rien de plus (sa seule relance, inchangée). Un Mitarbeiter : rien de plus (Mein Zwilling est du bureau).
 //  Table PRÉCALCULÉE (le catalogue n'entre pas dans le bundle) ; le banc prouve qu'elle est égale à la règle sur le catalogue.
@@ -21,10 +21,10 @@ export const SIGNALE_ALLE_SCHALTER = "concept:v2_signale_alle_1218";
 const OHNE = Object.freeze(["lohn"]);
 const JEDES_BUERO = Object.freeze(BUERO.filter((p) => !OHNE.includes(p)));
 
-/** ⑤ Entscheidung des Chefs 19.12 : le profil qui SURVEILLE. Material/Lager = « material », QM/Sicherheit = « qm » (tous deux
+/** ⑤ Entscheidung der Koordination 19.12 : le profil qui SURVEILLE. Material/Lager = « material », QM/Sicherheit = « qm » (tous deux
  *  parmi les 15). antrag_entschieden : « Abwesenheit » seulement, jamais le motif ni le type d'absence (le type porte un nom, pas
  *  le contenu du Antrag). */
-export const CHEF_ENTSCHEIDUNG_1219 = Object.freeze({
+export const KOORD_ENTSCHEIDUNG_1219 = Object.freeze({
   schicht_zuweisung: ["einsatzleiter"], schicht_aenderung: ["einsatzleiter"], schicht_erfasst: ["einsatzleiter"],
   checkin_erinnerung: ["einsatzleiter"], anforderung_erinnerung: ["einsatzleiter"], vertretung_meldet: ["einsatzleiter"],
   fahrgemeinschaft_info: ["fuhrpark"], material_info: ["material"], psa_ausgabe: ["material"], unterweisung_faellig: ["qm"],
@@ -42,11 +42,11 @@ export const BUERO_TRAEGER = Object.freeze({
   fahrzeug_zuordnung: ["fuhrpark"], bestaetigung_erinnerung: ["einsatzleiter"],
   // ④ chacun pour lui-même, sans pas
   push_fehlt: JEDES_BUERO, dauerauftrag: JEDES_BUERO, nachricht: JEDES_BUERO,
-  // ⑤ ENTSCHEIDUNG DES CHEFS 19.12 (via COORD 23:23) : les types de Mitarbeiter sans porteur du bureau dans le catalogue vont au
+  // ⑤ ENTSCHEIDUNG DER KOORDINATION 19.12 (Auftrag des Chefs: alle Signale sichtbar) : les types de Mitarbeiter sans porteur du bureau dans le catalogue vont au
   //    profil qui les SURVEILLE — une liste de types, jamais un accès à une personne de plus que ce que le profil voit déjà
-  ...CHEF_ENTSCHEIDUNG_1219,
+  ...KOORD_ENTSCHEIDUNG_1219,
 });
-/** Les types de Mitarbeiter dont le catalogue ne nomme aucun porteur du bureau, réglés par la décision du Chef (⑤). Vide = tous
+/** Les types de Mitarbeiter dont le catalogue ne nomme aucun porteur du bureau, réglés par la décision de la coordination (⑤). Vide = tous
  *  les types « rôle » ont un porteur. */
 export const SANS_BUERO_TRAEGER = Object.freeze([]);
 

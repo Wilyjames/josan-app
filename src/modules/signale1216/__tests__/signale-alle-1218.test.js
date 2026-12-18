@@ -12,7 +12,7 @@
 import { describe, it, expect } from "vitest";
 import KAT from "../../planspiel1215/lesen/ablaeufeV2_1216.gen.json";
 import { SIGNALE, BUERO, SIGNALE_V2_SCHALTER, signaleFuerProfil } from "../signalPlan.js";
-import { SIGNALE_ALLE_SCHALTER, BUERO_TRAEGER, SANS_BUERO_TRAEGER, CHEF_ENTSCHEIDUNG_1219, signaleAlleAn, signaleFuerProfilAlle } from "../signaleAlle.js";
+import { SIGNALE_ALLE_SCHALTER, BUERO_TRAEGER, SANS_BUERO_TRAEGER, KOORD_ENTSCHEIDUNG_1219, signaleAlleAn, signaleFuerProfilAlle } from "../signaleAlle.js";
 import { meinZwillingSignale } from "../anbindung.js";
 
 const AN = { [SIGNALE_V2_SCHALTER]: "an" };
@@ -54,7 +54,7 @@ describe("SIGNALE ALLE · ② la table = la règle sur le catalogue", () => {
       else if (s.nachfasser && BUERO.includes(s.nachfasser)) soll = [s.nachfasser];
       else if (st && (st.auch || []).some((p) => BUERO.includes(p) && !OHNE.includes(p))) soll = st.auch.filter((p) => BUERO.includes(p) && !OHNE.includes(p));
       else if (!s.ablauf) soll = BUERO.filter((p) => p !== "lohn");
-      else soll = CHEF_ENTSCHEIDUNG_1219[s.typ] ? [...CHEF_ENTSCHEIDUNG_1219[s.typ]] : null;   // ⑤ Entscheidung des Chefs 19.12
+      else soll = KOORD_ENTSCHEIDUNG_1219[s.typ] ? [...KOORD_ENTSCHEIDUNG_1219[s.typ]] : null;   // ⑤ Entscheidung der Koordination 19.12
       expect([s.typ, BUERO_TRAEGER[s.typ] ? [...BUERO_TRAEGER[s.typ]] : null]).toEqual([s.typ, soll]);
     }
   });
@@ -87,16 +87,16 @@ describe("SIGNALE ALLE · ③ clé AN, profil par profil", () => {
   });
 });
 
-describe("SIGNALE ALLE · ⑤ Entscheidung des Chefs 19.12", () => {
+describe("SIGNALE ALLE · ⑤ Entscheidung der Koordination 19.12", () => {
   it("les 11 types de Mitarbeiter sans porteur dans le catalogue vont au profil qui les surveille ; plus aucun type sans porteur", () => {
     expect(SANS_BUERO_TRAEGER).toEqual([]);
-    expect(CHEF_ENTSCHEIDUNG_1219).toEqual({
+    expect(KOORD_ENTSCHEIDUNG_1219).toEqual({
       schicht_zuweisung: ["einsatzleiter"], schicht_aenderung: ["einsatzleiter"], schicht_erfasst: ["einsatzleiter"],
       checkin_erinnerung: ["einsatzleiter"], anforderung_erinnerung: ["einsatzleiter"], vertretung_meldet: ["einsatzleiter"],
       fahrgemeinschaft_info: ["fuhrpark"], material_info: ["material"], psa_ausgabe: ["material"], unterweisung_faellig: ["qm"],
       antrag_entschieden: ["verwaltung"],
     });
-    for (const [t, ps] of Object.entries(CHEF_ENTSCHEIDUNG_1219)) {
+    for (const [t, ps] of Object.entries(KOORD_ENTSCHEIDUNG_1219)) {
       const st = schrittVon(SIGNALE.find((s) => s.typ === t).ablauf);
       expect([t, st && BUERO.includes(st.profil)]).toEqual([t, false]);           // le catalogue ne nommait aucun porteur du bureau
       for (const p of ps) expect([t, p, typen(signaleFuerProfilAlle(p, AN, alleAn)).includes(t)]).toEqual([t, p, true]);
