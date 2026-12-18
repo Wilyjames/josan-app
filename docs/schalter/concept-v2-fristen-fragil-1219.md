@@ -6,6 +6,8 @@
 Lue par `src/modules/v2/ansicht/fristen/fristenHost.jsx` (`fristenAn`). AUS, absente, illisible ou autre valeur : `fristenDazu(el)`
 rend l'élément de l'hôte LUI-MÊME (même objet), l'écran n'est ni rendu ni chargé (import à la demande) → app identique à l'octet.
 
+**Rückweg** : clé absente ou ≠ "an" → `fristenDazu(el)` rend l'élément de l'hôte lui-même : app identique à l'octet. Rien n'est écrit (aucune donnée, aucune migration dans ce lot).
+
 ## Ce que la clé couvre
 
 - **Écran « Fristen und Fragilität »** (`src/modules/v2/ansicht/fristen/V2Fristen.jsx`, modèle pur `fristenBild.js`), sous

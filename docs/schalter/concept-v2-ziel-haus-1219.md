@@ -6,6 +6,8 @@
 Lue par `src/modules/v2/ansicht/haus/hausSchalter.js` (`zielHausAn`, `sucheFuer`). AUS, absente, illisible ou autre valeur :
 `sucheFuer()` rend `zielSuche` (ziel/varianten.js) LUI-MÊME → app identique à l'octet.
 
+**Rückweg** : clé absente ou ≠ "an" → `sucheFuer()` rend `zielSuche` lui-même : app identique à l'octet. Rien n'est écrit (aucune donnée, aucune migration dans ce lot).
+
 ## Ce que la clé couvre
 
 Le banc croisé direct ↔ inversé (C2-FRISTEN-FRAGIL, `ziel/__tests__/kreuz-8-1-1219.test.js`) a trouvé l'écart : sans

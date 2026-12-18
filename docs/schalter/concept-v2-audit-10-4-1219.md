@@ -4,7 +4,7 @@
 **Empfehlung: an** — rien n'est écrit, envoyé ni affecté : la clé n'ouvre qu'un bloc en lecture, « Heute zuerst », au-dessus du bloc V2-MZ.
 Elle n'agit qu'avec `concept:v2_ecran_mz_1217` (V2-MZ) allumée, et seulement une fois le relais `mitAudit104` monté (BESOIN COMPTE 1 ci-dessous).
 
-**Rückweg** : clé absente ou ≠ "an" (ou V2-MZ éteinte, ou écran posé dans la Lage) → `mitAudit104` rend l'élément d'hier (même type, mêmes props) : rien n'est lu ni calculé (banc `src/modules/v2/audit104/__tests__/audit-10-4.test.jsx`). Aucun fichier de l'app n'importe `audit104/` dans ce lot.
+**Rückweg** : clé absente ou ≠ "an" (ou V2-MZ éteinte, ou écran posé dans la Lage) → `mitAudit104` rend l'élément d'hier (même type, mêmes props) : rien n'est lu ni calculé (banc `src/modules/v2/audit104/__tests__/audit-10-4.test.jsx`). Aucun fichier de l'app n'importe `audit104/` dans ce lot : app identique. Rien n'est écrit (aucune donnée, aucune migration).
 
 **Profil** : jedes Büro-Profil mit der Ansicht „mein_zwilling“ (wie `concept:v2_ecran_mz_1217`); jedes sieht nur seine eigene Rolle, seine Vertretungen, sein Tagesziel und seine eigenen Schritte und Aufträge — nur lesend.
 

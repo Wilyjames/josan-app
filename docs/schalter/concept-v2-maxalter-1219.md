@@ -8,7 +8,7 @@ Lue par `src/modules/v2/anschluss/maxAlter.js` (`v2MaxAlterAn`, `maxAlterFuer`) 
 
 **Empfehlung: an** — après la pose de la table (branche reprise/c2-maxalter-1219) et l'accord des propriétaires des sources.
 
-**Rückweg** : clé absente ou ≠ "an" → `maxAlterFuer()` rend `{}`, exactement l'argument d'avant : aucune source « veraltet »,
+**Rückweg** : clé absente ou ≠ "an" → `maxAlterFuer()` rend `{}`, exactement l'argument d'avant (app identique) : aucune source « veraltet »,
 le texte « Gültigkeitsdauer der Quellen nicht festgelegt » reste (banc `src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js`).
 Aucune migration, aucune écriture.
 
