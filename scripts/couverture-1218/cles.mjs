@@ -9,12 +9,14 @@
 //  Comment c'est jugé (règles écrites, pas de devinette) :
 //   · clé ← la ligne « read_from["<clé>"] » d'une fiche docs/schalter/*.md (sinon la clé entre accents graves du titre) ;
 //   · « porteurs » d'une clé ← les fichiers de src/ (hors bancs) qui écrivent la clé en littéral (son schalter.js…) ;
-//   · un banc TOUCHE la clé s'il écrit la clé en littéral, ou s'il importe un de ses porteurs (chemin relatif résolu) ;
+//   · un banc TOUCHE la clé s'il écrit la clé en littéral, ou s'il importe un de ses porteurs (chemin relatif, ou « src/… »
+//     dans la scène d'un banc chromium) ;
 //   · (a) AUS : un banc qui touche la clé et dit l'octet ou l'identité (« octet », « identique », « à l'octet », « same »,
 //     « identisch », « unverändert », « toBe(null) » / « toBeNull() » sous un titre AUS, « AUS ») — marqueurs listés en AUS_MARKEN ;
 //   · (b) AN : un banc qui touche la clé et pose "an" (« "an" », « 'an' ») ou dit « AN » (titre ou commentaire du cas) ;
 //   · (c) écran : la fiche dit « monté(e) », « Montage », « montiert » ou nomme un `….jsx` ; chromium : un banc qui
-//     touche la clé et dont le nom contient « chromium » ou « browser », ou qui importe playwright.
+//     touche la clé (ou rend un module du même dossier qu'un porteur) et dont le nom contient « chromium » ou « browser »,
+//     ou qui importe playwright.
 //  Ce qui n'est pas jugé : la QUALITÉ d'un banc ; un banc rouge compte comme présent. Le tableau dit « présent », pas « vert ».
 //
 //  Usage : node scripts/couverture-1218/cles.mjs [--alle] [--json] [--cles a,b,c] [--doc docs/plan-1217/allumage-pose-m.md]
@@ -49,16 +51,17 @@ export function manifest(racine = RACINE) {
   for (const p of dateien(path.join(racine, "docs/schalter"), (f) => f.endsWith(".md"))) {
     const t = fs.readFileSync(p, "utf8");
     const kopf = t.split("\n").slice(0, 12).join("\n");
-    const m = /read_from\[\s*["']([^"']+)["']\s*\]/.exec(kopf) || /^#[^\n]*?`?((?:concept|fix|planspiel|stammdaten):[a-z0-9_]+)`?/m.exec(kopf);
+    const m = /read_from\[\s*["']([^"']+)["']\s*\]/.exec(kopf) || /^#[^\n]*?(?<![a-z0-9_:])((?:concept|fix|planspiel|stammdaten):[a-z0-9_]+)/m.exec(kopf);
     if (!m || !SCHL.test(m[1])) continue;
     if (!out.has(m[1])) out.set(m[1], { fiche: path.relative(racine, p).split(path.sep).join("/"), ecran: ECRAN.test(t) });
   }
   return out;
 }
 
-const importe = (src) => [...src.matchAll(/(?:import[^"'`]*?from\s*|import\s*\(\s*|require\s*\(\s*)["'](\.[^"']+)["']/g)].map((m) => m[1]);
-function resoudre(vonDatei, spez) {
-  const b = path.resolve(path.dirname(vonDatei), spez);
+// chemins relatifs, et chemins « src/… » (bancs chromium : la scène est un texte regroupé depuis la racine)
+const importe = (src) => [...src.matchAll(/(?:import[^"'`]*?from\s*|import\s*\(\s*|require\s*\(\s*)["'](\.[^"']+|src\/[^"']+)["']/g)].map((m) => m[1]);
+function resoudre(vonDatei, spez, racine = RACINE) {
+  const b = spez.startsWith("src/") ? path.resolve(racine, spez) : path.resolve(path.dirname(vonDatei), spez);
   for (const c of [b, `${b}.js`, `${b}.jsx`, `${b}.mjs`, path.join(b, "index.js"), path.join(b, "index.jsx")]) if (fs.existsSync(c) && fs.statSync(c).isFile()) return c;
   return null;
 }
@@ -75,10 +78,14 @@ export function croiser(racine = RACINE, nurCles = null) {
   for (const k of cles) {
     const lit = (t) => t.includes(`"${k}"`) || t.includes(`'${k}'`) || t.includes(`\`${k}\``);
     const porteurs = new Set(sources.filter((p) => lit(texte.get(p))));
-    const touchent = bancs.filter((p) => { const t = texte.get(p); return lit(t) || importe(t).some((s) => { const r = resoudre(p, s); return r && porteurs.has(r); }); });
+    const touchent = bancs.filter((p) => { const t = texte.get(p); return lit(t) || importe(t).some((s) => { const r = resoudre(p, s, racine); return r && porteurs.has(r); }); });
     const a = touchent.filter((p) => AUS_MARKEN.test(texte.get(p)));
     const b = touchent.filter((p) => AN_MARKEN.test(texte.get(p)));
-    const c = touchent.filter((p) => /chromium|browser/.test(path.basename(p)) || /from\s+["']playwright["']|require\(["']playwright["']\)/.test(texte.get(p)));
+    const istChromium = (p) => /chromium|browser/.test(path.basename(p)) || /from\s+["']playwright["']|require\(["']playwright["']\)/.test(texte.get(p));
+    // (c) : un banc chromium qui touche la clé, ou qui rend un module du MÊME DOSSIER qu'un porteur (l'écran de la clé, rendu
+    // sans passer par la clé) — v2/ansicht/<écran>/schalter.js ↔ v2/ansicht/<écran>/V2….jsx
+    const dossiers = new Set([...porteurs].map((p) => path.dirname(p)));
+    const c = bancs.filter((p) => istChromium(p) && (touchent.includes(p) || importe(texte.get(p)).some((s) => { const r = resoudre(p, s, racine); return r && dossiers.has(path.dirname(r)); })));
     const ecran = man.get(k).ecran;
     out.push({ cle: k, fiche: man.get(k).fiche, ecran, porteurs: porteurs.size, bancs: touchent.map(rel), aus: a.map(rel), an: b.map(rel), chromium: c.map(rel),
       trous: [!a.length && "a", !b.length && "b", ecran && !c.length && "c"].filter(Boolean) });
