@@ -52,3 +52,16 @@ export const PUPITRE_REGELN_SCHALTER = "planspiel:pupitre_regeln_1217";
 export function pupitreRegelnAn(an = schalterAn) {
   try { return an(PUPITRE_REGELN_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  PUPITRE 1217 · P3 MOTEUR (planspiel:pupitre_motor_1217) — depuis le Steuerpult, la Geschäftsführung SEULE règle le moteur :
+//  le Netz-Motor (Testmodus, höchste Stufe, Einspruchsfrist, Stufe de chaque signal déclencheur : Grund → Probe → Übernehmen,
+//  le geste « netz » existant ; Rückgängig = retour à la version d'avant, netz_steuerung_zurueck) et les Ketten (enchaînements :
+//  zwilling_kette_stufe_setzen). Lohn jamais. N'agit que si planspiel:pupitre_1217 est AN. AUS : le Steuerpult d'avant, à l'octet.
+//  Fiche : docs/schalter/planspiel-pupitre-motor-1217.md.
+// ============================================================
+export const PUPITRE_MOTOR_SCHALTER = "planspiel:pupitre_motor_1217";
+/** La clé, lue comme toutes les autres (read_from). */
+export function pupitreMotorAn(an = schalterAn) {
+  try { return an(PUPITRE_MOTOR_SCHALTER) === true; } catch { return false; }
+}

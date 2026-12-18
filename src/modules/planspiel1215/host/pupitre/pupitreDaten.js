@@ -45,5 +45,6 @@ export async function pultLesen({ profil = null, leser = PULT_LESER, gen = GEN }
     s && s.ausfuehrer ? sicher(leser.auftraege).then((r) => (Array.isArray(r) ? r : null)) : null,
     sicher(leser.netzVerlauf),
   ]);
-  return pupitreLesen({ gen, karte, ablaufStufen, autopilot, auftraege, netzVerlauf, namen: DROLE_LABEL });
+  // P3 (moteur) : la lecture brute de la Netz-Steuerung jointe (le brouillon du Netz-Motor part d'elle) ; P1 ne la lit pas
+  return { ...pupitreLesen({ gen, karte, ablaufStufen, autopilot, auftraege, netzVerlauf, namen: DROLE_LABEL }), netzVerlauf };
 }

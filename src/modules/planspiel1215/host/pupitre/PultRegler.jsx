@@ -27,9 +27,12 @@ export const REGELN_CSS = `.ps-pult .pp-regeln{margin:0 0 .875rem;background:var
 .ps-pult .pp-meldung[data-ton="fehler"]{color:var(--st-gefahr,#FF6B5E)}
 .ps-pult .pp-meldung[data-ton="ok"]{color:var(--st-ok,#3DDC97)}
 .ps-pult .pp-vorschau{margin-top:.5rem;border:1px solid rgba(255,210,122,.45);background:rgba(255,210,122,.08);border-radius:.75rem;padding:.625rem .75rem;font-size:var(--fs-sm,.875rem)}
+.ps-pult .pp-teil{margin:1rem 0 .375rem;padding-top:.75rem;border-top:1px solid #25435A}
+.ps-pult .pp-zahl{flex:0 0 6rem}
+.ps-pult .pp-regeln .pp-liste{margin-top:.5rem}
 @media (max-width:30rem){.ps-pult .pp-regeln .pp-zeile2 .pp-knopf{flex:1 1 100%}}`;
 
-function stilSetzen() {
+export function stilSetzen() {
   if (typeof document === "undefined" || document.getElementById("ps-pult-regeln-stil")) return;
   const s = document.createElement("style"); s.id = "ps-pult-regeln-stil"; s.textContent = REGELN_CSS; document.head.appendChild(s);
 }

@@ -9,7 +9,8 @@ import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { pultLesen } from "./pupitreDaten.js";
 import { STUFE_NAME, STATUS_TEXT, reglerDeckel } from "../../lesen/pupitre.js";
-import { pupitreRegelnAn } from "../schalter.js";
+import { pupitreRegelnAn, pupitreMotorAn } from "../schalter.js";
+import MotorPult from "./MotorPult.jsx";   // P3 MOTEUR (planspiel:pupitre_motor_1217)
 import { useRegler, ReglerLeiste, StufenKnoepfe } from "./PultRegler.jsx";   // P2 RÉGLER (planspiel:pupitre_regeln_1217)
 
 export const PULT_CSS = `.ps-pult{margin-top:.75rem;background:var(--ps-nacht2,#0B1722);border:1px solid #16293A;border-radius:1rem;padding:1rem;color:var(--tinte,#F2F7FA)}
@@ -104,10 +105,11 @@ function AblaufZeile({ a, offen, umschalten, knoepfe = null }) {
 
 const FILTER = [["alle", "Alle"], ["darunter", "Unter dem Maximum"], ["auftraege", "Mit Aufträgen"]];
 
-export default function Pupitre({ profil = null, lesen = null, start = null, bereich = "plan", regelnAn = pupitreRegelnAn, porten = null }) {
+export default function Pupitre({ profil = null, lesen = null, start = null, bereich = "plan", regelnAn = pupitreRegelnAn, porten = null, motorAn = pupitreMotorAn, motorPorten = null }) {
   const [pult, setPult] = useState(start);
   const [stand, setStand] = useState(0);   // P2 : relire après un réglage
   const [regeln] = useState(() => { try { return regelnAn() === true; } catch { return false; } });
+  const [motor] = useState(() => { try { return motorAn() === true; } catch { return false; } });
   const [fehler, setFehler] = useState(false);
   const [wahl, setWahl] = useState(bereich);
   const [filter, setFilter] = useState("alle");
@@ -176,6 +178,7 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
       </ul>
       {!liste.length ? <p className="pp-hinweis">{tt("Keine Abläufe in dieser Auswahl.")}</p> : null}
       {liste.length > zeigen ? <button type="button" className="pp-mehr" onClick={() => setZeigen(zeigen + SEITE)}>{`${tt("Mehr zeigen")} (${liste.length - zeigen})`}</button> : null}
+      {motor ? <MotorPult pult={pult} profil={profil} porten={motorPorten} neuLesen={async () => setStand((n) => n + 1)} /> : null}
       <p className="pp-hinweis">{tt("Stufen: 1 Signal · 2 Vorschlag · 3 nach Ja · 4 allein mit Einspruch und Rückgängig · 5 noch nicht gebaut. Das Maximum ist das, was der Code des Schritts erlaubt.")}</p>
     </section>
   );
