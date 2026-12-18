@@ -17,6 +17,7 @@ import { unternehmenEcht, fristenEcht, karteEcht, karteFiltern, ECHT_SATZ } from
 import { v2ZwillingGrapheAn } from "./schalter.js";   // I13 C2-ZWILLING-GRAPHE : graphe SVG + bascule Graph | Liste (clé concept:v2_zwilling_graphe_1219)
 import { GraphAnsicht, GraphListeSchalter, V2G_CSS } from "./GraphKarte.jsx";
 import { graphDaten, standardAnsicht } from "./graph.js";
+import { bueroKonto, nichtBueroFehler } from "./bueroTor.js";   // C2-403-C2 : garde client (AUDIT-403-C2)
 
 const Chip = ({ z }) => <VerdiktChip v={{ zustand: z }} />;
 const ZUSTAND_WORT = { bereit: "bereit", zu_bestaetigen: "zu bestätigen", nicht_moeglich: "nicht möglich" };
@@ -26,6 +27,7 @@ const jetztMinute = () => Math.floor(Date.now() / 60000);
 
 async function rpcLesen(name, args) {
   if (name !== "zwilling_buero_offen_lesen") throw Object.assign(new Error("nur lesen"), { code: "42501" });
+  if (!bueroKonto()) throw nichtBueroFehler();   // C2-403-C2 : 403 pour MA / sans profil (AUDIT-403-C2) → aucun appel, « nicht gelesen »
   const { supabase } = await import("../../../../supabase.js");
   const { data, error } = await supabase.rpc(name, args);
   if (error) throw error;
