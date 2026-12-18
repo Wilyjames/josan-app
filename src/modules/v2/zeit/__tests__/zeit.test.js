@@ -314,8 +314,12 @@ describe("pureté, paie, AUS", () => {
     "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Kraftstoff (Anfragen déjà lues)
     // C2-CHAT-EREIGNIS (F16) : zwilling:chat_ereignis_1219 — un fait chat_problem par Baustelle, jamais le texte ni un nom ; AUS : rien lu,
     // rien rendu (banc chat-ereignis-1219). Hôte oublié par l'intégration c2, relevé par C2-RECETTE-AN (19.12).
-    "src/hooks/useC2Quellen.js": ["kanal/chatEreignis.js"],
+    "src/hooks/useC2Quellen.js": ["kanal/chatEreignis.js", "kanal/einmal.js"],   // + C2-RELECTURE (F29) : einmalTorSetzen, la porte « une fois » posée par l'hôte (banc einmal-1219)
+    // Fenêtre P D-2 du compte 1 (concept:v2_ecran_modi_1218 / _steuerung_1218 / _szenarien_1218), arrivée dans c2-integration avec ses
+    // branches ; déjà déclarée ainsi sur reprise/pose-1218-m. Lignes NOUVELLES (aucune ligne existante modifiée) : à la fusion, doublon sans effet.
+    "src/modules/tagesbericht/components/TagesberichteTeam.jsx": ["ansicht/zwilling/V2Zwilling.jsx"],
   };
+  V2_HOSTS["src/modules/zwillingRegler/etape7/ReglerSeite.jsx"].push("ansicht/zwilling/V2Zwilling.jsx");   // idem (fenêtre P D-2, pose-1218-m)
   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
     const treffer = [];
     const rel = (x) => x.slice(WURZEL.length + 1).split("\\").join("/");
