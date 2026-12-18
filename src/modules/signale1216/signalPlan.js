@@ -331,6 +331,13 @@ export const SIGNALE = Object.freeze([
       traegerGrund: "Das Profil, das den automatischen Schritt stoppen kann (im Katalog: Einsatzleitung).",
       grund: "Neu (R4): ein Signal je Entscheidungsdossier, mit dem Link auf sein Dossier; Frist 24 Std. = Einspruchsfrist des Gestes." }),
 
+  // BESOIN C2 B2 (C2-PILOT, reprise/c2-pilot-1219 @ 74f401a856, v2/pilot/plan.js SIGNAL_ANHALTEN) : le pilote V2 s'arrête —
+  // la GF décide seule (eigene). Sous la clé concept:v2_pilot_1219 seulement ; aucune source d'avant ; aucune ligne au serveur.
+  T("v2_pilot_anhalten", "V2-Pilot angehalten", null, ["chefin"], "sofort", "Sobald ein Anhaltegrund gezählt ist",
+    { moment: { art: "ereignis" }, frist: { std: 4 }, eigene: true, schalter: "concept:v2_pilot_1219",
+      ohneAblauf: "Technisch: Pilot-Steuerung der V2, eigene Entscheidung der Geschäftsführung (kein Schritt im Katalog).",
+      grund: "Neu (C2-PILOT, concept 17.3/17.4): ein gezählter Anhaltegrund stoppt den Pilot; die GF entscheidet binnen 4 Std., ob er weiterläuft." }),
+
   // ---- hors Planspiel : technique et communication (aucun pas du catalogue) ---------------------------------------------------
   T("push_fehlt", "Push ist nicht eingerichtet", null, ["jedes"], "still", "Montags, solange Push fehlt",
     { moment: { art: "daten" }, ohneAblauf: "Technik: betrifft jedes Konto selbst.", vorher: ["glocke:push_fehlt", "server:push-abo-erinnerung", "glocke:push_probe"], grund: "Ohne Push hilft ein Push-Ton nicht: still." }),
