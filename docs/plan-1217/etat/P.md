@@ -1,3 +1,26 @@
+# LOT E1-393 → AUDIT §09/§10 (18.12.2026, ~21:30 UTC)
+
+Branche : reprise/p-audit-09-10-1218, depuis reprise/p-buero-strategie-1218 (b88110eda9).
+
+## PASSÉ
+- E1-393 « modification préparée avec rejeu » : déjà couvert par le rejeu V1 en prod (rejeu_reglage_1203 / rejeu_global_1204 AN,
+  NetzRegelTest) → dit à COORD en 3 lignes ; seul écart : pas de rejeu des niveaux V2 du pupitre (lot P-A proposé).
+- Audit docs/plan-1217/audit/AUDIT-09-10.md (modèle TERRAIN) : §9.1–9.6, §10.1, 10.3, 10.6, 10.7 ; chiffres du §9 vérifiés en
+  exécutant les moteurs. Lots proposés P-A à P-F.
+- Corrigé sous concept:v2_audit_zwilling_1218 (AUS) : 9.3 « Drei Pläne nebeneinander » + lecture de direction ; Büro « Gelesen um »
+  + « Erneut lesen » ; doc 10.6. Fiche docs/schalter/concept-v2-audit-zwilling-1218.md, fichenIndex régénéré. Aucune migration.
+
+- Bancs UTC + Berlin : audit 14/14, audit Chromium 4/4, d2 21/21, suite 14/14, echt 16/16, trois Chromium 4/4, buero pglite 5/5,
+  keine-paie 199/199 ; design.klassen : le seul rouge connu (v2e-eg-*, ma-name-feld, donné à V2/RACCORD). Build factice 143, 0 hôte.
+
+## PRÉSENT
+- PRÊT rendu à COORD.
+
+## FUTUR
+- Lots P-A à P-F selon le choix de COORD.
+
+---
+
 # LOT D-2 (18.12.2026, ~18:45 UTC) — Digitaler Zwilling 4 modes, Szenarien, Steuerung
 
 Branche : reprise/p-lotd-1218, depuis origin/reprise/pose-1217-k (ff5f0ed15b). Dernier push : edb31fab22.
