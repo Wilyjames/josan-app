@@ -1,11 +1,11 @@
 // ============================================================
 //  V2-MZ · V2MeinZwilling.jsx — l'apport V2 dans « Mein digitaler Zwilling » pour le bureau (concept 10.4, 11.1–11.3).
-//  Clé concept:v2_ecran_mz_1217 (AUS : `mzVorne` rend l'élément d'hier, tel quel ; rien n'est lu ni calculé).
+//  Clé concept:v2_ecran_mz_1217 (AUS : le relais `mitV2Mz` rend l'écran d'hier, tel quel ; rien n'est lu ni calculé).
 //  Ce qui revient AUJOURD'HUI au profil dans les dossiers V2 : l'action (verbe métier), l'heure limite utile, le résultat
 //  attendu, la suppléance et son retour ; mêmes verdicts et même id que la Lage et le Wochenplan.
 //  Données : `datenWahl` — copie fictive (clé concept:v2_echte_daten_1217 AUS) ou réel (AN, module anschluss).
 //  Le bouton ouvre le cas d'origine sur place (verdict, raisons permises, sources) : rien n'est écrit ni envoyé.
-//  Monté par tagesbericht/components/MeinZwilling.jsx (ligne existante complétée : `ms2`, posé en tête par chaque rendu).
+//  Monté par mz/host.jsx `mitV2Mz`, posé par tagesbericht/index.js (ligne existante complétée) ; MeinZwilling.jsx intouché.
 // ============================================================
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { tt } from "../../../../i18n.js";
@@ -15,7 +15,6 @@ import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";
 import { echteVerdikte } from "../../anschluss/echt.js";
 import { tagVon } from "../../kern/index.js";
 import { meineProfile } from "../../../../lib/fixProfileSicht1216.js";
-import { v2MzAn } from "./schalter.js";
 import { mzModell, kopieVerdikte, KOPIE_JETZT } from "./modell.js";
 
 export const MZ_CSS = `
@@ -114,7 +113,7 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
       <div className="v2e-karte v2e-neu" data-held="">
         <NeuMarke />
         <div className="v2mz-kopf">
-          <p className="v2e-ueber">{tt(m.echt ? "Heute in den Dossiers" : "Heute in den Dossiers · Kopie")}</p>
+          <p className="v2e-ueber">{tt(m.echt ? "Mein Zwilling · heute in den Dossiers" : "Mein Zwilling · heute in den Dossiers · Kopie")}</p>
           <h3 className="v2mz-satz" data-v2mz="satz" {...(m.unvollstaendig && !m.eigene ? { "data-ton": "ungemessen" } : {})}>{tt(m.satz)}</h3>
           <p className="v2mz-rolle">
             {tt("Deine Rolle heute")}: <b>{m.profile.length ? m.profile.map((p) => tt(p.name)).join(" · ") : tt("nicht gemessen")}</b>
@@ -148,7 +147,7 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
           ) : null}
         </Abschnitt>
 
-        {m.vertretungen.length || m.michVertreten ? (
+        {m.vertretungen.length || m.michVertreten || (d && d.fehler) ? (
           <Abschnitt titel="Heute in Vertretung" anzahl={m.vertretungen.length || null} anker="v2.mz.vertretung">
             {m.vertretungen.map((x) => (
               <div key={x.key} className="v2mz-vertretung" data-vertretung={x.profil || ""}>
@@ -157,6 +156,7 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
                 {x.rueckgabe ? <p className="v2e-leise" data-v2mz="rueckgabe">{tt(x.rueckgabe.text)}</p> : null}
               </div>
             ))}
+            {d && d.fehler ? <p className="v2e-leise" data-v2mz="vertretung-nicht-gelesen">{tt("Vertretung: nicht gelesen.")}</p> : null}
             {m.michVertreten ? <p className="v2e-leise" data-v2mz="mich-vertreten">{tt("Heute vertritt dich jemand: deine Aufgaben liegen auch dort. Bei deiner Rückkehr bekommst du Entscheidungen und offene Punkte zusammengefasst.")}</p> : null}
           </Abschnitt>
         ) : null}
@@ -181,10 +181,4 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
       </div>
     </section>
   );
-}
-
-/** L'hôte : clé AUS → `alt` lui-même (le même élément, ou null). AN → le bloc V2 en tête, puis `alt`. */
-export function mzVorne(alt, ich = null, daten = null) {
-  if (!v2MzAn()) return alt;
-  return <><V2MeinZwilling ich={ich} daten={daten} />{alt}</>;
 }

@@ -1,10 +1,10 @@
 # concept:v2_ecran_mz_1217 — V2 · « Mein digitaler Zwilling » pour le bureau (concept 10.4 ; plan 1217, fenêtre V2-MZ)
 
 **Clé** : `read_from["concept:v2_ecran_mz_1217"] = "an"` — AUS par défaut (absente).
-Lue par `src/modules/v2/ansicht/mz/schalter.js` (`v2MzAn`) ; montée dans `src/modules/tagesbericht/components/MeinZwilling.jsx`
-(ligne existante complétée : `ms2 = mzVorne(…)`, import ajouté sur une ligne d'import existante ; 268 lignes inchangées).
+Lue par `src/modules/v2/ansicht/mz/schalter.js` (`v2MzAn`) ; montée au-dessus de « Mein digitaler Zwilling »
+via le relais `src/modules/v2/ansicht/mz/host.jsx` `mitV2Mz`, posé par `src/modules/tagesbericht/index.js` (lignes 15 et 19 complétées, aucune ligne ajoutée) ; MeinZwilling.jsx reste à l'octet.
 
-**Rückweg** : clé absente ou ≠ "an" → `mzVorne` rend l'élément d'hier lui-même (`ms2`, ou null) : rien n'est lu, rien
+**Rückweg** : clé absente ou ≠ "an" → le relais rend l'écran d'hier (même type, mêmes props) : rien n'est lu, rien
 n'est calculé, l'écran est identique à l'octet.
 
 ## Ce que fait la clé (concept 10.4, 11.1–11.3)

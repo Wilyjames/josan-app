@@ -12,10 +12,10 @@
 import * as meinModul from "./components/MeinTagesbericht.jsx";
 import * as teamModul from "./components/TagesberichteTeam.jsx";
 import * as schalterModul from "./schalter.js";
-import MeinZwillingSchirm from "./components/MeinZwilling.jsx"; import { mitGemeinsamerListe } from "../zwillingRegler/conceptReste/EinZustand.jsx"; import { mitPlanspiel } from "../planspiel1215/host/PlanspielTor.jsx";   // Z1 C-reste (13.12) R3 : zwilling:concept_reste_1213 (AUS : la vue d'hier) · Planspiel 1215 : concept:planspiel_1215 (AUS : la vue d'hier)
+import MeinZwillingSchirm from "./components/MeinZwilling.jsx"; import { mitGemeinsamerListe } from "../zwillingRegler/conceptReste/EinZustand.jsx"; import { mitPlanspiel } from "../planspiel1215/host/PlanspielTor.jsx"; import { mitV2Mz } from "../v2/ansicht/mz/host.jsx"; import { tagesberichtRepository } from "./repository.js";   // Z1 C-reste (13.12) R3 : zwilling:concept_reste_1213 (AUS : la vue d'hier) · Planspiel 1215 : concept:planspiel_1215 (AUS : la vue d'hier)
 
 export const MeinTagesbericht = meinModul.MeinTagesbericht || meinModul.default;
 export const TagesberichteTeam = teamModul.TagesberichteTeam || teamModul.default;
-export const MeinZwilling = mitPlanspiel(mitGemeinsamerListe(MeinZwillingSchirm));
+export const MeinZwilling = mitPlanspiel(mitGemeinsamerListe(mitV2Mz(MeinZwillingSchirm, () => tagesberichtRepository.meinZwillingLesen())));   // V2-MZ : concept:v2_ecran_mz_1217 (AUS : l'écran d'hier ; MeinZwilling.jsx à l'octet)
 export * from "./schalter.js";
 export const schalter = schalterModul;

@@ -1,7 +1,7 @@
 // ============================================================
 //  V2-MZ dans Chromium (plan 1217) — « Mein digitaler Zwilling » pour le bureau, clé concept:v2_ecran_mz_1217 AN,
 //  390 et 1280, clair et sombre, avec les vrais gestes :
-//   ① l'HÔTE réel (MeinZwilling.jsx, rendu Fokus) : le bloc V2 en tête, Fuhrpark en Vertretung pour Unterkunft ;
+//   ① l'HÔTE réel (tagesbericht/index.js → relais mitV2Mz → MeinZwilling.jsx, rendu Fokus) : le bloc V2 en tête, Fuhrpark en Vertretung pour Unterkunft ;
 //      « Fahrzeug bestätigen » ouvre le cas d'origine, MÊME id que la Lage (referenzVerdikte) ; retour de la suppléance ;
 //   ② Einsatzleitung + métiers : trois en tête, « Alle anzeigen » déplie le reste ;
 //   ③ Statistiker : « Keine eigene Aufgabe offen » + « Im Blick behalten » ;
@@ -29,7 +29,7 @@ async function hostHtml(an) {
   const k = { ...PROD, ...(an ? { "concept:v2_ecran_mz_1217": "an" } : {}) };
   (await import("../../../../../data/backendFlag.js"))._readFromFuerBank(k);
   (await import("../../../../../lib/schalterKarte.js")).schalterLeserSetzen(() => k);
-  const MZ = (await import("../../../../tagesbericht/components/MeinZwilling.jsx")).default;
+  const { MeinZwilling: MZ } = await import("../../../../tagesbericht/index.js");   // l'écran tel que la coque le prend : relais V2-MZ compris
   return renderToStaticMarkup(hh(MZ, { start: DATEN, heute: HEUTE, ich: { kontoId: "k-x", name: "", drole: "fuhrpark" }, netzLesen: async () => ({ schritte: [] }) }));
 }
 
@@ -95,8 +95,8 @@ describe("V2-MZ · Mein Zwilling pour le bureau dans Chromium (clé AN)", () => 
       // ① l'hôte réel (clés de la prod + V2-MZ, rendu serveur) : le bloc V2 en tête de « Mein digitaler Zwilling »
       expect(HOST_AUS, "clé AUS : aucun bloc V2").not.toContain('data-anker="v2.mz"');
       await page.evaluate((html) => { document.getElementById("wurzel").innerHTML = html; }, HOST_AN);
-      const vorne = await page.evaluate(() => { const v = document.querySelector('[data-anker="v2.mz"]'); const m = document.querySelector('[data-anker="mein-zwilling"]'); const k = m && m.querySelector('[data-anker="mein-zwilling.kopf"], header'); return !!(v && m && m.contains(v)) && (!k || !!(k.compareDocumentPosition(v) & Node.DOCUMENT_POSITION_FOLLOWING)); });
-      expect(vorne, `${wo} : le bloc est dans Mein digitaler Zwilling, sous l'en-tête`).toBe(true);
+      const vorne = await page.evaluate(() => { const v = document.querySelector('[data-anker="v2.mz"]'); const m = document.querySelector('[data-anker="mein-zwilling"]'); return !!(v && m && (v.compareDocumentPosition(m) & Node.DOCUMENT_POSITION_FOLLOWING)); });
+      expect(vorne, `${wo} : le bloc V2 en tête, l'écran d'aujourd'hui dessous`).toBe(true);
       const text = await page.locator('[data-anker="v2.mz"]').innerText();
       expect(text).toMatch(/4 eigene Aufgaben offen/);
       expect(text).toContain("Fuhrpark");

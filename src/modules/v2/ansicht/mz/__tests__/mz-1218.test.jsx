@@ -5,8 +5,8 @@
 //  ② vie privée et détail : jamais le motif privé ; les métiers hors planification ne voient pas les raisons de personnel.
 //  ③ passation et retour (11.3) : la suppléance du jour, son périmètre, son retour ; la paie jamais transférée.
 //  ④ données : copie (clé réelle AUS) ou réel (AN, anschluss) ; réel sans Wochenplan → « Noch nicht vollständig geprüft ».
-//  ⑤ clé AUS (absente, « aus », « AN », « true », vide) : l'hôte rend l'élément d'hier lui-même ; AN : le bloc en tête.
-//  ⑥ gardes : MeinZwilling.jsx 268 lignes, une ligne existante complétée ; App.jsx et AssistentFrage.jsx intouchés ;
+//  ⑤ clé AUS (absente, « aus », « AN », « true », vide) : le relais rend l'écran d'hier (même type, mêmes props) ; AN : le bloc en tête.
+//  ⑥ gardes : MeinZwilling.jsx à l'octet (relais tagesbericht/index.js, lignes existantes complétées) ; App.jsx, AssistentFrage.jsx intouchés ;
 //    textes (pas de <select>, pas de px hors 1px, « Std. » jamais « h ») ; aucune paie, aucun supabase ; fiche.
 //  Données INVENTÉES (copie 17.2 : A, B, X ; _echtWelt.js), aucune personne réelle.
 // ============================================================
@@ -19,7 +19,8 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { V2_ECRAN_MZ, v2MzAn } from "../schalter.js";
 import { mzModell, kopieVerdikte, KOPIE_JETZT, REGELN, PROFIL_NAME, privatFrei, gruendeFuer, unsicherText, restText, zeitpunktText, profilVonFunktion, PRIO_MAX } from "../modell.js";
-import { V2MeinZwilling, mzVorne } from "../V2MeinZwilling.jsx";
+import { V2MeinZwilling } from "../V2MeinZwilling.jsx";
+import { mitV2Mz } from "../host.jsx";
 import { referenzVerdikte, dossier172 } from "../../tranche172.js";
 import { V2_ECHTE_DATEN } from "../../../anschluss/schalter.js";
 import { appStandMelden, _appStandLeeren } from "../../../anschluss/appStand.js";
@@ -196,59 +197,61 @@ describe("④ données : copie ou réel (anschluss, même voie que la Lage)", ()
   });
 });
 
-describe("⑤ clé : AUS = l'élément d'hier ; AN = le bloc en tête", () => {
-  it("AUS (absente, « aus », « AN », « true », vide, « ein ») : mzVorne rend `alt` lui-même, rien n'est lu", () => {
-    const alt = h("p", null, "hier");
+describe("⑤ clé : AUS = l'écran d'hier ; AN = le bloc en tête", () => {
+  const Schirm = (p) => h("p", { id: "alt", "data-ich": p.ich ? p.ich.drole : "" }, "hier");
+  it("AUS (absente, « aus », « AN », « true », vide, « ein », illisible) : même type, mêmes props, rien n'est lu", () => {
+    let gelesen = 0;
+    const W = mitV2Mz(Schirm, () => { gelesen += 1; return {}; });
+    const props = { ich: { drole: "fuhrpark" }, heute: "2026-12-14" };
     for (const w of AUS_WERTE) {
       karte(w === undefined ? {} : { [V2_ECRAN_MZ]: w });
       expect(v2MzAn()).toBe(false);
-      let gelesen = 0;
-      expect(mzVorne(alt, null, () => { gelesen += 1; return {}; })).toBe(alt);
-      expect(mzVorne(null, null, () => { gelesen += 1; return {}; })).toBe(null);
-      expect(gelesen).toBe(0);
+      const el = W(props);
+      expect(el.type).toBe(Schirm);
+      expect(el.props).toEqual(props);
+      expect(r(h(W, props))).toBe(r(h(Schirm, props)));
     }
     schalterLeserSetzen(() => { throw new Error("carte illisible"); });
-    expect(mzVorne(alt)).toBe(alt);
+    expect(W(props).type).toBe(Schirm);
+    expect(gelesen).toBe(0);
   });
-  it("AN : le bloc puis `alt` ; six blocs nommés selon le profil ; « neu · V2 » ; boutons au verbe métier", () => {
+  it("AN mais posé dans la Lage (`eingebettet`) : l'écran d'hier seul", () => {
     karte({ [V2_ECRAN_MZ]: "an" });
-    const html = r(mzVorne(h("p", { id: "alt" }, "hier"), { drole: "fuhrpark" }, () => ({ heute: "2026-12-14", vertretung: { ich_vertrete: [{ funktion_id: "unterkunft", funktion: "Unterkunft", datum: "2026-12-14" }] } })));
+    const W = mitV2Mz(Schirm);
+    expect(W({ eingebettet: true }).type).toBe(Schirm);
+  });
+  it("AN : le bloc puis l'écran ; six blocs nommés selon le profil ; « neu · V2 » ; boutons au verbe métier", () => {
+    karte({ [V2_ECRAN_MZ]: "an" });
+    const W = mitV2Mz(Schirm, () => { throw new Error("start donné : pas de lecture"); });
+    const start = { heute: "2026-12-14", vertretung: { ich_vertrete: [{ funktion_id: "unterkunft", funktion: "Unterkunft", datum: "2026-12-14" }] } };
+    const html = r(h(W, { ich: { drole: "fuhrpark" }, start }));
     expect(html.indexOf('data-anker="v2.mz"')).toBeLessThan(html.indexOf('id="alt"'));
-    expect(html).toContain("neu · V2");
-    expect(html).toContain("Meine Aufgaben heute");
-    expect(html).toContain("Heute in Vertretung");
-    expect(html).toContain("Fahrzeug bestätigen");
-    expect(html).toContain("Bett prüfen");
-    expect(html).toContain("weitere Bedingung offen");
-    expect(html).toContain("Rückgabe heute um 24 Uhr an Unterkunft");
-    expect(html).toContain("Deine Rolle heute");
+    for (const t of ["neu · V2", "Meine Aufgaben heute", "Heute in Vertretung", "Fahrzeug bestätigen", "Bett prüfen", "weitere Bedingung offen", "Rückgabe heute um 24 Uhr an Unterkunft", "Deine Rolle heute"]) expect(html).toContain(t);
     const leer = r(h(V2MeinZwilling, { profile: ["qm"] }));
     expect(leer).toContain("Keine eigene Aufgabe offen");
     expect(leer).toContain("Im Blick behalten");
+    expect(r(h(V2MeinZwilling, { profile: ["fuhrpark"], daten: { fehler: "x" } }))).toContain("Vertretung: nicht gelesen.");
   });
 });
 
 describe("⑥ gardes", () => {
   const BASIS = execFileSync("git", ["merge-base", "HEAD", "origin/reprise/pose-1217-k"], { cwd: WURZEL }).toString().trim();
   const alt = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString();
-  it("MeinZwilling.jsx : 268 lignes (garde H4), aucune ligne ajoutée ; seules les lignes d'import et de `ms2` complétées", () => {
+  it("MeinZwilling.jsx (épinglé, 268) : identique à la base, à l'octet ; tagesbericht/index.js : aucune ligne ajoutée", () => {
     const p = "src/modules/tagesbericht/components/MeinZwilling.jsx";
-    const neu = lies(p).split("\n"), vor = alt(p).split("\n");
+    expect(lies(p)).toBe(alt(p));
+    expect(lies(p).split("\n").length - 1).toBe(268);
+    const i = "src/modules/tagesbericht/index.js";
+    const neu = lies(i).split("\n"), vor = alt(i).split("\n");
     expect(neu.length).toBe(vor.length);
-    expect(neu.length - 1).toBe(268);
-    const anders = neu.map((z, i) => (z === vor[i] ? null : i + 1)).filter(Boolean);
-    expect(anders.length).toBeLessThanOrEqual(2);
-    const zurueck = (z) => z.replace(' import { mzVorne } from "../../v2/ansicht/mz/V2MeinZwilling.jsx";', "")
-      .replace("mzVorne(ms2An() ? <MeineSchritteV2 drole={ich && ich.drole} /> : null, ich, () => daten)", "ms2An() ? <MeineSchritteV2 drole={ich && ich.drole} /> : null")
-      .replace(" · V2-MZ : le bloc V2 du bureau en tête (concept:v2_ecran_mz_1217 ; AUS : ms2 tel quel)", "");
-    for (const i of anders) expect(zurueck(neu[i - 1]), `ligne ${i}`).toBe(vor[i - 1]);
-    expect(neu.join("\n")).toContain("mzVorne(ms2An() ? <MeineSchritteV2 drole={ich && ich.drole} /> : null, ich, () => daten)");
+    const zurueck = (z) => z.replace(' import { mitV2Mz } from "../v2/ansicht/mz/host.jsx"; import { tagesberichtRepository } from "./repository.js";', "")
+      .replace("mitV2Mz(MeinZwillingSchirm, () => tagesberichtRepository.meinZwillingLesen())", "MeinZwillingSchirm")
+      .replace("   // V2-MZ : concept:v2_ecran_mz_1217 (AUS : l'écran d'hier ; MeinZwilling.jsx à l'octet)", "");
+    neu.forEach((z, k) => expect(zurueck(z), `ligne ${k + 1}`).toBe(vor[k]));
   });
-  it("App.jsx et AssistentFrage.jsx : identiques à la base", () => {
-    for (const p of ["src/App.jsx", "src/components/AssistentFrage.jsx"]) {
-      if (!fs.existsSync(path.join(WURZEL, p))) continue;
-      expect(lies(p), p).toBe(alt(p));
-    }
+  it("App.jsx, AssistentFrage.jsx et les autres fichiers épinglés : identiques à la base", () => {
+    for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+      "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === alt(p) ? "" : `${p} modifié`).toBe("");
   });
   it("mz/ : aucun import supabase ni paie ; pas de <select> ; pas de px hors 1px ; « Std. » jamais « h »", () => {
     const dir = path.join(WURZEL, "src/modules/v2/ansicht/mz");
