@@ -1,0 +1,16 @@
+// ============================================================
+//  V2 · ÉCRANS · LOT D-2 (fenêtre P, 18.12.2026) — les trois clés du Digitaler Zwilling en 4 modes, de l'entrée unique
+//  « Szenarien » et de l'accueil « Zwilling-Steuerung » à 4 choix. Toutes livrées AUS. Lecteur pur de la carte
+//  (lib/schalterKarte.js). Sans carte, carte illisible, toute autre valeur que « an » : éteinte → l'hôte rend exactement
+//  ce qu'il rendait (aucun nœud, aucun calcul). Fiches : docs/schalter/concept-v2-ecran-<écran>-1218.md.
+// ============================================================
+import { schalterAn } from "../../../../lib/schalterKarte.js";
+
+export const V2_ECRAN_STEUERUNG = "concept:v2_ecran_steuerung_1218";
+export const V2_ECRAN_SZENARIEN = "concept:v2_ecran_szenarien_1218";
+export const V2_ECRAN_MODI = "concept:v2_ecran_modi_1218";
+
+const an = (k) => { try { return schalterAn(k) === true; } catch { return false; } };
+export const v2SteuerungAn = () => an(V2_ECRAN_STEUERUNG);
+export const v2SzenarienAn = () => an(V2_ECRAN_SZENARIEN);
+export const v2ModiAn = () => an(V2_ECRAN_MODI);
