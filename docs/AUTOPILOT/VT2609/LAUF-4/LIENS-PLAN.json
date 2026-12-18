@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-14T18:20:25.203Z",
+ "erzeugtAm": "2026-12-18T19:11:46.503Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,13 +24,13 @@
   ]
  },
  "summe": {
-  "liens": 7427,
+  "liens": 7428,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 8130,
   "gestesPorteurs": 6078,
-  "liensOuverts": 7427,
-  "liensFermes": 981,
+  "liensOuverts": 7428,
+  "liensFermes": 982,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
   "portesEcriture": 621,
@@ -80171,6 +80171,7 @@
      "akteur": "gf",
      "deckt": [
       "lien:nachfassenRepository.nachfassen>kv:state:eventlog",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen",
       "lien:nachfassenRepository.nachfassen>lokal:verlauf:offen",
       "lien:nachfassenRepository.nachfassen>tabelle:app_state",
       "lien:nachfassenRepository.nachfassen>tabelle:event_log",
@@ -80359,6 +80360,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:nachfassenRepository.nachfassen>kv:state:eventlog",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen",
       "lien:nachfassenRepository.nachfassen>lokal:verlauf:offen",
       "lien:nachfassenRepository.nachfassen>tabelle:app_state",
       "lien:nachfassenRepository.nachfassen>tabelle:event_log",
@@ -80376,6 +80378,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:nachfassenRepository.nachfassen>kv:state:eventlog",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen",
       "lien:nachfassenRepository.nachfassen>lokal:verlauf:offen",
       "lien:nachfassenRepository.nachfassen>tabelle:app_state",
       "lien:nachfassenRepository.nachfassen>tabelle:event_log",
@@ -80393,6 +80396,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:nachfassenRepository.nachfassen>kv:state:eventlog",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen",
       "lien:nachfassenRepository.nachfassen>lokal:verlauf:offen",
       "lien:nachfassenRepository.nachfassen>tabelle:app_state",
       "lien:nachfassenRepository.nachfassen>tabelle:event_log",
@@ -80410,6 +80414,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:nachfassenRepository.nachfassen>kv:state:eventlog",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen",
       "lien:nachfassenRepository.nachfassen>lokal:verlauf:offen",
       "lien:nachfassenRepository.nachfassen>tabelle:app_state",
       "lien:nachfassenRepository.nachfassen>tabelle:event_log",
@@ -80427,6 +80432,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:nachfassenRepository.nachfassen>kv:state:eventlog",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen",
       "lien:nachfassenRepository.nachfassen>lokal:verlauf:offen",
       "lien:nachfassenRepository.nachfassen>tabelle:app_state",
       "lien:nachfassenRepository.nachfassen>tabelle:event_log",
@@ -80444,6 +80450,7 @@
      "akteur": "statistiker",
      "deckt": [
       "lien:nachfassenRepository.nachfassen>kv:state:eventlog",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen",
       "lien:nachfassenRepository.nachfassen>lokal:verlauf:offen",
       "lien:nachfassenRepository.nachfassen>tabelle:app_state",
       "lien:nachfassenRepository.nachfassen>tabelle:event_log",
@@ -83011,6 +83018,7 @@
     "materialRepository.bewegungBuchen>tabelle:role_permissions",
     "materialRepository.bewegungBuchen>tabelle:tagesbericht_netz_vorschlaege",
     "nachfassenRepository.nachfassen>kv:state:eventlog",
+    "nachfassenRepository.nachfassen>kv:state:nachfassen",
     "nachfassenRepository.nachfassen>lokal:verlauf:offen",
     "nachfassenRepository.nachfassen>tabelle:app_state",
     "nachfassenRepository.nachfassen>tabelle:event_log",
@@ -86310,7 +86318,8 @@
      "tor": "nachfassenRepository.letzterRegard",
      "akteur": "master",
      "relit": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:nachfassen"
+      "lien:backup.dashboardsZuruecksetzen>kv:state:nachfassen",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen"
      ]
     },
     {
@@ -86318,7 +86327,8 @@
      "tor": "nachfassenRepository.liste",
      "akteur": "master",
      "relit": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:nachfassen"
+      "lien:backup.dashboardsZuruecksetzen>kv:state:nachfassen",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen"
      ]
     },
     {
@@ -86326,7 +86336,8 @@
      "tor": "nachfassenRepository.regardJe",
      "akteur": "master",
      "relit": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:nachfassen"
+      "lien:backup.dashboardsZuruecksetzen>kv:state:nachfassen",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen"
      ]
     },
     {
@@ -91000,6 +91011,7 @@
     "materialRepository.verlustNachtraeglichStornieren>kv:state:material",
     "materialRepository.vorschlagEntscheiden>kv:state:material",
     "materialRepository.vorschlagEntscheiden>kv:state:notifv2",
+    "nachfassenRepository.nachfassen>kv:state:nachfassen",
     "nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:nachtraege",
     "nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:notifv2",
     "nachtragTerrainRepository.mehrleistungMelden>kv:state:notifv2",
@@ -112302,6 +112314,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:nachfassenRepository.nachfassen>kv:state:eventlog",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen",
       "lien:nachfassenRepository.nachfassen>lokal:verlauf:offen",
       "lien:nachfassenRepository.nachfassen>tabelle:app_state",
       "lien:nachfassenRepository.nachfassen>tabelle:event_log",
@@ -118174,6 +118187,7 @@
     "materialRepository.vorschlagEntscheiden>tabelle:role_permissions",
     "materialRepository.vorschlagEntscheiden>tabelle:tagesbericht_netz_vorschlaege",
     "nachfassenRepository.nachfassen>kv:state:eventlog",
+    "nachfassenRepository.nachfassen>kv:state:nachfassen",
     "nachfassenRepository.nachfassen>lokal:verlauf:offen",
     "nachfassenRepository.nachfassen>tabelle:app_state",
     "nachfassenRepository.nachfassen>tabelle:event_log",
@@ -154815,7 +154829,8 @@
     "offlineSensibelSetzen",
     "r.json",
     "sb",
-    "text"
+    "text",
+    "vernetzungKarteGekommen"
    ],
    "liensParCeQuElleAppelle": [
     "backup.dashboardsZuruecksetzen>kv:state:verwaltung",
@@ -170121,16 +170136,16 @@
     "src/modules/verwaltung/mitarbeiterAnlegen.js:58"
    ],
    "parCeQuElleAppelle": [
+    "anker.closest",
+    "el.focus",
+    "el.select",
     "ereignisEinmal",
     "ficheEreignis",
     "frei",
     "logEreignis",
     "n3Emittieren",
     "neueMitarbeiterFiche",
-    "sperre.halten",
-    "sperre.laeuft",
-    "spur",
-    "standardFunktion"
+    "sperre.halten"
    ],
    "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
