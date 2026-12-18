@@ -16,6 +16,8 @@ const zustandAn = () => { try { return schalterAn(ZUSTAND_SCHALTER) === true; } 
 let TOR = { rpc: null, nachher: null };
 /** L'hôte pose la porte réseau et la relecture de l'état (zwillingZustand/laden.js zustandNeuLesen). */
 export function einmalTorSetzen({ rpc = null, nachher = null } = {}) { TOR = { rpc: typeof rpc === "function" ? rpc : null, nachher: typeof nachher === "function" ? nachher : null }; }
+/** C2-ZWEI-TABS-C2 (clé concept:v2_zwei_tabs_c2_1219) : la porte posée par l'hôte, pour l'envelopper (v2/kanal/zweiTabs.js). */
+export const einmalTorRpc = () => TOR.rpc;
 
 const gemeldet = new Set();
 export function _einmalZuruecksetzen() { gemeldet.clear(); }
