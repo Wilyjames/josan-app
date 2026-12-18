@@ -22,10 +22,17 @@ Clé `concept:v2_modell_1218` (existante, AUS). Sans `mandat.praeferenz`, sortie
 **BESOIN COMPTE 1** : `src/modules/v2/anschluss/echt.js` (zone V2-RACCORD) — clé AN, poser `mandat.praeferenz = {}` (et
 `reservierungen` quand l'Unterkunft est lue) pour l'appel de `zielSuche`.
 
+## Petit lot 2 — n° d'inventaire et durée de trajet dans gesamtPruefen (sur c2-perf @ b233e7a9f3, fusionnée : dépendance)
+- `szenario/modellRessourcen.js` : domaines `inventar` (`inventarPruefen`, unités réservées dans l'ordre : protégés d'abord, puis
+  par début — deux chantiers simultanés ne prennent jamais la même unité) et `anfahrt` (`fahrzeitLesen` mesurée > Planwert,
+  `rechtzeitig` avec la préparation lue, sinon 0). Un domaine n'apparaît que pour un engagement qui le demande
+  (`e.inventar`, `welt.modell.anfahrten`). Non lu → zu bestätigen ; trop tard / unité manquante → nicht möglich, exposé une fois.
+- `szenario/gesamt.js` +4 lignes (import, 2 domaines) ; lignes de la clé `concept:v2_perf_1219` et `personal/` non touchées.
+- Banc `szenario/__tests__/modell-ressourcen-1219.test.js` (9).
+- **BESOIN COMPTE 1** (anschluss, lecteurs) : poser `welt.modell.inventar` (unités par n° d'inventaire), `welt.modell.fahrzeiten`,
+  `welt.modell.anfahrten` et `e.inventar` quand ces données seront lues ; aujourd'hui aucune source de l'app ne les porte.
+
 ## Pas encore (et pourquoi)
-- N° d'inventaire et durée de trajet dans `gesamtPruefen` : `szenario/gesamt.js` est modifié par la branche c2-perf ; à faire après
-  sa fusion (un domaine de plus, même forme que `projektDomaene`). Aucune source de l'app ne porte aujourd'hui les numéros
-  d'inventaire réservés ni les durées de trajet mesurées : les lecteurs restent à écrire (compte 1, anschluss).
 - km : aucune donnée de kilomètres par solution → « nicht gemessen », classé en dernier.
 
 Lohn/Projekte : manuell, auf Wunsch des Chefs. Aucun fichier de paie lu ; aucune migration.
