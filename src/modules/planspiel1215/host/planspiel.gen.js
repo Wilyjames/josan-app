@@ -15197,7 +15197,7 @@ window.PL_KORREKTUR = (() => {
   let rolle = "chefin", ebene = null;   // qui règle (le profil choisi), et pour quel niveau quand un réglage en a plusieurs (rw)
   // règle de la Chefin (15.12.) : chaque profil VOIT ; seuls la Geschäftsführung et l'Administrator RÈGLENT
   const LEITUNG = ["chefin", "master"], NUR_LEITUNG = "Das stellen nur die Geschäftsführung und der Administrator ein.";
-  const darfStellen = () => LEITUNG.includes(rolle);
+  const darfStellen = () => LEITUNG.includes(rolle) && !(PL.nurLesen && PL.nurLesen());   // ZEIT 1218 : hors « Jetzt », personne ne règle (AUS : PL.nurLesen() = false)
   const key = (s) => (s.rw.length > 1 && ebene && ebene !== s.rw[0] ? `${s.k}@${ebene}` : s.k);
   const hat = (s) => Object.keys(MOTOR.w).some((k) => k === s.k || k.startsWith(`${s.k}@`));
   const wert = (s, k) => { const kk = k || key(s); return Object.prototype.hasOwnProperty.call(MOTOR.w, kk) ? MOTOR.w[kk] : kk === s.k ? s.s : null; };
@@ -15216,6 +15216,7 @@ window.PL_KORREKTUR = (() => {
   // ce que le moteur refuse (le texte de refus réel quand le relevé le donne)
   function pruefen(s, v) {
     if (s.art === "sperre" || s.zu) return PL.klar(s.reg[0] || "Dieser Wert wird hier nicht gestellt.");
+    if (PL.nurLesen && PL.nurLesen()) return PL.NUR_JETZT;   // ZEIT 1218 : aucune écriture hors de « Jetzt »
     if (!darfStellen()) return NUR_LEITUNG;
     if (s.prog === false) return "Noch nicht programmiert: im Konzept vorgesehen, die App kennt diese Einstellung noch nicht.";
     if ((s.art === "wahl" || s.art === "stufe") && v != null) { const o = (s.opt || []).find((x) => String(x.w) === String(v)), nein = optSperre(o || { w: v, n: v }); if (nein) return nein; }
@@ -16260,7 +16261,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (!l.length) return `<p class="pl-hinweis">An diesem Ort gibt es nichts einzustellen.</p>`;
     const q = SUCHE.trim().toLowerCase(), gef = q ? l.filter((s) => `${PL.klar(s.n)} ${s.n} ${s.g}`.toLowerCase().includes(q)) : l, GR = new Map(); gef.forEach((s) => { if (!GR.has(s.g)) GR.set(s.g, []); GR.get(s.g).push(s); });
     const INAPP = PL.app && PL.app.an(), anz = INAPP ? "Die Einstellungen" : `${l.length} ${l.length === 1 ? "Einstellung" : "Einstellungen"}`;
-    const kopf = M.darfStellen() ? `<p class="pl-satz klein">${anz} an diesem Ort. Du stellst als <b>${esc(PL.pname(M.rolle()))}</b> ein. Erst probieren, dann „Ja“.</p>` : `<p class="pl-nurlesen">${ic("schloss", 15)}<span>${esc(M.NUR_LEITUNG)} Du siehst hier, was eingestellt ist: ${INAPP ? "die Einstellungen" : `${l.length} ${l.length === 1 ? "Einstellung" : "Einstellungen"}`} an diesem Ort.</span></p>`, such = l.length > 12 ? `<input class="pl-such" type="search" placeholder="Einstellung suchen …" value="${esc(SUCHE)}" data-such="stellen" aria-label="Einstellung suchen">` : "";
+    const kopf = M.darfStellen() ? `<p class="pl-satz klein">${anz} an diesem Ort. Du stellst als <b>${esc(PL.pname(M.rolle()))}</b> ein. Erst probieren, dann „Ja“.</p>` : `<p class="pl-nurlesen">${ic("schloss", 15)}<span>${esc(PL.nurLesen && PL.nurLesen() ? PL.NUR_JETZT : M.NUR_LEITUNG)} Du siehst hier, was eingestellt ist: ${INAPP ? "die Einstellungen" : `${l.length} ${l.length === 1 ? "Einstellung" : "Einstellungen"}`} an diesem Ort.</span></p>`, such = l.length > 12 ? `<input class="pl-such" type="search" placeholder="Einstellung suchen …" value="${esc(SUCHE)}" data-such="stellen" aria-label="Einstellung suchen">` : "";
     const haupt = q ? "" : hauptRegler(id);
     return kopf + haupt + such + [...GR.entries()].map(([g, ss], n) => fach(`sg:${g}`, PL.klar(g), INAPP ? "" : `${ss.filter(M.hat).length ? `${ss.filter(M.hat).length} geändert · ` : ""}${ss.length}`, ss.slice(0, OFFEN.has(`sga:${g}`) ? 400 : 24).map(regler).join("") + (ss.length > 24 && !OFFEN.has(`sga:${g}`) ? knopf(INAPP ? "Alle zeigen" : `Alle ${ss.length} zeigen`, { fach: `sga:${g}` }, "leise") : ""), !!q || (GR.size <= 2) || (PROBE && ss.some((s) => s.k === PROBE.k)) || (!haupt && n === 0))).join("");
   }
@@ -16349,7 +16350,7 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
   }
   const probeAus = () => { PROBE = null; probeZeigen(); };
   const einst = () => (window.PL_APP && window.PL_APP.einstellen) || null;   // dans l'app : le pont vers les gestes existants
-  function probeSetzen(s, v) { if (!M.darfStellen()) { PL.ruf("sagen", M.NUR_LEITUNG, "nein"); return; } PROBE = { k: s.k, v }; probeZeigen(); malen(); }
+  function probeSetzen(s, v) { if (!M.darfStellen()) { PL.ruf("sagen", PL.nurLesen && PL.nurLesen() ? PL.NUR_JETZT : M.NUR_LEITUNG, "nein"); return; }   /* ZEIT 1218 : le bon refus hors « Jetzt » */ PROBE = { k: s.k, v }; probeZeigen(); malen(); }
   function klick(e) {
     const t = e.target.closest("[data-zu],[data-haus],[data-reiter],[data-fach],[data-geh],[data-spiel],[data-pm],[data-schalt],[data-wahl],[data-geste],[data-ja],[data-nein],[data-stinfo],[data-frage]"); if (!t) return; const d = t.dataset;
     if (d.zu) return schliessen();
@@ -17157,7 +17158,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
       INNEN_EL = document.createElement("section"); INNEN_EL.className = "pl-innen";
       wurzel.appendChild(INNEN_EL); wurzel.setAttribute("data-innen", "");
       const ok = I.oeffnen(INNEN_EL, id, { kw: PL.bauWoche ? PL.bauWoche() : null, titel: info ? info.name : null, viertel: bau ? "Baustellen" : heim && heim !== id ? PL.name(heim) : null, zu: () => innenZu(vorher),
-        einstellen: bau || /^bs\./.test(id) ? null : () => { innenZu(null); oeffne(id, "stellen", { vonKarte: true }); } });   // les fiches des Baustellen (p8) n'ont pas d'onglet Einstellen
+        einstellen: bau || /^bs\./.test(id) || (PL.nurLesen && PL.nurLesen()) ? null : () => { innenZu(null); oeffne(id, "stellen", { vonKarte: true }); } });   // les fiches des Baustellen (p8) n'ont pas d'onglet Einstellen ; ZEIT 1218 : hors « Jetzt », rien à régler
       if (!ok) { innenZu(vorher); return false; }
       return true;
     }
@@ -17232,6 +17233,37 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
 })();
 
   }
+  // ---- plan/p7b-zeit.js
+  {
+// ============================================================
+//  Planspiel 1215 · ZEIT 1218 (clé planspiel:zeit_1218) — la place du Zeitregler dans l'en-tête de la ville, et ce que la ville
+//  refait quand la semaine change. L'hôte (host/zeitHost.jsx) monte le Zeitregler du Leitstand dans PL.zeitPlatz() et appelle
+//  PL.zeitGesetzt(lage) : la fiche ouverte se repeint pour la semaine choisie (l'intérieur ouvert, l'hôte le relit).
+//  PL.nurLesen() : hors « Jetzt », la ville ne règle rien (p2-motor.js) — aucune écriture possible hors de « Jetzt ».
+//  Sans hôte (clé AUS : PL_APP.zeit absent, personne n'appelle ces fonctions) : rien n'est posé, la ville d'aujourd'hui.
+// ============================================================
+(() => {
+  const PL = window.PL;
+  if (!PL) return;
+  const wurzel = () => window.PL_WURZEL || null;
+  PL.nurLesen = () => { const a = window.PL_APP; return !!(a && a.zeit && a.zeit.jetzt === false); };
+  PL.NUR_JETZT = "Nur lesen: die Stadt zeigt eine andere Woche. Eingestellt wird in „Jetzt“.";
+  PL.zeitPlatz = () => {
+    const w = wurzel(), kopf = w && w.querySelector ? w.querySelector(".pl-kopf") : null;
+    if (!kopf) return null;
+    let el = kopf.querySelector(":scope > .pl-zeit");
+    if (!el) { el = document.createElement("div"); el.className = "pl-zeit"; kopf.insertBefore(el, kopf.querySelector(":scope > .pl-werk")); }
+    return el;
+  };
+  PL.zeitGesetzt = (lage) => {
+    const w = wurzel(), pl = w && w.querySelector ? w.querySelector(".pl") : null;
+    if (pl) { if (lage && lage.jetzt === false) pl.setAttribute("data-pl-zeit", lage.art); else pl.removeAttribute("data-pl-zeit"); }
+    try { if (PL.blatt && (PL.blatt.id() || PL.blatt.zeile() != null)) PL.blatt.malen(); } catch (e) { /* aucune fiche ouverte */ }
+    // l'intérieur ouvert : l'hôte le relit lui-même au même niveau (zeitHost.jsx, app.innen.neu) — rien à rouvrir ici
+  };
+})();
+
+  }
   // ---- plan/p8-baustellen.js
   {
 // ============================================================
@@ -17264,8 +17296,16 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
   // ---------- la KW choisie (curseur) ----------
   let WOCHE = null;   // le lundi choisi ; null = la semaine de la ville (standard)
   const wochen = () => { const d = D(); return d && Array.isArray(d.wochen) ? d.wochen : []; };
+  // ZEIT 1218 (planspiel:zeit_1218) : avec le Zeitregler de la ville (host/zeitHost.jsx), UNE seule semaine pour toute la ville —
+  // celle du curseur (PL_APP.zeit) ; une semaine que le Leitstand n'a pas lue est dite « nicht gelesen », jamais remplacée par une
+  // autre. Sans Zeitregler (clé AUS) : le curseur de KW d'ici, comme avant.
+  const ZT = () => { const a = window.PL_APP; return a && a.zeit && typeof a.zeitMontag === "function" ? a : null; };
+  const kurz = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
+  const plus7 = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
   function woche() {
-    const W = wochen(); if (!W.length) return null; const d = D();
+    const W = wochen(), z = ZT() && ZT().zeit;
+    if (z && /^\d{4}-\d{2}-\d{2}$/.test(String(z.montag || ""))) return W.find((x) => x.montag === z.montag) || { montag: z.montag, kw: z.kw || null, von: kurz(z.montag), bis: kurz(plus7(z.montag, 6)), gelesen: false, mit: [], ohne: [], ohneName: null };
+    if (!W.length) return null; const d = D();
     const w = W.find((x) => x.montag === WOCHE) || W.find((x) => x.montag === (d && d.standard));
     if (w) return w;
     const h = heuteIso(), vor = W.filter((x) => x.montag <= h);   // sans semaine de la ville : la dernière semaine lue qui a commencé
@@ -17301,6 +17341,14 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
   const leute = (n) => `${n} Mitarbeiter`;   // BAUSTELLEN · NAMEN (singulier et pluriel identiques en allemand)
   const knopf = (id, haupt, unter, st) => `<button type="button" class="pl-z pl-bau-z" data-bau="${esc(id)}"><span class="pl-bau-n"><b>${esc(haupt)}</b>${unter ? `<small>${esc(unter)}</small>` : ""}</span>${st ? `<em class="pl-bau-st ${esc(st.art)}"><i aria-hidden="true">${esc(st.zeichen)}</i>${esc(st.wort)}</em>` : ""}</button>`;
   function kwLeiste(w) {
+    const z = ZT() && ZT().zeit;
+    if (z && w) {   // ZEIT 1218 : ‹ › déplacent le Zeitregler de la ville (mêmes bornes) ; « Jetzt » ramène au départ du Leitstand
+      const vor = z.n > z.min ? plus7(w.montag, -7) : null, nach = z.n < z.max ? plus7(w.montag, 7) : null;
+      return `<div class="pl-bau-kw" role="group" aria-label="Kalenderwoche wählen"><button type="button" class="pl-kn klein" data-bauwoche="${vor ? esc(vor) : ""}" ${vor ? "" : "disabled"} aria-label="Vorige Kalenderwoche">‹</button>`
+        + `<span class="pl-bau-kw-t" aria-live="polite"><b>${esc(w.kw || "KW ?")}</b><small>${esc(`${w.von}–${w.bis}${z.jetzt ? "" : z.art === "vorschau" ? " · Vorschau" : " · Vergangenheit"}`)}</small></span>`
+        + `<button type="button" class="pl-kn klein" data-bauwoche="${nach ? esc(nach) : ""}" ${nach ? "" : "disabled"} aria-label="Nächste Kalenderwoche">›</button>`
+        + `${z.jetzt ? "" : `<button type="button" class="pl-kn klein leise" data-bauwoche="jetzt">Jetzt</button>`}</div>`;
+    }
     const W = wochen(), i = w ? W.findIndex((x) => x.montag === w.montag) : -1, d = D(), standard = d && d.standard;
     const vor = i > 0 ? W[i - 1] : null, nach = i >= 0 && i < W.length - 1 ? W[i + 1] : null;
     return `<div class="pl-bau-kw" role="group" aria-label="Kalenderwoche wählen"><button type="button" class="pl-kn klein" data-bauwoche="${vor ? esc(vor.montag) : ""}" ${vor ? "" : "disabled"} aria-label="Vorige Kalenderwoche${vor ? `: ${esc(vor.kw || "")}` : ""}">‹</button>`
@@ -17411,7 +17459,11 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     if (!an()) return;
     const t = e.target && e.target.closest ? e.target.closest("[data-bau],[data-bauwoche],[data-bauinnen]") : null; if (!t) return;
     if (t.hasAttribute("data-bauinnen")) { if (window.PL_SEITE && window.PL_SEITE.innen) window.PL_SEITE.innen(t.getAttribute("data-bauinnen")); return; }   // INTÉRIEURS 1218
-    if (t.hasAttribute("data-bauwoche")) { const m = t.getAttribute("data-bauwoche"); if (!m) return; WOCHE = m; neu(); const auf = t.getAttribute("data-bauauf"); if (auf && window.PL_SEITE) window.PL_SEITE.oeffne(auf, "was"); return; }
+    if (t.hasAttribute("data-bauwoche")) {
+      const m = t.getAttribute("data-bauwoche"); if (!m) return;
+      if (ZT()) { if (m === "jetzt") ZT().zeitSetzen(null); else ZT().zeitMontag(m); } else { WOCHE = m; neu(); }   // ZEIT 1218 : une seule semaine pour la ville
+      const auf = t.getAttribute("data-bauauf"); if (auf && window.PL_SEITE) window.PL_SEITE.oeffne(auf, "was"); return;
+    }
     const id = t.getAttribute("data-bau"); if (!id || !window.PL_SEITE) return;
     if (window.PL_SEITE.innen && window.PL_SEITE.innen(id)) return;   // INTÉRIEURS 1218 : l'univers de la Baustelle (AUS : false, la fiche)
     window.PL_SEITE.oeffne(id, "was");   // la fiche ; p6-seite.js montre la maison si elle n'est pas à l'écran
@@ -17426,7 +17478,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
   // les données arrivent après la ville (appDatenLaden → neuMalen → K.neuZeichnen) : on suit chaque repeinture
   const neuZeichnen0 = K.neuZeichnen;
   K.neuZeichnen = (...x) => { const r = neuZeichnen0(...x); if (an()) { legende(); try { if (window.PL_SEITE && window.PL_SEITE.fragenMalen) window.PL_SEITE.fragenMalen(); } catch (e) { /* ville pas prête */ } } return r; };
-  PL.bauWoche = (m) => { if (m === undefined) { const w = woche(); return w ? w.montag : null; } WOCHE = m || null; if (an()) neu(); return WOCHE; };
+  PL.bauWoche = (m) => { if (m === undefined) { const w = woche(); return w ? w.montag : null; } if (ZT()) { ZT().zeitMontag(m || null); const w = woche(); return w ? w.montag : null; } WOCHE = m || null; if (an()) neu(); return WOCHE; };
 })();
 
   }

@@ -77,6 +77,11 @@ export function zeitQuellen(q) {
   return aus;
 }
 
+/** Hors « Jetzt » : le mot de la semaine choisie (icône + mot + couleur : CV:1403, R34) et la phrase de lecture seule, les mêmes
+ *  dans la barre de la ville, dans un intérieur ouvert (CV:937 : la date de référence reste visible) et dans « Einstellen ». */
+export const ZEIT_ART = Object.freeze({ vergangenheit: Object.freeze({ zeichen: "↶", wort: "Vergangenheit" }), vorschau: Object.freeze({ zeichen: "↷", wort: "Vorschau" }) });
+export const ZEIT_NUR_LESEN = "Nur lesen: eingestellt wird in „Jetzt“.";
+
 /** Hors « Jetzt » : aucun droit (les gestes H2 et O5 les lisent ; le serveur rejuge toujours). */
 export const KEINE_RECHTE = Object.freeze({ sollRegeln: false, reglerRegeln: false, selbstDarf: false, autonomieDarf: false, netzLeitung: false });
 
