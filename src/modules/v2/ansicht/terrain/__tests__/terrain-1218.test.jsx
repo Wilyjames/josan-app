@@ -20,7 +20,7 @@ import { maSicht, nurEigenes, meldungFuer, MA_TEXTE, MAX_MELDUNGEN } from "../ma
 import { heuteKarten, grundOeffentlich, tagSegment, zaehlungText } from "../leitungModell.js";
 import { maFiktiv } from "../fiktiv.js";
 import { tagText, beginnText } from "../zeitText.js";
-import { antwortWartet, wochenUmHeute, ohneAbwesenheit } from "../maEcht.js";
+import { antwortWartet, wochenUmHeute, ohneAbwesenheit, schichtenAusWoche } from "../maEcht.js";
 import { TerrainMaKarte, v2TerrainHeld } from "../V2TerrainMa.jsx";
 import { TerrainLeitungKarten, v2TerrainLeitungDazu, zumVerdikt } from "../V2TerrainLeitung.jsx";
 import { referenzVerdikte } from "../../tranche172.js";
@@ -123,6 +123,16 @@ describe("① Mitarbeiter — seulement ce qui change pour lui", () => {
     expect(ohneAbwesenheit(sch, ich, antraege, () => { throw new Error("x"); }).length).toBe(3);
     const v = JSON.stringify(maSicht({ schichten: ohneAbwesenheit(sch, ich, antraege) }));
     expect(v).not.toMatch(/Familienfeier|urlaub|krank/i);
+  });
+  it("porte injectée (keine-paie) : sans porte → rien ; avec la porte de l'écran → Schichten en liste blanche", () => {
+    const week = { tag: "w51", monday: "2026-12-14" };
+    const statusVon = () => ({ st: "geaendert", aenderungen: [{ feld: "Uhrzeit", alt: "07:00", neu: "09:00" }] });
+    expect(schichtenAusWoche(week, "MA T", statusVon)).toEqual([]);
+    const porte = { alleSchichtenVon: () => [{ id: 7, tag: 2, block: 1, uhrzeit: "07:00-15:00", baustelle: "Baustelle A" }], selbstAntwortErlaubt: () => true };
+    const l = schichtenAusWoche(week, "MA T", statusVon, { porte });
+    expect(l).toHaveLength(1);
+    expect(l[0]).toMatchObject({ id: "7", datum: "2026-12-16", status: "geaendert", ziel: { weekTag: "w51", block: 1, tag: 2 } });
+    expect(fs.readFileSync(path.join(WURZEL, "src/modules/v2/ansicht/terrain/maEcht.js"), "utf8")).not.toMatch(/from\s+["'][^"']*bestaetigung\/logic/);
   });
   it("semaines : celle d'aujourd'hui et la suivante", () => {
     const weeks = [{ tag: "w50", monday: "2026-12-07" }, { tag: "w51", monday: "2026-12-14" }, { tag: "w52", monday: "2026-12-21" }];

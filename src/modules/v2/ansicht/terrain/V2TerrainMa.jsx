@@ -15,6 +15,7 @@ import { isoDay } from "../../../../lib/dates.js";
 import { ausstehendeSchreibungen, aufSchreiben } from "../../../../lib/storage.js";
 import { useBestaetigung } from "../../../bestaetigung/hooks.js";
 import { maeClientAn } from "../../../bestaetigung/maeClient.js";
+import { alleSchichtenVon, selbstAntwortErlaubt } from "../../../bestaetigung/logic.js";
 import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";
 import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { terrainAn } from "./schalter.js";
@@ -31,6 +32,8 @@ const IKON = {
   uhrzeit: <path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />,
   lokal: <><rect x="6" y="2.5" width="8" height="15" rx="1.8" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M10 6.5v4.5M8 9l2 2 2-2" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></>,
 };
+/** La porte du circuit de confirmation existant, injectée dans maEcht (pur, sans chaîne vers la paie). */
+const PORTE = Object.freeze({ alleSchichtenVon, selbstAntwortErlaubt });
 const ART_WORT = { geaendert: "Geändert", neue_version: "Neue Fassung", offen: "Antwort erwartet", uhrzeit: "Uhrzeit verschoben", lokal: "Wartet auf Senden" };
 const NETZ = <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 7.5a11 11 0 0 1 15 0M5 10.5a7 7 0 0 1 10 0M7.7 13.3a3 3 0 0 1 4.6 0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /><path d="M3 3l14 14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>;
 const OK = <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M6.5 10.3l2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>;
@@ -105,7 +108,7 @@ function MaEcht({ q, name, meId, zeit, onPlan, antraege }) {
   const sicht = useMemo(() => datenWahl({
     fiktiv: () => maSicht({ schichten: maFiktiv(isoDay(zeit)), online, jetztMs: zeit.getTime() }),
     echt: () => maSicht({
-      schichten: ohneAbwesenheit([...schichtenAusWoche(w0, name, b0.statusVon, { ...opt, jetzt: zeit }), ...schichtenAusWoche(w1, name, b1.statusVon, { ...opt, jetzt: zeit })], { id: meId || null, name }, antraege),
+      schichten: ohneAbwesenheit([...schichtenAusWoche(w0, name, b0.statusVon, { ...opt, jetzt: zeit, porte: PORTE }), ...schichtenAusWoche(w1, name, b1.statusVon, { ...opt, jetzt: zeit, porte: PORTE })], { id: meId || null, name }, antraege),
       gelesen, online, lokal, standMs, jetztMs: zeit.getTime(),
     }),
   }), [w0, w1, b0, b1, name, meId, antraege, gelesen, online, lokal, standMs, zeit]);   // eslint-disable-line react-hooks/exhaustive-deps
