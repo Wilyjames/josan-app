@@ -62,7 +62,7 @@ describe("② qui règle", () => {
   it("autre profil ou darf false : « nur die Geschäftsführung », aucun bouton", () => {
     for (const [profil, darf] of [["master", true], ["einsatzleiter", true], ["chefin", false]]) {
       const html = r(h(MotorPult, { pult: { ...pultMit({}), darf, netzVerlauf: VERLAUF }, profil, porten: {}, neuLesen: async () => {} }));
-      expect(html).toContain("Einstellen: nur die Geschäftsführung.");
+      expect(html).toContain(profil === "chefin" ? "der Server hat das Recht nicht bestätigt" : "Einstellen: nur die Geschäftsführung.");
       expect(html).not.toContain("<button");
     }
   });

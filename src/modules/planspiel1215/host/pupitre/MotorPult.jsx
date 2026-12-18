@@ -46,7 +46,7 @@ export default function MotorPult({ pult, profil, porten = null, neuLesen }) {
   const stand = useMemo(() => netzStand(verlauf), [verlauf]);
   const ketten = useMemo(() => kettenZeilen(pult), [pult]);
   const zeilen = useMemo(() => entwurfZeilen(verlauf, entwurf, stand), [verlauf, entwurf, stand]);
-  if (!darf) return <section className="pp-regeln" data-anker="planspiel-pupitre.motor"><h4>{tt("Motor einstellen")}</h4><p className="pp-hinweis">{tt("Einstellen: nur die Geschäftsführung.")}</p></section>;
+  if (!darf) return <section className="pp-regeln" data-anker="planspiel-pupitre.motor"><h4>{tt("Motor einstellen")}</h4><p className="pp-hinweis">{tt(profil === "chefin" ? "Einstellen gerade nicht möglich: der Server hat das Recht nicht bestätigt (Ketten-Regler aus oder nicht gelesen)." : "Einstellen: nur die Geschäftsführung.")}</p></section>;
   const busy = !!laeuft;
   const fehlerText = (code) => tt(PULT_FEHLER[code] || "Nicht gespeichert — bitte erneut versuchen.");
   const danach = async () => { if (P.fertig) await P.fertig(); await neuLesen(); };

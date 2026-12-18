@@ -54,7 +54,7 @@ describe("② qui règle", () => {
   it("Administrator, autre profil, ou serveur « darf: false » : aucun bouton, la phrase « nur die Geschäftsführung »", () => {
     for (const [profil, darf] of [["master", true], ["teamleiter", true], ["chefin", false]]) {
       const html = r(h(Pupitre, { start: lesen(darf), profil, regelnAn: () => true }));
-      expect(html).toContain("Einstellen: nur die Geschäftsführung.");
+      expect(html).toContain(profil === "chefin" ? "der Server hat das Recht nicht bestätigt" : "Einstellen: nur die Geschäftsführung.");
       expect(html).not.toContain("Stufe einstellen");
       expect(html).not.toContain("pupitre-alles-maximum");
     }

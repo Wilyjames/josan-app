@@ -68,7 +68,7 @@ export function useRegler({ pult, profil, porten = null, neuLesen, aktiv = true 
     if (r.gemacht.length) { if (P.fertig) await P.fertig(); await neuLesen(); }
   };
   return {
-    darf, grund, setGrund, ok, laeuft, meldung, letzte, vorschau, setVorschau,
+    darf, chefin: profil === "chefin", grund, setGrund, ok, laeuft, meldung, letzte, vorschau, setVorschau,
     ablauf: (a, stufe) => { const p = einzelPlan(a, stufe); if (p && ok) ausfuehren(p, grund); },
     bereich: (g, stufe) => { const p = bereichPlan(g, stufe); if (p && ok) ausfuehren(p, grund); },
     maximumZeigen: (domaene, titel) => setVorschau({ plan: maximumPlanFuer(pult, domaene), titel }),
@@ -86,7 +86,7 @@ function rueckPlanRest(letzte, zurueck) {
 
 /** La barre « Einstellen » au-dessus de la liste. `gruppe` : le Bereich ouvert (null pour Lohn). */
 export function ReglerLeiste({ r, gruppe }) {
-  if (!r.darf) return <p className="pp-hinweis">{tt("Einstellen: nur die Geschäftsführung.")}</p>;
+  if (!r.darf) return <p className="pp-hinweis">{tt(r.chefin ? "Einstellen gerade nicht möglich: der Server hat das Recht nicht bestätigt (Ketten-Regler aus oder nicht gelesen)." : "Einstellen: nur die Geschäftsführung.")}</p>;
   const busy = !!r.laeuft;
   const bereichRegelbar = gruppe && BEREICH_VON[gruppe.id] && Number.isInteger(gruppe.autopilot);
   return (
