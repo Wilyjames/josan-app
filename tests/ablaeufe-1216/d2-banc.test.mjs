@@ -6,7 +6,7 @@
 // technique, signal ou lecture. Rien ne doit manquer. Il vérifie aussi la
 // forme du catalogue (profils valides, Abläufe qui ne citent que des gestes
 // existants, ids uniques).
-import { test } from "node:test";
+import { test } from "vitest";   // C24 : la suite du dépôt est vitest (node:test y donnait « No test suite found »)
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { appels } from "./d2-appels.mjs";

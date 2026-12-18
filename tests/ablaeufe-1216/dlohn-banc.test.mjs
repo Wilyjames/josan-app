@@ -1,6 +1,6 @@
 // B2 (17.12) — banc de la dissection de la paie (D-LOHN) : fusion à jour, lecture prouvée, preuves justes,
 // enchaînement (lots et D5), verdicts de l'ancien catalogue. Lecture seule : aucun calcul de paie n'est touché.
-import { test } from "node:test";
+import { test } from "vitest";   // C24 : la suite du dépôt est vitest (node:test y donnait « No test suite found »)
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
