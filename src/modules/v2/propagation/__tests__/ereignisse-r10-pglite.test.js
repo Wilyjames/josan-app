@@ -94,6 +94,23 @@ describe("② clé AUS et droits", () => {
     expect(await ticken()).toEqual({ aus: true });
     expect(await fakten()).toEqual([]);
   });
+  it("(a) AUS : le tick ne LIT rien — chaque table qu'il lit AN passe par un espion, qui ne compte rien AUS (et compte AN)", async () => {
+    const LUES = ["app_state", "plan_wochen", "schichten", "ma_checkin_status", "zwilling_fakten", "app_config"];
+    await W.exec("begin");
+    try {
+      await W.exec("create table public._r10_spion (t text); create function public._r10_lu(t text) returns boolean language sql volatile as $$ insert into public._r10_spion values (t); select true $$;");
+      for (const t of LUES.filter((x) => x !== "app_config")) {
+        await W.exec(`alter table public.${t} rename to ${t}_echt; create view public.${t} as select * from public.${t}_echt where public._r10_lu('${t}');`);
+      }
+      await q("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [J({ [KEY]: "aus" })]);
+      expect((await q("select public.v2_ereignisse_r10_ticken($1::timestamptz) r", [JETZT]))[0].r).toEqual({ aus: true });
+      expect((await q("select count(*)::int n from public._r10_spion"))[0].n).toBe(0);   // AUS : aucune ligne lue, nulle part
+      await q("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [J({ [KEY]: "an" })]);
+      await q("select public.v2_ereignisse_r10_ticken($1::timestamptz) r", [JETZT]).catch(() => null);   // AN (témoin) : l'espion compte
+      expect((await q("select count(*)::int n from public._r10_spion where t = 'app_state'"))[0].n).toBeGreaterThan(0);
+    } finally { await W.exec("rollback"); }
+    expect((await q("select to_regclass('public._r10_spion') r"))[0].r).toBe(null);
+  });
   it("service_role seul : authenticated et anon refusés (42501)", async () => {
     await schalter(true);
     expect(await als("chefin", "select public.v2_ereignisse_r10_ticken() r")).toBe("42501");
@@ -177,6 +194,18 @@ describe("⑤ fin de vacation", () => {
       titel: "Schicht nicht beendet — „Feierabend“ fehlt", inhaber: ["einsatzleiter", "lnb"] })]);
     expect(JSON.stringify(s)).not.toMatch(/anna|bernd|Probe/);
   });
+  it("(b) schicht_offen : ni nom, ni maId, ni heure — l'id de la Schicht et le compte de personnes seulement", async () => {
+    const [f] = await q(`select id, objekt_ref, titel, daten, melder, frist::text frist from public.zwilling_fakten where herkunft = 'schicht_offen'`);
+    expect(f.objekt_ref).toBe("14.12-20.12.26:1:3");
+    expect(f.id).toBe("ereignis:schicht_offen:schicht:14.12-20.12.26:1:3");
+    expect(f.daten).toEqual({ r10: true, ohne_feierabend: 1 });
+    expect(f.melder).toEqual([]);
+    expect(f.frist).toBe("2026-12-16");   // un jour, jamais une heure
+    const alles = JSON.stringify(f);
+    expect(alles).not.toMatch(/anna|bernd|Anna|Bernd|Probe|BS Banc/);   // aucun nom (MA, Baustelle)
+    for (const k of Object.values(KONTEN)) { if (k.maId) expect(alles).not.toContain(k.maId); expect(alles).not.toContain(k.sub); }
+    expect(alles).not.toMatch(/\d{1,2}:\d{2}|Uhr|Std\./);   // aucune heure
+  });
   it("le dernier Feierabend arrive → schicht_offen fermé et schicht_ende écrit fermé (constat), une seule fois", async () => {
     await checkin("ma2", 1, "bernd-b", plus(5));
     const r = await ticken(plus(10));
@@ -192,7 +221,21 @@ describe("⑤ fin de vacation", () => {
   });
 });
 
+const md5Von = (f) => q(`select md5(p.prosrc) m from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = $1`, [f]).then((r) => r.map((x) => x.m));
+const ZR = lies("supabase/migrations/20261213170000_zwilling_concept_reste.sql");
+const koerperIn = (sql, f) => { const a = sql.indexOf(`create or replace function public.${f}(`); const s = sql.indexOf("$$", a) + 2; return sql.slice(s, sql.indexOf("$$;", s)); };
 describe("⑥ inverse", () => {
+  it("(c) profile et titel : jamais touchés — md5 = corps de 20261213170000, avant et après l'inverse", async () => {
+    const crypto = await import("node:crypto");
+    const soll = (f) => crypto.createHash("md5").update(koerperIn(ZR, f)).digest("hex");
+    for (const f of ["zwilling_ereignis_profile", "zwilling_ereignis_titel"]) expect(await md5Von(f)).toEqual([soll(f)]);
+    await W.exec("begin");
+    try {
+      await W.exec(INV);
+      for (const f of ["zwilling_ereignis_profile", "zwilling_ereignis_titel"]) expect(await md5Von(f)).toEqual([soll(f)]);
+    } finally { await W.exec("rollback"); }
+    expect(ohneKomm(MIG)).not.toMatch(/zwilling_ereignis_(profile|titel)/);
+  });
   it("retire les deux fonctions ; les faits restent", async () => {
     const vorher = (await fakten()).length;
     await W.exec(INV);
