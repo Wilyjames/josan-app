@@ -79,7 +79,10 @@ describe("MA-Anlage 1218 · le Schirm : AUS = les cellules d'avant ; AN = les vo
     expect(SCHIRM).toContain('speichern={v=>updM(m.id,"name",v)}');
     expect(SCHIRM).toContain("const einladenNachSchreiben=async(m)=>{await ausstehendAbwarten();const f=ficheNachSchreiben(m);const sp=einladenSperre(f);if(sp)return toast&&toast(tt(sp),\"warn\");return inviteMA(f);};");
     expect(SCHIRM, "« Einladen » d'avant intact (S21) ; sous la clé le clic est capté au document").toContain('data-anker="master-einladen" data-id={m.id} onClick={()=>inviteMA(m)}>');
-    expect(SCHIRM).toContain('if(b.getAttribute("data-anker")==="master-einladen"){');
+    expect(SCHIRM).toContain('<td data-lbl={tt("Konto")} onClickCapture={maAnlage?maEinladenKlick(m):undefined}>');
+    expect(SCHIRM).toContain('onClickCapture={maAnlage?maAnlageKlick:undefined}>');
+    expect(SCHIRM).toContain('(x=>maAnlage?<span style={{display:"contents"}} onClickCapture={maAnlageKlick}>{x}</span>:x)(<button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>)');
+    expect(SCHIRM, "aucun écouteur global (ladewache ⑦)").not.toMatch(/addEventListener\(\s*["']click/);
     expect(SCHIRM.split("\n").length, "nombre de lignes = la base (f5b)").toBe(1342);
     expect(SCHIRM, "inviteMA intact (k4 en extrait le corps)").toContain("const inviteMA=async(m)=>{if(!m.email)return toast");
     expect(SCHIRM.match(/onClick=\{add\}>\{tt\("\+ Mitarbeiter"\)\}/g), "les deux « + Mitarbeiter » d'avant, intacts (sim5)").toHaveLength(2);
