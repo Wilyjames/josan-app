@@ -1,6 +1,6 @@
 # État V2-RECETTE (session_016ocQJarDNJwT9T71E5Qs6N)
 
-Mis à jour : 18.12.2026 ~17:15 UTC (18:15 Berlin)
+Mis à jour : 18.12.2026 ~16:40 UTC (17:40 Berlin) — horloge de la machine
 
 ## PASSÉ
 - LOT 1 livré : reprise/v2-recette-1217 @ c959ef5c1a6f (68 cas verts UTC + Berlin ; R36 ziel corrigé ; R25 gedaechtnis/wirtschaft.js). Fusionné par la coordination dans reprise/pose-1217-k.
@@ -18,15 +18,14 @@ Mis à jour : 18.12.2026 ~17:15 UTC (18:15 Berlin)
 - zwillingZustand/__tests__/hf1-zeile11-echtzeit-1213.test.js : UTC 9 passed (9) · Berlin 9 passed (9)
 - LOT 2 livré : reprise/v2-recette2-1218 @ aa1b658e71 (entre dans la pose k).
 
-## PRÉSENT — LOT 3 (= « Lot G » ETUDE-1 §16, partie sans pose k) : PRÊT
-- Base : reprise/v2-recette2-1218 + fusion origin/reprise/v2-terrain-2-1218 (bb6484d1a3 = tête pose k 0879ecaa5a + écrans terrain), f97ce72d3c.
-- E1-156 : ligne « **Profil** : » dans 19 fiches concept-v2-*.md (seulement ce que le code prouve) ; registre.mjs la lit ; colonne « Cas de recette (sha testé, UTC · Berlin) » (cas rattachés par module exact ou banc).
-- E1-128 : sha testé par cas — geprueft.gen.js (généré par recette-bericht.mjs), katalog `geprueft(id)` ; 68 cas @33499e503f.
-- E1-427/R30 : r30-relais-1218 (5) ; E1-391/E1-389/E1-396-R28 : terrain-recette-1218-chromium (5) ; E1-140 : bande premium dans r34-ecrans (5 largeurs × 2 thèmes, contre-épreuve) ; registre-recette-1218 (8).
-- Série lauf3 (71 fichiers par fuseau, *.test.jsx V2 désormais compris) : UTC 1122/1125, Berlin 1122/1125, lignes identiques. Grille 68/68 vert.
-- Rouges hors grille (pas les miens, signalés) : zeit.test garde « modules/v2/ » (T1, ROUGES) ; keine-paie : ansicht/selbst/porten.js (pose k) et ansicht/terrain/maEcht.js (terrain) atteignent la paie par import.
-- Constat V1 signalé : hotfix:chiffres_lage_1215 AUS → « 180 h » dans RegelSchleife.jsx:32.
-- Générés inchangés ; registre --check à jour ; build factice 139 assets, 0 hôte.
+## PRÉSENT — LOT 3c (harnais Chromium, PRIORITAIRE) : branche reprise/v2-recette3c-1218 depuis origin/reprise/pose-1217-k @ 77a4fd9070
+- Cause : rolldown 1.1.5 laisse durchfuehrung/kontrolle.js, data/broadcast.js, lohn/stammdatenRueckleser.js dans un morceau à part malgré codeSplitting:false → iife refusé → beforeAll tombe → « 4 skipped » (le fichier est failed, mais la ligne « Tests » ne le dit pas).
+- Remède (aucun code d'app touché) : _chromium.js `buendeln` — sonde esm ; s'il reste des morceaux, réassemblage où seuls les import() littéraux visant CES modules deviennent statiques (même remède que _dynStatisch.js, cibles calculées). Assemblage impossible → script qui lève l'erreur dans la page (window.__buendelFehler) + stderr : chaque test échoue, jamais skipped.
+- Banc src/__tests__/mod-gemeinsam-1111/buendeln-1218.test.js (3, dont contre-épreuve) : UTC 3/3, Berlin 3/3. terrain-1218-chromium 4/4 et ecrans-echt-1218-chromium 4/4 (UTC), plus skipped.
+- recette-lauf.sh lit aussi « Test Files » ; recette-bericht : suite tombée = échec au chargement ; registre --tests tolère le nouveau format.
+- En cours : rejeu des 88 bancs qui assemblent une scène (UTC puis Berlin).
+
+## PASSÉ (suite) — LOT 3 livré : reprise/v2-recette2-1218 @ fb8bfc0a927a (fusionné dans pose-k 77a4fd9070) ; coordination : porten.js corrigé (533fe87f9c, inclus), maEcht.js chez V2-TERRAIN, chiffres_lage_1215 = an en prod.
 
 ## FUTUR
 - LOT 3 PRÊT à la coordination.
