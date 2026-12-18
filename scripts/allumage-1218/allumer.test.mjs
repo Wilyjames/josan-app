@@ -97,6 +97,26 @@ test("pose n § 11 : aucune clé lue « FAIT » par erreur ; finition avant les 
   assert.match(lies("allumage-pose-l-reste.md"), /krise_voll : B\.8 a, et B\.1 \*\*AUS\*\* \(copie\), et `concept:v2_krise_finition_1218` \*\*an\*\* avant/);
 });
 
+test("pose m (relue contre d25b2dccd9) : seul geld_sicht est FAIT ; les clés serveur ont leurs contrôles ; retours exacts", () => {
+  const m = lies("allumage-pose-m.md");
+  const ks = [...dokumentLesen(m).keys.keys()];
+  assert.deepEqual(ks.slice(0, 11), ["fix:v2_geld_sicht_1218", "concept:v2_quellen_1218", "concept:v2_bedingungen_libell_1218",
+    "concept:v2_lage_kopf_details_1218", "concept:v2_lage_gesten_1218", "concept:v2_vergleich_tranche_1218", "concept:v2_dossier_1218",
+    "v2audit:g6_wohnort_1218", "concept:v2_ausfuehrung_1218", "concept:v2_audit_19_1218", "v2audit:g3_messung_1218"]);
+  for (const k of ks) {
+    const b = bloecke(m, k);
+    assert.equal(b.fait, k === "fix:v2_geld_sicht_1218", `${k} : FAIT`);
+    // le retour commence par le retrait exact ; ce qui suit (vérification) n'écrit rien
+    const [erste, ...rest] = b.retour.split("\n");
+    assert.equal(erste, `update public.app_config set value = value - '${k}' where key = 'read_from';`, k);
+    assert.equal(schreibt(rest.join("\n")), false, `${k} : le retour n'écrit rien d'autre`);
+  }
+  for (const k of ["concept:v2_dossier_1218", "v2audit:g6_wohnort_1218", "v2audit:g3_messung_1218", "concept:v2_ausfuehrung_1218"]) {
+    assert.ok(!bloecke(m, k).vorher.startsWith("-- pas de contrôle propre"), `${k} : contrôle avant propre`);
+    assert.ok(!bloecke(m, k).nachher.startsWith("-- pas de contrôle propre"), `${k} : contrôle après propre`);
+  }
+});
+
 test("« FAIT » est signalé, et le script n'exécute rien", () => {
   assert.equal(bloecke(lies("allumage-pose-l-reste.md"), "fix:abwesenheit_fremd_maid_1218").fait, true);
   assert.equal(bloecke(lies("allumage-pose-m.md"), "fix:v2_geld_sicht_1218").fait, true);

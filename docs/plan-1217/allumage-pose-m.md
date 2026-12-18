@@ -1,6 +1,16 @@
 # Allumage des clés « Empfehlung: an » de la pose m — document (C, 18.12.2026)
 
 Ordre COORD 22:35 (« ALLUMAGE POSE M »). Pose lue : `reprise/pose-1218-m` @cf3ffdb0fc (tête du 18.12, 22:17Z).
+**Relu contre la tête `reprise/pose-1218-m` @d25b2dccd9 (C, 18.12 23:40Z, ordre COORD 23:28)** avec `scripts/allumage-1218/allumer.mjs` :
+- mêmes 13 fiches « Empfehlung: an » qu'à cf3ffdb0fc ; chacune des 11 clés a sa fiche et son lecteur dans `src`.
+- **seule** `fix:v2_geld_sicht_1218` est lue « FAIT » (vraie : AN en prod depuis 22:19:22Z) ; aucun faux FAIT.
+- 7, 8, 11 et 9 ont leurs contrôles avant / après propres. Les clés client 2 à 6 et 10 reprennent le bloc 0, voulu : rien à lire
+  au serveur.
+- les tables et fonctions du contrôle 0 (`zwilling_entscheidungen`, `zwilling_entscheidung_messungen`, `v2_dossier_an`,
+  `v2_dossier_messung_an`, `zwilling_entscheidung_speichern`, `v2_dossier_verbotene_schluessel(jsonb)` avec
+  `g6_wohnort_1218`, les deux lignes `tabellen_klassen`) sont bien créées par 490000 / 540000 / 540100, chacune avec son inverse.
+- chaque retour est exactement `value - '<clé>'` ; les prérequis du tableau sont ceux des fiches.
+- § 12 (`vernetzung:pont_1218`, section de B) est hors des 11 et n'a pas été relu ici.
 Ce document **n'allume rien** : c'est la coordination qui allume. Pour chaque clé : son effet, le contrôle SQL **en lecture
 seule** avant et après l'allumage (staging, puis prod), le retour et l'ordre conseillé. Même forme que `allumage-pose-l.md`.
 Aucune requête ici n'écrit, sauf les blocs « Retour », qui ne servent que si un contrôle échoue. Aucun secret, aucune paie,
