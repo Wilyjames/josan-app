@@ -5,6 +5,21 @@ import { lesenInnenBaustelle } from "../../baustelle.js";
 import { lesenInnenMitarbeiter } from "../../mitarbeiter.js";
 import { lesenInnenWochenplan } from "../../wochenplan.js";
 import { wocheKw51 } from "../../__tests__/_domaenen-hilfe.js";
+import { PROFIL_INNEN } from "../../profil/index.js";
+
+// Profils : dossiers de la KW 51 (même forme que le banc profil-innen), dont un Ablauf de paie (jamais nommé à l'écran)
+const kette = (id, modell, schritte, lage) => ({ kette: { id, kontext: { folge: { modell, schritte } } }, lage });
+export const QUELLEN_PROFIL = {
+  dossiers: { ketten: [
+    kette("k1", { id: "d1_app_woche_anlegen", name: "Woche anlegen" }, [{ nr: 1, profil: "einsatzleiter" }, { nr: 2, profil: "chefin" }],
+      [{ nr: 1, titel: "Woche anlegen", stand: "offen", aufgabe: { deadline: "2026-12-17" } }, { nr: 2, titel: "Freigeben", stand: "spaeter" }]),
+    kette("k2", { id: "d1_app_plan_versand", name: "Plan versenden" }, [{ nr: 1, profil: "einsatzleiter" }, { nr: 2, profil: "chefin" }],
+      [{ nr: 1, titel: "Plan senden", stand: "erledigt", aufgabe: { erledigtAm: "2026-12-15T09:00:00Z" } }, { nr: 2, titel: "Rückläufe prüfen", stand: "offen", aufgabe: { deadline: "2026-12-18" } }]),
+    kette("k3", { id: "personal_lohn_monat", name: "Lohn Monat" }, [{ nr: 1, profil: "chefin" }], [{ nr: 1, titel: "Lohn prüfen", stand: "offen", aufgabe: { deadline: "2026-12-16" } }]),
+  ] },
+  schalter: {},
+  ansichtenVon: (p) => (p === "einsatzleiter" ? ["plan", "lage", "koord"] : p === "chefin" ? ["lage", "cockpit", "finanzen", "plan"] : []),
+};
 
 export const HEUTE = "2026-12-16";
 export const PIEGES = ["Krankheit", "Pension Adler", "Kassel", "99", "Vorschuss", "500", "Lohn"];
@@ -68,6 +83,8 @@ export function bank(profil = "chefin") {
     baustelle: lesenInnenBaustelle(QUELLEN_BAUSTELLE, { profil, heute: HEUTE, ziel: "b1" }),
     baustellen: lesenInnenBaustelle(QUELLEN_BAUSTELLE, { profil, heute: HEUTE }),   // sans ziel : l'aperçu de la KW
     mitarbeiter: lesenInnenMitarbeiter(QUELLEN_MITARBEITER, { profil, heute: HEUTE, ma: "m1" }),
+    profilChefin: PROFIL_INNEN.chefin(QUELLEN_PROFIL, { profil, heute: HEUTE }),
+    profilEinsatzleiter: PROFIL_INNEN.einsatzleiter(QUELLEN_PROFIL, { profil, heute: HEUTE }),
     wochenplan: lesenInnenWochenplan(QUELLEN_WOCHENPLAN, { profil, heute: HEUTE, rechte: ["plan"] }),
   };
 }
