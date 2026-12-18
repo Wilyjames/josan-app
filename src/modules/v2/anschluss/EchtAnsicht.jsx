@@ -44,11 +44,11 @@ export function EchtWochenplan() {
         {d.zeilen.length ? (
           <div className="v2e-scroll">
             <table className="v2e-plan" data-tabelle="wochenplan-v2-echt">
-              <thead><tr><th scope="col">{tt("Schicht")}</th><th scope="col">{tt("Posten · Verdikt")}</th></tr></thead>
+              <thead><tr><th scope="col">{tt("Schicht · Posten · Verdikt")}</th></tr></thead>
               <tbody>{d.zeilen.map((r) => (
                 <tr key={r.id} data-engagement={r.id}>
-                  <th scope="row">{r.baustelle} · {r.zeit}</th>
                   <td>
+                    <b style={{ display: "block", marginBottom: ".25rem" }}>{r.baustelle} · {r.zeit}</b>
                     {r.posten.map((p) => <span key={p.key} className="v2e-slot" {...(p.wer ? {} : { "data-offen": "" })}>{p.funktion} · {p.wer || tt("offen")}</span>)}
                     <VerdiktChip v={r.verdikt} onClick={() => setAuf(auf === r.id ? null : r.id)} offen={auf === r.id} />
                   </td>

@@ -73,7 +73,7 @@ describe("① le modèle réel", () => {
   });
   it("Dossier : MA-01 deux fois lundi soir (Nord et Süd) ; la solution commune le dit", () => {
     const d = echteDoppelbelegungen(echtStand());
-    expect(d.faelle.map((f) => [f.person, f.zeit, f.baustellen])).toEqual([["MA-01", "Mo 14.12., 22–6 Uhr", ["Baustelle Nord", "Baustelle Süd"]]]);
+    expect(d.faelle.map((f) => [f.person, f.zeit, f.baustellen])).toEqual([["MA-01", "Mo 14.12., 22–6 Uhr", ["Nord", "Süd"]]]);
     expect(d.faelle[0].satz.length).toBeGreaterThan(10);
   });
   it("Vergleich : P1 comble le poste ouvert avec une Verstärkung fictive ; aucun prix", () => {
@@ -91,9 +91,9 @@ describe("① le modèle réel", () => {
     const k = echteKrise(MITTWOCH_NEIN());
     expect(k.titel).toBe("Diese Woche fehlt etwas.");
     const t = k.ereignisse.map((e) => e.text);
-    expect(t).toContain("MA-01 zweimal eingeplant · Mo 14.12., 22–6 Uhr (Baustelle Nord und Baustelle Süd)");
+    expect(t).toContain("MA-01 zweimal eingeplant · Mo 14.12., 22–6 Uhr (Nord und Süd)");
     expect(t).toContain("Quelle nicht gelesen: Qualifikationen");
-    expect(t).toContain("Baustelle Ost · Mi 16.12., 6–14 Uhr: 1 × 150");
+    expect(t).toContain("Ost · Mi 16.12., 6–14 Uhr: 1 × 150");
     expect(k.bedeutung[0]).toEqual({ was: "Dienst-Std. im Plan (alle Posten)", wert: "81 Std." });   // 5 Schichten × 2 Posten : 4 × 8 + 8,5 = 40,5 Std. par poste
   });
   it("rien de lu : tout « nicht gelesen », aucune ligne inventée", () => {
@@ -174,7 +174,7 @@ describe("④ clé AN : les vues réelles", () => {
     const [lage, wp, dossier, vgl, krise] = ALLE().map(([, f]) => f());
     expect(lage).toContain("Einsätze dieser Woche");
     for (const id of ids) { expect(lage).toContain(`data-verdikt="${id}"`); expect(wp).toContain(`data-verdikt-id="${id}"`); }
-    expect(wp).toContain("Baustelle Ost · Mi 16.12., 6–14 Uhr");
+    expect(wp).toContain("Ost · Mi 16.12., 6–14 Uhr");
     expect(wp).toMatch(/150 · offen/);   // le code de fonction de la maison (normFunktion : SAKRA → 150)
     expect(dossier).toContain("MA-01 · Mo 14.12., 22–6 Uhr");
     expect(vgl).toContain("P1 · mit Verstärkung je offenem Posten");
