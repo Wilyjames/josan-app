@@ -101,3 +101,16 @@ export const BAUSTELLEN_SCHALTER = "planspiel:baustellen_1218";
 export function baustellenAn(an = schalterAn) {
   try { return an(BAUSTELLEN_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  DESIGN PREMIUM 1218 (planspiel:design_premium_1218) — la ville prend toute la carte de la porte (demande de la Chefin,
+//  18.12. : « ultra premium, technologique, beau, raffiné … ça ressemble à un voile … ne prend pas toute la longueur, la
+//  largeur, la potentialité de la fenêtre »). FORME SEULEMENT : aucune donnée, aucun texte, aucun geste ne change.
+//  Clé absente, illisible ou ≠ "an" = AUS : aucune feuille posée, la ville d'aujourd'hui à l'octet.
+//  Fiche : docs/schalter/planspiel-design-premium-1218.md.
+// ============================================================
+export const DESIGN_SCHALTER = "planspiel:design_premium_1218";
+/** La clé, lue comme toutes les autres (read_from). */
+export function designAn(an = schalterAn) {
+  try { return an(DESIGN_SCHALTER) === true; } catch { return false; }
+}
