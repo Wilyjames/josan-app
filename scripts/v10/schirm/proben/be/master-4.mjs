@@ -761,7 +761,7 @@ async function akteSaatPosieren(page, o) {
   // Refus de saat.js, motifs non traduits : la piece deja a l ANCIEN format
   // (un tour d avant l a semee et personne n a ouvert l ecran Verwaltung)
   // se mesure ; une piece deja MIGREE non purgee ne se mesure pas.
-  if (/deja dans state:verwaltung/.test(r.zeile)) return { ok: true, wie: "deja semee a l ancien format (tour precedent, non encore migree)", bericht: r.bericht };
+  if (/schon in state:verwaltung/.test(r.zeile)) return { ok: true, wie: "deja semee a l ancien format (tour precedent, non encore migree)", bericht: r.bericht };
   return { ok: false, statut: "BLOCKED", bericht: r.bericht,
     grund: `la semence Personalakte refuse : « ${r.zeile} ». Si la piece a deja ete migree sans etre purgee, la purger au panneau ?saat=1 (« Personalakte purgieren (P-) ») puis rejouer` };
 }

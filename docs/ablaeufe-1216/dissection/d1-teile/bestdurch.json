@@ -138,7 +138,7 @@
         {
           "type": "cloche",
           "ou": "src/modules/bestaetigung/repository.js:444",
-          "quoi": "solde les cloches « Bitte bestätigen » de chaque Schicht",
+          "quoi": "schließt die Glocken « Bitte bestätigen » jeder Schicht ab",
           "devrait": false
         },
         {
@@ -266,13 +266,13 @@
         {
           "type": "cloche",
           "ou": "src/modules/bestaetigung/repository.js:895",
-          "quoi": "solde les cloches « Bitte bestätigen » du MA pour les Schichten couvertes",
+          "quoi": "schließt die Glocken « Bitte bestätigen » des MA für die abgedeckten Schichten ab",
           "devrait": false
         },
         {
           "type": "notification",
           "ou": null,
-          "quoi": "Le Mitarbeiter n'est pas averti qu'une réponse a été inscrite en son nom (seule sa carte montre « in Vertretung »)",
+          "quoi": "Der Mitarbeiter erfährt nicht, dass in seinem Namen eine Antwort eingetragen wurde (nur seine Karte zeigt « in Vertretung »)",
           "devrait": true
         }
       ],
@@ -334,7 +334,7 @@
         {
           "type": "cloche",
           "ou": "src/modules/bestaetigung/zurueckGlocke.js:90",
-          "quoi": "repose la cloche « Bitte bestätigen » au MA pour les Schichten redevenues offen (repository.js:823, tâche de fond)",
+          "quoi": "setzt die Glocke « Bitte bestätigen » beim MA für die wieder offenen Schichten neu (repository.js:823, Hintergrundaufgabe)",
           "devrait": false
         }
       ]
@@ -417,7 +417,7 @@
         {
           "type": "nachricht",
           "ou": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:345",
-          "quoi": "Mitteilung in-app (planErinnerung) à chaque MA joignable",
+          "quoi": "Mitteilung in der App (planErinnerung) an jeden erreichbaren MA",
           "devrait": false
         },
         {
@@ -441,7 +441,7 @@
         {
           "type": "notification",
           "ou": null,
-          "quoi": "Stufe 3 affiche « Eskalation Teamleitung » (UnbestaetigtBoard.jsx:636) mais aucun Teamleiter n'est prévenu",
+          "quoi": "Stufe 3 zeigt « Eskalation Teamleitung » (UnbestaetigtBoard.jsx:636), aber kein Teamleiter wird benachrichtigt",
           "devrait": true
         }
       ]
@@ -479,7 +479,7 @@
         {
           "type": "nachricht",
           "ou": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:685",
-          "quoi": "lien wa.me avec le texte de rappel (WhatsApp, hors app)",
+          "quoi": "Link wa.me mit dem Erinnerungstext (WhatsApp, außerhalb der App)",
           "devrait": false
         },
         {
@@ -553,7 +553,7 @@
         {
           "type": "notification",
           "ou": null,
-          "quoi": "Le Mitarbeiter n'apprend pas que son refus a été corrigé et que la Schicht compte pour sa paie",
+          "quoi": "Der Mitarbeiter erfährt nicht, dass seine Absage korrigiert wurde und die Schicht für seinen Lohn zählt",
           "devrait": true
         }
       ]
@@ -787,7 +787,7 @@
         {
           "type": "notification",
           "ou": null,
-          "quoi": "Le MA dont la réponse disparaît avec la rangée effacée n'est pas prévenu",
+          "quoi": "Der MA, dessen Antwort mit der gelöschten Zeile verschwindet, wird nicht benachrichtigt",
           "devrait": true
         }
       ],
@@ -932,7 +932,7 @@
         {
           "type": "cloche",
           "ou": "src/modules/durchfuehrung/repository.js:466",
-          "quoi": "« Schicht erfasst » (info) au MA si la semaine lui a été envoyée",
+          "quoi": "« Schicht erfasst » (info) an den MA, wenn ihm die Woche gesendet wurde",
           "devrait": false
         },
         {
@@ -1106,7 +1106,7 @@
         {
           "type": "notification",
           "ou": null,
-          "quoi": "Le MA n'est pas prévenu que sa Schicht redevient « offen » (la cloche est seulement retirée)",
+          "quoi": "Der MA erfährt nicht, dass seine Schicht wieder « offen » ist (die Glocke wird nur zurückgenommen)",
           "devrait": true
         }
       ]
@@ -1284,7 +1284,7 @@
         {
           "type": "notification",
           "ou": null,
-          "quoi": "La boîte dit que les Ist-Zeiten « gehen so in den Lohn » mais la Lohnbuchhaltung n'est pas prévenue que la Schicht est verrouillée",
+          "quoi": "Das Feld sagt, die Ist-Zeiten « gehen so in den Lohn », aber die Lohnbuchhaltung erfährt nicht, dass die Schicht gesperrt ist",
           "devrait": true
         }
       ]
@@ -1406,7 +1406,7 @@
         {
           "type": "cloche",
           "ou": "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:533",
-          "quoi": "istEntscheidGlockeNach (zeitbefund) après la promesse de setIst",
+          "quoi": "istEntscheidGlockeNach (zeitbefund) nach dem Versprechen von setIst",
           "devrait": false
         },
         {
@@ -1454,7 +1454,7 @@
         {
           "type": "notification",
           "ou": null,
-          "quoi": "L'Einsatzleitung n'est pas prévenue quand le Sakra déclare quelqu'un absent (elle doit qualifier et constater)",
+          "quoi": "Die Einsatzleitung wird nicht benachrichtigt, wenn der Sakra jemanden als abwesend meldet (sie muss einordnen und feststellen)",
           "devrait": true
         }
       ],

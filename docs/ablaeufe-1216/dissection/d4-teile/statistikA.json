@@ -563,7 +563,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/statistik/repository.js:504",
-     "quoi": "statistik_zeitraum_geaendert (seulement correction d'une période déjà acceptée)",
+     "quoi": "statistik_zeitraum_geaendert (nur Korrektur eines schon angenommenen Zeitraums)",
      "devrait": false
     }
    ],
@@ -739,7 +739,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/statistik/repository.js:192",
-     "quoi": "aucune cloche : un geste qui déplace toutes les marges du mois devrait prévenir la chefin",
+     "quoi": "keine Glocke: eine Geste, die alle Margen des Monats verschiebt, müsste die chefin benachrichtigen",
      "devrait": true
     }
    ],
@@ -1137,7 +1137,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/statistik/entscheidungen.js:389",
-     "quoi": "aucune cloche quand les seuils changent (le retour au standard, lui, sonne)",
+     "quoi": "keine Glocke, wenn sich die Schwellen ändern (die Rückkehr zum Standard klingelt dagegen)",
      "devrait": true
     }
    ],
@@ -1301,7 +1301,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/statistik/entscheidungen.js:165",
-     "quoi": "aucune cloche au proposant (statistiker) ni au responsable quand la décision avance ou est refusée",
+     "quoi": "keine Glocke an den Vorschlagenden (statistiker) oder den Verantwortlichen, wenn die Entscheidung vorankommt oder abgelehnt wird",
      "devrait": true
     }
    ],
@@ -1337,7 +1337,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/statistik/entscheidungen.js:339",
-     "quoi": "aucune cloche quand la Wirkung est mesurée (ni au statistiker ni à la chefin)",
+     "quoi": "keine Glocke, wenn die Wirkung gemessen ist (weder an den statistiker noch an die chefin)",
      "devrait": true
     }
    ],
@@ -2135,7 +2135,7 @@
    "alt": [],
    "weiter": [],
    "weiter_extern": [
-    "koordination : la tâche (todoSpeichern, src/modules/statistik/befunde.js:301) est traitée par le profil porteur dans « Meine Aufgaben »"
+    "koordination: die Aufgabe (todoSpeichern, src/modules/statistik/befunde.js:301) bearbeitet das tragende Profil in « Meine Aufgaben »"
    ],
    "schritte": [
     {
@@ -2318,7 +2318,7 @@
    "alt": [],
    "weiter": [],
    "weiter_extern": [
-    "Rentabilität / Cockpit relus à l'ouverture (aucun signal)"
+    "Rentabilität / Cockpit beim Öffnen neu gelesen (kein Signal)"
    ],
    "schritte": [
     {

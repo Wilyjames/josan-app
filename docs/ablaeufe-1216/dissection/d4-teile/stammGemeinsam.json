@@ -1106,7 +1106,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:575",
-     "quoi": "aucune cloche quand l'invitation reste sans réponse",
+     "quoi": "keine Glocke, wenn die Einladung unbeantwortet bleibt",
      "devrait": true
     }
    ],
@@ -1348,7 +1348,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:638",
-     "quoi": "trace serveur (wer, wann, vorher, nachher) annoncée dans la question",
+     "quoi": "Spur auf dem Server (wer, wann, vorher, nachher), in der Frage angekündigt",
      "devrait": false
     }
    ],
@@ -1413,7 +1413,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:478",
-     "quoi": "aucune cloche à l'Einsatzleitung pour les postes libérés (toast seulement)",
+     "quoi": "keine Glocke an die Einsatzleitung für die frei gewordenen Posten (nur Toast)",
      "devrait": true
     }
    ],
@@ -1553,7 +1553,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/repository.js:3807",
-     "quoi": "nicht planbar aux nouveaux bloqués (ma:<id>)",
+     "quoi": "nicht planbar an die neu Gesperrten (ma:<id>)",
      "devrait": false
     },
     {
@@ -1786,7 +1786,7 @@
     {
      "type": "verlauf",
      "ou": "supabase/migrations/20261113432680_hotfix_arbzg_regelung_schalter.sql:53",
-     "quoi": "une ligne au Verlauf côté serveur",
+     "quoi": "eine Verlaufszeile auf dem Server",
      "devrait": false
     }
    ],
@@ -1823,7 +1823,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:798",
-     "quoi": "aucune trace au Verlauf pour ces paramètres",
+     "quoi": "keine Verlaufsspur für diese Einstellungen",
      "devrait": true
     }
    ],
@@ -1896,7 +1896,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/stammdaten/BaustellenAdressenPanel.jsx:77",
-     "quoi": "aucune trace au Verlauf d'une adresse changée",
+     "quoi": "keine Verlaufsspur einer geänderten Adresse",
      "devrait": true
     }
    ],
@@ -1998,7 +1998,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/stammdaten/BaustellenAdressenPanel.jsx:72",
-     "quoi": "n3Emittieren(baustelleEreignis) → événement baustellenende du jumeau (n3:q2_reste_1213) ; aucune ligne Verlauf",
+     "quoi": "n3Emittieren(baustelleEreignis) → Ereignis baustellenende des Zwillings (n3:q2_reste_1213); keine Verlaufszeile",
      "devrait": false
     }
    ],
@@ -2475,7 +2475,7 @@
    "alt": [],
    "weiter": [],
    "weiter_extern": [
-    "Mitarbeiter : nouvelle connexion avec le compte relié (hors lot)"
+    "Mitarbeiter: neue Anmeldung mit dem verknüpften Konto (außerhalb des Pakets)"
    ],
    "schritte": [
     {
@@ -2727,7 +2727,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "Wochenplan : les MA nouvellement bloqués ne sont plus planifiables (hors lot)"
+    "Wochenplan: die neu gesperrten MA sind nicht mehr planbar (außerhalb des Pakets)"
    ],
    "schritte": [
     {
@@ -2898,7 +2898,7 @@
    "weiter": [],
    "weiter_extern": [
     "Wochenplan : menu Funktion (hors lot)",
-    "Lohn-Nachweis : une colonne de plus par fonction (paie)"
+    "Lohn-Nachweis: eine Spalte mehr je Funktion (Lohn)"
    ],
    "schritte": [
     {

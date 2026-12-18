@@ -20,7 +20,7 @@
 //
 //  RÈGLES DURES (ordre de la Chefin) :
 //   · les NOMS (règle de la Chefin, 18.12 19:23 : « Le bureau doit voir le nom de tous les Mitarbeiter ») : tout profil du
-//     bureau (les 15 BUERO = leserRpc.js#BUERO_LISTE) voit les vrais noms ; un compte Mitarbeiter voit « Du » pour
+//     bureau (les 15 BUERO = la BUERO_LISTE du lecteur RPC de la Vernetzung) voit les vrais noms ; un compte Mitarbeiter voit « Du » pour
 //     lui-même, jamais un autre nom (« Mitarbeiter n ») — la règle commune _innen.js#namenRegel, jamais recopiée ;
 //   · JAMAIS de motif d'absence : une absence s'écrit « abwesend », sans baustelle ni grund ; un Antrag d'absence
 //     (Urlaub, Krank…) s'écrit « Abwesenheit » ; un Antrag de paie (Vorschuss, Lohn…) ne sort pas du tout ;
@@ -31,10 +31,11 @@
 // ============================================================
 import { kwGrenzen, kwVon, inKw, ueberlapptKw } from "./kw.js";
 import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js";
-// BUERO = la même liste que src/lib/vernetzung/leserRpc.js#BUERO_LISTE (le banc compare les deux) ; leserRpc.js n'est pas
+// BUERO = la même liste que la BUERO_LISTE du lecteur RPC de la Vernetzung (le banc compare les deux) ; leserRpc.js n'est pas
 // importé : il tire Supabase (garde H4 ④).
 import { BUERO } from "../signale.js";
 import { namenRegel, quellenStand } from "./_innen.js";   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
+import { istAbwesenheitsAblauf, ABWESENHEIT_NAME, ABWESENHEIT_SCHRITT } from "./_abwesenheit.js";
 
 export const INNEN_MITARBEITER_SCHALTER = "planspiel:innen_mitarbeiter_1218";
 export const NICHT_GELESEN = "nicht gelesen";
@@ -155,9 +156,12 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
         const jetzt = lage.find((z) => z.stand === "offen" || z.stand === "wartet") || null;
         const frist = jetzt && jetzt.aufgabe ? tag(jetzt.aufgabe.deadline) : null;
         if (!(frist ? inKw(frist, g) : hk === g.kw)) continue;
-        const name = txt(folge.modell && folge.modell.name) || "Ablauf";
-        ablaeufe.push({ ketteId: txt(k.id), name, lohn: /lohn/i.test(txt(folge.modell && folge.modell.id)) || undefined,
-          schritt: jetzt && !/lohn/i.test(txt(folge.modell && folge.modell.id)) ? txt(jetzt.titel) : null, frist,
+        const mid = txt(folge.modell && folge.modell.id);
+        // F43 B3 : un Ablauf d'absence ne dit jamais son motif à côté du nom — « Abwesenheit », « Schritt einer Abwesenheit »
+        const abw = istAbwesenheitsAblauf(mid, folge.modell && folge.modell.name, jetzt && jetzt.titel);
+        const name = abw ? ABWESENHEIT_NAME : txt(folge.modell && folge.modell.name) || "Ablauf";
+        ablaeufe.push({ ketteId: txt(k.id), name, lohn: /lohn/i.test(mid) || undefined,
+          schritt: jetzt && !/lohn/i.test(mid) ? (abw ? ABWESENHEIT_SCHRITT : txt(jetzt.titel)) : null, frist,
           fertig: lage.filter((z) => z.stand === "erledigt").length, gesamt: lage.length });
       }
     }
@@ -173,7 +177,11 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
 
   // la clé interne `key` (l'id) sert au lien ; sans droit aux noms, elle ne sort pas en clair : le lien porte une empreinte
   const raus = eintraege.map(({ key, ...r }) => (sicht.namen ? { id: key, ...r } : r));
-  const zahl = (k) => (Q[k] ? Q[k].filter((z) => (k === "unterkunft" || k === "antraege" ? imZeitraum(z) : inW(z))).length : NICHT_GELESEN);
+  // F43 B1 : un compte qui ne voit que lui-même (Mitarbeiter, « Du ») ne compte que lui-même — jamais les absences ni les
+  //  chiffres des collègues
+  const gezeigt = sicht.alle ? null : new Set(alle);
+  const meins = (z) => !gezeigt || gezeigt.has(txt(z.ma));
+  const zahl = (k) => (Q[k] ? Q[k].filter((z) => meins(z) && (k === "unterkunft" || k === "antraege" ? imZeitraum(z) : inW(z))).length : NICHT_GELESEN);
   const ablaeufe = raus.flatMap((m) => (Array.isArray(m.ablaeufe) ? m.ablaeufe.map((a) => ({ ...a, bei: m.anzeige })) : []));
   return {
     domaene: "mitarbeiter",
@@ -194,7 +202,7 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
       betrachter: txt(betrachter),
       anzahl: alle.length,
       // abwesend === null : l'absence n'a pas été lue (schichtenAusWeeks sans sperren) → « nicht gelesen », jamais un 0 inventé
-      abwesendTage: Q.schichten && g && !Q.schichten.some((z) => inW(z) && z.abwesend === null) ? Q.schichten.filter((z) => inW(z) && (z.abwesend === true || /abwesen|urlaub|krank/i.test(txt(z.art)))).length : NICHT_GELESEN,
+      abwesendTage: Q.schichten && g && !Q.schichten.some((z) => meins(z) && inW(z) && z.abwesend === null) ? Q.schichten.filter((z) => meins(z) && inW(z) && (z.abwesend === true || /abwesen|urlaub|krank/i.test(txt(z.art)))).length : NICHT_GELESEN,
       zahlen: Object.fromEntries(QUELLEN.filter((k) => k !== "mitarbeiter" && k !== "dossiers").map((k) => [k, g ? zahl(k) : NICHT_GELESEN])),
       gelesen: QUELLEN.filter((k) => Q[k]),
       nichtGelesen: nichtGelesen.map((x) => x.id),
