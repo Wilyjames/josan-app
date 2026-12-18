@@ -6,17 +6,18 @@
 ## Lot C (LISTE-RESTE-V2-1218 : Dossier, « Warum? », liens planning ↔ dossier et retour) — branche reprise/v2-mz-c-1218
 Base : origin/reprise/pose-1217-k @ d6d256a42d.
 
-### C1 (en test)
+### C1 + C2 (codés, série commune en cours)
 - src/modules/v2/ansicht/warum/{schalter.js, modell.js, ruecksprung.js, Warum.jsx} ; clé concept:v2_warum_1218 (AUS) ; fiche docs/schalter/concept-v2-warum-1218.md.
 - « Warum? » §5.2 : Baustelle · Team ── Schicht ; conditions Besetzung, Abwesenheiten (nur ob), Fahrzeug, Material, Bett : geprüft / offen / unbekannt (source non lue → jamais geprüft), sources, « Davon hängt ab » ; suite Ausführung → LN → Freigabe → Bilanz → Rechnung « nicht gemessen ». Motif privé filtré.
 - Lien du cas (10.1) : v2fall:1|id|empreinte|état|sources ouvertes|Baustelle|Schicht ; fallOeffnen → aktuell / veraltet (résumé des changements) / nicht_sichtbar (aucun libellé) / ungueltig.
 - Retour : pile merken/zurueckholen/anwenden (position + focus au geste de départ, marqué visiblement).
 - Hôte : Teile.jsx VerdiktBlock — import sur la l. 6 et `{children}{warumDazu(v)}` l. 48 (51 lignes, aucune ajoutée) → Lage, Wochenplan, Dossier, MZ.
 - Tests : warum-1218 14/14 + Chromium 4/4 (Lage, Dossier ; 390/1280 clair/sombre) UTC et Berlin ; captures docs/v2-1217/warum/captures (8). Build 142, 0 hôte. Commit 8c7f782de0.
-- Série 299 fichiers (L3 + tous les tests v2) UTC puis Berlin, en cours ; contrôle « Test Files » ET « Tests ».
 
-### C2 (à faire)
-- Raccord Wochenplan ↔ dossier réel (EchtDossier) : ouvrir le dossier au jour / Baustelle / Schicht du lien, et retour.
+
+- C2 : warum/adresse.js — lien `?v2fall=` (jamais le #, consommé par l'auth) ; Wochenplan copie (V2WochenplanBand l. 12/18), Wochenplan réel (EchtAnsicht l. 13/37), Lage (V2LageKopf l. 16/41/44) : lignes existantes complétées ; cas ouvert + « Warum? » + aktuell/veraltet ; cas invisible : une phrase, aucun libellé ; retour : paramètre retiré (replaceState). warum-c2 9/9 UTC+Berlin ; Chromium 4/4 (scène « link » sur https://josan.test fictive interceptée). Commit b2c5524e49. Build 142, 0 hôte.
+- Série commune 300 fichiers (L3 + tous les tests v2 + warum) UTC puis Berlin, en cours ; contrôle « Test Files » ET « Tests ».
+- Coordination : V2 n'a rien codé sur reprise/v2-warum-1218 (2b5f2bb689, état seul) ; demandé qu'il s'arrête (même dossier ansicht/warum/).
 
 ## Rouges hérités connus (pose k)
 - COORD (18.12 17:28) : sur pose k @ d6d256a42d garde-lecteurs, pglite tagesbericht (201400) et zeit.test corrigés ; chiffres-einsatz et garde paie hotfix-wochenplan chez B.
