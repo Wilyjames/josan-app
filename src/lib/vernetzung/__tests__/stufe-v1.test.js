@@ -16,7 +16,9 @@ const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js
   "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx", "src/modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx",
   "src/modules/datencenter/registerNachfuehrung.js",
   // + PUPITRE 1217 (fenêtre P) : le Steuerpult lit le niveau (stufe.js), les ordres (ausfuehren.js), les chaînes (ketten.gen.js), relit après réglage (leser.js)
-  "src/modules/planspiel1215/lesen/pupitre.js", "src/modules/planspiel1215/host/pupitre/pupitreDaten.js", "src/modules/planspiel1215/host/pupitre/motor.js", "src/modules/zwillingRegler/vernetzung/pultPorten.js"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
+  "src/modules/planspiel1215/lesen/pupitre.js", "src/modules/planspiel1215/host/pupitre/pupitreDaten.js", "src/modules/planspiel1215/host/pupitre/motor.js", "src/modules/zwillingRegler/vernetzung/pultPorten.js",
+  // + 18.12 (coordination, pose k) : B56 « pont » (logEreignis du Verlauf annonce la fin d'un Ablauf fait à la main, pont.js chargé clé AN) ; V2-SELBST 3b : la V2 lit le niveau ln par la Vernetzung (tore.js, zulaessigkeit.js), jamais l'inverse
+  "src/lib/verlauf.js", "src/modules/v2/" + "ausfuehrung/tore.js", "src/modules/v2/" + "autonomie/zulaessigkeit.js"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
 
 describe("VERNETZUNG V1 · stufeFuer : un ordre, une réponse", () => {
   for (const f of FAELLE) it(`cas ${f.nr} — ${f.was}`, () => {
@@ -57,7 +59,7 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
   // V2 (17.12) : les quatre lecteurs importent leser.js (clé vernetzung:leser_1217) — la liste est FERMÉE ; personne d'autre.
   it("seuls les lecteurs branchés par V2 importent src/lib/vernetzung (liste fermée)", () => {
     let out; try { out = execFileSync("git", ["grep", "-l", "-E", "from ['\"][./]*(lib/)?vernetzung/|lib/vernetzung/", "--", "src"], { cwd: RACINE, encoding: "utf8" }); } catch { out = ""; }
-    const nutzer = out.split("\n").filter(Boolean).filter((f) => !f.startsWith("src/lib/vernetzung/"));
+    const nutzer = out.split("\n").filter(Boolean).filter((f) => !f.startsWith("src/lib/vernetzung/") && !f.includes("/__tests__/"));   // les bancs lisent la Vernetzung pour la prouver : hors liste
     expect(nutzer.sort()).toEqual(V2_LESER);
   });
   it("domaenen.gen.js est à jour (généré par script)", () => {

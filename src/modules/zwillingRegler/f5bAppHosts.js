@@ -9,7 +9,7 @@ export { default as ZwillingWaErinnerung } from "./verhalten/WaErinnerung.jsx";
 export { default as PeriodeZwilling } from "./verhalten/PeriodeZwilling.jsx";
 // M11 (13.12) — le groupe « app » : plan, antr, finanzen, bilanz, cockpit (AppZwilling.jsx ; règles appZwilling.js,
 // geldZwilling.js, leitungZwilling.js). La Statistik reste paresseuse : FinanzenWirtschaft.jsx se charge à la demande.
-export { PlanZwilling, AntrZwilling, FinanzenZwilling, BilanzZwilling, CockpitKette } from "./verhalten/AppZwilling.jsx";
+export { AntrZwilling, FinanzenZwilling, BilanzZwilling, CockpitKette } from "./verhalten/AppZwilling.jsx"; export { PlanZwilling } from "../v2/ansicht/planHost.jsx";   /* PlanZwilling d'AppZwilling.jsx, relayé : V2 écrans (concept:v2_ecran_wochenplan_1217 ; AUS : l'élément d'hier) */
 // Z1 ligne 202 (13.12) : « urlaub_wirkung » aussi sur l'écran Abwesenheiten (App.jsx l.5839, couche Z1L202) — même panneau
 // que urlaubverw (PersonalZwilling, view="urlaubverw") ; AbwesenheitenView.jsx n'est pas touché ; aucun montant, aucune donnée de paie.
 export { default as PersonalZwilling } from "./verhalten/PersonalZwilling.jsx";

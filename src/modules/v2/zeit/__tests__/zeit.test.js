@@ -11,7 +11,7 @@ import * as kern from "../../kern/index.js";
 import * as l0 from "../../l0/index.js";
 import { schichtSegment, segment, berlinMinuten } from "../../kern/zeit.js";
 import { postenEinmal } from "../../l0/regeln.js";
-import { reinheit } from "../../kern/__tests__/reinheit.js";
+import { reinheit } from "../../kern/__tests__/reinheit.js"; import * as autonomie from "../../autonomie/index.js";   // V2-SELBST LOT 4 : glossaire « Selbstständigkeit » → effektiveStufe
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const ZEIT = resolve(HIER, ".."), V2 = resolve(ZEIT, ".."), SRC = resolve(V2, "../.."), WURZEL = resolve(SRC, "..");
@@ -259,7 +259,7 @@ describe("§16.8 · recalculer ou demander un nouvel accord", () => {
 
 // ============================================================
 describe("§19 · glossaire = noms du kern ; arbitrages tranchés", () => {
-  const module = { "kern/zeit.js": kern, "kern/vertrag.js": kern, "kern/verdikt.js": kern, "l0/messung.js": l0, "l0/regeln.js": l0, "zeit/zahlen.js": Z, "zeit/lage.js": Z, "zeit/zeitachse.js": Z, "zeit/vertraege.js": Z };
+  const module = { "kern/zeit.js": kern, "kern/vertrag.js": kern, "kern/verdikt.js": kern, "l0/messung.js": l0, "l0/regeln.js": l0, "zeit/zahlen.js": Z, "zeit/lage.js": Z, "zeit/zeitachse.js": Z, "zeit/vertraege.js": Z, "autonomie/zulaessigkeit.js": autonomie };
   it("chaque terme pointe vers un nom de code qui existe", () => {
     for (const g of Z.GLOSSAR) {
       const [datei, name] = g.code.split("#");
@@ -288,9 +288,33 @@ describe("pureté, paie, AUS", () => {
       expect(r.dateien.filter((d) => /lohn|AbwesenheitenView/i.test(d)), f).toEqual([]);
     }
   });
-  it("AUS = l'app identique : aucun fichier hors src/modules/v2 n'importe v2", () => {
+  // ROUGES 1218 : la garde d'hier cherchait le TEXTE « modules/v2/ » (un test qui lit stil.js par chemin la faisait tomber) et
+  // ne voyait pas les imports RELATIFS (« ../../v2/… »). Elle juge maintenant les vraies instructions import / export … from /
+  // import(), résolues, hors __tests__ et hors fichiers de test ; seuls les HÔTES NOMMÉS ci-dessous, chacun vers SES cibles,
+  // ont le droit d'importer v2 — chacun ne rend ni ne lit rien clé AUS (clé entre parenthèses ; bancs de l'écran ou du raccord).
+  // Tout autre importeur, ou une autre cible chez un hôte nommé, est rouge.
+  const V2_HOSTS = {
+    "src/modules/zwillingRegler/leitstand/Leitstand.jsx": ["ansicht/V2LageKopf.jsx"],   // concept:v2_ecran_lage_1217
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx": ["ansicht/V2Vergleich.jsx", "ansicht/V2Krise.jsx", "ansicht/V2Selbst.jsx"],   // concept:v2_ecran_vergleich_1217 / _krise / _selbst
+    "src/modules/zwillingRegler/f5bAppHosts.js": ["ansicht/planHost.jsx"],   // concept:v2_ecran_wochenplan_1217
+    "src/modules/planspiel1215/host/PlanspielTor.jsx": ["ansicht/stadt/stadtHost.jsx"],   // concept:v2_ecran_stadt_1217
+    "src/modules/ma-design/MaHeute.jsx": ["ansicht/terrain/V2TerrainMa.jsx"],   // V2-TERRAIN (AUS : rien rendu, rien lu)
+    "src/modules/signale1216/anbindung.js": ["anschluss/signaleTor.js"],   // concept:v2_signale_1218 (AUS : [])
+    "src/lib/assistent/wissen/stellen.js": ["anschluss/assistent.js", "anschluss/schalter.js"],   // V2-RACCORD assistent (v2AssistentAn, AUS : rien)
+    "src/modules/tagesbericht/index.js": ["ansicht/mz/host.jsx"],   // V2-MZ (reprise/v2-mz-1218) : concept:v2_ecran_mz_1217, mitV2Mz enveloppe MeinZwilling.jsx (à l'octet, il n'importe pas v2)
+  };
+  it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
     const treffer = [];
-    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (p.startsWith(V2)) continue; if (statSync(p).isDirectory()) { if (f !== "node_modules") lauf(p); } else if (/\.(jsx?|mjs)$/.test(f) && /modules\/v2\//.test(readFileSync(p, "utf8"))) treffer.push(p); } };
+    const rel = (x) => x.slice(WURZEL.length + 1).split("\\").join("/");
+    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (p === V2 || p.startsWith(V2 + "/") || p.startsWith(V2 + "\\")) continue;
+      if (statSync(p).isDirectory()) { if (f !== "node_modules" && f !== "__tests__") lauf(p); continue; }
+      if (!/\.(jsx?|mjs)$/.test(f) || /\.test\./.test(f)) continue;
+      for (const m of readFileSync(p, "utf8").matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)) {
+        const ziel = m[1].startsWith(".") ? resolve(dirname(p), m[1]) : m[1];
+        if (!(ziel === V2 || ziel.startsWith(V2 + "/") || ziel.startsWith(V2 + "\\") || /(^|\/)modules\/v2\//.test(m[1]))) continue;
+        const z = ziel.startsWith(V2) ? ziel.slice(V2.length + 1).split("\\").join("/") : m[1];
+        if (!(V2_HOSTS[rel(p)] || []).includes(z)) treffer.push(`${rel(p)} → ${z}`);
+      } } };
     lauf(SRC);
     expect(treffer).toEqual([]);
     expect(Z.ZEIT_SCHLUESSEL).toBe("concept:v2_zeit_1216");

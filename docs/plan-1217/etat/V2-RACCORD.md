@@ -1,0 +1,151 @@
+# État · fenêtre V2-RACCORD (plan 1217)
+
+Session : session_016ocQJZAfZzfrqrDHY3B5dx · branche reprise/v2-raccord-1217 (depuis reprise/v2-ecrans-1217 @ 1b1bd2249e)
+Coordination : session_016ocQJatBBaZirdExaWcnyL
+
+## PASSÉ
+- 18.12 ~14:55 : lecture REPRISE-PROMPT (00, §1, §2bis), concept ch. 04 et 16, CONTRAT, ADAPTATION §3, COUVERTURE ;
+  lecteurs existants (personal/lesen, ressourcen/lesen, dossier/lesen, ziel/lesen), écrans (tranche172.js, kriseWelt.js).
+
+- LOT 1 (§16.7) PRÊT @ 918983f5fe : src/modules/v2/anschluss/ (quellen.js registre de 15 sources, lesen.js `anschlussLesen`
+  → eingabe (Personal) + welt (gesamt/Krise/Vergleich) + katalog + stand par source + basis.versionen ; datenFehlen.js
+  `mitDatenstand` → « zu bestätigen · Daten fehlen: … » ; schalter.js concept:v2_echte_daten_1217 AUS, `datenWahl` ;
+  fingerabdruck.js). Fiche docs/schalter/concept-v2-echte-daten-1217.md ; fichenIndex régénéré par script.
+  Tests : anschluss-lesen-1217.test.js 18/18 UTC, 18/18 Berlin ; v2/__tests__/keine-paie 124/124 UTC.
+  Build factice : rc 0, 139 assets, 0 hôte.
+
+- LOT 2 (§16.8, 16.4) PRÊT @ 742a00a64f : anschluss/neuberechnen.js — neuRechnenNoetig (versions/horizon), rechnungsId/ergebnisGilt
+  (résultat tardif ignoré), aenderungenErkennen (objet par objet → ligne 16.8 : zeit_quali/bestand/befund/recht/bezeichnung),
+  invalidierung (directs + voisins < 11 Std. + concurrents pour zeit_quali ; consommations aux mêmes dates pour bestand),
+  freigabePruefen → T-A vorAnwendung (op touchée = neue Freigabe ; libellé garde ; source non relue bloque ; LN = révision ;
+  concurrence via belegt), ausgangAus (dossier T-A depuis une lecture réelle).
+  Tests : anschluss-neuberechnen-1217 18/18 UTC, 18/18 Berlin ; anschluss-lesen-1217 19/19 UTC/Berlin ; keine-paie 125/125 UTC/Berlin.
+
+- LOT 3 (§4.4) PRÊT @ 93d2127881 : scripts/v2-registre/registre.mjs → docs/v2-1216/REGISTRE-LIVRAISON.md (GÉNÉRÉ ; `--check`).
+  22 fonctions (lots v2 + 6 écrans + registre) × colonnes 4.4 ; 106 sections ; échelle dokumentiert→beobachtet (beobachtet
+  jamais déduit). read_from : instantané filtré docs/v2-1216/registre/read_from.json (21 clés citées par la V2, prod + staging,
+  lu en LECTURE SEULE le 18.12 15:40 par qfull.mjs ; régénérer : `registre.mjs --schnappschuss prod.raw staging.raw <date>`).
+  Options : --prod/--integration (défaut pose-1217-j / pose-1217-k), --c26 <rapport C26>, --tests <r-utc,r-ber>.
+  Constat : 13 lots moteurs « aktiviert » (code en prod, clé an) mais sans écran ; 6 écrans + anschluss « codiert »
+  (pas en prod, clés AUS) ; autonomie, kern, recette « getestet » (sans clé).
+- Contrôle final (tête 93d2127881) : anschluss-lesen 19/19, anschluss-neuberechnen 18/18, registre 6/6, keine-paie 125/125,
+  f2b-leitstand-1213 16/16, vergleich-1217 15/15, ecrans-172-1217 24/24 — UTC ET Berlin, 0 rouge.
+  Générés à jour (fichen-index, manifest, echtzeit, rassembler --check 0), git status vide. Build factice rc 0, 139 assets, 0 hôte.
+  Aucune migration, aucun fichier interdit (App.jsx, AssistentFrage, paie, woche.js, ansicht/** : intouchés).
+
+- LOT 4 (écrans sur données réelles) PRÊT @ b69249ce32, branche reprise/v2-raccord-ecrans-1218 (depuis pose-1217-k 6ac04942a6).
+  anschluss/appStand.js (le relais du Wochenplan dépose weeks/sd/verf/antraege/qualis/week ; clé AUS : rien), echt.js (moteurs V2
+  sur la semaine lue), QuellenBand.jsx (bandeau des sources au lieu de « Kopie »), EchtAnsicht.jsx (Lage useV2Verdikte, EchtWochenplan,
+  EchtDossier = Doppelbelegungen réelles, EchtVergleich P0/P1 + Verstärkung fictive, EchtKrise). Écrans de v2/ansicht : lignes
+  existantes complétées (Teile, V2LageKopf, V2WochenplanBand, V2Dossier, V2Vergleich, V2Krise, planHost), 0 ligne ajoutée.
+  Limite : juges de la maison (qualifikationFuer, abwesenheitAm) non injectés (chaîne paie) → Qualifikationen/Abwesenheiten
+  « nicht gelesen » → aucun « bereit » réel ; Fahrzeug/Unterkunft/Material/Büro/Katalog non passés au relais → dit à l'écran.
+  Tests UTC + Berlin : ecrans-echt-1218 20/20, ecrans-echt-1218-chromium 4/4, ecrans-172-1217-chromium 4/4, ecrans-172 24/24,
+  vergleich-1217 15/15, krise-selbst 22/22, anschluss-lesen 19/19, neuberechnen 18/18, registre 6/6, keine-paie 127/127.
+  Captures : docs/v2-1217/ecrans/captures-echt (20). Build factice rc 0, 139 assets, 0 hôte. Générés à jour.
+
+- LOT 5 (12.3 + 15.3), branche reprise/v2-raccord-l5-1218 (depuis 5e018910da).
+  12.3 : anschluss/signale.js (pur : verdict personal « nicht möglich » → événement nicht_verfuegbar → dossier → signaleBilden →
+  lignes « Meine Signale » canal still, sans nom ni motif) ; signaleTor.js `v2MeineSignale` ; porte EXISTANTE SIGNALE
+  (signale1216/anbindung.js `meinZwillingSignale`, ligne de retour complétée + import sur ligne existante) ; clé
+  concept:v2_signale_1218 AUS → []. Aucun envoi : ni Push, ni son, ni écriture.
+  15.3 : anschluss/assistent.js domaine Josan « v2_verdikte » (vue plan, lecture, cadre T-D antwortRahmen, ausgefuehrt false,
+  limites dites) ; porte wissen/stellen.js `aktiveDomaenen` complétée par v2DomaeneDazu ; clé concept:v2_assistent_1218 AUS →
+  même liste (même objet). AssistentFrage.jsx, MeinZwilling.jsx, App.jsx : intouchés. Fiches + fichenIndex (script), REGISTRE régénéré.
+  Tests UTC + Berlin : lot5-signale-assistent-1218 17/17, anbindung-1216 7/7, signalPlan-1216 43/43, katalog-ziel-1214 6/6,
+  keine-paie 130/130, jumeau-fonctions-1216 20/20, wissen gruppe-betrieb 102/102, kaufmaennisch 78/78, ressourcen 123/123,
+  eine-skala 6/6, anschluss-lesen 19/19, neuberechnen 18/18, registre 6/6, ecrans-echt-1218 20/20.
+  Rouge PRÉEXISTANT hors périmètre : hotfix-profil-1213-transversal-pglite 1 failed/21 (garde « droles » : adminTuer.js,
+  vernetzung/ich.js, zugangTuer.js — fichiers de la base, non touchés). Build factice rc 0, 139 assets, 0 hôte.
+
+- 18.12 15:44 : reçu (en retard) « LOT 4b avant LOT 6 » ; LOT 6 (ee056bbba6) et LOT 7 (b4d6821fb0) déjà livrés, signalés.
+- LOT 4b parties 1–2, branche reprise/v2-raccord-juges-1218 (depuis pose-1217-k 0879ecaa5a) : anschluss/juges/ — qualifikationAm,
+  abwesendAm (oui/non, jamais le motif), inSchulungAm, sans paie (briques pures funktionen/scheinTitel/sipo425/abwesenheit-regeln/format/
+  dates), table FUNKTION_SCHEIN recopiée + gardée contre le texte source ; 55 cas d'équivalence à attendus explicites (_faelle.js :
+  Q01–Q22, A01–A24, S01–S09) ; RICHTER_OHNE_LOHN injecté dans echtLesen → Qualifikationen/Abwesenheiten « gelesen ».
+  « bereit » encore impossible : Mitarbeiter-Dokumente (maPlanbar) et Schulungen (données hors hôte) ; bandeau + Krise + Josan le disent.
+  registre.mjs : sous-dossiers ansicht/<x>/schalter.js → une fonction (ansicht/selbst de V2-SELBST).
+  Tests UTC + Berlin : juges 58/58, ecrans-echt 21/21, ecrans-echt chromium 4/4, lot5 17/17, anschluss-lesen 19/19, registre 6/6.
+  Rouge PRÉEXISTANT : keine-paie × ansicht/selbst/porten.js (V2-SELBST cd0f8379ba → modules/lohn/lohnGruppeQuelle.js…).
+  Build rc 0, 139 assets, 0 hôte.
+
+- LOT 4b partie 3 : appStand `appStandTeilMelden` (parts d'autres hôtes, fusion stable) ; anschluss/zusatz.js lit state:fuhrpark,
+  state:material, state:unterkunft par la porte sGet INJECTÉE + le Katalog (file de zwillingRegler/stand.js), 1×/5 min, clé AUS = rien ;
+  hôte zwillingRegler/leitstand/laden.js (ligne sGet complétée + import sur ligne existante ; 314 lignes gardées). Vertretungsplan
+  (Büro) non lu (source via woche.js/vertretungQuelle.js). NICHT_GEPRUEFT → « in den Verdikten noch nicht geprüft (nur Personal) ».
+  Tests UTC + Berlin : zusatz-relais 6/6, 25 bancs Leitstand chargeant laden.js 50/50, juges 58/58, ecrans-echt 21/21, chromium 4/4,
+  lot5 17/17, anschluss-lesen 19/19, neuberechnen 18/18, registre 6/6 ; keine-paie 138/139 (rouge préexistant ansicht/selbst/porten.js).
+  Build rc 0, 139 assets, 0 hôte.
+
+- LOT 6 PRÊT @ ee056bbba6 (reprise/v2-raccord-l6-1218), signalé.
+- LOT 7 (16.4), branche reprise/v2-raccord-l7-1218 (depuis ee056bbba6) : rechnen.js `rechnenSchrittweise` (premier résultat,
+  Doppelbelegungen une à une, Vergleich P1, Krise ; pause entre étapes, progression, Abbrechen → Teilergebnis qualifié,
+  neueAnfrage → veraltet, durées) ; cache des dérivés (doppelt, P1 ; P1 = P0 sans poste ouvert) ; Fortschritt.jsx (bande,
+  Abbrechen / Weiter rechnen ; ≤ 40 Schichten : direct) ; mess/grosseWelt.js (état inventé déterministe) ;
+  scripts/v2-mess/messen.mjs → docs/v2-1217/perf/MESSUNG-16-4.md (20 runs/taille) : premier résultat p95 134 ms / 1184 ms /
+  2718 ms (klein / réaliste 30 Baustellen-90 pers. / groß) < 5 s ; relecture cache p95 ≤ 7 ms ; bloc le plus long p95 1184 ms
+  (réaliste) : cible 300 ms NON atteinte (pas « Plan prüfen » d'un tenant → Worker ou recalcul partiel 16.8).
+  Tests UTC + Berlin : lot7-rechnen 8/8, lot7-fortschritt chromium 4/4 (12 captures fortschritt-*), ecrans-echt chromium 4/4,
+  ecrans-echt 20/20, lot6 10/10, lot5 17/17, keine-paie 133/133, registre 6/6, anschluss-lesen 19/19. Build rc 0, 139 assets, 0 hôte.
+
+- Décision coordination 18.12 : partie 3 = lecture dédiée côté anschluss (porte storage existante), aucune ligne dans les hôtes →
+  laden.js rendu à l'identique ; déclencheur `zusatzAnstossen` dans anschluss/QuellenBand.jsx (import dynamique storage + stand.js).
+  Branche 4b @ 8ea4b51578.
+- BRANCHE FINALE reprise/v2-raccord-final-1218 = 4b + LOT 6 + LOT 7 rebasés (cherry-pick) ; echt.js réconcilié (`lauf` lit avec
+  RICHTER_OHNE_LOHN + parts du relais, clé de cache étendue) ; lage.kopf.fehlend = obligatoires + sources « nicht gelesen » des verdicts ;
+  grosseWelt porte un registre de titres ; MESSUNG-16-4 régénérée (p95 premier résultat 115 / 1133 / 2900 ms ; bloc 1133 ms réaliste).
+  Tests UTC + Berlin : anschluss-lesen 19, neuberechnen 18, ecrans-echt 21, lot5 17, lot6 10, lot7 8, registre 6, zusatz 6, juges 58,
+  ecrans-echt chromium 4, lot7-fortschritt chromium 4, anbindung-1216 7, katalog-ziel 6 — tous verts ; keine-paie 141/142 (rouge
+  préexistant ansicht/selbst/porten.js, confié à V2-SELBST). Build rc 0, 139 assets, 0 hôte. App.jsx, laden.js, MeinZwilling.jsx intouchés.
+
+- LOT 4c, branche reprise/v2-raccord-dokumente-1218 (depuis final 9c804ba8ac) : juges/dokumente.js maPlanbarOhneLohn (règle locale
+  de maPlanbar sans paie + enveloppe Sipo⇒425 de la maison ; empreinte des fonctions sources) ; 32 cas D01–D32 ; RICHTER_OHNE_LOHN.maPlanbar ;
+  relais state:verwaltung (dokumentTypen, schulungen ; maDokumente seulement si pièces médicales visibles, via medizinUrteil chargé à la
+  demande par QuellenBand.jsx). Effet : « bereit » réel possible quand tout le personal est lu.
+  Tests UTC + Berlin : dokumente 38/38, juges 58/58, zusatz 6/6, anschluss-lesen 19, neuberechnen 18, ecrans-echt 21, lot5 17, lot6 10,
+  lot7 8, registre 6, anbindung-1216 7, katalog-ziel 6, chromium ecrans-echt 4 + lot7-fortschritt 4 ; keine-paie 142/143 (rouge V2-SELBST).
+  Build rc 0, 139 assets, 0 hôte. App.jsx, laden.js intouchés.
+
+- LOT 4d (écart ÉTUDE-V2-1, §4.3), branche reprise/v2-raccord-abdeckung-1218 (depuis 800fb75b29) : hotfix:abdeckung_1214 appliqué
+  sur le chemin réel (echt.js lauf → abdeckungAn lu par schalterKarte, clé dans la clé du cache) ; juges/abdeckung.js scheinLage +
+  nurNichtGeprueft sans paie (3 états ja / offen / abgelaufen), empreinte de lib/hotfixAbdeckung1214.js ; S01–S16, N01–N06 ; bout en bout AN/AUS.
+  Tests UTC + Berlin : abdeckung 30/30 + toute la batterie anschluss/juges/chromium verte ; keine-paie 143/144 (rouge V2-SELBST, corrigé
+  sur sa branche). Build rc 0, 139 assets, 0 hôte.
+
+- LOT 4e (sécurité, préalable à l'allumage de tout écran V2), branche reprise/v2-raccord-rechte-1218 (depuis e3b8bcbfbb) :
+  anschluss/sicht.js = filtre de droits du profil courant (droits du Verlauf par domaine, verlauf_domaene_recht recopié et vérifié,
+  table role_permissions de l'app via lib/rechteSpeicher.js, profil via lib/akteurKarte.js, sans paie) sur Lage, Wochenplan,
+  Dossier, Vergleich, Krise, bande des sources, Josan, Meine Signale. Jamais montant de paie ni motif d'absence (pour tous).
+  Sans profil ou sans table : rien. Banc sicht-1218 17/17 (un cas par profil + rendu), ecrans-echt 21/21, chromium 4/4 + 4/4,
+  lot5 17/17, lot6 10/10, toute la batterie anschluss/juges verte UTC + Berlin ; keine-paie 144/145 (porten.js V2-SELBST, connu).
+  Build rc 0, 139 assets, 0 hôte.
+
+- LOT 4f, branche reprise/v2-raccord-gesamt-1218 (depuis origin/reprise/pose-1217-k 533fe87f9c) :
+  (1) useLeser dans leserHook.js : lint de QuellenBand/EchtAnsicht = base (3 et 1, anciens) ;
+  (2) gesamtEcht.js + werkzeugTor.js : gesamtPruefen sur le chemin réel, besoins tirés de l'app (Zuordnung du Fuhrpark,
+  maison rattachée à la Baustelle, lignes de matériel du Kasten), Büro par fonction × jour, « Geprüft / nicht geprüft
+  (raison) » au lieu de « nur Personal », lecture J−1/J+1 (affichage : la semaine), V1 wochePruefen à côté, mêmes ids
+  partout, P1 sur tous les domaines, sicht par domaine (Fahrzeug/Unterkunft/Material/Büro) ;
+  (3) fiche : Planspiel hors écrans (3 voies : état en argument, zusatzLesen, relais ; outils par v2WerkzeugeSetzen).
+  Tests UTC + Berlin : gesamt-1218 14/14, sicht-1218 17/17, ecrans-echt 21/21, lot5 17/17, lot6 10/10, toute la batterie
+  anschluss/juges/ansicht/propagation/szenario + anbindung-1216 + katalog-ziel verte. keine-paie 1 rouge de la base
+  (ansicht/terrain/maEcht.js, V2-TERRAIN, bestaetigung/logic.js). Bancs chromium « skipped » sur la base pose-1217-k
+  (depuis 156cfe0c9a : rolldown sort un 2e chunk durchfuehrung/kontrolle + lohn/stammdatenRueckleser + data/broadcast,
+  IIFE refusé) — non causé par 4f, non réparé (zone paie). Build rc 0, 142 assets, 0 hôte.
+
+- LOT 4g PRÊT (ordre de la Chefin : n'écarter que ce que l'app dit gesperrt) — branche reprise/v2-raccord-sperre-1218
+  (pose-1217-k 92e21a201f + 4f 3d890c3ea4). personenLesen `nurAppSperre` (défaut vrai via anschlussLesen) : titre
+  périmé/absent → « offen » + remarque (NACHWEIS_ABGELAUFEN_OFFEN / NACHWEIS_FEHLT_OFFEN, zu bestätigen) ; maPlanbar
+  (réglages sd) consulté même titre périmé ; plan.sperre_serveur → gesperrteFunktionen ferme ; clé du cache = clés Plansperre.
+  V2LageVoll.jsx → lageTor.js (filtre des droits ; rouge sicht-1218 ④ de la base). Fiche concept §4g ; REGISTRE régénéré.
+  Tests : sperre-1218 36/36 (2688 combinaisons + D01–D31) ; batterie v2 (anschluss, juges, personal, ansicht, propagation,
+  szenario, keine-paie 164/164) 33 fichiers, 1384 tests UTC+Berlin, 0 rouge ; ziel/reinheit, recette/rejeu verts.
+  Build factice rc 0, 142 assets, 0 hôte. Lint : V2LageVoll.jsx garde l'erreur Date.now() de la base (non introduite).
+
+## PRÉSENT
+- LOT 4g livré ; en attente de la coordination.
+
+## FUTUR
+- Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).
+- Si la coordination le veut : rendre Qualifikationen/Abwesenheiten lisibles sans la paie (juges purs ou lecture serveur), et passer
+  Fuhrpark/Unterkunft/Material au relais (hôte hors v2 → ligne complétée), pour que « bereit » devienne possible.

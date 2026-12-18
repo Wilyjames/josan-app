@@ -29,6 +29,11 @@ declare
   n_plan int := 0;
   n_weg int := 0;
   n_bleibt int := 0;
+  w_abl text[];
+  w_nr int[];
+  w_ganz boolean[];
+  w_key text[];
+  zit text[] := '{}';
 begin
   if to_regclass('public.jumeau_katalog_1216') is null then return; end if;
 
@@ -53,8 +58,12 @@ begin
     get diagnostics n_plan = row_count;
   end if;
 
-  -- ② les lignes orphelines, une à une par la clé ; seulement si plus rien ne les cite
-  with v (ablauf_id, nr, ganz) as (values
+  -- ② les lignes orphelines, une à une par la clé ; seulement si plus rien ne les cite. Chaque table citante est lue dans
+  --    son propre « if » : une table absente n'est jamais nommée dans une requête exécutée (to_regclass seul dans un where
+  --    ne protège pas : la relation est résolue avant).
+  select array_agg(v.ablauf_id), array_agg(v.nr), array_agg(v.ganz), array_agg(v.ablauf_id || '#' || v.nr)
+    into w_abl, w_nr, w_ganz, w_key
+    from (values
     ('d4_verwaltung_einsatz_freigabe', 1, true),
     ('d4_verwaltung_einsatz_freigabe', 2, true),
     ('ln_klaerung', 1, true),
@@ -121,22 +130,24 @@ begin
     ('verwaltung_kv', 28, true),
     ('verwaltung_kv', 29, true),
     ('verwaltung_kv', 30, true)
-  ), zitiert as (
-    select v.* from v
-     where (to_regclass('public.signale_v2_plan') is not null
-            and exists (select 1 from public.signale_v2_plan p where p.ablauf = v.ablauf_id || '#' || v.nr or (v.ganz and split_part(p.ablauf, '#', 1) = v.ablauf_id)))
-        or (to_regclass('public.netz_motor_stufen') is not null
-            and exists (select 1 from public.netz_motor_stufen s where (s.art = 'schritt' and s.element = v.ablauf_id || '#' || v.nr) or (v.ganz and s.art = 'ablauf' and s.element = v.ablauf_id)))
-        or (to_regclass('public.netz_schutz_klassen') is not null
-            and exists (select 1 from public.netz_schutz_klassen s where (s.art = 'schritt' and s.element = v.ablauf_id || '#' || v.nr) or (v.ganz and s.art = 'ablauf' and s.element = v.ablauf_id)))
-  ), weg as (
-    delete from public.jumeau_katalog_1216 as k using v
-     where k.ablauf_id = v.ablauf_id and k.nr = v.nr
-       and not exists (select 1 from zitiert z where z.ablauf_id = v.ablauf_id and z.nr = v.nr)
-    returning 1
-  )
-  select (select count(*) from weg), (select count(*) from zitiert z join public.jumeau_katalog_1216 k on k.ablauf_id = z.ablauf_id and k.nr = z.nr)
-    into n_weg, n_bleibt;
+  ) as v (ablauf_id, nr, ganz);
+  if to_regclass('public.signale_v2_plan') is not null then
+    zit := zit || array(select u.key from unnest(w_abl, w_ganz, w_key) as u (abl, ganz, key)
+      where exists (select 1 from public.signale_v2_plan p where p.ablauf = u.key or (u.ganz and split_part(p.ablauf, '#', 1) = u.abl)));
+  end if;
+  if to_regclass('public.netz_motor_stufen') is not null then
+    zit := zit || array(select u.key from unnest(w_abl, w_ganz, w_key) as u (abl, ganz, key)
+      where exists (select 1 from public.netz_motor_stufen s where (s.art = 'schritt' and s.element = u.key) or (u.ganz and s.art = 'ablauf' and s.element = u.abl)));
+  end if;
+  if to_regclass('public.netz_schutz_klassen') is not null then
+    zit := zit || array(select u.key from unnest(w_abl, w_ganz, w_key) as u (abl, ganz, key)
+      where exists (select 1 from public.netz_schutz_klassen s where (s.art = 'schritt' and s.element = u.key) or (u.ganz and s.art = 'ablauf' and s.element = u.abl)));
+  end if;
+  delete from public.jumeau_katalog_1216 as k using unnest(w_abl, w_nr, w_key) as v (ablauf_id, nr, key)
+   where k.ablauf_id = v.ablauf_id and k.nr = v.nr
+     and not (v.key = any (zit));
+  get diagnostics n_weg = row_count;
+  select count(*) into n_bleibt from public.jumeau_katalog_1216 k where (k.ablauf_id || '#' || k.nr) = any (zit);
   raise notice 'C8 K1 : % renvoi(s) du plan rattaché(s), % ligne(s) orpheline(s) retirée(s), % encore citée(s) gardée(s)', n_plan, n_weg, n_bleibt;
 end
 $waisen$;

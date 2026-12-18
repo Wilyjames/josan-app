@@ -12,7 +12,7 @@
 //  Une expression de la liste « select » qui n'est ni un nom de l'alias, ni null, ni un nombre, ni une chaîne → lève aussi.
 // ============================================================
 
-const FORM = /^insert into public\.tabellen_klassen \(([^)]*)\) select (.+?) from \(values (.*)\) ([a-z_]+) ?\(([^)]*)\) where to_regclass\('public\.' \|\| ([a-z_]+)\) is not null( on conflict \(tabelle\) do nothing)?$/i;
+const FORM = /^insert into public\.tabellen_klassen \(([^)]*)\) select (.+?) from \(values (.*)\) ([a-z_]+) ?\(([^)]*)\)(?: where to_regclass\('public\.' \|\| ([a-z_]+)\) is not null)?( on conflict \(tabelle\) do nothing)?$/i;   // B LOT 53 (18.12) : le « where to_regclass » devient facultatif — forme de 20261217202000/202100 (AUTO-MAX, posées en prod, non modifiables) et 202200, qui classent leurs propres tables, créées juste avant
 
 /** Les éléments bruts d'un tuple (guillemets gardés), virgules dans les chaînes respectées. */
 function roh(tuple) {
@@ -50,7 +50,7 @@ export function auswahlWerte(norm) {
   const [, cols, auswahl, values, , aliasCols, wo] = m;
   const namen = aliasCols.split(",").map((s) => s.trim().toLowerCase());
   const ausdruecke = roh(auswahl);
-  if (!namen.includes(wo.toLowerCase())) throw new Error(`tabellen_klassen : « to_regclass » porte sur « ${wo} », absent de l'alias (${namen.join(", ")}).`);
+  if (wo && !namen.includes(wo.toLowerCase())) throw new Error(`tabellen_klassen : « to_regclass » porte sur « ${wo} », absent de l'alias (${namen.join(", ")}).`);
   if (ausdruecke.length !== cols.split(",").length) throw new Error("tabellen_klassen : la liste « select » n'a pas autant d'expressions que de colonnes.");
   for (const a of ausdruecke) {
     if (!namen.includes(a.toLowerCase()) && !/^(null|-?\d+|'(?:[^']|'')*')$/i.test(a)) {

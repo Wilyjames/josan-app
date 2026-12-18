@@ -22,7 +22,7 @@ export const RUHE_MINUTEN = 660;
  */
 export function personalEingabeAusApp({
   weeks = null, sd = null, qualis = null, antraege = null, schulungen = null, maDokumente = null, dokumentTypen = null,
-  verf = null, von = "", bis = "", richter = {}, abdeckungAn = false,
+  verf = null, von = "", bis = "", richter = {}, abdeckungAn = false, nurAppSperre = false, serverSperreAn = false,
 } = {}) {
   const schichten = Array.isArray(weeks) ? schichtenAusWochen(weeks) : [];
   const plan = planLesen(schichten);
@@ -32,7 +32,7 @@ export function personalEingabeAusApp({
   const funktionen = [...new Set(plan.bedarfe.filter((b) => ids.has(b.engagementId)).flatMap((b) => b.posten.map((p) => p.funktion)))];
   const pers = personenLesen({
     mitarbeiter: sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : null, sd,
-    qualis, antraege, schulungen, maDokumente, dokumentTypen, verf, tage, funktionen, richter, abdeckungAn,
+    qualis, antraege, schulungen, maDokumente, dokumentTypen, verf, tage, funktionen, richter, abdeckungAn, nurAppSperre, serverSperreAn,
   });
   return {
     bedarfe: plan.bedarfe.filter((b) => ids.has(b.engagementId)),

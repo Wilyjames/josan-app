@@ -1158,3 +1158,117 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
 - **Build factice** : 139 assets, reel 0.
 - Aucune migration.
 - **Reste à faire pour V9b** : komm (7 pas, portes partant des composants), ln (14) et projekte (9).
+
+## LOT 50 · V9b · komm
+
+- Même clé (`vernetzung:entwurf_objekt_1217`) et même mécanisme. komm.js enregistre par-dessus, clé AN seulement.
+- **Plafonds des 7 pas OBJEKT** : 5 à 4, 2 à 3.
+  - À 4 : Nachricht markieren ↔ entmarkieren (la ligne en objet) ; Alle-Profil ×2 ↔ valeurs d'avant (nom et description ; la photo reste au geste de la vue) ; Schulung zuweisen ↔ archivieren ; Vorschlag als Aufgabe ↔ Aufgabe löschen (un Vorschlag déjà repris n'est pas défait).
+  - À 3 : erledigte Glocken aufräumen (la liste en objet, garde « meldungen » de la porte) ; Gruppenprofil (au nom de la session V9c ; sans e-mail : refus).
+- **Bancs** :
+  - `wirkung-v9b-objekt` : 9 tests (+3) ;
+  - `src/lib/vernetzung` : 277/277 en UTC et en Europe/Berlin.
+- **Build factice** : 139 assets, reel 0.
+- Aucune migration.
+- **Reste à faire pour V9b** : les pas OBJEKT de ln (14) et de projekte (9).
+
+## LOT 51 · AUTO-MAX (ordre de la Chefin : « tout selon l'autonomie la plus élevée, sauf la paie »)
+
+- **Branche** : `reprise/b51-auto-max-1217`, partie de `origin/reprise/pose-1217-i` @ f0f94a710b (contient les lots jusqu'au 49 ; le LOT 50, V9b komm, n'y est pas).
+- **Plafonds calculés depuis le code** : banc `src/lib/vernetzung/__tests__/auto-max-deckel.test.js`. Toutes les clés sont AN, chaque domaine est enregistré, et le plafond d'un Ablauf est le plus haut gesteDeckel de ses gestes. Résultat dans `src/lib/vernetzung/autoMax.gen.json` (433 Abläufe). Le banc est aussi l'alarme de dérive ; `--deckel` régénère.
+- **Migration de DONNÉES** `20261217202000_auto_max.sql` (générée par `scripts/vernetzung/auto-max-bauen.mjs`, `--check`) et son inverse.
+  - Clé neuve `vernetzung:auto_max_1217` (AUS). Fiche et entrée ETAT-CIBLE : la clé est lue par la migration.
+  - `zwilling_ablauf_deckel` : 422 Abläufe hors paie.
+  - Trigger de rabattement sur `zwilling_ablauf_stufe`, actif seulement clé AN.
+  - Clé AN au passage : ligne « eigen » = plafond pour les 168 Abläufe dont le plafond est ≥ 2 ; une ligne déjà au-dessus de son plafond est rabattue.
+  - Sauvegarde `zwilling_auto_max_vorher` au premier passage AN : migration rejouable, inverse exact.
+- **Chiffres** (Abläufe hors paie par plafond 1/2/3/4 → nombre posé) :
+
+  | domaine | 1 | 2 | 3 | 4 | posés |
+  |---|---|---|---|---|---|
+  | plan | 97 | 6 | 10 | 16 | 32 |
+  | verw | 39 | 4 | 13 | 16 | 33 |
+  | res | 31 | 1 | 22 | 7 | 30 |
+  | komm | 24 | 9 | 9 | 10 | 28 |
+  | ln | 2 | 4 | 5 | 5 | 14 |
+  | projekte | 5 | 8 | 1 | 3 | 12 |
+  | geld | 6 | 2 | 3 | 7 | 12 |
+  | terrain | 40 | 0 | 2 | 2 | 4 |
+  | notation | 0 | 0 | 1 | 2 | 3 |
+  | netz | 10 | 0 | 0 | 0 | 0 |
+
+  Avant : « Standard » (aucune ligne « eigen »), sauf les lignes déjà posées par la Leitung, qui sont sauvegardées. Après : 168 lignes ; 2 → 34, 3 → 66, 4 → 68.
+- **Paie intouchée**, 11 Abläufe :
+  - D1.app.kraftstoffAuswertung : tankbelegZuordnen, tankbelegZuordnungAufheben ;
+  - D1.app.maAntragSonstige : vorschussBeantragen ;
+  - D1.maB3.tankBeleg : tankBelegNachreichen, tankBelegSenden ;
+  - D2.dokumentation.monatArchiv : drapeau paie du catalogue ;
+  - D2.ln.tankbeleg : tankbelegAufheben, tankbelegDateiLoeschen, tankbelegDateiWiederherstellen, tankbelegZuordnungFreigeben ;
+  - D4.dateien.tankbelegPostfach : tankbelegEntfernen, tankbelegHochladen ;
+  - D4.stammdaten.austritt : lohnMelden ;
+  - fuhrpark.ablauf.schaden : abzugVorschlagen, abzugZurueckziehen ;
+  - kraftstoff.ablauf.papierkorb : tankbelegWiederherstellen ;
+  - kraftstoff.ablauf.postfachTankbeleg : tankbelegDirektAnlegen, tankbelegDirektLoeschen ;
+  - kraftstoff.ablauf.rueckforderung : lohnabzugVorschlagen.
+- **Choix notés** :
+  1. La migration est placée sous une clé AUS. Sans clé, elle s'appliquait dans chaque monde de banc et changeait 19 tests voisins. La coordination pose la clé, puis applique ou rejoue la migration.
+  2. Le catalogue du Zwilling (`zwilling_autonomie`) n'est PAS écrit. L'autopilote (AUTO-1214) le monte déjà à ≥ 4 hors paie, en gardant les décisions de la propriétaire (lignes Projekte, lignes posées par elle) que ses bancs rappellent.
+  3. Un plafond 1 reste « Standard » : rien n'est coupé.
+  4. Les plafonds suivent le code de pose-i. Une fois le LOT 50 posé, `node scripts/vernetzung/auto-max-bauen.mjs --deckel`, puis rejouer : la sauvegarde garde l'état du premier passage.
+- **Le serveur applique le plafond** :
+  - zwilling_ablauf_stufe : le trigger rabat, clé AN ;
+  - ordres : zwilling_auftrag_anlegen revérifie par vernetzung_stufe, qui lit ces lignes ;
+  - chaque pas : le client rabat à son gesteDeckel (stufeHandeln) ;
+  - catalogue : la lecture prend least(…, grenze) et le setter refuse au-dessus (23514).
+- **Bancs** :
+  - `src/__tests__/b51-auto-max/auto-max-pglite.test.js` : 5/5 en UTC et en Europe/Berlin (clé AUS = monde inchangé ; AN → plafonds, paie intouchée, rabattement serveur ; rejouable ; inverse = état prod exact) ;
+  - 9 suites voisines (kette-v4, stufe-v1, leitstand, einheitlich, regler-schnell, autopilot, l349, gesten-autonomie, feld-merge-klassen) : 84/84 ;
+  - `src/lib/vernetzung` : 275/275 dans les deux fuseaux.
+- **Build factice** : 139 assets, reel 0.
+- **Constat hors lot** : `wache1-jede-tabelle-sagt-ihre-klasse` est déjà rouge dans pose-i, à cause de la forme de 20261217200600, pas de ce lot.
+
+## LOT 51b · AUTO-MAX, décisions de la coordination
+
+- **① Clé** `vernetzung:auto_max_1217` validée : poser la clé, puis 202000, puis 202100.
+- **② Décision du 17.12** (la Chefin, relayée par la coordination) : elle REMPLACE les décisions d'avant (Projekte gardait son niveau, les lignes de la Leitung étaient gardées).
+  - Nouvelle migration `20261217202100_auto_max_katalog.sql` et son inverse, générées par le même script, sous la même clé, rejouables. La sauvegarde est dans `zwilling_auto_max_katalog_vorher`.
+  - Chaque ligne du catalogue du Zwilling hors paie prend sa grenze dans `zwilling_autonomie`, Projekte et lignes de la Leitung comprises.
+  - Paie exclue : module ou domaine lohn, ancres de paie.
+  - NB : cette écriture directe passe outre l'exigence « historique mesuré » du setter (23P01).
+- **Bancs AUTO-1214** (`autopilot-1214-pglite`) : deux notes nomment la décision du 17.12 qui remplace « Projekte reste 2 » et « lignes de la propriétaire intouchées ». Ce banc garde l'autopilote SEUL, clé auto_max AUS. Aucun test retiré, aucune assertion changée.
+- **③** Un plafond 1 reste « Standard ».
+- **④** Le LOT 50 (ef72c8b123) est fusionné dans la branche, `--deckel` est rejoué, 202000 régénérée. komm passe à 24/7/8/13 (plafonds 1/2/3/4) ; 168 Abläufe sont toujours posés : 32 à 2, 65 à 3, 71 à 4.
+- **Chiffres du catalogue** (banc, carte des clés de la prod) : 1483 lignes posées sur 1535 (1480 à 4, 3 à 5) ; les lignes de paie sont intouchées. Par domaine : ablaeufe 215, kommunikation 231, konformitaet 178, planung 178, leistung 162, ressourcen 162, terrain 160, zentral 113, geld 84.
+- **Bancs** :
+  - `auto-max-pglite` : 5/5 en UTC et en Europe/Berlin. Clé AUS : les deux migrations n'écrivent rien. Clé AN : plafonds, catalogue à la grenze (Projekte et Leitung comprises), paie intouchée, rien au-dessus de la grenze. Rejouable. Inverses 202100 puis 202000 = état prod exact.
+  - 10 suites voisines : 89/90. Seul T12 est rouge, et il l'était avant ce lot : il manque 13 gardes d'autres lots ; `auto_max` n'est pas en cause.
+  - `src/lib/vernetzung` : 278/278 dans les deux fuseaux. Le chemin du JSON est découpé dans le banc pglite, pour la liste fermée de stufe-v1.
+- **Build factice** : 139 assets, reel 0.
+## LOT 52 · V9b · ln et projekte (clé `vernetzung:entwurf_objekt_1217`, AUS)
+- `wirkung/objektTuer.js` : 17 entrées ln et pj ; ln.js et projekte.js enregistrent par-dessus sous la clé. Avec la clé AUS, rien ne change.
+- Plafonds avec la clé AN : 9 à 4, 3 à 3, 5 à 2.
+  - ln à 4 (5) : akzeptieren ↔ zurücknehmen, et l'inverse ; Datei löschen ↔ wiederherstellen, et l'inverse ; Erlös zuordnen ↔ entfernen.
+  - ln à 3 (2) : entkoppeln, Box neu zuordnen.
+  - projekte à 4 (4) : Dossier speichern ×4. Un Dossier neuf a son Rückgängig par loeschen ; un Dossier existant reste à 3 (deckelFuer).
+  - projekte à 3 (1) : Nachtrag-Nachweis.
+  - projekte à 2 (5) : pas qui passent par updateWeek, raison ZUSTAND.
+- Choix 1 : le Rückgängig ln passe le `rec` RENDU par la porte (JSON dans l'ergebnis), car la porte refuse un `rec` d'écran périmé. Une acceptation déjà en place, reconnue à l'absence de lohnMonatZu dans la réponse, n'est pas défaite.
+- Choix 2 : un Datei löschen sur une pièce déjà à la corbeille ne se distingue pas dans la réponse. Le Rückgängig la restaurerait ; la porte wiederherstellen reste juge.
+- Restent à 2, porte non trouvée hors de la vue : Sakra anschreiben, Unterschrift anfordern, LN-Art wählen, RE setzen.
+- Paie : aucun pas.
+- Banc v9b : 13 tests. Vernetzung : 281/281 en UTC et en Berlin.
+- Build : 139 assets, reel 0.
+- Aucune migration.
+
+## LOT 53 · AUTO-MAX Nachzug (18.12.2026, fenêtre B relancée)
+
+- **Branche** : `reprise/b53-auto-max-nachzug-1217`, partie de `reprise/b51-auto-max-1217` @ 17d1cc9495 ; merge du LOT 52 (3293bf48d9) puis de `origin/reprise/pose-1217-j` (de7348af1b, base de la pose k).
+- **202000 figée** : elle est posée en prod (clé `vernetzung:auto_max_1217` AN). Le script l'écrit désormais depuis le gel `src/lib/vernetzung/autoMax.202000.json` (copie à l'octet de autoMax.gen.json @ 17d1cc9495) : 202000 et 202100 restent identiques à l'octet (`--check` vert). Elle ne se régénère ni ne se rejoue plus.
+- **`--deckel`** après le LOT 52 : 6 Abläufe hors paie montent — D2.ln.erloes 3→4, D2.ln.pruefung 2→4, D2.projektierung.planErneuern, planLesen, pruefung, tafelAufgaben 2→4. Aucun Ablauf ne descend, aucun ne passe en paie (le script s'arrête si c'était le cas).
+- **Migration delta** `20261217202200_auto_max_nachzug.sql` + `supabase/rollback/20261217202200_auto_max_nachzug_inverse.sql` (générées, `--check`) :
+  - clé AUS ou 202000 absente : AUCUNE donnée écrite ;
+  - clé AN : sauvegarde au premier passage (`zwilling_auto_max_nachzug_vorher`, classe system) des lignes deckel et stufe des 6 Abläufe ; `zwilling_ablauf_deckel` = nouveau plafond (le trigger de 202000 rabat désormais à celui-ci) ; ligne « eigen » = plafond ;
+  - paie : aucune ligne (drapeau paie du code ET de zwilling_ablauf_kette) ;
+  - retour : inverse 202200, puis 202100, puis 202000 ; 202000 ne se rejoue pas après 202200.
+- **Constat réparé (pose k)** : avec la garde C24b de pose-j, `wache1` levait sur 202000/202100 (forme tabellen_klassen sans « where to_regclass », déjà posée). Le lecteur `_katalogAuswahlWerte.mjs` accepte cette forme (clause facultative), témoin étendu (4/4) ; wache1 9/9.
+- vertretung-pglite : 202000, 202100, 202200 ajoutées à NACH (après 201900).

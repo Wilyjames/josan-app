@@ -3995,6 +3995,36 @@
   },
   {
    "quelle": "read_from",
+   "cle": "vernetzung:auto_max_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-auto-max-1217.md",
+   "migration": "20261217202000_auto_max.sql",
+   "bemerkung": "17.12 (B, LOT 51 AUTO-MAX) : lue par 20261217202000_auto_max.sql (public.vernetzung_auto_max_an : au passage, chaque Ablauf hors paie au plafond du code ; trigger qui rabat au plafond) et par 20261217202100_auto_max_katalog.sql (catalogue du Zwilling hors paie à sa grenze). Poser la clé PUIS appliquer ou rejouer 202000 puis 202100. 18.12 (B, LOT 53) : aussi lue par 20261217202200_auto_max_nachzug.sql (delta : les Abläufe dont le plafond du code a monté depuis 202000, figée, montent au nouveau plafond ; clé AN seulement ; paie intouchée) ; retour : inverse 202200, puis 202100, puis 202000. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "hotfix:alt_weg_1217",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/hotfix-alt-weg-1217.md",
+   "migration": "20261217201900_alt_ablaeufe_weg.sql",
+   "bemerkung": "18.12 (B, LOT 53, garde T12) : lue par 20261217201900_alt_ablaeufe_weg.sql (K8, pose 1217-j). Prod : \"an\" (posée le 17.12 au soir par la coordination, REPRISE §00.3). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:wirkung_lohn_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-wirkung-1217.md",
+   "migration": "20261217202300_vernetzung_paie.sql",
+   "bemerkung": "18.12 (B, LOT 54 « Lohn reliée ») : garde du domaine lohn, lue par 20261217202300_vernetzung_paie.sql (public.vernetzung_wirkung_an, EN PLUS de concept:vernetzung_1217 et vernetzung:ausfuehrer_1217 ; vernetzung_stufe lève le plafond 0 de la paie) et par le client (src/lib/vernetzung/lauf.js, stufe.js, ereignis.js). Aucun calcul de paie touché. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS)."
+  },
+  {
+   "quelle": "read_from",
    "cle": "planspiel:pupitre_stopp_1217",
    "prod": null,
    "staging": null,
@@ -4002,16 +4032,6 @@
    "fiche": "docs/schalter/planspiel-pupitre-stopp-1217.md",
    "migration": "20261218450000_bereich_stopp.sql",
    "bemerkung": "18.12 (fenêtre P, LOT 5) : garde lue par 20261218450000_bereich_stopp.sql (public.zwilling_bereich_stopp_an) : Bereich gestoppt → vernetzung_stufe rend 0 ; gestes Stopp / Wieder starten (Geschäftsführung). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
-  },
-  {
-   "quelle": "read_from",
-   "cle": "hotfix:alt_weg_1217",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/hotfix-alt-weg-1217.md",
-   "migration": "20261217201900_alt_ablaeufe_weg.sql",
-   "bemerkung": "18.12 (fenêtre P, rouge t12 trouvé dans la série du lot 5) : garde lue par 20261217201900_alt_ablaeufe_weg.sql (public.alt_ablauf_weg_an). Entrée manquante ajoutée à l'état du dépôt (null = valeur de départ du monde neuf, comme les autres entrées ; la clé est AN en prod et staging depuis la pose j, consigné par la coordination)."
   }
  ]
 }

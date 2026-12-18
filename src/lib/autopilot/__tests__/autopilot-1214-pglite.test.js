@@ -7,6 +7,8 @@
 //   ④ clé AN : paie jamais au-dessus d'hier ; « neu » jamais promu ; hors paie = le niveau du réglage ; unumkehrbar / kunde ≤ 2 ;
 //      la clé des niveaux du Netz AUS → rien n'est promu
 //   ⑤ les gestes « vorgeschlagen » repris (wartet ; niveau 2 = Einspruch) ; paie reste ; les propositions suivent ; Cockpit
+//  NB (17.12.2026) : « Projekte garde son niveau » et « lignes de la propriétaire intouchées » sont remplacées par la décision du
+//  17.12 (AUTO-MAX, clé vernetzung:auto_max_1217, 20261217202100) — voir les deux notes dans le corps ; aucun test retiré.
 //  DONNÉES INVENTÉES (comptes de banc _welt.js) ; aucune personne réelle, aucune donnée de paie lue.
 // ============================================================
 import fs from "node:fs";
@@ -323,6 +325,10 @@ describe("⑥ l'autonomie du Zwilling, action par action (§14)", () => {
     });
     expect(frei).toBeGreaterThan(500);
   });
+  // DÉCISION DU 17.12.2026 (Chefin : « tout selon l'autonomie la plus élevée, sauf la paie ») — elle REMPLACE la décision
+  // ci-dessous : sous vernetzung:auto_max_1217, 20261217202100_auto_max_katalog pose chaque ligne hors paie à sa grenze, Projekte et
+  // lignes de la Leitung comprises (banc src/__tests__/b51-auto-max/auto-max-pglite.test.js). Ce banc garde l'autopilote SEUL
+  // (clé auto_max AUS) : ce qu'il vérifie reste vrai tant que la clé du 17.12 est absente.
   it("Projekte (décision de la propriétaire) : chaque ligne Projekte garde son niveau d'aujourd'hui sous la clé ; la liste est celle du rendu", async () => {
     const aus = await q(STUFEN);
     await schalter({ [MEISTER]: "an" });
@@ -383,6 +389,10 @@ describe("⑦ la Selbstständigkeit : un seul réglage 1–5 (global, domaine, P
     expect(String(await setzen("chefin", null))).toMatch(/^22023/);
     await ohne(MEISTER);
   });
+  // DÉCISION DU 17.12.2026 (Chefin : « tout selon l'autonomie la plus élevée, sauf la paie ») — elle REMPLACE la décision
+  // ci-dessous : sous vernetzung:auto_max_1217, 20261217202100_auto_max_katalog pose chaque ligne hors paie à sa grenze, Projekte et
+  // lignes de la Leitung comprises (banc src/__tests__/b51-auto-max/auto-max-pglite.test.js). Ce banc garde l'autopilote SEUL
+  // (clé auto_max AUS) : ce qu'il vérifie reste vrai tant que la clé du 17.12 est absente.
   it("global 1→5 : le niveau effectif suit ; Projekte reste 2 ; lohn 1 et ancres de paie ≤ 2 ; lignes de la propriétaire intouchées", async () => {
     await schalter({ "zwilling:regler_1213": "an", [MEISTER]: "an" });
     const frei = (await eins(FREI, ["planung"])).id;

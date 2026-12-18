@@ -77,7 +77,7 @@ export function stufeFuer(ziel = {}, quellen = {}, _tiefe = 0) {
   if (stufe == null) { stufe = ganz(q.standard, 0, 5) ?? 1; quelle = "standard"; }
   // plafond : la ligne Netz utilisée, sinon la Katalogzeile, sinon paie 0, sinon aucun
   if (deckel == null && kz && ganz(kz.deckel, 0, 5) != null) { deckel = kz.deckel; deckelQuelle = "katalogzeile"; }
-  if (deckel == null && domaene === "lohn") { deckel = 0; deckelQuelle = "lohn"; }
+  if (deckel == null && domaene === "lohn" && q.lohnWirkung !== true) { deckel = 0; deckelQuelle = "lohn"; }   // LOT 54 : paie reliée (clé vernetzung:wirkung_lohn_1217) → le plafond est celui de ses pas (gesten.js)
   if (deckel == null) { deckel = STUFE_MAX; deckelQuelle = "keiner"; }
   const wirksam = Math.min(stufe, deckel);
   return { stufe, quelle, deckel, deckelQuelle, wirksam, ohneEinspruch: ohneEinspruch && wirksam >= 4, grund: grundText(stufe, quelle, deckel, deckelQuelle, wirksam) };

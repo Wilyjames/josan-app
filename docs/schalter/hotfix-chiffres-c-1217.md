@@ -18,7 +18,7 @@ Rückweg : clé AUS → chaque écran rend ce qu'il rend aujourd'hui, à l'octet
 | C11 | Q6 âge, Leitstand ausnahmen (`q6/alter.js`, `leitstand/ausnahmen.js`) | jour pris en UTC (`slice(0,10)`) : « seit gestern » pour un cas de 00:30 | le jour de Berlin |
 | C12 | Cockpit métier (`cockpitMetier/logik.js`) | `anzahl: 0` compte pour 1 | 0 compte 0 ; 1 seulement si absent |
 
-**Non fait, noté** : C5 (`lib/zwilling/machbarkeit.js`, « × 7,833333333333333 h ») — ce fichier importe `lib/lohn.js` et
+**Non fait, noté** : C5 (`lib/zwilling/machbarkeit.js`, « × 7,833333333333333 h ») — FAIT le 18.12 sous sa propre clé, `hotfix:chiffres_c5_1217` (docs/schalter/hotfix-chiffres-c5-1217.md). Ce fichier importe `lib/lohn.js` et
 `lib/woche.js` (chaîne de la paie) : laissé intact par la règle « paie intouchable », à trancher par REPRISE. La phrase
 « Zwei Monate nicht erreicht — am meisten verliert … » de `q5t7/tempo.js` (proposition du mois) garde la perte du mois.
 

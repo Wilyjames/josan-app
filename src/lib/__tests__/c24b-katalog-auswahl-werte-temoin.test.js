@@ -12,6 +12,11 @@ describe("C24b · lecteur « select … from (values …) » du catalogue", () =
     expect(r[1]).toBe("tabelle, klasse, begruendung, quelle_key, ordnung");
     expect(r[2]).toBe("('a_x', 'referenz', 'Saat, mit Komma', null, 0), ('b_y', 'system', 'l''Apostroph', null, 0)");
   });
+  it("B LOT 53 : la forme sans « where to_regclass » (202000, 202100, 202200) se lit de même", () => {
+    const r = auswahlWerte(GUT.replace(" where to_regclass('public.' || t) is not null", ""));
+    expect(r[2]).toBe("('a_x', 'referenz', 'Saat, mit Komma', null, 0), ('b_y', 'system', 'l''Apostroph', null, 0)");
+    expect(auswahlWerte(GUT.replace(" where to_regclass('public.' || t) is not null", " where true"))).toBe(null);
+  });
   it("une autre clause where, ou un autre conflit, n'est pas déballée (null → le lecteur lève)", () => {
     expect(auswahlWerte(GUT.replace("is not null", "is null"))).toBe(null);
     expect(auswahlWerte(GUT.replace("do nothing", "do update set klasse = excluded.klasse"))).toBe(null);

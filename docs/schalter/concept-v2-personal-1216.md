@@ -1,5 +1,7 @@
 # concept:v2_personal_1216
 
+**Profil** : kein Bildschirm — reiner Motor, von keinem Profil direkt sichtbar (nur über die V2-Bildschirme, die ihn rufen).
+
 **Clé** : `read_from["concept:v2_personal_1216"]` = "an" (AUS par défaut), client seulement.
 Rückweg : clé absente ou ≠ "an" → les quatre entrées de `src/modules/v2/personal/index.js` rendent `null` ; aucun
 écran n'importe encore ce module, l'app est identique à l'octet. Aucune donnée, aucun stockage, aucune migration.

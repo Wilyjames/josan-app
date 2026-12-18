@@ -3,7 +3,7 @@
 **Clés** (une par domaine, chacune = "an" dans `read_from`) : `vernetzung:wirkung_verw_1217`, `vernetzung:wirkung_plan_1217`, `vernetzung:wirkung_terrain_1217`, `vernetzung:wirkung_ln_1217`, `vernetzung:wirkung_projekte_1217`, `vernetzung:wirkung_res_1217`, `vernetzung:wirkung_komm_1217`, `vernetzung:wirkung_netz_1217`, `vernetzung:wirkung_geld_1217` et `vernetzung:wirkung_notation_1217`.
 - Chacune agit **avec** la maîtresse `concept:vernetzung_1217` et la clé des exécuteurs `vernetzung:ausfuehrer_1217` (V5).
 - Toutes sont AUS par défaut.
-- La paie n'a pas de clé ici : son lot est V11.
+- La paie : `vernetzung:wirkung_lohn_1217` (LOT 54, 18.12), voir la section « V6.lohn » en fin de fiche.
 - Lots V6.* de la VERNETZUNG (`docs/ablaeufe-1217/VERNETZUNG.md` ④).
 
 **Socle (V6, commun)** :
@@ -106,3 +106,15 @@ Pas de nouvelle clé : chaque domaine reste sous sa clé `vernetzung:wirkung_<do
 - `src/lib/vernetzung/__tests__/wirkung-v9a-admin-tuer.test.js` (V9a, clé `vernetzung:admin_tuer_1217`, fiche à part) ;
 - `src/lib/vernetzung/__tests__/wirkung-v9c-ich.test.js` (V9c, clé `vernetzung:ich_1217`, fiche à part) ;
 - `src/lib/vernetzung/__tests__/wirkung-v9b-objekt.test.js` (V9b, clé `vernetzung:entwurf_objekt_1217`, fiche à part).
+
+## V6.lohn — LOT 54 « Lohn reliée » (18.12.2026), clé `vernetzung:wirkung_lohn_1217` (AUS)
+
+Ordre de la Chefin : « tous les Abläufe reliés, paie comprise… quand on paramètre, ça doit fonctionner, même la paie ». Règle : aucun calcul de paie modifié.
+- **Client** : `src/lib/vernetzung/wirkung/paie.js` (72 Abläufe du domaine lohn, 177 gestes, un par pas du catalogue) et `paieReprise.js` (35 exécuteurs qui appellent les portes EXISTANTES des écrans de la paie, chargées à la demande).
+  - argent ou envoi (Freigabe, Abzug, Vorschuss, Sonderfall, AZK, Kondition, Monat schließen ou öffnen, Klärung, Büro-Stunden prüfen ou löschen) : **3, « nur nach Ja »**, jamais 4 sans Ja (34 gestes) ;
+  - lecture et contrôle (Sperren der Freigabe prüfen) : **4** (1 geste) ;
+  - porte qui prend un objet entier de l'écran (Kondition, Einstellung, Kalender, Export…) : **2**, Vorschlag (86 gestes) ;
+  - **1** avec sa raison (56 gestes) : calcul du Lohnmotor (il tourne déjà seul), miroirs et gardes du serveur, ce que l'écran ouvert montre, gestes du Mitarbeiter ou de l'Einsatzleitung.
+  - `lauf.js` : lohn rejoint les domaines (`wirkungAn("lohn")`) ; `stufe.js` : le plafond 0 « Schutz: Lohn » ne tient plus clé AN (source `lohnWirkung`) ; `ereignis.js` : une suite de paie part comme les autres clé AN.
+- **Serveur** : migration `20261217202300_vernetzung_paie.sql` (+ inverse exact) : `vernetzung_wirkung_an` connaît lohn ; `vernetzung_stufe` lève le plafond 0 de la paie clé AN. Aucune donnée, aucun niveau changé : la Chefin règle la paie dans le Planspiel.
+- **Clé AUS** : rien n'est enregistré, la paie reste à son plafond 0, l'app est identique.

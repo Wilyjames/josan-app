@@ -31,6 +31,7 @@ export const RANGFOLGE = Object.freeze([
   "Bekannte Mehrkosten, dann unbekannte Kosten",
   "Möglichst wenige Änderungen und offene Abhängigkeiten",
 ]);
+export const UNTERBROCHEN = "Suche unterbrochen: beste bisher geprüfte Variante, weitere Lösungen sind möglich; keine Unmöglichkeit bewiesen.";
 export const TITEL = Object.freeze({ referenz: "Bestehende Zusagen halten", sparsam: "Sparsam", robust: "Robust" });
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -265,6 +266,7 @@ export function zielSuche(mandatRoh = {}, zustand = {}, { analyse = true, limitJ
   }
   const vollstaendig = teile.every((t) => t.vollstaendig);
   if (teile.some((t) => t.gierig)) hinweise.push(`Suche begrenzt: ${teile.filter((t) => t.gierig).length} große Gruppe(n) schrittweise gerechnet. Beste gefundene Variante, weitere Lösungen sind möglich.`);
+  else if (!vollstaendig) hinweise.push(UNTERBROCHEN);   // R36 : recherche coupée par sa limite → la variante montrée est qualifiée
   const gIds = [...gSet];
   const refBw = vereinen(teile.map((t) => t.refBw), ctx) || (gIds.length ? null : bewerten({ zuteilungen: [] }, ctx));
   const referenz = varianteBauen("referenz", refBw, null, ctx, gIds);
@@ -353,7 +355,8 @@ export function zielSuche(mandatRoh = {}, zustand = {}, { analyse = true, limitJ
     }
     for (const a of abgelehnt.filter((x) => x.art === "zusage_verletzt").slice(0, 10)) zugestaendnisse.push(`Mit dem Kunden verhandeln: ${a.motiv}`);
     for (const p of offenePosten.slice(0, 20)) if (p.blockade.art === "kein_kandidat" || (p.engpass && p.engpass.length)) zugestaendnisse.push(`Andere Lösung suchen oder Termin verschieben: ${p.text}`);
-    maximum = { minuten: besteMax ? besteMax.minuten : 0, text: `Höchstens ${stundenText(besteMax ? besteMax.minuten : 0)} von ${stundenText(zielMin)} nachgewiesen.`,
+    maximum = { minuten: besteMax ? besteMax.minuten : 0, text: vollstaendig ? `Höchstens ${stundenText(besteMax ? besteMax.minuten : 0)} von ${stundenText(zielMin)} nachgewiesen.`
+      : `Bisher ${stundenText(besteMax ? besteMax.minuten : 0)} von ${stundenText(zielMin)} nachgewiesen; Suche nicht vollständig, mehr ist möglich.`,
       abgedeckt: besteMax ? besteMax.abgedeckt : [], zugestaendnisse, geschuetztGehalten: !!(refBw && gIds.every((g) => refBw.jeEng.has(g))) };
   }
 
@@ -409,13 +412,19 @@ export function zielSuche(mandatRoh = {}, zustand = {}, { analyse = true, limitJ
     gruppen: teile.map((t) => ({ engagements: t.ids.length, exakt: !t.gierig, vollstaendig: t.vollstaendig })),
     zielMinuten: zielMin,
     quellen, hinweise,
-    satz: satzVon(referenz, sparsam, maximum, M),
+    satz: satzVon(referenz, sparsam, maximum, M, vollstaendig),
     kopie: true,
   });
 }
 
-function satzVon(referenz, sparsam, maximum, M) {
+function satzVon(referenz, sparsam, maximum, M, vollstaendig = true) {
   const g = M.geschuetzt.length > 3 ? `${M.geschuetzt.length} feste Zusagen` : M.geschuetzt.join(" und ") || "keine";
+  // R36 : une recherche incomplète ne prouve aucune impossibilité ; la meilleure variante trouvée est dite « bisher »
+  if (!vollstaendig) {
+    if (referenz.zustand === "nicht_moeglich") return `Feste Zusagen (${g}): in der begrenzten Suche keine Lösung gefunden, Unmöglichkeit nicht bewiesen. ${maximum ? maximum.text : ""}`.trim();
+    if (!sparsam) return `${g} bleiben geschützt. Neuer Auftrag: in der begrenzten Suche keine Lösung gefunden, Unmöglichkeit nicht bewiesen. ${maximum ? maximum.text : ""}`.trim();
+    return `${g} bleiben geschützt. Beste bisher geprüfte Variante (Suche nicht vollständig): ${TITEL.sparsam}, ${sparsam.volumen.text} möglich unter Bedingungen, ${sparsam.kosten.text} modellierte Mehrkosten, ${sparsam.mehrGegenReferenz.text} gegenüber „${TITEL.referenz}“.`;
+  }
   if (referenz.zustand === "nicht_moeglich") return `Feste Zusagen (${g}) sind nicht alle haltbar. ${maximum ? maximum.text : ""}`.trim();
   if (!sparsam) return `${g} bleiben geschützt. Der neue Auftrag ist so nicht haltbar. ${maximum ? maximum.text : ""}`.trim();
   return `${g} bleiben geschützt. ${TITEL.sparsam}: ${sparsam.volumen.text} möglich unter Bedingungen, ${sparsam.kosten.text} modellierte Mehrkosten, ${sparsam.mehrGegenReferenz.text} gegenüber „${TITEL.referenz}“.`;

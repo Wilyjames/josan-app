@@ -1,0 +1,176 @@
+// ============================================================
+//  V2 · ANSCHLUSS · sicht.js (plan 1217, V2-RACCORD LOT 4e) — LE FILTRE DE DROITS DE TOUT CE QUE LES ÉCRANS V2 MONTRENT.
+//  Écart relevé par ÉTUDE-V2-1 (E1-278, E1-054, E1-377) et ÉTUDE-V2-2 : `propagation/sichtbarkeit.js verdiktFuer`
+//  n'était appelé par aucun écran réel ; conflits et verdicts sortaient sans filtre de profil.
+//  Désormais, TOUT ce que `lauf` / `v2Lage` rendent passe par ici avant un écran (Lage, Wochenplan, Dossier, Vergleich,
+//  Krise), Meine Signale et Josan. Selbst et Stadt ne lisent pas `lauf` : s'ils le lisent un jour, c'est par cette porte
+//  (banc `sicht-1218` : aucun lecteur de `lauf` hors de la liste ci-dessous).
+//
+//  Règle : LES MÊMES DROITS QUE LE VERLAUF, PAR DOMAINE. Le serveur ouvre un domaine du Verlauf à un profil qui porte
+//  l'un des droits de `verlauf_domaene_recht` (migration 20261029180400, seule à écrire cette table ; jointure
+//  `role_permissions`, 20261103177600). `VERLAUF_RECHT` en recopie les lignes des domaines que la V2 touche (banc :
+//  chaque ligne recopiée existe dans la migration, à l'identique). Le droit est jugé sur la MÊME table
+//  `role_permissions`, lue par l'app (lib/rechteSpeicher.js `liveRollen`, feuille sans paie), pour le profil COURANT
+//  (lib/akteurKarte.js `verlaufAkteur().drole`, feuille sans import). Aucun droit n'est créé ici : on réduit.
+//    · plan        (ansicht.plan)                       → les verdicts personal, le Wochenplan, les Doppelbelegungen,
+//                                                         le Vergleich, la Krise, Josan, le lieu d'un signal ;
+//    · antraege    (ansicht.antr, ansicht.abwesenheiten)  → qu'une personne soit indisponible (« in diesem Zeitraum
+//                                                         nicht einsetzbar ») ; sans lui : « nicht einsetzbar » ;
+//    · verwaltung / personalakte                        → ce que dit la Personalakte ; sans eux : « nicht einsetzbar » ;
+//    · fuhrpark, unterkunft, material                   → les verdicts de ces domaines (quand la V2 les jugera).
+//  Pour TOUS les profils, GF comprise : jamais un montant de paie, jamais le motif d'une absence (la ligne entière part).
+//  Sans profil, ou table des droits pas encore lue : RIEN (« Rechte nicht gelesen ») — jamais le standard du code.
+//  PUR : aucune horloge, aucun stockage ; les deux lecteurs sont injectables (bancs).
+// ============================================================
+import { verlaufAkteur } from "../../../lib/akteurKarte.js";
+import { liveRollen, rechteStand } from "../../../lib/rechteSpeicher.js";
+
+/** Recopie des lignes de public.verlauf_domaene_recht (20261029180400) pour les domaines que la V2 touche. */
+export const VERLAUF_RECHT = Object.freeze({
+  plan: Object.freeze(["ansicht.plan"]),
+  antraege: Object.freeze(["ansicht.antr", "ansicht.abwesenheiten"]),
+  verwaltung: Object.freeze(["ansicht.dokumente", "ansicht.schulungen", "ansicht.urlaubverw", "ansicht.psakleidung", "ansicht.kosten"]),
+  personalakte: Object.freeze(["personal.select"]),
+  fuhrpark: Object.freeze(["ansicht.fzliste", "ansicht.fzzuord", "ansicht.fzprotokoll", "ansicht.fzpostfach", "ansicht.fzfuehrerschein", "ansicht.fzadac", "ansicht.fzwartung", "ansicht.fzereignis", "ansicht.fzfahrten", "ansicht.fzversicherung", "ansicht.fzkosten"]),
+  unterkunft: Object.freeze(["ansicht.unterkunft"]),
+  material: Object.freeze(["ansicht.material", "ansicht.matverfolgung"]),
+});
+/** Domaine d'un verdict V2 → domaine du Verlauf. */
+export const V2_ZU_VERLAUF = Object.freeze({ personal: "plan", fahrzeug: "fuhrpark", bett: "unterkunft", betten: "unterkunft", material: "material", buero: "verwaltung" });
+
+export const KEIN_RECHT = "Keine Berechtigung für den Wochenplan: hier wird nichts angezeigt.";
+export const RECHTE_NICHT_GELESEN = "Rechte nicht gelesen: hier wird nichts angezeigt.";
+
+const txt = (v) => (v == null ? "" : String(v)).trim();
+
+/**
+ * Le lecteur : → { profil, gelesen, darf: { plan, antraege, verwaltung, personalakte, fuhrpark, unterkunft, material } }.
+ * @param o.profil   drole du profil (défaut : l'acteur courant)
+ * @param o.rollen   (recht) → drole[] | null (défaut : la table role_permissions lue par l'app)
+ */
+export function leserAus({ profil, rollen = liveRollen } = {}) {
+  const p = txt(profil === undefined ? (verlaufAkteur() || {}).drole : profil);
+  let gelesen = false;
+  const hat = (r) => { let l; try { l = rollen(r); } catch { l = null; } if (Array.isArray(l)) gelesen = true; return !!p && Array.isArray(l) && l.includes(p); };
+  const darf = {};
+  for (const [d, rechte] of Object.entries(VERLAUF_RECHT)) darf[d] = rechte.map(hat).some(Boolean);
+  // la table est « lue » si au moins un droit y répond ; sans profil ou sans table : rien n'est ouvert
+  if (!p || !gelesen) for (const d of Object.keys(darf)) darf[d] = false;
+  return Object.freeze({ profil: p || null, gelesen: !!p && gelesen, darf: Object.freeze(darf) });
+}
+
+/** Le lecteur du profil courant (l'acteur de la session, la table des droits de l'app). Même objet tant que ni le profil
+ *  ni la table ne changent (les écrans s'en servent comme dépendance). */
+let zuletzt = null;
+export function aktuellerLeser() {
+  const p = txt((verlaufAkteur() || {}).drole);
+  const n = rechteStand();
+  if (zuletzt && zuletzt.p === p && zuletzt.n === n) return zuletzt.L;
+  const L = leserAus({ profil: p });
+  zuletzt = { p, n, L };
+  return L;
+}
+
+/** Le motif d'un refus, en allemand (aucun nom, aucun motif). */
+export const verweigertText = (L) => (L && L.profil && L.gelesen ? KEIN_RECHT : RECHTE_NICHT_GELESEN);
+
+// --- le texte ------------------------------------------------------------
+// jamais, pour personne : le motif d'une absence (santé, congé) et la paie (un montant, un taux, un décompte)
+const NIE = /(?<!\p{L})(krank(?!\p{L})|krankmeld|krankschreib|erkrank|arbeitsunfähig|arzt|ärzt|attest|diagnos|gesundheitl|urlaub|elternzeit|mutterschutz|lohn|gehalt|abrechnung|stundensatz|zuschlag)|\d[\d.,]*\s?(€|euro(?!\p{L})|eur(?!\p{L}))|€/iu;
+// ce que dit la Personalakte (motor GRUND_TEXT.DOSSIER_GESPERRT, maPlanbar) : domaine verwaltung / personalakte
+const AKTE = /laut Personalakte für [^,;()]+? nicht einsetzbar/gu;
+// qu'une personne soit absente ou en formation (motor GRUND_TEXT.GESPERRT, « nur ob, nie warum ») : domaine antraege
+const ABWESEND = /in diesem Zeitraum nicht einsetzbar/gu;
+
+// LOT 4f : le détail d'un autre domaine dans le verdict d'une Schicht (« Fahrzeug: … », « 1 × Material: … ») suit le droit
+// du Verlauf de CE domaine (fuhrpark, unterkunft, material) ; sans lui : le domaine et « nicht freigegeben », sans détail.
+const DOMAENE_PRAEFIX = /^(\d+ × )?(Fahrzeug|Unterkunft|Material): /u;
+const PRAEFIX_RECHT = Object.freeze({ Fahrzeug: "fuhrpark", Unterkunft: "unterkunft", Material: "material" });
+
+/** Un texte tel que ce profil peut le lire : la chaîne réduite, ou null (rien ne sort). */
+export function textFuer(s, L) {
+  if (s == null) return s;
+  const t = String(s);
+  if (NIE.test(t)) return null;
+  const pr = DOMAENE_PRAEFIX.exec(t);
+  if (pr && !(L && L.darf[PRAEFIX_RECHT[pr[2]]])) return `${pr[1] || ""}${pr[2]}: nicht freigegeben`;
+  let out = t;
+  if (!(L && (L.darf.verwaltung || L.darf.personalakte))) out = out.replace(AKTE, "nicht einsetzbar");
+  if (!(L && L.darf.antraege)) out = out.replace(ABWESEND, "nicht einsetzbar");
+  return out;
+}
+const texte = (l, L) => (Array.isArray(l) ? l.map((x) => textFuer(x, L)).filter((x) => x != null) : []);
+const quellenFuer = (q) => Object.fromEntries(Object.entries(q || {}).filter(([k]) => !NIE.test(k)));
+// aucun champ d'argent dans une forme d'écran (les écrans disent « nicht gemessen ») ; s'il en apparaissait un : dehors
+const GELD_FELD = /betrag|euro|preis|lohn|gehalt|stundensatz/i;
+const ohneGeld = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !GELD_FELD.test(k)));
+
+/** Le domaine du Verlauf qu'il faut pour voir ce verdict. */
+const domaeneVon = (v) => V2_ZU_VERLAUF[txt(v && v.domaene) || "personal"] || "plan";
+export const darfVerdikt = (v, L) => !!(L && L.darf[domaeneVon(v)]);
+
+/** Un verdict d'écran (forme anzeigeEcht) pour ce profil, ou null s'il ne doit même pas savoir qu'il existe. */
+export function verdiktFuerLeser(v, L) {
+  if (!v || !darfVerdikt(v, L)) return null;
+  const zeile = textFuer(v.zeile, L);
+  return Object.freeze(ohneGeld({ ...v, gruende: texte(v.gruende, L), fehlend: texte(v.fehlend, L), quellen: quellenFuer(v.quellen), zeile: zeile == null ? "" : zeile, gefiltert: true }));
+}
+const verdikteFuer = (l, L) => (Array.isArray(l) ? l.map((v) => verdiktFuerLeser(v, L)).filter(Boolean) : []);
+
+/** Le refus : la forme d'un écran vide, sans un chiffre ni un lieu. */
+const verweigert = (L, extra = {}) => Object.freeze({ verweigert: true, text: verweigertText(L), ...extra });
+
+// --- les formes des écrans --------------------------------------------------
+export function verdikteSicht(verdikte, L) {
+  return L && L.darf.plan ? verdikteFuer(verdikte, L) : [];
+}
+export function planSicht(d, L) {
+  if (!(L && L.darf.plan)) return verweigert(L, { von: d ? d.von : "", bis: d ? d.bis : "", zeilen: [], quellen: {}, fehlend: [] });
+  const rest = { ...d };
+  delete rest.stand;   // `stand` : le registre interne des sources (non affiché) ne sort pas
+  return { ...rest, quellen: quellenFuer(d.quellen), zeilen: d.zeilen.map((z) => ({ ...z, verdikt: z.verdikt ? verdiktFuerLeser(z.verdikt, L) : null })),
+    ...(d.buero ? { buero: bueroSicht(d.buero, L) } : {}) };
+}
+export function doppeltSicht(d, L) {
+  if (!(L && L.darf.plan)) return verweigert(L, { faelle: [], quellen: {}, fehlend: [] });
+  return { ...d, quellen: quellenFuer(d.quellen), faelle: d.faelle.map((f) => ({ ...f, satz: textFuer(f.satz, L) ?? "", verdikte: verdikteFuer(f.verdikte, L) })) };
+}
+const varianteSicht = (v, L) => ohneGeld({ ...v, verdikte: verdikteFuer(v.verdikte, L), grund: textFuer(v.grund, L) ?? "", zusatz: textFuer(v.zusatz, L) ?? "" });
+export function vergleichSicht(r, L) {
+  if (!(L && L.darf.plan)) return verweigert(L, { varianten: [], quellen: {}, fehlend: [], kopie: true, schreibt: false });
+  return { ...r, quellen: quellenFuer(r.quellen), varianten: r.varianten.map((v) => varianteSicht(v, L)) };
+}
+/** LOT 4f : le Büro (fonction × jour) — domaine verwaltung du Verlauf ; sans lui, rien (pas même son existence). */
+export function bueroSicht(b, L) {
+  if (!b) return b;
+  if (!(L && L.darf.verwaltung)) return { gelesen: b.gelesen, text: b.gelesen ? null : b.text, verdikte: [] };
+  return { ...b, verdikte: verdikteFuer(b.verdikte, L) };
+}
+export function kriseSicht(k, L) {
+  if (!(L && L.darf.plan)) return verweigert(L, { titel: verweigertText(L), ereignisse: [], bedeutung: [], plaene: {}, rueckfall: "", quellen: {}, fehlend: [], kopie: true, schreibt: false });
+  const plaene = Object.fromEntries(Object.entries(k.plaene).map(([id, p]) => [id, varianteSicht(p, L)]));
+  const ereignisse = k.ereignisse.filter((e) => e.domaene !== "buero" || (L && L.darf.verwaltung))
+    .map((e) => ({ ...e, text: textFuer(e.text, L) })).filter((e) => e.text != null);
+  return { ...k, quellen: quellenFuer(k.quellen), ereignisse, bedeutung: k.bedeutung.map(ohneGeld), plaene };
+}
+export function lageSicht(lage, L) {
+  if (!(L && L.darf.plan)) return verweigert(L, { kopf: lage ? lage.kopf : null, verdikte: [], summe: null, quellen: {}, kopie: true, schreibt: false });
+  return { ...lage, verdikte: verdikteFuer(lage.verdikte, L), quellen: quellenFuer(lage.quellen), ...(lage.buero ? { buero: bueroSicht(lage.buero, L) } : {}) };
+}
+/** Les états de lecture des sources (bande des sources) : des métadonnées du plan. */
+export function quellenSicht(q, L) {
+  return L && L.darf.plan ? quellenFuer(q) : {};
+}
+/** Une ligne de « Meine Signale » : sans droit plan, le signal reste (il est adressé à ce profil) mais sans lieu. */
+export function signalZeileSicht(z, L) {
+  if (!z) return null;
+  const name = textFuer(z.signalName, L);
+  if (name == null) return null;
+  const ohneOrt = (s) => String(s).split(" · ")[0];
+  return { ...z, signalName: L && L.darf.plan ? name : ohneOrt(name), funktion: textFuer(z.funktion, L) ?? "" };
+}
+
+/** Les seuls fichiers qui lisent le calcul (echt.js / lage.js) : tout autre lecteur doit passer par ici (banc sicht-1218). */
+export const LAUF_LESER = Object.freeze(["echt.js", "lage.js", "signale.js", "rechnen.js", "assistent.js", "index.js", "EchtAnsicht.jsx", "QuellenBand.jsx", "Fortschritt.jsx", "lageTor.js"]);
+/** Les sorties vers un être humain (écran, Josan, Meine Signale) : chacune importe ce filtre (banc sicht-1218). */
+export const AUSGAENGE = Object.freeze(["EchtAnsicht.jsx", "QuellenBand.jsx", "assistent.js", "signaleTor.js", "lageTor.js"]);

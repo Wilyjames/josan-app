@@ -8,6 +8,11 @@
 //  Sous la clé OBJEKT_SCHALTER (AUS) seulement, res.js enregistre ces gestes PAR-DESSUS les siens (même id).
 //  ≤ 4 : Fahrt anlegen ↔ löschen ; Miete anlegen ↔ archivieren (une modification reste à 3) ; Verbrauch-Einstellungen ↔
 //  valeurs d'avant. ≤ 3 : le reste (pas de rückweg dans la porte).
+//  komm (LOT 50) : Nachricht markieren ↔ entmarkieren, Alle-Profil ↔ valeurs d'avant, Schulung zuweisen ↔ archivieren,
+//  Vorschlag als Aufgabe ↔ Aufgabe löschen (4) ; erledigte Glocken aufräumen, Gruppenprofil (3, au nom de la session).
+//  ln et projekte (LOT 52) : LN akzeptieren ↔ Akzeptanz zurücknehmen (et l'inverse), Datei löschen ↔ wiederherstellen (et
+//  l'inverse), Erlös zuordnen ↔ entfernen, Dossier neu ↔ löschen (4) ; LN entkoppeln, Box neu zuordnen, Dossier ändern,
+//  Nachweis (3). Le `rec` de la vue voyage dans `json` (les portes relisent le stock avant lui).
 //  Restent à 2 : la porte prend un état ou une poignée de la vue (Fuhrpark-Anfrage : l'état `fp` ; Suche beauftragen :
 //  le repository de la vue ; Unterkunft zuordnen : un Befehl de l'écran).
 // ============================================================
@@ -17,9 +22,21 @@ import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js"
 import { materialRepository } from "../../../modules/material/repository.js";
 import { unterkunftZuordnungRepository, unterkunftVertragRepository, unterkunftEntscheidungRepository } from "../../../modules/unterkunft/repository.js";
 import { unterkunftMitVertragAnlegen, vertragZurFiche } from "../../../modules/unterkunft/anlegenMitVertrag.js";
-import { ich } from "../ich.js";
+import { alleProfilRepository } from "../../../modules/chat/alleProfil.js";
+import { dispoGruppeRepository } from "../../../modules/dispoteam/gruppe.js";
+import { markiertUmschalten } from "../../../modules/dispoteam/komm/markiert.js";
+import { postfachAktionen } from "../../../modules/dispoteam/komm/postfachAktionen.js";
+import { aufraeumenAusfuehren } from "../../../modules/notifications/aufraeumen.js";
+import { todoRepository } from "../../../modules/todo/repository.js";
+import { lnManagementRepository } from "../../../modules/ln/managementRepository.js";
+import { erloesSchichtRepository } from "../../../modules/ln/erloesSchichtRepository.js";
+import { projektierungRepository } from "../../../modules/projektierung/repository.js";
+import { projekteRepository } from "../../../modules/projekte/repository.js";
+import { ich, ichPflicht } from "../ich.js";
 
 export const OBJEKT_SCHALTER = "vernetzung:entwurf_objekt_1217";
+const recText = (r) => (r && istObjekt(r.rec) ? JSON.stringify(r.rec) : null);   // ln : le `rec` rendu par la porte, en texte (survit à flach)
+const recAus = (erg) => { try { const r = erg && erg.rec ? JSON.parse(erg.rec) : null; return istObjekt(r) ? r : null; } catch { return null; } };
 export const OBJEKT_MAX = 64 * 1024;
 const txt = (v) => (v == null ? "" : String(v).trim());
 const WER = "Zwilling";
@@ -98,6 +115,87 @@ export const OBJEKT_TUER = Object.freeze({
   "rs.unterkunft.ablauf.vertragZahlung.vertragZurFiche": drei(async (o) => { if (!istObjekt(o.unterkunft) || !istObjekt(o.form)) throw new Error("Unterkunft und Formular fehlen"); return vertragZurFiche(o.unterkunft, o.form, WER); }),
   "rs.unterkunft.ablauf.vertragZahlung.unterkunftVertrag.anlegen": drei((o) => unterkunftVertragRepository.anlegen(o, WER)),
   "rs.unterkunft.ablauf.wochenplanBedarf.sucheBeauftragen": { entwurf: () => ({}), deckel: 2, deckelGrund: OBJEKT_GRUENDE.ZUSTAND },
+  // ---------- komm (LOT 50) ----------
+  "km.dispoteam.chatOrdnen.nachrichtMarkieren": {
+    entwurf: (c) => objektEntwurf(c, { an: c && c.an === false ? "nein" : "ja" }),
+    ausfuehren: async (e) => { const roh = objektAus(e); const an = e.an !== "nein"; const r = await markiertUmschalten(roh, an, {}); if (r === null) throw new Error("Nachricht nicht markierbar"); return { an }; },
+    rueckgaengig: async (e) => { await markiertUmschalten(objektAus(e), e.an === "nein", {}); },
+  },
+  ...Object.fromEntries(["km.chat.alleProfil.alleProfilSetzen", "km.chat.alleProfil.dispoteam.alleProfilSetzen"].map((id) => [id, {
+    entwurf: (c) => ({ name: txt(c.name), beschreibung: txt(c.beschreibung) }),   // la photo reste au geste de la vue (Datei)
+    ausfuehren: async (e) => {
+      if (!e.name && !e.beschreibung) throw new Error("Keine Änderung");
+      const alt = await alleProfilRepository.lesen();
+      await alleProfilRepository.setzen({ name: e.name || null, beschreibung: e.beschreibung || null });
+      return { vorherName: txt(alt && alt.name), vorherBeschreibung: txt(alt && alt.beschreibung) };
+    },
+    rueckgaengig: async (e, ctx, erg) => { if (!erg) return; await alleProfilRepository.setzen({ name: erg.vorherName || null, beschreibung: erg.vorherBeschreibung }); },
+  }])),
+  "km.chat.alleProfil.gruppeProfilSetzen": {
+    entwurf: (c) => ({ name: txt(c.name), beschreibung: txt(c.beschreibung) }),
+    ausfuehren: async (e) => { if (!e.name && !e.beschreibung) throw new Error("Keine Änderung"); const i = ichPflicht(); if (!i.email) throw new Error("Konto ohne E-Mail: nur von Hand");
+      await dispoGruppeRepository.profilSetzen({ email: i.email, name: i.name, drole: i.drole }, { name: e.name || null, beschreibung: e.beschreibung || null }); return {}; },
+    deckel: 3, deckelGrund: UNWIDERRUF,
+  },
+  "km.dispoteam.schulung.schulungZuweisen": {
+    entwurf: (c) => ({ maId: txt(c.maId), thema: txt(c.thema), datum: txt(c.datum), notiz: txt(c.notiz) }),
+    ausfuehren: async (e) => { const r = await postfachAktionen.schulungZuweisen(e.maId, { thema: e.thema, datum: e.datum || null, notiz: e.notiz || null }, {});
+      if (!r) throw new Error("Mitarbeiter fehlt"); return { id: txt(r.id) }; },
+    rueckgaengig: async (e, ctx, erg) => { if (erg && erg.id) await postfachAktionen.schulungArchivieren(erg.id, {}); },
+  },
+  "km.notifications.glockeDispoBearbeiten.erledigteAufraeumen": drei(async (o) => { if (!Array.isArray(o.meldungen)) throw new Error("Keine Glocken"); await aufraeumenAusfuehren(o.meldungen); return {}; }),
+  "km.todo.vorschlagUebernehmen.vorschlagUebernehmen": {
+    entwurf: (c) => objektEntwurf(c),
+    ausfuehren: async (e) => { const r = await todoRepository.vorschlagUebernehmen(objektAus(e)); return { id: txt(r && r.id) }; },   // null : déjà repris → rien à défaire
+    rueckgaengig: async (e, ctx, erg) => { if (erg && erg.id) await todoRepository.todoLoeschen(erg.id, RUECK, { rolle: rolle() }); },
+  },
+  // ---------- ln (LOT 52) : le `rec` de la vue dans l'objet ----------
+  // Le Rückgängig passe le `rec` que la porte a RENDU (texte JSON dans l'ergebnis) : les portes relisent le stock et
+  // refusent un `rec` d'écran périmé (« Inzwischen entschieden »). Une acceptation déjà en place n'est pas défaite.
+  "ln.ln.pruefung.lnAkzeptieren": {
+    entwurf: (c) => objektEntwurf(c),
+    ausfuehren: async (e) => { const o = objektAus(e); if (!txt(o.key)) throw new Error("LN fehlt"); const r = await lnManagementRepository.akzeptieren({ ...o, akteur: WER });
+      return { key: txt(o.key), neu: !!(r && "lohnMonatZu" in r), rec: recText(r) }; },   // sans lohnMonatZu : la porte a trouvé l'LN déjà accepté
+    rueckgaengig: async (e, ctx, erg) => { if (!erg || !erg.neu) return; const o = objektAus(e);
+      await lnManagementRepository.akzeptanzZuruecknehmen({ key: o.key, rec: recAus(erg), grund: RUECK, akteur: WER, rolle: rolle(), baustelle: o.baustelle, wer: o.wer, monat: o.monat || null }); },
+  },
+  "ln.ln.pruefung.lnAkzeptanzZuruecknehmen": {
+    entwurf: (c) => objektEntwurf(c),
+    ausfuehren: async (e) => { const o = objektAus(e); if (!txt(o.key) || !txt(o.grund)) throw new Error("LN oder Grund fehlt");
+      const r = await lnManagementRepository.akzeptanzZuruecknehmen({ ...o, akteur: WER, rolle: o.rolle != null ? o.rolle : rolle() }); return { key: txt(o.key), rec: recText(r) }; },
+    rueckgaengig: async (e, ctx, erg) => { const o = objektAus(e); await lnManagementRepository.akzeptieren({ key: o.key, rec: recAus(erg), akteur: WER, baustelle: o.baustelle, wer: o.wer, monat: o.monat || null }); },
+  },
+  "ln.ln.pruefung.dateiLoeschen": {
+    entwurf: (c) => objektEntwurf(c),
+    ausfuehren: async (e) => { const o = objektAus(e); if (!txt(o.key) || !txt(o.grund)) throw new Error("LN oder Grund fehlt"); const r = await lnManagementRepository.dateiLoeschen({ ...o, akteur: WER }); return { key: txt(o.key), rec: recText(r) }; },
+    rueckgaengig: async (e, ctx, erg) => { const o = objektAus(e); await lnManagementRepository.dateiWiederherstellen({ key: o.key, rec: recAus(erg), akteur: WER, baustelle: o.baustelle, art: o.art || "ln" }); },
+  },
+  "ln.ln.pruefung.dateiWiederherstellen": {
+    entwurf: (c) => objektEntwurf(c),
+    ausfuehren: async (e) => { const o = objektAus(e); if (!txt(o.key)) throw new Error("LN fehlt"); const r = await lnManagementRepository.dateiWiederherstellen({ ...o, akteur: WER }); return { key: txt(o.key), rec: recText(r) }; },
+    rueckgaengig: async (e, ctx, erg) => { const o = objektAus(e); await lnManagementRepository.dateiLoeschen({ key: o.key, rec: recAus(erg), akteur: WER, baustelle: o.baustelle, art: o.art || "ln", grund: RUECK }); },
+  },
+  "ln.ln.pruefung.lnEntkoppeln": drei(async (o) => { if (!txt(o.key) || !txt(o.grund)) throw new Error("LN oder Grund fehlt"); await lnManagementRepository.entkoppeln({ ...o, akteur: WER, rolle: o.rolle != null ? o.rolle : rolle() }); return { id: o.key }; }),
+  "ln.ln.zeitraum.boxNeuZuordnen": drei(async (o) => { if (!txt(o.vonBoxKey) || !txt(o.zielBoxKey)) throw new Error("Box fehlt"); await lnManagementRepository.boxNeuZuordnen({ ...o, akteur: WER }); return { id: o.zielBoxKey }; }),
+  "ln.ln.erloes.erloesZuordnen": {
+    entwurf: (c) => objektEntwurf(c),
+    ausfuehren: async (e) => { const o = objektAus(e); const keys = Array.isArray(o.keys) ? o.keys.map(txt).filter(Boolean) : []; if (!keys.length) throw new Error("Keine Schichten");
+      await erloesSchichtRepository.zuordnen({ ...o, keys, akteur: WER }); return { nr: txt(o.nr) }; },
+    rueckgaengig: async (e) => { const o = objektAus(e); await erloesSchichtRepository.entfernen({ keys: o.keys, akteur: WER, baustelle: o.baustelle || "", grund: RUECK, nr: o.nr || "" }); },
+  },
+  // ---------- projekte (LOT 52) : le Dossier de la Projektierung, au nom de la session ----------
+  ...Object.fromEntries(["pj.projektierung.planLesen.dossierSpeichern", "pj.projektierung.pruefung.dossierSpeichern", "pj.projektierung.tafelAufgaben.dossierSpeichern", "pj.projektierung.planErneuern.dossierSpeichern"].map((id) => [id, {
+    entwurf: (c) => objektEntwurf(c),
+    ausfuehren: async (e) => { const o = objektAus(e); if (!istObjekt(o.dossier)) throw new Error("Dossier fehlt"); const i = ichPflicht();
+      const r = await projektierungRepository.speichern({ dossier: o.dossier, stand: o.stand ?? null, akteur: { id: i.name, name: i.name }, rolle: i.drole });
+      if (r && r.fehler) throw new Error(String(r.fehler)); return { id: txt(o.dossier.id), neu: o.stand == null, stand: r && r.stand != null ? r.stand : null }; },
+    rueckgaengig: async (e, ctx, erg) => { if (!erg || !erg.neu || !erg.id) return; const i = ichPflicht();
+      const r = await projektierungRepository.loeschen({ id: erg.id, stand: erg.stand, grund: RUECK, akteur: { id: i.name, name: i.name }, rolle: i.drole }); if (r && r.fehler) throw new Error(String(r.fehler)); },
+    deckelFuer: (c) => (c && istObjekt(c.objekt) && c.objekt.stand != null ? 3 : 4),   // un dossier existant n'a pas de retour dans la porte
+  }])),
+  "pj.projekte.ablauf.nachtragKreislauf.nachtragNachweisSetzen": drei(async (o) => { if (!txt(o.id)) throw new Error("Nachtrag fehlt"); await projekteRepository.nachtragNachweisSetzen(o, WER); return { id: o.id }; }),
+  ...Object.fromEntries(["schichtAusPlan.schichtAusPlanAnlegen", "besetzung.positionenAnlegen", "wochenplan.wochenplanUebernehmen", "wochenplan.schichtenSerieAnlegen", "wochenplan.lagerMelden"]
+    .map((k) => [`pj.projektierung.${k}`, { entwurf: () => ({}), deckel: 2, deckelGrund: OBJEKT_GRUENDE.ZUSTAND }])),
 });
 
 /** Les gestes V9b d'un domaine, bâtis sur les siens (id, Ablauf, pas, texte). */

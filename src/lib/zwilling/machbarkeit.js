@@ -88,7 +88,7 @@ import {
 } from "../../modules/unterkunft/entscheidung.js";
 import { preisProNachtAus, bekannteUnterkuenfte } from "../../modules/unterkunft/erfahrung.js";
 import { betragPosten } from "../../modules/statistik/wirtschaft.js";
-import { PLAN_UNVERAENDERT } from "./variante.js";
+import { PLAN_UNVERAENDERT } from "./variante.js"; import { formelStunden } from "../hotfixChiffresC51217.js";   // B 18.12 C5
 
 const text = (v) => String(v == null ? "" : v).trim();
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -769,7 +769,7 @@ function erloesRechnen({ funktionen, naechteAnzahl, preise, zeitLesbar, vonZeit,
     const p = preisVon(preise.projekt || null, preise.katalogKunde || null, f.code);
     const b = R2(p * stunden * f.anzahl * naechteAnzahl);
     summe += b;
-    teile.push(`${f.code}: ${naechteAnzahl} × ${f.anzahl} × ${String(stunden).replace(".", ",")} h × ${euro(p)}`);
+    teile.push(`${f.code}: ${naechteAnzahl} × ${f.anzahl} × ${formelStunden(stunden)} × ${euro(p)}`);   // B 18.12 C5 (hotfix:chiffres_c5_1217) : AN « 7,83 Std. » ; AUS : le texte d'avant
   }
   return { ...betragPosten({ wert: R2(summe), art: "erloes", label: "Erlös", quelle: "preisVon" }), formel: teile.join(" + "), stunden };
 }

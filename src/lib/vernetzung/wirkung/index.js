@@ -11,8 +11,9 @@ import * as geld from "./geld.js";   // V6.geld (clé vernetzung:wirkung_geld_12
 import * as ln from "./ln.js";   // V6.ln (clé vernetzung:wirkung_ln_1217)
 import * as projekte from "./projekte.js";   // V6.projekte (clé vernetzung:wirkung_projekte_1217)
 import * as notation from "./notation.js";   // V6.notation (clé vernetzung:wirkung_notation_1217)
+import * as lohn from "./paie.js";   // V6.lohn (clé vernetzung:wirkung_lohn_1217, LOT 54 : la paie par ses portes existantes)
 
 // V7 (clé vernetzung:ereignis_1217) : le Melder, réexporté ici ; ausfuehren.js l'importe statiquement (aucun import dynamique).
 export { ereignisMelden, ablaufEndeMelden } from "../ereignis.js";
 
-export const DOMAENE = Object.freeze({ verw, plan, terrain, res, komm, netz, geld, ln, projekte, notation });
+export const DOMAENE = Object.freeze({ verw, plan, terrain, res, komm, netz, geld, ln, projekte, notation, lohn });

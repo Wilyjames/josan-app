@@ -20,7 +20,8 @@
 //                 entier est UNE équipe indivisible) ; `teilbar: true` (kern) : chaque poste compte seul.
 //   ressourcen  : Ressource[] typ "person" ; eigenschaften :
 //                   funktionen  { [funktion]: { gueltig: Segment[], offen?: Segment[], abgelaufen?: Segment[],
-//                                 gesperrt?: Segment[] (dossier personnel `maPlanbar` : non einsetzbar) } }
+//                                 gesperrt?: Segment[] (dossier personnel `maPlanbar` : non einsetzbar),
+//                                 fehlt?: Segment[] (LOT 4g : titre absent, non bloquant ; avec `offen`) } }
 //                               | null (registre non lu → candidat « zu bestätigen ») ;
 //                   sperren     Segment[]  (absence/Schulung : l'EXISTENCE seule, jamais le motif) ;
 //                   nein        Segment[]  (Verfügbarkeit « nein ») ;
@@ -58,6 +59,8 @@ export const GRUND = Object.freeze({
   DOSSIER_GESPERRT: "DOSSIER_GESPERRT",
   SCHEIN_NICHT_GELESEN: "SCHEIN_NICHT_GELESEN",
   NACHWEIS_OFFEN: "NACHWEIS_OFFEN",
+  NACHWEIS_ABGELAUFEN_OFFEN: "NACHWEIS_ABGELAUFEN_OFFEN",
+  NACHWEIS_FEHLT_OFFEN: "NACHWEIS_FEHLT_OFFEN",
   GESPERRT: "GESPERRT",
   NICHT_VERFUEGBAR: "NICHT_VERFUEGBAR",
   VERFUEGBARKEIT_OFFEN: "VERFUEGBARKEIT_OFFEN",
@@ -75,6 +78,8 @@ const GRUND_TEXT = {
   DOSSIER_GESPERRT: (f) => `laut Personalakte für ${f} nicht einsetzbar`,
   SCHEIN_NICHT_GELESEN: () => "Qualifikationen nicht gelesen",
   NACHWEIS_OFFEN: (f) => `Nachweis für ${f} noch nicht geprüft`,
+  NACHWEIS_ABGELAUFEN_OFFEN: (f) => `Nachweis für ${f} abgelaufen – laut App nicht gesperrt, bitte bestätigen`,
+  NACHWEIS_FEHLT_OFFEN: (f) => `kein Nachweis für ${f} erfasst – laut App nicht gesperrt, bitte bestätigen`,
   GESPERRT: () => "in diesem Zeitraum nicht einsetzbar",
   NICHT_VERFUEGBAR: () => "hat für diesen Tag „nein“ erklärt",
   VERFUEGBARKEIT_OFFEN: () => "Verfügbarkeit nicht erklärt",
@@ -88,7 +93,7 @@ const GRUND_TEXT = {
 export const grundText = (code, funktion = "", ruhe = RUHE_STANDARD) => (GRUND_TEXT[code] ? GRUND_TEXT[code](funktion, ruhe) : code);
 
 /** Les motifs qui ne rejettent pas : le candidat est admissible « sous réserve ». */
-const UNSICHER = new Set([GRUND.SCHEIN_NICHT_GELESEN, GRUND.NACHWEIS_OFFEN, GRUND.VERFUEGBARKEIT_OFFEN, GRUND.VERSTAERKUNG_FIKTIV]);
+const UNSICHER = new Set([GRUND.SCHEIN_NICHT_GELESEN, GRUND.NACHWEIS_OFFEN, GRUND.NACHWEIS_ABGELAUFEN_OFFEN, GRUND.NACHWEIS_FEHLT_OFFEN, GRUND.VERFUEGBARKEIT_OFFEN, GRUND.VERSTAERKUNG_FIKTIV]);
 
 const istArr = Array.isArray;
 const segs = (x) => (istArr(x) ? x.filter(segmentGueltig) : []);
@@ -173,7 +178,11 @@ function kandidatPruefen(person, slot, beschaeftigt, ruhe) {
     if (!q) nein.push(GRUND.FUNKTION_FEHLT);
     else if (segs(q.gesperrt).some((x) => ueberlappt(x, seg))) nein.push(GRUND.DOSSIER_GESPERRT);
     else if (abgedeckt(seg, segs(q.gueltig))) { /* gültig */ }
-    else if (abgedeckt(seg, [...segs(q.gueltig), ...segs(q.offen)])) vorbehalt.push(GRUND.NACHWEIS_OFFEN);
+    else if (abgedeckt(seg, [...segs(q.gueltig), ...segs(q.offen)])) {
+      // LOT 4g : titre périmé / absent que l'app ne bloque pas → admissible, avec la remarque qui dit pourquoi
+      vorbehalt.push(segs(q.abgelaufen).some((s) => ueberlappt(s, seg)) ? GRUND.NACHWEIS_ABGELAUFEN_OFFEN
+        : segs(q.fehlt).some((s) => ueberlappt(s, seg)) ? GRUND.NACHWEIS_FEHLT_OFFEN : GRUND.NACHWEIS_OFFEN);
+    }
     else if (segs(q.abgelaufen).some((s) => ueberlappt(s, seg)) || segs(q.gueltig).some((s) => ueberlappt(s, seg))) nein.push(GRUND.SCHEIN_ABGELAUFEN);
     else nein.push(GRUND.FUNKTION_FEHLT);
   }

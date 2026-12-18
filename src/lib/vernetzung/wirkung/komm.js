@@ -13,6 +13,8 @@
 import { gesteRegistrieren } from "../gesten.js";
 import { zeilenGesten } from "./zeilen.js";
 import { KOMM_REPRISE } from "./kommReprise.js";
+import { wirkungKarteLesen } from "../lauf.js";
+import { objektTuerGesten, OBJEKT_SCHALTER } from "./objektTuer.js";   // V9b : le brouillon structuré, sous sa clé (AUS)
 
 export const D = "komm";
 const MA = "Handlung des Mitarbeiters selbst";
@@ -176,4 +178,5 @@ export const KOMM_AUSLOESER = Object.freeze([]);
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */
 export function registrieren() {
   for (const g of KOMM_GESTEN) gesteRegistrieren(g);
+  if (wirkungKarteLesen(OBJEKT_SCHALTER)) for (const g of objektTuerGesten(KOMM_GESTEN)) gesteRegistrieren(g);   // V9b : par-dessus, même id
 }
