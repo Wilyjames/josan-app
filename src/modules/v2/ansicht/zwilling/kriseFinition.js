@@ -51,12 +51,12 @@ export function festSatz(text, fest = ["A", "B"]) {
   const oder = fest.join(" oder ");
   const ids = fest.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
   return String(text)
-    .replace(new RegExp(`(?<![\\p{L}\\p{N}-])(${ids}) bleibt als fester Einsatz offen`, "u"), `${oder} bleibt als fester Einsatz offen`)
+    .replace(new RegExp(`(^|[^\\p{L}\\p{N}-])(${ids}) bleibt als fester Einsatz offen`, "u"), (m, vor) => `${vor}${oder} bleibt als fester Einsatz offen`)
     .replace(new RegExp(`Bei (${ids}) fehlt`, "gu"), `Bei ${oder} fehlt`);
 }
 
 export const WORT = Object.freeze({ "Bett-C": "ein Bett", "V-L": "der Mietwagen V-L", "E-A": "die Verstärkung E-A", "E-B": "die Verstärkung E-B" });
-const inWorten = (t) => String(t).replace(/(?<![\p{L}\p{N}-])(Bett-C|V-L|E-A|E-B)(?![\p{L}\p{N}-])/gu, (m) => WORT[m] || m);
+const inWorten = (t) => String(t).replace(/(^|[^\p{L}\p{N}-])(Bett-C|V-L|E-A|E-B)(?![\p{L}\p{N}-])/gu, (m, vor, w) => vor + (WORT[w] || w));   // sans lookbehind (iOS < 16.4), même résultat
 
 /** ② 9.6 — l'écran de 16:40 : le titre en mots ; hors Geld, il n'est pas rendu (voir Krise1640OhneGeld). */
 export function bild1640Finition(d) {
