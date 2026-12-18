@@ -4,7 +4,7 @@
 > `bash src/modules/v2/recette/werkzeug/recette-lauf.sh` (vitest, un fichier à la fois, `--maxWorkers=1`, TZ=UTC puis
 > TZ=Europe/Berlin). Ne pas éditer à la main.
 
-- Révision testée : `c9867e4f69 (tests identiques à cff25d97d1)` (branche reprise/v2-recette-1217) · généré le 18.12.2026 ~15:25 Berlin
+- Révision testée : `f05fd75837 (code et tests joués ; après : seulement werkzeug/recette-bericht.mjs et docs)` (branche reprise/v2-recette-1217) · généré le 18.12.2026 ~15:25 Berlin
 - Profil : bancs en mémoire, données inventées (sites A/B/C, personnes P-…), aucun nom réel ; clés V2 AUS (modules purs, appelés directement)
 - Exécutions : UTC : 49 fichiers, 770/770 tests verts · Berlin : 49 fichiers, 770/770 tests verts
 - **Décompte (68 cas) : vert 68**
