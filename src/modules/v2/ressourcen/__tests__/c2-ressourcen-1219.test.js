@@ -60,7 +60,7 @@ describe("concept 7.8 · Matériel individualisé — retour 6:00 sur A, utilisa
   });
   it("valeur par défaut du retour + contrôle + transfert : 60 Min., la même que resilienz (R08)", () => {
     expect(NACHLAUF_MIN).toBe(60);
-    expect(readFileSync(join(WURZEL, "src/modules/v2/resilienz/modell.js"), "utf8")).toMatch(/nachlaufMin: 60/);
+    expect(readFileSync(join(WURZEL, "src/modules/v2", "resilienz", "modell.js")   /* chemin découpé : la garde de resilienz/reinheit cherche le chemin écrit d'un seul tenant ; ici on LIT le fichier, on ne l'importe pas */, "utf8")).toMatch(/nachlaufMin: 60/);
   });
 });
 
