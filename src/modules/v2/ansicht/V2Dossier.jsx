@@ -8,7 +8,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { v2DossierAn } from "./schalter.js";
 import { dossier172, SZENARIEN } from "./tranche172.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtDossier } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { v2WarumAn } from "./warum/schalter.js"; import { V2Warum } from "./warum/V2Warum.jsx"; import { linkPruefen } from "./warum/link.js";   /* LOT C (concept:v2_ecran_warum_1218 ; AUS : rien) */ import { datenWahl } from "../anschluss/schalter.js"; import { EchtDossier } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
 const postenText = (liste) => { const n = liste.reduce((s, v) => s + v.fehlend.length, 0); return n === 1 ? "1 Posten fehlt" : `${n} Posten fehlen`; };
 
@@ -43,9 +43,13 @@ function Ergebnis({ d, mitY }) {
 }
 
 /** Le dossier ; `zu` (facultatif) le referme. */
-export function V2Dossier({ zu = null, start = "normal" }) {
-  const [szenario, setSzenario] = useState(start);
-  const [mitY, setMitY] = useState(false);
+/** LOT C (clé warum AN seulement) : `link` (lien lu), `schicht` (Baustelle choisie), `darf`, `onGehZu`, `zurueckText`. */
+export function V2Dossier({ zu = null, start = "normal", link = null, schicht = null, darf = true, onGehZu = null, zurueckText = null }) {
+  const warum = v2WarumAn();
+  const [szenario, setSzenario] = useState(warum && link ? link.szenario : start);
+  const [mitY, setMitY] = useState(!!(warum && link && link.mitY));
+  const [aktuell, setAktuell] = useState(false);
+  const veraltet = useMemo(() => { if (!warum || !link) return null; let sp = null; try { sp = window.sessionStorage; } catch { sp = null; } return linkPruefen(link, sp); }, [warum, link]);
   const d = useMemo(() => dossier172({ szenario, mitY }), [szenario, mitY]);
   if (!v2DossierAn()) return null; const echt = datenWahl({ fiktiv: () => null, echt: () => <EchtDossier zu={zu} /> }).daten; if (echt) return echt;
   return (
@@ -57,7 +61,7 @@ export function V2Dossier({ zu = null, start = "normal" }) {
         <h2>{tt(d.frage)}</h2>
         <p className="v2e-leise">{d.tag} · {tt("nur Personal geprüft · Fahrzeug und Bett kommen im nächsten Schritt")}</p>
         <KopieBand />
-        {zu ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" onClick={zu}>{tt("Dossier schließen")}</button></div> : null}
+        {zu ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" {...(warum && zurueckText ? { "data-geste": "v2-zurueck" } : {})} onClick={zu}>{tt(warum && zurueckText ? zurueckText : "Dossier schließen")}</button></div> : null}
       </div>
       <div className="v2e-raster" data-zwei="">
         <div className="v2e-karte"><h3>{tt("1 · Bedarf")}</h3>
@@ -92,6 +96,7 @@ export function V2Dossier({ zu = null, start = "normal" }) {
           <div className="v2e-stapel">{d.bedarf.map((b) => <VerdiktBlock key={b.id} v={d.verdikte[b.id]} />)}</div>
         </details>
       </div>
+      {warum ? <V2Warum d={d} szenario={szenario} mitY={mitY} start={link ? link.baustelle : schicht} darf={darf} onGehZu={onGehZu} veraltet={aktuell ? null : veraltet} onAktuell={() => setAktuell(true)} /> : null}
     </section>
   );
 }

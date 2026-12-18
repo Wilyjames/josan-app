@@ -11,13 +11,29 @@ import { tt } from "../../../i18n.js";
 import { v2WochenplanAn, v2DossierAn } from "./schalter.js";
 import { dossier172 } from "./tranche172.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx";
-import { V2Dossier } from "./V2Dossier.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtWochenplan } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
+import { V2Dossier } from "./V2Dossier.jsx"; import { v2WarumAn } from "./warum/schalter.js"; import { linkLesen, rueckMerken, rueckLesen } from "./warum/link.js";   /* LOT C (concept:v2_ecran_warum_1218 ; AUS : rien) */ import { datenWahl } from "../anschluss/schalter.js"; import { EchtWochenplan } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
+
+const sitzung = () => { try { return window.sessionStorage; } catch { return null; } };
+// LOT C : le lien profond (« ?v2dossier=1&… ») rouvre le dossier sur la Schicht ; clé warum AUS : jamais lu
+const linkStart = () => { try { return v2WarumAn() && v2DossierAn() && typeof window !== "undefined" ? linkLesen(window.location.search) : null; } catch { return null; } };
 
 function Inhalt() {
   const d = useMemo(() => dossier172(), []);
-  const [auf, setAuf] = useState(null);
-  const [dossier, setDossier] = useState(false);
+  const [link, setLink] = useState(linkStart);
+  const [auf, setAuf] = useState(link ? link.baustelle : null);
+  const [dossier, setDossier] = useState(!!link);
   const dossierAn = v2DossierAn();
+  const warum = v2WarumAn();
+  // LOT C : en partant vers le dossier, la sélection et la position de lecture ; au retour, les mêmes
+  const hin = () => { if (warum && !dossier) rueckMerken(sitzung(), { von: "wochenplan", auswahl: auf, scrollY: typeof window !== "undefined" ? window.scrollY : 0 }); setDossier(!dossier); };
+  const zurueck = () => {
+    setDossier(false); setLink(null);
+    if (!warum) return;
+    const r = rueckLesen(sitzung());
+    if (!r) return;
+    if (r.auswahl) setAuf(r.auswahl);
+    setTimeout(() => { try { window.scrollTo(0, r.scrollY || 0); const el = document.querySelector(`[data-anker="v2.wochenplan.band"] tr[data-baustelle="${r.auswahl}"] .v2e-vd`); if (el) el.focus({ preventScroll: true }); } catch { /* sans fenêtre */ } }, 0);
+  };
   const v = auf ? d.verdikte[auf] : null;
   return (
     <section className="v2e" aria-label={tt("Wochenplan · Verdikte")} data-anker="v2.wochenplan.band">
@@ -49,11 +65,11 @@ function Inhalt() {
         {v ? (
           <VerdiktBlock v={v} titel={`${tt("Baustelle")} ${v.baustelle} · ${d.tag}`}>
             <p className="v2e-leise">{tt("Dieselbe Kennung wie in der Lage")}: <span className="v2e-id">{v.kurz}</span></p>
-            {dossierAn ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" data-geste="v2-dossier" aria-expanded={dossier} onClick={() => setDossier(!dossier)}>{tt(dossier ? "Dossier schließen" : "Im Dossier ansehen")}</button></div> : null}
+            {dossierAn ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" data-geste="v2-dossier" aria-expanded={dossier} onClick={warum ? hin : () => setDossier(!dossier)}>{tt(dossier ? "Dossier schließen" : "Im Dossier ansehen")}</button></div> : null}
           </VerdiktBlock>
         ) : <p className="v2e-leise">{tt("Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.")}</p>}
       </div>
-      {dossier && dossierAn ? <V2Dossier zu={() => setDossier(false)} /> : null}
+      {dossier && dossierAn ? (warum ? <V2Dossier zu={zurueck} link={link} schicht={auf} zurueckText="Zurück zum Wochenplan" /> : <V2Dossier zu={() => setDossier(false)} />) : null}
     </section>
   );
 }
