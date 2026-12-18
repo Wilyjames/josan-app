@@ -106,8 +106,10 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
       if (txt(z.ma)) e.mitarbeiter.push(istAbwesend(z) ? { anzeige: anzeige(txt(z.ma)), abwesend: true, text: ABWESEND } : { anzeige: anzeige(txt(z.ma)) });
     }
     const mat = meine("material"), fz = meine("fahrzeuge");
+    // tri : une Schicht sans Kasten passe après les autres (aucun numéro inventé)
+    const kastenFolge = (x, y) => (x == null ? (y == null ? 0 : 1) : y == null ? -1 : x - y);
     const passt = (e, z) => tag(z.datum) === e.datum && (ganz(z.kasten) == null || e.kasten == null || ganz(z.kasten) === e.kasten);
-    schichten = [...m.values()].sort((a, c) => `${a.datum}${a.von || ""}`.localeCompare(`${c.datum}${c.von || ""}`) || (a.kasten ?? 0) - (c.kasten ?? 0)).map((e) => ({
+    schichten = [...m.values()].sort((a, c) => `${a.datum}${a.von || ""}`.localeCompare(`${c.datum}${c.von || ""}`) || kastenFolge(a.kasten, c.kasten)).map((e) => ({
       ...e,
       mitarbeiter: e.mitarbeiter.sort((x, y) => x.anzeige.localeCompare(y.anzeige)),
       material: Array.isArray(mat) ? mat.filter((z) => passt(e, z)).map((z) => {
