@@ -133,8 +133,17 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   (depuis 156cfe0c9a : rolldown sort un 2e chunk durchfuehrung/kontrolle + lohn/stammdatenRueckleser + data/broadcast,
   IIFE refusé) — non causé par 4f, non réparé (zone paie). Build rc 0, 142 assets, 0 hôte.
 
+- LOT 4g PRÊT (ordre de la Chefin : n'écarter que ce que l'app dit gesperrt) — branche reprise/v2-raccord-sperre-1218
+  (pose-1217-k 92e21a201f + 4f 3d890c3ea4). personenLesen `nurAppSperre` (défaut vrai via anschlussLesen) : titre
+  périmé/absent → « offen » + remarque (NACHWEIS_ABGELAUFEN_OFFEN / NACHWEIS_FEHLT_OFFEN, zu bestätigen) ; maPlanbar
+  (réglages sd) consulté même titre périmé ; plan.sperre_serveur → gesperrteFunktionen ferme ; clé du cache = clés Plansperre.
+  V2LageVoll.jsx → lageTor.js (filtre des droits ; rouge sicht-1218 ④ de la base). Fiche concept §4g ; REGISTRE régénéré.
+  Tests : sperre-1218 36/36 (2688 combinaisons + D01–D31) ; batterie v2 (anschluss, juges, personal, ansicht, propagation,
+  szenario, keine-paie 164/164) 33 fichiers, 1384 tests UTC+Berlin, 0 rouge ; ziel/reinheit, recette/rejeu verts.
+  Build factice rc 0, 142 assets, 0 hôte. Lint : V2LageVoll.jsx garde l'erreur Date.now() de la base (non introduite).
+
 ## PRÉSENT
-- LOT 4f livré ; en attente de la coordination.
+- LOT 4g livré ; en attente de la coordination.
 
 ## FUTUR
 - Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).

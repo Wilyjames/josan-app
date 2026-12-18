@@ -143,3 +143,22 @@ sitzplaetze, artikelStand, materialVerlauf, suchLinks, suchFiche, wochePruefen }
 `materialVerlauf`, le matériel reste « Materialplan nicht gelesen » ; sans `wochePruefen`, la ligne V1 dit « nicht gelesen ».
 Le calcul est mémorisé par état et par version des outils : déposer un outil relance le calcul. Rien n'est écrit, rien envoyé.
 Banc : `anschluss/__tests__/gesamt-1218.test.js` ⑥.
+
+## N'écarter que ce que l'app dit « gesperrt » (V2-RACCORD LOT 4g, ordre de la Chefin du 18.12)
+« Ça ne propose pas SI ET SEULEMENT SI c'est gesperrt. » La V2 suit désormais le verdict de l'application, avec ses réglages :
+- **Seule exclusion par pièce : `gesperrt`.** `maPlanbar` (règle de la maison sans paie, juges/dokumente.js, équivalence
+  D01–D32 + empreinte de la source) est appelée avec `sd` : régime `dokumentRegel` (nur_abgelaufen / auch_fehlend), contrôle
+  de la Prüfung (`dokumentPruefung`, Stichtag AV-02, Bestandsschutz, `verwaltung:pruefung_nach_aenderung`), case streng
+  (`plansperre.je_funktion`), Sipo⇒425. Elle est consultée même quand le titre au registre est périmé ou absent.
+- **Sous `plan.sperre_serveur` = ein** : la liste du serveur `mitarbeiter.gesperrteFunktionen` (trg_60_planbar /
+  ma_gesperrte_funktionen, même régime) ferme aussi la fonction : c'est elle que le serveur oppose à l'écriture du plan.
+- **Titre périmé, absent ou non contrôlé, que l'app ne bloque pas** : la personne est PROPOSÉE, « zu bestätigen », avec la
+  remarque « Nachweis für X abgelaufen – laut App nicht gesperrt, bitte bestätigen » ou « kein Nachweis für X erfasst – … ».
+  Jamais « nicht möglich » pour ce seul motif. Le correctif de couverture (« offen ») n'exclut jamais.
+- Branché par `anschlussLesen` (`nurAppSperre`, défaut vrai) ; personal/lesen garde la règle d'avant sans l'option.
+  La clé du calcul mémorisé (echt.js) porte les clés de la Plansperre : basculer une clé recalcule.
+- Banc : anschluss/juges/__tests__/sperre-1218.test.js — 2688 combinaisons (régime × couverture × streng × Prüfung nach
+  Änderung × AV-02 × sperre_serveur/liste × 7 états de pièce × 3 états du titre) : écarté ⇔ gesperrt dans l'app ;
+  contre-épreuve D01–D31 sur la lecture V2.
+- Au passage : l'écran Lage complet (ansicht/lage/V2LageVoll.jsx) lit la Lage par `anschluss/lageTor.js`, donc par le
+  filtre des droits (sicht.js) — il lisait lage.js en direct.
