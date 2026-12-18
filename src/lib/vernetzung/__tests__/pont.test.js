@@ -28,7 +28,7 @@ describe("LOT 56 · ① le registre", () => {
     execFileSync("node", ["scripts/vernetzung/pont-bauen.mjs", "--check"], { cwd: process.cwd() });
     const alle = [...Object.values(PONT_VERLAUF), ...Object.values(PONT_RPC), ...Object.values(PONT_REPO)].flat();
     expect(alle.length).toBe(new Set(alle).size);
-    expect(alle.length).toBeGreaterThanOrEqual(90);
+    expect(alle.length).toBeGreaterThanOrEqual(60);   // LOT 57 : 92 → 67, les fins de retour sorties
     for (const a of alle) expect(ABLAUF_DOMAENE[a], a).toBeTruthy();
     for (const k of [...Object.keys(PONT_VERLAUF), ...Object.keys(PONT_RPC), ...Object.keys(PONT_REPO)]) expect(k).not.toMatch(/lohn/i);
     expect(PONT_REPO["planungRepository.writeWeekZusammengefuehrt"]).toBeUndefined();
@@ -94,14 +94,14 @@ describe("LOT 56 · ⑤ dépôts", () => {
     ohr();
     const repo = { [methode]: vi.fn(async (x) => (x === "kaputt" ? { ok: false } : x === "wirft" ? Promise.reject(new Error("x")) : { id: x, ok: true })) };
     const gefroren = Object.freeze({ [methode]: async () => ({}) });
-    const r = await repoUmhuellen({ [obj]: async () => ({ [obj]: repo }) });
+    const r = await repoUmhuellen({ [obj]: async () => ({ [obj]: repo }) }, {});
     expect(r.gesetzt).toBe(1);
     expect(await repo[methode]("A-1")).toEqual({ id: "A-1", ok: true }); await warte();
     expect(gehoert).toEqual([["repo", schluessel, ["A-1"], { id: "A-1", ok: true }]]);
     await repo[methode]("kaputt"); await expect(repo[methode]("wirft")).rejects.toThrow("x"); await warte();
     await alsZwilling(() => repo[methode]("A-2")); await warte();
     expect(gehoert.length).toBe(1);
-    expect((await repoUmhuellen({ [obj]: async () => ({ [obj]: gefroren }) })).fehlt).toContain(schluessel);
+    expect((await repoUmhuellen({ [obj]: async () => ({ [obj]: gefroren }) }, {})).fehlt).toContain(schluessel);
   });
 });
 
@@ -121,7 +121,7 @@ describe("LOT 56 · ⑥ pontMelden", () => {
   it("pontInstallieren : l'oreille mène à pontMelden (melden injecté)", async () => {
     const melden = vi.fn(async () => ({ lief: true, folgen: [] }));
     const c = { rpc: () => ({ then: (ok) => Promise.resolve({ data: null, error: null }).then(ok) }) };
-    const r = await pontInstallieren({ lader: {}, client: c, melden });
+    const r = await pontInstallieren({ lader: {}, client: c, melden, domaenen: {} });
     expect(r).toMatchObject({ rpc: true, gesetzt: 0 });
     const aktion = Object.keys(PONT_VERLAUF)[0];
     pontGemeldet("verlauf", aktion, { ref: "R-5" }, undefined, false); await warte(); await warte();
