@@ -7,17 +7,22 @@
 //  CV:931 et CV:953 (chaque chiffre avec sa date et sa source, sinon « nicht gelesen »), CV:1403 / R34 (icône + mot + couleur).
 //
 //  Entrée (ce que l'hôte a déjà lu, rien d'autre) : quellen.baustellen = {
-//    wochen : [{ montag, kw, einsaetze: [{ iso, baustelle, projekt, geplant, bestaetigt, stunden }] | null }] | null
+//    wochen : [{ montag, kw, einsaetze: [{ iso, baustelle, projekt, geplant, bestaetigt, stunden, person? }] | null }] | null
 //             — les Schichten de chaque semaine lue par le Leitstand, mesurées par SA fonction (leitstand/kette.js
-//               wocheMessenVoll) ; l'hôte (quellenLeser.js baustellenWochen) n'y laisse AUCUN nom de personne ;
+//               wocheMessenVoll) ; l'hôte (host/baustellenQuelle.js baustellenWochen) n'y met le nom de la personne
+//               (`person`) que pour un compte du BUREAU (règle de la Chefin, 18.12. 19:23 : « le bureau doit voir le nom de
+//               tous les Mitarbeiter ») ;
+//    namen : bool — les noms ont été transmis (compte du bureau) ; sinon aucune liste de personnes ;
 //    projekteGelesen : bool — la liste des projets a été lue pour ce profil (sinon « Projekt: nicht gelesen ») ;
 //    projektBaustellen : [{ projekt, baustellen: [noms] }] | null — les Baustellen rattachées à la main à un projet ;
 //    namenBuch : [noms] | null — les NOMS (clés) du carnet des Baustellen des Stammdaten, rien d'autre (baustellenNamenAus) ;
 //    standard : "AAAA-MM-JJ" | null — le lundi de la semaine que montre la ville (fenêtre du Leitstand) ;
 //    gelesenAm : horodatage ISO de la lecture }.
-//  Sortie : { stand, standard, wochen: [{ montag, kw, von, bis, gelesen, mit, ohne, ohneName }], quellen, eintraege, nichtGemessen }.
-//  Aucune Baustelle n'est inventée : une Baustelle existe parce qu'un plan, un projet ou le carnet la nomme. Aucune adresse,
-//  aucun nom de personne, aucun montant. « Std. », jamais « h » ; « nicht gelesen » au lieu de 0.
+//  Sortie : { stand, standard, wochen: [{ montag, kw, von, bis, gelesen, mit, ohne, ohneName, leute }], quellen, eintraege, nichtGemessen }
+//  — chaque Baustelle « mit » porte `leute` (qui y travaille cette KW : nom, jours, Schichten, Std., bestätigt / offen) quand
+//  les noms ont été transmis, sinon null. Aucune Baustelle n'est inventée : une Baustelle existe parce qu'un plan, un projet
+//  ou le carnet la nomme. Aucune adresse, aucun montant, aucun motif d'absence (une absence n'est pas une Schicht « Geplant »).
+//  « Std. », jamais « h » ; « nicht gelesen » au lieu de 0.
 // ============================================================
 import { adressSchluessel } from "../../../lib/baustellen-adresse.js";
 
@@ -78,6 +83,7 @@ export function lesenBaustellen(quellen = {}, { profil = null, heute = "" } = {}
   const planGelesen = Array.isArray(q.wochen);
   const projekteGelesen = q.projekteGelesen === true;
   const buchGelesen = Array.isArray(q.namenBuch);
+  const personen = q.namen === true;   // les noms des Mitarbeiter : compte du bureau seulement (l'hôte décide)
   const name = namenRegister();
   const NAME = new Map();   // id → le nom tel qu'il est écrit (premier vu)
   const merke = (roh) => { const r = name(roh); if (r && !NAME.has(r.id)) NAME.set(r.id, txt(roh)); return r; };
@@ -86,23 +92,32 @@ export function lesenBaustellen(quellen = {}, { profil = null, heute = "" } = {}
   const wochen = (planGelesen ? q.wochen : []).filter((w) => w && ISO.test(String(w.montag || "")))
     .slice().sort((a, b) => (a.montag < b.montag ? -1 : a.montag > b.montag ? 1 : 0));
   const proWoche = new Map();   // montag → Map(id → agrégat)
+  const leuteWoche = new Map();   // montag → Set(clé de personne), noms transmis seulement
   for (const w of wochen) {
     if (!Array.isArray(w.einsaetze)) { proWoche.set(w.montag, null); continue; }
-    const M = new Map();
+    const M = new Map(), L = new Set();
     for (const e of w.einsaetze) {
       if (!e || e.geplant !== true) continue;
       const stunden = zahl(e.stunden); if (stunden <= 0) continue;
       const roh = txt(e.baustelle), ohneName = !roh || roh === "—";
       const r = ohneName ? { id: "bau.ohne-name", schluessel: "" } : merke(roh);
       if (!r) continue;
-      const b = M.get(r.id) || { id: r.id, ohneName, schichten: 0, stunden: 0, bestaetigt: { schichten: 0, stunden: 0 }, offen: { schichten: 0, stunden: 0 }, tage: new Set(), projekte: new Set(), ohneProjekt: 0 };
+      const b = M.get(r.id) || { id: r.id, ohneName, schichten: 0, stunden: 0, bestaetigt: { schichten: 0, stunden: 0 }, offen: { schichten: 0, stunden: 0 }, tage: new Set(), projekte: new Set(), ohneProjekt: 0, leute: new Map() };
       b.schichten += 1; b.stunden += stunden;
       if (e.bestaetigt === true) { b.bestaetigt.schichten += 1; b.bestaetigt.stunden += stunden; } else { b.offen.schichten += 1; b.offen.stunden += stunden; }
       const t = wochentag(w.montag, e.iso); if (t != null) b.tage.add(t);
+      const pn = personen ? txt(e.person).replace(/\s+/g, " ") : "";
+      if (pn) {   // une même personne écrite avec une autre casse ou d'autres blancs reste UNE personne ; le premier nom écrit fait foi
+        const pk = pn.toLowerCase(); L.add(pk);
+        const l = b.leute.get(pk) || { name: pn, schichten: 0, stunden: 0, tage: new Set(), bestaetigt: { schichten: 0, stunden: 0 }, offen: { schichten: 0, stunden: 0 } };
+        l.schichten += 1; l.stunden += stunden; if (t != null) l.tage.add(t);
+        if (e.bestaetigt === true) { l.bestaetigt.schichten += 1; l.bestaetigt.stunden += stunden; } else { l.offen.schichten += 1; l.offen.stunden += stunden; }
+        b.leute.set(pk, l);
+      }
       if (txt(e.projekt)) b.projekte.add(txt(e.projekt)); else b.ohneProjekt += 1;
       M.set(r.id, b);
     }
-    proWoche.set(w.montag, M);
+    proWoche.set(w.montag, M); leuteWoche.set(w.montag, L);
   }
   // 2. les Baustellen nommées ailleurs : rattachées à un projet (lu), écrites dans le carnet des Stammdaten (lu)
   const ausProjekt = new Map();   // id → Set(projets)
@@ -129,11 +144,14 @@ export function lesenBaustellen(quellen = {}, { profil = null, heute = "" } = {}
   const aus = wochen.map((w) => {
     const M = proWoche.get(w.montag);
     const kopf = { montag: w.montag, kw: txt(w.kw) || null, von: kurzDatum(w.montag), bis: kurzDatum(plusTage(w.montag, 6)) };
-    if (!M) return { ...kopf, gelesen: false, mit: [], ohne: [], ohneName: null };
+    if (!M) return { ...kopf, gelesen: false, mit: [], ohne: [], ohneName: null, leute: null };
     const mit = [...M.values()].filter((b) => !b.ohneName).map((b) => {
       const x = { id: b.id, name: NAME.get(b.id) || "", schichten: b.schichten, stunden: rund1(b.stunden),
         bestaetigt: { schichten: b.bestaetigt.schichten, stunden: rund1(b.bestaetigt.stunden) }, offen: { schichten: b.offen.schichten, stunden: rund1(b.offen.stunden) },
-        tage: [...b.tage].sort((p, r) => p - r), projekt: projektVon(b), imAdressbuch: buchGelesen ? imBuch.has(b.id) : null };
+        tage: [...b.tage].sort((p, r) => p - r), projekt: projektVon(b), imAdressbuch: buchGelesen ? imBuch.has(b.id) : null,
+        leute: personen ? [...b.leute.values()].map((l) => { const y = { name: l.name, schichten: l.schichten, stunden: rund1(l.stunden), tage: [...l.tage].sort((p, r) => p - r),
+          bestaetigt: { schichten: l.bestaetigt.schichten, stunden: rund1(l.bestaetigt.stunden) }, offen: { schichten: l.offen.schichten, stunden: rund1(l.offen.stunden) } }; return { ...y, zustand: zustandVon(y) }; })
+          .sort((p, r) => r.stunden - p.stunden || p.name.localeCompare(r.name, "de")) : null };
       return { ...x, zustand: zustandVon(x) };
     }).sort((p, r) => r.stunden - p.stunden || p.name.localeCompare(r.name, "de"));
     const on = M.get("bau.ohne-name");
@@ -146,7 +164,7 @@ export function lesenBaustellen(quellen = {}, { profil = null, heute = "" } = {}
       return { id, name: NAME.get(id) || "", zuletzt: vor ? kwVon(vor.montag) : null, naechste: nach ? kwVon(nach.montag) : null, quellen, projekt: projektOhneSchicht(id), imAdressbuch: buchGelesen ? imBuch.has(id) : null };
     }).filter((o) => o.quellen.length > 0)
       .sort((p, r) => (r.zuletzt ? 1 : 0) - (p.zuletzt ? 1 : 0) || p.name.localeCompare(r.name, "de"));
-    return { ...kopf, gelesen: true, mit, ohne, ohneName };
+    return { ...kopf, gelesen: true, mit, ohne, ohneName, leute: personen ? (leuteWoche.get(w.montag) || new Set()).size : null };
   });
 
   // la semaine montrée d'abord : celle de la ville (fenêtre du Leitstand) ; sinon celle qui contient « heute » ; sinon aucune

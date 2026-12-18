@@ -14,7 +14,7 @@ import { baustellenQuellen, baustellenNamenLesen, lesezeit } from "./baustellenQ
 import { einstellenBauen, eingabeAus, einstellenZusatz, autonomieWert, sollZusatz, sollGestenAn, sollGestenWert } from "./gestenBruecke.js";
 import { autopilotNetzAn, autopilotZusatz, netzZusatz, a3Wert } from "./gestenBruecke.js";
 import { tor } from "../../zwillingRegler/leitstand/laden.js";
-import { PLANSPIEL_LEITUNG, jumeauLiveAn, baustellenAn } from "./schalter.js"; import { pulsRelesenBauen } from "./pulsLesen.js";   /* JUMEAU LIVE 1218 · E2 (AUS : rien) */ import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js";
+import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, jumeauLiveAn, baustellenAn } from "./schalter.js"; import { pulsRelesenBauen } from "./pulsLesen.js";   /* JUMEAU LIVE 1218 · E2 (AUS : rien) */ import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js";
 import { createRoot } from "react-dom/client";
 import Einstellen from "./einstellen/Einstellen.jsx";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
 
@@ -51,7 +51,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
     if (!teil || !Object.prototype.hasOwnProperty.call(q, "baustellenNamen")) { q.baustellenNamen = await baustellenNamenLesen(); q.baustellenNamenAm = new Date().toISOString(); }
     try {
       const v = ketteAus(q.leitstand || null, heute);
-      app.baustellen = lesenBaustellen({ baustellen: baustellenQuellen({ leitstand: q.leitstand || null, namenBuch: q.baustellenNamen, standard: v && v.fenster ? v.fenster.montag : null, gelesenAm: lesezeit(q.leitstand) }) }, { profil, heute });
+      app.baustellen = lesenBaustellen({ baustellen: baustellenQuellen({ leitstand: q.leitstand || null, namenBuch: q.baustellenNamen, standard: v && v.fenster ? v.fenster.montag : null, gelesenAm: lesezeit(q.leitstand), namen: PLANSPIEL_PROFILE.includes(profil) /* le bureau voit les noms (Chefin, 18.12. 19:23) */ }) }, { profil, heute });
       app.baustellen.adressbuchAm = Array.isArray(q.baustellenNamen) ? q.baustellenNamenAm || null : null;
     } catch { app.baustellen = null; }
   }

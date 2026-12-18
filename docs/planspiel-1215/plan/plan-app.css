@@ -137,6 +137,7 @@
 .pl-in-app .pl-bau-kw-t b{font-size:1rem;font-weight:750;color:var(--tx-strong,var(--tx-body))}
 .pl-in-app .pl-bau-kw-t small{font-size:.75rem;color:var(--tx-muted);font-variant-numeric:tabular-nums}
 .pl-in-app .pl-bau-z{display:flex;align-items:center;justify-content:space-between;gap:.75rem;text-align:left;cursor:pointer}
+.pl-in-app .pl-bau-ma{display:flex;align-items:center;justify-content:space-between;gap:.75rem;text-align:left}
 .pl-in-app .pl-bau-n{display:flex;flex-direction:column;gap:.125rem;min-width:0;flex:1 1 auto}
 .pl-in-app .pl-bau-n b{font-weight:650;overflow-wrap:anywhere}
 .pl-in-app .pl-bau-n small{font-size:.75rem;line-height:1.35;color:var(--tx-muted);overflow-wrap:anywhere}

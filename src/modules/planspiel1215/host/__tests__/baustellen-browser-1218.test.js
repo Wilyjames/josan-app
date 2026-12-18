@@ -3,9 +3,10 @@
 //   ① clé AUS : la ville d'aujourd'hui — aucun champ « baustellen », aucun quartier, aucune question « Baustellen », la légende d'hier ;
 //   ② AN (Leitung) : une maison par Baustelle de la KW de la ville, l'étiquette « Baustellen · KW nn », la question « Baustellen »
 //      (curseur de KW, liste complète, source datée), la KW d'avant redessine le quartier, une ligne ouvre la fiche (deux onglets,
-//      état = signe + mot) ; de près, le nom de chaque Baustelle sur la carte, jamais deux noms l'un sur l'autre ; aucun nom de
-//      personne, aucune adresse, aucun montant dans la page ; aucune erreur de console ;
-//   ③ AN (bureau sans projets) : « Projekt: nicht gelesen », aucun nom de projet ;
+//      état = signe + mot) et « Wer arbeitet hier » (les noms du plan : le bureau voit les noms, règle de la Chefin 18.12. 19:23) ;
+//      de près, le nom de chaque Baustelle sur la carte, jamais deux noms l'un sur l'autre ; aucune adresse, aucun montant dans
+//      la page ; aucune erreur de console ;
+//   ③ AN (bureau sans projets) : « Projekt: nicht gelesen », aucun nom de projet ; les Mitarbeiter, eux, sont nommés ;
 //   ④ 390 / 768 / 1280 / 1440 / 1920, clair et sombre : aucun défilement horizontal, les libellés de la barre tiennent.
 //  RELEVES=<dossier> : écrit les captures (deviceScaleFactor 2). DONNÉES INVENTÉES (Baustellen, personnes, adresses : « (erfunden) »).
 // ============================================================
@@ -19,7 +20,9 @@ import { fileURLToPath } from "node:url";
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../..");
 const SEITE = "/src/modules/planspiel1215/host/__tests__/browser/planspiel.html";
 const RELEVES = process.env.RELEVES || "";
-const VERBOTEN = ["Person A", "Person B", "Person C", "Musterweg", "12345", "Beispielplatz", "99.99", "Musterstadt"];
+// jamais une adresse du carnet ni un montant de paie ; les NOMS des Mitarbeiter, eux, sont pour le bureau (règle de la Chefin,
+// 18.12. 19:23) — les 15 profils du Planspiel sont des profils du bureau (baustellen-1218.test.js ①)
+const VERBOTEN = ["Musterweg", "12345", "Beispielplatz", "99.99", "Musterstadt"];
 let server, browser, basis;
 beforeAll(async () => {
   server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false }, optimizeDeps: { noDiscovery: false } });
@@ -115,6 +118,13 @@ describe("BAUSTELLEN 1218 · le quartier des Baustellen, Chromium", () => {
     expect(B.fam).toBe("Baustelle");
     expect(B.reiter).toEqual(["Was ist das?", "Was passiert hier?"]);
     expect(B.pille).toMatch(/^(✓|!|–) \S/);
+    // qui travaille sur cette Baustelle dans la KW : les noms du plan (bureau), avec jours, Schichten, Std. et l'état
+    const P = await page.evaluate(() => ({ kopf: [...document.querySelectorAll(".ps1215 .pl-blatt .pl-h4")].map((h) => h.textContent).find((t) => /^Wer arbeitet hier/.test(t)) || "",
+      leute: [...document.querySelectorAll(".ps1215 .pl-blatt .pl-bau-ma")].map((z) => ({ name: z.querySelector("b").textContent, unter: z.querySelector("small").textContent, st: z.querySelector(".pl-bau-st").textContent })) }));
+    expect(P.kopf).toMatch(/^Wer arbeitet hier · KW \d+ · \d+$/);
+    expect(P.leute.map((l) => l.name)).toEqual(expect.arrayContaining(["Person A (erfunden)", "Person B (erfunden)"]));
+    for (const l of P.leute) { expect(l.unter).toMatch(/\d+ Schichte?n? · [\d,]+ Std\./); expect(l.st).toMatch(/^(✓bestätigt|!\d+ Schichte?n? offen)$/); }
+    if (RELEVES) { await page.evaluate(() => { const l = document.querySelector(".ps1215 .pl-bau-leute"); if (l) l.scrollIntoView({ block: "center" }); }); await page.waitForTimeout(200); await knips(page, "bau-1440-hell-leute"); }
     await page.click('.ps1215 .pl-blatt .pl-reiter button[data-reiter="passiert"]');
     await page.waitForTimeout(300);
     expect(await page.evaluate(() => document.querySelectorAll(".ps1215 .pl-blatt .pl-bau-z[data-bauwoche]").length)).toBe(4);
@@ -130,6 +140,8 @@ describe("BAUSTELLEN 1218 · le quartier des Baustellen, Chromium", () => {
     const h = await page.evaluate(() => document.querySelector(".ps1215 .pl-frage").textContent);
     expect(h).toMatch(/Projekt: nicht gelesen/);
     expect(h).not.toMatch(/Projekt Nord/);
+    expect(h).toMatch(/\d+ Mitarbeiter eingeplant/);   // un profil du bureau voit aussi qui travaille (les noms sur la fiche)
+    expect(h).toMatch(/Namen der Mitarbeiter aus dem Wochenplan \(für das Büro\)/);
     expect(await page.evaluate(() => document.querySelector(".ps1215").innerHTML.includes("Projekt Nord"))).toBe(false);
     expect(await verboten(page)).toEqual([]);
     expect(fehler).toEqual([]);

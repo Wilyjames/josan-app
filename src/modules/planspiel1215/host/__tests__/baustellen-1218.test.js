@@ -1,7 +1,8 @@
 // ============================================================
 //  PLANSPIEL 1215 · BAUSTELLEN 1218 — banc de l'hôte (host/baustellenQuelle.js, appDaten.jsx ; clé planspiel:baustellen_1218).
-//  ① les semaines lues par le Leitstand, mesurées par SA fonction (wocheMessenVoll) : aucun nom de personne ne sort, jamais la
-//    paie ; ② projets lus ou non ; ③ le carnet des Stammdaten : la porte app:stammdaten, seulement des noms (aucun autre champ,
+//  ① les semaines lues par le Leitstand, mesurées par SA fonction (wocheMessenVoll) : le nom de la personne seulement pour un
+//    compte du BUREAU (règle de la Chefin, 18.12. 19:23), rien d'autre d'elle (ni fonction, ni identifiant), jamais la paie ;
+//    les 15 profils du Planspiel = BUERO_PROFILE (zwillingRegler/stand.js) ; ② projets lus ou non ; ③ le carnet des Stammdaten : la porte app:stammdaten, seulement des noms (aucun autre champ,
 //    aucune adresse), null si la lecture tombe ; ④ appDatenLaden clé AUS : rien lu, aucun champ (la forme d'hier, à l'octet) ;
 //    clé AN : app.baustellen, une lecture du carnet, gardée lors d'une relecture ciblée (E2). DONNÉES INVENTÉES.
 // ============================================================
@@ -35,7 +36,7 @@ const PROJEKT = { id: "p1", titel: "Projekt Nord (erfunden)", baustellen: ["Baus
 const LEITSTAND = { weeks: [woche("2026-12-07", "KW50"), woche("2026-12-14", "KW51")], projekte: [PROJEKT, { id: "p2", titel: "Alt (erfunden)", archiviert: true, baustellen: ["Baustelle Alt (erfunden)"] }], lvMeldungen: [] };
 afterEach(() => { gelesen.length = 0; });
 
-describe("① les semaines : la mesure du Leitstand, sans personne", () => {
+describe("① les semaines : la mesure du Leitstand ; le nom de la personne pour le bureau seulement", () => {
   const r = baustellenWochen(LEITSTAND);
   it("chaque semaine lue → son lundi, sa KW et ses Schichten (jour, Baustelle, projet, Geplant, Bestätigt, Std.)", () => {
     expect(r.wochen.map((w) => [w.montag, w.kw])).toEqual([["2026-12-07", "KW 50"], ["2026-12-14", "KW 51"]]);
@@ -45,9 +46,24 @@ describe("① les semaines : la mesure du Leitstand, sans personne", () => {
     expect(e.find((x) => x.baustelle === "Baustelle West (erfunden)")).toMatchObject({ iso: "2026-12-16", projekt: null, geplant: true });
     for (const x of e) expect(Object.keys(x).sort()).toEqual(["baustelle", "bestaetigt", "geplant", "iso", "projekt", "stunden"]);
   });
-  it("aucun nom de personne, aucune fonction, aucun identifiant de Schicht ne sort", () => {
+  it("sans « namen » : aucun nom de personne, aucune fonction, aucun identifiant de Schicht ne sort", () => {
     const s = JSON.stringify(r);
-    for (const v of ["Person A", "Person B", "\"150\"", "\"100\"", "sid", "KW51-0-", "funktion", "maId"]) expect(s).not.toContain(v);
+    for (const v of ["Person A", "Person B", "\"150\"", "\"100\"", "sid", "KW51-0-", "funktion", "maId", "person"]) expect(s).not.toContain(v);
+  });
+  it("avec « namen » (compte du bureau) : le nom de la personne, et rien d'autre d'elle", () => {
+    const n = baustellenWochen(LEITSTAND, { namen: true });
+    const e = n.wochen[1].einsaetze;
+    for (const x of e) expect(Object.keys(x).sort()).toEqual(["baustelle", "bestaetigt", "geplant", "iso", "person", "projekt", "stunden"]);
+    expect(e.map((x) => x.person).sort()).toEqual(["Person A (erfunden)", "Person A (erfunden)", "Person A (erfunden)", "Person B (erfunden)", "Person B (erfunden)"]);
+    const s = JSON.stringify(n);
+    for (const v of ["\"150\"", "\"100\"", "sid", "KW51-0-", "funktion", "maId"]) expect(s).not.toContain(v);
+    expect(JSON.stringify(baustellenWochen(LEITSTAND, { namen: "ja" }))).not.toContain("Person");   // seulement true
+  });
+  it("les 15 profils du Planspiel sont exactement les profils du bureau (BUERO_PROFILE) : les noms ne sortent pas plus loin", async () => {
+    const { PLANSPIEL_PROFILE } = await import("../schalter.js");
+    const { BUERO_PROFILE } = await import("../../../zwillingRegler/stand.js");
+    expect([...PLANSPIEL_PROFILE].sort()).toEqual([...BUERO_PROFILE].sort());
+    expect(PLANSPIEL_PROFILE).not.toContain("mitarbeiter");
   });
   it("Leitstand non lu → null ; une semaine sans lundi lisible est ignorée", () => {
     expect(baustellenWochen(null)).toBeNull();
@@ -88,7 +104,9 @@ describe("③ le carnet des Stammdaten : la porte app:stammdaten, des noms seule
   });
   it("baustellenQuellen : ce que reçoit le lecteur, rien d'autre", () => {
     const q = baustellenQuellen({ leitstand: LEITSTAND, namenBuch: ["Baustelle Nord (erfunden)"], standard: "2026-12-14", gelesenAm: "2026-12-18T09:00:00.000Z" });
-    expect(Object.keys(q).sort()).toEqual(["gelesenAm", "namenBuch", "projektBaustellen", "projekteGelesen", "standard", "wochen"]);
+    expect(Object.keys(q).sort()).toEqual(["gelesenAm", "namen", "namenBuch", "projektBaustellen", "projekteGelesen", "standard", "wochen"]);
+    expect(q.namen).toBe(false);   // sans demande explicite : aucun nom
+    expect(baustellenQuellen({ leitstand: LEITSTAND, namen: true }).namen).toBe(true);
     expect(baustellenQuellen({ standard: "18.12.2026" }).standard).toBeNull();
     const o = {}; expect(lesezeit(o, () => "A")).toBe("A"); expect(lesezeit(o, () => "B")).toBe("A"); expect(lesezeit(null)).toBeNull();
   });
@@ -109,7 +127,7 @@ describe("④ appDatenLaden : AUS rien, AN les Baustellen", () => {
       if (app._relesen) clearTimeout(app._relesen);
     } finally { SK.schalterLeserSetzen(null); }
   });
-  it("AN : toutes les Baustellen de chaque KW, sans personne ni adresse ; relecture ciblée : le carnet n'est pas relu", async () => {
+  it("AN : toutes les Baustellen de chaque KW, les noms pour le bureau, aucune adresse ; relecture ciblée : le carnet n'est pas relu", async () => {
     const SK = await import("../../../../lib/schalterKarte.js");
     SK.schalterLeserSetzen(() => ({ "planspiel:baustellen_1218": "an" }));
     try {
@@ -127,13 +145,33 @@ describe("④ appDatenLaden : AUS rien, AN les Baustellen", () => {
       expect(w.ohne.map((x) => [x.name, x.quellen])).toEqual([["Baustelle Ost (erfunden)", ["adressbuch"]], ["Baustelle Süd (erfunden)", ["projekt"]]]);
       expect(b.quellen.adressbuch).toEqual({ gelesen: true, anzahl: 2 });
       expect(gelesen.filter((k) => k === "app:stammdaten").length).toBe(1);
+      // le bureau voit qui travaille où (règle de la Chefin, 18.12. 19:23) — les noms du PLAN seulement : rien du carnet des
+      // personnes des Stammdaten (Person C, IBAN), aucune adresse, aucun montant
+      expect(w.mit[0].leute.map((l) => [l.name, l.schichten, l.stunden, l.tage, l.zustand.art])).toEqual([["Person A (erfunden)", 2, 15, [0, 1], "ok"], ["Person B (erfunden)", 2, 15, [0, 1], "ok"]]);
+      expect(w.mit[1].leute.map((l) => l.name)).toEqual(["Person A (erfunden)"]);
+      expect(w.leute).toBe(2);
       const s = JSON.stringify(b);
-      for (const v of ["Person A", "Person B", "Musterweg", "Probegasse", "54321", "99.99", "Person C", "DE00"]) expect(s).not.toContain(v);
+      for (const v of ["Musterweg", "Probegasse", "54321", "99.99", "Person C", "DE00", "\"150\"", "funktion"]) expect(s).not.toContain(v);
       // relecture ciblée (E2 : une sonnette du plan) : le Leitstand relu, le carnet gardé
       await appDatenLaden(app, "chefin", Object.assign(async () => ({ ...app._q, leitstand: { ...LEITSTAND, weeks: [woche("2026-12-14", "KW51")] }, _teil: new Set(["leitstand"]) }), { voll: async () => ({}) }));
       expect(gelesen.filter((k) => k === "app:stammdaten").length).toBe(1);
       expect(app.baustellen.wochen.map((x) => x.kw)).toEqual(["KW 51"]);
       expect(app.baustellen.quellen.adressbuch.gelesen).toBe(true);
+      if (app._relesen) clearTimeout(app._relesen);
+    } finally { SK.schalterLeserSetzen(null); }
+  });
+  it("AN, un compte hors du bureau (la porte ne lui ouvre jamais la ville) : les Baustellen sans aucun nom de personne", async () => {
+    const SK = await import("../../../../lib/schalterKarte.js");
+    SK.schalterLeserSetzen(() => ({ "planspiel:baustellen_1218": "an" }));
+    try {
+      const { appDatenLaden } = await import("../PlanspielTor.jsx");
+      const app = {};
+      await appDatenLaden(app, "mitarbeiter", async () => ({ soll: null, leitstand: LEITSTAND }));
+      const w = app.baustellen.wochen[1];
+      expect(w.mit.map((x) => x.name)).toEqual(["Baustelle Nord (erfunden)", "Baustelle West (erfunden)"]);
+      expect(w.mit.every((x) => x.leute === null)).toBe(true);
+      expect(w.leute).toBeNull();
+      expect(JSON.stringify(app.baustellen)).not.toContain("Person");
       if (app._relesen) clearTimeout(app._relesen);
     } finally { SK.schalterLeserSetzen(null); }
   });
