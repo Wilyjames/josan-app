@@ -67,17 +67,17 @@
 | 53 | 552e829f28 | b53-auto-max-nachzug | delta AUTO-MAX : 6 Abläufe ln/projekte au nouveau plafond ; 202000 figée (gel) ; merge pose-j ; lecteur wache1 ; T12 alt_weg | 20261217202200 | auto_max |
 | C5 | 15171199df | c8-c5-machbarkeit | formule du Erlös de la Machbarkeit : « 7,83 Std. » (2 déc., virgule) ; aucun écran ne la rend | — | hotfix:chiffres_c5_1217 |
 | 54 | 6ef9c22729 | b54-lohn-reliee | Lohn reliée : domaine lohn, 177 gestes, 35 exécuteurs sur portes existantes ; plafond 0 levé clé AN | 20261217202300 | vernetzung:wirkung_lohn_1217 |
-| 55 | (en cours) | b55-bout-en-bout | preuve de bout en bout, 11 domaines ; objet porté par V7 ; pupitre ouvert à la paie (plafond 3) | 20261217202400 | vernetzung:wirkung_lohn_1217 |
+| 55 | 487a32765e | b55-bout-en-bout | preuve de bout en bout, 11 domaines ; objet porté par V7 ; pupitre ouvert à la paie (plafond 3) | 20261217202400 | vernetzung:wirkung_lohn_1217 |
 Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md` (LOT 53 : sur b53). Toutes les clés sont AUS par défaut. Toutes les migrations sont ÉCRITES ; c'est la coordination qui les applique.
 
 ## PRÉSENT
 - LOT 54 : fusionné dans pose-1217-k (c765798394).
-- **LOT 55 « preuve de bout en bout »** sur `reprise/b55-bout-en-bout-1218` (WIP 97351d111c poussé).
-  - Banc `src/__tests__/b55-bout-en-bout/bout-en-bout-pglite.test.js` : 55/55 (UTC). Banc 202400 `lohn-setzen-pglite` : 3/3 UTC et Berlin.
-  - Corrigé (vernetzung) : objet de l'événement porté à la suite (ereignis.js) ; porte du pupitre ouverte à la paie, clé lohn AN, 4 → 3 (migration 20261217202400 + inverse, NACH).
-  - Manques à la coordination : aucun événement humain ne nourrit V7 (pont à faire) ; pas de Stopp par domaine dans le pupitre.
-  - Rapport : `docs/plan-1217/B55-bout-en-bout.md`. Fichiers générés : tous « à jour ».
-  - Étape exacte : série UTC + Berlin en cours (bancs vernetzung, vertretung, kette-v4, schutz-v3, glocke, garde-paie, t34, sim5-x04, auto-max, T12, wache1/2, autopilot) ; puis build, cmp paie, « B LOT 55 PRÊT ».
+- **LOT 55 « preuve de bout en bout » PRÊT** sur `reprise/b55-bout-en-bout-1218` (depuis pose-1217-k c765798394).
+  - Rapport `docs/plan-1217/B55-bout-en-bout.md` : tableau domaine × étape ; 11 domaines OK aux niveaux 1, 2, 3 (Ja), 4 (Rückgängig) ; Stopp (clé du domaine AUS, 55000) et niveau 0 OK ; plafonds voulus : plan 3 (kreis), notation 3 (Art. 22), lohn 3 (paie), netz 1 (assistant = porte humaine).
+  - Corrigé : objet de l'événement porté à la suite (ereignis.js) ; porte du pupitre ouverte à la paie, clé lohn AN, 4 → 3 (migration 20261217202400 + inverse, NACH).
+  - Manques à la coordination : aucun événement humain ne nourrit V7 (pont) ; pas de Stopp par domaine dans le pupitre.
+  - Bancs UTC ET Berlin : 73 fichiers, 616 tests verts chacun. Fichiers générés à jour. Build factice 139, 0 hôte. Paie : 896 fichiers identiques à pose-k.
+  - Étape exacte : « B LOT 55 PRÊT » envoyé ; attendre le lot suivant.
 
 ## FUTUR (dans l'ordre)
 1. Lot suivant demandé à la coordination.

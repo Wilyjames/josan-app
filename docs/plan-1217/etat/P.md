@@ -46,10 +46,17 @@ Sha de test : **4b5d042964** (P1 + P2 + P3, toutes les nouveautés derrière des
   pupitre-motor-1217 13/13 en UTC et Berlin ; gardes planspiel-1215-garde 8/8 fichiers + lecteurs UTC et Berlin (d73daa64c8).
 - Captures (scène navigateur, données inventées, scratchpad de la session) : P1, P2 (barre, aperçu, après), P3 (moteur, Probe,
   après) en 390/1280 clair/sombre ; parcours P2 (78 réglages puis Rückgängig) et P3 (Netz 6 changements → version 4 ; 82 Ketten) OK.
-- planspiel-1215-sicherheit UTC : 9/9 (8 + parcours clé pupitre AN), 1 079 s, sha 4b5d042964.
-- EN COURS : banc planspiel-1215-sicherheit Berlin (timeout 3600), puis série de 92 fichiers
-  (tests touchés + gardes + vernetzung + signale1216 + chiffres-einsatz + vertretung-pglite + alt-weg) UTC puis Berlin.
-  Ensuite : « P LOT 1/2/3 PRÊT » à la coordination.
+- planspiel-1215-sicherheit (sha 4b5d042964) : UTC 9/9 (1 079 s), Berlin 9/9 (1 079 s) — 8 profils + parcours clé pupitre AN.
+- Série 92 fichiers (tests touchés depuis la prod, gardes Planspiel, vernetzung, signale1216, chiffres-einsatz, vertretung-pglite,
+  alt-weg, pupitre) : verts UTC et Berlin SAUF :
+  · stufe-v1 (liste fermée des lecteurs de src/lib/vernetzung : les lecteurs du pupitre manquaient, déjà depuis P1) → corrigé ;
+  · audit-gesten-und-gardes ③ (repli `ALT.ma_zu || {}` dans src/lib/altWeg1217.js, rouge DÉJÀ sur pose-1217-j) → corrigé sans
+    changement de réponse ; les deux : 24/24 et 6/6 UTC+Berlin ; + alt-weg-1217 6/6, chiffres-zwilling (+chromium) 18/8,
+    ma-mindestens 8/8 UTC+Berlin (7d33544958) ;
+  · signale1216/tagesbericht-erinnerung-buero-1217-pglite ② (1 376 vs 1 377 lignes après 201600) : rouge DÉJÀ sur pose-1217-j
+    (vérifié dans un worktree de de7348af1b), hors périmètre P (migrations) → signalé à la coordination, non touché.
+- Build factice 7d33544958 : 140 assets, 0 hôte. Aucune migration, aucun App.jsx/AssistentFrage, aucune paie dans le diff.
+- RENDU : « P LOT 1/2/3 PRÊT » reprise/p1-pupitre-1217 (code 7d33544958).
 
 ## FUTUR
 1. Résultats du banc et de la série → consigner ici → « P LOT 1 PRÊT », « P LOT 2 PRÊT », « P LOT 3 PRÊT » (même sha).
