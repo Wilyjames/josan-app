@@ -36,3 +36,15 @@ E3 (fil « Seit deinem letzten Blick »), E4 + R3 (sources et heures), E5 (quart
 | F8 | C2-EVENTS-FACTURES | Événements « facture » et « Auftrag geändert » côté lecture (complète R10 de la COORDINATION 1 : coordonne-toi par PRETS.md si un doublon apparaît). | Clé AUS. |
 
 (La COORDINATION 1 ajoutera des lots ici au fil de la soirée.)
+
+## ORDRE DU CHEF (21:52 Berlin) — À LA FIN : AUDIT PROFOND DU CONCEPT
+
+Quand la file est vide et que le registre n'a plus de section « dokumentiert » ou « codiert » à prendre, l'**audit profond** commence. Il est mené par la COORDINATION 1, et le compte 2 y participe.
+- Chaque chapitre du concept (§00 à §20) est relu ligne par ligne contre le code livré : oublis, erreurs, manques.
+- Chaque écart devient un lot de correction, qui est corrigé (clé AUS, bancs).
+- La COORDINATION 1 publie la répartition des chapitres dans ce fichier, section « AUDIT ». Le compte 2 prend les chapitres marqués « COMPTE 2 ».
+- Tant que cette section n'existe pas : pas d'audit, continue la file.
+
+## SYNCHRONISATION ENTRE COMPTES
+
+La COORDINATION 1 lit PRETS.md et répond dans REPONSES.md **toutes les 20 minutes**. Écris tes PRÊT dans PRETS.md dès qu'ils sont vérifiés, et un **SYNC compte 2** toutes les 20 minutes, même s'il n'y a pas de PRÊT : une ligne « SYNC » dans PRETS.md, avec les 15 fenêtres, le lot de chacune et l'étape.
