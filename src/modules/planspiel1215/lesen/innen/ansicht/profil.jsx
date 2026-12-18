@@ -76,8 +76,8 @@ export function ProfilTeile({ innen }) {
             : <span>{t(typeof schwer === "string" ? schwer : (schwer.titel || schwer.satz || ""))}</span>}
         </div>
       ) : null}
-      <Teil titel="Meine Abläufe" anzahl={eigen.length} offen><AblaufListe liste={eigen} /></Teil>
-      <Teil titel="Beteiligt" anzahl={beteiligt.length}><AblaufListe liste={beteiligt} /></Teil>
+      <Teil titel="Meine Abläufe" anzahl={anzahlText(A.eigen)} offen><AblaufListe liste={eigen} /></Teil>
+      <Teil titel="Beteiligt" anzahl={anzahlText(A.beteiligt)}><AblaufListe liste={beteiligt} /></Teil>
       <Teil titel="Laufend · Kommend · Erledigt" anzahl={`${anzahlText(A.laufend)} · ${anzahlText(A.kommend)} · ${anzahlText(A.erledigt)}`} offen>
         <div className="p3a-karten">
           <div className="p3a-karte"><h4>Laufend</h4><DossierListe wert={A.laufend} leer="nichts in dieser KW" /></div>

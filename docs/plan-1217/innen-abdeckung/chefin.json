@@ -1689,7 +1689,7 @@
      "art": "innen",
      "objekte": 0,
      "nichtGelesen": 3,
-     "standKw": "2026-W51",
+     "standKw": "2026-W50",
      "titel": "Fuhrpark",
      "listen": {
       "objekte": 0,
@@ -1721,7 +1721,7 @@
      "art": "innen",
      "objekte": 0,
      "nichtGelesen": 3,
-     "standKw": "2026-W51",
+     "standKw": "2026-W52",
      "titel": "Fuhrpark",
      "listen": {
       "objekte": 0,
@@ -1735,7 +1735,7 @@
     }
    },
    "domaene": "fuhrpark",
-   "folgtKw": false,
+   "folgtKw": true,
    "daten": "echt"
   },
   {
@@ -1802,7 +1802,7 @@
      "art": "innen",
      "objekte": 0,
      "nichtGelesen": 3,
-     "standKw": "2026-W51",
+     "standKw": "2026-W50",
      "titel": "Kraftstoff",
      "listen": {
       "objekte": 0,
@@ -1834,7 +1834,7 @@
      "art": "innen",
      "objekte": 0,
      "nichtGelesen": 3,
-     "standKw": "2026-W51",
+     "standKw": "2026-W52",
      "titel": "Kraftstoff",
      "listen": {
       "objekte": 0,
@@ -1848,7 +1848,7 @@
     }
    },
    "domaene": "kraftstoff",
-   "folgtKw": false,
+   "folgtKw": true,
    "daten": "echt"
   },
   {
@@ -1860,7 +1860,7 @@
      "art": "innen",
      "objekte": 0,
      "nichtGelesen": 3,
-     "standKw": "2026-W51",
+     "standKw": "2026-W50",
      "titel": "Material",
      "listen": {
       "objekte": 0,
@@ -1891,8 +1891,8 @@
     "2026-W52": {
      "art": "innen",
      "objekte": 0,
-     "nichtGelesen": 3,
-     "standKw": "2026-W51",
+     "nichtGelesen": 4,
+     "standKw": "2026-W52",
      "titel": "Material",
      "listen": {
       "objekte": 0,
@@ -1901,12 +1901,13 @@
      "ng": [
       "uebersicht",
       "verwaltung",
-      "signale"
+      "signale",
+      "plan"
      ]
     }
    },
    "domaene": "material",
-   "folgtKw": false,
+   "folgtKw": true,
    "daten": "echt"
   },
   {
@@ -2441,7 +2442,7 @@
      "art": "innen",
      "objekte": 0,
      "nichtGelesen": 2,
-     "standKw": "2026-W51",
+     "standKw": "2026-W50",
      "titel": "Finanzen",
      "listen": {
       "objekte": 0,
@@ -2471,7 +2472,7 @@
      "art": "innen",
      "objekte": 0,
      "nichtGelesen": 2,
-     "standKw": "2026-W51",
+     "standKw": "2026-W52",
      "titel": "Finanzen",
      "listen": {
       "objekte": 0,
@@ -2484,7 +2485,7 @@
     }
    },
    "domaene": "finanzen",
-   "folgtKw": false,
+   "folgtKw": true,
    "daten": "echt"
   },
   {
@@ -2496,7 +2497,7 @@
      "art": "innen",
      "objekte": 0,
      "nichtGelesen": 2,
-     "standKw": "2026-W51",
+     "standKw": "2026-W50",
      "titel": "Finanzen",
      "listen": {
       "objekte": 0,
@@ -2526,7 +2527,7 @@
      "art": "innen",
      "objekte": 0,
      "nichtGelesen": 2,
-     "standKw": "2026-W51",
+     "standKw": "2026-W52",
      "titel": "Finanzen",
      "listen": {
       "objekte": 0,
@@ -2539,7 +2540,7 @@
     }
    },
    "domaene": "finanzen",
-   "folgtKw": false,
+   "folgtKw": true,
    "daten": "echt"
   },
   {
@@ -2551,7 +2552,7 @@
      "art": "innen",
      "objekte": 27,
      "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "standKw": "2026-W50",
      "titel": "Katalog",
      "listen": {
       "objekte": 27,
@@ -2578,20 +2579,21 @@
     "2026-W52": {
      "art": "innen",
      "objekte": 27,
-     "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
      "titel": "Katalog",
      "listen": {
       "objekte": 27,
       "signale": 0
      },
      "ng": [
-      "live"
+      "live",
+      "plan"
      ]
     }
    },
    "domaene": "zwilling",
-   "folgtKw": false,
+   "folgtKw": true,
    "daten": "echt"
   },
   {
@@ -2603,7 +2605,7 @@
      "art": "innen",
      "objekte": 120,
      "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "standKw": "2026-W50",
      "titel": "Netz der Abläufe",
      "listen": {
       "objekte": 120,
@@ -2630,20 +2632,21 @@
     "2026-W52": {
      "art": "innen",
      "objekte": 120,
-     "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
      "titel": "Netz der Abläufe",
      "listen": {
       "objekte": 120,
       "signale": 0
      },
      "ng": [
-      "live"
+      "live",
+      "plan"
      ]
     }
    },
    "domaene": "zwilling",
-   "folgtKw": false,
+   "folgtKw": true,
    "daten": "echt"
   },
   {
@@ -2655,7 +2658,7 @@
      "art": "innen",
      "objekte": 26,
      "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "standKw": "2026-W50",
      "titel": "Gedächtnis",
      "listen": {
       "objekte": 26,
@@ -2682,20 +2685,21 @@
     "2026-W52": {
      "art": "innen",
      "objekte": 26,
-     "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
      "titel": "Gedächtnis",
      "listen": {
       "objekte": 26,
       "signale": 0
      },
      "ng": [
-      "live"
+      "live",
+      "plan"
      ]
     }
    },
    "domaene": "zwilling",
-   "folgtKw": false,
+   "folgtKw": true,
    "daten": "echt"
   },
   {
@@ -2707,7 +2711,7 @@
      "art": "innen",
      "objekte": 130,
      "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "standKw": "2026-W50",
      "titel": "Hände",
      "listen": {
       "objekte": 130,
@@ -2734,20 +2738,21 @@
     "2026-W52": {
      "art": "innen",
      "objekte": 130,
-     "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
      "titel": "Hände",
      "listen": {
       "objekte": 130,
       "signale": 0
      },
      "ng": [
-      "live"
+      "live",
+      "plan"
      ]
     }
    },
    "domaene": "zwilling",
-   "folgtKw": false,
+   "folgtKw": true,
    "daten": "echt"
   },
   {
@@ -2759,7 +2764,7 @@
      "art": "innen",
      "objekte": 29,
      "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "standKw": "2026-W50",
      "titel": "Probe",
      "listen": {
       "objekte": 29,
@@ -2786,20 +2791,21 @@
     "2026-W52": {
      "art": "innen",
      "objekte": 29,
-     "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
      "titel": "Probe",
      "listen": {
       "objekte": 29,
       "signale": 0
      },
      "ng": [
-      "live"
+      "live",
+      "plan"
      ]
     }
    },
    "domaene": "zwilling",
-   "folgtKw": false,
+   "folgtKw": true,
    "daten": "echt"
   },
   {
@@ -2811,7 +2817,7 @@
      "art": "innen",
      "objekte": 119,
      "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "standKw": "2026-W50",
      "titel": "Sinne",
      "listen": {
       "objekte": 119,
@@ -2838,20 +2844,21 @@
     "2026-W52": {
      "art": "innen",
      "objekte": 119,
-     "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
      "titel": "Sinne",
      "listen": {
       "objekte": 119,
       "signale": 0
      },
      "ng": [
-      "live"
+      "live",
+      "plan"
      ]
     }
    },
    "domaene": "zwilling",
-   "folgtKw": false,
+   "folgtKw": true,
    "daten": "echt"
   },
   {
@@ -2921,7 +2928,7 @@
      "art": "innen",
      "objekte": 16,
      "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "standKw": "2026-W50",
      "titel": "Vorausschau",
      "listen": {
       "objekte": 16,
@@ -2948,20 +2955,21 @@
     "2026-W52": {
      "art": "innen",
      "objekte": 16,
-     "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
      "titel": "Vorausschau",
      "listen": {
       "objekte": 16,
       "signale": 0
      },
      "ng": [
-      "live"
+      "live",
+      "plan"
      ]
     }
    },
    "domaene": "zwilling",
-   "folgtKw": false,
+   "folgtKw": true,
    "daten": "echt"
   },
   {
@@ -2973,7 +2981,7 @@
      "art": "innen",
      "objekte": 108,
      "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "standKw": "2026-W50",
      "titel": "Vorschläge",
      "listen": {
       "objekte": 108,
@@ -3000,20 +3008,21 @@
     "2026-W52": {
      "art": "innen",
      "objekte": 108,
-     "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
      "titel": "Vorschläge",
      "listen": {
       "objekte": 108,
       "signale": 0
      },
      "ng": [
-      "live"
+      "live",
+      "plan"
      ]
     }
    },
    "domaene": "zwilling",
-   "folgtKw": false,
+   "folgtKw": true,
    "daten": "echt"
   },
   {
@@ -3025,7 +3034,7 @@
      "art": "innen",
      "objekte": 158,
      "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "standKw": "2026-W50",
      "titel": "Fenster der App",
      "listen": {
       "objekte": 158,
@@ -3052,20 +3061,21 @@
     "2026-W52": {
      "art": "innen",
      "objekte": 158,
-     "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
      "titel": "Fenster der App",
      "listen": {
       "objekte": 158,
       "signale": 0
      },
      "ng": [
-      "live"
+      "live",
+      "plan"
      ]
     }
    },
    "domaene": "zwilling",
-   "folgtKw": false,
+   "folgtKw": true,
    "daten": "echt"
   },
   {
@@ -3075,54 +3085,52 @@
    "je": {
     "2026-W50": {
      "art": "innen",
-     "objekte": 0,
-     "nichtGelesen": 3,
+     "objekte": 106,
+     "nichtGelesen": 2,
      "standKw": "2026-W50",
-     "titel": "Kommunikation",
+     "titel": "Signale",
      "listen": {
-      "objekte": 0,
-      "signale": 2
+      "objekte": 106,
+      "signale": 106
      },
      "ng": [
-      "nachrichten",
-      "faeden",
-      "signale"
+      "karte",
+      "meldungen"
      ]
     },
     "2026-W51": {
      "art": "innen",
-     "objekte": 0,
-     "nichtGelesen": 3,
+     "objekte": 106,
+     "nichtGelesen": 2,
      "standKw": "2026-W51",
-     "titel": "Kommunikation",
+     "titel": "Signale",
      "listen": {
-      "objekte": 0,
-      "signale": 2
+      "objekte": 106,
+      "signale": 106
      },
      "ng": [
-      "nachrichten",
-      "faeden",
-      "signale"
+      "karte",
+      "meldungen"
      ]
     },
     "2026-W52": {
      "art": "innen",
-     "objekte": 0,
+     "objekte": 106,
      "nichtGelesen": 3,
      "standKw": "2026-W52",
-     "titel": "Kommunikation",
+     "titel": "Signale",
      "listen": {
-      "objekte": 0,
-      "signale": 2
+      "objekte": 106,
+      "signale": 106
      },
      "ng": [
-      "nachrichten",
-      "faeden",
-      "signale"
+      "karte",
+      "meldungen",
+      "plan"
      ]
     }
    },
-   "domaene": "kommunikation",
+   "domaene": "signale",
    "folgtKw": true,
    "daten": "echt"
   },
@@ -3135,7 +3143,7 @@
      "art": "innen",
      "objekte": 61,
      "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "standKw": "2026-W50",
      "titel": "Umsetzung und Schalter",
      "listen": {
       "objekte": 61,
@@ -3162,20 +3170,21 @@
     "2026-W52": {
      "art": "innen",
      "objekte": 61,
-     "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
      "titel": "Umsetzung und Schalter",
      "listen": {
       "objekte": 61,
       "signale": 0
      },
      "ng": [
-      "live"
+      "live",
+      "plan"
      ]
     }
    },
    "domaene": "zwilling",
-   "folgtKw": false,
+   "folgtKw": true,
    "daten": "echt"
   },
   {
@@ -3187,7 +3196,7 @@
      "art": "innen",
      "objekte": 57,
      "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "standKw": "2026-W50",
      "titel": "Zeit",
      "listen": {
       "objekte": 57,
@@ -3214,20 +3223,21 @@
     "2026-W52": {
      "art": "innen",
      "objekte": 57,
-     "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
      "titel": "Zeit",
      "listen": {
       "objekte": 57,
       "signale": 0
      },
      "ng": [
-      "live"
+      "live",
+      "plan"
      ]
     }
    },
    "domaene": "zwilling",
-   "folgtKw": false,
+   "folgtKw": true,
    "daten": "echt"
   },
   {
@@ -4076,7 +4086,7 @@
      "art": "innen",
      "objekte": 38,
      "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "standKw": "2026-W50",
      "titel": "Störungen",
      "listen": {
       "objekte": 38,
@@ -4103,20 +4113,21 @@
     "2026-W52": {
      "art": "innen",
      "objekte": 38,
-     "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
      "titel": "Störungen",
      "listen": {
       "objekte": 38,
       "signale": 0
      },
      "ng": [
-      "live"
+      "live",
+      "plan"
      ]
     }
    },
    "domaene": "zwilling",
-   "folgtKw": false,
+   "folgtKw": true,
    "daten": "echt"
   },
   {
@@ -4128,7 +4139,7 @@
      "art": "innen",
      "objekte": 109,
      "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "standKw": "2026-W50",
      "titel": "Regler",
      "listen": {
       "objekte": 109,
@@ -4155,20 +4166,21 @@
     "2026-W52": {
      "art": "innen",
      "objekte": 109,
-     "nichtGelesen": 1,
-     "standKw": "2026-W51",
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
      "titel": "Regler",
      "listen": {
       "objekte": 109,
       "signale": 0
      },
      "ng": [
-      "live"
+      "live",
+      "plan"
      ]
     }
    },
    "domaene": "zwilling",
-   "folgtKw": false,
+   "folgtKw": true,
    "daten": "echt"
   }
  ],

@@ -29,7 +29,7 @@ import { kwGrenzen, kwVon, inKw, ueberlapptKw } from "./kw.js";
 import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js";
 // BUERO = leserRpc.js#BUERO_LISTE (comparées au banc ; leserRpc.js tire Supabase, il n'est pas importé).
 import { BUERO } from "../signale.js";
-import { namenRegel, katalogAblaeufe, ablaeufeBauen, gestenBauen, istAbwesenheitsAblauf, ABWESENHEIT_TITEL, quellenStand } from "./_innen.js";   // F43 B3 : la garde commune (PLANSPIEL-2)   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
+import { namenRegel, katalogAblaeufe, ablaeufeBauen, gestenBauen, quellenStand, istAbwesenheitsAblauf, ABWESENHEIT_TITEL } from "./_innen.js";   // LA règle des noms et la garde d'absence F43 B3 (PLANSPIEL-2)
 
 // Abläufe du catalogue qui vivent sur une Baustelle (LOT 11b, COORD : « une Baustelle avec des Schichten a des Abläufe »).
 // Les objets d'un Ablauf sont des ids « schicht:<datum>-<kasten> » de cette KW ; une source non lue → « nicht gelesen ».

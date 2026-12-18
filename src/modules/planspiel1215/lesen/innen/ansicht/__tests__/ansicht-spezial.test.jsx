@@ -124,6 +124,16 @@ describe("Profil (ordre de COORD : vue spéciale, les Abläufe et l'Austausch ne
     expect(h).not.toContain("Lohn prüfen");
     expect(h).not.toMatch(/\d[\d.,]*\s?€|€\s?\d/);   // aucun montant (les libellés du catalogue « € abrechnen » sont du code, pas des faits)
   });
+  it("Meine Abläufe / Beteiligt sans liste lue : « nicht gelesen », jamais « 0 » (audit NULL-STATT-0) ; liste vide lue : 0", () => {
+    const I = B.profilEinsatzleiter;
+    const titel = (h, t) => (new RegExp(`<summary><span>${t}</span> <span class="p3a-leise">([^<]*)</span>`).exec(h) || [])[1];
+    const ohne = html(<ProfilAnsicht innen={{ ...I, ablaeufe: {} }} />);
+    expect(titel(ohne, "Meine Abläufe")).toBe("nicht gelesen");
+    expect(titel(ohne, "Beteiligt")).toBe("nicht gelesen");
+    const leer = html(<ProfilAnsicht innen={{ ...I, ablaeufe: { ...I.ablaeufe, eigen: [], beteiligt: [] } }} />);
+    expect(titel(leer, "Meine Abläufe")).toBe("0");
+    expect(titel(html(<ProfilAnsicht innen={I} />), "Meine Abläufe")).toBe(String(I.ablaeufe.eigen.length));
+  });
   it("sans dossiers : « nicht gelesen », jamais 0 ; refus transmis tel quel", async () => {
     const { PROFIL_INNEN } = await import("../../profil/index.js");
     const h = html(<ProfilAnsicht innen={PROFIL_INNEN.einsatzleiter({}, { profil: "chefin", heute: "2026-12-16" })} />);

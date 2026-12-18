@@ -131,7 +131,8 @@ const L = ["# Planspiel — couverture des intérieurs (relevé Chromium, scène
   "- **verweigert** : le profil n'y a pas droit ;",
   "- **echt** : objets lus ;",
   "- **NG** : « nicht gelesen » seulement ;",
-  "- **suit KW** : le modèle change entre KW−1 et KW+1.", ""];
+  "- **suit KW** : le modèle change entre KW−1 et KW+1, ou il dit lire la KW demandée (stand.kw) ; Zwilling compté « hors KW, voulu ».",
+  "- **Signale** : ort.kanal (la Lage) ouvre l'intérieur Signale (zuordnung.py, COORD 18.12) ; les sig.* / as.* de la table n'ont pas de maison dessinée.", ""];
 const trous = [];
 for (const r of alle) {
   if (r.ohnePlanspiel) { L.push(`## Profil ${r.profil}`, "", "Pas d'onglet Planspiel pour ce profil (la ville ne lui est pas ouverte) : rien à ouvrir, voulu.", ""); continue; }
@@ -145,7 +146,8 @@ for (const r of alle) {
     if (z.oeffnet !== "innen") continue;
     if (z.daten === "verweigert") s.verw += 1; else if (z.daten === "aus" || z.daten === "fehler") { s.af += 1; trous.push({ profil: r.profil, typ: t, id: z.id, art: z.daten }); }
     else if (z.daten === "echt" || z.daten === "leer (KW)") s.echt += 1; else { s.ng += 1; trous.push({ profil: r.profil, typ: t, id: z.id, domaene: z.domaene, art: "nicht gelesen" }); }
-    if (z.folgtKw) s.kw += 1; else if (z.daten === "echt" || z.daten === "leer (KW)" || z.daten === "nicht gelesen") trous.push({ profil: r.profil, typ: t, id: z.id, domaene: z.domaene, art: "suit pas la KW" });
+    // Zwilling : ses familles ne dépendent pas du temps (PLANSPIEL-2, 18.12) — « hors KW », voulu, pas un trou
+    if (z.folgtKw || z.domaene === "zwilling") s.kw += 1; else if (z.daten === "echt" || z.daten === "leer (KW)" || z.daten === "nicht gelesen") trous.push({ profil: r.profil, typ: t, id: z.id, domaene: z.domaene, art: "suit pas la KW" });
   }
   for (const [t, s] of Object.entries(g).sort()) L.push(`| ${t} | ${s.n} | ${s.innen} | ${s.kein} | ${s.rien} | ${s.verw} | ${s.af} | ${s.echt} | ${s.ng} | ${s.kw} |`);
   if (r.ma && r.ma.length) {
