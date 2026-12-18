@@ -20,7 +20,7 @@ import { schalterAn } from "../../../lib/schalterKarte.js";
 import { ansichtenVon, DROLE_LABEL } from "../../../lib/roles.js";
 import { adressSchluessel } from "../../../lib/baustellen-adresse.js";
 import { sGet } from "../../../lib/storage.js";
-import { PLANSPIEL_PROFILE } from "./schalter.js";
+import { PLANSPIEL_PROFILE, katalog1217An } from "./schalter.js";
 import { STAMMDATEN_SCHLUESSEL } from "./baustellenQuelle.js";
 import { baustellenNamenAus } from "../lesen/baustellen.js";
 import { schichtenAusWeeks } from "../lesen/innen/_schichten.js";
@@ -158,7 +158,7 @@ export async function innenStammdatenLesen({ lesen = sGet } = {}) {
  *  · weeks : les semaines du Wochenplan que le Leitstand a lues (q.leitstand.weeks, la forme de App.jsx) ;
  *  · mitarbeiter : [{ id, name }] (mitarbeiterAus) ; baustellen : [{ id, name }], id = le nom du carnet (clé des Stammdaten).
  */
-export function innenQuellen(q = {}, { stammdatenMitarbeiter = null, baustellenNamen = null } = {}) {
+export function innenQuellen(q = {}, { stammdatenMitarbeiter = null, baustellenNamen = null, an = schalterAn } = {}) {
   const x = istObj(q) ? q : {};
   const out = {};
   if (istObj(x.karte)) out.karte = x.karte;
@@ -172,6 +172,7 @@ export function innenQuellen(q = {}, { stammdatenMitarbeiter = null, baustellenN
   // les Schichten à plat (PLANSPIEL-3 _schichten.js, liste blanche de wochenplan.js) ; `sperren` n'a aucune lecture existante
   // dans l'hôte : il n'est pas passé (le Wochenplan dit « sperren: nicht gelesen »)
   if (out.weeks) { try { const s = schichtenAusWeeks(out.weeks, { sperren: null, baustellen: out.baustellen || null, mitarbeiter: out.mitarbeiter || null }); if (Array.isArray(s)) out.schichten = s; } catch { /* nicht gelesen */ } }
+  if (katalog1217An(an)) out.katalog1217 = true;   // D1b 1218 (planspiel:katalog_1217_1218) : les intérieurs et les profils lisent le 1217 ; AUS : champ absent
   return out;
 }
 

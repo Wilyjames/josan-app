@@ -114,3 +114,15 @@ export const DESIGN_SCHALTER = "planspiel:design_premium_1218";
 export function designAn(an = schalterAn) {
   try { return an(DESIGN_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  D1 1218 (planspiel:katalog_1217_1218, PLANSPIEL-2, décision COORD 18.12. 21:55) — un seul catalogue d'Abläufe pour la ville, les
+//  intérieurs et le Steuerpult : le 1217 (700). Clé absente, illisible ou ≠ "an" = AUS : la ville lit le catalogue d'aujourd'hui
+//  (quellenLeser.js : même référence) et les intérieurs ne reçoivent pas le champ katalog1217 (innen.js : sortie à l'octet).
+//  Fiche : docs/schalter/planspiel-katalog-1217-1218.md (PLANSPIEL-2) ; le littéral est aussi exporté par lesen/katalog1217.js.
+// ============================================================
+export const KATALOG_1217_SCHALTER = "planspiel:katalog_1217_1218";
+/** La clé, lue comme toutes les autres (read_from). Seul « an » allume. */
+export function katalog1217An(an = schalterAn) {
+  try { return an(KATALOG_1217_SCHALTER) === true; } catch { return false; }
+}

@@ -341,7 +341,7 @@
     function quartiereKnopf() {
       const I = APP && APP.innen, werk = $(".pl-werk"); if (!werk) return;
       const da = !!(I && typeof I.quartiereDa === "function" && I.quartiereDa()), alt = werk.querySelector("[data-quartiere]");
-      if (da && !alt) werk.insertAdjacentHTML("afterbegin", `<button class="pl-wk breit" data-quartiere="" aria-haspopup="dialog">Quartiere</button>`);
+      if (da && !alt) werk.insertAdjacentHTML("afterbegin", `<button class="pl-wk quartiere" data-quartiere="" aria-haspopup="dialog">Quartiere</button>`);
       else if (!da && alt) alt.remove();
     }
     function quartiereAuf() {

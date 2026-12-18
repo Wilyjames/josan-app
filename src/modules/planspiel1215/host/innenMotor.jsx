@@ -119,7 +119,13 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     if (typeof r === "string") { const w = was(r); if (w && w.art === "kein") return { art: "kein", id: r, text: w.text }; r = w && w.art === "innen" ? w.ref : r; }
     return innenLesen(r, { profil, heute, quellen: app._innenQ || {}, kw: app._innenKw || null, an });
   };
-  const standZusatz = (modell) => { try { const m = modell && typeof modell === "object" ? LESEMINUTE.get(modell) : undefined; return standZusatzAus(modell, { minute: Number.isInteger(m) ? m : Number.isInteger(app._innenMinute) ? app._innenMinute : null }); } catch { return null; } };
+  const standZusatz = (modell) => {
+    try {
+      const m = modell && typeof modell === "object" ? LESEMINUTE.get(modell) : undefined;
+      return standZusatzAus(modell, { minute: Number.isInteger(m) ? m : Number.isInteger(app._innenMinute) ? app._innenMinute : null,
+        jetzt: Math.floor(Date.now() / 60000), ...(an ? { an: () => quellenStempelAn(an) } : {}) });   // jetzt : « Stand hh:mm » le jour même
+    } catch { return null; }
+  };
   const malen = () => {
     const s = app._innenSchicht; if (!s) return;
     s.wurzel.render(<InnenSchicht {...s.props} lesen={lesen} ansichtLaden={ansichtLaden} standZusatz={standZusatz} />);
