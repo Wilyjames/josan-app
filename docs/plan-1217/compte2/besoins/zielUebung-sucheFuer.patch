@@ -1,0 +1,22 @@
+diff --git a/src/modules/v2/ansicht/zwilling/zielUebung.js b/src/modules/v2/ansicht/zwilling/zielUebung.js
+index 8a0283e7d0..4c24accaeb 100644
+--- a/src/modules/v2/ansicht/zwilling/zielUebung.js
++++ b/src/modules/v2/ansicht/zwilling/zielUebung.js
+@@ -7,7 +7,7 @@
+ //  PUR : aucun réseau, aucune écriture ; `schreibt: false`.
+ // ============================================================
+ import { schichtSegment, nacht } from "../../kern/index.js";
+-import { zielSuche } from "../../ziel/varianten.js";
++import { sucheFuer } from "../haus/hausSchalter.js";   // C2-ZIEL-HAUS (concept 8.1) : clé concept:v2_ziel_haus_1219 AUS = zielSuche lui-même
+ import { uebungOptionen } from "../krise/uebung.js";
+ 
+ const SEG = schichtSegment("2026-12-14", "22:00", "06:00");
+@@ -58,7 +58,7 @@ const STOERUNG_TEXT = Object.freeze({ "E-A-sagt-ab": "E-A sagt ab" });
+ 
+ /** Le jumeau inversé sur l'exercice → le modèle de l'écran : une ligne par variante (Referenz / Sparsam / Robust). */
+ export function zielBild(wahl = {}) {
+-  const r = zielSuche(mandatAusWahl(wahl), uebungZustand());
++  const r = sucheFuer()(mandatAusWahl(wahl), uebungZustand());
+   const varianten = (r.varianten || []).map((v) => ({
+     key: v.key, titel: v.titel, zustand: v.zustand, deckt: [...(v.abgedeckt || [])],
+     stunden: v.volumen ? v.volumen.text : "nicht gemessen", bedingung: v.volumen ? v.volumen.bedingung : "",
