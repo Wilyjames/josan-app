@@ -23,8 +23,7 @@ import { t15bisSchalter, t15bisDraht } from "../../lib/zwilling/drahtT15bis.js";
 import { lnOffenbachSchalter, lnOffenbachDraht } from "../../lib/zwilling/drahtLnOffenbach1208.js"; import { nkVerwSchalter, nkVerwDraht } from "../../lib/zwilling/drahtNkVerw1214.js"; import { resPsaSchalter, resPsaDraht } from "../../lib/zwilling/drahtResPsa1214.js"; /* AUTO-RES (14.12) : le texte de S112 sous zwilling:autopilot_1214 + autopilot:res_1214 (hier : —) */   // M3-LN (08.12) : les textes de R39 + S109 sous ln:offenbach_signal_1208 (hier : —)   // M40-P8 (06.12) lot T15-bis : les textes de S104–S108 sous netz:signale_server_plan_1204 (hier : —)
 import { regelVon } from "../../lib/entscheidungen.js";
 import { AUFGABEN_KETTE_TEXT } from "../ketten/aufgabenKetteText.js";   // M40-P8 (06.12) netz-libelles-alt ③ : le titre d'une chaîne (déjà importé par zwillingKetteFusion.js)   // M40-P8 (06.12) netz-libelles-alt ② : le texte d'une règle (le titre de la décision que l'app montre déjà) ; déjà importé par vorrat.js, aucun cycle
-import { zwillingSchrittEndeAn, mitSchrittEnde } from "./zwillingSchrittEnde.js"; import { jumeauAn, jumeauVerlauf } from "../../lib/zwilling/katalogTor.js";   // ADAPT-JUMEAU-2 lot 5   // M10 (04.12) lot T1 (hier : sans)
-import { ohneAlteAblaeufe } from "../../lib/altWeg1217.js";   // C8 K8
+import { zwillingSchrittEndeAn, mitSchrittEnde } from "./zwillingSchrittEnde.js"; import { jumeauAn, jumeauVerlauf } from "../../lib/zwilling/katalogTor.js"; import { ohneAlteAblaeufe } from "../../lib/altWeg1217.js";   // C8 K8 (sur la ligne existante : les lignes ne bougent pas, la dissection cite ce fichier par ligne)   // ADAPT-JUMEAU-2 lot 5   // M10 (04.12) lot T1 (hier : sans)
 
 export const NETZ_SCHALTER = "tagesbericht:netz";
 export const NETZ_GELESEN_NICHT = "Vorschläge des Netzes konnten nicht geladen werden.";

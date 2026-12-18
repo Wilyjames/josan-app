@@ -127,6 +127,11 @@ const CLIENT_DROLES = [
   "src/modules/tagesbericht/components/MeineSchritteV2.jsx",   // « Deine Schritte nach Profil » : les profils de la session (verlaufAkteur), affichage
   "src/modules/tagesbericht/meineSchritteV2.js",   // commentaire seulement : la vue reçoit la liste de profils de MeineSchritteV2.jsx
   "src/modules/tagesbericht/meinZwillingJumeau.js",   // « Meine Signale » : le libellé des signaux de chaque profil (catalogue SIGNALE), affichage ; la Glocke reste au serveur
+  // revue V2 (18.12, REPRISE, banc K7) — V9a/V9c (LOTS 47-48), clés vernetzung:admin_tuer_1217 et vernetzung:ich_1217 (AUS) : un DROIT
+  // et une session, aucune distribution (aucun pas, aucun signal réparti par l'addition des droles)
+  "src/lib/adminTuer.js",   // zugangRollenSetzen : relais de admin-accounts « setDroles » (le DROIT d'un compte, posé par l'admin) + comptes de démo
+  "src/lib/vernetzung/ich.js",   // l'identité de la session (drole, droles) gelée : lecture, rien d'écrit, rien de réparti
+  "src/lib/vernetzung/wirkung/zugangTuer.js",   // la porte « Zugang » : entwurf / ausfuehren / rueckgaengig de zugangRollenSetzen (même DROIT)
 ];
 function clientDateien(dir = path.join(CWD, "src"), out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
