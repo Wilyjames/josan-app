@@ -73,6 +73,15 @@ button.v2e-vd{cursor:pointer}
 .v2e-slot{display:block;margin:.125rem 0;padding:.125rem .375rem;border:1px solid var(--linie-weich);border-radius:.5rem;background:var(--grund);font-size:var(--fs-xs)}
 .v2e-slot[data-offen]{border-style:dashed;color:var(--st-gefahr)}
 .v2e-scroll{overflow-x:auto;min-width:0}
+.v2e-knopf[data-stopp]{border-color:color-mix(in oklab,var(--st-gefahr) 55%,var(--linie));color:var(--st-gefahr)}
+.v2e tr[data-gestoppt] th b,.v2e tr[data-ausgeschlossen] th b{color:var(--tx-muted)}
+@container v2e (max-width:40rem){
+.v2e table[data-tabelle=selbst] thead{display:none}
+.v2e table[data-tabelle=selbst] tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem .5rem;padding:.625rem 0;border-top:1px solid var(--linie-weich)}
+.v2e table[data-tabelle=selbst] th,.v2e table[data-tabelle=selbst] td{border:0;padding:.125rem 0}
+.v2e table[data-tabelle=selbst] th[scope=row],.v2e table[data-tabelle=selbst] td[data-label=""]{grid-column:1/-1}
+.v2e table[data-tabelle=selbst] td[data-label]:not([data-label=""])::before{content:attr(data-label);display:block;font-size:var(--fs-xs);color:var(--tx-muted)}
+}
 .v2e-vgl-karten{display:flex;flex-direction:column;gap:.75rem}
 .v2e-vgl-tabelle{display:none}
 @container v2e (min-width:46rem){.v2e-vgl-karten{display:none}.v2e-vgl-tabelle{display:flex}}

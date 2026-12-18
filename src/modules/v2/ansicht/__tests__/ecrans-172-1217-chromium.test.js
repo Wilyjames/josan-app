@@ -27,11 +27,17 @@ import { LeitstandPremiumAnsicht } from "src/modules/zwillingRegler/leitstandPre
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
 import { V2Dossier } from "src/modules/v2/ansicht/V2Dossier.jsx";
 import { V2Vergleich } from "src/modules/v2/ansicht/V2Vergleich.jsx";
+import { V2Krise } from "src/modules/v2/ansicht/V2Krise.jsx";
+import { V2Selbst } from "src/modules/v2/ansicht/V2Selbst.jsx";
+const SELBST = { global: 3, darf: true, bereiche: [["planung", null], ["terrain", 4], ["leistung", null], ["projekte", null], ["ressourcen", null], ["konformitaet", null], ["kommunikation", null], ["ablaeufe", null], ["zentral", null]].map(([bereich, stufe]) => ({ bereich, stufe, wirksam: stufe == null ? 3 : stufe })) };
+const selbstPortenBank = () => { const d = JSON.parse(JSON.stringify(SELBST)); window.__gesetzt = [];
+  return { lesen: async () => JSON.parse(JSON.stringify(d)), heute: async () => ({ automatisch_heute: 3, alle: { terrain: 44, geld: 0, kommunikation: 2, planung: 1 } }),
+    setzen: async ({ stufe, bereich }) => { window.__gesetzt.push({ stufe, bereich }); const b = d.bereiche.find((x) => x.bereich === bereich); b.stufe = stufe; b.wirksam = stufe == null ? d.global : stufe; return { bereich, stufe }; } }; };
 import * as ZwVh from "src/modules/zwillingRegler/f5bAppHosts.js";
 window.__zeigen = (ansicht) => {
   const karte = { "zwilling:leitstand_voll_1213": "an", "zwilling:leitstand_premium_1213": "an", "zwilling:q1_konzept_1213": "an",
     "zwilling:stundenkette_1213": "an", "fix:stundenkette_wahrheit_1213": "an", "zwilling:messung_alles_1213": "an",
-    "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_wochenplan_1217": "an", "concept:v2_ecran_dossier_1217": "an", "concept:v2_ecran_vergleich_1217": "an" };
+    "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_wochenplan_1217": "an", "concept:v2_ecran_dossier_1217": "an", "concept:v2_ecran_vergleich_1217": "an", "concept:v2_ecran_krise_1217": "an", "concept:v2_ecran_selbst_1217": "an" };
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
   window.__geh = [];
   const w = document.getElementById("wurzel");
@@ -43,6 +49,8 @@ window.__zeigen = (ansicht) => {
     ? h(Fragment, null, h(V2LageKopf, { daten, faelle: [], heute: KW.HEUTE, onGehZu: geh }), h(LeitstandPremiumAnsicht, { daten, faelle: [], heute: KW.HEUTE, jetzt: new Date(KW.JETZT), darf: true, porten: { autonomieMelden: () => {} }, onGehZu: geh }))
     : ansicht === "wochenplan" ? h(ZwVh.PlanZwilling, { weeks: [], week: null, sd: { mitarbeiter: [] } })
     : ansicht === "vergleich" ? h(V2Vergleich, null)
+    : ansicht === "krise" ? h(V2Krise, null)
+    : ansicht === "selbst" ? h(V2Selbst, { porten: selbstPortenBank() })
     : h(V2Dossier, null);
   window.__root.render(el);
 };
@@ -138,6 +146,29 @@ describe("V2 · tranche 17.2 dans Chromium (clés AN)", () => {
       expect(await page.locator('[data-ansicht="karten"] > [data-variante]').count()).toBe(2);
       expect(await page.locator('.v2e-wahl [data-variante="P0"]').isDisabled()).toBe(true);
       expect(await page.locator('[data-tabelle="vergleich"]').innerText()).toContain("nicht gemessen");
+      // ⑥ Krise : événements, 32/48 Std., plans, lit « zu bestätigen » ; aucun lien externe ouvert
+      await page.evaluate(() => window.__zeigen("krise"));
+      await page.locator('[data-anker="v2.krise"]').waitFor();
+      expect(await page.locator('[data-anker="v2.krise"]').innerText()).toMatch(/Fest \(A \+ B\)\s+32 Std\.[\s\S]*Mit C\s+48 Std\./);
+      await page.locator('[data-plan="P0"]').click();
+      expect(await page.locator('[data-anker="v2.krise.plaene"]').innerText()).toContain("P0 · A und B halten");
+      await page.locator('[data-plan="P1"]').click();
+      expect(await page.locator('[data-anker="v2.krise.bett"]').innerText()).toContain("1 von 2 Betten belegt.");
+      expect(await page.evaluate(breitOk), `${wo} : Krise sans défilement en largeur`).toSatisfy(([a, b]) => a <= b);
+      await knipsen(page, `krise-${wo}`);
+      // ⑦ Selbstständigkeit : Stopp = niveau 1 par la porte ; Wieder starten = la valeur d'avant ; Lohn / Geld exclus
+      await page.evaluate(() => window.__zeigen("selbst"));
+      await page.locator('[data-anker="v2.selbst"] tr[data-bereich="terrain"] [data-geste="v2-stopp"]').waitFor();
+      expect(await page.locator('tr[data-bereich="terrain"]').innerText()).toMatch(/44/);
+      expect(await page.locator('tr[data-bereich="leistung"]').innerText()).toContain("nicht gemessen");
+      expect(await page.locator('tr[data-ausgeschlossen] [data-geste]').count()).toBe(0);
+      expect(await page.evaluate(breitOk), `${wo} : Selbst sans défilement en largeur`).toSatisfy(([a, b]) => a <= b);
+      await knipsen(page, `selbst-${wo}`);
+      await page.locator('tr[data-bereich="terrain"] [data-geste="v2-stopp"]').click();
+      await page.locator('tr[data-bereich="terrain"][data-gestoppt]').waitFor();
+      await page.locator('tr[data-bereich="terrain"] [data-geste="v2-stopp"]').click();
+      await page.locator('tr[data-bereich="terrain"]:not([data-gestoppt])').waitFor();
+      expect(await page.evaluate(() => window.__gesetzt)).toEqual([{ stufe: 1, bereich: "terrain" }, { stufe: 4, bereich: "terrain" }]);
       expect(page.anfragen, wo).toEqual([]);
       expect(page.fehler, wo).toEqual([]);
       await page.context().close();
