@@ -1,6 +1,6 @@
 // ============================================================
 //  PLANSPIEL 1215 · BAUSTELLEN 1218 (clé planspiel:baustellen_1218) — LECTEUR PUR : toutes les Baustellen réelles, KW par KW.
-//  Demande de la Chefin (18.12.) : « montre-moi toutes les Baustellen dans le Planspiel » ; « les Baustellen varient en fonction
+//  Demande du Chef (18.12.) : « montre-moi toutes les Baustellen dans le Planspiel » ; « les Baustellen varient en fonction
 //  du Kalenderwoche … je ne veux pas quelque chose de figé ». Remplace les 3 « Projekte der Woche » (quellenLeser.js
 //  projekteDerWoche : tronqué à 3 projets, aucune Baustelle — INVENTAIRE-PROD.md, ligne corrigée le 18.12.).
 //  Concept : CV:268 (un détail reste limité aux droits du lecteur), CV:298 / CV:352 (identité d'un objet et sa continuité),
@@ -10,7 +10,7 @@
 //    wochen : [{ montag, kw, einsaetze: [{ iso, baustelle, projekt, geplant, bestaetigt, stunden, person? }] | null }] | null
 //             — les Schichten de chaque semaine lue par le Leitstand, mesurées par SA fonction (leitstand/kette.js
 //               wocheMessenVoll) ; l'hôte (host/baustellenQuelle.js baustellenWochen) n'y met le nom de la personne
-//               (`person`) que pour un compte du BUREAU (règle de la Chefin, 18.12. 19:23 : « le bureau doit voir le nom de
+//               (`person`) que pour un compte du BUREAU (règle du Chef, 18.12. 19:23 : « le bureau doit voir le nom de
 //               tous les Mitarbeiter ») ;
 //    namen : bool — les noms ont été transmis (compte du bureau) ; sinon aucune liste de personnes ;
 //    projekteGelesen : bool — la liste des projets a été lue pour ce profil (sinon « Projekt: nicht gelesen ») ;

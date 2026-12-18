@@ -49,6 +49,13 @@
 //  les noms techniques restent dans le tiroir « Für die Technik ».
 // ============================================================
 import RELEVE_ROH from "./fiche.gen.json";
+import ZUORDNUNG from "./innen/zuordnung.gen.json";
+
+// E8 (LISTE-RESTE-V2-1218 §A) : « retirer la maquette ». La clé est lue par l'HÔTE (lesen/** ne lit aucune clé), qui passe
+// l'option `ohneMaquette: true`. Alors la fiche ne sert plus le texte figé du relevé V23 (satz, fakten, wer, kurz, bezug,
+// stand « programmiert ») : elle renvoie l'intérieur réel de l'élément (`innen` = l'entrée de lesen/innen/zuordnung.gen.json),
+// et tout le reste est « nicht gelesen ». Sans l'option (clé AUS) : la fiche est identique à l'octet.
+export const OHNE_MAQUETTE_SCHALTER = "planspiel:ohne_maquette_1218";   // littérale : scripts/messung-schalter-manifest.mjs la lit
 import { elementSaeubern, istUebung, verbotenSetzen, nameSaeubern, LOHN_SATZ_EINSTELLEN } from "./hilfe/ficheSaeubern.js";
 import { REGEL_ANKER } from "../../zwillingRegler/anker.js";
 
@@ -330,20 +337,31 @@ function ablaufSatz(Q, m) {
   const n = a.schritte.length, ohne = a.schritte.filter((s) => !schrittProfile(s).length).length;
   return `Ablauf „${a.name}“: ${n} ${n === 1 ? "Schritt" : "Schritte"}.${ohne ? ` ${ohne === 1 ? "Ein Schritt geht" : `${ohne} Schritte gehen`} an den Träger der Funktion an diesem Tag.` : ""}`;
 }
-function elementFiche(Q, id, nicht, viewer = null) {
-  const roh = RELEVE.elemente[id];
+/** Un élément du relevé sans la maquette : la structure (nom, maison, famille, renvoi au code) reste, le texte figé part. */
+function ohneMaquette(e) {
+  if (!e) return e;
+  const { satz, fakten, wer, kurz, bezug, programmiert, ...rest } = e;
+  void satz; void fakten; void wer; void kurz; void bezug; void programmiert;
+  return { ...rest, fakten: [], bezug: [], nurRegister: false, programmiert: null };
+}
+
+function elementFiche(Q, id, nicht, viewer = null, ohne = false) {
+  const roh = ohne ? ohneMaquette(RELEVE.elemente[id]) : RELEVE.elemente[id];
   const e = roh && roh.motor && VERBOTEN_DATEI.test(roh.motor.datei || "") ? { ...roh, motor: { ...roh.motor, ...ABLAUF_MOTOR } } : roh;
   if (!e) return null;
   const m = /^(prof|abl|sig)\.(.+)$/.exec(id), gn = /^g(\d)$/.exec(id);
   const lohn = !!e.lohn || id === "prof.lohn" || (gn && BAHNHOF[+gn[1]].lohn) || false;
-  const name = elementName(id, Q);
+  // sans la maquette : une entité INVENTÉE (nom de l'Übungswelt dans le relevé brut, ou « Baustelle A/B/C ») n'a pas de nom
+  const roh0 = RELEVE_ROH.elemente[id];
+  const erfunden = ohne && (/^bs\./.test(id) || istUebung(roh0 && roh0.name) || istUebung(roh0 && roh0.kurz));
+  const name = erfunden ? NICHT_GELESEN : elementName(id, Q);
   if (!e.name) nicht.push(`${id}:text`);
   const fakten = (e.fakten || []).filter(([, v]) => !PFAD.test(String(v)));
   const technik = sicht([...(e.technik || []).map(([k, v]) => [k, ohneVerboten(v)]), ...(e.fakten || []).filter(([, v]) => PFAD.test(String(v))).map(([k, v]) => [k, ohneVerboten(v)]), e.schluessel ? ["Schalter", e.schluessel] : null,
     ...(e.motor ? [["Datei", e.motor.datei && e.motor.datei !== "—" ? e.motor.datei : null], ["Funktion im Code", e.motor.funktion ? ohneVerboten(e.motor.funktion) : null], ["Fenster", e.motor.schirm], ["Weg", e.motor.route], ["Komponente", e.motor.komponente]] : []), ["Element", id]]);
   const was = {
     satz: ablaufSatz(Q, m) || e.satz || (m && m[1] === "prof" && Q.profilRegelkreise && Q.profilRegelkreise[m[2]] ? Q.profilRegelkreise[m[2]].rolle : "") || (e.motor && fensterWort(e.motor.schirm) ? `Ein Teil des Fensters „${fensterWort(e.motor.schirm)}“ der App.` : NICHT_GELESEN),
-    schutz: lohn ? LOHN_SATZ : null, stand: e.nurRegister ? "Gebaut und in der App" : GEBAUT(e.programmiert),
+    schutz: lohn ? LOHN_SATZ : null, stand: ohne ? NICHT_GELESEN : e.nurRegister ? "Gebaut und in der App" : GEBAUT(e.programmiert),
     wer: e.wer || null, heim: e.heim && e.heim !== id ? { text: elementName(e.heim, Q), ziel: e.heim } : null,
     fakten: fakten.map(([k, v]) => [klar(k, Q), klar(v, Q)]),
     kreis: gn ? bahnhofKreis(Q, +gn[1], nicht) : null,
@@ -378,14 +396,15 @@ function elementFiche(Q, id, nicht, viewer = null) {
       wasWaere: lohn ? { schluessel: null, grund: "Lohn wird nie durchgespielt." } : { schluessel: { ort, element: id }, grund: null },
     },
     technik,
-    quellen: ["fiche.gen.json", ...(m || gn ? ["profilNamen"] : []), ...(m && m[1] === "prof" ? ["ablaufModelle", "katalog", "signalTexte", "profilRegelkreise", "hebel", "startAnsicht", "kompassSchwerpunkt", "woProfil", "vertretungVorschlag", "vertretungGesetzt", "traeger", "schalterStand"] : []), ...(m && m[1] === "abl" ? ["ablaufModelle"] : []), ...(m && m[1] === "sig" ? ["signalTexte", "katalog", "geschuetzt", "dispoAllow"] : []), ...(gn ? ["soll", "kette"] : [])],
+    ...(ohne ? { innen: ZUORDNUNG.elemente[id] || { keinInneres: "kein Inneres (nicht in der Tabelle)" }, maquette: false } : {}),
+    quellen: [ohne ? "innen/zuordnung.gen.json" : "fiche.gen.json", ...(m || gn ? ["profilNamen"] : []), ...(m && m[1] === "prof" ? ["ablaufModelle", "katalog", "signalTexte", "profilRegelkreise", "hebel", "startAnsicht", "kompassSchwerpunkt", "woProfil", "vertretungVorschlag", "vertretungGesetzt", "traeger", "schalterStand"] : []), ...(m && m[1] === "abl" ? ["ablaufModelle"] : []), ...(m && m[1] === "sig" ? ["signalTexte", "katalog", "geschuetzt", "dispoAllow"] : []), ...(gn ? ["soll", "kette"] : [])],
   };
 }
 
 /** Toutes les ids d'éléments que la fiche connaît (relevé de la maquette V23 ∪ registre element-motor). */
 export const ELEMENT_IDS = Object.freeze(Object.keys(RELEVE.elemente));
 
-export function lesenFiche(quellen, { profil = null, heute = null, element = null } = {}) {
+export function lesenFiche(quellen, { profil = null, heute = null, element = null, ohneMaquette: ohne = false } = {}) {
   const Q = quellenVon(quellen), nicht = [];
   if (!Q.katalog) nicht.push("katalog");
   if (!Q.modelle) nicht.push("ablaufModelle");
@@ -400,10 +419,10 @@ export function lesenFiche(quellen, { profil = null, heute = null, element = nul
     if (z) eintraege = [zeileFiche(Q, z)];
     else nicht.push(`kat:${zeileId}`);
   } else if (element) {
-    const f = elementFiche(Q, element, nicht, profil);
+    const f = elementFiche(Q, element, nicht, profil, ohne === true);
     if (f) eintraege = [f]; else nicht.push(String(element));
   } else {
-    eintraege = ELEMENT_IDS.map((id) => elementFiche(Q, id, nicht, profil)).filter(Boolean);
+    eintraege = ELEMENT_IDS.map((id) => elementFiche(Q, id, nicht, profil, ohne === true)).filter(Boolean);
     if (Q.katalog) eintraege = eintraege.concat(Q.katalog.map((z) => zeileFiche(Q, z)));
   }
   if (profil) eintraege = eintraege.map((f) => ({ ...f, du: f.id === `prof.${profil}` }));

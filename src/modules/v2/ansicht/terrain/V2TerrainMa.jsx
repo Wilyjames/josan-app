@@ -24,6 +24,7 @@ import { maFiktiv } from "./fiktiv.js";
 import { wochenUmHeute, schichtenAusWoche, antwortWartet, ohneAbwesenheit } from "./maEcht.js";
 import { uhrText } from "./zeitText.js";
 import { V2T_CSS } from "./stil.js";
+import { standOder } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 const IKON = {
   geaendert: <><path d="M4 14.5h3l7.5-7.5-3-3L4 11.5z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /><path d="M10.5 5l3 3" fill="none" stroke="currentColor" strokeWidth="1.6" /></>,
@@ -56,13 +57,13 @@ export function TerrainMaKarte({ sicht, kopie = false, onZiel = null, onPlan = n
       <V2Stil /><style>{V2T_CSS}</style>
       <div className="v2e-karte v2e-neu">
         <NeuMarke />
-        <div className="v2t-kopf"><h3>{tt(MA_TEXTE.titel)}</h3>{stand ? <span className="v2t-stand">{tt("Stand")} {stand}</span> : null}</div>
+        <div className="v2t-kopf"><h3>{tt(MA_TEXTE.titel)}</h3>{standOder(stand ? <span className="v2t-stand">{tt("Stand")} {stand}</span> : null, { quelle: "Bestätigungen", gelesen: sicht.zustand !== "nicht_gelesen", um: sicht.standMs != null ? Math.floor(sicht.standMs / 60000) : null, kopie })}</div>
         {!sicht.online ? <p className="v2t-netz" role="status" data-v2t-offline="">{NETZ}{tt("Offline · du siehst den letzten Stand. Antworten warten auf Senden.")}</p> : null}
         {kopie ? <KopieBand /> : null}
         {sicht.zustand === "nicht_gelesen" ? (
           <div className="v2t-m" data-art="offen"><svg viewBox="0 0 20 20" aria-hidden="true">{IKON.offen}</svg>
             <div><span className="v2t-wort">{tt("Noch nicht geprüft")}</span><p className="v2t-satz">{tt(MA_TEXTE.nichtGelesen)}</p>
-              <button type="button" className="v2e-knopf" data-haupt="" data-geste="v2t-erneut" disabled={!onErneut} onClick={() => onErneut && onErneut()}>{tt(MA_TEXTE.erneut)}</button></div></div>
+              <button type="button" className="v2e-knopf" data-haupt="" data-geste="v2t-erneut" disabled={!onErneut} title={onErneut ? undefined : tt("Gerade nicht möglich")} onClick={() => onErneut && onErneut()}>{tt(MA_TEXTE.erneut)}</button></div></div>
         ) : sicht.leer ? <p className="v2t-leer" data-v2t-leer="">{OK}{tt(MA_TEXTE.leer)}</p> : null}
         {sicht.meldungen.length ? (
           <ul className="v2t-liste">

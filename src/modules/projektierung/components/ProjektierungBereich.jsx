@@ -167,7 +167,7 @@ import { einweisungSeiten } from "../einweisungPdf.js";
 import { einweisungenFuerSchichten } from "../einweisung.js";
 import { lfBerechnen } from "../lfAusPlan.js";
 import { weitereListenVon } from "../bedarfGesamt.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { pontEnde } from "../../../lib/vernetzung/pontHoerer.js";   // LOT 60 (vernetzung:pont_1218)
 const jetzt = () => new Date().toISOString();
 const KEIN_HAUS = Object.freeze({});
 
@@ -323,7 +323,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       const d = lageplanDateiSetzen(dossier, { zeiger: r.zeiger, akteur, zeit: jetzt() });
       if (d.fehler) { if (toast) toast(tt(DOSSIER_FEHLER_SATZ[d.fehler] || REFUS_SATZ[d.fehler] || hinweisText(d.fehler))); return; }
       setDossier(d.dossier);
-      if (toast) toast(tt("Die Lageplan-Seite ist mit der Projektierung gespeichert."));
+      if (toast) toast(tt("Die Lageplan-Seite ist mit der Projektierung gespeichert.")); pontEnde("D2.projektierung.planLesen", String(d.dossier.id || ""));   // LOT 60 : le pont (clé AUS : rien)
     } finally { setBehaltenLaeuft(false); }
   }
   async function lageplanSeiteEntfernen() {

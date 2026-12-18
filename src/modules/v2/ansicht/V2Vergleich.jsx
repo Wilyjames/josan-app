@@ -10,7 +10,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { v2VergleichAn } from "./schalter.js";
 import { vergleichRechnen, auswahlUmschalten } from "./vergleich.js";
-import { PLAENE } from "./kriseWelt.js";
+import { PLAENE } from "./kriseWelt.js"; import { trancheVergleichDazu } from "./tranchevgl/TrancheVergleich.jsx";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtVergleich } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
 const ng = (t = "nicht gemessen") => <span className="v2e-ng">{tt(t)}</span>;
@@ -57,7 +57,7 @@ function Inhalt() {
           </div>
         ))}
       </div>
-      <p className="v2e-leise">{tt("Ein Preis steht hier nur, wenn die App ihn kennt (Bett: Preis pro Nacht). Für Verstärkung und Mietwagen gibt es in der App keinen Preis: „nicht gemessen“, nie geschätzt. Josan bucht nie selbst.")}</p>
+      <p className="v2e-leise">{tt("Ein Preis steht hier nur, wenn die App ihn kennt (Bett: Preis pro Nacht). Für Verstärkung und Mietwagen gibt es in der App keinen Preis: „nicht gemessen“, nie geschätzt. Josan bucht nie selbst.")}</p>{trancheVergleichDazu()}{/* QUELLEN K4 (concept:v2_vergleich_tranche_1218 ; AUS : rien) */}
     </section>
   );
 }

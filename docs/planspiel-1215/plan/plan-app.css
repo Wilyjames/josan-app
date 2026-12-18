@@ -170,3 +170,65 @@
 .pl-in-app .bau-namen .bau-name text{font-family:var(--jf);font-weight:650;fill:#F4F8FB;letter-spacing:.01em}
 .pl-in-app .bau-namen .bau-name-ohne text{fill:#B9CEDC;font-weight:550}
 .pl-in-app .bau-namen .bau-name:hover rect{fill:rgba(20,40,56,.95)}
+/* INTÉRIEURS 1218 (planspiel:innen_ansicht_1218) : la couche où l'hôte monte l'univers d'un élément (host/innenSchicht.jsx). AUS : jamais posée. */
+.pl-innen{position:absolute;inset:0;z-index:9;border-radius:inherit;overflow:hidden}
+/* ---------- DESIGN PREMIUM 1218 (clé planspiel:design_premium_1218 ; AUS : data-pl-design n'est jamais posé, rien ne change) ----------
+   Demande du Chef (18.12.) : la ville prend toute la carte de la porte, de bord à bord ; l'en-tête, les onglets et les outils
+   flottent sur elle en verre fin ; plus de voile. FORME SEULEMENT. La hauteur : la même page qu'avant, la place des onglets
+   (désormais flottants, host/design.js) et la marge de la porte reviennent à la ville. --pl-reiter / --pl-oben : p9-design.js. */
+.pl.pl-in-app[data-pl-design]{display:block;height:clamp(30rem,calc(100dvh - 4.625rem),76.875rem);--pl-glas:rgba(7,16,24,.72);--pl-glas-dicht:rgba(7,16,24,.9);--pl-glas-rand:rgba(159,234,255,.15);--pl-glas-innen:rgba(19,40,58,.6);--pl-glas-innen-rand:rgba(159,234,255,.12);--pl-glas-schatten:0 .75rem 2rem rgba(2,6,10,.5),0 .125rem .375rem rgba(2,6,10,.3);--pl-unschaerfe:blur(1rem) saturate(1.35)}
+@media (max-width:47.5rem){.pl.pl-in-app[data-pl-design]{height:calc(100dvh - 2.5rem)}}
+.pl.pl-in-app[data-pl-design] .pl-unter{visibility:hidden}
+.pl.pl-in-app[data-pl-design] .pl-buehne{position:absolute;inset:0;border:0;border-radius:0}
+/* l'en-tête : une rangée flottante à droite des onglets — le titre en carte de verre, les outils en pilule */
+.pl.pl-in-app[data-pl-design] .pl-kopf{position:absolute;z-index:7;top:.75rem;left:calc(var(--pl-reiter,13rem) + 1.25rem);right:.75rem;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.5rem;padding:0;background:none;border:0;border-radius:0;box-shadow:none;pointer-events:none}
+.pl.pl-in-app[data-pl-design] .pl-kopf>*{pointer-events:auto}
+.pl.pl-in-app[data-pl-design] .pl-titel{flex:0 1 auto;max-width:min(26rem,100%);gap:.0625rem;padding:.5rem .875rem .5625rem;border-radius:1rem;background:var(--pl-glas);box-shadow:inset 0 0 0 1px var(--pl-glas-rand),var(--pl-glas-schatten);backdrop-filter:var(--pl-unschaerfe);-webkit-backdrop-filter:var(--pl-unschaerfe)}
+.pl.pl-in-app[data-pl-design] .pl-eyebrow{display:none}
+.pl.pl-in-app[data-pl-design] .pl-titel b{font-size:1.0625rem;line-height:1.2;letter-spacing:-.015em;font-weight:800}
+.pl.pl-in-app[data-pl-design] .pl-titel span{font-size:.75rem;line-height:1.35;margin-top:0;color:var(--tx-body)}
+.pl.pl-in-app[data-pl-design] .pl-titel .pl-live{margin-top:.3125rem;font-size:.6875rem;background:var(--pl-glas-innen);border-color:var(--pl-glas-innen-rand)}
+.pl.pl-in-app[data-pl-design] .pl-werk{flex:none;gap:.25rem;padding:.25rem;border-radius:999rem;background:var(--pl-glas);box-shadow:inset 0 0 0 1px var(--pl-glas-rand),var(--pl-glas-schatten);backdrop-filter:var(--pl-unschaerfe);-webkit-backdrop-filter:var(--pl-unschaerfe)}
+.pl.pl-in-app[data-pl-design] .pl-wk.finden{background:var(--pl-glas-innen);border:1px solid var(--pl-glas-innen-rand);box-shadow:none}
+@media (min-width:47.5625rem){.pl.pl-in-app[data-pl-design] .pl-wk.finden{min-width:11.5rem}}
+.pl.pl-in-app[data-pl-design] .pl-wk-g{background:var(--pl-glas-innen);border:1px solid var(--pl-glas-innen-rand);box-shadow:none}
+.pl.pl-in-app[data-pl-design] .pl-wk-g .pl-wk+.pl-wk{border-left-color:var(--pl-glas-innen-rand)}
+.pl.pl-in-app[data-pl-design] .pl-wk.voll{background:var(--pl-glas-innen);border:1px solid var(--pl-glas-innen-rand)}
+.pl.pl-in-app[data-pl-design] .pl-wk.finden:hover,.pl.pl-in-app[data-pl-design] .pl-wk-g .pl-wk:hover,.pl.pl-in-app[data-pl-design] .pl-wk.voll:hover{background:rgba(26,53,73,.85);border-color:rgba(159,234,255,.28)}
+/* les panneaux : du verre, sous l'en-tête */
+.pl.pl-in-app[data-pl-design] .pl-seite{background:var(--pl-glas-dicht);border-color:var(--pl-glas-rand);box-shadow:var(--pl-glas-schatten);backdrop-filter:blur(1.25rem) saturate(1.4);-webkit-backdrop-filter:blur(1.25rem) saturate(1.4)}
+.pl.pl-in-app[data-pl-design] .pl-fragen{background:var(--pl-glas);border-color:var(--pl-glas-rand);box-shadow:var(--pl-glas-schatten);backdrop-filter:var(--pl-unschaerfe);-webkit-backdrop-filter:var(--pl-unschaerfe)}
+.pl.pl-in-app[data-pl-design] .pl-start,.pl.pl-in-app[data-pl-design] .pl-zeichen,.pl.pl-in-app[data-pl-design] .pl-spiel{background:var(--pl-glas-dicht);border-color:var(--pl-glas-rand);box-shadow:var(--pl-glas-schatten);backdrop-filter:var(--pl-unschaerfe);-webkit-backdrop-filter:var(--pl-unschaerfe)}
+@media (min-width:47.5625rem){.pl.pl-in-app[data-pl-design] .pl-start{width:min(20.5rem,calc(100% - 1.5rem));padding:.875rem 2.5rem .875rem 1rem}
+.pl.pl-in-app[data-pl-design] .pl-start b{font-size:1.0625rem}
+.pl.pl-in-app[data-pl-design] .pl-start p{margin:.25rem 0 .75rem;font-size:.8125rem;line-height:1.5}}
+.pl.pl-in-app[data-pl-design] .pl-sagen{top:var(--pl-oben,4.75rem)}
+/* la fiche ouverte : la barre des questions tient dans la place qui reste (plus jamais coupée au bord gauche) */
+/* la fiche de côté commence sous l'en-tête ; au téléphone, elle reste la feuille du bas, au-dessus de la barre (plan.css) */
+@media (min-width:47.5625rem){.pl.pl-in-app[data-pl-design] .pl-seite{top:var(--pl-oben,4.75rem)}}
+@media (min-width:47.5625rem){.pl.pl-in-app[data-pl-design] .pl-seite:not([hidden])~.pl-fragen{max-width:calc(100% - min(30rem,46%) - 2.25rem);gap:.125rem}
+.pl.pl-in-app[data-pl-design] .pl-seite:not([hidden])~.pl-fragen button{padding:0 .75rem}}
+/* fiche ouverte jusqu'à 75rem : la place à gauche de la fiche ne tient pas six questions sur une ligne ; la barre prend toute
+   cette place et chaque question passe en colonne (icône dessus, libellé court dessous), comme la barre du téléphone */
+@media (min-width:47.5625rem) and (max-width:75rem){.pl.pl-in-app[data-pl-design] .pl-seite:not([hidden])~.pl-fragen{width:calc(100% - min(30rem,46%) - 2.25rem);gap:0;padding:.25rem;border-radius:1.25rem}
+.pl.pl-in-app[data-pl-design] .pl-seite:not([hidden])~.pl-fragen button{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:.125rem;height:3.25rem;padding:0 .0625rem;font-size:.625rem;letter-spacing:-.015em;border-radius:1rem}
+.pl.pl-in-app[data-pl-design] .pl-seite:not([hidden])~.pl-fragen .lang{display:none}
+.pl.pl-in-app[data-pl-design] .pl-seite:not([hidden])~.pl-fragen .kurz{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}}
+/* plein écran : les onglets restent derrière, l'en-tête reprend toute la largeur */
+.pl.pl-in-app.pl-voll[data-pl-design]{padding:0}
+.pl.pl-in-app.pl-voll[data-pl-design] .pl-kopf{left:.75rem}
+/* jusqu'à 72rem : les onglets à gauche et les outils à droite sur la première rangée, le titre dessous (sur une rangée, les
+   trois ne tiennent qu'à partir d'environ 70rem) ; jusqu'à 56rem, « Alles finden » et « Vollbild » en icône ; jusqu'à 60rem,
+   les libellés courts de la barre des questions ; au téléphone (47.5rem), les marges serrées */
+@media (max-width:72rem){.pl.pl-in-app[data-pl-design] .pl-kopf{left:.75rem;display:block}
+.pl.pl-in-app[data-pl-design] .pl-werk{position:absolute;top:0;right:0}
+.pl.pl-in-app[data-pl-design] .pl-titel{margin-top:calc(3.125rem + .5rem)}
+.pl.pl-in-app.pl-voll[data-pl-design] .pl-titel{margin-top:0;max-width:calc(100% - 22rem)}}
+@media (max-width:60rem){.pl.pl-in-app[data-pl-design] .pl-fragen .lang{display:none}.pl.pl-in-app[data-pl-design] .pl-fragen .kurz{display:inline}.pl.pl-in-app[data-pl-design] .pl-fragen button{padding:0 .75rem}}
+@media (max-width:56rem){.pl.pl-in-app[data-pl-design] .pl-wk.finden{min-width:0;width:2.75rem;padding:0;justify-content:center}.pl.pl-in-app[data-pl-design] .pl-wk.finden span{display:none}
+.pl.pl-in-app[data-pl-design] .pl-wk.voll{width:2.75rem;padding:0;justify-content:center}.pl.pl-in-app[data-pl-design] .pl-wk.voll span{display:none}
+.pl.pl-in-app.pl-voll[data-pl-design] .pl-titel{max-width:calc(100% - 15rem)}}
+@media (max-width:47.5rem){.pl.pl-in-app[data-pl-design] .pl-kopf{top:.5rem;left:.5rem;right:.5rem}
+.pl.pl-in-app[data-pl-design] .pl-titel{max-width:min(22rem,100%);padding:.4375rem .75rem .5rem}
+.pl.pl-in-app[data-pl-design] .pl-titel b{font-size:.9375rem}
+.pl.pl-in-app.pl-voll[data-pl-design] .pl-titel{max-width:calc(100% - 7rem)}}

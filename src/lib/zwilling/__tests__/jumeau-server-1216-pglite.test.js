@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, beforeAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
-import { migration as katalogMigration, invers as katalogInvers, zeilen } from "../../../../scripts/adapt-jumeau-1216/katalog-sql.mjs";
+import { migration as katalogMigration, invers as katalogInvers, zeilenGepostet } from "../../../../scripts/adapt-jumeau-1216/katalog-sql.mjs";
 
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const M = ["20261216400000_jumeau_katalog_1216", "20261216400100_jumeau_nr_grenze", "20261216400200_jumeau_meine_ablaeufe"];
@@ -19,7 +19,7 @@ const FN = ["public.netz_motor_ausfuehren(uuid, text)", "public.netz_motor_ticke
   "public.netz_eskalation_anwenden(jsonb, text, int, jsonb)", "public.netz_schritt_steuerung_ende(text, int, text, text, int, uuid)",
   "public.tagesbericht_ablauf_weitergabe_eintragen(text, integer)", "public.zwilling_darf_schliessen(text, int)", "public.zwilling_meine_ablaeufe()"];
 const TABELLEN = ["netz_motor_vorgaenge", "netz_motor_aktionen", "n3_ereignis_start", "netz_reglage_versionen", "tagesbericht_netz_vorschlaege"];
-const NEU = zeilen();
+const NEU = zeilenGepostet();   // ROUGES 1218 : ce monde rejoue 400000 POSÉE : le catalogue de son temps (code + lignes retirées depuis par un delta)
 const LANG = (() => { const n = new Map(); for (const z of NEU) n.set(z.ablauf_id, Math.max(n.get(z.ablauf_id) || 0, z.nr)); return [...n].find(([id, x]) => x > 8 && id.length <= 40)[0]; })();
 const PROFIL_9 = NEU.find((z) => z.ablauf_id === LANG && z.nr === 9);
 

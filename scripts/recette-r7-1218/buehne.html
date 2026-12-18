@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- 18.12.2026 · R7 PERF — la scène À SEC de rechnen-blockiert-nicht.mjs (servie par le vite local du script, jamais
+     déployée) : l'écran Krise V2 réel (calcul par étapes, rechnen.js) sur une grande semaine INVENTÉE (mess/grosseWelt.js),
+     clés AN dans la page seulement, un champ de saisie pour mesurer l'écho du clavier pendant le calcul. -->
+<html lang="de" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>R7 Rechnen</title></head>
+<body>
+<input id="r7-echo" aria-label="Echo" autocomplete="off">
+<div id="wurzel"></div>
+<script type="module">
+import { createElement as h } from "react";
+import { createRoot } from "react-dom/client";
+import { css } from "/src/styles.js";
+import { _readFromFuerBank } from "/src/data/backendFlag.js";
+import { setVerlaufAkteur } from "/src/lib/verlauf.js";
+import { setRechteZeilen } from "/src/lib/rechteSpeicher.js";
+import { schalterLeserSetzen } from "/src/lib/schalterKarte.js";
+import { V2Krise } from "/src/modules/v2/ansicht/V2Krise.jsx";
+import { appStandMelden } from "/src/modules/v2/anschluss/appStand.js";
+import { grosseWelt } from "/src/modules/v2/anschluss/mess/grosseWelt.js";
+const st = document.createElement("style"); st.textContent = css + "\nbody{margin:0;font-family:var(--jf);background:var(--grund)}#wurzel{padding:1rem}"; document.head.appendChild(st);
+const q = new URLSearchParams(location.search);
+const zahl = (k, d) => { const v = Number(q.get(k)); return Number.isFinite(v) && v > 0 ? v : d; };
+const STAND = grosseWelt({ kaesten: zahl("kaesten", 30), personen: zahl("personen", 90), seed: 1218, doppelt: Number(q.get("doppelt")) || 0.05 });
+const karte = { "concept:v2_ecran_krise_1217": "an", "concept:v2_echte_daten_1217": "an", ...(q.get("worker") === "an" ? { "perf:lauf_worker_1218": "an" } : {}) };   // PERF-LAUF : ?worker=an
+_readFromFuerBank(karte); schalterLeserSetzen(() => karte);
+setVerlaufAkteur({ name: "", rolle: "einsatzleiter", drole: "einsatzleiter" });
+setRechteZeilen([{ rolle: "einsatzleiter", permission: "ansicht.plan" }, { rolle: "einsatzleiter", permission: "ansicht.antr" }]);
+const M = window.__r7; const w = document.getElementById("wurzel");
+// le premier résultat : la bande « n von m » ou le contenu ; la fin : plus de bande, du contenu
+const schauen = () => {
+  const band = w.querySelector("[data-v2-rechnen]");
+  const inhalt = w.textContent.trim().length > 0;
+  if (inhalt && M.ersteAntwort == null) M.ersteAntwort = performance.now();
+  if (band) { const t = band.textContent; if (t !== M.letzterText) { M.letzterText = t; M.schritte = (M.schritte || 0) + 1; } if (M.erstesErgebnis == null && /\d+ von \d+/.test(t)) M.erstesErgebnis = performance.now(); }
+  if (inhalt && !band && M.ende == null) { M.ende = performance.now(); M.fertig = true; if (M.erstesErgebnis == null) M.erstesErgebnis = M.ende; let h = 2166136261; for (const c of w.textContent) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; M.textHash = h.toString(16); M.textLaenge = w.textContent.length; }   // PERF-LAUF : l'empreinte du texte final (égalité AUS/AN)
+};
+new MutationObserver(schauen).observe(w, { childList: true, subtree: true, characterData: true });
+// PERF-LAUF : les outils des métiers (V1 « Machbarkeit », véhicules, stock…) posés AVANT le départ, comme dans l'app une fois
+// chargés (QuellenBand.zusatzAnstossen, mêmes modules, mêmes noms) — AUS et AN calculent alors sur la même entrée.
+const vorgeladen = Promise.all([import("/src/modules/fuhrpark/logic.js"), import("/src/modules/fahrgemeinschaft/logic.js"), import("/src/modules/material/logic.js"),
+  import("/src/modules/unterkunft/entscheidung.js"), import("/src/modules/einsatzsteuerung/wochePruefen.js"), import("/src/modules/v2/anschluss/werkzeugTor.js")])
+  .then(([fp, fg, mat, uk, wp, tor]) => tor.v2WerkzeugeSetzen({ fahrzeugNutzungssperre: fp.fahrzeugNutzungssperre, fuehrerscheinStatus: fp.fuehrerscheinStatus,
+    sitzplaetze: fg.sitzplaetze, artikelStand: mat.artikelStand, materialVerlauf: mat.materialVerlauf, suchLinks: uk.suchLinks, suchFiche: uk.suchFiche, wochePruefen: wp.wochePruefen }));
+await vorgeladen;
+window.__starten = () => {
+  appStandMelden(STAND, { an: () => true });
+  M.start = performance.now();
+  createRoot(w).render(h(V2Krise, null));
+};
+window.__masse = STAND.masse || null;
+</script>
+</body>
+</html>

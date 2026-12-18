@@ -16,8 +16,15 @@ export const SERVER_JOBS = Object.freeze([
   "notify-auto-taeglich", "papierkorb-frist", "planungsfall-offen-erinnern", "psa-ausgabe-erinnern", "push-abo-erinnerung", "push-uhr",
   "push-uhr-kehraus", "s2-aufbewahrung", "s2-profil-austritt", "sicherung-taeglich", "signale-v2-digest", "smart-dauerauftraege",
   "tagesbericht-auto-erinnerung-morgen", "tagesbericht-auto-erinnerung-nachmittag", "team-anforderung-auto-erinnern", "unterkunft-fristen-glocken",
-  "verlauf-archiv-tage", "vernetzung-tick", "waechter-uhr", "waisen-berechnen-stuendlich", "zwilling-kette-woche-mahnen",
+  "v2-befund-l2", "v2-ereignisse-r10", "verlauf-archiv-tage", "vernetzung-tick", "waechter-uhr", "waisen-berechnen-stuendlich", "zwilling-kette-woche-mahnen",
 ]);
+
+/** Jobs planifiés seulement si pg_cron existait déjà (juillet) et jamais rattrapés : leur fonction est menée par un autre job
+ *  (enquête cron 18.12, docs/plan-1217/v2-cron/enquete-5-emetteurs.md ; banc signale1216/cron-emetteurs-1218). */
+export const DURCH = Object.freeze({
+  "dokumente-ablauf": Object.freeze({ job: "waechter-uhr", beleg: "supabase/migrations/20261130194100_material_rueckgabe_server.sql (waechter_uhr_ticken ①)" }),
+  "erinnerungen-verarbeiten": Object.freeze({ job: "waechter-uhr", beleg: "supabase/migrations/20261130194100_material_rueckgabe_server.sql (waechter_uhr_ticken ②)" }),
+});
 
 /** Le Bereich d'un job, lu dans son nom (préfixe) ; inconnu → « System ». */
 const BEREICH_NACH_NAME = [
@@ -29,7 +36,7 @@ const BEREICH_NACH_NAME = [
   [/^(ma-|dokumente-|au-|n3-bg-)/, "Personal und Dokumente"],
   [/^(bestaetigung-|planungsfall-|team-anforderung-|l[123]-)/, "Planung"],
   [/^(tagesbericht-|netz-|komm-)/, "Tagesberichte und Abläufe"],
-  [/^(vernetzung-|zwilling-|signale-|waechter-|waisen-|smart-)/, "Zwilling und Vernetzung"],
+  [/^(vernetzung-|zwilling-|signale-|waechter-|waisen-|smart-|v2-)/, "Zwilling und Vernetzung"],
 ];
 export const bereichVonJob = (name) => (BEREICH_NACH_NAME.find(([re]) => re.test(String(name || ""))) || [null, "System"])[1];
 
@@ -39,5 +46,5 @@ export const BROWSER = Object.freeze([
     beleg: "src/modules/zwillingZustand/zustand.js:156" },
   { id: "assistent", quelle: "assistent", text: "Befunde der Assistenten", bereich: "alle Bereiche", beleg: "src/modules/zwillingZustand/laden.js:50" },
   { id: "vernetzung-faellig", quelle: null, text: "Fällige Vernetzungs-Aufträge ausführen", bereich: "Zwilling und Vernetzung",
-    beleg: "src/lib/vernetzung/ausfuehren.js:7-8", hinweis: "Der Server macht sie fällig (vernetzung-tick); ausgeführt werden sie erst, wenn jemand „Mein Zwilling“ öffnet." },
+    beleg: "src/modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx:24", hinweis: "Der Server macht sie fällig (vernetzung-tick); ausgeführt werden sie erst, wenn jemand „Mein Zwilling“ öffnet." },
 ]);

@@ -16,10 +16,24 @@ import { V2Krise } from "../V2Krise.jsx";
 import { V2Vergleich } from "../V2Vergleich.jsx";
 import { v2KriseAn, v2VergleichAn } from "../schalter.js";
 import { verlaufAkteur } from "../../../../lib/akteurKarte.js";
-import { v2SteuerungAn, v2SzenarienAn, v2ModiAn } from "./schalter.js";
+import { v2SteuerungAn, v2SzenarienAn, v2ModiAn, v2ZwillingSuiteAn, v2ZwillingEchtAn, v2AuditZwillingAn } from "./schalter.js";
+import { strategieEcht, OPTION_WAHL, AB_WAHL } from "./echt.js";
+import { appStand } from "../../anschluss/appStand.js";
+import { BueroEcht } from "./BueroEcht.jsx";
+import { stundenText } from "../../kern/index.js";
+import { kriseVollAn } from "../krise/schalter.js";
+import { Krise1640 } from "../krise/Krise1640.jsx";
+import { KriseBelastung } from "../krise/KriseBelastung.jsx";
+import { V2K_CSS } from "../krise/stil.js";
+import { plaeneRechnen, PREISQUELLE } from "../krise/uebung.js";
+import { kriseFinitionAn, geldErlaubt, bildFuerProfil, betragVerborgen, NICHT_FREIGEGEBEN, GELD_HINWEIS } from "./kriseFinition.js";
+import { Krise1640OhneGeld } from "./kriseFinition.jsx";
+import { V2ErgebnisTor } from "../ergebnis/ergebnisHost.jsx";
+import { v2ErgebnisAn, ERGEBNIS_ANKER } from "../ergebnis/schalter.js";
+import { zielBild, HEBEL_WAHL, OBERGRENZEN } from "./zielUebung.js";
 import { V2Z_CSS } from "./stil.js"; import { useZielEcht, zielBand } from "./zielEcht.jsx";
-import { steuerungWahl, zielVergleich, FRAGEN, OFFEN_SATZ, neueBaustelleBild, MODI, unternehmenBild, seitBesuch, besuchSchluessel, karteListe,
-  UEBUNG_SATZ, ERFUNDEN_SATZ, NICHT_GEMESSEN } from "./modell.js";
+import { tagText, steuerungWahl, zielVergleich, fragenListe, ergebnisLink, OFFEN_SATZ, neueBaustelleBild, MODI, unternehmenBild, seitBesuch, besuchSchluessel, karteListe,
+  UEBUNG_SATZ, ERFUNDEN_SATZ, NICHT_GEMESSEN, fragenMitAudit, plaeneNebeneinander } from "./modell.js";
 
 const Stil = () => <><V2Stil /><style>{V2Z_CSS}</style></>;
 const Chip = ({ z }) => <VerdiktChip v={{ zustand: z }} />;
@@ -54,8 +68,11 @@ function ZielVier() {
 }
 
 // ---------------------------------------------------------------- Zwilling-Steuerung : 4 choix
-function SteuerungInhalt({ tabs, zuTab }) {
+function SteuerungInhalt({ tabs, zuTab, onGehZu }) {
   const wahl = useMemo(() => steuerungWahl(tabs), [tabs]);
+  const suite = v2ZwillingSuiteAn();
+  const [ergebnis, setErgebnis] = useState(false);
+  const linkVon = (w) => (suite ? ergebnisLink(w.link, { suite, ergebnis: v2ErgebnisAn() }) : w.link);
   return (
     <section className="v2e" aria-label={tt("Zwilling-Steuerung")} data-anker="v2.steuerung">
       <Stil />
@@ -73,20 +90,23 @@ function SteuerungInhalt({ tabs, zuTab }) {
             {w.ziele.length
               ? <div className="v2e-reihe">{w.ziele.map((x) => <button key={x.tab} type="button" className="v2e-knopf" data-klein="" data-geste={`v2-steuerung-${x.tab}`} disabled={typeof zuTab !== "function"} onClick={() => zuTab(x.tab)}>{tt(x.label)}</button>)}</div>
               : <p className="v2e-leise">{tt("Kein Reiter dafür eingeschaltet.")}</p>}
-            {w.link ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" data-ziel-anker={w.link.anker} disabled={!w.link.verfuegbar}>{tt(w.link.label)}</button>{w.link.verfuegbar ? null : <span className="v2e-leise" data-nicht-verfuegbar="">{tt("noch nicht verfügbar")}</span>}</div> : null}
+            {w.link ? (() => { const l = linkVon(w); return <div className="v2e-reihe">{l.verfuegbar
+              ? <button type="button" className="v2e-knopf" data-klein="" data-ziel-anker={l.anker} data-geste="v2-steuerung-ergebnis" aria-expanded={ergebnis} onClick={() => setErgebnis(!ergebnis)}>{tt(l.label)}</button>
+              : <button type="button" className="v2e-knopf" data-klein="" data-ziel-anker={l.anker} disabled={!l.verfuegbar}>{tt(l.label)}</button>}{l.verfuegbar ? null : <span className="v2e-leise" data-nicht-verfuegbar="">{tt("noch nicht verfügbar")}</span>}</div>; })() : null}
             {w.hinweis ? <p className="v2e-leise">{tt(w.hinweis)}</p> : null}
           </div>
         ))}
       </div>
+      {suite && ergebnis ? <div data-steuerung-ergebnis={ERGEBNIS_ANKER}><V2ErgebnisTor onGehZu={onGehZu || undefined} /></div> : null}
       <ZielVier />
     </section>
   );
 }
 
-/** `tabs` : [[clé, libellé], …] de l'hôte ; `zuTab(clé)` : ouvre l'onglet. */
-export function V2Steuerung({ tabs = [], zuTab = null }) {
+/** `tabs` : [[clé, libellé], …] de l'hôte ; `zuTab(clé)` : ouvre l'onglet ; `onGehZu` : la navigation de l'app (facultative). */
+export function V2Steuerung({ tabs = [], zuTab = null, onGehZu = null }) {
   if (!v2SteuerungAn()) return null;
-  return <SteuerungInhalt tabs={tabs} zuTab={zuTab} />;
+  return <SteuerungInhalt tabs={tabs} zuTab={zuTab} onGehZu={onGehZu} />;
 }
 
 // ---------------------------------------------------------------- Szenarien
@@ -107,7 +127,135 @@ function NeueBaustelle() {
   );
 }
 
+// ---------------------------------------------------------------- Ziel suchen (suite) : le jumeau inversé sur l'exercice
+export function ZielSuchen() {
+  const [hebel, setHebel] = useState(() => HEBEL_WAHL.map((h) => h.id));
+  const [grenze, setGrenze] = useState(null);
+  const zu = betragVerborgen();
+  const b = useMemo(() => bildFuerProfil(zielBild({ hebel, obergrenze: zu ? null : grenze }), { geld: !zu }), [hebel, grenze, zu]);
+  const umschalten = (id) => setHebel(hebel.includes(id) ? hebel.filter((x) => x !== id) : [...hebel, id]);
+  return (
+    <div className="v2e-karte" data-anker="v2.szenarien.ziel">
+      <h3>{tt("Ziel: A und B halten, C dazu")}</h3>
+      <p className="v2e-leise">{tt("Was darf eingesetzt werden?")}</p>
+      <div className="v2e-wahl" role="group" aria-label={tt("Hebel")}>
+        {HEBEL_WAHL.map((h) => <button key={h.id} type="button" aria-pressed={hebel.includes(h.id)} data-hebel={h.id} onClick={() => umschalten(h.id)}>{tt(h.label)}</button>)}
+      </div>
+      {zu ? <p className="v2e-leise" data-geld-hinweis="">{tt(GELD_HINWEIS)}</p> : <>
+      <p className="v2e-leise">{tt("Bis zu welchem Betrag darfst du ohne neue Freigabe entscheiden?")}</p>
+      <div className="v2e-wahl" role="group" aria-label={tt("Kostengrenze")}>
+        {OBERGRENZEN.map((g) => <button key={String(g)} type="button" aria-pressed={grenze === g} data-grenze={g == null ? "keine" : g} onClick={() => setGrenze(g)}>{g == null ? tt("keine") : `${g} €`}</button>)}
+      </div></>}
+      <p data-ziel-satz=""><b>{tt(b.satz)}</b></p>
+      {b.varianten.map((v) => (
+        <div key={v.key} className="v2z-feld" data-variante={v.key}>
+          <div className="v2z-zeile"><span><b>{tt(v.titel)}</b> · {tt("deckt")} {v.deckt.join(", ")}</span><Chip z={v.zustand} /></div>
+          <p>{v.stunden} · {tt(v.bedingung)}</p>
+          <p><b>{v.kosten}</b>{v.mehr ? ` · ${tt(v.mehr)}` : ""}</p>
+          <p className="v2e-leise">{tt(v.mandat)}</p>
+          {v.haengtAn.length ? <p className="v2e-leise">{tt("hängt an")} {v.haengtAn.join(", ")}</p> : null}
+          {v.widersteht.length ? <p className="v2e-leise">{tt("hält auch, wenn")}: {v.widersteht.join(", ")}</p> : null}
+        </div>
+      ))}
+      {b.annahmen.map((a) => <p key={a} className="v2e-leise" data-annahme="">{tt(a)}</p>)}
+      {b.hinweise.map((h) => <p key={h} className="v2e-leise" data-hinweis="">{tt(h)}</p>)}
+      <p className="v2e-leise">{tt(b.preisquelle)}</p>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- Büro (données réelles, clé concept:v2_zwilling_echt_1218)
+// ---------------------------------------------------------------- Strategie 30/90 (plan réel chargé, même clé)
+const heuteIsoBerlin = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+
+const STRATEGIE_CSS = `[data-anker="v2.szenarien.strategie"] label{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+[data-anker="v2.szenarien.strategie"] input{min-height:2.75rem;width:8rem;max-width:100%;padding:0 .75rem;border:1px solid var(--linie);border-radius:.75rem;background:var(--flaeche);color:var(--tinte);font:inherit}
+[data-anker="v2.szenarien.strategie"] input:focus-visible{outline:.125rem solid var(--fokus,var(--akzent-tx));outline-offset:.125rem}`;
+
+export function StrategieEcht({ stand = undefined, heute = undefined }) {
+  const [horizont, setHorizont] = useState(30);
+  const [opt, setOpt] = useState(() => OPTION_WAHL.map((o) => ({ art: o.art, label: o.label, anzahl: 1, abTage: 14, kosten: "", funktion: "" })));
+  const [r, setR] = useState(null);
+  const setze = (i, feld, wert) => { setOpt(opt.map((o, j) => (j === i ? { ...o, [feld]: wert } : o))); setR(null); };
+  const rechnen = () => setR(strategieEcht(stand === undefined ? appStand() : stand, { heute: heute || heuteIsoBerlin(), horizontTage: horizont, optionen: opt }));
+  const funktionen = r && r.gelesen ? r.funktionen : [];
+  return (
+    <div className="v2e-karte" data-anker="v2.szenarien.strategie">
+      <style>{STRATEGIE_CSS}</style>
+      <h3>{tt("Einstellen oder schulen: was bringt es?")}</h3>
+      <p className="v2e-leise">{tt("Auf dem echten Plan, wie er in dieser Sitzung geladen ist. Jede Option bleibt eine Annahme.")}</p>
+      <div className="v2e-wahl" role="group" aria-label={tt("Zeitraum")}>
+        {[30, 90].map((t) => <button key={t} type="button" aria-pressed={horizont === t} data-horizont={t} onClick={() => { setHorizont(t); setR(null); }}>{`${t} ${tt("Tage")}`}</button>)}
+      </div>
+      {opt.map((o, i) => (
+        <div key={o.art} className="v2z-feld" data-option={o.art}>
+          <h3>{tt(o.label)}</h3>
+          <div className="v2e-wahl" role="group" aria-label={tt("Anzahl")}>
+            {[1, 2, 3].map((n) => <button key={n} type="button" aria-pressed={o.anzahl === n} data-anzahl={n} onClick={() => setze(i, "anzahl", n)}>{n}</button>)}
+          </div>
+          <div className="v2e-wahl" role="group" aria-label={tt("Verfügbar ab")}>
+            {AB_WAHL.map((t) => <button key={t} type="button" aria-pressed={o.abTage === t} data-ab={t} onClick={() => setze(i, "abTage", t)}>{`${tt("in")} ${t} ${tt("Tagen")}`}</button>)}
+          </div>
+          {funktionen.length ? <div className="v2e-wahl" role="group" aria-label={tt("Funktion")}>
+            {funktionen.map((fn) => <button key={fn} type="button" aria-pressed={(o.funktion || funktionen[0]) === fn} data-funktion={fn} onClick={() => setze(i, "funktion", fn)}>{fn}</button>)}
+          </div> : null}
+          {betragVerborgen() ? null : <label className="v2e-leise">{tt("Kosten in €, wenn bekannt")} <input type="number" min="0" inputMode="numeric" data-kosten={o.art} value={o.kosten} onChange={(e) => setze(i, "kosten", e.target.value)} /></label>}
+        </div>
+      ))}
+      <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-haupt="" data-geste="v2-strategie-rechnen" onClick={rechnen}>{tt("Auf dem Plan rechnen")}</button></div>
+      {r && !r.gelesen ? <p className="v2e-leise" data-strategie-nicht="">{tt(r.grund)}</p> : null}
+      {r && r.gelesen ? <div className="v2e-stapel" data-strategie-ergebnis="">
+        <p className="v2e-leise">{tt("Wochen gelesen")}: {r.abdeckung.gelesen.length} {tt("von")} {r.abdeckung.soll.length}{r.abdeckung.fehlt.length ? ` · ${tt("nicht geladen")}: ${r.abdeckung.fehlt.map(tagText).join(", ")}` : ""}</p>
+        <p><b>{tt("Ohne Option")}: {r.ergebnis.basisText}</b> · {r.stand.offenePosten} {tt("offene Posten im Plan")}</p>
+        {r.ergebnis.optionen.map((x) => (
+          <div key={x.id} className="v2z-zeile" data-option-ergebnis={x.art}>
+            <span><b>{tt(x.label)}</b> · +{stundenText(x.gewonnenMinuten)} {tt("ab")} {tagText(x.verfuegbarAb)}</span>
+            <span>{betragVerborgen() ? <span className="v2e-ng">{tt(NICHT_FREIGEGEBEN)}</span> : x.kosten.betrag == null ? <span className="v2e-ng">{tt("nicht gemessen")}</span> : <b>{x.kosten.text}</b>}</span>
+          </div>
+        ))}
+        {r.ergebnis.optionen.flatMap((x) => x.annahmen).filter((a, i, l) => l.indexOf(a) === i).map((a) => <p key={a} className="v2e-leise">{tt(a)}</p>)}
+        <p className="v2e-leise">{tt(r.ergebnis.hinweis)}</p>
+      </div> : null}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- Audit §09/§10 · 9.3 côte à côte (clé concept:v2_audit_zwilling_1218)
+const DREI_CSS = "@container v2e (min-width:60rem){.v2z-vier[data-drei]{grid-template-columns:repeat(3,minmax(0,1fr))}}";
+export function PlaeneNebeneinander() {
+  const b = useMemo(() => plaeneNebeneinander(plaeneRechnen()), []);
+  const zu = betragVerborgen();
+  const eur = (n) => `${Number(n).toLocaleString("de-DE")} €`;
+  return (
+    <div className="v2e-karte" data-anker="v2.szenarien.plaene">
+      <style>{DREI_CSS}</style>
+      <h3>{tt("Drei Pläne nebeneinander")}</h3>
+      <p className="v2e-leise" data-geld-hinweis={zu ? "" : undefined}>{tt(zu ? GELD_HINWEIS : PREISQUELLE)}</p>
+      <div className="v2z-vier" data-drei="">
+        {b.spalten.map((p) => (
+          <div key={p.id} className="v2z-feld" data-plan-spalte={p.id}>
+            <h3>{p.id} · {tt(p.name)}</h3>
+            {p.anwendbar ? <>
+              {zu ? <p className="v2z-wert v2e-ng">{tt(NICHT_FREIGEGEBEN)}</p> : <p className="v2z-wert">{eur(p.kosten)}</p>}
+              {zu ? null : <p className="v2e-leise">{p.gegenP0 == null ? tt("Referenz") : `${p.gegenP0 >= 0 ? "+" : "−"}${eur(Math.abs(p.gegenP0))} ${tt("gegenüber P0")}`}</p>}
+              <div className="v2z-zeile"><span>{tt("Std. möglich, wenn bestätigt")}</span><b>{tt(p.stunden)}</b></div>
+              <div className="v2z-zeile"><span>{tt("Teams")}</span><span>{p.teams.join(" · ")}</span></div>
+              <div className="v2z-zeile"><span>{tt("Fahrzeuge")}</span><span>{p.fahrzeuge.join(" · ")}</span></div>
+              <div className="v2z-zeile"><span>{tt("Noch zu bestätigen")}</span><span>{p.offen.map((x) => tt(x)).join(", ")}</span></div>
+            </> : <p className="v2z-wert v2e-ng">{tt("nicht anwendbar")}</p>}
+          </div>
+        ))}
+      </div>
+      <div className="v2e-stapel" data-lesung="">{(zu ? b.lesung.filter((l) => !/€/.test(l)) : b.lesung).map((l) => <p key={l}><b>{tt(l)}</b></p>)}</div>
+      {b.doppelt.map((d) => <p key={d} className="v2e-leise" data-doppelt="">{tt(d)}</p>)}
+    </div>
+  );
+}
+
 function Antwort({ f, zuTab, hier }) {
+  if (f.id === "plaene") return <PlaeneNebeneinander />;
+  if (f.id === "buero" && v2ZwillingEchtAn()) return <BueroEcht />;
+  if (f.id === "strategie" && v2ZwillingEchtAn()) return <StrategieEcht />;
   if (f.id === "krise") {
     if (!v2KriseAn()) return <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>;
     return hier ? <V2Krise /> : <p className="v2e-leise">{tt("Die Krise steht direkt darunter.")}</p>;
@@ -117,12 +265,18 @@ function Antwort({ f, zuTab, hier }) {
     return v2VergleichAn() ? <V2Vergleich /> : <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>;
   }
   if (f.id === "neu") return <NeueBaustelle />;
+  if (f.art === "krise-teil") {
+    if (!kriseVollAn()) return <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>;
+    return f.id === "belastung" ? <><style>{V2K_CSS}</style><KriseBelastung /></> : kriseFinitionAn() && !geldErlaubt() ? <Krise1640OhneGeld /> : <Krise1640 />;
+  }
+  if (f.id === "ziel" && f.art === "hier") return <ZielSuchen />;
   return <div className="v2e-karte" data-offen={f.id}><p className="v2e-leise">{tt(OFFEN_SATZ)}</p><p className="v2e-id">{f.kern}</p></div>;
 }
 
 function SzenarienInhalt({ zuTab = null, hier = false }) {
   const [wahl, setWahl] = useState(null);
-  const f = FRAGEN.find((x) => x.id === wahl) || null;
+  const fragen = fragenMitAudit(fragenListe(v2ZwillingSuiteAn()), v2AuditZwillingAn());
+  const f = fragen.find((x) => x.id === wahl) || null;
   return (
     <section className="v2e" aria-label={tt("Szenarien")} data-anker="v2.szenarien">
       <Stil />
@@ -132,7 +286,7 @@ function SzenarienInhalt({ zuTab = null, hier = false }) {
         <h2>{tt("Was willst du wissen?")}</h2>
         <UebungBand />
         <div className="v2z-fragen" role="group" aria-label={tt("Fragen")}>
-          {FRAGEN.map((x) => <button key={x.id} type="button" aria-pressed={wahl === x.id} data-frage={x.id} onClick={() => setWahl(wahl === x.id ? null : x.id)}>{tt(x.frage)}</button>)}
+          {fragen.map((x) => <button key={x.id} type="button" aria-pressed={wahl === x.id} data-frage={x.id} onClick={() => setWahl(wahl === x.id ? null : x.id)}>{tt(x.frage)}</button>)}
         </div>
       </div>
       {f ? <Antwort f={f} zuTab={zuTab} hier={hier} /> : null}

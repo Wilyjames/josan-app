@@ -1,7 +1,7 @@
 // ============================================================
 //  PLANSPIEL 1215 · SCÈNE DU BANC NAVIGATEUR (planspiel-1215-browser.test.js). « Mein Zwilling » d'hier remplacé par un
 //  bloc témoin (l'écran réel lit le serveur) ; la porte, la ville et la feuille de l'app sont les vraies.
-//  ?an=1 : clé AN ; ?pult=1 : clé du pupitre AN ; ?live=1 : clé du pouls AN ; ?bau=1 : clé des Baustellen AN (semaines, projets, carnet inventés) ; ?p=<profil> : le profil de la connexion ; ?dark=1 : sombre. DONNÉES INVENTÉES (l'Übungswelt de la ville).
+//  ?an=1 : clé AN ; ?pult=1 : clé du pupitre AN ; ?live=1 : clé du pouls AN ; ?bau=1 : clé des Baustellen AN (semaines, projets, carnet inventés) ; ?design=1 : clé du design premium AN ; ?innen=1 : clés des intérieurs AN ; ?p=<profil> : le profil de la connexion ; ?dark=1 : sombre. DONNÉES INVENTÉES (l'Übungswelt de la ville).
 // ============================================================
 import { createRoot } from "react-dom/client";
 import { css } from "../../../../../styles.js";
@@ -9,13 +9,17 @@ import { setDemo, sSet } from "../../../../../lib/storage.js";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { _readFromFuerBank } from "../../../../../data/backendFlag.js";
 import { mitPlanspiel } from "../../PlanspielTor.jsx";
+import { INNEN_SCHALTER } from "../../innen.js";
 
 const q = new URLSearchParams(location.search);
+// ?innen=1 (INTÉRIEURS 1218) : la clé du moteur (planspiel:innen_ansicht_1218) et les 18 clés de domaine AN ; le carnet des
+// Stammdaten porte alors aussi trois Mitarbeiter (inventés) ; ?innenAus=<domaine> laisse ce domaine AUS
+const INNEN_KARTE = Object.fromEntries(["planspiel:innen_ansicht_1218", ...Object.values(INNEN_SCHALTER).filter((k) => k !== `planspiel:innen_${q.get("innenAus")}_1218`)].map((k) => [k, "an"]));
 setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 // ?pult=1 (PUPITRE 1217) : clé planspiel:pupitre_1217 AN aussi — Steuerpult sous la ville, ville sans les anciens Abläufe (app.ohneAlt)
 // ?live=1 (JUMEAU LIVE 1218 · E2) : clé planspiel:jumeau_live_1218 AN aussi — le pouls et son bandeau
-const karte = q.get("an") === "1" ? { "concept:planspiel_1215": "an", ...(q.get("pult") === "1" ? { "planspiel:pupitre_1217": "an" } : {}), ...(q.get("live") === "1" ? { "planspiel:jumeau_live_1218": "an" } : {}), ...(q.get("bau") === "1" ? { "planspiel:baustellen_1218": "an" } : {}) } : {};
+const karte = q.get("an") === "1" ? { "concept:planspiel_1215": "an", ...(q.get("pult") === "1" ? { "planspiel:pupitre_1217": "an" } : {}), ...(q.get("live") === "1" ? { "planspiel:jumeau_live_1218": "an" } : {}), ...(q.get("bau") === "1" ? { "planspiel:baustellen_1218": "an" } : {}), ...(q.get("design") === "1" ? { "planspiel:design_premium_1218": "an" } : {}), ...(q.get("innen") === "1" ? INNEN_KARTE : {}) } : {};
 schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 const Gestern = () => <section className="tb-modul tb-mz" data-anker="mein-zwilling"><h2>Mein digitaler Zwilling</h2><p className="tb-hinweis">Was heute über deine Funktionen bei dir liegt.</p></section>;
@@ -30,7 +34,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 const montag = (k) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + k * 7); return iso(d); };
 const tagLeer = (sid, uhrzeit) => ({ uhrzeit, kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "", sid });
 const block = (kw, nr, titel, tage, personen) => ({ titles: Array.from({ length: 7 }, (_, i) => (tage.includes(i) ? titel : "")), days: Array.from({ length: 7 }, (_, i) => tagLeer(`${kw}-${nr}-${i}`, tage.includes(i) ? "07:00-15:30" : "")),
-  pers: personen.map((n) => ({ perDay: Object.fromEntries(tage.map((t) => [t, { gemeldet: n, funktion: "150" }])) })) });
+  pers: personen.map((n) => ({ perDay: Array.from({ length: 7 }, (_, t) => (tage.includes(t) ? { gemeldet: n, funktion: "150" } : { funktion: "", gemeldet: "", abgerechnet: "" })) })) });   // comme App.jsx : un tableau de 7 jours
 const PERS = ["Person A (erfunden)", "Person B (erfunden)", "Person C (erfunden)"];
 const woche = (k) => { const kw = `W${k + 3}`, b = [];
   b.push(block(kw, 0, "Nordring 12 (erfunden)", [0, 1, 2], PERS.slice(0, 2)));
@@ -38,7 +42,8 @@ const woche = (k) => { const kw = `W${k + 3}`, b = [];
   if (k === -2 || k === 1) b.push(block(kw, 30, "Ostbrücke (erfunden)", [1, 2], PERS.slice(1)));
   return { tag: `${kw}-erfunden`, monday: montag(k), blocks: b }; };
 const LEITSTAND = BAU ? { weeks: [-2, -1, 0, 1].map(woche), projekte: LEITUNG ? [{ id: "p1", titel: "Projekt Nord (erfunden)", baustellen: ["Nordring 12 (erfunden)", "Südtor (erfunden)"] }] : [], lvMeldungen: LEITUNG ? [] : null } : null;
-if (BAU) sSet("app:stammdaten", { baustellenAdr: { "Nordring 12 (erfunden)": "Musterweg 1, 12345 Musterstadt (erfunden)", "Altstadt (erfunden)": "Beispielplatz 2 (erfunden)" }, lohnsaetze: { 150: 99.99 } });
+if (BAU) sSet("app:stammdaten", { baustellenAdr: { "Nordring 12 (erfunden)": "Musterweg 1, 12345 Musterstadt (erfunden)", "Altstadt (erfunden)": "Beispielplatz 2 (erfunden)" }, lohnsaetze: { 150: 99.99 },
+  ...(q.get("innen") === "1" ? { mitarbeiter: PERS.map((name, i) => ({ id: `m${i + 1}`, name, stundenlohn: 99.99, adresse: "Geheimweg 9 (erfunden)" })) } : {}) });
 const laden = async () => ({
   ...(BAU ? { leitstand: LEITSTAND } : {}),
   soll: { soll: [{ ziel: "gesamt", wert: 0.88, einheit: "anteil" }], darf_regeln: LEITUNG },

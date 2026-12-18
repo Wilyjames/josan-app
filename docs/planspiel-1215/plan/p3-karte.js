@@ -210,13 +210,15 @@
       if (h > 34) kasten(x - 2, y - h - 1, fa * 0.36, fb * 0.36, 4 + r3 * 5, hell, z.ton); else if (h > 16 && r3 < 0.45) kasten(x + 3, y - h, fa * 0.24, fb * 0.24, 2.6, hell, z.ton); }
     // la lumière de la ville : un halo chaud sur chaque quartier, la brume en haut, la vignette
     g.globalCompositeOperation = "lighter"; VIERTEL.forEach((v, ort) => { const o = ORT[ort]; if (!o || v.n < 8) return; const r = 70 + Math.sqrt(v.n) * 17; if (!drin(o.x, o.y, r)) return; const h = g.createRadialGradient(o.x, o.y, 0, o.x, o.y, r); h.addColorStop(0, "rgba(255,190,120,.075)"); h.addColorStop(1, "rgba(255,190,120,0)"); g.fillStyle = h; g.fillRect(o.x - r, o.y - r, r * 2, r * 2); }); g.globalCompositeOperation = "source-over";
-    const dunst = g.createLinearGradient(0, 0, 0, H * 0.2); dunst.addColorStop(0, "rgba(9,30,44,.55)"); dunst.addColorStop(1, "rgba(9,30,44,0)"); g.fillStyle = dunst; g.fillRect(0, 0, W, H * 0.2);
+    // DESIGN PREMIUM 1218 (PL.design) : ni brume ni vignette — la ville nette jusqu'aux bords (le « voile » dont parlait le Chef)
+    if (!PL.design) { const dunst = g.createLinearGradient(0, 0, 0, H * 0.2); dunst.addColorStop(0, "rgba(9,30,44,.55)"); dunst.addColorStop(1, "rgba(9,30,44,0)"); g.fillStyle = dunst; g.fillRect(0, 0, W, H * 0.2); }
     [[0, 0, 110, 0, 1], [W, 0, W - 110, 0, 1], [0, 0, 0, 80, 0], [0, H, 0, H - 80, 0]].forEach(([x0, y0, x1, y1, hor]) => { const r = g.createLinearGradient(x0, y0, x1, y1); r.addColorStop(0, "#050D14"); r.addColorStop(1, "rgba(5,13,20,0)"); g.fillStyle = r; if (hor) g.fillRect(Math.min(x0, x1), 0, 110, H); else g.fillRect(0, Math.min(y0, y1), W, 80); });
-    const v = g.createRadialGradient(W / 2, H * 0.5, 760, W / 2, H * 0.5, 1700); v.addColorStop(0, "rgba(5,14,21,0)"); v.addColorStop(1, "rgba(5,14,21,.82)"); g.fillStyle = v; g.fillRect(0, 0, W, H);
+    if (!PL.design) { const v = g.createRadialGradient(W / 2, H * 0.5, 760, W / 2, H * 0.5, 1700); v.addColorStop(0, "rgba(5,14,21,0)"); v.addColorStop(1, "rgba(5,14,21,.82)"); g.fillStyle = v; g.fillRect(0, 0, W, H); }
   }
 
   // ---------- les branchements du système (SVG, par-dessus la ville) ----------
   const KNAPP = new Set(), WEG = new Set(); let entzerrNoetig = false;
+  let DECKEN = [], SCHIRM = null;   // DESIGN PREMIUM 1218 : les panneaux de verre posés sur la ville (p9-design.js) ; clé AUS : vide
   let host, cv, cache = null, S0 = 1, svg, welt, gLinie, gWeg, gLicht, gKreis, gOrt, gHaus, gChip, gFx, cam = { x: W / 2, y: H / 2, k: 0.5 }, ziel = null, einsatz = { l: 0, r: 0, o: 0, u: 0 }, HOERER = {}, gewaehlt = null, fokusSet = null, LOD = "", SKAL = 0, PROBE = null, schmutz = true, scharfNoetig = false, ruhe = 0;
   const bereitOrt = new Map(), CHIP = new Map(), ZST = new Map(), MARKEN = new Map(), PZEILE = new Map(); let LINIEN = [], gBezug = null, BEZUG = [];
   const an = (name, fn) => { (HOERER[name] = HOERER[name] || []).push(fn); };
@@ -429,6 +431,20 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
       for (const [id, c] of L) { let b = box(c, c.wv, c.hv, c.x0v, c.y0v); if (rang(id) > 0 && c.namev && trifft(b)) { KNAPP.add(id); const lg = ORT[id].lage; b = box(c, 34, 30, lg === "l" ? -34 : lg === "r" ? 0 : -17, lg === "o" ? -30 : lg === "u" ? 0 : -15); } if (app && rang(id) > 0 && trifft(b)) { WEG.add(id); continue; } gesetzt.push(b); if (c.pille && !KNAPP.has(id)) gesetzt.push(box(c, c.pille.w, c.pille.h, c.pille.x, c.pille.y)); } }
     CHIP.forEach((c, id) => { if (vor.has(id) !== KNAPP.has(id) || vorWeg.has(id) !== WEG.has(id)) chipMalen(id); if (WEG.has(id)) { c.g.style.display = "none"; if (c.stiel) c.stiel.style.display = "none"; } else if (vorWeg.has(id)) c.g.style.display = ""; }); entzerrNoetig = false;
     if (BAU_AN) bauNamenStellen();   // BAUSTELLEN 1218 : les noms se placent APRÈS les étiquettes (elles gardent la priorité)
+    if (DECKEN.length) deckenPruefen();   // DESIGN PREMIUM 1218
+  }
+  // DESIGN PREMIUM 1218 : une étiquette (ou un nom de Baustelle) qu'un panneau de verre couvre, même en partie, s'efface tant qu'il la
+  // couvre — jamais une étiquette coupée par le bord de l'en-tête, de la barre ou de la fiche ; elle revient dès qu'on la déplace.
+  // Les cadres viennent de p9-design.js (PL.karte.decken), en coordonnées de la scène ; la caméra, de setzen (SCHIRM).
+  function deckenPruefen() {
+    if (!SCHIRM) return; const [tx, ty, k] = SCHIRM;
+    const unter = (l, o, r, u) => DECKEN.some((d) => Math.min(tx + r * k, d.r) - Math.max(tx + l * k, d.l) > 0 && Math.min(ty + u * k, d.u) - Math.max(ty + o * k, d.o) > 0);
+    CHIP.forEach((c) => {
+      let l = c.ax + c.x0 * SKAL, o = c.ay + c.y0 * SKAL, r = c.ax + (c.x0 + c.w) * SKAL, u = c.ay + (c.y0 + c.h) * SKAL;
+      if (c.pille) { l = Math.min(l, c.ax + c.pille.x * SKAL); o = Math.min(o, c.ay + c.pille.y * SKAL); r = Math.max(r, c.ax + (c.pille.x + c.pille.w) * SKAL); u = Math.max(u, c.ay + (c.pille.y + c.pille.h) * SKAL); }
+      const weg = DECKEN.length > 0 && c.w > 0 && unter(l, o, r, u); c.g.classList.toggle("pl-unter", weg); if (c.stiel) c.stiel.classList.toggle("pl-unter", weg);
+    });
+    for (const n of BAU_NAMEN) n.g.classList.toggle("pl-unter", DECKEN.length > 0 && !!n.b && unter(n.b.l, n.b.o, n.b.r, n.b.u));
   }
   const chipsStellen = () => CHIP.forEach((c) => c.g.setAttribute("transform", `translate(${c.ax} ${c.ay}) scale(${SKAL.toFixed(3)})`));
 
@@ -487,7 +503,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     for (const n of BAU_NAMEN) {
       const w = n.w * sk, h = 21 * sk, y = n.y - 2 * sk, b = { l: n.x - w / 2, r: n.x + w / 2, o: y - h, u: y };
       const trifft = gesetzt.some((q) => Math.min(b.r, q.r) - Math.max(b.l, q.l) > 0 && Math.min(b.u, q.u) - Math.max(b.o, q.o) > 0);
-      n.g.style.display = trifft ? "none" : ""; if (trifft) continue;
+      n.g.style.display = trifft ? "none" : ""; n.b = trifft ? null : b; if (trifft) continue;
       gesetzt.push(b); n.g.setAttribute("transform", `translate(${n.x} ${f1(y)}) scale(${sk.toFixed(4)})`);
     }
   }
@@ -497,10 +513,11 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   const kMin = () => { const f = frei(); return Math.min(f.w / W, f.h / H) * 0.92; };
   function setzen() {
     const f = frei(), txx = einsatz.l + f.w / 2 - cam.x * cam.k, tyy = einsatz.o + f.h / 2 - cam.y * cam.k;
-    welt.setAttribute("transform", `translate(${txx.toFixed(2)} ${tyy.toFixed(2)}) scale(${cam.k.toFixed(4)})`);
+    welt.setAttribute("transform", `translate(${txx.toFixed(2)} ${tyy.toFixed(2)}) scale(${cam.k.toFixed(4)})`); SCHIRM = [txx, tyy, cam.k];
     const lod = cam.k < (svg.closest(".pl-in-app") ? 0.25 : 0.3) /* O12 : la scène de l'app est plus basse que la page validée, les noms restent jusqu'à 0,25 */ ? "0" : cam.k < 0.62 ? "a" : cam.k < 1.05 ? "b" : cam.k < 1.9 ? "c" : "d", neu = LOD !== lod; if (neu) { LOD = lod; svg.dataset.lod = lod; chipsMalen(); ruf("lod", lod); }
-    const s = Math.max(1, Math.min(cam.k < 0.3 ? 4.4 : 2.4, 0.8 / cam.k)); if (neu || Math.abs(s - SKAL) > 0.004) { SKAL = s; chipsStellen(); entzerren(); bezuegeStellen(); }
+    const s = Math.max(PL.design ? 0.2 : 1, Math.min(cam.k < 0.3 ? 4.4 : 2.4, 0.8 / cam.k));   /* DESIGN PREMIUM 1218 : de près, les étiquettes gardent leur taille à l'écran */ if (neu || Math.abs(s - SKAL) > 0.004) { SKAL = s; chipsStellen(); entzerren(); bezuegeStellen(); }
     if (BAU_AN && Math.abs(cam.k - BAU_K) > 0.002) bauNamenStellen();   // BAUSTELLEN 1218 : les noms gardent leur taille à l'écran
+    if (DECKEN.length) deckenPruefen();   // DESIGN PREMIUM 1218
     schmutz = true; ruf("kamera", cam); wecken();
   }
   function grenzen(c) { const f = frei(), k = Math.max(kMin(), Math.min(4.2, c.k)), hw = f.w / 2 / k, hh = f.h / 2 / k; const x = W <= hw * 2 ? W / 2 : Math.max(hw - 60, Math.min(W - hw + 60, c.x)), y = H <= hh * 2 ? H / 2 : Math.max(hh - 60, Math.min(H - hh + 60, c.y)); return { x, y, k }; }
@@ -523,7 +540,9 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   }
   const zuWelt = (cx, cy) => { const r = host.getBoundingClientRect(), f = frei(); return { x: (cx - r.left - einsatz.l - f.w / 2) / cam.k + cam.x, y: (cy - r.top - einsatz.o - f.h / 2) / cam.k + cam.y }; };
   const zuSchirm = (x, y) => { const f = frei(); return { x: einsatz.l + f.w / 2 + (x - cam.x) * cam.k, y: einsatz.o + f.h / 2 + (y - cam.y) * cam.k }; };
-  function zoomAn(cx, cy, faktor) { rahmenArt = null; const vor = zuWelt(cx, cy), k = Math.max(kMin(), Math.min(4.2, cam.k * faktor)); cam.k = k; const nach = zuWelt(cx, cy); cam.x += vor.x - nach.x; cam.y += vor.y - nach.y; cam = grenzen(cam); ziel = null; setzen(); }
+  function zoomAn(cx, cy, faktor) { const anschlag = cam.k >= 4.2 - 1e-6 && faktor > 1.02; rahmenArt = null; const vor = zuWelt(cx, cy), k = Math.max(kMin(), Math.min(4.2, cam.k * faktor)); cam.k = k; const nach = zuWelt(cx, cy); cam.x += vor.x - nach.x; cam.y += vor.y - nach.y; cam = grenzen(cam); ziel = null; setzen();
+    // INTÉRIEURS 1218 : au zoom maximal, zoomer encore sur un élément « entre » dedans (p6 : son univers, clé AN ; AUS : personne n'agit)
+    if (anschlag) { const t = document.elementFromPoint(cx, cy), o = t && t.closest ? t.closest(".o") : null; if (o && o.dataset.o) ruf("hinein", o.dataset.o); } }
   // la ville peinte : une image de toute la ville (faite une fois) suit la caméra ; dès qu'on s'arrête de près, la partie visible est repeinte nette
   function cacheBauen() { S0 = host.clientWidth < 700 ? 0.85 : 1.25; cache = document.createElement("canvas"); cache.width = Math.round(W * S0); cache.height = Math.round(H * S0); const g = cache.getContext("2d"); g.setTransform(S0, 0, 0, S0, 0, 0); stadtMalen(g, null); }
   function leinwand(scharf) {
@@ -689,6 +708,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     einsatz: (e) => { const f0 = frei(), x0 = einsatz.l + f0.w / 2, y0 = einsatz.o + f0.h / 2; einsatz = Object.assign({ l: 0, r: 0, o: 0, u: 0 }, e); const fn = frei(), x1 = einsatz.l + fn.w / 2, y1 = einsatz.o + fn.h / 2; if (x0 === x1 && y0 === y1) return;
       const dx = (x1 - x0) / cam.k, dy = (y1 - y0) / cam.k; cam = { x: cam.x + dx, y: cam.y + dy, k: cam.k }; if (ziel) { ziel.von = { x: ziel.von.x + dx, y: ziel.von.y + dy, k: ziel.von.k }; ziel.nach = grenzen(ziel.nach); } setzen(); },
     fokus, waehlen, zustand, marke, karteProbe, probeZeilen, bezuege, zuege, fakt, wecken: () => wecken(), gewaehlt: () => gewaehlt,
+    decken: (l) => { DECKEN = Array.isArray(l) ? l : []; deckenPruefen(); },   // DESIGN PREMIUM 1218 (p9-design.js)
     fxLeeren, fxSignal, fxKarte, fxHand, fxBlitz, fxZug, fxAlarm, fxFrist, gleisWeg, lauf, zugBau, ebeneFx: () => gFx, pause: (p) => { pausiert = !!p; wecken(); }, wecken,
     haus: (id) => HAUS.get(id) || null, hausName, zeileVon, viertel: (ort) => VIERTEL.get(ort) || { n: 0, fehlt: 0 }, haeuser: () => ZELLEN, frei: () => FREI, freiJe: () => FREI_Z,
     hausZeile: (n) => ZHAUS.get(n) || null,

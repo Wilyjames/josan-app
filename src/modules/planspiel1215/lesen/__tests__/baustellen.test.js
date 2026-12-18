@@ -153,7 +153,7 @@ describe("⑧ les dates de KW, à l'heure d'été et au changement d'année", ()
   });
 });
 
-describe("⑨ les noms des Mitarbeiter : pour le bureau seulement (règle de la Chefin, 18.12. 19:23)", () => {
+describe("⑨ les noms des Mitarbeiter : pour le bureau seulement (règle du Chef, 18.12. 19:23)", () => {
   const plan = [W("2026-12-14", "KW 51", [
     E("2026-12-14", "Nord (erfunden)", { person: "Person A (erfunden)" }),
     E("2026-12-15", "Nord (erfunden)", { person: "person  a (erfunden)", bestaetigt: false }),   // même personne, autre casse et blancs

@@ -54,7 +54,7 @@ export function PlanspielAusnahmen({ daten = null, drole = null, heute = "", onG
             <li key={`${x.id || x.titel}-${i}`} style={ZEILE} data-ton={x.ton}>
               <i aria-hidden="true" style={PUNKT(x.ton)} />
               <span style={{ minWidth: 0 }}><b style={{ overflowWrap: "anywhere" }}>{x.titel}</b>{x.grund ? <span style={{ display: "block", ...KLEIN, margin: 0 }}>{x.grund}</span> : null}<span style={{ display: "block", ...KLEIN, margin: 0 }}>{tt(x.quelle)}{x.profil ? ` · ${x.profil}` : ""}{x.stunden != null ? ` · ${wertText(x.stunden, "Std.")}` : ""}</span></span>
-              <button type="button" style={onGehZu ? KNOPF : GRAU} disabled={!onGehZu} data-geste="planspiel-ausnahme-oeffnen" onClick={() => onGehZu && onGehZu(x.geste)}>{tt("Öffnen")}</button>
+              <button type="button" style={onGehZu ? KNOPF : GRAU} disabled={!onGehZu} title={onGehZu ? "" : tt("Hier nicht zu öffnen")} data-geste="planspiel-ausnahme-oeffnen" onClick={() => onGehZu && onGehZu(x.geste)}>{tt("Öffnen")}</button>
             </li>
           ))}
         </ul>

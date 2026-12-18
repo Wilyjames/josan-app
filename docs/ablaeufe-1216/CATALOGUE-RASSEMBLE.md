@@ -9,11 +9,11 @@ Dissections rassemblées : **D1, D2, D3, D4, D5**. Pas encore livrées : aucune 
 |  | nombre |
 |---|---|
 | gestes des dissections (ids uniques) | 1797 |
-| Schritte du catalogue (un geste = un Schritt) | 1376 |
+| Schritte du catalogue (un geste = un Schritt) | 1375 |
 | … dont tirés d'une dissection | 1330 |
-| … dont tirés du scan | 46 |
+| … dont tirés du scan | 45 |
 | Schritte de paie (titre seul, gris) | 16 |
-| Abläufe (un profil chacun) | 534 |
+| Abläufe (un profil chacun) | 533 |
 | gestes du système (pas un Schritt) | 196 |
 | gestes sans écran de l'app (pas un Schritt) | 254 |
 | préférences d'appareil (techniques, pas un Schritt) | 1 |
@@ -50,11 +50,11 @@ Dissections rassemblées : **D1, D2, D3, D4, D5**. Pas encore livrées : aucune 
 | D3 | 212 |
 | D4 | 378 |
 | D5 | 57 |
-| scanner | 46 |
+| scanner | 45 |
 
 ## Écarts scanner ↔ dissections (tranchés)
 
-Le scan voit 456 gestes. **374** sont repris par une dissection (une ligne de leur fonction est citée).
+Le scan voit 455 gestes. **374** sont repris par une dissection (une ligne de leur fonction est citée).
 
 ### Du scan, classés techniques ou lectures par une dissection : 36 — TRANCHÉ : hors catalogue (la dissection a lu le code et dit pourquoi)
 
@@ -110,11 +110,11 @@ Le scan voit 456 gestes. **374** sont repris par une dissection (une ligne de le
 | `src/modules/tagesbericht/netzVorschlaege.js:437` | verlauf | `src/modules/tagesbericht/components/AutopilotTeile1215.jsx:19` | jedes | D2 |
 | `src/modules/zwillingRegler/verhalten/vorhersageRepository.js:36` | festhalten | `src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:32` | master | D5 |
 
-### Du scan, hors des dissections livrées : 38 — TRANCHÉ : gardés du scan jusqu'à la dissection qui les couvre
+### Du scan, hors des dissections livrées : 37 — TRANCHÉ : gardés du scan jusqu'à la dissection qui les couvre
 
 | en attente de | gestes |
 |---|---|
-| hors périmètre | 38 |
+| hors périmètre | 37 |
 
 ### Des dissections, absents du scan : 1319 — TRANCHÉ : gardés (la dissection a lu le code ; le scan est mécanique)
 

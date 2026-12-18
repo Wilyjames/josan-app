@@ -37,7 +37,7 @@ export default function GesendetBlatt({ eintrag: k = null, onClose = () => {}, t
                 </span>
               </span>
             </div>
-            {aenderungMoeglich(antrag, { nurLesen, schalter }) && <div className="mx-sub mx-sub-aenderung"><MaUrlaubAenderung antrag={antrag} name={name} toast={toast} nurLesen={nurLesen} schalter={schalter} /></div>}{gesendetZurueckZeigen(antrag, { nurLesen }) && <div className="mx-sub mx-sub-aenderung mx-sub-zurueck"><MaAntragZurueckziehen antrag={antrag} name={name} toast={toast} nurLesen={nurLesen} maId={maId} /></div>}{/* T40 : Urlaub accordé → « Änderung beantragen » ; AUS, vue empruntée, autre Antrag : rien. Le geste porte la MÊME ligne .mx-sub que l'entrée (marge 12/16 et filet du haut) : collé au bord sinon (capture nav37 p1-m5). */}
+            {aenderungMoeglich(antrag, { nurLesen, schalter }) && <div className="mx-sub mx-sub-aenderung"><MaUrlaubAenderung antrag={antrag} name={name} toast={toast} nurLesen={nurLesen} schalter={schalter} maId={maId} /></div>}{gesendetZurueckZeigen(antrag, { nurLesen }) && <div className="mx-sub mx-sub-aenderung mx-sub-zurueck"><MaAntragZurueckziehen antrag={antrag} name={name} toast={toast} nurLesen={nurLesen} maId={maId} /></div>}{/* T40 : Urlaub accordé → « Änderung beantragen » ; AUS, vue empruntée, autre Antrag : rien. Le geste porte la MÊME ligne .mx-sub que l'entrée (marge 12/16 et filet du haut) : collé au bord sinon (capture nav37 p1-m5). */}
           </div>
           <button type="button" className="mx-row" data-a="w-gesendet-zurueck" onClick={onClose}><span className="mx-tx"><b>{tt("Zurück")}</b></span></button>
         </div>
