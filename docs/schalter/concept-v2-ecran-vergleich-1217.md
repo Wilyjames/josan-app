@@ -4,6 +4,8 @@
 Lue par `src/modules/v2/ansicht/schalter.js` (`v2VergleichAn`) ; montée dans `src/modules/zwillingRegler/etape7/ReglerSeite.jsx`
 (onglet « Vergleich » de la Zwilling-Steuerung, ligne existante complétée), au-dessus du comparatif A/B d'aujourd'hui.
 
+**Profil** : Zwilling-Steuerung (`zwilling_regler`) : Seite über `zwilling_regler_garde` ; Regeln nur die Leitung (Geschäftsführung, Administrator, `zwilling_regler_leitung`).
+
 **Rückweg** : clé absente ou ≠ "an" → `V2Vergleich` rend `null` avant tout calcul : l'onglet est identique à l'octet.
 
 ## Ce que fait la clé (concept 9.3, 10.1, L4 ; maquette `#varianten`)

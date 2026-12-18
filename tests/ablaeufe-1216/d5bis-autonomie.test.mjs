@@ -19,8 +19,8 @@ const zeilenVon = (f) => { if (!zeilen.has(f)) zeilen.set(f, fs.existsSync(f) ? 
 const belege = (o) => [...JSON.stringify(o).matchAll(BELEG)].map((m) => [m[1], Number(m[2])]);
 
 describe("DISSECTION-5bis", () => {
-  it("LECTURE INTÉGRALE PROUVÉE sur les 621 fichiers des 12 lots", () => {
-    expect(listen.length).toBe(621);
+  it("LECTURE INTÉGRALE PROUVÉE sur les 620 fichiers des 12 lots", () => {   // 18.12 (B) : 621 − planspiel1215/lesen/verantwortung.js, effacé le 16.12 par 4541958b58
+    expect(listen.length).toBe(620);
     const aus = execFileSync("node", ["scripts/lecture/registre-pruefen.mjs", `${DISS}/d5bis/registre-lecture.json`, ...listen], { encoding: "utf8" });
     expect(aus).toContain("LECTURE INTÉGRALE PROUVÉE");
   });

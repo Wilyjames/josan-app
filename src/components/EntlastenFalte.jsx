@@ -40,7 +40,7 @@ export const ENTLASTEN_CSS = `
 .ef-gruppe>.ef[data-offen],.ef-gruppe>.ef[data-klein],.ef-gruppe>:not(.ef){grid-column:1/-1}
 .ef-gruss{position:relative;box-sizing:border-box;display:flex;flex-direction:column;gap:.35rem;width:100%;min-width:0;margin:0 0 var(--sp-4,1rem);padding:clamp(1.1rem,.7rem + 1.6vw,2rem) clamp(1.1rem,.6rem + 2.2vw,2.25rem);overflow:hidden;border:1px solid color-mix(in oklab,var(--akzent) 38%,var(--linie));border-radius:var(--r-l,1.25rem);background:radial-gradient(120% 160% at 100% 0%,color-mix(in oklab,var(--akzent) 24%,transparent) 0%,transparent 58%),linear-gradient(160deg,color-mix(in oklab,var(--akzent-weich) 85%,var(--flaeche)) 0%,var(--flaeche) 100%);box-shadow:0 1px 1px color-mix(in oklab,var(--tinte) 6%,transparent)}
 .ef-gruss::before{content:"";position:absolute;inset:0 auto 0 0;width:.3rem;background:var(--gold,var(--akzent))}
-.ef-gruss-t{margin:0;font-family:Inter,var(--font,system-ui),sans-serif;font-size:clamp(2.15rem,1.4rem + 2.4vw,2.9rem);font-weight:800;line-height:1.08;letter-spacing:-.025em;color:var(--tinte);overflow-wrap:anywhere}
+.ef-gruss-t{margin:0;font-family:var(--jf);font-size:clamp(2.15rem,1.4rem + 2.4vw,2.9rem);font-weight:800;line-height:1.08;letter-spacing:-.025em;color:var(--tinte);overflow-wrap:anywhere}
 .ef-gruss-name{color:var(--akzent-tx)}
 .ef-gruss-tag{font-size:clamp(1rem,.9rem + .35vw,1.2rem);font-weight:650;color:var(--tx-body,var(--tinte));font-variant-numeric:tabular-nums}
 .ef-gruss-satz{margin:0;font-size:var(--fs-md,1rem);font-weight:500;color:var(--tx-muted)}

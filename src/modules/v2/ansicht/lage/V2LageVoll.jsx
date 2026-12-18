@@ -1,0 +1,156 @@
+// ============================================================
+//  V2 · LAGE COMPLÈTE · V2LageVoll.jsx (plan 1217, V2-TERRAIN LOT 3) — la maquette du poste de direction (concept 10.2,
+//  maquette #lage) : en-tête (date, état des sources, Umfang ▾, Festgestellt | Prognose | Simulation), bloc « noch zu
+//  klären » (phrase, chiffre, davon fällig, trois gestes), Einsätze bereit / fragil / blockiert avec compteurs, volet
+//  « Ausgewählte Entscheidung », indicateurs (Basis Plan), chaîne des 7 maillons, frise Historie … 90 Tage, volet Experte.
+//  Clés : concept:v2_ecran_lage_1217 ET concept:v2_ecran_lage_voll_1218 (monté par V2LageKopf.jsx, ligne existante complétée).
+//  Données : datenWahl (concept:v2_echte_daten_1217) — copie de référence 17.2 ou `v2Lage` réel ; Simulation = TOUJOURS
+//  la copie avec renfort fictif, bandeau permanent. Rien n'est écrit, envoyé ni affecté.
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../../i18n.js";
+import { leitstandRechnen } from "../../../zwillingRegler/leitstandPremium/modell.js";
+import { lageKopf } from "../lageKopf.js";
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx";
+import { V2Dossier } from "../V2Dossier.jsx";
+import { v2DossierAn } from "../schalter.js";
+import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
+import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
+import { useLeser } from "../../anschluss/leserHook.js";
+import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";
+import { MODI, SIMULATION_BAND, perimeterListe, einsatzListe, entscheidung, kette7, offeneSchichten, kennzahlen, zeitleiste, experte } from "./modell.js";
+import { kopieVerdikte, simulationVerdikte, KOPIE_JETZT, KOPIE_STAND } from "./kopie.js";
+import { V2L_CSS } from "./stil.js";
+
+const SIM = <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M6 8h8M6 11h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>;
+
+/** La vue (pure pour les tests : tout arrive par props). */
+export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", onGehZu = null, dossierAn = false, startModus = "prognose" }) {
+  const [modus, setModus] = useState(startModus);
+  const [baustelle, setBaustelle] = useState("");
+  const [wahl, setWahl] = useState(null);
+  const [liste69, setListe69] = useState(null);
+  const [dossier, setDossier] = useState(false);
+  const sim = modus === "simulation";
+  const q = sim ? { verdikte: simulationVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND, kopf: null, quellen: {} } : quelle;
+  const k = useMemo(() => lageKopf(kette), [kette]);
+  const liste = useMemo(() => einsatzListe(q.verdikte, { modus, jetzt: q.jetzt, baustelle }), [q, modus, baustelle]);
+  const alle = liste.gruppen.flatMap((g) => g.eintraege);
+  const gewaehlt = alle.find((v) => v.id === wahl) || alle[0] || null;
+  const e = entscheidung(gewaehlt, { jetzt: q.jetzt });
+  const glieder = useMemo(() => kette7(kette, q.verdikte), [kette, q]);
+  const offen = useMemo(() => offeneSchichten(einsaetze, { heute }), [einsaetze, heute]);
+  const kz = useMemo(() => kennzahlen(q.verdikte), [q]);
+  const leiste = useMemo(() => zeitleiste(q.verdikte, { jetzt: q.jetzt, bis: q.bis }), [q]);
+  const ex = experte({ kopf: q.kopf, quellen: q.quellen, verdikte: q.verdikte, kopie: q.kopie, stand: q.stand });
+  const orte = perimeterListe(quelle.verdikte);
+  const zeig69 = liste69 && offen.gelesen ? offen.offen.filter((s) => liste69 === "alle" || s.ueberfaellig) : null;
+  return (
+    <section className="v2e v2l" aria-label={tt("Lage")} data-anker="v2.lage.voll" data-modus={modus}>
+      <V2Stil /><style>{V2L_CSS}</style>
+      <div className="v2e-karte v2e-neu" data-held="">
+        <NeuMarke />
+        <div className="v2l-kopf">
+          <div className="v2e-stapel" style={{ gap: ".25rem" }}>
+            <p className="v2e-ueber">{tt("Lage")}</p>
+            <div className="v2l-meta"><span data-v2l-stand="">{tt("Stand")}: {q.stand}</span><span>{tt("Umfang")}: {baustelle ? `${tt("Baustelle")} ${baustelle}` : tt("Unternehmen")}</span></div>
+          </div>
+          <div className="v2l-seg" role="group" aria-label={tt("Ansicht")}>
+            {MODI.map((m) => <button key={m.key} type="button" aria-pressed={modus === m.key} data-geste="v2l-modus" data-modus={m.key} onClick={() => { setModus(m.key); setWahl(null); }}>{tt(m.text)}</button>)}
+          </div>
+        </div>
+        {sim ? <p className="v2l-sim" role="note" data-v2l-simulation="">{SIM}{tt(SIMULATION_BAND)}</p> : null}
+        {q.kopie ? <KopieBand /> : null}
+        <details className="v2l-umfang"><summary>{tt("Umfang")}: {baustelle || tt("Unternehmen")}</summary>
+          <div className="v2l-chips" role="group" aria-label={tt("Umfang")}>
+            <button type="button" className="v2l-chip" aria-pressed={!baustelle} onClick={() => setBaustelle("")}>{tt("Unternehmen")}</button>
+            {orte.map((o) => <button key={o} type="button" className="v2l-chip" aria-pressed={baustelle === o} data-geste="v2l-umfang" onClick={() => setBaustelle(o)}>{tt("Baustelle")} {o}</button>)}
+          </div>
+        </details>
+        <div className="v2e-top">
+          <div className="v2e-stapel">
+            <p className="v2e-satz" data-v2-satz="" {...(k.gemessen ? {} : { "data-ton": "ungemessen" })}>{tt(k.satz)}</p>
+            <p className="v2e-leise"><span className="v2e-zahl">{tt(k.zahl)}</span> · {k.quote === "nicht gemessen" ? tt("nicht gemessen") : k.quote} · {tt("davon fällig")}: <span data-v2l-faellig="">{tt(offen.gelesen ? offen.faellig : "nicht gelesen")}</span></p>
+          </div>
+          <div className="v2e-reihe">
+            {onGehZu ? <button type="button" className="v2e-knopf" data-haupt="" data-geste="v2-schichten-pruefen" onClick={() => onGehZu({ view: "unbest", anker: null })}>{tt("Schichten prüfen")}</button> : null}
+            <button type="button" className="v2e-knopf" aria-pressed={liste69 === "alle"} data-geste="v2l-offen" disabled={!offen.gelesen} onClick={() => setListe69(liste69 === "alle" ? null : "alle")}>{tt("Offene Schichten")}</button>
+            <button type="button" className="v2e-knopf" aria-pressed={liste69 === "ueberfaellig"} data-geste="v2l-ueberfaellig" disabled={!offen.gelesen} onClick={() => setListe69(liste69 === "ueberfaellig" ? null : "ueberfaellig")}>{tt("Überfällige")}{offen.gelesen ? ` · ${offen.ueberfaellig}` : ""}</button>
+          </div>
+        </div>
+        {zeig69 ? (zeig69.length ? <ul className="v2l-offen" data-v2l-liste69={liste69}>{zeig69.map((s) => (
+          <li key={s.id}><span>{s.iso} · {tt("Baustelle")} {s.baustelle}</span><span>{s.stunden}{s.ueberfaellig ? <> · <b>{tt("überfällig")}</b></> : null}</span></li>))}</ul>
+          : <p className="v2l-leer" data-v2l-liste69={liste69}>{tt(liste69 === "ueberfaellig" ? "Keine überfällige Antwort." : "Keine offene Schicht.")}</p>) : null}
+        {!offen.gelesen ? <p className="v2e-leise">{tt("Einzelne Schichten nicht gelesen · Stornos stehen in « Schichten prüfen »")}</p> : null}
+      </div>
+
+      <div className="v2l-raster">
+        <div className="v2e-karte" data-v2l-einsaetze="">
+          <div className="v2l-kopf"><h3>{tt("Einsätze")}</h3><span className="v2e-leise">{liste.gesamt} · {tt(MODI.find((m) => m.key === modus).text)}</span></div>
+          {liste.leer ? <p className="v2l-leer">{tt(modus === "festgestellt" ? "Noch kein Einsatz begonnen in diesem Umfang." : "Kein Einsatz in diesem Umfang.")}</p> : null}
+          {liste.gruppen.map((g) => (
+            <div key={g.key} className="v2l-gruppe" data-gruppe={g.key}>
+              <h4>{tt(g.text)} <span className="v2l-zahl" data-v2l-zaehler={g.key}>{g.eintraege.length}</span></h4>
+              {g.eintraege.map((v) => (
+                <button key={v.id} type="button" className="v2l-zeile" aria-pressed={!!gewaehlt && gewaehlt.id === v.id} data-geste="v2l-einsatz" data-verdikt={v.id} onClick={() => setWahl(v.id)}>
+                  <VerdiktChip v={v} />
+                  <span><b>{tt("Baustelle")} {v.baustelle}</b><small>{[v.tag, v.team && tt(v.team)].filter(Boolean).join(" · ")}</small></span>
+                  <span className="v2e-id">{v.kurz}</span>
+                </button>
+              ))}
+            </div>
+          ))}
+        </div>
+        <aside className="v2l-volet" aria-label={tt("Ausgewählte Entscheidung")} data-v2l-volet={e ? e.id : ""}>
+          <p className="v2e-ueber">{tt("Ausgewählte Entscheidung")}</p>
+          {e ? <>
+            <div className="v2e-reihe"><VerdiktChip v={{ id: e.id, zustand: e.zustand }} /><b>{tt("Baustelle")} {e.ort}</b><span className="v2e-id">{e.kurz}</span></div>
+            <dl className="v2l-dl">
+              <dt>{tt("Zeit")}</dt><dd>{e.zeit || tt("nicht gelesen")}</dd>
+              <dt>{tt("Offene Rolle")}</dt><dd>{tt(e.rolle)}</dd>
+              <dt>{tt("Zeit bleibt")}</dt><dd data-v2l-frist="">{tt(e.frist)}</dd>
+              <dt>{tt("Zuständig · Vertretung")}</dt><dd>{tt(e.zustaendig)}</dd>
+              <dt>{tt("Reihenfolge")}</dt><dd>{tt(e.regel || "—")}</dd>
+            </dl>
+            {e.gruende.length ? <details><summary>{tt("Warum?")} ({e.gruende.length})</summary><ul>{e.gruende.map((x) => <li key={x}>{tt(x)}</li>)}</ul></details> : null}
+            <div className="v2e-quellen">{e.quellen.map((x) => <span key={x.k} className="v2e-chip" data-gelesen={x.s === "gelesen" ? "ja" : "nein"}>{tt(x.k)}: {tt(x.s)}</span>)}</div>
+            {dossierAn ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-haupt="" aria-expanded={dossier} data-geste="v2l-varianten" onClick={() => setDossier(!dossier)}>{tt(dossier ? "Varianten schließen" : "Varianten öffnen")}</button></div> : null}
+          </> : <p className="v2l-leer">{tt("Kein Einsatz ausgewählt.")}</p>}
+        </aside>
+      </div>
+      {dossier && dossierAn ? <V2Dossier zu={() => setDossier(false)} /> : null}
+
+      <div className="v2e-karte">
+        <h3>{tt("Kennzahlen")}</h3>
+        <div className="v2l-kz">{kz.map((x) => <div key={x.key} data-v2l-kz={x.key}><span className="v2e-leise">{tt(x.name)}</span><b>{tt(x.wert)}</b>{x.basis ? <small>{tt(x.basis)}</small> : null}</div>)}</div>
+        <h3>{tt("Kette der Stunde")}</h3>
+        <ol className="v2l-kette" style={{ listStyle: "none", margin: 0, padding: 0 }}>{glieder.map((g) => (
+          <li key={g.nr} className="v2l-glied" data-glied={g.nr} data-gemessen={g.gemessen ? "ja" : "nein"}><span>{g.nr} · {tt(g.label)}</span><b>{tt(g.wert)}</b>{g.zusatz ? <span>{tt(g.zusatz)}</span> : null}</li>))}</ol>
+        <h3>{tt("Zeitleiste")}</h3>
+        <div className="v2l-leiste" role="list">{leiste.map((h) => (
+          <div key={h.key} role="listitem" data-key={h.key} data-gelesen={h.gelesen ? "ja" : "nein"} title={tt(h.genau)}><span>{tt(h.text)}</span><b>{h.anzahl == null ? tt("nicht gelesen") : `${h.anzahl} ${tt(h.anzahl === 1 ? "Einsatz" : "Einsätze")}`}</b></div>))}</div>
+        <details className="v2l-ex" data-v2l-experte=""><summary>{tt("Experte")}</summary>
+          <dl className="v2l-dl"><dt>{tt("Version")}</dt><dd>{tt(ex.version)}</dd><dt>{tt("Fenster")}</dt><dd>{ex.fenster}</dd><dt>{tt("Stand")}</dt><dd>{ex.stand}</dd></dl>
+          <p className="v2e-leise">{tt("Angewandte Regeln")}</p><ul>{ex.regeln.map((r) => <li key={r}>{tt(r)}</li>)}</ul>
+          {ex.quellen.length ? <><p className="v2e-leise">{tt("Quellen")}</p><div className="v2e-quellen">{ex.quellen.map((x) => <span key={x.k} className="v2e-chip" data-gelesen={x.s === "gelesen" ? "ja" : "nein"}>{tt(x.k)}: {tt(x.s)}</span>)}</div></> : null}
+          <p className="v2e-leise">{tt("Objekte der Rechnung")}</p><ul>{ex.objekte.map((o) => <li key={o}>{o}</li>)}</ul>
+        </details>
+      </div>
+    </section>
+  );
+}
+
+/** Monté par V2LageKopf (clés AN). Les chiffres de la Lage : leitstandRechnen (kette, einsaetze), comme le haut de Lage. */
+export function V2LageVoll({ daten, faelle, heute, onGehZu = null }) {
+  const r = useMemo(() => { try { return leitstandRechnen(daten, faelle || [], heute, "woche"); } catch { return null; } }, [daten, faelle, heute]);
+  const stand = useAppStand();
+  const an = v2EchteDatenAn();
+  const leser = useLeser();   // V2-RACCORD 4g : la Lage passe le filtre des droits (sicht.js), relue quand la table change
+  const quelle = useMemo(() => datenWahl({
+    an: () => an,
+    fiktiv: () => ({ verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, bis: null, stand: KOPIE_STAND, kopf: null, quellen: {} }),
+    echt: () => { const tag = heuteIso(); const l = v2LageFuerLeser(stand, { heute: tag, leser }); const jetzt = Math.floor(Date.now() / 60000);
+      return { verdikte: l.verdikte, kopie: false, jetzt, bis: null, stand: l.kopf ? l.kopf.datum : null, kopf: l.kopf, quellen: l.quellen || {} }; },
+  }).daten, [an, stand, leser]);
+  return <LageVollAnsicht quelle={quelle} kette={r ? r.kette : null} einsaetze={r && Array.isArray(r.einsaetze) ? r.einsaetze : null} heute={heute} onGehZu={onGehZu} dossierAn={v2DossierAn()} />;
+}

@@ -14,7 +14,7 @@
 //  Fichier PUR sauf la lecture de la carte des clés (schalterKarte.js, lui-même pur) et la RPC de lecture V3 (import dynamique).
 // ============================================================
 import { schalterAn } from "../schalterKarte.js";
-import { VERNETZUNG_SCHALTER, QUELLE_TEXT, STUFE_MAX, stufeFuer, netzDeckel } from "./stufe.js";   // LOT 56 : le pont n'est plus importé ici (ROUGES 1218, lecteur pur : pontHoerer.js charge pont.js qui tire supabase) ; backendFlag.konfigSetzen l'appelle
+import { VERNETZUNG_SCHALTER, QUELLE_TEXT, STUFE_MAX, stufeFuer, netzDeckel } from "./stufe.js";   // LOT 56 : le pont n'est plus importé ici (garde H4 ④) — posé par leserRpc.js via vernetzungKarteHoererSetzen
 
 export const LESER_SCHALTER = "vernetzung:leser_1217";
 export const SCHUTZ_SCHALTER = "vernetzung:schutz_regler_1217";   // V3
@@ -24,9 +24,9 @@ export const EREIGNIS_SCHALTER = "vernetzung:ereignis_1217";   // V7
 /** V8 (une clé par domaine) : les trous comblés par des données (suites ajoutées, fins de chaîne confirmées). */
 export const lueckenSchalter = (domaene) => `vernetzung:luecken_${domaene}_1217`;
 
-let karte = (k) => schalterAn(k); let rpcStandard = null;   // C21 (17.12) : l'appel serveur par défaut, posé par leserRpc.js (couche d'I/O de l'app) ; ce fichier n'importe plus src/supabase.js
+let karte = (k) => schalterAn(k); let rpcStandard = null; let karteHoerer = null;   // C21 (17.12) : l'appel serveur par défaut, posé par leserRpc.js (couche d'I/O de l'app) ; ce fichier n'importe plus src/supabase.js
 /** Bancs seulement : remplace le lecteur de la carte (null = le vrai). */
-export function vernetzungLeserKarteSetzen(f) { karte = typeof f === "function" ? f : (k) => schalterAn(k); } export function vernetzungRpcSetzen(f) { rpcStandard = typeof f === "function" ? f : null; }   // C21
+export function vernetzungLeserKarteSetzen(f) { karte = typeof f === "function" ? f : (k) => schalterAn(k); } export function vernetzungRpcSetzen(f) { rpcStandard = typeof f === "function" ? f : null; } export function vernetzungKarteHoererSetzen(f) { karteHoerer = typeof f === "function" ? f : null; }   // C21 · H4 ④ (18.12) : l'oreille du pont, posée par la couche d'I/O
 function an(k) { try { return karte(k) === true; } catch { return false; } }
 
 /** V5 : vrai si la maîtresse ET la clé des exécuteurs communs sont « an » (src/lib/vernetzung/ausfuehren.js). */
@@ -111,7 +111,7 @@ let karteSchutz = false;
 /** Appelé à chaque carte des clés (backendFlag.konfigSetzen). Clé V3 AUS : rien lu, valeurs oubliées. Passage à AN : une
  *  lecture ; ensuite relue à chaque carte seulement si V2 (vernetzung:leser_1217) est AN aussi. Hors navigateur : rien. */
 export function vernetzungKarteGekommen(karte, laden = schutzReglerLaden) {
-  ketteKarteGekommen(karte);   // V4 : ses propres règles (hors navigateur : rien) · LOT 56 : le pont (vernetzung:pont_1218) est appelé par backendFlag.konfigSetzen, juste après
+  ketteKarteGekommen(karte); if (karteHoerer) karteHoerer(karte);   // LOT 56 : le pont (vernetzung:pont_1218) · V4 : ses propres règles (hors navigateur : rien)
   const jetzt = !!karte && typeof karte === "object" && karte[VERNETZUNG_SCHALTER] === "an" && karte[SCHUTZ_SCHALTER] === "an";
   if (!jetzt) { if (karteSchutz) schutzReglerSetzen(null); karteSchutz = false; return null; }
   const erstes = !karteSchutz;

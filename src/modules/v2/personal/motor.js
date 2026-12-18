@@ -20,7 +20,8 @@
 //                 entier est UNE équipe indivisible) ; `teilbar: true` (kern) : chaque poste compte seul.
 //   ressourcen  : Ressource[] typ "person" ; eigenschaften :
 //                   funktionen  { [funktion]: { gueltig: Segment[], offen?: Segment[], abgelaufen?: Segment[],
-//                                 gesperrt?: Segment[] (dossier personnel `maPlanbar` : non einsetzbar) } }
+//                                 gesperrt?: Segment[] (dossier personnel `maPlanbar` : non einsetzbar),
+//                                 fehlt?: Segment[] (LOT 4g : titre absent, non bloquant ; avec `offen`) } }
 //                               | null (registre non lu → candidat « zu bestätigen ») ;
 //                   sperren     Segment[]  (absence/Schulung : l'EXISTENCE seule, jamais le motif) ;
 //                   nein        Segment[]  (Verfügbarkeit « nein ») ;
@@ -37,6 +38,7 @@
 //   regeln      : { ruheMinuten = 660 } ; grenzeKnoten : borne de la recherche (défaut 200 000).
 // ============================================================
 import { istSegment, ueberlappt, enthaelt, minutenEinmal, stundenText, verdikt, datenFehlen, ZUSTAENDE } from "../kern/index.js";
+import { durchsuchen } from "../ziel/loeser.js";   // Lot F2 : le parcours est le solveur commun (même que ziel/suche, resilienz/ersatz)
 
 /** Les trois états du contrat (kern/vertrag.js `ZUSTAENDE`), nommés. */
 export const ZUSTAND = Object.freeze({ BEREIT: ZUSTAENDE[0], ZU_BESTAETIGEN: ZUSTAENDE[1], NICHT_MOEGLICH: ZUSTAENDE[2] });
@@ -58,6 +60,8 @@ export const GRUND = Object.freeze({
   DOSSIER_GESPERRT: "DOSSIER_GESPERRT",
   SCHEIN_NICHT_GELESEN: "SCHEIN_NICHT_GELESEN",
   NACHWEIS_OFFEN: "NACHWEIS_OFFEN",
+  NACHWEIS_ABGELAUFEN_OFFEN: "NACHWEIS_ABGELAUFEN_OFFEN",
+  NACHWEIS_FEHLT_OFFEN: "NACHWEIS_FEHLT_OFFEN",
   GESPERRT: "GESPERRT",
   NICHT_VERFUEGBAR: "NICHT_VERFUEGBAR",
   VERFUEGBARKEIT_OFFEN: "VERFUEGBARKEIT_OFFEN",
@@ -75,6 +79,8 @@ const GRUND_TEXT = {
   DOSSIER_GESPERRT: (f) => `laut Personalakte für ${f} nicht einsetzbar`,
   SCHEIN_NICHT_GELESEN: () => "Qualifikationen nicht gelesen",
   NACHWEIS_OFFEN: (f) => `Nachweis für ${f} noch nicht geprüft`,
+  NACHWEIS_ABGELAUFEN_OFFEN: (f) => `Nachweis für ${f} abgelaufen – laut App nicht gesperrt, bitte bestätigen`,
+  NACHWEIS_FEHLT_OFFEN: (f) => `kein Nachweis für ${f} erfasst – laut App nicht gesperrt, bitte bestätigen`,
   GESPERRT: () => "in diesem Zeitraum nicht einsetzbar",
   NICHT_VERFUEGBAR: () => "hat für diesen Tag „nein“ erklärt",
   VERFUEGBARKEIT_OFFEN: () => "Verfügbarkeit nicht erklärt",
@@ -88,7 +94,7 @@ const GRUND_TEXT = {
 export const grundText = (code, funktion = "", ruhe = RUHE_STANDARD) => (GRUND_TEXT[code] ? GRUND_TEXT[code](funktion, ruhe) : code);
 
 /** Les motifs qui ne rejettent pas : le candidat est admissible « sous réserve ». */
-const UNSICHER = new Set([GRUND.SCHEIN_NICHT_GELESEN, GRUND.NACHWEIS_OFFEN, GRUND.VERFUEGBARKEIT_OFFEN, GRUND.VERSTAERKUNG_FIKTIV]);
+const UNSICHER = new Set([GRUND.SCHEIN_NICHT_GELESEN, GRUND.NACHWEIS_OFFEN, GRUND.NACHWEIS_ABGELAUFEN_OFFEN, GRUND.NACHWEIS_FEHLT_OFFEN, GRUND.VERFUEGBARKEIT_OFFEN, GRUND.VERSTAERKUNG_FIKTIV]);
 
 const istArr = Array.isArray;
 const segs = (x) => (istArr(x) ? x.filter(segmentGueltig) : []);
@@ -173,7 +179,11 @@ function kandidatPruefen(person, slot, beschaeftigt, ruhe) {
     if (!q) nein.push(GRUND.FUNKTION_FEHLT);
     else if (segs(q.gesperrt).some((x) => ueberlappt(x, seg))) nein.push(GRUND.DOSSIER_GESPERRT);
     else if (abgedeckt(seg, segs(q.gueltig))) { /* gültig */ }
-    else if (abgedeckt(seg, [...segs(q.gueltig), ...segs(q.offen)])) vorbehalt.push(GRUND.NACHWEIS_OFFEN);
+    else if (abgedeckt(seg, [...segs(q.gueltig), ...segs(q.offen)])) {
+      // LOT 4g : titre périmé / absent que l'app ne bloque pas → admissible, avec la remarque qui dit pourquoi
+      vorbehalt.push(segs(q.abgelaufen).some((s) => ueberlappt(s, seg)) ? GRUND.NACHWEIS_ABGELAUFEN_OFFEN
+        : segs(q.fehlt).some((s) => ueberlappt(s, seg)) ? GRUND.NACHWEIS_FEHLT_OFFEN : GRUND.NACHWEIS_OFFEN);
+    }
     else if (segs(q.abgelaufen).some((s) => ueberlappt(s, seg)) || segs(q.gueltig).some((s) => ueberlappt(s, seg))) nein.push(GRUND.SCHEIN_ABGELAUFEN);
     else nein.push(GRUND.FUNKTION_FEHLT);
   }
@@ -215,8 +225,6 @@ function suchen({ slots, teams, fest, kandidaten, ruhe, grenze }) {
   }
   const leerProTeam = new Map(teams.map((t) => [t.key, 0]));
   const teamVon = new Map(slots.map((s) => [s.key, s.teamKey]));
-  let knoten = 0;
-  let abgebrochen = false;
   let best = null;
   let bestScore = null;
 
@@ -238,30 +246,29 @@ function suchen({ slots, teams, fest, kandidaten, ruhe, grenze }) {
     for (const x of personSegs.get(rid) || []) if (konflikt(slot.segment, x.segment, ruhe)) return false;
     return true;
   };
-  const tiefe = (i, gefuellt, sicher) => {
-    if (abgebrochen) return;
-    if (++knoten > grenze) { abgebrochen = true; return; }
-    if (i === offen.length) {
-      const sc = score(gefuellt, sicher);
-      if (!bestScore || besser(sc, bestScore)) { bestScore = sc; best = new Map(belegung); }
-      return;
-    }
-    if (bestScore && !besser(obergrenze(gefuellt, sicher, offen.length - i), bestScore)) return;
-    const slot = offen[i];
-    for (const k of kandidaten.get(slot.key)) {
-      if (!passt(k.rid, slot)) continue;
+  let gefuellt = gefuellt0, sicher = sicher0;              // compteurs du chemin courant (le solveur commun pose et enlève)
+  const { knoten, abgebrochen } = durchsuchen({
+    tiefe: offen.length,
+    kandidaten: (i) => kandidaten.get(offen[i].key),
+    frei: (i, k) => passt(k.rid, offen[i]),
+    setzen: (i, k) => {
+      const slot = offen[i];
       belegung.set(slot.key, { rid: k.rid, sicher: k.sicher });
       const l = personSegs.get(k.rid) || []; l.push({ segment: slot.segment, engagementId: slot.engagementId }); personSegs.set(k.rid, l);
-      tiefe(i + 1, gefuellt + 1, sicher + (k.sicher ? 1 : 0));
-      l.pop(); belegung.delete(slot.key);
-      if (abgebrochen) return;
-    }
-    const t = teamVon.get(slot.key);
-    leerProTeam.set(t, leerProTeam.get(t) + 1);
-    tiefe(i + 1, gefuellt, sicher);
-    leerProTeam.set(t, leerProTeam.get(t) - 1);
-  };
-  tiefe(0, gefuellt0, sicher0);
+      gefuellt += 1; if (k.sicher) sicher += 1;
+    },
+    loesen: (i, k) => { personSegs.get(k.rid).pop(); belegung.delete(offen[i].key); gefuellt -= 1; if (k.sicher) sicher -= 1; },
+    blatt: () => {
+      const sc = score(gefuellt, sicher);
+      if (!bestScore || besser(sc, bestScore)) { bestScore = sc; best = new Map(belegung); }
+    },
+    schranke: (i) => !!bestScore && !besser(obergrenze(gefuellt, sicher, offen.length - i), bestScore),
+    leer: {
+      rein: (i) => { const t = teamVon.get(offen[i].key); leerProTeam.set(t, leerProTeam.get(t) + 1); },
+      raus: (i) => { const t = teamVon.get(offen[i].key); leerProTeam.set(t, leerProTeam.get(t) - 1); },
+    },
+    grenze,
+  });
   return { belegung: best || new Map(fest), vollstaendig: !abgebrochen, knoten };
 }
 

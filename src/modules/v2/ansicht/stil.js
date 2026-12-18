@@ -45,7 +45,7 @@ export const V2E_CSS = `
 .v2e-vd[data-zustand=zu_bestaetigen]{color:var(--st-warn);border-color:var(--st-warn);background:var(--st-warn-fl)}
 .v2e-vd[data-zustand=nicht_moeglich]{color:var(--st-gefahr);border-color:var(--st-gefahr);background:var(--st-gefahr-fl)}
 button.v2e-vd{cursor:pointer}
-.v2e-id{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--fs-xs);color:var(--tx-muted);letter-spacing:.02em}
+.v2e-id{font-family:var(--jf-mono);font-size:var(--fs-xs);color:var(--tx-muted);letter-spacing:.02em}
 .v2e-block{display:flex;flex-direction:column;gap:.375rem;padding:.75rem .875rem;border:1px solid var(--linie-weich);border-radius:.875rem;background:var(--grund)}
 .v2e-block ul{margin:0;padding-left:1.125rem;display:flex;flex-direction:column;gap:.25rem;font-size:var(--fs-sm);color:var(--tx-body,var(--tinte))}
 .v2e-quellen{display:flex;flex-wrap:wrap;gap:.25rem}

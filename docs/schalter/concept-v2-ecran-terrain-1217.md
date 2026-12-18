@@ -6,6 +6,8 @@ Lue par `src/modules/v2/ansicht/terrain/schalter.js` (`terrainAn`). Trois hôtes
 - `src/modules/v2/ansicht/V2LageKopf.jsx` (Lage, haut V2) : ligne `return <Inhalt …/>` → `v2TerrainLeitungDazu(…)` (Leitstand.jsx reste à l'octet ; les cartes de la Lage demandent aussi concept:v2_ecran_lage_1217) ;
 - `src/modules/v2/ansicht/planHost.jsx` (Wochenplan) : ligne du rendu → `v2TerrainLeitungDazu(…)`.
 
+**Profil** : Mitarbeiter (Heute, `MaHeute.jsx`) für die eigenen Änderungen ; Leitung über die Hosts Lage (Geschäftsführung, Administrator) und Wochenplan (Ansicht „plan“).
+
 **Rückweg** : clé absente ou ≠ "an" → les relais rendent l'élément de l'hôte LUI-MÊME (même objet) : rien monté, rien lu.
 
 ## Ce que fait la clé

@@ -49,8 +49,15 @@ const motorPorten = {
   netzJa: async ({ entwurf }) => { Object.assign(netz.einstellungen.werte, entwurf.werte); for (const [k, v] of Object.entries(entwurf.stufen)) { const [art, element, aktion] = k.split("|"); const z = netz.stufen.find((x) => x.art === art && x.element === element); if (z) z.stufe = v; else netz.stufen.push({ art, element, aktion, stufe: v }); } netz.einstellungen.version += 1; return { version: netz.einstellungen.version }; },
   netzZurueck: async () => ({ version: netz.einstellungen.version + 1 }),
 };
-window.PULT_BANK = { stufen, autopilot, netz };
-const PultMitDaten = ({ profil }) => <Pupitre start={daten} profil={profil} {...(REGELN || MOTOR || STOPP ? { lesen: async () => lesenJetzt() } : {})} {...(REGELN ? { regelnAn: () => true, porten } : {})} {...(MOTOR ? { motorAn: () => true, motorPorten } : {})} {...(STOPP ? { stoppAn: () => true, stoppPorten: porten } : {})} />;
+// LOT 5 : le Stopp dur, en mémoire (une ligne par Bereich stoppé ; rien d'autre ne change)
+const gestoppt = {};
+const stoppPorten = {
+  stoppLesen: async () => ({ an: true, gestoppt: { ...gestoppt }, darf: PROFIL === "chefin" }),
+  stoppSetzen: async ({ bereich, grund }) => { gestoppt[bereich] = { seit: "2026-12-18T13:05:00Z", grund }; return { bereich, gestoppt: true, neu: true }; },
+  stoppAufheben: async ({ bereich }) => { delete gestoppt[bereich]; return { bereich, gestoppt: false, neu: true }; },
+};
+window.PULT_BANK = { stufen, autopilot, netz, gestoppt };
+const PultMitDaten = ({ profil }) => <Pupitre start={daten} profil={profil} {...(REGELN || MOTOR || STOPP ? { lesen: async () => lesenJetzt() } : {})} {...(REGELN ? { regelnAn: () => true, porten } : {})} {...(MOTOR ? { motorAn: () => true, motorPorten } : {})} {...(STOPP ? { stoppAn: () => true, stoppPorten } : {})} />;
 const Gestern = () => <section className="tb-modul tb-mz" data-anker="mein-zwilling"><h2>Mein digitaler Zwilling</h2></section>;
 const laden = async () => ({ soll: { soll: [], darf_regeln: true }, regler: { fristen: [], matrix: [], darf_regeln: true }, selbst: { global: 2, bereiche: [], darf: true }, meinZwilling: { schritte: [] } });
 const Tor = mitPlanspiel(Gestern, { akteur: () => ({ name: "Person A", drole: PROFIL }), laden, pult: PultMitDaten });

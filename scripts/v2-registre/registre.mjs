@@ -15,13 +15,14 @@
 //     depuis la sortie de `qfull.mjs <ref> "select value from public.app_config where key='read_from'"` (lecture seule) ;
 //   · optionnel : --c26 <rapport C26 .md> (verdict de couverture par section, fenêtre C) et --tests <r-utc.txt,r-ber.txt>
 //     (sorties de run-tests.sh « fichier :: Tests n passed (n) »).
-//  Usage : node scripts/v2-registre/registre.mjs [--prod origin/reprise/pose-1217-j] [--integration origin/reprise/pose-1217-k]
+//  Usage : node scripts/v2-registre/registre.mjs [--prod origin/reprise/pose-1217-k] [--integration origin/reprise/pose-1217-l]   (défauts : la k en prod depuis le 18.12, la l en intégration)
 //          [--c26 f.md] [--tests a.txt,b.txt] [--check]
 //  --check : n'écrit rien ; code 1 si docs/v2-1216/REGISTRE-LIVRAISON.md n'est pas à jour.
 // ============================================================
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join, relative, basename } from "node:path";
 import { execFileSync } from "node:child_process";
+import { ALLE as RECETTE_FAELLE, geprueft } from "../../src/modules/v2/recette/katalog.js";
 
 const R = new URL("../../", import.meta.url).pathname.replace(/\/$/, "");
 const V2 = join(R, "src/modules/v2");
@@ -61,8 +62,8 @@ if (process.argv.includes("--schnappschuss")) {
 }
 
 // ---------- entrées ----------
-const PROD = arg("--prod", "origin/reprise/pose-1217-j");
-const INTEG = arg("--integration", "origin/reprise/pose-1217-k");
+const PROD = arg("--prod", "origin/reprise/pose-1217-k");
+const INTEG = arg("--integration", "origin/reprise/pose-1217-l");
 const rf = existsSync(RF) ? JSON.parse(lies(RF)) : null;
 const konzept = lies(join(R, "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md"));
 const SEKTIONEN = [...konzept.matchAll(/^### (\d{1,2})\.(\d) (.+)$/gm)].map((m) => ({ nr: `${Number(m[1])}.${m[2]}`, titel: m[3].replace(/\*/g, "").trim() }));
@@ -108,7 +109,7 @@ const HOSTS = alleDateien(join(R, "src"), (p) => istCode(p) && !p.startsWith(V2)
 const testErgebnis = new Map();
 for (const f of (arg("--tests", "") || "").split(",").filter(Boolean)) {
   for (const z of lies(f).split("\n")) {
-    const m = z.match(/^(\S+)\s+::\s+Tests\s+(.*)$/);
+    const m = z.match(/^(\S+)\s+::\s+(?:Test Files\s+.*?\s+)?Tests\s+(.*)$/);   // LOT 3c : « Test Files … » peut précéder
     if (m) { const k = m[1].replace(/^.*?(src\/)/, "$1"); testErgebnis.set(k, [...(testErgebnis.get(k) || []), m[2].trim()]); }
   }
 }
@@ -118,7 +119,7 @@ for (const z of lies(arg("--c26", "") || "/dev/null").split("\n")) {
   if (c.length > 9 && /^\d/.test(c[1])) c26.set(c[1], c[8]);
 }
 
-function funktion({ id, dateien, tests, schluessel }) {
+function funktion({ id, dateien, tests, schluessel, dir = null }) {
   const code = dateien.map(rel), bank = tests.map(rel);
   const text = dateien.filter((d) => !(d.endsWith("/ansicht/schalter.js") && schluessel.length === 1 && schluessel[0].includes("v2_ecran_"))).map(lies).join("\n");
   const abh = [...new Set([...text.matchAll(KEY_RE)].map((m) => m[1]))].filter((k) => !schluessel.includes(k) && /_1[12]\d\d$/.test(k)).sort();
@@ -126,7 +127,9 @@ function funktion({ id, dateien, tests, schluessel }) {
   const ficheText = fiches.map((k) => lies(fiche(k))).join("\n");
   // le profil autorisé : seulement une ligne de la fiche qui parle de droit ou de profil (jamais une simple mention)
   const ROLLE = /Geschäftsführung|\bGF\b|Disposition|Projektmanager|Teamleiter|Leitung|tous les profils|alle Profile/g;
-  const profil = [...new Set(ficheText.replace(/\s*\n\s*/g, " ").split(/[.;](?:\s|$)/).filter((l) => /profil|rolle|darf|seule?\b|\bnur |réservé|droit|recht/i.test(l)).flatMap((l) => l.match(ROLLE) || []))];
+  // d'abord la ligne explicite « **Profil** : … » de la fiche (posée seulement là où le code le prouve, V2-RECETTE 18.12)
+  const profilZeilen = [...new Set(fiches.map((k) => (lies(fiche(k)).match(/^\*\*Profil\*\* : (.+)$/m) || [])[1]).filter(Boolean))];
+  const profil = profilZeilen.length ? profilZeilen : [...new Set(ficheText.replace(/\s*\n\s*/g, " ").split(/[.;](?:\s|$)/).filter((l) => /profil|rolle|darf|seule?\b|\bnur |réservé|droit|recht/i.test(l)).flatMap((l) => l.match(ROLLE) || []))];
   const mig = [...new Set(schluessel.flatMap(migrationenFuer))];
   const hosts = HOSTS.filter((h) => dateien.some((d) => h.t.includes(`v2/${relative(V2, d).replace(/\.jsx?$/, "")}`) || h.t.includes(`v2/${relative(V2, d)}`))).map((h) => rel(h.p)).sort();
   const imProd = code.length > 0 && code.every((f) => prodDateien.has(f));
@@ -148,10 +151,12 @@ function funktion({ id, dateien, tests, schluessel }) {
   let stand = "—";
   for (const [n, ok] of stufen) { if (!ok) break; stand = n; }
   const revision = git("log", "-1", "--format=%h %cs", "--", ...code) || "—";
+  // les cas de recette (katalog.js) : le moteur du cas est dans le code de la fonction, ou son test est un banc de la fonction
+  const faelle = RECETTE_FAELLE.filter((c) => (dir && c.motor.modul === rel(dir)) || (c.test && bank.includes(c.test))).map((c) => ({ id: c.id, g: geprueft(c.id) }));
   const sektionen = new Set();
   for (const d of [...dateien, ...tests]) for (const s of sektionenIn(lies(d))) sektionen.add(s);
   return {
-    id, code, bank, schluessel, abh, fiches, profil, mig, hosts, imProd, inInteg, bankProd, ergebnisse, prodW, stagW, stand, revision,
+    id, code, bank, schluessel, abh, fiches, profil, faelle, mig, hosts, imProd, inInteg, bankProd, ergebnisse, prodW, stagW, stand, revision,
     rueckweg: /Rückweg/.test(ficheText) ? "Schlüssel AUS (Fiche: Rückweg)" : schluessel.length ? "Schlüssel AUS (Fiche ohne Rückweg)" : "kein Schlüssel",
     sektionen: [...sektionen].sort(sekSort),
   };
@@ -172,7 +177,7 @@ for (const d of dirs) {
       const dateien = code.filter((p) => !p.endsWith("/schalter.js")).filter((p) => { const t = lies(p); return (an && new RegExp(`\\b${an}\\b`).test(t) && !p.endsWith("schalter.js")) || t.includes(k); });
       const name = k.replace(/^concept:v2_ecran_|_1217$/g, "");
       const bank = tests.filter((p) => { const t = lies(p); return t.includes(k) || (an && t.includes(an)) || dateien.some((x) => t.includes(basename(x).replace(/\.jsx?$/, ""))); });
-      FUNKTIONEN.push(funktion({ id: `ansicht · ${name}`, dateien: [...dateien, join(V2, d, "schalter.js")], tests: bank, schluessel: [k] }));
+      FUNKTIONEN.push(funktion({ id: `ansicht · ${name}`, dateien: [...dateien, join(V2, d, "schalter.js")], tests: bank, schluessel: [k], dir: join(V2, d) }));
     }
     // un sous-dossier de v2/ansicht avec son propre schalter.js (ex. ansicht/selbst, clé concept:v2_selbst_faelle_1217) = une fonction
     for (const sub of readdirSync(join(V2, d), { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== "__tests__").map((e) => e.name).sort()) {
@@ -180,14 +185,14 @@ for (const d of dirs) {
       if (!existsSync(sp)) continue;
       const ks = [...new Set([...lies(sp).matchAll(/"(concept:v2_[a-z0-9_]+_121\d)"/g)].map((m) => m[1]))];
       const subAlle = alle.filter((p) => p.includes(`/ansicht/${sub}/`));
-      FUNKTIONEN.push(funktion({ id: `ansicht/${sub}`, dateien: subAlle.filter((p) => !p.includes("/__tests__/")), tests: subAlle.filter(istTest), schluessel: ks }));
+      FUNKTIONEN.push(funktion({ id: `ansicht/${sub}`, dateien: subAlle.filter((p) => !p.includes("/__tests__/")), tests: subAlle.filter(istTest), schluessel: ks, dir: join(V2, d, sub) }));
     }
     continue;
   }
   const text = code.map(lies).join("\n");
   const eigen = [...new Set([...text.matchAll(/["'`](concept:v2_[a-z0-9_]+_121[67])["'`]/g)].map((m) => m[1]))]
     .filter((k) => k.includes(`v2_${d}_`) || k.includes(`v2_${{ anschluss: "echte_daten" }[d] || d}_`));
-  FUNKTIONEN.push(funktion({ id: d, dateien: code, tests, schluessel: eigen }));
+  FUNKTIONEN.push(funktion({ id: d, dateien: code, tests, schluessel: eigen, dir: join(V2, d) }));
 }
 // le registre lui-même (4.4) : un script du dépôt, sans clé
 FUNKTIONEN.push(funktion({ id: "registre (4.4)", dateien: [join(R, "scripts/v2-registre/registre.mjs")], tests: [join(V2, "anschluss/__tests__/registre-1217.test.js")].filter(existsSync), schluessel: [] }));
@@ -208,12 +213,22 @@ L.push("aktiviert = la clé principale vaut « an » dans read_from de prod ; be
 L.push("");
 L.push("## 1. Une ligne par fonction");
 L.push("");
-L.push("| Fonction | Stand | Revision | Module · Écran (hôte) | Clé principale | Clés dépendantes | Profil (Fiche) | Migration | Bancs (dans prod / total) | Staging | Prod (Aktivierung) | Intégration | Rückweg |");
-L.push("|---|---|---|---|---|---|---|---|---|---|---|---|---|");
+L.push("| Fonction | Stand | Revision | Module · Écran (hôte) | Clé principale | Clés dépendantes | Profil (Fiche) | Migration | Bancs (dans prod / total) | Staging | Prod (Aktivierung) | Intégration | Rückweg | Cas de recette (sha testé, UTC · Berlin) |");
+L.push("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
+// cas regroupés par (verdict, révision) : « R03, R04 — vert @d7009ff599 (UTC 6/6 · Berlin 6/6, …) »
+const recetteZelle = (faelle) => {
+  if (!faelle.length) return "kein Fall im Katalog";
+  const g = new Map();
+  for (const { id, g: x } of faelle) {
+    const k = x ? `${x.ergebnis} @${x.rev}` : "nicht geprüft";
+    g.set(k, [...(g.get(k) || []), x ? `${id} ${x.utc}·${x.berlin}` : id]);
+  }
+  return [...g].map(([k, ids]) => `${k} : ${ids.join(", ")}`).join(" ; ");
+};
 for (const f of FUNKTIONEN) {
   const modul = `${f.code.length} Dateien${f.hosts.length ? ` · ${f.hosts.map((h) => `\`${h}\``).join(", ")}` : " · kein Bildschirm"}`;
   const baenke = `${f.bankProd.length}/${f.bank.length}${f.ergebnisse.length ? ` · ${f.ergebnisse.join(" ; ")}` : ""}`;
-  L.push(`| ${zelle(f.id)} | **${f.stand}** | ${zelle(f.revision)} | ${zelle(modul)} | ${zelle(f.schluessel.map((k) => `\`${k}\``).join(", ") || "kein Schlüssel")} | ${zelle(f.abh.map((k) => `\`${k}\``).join(", "))} | ${zelle(f.profil.join(", ") || "in der Fiche nicht genannt")} | ${zelle(f.mig.join(", ") || "keine")} | ${zelle(baenke)} | ${zelle(f.schluessel.length ? kw(f.stagW) : "—")} | ${zelle(f.schluessel.length ? kw(f.prodW) : "—")} | ${f.inInteg ? "ja" : "nein"} | ${zelle(f.rueckweg)} |`);
+  L.push(`| ${zelle(f.id)} | **${f.stand}** | ${zelle(f.revision)} | ${zelle(modul)} | ${zelle(f.schluessel.map((k) => `\`${k}\``).join(", ") || "kein Schlüssel")} | ${zelle(f.abh.map((k) => `\`${k}\``).join(", "))} | ${zelle(f.profil.join(", ") || (f.fiches.length ? "in der Fiche nicht genannt" : "keine Fiche (kein eigener Schlüssel)"))} | ${zelle(f.mig.join(", ") || "keine")} | ${zelle(baenke)} | ${zelle(f.schluessel.length ? kw(f.stagW) : "—")} | ${zelle(f.schluessel.length ? kw(f.prodW) : "—")} | ${f.inInteg ? "ja" : "nein"} | ${zelle(f.rueckweg)} | ${zelle(recetteZelle(f.faelle))} |`);
 }
 L.push("");
 L.push("## 2. Une ligne par section du concept");

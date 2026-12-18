@@ -4,6 +4,8 @@
 Lue par `src/modules/v2/ansicht/schalter.js` (`v2SelbstAn`) ; montée dans `src/modules/zwillingRegler/etape7/ReglerSeite.jsx`
 (onglet « Selbstständigkeit », sous les cinq choix d'aujourd'hui, ligne existante complétée ; en Übung : lecture seule).
 
+**Profil** : Geschäftsführung — Stopp je Bereich nur durch die Geschäftsführung (Entscheidung der Koordination 17.12) ; Seite in der Zwilling-Steuerung.
+
 **Rückweg** : clé absente ou ≠ "an" → `V2Selbst` rend `null` sans rien lire : l'onglet est identique à l'octet. Un Stopp
 posé se défait par « Wieder starten » (la valeur d'avant) ou par les choix de domaine d'aujourd'hui.
 

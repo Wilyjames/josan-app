@@ -8,7 +8,11 @@ const lies = (p) => JSON.parse(readFileSync(new URL(`../../${p}`, import.meta.ur
 const D2 = lies("docs/ablaeufe-1216/dissection/D2.json");
 const Z = lies("docs/ablaeufe-1216/dissection/d2-alt-zuordnung.json");
 const REF = lies("docs/ablaeufe-1216/dissection/d2-stufen-referenz.json");
-const ALT = new Set(Z.quellen.flatMap((q) => { const j = lies(q); return (j.ablaeufe || j.modelle).map((a) => a.id); }));
+// 18.12 : ablaeufeV2_1216.gen.json porte le NOUVEAU catalogue depuis 6a8a093350 (17.12) ; ses 58 anciens ids sont ceux de
+// katalog-v2-1216.json (remis en archive, 5eaff950de) : une seule source pour eux, comme katalog-banc.
+const ANCIEN_V2 = "docs/ablaeufe-1216/katalog-v2-1216.json";
+const QUELLEN = [...new Set(Z.quellen.map((q) => (q === "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json" ? ANCIEN_V2 : q)))];
+const ALT = new Set(QUELLEN.flatMap((q) => { const j = lies(q); return (j.ablaeufe || j.modelle).map((a) => a.id); }));
 const ABL = new Set(D2.ablaeufe.map((a) => a.id));
 
 test("chaque ancien id existe dans une source et n'est tranché qu'une fois", () => {

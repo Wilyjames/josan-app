@@ -7,6 +7,7 @@
 // Attendu : geprueftVon = la personne connectée (verlaufAkteur), sauf si l'appel le donne lui-même.
 // Banc de comportement dans un vrai navigateur (FuhrparkBereich empaqueté, magasin en mémoire).
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { einSkript } from "../mod-gemeinsam-1111/_chromium.js";   // LOT 3d : un seul morceau
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import process from "node:process";
@@ -27,13 +28,12 @@ import { QueryClientProvider } from "@tanstack/react-query"; import { queryClien
 import { setDemo, MEM } from ${imp("src/lib/storage.js")}; import { setVerlaufAkteur } from ${imp("src/lib/verlauf.js")}; import F from ${imp("src/modules/fuhrpark/components/FuhrparkBereich.jsx")};
 window.__start = (ma) => { setDemo(true); setVerlaufAkteur({ name: "Prüfer Probe", rolle: "Administrator" }); createRoot(document.getElementById("w")).render(h(QueryClientProvider, { client: queryClient }, h(F, { view: "fzfuehrerschein", mitarbeiter: ma, data: {}, drole: "master", toast: (t, a) => window.__toasts.push([t, a || "ok"]) }))); };
 window.__toasts = []; window.__MEM = MEM;`);
-    const { build } = await import("rolldown");
-    await build({ input: path.join(dir, "e.jsx"), cwd: W, platform: "browser", logLevel: "silent", resolve: { modules: [path.join(W, "node_modules"), "node_modules"] },
+    const { rolldown } = await import("rolldown");
+    writeFileSync(path.join(dir, "b.js"), await einSkript((zusatz) => rolldown({ input: path.join(dir, "e.jsx"), cwd: W, platform: "browser", logLevel: "silent", resolve: { modules: [path.join(W, "node_modules"), "node_modules"] },
       define: { "process.env.NODE_ENV": JSON.stringify("production"), "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": JSON.stringify("production"), "import.meta.env.VITE_SUPABASE_URL": "undefined", "import.meta.env.VITE_SUPABASE_KEY": "undefined" },
       moduleTypes: { ".js": "jsx" },
       // les imports de Vite (?worker, ?url, ?raw) n'ont pas de sens ici : un module vide
-      plugins: [{ name: "vite-suffixe", transform: (code, id) => (/ma-design[\\/]seedPalette\.js$/.test(id) ? code.replace("? await (async", "? (async") : null), resolveId: (id) => (/\?(worker|url|raw|inline)$|\.css$/.test(id) ? "\0leer:" + id.replace(/\.css$/, "_css") : null), load: (id) => (id.startsWith("\0leer:") ? "export default function Leer() {}" : null) }],
-      output: { file: path.join(dir, "b.js"), format: "iife", inlineDynamicImports: true } });
+      plugins: [...zusatz, { name: "vite-suffixe", transform: (code, id) => (/ma-design[\\/]seedPalette\.js$/.test(id) ? code.replace("? await (async", "? (async") : null), resolveId: (id) => (/\?(worker|url|raw|inline)$|\.css$/.test(id) ? "\0leer:" + id.replace(/\.css$/, "_css") : null), load: (id) => (id.startsWith("\0leer:") ? "export default function Leer() {}" : null) }] })));   // LOT 3d : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)
     const { chromium } = await import("playwright");
     browser = await chromium.launch({ ...(PFAD ? { executablePath: PFAD } : {}), args: ["--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: "de-DE", timezoneId: "Europe/Berlin" });

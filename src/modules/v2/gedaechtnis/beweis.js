@@ -38,10 +38,12 @@ export function einmalJeSchluessel(ops = []) {
  * Les preuves d'UNE décision.
  * Entrées : dossier (T-A dossierOeffnen…, avec ses operationen), beobachtungen (réponses sur des Schichten, après coup),
  *           ziel (Schichten visées en plus des `ziel` des opérations), effekt (facultatif : { minuten, methode, zeitraum, grenzen }),
- *           wirtschaft (facultatif : une ligne de statistik/entscheidungen.js avec `erreicht` mesuré).
- * → { id, stufe, stufen: { [code]: … }, zugeschriebenMinuten: number|null, gruende, text }
+ *           wirtschaft (facultatif : une ligne de statistik/entscheidungen.js avec `erreicht` mesuré),
+ *           offenVorher (facultatif, R9.4 : minutes ouvertes au départ, ex. 75 Std.) → `bilanz` : amélioration mesurée
+ *           (ciblée + concomitante, SANS attribution) et reste ouvert ; absent → aucune `bilanz`, sortie d'avant.
+ * → { id, stufe, stufen: { [code]: … }, zugeschriebenMinuten: number|null, gruende, text, bilanz? }
  */
-export function beweisLesen({ dossier, beobachtungen = [], ziel = [], effekt = null, wirtschaft = null } = {}) {
+export function beweisLesen({ dossier, beobachtungen = [], ziel = [], effekt = null, wirtschaft = null, offenVorher = null } = {}) {
   const d = dossier && typeof dossier === "object" ? dossier : { id: "", operationen: [] };
   const ops = einmalJeSchluessel((d.operationen || []).filter((o) => gehoertZu(d, o)));
   const versuche = ops.filter(istVersuch);
@@ -72,7 +74,11 @@ export function beweisLesen({ dossier, beobachtungen = [], ziel = [], effekt = n
   } else if (wirtschaft && wirtschaft.erreicht != null && !belegt.length) gruende.push({ code: "wirtschaft_ohne_ausfuehrung", text: "Ergebnis erfasst, aber keine belegte Ausführung dieser Entscheidung" });
   const stufe = STUFEN.map((x) => x.code).filter((c) => stufen[c].erreicht).sort((x, y) => RANG[y] - RANG[x])[0] || null;
   const zugeschriebenMinuten = stufen.effekt_geschaetzt.erreicht ? stufen.effekt_geschaetzt.minuten : null;   // JAMAIS les réponses observées
-  return { id: d.id || "", phase: d.phase || null, stufe, stufen, zugeschriebenMinuten, gruende, text: beweisText(stufen, zugeschriebenMinuten) };
+  const r = { id: d.id || "", phase: d.phase || null, stufe, stufen, zugeschriebenMinuten, gruende, text: beweisText(stufen, zugeschriebenMinuten) };
+  if (!(Number.isFinite(offenVorher) && offenVorher >= 0)) return r;
+  const verbessert = stufen.antwort_beobachtet.minuten + stufen.nebenbei_veraendert.minuten;
+  const rest = Math.max(0, offenVorher - verbessert);
+  return { ...r, bilanz: { offenVorher, verbessert, rest, text: `${stundenText(verbessert)} Verbesserung gemessen (ohne Zuschreibung) · ${stundenText(rest)} weiter offen` } };
 }
 
 function beweisText(st, zug) {

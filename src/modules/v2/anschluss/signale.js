@@ -15,6 +15,7 @@ import { lauf, segmentText } from "./echt.js";
 import { ereignisseAusVerdikten } from "../propagation/ereignisse.js";
 import { dossiersBilden } from "../propagation/dossier.js";
 import { signaleBilden } from "../propagation/benachrichtigung.js";
+import { ZUSTAND_WORT } from "./marken.js";   // R4
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
@@ -38,8 +39,8 @@ export function ereignisseAusEchten(verdikte = []) {
  */
 export function v2Signale(stand, { jetzt, heute = "", marken = {}, antworten = {}, erinnerungen = {} } = {}) {
   if (!Number.isInteger(jetzt)) throw new TypeError("v2Signale: jetzt (Minuten) fehlt");
-  const { a, r } = lauf(stand, { heute });   // LOT 6 : le MÊME calcul que les écrans (mémorisé)
-  const verdikte = r.verdikte.map((v) => ({ ...v, domaene: "personal" }));
+  const { a, r, woche } = lauf(stand, { heute });   // LOT 6 : le MÊME calcul que les écrans (mémorisé)
+  const verdikte = r.verdikte.filter((v) => !woche || woche.has(v.engagementId)).map((v) => ({ ...v, domaene: "personal" }));   // LOT 4f : la semaine, sans les bords
   const ereignisse = ereignisseAusEchten(verdikte);
   const segmenteJeEngagement = Object.fromEntries(a.eingabe.bedarfe.map((b) => [b.engagementId, [{ ...b.segment }]]));
   const { dossiers } = dossiersBilden({ ereignisse, zuteilungen: a.eingabe.zuteilungen, segmenteJeEngagement });
@@ -54,7 +55,8 @@ const fristText = (min) => (Number.isInteger(min) ? segmentText({ von: min, bis:
  * Les lignes de « Meine Signale » d'UN profil (forme de signale1216 : { typ, signalName, funktion, kanal, ablauf }).
  * Un profil ne voit que les signaux qui lui sont adressés ; l'escalade n'apparaît qu'au profil d'escalade, à l'échéance.
  */
-export function meineV2Signale({ signale = [], dossiers = [], baustelle = {} } = {}, profil) {
+export function meineV2Signale({ signale = [], dossiers = [], baustelle = {} } = {}, profil, { zustaende = false, glocke = null } = {}) {
+  const zuordnung = glockeZuordnen(glocke);   // R4 : null (Glocke non lue) → aucun rattachement affirmé
   const p = txt(profil);
   if (!p) return [];
   const dJe = new Map(dossiers.map((d) => [d.id, d]));
@@ -64,8 +66,18 @@ export function meineV2Signale({ signale = [], dossiers = [], baustelle = {} } =
     const wo = d ? d.engagements.map((id) => baustelle[id]).filter(Boolean) : [];
     const ort = wo.length ? ` · ${wo.map((x) => `${x.baustelle} · ${x.zeit}`).join("; ")}` : "";
     if (s.an.profil === p && s.zustand !== "ergebnis_geprueft") {
-      out.push({ typ: `v2:${s.id}`, signalName: `Schicht ohne Besetzung${ort}`, kanal: "still", ablauf: null, v2: true,
-        funktion: `ohne Ton · ${s.handeln === "du" ? "du handelst" : `handelt: ${s.handeln}`} · bis ${fristText(s.bis)}${s.anzahl > 1 ? ` · ${s.anzahl} Meldungen` : ""}` });
+      const z = { typ: `v2:${s.id}`, signalName: `Schicht ohne Besetzung${ort}`, kanal: "still", ablauf: null, v2: true,
+        funktion: `ohne Ton · ${s.handeln === "du" ? "du handelst" : `handelt: ${s.handeln}`} · bis ${fristText(s.bis)}${s.anzahl > 1 ? ` · ${s.anzahl} Meldungen` : ""}` };
+      // R4 (clé concept:v2_signal_zustaende_1218) : l'état (4 marques, 12.3 r. 3), le dossier et le lien vers lui (12.3 r. 1)
+      if (zustaende) {
+        const v1 = d ? d.engagements.flatMap((id) => (zuordnung.jeEngagement[id] || [])) : [];
+        z.funktion += ` · ${ZUSTAND_WORT[s.zustand] || s.zustand} · Dossier im Wochenplan V2${v1.length ? " · dieselbe Meldung wie in der Glocke" : ""}${s.hinweis ? ` · ${s.hinweis}` : ""}`;
+        if (v1.length) z.glocke = v1;
+        z.dossierId = s.dossierId;
+        z.zustand = s.zustand;
+        z.ziel = { view: "plan", anker: "v2.wochenplan.band", engagements: d ? [...d.engagements] : [] };
+      }
+      out.push(z);
     }
     if (s.eskalation && s.eskalation.an.profil === p) {
       out.push({ typ: `v2:${s.id}:eskalation`, signalName: `Frist erreicht, Ergebnis nicht geprüft${s.eskalation.ohneInhalt ? "" : ort}`, kanal: "still", ablauf: null, v2: true,
@@ -73,4 +85,27 @@ export function meineV2Signale({ signale = [], dossiers = [], baustelle = {} } =
     }
   }
   return out;
+}
+
+// ------------------------------------------------------------
+//  R4 · 12.2 — RATTACHER une cloche V1 au signal V2 de la même Schicht, seulement si les IDENTIFIANTS concordent
+//  (jamais par texte). Cloche d'absence (bestaetigung/absenz.js) : « abwesenheit-konflikt[-ma]:<Woche>:b<Block>:t<Tag>:p<n> »
+//  ↔ Schicht V2 « <Woche>|<Block>|<Tag> ». Une cloche du même type SANS identifiant (avant la clé) n'est pas rattachée :
+//  elle est comptée « ohne Schicht-Kennung ». Aucun motif lu : seuls l'id et le type.
+// ------------------------------------------------------------
+const GLOCKE_ID = /^abwesenheit-konflikt(?:-ma)?:(.+):b(\d+):t(\d+):p\d+$/;
+export const ZUORDENBARE_TYPEN = Object.freeze(["abwesenheit_konflikt"]);
+/** → { jeEngagement: { [engagementId]: [ids] }, ohneKennung: n, gelesen } ; liste non lue (null) : gelesen false, rien. */
+export function glockeZuordnen(glocke) {
+  if (!Array.isArray(glocke)) return { jeEngagement: {}, ohneKennung: 0, gelesen: false };
+  const jeEngagement = {};
+  let ohneKennung = 0;
+  for (const n of glocke) {
+    if (!n || !ZUORDENBARE_TYPEN.includes(n.typ)) continue;
+    const m = GLOCKE_ID.exec(txt(n.id));
+    if (!m) { ohneKennung += 1; continue; }
+    const e = `${m[1]}|${m[2]}|${m[3]}`;
+    (jeEngagement[e] || (jeEngagement[e] = [])).push(txt(n.id));
+  }
+  return { jeEngagement, ohneKennung, gelesen: true };
 }

@@ -13,7 +13,7 @@ import { projekteDerWoche } from "./quellenLeser.js";
 import { einstellenBauen, eingabeAus, einstellenZusatz, autonomieWert, sollZusatz, sollGestenAn, sollGestenWert } from "./gestenBruecke.js";
 import { autopilotNetzAn, autopilotZusatz, netzZusatz, a3Wert } from "./gestenBruecke.js";
 import { tor } from "../../zwillingRegler/leitstand/laden.js";
-import { PLANSPIEL_LEITUNG } from "./schalter.js"; import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js";
+import { PLANSPIEL_LEITUNG, jumeauLiveAn } from "./schalter.js"; import { pulsRelesenBauen } from "./pulsLesen.js";   /* JUMEAU LIVE 1218 · E2 (AUS : rien) */ import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js";
 import { createRoot } from "react-dom/client";
 import Einstellen from "./einstellen/Einstellen.jsx";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
 
@@ -35,7 +35,8 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   let quellen = null; try { quellen = await laden({ profil, heute }); } catch { quellen = null; }
   const q = quellen || {};
   // PLANSPIEL A3 17.12. (clé planspiel:autopilot_netz_1217, AUS : rien n'est lu) : les niveaux de l'Autopilot, Leitung seulement
-  if (autopilotNetzAn(q.karte) && PLANSPIEL_LEITUNG.includes(profil)) { try { const s = await tor("autopilot_stufen_lesen", {}); q.autopilotStufen = s && !s.fehler ? s : null; } catch { q.autopilotStufen = null; } }
+  const teil = q._teil instanceof Set ? q._teil : null; if (teil) delete q._teil;   // JUMEAU LIVE 1218 · E2 : relecture ciblée (AUS : jamais posé)
+  if (autopilotNetzAn(q.karte) && PLANSPIEL_LEITUNG.includes(profil) && (!teil || teil.has("autopilotStufen"))) { try { const s = await tor("autopilot_stufen_lesen", {}); q.autopilotStufen = s && !s.fehler ? s : null; } catch { q.autopilotStufen = null; } }
   const lesen = alleLesen(q, { profil, heute });
   const rechte = rechteAus(q, profil);
   const w = werteAus({ soll: q.soll, regler: q.regler, selbst: q.selbst });
@@ -58,11 +59,17 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
       if (!document.querySelector(".ps1215")) { app._relesen = null; return; }
       app._relesen = setTimeout(tick, 60000);
       if (document.hidden || !document.querySelector(".ps1215 .pl-svg")) return;
-      try { const d = await LESER.dossiers({ profil: app._profil, heute: app._heute }); if (d && !d.fehler) { app._q = { ...app._q, dossiers: d }; app.lesen = alleLesen(app._q, { profil: app._profil, heute: app._heute }); neuMalen(); } } catch { /* lecture tombée : rien ne bouge */ }
+      const puls = jumeauLiveAn() ? window.PL_PULS || null : null; if (puls && puls.lebt()) { puls.zeigen(); return; }   // JUMEAU LIVE 1218 · E2 : canal vivant = les sonnettes suffisent ; sinon ce battement est le filet (AUS : null)
+      try { const d = await LESER.dossiers({ profil: app._profil, heute: app._heute }); if (d && !d.fehler) { app._q = { ...app._q, dossiers: d }; app.lesen = alleLesen(app._q, { profil: app._profil, heute: app._heute }); neuMalen(); if (puls) puls.gelesen(); } } catch { /* lecture tombée : rien ne bouge */ }
     };
     app._relesen = setTimeout(tick, 60000);
   }
-  const nachher = () => appDatenLaden(app, profil, laden).then(neuMalen);
+  const nachher = () => appDatenLaden(app, profil, (laden && laden.voll) || laden).then(neuMalen);   // JUMEAU LIVE 1218 · E2 : après une relecture ciblée, « Ja » relit toujours TOUT (AUS : laden.voll n'existe pas)
+  if (jumeauLiveAn()) {   // JUMEAU LIVE 1218 · E2 (planspiel:jumeau_live_1218) : la relecture ciblée que le pouls demande ; AUS : rien
+    const voll = (laden && laden.voll) || laden;
+    app.pulsRelesen = pulsRelesenBauen({ app, leser: LESER, voll: nachher, teil: (qq) => appDatenLaden(app, profil, Object.assign(async () => qq, { voll })).then(neuMalen) });
+    try { if (typeof window !== "undefined" && window.PL_PULS) window.PL_PULS.gelesen(); } catch { /* pouls arrêté */ }
+  }
   app.einstellen = einstellenBauen({ profil, quellen: q, rechte, nachher });
   // O5 : la ville pose un conteneur dans l'onglet « Einstellen » d'une fiche ; l'hôte y monte <Einstellen/> (un seul à la fois)
   const d = q.leitstand || null;
