@@ -1,11 +1,12 @@
 # K6 · signaux ↔ catalogue (GÉNÉRÉ par node scripts/signale-1216/abdeckung-pruefen.mjs)
 
 ## ① chaque signal mène à un pas du catalogue posé
-109 signaux : 99 vers un pas existant (ids moteur), 2 « * » (tout pas qui attend), 8 sans pas avec raison, 0 vers un pas absent.
+110 signaux : 99 vers un pas existant (ids moteur), 2 « * » (tout pas qui attend), 9 sans pas avec raison, 0 vers un pas absent.
 - bg_anzeige_frist : Die BG-Anzeige selbst geschieht außerhalb der App (kein Schritt im Katalog aus dem Code).
 - v2_pilot_anhalten : Technisch: Pilot-Steuerung der V2, eigene Entscheidung der Geschäftsführung (kein Schritt im Katalog).
 - v2_vergleich_abweichung : Vergleich des Zwillings mit der Wirklichkeit (concept R11): kein Schritt im Katalog.
 - v2_freigabe_neu_pruefen : Neuberechnung des Zwillings (concept 16.8): die Freigabe selbst ist kein Schritt im Katalog.
+- ressource_zurueck : Rückkehr einer Ressource (concept 7.8, Rückkehr erkannt im Zwilling): kein Schritt im Katalog.
 - push_fehlt : Technik: betrifft jedes Konto selbst.
 - kv_spiegel_fehler : Technik: nur der Admin kann es beheben.
 - dauerauftrag : Ein selbst gesetzter Auftrag, kein Ablauf.

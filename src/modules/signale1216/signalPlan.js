@@ -353,6 +353,13 @@ export const SIGNALE = Object.freeze([
       ohneAblauf: "Neuberechnung des Zwillings (concept 16.8): die Freigabe selbst ist kein Schritt im Katalog.",
       grund: "Neu (C2-168): die Freigabe galt für eine andere Rechnung; die GF gibt neu frei oder zieht zurück, die Disposition sieht mit." }),
 
+  // BESOIN C2 B5 (C2-RESSOURCE-RETOUR F30, reprise/c2-ressource-retour-1219 @ cc7122dbab) : une ressource en panne redevient
+  // disponible. Sous la clé concept:v2_ressource_rueckkehr_1219 seulement ; aucune source d'avant ; aucune ligne au serveur.
+  T("ressource_zurueck", "Ressource wieder einsatzbereit", null, ["einsatzleiter", "fuhrpark"], "digest", "Wenn eine ausgefallene Ressource wieder verfügbar ist, einmal am Tag gesammelt",
+    { moment: { art: "daten" }, frist: { wt: 1 }, schalter: "concept:v2_ressource_rueckkehr_1219",
+      ohneAblauf: "Rückkehr einer Ressource (concept 7.8, Rückkehr erkannt im Zwilling): kein Schritt im Katalog.",
+      grund: "Neu (C2-RESSOURCE-RETOUR): die Disposition kann die Ressource wieder einplanen, der Fuhrpark bestätigt; eine Information, kein Notfall." }),
+
   // ---- hors Planspiel : technique et communication (aucun pas du catalogue) ---------------------------------------------------
   T("push_fehlt", "Push ist nicht eingerichtet", null, ["jedes"], "still", "Montags, solange Push fehlt",
     { moment: { art: "daten" }, ohneAblauf: "Technik: betrifft jedes Konto selbst.", vorher: ["glocke:push_fehlt", "server:push-abo-erinnerung", "glocke:push_probe"], grund: "Ohne Push hilft ein Push-Ton nicht: still." }),
