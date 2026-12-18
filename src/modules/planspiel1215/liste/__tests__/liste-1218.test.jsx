@@ -13,7 +13,9 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import ListeTor, { ArbeitsBand } from "../PlanspielListe.jsx";
 import PlanspielListe from "../ListeInhalt.jsx";
-import { ausDerStadt, inDerStadtOeffnen, kwInDerStadt } from "../stadt.js";
+import { ausDerStadt, inDerStadtOeffnen, kwInDerStadt, ABLAUF_INNEN_SCHALTER as STADT_INNEN } from "../stadt.js";
+import { ABLAUF_INNEN_SCHALTER } from "../../lesen/innen/ablauf.js";
+import { KATALOG_1217 } from "../../lesen/katalog1217.js";
 import { LISTE_CSS } from "../stil.js";
 import { listeSchichtSetzen } from "../schicht.js";
 import { LISTE_SCHALTER } from "../../lesen/liste.js";
@@ -127,6 +129,16 @@ describe("④ la ville", () => {
     expect(inDerStadtOeffnen("sig.y", w(false))).toBe(true);
     expect(log).toEqual(["innen:sig.x", "innen:sig.y", "fiche:sig.y"]);
     expect(inDerStadtOeffnen("sig.z", {})).toBe(false);
+  });
+  it("le bouton « Innen » : clé planspiel:ablauf_innen_1218 lue par stadt.js (la même que PLANSPIEL-2) ; AN → bouton sur la ligne", () => {
+    expect(STADT_INNEN).toBe(ABLAUF_INNEN_SCHALTER);
+    expect(ausDerStadt({}, (k) => k === ABLAUF_INNEN_SCHALTER).quellen.ablaufInnenAn).toBe(true);
+    expect(ausDerStadt({}, () => false).quellen.ablaufInnenAn).toBe(false);
+    expect(ausDerStadt({}, () => { throw new Error("x"); }).quellen.ablaufInnenAn).toBe(false);
+    const Qa = { ablaeufe: { eintraege: [{ art: "ablauf", id: KATALOG_1217.ablaeufe[0].id, name: "Ersatz", von: 2, schritte: [] }] } };
+    const an = r(h(PlanspielListe, { profil: "chefin", quellen: { ...Qa, ablaufInnenAn: true } }));
+    expect(an).toMatch(/<button type="button" class="kn pl-innen" data-innen="ablauf\.[A-Za-z0-9_.]+" aria-label="Innen: Ersatz">Innen<\/button>/);
+    expect(r(h(PlanspielListe, { profil: "chefin", quellen: { ...Qa, ablaufInnenAn: false } }))).not.toContain("pl-innen");
   });
   it("kwInDerStadt : le curseur de la ville (PL.bauWoche), rien d'autre ; sans ville : rien", () => {
     const log = [];

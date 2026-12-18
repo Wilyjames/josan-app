@@ -41,6 +41,8 @@ export const LISTE_CSS = `.ps-liste-tor{display:block}
 .ps-liste .pl-kwwahl span[data-zeit="zukunft"]{color:#9FEAFF}
 .ps-liste .pl-kwwahl span[data-zeit="vergangen"]{color:#8FA6B8}
 .ps-liste .pl-kw{display:block;color:#9FEAFF}
+.ps-liste li.pl-mitinnen{display:grid;grid-template-columns:1fr auto;gap:.375rem;align-items:stretch}
+.ps-liste button.kn.pl-innen{align-self:center;min-height:2.5rem;color:#9FEAFF;border-color:#2A4A61}
 .ps-liste-laedt{color:#B9CEDC;font-size:.875rem;margin:.5rem 0}
 @media (max-width:30rem){.ps-liste{padding:.75rem}.ps-liste .pl-zeile{grid-template-columns:2rem 1fr}.ps-liste .pl-zeile em{grid-column:2}}`;
 const STIL_ID = "ps-liste-stil";
