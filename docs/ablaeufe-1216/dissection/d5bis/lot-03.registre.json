@@ -391,12 +391,12 @@
    ]
   },
   "src/modules/planspiel1215/host/appDaten.jsx": {
-   "lignes": 100,
+   "lignes": 107,
    "tranches": [
     [
      1,
-     100,
-     "appDatenLaden: liest Quellen (quellenLesen), alleLesen, rechteAus, werteAus (soll/regler/selbst), meineSchritte aus Ablaeufe-Leser (dran) oder Mein Zwilling, Fiche per import, einstellenBauen mit nachher-Neulesung; porten fuer Einstellen (soll, selbst, fristen, vertretung, netz); einstellenMontieren rendert <Einstellen/> per createRoot. Schreibt selbst nichts. · Nachgelesen 18.12 (Diff seit 92a029a9c9): Lesen: autopilot_stufen_lesen (nur planspiel:autopilot_netz_1217 AN, nur Leitung), projekteDerWoche, Neulesen der Dossiers alle 60 s (dieselbe Lektüre, nur sichtbar); einstellenZusatz/sollZusatz/autopilotZusatz fügen Zeilen an (nur bei Schlüssel AN). Kein Schreiben: das Ja geht durch die bestehenden Gesten."
+     107,
+     "appDatenLaden: liest Quellen (quellenLesen), alleLesen, rechteAus, werteAus (soll/regler/selbst), meineSchritte aus Ablaeufe-Leser (dran) oder Mein Zwilling, Fiche per import, einstellenBauen mit nachher-Neulesung; porten fuer Einstellen (soll, selbst, fristen, vertretung, netz); einstellenMontieren rendert <Einstellen/> per createRoot. Schreibt selbst nichts. · Nachgelesen 18.12 (Diff seit 92a029a9c9): Lesen: autopilot_stufen_lesen (nur planspiel:autopilot_netz_1217 AN, nur Leitung), projekteDerWoche, Neulesen der Dossiers alle 60 s (dieselbe Lektüre, nur sichtbar); einstellenZusatz/sollZusatz/autopilotZusatz fügen Zeilen an (nur bei Schlüssel AN). Kein Schreiben: das Ja geht durch die bestehenden Gesten. · Nachgelesen 18.12 (2) (Diff seit 970af80c2d): JUMEAU LIVE 1218 · E2 — Import jumeauLiveAn/pulsRelesenBauen ; gezielte Neulesung (q._teil : nur die genannten Lektüren, autopilot_stufen_lesen nur wenn verlangt) ; der 60-s-Takt ruht, wenn der Puls lebt (puls.zeigen), sonst dieselbe Dossier-Lektüre und puls.gelesen() ; nachher liest nach einem « Ja » immer ALLES (laden.voll) ; app.pulsRelesen nur bei Schlüssel AN. Nur Lesen, kein Schreiben."
     ]
    ]
   },
@@ -486,12 +486,12 @@
    ]
   },
   "src/modules/planspiel1215/host/schalter.js": {
-   "lignes": 79,
+   "lignes": 90,
    "tranches": [
     [
      1,
-     79,
-     "Schalter concept:planspiel_1215 (planspielAn, AUS = altes Mein Zwilling), PLANSPIEL_PROFILE (15 Bueroprofile inkl. lohn), PLANSPIEL_LEITUNG chefin/master; ABLAEUFE_V2_SCHALTER concept:ablaeufe_v2_1216 (ablaeufeV2An liest Karte, nur 'an'). Keine Schreibgeste. · Nachgelesen 18.12 (Diff seit 0da70f4e0c): PUPITRE 1217 — vier Schlüssel (pupitre, pupitre_regeln, pupitre_motor, pupitre_stopp), je ein reiner Leser der Karte. Kein Schreiben."
+     90,
+     "Schalter concept:planspiel_1215 (planspielAn, AUS = altes Mein Zwilling), PLANSPIEL_PROFILE (15 Bueroprofile inkl. lohn), PLANSPIEL_LEITUNG chefin/master; ABLAEUFE_V2_SCHALTER concept:ablaeufe_v2_1216 (ablaeufeV2An liest Karte, nur 'an'). Keine Schreibgeste. · Nachgelesen 18.12 (Diff seit 0da70f4e0c): PUPITRE 1217 — vier Schlüssel (pupitre, pupitre_regeln, pupitre_motor, pupitre_stopp), je ein reiner Leser der Karte. Kein Schreiben. · Nachgelesen 18.12 (2) (Diff seit 970af80c2d): JUMEAU LIVE 1218 — neuer Schlüssel planspiel:jumeau_live_1218 (JUMEAU_LIVE_SCHALTER) und sein reiner Leser jumeauLiveAn (nur « an » zählt). Kein Schreiben."
     ]
    ]
   },
