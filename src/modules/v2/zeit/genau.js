@@ -117,11 +117,14 @@ export function quelleZuverlaessigkeit(q = {}, jetzt) {
       const z = Number(q.teile), n = Number(q.teileGesamt);
       gruende.push(Number.isFinite(z) && Number.isFinite(n) && n > 0 ? `teilweise: ${z} von ${n} gelesen` : "teilweise: Anteil nicht gemessen");
     }
-    if (!Number.isInteger(q.stand)) { punkte -= 1; gruende.push(`Lesezeit ${NICHT_GEMESSEN}`); }
+    // C2-AUDIT-13 (ERREUR corrigée) : l'âge se compte sur la DERNIÈRE LECTURE (`gelesenUm`) quand l'appelant la connaît ; le
+    // `stand` du relais (anschluss/appStand.js) est l'heure du dernier CHANGEMENT : une source stable, relue, n'est pas vieille.
+    const lese = Number.isInteger(q.gelesenUm) ? q.gelesenUm : q.stand;
+    if (!Number.isInteger(lese)) { punkte -= 1; gruende.push(`Lesezeit ${NICHT_GEMESSEN}`); }
     else {
-      const alter = jetzt - q.stand;
-      if (alter > ALTER_STUFEN.tag) { punkte -= 2; gruende.push(`gelesen vor ${zahl(alter / 60)} Std. (über 24 Std.)`); }
-      else if (alter > ALTER_STUFEN.frisch) { punkte -= 1; gruende.push(`gelesen vor ${zahl(alter / 60)} Std.`); }
+      const alter = jetzt - lese, wort = Number.isInteger(q.gelesenUm) ? "gelesen" : "Stand";
+      if (alter > ALTER_STUFEN.tag) { punkte -= 2; gruende.push(`${wort} vor ${zahl(alter / 60)} Std. (über 24 Std.)`); }
+      else if (alter > ALTER_STUFEN.frisch) { punkte -= 1; gruende.push(`${wort} vor ${zahl(alter / 60)} Std.`); }
     }
     punkte = Math.max(0, punkte);
   }
