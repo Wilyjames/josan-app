@@ -17,7 +17,7 @@ describe("Leitstand.jsx : compléments permis, nommés par lot", () => {
     const z = jetzt().split("\n");
     for (const e of LEITSTAND_ERGAENZUNGEN) expect(z[e.zeile - 1].split(e.neu).length - 1, `${e.lot} l.${e.zeile}`).toBe(1);
     expect(z.length).toBe(basis().split("\n").length);
-    expect([...new Set(LEITSTAND_ERGAENZUNGEN.map((e) => e.lot))]).toEqual(["MZ-A", "QUELLEN-L4"]);
+    expect([...new Set(LEITSTAND_ERGAENZUNGEN.map((e) => e.lot))]).toEqual(["MZ-A", "QUELLEN-L4", "SELBST"]);   // SELBST : VITESSE 3 (perf:start_schlank_1218), ajouté avec son PRÊT
   });
   it("sans eux : la base, à l'octet", () => {
     expect(leitstandOhneErgaenzungen(jetzt())).toBe(basis());
