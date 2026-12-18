@@ -16,6 +16,14 @@ import { faellePorten } from "./porten.js";
 import { faelleLesen, faelleZeilen, zahlText, versucheText, anteil, stoppPlan, ZEITRAUM, SPALTEN } from "./faelle.js";
 import { V2S_CSS } from "./stil.js";
 
+/** Le client serveur de l'app, chargé au premier appel (comme selbstPorten de la page) ; injecté dans la brique pure porten.js. */
+async function echtesRpc(name, args) {
+  const { supabase } = await import("../../../../supabase.js");
+  const { data, error } = await supabase.rpc(name, args);
+  if (error) throw error;
+  return data;
+}
+
 function Zahl({ n, von, spalte }) {
   const a = anteil(n, von);
   return (
@@ -29,7 +37,7 @@ function Zahl({ n, von, spalte }) {
 }
 
 function Inhalt({ porten, nurLesen }) {
-  const [P] = useState(() => porten || { ...selbstPorten(), ...faellePorten() });
+  const [P] = useState(() => porten || { ...selbstPorten(), ...faellePorten(echtesRpc) });
   const [seite, setSeite] = useState(null);
   const [roh, setRoh] = useState(null);
   const [tage, setTage] = useState(1);
@@ -114,6 +122,7 @@ function Inhalt({ porten, nurLesen }) {
                     <span className="v2e-chip" data-v2s-modus={z.gestoppt ? "gestoppt" : z.modus || ""}>{z.wirksam != null ? `${tt("Stufe")} ${z.wirksam}` : tt("Stufe nicht gelesen")}{z.gestoppt ? ` · ${tt("gestoppt")}` : z.modusText ? ` · ${tt(z.modusText)}` : ""}</span>
                   </span>
                   {vt ? <small className="v2e-leise">{tt(vt)}</small> : null}
+                  {z.hinweis ? <small className="v2e-leise" data-v2s-hinweis="">{tt(z.hinweis)}</small> : null}
                 </div>
                 {SPALTEN.map((sp) => <Zahl key={sp.key} n={z[sp.key]} von={sp.key === "losgeschickt" ? null : z.losgeschickt} spalte={sp} />)}
                 <div data-v2s-tat="">
@@ -144,7 +153,7 @@ function Inhalt({ porten, nurLesen }) {
         ) : null}
 
         <p className="v2e-leise" data-v2s-quelle="">
-          <span>{tt("Quelle: die Spuren des Servers (Abläufe, Planung, Mitarbeiter & Baustelle, Kommunikation).")}</span>
+          <span>{tt("Quelle: die Spuren des Servers (Abläufe, Planung, Mitarbeiter & Baustelle, Kommunikation, Verwaltung, Ressourcen).")}</span>
           <span>{tt("Ohne Spur: „nicht gemessen“, nie 0. Lohn wird nie gelesen.")}</span>
         </p>
       </div>

@@ -1,0 +1,73 @@
+# État P (fenêtre P, pupitre Planspiel 1217) — 17.12.2026, 14:55 UTC
+
+Branche : reprise/p1-pupitre-1217, depuis reprise/pose-1217-i (f0f94a710b). Sha : voir `git log -1` de la branche (commit WIP P1 qui suit ce fichier).
+
+## Mission
+Le Planspiel (src/modules/planspiel1215/**) devient le PUPITRE du jumeau, clé neuve `planspiel:pupitre_1217` (AUS par défaut).
+P1 VOIR · P2 RÉGLER par Ablauf / domaine / « Alles auf Maximum » (Lohn: manuell), borné au plafond, chefin seule · P3 RÉGLER le moteur.
+
+## PASSÉ
+- 08f59e707a : branche + état ; ad057753ad, 2fd513e992 : états.
+- Lu : PlanspielTor.jsx (non épinglé), gardes H4 (_regeln.js : .rpc limité au relevé 6346443653, lecteurs purs, UI, épinglés,
+  AUS-octet), gestes existants (autonomie/selbst/netz/soll/fristen), gestenBruecke A3, appDaten.jsx, quellen*.js ;
+  src/lib/vernetzung (stufe.js lecteur unique, leser.js clés V2–V8, gesten.js plafonds gesteDeckel, ausfuehren.js ordres
+  zwilling_auftraege, lauf.js, ketten/ereignisse/luecken .gen, wirkung/* 10 domaines), KettenRegler.jsx
+  (zwilling_ablauf_stufe_setzen / zwilling_kette_stufe_setzen : chefin, Grund 3–300, refuse la paie, NE borne PAS au plafond),
+  migrations 120300/120400, KATALOG.json (700 Abläufe), état de B (LOT 36–49 plafonds par domaine).
+- Décisions : panneau « Steuerpult des Zwillings » SOUS la ville (onglet Planspiel), SON morceau par import() (clé AUS : rien
+  téléchargé) ; relevé généré scripts/pupitre-1217/bauen.mjs → lesen/pupitre.gen.json ; lecteur pur lesen/pupitre.js ;
+  lectures par `tor` / AUFTRAG_PORTEN / steuerungRepository (RPC existants, servant déjà KettenRegler et appDaten).
+- Écrit (commit WIP P1) : host/PlanspielTor.jsx (PultPlatz), host/schalter.js (PUPITRE_SCHALTER, pupitreAn),
+  host/pupitre/{Pupitre.jsx, pupitreDaten.js, __tests__/pupitre-1217.test.jsx}, lesen/{pupitre.js, pupitre.gen.json,
+  __tests__/pupitre.test.js}, scripts/pupitre-1217/bauen.mjs, docs/schalter/planspiel-pupitre-1217.md, fichenIndex.json et
+  schalterManifest.json (régénérés par leurs scripts).
+- Vérifié : bancs pupitre 11+8 verts ; gardes planspiel-1215-garde 8 fichiers verts UTC et Berlin ; build factice 140 assets,
+  0 hôte réel ; morceau spaet (chargé clé AUS) inchangé en taille ; générateur --check à jour ; echtzeit-karte et rassembler --check OK.
+
+## PRÉSENT (18.12, 13:50 UTC — fenêtre P relancée, session_016ocQJbcY8Busuxhj93vzqZ)
+Sha de test : **4b5d042964** (P1 + P2 + P3, toutes les nouveautés derrière des clés AUS).
+- Fusion de origin/reprise/pose-1217-j (de7348af1b) : 461c85f5f8.
+- P1 purge v1 côté hôte : PlanspielTor.jsx `altLaden` (clé pupitre AN → app.ohneAlt = Set(altWeg1217.gen.json .alt) avant
+  planspielStarten ; AUS : rien). ROUGE trouvé clé AN : couche « netz » tombait (Züge d'exemple sur des Abläufe v1) →
+  corrigé dans la SOURCE docs/planspiel-1215/stadt/schicht-netz.js (ZUEGE filtré dans lesen), gen régénéré
+  (`node scripts/planspiel-1215/app-bauen.mjs <sortie>` : PAS de --check, l'argument est le fichier écrit ; régénération = octet).
+  Banc sicherheit ÉTENDU (test « chefin · pupitre AN » : parcours entier, erreurs console, aucun abl.<ancien>) : test seul vert UTC.
+- P2 (clé planspiel:pupitre_regeln_1217) : host/pupitre/{regeln.js, PultRegler.jsx}, zwillingRegler/vernetzung/pultPorten.js
+  (zwilling_ablauf_stufe_setzen, selbstPorten ; hors planspiel1215 car garde H4 ③ figée à 6346443653), fiche docs/schalter.
+  Par Ablauf 0…plafond (≤ 4) ; Bereich 1…4 (7 Bereiche de la ville, Geld jamais) ; « Alles auf Maximum (außer Lohn) » et
+  « <Bereich>: auf Maximum » avec aperçu + « Ja, anheben (n) » ; jamais baisser ; arrêt 1er refus ; Rückgängig ; chefin + darf.
+- P3 (clé planspiel:pupitre_motor_1217) : host/pupitre/{motor.js, MotorPult.jsx}, porte `kette` (zwilling_kette_stufe_setzen).
+  Netz-Motor : Testmodus, höchste Stufe 0–3, Einspruchsfrist 1–168 Std., Stufe de chaque signal 0…garde-fou (garde-fou 0 =
+  Lohn : jamais réglé) ; brouillon → Probe → Übernehmen (geste « netz » existant) ; « Netz auf Maximum (Entwurf) » ;
+  Rückgängig = netz_steuerung_zurueck vers la version d'avant. Ketten 0–4, « Alle Ketten auf Maximum », Rückgängig si valeur
+  commune avant. Fristen : restent dans la ville (geste fristen). Fiche docs/schalter/planspiel-pupitre-motor-1217.md.
+- Vérifié à 4b5d042964 : build factice 140 assets (base sans sw-assets → ≤ 140), 0 hôte ; générés à jour (index, manifest,
+  echtzeit, rassembler --check, pupitre --check, gen ville = octet). Bancs : pupitre-1217 10/10, pupitre-regeln-1217 17/17,
+  pupitre-motor-1217 13/13 en UTC et Berlin ; gardes planspiel-1215-garde 8/8 fichiers + lecteurs UTC et Berlin (d73daa64c8).
+- Captures (scène navigateur, données inventées, scratchpad de la session) : P1, P2 (barre, aperçu, après), P3 (moteur, Probe,
+  après) en 390/1280 clair/sombre ; parcours P2 (78 réglages puis Rückgängig) et P3 (Netz 6 changements → version 4 ; 82 Ketten) OK.
+- planspiel-1215-sicherheit (sha 4b5d042964) : UTC 9/9 (1 079 s), Berlin 9/9 (1 079 s) — 8 profils + parcours clé pupitre AN.
+- Série 92 fichiers (tests touchés depuis la prod, gardes Planspiel, vernetzung, signale1216, chiffres-einsatz, vertretung-pglite,
+  alt-weg, pupitre) : verts UTC et Berlin SAUF :
+  · stufe-v1 (liste fermée des lecteurs de src/lib/vernetzung : les lecteurs du pupitre manquaient, déjà depuis P1) → corrigé ;
+  · audit-gesten-und-gardes ③ (repli `ALT.ma_zu || {}` dans src/lib/altWeg1217.js, rouge DÉJÀ sur pose-1217-j) → corrigé sans
+    changement de réponse ; les deux : 24/24 et 6/6 UTC+Berlin ; + alt-weg-1217 6/6, chiffres-zwilling (+chromium) 18/8,
+    ma-mindestens 8/8 UTC+Berlin (7d33544958) ;
+  · signale1216/tagesbericht-erinnerung-buero-1217-pglite ② (1 376 vs 1 377 lignes après 201600) : rouge DÉJÀ sur pose-1217-j
+    (vérifié dans un worktree de de7348af1b), hors périmètre P (migrations) → signalé à la coordination, non touché.
+- Build factice 7d33544958 : 140 assets, 0 hôte. Aucune migration, aucun App.jsx/AssistentFrage, aucune paie dans le diff.
+- RENDU : « P LOT 1/2/3 PRÊT » reprise/p1-pupitre-1217 (code 7d33544958).
+
+- LOT 4 (demandé par la coordination 14:51 UTC : manque (b) relevé par B) : « Stopp je Bereich », clé planspiel:pupitre_stopp_1217
+  AUS. host/pupitre/{stopp.js, StoppLeiste.jsx} ; portes existantes (Abläufe du Bereich → 0 par zwilling_ablauf_stufe_setzen ;
+  Selbstständigkeit du Bereich → 1 par zwilling_selbststaendigkeit_setzen, Geld jamais) ; état lu (gestoppt = toutes les lignes
+  propres à 0) ; « Wieder starten » exact dans la session, sinon au plafond + Bereich 4 (dit dans l'aperçu) ; Lohn « kein Stopp
+  nötig » ; Geschäftsführung seule ; aucune migration. Limite écrite dans la fiche : une ligne Netz d'un PAS ou une Katalogzeile
+  passent avant l'Ablauf (vernetzung_stufe). Banc pupitre-stopp-1217 11/11 UTC+Berlin ; build 140 / 0 hôte ; captures 390/1280
+  clair/sombre (Stopp → gestoppt → Wieder starten : Bereich 2→1→2). Sha cbe3a69ba5.
+  Résultats (cbe3a69ba5) : 17 fichiers (pupitre ×4, gardes ×8, lesen pupitre, stufe-v1, audit-gesten, planspiel-1215,
+  chiffres-einsatz) verts UTC et Berlin ; planspiel-1215-sicherheit UTC 9/9 (1 060 s), Berlin 9/9 (1 054 s). → « P LOT 4 PRÊT ».
+
+## FUTUR
+1. Résultats du banc et de la série → consigner ici → « P LOT 1 PRÊT », « P LOT 2 PRÊT », « P LOT 3 PRÊT » (même sha).
+2. Pour la pose : clés à allumer dans l'ordre planspiel:pupitre_1217, puis _regeln_1217, _motor_1217, _stopp_1217 (chacune AUS = octet).

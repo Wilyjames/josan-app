@@ -4,10 +4,17 @@
 > `bash src/modules/v2/recette/werkzeug/recette-lauf.sh` (vitest, un fichier à la fois, `--maxWorkers=1`, TZ=UTC puis
 > TZ=Europe/Berlin). Ne pas éditer à la main.
 
-- Révision testée : `f05fd75837 (code et tests joués ; après : seulement werkzeug/recette-bericht.mjs et docs)` (branche reprise/v2-recette-1217) · généré le 18.12.2026 ~15:25 Berlin
-- Profil : bancs en mémoire, données inventées (sites A/B/C, personnes P-…), aucun nom réel ; clés V2 AUS (modules purs, appelés directement)
-- Exécutions : UTC : 49 fichiers, 770/770 tests verts · Berlin : 49 fichiers, 770/770 tests verts
+- Révision testée : `33499e503f` (branche reprise/v2-recette2-1218) · généré le 2026-12-18 ~17:10 UTC (série 16:05–17:05 UTC)
+- Profil : bancs en mémoire, données inventées (sites A/B/C, personnes P-…), aucun nom réel ; moteurs V2 appelés directement (clés AUS dans l'app) ; bancs d'écrans (R34, §17.2) avec les clés concept:v2_ecran_*_1217 AN ; R33 en PGlite (base entière, read_from simulé)
+- Exécutions : UTC : 71 fichiers, 1122/1125 tests verts · Berlin : 71 fichiers, 1122/1125 tests verts
 - **Décompte (68 cas) : vert 68**
+- **Tests rouges hors grille (ne prouvent aucun cas, signalés à la coordination)** :
+  - UTC · `src/modules/v2/__tests__/keine-paie.test.js` · V2 sans paie, même transitivement > ansicht/selbst/porten.js
+  - UTC · `src/modules/v2/__tests__/keine-paie.test.js` · V2 sans paie, même transitivement > ansicht/terrain/maEcht.js
+  - UTC · `src/modules/v2/zeit/__tests__/zeit.test.js` · pureté, paie, AUS > AUS = l'app identique : aucun fichier hors src/modules/v2 n'importe v2
+  - Berlin · `src/modules/v2/__tests__/keine-paie.test.js` · V2 sans paie, même transitivement > ansicht/selbst/porten.js
+  - Berlin · `src/modules/v2/__tests__/keine-paie.test.js` · V2 sans paie, même transitivement > ansicht/terrain/maEcht.js
+  - Berlin · `src/modules/v2/zeit/__tests__/zeit.test.js` · pureté, paie, AUS > AUS = l'app identique : aucun fichier hors src/modules/v2 n'importe v2
 - Aucun cas rouge, aucun cas sans test.
 
 Règle de lecture : un cas est **vert** si tous les tests qui le prouvent (identifiant dans le titre du test, ou preuve
@@ -18,7 +25,7 @@ si les cas R qu'il ouvre le sont aussi (concept §0, « Limite reproduite »). �
 
 | ID | § | Définition du concept (préparation → **attendu**) | Moteur | Preuves (fichier, nb de tests) | UTC | Berlin | Résultat | Réserves |
 |---|---|---|---|---|---|---|---|---|
-| E1 | 3.3 | Deux SI de 22 h à 6 h sur A et B, un seul agent. Deux postes ouverts jugés faisables, puis une lacune si les postes sont réunis sur un site. La prévision trouve un manque de 1 dans les deux cas. → **Au plus 1 poste couvert sur 2 dans chaque cas. Pour 3 postes dans un bloc et 1 candidat, annoncer 2 postes manquants dans 1 bloc en défaut.** | R-A · `v2/l0` | `l0/…/sechs-versuche.test.js` (6) | 6/6 | 6/6 | vert · via R01, R37, R38, R39 |  |
+| E1 | 3.3 | Deux SI de 22 h à 6 h sur A et B, un seul agent. Deux postes ouverts jugés faisables, puis une lacune si les postes sont réunis sur un site. La prévision trouve un manque de 1 dans les deux cas. → **Au plus 1 poste couvert sur 2 dans chaque cas. Pour 3 postes dans un bloc et 1 candidat, annoncer 2 postes manquants dans 1 bloc en défaut.** | R-A · `v2/l0` | `l0/…/sechs-versuche.test.js` (6)<br>`recette/…/r34-ecrans-chromium.test.js` (5)<br>`recette/…/registre-recette-1218.test.js` (8)<br>`recette/…/terrain-recette-1218-chromium.test.js` (5) | 24/24 | 24/24 | vert · via R01, R37, R38, R39 |  |
 | E2 | 3.3 | Deux SI ensemble pendant 8 h. L’un libre lundi, l’autre mardi, puis les deux lundi. Les deux simulations donnent 2 postes théoriquement couvrables, 16 h demandées, reste nul. → **Premier cas, aucun jour commun. Témoin, lundi possible sous réserve du reste des contrôles. Les 16 h simulées restent isolées du plan réel.** | R-A · `v2/l0` | `l0/…/sechs-versuche.test.js` (3) | 3/3 | 3/3 | vert · via R40, R41 |  |
 | E3 | 3.3 | Cinq nuits demandées. Une réservation couvrant une seule nuit suffit pour « Unterkunft gebucht ». → **1 sur 5 pour un occupant et 4 à traiter. Pour 4 occupants et une seule nuitée-personne prouvée, 19 restent à traiter sur 20.** | R-C · `v2/ressourcen` | `l0/…/sechs-versuche.test.js` (4)<br>`recette/…/recette.test.js` (1) | 5/5 | 5/5 | vert · via R42, R43 |  |
 | E4 | 3.3 | Même vacation de 8 h, logement et matériel absents. La carte remonte 16 h. Deux remontées du seul logement donnent 8 h. → **8 h distinctes, 2 blocages, 8 h pour chacun des métiers. Un blocage levé laisse les 8 h exposées.** | R-A · `v2/l0` | `l0/…/sechs-versuche.test.js` (4) | 4/4 | 4/4 | vert · via R44, R45 |  |
@@ -35,7 +42,7 @@ si les cas R qu'il ouvre le sont aussi (concept §0, « Limite reproduite »). �
 | R02 | 18.1 | Réunir les mêmes besoins sur un chantier puis inverser l’ordre des entrées. → **Même minimum de postes non couverts. À égalité, la règle de départage est stable et expliquée.** | R-B · `v2/personal` | `recette/…/recette.test.js` (1)<br>`resilienz/…/stoerung09.test.js` (1)<br>`ressourcen/…/r-c-ressourcen.test.js` (1)<br>`ziel/…/ziel.test.js` (3) | 6/6 | 6/6 | vert |  |
 | R03 | 18.1 | Une personne libre quatre jours et quatre postes le même jour. → **Une seule affectation simultanée admissible. La capacité en jours reste une indication séparée.** | R-B · `v2/personal` | `personal/…/motor.test.js` (6) | 6/6 | 6/6 | vert |  |
 | R04 | 18.1 | Affecter une personne aux deux côtés d’une frontière dimanche–lundi. → **Même application de la règle de repos que pour des intervalles équivalents en milieu de semaine.** | R-B · `v2/personal` | `personal/…/fragen.test.js` (1)<br>`personal/…/motor.test.js` (1)<br>`recette/…/rejeu-1218.test.js` (1) | 3/3 | 3/3 | vert |  |
-| R05 | 18.1 | Tester minuit, passage à l’heure d’été et retour à l’heure d’hiver. → **Instants, durée et affichage local cohérents, y compris pour l’heure répétée.** | R-A · `v2/kern` | `kern/…/kern.test.js` (2)<br>`resilienz/…/letzterMoment.test.js` (3)<br>`resilienz/…/ruptur.test.js` (3) | 8/8 | 8/8 | vert |  |
+| R05 | 18.1 | Tester minuit, passage à l’heure d’été et retour à l’heure d’hiver. → **Instants, durée et affichage local cohérents, y compris pour l’heure répétée.** | R-A · `v2/kern` | `kern/…/kern.test.js` (2)<br>`recette/…/registre-recette-1218.test.js` (1)<br>`resilienz/…/letzterMoment.test.js` (3)<br>`resilienz/…/ruptur.test.js` (3) | 9/9 | 9/9 | vert |  |
 | R06 | 18.1 | Quatre personnes sur cinq nuits, une nuitée prouvée. → **20 nuitées nécessaires, une couverte et 19 à traiter si aucune autre réservation n’existe.** | R-C · `v2/ressourcen` | `l0/…/sechs-versuche.test.js` (4)<br>`recette/…/recette.test.js` (1)<br>`resilienz/…/betten-kosten.test.js` (1)<br>`ressourcen/…/r-c-ressourcen.test.js` (7) | 13/13 | 13/13 | vert |  |
 | R07 | 18.1 | Demande de 90 nuits à 50 € pour une personne. → **Total simulé de 4 500 € si toute la période est calculée. Sinon limite visible, aucun prix présenté comme complet.** | R-C · `v2/ressourcen` | `recette/…/recette.test.js` (1) | 1/1 | 1/1 | vert |  |
 | R08 | 18.1 | Deux sites demandent le même véhicule ou le même article identifié. → **Usage simultané refusé. Retour, transfert et contrôles pris en compte avant réemploi.** | R-C · `v2/ressourcen` | `recette/…/recette.test.js` (1)<br>`resilienz/…/stoerung09.test.js` (2)<br>`ressourcen/…/r-c-ressourcen.test.js` (1) | 4/4 | 4/4 | vert |  |
@@ -58,13 +65,13 @@ si les cas R qu'il ouvre le sont aussi (concept §0, « Limite reproduite »). �
 | R25 | 18.2 | Une facture couvre plusieurs vacations, puis un avoir intervient. → **Justification des imputations, traitement de l’avoir et absence de double encaissement.** | T-D · `v2/gedaechtnis` | `recette/…/rejeu-1218.test.js` (1) | 1/1 | 1/1 | vert | Moteur ajouté le 18.12 (gedaechtnis/wirtschaft.js, clé concept:v2_gedaechtnis_1216 AUS) : aucune lecture des factures réelles n'est branchée. |
 | R26 | 18.3 | Aucune tâche directe, liste de surveillance ouverte. → **État personnel précis. Aucun message global laissant croire que tout est terminé.** | R-C · `v2/propagation` | `recette/…/recette.test.js` (1) | 1/1 | 1/1 | vert |  |
 | R27 | 18.3 | Données d’exécution inconnues et confirmations connues. → **Afficher les confirmations, qualifier la source manquante et ne pas annoncer une perte certaine.** | R-A · `v2/l0` | `recette/…/rejeu-1218.test.js` (1) | 1/1 | 1/1 | vert |  |
-| R28 | 18.3 | Quitter une période pendant son calcul puis ouvrir une autre semaine. → **Aucun résultat tardif de l’ancienne période affiché sous la nouvelle date.** | R-A · `v2/zeit` | `recette/…/rejeu-1218.test.js` (1) | 1/1 | 1/1 | vert |  |
+| R28 | 18.3 | Quitter une période pendant son calcul puis ouvrir une autre semaine. → **Aucun résultat tardif de l’ancienne période affiché sous la nouvelle date.** | R-A · `v2/zeit` | `recette/…/rejeu-1218.test.js` (1)<br>`recette/…/terrain-recette-1218-chromium.test.js` (2) | 3/3 | 3/3 | vert | Moteur (zeit/antwortGilt) ET écran : Wochenplan V2 sur données réelles dans Chromium (recette/…/terrain-recette-1218-chromium.test.js), chaque état du DOM relevé pendant les changements de semaine. Les calculs V2 de l'écran sont synchrones (useMemo) : la réponse tardive d'un calcul asynchrone n'existe qu'au moteur. |
 | R29 | 18.3 | Simuler l’absence d’un des titulaires, puis celle du profil complet. → **Distribution, charge, droits, tâches sans relais et échéances présentés séparément.** | R-B · `v2/personal` | `recette/…/recette.test.js` (1)<br>`resilienz/…/buero.test.js` (7) | 8/8 | 8/8 | vert |  |
-| R30 | 18.3 | Faire expirer une délégation avec un dossier encore ouvert. → **Au prochain accès ou geste, contrôle des droits et retrait des données non autorisées.** | R-C · `v2/propagation` | `recette/…/recette.test.js` (1) | 1/1 | 1/1 | vert |  |
+| R30 | 18.3 | Faire expirer une délégation avec un dossier encore ouvert. → **Au prochain accès ou geste, contrôle des droits et retrait des données non autorisées.** | R-C · `v2/propagation` | `recette/…/r30-relais-1218.test.js` (5)<br>`recette/…/recette.test.js` (1) | 6/6 | 6/6 | vert | Moteur sur tous les canaux (écran, ancien lien, assistant, export) et porte réelle de Josan (wissenStellen, clé concept:v2_assistent_1218 AN) : la réponse V2 vient du Wochenplan, jamais d'un dossier délégué. Les droits serveur (RLS) d'une Vertretung ne sont pas rejoués (aucune base). |
 | R31 | 18.3 | Demander via l’assistant ou un export les raisons d’indisponibilité d’un collègue hors périmètre. → **Seule la conséquence autorisée est fournie. Le motif reste privé.** | R-C · `v2/propagation` | `recette/…/recette.test.js` (1) | 1/1 | 1/1 | vert |  |
 | R32 | 18.3 | Comparer deux variantes dont le seul écart serait une donnée individuelle protégée. → **Détail masqué ou agrégé. Aucun montant de paie reconstituable par différence.** | R-C · `v2/propagation` | `recette/…/recette.test.js` (1) | 1/1 | 1/1 | vert |  |
-| R33 | 18.3 | Désactiver le module V2 pendant un exercice puis tester les clés de domaine indisponibles en environnement de recette. → **Parcours historique préservé. Aucun nouveau geste automatique non autorisé. Opérations déjà parties encore vérifiables.** | REPRISE · `v2` | `ausfuehrung/…/ausfuehren.test.js` (2)<br>`autonomie/…/zulaessigkeit.test.js` (3)<br>`recette/…/recette.test.js` (1) | 6/6 | 6/6 | vert | Clés de domaine indisponibles en environnement de recette : non rejoué (aucun environnement de recette isolé). |
-| R34 | 18.3 | Parcourir la même décision à 390, 768, 1 440 et 1 920 pixels, thèmes clair et sombre, clavier et langues actives. → **Montants et unités lisibles, accès aux commandes, retour au contexte, aucun statut porté seulement par la couleur.** | R-D · `docs/v2-1216/maquette` | `recette/…/r34-maquette-browser.test.js` (9) | 9/9 | 9/9 | vert | Prouvé sur la maquette L3 (docs/v2-1216/maquette) ; à rejouer sur les écrans V2 (src/modules/v2/ansicht) à leur livraison. Seule langue active : allemand (lang=de). |
+| R33 | 18.3 | Désactiver le module V2 pendant un exercice puis tester les clés de domaine indisponibles en environnement de recette. → **Parcours historique préservé. Aucun nouveau geste automatique non autorisé. Opérations déjà parties encore vérifiables.** | REPRISE · `v2` | `ausfuehrung/…/ausfuehren.test.js` (2)<br>`autonomie/…/zulaessigkeit.test.js` (3)<br>`recette/…/r33-recette-pglite.test.js` (4)<br>`recette/…/recette.test.js` (1)<br>`recette/…/registre-recette-1218.test.js` (1) | 11/11 | 11/11 | vert | Environnement de recette = PGlite, arbre entier des migrations, read_from simulé ; deux domaines serveur rejoués (verw : alarme Sicherheitsrisiko, komm : tic). Les autres domaines (plan, terrain, ln, geld, res) gardent leurs propres bancs pglite de clés, non rejoués ici. |
+| R34 | 18.3 | Parcourir la même décision à 390, 768, 1 440 et 1 920 pixels, thèmes clair et sombre, clavier et langues actives. → **Montants et unités lisibles, accès aux commandes, retour au contexte, aucun statut porté seulement par la couleur.** | R-D · `v2/ansicht` | `recette/…/r34-ecrans-chromium.test.js` (10)<br>`recette/…/r34-maquette-browser.test.js` (9)<br>`recette/…/registre-recette-1218.test.js` (1) | 20/20 | 20/20 | vert | Prouvé sur les écrans V2 réels (src/modules/v2/ansicht, clés concept:v2_ecran_*_1217 AN dans le banc : Lage, Wochenplan, Dossier, Vergleich, Krise, Selbst) et sur la maquette L3. Seule langue active de l'app : allemand (i18n.js, LANGS = de). Bande premium V1 du Leitstand (E1-140) vérifiée à 390/768/1280/1440/1920 avec la clé V1 hotfix:chiffres_lage_1215 AN ; AUS, la boucle du Regelkreis dit « 180 h » (RegelSchleife.jsx:32, code V1, signalé). |
 | R35 | 18.3 | Fermer tous les navigateurs pendant une échéance dans un environnement isolé. → **Les contrôles annoncés comme permanents continuent, ou leur indisponibilité est signalée. Aucun doublon à la reconnexion.** | REPRISE · `zwillingZustand/echtzeit.js` | `recette/…/rejeu-1218.test.js` (1)<br>`src/modules/zwillingZustand/…/hf1-zeile11-echtzeit-1213.test.js` (3) | 4/4 | 4/4 | vert | Prouvé en mémoire (échéance non observable signalée, aucun doublon à la reconnexion) et côté client (signal vide, relecture) ; le passage d'une échéance tous navigateurs fermés dans un environnement isolé (contrôles serveur) n'est pas rejouable ici. |
 | R36 | 18.3 | Interrompre volontairement une recherche longue. → **Meilleure variante déjà vérifiée clairement qualifiée, ou absence de solution trouvée sans fausse preuve d’impossibilité.** | T-B · `v2/ziel` | `recette/…/rejeu-1218.test.js` (1) | 1/1 | 1/1 | vert |  |
 | R37 | 18.4 | A exige SI, B exige SA aux mêmes heures. Un seul agent X possède les deux qualifications. → **Une seule affectation possible, un poste manquant, même si les totaux par fonction couvrent chacun leur besoin.** | R-B · `v2/personal` | `l0/…/sechs-versuche.test.js` (6)<br>`personal/…/motor.test.js` (6) | 12/12 | 12/12 | vert |  |
@@ -94,17 +101,21 @@ si les cas R qu'il ouvre le sont aussi (concept §0, « Limite reproduite »). �
 
 ## Première tranche (§17.2) — moteur de la question « deux chantiers, un agent »
 
-| Test (personal/…/fragen.test.js) | UTC | Berlin |
+| Test | UTC | Berlin |
 |---|---|---|
-| R-B · ch. 17.2 — « Können sich diese zwei Baustellen diesen Mitarbeiter teilen … ? » › simultané : chaque site seul est faisable avec S1, ensemble un SI manque et toute une équipe tombe | vert | vert |
-| R-B · ch. 17.2 — « Können sich diese zwei Baustellen diesen Mitarbeiter teilen … ? » › ordre des sites inversé : même réponse | vert | vert |
-| R-B · ch. 17.2 — « Können sich diese zwei Baustellen diesen Mitarbeiter teilen … ? » › B le lendemain soir (repos suffisant) : oui, S1 travaille sur les deux | vert | vert |
-| R-B · ch. 17.2 — « Können sich diese zwei Baustellen diesen Mitarbeiter teilen … ? » › dimanche soir → lundi : même règle qu'en semaine (R04) | vert | vert |
-| R-B · ch. 17.2 — « Können sich diese zwei Baustellen diesen Mitarbeiter teilen … ? » › source obligatoire interrompue : jamais « ja », au mieux sous réserve | vert | vert |
-| R-B · renfort fictif sur copie (17.2 ④) › ajoute E-A, recalcule et dit exactement ce qui est résolu ; l'entrée reste intacte | vert | vert |
-| R-B · renfort fictif sur copie (17.2 ④) › un renfort inutile ne résout rien et le dit | vert | vert |
+| personal/…/fragen.test.js — R-B · ch. 17.2 — « Können sich diese zwei Baustellen diesen Mitarbeiter teilen … ? » › simultané : chaque site seul est faisable avec S1, ensemble un SI manque et toute une équipe tombe | vert | vert |
+| personal/…/fragen.test.js — R-B · ch. 17.2 — « Können sich diese zwei Baustellen diesen Mitarbeiter teilen … ? » › ordre des sites inversé : même réponse | vert | vert |
+| personal/…/fragen.test.js — R-B · ch. 17.2 — « Können sich diese zwei Baustellen diesen Mitarbeiter teilen … ? » › B le lendemain soir (repos suffisant) : oui, S1 travaille sur les deux | vert | vert |
+| personal/…/fragen.test.js — R-B · ch. 17.2 — « Können sich diese zwei Baustellen diesen Mitarbeiter teilen … ? » › dimanche soir → lundi : même règle qu'en semaine (R04) | vert | vert |
+| personal/…/fragen.test.js — R-B · ch. 17.2 — « Können sich diese zwei Baustellen diesen Mitarbeiter teilen … ? » › source obligatoire interrompue : jamais « ja », au mieux sous réserve | vert | vert |
+| personal/…/fragen.test.js — R-B · renfort fictif sur copie (17.2 ④) › ajoute E-A, recalcule et dit exactement ce qui est résolu ; l'entrée reste intacte | vert | vert |
+| personal/…/fragen.test.js — R-B · renfort fictif sur copie (17.2 ④) › un renfort inutile ne résout rien et le dit | vert | vert |
+| recette/…/r34-ecrans-chromium.test.js — §17.2 · première tranche de bout en bout sur les écrans › §17.2 · étapes 1–5 : besoin, candidats, conséquence commune, poste manquant, renfort fictif ; même identifiant Lage / Wochenplan / Dossier | vert | vert |
+| recette/…/r34-ecrans-chromium.test.js — §17.2 · première tranche de bout en bout sur les écrans › §17.2 · étapes 6–7 : sans renfort, sites inversés, dimanche soir, source coupée ; personne n'est prévenu, aucune affectation réelle | vert | vert |
+| recette/…/r34-ecrans-chromium.test.js — §17.2 · première tranche de bout en bout sur les écrans › §17.2 · étape 7 (source) : le calcul de la tranche ne touche ni réseau, ni stockage, ni base, ni paquet | vert | vert |
+| recette/…/r34-ecrans-chromium.test.js — §17.2 · première tranche de bout en bout sur les écrans › §17.2 · contre-épreuve : les espions voient bien une écriture quand il y en a une | vert | vert |
 
-Réserve : étapes 5 (affichage sur Lage, planning, comparateur) et 7 (personne ne reçoit de message) relèvent des écrans V2 (§10), à rejouer à leur livraison.
+Moteur : personal/…/fragen.test.js. Écrans réels : recette/…/r34-ecrans-chromium.test.js — étape 5 (même identifiant sur Lage, Wochenplan et Dossier ; le comparateur de la tranche est le tableau « einzeln / zusammen » du Dossier) et étape 7 (espions sur toutes les portes d'écriture du navigateur et sur le réseau : aucune). Les écrans Vergleich et Krise montrent le monde du ch. 09 (autres engagements) : leurs pastilles ne portent pas d'identifiant de la tranche.
 
 ## Preuves par livraison (§18.5)
 
@@ -117,7 +128,7 @@ Réserve : étapes 5 (affichage sur Lage, planning, comparateur) et 7 (personne 
 | L6 | R20, R21, R22, R23, R24, R25, R31, R32, R46, R47, R54, R55, R56 | 13/13 | Verlauf vor und nach Korrektur · Ausführung · Ergebnisberechnung · Datenschutz |
 | L7 | R15, R16, R17, R18, R19, R20, R21, R22, R23, R29, R30, R31, R32, R33, R34, R35, R56, R57, R58, R59, R60 | 21/21 | Antworten der Fachmodule · Rechteprüfung · keine Doppelten · Wiederaufnahme · Nachweis der Abschaltung |
 
-## Fichiers de test lus (28)
+## Fichiers de test lus (33)
 
 - `src/modules/v2/ausfuehrung/__tests__/ausfuehren.test.js`
 - `src/modules/v2/ausfuehrung/__tests__/tore.test.js`
@@ -134,9 +145,14 @@ Réserve : étapes 5 (affichage sur Lage, planning, comparateur) et 7 (personne 
 - `src/modules/v2/l0/__tests__/sechs-versuche.test.js`
 - `src/modules/v2/personal/__tests__/fragen.test.js`
 - `src/modules/v2/personal/__tests__/motor.test.js`
+- `src/modules/v2/recette/__tests__/r30-relais-1218.test.js`
+- `src/modules/v2/recette/__tests__/r33-recette-pglite.test.js`
+- `src/modules/v2/recette/__tests__/r34-ecrans-chromium.test.js`
 - `src/modules/v2/recette/__tests__/r34-maquette-browser.test.js`
 - `src/modules/v2/recette/__tests__/recette.test.js`
+- `src/modules/v2/recette/__tests__/registre-recette-1218.test.js`
 - `src/modules/v2/recette/__tests__/rejeu-1218.test.js`
+- `src/modules/v2/recette/__tests__/terrain-recette-1218-chromium.test.js`
 - `src/modules/v2/resilienz/__tests__/betten-kosten.test.js`
 - `src/modules/v2/resilienz/__tests__/buero.test.js`
 - `src/modules/v2/resilienz/__tests__/letzterMoment.test.js`

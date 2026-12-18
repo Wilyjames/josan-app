@@ -20,7 +20,7 @@ export const GLOSSAR = Object.freeze([
   { begriff: "Netz / Abläufe / Ketten", sinn: "Vorschläge, Abläufe und Aktionsketten der App", code: "zeit/vertraege.js#pruefeOperation" },
   { begriff: "Verlauf", sinn: "Geschichte der erlaubten Operationen", code: "zeit/zeitachse.js#wissenAm" },
   { begriff: "Hebel", sinn: "Konkrete Aktion, die eine Lage ändern kann", code: "zeit/zahlen.js#gewinnKombiniert" },
-  { begriff: "Selbstständigkeit", sinn: "Tatsächlich zugeteilte Autonomiestufe", code: "zeit/vertraege.js#neuBewerten" },
+  { begriff: "Selbstständigkeit", sinn: "Tatsächlich zugeteilte Autonomiestufe", code: "autonomie/zulaessigkeit.js#effektiveStufe" },
   { begriff: "Fahrgemeinschaft / Unterkunft / Fuhrpark", sinn: "Mitfahrt, Unterkunft, Fahrzeuge", code: "kern/vertrag.js#RESSOURCEN_TYPEN" },
   { begriff: "R, SI, SA", sinn: "Funktionscodes der Übungen; die Definition kommt aus dem Josan-Bestand", code: "l0/regeln.js#postenEinmal" },
   { begriff: "Personentag", sinn: "Kapazität einer Person an einem Tag; die Stunde bleibt zu prüfen", code: "l0/regeln.js#gemeinsameTage" },

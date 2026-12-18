@@ -4,6 +4,8 @@
 Lue par `src/modules/v2/ansicht/schalter.js` (`v2DossierAn`). S'ouvre depuis la Lage (`concept:v2_ecran_lage_1217`) et
 le Wochenplan (`concept:v2_ecran_wochenplan_1217`) : il faut la clé de l'hôte ET celle-ci.
 
+**Profil** : wie seine Hosts: Lage (Geschäftsführung, Administrator) und Wochenplan (Profile mit der Ansicht „plan“) — nur auf der Kopie, schreibt nichts.
+
 **Rückweg** : clé absente ou ≠ "an" → aucun bouton « Dossier », `V2Dossier` rend `null`. Rien n'est écrit, rien à défaire.
 
 ## Ce que fait la clé (concept 17.2 points 1 à 7 ; maquette `#dossier`)

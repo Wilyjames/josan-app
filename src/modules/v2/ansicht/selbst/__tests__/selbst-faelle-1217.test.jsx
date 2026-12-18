@@ -16,7 +16,7 @@ import { V2_ECRAN_SELBST } from "../../schalter.js";
 import { V2Selbst } from "../../V2Selbst.jsx";
 import { V2_SELBST_FAELLE, selbstFaelleAn } from "../schalter.js";
 import { faellePorten } from "../porten.js";
-import { faelleLesen, faelleZeilen, bereichLesen, zahlText, versucheText, anteil, stoppPlan, REIHE, SPALTEN } from "../faelle.js";
+import { faelleLesen, faelleZeilen, bereichLesen, zahlText, versucheText, anteil, stoppPlan, REIHE, SPALTEN, HINWEIS } from "../faelle.js";
 import { SelbstFaelle } from "../SelbstFaelle.jsx";
 import { V2S_CSS } from "../stil.js";
 
@@ -83,6 +83,16 @@ describe("le modèle", () => {
   });
 });
 
+describe("LOT 2 · ce qui est compté, ce qui manque", () => {
+  it("chaque domaine dit sa source ; Leistungsnachweise : pas d'autopilote propre ; jamais « 0 » écrit", () => {
+    const m = faelleZeilen(SEITE, faelleLesen(FAELLE));
+    for (const z of m.zeilen) expect(z.hinweis, z.bereich).toBe(HINWEIS[z.bereich]);
+    expect(HINWEIS.leistung).toMatch(/^Kein eigener Autopilot/);
+    expect(HINWEIS.konformitaet).toMatch(/Sicherheitsrisiko/);
+    for (const t of Object.values(HINWEIS)) expect(t).not.toMatch(/\b0\b/);
+  });
+});
+
 describe("la porte", () => {
   it("v2_selbst_faelle(p_tage) ; absente → fehlt ; refus → fehler", async () => {
     const appel = [];
@@ -92,6 +102,7 @@ describe("la porte", () => {
     expect(await faellePorten(async () => { throw Object.assign(new Error("x"), { code: "PGRST202" }); }).faelle()).toMatchObject({ fehlt: true });
     expect(await faellePorten(async () => { throw Object.assign(new Error("x"), { code: "42501" }); }).faelle()).toEqual({ fehler: true, code: "42501", fehlt: false });
     expect(await faellePorten(async () => null).faelle()).toEqual({ fehler: true, code: "" });
+    expect(await faellePorten().faelle()).toEqual({ fehler: true, code: "", fehlt: false });   // brique pure : sans client injecté, rien n'est appelé
   });
 });
 

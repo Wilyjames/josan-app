@@ -4,6 +4,8 @@
 Lue par `src/modules/v2/ansicht/selbst/schalter.js` (`selbstFaelleAn`) ; montée dans `src/modules/v2/ansicht/V2Selbst.jsx`
 (ligne existante complétée + un import en bas) : elle n'agit que si `concept:v2_ecran_selbst_1217` est AUSSI « an ».
 
+**Profil** : Geschäftsführung — `v2_selbst_faelle` liest nur für `tagesbericht_ablauf_konto() = 'leitung'`.
+
 **Rückweg** : clé absente ou ≠ "an" → `V2Selbst` rend l'écran de la fenêtre V2 tel quel (aucune lecture de
 `v2_selbst_faelle`). Un Stopp se défait par « Rückgängig » (la valeur d'avant, rendue par la porte) ou « Wieder starten ».
 Migration : inverse `supabase/rollback/20261218150000_v2_selbst_faelle_inverse.sql` (retire la fonction de lecture ;
@@ -30,3 +32,17 @@ l'écran retombe sur « nicht gemessen »).
 - Lohn (toujours Stufe 1, jamais lu) et Geld · Lexoffice (jamais automatique) : « ausgeschlossen », sans Stopp.
 
 Paie : rien lu, rien écrit.
+
+## LOT 2 (18.12.2026) — delta `20261218160000_v2_selbst_faelle_2.sql` (150000 posée, jamais modifiée)
+Inverse : `supabase/rollback/20261218160000_v2_selbst_faelle_2_inverse.sql` (remet le corps de 150000 à l'identique).
+- **Kommunikation** : `tagesbericht_weitergaben` — beantwortet = décidée par la personne elle-même (statut + `entschieden_am`,
+  sans décision automatique tracée) ; mit Nachweis geschlossen = décidée et datée, par la personne ou automatiquement.
+- **Verwaltung & Nachweise** : `event_log` « sicherheitsrisiko_gemeldet » (`verw_sicherheitsrisiko_melden`) ; dossier = le
+  fait de la file unique ; beantwortet = fait fermé par un titulaire (`zwilling_fakt_schliessen`) ; « mit Nachweis » :
+  « nicht gemessen » (aucune pièce). Les NK et les documents passent par le Netz (comptés sous Abläufe & Netz).
+- **Ressourcen** : `event_log` « autopilot_ressourcen », akteur « automatisch » (Verlauf du pilote) ; dossier = la référence ;
+  réponse et preuve : « nicht gemessen ».
+- **Leistungsnachweise** : aucun exécuteur ne lit `autopilot:ln_1214` ; ses pas partent par la **Vernetzung**
+  (`vernetzung:wirkung_ln_1217`, B55), pas par le moteur du Netz — donc NON comptés ici (ni sous Abläufe & Netz).
+  L'écran le dit en toutes lettres au lieu d'un compte (LOT 3, 18.12 : phrase corrigée ; diagnostic L7 corrigé aussi).
+- Chaque domaine dit à l'écran ce qui est compté et ce qui manque (`faelle.js` `HINWEIS`).

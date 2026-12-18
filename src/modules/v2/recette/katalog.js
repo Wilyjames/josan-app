@@ -6,6 +6,8 @@
 //  Chaque agent y verse ses cas en complétant `test` (chemin du fichier de test qui le prouve).
 // ============================================================
 
+import { GEPRUEFT } from "./geprueft.gen.js";
+
 const f = (id, abschnitt, titel, erwartet, agent, modul, test = null, mit = []) =>
   Object.freeze({ id, abschnitt, titel, erwartet, motor: Object.freeze({ agent, modul }), test, mit: Object.freeze(mit) });
 
@@ -76,8 +78,8 @@ export const FAELLE = Object.freeze([
   f("R30", "18.3", "Délégation expirée, dossier ouvert", "Droits recontrôlés, données retirées", "R-C", PROP, RCT),
   f("R31", "18.3", "Motif d'absence d'un collègue via assistant ou export", "Seule la conséquence autorisée, motif privé", "R-C", PROP, RCT),
   f("R32", "18.3", "Variantes différant d'une donnée individuelle protégée", "Détail masqué ou agrégé, aucun montant reconstituable", "R-C", PROP, RCT),
-  f("R33", "18.3", "Module V2 désactivé pendant un exercice", "Parcours historique préservé, aucun geste nouveau", "REPRISE", "src/modules/v2", RCT, ["R-C"]),
-  f("R34", "18.3", "Même décision à 390/768/1440/1920 px, thèmes, clavier, langues", "Lisible, accessible, retour au contexte", "R-D", "docs/v2-1216/maquette", R34T),
+  f("R33", "18.3", "Module V2 désactivé pendant un exercice", "Parcours historique préservé, aucun geste nouveau", "REPRISE", "src/modules/v2", "src/modules/v2/recette/__tests__/r33-recette-pglite.test.js", ["R-C"]),
+  f("R34", "18.3", "Même décision à 390/768/1440/1920 px, thèmes, clavier, langues", "Lisible, accessible, retour au contexte", "R-D", ANS, "src/modules/v2/recette/__tests__/r34-ecrans-chromium.test.js"),
   f("R35", "18.3", "Tous les navigateurs fermés pendant une échéance", "Contrôles permanents ou indisponibilité signalée", "REPRISE", "src/modules/zwillingZustand/echtzeit.js", REJ),
   f("R36", "18.3", "Recherche longue interrompue", "Meilleure variante qualifiée, pas de fausse impossibilité", "T-B", ZIEL, REJ),
   // 18.4 Cas du 15.12
@@ -100,7 +102,7 @@ export const FAELLE = Object.freeze([
   f("R53", "18.4", "43 journées sur 176, 356 points partagés", "24 %, 133 ouvertes, file commune indépendante", "R-A", L0, REJ),
   f("R54", "18.4", "Sept justificatifs sans montant", "Total inconnu, sous-total et zéros identifiables", "R-A", L0, L0M),
   f("R55", "18.4", "Planning non lu, semaine vide, prévision sans semaine close ; 100/96/90/82", "Aucun zéro fictif, écarts jamais additionnés", "R-A", L0, L0M),
-  f("R56", "18.4", "Niveau 4, 661/104, aucune opération", "765 entrées, zéro exécution ; deux relances, un dossier", "T-D", AUT, "src/modules/v2/autonomie/__tests__/zulaessigkeit.test.js"),
+  f("R56", "18.4", "Niveau 4, catalogue lu (témoin 765/661/104 « Stand 14.12 », changé par AUTO-MAX le 17.12), aucune opération", "Les chiffres du catalogue lu, jamais le témoin ; zéro exécution ; deux relances, un dossier", "T-D", AUT, "src/modules/v2/autonomie/__tests__/zulaessigkeit.test.js"),
   f("R57", "18.4", "Échange accepté, absent du plan", "« accepté · à inscrire »", "T-A", DOS, "src/modules/v2/ausfuehrung/__tests__/wirkung.test.js"),
   f("R58", "18.4", "Covoiturage du lendemain, conducteur changé", "Dernière analyse et déclencheur ; recalcul ; aucune confirmation déduite", "T-D", AUT, "src/modules/v2/ausfuehrung/__tests__/wirkung.test.js", ["R-C"]),
   f("R59", "18.4", "Niveaux 1–5, Lexoffice > 72 h, geste de paie", "Aucune transmission automatique ; paie humaine", "T-D", AUT, "src/modules/v2/autonomie/__tests__/zulaessigkeit.test.js"),
@@ -108,6 +110,12 @@ export const FAELLE = Object.freeze([
 ]);
 
 export const ALLE = Object.freeze([...SECHS_VERSUCHE, ...HISTORISCH, ...FAELLE]);
+
+/**
+ * Le sha testé PAR CAS (E1-128) : révision, date, UTC et Berlin (tests verts / tests), verdict du dernier lauf de recette.
+ * Fichier généré par recette-bericht.mjs ; un cas absent du dernier lauf → null (« nicht geprüft »), jamais deviné.
+ */
+export function geprueft(id) { return GEPRUEFT[id] || null; }
 
 /** §18.5 — les preuves à conserver pour chaque livraison. */
 export const LIEFERUNG = Object.freeze({

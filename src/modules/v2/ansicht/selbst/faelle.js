@@ -24,6 +24,19 @@ export const SPALTEN = Object.freeze([
   { key: "geschlossen", titel: "mit Nachweis geschlossen", hilfe: NIVEAU_TEXT.ergebnis_geprueft },
 ]);
 
+/** Par domaine : ce qui est compté, et ce qui manque (dit tel quel, jamais un 0 à la place). Sources : 150000 + 160000. */
+export const HINWEIS = Object.freeze({
+  planung: "Gezählt: im Plan eingetragene Tausche. Erinnerungen ohne Fall zählen nur als Versuche. Antwort und Nachweis: keine Spur.",
+  terrain: "Gezählt: erledigte Schritte des Terrain-Piloten. Antwort und Nachweis: keine Spur.",
+  leistung: "Kein eigener Autopilot in diesem Bereich: seine Schritte laufen über die Vernetzung. Ihre Fälle werden hier noch nicht gezählt.",
+  ressourcen: "Gezählt: Gesten des Ressourcen-Piloten. Antwort und Nachweis: keine Spur.",
+  konformitaet: "Gezählt: Sicherheitsrisiko-Alarme. Beantwortet: von der Geschäftsführung geschlossen, ohne Beleg. Nachweise und Nichtkonformitäten laufen über Abläufe & Netz.",
+  kommunikation: "Beantwortet: von der Person selbst entschieden. Geschlossen: entschieden und datiert, auch automatisch.",
+  ablaeufe: "Beantwortet: ein Mensch hat reagiert oder der Fall ist zu. Nachweis: erledigt oder Tatsache bestätigt.",
+  projekte: "Keine eigene Spur: nicht gemessen.",
+  zentral: "Keine eigene Spur: nicht gemessen.",
+});
+
 const ganz = (n) => (Number.isInteger(n) && n >= 0 ? n : null);
 
 /** Un domaine de la réponse serveur → { losgeschickt, beantwortet, geschlossen, versuche, stimmig }. */
@@ -63,6 +76,7 @@ export function faelleZeilen(seite, faelle) {
       gestoppt: wirksam === STOPP_STUFE, modus, modusText: modus ? MODUS_TEXT[modus] : null,
       losgeschickt: z.losgeschickt, beantwortet: z.beantwortet, geschlossen: z.geschlossen, versuche: z.versuche, stimmig: z.stimmig,
       gemessen: z.losgeschickt != null,
+      hinweis: HINWEIS[b.bereich] || null,
     };
   });
   const gemessen = zeilen.filter((z) => z.gemessen);

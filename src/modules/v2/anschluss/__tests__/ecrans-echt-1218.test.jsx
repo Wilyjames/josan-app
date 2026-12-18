@@ -28,6 +28,8 @@ import { PlanZwilling as PlanHost } from "../../ansicht/planHost.jsx";
 import { KOPIE_SATZ } from "../../ansicht/tranche172.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
 import { echtStand, echtWoche } from "./_echtWelt.js";
+import { alsProfil } from "./_rechte.js";
+alsProfil("einsatzleiter");   // LOT 4e : les vues réelles passent par le filtre de droits du profil courant
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -49,19 +51,28 @@ describe("① le modèle réel", () => {
     expect(p.zeilen.map((z) => z.zeit)).toEqual(["Mo 14.12., 22–6 Uhr", "Mo 14.12., 22–6 Uhr", "Di 15.12., 22–6 Uhr", "Mi 16.12., 6–14 Uhr", "Do 17.12., 8–16:30 Uhr"]);
     expect(segmentText(p.zeilen[0].verdikt.segment)).toBe("Mo 14.12., 22–6 Uhr");
   });
-  it("sans les juges de la maison : Qualifikationen et Abwesenheiten « nicht gelesen », AUCUN « bereit »", () => {
+  it("juges SANS PAIE (LOT 4b) : Qualifikationen et Abwesenheiten « gelesen » ; Dokumente et Schulungen non relayées → toujours pas « bereit »", () => {
     const v = echteVerdikte(echtStand());
     expect(v).toHaveLength(5);
     expect(v.some((x) => x.zustand === "bereit")).toBe(false);
     for (const x of v) {
-      expect(x.quellen).toMatchObject({ Wochenplan: "gelesen", Stammdaten: "gelesen", Qualifikationen: "nicht gelesen", Abwesenheiten: "nicht gelesen" });
-      expect(x.zeile).toMatch(/^(zu bestätigen|nicht möglich) · Daten fehlen: /);
+      expect(x.quellen).toMatchObject({ Wochenplan: "gelesen", Stammdaten: "gelesen", Qualifikationen: "gelesen", Abwesenheiten: "gelesen",
+        "Mitarbeiter-Dokumente": "nicht gelesen", Schulungen: "nicht gelesen" });
+      expect(x.zeile).toMatch(/^(zu bestätigen|nicht möglich)/);
       expect(x.gruende.some((g) => /^Quelle nicht gelesen/.test(g))).toBe(false);   // les pastilles le disent déjà
     }
-    // Ost : le poste SAKRA est ouvert au plan ; sans registre des qualifications, chacun est « à confirmer »
-    const ost = v.find((x) => x.engagementId === OST_MI);
-    expect(ost.zustand).toBe("zu_bestaetigen");
-    expect(ost.gruende.join(" ")).toMatch(/Team besetzbar, aber noch zu bestätigen/);
+    // Ost : le poste SAKRA ouvert au plan est tenu dans la solution commune par une personne titrée et disponible
+    expect(v.find((x) => x.engagementId === OST_MI).zustand).toBe("zu_bestaetigen");
+  });
+  it("juges sans paie : titre expiré la veille → la personne n'est plus admissible ; absence genehmigt → idem", () => {
+    const abgelaufen = echtStand(); abgelaufen.qualis = abgelaufen.qualis.map((q) => (q.maId === "e05" ? { ...q, ablauf: "2026-12-16" } : q));
+    const west = (s) => echteVerdikte(s).find((x) => x.baustelle === "West");
+    expect(west(abgelaufen).gruende.join(" ")).toMatch(/MA-05/);
+    const urlaub = echtStand({ antraege: [{ typ: "urlaub", status: "genehmigt", mitarbeiterId: "e05", von: "2026-12-17", bis: "2026-12-17" }] });
+    expect(west(urlaub).gruende.join(" ")).toMatch(/MA-05/);
+    expect(JSON.stringify(echteVerdikte(urlaub))).not.toMatch(/[Uu]rlaub/);   // jamais le motif
+    const beantragt = echtStand({ antraege: [{ typ: "urlaub", status: "beantragt", mitarbeiterId: "e05", von: "2026-12-17", bis: "2026-12-17" }] });
+    expect(west(beantragt).gruende.join(" ")).not.toMatch(/MA-05/);
   });
   it("mêmes ids dans Lage, Wochenplan, Dossier, Vergleich", () => {
     const s = echtStand();
@@ -92,7 +103,8 @@ describe("① le modèle réel", () => {
     expect(k.titel).toBe("Diese Woche fehlt etwas.");
     const t = k.ereignisse.map((e) => e.text);
     expect(t).toContain("MA-01 zweimal eingeplant · Mo 14.12., 22–6 Uhr (Nord und Süd)");
-    expect(t).toContain("Quelle nicht gelesen: Qualifikationen");
+    expect(t).not.toContain("Quelle nicht gelesen: Qualifikationen");
+    expect(t).toContain("Quelle nicht gelesen: Mitarbeiter-Dokumente");
     expect(t).toContain("Ost · Mi 16.12., 6–14 Uhr: 1 × 150");
     expect(k.bedeutung[0]).toEqual({ was: "Dienst-Std. im Plan (alle Posten)", wert: "81 Std." });   // 5 Schichten × 2 Posten : 4 × 8 + 8,5 = 40,5 Std. par poste
   });
@@ -165,7 +177,7 @@ describe("④ clé AN : les vues réelles", () => {
     for (const [n, f] of ALLE()) {
       const html = f();
       expect(html, n).toContain("data-v2-quellen");
-      expect(html, n).toContain("Qualifikationen: nicht gelesen");
+      expect(html, n).toContain("Qualifikationen: gelesen");
       expect(html, n).toContain("Echte Daten · nur lesen");
       expect(html, n).not.toContain(KOPIE_SATZ);
       expect(html, n).not.toContain('data-zustand="bereit"');

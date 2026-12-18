@@ -6,7 +6,7 @@
 # Contrôle : grep -E 'failed|:: *$' <dossier>/*.txt   (jamais grep -v passed).
 set -u
 OUT="$1"; WELCHE="${2:-beide}"
-DATEIEN=$(git ls-files 'src/modules/v2/**/*.test.js'; node -e 'import("./src/modules/v2/recette/beweise.js").then((m) => console.log(m.ZUSATZ_DATEIEN.join("\n")))')
+DATEIEN=$(git ls-files 'src/modules/v2/**/*.test.js' 'src/modules/v2/**/*.test.jsx'; node -e 'import("./src/modules/v2/recette/beweise.js").then((m) => console.log(m.ZUSATZ_DATEIEN.join("\n")))')
 for paar in "UTC:UTC" "Berlin:Europe/Berlin"; do
   name=${paar%%:*}; tz=${paar#*:}
   [ "$WELCHE" != beide ] && [ "$WELCHE" != "$name" ] && continue

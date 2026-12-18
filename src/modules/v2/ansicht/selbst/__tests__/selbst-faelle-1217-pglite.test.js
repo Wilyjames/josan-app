@@ -39,7 +39,7 @@ const aktion = (vorgang, { aktion = "starten", von = "motor", sim = false, vor =
 };
 
 beforeAll(async () => {
-  db = await weltAufbauen();
+  db = await weltAufbauen({ ohne: ["20261218160000_v2_selbst_faelle_2.sql"] });   // 150000 seule (le delta a son banc : selbst-faelle-2-1218-pglite)
   await schalter({ "tagesbericht:modul": "an", "tagesbericht:ablauf": "an" });
   const vorgang = (id, nr, stand, grund) => q(`insert into public.netz_motor_vorgaenge (id, ablauf_id, nr, anlass, herkunft, stand, geschlossen_am, geschlossen_von, grund)
     values ($1, 'banc_selbst', $2, 'banc', 'motor', $3, case when $3 = 'geschlossen' then now() end, case when $3 = 'geschlossen' then 'motor' end, $4)`, [id, nr, stand, grund]);
