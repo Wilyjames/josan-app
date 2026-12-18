@@ -11,6 +11,7 @@ import { fuhrparkRepository, FUHRPARK_KEY } from "../repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
 import { gleichzeitigeFelder, gleichzeitigAufloesen, istGleichzeitig, wertNorm, GLEICHZEITIG_SCHALTER } from "../gleichzeitig.js";
 import GleichzeitigFrage from "../components/GleichzeitigFrage.jsx";
+import { unterkunftRepository } from "../../unterkunft/repository.js";
 
 const R = {};
 let gelesen = 0;
@@ -132,6 +133,39 @@ describe("Einstellungen Verbrauch Auto/Bus — deux onglets", () => {
     await fuhrparkRepository.einstellungenSpeichern({ ...E(9.4, 12), vorher: offen, ...R });
     expect(await fehlerVon(fuhrparkRepository.einstellungenSpeichern({ ...E(8, 13), vorher: offen, ...R }))).toBe(null);
     expect(await lesen()).toMatchObject(E(9.4, 13));
+  });
+});
+
+describe("Unterkunft — la même maison changée dans deux onglets (RACCORD unterkunft-gleiches-haus)", () => {
+  const AK = "P-GF Banc";
+  const haus = () => unterkunftRepository.anlegen({ name: "R7TEST Haus N", typ: "Pension", plaetze: 2, adresse: "P-GZ-Weg 1, 67059 Ludwigshafen", baustelle: "P-GZ-BAU" }, AK);
+  const name = async (id) => (await unterkunftRepository.liste()).find((x) => x.id === id).name;
+
+  it("AUS : B écrase A sans un mot (comme avant), même avec la photo d'ouverture", async () => {
+    an(false);
+    const u = await haus(); const basis = { name: "R7TEST Haus N", plaetze: "2" };
+    await unterkunftRepository.aendern(u.id, { name: "X" }, AK, { basis });
+    expect(await fehlerVon(unterkunftRepository.aendern(u.id, { name: "Y" }, AK, { basis }))).toBe(null);
+    expect(await name(u.id)).toBe("Y");
+  });
+  it("AN : B est arrêté, X reste ; « Meine behalten » (behalten) écrit Y", async () => {
+    an(true);
+    const u = await haus(); const basis = { name: "R7TEST Haus N", plaetze: "2" };
+    await unterkunftRepository.aendern(u.id, { name: "X" }, AK, { basis });
+    const e = await fehlerVon(unterkunftRepository.aendern(u.id, { name: "Y" }, AK, { basis }));
+    expect(istGleichzeitig(e)).toBe(true);
+    expect(e.gleichzeitig).toEqual([{ feld: "name", vorher: "R7TEST Haus N", meins: "Y", server: "X" }]);
+    expect(await name(u.id)).toBe("X");
+    await unterkunftRepository.aendern(u.id, { name: "Y" }, AK, { basis, behalten: ["name"] });
+    expect(await name(u.id)).toBe("Y");
+  });
+  it("AN : champs différents → pas de question ; sans photo d'ouverture → comme avant", async () => {
+    an(true);
+    const u = await haus(); const basis = { name: "R7TEST Haus N", plaetze: "2" };
+    await unterkunftRepository.aendern(u.id, { name: "X" }, AK, { basis });
+    expect(await fehlerVon(unterkunftRepository.aendern(u.id, { plaetze: 3 }, AK, { basis }))).toBe(null);
+    expect(await fehlerVon(unterkunftRepository.aendern(u.id, { name: "Z" }, AK))).toBe(null);
+    expect(await name(u.id)).toBe("Z");
   });
 });
 
