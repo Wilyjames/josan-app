@@ -53046,6 +53046,34 @@
    ]
   },
   {
+   "id": "v2_signalmarken",
+   "name": "Signal Marken",
+   "profil": null,
+   "ausloeser": "Ein Geste im Schirm SignalMarken.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Signal Marken: Schreiben",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Signal Marken: Schreiben"
+      }
+     ],
+     "profil": null,
+     "gesteId": "scan.src/modules/v2/anschluss/SignalMarken.jsx:25",
+     "geste": "src/modules/v2/anschluss/SignalMarken.jsx:25",
+     "schirm": "src/modules/v2/anschluss/SignalMarken.jsx:25",
+     "bereich": null,
+     "recht": null,
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
    "id": "zwillingregler_roh",
    "name": "Roh",
    "profil": "master",

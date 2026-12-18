@@ -19,6 +19,7 @@ import { QuellenBand, useAppStand, heuteIso, Verweigert } from "./QuellenBand.js
 import { useLeser } from "./leserHook.js";
 import { verdikteSicht, planSicht, doppeltSicht, vergleichSicht, kriseSicht } from "./sicht.js";   // LOT 4e : tout passe par le filtre de droits
 import { MitFortschritt } from "./Fortschritt.jsx";
+import { SignalMarken } from "./SignalMarken.jsx";   // R4 : les quatre gestes du signal V2 de la Schicht (clé AUS : rien)
 
 /** Lage : les verdicts réels (clé AN) ou la copie (`fiktiv`, clé AUS : exactement l'appel d'avant). */
 export function useV2Verdikte(fiktiv) {
@@ -66,6 +67,7 @@ export function EchtWochenplan() {
           <VerdiktBlock v={z.verdikt} titel={`${z.baustelle} · ${z.zeit}`}>
             <p className="v2e-leise">{tt("Dieselbe Kennung wie in der Lage")}: <span className="v2e-id">{z.verdikt.kurz}</span></p>
             {z.verdikt.v1 ? <p className="v2e-leise" data-v2-v1="">{tt(z.verdikt.v1)}</p> : null}
+            <SignalMarken stand={stand} engagementId={z.id} profil={L.profil} />
           </VerdiktBlock>
         ) : d.zeilen.length && !d.verweigert ? <p className="v2e-leise">{tt("Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.")}</p> : null}
         {d.buero && d.buero.verdikte && d.buero.verdikte.length ? (
