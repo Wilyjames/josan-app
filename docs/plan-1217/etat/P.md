@@ -1,3 +1,11 @@
+# LOT P-B finitions crise — PRÊT fdd0b7c3a4 (18.12.2026, ~22:45 UTC)
+
+Branche reprise/p-lots-09-1218 (6a43136fc0 + audit + P-B). Clé AUS concept:v2_krise_finition_1218 : une seule vérité sur les
+montants (exemple marqué pour Geld, aucun € hors Geld), A oder B, dieselbe Lösung, repli dès 16:25, titres en mots. Garde zeit :
+hôtes D-2 inscrits. Bancs UTC + Berlin verts (29 fichiers), build 143, 0 hôte. FUTUR : P-A (rejeu des niveaux du pupitre).
+
+---
+
 # LOT E1-393 → AUDIT §09/§10 — PRÊT 67287c9a67 (18.12.2026, ~21:40 UTC)
 
 Branche reprise/p-audit-09-10-1218 (depuis b88110eda9). E1-393 couvert par le rejeu V1 (prod) ; audit

@@ -80,3 +80,11 @@ Tous mes lots livrés ; en attente d'ordre de COORD.
 - Écarts majeurs : montage des intérieurs/quartiers/Zentrale non poussé (HOST) ; deux catalogues d'Abläufe (1216 : 533 ; 1217 : 700 ; 0 id commun) → décision D1 ; E8 maquette encore lue (108 « Übungswelt / erfunden » dans planspiel.gen.js ; ohne_maquette lu par fiche.js seul) ; E3 et E4 sans lecteur.
 - Corrigé (clé planspiel:audit_1218, AUS ; lecteurs purs, non montés) : C1 lesen/fil.js (E3), C2 lesen/quellenStand.js (E4, 6 états), C3 banc audit-rechte-1218 (E7 : MA, bureau, Leitung, noms, motif, paie).
 - Liste HOST pour PLANSPIEL : H1-H7 (§5 du rapport).
+
+## LOT D1 — un seul catalogue d'Abläufe pour la ville (branche reprise/planspiel2-d1-1218, depuis l'audit)
+- 18.12 21:55Z : décision COORD D1 = catalogue 1217 (700) pour la ville + table 1216 → 1217 générée ; D2 : planspiel:quartier_autopilot_1218 reste AUS jusqu'après la pose m.
+- Générateur scripts/planspiel-1218/katalog1217-bauen.mjs (--check) → lesen/ablaeufeKatalog1217.gen.json (700 Abläufe au format de ablaeufeV2_1216 ; titres des pas = pupitre.gen ; paie : titre seul, aucun pas ; table `passage` : 499/533 par gestes communs, 34 « ohne Gegenstück » (Abläufe 1216 sans pas : paie), 4 « mehrdeutig » marqués).
+- Lecteur lesen/katalog1217.js : KATALOG_1217_SCHALTER = "planspiel:katalog_1217_1218" (AUS), verteilungFuer(an, heute) (AUS = même référence), passage1216(id), id1217(id), lesenKatalog1217.
+- POUR PLANSPIEL (host/quellenLeser.js:155) : `const KAT = verteilungFuer(katalog1217An(), v2An ? V2_1216 : V2);` avec katalog1217An = schalterAn("planspiel:katalog_1217_1218") dans host/schalter.js. Suites possibles (hors ce lot) : _innen.js et profil/kern.js lisent encore le 1216 pour les ablaufId des intérieurs → id1217().
+- H7 (audit) : V2StadtSchicht.jsx se retire sous planspiel:ohne_maquette_1218 (AN) ; AUS = la couche d'hier à l'octet (banc ohne-maquette-1218, 6/6 ; stadt-1217 10/10).
+- Bancs : katalog1217 6/6 ; ensemble lesen + innen + ansicht + gardes 54 fichiers × UTC/Berlin = 108/108 ; gardes refaites après H7 ; v2 ecrans-172 24/24, krise-selbst 22/22 ; manifeste aktuell ; build factice 142 assets, 0 hôte réel.
