@@ -3,7 +3,7 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 133,
+  "tor": 135,
   "admin_fest": 65,
   "empfaenger": 98,
   "kein_recht": 65,
@@ -5163,6 +5163,30 @@
    "einordnung": "kein_recht",
    "recht": "—",
    "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : pas un rôle : ANSICHTEN = vues (lage/wochenplan/vergleich) ; refuse une vue inconnue, aucune donnée ouverte. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/ansicht/mz/modell.js#konstante#VOLLER_BLICK = [\"chefin\", \"master\", \"einsatzleiter\", \"teamleiter\", \"projektmanager\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/ansicht/mz/modell.js:33",
+   "rollen": [
+    "chefin",
+    "master",
+    "einsatzleiter",
+    "teamleiter",
+    "projektmanager"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. Mein Zwilling (V2-MZ) : quels profils voient TOUTES les raisons de personnel d'un verdict (motif d'absence toujours masqué : privatFrei) ; les autres voient les raisons de leur métier. Filtre d'affichage, aucune donnée de plus."
+  },
+  {
+   "sig": "src/modules/v2/ansicht/mz/modell.js#verwendung#VOLLER_BLICK.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/ansicht/mz/modell.js:92",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. gruendeFuer : filtre d'affichage des raisons (VOLLER_BLICK)."
   }
  ],
  "nachtraege": [
