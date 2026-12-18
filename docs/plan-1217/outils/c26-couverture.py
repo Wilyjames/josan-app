@@ -5,6 +5,7 @@ Chaque test est désigné par (fichier de test, préfixe du titre de describe ou
 au moins une assertion le désigne et que TOUTES ses assertions passent en UTC ET à Berlin."""
 import json, os, re, sys, glob
 R = '/home/user/josan-app'; V = 'src/modules/v2/'
+WTS = [x for x in os.environ.get('C26_WT', '').split(':') if x]  # worktrees des branches livrées (lecture)
 T = lambda f, p: (f, p)
 # (section, contenu, propriétaire, [fichier:export…], [tests], remarque)
 ROWS = [
@@ -21,7 +22,7 @@ ROWS = [
   [T("recette/__tests__/recette.test.js", ""), T("personal/__tests__/motor.test.js", "R-B · qualifications à la date, repos")], "H1 : le catalogue de recette le dit encore « moteur livré — à rejouer » (test présent : motor.test R04, mais `test` non renseigné dans katalog.js)"),
  ("4.1–4.2", "évolution entre revues, parcours à conserver", "REPRISE", [], [], "documentaire ; aucun code attendu en V2 moteurs, à reprendre avec les écrans"),
  ("4.3", "correctif de couverture hotfix:abdeckung_1214 rejoué", "R-B", ["personal/lesen/personenLesen.js:personenLesen"], [T("personal/__tests__/lesen.test.js", "R-B · lecteur du personnel")], ""),
- ("4.4", "registre de livraison (documenté → codé → intégré → testé → activé → observé)", "REPRISE", [], [], "TROU : aucun registre par fonction (révision, module/écran, clés, profil, migration, cas, preuves) n'existe"),
+ ("4.4", "registre de livraison (documenté → codé → intégré → testé → activé → observé)", "V2-RACCORD", ["anschluss/index.js", "../../../scripts/v2-registre/registre.mjs", "../../../docs/v2-1216/REGISTRE-LIVRAISON.md"], [T("anschluss/__tests__/registre-1217.test.js", "")], "v2-raccord-1217 LOT 3 (93d2127881), pas dans pose-1217-k ; colonnes « Tests » et « C26 » encore « nicht gelesen »"),
  ("5.1, 5.4", "objets, identité et continuité", "R-A/T-A", ["kern/vertrag.js:pruefeSegment", "kern/verdikt.js:stabileId", "dossier/identitaet.js:zuordnen"],
   [T("kern/__tests__/kern.test.js", "kern · Formen des Vertrags"), T("dossier/__tests__/dossier.test.js", "R11 · identité")], ""),
  ("5.2", "schéma « Warum? »", "R-A/T-A", ["zeit/lage.js:abhaengigeSchluesse", "dossier/graph.js:abhaengigkeiten"], [T("zeit/__tests__/zeit.test.js", "2.4"), T("dossier/__tests__/dossier.test.js", "L1 ·")], "moteur seul ; le schéma affiché est §10"),
@@ -54,7 +55,13 @@ ROWS = [
  ("9.3", "trois plans", "R-B/T-B", ["szenario/krise.js:guenstigsterPlan", "szenario/krise.js:planeVergleichen"], [T("szenario/__tests__/krise.test.js", "R-B v2 · §9.3"), T("ziel/__tests__/ziel.test.js", "ch. 09 · P0"), T("resilienz/__tests__/stoerung09.test.js", "9.3")], ""),
  ("9.4", "épreuve de résistance", "R-B/T-B/T-C", ["szenario/krise.js:stresstest", "ziel/probe.js:belastungsprobe"], [T("szenario/__tests__/krise.test.js", "R-B v2 · §9.4"), T("ziel/__tests__/ziel.test.js", "ch. 09.4"), T("resilienz/__tests__/stoerung09.test.js", "9.4")], ""),
  ("9.5–9.6", "chronologie, écran de 16 h 40 (données)", "R-B", ["szenario/krise.js:chronik", "szenario/krise.js:entscheidungsBild"], [T("szenario/__tests__/krise.test.js", "R-B v2 · §9.5")], "données de l'écran seulement ; l'écran est §10"),
- ("10.1–10.7", "écrans, gestes, Digitaler Zwilling 4 modes, Mein Zwilling bureau, terrain, Steuerung, états", "R-D → V2", [], [], "TROU : aucun écran ; maquette docs/v2-1216/maquette/index.html seulement ; aucun fichier hors src/modules/v2 n'importe la V2"),
+ ("10.1", "architecture de navigation (Lage / Digitaler Zwilling / Mein Zwilling / Steuerung, liens profonds, retour)", "V2", ["ansicht/V2LageKopf.jsx", "ansicht/V2Dossier.jsx"], [T(A+"ecrans-172-1217.test.jsx", "④")], "partiel : Lage → Dossier seulement ; lien Wochenplan → dossier avec date/chantier/vacation et retour aux filtres non prouvés"),
+ ("10.2", "poste de direction (Lage) et libellés allemands", "V2", ["ansicht/lageKopf.js", "ansicht/V2LageKopf.jsx", "ansicht/selbst.js"], [T(A+"ecrans-172-1217.test.jsx", "②"), T(A+"krise-selbst-1217.test.jsx", "Selbstständigkeit")], "partiel : phrase 69 Std. + Selbstständigkeit 661/104 ; libellés Deckung, Machbarkeit, Bedingungen, Mein Zwilling, Digitaler Zwilling, Kraftstoff, volet « décision sélectionnée », frise d'horizons : absents"),
+ ("10.3", "Digitaler Zwilling, 4 modes (Entreprise, Carte, Scénarios, Organisation)", "V2", ["ansicht/V2Vergleich.jsx", "ansicht/V2Krise.jsx", "ansicht/V2StadtSchicht.jsx"], [T(A+"vergleich-1217.test.jsx", ""), T(A+"krise-selbst-1217.test.jsx", "Krise"), T(A+"stadt-1217.test.jsx", "")], "partiel : Scénarios (Vergleich, Krise) et couche Carte (Stadt) ; modes Entreprise et Organisation : absents ; une seule entrée Scénarios non prouvée"),
+ ("10.4", "Mein digitaler Zwilling (bureau)", "—", [], [], "TROU : aucun écran (6 blocs, 3 actions prioritaires, verbes métier)"),
+ ("10.5", "terrain et téléphone", "—", [], [], "TROU : aucun écran (prochaine vacation, hors connexion « en attente d'envoi », sans couleur seule)"),
+ ("10.6", "Zwilling-Steuerung", "V2/V2-SELBST", ["ansicht/V2Selbst.jsx", "ansicht/selbst/SelbstFaelle.jsx"], [T(A+"krise-selbst-1217.test.jsx", "Selbstständigkeit"), T("ansicht/selbst/__tests__/selbst-faelle-1217.test.jsx", ""), T("ansicht/selbst/__tests__/selbst-faelle-1217-pglite.test.js", "")], "partiel : règles d'action (Stopp par domaine, GF seule, cas réels) ; Objectifs, Responsables et relais, Contrôle des résultats, comparaison visé / historique / futur / incident : absents"),
+ ("10.7", "états à dessiner et à tester", "V2", ["ansicht/Teile.jsx"], [T(A+"ecrans-172-1217.test.jsx", "②"), T(A+"ecrans-172-1217.test.jsx", "③"), T(A+"ecrans-172-1217-chromium.test.js", "")], "partiel : incomplet (« nicht gemessen ») et AUS testés, 390/1280 clair/sombre ; chargement sans réétiquetage, données concurrentes, échec partiel, mode expert à l'écran : non prouvés ; langues : la maison ne parle qu'allemand (décision du 26.10)"),
  ("11.1", "responsabilité par résultat par profil", "R-B", ["szenario/profile.js:ergebnisVerantwortung", "szenario/profile.js:aufgabeStand"], [T("szenario/__tests__/profile.test.js", "§11.1")], ""),
  ("11.2", "jumeau des fonctions de bureau", "R-B/T-C/R-C", ["szenario/profile.js:bueroZwilling", "resilienz/buero.js:bueroAbwesenheit", "ressourcen/buero.js:bueroPruefen"], [T("szenario/__tests__/profile.test.js", "§11.2"), T("resilienz/__tests__/buero.test.js", "")], ""),
  ("11.3", "passation et retour", "R-B", ["szenario/profile.js:passationAnlegen", "szenario/profile.js:rueckkehr"], [T("szenario/__tests__/profile.test.js", "§11.3")], ""),
@@ -76,28 +83,29 @@ ROWS = [
  ("15.3", "Josan-Assistent (logique, lecture)", "T-D", ["gedaechtnis/assistent.js:antwortRahmen"], [T("gedaechtnis/__tests__/register-profil.test.js", "§15.3")], "logique seule ; l'accès dans l'Assistent est un écran (§10) et AssistentFrage.jsx est gelé"),
  ("16.1–16.2", "architecture fonctionnelle, où construire", "R-A", ["kern/index.js", "l0/index.js"], [T("kern/__tests__/kern.test.js", "kern · Reinheit"), T("__tests__/keine-paie.test.js", "")], "couche pure en place ; les « extensions délimitées » dans les modules métier (16.2, col. 3) ne sont pas branchées"),
  ("16.3", "contrats de données", "R-A", ["zeit/vertraege.js:pruefeFakt", "zeit/vertraege.js:pruefeSlot", "zeit/vertraege.js:operationEinmal"], [T("zeit/__tests__/zeit.test.js", "§16.3")], "formes en mémoire seulement (pas de migration, voulu par 16.3)"),
- ("16.4", "calcul et performance", "T-B", ["ziel/suche.js:komponenten"], [T("ziel/__tests__/vague2.test.js", "découpage en groupes")], "TROU partiel : résultat tardif ignoré (R28), interruption/progression, mesure médiane/p95 (300 ms / 5 s) : aucun test ; scripts/v2-ziel/perf.mjs non testé"),
+ ("16.4", "calcul et performance", "T-B/V2-RACCORD", ["ziel/suche.js:komponenten", "anschluss/neuberechnen.js"], [T("ziel/__tests__/vague2.test.js", "découpage en groupes"), T("anschluss/__tests__/anschluss-neuberechnen-1217.test.js", "16.4")], "partiel : recalcul seulement si la base change et résultat tardif ignoré (raccord LOT 2) ; progression/interruption d'une comparaison longue et mesure médiane/p95 (300 ms / 5 s) : aucun test"),
  ("16.5", "droits, confidentialité, audit", "R-C", ["propagation/sichtbarkeit.js:verdiktFuer", "propagation/sichtbarkeit.js:fuerKanal", "propagation/sichtbarkeit.js:auditEintrag"], [T("propagation/__tests__/propagation.test.js", "§16.5")], ""),
  ("16.6", "compatibilité, réversibilité (clé AUS = identique)", "tous", ["personal/schalter.js:v2PersonalAn", "ressourcen/index.js:v2RessourcenAn", "propagation/index.js:v2PropagationAn", "szenario/schalter.js:v2SzenarioAn"],
   [T("personal/__tests__/lesen.test.js", "R-B · clé"), T("szenario/__tests__/schalter.test.js", ""), T("ausfuehrung/__tests__/ausfuehren.test.js", "R33"), T("autonomie/__tests__/zulaessigkeit.test.js", "R33"), T("zeit/__tests__/zeit.test.js", "pureté, paie, AUS")], "vrai par construction tant qu'aucun écran n'importe la V2 ; à reprouver à chaque raccord"),
- ("16.7", "raccordements précis", "REPRISE", [], [], "TROU : aucun raccordement (Deckung, Machbarkeit, Lage, Ziele, Vergleich, Abläufe…) ; `git grep modules/v2` hors v2 = 0"),
- ("16.8", "recalculer / nouvel accord", "R-A/T-A", ["zeit/vertraege.js:neuBewerten", "ausfuehrung/vorpruefung.js:vorAnwendung"], [T("zeit/__tests__/zeit.test.js", "§16.8"), T("ausfuehrung/__tests__/wirkung.test.js", "14.3")], ""),
- ("17.1–17.4", "ordre, 1re tranche, déploiement, pilote", "REPRISE", ["personal/fragen.js:koennenTeilen"], [T("personal/__tests__/fragen.test.js", "R-B · ch. 17.2")], "moteur de la question 17.2 seul ; tranche 17.2 à l'écran, déploiement 17.3 et pilote 17.4 : TROU"),
- ("18.1–18.4", "recette (60 cas)", "R-C + tous", ["recette/katalog.js:FAELLE"], [T("recette/__tests__/recette.test.js", "")], "voir tableau des cas R01–R60"),
+ ("16.7", "raccordements précis", "V2-RACCORD", ["anschluss/lesen.js", "anschluss/quellen.js"], [T("anschluss/__tests__/anschluss-lesen-1217.test.js", "")], "partiel : lecteur unique des données réelles (clé concept:v2_echte_daten_1217 AUS) ; convergence des consommateurs (Deckung, Machbarkeit, Ziele, vue personnelle, assistant, Abläufe, statistique) : non faite"),
+ ("16.8", "recalculer / nouvel accord", "R-A/T-A/V2-RACCORD", ["zeit/vertraege.js:neuBewerten", "ausfuehrung/vorpruefung.js:vorAnwendung", "anschluss/neuberechnen.js"], [T("zeit/__tests__/zeit.test.js", "§16.8"), T("ausfuehrung/__tests__/wirkung.test.js", "14.3"), T("anschluss/__tests__/anschluss-neuberechnen-1217.test.js", "16.8")], ""),
+ ("17.1–17.2", "ordre, première tranche (deux chantiers, un agent)", "V2", ["personal/fragen.js:koennenTeilen", "ansicht/tranche172.js"], [T("personal/__tests__/fragen.test.js", "R-B · ch. 17.2"), T(A+"ecrans-172-1217.test.jsx", ""), T(A+"ecrans-172-1217-chromium.test.js", "")], "tranche à l'écran sous 3 clés AUS ; pas encore en prod"),
+ ("17.3–17.4", "déploiement aux équipes, pilote", "REPRISE", [], [], "TROU : rien (poses + clés par profil, lecture parallèle, critères de pilote)"),
+ ("18.1–18.4", "recette (60 cas)", "R-C + V2-RECETTE", ["recette/katalog.js:FAELLE"], [T("recette/__tests__/recette.test.js", ""), T("recette/__tests__/rejeu-1218.test.js", "")], "voir tableau des cas R01–R60"),
  ("18.5", "preuves par livraison", "R-C", ["recette/katalog.js:lieferNachweis"], [T("recette/__tests__/recette.test.js", "§18.5")], ""),
  ("18.6", "mesurer l'intérêt pour Josan", "T-D", ["gedaechtnis/nutzen.js:nutzenMessen"], [T("gedaechtnis/__tests__/register-profil.test.js", "§18.6")], ""),
  ("19.1–19.3", "arbitrages, glossaire, lancement", "R-A", ["zeit/glossar.js:GLOSSAR", "zeit/glossar.js:ARBITRAGE"], [T("zeit/__tests__/zeit.test.js", "§19")], "19.1 : décisions encore ouvertes pour la Chefin (REPRISE §7)"),
  ("20.x", "références vérifiables", "tous", ["../../../docs/v2-1216/ADAPTATION.md"], [T("zeit/__tests__/zeit.test.js", "§20")], ""),
 ]
 
-def lade(d):
+def lade(ds):
     res = {}
-    for tz in ("UTC", "Berlin"):
+    for d, tz in ((d, tz) for d in ds for tz in ("UTC", "Berlin")):
         for f in sorted(glob.glob(f"{d}/{tz}-*.json")):
             try: j = json.load(open(f))
             except Exception: continue
             for tr in j["testResults"]:
-                n = tr["name"].replace(R + "/", "")
+                n = tr["name"][tr["name"].index("src/"):]
                 for a in tr["assertionResults"]:
                     res.setdefault((tz, n), []).append((" > ".join(a.get("ancestorTitles", []) + [a["title"]]), a["status"]))
     return res
@@ -105,6 +113,8 @@ def lade(d):
 def existe(spec):
     f, _, e = spec.partition(":")
     p = os.path.normpath(os.path.join(R, V, f))
+    if not os.path.exists(p):
+        p = next((q for q in (os.path.normpath(os.path.join(w, V, f)) for w in WTS) if os.path.exists(q)), p)
     if not os.path.exists(p): return False
     if not e: return True
     return re.search(rf"export (async )?(function|const|class) {re.escape(e)}\b", open(p).read()) is not None
@@ -117,7 +127,7 @@ def statut(res, f, pre):
     return out
 
 if __name__ == "__main__":
-    res = lade(sys.argv[1])
+    res = lade(sys.argv[1:])
     print("| § | Contenu | Prop. | Fichier(s) : export(s) | Test(s) | UTC | Berlin | Verdict | Remarque |")
     print("|---|---|---|---|---|---|---|---|---|")
     for sec, inh, own, files, tests, rem in ROWS:
