@@ -1,0 +1,136 @@
+// ============================================================
+//  PLANSPIEL-2 · 18.12.2026 — AIDE COMMUNE DES INTÉRIEURS (« chaque élément du Planspiel est un Planspiel en lui-même »).
+//  Module PUR : ni React, ni Supabase, ni backendFlag, ni fetch, ni la paie. Il ne lit que ce qu'on lui passe.
+//
+//  CONTRAT DU MODÈLE D'INTÉRIEUR (proposé à PLANSPIEL, copie COORD, 18.12 18:45Z) :
+//   lesenInnen<Domaene>(quellen, { profil, heute, rechte, namen }) →
+//     · sans droit : { domaene, verweigert: true } — rien d'autre ;
+//     · sinon : { domaene, titel, stand: { heute, quellen }, objekte, links, ablaeufe, signale, gesten, nichtGelesen, namen? }
+//   objekte  [{ id: "<art>:<id>", art, titel, zustand, zustandText, stand, werte, innen }]
+//   links    [{ von, nach, art }]           (ids seuls ; noms seulement pour la Leitung, dans `namen`)
+//   ablaeufe [{ ablaufId, name, laufend, schritte: [{ nr, titel, offen }], objekte }]   (catalogue ablaeufeV2_1216.gen.json)
+//   signale  [{ code, titel, anzahl, objekte }]
+//   gesten   [{ gesteId, titel, link, fuer }]  (gestes EXISTANTS du catalogue, lien profond de l'écran d'origine)
+//  Ce qui n'est pas fourni → « nicht gelesen », jamais 0. Rien n'est inventé.
+// ============================================================
+import KATALOG from "../ablaeufeV2_1216.gen.json";
+import { adresseBauen, maAdresseBauen } from "../../../../lib/navigation/adresse.js";
+
+export const NICHT_GELESEN = "nicht gelesen";
+/** La Leitung : les seuls profils à qui l'intérieur nomme les personnes (et seulement si l'hôte passe `namen: true`). */
+export const LEITUNG = Object.freeze(["chefin", "master"]);
+
+export const txt = (v) => (v == null ? "" : String(v).trim());
+export const liste = (v) => (Array.isArray(v) ? v : []);
+export const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+export const istFehler = (v) => istObj(v) && typeof v.fehler === "string";
+const IST_LOHN = /lohn|gehalt|abwesenheit/i;
+
+/** La clé AUS d'un domaine. */
+export const innenSchluessel = (domaene) => `planspiel:innen_${domaene}_1218`;
+
+/**
+ * Le droit d'ouvrir l'intérieur : `rechte` = les écrans que le profil ouvre (ansichtenVon(profil) de src/lib/roles.js).
+ * Il suffit qu'UN des écrans du domaine y soit. `rechte` absent ou illisible → pas de droit (rien n'est montré).
+ */
+export function darfInnen(rechte, ansichten) {
+  if (!Array.isArray(rechte)) return false;
+  return ansichten.some((a) => rechte.includes(a));
+}
+
+export const verweigert = (domaene) => ({ domaene, verweigert: true });
+
+/** Les noms ne voyagent que pour la Leitung, et seulement si l'hôte les demande. */
+export const namenErlaubt = (profil, namen) => namen === true && LEITUNG.includes(txt(profil));
+
+/** Le lien profond d'un écran du catalogue (« schirm » : fichier:ligne) d'après la table du domaine ; null si inconnu. */
+export function linkVonSchirm(schirm, tabelle) {
+  const s = txt(schirm);
+  for (const [re, ziel] of tabelle) {
+    if (!re.test(s)) continue;
+    if (ziel == null) return null;
+    if (ziel.ma) return maAdresseBauen(ziel.ma);
+    const p = adresseBauen({ view: ziel.view });
+    return p === "/" ? null : p;
+  }
+  return null;
+}
+
+/** Les Abläufe du catalogue d'un domaine (par id), sans ceux de la paie. Ordre du catalogue. */
+export function katalogAblaeufe(ids) {
+  const k = new Map(liste(KATALOG && KATALOG.ablaeufe).map((a) => [a.id, a]));
+  return ids.map((id) => k.get(id)).filter((a) => a && !IST_LOHN.test(txt(a.profil)) && !/lohn/i.test(a.id));
+}
+
+/**
+ * Abläufe en cours : pour chaque Ablauf, `objekte` = les ids des objets qui y sont (fonction du domaine, null = non lu).
+ * `offenJeSchritt(ablauf, schritt)` → liste d'ids ou null. laufend = nombre d'objets, ou « nicht gelesen ».
+ */
+export function ablaeufeBauen(ablaeufe, objekteVon, offenJeSchritt = () => null) {
+  return ablaeufe.map((a) => {
+    const ob = objekteVon(a.id);
+    return {
+      ablaufId: a.id,
+      name: txt(a.name),
+      laufend: Array.isArray(ob) ? ob.length : NICHT_GELESEN,
+      schritte: liste(a.schritte).map((s) => {
+        const o = offenJeSchritt(a.id, s.nr);
+        return { nr: s.nr, titel: txt(s.titel), offen: Array.isArray(o) ? o.length : NICHT_GELESEN };
+      }),
+      objekte: Array.isArray(ob) ? [...ob].sort() : [],
+    };
+  });
+}
+
+/** Les gestes existants : un par gesteId du catalogue (premier pas qui le porte), avec son lien profond. */
+export function gestenBauen(ablaeufe, tabelle, objekteVon) {
+  const gesehen = new Map();
+  for (const a of ablaeufe) {
+    for (const s of liste(a.schritte)) {
+      const id = txt(s.gesteId);
+      if (!id || IST_LOHN.test(id)) continue;
+      const ob = objekteVon(a.id);
+      const g = gesehen.get(id) || { gesteId: id, titel: txt(s.titel), link: linkVonSchirm(s.schirm, tabelle), fuer: new Set() };
+      if (Array.isArray(ob)) for (const o of ob) g.fuer.add(o);
+      gesehen.set(id, g);
+    }
+  }
+  return [...gesehen.values()].map((g) => ({ ...g, link: g.link || NICHT_GELESEN, fuer: [...g.fuer].sort() }))
+    .sort((x, y) => x.gesteId.localeCompare(y.gesteId));
+}
+
+/**
+ * Les signaux du domaine dans la file passée par l'hôte (`quellen.signale` : [{ code|regel|typ, objektId?, anfrageId?, … }]).
+ * `codes` : { code: titel }. `objektVon(eintrag)` → id d'objet ou null. File absente → anzahl « nicht gelesen ».
+ */
+export function signaleBauen(roh, codes, objektVon) {
+  const gelesen = Array.isArray(roh);
+  return Object.entries(codes).map(([code, titel]) => {
+    const treffer = gelesen ? roh.filter((e) => istObj(e) && txt(e.code || e.regel || e.typ) === code) : [];
+    const ob = [...new Set(treffer.map(objektVon).filter(Boolean))].sort();
+    return { code, titel, anzahl: gelesen ? treffer.length : NICHT_GELESEN, objekte: ob };
+  });
+}
+
+/** Tri stable : par art puis id ; liens par von, nach, art. */
+export const nachId = (a, b) => (a.art === b.art ? a.id.localeCompare(b.id) : a.art.localeCompare(b.art));
+export const nachLink = (a, b) => `${a.von}\u0000${a.nach}\u0000${a.art}`.localeCompare(`${b.von}\u0000${b.nach}\u0000${b.art}`);
+
+/** Le jour ISO (AAAA-MM-JJ) d'une date (ISO ou « JJ.MM.AA(AA) ») ; "" si illisible. */
+export function isoTag(roh) {
+  const s = txt(roh);
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  const m = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)/);
+  if (!m) return "";
+  return `${m[3].length === 2 ? 2000 + +m[3] : m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+}
+
+/** L'état des sources : "gelesen" | "nicht gelesen" | "fehler". */
+export function quellenStand(quellen, namen) {
+  const r = {};
+  for (const n of namen) {
+    const v = quellen && quellen[n];
+    r[n] = v === undefined || v === null ? NICHT_GELESEN : istFehler(v) ? "fehler" : "gelesen";
+  }
+  return r;
+}
