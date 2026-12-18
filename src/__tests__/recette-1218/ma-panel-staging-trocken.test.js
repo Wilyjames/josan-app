@@ -17,7 +17,8 @@ import { STAGING_BASE, STAGING_SUPABASE, PROD_REF, TEST_NAME, TEST_GEBURTSTAG, z
   schreibAnalyse, urteil, maskieren } from "../../../scripts/recette-1218/ma-panel-pruefung.mjs";
 
 const SKRIPT = "scripts/recette-1218/ma-panel-staging.mjs";
-const ohneGeheim = (env) => { const e = { ...env }; for (const k of ["RECETTE_ADMIN_EMAIL", "RECETTE_ADMIN_PASSWORT", "KEY_STAGING"]) delete e[k]; return e; };
+const VARS = ["VITE_SUPABASE_URL_STAGING", "VITE_SUPABASE_KEY_STAGING", "SUPABASE_SERVICE_KEY_STAGING", "RECETTE_ADMIN_EMAIL", "RECETTE_ADMIN_PASSWORT"];
+const ohneGeheim = (env) => { const e = { ...env }; for (const k of VARS) delete e[k]; return e; };
 
 describe("① recette panel MA — la partie pure", () => {
   it("la cible : staging accepté ; production refusée sous toutes ses formes ; à sec seulement en local", () => {
@@ -74,10 +75,24 @@ describe("① recette panel MA — la partie pure", () => {
 });
 
 describe("② recette panel MA — les gardes du script", () => {
-  it("staging sans identifiants : refus, code 2, rien n'est joint", () => {
+  it("staging sans variables : code 3, le NOM de chaque variable manquante, jamais une valeur", () => {
     const r = spawnSync("node", [SKRIPT, "--sortie", path.join(os.tmpdir(), "rec-garde-1")], { encoding: "utf8", env: ohneGeheim(process.env), timeout: 60000 });
+    expect(r.status).toBe(3);
+    expect(r.stderr).toMatch(/manquante : VITE_SUPABASE_URL_STAGING, VITE_SUPABASE_KEY_STAGING, RECETTE_ADMIN_EMAIL, RECETTE_ADMIN_PASSWORT/);
+    const teil = spawnSync("node", [SKRIPT, "--sortie", path.join(os.tmpdir(), "rec-garde-2")], { encoding: "utf8", timeout: 60000,
+      env: { ...ohneGeheim(process.env), RECETTE_ADMIN_EMAIL: "admin@beispiel.invalid", RECETTE_ADMIN_PASSWORT: "geheimes-Wort-123", SUPABASE_SERVICE_KEY_STAGING: "sb_secret_banc" } });
+    expect(teil.status).toBe(3);
+    expect(teil.stderr).toMatch(/manquante : VITE_SUPABASE_URL_STAGING$/m);
+    expect(teil.stdout + teil.stderr).not.toMatch(/geheimes-Wort-123|sb_secret_banc|admin@beispiel/);
+  });
+  it("la production en variable : refus, code 2 (garde de cible), sans rien joindre", () => {
+    const r = spawnSync("node", [SKRIPT, "--sortie", path.join(os.tmpdir(), "rec-garde-3")], { encoding: "utf8", timeout: 60000,
+      env: { ...ohneGeheim(process.env), VITE_SUPABASE_URL_STAGING: `https://${PROD_REF}.supabase.co`, VITE_SUPABASE_KEY_STAGING: "x", RECETTE_ADMIN_EMAIL: "a@b.invalid", RECETTE_ADMIN_PASSWORT: "y" } });
     expect(r.status).toBe(2);
-    expect(r.stderr).toMatch(/RECETTE_ADMIN_EMAIL, RECETTE_ADMIN_PASSWORT et KEY_STAGING sont exigées/);
+    expect(r.stderr).toMatch(/PRODUCTION visée/);
+  });
+  it("l'en-tête porte la commande exacte", () => {
+    expect(fs.readFileSync(SKRIPT, "utf8")).toContain("node scripts/recette-1218/ma-panel-staging.mjs --sortie /tmp/recette-1218-ma-panel/staging");
   });
   it("une sortie dans le dépôt : refus, code 2", () => {
     const r = spawnSync("node", [SKRIPT, "--trocken", "--sortie", "docs/rec-interdit"], { encoding: "utf8", env: ohneGeheim(process.env), timeout: 60000 });

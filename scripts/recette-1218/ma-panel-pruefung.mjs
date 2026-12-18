@@ -104,7 +104,7 @@ export function urteil(b) {
   fall("nach Neuladen : Name im Speicher", b.speicherName === TEST_NAME, String(b.speicherName ?? "—"));
   fall("Link (token_hash) : Laden verbraucht nichts", b.linkLadenOhneVerify === true, b.linkDetail || "");
   fall("Link : « Speichern » tauscht den Token (verifyOtp) ein", b.linkVerifyOk === true, b.linkVerifyDetail || "");
-  fall("Aufräumen : Fiche entfernt", b.ficheWeg === true, "");
+  fall("Aufräumen : Fiche entfernt", b.ficheWeg === true, b.ficheWeg === true ? "" : b.ficheId ? `fiche ${b.ficheId} (« ${TEST_NAME} ») reste — à retirer à la main` : "aucune fiche créée");
   fall("Aufräumen : Testkonto gelöscht", b.kontoWeg === true, b.kontoDetail || "");
   return { gruen: z.every((x) => x.ok), faelle: z };
 }

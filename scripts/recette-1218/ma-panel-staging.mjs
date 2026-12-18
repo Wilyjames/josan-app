@@ -21,16 +21,25 @@
 //     échange (un GET n'use rien) → « Speichern » d'un mot de passe → verifyOtp → compte confirmé.
 //  LA FIN : la fiche retirée par l'écran (×), le compte Auth de test supprimé (admin API), vérifiés absents.
 //
-//  ENVIRONNEMENT (staging) : RECETTE_ADMIN_EMAIL, RECETTE_ADMIN_PASSWORT (compte admin du staging),
-//  KEY_STAGING (clé service du staging). Aucune n'est jamais imprimée ; tout ce qui sort passe par
-//  `maskieren`. Aucun champ de paie n'est lu ni écrit.
+//  ENVIRONNEMENT (staging, lu SEULEMENT dans l'environnement — ordre COORD 20:30Z) :
+//    VITE_SUPABASE_URL_STAGING   l'adresse Supabase du staging (refus si ce n'est pas le ref staging) ;
+//    SUPABASE_SERVICE_KEY_STAGING  la clé service ; à défaut VITE_SUPABASE_KEY_STAGING ;
+//    RECETTE_ADMIN_EMAIL, RECETTE_ADMIN_PASSWORT  le compte admin du staging.
+//  Une variable manque → code 3 et le NOM de la variable, jamais une valeur. Aucune valeur n'est jamais
+//  imprimée ; tout ce qui sort passe par `maskieren`. Aucune donnée personnelle n'est imprimée, sauf la
+//  fiche de test. Aucun champ de paie n'est lu ni écrit.
+//
+//  COMMANDE EXACTE (staging, au feu vert de la coordination, pose l déployée et clé allumée sur staging) :
+//    node scripts/recette-1218/ma-panel-staging.mjs --sortie /tmp/recette-1218-ma-panel/staging
+//  À sec (aucun réseau réel) :
+//    node scripts/recette-1218/ma-panel-staging.mjs --trocken --sortie /tmp/recette-1218-ma-panel/trocken
 //
 //  À SEC (--trocken) : vite local lancé par le script (adresses Supabase mortes), harnais ?dev=dispo,
 //  clé posée dans le navigateur, Supabase et admin API simulés. C'est ce que joue le banc
 //  src/__tests__/recette-1218/ma-panel-staging-trocken.test.js.
 //
 //  SORTIE : <sortie>/ergebnis.json et <sortie>/tabelle.md, HORS DU DÉPÔT (défaut /tmp/recette-1218-ma-panel/<horodatage>).
-//  Code 0 = tout vert ; 1 = une case rouge ; 2 = garde / usage.
+//  Code 0 = tout vert ; 1 = une case rouge ; 2 = garde / usage ; 3 = variable d'environnement manquante.
 //  Usage : node scripts/recette-1218/ma-panel-staging.mjs [--trocken] [--sortie <dossier>] [--port 5241]
 // ============================================================
 import { spawn } from "node:child_process";
@@ -39,7 +48,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
-import { STAGING_BASE, STAGING_SUPABASE, SCHLUESSEL, TOKENHASH_SCHLUESSEL, TEST_NAME, TEST_NAME_VORLAEUFIG,
+import { STAGING_BASE, SCHLUESSEL, TOKENHASH_SCHLUESSEL, TEST_NAME, TEST_NAME_VORLAEUFIG,
   zielPruefen, hostErlaubt, testMail, fichenAus, schreibAnalyse, urteil, maskieren, tabelle } from "./ma-panel-pruefung.mjs";
 import { einladungsLink } from "../../supabase/functions/_shared/einladungMs.js";
 
@@ -51,10 +60,11 @@ const STEMPEL = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
 const SORTIE = path.resolve(opt("--sortie", path.join("/tmp", "recette-1218-ma-panel", STEMPEL)));
 const PORT = Number(opt("--port", 5241));
 const BASE = TROCKEN ? `http://127.0.0.1:${PORT}` : STAGING_BASE;
-const SB = TROCKEN ? "http://127.0.0.1:9" : STAGING_SUPABASE;
+const SB = TROCKEN ? "http://127.0.0.1:9" : String(process.env.VITE_SUPABASE_URL_STAGING || "").replace(/\/+$/, "");
 const MAIL = testMail(STEMPEL);
 const PASSWORT_NEU = crypto.randomBytes(18).toString("base64url") + "Aa9!";
-const ENV = TROCKEN ? {} : { admin: process.env.RECETTE_ADMIN_EMAIL, pw: process.env.RECETTE_ADMIN_PASSWORT, key: process.env.KEY_STAGING };
+const KEY_NAME = process.env.SUPABASE_SERVICE_KEY_STAGING ? "SUPABASE_SERVICE_KEY_STAGING" : "VITE_SUPABASE_KEY_STAGING";
+const ENV = TROCKEN ? {} : { admin: process.env.RECETTE_ADMIN_EMAIL, pw: process.env.RECETTE_ADMIN_PASSWORT, key: process.env[KEY_NAME] };
 const GEHEIM = [ENV.pw, ENV.key, PASSWORT_NEU];
 const log = (...t) => console.log(maskieren(t.join(" "), GEHEIM));
 const raus = (code, grund) => { console.error(maskieren(grund, GEHEIM)); process.exit(code); };
@@ -63,9 +73,12 @@ const raus = (code, grund) => { console.error(maskieren(grund, GEHEIM)); process
 {
   const rel = path.relative(ROOT, SORTIE);
   if (!rel.startsWith("..") && !path.isAbsolute(rel)) raus(2, `GARDE : la sortie ${SORTIE} est dans le dépôt — choisis un dossier hors dépôt.`);
+  if (!TROCKEN) {
+    const fehlt = [["VITE_SUPABASE_URL_STAGING", SB], [KEY_NAME, ENV.key], ["RECETTE_ADMIN_EMAIL", ENV.admin], ["RECETTE_ADMIN_PASSWORT", ENV.pw]].filter(([, v]) => !v).map(([n]) => n);
+    if (fehlt.length) raus(3, "variable d'environnement manquante : " + fehlt.join(", "));
+  }
   const z = zielPruefen({ base: BASE, supabaseUrl: SB, trocken: TROCKEN });
   if (!z.ok) raus(2, "GARDE : " + z.grund);
-  if (!TROCKEN && (!ENV.admin || !ENV.pw || !ENV.key)) raus(2, "GARDE : RECETTE_ADMIN_EMAIL, RECETTE_ADMIN_PASSWORT et KEY_STAGING sont exigées (jamais imprimées).");
 }
 
 // ---------- l'admin API (staging : la vraie, clé service ; à sec : simulée) ----------
@@ -115,6 +128,7 @@ async function main() {
   fs.mkdirSync(SORTIE, { recursive: true });
   // ① la clé, lue au serveur (staging) — sans elle la recette ne mesure rien
   const cfg = await api("/rest/v1/app_config?key=eq.read_from&select=key,value");
+  if (!TROCKEN && (cfg.statut === 401 || cfg.statut === 403)) { befund.fehler = `la clé ${KEY_NAME} est refusée (HTTP ${cfg.statut}) — il faut la clé service du staging`; return abschluss(); }
   const karte = (cfg.ok && Array.isArray(cfg.corps) && cfg.corps[0] && cfg.corps[0].value) || {};
   befund.schluesselAn = karte[SCHLUESSEL] === "an";
   befund.tokenhashSchluessel = karte[TOKENHASH_SCHLUESSEL] || "absent";
