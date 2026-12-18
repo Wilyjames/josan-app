@@ -22,5 +22,9 @@ Base : origin/reprise/pose-1217-k @ d6d256a42d.
 - REPRISE du Lot C de V2 (ordre coord 18:04 ; reprise/v2-warum-1218 @341f01f673 lu et comparé) : repris sous la SEULE clé concept:v2_warum_1218, une seule fiche, un seul lien (?v2fall=) — warum/dossier.js (chaîne Bedarf → … → Zahlungseingang « noch nicht », conditions + « zur Quelle », « Was hängt davon ab? » par graph.js, Machbarkeitsnachweis, refus de droit « nicht freigegeben ») ; warum/DossierWarum.jsx (section « 6 · Warum? » du Dossier ; retour Dossier → Wochenplan, sélection + focus rendus, via ruecksprung.js). Hôtes V2Dossier.jsx (l. 11/49/94) et V2WochenplanBand.jsx (l. 12/20/52/56) : lignes complétées, 97 et 64 lignes. Non repris : link.js/version172 (doublon de mon lien), clé concept:v2_ecran_warum_1218.
 - Bancs : warum-dossier 24/24, warum-dossier-aus 4/4 (à l'octet, fixture V2 relevée sur d6d256a42d), warum 14/14, c2 9/9, Chromium 4/4 (+ scène Wochenplan → Dossier → retour) ; gardes ecrans-172 / ecrans-echt / r34 / terrain verts ; UTC + Berlin. Build 142, 0 hôte. Commit 46892ad945. Série 302 fichiers relancée (r6).
 
+- 19:00 UTC : fiche + ligne « Profil » (6fd3508b20) ; pose k @84201a787f (EN PROD) mergée → b3f5adb9ef (fichenIndex régénéré). Après merge : lot7-fortschritt-chromium 4/4, registre-recette 8/8, chiffres-einsatz 20/20, bancs warum verts, UTC + Berlin. Série r6 : UTC 302 fichiers finie (seuls rouges : ces 3, corrigés depuis par la k) ; Berlin en cours.
+
+- 19:20 UTC : série r6 finie — UTC 302 (rouges lot7-fortschritt, registre-recette, chiffres-einsatz : tous verts après merge k) ; Berlin 302 (code mergé k) : 0 rouge (2 skips individuels hérités, fichiers verts). Build après merge : voir PRÊT. → LOT C PRÊT.
+
 ## Rouges hérités connus (pose k)
 - COORD (18.12 17:28) : sur pose k @ d6d256a42d garde-lecteurs, pglite tagesbericht (201400) et zeit.test corrigés ; chiffres-einsatz et garde paie hotfix-wochenplan chez B.
