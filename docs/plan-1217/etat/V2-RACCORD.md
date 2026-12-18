@@ -106,8 +106,14 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   lot7 8, registre 6, anbindung-1216 7, katalog-ziel 6, chromium ecrans-echt 4 + lot7-fortschritt 4 ; keine-paie 142/143 (rouge V2-SELBST).
   Build rc 0, 139 assets, 0 hôte. App.jsx, laden.js intouchés.
 
+- LOT 4d (écart ÉTUDE-V2-1, §4.3), branche reprise/v2-raccord-abdeckung-1218 (depuis 800fb75b29) : hotfix:abdeckung_1214 appliqué
+  sur le chemin réel (echt.js lauf → abdeckungAn lu par schalterKarte, clé dans la clé du cache) ; juges/abdeckung.js scheinLage +
+  nurNichtGeprueft sans paie (3 états ja / offen / abgelaufen), empreinte de lib/hotfixAbdeckung1214.js ; S01–S16, N01–N06 ; bout en bout AN/AUS.
+  Tests UTC + Berlin : abdeckung 30/30 + toute la batterie anschluss/juges/chromium verte ; keine-paie 143/144 (rouge V2-SELBST, corrigé
+  sur sa branche). Build rc 0, 139 assets, 0 hôte.
+
 ## PRÉSENT
-- LOT 4c livré ; en attente de la coordination.
+- LOT 4d livré ; en attente de la coordination.
 
 ## FUTUR
 - Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).
