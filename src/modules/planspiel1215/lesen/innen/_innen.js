@@ -19,7 +19,7 @@ import KATALOG from "../ablaeufeV2_1216.gen.json";
 import { id1217, katalog1217Angereichert } from "../katalog1217.js";   // D1 : clé planspiel:katalog_1217_1218 (quellen.katalog1217 === true)
 import { adresseBauen, maAdresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js";
 import { kwVon } from "./kw.js";
-import { BUERO } from "../signale.js";   // = BUERO_LISTE de src/lib/vernetzung/leserRpc.js (non importable ici : tire Supabase ; le banc vérifie l'égalité)   // la KW : une seule source (PLANSPIEL-3, lesen/innen/kw.js)
+import { BUERO } from "../signale.js";   // = BUERO_LISTE du lecteur RPC de la Vernetzung (non importable ici : tire Supabase ; le banc vérifie l'égalité)   // la KW : une seule source (PLANSPIEL-3, lesen/innen/kw.js)
 
 export const NICHT_GELESEN = "nicht gelesen";
 /** La Leitung (chefin, master). */
