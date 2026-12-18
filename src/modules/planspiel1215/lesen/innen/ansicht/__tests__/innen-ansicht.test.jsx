@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
-import InnenAnsicht, { ART_TEXT, WERT_TEXT, label, INNEN_ANSICHT_SCHALTER, wertText, kwText, datumText, zielName, KARTEN_MAX, OFFEN_MAX } from "../InnenAnsicht.jsx";
+import InnenAnsicht, { ART_TEXT, WERT_TEXT, label, umlautText, zielDomaene, ZIEL_DOMAENE, trifft, INNEN_ANSICHT_SCHALTER, wertText, kwText, datumText, zielName, KARTEN_MAX, OFFEN_MAX } from "../InnenAnsicht.jsx";
 import { innenCss, JETONS } from "../stil.js";
 import { regelUi, regelPaie } from "../../../../__tests__/planspiel-1215-garde/_regeln.js";
 import { DOMAENEN, PFADE } from "./_daten.js";
@@ -124,6 +124,49 @@ describe("Vue d'un intérieur", () => {
     const s = html(DOMAENEN.signale());
     expect(s).toContain("Zurück");
     expect(s).toMatch(/disabled="" aria-disabled="true"/);
+  });
+  it("filter / anker (table zuordnung) : éléments marqués et en tête, section dépliée avec id ; aktionen dans la barre", () => {
+    const r = DOMAENEN.fuhrpark();
+    const s = html(r, { filter: { art: "versicherung" }, anker: "objekte", aktionen: h("button", { type: "button" }, "Einstellen") });
+    expect(s).toContain('id="pi-objekte"');
+    expect((s.match(/data-treffer=""/g) || []).length).toBe(r.objekte.filter((o) => o.art === "versicherung").length);
+    expect(s).toContain("Auswahl: 2 Treffer hervorgehoben");
+    expect(s.indexOf("Versicherung</summary>") === -1 ? s.indexOf(">Versicherung<") : s.indexOf("Versicherung</summary>")).toBeLessThan(s.indexOf(">Fahrzeug<"));
+    expect(s).toMatch(/class="pi-aktionen"><button type="button">Einstellen<\/button><\/span><span class="pi-kw"/);
+    const a = html(r, { filter: { element: "abl.fuhrpark_ablauf_schaden" }, anker: "ablaeufe" });
+    expect(a).toContain('id="pi-ablaeufe"');
+    expect(a).toContain("pi-treffer-block");
+    const sig = html(DOMAENEN.signale(), { filter: { code: "kraftstoff_anfrage" }, anker: "signale" });
+    expect(sig).toContain('id="pi-signale"');
+    expect(html(r, { filter: { art: "gibtsnicht" } })).toContain("Keine Auswahl gefunden");
+    expect(trifft({ element: "anschl.1" }, "objekt", { id: "element:anschl.1" })).toBe(true);
+    expect(trifft({}, "objekt", { id: "x" })).toBe(false);
+    expect(html(r, { anker: "quatsch" })).not.toContain('id="pi-');
+  });
+  it("liens : seuls ceux qui ouvrent un intérieur sont cliquables (table sorte → domaine)", () => {
+    expect(zielDomaene("fahrzeug:fz-1")).toBe("fuhrpark");
+    expect(zielDomaene("innen:material")).toBe("material");
+    expect(zielDomaene("innen:quatsch")).toBe(null);
+    expect(zielDomaene("protokoll:p1")).toBe(null);
+    expect(ZIEL_DOMAENE.baustelle).toBe("baustelle");
+    const s = html({ titel: "T", stand: {}, objekte: [{ id: "a:1", art: "artikel", titel: "A" }], links: [{ von: "a:1", nach: "protokoll:p1", art: "x" }, { von: "a:1", nach: "baustelle:b1", art: "y" }] }, { onZiel: () => {} });
+    expect(s).toMatch(/<span class="pi-link" aria-disabled="true" title="Kein eigenes Inneres">/);
+    expect(s).toMatch(/<button type="button" class="pi-link"[^>]*title="Baustelle öffnen"/);
+  });
+  it("umlauts du catalogue à l'affichage (liste de mots sûrs), libellés du Wochenplan", () => {
+    expect(umlautText("Ersatz fuer Anna")).toBe("Ersatz für Anna");
+    expect(umlautText("Rueckgabe pruefen, faellig, Aenderung, Groesse")).toBe("Rückgabe prüfen, fällig, Änderung, Größe");
+    expect(umlautText("Feuer, neue Quelle, aktuell, Dauer")).toBe("Feuer, neue Quelle, aktuell, Dauer");
+    for (const k of ["kasten", "schicht", "sperre", "woche"]) expect(ART_TEXT[k]).toBeTruthy();
+    for (const k of ["tage", "spur", "luecken", "personen", "gesperrt", "tag", "uhrzeit", "schichten", "besetzt"]) expect(WERT_TEXT[k]).toBeTruthy();
+    expect(WERT_TEXT.luecken).toBe("Lücken");
+  });
+  it("nuit : hérite des variables de la porte (repli recopié), police var(--jf)", () => {
+    const css = innenCss();
+    expect(css).toContain("var(--ps-nacht,#08121B)");
+    expect(css).toContain("var(--akzent-tx,#9FEAFF)");
+    expect(css).toContain("var(--pl-glas-dicht,rgba(7,16,24,.9))");
+    expect(css).toMatch(/font-family:var\(--jf,/);
   });
   it("sans droit : « Kein Recht », aucun contenu ; sans onZiel : liens inertes", () => {
     const s = html({ domaene: "fuhrpark", verweigert: true }, { pfad: PFADE.fuhrpark });

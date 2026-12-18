@@ -33,6 +33,15 @@ export const JETONS_NACHT = Object.freeze({
   schatten: "0 .75rem 2rem rgba(2,6,10,.5),0 .125rem .375rem rgba(2,6,10,.3)", schatten2: "0 .75rem 2rem rgba(2,6,10,.5),0 .125rem .375rem rgba(2,6,10,.3)",
 });
 
+/** Dans la porte, la vue HÉRITE des variables de la ville (.ps1215 / .pl[data-pl-design]) ; les valeurs ci-dessus ne
+ *  sont que le repli (vue montée ailleurs). Nom de variable de la porte pour chaque jeton : */
+export const NACHT_VARIABLEN = Object.freeze({
+  grund: "--ps-nacht", flaeche: "--ps-nacht2", hoch: "--ps-kn", glas: "--pl-glas", linie: "--ps-rand", linie2: "--ps-rand2",
+  tinte: "--tinte", text: "--tx-body", leise: "--tx-muted", akzent: "--akzent", ok: "--st-ok", warn: "--st-warn",
+  gefahr: "--st-gefahr", info: "--st-info", link: "--akzent-tx", schatten: "--pl-glas-schatten", schatten2: "--pl-glas-schatten",
+});
+const geerbt = (N) => Object.fromEntries(Object.entries(N).map(([k, v]) => [k, NACHT_VARIABLEN[k] ? `var(${NACHT_VARIABLEN[k]},${v})` : v]));
+
 export const JETONS = JETONS_STADT;
 
 const vars = (t) => `--pi-grund:${t.grund};--pi-fl:${t.flaeche};--pi-hoch:${t.hoch};--pi-glas:${t.glas};--pi-ln:${t.linie};--pi-ln2:${t.linie2};`
@@ -42,15 +51,15 @@ const vars = (t) => `--pi-grund:${t.grund};--pi-fl:${t.flaeche};--pi-hoch:${t.ho
 /** La feuille de la vue, confinée à .pi-innen. */
 export function innenCss(J = JETONS, N = JETONS_NACHT) {
   return `
-.pi-innen{${vars(J.hell)}color-scheme:light;font-family:${J.schrift};color:var(--pi-text);background:var(--pi-grund);
+.pi-innen{${vars(J.hell)}color-scheme:light;font-family:var(--jf,${J.schrift});color:var(--pi-text);background:var(--pi-grund);
   min-height:100%;padding:1rem;box-sizing:border-box;line-height:1.45;font-size:1rem}
 .pi-innen[data-thema=dunkel]{${vars(J.dunkel)}color-scheme:dark}
 @media (prefers-color-scheme:dark){.pi-innen:not([data-thema]){${vars(J.dunkel)}color-scheme:dark}}
-.pi-innen[data-nacht]{${vars(N)}color-scheme:dark;background:transparent}
-.pi-innen[data-nacht] .pi-leiste{backdrop-filter:blur(1rem) saturate(1.35);-webkit-backdrop-filter:blur(1rem) saturate(1.35);box-shadow:inset 0 0 0 1px rgba(159,234,255,.15),var(--pi-sch);border-color:transparent}
-.pi-innen[data-nacht] :is(.pi-kopf,details.pi-teil){background:rgba(7,16,24,.9);backdrop-filter:blur(1.25rem) saturate(1.4);-webkit-backdrop-filter:blur(1.25rem) saturate(1.4);
-  border-color:transparent;box-shadow:inset 0 0 0 1px rgba(159,234,255,.15),var(--pi-sch)}
-.pi-innen[data-nacht] :is(.pi-karte,.pi-zahl){background:rgba(19,40,58,.6);border-color:rgba(159,234,255,.12)}
+.pi-innen[data-nacht]{${vars(geerbt(N))}color-scheme:dark;background:transparent}
+.pi-innen[data-nacht] .pi-leiste{backdrop-filter:blur(1rem) saturate(1.35);-webkit-backdrop-filter:blur(1rem) saturate(1.35);box-shadow:inset 0 0 0 1px var(--pl-glas-rand,rgba(159,234,255,.15)),var(--pi-sch);border-color:transparent}
+.pi-innen[data-nacht] :is(.pi-kopf,details.pi-teil){background:var(--pl-glas-dicht,rgba(7,16,24,.9));backdrop-filter:var(--pl-unschaerfe,blur(1.25rem) saturate(1.4));-webkit-backdrop-filter:var(--pl-unschaerfe,blur(1.25rem) saturate(1.4));
+  border-color:transparent;box-shadow:inset 0 0 0 1px var(--pl-glas-rand,rgba(159,234,255,.15)),var(--pi-sch)}
+.pi-innen[data-nacht] :is(.pi-karte,.pi-zahl){background:var(--pl-glas-innen,rgba(19,40,58,.6));border-color:var(--pl-glas-innen-rand,rgba(159,234,255,.12))}
 .pi-innen[data-nacht] .pi-karte{border-left-color:var(--pi-z,rgba(159,234,255,.12));border-radius:1rem}
 .pi-innen *{box-sizing:border-box}
 .pi-innen .pi-rahmen{max-width:72rem;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
@@ -108,6 +117,11 @@ export function innenCss(J = JETONS, N = JETONS_NACHT) {
 .pi-innen .pi-leer{color:var(--pi-leise);font-size:.875rem;margin:0}
 .pi-innen .pi-nicht{color:var(--pi-leise);font-size:.8125rem;margin:0;padding:.25rem .25rem 0;opacity:.85}
 .pi-innen .pi-verweigert{background:var(--pi-fl);border:1px dashed var(--pi-ln2);border-radius:${J.r2};padding:1.5rem;color:var(--pi-leise);text-align:center}
+.pi-innen :is(details.pi-teil,.pi-kopf){scroll-margin-top:4.5rem}
+.pi-innen .pi-aktionen{display:inline-flex;gap:.375rem;align-items:center}
+.pi-innen .pi-auswahl{margin:0;padding:.625rem 1rem;border-radius:${J.r2};border:1px solid var(--pi-akzent);color:var(--pi-tinte);background:var(--pi-fl);font-weight:600}
+.pi-innen .pi-treffer{outline:.125rem solid var(--pi-akzent);outline-offset:.125rem}
+.pi-innen .pi-treffer-block{border-left:.25rem solid var(--pi-akzent);padding-left:.5rem;margin-bottom:.5rem}
 @media (max-width:30rem){.pi-innen{padding:.5rem}.pi-innen .pi-kopf{padding:1rem}.pi-innen .pi-kopf h1{font-size:1.375rem}.pi-innen .pi-krumel{max-width:8rem}}
 @media (prefers-reduced-motion:reduce){.pi-innen *{transition:none!important}}
 `;

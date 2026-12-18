@@ -11,7 +11,9 @@
 //
 //  PROPS (interface publiée à PLANSPIEL-3 pour ses vues spéciales) :
 //   innen (obligatoire), pfad [{ titel, ziel? }], onZiel(ziel), onZurueck(), thema "hell"|"dunkel"|absent,
-//   objektRender(o, ctx) → nœud | null, vorObjekten, nachObjekten, titelZusatz, nacht (palette « nuit » de la porte).
+//   objektRender(o, ctx) → nœud | null, vorObjekten, nachObjekten, titelZusatz, nacht (palette « nuit » de la porte),
+//   anker ("stand"|"objekte"|"ablaeufe"|"signale"|"gesten" : section dépliée, id="pi-<anker>"), filter (ligne de
+//   zuordnung.gen.json : { art, zustand, titel, code, element } → éléments marqués et en tête), aktionen (nœud dans la barre).
 //   Tolérant : objekte non-tableau (Baustelle) → section sautée ; ablaeufe/signale/gesten = chaîne → montrée telle quelle ;
 //   objet sans art/titel (Mitarbeiter) → objektRender d'abord, sinon carte « Objekt ».
 //   onZiel reçoit l'id liée (« baustelle:<id> », « mitarbeiter:<id> », « fahrzeug:<id> »…), l'étape du fil (pfad[i].ziel),
@@ -39,7 +41,7 @@ export const ART_TEXT = Object.freeze({
   tagesbericht: "Tagesbericht", nachtrag: "Nachtrag", projekt: "Projekt", audit: "Auditmappe", einweisung: "Einweisung",
   nichtkonformitaet: "Nichtkonformität", schulung: "Schulung", unfall: "Arbeitsunfall", eintritt: "Eintritt", faden: "Gesprächsfaden",
   signaltyp: "Signalart", signal: "Signal", meldung: "Meldung", element: "Element", quartier: "Quartier",
-  schicht: "Schicht", kasten: "Kasten", luecke: "Lücke", person: "Person", profil: "Profil",
+  schicht: "Schicht", kasten: "Kasten", luecke: "Lücke", person: "Person", profil: "Profil", sperre: "Sperre", woche: "Woche",
   // familles du Zwilling (préfixe de l'élément ; noms tirés de fiche.gen.json)
   anschl: "Anschlüsse", as: "Auswertungen", faehig: "Fähigkeiten", frist: "Fristen", g5: "Nachweise", kachel: "Kacheln",
   kreuz: "Querwirkungen", matrix: "Einstellungen", regler: "Regler", ring: "Ring des Zwillings", rk: "Regelkreis",
@@ -63,6 +65,7 @@ export const WERT_TEXT = Object.freeze({
   kasten: "Kasten", schicht: "Schicht", schichten: "Schichten", luecken: "Lücken", personen: "Personen", anzeige: "Name",
   baustellen: "Baustellen", antraege: "Anträge", unterkunft: "Unterkunft", fahrgemeinschaft: "Fahrgemeinschaft", adresse: "Adresse",
   tagesberichte: "Tagesberichte", uhrzeit: "Uhrzeit", funktion: "Funktion", abwesend: "Abwesend", stand: "Stand",
+  tage: "Tage", spur: "Spur", gesperrt: "Gesperrt", besetzt: "Besetzt",
 });
 /** Libellé allemand d'une clé : table, sinon la clé découpée et en majuscule (jamais la clé brute en camelCase). */
 export function label(tabelle, k) {
@@ -79,6 +82,22 @@ const ZUSTAND_TON = [
 
 const istZahl = (v) => typeof v === "number" && Number.isFinite(v);
 const zahlText = (n, stellen) => n.toLocaleString("de-DE", stellen == null ? { maximumFractionDigits: 2 } : { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
+
+/** Umlauts écrits en ASCII dans le catalogue (« Ersatz fuer ») → à l'affichage seulement, sur une liste de mots sûrs
+ *  (jamais « ue » en général : Feuer, neue, aktuell). Les noms de personnes ne passent jamais par ici. */
+const UMLAUT = [
+  [/\b([Ff])uer\b/g, "$1ür"], [/\b([Uu])eber/g, (m, u) => (u === "U" ? "Über" : "über")], [/\b([Zz])urueck/g, "$1urück"],
+  [/([Pp])ruef/g, "$1rüf"], [/([Rr])ueck/g, "$1ück"], [/([Ff])aellig/g, "$1ällig"], [/\b([Aa])ender/g, (m, a) => (a === "A" ? "Änder" : "änder")],
+  [/([Gg])roess/g, "$1röß"], [/([Ll])oesch/g, "$1ösch"], [/([Bb])estaetig/g, "$1estätig"], [/([Ss])chluessel/g, "$1chlüssel"],
+  [/([Ww])aehl/g, "$1ähl"], [/([Mm])oeglich/g, "$1öglich"], [/([Nn])aechst/g, "$1ächst"], [/([Ss])paet/g, "$1pät"],
+  [/\b([Tt])ue\b/g, "$1ü"], [/([Gg])ueltig/g, "$1ültig"], [/([Ee])rfuell/g, "$1rfüll"], [/([Ss])chluss/g, "$1chluss"],
+];
+export function umlautText(t) {
+  if (typeof t !== "string") return t;
+  let o = t;
+  for (const [rx, z] of UMLAUT) o = o.replace(rx, z);
+  return o;
+}
 
 /** Une date ISO → « 18.12.2026 » ; tout autre texte tel quel. */
 export function datumText(v) {
@@ -108,6 +127,20 @@ const DOMAENE_TEXT = Object.freeze({ kraftstoff: "Kraftstoff", fuhrpark: "Fuhrpa
   finanzen: "Finanzen", zwilling: "Zwilling", baustelle: "Baustelle", mitarbeiter: "Mitarbeiter", profil: "Profil", unterkunft: "Unterkunft",
   fahrgemeinschaft: "Fahrgemeinschaft", antraege: "Anträge", wochenplan: "Wochenplan", berichte: "Berichte", projekte: "Projekte",
   qm: "QM", verwaltung: "Verwaltung", kommunikation: "Kommunikation" });
+/** Sorte d'un lien → domaine dont l'intérieur l'ouvre. Seuls ces liens (et « innen:<domaine> ») sont cliquables. */
+export const ZIEL_DOMAENE = Object.freeze({
+  ...Object.fromEntries(Object.keys(DOMAENE_TEXT).map((d) => [d, d])),
+  fahrzeug: "fuhrpark", artikel: "material", psaartikel: "material", rechnung: "finanzen", kunde: "finanzen",
+  auftrag: "projekte", projekt: "projekte", nachtrag: "projekte", antrag: "antraege", belegung: "unterkunft", haus: "unterkunft",
+  ln: "berichte", tagesbericht: "berichte", dokument: "verwaltung", nichtkonformitaet: "qm", schulung: "qm", faden: "kommunikation",
+  element: "zwilling", signal: "signale", meldung: "signale", anfrage: "kraftstoff", beleg: "kraftstoff",
+});
+/** Le domaine qu'ouvre un lien, ou null (alors : pastille non cliquable). */
+export function zielDomaene(id) {
+  const a = artVon(id);
+  if (a === "innen") return DOMAENE_TEXT[id.slice(6)] ? id.slice(6) : null;
+  return ZIEL_DOMAENE[a] || null;
+}
 const artVon = (id) => (typeof id === "string" && id.includes(":") ? id.slice(0, id.indexOf(":")) : "");
 const tonVon = (z) => { for (const [rx, t] of ZUSTAND_TON) if (rx.test(z || "")) return t; return "neutral"; };
 const TON_FARBE = Object.freeze({ gefahr: "var(--pi-gefahr)", warn: "var(--pi-warn)", ok: "var(--pi-ok)", neutral: "var(--pi-leise)" });
@@ -116,7 +149,7 @@ const farbe = (z) => TON_FARBE[tonVon(z)];
 /** État = icône + mot + couleur (jamais la couleur seule). */
 function Zustand({ z, text }) {
   const t = tonVon(z);
-  return <span className="pi-zustand" data-ton={t}><span aria-hidden="true">{TON_ICON[t]} </span>{text || z || NG}</span>;
+  return <span className="pi-zustand" data-ton={t}><span aria-hidden="true">{TON_ICON[t]} </span>{umlautText(text || z || NG)}</span>;
 }
 
 /** Le nom à montrer pour un objet lié : titre de l'objet s'il est dans l'intérieur, sinon le nom de la règle des noms. */
@@ -134,9 +167,9 @@ export function zielName(innen, id) {
   return art ? label(ART_TEXT, art) : id;
 }
 
-function Teil({ titel, anzahl, offen = true, kinder, leer }) {
+function Teil({ titel, anzahl, offen = true, kinder, leer, id }) {
   return (
-    <details className="pi-teil" open={offen}>
+    <details className="pi-teil" open={offen} id={id}>
       <summary>{titel}<span className="pi-anz">{anzahl}</span></summary>
       <div className="pi-inhalt">{kinder || <p className="pi-leer">{leer || "Keine Einträge."}</p>}</div>
     </details>
@@ -145,9 +178,9 @@ function Teil({ titel, anzahl, offen = true, kinder, leer }) {
 
 function LinkKnopf({ innen, nach, art, onZiel }) {
   const name = zielName(innen, nach);
-  if (typeof onZiel !== "function") return <span className="pi-link" aria-disabled="true">{name}</span>;
+  if (typeof onZiel !== "function" || !zielDomaene(nach)) return <span className="pi-link" aria-disabled="true" title="Kein eigenes Inneres">{name}</span>;
   return (
-    <button type="button" className="pi-link" onClick={() => onZiel(nach)} title={`${ART_TEXT[artVon(nach)] || "Innen"} öffnen`} data-art={art}>
+    <button type="button" className="pi-link" onClick={() => onZiel(nach)} title={`${DOMAENE_TEXT[zielDomaene(nach)]} öffnen`} data-art={art}>
       {name}<span aria-hidden="true"> ↗</span>
     </button>
   );
@@ -156,11 +189,11 @@ function LinkKnopf({ innen, nach, art, onZiel }) {
 /** Un objet qui porte son propre intérieur (o.innen = domaine) : lien « innen:<domaine> ». */
 const mitInnen = (o, links) => (typeof o.innen === "string" && o.innen ? [{ von: o.id, nach: `innen:${o.innen}`, art: "innen" }, ...links] : links);
 
-function ObjektKarte({ innen, o, onZiel, links: roh }) {
+function ObjektKarte({ innen, o, onZiel, links: roh, treffer }) {
   const links = mitInnen(o, roh);
   const werte = o.werte && typeof o.werte === "object" ? Object.entries(o.werte) : [];
   return (
-    <article className="pi-karte" style={{ "--pi-z": farbe(o.zustand) }}>
+    <article className={treffer ? "pi-karte pi-treffer" : "pi-karte"} data-treffer={treffer ? "" : undefined} style={{ "--pi-z": farbe(o.zustand) }}>
       {o.art && <span className="pi-art">{label(ART_TEXT, o.art)}</span>}
       <h3>{o.titel || o.anzeige || (o.art ? label(ART_TEXT, o.art) : "Objekt")}</h3>
       <Zustand z={o.zustand} text={o.zustandText} />
@@ -179,10 +212,10 @@ function ObjektKarte({ innen, o, onZiel, links: roh }) {
   );
 }
 
-function ObjektZeile({ innen, o, onZiel, links: roh }) {
+function ObjektZeile({ innen, o, onZiel, links: roh, treffer }) {
   const links = mitInnen(o, roh);
   return (
-    <li className="pi-zeile" style={{ "--pi-z": farbe(o.zustand) }}>
+    <li className={treffer ? "pi-zeile pi-treffer" : "pi-zeile"} data-treffer={treffer ? "" : undefined} style={{ "--pi-z": farbe(o.zustand) }}>
       <span className="pi-t">{o.titel || o.anzeige || o.id || "Objekt"}</span>
       <Zustand z={o.zustand} text={o.zustandText} />
       {o.stand && o.stand !== NG && <span className="pi-k">{wertText("stand", o.stand)}</span>}
@@ -195,12 +228,12 @@ function AblaufListe({ liste }) {
   return (
     <ul className="pi-liste">{liste.map((a, i) => (
       <li key={`${a.ablaufId}-${i}`} className="pi-zeile" style={{ display: "block" }}>
-        <span className="pi-t">{a.name || a.ablaufId}</span>{" "}
+        <span className="pi-t">{umlautText(a.name || a.ablaufId)}</span>{" "}
         <span className="pi-k">{istZahl(a.laufend) ? `${zahlText(a.laufend)} laufend` : NG}</span>
         {Array.isArray(a.schritte) && a.schritte.length > 0 && (
           <ol className="pi-schritte">{a.schritte.map((s, i) => (
             <li key={`${s.nr}-${i}`} className="pi-schritt" data-offen={istZahl(s.offen) && s.offen > 0 ? "" : undefined}>
-              {s.nr}. {s.titel}{istZahl(s.offen) && s.offen > 0 ? <> · <b>{zahlText(s.offen)} offen</b></> : null}
+              {s.nr}. {umlautText(s.titel)}{istZahl(s.offen) && s.offen > 0 ? <> · <b>{zahlText(s.offen)} offen</b></> : null}
             </li>
           ))}</ol>
         )}
@@ -213,7 +246,7 @@ function SignalListe({ liste, innen, onZiel }) {
   return (
     <ul className="pi-liste">{liste.map((s, i) => (
       <li key={`${s.code}-${i}`} className="pi-zeile" style={{ "--pi-z": istZahl(s.anzahl) && s.anzahl > 0 ? "var(--pi-warn)" : "var(--pi-leise)" }}>
-        <span className="pi-t">{s.titel || s.code}</span>
+        <span className="pi-t">{umlautText(s.titel || s.code)}</span>
         <span className="pi-zustand" data-ton={istZahl(s.anzahl) && s.anzahl > 0 ? "warn" : "neutral"}><span aria-hidden="true">{istZahl(s.anzahl) && s.anzahl > 0 ? "◷ " : "· "}</span>{istZahl(s.anzahl) ? zahlText(s.anzahl) : NG}</span>
         {(s.objekte || []).slice(0, 3).map((id, i) => <LinkKnopf key={`${id}-${i}`} innen={innen} nach={id} art="signal" onZiel={onZiel} />)}
       </li>
@@ -228,7 +261,27 @@ export const LINKS_MAX = 6;
 /** Au-delà de OFFEN_MAX objets en tout, seule la première sorte est dépliée (un grand intérieur reste lisible). */
 export const OFFEN_MAX = 24;
 
-export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, thema, nacht = false, objektRender, vorObjekten, nachObjekten, titelZusatz }) {
+/** Une ligne de la table zuordnung.gen.json : filter → ce qui correspond dans l'intérieur. */
+export function trifft(filter, was, x) {
+  if (!filter || typeof filter !== "object" || !x) return false;
+  const f = filter, el = typeof f.element === "string" ? f.element : null;
+  const nackt = el ? el.replace(/^[a-z0-9]+\./, "") : null;
+  if (was === "objekt") {
+    if (f.art && x.art !== f.art) return false;
+    if (f.zustand && x.zustand !== f.zustand) return false;
+    if (f.titel && !String(x.titel || "").includes(f.titel)) return false;
+    if (el && !(x.id === el || x.id === `element:${el}` || String(x.id || "").endsWith(`:${nackt}`))) return false;
+    return Boolean(f.art || f.zustand || f.titel || el);
+  }
+  if (was === "ablauf") return Boolean(el && (x.ablaufId === el || x.ablaufId === nackt));
+  if (was === "signal") return Boolean((f.code && x.code === f.code) || (el && (x.code === el || x.code === nackt)));
+  if (was === "geste") return Boolean(el && (x.gesteId === el || x.gesteId === nackt));
+  return false;
+}
+export const ANKER = Object.freeze(["stand", "objekte", "ablaeufe", "signale", "gesten"]);
+
+export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, thema, nacht = false, objektRender, vorObjekten, nachObjekten, titelZusatz,
+  anker = null, filter = null, aktionen = null }) {
   const I = innen && typeof innen === "object" ? innen : { verweigert: true };
   const stand = I.stand && typeof I.stand === "object" ? I.stand : {};
   const titel = I.titel || (pfad.length ? pfad[pfad.length - 1].titel : "Innen");
@@ -244,6 +297,12 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
     g.liste.push(o);
   }
   const ctx = { name: (id) => zielName(I, id), wert: wertText };
+  // anker / filter (table zuordnung.gen.json) : les éléments qui correspondent passent devant et sont marqués ;
+  // la section du anker est dépliée et porte id="pi-<anker>" (l'hôte y fait défiler).
+  const ank = ANKER.includes(anker) ? anker : null;
+  const tObj = new Set(objekte.filter((o) => trifft(filter, "objekt", o)));
+  for (const g of gruppen) g.liste.sort((a, b) => Number(tObj.has(b)) - Number(tObj.has(a)));
+  gruppen.sort((a, b) => Number(b.liste.some((o) => tObj.has(o))) - Number(a.liste.some((o) => tObj.has(o))));
   // un lecteur peut rendre la chaîne « nicht gelesen » à la place d'un tableau : elle est montrée telle quelle
   const alsText = (v) => (typeof v === "string" && v ? v : Array.isArray(v) ? null : NG);
   const ablaufText = alsText(I.ablaeufe), signalText = alsText(I.signale), gestenText = alsText(I.gesten);
@@ -251,6 +310,11 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
   const signale = Array.isArray(I.signale) ? I.signale.filter(Boolean) : [];
   const gesten = Array.isArray(I.gesten) ? I.gesten.filter(Boolean) : [];
   const nicht = Array.isArray(I.nichtGelesen) ? I.nichtGelesen : [];
+  const tAbl = ablaeufe.filter((a) => trifft(filter, "ablauf", a));
+  const tSig = signale.filter((x) => trifft(filter, "signal", x));
+  const tGes = gesten.filter((x) => trifft(filter, "geste", x));
+  const trefferZahl = tObj.size + tAbl.length + tSig.length + tGes.length;
+  const filterAktiv = Boolean(filter && typeof filter === "object" && Object.keys(filter).length);
   const laufend = ablaeufe.filter((a) => istZahl(a.laufend) && a.laufend > 0);
   const ruhend = ablaeufe.filter((a) => !laufend.includes(a));
   const aktiv = signale.filter((x) => istZahl(x.anzahl) && x.anzahl > 0);
@@ -280,6 +344,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
               );
             })}
           </ol>
+          {aktionen && <span className="pi-aktionen">{aktionen}</span>}
           <span className="pi-kw" title="Kalenderwoche der Lesung">{kwText(stand.kw)}</span>
         </nav>
 
@@ -287,7 +352,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
           <div className="pi-verweigert" role="status">Kein Recht auf dieses Innere.</div>
         ) : (
           <>
-            <header className="pi-kopf">
+            <header className="pi-kopf" id={ank === "stand" ? "pi-stand" : undefined}>
               <h1>{titel}{titelZusatz}</h1>
               <p className="pi-stand">Stand: gelesen am {stand.heute && stand.heute !== NG ? datumText(stand.heute) : NG} · {kwText(stand.kw)}</p>
               <div className="pi-zahlen">
@@ -298,44 +363,52 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
               </div>
             </header>
 
+            {filterAktiv && (
+              <p className="pi-auswahl" role="status">
+                {trefferZahl > 0 ? `Auswahl: ${zahlText(trefferZahl)} ${trefferZahl === 1 ? "Treffer" : "Treffer"} hervorgehoben` : "Keine Auswahl gefunden – das ganze Innere wird gezeigt."}
+              </p>
+            )}
+
             {vorObjekten}
 
-            {objekteListe && <Teil titel="Objekte" anzahl={objekte.length} leer="Keine Objekte gelesen." kinder={gruppen.length ? gruppen.map((g, gi) => (
+            {objekteListe && <Teil id={ank === "objekte" ? "pi-objekte" : undefined} titel="Objekte" anzahl={objekte.length} leer="Keine Objekte gelesen." kinder={gruppen.length ? gruppen.map((g, gi) => (
               <Teil key={`${g.art}-${gi}`} titel={label(ART_TEXT, g.art)} anzahl={g.liste.length}
-                offen={g.liste.length <= KARTEN_MAX && (objekte.length <= OFFEN_MAX || gi === 0)} kinder={
+                offen={g.liste.some((o) => tObj.has(o)) || (tObj.size === 0 && g.liste.length <= KARTEN_MAX && (objekte.length <= OFFEN_MAX || gi === 0))} kinder={
                 g.liste.length <= KARTEN_MAX ? (
                   <div className="pi-karten">{g.liste.map((o, oi) => {
                     const eigen = typeof objektRender === "function" ? objektRender(o, ctx) : null;
-                    return eigen ? <div key={o.id || oi} style={{ display: "contents" }}>{eigen}</div> : <ObjektKarte key={o.id || oi} innen={I} o={o} onZiel={onZiel} links={linksVon(o.id)} />;
+                    return eigen ? <div key={o.id || oi} style={{ display: "contents" }}>{eigen}</div> : <ObjektKarte key={o.id || oi} innen={I} o={o} onZiel={onZiel} links={linksVon(o.id)} treffer={tObj.has(o)} />;
                   })}</div>
                 ) : (
                   <ul className="pi-liste">{g.liste.map((o, oi) => {
                     const eigen = typeof objektRender === "function" ? objektRender(o, ctx) : null;
-                    return eigen ? <li key={o.id || oi} className="pi-zeile">{eigen}</li> : <ObjektZeile key={o.id || oi} innen={I} o={o} onZiel={onZiel} links={linksVon(o.id)} />;
+                    return eigen ? <li key={o.id || oi} className="pi-zeile">{eigen}</li> : <ObjektZeile key={o.id || oi} innen={I} o={o} onZiel={onZiel} links={linksVon(o.id)} treffer={tObj.has(o)} />;
                   })}</ul>
                 )} />
             )) : null} />}
 
             {nachObjekten}
 
-            <Teil titel="Abläufe" anzahl={ablaufText || ablaeufe.length} offen={laufend.length > 0} leer={ablaufText || "Keine Abläufe."} kinder={ablaeufe.length ? (
+            <Teil id={ank === "ablaeufe" ? "pi-ablaeufe" : undefined} titel="Abläufe" anzahl={ablaufText || ablaeufe.length} offen={laufend.length > 0 || tAbl.length > 0 || ank === "ablaeufe"} leer={ablaufText || "Keine Abläufe."} kinder={ablaeufe.length ? (
               <>
+                {tAbl.length > 0 && <div className="pi-treffer-block"><AblaufListe liste={tAbl} /></div>}
                 {laufend.length > 0 ? <AblaufListe liste={laufend} /> : <p className="pi-leer">Kein Ablauf läuft.</p>}
                 {ruhend.length > 0 && <Teil titel="Ruhend oder nicht gelesen" anzahl={ruhend.length} offen={false} kinder={<AblaufListe liste={ruhend} />} />}
               </>
             ) : null} />
 
-            <Teil titel="Signale" anzahl={istZahl(signalSumme) ? signalSumme : NG} offen={aktiv.length > 0} leer={signalText || "Keine Signale."} kinder={signale.length ? (
+            <Teil id={ank === "signale" ? "pi-signale" : undefined} titel="Signale" anzahl={istZahl(signalSumme) ? signalSumme : NG} offen={aktiv.length > 0 || tSig.length > 0 || ank === "signale"} leer={signalText || "Keine Signale."} kinder={signale.length ? (
               <>
+                {tSig.length > 0 && <div className="pi-treffer-block"><SignalListe liste={tSig} innen={I} onZiel={onZiel} /></div>}
                 {aktiv.length > 0 ? <SignalListe liste={aktiv} innen={I} onZiel={onZiel} /> : <p className="pi-leer">Kein Signal steht an.</p>}
                 {still.length > 0 && <Teil titel="Ohne Signal oder nicht gelesen" anzahl={still.length} offen={false} kinder={<SignalListe liste={still} innen={I} onZiel={onZiel} />} />}
               </>
             ) : null} />
 
-            <Teil titel="Gesten" anzahl={gestenText || gesten.length} offen={false} leer={gestenText || "Keine Gesten."} kinder={gesten.length ? (
-              <ul className="pi-liste">{gesten.map((g, i) => (
-                <li key={`${g.gesteId}-${i}`} className="pi-zeile">
-                  <span className="pi-t">{g.titel || g.gesteId}</span>
+            <Teil id={ank === "gesten" ? "pi-gesten" : undefined} titel="Gesten" anzahl={gestenText || gesten.length} offen={tGes.length > 0 || ank === "gesten"} leer={gestenText || "Keine Gesten."} kinder={gesten.length ? (
+              <ul className="pi-liste">{[...tGes, ...gesten.filter((g) => !tGes.includes(g))].map((g, i) => (
+                <li key={`${g.gesteId}-${i}`} className={tGes.includes(g) ? "pi-zeile pi-treffer" : "pi-zeile"} data-treffer={tGes.includes(g) ? "" : undefined}>
+                  <span className="pi-t">{umlautText(g.titel || g.gesteId)}</span>
                   {Array.isArray(g.fuer) && g.fuer.length > 0 && <span className="pi-k">für {zahlText(g.fuer.length)}</span>}
                   {typeof g.link === "string" && g.link.startsWith("/") ? <a className="pi-knopf" href={g.link}>Öffnen <span aria-hidden="true">→</span></a> : <span className="pi-k">kein Link</span>}
                 </li>
