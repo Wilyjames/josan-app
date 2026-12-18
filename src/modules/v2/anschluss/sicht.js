@@ -84,7 +84,7 @@ export const verweigertText = (L) => (L && L.profil && L.gelesen ? KEIN_RECHT : 
 
 // --- le texte ------------------------------------------------------------
 // jamais, pour personne : le motif d'une absence (santé, congé) et la paie (un montant, un taux, un décompte)
-const NIE = /(?<!\p{L})(krank(?!\p{L})|krankmeld|krankschreib|erkrank|arbeitsunfähig|arzt|ärzt|attest|diagnos|gesundheitl|urlaub|elternzeit|mutterschutz|lohn|gehalt|abrechnung|stundensatz|zuschlag)|\d[\d.,]*\s?(€|euro(?!\p{L})|eur(?!\p{L}))|€/iu;
+const NIE = /(?:^|[^\p{L}])(krank(?!\p{L})|krankmeld|krankschreib|erkrank|arbeitsunfähig|arzt|ärzt|attest|diagnos|gesundheitl|urlaub|elternzeit|mutterschutz|lohn|gehalt|abrechnung|stundensatz|zuschlag)|\d[\d.,]*\s?(€|euro(?!\p{L})|eur(?!\p{L}))|€/iu;
 // ce que dit la Personalakte (motor GRUND_TEXT.DOSSIER_GESPERRT, maPlanbar) : domaine verwaltung / personalakte
 const AKTE = /laut Personalakte für [^,;()]+? nicht einsetzbar/gu;
 // qu'une personne soit absente ou en formation (motor GRUND_TEXT.GESPERRT, « nur ob, nie warum ») : domaine antraege

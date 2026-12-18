@@ -1,6 +1,8 @@
 # concept:v2_ereignisse_r10_1218 — V2 · les événements manquants : panne (Fahrzeug, Material) et fin de vacation (concept §12.1 ; plan 1217, V2-TERRAIN LOT R10)
 
 **Clé** : `read_from["concept:v2_ereignisse_r10_1218"] = "an"` — AUS par défaut. Lue par le serveur (`public.v2_ereignisse_r10_an()`, migration
+
+**Profil** : kein Bildschirm — Server-Takt (`supabase/migrations/20261218500000_v2_ereignisse_r10.sql`), schreibt Fakten in zwilling_fakten; sichtbar nur über die V2-Bildschirme, die diese Fakten lesen.
 `20261218500000_v2_ereignisse_r10.sql`) ET par le client (`src/modules/v2/propagation/r10.js`).
 
 **Rückweg** : clé ≠ "an" → le job `v2-ereignisse-r10` tourne mais `v2_ereignisse_r10_ticken()` rend `{aus:true}` sans rien lire ni écrire ;
