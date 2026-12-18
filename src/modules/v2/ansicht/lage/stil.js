@@ -1,6 +1,8 @@
 // V2 · LAGE COMPLÈTE · stil.js — feuille v2l- (jetons de l'app ; aucune unité px hors 1px ; mot + icône, jamais la couleur seule).
 export const V2L_CSS = `
 .v2l{gap:1rem}
+.v2l details>summary{font-size:var(--fs-sm)}
+.v2l-volet ul{margin:0;padding-left:1.125rem;font-size:var(--fs-sm);display:flex;flex-direction:column;gap:.25rem}
 .v2l-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem .75rem}
 .v2l-kopf h2{font-size:var(--fs-xl)}
 .v2l-meta{display:flex;flex-wrap:wrap;gap:.375rem .75rem;align-items:center;font-size:var(--fs-sm);color:var(--tx-muted)}
@@ -48,5 +50,5 @@ export const V2L_CSS = `
 .v2l-offen{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.25rem;font-size:var(--fs-sm)}
 .v2l-offen li{display:flex;justify-content:space-between;gap:.5rem;padding:.375rem .5rem;border-bottom:1px solid var(--linie-weich)}
 .v2l-ex ul{margin:0;padding-left:1.125rem;font-size:var(--fs-sm);display:flex;flex-direction:column;gap:.25rem}
-@container v2e (max-width:30rem){.v2l-leiste{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:1.25rem}}
+@container v2e (max-width:30rem){.v2l-leiste{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:1.25rem}.v2l-zeile{grid-template-columns:1fr auto}.v2l-zeile>span:nth-child(2){grid-column:1/-1;grid-row:2}.v2l-zeile>.v2e-vd{justify-self:start}.v2l-dl{grid-template-columns:1fr}.v2l-dl dd{margin-bottom:.375rem}}
 `;
