@@ -1,18 +1,15 @@
-From f5a474d12b01754ba33808fa3532709750d79784 Mon Sep 17 00:00:00 2001
+From b9a6fe8a13cb63b6a39176837b358b48ddb8c1b8 Mon Sep 17 00:00:00 2001
 From: COMPTE2 <compte2@bus>
-Date: Sat, 19 Dec 2026 00:29:38 +0100
-Subject: [PATCH] =?UTF-8?q?fix(v2/warum):=20DossierWarum,=20liste=20sans?=
- =?UTF-8?q?=20=C2=AB=200px=20=C2=BB=20en=20ligne=20(ZUGANG-C1)?=
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Sat, 19 Dec 2026 00:45:28 +0100
+Subject: [PATCH] fix(v2/warum): DossierWarum, liste sans longueur en pixels en
+ ligne (ZUGANG-C1)
 
 ---
  src/modules/v2/ansicht/warum/DossierWarum.jsx | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/modules/v2/ansicht/warum/DossierWarum.jsx b/src/modules/v2/ansicht/warum/DossierWarum.jsx
-index 851107d79e..35254570c0 100644
+index 851107d79e..48b190f544 100644
 --- a/src/modules/v2/ansicht/warum/DossierWarum.jsx
 +++ b/src/modules/v2/ansicht/warum/DossierWarum.jsx
 @@ -15,7 +15,7 @@ import { merken, zurueckholen, anwenden } from "./ruecksprung.js";
@@ -20,7 +17,7 @@ index 851107d79e..35254570c0 100644
  
  const ZUSTAND = { geprueft: ["✓", "geprüft"], offen: ["⏳", "offen"], unbekannt: ["?", "unbekannt"], noch_nicht: ["—", "noch nicht"] };
 -const LISTE = { listStyle: "none", paddingLeft: 0, margin: 0 };
-+const LISTE = { listStyle: "none", paddingLeft: "0rem", margin: "0rem" };   // ZUGANG-C1 : « 0rem », jamais « 0px » en ligne
++const LISTE = { listStyle: "none", paddingLeft: "0rem", margin: "0rem" };   // ZUGANG-C1 : une longueur nulle en rem, jamais en pixels
  
  const reserveText = (z) => Object.entries(z.reserve).map(([f, n]) => `${f}: ${n}`).join(" · ") || tt("nicht gemessen");
  
