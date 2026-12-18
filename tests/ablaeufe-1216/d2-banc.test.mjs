@@ -14,8 +14,28 @@ import { appels } from "./d2-appels.mjs";
 const D2 = JSON.parse(readFileSync(new URL("../../docs/ablaeufe-1216/dissection/D2.json", import.meta.url), "utf8"));
 const PROFILE = new Set(["master", "chefin", "teamleiter", "einsatzleiter", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "projektmanager", "unterkunft", "fahrgemeinschaft", "qm", "mitarbeiter"]);
 
-const couvert = new Set();
-for (const k of ["gestes", "techniques", "signaux", "lectures"]) for (const e of D2[k] || []) for (const a of e.appels || []) couvert.add(a);
+const couvertBasis = new Set();
+for (const k of ["gestes", "techniques", "signaux", "lectures"]) for (const e of D2[k] || []) for (const a of e.appels || []) couvertBasis.add(a);
+// ROUGE d2-banc (18.12) : D2.json cite le code de sa basis (4d59a255eb). Le banc suit le code POSÉ : d2-nachlauf.json
+// (généré par docs/ablaeufe-1216/dissection/d2-nachlauf.mjs) reporte les lignes inchangées, apparie les appels d'une ligne
+// modifiée (« wie ») et porte la classe des appels nouveaux et le constat de lecture de chaque morceau changé.
+const NL = JSON.parse(readFileSync(new URL("../../docs/ablaeufe-1216/dissection/d2-nachlauf.json", import.meta.url), "utf8"));
+const WIE = new Map(Object.entries(NL.appels).filter(([, v]) => v.wie).map(([neu, v]) => [v.wie, neu]));
+function jetzt(ref) {
+  const i = ref.lastIndexOf(":"), f = ref.slice(0, i), n = Number(ref.slice(i + 1)), d = NL.dateien[f];
+  if (!d) return ref;
+  if (WIE.has(ref)) return WIE.get(ref);
+  const s = d.zuordnung.find(([a, b]) => n >= a && n <= b);
+  return s ? `${f}:${s[2] + n - s[0]}` : `${ref} (ligne de la basis changée, sans appel apparié)`;
+}
+const couvert = new Set([...couvertBasis].map(jetzt));
+for (const [r, v] of Object.entries(NL.appels)) if (v.klasse) couvert.add(r);
+
+test("d2-nachlauf.json suit le code posé (d2-nachlauf.mjs --check)", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const r = spawnSync("node", ["docs/ablaeufe-1216/dissection/d2-nachlauf.mjs", "--check"], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+});
 
 test("chaque appel d'écriture trouvé par grep figure dans D2.json", () => {
   const manquants = appels().map((x) => x.ref).filter((r) => !couvert.has(r));
@@ -68,7 +88,21 @@ test("un Ablauf ne change pas de profil (coupé sinon, relié par suite)", () =>
 test("lecture intégrale prouvée sur tout le périmètre D2 (hors tests, paie exclue)", async () => {
   const { execFileSync } = await import("node:child_process");
   const { fichiersLecture } = await import("./d2-appels.mjs");
-  const out = execFileSync("node", ["scripts/lecture/registre-pruefen.mjs", "docs/ablaeufe-1216/dissection/registre-lecture.json", ...fichiersLecture()], { encoding: "utf8" });
+  const { mkdtempSync, writeFileSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  // registre de la basis + d2-nachlauf : les tranches lues suivent le report, chaque morceau changé porte son constat
+  const R = JSON.parse(readFileSync(new URL("../../docs/ablaeufe-1216/dissection/registre-lecture.json", import.meta.url), "utf8"));
+  for (const [f, d] of Object.entries(NL.dateien)) {
+    const tr = [];
+    for (const [a, b, c] of (R.fichiers[f] || { tranches: [] }).tranches) for (const [za, zb, zn] of d.zuordnung) {
+      const x = Math.max(a, za), y = Math.min(b, zb);
+      if (x <= y) tr.push([zn + x - za, zn + y - za, c]);
+    }
+    R.fichiers[f] = { lignes: d.lignes, tranches: [...tr, ...d.neu].sort((p, q) => p[0] - q[0]) };
+  }
+  const reg = `${mkdtempSync(`${tmpdir()}/d2-registre-`)}/registre-lecture.json`;
+  writeFileSync(reg, JSON.stringify(R));
+  const out = execFileSync("node", ["scripts/lecture/registre-pruefen.mjs", reg, ...fichiersLecture()], { encoding: "utf8" });
   assert.match(out, /LECTURE INTÉGRALE PROUVÉE/);
 });
 

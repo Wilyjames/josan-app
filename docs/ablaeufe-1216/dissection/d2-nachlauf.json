@@ -1,0 +1,1357 @@
+{
+ "_quelle": "docs/ablaeufe-1216/dissection/d2-nachlauf.mjs (ROUGE d2-banc, 18.12) — ne pas éditer à la main : régénérer. Constats : d2-nachlauf-befunde.json.",
+ "basis": "4d59a255eb",
+ "regel": "D2.json et registre-lecture.json citent le code de la basis ; zuordnung = séries de lignes inchangées [alt_debut, alt_fin, neu_debut] ; neu = lignes actuelles changées avec leur constat ; appels = lignes d'appel dans un morceau changé (wie = même appel que la ligne D2 citée, ou klasse donnée par le lecteur).",
+ "dateien": {
+  "src/modules/bautagebuch/repository.js": {
+   "basis": "geändert",
+   "lignes_alt": 139,
+   "lignes": 139,
+   "zuordnung": [
+    [
+     1,
+     17,
+     1
+    ],
+    [
+     19,
+     109,
+     19
+    ],
+    [
+     111,
+     139,
+     111
+    ]
+   ],
+   "neu": [
+    [
+     18,
+     18,
+     "import vorabRuf/REGEL de lib/refusVorab1218.js ajouté sur la ligne ; aucune écriture"
+    ],
+    [
+     110,
+     110,
+     "liste : la lecture bautagebuch_liste passe par vorabRuf (refus connu d'avance) ; même RPC de lecture, rien d'écrit"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/JahrAnsicht.jsx": {
+   "basis": "geändert",
+   "lignes_alt": 91,
+   "lignes": 91,
+   "zuordnung": [
+    [
+     1,
+     10,
+     1
+    ],
+    [
+     12,
+     63,
+     12
+    ],
+    [
+     65,
+     91,
+     65
+    ]
+   ],
+   "neu": [
+    [
+     11,
+     11,
+     "import chiffres1216An/stundenSumme (hotfix:chiffres_1216) ajouté ; aucune écriture"
+    ],
+    [
+     64,
+     64,
+     "texte des heures : clé AN « — » sans heure saisie (stundenSumme), AUS stundenText d'hier ; affichage seul"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MeinZwilling.jsx": {
+   "basis": "geändert",
+   "lignes_alt": 266,
+   "lignes": 268,
+   "zuordnung": [
+    [
+     1,
+     28,
+     1
+    ],
+    [
+     31,
+     70,
+     31
+    ],
+    [
+     72,
+     73,
+     72
+    ],
+    [
+     75,
+     94,
+     75
+    ],
+    [
+     96,
+     104,
+     96
+    ],
+    [
+     105,
+     105,
+     106
+    ],
+    [
+     107,
+     130,
+     108
+    ],
+    [
+     132,
+     145,
+     133
+    ],
+    [
+     147,
+     153,
+     149
+    ],
+    [
+     155,
+     156,
+     157
+    ],
+    [
+     158,
+     160,
+     160
+    ],
+    [
+     162,
+     231,
+     164
+    ],
+    [
+     233,
+     266,
+     235
+    ]
+   ],
+   "neu": [
+    [
+     29,
+     30,
+     "imports mzSignaleJumeau/mzSignalText, reglerKarteSichtbar, profileZeile ajoutés sur les lignes d'import ; aucune écriture"
+    ],
+    [
+     71,
+     71,
+     "daten passe par mzSignaleJumeau (signaux de tous les profils du compte, pur) ; affichage seul"
+    ],
+    [
+     74,
+     74,
+     "holen : même lecture meinZwillingLesen ; clé signale AN la réponse passe par meinZwillingSignale (pur) ; aucune écriture"
+    ],
+    [
+     95,
+     95,
+     "katalog : état « frei » (nicht freigegeben, FIX-SERVEUR B1) ; affichage seul"
+    ],
+    [
+     105,
+     105,
+     "ligne d'information « Schritte aus dem Katalog: nicht freigegeben. » quand katalog = frei ; affichage seul"
+    ],
+    [
+     107,
+     107,
+     "ReglerKarte montrée seulement si reglerKarteSichtbar() (fix:profile_sicht_1216) ; affichage seul"
+    ],
+    [
+     132,
+     132,
+     "phrase du haut + profileZeile() (fix:profile_alle_1217, AUS chaîne vide) ; affichage seul"
+    ],
+    [
+     147,
+     148,
+     "nichtGelesen : réponse nichtFreigegeben → hinweis « Nicht freigegeben. » ; sinon le message d'hier ; affichage seul"
+    ],
+    [
+     156,
+     156,
+     "texte des signaux par mzSignalText (nom de la source si présent) ; affichage seul"
+    ],
+    [
+     159,
+     159,
+     "MeinZwillingD1Tor reçoit signalText via mzSignalText ; affichage seul"
+    ],
+    [
+     163,
+     163,
+     "MeinZwillingPremium : texte des signaux via mzSignalText ; affichage seul"
+    ],
+    [
+     234,
+     234,
+     "titre de ligne de signal : signalName ou mzSignalText ; affichage seul"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MeinZwillingFokus.jsx": {
+   "basis": "geändert",
+   "lignes_alt": 375,
+   "lignes": 375,
+   "zuordnung": [
+    [
+     1,
+     25,
+     1
+    ],
+    [
+     27,
+     180,
+     27
+    ],
+    [
+     182,
+     198,
+     182
+    ],
+    [
+     203,
+     373,
+     203
+    ],
+    [
+     375,
+     375,
+     375
+    ]
+   ],
+   "neu": [
+    [
+     26,
+     26,
+     "import maMindestensAn/mindWert (hotfix ma_mindestens_1216) ajouté ; aucune écriture"
+    ],
+    [
+     181,
+     181,
+     "phrase + profileZeile() (AUS chaîne vide) ; affichage seul"
+    ],
+    [
+     199,
+     202,
+     "les quatre chiffres (offen, überfällig, heute, woche) passent par mindWert quand la clé est AN (« mindestens » si non lu) ; affichage seul"
+    ],
+    [
+     374,
+     374,
+     "import profileZeile (fix:profile_alle_1217) ajouté sur la ligne ; aucune écriture"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MeinZwillingPremium.jsx": {
+   "basis": "geändert",
+   "lignes_alt": 237,
+   "lignes": 237,
+   "zuordnung": [
+    [
+     1,
+     15,
+     1
+    ],
+    [
+     17,
+     37,
+     17
+    ],
+    [
+     39,
+     237,
+     39
+    ]
+   ],
+   "neu": [
+    [
+     16,
+     16,
+     "import profileZeile ajouté sur la ligne ; aucune écriture"
+    ],
+    [
+     38,
+     38,
+     "phrase du Kopf + profileZeile() ; affichage seul"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MeineSchritteV2.jsx": {
+   "basis": "geändert",
+   "lignes_alt": 26,
+   "lignes": 37,
+   "zuordnung": [
+    [
+     1,
+     10,
+     1
+    ],
+    [
+     11,
+     14,
+     22
+    ],
+    [
+     16,
+     21,
+     27
+    ],
+    [
+     23,
+     26,
+     34
+    ]
+   ],
+   "neu": [
+    [
+     11,
+     21,
+     "imports katalogTor/verlauf et profileVon : clé jumeau AN, tous les profils du compte (drole + droles de la session) ; lecture de session seule, aucune écriture"
+    ],
+    [
+     26,
+     26,
+     "meineSchritteSicht reçoit profileVon(drole) ; affichage seul"
+    ],
+    [
+     33,
+     33,
+     "phrase de source : « Nach den Abläufen aus dem Code. » quand jumeau AN ; affichage seul"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/NetzLeitstand.jsx": {
+   "basis": "geändert",
+   "lignes_alt": 101,
+   "lignes": 101,
+   "zuordnung": [
+    [
+     1,
+     14,
+     1
+    ],
+    [
+     16,
+     88,
+     16
+    ],
+    [
+     90,
+     101,
+     90
+    ]
+   ],
+   "neu": [
+    [
+     15,
+     15,
+     "import duSatz (hotfix:du_std_1216) ajouté ; aucune écriture"
+    ],
+    [
+     89,
+     89,
+     "texte vide passé par duSatz ; affichage seul"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/NetzSteuerung.jsx": {
+   "basis": "geändert",
+   "lignes_alt": 470,
+   "lignes": 470,
+   "zuordnung": [
+    [
+     1,
+     25,
+     1
+    ],
+    [
+     27,
+     143,
+     27
+    ],
+    [
+     145,
+     197,
+     145
+    ],
+    [
+     199,
+     301,
+     199
+    ],
+    [
+     303,
+     470,
+     303
+    ]
+   ],
+   "neu": [
+    [
+     26,
+     26,
+     "import duSatz/glossarWort ajouté ; aucune écriture"
+    ],
+    [
+     144,
+     144,
+     "message de simulation passé par duSatz ; affichage seul"
+    ],
+    [
+     198,
+     198,
+     "message de simulation du Zurücksetzen passé par duSatz ; affichage seul"
+    ],
+    [
+     302,
+     302,
+     "libellé du bouton passé par glossarWort ; affichage seul"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/NetzVerbindungen.jsx": {
+   "basis": "geändert",
+   "lignes_alt": 188,
+   "lignes": 188,
+   "zuordnung": [
+    [
+     1,
+     19,
+     1
+    ],
+    [
+     21,
+     137,
+     21
+    ],
+    [
+     139,
+     155,
+     139
+    ],
+    [
+     157,
+     188,
+     157
+    ]
+   ],
+   "neu": [
+    [
+     20,
+     20,
+     "import duSatz ajouté sur la ligne ; aucune écriture"
+    ],
+    [
+     138,
+     138,
+     "phrase d'aide passée par duSatz ; affichage seul"
+    ],
+    [
+     156,
+     156,
+     "phrase d'aide passée par duSatz ; affichage seul"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/NetzVorschlaege.jsx": {
+   "basis": "geändert",
+   "lignes_alt": 182,
+   "lignes": 182,
+   "zuordnung": [
+    [
+     1,
+     19,
+     1
+    ],
+    [
+     21,
+     139,
+     21
+    ],
+    [
+     141,
+     182,
+     141
+    ]
+   ],
+   "neu": [
+    [
+     20,
+     20,
+     "import duSatz ajouté sur la ligne d'imports ; aucune écriture"
+    ],
+    [
+     140,
+     140,
+     "phrase « Das Netz schlägt nur vor » passée par duSatz ; affichage seul"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/TeamCockpit.jsx": {
+   "basis": "geändert",
+   "lignes_alt": 425,
+   "lignes": 425,
+   "zuordnung": [
+    [
+     1,
+     21,
+     1
+    ],
+    [
+     23,
+     27,
+     23
+    ],
+    [
+     29,
+     175,
+     29
+    ],
+    [
+     177,
+     197,
+     177
+    ],
+    [
+     199,
+     423,
+     199
+    ],
+    [
+     425,
+     425,
+     425
+    ]
+   ],
+   "neu": [
+    [
+     22,
+     22,
+     "import chiffres1216An/stundenSumme ajouté ; aucune écriture"
+    ],
+    [
+     28,
+     28,
+     "import libellDazu/berichteAusGesamt (V2 libellen) ajouté ; aucune écriture"
+    ],
+    [
+     176,
+     176,
+     "liste offen : + aujourd'hui dû quand chiffres_1216 AN ; calcul d'affichage, rien d'écrit"
+    ],
+    [
+     198,
+     198,
+     "tuile Gesamtstunden : stundenSumme quand la clé est AN ; affichage seul"
+    ],
+    [
+     424,
+     424,
+     "le rendu passe par libellDazu (ligne Berichte V2, clé concept:v2_libellen_1218) ; onAktion = setFilter local ; aucune écriture"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/digzwLage.js": {
+   "basis": "geändert",
+   "lignes_alt": 310,
+   "lignes": 310,
+   "zuordnung": [
+    [
+     1,
+     3,
+     1
+    ],
+    [
+     5,
+     11,
+     5
+    ],
+    [
+     13,
+     37,
+     13
+    ],
+    [
+     39,
+     67,
+     39
+    ],
+    [
+     69,
+     77,
+     69
+    ],
+    [
+     79,
+     310,
+     79
+    ]
+   ],
+   "neu": [
+    [
+     4,
+     4,
+     "import chiffres1216An/stundenSumme ajouté sur la ligne ; aucune écriture"
+    ],
+    [
+     12,
+     12,
+     "gesamtGemessen : heuteOffen > 0 compte comme mesuré ; pur"
+    ],
+    [
+     38,
+     38,
+     "couleur de la Lage calculée sur les jours clos (ueb) quand chiffres_1216 AN ; pur"
+    ],
+    [
+     68,
+     68,
+     "couleur du Kalender sur les jours clos (ue) ; pur"
+    ],
+    [
+     78,
+     78,
+     "chiffre Stunden : stundenSumme quand la clé est AN ; pur"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/eskalationKette.js": {
+   "basis": "geändert",
+   "lignes_alt": 241,
+   "lignes": 241,
+   "zuordnung": [
+    [
+     1,
+     16,
+     1
+    ],
+    [
+     18,
+     96,
+     18
+    ],
+    [
+     98,
+     111,
+     98
+    ],
+    [
+     113,
+     241,
+     113
+    ]
+   ],
+   "neu": [
+    [
+     17,
+     17,
+     "import nrMax (katalogTor) ajouté ; aucune écriture"
+    ],
+    [
+     97,
+     97,
+     "borne des pas : nrMax(ablaufId) au lieu de 8 ; pur"
+    ],
+    [
+     112,
+     112,
+     "contrôle du nr : nrMax(ablaufId) au lieu de 8 ; pur"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/index.js": {
+   "basis": "geändert",
+   "lignes_alt": 21,
+   "lignes": 21,
+   "zuordnung": [
+    [
+     1,
+     14,
+     1
+    ],
+    [
+     16,
+     18,
+     16
+    ],
+    [
+     20,
+     21,
+     20
+    ]
+   ],
+   "neu": [
+    [
+     15,
+     15,
+     "imports gemeinsamOffen, mitV2Mz, tagesberichtRepository, zustand*, conceptResteAn ajoutés sur la ligne ; aucune écriture"
+    ],
+    [
+     19,
+     19,
+     "MeinZwilling enveloppé par mitV2Mz (concept:v2_ecran_mz_1217) qui reçoit la LECTURE tagesberichtRepository.meinZwillingLesen() et la liste gemeinsam ; aucune écriture"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/kalenderZustand.js": {
+   "basis": "geändert",
+   "lignes_alt": 127,
+   "lignes": 127,
+   "zuordnung": [
+    [
+     1,
+     9,
+     1
+    ],
+    [
+     11,
+     63,
+     11
+    ],
+    [
+     65,
+     127,
+     65
+    ]
+   ],
+   "neu": [
+    [
+     10,
+     10,
+     "import chiffres1216An ajouté ; aucune écriture"
+    ],
+    [
+     64,
+     64,
+     "stunden = null sans heure saisie quand la clé est AN ; pur"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/logic.js": {
+   "basis": "geändert",
+   "lignes_alt": 520,
+   "lignes": 520,
+   "zuordnung": [
+    [
+     1,
+     68,
+     1
+    ],
+    [
+     70,
+     252,
+     70
+    ],
+    [
+     254,
+     254,
+     254
+    ],
+    [
+     256,
+     289,
+     256
+    ],
+    [
+     291,
+     294,
+     291
+    ],
+    [
+     296,
+     309,
+     296
+    ],
+    [
+     311,
+     346,
+     311
+    ],
+    [
+     348,
+     520,
+     348
+    ]
+   ],
+   "neu": [
+    [
+     69,
+     69,
+     "import chiffres1216An/nichtSollStatus ajouté ; aucune écriture"
+    ],
+    [
+     253,
+     253,
+     "sollTage : jours non dus selon nichtSollStatus et aujourd'hui seulement s'il est saisi (clé AN) ; pur"
+    ],
+    [
+     255,
+     255,
+     "condition du jour dû avec c16 ; pur"
+    ],
+    [
+     290,
+     290,
+     "periodenKennzahlen : heuteFaellig calculé à part (clé AN) ; pur"
+    ],
+    [
+     295,
+     295,
+     "une absence n'est pas « erfasst » (clé AN) ; pur"
+    ],
+    [
+     310,
+     310,
+     "résultat : offen + heuteFaellig, heuteOffen (clé AN), sinon abschliessen(k) ; pur"
+    ],
+    [
+     347,
+     347,
+     "teamKennzahlen : heuteOffen = somme des personnes (clé AN) ; pur"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/meinZwillingJumeau.js": {
+   "basis": "neu",
+   "lignes_alt": 0,
+   "lignes": 40,
+   "zuordnung": [],
+   "neu": [
+    [
+     1,
+     40,
+     "nouveau module PUR : mzSignaleJumeau (signaux de chaque profil du compte via meinZwillingSignale, dédoublonnés par type) et mzSignalText ; aucune lecture réseau, aucune écriture, pas de paie"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/meineSchritteV2.js": {
+   "basis": "geändert",
+   "lignes_alt": 177,
+   "lignes": 182,
+   "zuordnung": [
+    [
+     1,
+     14,
+     1
+    ],
+    [
+     16,
+     17,
+     15
+    ],
+    [
+     18,
+     19,
+     18
+    ],
+    [
+     22,
+     22,
+     21
+    ],
+    [
+     24,
+     24,
+     24
+    ],
+    [
+     26,
+     36,
+     26
+    ],
+    [
+     61,
+     120,
+     40
+    ],
+    [
+     121,
+     124,
+     101
+    ],
+    [
+     127,
+     135,
+     113
+    ],
+    [
+     136,
+     168,
+     141
+    ],
+    [
+     170,
+     177,
+     175
+    ]
+   ],
+   "neu": [
+    [
+     17,
+     17,
+     "import katalogFuer/katalogTabelle/jumeauAn (porte du catalogue) ; aucune écriture"
+    ],
+    [
+     20,
+     20,
+     "MS2_VERSION lu par katalogFuer ; pur"
+    ],
+    [
+     22,
+     23,
+     "commentaire de ms2An complété (jumeau) ; aucune écriture"
+    ],
+    [
+     25,
+     25,
+     "ms2An vrai aussi quand jumeau AN ; pur"
+    ],
+    [
+     37,
+     39,
+     "tabelle() = katalogTabelle(katalogFuer().verteilung) (la porte, AUS même table qu'hier) ; pur"
+    ],
+    [
+     100,
+     100,
+     "meineSchritteSicht : un tableau de profils → meineSchritteSichtKonto ; pur"
+    ],
+    [
+     105,
+     112,
+     "vue GF : avec jumeau, les pas propres de la chefin, sinon la phrase d'hier ; pur"
+    ],
+    [
+     122,
+     140,
+     "meineSchritteSichtKonto : vues concaténées des profils d'un compte ; pur, aucune écriture"
+    ],
+    [
+     174,
+     174,
+     "leitstandTitel : « Profile (Abläufe aus dem Code) » quand jumeau AN ; pur"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/netzCockpit.js": {
+   "basis": "geändert",
+   "lignes_alt": 358,
+   "lignes": 358,
+   "zuordnung": [
+    [
+     1,
+     13,
+     1
+    ],
+    [
+     15,
+     86,
+     15
+    ],
+    [
+     88,
+     358,
+     88
+    ]
+   ],
+   "neu": [
+    [
+     14,
+     14,
+     "import wahrerSatz ajouté ; aucune écriture"
+    ],
+    [
+     87,
+     87,
+     "texte du point « Was bei dir bleibt » par wahrerSatz (getter) ; pur"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/netzLeitstand.js": {
+   "basis": "geändert",
+   "lignes_alt": 84,
+   "lignes": 84,
+   "zuordnung": [
+    [
+     1,
+     8,
+     1
+    ],
+    [
+     10,
+     17,
+     10
+    ],
+    [
+     21,
+     84,
+     21
+    ]
+   ],
+   "neu": [
+    [
+     9,
+     9,
+     "import duSatz ajouté ; aucune écriture"
+    ],
+    [
+     18,
+     20,
+     "textes PROFIL_TEXT en getters passés par duSatz ; pur"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/netzLeitung.js": {
+   "basis": "geändert",
+   "lignes_alt": 144,
+   "lignes": 144,
+   "zuordnung": [
+    [
+     1,
+     14,
+     1
+    ],
+    [
+     16,
+     24,
+     16
+    ],
+    [
+     26,
+     144,
+     26
+    ]
+   ],
+   "neu": [
+    [
+     15,
+     15,
+     "import duSatz ajouté ; aucune écriture"
+    ],
+    [
+     25,
+     25,
+     "hinweis en getter passé par duSatz ; pur"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/netzSteuerung.js": {
+   "basis": "geändert",
+   "lignes_alt": 359,
+   "lignes": 369,
+   "zuordnung": [
+    [
+     1,
+     17,
+     1
+    ],
+    [
+     18,
+     64,
+     19
+    ],
+    [
+     65,
+     68,
+     67
+    ],
+    [
+     69,
+     359,
+     79
+    ]
+   ],
+   "neu": [
+    [
+     18,
+     18,
+     "import leserAn/netzGrenzeMax (lib/vernetzung/leser.js) ; aucune écriture"
+    ],
+    [
+     66,
+     66,
+     "stufenGrenze : lecteur vernetzung AN → stufenGrenzeVernetzt ; pur"
+    ],
+    [
+     71,
+     78,
+     "stufenGrenzeVernetzt : plafond lu par netzGrenzeMax, même texte (Lohn Stufe 0) ; pur, aucune écriture"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/netzVorschlaege.js": {
+   "basis": "geändert",
+   "lignes_alt": 578,
+   "lignes": 579,
+   "zuordnung": [
+    [
+     1,
+     25,
+     1
+    ],
+    [
+     27,
+     59,
+     27
+    ],
+    [
+     61,
+     437,
+     61
+    ],
+    [
+     439,
+     439,
+     439
+    ],
+    [
+     441,
+     578,
+     442
+    ]
+   ],
+   "neu": [
+    [
+     26,
+     26,
+     "imports jumeauAn/jumeauVerlauf, ohneAlteAblaeufe, vorabRpc/REGEL ajoutés sur la ligne ; aucune écriture"
+    ],
+    [
+     60,
+     60,
+     "lesen : même RPC de lecture tagesbericht_netz_vorschlaege_lesen, résultat filtré par ohneAlteAblaeufe (hotfix:alt_weg_1217) ; aucune écriture"
+    ],
+    [
+     438,
+     438,
+     "verlauf : même RPC de lecture netz_zwilling_verlauf, passé par vorabRpc (REGEL.LEITUNG) ; aucune écriture"
+    ],
+    [
+     440,
+     441,
+     "r1 puis jumeauVerlauf (borne nr_max) quand jumeau AN ; pur, même promesse sinon"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/profilVerteilung.js": {
+   "basis": "geändert",
+   "lignes_alt": 118,
+   "lignes": 118,
+   "zuordnung": [
+    [
+     1,
+     18,
+     1
+    ],
+    [
+     20,
+     112,
+     20
+    ],
+    [
+     114,
+     118,
+     114
+    ]
+   ],
+   "neu": [
+    [
+     19,
+     19,
+     "import vorabRpc/REGEL ajouté ; aucune écriture"
+    ],
+    [
+     113,
+     113,
+     "lesen : même RPC de lecture netz_profil_verteilung_lesen passé par vorabRpc ; aucune écriture"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/repository.js": {
+   "basis": "geändert",
+   "lignes_alt": 703,
+   "lignes": 706,
+   "zuordnung": [
+    [
+     1,
+     113,
+     1
+    ],
+    [
+     114,
+     352,
+     115
+    ],
+    [
+     354,
+     703,
+     357
+    ]
+   ],
+   "neu": [
+    [
+     114,
+     114,
+     "import vorabGesperrt/refusMerken/bueroSitzung/NICHT_FREIGEGEBEN (freigabe1216) ; aucune écriture"
+    ],
+    [
+     354,
+     356,
+     "meinZwillingLesen : refus connu d'avance → réponse nichtFreigegeben sans appel ; sinon même RPC de lecture, refus mémorisé localement (refusMerken) ; aucune écriture serveur"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/schrittSteuerung.js": {
+   "basis": "geändert",
+   "lignes_alt": 315,
+   "lignes": 315,
+   "zuordnung": [
+    [
+     1,
+     23,
+     1
+    ],
+    [
+     25,
+     162,
+     25
+    ],
+    [
+     164,
+     315,
+     164
+    ]
+   ],
+   "neu": [
+    [
+     24,
+     24,
+     "import nrMax ajouté ; aucune écriture"
+    ],
+    [
+     163,
+     163,
+     "bornes w et nr : nrMax(m.id) au lieu de 8 ; pur"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingEskalation.js": {
+   "basis": "geändert",
+   "lignes_alt": 58,
+   "lignes": 58,
+   "zuordnung": [
+    [
+     1,
+     14,
+     1
+    ],
+    [
+     16,
+     47,
+     16
+    ],
+    [
+     49,
+     58,
+     49
+    ]
+   ],
+   "neu": [
+    [
+     15,
+     15,
+     "import vorabRpc/REGEL ajouté ; aucune écriture"
+    ],
+    [
+     48,
+     48,
+     "lesen : même RPC de lecture netz_eskalation_lesen passé par vorabRpc ; aucune écriture"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingLernenKomplett.js": {
+   "basis": "geändert",
+   "lignes_alt": 498,
+   "lignes": 498,
+   "zuordnung": [
+    [
+     1,
+     23,
+     1
+    ],
+    [
+     25,
+     215,
+     25
+    ],
+    [
+     217,
+     498,
+     217
+    ]
+   ],
+   "neu": [
+    [
+     24,
+     24,
+     "import nrMax ajouté ; aucune écriture"
+    ],
+    [
+     216,
+     216,
+     "traegerUrteil : borne nr = nrMax(modell.id) au lieu de 8 ; pur"
+    ]
+   ]
+  }
+ },
+ "appels": {
+  "src/modules/bautagebuch/repository.js:110": {
+   "wie": "src/modules/bautagebuch/repository.js:110",
+   "grund": "même appel, ligne modifiée dans le même morceau (même suite d'appels)"
+  },
+  "src/modules/tagesbericht/components/MeinZwilling.jsx:74": {
+   "wie": "src/modules/tagesbericht/components/MeinZwilling.jsx:74",
+   "grund": "même appel, ligne modifiée dans le même morceau (même suite d'appels)"
+  },
+  "src/modules/tagesbericht/index.js:19": {
+   "klasse": "lecture",
+   "grund": "tagesberichtRepository.meinZwillingLesen() : la lecture de Mein Zwilling (RPC tagesbericht_mein_zwilling_lesen), passée au relais mitV2Mz ; même lecture que MeinZwilling.jsx:74"
+  },
+  "src/modules/tagesbericht/netzVorschlaege.js:60": {
+   "wie": "src/modules/tagesbericht/netzVorschlaege.js:60",
+   "grund": "même appel, ligne modifiée dans le même morceau (même suite d'appels)"
+  },
+  "src/modules/tagesbericht/netzVorschlaege.js:438": {
+   "wie": "src/modules/tagesbericht/netzVorschlaege.js:438",
+   "grund": "même appel, ligne modifiée dans le même morceau (même suite d'appels)"
+  },
+  "src/modules/tagesbericht/profilVerteilung.js:113": {
+   "wie": "src/modules/tagesbericht/profilVerteilung.js:113",
+   "grund": "même appel, ligne modifiée dans le même morceau (même suite d'appels)"
+  },
+  "src/modules/tagesbericht/repository.js:355": {
+   "wie": "src/modules/tagesbericht/repository.js:353",
+   "grund": "même appel, ligne modifiée dans le même morceau (même suite d'appels)"
+  },
+  "src/modules/tagesbericht/zwillingEskalation.js:48": {
+   "wie": "src/modules/tagesbericht/zwillingEskalation.js:48",
+   "grund": "même appel, ligne modifiée dans le même morceau (même suite d'appels)"
+  }
+ }
+}
