@@ -1,6 +1,6 @@
 # État de la fenêtre B (SESSION B, colonne B) — mis à jour toutes les 10 min
 
-**Mise à jour** : 18.12.2026, 19:00 UTC (correctif gardes paie PRÊT)
+**Mise à jour** : 18.12.2026, 19:05 UTC (ablaeufe-1216 PRÊT ; série LOT 57-59 en cours)
 **Branches** :
 - `reprise/ablaeufe-katalog-1217` : B1 à LOT 52 (3293bf48d9) ;
 - `reprise/b51-auto-max-1217` : LOT 51 et 51b, partie de pose-1217-i (202000 et 202100 POSÉES en prod, clé auto_max AN) ;
@@ -13,7 +13,8 @@
 - `reprise/b58-pont-plan-1218` : depuis b57 (71a7763f27), LOT 58 ;
 - `reprise/b59-pont-netz-1218` : depuis b58 (ef63301812), LOT 59 ;
 - `reprise/b-garde-paie-k-1218` : depuis pose-1217-k @ ff5f0ed15b, correctif gardes paie PRÊT (5eab72425d) — renommages seuls, aucune garde touchée ; 63 fichiers × UTC + Berlin verts (1108 tests), build 142/400, 0 hôte ; paie (1064 fichiers lohn de src/supabase/scripts) identique à la prod de7348af1b ;
-- `reprise/b59-pont-netz-k-1218` : LOT 57-59 rebasés sur le correctif (aab27aee5a), série à faire ;
+- `reprise/b59-pont-netz-k-1218` : LOT 57-59 rebasés sur le correctif (aab27aee5a), série 360 fichiers UTC + Berlin en cours ;
+- `reprise/b-ablaeufe-1216-1218` : depuis pose-k @ ff5f0ed15b, bancs tests/ablaeufe-1216 (e940e88c79) PRÊT — d2-banc 10/10, katalog-banc 8/8, d2-alt-zuordnung 4/4, dlohn 8/8, vernetzung-banc 7/7 ; restent rouges hors D2 : d1-dissection, d5-abdeckung, d5bis (dérive D1/D5) ;
 - `reprise/plan-1217` : seulement ce fichier.
 **Mise en prod** : je n'ai aucun accès. Ce que je sais vient de la coordination : verw était déjà AN en prod ; les lots 45 et 46 sont dans pose-1217-h ; pose-1217-i contient les lots jusqu'au 49. Le reste dépend de ses poses.
 
