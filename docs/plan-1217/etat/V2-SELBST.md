@@ -67,8 +67,9 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   LIMITE CONNUE : geteilt-spaet (614 Ko) reste tiré par App.jsx:1626 (lohn:einstellungen, paie) — accepté par COORD.
   (b) sources des lectures en double (piles + sourcemaps, scripts/vitesse-1218/stapel-karte.mjs) : journal/cloches = écritures
   (laissées) ; gleicheLesung (lecture en vol partagée) essayé puis RETIRÉ (aucun gain mesuré).
-- Rapport docs/plan-1217/vitesse/MESURE-VITESSE3.md. Bancs : vitesse3-1218/start-schlank (UTC+Berlin), c1b, r355, l1b.
-  Rouge hérité : design.klassen-existieren (MaNameFeld.jsx, V2Ergebniskontrolle.jsx).
+- Rapport docs/plan-1217/vitesse/MESURE-VITESSE3.md. Pose m cea0b203ea fusionnée (89cbbcb48e) : 56 bancs touchés
+  112/112 verts UTC + Berlin (design.klassen-existieren compris) ; build factice 156 fichiers, 0 hôte.
+- URGENT pose m : reprise/pose-m-selbst-zeit-1218 2ba599541c — bancs v2_selbst_faelle semés à midi Berlin (rouges 23-24 h UTC).
 
 ## FUTUR
 - PRÊT VITESSE 3 à la coordination ; ouvert : vérifier RPC par RPC la clé des zwilling_* du démarrage ; fusion du journal /
