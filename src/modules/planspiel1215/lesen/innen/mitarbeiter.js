@@ -18,22 +18,26 @@
 //  Une source absente → « nicht gelesen » (jamais 0, jamais inventée).
 //
 //  RÈGLES DURES (ordre de la Chefin) :
-//   · les NOMS ne sortent que pour la Leitung (chefin, master) ET si l'option `namen` est passée ; sinon « Mitarbeiter n » ;
+//   · les NOMS (règle de la Chefin, 18.12 19:23 : « Le bureau doit voir le nom de tous les Mitarbeiter ») : tout profil du
+//     bureau (les 15 BUERO = leserRpc.js#BUERO_LISTE) voit les vrais noms ; `namen: false` les retire ; un compte
+//     Mitarbeiter voit « Du » pour lui-même, jamais un autre nom (« Mitarbeiter n ») ;
 //   · JAMAIS de motif d'absence : une absence s'écrit « abwesend », sans baustelle ni grund ; un Antrag d'absence
 //     (Urlaub, Krank…) s'écrit « Abwesenheit » ; un Antrag de paie (Vorschuss, Lohn…) ne sort pas du tout ;
 //   · JAMAIS de paie ni de montant ; aucun classement ni note de personne (ordre = ordre des ids, pas un rang) ;
 //   · seuls les champs nommés ici sortent (liste blanche) : un champ inconnu de la source ne traverse jamais.
-//  Droits : Leitung → tous (noms si `namen`) ; Einsatzleitung, Teamleiter, Verwaltung → tous, sans nom ;
+//  Droits : les 15 profils du bureau → tous, avec les noms ;
 //  le Mitarbeiter lui-même (betrachter « mitarbeiter », option `selbst` = son id) → lui seul ; sinon { verweigert: true }.
 // ============================================================
 import { kwGrenzen, kwVon, inKw, ueberlapptKw } from "./kw.js";
 import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js";
+// BUERO = la même liste que src/lib/vernetzung/leserRpc.js#BUERO_LISTE (le banc compare les deux) ; leserRpc.js n'est pas
+// importé : il tire Supabase (garde H4 ④).
+import { BUERO } from "../signale.js";
 
 export const INNEN_MITARBEITER_SCHALTER = "planspiel:innen_mitarbeiter_1218";
 export const NICHT_GELESEN = "nicht gelesen";
 export const ABWESEND = "abwesend";
 export const LEITUNG = Object.freeze(["chefin", "master"]);
-export const OHNE_NAMEN = Object.freeze(["einsatzleiter", "teamleiter", "verwaltung"]);
 export const QUELLEN = Object.freeze(["mitarbeiter", "schichten", "antraege", "tankanfragen", "tagesberichte", "ln", "unterkunft", "fahrgemeinschaft", "nachrichten", "dossiers"]);
 /** Le profil qui traite chaque domaine dans l'app (l'échange se lit « über » ce domaine). */
 export const DOMAENE_PROFIL = Object.freeze({ tankanfragen: "kraftstoff", ln: "lnb", unterkunft: "unterkunft", fahrgemeinschaft: "fahrgemeinschaft" });
@@ -52,10 +56,9 @@ const tag = (v) => (TAG.test(txt(v)) ? txt(v).slice(0, 10) : null);
 const sortTag = (a, b) => txt(a.datum || a.von).localeCompare(txt(b.datum || b.von));
 
 /** Le droit de regarder, et ce qui se montre. */
-export function maSicht(betrachter, { namen = false, selbst = null } = {}) {
+export function maSicht(betrachter, { namen = true, selbst = null } = {}) {
   const b = txt(betrachter);
-  if (LEITUNG.includes(b)) return { alle: true, namen: namen === true };
-  if (OHNE_NAMEN.includes(b)) return { alle: true, namen: false };
+  if (BUERO.includes(b)) return { alle: true, namen: namen !== false };   // règle de la Chefin 18.12 19:23 : le bureau voit les noms
   if (b === "mitarbeiter" && txt(selbst)) return { alle: false, nur: txt(selbst), namen: false };
   return null;
 }
@@ -77,9 +80,9 @@ const quelle = (q, k) => (Array.isArray(q[k]) ? q[k].filter(istObj) : k === "dos
  *   lesenInnenMitarbeiter(quellen, { profil, heute, rechte, namen }) → { domaene, titel, stand, objekte, links, ablaeufe,
  *   signale, gesten, nichtGelesen } | { verweigert: true }.
  * @param opts { profil: qui regarde, heute (fixe la KW ; le curseur KW fixe heute), rechte (ne fait que restreindre),
- *               namen (Leitung seulement), selbst (id du MA qui se regarde), ma (un seul MA), kw (explicite, facultatif) }
+ *               namen (bureau : noms, sauf namen:false), selbst (id du MA qui se regarde), ma (un seul MA), kw (explicite, facultatif) }
  */
-export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = null, rechte = null, namen = false, selbst = null, ma = null, kw = null } = {}) {
+export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = null, rechte = null, namen = true, selbst = null, ma = null, kw = null } = {}) {
   const betrachter = profil;
   const sicht = maSicht(betrachter, { namen, selbst });
   const verboten = istObj(rechte) && (rechte.innen === false || rechte.lesen === false || rechte.verweigert === true);

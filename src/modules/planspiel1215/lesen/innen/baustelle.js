@@ -19,13 +19,15 @@
 //   · dossiers       { ketten: [{ kette, lage }] }                  ablaufGesten.liste() ; la Baustelle : kette.kontext.baustelle
 //  Une source absente → « nicht gelesen » (jamais 0). Une Baustelle sans Schicht dans la KW → un intérieur vide mais réel :
 //  « Keine Schicht in KW n », jamais une erreur.
-//  Règles : noms des MA seulement pour la Leitung (chefin, master) avec `namen`, sinon « Mitarbeiter n » ; une absence
+//  Règles : noms des MA pour tout profil du bureau (règle de la Chefin 18.12 19:23 ; `namen: false` les retire) ; un
+//  Mitarbeiter voit « Du » pour lui-même et « Mitarbeiter n » pour les autres ; une absence
 //  s'écrit « abwesend » ; aucun montant, aucun prix ; seuls les champs nommés ici sortent (liste blanche).
 //  Droits : les profils du bureau lisent ; le Mitarbeiter (option `selbst` = son id) seulement s'il a une Schicht sur la
 //  Baustelle dans la KW ; sinon { verweigert: true } ; `rechte` de l'hôte ne fait que restreindre.
 // ============================================================
 import { kwGrenzen, kwVon, inKw, ueberlapptKw } from "./kw.js";
 import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js";
+// BUERO = leserRpc.js#BUERO_LISTE (comparées au banc ; leserRpc.js tire Supabase, il n'est pas importé).
 import { BUERO } from "../signale.js";
 
 export const INNEN_BAUSTELLE_SCHALTER = "planspiel:innen_baustelle_1218";
@@ -45,7 +47,7 @@ const zahl = (v) => (txt(v) !== "" && Number.isFinite(Number(v)) ? Number(v) : n
 const quelle = (q, k) => (k === "dossiers" ? (istObj(q.dossiers) && Array.isArray(q.dossiers.ketten) ? q.dossiers.ketten : null) : Array.isArray(q[k]) ? q[k].filter(istObj) : null);
 const istAbwesend = (z) => z.abwesend === true || /abwesen|urlaub|krank/i.test(txt(z.art));
 
-export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null, rechte = null, namen = false, ziel = null, selbst = null, kw = null } = {}) {
+export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null, rechte = null, namen = true, ziel = null, selbst = null, kw = null } = {}) {
   const b = txt(profil), id = txt(ziel);
   const q = istObj(quellen) ? quellen : {};
   const verboten = istObj(rechte) && (rechte.innen === false || rechte.lesen === false || rechte.verweigert === true);
@@ -58,13 +60,12 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
   const inW = (z) => !!g && inKw(tag(z.datum), g);
 
   // droits
-  const leitung = LEITUNG.includes(b);
   if (!BUERO.includes(b)) {
     const s = txt(selbst);
     const hat = b === "mitarbeiter" && s && Array.isArray(meine("schichten")) && meine("schichten").some((z) => txt(z.ma) === s && inW(z));
     if (!hat) return nein;
   }
-  const mitNamen = leitung && namen === true;
+  const mitNamen = BUERO.includes(b) && namen !== false;   // règle de la Chefin 18.12 19:23 : le bureau voit les noms
 
   const nichtGelesen = [];
   if (!g) nichtGelesen.push({ id: "kw", text: "Keine Kalenderwoche: das heutige Datum fehlt." });

@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
 import { lesenInnenMitarbeiter, maSicht, antragArt, NICHT_GELESEN, INNEN_MITARBEITER_SCHALTER } from "../mitarbeiter.js";
+import { BUERO } from "../../signale.js";
 
 const Q = {
   mitarbeiter: [{ id: "m2", name: "Bert Beispiel" }, { id: "m1", name: "Anna Muster" }],
@@ -28,27 +29,37 @@ const Q = {
 };
 const OPT = { kw: "2026-W51", heute: "2026-12-18" };
 
-describe("droits et noms", () => {
-  it("Leitung avec `namen` : noms ; sans : « Mitarbeiter n » ; Einsatzleitung jamais de nom", () => {
-    expect(INNEN_MITARBEITER_SCHALTER).toBe("planspiel:innen_mitarbeiter_1218");
-    const a = lesenInnenMitarbeiter(Q, { ...OPT, profil: "chefin", namen: true });
-    expect(a.namenSichtbar).toBe(true);
-    expect(a.objekte.map((m) => m.anzeige)).toEqual(["Anna Muster", "Bert Beispiel"]);
-    const b = lesenInnenMitarbeiter(Q, { ...OPT, profil: "master" });
-    expect(b.objekte.map((m) => m.anzeige)).toEqual(["Mitarbeiter 1", "Mitarbeiter 2"]);
-    const c = lesenInnenMitarbeiter(Q, { ...OPT, profil: "einsatzleiter", namen: true });
-    expect(c.namenSichtbar).toBe(false);
-    const s = JSON.stringify(c);
-    expect(s).not.toMatch(/Anna|Bert|Muster|Beispiel|"m1"|"m2"/);
+const BUERO_LISTE = (() => {   // src/lib/vernetzung/leserRpc.js#BUERO_LISTE, lue comme texte (le module tire Supabase)
+  const src = fs.readFileSync(path.resolve(__dirname, "../../../../../lib/vernetzung/leserRpc.js"), "utf8");
+  const m = /export const BUERO_LISTE = Object\.freeze\(\[([^\]]*)\]\)/.exec(src);
+  return [...m[1].matchAll(/"([a-z_]+)"/g)].map((x) => x[1]);
+})();
+
+describe("droits et noms (règle de la Chefin 18.12 19:23 : le bureau voit les noms)", () => {
+  it("la liste du bureau est celle de leserRpc.js#BUERO_LISTE", () => {
+    expect(BUERO_LISTE.length).toBe(15);
+    expect([...BUERO]).toEqual(BUERO_LISTE);
   });
-  it("le Mitarbeiter se voit seul ; un autre profil : verweigert", () => {
-    const r = lesenInnenMitarbeiter(Q, { ...OPT, profil: "mitarbeiter", selbst: "m2" });
+  it("tout profil du bureau voit les vrais noms ; namen:false les retire", () => {
+    expect(INNEN_MITARBEITER_SCHALTER).toBe("planspiel:innen_mitarbeiter_1218");
+    for (const p of BUERO_LISTE) {
+      const r = lesenInnenMitarbeiter(Q, { ...OPT, profil: p });
+      expect(r.namenSichtbar, p).toBe(true);
+      expect(r.objekte.map((m) => m.anzeige), p).toEqual(["Anna Muster", "Bert Beispiel"]);
+    }
+    const b = lesenInnenMitarbeiter(Q, { ...OPT, profil: "einsatzleiter", namen: false });
+    expect(b.objekte.map((m) => m.anzeige)).toEqual(["Mitarbeiter 1", "Mitarbeiter 2"]);
+    expect(JSON.stringify(b)).not.toMatch(/Anna|Bert|Muster|Beispiel|"m1"|"m2"/);
+  });
+  it("le Mitarbeiter se voit seul (« Du »), jamais un autre nom ; hors bureau : verweigert", () => {
+    const r = lesenInnenMitarbeiter(Q, { ...OPT, profil: "mitarbeiter", selbst: "m2", namen: true });
     expect(r.objekte).toHaveLength(1);
     expect(r.objekte[0].anzeige).toBe("Du");
     expect(r.objekte[0].baustellen).toEqual(["BS Süd"]);
+    expect(JSON.stringify(r)).not.toMatch(/Anna|Bert|Muster|Beispiel/);
     expect(lesenInnenMitarbeiter(Q, { ...OPT, profil: "mitarbeiter" })).toMatchObject({ verweigert: true });
-    expect(lesenInnenMitarbeiter(Q, { ...OPT, profil: "kraftstoff" })).toMatchObject({ verweigert: true });
-    expect(maSicht("qm")).toBeNull();
+    expect(lesenInnenMitarbeiter(Q, { ...OPT, profil: "gast" })).toMatchObject({ verweigert: true });
+    expect(maSicht("gast")).toBeNull();
   });
 });
 
@@ -80,7 +91,7 @@ describe("la KW pilote la lecture", () => {
   });
   it("rechte de l'hôte ne fait que restreindre", () => {
     expect(lesenInnenMitarbeiter(Q, { ...OPT, profil: "chefin", rechte: { innen: false } })).toMatchObject({ verweigert: true });
-    expect(lesenInnenMitarbeiter(Q, { ...OPT, profil: "qm", rechte: { innen: true } })).toMatchObject({ verweigert: true });
+    expect(lesenInnenMitarbeiter(Q, { ...OPT, profil: "gast", rechte: { innen: true } })).toMatchObject({ verweigert: true });
   });
   it("KW 52 : autre semaine, autre lecture", () => {
     const r = lesenInnenMitarbeiter(Q, { kw: "2026-W52", heute: "2026-12-18", profil: "master" });
