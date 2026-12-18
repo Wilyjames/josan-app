@@ -9,7 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
-import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, pupitreAn } from "./schalter.js";
+import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, pupitreAn } from "./schalter.js"; import { pulsStarten } from "./puls.js";   /* JUMEAU LIVE 1218 (planspiel:jumeau_live_1218 ; AUS : rien) */
 // La ville (planspiel.gen.js, ≈ 4 Mo) n'est PAS importée ici : chargée à la première ouverture de l'onglet seulement
 // (O12 · finition : avant, elle entrait dans le morceau « tagesbericht » et pesait sur chaque « Mein Tagesbericht », clé AUS
 // comprise). Un seul import() par session ; une erreur de chargement laisse une phrase, jamais une page blanche.
@@ -39,7 +39,7 @@ function stilSetzen(css) {
 // `blick` (O6, vues Leitstand / Regler) : "ausnahmen" | "einstellen" | undefined — posé sur app.blick avant le démarrage.
 // `starten` : la porte des bancs (sans elle, la ville générée, chargée à la demande).
 export function PlanspielBuehne({ profil, starten = null, laden = null, zuMeinZwilling = null, blick = undefined, altAn = pupitreAn }) {
-  const ref = useRef(null);
+  const ref = useRef(null); useEffect(() => pulsStarten(), []);   // JUMEAU LIVE 1218 : le pouls, démarré au montage, arrêté au démontage (AUS : aucun abonnement, aucune minuterie)
   useEffect(() => {
     if (!HALTER) { HALTER = document.createElement("div"); HALTER.className = "ps1215"; }
     if (ref.current) ref.current.appendChild(HALTER);
