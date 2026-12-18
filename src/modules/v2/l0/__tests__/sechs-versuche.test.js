@@ -73,6 +73,7 @@ describe("a · ein Agent doppelt gezählt (R01, R37–R39)", () => {
     const r = postenEinmal([post("A1", "A", "SI"), post("B1", "B", "SA")], [{ id: "X", funktionen: ["SI", "SA"] }]);
     expect(r.fehlen).toBe(1);
   });
+  // concept 19.3 : l'agent partagé entre deux chantiers est identifié ; même résultat si l'on inverse les chantiers
   it("② L0 R38 : Y nur SI dazu → Y auf A, X auf B ; Reihenfolge der Eingaben egal", () => {
     const P = [post("A1", "A", "SI"), post("B1", "B", "SA")];
     const K = [{ id: "X", funktionen: ["SI", "SA"] }, { id: "Y", funktionen: ["SI"] }];
