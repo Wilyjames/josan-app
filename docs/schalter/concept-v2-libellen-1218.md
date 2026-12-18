@@ -3,6 +3,8 @@
 **Clé** : `read_from["concept:v2_libellen_1218"] = "an"` — AUS par défaut. Lue par `src/modules/v2/ansicht/libellen/schalter.js`.
 **Rückweg** : AUS → `libellDazu(el, …)` rend `el` lui-même : aucun écran ne change.
 
+**Profil** : wie die Hosts, in denen die Zeile steht: Wochenplan (Profile mit der Ansicht „plan“, `src/modules/v2/ansicht/planHost.jsx`), Machbarkeit (`src/modules/einsatzsteuerung/components/WochePruefen.jsx`), Cockpit (`src/modules/tagesbericht/components/TeamCockpit.jsx`), Kraftstoff (`src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx`) — nur lesend.
+
 ## Ce qui est livré (3b-1)
 - `libellen/modell.js` (PUR) : Deckung (« … Personentage fehlen rechnerisch · KW · nach Funktion », *Nach Tag aufteilen*), Machbarkeit
   (adaptée : le contrôle commun est en prod, « gemeinsame Besetzung noch offen » seulement s'il n'a pas tourné ; *Gemeinsam prüfen*),
