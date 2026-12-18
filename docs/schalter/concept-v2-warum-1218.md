@@ -34,3 +34,13 @@ Dossier, Mein Zwilling), avec les écrans dont la clé est déjà AN.
   retiré de l'adresse (history.replaceState, sans rechargement).
 
 Rien n'est écrit ni envoyé. Paie : rien lu. Aucune migration.
+
+## Lot C · A (18.12, plan 1217, concept l. 280, E1-155) — la tuile du Leitstand : période et retour
+- `warum/kachelWeg.js` : clé AN, une tuile du Leitstand qui ouvre un module (`onGehZu`) prend l'adresse de la maison
+  `/<vue>/kw<s>-<année>` avec la semaine lue au Leitstand (un `?v2fall=` présent suit) ; la coque relit l'adresse et juge.
+  Le point de départ (adresse, période choisie, défilement, tuile) reste en mémoire de l'onglet ; au Retour, le Leitstand
+  reprend la période choisie, la position et le focus sur la tuile. Rien n'est écrit, aucun stockage.
+- Montage : `zwillingRegler/leitstandPremium/LeitstandPremium.jsx`, deux lignes existantes complétées (236 lignes, comme la
+  base) ; hôte nommé dans la garde `v2/zeit` (V2_HOSTS). AUS : `kachelGehZu` rend la porte d'hier elle-même.
+- Banc : `src/modules/v2/ansicht/warum/__tests__/warum-kachel-1218.test.jsx` (AUS = même porte ; aller, retour, focus ;
+  rendu du Leitstand identique AUS / AN au repos).
