@@ -8,6 +8,7 @@
 //   ④ droits : Geschäftsführung seule (42501), Lohn jamais (0A000), Bereich inconnu / Grund trop long (22023), Verlauf écrit ;
 //      anon / authenticated ne lisent ni la table ni le corps renommé ;
 //   ⑤ l'inverse rend le corps d'avant sous son nom, garde la table ; rejouer la migration la remet.
+//   ⑥ ordre de prod 202300 → 450000 → inverse 450000 : _basis = le corps de 202300 (paie reliée), et l'inverse le rend tel quel.
 //  Données inventées (comptes de banc _welt.js).
 // ============================================================
 import fs from "node:fs";
@@ -23,6 +24,7 @@ const J = (x) => JSON.stringify(x);
 const SCHLUESSEL = "planspiel:pupitre_stopp_1217";
 
 let db;
+let BASIS_202300 = null;   // ⑥ : lu avant l'inverse
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const schalter = (k, wert) => (wert
   ? q("insert into public.app_config (key, value) values ('read_from', jsonb_build_object($1::text, $2::text)) on conflict (key) do update set value = public.app_config.value || jsonb_build_object($1::text, $2::text)", [k, wert])
@@ -151,6 +153,17 @@ describe("LOT 5 · Stopp dur par Bereich (20261218450000)", () => {
     expect(etat.some((e) => e.cle === SCHLUESSEL && e.prod == null)).toBe(true);
   });
 
+  it("⑥ ordre de prod 202300 → 450000 : vernetzung_stufe_basis est le corps de 202300 (paie reliée)", async () => {
+    const reihe = fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).sort();
+    expect(reihe.indexOf("20261217202300_vernetzung_paie.sql")).toBeGreaterThan(-1);
+    expect(reihe.indexOf("20261217202300_vernetzung_paie.sql")).toBeLessThan(reihe.indexOf("20261218450000_bereich_stopp.sql"));
+    const basis = (await q("select prosrc from pg_proc where proname = 'vernetzung_stufe_basis'"))[0].prosrc;
+    expect(basis).toContain("vernetzung_wirkung_an('lohn')");   // la ligne propre à 202300 (LOT 54), absente de 120300
+    const corps202300 = lies("supabase/migrations/20261217202300_vernetzung_paie.sql").match(/create or replace function public\.vernetzung_stufe\([\s\S]*?as \$\$([\s\S]*?)\$\$;/)[1];
+    expect(basis).toBe(corps202300);
+    BASIS_202300 = basis;
+  });
+
   it("⑤ l'inverse : corps d'avant sous son nom, table gardée ; rejouer la migration la remet", async () => {
     await stopp("plan");
     await db.exec(lies(INV));
@@ -158,6 +171,7 @@ describe("LOT 5 · Stopp dur par Bereich (20261218450000)", () => {
     expect(await alles()).toEqual(VORHER);   // le Stopp n'est plus lu : corps d'avant, réponses d'avant
     expect((await q("select count(*)::int n from public.zwilling_bereich_stopp"))[0].n).toBe(1);
     expect(/\bdrop\s+table\b/i.test(lies(INV).replace(/--.*$/gm, ""))).toBe(false);
+    expect((await q("select prosrc from pg_proc where proname = 'vernetzung_stufe'"))[0].prosrc).toBe(BASIS_202300);   // ⑥ : le corps de 202300, tel quel
     await db.exec(lies(MIG));
     expect((await stufe(PLAN_A)).quelle).toBe("stopp");
     await start("plan");
