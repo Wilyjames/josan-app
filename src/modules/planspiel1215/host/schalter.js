@@ -39,3 +39,16 @@ export const PUPITRE_SCHALTER = "planspiel:pupitre_1217";
 export function pupitreAn(an = schalterAn) {
   try { return an(PUPITRE_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  PUPITRE 1217 · P2 RÉGLER (planspiel:pupitre_regeln_1217) — depuis le Steuerpult, la Geschäftsführung SEULE règle
+//  l'autonomie : par Ablauf (0 … plafond du code), par Bereich, « Alles auf Maximum » (Lohn: manuell, jamais réglé), avec
+//  Rückgängig. Par les portes serveur EXISTANTES (zwilling_ablauf_stufe_setzen, zwilling_selbststaendigkeit_setzen).
+//  N'agit que si planspiel:pupitre_1217 est AN. Clé absente ou ≠ "an" = AUS : le Steuerpult de P1, à l'octet (rendu).
+//  Fiche : docs/schalter/planspiel-pupitre-regeln-1217.md.
+// ============================================================
+export const PUPITRE_REGELN_SCHALTER = "planspiel:pupitre_regeln_1217";
+/** La clé, lue comme toutes les autres (read_from). */
+export function pupitreRegelnAn(an = schalterAn) {
+  try { return an(PUPITRE_REGELN_SCHALTER) === true; } catch { return false; }
+}

@@ -9,6 +9,8 @@ import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { pultLesen } from "./pupitreDaten.js";
 import { STUFE_NAME, STATUS_TEXT, reglerDeckel } from "../../lesen/pupitre.js";
+import { pupitreRegelnAn } from "../schalter.js";
+import { useRegler, ReglerLeiste, StufenKnoepfe } from "./PultRegler.jsx";   // P2 RÉGLER (planspiel:pupitre_regeln_1217)
 
 export const PULT_CSS = `.ps-pult{margin-top:.75rem;background:var(--ps-nacht2,#0B1722);border:1px solid #16293A;border-radius:1rem;padding:1rem;color:var(--tinte,#F2F7FA)}
 .ps-pult h3{margin:0;font-size:var(--fs-lg,1.125rem);letter-spacing:.01em}
@@ -62,7 +64,7 @@ function Leiter({ a }) {
   );
 }
 
-function AblaufZeile({ a, offen, umschalten }) {
+function AblaufZeile({ a, offen, umschalten, knoepfe = null }) {
   const auftr = a.auftraege;
   const offeneAuftraege = auftr ? Object.entries(auftr).filter(([, n]) => n > 0) : [];
   return (
@@ -87,6 +89,7 @@ function AblaufZeile({ a, offen, umschalten }) {
         {a.kette ? <span>{tt("in einer Kette")}</span> : null}
         <span>{a.signal ? `${tt("Signal")}: ${a.signal.arten.map((x) => tt(x)).join(", ")}${a.signal.an.length || a.signal.mitarbeiter ? ` → ${[...a.signal.an, ...(a.signal.mitarbeiter ? [tt("Mitarbeiter")] : [])].join(", ")}` : ""}` : `${tt("Signal")}: ${tt("nicht gemessen")}`}</span>
       </div>
+      {knoepfe}
       {offen ? (
         <ul className="pp-schritte" aria-label={tt("Schritte")}>
           {a.schritte.map((s) => (
@@ -101,8 +104,10 @@ function AblaufZeile({ a, offen, umschalten }) {
 
 const FILTER = [["alle", "Alle"], ["darunter", "Unter dem Maximum"], ["auftraege", "Mit Aufträgen"]];
 
-export default function Pupitre({ profil = null, lesen = null, start = null, bereich = "plan" }) {
+export default function Pupitre({ profil = null, lesen = null, start = null, bereich = "plan", regelnAn = pupitreRegelnAn, porten = null }) {
   const [pult, setPult] = useState(start);
+  const [stand, setStand] = useState(0);   // P2 : relire après un réglage
+  const [regeln] = useState(() => { try { return regelnAn() === true; } catch { return false; } });
   const [fehler, setFehler] = useState(false);
   const [wahl, setWahl] = useState(bereich);
   const [filter, setFilter] = useState("alle");
@@ -110,11 +115,12 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
   const [zeigen, setZeigen] = useState(SEITE);
   useEffect(() => { stilSetzen(); }, []);
   useEffect(() => {
-    if (start) return undefined;
+    if (start && !stand) return undefined;
     let lebt = true;
     Promise.resolve().then(() => (lesen ? lesen({ profil }) : pultLesen({ profil }))).then((p) => { if (lebt) setPult(p); }, () => { if (lebt) setFehler(true); });
     return () => { lebt = false; };
-  }, [profil, lesen, start]);
+  }, [profil, lesen, start, stand]);
+  const r = useRegler({ pult, profil, porten, neuLesen: async () => setStand((n) => n + 1), aktiv: regeln });
   const gruppe = useMemo(() => (!pult ? null : wahl === "lohn" ? pult.lohn : pult.domaenen.find((d) => d.id === wahl) || pult.domaenen[0]), [pult, wahl]);
   const liste = useMemo(() => {
     if (!gruppe) return [];
@@ -159,13 +165,14 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
           <span className="pp-chip">{`${tt("Selbstständigkeit des Bereichs")}: ${gruppe.autopilot == null ? tt("nicht gemessen") : `${tt("Stufe")} ${gruppe.autopilot}`}`}</span>
         </div>
       ) : null}
+      {regeln ? <ReglerLeiste r={r} gruppe={wahl === "lohn" ? null : gruppe} /> : null}
       {wahl === "lohn" ? <p className="pp-unter pp-warn">{tt("Lohn: manuell. Die Lohn-Abläufe stehen hier nur zur Ansicht; eingestellt wird im Lohnbereich, von einem Menschen.")}</p> : (
         <div className="pp-filter" role="group" aria-label={tt("Filter")}>
           {FILTER.map(([k, n]) => <button key={k} type="button" aria-pressed={filter === k} onClick={() => { setFilter(k); setZeigen(SEITE); }}>{tt(n)}</button>)}
         </div>
       )}
       <ul className="pp-liste">
-        {liste.slice(0, zeigen).map((a) => <AblaufZeile key={a.id} a={a} offen={offen === a.id} umschalten={() => setOffen(offen === a.id ? null : a.id)} />)}
+        {liste.slice(0, zeigen).map((a) => <AblaufZeile key={a.id} a={a} offen={offen === a.id} umschalten={() => setOffen(offen === a.id ? null : a.id)} knoepfe={regeln ? <StufenKnoepfe r={r} a={a} /> : null} />)}
       </ul>
       {!liste.length ? <p className="pp-hinweis">{tt("Keine Abläufe in dieser Auswahl.")}</p> : null}
       {liste.length > zeigen ? <button type="button" className="pp-mehr" onClick={() => setZeigen(zeigen + SEITE)}>{`${tt("Mehr zeigen")} (${liste.length - zeigen})`}</button> : null}
