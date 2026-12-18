@@ -120,13 +120,21 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   lot5 17/17, lot6 10/10, toute la batterie anschluss/juges verte UTC + Berlin ; keine-paie 144/145 (porten.js V2-SELBST, connu).
   Build rc 0, 139 assets, 0 hôte.
 
+- LOT 4f, branche reprise/v2-raccord-gesamt-1218 (depuis origin/reprise/pose-1217-k 533fe87f9c) :
+  (1) useLeser dans leserHook.js : lint de QuellenBand/EchtAnsicht = base (3 et 1, anciens) ;
+  (2) gesamtEcht.js + werkzeugTor.js : gesamtPruefen sur le chemin réel, besoins tirés de l'app (Zuordnung du Fuhrpark,
+  maison rattachée à la Baustelle, lignes de matériel du Kasten), Büro par fonction × jour, « Geprüft / nicht geprüft
+  (raison) » au lieu de « nur Personal », lecture J−1/J+1 (affichage : la semaine), V1 wochePruefen à côté, mêmes ids
+  partout, P1 sur tous les domaines, sicht par domaine (Fahrzeug/Unterkunft/Material/Büro) ;
+  (3) fiche : Planspiel hors écrans (3 voies : état en argument, zusatzLesen, relais ; outils par v2WerkzeugeSetzen).
+  Tests UTC + Berlin : gesamt-1218 14/14, sicht-1218 17/17, ecrans-echt 21/21, lot5 17/17, lot6 10/10, toute la batterie
+  anschluss/juges/ansicht/propagation/szenario + anbindung-1216 + katalog-ziel verte. keine-paie 1 rouge de la base
+  (ansicht/terrain/maEcht.js, V2-TERRAIN, bestaetigung/logic.js). Bancs chromium « skipped » sur la base pose-1217-k
+  (depuis 156cfe0c9a : rolldown sort un 2e chunk durchfuehrung/kontrolle + lohn/stammdatenRueckleser + data/broadcast,
+  IIFE refusé) — non causé par 4f, non réparé (zone paie). Build rc 0, 142 assets, 0 hôte.
+
 ## PRÉSENT
-- LOT 4f, branche reprise/v2-raccord-gesamt-1218 (depuis origin/reprise/pose-1217-k 533fe87f9c, qui porte le 4e).
-  Fait : (1) hook useLeser dans leserHook.js (lint = base) ; (2) gesamtEcht.js : gesamtPruefen sur le chemin réel, besoins
-  tirés de l'app (Zuordnung Fuhrpark, maison rattachée à la Baustelle, lignes de matériel du Kasten), Büro par fonction × jour,
-  « Geprüft: … · nicht geprüft: … (raison) » à la place de « nur Personal », lecture J−1/J+1 (affichage : la semaine),
-  V1 wochePruefen à côté, outils injectés (werkzeugTor.js), sicht par domaine. Banc gesamt-1218 13/13 UTC + Berlin.
-  En cours : affichage V1/Büro à l'écran, fiche (Planspiel), batterie, build.
+- LOT 4f livré ; en attente de la coordination.
 
 ## FUTUR
 - Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).
