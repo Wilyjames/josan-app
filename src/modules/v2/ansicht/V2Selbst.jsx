@@ -64,7 +64,7 @@ function Inhalt({ porten, nurLesen }) {
                 <td data-label="losgeschickt">{zahl(z.losgeschickt)}{z.losgeschickt != null ? <small className="v2e-leise"> {tt("heute")}</small> : null}</td>
                 <td data-label="beantwortet">{zahl(z.beantwortet)}</td>
                 <td data-label="geschlossen">{zahl(z.geschlossen)}</td>
-                <td data-label="">{m.darf ? <button type="button" className="v2e-knopf" data-klein="" {...(z.gestoppt ? {} : { "data-stopp": "" })} aria-pressed={z.gestoppt} data-geste="v2-stopp" disabled={laeuft != null} onClick={() => druecken(z)}>{tt(z.gestoppt ? "Wieder starten" : "Stopp")}</button> : null}</td>
+                <td data-label="">{m.darf ? <button type="button" className="v2e-knopf" data-klein="" {...(z.gestoppt ? {} : { "data-stopp": "" })} aria-pressed={z.gestoppt} data-geste="v2-stopp" disabled={laeuft != null} title={laeuft != null ? tt("Läuft gerade") : undefined} onClick={() => druecken(z)}>{tt(z.gestoppt ? "Wieder starten" : "Stopp")}</button> : null}</td>
               </tr>
             ))}
             {m.ausgeschlossen.map((x) => (

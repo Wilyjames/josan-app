@@ -150,8 +150,8 @@ export default function MotorPult({ pult, profil, porten = null, neuLesen }) {
               <ul className="pp-schritte">{zeilen.slice(0, 8).map((z) => <li key={z}>{tt(z)}</li>)}{zeilen.length > 8 ? <li>{`… ${zeilen.length - 8} ${tt("weitere")}`}</li> : null}</ul>
               {probe ? <p className="pp-meldung">{tt(probe.satz)}{probe.kurz ? ` ${tt("Ausgeführt")}: ${probe.kurz.alt.ausgefuehrt} → ${probe.kurz.neu.ausgefuehrt} · ${tt("Glocken")}: ${probe.kurz.alt.glocken} → ${probe.kurz.neu.glocken}` : ""}</p> : null}
               <div className="pp-zeile2">
-                <button type="button" className="pp-knopf" data-geste="pupitre-netz-probe" disabled={busy || !ok} onClick={simulieren}>{ok ? tt("Probe (nichts wird gespeichert)") : tt("Erst einen Grund angeben")}</button>
-                <button type="button" className="pp-knopf haupt" data-geste="pupitre-netz-uebernehmen" disabled={busy || !ok || !probe} onClick={uebernehmen}>{tt("Übernehmen")}</button>
+                <button type="button" className="pp-knopf" data-geste="pupitre-netz-probe" disabled={busy || !ok} title={busy || !ok ? tt(busy ? "Läuft gerade" : "Erst einen Grund angeben") : undefined} onClick={simulieren}>{ok ? tt("Probe (nichts wird gespeichert)") : tt("Erst einen Grund angeben")}</button>
+                <button type="button" className="pp-knopf haupt" data-geste="pupitre-netz-uebernehmen" disabled={busy || !ok || !probe} title={busy || !ok || !probe ? tt(busy ? "Läuft gerade" : !ok ? "Erst einen Grund angeben" : "Erst die Probe machen") : undefined} onClick={uebernehmen}>{tt("Übernehmen")}</button>
               </div>
             </div>
           ) : null}
@@ -169,7 +169,7 @@ export default function MotorPult({ pult, profil, porten = null, neuLesen }) {
             <>
               <p className="pp-meldung">{`${tt("Wird angehoben")}: ${vorschau.plan.ketten.length} ${tt(vorschau.plan.ketten.length === 1 ? "Kette" : "Ketten")} ${tt("auf Stufe")} ${KETTE_MAX}. ${tt("Einzeln eingestellte Abläufe und Lohn bleiben, wie sie sind.")}`}</p>
               <div className="pp-zeile2">
-                <button type="button" className="pp-knopf haupt" data-geste="pupitre-ketten-ja" disabled={busy || !ok} onClick={() => kettenLauf(vorschau.plan, grund)}>{ok ? `${tt("Ja, anheben")} (${vorschau.plan.ketten.length})` : tt("Erst einen Grund angeben")}</button>
+                <button type="button" className="pp-knopf haupt" data-geste="pupitre-ketten-ja" disabled={busy || !ok} title={busy || !ok ? tt(busy ? "Läuft gerade" : "Erst einen Grund angeben") : undefined} onClick={() => kettenLauf(vorschau.plan, grund)}>{ok ? `${tt("Ja, anheben")} (${vorschau.plan.ketten.length})` : tt("Erst einen Grund angeben")}</button>
                 <button type="button" className="pp-knopf" onClick={() => setVorschau(null)}>{tt("Abbrechen")}</button>
               </div>
             </>

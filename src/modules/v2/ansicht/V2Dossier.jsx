@@ -78,7 +78,7 @@ export function V2Dossier({ zu = null, start = "normal" }) {
       <div className="v2e-karte"><h3>{tt("4 · Ergebnis")}</h3>
         <Ergebnis d={d} mitY={mitY} />
         <div className="v2e-reihe">
-          <button type="button" className="v2e-knopf" {...(mitY ? {} : { "data-haupt": "" })} aria-pressed={mitY} data-geste="v2-verstaerkung" disabled={d.quelleFehlt} onClick={() => setMitY(!mitY)}>
+          <button type="button" className="v2e-knopf" {...(mitY ? {} : { "data-haupt": "" })} aria-pressed={mitY} data-geste="v2-verstaerkung" disabled={d.quelleFehlt} title={d.quelleFehlt ? tt("Pflichtquelle fehlt: erst erneut lesen") : undefined} onClick={() => setMitY(!mitY)}>
             {tt(mitY ? "Verstärkung wieder entfernen" : "Verstärkung auf der Kopie hinzufügen")}
           </button>
         </div>
