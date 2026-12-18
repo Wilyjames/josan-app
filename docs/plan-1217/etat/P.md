@@ -1,3 +1,12 @@
+# LOT E1-393 → AUDIT §09/§10 — PRÊT 67287c9a67 (18.12.2026, ~21:40 UTC)
+
+Branche reprise/p-audit-09-10-1218 (depuis b88110eda9). E1-393 couvert par le rejeu V1 (prod) ; audit
+docs/plan-1217/audit/AUDIT-09-10.md (§9, §10.1, 10.3, 10.6, 10.7 ; lots proposés P-A à P-F) ; corrigé sous
+concept:v2_audit_zwilling_1218 (AUS) : 9.3 trois plans côte à côte, Büro « Gelesen um » + « Erneut lesen », doc 10.6.
+Bancs UTC + Berlin verts (audit 14/14, Chromium 4/4, voisins) ; build factice 143, 0 hôte. FUTUR : lot choisi par COORD.
+
+---
+
 # LOT Büro / Strategie (18.12.2026, nuit) — enlever les « nicht angeschlossen »
 
 Branche : reprise/p-buero-strategie-1218 (depuis reprise/p-lotd-suite-1218) ; dernier push d07f096c67.
