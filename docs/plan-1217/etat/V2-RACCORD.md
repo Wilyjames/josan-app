@@ -142,13 +142,18 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   szenario, keine-paie 164/164) 33 fichiers, 1384 tests UTC+Berlin, 0 rouge ; ziel/reinheit, recette/rejeu verts.
   Build factice rc 0, 142 assets, 0 hôte. Lint : V2LageVoll.jsx garde l'erreur Date.now() de la base (non introduite).
 
+- R3 PRÊT (LISTE-RESTE-V2-1218 §B : sources et temps à l'écran) — branche reprise/v2-raccord-quellen-1218 depuis pose-1217-k
+  61332ed191. quellenZeit.js : 6 états (zeitachse.quelleBewerten), heure de lecture tenue par appStand (appStandZeiten),
+  S−1/S+1, « teilweise » si voisine non lue, « veraltet » seulement avec maxAlter décidé (aucun → dit), « nicht erlaubt » par
+  domaine ; « widerspruch » jamais affirmé (pas de détecteur). QuellenBand sous clé concept:v2_quellen_zeit_1218 AUS +
+  « Neu lesen » (zusatz sofort, une lecture à la fois). Aucun verdict changé. Fiche + fichenIndex + REGISTRE.
+  Tests : quellen-zeit-1218 14/14 ; batterie v2 (anschluss, juges, personal, ansicht, zeit, propagation, szenario, recette,
+  keine-paie) + messung-alles, f2b-leitstand, tagesbericht/schalter : 49 fichiers UTC + Berlin ; 4 rouges IDENTIQUES sur la
+  base 61332ed191 (r30-relais R30, registre-recette ×3 dont fiche lage-voll sans Profil, diagnose-register ②,
+  hotfix-wochenplan-1215 ⑥) — non introduits. Build factice rc 0, 142 assets, 0 hôte.
+
 ## PRÉSENT
-- 4g fusionné par la coordination dans pose k (@61332ed191). Ordre suivant : prochain lot de LISTE-RESTE-V2-1218 §B → R3
-  (sources et temps à l'écran). Branche reprise/v2-raccord-quellen-1218 depuis pose-1217-k 61332ed191 ; WIP @ 0ed2c669a9.
-  Fait : quellenZeit.js (6 états via zeitachse.quelleBewerten, heure de lecture tenue par appStand, S−1/S+1, « teilweise »
-  si voisine non lue, « veraltet » seulement avec maxAlter décidé — aucun décidé, « nicht erlaubt » par droit de domaine) ;
-  QuellenBand : rendu sous clé concept:v2_quellen_zeit_1218 AUS + « Neu lesen » (zusatz sofort). Fiche + fichenIndex.
-  Banc quellen-zeit-1218 14/14 UTC + Berlin. Étape exacte : batterie, build, PRÊT.
+- R3 livré ; en attente de la coordination.
 
 ## FUTUR
 - Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).

@@ -7,8 +7,7 @@ Effet seulement si `concept:v2_echte_daten_1217` est AN (le bandeau des sources 
 
 **Porte** : `anschluss/QuellenBand.jsx` (le bandeau « Echte Daten · nur lesen » des écrans V2).
 
-**Profil** : jedes Profil mit der Ansicht „plan“ ; une source d'un domaine sans droit (Fuhrpark, Unterkunft, Material,
-Verwaltung/Personalakte, Anträge) s'affiche « nicht erlaubt », sans heure.
+**Profil** : jedes Profil mit der Ansicht „plan“; Quellen eines Bereichs ohne Recht (Fuhrpark, Unterkunft, Material, Verwaltung/Personalakte, Anträge) erscheinen als „nicht erlaubt“, ohne Uhrzeit.
 
 **AN, pour chaque source du registre (`anschluss/quellen.js`, 15 sources)** :
 - un des 6 états de `zeit/zeitachse.js` `quelleBewerten` (concept ch. 13.3) : gelesen · teilweise · nicht gelesen · veraltet ·
