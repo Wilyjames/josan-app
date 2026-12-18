@@ -1,5 +1,5 @@
 // ============================================================
-//  LOT 55 (18.12.2026, B) — 20261217202400_vernetzung_lohn_setzen.sql dans le monde PGlite (toutes les migrations, 202400
+//  LOT 55 (18.12.2026, B) — 20261217202400_vernetzung_paie_setzen.sql dans le monde PGlite (toutes les migrations, 202400
 //  jouée à la main). La porte du pupitre (zwilling_ablauf_stufe_setzen) refusait tout Ablauf de paie (0A000), même
 //  la clé lohn AN : la paie n'était pas « paramétrable ». Désormais :
 //   ⓪ clé lohn AUS : la porte refuse la paie comme hier (0A000) ; hors paie : le même résultat ;
@@ -15,8 +15,8 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
 import { ABLAUF_DOMAENE } from "../domaenen.gen.js";
 
-const MIG = "supabase/migrations/20261217202400_vernetzung_lohn_setzen.sql";
-const INV = "supabase/rollback/20261217202400_vernetzung_lohn_setzen_inverse.sql";
+const MIG = "supabase/migrations/20261217202400_vernetzung_paie_setzen.sql";
+const INV = "supabase/rollback/20261217202400_vernetzung_paie_setzen_inverse.sql";
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const J = (x) => JSON.stringify(x);
 const LOHN = "DL.lohn.kraftstoffAbzugEntscheiden";
@@ -39,7 +39,7 @@ const daten = async () => J(await q("select (select count(*)::int from public.zw
 let VORHER; let ALT;
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: ["20261217202400_vernetzung_lohn_setzen.sql"] });
+  db = await weltAufbauen({ ohne: ["20261217202400_vernetzung_paie_setzen.sql"] });
   for (const k of ["zwilling:regler_1213", "concept:vernetzung_1217", "vernetzung:kette_1217", "vernetzung:ausfuehrer_1217"]) await schalter(k, "an");
   VORHER = await koerper();
   await setzen(VERW, 2);

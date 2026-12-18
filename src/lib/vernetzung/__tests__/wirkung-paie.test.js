@@ -25,8 +25,8 @@ vi.mock("../../../modules/kraftstoff/repository.js", () => ({ kraftstoffReposito
 vi.mock("../../../modules/antraege/repository.js", () => ({ sonstigeAntraegeRepository: porte("an", ["vorschussAbziehen", "abzugStornieren"]) }));
 vi.mock("../../../modules/abschluss/repository.js", () => ({ abschlussRepository: porte("ab", ["oeffnen"]) }));
 import { gesteVon, gesteDeckel, gestenAlle, _bancGestenLeeren } from "../gesten.js";
-import { registrieren, LOHN_GESTEN } from "../wirkung/lohn.js";
-import { LOHN_REPRISE, LOHN_GRUENDE } from "../wirkung/lohnReprise.js";
+import { registrieren, LOHN_GESTEN } from "../wirkung/paie.js";
+import { LOHN_REPRISE, LOHN_GRUENDE } from "../wirkung/paieReprise.js";
 import { wirkungAn, wirkungKarteSetzen, laufQuellen, _bancLaufLeeren, WIRKUNG_DOMAENEN } from "../lauf.js";
 import { vernetzungLeserKarteSetzen } from "../leser.js";
 import { stufeFuer } from "../stufe.js";
@@ -158,11 +158,11 @@ describe("LOT 54 · ④ clé AN", () => {
 });
 
 describe("LOT 54 · ⑤ la paie n'entre dans aucun morceau commun", () => {
-  it("lohn.js et lohnReprise.js : aucun import statique d'un module de la paie", () => {
-    for (const f of ["src/lib/vernetzung/wirkung/lohn.js", "src/lib/vernetzung/wirkung/lohnReprise.js"]) {
+  it("paie.js et paieReprise.js : aucun import statique d'un module de la paie", () => {
+    for (const f of ["src/lib/vernetzung/wirkung/paie.js", "src/lib/vernetzung/wirkung/paieReprise.js"]) {
       const t = fs.readFileSync(path.join(process.cwd(), f), "utf8");
       const statisch = [...t.matchAll(/^import[^;]*from\s+"([^"]+)"/gm)].map((m) => m[1]);
-      expect(statisch.filter((p) => /lohn|abzug|kraftstoff|antraege|abschluss/i.test(p) && !/\.\/lohnReprise\.js$/.test(p)), f).toEqual([]);
+      expect(statisch.filter((p) => /lohn|abzug|kraftstoff|antraege|abschluss/i.test(p) && !/\.\/paieReprise\.js$/.test(p)), f).toEqual([]);
     }
     expect(gestenAlle().length).toBe(0);
   });

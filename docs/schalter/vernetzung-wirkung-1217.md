@@ -110,11 +110,11 @@ Pas de nouvelle clé : chaque domaine reste sous sa clé `vernetzung:wirkung_<do
 ## V6.lohn — LOT 54 « Lohn reliée » (18.12.2026), clé `vernetzung:wirkung_lohn_1217` (AUS)
 
 Ordre de la Chefin : « tous les Abläufe reliés, paie comprise… quand on paramètre, ça doit fonctionner, même la paie ». Règle : aucun calcul de paie modifié.
-- **Client** : `src/lib/vernetzung/wirkung/lohn.js` (72 Abläufe du domaine lohn, 177 gestes, un par pas du catalogue) et `lohnReprise.js` (35 exécuteurs qui appellent les portes EXISTANTES des écrans de la paie, chargées à la demande).
+- **Client** : `src/lib/vernetzung/wirkung/paie.js` (72 Abläufe du domaine lohn, 177 gestes, un par pas du catalogue) et `lohnReprise.js` (35 exécuteurs qui appellent les portes EXISTANTES des écrans de la paie, chargées à la demande).
   - argent ou envoi (Freigabe, Abzug, Vorschuss, Sonderfall, AZK, Kondition, Monat schließen ou öffnen, Klärung, Büro-Stunden prüfen ou löschen) : **3, « nur nach Ja »**, jamais 4 sans Ja (34 gestes) ;
   - lecture et contrôle (Sperren der Freigabe prüfen) : **4** (1 geste) ;
   - porte qui prend un objet entier de l'écran (Kondition, Einstellung, Kalender, Export…) : **2**, Vorschlag (86 gestes) ;
   - **1** avec sa raison (56 gestes) : calcul du Lohnmotor (il tourne déjà seul), miroirs et gardes du serveur, ce que l'écran ouvert montre, gestes du Mitarbeiter ou de l'Einsatzleitung.
   - `lauf.js` : lohn rejoint les domaines (`wirkungAn("lohn")`) ; `stufe.js` : le plafond 0 « Schutz: Lohn » ne tient plus clé AN (source `lohnWirkung`) ; `ereignis.js` : une suite de paie part comme les autres clé AN.
-- **Serveur** : migration `20261217202300_vernetzung_lohn.sql` (+ inverse exact) : `vernetzung_wirkung_an` connaît lohn ; `vernetzung_stufe` lève le plafond 0 de la paie clé AN. Aucune donnée, aucun niveau changé : la Chefin règle la paie dans le Planspiel.
+- **Serveur** : migration `20261217202300_vernetzung_paie.sql` (+ inverse exact) : `vernetzung_wirkung_an` connaît lohn ; `vernetzung_stufe` lève le plafond 0 de la paie clé AN. Aucune donnée, aucun niveau changé : la Chefin règle la paie dans le Planspiel.
 - **Clé AUS** : rien n'est enregistré, la paie reste à son plafond 0, l'app est identique.

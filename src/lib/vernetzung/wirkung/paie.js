@@ -4,7 +4,7 @@
 //  la clé, dans le même morceau wirkung. Clé AUS : rien n'est enregistré, la paie reste « Schutz: Lohn » (plafond 0).
 //  Chaque pas du catalogue (docs/ablaeufe-1217/KATALOG.json, domaine lohn) est relié : un geste par pas, enchaîné par le
 //  signal de fin (V7, ereignis.js) comme dans les 10 autres domaines. AUCUN calcul de paie modifié : les exécuteurs
-//  (lohnReprise.js) appellent les portes existantes des écrans de la paie.
+//  (paieReprise.js) appellent les portes existantes des écrans de la paie.
 //  Plafonds (recadrage de la Chefin) : argent ou envoi → 3, « nur nach Ja » (jamais 4 sans Ja) ; lecture et contrôle → 4 ;
 //  la porte qui prend un objet entier de l'écran (Kondition, Einstellung, Kalender, Export) → 2, le Zwilling propose ;
 //  1 seulement pour ce qui n'a pas de porte hors de l'écran : le calcul du Lohnmotor (il tourne déjà seul), les miroirs et
@@ -12,7 +12,7 @@
 // ============================================================
 import { gesteRegistrieren } from "../gesten.js";
 import { zeilenGesten } from "./zeilen.js";
-import { LOHN_REPRISE } from "./lohnReprise.js";
+import { LOHN_REPRISE } from "./paieReprise.js";
 
 export const D = "lohn";
 const RECHNEN = "Rechnet der Lohnmotor selbst (Lohn, Abzüge, AZK, Ausgleich): läuft schon, die Berechnung bleibt unverändert";
