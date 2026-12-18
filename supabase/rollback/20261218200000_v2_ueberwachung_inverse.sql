@@ -3,6 +3,21 @@
 -- zwilling_fakt_schliessen (20261213050000) tels quels (corps recopiés à l'identique), retire la lecture, la clé serveur, le pouls et
 -- la colonne `ende`. Les faits restent : seule l'information « pourquoi fermé » de la colonne ajoutée disparaît.
 -- =============================================================================
+do $inv$
+begin
+  -- comme les autres inverses de la file : n'efface jamais en silence un corps plus récent. Chacun des deux corps réécrits ici doit
+  -- être celui que 20261218200000 a posé (md5 « posé ») ou déjà celui d'avant (md5 « cible ») ; sinon jouer d'abord l'inverse de la
+  -- migration posée par-dessus.
+  if exists (select 1 from (values
+        ('public.zwilling_fakten_melden(text, text[], jsonb)', '84644f3d2e4c22430848c2d864920930', '9d7b8854668abee72fd35baedde5c160'),
+        ('public.zwilling_fakt_schliessen(text)', 'be6e94368a2018b6dbe49e4ca43dd476', '2d6d1803c2239818713d50f1914537e5')) v(f, gesetzt, ziel)
+      join pg_catalog.pg_proc p on p.oid = to_regprocedure(v.f)
+     where md5(p.prosrc) not in (v.gesetzt, v.ziel)) then
+    raise exception 'Inverse 20261218200000 refusé : un corps posé par 20261218200000 a été redéfini par une migration plus récente — jouer d''abord son inverse' using errcode = '55000';
+  end if;
+end
+$inv$;
+
 drop function if exists public.zwilling_ueberwachung_stand();
 
 create or replace function public.zwilling_fakten_melden(p_quelle text, p_herkunft text[], p_fakten jsonb)

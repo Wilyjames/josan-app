@@ -127,6 +127,11 @@ describe("⑤ l'inverse", () => {
   it("corps d'avant, colonne et pouls retirés, faits gardés", async () => {
     const H = helfer(W);
     const vorher = (await H.q("select count(*)::int n from public.zwilling_fakten"))[0].n;
+    // garde md5 : un corps redéfini par-dessus → refus 55000, rien d'écrit
+    await W.exec("begin");
+    await W.exec("create or replace function public.zwilling_fakt_schliessen(p_id text) returns jsonb language sql as $$ select '{}'::jsonb $$");
+    await expect(W.exec(INV)).rejects.toMatchObject({ code: "55000" });
+    await W.exec("rollback");
     await W.exec(INV);
     expect((await H.q("select count(*)::int n from public.zwilling_fakten"))[0].n).toBe(vorher);
     expect((await H.q("select count(*)::int n from information_schema.columns where table_name = 'zwilling_fakten' and column_name = 'ende'"))[0].n).toBe(0);
