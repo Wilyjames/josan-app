@@ -12,6 +12,7 @@
 import { lauf, echterVergleich, echteKrise, doppeltKonflikte, doppeltFall, abgeleitetSetzen } from "./echt.js";
 import { fehlendeQuellen } from "./datenFehlen.js";
 import { v2Lage } from "./lage.js";
+import { laufWorkerAn, laufImHintergrund, vergleichImHintergrund } from "./laufHintergrund.js";   // PERF-LAUF (clé perf:lauf_worker_1218, AUS)
 
 const naechsterTakt = () => new Promise((ok) => setTimeout(ok, 0));
 let pauseStandard = naechsterTakt;
@@ -56,7 +57,11 @@ export async function rechnenSchrittweise(stand, { heute = "", abbruch = () => f
     };
   };
   // (1) premier résultat exploitable
-  const l = mess("lage", () => lauf(stand, { heute }));
+  let l;
+  if (laufWorkerAn()) {   // PERF-LAUF : le gros du pas 1 hors de l'écran ; la durée mesurée est celle de l'attente
+    const t0 = uhr(); l = await laufImHintergrund(stand, { heute }); dauer.lage = Math.max(0, uhr() - t0);
+    const s = stopp(); if (s) return ende(s);
+  } else l = mess("lage", () => lauf(stand, { heute }));
   ergebnis.lage = v2Lage(stand, { heute });
   const faelle = doppeltKonflikte(l);
   const von = 3 + faelle.length;
@@ -76,7 +81,8 @@ export async function rechnenSchrittweise(stand, { heute = "", abbruch = () => f
   // (3) le Vergleich P1
   await pause();
   { const s = stopp(); if (s) return ende(s); }
-  ergebnis.vergleich = mess("vergleich", () => echterVergleich(stand, { heute }));
+  if (laufWorkerAn()) { const t0 = uhr(); ergebnis.vergleich = await vergleichImHintergrund(stand, { heute }); dauer.vergleich = Math.max(0, uhr() - t0); const s = stopp(); if (s) return ende(s); }
+  else ergebnis.vergleich = mess("vergleich", () => echterVergleich(stand, { heute }));
   schritt += 1; melden("Vergleich P0 / P1 gerechnet");
   // (4) la Krise (relit ce qui précède)
   await pause();

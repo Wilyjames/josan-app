@@ -35,6 +35,7 @@ export function auswerten(m) {
   return {
     groesse: m.groesse || "",
     ersteAntwortMs: m.ersteAntwort != null && m.start != null ? rund(m.ersteAntwort - m.start) : null,
+    erstesErgebnisMs: m.erstesErgebnis != null && m.start != null ? rund(m.erstesErgebnis - m.start) : null,   // PERF-LAUF : le premier VRAI résultat (Lage : « 1 von n »), pas la bande d'attente
     gesamtMs: m.ende != null && m.start != null ? rund(m.ende - m.start) : null,
     fertig: !!m.fertig,
     laengsteAufgabeMs: aufgaben.length ? rund(Math.max(...aufgaben.map((a) => a.dauer))) : 0,
@@ -52,6 +53,7 @@ export function urteil(z, { beobachtbar = true } = {}) {
   const fall = (pruefung, ok, detail) => f.push({ pruefung: `${z.groesse} · ${pruefung}`, ok: !!ok, detail: String(detail ?? "") });
   fall("Rechnung fertig", z.fertig, z.gesamtMs != null ? `${z.gesamtMs} ms` : "nicht fertig");
   fall(`erste Antwort ≤ ${SEUILS.ersteAntwortMs} ms`, z.ersteAntwortMs != null && z.ersteAntwortMs <= SEUILS.ersteAntwortMs, z.ersteAntwortMs ?? "nicht gemessen");
+  fall(`erstes Ergebnis (Lage) ≤ ${SEUILS.ersteAntwortMs} ms`, z.erstesErgebnisMs != null && z.erstesErgebnisMs <= SEUILS.ersteAntwortMs, z.erstesErgebnisMs ?? "nicht gemessen");
   fall(`längste Aufgabe ≤ ${SEUILS.laengsteAufgabeMs} ms`, beobachtbar && z.laengsteAufgabeMs <= SEUILS.laengsteAufgabeMs,
     beobachtbar ? `${z.laengsteAufgabeMs} ms (${z.aufgabenUeber50} Aufgaben > 50 ms)` : "nicht gemessen (longtask fehlt)");
   fall(`Tastatur-Echo p95 ≤ ${SEUILS.echoP95Ms} ms`, z.echoAnzahl >= 5 && z.echoP95Ms != null && z.echoP95Ms <= SEUILS.echoP95Ms,
@@ -61,8 +63,8 @@ export function urteil(z, { beobachtbar = true } = {}) {
 
 export function tabelle(faelle, zahlen = []) {
   const a = ["| Prüfung | Ergebnis | Detail |", "|---|---|---|", ...faelle.map((x) => `| ${x.pruefung} | ${x.ok ? "grün" : "ROT"} | ${x.detail.replace(/\|/g, "/")} |`)];
-  if (zahlen.length) a.push("", "| Größe | erste Antwort | gesamt | längste Aufgabe | Aufgaben > 50 ms | Echo p95 | Echo max | Schritte |", "|---|---|---|---|---|---|---|---|",
-    ...zahlen.map((z) => `| ${z.groesse} | ${z.ersteAntwortMs ?? "—"} ms | ${z.gesamtMs ?? "—"} ms | ${z.laengsteAufgabeMs} ms | ${z.aufgabenUeber50} | ${z.echoP95Ms ?? "—"} ms | ${z.echoMaxMs ?? "—"} ms | ${z.schritte} |`));
+  if (zahlen.length) a.push("", "| Größe | erste Antwort | erstes Ergebnis | gesamt | längste Aufgabe | Aufgaben > 50 ms | Echo p95 | Echo max | Schritte |", "|---|---|---|---|---|---|---|---|---|",
+    ...zahlen.map((z) => `| ${z.groesse} | ${z.ersteAntwortMs ?? "—"} ms | ${z.erstesErgebnisMs ?? "—"} ms | ${z.gesamtMs ?? "—"} ms | ${z.laengsteAufgabeMs} ms | ${z.aufgabenUeber50} | ${z.echoP95Ms ?? "—"} ms | ${z.echoMaxMs ?? "—"} ms | ${z.schritte} |`));
   return a.join("\n");
 }
 

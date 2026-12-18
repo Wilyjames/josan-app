@@ -22,7 +22,7 @@ const st = document.createElement("style"); st.textContent = css + "\nbody{margi
 const q = new URLSearchParams(location.search);
 const zahl = (k, d) => { const v = Number(q.get(k)); return Number.isFinite(v) && v > 0 ? v : d; };
 const STAND = grosseWelt({ kaesten: zahl("kaesten", 30), personen: zahl("personen", 90), seed: 1218, doppelt: Number(q.get("doppelt")) || 0.05 });
-const karte = { "concept:v2_ecran_krise_1217": "an", "concept:v2_echte_daten_1217": "an" };
+const karte = { "concept:v2_ecran_krise_1217": "an", "concept:v2_echte_daten_1217": "an", ...(q.get("worker") === "an" ? { "perf:lauf_worker_1218": "an" } : {}) };   // PERF-LAUF : ?worker=an
 _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
 setVerlaufAkteur({ name: "", rolle: "einsatzleiter", drole: "einsatzleiter" });
 setRechteZeilen([{ rolle: "einsatzleiter", permission: "ansicht.plan" }, { rolle: "einsatzleiter", permission: "ansicht.antr" }]);
@@ -32,10 +32,17 @@ const schauen = () => {
   const band = w.querySelector("[data-v2-rechnen]");
   const inhalt = w.textContent.trim().length > 0;
   if (inhalt && M.ersteAntwort == null) M.ersteAntwort = performance.now();
-  if (band) { const t = band.textContent; if (t !== M.letzterText) { M.letzterText = t; M.schritte = (M.schritte || 0) + 1; } }
-  if (inhalt && !band && M.ende == null) { M.ende = performance.now(); M.fertig = true; }
+  if (band) { const t = band.textContent; if (t !== M.letzterText) { M.letzterText = t; M.schritte = (M.schritte || 0) + 1; } if (M.erstesErgebnis == null && /\d+ von \d+/.test(t)) M.erstesErgebnis = performance.now(); }
+  if (inhalt && !band && M.ende == null) { M.ende = performance.now(); M.fertig = true; if (M.erstesErgebnis == null) M.erstesErgebnis = M.ende; let h = 2166136261; for (const c of w.textContent) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; M.textHash = h.toString(16); M.textLaenge = w.textContent.length; }   // PERF-LAUF : l'empreinte du texte final (égalité AUS/AN)
 };
 new MutationObserver(schauen).observe(w, { childList: true, subtree: true, characterData: true });
+// PERF-LAUF : les outils des métiers (V1 « Machbarkeit », véhicules, stock…) posés AVANT le départ, comme dans l'app une fois
+// chargés (QuellenBand.zusatzAnstossen, mêmes modules, mêmes noms) — AUS et AN calculent alors sur la même entrée.
+const vorgeladen = Promise.all([import("/src/modules/fuhrpark/logic.js"), import("/src/modules/fahrgemeinschaft/logic.js"), import("/src/modules/material/logic.js"),
+  import("/src/modules/unterkunft/entscheidung.js"), import("/src/modules/einsatzsteuerung/wochePruefen.js"), import("/src/modules/v2/anschluss/werkzeugTor.js")])
+  .then(([fp, fg, mat, uk, wp, tor]) => tor.v2WerkzeugeSetzen({ fahrzeugNutzungssperre: fp.fahrzeugNutzungssperre, fuehrerscheinStatus: fp.fuehrerscheinStatus,
+    sitzplaetze: fg.sitzplaetze, artikelStand: mat.artikelStand, materialVerlauf: mat.materialVerlauf, suchLinks: uk.suchLinks, suchFiche: uk.suchFiche, wochePruefen: wp.wochePruefen }));
+await vorgeladen;
 window.__starten = () => {
   appStandMelden(STAND, { an: () => true });
   M.start = performance.now();

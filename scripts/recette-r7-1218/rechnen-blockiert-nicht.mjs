@@ -22,7 +22,7 @@
 //  COMMANDES :
 //    à sec   : node scripts/recette-r7-1218/rechnen-blockiert-nicht.mjs --trocken --sortie /tmp/recette-r7-1218/rechnen-trocken
 //    staging : node scripts/recette-r7-1218/rechnen-blockiert-nicht.mjs --sortie /tmp/recette-r7-1218/rechnen-staging
-//  Options : --groessen klein,voll,gross (à sec) · --cpu 4 · --port 5243
+//  Options : --groessen klein,voll,gross (à sec) · --cpu 4 · --port 5243 · --worker an (PERF-LAUF : clé perf:lauf_worker_1218)
 //  Code 0 = tout vert ; 1 = une case rouge ; 2 = garde ; 3 = variable manquante.
 // ============================================================
 import { spawn } from "node:child_process";
@@ -41,6 +41,7 @@ const STEMPEL = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
 const SORTIE = path.resolve(opt("--sortie", path.join("/tmp", "recette-r7-1218", "rechnen-" + STEMPEL)));
 const PORT = Number(opt("--port", 5243));
 const CPU = Math.max(1, Number(opt("--cpu", 4)) || 4);
+const WORKER = opt("--worker", "aus") === "an";   // PERF-LAUF : la scène allume perf:lauf_worker_1218 (à sec seulement)
 const BASE = TROCKEN ? `http://127.0.0.1:${PORT}` : STAGING_BASE;
 const SB = TROCKEN ? "http://127.0.0.1:9" : String(process.env.VITE_SUPABASE_URL_STAGING || "").replace(/\/+$/, "");
 const KEY_NAME = process.env.SUPABASE_SERVICE_KEY_STAGING ? "SUPABASE_SERVICE_KEY_STAGING" : "VITE_SUPABASE_KEY_STAGING";
@@ -105,7 +106,7 @@ async function trocken(browser, groesse) {
   const ctx = await kontext(browser);
   const page = await ctx.newPage();
   const g = GROESSEN[groesse];
-  await page.goto(`${BASE}/scripts/recette-r7-1218/buehne.html?kaesten=${g.kaesten}&personen=${g.personen}&doppelt=${g.doppelt}`, { waitUntil: "load" });
+  await page.goto(`${BASE}/scripts/recette-r7-1218/buehne.html?kaesten=${g.kaesten}&personen=${g.personen}&doppelt=${g.doppelt}${WORKER ? "&worker=an" : ""}`, { waitUntil: "load" });
   await page.waitForFunction(() => typeof window.__starten === "function", null, { timeout: 120000 });
   await bremsen(page);
   await page.focus("#r7-echo");
@@ -144,8 +145,8 @@ async function staging(browser) {
     const M = window.__r7; M.start = performance.now();
     const schauen = () => { const band = document.querySelector("[data-v2-rechnen]"); const krise = document.querySelector('[data-anker^="v2"], [data-v2-verdikt-id]');
       if ((band || krise) && M.ersteAntwort == null) M.ersteAntwort = performance.now();
-      if (band) { const t = band.textContent; if (t !== M.letzterText) { M.letzterText = t; M.schritte = (M.schritte || 0) + 1; } }
-      if (krise && !band && M.ende == null) { M.ende = performance.now(); M.fertig = true; } };
+      if (band) { const t = band.textContent; if (t !== M.letzterText) { M.letzterText = t; M.schritte = (M.schritte || 0) + 1; } if (M.erstesErgebnis == null && /\d+ von \d+/.test(t)) M.erstesErgebnis = performance.now(); }
+      if (krise && !band && M.ende == null) { M.ende = performance.now(); M.fertig = true; if (M.erstesErgebnis == null) M.erstesErgebnis = M.ende; } };
     new MutationObserver(schauen).observe(document.body, { childList: true, subtree: true, characterData: true }); schauen();
   });
   await tippen(page, "#r7-echo", 60000);
@@ -172,9 +173,9 @@ async function main() {
     for (const g of GR) {
       try {
         const m = TROCKEN ? await trocken(browser, g) : await staging(browser);
-        const z = auswerten(m); z.masse = m.masse || null; zahlen.push(z);
+        const z = auswerten(m); z.masse = m.masse || null; z.textHash = m.textHash || null; z.aufgaben = (m.aufgaben || []).map((a) => ({ ab: Math.round(a.start - (m.start || 0)), ms: Math.round(a.dauer) })); z.textLaenge = m.textLaenge ?? null; zahlen.push(z);
         faelle.push(...urteil(z, { beobachtbar: m.beobachtbar !== false }));
-        log(`${g} : erste Antwort ${z.ersteAntwortMs ?? "—"} ms · gesamt ${z.gesamtMs ?? "—"} ms · längste Aufgabe ${z.laengsteAufgabeMs} ms · Echo p95 ${z.echoP95Ms ?? "—"} ms`);
+        log(`${g} : erste Antwort ${z.ersteAntwortMs ?? "—"} ms · erstes Ergebnis ${z.erstesErgebnisMs ?? "—"} ms · gesamt ${z.gesamtMs ?? "—"} ms · längste Aufgabe ${z.laengsteAufgabeMs} ms · Echo p95 ${z.echoP95Ms ?? "—"} ms`);
       } catch (e) { faelle.push({ pruefung: `${g} · Ablauf ohne Fehler`, ok: false, detail: String((e && e.message) || e).split("\n")[0] }); }
     }
   } finally {
@@ -187,7 +188,7 @@ async function main() {
 function ende(faelle, zahlen) {
   if (versuche.length) faelle.push({ pruefung: "kein anderes Hôte", ok: false, detail: versuche.slice(0, 5).join(" · ") });
   const gruen = faelle.length > 0 && faelle.every((f) => f.ok);
-  const aus = { stempel: STEMPEL, modus: TROCKEN ? "trocken" : "staging", cpu: CPU, seuils: SEUILS, zahlen, faelle, gruen };
+  const aus = { stempel: STEMPEL, modus: TROCKEN ? "trocken" : "staging", cpu: CPU, worker: WORKER ? "an" : "aus", seuils: SEUILS, zahlen, faelle, gruen };
   fs.writeFileSync(path.join(SORTIE, "ergebnis.json"), maskieren(JSON.stringify(aus, null, 1), GEHEIM));
   fs.writeFileSync(path.join(SORTIE, "tabelle.md"), maskieren(tabelle(faelle, zahlen), GEHEIM) + "\n");
   log(tabelle(faelle, zahlen));

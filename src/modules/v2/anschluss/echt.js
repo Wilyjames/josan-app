@@ -12,7 +12,7 @@ import { RICHTER_OHNE_LOHN, hfAbdeckungAn, serverSperreAn, sperrSchalterStand } 
 import { mitDatenstand, zustandZeile, fehlendeQuellen } from "./datenFehlen.js";
 import { koennenTeilen } from "../personal/fragen.js";
 import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/index.js";
-import { gesamtRechnen, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pflichtDomaenen, SCHICHT_DOMAENEN, DOMAENE_NAME } from "./gesamtEcht.js";   // LOT 4f
+import { weltAusLesung, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pflichtDomaenen, SCHICHT_DOMAENEN, DOMAENE_NAME } from "./gesamtEcht.js";   // LOT 4f
 import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
 import { gesamtPruefen } from "../szenario/gesamt.js";
 
@@ -64,23 +64,73 @@ const FELDER = ["weeks", "sd", "verf", "antraege", "qualis", "fuhrpark", "materi
  *  LOT 4f : lu et calculé sur J−1 … J+1 (les Schichten au bord de la semaine comptent pour le repos, les doublons, le stock) ;
  *  `woche` = les Schichten de la semaine montrée (les seules affichées). `g` = gesamtPruefen (tous domaines), `r` = g.personal. */
 export function lauf(stand, { heute = "" } = {}) {
+  const v = laufVorbereiten(stand, { heute });
+  return v.hit ? v.hit.wert : laufAbschliessen(v, gesamtPruefen(v.welt));
+}
+// PERF-LAUF (18.12, clé perf:lauf_worker_1218) : `lauf` en trois temps, SANS changer ce qu'il rend. ① laufVorbereiten (lecture,
+// monde des domaines — les outils injectés sont appelés ICI, dans la page) ; ② gesamtPruefen(welt) : données seules, sans
+// fonction — c'est le gros du calcul, il peut tourner dans un Worker (anschluss/laufHintergrund.js) ; ③ laufAbschliessen
+// (assemblage + cache, la même clé). Clé AUS : `lauf` enchaîne les trois ici, dans le même ordre qu'avant.
+const laufSchluessel = (s, heute, stand, von) => [...FELDER.map((f) => s[f] ?? null), String(heute || ""), !!stand, hfAbdeckungAn(), sperrSchalterStand(), v2WerkzeugVersion(), von, v2ModellAn()];
+/** Le résultat déjà calculé pour cet état et ce jour, sinon null (ne calcule RIEN). */
+export function laufBereit(stand, { heute = "" } = {}) {
+  const s = stand || {};
+  const k = laufSchluessel(s, heute, stand, wocheWaehlen(stand, heute).von);
+  const hit = CACHE.find((e) => e.k.every((x, i) => x === k[i]));
+  return hit ? hit.wert : null;
+}
+let VOR = null;   // PERF-LAUF AN seulement (`merken`) : la dernière préparation, partagée par le bandeau des sources et le Worker
+/** ① → { k, hit } (déjà en cache) ou { k, s, stand, a, von, bis, week, W, welt, pruef } (welt : données seules). */
+export function laufVorbereiten(stand, { heute = "", merken = false } = {}) {
   const s = stand || {};
   const abdeckungAn = hfAbdeckungAn();   // LOT 4d : hotfix:abdeckung_1214, carte read_from déjà lue (AN en prod)
   const { week, von, bis } = wocheWaehlen(stand, heute);
   // la semaine choisie entre par son lundi (Josan n'a pas `week`, les écrans l'ont : même semaine → même calcul)
-  const k = [...FELDER.map((f) => s[f] ?? null), String(heute || ""), !!stand, abdeckungAn, sperrSchalterStand(), v2WerkzeugVersion(), von, v2ModellAn()];
+  const k = laufSchluessel(s, heute, stand, von);
   const hit = CACHE.find((e) => e.k.every((x, i) => x === k[i]));
-  if (hit) return hit.wert;
+  if (hit) return { k, hit };
+  if (merken && VOR && VOR.k.length === k.length && VOR.k.every((x, i) => x === k[i])) return VOR;
   const W = v2Werkzeuge();
   const a = anschlussLesen({ weeks: s.weeks ?? null, sd: s.sd ?? null, verf: s.verf ?? null, antraege: s.antraege ?? null, qualis: s.qualis ?? null,
     fuhrpark: s.fuhrpark ?? null, material: s.material ?? null, unterkuenfte: s.unterkuenfte ?? null, katalog: s.katalog ?? null, schulungen: s.schulungen ?? null,
     maDokumente: s.maDokumente ?? null, dokumentTypen: s.dokumentTypen ?? null, vertretungsplan: s.vertretungsplan ?? null },
   { von: von ? plusTage(von, -1) : "", bis: bis ? plusTage(bis, 1) : "", richter: RICHTER_OHNE_LOHN, abdeckungAn, serverSperreAn: serverSperreAn(), werkzeuge: W });   // LOT 4b juges sans paie ; 4d couverture ; 4f J−1/J+1 + outils
-  const { g, pruef, welt } = gesamtRechnen(a, s, { werkzeuge: W, ...(v2ModellAn() ? { modell: modellLesung({ von, bis }) } : {}) });   // LOT 4f : tous les domaines sur le même calendrier
+  const { welt: w0, pruef } = weltAusLesung(a, s, { werkzeuge: W });   // LOT 4f : tous les domaines sur le même calendrier (= gesamtRechnen)
+  const welt = v2ModellAn() ? { ...w0, modell: modellLesung({ von, bis }) } : w0;   // F : clé concept:v2_modell_1218
+  const v = { k, hit: null, s, stand, a, von, bis, week, W, welt, pruef };
+  if (merken) VOR = v;
+  return v;
+}
+/** PERF-LAUF AN : ce que `echtLesen` rend, SANS le gros calcul (le bandeau des sources n'en lit rien) — même forme, mêmes textes. */
+export function echtLesenVorab(stand, { heute = "" } = {}) {
+  const v = laufVorbereiten(stand, { heute, merken: true });
+  if (v.hit) return echtLesen(stand, { heute });
+  const { a, von, bis, s, week, W, pruef } = v;
+  const woche = new Set(a.eingabe.bedarfe.filter((b) => { const t = berlinTeile(b.segment.von).tag; return !von || (t >= von && t <= bis); }).map((b) => b.engagementId));
+  if (!v.buero) v.buero = bueroVerdikte(s, von, bis);   // gardés sur la préparation : laufAbschliessen ne les refait pas
+  if (!v.v1) v.v1 = v1Machbarkeit(s, week, W);
+  const l = { a, von, bis, gelesen: !!stand, pruef, woche, buero: v.buero, v1: v.v1 };
+  return { a, von, bis, gelesen: l.gelesen, nichtGeprueft: nichtGeprueftText(l), v1: l.v1.text };
+}
+const naechsterTakt = () => new Promise((ok) => setTimeout(ok, 0));
+/** PERF-LAUF AN : `echtLesenVorab` en deux tranches (lecture, puis V1), la main rendue entre les deux. → Promise. */
+export async function echtLesenVorabSchritte(stand, { heute = "", pause = naechsterTakt } = {}) {
+  await pause();
+  const v = laufVorbereiten(stand, { heute, merken: true });
+  if (v.hit) return echtLesen(stand, { heute });
+  await pause();
+  return echtLesenVorab(stand, { heute });
+}
+/** ③ l'assemblage, à partir de `g` = gesamtPruefen(v.welt) (calculé ici ou dans le Worker) ; dépose dans le cache. */
+export function laufAbschliessen(v, g) {
+  const { k, s, stand, a, von, bis, week, W, welt, pruef } = v;
+  if (VOR === v) VOR = null;
+  const hit = CACHE.find((e) => e.k.every((x, i) => x === k[i]));   // arrivé entre-temps (autre demande) : le même objet pour tous
+  if (hit) return hit.wert;
   const r = g.personal;
   const woche = new Set(a.eingabe.bedarfe.filter((b) => { const t = berlinTeile(b.segment.von).tag; return !von || (t >= von && t <= bis); }).map((b) => b.engagementId));
   zaehler += 1;
-  const wert = Object.freeze({ a, von, bis, gelesen: !!stand, r, g, pruef, woche, welt, buero: bueroVerdikte(s, von, bis), v1: v1Machbarkeit(s, week, W) });
+  const wert = Object.freeze({ a, von, bis, gelesen: !!stand, r, g, pruef, woche, welt, buero: v.buero || bueroVerdikte(s, von, bis), v1: v.v1 || v1Machbarkeit(s, week, W) });   // PERF-LAUF AN : déjà faits par le bandeau
   CACHE.unshift({ k, wert });
   CACHE.length = Math.min(CACHE.length, 4);
   return wert;
@@ -239,12 +289,20 @@ export function echterVergleich(stand, opt = {}) {
   const l = lauf(stand, opt);
   return einmal(l, "vergleich", () => vergleichRechnen(l));
 }
-function vergleichRechnen(l) {
+/** PERF-LAUF AN : l'entrée du second calcul du Vergleich (P1), données seules ; null quand aucun poste n'est ouvert (P1 = P0). */
+export function vergleichWelt(l) {
+  const { welt } = l;
+  const plus = verstaerkungen(l.r.verdikte.filter(inWoche(l)));
+  return plus.length ? { ...welt, personal: { ...welt.personal, ressourcen: [...(welt.personal.ressourcen || []), ...plus] } } : null;
+}
+/** PERF-LAUF AN : le Vergleich assemblé avec `g1` calculé ailleurs (Worker) ; déposé une fois, comme echterVergleich. */
+export const vergleichMit = (l, g1) => einmal(l, "vergleich", () => vergleichRechnen(l, g1));
+function vergleichRechnen(l, g1fertig = null) {
   const { a, von, bis, welt } = l;
   const plus = verstaerkungen(l.r.verdikte.filter(inWoche(l)));
   const n = plus.length;
   // aucun poste ouvert : P1 = P0, même entrée, pas de second calcul
-  const g1 = n ? gesamtPruefen({ ...welt, personal: { ...welt.personal, ressourcen: [...(welt.personal.ressourcen || []), ...plus] } }) : l.g;
+  const g1 = n ? (g1fertig || gesamtPruefen({ ...welt, personal: { ...welt.personal, ressourcen: [...(welt.personal.ressourcen || []), ...plus] } })) : l.g;
   const l1 = { ...l, g: g1, r: g1.personal };
   return {
     von, bis, quellen: { ...a.quellen }, fehlend: fehlendeQuellen(a, DOMAENEN), nichtGeprueft: nichtGeprueftText(l), v1: l.v1.text,
