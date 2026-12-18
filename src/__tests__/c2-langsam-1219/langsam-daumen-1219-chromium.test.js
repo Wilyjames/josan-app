@@ -39,7 +39,7 @@ const MA_CSS = [css, MA_APP_CSS, MQ2_CSS, ...["src/modules/ma-design/ma-shell.cs
 const V2_KARTE = `{ "zwilling:leitstand_voll_1213": "an", "zwilling:leitstand_premium_1213": "an", "zwilling:q1_konzept_1213": "an",
   "zwilling:stundenkette_1213": "an", "fix:stundenkette_wahrheit_1213": "an", "zwilling:messung_alles_1213": "an",
   "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_wochenplan_1217": "an", "concept:v2_ecran_dossier_1217": "an", "concept:v2_ecran_vergleich_1217": "an",
-  "concept:v2_ecran_krise_1217": "an", "concept:v2_ecran_stadt_1217": "an" }`;
+  "concept:v2_ecran_krise_1217": "an", "concept:v2_ecran_stadt_1217": "an", "concept:v2_zugang_1219": "an" }`;   // zugang : cibles 2.75rem derrière leur clé (C2-ROUGES-BASE)
 const V2_KOPF = `import { createElement as h, Fragment } from "react";
 import { createRoot } from "react-dom/client";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
