@@ -78,8 +78,13 @@ Sha de test : **4b5d042964** (P1 + P2 + P3, toutes les nouveautés derrière des
   starten » exact. Ajoutée à NACH de vertretung-pglite ; clé dans ETAT-CIBLE.json. Écran StoppLeiste réécrit sur le serveur
   (le LOT 4 « Abläufe à 0 » est remplacé). Bancs : bereich-stopp-pglite 5/5 UTC ; pupitre-stopp-1217 8/8 UTC ; build 140 / 0 hôte ;
   captures 390/1280 clair/sombre (Stopp → gestoppt · seit … → Wieder starten). Limite écrite : moteur Netz v1 (netz_motor_stufe).
-  EN COURS : série 111 fichiers (vernetzung dont pglite, pupitre, gardes, vertretung-pglite, t12, tests lisant les migrations,
-  design.klassen, audit-gesten, signale1216…) UTC puis Berlin, puis sicherheit UTC puis Berlin.
+  Série 111 fichiers (vernetzung dont pglite, pupitre, gardes Planspiel, vertretung-pglite, t12, tests lisant les migrations,
+  design.klassen, audit-gesten, signale1216…) : UTC (646816066f) 4 rouges + 1 connu, tous corrigés et rejoués UTC+Berlin :
+  g6-inverse-gardes (20261218450000 ajoutée à SANS_AUCH sur sa ligne, même règle) 10/10 ; stufe-v1 (commentaire du banc stopp)
+  24/24 ; pupitre-regeln (liste des RPC + 3 gestes) 17/17 ; t12-etat-cible (entrée hotfix:alt_weg_1217 manquante, rouge DÉJÀ
+  sur pose j) 6/6. Berlin (arbre corrigé) : 110/111, seul rouge = signale1216 tagesbericht-erinnerung-buero (connu, corrigé
+  par V2 1089c3e20f). Sha code 817138b754.
+  EN COURS : planspiel-1215-sicherheit UTC puis Berlin.
 
 ## FUTUR
 1. Résultats du banc et de la série → consigner ici → « P LOT 1 PRÊT », « P LOT 2 PRÊT », « P LOT 3 PRÊT » (même sha).
