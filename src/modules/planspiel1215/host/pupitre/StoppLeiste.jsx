@@ -16,6 +16,9 @@ export const STOPP_CSS = `.ps-pult .pp-stopp-raster{display:grid;grid-template-c
 .ps-pult .pp-stopp{display:flex;align-items:center;justify-content:space-between;gap:.5rem;background:#101F2B;border:1px solid #1C3345;border-radius:.75rem;padding:.5rem .625rem}
 .ps-pult .pp-stopp[data-zustand="gestoppt"]{border-color:rgba(255,107,94,.55);background:rgba(255,107,94,.08)}
 .ps-pult .pp-stopp[data-zustand="teilweise"]{border-color:rgba(255,181,71,.5)}
+.ps-pult .pp-stopp>div{min-width:0}
+.ps-pult .pp-stopp b{display:block;overflow-wrap:anywhere;hyphens:auto}
+.ps-pult .pp-stopp>button{flex:0 0 auto}
 .ps-pult .pp-stopp small{display:block;color:var(--tx-body,#B9CEDC);font-size:var(--fs-xs,.75rem)}
 .ps-pult .pp-knopf.stopp{border-color:rgba(255,107,94,.6);color:#FFB3AB}
 .ps-pult .pp-knopf.stopp.haupt{background:var(--st-gefahr,#FF6B5E);border-color:var(--st-gefahr,#FF6B5E);color:#1A0603}`;
