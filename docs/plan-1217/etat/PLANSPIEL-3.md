@@ -1,4 +1,4 @@
-# PLANSPIEL-3 — état (21:07 UTC, 18.12.2026)
+# PLANSPIEL-3 — état (22:30 UTC, 18.12.2026)
 - Branche reprise/planspiel3-profile-1218 (depuis pose-1217-k ; fusionne reprise/planspiel2-innen-1218 @ 8b2c4df3fe pour _innen.js).
 - LOT 1 180fba0e6e : intérieur des 16 profils (lesen/innen/profil/**, kw.js).
 - LOT 2 887cfbde8f : intérieur Mitarbeiter (lesen/innen/mitarbeiter.js).
@@ -23,3 +23,6 @@
   · E8 (2) lesen/fiche.js sous planspiel:ohne_maquette_1218 9c0b1f07cb (option ohneMaquette passée par l'hôte ; AUS identique à l'octet) ;
   · étapes traduites de PLANSPIEL-2 fusionnées, 24 captures refaites 7c5ad4ed24.
 - Bloqué : non. Partie host/** de E8 : attente de PLANSPIEL (pose lui-même ou accord écrit).
+- 22:30 PRIORITÉ PFADE (pose m) : reprise/planspiel3-pfade-1218 3c04e972e5 (base pose m 7d53278782) — diagnose-register ② : PFADE fiche.js, IMPORT_META laufHintergrund.js (Worker PERF-LAUF), PFADE katalog1217.js (D1b) ; UTC + Berlin 13 passed + 1 skip existant. RECETTE prévenue.
+- 22:30 E9 B-Stadt : reprise/planspiel3-e9-1218 06afb1c9cc (pose m fusionnée) → 6d56cbdb02 (fusion planspiel2-d1 dc1f58018b) : ouverture depuis la ville, 47 éléments, max 289 ms ; A 2026/2033/2034 ms, B 111 ms, C +2.62 Mo, D 0, E 0 → PASS.
+- En cours : E8 part génération (docs/planspiel-1215/** + app-bauen.mjs, accord PLANSPIEL 22:28, branche reprise/planspiel3-e8b-1218) — relevé navigateur scripts/planspiel-1218/maquette-sichtbar.mjs de ce que la ville montre encore (« Übungswelt », « erfunden »).

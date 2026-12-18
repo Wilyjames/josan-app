@@ -22,6 +22,23 @@ function entfalten(el, out = []) {
   return out;
 }
 
+describe("standZusatz (tampons de source sous la ligne Stand)", () => {
+  const I = { titel: "T", stand: { heute: "2026-12-18", kw: "2026-W51" }, objekte: [] };
+  it("absent, null ou false : rendu identique à l'octet", () => {
+    const ohne = html(I);
+    expect(renderToStaticMarkup(h(InnenAnsicht, { innen: I, standZusatz: null }))).toBe(ohne);
+    expect(renderToStaticMarkup(h(InnenAnsicht, { innen: I, standZusatz: false }))).toBe(ohne);
+  });
+  it("présent : juste après <p class=\"pi-stand\">, avant les chiffres", () => {
+    const s = renderToStaticMarkup(h(InnenAnsicht, { innen: I, standZusatz: h("span", { className: "q-stempel" }, "Quelle") }));
+    const i = s.indexOf('class="pi-stand"'), j = s.indexOf('class="q-stempel"'), k = s.indexOf('class="pi-zahlen"');
+    expect(i).toBeGreaterThan(0);
+    expect(j).toBeGreaterThan(i);
+    expect(k).toBeGreaterThan(j);
+    expect(s.slice(s.indexOf("</p>", i), j)).toBe("</p><span ");
+  });
+});
+
 describe("Vue d'un intérieur", () => {
   it("clé AUS nommée ; jetons isolés dans stil.js", () => {
     expect(INNEN_ANSICHT_SCHALTER).toBe("planspiel:innen_ansicht_1218");

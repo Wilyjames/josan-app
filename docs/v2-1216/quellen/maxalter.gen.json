@@ -1,0 +1,430 @@
+{
+  "_was": "Proposition par défaut de la durée de validité (maxAlter, minutes) des 15 sources V2 — LISTE-RESTE-V2-1218 §H. GÉNÉRÉ : ne pas éditer, lancer node scripts/c2-maxalter/maxalter.mjs.",
+  "_generiert_von": "scripts/c2-maxalter/maxalter.mjs",
+  "status": "Vorschlag — nicht aktiviert (keine Quelle liest diese Tabelle, kein Schalter an)",
+  "einheit": "Minuten",
+  "messpunkt": "Uhrzeit, zu der das Relais (anschluss/appStand.js) die Quelle zuletzt GEÄNDERT erhalten hat",
+  "maxAlter": {
+    "Wochenplan": 1440,
+    "Stammdaten": 10080,
+    "Qualifikationen": 10080,
+    "Mitarbeiter-Dokumente": 10080,
+    "Abwesenheiten": 1440,
+    "Schulungen": 10080,
+    "Verfügbarkeit": 1440,
+    "Fahrzeuge": 10080,
+    "Fahrzeug-Zuordnungen": 1440,
+    "Führerscheine": 10080,
+    "Unterkünfte": 1440,
+    "Material": 10080,
+    "Material-Bewegungen": 1440,
+    "Vertretungsplan": 1440,
+    "Zwilling-Katalog": 30
+  },
+  "quellen": [
+    {
+      "name": "Wochenplan",
+      "minuten": 1440,
+      "text": "1 Tage",
+      "stufe": "Betrieb",
+      "pflicht": [
+        "personal",
+        "fahrzeug",
+        "betten",
+        "material"
+      ],
+      "belege": [
+        {
+          "ort": "src/modules/zwillingRegler/stundenKette.js:115",
+          "sagt": "Q1 #66 : une valeur est « veraltet » après 24 Std."
+        },
+        {
+          "ort": "src/modules/v2/zeit/zeitachse.js:28",
+          "sagt": "horizon « 24h » : genau je Zeitfenster"
+        },
+        {
+          "ort": "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md:932",
+          "sagt": "concept 13.1 : départs, confirmations, ressources retenues, délais de secours"
+        },
+        {
+          "ort": "src/lib/echtzeitKarte.js:287",
+          "sagt": "Wochenplan : relu en temps réel"
+        }
+      ],
+      "warum": "Le plan change chaque jour (Schichten, Besetzung) ; chaque changement arrive en temps réel et remet l'heure à zéro. Sans changement reçu depuis 24 Std., on ne sait plus si le plan des prochaines 24 Std. est encore celui-là.",
+      "folge": "Au-delà de 24 Std. : « veraltet » ; les verdicts Personal, Fahrzeug, Betten, Material (sources obligatoires) ne peuvent plus dire « bereit »."
+    },
+    {
+      "name": "Stammdaten",
+      "minuten": 10080,
+      "text": "7 Tage",
+      "stufe": "Stamm",
+      "pflicht": [
+        "personal"
+      ],
+      "belege": [
+        {
+          "ort": "src/modules/v2/zeit/zeitachse.js:29",
+          "sagt": "horizon « 7t » : ganzer Plan"
+        },
+        {
+          "ort": "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md:933",
+          "sagt": "concept 13.1 : planning complet, repos, hébergement, stock, effectifs"
+        }
+      ],
+      "warum": "Liste des Mitarbeiter (id, nom, sigle) : change à l'embauche ou au départ, pas d'une heure à l'autre. Une relecture par semaine couvre l'horizon « 7 jours » du concept.",
+      "folge": "Au-delà de 7 Tage : « veraltet » ; le verdict Personal ne dit plus « bereit »."
+    },
+    {
+      "name": "Qualifikationen",
+      "minuten": 10080,
+      "text": "7 Tage",
+      "stufe": "Stamm",
+      "pflicht": [
+        "personal"
+      ],
+      "belege": [
+        {
+          "ort": "src/modules/v2/zeit/zeitachse.js:29",
+          "sagt": "horizon « 7t » : ganzer Plan"
+        },
+        {
+          "ort": "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md:933",
+          "sagt": "concept 13.1 : planning complet, repos, hébergement, stock, effectifs"
+        }
+      ],
+      "warum": "Les qualifications portent leurs propres dates de validité (jugées au jour par qualifikationAm) ; la liste elle-même change rarement. Une relecture par semaine suffit pour le plan de 7 jours.",
+      "folge": "Au-delà de 7 Tage : « veraltet » ; le verdict Personal ne dit plus « bereit »."
+    },
+    {
+      "name": "Mitarbeiter-Dokumente",
+      "minuten": 10080,
+      "text": "7 Tage",
+      "stufe": "Stamm",
+      "pflicht": [],
+      "belege": [
+        {
+          "ort": "src/modules/v2/zeit/zeitachse.js:29",
+          "sagt": "horizon « 7t » : ganzer Plan"
+        },
+        {
+          "ort": "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md:933",
+          "sagt": "concept 13.1 : planning complet, repos, hébergement, stock, effectifs"
+        }
+      ],
+      "warum": "Les pièces portent leur date d'échéance (jugée au jour) ; un nouveau dépôt est rare. Même rythme que les qualifications.",
+      "folge": "Au-delà de 7 Tage : « veraltet » ; source non obligatoire : aucun verdict bloqué, l'écran le dit."
+    },
+    {
+      "name": "Abwesenheiten",
+      "minuten": 1440,
+      "text": "1 Tage",
+      "stufe": "Betrieb",
+      "pflicht": [
+        "personal"
+      ],
+      "belege": [
+        {
+          "ort": "src/modules/zwillingRegler/stundenKette.js:115",
+          "sagt": "Q1 #66 : une valeur est « veraltet » après 24 Std."
+        },
+        {
+          "ort": "src/modules/v2/zeit/zeitachse.js:28",
+          "sagt": "horizon « 24h » : genau je Zeitfenster"
+        },
+        {
+          "ort": "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md:932",
+          "sagt": "concept 13.1 : départs, confirmations, ressources retenues, délais de secours"
+        },
+        {
+          "ort": "src/lib/echtzeitKarte.js:154",
+          "sagt": "Abwesenheiten : relu en temps réel quand la clé change"
+        }
+      ],
+      "warum": "Une absence du jour (krank) arrive en temps réel et remet l'heure à zéro ; maxAlter ne remplace pas ce canal. Sans changement reçu depuis 24 Std., les prochaines 24 Std. ne sont plus sûres.",
+      "folge": "Au-delà de 24 Std. : « veraltet » ; le verdict Personal ne dit plus « bereit ». Jamais de motif affiché, seulement « abwesend »."
+    },
+    {
+      "name": "Schulungen",
+      "minuten": 10080,
+      "text": "7 Tage",
+      "stufe": "Stamm",
+      "pflicht": [],
+      "belege": [
+        {
+          "ort": "src/modules/v2/zeit/zeitachse.js:29",
+          "sagt": "horizon « 7t » : ganzer Plan"
+        },
+        {
+          "ort": "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md:933",
+          "sagt": "concept 13.1 : planning complet, repos, hébergement, stock, effectifs"
+        },
+        {
+          "ort": "src/modules/v2/anschluss/quellen.js:17",
+          "sagt": "Schulungen : données pas encore dans le relais"
+        }
+      ],
+      "warum": "Les formations sont planifiées des jours à l'avance ; une relecture par semaine couvre le plan de 7 jours.",
+      "folge": "Au-delà de 7 Tage : « veraltet ». Aujourd'hui sans effet : la donnée n'est pas encore dans le relais (« nicht gelesen »)."
+    },
+    {
+      "name": "Verfügbarkeit",
+      "minuten": 1440,
+      "text": "1 Tage",
+      "stufe": "Betrieb",
+      "pflicht": [],
+      "belege": [
+        {
+          "ort": "src/modules/zwillingRegler/stundenKette.js:115",
+          "sagt": "Q1 #66 : une valeur est « veraltet » après 24 Std."
+        },
+        {
+          "ort": "src/modules/v2/zeit/zeitachse.js:28",
+          "sagt": "horizon « 24h » : genau je Zeitfenster"
+        },
+        {
+          "ort": "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md:932",
+          "sagt": "concept 13.1 : départs, confirmations, ressources retenues, délais de secours"
+        },
+        {
+          "ort": "src/lib/echtzeitKarte.js:266",
+          "sagt": "Verfügbarkeit : relu en temps réel"
+        }
+      ],
+      "warum": "Les disponibilités annoncées changent au jour le jour et arrivent en temps réel. Même règle que le Wochenplan.",
+      "folge": "Au-delà de 24 Std. : « veraltet » ; source non obligatoire : aucun verdict bloqué, l'écran le dit."
+    },
+    {
+      "name": "Fahrzeuge",
+      "minuten": 10080,
+      "text": "7 Tage",
+      "stufe": "Stamm",
+      "pflicht": [
+        "fahrzeug"
+      ],
+      "belege": [
+        {
+          "ort": "src/modules/v2/zeit/zeitachse.js:29",
+          "sagt": "horizon « 7t » : ganzer Plan"
+        },
+        {
+          "ort": "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md:933",
+          "sagt": "concept 13.1 : planning complet, repos, hébergement, stock, effectifs"
+        },
+        {
+          "ort": "src/lib/echtzeitKarte.js:201",
+          "sagt": "Fuhrpark : relu en temps réel"
+        }
+      ],
+      "warum": "Le parc (liste des véhicules) change rarement ; l'affectation du jour est une source à part (Fahrzeug-Zuordnungen).",
+      "folge": "Au-delà de 7 Tage : « veraltet » ; le verdict Fahrzeug ne dit plus « bereit »."
+    },
+    {
+      "name": "Fahrzeug-Zuordnungen",
+      "minuten": 1440,
+      "text": "1 Tage",
+      "stufe": "Betrieb",
+      "pflicht": [
+        "fahrzeug"
+      ],
+      "belege": [
+        {
+          "ort": "src/modules/zwillingRegler/stundenKette.js:115",
+          "sagt": "Q1 #66 : une valeur est « veraltet » après 24 Std."
+        },
+        {
+          "ort": "src/modules/v2/zeit/zeitachse.js:28",
+          "sagt": "horizon « 24h » : genau je Zeitfenster"
+        },
+        {
+          "ort": "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md:932",
+          "sagt": "concept 13.1 : départs, confirmations, ressources retenues, délais de secours"
+        },
+        {
+          "ort": "src/lib/echtzeitKarte.js:201",
+          "sagt": "Fuhrpark : relu en temps réel"
+        }
+      ],
+      "warum": "Qui prend quel véhicule change chaque jour (concept 13.1 « ressources retenues » sur 24 h).",
+      "folge": "Au-delà de 24 Std. : « veraltet » ; le verdict Fahrzeug ne dit plus « bereit »."
+    },
+    {
+      "name": "Führerscheine",
+      "minuten": 10080,
+      "text": "7 Tage",
+      "stufe": "Stamm",
+      "pflicht": [],
+      "belege": [
+        {
+          "ort": "src/modules/v2/zeit/zeitachse.js:29",
+          "sagt": "horizon « 7t » : ganzer Plan"
+        },
+        {
+          "ort": "src/lib/zwilling/drahtT15.js:37",
+          "sagt": "Führerschein : alerte 30 jours avant l'échéance"
+        }
+      ],
+      "warum": "Le permis porte sa date d'échéance ; l'alerte part 30 jours avant. Une relecture par semaine laisse au moins quatre relectures avant l'échéance.",
+      "folge": "Au-delà de 7 Tage : « veraltet » ; source non obligatoire : aucun verdict bloqué, l'écran le dit."
+    },
+    {
+      "name": "Unterkünfte",
+      "minuten": 1440,
+      "text": "1 Tage",
+      "stufe": "Betrieb",
+      "pflicht": [
+        "betten"
+      ],
+      "belege": [
+        {
+          "ort": "src/modules/zwillingRegler/stundenKette.js:115",
+          "sagt": "Q1 #66 : une valeur est « veraltet » après 24 Std."
+        },
+        {
+          "ort": "src/modules/v2/zeit/zeitachse.js:28",
+          "sagt": "horizon « 24h » : genau je Zeitfenster"
+        },
+        {
+          "ort": "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md:932",
+          "sagt": "concept 13.1 : départs, confirmations, ressources retenues, délais de secours"
+        },
+        {
+          "ort": "src/modules/v2/anschluss/zusatz.js:18",
+          "sagt": "Fuhrpark, Material, Unterkünfte, Katalog : relus au plus toutes les 5 Min."
+        }
+      ],
+      "warum": "Les Belegungen (arrivées, départs) changent chaque jour ; la V2 relit au plus toutes les 5 Min. quand l'écran est ouvert.",
+      "folge": "Au-delà de 24 Std. : « veraltet » ; le verdict Betten ne dit plus « bereit »."
+    },
+    {
+      "name": "Material",
+      "minuten": 10080,
+      "text": "7 Tage",
+      "stufe": "Stamm",
+      "pflicht": [
+        "material"
+      ],
+      "belege": [
+        {
+          "ort": "src/modules/v2/zeit/zeitachse.js:29",
+          "sagt": "horizon « 7t » : ganzer Plan"
+        },
+        {
+          "ort": "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md:933",
+          "sagt": "concept 13.1 : planning complet, repos, hébergement, stock, effectifs"
+        },
+        {
+          "ort": "src/modules/v2/anschluss/zusatz.js:18",
+          "sagt": "Fuhrpark, Material, Unterkünfte, Katalog : relus au plus toutes les 5 Min."
+        }
+      ],
+      "warum": "L'inventaire (articles) change rarement ; les sorties et entrées du jour sont la source Material-Bewegungen.",
+      "folge": "Au-delà de 7 Tage : « veraltet » ; le verdict Material ne dit plus « bereit »."
+    },
+    {
+      "name": "Material-Bewegungen",
+      "minuten": 1440,
+      "text": "1 Tage",
+      "stufe": "Betrieb",
+      "pflicht": [
+        "material"
+      ],
+      "belege": [
+        {
+          "ort": "src/modules/zwillingRegler/stundenKette.js:115",
+          "sagt": "Q1 #66 : une valeur est « veraltet » après 24 Std."
+        },
+        {
+          "ort": "src/modules/v2/zeit/zeitachse.js:28",
+          "sagt": "horizon « 24h » : genau je Zeitfenster"
+        },
+        {
+          "ort": "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md:932",
+          "sagt": "concept 13.1 : départs, confirmations, ressources retenues, délais de secours"
+        },
+        {
+          "ort": "src/modules/v2/anschluss/zusatz.js:18",
+          "sagt": "Fuhrpark, Material, Unterkünfte, Katalog : relus au plus toutes les 5 Min."
+        }
+      ],
+      "warum": "Les mouvements (Ausgabe, Rückgabe) changent chaque jour ; le stock des prochaines 24 Std. en dépend.",
+      "folge": "Au-delà de 24 Std. : « veraltet » ; le verdict Material ne dit plus « bereit »."
+    },
+    {
+      "name": "Vertretungsplan",
+      "minuten": 1440,
+      "text": "1 Tage",
+      "stufe": "Betrieb",
+      "pflicht": [
+        "buero"
+      ],
+      "belege": [
+        {
+          "ort": "src/modules/zwillingRegler/stundenKette.js:115",
+          "sagt": "Q1 #66 : une valeur est « veraltet » après 24 Std."
+        },
+        {
+          "ort": "src/modules/v2/zeit/zeitachse.js:28",
+          "sagt": "horizon « 24h » : genau je Zeitfenster"
+        },
+        {
+          "ort": "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md:932",
+          "sagt": "concept 13.1 : départs, confirmations, ressources retenues, délais de secours"
+        },
+        {
+          "ort": "src/modules/v2/anschluss/zusatz.js:11",
+          "sagt": "le Vertretungsplan n'est pas lu par la V2 (sa source passe par la paie)"
+        }
+      ],
+      "warum": "Plan de remplacement du bureau, refait chaque jour (Tagesbericht).",
+      "folge": "Au-delà de 24 Std. : « veraltet ». Aujourd'hui sans effet : la V2 ne le lit pas (« nicht gelesen »), sauf s'il est déposé par un appelant (Planspiel)."
+    },
+    {
+      "name": "Zwilling-Katalog",
+      "minuten": 30,
+      "text": "30 Min.",
+      "stufe": "Handeln",
+      "pflicht": [
+        "autonomie"
+      ],
+      "belege": [
+        {
+          "ort": "src/modules/zwillingRegler/conceptReste/frische.js:22",
+          "sagt": "la file se relit toutes les minutes ; au-delà de 30 Min. l'Ist n'est plus sûr"
+        },
+        {
+          "ort": "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md:937",
+          "sagt": "concept 13.1 : un acte réel relit l'état présent avant d'agir"
+        },
+        {
+          "ort": "src/modules/v2/anschluss/zusatz.js:18",
+          "sagt": "Fuhrpark, Material, Unterkünfte, Katalog : relus au plus toutes les 5 Min."
+        }
+      ],
+      "warum": "Le catalogue dit quels gestes peuvent partir seuls et à quel niveau. Avant un acte réel, l'état présent doit être relu (concept 13.1) ; la boucle de régulation tient l'Ist pour sûr 30 Min. (frische.js).",
+      "folge": "Au-delà de 30 Min. : « veraltet » ; le verdict Autonomie ne dit plus « bereit » tant qu'on n'a pas relu (« neu lesen »)."
+    }
+  ],
+  "abgleich": [
+    {
+      "wo": "reprise/c2-chiffres-1219 · src/modules/v2/modell/achsen62.js STANDARD_FRISCHE",
+      "werte": "frischMin 5 · veraltetMin 60",
+      "urteil": "Seuils du second axe de qualification d'UNE mesure (modell/messung.js frische), pas l'âge de lecture d'une source. Appliqués comme maxAlter, 60 Min. rendraient « veraltet » toute source stable sans changement depuis une heure (appStand.js:26 n'horodate que les changements) : rejeté pour maxAlter."
+    },
+    {
+      "wo": "reprise/c2-einstellen-a-1219 · src/modules/v2/modell/voreinstellung.js",
+      "werte": "frischMin 30 · veraltetMin 24 Std.",
+      "urteil": "Même axe (frische d'une mesure). Ses 24 Std. ont la même source que notre palier « Betrieb » (stundenKette.js:115) : cohérent. Ses 30 Min. = notre Zwilling-Katalog (frische.js:22) : cohérent."
+    },
+    {
+      "wo": "reprise/c2-zeit-1219 · src/modules/v2/zeit/genau.js ALTER_STUFEN",
+      "werte": "frisch 60 · tag 1440",
+      "urteil": "Score de fiabilité (13.3) : retire des points selon l'âge et laisse « veraltet » à un maxAlter DÉCIDÉ. Pas de contradiction : la table d'ici est ce maxAlter."
+    },
+    {
+      "wo": "compte 1 · src/modules/v2/anschluss/quellenZeit.js:75",
+      "werte": "maxAlter[name] en minutes entières, sinon null",
+      "urteil": "Format respecté : la table donne des entiers de minutes, clés = noms du registre."
+    }
+  ]
+}

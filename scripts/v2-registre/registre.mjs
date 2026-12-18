@@ -190,8 +190,12 @@ for (const d of dirs) {
     continue;
   }
   const text = code.map(lies).join("\n");
-  const eigen = [...new Set([...text.matchAll(/["'`](concept:v2_[a-z0-9_]+_121[67])["'`]/g)].map((m) => m[1]))]
+  // BESOIN C2-REGISTRE / C2-EQUIPE (19.12) : clés _121\d ; la plus ancienne génération de clé du dossier reste seule principale
+  // (1216/1217 inchangées ; 1218/1219 seulement pour un dossier sans clé plus ancienne — sinon zeit perdrait « aktiviert »).
+  const kandidaten = [...new Set([...text.matchAll(/["'`](concept:v2_[a-z0-9_]+_121\d)["'`]/g)].map((m) => m[1]))]
     .filter((k) => k.includes(`v2_${d}_`) || k.includes(`v2_${{ anschluss: "echte_daten" }[d] || d}_`));
+  const erste = Math.min(...kandidaten.map((k) => Number(k.slice(-4))));
+  const eigen = kandidaten.filter((k) => Number(k.slice(-4)) === erste);
   FUNKTIONEN.push(funktion({ id: d, dateien: code, tests, schluessel: eigen, dir: join(V2, d) }));
 }
 // le registre lui-même (4.4) : un script du dépôt, sans clé

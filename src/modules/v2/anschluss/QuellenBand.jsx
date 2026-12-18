@@ -10,7 +10,7 @@ import { echtLesen, echtLesenVorabSchritte, laufBereit } from "./echt.js"; impor
 import { pflichtQuellen } from "./quellen.js";
 import { tagVon } from "../kern/index.js";
 import { v2ZusatzMelden, zusatzZuletzt } from "./zusatz.js";
-import { quellenZeit, v2QuellenZeitAn, uhrText } from "./quellenZeit.js";   // R3 (clé AUS : rien de changé)
+import { quellenZeit, v2QuellenZeitAn, uhrText } from "./quellenZeit.js"; import { maxAlterFuer } from "./maxAlter.js";   // R3 (clé AUS : rien de changé) ; C2-BESOINS maxAlter (clé AUS : {})
 import { v2WerkzeugeSetzen } from "./werkzeugTor.js";
 import { v2EchteDatenAn } from "./schalter.js";
 import { useLeser } from "./leserHook.js";   // LOT 4f : le hook vit dans un .js (react-refresh)
@@ -83,7 +83,7 @@ export function QuellenBand() {
 function QuellenZeit({ q, stand, L }) {
   const [liest, setLiest] = useState(false);
   const [versuch, setVersuch] = useState(() => zusatzZuletzt());
-  const z = useMemo(() => quellenZeit(q.a, { zeiten: appStandZeiten(), weeks: stand ? stand.weeks : null, von: q.von, L }), [q, stand, L]);
+  const z = useMemo(() => quellenZeit(q.a, { zeiten: appStandZeiten(), weeks: stand ? stand.weeks : null, von: q.von, L, maxAlter: maxAlterFuer() }), [q, stand, L]);
   const neuLesen = () => {
     setLiest(true);
     Promise.resolve(zusatzAnstossen({ sofort: true })).finally(() => { setLiest(false); setVersuch(zusatzZuletzt()); });
