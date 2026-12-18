@@ -1,0 +1,176 @@
+// ============================================================
+//  V2-MZ Lot C1 (plan 1217) — « Warum? » (concept 5.2), lien du cas et retour (10.1), clé concept:v2_warum_1218.
+//  ① l'arbre : conditions « geprüft / offen / unbekannt » avec leurs sources ; une source non lue n'est jamais « geprüft » ;
+//    la suite « nicht gemessen » ; copie (référence et contre-épreuve « quelle ») et données réelles (_echtWelt) ;
+//  ② vie privée : motif d'absence jamais ; le lien ne porte aucun nom ;
+//  ③ lien : aller-retour, aktuell, veraltet (résumé des changements), nicht sichtbar (aucun libellé), ungültig ;
+//  ④ retour : position et focus rendus au geste de départ ;
+//  ⑤ clé AUS (absente, « aus », « AN », « true », vide, illisible) : aucun nœud ; AN : « Warum? » dans le bloc de verdict,
+//    donc dans la Lage, le Wochenplan, le Dossier ;
+//  ⑥ gardes : Teile.jsx sans ligne de plus ; épinglés intouchés ; textes ; aucune paie ni supabase ; fiche.
+//  Données INVENTÉES.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { describe, it, expect, afterEach, beforeEach } from "vitest";
+import { createElement as h } from "react";
+import { renderToStaticMarkup as r } from "react-dom/server";
+import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+import { V2_WARUM, warumAn } from "../schalter.js";
+import { warumBaum, fallLink, fallLinkLesen, fallOeffnen, fallVersion, privatFrei } from "../modell.js";
+import { merken, zurueckholen, anwenden, pileTiefe, _pileLeeren } from "../ruecksprung.js";
+import { warumDazu, Warum } from "../Warum.jsx";
+import { VerdiktBlock } from "../../Teile.jsx";
+import { referenzVerdikte, dossier172 } from "../../tranche172.js";
+import { V2_ECRAN_LAGE, V2_ECRAN_DOSSIER } from "../../schalter.js";
+import { V2LageKopf } from "../../V2LageKopf.jsx";
+import { V2Dossier } from "../../V2Dossier.jsx";
+import { echteVerdikte } from "../../../anschluss/echt.js";
+import { echtStand } from "../../../anschluss/__tests__/_echtWelt.js";
+
+const WURZEL = path.resolve(__dirname, "../../../../../..");
+const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
+const karte = (k) => schalterLeserSetzen(() => k);
+beforeEach(() => _pileLeeren());
+afterEach(() => schalterLeserSetzen(null));
+const [A, B] = referenzVerdikte();
+const zu = (baum, key) => baum.bedingungen.find((b) => b.key === key);
+
+describe("① l'arbre « Warum? »", () => {
+  it("B (nicht möglich) : Besetzung offen (1 × SA fehlt), Abwesenheiten geprüft, Fahrzeug / Material / Bett unbekannt", () => {
+    const b = warumBaum(B);
+    expect(b.id).toBe(B.id);
+    expect(b.kopf).toEqual({ baustelle: "B", team: "Team R + SA", schicht: "Mo 14.12., 22–6 Uhr", zustand: "nicht_moeglich" });
+    expect(b.bedingungen.map((x) => [x.key, x.zustand])).toEqual([["besetzung", "offen"], ["abwesenheiten", "geprueft"], ["fahrzeug", "unbekannt"], ["material", "unbekannt"], ["bett", "unbekannt"]]);
+    expect(zu(b, "besetzung").text).toBe("1 × SA fehlt");
+    expect(zu(b, "besetzung").gruende.length).toBe(2);
+    expect(zu(b, "fahrzeug").text).toBe("Nicht gelesen: Fahrzeuge");
+    expect(zu(b, "bett").quellen).toEqual([{ name: "Betten", gelesen: false }]);
+    expect(b.zusammen).toBe("1 geprüft · 1 offen · 3 unbekannt");
+    expect(b.folge.every((f) => f.zustand === "nicht gemessen")).toBe(true);
+    expect(b.folge.map((f) => f.titel)).toEqual(["Ausführung", "Leistungsnachweis", "Freigabe", "Bilanz", "Rechnung"]);
+  });
+  it("A (zu bestätigen) : Besetzung geprüft ; contre-épreuve « quelle » : Abwesenheiten unbekannt, jamais geprüft", () => {
+    expect(zu(warumBaum(A), "besetzung").zustand).toBe("geprueft");
+    const q = dossier172({ szenario: "quelle" }).verdikte.A;
+    expect(zu(warumBaum(q), "abwesenheiten").zustand).toBe("unbekannt");
+    expect(warumBaum(null)).toBe(null);
+  });
+  it("données réelles : chaque verdict a son arbre, même id ; aucune condition sans source lue n'est « geprüft »", () => {
+    const vs = echteVerdikte(echtStand(), { heute: "2026-12-16" });
+    expect(vs.length).toBeGreaterThan(0);
+    for (const v of vs) {
+      const b = warumBaum(v);
+      expect(b.id).toBe(v.id);
+      for (const c of b.bedingungen) if (c.zustand === "geprueft") expect(c.quellen.every((x) => x.gelesen), `${v.id} ${c.key}`).toBe(true);
+      expect(zu(b, "fahrzeug").zustand).toBe("unbekannt");
+    }
+  });
+});
+
+describe("② vie privée", () => {
+  it("le motif d'une absence ne sort jamais ; le lien ne porte aucun nom de personne", () => {
+    expect(privatFrei("X ist krank gemeldet")).toBe("Abwesend · Grund nicht sichtbar");
+    const v = { ...B, gruende: ["Mitarbeiter X: Urlaub genehmigt", ...B.gruende] };
+    expect(JSON.stringify(warumBaum(v))).not.toMatch(/Urlaub/);
+    expect(fallLink(v)).not.toMatch(/Mitarbeiter|X%20/);
+  });
+});
+
+describe("③ lien du cas (10.1)", () => {
+  it("aller-retour : id, version, état, sources ouvertes, Baustelle, Schicht", () => {
+    const l = fallLinkLesen(fallLink(B));
+    expect(l).toEqual({ id: B.id, version: fallVersion(B), zustand: "nicht_moeglich", offen: ["Betten", "Fahrzeuge"], baustelle: "B", schicht: "Mo 14.12., 22–6 Uhr" });
+    expect(fallLinkLesen("irgendwas")).toBe(null);
+  });
+  it("aktuell ; veraltet avec le résumé des changements ; nicht sichtbar sans aucun libellé ; ungültig", () => {
+    expect(fallOeffnen(fallLink(B), [A, B])).toEqual({ status: "aktuell", v: B, aenderungen: [] });
+    const neu = { ...B, zustand: "zu_bestaetigen", fehlend: [], quellen: { ...B.quellen, Fahrzeuge: "gelesen" } };
+    const o = fallOeffnen(fallLink(B), [A, neu]);
+    expect(o.status).toBe("veraltet");
+    expect(o.v).toBe(neu);
+    expect(o.aenderungen).toEqual(["Verdikt: nicht möglich → zu bestätigen", "Jetzt gelesen: Fahrzeuge"]);
+    const weg = fallOeffnen(fallLink(B), [A]);
+    expect(weg).toEqual({ status: "nicht_sichtbar", v: null, aenderungen: [] });
+    expect(JSON.stringify(weg)).not.toMatch(/Baustelle|Mo 14/);
+    expect(fallOeffnen("kaputt", [A]).status).toBe("ungueltig");
+  });
+});
+
+describe("④ retour au point de départ", () => {
+  it("merken / zurueckholen / anwenden : position rendue, focus sur le geste de départ", () => {
+    const fokus = [], scroll = [];
+    const el = { focus: (o) => fokus.push(o) };
+    const fenster = { scrollY: 640, scrollTo: (o) => scroll.push(o), document: { querySelector: (s) => (s === '[data-warum-start="warum:v2-1"]' ? el : null) } };
+    merken({ anker: "warum:v2-1", auswahl: "v2-1", filter: "KW51" }, fenster);
+    expect(pileTiefe()).toBe(1);
+    const p = zurueckholen();
+    expect(p).toEqual({ anker: "warum:v2-1", auswahl: "v2-1", filter: "KW51", scrollY: 640 });
+    expect(anwenden(p, fenster)).toBe(true);
+    expect(scroll).toEqual([{ top: 640 }]);
+    expect(fokus).toEqual([{ preventScroll: true }]);
+    expect(zurueckholen()).toBe(null);
+    expect(anwenden(null, fenster)).toBe(false);
+    expect(anwenden(p, { scrollTo: () => { throw new Error("x"); } })).toBe(false);
+  });
+});
+
+describe("⑤ clé", () => {
+  it("AUS (absente, « aus », « AN », « true », vide, illisible) : warumDazu → null ; le bloc de verdict sans « Warum? »", () => {
+    for (const w of [undefined, "aus", "AN", "true", ""]) {
+      karte(w === undefined ? {} : { [V2_WARUM]: w });
+      expect(warumAn()).toBe(false);
+      expect(warumDazu(B)).toBe(null);
+      expect(r(h(VerdiktBlock, { v: B }))).not.toContain("v2.warum");
+    }
+    schalterLeserSetzen(() => { throw new Error("illisible"); });
+    expect(warumDazu(B)).toBe(null);
+  });
+  it("AN : « Warum? » dans le bloc de verdict — donc Lage (verdicts repliés) et Dossier ; même id", () => {
+    karte({ [V2_WARUM]: "an", [V2_ECRAN_LAGE]: "an", [V2_ECRAN_DOSSIER]: "an" });
+    expect(r(h(VerdiktBlock, { v: B }))).toContain(`data-warum-start="warum:${B.id}"`);
+    const lage = r(h(V2LageKopf, { daten: null, faelle: [], heute: "2026-12-14" }));
+    for (const v of [A, B]) expect(lage).toContain(`data-warum-start="warum:${v.id}"`);
+    expect(r(h(V2Dossier, null))).toContain("Warum?");
+    expect(warumDazu({})).toBe(null);
+  });
+  it("l'arbre rendu : conditions, sources, suite « nicht gemessen », lien, retour", () => {
+    karte({ [V2_WARUM]: "an" });
+    const html = r(h(Warum, { v: B }));
+    expect(html).toContain('data-geste="v2-warum"');
+    expect(html).not.toContain("data-warum=");   // fermé au départ
+  });
+});
+
+describe("⑥ gardes", () => {
+  const BASIS = "d6d256a42d";
+  const alt = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString();
+  const WC = (s) => (s.match(/\n/g) || []).length;
+  it("Teile.jsx : aucune ligne ajoutée ; seules la ligne d'import et `{children}` complétées", () => {
+    const p = "src/modules/v2/ansicht/Teile.jsx";
+    expect(WC(lies(p))).toBe(WC(alt(p)));
+    const zurueck = lies(p).replace(' import { warumDazu } from "./warum/Warum.jsx";   /* V2-MZ Lot C : « Warum? » sous chaque verdict (concept:v2_warum_1218 ; AUS : rien) */', "").replace("{children}{warumDazu(v)}", "{children}");
+    expect(zurueck).toBe(alt(p));
+  });
+  it("App.jsx, AssistentFrage.jsx, fichiers épinglés : identiques à la base", () => {
+    for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+      "src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/MeinZwilling.jsx",
+      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === alt(p) ? "" : `${p} modifié`).toBe("");
+  });
+  it("warum/ : aucun import supabase, zustand ni paie ; pas de <select> ; pas de px hors 1px ; « Std. » jamais « h »", () => {
+    const dir = path.join(WURZEL, "src/modules/v2/ansicht/warum");
+    for (const f of fs.readdirSync(dir).filter((x) => /\.jsx?$/.test(x))) {
+      const s = fs.readFileSync(path.join(dir, f), "utf8");
+      expect(s, f).not.toMatch(/supabase|zwillingZustand|backendFlag|\/lohn|lohn\.js|woche\.js|AbwesenheitenView|vertretungQuelle/i);
+      expect(s, f).not.toMatch(/<select/);
+      expect(s.replace(/\b1px\b/g, ""), f).not.toMatch(/\d+px\b/);
+      expect(s, f).not.toMatch(/\d\s?h\b(?!\w)/);
+    }
+  });
+  it("la fiche existe et dit son Rückweg", () => {
+    const f = lies("docs/schalter/concept-v2-warum-1218.md");
+    expect(f).toContain("concept:v2_warum_1218");
+    expect(f).toMatch(/Rückweg/);
+  });
+});

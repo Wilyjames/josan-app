@@ -10,7 +10,7 @@
 //  Données : l'état déposé par le relais du Wochenplan (appStand.js) ; calculs : echt.js (moteurs V2 en prod).
 //  Lecture seule : aucun bouton n'écrit, n'envoie, ne réserve ni n'affecte.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { fallStart } from "../ansicht/warum/adresse.js";
 import { tt } from "../../../i18n.js";
 import { V2Stil, NeuMarke, VerdiktChip, VerdiktBlock } from "../ansicht/Teile.jsx";
 import { datenWahl, v2EchteDatenAn } from "./schalter.js";
@@ -35,7 +35,7 @@ export function EchtWochenplan() {
   const stand = useAppStand();
   const L = useLeser();
   const d = useMemo(() => planSicht(L.darf.plan ? echterPlan(stand, { heute: heuteIso() }) : null, L), [stand, L]);
-  const [auf, setAuf] = useState(null);
+  const [auf, setAuf] = useState(() => fallStart((d.zeilen || []).map((x) => [x.id, x.verdikt && x.verdikt.id])));   // V2-MZ Lot C2 : lien ?v2fall= (concept:v2_warum_1218 ; AUS : null)
   const z = auf ? d.zeilen.find((x) => x.id === auf) : null;
   return (
     <section className="v2e" aria-label={tt("Wochenplan · Verdikte")} data-anker="v2.wochenplan.band" data-echt="">
