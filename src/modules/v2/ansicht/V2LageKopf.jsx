@@ -1,0 +1,59 @@
+// ============================================================
+//  V2 · ÉCRANS · V2LageKopf.jsx — le haut de la Lage (concept 10.2 ; maquette #lage ; décision 1 de la coordination :
+//  AU-DESSUS de l'ouverture actuelle, les deux visibles). Clé concept:v2_ecran_lage_1217 (AUS : rien, aucun calcul).
+//   ① une phrase, une valeur, une action : « 69 Std. noch zu klären » · « 211,5 von 280,5 Std. bestätigt » · 75,4 %
+//      · [Schichten prüfen] (ouvre « Unbestätigt », le module du maillon 3) — chiffres de la Lage elle-même ;
+//   ② dessous, replié : les verdicts de la première tranche (17.2), sur COPIE, mêmes ids que Wochenplan et Dossier,
+//      et « Dossier öffnen » (clé concept:v2_ecran_dossier_1217).
+//  Rien n'est écrit ni envoyé. Monté par leitstand/Leitstand.jsx (ligne existante complétée).
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { leitstandRechnen } from "../../zwillingRegler/leitstandPremium/modell.js";
+import { v2LageAn, v2DossierAn } from "./schalter.js";
+import { lageKopf } from "./lageKopf.js";
+import { referenzVerdikte, verdikteZaehlen } from "./tranche172.js";
+import { V2Stil, NeuMarke, KopieBand, VerdiktBlock } from "./Teile.jsx";
+import { V2Dossier } from "./V2Dossier.jsx";
+
+function Inhalt({ daten, faelle, heute, onGehZu }) {
+  const [dossier, setDossier] = useState(false);
+  const r = useMemo(() => { try { return leitstandRechnen(daten, faelle || [], heute, "woche"); } catch { return null; } }, [daten, faelle, heute]);
+  const k = useMemo(() => lageKopf(r ? r.kette : null), [r]);
+  const verdikte = useMemo(() => referenzVerdikte(), []);
+  const dossierAn = v2DossierAn();
+  return (
+    <section className="v2e" aria-label={tt("Lage · noch zu klären")} data-anker="v2.lage.kopf">
+      <V2Stil />
+      <div className="v2e-karte v2e-neu" data-held="">
+        <NeuMarke />
+        <div className="v2e-top">
+          <div className="v2e-stapel">
+            <p className="v2e-ueber">{tt("Lage · diese Woche")}</p>
+            <p className="v2e-satz" data-v2-satz="" {...(k.gemessen ? {} : { "data-ton": "ungemessen" })}>{tt(k.satz)}</p>
+            <p className="v2e-leise"><span className="v2e-zahl">{tt(k.zahl)}</span> · {k.quote === "nicht gemessen" ? tt("nicht gemessen") : k.quote} · {tt(k.folge)}</p>
+          </div>
+          <div className="v2e-reihe">
+            <button type="button" className="v2e-knopf" data-haupt="" data-geste="v2-schichten-pruefen" disabled={!onGehZu} title={onGehZu ? undefined : tt("Von hier aus lässt sich kein Bildschirm öffnen.")}
+              onClick={() => onGehZu && onGehZu({ view: "unbest", anker: null })}>{tt("Schichten prüfen")}</button>
+          </div>
+        </div>
+        <details data-v2-verdikte="">
+          <summary>{tt("Einsätze auf der Kopie")}: {tt(verdikteZaehlen(verdikte))}</summary>
+          <div className="v2e-stapel">
+            <KopieBand />
+            {verdikte.map((v) => <VerdiktBlock key={v.id} v={v} titel={`${tt("Baustelle")} ${v.baustelle} · ${v.tag} · ${tt(v.team)}`} />)}
+            {dossierAn ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" aria-expanded={dossier} data-geste="v2-dossier" onClick={() => setDossier(!dossier)}>{tt(dossier ? "Dossier schließen" : "Dossier öffnen: Zwei Baustellen, ein Mitarbeiter")}</button></div> : null}
+          </div>
+        </details>
+      </div>
+      {dossier && dossierAn ? <V2Dossier zu={() => setDossier(false)} /> : null}
+    </section>
+  );
+}
+
+/** Monté au-dessus de la Lage. Clé AUS : null, rien n'est calculé. */
+export function V2LageKopf(p) {
+  if (!v2LageAn()) return null;
+  return <Inhalt {...p} />;
+}
