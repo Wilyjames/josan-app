@@ -16,6 +16,7 @@
 //  Ce qui n'est pas fourni → « nicht gelesen », jamais 0. Rien n'est inventé.
 // ============================================================
 import KATALOG from "../ablaeufeV2_1216.gen.json";
+import { id1217, katalog1217Angereichert } from "../katalog1217.js";   // D1 : clé planspiel:katalog_1217_1218 (quellen.katalog1217 === true)
 import { adresseBauen, maAdresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js";
 import { kwVon } from "./kw.js";
 import { BUERO } from "../signale.js";   // = BUERO_LISTE de src/lib/vernetzung/leserRpc.js (non importable ici : tire Supabase ; le banc vérifie l'égalité)   // la KW : une seule source (PLANSPIEL-3, lesen/innen/kw.js)
@@ -84,9 +85,43 @@ export function linkVonSchirm(schirm, tabelle) {
 }
 
 /** Les Abläufe du catalogue d'un domaine (par id), sans ceux de la paie. Ordre du catalogue. */
-export function katalogAblaeufe(ids) {
+export function katalogAblaeufe(ids, quellen = null) {
+  if (istObj(quellen) && quellen.katalog1217 === true) return katalog1217Ablaeufe(ids);
   const k = new Map(liste(KATALOG && KATALOG.ablaeufe).map((a) => [a.id, a]));
   return ids.map((id) => k.get(id)).filter((a) => a && !IST_LOHN.test(txt(a.profil)) && !/lohn/i.test(a.id));
+}
+
+/** D1 (clé planspiel:katalog_1217_1218, quellen.katalog1217 === true) : les mêmes Abläufe, lus dans le catalogue 1217 (700, celui
+ *  du Steuerpult) par la table de passage (id1217). Un Ablauf 1217 garde ses ids 1216 (`alte`) et chaque pas ses numéros 1216
+ *  (`alt` : [[id 1216, nr]], même geste) : les objets et les « offen » que le domaine indexe en 1216 restent comptés.
+ *  Un id 1216 sans pendant (« ohne Gegenstück ») disparaît, jamais inventé ; la paie (profil lohn) reste dehors. */
+function katalog1217Ablaeufe(ids) {
+  const K = katalog1217Angereichert();
+  const neu = new Map(liste(K.ablaeufe).map((a) => [a.id, a]));
+  const alt = new Map(liste(KATALOG && KATALOG.ablaeufe).map((a) => [a.id, a]));
+  const out = new Map();
+  for (const id of ids) {
+    const n = id1217(id);
+    const a = n ? neu.get(n) : null;
+    if (!a) continue;
+    if (!out.has(n)) out.set(n, { ...a, alte: [] });
+    if (!out.get(n).alte.includes(id) && alt.has(id)) out.get(n).alte.push(id);
+  }
+  return [...out.values()].filter((a) => !IST_LOHN.test(txt(a.profil)) && !a.paie).map((a) => ({ ...a,
+    schritte: liste(a.schritte).map((s) => ({ ...s, alt: a.alte.map((x) => { const t = liste((alt.get(x) || {}).schritte).find((y) => y.gesteId === s.gesteId); return t ? [x, t.nr] : null; }).filter(Boolean) })) }));
+}
+
+/** Les objets d'un Ablauf : en 1217, la réunion de ceux de ses ids 1216 (null si aucun n'est lu). */
+function objekteVonAblauf(a, objekteVon) {
+  if (!Array.isArray(a.alte)) return objekteVon(a.id);
+  const teile = a.alte.map((x) => objekteVon(x)).filter(Array.isArray);
+  return teile.length ? [...new Set(teile.flat())] : null;
+}
+/** Les « offen » d'un pas : en 1217, la réunion de ceux de ses pas 1216 (même geste) ; aucun pas 1216 → null (« nicht gelesen »). */
+function offenVonSchritt(a, s, offenJeSchritt) {
+  if (!Array.isArray(a.alte)) return offenJeSchritt(a.id, s.nr);
+  const teile = liste(s.alt).map(([x, nr]) => offenJeSchritt(x, nr)).filter(Array.isArray);
+  return teile.length ? [...new Set(teile.flat())] : null;
 }
 
 /**
@@ -95,13 +130,13 @@ export function katalogAblaeufe(ids) {
  */
 export function ablaeufeBauen(ablaeufe, objekteVon, offenJeSchritt = () => null) {
   return ablaeufe.map((a) => {
-    const ob = objekteVon(a.id);
+    const ob = objekteVonAblauf(a, objekteVon);
     return {
       ablaufId: a.id,
       name: txt(a.name),
       laufend: Array.isArray(ob) ? ob.length : NICHT_GELESEN,
       schritte: liste(a.schritte).filter((s) => !IST_LOHN.test(txt(s.gesteId)) && !IST_LOHN.test(txt(s.titel))).map((s) => {
-        const o = offenJeSchritt(a.id, s.nr);
+        const o = offenVonSchritt(a, s, offenJeSchritt);
         return { nr: s.nr, titel: txt(s.titel), offen: Array.isArray(o) ? o.length : NICHT_GELESEN };
       }),
       objekte: Array.isArray(ob) ? [...ob].sort() : [],
@@ -116,7 +151,7 @@ export function gestenBauen(ablaeufe, tabelle, objekteVon) {
     for (const s of liste(a.schritte)) {
       const id = txt(s.gesteId);
       if (!id || IST_LOHN.test(id) || IST_LOHN.test(txt(s.titel))) continue;   // paie : aucun geste de Lohnabzug / Lohn
-      const ob = objekteVon(a.id);
+      const ob = objekteVonAblauf(a, objekteVon);
       const g = gesehen.get(id) || { gesteId: id, titel: txt(s.titel), link: linkVonSchirm(s.schirm, tabelle), fuer: new Set() };
       if (Array.isArray(ob)) for (const o of ob) g.fuer.add(o);
       gesehen.set(id, g);

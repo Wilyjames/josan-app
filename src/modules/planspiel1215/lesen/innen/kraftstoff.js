@@ -172,7 +172,7 @@ export function lesenInnenKraftstoff(quellen = {}, { profil = null, heute = null
   for (const id of ["kraftstoff_ablauf_nachfassen", "kraftstoff_ablauf_postfach_tankbeleg", "kraftstoff_ablauf_lexoffice",
     "d1_app_kraftstoff_auswertung", "d1_ma_b3_tank_notfall", "d2_ln_tankbeleg"]) imAblauf.set(id, null);
 
-  const kat = katalogAblaeufe(ABLAUF_IDS);
+  const kat = katalogAblaeufe(ABLAUF_IDS, quellen);
   const objVon = (aid) => imAblauf.get(aid);
   const signalObjekt = (e) => (txt(e.anfrageId) ? `anfrage:${txt(e.anfrageId)}` : txt(e.objektId) || null);
 

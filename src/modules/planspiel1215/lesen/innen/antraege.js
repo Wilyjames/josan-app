@@ -97,7 +97,7 @@ export function lesenInnenAntraege(quellen = {}, { profil = null, heute = null, 
     imAblauf.set("d1_app_antrag_entscheidung", ab.entscheidung);
   }
   // les pas de paie du catalogue (« Vorschuss beantragen ») ne sortent pas non plus, ni leurs gestes
-  const kat = katalogAblaeufe(ABLAUF_IDS).map((x) => ({ ...x, schritte: liste(x.schritte).filter((s) => !PAIE.test(`${txt(s.titel)} ${txt(s.gesteId)}`)) }));
+  const kat = katalogAblaeufe(ABLAUF_IDS, quellen).map((x) => ({ ...x, schritte: liste(x.schritte).filter((s) => !PAIE.test(`${txt(s.titel)} ${txt(s.gesteId)}`)) }));
   const objVon = (aid) => imAblauf.get(aid);
   const sichtbar = new Set(objekte.map((o) => o.id));
   const signalObjekt = (e) => { const id = txt(e.antragId) ? `antrag:${txt(e.antragId)}` : txt(e.objektId) || null; return id && (!id.startsWith("antrag:") || sichtbar.has(id)) ? id : null; };

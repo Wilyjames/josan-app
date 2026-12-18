@@ -88,7 +88,7 @@ export function lesenInnenVerwaltung(quellen = {}, { profil = null, heute = null
   }
   const imAblauf = new Map(ABLAUF_IDS.map((id) => [id, null]));
   if (V && g) imAblauf.set("d1_app_nachweis_verwaltung", ab.nachweis);
-  const kat = katalogAblaeufe(ABLAUF_IDS);
+  const kat = katalogAblaeufe(ABLAUF_IDS, quellen);
   const objVon = (aid) => imAblauf.get(aid);
   const aus = {
     domaene: DOMAENE, titel: "Verwaltung und Dokumente",

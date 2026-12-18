@@ -86,7 +86,7 @@ export function lesenInnenUnterkunft(quellen = {}, { profil = null, heute = null
 
   const imAblauf = new Map(ABLAUF_IDS.map((id) => [id, null]));   // sans objet lisible ici : « nicht gelesen »
   imAblauf.set("unterkunft_ablauf_belegung", belegungIds);
-  const kat = katalogAblaeufe(ABLAUF_IDS);
+  const kat = katalogAblaeufe(ABLAUF_IDS, quellen);
   const objVon = (aid) => imAblauf.get(aid);
   const aus = {
     domaene: DOMAENE, titel: "Unterkunft",

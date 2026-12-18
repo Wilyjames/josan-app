@@ -65,7 +65,7 @@ const istAbwesend = (z) => z.abwesend === true || /abwesen|urlaub|krank/i.test(t
  * Une ligne par Baustelle qui a une Schicht dans la KW (objekte, forme du contrat) + links « baustelle:<id> ».
  * Mêmes sources, même liste blanche, aucun nom de personne (des nombres seulement). Mitarbeiter (selbst) : ses Baustellen.
  */
-function baustellenUebersicht(Q, { b, h, g, selbst, nein }) {
+function baustellenUebersicht(Q, { b, h, g, selbst, nein, roh = null }) {
   const s = txt(selbst);
   const buero = BUERO.includes(b);
   if (!buero && !(b === "mitarbeiter" && s)) return nein;
@@ -93,7 +93,7 @@ function baustellenUebersicht(Q, { b, h, g, selbst, nein }) {
     ["d1_app_wochenplan_aufbauen", schW ? objekte.filter((o) => o.werte.luecken > 0).map((o) => o.id) : null],
     ["d1_app_kasten_ausstatten", schW ? objekte.map((o) => o.id) : null],
   ]);
-  const kat = katalogAblaeufe([...imAblauf.keys()]);
+  const kat = katalogAblaeufe([...imAblauf.keys()], roh);
   const objVon = (aid) => imAblauf.get(aid) ?? null;
   const kwNr = g ? Number(g.kw.slice(-2)) : null;
   return {
@@ -118,7 +118,7 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
   const h = tag(heute);
   const g = kwGrenzen(kw || (h ? kwVon(h) : null));
   const Q = Object.fromEntries(QUELLEN.map((k) => [k, quelle(q, k)]));
-  if (!id) return baustellenUebersicht(Q, { b, h, g, selbst, nein });
+  if (!id) return baustellenUebersicht(Q, { b, h, g, selbst, nein, roh: q });
   const meine = (k) => (Q[k] ? Q[k].filter((z) => txt(z.baustelle) === id) : null);
   const inW = (z) => !!g && inKw(tag(z.datum), g);
 
@@ -226,7 +226,7 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
     ["d2_ln_pruefung", Array.isArray(ln) ? dokIds(ln.filter((z) => !/gepr|akzept|erledigt/i.test(txt(z.status))), "ln") : null],
   ]);
   if (Array.isArray(ketten)) for (const k of ketten) if (k.modellId) imAblauf.set(k.modellId, [...(imAblauf.get(k.modellId) || []), `kette:${k.ketteId}`]);
-  const kat = katalogAblaeufe([...imAblauf.keys()]);
+  const kat = katalogAblaeufe([...imAblauf.keys()], q);
   const objVon = (aid) => imAblauf.get(aid) ?? null;
   const ablaeufe = ablaeufeBauen(kat, objVon);
   const gesten = gestenBauen(kat, SCHIRME, objVon);

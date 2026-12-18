@@ -219,7 +219,7 @@ export function lesenInnenMaterial(quellen = {}, { profil = null, heute = null, 
     "material_ablauf_ma_rueckgabe", "material_ablauf_verlust", "material_ablauf_miete", "material_ablauf_austritt",
     "d1_app_material_planen", "d1_app_material_woche", "d1_app_material_lager", "d4_verwaltung_psa_ausgabe"]) imAblauf.set(id, null);
 
-  const kat = katalogAblaeufe(ABLAUF_IDS);
+  const kat = katalogAblaeufe(ABLAUF_IDS, quellen);
   const objVon = (aid) => imAblauf.get(aid);
   const signalObjekt = (e) => (txt(e.artikelId) ? `artikel:${txt(e.artikelId)}` : txt(e.objektId) || null);
 

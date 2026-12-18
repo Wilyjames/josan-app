@@ -1,0 +1,74 @@
+{
+ "modus": "trocken (vite local, données inventées)",
+ "am": "2026-12-18T22:11:27.317Z",
+ "n": 10,
+ "A": {
+  "n": 10,
+  "verloren": 0,
+  "medianMs": 2028,
+  "p90Ms": 2033,
+  "maxMs": 2033,
+  "werteMs": [
+   2028,
+   2029,
+   2027,
+   2033,
+   2031,
+   2033,
+   2031,
+   2019,
+   2018,
+   2018
+  ],
+  "ziel": "≤ 5000 ms (visé 3–5 s ; plus court = mieux)",
+  "ok": true
+ },
+ "B": {
+  "je": {
+   "baustelle": {
+    "medianMs": 45,
+    "maxMs": 46
+   },
+   "baustellen": {
+    "medianMs": 46,
+    "maxMs": 46
+   },
+   "mitarbeiter": {
+    "medianMs": 29,
+    "maxMs": 43
+   },
+   "wochenplan": {
+    "medianMs": 45,
+    "maxMs": 62
+   },
+   "profilChefin": {
+    "medianMs": 93,
+    "maxMs": 96
+   },
+   "profilEinsatzleiter": {
+    "medianMs": 78,
+    "maxMs": 94
+   }
+  },
+  "maxMs": 96,
+  "ziel": "≤ 1500 ms",
+  "ok": true
+ },
+ "C": {
+  "vorMb": 24.33,
+  "nachMb": 26.94,
+  "deltaMb": 2.61,
+  "ziel": "≤ 10 Mo",
+  "ok": true
+ },
+ "D": {
+  "fehler": 0,
+  "liste": [],
+  "ok": true
+ },
+ "E": {
+  "fremdeHosts": [],
+  "ok": true
+ },
+ "ok": true
+}

@@ -16,6 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { katalogGepostet } from "./deltas-1218.mjs";   // ROUGES 1218
 const WURZEL = process.cwd();
 import { motorKatalog } from "../../src/lib/zwilling/motorId1217.js";
 const NEU = motorKatalog(JSON.parse(fs.readFileSync(path.join(WURZEL, "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json"), "utf8")));   // C8 17.12 : ids moteur (≤ 40) pour les 8 ids longs
@@ -40,13 +41,18 @@ export function zeilen() {
   return out;
 }
 
+/** ROUGES 1218 : le catalogue tel que 20261216400000 (EN PROD) l'a posé = le code + les lignes retirées depuis par un delta
+ *  (scripts/adapt-jumeau-1216/deltas-1218.mjs). Le générateur de cette migration posée le lit ; une base neuve porte le code
+ *  (zeilen()) une fois les deltas joués. */
+export function zeilenGepostet() { return katalogGepostet(zeilen()).zeilen; }
+
 export function migration() {
-  const z = zeilen();
+  const z = zeilenGepostet();
   const werte = z.map((r) => `  (${q(r.ablauf_id)}, ${q(r.ablauf_name)}, ${r.nr}, ${q(r.titel)}, ${q(r.profil)}, ${arr(r.auch)}, ${r.frist_werktage == null ? "null" : r.frist_werktage})`).join(",\n");
   return `-- =============================================================================
 -- ADAPT-JUMEAU-2 (16.12.2026) — le catalogue des Abläufe tiré du code, côté serveur (clé concept:jumeau_ablaeufe_1216).
 -- GÉNÉRÉ par node scripts/adapt-jumeau-1216/katalog-sql.mjs — ne pas modifier à la main.
--- Source : src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json (${NEU.version || "v2-1216"}, ${NEU.ablaeufe.length} Abläufe, ${z.length} Schritte hors paie).
+-- Source : src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json (${NEU.version || "v2-1216"}, ${NEU.ablaeufe.length + katalogGepostet(zeilen()).ablaeufeDazu} Abläufe, ${z.length} Schritte hors paie).
 -- AUS (clé absente ou autre valeur) : chaque lecteur rend la réponse d'hier (8, null) ; rien d'autre ne lit cette table.
 -- Paie : aucun pas de paie n'est écrit (titre seul côté client, jamais joué). Inverse : supabase/rollback/${NAME}_inverse.sql
 -- =============================================================================

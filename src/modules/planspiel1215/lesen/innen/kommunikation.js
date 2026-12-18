@@ -78,7 +78,7 @@ export function lesenInnenKommunikation(quellen = {}, { profil = null, heute = n
   }
   const imAblauf = new Map(ABLAUF_IDS.map((id) => [id, null]));
   if (M && g) { imAblauf.set("d1_dispoteam_aufgabe_erledigen", ab.aufgabeOffen); imAblauf.set("d1_dispoteam_umfrage", ab.umfrage); }
-  const kat = katalogAblaeufe(ABLAUF_IDS);
+  const kat = katalogAblaeufe(ABLAUF_IDS, quellen);
   const objVon = (aid) => imAblauf.get(aid);
   return {
     domaene: DOMAENE, titel: "Kommunikation",
