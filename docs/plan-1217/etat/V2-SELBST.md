@@ -1,4 +1,4 @@
-# État V2-SELBST (fenêtre V2-SELBST, session_016ocQJZ6TZzFfqxxtqqzf8L) — branche reprise/v2-selbst5-1218
+# État V2-SELBST (fenêtre V2-SELBST, session_016ocQJZ6TZzFfqxxtqqzf8L) — branche reprise/vitesse-1218 (avant : reprise/v2-selbst5-1218)
 
 Mis à jour : 18.12.2026 (voir horodatage du commit).
 
@@ -52,16 +52,18 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   Banc Chromium : buendeln local (imports dynamiques externes, comme ecrans-172) — anschluss/QuellenBand.jsx (V2-RACCORD,
   via Teile.jsx) fait import() et casse l'IIFE du buendeln commun de _chromium.js.
 
-## PRÉSENT — LOT 5 PRÊT reprise/v2-selbst5-1218 (code 4a89c4aaba)
-- Verts UTC+Berlin : selbst-faelle 32, chromium 4 (captures selbst-libell-*), krise-selbst 22, libellen 8, registre 6,
-  design.klassen 7. Tout src/modules/v2 (80 fichiers) × 2 fuseaux : 72 verts ; 8 rouges TOUS HÉRITÉS (rejoués sur la base
-  533fe87f9c et sur la fusion a61f38b795, avant mon code) :
-  · keine-paie 158/159 : ansicht/terrain/maEcht.js (V2-TERRAIN) — rouge sur la base ;
-  · ecrans-echt, lot7-fortschritt, terrain-1218, r34-ecrans, lage-voll (chromium) : « IIFE … code-splitting » du buendeln
-    commun (_chromium.js) depuis anschluss/QuellenBand.jsx (import()) ; remède : buendeln local à imports dynamiques externes ;
-  · sicht-1218 ④ : ansicht/lage/V2LageVoll.jsx lit echt/lage hors LAUF_LESER — arrive avec la fusion de v2-terrain-3 ;
-  · zeit.test : garde « hors v2 n'importe v2 » (ROUGES).
-- Build factice 142 assets, 0 hôte. Générés : scripts relancés, aucun écart.
+- LOT 5 PRÊT reprise/v2-selbst5-1218 30ca9bc1e2 (code 4a89c4aaba).
+
+## PRÉSENT — LOT VITESSE (ordre coordination 18.12, Chefin « ultra rapide, surtout au démarrage »), reprise/vitesse-1218
+- Base origin/reprise/pose-1217-k 104d32ce51. Bancs : scripts/vitesse-1218/ (messen.mjs = build réel, double PGlite servi en
+  HTTP, CPU x4 + Fast 3G, 390/1280, 275 clés de prod ; analyse/graphe/schnitte = ce qui entre dans le démarrage).
+- MESURE-AVANT.md écrit (docs/plan-1217/vitesse/) : connexion interactive 36-40 s, menu 6,2-6,8 s, calme 126 s, 317-323
+  requêtes (158 vraies + 158 pré-vols CORS), écrans jamais calmes sous Fast 3G.
+- Lot 1 (JS du démarrage) en tests : relais pontLaden.js (pont.js, clé AUS en prod, hors du démarrage : -241 Ko gz) ; bande
+  Zwilling + hôtes f5b à la demande par redirection au BUILD (VITE_PERF_VITESSE_1218, build-schalter.json ; App.jsx intouché) ;
+  après connexion 3815 -> 3524 Ko gz. Banc même résultat src/__tests__/vitesse-1218/faul-hosts.test.jsx 12/12.
+- Ensuite : mesure APRÈS lot 1, PRÊT ; lot 2 = requêtes (lectures en double simultanées plan_wochen/kv_zeilen/app_state_eigen,
+  écritures du jumeau au démarrage).
 
 ## FUTUR
 - Envoyer LOT 5 PRÊT à la coordination. Reste (étude) : R0 point 5, compter les dossiers LN de la Vernetzung.
