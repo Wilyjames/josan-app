@@ -14,9 +14,9 @@
 //  qui observent gardent leur propre état. Rien n'est écrit : l'appelant (anschluss, compte 1) écrit s'il le veut.
 //  Clé concept:v2_signal_zyklus_1219 AUS → personne n'importe ce fichier, sortie identique.
 //  Lohn/Projekte : manuell, auf Wunsch des Chefs — un dossier `geld` (rechnung) ne reçoit aucune marque déduite.
-//  PUR : importe ../ausfuehrung/wirkung.js (pur).
+//  PUR : importe ./wirkungRegeln.js (voisin pur, C2-ZYKLUS-PUR : plus aucun import d'ausfuehrung/, règle 1b.4).
 // ============================================================
-import { aktionUndErgebnis, NIVEAUX } from "../ausfuehrung/wirkung.js";
+import { aktionUndErgebnis, NIVEAUX } from "./wirkungRegeln.js";
 
 export const ZYKLUS_SCHALTER = "concept:v2_signal_zyklus_1219";
 
