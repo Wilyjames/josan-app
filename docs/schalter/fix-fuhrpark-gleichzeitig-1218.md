@@ -1,0 +1,27 @@
+# fix:fuhrpark_gleichzeitig_1218
+
+**Clé** : `read_from["fix:fuhrpark_gleichzeitig_1218"]` = "an" (AUS par défaut), lue dans l'app par `schalterAn`
+(`src/modules/fuhrpark/gleichzeitig.js`). Aucune migration.
+Rückweg : clé AUS → le formulaire n'envoie pas la valeur ouverte des Einstellungen, le repository ne compare rien,
+la question n'est jamais montée : l'app fait ce qu'elle faisait avant, à l'octet près pour le magasin (banc « AUS »).
+
+**Le défaut** (vu à sec par RACCORD, recette r7, 18.12.2026) : deux onglets ouvrent le même réglage du Fuhrpark, par
+exemple « Auto l/100 km » ou un champ d'un Fahrzeug. A enregistre, puis B enregistre : la valeur de B écrase celle de A,
+sans aucun message. La reprise CAS de `storage.js` relisait bien l'état frais, mais la mutation rejouée recopiait la
+saisie de B telle quelle.
+
+**Ce que fait la clé** : la saisie porte la fiche telle qu'ouverte (`vorher`). Pour chaque champ :
+- je ne l'ai pas touché → la valeur enregistrée reste (fusion par champ ; pour les Einstellungen, c'est nouveau :
+  avant, B remettait aussi le Bus de A) ;
+- seul moi l'ai changé → ma valeur s'écrit ;
+- nous l'avons changé tous les deux vers deux valeurs différentes → **rien ne s'écrit**. L'écran montre « Gleichzeitig
+  geändert » avec les deux valeurs et « Meine behalten / Die andere behalten », comme au Wochenplan. La dernière
+  réponse renvoie l'écriture.
+Un nombre se compare en valeur : 9,4 et 9.4 sont la même valeur, ce n'est pas un conflit.
+
+**Portée** : Fahrzeug (formulaire « Fahrzeug speichern », et aussi ADAC et TÜV, qui passent déjà `vorher` ; ces deux-là
+reçoivent le message en toast) et Einstellungen Verbrauch Auto/Bus. Material et Unterkunft : selon le banc à sec de
+RACCORD.
+
+**Banc** : `src/modules/fuhrpark/__tests__/gleichzeitig-1218.test.jsx` (AUS = comme avant ; AN = question, choix,
+fusion, 9,4 / 9.4).
