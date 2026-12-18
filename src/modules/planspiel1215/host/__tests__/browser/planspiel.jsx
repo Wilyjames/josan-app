@@ -1,11 +1,11 @@
 // ============================================================
 //  PLANSPIEL 1215 · SCÈNE DU BANC NAVIGATEUR (planspiel-1215-browser.test.js). « Mein Zwilling » d'hier remplacé par un
 //  bloc témoin (l'écran réel lit le serveur) ; la porte, la ville et la feuille de l'app sont les vraies.
-//  ?an=1 : clé AN ; ?pult=1 : clé du pupitre AN ; ?live=1 : clé du pouls AN ; ?p=<profil> : le profil de la connexion ; ?dark=1 : sombre. DONNÉES INVENTÉES (l'Übungswelt de la ville).
+//  ?an=1 : clé AN ; ?pult=1 : clé du pupitre AN ; ?live=1 : clé du pouls AN ; ?bau=1 : clé des Baustellen AN (semaines, projets, carnet inventés) ; ?p=<profil> : le profil de la connexion ; ?dark=1 : sombre. DONNÉES INVENTÉES (l'Übungswelt de la ville).
 // ============================================================
 import { createRoot } from "react-dom/client";
 import { css } from "../../../../../styles.js";
-import { setDemo } from "../../../../../lib/storage.js";
+import { setDemo, sSet } from "../../../../../lib/storage.js";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { _readFromFuerBank } from "../../../../../data/backendFlag.js";
 import { mitPlanspiel } from "../../PlanspielTor.jsx";
@@ -15,7 +15,7 @@ setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 // ?pult=1 (PUPITRE 1217) : clé planspiel:pupitre_1217 AN aussi — Steuerpult sous la ville, ville sans les anciens Abläufe (app.ohneAlt)
 // ?live=1 (JUMEAU LIVE 1218 · E2) : clé planspiel:jumeau_live_1218 AN aussi — le pouls et son bandeau
-const karte = q.get("an") === "1" ? { "concept:planspiel_1215": "an", ...(q.get("pult") === "1" ? { "planspiel:pupitre_1217": "an" } : {}), ...(q.get("live") === "1" ? { "planspiel:jumeau_live_1218": "an" } : {}) } : {};
+const karte = q.get("an") === "1" ? { "concept:planspiel_1215": "an", ...(q.get("pult") === "1" ? { "planspiel:pupitre_1217": "an" } : {}), ...(q.get("live") === "1" ? { "planspiel:jumeau_live_1218": "an" } : {}), ...(q.get("bau") === "1" ? { "planspiel:baustellen_1218": "an" } : {}) } : {};
 schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 const Gestern = () => <section className="tb-modul tb-mz" data-anker="mein-zwilling"><h2>Mein digitaler Zwilling</h2><p className="tb-hinweis">Was heute über deine Funktionen bei dir liegt.</p></section>;
@@ -23,7 +23,24 @@ const Gestern = () => <section className="tb-modul tb-mz" data-anker="mein-zwill
 const SCHRITTE = [{ name: "Wochenplan-Bestätigung", nr: 2, anzahl: 5, titel: "Wochenplan senden", frist: "2026-12-16" }, { name: "Krankmeldung oder Absage", nr: 1, anzahl: 4, titel: "Ersatz vorschlagen", frist: "2026-12-15" }];
 // les lectures existantes : inventées (Gesamt-Soll 88 %, Selbstständigkeit Stufe 2, les droits du serveur selon le profil)
 const PROFIL = q.get("p") || "einsatzleiter", LEITUNG = PROFIL === "chefin" || PROFIL === "master";
+// ?bau=1 (BAUSTELLEN 1218) : quatre semaines du plan autour d'aujourd'hui (Baustellen et personnes inventées), un projet pour la
+// Leitung, le carnet des Stammdaten (deux noms ; les adresses ne doivent jamais apparaître dans la ville)
+const BAU = q.get("bau") === "1";
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const montag = (k) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + k * 7); return iso(d); };
+const tagLeer = (sid, uhrzeit) => ({ uhrzeit, kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "", sid });
+const block = (kw, nr, titel, tage, personen) => ({ titles: Array.from({ length: 7 }, (_, i) => (tage.includes(i) ? titel : "")), days: Array.from({ length: 7 }, (_, i) => tagLeer(`${kw}-${nr}-${i}`, tage.includes(i) ? "07:00-15:30" : "")),
+  pers: personen.map((n) => ({ perDay: Object.fromEntries(tage.map((t) => [t, { gemeldet: n, funktion: "150" }])) })) });
+const PERS = ["Person A (erfunden)", "Person B (erfunden)", "Person C (erfunden)"];
+const woche = (k) => { const kw = `W${k + 3}`, b = [];
+  b.push(block(kw, 0, "Nordring 12 (erfunden)", [0, 1, 2], PERS.slice(0, 2)));
+  if (k === 0) { b.push(block(kw, 1, "Westhafen (erfunden)", [3], PERS.slice(2))); for (let n = 1; n <= 18; n += 1) b.push(block(kw, n + 1, `Baustelle ${String(n).padStart(2, "0")} (erfunden)`, [n % 5], [PERS[n % 3]])); }
+  if (k === -2 || k === 1) b.push(block(kw, 30, "Ostbrücke (erfunden)", [1, 2], PERS.slice(1)));
+  return { tag: `${kw}-erfunden`, monday: montag(k), blocks: b }; };
+const LEITSTAND = BAU ? { weeks: [-2, -1, 0, 1].map(woche), projekte: LEITUNG ? [{ id: "p1", titel: "Projekt Nord (erfunden)", baustellen: ["Nordring 12 (erfunden)", "Südtor (erfunden)"] }] : [], lvMeldungen: LEITUNG ? [] : null } : null;
+if (BAU) sSet("app:stammdaten", { baustellenAdr: { "Nordring 12 (erfunden)": "Musterweg 1, 12345 Musterstadt (erfunden)", "Altstadt (erfunden)": "Beispielplatz 2 (erfunden)" }, lohnsaetze: { 150: 99.99 } });
 const laden = async () => ({
+  ...(BAU ? { leitstand: LEITSTAND } : {}),
   soll: { soll: [{ ziel: "gesamt", wert: 0.88, einheit: "anteil" }], darf_regeln: LEITUNG },
   regler: { fristen: [], matrix: [], darf_regeln: LEITUNG },
   selbst: { global: 2, bereiche: [], darf: PROFIL === "chefin" },
