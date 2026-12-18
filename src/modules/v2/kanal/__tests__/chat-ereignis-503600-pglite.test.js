@@ -58,7 +58,8 @@ describe("concept 12.1 · ① le fichier", () => {
     expect([...code.matchAll(/create or replace function public\.(\w+)\(/g)].map((m) => m[1]))
       .toEqual(["zwilling_chat_ereignis_an", "zwilling_ereignis_profile", "zwilling_ereignis_titel"]);
     expect(code).not.toMatch(/zwilling_ereignis_melden\s*\(|garde\s*\(\)\s*returns|grant\s+execute[^;]*\bto\s+[^;]*\b(anon|authenticated)\b/i);
-    expect(INV.replace(/--[^\n]*/g, "")).not.toMatch(/\b(delete|truncate|drop)\b|\balter\s+table\b/i);
+    // C2-RELECTURE-SQL-C2 (19.12) : un seul drop permis, la fonction-clé de ce fichier (l'inverse ne laisse rien)
+    expect(INV.replace(/--[^\n]*/g, "").replace("drop function if exists public.zwilling_chat_ereignis_an();", "")).not.toMatch(/\b(delete|truncate|drop)\b|\balter\s+table\b/i);
   });
   it("profile et titel = le corps de 170000 au caractère près + la seule clause chat_problem ; mêmes droits", () => {
     for (const f of ["zwilling_ereignis_profile", "zwilling_ereignis_titel"]) {

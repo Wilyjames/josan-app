@@ -15,8 +15,16 @@ export const DIMENSIONEN = Object.freeze([
   { key: "datenqualitaet", titel: "Datenqualität", einheit: "%", gueltig: anteil },
 ]);
 
-const fmt = (d, x) => (d.key === "datenqualitaet" ? `${Math.round(x * 100)} %` : `${String(Math.round(x * 10) / 10).replace(".", ",")} ${d.einheit}`);
-const diff = (d, x) => (d.key === "datenqualitaet" ? `${x >= 0 ? "+" : "−"}${Math.abs(Math.round(x * 100))} Prozentpunkte` : `${x >= 0 ? "+" : "−"}${String(Math.abs(Math.round(x * 10) / 10)).replace(".", ",")} ${d.einheit}`);
+// C2-RELECTURE-C2-MOTEURS (I25) : la variation affichée = valeur affichée après − valeur affichée avant (en dixièmes ou en
+// points entiers). Avant, la différence brute était arrondie à part : « 13 % → 12 % (−0 Prozentpunkte) », baisse de 0,25 Std.
+// dite « −0,2 » et hausse de 0,25 dite « +0,3 », égalité dite « +0 ». Les variations nettes gardent le même texte.
+const stufen = (d, x) => (d.key === "datenqualitaet" ? Math.round(x * 100) : Math.round(x * 10));   // points %, ou dixièmes
+const fmt = (d, x) => (d.key === "datenqualitaet" ? `${stufen(d, x)} %` : `${String(stufen(d, x) / 10).replace(".", ",")} ${d.einheit}`);
+const diff = (d, r, a) => {
+  const s = stufen(d, a) - stufen(d, r);
+  const z = s > 0 ? "+" : s < 0 ? "−" : "±";
+  return d.key === "datenqualitaet" ? `${z}${Math.abs(s)} Prozentpunkte` : `${z}${String(Math.abs(s) / 10).replace(".", ",")} ${d.einheit}`;
+};
 
 /**
  * @param {{ referenz?: object|null, aktuell?: object|null }} e — chacun { auftragsvolumen?, projektumfang?, datenqualitaet? }
@@ -31,7 +39,7 @@ export function bilanzKontext({ referenz = null, aktuell = null } = {}) {
         text: `${d.titel}: ${NICHT} (${r === null ? "Referenzzeitraum" : "aktueller Zeitraum"} nicht gelesen)` };
     }
     return { key: d.key, titel: d.titel, stand: "gemessen", referenz: r, aktuell: a, veraenderung: a - r,
-      text: `${d.titel}: ${fmt(d, r)} → ${fmt(d, a)} (${diff(d, a - r)})` };
+      text: `${d.titel}: ${fmt(d, r)} → ${fmt(d, a)} (${diff(d, r, a)})` };
   });
   return { zeilen, hinweis: "Kennzahlen nur zusammen mit diesen Veränderungen lesen: mehr Volumen, mehr Projekte oder bessere Daten erklären einen Teil der Abweichung." };
 }

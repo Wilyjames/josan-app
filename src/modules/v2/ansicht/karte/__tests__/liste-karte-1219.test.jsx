@@ -76,7 +76,10 @@ describe("concept 10.2 « Liste oder Karte » · ① modèle", () => {
 describe("concept 10.2 « Liste oder Karte » · ② clé AUS = hôte identique à l'octet", () => {
   it("le rendu de la Lage clé AUS = le rendu du V2LageVoll.jsx d'avant (même props)", async () => {
     const tmp = path.join(WURZEL, "src/modules/v2/ansicht/lage/.basis-liste-karte-1219.tmp.jsx");
-    fs.writeFileSync(tmp, basis(HOST));
+    // C2-INTEGRATION : d'autres lots complètent aussi V2LageVoll (audit-04-05, langue) → base = l'hôte de la vague sans liste-karte
+    // (c2-langue @6697356a37 : diff avec l'intégration = exactement les 4 lignes de liste-karte), sinon le départ du lot.
+    const aktuell = fs.readFileSync(path.join(WURZEL, HOST), "utf8");
+    fs.writeFileSync(tmp, aktuell.includes("ArbeitsstandMarke") ? execFileSync("git", ["show", `6697356a37:${HOST}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8") : basis(HOST));
     try {
       const alt = await import(/* @vite-ignore */ tmp);
       for (const w of AUS_WERTE) {
