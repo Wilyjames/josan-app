@@ -36,7 +36,7 @@ describe("concept 13.3 — maxAlter dans le bandeau des sources", () => {
   });
   it("QuellenBand complète sa ligne existante (aucune ligne ajoutée) et passe maxAlterFuer()", () => {
     const src = readFileSync("src/modules/v2/anschluss/QuellenBand.jsx", "utf8");
-    expect(src).toMatch(/quellenZeit\(q\.a, \{ zeiten: appStandZeiten\(\), weeks: stand \? stand\.weeks : null, von: q\.von, L, maxAlter: maxAlterFuer\(\) \}\)/);
+    expect(src).toMatch(/const mA = maxAlterFuer\(\), z = useMemo\(\(\) => quellenZeit\(q\.a, \{ zeiten: appStandZeiten\(\), weeks: stand \? stand\.weeks : null, von: q\.von, L, maxAlter: mA \}\), \[q, stand, L, mA\]\)/);   // I22 : dans les dépendances
     expect(src.split("\n").filter((l) => l.length).length).toBe(84);   // autant de lignes qu'avant le patch
   });
 });
