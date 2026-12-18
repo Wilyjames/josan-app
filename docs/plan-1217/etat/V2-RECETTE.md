@@ -1,6 +1,6 @@
 # État V2-RECETTE (session_016ocQJarDNJwT9T71E5Qs6N)
 
-Mis à jour : 18.12.2026 ~16:40 UTC (17:40 Berlin) — horloge de la machine
+Mis à jour : 18.12.2026 ~22:45 UTC (23:45 Berlin) — horloge de la machine
 
 ## PASSÉ
 - LOT 1 livré : reprise/v2-recette-1217 @ c959ef5c1a6f (68 cas verts UTC + Berlin ; R36 ziel corrigé ; R25 gedaechtnis/wirtschaft.js). Fusionné par la coordination dans reprise/pose-1217-k.
@@ -17,6 +17,12 @@ Mis à jour : 18.12.2026 ~16:40 UTC (17:40 Berlin) — horloge de la machine
 - RECETTE.md régénéré : 68 cas, vert 68 ; rouge hors grille listé en tête. Générés inchangés ; build factice 139 assets, 0 hôte.
 - zwillingZustand/__tests__/hf1-zeile11-echtzeit-1213.test.js : UTC 9 passed (9) · Berlin 9 passed (9)
 - LOT 2 livré : reprise/v2-recette2-1218 @ aa1b658e71 (entre dans la pose k).
+
+## PRÉSENT — INTÉGRATION POSE M : reprise/pose-1218-m @ 708cfca6f6 (ls-remote vérifié)
+- Fusionnés (sha ls-remote, PRÊT reçu) : audit-planspiel, planspiel-v2, pose-m-essai, p-audit-09-10, vitesse, terrain-l2, v2-terrain-cron, quellen-lots, audit-19, v2-mz-lotc, raccord-perf-lauf, audit-17, audit-16, r33m, audit-19-g, planspiel2-d1 (8b6fe3ba5a puis D1b 94716b551e), quellen-l4-montage 85aa3b5a67, p-lots-09 fdd0b7c3a4, quellen-k4 9b206245ab, v2-zuteilung-gleich 79c4609a65, pose l ff 975579de5c, planspiel3-e9 557a15b45f, b60 a1de317ec3, terrain-l3 61c6f0d64d, c-sprache 84e77ebc4a. E3 : PAS fusionné (décision COORD 22:18, pose suivante).
+- Conflits de code résolus : V2Krise.jsx l.13 (imports MZ + P-B sur la même ligne), zeit.test.js V2_HOSTS (union), stufe-v1 V2_LESER (union B60 + DOSSIER), BedingungenLibell + fiche + banc (version montée, arbitrage 21:55). pupitre.gen.json régénéré (KATALOG traduit par C SPRACHE).
+- Bancs gardes + conflits UTC et Berlin : corrigés warum-fahrten ③ (complément P-B reconnu) et r33 (510000 ajoutée ; catégorie WÄCHTER pour TERRAIN 500000/520000/525000, À ACCEPTER par COORD). Rouges des branches propriétaires signalés : stufe-v1 et zeit (PLANSPIEL-2), design.klassen (PLANSPIEL .pi-/.p3a- ; DOSSIER .zp-felder), t12 ETAT-CIBLE (TERRAIN, 3 clés), diagnose (PLANSPIEL-3 corrige).
+- Build factice : 156 assets, 0 hôte. LIENS et REGISTRE régénérés. Attendu : styles-pin (PRÊT), PLANSPIEL-3, décisions sur les rouges ; puis PRÊT pose m, puis rejeu V2.
 
 ## PRÉSENT — LOT EINSTELLUNG (ordre Chefin 18.12 21:20, lecture seule) : reprise/v2-einstellung-1218 @ 5a55c0e3bd (base pose l 7c4663d818) — PRÊT ter envoyé
 - Rien changé en prod. `scripts/einstellung-1218/inventaire.mjs` (+ schalter.mjs) → EINSTELLUNG-1218.md + einstellung-1218.json + lots SQL (docs/plan-1217/einstellung-1218/) ; `--check` à jour ; état = sonde réelle de la coordination (ist-prod/ist-staging 20:30Z, docs/plan-1217/einstellung/).
