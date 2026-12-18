@@ -3,7 +3,7 @@
 **Clé** : `read_from["concept:v2_ecran_terrain_1217"] = "an"` — AUS par défaut (absente).
 Lue par `src/modules/v2/ansicht/terrain/schalter.js` (`terrainAn`). Trois hôtes, chacun par une ligne EXISTANTE complétée (voie C22) :
 - `src/modules/ma-design/MaHeute.jsx` (Heute de l'app Mitarbeiter) : ligne `const held = …` → `v2TerrainHeld(…)` ;
-- `src/modules/zwillingRegler/leitstand/Leitstand.jsx` (Lage) : ligne du rendu → `v2TerrainLeitungDazu(<V2LageKopf …/>)` ;
+- `src/modules/v2/ansicht/V2LageKopf.jsx` (Lage, haut V2) : ligne `return <Inhalt …/>` → `v2TerrainLeitungDazu(…)` (Leitstand.jsx reste à l'octet ; les cartes de la Lage demandent aussi concept:v2_ecran_lage_1217) ;
 - `src/modules/v2/ansicht/planHost.jsx` (Wochenplan) : ligne du rendu → `v2TerrainLeitungDazu(…)`.
 
 **Rückweg** : clé absente ou ≠ "an" → les relais rendent l'élément de l'hôte LUI-MÊME (même objet) : rien monté, rien lu.

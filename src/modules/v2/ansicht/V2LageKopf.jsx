@@ -14,7 +14,7 @@ import { v2LageAn, v2DossierAn } from "./schalter.js";
 import { lageKopf } from "./lageKopf.js";
 import { referenzVerdikte, verdikteZaehlen } from "./tranche172.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktBlock } from "./Teile.jsx";
-import { V2Dossier } from "./V2Dossier.jsx"; import { useV2Verdikte } from "../anschluss/EchtAnsicht.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
+import { V2Dossier } from "./V2Dossier.jsx"; import { v2TerrainLeitungDazu } from "./terrain/V2TerrainLeitung.jsx"; import { useV2Verdikte } from "../anschluss/EchtAnsicht.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
 function Inhalt({ daten, faelle, heute, onGehZu }) {
   const [dossier, setDossier] = useState(false);
@@ -55,5 +55,5 @@ function Inhalt({ daten, faelle, heute, onGehZu }) {
 /** Monté au-dessus de la Lage. Clé AUS : null, rien n'est calculé. */
 export function V2LageKopf(p) {
   if (!v2LageAn()) return null;
-  return <Inhalt {...p} />;
+  return v2TerrainLeitungDazu(<Inhalt {...p} />, { onGehZu: p.onGehZu || null, ort: "lage" });   /* V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 AN → les verdicts du jour en cartes, au téléphone ; AUS : l'élément tel quel */
 }

@@ -226,7 +226,8 @@ describe("⑤ gardes", () => {
   const T = "src/modules/v2/ansicht/terrain";
   const dateien = fs.readdirSync(path.join(WURZEL, T)).filter((f) => /\.(jsx?|mjs)$/.test(f)).map((f) => `${T}/${f}`);
   it("hôtes : une ligne existante complétée, aucune ligne ajoutée", () => {
-    for (const p of ["src/modules/ma-design/MaHeute.jsx", "src/modules/zwillingRegler/leitstand/Leitstand.jsx", "src/modules/v2/ansicht/planHost.jsx"]) expect(WC(lies(p)), p).toBe(WC(basis(p)));
+    for (const p of ["src/modules/ma-design/MaHeute.jsx", "src/modules/v2/ansicht/V2LageKopf.jsx", "src/modules/v2/ansicht/planHost.jsx"]) expect(WC(lies(p)), p).toBe(WC(basis(p)));
+    expect(lies("src/modules/zwillingRegler/leitstand/Leitstand.jsx"), "Leitstand.jsx à l'octet (banc V2-RACCORD)").toBe(basis("src/modules/zwillingRegler/leitstand/Leitstand.jsx"));
     for (const p of ["src/legacy/App.jsx", "src/components/AssistentFrage.jsx"]) { try { expect(lies(p), p).toBe(basis(p)); } catch (e) { if (!/ENOENT|exists on disk/.test(String(e))) throw e; } }
   });
   it("aucune écriture, aucun envoi, aucune notification, aucune affectation ; aucune paie, aucun supabase", () => {

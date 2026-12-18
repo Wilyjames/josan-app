@@ -17,7 +17,7 @@ Fiche : docs/schalter/concept-v2-ecran-terrain-1217.md. Code : src/modules/v2/an
 
 ## Hôtes (voie C22 : ligne existante complétée, aucune ligne ajoutée)
 - src/modules/ma-design/MaHeute.jsx : ligne `const held = …` ; import sur la ligne `DeinStandKette` (la garde K2 fixe la ligne MeinZwillingPlatz).
-- src/modules/zwillingRegler/leitstand/Leitstand.jsx : ligne du rendu (V2LageKopf enveloppé) + ligne d'import V2LageKopf.
+- src/modules/v2/ansicht/V2LageKopf.jsx : ligne `return <Inhalt …/>` + ligne d'import V2Dossier (LOT 2 : Leitstand.jsx rendu à l'octet, exigé par le banc ecrans-echt-1218 de V2-RACCORD ; les cartes de la Lage suivent donc aussi la clé de la Lage).
 - src/modules/v2/ansicht/planHost.jsx : ligne du rendu + ligne d'import.
 - src/__tests__/design.klassen-existieren.test.js : la feuille terrain/stil.js ajoutée à la ligne des feuilles V2 (même ligne).
 AUS : `v2TerrainHeld` / `v2TerrainLeitungDazu` rendent l'élément de l'hôte LUI-MÊME (même objet) → app identique.

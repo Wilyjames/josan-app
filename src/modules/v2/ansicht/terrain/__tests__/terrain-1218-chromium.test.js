@@ -19,12 +19,11 @@ import { chromiumOeffnen, buendeln } from "../../../../../__tests__/mod-gemeinsa
 
 const SCHRIFT = "html,body{margin:0;font-family:var(--jf);background:var(--grund)}#wurzel{padding:1rem;max-width:80rem;margin:0 auto;display:flex;flex-direction:column;gap:1rem}";
 const BUEHNE = `
-import { createElement as h, Fragment } from "react";
+import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { V2TerrainMa, TerrainMaKarte } from "src/modules/v2/ansicht/terrain/V2TerrainMa.jsx";
-import { v2TerrainLeitungDazu } from "src/modules/v2/ansicht/terrain/V2TerrainLeitung.jsx";
 import { maSicht } from "src/modules/v2/ansicht/terrain/maModell.js";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
 const KARTE = { "concept:v2_ecran_terrain_1217": "an", "concept:v2_ecran_lage_1217": "an" };
@@ -36,7 +35,7 @@ window.__zustand = (art) => mount(h(TerrainMaKarte, { sicht: art === "ungelesen"
   : maSicht({ lokal: true, schichten: [{ id: "x", datum: "2026-12-30", uhrzeit: "07:00", baustelle: "Baustelle A", status: "offen", beginnMs: Date.now() + 864e5, ziel: { weekTag: "w52", block: 2, tag: 1 } }] }),
   onErneut: () => { window.__erneut += 1; }, onZiel: (z) => { window.__ziel = z; } }));
 window.__geh = [];
-window.__leitung = () => mount(h(Fragment, null, v2TerrainLeitungDazu(h(V2LageKopf, { daten: null, faelle: [], heute: "2026-12-18", onGehZu: (z) => window.__geh.push(z) }), { onGehZu: (z) => window.__geh.push(z), ort: "lage" })));
+window.__leitung = () => mount(h(V2LageKopf, { daten: null, faelle: [], heute: "2026-12-18", onGehZu: (z) => window.__geh.push(z) }));   // LOT 2 : V2LageKopf porte lui-même les cartes
 `;
 
 const ZIEL = process.env.V2_CAPTURES ? path.resolve(process.env.V2_CAPTURES) : null;
