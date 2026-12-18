@@ -5,3 +5,7 @@ export * from "./lesen.js";
 export * from "./datenFehlen.js";
 export * from "./schalter.js";
 export * from "./neuberechnen.js";
+export * from "./appStand.js";
+export * from "./echt.js";
+export * from "./signale.js";
+export * from "./assistent.js";

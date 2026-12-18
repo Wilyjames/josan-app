@@ -1,0 +1,88 @@
+// ============================================================
+//  V2 · ANSCHLUSS · assistent.js (plan 1217, V2-RACCORD LOT 5) — CONCEPT 15.3 : JOSAN-ASSISTENT COMME ACCÈS EN LECTURE
+//  AU MODÈLE V2. Un DOMAINE au contrat de lib/assistent/wissen/vertrag.js ({ id, titel, ansicht, objekte, beispiel,
+//  quelle, leser(p, welt) → Antwort }), ajouté à la porte des domaines (wissen/stellen.js `aktiveDomaenen`, ligne
+//  complétée) seulement sous concept:v2_assistent_1218 (AUS : la liste d'hier, même objet). AssistentFrage.jsx intouché.
+//  Le lecteur lit `welt` (ce que l'hôte de l'Assistent a déjà chargé : data.weeks, data.stammdaten, verfuegbarkeit,
+//  antraege, qualis) et répond par les moteurs V2 (echt.js) dans le CADRE de T-D (gedaechtnis/assistent.js
+//  `antwortRahmen`) : date, périmètre, source, calcul, données manquantes ; une demande d'action reçoit
+//  `anwendungPruefen` — Josan n'exécute rien (ausgefuehrt: false). Aucun nom inventé, aucun montant, aucune paie.
+//  PUR (l'heure vient de welt.jetzt).
+// ============================================================
+import { echteVerdikte, echteDoppelbelegungen, echterVergleich, NICHT_GEPRUEFT } from "./echt.js";
+import { antwortRahmen, absichtErkennen, frageTyp } from "../gedaechtnis/assistent.js";
+import { berlinTeile } from "../kern/index.js";
+
+const liste = (x) => (Array.isArray(x) ? x : []);
+const PLAN = { view: "plan" };
+
+/** L'état « déjà chargé » de l'Assistent, à la forme du relais du Wochenplan. */
+export function standAusWelt(welt) {
+  const w = welt || {};
+  const d = w.data || {};
+  if (!Array.isArray(d.weeks)) return null;
+  return { weeks: d.weeks, sd: d.stammdaten || null, verf: w.verfuegbarkeit || null, antraege: Array.isArray(w.antraege) ? w.antraege : null,
+    qualis: Array.isArray(w.qualis) ? w.qualis : null, week: null };
+}
+
+const jetztMin = (welt) => { const j = welt && welt.jetzt; const t = j instanceof Date ? j.getTime() : typeof j === "number" ? j : null; return t == null || Number.isNaN(t) ? null : Math.floor(t / 60000); };
+
+/** La réponse au contrat Antwort (+ `rahmen`, le cadre T-D). */
+export function v2Antworten(p = {}, welt = {}) {
+  const stand = standAusWelt(welt);
+  const jm = jetztMin(welt);
+  const heute = jm != null ? berlinTeile(jm).tag : "";
+  const absicht = absichtErkennen(p.text || "");
+  const grenze = `Nur lesen: Josan führt nichts aus. ${NICHT_GEPRUEFT} Qualifikationen und Abwesenheiten liest dieser Weg nicht: kein Verdikt ist „bereit“.`;
+  if (!stand) {
+    return { gemessen: false, kopf: "Verdikte des Zwillings: der Wochenplan ist nicht gelesen.", zeilen: [], grenze, ziel: PLAN,
+      rahmen: antwortRahmen({ datum: jm, umfang: "Wochenplan", quelle: "", rechnung: "", fehlendeDaten: ["Wochenplan nicht gelesen"] }) };
+  }
+  const v = echteVerdikte(stand, { heute });
+  const doppelt = echteDoppelbelegungen(stand, { heute }).faelle;
+  const offen = v.filter((x) => x.zustand === "nicht_moeglich");
+  const zuBest = v.filter((x) => x.zustand === "zu_bestaetigen");
+  const zeilen = [
+    ...offen.map((x) => ({ text: `Nicht möglich: ${x.baustelle} · ${x.tag}${x.fehlend.length ? ` · fehlt ${x.fehlend.join(", ")}` : ""}`, ziel: PLAN })),
+    ...doppelt.map((d) => ({ text: `Zweimal eingeplant: ${d.person} · ${d.zeit} (${d.baustellen.join(" und ")})`, ziel: PLAN })),
+  ];
+  const typ = frageTyp(p.text || "");
+  if (typ && typ.typ === "investition") {
+    const [p0, p1] = echterVergleich(stand, { heute }).varianten;
+    zeilen.push({ text: `Mit Verstärkung je offenem Posten: Posten besetzt ${p0.posten} → ${p1.posten} (Kopie, Kosten nicht gemessen)`, ziel: PLAN });
+  }
+  const kopf = v.length
+    ? `Diese Woche: ${v.length} Schichten · ${offen.length} nicht möglich · ${zuBest.length} zu bestätigen · ${doppelt.length} Doppelbelegung${doppelt.length === 1 ? "" : "en"}.`
+    : "Diese Woche ist keine Schicht mit Uhrzeit geplant.";
+  const rahmen = antwortRahmen({
+    datum: jm, umfang: "Wochenplan dieser Woche", quelle: "Wochenplan, Stammdaten, Verfügbarkeit (gelesen)", rechnung: "V2 personal: gemeinsame Besetzung aller Schichten",
+    fehlendeDaten: ["Qualifikationen nicht gelesen", "Abwesenheiten nicht gelesen"], aktion: { text: "Im Wochenplan ansehen", geste: null },
+    zahlen: [{ name: "Schichten", wert: v.length, einheit: "", quelle: "motor" }, { name: "nicht möglich", wert: offen.length, einheit: "", quelle: "motor" }],
+  });
+  return {
+    gemessen: true, kopf: absicht === "anwendung" ? `${kopf} Ausführen kann ich das nicht: du entscheidest im Wochenplan.` : kopf,
+    zeilen: zeilen.length ? zeilen : [{ text: "Keine Schicht ist nicht möglich, niemand doppelt eingeplant.", ziel: PLAN }],
+    grenze, ziel: PLAN, rahmen,
+  };
+}
+
+/** Le domaine, au contrat des domaines de Josan. Droit : la vue « plan » (Wochenplan) du profil. */
+export const V2_DOMAENE = Object.freeze({
+  id: "v2_verdikte",
+  titel: "Verdikte des Zwillings (V2)",
+  ansicht: "plan",
+  objekte: Object.freeze({
+    de: ["verdikt", "verdikte", "zwilling v2", "nicht besetzbar", "doppelt eingeplant", "zweimal eingeplant", "doppelbelegung", "nicht möglich", "besetzbar"],
+    fr: ["verdict", "verdicts", "double affectation", "pas possible"],
+    en: ["verdict", "verdicts", "double booked", "not possible"],
+    tr: ["karar"], pl: ["werdykt"], ro: ["verdict"],
+  }),
+  beispiel: "Welche Schichten sind diese Woche nicht möglich?",
+  quelle: "V2 · Personal (nur lesen)",
+  leser: v2Antworten,
+});
+
+/** La porte des domaines (stellen.js) : clé AN → le domaine V2 devant ; AUS → la MÊME liste (même objet). */
+export function v2DomaeneDazu(domaenen, an) {
+  try { return an() ? [V2_DOMAENE, ...domaenen] : domaenen; } catch { return domaenen; }
+}
