@@ -78,9 +78,9 @@ const erwartet = (nach, stufe) => { const g = gestenAlle().find((x) => x.ablauf 
 const TUN = { 1: null, 2: "vorschlag", 3: "wartet_ja", 4: "einspruch_frist" };
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: ["20261217202400_vernetzung_lohn_setzen.sql"] });
+  db = await weltAufbauen({ ohne: ["20261217202400_vernetzung_paie_setzen.sql"] });
   await karteSchreiben();
-  await db.exec(fs.readFileSync(path.join(W, "supabase/migrations/20261217202400_vernetzung_lohn_setzen.sql"), "utf8"));
+  await db.exec(fs.readFileSync(path.join(W, "supabase/migrations/20261217202400_vernetzung_paie_setzen.sql"), "utf8"));
   wirkungKarteSetzen(lies); vernetzungLeserKarteSetzen(lies); vernetzungRpcSetzen((n, a) => rpc(n, a));
   _bancGestenLeeren(); _bancLaufLeeren(); _bancPontLeeren();
   await wirkungLaden();
