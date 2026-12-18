@@ -17,6 +17,9 @@ import { tor } from "../../zwillingRegler/leitstand/laden.js";
 import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, jumeauLiveAn, baustellenAn } from "./schalter.js"; import { pulsRelesenBauen } from "./pulsLesen.js";   /* JUMEAU LIVE 1218 · E2 (AUS : rien) */ import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js";
 import { createRoot } from "react-dom/client";
 import Einstellen from "./einstellen/Einstellen.jsx";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
+import { innenMotorAn, innenQuellen, innenStammdatenLesen } from "./innen.js"; import { innenMotorBauen } from "./innenMotor.jsx";   // INTÉRIEURS 1218 (AUS : rien)
+// les vues des intérieurs (PLANSPIEL-2 / PLANSPIEL-3) : un morceau à part, chargé à la première ouverture d'un intérieur
+const innenAnsichtLaden = (domaene) => import("./innenAnsichten.js").then((m) => m.ansichtFuer(domaene));
 
 // « Du bist dran » : les entrées « dran » du lecteur des Abläufe ; null = pas lu (« nicht gelesen »), jamais une liste inventée.
 // « Du bist dran » : d'abord le lecteur O1 (dossiers en cours, { art: "dran", name, nr, von, schritt, frist }) ; s'il n'a pas pu
@@ -114,5 +117,15 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
     const el2 = zusatz.length ? { ...element, einstellungen: [...((element && element.einstellungen) || []), ...zusatz] } : element;
     try { app._o5 = createRoot(el); app._o5.render(<Einstellen element={el2} profil={profil} rechte={rechte} porten={porten} />); } catch (e) { console.error(e); }
   };
+  // INTÉRIEURS 1218 (planspiel:innen_ansicht_1218, AUS : rien n'est lu ni posé) : un clic sur un élément de la ville → son univers.
+  // Une lecture de plus, le carnet des Stammdaten (noms des Baustellen, [{ id, name }] des Mitarbeiter ; la même que la ville),
+  // gardée lors d'une relecture ciblée ; les autres sources sont celles déjà lues (q). Une couche ouverte se relit (E2).
+  if (innenMotorAn()) {
+    if (!teil || !Object.prototype.hasOwnProperty.call(q, "innenStamm")) q.innenStamm = await innenStammdatenLesen();
+    const st = q.innenStamm || {};
+    app._innenQ = innenQuellen(q, { stammdatenMitarbeiter: st.mitarbeiter || null, baustellenNamen: st.carnet || null });
+    app.innen = innenMotorBauen({ app, profil, heute, ansichtLaden: innenAnsichtLaden });
+    if (app._innenSchicht) app.innen.neu();
+  }
   return app;
 }

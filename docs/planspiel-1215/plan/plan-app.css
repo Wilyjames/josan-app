@@ -230,3 +230,5 @@
 .pl.pl-in-app[data-pl-design] .pl-titel{max-width:min(22rem,100%);padding:.4375rem .75rem .5rem}
 .pl.pl-in-app[data-pl-design] .pl-titel b{font-size:.9375rem}
 .pl.pl-in-app.pl-voll[data-pl-design] .pl-titel{max-width:calc(100% - 7rem)}}
+/* INTÉRIEURS 1218 (planspiel:innen_ansicht_1218) : la couche où l'hôte monte l'univers d'un élément (host/innenSchicht.jsx). AUS : jamais posée. */
+.pl-innen{position:absolute;inset:0;z-index:9;border-radius:inherit;overflow:hidden}
