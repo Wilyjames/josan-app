@@ -28,6 +28,7 @@ const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 const BASIS = "e3b8bcbfbb";   // reprise/v2-raccord-abdeckung-1218, départ du LOT 3
 const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+const ohneMzA = (s) => s.replace(" onGehZu={kachelGehZu(onGehZu, { heute })} zeitraumStart={kachelRueckZeitraum() || undefined} />", " onGehZu={onGehZu} />").replace(' import { kachelGehZu, kachelRueckZeitraum } from "../../v2/ansicht/warum/kachelWeg.js";', "");   // V2-MZ Lot C·A (arbitrage COORD 21:31) : SEUL ce complément de Leitstand.jsx est retiré de la comparaison à l'octet
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
 const AUS_WERTE = [undefined, "aus", "AN", "true", "", "ein"];
@@ -174,7 +175,7 @@ describe("⑤ gardes", () => {
   const dateien = fs.readdirSync(path.join(WURZEL, D)).filter((f) => /\.(jsx?|mjs)$/.test(f)).map((f) => `${D}/${f}`);
   it("V2LageKopf.jsx : ligne existante complétée, aucune ligne ajoutée ; Leitstand.jsx à l'octet", () => {
     expect(lies("src/modules/v2/ansicht/V2LageKopf.jsx").split("\n").length).toBe(basis("src/modules/v2/ansicht/V2LageKopf.jsx").split("\n").length);
-    expect(lies("src/modules/zwillingRegler/leitstand/Leitstand.jsx")).toBe(basis("src/modules/zwillingRegler/leitstand/Leitstand.jsx"));
+    expect(ohneMzA(lies("src/modules/zwillingRegler/leitstand/Leitstand.jsx"))).toBe(basis("src/modules/zwillingRegler/leitstand/Leitstand.jsx"));
   });
   it("aucune écriture, aucun envoi ; pas de paie ni supabase ; pas de <select>, pas de px hors 1px, pas de « h »", () => {
     for (const p of dateien) {

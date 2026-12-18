@@ -148,8 +148,41 @@ describe("④ la période lue AU CLIC au curseur de semaine du Leitstand (q6/Zei
   });
 });
 
-describe("⑤ fichiers épinglés : Leitstand.jsx et LeitstandPremium.jsx ne montent pas encore la porte (arbitrage COORD)", () => {
-  it("aucun des deux ne lit kachelWeg", () => {
-    for (const p of ["src/modules/zwillingRegler/leitstand/Leitstand.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx"]) expect(lies(p), p).not.toMatch(/kachelWeg|kachelGehZu/);
+describe("⑤ l'hôte Leitstand.jsx (arbitrage COORD 21:31) : une ligne existante complétée + l'import sur la l.348 ; LeitstandPremium.jsx (épinglé) intouché ; AUS et AN au repos = le même rendu", () => {
+  it("Leitstand.jsx : 350 lignes comme la base ; le complément et l'import aux places convenues", () => {
+    const s = lies("src/modules/zwillingRegler/leitstand/Leitstand.jsx");
+    const z = s.split("\n");
+    expect(z.length).toBe(351);
+    expect(z[342]).toContain("onGehZu={kachelGehZu(onGehZu, { heute })} zeitraumStart={kachelRueckZeitraum() || undefined}");
+    expect(z[347]).toContain('import { kachelGehZu, kachelRueckZeitraum } from "../../v2/ansicht/warum/kachelWeg.js";');
+    expect(z[345]).not.toContain("kachelWeg");   // la l.346 reste à SELBST (import BeiSicht)
+    expect(lies("src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx")).not.toMatch(/kachelWeg|kachelGehZu/);
+  });
+  it("le Leitstand monté : même rendu clé AUS et clé AN (rien en attente) ; seule la porte change", async () => {
+    const HEUTE = "2026-12-16";
+    const karte = { "zwilling:leitstand_voll_1213": "an", "zwilling:leitstand_premium_1213": "an", "hotfix:texte_1214": "an" };
+    const rendu = async (k) => {
+      vi.resetModules();
+      const ls = new Map();
+      vi.stubGlobal("localStorage", { getItem: (x) => (ls.has(x) ? ls.get(x) : null), setItem: (x, v) => ls.set(x, String(v)), removeItem: (x) => ls.delete(x), key: (i) => [...ls.keys()][i] ?? null, get length() { return ls.size; } });
+      const F = await import("../../../../../data/backendFlag.js");
+      F._readFromFuerBank(k);
+      const S = await import("../../../../../lib/schalterKarte.js");
+      S.schalterLeserSetzen(() => k);
+      const W = await import("../../../../zwillingRegler/__tests__/hotfix-regler-1213.welt.js");
+      const daten = W.leitstand(HEUTE);
+      vi.doMock("../../../../zwillingRegler/leitstand/laden.js", async (orig) => ({ ...(await orig()), useLeitstandDaten: () => ({ daten, neu: () => {} }) }));
+      const { default: Leitstand } = await import("../../../../zwillingRegler/leitstand/Leitstand.jsx");
+      const { createElement: h } = await import("react");
+      const { renderToStaticMarkup: r } = await import("react-dom/server");
+      const html = r(h(Leitstand, { faelle: [], heute: HEUTE, darf: true, onGehZu: () => {} }));
+      vi.doUnmock("../../../../zwillingRegler/leitstand/laden.js");
+      S.schalterLeserSetzen(null);
+      return html;
+    };
+    const aus = await rendu(karte);
+    const mit = await rendu({ ...karte, [V2_WARUM]: "an" });
+    expect(aus.length).toBeGreaterThan(1000);
+    expect(mit).toBe(aus);
   });
 });

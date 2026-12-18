@@ -40,10 +40,12 @@ Rien n'est écrit ni envoyé. Paie : rien lu. Aucune migration.
   `/<vue>/kw<s>-<année>` avec la semaine lue au Leitstand (un `?v2fall=` présent suit) ; la coque relit l'adresse et juge.
   Le point de départ (adresse, période choisie, défilement, tuile) reste en mémoire de l'onglet ; au Retour, le Leitstand
   reprend la période choisie, la position et le focus sur la tuile. Rien n'est écrit, aucun stockage.
-- Montage : PAS ENCORE. Les deux hôtes possibles, `zwillingRegler/leitstand/Leitstand.jsx` et
-  `zwillingRegler/leitstandPremium/LeitstandPremium.jsx`, sont épinglés (à l'octet, bancs lage-voll, terrain, ecrans-echt, mz) ;
-  le montage attend l'arbitrage de la coordination. Le module est prêt et prouvé seul (`kachelGehZu(onGehZu, { heute })`,
-  `zeitraumStart={kachelRueckZeitraum() || undefined}` côté hôte ; période lue au curseur `.zqz[data-versatz]`).
+- Montage (arbitrage de la coordination, 18.12 21:31) : l'hôte `zwillingRegler/leitstand/Leitstand.jsx`, l.343 (la ligne du rendu de la vue) complétée
+  (`onGehZu={kachelGehZu(onGehZu, { heute })} zeitraumStart={kachelRueckZeitraum() || undefined}`) et l'import sur la l.348
+  (la l.346 reste à SELBST) ; 350 lignes comme la base ; `LeitstandPremium.jsx` (épinglé) intouché. Les bancs lage-voll ⑤,
+  terrain ⑤ et ecrans-echt ⑤ retirent EXACTEMENT ce complément de leur comparaison à l'octet. La période choisie est lue
+  AU CLIC au curseur de semaine (`.zqz[data-versatz]`, q6/Zeitregler.jsx). Hôte nommé dans la garde `v2/zeit` (V2_HOSTS).
+  AUS : la porte d'hier elle-même, `zeitraumStart` absent.
 - Banc : `src/modules/v2/ansicht/warum/__tests__/warum-kachel-1218.test.jsx` (AUS = même porte ; aller, retour, focus ;
   rendu du Leitstand identique AUS / AN au repos).
 

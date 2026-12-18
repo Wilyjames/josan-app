@@ -197,6 +197,7 @@ describe("④ clé AN : les vues réelles", () => {
 
 const BASIS = "6ac04942a6";   // reprise/pose-1217-k au départ du LOT 4
 const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });
+const ohneMzA = (s) => s.replace(" onGehZu={kachelGehZu(onGehZu, { heute })} zeitraumStart={kachelRueckZeitraum() || undefined} />", " onGehZu={onGehZu} />").replace(' import { kachelGehZu, kachelRueckZeitraum } from "../../v2/ansicht/warum/kachelWeg.js";', "");   // V2-MZ Lot C·A (arbitrage COORD 21:31) : SEUL ce complément de Leitstand.jsx est retiré de la comparaison à l'octet
 const WC = (s) => (s.match(/\n/g) || []).length;
 describe("⑤ gardes", () => {
   it("écrans de v2/ansicht : aucune ligne ajoutée (lignes existantes complétées)", () => {
@@ -208,7 +209,7 @@ describe("⑤ gardes", () => {
   it("App.jsx, AssistentFrage.jsx et les fichiers épinglés : identiques à la base", () => {
     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
       "src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/MeinZwilling.jsx",
-      "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/zwillingRegler/leitstand/Leitstand.jsx", "src/modules/zwillingRegler/f5bAppHosts.js"]) expect(lies(p) === basis(p) ? "" : `${p} modifié`).toBe("");
+      "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/zwillingRegler/leitstand/Leitstand.jsx", "src/modules/zwillingRegler/f5bAppHosts.js"]) expect((p.endsWith("leitstand/Leitstand.jsx") ? ohneMzA(lies(p)) : lies(p)) === basis(p) ? "" : `${p} modifié`).toBe("");
   });
   it("anschluss : textes (pas de <select>, pas de px hors 1px, « Std. » jamais « h ») ; aucune paie ni supabase", () => {
     for (const f of ["EchtAnsicht.jsx", "QuellenBand.jsx", "echt.js", "appStand.js"]) {
