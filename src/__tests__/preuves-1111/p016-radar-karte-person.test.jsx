@@ -17,7 +17,7 @@
 //    {e.person ? <Paar dt="Person"><Wert wert={e.person} /></Paar> : null}
 //  (et en mode `kompakt`, l.137 : `[...(e.objekte || []), e.person].filter(Boolean)`).
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { EntscheidungsZeile } from "../../modules/koordination/components/EntscheidungsSicht.jsx";
@@ -26,6 +26,8 @@ import { ablaufVorschau, vorschauQuelle } from "../../lib/vorschauAblauf.js";
 import { demoData } from "../../lib/demoData.js";
 
 const JETZT = new Date("2026-11-02T06:00:00.000Z");   // monde inventé (semaine démo)
+//  C24 (18.12) : la démo se recale sur AUJOURD'HUI ; le monde se bâtit au jour du banc (JETZT), comme p016-tl-radar-ablauf.
+vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(JETZT);
 const D = demoData();
 const MA = D.stammdaten.mitarbeiter;
 const TYP = { id: "typ-bank", name: "Sehtest (Bank)", kategorie: "qualifikation", warnungTage: [30, 7], pflicht: true, voraussetzungFuerFunktionen: [] };
@@ -34,6 +36,7 @@ const DOKS = MA.map((m, i) => ({ id: "d" + i, mitarbeiterId: m.id, typId: TYP.id
 
 describe("Parcours 016 · F4 — la carte du radar dit QUI", () => {
   const quelle = vorschauQuelle(ablaufVorschau({ weeks: D.weeks, sd: D.stammdaten, maDokumente: DOKS, dokumentTypen: [TYP], qualis: [], jetzt: JETZT }));
+  vi.useRealTimers();
   for (const profil of ["teamleiter", "chefin"]) {
     it(`${profil} : la carte « Nachweis läuft … ab » nomme la personne`, () => {
       const e = entscheidungenFuer(profil, { jetzt: JETZT.toISOString(), nachweisLaeuftAb: quelle }).find((x) => x.regel === "nachweis_laeuft_ab" && !x.nichtGemessen);

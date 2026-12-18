@@ -116,7 +116,7 @@ export function ReglerLeiste({ r, gruppe }) {
               <b>{r.vorschau.titel}</b>
               <p className="pp-meldung">{`${tt("Wird angehoben")}: ${planSatz(r.vorschau.plan)}. ${tt("Jeder Schritt höchstens bis zu dem, was sein Code erlaubt. Lohn bleibt manuell.")}`}</p>
               <div className="pp-zeile2">
-                <button type="button" className="pp-knopf haupt" data-geste="pupitre-maximum-ja" disabled={busy || !r.ok} onClick={r.maximumJa}>{r.ok ? `${tt("Ja, anheben")} (${planGroesse(r.vorschau.plan)})` : tt("Erst einen Grund angeben")}</button>
+                <button type="button" className="pp-knopf haupt" data-geste="pupitre-maximum-ja" disabled={busy || !r.ok} title={busy || !r.ok ? tt(busy ? "Läuft gerade" : "Erst einen Grund angeben") : undefined} onClick={r.maximumJa}>{r.ok ? `${tt("Ja, anheben")} (${planGroesse(r.vorschau.plan)})` : tt("Erst einen Grund angeben")}</button>
                 <button type="button" className="pp-knopf" onClick={() => r.setVorschau(null)}>{tt("Abbrechen")}</button>
               </div>
             </>
