@@ -1,18 +1,33 @@
-# concept:v2_gedaechtnis_1216
+# concept:v2_gedaechtnis_1216 — V2 · Gedächtnis: Ergebnisgedächtnis, Lektion, Josan liest das Modell (concept 15.1, 15.2, 15.3)
 
-**Profil** : kein Bildschirm — reiner Motor, von keinem Profil direkt sichtbar (nur über die V2-Bildschirme, die ihn rufen).
+**Clé** : `read_from["concept:v2_gedaechtnis_1216"] = "an"` — AUS par défaut (absente).
+**Empfehlung: an** (compte 2, fenêtre C2-LERNEN, 18.12.2026) : tous les réglages ont une valeur par défaut réelle (tableau ci-dessous).
 
-**Clé** : `read_from["concept:v2_gedaechtnis_1216"]` = "an" (AUS par défaut), client seulement.
-Rückweg : clé absente ou ≠ "an" → rien n'appelle `src/modules/v2/gedaechtnis/` ; hors src/modules/v2 seuls les hôtes nommés
-importent v2 (banc `zeit/__tests__/zeit.test.js` « AUS = l'app identique »), l'app est identique à l'octet. Aucune donnée,
-aucun stockage, aucune migration. Banc de pureté du moteur : `gedaechtnis/__tests__/reinheit.test.js`. Inventaire 16.6 : `v2/__tests__/rueckweg-16-6-1219.test.js`.
+**Profil** : Einsatzleiter (verantwortlich für Lektionen), Statistiker (Mitleser); andere Büro-Profile lesen nur ihr eigenes Gedächtnis („Was du entschieden hast und was daraus wurde“).
 
-**Ce que fait la clé** : ouvre la mémoire V2 (lot T-D, concept ch. 15) : séries hebdomadaires, preuves, rejeu, leçons et leur contrôle. Rien n'est écrit ni envoyé.
+**Rückweg** : clé absente ou ≠ "an" → aucun fichier de l'app n'importe `src/modules/v2/gedaechtnis/voreinstellung.js` ;
+l'app est identique à l'octet (banc `gedaechtnis/__tests__/voreinstellung-1219.test.js`).
 
-**Empfehlung: an.** Valeurs par défaut : celles du moteur, déjà posées dans le code et sourcées dans le rapport
-`docs/v2-1216/rapports/T-D.md` ; rien à régler par l'utilisateur. Le moteur ne lit que ce que l'app a déjà lu ; ce qui n'est
-pas lu reste « nicht gelesen », ce qui n'est pas mesuré « nicht gemessen ».
+Lohn/Projekte : manuell, auf Wunsch des Chefs. Aucun réglage de ce moteur ne lit ni ne règle la paie, les Projekte, Aufträge, Nachträge ou Angebote.
 
-Lohn/Projekte : manuell, auf Wunsch des Chefs (le moteur ne lit pas la paie et n'écrit rien dans les projets).
+## Moteur
+- `src/modules/v2/gedaechtnis/` (T-D, vague 2 ; V2 R9.1, R9.3) : six niveaux de preuve (15.1), alignement Q6 par lundi ISO + périmètre (15.1),
+  fiche d'une leçon (15.2), contrôle de charge et « pas de groupe de comparaison artificiel » (15.2), logique de l'Assistent (15.3).
+- `voreinstellung.js` (C2-LERNEN) : valeurs par défaut + enveloppes `lastKontrolleEingestellt`, `lektionAnlegenEingestellt`,
+  `nachtAbfahrtLektionEingestellt`, `reihenBegrenzen`, `revisionVon`, `lektionenFaellig`. Une valeur donnée par l'appelant garde l'ancien résultat exact.
 
-Fiche posée par C2-RUECKWEG (concept 16.6) : la clé existait dans le code sans fiche.
+## Valeurs par défaut posées (source)
+| Réglage | Valeur | Source |
+|---|---|---|
+| Paires alignées minimum | 4 | `zwillingRegler/q6/wirkung.js:9` MIN_WOCHEN ; concept 15.1 point 3 |
+| Seuil d'association | 0,5 | `zwillingRegler/q6/wirkung.js:10` ; concept 15.1 point 3 |
+| Historique | 12 semaines | `zwillingRegler/q6/wirkung.js:26` slice(-12) ; concept 15.1 point 3 |
+| Décalage testé | 1 semaine | concept 15.1 point 5 (hypothèse distincte, annoncée avant calcul) |
+| « früh bestätigt » | 24 Std. | `bestaetigung/rueck.js:27` BESTAETIGUNG_FRIST_H |
+| Tolérance de charge | 5 % | `zwillingRegler/q1Konzept/q1Konzept.js:290` BILANZ_TOLERANZ |
+| Révision d'une leçon | +12 semaines, 00:00 Europe/Berlin | = historique Q6 |
+| Responsable | einsatzleiter | `gedaechtnis/lesen/register.js:22` STANDARD_PROFIL |
+
+## Signal
+`lektion_revision` « Lektion zur Prüfung fällig » → einsatzleiter, statistiker ; digest ; Frist 5 Werktage (`signalPlan.js:368`, dernière marche).
+Entrée à ajouter dans `src/modules/signale1216/signalPlan.js` par le compte 1 (forme : `LEKTION_SIGNAL` de `voreinstellung.js`).
