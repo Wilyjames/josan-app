@@ -13,6 +13,7 @@ import { describe, it, expect } from "vitest";
 import { PHASEN, SCHLUESSEL, PROFILE, ANHALTEN, MOTIVE, UMFANG, UEBERGANG, TAGE, SIGNAL_ANHALTEN, schluesselJeProfil, phaseStand,
   anhaltenPruefen, abweichungAnlegen, abweichungenZaehlen, uebergangPruefen, pilotLuecken, tagesplan, heuteBerlin, schluesselDerPhase } from "../plan.js";
 import { V2_PILOT_SCHALTER } from "../schalter.js";
+import { SIGNALE } from "../../../signale1216/signalPlan.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -154,9 +155,15 @@ describe("③ gardes", () => {
     expect(s.replace(/\b1px\b/g, "")).not.toMatch(/\d(\.\d+)?px\b/);
     expect(s).not.toMatch(/\d\s?h\b(?![-\w])/);
   });
-  it("le signal d'arrêt suit la forme du plan des signaux, et il n'y est pas encore (BESOIN COMPTE 1)", () => {
+  it("le signal d'arrêt suit la forme du plan des signaux, et il y est, sous la clé du pilote (besoins-c2, compte 1)", () => {
     expect(SIGNAL_ANHALTEN).toMatchObject({ an: ["chefin"], kanal: "sofort", ablauf: null });
     expect(SIGNAL_ANHALTEN.ohneAblauf).toBeTruthy();
-    expect(lies("src/modules/signale1216/signalPlan.js")).not.toMatch(/v2_pilot_anhalten/);
+    // C2-ROUGES-POSE-N : le BESOIN COMPTE 1 est servi (signalPlan.js, besoins-c2 af7f886ac3) — même type, mêmes destinataires, même canal,
+    // même délai, sans pas du catalogue, et seulement sous concept:v2_pilot_1219.
+    const s = SIGNALE.filter((x) => x.typ === "v2_pilot_anhalten");
+    expect(s).toHaveLength(1);
+    expect(s[0]).toMatchObject({ name: SIGNAL_ANHALTEN.name, an: ["chefin"], kanal: "sofort", ablauf: null, wann: SIGNAL_ANHALTEN.wann, frist: { std: 4 }, schalter: V2_PILOT_SCHALTER });
+    expect(s[0].ohneAblauf).toBeTruthy();
+    expect(s[0].vorher).toBeUndefined();
   });
 });
