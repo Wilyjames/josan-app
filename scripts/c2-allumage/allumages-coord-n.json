@@ -1,0 +1,43 @@
+{
+ "quelle": "Allumages et extinctions de la COORDINATION 1 après le relevé ist-prod.json (20:30Z) : les 8 de allumages-coord.json, plus l'extinction de vernetzung:wirkung_projekte_1217 (REPONSES.md 18.12 23:45 : « ÉTEINTE 23:02Z, staging + prod »). pont_1218 reste AUS.",
+ "an": [
+  {
+   "cle": "hotfix:chiffres_c5_1217",
+   "um": "20:40Z"
+  },
+  {
+   "cle": "hotfix:signal_trous_1217",
+   "um": "20:40Z"
+  },
+  {
+   "cle": "fix:leser_akteur_1218",
+   "um": "21:59:42Z"
+  },
+  {
+   "cle": "fix:material_gsmr_1218",
+   "um": "21:59:42Z"
+  },
+  {
+   "cle": "concept:v2_ueberwachung_1218",
+   "um": "21:59:42Z"
+  },
+  {
+   "cle": "concept:v2_signal_zustaende_1218",
+   "um": "21:59:42Z"
+  },
+  {
+   "cle": "fix:v2_geld_sicht_1218",
+   "um": "22:19:22Z"
+  },
+  {
+   "cle": "fix:abwesenheit_fremd_maid_1218",
+   "um": "22:26:03Z"
+  }
+ ],
+ "aus": [
+  {
+   "cle": "vernetzung:wirkung_projekte_1217",
+   "um": "23:02Z"
+  }
+ ]
+}

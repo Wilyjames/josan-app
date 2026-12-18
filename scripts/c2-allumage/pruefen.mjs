@@ -24,11 +24,12 @@ import path from "node:path";
 import process from "node:process";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 
 export const KEY = /^[a-z][a-z0-9_]*[:.][a-z0-9_.:]+$/;
 export const PONT = "vernetzung:pont_1218";
 export const PROJEKTE = "vernetzung:wirkung_projekte_1217";
-const PAIE_NOM = /lohn|gehalt|projekt|auftrag|auftraege|nachtrag|angebot|rechnung/i;
+const PAIE_NOM = /lohn|gehalt|projekt|auftrag|auftraege|nachtrag|angebot|rechnung|factur/i;
 // fichiers jamais ouverts (règle du Chef) : on ne les lit même pas pour chercher un lecteur
 const PAIE_FICHIER = /(^|\/)(lohn[^/]*|lohnsaetze[^/]*|AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js)$|\/modules\/lohn\//;
 
@@ -121,13 +122,42 @@ export function depotLesen(root) {
   const manPfad = path.join(root, "src/modules/zwillingRegler/messung/schalterManifest.json");
   const manifest = fs.existsSync(manPfad) ? JSON.parse(fs.readFileSync(manPfad, "utf8")) : null;
   // les clés que le manifeste compte (même méthode que scripts/messung-schalter-manifest.mjs)
+  return depotZaehlen({ fiches, code, sql, manifest });
+}
+
+/** Même dépôt que depotLesen, mais lu dans un commit git (`git cat-file`, aucun checkout). Les fichiers de paie (PAIE_FICHIER)
+ *  sont écartés sur leur NOM, avant toute lecture : ils ne sont jamais ouverts. */
+export function depotAusRef(ref, git = process.cwd()) {
+  const run = (args, input) => execFileSync("git", ["-C", git, ...args], { input, maxBuffer: 1 << 30 });
+  const namen = run(["ls-tree", "-r", "-z", "--name-only", ref, "--", "docs/schalter", "src", "supabase/migrations"]).toString("utf8").split("\0").filter(Boolean)
+    .filter((p) => !PAIE_FICHIER.test(p) && !/\/(__tests__|node_modules)\//.test(p))
+    .filter((p) => (/^docs\/schalter\/[^/]+\.md$/.test(p)) || (/^src\/.*\.(js|jsx|mjs)$/.test(p) && !/\.test\./.test(p)) || /^supabase\/migrations\/.*\.sql$/.test(p) || p === "src/modules/zwillingRegler/messung/schalterManifest.json");
+  const buf = run(["cat-file", "--batch"], namen.map((p) => `${ref}:${p}`).join("\n") + "\n");
+  const inhalt = new Map();
+  let o = 0;
+  for (const p of namen) {
+    const nl = buf.indexOf(10, o);
+    const kopf = buf.slice(o, nl).toString();
+    const size = Number(kopf.split(" ")[2]);
+    inhalt.set(p, buf.slice(nl + 1, nl + 1 + size).toString("utf8"));
+    o = nl + 1 + size + 1;
+  }
+  const alle = [...inhalt];
+  const fiches = alle.filter(([p]) => p.startsWith("docs/schalter/")).map(([p, s]) => ({ n: p.slice("docs/schalter/".length), s }));
+  const code = alle.filter(([p]) => p.startsWith("src/") && !p.endsWith(".json")).map(([p, s]) => ({ p, s }));
+  const sql = alle.filter(([p]) => p.startsWith("supabase/")).map(([p, s]) => ({ p, s }));
+  const man = inhalt.get("src/modules/zwillingRegler/messung/schalterManifest.json");
+  return depotZaehlen({ fiches, code, sql, manifest: man ? JSON.parse(man) : null, ref });
+}
+
+function depotZaehlen(d) {
   const gezaehlt = new Set();
-  for (const f of sql) for (const m of f.s.matchAll(/value\s*->>\s*'([^']+)'/g)) if (KEY.test(m[1])) gezaehlt.add(m[1]);
-  for (const f of code) {
+  for (const f of d.sql) for (const m of f.s.matchAll(/value\s*->>\s*'([^']+)'/g)) if (KEY.test(m[1])) gezaehlt.add(m[1]);
+  for (const f of d.code) {
     for (const m of f.s.matchAll(/schalterAn\w*\(\s*["']([^"']+)["']\s*\)/g)) if (KEY.test(m[1])) gezaehlt.add(m[1]);
     for (const m of f.s.matchAll(/[A-Z0-9_]*SCHALTER[A-Z0-9_]*\s*=\s*["']([^"']+)["']/g)) if (KEY.test(m[1])) gezaehlt.add(m[1]);
   }
-  return { fiches, code, sql, manifest, gezaehlt };
+  return { ...d, gezaehlt };
 }
 
 export function ficheVon(depot, k) {
@@ -145,7 +175,8 @@ export function ficheDeps(fiche, k) {
   for (const satz of saetze) {
     // la ligne de retour décrit l'arrêt (« ou `x` AUS »), pas un prérequis
     if (/^\s*(\*\*)?(R(ü|ue)ckweg|Retour)/i.test(satz)) continue;
-    const keys = backticks(satz).filter((x) => x !== k && !/^read_from/.test(x));
+    // une clé read_from a toujours « : » (`kosten.quelle` est un champ, pas une clé)
+    const keys = backticks(satz).filter((x) => x !== k && !/^read_from/.test(x) && x.includes(":"));
     if (!keys.length) continue;
     for (const x of keys) {
       const i = satz.indexOf(`\`${x}\``);
@@ -225,7 +256,12 @@ export function prodLesen(prodPfad, coordPfad) {
 }
 
 // ---------- le contrôle ----------
-export function pruefen(text, depot, prod) {
+export function pruefen(text, depot, prod, opts = {}) {
+  // depot : un dépôt, ou { fuer(k) } qui rend le dépôt où lire la clé k (mode --pose=n, plusieurs branches)
+  const D = (k) => (typeof depot.fuer === "function" ? depot.fuer(k) : depot);
+  // clés allumées AVANT cette liste (documents d'allumage précédents, --apres) : comptent comme « an » pour (b), pas pour (g)
+  const avant = opts.avant || new Set();
+  const istAn = (x) => prod.an.has(x) || avant.has(x);
   const rows = tableLesen(text);
   const ecarts = [], avis = [];
   const e = (code, cle, msg) => ecarts.push({ code, cle, msg });
@@ -241,8 +277,9 @@ export function pruefen(text, depot, prod) {
   const resultats = [];
   ordre.forEach(({ k, row }, i) => {
     if (pos.get(k) !== i) return;
-    const fiche = ficheVon(depot, k);
-    const cd = codeDeps(depot, k);
+    const dk = D(k);
+    const fiche = ficheVon(dk, k);
+    const cd = codeDeps(dk, k);
     const fd = ficheDeps(fiche, k);
     // ligne à deux clés (« `a` → `b` ») dont le prérequis vise l'une (« b_kurz : … ») : il ne vaut que pour elle
     const ziel = row.keys.length > 1 && /^\s*([a-z0-9_]+)\s*:/.exec(row.prereqText);
@@ -250,8 +287,8 @@ export function pruefen(text, depot, prod) {
     const pr = vise && vise !== k ? { alle: [], aus: [], mit: [] } : prereqLesen(row, rows, k);
     // (a)
     if (!fiche) e("a", k, "aucune fiche docs/schalter/" + slug(k));
-    const imManifest = depot.gezaehlt.has(k) && depot.manifest && !depot.manifest.ohneFiche.includes(id10(k));
-    if (!imManifest) e("a", k, depot.gezaehlt.has(k) ? "dans le code mais compté « ohneFiche » au manifeste" : "absente du manifeste (aucun schalterAn / …_SCHALTER / read_from ->> qui la lise)");
+    const imManifest = dk.gezaehlt.has(k) && dk.manifest && !dk.manifest.ohneFiche.includes(id10(k));
+    if (!imManifest) (opts.manifestAvis ? (code, cle, msg) => avis.push({ code, cle, msg }) : e)("a", k, dk.gezaehlt.has(k) ? "dans le code mais compté « ohneFiche » au manifeste" : "absente du manifeste (aucun schalterAn / …_SCHALTER / read_from ->> qui la lise)");
     if (!cd.lecteurs.length) e("a", k, "aucun lecteur dans le code (hors bancs)");
     // (b)
     const deps = new Map(); // clé → sources
@@ -263,18 +300,19 @@ export function pruefen(text, depot, prod) {
     const allumeeAvant = (x) => pos.has(x) && pos.get(x) < i;
     for (const [x, src] of deps) {
       if (row.keys.includes(x) && row.keys.indexOf(x) < row.keys.indexOf(k)) continue;
-      if (allumeeAvant(x) || prod.an.has(x)) continue;
+      if (allumeeAvant(x) || istAn(x)) continue;
       if (pos.has(x)) e("b", k, `dépend de ${x} (${src.join("+")}), allumée APRÈS (n° ${pos.get(x) + 1} > n° ${i + 1})`);
       else e("b", k, `dépend de ${x} (${src.join("+")}), ni dans la liste ni « an » en prod${prod.bekannt ? "" : " (prod inconnue)"}`);
     }
     for (const x of new Set([...fd.mit, ...pr.mit])) {
-      if (deps.has(x) || pos.has(x) || prod.an.has(x)) continue;
+      if (deps.has(x) || pos.has(x) || istAn(x)) continue;
       e("b", k, `à allumer avec ${x} (fiche), qui n'est ni dans la liste ni « an » en prod`);
     }
-    for (const g of ouGroupes) if (!g.some((x) => allumeeAvant(x) || prod.an.has(x))) e("b", k, `aucune des clés ${g.join(" / ")} n'est allumée avant ni « an » en prod`);
+    for (const g of ouGroupes) if (!g.some((x) => allumeeAvant(x) || istAn(x))) e("b", k, `aucune des clés ${g.join(" / ")} n'est allumée avant ni « an » en prod`);
     const doitAus = new Set([...pr.aus, ...fd.aus, ...cd.aus]);
     for (const x of doitAus) {
       if (prod.an.has(x)) e("b", k, `exige ${x} AUS, mais elle est « an » en prod`);
+      else if (avant.has(x)) e("b", k, `exige ${x} AUS, mais un document d'allumage précédent l'allume`);
       else if (pos.has(x)) e("b", k, `exige ${x} AUS, mais la liste l'allume (n° ${pos.get(x) + 1}) : les deux ne peuvent pas être effectives ensemble`);
     }
     // (c)
@@ -288,28 +326,156 @@ export function pruefen(text, depot, prod) {
     if (fiche && !/\*\*R(ü|ue)ckweg\*\*/.test(fiche.s)) e("f", k, /Retour|R(ü|ue)ckweg/i.test(fiche.s) ? "la fiche n'a pas de ligne **Rückweg** (le retour y est écrit autrement : « Retour… »)" : "la fiche n'a pas de ligne **Rückweg** ni de retour écrit");
     // (g)
     if (prod.an.has(k) && !row.fait) e("g", k, "déjà « an » en prod : ne pas la rallumer");
-    resultats.push({ nr: row.nr, cle: k, fait: row.fait, attente: row.attente, fiche: fiche?.n || null, lecteurs: cd.lecteurs.length, deps: [...deps.keys()], mit: [...new Set([...fd.mit, ...pr.mit])], ou: ouGroupes, aus: [...doitAus] });
+    resultats.push({ nr: row.nr, cle: k, depot: dk.ref || null, fait: row.fait, attente: row.attente, fiche: fiche?.n || null, lecteurs: cd.lecteurs.length, deps: [...deps.keys()], mit: [...new Set([...fd.mit, ...pr.mit])], ou: ouGroupes, aus: [...doitAus] });
   });
   // (d) aussi quand la liste allume wirkung_projekte sans le pont
   if (pos.has(PROJEKTE)) e("c", PROJEKTE, "clé de projets : jamais dans une liste d'allumage");
   return { cles: resultats, ecarts, avis };
 }
 
+// ---------- mode --pose=n (lot I39 C2-ALLUMAGE-POSE-N) ----------
+export const C2_KEY = /\b((?:concept:v2_[a-z0-9_]+|zwilling:[a-z0-9_]+)_1219)\b/g;
+
+/** Table « à ne pas poser » : colonnes « Clé » et « Raison » (sans « Prérequis ») → [{ cle, raison, etat }]. */
+export function ausschlussLesen(text) {
+  const lignes = text.split(/\r?\n/);
+  const out = [];
+  for (let i = 0; i < lignes.length; i++) {
+    if (!lignes[i].trim().startsWith("|")) continue;
+    const kopf = zellen(lignes[i]);
+    const iCle = kopf.findIndex((c) => /^Cl[ée]s?$/i.test(c));
+    const iGrund = kopf.findIndex((c) => /^Raison/i.test(c));
+    const iEtat = kopf.findIndex((c) => /^(État|Etat|Décision)$/i.test(c));
+    if (iCle < 0 || iGrund < 0 || kopf.some((c) => /Pr[ée]requis/i.test(c))) continue;
+    let j = i + 2;
+    for (; j < lignes.length && lignes[j].trim().startsWith("|"); j++) {
+      const z = zellen(lignes[j]);
+      for (const k of backticks(z[iCle] || "")) out.push({ cle: k, raison: z[iGrund] || "", etat: iEtat >= 0 ? z[iEtat] : "" });
+    }
+    i = j;
+  }
+  return out;
+}
+
+/** Colonne « Dans n » de la table d'ordre : clé → « oui » / « non ». */
+export function dansNLesen(text) {
+  const m = new Map();
+  const lignes = text.split(/\r?\n/);
+  for (let i = 0; i < lignes.length; i++) {
+    if (!lignes[i].trim().startsWith("|")) continue;
+    const kopf = zellen(lignes[i]);
+    const iCle = kopf.findIndex((c) => /^Cl[ée]s?$/i.test(c));
+    const iN = kopf.findIndex((c) => /^Dans n/i.test(c));
+    if (iCle < 0 || iN < 0) continue;
+    let j = i + 2;
+    for (; j < lignes.length && lignes[j].trim().startsWith("|"); j++) {
+      const z = zellen(lignes[j]);
+      for (const k of backticks(z[iCle] || "")) m.set(k, /^\**oui/i.test(z[iN] || "") ? "oui" : "non");
+    }
+    i = j;
+  }
+  return m;
+}
+
+/** Les clés lues par une liste d'allumage précédente (sans les lignes FAIT ni EN ATTENTE). */
+export function avantLesen(texts) {
+  const s = new Set();
+  for (const t of texts) for (const r of tableLesen(t)) if (!r.attente) for (const k of r.keys) s.add(k);
+  return s;
+}
+
+/** Dépôts de la pose n : le premier est la pose n (à blanc), les suivants les branches qui portent les clés absentes. */
+export function poseNDepots(refs, git) {
+  const depots = refs.map((r) => depotAusRef(r, git));
+  const voll = (d, k) => Boolean(ficheVon(d, k)) && codeDeps(d, k).lecteurs.length > 0;
+  return {
+    depots,
+    n: depots[0],
+    dansN: (k) => voll(depots[0], k),
+    fuer: (k) => depots.find((d) => voll(d, k)) || depots.find((d) => ficheVon(d, k)) || depots[0],
+    c2Cles: () => {
+      const s = new Set();
+      for (const d of depots) for (const f of d.code) for (const m of f.s.matchAll(C2_KEY)) s.add(m[1]);
+      return s;
+    },
+  };
+}
+
+/** Contrôle de la liste c2 de la pose n : pruefen (a)–(g) dans le dépôt de chaque clé, puis
+ *  (n) colonne « Dans n » juste ; (p) ligne **Profil** ; (h) aucune dépendance (même indirecte) au pont ni à une clé écartée ;
+ *  (i) complétude : chaque clé c2 *_1219 du code est soit dans l'ordre, soit dans la table « à ne pas poser », jamais les deux. */
+export function poseNPruefen(text, pn, prod, avant) {
+  const ausschluss = ausschlussLesen(text);
+  const aus = new Map(ausschluss.map((x) => [x.cle, x]));
+  // une clé de la liste c2 n'est pas « allumée avant » même si un document précédent la cite : son rang est ici
+  const rows = tableLesen(text);
+  const hier = new Set(rows.flatMap((r) => r.keys));
+  const vorher = new Set([...avant].filter((k) => !hier.has(k)));
+  const r = pruefen(text, pn, prod, { avant: vorher, manifestAvis: true });
+  const e = (code, cle, msg) => r.ecarts.push({ code, cle, msg });
+  const spalte = dansNLesen(text);
+  const depsVon = new Map(r.cles.map((c) => [c.cle, [...c.deps, ...c.mit, ...c.ou.flat()]]));
+  for (const c of r.cles) {
+    const k = c.cle;
+    const ist = pn.dansN(k) ? "oui" : "non";
+    if (spalte.has(k) && spalte.get(k) !== ist) e("n", k, `colonne « Dans n » = ${spalte.get(k)}, mais la pose n à blanc dit ${ist}`);
+    c.dansN = ist;
+    const fiche = ficheVon(pn.fuer(k), k);
+    if (fiche && !/\*\*Profil\*\*\s*:/.test(fiche.s)) e("p", k, "la fiche n'a pas de ligne **Profil** :");
+    // (h) fermeture des dépendances
+    const gesehen = new Set();
+    const stapel = [...(depsVon.get(k) || [])];
+    while (stapel.length) {
+      const x = stapel.pop();
+      if (gesehen.has(x)) continue;
+      gesehen.add(x);
+      if (x === PONT) e("h", k, `dépend (directement ou non) de ${PONT} : jamais dans cette liste`);
+      if (aus.has(x)) e("h", k, `dépend de ${x}, écartée ou en attente (« ${aus.get(x).raison.slice(0, 60)} »)`);
+      for (const y of depsVon.get(x) || []) stapel.push(y);
+    }
+    if (fiche && /pont_1218/.test(fiche.s.split(/\n## /)[0])) e("h", k, `la fiche cite ${PONT} dans son en-tête`);
+  }
+  // (i) complétude et table d'exclusion
+  const alle = pn.c2Cles();
+  for (const k of alle) if (!hier.has(k) && !aus.has(k)) e("i", k, "clé c2 du code, ni dans l'ordre ni dans « à ne pas poser »");
+  for (const [k, x] of aus) {
+    if (hier.has(k)) e("i", k, "à la fois dans l'ordre et dans « à ne pas poser »");
+    if (!x.raison.trim()) e("i", k, "écartée sans raison");
+    if (!ficheVon(pn.fuer(k), k) && alle.has(k)) e("i", k, "écartée, mais sans fiche nulle part");
+  }
+  return { ...r, ausschluss, c2: [...alle].sort() };
+}
+
 function main(argv) {
   const arg = (n) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : undefined; };
   const dateienArg = argv.flatMap((a, i) => (argv[i - 1] === "--check" ? a.split(",") : []));
   const datei = dateienArg[0];
-  if (!datei) { console.error("usage : pruefen.mjs --check <allumage.md> [--prod ist-prod.json] [--coord allumages.json] [--root dépôt] [--json]"); return 2; }
+  if (!datei) { console.error("usage : pruefen.mjs --check <allumage.md> [--pose=n [--refs r1,r2] [--apres d1,d2]] [--prod ist-prod.json] [--coord allumages.json] [--root dépôt] [--json]"); return 2; }
   const root = path.resolve(arg("--root") || process.cwd());
   const coordDefaut = path.join(path.dirname(fileURLToPath(import.meta.url)), "allumages-coord.json");
   const prodDefaut = path.join(path.dirname(fileURLToPath(import.meta.url)), "prod-an-extrait.json");
-  const prod = prodLesen(arg("--prod") || prodDefaut, arg("--coord") || coordDefaut);
+  const pose = (argv.find((a) => a.startsWith("--pose=")) || "").slice("--pose=".length) || arg("--pose");
+  const hierDir = path.dirname(fileURLToPath(import.meta.url));
+  // --pose=n : sources, documents précédents et état de prod de pose-n.json (chemins relatifs à ce dossier ; « ref:chemin » = lu dans git)
+  const cfg = pose ? JSON.parse(fs.readFileSync(path.join(hierDir, `pose-${pose}.json`), "utf8")) : null;
+  const ici = (p) => (p && !path.isAbsolute(p) ? path.join(hierDir, p) : p);
+  const prod = prodLesen(arg("--prod") || ici(cfg?.prod) || prodDefaut, arg("--coord") || ici(cfg?.coord) || coordDefaut);
+  const lire = (d) => (/^[\w./-]+:[^/]/.test(d) && !fs.existsSync(d) ? execFileSync("git", ["-C", root, "show", d]).toString("utf8") : fs.readFileSync(d, "utf8"));
   // plusieurs --check : les documents s'enchaînent (le second voit les clés du premier comme allumées avant)
-  const r = pruefen(dateienArg.map((d) => fs.readFileSync(d, "utf8")).join("\n\n"), depotLesen(root), prod);
+  const text = dateienArg.map(lire).join("\n\n");
+  let r;
+  if (cfg) {
+    const refs = arg("--refs") ? arg("--refs").split(",") : cfg.refs;
+    const pn = poseNDepots(refs, root);
+    const apres = (arg("--apres") ? arg("--apres").split(",") : cfg.apres).map((d) => lire(path.isAbsolute(d) || d.includes(":") ? d : path.join(root, d)));
+    r = poseNPruefen(text, pn, prod, avantLesen(apres));
+    r.refs = refs;
+  } else r = pruefen(text, depotLesen(root), prod);
   if (argv.includes("--json")) console.log(JSON.stringify(r, null, 1));
   else {
-    console.log(`${dateienArg.map((d) => path.basename(d)).join(" puis ")} · ${r.cles.length} clés · prod : ${prod.quelle.join(" + ") || "inconnue"}`);
-    r.cles.forEach((c, i) => console.log(`${String(i + 1).padStart(2)}. ${c.cle}${c.fait ? " (FAIT)" : ""}${c.attente ? " (EN ATTENTE)" : ""} · fiche ${c.fiche || "—"} · lecteurs ${c.lecteurs} · dépend de ${c.deps.join(", ") || "—"}${c.mit.length ? ` · avec ${c.mit.join(", ")}` : ""}${c.aus.length ? ` · exige AUS ${c.aus.join(", ")}` : ""}`));
+    console.log(`${dateienArg.map((d) => path.basename(d)).join(" puis ")} · ${r.cles.length} clés · prod : ${prod.quelle.join(" + ") || "inconnue"}${cfg ? ` · pose ${pose} : ${r.refs.join(", ")}` : ""}`);
+    r.cles.forEach((c, i) => console.log(`${String(i + 1).padStart(2)}. ${c.cle}${c.fait ? " (FAIT)" : ""}${c.attente ? " (EN ATTENTE)" : ""}${cfg ? ` · dans n ${c.dansN} · lu sur ${c.depot}` : ""} · fiche ${c.fiche || "—"} · lecteurs ${c.lecteurs} · dépend de ${c.deps.join(", ") || "—"}${c.mit.length ? ` · avec ${c.mit.join(", ")}` : ""}${c.aus.length ? ` · exige AUS ${c.aus.join(", ")}` : ""}`));
+    if (cfg) console.log(`clés c2 *_1219 dans le code : ${r.c2.length} · dans l'ordre ${r.cles.length} · à ne pas poser ${r.ausschluss.length}`);
     console.log(r.ecarts.length ? `ÉCARTS (${r.ecarts.length}) :` : "aucun écart");
     for (const x of r.ecarts) console.log(`  (${x.code}) ${x.cle} — ${x.msg}`);
     if (r.avis.length) console.log(`À RELIRE (${r.avis.length}, sans effet sur la sortie) :`);
