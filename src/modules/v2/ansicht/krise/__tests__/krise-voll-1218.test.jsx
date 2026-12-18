@@ -1,0 +1,102 @@
+// ============================================================
+//  V2 · KRISE COMPLÈTE (plan 1217, V2-TERRAIN LOT 4 / Lot D-1) — l'écran de 16 h 40 sur les vrais moteurs, les chiffres
+//  du concept (E1-347, 350, 351, 352), les quatre commandes sur copie ; clé AUS = l'écran Krise d'aujourd'hui.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { describe, it, expect, afterEach } from "vitest";
+import { createElement as h } from "react";
+import { renderToStaticMarkup as r } from "react-dom/server";
+import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+import { V2_ECRAN_KRISE } from "../../schalter.js";
+import { V2_KRISE_VOLL, kriseVollAn } from "../schalter.js";
+import { plaeneRechnen, bild1640, PREISQUELLE } from "../uebung.js";
+import { Krise1640, kriseVollDazu, BEFEHLE } from "../Krise1640.jsx";
+import { V2Krise } from "../../V2Krise.jsx";
+
+const WURZEL = path.resolve(__dirname, "../../../../../..");
+const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
+const BASIS = "ff5f0ed15b";
+const amBasis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
+const karte = (k) => schalterLeserSetzen(() => k);
+afterEach(() => schalterLeserSetzen(null));
+
+describe("16 h 40 · les chiffres du concept, calculés par les moteurs (aucun chiffre écrit à la main)", () => {
+  it("9.3 : P0 320 €, P1 465 € (+145), P2 545 € (+225)", () => {
+    const z = Object.fromEntries(plaeneRechnen().zeilen.map((x) => [x.id, x]));
+    expect([z.P0.kosten, z.P1.kosten, z.P2.kosten]).toEqual([320, 465, 545]);
+  });
+  it("E1-347/350/351 : titre, P1 480 € (+160, +15), 48 Std., Freigabe 470 € dépassée de 10 €, P2 560 €", () => {
+    const d = bild1640();
+    expect(d.bild.titel).toBe("A und B bleiben geschützt. Für C fehlt noch: Bett-C und eine neue Freigabe.");
+    expect(d.p1).toEqual({ stunden: 2880, kosten: 480, gegenOhneC: 160, erhoehung: 15 });
+    expect(d.bild.mandat).toMatchObject({ betrag: 470, um: 10, neueFreigabeNoetig: true });
+    expect(d.p2.kosten).toBe(560);
+    expect(d.bild.bereitsErhalten).toEqual(["E-A", "V-L"]);
+    expect(d.bild.zuTun).toEqual(["Bett-C"]);
+    expect(d.bild.befehle).toEqual(BEFEHLE.map((b) => b.text));
+    expect(d.schreibt).toBe(false);
+  });
+  it("E1-352 : le double coût — 160 € depuis la décision ; évitable 160 € (storno gratuit) / 70 € (90 € dus) ; inconnu → nicht gemessen, jamais 0", () => {
+    const v = Object.fromEntries(bild1640().varianten.map((x) => [x.id, x]));
+    expect(v.frei).toMatchObject({ rueckzug: 320, vermeidbar: 160 });
+    expect(v.faellig).toMatchObject({ rueckzug: 410, vermeidbar: 70 });
+    expect(v.unbekannt).toMatchObject({ rueckzug: null, vermeidbar: null });
+    expect(bild1640().bild.rueckzugJetzt.text).toBe("ab 320 € für A+B, Storno nicht gemessen");
+  });
+  it("Rückzug (E1-341) : A et B gardés, C libéré, la location déjà payée signalée", () => {
+    const z = bild1640().rueckzug;
+    expect(z.erhalten).toEqual(["A", "B"]);
+    expect(z.freigegeben).toEqual(expect.arrayContaining(["R-C", "S2", "V-L"]));
+    expect(z.bereitsAusgegeben[0]).toMatchObject({ ressourceId: "V-L", betrag: 90 });
+  });
+});
+
+describe("16 h 40 · l'écran", () => {
+  it("rendu : titre, Simulation, prix dits « Testdaten », trois colonnes, double coût, quatre commandes ; « nicht gemessen » par défaut", () => {
+    const html = r(h(Krise1640));
+    for (const t of ["A und B bleiben geschützt. Für C fehlt noch: Bett-C und eine neue Freigabe.", "Simulation · keine Änderungen am Einsatzplan", PREISQUELLE,
+      "Schon erreicht", "Offen", "Rückzug jetzt", "48 Std.", "480 €", "+160 €", "+15 €", "Freigabe 470 € um 10 € überschritten", "Jetzt noch vermeidbar", "nicht gemessen",
+      ...BEFEHLE.map((b) => b.text)]) expect(html).toContain(t);
+    expect(html).toContain('aria-pressed="true" data-storno="unbekannt"');
+  });
+  it("hypothèse « 90 € dus » : 410 € / 70 €", () => {
+    const html = r(h(Krise1640, { start: "faellig" }));
+    expect(html).toContain("410 €"); expect(html).toContain("70 €");
+  });
+  it("aucun lien, aucun envoi : le code de l'écran n'importe ni supabase, ni storage, ni notifications", () => {
+    for (const f of ["uebung.js", "Krise1640.jsx", "schalter.js", "stil.js"]) {
+      const s = lies(`src/modules/v2/ansicht/krise/${f}`);
+      expect(s, f).not.toMatch(/supabase|lib\/storage|notifications|sSet|\.rpc\(|fetch\(|<select|woche\.js|lohn/);
+      expect(s.replace(/\b1px\b/g, ""), f).not.toMatch(/\d+(\.\d+)?px\b/);
+      expect(s, f).not.toMatch(/\d\s?h\b["'` <]/);
+    }
+    expect(r(h(Krise1640))).not.toMatch(/https?:\/\//);
+  });
+});
+
+describe("clé concept:v2_krise_voll_1218", () => {
+  it("AUS (absente, « aus », « AN », vide) : kriseVollDazu rend l'élément lui-même ; V2Krise sans écran 16 h 40", () => {
+    const el = h("div", { id: "x" });
+    for (const v of [undefined, "aus", "AN", ""]) {
+      karte({ [V2_ECRAN_KRISE]: "an", ...(v === undefined ? {} : { [V2_KRISE_VOLL]: v }) });
+      expect(kriseVollAn()).toBe(false);
+      expect(kriseVollDazu(el)).toBe(el);
+      expect(r(h(V2Krise))).not.toContain("v2.krise.1640");
+    }
+  });
+  it("AN : l'écran de 16 h 40 sous la copie d'aujourd'hui ; Krise AUS → rien du tout", () => {
+    karte({ [V2_ECRAN_KRISE]: "an", [V2_KRISE_VOLL]: "an" });
+    const html = r(h(V2Krise));
+    expect(html).toContain("Drei Pläne");
+    expect(html.indexOf("Drei Pläne")).toBeLessThan(html.indexOf("v2.krise.1640"));
+    karte({ [V2_KRISE_VOLL]: "an" });
+    expect(r(h(V2Krise))).toBe("");
+  });
+  it("hôte : V2Krise.jsx garde son nombre de lignes (ligne existante complétée)", () => {
+    const p = "src/modules/v2/ansicht/V2Krise.jsx";
+    expect(lies(p).split("\n").length).toBe(amBasis(p).split("\n").length);
+    expect(lies(p)).toContain("kriseVollDazu(<Inhalt />)");
+  });
+});
