@@ -132,7 +132,7 @@ async function messungA(page, { sonnen }) {
   }
   const gut = werte.filter((x) => x != null);
   return { n: werte.length, verloren: werte.length - gut.length, medianMs: rund(median(gut)), p90Ms: rund(quantil(gut, 0.9)), maxMs: rund(gut.length ? Math.max(...gut) : null),
-    werteMs: werte.map(rund), ziel: `${ZIEL.aMinMs}–${ZIEL.aMaxMs} ms`,
+    werteMs: werte.map(rund), ziel: `≤ ${ZIEL.aMaxMs} ms (visé ${ZIEL.aMinMs / 1000}–${ZIEL.aMaxMs / 1000} s ; plus court = mieux)`,
     ok: gut.length > 0 && werte.length === gut.length && quantil(gut, 0.9) <= ZIEL.aMaxMs };
 }
 
