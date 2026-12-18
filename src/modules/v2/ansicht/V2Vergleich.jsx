@@ -9,8 +9,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { v2VergleichAn } from "./schalter.js";
-import { vergleichRechnen, auswahlUmschalten } from "./vergleich.js";
-import { mitStrategie } from "./inverse/StrategieGF.jsx";
+import { vergleichRechnen, auswahlUmschalten } from "./vergleich.js"; import { mitStrategie } from "./inverse/StrategieGF.jsx";   /* C2-INVERSE : concept 8.5 (ligne existante complétée, aucune ligne ajoutée) */
 import { PLAENE } from "./kriseWelt.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtVergleich } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
