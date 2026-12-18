@@ -1,0 +1,93 @@
+// ============================================================
+//  V2 · ÉCRANS · tafel/V2Tafel.jsx (compte 2, fenêtre C2-ECRAN-TAFEL, lot 24, 19.12.2026) — le TABLEAU DE BORD aux
+//  dénominateurs explicites (concept 6.4) et la qualité de chaque valeur sur les deux axes (concept 6.2), sous la Lage.
+//   ① les huit indicateurs, dans l'ordre du concept : nom, « Zähler von Nenner · Quote », définition, limite ; une source
+//     non lue → « nicht gelesen », jamais 0 ;
+//   ② les pourcentages ENSEMBLE, la Dokumentdeckung comprise (6.4 « présenter cette part avec les autres pourcentages ») ;
+//   ③ « Wie belastbar ist jeder Wert? » : nature, fraîcheur, porte ou non une décision actuelle, et pourquoi (6.2) ;
+//   ④ les sources et leur état ; les seuils posés (aktuell bis 5 Min., veraltet ab 60 Min.).
+//  Clés concept:v2_ecran_tafel_1219 ET concept:v2_chiffres_1219 (monté par tafelHost.jsx, depuis V2LageKopf.jsx).
+//  Données : datenWahl (concept:v2_echte_daten_1217) — copie de référence 17.2 ou `v2Lage` réel APRÈS le filtre des droits
+//  (lageTor.js). Lecture seule : rien n'est écrit, envoyé ni affecté. Aucun nom, aucune ville, aucun montant de paie.
+// ============================================================
+import { useMemo } from "react";
+import { tt } from "../../../../i18n.js";
+import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";
+import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
+import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
+import { useLeser } from "../../anschluss/leserHook.js";
+import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";
+import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "../lage/kopie.js";
+import { tafelBild } from "./tafelWelt.js";
+import { V2T_CSS } from "./stil.js";
+
+const JA = <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+const NEIN = <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M8 4.8v3.6M8 10.8v.4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>;
+
+function Zeile({ z }) {
+  return (
+    <li className="v2t-zeile" data-v2t-kz={z.key} data-zustand={z.zustand}>
+      <span className="v2e-leise">{tt(z.name)}</span>
+      <b>{tt(z.satz)}</b>
+      {z.zaehler !== "—" || z.nenner !== "—" ? <span className="v2t-bruch"><span>{tt("Zähler")}: {tt(z.zaehler)}</span><span>{tt("Nenner")}: {tt(z.nenner)}</span></span> : null}
+      {z.faellig ? <span className="v2t-bruch" data-v2t-faellig="">{tt("davon fällig")}: {tt(z.faellig)}</span> : null}
+      {z.teilteams ? <span className="v2t-bruch"><span>{tt("Teilteams")}: {tt(z.teilteams)}</span><span>{tt("Quelle unbekannt")}: {tt(z.quelleUnbekannt)}</span></span> : null}
+      {z.nichtFaellig ? <span className="v2t-bruch">{tt(z.nichtFaellig)}</span> : null}
+      {z.zweiPopulationen ? <span className="v2t-bruch" data-v2t-populationen="">{tt(z.zweiPopulationen)}</span> : null}
+      <small>{tt(z.definition)}</small>
+      <small>{tt(z.grenze)}</small>
+    </li>
+  );
+}
+
+/** La vue (pure pour les tests : tout arrive par props). */
+export function TafelAnsicht({ bild }) {
+  const b = bild;
+  return (
+    <section className="v2e v2t" aria-label={tt("Kennzahlen mit Nennern")} data-anker="v2.lage.tafel">
+      <V2Stil /><style>{V2T_CSS}</style>
+      <div className="v2e-karte v2e-neu">
+        <NeuMarke />
+        <p className="v2e-ueber">{tt("Kennzahlen · Zähler und Nenner")}</p>
+        <p className="v2e-leise" data-v2t-stand="">{tt("Stand")}: {tt(b.stand)} · {tt("Umfang")}: {tt(b.umfang)}</p>
+        {b.kopie ? <KopieBand /> : null}
+
+        <h3>{tt("Alle acht Kennzahlen")}</h3>
+        <ul className="v2t-liste" data-v2t-alle="">{b.zeilen.map((z) => <Zeile key={z.key} z={z} />)}</ul>
+
+        <h3>{tt("Prozentwerte zusammen")}</h3>
+        <p className="v2e-leise">{tt("Die Dokumentdeckung steht immer neben den anderen Prozentwerten.")}</p>
+        <ul className="v2t-liste" data-v2t-prozente="">{b.prozente.map((z) => (
+          <li key={z.key} className="v2t-zeile" data-v2t-prozent={z.key} data-zustand={z.zustand}><span className="v2e-leise">{tt(z.name)}</span><b>{tt(z.quote)}</b><small>{tt(z.zaehler)} {tt("von")} {tt(z.nenner)}</small></li>))}</ul>
+
+        <h3>{tt("Wie belastbar ist jeder Wert?")}</h3>
+        <div data-v2t-achsen="">{b.achsen.map((a) => (
+          <div key={a.key} className="v2t-achse" data-v2t-achse={a.key} data-traegt={a.traegt ? "ja" : "nein"}>
+            <span><b>{tt(a.name)}</b> · {tt(a.text)}</span>
+            <span className="v2t-urteil">{a.traegt ? JA : NEIN}{tt(a.traegt ? "trägt eine Entscheidung" : "trägt keine Entscheidung")}</span>
+            {a.grund ? <small>{tt(a.grund)}</small> : null}
+          </div>))}</div>
+        <p className="v2e-leise" data-v2t-tragfaehig={b.tragfaehig.traegt ? "ja" : "nein"}>{tt(b.tragfaehig.traegt ? "Alle Prozentwerte tragen eine aktuelle Entscheidung." : "Nicht alle Prozentwerte tragen eine aktuelle Entscheidung.")}</p>
+
+        <h3>{tt("Quellen")}</h3>
+        <div className="v2e-quellen" data-v2t-quellen="">{b.quellen.length ? b.quellen.map((q) => <span key={q.k} className="v2e-chip" data-gelesen={q.frische === "frisch" ? "ja" : "nein"}>{tt(q.k)}: {tt(q.text)}</span>) : <span className="v2e-leise">{tt("nicht gelesen")}</span>}</div>
+        <p className="v2e-leise" data-v2t-schwellen="">{tt("aktuell bis")} {b.schwellen.frischMin} {tt("Min.")} · {tt("veraltet ab")} {b.schwellen.veraltetMin} {tt("Min.")} · {tt("ein veralteter Wert bleibt Geschichte und trägt keine aktuelle Entscheidung")}</p>
+      </div>
+    </section>
+  );
+}
+
+/** Monté par tafelHost.jsx (clés AN). La source : la même que la Lage (copie 17.2 ou réel filtré par les droits). */
+export function V2Tafel() {
+  const stand = useAppStand();
+  const an = v2EchteDatenAn();
+  const leser = useLeser();
+  const quelle = useMemo(() => datenWahl({
+    an: () => an,
+    fiktiv: () => ({ verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND, quellen: {} }),
+    echt: () => { const l = v2LageFuerLeser(stand, { heute: heuteIso(), leser });
+      return { verdikte: l.verdikte, kopie: false, jetzt: Math.floor(Date.now() / 60000), stand: l.kopf ? l.kopf.datum : null, quellen: l.quellen || {} }; },
+  }).daten, [an, stand, leser]);
+  const bild = useMemo(() => tafelBild(quelle), [quelle]);
+  return <TafelAnsicht bild={bild} />;
+}
