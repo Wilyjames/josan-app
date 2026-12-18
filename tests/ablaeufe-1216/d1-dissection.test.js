@@ -21,6 +21,7 @@ const D1 = JSON.parse(readFileSync(D1_PFAD, "utf8"));
 // (identiques à B3, D1.json figé) sont listés, FIGÉS, dans d1-reste.json : les trois tests ci-dessous exigent EXACTEMENT
 // cette liste. Un manque nouveau, ou un manque comblé sans mise à jour de la liste, rend le banc rouge.
 const RESTE = JSON.parse(readFileSync(path.join(RACINE, "docs/ablaeufe-1216/dissection/d1-reste.json"), "utf8"));
+const NACHLESEN = JSON.parse(readFileSync(path.join(RACINE, "docs/ablaeufe-1216/dissection/d1-nachlesen-1218.json"), "utf8"));
 const NON_PREUVE = " — RESTE D1 connu (d1-reste.json) : ceci n'est pas une preuve de lecture complète de D1";
 const PROFILE = new Set(["master", "chefin", "teamleiter", "einsatzleiter", "statistiker",
   "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "projektmanager",
@@ -105,7 +106,13 @@ describe("DISSECTION-1 · D1.json couvre le code réel", () => {
 
 describe("DISSECTION-1 · lecture intégrale prouvée (docs/LECTURE-INTEGRALE.md)", () => {
   it("le registre couvre chaque fichier du périmètre de la ligne 1 à la dernière, avec un constat réel par tranche" + NON_PREUVE, () => {
-    const R = JSON.parse(readFileSync(path.join(RACINE, "docs/ablaeufe-1216/dissection/registre-lecture-d1.json"), "utf8")).fichiers;
+    const R = { ...JSON.parse(readFileSync(path.join(RACINE, "docs/ablaeufe-1216/dissection/registre-lecture-d1.json"), "utf8")).fichiers };
+    // LECTURE COMPLÉMENTAIRE (V2-MZ, 18.12, ordre COORD) : d1-nachlesen-1218.json — même forme ; ses tranches s'ajoutent à
+    // celles du registre de D1 ; son nombre de lignes (relu sur le code actuel) prime. Paie : jamais lue (« paie : B »).
+    for (const [f, e] of Object.entries(NACHLESEN.fichiers)) {
+      const alt = R[f];
+      R[f] = { lignes: e.lignes, tranches: [...(alt && alt.lignes === e.lignes ? alt.tranches : []), ...e.tranches] };
+    }
     const fautes = [];
     for (const f of dateien()) {
       const s = readFileSync(path.join(RACINE, f), "utf8"); const n = s.split("\n").length - (s.endsWith("\n") ? 1 : 0);

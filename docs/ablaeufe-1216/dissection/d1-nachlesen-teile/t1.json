@@ -1,0 +1,265 @@
+{
+ "lot": "t1-abwesenheit-1",
+ "fichiers": {
+  "src/modules/abwesenheit/aenderung.js": {
+   "lignes": 99,
+   "tranches": [
+    [
+     1,
+     20,
+     "En-tête T06 (12.11) : raccourcir/annuler un Urlaub déjà accordé, règle pure sans écriture, clé abwesenheit:aenderung_nach_genehmigung AUS par défaut."
+    ],
+    [
+     21,
+     65,
+     "aenderungAn (booléen de banc prioritaire, toute erreur = AUS) ; kalendertage ; aenderungFehler : seulement urlaub genehmigt, motif obligatoire, storno refusé si le congé a commencé, kuerzen dans la période accordée, jours passés intouchables (jour Berlin passé en paramètre). Aucune écriture."
+    ],
+    [
+     66,
+     99,
+     "entscheidFehler (refus = motif obligatoire) ; saldoPlan réutilise urlaubStornoPlan/neueUrlaubstage de verwaltung/logic.js (solde rendu − recompté, fériés exclus) ; freieTage (jours libérés pour la Disposition) ; aenderungMoeglich = clé ET pas nurLesen ET urlaub genehmigt. Pur, profil mitarbeiter (demande) et verwaltung (décision)."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/aenderungSpur.js": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "Trace Verlauf des trois portes de l'Änderung (beantragt/angenommen/abgelehnt) : logEreignis domaene antraege, un appel littéral par action pour le balayage du journal ; écriture = journal seulement."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/antragMaId.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Hotfix 22.11 : sous antraege:ma_antrag_maid_1122 (AUS) le dépôt du MA reçoit maId = me.id (fiche liée), sinon l'objet rendu à l'octet ; rien n'est inventé sans fiche ; aucune écriture, lecture de la carte seulement."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/arbeitStattUrlaub.js": {
+   "lignes": 67,
+   "tranches": [
+    [
+     1,
+     28,
+     "Décision A « le travail l'emporte » : en-tête, imports (arbeitsTageVon/istLeserFuer de lohn/nachweis.js — lu ici comme appel, le fichier de paie n'est PAS ouvert ; paie : B), tagIso."
+    ],
+    [
+     29,
+     67,
+     "urlaubArbeitKonflikte : jours d'Urlaub en vigueur où le MA a travaillé (gearbeitet) ou dont la Freigabe est refusée et la Schicht reste due (freigabe_abgelehnt), tri date puis nom ; URLAUB_VERGANGEN_TEXT et urlaubImVergangenen (avertissement avant envoi d'un congé passé). Pur, lecture seule, profil verwaltung."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/ausDurchfuehrung.js": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     47,
+     "krankAusDurchfuehrung : le constat « Krank gemeldet » ouvre une Krankmeldung eingereicht (quelle durchfuehrung) par la porte abwesenheitTor.erfassen (schreibe direkt, garde abwesenheit, pas de doublon) puis sonne dispo:verwaltung (krank_aus_durchfuehrung, wichtig, id déterministe) ; la cloche tombée est rendue (benachrichtigt:false). Écritures : state:antraege via la porte, notifications."
+    ],
+    [
+     48,
+     61,
+     "krankAusDurchfuehrungZuruecknehmen : porte ausDurchfuehrungErledigen ; trace Verlauf antrag_zurueckgezogen seulement pour un retrait réel (pas d'un appel sans effet) ; refus de la porte rendu à l'appelant qui sonne la Verwaltung."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/components/AbwesenheitWaechter.jsx": {
+   "lignes": 85,
+   "tranches": [
+    [
+     1,
+     40,
+     "Sentinelle de l'AU manquante (n°112, étages 3/7/14 jours, ids déterministes au-fehlt:<antrag>:<étage> avec destinataire) ; la fabrique vit dans logic.js#auMahnungen ; imports (notifications, waechterTor, FolgeWaechter)."
+    ],
+    [
+     41,
+     85,
+     "Effet : rien sans antraege ET personnel ; envoi du lot neuf (sendeAlle) puis mémorisation APRÈS l'envoi (S089-5), raeumeAuf des au-fehlt hors soll ; un tour par soll (waechterTor). Rend FolgeWaechter (null). Static Zurueckziehen = MaAntragZurueckziehen pour App.jsx sans import neuf. Écritures : notifications."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/components/GespraechTermin2Dialog.jsx": {
+   "lignes": 83,
+   "tranches": [
+    [
+     1,
+     43,
+     "Boîte du décideur (clé antraege:gespraech_termin_2_1201) : modus wahl (Gespräch sans maId, choix explicite du compte, AUCUNE présélection par nom) ou verschieben (pré-rempli à Berlin) ; Échap = null ; contrôles via gespraechMaEingabe (Ende après Beginn)."
+    ],
+    [
+     44,
+     83,
+     "Rendu : JosanWahl (jamais <select> natif), DatumZeitFeld/ZeitFeld, lieu ≤ 60 (borne serveur), erreurs role=alert ; aucune écriture ici, rend les champs à l'appelant (gespraechTerminFrage)."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/components/GespraechTerminDialog.jsx": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "Boîte « Gesprächstermin festlegen » (clé antraege:gespraech_termin_ma_1130) après l'accord d'un Gespräch : Beginn lu à Berlin, Ende facultatif même jour, Ort ≤ 60 ; « Ohne Termin »/Échap → null (tâche C43) ; le Thema n'est ni lu ni montré ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/components/GespraechTerminEntscheiderZeile.jsx": {
+   "lignes": 62,
+   "tranches": [
+    [
+     1,
+     19,
+     "Ligne du décideur sous un Gespräch accordé (clés gespraech_termin_2_1201 ET ma_1130) ; montage par la couche GESPRAECH2 d'App.jsx ; l'en-tête cite un nom d'exemple dans un commentaire (pas de donnée)."
+    ],
+    [
+     20,
+     62,
+     "Zeile : lit gespraech_termine_lesen_2 (eigene), Verschieben (boîte modus verschieben → gespraech_termin_verschieben avec la version lue, PT409 relu) et Absagen en deux temps (gespraech_termin_absagen) ; erreurs nommées ; rien en nurLesen. Écritures : RPC serveur des Termine, profil décideur."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/components/GespraechTerminHeuteKarte.jsx": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     53,
+     "Carte Heute du MA (palette mx-) : prochain Termin non annulé dans 7 jours (gespraechTerminHeute, jour Berlin), bouton Bestätigen tant que la version n'est pas confirmée (gespraech_termin_bestaetigen) ; AUS ou nurLesen → null, rien lu ; vorgabe réservée aux bancs. Écriture : confirmation du MA."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/components/GespraechTerminMaZeile.jsx": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     28,
+     "Ligne du MA sous sa demande : lit gespraech_termine_lesen (siens seulement), texte Termin + abgesagt ; illisible → phrase GESPRAECH_UNLESBAR_TEXT ; aucun appel en nurLesen."
+    ],
+    [
+     29,
+     65,
+     "Zeile2 (clé _2_1201) : état verschoben/bestätigt, bouton « Termin bestätigen » avec la version lue (PT409 → relecture) ; deuxième import groupé en milieu de fichier (useCallback, fonctions _2). Écriture : confirmation du MA."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/components/MaAntragAktionen.jsx": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Sous chaque demande du MA : motif (Ablehnung/Rückfrage/Storno, maGrundText), ligne du Gesprächstermin, « Antworten » sur une Rückfrage (ouvre le chat, désactivé en nurLesen avec raison). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx": {
+   "lignes": 70,
+   "tranches": [
+    [
+     1,
+     40,
+     "Retrait d'une demande non tranchée (clé abwesenheit:selbstrueckzug) ; retrait tenu hors composant (ZURUECKGEZOGEN, CONFORT 9 sous auditFix1208) jusqu'à la relecture ; un Urlaub genehmigt sous aenderungAn passe à MaUrlaubAenderung."
+    ],
+    [
+     41,
+     70,
+     "Deux questions (frage), motif obligatoire, porte abwesenheitTor.zurueckziehen (zeilenSchreiber, maId) ; refus nommés (aus, monatZu, fehlt, fremd, entschieden) ; retrait réel → rueckzugMelden (clé rueckzug_glocke_1130). Écritures : state:antraege par la porte, notifications."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/components/MaAuNachreichen.jsx": {
+   "lignes": 69,
+   "tranches": [
+    [
+     1,
+     69,
+     "« AU nachreichen » du MA : garde ref contre le double clic, prepFile/saveFile (CONFORT 3 : einmal, nurIn state:antraege), porte abwesenheitTor.auNachreichen, puis Verlauf au_nachgereicht et cloche au_eingegangen (dispo:verwaltung) seulement après l'écriture ; hors réseau : phrase dédiée. Écritures : fichier, state:antraege, journal, notification."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/components/MaUrlaubAenderung.jsx": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     72,
+     "« Änderung beantragen » du MA sur un Urlaub genehmigt (clé aenderung_nach_genehmigung, jamais en nurLesen) : storno ou kürzen dans la période, motif obligatoire, erreurs montrées après saisie (CONFORT 7), porte abwesenheitAenderungTor.aenderungBeantragen ; demande ouverte et refus avec motif affichés. Écriture : aenderung sur la ligne de l'Antrag."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/components/UrlaubAenderungen.jsx": {
+   "lignes": 78,
+   "tranches": [
+    [
+     1,
+     78,
+     "Bureau (monté par AbwesenheitenView — paie : B, non ouvert) : liste des Änderungen ouvertes, Annehmen/Ablehnen (motif obligatoire) par abwesenheitAenderungTor.aenderungEntscheiden avec la Wirkung de solde (wirkung.js urlaubAenderungWirkung) ; garde ref contre le double clic (M10-B4) ; toast du solde après la décision. Écritures : Antrag + Urlaubskonto."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "Avertissement lecture seule « Urlaub an Arbeitstagen » : einsatzFreigaben (clé de requête [verwaltung, einsatzfreigaben]), allEinsaetze (lib/woche.js — appel seulement, fichier de paie non ouvert, paie : B), urlaubArbeitKonflikte ; liste nom · date · motif. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "UrlaubVorschauZeile : « Rest vorher → nachher » et l'avertissement « bezahlt, nicht vom Konto » / non lu / dans le négatif (couleur ambre) ; règle dans urlaubGenehmigung.js ; lecture seule."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/deckung.js": {
+   "lignes": 83,
+   "tranches": [
+    [
+     1,
+     51,
+     "Règle pure « Schicht couverte par une absence accordée » (audit G2) : en-tête, einsatzIso (datum, date ou monday+tag)."
+    ],
+    [
+     52,
+     83,
+     "deckendeAbwesenheit : Krank/abwesend en vigueur couvrent ; Urlaub couvre sauf Freigabe saisie non « freigegeben » ; maId d'abord seulement si les deux côtés en ont un, sinon le nom normalisé ; date illisible ne couvre pas. einsatzAbwesend, abwesenheitsPruefer (prédicat). Pur, lecture seule."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/krankDfSchalter.js": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "Clé abwesenheit:krank_df_zuruecknehmen (AUS = prod) ; krankDfZuruecknehmenAn rend schalterAn(...) sans « === true » (une valeur non booléenne passerait telle quelle — écart mineur aux autres interrupteurs)."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/krankDfTexte.js": {
+   "lignes": 4,
+   "tranches": [
+    [
+     1,
+     4,
+     "Constante KRANK_DF_GLOCKE_NICHT_GESENDET (cloche vers la Verwaltung tombée), sans dépendance pour Durchführung et Zeiterfassung."
+    ]
+   ]
+  }
+ }
+}
