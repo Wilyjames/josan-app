@@ -36,7 +36,7 @@ export const SIGNALE = Object.freeze({
   nk_bewertung_offen: "Bewertung offen", nk_frist_ueberschritten: "Frist überschritten", nk_wirksamkeit_offen: "Wirksamkeit offen",
   kontrolle_offen: "Kontrolle offen", einweisung_fehlt: "Einweisung fehlt", pflicht_vor_einsatz: "Pflicht vor dem Einsatz",
 });
-const SCHIRME = [
+export const SCHIRME = [
   [/^src\/modules\/(audit|projekte|qm)\//, { view: "qmcockpit" }],
   [/^src\/modules\/(verwaltung|dispoteam)\//, { view: "schulungen" }],
   [/./, null],

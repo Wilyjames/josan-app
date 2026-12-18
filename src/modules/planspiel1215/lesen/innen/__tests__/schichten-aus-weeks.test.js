@@ -25,7 +25,8 @@ describe("schichtenAusWeeks", () => {
   it("sans sources annexes : baustelle null, gemeldet sans id ignoré ; weeks absent → null", () => {
     const s = schichtenAusWeeks(wocheKw51());
     expect(s.every((z) => z.baustelle === null)).toBe(true);
-    expect(s.filter((z) => z.ma)).toEqual([expect.objectContaining({ ma: "m1", abwesend: false })]);
+    expect(s.filter((z) => z.ma)).toEqual([expect.objectContaining({ ma: "m1", abwesend: null })]);
+    expect(s.every((z) => z.abwesend === null)).toBe(true);   // sperren non lu : jamais « pas absent » inventé
     expect(schichtenAusWeeks(undefined)).toBeNull();
   });
   it("branché dans lesenInnenBaustelle et lesenInnenMitarbeiter", () => {
@@ -40,5 +41,15 @@ describe("schichtenAusWeeks", () => {
     const m = lesenInnenMitarbeiter({ mitarbeiter: MA, schichten }, { profil: "chefin", heute: "2026-12-16", ma: "m2" });
     expect(m.objekte[0].schichten).toEqual([{ datum: "2026-12-15", baustelle: "BS Nord" }]);
     expect(m.objekte[0].baustellen).toEqual(["BS Nord"]);
+  });
+  it("sans sperren : abwesendTage « nicht gelesen » chez Mitarbeiter, jamais 0 ; la Baustelle n'affiche pas « abwesend »", () => {
+    const schichten = schichtenAusWeeks(wocheKw51(), { baustellen: BAU, mitarbeiter: MA });
+    const m = lesenInnenMitarbeiter({ mitarbeiter: MA, schichten }, { profil: "chefin", heute: "2026-12-16", ma: "m1" });
+    expect(m.stand.abwesendTage).toBe("nicht gelesen");
+    expect(m.objekte[0].schichten).toEqual([{ datum: "2026-12-14", baustelle: "BS Nord" }]);
+    const b = lesenInnenBaustelle({ baustellen: BAU, mitarbeiter: MA, schichten }, { profil: "chefin", heute: "2026-12-16", ziel: "bs1" });
+    expect(JSON.stringify(b.objekte.schichten)).not.toContain("abwesend");
+    const mit = lesenInnenMitarbeiter({ mitarbeiter: MA, schichten: schichtenAusWeeks(wocheKw51(), { sperren: [], baustellen: BAU, mitarbeiter: MA }) }, { profil: "chefin", heute: "2026-12-16", ma: "m1" });
+    expect(mit.stand.abwesendTage).toBe(0);                    // sperren lu et vide : 0 mesuré
   });
 });

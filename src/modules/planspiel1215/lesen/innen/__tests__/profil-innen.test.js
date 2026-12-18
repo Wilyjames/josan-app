@@ -109,7 +109,7 @@ describe("catalogue : échanges et gestes", () => {
     expect(K.austausch.length).toBeGreaterThan(2);
     const ids = new Set(KATALOG.ablaeufe.flatMap((a) => a.schritte.map((s) => s.gesteId)).filter(Boolean));
     expect(K.gesten.length).toBeGreaterThan(0);
-    for (const g of K.gesten) { expect(ids.has(g.id), g.id).toBe(true); expect(g.link.gesteId).toBe(g.id); }
+    for (const g of K.gesten) { expect(ids.has(g.id), g.id).toBe(true); expect(g.link === "nicht gelesen" || /^\/\?/.test(g.link), g.id).toBe(true); }
   });
   it("Mitarbeiter : profil du terrain, échanges avec le bureau", () => {
     const r = PROFIL_INNEN.mitarbeiter(Q, { ...OPT, profil: "master" });

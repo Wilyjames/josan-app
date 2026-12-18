@@ -193,7 +193,8 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
       heute: h,
       betrachter: txt(betrachter),
       anzahl: alle.length,
-      abwesendTage: Q.schichten && g ? Q.schichten.filter((z) => inW(z) && (z.abwesend === true || /abwesen|urlaub|krank/i.test(txt(z.art)))).length : NICHT_GELESEN,
+      // abwesend === null : l'absence n'a pas été lue (schichtenAusWeeks sans sperren) → « nicht gelesen », jamais un 0 inventé
+      abwesendTage: Q.schichten && g && !Q.schichten.some((z) => inW(z) && z.abwesend === null) ? Q.schichten.filter((z) => inW(z) && (z.abwesend === true || /abwesen|urlaub|krank/i.test(txt(z.art)))).length : NICHT_GELESEN,
       zahlen: Object.fromEntries(QUELLEN.filter((k) => k !== "mitarbeiter" && k !== "dossiers").map((k) => [k, g ? zahl(k) : NICHT_GELESEN])),
       gelesen: QUELLEN.filter((k) => Q[k]),
       nichtGelesen: nichtGelesen.map((x) => x.id),

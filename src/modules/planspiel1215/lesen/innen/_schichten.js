@@ -8,7 +8,8 @@
 //   · von = days[d].uhrzeit ; bis = null (le Wochenplan ne le porte pas) ; kasten = index du Kasten dans la semaine (bi)
 //   · ma  = perDay[d].maId, sinon l'id trouvé par le nom gemeldet dans mitarbeiter [{ id, name }] ; une personne sans id
 //           n'est PAS sortie (aucun nom hors de namenRegel) ; un jour sans personne sort une ligne ma = null (la Schicht existe)
-//   · abwesend = true si la personne est dans `sperren` ce jour-là (le grund n'est JAMAIS lu)
+//   · abwesend = true si la personne est dans `sperren` ce jour-là (le grund n'est JAMAIS lu) ; sperren absent (pas un
+//                tableau) → abwesend = null : l'absence n'a pas été lue (lesenInnenMitarbeiter compte alors « nicht gelesen »)
 //   · un jour storniert ne sort pas (même règle que wochenplan.js).
 // MÊME LISTE BLANCHE que wochenplan.js : JAMAIS lus perDay.abgerechnet, perDay.funktion, days.z, days.stand, days.ln,
 // days.anr, addr, nachweis, eigentum, mat.
@@ -24,6 +25,7 @@ export function schichtenAusWeeks(weeks, { sperren = null, baustellen = null, mi
   if (!Array.isArray(weeks)) return null;
   const bauId = baustellenIndex(baustellen) || (() => null);
   const idVonName = new Map(liste(mitarbeiter).filter((m) => istObj(m) && txt(m.id) && txt(m.name)).map((m) => [norm(m.name), txt(m.id)]));
+  const SP = Array.isArray(sperren);
   const gesperrt = new Set(liste(sperren).filter((s) => istObj(s) && txt(s.maId) && isoTag(s.datum)).map((s) => `${txt(s.maId)}|${isoTag(s.datum)}`));
   const aus = [];
   for (const w of weeks) {
@@ -46,8 +48,8 @@ export function schichtenAusWeeks(weeks, { sperren = null, baustellen = null, mi
           const id = txt(p.maId) || idVonName.get(norm(p.gemeldet)) || null;
           if (id && !ids.includes(id)) ids.push(id);
         }
-        if (!ids.length) aus.push({ ...basis, ma: null, abwesend: false });
-        for (const ma of ids) aus.push({ ...basis, ma, abwesend: gesperrt.has(`${ma}|${datum}`) });
+        if (!ids.length) aus.push({ ...basis, ma: null, abwesend: SP ? false : null });
+        for (const ma of ids) aus.push({ ...basis, ma, abwesend: SP ? gesperrt.has(`${ma}|${datum}`) : null });
       }
     });
   }

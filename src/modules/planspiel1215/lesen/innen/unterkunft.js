@@ -30,7 +30,7 @@ export const ABLAUF_IDS = Object.freeze([
   "unterkunft_ablauf_problem_buero", "unterkunft_ablauf_einstellungen",
 ]);
 export const SIGNALE = Object.freeze({ unterkunft_fehlt: "Unterkunft fehlt" });
-const SCHIRME = [
+export const SCHIRME = [
   [/^src\/modules\/unterkunft\//, { view: "unterkunft" }],
   [/^src\/modules\/wochenplan\//, { view: "plan" }],
   [/./, null],

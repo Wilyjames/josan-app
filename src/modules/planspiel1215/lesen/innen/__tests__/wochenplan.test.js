@@ -26,6 +26,8 @@ describe("Wochenplan", () => {
     expect(o["schicht:0-2"].zustand).toBe("luecke");
     expect(o["schicht:1-3"]).toMatchObject({ zustand: "storniert", titel: "BS Süd · Nacht" });
     expect(o["kasten:0"].werte).toEqual({ tage: 3, spur: "—", luecken: 1 });
+    expect(o["kasten:0"].zustandText).toBe("1 Lücke");
+    expect(o["woche:2026-W51"].zustandText).toBe("2 Lücken");
     expect(r.links).toEqual(expect.arrayContaining([
       { von: "schicht:0-0", nach: "mitarbeiter:m1", art: "eingeteilt_gesperrt" }, { von: "schicht:0-1", nach: "mitarbeiter:m2", art: "eingeteilt" },
       { von: "kasten:0", nach: "baustelle:bs1", art: "baustelle" }, { von: "sperre:m1-2026-12-14", nach: "mitarbeiter:m1", art: "gesperrt" }]));

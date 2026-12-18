@@ -66,6 +66,7 @@ export const QUELLEN_WOCHENPLAN = {
 export function bank(profil = "chefin") {
   return {
     baustelle: lesenInnenBaustelle(QUELLEN_BAUSTELLE, { profil, heute: HEUTE, ziel: "b1" }),
+    baustellen: lesenInnenBaustelle(QUELLEN_BAUSTELLE, { profil, heute: HEUTE }),   // sans ziel : l'aperçu de la KW
     mitarbeiter: lesenInnenMitarbeiter(QUELLEN_MITARBEITER, { profil, heute: HEUTE, ma: "m1" }),
     wochenplan: lesenInnenWochenplan(QUELLEN_WOCHENPLAN, { profil, heute: HEUTE, rechte: ["plan"] }),
   };

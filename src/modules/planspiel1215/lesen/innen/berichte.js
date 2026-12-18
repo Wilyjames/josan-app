@@ -34,7 +34,7 @@ export const SIGNALE = Object.freeze({
   ln_fehlt: "LN fehlt", ln_abgelehnt: "LN abgelehnt", ln_unterschrift_fehlt: "Unterschrift fehlt", ln_ruecklauf_zu_pruefen: "Rücklauf prüfen",
   ln_korrektur_angefordert: "Korrektur angefordert", anforderung_ueberfaellig_ln: "LN-Anforderung überfällig", bericht_kritisch: "Bericht kritisch",
 });
-const SCHIRME = [
+export const SCHIRME = [
   [/^src\/modules\/tagesbericht\//, { view: "berichte" }],
   [/^src\/modules\/ln\//, { view: "ln" }],
   [/^src\/modules\/(ma|maB3|ma-einreichen)\//, { ma: "stunden" }],

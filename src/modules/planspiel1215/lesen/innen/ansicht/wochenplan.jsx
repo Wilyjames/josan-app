@@ -3,7 +3,7 @@
 // eingeteilt (noms par innen.namen = namenRegel), « gesperrt » sans motif. Sur téléphone (390 de large) : une carte par Kasten.
 // Lecture seule. Clé planspiel:innen_ansicht_1218 (AUS), lue par l'hôte.
 import InnenAnsicht from "./InnenAnsicht.jsx";
-import { SPEZIAL_CSS, wochenTage, kwText, tagKurz, zahl, wochenplanGitter } from "./_spezial.js";
+import { pfadOder, SPEZIAL_CSS, wochenTage, kwText, tagKurz, zahl, wochenplanGitter } from "./_spezial.js";
 
 
 const ZUSTAND = { besetzt: "besetzt", luecke: "Lücke", storniert: "storniert" };
@@ -71,5 +71,5 @@ export function WochenplanGitter({ innen }) {
 
 /** La vue Wochenplan complète : InnenAnsicht (PLANSPIEL-2) + la grille des Kästen en tête. */
 export default function WochenplanAnsicht(props) {
-  return <InnenAnsicht {...props} vorObjekten={<WochenplanGitter innen={props.innen} />} />;
+  return <InnenAnsicht {...props} pfad={pfadOder(props, "wochenplan")} vorObjekten={<WochenplanGitter innen={props.innen} />} />;
 }

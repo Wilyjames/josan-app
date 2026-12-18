@@ -4,7 +4,7 @@
 // Lecture seule : aucun geste nouveau, les seuls liens sont ceux du lecteur (<a href>). Clé planspiel:innen_ansicht_1218 (AUS),
 // lue par l'hôte. Rien d'importé hors de lesen/** et react.
 import InnenAnsicht from "./InnenAnsicht.jsx";
-import { SPEZIAL_CSS, wochenTage, kwText, zeitraum, liste, gelesen, NICHT_GELESEN, NICHT_GEMESSEN } from "./_spezial.js";
+import { pfadOder, SPEZIAL_CSS, wochenTage, kwText, zeitraum, liste, gelesen, NICHT_GELESEN, NICHT_GEMESSEN } from "./_spezial.js";
 
 function Menge({ m }) {
   const zahlTxt = typeof m.menge === "number" && Number.isFinite(m.menge) ? `${m.menge}${m.einheit ? " " + m.einheit : ""}` : NICHT_GEMESSEN;
@@ -67,5 +67,7 @@ export function BaustelleFrise({ innen }) {
 
 /** La vue Baustelle complète : InnenAnsicht (PLANSPIEL-2) + la frise en tête. */
 export default function BaustelleAnsicht(props) {
-  return <InnenAnsicht {...props} vorObjekten={<BaustelleFrise innen={props.innen} />} />;
+  // sans ziel, le lecteur rend l'aperçu des Baustellen (objekte = liste) : la vue générique suffit, pas de frise
+  const uebersicht = props.innen && Array.isArray(props.innen.objekte);
+  return <InnenAnsicht {...props} pfad={pfadOder(props, "baustelle")} vorObjekten={uebersicht ? props.vorObjekten : <BaustelleFrise innen={props.innen} />} />;
 }

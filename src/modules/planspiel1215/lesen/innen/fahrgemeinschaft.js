@@ -31,7 +31,7 @@ export const ABLAUF_IDS = Object.freeze([
   "fahrgemeinschaft_ablauf_probleme", "fahrgemeinschaft_ablauf_fahrten", "fahrgemeinschaft_ablauf_einstellungen",
 ]);
 export const SIGNALE = Object.freeze({ fahrt_nach_planaenderung: "Fahrt nach Planänderung prüfen" });
-const SCHIRME = [
+export const SCHIRME = [
   [/^src\/modules\/fahrgemeinschaft\//, { view: "fahrgemeinschaft" }],
   [/./, null],
 ];

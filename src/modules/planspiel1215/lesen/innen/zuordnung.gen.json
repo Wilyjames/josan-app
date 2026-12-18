@@ -3222,24 +3222,21 @@
    "datei": "lesen/innen/baustelle.js",
    "leser": "lesenInnenBaustelle",
    "anker": "objekte",
-   "ziel": "Baustelle A",
-   "hinweis": "die Baustelle, die die Stadt an dieser Stelle zeigt"
+   "hinweis": "Übersicht der Baustellen der KW (die Stadt zeigt hier ein Beispiel)"
   },
   "bs.B": {
    "domaene": "baustelle",
    "datei": "lesen/innen/baustelle.js",
    "leser": "lesenInnenBaustelle",
    "anker": "objekte",
-   "ziel": "Baustelle B",
-   "hinweis": "die Baustelle, die die Stadt an dieser Stelle zeigt"
+   "hinweis": "Übersicht der Baustellen der KW (die Stadt zeigt hier ein Beispiel)"
   },
   "bs.C": {
    "domaene": "baustelle",
    "datei": "lesen/innen/baustelle.js",
    "leser": "lesenInnenBaustelle",
    "anker": "objekte",
-   "ziel": "Baustelle C",
-   "hinweis": "die Baustelle, die die Stadt an dieser Stelle zeigt"
+   "hinweis": "Übersicht der Baustellen der KW (die Stadt zeigt hier ein Beispiel)"
   },
   "dossier.arbeitsunfall": {
    "domaene": "qm",

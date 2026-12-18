@@ -60,7 +60,9 @@ def zuordnen(k, name, code):
     if k.startswith("sig."): return ziel(code, "signale", filter={"code": k[4:]})
     if k.startswith("mod."): return ziel(code, "objekte", filter={"ansicht": k[4:]})
     if re.match(r"^(abl|dossier|kette)\.", k): return ziel(code, "ablaeufe", filter={"element": k})
-    if k.startswith("bs."): return ziel("B", "objekte", ziel=f"Baustelle {k[3:]}", hinweis="die Baustelle, die die Stadt an dieser Stelle zeigt")
+    # « Baustelle A/B/C » = noms inventés de la maquette, pas des Baustellen de l'app (PLANSPIEL, 18.12) : pas de ziel inventé,
+    # le lecteur sans ziel rend l'aperçu des Baustellen de la KW (le bureau choisit)
+    if k.startswith("bs."): return ziel("B", "objekte", hinweis="Übersicht der Baustellen der KW (die Stadt zeigt hier ein Beispiel)")
     if code == "B": return ziel("B", "objekte", hinweis="die Baustelle des Elements")
     if k in ("g2", "g3"): return ziel("WP", "objekte", filter={"art": "schicht"})
     if k.startswith("g4") or k.startswith("g5"): return ziel("TB", "objekte", filter={"art": "ln"})

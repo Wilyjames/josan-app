@@ -30,7 +30,7 @@ export const ABLAUF_IDS = Object.freeze([
   "d1_dispoteam_anfragen", "d1_dispoteam_mitarbeiter_faden",
 ]);
 export const SIGNALE = Object.freeze({ aufgabe_ueberfaellig: "Aufgabe überfällig", aufgabe_blockiert: "Aufgabe blockiert" });
-const SCHIRME = [
+export const SCHIRME = [
   [/^src\/modules\/(dispoteam|chat|mitteilungen)\//, { view: "msgs" }],
   [/^src\/modules\/(ma|maTeamB1|maTeamB2)\//, { ma: "chat" }],
   [/./, null],

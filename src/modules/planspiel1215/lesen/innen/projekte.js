@@ -30,7 +30,7 @@ export const ABLAUF_IDS = Object.freeze([
   "projekte_ablauf_checkliste", "d1_befehle_nachtrag_einreichen", "d5_ketten_neuer_auftrag",
 ]);
 export const SIGNALE = Object.freeze({ lv_alarm: "LV-Verbrauch an der Schwelle", rechnung_fehlt: "Rechnung fehlt", kontrolle_offen: "Kontrolle offen" });
-const SCHIRME = [
+export const SCHIRME = [
   [/^src\/modules\/(projekte|projektierung)\//, { view: "projekte" }],
   [/^src\/modules\/(einsatzsteuerung|wochenplan)\//, { view: "plan" }],
   [/./, null],
