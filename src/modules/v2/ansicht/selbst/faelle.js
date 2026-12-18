@@ -67,9 +67,12 @@ export function faelleZeilen(seite, faelle) {
   });
   const gemessen = zeilen.filter((z) => z.gemessen);
   const summe = (k) => { const l = gemessen.filter((z) => z[k] != null); return l.length ? l.reduce((s, z) => s + z[k], 0) : null; };
+  const basis = (k) => { const l = gemessen.filter((z) => z[k] != null); return l.length ? l.reduce((t, z) => t + z.losgeschickt, 0) : null; };
   return {
     darf: seite.darf === true, gelesen: f.gelesen === true, zeilen,
-    summe: { losgeschickt: summe("losgeschickt"), beantwortet: summe("beantwortet"), geschlossen: summe("geschlossen"), versuche: summe("versuche"), bereiche: gemessen.length },
+    summe: { losgeschickt: summe("losgeschickt"), beantwortet: summe("beantwortet"), geschlossen: summe("geschlossen"), versuche: summe("versuche"), bereiche: gemessen.length,
+      // « von N » : seulement les dossiers des domaines où la colonne est mesurée (jamais 6 von 24 quand 12 seulement sont suivis)
+      von: { beantwortet: basis("beantwortet"), geschlossen: basis("geschlossen") } },
     ausgeschlossen: AUSGESCHLOSSEN.map((x) => ({ ...x })),
   };
 }

@@ -93,7 +93,7 @@ function Inhalt({ porten, nurLesen }) {
             <div key={sp.key} data-stufe={sp.key}>
               <small>{tt(sp.titel)}</small>
               {s[sp.key] == null ? <span className="v2e-ng">{tt("nicht gemessen")}</span> : <b>{s[sp.key]}</b>}
-              <small>{tt(s[sp.key] == null ? sp.hilfe : sp.key === "losgeschickt" ? (s[sp.key] === 1 ? "Fall" : "Fälle") : `von ${s.losgeschickt} · ${sp.hilfe}`)}</small>
+              <small>{tt(s[sp.key] == null ? sp.hilfe : sp.key === "losgeschickt" ? (s[sp.key] === 1 ? "Fall" : "Fälle") : `von ${s.von[sp.key]} ${s.von[sp.key] === 1 ? "Fall" : "Fällen"} · ${sp.hilfe}`)}</small>
             </div>
           ))}
         </div>
@@ -130,7 +130,7 @@ function Inhalt({ porten, nurLesen }) {
           {m.ausgeschlossen.map((x) => (
             <li key={x.key} data-v2s-zeile="" data-bereich={x.key} data-ausgeschlossen="">
               <div data-v2s-name=""><b>{tt(x.name)}</b><small className="v2e-leise">{tt(x.stufe)}</small></div>
-              <div style={{ gridColumn: "span 3" }}><span className="v2e-chip">{tt("ausgeschlossen")}</span> <span className="v2e-leise">{tt(x.satz)}</span></div>
+              <div data-v2s-text=""><span className="v2e-chip">{tt("ausgeschlossen")}</span> <span className="v2e-leise">{tt(x.satz)}</span></div>
               <div data-v2s-tat=""><small className="v2e-leise">{tt("kein Stopp nötig")}</small></div>
             </li>
           ))}
