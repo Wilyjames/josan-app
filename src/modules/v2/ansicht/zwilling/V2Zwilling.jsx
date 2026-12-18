@@ -16,7 +16,11 @@ import { V2Krise } from "../V2Krise.jsx";
 import { V2Vergleich } from "../V2Vergleich.jsx";
 import { v2KriseAn, v2VergleichAn } from "../schalter.js";
 import { verlaufAkteur } from "../../../../lib/akteurKarte.js";
-import { v2SteuerungAn, v2SzenarienAn, v2ModiAn, v2ZwillingSuiteAn } from "./schalter.js";
+import { v2SteuerungAn, v2SzenarienAn, v2ModiAn, v2ZwillingSuiteAn, v2ZwillingEchtAn } from "./schalter.js";
+import { strategieEcht, OPTION_WAHL, AB_WAHL } from "./echt.js";
+import { appStand } from "../../anschluss/appStand.js";
+import { BueroEcht } from "./BueroEcht.jsx";
+import { stundenText } from "../../kern/index.js";
 import { kriseVollAn } from "../krise/schalter.js";
 import { Krise1640 } from "../krise/Krise1640.jsx";
 import { KriseBelastung } from "../krise/KriseBelastung.jsx";
@@ -25,7 +29,7 @@ import { V2ErgebnisTor } from "../ergebnis/ergebnisHost.jsx";
 import { v2ErgebnisAn, ERGEBNIS_ANKER } from "../ergebnis/schalter.js";
 import { zielBild, HEBEL_WAHL, OBERGRENZEN } from "./zielUebung.js";
 import { V2Z_CSS } from "./stil.js";
-import { steuerungWahl, zielVergleich, fragenListe, ergebnisLink, OFFEN_SATZ, neueBaustelleBild, MODI, unternehmenBild, seitBesuch, besuchSchluessel, karteListe,
+import { tagText, steuerungWahl, zielVergleich, fragenListe, ergebnisLink, OFFEN_SATZ, neueBaustelleBild, MODI, unternehmenBild, seitBesuch, besuchSchluessel, karteListe,
   UEBUNG_SATZ, ERFUNDEN_SATZ, NICHT_GEMESSEN } from "./modell.js";
 
 const Stil = () => <><V2Stil /><style>{V2Z_CSS}</style></>;
@@ -155,7 +159,65 @@ function ZielSuchen() {
   );
 }
 
+// ---------------------------------------------------------------- Büro (données réelles, clé concept:v2_zwilling_echt_1218)
+// ---------------------------------------------------------------- Strategie 30/90 (plan réel chargé, même clé)
+const heuteIsoBerlin = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+
+const STRATEGIE_CSS = `[data-anker="v2.szenarien.strategie"] label{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+[data-anker="v2.szenarien.strategie"] input{min-height:2.75rem;width:8rem;max-width:100%;padding:0 .75rem;border:1px solid var(--linie);border-radius:.75rem;background:var(--flaeche);color:var(--tinte);font:inherit}
+[data-anker="v2.szenarien.strategie"] input:focus-visible{outline:.125rem solid var(--fokus,var(--akzent-tx));outline-offset:.125rem}`;
+
+export function StrategieEcht({ stand = undefined, heute = undefined }) {
+  const [horizont, setHorizont] = useState(30);
+  const [opt, setOpt] = useState(() => OPTION_WAHL.map((o) => ({ art: o.art, label: o.label, anzahl: 1, abTage: 14, kosten: "", funktion: "" })));
+  const [r, setR] = useState(null);
+  const setze = (i, feld, wert) => { setOpt(opt.map((o, j) => (j === i ? { ...o, [feld]: wert } : o))); setR(null); };
+  const rechnen = () => setR(strategieEcht(stand === undefined ? appStand() : stand, { heute: heute || heuteIsoBerlin(), horizontTage: horizont, optionen: opt }));
+  const funktionen = r && r.gelesen ? r.funktionen : [];
+  return (
+    <div className="v2e-karte" data-anker="v2.szenarien.strategie">
+      <style>{STRATEGIE_CSS}</style>
+      <h3>{tt("Einstellen oder schulen: was bringt es?")}</h3>
+      <p className="v2e-leise">{tt("Auf dem echten Plan, wie er in dieser Sitzung geladen ist. Jede Option bleibt eine Annahme.")}</p>
+      <div className="v2e-wahl" role="group" aria-label={tt("Zeitraum")}>
+        {[30, 90].map((t) => <button key={t} type="button" aria-pressed={horizont === t} data-horizont={t} onClick={() => { setHorizont(t); setR(null); }}>{`${t} ${tt("Tage")}`}</button>)}
+      </div>
+      {opt.map((o, i) => (
+        <div key={o.art} className="v2z-feld" data-option={o.art}>
+          <h3>{tt(o.label)}</h3>
+          <div className="v2e-wahl" role="group" aria-label={tt("Anzahl")}>
+            {[1, 2, 3].map((n) => <button key={n} type="button" aria-pressed={o.anzahl === n} data-anzahl={n} onClick={() => setze(i, "anzahl", n)}>{n}</button>)}
+          </div>
+          <div className="v2e-wahl" role="group" aria-label={tt("Verfügbar ab")}>
+            {AB_WAHL.map((t) => <button key={t} type="button" aria-pressed={o.abTage === t} data-ab={t} onClick={() => setze(i, "abTage", t)}>{`${tt("in")} ${t} ${tt("Tagen")}`}</button>)}
+          </div>
+          {funktionen.length ? <div className="v2e-wahl" role="group" aria-label={tt("Funktion")}>
+            {funktionen.map((fn) => <button key={fn} type="button" aria-pressed={(o.funktion || funktionen[0]) === fn} data-funktion={fn} onClick={() => setze(i, "funktion", fn)}>{fn}</button>)}
+          </div> : null}
+          <label className="v2e-leise">{tt("Kosten in €, wenn bekannt")} <input type="number" min="0" inputMode="numeric" data-kosten={o.art} value={o.kosten} onChange={(e) => setze(i, "kosten", e.target.value)} /></label>
+        </div>
+      ))}
+      <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-haupt="" data-geste="v2-strategie-rechnen" onClick={rechnen}>{tt("Auf dem Plan rechnen")}</button></div>
+      {r && !r.gelesen ? <p className="v2e-leise" data-strategie-nicht="">{tt(r.grund)}</p> : null}
+      {r && r.gelesen ? <div className="v2e-stapel" data-strategie-ergebnis="">
+        <p className="v2e-leise">{tt("Wochen gelesen")}: {r.abdeckung.gelesen.length} {tt("von")} {r.abdeckung.soll.length}{r.abdeckung.fehlt.length ? ` · ${tt("nicht geladen")}: ${r.abdeckung.fehlt.map(tagText).join(", ")}` : ""}</p>
+        <p><b>{tt("Ohne Option")}: {r.ergebnis.basisText}</b> · {r.stand.offenePosten} {tt("offene Posten im Plan")}</p>
+        {r.ergebnis.optionen.map((x) => (
+          <div key={x.id} className="v2z-zeile" data-option-ergebnis={x.art}>
+            <span><b>{tt(x.label)}</b> · +{stundenText(x.gewonnenMinuten)} {tt("ab")} {tagText(x.verfuegbarAb)}</span>
+            <span>{x.kosten.betrag == null ? <span className="v2e-ng">{tt("nicht gemessen")}</span> : <b>{x.kosten.text}</b>}</span>
+          </div>
+        ))}
+        {r.ergebnis.optionen.flatMap((x) => x.annahmen).filter((a, i, l) => l.indexOf(a) === i).map((a) => <p key={a} className="v2e-leise">{tt(a)}</p>)}
+        <p className="v2e-leise">{tt(r.ergebnis.hinweis)}</p>
+      </div> : null}
+    </div>
+  );
+}
+
 function Antwort({ f, zuTab, hier }) {
+  if (f.id === "buero" && v2ZwillingEchtAn()) return <BueroEcht />;
+  if (f.id === "strategie" && v2ZwillingEchtAn()) return <StrategieEcht />;
   if (f.id === "krise") {
     if (!v2KriseAn()) return <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>;
     return hier ? <V2Krise /> : <p className="v2e-leise">{tt("Die Krise steht direkt darunter.")}</p>;

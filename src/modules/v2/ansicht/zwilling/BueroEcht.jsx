@@ -1,0 +1,64 @@
+// ============================================================
+//  V2 · ÉCRANS · Lot « Büro / Strategie » (fenêtre P, 18.12.2026) · BueroEcht.jsx — « Wer fehlt im Büro? » sur les faits
+//  ouverts RÉELS du bureau. Monté par l'entrée Szenarien SEULEMENT sous concept:v2_zwilling_echt_1218 (V2Zwilling.jsx,
+//  Antwort). Le SEUL accès serveur des écrans du Zwilling : une LECTURE (zwilling_buero_offen_lesen, migration
+//  20261218510000), supabase chargé à la demande (même règle que selbst/SelbstFaelle.jsx). Aucune écriture, aucune
+//  absence lue : qui manque est le CHOIX de l'écran. Banc : `porten` injectée.
+// ============================================================
+import { useEffect, useMemo, useState } from "react";
+import { tt } from "../../../../i18n.js";
+import { tagText } from "./modell.js";
+import { bueroPorten, bueroFehlerText, bueroKonten, bueroBild } from "./echt.js";
+
+async function rpcLesen(name, args) {
+  if (name !== "zwilling_buero_offen_lesen") throw Object.assign(new Error("nur lesen"), { code: "42501" });
+  const { supabase } = await import("../../../../supabase.js");
+  const { data, error } = await supabase.rpc(name, args);
+  if (error) throw error;
+  return data;
+}
+
+const fristText = (iso) => (iso ? tagText(String(iso).slice(0, 10)) : "ohne Frist");
+
+function BueroListe({ titel, zeilen, anker, mitDurch = false }) {
+  return (
+    <div className="v2z-feld" data-buero-liste={anker}>
+      <h3>{tt(titel)} · {zeilen.length}</h3>
+      {zeilen.length ? zeilen.map((z) => (
+        <div key={z.id} className="v2z-zeile"><span><b>{z.titel}</b> · {tt(fristText(z.frist))}</span>
+          <span className="v2e-leise">{mitDurch && z.durch ? `${tt(z.anProfil)}: ${z.durch.join(", ")}` : z.grund ? tt(z.grund) : z.profile.join(", ")}</span></div>
+      )) : <p className="v2e-leise">{tt("keine")}</p>}
+    </div>
+  );
+}
+
+export function BueroEcht({ porten = null }) {
+  const P = useMemo(() => porten || bueroPorten(rpcLesen), [porten]);
+  const [antwort, setAntwort] = useState(null);
+  const [weg, setWeg] = useState([]);
+  useEffect(() => { let lebt = true; P.lesen().then((r) => { if (lebt) setAntwort(r); }); return () => { lebt = false; }; }, [P]);
+  if (!antwort) return <div className="v2e-karte" data-anker="v2.szenarien.buero"><p className="v2e-leise" role="status">{tt("Wird gelesen …")}</p></div>;
+  if (antwort.fehler) return <div className="v2e-karte" data-anker="v2.szenarien.buero"><p className="v2z-wert v2e-ng">{tt("nicht gelesen")}</p><p className="v2e-leise">{tt(bueroFehlerText(antwort))}</p></div>;
+  const konten = bueroKonten(antwort);
+  const b = bueroBild(antwort, weg);
+  return (
+    <div className="v2e-karte" data-anker="v2.szenarien.buero">
+      <h3>{tt("Wer fehlt im Büro?")}</h3>
+      <p className="v2e-leise">{tt("Echte offene Punkte des Büros; die Abwesenheit ist nur angenommen, nichts wird eingetragen.")}</p>
+      <div className="v2e-wahl" role="group" aria-label={tt("Wer fehlt")}>
+        {konten.map((k) => <button key={k.id} type="button" aria-pressed={weg.includes(k.id)} data-konto={k.id} onClick={() => setWeg(weg.includes(k.id) ? weg.filter((x) => x !== k.id) : [...weg, k.id])}>{k.name}</button>)}
+      </div>
+      {weg.length ? <>
+        <p data-buero-text=""><b>{tt(b.text)}</b></p>
+        {b.ersteFrist ? <p className="v2e-leise" data-erste-frist="">{tt("Erste Frist ohne Empfänger")}: <b>{tt(fristText(b.ersteFrist))}</b></p> : null}
+        <div className="v2z-vier">
+          <BueroListe titel="Fällig" zeilen={b.faellig} anker="faellig" />
+          <BueroListe titel="Übernommen" zeilen={b.uebernommen} anker="uebernommen" mitDurch />
+          <BueroListe titel="Vertretung da, Kapazität offen" zeilen={b.kapazitaet} anker="kapazitaet" mitDurch />
+          <BueroListe titel="Ohne Empfänger" zeilen={b.ohneEmpfaenger} anker="ohne" />
+        </div>
+      </> : <p className="v2e-leise">{tt("Wähle, wer fehlen soll.")}</p>}
+    </div>
+  );
+}
+

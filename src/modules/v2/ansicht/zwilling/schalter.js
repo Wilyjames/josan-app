@@ -19,3 +19,8 @@ export const v2ModiAn = () => an(V2_ECRAN_MODI);
 // l'entrée unique, « Ziel suchen » calculé, le lien Ergebniskontrolle actif. AUS : les écrans D-2 à l'octet.
 export const V2_ZWILLING_SUITE = "concept:v2_zwilling_suite_1218";
 export const v2ZwillingSuiteAn = () => an(V2_ZWILLING_SUITE);
+
+// Lot « Büro / Strategie » (fenêtre P, 18.12) — clé livrée AUS : Büro sur les faits ouverts réels (zwilling_buero_offen_lesen,
+// migration 20261218510000, même clé côté serveur) et Strategie 30/90 sur le plan réel chargé (appStand). AUS : « nicht angeschlossen ».
+export const V2_ZWILLING_ECHT = "concept:v2_zwilling_echt_1218";
+export const v2ZwillingEchtAn = () => an(V2_ZWILLING_ECHT);
