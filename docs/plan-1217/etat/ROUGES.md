@@ -26,9 +26,10 @@ Commits : d7db601e73 (1-4), (5), 6e53cc698e (6), 4a91a82c3b (7), 94a848ee8d (8).
 - Contrôle : grep -E 'failed|:: *$' ; build factice rc 0, 139 assets, 0 hôte.
 - Aucune migration delta : rien à poser en base.
 
-## PRÉSENT (18.12 ~20:00 UTC)
-- reprise/rouges-1218 @ 8e1aacca51 (+ états) : banc large 236 fichiers avec run2.sh (garde « Test Files ») : UTC 236/236 ; Berlin en cours (L2-ber.txt) — netz-perf-1202 1/11 rouge pendant que je lançais d'autres bancs en parallèle (banc de temps) : à relancer seul.
-- ROUGE PROD (coordination, 19:3x) : reprise/rouge-prod-1218 @ e462d18e52 depuis pose-1217-k 84201a787f — 403 des MA neufs : 1re carte des clés avant l'acteur ; clé fix:leser_akteur_1218 (AUS) : attendre l'acteur, sinon aucun appel ; banc leser-akteur-1218 5/5 UTC + Berlin ; build 142, 0 hôte. PRÊT envoyé.
+## PRÉSENT (18.12 ~20:45 UTC)
+- reprise/rouges-1218 (tête pose-k 533fe87f9c + corrections 1–14) : banc large 236 fichiers (signale1216 + planspiel1215 hors sicherheit + lib/zwilling + modules/v2 + vertretung + hotfix-profil + audit2), contrôle « Test Files » ET « Tests » : UTC 236/236 ; Berlin 235/236 + netz-perf-1202 (banc de temps, rouge seulement pendant des bancs parallèles) relancé seul : 11/11. PRÊT final envoyé.
+- reprise/rouge-prod-1218 @ e462d18e52 (clé fix:leser_akteur_1218) : PRÊT envoyé.
+- Lot « abwesenheit maId » : jamais reçu, demandé à la coordination.
 
 ## FUTUR
-Rapport final « ROUGES LOT 1 PRÊT » après le banc large ; à la pose : banc sicherheit Planspiel.
+Attente de la coordination. À la pose : banc sicherheit Planspiel ; corriger outils/run-tests.sh (garder « Test Files »).
