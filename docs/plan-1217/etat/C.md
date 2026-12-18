@@ -40,7 +40,7 @@ Règles :
 | C24b | reprise/c24-garde-f-1217 | ca34c4dcce | merge pose-1217-i ; le lecteur _katalog lit la forme de 200600 (migration non modifiée), +13 tables dans SPAETER_KLASSIERT → wache1 vert | — | — | non (à poser) |
 | C26 | reprise/c24-garde-f-1217 | b3d060a6f5 | vérification de couverture V2 : docs/plan-1217/C26-couverture-v2.md (pose-k src/modules/v2 52 fichiers 855/856 UTC et Berlin, rouge = garde zeit.test:290 périmé ; selbst 36/36, recette 210/210, registre et stadt verts) ; trous T1–T4, partiels P1–P10 | — | — | non (document) |
 | C24-PROD | reprise/c24-prod-rouges-1218 | 92e21a201f | rouges de prod sortis à part (ordre de la Chefin) sur pose-1217-k : 20261218100000 (anon sur alt_ablauf_weg_tor), EntlastenFalte police, 201400 garde ; bancs verts UTC+Berlin sauf schrift (part V2 stil.js) ; build 142/400, 0 hôte ; + les 15 bancs pglite tagesbericht (beforeAll 201400) verts UTC+Berlin sur pose-k 92e21a201f, 0 failed/skipped | 20261218100000 | — | non (à poser) |
-| C25 | reprise/c25-serveur-1218 | 250300113b (en cours) | erreurs serveur prod (403/42501) : point 1 leserRpc.js (clé zwilling:freigabe_vorab_1216), points 2–4 src/lib/refusVorab1218.js (clé NEUVE fix:refus_vorab_1218 AUS), point 5 bruit normal ; rapport docs/plan-1217/C25-serveur.md ; 152 bancs liés en cours UTC+Berlin (scratchpad/c25run) | — | fix:refus_vorab_1218 | non (à poser) |
+| C25-SERVEUR | reprise/c25-serveur-1218 | 250300113b (en cours) | erreurs serveur prod (403/42501) : point 1 leserRpc.js (clé zwilling:freigabe_vorab_1216), points 2–4 src/lib/refusVorab1218.js (clé NEUVE fix:refus_vorab_1218 AUS), point 5 bruit normal ; rapport docs/plan-1217/C25-serveur.md ; 152 bancs liés en cours UTC+Berlin (scratchpad/c25run) | — | fix:refus_vorab_1218 | non (à poser) |
 Chaque lot a sa note dans docs/plan-1217/C<n>.md (C24 : C24.md).
 
 ## PRÉSENT — C24 relancé depuis 0 (18.12, session_016ocQJXmhffccMSMvcKJwi6)
@@ -92,4 +92,4 @@ progress : 2026-12-18T17:08:51Z debut UTC 3/4
 4. « C LOT 24 PRÊT reprise/c24-garde-f-1217 <sha> » à session_016ocQJatBBaZirdExaWcnyL : UTC, Berlin, build, tableau des rouges restants.
 5. C26 LIVRÉ (b3d060a6f5, message envoyé). Ne pas coder les trous sans accord de la coordination.
 
-_Mis à jour : 2026-12-18T17:47:01Z UTC — 18:47 Berlin_
+_Mis à jour : 2026-12-18T17:47:56Z UTC — 18:47 Berlin_
