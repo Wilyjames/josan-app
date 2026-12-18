@@ -114,6 +114,12 @@ Référence : docs/v2-1216/COUVERTURE.md (chaque section du concept → un propr
 | C | session_016ocQJXmhffccMSMvcKJwi6 | reprise/c24-garde-f-1217 | C24 suite complète depuis 0 ; puis C26 vérification de couverture V2 (docs/plan-1217/C26-couverture-v2.md) |
 | P | session_016ocQJbcY8Busuxhj93vzqZ | reprise/p1-pupitre-1217 | finir P1 (purge v1 hôte, banc), puis P2, P3 |
 
+| V2-SELBST | session_016ocQJZ6TZzFfqxxtqqzf8L | reprise/v2-ecrans-1217 → reprise/v2-selbst-1217 | écran Selbstständigkeit + Stopp par domaine (GF seule), src/modules/v2/ansicht/selbst/** |
+| V2-RACCORD | session_016ocQJZAfZzfrqrDHY3B5dx | reprise/v2-ecrans-1217 → reprise/v2-raccord-1217 | §16.7 raccordements réels, §16.8 recalcul, §4.4 registre de livraison, src/modules/v2/anschluss/** |
+| V2-RECETTE | session_016ocQJarDNJwT9T71E5Qs6N | reprise/sw-assets-1217 → reprise/v2-recette-1217 | grille de recette R01–R60 (§18), 26 cas à rejouer, R34 |
+
+ORDRE DE LA CHEFIN (18.12, ~14:45) : « Tu n'as pas besoin de t'arrêter à 4 fenêtres. Tu peux lancer 10 fenêtres. » → MAXIMUM 10 FENÊTRES (remplace « 3 à 4 au maximum » du §0). 7 en cours ; les suivantes d'après le rapport C26 (trous du concept).
+
 Elles rendent compte à la coordination session_016ocQJatBBaZirdExaWcnyL par send_message (« <X> LOT n PRÊT <branche> <sha> »). Si la coordination change de session : leur écrire le nouvel id. Les anciennes sessions 01XpNVG… sont mortes.
 Prochaine étape coordination : pose k dès K7 + P1 (+ LOT 52/53) prêts, avec sw-assets-1217 (§00.7 point 3).
 
@@ -142,7 +148,7 @@ Prochaine étape coordination : pose k dès K7 + P1 (+ LOT 52/53) prêts, avec s
   - poser en staging puis en prod ;
   - allumer les clés ;
   - tenir `docs/plan-1217/PLAN.md` à jour.
-- **3 à 4 fenêtres (sessions cloud) au MAXIMUM.**
+- **10 fenêtres (sessions cloud) au MAXIMUM** (ordre de la Chefin du 18.12 ; avant : 3 à 4).
   - Elles n'ont PAS le droit de lancer des agents ou sous-agents. Toi non plus : pas d'Agent, pas de Workflow.
   - Quand une fenêtre finit, donne-lui le lot suivant.
 - **Jamais fermer (archiver) une fenêtre qui a du travail non poussé.** Vérifie que `git ls-remote` = le sha local.
