@@ -6,7 +6,8 @@
 //   · "app_state" : le canal app_state_rt (window.storage.subscribe) a dit « la clé `schluessel` a changé » (sans la valeur) ;
 //   · "zwilling"  : le Broadcast privé « zwilling » (une table du Zwilling a été écrite ; le signal ne dit pas laquelle) ;
 //   · "zustand"   : le magasin « Ein Zustand » déjà relu par la coque (aucune lecture de plus) ;
-//   · "rechte"    : les droits ont changé (rechte_rt).
+//   · "rechte"    : les droits ont changé (rechte_rt) ;
+//   · "wieder"    : le canal est revenu après une coupure (posé par host/puls.js) → tout relire une fois.
 //  Sortie : { stand, eintraege: [{ quelle, schluessel, domaene, leser }], leser: [noms LESER à relire], alles, nichtGemessen }.
 //  Le domaine d'une clé est TIRÉ du registre des sources de l'app (src/data/quellenRegister.js : « kv:<clé> » de chaque
 //  domaine), jamais d'une liste écrite ici ; les seules clés nommées ici sont celles que les lectures du Planspiel lisent
@@ -63,6 +64,8 @@ export function lesenKlingel(quellen = {}, { profil = null, heute = "" } = {}) {
   for (const b of roh) {
     if (!b || typeof b !== "object") continue;
     if (b.quelle === "rechte") { alles = true; eintraege.push({ quelle: "rechte", schluessel: null, domaene: "rechte", leser: [] }); continue; }
+    // le canal revient après une coupure : ce qui a été écrit pendant le trou n'a sonné nulle part → tout relire, une fois (§D.6)
+    if (b.quelle === "wieder") { alles = true; eintraege.push({ quelle: "wieder", schluessel: null, domaene: "verbindung", leser: [] }); continue; }
     if (b.quelle === "zwilling") { ZWILLING_LESER.forEach((n) => leser.add(n)); eintraege.push({ quelle: "zwilling", schluessel: null, domaene: "zwilling", leser: [...ZWILLING_LESER] }); continue; }
     if (b.quelle === "zustand") { eintraege.push({ quelle: "zustand", schluessel: null, domaene: "zwilling", leser: [] }); continue; }
     if (b.quelle !== "app_state") continue;

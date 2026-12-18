@@ -63,6 +63,7 @@ describe("② routage", () => {
     expect(lesenKlingel({ klingeln: [{ quelle: "zustand" }] }).leser).toEqual([]);
   });
   it("droits → tout relire", () => { expect(lesenKlingel({ klingeln: [{ quelle: "rechte" }] }).alles).toBe(true); });
+  it("canal revenu (« wieder ») → tout relire une fois", () => { expect(lesenKlingel({ klingeln: [{ quelle: "wieder" }] }).alles).toBe(true); });
   it("une sonnette d'une source inconnue est ignorée", () => { expect(lesenKlingel({ klingeln: [{ quelle: "x" }, null, 3] }).eintraege).toEqual([]); });
   it("chaque lecture nommée existe dans host/quellen.js LESER (ou est l'Autopilot d'appDaten)", async () => {
     const { LESER } = await import("../../host/quellen.js");

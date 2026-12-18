@@ -262,3 +262,31 @@ describe("⑦ l'hôte (appDaten.jsx) : AUS rien, AN la relecture ciblée branch�
     } finally { SK.schalterLeserSetzen(null); }
   });
 });
+
+describe("⑧ réseau et retour du canal (§D.6, idée reprise de l'E2 de la fenêtre V2, 9b5543aced)", () => {
+  it("hors ligne → 0 relecture ; le réseau revient → une relecture", async () => {
+    const a = aufbau({ online: false });
+    a.hoerer.app_state({ key: "state:ketten" });
+    await a.U.weiter(30000);
+    expect(a.st.ziel).not.toHaveBeenCalled();
+    a.st.online = true; a.ereignisse.get("w:online")();
+    await a.U.weiter(FENSTER_MS);
+    expect(a.st.ziel).toHaveBeenCalledTimes(1);
+    expect(a.st.ziel.mock.calls[0][0]).toContainEqual({ quelle: "app_state", schluessel: "state:ketten" });
+    a.stop();
+  });
+  it("canal coupé puis revenu → UNE relecture complète (« wieder »), pas avant", async () => {
+    const a = aufbau({ kanal: { status: "CHANNEL_ERROR", seit: "2026-12-18T16:00:00Z" } });
+    await a.U.weiter(10000);
+    expect(a.st.ziel).not.toHaveBeenCalled();
+    a.st.kanal = { status: "SUBSCRIBED", seit: "2026-12-18T16:01:00Z" };
+    a.ereignisse.get("d:visibilitychange")();
+    await a.U.weiter(FENSTER_MS);
+    expect(a.st.ziel).toHaveBeenCalledTimes(1);
+    expect(a.st.ziel.mock.calls[0][0]).toEqual([{ quelle: "wieder" }]);
+    a.ereignisse.get("d:visibilitychange")();          // toujours live : pas de seconde relecture
+    await a.U.weiter(10000);
+    expect(a.st.ziel).toHaveBeenCalledTimes(1);
+    a.stop();
+  });
+});

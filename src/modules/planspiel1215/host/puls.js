@@ -64,12 +64,20 @@ export function pulsStarten({ an = jumeauLiveAn, porten = PORTEN } = {}) {
   const weg = [];
 
   const zustand = () => liveZustand({ online: P.online(), kanal: P.kanal(), gelesenAm });
-  const zeigen = () => { if (laeuft) P.zeigen(zustand()); };
+  let vorher = null;   // l'état d'avant : canal revenu (unterbrochen / offline → live) = UNE relecture complète de rattrapage (§D.6, R35)
+  const zeigen = () => {
+    if (!laeuft) return;
+    const z = zustand();
+    if (z.art === "live" && (vorher === "unterbrochen" || vorher === "offline")) { offen.set("wieder|", { quelle: "wieder" }); planen(FENSTER_MS); }
+    vorher = z.art;
+    P.zeigen(z);
+  };
   const planen = (ms) => { if (timer === null && laeuft) timer = P.planen(leeren, ms); };
   function leeren() {
     timer = null;
     if (!laeuft || !offen.size) return;
     if (!P.sichtbar()) return;                 // onglet caché / ville absente : on attend la visibilité (une relecture au retour)
+    if (P.online() === false) return;          // hors ligne : la dernière image datée reste ; la relecture part au retour du réseau (§D.6)
     if (inArbeit) { planen(LAST_MS); return; }
     const ziel = P.ziel();
     const klingeln = [...offen.values()]; offen.clear();
@@ -87,7 +95,7 @@ export function pulsStarten({ an = jumeauLiveAn, porten = PORTEN } = {}) {
   ab(() => P.zustand(() => klingel({ quelle: "zustand" })));
   ab(() => P.rechte(() => klingel({ quelle: "rechte" })));
   const w = P.fenster(), d = P.dokument();
-  if (w) { ab(() => P.hoeren(w, "online", zeigen)); ab(() => P.hoeren(w, "offline", zeigen)); }
+  if (w) { ab(() => P.hoeren(w, "online", () => { zeigen(); if (offen.size) planen(0); })); ab(() => P.hoeren(w, "offline", zeigen)); }
   if (d) ab(() => P.hoeren(d, "visibilitychange", () => { zeigen(); if (offen.size) planen(0); }));
 
   // l'accès de la ville et du filet de 60 s (appDaten.jsx, clé AN seulement) : rien d'autre ne sort
