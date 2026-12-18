@@ -8,12 +8,13 @@
 | 3 | jumeau-katalog-waisen-1217-pglite | même cause (1376 vs 1377) | même correction | 5/5 · 5/5 |
 | 4 | tagesbericht-erinnerung-buero-1217-pglite | même cause | même correction | 5/5 · 5/5 |
 | 5 | hotfix-profil-1213-transversal-pglite | 3 fichiers des LOTS 47/48 (adminTuer.js, vernetzung/ich.js, wirkung/zugangTuer.js) lisent droles sans revue | revus : droit (setDroles, administration des Zugänge), identité de session, retour — aucune distribution ; ajoutés à l'instantané avec la raison | 21/21 · 21/21 |
+| 7 | a16c-ausfuehren-marken-1204-pglite (HÉRITÉ, hors liste des 6 ; rouge aussi sur pose-1217-j, vérifié) | 20261216400100 (ADAPT-JUMEAU-2, en prod) réécrit exprès « v.nr < 8 » en « v.nr < jumeau_nr_max(…) » dans netz_motor_ausfuehren ; le banc 1204 attend le corps de 201950 | 400100 sort du monde de ce banc (précédent : netz-signal-kanal-1204, netz-ende-fakten-1208 ; 400100 couvert par jumeau-server-1216-pglite) ; aucune assertion changée | 4/4 · 4/4 |
 | 6 | audit2-f2-kein-nacktes-lazy | PlanspielVues.jsx (O6, 15.12) appelait React.lazy nu (pas de filet de chunk) | faul(…, { still: true }) (même fallback null) ; vues-1215 admet FaulerBildschirm.jsx (déjà dans l'entrée) | 6/6 · 6/6 ; vues-1215 16/16 · 16/16 |
 
-Commits : d7db601e73 (1-4), (5), 6e53cc698e (6).
+Commits : d7db601e73 (1-4), (5), 6e53cc698e (6), 4a91a82c3b (7). Build factice : rc 0, 139 assets, 0 hôte.
 
 ## PRÉSENT
-Build factice puis banc K7 (77 fichiers) UTC puis Berlin.
+Banc K7 en cours : sur-ensemble de 154 fichiers (signale1216 + planspiel1215 hors sicherheit + lib/zwilling + vertretung-pglite + hotfix-profil + audit2-f2 ; la liste 77 de V2 n'est pas conservée), UTC puis Berlin, scratchpad r-utc.txt / r-ber.txt.
 
 ## FUTUR
 Rapport « ROUGES LOT 1 PRÊT » à la coordination.
