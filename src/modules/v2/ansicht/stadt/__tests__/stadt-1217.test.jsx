@@ -15,7 +15,7 @@ import { V2StadtSchicht } from "../V2StadtSchicht.jsx";
 import { referenzVerdikte } from "../../tranche172.js";
 import { kriseBild } from "../../krise.js";
 
-const WURZEL = path.resolve(__dirname, "../../../../..");
+const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 const basisP1 = (p) => execFileSync("git", ["show", `020c7d086e:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });   // la tête de reprise/p1-pupitre-1217 fusionnée
 afterEach(() => schalterLeserSetzen(null));
