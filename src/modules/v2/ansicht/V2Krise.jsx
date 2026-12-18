@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { v2KriseAn } from "./schalter.js";
 import { kriseBild } from "./krise.js";
 import { PLAENE } from "./kriseWelt.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtKrise } from "../anschluss/EchtAnsicht.jsx"; import { kriseVollDazu } from "./krise/Krise1640.jsx"; import FahrzeugFahrten from "./warum/FahrzeugFahrten.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtKrise } from "../anschluss/EchtAnsicht.jsx"; import { kriseVollDazu } from "./krise/Krise1640.jsx"; import FahrzeugFahrten from "./warum/FahrzeugFahrten.jsx"; import { KostenZelle } from "./zwilling/kriseFinition.jsx"; import { kriseFinitionAn, festSatz } from "./zwilling/kriseFinition.js";   /* fenêtre P lot P-B : concept:v2_krise_finition_1218 (AUS : à l'octet) */   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
 const werkzeuge = () => import("../../unterkunft/entscheidung.js");
 
@@ -69,7 +69,7 @@ function Inhalt() {
         </div>
         <div className="v2e-karte"><h3>{tt("Was das bedeutet")}</h3>
           {k.bedeutung.map((z) => <div key={z.was} className="v2e-vgl-zeile"><span>{tt(z.was)}</span><b>{tt(z.wert)}</b></div>)}
-          <p className="v2e-leise">{tt(k.bedeutungSatz)}</p>
+          <p className="v2e-leise">{tt(festSatz(k.bedeutungSatz))}</p>
         </div>
       </div>
       <div className="v2e-karte v2e-neu" data-anker="v2.krise.plaene">
@@ -81,7 +81,7 @@ function Inhalt() {
         <div className="v2e-vgl-zeile"><span>{tt("Teams")}</span><span>{tt(p.teams)}</span></div>
         <div className="v2e-vgl-zeile"><span>{tt("Fahrzeuge")}</span><span>{tt(p.fahrzeuge)}</span></div><FahrzeugFahrten planId={planId} />
         <div className="v2e-vgl-zeile"><span>{tt("Std. möglich, wenn bestätigt")}</span><b>{p.stunden}</b></div>
-        <div className="v2e-vgl-zeile"><span>{tt("Kosten")}</span><span>{p.total.gemessen ? <b>{p.total.text}</b> : <><span className="v2e-ng">{tt("nicht gemessen")}</span> · {tt(p.total.hinweis)}</>}</span></div>
+        <div className="v2e-vgl-zeile"><span>{tt("Kosten")}</span><span>{kriseFinitionAn() ? <KostenZelle planId={planId} /> : p.total.gemessen ? <b>{p.total.text}</b> : <><span className="v2e-ng">{tt("nicht gemessen")}</span> · {tt(p.total.hinweis)}</>}</span></div>
         <p className="v2e-leise">{tt(p.grund)}</p>
         <p className="v2e-leise" data-rueckfall=""><b>{tt("Rückfall")}:</b> {tt(k.rueckfall)}</p>
       </div>
