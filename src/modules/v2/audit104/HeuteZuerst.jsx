@@ -1,17 +1,22 @@
 // ============================================================
-//  V2 · AUDIT 10.4 · HeuteZuerst.jsx — « Heute zuerst » : le premier écran du concept 10.4 (rôle, délégations reçues,
-//  objectif du jour, au plus trois actions, l'urgente toujours), au-dessus du bloc V2-MZ. Clé concept:v2_audit_10_4_1219.
-//  Fichier VOISIN : mz/** (V2-MZ) et MeinZwilling.jsx (épinglé) ne sont pas touchés ; le bloc lit ce qu'ils lisent.
-//  `mitAudit104(Schirm, { lesen, zieleLesen, gemeinsamQuelle })` : AUS (ou clé V2-MZ éteinte, ou écran `eingebettet`)
-//  → exactement l'élément d'hier (même type, mêmes props), rien n'est lu. NON MONTÉ dans ce lot : le montage est une
-//  ligne existante de tagesbericht/index.js à compléter (BESOIN COMPTE 1, rapport AUDIT-10-4.md).
+//  V2 · AUDIT 10.4 · HeuteZuerst.jsx — « Heute zuerst » : ce qui MANQUE au bloc V2-MZ pour le premier écran du concept 10.4 :
+//  l'objectif du jour (E-1) et au plus trois actions en tête sur tout ce qui revient au profil, l'urgente toujours (E-2).
+//  Clé concept:v2_audit_10_4_1219. Fichier VOISIN : mz/** (V2-MZ) et MeinZwilling.jsx (épinglé) ne sont pas touchés.
+//  Suite (I28, remarques de la COORDINATION 1 du 18.12 23:00, rapport V2-MZ AUDIT-10-4-MZ.md) :
+//   1. plus de doublon : le rôle, la Vertretung et la ligne §10.2 (phrase, liste commune, bouton) sont ceux de V2-MZ, seuls ;
+//   2. une source non lue (Dossiers, Schritte, Aufträge) → « nicht gelesen », jamais un compte (concept 10.2 l. 768) ;
+//   3. Lot C·E : les verdicts sont demandés avec `heuteWoche: warumAn()`, comme V2MeinZwilling l.113 — jamais la semaine
+//      affichée au Wochenplan sous « heute » (l'hôte injecte aussi `(f, o) => useV2Verdikte(f, { ...o, heuteWoche: warumAn() })`).
+//  `mitAudit104(Schirm, { lesen, zieleLesen, useVerdikte })` : AUS (ou clé V2-MZ éteinte, ou écran `eingebettet`)
+//  → exactement l'élément d'hier (même type, mêmes props), rien n'est lu. Montage : BESOIN COMPTE 1 (rapport AUDIT-10-4.md).
 //  Lecture seule : rien n'est écrit ni envoyé ; la paie n'est pas lue.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { v2Audit104An } from "./schalter.js";
 import { v2MzAn } from "../ansicht/mz/schalter.js";
-import { mzModell, kopieVerdikte, KOPIE_JETZT, PROFIL_NAME } from "../ansicht/mz/modell.js";
+import { warumAn } from "../ansicht/warum/schalter.js";   // Lot C·E (E1-396) : même option que V2MeinZwilling l.113
+import { mzModell, kopieVerdikte, KOPIE_JETZT } from "../ansicht/mz/modell.js";
 import { tagVon } from "../kern/index.js";
 import { tagesziel, ersterSchirm } from "./erster.js";
 
@@ -25,20 +30,17 @@ export const HZ_CSS = `
 .v2hz-punkt[data-dringend]{font-weight:700}
 `;
 
-const hinScrollen = (anker) => { try { const e = document.querySelector(`[data-anker="${anker}"]`); if (e && e.scrollIntoView) e.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* rien */ } };
-
-/** Le rendu, pur : `rolle` (noms), `vertretung` (fonctions reprises), `ziel` (tagesziel), `schirm` (ersterSchirm). */
-export function HeuteZuerstBlock({ rolle = [], vertretung = [], ziel, schirm, onErneut = null }) {
+/** Le rendu, pur : `ziel` (tagesziel, E-1), `schirm` (ersterSchirm, E-2). Ni rôle, ni Vertretung, ni ligne §10.2 :
+ *  ce sont ceux de V2-MZ, montés juste en dessous (remarque 1). Source non lue → « nicht gelesen », aucun compte (remarque 2). */
+export function HeuteZuerstBlock({ ziel, schirm }) {
   const s = schirm;
-  const aktion = () => (s.aktion === "Erneut prüfen" ? (onErneut && onErneut()) : s.gebraucht ? hinScrollen(s.gebraucht) : null);
+  const ganz = !!s.vollstaendig;
   return (
     <section className="v2hz" aria-label={tt("Heute zuerst")} data-anker="v2.hz">
       <style>{HZ_CSS}</style>
-      <p className="v2hz-zeile">{tt("Deine Rolle heute")}: <b>{rolle.length ? rolle.join(" · ") : tt("nicht gemessen")}</b>
-        {" · "}{tt("Heute in Vertretung")}: <b data-v2hz="vertretung">{vertretung.length ? vertretung.join(" · ") : tt("keine")}</b></p>
+      <h4 className="v2hz-satz">{tt("Heute zuerst")}</h4>
       <p className="v2hz-zeile" data-v2hz="ziel"><b>{tt(ziel.text)}</b>{ziel.ziele.length ? <span className="v2hz-leise">· {tt("Stand")}: {tt(ziel.ziele[0].stand)}{ziel.ziele.length > 1 ? ` · +${ziel.ziele.length - 1}` : ""}</span> : null}</p>
-      <h4 className="v2hz-satz" data-v2hz="satz">{tt(s.satz)}</h4>
-      <p className="v2hz-leise" data-v2hz="liste">{tt(s.listeTxt)}{s.unvollstaendigText ? ` · ${tt(s.unvollstaendigText)}` : ""}</p>
+      {ganz ? null : <p className="v2hz-leise" data-v2hz="nicht-gelesen">{tt("Eigene Aufgaben")}: {tt("nicht gelesen")} ({s.fehlt.map((x) => tt(x)).join(", ")})</p>}
       {s.prioritaer.length ? (
         <ol className="v2hz-liste" data-v2hz="prio">
           {s.prioritaer.map((a) => (
@@ -50,8 +52,7 @@ export function HeuteZuerstBlock({ rolle = [], vertretung = [], ziel, schirm, on
           ))}
         </ol>
       ) : null}
-      {s.weitere ? <p className="v2hz-leise" data-v2hz="weitere">{tt("Weitere")}: {s.weitere} · {tt("vollständige Liste unten")}</p> : null}
-      {s.aktion ? <div><button type="button" className="v2e-knopf" data-klein="" data-geste="v2-hz-aktion" onClick={aktion}>{tt(s.aktion)}</button></div> : null}
+      {s.weitere ? <p className="v2hz-leise" data-v2hz="weitere">{ganz ? `${tt("Weitere")}: ${s.weitere}` : `${tt("Weitere")}: ${tt("nicht gelesen")}`} · {tt("vollständige Liste unten")}</p> : null}
     </section>
   );
 }
@@ -62,34 +63,31 @@ const jetztMin = () => Math.floor(Date.now() / 60000);
  *  d'anschluss) est passé par l'hôte au montage : ce fichier n'importe pas anschluss (chaîne de paie, banc graphe c2-paie). */
 function useKopie(fiktiv) { return useMemo(() => ({ daten: fiktiv(), echt: false, grund: null }), [fiktiv]); }
 
-function MitDaten({ ich = null, start = null, lesen = null, zieleLesen = null, gemeinsamQuelle = null, useVerdikte = useKopie }) {
+function MitDaten({ ich = null, start = null, lesen = null, zieleLesen = null, useVerdikte = useKopie }) {
   const [daten, setDaten] = useState(start);
   const [ziele, setZiele] = useState(null);
-  const [runde, setRunde] = useState(0);
   const drole = (ich && ich.drole) || "";
   useEffect(() => {
     let lebt = true;
     if (!start && typeof lesen === "function") Promise.resolve().then(lesen).then((r) => { if (lebt) setDaten(r || { fehler: "nicht gelesen" }); }, () => { if (lebt) setDaten({ fehler: "nicht gelesen" }); });
     if (typeof zieleLesen === "function") Promise.resolve().then(() => zieleLesen(drole)).then((r) => { if (lebt) setZiele(r || { leseFehler: true }); }, () => { if (lebt) setZiele({ leseFehler: true }); });
     return () => { lebt = false; };
-  }, [start, lesen, zieleLesen, drole, runde]);
+  }, [start, lesen, zieleLesen, drole]);
   const heute = (daten && typeof daten.heute === "string" && daten.heute) || tagVon(jetztMin());
-  const gw = useVerdikte(kopieVerdikte, { heute, runde, voll: true });
+  const gw = useVerdikte(kopieVerdikte, { heute, voll: true, heuteWoche: warumAn() });   // remarque 3 (Lot C·E)
   const mz = useMemo(() => mzModell({ profile: drole ? [drole] : [], verdikte: gw.daten || [], jetzt: gw.echt ? jetztMin() : KOPIE_JETZT,
     vertretung: daten && daten.vertretung, heute, echt: gw.echt, grund: gw.grund, gelesen: true }), [drole, gw, daten, heute]);
-  let gemeinsam = null;
-  try { const l = gemeinsamQuelle && typeof gemeinsamQuelle.liste === "function" ? gemeinsamQuelle.liste() : null; gemeinsam = Array.isArray(l) ? l.length : null; } catch { gemeinsam = null; }
   const ziel = tagesziel({ ziele: ziele && Array.isArray(ziele.ziele) ? ziele.ziele : null, leseFehler: !!(ziele && ziele.leseFehler), drole, heute });
-  const schirm = ersterSchirm({ mz, daten, heute, gemeinsam });
-  return <HeuteZuerstBlock rolle={drole ? [PROFIL_NAME[drole] || drole] : []} vertretung={mz.vertretungen.map((x) => x.funktion)} ziel={ziel} schirm={schirm} onErneut={() => setRunde(runde + 1)} />;
+  const schirm = ersterSchirm({ mz, daten, heute, gemeinsam: null });   // la liste commune : affichée par V2-MZ seul
+  return <HeuteZuerstBlock ziel={ziel} schirm={schirm} />;
 }
 
 /** Enveloppe l'écran (même voie que mz/host.jsx). AUS → l'élément d'hier, tel quel. */
-export function mitAudit104(Schirm, { lesen = null, zieleLesen = null, gemeinsamQuelle = null, useVerdikte = useKopie } = {}) {
+export function mitAudit104(Schirm, { lesen = null, zieleLesen = null, useVerdikte = useKopie } = {}) {
   function MeinZwillingAudit104(props) {
     if (!v2Audit104An() || !v2MzAn() || (props && props.eingebettet)) return <Schirm {...props} />;
     const p = props || {};
-    return <><MitDaten ich={p.ich || null} start={p.start || null} lesen={p.lesen || lesen} zieleLesen={zieleLesen} gemeinsamQuelle={gemeinsamQuelle} useVerdikte={useVerdikte} /><Schirm {...props} /></>;
+    return <><MitDaten ich={p.ich || null} start={p.start || null} lesen={p.lesen || lesen} zieleLesen={zieleLesen} useVerdikte={useVerdikte} /><Schirm {...props} /></>;
   }
   return MeinZwillingAudit104;
 }
