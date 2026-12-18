@@ -10,7 +10,6 @@
   "luecke": "une AUTRE personne doit agir et aucun émetteur n'existe dans le code : trou réel, à décider (il faut du code, pas une donnée)"
  },
  "ablaeufe": {
-  "d1_app_dossier_abgleich": ["automatisch", "Dossiers mit der Lage abgleichen : synchronisation à l'ouverture de la Dispo"],
   "d1_app_wochenbild": ["automatisch", "Wochenbild vormerken : instantané de la Lage"],
   "d1_app_kontingent_freigabe": ["eigene_folge", "suite de app.schichtZelleSetzen par l'Einsatzleitung elle-même"],
   "d1_app_arbzg_ausnahme": ["gesperrt", "la porte ArbZG (planung:arbzg_streng) est verrouillée par la propriétaire (20261213110700 : arbzg_regelung_setzen refuse « an ») : l'Einsatzleitung ne peut pas être bloquée, la Chefin n'a rien à apprendre ; pas de signal, pas de 201800 (décision de la coordination, 17.12). Si la clé est un jour déverrouillée : l'émetteur est à écrire hors de toute voie qui importe src/lib/woche.js (paie)"],

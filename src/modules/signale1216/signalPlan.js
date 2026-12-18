@@ -141,6 +141,10 @@ export const SIGNALE = Object.freeze([
     { moment: { art: "daten" }, vorher: ["server:planungsfall-offen-erinnern"], grund: "Unverändert an die Einsatzleitung; als Sammelmeldung." }),
   T("ist_abweichung", "Ist weicht vom Plan ab", "d1_app_ist_zeit_entscheiden#1", ["einsatzleiter"], "digest", "Einmal am Morgen für den Vortag",
     { moment: { art: "daten" }, frist: { wt: 1 }, vorher: ["glocke:ist_abweichung"], grund: "336 in 30 Tagen zu gleichen Teilen an chefin, einsatzleiter, master; 15 von 1 986 gelesen." }),
+  // C2-VERGLEICH (compte 2, R11) : un écart important sans décision motivée ; sous concept:v2_vergleich_1219 (AUS).
+  T("v2_vergleich_abweichung", "Abweichung Plan/Ist ohne Entscheidung", "d1_app_dossier#2", ["einsatzleiter"], "digest", "Wenn ein wichtiger Unterschied zwischen Zwilling und Wirklichkeit keine begründete Entscheidung hat, einmal am Tag gesammelt",
+    { moment: { art: "daten" }, frist: { wt: 1 }, schalter: "concept:v2_vergleich_1219", ende: "Entscheidung mit Grund im Dossier festgehalten",
+      grund: "Der Vergleich (src/modules/v2/vergleich) zählt die Abweichungen; die Einsatzleitung hält die Entscheidung im Dossier fest. Die GF kommt auf der 3. Stufe, nicht als zweite Empfängerin (③)." }),
   T("checkin_fehlt", "Check-in fehlt", "d1_durchfuehrung_praesenz_kontrolle#1", ["einsatzleiter"], "sofort", "30 Min. nach Schichtbeginn ohne Check-in",
     { moment: { art: "nach_ereignis", std: 0.5 }, frist: { std: 1 }, vorher: ["glocke:ma_checkin_fehlt"], grund: "Die Kopie an den Mitarbeiter fällt weg: er hat seine eigene Erinnerung." }),
   T("checkin_erinnerung", "Erinnerung: Check-in", "d1_ma_schicht_tag#1", ["mitarbeiter"], "sofort", "Zum Schichtbeginn",
@@ -167,6 +171,11 @@ export const SIGNALE = Object.freeze([
       grund: "5 Wege → einer ; die Regel ging an teamleiter (Träger: Einsatzleitung, catalogue v), qm fällt weg." }),
   T("ma_notfall", "Notfall eines Mitarbeiters", "d1_app_dossier#1", ["einsatzleiter"], "sofort", "Sofort bei der Meldung",
     { moment: { art: "ereignis" }, frist: { std: 1 }, vorher: ["glocke:ma_notfall"], grund: "Ein Notfall ist kein „Problem“: eigener Typ, Stufen in Std." }),
+  // C2-CHAT-EREIGNIS (compte 2) : le fait « chat_problem » du serveur (20261219503600) ; sous zwilling:chat_ereignis_1219 (AUS).
+  // La source « regel:problem_gemeldet » reste à problem_gemeldet (①, une source = un type) : ici aucun « vorher ».
+  T("chat_problem", "Problem im Chat gemeldet", "d1_app_dossier#1", ["einsatzleiter"], "sofort", "Wenn im Chat ein Problem einer Baustelle gemeldet wird",
+    { moment: { art: "ereignis" }, frist: { std: 4 }, schalter: "zwilling:chat_ereignis_1219",
+      grund: "Gleiche Frist wie „Problem auf der Baustelle“: die Einsatzleitung legt das Dossier an (③ Träger des Schritts); der Projektmanager liest den Fakt im Zwilling, ohne eigenen Signal." }),
 
   // ---- Aufgaben (famille 9) -------------------------------------------------------------------------------------------------
   T("aufgabe_faellig", "Aufgabe fällig", "d1_app_ln_eskalation#1", ["traeger"], "sofort", "Am Frist-Tag, einmal; danach die Stufen",
@@ -211,6 +220,12 @@ export const SIGNALE = Object.freeze([
     { moment: { art: "nach_ereignis", werktage: 1 }, frist: { wt: 2 }, vorher: ["regel:rechnung_fehlt"], grund: "Kam schon in der laufenden Woche, bevor eine Rechnung entstehen kann (C.1) ; master fällt weg." }),
   T("rechnung_ueberfaellig", "Rechnung überfällig", "d1_app_manuelle_rechnung#1", ["chefin"], "digest", "Wenn eine erfasste Rechnung über das Zahlungsziel ist",
     { moment: { art: "nach_frist", werktage: 0 }, eigene: true, vorher: ["regel:rechnung_ueberfaellig"], grund: "Die GF setzt laut Code bezahlt/offen: ihre eigene Entscheidung. Jetzt im Register." }),
+  // C2-EVENTS-FACTURES (compte 2, concept 12.1) : la facture rendue lisible ; MANUELL (Projekte, auf Wunsch des Chefs) :
+  // ni frist, ni palier utile, ni son. Sous concept:v2_events_factures_1219 (AUS).
+  T("rechnung_offen", "Rechnung offen", null, ["projektmanager", "statistiker"], "still", "Wenn eine Rechnung offen gelesen wird",
+    { moment: { art: "ereignis" }, schalter: "concept:v2_events_factures_1219",
+      ohneAblauf: "Projekte und Rechnungen bleiben manuell (Wunsch des Chefs): nur zur Kenntnis, kein Schritt des Zwillings.",
+      grund: "Die Zeile „Rechnung“ des Katalogs (concept 12.1) hatte keinen Leser: jetzt sichtbar für die Geld-Profile, ohne Ton, ohne Erinnerung." }),
 
   // ---- Projektmanager, Statistiker, GF --------------------------------------------------------------------------------------
   T("lv_alarm", "Leistungsverzeichnis fast aufgebraucht", "d1_befehle_nachtrag_einreichen#1", ["projektmanager"], "digest", "Einmal am Morgen, wenn Rest/Soll unter der Schwelle ist",
@@ -223,6 +238,12 @@ export const SIGNALE = Object.freeze([
     { moment: { art: "ereignis" }, frist: { wt: 3 }, eigene: true, vorher: ["glocke:nachtrag_eingereicht"], grund: "Unverändert: die Entscheidung der GF." }),
   T("nachtrag_entschieden", "Nachtrag entschieden", "d1_befehle_nachtrag_einreichen#1", ["projektmanager"], "sofort", "Bei der Entscheidung",
     { moment: { art: "ereignis" }, vorher: ["glocke:nachtrag_entschieden"], grund: "Unverändert." }),
+  // C2-EVENTS-FACTURES (compte 2, concept 12.1) : le changement de commande rendu lisible ; MANUELL (Projekte) : ni frist,
+  // ni son. Sous concept:v2_events_factures_1219 (AUS).
+  T("auftrag_geaendert", "Auftrag geändert", null, ["einsatzleiter", "projektmanager", "lnb"], "still", "Wenn eine Änderung des Auftrags gelesen wird",
+    { moment: { art: "ereignis" }, schalter: "concept:v2_events_factures_1219",
+      ohneAblauf: "Projekte und Aufträge bleiben manuell (Wunsch des Chefs): nur zur Kenntnis, kein Schritt des Zwillings.",
+      grund: "Die Zeile „Auftrag geändert“ des Katalogs (concept 12.1) hatte keinen Leser: Einsatzleitung, Projekt und LN sehen sie, ohne Ton, ohne Erinnerung." }),
   T("statistik_daten_unvollstaendig", "Daten für die Statistik unvollständig", "d4_statistik_befund#1", ["statistiker"], "digest", "Einmal in der Woche",
     { moment: { art: "daten" }, vorher: ["glocke:statistik_daten_unvollstaendig"], grund: "Ging an master und chefin, nie an den Statistiker." }),
   T("bericht_kritisch", "Kritischer Bericht", "d1_koordination_bericht_lesen_und_bearbeiten#1", ["teamleiter"], "sofort", "Wenn ein Bericht als kritisch gemeldet wird",
@@ -233,6 +254,11 @@ export const SIGNALE = Object.freeze([
     { moment: { art: "daten" }, eigene: true, vorher: ["server:zwilling-kette-woche-mahnen", "glocke:zwilling_kette_woche_fehlt"], grund: "Ging an chefin und master ; festhalten tut laut Code der Admin." }),
   T("traeger_ohne_recht", "Träger ohne Recht", "lib_rechte#1", ["master"], "digest", "Wenn ein Träger eines Schritts das Recht nicht hat",
     { moment: { art: "daten" }, eigene: true, vorher: ["regel:traeger_ohne_recht"], grund: "Rechte setzt der Admin: seine eigene Entscheidung. Jetzt im Register." }),
+  // C2-PILOT (compte 2, concept 17.3/17.4) : src/modules/v2/pilot/plan.js SIGNAL_ANHALTEN, recopié ; sous concept:v2_pilot_1219 (AUS).
+  T("v2_pilot_anhalten", "V2-Pilot angehalten", null, ["chefin"], "sofort", "Sobald ein Anhaltegrund gezählt ist",
+    { moment: { art: "daten" }, frist: { std: 4 }, eigene: true, schalter: "concept:v2_pilot_1219",
+      ohneAblauf: "Technik: Pilot-Steuerung der V2, kein Schritt im Katalog aus dem Code.",
+      grund: "Anhalten oder Weiterlaufen des Pilots entscheidet die Geschäftsführung selbst (concept 17.3, fünf Anhaltegründe): ihre eigene Entscheidung, in 4 Std." }),
 
   // ---- Verwaltung, Nachweise (famille 11), Anträge ------------------------------------------------------------------------
   T("dokument_ablauf", "Nachweis läuft ab", "d1_app_dokument_ablauf#1", ["verwaltung", "mitarbeiter"], "digest", "30 und 7 Tage vor dem Ablauf, je einmal",
@@ -246,6 +272,11 @@ export const SIGNALE = Object.freeze([
     { moment: { art: "ereignis" }, frist: { wt: 2 }, vorher: ["glocke:nachweis_eingereicht", "glocke:ma_nachweis_eingereicht"], grund: "Die Kopien an master, lohn, qm fallen weg." }),
   T("dokument_auffaelligkeit", "Auffälligkeit in einem Dokument", "d4_verwaltung_personalakte_dokument#2", ["verwaltung"], "digest", "Einmal am Tag",
     { moment: { art: "daten" }, vorher: ["regel:dokument_auffaelligkeit"], grund: "Drei verschiedene Ziele (teamleiter, master, verwaltung) → der Träger." }),
+  // C2-STAMMDATEN-QUALITAET (compte 2) : des Stammdaten incomplets bloquent « bereit » ; sous concept:v2_stammqualitaet_1219 (AUS).
+  T("stammdaten_unvollstaendig", "Stammdaten unvollständig", null, ["verwaltung", "einsatzleiter"], "digest", "Einmal am Tag, solange Pflichtangaben eines Mitarbeiters fehlen",
+    { moment: { art: "daten" }, frist: { wt: 5 }, schalter: "concept:v2_stammqualitaet_1219", ende: "Pflichtangaben ergänzt",
+      ohneAblauf: "Die Liste der fehlenden Stammdaten (v2/stammqualitaet) ist eine Lesung des Zwillings, kein Schritt im Katalog.",
+      grund: "Verwaltung pflegt die Stammdaten, die Disposition plant damit: beide sehen, was fehlt. Frist 7 Tage = 5 Werktage." }),
   T("unterweisung_faellig", "Unterweisung fällig", "d1_ma_team_b2_gruppe#1", ["mitarbeiter"], "sofort", "14 und 3 Tage vorher und am Tag",
     { moment: { art: "vor_frist", tage: [14, 3, 0] }, vorher: ["server:ma-fristen-glocken#unterweisung", "glocke:unterweisung_faellig"], grund: "Unverändert." }),
   T("psa_ausgabe", "PSA-Ausgabe unterschreiben", "d1_ma_psa_ausgabe#1", ["mitarbeiter"], "sofort", "Am Morgen nach der Ausgabe, wenn noch nicht unterschrieben",
@@ -301,6 +332,12 @@ export const SIGNALE = Object.freeze([
   T("kette_schritt_wartet", "Ein Schritt wartet auf dich", "*", ["traeger"], "still", "Wenn ein Schritt an dich übergeben wird",
     { moment: { art: "ereignis" }, traegerGrund: "Wer den Schritt trägt (Profil des Schritts im Katalog).", vorher: ["regel:kette_schritt_wartet"],
       grund: "„Wartet auf dich“ ging nur an master und einsatzleiter ; er steht schon in „Du bist dran“: ohne Ton." }),
+  // C2-MAXALTER (compte 2, concept 13.3) : une source obligatoire au-delà de son maxAlter ; sous concept:v2_maxalter_1219 (AUS).
+  T("quelle_veraltet", "Quelle veraltet", null, ["traeger"], "digest", "Wenn eine Pflichtquelle älter als ihr Höchstalter ist (30 Min., 24 Std. oder 7 Tage je Quelle)",
+    { moment: { art: "daten" }, schalter: "concept:v2_maxalter_1219", ende: "Quelle neu gelesen",
+      traegerGrund: "Das Profil, das die Quelle pflegt (Eigentümer der Quelle im Register anschluss/quellen.js).",
+      ohneAblauf: "Technik der Lesung: das Alter einer Quelle ist kein Schritt im Katalog.",
+      grund: "Eine veraltete Pflichtquelle zählt nicht mehr als gelesen (concept 13.3): der Verdikt kann nicht mehr „bereit“ sagen. Der Eigentümer liest sie neu." }),
   T("netz_motor", "Erinnerung des Zwillings", "*", ["traeger"], "digest", "Stufen: Frist-Tag, +1 Werktag, +3 Werktage (dringend: +0, +4, +8 Std.)",
     { moment: { art: "frist" }, traegerGrund: "Wer den Schritt trägt ; Stufe 2 die Vertretung, Stufe 3 die GF.", vorher: ["glocke:netz_motor", "server:netz-motor"],
       grund: "Stufen 1/2/3/5 Werktage auch für dringende Schritte (C.3): die GF kam erst nach 5 Werktagen." }),
@@ -330,6 +367,24 @@ export const SIGNALE = Object.freeze([
     { moment: { art: "ereignis" }, frist: { std: 24 }, schalter: "concept:v2_ausfuehrung_1218", link: "?v2dossier=<ent-…>",
       traegerGrund: "Das Profil, das den automatischen Schritt stoppen kann (im Katalog: Einsatzleitung).",
       grund: "Neu (R4): ein Signal je Entscheidungsdossier, mit dem Link auf sein Dossier; Frist 24 Std. = Einspruchsfrist des Gestes." }),
+
+  // C2-SIGNALE (compte 2, concept 12.3) : les quatre entrées de la vague 1, telles que src/modules/v2/propagation/signalEintraege.js
+  // les prépare (V2_SIGNAL_EINTRAEGE), RECOPIÉES ici et non importées (le module n'importe rien, banc ⑦). Sous la clé
+  // concept:v2_signal_eintraege_1219 (AUS par défaut) : absentes de toute lecture tant qu'elle n'est pas « an ».
+  // Destinataire = le porteur du pas (③) : la Teamleitung, citée en plus par la vague 1, voit le dossier dans l'app, sans signal.
+  T("lektion_revision", "Lektion zur Revision fällig", null, ["einsatzleiter", "statistiker"], "digest", "Am Revisionstag der Lektion (12 Wochen nach der Annahme, Europe/Berlin), einmal am Tag gesammelt",
+    { moment: { art: "frist" }, frist: { wt: 5 }, schalter: "concept:v2_signal_eintraege_1219", ende: "Lektion bestätigt, angepasst oder zurückgezogen",
+      ohneAblauf: "Gedächtnis des Zwillings (concept 15.2): die Revision einer Lektion ist kein Schritt im Katalog.",
+      grund: "Eine Lektion ohne Revision bleibt stillschweigend gültig: der Einsatzleiter entscheidet, die Statistik liefert die Zahlen; eine Information, kein Notfall." }),
+  T("v2_falsch_bereit", "Als bereit gemeldet, war es nicht", "d1_app_dossier#4", ["einsatzleiter"], "digest", "Wenn eine als „bereit“ gemeldete Lage sich als nicht bereit erweist, einmal am Tag gesammelt",
+    { moment: { art: "daten" }, frist: { wt: 1 }, schalter: "concept:v2_signal_eintraege_1219", ende: "Dossier wieder geöffnet und die Ursache vermerkt",
+      grund: "Jede falsche Bereitschaft ist ein Messfehler des Zwillings (concept 18.6, Soll 0): die Einsatzleitung öffnet das Dossier wieder; die GF erst auf der 3. Stufe." }),
+  T("v2_nachweis_neu_pruefen", "Machbarkeitsnachweis neu prüfen", "d1_app_dossier_abgleich#1", ["einsatzleiter"], "still", "Wenn sich eine Annahme des Machbarkeitsnachweises ändert; 1 Werktag vor der ersten gefährdeten Frist",
+    { moment: { art: "vor_frist", werktage: 1 }, frist: { wt: 1 }, schalter: "concept:v2_signal_eintraege_1219", ende: "Nachweis neu gerechnet und bestätigt",
+      grund: "Der Nachweis geht an die Disposition (concept 7.9, die Einsatzleitung trägt den Abgleich); er steht schon im Bildschirm: ohne Ton, aber mit Frist vor der ersten gefährdeten Schicht." }),
+  T("team_posten_ohne_loesung", "Posten ohne Lösung", "d1_app_ersatz_kette#1", ["einsatzleiter"], "sofort", "Bei der Feststellung; wieder 2 Werktage vor der Schicht, wenn noch ohne Lösung",
+    { moment: { art: "vor_frist", werktage: 2 }, frist: { std: 8 }, schalter: "concept:v2_signal_eintraege_1219", ende: "Posten besetzt (Zusage) oder Schicht umgeplant",
+      grund: "Gleicher Fall wie eine Schicht ohne Ersatz (concept 7.6/7.7): sofort an die Einsatzleitung, wieder 2 Werktage vorher, die GF auf der 3. Stufe." }),
 
   // ---- hors Planspiel : technique et communication (aucun pas du catalogue) ---------------------------------------------------
   T("push_fehlt", "Push ist nicht eingerichtet", null, ["jedes"], "still", "Montags, solange Push fehlt",
