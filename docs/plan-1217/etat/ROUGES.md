@@ -26,11 +26,10 @@ Commits : d7db601e73 (1-4), (5), 6e53cc698e (6), 4a91a82c3b (7), 94a848ee8d (8).
 - Contrôle : grep -E 'failed|:: *$' ; build factice rc 0, 139 assets, 0 hôte.
 - Aucune migration delta : rien à poser en base.
 
-## PRÉSENT (18.12 ~21:05 UTC)
-- reprise/rouges-1218 : fusion de pose l 4f79ce9e5d (88c4099552) ; ne diffère de l que par ce fichier.
-- reprise/katalog-l-1218 (PRIORITÉ, bloquant pose l) : (1) v2_signalmarken#1 hors du scan (KEIN_ABLAUF, SignalMarken.jsx non touché) ; (2) delta 20261218460000 + inverse (tagesbericht_vertretungrpc#1 retirée, renvoi du plan gardé par citations), générateurs = code + deltas (400000/300000 intacts), banc jumeau-vertretungrpc-1218-pglite ; fusion de la tête l c1199a796e (g6 corrigé). Série 14 fichiers UTC puis Berlin en cours.
-- reprise/abwesenheit-maid-1218 @ bcd8e6c30c : client (aenderungMaId.js) + serveur 20261218470000 (greffe refus seul) + inverse, clé AUS fix:abwesenheit_fremd_maid_1218 ; bancs client 6/6, pglite 5/5 UTC ; série 16 fichiers UTC puis Berlin en cours.
-- reprise/rouge-prod-1218 @ e462d18e52 : dans pose l.
+## PRÉSENT (18.12 ~22:50 UTC)
+- katalog-l-1218 @ bc08d40506 : PRÊT envoyé, intégré dans pose l.
+- abwesenheit-maid-1218 @ b2e3c6f6c2 : PRÊT envoyé (client + 20261218470000 + inverse, clé fix:abwesenheit_fremd_maid_1218, ETAT-CIBLE complété).
+- Banc large sur pose l 21031e1076 SANS V2 (165 fichiers) : UTC en cours, puis Berlin ; chaque rouge signalé aussitôt.
 
 ## FUTUR
-PRÊT katalog-l-1218, puis PRÊT abwesenheit ; puis banc large sur pose l SANS V2 (un fichier à la fois, UTC puis Berlin, chaque rouge signalé aussitôt).
+Fin du banc large ; attente de la coordination.
