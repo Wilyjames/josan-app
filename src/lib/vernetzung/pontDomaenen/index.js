@@ -3,5 +3,6 @@
 // ============================================================
 import { RES } from "./res.js";
 import { PLAN } from "./plan.js";
+import { NETZ } from "./netz.js";
 
-export const PONT_DOMAENEN = Object.freeze({ res: RES, plan: PLAN });
+export const PONT_DOMAENEN = Object.freeze({ res: RES, plan: PLAN, netz: NETZ });

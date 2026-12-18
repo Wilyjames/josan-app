@@ -33,7 +33,7 @@ export const pontZiele = (art, name) => (art === "ende"
   : [...((TABELLE[art] || {})[txt(name)] || [])].filter((a) => !RETOUR.has(a)));
 /** Un résultat qui dit l'échec (formes des portes de l'app, dont la garde de seriellesRepository). */
 export const gescheitert = (v) => !!v && typeof v === "object" && !Array.isArray(v)
-  && (!!v.error || v.fehler === true || v.ok === false || v.lief === false || v.gesetzt === false || v.verweigert === true || v.still === true);
+  && (!!v.error || v.fehler === true || v.ok === false || v.lief === false || v.gesetzt === false || v.verweigert === true || v.still === true || (!!v.refus && typeof v.refus === "object"));   // LOT 59 : le refus des Ketten (kRefus)
 
 /** La référence et l'objet de l'événement, selon le point de passage. */
 export function pontObjekt(art, args, ergebnis) {
