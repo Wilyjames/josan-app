@@ -3,7 +3,7 @@
 //  communes, Selbstständigkeit pour les tableaux au téléphone). Le VRAI relais V2PilotTor, clé concept:v2_pilot_1219 AN,
 //  profil chefin (ich, comme ReglerSeite), carte réelle de la page (rien d'allumé de plus) : 390 et 1440, clair et sombre : cadre « neu · V2 »,
 //  « nicht gemessen », volets « Schalter je Profil » au clavier, contrastes, pas de px, pas de <select>, pas de défilement
-//  en largeur de la PAGE, aucun réseau. Profil Disposition : rien. Lecture seule : aucun bouton d'action.
+//  en largeur, tableaux en cartes empilées au téléphone, aucun réseau. Profil Disposition : rien. Lecture seule : aucun bouton d'action.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { BREITEN, vorbereiten, seite, pruefen, tastatur, quellePruefen } from "./_c2-maquette-gemeinsam.js";
@@ -46,12 +46,13 @@ describe("C2-MAQUETTE · V2Pilot (concept 17.3, 17.4) contre la maquette", () =>
       // lecture seule : aucun bouton d'action (seuls les volets)
       expect(await page.locator(`${Z} button`).count()).toBe(0);
       // les tableaux : jamais plus larges que leur carte sans défilement propre ; au téléphone, pas de défilement latéral
-      const breiter = await page.locator(`${Z} table`).evaluateAll((l) => l.map((t) => [t.getAttribute("data-tabelle"), Math.round(t.scrollWidth), Math.round(t.closest(".v2e-karte").clientWidth), !!t.closest(".v2e-scroll")]).filter(([, s, k]) => s > k));
-      // bureau : aucun tableau plus large que sa carte. Téléphone : ÉCART OUVERT (V2Pilot.jsx réservé, correction attribuée par la
-      // COORDINATION 2) — pilot-phasen et pilot-tage défilent en largeur dans .v2e-scroll au lieu de s'empiler (maquette) ;
-      // le banc exige au moins que ce soit DANS le conteneur de défilement (la page, elle, ne défile pas : pruefen).
-      if (breite >= 600) expect(breiter, wo).toEqual([]);
-      else for (const [t, , , imScroll] of breiter) expect(imScroll, `${wo} : ${t} hors .v2e-scroll`).toBe(true);
+      // aucun tableau plus large que sa carte ; au téléphone, cartes empilées (maquette), en-têtes masqués, libellés par ligne
+      const breiter = await page.locator(`${Z} table`).evaluateAll((l) => l.map((t) => [t.getAttribute("data-tabelle"), Math.round(t.scrollWidth), Math.round(t.closest(".v2e-karte").clientWidth)]).filter(([, s, k]) => s > k));
+      expect(breiter, `${wo} : tableau plus large que sa carte`).toEqual([]);
+      if (breite < 600) {
+        expect(await page.locator(`${Z} table thead`).evaluateAll((l) => l.map((x) => getComputedStyle(x).display)), wo).toEqual(["none", "none"]);
+        expect(await page.locator(`${Z} table td[data-label]`).count()).toBeGreaterThan(0);
+      }
       expect(await pruefen(page, Z, { breite }), wo).toEqual([]);
       expect(await tastatur(page, Z), wo).toEqual([]);
       const s = page.locator(`${Z} details summary`).first();
