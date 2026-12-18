@@ -7,7 +7,7 @@
 //   · Teilstand : erhalten / gescheitert / offen / ohne Antwort, avec la stelle qui reprend.
 //  Clé AUS : KriseChronik patché importe ce fichier sans le rendre → l'écran d'avant, à l'octet (banc ①).
 // ============================================================
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { OPTIONEN } from "../kriseWelt.js";
 import { STELLEN, ZUSTAND_TEXT, bestaetigungsStand, verantwortlichSetzen } from "./verantwortlich.js";
@@ -18,6 +18,7 @@ const name = (id) => NAME[id] || id;
 /** Les confirmations du dossier, avec le geste « Verantwortlich festlegen ». */
 export function BedingungenVerantwortlich({ c, n, stellen, setzen, jetzt = null }) {
   const [offen, setOffen] = useState(null);
+  const knoepfe = useRef({});   // I24 (relecture, B-V1) : le bouton « Verantwortlich festlegen » de chaque confirmation, pour y rendre le focus
   const st = bestaetigungsStand(c.bedingungen, c.schritte, { n, stellen, jetzt });
   return (
     <div className="v2e-stapel" data-anker="v2.krise.bedingungen" data-verantwortlich="">
@@ -28,13 +29,13 @@ export function BedingungenVerantwortlich({ c, n, stellen, setzen, jetzt = null 
             {tt("Verantwortlich")}: <b>{tt(z.stelle)}</b> ({tt(z.stand === "festgelegt" ? "festgelegt" : `vorgeschlagen: ${z.quelle}`)}) · {tt(z.frist)} · <b>{tt(ZUSTAND_TEXT[z.zustand])}</b>
             {z.zustand === "ohne_antwort" ? <> · {tt(`angefragt ${z.angefragt}, Antwort bis ${z.antwortBis} ausgeblieben`)}</> : null}
           </span>
-          <button type="button" className="v2e-knopf" aria-expanded={offen === z.option} data-geste="v2-krise-verantwortlich" onClick={() => setOffen(offen === z.option ? null : z.option)}>
+          <button type="button" ref={(el) => { knoepfe.current[z.option] = el; }} className="v2e-knopf" aria-expanded={offen === z.option} data-geste="v2-krise-verantwortlich" onClick={() => setOffen(offen === z.option ? null : z.option)}>
             {tt("Verantwortlich festlegen")}
           </button>
           {offen === z.option ? (
             <div className="v2e-reihe" role="group" aria-label={tt(`Verantwortlich für ${name(z.option)}`)}>
               {STELLEN.map((s) => (
-                <button key={s} type="button" aria-pressed={z.stand === "festgelegt" && z.stelle === s} data-stelle={s} onClick={() => { setzen(verantwortlichSetzen(stellen, z.option, s)); setOffen(null); }}>{tt(s)}</button>
+                <button key={s} type="button" aria-pressed={z.stand === "festgelegt" && z.stelle === s} data-stelle={s} onClick={() => { setzen(verantwortlichSetzen(stellen, z.option, s)); setOffen(null); const k = knoepfe.current[z.option]; if (k && k.focus) k.focus(); }}>{tt(s)}</button>
               ))}
             </div>
           ) : null}
