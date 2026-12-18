@@ -20,13 +20,13 @@ test("les quatre documents sont lus", () => {
   for (const d of ["allumage-pose-l.md", "allumage-pose-m.md", "allumage-pose-l-reste.md", "allumage-pose-n.md"]) assert.ok(DOCS.includes(d), d);
 });
 
-test("pose l : les 4 clés ; pose l — reste : les 28 clés ; pose n : les 9 clés ; pose m : au moins les 11 clés « Empfehlung: an »", () => {
+test("pose l : les 4 clés ; pose l — reste : les 28 clés ; pose n : les 10 clés ; pose m : au moins les 11 clés « Empfehlung: an »", () => {
   const k = (d) => [...dokumentLesen(lies(d)).keys.keys()];
   assert.deepEqual(k("allumage-pose-l.md"), ["fix:leser_akteur_1218", "fix:material_gsmr_1218", "concept:v2_ueberwachung_1218", "concept:v2_signal_zustaende_1218"]);
   assert.equal(k("allumage-pose-l-reste.md").length, 28);
   assert.deepEqual(k("allumage-pose-n.md"), ["concept:v2_lage_umfang_1218", "concept:v2_liste_karte_1219", "concept:v2_stammqualitaet_1219",
     "concept:v2_vertraege_echt_1218", "concept:v2_maxalter_1219", "concept:v2_ressource_rueckkehr_1219", "concept:v2_pilot_1218",
-    "concept:v2_pilot_profil_1219", "concept:v2_population_1219"]);
+    "concept:v2_pilot_profil_1219", "concept:v2_population_1219", "concept:v2_warum_1218"]);
   for (const x of ["fix:v2_geld_sicht_1218", "concept:v2_quellen_1218", "concept:v2_bedingungen_libell_1218", "concept:v2_lage_kopf_details_1218",
     "concept:v2_lage_gesten_1218", "concept:v2_vergleich_tranche_1218", "concept:v2_dossier_1218", "v2audit:g6_wohnort_1218",
     "concept:v2_ausfuehrung_1218", "concept:v2_audit_19_1218", "v2audit:g3_messung_1218"]) assert.ok(k("allumage-pose-m.md").includes(x), x);
@@ -49,7 +49,7 @@ test("chaque clé de chaque document produit ses cinq blocs, prêts à coller", 
       n++;
     }
   }
-  assert.ok(n >= 4 + 11 + 28 + 9, `${n} clés`);
+  assert.ok(n >= 4 + 11 + 28 + 10, `${n} clés`);
 });
 
 test("les clés exclues (paie, build, sans clé) ne sont jamais proposées", () => {

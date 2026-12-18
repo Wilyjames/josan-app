@@ -25,7 +25,7 @@ change au serveur. L'effet se constate à l'écran.
 | `concept:v2_pilot_1218` | `concept-v2-pilot-1218.md` | B 2731ac02db (ligne Profil en allemand) | **oui** (clé déjà dans la pose m) |
 | `concept:v2_vertraege_echt_1218` | `concept-v2-vertraege-echt-1218.md` | V2 G5 cdd5c01c9b | non |
 | DOSSIER G1–G6 | — | e7277e3c01 (`reprise/audit-19-g-1218`) | voir § E : **aucune clé neuve** |
-| MZ E/F | — | 48b34b50f5 | **introuvable** sur le dépôt distant (voir § E) |
+| `concept:v2_warum_1218` (comportement étendu, **pas de clé neuve**) | `concept-v2-warum-1218.md` (sections « Lot C · E » et « Lot C · F ») | MZ 6f1e79cb0b (E) et 48b34b50f5 (F), `reprise/v2-mz-lotc-1218` | la clé oui (pose l) ; E/F non |
 
 ## Ordre conseillé (vue d'ensemble)
 
@@ -40,6 +40,7 @@ change au serveur. L'effet se constate à l'écran.
 | 7 | `concept:v2_pilot_1218` | client | — (aucun écran ne l'importe : sans effet visible) |
 | 8 | `concept:v2_pilot_profil_1219` | client | `concept:v2_pilot_1219` (l'écran « Pilot » qui porte la carte) ; **décision de la GF** (phase « Pilot auf Lesen ») |
 | 9 | `concept:v2_population_1219` | client | 8 ; **décision de la GF** (même phase) |
+| 10 | `concept:v2_warum_1218` (MZ E/F) | client | `concept:v2_ecran_lage_1217`, `concept:v2_ecran_wochenplan_1217`, `concept:v2_ecran_dossier_1217`, `concept:v2_ecran_mz_1217` ; **aucune clé neuve** : E/F arrivent avec la pose si la clé est déjà « an » |
 
 Pourquoi cet ordre :
 - **1 à 3** complètent la Lage, qui doit déjà être allumée (pose l reste, B.2/B.3). Ce sont des affichages en lecture seule.
@@ -59,7 +60,7 @@ Pourquoi cet ordre :
 ## 0. Contrôle commun (avant et après chaque allumage)
 
 ```sql
--- les 9 clés et leurs prérequis
+-- les 10 clés et leurs prérequis
 select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
 from public.app_config c,
      unnest(array[
@@ -69,6 +70,7 @@ from public.app_config c,
        -- prérequis
        'concept:v2_ecran_lage_1217', 'concept:v2_ecran_lage_voll_1218', 'concept:signale_v2_1216', 'fix:v2_geld_sicht_1218',
        'concept:v2_quellen_zeit_1218', 'concept:v2_echte_daten_1217', 'concept:v2_pilot_1219',
+       'concept:v2_warum_1218', 'concept:v2_ecran_wochenplan_1217', 'concept:v2_ecran_dossier_1217', 'concept:v2_ecran_mz_1217',
        -- doit rester absente (prix et projets, § E)
        'concept:v2_audit_18_20_1219']) as k
 where c.key = 'read_from'
@@ -395,6 +397,58 @@ restent, sans effet.
 
 ---
 
+## 10. `concept:v2_warum_1218` — comportement étendu par MZ Lot C · E et F (client seulement ; aucune clé neuve)
+
+**Ce qui change** : les lots MZ E (6f1e79cb0b) et F (48b34b50f5, `reprise/v2-mz-lotc-1218`) n'ajoutent **aucune clé**. Ils
+étendent ce que fait déjà `concept:v2_warum_1218` (`allumage-pose-l-reste.md`, B.6). Avec la pose n, si la clé est déjà « an »,
+ces effets **arrivent avec le déploiement**, sans allumage. Si elle est encore AUS, l'allumer apporte B.6 et E/F ensemble.
+- **E** (concept 10.7 « Chargement ») : dans Mein Zwilling (« Meine Aufgaben heute »), plus aucun verdict d'une **autre
+  semaine** sous « heute ».
+  - Si la semaine montrée contient aujourd'hui : rien ne change.
+  - Sinon, le calcul se fait sur la semaine d'aujourd'hui si elle est chargée. À défaut, la dernière valeur datée, à contexte
+    identique : « Letzter gelesener Stand von heute (…) », avec « Erneut prüfen ».
+  - Sinon : « Die Woche von heute ist gerade nicht geladen », et aucun verdict.
+  - Mémoire de l'onglet seulement, aucun stockage.
+- **F** : le parcours Lage → « Warum? » → le cas par son lien au Wochenplan → « Im Dossier ansehen » → « Dossier schließen » →
+  Retour du navigateur. Deux défauts d'assemblage sont corrigés :
+  - arrivé par le lien, « Dossier schließen » refermait aussi la ligne B ;
+  - au Retour, « Warum? » restait fermé.
+  - Mémoire de l'onglet (30 min), aucun écouteur, aucun stockage.
+
+**Prérequis** : les écrans qui portent « Warum? » : `concept:v2_ecran_lage_1217`, `concept:v2_ecran_wochenplan_1217`,
+`concept:v2_ecran_dossier_1217`, et `concept:v2_ecran_mz_1217` pour E.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_warum_1218', 'concept:v2_ecran_lage_1217', 'concept:v2_ecran_wochenplan_1217',
+                  'concept:v2_ecran_dossier_1217', 'concept:v2_ecran_mz_1217']) as k
+where c.key = 'read_from';
+-- attendu : les écrans « an » ; warum « an » (déjà, ou après l'allumage de B.6)
+```
+
+**À constater à l'écran** (après le déploiement de la pose n) :
+- **E** : planifier la semaine suivante au Wochenplan, puis ouvrir Mein Zwilling. Sous « heute » : les verdicts de la semaine
+  d'aujourd'hui, ou « Letzter gelesener Stand von heute », jamais ceux de la semaine suivante.
+- **F** : Lage → « Warum? » d'un cas → son lien → « Dossier schließen » → Retour du navigateur. « Warum? » est rouvert, la liste
+  dépliée.
+
+Bancs : `src/modules/v2/anschluss/__tests__/heute-woche-1218.test.jsx` (E), `src/modules/v2/ansicht/warum/__tests__/warum-parcours-1218.test.jsx`
+et `warum-parcours-1218-chromium.test.js` (F, 390 clair et 1280 sombre).
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_warum_1218' where key = 'read_from';
+```
+
+**Attention** : ce retour enlève **aussi** tout B.6 (« Warum? » sous chaque verdict), pas seulement E/F. Il n'y a pas de clé
+propre à E/F : pour défaire E/F seuls, il faut revenir sur le code, pas sur une clé.
+
+---
+
 ## E. Clés exclues ou sans clé
 
 | Clé | Pourquoi |
@@ -406,9 +460,8 @@ Deux demandes n'ont pas donné de clé :
 - **DOSSIER G1–G6 (e7277e3c01)** : ce commit ajoute un banc de cohérence pour G1, G2, G4 et G5 (« aucun moteur recâblé ») et 3
   pointeurs du glossaire. Il n'apporte **aucune clé**. Les deux clés du lot DOSSIER, `v2audit:g6_wohnort_1218` et
   `v2audit:g3_messung_1218`, sont déjà dans `allumage-pose-m.md` (§ 8 et § 11).
-- **MZ E/F (48b34b50f5)** : ce sha n'existe pas sur le dépôt distant après `git fetch` (« not a valid object name »). Aucune
-  branche `reprise/v2-mz-*` ne porte de fiche `docs/schalter` nouvelle par rapport à la pose m. **À fournir par COORD** ; la
-  section sera ajoutée ici.
+- **MZ E/F** : poussés ensuite sur `reprise/v2-mz-lotc-1218` (E 6f1e79cb0b, F 48b34b50f5). **Aucune clé neuve** : ils étendent
+  `concept:v2_warum_1218` (§ 10).
 
 ---
 
