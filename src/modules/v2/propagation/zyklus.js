@@ -14,9 +14,10 @@
 //  qui observent gardent leur propre état. Rien n'est écrit : l'appelant (anschluss, compte 1) écrit s'il le veut.
 //  Clé concept:v2_signal_zyklus_1219 AUS → personne n'importe ce fichier, sortie identique.
 //  Lohn/Projekte : manuell, auf Wunsch des Chefs — un dossier `geld` (rechnung) ne reçoit aucune marque déduite.
-//  PUR : importe ../ausfuehrung/wirkung.js (pur).
+//  PUR : aucun import. Règle 16.1 §1b n°4 (« calculer n'exécute pas : seul ausfuehrung/ importe ausfuehrung/ ») : le niveau de
+//  chaque spur est calculé par l'appelant avec ausfuehrung/wirkung.js `aktionUndErgebnis(op, relesen).niveau` et passé dans
+//  `spur.niveau` ; l'ordre ZYKLUS_NIVEAUX = wirkung.js NIVEAUX (prouvé par le banc zyklus-1219). Spur sans niveau connu → ignorée.
 // ============================================================
-import { aktionUndErgebnis, NIVEAUX } from "../ausfuehrung/wirkung.js";
 
 export const ZYKLUS_SCHALTER = "concept:v2_signal_zyklus_1219";
 
@@ -26,12 +27,14 @@ export function zyklusAn(karte) {
 }
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
-const RANG = (n) => NIVEAUX.indexOf(n);
+/** L'ordre des niveaux de la trace (= ausfuehrung/wirkung.js NIVEAUX, prouvé par banc). */
+export const ZYKLUS_NIVEAUX = Object.freeze(["keine_ausfuehrung", "angefragt", "attestiert", "antwort", "ergebnis_geprueft"]);
+const RANG = (n) => ZYKLUS_NIVEAUX.indexOf(n);
 
 /**
  * @param marken   { "dossierId|profil": { gelesen, uebernommen, ausgefuehrt, ergebnisGeprueft } } — les marques lues
  * @param dossiers sortie de `dossiersBilden` (id, reagieren, geld)
- * @param spuren   [{ dossierId, op, relesen }] — opérations du dossier et leur relecture métier
+ * @param spuren   [{ dossierId, niveau }] — niveau de chaque opération du dossier, calculé par l'appelant (ausfuehrung/wirkung.js)
  * @returns { marken (nouvel objet, l'entrée n'est pas modifiée), abgeleitet: [{ schluessel, art, niveau }] }
  */
 export function markenAusSpuren(marken = {}, dossiers = [], spuren = []) {
@@ -41,7 +44,8 @@ export function markenAusSpuren(marken = {}, dossiers = [], spuren = []) {
   const besterNiveau = new Map();
   for (const s of Array.isArray(spuren) ? spuren : []) {
     if (!s || !jeDossier.has(txt(s.dossierId))) continue;
-    const n = aktionUndErgebnis(s.op, s.relesen || {}).niveau;
+    const n = s.niveau;
+    if (RANG(n) < 0) continue;
     const alt = besterNiveau.get(s.dossierId);
     if (alt == null || RANG(n) > RANG(alt)) besterNiveau.set(s.dossierId, n);
   }
