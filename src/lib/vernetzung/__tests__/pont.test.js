@@ -53,6 +53,8 @@ describe("LOT 56 · ② clé AUS", () => {
     expect(laden).toHaveBeenCalledTimes(1); expect(pontHoert()).toBe(true);
     pontKarteGekommen({ ...KARTE, "vernetzung:pont_1218": "aus" }, laden);
     expect(pontHoert()).toBe(false);
+    pontKarteGekommen(KARTE, laden);   // de retour à AN : l'oreille revient, rien n'est rechargé
+    expect(pontHoert()).toBe(true); expect(laden).toHaveBeenCalledTimes(1);
   });
 });
 
