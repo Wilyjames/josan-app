@@ -73,7 +73,8 @@ describe("concept 17.3 · ① clé AUS = schalterAn identique pour toutes les cl
   it("clé population AUS, clé pilote AN → la règle « pilot » à l'identique (v2SichtbarFuer)", () => {
     const k = { [PROFIL_SCHALTER]: "an" };
     for (const pk of ALLE_PROFIL_SCHLUESSEL.slice(0, 7)) k[pk] = "an";
-    SCHLUESSEL.forEach((s, i) => { k[s.key] = ["an", "pilot", POPULATION_WERT, "aus"][i % 4]; k[populationSchluessel(s.key)] = VOLL; });
+    // les deux clés-maîtresses sont dans le plan (liste exacte, C2-ROUGES-BASE) : la prémisse « population AUS, pilote AN » les garde telles quelles
+    SCHLUESSEL.filter((s) => s.key !== PROFIL_SCHALTER && s.key !== POPULATION_SCHALTER).forEach((s, i) => { k[s.key] = ["an", "pilot", POPULATION_WERT, "aus"][i % 4]; k[populationSchluessel(s.key)] = VOLL; });
     schalterLeserSetzen(() => k);
     for (const s of SCHLUESSEL) for (const ctx of KONTEXTE) {
       const p = ctx ? ctx.profil : undefined;

@@ -27,3 +27,13 @@ Aucun fichier de paie ouvert. Générés régénérés par leur script :
 | `zwillingRegler/leitstand/fichenIndex.json` | script |
 | `zwillingRegler/messung/schalterManifest.json` | script |
 | `docs/v2-1216/REGISTRE-LIVRAISON.md` (pas en conflit, mais périmé après fusion) | script |
+
+### ② `reprise/c2-rouges-base-1219` @ `ad4ec5687a` (⊃ `f7855771c0`) — 6 conflits
+| fichier | résolution |
+|---|---|
+| `src/modules/v2/ansicht/Teile.jsx` l.6 | union des imports : ligne de n + `import { v2ZugangAn, ZUGANG_CSS } from "./zugang.js";` (0 ligne ajoutée) |
+| `src/modules/v2/ansicht/lage/V2LageVoll.jsx` l.23 | union des imports : ligne de n + `import { v2ZugangAn, ZUGANG_LAGE_CSS } from "../zugang.js";` (0 ligne ajoutée) |
+| `src/modules/v2/propagation/zyklus.js` | version ① (zyklus-pur : `./wirkungRegeln.js`) ; **et** `propagation/__tests__/zyklus-1219.test.js` remis à ① aussi (fusionné sans conflit, mais il testait le correctif de ②, `spur.niveau`, qui n'est plus là) |
+| `src/modules/v2/zeit/__tests__/zeit.test.js` hunk 1 (Leitstand, ReglerSeite) | n (mêmes cibles + `warum/kachelWeg.js`, `BedingungenLibell.jsx`) |
+| `src/modules/v2/zeit/__tests__/zeit.test.js` hunk 2 | union : lignes de n (MeinZwillingD1, quartiere, FallNacht, FallEinheiten) + `"src/hooks/useC2Quellen.js": ["ansicht/kanal/chatHost.js"]` de ② |
+| fichenIndex.json, schalterManifest.json, REGISTRE | scripts |
