@@ -10,6 +10,9 @@
 //       fin = la relecture de la ville (PL_APP.pulsRelesen) revenue + la peinture suivante. N fois : médiane, P90, max.
 //   B · ouverture d'un intérieur : clic → première peinture de .pi-innen, pour chaque vue (baustelle, aperçu, mitarbeiter,
 //       wochenplan, profil chefin, profil einsatzleiter). Médiane et max.
+//   B-Stadt · ouverture DEPUIS LA VILLE (branchement PLANSPIEL, host/innenMotor.jsx, clé planspiel:innen_ansicht_1218) :
+//       scène ?innen=1&bau=1, un clic clavier (Entrée, le même chemin que la souris) sur un élément de la ville → première
+//       peinture de .pi-innen dans la couche (.pl-innen .pli). Chaque élément que la table ouvre (une seule maison bau.*, un seul quartier bs.*) ; Échap referme.
 //   C · mémoire : tas JS (CDP Runtime.getHeapUsage, ramasse-miettes forcé) avant / après 10 ouvertures-fermetures ; écart en Mo.
 //   D · erreurs de console (pageerror + console.error) : 0 attendu.   E · hôtes externes : 0 attendu.
 //  MODE STAGING (--staging=<url> --ja-lesen) : LECTURE SEULE. Aucun clic d'écriture, aucune clé changée, aucune sonnette
@@ -163,6 +166,39 @@ async function messungBC(page, basis) {
   };
 }
 
+/** B-Stadt · ouverture d'un intérieur depuis la ville : Entrée sur l'élément → .pi-innen peint dans la couche. */
+async function messungBStadt(page) {
+  await page.click('[data-geste="planspiel-reiter-planspiel"]');
+  await page.waitForFunction(() => window.PL_BEREIT === true && window.PL_APP && window.PL_APP.innen && typeof window.PL_APP.innen.was === "function", null, { timeout: 120000 });
+  await page.waitForTimeout(900);
+  // chaque élément de la ville que la table du moteur ouvre (une seule maison bau.*, un seul quartier bs.*) ; rien n est inventé ici
+  const ziele = await page.evaluate(() => {
+    const I = window.PL_APP.innen, je = {};
+    for (const e of document.querySelectorAll(".ps1215 .o[data-o]")) {
+      const id = e.dataset.o; if (id === "bau.ohne-name") continue;
+      let w = null; try { w = I.was(id); } catch { w = null; }
+      if (!w || w.art !== "innen") continue;
+      const r = w.ref, d = typeof r === "string" ? (/^([a-z]+):/.exec(r) || [null, r])[1] : (r && r.domaene) || "?";
+      const k = id.startsWith("bs.") ? "baustellen (Übersicht)" : String(d);
+      if (!je[k]) je[k] = id;
+    }
+    return je;
+  });
+  const oeffnen = async (id) => {
+    await page.focus(`.ps1215 .o[data-o="${id}"]`);
+    await page.evaluate(() => { window.__e9_t0 = performance.now(); });
+    await page.keyboard.press("Enter");
+    await page.waitForSelector(".ps1215 .pl-innen .pli .pi-innen", { timeout: 30000 });
+    return page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok(performance.now() - window.__e9_t0)))));
+  };
+  const schliessen = async () => { await page.keyboard.press("Escape"); await page.waitForSelector(".ps1215 .pl-innen .pli", { state: "detached", timeout: 30000 }); await page.waitForTimeout(150); };
+  for (const id of Object.values(ziele)) { await oeffnen(id); await schliessen(); }   // à froid, non compté
+  const je = {};
+  for (const [d, id] of Object.entries(ziele)) { const l = []; for (let i = 0; i < 3; i++) { l.push(await oeffnen(id)); await schliessen(); } je[d] = { element: id, medianMs: rund(median(l)), maxMs: rund(Math.max(...l)) }; }
+  const maxMs = Object.keys(je).length ? Math.max(...Object.values(je).map((x) => x.maxMs)) : null;
+  return { je, maxMs, ziel: `≤ ${ZIEL.bMaxMs} ms`, ok: maxMs != null && maxMs <= ZIEL.bMaxMs };
+}
+
 async function main() {
   fs.mkdirSync(AUS, { recursive: true });
   const browser = await chromium.launch();
@@ -190,6 +226,13 @@ async function main() {
         aus.A = await messungA(page, { sonnen: true });
         await ctx.close();
       }
+      { // B-Stadt : la ville, clé des intérieurs AN
+        const { ctx, page } = await seite(browser, basis, lokal);
+        await page.goto(`${basis}${SZENE}?p=chefin&an=1&bau=1&design=1&innen=1`, { timeout: 120000 });
+        await page.waitForSelector('[data-anker="mein-zwilling"]', { timeout: 120000 });
+        aus.BStadt = await messungBStadt(page);
+        await ctx.close();
+      }
       { // B, C : la page de banc des intérieurs
         const { ctx, page } = await seite(browser, basis, lokal);
         Object.assign(aus, await messungBC(page, basis));
@@ -202,7 +245,7 @@ async function main() {
   }
   aus.D = { fehler: fehler.length, liste: fehler.slice(0, 20), ok: fehler.length === 0 };
   aus.E = { fremdeHosts: [...new Set(fremd)], ok: STAGING ? true : fremd.length === 0 };
-  aus.ok = ["A", "B", "C", "D", "E"].every((k) => !aus[k] || aus[k].ok !== false);
+  aus.ok = ["A", "B", "BStadt", "C", "D", "E"].every((k) => !aus[k] || aus[k].ok !== false);
   fs.writeFileSync(path.join(AUS, "e9-messung.json"), JSON.stringify(aus, null, 1) + "\n");
   const z = (x) => (x == null ? "nicht gemessen" : x);
   const L = ["# E9 — mesure du Planspiel jumeau (généré par scripts/planspiel-1218/e9-messung.mjs)", "",
@@ -211,11 +254,13 @@ async function main() {
     `| A · changement → vue (médiane / P90 / max, n=${aus.A.n}) | ${z(aus.A.medianMs)} / ${z(aus.A.p90Ms)} / ${z(aus.A.maxMs)} ms${aus.A.verloren ? ` · ${aus.A.verloren} perdues` : ""} | ${aus.A.ziel} | ${aus.A.ok ? "PASS" : "FAIL"} |`,
     ...(aus.B && aus.B.je ? [`| B · ouverture d'un intérieur (max) | ${aus.B.maxMs} ms | ${aus.B.ziel} | ${aus.B.ok ? "PASS" : "FAIL"} |`,
       `| C · mémoire après 10 ouvertures-fermetures | ${aus.C.deltaMb >= 0 ? "+" : ""}${aus.C.deltaMb} Mo (${aus.C.vorMb} → ${aus.C.nachMb}) | ${aus.C.ziel} | ${aus.C.ok ? "PASS" : "FAIL"} |`] : []),
+    ...(aus.BStadt && aus.BStadt.je ? [`| B-Stadt · ouverture depuis la ville (max) | ${aus.BStadt.maxMs} ms | ${aus.BStadt.ziel} | ${aus.BStadt.ok ? "PASS" : "FAIL"} |`] : []),
     `| D · erreurs de console | ${aus.D.fehler} | 0 | ${aus.D.ok ? "PASS" : "FAIL"} |`,
     `| E · hôtes externes | ${aus.E.fremdeHosts.length} | 0 | ${aus.E.ok ? "PASS" : "FAIL"} |`, ""];
+  if (aus.BStadt && aus.BStadt.je) { L.push("| Depuis la ville | élément | médiane | max |", "|---|---|---:|---:|"); for (const [d, v] of Object.entries(aus.BStadt.je)) L.push(`| ${d} | ${v.element} | ${v.medianMs} ms | ${v.maxMs} ms |`); L.push(""); }
   if (aus.B && aus.B.je) { L.push("| Intérieur | médiane | max |", "|---|---:|---:|"); for (const [d, v] of Object.entries(aus.B.je)) L.push(`| ${d} | ${v.medianMs} ms | ${v.maxMs} ms |`); L.push(""); }
   L.push("A en --trocken mesure la chaîne du pouls (sonnette → fenêtre de 2 s → relecture → peinture) sans réseau : le vrai délai vient du mode staging.");
   fs.writeFileSync(path.join(AUS, "e9-messung.md"), L.join("\n") + "\n");
-  console.log(JSON.stringify({ ok: aus.ok, A: [aus.A.medianMs, aus.A.p90Ms, aus.A.maxMs], B: aus.B && aus.B.maxMs, C: aus.C && aus.C.deltaMb, D: aus.D.fehler, E: aus.E.fremdeHosts.length }));
+  console.log(JSON.stringify({ ok: aus.ok, A: [aus.A.medianMs, aus.A.p90Ms, aus.A.maxMs], B: aus.B && aus.B.maxMs, BStadt: aus.BStadt && aus.BStadt.maxMs, C: aus.C && aus.C.deltaMb, D: aus.D.fehler, E: aus.E.fremdeHosts.length }));
 }
 main().catch((e) => { console.error(e); process.exit(1); });
