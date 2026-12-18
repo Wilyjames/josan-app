@@ -74,6 +74,9 @@ export function zeitBauen(app, { profil, heute, lesenFiche = null, wurzelBauen =
     zeitAnwenden(app, wert, { heute, jetztFelder: app._jetzt, ableiten });
     zeigen();
     try { if (window.PL && typeof window.PL.zeitGesetzt === "function") window.PL.zeitGesetzt(app.zeit); } catch { /* ville quittée */ }
+    // H5 (un seul curseur de KW) : l'intérieur ouvert suit la semaine — sa KW devient celle de la ville et il se relit au MÊME niveau
+    // (app.innen.neu : la pile reste, la réponse d'avant est ignorée par la couche si elle arrive après)
+    if (app._innenSchicht && app.innen && typeof app.innen.neu === "function") { if (app.zeit && app.zeit.montag) app._innenKw = app.zeit.montag; try { app.innen.neu(); } catch { /* couche fermée */ } }
     malen();
     return app.zeit;
   };
