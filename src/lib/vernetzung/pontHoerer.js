@@ -24,6 +24,9 @@ export function pontGemeldet(art, name, args, ergebnis, vonZwilling = zwillingAm
   if (!hoerer || vonZwilling) return;
   try { Promise.resolve(hoerer(art, name, args, ergebnis)).catch(() => {}); } catch { /* le geste humain ne casse jamais */ }
 }
+/** LOT 57 : un module dit lui-même « cet Ablauf vient de finir » (quand sa fin est une fonction exportée, qu'on ne peut pas
+ *  envelopper du dehors). Clé AUS : rien. */
+export const pontEnde = (ablauf, ref = null, objekt = null) => pontGemeldet("ende", ablauf, { ref, objekt });
 const an = (k) => !!k && typeof k === "object" && k["concept:vernetzung_1217"] === "an" && k["vernetzung:ereignis_1217"] === "an" && k[PONT_SCHALTER] === "an";
 /** leser.js · à chaque carte. Hors navigateur (bancs) : `laden` explicite seulement. */
 export function pontKarteGekommen(karte, laden = null) {

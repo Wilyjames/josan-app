@@ -22,6 +22,15 @@ const GEN = "src/lib/vernetzung/pont.gen.js";
 const lies = (f) => fs.readFileSync(path.join(RACINE, f), "utf8");
 // Écrivains trop larges : la dissection les donne à un seul geste, mais l'app les appelle à chaque geste du domaine.
 const ZU_BREIT = Object.freeze({ "repo:planungRepository.writeWeekZusammengefuehrt": "écrit la semaine entière à chaque geste du plan" });
+// LOT 57 : une « fin » qui est un pas de RETOUR (le dernier pas défait un pas d'avant) ne lance pas de suite. Règle : le nom du
+// dernier pas dit un retour, l'Ablauf a au moins deux pas, et l'un d'eux n'est pas un retour (un Ablauf d'un seul pas de retour,
+// ou tout en retours, a ce retour pour but : il garde ses suites). Le catalogue D1 sera corrigé à part ; la liste est publiée.
+const RUECK = /(zurueck|rueckgaengig|aufheben|aufgehoben|wiederherstell|storn|absag|wiederoeffn|widerruf|abbrech|verwerf|ruecknahme|rueckbau|loeschen|entfernen)/i;
+const rueckName = (geste) => RUECK.test(String(geste || "").split(".").slice(1).join("."));
+export function retourListe(ENDE) {
+  const K = new Map(JSON.parse(lies("docs/ablaeufe-1217/KATALOG.json")).ablaeufe.map((a) => [a.id, a]));
+  return Object.keys(ENDE).filter((a) => { const st = ((K.get(a) || {}).schritte || []).map((x) => x.geste); return rueckName(ENDE[a]) && st.length >= 2 && st.some((g) => !rueckName(g)); }).sort();
+}
 const PAIE = /(^|\/)lohn|lohnsaetze|woche\.js$|vertretungQuelle\.js$|lohnPruefung\.js$|AbwesenheitenView\.jsx$/;
 
 export async function bauen() {
@@ -53,9 +62,10 @@ export async function bauen() {
     for (const n of repoNamen) if (new RegExp(`export const ${n}\\b`).test(t)) { if (!exportVon.has(n)) exportVon.set(n, []); exportVon.get(n).push(f); }
   }
   const T = { verlauf: {}, rpc: {}, repo: {} }; const DATEI = {};
+  const RETOUR = new Set(retourListe(ENDE));
   const RANG = { repo: 0, rpc: 1, verlauf: 2 };   // UN seul écrivain par Ablauf (pas de double signal) : dépôt, puis RPC, puis Verlauf
   for (const a of Object.keys(ENDE).sort()) {
-    const g = G.get(ENDE[a]); if (!g) continue;
+    const g = G.get(ENDE[a]); if (!g || RETOUR.has(a)) continue;   // LOT 57 : une fin de retour ne lance rien
     const kandidaten = [];
     for (const s of schreiber(g)) {
       if ([...wer.get(s)].some((id) => id !== ENDE[a])) continue;   // pas exclusif
@@ -79,6 +89,8 @@ export const PONT_VERLAUF = Object.freeze(${JSON.stringify(z(T.verlauf))});
 export const PONT_RPC = Object.freeze(${JSON.stringify(z(T.rpc))});
 export const PONT_REPO = Object.freeze(${JSON.stringify(z(T.repo))});
 /** Les modules qui exportent les dépôts du pont (chargés seulement clé AN, à l'installation). */
+/** LOT 57 : les Abläufe dont la « fin » du catalogue est un pas de retour — jamais de suite (liste pour le catalogue D1). */
+export const PONT_RETOUR = Object.freeze(${JSON.stringify([...RETOUR])});
 export const PONT_LADER = Object.freeze({
 ${lader}
 });
