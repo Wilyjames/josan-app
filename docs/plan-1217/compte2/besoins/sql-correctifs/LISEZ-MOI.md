@@ -1,53 +1,118 @@
 # SQL-CORRECTIFS — patchs prouvés du compte 2 pour le compte 1 (C2-PATCHS-SQL, lot I30, 19.12.2026)
 
-Écrit par la fenêtre C2-PATCHS-SQL (COORDINATION 2). Branche `reprise/c2-patchs-sql-1219` : **des docs seulement**. Aucun fichier existant
-du dépôt n'est modifié sur cette branche ; chaque correctif est un patch `git format-patch`, à appliquer avec `git am` **dans l'ordre
-du tableau**. La plage de migrations est celle du compte 2 (20261219506200 → 506299) ; le compte 1 peut renuméroter.
+Écrit par la fenêtre C2-PATCHS-SQL (COORDINATION 2). La branche `reprise/c2-patchs-sql-1219` ne contient **que des docs** : aucun
+fichier existant du dépôt n'y est modifié. Chaque correctif est un patch `git format-patch` : migration + inverse + ligne NACH
+(+ ajouts de liste dans les bancs-registres) + banc. On l'applique avec `git am`, **dans l'ordre du tableau**, sur la base indiquée.
+Les migrations sont dans la plage du compte 2 (20261219506200 → 506299) ; le compte 1 peut les renuméroter.
 
-Règles tenues : paie jamais ouverte ; aucune porte de droits redéfinie (mêmes `revoke`/`grant`, mêmes contrôles d'accès recopiés
-à l'octet) ; chaque migration a son inverse, qui rend le corps précédent et n'efface rien ; aucune table créée ; aucun DELETE.
+Règles tenues :
+- la paie n'est jamais ouverte, et aucun patch ne touche un fichier de paie ;
+- aucune porte de droits n'est redéfinie : les contrôles d'accès des fonctions reprises sont recopiés à l'octet, avec les mêmes `revoke` et `grant` ;
+- chaque migration a son inverse, qui rend le corps précédent à l'octet (`pg_get_functiondef`) et n'efface rien ;
+- aucune table n'est créée, aucun DELETE n'est fait.
 
-## Tableau
+## Tableau (ordre d'application)
 
-| # | Patch | Bug | Relecture (banc it.fails) | Migration (+ inverse) | Pose visée | Base du patch (`git am` sur) | Tables touchées · classe wache1 | Bancs (UTC + Berlin, chacun seul, `--maxWorkers=1`) |
+| # | Patch | Bug | Relecture (banc it.fails) | Migration (+ inverse) | Pose visée | `git am` sur | Tables touchées · classe wache1 | Bancs du patch |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `01-F40-S1-dossier-grund.patch` | F40 S1 : un motif d'absence sous `grund` entre dans un dossier stocké (`v2_dossier_verbotene_schluessel`, `speicher.js` VERBOTEN) | RELECTURE-C1-POSE-M.md S1 + B6 (`relecture-pose-m-pglite` S1, `relecture-pose-m` B6) | `20261219506200_v2_dossier_grund` | **m** (avant la prod) | `pose-1218-m` + `dossier-540300-1218` (db527c919e) | `zwilling_entscheidungen` (lue par la garde, rien écrit) · **betrieb** | voir § Preuves (a) |
-| 2 | `02-F40-S2-r10-schicht-offen.patch` | F40 S2 : `schicht_offen` jamais refermé si le Feierabend arrive > 12 Std. après la fin | RELECTURE-C1-POSE-M.md S2 (`relecture-pose-m-pglite` S2) | `20261219506201_v2_r10_schicht_offen_schliessen` | **m** | patch 1 appliqué | `zwilling_fakten` (UPDATE offen/geschlossen_am) · classe déjà posée (inchangée) ; `ma_checkin_status` (lue) · inchangée | voir § Preuves (a) |
-| 3 | `03-F40-S3-l2-konflikt.patch` | F40 S3 : un `konflikt` (deux titulaires) ouvre « Funktion ungedeckt » | RELECTURE-C1-POSE-M.md S3 (`relecture-pose-m-pglite` S3) | `20261219506202_v2_l2_konflikt_gedeckt` | **m** | patch 2 appliqué | `zwilling_fakten` · classe déjà posée (inchangée) | voir § Preuves (a) |
+| 1 | `01-F40-S1-dossier-grund.patch` | F40 S1 : un motif d'absence rangé sous `grund` entre dans un dossier stocké (`v2_dossier_verbotene_schluessel` + `speicher.js` VERBOTEN) | RELECTURE-C1-POSE-M S1 + B6 | `20261219506200_v2_dossier_grund` | **m** (avant la prod) | `pose-1218-m` + `dossier-540300-1218` (db527c919e) | `zwilling_entscheidungen` (garde : rien n'y est écrit) · betrieb | `c2-patchs-sql/f40-s1-dossier-grund-pglite` 4, `v2/dossier/__tests__/f40-s1-grund` 3 |
+| 2 | `02-F40-S2-r10-schicht-offen.patch` | F40 S2 : `schicht_offen` n'est jamais refermé si le Feierabend arrive plus de 12 Std. après la fin | RELECTURE-C1-POSE-M S2 | `20261219506201_v2_r10_schicht_offen_schliessen` | **m** | après 1 | `zwilling_fakten` (UPDATE offen) · classe inchangée ; `ma_checkin_status` (lue) · inchangée | `f40-s2-r10-pglite` 3 |
+| 3 | `03-F40-S3-l2-konflikt.patch` | F40 S3 : un `konflikt` (deux titulaires) ouvre « Funktion ungedeckt » | RELECTURE-C1-POSE-M S3 | `20261219506202_v2_l2_konflikt_gedeckt` | **m** | après 2 | `zwilling_fakten` · classe inchangée | `f40-s3-l2-pglite` 3 |
+| 4 | `04-F39-B1-ueberwachung-puls.patch` | F39 B1 : la surveillance ne liste pas un groupe mesuré (pouls écrit) qui n'a encore aucun fait | RELECTURE-C1-POSE-L B1 | `20261219506203_v2_ueberwachung_puls_gruppen` | **l** (en prod) | après 3 · variante prod : `pose-l/04l-…` sur `pose-1217-l` | `zwilling_fakten`, `zwilling_melde_puls` (lues) · betrieb (531000) | `f39-b1-ueberwachung-pglite` 3 |
+| 5 | `05-F39-B2-marken-serverzeit.patch` | F39 B2 : les quatre marques V2 gardent l'heure de l'appareil (2000, 2099…) | RELECTURE-C1-POSE-L B2 | `20261219506204_v2_signal_marken_serverzeit` | **l** | après 4 · variante prod : `pose-l/05l-…` après `04l` | `v2_signal_marken` (déclencheur) · betrieb (531000) | `f39-b2-marken-pglite` 3 |
+| 6 | `06-F49-BK1-zweiter-nicht-entscheider.patch` | F49 B K1 : la personne qui a décidé peut être nommée « second responsable » | RELECTURE-POSE-N §2 (`b-k1-zweiter-entscheider-pglite`) | `20261219506205_v2_dossier_zweiter_nicht_entscheider` | **n** | `pose-1218-n-essai` (58cd803f58), qui contient 550000 | `zwilling_entscheidung_zweite` (rien de neuf écrit) · betrieb (550000) | `f49-bk1-zweiter-pglite` 3 |
+| 7 | `07-F44-ereignis-frist-vorwaerts.patch` | F44 (compte 2) : deux appareils — la frist d'un événement recule, et un fait fermé se rouvre | C2-ZWEI-TABS-C2 (`zwei-tabs-c2-server-1219-pglite`, 2 it.fails) | `20261219506206_zwilling_ereignis_frist_vorwaerts` | **n** (porte en prod depuis 730700) | après 6 | `zwilling_fakten` · classe inchangée | `f44-ereignis-frist-pglite` 4 |
 
-F45 B1/B2 (date impossible → tick R10/L2 qui tombe) : **non traités ici**, sur ordre de la COORDINATION 2 — le compte 1 les a confiés
-à DOSSIER (`20261218540300_v2_ticks_datum_sicher`, branche `reprise/dossier-540300-1218`).
+F45 B1/B2 (une date impossible fait tomber le tick R10/L2) ne sont **pas traités ici**, sur ordre de la COORDINATION 2 : le compte 1
+les a confiés à DOSSIER (`20261218540300_v2_ticks_datum_sicher`, branche `reprise/dossier-540300-1218`).
 
-## Ce qu'il faut savoir avant d'appliquer
+**Lignes NACH** (`vertretung-pglite.test.js`) : chaque nom est inséré à sa place triée, sur la même ligne, après la dernière entrée
+2026121x existante. C'est déjà fait dans chaque patch.
 
-- **Prérequis de S2 et S3 : 20261218540300 (DOSSIER).** 540300 redéfinit déjà `v2_ereignisse_r10_ticken` et `v2_befund_l2_ticken`
-  (casts sûrs F45). 506201 et 506202 reprennent **le corps de 540300 à l'identique** plus leur seule ligne ; leurs inverses rendent le
-  corps de 540300. Les appliquer sans 540300 effacerait le correctif F45. Si le compte 1 renonce à 540300, il faut régénérer 2 et 3
-  sur le corps de 500000 / 525000.
-- **S1 : règle liée au contexte, pas un mot interdit partout.** Le rapport proposait d'ajouter `grund` et `abwesenheit` à la liste.
-  C'est impossible tel quel : les diagnostics réels portent la source `Abwesenheiten: "gelesen"` (`anschluss/neuberechnen.js`
-  `ausgangAus`, `ecrans-echt-1218`), et `grund` est le champ d'explication ordinaire de la V2 (`{ ok: false, grund: "R-B: …" }`).
-  Règle posée, identique en SQL et en JS (banc de parité, 8 cas) :
-  - une clé `abwesenheit` / `abwesenheiten` dont la **valeur est un objet ou une liste** → refusée (texte `"gelesen"` permis) ;
-  - une clé qui **finit par `grund`** → refusée **sous** une clé qui contient `abwes` (à toute profondeur) ou **à côté** d'une telle clé ;
-  - tout le reste (paie, anciens mots d'absence, G6 Wohnort) : inchangé.
-- **wache1** : aucune table n'est créée ; la garde ne demande rien. Les tables touchées ont déjà leur classe.
-- **Listes à tenir** (déjà dans les patchs) : NACH de `vertretung-pglite.test.js` (insertion triée, même ligne) et `SANS_AUCH` de
-  `g6-inverse-gardes-1204-pglite.test.js` (toute migration qui redéfinit une fonction déjà redéfinie dans la chaîne en fait partie ;
-  sans elles, ce banc passe rouge).
-- **Bancs de la relecture** : avec le correctif, chaque `it.fails` « attendu » devient vert en `it` ; chaque `it` « constat » (qui
-  décrit le bug) passe rouge, comme prévu. En fusionnant la branche de relecture : passer les « attendus » en `it`, retirer les
-  « constats » (S1, S2, S3, B6).
+**Classes wache1** : aucune table n'est créée, donc la garde ne demande rien. Chaque table touchée a déjà sa classe (colonne du tableau).
 
-## Preuves (a) — arbre jetable = `pose-1218-m` (1a32682f16) + `dossier-540300-1218` (db527c919e) + patchs 1-3
+## À savoir avant d'appliquer
 
-- Bancs de la relecture, `it.fails` → `it` : **4/4 « attendus » verts** (S1, S2, S3 PGlite ; B6 JS) ; les 4 « constats » rouges (prévu).
-- Bancs des patchs : `f40-s1-dossier-grund-pglite` 4/4 (attendu, non-régression dossier réel, parité SQL = JS, inverse rejoué),
-  `f40-s1-grund` (JS) 3/3, `f40-s2-r10-pglite` 3/3, `f40-s3-l2-pglite` 3/3. L'inverse de chaque migration est joué en PGlite : il rend
-  à l'octet (`pg_get_functiondef`) le corps de la migration précédente, la migration se rejoue à l'octet, aucune donnée ne bouge ; pour
-  S3, un fait ouvert par l'ancien corps est refermé au tick suivant.
-- Bancs voisins verts : `vertretung-pglite`, `wache1-jede-tabelle-sagt-ihre-klasse`, `v2/keine-paie`, `speicher-r6`, `speicher-r6-pglite`,
-  `audit-g6-wohnort`, `audit-g6-wohnort-pglite`, `audit-g3-messung-pglite`, `ausfuehrung-e`, `audit-g3-messung`, `audit-19`,
-  `r33-recette-pglite`, `befund-l2-pglite`, `ereignisse-r10-pglite`, `relecture-migrations-m-pglite` (F45), `g6-inverse-gardes-1204-pglite`,
-  `w4/migrationen-versionen-eindeutig`, `netz-p6-paie-an`, `netz-p4-paie-luecken`, `sicht-1218`.
-- Contrôle `grep -E 'failed|skipped|:: *$'` : vide (UTC et Europe/Berlin).
+1. **S2 et S3 exigent 20261218540300 (DOSSIER).**
+   - 540300 redéfinit déjà `v2_ereignisse_r10_ticken` et `v2_befund_l2_ticken` (casts sûrs, F45).
+   - 506201 et 506202 reprennent le corps de 540300 **à l'identique**, plus leur seule ligne. Leurs inverses rendent le corps de 540300.
+   - Les appliquer sans 540300 effacerait le correctif F45. Si le compte 1 renonce à 540300, il faut les régénérer sur 500000 / 525000.
+2. **S1 : la règle dépend du contexte. Ce n'est pas un mot interdit partout.**
+   - Le rapport proposait d'ajouter `grund` et `abwesenheit` à la liste des clés interdites. Tel quel, cela casserait tous les dossiers réels :
+     - les diagnostics portent la source `Abwesenheiten: "gelesen"` (`anschluss/neuberechnen.js` `ausgangAus`) ;
+     - `grund` est le champ d'explication ordinaire de la V2 (`{ ok: false, grund: "R-B: …" }`).
+   - La règle posée est la même en SQL et en JS (un banc de parité le prouve sur 8 cas) :
+     - une clé `abwesenheit` ou `abwesenheiten` dont la **valeur est un objet ou une liste** est refusée ; la valeur texte `"gelesen"` reste permise ;
+     - une clé qui **finit par `grund`** est refusée quand elle est **sous** une clé contenant `abwes` (à toute profondeur) ou **à côté** d'une telle clé ;
+     - le reste ne change pas : paie, anciens mots d'absence, G6 Wohnort.
+3. **F39 (pose l) : deux variantes.**
+   - `04`/`05` s'appliquent à la suite de `01-03` (pose m + 540300), et ont été prouvés sur cette chaîne.
+   - `pose-l/04l`/`05l` s'appliquent directement sur `pose-1217-l`, pour corriger la prod sans attendre la pose m.
+   - Les migrations sont identiques dans les deux variantes. Seules les lignes NACH et SANS_AUCH diffèrent.
+4. **F44 change le comportement de la porte en prod `zwilling_ereignis_melden`, voulu et pour toutes les sortes.**
+   - La frist ne recule plus (`greatest`, et NULL n'efface pas une date).
+   - Le titre, qui contient la date (« … · 18.12.2026 »), suit la frist retenue.
+   - Un fait fermé ne se rouvre que si la frist **avance**, ou passe de NULL à une date.
+   - Conséquence : cette porte ne permet plus de corriger une frist vers une date plus ancienne. Un humain ferme alors le fait.
+5. **Listes des bancs-registres (déjà dans les patchs).**
+   - `SANS_AUCH` de `g6-inverse-gardes-1204-pglite` : 506200, 506201, 506202, 506203 et 506206. Chacune redéfinit une fonction déjà redéfinie dans la chaîne ; sans elles, ce banc passe au rouge.
+   - Pour 506206 :
+     - `NACH_661000` de `n3-q2-1213/7-ereignis-start-pglite` (ordre inverse strict) ;
+     - `spaeter` de `material-objekt-1213-pglite` ;
+     - la porte en vigueur de `chat-ereignis-503600-pglite`.
+6. **Bancs des relectures, une fois le correctif posé.**
+   - Chaque `it.fails` « attendu », passé en `it`, est **vert** :
+     - S1, S2, S3, B6 (F40) ;
+     - PREUVE B1, PREUVE B2 (F39) ;
+     - les deux de B K1 (F49, `ROUGE=1`) ;
+     - les deux « BESOIN COMPTE 1 » de F44.
+   - Chaque « constat », qui décrit le bug, passe au **rouge**, comme prévu : S1, S2, S3, B6 et le « constat » de F44.
+   - Quand ces branches seront fusionnées : passer les attendus en `it`, et retirer les constats.
+
+## Preuves (arbres jetables, chaque fichier lancé seul, `--maxWorkers=1`, UTC ET Europe/Berlin)
+
+**(a) — `pose-1218-m` (1a32682f16) + 540300 + 01-03.** 23 fichiers verts. `git am` repassé sur `pose-1218-m` d25b2dccd9 + 540300 : OK.
+- Bancs du lot : `f40-s1-dossier-grund-pglite`, `f40-s2-r10-pglite`, `f40-s3-l2-pglite` et `f40-s1-grund`.
+- Bancs voisins :
+  - garde et listes : `vertretung-pglite`, `wache1-jede-tabelle-sagt-ihre-klasse`, `v2/keine-paie`, `g6-inverse-gardes-1204-pglite`, `w4/migrationen-versionen-eindeutig` ;
+  - dossier : `speicher-r6`, `speicher-r6-pglite`, `audit-g6-wohnort`, `audit-g6-wohnort-pglite`, `audit-g3-messung-pglite` ;
+  - affichage V2 : `ausfuehrung-e`, `audit-g3-messung`, `audit-19`, `r33-recette-pglite`, `sicht-1218` ;
+  - ticks : `befund-l2-pglite`, `ereignisse-r10-pglite`, `relecture-migrations-m-pglite` (F45) ;
+  - paie : `netz-p6-paie-an`, `netz-p4-paie-luecken`.
+- Relecture F40 en version rouge : 4 attendus verts sur 4, 4 constats rouges (prévu).
+- `grep -E 'failed|skipped|:: *$'` : vide.
+
+**(b) — deux arbres, mêmes bancs, `grep` vide dans les deux.**
+- `pose-1217-l` (975579de5c) + 04l-05l : 12 fichiers verts :
+  - `f39-b1-ueberwachung-pglite`, `f39-b2-marken-pglite` ;
+  - `vertretung-pglite`, `wache1-jede-tabelle-sagt-ihre-klasse`, `v2/keine-paie`, `g6-inverse-gardes-1204-pglite`, `w4/migrationen-versionen-eindeutig` ;
+  - `ueberwachung-r8-pglite`, `ueberwachung-r8-ansicht`, `ueberwachung-r8-chromium` ;
+  - `signal-marken-1218-pglite`, `signal-zustaende-1218`.
+- La même liste, plus la relecture F39 en version rouge (4 sur 4 verts, témoins compris), sur la chaîne `pose m` + 540300 + 01-05 : 13 fichiers verts.
+
+**(c)(d) — `pose-1218-n-essai` (58cd803f58) + 06-07.** 27 fichiers.
+- Bancs du lot : `f49-bk1-zweiter-pglite` et `f44-ereignis-frist-pglite`.
+- Bancs voisins :
+  - garde et listes : `vertretung-pglite`, `wache1-jede-tabelle-sagt-ihre-klasse`, `v2/keine-paie`, `g6-inverse-gardes-1204-pglite`, `w4/migrationen-versionen-eindeutig` ;
+  - dossier : `k1-zweiter`, `k1-zweiter-pglite` ;
+  - chat V2 : `chat-ereignis-1219`, `chat-ereignis-503600-pglite` ;
+  - n3 et q7 : `n3-q2-1213/12-krank-ausfall-pglite`, `7-ereignis-start-file`, `7-ereignis-start-pglite`, `q7-korrekturen-pglite`, `q7c-branches-1213-pglite` ;
+  - zwillingRegler : `concept-reste-1213-pglite`, `q1-kapitel-1-1213`, `q6-ereignis-1213-pglite` ;
+  - zwillingZustand : `ausfall-1213-pglite`, `ausfall-1213`, `echo-still-1216-pglite`, `ein-zustand-1213-2b`, `ein-zustand-1213-pglite`, `material-objekt-1213-pglite`, `material-objekt-730700-pglite` ;
+  - surveillance : `ueberwachung-r8-pglite`.
+- Relecture en version rouge :
+  - F49 B K1 : 3 sur 3 verts ;
+  - F44 : les 2 « BESOIN » et « ce qui marche déjà » sont verts ; le « constat » est rouge (prévu).
+- **Deux rouges PRÉEXISTANTS** sur `pose-1218-n-essai`. Ils sont rouges aussi sans aucun patch (vérifié sur l'arbre nu), et le même test échoue avec et sans patch :
+  - `n3-q2-1213/7-ereignis-start-pglite` ⑥ « refusé sous la clé AN… » : l'inverse de 730000 refuse (55000). Un corps qu'il a posé est redéfini plus tard, piste : 503600 redéfinit `zwilling_ereignis_profile` et `zwilling_ereignis_titel` ;
+  - `zwillingRegler/concept-reste-1213-pglite` ① « additif, une seule fonction remplacée en sur-ensemble… ».
+  - Le `grep` de l'arbre n ne montre que ces deux-là. Ils ne viennent pas de ces patchs. **BESOIN COMPTE 1** : les classer en pose n.
+
+## BESOIN COMPTE 1
+
+Appliquer les patchs dans l'ordre du tableau :
+- 01 → 05 sur `pose-1218-m` + 540300 ;
+- ou bien `pose-l/04l-05l` seuls, sur la prod (`pose-1217-l`) ;
+- 06 → 07 sur la pose n.
+
+Ensuite, passer en `it` les attendus des bancs de relecture, et retirer les constats.
