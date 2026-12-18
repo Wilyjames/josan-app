@@ -1,5 +1,7 @@
 # concept:v2_modell_1218 — V2 · le modèle complété (Lot F de LISTE-RESTE §3.F ; plan 1217, fenêtre V2)
 
+**Profil** : kein Bildschirm — reiner Motor, von keinem Profil direkt sichtbar (nur über die V2-Bildschirme, die ihn rufen).
+
 **Clé** : `read_from["concept:v2_modell_1218"] = "an"` — AUS par défaut. Lue par `src/modules/v2/modell/schalter.js` (`v2ModellAn`).
 Les moteurs de `src/modules/v2/modell/` sont PURS et ne lisent aucune clé. La clé est lue à UN endroit :
 `src/modules/v2/anschluss/echt.js` (`lauf`) ; AN → il pose `welt.modell` (`modellLesung`) et `szenario/gesamt.js` appelle

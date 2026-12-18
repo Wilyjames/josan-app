@@ -21,6 +21,7 @@ const JETZT = berlinMinuten("2026-12-15", "01:40");
 // ============================================================
 describe("§2 · ce que montrent les écrans", () => {
   const pruefen = (x) => ({ zustand: x.offen ? "nicht_moeglich" : "bereit", fehlend: x.offen ? [{ funktion: "SI", segment: x.segment, anzahl: 1 }] : [], quellen: { wochenplan: "gelesen" } });
+  // concept 2.1 : même verdict (id, état) depuis Lage, Wochenplan et Vergleich
   it("2.1 : la même question donne le même verdict (id et état) depuis Lage, Wochenplan et Vergleich", () => {
     const frage = { engagementId: "b:B|2026-12-14|22:00", segment: N, domaene: "personal", offen: true };
     const r = Z.ANSICHTEN.map((a) => Z.gemeinsamerVerdikt(a, frage, pruefen));
@@ -40,6 +41,7 @@ describe("§2 · ce que montrent les écrans", () => {
   it("2.2 : une Schicht travaillée sans confirmation préalable est une anomalie explicite", () => {
     expect(Z.bestaetigungsLuecke([{ id: "x", stunden: 8, stand: "ohne_bestaetigung_gearbeitet" }]).anomalie).toEqual([{ id: "x", text: "gearbeitet ohne vorherige Bestätigung" }]);
   });
+  // concept 2.3 : « −53 » et « 6 offen · machbar » coexistent, avec leur explication
   it("2.3 : « −53 » et « 6 offen · machbar » coexistent, avec l'explication ; le contrôle commun ajoute sa ligne", () => {
     const ohne = Z.deckungUndMachbarkeit({ deckung: { personentageFehlen: 53, kw: 51 }, machbarkeit: { offen: 6, machbar: 6 } });
     expect(ohne.zeilen.map((z) => z.satz)).toEqual(["53 Personentage fehlen rechnerisch · KW 51 · nach Funktion", "6 offene Stellen einzeln geprüft · gemeinsame Besetzung noch offen"]);
@@ -49,6 +51,7 @@ describe("§2 · ce que montrent les écrans", () => {
     const mit = Z.deckungUndMachbarkeit({ deckung: { personentageFehlen: 53, kw: 51 }, machbarkeit: { offen: 6, machbar: 6 }, gemeinsam: g });
     expect(mit.zeilen[2].satz).toBe("1 von 2 Posten gemeinsam besetzbar · 1 fehlen");
   });
+  // concept 2.4 et concept 2.5 : le Vergleich dit ce qu'il recalcule ; une conclusion sur un plan non lu attend
   it("2.4 / 2.5 : le Vergleich dit ce qu'il a recalculé ; une conclusion qui dépend du plan non lu attend", () => {
     expect(Z.vergleichBericht({ neuBerechnet: ["B", "A"], unveraendert: ["C"], quellen: { plan_kw52: "nicht gelesen", plan_kw51: "gelesen" } }).text)
       .toBe("2 neu berechnet · 1 unverändert · nicht gelesen: plan_kw52");
@@ -187,6 +190,7 @@ describe("§13 · le temps, la prévision et la qualité des données", () => {
     expect(b[0].schluss).toBe("Nichts im tatsächlich abgefragten Umfang");
     expect(Z.gesamtFrisch(b, ["plan", "fz"])).toEqual({ frisch: false, text: "Nicht aktuell: fz" });
   });
+  // concept 13.4 : prévision vérifiable, comparée à la référence simple, pas de probabilité sans validation
   it("13.4 : erreur moyenne, biais, part évaluable, comparés à la référence simple ; pas de probabilité sans validation", () => {
     const r = Z.fehlerMasse([{ prognose: 100, ist: 90, referenz: 80 }, { prognose: 100, ist: 110, referenz: 100 }, { prognose: 100, ist: null, grund: "Woche nicht dokumentiert" }]);
     expect([r.auswertbar, r.ausgegeben, r.mae, r.bias, r.referenzMae, r.besserAlsReferenz]).toEqual([2, 3, 10, 0, 10, false]);
@@ -204,6 +208,7 @@ describe("§13 · le temps, la prévision et la qualité des données", () => {
     expect(Z.ersterStart([], JETZT)).toBe("Keine Prognose für diesen Zeitraum gespeichert");
     expect(Z.ersterStart([p], berlinMinuten("2026-12-08", "09:00"))).toBe("Prognose gespeichert am 2026-12-07 · erster Vergleich möglich am 2026-12-14");
   });
+  // concept 13.6 : semaine suivante illisible → hypothèse datée, réponse tardive ignorée, variante recalculée
   it("13.6 : semaine suivante illisible → hypothèse datée, application en attente ; réponse tardive ignorée ; variante recalculée si la version change", () => {
     const n = Z.naechsteWoche({ stand: "fehler", letzteVollstaendig: { zeitpunkt: berlinMinuten("2026-12-14", "18:00"), umfang: "KW 52, alle Baustellen", version: "v7" }, zustaendig: "Einsatzleitung" }, JETZT);
     expect([n.verwendbar, n.variante]).toEqual([false, "hypothese"]);
@@ -295,7 +300,7 @@ describe("pureté, paie, AUS", () => {
   // Tout autre importeur, ou une autre cible chez un hôte nommé, est rouge.
   const V2_HOSTS = {
     "src/modules/zwillingRegler/leitstand/Leitstand.jsx": ["ansicht/V2LageKopf.jsx"],   // concept:v2_ecran_lage_1217
-    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx": ["ansicht/V2Vergleich.jsx", "ansicht/V2Krise.jsx", "ansicht/V2Selbst.jsx"],   // concept:v2_ecran_vergleich_1217 / _krise / _selbst
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx": ["ansicht/V2Vergleich.jsx", "ansicht/V2Krise.jsx", "ansicht/V2Selbst.jsx", "ansicht/pilot/pilotHost.jsx"],   // concept:v2_ecran_vergleich_1217 / _krise / _selbst ; C2-PILOT : concept:v2_pilot_1219 (concept 17.3, 17.4)
     "src/modules/zwillingRegler/f5bAppHosts.js": ["ansicht/planHost.jsx"],   // concept:v2_ecran_wochenplan_1217
     "src/modules/planspiel1215/host/PlanspielTor.jsx": ["ansicht/stadt/stadtHost.jsx"],   // concept:v2_ecran_stadt_1217
     "src/modules/ma-design/MaHeute.jsx": ["ansicht/terrain/V2TerrainMa.jsx"],   // V2-TERRAIN (AUS : rien rendu, rien lu)
