@@ -1,0 +1,30 @@
+# PLANSPIEL-3 — état (23:15 UTC, 18.12.2026)
+- Branche reprise/planspiel3-profile-1218 (depuis pose-1217-k ; fusionne reprise/planspiel2-innen-1218 @ 8b2c4df3fe pour _innen.js).
+- LOT 1 180fba0e6e : intérieur des 16 profils (lesen/innen/profil/**, kw.js).
+- LOT 2 887cfbde8f : intérieur Mitarbeiter (lesen/innen/mitarbeiter.js).
+- LOT 3 ee8cd0ec35 : alignement sur le contrat PLANSPIEL.
+- LOT 4 37d3337e57 : intérieur Baustelle (lesen/innen/baustelle.js).
+- NOMS d92d319f6f : règle de la Chefin 19:23 (bureau = noms) par _innen.js#namenRegel (Mitarbeiter, Baustelle).
+- LOT 5 : Unterkunft bf177b2e22, Fahrgemeinschaft 3f5507b125, Anträge 5da379eb93 (clés planspiel:innen_<domaine>_1218 AUS).
+- LOT 6 « Mein Planspiel » : ANNULÉ (contre-ordre de la Chefin 19:28) — rien écrit.
+- LOT 7 : Wochenplan bb547abecf, Tagesberichte/LN 2516585e0f, Projekte 4b0717cf4e (clés planspiel:innen_<domaine>_1218 AUS).
+- LOT 8 : QM 6b4c1a83b6, Verwaltung a6c6a1d519, Kommunikation 99a52f1eee.
+- LOT 9 : correspondance élément par élément (scripts/planspiel-1218/p3_zuordnung.py → lesen/innen/zuordnungP3.gen.json + docs/plan-1217/PLANSPIEL-INNEN-ZUORDNUNG-P3.md) : 522 éléments, 515 servis, 7 kein Inneres.
+- LOT 10 ee7c488855 : LA table unique (scripts/planspiel-1218/zuordnung.py → lesen/innen/zuordnung.gen.json + docs/plan-1217/PLANSPIEL-INNEN-ZUORDNUNG.md) : 1 412 éléments, 1 334 servis (18 intérieurs P2+P3), 78 kein Inneres (48 sans maison, 24 Lohn, 3 sans famille du Zwilling, 2 Bewertung, 1 Gesundheit). Surcharge facultative scripts/planspiel-1218/zuordnung-p2.json (PLANSPIEL-2). Table P3 du LOT 9 retirée (remplacée).
+- Bancs innen/** (20) + gardes H4 (5) verts UTC + Berlin ; build factice 142 assets, 0 hôte.
+- Correctif garde-ecran 164ecefb93 : baustelle.js trie sans « ?? 0 ».
+- schichtenAusWeeks 71e40a9940 : lesen/innen/_schichten.js (weeks de l'app → schichten à plat) pour le branchement de PLANSPIEL.
+- LOT 11 4d46e9a94b : vues spéciales lesen/innen/ansicht/{baustelle,mitarbeiter,wochenplan}.jsx + _spezial.js sur InnenAnsicht.jsx de PLANSPIEL-2 (fusion efce0c871d, jetons --pi-* de stil.js) ; banc ansicht-spezial.test.jsx ; 12 captures Chromium 390/1280 clair/sombre dans docs/planspiel-1215/jumeau-1218/captures/innen/ (scripts/planspiel-1218/ansicht-captures.mjs, messungen-p3.json : 0 hôte, pas de défilement horizontal, focus visible). Table unique regénérée : 1 412, 85 kein Inneres (KEIN/MANQUE de PLANSPIEL-2).
+- Bancs innen/** (21) + ansicht (1) + gardes H4 (6) verts UTC + Berlin (58/58) ; build factice 142 assets, 0 hôte.
+- LOT 11b (reprise/planspiel3-profile-1218 da628988a7 → b17142eb37) : Abläufe/Gesten de la Baustelle, aperçu sans ziel, fil d'Ariane allemand, table d'affichage de PLANSPIEL-2, bs.A/B/C sans ziel inventé.
+- Branche reprise/planspiel3-e8-1218 (depuis b17142eb37) :
+  · vue spéciale Profil 6426bcee53 (Meine Abläufe, Beteiligt, Laufend · Kommend · Erledigt, Austausch, Schirme, Schwerpunkt ; lohn jamais affiché) ;
+  · E8 (1) inventaire de la maquette 8ed8c6d3a9 (scripts/planspiel-1218/maquette-inventar.py → docs/plan-1217/PLANSPIEL-MAQUETTE-INVENTAR.md, 325 endroits, 320 chez PLANSPIEL) ;
+  · E8 (2) lesen/fiche.js sous planspiel:ohne_maquette_1218 9c0b1f07cb (option ohneMaquette passée par l'hôte ; AUS identique à l'octet) ;
+  · étapes traduites de PLANSPIEL-2 fusionnées, 24 captures refaites 7c5ad4ed24.
+- Bloqué : non. Partie host/** de E8 : attente de PLANSPIEL (pose lui-même ou accord écrit).
+- 22:30 PRIORITÉ PFADE (pose m) : reprise/planspiel3-pfade-1218 3c04e972e5 (base pose m 7d53278782) — diagnose-register ② : PFADE fiche.js, IMPORT_META laufHintergrund.js (Worker PERF-LAUF), PFADE katalog1217.js (D1b) ; UTC + Berlin 13 passed + 1 skip existant. RECETTE prévenue.
+- 22:30 E9 B-Stadt : reprise/planspiel3-e9-1218 06afb1c9cc (pose m fusionnée) → 6d56cbdb02 (fusion planspiel2-d1 dc1f58018b) : ouverture depuis la ville, 47 éléments, max 289 ms ; A 2026/2033/2034 ms, B 111 ms, C +2.62 Mo, D 0, E 0 → PASS.
+- En cours : E8 part génération (docs/planspiel-1215/** + app-bauen.mjs, accord PLANSPIEL 22:28, branche reprise/planspiel3-e8b-1218) — relevé navigateur scripts/planspiel-1218/maquette-sichtbar.mjs de ce que la ville montre encore (« Übungswelt », « erfunden »).
+- E8b : reprise/planspiel3-e8b-1218 6ea37ce4a6 (relevé maquette-sichtbar : 0 texte de la maquette visible, 3 scènes ; aucune correction du générateur, AUS = paquet à l'octet ; 2e paquet refusé par COORD) → 67b698fb5f (banc maquette-sichtbar-1218, 2/2 UTC + Berlin).
+- COUVERTURE : reprise/planspiel3-abdeckung-1218 851f251fe0 — scripts/planspiel-1218/innen-abdeckung.mjs → docs/plan-1217/innen-abdeckung/ (74 éléments chefin, 73 einsatzleiter, mitarbeiter sans onglet). Bouché : 9 lecteurs suivent le curseur KW (opt.kw, standKw dans kw.js), stand.quellen sur Baustelle/aperçu/Mitarbeiter/Profil. Reste : 19 lignes PLANSPIEL-2 (ses 6 lecteurs sans KW), 1 PLANSPIEL (bau.1c36798f), 34 sources jamais passées par host/innen.js#innenQuellen (PLANSPIEL). Bancs 39/39 UTC + Berlin ; build factice 156 assets, 0 hôte réel.

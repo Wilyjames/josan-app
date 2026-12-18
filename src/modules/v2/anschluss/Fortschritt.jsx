@@ -9,7 +9,8 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { V2Stil, NeuMarke } from "../ansicht/Teile.jsx";
-import { lauf, abgeleitetDa } from "./echt.js";
+import { lauf, abgeleitetDa, laufBereit } from "./echt.js";
+import { laufWorkerAn } from "./laufHintergrund.js";   // PERF-LAUF (clé perf:lauf_worker_1218, AUS)
 import { rechnenSchrittweise, neueAnfrage, fortschrittText } from "./rechnen.js";
 import { QuellenBand, useAppStand, heuteIso } from "./QuellenBand.jsx";
 
@@ -17,8 +18,8 @@ export const SYNC_SCHWELLE = 40;
 
 /** → { fertig, fortschritt, ende, abbrechen(), weiter() } */
 export function useSchrittweise(stand, heute) {
-  const l = lauf(stand, { heute });   // premier résultat exploitable (Lage), partagé
-  const fertig = l.a.eingabe.bedarfe.length <= SYNC_SCHWELLE || (abgeleitetDa(l, "doppelt") && abgeleitetDa(l, "vergleich"));
+  const l = laufWorkerAn() ? laufBereit(stand, { heute }) : lauf(stand, { heute });   // premier résultat exploitable (Lage), partagé ; PERF-LAUF AN : jamais calculé au rendu (null tant que le Worker compte)
+  const fertig = !!l && (l.a.eingabe.bedarfe.length <= SYNC_SCHWELLE || (abgeleitetDa(l, "doppelt") && abgeleitetDa(l, "vergleich")));
   const [z, setZ] = useState({ p: null, ende: null, nr: 0 });
   const stopp = useRef(false);
   useEffect(() => {

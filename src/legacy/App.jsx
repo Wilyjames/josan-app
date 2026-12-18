@@ -93,7 +93,7 @@ import { kollisionsMeldung, schreibFehlerSatz, haltZeile, schluesselText, zeitTe
 // 28.09.2026 · UPDATE 14, n°461 — les deux clefs qui ne portent aucune saisie.
 import { istProjektion, projektionAufFrisch } from "../lib/projektionen.js";
 // 05.09.2026 · S10 — la file d'écriture qui se vide avant que la page ne meure.
-import { schreibFile } from "../lib/schreibfile.js"; import { eingabeBeginnt } from "../modules/pwa/neue-version.js"; import { antwortUmbasieren, serverWocheUebernehmen, umbasierteKonflikte, umbasierteKonflikteVerwerfen } from "../lib/planAntwortUebernehmen.js";
+import { planHinweiseFuerMeldung, titelKonflikt } from "../lib/wochenplanGleichzeitig.js"; import { schreibFile } from "../lib/schreibfile.js"; import { eingabeBeginnt } from "../modules/pwa/neue-version.js"; import { antwortUmbasieren, serverWocheUebernehmen, umbasierteKonflikte, umbasierteKonflikteVerwerfen } from "../lib/planAntwortUebernehmen.js";
 import { letzteSchreibfolge } from "../lib/letzteSchreibfolge.js";
 import { distanceKm, naehe, adresseAusPunkt } from "../lib/geo.js"; import { baustellenOrt } from "../lib/baustellenOrt.js"; import { kurzLinkPunkt } from "../lib/kartenlink.js";   // HOTFIX-FLOTTE 11.11 : Adresse der Baustelle = Treffpunkt (ligne remplacée)
 import { demoData } from "../lib/demoData.js"; import { fehlerInSicht } from "../lib/fehlerInSicht.js"; import MaC2Antrag from "../modules/ma-einreichen/MaC2Antrag.jsx"; import { MQ_EINR } from "../modules/ma-einreichen/mq.js"; import { C2_ANTRAG_TYPEN } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import { teamServer } from "../modules/chat/teamRechte.js"; import { EINGANG_ART } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import MaC2SucheTor from "../modules/ma-suche/MaC2SucheTor.jsx"; import { teamAbteilungZiel } from "../modules/maTeamB1/teamZiel.js"; import { vorschussHeuteSchonText } from "../modules/antraege/timeline.js"; // EXT-11 (28.10) : le refus d une modale sort de sous la rangee collante
@@ -9889,7 +9889,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       <div className="k2-head"><span className="k2-rail"/>
         <label className="k2-name-edit" data-anker="einsatzleiter-plan-kasten-nommer" data-id={bi} title={tt("Baustellen-Name bearbeiten")}>
           <span className="k2-name-label">✎ {tt("Baustellen-Name")}</span>
-          <StabilesFeld data-anker="kasten-titel" spaetMs={400} className="k2-name" placeholder={tt("Baustellen-Name …")} value={title}
+          <StabilesFeld data-anker="kasten-titel" spaetMs={400} gleichzeitig={titelKonflikt(planKonflikte,week&&week.tag,bi)} className="k2-name" placeholder={tt("Baustellen-Name …")} value={title}
             readOnly={nurLesen||!!kastenUrteil(bi)} title={kastenUrteil(bi)||(nurLesen?tt(NUR_LESEN_PLAN):undefined)} onFocus={e=>titelFokus(bi,e)} onBlur={e=>titelSitzt(bi,e)}
             onChange={e=>setTitle(bi,e.target.value)}/>
         </label>
@@ -22454,7 +22454,7 @@ function planHinweisSatz(code){
   return tt("Die Woche ist nur zur Hälfte gespeichert — bitte noch einmal speichern.")+" ("+c+")";
 }
 function planHinweiseMelden(hinweise,tag,toast){
-  const liste=[...new Set((Array.isArray(hinweise)?hinweise:[]).map(h=>String(h||"")).filter(Boolean))];
+  const liste=[...new Set((Array.isArray(hinweise)?(typeof planHinweiseFuerMeldung==="function"?planHinweiseFuerMeldung(hinweise):hinweise):[]).map(h=>String(h||"")).filter(Boolean))];   // R7-FIX (fix:wochenplan_gleichzeitig_1218) : les faits de la fusion ({code,pfad}) ne sont pas un demi-enregistrement
   if(!liste.length)return liste;
   if(toast)toast(liste.map(planHinweisSatz).join(" · "),"err");
   for(const c of liste)

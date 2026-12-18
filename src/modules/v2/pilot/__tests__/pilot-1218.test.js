@@ -66,7 +66,7 @@ describe("V2 · PILOT · 17.4 fiche d'une différence", () => {
     expect(Object.keys(GRUENDE)).toEqual(["umfang", "daten", "regel", "konflikt", "loesung", "erklaerung"]);
   });
   it("fiche complète (conflit réel : pas de correction à rejouer)", () => {
-    expect(abweichungPruefen(voll())).toEqual({ id: "A", vollstaendig: true, fehlt: [], grund: "Echter Konflikt", korrektur: false, nachgespielt: "nicht noetig" });
+    expect(abweichungPruefen(voll())).toEqual({ id: "A", vollstaendig: true, fehlt: [], grund: "Echter Konflikt", motiv: "echter_konflikt", korrektur: false, nachgespielt: "nicht noetig" });
   });
   it("ce qui manque est nommé, rien n'est complété", () => {
     const r = abweichungPruefen({ id: "B", entscheidung: { grund: "irgendwas" } });
@@ -82,19 +82,68 @@ describe("V2 · PILOT · 17.4 fiche d'une différence", () => {
 });
 
 describe("V2 · PILOT · 17.3 suspension et 17.4 passage", () => {
-  it("un seul cas constaté suspend ; quatre zéros lus → weiter ; une mesure absente → unklar, jamais 0", () => {
-    expect(aussetzenPruefen({ geschuetztVerschoben: 0, doppelteWirkung: 1, vertraulichSichtbar: 0, simulationSchreibt: 0 }))
+  it("un seul cas constaté suspend ; cinq zéros lus → weiter ; une mesure absente → unklar, jamais 0", () => {
+    const null5 = { geschuetztVerschoben: 0, doppelteWirkung: 0, vertraulichSichtbar: 0, simulationSchreibt: 0, pilotErzeugtAkt: 0 };
+    expect(aussetzenPruefen({ ...null5, doppelteWirkung: 1 }))
       .toEqual({ aussetzen: true, gruende: ["Eine Anfrage hat zwei Wirkungen erzeugt (1×)"], nichtGemessen: [], urteil: "aussetzen" });
-    expect(aussetzenPruefen({ geschuetztVerschoben: 0, doppelteWirkung: 0, vertraulichSichtbar: 0, simulationSchreibt: 0 }).urteil).toBe("weiter");
-    const u = aussetzenPruefen({ geschuetztVerschoben: 0, doppelteWirkung: 0, vertraulichSichtbar: null });
+    expect(aussetzenPruefen(null5).urteil).toBe("weiter");
+    expect(aussetzenPruefen({ ...null5, pilotErzeugtAkt: 2 }).urteil).toBe("aussetzen");   // 17.4 : le pilote ne crée aucun acte
+    const u = aussetzenPruefen({ geschuetztVerschoben: 0, doppelteWirkung: 0, vertraulichSichtbar: null, simulationSchreibt: 0 });
     expect(u.urteil).toBe("unklar");
-    expect(u.nichtGemessen).toEqual(["Ein vertrauliches Dossier war ohne Recht sichtbar: nicht gemessen", "Eine Simulation hat echte Daten verändert: nicht gemessen"]);
+    expect(u.nichtGemessen).toEqual(["Ein vertrauliches Dossier war ohne Recht sichtbar: nicht gemessen", "Der Pilot hat eine Zuteilung, Buchung oder Nachricht erzeugt: nicht gemessen"]);
   });
-  it("préparation seulement si cas critiques expliqués, recettes vertes et arrêt testé", () => {
-    expect(passageEntscheiden({ abweichungen: [voll()], recetteGruen: true, stoppGetestet: true })).toEqual({ naechste: "vorbereitung", gruende: [], offen: 0 });
-    expect(passageEntscheiden({ abweichungen: [{ id: "X" }, { id: "Y", wichtig: false }], recetteGruen: false })).toEqual({
-      naechste: "lesepilot", offen: 1,
-      gruende: ["1 wichtige Abweichung nicht erklärt", "Tests des Umfangs nicht grün", "Stopp-Test: nicht gemessen"],
-    });
+  const ROLLEN = { disposition_geprueft: true, ressourcen_bestaetigt: true, fach_validiert: true, direktion_entscheidet: true };
+  it("préparation seulement si cas critiques expliqués, recettes vertes, arrêt testé ET les quatre rôles (plan.js)", () => {
+    const ok = passageEntscheiden({ abweichungen: [voll()], recetteGruen: true, stoppGetestet: true, rollen: ROLLEN });
+    expect([ok.naechste, ok.gruende, ok.offen, ok.uebergang.entscheidung]).toEqual(["vorbereitung", [], 0, "Vorbereitung"]);
+    const ohneRollen = passageEntscheiden({ abweichungen: [voll()], recetteGruen: true, stoppGetestet: true });
+    expect(ohneRollen.naechste).toBe("lesepilot");
+    expect(ohneRollen.gruende).toEqual([
+      "Disposition hat Zuteilungen und Alternativen geprüft: nicht gemessen", "Ressourcen haben die Kapazitäten bestätigt: nicht gemessen",
+      "Fachverantwortlicher hat Einheiten und Rechte validiert: nicht gemessen", "Geschäftsführung entscheidet über den nächsten Schritt: nicht gemessen"]);
+    const r = passageEntscheiden({ abweichungen: [{ id: "X" }, { id: "Y", wichtig: false }], recetteGruen: false, rollen: { ...ROLLEN, fach_validiert: false } });
+    expect([r.naechste, r.offen]).toEqual(["lesepilot", 1]);
+    expect(r.gruende).toEqual(["1 wichtige Abweichung nicht erklärt", "Tests des Umfangs nicht grün", "Stopp-Test: nicht gemessen",
+      "Fachverantwortlicher hat Einheiten und Rechte validiert: nein"]);
+  });
+});
+
+// ------------------------------------------------------------
+//  COHÉRENCE avec plan.js (compte 2, C2-PILOT) : mêmes listes du concept, même ordre, mêmes verdicts.
+// ------------------------------------------------------------
+import { PHASEN as PLAN_PHASEN, MOTIVE, ANHALTEN, anhaltenPruefen, uebergangPruefen, abweichungAnlegen } from "../plan.js";
+import { PHASE_ZU_PLAN, GRUND_ZU_MOTIV, AUSSETZ_ZU_ANHALTEN, AUSSETZ_GRUENDE, ROLLEN_PASSAGE } from "../pilot1218.js";
+import { UEBERGANG } from "../plan.js";
+
+const ROLLEN = { disposition_geprueft: true, ressourcen_bestaetigt: true, fach_validiert: true, direktion_entscheidet: true };
+describe("V2 · PILOT · cohérence avec plan.js (compte 2)", () => {
+  it("les cinq phases : même ordre", () => {
+    expect(PHASEN.map((p) => PHASE_ZU_PLAN[p.key])).toEqual(PLAN_PHASEN.map((p) => p.key));
+  });
+  it("les six motifs : même ordre, correspondance un pour un", () => {
+    expect(Object.keys(GRUENDE).map((g) => GRUND_ZU_MOTIV[g])).toEqual(MOTIVE.map((m) => m.key));
+    for (const m of MOTIVE) expect(abweichungPruefen(voll({ entscheidung: { grund: m.key, begruendung: "b", wer: "Disposition" }, nachgespielt: { fall: "F", ergebnis: "gruen" } })).motiv).toBe(m.key);
+  });
+  it("les motifs de suspension : les cinq de plan.js, même ordre, même verdict", () => {
+    expect(AUSSETZ_GRUENDE.map((g) => AUSSETZ_ZU_ANHALTEN[g.key])).toEqual(ANHALTEN.map((a) => a.key));
+    const wort = { aussetzen: "anhalten", weiter: "weiter", unklar: "nicht gemessen" };
+    for (const werte of [[0, 0, 0, 0, 0], [0, 1, 0, 0, 0], [0, 0, 0, 0, 3], [0, null, 0, 0, 0], [null, null, null, null, null], [2, null, 0, 0, 0]]) {
+      const mein = {}, sein = {};
+      AUSSETZ_GRUENDE.forEach((g, i) => { mein[g.key] = werte[i]; sein[AUSSETZ_ZU_ANHALTEN[g.key]] = werte[i]; });
+      expect(wort[aussetzenPruefen(mein).urteil], JSON.stringify(werte)).toBe(anhaltenPruefen(sein).zustand);
+    }
+  });
+  it("le passage : les rôles de plan.js, et la même décision que uebergangPruefen", () => {
+    expect(UEBERGANG.filter((u) => u.wer).map((u) => u.key).sort()).toEqual([...ROLLEN_PASSAGE].sort());
+    for (const recette of [true, false, null]) for (const stopp of [true, null]) for (const fach of [true, false, null]) {
+      const r = passageEntscheiden({ abweichungen: [voll()], recetteGruen: recette, stoppGetestet: stopp, rollen: { ...ROLLEN, fach_validiert: fach } });
+      const u = uebergangPruefen({ kritische_erklaert: true, rezepte_ok: recette, stopp_getestet: stopp, disposition_geprueft: true, ressourcen_bestaetigt: true, fach_validiert: fach, direktion_entscheidet: true });
+      expect(r.naechste === "vorbereitung", `${recette}/${stopp}/${fach}`).toBe(u.entscheidung === "Vorbereitung");
+    }
+  });
+  it("écart CONNU (fichier c2, non touché) : la fiche de plan.js accepte une correction sans rejeu, la mienne non", () => {
+    const sans = { aktuell: "SI · X", v2: "SI · offen", versionen: { Wochenplan: "v7" }, entscheidung: "korrigiert", begruendung: "Ruhezeit", motiv: "regel_falsch" };
+    expect(abweichungAnlegen(sans).fehler).toBeUndefined();                      // plan.js : acceptée
+    expect(abweichungPruefen(voll({ entscheidung: { grund: "regel_falsch", begruendung: "Ruhezeit", wer: "Disposition" } })).vollstaendig).toBe(false);   // concept 17.4 : « rejouer chaque correction »
   });
 });

@@ -84,7 +84,7 @@ export const verweigertText = (L) => (L && L.profil && L.gelesen ? KEIN_RECHT : 
 
 // --- le texte ------------------------------------------------------------
 // jamais, pour personne : le motif d'une absence (santé, congé) et la paie (un montant, un taux, un décompte)
-const NIE = /(?<!\p{L})(krank(?!\p{L})|krankmeld|krankschreib|erkrank|arbeitsunfähig|arzt|ärzt|attest|diagnos|gesundheitl|urlaub|elternzeit|mutterschutz|lohn|gehalt|abrechnung|stundensatz|zuschlag)|\d[\d.,]*\s?(€|euro(?!\p{L})|eur(?!\p{L}))|€/iu;
+const NIE = /(?:^|[^\p{L}])(krank(?!\p{L})|krankmeld|krankschreib|erkrank|arbeitsunfähig|arzt|ärzt|attest|diagnos|gesundheitl|urlaub|elternzeit|mutterschutz|lohn|gehalt|abrechnung|stundensatz|zuschlag)|\d[\d.,]*\s?(€|euro(?!\p{L})|eur(?!\p{L}))|€/iu;
 // ce que dit la Personalakte (motor GRUND_TEXT.DOSSIER_GESPERRT, maPlanbar) : domaine verwaltung / personalakte
 const AKTE = /laut Personalakte für [^,;()]+? nicht einsetzbar/gu;
 // qu'une personne soit absente ou en formation (motor GRUND_TEXT.GESPERRT, « nur ob, nie warum ») : domaine antraege
@@ -195,6 +195,6 @@ export function signalZeileSicht(z, L) {
 }
 
 /** Les seuls fichiers qui lisent le calcul (echt.js / lage.js) : tout autre lecteur doit passer par ici (banc sicht-1218). */
-export const LAUF_LESER = Object.freeze(["echt.js", "lage.js", "signale.js", "rechnen.js", "assistent.js", "index.js", "EchtAnsicht.jsx", "QuellenBand.jsx", "Fortschritt.jsx", "lageTor.js"]);
+export const LAUF_LESER = Object.freeze(["echt.js", "lage.js", "signale.js", "rechnen.js", "assistent.js", "index.js", "EchtAnsicht.jsx", "QuellenBand.jsx", "Fortschritt.jsx", "lageTor.js", "seitSimulation.js", "zielEcht.js", "laufHintergrund.js", "heuteDatiert.js"]);   // + V2-MZ Lot C·D : seitSimulation.js lit lauf (echt.js) ; sa sortie passe par SeitSimulation.jsx ; + zielEcht.js : QUELLEN P-F ; + PERF-LAUF : laufHintergrund.js lit echt.js (préparation/assemblage du Worker), appelé par rechnen.js seul, aucune sortie vers un humain ; Lot C·E : heuteDatiert.js lit la semaine (echt.js), sa sortie passe par EchtAnsicht.jsx
 /** Les sorties vers un être humain (écran, Josan, Meine Signale) : chacune importe ce filtre (banc sicht-1218). */
-export const AUSGAENGE = Object.freeze(["EchtAnsicht.jsx", "QuellenBand.jsx", "assistent.js", "signaleTor.js", "lageTor.js"]);
+export const AUSGAENGE = Object.freeze(["EchtAnsicht.jsx", "QuellenBand.jsx", "assistent.js", "signaleTor.js", "lageTor.js", "SeitSimulation.jsx", "zielEcht.js"]);   // + V2-MZ Lot C·D

@@ -1,0 +1,152 @@
+// ============================================================
+//  V2 · AUSFÜHRUNG (plan 1217, LOT E, 18.12.2026) · V2Ausfuehrung.jsx — L'ÉCRAN D'EXÉCUTION DES DOSSIERS DE DÉCISION.
+//  Concept 14.1 (« Exécution », « Vérification »), 14.2, 14.4. Clé concept:v2_ausfuehrung_1218 (+ concept:v2_dossier_1218) ;
+//  AUS : ausfuehrungDazu() rend null — l'hôte (MeinZwillingD1, voisin de « Aufträge des Zwillings ») est identique.
+//  · Lit les dossiers stockés (R6, speicher.js dossierLesen) : objet, option choisie, quand (heure de Berlin), sources non lues,
+//    et l'état de l'ORDRE de la Vernetzung lu par jointure : ausgeführt / nicht ausgeführt / wartet (stand.js).
+//  · Gestes : ceux de l'exécuteur UNIQUE de la Vernetzung (src/lib/vernetzung/ausfuehren.js : jaSagen, neinSagen,
+//    rueckgaengigMachen) — aucun second chemin d'écriture. « Rückgängig » dit d'abord ce qu'il restaure et ce qui demeure
+//    (« nicht gelesen » si le geste ne le dit pas), puis demande une confirmation. L'ordre complet (entwurf, ergebnis) est relu
+//    par le lecteur de la Vernetzung avant de défaire.
+//  · Reprise : un ordre en échec ne se rejoue pas (un schluessel = un ordre) → « Neu entscheiden » (nouveau dossier).
+//  · Lien signal → dossier : « ?v2dossier=ent-… » ouvre ce dossier en tête (stand.js dossierAdresse).
+//  Textes allemands, aucun nom, aucun montant, aucun motif d'absence.
+// ============================================================
+import { useEffect, useState } from "react";
+import { tt } from "../../../../i18n.js";
+import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung, ZpStatus } from "../../../zwillingRegler/premium/Teile.jsx";
+import { gesteVon } from "../../../../lib/vernetzung/gesten.js";
+import { AUFTRAG_PORTEN, jaSagen, neinSagen, rueckgaengigMachen } from "../../../../lib/vernetzung/ausfuehren.js";
+import { dossierLesen, messungAn, messungenLesen, messungErfassen } from "../../dossier/speicher.js";
+import { v2AusfuehrungAn, audit19An } from "./schalter.js";
+import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dreiFragen } from "./stand.js";
+
+/** G3 : les quatre champs d'une mesure (zeit/vertraege.js pruefeMessung + la source). */
+const MESS_FELDER = Object.freeze([["ergebnis", "Ergebnis"], ["population", "Wer oder was (Population)"], ["referenzzeit", "Zeitraum"], ["quelle", "Quelle"]]);
+// La feuille du formulaire de mesure (G3), posée en <style> avec le formulaire seulement (clé AUS : rien de plus dans le DOM).
+// rem seulement ; .zp-feld vient de zwillingRegler/premium/stil.js.
+const FELDER_CSS = ".zp-felder{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.5rem}.zp-felder>p{flex-basis:100%;margin:0}";
+// SIGNALE SICHTBAR (18.12) : la place du signal « entscheidung_auftrag » (R4, signalPlan.js) = la ligne de SON dossier ici —
+// un ordre qui attend le Ja, dont l'Einspruch court, ou qui a échoué. Marqué data-signal (le DOM ne change pas clé AUS : l'écran
+// n'est pas rendu).
+const SIGNAL_TYP = "entscheidung_auftrag";
+const SIGNAL_STATUS = Object.freeze(["wartet_ja", "einspruch_frist", "fehler"]);
+const STAND = { erfolgreich: "ok", abgelehnt: "warn", wartet: "ungemessen", rueckgaengig: "ungemessen", ohne_wirkung: "ungemessen", offen: "ungemessen", verworfen: "ungemessen", nicht_gelesen: "ungemessen" };
+
+/** Le client serveur de l'app, chargé au premier appel (comme SelbstFaelle.jsx). */
+async function echtesRpc(name, args) {
+  try {
+    const { supabase } = await import("../../../../supabase.js");
+    const { data, error } = await supabase.rpc(name, args);
+    if (error) return { fehler: true, code: String(error.code || "") };
+    return data == null ? { fehler: true, code: "" } : data;
+  } catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
+}
+/** Les services de l'écran ; les bancs passent les leurs (même forme). */
+export const ECHTE_DIENSTE = Object.freeze({
+  rpc: echtesRpc,
+  gesteVon,
+  ja: (a) => jaSagen(a, {}, AUFTRAG_PORTEN),
+  nein: (a) => neinSagen(a, "", AUFTRAG_PORTEN),
+  rueckgaengig: (a) => rueckgaengigMachen(a, {}, AUFTRAG_PORTEN),
+  auftragLesen: async (id) => { const l = await AUFTRAG_PORTEN.lesen({ p_status: ["ausgefuehrt"] }); return Array.isArray(l) ? l.find((x) => x && x.id === id) || null : null; },
+});
+
+/** Le branchement de l'hôte : rien quand la clé est AUS. */
+export function ausfuehrungDazu(karte = undefined) {
+  return v2AusfuehrungAn(karte) ? <V2Ausfuehrung /> : null;
+}
+
+export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adresse = typeof window !== "undefined" && window.location ? window.location.search : "" }) {
+  const fokus = dossierAusAdresse(adresse);
+  const drei = audit19An(karte);
+  const mess = drei && messungAn(karte);   // AUDIT §19 G3 (clé v2audit:g3_messung_1218, AUS : rien lu, rien montré)
+  const [je, setJe] = useState({});
+  const [formular, setFormular] = useState(null);   // { id, werte } : la mesure en cours de saisie
+
+  const [liste, setListe] = useState(null);
+  const [meldung, setMeldung] = useState(null);
+  const [laeuft, setLaeuft] = useState(false);
+  const [frage, setFrage] = useState(null);   // id du dossier dont l'annulation attend sa confirmation
+  const lesen = async () => {
+    const alle = await dossierLesen(null, { rpc: dienste.rpc, karte });
+    if (!alle.lief) { setListe({ fehler: true }); return; }
+    let l = alle.dossiers;
+    if (fokus && !l.some((d) => d.id === fokus)) {
+      const f = await dossierLesen(fokus, { rpc: dienste.rpc, karte });
+      if (f.lief) l = [...f.dossiers, ...l];
+    }
+    setListe(fokus ? [...l.filter((d) => d.id === fokus), ...l.filter((d) => d.id !== fokus)] : l);
+    if (mess) { const m = await messungenLesen(l.map((d) => d.id), { rpc: dienste.rpc, karte }); setJe(m.lief ? m.je : {}); }
+  };
+  const feld = (k, v) => setFormular((f) => (f ? { ...f, werte: { ...f.werte, [k]: v } } : f));
+  useEffect(() => { lesen(); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  const tun = async (f, gut) => {
+    setLaeuft(true);
+    try { const r = await f(); setMeldung(r && r.lief ? { fehler: false, text: gut } : { fehler: true, text: "Nicht ausgeführt — bitte erneut versuchen." }); setFrage(null); await lesen(); }
+    finally { setLaeuft(false); }
+  };
+  const zurueck = async (d) => {
+    const a = await dienste.auftragLesen(d.auftrag.id);
+    if (!a) return { lief: false };
+    return dienste.rueckgaengig(a);
+  };
+  const titel = tt("Ausführung der Entscheidungen");
+  if (!liste) return <ZpKarte anker="v2-ausfuehrung"><ZpKopf titel={titel} /><ZpLeer titel={tt("Wird geladen …")} neutral /></ZpKarte>;
+  if (liste.fehler) return <ZpKarte anker="v2-ausfuehrung"><ZpKopf titel={titel} /><ZpFehler titel={tt("Entscheidungen nicht gelesen")} onErneut={lesen} /></ZpKarte>;
+  return (
+    <ZpKarte anker="v2-ausfuehrung" label={titel}>
+      <ZpKopf titel={titel} satz={tt("Was entschieden wurde, wann, und was der Ausführer der Vernetzung daraus gemacht hat.")} zahl={liste.length} />
+      {meldung ? <ZpMeldung fehler={meldung.fehler}>{tt(meldung.text)}</ZpMeldung> : null}
+      {!liste.length ? <ZpLeer titel={tt("Keine Entscheidungen gespeichert")} neutral /> : (
+        <ZpListe>
+          {liste.map((d) => {
+            const z = dossierZeile(d);
+            const g = d.auftrag ? dienste.gesteVon(d.auftrag.geste) : null;
+            const akt = erlaubteAktionen(d, g);
+            const rs = rueckgaengigSatz(d, g);
+            const messbar = d.phase === "entschieden" && ["erfolgreich", "ohne_wirkung"].includes(z.zustand);
+            const meta = [
+              z.option ? `${tt("Gewählt")}: ${z.option}` : "",
+              z.entschiedenAm ? `${tt("Entschieden am")} ${z.entschiedenAm}` : "",
+              z.grund ? tt(z.grund) : "",
+              z.einspruchBis && z.auftragStatus === "einspruch_frist" ? `${tt("Einspruch bis")} ${z.einspruchBis}` : "",
+              z.ausgefuehrtAm ? `${tt("Ausgeführt am")} ${z.ausgefuehrtAm}` : "",
+              z.nichtGelesen.length ? `${tt("nicht gelesen")}: ${z.nichtGelesen.join(", ")}` : "",
+              akt.includes("neu_entscheiden") ? tt("Neu entscheiden: das Dossier neu rechnen (ein neuer Auftrag, kein zweiter Versuch desselben)") : "",
+              frage === d.id ? `${tt(rs.stelltHer)} · ${tt("Bleibt")}: ${tt(rs.bleibt)}` : "",
+              ...(drei ? (({ versprochen, getan, belege }) => [`${tt("Versprochen")}: ${versprochen}`, `${tt("Getan")}: ${getan}`, `${tt("Belegt durch")}: ${belege}`])(dreiFragen(d, mess ? je[d.id] || [] : null)) : []),   // AUDIT §19.3 (clé concept:v2_audit_19_1218, AUS : rien)
+            ].filter(Boolean).join(" · ");
+            return (
+              <ZpZeile key={d.id} titel={z.objekt} meta={meta} data-dossier={d.id} data-zustand={z.zustand} data-signal={SIGNAL_STATUS.includes(z.auftragStatus) ? SIGNAL_TYP : undefined} data-fokus={d.id === fokus ? "ja" : undefined}
+                rechts={(
+                  <>
+                    <ZpStatus stand={STAND[z.zustand] || "ungemessen"}>{tt(z.text)}</ZpStatus>
+                    {akt.includes("ja") ? <ZpAktion disabled={laeuft} onClick={() => tun(() => dienste.ja(d.auftrag), "Ausgeführt.")}>{tt("Ja, ausführen")}</ZpAktion> : null}
+                    {akt.includes("nein") ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => dienste.nein(d.auftrag), "Abgelehnt.")}>{tt("Nein")}</ZpAktion> : null}
+                    {akt.includes("einspruch") ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => dienste.nein(d.auftrag), "Einspruch eingelegt.")}>{tt("Einspruch")}</ZpAktion> : null}
+                    {akt.includes("verwerfen") ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => dienste.nein(d.auftrag), "Verworfen.")}>{tt("Verwerfen")}</ZpAktion> : null}
+                    {akt.includes("rueckgaengig") && frage !== d.id ? <ZpAktion art="sek" disabled={laeuft} onClick={() => setFrage(d.id)}>{tt("Rückgängig …")}</ZpAktion> : null}
+                    {akt.includes("rueckgaengig") && frage === d.id ? <ZpAktion disabled={laeuft} onClick={() => tun(() => zurueck(d), "Rückgängig gemacht.")}>{tt("Ja, zurücknehmen")}</ZpAktion> : null}
+                    {akt.includes("rueckgaengig") && frage === d.id ? <ZpAktion art="sek" disabled={laeuft} onClick={() => setFrage(null)}>{tt("Abbrechen")}</ZpAktion> : null}
+                    {mess && messbar && (!formular || formular.id !== d.id) ? <ZpAktion art="sek" disabled={laeuft} onClick={() => setFormular({ id: d.id, werte: {} })}>{tt("Ergebnis erfassen")}</ZpAktion> : null}
+                  </>
+                )}
+                mehr={mess && formular && formular.id === d.id ? (
+                  <div className="zp-felder" data-messung={d.id}>
+                    <style>{FELDER_CSS}</style>
+                    <p>{tt("Was wurde gemessen? Kein persönlicher Betrag, kein Name.")}</p>
+                    {MESS_FELDER.map(([k, l]) => (
+                      <label key={k} className="zp-feld">{tt(l)}<input type="text" value={formular.werte[k] || ""} onChange={(e) => feld(k, e.target.value)} aria-label={tt(l)} data-feld={k} /></label>
+                    ))}
+                    <ZpAktion disabled={laeuft} onClick={() => tun(async () => { const r = await messungErfassen(d, formular.werte, { rpc: dienste.rpc, karte }); if (r.lief) setFormular(null); return r; }, "Messung gespeichert.")}>{tt("Messung speichern")}</ZpAktion>
+                    <ZpAktion art="sek" disabled={laeuft} onClick={() => setFormular(null)}>{tt("Abbrechen")}</ZpAktion>
+                  </div>
+                ) : null} />
+            );
+          })}
+        </ZpListe>
+      )}
+    </ZpKarte>
+  );
+}

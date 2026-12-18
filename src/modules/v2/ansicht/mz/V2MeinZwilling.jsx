@@ -15,12 +15,12 @@ import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "../Teile.jsx";
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";
-import { useV2Verdikte } from "../../anschluss/EchtAnsicht.jsx";   // pose l : la porte unique filtrée (sicht.js), jamais echt.js en direct
+import { useV2Verdikte } from "../../anschluss/EchtAnsicht.jsx"; import ModulKnopf from "./ModulKnopf.jsx"; import { fallZielId } from "../warum/adresse.js"; import { warumAn } from "../warum/schalter.js";   // pose l : la porte unique filtrée (sicht.js), jamais echt.js en direct ; Lot C·B (concept:v2_warum_1218, AUS : rien)
 import { tagVon } from "../../kern/index.js";
 import { meineProfile } from "../../../../lib/fixProfileSicht1216.js";
 import { mzModell, kopieVerdikte, KOPIE_JETZT } from "./modell.js";
-import { mzLibell } from "../libellen/modell.js";
-import { libellDazu } from "../libellen/LibellZeile.jsx";
+import { mzLibell } from "../libellen/modell.js"; import { mzErster } from "./audit104.js";   // audit 10.4 E-3 / E-4 (concept:v2_audit_10_4_1219 ; AUS : null)
+import { libellDazu } from "../libellen/LibellZeile.jsx"; import { stempelEinzeln } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 export const MZ_CSS = `
 .v2mz-kopf{display:flex;flex-direction:column;gap:.25rem}
@@ -57,7 +57,7 @@ const jetztMin = () => Math.floor(Date.now() / 60000);
 const heuteIso = () => tagVon(jetztMin());
 
 function Aufgabe({ a }) {
-  const [auf, setAuf] = useState(false);
+  const [auf, setAuf] = useState(() => fallZielId() === a.verdiktId);   // Lot C·B : revenu du module (?v2fall=), le cas est rouvert ; AUS : false
   const v = { id: a.verdiktId, kurz: a.kurz, zustand: a.zustand, baustelle: a.baustelle, gruende: a.gruende, quellen: a.quellen };
   return (
     <article className="v2mz-aufgabe" data-zustand={a.zustand} data-verdikt-id={a.verdiktId} data-profil={a.profil} {...(a.dringend ? { "data-dringend": "" } : {})}>
@@ -76,7 +76,7 @@ function Aufgabe({ a }) {
       {auf ? (
         <VerdiktBlock v={v} titel={`${tt("Fall")} · ${tt("Baustelle")} ${a.baustelle}`}>
           {a.verborgen ? <p className="v2e-leise" data-v2mz="verborgen">{a.verborgen} {tt(a.verborgen === 1 ? "weiterer Grund nur für die Einsatzleitung sichtbar." : "weitere Gründe nur für die Einsatzleitung sichtbar.")}</p> : null}
-          <p className="v2e-leise">{tt("Dieselbe Kennung wie in Lage und Wochenplan. Nichts wird gespeichert, niemand wird benachrichtigt.")}</p>
+          <p className="v2e-leise">{tt("Dieselbe Kennung wie in Lage und Wochenplan. Nichts wird gespeichert, niemand wird benachrichtigt.")}</p><ModulKnopf a={a} />
         </VerdiktBlock>
       ) : null}
     </article>
@@ -101,7 +101,7 @@ const NULL_VERSION = () => 0;
 const hinScrollen = (anker) => { try { const e = document.querySelector(`[data-anker="${anker}"]`); if (e && e.scrollIntoView) e.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* rien */ } };
 
 /** Le bloc V2 de « Mein digitaler Zwilling ». `daten` : la réponse de l'écran (ou une fonction qui la rend). Bancs : `profile`, `jetzt`. */
-export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt = null, gemeinsamQuelle = null }) {
+export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt = null, gemeinsamQuelle = null, erneut = null }) {
   const gq = gemeinsamQuelle || {};
   useSyncExternalStore(gq.abonnieren || OHNE, gq.version || NULL_VERSION, gq.version || NULL_VERSION);
   const stand = useSyncExternalStore(appStandAbonnieren, appStand, appStand);
@@ -110,7 +110,7 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
   const d = typeof daten === "function" ? (() => { try { return daten(); } catch { return null; } })() : daten;
   const heute = (d && typeof d.heute === "string" && d.heute) || heuteIso();
   const meine = profile || (() => { const p = meineProfile(ich || undefined); return p.length ? p : ich && ich.drole ? [ich.drole] : []; })();
-  const gw = useV2Verdikte(kopieVerdikte, { heute, runde, voll: true }); const wahl = useMemo(() => {
+  const gw = useV2Verdikte(kopieVerdikte, { heute, runde, voll: true, heuteWoche: warumAn() }); const wahl = useMemo(() => {
     void runde;
     if (echtAn && !stand) return { daten: [], echt: true, grund: null, gelesen: false };
     const w = gw;   // le choix copie / réel et le filtre de droits faits par la porte (même datenWahl qu'avant)
@@ -122,8 +122,8 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
   }), [meine.join("|"), wahl, jetzt, d, heute]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const imVertreten = m.vertretungen.map((x) => x.funktion);
-  const libell = mzLibell({ eigene: m.eigene, gemeinsam: gemeinsamZahl(gemeinsamQuelle), vollstaendig: !m.unvollstaendig });
-  const libellAktion = () => (libell.aktion === "Erneut prüfen" ? setRunde(runde + 1)
+  const hz = mzErster({ m, daten: d, heute, gemeinsam: gemeinsamZahl(gemeinsamQuelle) }); const libell = mzLibell(hz ? { eigene: hz.eigene, gemeinsam: gemeinsamZahl(gemeinsamQuelle), vollstaendig: hz.vollstaendig } : { eigene: m.eigene, gemeinsam: gemeinsamZahl(gemeinsamQuelle), vollstaendig: !m.unvollstaendig }); const nochmal = () => { setRunde(runde + 1); if (erneut) erneut(); };
+  const libellAktion = () => (libell.aktion === "Erneut prüfen" ? nochmal() : hz ? (hz.ziel(libell.aktion) ? hinScrollen(hz.ziel(libell.aktion)) : null)
     : libell.aktion === "Meine Aufgaben öffnen" ? hinScrollen("v2.mz.aufgaben")
     : hinScrollen(m.imBlick.length ? "v2.mz.blick" : "zwilling.gemeinsame-liste"));
   return libellDazu(
@@ -145,11 +145,11 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
           <div className="v2mz-hinweis" role="status" data-v2mz="unvollstaendig">
             <p><b>{tt(m.unvollstaendig.text)}</b></p>
             <p className="v2e-leise">{tt(m.unvollstaendig.grund)}</p>
-            <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" data-geste="v2-mz-erneut" onClick={() => setRunde(runde + 1)}>{tt("Erneut prüfen")}</button></div>
+            <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" data-geste="v2-mz-erneut" onClick={nochmal}>{tt("Erneut prüfen")}</button></div>
           </div>
         ) : null}
 
-        <Abschnitt titel="Meine Aufgaben heute" anzahl={m.eigene} anker="v2.mz.aufgaben">
+        <Abschnitt titel="Meine Aufgaben heute" anzahl={m.eigeneText || m.eigene} anker="v2.mz.aufgaben">
           {m.prioritaer.map((a) => <Aufgabe key={a.key} a={a} />)}
           {m.weitere.length ? (
             <details data-v2mz="weitere">
@@ -175,7 +175,8 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
                 {x.rueckgabe ? <p className="v2e-leise" data-v2mz="rueckgabe">{tt(x.rueckgabe.text)}</p> : null}
               </div>
             ))}
-            {d && d.fehler ? <p className="v2e-leise" data-v2mz="vertretung-nicht-gelesen">{tt("Vertretung: nicht gelesen.")}</p> : null}
+            {stempelEinzeln({ quelle: "Vertretungsplan", gelesen: !!d && !d.fehler })}
+            {d && d.fehler ? <p className="v2e-leise" data-v2mz="vertretung-nicht-gelesen">{tt("Vertretung: nicht gelesen.")}{erneut ? <> <button type="button" className="v2e-knopf" data-klein="" data-geste="v2-mz-vertretung-erneut" onClick={nochmal}>{tt("Erneut prüfen")}</button></> : null}</p> : null}
             {m.michVertreten ? <p className="v2e-leise" data-v2mz="mich-vertreten">{tt("Heute vertritt dich jemand: deine Aufgaben liegen auch dort. Bei deiner Rückkehr bekommst du Entscheidungen und offene Punkte zusammengefasst.")}</p> : null}
           </Abschnitt>
         ) : null}

@@ -24,6 +24,7 @@ import { maFiktiv } from "./fiktiv.js";
 import { wochenUmHeute, schichtenAusWoche, antwortWartet, ohneAbwesenheit } from "./maEcht.js";
 import { uhrText } from "./zeitText.js";
 import { V2T_CSS } from "./stil.js"; import { maOptionenDazu } from "../maoptionen/MaOptionen.jsx";   // C2-MA-OPTIONEN (19.12) : concept:v2_ma_optionen_1219 — AUS : null
+import { standOder } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 const IKON = {
   geaendert: <><path d="M4 14.5h3l7.5-7.5-3-3L4 11.5z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /><path d="M10.5 5l3 3" fill="none" stroke="currentColor" strokeWidth="1.6" /></>,
@@ -49,14 +50,14 @@ function useAntwortWartet() {
 /** La vue (pure, testable) : la carte pour une `sicht` de maModell. */
 export function TerrainMaKarte({ sicht, kopie = false, onZiel = null, onPlan = null, onErneut = null }) {
   const [hinweis, setHinweis] = useState(null);
-  if (!sicht) return null;
+  if (!sicht) return null; if (!Array.isArray(sicht.meldungen)) sicht = { ...sicht, zustand: "nicht_gelesen", meldungen: [], weitere: 0, leer: false };   // RECETTE-AN 18.12 : sans `meldungen` lues → « nicht gelesen », jamais un plantage
   const stand = sicht.standMs != null ? uhrText(sicht.standMs) : "";
   return (
     <section className="v2e v2t" aria-label={tt(MA_TEXTE.titel)} data-anker="v2.terrain.ma" data-zustand={sicht.zustand} data-online={sicht.online ? "ja" : "nein"}>
       <V2Stil /><style>{V2T_CSS}</style>
       <div className="v2e-karte v2e-neu">
         <NeuMarke />
-        <div className="v2t-kopf"><h3>{tt(MA_TEXTE.titel)}</h3>{stand ? <span className="v2t-stand">{tt("Stand")} {stand}</span> : null}</div>
+        <div className="v2t-kopf"><h3>{tt(MA_TEXTE.titel)}</h3>{standOder(stand ? <span className="v2t-stand">{tt("Stand")} {stand}</span> : null, { quelle: "Bestätigungen", gelesen: sicht.zustand !== "nicht_gelesen", um: sicht.standMs != null ? Math.floor(sicht.standMs / 60000) : null, kopie })}</div>
         {!sicht.online ? <p className="v2t-netz" role="status" data-v2t-offline="">{NETZ}{tt("Offline · du siehst den letzten Stand. Antworten warten auf Senden.")}</p> : null}
         {kopie ? <KopieBand /> : null}<ArbeitsstandMarke stand={kopie ? "kopie" : "real"} />
         {sicht.zustand === "nicht_gelesen" ? (
@@ -111,7 +112,7 @@ function MaEcht({ q, name, meId, zeit, onPlan, antraege }) {
       schichten: ohneAbwesenheit([...schichtenAusWoche(w0, name, b0.statusVon, { ...opt, jetzt: zeit, porte: PORTE }), ...schichtenAusWoche(w1, name, b1.statusVon, { ...opt, jetzt: zeit, porte: PORTE })], { id: meId || null, name }, antraege),
       gelesen, online, lokal, standMs, jetztMs: zeit.getTime(),
     }),
-  }), [w0, w1, b0, b1, name, meId, antraege, gelesen, online, lokal, standMs, zeit]);   // eslint-disable-line react-hooks/exhaustive-deps
+  }).daten, [w0, w1, b0, b1, name, meId, antraege, gelesen, online, lokal, standMs, zeit]);   // RECETTE-AN 18.12 : `.daten`, comme MaKopie (l'enveloppe de datenWahl faisait planter Heute)   // eslint-disable-line react-hooks/exhaustive-deps
   const onZiel = q && q.onSchicht ? (z) => q.onSchicht(z) : null;
   return <TerrainMaKarte sicht={sicht} onZiel={onZiel} onPlan={onPlan} onErneut={() => { b0.refresh(); b1.refresh(); }} />;
 }

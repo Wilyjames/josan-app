@@ -1,0 +1,234 @@
+// ============================================================
+//  V2 · DOSSIER (plan 1217, LOT R6, 18.12.2026) · speicher.js — LE DOSSIER DE DÉCISION STOCKÉ, EXÉCUTÉ PAR UN SEUL EXÉCUTEUR.
+//  Concept 14.1 (diagnostic, options, choix, qui, quand, exécution), 14.2 (cycle de vie). Décision du 18.12 (LISTE-RESTE-V2 §H) :
+//  « réutiliser l'ordre de la Vernetzung, un seul exécuteur ».
+//  Clé concept:v2_dossier_1218 (AUS par défaut). Serveur : migration 20261218490000_v2_entscheidungsdossier.sql.
+//   · speichern : le diagnostic (état de départ du dossier pur, entscheidung.js dossierOeffnen) et les options (varianten) sont
+//     stockés une fois ; même id → le même dossier (rien n'est réécrit).
+//   · entscheiden : la variante choisie passe par la MAIN de la Vernetzung (`handeln` = stufeHandeln de l'exécuteur commun (Vernetzung, ausfuehren.js)
+//     injectée par l'appelant : la V2 n'importe pas la couche d'I/O) avec la clé « v2dossier:<id>:<option> » ;
+//     puis le serveur note le choix, QUI (auth.uid) et QUAND (now), et la référence à l'ordre. Le serveur n'accepte qu'un ordre
+//     EXISTANT de zwilling_auftraege portant exactement cette clé : aucun second chemin d'écriture. L'exécution (Ja, délai,
+//     Rückgängig) reste celle de la Vernetzung ; ce fichier n'appelle jamais v2/ausfuehrung.
+//   · Paie : aucune option dont le geste ou l'Ablauf touche la paie ; aucune clé de paie ni de motif d'absence dans le diagnostic,
+//     le mandat ou les options (refus ici ET au serveur).
+//  Clé AUS : chaque fonction rend { lief: false, grund: "aus" } sans rien appeler. Aucun écran n'importe ce fichier (Lot E, plus
+//  tard) : clé AUS = app identique à l'octet.
+//  PUR : n'importe que la carte des clés (schalterKarte.js, sans import) ; les appels serveur passent par `rpc` injecté.
+// ============================================================
+import { schalterAn } from "../../../lib/schalterKarte.js";
+
+export const SPEICHER_SCHALTER = "concept:v2_dossier_1218";
+export const SCHLUESSEL_PREFIX = "v2dossier";
+const NIE = /(^|[-:_.\s])(lohn|paie|gehalt|lohnsaetze)([-:_.\s]|$)/i;
+/** Clés interdites dans un dossier (paie, motif d'absence) — même règle que public.v2_dossier_verbotene_schluessel. */
+const VERBOTEN = /(lohn|gehalt|paie|stundensatz|lohnsatz|brutto|netto|verdienst|abwesenheitsgrund|abwesenheit_grund|abwesenheitsart|krank|urlaub|motiv)/i;
+/** AUDIT §19 G6 (18.12, clé v2audit:g6_wohnort_1218, AUS) : le lieu de VIE d'une personne non plus (jamais de ville d'un
+ *  Mitarbeiter) — même règle que public.v2_dossier_verbotene_schluessel (20261218540000). Le lieu d'une Baustelle reste permis. */
+export const WOHNORT_SCHALTER = "v2audit:g6_wohnort_1218";
+const WOHNORT = /(wohnort|wohnadresse|wohnsitz|heimatort|anschrift|privatadresse)/i;
+export function wohnortAn(karte = schalterAn) { try { return karte(WOHNORT_SCHALTER) === true; } catch { return false; } }
+/** Vrai si un objet porte, à toute profondeur, une clé de paie ou de motif d'absence (et, clé G6 AN, de lieu de vie). */
+export function verboteneSchluessel(x, mitWohnort = wohnortAn()) {
+  if (Array.isArray(x)) return x.some((y) => verboteneSchluessel(y, mitWohnort));
+  if (x && typeof x === "object") return Object.entries(x).some(([k, v]) => VERBOTEN.test(k) || (mitWohnort && WOHNORT.test(k)) || verboteneSchluessel(v, mitWohnort));
+  return false;
+}
+const WIRKUNGEN = Object.freeze(["nichts", "signal", "vorschlag", "wartet_ja", "einspruch_frist"]);
+const txt = (v) => (v == null ? "" : String(v)).trim();
+
+/** Vrai si la clé du lot est « an » (lecteur injectable pour les bancs). */
+export function speicherAn(karte = schalterAn) {
+  try { return karte(SPEICHER_SCHALTER) === true; } catch { return false; }
+}
+
+/** La clé d'ordre de la Vernetzung pour une option d'un dossier. */
+export const auftragSchluessel = (dossierId, optionId) => `${SCHLUESSEL_PREFIX}:${txt(dossierId)}:${txt(optionId)}`;
+
+/** Une option est-elle de la paie ? (geste, ablauf ou modul) */
+export const istLohn = (o) => !!o && [o.geste, o.ablauf, o.modul].some((x) => NIE.test(txt(x)));
+
+/**
+ * Forme stockée d'un dossier pur (entscheidung.js) : diagnostic = état de départ ; options = variantes, chacune avec son geste
+ * Vernetzung (`gesten[varianteId] = { geste, ablauf?, schritt? }`). Une variante sans geste reste une option à lire seulement.
+ * PURE ; rend { ok, zeile?, fehler? }.
+ */
+export function zumSpeichern(d, gesten = {}) {
+  if (!d || !/^ent-[0-9a-f]{16}$/.test(txt(d.id))) return { ok: false, fehler: "Dossier ohne gültige Kennung" };
+  if (!d.mandat || !txt(d.mandat.objekt)) return { ok: false, fehler: "Objekt fehlt" };
+  if (!Array.isArray(d.varianten) || !d.varianten.length) return { ok: false, fehler: "Keine Option" };
+  const optionen = d.varianten.map((v) => {
+    const g = gesten[v.id] || {};
+    return { id: v.id, name: txt(v.name), hypothesen: [...(v.hypothesen || [])], abgelehnt: [...(v.abgelehnt || [])],
+      ergebnis: { ...(v.ergebnis || {}) }, kosten: v.kosten || { wert: null, text: "nicht gemessen" },
+      geste: txt(g.geste) || null, ablauf: txt(g.ablauf) || null, schritt: txt(g.schritt) || null };
+  });
+  if (optionen.some(istLohn)) return { ok: false, fehler: "Lohn ist tabu: keine Option" };
+  const a = d.ausgang || {};
+  const diagnose = { stichtag: a.stichtag ?? null, versionen: { ...(a.versionen || {}) }, quellen: { ...(a.quellen || {}) },
+    fehlendeLesung: [...(a.fehlendeLesung || [])], einheiten: [...(a.einheiten || [])] };
+  const w = wohnortAn();
+  if (verboteneSchluessel(diagnose, w) || verboteneSchluessel(d.mandat, w) || verboteneSchluessel(optionen, w)) return { ok: false, fehler: "Lohn, Abwesenheitsgrund oder Wohnort ist tabu" };
+  return { ok: true, zeile: { p_id: d.id, p_objekt: txt(d.mandat.objekt), p_diagnose: diagnose, p_mandat: { ...d.mandat }, p_optionen: optionen } };
+}
+
+const serverFehler = (r) => !r || r.fehler;
+
+/** Stocke le dossier (diagnostic + options). → { lief, dossier?, grund? } */
+export async function dossierSpeichern(d, { gesten = {}, rpc, karte } = {}) {
+  if (!speicherAn(karte)) return { lief: false, grund: "aus" };
+  const z = zumSpeichern(d, gesten);
+  if (!z.ok) return { lief: false, grund: "ungueltig", fehler: z.fehler };
+  if (typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+  const r = await rpc("zwilling_entscheidung_speichern", z.zeile);
+  return serverFehler(r) ? { lief: false, grund: "server", code: r ? r.code || "" : "" } : { lief: true, dossier: r };
+}
+
+/**
+ * Décide : la variante passe par l'exécuteur de la Vernetzung, puis le serveur note le choix et l'ordre.
+ * @param gespeichert  le dossier tel que le serveur l'a rendu (dossierSpeichern / dossierLesen)
+ * @param deps { handeln: stufeHandeln (Vernetzung, ausfuehren.js), rpc, ctx, karte }
+ * @returns { lief, wirkung?, auftrag?, dossier?, grund? }
+ */
+export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {}, karte, relesen } = {}) {
+  if (!speicherAn(karte)) return { lief: false, grund: "aus" };
+  if (!gespeichert || !Array.isArray(gespeichert.optionen)) return { lief: false, grund: "ohne_dossier" };
+  const o = gespeichert.optionen.find((x) => x && x.id === optionId);
+  if (!o) return { lief: false, grund: "option_unbekannt" };
+  if (istLohn(o)) return { lief: false, grund: "lohn" };
+  if (!o.geste) return { lief: false, grund: "ohne_geste" };
+  if (typeof handeln !== "function" || typeof rpc !== "function") return { lief: false, grund: "ohne_hand" };
+  const schluessel = auftragSchluessel(gespeichert.id, o.id);
+  if (vorpruefungAn(karte)) {   // G7 (clé AN seulement) : relire les sources juste avant ; écart ou source non lue → aucun ordre
+    const v = await vorpruefen(gespeichert, { relesen, rpc, karte });
+    if (!v.lief || !v.gueltig) return { lief: false, grund: "neu_pruefen", vorpruefung: v };
+  }
+  let h;
+  try { h = await handeln({ geste: o.geste, ablauf: o.ablauf, schritt: o.schritt, ctx, schluessel, ausgeloestVon: "v2_dossier" }); }
+  catch { return { lief: false, grund: "vernetzung" }; }
+  if (!h || !h.lief) return { lief: false, grund: "vernetzung", vernetzung: h ? h.grund || "" : "" };
+  const wirkung = WIRKUNGEN.includes(h.effekt) ? h.effekt : null;
+  if (!wirkung) return { lief: false, grund: "vernetzung" };
+  const auftragId = h.auftrag && h.auftrag.id ? h.auftrag.id : null;
+  if (!["nichts", "signal"].includes(wirkung) && (!auftragId || h.auftrag.schluessel !== schluessel)) return { lief: false, grund: "vernetzung" };
+  const r = await rpc("zwilling_entscheidung_entscheiden", { p_id: gespeichert.id, p_option: o.id, p_effekt: wirkung,
+    p_auftrag_id: ["nichts", "signal"].includes(wirkung) ? null : auftragId });
+  if (serverFehler(r)) return { lief: false, grund: "server", code: r ? r.code || "" : "", wirkung, auftrag: h.auftrag || null };
+  return { lief: true, wirkung, auftrag: h.auftrag || null, dossier: r };
+}
+
+/** Abandonne un dossier non décidé, sans effet métier. */
+export async function verwerfen(gespeichert, grund = "", { rpc, karte } = {}) {
+  if (!speicherAn(karte)) return { lief: false, grund: "aus" };
+  if (!gespeichert || typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+  const r = await rpc("zwilling_entscheidung_verwerfen", { p_id: gespeichert.id, p_grund: txt(grund) || null });
+  return serverFehler(r) ? { lief: false, grund: "server", code: r ? r.code || "" : "" } : { lief: true, dossier: r };
+}
+
+/** Lit un dossier (id) ou les derniers, avec l'état de l'ordre lu à la source. */
+export async function dossierLesen(id = null, { rpc, karte } = {}) {
+  if (!speicherAn(karte)) return { lief: false, grund: "aus" };
+  if (typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+  const r = await rpc("zwilling_entscheidungen_lesen", { p_id: id });
+  return Array.isArray(r) ? { lief: true, dossiers: r } : { lief: false, grund: "server", code: r ? r.code || "" : "" };
+}
+
+/** Ce que le dossier dit de son exécution (allemand) — l'état vient de l'ordre de la Vernetzung, jamais d'une copie. */
+const AUFTRAG_TEXT = Object.freeze({
+  vorschlag: "Vorschlag (keine Schreibung)", wartet_ja: "Wartet auf Ja", einspruch_frist: "Einspruchsfrist läuft",
+  faellig: "Fällig", ausgefuehrt: "Ausgeführt", fehler: "Fehler bei der Ausführung", abgelehnt: "Abgelehnt", einspruch: "Einspruch",
+  rueckgaengig: "Rückgängig gemacht", verworfen: "Verworfen",
+});
+export function ausfuehrungText(gespeichert) {
+  if (!gespeichert) return "nicht gelesen";
+  if (gespeichert.phase === "verworfen") return "Verworfen (ohne Wirkung)";
+  if (gespeichert.phase !== "entschieden") return "Noch nicht entschieden";
+  if (gespeichert.effekt === "nichts") return "Entschieden: keine Wirkung (Stufe 0)";
+  if (gespeichert.effekt === "signal") return "Entschieden: nur Hinweis (Stufe 1)";
+  const a = gespeichert.auftrag;
+  return a && AUFTRAG_TEXT[a.status] ? AUFTRAG_TEXT[a.status] : "nicht gelesen";
+}
+
+/**
+ * Le dernier dossier stocké pour un objet (ex. le verdict.id d'un cas mis dans mandat.objekt) : lecture seule, sans
+ * paramètre serveur neuf — parmi les 200 derniers que rend zwilling_entscheidungen_lesen. Plus ancien : { lief: true,
+ * dossier: null } (l'écran dit « nicht gelesen »). → { lief, dossier?, grund? }
+ */
+export async function letzterDossierFuer(objekt, { rpc, karte } = {}) {
+  const o = txt(objekt);
+  if (!speicherAn(karte)) return { lief: false, grund: "aus" };
+  if (!o) return { lief: false, grund: "ohne_objekt" };
+  const r = await dossierLesen(null, { rpc, karte });
+  if (!r.lief) return r;
+  const treffer = r.dossiers.filter((d) => d && txt(d.objekt) === o)
+    .sort((a, b) => String(b.erstellt_am || "").localeCompare(String(a.erstellt_am || "")) || String(b.id).localeCompare(String(a.id)));
+  return { lief: true, dossier: treffer[0] || null };
+}
+
+// ------------------------------------------------------------
+//  AUDIT §19 G3 (18.12, clé v2audit:g3_messung_1218, AUS) — la mesure du résultat d'une décision exécutée (migration
+//  20261218540100) : population, période, résultat, source (zeit/vertraege.js pruefeMessung). Ajoutée, jamais réécrite.
+// ------------------------------------------------------------
+export const MESSUNG_SCHALTER = "v2audit:g3_messung_1218";
+export function messungAn(karte = schalterAn) {
+  try { return speicherAn(karte) && karte(MESSUNG_SCHALTER) === true; } catch { return false; }
+}
+const MESS_FELDER = Object.freeze(["population", "referenzzeit", "ergebnis", "quelle"]);
+/** Enregistre une observation pour un dossier décidé et exécuté. → { lief, messung?, grund?, fehlt? } */
+export async function messungErfassen(gespeichert, m = {}, { rpc, karte } = {}) {
+  if (!messungAn(karte)) return { lief: false, grund: "aus" };
+  if (!gespeichert || !gespeichert.id || typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+  const fehlt = MESS_FELDER.filter((k) => !txt(m[k]) || txt(m[k]).length > 300);
+  if (fehlt.length) return { lief: false, grund: "ungueltig", fehlt };
+  const r = await rpc("zwilling_entscheidung_messen", { p_id: gespeichert.id, p_population: txt(m.population), p_referenzzeit: txt(m.referenzzeit),
+    p_ergebnis: txt(m.ergebnis), p_quelle: txt(m.quelle) });
+  return serverFehler(r) ? { lief: false, grund: "server", code: r ? r.code || "" : "" } : { lief: true, messung: r };
+}
+/** Les observations de ces dossiers, groupées par id. → { lief, je?: { [id]: Messung[] }, grund? } */
+export async function messungenLesen(ids = [], { rpc, karte } = {}) {
+  if (!messungAn(karte)) return { lief: false, grund: "aus" };
+  if (typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+  const l = [...new Set((Array.isArray(ids) ? ids : []).map(txt).filter(Boolean))].slice(0, 200);
+  if (!l.length) return { lief: true, je: {} };
+  const r = await rpc("zwilling_entscheidung_messungen_lesen", { p_ids: l });
+  if (!Array.isArray(r)) return { lief: false, grund: "server", code: r ? r.code || "" : "" };
+  const je = {};
+  for (const x of r) if (x && x.entscheidung_id) (je[x.entscheidung_id] = je[x.entscheidung_id] || []).push(x);
+  return { lief: true, je };
+}
+
+// ---------- lot G7 (18.12, AUDIT-16 relu par V2-RACCORD ; concept 14.3/16.4/16.8, v2/ausfuehrung/vorpruefung.js vorAnwendung) ----------
+// Juste avant d'exécuter, l'appelant relit les sources du diagnostic (`relesen(gespeichert)` → { quelle: version }) ; le serveur
+// compare aux versions stockées (diagnose.versionen) et note la relecture. Écart, source non lue ou diagnostic sans version →
+// « neu_pruefen » : nouvel accord, AUCUN ordre de la Vernetzung n'est posé. Le serveur refuse aussi entscheiden sans relecture
+// valide de moins de 15 minutes (migration 20261218540200). Clé AUS : entscheiden fait exactement ce qu'il faisait.
+export const VORPRUEFUNG_SCHALTER = "v2audit:g7_vorpruefung_1218";
+export function vorpruefungAn(karte = schalterAn) {
+  try { return speicherAn(karte) && karte(VORPRUEFUNG_SCHALTER) === true; } catch { return false; }
+}
+
+/** Relit les sources et demande au serveur si le dossier est encore valable. → { lief, gueltig?, geaendert?, nichtGelesen?, grund? } */
+export async function vorpruefen(gespeichert, { relesen, rpc, karte } = {}) {
+  if (!vorpruefungAn(karte)) return { lief: false, grund: "aus" };
+  if (!gespeichert || !txt(gespeichert.id)) return { lief: false, grund: "ohne_dossier" };
+  if (typeof relesen !== "function" || typeof rpc !== "function") return { lief: false, grund: "ohne_lesung" };
+  let gelesen;
+  try { gelesen = await relesen(gespeichert); } catch { return { lief: false, grund: "nicht_gelesen" }; }
+  if (!gelesen || typeof gelesen !== "object" || Array.isArray(gelesen)) return { lief: false, grund: "nicht_gelesen" };
+  const flach = Object.fromEntries(Object.entries(gelesen).map(([k, v]) => [k, v == null ? null : String(v)]));
+  if (verboteneSchluessel(flach)) return { lief: false, grund: "ungueltig", fehler: "Lohn, Abwesenheitsgrund oder Wohnort ist tabu" };
+  const r = await rpc("zwilling_entscheidung_vorpruefen", { p_id: gespeichert.id, p_relesen: flach });
+  if (serverFehler(r)) return { lief: false, grund: "server", code: r ? r.code || "" : "" };
+  return { lief: true, gueltig: r.gueltig === true, geaendert: Array.isArray(r.geaendert) ? r.geaendert : [],
+    nichtGelesen: Array.isArray(r.nicht_gelesen) ? r.nicht_gelesen : [], ohneQuellen: r.ohne_quellen === true };
+}
+
+/** Phrase allemande pour un refus « neu_pruefen » (aucun montant, aucun nom). */
+export function neuPruefenText(v) {
+  if (!v || !v.lief) return "Quellen nicht gelesen: erst neu lesen, dann neu freigeben.";
+  if (v.ohneQuellen) return "Die Diagnose nennt keine Quelle: neue Freigabe nötig.";
+  const teile = [];
+  if (v.geaendert.length) teile.push(`geändert: ${v.geaendert.map((g) => g.quelle).join(", ")}`);
+  if (v.nichtGelesen.length) teile.push(`nicht gelesen: ${v.nichtGelesen.join(", ")}`);
+  return teile.length ? `Seit der Diagnose ${teile.join("; ")}. Neue Freigabe nötig.` : "Quellen unverändert.";
+}

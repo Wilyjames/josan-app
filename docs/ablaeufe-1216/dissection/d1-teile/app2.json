@@ -26,7 +26,7 @@
     {
      "type": "notification",
      "ou": null,
-     "quoi": "le proposant n'apprend pas que son mot est accepté",
+     "quoi": "wer den Vorschlag gemacht hat, erfährt nicht, dass er angenommen ist",
      "devrait": true
     }
    ],
@@ -57,7 +57,7 @@
     {
      "type": "notification",
      "ou": null,
-     "quoi": "le proposant n'apprend pas le refus ni son motif",
+     "quoi": "wer den Vorschlag gemacht hat, erfährt weder die Ablehnung noch ihre Begründung",
      "devrait": true
     }
    ]
@@ -103,7 +103,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:6174",
-     "quoi": "cloche après écriture du plan par Josan",
+     "quoi": "Glocke, nachdem Josan den Plan geschrieben hat",
      "devrait": false
     }
    ],
@@ -135,7 +135,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:11217",
-     "quoi": "cloche envoyée par une porte de l'assistant",
+     "quoi": "Glocke, gesendet über ein Tor des Assistenten",
      "devrait": false
     }
    ],
@@ -166,7 +166,7 @@
     {
      "type": "verlauf",
      "ou": null,
-     "quoi": "la remise à « nicht abgerechnet » porte un motif obligatoire mais n'écrit aucune ligne de Verlauf",
+     "quoi": "das Zurücksetzen auf « nicht abgerechnet » verlangt eine Begründung, schreibt aber keine Verlaufszeile",
      "devrait": true
     }
    ],
@@ -401,7 +401,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:8883",
-     "quoi": "meldeAenderung (l.8731) → « neu bestätigen » aux confirmés de chaque jour",
+     "quoi": "meldeAenderung (l.8731) → « neu bestätigen » an die Bestätigten jedes Tages",
      "devrait": false
     }
    ],
@@ -722,7 +722,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:9099",
-     "quoi": "melde → uhrzeitAenderungNotif / schichtAenderungNotif aux confirmés (au blur, zeitSitzt)",
+     "quoi": "melde → uhrzeitAenderungNotif / schichtAenderungNotif an die Bestätigten (beim Verlassen des Felds, zeitSitzt)",
      "devrait": false
     }
    ],
@@ -801,7 +801,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:8976",
-     "quoi": "melde stornoNotifikationen → « Baustelle storniert » aux Mitarbeiter planifiés",
+     "quoi": "melde stornoNotifikationen → « Baustelle storniert » an die eingeplanten Mitarbeiter",
      "devrait": false
     },
     {
@@ -908,7 +908,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:9760",
-     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an alle senden »",
+     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan an alle senden » raus",
      "devrait": false
     }
    ],
@@ -1353,7 +1353,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:8258",
-     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an alle senden »",
+     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan an alle senden » raus",
      "devrait": false
     },
     {
@@ -1400,7 +1400,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:8222",
-     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an alle senden »",
+     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan an alle senden » raus",
      "devrait": false
     },
     {
@@ -1555,7 +1555,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:8883",
-     "quoi": "meldeEntfernt (l.8392) à chaque confirmé du jour",
+     "quoi": "meldeEntfernt (l.8392) an jeden Bestätigten des Tages",
      "devrait": false
     }
    ],
@@ -1599,7 +1599,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:8716",
-     "quoi": "baustelleGeloeschtNotif à chaque Mitarbeiter effectif",
+     "quoi": "baustelleGeloeschtNotif an jeden tatsächlich eingesetzten Mitarbeiter",
      "devrait": false
     }
    ],
@@ -1643,7 +1643,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:8716",
-     "quoi": "baustelleGeloeschtNotif à chaque Mitarbeiter effectif",
+     "quoi": "baustelleGeloeschtNotif an jeden tatsächlich eingesetzten Mitarbeiter",
      "devrait": false
     }
    ],
@@ -1677,13 +1677,13 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:7959",
-     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an alle senden »",
+     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan an alle senden » raus",
      "devrait": false
     },
     {
      "type": "verlauf",
      "ou": null,
-     "quoi": "aucune ligne de Verlauf pour la reprise (setP non utilisé)",
+     "quoi": "keine Verlaufszeile für die Übernahme (setP nicht verwendet)",
      "devrait": true
     }
    ]
@@ -2004,7 +2004,7 @@
     {
      "type": "notification",
      "ou": null,
-     "quoi": "la Verwaltung/Unterkunft visée par zielBereich n'est pas prévenue de la réponse",
+     "quoi": "die per zielBereich angesprochene Verwaltung/Unterkunft wird über die Antwort nicht benachrichtigt",
      "devrait": true
     }
    ]
@@ -2075,7 +2075,7 @@
     {
      "type": "notification",
      "ou": "src/modules/unterkunft/planBedarf.js:133",
-     "quoi": "dossier SUCHEN chez le manager, cloches du module",
+     "quoi": "Akte SUCHEN beim Manager, Glocken des Moduls",
      "devrait": false
     }
    ]
@@ -2110,7 +2110,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:11918",
-     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an alle senden »",
+     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan an alle senden » raus",
      "devrait": false
     }
    ],
@@ -2142,7 +2142,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:8909",
-     "quoi": "schichtAenderungNotif « neu bestätigen » aux seuls changés dont le plan est envoyé",
+     "quoi": "schichtAenderungNotif « neu bestätigen » nur an die Geänderten, deren Plan gesendet ist",
      "devrait": false
     }
    ]

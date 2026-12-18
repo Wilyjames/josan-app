@@ -9,6 +9,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import * as Z from "../index.js";
 import * as kern from "../../kern/index.js";
 import * as l0 from "../../l0/index.js";
+import * as lvModell from "../../modell/lv.js"; import * as entscheidungModell from "../../dossier/entscheidung.js"; import * as fragilitaetModell from "../../resilienz/fragilitaet.js";   // AUDIT 19 G2
 import { schichtSegment, segment, berlinMinuten } from "../../kern/zeit.js";
 import { postenEinmal } from "../../l0/regeln.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js"; import * as autonomie from "../../autonomie/index.js";   // V2-SELBST LOT 4 : glossaire « Selbstständigkeit » → effektiveStufe
@@ -264,7 +265,7 @@ describe("§16.8 · recalculer ou demander un nouvel accord", () => {
 
 // ============================================================
 describe("§19 · glossaire = noms du kern ; arbitrages tranchés", () => {
-  const module = { "kern/zeit.js": kern, "kern/vertrag.js": kern, "kern/verdikt.js": kern, "l0/messung.js": l0, "l0/regeln.js": l0, "zeit/zahlen.js": Z, "zeit/lage.js": Z, "zeit/zeitachse.js": Z, "zeit/vertraege.js": Z, "autonomie/zulaessigkeit.js": autonomie };
+  const module = { "kern/zeit.js": kern, "kern/vertrag.js": kern, "kern/verdikt.js": kern, "l0/messung.js": l0, "l0/regeln.js": l0, "zeit/zahlen.js": Z, "zeit/lage.js": Z, "zeit/zeitachse.js": Z, "zeit/vertraege.js": Z, "autonomie/zulaessigkeit.js": autonomie, "modell/lv.js": lvModell, "dossier/entscheidung.js": entscheidungModell, "resilienz/fragilitaet.js": fragilitaetModell };   // + AUDIT 19 G2 (18.12) : pointeurs LV, Verlauf, Resilienz corrigés
   it("chaque terme pointe vers un nom de code qui existe", () => {
     for (const g of Z.GLOSSAR) {
       const [datei, name] = g.code.split("#");
@@ -299,8 +300,8 @@ describe("pureté, paie, AUS", () => {
   // ont le droit d'importer v2 — chacun ne rend ni ne lit rien clé AUS (clé entre parenthèses ; bancs de l'écran ou du raccord).
   // Tout autre importeur, ou une autre cible chez un hôte nommé, est rouge.
   const V2_HOSTS = {
-    "src/modules/zwillingRegler/leitstand/Leitstand.jsx": ["ansicht/V2LageKopf.jsx"],   // concept:v2_ecran_lage_1217
-    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx": ["ansicht/V2Vergleich.jsx", "ansicht/V2Krise.jsx", "ansicht/V2Selbst.jsx", "ansicht/pilot/pilotHost.jsx"],   // concept:v2_ecran_vergleich_1217 / _krise / _selbst ; C2-PILOT : concept:v2_pilot_1219 (concept 17.3, 17.4)
+    "src/modules/zwillingRegler/leitstand/Leitstand.jsx": ["ansicht/V2LageKopf.jsx", "ansicht/warum/kachelWeg.js", "ansicht/bedingungen/BedingungenLibell.jsx"],   // + QUELLEN L4 (concept:v2_bedingungen_libell_1218 ; arbitrage COORD 21:55) ;   // concept:v2_ecran_lage_1217 ; V2-MZ Lot C·A (concept:v2_warum_1218, arbitrage COORD 21:31) : AUS = la porte onGehZu elle-même, zeitraumStart absent
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx": ["ansicht/V2Vergleich.jsx", "ansicht/V2Krise.jsx", "ansicht/V2Selbst.jsx", "ansicht/zwilling/V2Zwilling.jsx", "ansicht/pilot/pilotHost.jsx"], "src/modules/tagesbericht/components/TagesberichteTeam.jsx": ["ansicht/zwilling/V2Zwilling.jsx"],   // concept:v2_ecran_vergleich_1217 / _krise / _selbst ; fenêtre P D-2 (ReglerSeite et TagesberichteTeam → V2Zwilling.jsx) : concept:v2_ecran_steuerung / _szenarien / _modi_1218 (AUS : null, banc zwilling-d2-1218) ; C2-PILOT : concept:v2_pilot_1219 (concept 17.3, 17.4)
     "src/modules/zwillingRegler/f5bAppHosts.js": ["ansicht/planHost.jsx"],   // concept:v2_ecran_wochenplan_1217
     "src/modules/planspiel1215/host/PlanspielTor.jsx": ["ansicht/stadt/stadtHost.jsx"],   // concept:v2_ecran_stadt_1217
     "src/modules/ma-design/MaHeute.jsx": ["ansicht/terrain/V2TerrainMa.jsx"],   // V2-TERRAIN (AUS : rien rendu, rien lu)
@@ -312,6 +313,11 @@ describe("pureté, paie, AUS", () => {
     "src/modules/einsatzsteuerung/components/WochePruefen.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Machbarkeit au-dessus du résultat
     "src/modules/tagesbericht/components/TeamCockpit.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Tagesberichte (cockpitDaten().gesamt)
     "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Kraftstoff (Anfragen déjà lues)
+    "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx": ["ansicht/ausfuehrung/V2Ausfuehrung.jsx"],   // LOT E (18.12) : concept:v2_ausfuehrung_1218 (+ v2_dossier_1218), ausfuehrungDazu() AUS = null, rien lu (banc ausfuehrung-e ①)
+    "src/modules/planspiel1215/lesen/quartiere.js": ["kern/zeit.js"],   // PLANSPIEL-2 E5 (clé planspiel:quartiere_echt_1218 AUS) : lecteur pur des quartiers, berlinTeile seulement (pur, aucune lecture)
+    // Audit 10.4 · E-7 (V2-MZ, concept:v2_audit_10_4_1219 ; AUS : null, l'adresse n'est pas lue) : le cas arrivé de Mein Zwilling.
+    "src/modules/unterkunft/components/FallNacht.jsx": ["ansicht/mz/fallOrt.js"],   // « Bett prüfen » → la nuit du cas
+    "src/modules/material/components/FallEinheiten.jsx": ["ansicht/mz/fallOrt.js"],   // « Material bereitstellen » → les unités du cas
   };
   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
     const treffer = [];

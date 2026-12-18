@@ -995,7 +995,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/repository.js:673",
-     "quoi": "aucune cloche à la Prüfung : le Nachtrag erfasst attend qu'on le trouve dans la liste",
+     "quoi": "keine Glocke an die Prüfung: der erfasste Nachtrag wartet darauf, in der Liste gefunden zu werden",
      "devrait": true
     }
    ],
@@ -1173,7 +1173,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/components/LvDbPanel.jsx:211",
-     "quoi": "EP zur Freigabe : seulement un avis à l'écran, aucune cloche à qui fixe le prix",
+     "quoi": "EP zur Freigabe: nur ein Hinweis auf dem Bildschirm, keine Glocke an die Person, die den Preis festlegt",
      "devrait": true
     }
    ],
@@ -1335,7 +1335,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/repository.js:533",
-     "quoi": "aucune cloche à la GF : une variante erfasst attend l'annahme sans qu'on le lui dise",
+     "quoi": "keine Glocke an die GF: eine erfasste Variante wartet auf Annahme, ohne dass es ihr gesagt wird",
      "devrait": true
     }
    ],
@@ -2017,7 +2017,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/projekte/repository.js:673",
-     "quoi": "nachtrag_erfasst puis nachtrag_pruefung / nachtrag_eingereicht",
+     "quoi": "nachtrag_erfasst, dann nachtrag_pruefung / nachtrag_eingereicht",
      "devrait": false
     },
     {
@@ -2256,7 +2256,7 @@
     }
    ],
    "ecran": "ProjektDokumentation src/modules/projekte/components/ProjektDokumentation.jsx:373",
-   "bouton": "« Dokumentation erzeugen » puis « Speichern » / « Neue Fassung speichern »",
+   "bouton": "« Dokumentation erzeugen » dann « Speichern » / « Neue Fassung speichern »",
    "declencheur": "clic",
    "suivants": [
     "projekte.projektDokuUnterschreiben"
@@ -2280,7 +2280,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/components/ProjektDokumentation.jsx:110",
-     "quoi": "les coordinateurs qui doivent signer ne sont pas prévenus",
+     "quoi": "die Koordinatoren, die unterschreiben müssen, werden nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -2448,7 +2448,7 @@
     {
      "type": "toast",
      "ou": "src/modules/projekte/components/ProjekteBereich.jsx:269",
-     "quoi": "Projekt angelegt / existe déjà",
+     "quoi": "Projekt angelegt / besteht schon",
      "devrait": false
     }
    ],
@@ -3271,7 +3271,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/repository.js:673",
-     "quoi": "aucune cloche : le Nachtrag erfasst attend qu'on l'envoie",
+     "quoi": "keine Glocke: der erfasste Nachtrag wartet darauf, gesendet zu werden",
      "devrait": true
     }
    ],
@@ -4050,7 +4050,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:349",
-     "quoi": "retour signé arrivé : aucune cloche, la liste attend",
+     "quoi": "unterschriebene Rückgabe eingegangen: keine Glocke, die Liste wartet",
      "devrait": true
     }
    ],
@@ -5060,7 +5060,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/smart/radarRepository.js:54",
-     "quoi": "aucun Verlauf ni cloche : la probe nourrit la Lage",
+     "quoi": "weder Verlauf noch Glocke: die Probe speist die Lage",
      "devrait": false
     }
    ],
@@ -5166,7 +5166,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/kontrolleErfassungSpeichern.js:50",
-     "quoi": "Mangel avec Frist au registre NK : aucune cloche au Verantwortlich ici (à vérifier dans nichtkonformitaeten.js)",
+     "quoi": "Mangel mit Frist im Register NK: hier keine Glocke an den Verantwortlichen (in nichtkonformitaeten.js zu prüfen)",
      "devrait": true
     }
    ],
@@ -5424,7 +5424,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projekte/components/NachtragTerrainKarte.jsx:41",
-     "quoi": "le projektmanager n'est pas prévenu que la confirmation est là (à vérifier dans nachtragTerrainRepository)",
+     "quoi": "der projektmanager wird nicht benachrichtigt, dass die Bestätigung da ist (in nachtragTerrainRepository zu prüfen)",
      "devrait": true
     }
    ],

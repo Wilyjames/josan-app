@@ -933,7 +933,7 @@
     {
      "type": "glocke",
      "ou": "supabase/migrations/20261130170200_psa_ausgabe_signatur.sql:262",
-     "quoi": "psa_ausgabe J+7 sans signature (cron psa-ausgabe-erinnern) ; retirée une fois signée",
+     "quoi": "psa_ausgabe T+7 ohne Unterschrift (Cron psa-ausgabe-erinnern); zurückgenommen, sobald unterschrieben",
      "devrait": false
     }
    ],
@@ -977,7 +977,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/psaAusgabeBestand.js:123",
-     "quoi": "aucune cloche au MA dont la remise disparaît",
+     "quoi": "keine Glocke an den MA, dessen Ausgabe verschwindet",
      "devrait": true
     }
    ],
@@ -1230,7 +1230,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/repository.js:622",
-     "quoi": "aucune cloche à la Disposition quand une règle Plansperre durcit (hommes nouvellement bloqués)",
+     "quoi": "keine Glocke an die Disposition, wenn eine Plansperre-Regel strenger wird (neu gesperrte Personen)",
      "devrait": true
     }
    ],
@@ -1421,7 +1421,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/verwaltung/repository.js:870",
-     "quoi": "dokument_erfasst / dokument_geaendert (médical sans type ni échéance)",
+     "quoi": "dokument_erfasst / dokument_geaendert (medizinisch, ohne Typ und ohne Ablauf)",
      "devrait": false
     },
     {
@@ -1564,7 +1564,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/wiederhergestelltGlocke.js:37",
-     "quoi": "retire dokument-geloescht:<id> chez le MA (clé verwaltung:wiederhergestellt_glocke_1121)",
+     "quoi": "nimmt dokument-geloescht:<id> beim MA zurück (Schalter verwaltung:wiederhergestellt_glocke_1121)",
      "devrait": false
     }
    ],
@@ -1616,7 +1616,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/nichtPlanbarRueckzug.js:55",
-     "quoi": "retrait nicht-planbar:* quand l'homme n'est plus bloqué (clé AUS)",
+     "quoi": "Rücknahme nicht-planbar:*, wenn die Person nicht mehr gesperrt ist (Schalter AUS)",
      "devrait": false
     },
     {
@@ -1762,13 +1762,13 @@
     {
      "type": "verlauf",
      "ou": "src/modules/verwaltung/repository.js:1263",
-     "quoi": "mitarbeiter_entfernt (+ une ligne par pièce archivée)",
+     "quoi": "mitarbeiter_entfernt (+ eine Zeile je archiviertem Dokument)",
      "devrait": false
     },
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/repository.js:1263",
-     "quoi": "aucune cloche à la Verwaltung/Lohn qu'un départ a été exécuté (seules les branches voisines sonnent)",
+     "quoi": "keine Glocke an Verwaltung/Lohn, dass ein Austritt ausgeführt wurde (nur die benachbarten Zweige klingeln)",
      "devrait": true
     }
    ],
@@ -1818,7 +1818,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/repository.js:1911",
-     "quoi": "schulung-angekuendigt:<id>[:<ma>] → ma:<id> ou ma:* (avec lieu, langue du MA) + conflits de Schichten rendus à l'écran",
+     "quoi": "schulung-angekuendigt:<id>[:<ma>] → ma:<id> oder ma:* (mit Ort, Sprache des MA) + Konflikte mit Schichten auf dem Bildschirm",
      "devrait": false
     },
     {
@@ -1830,7 +1830,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/repository.js:1911",
-     "quoi": "aucune cloche à l'Einsatzleitung quand la Schulung tombe sur des Schichten déjà posées (seul l'écran de la Verwaltung le dit)",
+     "quoi": "keine Glocke an die Einsatzleitung, wenn die Schulung auf schon gesetzte Schichten fällt (nur der Bildschirm der Verwaltung sagt es)",
      "devrait": true
     }
    ],
@@ -1955,7 +1955,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/repository.js:2119",
-     "quoi": "aucune cloche au MA dont le solde de congé change à la main",
+     "quoi": "keine Glocke an den MA, dessen Urlaubssaldo von Hand geändert wird",
      "devrait": true
     }
    ],
@@ -2279,7 +2279,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/repository.js:2515",
-     "quoi": "aucune cloche aux MA dont le report tombe, ni à la Verwaltung",
+     "quoi": "keine Glocke an die MA, deren Übertrag verfällt, und nicht an die Verwaltung",
      "devrait": true
     }
    ],
@@ -2362,7 +2362,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/repository.js:2708",
-     "quoi": "aucune cloche à l'Einsatzleitung quand un document « abgelaufen » rend un homme nicht planbar",
+     "quoi": "keine Glocke an die Einsatzleitung, wenn ein « abgelaufenes » Dokument eine Person nicht planbar macht",
      "devrait": true
     }
    ],
@@ -2934,7 +2934,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/repository.js:3807",
-     "quoi": "nicht_planbar → ma:<id> (wichtig) pour chaque homme nouvellement bloqué",
+     "quoi": "nicht_planbar → ma:<id> (wichtig) für jede neu gesperrte Person",
      "devrait": false
     },
     {
@@ -3165,7 +3165,7 @@
     "D4.verwaltung.nachweisAblauf"
    ],
    "weiter_extern": [
-    "Lohn — à disséquer après décision de la Chefin : la fiche nourrit la paie (Stammdaten)"
+    "Lohn — zu zerlegen nach Entscheidung der Chefin: die Akte speist den Lohn (Stammdaten)"
    ],
    "trous": [
     "Aucun signal « nouvel homme » vers l'Einsatzleitung ni vers la demande des pièces Pflicht : brancher dokumentAnfordern sur la création de fiche",
@@ -3786,7 +3786,7 @@
    },
    "kette": "rien ne le démarre",
    "weiter_extern": [
-    "Lohn — à disséquer après décision de la Chefin : les heures de Schulung (stundenProTag) partent vers la paie",
+    "Lohn — zu zerlegen nach Entscheidung der Chefin: die Schulungsstunden (stundenProTag) gehen in den Lohn",
     "avis au MA et lecture des conflits du plan (repository.js:1911)"
    ],
    "trous": [],
@@ -4002,7 +4002,7 @@
    },
    "kette": "rien ne le démarre (veilleur sans niveau)",
    "weiter_extern": [
-    "Lohn — à disséquer après décision de la Chefin : le compte de congé alimente la paie"
+    "Lohn — zu zerlegen nach Entscheidung der Chefin: das Urlaubskonto speist den Lohn"
    ],
    "trous": [
     "urlaubEinheitUmstellen n'a aucun appelant ; écriture sans h3RegisterGeprueft (urlaubEinheitSchreiben.js:80)"
@@ -4439,7 +4439,7 @@
     "D4.verwaltung.psaAusgabe"
    ],
    "weiter_extern": [
-    "Statistik : le coût psa_kleidung entre dans la répartition"
+    "Statistik: die Kosten psa_kleidung gehen in die Verteilung ein"
    ],
    "trous": [
     "Sous-seuil sans signal ni proposition de commande"
@@ -4780,7 +4780,7 @@
    },
    "kette": "un seul geste qui porte dix branches (cascade)",
    "weiter_extern": [
-    "Lohn — à disséquer après décision de la Chefin : Austritt → papiers et dernier salaire",
+    "Lohn — zu zerlegen nach Entscheidung der Chefin: Austritt → Papiere und letzter Lohn",
     "branches Fuhrpark, Fahrgemeinschaft, Unterkunft, Material (hors lot)"
    ],
    "trous": [

@@ -788,7 +788,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projektierung/components/PlanungAusSipla.jsx:67",
-     "quoi": "personne (Teamleiter, Dispo) n'est averti qu'une Schicht sans personnel est née",
+     "quoi": "niemand (Teamleiter, Dispo) wird benachrichtigt, dass eine Schicht ohne Personal entstanden ist",
      "devrait": true
     }
    ],
@@ -886,7 +886,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/projektierung/besetzungAbgleich.js:167",
-     "quoi": "besetzungMeldungen prépare meldung:besetzung:* vers dispo:* ; l'envoi se fait hors lot (ProjektierungAnschluss), pas au geste",
+     "quoi": "besetzungMeldungen bereitet meldung:besetzung:* an dispo:* vor; das Senden geschieht außerhalb des Pakets (ProjektierungAnschluss), nicht bei der Geste",
      "devrait": true
     }
    ],

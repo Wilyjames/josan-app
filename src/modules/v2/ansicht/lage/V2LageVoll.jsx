@@ -20,22 +20,22 @@ import { useLeser } from "../../anschluss/leserHook.js";
 import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";
 import { MODI, SIMULATION_BAND, perimeterListe, einsatzListe, entscheidung, kette7, offeneSchichten, kennzahlen, zeitleiste, experte } from "./modell.js";
 import { kopieVerdikte, simulationVerdikte, KOPIE_JETZT, KOPIE_STAND } from "./kopie.js"; import { useListeKarte } from "../karte/ListeKarte.jsx";   /* C2-LISTE-KARTE : Liste ↔ Karte (concept:v2_liste_karte_1219 ; AUS : rien) */
-import { V2L_CSS } from "./stil.js";
+import { V2L_CSS } from "./stil.js"; import { stempelDazu, quellenKopfDazu } from "../../quellen/montage.jsx"; import { wocheDazu, folgeDazu, quellenPruefenDazu } from "../lagekopf/LageKopfDetails.jsx"; import { lageGestenDazu } from "../lagegesten/LageGesten.jsx"; import { useLageUmfang, umfangQuelleDazu, umfangTextDazu, umfangWahlDazu } from "../umfang/LageUmfang.jsx";   /* QUELLEN L1 (concept:v2_lage_kopf_details_1218 ; AUS : rien) */   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 const SIM = <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M6 8h8M6 11h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>;
 
 /** La vue (pure pour les tests : tout arrive par props). */
-export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", onGehZu = null, dossierAn = false, startModus = "prognose" }) {
+export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", onGehZu = null, dossierAn = false, startModus = "prognose", profil = "" }) {
   const [modus, setModus] = useState(startModus);
-  const [baustelle, setBaustelle] = useState("");
+  const [baustelle, setBaustelle] = useState(""); const umf = useLageUmfang(profil, perimeterListe(quelle.verdikte));   // QUELLEN H (concept:v2_lage_umfang_1218 ; AUS : { an: false })
   const [wahl, setWahl] = useState(null);
   const [liste69, setListe69] = useState(null);
   const [dossier, setDossier] = useState(false); const lk = useListeKarte();
   const sim = modus === "simulation";
-  const q = sim ? { verdikte: simulationVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND, kopf: null, quellen: {} } : quelle;
+  const q = sim ? { verdikte: simulationVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND, kopf: null, quellen: {} } : umfangQuelleDazu(quelle && Array.isArray(quelle.verdikte) ? quelle : { ...(quelle || {}), verdikte: [], ungelesen: true }, umf);   // NULL-STATT-0 (TERRAIN) : sans liste de verdicts, « nicht gelesen » et non un plantage
   const k = useMemo(() => lageKopf(kette), [kette]);
   const liste = useMemo(() => einsatzListe(q.verdikte, { modus, jetzt: q.jetzt, baustelle }), [q, modus, baustelle]);
-  const alle = liste.gruppen.flatMap((g) => g.eintraege);
+  const alle = liste.gruppen.flatMap((g) => g.eintraege); const lageGelesen = !q.ungelesen && (q.kopie === true || (q.quellen || {}).Wochenplan === "gelesen");   // QUELLEN NULL-STATT-0 (18.12) : Lage non lue → « nicht gelesen », jamais « 0 » ; le vrai 0 reste quand c'est lu
   const gewaehlt = alle.find((v) => v.id === wahl) || alle[0] || null;
   const e = entscheidung(gewaehlt, { jetzt: q.jetzt });
   const glieder = useMemo(() => kette7(kette, q.verdikte), [kette, q]);
@@ -43,7 +43,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
   const kz = useMemo(() => kennzahlen(q.verdikte), [q]);
   const leiste = useMemo(() => zeitleiste(q.verdikte, { jetzt: q.jetzt, bis: q.bis }), [q]);
   const ex = experte({ kopf: q.kopf, quellen: q.quellen, verdikte: q.verdikte, kopie: q.kopie, stand: q.stand });
-  const orte = perimeterListe(quelle.verdikte);
+  const orte = perimeterListe((quelle && quelle.verdikte) || []);
   const zeig69 = liste69 && offen.gelesen ? offen.offen.filter((s) => liste69 === "alle" || s.ueberfaellig) : null;
   return (
     <section className="v2e v2l" aria-label={tt("Lage")} data-anker="v2.lage.voll" data-modus={modus}>
@@ -53,7 +53,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
         <div className="v2l-kopf">
           <div className="v2e-stapel" style={{ gap: ".25rem" }}>
             <p className="v2e-ueber">{tt("Lage")}</p>
-            <div className="v2l-meta"><span data-v2l-stand="">{tt("Stand")}: {q.stand}</span><span>{tt("Umfang")}: {baustelle ? `${tt("Baustelle")} ${baustelle}` : tt("Unternehmen")}</span></div>
+            <div className="v2l-meta"><span data-v2l-stand="">{tt("Stand")}: {q.stand}</span><span>{tt("Umfang")}: {umfangTextDazu(umf, baustelle ? `${tt("Baustelle")} ${baustelle}` : tt("Unternehmen"))}</span>{wocheDazu(q.jetzt)}{quellenKopfDazu(q.quellen, { kopie: q.kopie })}</div>
           </div>
           <div className="v2l-seg" role="group" aria-label={tt("Ansicht")}>
             {MODI.map((m) => <button key={m.key} type="button" aria-pressed={modus === m.key} data-geste="v2l-modus" data-modus={m.key} onClick={() => { setModus(m.key); setWahl(null); }}>{tt(m.text)}</button>)}
@@ -61,21 +61,21 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
         </div>
         {sim ? <p className="v2l-sim" role="note" data-v2l-simulation="">{SIM}{tt(SIMULATION_BAND)}</p> : null}
         {q.kopie ? <><KopieBand /><ArbeitsstandMarke stand="kopie" /></> : null}
-        <details className="v2l-umfang"><summary>{tt("Umfang")}: {baustelle || tt("Unternehmen")}</summary>
+        {umfangWahlDazu(umf, <details className="v2l-umfang"><summary>{tt("Umfang")}: {baustelle || tt("Unternehmen")}</summary>
           <div className="v2l-chips" role="group" aria-label={tt("Umfang")}>
             <button type="button" className="v2l-chip" aria-pressed={!baustelle} onClick={() => setBaustelle("")}>{tt("Unternehmen")}</button>
             {orte.map((o) => <button key={o} type="button" className="v2l-chip" aria-pressed={baustelle === o} data-geste="v2l-umfang" onClick={() => setBaustelle(o)}>{tt("Baustelle")} {o}</button>)}
           </div>
-        </details>
+        </details>)}
         <div className="v2e-top">
           <div className="v2e-stapel">
             <p className="v2e-satz" data-v2-satz="" {...(k.gemessen ? {} : { "data-ton": "ungemessen" })}>{tt(k.satz)}</p>
-            <p className="v2e-leise"><span className="v2e-zahl">{tt(k.zahl)}</span> · {k.quote === "nicht gemessen" ? tt("nicht gemessen") : k.quote} · {tt("davon fällig")}: <span data-v2l-faellig="">{tt(offen.gelesen ? offen.faellig : "nicht gelesen")}</span></p>
+            <p className="v2e-leise"><span className="v2e-zahl">{tt(k.zahl)}</span> · {k.quote === "nicht gemessen" ? tt("nicht gemessen") : k.quote} · {tt("davon fällig")}: <span data-v2l-faellig="">{tt(offen.gelesen ? offen.faellig : "nicht gelesen")}</span>{folgeDazu(glieder)}</p>
           </div>
           <div className="v2e-reihe">
             {onGehZu ? <button type="button" className="v2e-knopf" data-haupt="" data-geste="v2-schichten-pruefen" onClick={() => onGehZu({ view: "unbest", anker: null })}>{tt("Schichten prüfen")}</button> : null}
             <button type="button" className="v2e-knopf" aria-pressed={liste69 === "alle"} data-geste="v2l-offen" disabled={!offen.gelesen} title={offen.gelesen ? undefined : tt("Offene Schichten noch nicht gelesen")} onClick={() => setListe69(liste69 === "alle" ? null : "alle")}>{tt("Offene Schichten")}</button>
-            <button type="button" className="v2e-knopf" aria-pressed={liste69 === "ueberfaellig"} data-geste="v2l-ueberfaellig" disabled={!offen.gelesen} title={offen.gelesen ? undefined : tt("Offene Schichten noch nicht gelesen")} onClick={() => setListe69(liste69 === "ueberfaellig" ? null : "ueberfaellig")}>{tt("Überfällige")}{offen.gelesen ? ` · ${offen.ueberfaellig}` : ""}</button>
+            <button type="button" className="v2e-knopf" aria-pressed={liste69 === "ueberfaellig"} data-geste="v2l-ueberfaellig" disabled={!offen.gelesen} title={offen.gelesen ? undefined : tt("Offene Schichten noch nicht gelesen")} onClick={() => setListe69(liste69 === "ueberfaellig" ? null : "ueberfaellig")}>{tt("Überfällige")}{offen.gelesen ? ` · ${offen.ueberfaellig}` : ""}</button>{lageGestenDazu({ eintraege: alle, setWahl, dossierAn, setDossier })}{/* QUELLEN L2 (concept:v2_lage_gesten_1218 ; AUS : rien) */}
           </div>
         </div>
         {zeig69 ? (zeig69.length ? <ul className="v2l-offen" data-v2l-liste69={liste69}>{zeig69.map((s) => (
@@ -86,11 +86,11 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
 
       <div className="v2l-raster">
         <div className="v2e-karte" data-v2l-einsaetze="">
-          <div className="v2l-kopf"><h3>{tt("Einsätze")}</h3><span className="v2e-leise">{liste.gesamt} · {tt(MODI.find((m) => m.key === modus).text)}</span>{lk.knopf}</div>
-          {liste.leer ? <p className="v2l-leer">{tt(modus === "festgestellt" ? "Noch kein Einsatz begonnen in diesem Umfang." : "Kein Einsatz in diesem Umfang.")}</p> : null}
+          <div className="v2l-kopf"><h3>{tt("Einsätze")}</h3>{quellenPruefenDazu(alle, setWahl, { gelesen: !!q.kopie || (q.quellen || {}).Wochenplan === "gelesen" })}<span className="v2e-leise" data-v2l-gesamt="">{lageGelesen ? liste.gesamt : tt("nicht gelesen")} · {tt(MODI.find((m) => m.key === modus).text)}</span>{lk.knopf}</div>
+          {liste.leer ? <p className="v2l-leer">{tt(!lageGelesen ? "Einsätze nicht gelesen: der Wochenplan ist noch nicht geladen." : modus === "festgestellt" ? "Noch kein Einsatz begonnen in diesem Umfang." : "Kein Einsatz in diesem Umfang.")}</p> : null}
           {lk.karte ? lk.ansicht(liste, { gewaehlt, waehle: setWahl }) : liste.gruppen.map((g) => (
             <div key={g.key} className="v2l-gruppe" data-gruppe={g.key}>
-              <h4>{tt(g.text)} <span className="v2l-zahl" data-v2l-zaehler={g.key}>{g.eintraege.length}</span></h4>
+              <h4>{tt(g.text)} <span className="v2l-zahl" data-v2l-zaehler={g.key}>{lageGelesen ? g.eintraege.length : tt("nicht gelesen")}</span></h4>
               {g.eintraege.map((v) => (
                 <button key={v.id} type="button" className="v2l-zeile" aria-pressed={!!gewaehlt && gewaehlt.id === v.id} data-geste="v2l-einsatz" data-verdikt={v.id} onClick={() => setWahl(v.id)}>
                   <VerdiktChip v={v} />
@@ -113,7 +113,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
               <dt>{tt("Reihenfolge")}</dt><dd>{tt(e.regel || "—")}</dd>
             </dl>
             {e.gruende.length ? <details><summary>{tt("Warum?")} ({e.gruende.length})</summary><ul>{e.gruende.map((x) => <li key={x}>{tt(x)}</li>)}</ul></details> : null}
-            <div className="v2e-quellen">{e.quellen.map((x) => <span key={x.k} className="v2e-chip" data-gelesen={x.s === "gelesen" ? "ja" : "nein"}>{tt(x.k)}: {tt(x.s)}</span>)}</div>
+            <div className="v2e-quellen">{e.quellen.map((x) => <span key={x.k} className="v2e-chip" data-gelesen={x.s === "gelesen" ? "ja" : "nein"}>{tt(x.k)}: {tt(x.s)}</span>)}</div>{stempelDazu(e.quellen, { kopie: q.kopie })}
             {dossierAn ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-haupt="" aria-expanded={dossier} data-geste="v2l-varianten" onClick={() => setDossier(!dossier)}>{tt(dossier ? "Varianten schließen" : "Varianten öffnen")}</button></div> : null}
           </> : <p className="v2l-leer">{tt("Kein Einsatz ausgewählt.")}</p>}
         </aside>
@@ -121,14 +121,14 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
       {dossier && dossierAn ? <V2Dossier zu={() => setDossier(false)} /> : null}
 
       <div className="v2e-karte">
-        <h3>{tt("Kennzahlen")}</h3>
+        <h3>{tt("Kennzahlen")}</h3>{stempelDazu({ Wochenplan: (q.quellen || {}).Wochenplan || "nicht gelesen" }, { kopie: q.kopie })}
         <div className="v2l-kz">{kz.map((x) => <div key={x.key} data-v2l-kz={x.key}><span className="v2e-leise">{tt(x.name)}</span><b>{tt(x.wert)}</b>{x.basis ? <small>{tt(x.basis)}</small> : null}</div>)}</div>
         <h3>{tt("Kette der Stunde")}</h3>
         <ol className="v2l-kette">{glieder.map((g) => (
           <li key={g.nr} className="v2l-glied" data-glied={g.nr} data-gemessen={g.gemessen ? "ja" : "nein"}><span>{g.nr} · {tt(g.label)}</span><b>{tt(g.wert)}</b>{g.zusatz ? <span>{tt(g.zusatz)}</span> : null}</li>))}</ol>
         <h3>{tt("Zeitleiste")}</h3>
         <div className="v2l-leiste" role="list">{leiste.map((h) => (
-          <div key={h.key} role="listitem" data-key={h.key} data-gelesen={h.gelesen ? "ja" : "nein"} title={tt(h.genau)}><span>{tt(h.text)}</span><b>{h.anzahl == null ? tt("nicht gelesen") : `${h.anzahl} ${tt(h.anzahl === 1 ? "Einsatz" : "Einsätze")}`}</b></div>))}</div>
+          <div key={h.key} role="listitem" data-key={h.key} data-gelesen={h.gelesen ? "ja" : "nein"} title={tt(h.genau)}><span>{tt(h.text)}</span><b>{h.anzahl == null || !lageGelesen ? tt("nicht gelesen") : `${h.anzahl} ${tt(h.anzahl === 1 ? "Einsatz" : "Einsätze")}`}</b></div>))}</div>
         <details className="v2l-ex" data-v2l-experte=""><summary>{tt("Experte")}</summary>
           <dl className="v2l-dl"><dt>{tt("Version")}</dt><dd>{tt(ex.version)}</dd><dt>{tt("Fenster")}</dt><dd>{ex.fenster}</dd><dt>{tt("Stand")}</dt><dd>{ex.stand}</dd></dl>
           <p className="v2e-leise">{tt("Angewandte Regeln")}</p><ul>{ex.regeln.map((r) => <li key={r}>{tt(r)}</li>)}</ul>
@@ -152,5 +152,5 @@ export function V2LageVoll({ daten, faelle, heute, onGehZu = null }) {
     echt: () => { const tag = heuteIso(); const l = v2LageFuerLeser(stand, { heute: tag, leser }); const jetzt = Math.floor(Date.now() / 60000);
       return { verdikte: l.verdikte, kopie: false, jetzt, bis: null, stand: l.kopf ? l.kopf.datum : null, kopf: l.kopf, quellen: l.quellen || {} }; },
   }).daten, [an, stand, leser]);
-  return <LageVollAnsicht quelle={quelle} kette={r ? r.kette : null} einsaetze={r && Array.isArray(r.einsaetze) ? r.einsaetze : null} heute={heute} onGehZu={onGehZu} dossierAn={v2SichtbarFuerIch(V2_ECRAN_DOSSIER)} />;
+  return <LageVollAnsicht quelle={quelle} kette={r ? r.kette : null} einsaetze={r && Array.isArray(r.einsaetze) ? r.einsaetze : null} heute={heute} onGehZu={onGehZu} dossierAn={v2SichtbarFuerIch(V2_ECRAN_DOSSIER)} profil={leser && leser.profil} />;
 }

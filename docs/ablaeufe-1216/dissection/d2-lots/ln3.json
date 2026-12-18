@@ -445,7 +445,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/rechnungRepository.js:66",
-     "quoi": "« Rechnung einer Baustelle zugeordnet » à dispo:chefin et dispo:projektmanager (info, id déterministe)",
+     "quoi": "« Rechnung einer Baustelle zugeordnet » an dispo:chefin und dispo:projektmanager (info, feste id)",
      "devrait": false
     },
     {
@@ -678,7 +678,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "lnb n'est pas prévenu qu'une pièce qu'il examinait a été retirée (seule la cloche disparaît)",
+     "quoi": "lnb wird nicht benachrichtigt, dass ein Dokument, das er prüfte, zurückgezogen wurde (nur die Glocke verschwindet)",
      "devrait": true
     }
    ],
@@ -892,7 +892,7 @@
     {
      "type": "cloche",
      "ou": "",
-     "quoi": "un Zahlungseingang retiré n'est signalé à personne d'autre que l'écran",
+     "quoi": "ein zurückgenommener Zahlungseingang wird niemandem außer dem Bildschirm gemeldet",
      "devrait": true
     }
    ],
@@ -967,7 +967,7 @@
     {
      "type": "toast",
      "ou": "src/modules/ln/hooks.js:1269",
-     "quoi": "« Rechnung … → n Baustellen » + Kästen sans LN accepté exclus",
+     "quoi": "« Rechnung … → n Baustellen » + Kästen ohne angenommenen LN ausgeschlossen",
      "devrait": false
     }
    ],
@@ -1055,13 +1055,13 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/unterschriftAnfordern.js:41",
-     "quoi": "« Leistungsnachweis: Unterschrift fehlt » (wichtig) aux destinataires de la Fassung",
+     "quoi": "« Leistungsnachweis: Unterschrift fehlt » (wichtig) an die Empfänger der Fassung",
      "devrait": false
     },
     {
      "type": "verlauf",
      "ou": "",
-     "quoi": "aucune trace au Verlauf du geste manuel (seule l'action de bande écrit zwilling_band_gehandelt)",
+     "quoi": "keine Verlaufsspur der manuellen Geste (nur die Band-Aktion schreibt zwilling_band_gehandelt)",
      "devrait": true
     }
    ],
@@ -1148,7 +1148,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/zurUnterschrift.js:72",
-     "quoi": "« Leistungsnachweis zur Unterschrift » (wichtig) à chaque destinataire ma: de la Fassung",
+     "quoi": "« Leistungsnachweis zur Unterschrift » (wichtig) an jeden Empfänger ma: der Fassung",
      "devrait": false
     }
    ],
@@ -1224,7 +1224,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/postfachRepository.js:224",
-     "quoi": "« Woche dokumentarisch abgeschlossen » à chaque profil qui voit ln",
+     "quoi": "« Woche dokumentarisch abgeschlossen » an jedes Profil, das ln sieht",
      "devrait": false
     }
    ],
@@ -1308,7 +1308,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/postfachRepository.js:273",
-     "quoi": "réouverture annoncée aux profils ln",
+     "quoi": "Wiedereröffnung an die Profile ln gemeldet",
      "devrait": false
     }
    ],
@@ -1470,7 +1470,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/postfachRepository.js:368",
-     "quoi": "retrait annoncé aux profils ln",
+     "quoi": "Rücknahme an die Profile ln gemeldet",
      "devrait": false
     }
    ],
@@ -1547,7 +1547,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/components/LnPostfach.jsx:1106",
-     "quoi": "aucune cloche : l'exception n'est vue que par lnb",
+     "quoi": "keine Glocke: die Ausnahme sieht nur lnb",
      "devrait": true
     }
    ],
@@ -1754,7 +1754,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/ln/components/ZahlungseingangFeld.jsx:21",
-     "quoi": "aucune cloche : la Geschäftsführung n'apprend pas l'encaissement",
+     "quoi": "keine Glocke: die Geschäftsführung erfährt den Zahlungseingang nicht",
      "devrait": true
     }
    ],
@@ -1939,7 +1939,7 @@
     "brancher": "après l'import du registre (FinanzenView#upReg, App.jsx), calculer vorschlaegeAndereWochen + rechnungFehltAlleWochen et pousser une cloche à lnb"
    },
    "endSignal": {
-    "was": "cloche « Rechnung einer Baustelle zugeordnet » à chefin et projektmanager, RE posé au plan",
+    "was": "Glocke « Rechnung einer Baustelle zugeordnet » an chefin und projektmanager, RE im Plan gesetzt",
     "beleg": "src/modules/ln/rechnungRepository.js:66",
     "soll": ""
    },
@@ -1949,7 +1949,7 @@
     "erbt": "chaîne entière sous un curseur non appliqué ; le bereich « geld » ne couvre pas la Rechnungs-Zuordnung (supabase/migrations/20261214160100_geld_autopilot_lot2.sql:36 « RESTE HUMAIN »)"
    },
    "trous": [
-    "Aucun déclencheur à l'import du Rechnungsausgang : les Vorschläge et les Kästen « Rechnung fehlt » n'apparaissent qu'à l'ouverture de l'écran ; brancher un Wächter post-import avec cloche lnb.",
+    "Kein Auslöser beim Import des Rechnungsausgangs: die Vorschläge und die Kästen « Rechnung fehlt » erscheinen erst, wenn der Bildschirm im Browser geöffnet wird; einen Wächter nach dem Import mit Glocke an lnb anschließen.",
     "La cloche rechnung_zugeordnet ne lance rien chez chefin/projektmanager (info seulement) ; le Zahlungseingang reste un geste manuel sans événement (aucun lien Lexoffice/banque)."
    ]
   },

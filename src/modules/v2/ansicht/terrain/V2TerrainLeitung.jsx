@@ -17,7 +17,7 @@ import { terrainAn } from "./schalter.js";
 import { v2LageAn, v2WochenplanAn } from "../schalter.js";
 import { heuteKarten, zaehlungText } from "./leitungModell.js";
 import { useOnline } from "./netz.js";
-import { V2T_CSS } from "./stil.js";
+import { V2T_CSS } from "./stil.js"; import { stempelDazu } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 const ORTE = {
   lage: { wort: "In der Lage", sel: (id) => `[data-anker="v2.lage.kopf"] [data-verdikt="${id}"]`, an: v2LageAn },
@@ -63,6 +63,7 @@ export function TerrainLeitungKarten({ karten, kopie = false, online = true, onG
                     {k.nichtGelesen.map((q) => <span key={q} className="v2e-chip" data-gelesen="nein">{tt(q)}: {tt("nicht gelesen")}</span>)}
                   </div>
                 ) : null}
+                {stempelDazu({ Wochenplan: k.nichtGelesen.includes("Wochenplan") ? "nicht gelesen" : "gelesen", ...Object.fromEntries(k.nichtGelesen.map((q) => [q, "nicht gelesen"])) }, { kopie })}
                 <div className="v2t-gesten">
                   {k.zustand !== "bereit" && onGehZu ? <button type="button" className="v2e-knopf" data-haupt="" data-geste="v2-schichten-pruefen" onClick={() => onGehZu({ view: "unbest", anker: null })}>{tt("Schichten prüfen")}</button> : null}
                   {sprung ? <button type="button" className="v2e-knopf" data-geste="v2t-zum-verdikt" onClick={() => zumVerdikt(k.id, ort)}>{tt(sprung.wort)}</button> : null}

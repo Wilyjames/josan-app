@@ -1,0 +1,17 @@
+# concept:v2_vertraege_echt_1218 — V2 · contrats 16.3 sur leurs vrais appelants (lot G5 de l'AUDIT-16, fenêtre V2, 18.12.2026)
+
+**Clé** : `read_from["concept:v2_vertraege_echt_1218"] = "an"` — AUS par défaut. Lue par le client seulement (`src/modules/v2/anschluss/vertragEcht.js`).
+
+**Rückweg** : clé ≠ "an" → `v2Lage` (anschluss/lage.js) et `varianteRechnen` (ansicht/vergleich.js) rendent exactement les objets d'hier
+(banc : même JSON, champ ajouté retiré). Aucun serveur, aucune écriture, aucune paie.
+
+**Ce que fait la clé AN** (audit : `docs/plan-1217/audit/AUDIT-16.md`, G5) :
+- `v2Lage` porte `vertrag` : chaque engagement réel de la semaine montrée passe par le contrat « Engagement » et chaque source lue par le
+  contrat « Fait » (16.3 complet, `audit16.js vertragPruefen`). Rendu : combien contrôlés, combien complets, et par champ combien le
+  manquent. Aucun nom, aucun identifiant de personne, aucun montant. Un champ que l'app ne porte pas manque : c'est le constat.
+- `varianteRechnen` porte `abgleich` : le total des coûts est recalculé depuis ses postes et comparé (« la synthèse se réconcilie avec le
+  détail », 16.3 l. 1236). Le résultat est un mot, jamais un montant ; les montants restent filtrés hors profils Geld
+  (`fix:v2_geld_sicht_1218`, `sicht.js`). Un prix manquant → « Abgleich nicht gemessen ».
+- Aucun écran n'affiche encore ces champs (les écrans épinglés ne reçoivent aucune ligne) : ils sont dans les données que les écrans lisent.
+
+Bancs : `src/modules/v2/anschluss/__tests__/vertrag-echt-1218.test.js`.

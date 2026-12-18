@@ -10,7 +10,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { v2SichtbarFuerIch, V2_ECRAN_VERGLEICH } from "./schalter.js";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */
 import { vergleichRechnen, auswahlUmschalten } from "./vergleich.js"; import { mitStrategie } from "./inverse/StrategieGF.jsx"; import { mitChoix } from "./choix/Choix.jsx";   /* C2-INVERSE (8.5) puis C2-ECRAN-CHOIX (7.5 + 8.2, concept:v2_ecran_choix_1219) : AUS = le même élément ; aucune ligne ajoutée */
-import { PLAENE } from "./kriseWelt.js"; import { mitBerichtZeile } from "./berichtZeile.jsx";   /* C2-AUDIT-RESTE : concept 2.4 (concept:v2_audit_reste_1219 ; AUS : les mêmes lignes) */
+import { PLAENE } from "./kriseWelt.js"; import { trancheVergleichDazu } from "./tranchevgl/TrancheVergleich.jsx"; import { mitBerichtZeile } from "./berichtZeile.jsx";   /* C2-AUDIT-RESTE : concept 2.4 (concept:v2_audit_reste_1219 ; AUS : les mêmes lignes) */
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtVergleich } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
 
 const ng = (t = "nicht gemessen") => <span className="v2e-ng">{tt(t)}</span>;
@@ -57,7 +57,7 @@ function Inhalt() {
           </div>
         ))}
       </div>
-      <p className="v2e-leise">{tt("Ein Preis steht hier nur, wenn die App ihn kennt (Bett: Preis pro Nacht). Für Verstärkung und Mietwagen gibt es in der App keinen Preis: „nicht gemessen“, nie geschätzt. Josan bucht nie selbst.")}</p>
+      <p className="v2e-leise">{tt("Ein Preis steht hier nur, wenn die App ihn kennt (Bett: Preis pro Nacht). Für Verstärkung und Mietwagen gibt es in der App keinen Preis: „nicht gemessen“, nie geschätzt. Josan bucht nie selbst.")}</p>{trancheVergleichDazu()}{/* QUELLEN K4 (concept:v2_vergleich_tranche_1218 ; AUS : rien) */}
     </section>
   );
 }

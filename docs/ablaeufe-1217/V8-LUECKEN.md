@@ -204,7 +204,7 @@ GÉNÉRÉ par `scripts/vernetzung/luecken-bauen.mjs` depuis `VERNETZUNG-ZUORDNUN
 | D2.ln.pruefung | 2 | E3 Glocke/Signal fehlt | Aucune règle n'accepte seule un LN conforme : la cloche ln-eingereicht attend un clic. |
 | D2.ln.pruefung | 3 | E1 Endsignal als Ereignis | ln.lnNeuZuordnen et ln.lnEntkoppeln ne préviennent pas l'Einsatzleitung ni la facturation. |
 | D2.ln.rechnung | 1 | E3 Glocke/Signal fehlt | Aucune suite automatique de la Rechnung vers le Zahlungseingang ; la cloche abrechenbar est AUS par défaut (clé ln:abrechenbar_glocke_1130). |
-| D2.ln.rechnungBestaetigen | 1 | E2 Server-Takt | Aucun déclencheur à l'import du Rechnungsausgang : les Vorschläge et les Kästen « Rechnung fehlt » n'apparaissent qu'à l'ouverture de l'écran ; brancher un Wächter post-import avec cloche lnb. |
+| D2.ln.rechnungBestaetigen | 1 | E2 Server-Takt | Kein Auslöser beim Import des Rechnungsausgangs: die Vorschläge und die Kästen « Rechnung fehlt » erscheinen erst, wenn der Bildschirm im Browser geöffnet wird; einen Wächter nach dem Import mit Glocke an lnb anschließen |
 | D2.ln.rechnungBestaetigen | 2 | E3 Glocke/Signal fehlt | La cloche rechnung_zugeordnet ne lance rien chez chefin/projektmanager (info seulement) ; le Zahlungseingang reste un geste manuel sans événement (aucun lien Lexoffice/banque). |
 | D2.ln.selbstHochladen | 1 | E1 Endsignal als Ereignis | Les boxes sœurs refusées (uebersprungen, src/modules/ln/managementRepository.js:1645) ne sont dites à personne. |
 | D2.ln.tankbeleg | 1 | E3 Glocke/Signal fehlt | Aucun weiter : la Freigabe n'enchaîne pas vers les coûts du chantier autrement que par la cloche au Kraftstoff. |
@@ -618,7 +618,7 @@ GÉNÉRÉ par `scripts/vernetzung/luecken-bauen.mjs` depuis `VERNETZUNG-ZUORDNUN
 | D4.stammdaten.parameter | 1 | E1 Endsignal als Ereignis | Aucune trace au Verlauf pour chefTel, zielStunden, social, PSA — brancher logEreignis. |
 | D4.stammdaten.planungNachVertrag | 1 | E1 Endsignal als Ereignis | « automatisch » affiché pour frei/toleranz (l.216) mais aucun geste ne se fait seul pour ueber. |
 | D4.stammdaten.schreibrechte | 1 | E1 Endsignal als Ereignis | Un changement de droits ne devrait jamais monter au-delà du niveau 2 : aucun plafond codé côté jumeau pour ce geste. |
-| D4.stammdaten.sperrregel | 1 | E1 Endsignal als Ereignis | aucune suite lancée par le code dans le catalogue ; la dissection nomme : Wochenplan : les MA nouvellement bloqués ne sont plus planifiables (hors lot) |
+| D4.stammdaten.sperrregel | 1 | E1 Endsignal als Ereignis | aucune suite lancée par le code dans le catalogue ; la dissection nomme : Wochenplan: die neu gesperrten MA sind nicht mehr planbar (außerhalb des Pakets) |
 | D4.stammdaten.vorschauHorizont | 1 | E1 Endsignal als Ereignis | Sans fix_gros1, aucune trace (l.1085). |
 | D4.verlauf.richtigstellen | 1 | E1 Endsignal als Ereignis | Aucun détecteur : la ligne fausse n'est trouvée qu'à la lecture humaine — brancher une comparaison avec les gestes de retour |
 | D4.verlauf.richtigstellen | 2 | E1 Endsignal als Ereignis | Aucun lecteur de niveau (domaine verw) dans le module verlauf |

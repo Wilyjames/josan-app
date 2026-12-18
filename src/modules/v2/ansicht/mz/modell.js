@@ -16,7 +16,7 @@
 //  Détail selon le rôle : la planification voit les raisons de personnel ; les autres métiers voient leurs raisons
 //  seulement. Jamais le motif privé d'une absence (filtré pour tous). La paie n'est pas lue ici (Lohn : rien).
 // ============================================================
-import { berlinTeile, schichtSegment } from "../../kern/index.js";
+import { berlinTeile, schichtSegment, tagVon } from "../../kern/index.js"; import { fallLink } from "../warum/modell.js"; import { verbUndErgebnis, nullStatt0 } from "./audit104.js";   // V2-MZ Lot C·B : le lien du cas, pour le module
 import { meinZwillingStand } from "../../propagation/benachrichtigung.js";
 import { passationAnlegen, rueckkehr } from "../../szenario/profile.js";
 import { eingabe as kopieEingabe, referenzVerdikte } from "../tranche172.js";
@@ -142,13 +142,13 @@ export function profilVonFunktion(f) {
 function aufgabeBauen(v, r, profil, jetzt, fuer = null) {
   const frist = v.segment && Number.isInteger(v.segment.von) ? v.segment.von : null;
   const { gruende, verborgen } = gruendeFuer(v, profil, r.schluessel || []);
-  const rest = Number.isInteger(frist) && Number.isInteger(jetzt) ? frist - jetzt : null;
+  const rest = Number.isInteger(frist) && Number.isInteger(jetzt) ? frist - jetzt : null; const ve = verbUndErgebnis(r);   // audit 10.4 E-5 (concept:v2_audit_10_4_1219 ; AUS : le verbe de la règle)
   return {
     key: `${v.id}|${r.profil}|${r.verb}`, verdiktId: v.id, kurz: v.kurz, zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || "", team: v.team || "",
-    profil: r.profil, verb: r.verb, was: r.was(v), ergebnis: r.ergebnis,
+    profil: r.profil, verb: ve.verb, was: r.was(v), ergebnis: ve.ergebnis,
     frist, fristText: frist != null ? `bis ${zeitpunktText(frist)}` : "Frist: nicht gemessen", restText: restText(frist, jetzt),
     ueberschritten: rest != null && rest < 0, dringend: rest != null && (rest < 0 || (rest <= DRINGEND_MIN && nm(v))),
-    unsicher: unsicherText(v), gruende, verborgen, quellen: { ...(v.quellen || {}) }, fuer,
+    unsicher: unsicherText(v), gruende, verborgen, quellen: { ...(v.quellen || {}) }, fuer, fallLink: fallLink(v), datum: v.datum || (frist != null ? tagVon(frist) : ""),   // Lot C·B : le cas et son jour, pour ouvrir le module en le gardant
   };
 }
 const ordnen = (a, b) => (b.dringend - a.dringend) || ((b.zustand === "nicht_moeglich") - (a.zustand === "nicht_moeglich"))
@@ -214,13 +214,13 @@ export function mzModell({ profile = [], verdikte = [], jetzt = null, vertretung
   const signale = [...alleAufgaben.map((a) => ({ an: { profil: "ich" }, zustand: "neu", handeln: "du" })), ...imBlick.map(() => ({ an: { profil: "ich" }, zustand: "neu", handeln: "andere" }))];
   const stand = meinZwillingStand(signale, "ich", { vollstaendigGelesen: !unvollstaendig || alleAufgaben.length > 0 });
   const nurLohn = meine.length > 0 && meine.every((p) => p === "lohn");
-  const leer = alleAufgaben.length ? null : {
+  const n0 = nullStatt0({ gelesen, meine, geteilt: imBlick.length }); const leer = alleAufgaben.length ? null : n0.leer || {   // QUELLEN null-statt-0 (concept:v2_audit_10_4_1219 ; AUS : {})
     text: "Keine eigene Aufgabe offen",
-    umfang: nurLohn ? UMFANG.lohn : `Geprüft: ${vs.length} ${vs.length === 1 ? "Einsatz" : "Einsätze"} ${echt ? "dieser Woche" : "auf der Kopie"} für ${meine.map((p) => PROFIL_NAME[p] || p).join(" · ") || "kein Profil"}.`,
+    umfang: nurLohn ? UMFANG.lohn : `Geprüft: ${vs.length} ${vs.length === 1 ? "Einsatz" : "Einsätze"} ${echt ? "dieser Woche" : "auf der Kopie"} für ${meine.map((p) => PROFIL_NAME[p] || p).join(" · ") || n0.profilText || "kein Profil"}.`,
     geteilt: imBlick.length,
   };
   return {
     profile: meine.map((p) => ({ id: p, name: PROFIL_NAME[p] || p })), echt: !!echt, satz: stand.text, eigene: alleAufgaben.length,
-    prioritaer, weitere, vertretungen, michVertreten, imBlick, leer, unvollstaendig, kopie: !echt, schreibt: false,
+    prioritaer, weitere, vertretungen, michVertreten, imBlick, leer, unvollstaendig, kopie: !echt, schreibt: false, ...(n0.eigeneText ? { eigeneText: n0.eigeneText } : {}),
   };
 }
