@@ -5,7 +5,7 @@
 --  Le niveau d'un Ablauf de paie est alors PLAFONNÉ À 3 par le serveur (« nach Ja ») : jamais un ordre de paie à 4 sans Ja,
 --  quel que soit le client. Le résultat dit « gedeckelt » quand le niveau demandé était plus haut. Hors paie : inchangé.
 --  Clé AUS : le même refus qu'hier (0A000). Aucune donnée écrite par la migration. Aucun calcul de paie touché.
---  Inverse exact : supabase/rollback/20261217202400_vernetzung_lohn_setzen_inverse.sql (le corps de 20261217120300).
+--  Inverse exact : supabase/rollback/20261217202400_vernetzung_paie_setzen_inverse.sql (le corps de 20261217120300).
 -- ============================================================
 
 create or replace function public.zwilling_ablauf_stufe_setzen(p_ablauf text, p_stufe int, p_grund text)

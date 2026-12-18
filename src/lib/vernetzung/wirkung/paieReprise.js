@@ -52,7 +52,7 @@ const VORSCHUSS = geld("Genehmigten Vorschuss vom Lohn abziehen", (c) => ({ id: 
 const MONAT_OEFFNEN = geld("Geschlossenen Lohnmonat wieder öffnen", (c) => ({ monat: txt(c.monat), grund: txt(c.grund) || GRUND, rolle: rolle(c) }),
   async (e) => { await (await abschluss()).oeffnen({ monat: e.monat, grund: e.grund, akteur: WER, rolle: e.rolle }); return { monat: e.monat }; });
 
-/** id du geste (wirkung/lohn.js, préfixe « lo ») → ce qu'il fait de plus qu'un signal. */
+/** id du geste (wirkung/paie.js, préfixe « lo ») → ce qu'il fait de plus qu'un signal. */
 export const LOHN_REPRISE = Object.freeze({
   // ---------- Freigabe ----------
   "lo.DL.lohn.freigabe.freigabeSperrenPruefen": lesen("Sperren der Lohn-Freigabe prüfen", FREIGABE,

@@ -4020,8 +4020,8 @@
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/vernetzung-wirkung-1217.md",
-   "migration": "20261217202300_vernetzung_lohn.sql",
-   "bemerkung": "18.12 (B, LOT 54 « Lohn reliée ») : garde du domaine lohn, lue par 20261217202300_vernetzung_lohn.sql (public.vernetzung_wirkung_an, EN PLUS de concept:vernetzung_1217 et vernetzung:ausfuehrer_1217 ; vernetzung_stufe lève le plafond 0 de la paie) et par le client (src/lib/vernetzung/lauf.js, stufe.js, ereignis.js). Aucun calcul de paie touché. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS)."
+   "migration": "20261217202300_vernetzung_paie.sql",
+   "bemerkung": "18.12 (B, LOT 54 « Lohn reliée ») : garde du domaine lohn, lue par 20261217202300_vernetzung_paie.sql (public.vernetzung_wirkung_an, EN PLUS de concept:vernetzung_1217 et vernetzung:ausfuehrer_1217 ; vernetzung_stufe lève le plafond 0 de la paie) et par le client (src/lib/vernetzung/lauf.js, stufe.js, ereignis.js). Aucun calcul de paie touché. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS)."
   }
  ]
 }

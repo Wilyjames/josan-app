@@ -4,11 +4,11 @@
 --  vernetzung:ausfuehrer_1217 (comme les 10 autres domaines).
 --  ① public.vernetzung_wirkung_an : + le domaine lohn (corps de 20261217120500, une branche ajoutée). Clé AUS → false, comme hier.
 --  ② public.vernetzung_stufe : le plafond 0 « lohn » ne tient plus quand la paie est reliée (clé AN) — le plafond d'un pas de
---     paie est alors celui de son geste (src/lib/vernetzung/wirkung/lohn.js : argent ou envoi 3, « nur nach Ja » ; lecture 4 ;
+--     paie est alors celui de son geste (src/lib/vernetzung/wirkung/paie.js : argent ou envoi 3, « nur nach Ja » ; lecture 4 ;
 --     porte d'objet 2) ; zwilling_auftrag_anlegen (inchangée) refuse toujours un ordre au-dessus du niveau réglé. Corps de
 --     20261217120300, une ligne changée. Clé AUS → le même résultat qu'hier, à la valeur près.
 --  AUCUNE donnée écrite, AUCUN niveau changé (la Chefin règle la paie dans le Planspiel ; un Ablauf de paie sans ligne
---  reste « Standard » 1). AUCUN calcul de paie touché. Inverse exact : supabase/rollback/20261217202300_vernetzung_lohn_inverse.sql.
+--  reste « Standard » 1). AUCUN calcul de paie touché. Inverse exact : supabase/rollback/20261217202300_vernetzung_paie_inverse.sql.
 -- ============================================================
 
 create or replace function public.vernetzung_wirkung_an(p_domaene text)

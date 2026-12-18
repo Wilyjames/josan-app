@@ -1,5 +1,5 @@
 -- ============================================================
---  INVERSE de 20261217202300_vernetzung_lohn (LOT 54) : les corps d'avant, à l'octet — vernetzung_wirkung_an de
+--  INVERSE de 20261217202300_vernetzung_paie (LOT 54) : les corps d'avant, à l'octet — vernetzung_wirkung_an de
 --  20261217120500 (sans le domaine lohn) et vernetzung_stufe de 20261217120300 (plafond 0 de la paie). Aucune donnée.
 -- ============================================================
 

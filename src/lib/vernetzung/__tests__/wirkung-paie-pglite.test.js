@@ -1,5 +1,5 @@
 // ============================================================
-//  LOT 54 « Lohn reliée » (18.12.2026, B) — 20261217202300_vernetzung_lohn.sql dans le monde PGlite (toutes les migrations,
+//  LOT 54 « Lohn reliée » (18.12.2026, B) — 20261217202300_vernetzung_paie.sql dans le monde PGlite (toutes les migrations,
 //  202300 jouée à la main).
 //   ⓪ avant 202300 et clé AUS après : vernetzung_wirkung_an('lohn') faux ; la paie garde son plafond 0 ; un ordre de paie : 55000 ;
 //      les autres domaines et le niveau d'un Ablauf hors paie : le même résultat, à l'octet ;
@@ -15,8 +15,8 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
 import { ABLAUF_DOMAENE } from "../domaenen.gen.js";
 
-const MIG = "supabase/migrations/20261217202300_vernetzung_lohn.sql";
-const INV = "supabase/rollback/20261217202300_vernetzung_lohn_inverse.sql";
+const MIG = "supabase/migrations/20261217202300_vernetzung_paie.sql";
+const INV = "supabase/rollback/20261217202300_vernetzung_paie_inverse.sql";
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const J = (x) => JSON.stringify(x);
 const LOHN = "DL.lohn.freigabe";
@@ -41,7 +41,7 @@ const daten = async () => J(await q("select (select count(*)::int from public.zw
 let VORHER, BILD;
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: ["20261217202300_vernetzung_lohn.sql"] });
+  db = await weltAufbauen({ ohne: ["20261217202300_vernetzung_paie.sql"] });
   await schalter("zwilling:regler_1213", "an");
   for (const k of ["concept:vernetzung_1217", "vernetzung:ausfuehrer_1217", "vernetzung:kette_1217", "vernetzung:wirkung_verw_1217"]) await schalter(k, "an");
   VORHER = await koerper();
