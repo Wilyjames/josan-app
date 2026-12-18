@@ -1,4 +1,4 @@
-# PLANSPIEL-3 — état (23:15 UTC, 18.12.2026)
+# PLANSPIEL-3 — état (23:55 UTC, 18.12.2026)
 - Branche reprise/planspiel3-profile-1218 (depuis pose-1217-k ; fusionne reprise/planspiel2-innen-1218 @ 8b2c4df3fe pour _innen.js).
 - LOT 1 180fba0e6e : intérieur des 16 profils (lesen/innen/profil/**, kw.js).
 - LOT 2 887cfbde8f : intérieur Mitarbeiter (lesen/innen/mitarbeiter.js).
@@ -28,3 +28,6 @@
 - En cours : E8 part génération (docs/planspiel-1215/** + app-bauen.mjs, accord PLANSPIEL 22:28, branche reprise/planspiel3-e8b-1218) — relevé navigateur scripts/planspiel-1218/maquette-sichtbar.mjs de ce que la ville montre encore (« Übungswelt », « erfunden »).
 - E8b : reprise/planspiel3-e8b-1218 6ea37ce4a6 (relevé maquette-sichtbar : 0 texte de la maquette visible, 3 scènes ; aucune correction du générateur, AUS = paquet à l'octet ; 2e paquet refusé par COORD) → 67b698fb5f (banc maquette-sichtbar-1218, 2/2 UTC + Berlin).
 - COUVERTURE : reprise/planspiel3-abdeckung-1218 851f251fe0 — scripts/planspiel-1218/innen-abdeckung.mjs → docs/plan-1217/innen-abdeckung/ (74 éléments chefin, 73 einsatzleiter, mitarbeiter sans onglet). Bouché : 9 lecteurs suivent le curseur KW (opt.kw, standKw dans kw.js), stand.quellen sur Baustelle/aperçu/Mitarbeiter/Profil. Reste : 19 lignes PLANSPIEL-2 (ses 6 lecteurs sans KW), 1 PLANSPIEL (bau.1c36798f), 34 sources jamais passées par host/innen.js#innenQuellen (PLANSPIEL). Bancs 39/39 UTC + Berlin ; build factice 156 assets, 0 hôte réel.
+- F43 (relecture compte 2) : reprise/planspiel3-f43-1218 e862459bef — B1 MA ne compte que lui, B2 MA ne voit que lui sur sa Baustelle, B3 garde d'absence commune (_innen.js, PLANSPIEL-2), B4 homonymes sans id deviné ; banc C2 8/8 sans .fails (B5 PLANSPIEL-2) ; 57/57 UTC + Berlin.
+- q9 ② : reprise/pose-m-q9-p3-1218 b1c98ba0d1 (_spezial.js → var(--fs-*)) ; reste q9 hors de mes fichiers (host/design.js, innenSchicht.jsx, ansicht/stil.js).
+- COUVERTURE : reprise/planspiel3-abdeckung-1218 2de4703080 (fusion f43 + planspiel2-kw-leser ddaa7e6a87) ; profil.jsx « nicht gelesen » au lieu de 0 ; 1 trou restant (bau.1c36798f, hôte) ; 63/63 UTC + Berlin ; build factice 156 assets, 0 hôte réel.

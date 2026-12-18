@@ -23,7 +23,7 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 15 | reprise/planspiel2-kw-leser-1218 | ddaa7e6a87 | PLANSPIEL-2 | 6 lecteurs KW |
 | 16 | reprise/planspiel2-f43-1218 | 596332e33f | PLANSPIEL-2 | contenu dans 17 (ne pas fusionner seul) |
 | 17 | reprise/planspiel3-f43-1218 | e862459bef | PLANSPIEL-3 | garde commune _innen.js |
-| 18 | reprise/planspiel3-abdeckung-1218 | 12f3fdad8d | PLANSPIEL-3 | |
+| 18 | reprise/planspiel3-abdeckung-1218 | b89a76fbd4 | PLANSPIEL-3 | contient 15 (KW) + 16/17 (f43) |
 | 19 | reprise/p-liste-1218 | 3637b76e14 | P | liste suit KW + couche |
 | 20 | reprise/v2-mz-lotc-1218 | 48b34b50f5 | MZ | |
 | 21 | reprise/v2-mz-audit104-1218 | 6d32d6b8d7 | MZ | |
@@ -35,18 +35,24 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 27 | reprise/rouges-403-1218 | (à venir) | ROUGES | migration 560000 |
 | 28 | reprise/c-couverture-1218 | cf7c38990f | C | bancs seulement |
 | 29 | reprise/fuhrpark-gleichzeitig-1218 | (à venir) | TERRAIN | |
-| 30 | reprise/b-projekte-deckel-1218 | 1c6f486e6e (pas encore PRÊT) | B | avant tout pont_1218 |
+| 30 | reprise/b-projekte-deckel-1218 | 73ac59f6cd (série en attente) | B | avant tout pont_1218 |
 | 31 | reprise/v2-mz-e7-1218 | 26ad4b7318 | MZ | |
 | 32 | reprise/dossier-signale-sicht-1218 | 92745bcddb | DOSSIER | |
 | 33 | reprise/b-k4 — sans objet (K4 déjà dans pose m) | — | — | |
 | 34 | reprise/quellen-verboten-1218 | 76659753e6 | QUELLEN | lookbehindErsatz.js + ficheSaeubern.js |
 | 35 | reprise/dossier-signale-alle-1218 | 22ea1e50d6 | DOSSIER | contient 9593aed09e ; KOORD_ENTSCHEIDUNG_1219 (11 types) |
-| 36 | reprise/selbst-vitesse3-1218 | 89cbbcb48e (pas encore PRÊT) | SELBST | |
+| 36 | reprise/vitesse3-1218 | 967427600f | SELBST | perf:start_schlank_1218 ; Leitstand via LEITSTAND_ERGAENZUNGEN |
 | 37 | reprise/dossier-wochen-montag-1218 | 3482bb771c | DOSSIER | bug prod zwilling/echt.js:97 lundi UTC |
 | 38 | reprise/planspiel3-sicht-ma-1218 | (à venir) | PLANSPIEL-3 | après 17 ; fuites MA F52 |
 | 39 | reprise/dossier-k1-zweiter-fix-1218 | (à venir) | DOSSIER | migration 570000, après 1 (F49-2) |
 | 40 | reprise/dossier-lage-umfang-fix-1218 | (à venir) | DOSSIER | après 4 (F49-3) |
 | 41 | reprise/dossier-g5-number-1218 | (à venir) | DOSSIER | après 11 (F49-4) |
+| 42 | reprise/c-probe-fix-1218 | (à venir) | C | après P-A 0e7fefbfbd (F49-1) |
+| 43 | reprise/quellen-compat-ios-1218 | 8c114b5dda | QUELLEN | garde compat-ios-build |
+| 44 | reprise/mz-ios-pdf-1218 | (à venir) | MZ | pdf.js worker + BroadcastChannel (peut-être pose m) |
+| 45 | reprise/planspiel2-nurselbst-1218 | (à venir) | PLANSPIEL-2 | M1–M9 |
+| 46 | reprise/p-f37-1218 | 1a2fe5e05a | P | concept:v2_bestaetigung_verantwortlich_1219 ; KriseChronik 6 lignes complétées |
+| 47 | reprise/p-signal-innen-1218 | (à venir) | P | intérieurs des 5 signaux sans intérieur |
 
 ## Compte 2
-Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie vert (c2-relecture 9e4af07e67 obligatoire dans la chaîne). Rouges ouverts c2 : chiffres-einsatz (useC2Quellen.js 143 lignes), t12 (ETAT-CIBLE chat_ereignis_1219), zeit (useC2Quellen hôte non nommé), pilot-173-174, maxalter-band-1219, sicht-1218 (pris par C2-ROUGES-POSE-N) ; warum-dossier-aus-1218 (F53) + warum-fahrten-1218 (F54).
+Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie vert (c2-relecture 9e4af07e67 obligatoire dans la chaîne). Rouges ouverts c2 : chiffres-einsatz (useC2Quellen.js 143 lignes), t12 (ETAT-CIBLE chat_ereignis_1219), zeit (useC2Quellen hôte non nommé), pilot-173-174, maxalter-band-1219, sicht-1218 (pris par C2-ROUGES-POSE-N) ; warum-dossier-aus-1218 (F53) + warum-fahrten-1218 (F54) + ereignisse-r10-pglite (F55).
