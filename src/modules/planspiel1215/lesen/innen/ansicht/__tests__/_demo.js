@@ -178,10 +178,13 @@ export const DEMO = {
   verwaltung: (o = {}) => lesenInnenVerwaltung(Q_VERWALTUNG, B(o, "verwaltung", ["dokumente"])),
   kommunikation: (o = {}) => lesenInnenKommunikation(Q_KOMMUNIKATION, B(o, "einsatzleiter", ["msgs"])),
   profil: (o = {}) => PROFIL_INNEN.einsatzleiter(Q_PROFIL, { kw: "2026-W51", heute: HEUTE, profil: "chefin", ...o }),
+  // preuve de la règle des noms : le Mitarbeiter voit SON profil, « Du », aucun autre nom
+  "profil-ma": (o = {}) => PROFIL_INNEN.mitarbeiter(Q_PROFIL, { kw: "2026-W51", heute: HEUTE, profil: "mitarbeiter", selbst: "m1", ...o }),
 };
 export const DEMO_PFADE = {
   material: S(null, ["Material", "Lager"]), finanzen: S(null, ["Finanzen", "Rechnungen"]), unterkunft: S(null, ["Unterkunft", "Häuser"]),
   fahrgemeinschaft: S(null, ["Fahrgemeinschaft", "Fahrten"]), antraege: S(null, ["Anträge", "Eingang"]), berichte: S(null, ["Berichte", "LN"]),
   projekte: S(null, ["Projekte", "Aufträge"]), qm: S(null, ["QM", "Cockpit"]), verwaltung: S(null, ["Verwaltung", "Nachweise"]),
   kommunikation: S(null, ["Kommunikation", "Fäden"]), profil: S(null, ["Einsatzleiter", "Woche"]),
+  "profil-ma": S(null, ["Mein Profil", "Woche"]),
 };

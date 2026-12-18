@@ -23,6 +23,9 @@ describe("Intérieur Finanzen", () => {
   const r = voll();
   const ob = (id) => r.objekte.find((o) => o.id === id);
   it("sans droit : verweigert ; clé AUS ; écrans de factures seulement", () => {
+    for (const [profil, rechte] of [["mitarbeiter", ["ma", "msgs"]], ["material", ["material"]], ["lohn", ["lohn", "lohnmonat"]], ["fuhrpark", ["fzliste"]]]) {
+      expect(lesenInnenFinanzen({ rechnreg: rechnreg() }, { profil, heute: HEUTE, rechte })).toEqual({ domaene: "finanzen", verweigert: true });
+    }
     for (const rechte of [null, ["statkosten"], ["kosten"], ["lohn"], ["loehne"]]) {
       expect(lesenInnenFinanzen({ rechnreg: rechnreg() }, { profil: "statistiker", heute: HEUTE, rechte })).toEqual({ domaene: "finanzen", verweigert: true });
     }
