@@ -74,11 +74,11 @@ Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md` (LOT
 
 ## PRÉSENT
 - LOT 55 : reçu par la coordination (46694d7ed4), entre dans la pose k avec 202400 après 202300.
-- **LOT 56 « le pont »** sur `reprise/b56-pont-1218` (WIP c553631327 poussé).
-  - Registre `pont.gen.js` (pont-bauen.mjs --check) : 92 Abläufe ; pontHoerer.js (toujours chargé, minuscule) + pont.js (clé AN seulement) ; ajouts en bout de ligne dans verlauf.js, ausfuehren.js, leser.js (aucune ligne ajoutée).
-  - Bancs : pont.test.js 8/8, b56 pont-pglite 14/14, UTC et Berlin. Cassé trouvé et corrigé : l'oreille ne revenait pas après AUS → AN.
-  - Rapport `docs/plan-1217/B56-pont.md`. Fiche `docs/schalter/vernetzung-pont-1218.md`. Fichiers générés régénérés.
-  - Étape exacte : série UTC + Berlin en cours (vernetzung, 29 bancs de logEreignis, vertretung, glocke, garde-paie, t34, sim5-x04, auto-max, T12, wache1/2, autopilot) ; puis build, cmp paie, « B LOT 56 PRÊT ».
+- **LOT 56 « le pont » PRÊT** sur `reprise/b56-pont-1218` (pose-1217-k 0879ecaa5a + LOT 55).
+  - Registre `pont.gen.js` (92 Abläufe : Verlauf 35, RPC 28, dépôts 24 ; exclusif, jamais la paie) ; pontHoerer.js + pont.js (clé AN seulement) ; ajouts en bout de ligne dans verlauf.js, ausfuehren.js, leser.js.
+  - Bancs UTC ET Berlin : 116 fichiers, 1177 tests verts chacun. Build factice 140, 0 hôte. Paie 896 fichiers identiques. Aucune migration.
+  - Reste : 232 Abläufe (KV seul ou écrivain partagé) → un lot par domaine ; fins de catalogue qui sont des pas de retour (D1).
+  - Étape exacte : « B LOT 56 PRÊT » envoyé ; attendre le lot suivant.
 
 ## FUTUR (dans l'ordre)
 1. Lot suivant demandé à la coordination.

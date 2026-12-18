@@ -79,4 +79,15 @@ Il faut aussi `concept:vernetzung_1217` et `vernetzung:ereignis_1217` AN.
 
 ## Résultats
 
-Voir `docs/plan-1217/etat/B.md` : fichiers, nombre de tests, sha, UTC + Berlin, build.
+Résultats, en UTC et en Europe/Berlin :
+
+- **116 fichiers, 1177 tests verts** dans chaque fuseau.
+- Les fichiers :
+  - `b56 pont-pglite` 14/14, `pont` 8/8, `b55 bout-en-bout` 55/55 ;
+  - tout `src/lib/vernetzung/__tests__` ;
+  - les 29 bancs qui appellent `logEreignis` ;
+  - `vertretung-pglite`, `glocke-push-noetig`, `garde-paie`, `t34-keine-lohndaten`, `sim5-x04` ×9, `auto-max-pglite`, T12, wache1, wache2, `autopilot-1214` ×8.
+- Fichiers générés : `pont`, wirkung, ereignisse, ketten, luecken, schutz-regler, auto-max et rassembler à jour (`--check`). Index des fiches, manifeste des clés (1124 clés) et echtzeit régénérés.
+- Build factice : 140 assets (limite 400 ; +1 : `pont-*.js`, chargé seulement clé AN), aucune occurrence des hôtes réels.
+- Paie : 896 fichiers identiques à l'octet à pose-1217-k.
+- App.jsx, AssistentFrage.jsx et les fichiers épinglés : non touchés.
