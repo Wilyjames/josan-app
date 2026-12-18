@@ -1,6 +1,6 @@
 # État de la fenêtre B (SESSION B, colonne B) — mis à jour toutes les 10 min
 
-**Mise à jour** : 18.12.2026, 20:10 UTC (LOT 59)
+**Mise à jour** : 18.12.2026, 18:40 UTC (correctif gardes paie, rebasé sur pose-k @ ff5f0ed15b)
 **Branches** :
 - `reprise/ablaeufe-katalog-1217` : B1 à LOT 52 (3293bf48d9) ;
 - `reprise/b51-auto-max-1217` : LOT 51 et 51b, partie de pose-1217-i (202000 et 202100 POSÉES en prod, clé auto_max AN) ;
@@ -12,6 +12,7 @@
 - `reprise/b57-pont-res-1218` : depuis b56 (607b77687f), LOT 57 ;
 - `reprise/b58-pont-plan-1218` : depuis b57 (71a7763f27), LOT 58 ;
 - `reprise/b59-pont-netz-1218` : depuis b58 (ef63301812), LOT 59 ;
+- `reprise/b-garde-paie-k-1218` : depuis pose-1217-k @ ff5f0ed15b, correctif gardes paie (5eab72425d) — renommages seuls, aucune garde touchée ; série UTC + Berlin en cours ; LOT 59 arrêté (78f8a7c2f6), à rebaser ;
 - `reprise/plan-1217` : seulement ce fichier.
 **Mise en prod** : je n'ai aucun accès. Ce que je sais vient de la coordination : verw était déjà AN en prod ; les lots 45 et 46 sont dans pose-1217-h ; pose-1217-i contient les lots jusqu'au 49. Le reste dépend de ses poses.
 
