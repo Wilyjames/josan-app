@@ -98,4 +98,11 @@ Tous mes lots livrés ; en attente d'ordre de COORD.
 - design.klassen-existieren : stil.js (.pi-*) et _spezial.js (.p3a-*) lus dans STYLE_MA + témoin .pi-krumel → 7/8 ; le rouge restant n'est pas à moi : V2Ausfuehrung.jsx .zp-felder (5eb0235223, AUDIT §19 G3).
 - UTC et Berlin. PRÊT envoyé à COORD et RECETTE.
 
-## LOT 700 INTÉRIEURS (ordre COORD 22:31) — à démarrer depuis reprise/pose-1218-m ; clé planspiel:ablauf_innen_1218 (AUS).
+- 18.12 22:44Z : points V2 sur D1+E3 → e454bb7716 : vonFuer + MARGE_MINUTEN=2 (C1) dans fil.js, garde H4 au banc de fil, raison écrite (règle des noms) dans audit-rechte, _innen.js = pose m à l'octet (ligne 22), kw.js identique. fil 27/27, audit-rechte 7/7.
+
+## LOT 700 INTÉRIEURS (ordre COORD 22:31) — reprise/planspiel2-ablauf-innen-1218 @ 3250f1c3e0 (depuis pose m 2a5c88e806) — PRÊT 22:51Z
+- Clé planspiel:ablauf_innen_1218 (AUS) ; fiche docs/schalter/planspiel-ablauf-innen-1218.md ; manifeste +1 (script).
+- lesen/innen/ablauf.js#lesenInnenAblauf : pas (écran, droit, déclencheur, porteur par namenRegel, Obergrenze, wirksam, Rückweg, Aufträge offen) ; Ablauf (Stufe/wirksam de pupitreLesen) ; semaine KW ; ordres offen (jamais entwurf/ergebnis/grund ; absence = « Schritt einer Abwesenheit ») ; signal ; liens. Paie (72) = titre seul, « Lohn: manuell ». ablaufInnen(id) / ablaufInnenId(id).
+- Vue lesen/innen/ansicht/AblaufAnsicht.jsx (curseur KW, « Danach ») ; libellés ajoutés à InnenAnsicht.
+- Bancs UTC + Berlin : ablauf-innen 8/8, ablauf-ansicht 5/5, ensemble 114/114, stufe-v1 24/24, zeit 33/33, design 8/8 ; build factice 156 assets, 0 hôte réel.
+- Lignes hôte (liste.js, montage) envoyées à PLANSPIEL et COORD.
