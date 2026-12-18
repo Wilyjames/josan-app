@@ -222,7 +222,7 @@
     if (!l.length) return `<p class="pl-hinweis">An diesem Ort gibt es nichts einzustellen.</p>`;
     const q = SUCHE.trim().toLowerCase(), gef = q ? l.filter((s) => `${PL.klar(s.n)} ${s.n} ${s.g}`.toLowerCase().includes(q)) : l, GR = new Map(); gef.forEach((s) => { if (!GR.has(s.g)) GR.set(s.g, []); GR.get(s.g).push(s); });
     const INAPP = PL.app && PL.app.an(), anz = INAPP ? "Die Einstellungen" : `${l.length} ${l.length === 1 ? "Einstellung" : "Einstellungen"}`;
-    const kopf = M.darfStellen() ? `<p class="pl-satz klein">${anz} an diesem Ort. Du stellst als <b>${esc(PL.pname(M.rolle()))}</b> ein. Erst probieren, dann „Ja“.</p>` : `<p class="pl-nurlesen">${ic("schloss", 15)}<span>${esc(M.NUR_LEITUNG)} Du siehst hier, was eingestellt ist: ${INAPP ? "die Einstellungen" : `${l.length} ${l.length === 1 ? "Einstellung" : "Einstellungen"}`} an diesem Ort.</span></p>`, such = l.length > 12 ? `<input class="pl-such" type="search" placeholder="Einstellung suchen …" value="${esc(SUCHE)}" data-such="stellen" aria-label="Einstellung suchen">` : "";
+    const kopf = M.darfStellen() ? `<p class="pl-satz klein">${anz} an diesem Ort. Du stellst als <b>${esc(PL.pname(M.rolle()))}</b> ein. Erst probieren, dann „Ja“.</p>` : `<p class="pl-nurlesen">${ic("schloss", 15)}<span>${esc(PL.nurLesen && PL.nurLesen() ? PL.NUR_JETZT : M.NUR_LEITUNG)} Du siehst hier, was eingestellt ist: ${INAPP ? "die Einstellungen" : `${l.length} ${l.length === 1 ? "Einstellung" : "Einstellungen"}`} an diesem Ort.</span></p>`, such = l.length > 12 ? `<input class="pl-such" type="search" placeholder="Einstellung suchen …" value="${esc(SUCHE)}" data-such="stellen" aria-label="Einstellung suchen">` : "";
     const haupt = q ? "" : hauptRegler(id);
     return kopf + haupt + such + [...GR.entries()].map(([g, ss], n) => fach(`sg:${g}`, PL.klar(g), INAPP ? "" : `${ss.filter(M.hat).length ? `${ss.filter(M.hat).length} geändert · ` : ""}${ss.length}`, ss.slice(0, OFFEN.has(`sga:${g}`) ? 400 : 24).map(regler).join("") + (ss.length > 24 && !OFFEN.has(`sga:${g}`) ? knopf(INAPP ? "Alle zeigen" : `Alle ${ss.length} zeigen`, { fach: `sga:${g}` }, "leise") : ""), !!q || (GR.size <= 2) || (PROBE && ss.some((s) => s.k === PROBE.k)) || (!haupt && n === 0))).join("");
   }
@@ -311,7 +311,7 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
   }
   const probeAus = () => { PROBE = null; probeZeigen(); };
   const einst = () => (window.PL_APP && window.PL_APP.einstellen) || null;   // dans l'app : le pont vers les gestes existants
-  function probeSetzen(s, v) { if (!M.darfStellen()) { PL.ruf("sagen", M.NUR_LEITUNG, "nein"); return; } PROBE = { k: s.k, v }; probeZeigen(); malen(); }
+  function probeSetzen(s, v) { if (!M.darfStellen()) { PL.ruf("sagen", PL.nurLesen && PL.nurLesen() ? PL.NUR_JETZT : M.NUR_LEITUNG, "nein"); return; }   /* ZEIT 1218 : le bon refus hors « Jetzt » */ PROBE = { k: s.k, v }; probeZeigen(); malen(); }
   function klick(e) {
     const t = e.target.closest("[data-zu],[data-haus],[data-reiter],[data-fach],[data-geh],[data-spiel],[data-pm],[data-schalt],[data-wahl],[data-geste],[data-ja],[data-nein],[data-stinfo],[data-frage]"); if (!t) return; const d = t.dataset;
     if (d.zu) return schliessen();
