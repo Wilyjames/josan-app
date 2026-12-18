@@ -6,20 +6,29 @@
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { tt } from "../../../i18n.js";
 import { appStand, appStandAbonnieren } from "./appStand.js";
-import { echtLesen, NICHT_GEPRUEFT } from "./echt.js";
+import { echtLesen } from "./echt.js";
 import { pflichtQuellen } from "./quellen.js";
 import { tagVon } from "../kern/index.js";
 import { v2ZusatzMelden } from "./zusatz.js";
+import { v2WerkzeugeSetzen } from "./werkzeugTor.js";
 import { v2EchteDatenAn } from "./schalter.js";
-import { rechteAbonnieren, rechteStand } from "../../../lib/rechteSpeicher.js";
-import { aktuellerLeser, quellenSicht, verweigertText } from "./sicht.js";
+import { useLeser } from "./leserHook.js";   // LOT 4f : le hook vit dans un .js (react-refresh)
+import { quellenSicht, verweigertText } from "./sicht.js";
 
 /** LOT 4b (décision coordination 18.12) : LECTURE DÉDIÉE côté anschluss par la porte storage EXISTANTE (lib/storage.js
  *  `sGet`) et la file du catalogue (zwillingRegler/stand.js), chargées à la demande ici (composant d'écran) : les modules
  *  .js de la V2 n'importent rien qui tire la paie (keine-paie). Clé AUS : rien chargé, rien lu. Aucune ligne dans les hôtes. */
 export function zusatzAnstossen({ an = v2EchteDatenAn } = {}) {
   if (!an()) return null;
-  return Promise.all([import("../../../lib/storage.js"), import("../../zwillingRegler/stand.js"), import("../../verwaltung/medizinUrteil.js")])
+  // LOT 4f : les règles des métiers (véhicule, places, stock, plan matériel, recherche de logement) et la réponse V1
+  // (Machbarkeit) — chargées ici, à la demande, déposées dans werkzeugTor.js ; un échec laisse l'outil absent (« nicht gelesen »).
+  const werkzeuge = Promise.all([import("../../fuhrpark/logic.js"), import("../../fahrgemeinschaft/logic.js"), import("../../material/logic.js"),
+    import("../../unterkunft/entscheidung.js"), import("../../einsatzsteuerung/wochePruefen.js")])
+    .then(([fp, fg, mat, uk, wp]) => v2WerkzeugeSetzen({ fahrzeugNutzungssperre: fp.fahrzeugNutzungssperre, fuehrerscheinStatus: fp.fuehrerscheinStatus,
+      sitzplaetze: fg.sitzplaetze, artikelStand: mat.artikelStand, materialVerlauf: mat.materialVerlauf, suchLinks: uk.suchLinks, suchFiche: uk.suchFiche,
+      wochePruefen: wp.wochePruefen }))
+    .catch(() => null);
+  return Promise.all([import("../../../lib/storage.js"), import("../../zwillingRegler/stand.js"), import("../../verwaltung/medizinUrteil.js"), werkzeuge])
     .then(([st, ks, mz]) => v2ZusatzMelden(st.sGet, { an, katalog: () => { const k = ks.verteilungStand(); return k ? [...k.zeilen].map(([id, profile]) => ({ id, profile })) : null; },
       dossierSichtbar: () => !mz.medizinVerdeckt() }))   // LOT 4c : pièces médicales masquées → dossier non passé
     .catch(() => null);
@@ -27,11 +36,6 @@ export function zusatzAnstossen({ an = v2EchteDatenAn } = {}) {
 
 export const heuteIso = () => tagVon(Math.floor(Date.now() / 60000));
 export const useAppStand = () => useSyncExternalStore(appStandAbonnieren, appStand, appStand);
-/** LOT 4e : le lecteur du profil courant (sicht.js), relu quand la table des droits ou le profil change. */
-export function useLeser() {
-  useSyncExternalStore(rechteAbonnieren, rechteStand, rechteStand);   // relu à chaque pose de la table
-  return aktuellerLeser();   // même objet tant que le profil et la table ne changent pas
-}
 /** LOT 4e : le refus (sans profil, sans droit plan, ou droits pas lus) : une phrase, aucun chiffre, aucun lieu. */
 export const Verweigert = ({ L }) => <p className="v2e-leise" data-v2-verweigert="">{tt(verweigertText(L))}</p>;
 const ZEIGEN = [...pflichtQuellen(["personal"]), "Verfügbarkeit", "Mitarbeiter-Dokumente", "Schulungen"];   // les deux dernières : lues par le relais (LOT 4c) ; non lues, elles empêchent « bereit »
@@ -50,7 +54,8 @@ export function QuellenBand() {
       <div className="v2e-quellen" aria-label={tt("Quellen")}>
         {ZEIGEN.map((k) => { const s = qs[k] === "gelesen" ? "gelesen" : "nicht gelesen"; return <span key={k} className="v2e-chip" data-quelle={k} data-gelesen={s === "gelesen" ? "ja" : "nein"}>{tt(k)}: {tt(s)}</span>; })}
       </div>
-      <p className="v2e-leise">{tt(NICHT_GEPRUEFT)}</p>
+      <p className="v2e-leise" data-v2-nicht-geprueft="">{tt(q.nichtGeprueft)}</p>
+      <p className="v2e-leise" data-v2-v1="">{tt(q.v1)}</p>
     </div>
   );
 }
