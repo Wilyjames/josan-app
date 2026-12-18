@@ -1,3 +1,16 @@
+# LOT P-A Probe du pupitre (18.12.2026, ~22:55 UTC)
+
+Branche : reprise/p-lots-09-1218 (après P-B fdd0b7c3a4). Option (A) décidée par COORD.
+
+## PASSÉ
+- Clé AUS planspiel:pupitre_probe_1218 (fiche docs/schalter/planspiel-pupitre-probe-1218.md ; fichenIndex et schalterManifest régénérés).
+- Code : planspiel1215/host/pupitre/probe.js (pur, sans nouveau moteur) et Probe.jsx ; lignes complétées dans PultRegler, MotorPult,
+  StoppLeiste (même nombre de lignes). Probe avant tout appel ; limite « Kein Nachspielen … » ; (B) reste proposé dans l'audit.
+
+## PRÊT : voir le message à COORD.
+
+---
+
 # LOT P-B finitions crise (18.12.2026, ~22:40 UTC)
 
 Branche : reprise/p-lots-09-1218 = 6a43136fc0 (pose l finale) + merge de reprise/p-audit-09-10-1218 (c876b4e0f6 ; conflits NACH,

@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { STUFE_NAME } from "../../lesen/pupitre.js";
 import { pultPorten } from "../../../zwillingRegler/vernetzung/pultPorten.js";
-import { PULT_FEHLER, BEREICH_VON, BEREICH_MAX, grundOk, darfRegeln, stufenWahl, einzelPlan, bereichPlan, maximumPlanFuer, planGroesse, planAnwenden, rueckPlan, rueckGrund } from "./regeln.js";
+import { PULT_FEHLER, BEREICH_VON, BEREICH_MAX, grundOk, darfRegeln, stufenWahl, einzelPlan, bereichPlan, maximumPlanFuer, planGroesse, planAnwenden, rueckPlan, rueckGrund } from "./regeln.js"; import { probeAn, probeAblauf, probeBereich } from "./probe.js"; import { ProbeBlick } from "./Probe.jsx";   /* P-A : planspiel:pupitre_probe_1218 (AUS : à l'octet) */
 
 export const REGELN_CSS = `.ps-pult .pp-regeln{margin:0 0 .875rem;background:var(--ps-kn,#13283A);border:1px solid #25435A;border-radius:.875rem;padding:.75rem}
 .ps-pult .pp-regeln h4{margin:0 0 .25rem;font-size:var(--fs-md,1rem)}
@@ -69,8 +69,8 @@ export function useRegler({ pult, profil, porten = null, neuLesen, aktiv = true 
   };
   return {
     darf, chefin: profil === "chefin", grund, setGrund, ok, laeuft, meldung, letzte, vorschau, setVorschau,
-    ablauf: (a, stufe) => { const p = einzelPlan(a, stufe); if (p && ok) ausfuehren(p, grund); },
-    bereich: (g, stufe) => { const p = bereichPlan(g, stufe); if (p && ok) ausfuehren(p, grund); },
+    ablauf: (a, stufe) => { const p = einzelPlan(a, stufe); if (p && ok) { if (probeAn()) setVorschau({ plan: p, titel: `${a.titel}: ${tt("Stufe")} ${stufe}`, probe: probeAblauf(pult, p) }); else ausfuehren(p, grund); } },
+    bereich: (g, stufe) => { const p = bereichPlan(g, stufe); if (p && ok) { if (probeAn()) setVorschau({ plan: p, titel: `${tt(g.name)}: ${tt("Selbstständigkeit")} ${stufe}`, probe: probeBereich(pult, p) }); else ausfuehren(p, grund); } },
     maximumZeigen: (domaene, titel) => setVorschau({ plan: maximumPlanFuer(pult, domaene), titel }),
     maximumJa: () => { if (vorschau && ok) ausfuehren(vorschau.plan, grund); },
     rueckgaengig: () => { if (letzte) ausfuehren(rueckPlan(letzte.gemacht), rueckGrund(letzte.grund), { rueck: true }); },
@@ -114,9 +114,9 @@ export function ReglerLeiste({ r, gruppe }) {
           {planGroesse(r.vorschau.plan) ? (
             <>
               <b>{r.vorschau.titel}</b>
-              <p className="pp-meldung">{`${tt("Wird angehoben")}: ${planSatz(r.vorschau.plan)}. ${tt("Jeder Schritt höchstens bis zu dem, was sein Code erlaubt. Lohn bleibt manuell.")}`}</p>
+              {r.vorschau.probe ? <ProbeBlick probe={r.vorschau.probe} /> : <p className="pp-meldung">{`${tt("Wird angehoben")}: ${planSatz(r.vorschau.plan)}. ${tt("Jeder Schritt höchstens bis zu dem, was sein Code erlaubt. Lohn bleibt manuell.")}`}</p>}
               <div className="pp-zeile2">
-                <button type="button" className="pp-knopf haupt" data-geste="pupitre-maximum-ja" disabled={busy || !r.ok} title={busy || !r.ok ? tt(busy ? "Läuft gerade" : "Erst einen Grund angeben") : undefined} onClick={r.maximumJa}>{r.ok ? `${tt("Ja, anheben")} (${planGroesse(r.vorschau.plan)})` : tt("Erst einen Grund angeben")}</button>
+                <button type="button" className="pp-knopf haupt" data-geste="pupitre-maximum-ja" disabled={busy || !r.ok} title={busy || !r.ok ? tt(busy ? "Läuft gerade" : "Erst einen Grund angeben") : undefined} onClick={r.maximumJa}>{r.ok ? `${tt(r.vorschau.probe ? "Ja, übernehmen" : "Ja, anheben")} (${planGroesse(r.vorschau.plan)})` : tt("Erst einen Grund angeben")}</button>
                 <button type="button" className="pp-knopf" onClick={() => r.setVorschau(null)}>{tt("Abbrechen")}</button>
               </div>
             </>
