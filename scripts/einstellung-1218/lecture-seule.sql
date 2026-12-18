@@ -6,7 +6,7 @@
 --   node scripts/einstellung-1218/inventaire.mjs --ist-prod ist-prod.json --ist-staging ist-staging.json
 -- AUCUNE écriture. AUCUNE clé secrète : une ligne app_config dont le NOM ressemble à un secret
 -- (secret, token, schluessel, key, passw, api, webhook, smtp, vapid, private, lexoffice) ne rend que son type
--- et sa taille ; une valeur de read_from de plus de 40 signes rend « <long> ». Aucun nom de personne :
+-- et sa taille ; une ligne de paie (lohn, zuschlaege, pausenregeln, ausfall_bezahlt…) non plus ; une valeur de read_from de plus de 40 signes rend « <long> ». Aucun nom de personne :
 -- les comptes ne sont rendus que comptés par profil.
 -- =============================================================================
 select jsonb_build_object(
@@ -25,6 +25,7 @@ select jsonb_build_object(
              'typ', jsonb_typeof(c.value),
              'taille', length(c.value::text),
              'wert', case when c.key ~* '(secret|token|schluessel|key|passw|api|webhook|smtp|vapid|private|lexoffice)' then null
+                          when c.key ~* '(lohn|zuschl|pausenregel|ausfall_bezahlt|stundensatz|gehalt|paie)' then null   -- paie : ni lue ni proposée
                           when length(c.value::text) > 4000 then null
                           else c.value end,
              'geaendert_am', to_char(c.geaendert_am at time zone 'utc', 'YYYY-MM-DD')) order by c.key)
@@ -32,8 +33,9 @@ select jsonb_build_object(
   -- ③ comptes ACTIFS par profil de bureau (drole) : un signal sans titulaire n'a pas de destinataire
   'profile_aktiv', coalesce((
     select jsonb_object_agg(x.drole, x.n) from (
-      select p.drole, count(*) n from public.profiles p
-       where coalesce(p.aktiv, true) and p.drole is not null group by p.drole) x), '{}'::jsonb),
+      select r.drole, count(distinct p.id) n
+        from public.profiles p, unnest(case when cardinality(p.droles) > 0 then p.droles else array[p.drole] end) r(drole)
+       where coalesce(p.aktiv, true) and r.drole is not null group by r.drole) x), '{}'::jsonb),
   -- ④ le plan des signaux côté serveur (types présents)
   'signale_plan', coalesce((select jsonb_agg(distinct s.neu_typ) from public.signale_v2_plan s), '[]'::jsonb),
   -- ⑤ les tâches cron (nom, actif) — sans la commande

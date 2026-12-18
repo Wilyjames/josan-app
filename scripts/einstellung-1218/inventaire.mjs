@@ -19,8 +19,9 @@ import { SIGNALE, SIGNALE_V2_SCHALTER, TROUS_SCHALTER, BUERO, PAIE_UNVERAENDERT 
 
 const W = process.cwd();
 const arg = (n, d = null) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
-const ZIEL_MD = path.join(W, "docs/plan-1217/EINSTELLUNG-1218.md");
-const ZIEL_JSON = path.join(W, "docs/plan-1217/einstellung-1218.json");
+const AUS = arg("--aus", path.join(W, "docs/plan-1217"));   // --aus <dossier> : sortie ailleurs (banc)
+const ZIEL_MD = path.join(AUS, "EINSTELLUNG-1218.md");
+const ZIEL_JSON = path.join(AUS, "einstellung-1218.json");
 
 // ---- état lu (facultatif) ---------------------------------------------------------------------------------------------------
 function istLesen(f) {
