@@ -4062,6 +4062,16 @@
    "fiche": "docs/schalter/concept-v2-zwilling-echt-1218.md",
    "migration": "20261218510000_v2_buero_offen.sql",
    "bemerkung": "18.12 (fenêtre P, Lot Büro / Strategie) : garde lue par 20261218510000_v2_buero_offen.sql (public.v2_zwilling_echt_an) : AUS → zwilling_buero_offen_lesen rend 55000 ; côté écran, Büro et Strategie restent « nicht angeschlossen ». Entrée de l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "concept:v2_dossier_1218",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/concept-v2-dossier-1218.md",
+   "migration": "20261218490000_v2_entscheidungsdossier.sql",
+   "bemerkung": "18.12 (fenêtre DOSSIER, LOT R6) : garde lue par 20261218490000_v2_entscheidungsdossier.sql (public.v2_dossier_an) : dossier de décision stocké (diagnostic, options, choix, qui, quand, ordre de la Vernetzung). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
   }
  ]
 }

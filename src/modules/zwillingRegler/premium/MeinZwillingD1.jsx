@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { ERLEDIGT_LABEL, weitergebenText } from "../../tagesbericht/ablauf.js";
 import { viaText } from "../../tagesbericht/meinZwillingTag.js"; import { lesbarAn } from "../../../lib/lesbarErledigt1215.js"; import { profileZeile } from "../../../lib/fixProfileAlle1217.js";   // C7 17.12 : fix:profile_alle_1217 (AUS : "")
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpAktion, ZpListe, ZpZeile, ZpStatus, ZpAbschnitt, ZpLeer, ZpFehler, ZpMeldung, ZpChips, ZpChip, ZpFuss } from "./Teile.jsx";
-import { ausfuehrerAn } from "../../../lib/vernetzung/leser.js"; import ZwillingAuftraege from "../vernetzung/ZwillingAuftraege.jsx";   // VERNETZUNG V5 (17.12) : clé vernetzung:ausfuehrer_1217 — AUS : rien monté
+import { ausfuehrerAn } from "../../../lib/vernetzung/leser.js"; import ZwillingAuftraege from "../vernetzung/ZwillingAuftraege.jsx"; import { ausfuehrungDazu } from "../../v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx";   // VERNETZUNG V5 (17.12) : clé vernetzung:ausfuehrer_1217 — AUS : rien monté · LOT E (18.12) : concept:v2_ausfuehrung_1218 — AUS : null
 
 const datumDe = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
 const liste = (v) => (Array.isArray(v) ? v : []);
@@ -61,7 +61,7 @@ export default function MeinZwillingD1({ daten, heute, titel, satz, leerText, me
     return (
       <Zp anker="mein-zwilling" data-leer="ja">
         <ZpKarte><Kopf titel={titel} satz={satz} /><ZpLeer neutral titel={tt("Heute nichts für dich")} text={tt(leerText)} anker="mein-zwilling.leer" /></ZpKarte>
-        <ZusatzRahmen>{zusatz}{extra}{ausfuehrerAn() ? <ZwillingAuftraege /> : null}</ZusatzRahmen>
+        <ZusatzRahmen>{zusatz}{extra}{ausfuehrerAn() ? <ZwillingAuftraege /> : null}{ausfuehrungDazu()}</ZusatzRahmen>
       </Zp>
     );
   }
@@ -134,7 +134,7 @@ export default function MeinZwillingD1({ daten, heute, titel, satz, leerText, me
         </ZpAbschnitt>
         {ruhig.length ? <ZpFuss><ZpStatus stand="ok">{tt("Ruhig")}</ZpStatus> {ruhig.join(" · ")}: {tt("nichts für deine Funktionen.")}</ZpFuss> : null}
       </ZpKarte>
-      <ZusatzRahmen>{zusatz}{extra}{ausfuehrerAn() ? <ZwillingAuftraege /> : null}</ZusatzRahmen>
+      <ZusatzRahmen>{zusatz}{extra}{ausfuehrerAn() ? <ZwillingAuftraege /> : null}{ausfuehrungDazu()}</ZusatzRahmen>
     </Zp>
   );
 }

@@ -20,7 +20,9 @@ const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js
   // + 18.12 (coordination, pose k) : B56 « pont » (logEreignis du Verlauf annonce la fin d'un Ablauf fait à la main, pont.js chargé clé AN) ; V2-SELBST 3b : la V2 lit le niveau ln par la Vernetzung (tore.js, zulaessigkeit.js), jamais l'inverse
   // + 18.12 (B, LOT 57-59 « pont ») : fin d'un Ablauf fait à la main, annoncée par pontEnde / pontGemeldet (pontHoerer.js, clé vernetzung:pont_1218, AUS : rien) — befehle.js, planSenden.js, unterkunft/planBedarf.js, unterkunft/repository.js
   "src/lib/befehle.js", "src/modules/einsatzsteuerung/planSenden.js", "src/modules/unterkunft/planBedarf.js", "src/modules/unterkunft/repository.js",
-  "src/lib/verlauf.js", "src/modules/v2/" + "ausfuehrung/tore.js", "src/modules/v2/" + "autonomie/zulaessigkeit.js"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
+  "src/lib/verlauf.js", "src/modules/v2/" + "ausfuehrung/tore.js", "src/modules/v2/" + "autonomie/zulaessigkeit.js",
+  // + 18.12 (LOT E, fenêtre DOSSIER) : l'écran d'exécution des dossiers agit par l'exécuteur UNIQUE de la Vernetzung (ausfuehren.js, gesten.js) — clé concept:v2_ausfuehrung_1218
+  "src/modules/v2/" + "ansicht/ausfuehrung/V2Ausfuehrung.jsx"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
 
 describe("VERNETZUNG V1 · stufeFuer : un ordre, une réponse", () => {
   for (const f of FAELLE) it(`cas ${f.nr} — ${f.was}`, () => {
