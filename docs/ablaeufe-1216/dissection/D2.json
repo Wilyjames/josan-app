@@ -14010,7 +14010,7 @@
     "src/modules/tagesbericht/ablaufRepository.js:197",
     "src/modules/tagesbericht/ablaufRepository.js:201",
     "src/modules/tagesbericht/components/MeineAblaufSchritte.jsx:73",
-    "src/modules/tagesbericht/components/MeinZwilling.jsx:113"
+    "src/modules/tagesbericht/components/MeinZwilling.jsx:114"
    ],
    "ecrit": [
     {
@@ -14022,7 +14022,7 @@
      "cible": "tagesbericht_ablauf_weitergabe_eintragen → state:ketten (relais inscrit)"
     }
    ],
-   "ecran": "MeineAblaufSchritte src/modules/tagesbericht/components/MeineAblaufSchritte.jsx:73 ; MeinZwilling src/modules/tagesbericht/components/MeinZwilling.jsx:113",
+   "ecran": "MeineAblaufSchritte src/modules/tagesbericht/components/MeineAblaufSchritte.jsx:73 ; MeinZwilling src/modules/tagesbericht/components/MeinZwilling.jsx:114",
    "bouton": "« Erledigt melden » / « Erledigt melden und an ‹Funktion› weitergeben »",
    "declencheur": "clic",
    "suivants": [
@@ -14579,12 +14579,12 @@
   {
    "id": "tagesbericht.meinZwillingAuftragUebernehmen",
    "titre_de": "Auftrag in Mein Zwilling übernehmen",
-   "fichier_ligne": "src/modules/tagesbericht/components/MeinZwilling.jsx:120",
+   "fichier_ligne": "src/modules/tagesbericht/components/MeinZwilling.jsx:121",
    "appels": [
-    "src/modules/tagesbericht/components/MeinZwilling.jsx:122"
+    "src/modules/tagesbericht/components/MeinZwilling.jsx:123"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/repository.js:366"
+    "src/modules/tagesbericht/repository.js:369"
    ],
    "ecrit": [
     {
@@ -14592,7 +14592,7 @@
      "cible": "tagesbericht_auftrag_uebernehmen → empfang (quittance)"
     }
    ],
-   "ecran": "MeinZwilling src/modules/tagesbericht/components/MeinZwilling.jsx:219 (et MeinZwillingFokus :241, MeinZwillingPremium :208)",
+   "ecran": "MeinZwilling src/modules/tagesbericht/components/MeinZwilling.jsx:221 (et MeinZwillingFokus :241, MeinZwillingPremium :208)",
    "bouton": "« Übernehmen »",
    "declencheur": "clic",
    "suivants": [],
@@ -14618,7 +14618,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/tagesbericht/components/MeinZwilling.jsx:124",
+     "ou": "src/modules/tagesbericht/components/MeinZwilling.jsx:125",
      "quoi": "« Auftrag übernommen. » à l'écran",
      "devrait": false
     }
@@ -14647,7 +14647,7 @@
    "stufen": {
     "1": {
      "tut": "le porteur clique « Übernehmen »",
-     "pfad": "src/modules/tagesbericht/components/MeinZwilling.jsx:122"
+     "pfad": "src/modules/tagesbericht/components/MeinZwilling.jsx:123"
     },
     "ref": "keiner",
     "regler": "aucun"
@@ -14660,11 +14660,11 @@
    "fichier_ligne": "src/modules/tagesbericht/components/NetzCockpit.jsx:216",
    "appels": [
     "src/modules/tagesbericht/components/NetzCockpit.jsx:217",
-    "src/modules/tagesbericht/netzVorschlaege.js:523"
+    "src/modules/tagesbericht/netzVorschlaege.js:524"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzLeitung.jsx:56",
-    "src/modules/tagesbericht/netzVorschlaege.js:523",
+    "src/modules/tagesbericht/netzVorschlaege.js:524",
     "supabase/migrations/20261202000310_netz_perf_lesen.sql:567",
     "src/modules/tagesbericht/components/NetzCockpit.jsx:216",
     "src/modules/tagesbericht/components/NetzCockpit.jsx:217"
@@ -14700,7 +14700,7 @@
      "devrait": true
     }
    ],
-   "doutes": "Ja gelé en Testmodus (NetzLeitung.jsx:105) ; « kein_empfaenger » / « hinfaellig » rendus comme texte, sans suite. · [tagesbericht3] Ja gelé en Testmodus (NetzLeitung.jsx:105) ; « kein_empfaenger » / « hinfaellig » rendus comme texte, sans suite. Id repris du lot tagesbericht1 (bouton src/modules/tagesbericht/components/NetzCockpit.jsx:216) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:523).",
+   "doutes": "Ja gelé en Testmodus (NetzLeitung.jsx:105) ; « kein_empfaenger » / « hinfaellig » rendus comme texte, sans suite. · [tagesbericht3] Ja gelé en Testmodus (NetzLeitung.jsx:105) ; « kein_empfaenger » / « hinfaellig » rendus comme texte, sans suite. Id repris du lot tagesbericht1 (bouton src/modules/tagesbericht/components/NetzCockpit.jsx:216) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:524).",
    "ereignis": {
     "art": "signal",
     "was": "action du moteur en état « vorgeschlagen » (netz_motor_aktionen non simulée) au niveau < 3",
@@ -14756,7 +14756,7 @@
     "src/modules/tagesbericht/components/NetzCockpit.jsx:267"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/netzVorschlaege.js:457",
+    "src/modules/tagesbericht/netzVorschlaege.js:458",
     "supabase/migrations/20261205101100_netz_steuerung_zurueck_garde_bis.sql:23",
     "src/modules/tagesbericht/components/NetzPauseFragtKarte.jsx:66"
    ],
@@ -14831,10 +14831,10 @@
    "fichier_ligne": "src/modules/tagesbericht/components/NetzCockpit.jsx:282",
    "appels": [
     "src/modules/tagesbericht/components/NetzCockpit.jsx:285",
-    "src/modules/tagesbericht/netzVorschlaege.js:462"
+    "src/modules/tagesbericht/netzVorschlaege.js:463"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/netzVorschlaege.js:462",
+    "src/modules/tagesbericht/netzVorschlaege.js:463",
     "supabase/migrations/20261202000800_netz_echt_fortsetzen.sql:122",
     "src/modules/tagesbericht/components/NetzCockpit.jsx:282",
     "src/modules/tagesbericht/components/NetzCockpit.jsx:285"
@@ -14870,7 +14870,7 @@
      "devrait": false
     }
    ],
-   "doutes": "Refusé (55000) si motor, stufen, testmodus ou schutz_erweitert éteints (20261202000800_netz_echt_fortsetzen.sql:170-182). · [tagesbericht3] Refusé (55000) si motor, stufen, testmodus ou schutz_erweitert éteints (20261202000800_netz_echt_fortsetzen.sql:170-182). Id repris du lot tagesbericht1 (bouton src/modules/tagesbericht/components/NetzCockpit.jsx:282) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:462).",
+   "doutes": "Refusé (55000) si motor, stufen, testmodus ou schutz_erweitert éteints (20261202000800_netz_echt_fortsetzen.sql:170-182). · [tagesbericht3] Refusé (55000) si motor, stufen, testmodus ou schutz_erweitert éteints (20261202000800_netz_echt_fortsetzen.sql:170-182). Id repris du lot tagesbericht1 (bouton src/modules/tagesbericht/components/NetzCockpit.jsx:282) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:463).",
    "ereignis": {
     "art": "eingabe",
     "was": "clic ▶ de la Leitung ; état détectable : version courante = pause, aucun problème depuis X jours",
@@ -16137,11 +16137,11 @@
    "titre_de": "Netz-Element einstufen (Schutzkategorie oder frei)",
    "fichier_ligne": "src/modules/tagesbericht/components/NetzSchutzEinstufung.jsx:79",
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:491"
+    "src/modules/tagesbericht/netzVorschlaege.js:492"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzSchutzEinstufung.jsx:83",
-    "src/modules/tagesbericht/netzVorschlaege.js:491",
+    "src/modules/tagesbericht/netzVorschlaege.js:492",
     "src/modules/tagesbericht/components/NetzSchutzEinstufung.jsx:79"
    ],
    "ecrit": [
@@ -16173,7 +16173,7 @@
      "devrait": false
     }
    ],
-   "doutes": "Un nouvel élément (Ablauf/étape) reste à Stufe 1 « neu » sans que la Leitung soit prévenue qu'il attend une Einstufung. · [tagesbericht3] Un nouvel élément (Ablauf/étape) reste à Stufe 1 « neu » sans que la Leitung soit prévenue qu'il attend une Einstufung. Id repris du lot tagesbericht2 (bouton src/modules/tagesbericht/components/NetzSchutzEinstufung.jsx:79) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:491).",
+   "doutes": "Un nouvel élément (Ablauf/étape) reste à Stufe 1 « neu » sans que la Leitung soit prévenue qu'il attend une Einstufung. · [tagesbericht3] Un nouvel élément (Ablauf/étape) reste à Stufe 1 « neu » sans que la Leitung soit prévenue qu'il attend une Einstufung. Id repris du lot tagesbericht2 (bouton src/modules/tagesbericht/components/NetzSchutzEinstufung.jsx:79) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:492).",
    "ereignis": {
     "art": "db",
     "was": "élément Netz sans ligne d'Einstufung ou ligne périmée (modèle changé)",
@@ -16214,14 +16214,14 @@
    "titre_de": "Steuerung des Netzes simulieren und übernehmen (Stufen 0–3)",
    "fichier_ligne": "src/modules/tagesbericht/components/NetzSteuerung.jsx:147",
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:446",
-    "src/modules/tagesbericht/netzVorschlaege.js:452"
+    "src/modules/tagesbericht/netzVorschlaege.js:447",
+    "src/modules/tagesbericht/netzVorschlaege.js:453"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzSteuerung.jsx:140",
     "src/modules/tagesbericht/components/NetzSteuerung.jsx:151",
-    "src/modules/tagesbericht/netzVorschlaege.js:446",
-    "src/modules/tagesbericht/netzVorschlaege.js:452",
+    "src/modules/tagesbericht/netzVorschlaege.js:447",
+    "src/modules/tagesbericht/netzVorschlaege.js:453",
     "src/modules/tagesbericht/components/NetzSteuerung.jsx:147"
    ],
    "ecrit": [
@@ -16271,7 +16271,7 @@
      "devrait": true
     }
    ],
-   "doutes": "Les profils dont les étapes deviennent automatiques ne l'apprennent pas ; seule la Leitung voit « Wechseln auf Stufe 2/3 ». · [tagesbericht3] Les profils dont les étapes deviennent automatiques ne l'apprennent pas ; seule la Leitung voit « Wechseln auf Stufe 2/3 ». Id repris du lot tagesbericht2 (bouton src/modules/tagesbericht/components/NetzSteuerung.jsx:147) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:446).",
+   "doutes": "Les profils dont les étapes deviennent automatiques ne l'apprennent pas ; seule la Leitung voit « Wechseln auf Stufe 2/3 ». · [tagesbericht3] Les profils dont les étapes deviennent automatiques ne l'apprennent pas ; seule la Leitung voit « Wechseln auf Stufe 2/3 ». Id repris du lot tagesbericht2 (bouton src/modules/tagesbericht/components/NetzSteuerung.jsx:147) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:447).",
    "ereignis": {
     "art": "eingabe",
     "was": "brouillon de Stufen + Grund, simulation annoncée puis Übernehmen ; ou message rouge du Cockpit (hinweis) qui rouvre la Steuerung",
@@ -16312,12 +16312,12 @@
    "titre_de": "Steuerung auf frühere Version zurücksetzen",
    "fichier_ligne": "src/modules/tagesbericht/components/NetzSteuerung.jsx:159",
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:457"
+    "src/modules/tagesbericht/netzVorschlaege.js:458"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzSteuerung.jsx:164",
     "src/modules/tagesbericht/components/NetzSteuerung.jsx:194",
-    "src/modules/tagesbericht/netzVorschlaege.js:457",
+    "src/modules/tagesbericht/netzVorschlaege.js:458",
     "src/modules/tagesbericht/components/NetzSteuerung.jsx:159"
    ],
    "ecrit": [
@@ -16349,7 +16349,7 @@
      "devrait": false
     }
    ],
-   "doutes": "[tagesbericht3] Id repris du lot tagesbericht2 (bouton src/modules/tagesbericht/components/NetzSteuerung.jsx:159) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:457). La même porte (netz_steuerung_zurueck) sert à tagesbericht.netzPausieren (lot tagesbericht1, NetzCockpit.jsx:267 : retour à la dernière version testmodus, pauseZiel netzCockpit.js:318).",
+   "doutes": "[tagesbericht3] Id repris du lot tagesbericht2 (bouton src/modules/tagesbericht/components/NetzSteuerung.jsx:159) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:458). La même porte (netz_steuerung_zurueck) sert à tagesbericht.netzPausieren (lot tagesbericht1, NetzCockpit.jsx:267 : retour à la dernière version testmodus, pauseZiel netzCockpit.js:318).",
    "ereignis": {
     "art": "eingabe",
     "was": "clic Zurücksetzen sur une version",
@@ -16627,13 +16627,13 @@
    "titre_de": "Text im Tagesbericht einer Person schwärzen (Leitung)",
    "fichier_ligne": "src/modules/tagesbericht/components/PersonLeser.jsx:54",
    "appels": [
-    "src/modules/tagesbericht/repository.js:330",
+    "src/modules/tagesbericht/repository.js:331",
     "src/modules/tagesbericht/hooks.js:257"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/PersonLeser.jsx:54",
     "src/modules/tagesbericht/hooks.js:257",
-    "src/modules/tagesbericht/repository.js:324"
+    "src/modules/tagesbericht/repository.js:325"
    ],
    "ecrit": [
     {
@@ -17240,7 +17240,7 @@
    "titre_de": "Tagesbericht des Tages speichern (Status, Zeiten, Aufgaben)",
    "fichier_ligne": "src/modules/tagesbericht/components/TagEditor.jsx:501",
    "appels": [
-    "src/modules/tagesbericht/repository.js:222",
+    "src/modules/tagesbericht/repository.js:223",
     "src/modules/tagesbericht/hooks.js:117"
    ],
    "autres_lieux": [
@@ -17248,7 +17248,7 @@
     "src/modules/tagesbericht/components/TagEditor.jsx:1325",
     "src/modules/tagesbericht/components/TagEditor.jsx:1330",
     "src/modules/tagesbericht/hooks.js:115",
-    "src/modules/tagesbericht/repository.js:222",
+    "src/modules/tagesbericht/repository.js:223",
     "src/modules/tagesbericht/components/TagEditor.jsx:414",
     "src/modules/tagesbericht/components/TagEditor.jsx:501"
    ],
@@ -17592,14 +17592,14 @@
    "titre_de": "Abwesenheit „Heute vertreten“ für eine Person ohne Grund eintragen",
    "fichier_ligne": "src/modules/tagesbericht/components/Vertretungsplan.jsx:180",
    "appels": [
-    "src/modules/tagesbericht/repository.js:527",
+    "src/modules/tagesbericht/repository.js:530",
     "src/modules/tagesbericht/hooks.js:355"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/Vertretungsplan.jsx:183",
     "src/modules/tagesbericht/hooks.js:355",
-    "src/modules/tagesbericht/repository.js:527",
-    "src/modules/tagesbericht/repository.js:548",
+    "src/modules/tagesbericht/repository.js:530",
+    "src/modules/tagesbericht/repository.js:551",
     "src/modules/tagesbericht/components/MeineVertretung.jsx:286"
    ],
    "schreibt_in_lot": [
@@ -17681,13 +17681,13 @@
    "titre_de": "Herkunft „aus Vorschlag“ eines übernommenen Feldes markieren",
    "fichier_ligne": "src/modules/tagesbericht/components/TagEditor.jsx:618",
    "appels": [
-    "src/modules/tagesbericht/repository.js:395",
+    "src/modules/tagesbericht/repository.js:398",
     "src/modules/tagesbericht/hooks.js:567"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/VorschlagPanel.jsx:40",
     "src/modules/tagesbericht/hooks.js:567",
-    "src/modules/tagesbericht/repository.js:395"
+    "src/modules/tagesbericht/repository.js:398"
    ],
    "schreibt_in_lot": [
     "tagesbericht3"
@@ -17753,7 +17753,7 @@
    "titre_de": "Vorschlag aus dem Cockpit abschalten oder wieder einschalten (Widerspruch Art. 21)",
    "fichier_ligne": "src/modules/tagesbericht/components/VorschlagPanel.jsx:89",
    "appels": [
-    "src/modules/tagesbericht/repository.js:401",
+    "src/modules/tagesbericht/repository.js:404",
     "src/modules/tagesbericht/hooks.js:571"
    ],
    "autres_lieux": [
@@ -17915,12 +17915,12 @@
    "titre_de": "Bezug zu Ziel und Hindernis einer Tagesaufgabe setzen",
    "fichier_ligne": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:150",
    "appels": [
-    "src/modules/tagesbericht/repository.js:665",
+    "src/modules/tagesbericht/repository.js:668",
     "src/modules/tagesbericht/hooks.js:494"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/ZielBezugWahl.jsx:153",
-    "src/modules/tagesbericht/repository.js:665",
+    "src/modules/tagesbericht/repository.js:668",
     "src/modules/tagesbericht/components/ZielBezugWahl.jsx:49"
    ],
    "schreibt_in_lot": [
@@ -17997,13 +17997,13 @@
    "titre_de": "Funktionsziel anlegen oder Entwicklungsziel festhalten",
    "fichier_ligne": "src/modules/tagesbericht/components/ZieleTeam.jsx:97",
    "appels": [
-    "src/modules/tagesbericht/repository.js:650",
+    "src/modules/tagesbericht/repository.js:653",
     "src/modules/tagesbericht/hooks.js:492"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/ZieleTeam.jsx:102",
     "src/modules/tagesbericht/components/ZieleTeam.jsx:174",
-    "src/modules/tagesbericht/repository.js:650"
+    "src/modules/tagesbericht/repository.js:653"
    ],
    "schreibt_in_lot": [
     "tagesbericht3"
@@ -18072,8 +18072,8 @@
    "titre_de": "Messpunkt, Meilenstein oder Ja/Nein eines Funktionsziels fortschreiben",
    "fichier_ligne": "src/modules/tagesbericht/components/ZieleTeam.jsx:44",
    "appels": [
-    "src/modules/tagesbericht/repository.js:655",
-    "src/modules/tagesbericht/repository.js:650",
+    "src/modules/tagesbericht/repository.js:658",
+    "src/modules/tagesbericht/repository.js:653",
     "src/modules/tagesbericht/hooks.js:493",
     "src/modules/tagesbericht/hooks.js:492"
    ],
@@ -18082,7 +18082,7 @@
     "src/modules/tagesbericht/components/ZieleTeam.jsx:54",
     "src/modules/tagesbericht/components/ZieleTeam.jsx:63",
     "src/modules/tagesbericht/components/ZielKarte.jsx:127",
-    "src/modules/tagesbericht/repository.js:655",
+    "src/modules/tagesbericht/repository.js:658",
     "src/modules/tagesbericht/components/ZieleTeam.jsx:44"
    ],
    "schreibt_in_lot": [
@@ -18150,12 +18150,12 @@
    "titre_de": "Funktionsziel mit Ergebnis abschließen oder archivieren",
    "fichier_ligne": "src/modules/tagesbericht/components/ZieleTeam.jsx:84",
    "appels": [
-    "src/modules/tagesbericht/repository.js:650",
+    "src/modules/tagesbericht/repository.js:653",
     "src/modules/tagesbericht/hooks.js:492"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/ZieleTeam.jsx:68",
-    "src/modules/tagesbericht/repository.js:650"
+    "src/modules/tagesbericht/repository.js:653"
    ],
    "schreibt_in_lot": [
     "tagesbericht3"
@@ -18511,7 +18511,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/tagesbericht/fristenRepository.js:131 (fristen_lesen : faellig_am, thema_id)",
-      "src/modules/tagesbericht/repository.js:215 (Tagesbericht du jour : la tâche thema_id saisie)"
+      "src/modules/tagesbericht/repository.js:216 (Tagesbericht du jour : la tâche thema_id saisie)"
      ],
      "schwelle": "le Tagesbericht du porteur pour faellig_am contient une saisie sur la tâche thema_id de la Frist → coche proposée/posée",
      "sichtbar": "coche « erledigt » dans Fristen avec mention « vom Zwilling »",
@@ -18580,7 +18580,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/tagesbericht/fristenRepository.js:142 (règles actives)",
-      "src/modules/tagesbericht/repository.js:285 (Stamm : themen)"
+      "src/modules/tagesbericht/repository.js:286 (Stamm : themen)"
      ],
      "schwelle": "une tâche saisie ≥ 3 fois au même rang du mois (ou même jour de semaine) sur 3 mois sans règle → règle proposée",
      "sichtbar": "règle en brouillon dans le FristEditor « vom Zwilling vorgeschlagen »",
@@ -18613,7 +18613,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/tagesbericht/repository.js:615",
+     "ou": "src/modules/tagesbericht/repository.js:618",
      "quoi": "message direct du Dispo-Team au nom de l'expéditeur, avec sa cloche (dispo_nachricht_senden)",
      "devrait": false
     }
@@ -18621,11 +18621,11 @@
    "doutes": "« Heute schon erinnert » : un rappel par personne et par jour ; le rappel automatique (cloche cron) est un autre objet et ne bloque pas le manuel.",
    "id": "tagesbericht.erinnerungSenden",
    "titre_de": "Erinnerung an offenen Tagesbericht senden",
-   "fichier_ligne": "src/modules/tagesbericht/repository.js:252",
+   "fichier_ligne": "src/modules/tagesbericht/repository.js:253",
    "appels": [
-    "src/modules/tagesbericht/repository.js:252",
-    "src/modules/tagesbericht/repository.js:594",
-    "src/modules/tagesbericht/repository.js:615",
+    "src/modules/tagesbericht/repository.js:253",
+    "src/modules/tagesbericht/repository.js:597",
+    "src/modules/tagesbericht/repository.js:618",
     "src/modules/tagesbericht/hooks.js:169",
     "src/modules/tagesbericht/hooks.js:174"
    ],
@@ -18651,16 +18651,16 @@
    "ereignis": {
     "art": "frist",
     "was": "personne avec jours dus non saisis (tagesbericht_stand.personen[].offen)",
-    "erkannt": "src/modules/tagesbericht/repository.js:243 (tagesbericht_stand, lu à l'écran du QM seulement)",
+    "erkannt": "src/modules/tagesbericht/repository.js:244 (tagesbericht_stand, lu à l'écran du QM seulement)",
     "brancher": "job : après la cloche auto (20261128430000:308) restée sans effet 2 jours ouvrés → tagesbericht_erinnern au nom du profil qm"
    },
-   "signal_aus": "message Team + cloche au Mitarbeiter (src/modules/tagesbericht/repository.js:615) ; canal vermerké src/modules/tagesbericht/repository.js:594",
+   "signal_aus": "message Team + cloche au Mitarbeiter (src/modules/tagesbericht/repository.js:618) ; canal vermerké src/modules/tagesbericht/repository.js:597",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
      "akteur": "cron",
      "liest": [
-      "src/modules/tagesbericht/repository.js:243 (tagesbericht_stand : offen, letzte_erinnerung, heute_erinnert)"
+      "src/modules/tagesbericht/repository.js:244 (tagesbericht_stand : offen, letzte_erinnerung, heute_erinnert)"
      ],
      "schwelle": "≥ 3 jours ouvrés ouverts ET cloche auto déjà posée ET aucun rappel aujourd'hui → rappel Team automatique",
      "sichtbar": "ligne « erinnert » dans ErfassungsStand (letzte_erinnerung) chez le QM",
@@ -18691,9 +18691,9 @@
    "doutes": "Une information Art. 13, pas un consentement : l'acte lui-même reste humain (le jumeau ne peut pas « lire » à la place).",
    "id": "tagesbericht.hinweisBestaetigen",
    "titre_de": "Datenschutzhinweis als gelesen bestätigen",
-   "fichier_ligne": "src/modules/tagesbericht/repository.js:298",
+   "fichier_ligne": "src/modules/tagesbericht/repository.js:299",
    "appels": [
-    "src/modules/tagesbericht/repository.js:298",
+    "src/modules/tagesbericht/repository.js:299",
     "src/modules/tagesbericht/hooks.js:198",
     "src/modules/tagesbericht/hooks.js:199"
    ],
@@ -18720,7 +18720,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/tagesbericht/repository.js:290 (tagesbericht_hinweis_lesen : aktuell, fassung)"
+      "src/modules/tagesbericht/repository.js:291 (tagesbericht_hinweis_lesen : aktuell, fassung)"
      ],
      "schwelle": "fassung courante ≠ confirmée → carte réaffichée et cloche « Datenschutzhinweis neu » ; la confirmation reste à la personne",
      "sichtbar": "carte DatenschutzHinweis",
@@ -18752,9 +18752,9 @@
    "doutes": "",
    "id": "tagesbericht.hinweisAngabenSchreiben",
    "titre_de": "Angaben des Datenschutzhinweises eintragen",
-   "fichier_ligne": "src/modules/tagesbericht/repository.js:313",
+   "fichier_ligne": "src/modules/tagesbericht/repository.js:314",
    "appels": [
-    "src/modules/tagesbericht/repository.js:313",
+    "src/modules/tagesbericht/repository.js:314",
     "src/modules/tagesbericht/hooks.js:220"
    ],
    "ecrit": [
@@ -18808,9 +18808,9 @@
    "doutes": "Même RPC que tagesbericht.leitungSchwaerzen (lot tagesbericht2), ici pour soi (profil null).",
    "id": "tagesbericht.verlaufSchwaerzen",
    "titre_de": "Eigenen Verlauf / Text schwärzen (Art. 17, Meine Daten)",
-   "fichier_ligne": "src/modules/tagesbericht/repository.js:330",
+   "fichier_ligne": "src/modules/tagesbericht/repository.js:331",
    "appels": [
-    "src/modules/tagesbericht/repository.js:330",
+    "src/modules/tagesbericht/repository.js:331",
     "src/modules/tagesbericht/hooks.js:257"
    ],
    "ecrit": [
@@ -18836,7 +18836,7 @@
     "regel": {
      "akteur": "cron",
      "liest": [
-      "src/modules/tagesbericht/repository.js:320 (auskunft : jours et textes)"
+      "src/modules/tagesbericht/repository.js:321 (auskunft : jours et textes)"
      ],
      "schwelle": "texte plus vieux que la durée de conservation décidée → schwärzen",
      "sichtbar": "« geschwärzt » dans le rapport",
@@ -18869,9 +18869,9 @@
    "doutes": "",
    "id": "tagesbericht.auftragAbteilungSetzen",
    "titre_de": "Abteilung einer Funktion für Aufträge zuordnen",
-   "fichier_ligne": "src/modules/tagesbericht/repository.js:336",
+   "fichier_ligne": "src/modules/tagesbericht/repository.js:337",
    "appels": [
-    "src/modules/tagesbericht/repository.js:336"
+    "src/modules/tagesbericht/repository.js:337"
    ],
    "ecrit": [
     {
@@ -18896,7 +18896,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/tagesbericht/repository.js:348 (auftraege_lesen.abteilungen)",
+      "src/modules/tagesbericht/repository.js:349 (auftraege_lesen.abteilungen)",
       "src/lib/roles.js:42 (DROLE_LABEL)"
      ],
      "schwelle": "fonction dont tous les porteurs ont le même profil métier → cette Abteilung proposée",
@@ -18929,9 +18929,9 @@
    "doutes": "",
    "id": "tagesbericht.lernenAnnehmen",
    "titre_de": "Lernvorschlag als feste Aufgabe übernehmen",
-   "fichier_ligne": "src/modules/tagesbericht/repository.js:471",
+   "fichier_ligne": "src/modules/tagesbericht/repository.js:474",
    "appels": [
-    "src/modules/tagesbericht/repository.js:471",
+    "src/modules/tagesbericht/repository.js:474",
     "src/modules/tagesbericht/hooks.js:286"
    ],
    "ecrit": [
@@ -18958,7 +18958,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/tagesbericht/lernen.js (fréquence d'un texte par fonction)",
-      "src/modules/tagesbericht/repository.js:447 (décisions déjà prises)"
+      "src/modules/tagesbericht/repository.js:450 (décisions déjà prises)"
      ],
      "schwelle": "texte récurrent au seuil de lernen.js, sans montant (refus serveur « Titel mit Betrag »), jamais déjà refusé → tâche proposée ; au niveau 4, reprise seule avec Einspruch",
      "sichtbar": "nouvelle tâche au Stamm, marquée « gelernt »",
@@ -18988,9 +18988,9 @@
    "doutes": "",
    "id": "tagesbericht.lernenAblehnen",
    "titre_de": "Lernvorschlag ablehnen",
-   "fichier_ligne": "src/modules/tagesbericht/repository.js:487",
+   "fichier_ligne": "src/modules/tagesbericht/repository.js:490",
    "appels": [
-    "src/modules/tagesbericht/repository.js:487",
+    "src/modules/tagesbericht/repository.js:490",
     "src/modules/tagesbericht/hooks.js:287"
    ],
    "ecrit": [
@@ -19036,7 +19036,7 @@
   },
   {
    "autres_lieux": [
-    "src/modules/tagesbericht/repository.js:555",
+    "src/modules/tagesbericht/repository.js:558",
     "src/modules/tagesbericht/components/MeineVertretung.jsx:292"
    ],
    "suivants": [],
@@ -19052,9 +19052,9 @@
    "doutes": "",
    "id": "tagesbericht.vertretungAbsagen",
    "titre_de": "„Kann nicht vertreten“ melden oder zurücknehmen",
-   "fichier_ligne": "src/modules/tagesbericht/repository.js:528",
+   "fichier_ligne": "src/modules/tagesbericht/repository.js:531",
    "appels": [
-    "src/modules/tagesbericht/repository.js:528",
+    "src/modules/tagesbericht/repository.js:531",
     "src/modules/tagesbericht/hooks.js:361"
    ],
    "ecrit": [
@@ -19080,7 +19080,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/tagesbericht/repository.js:525 (zu_vertreten, kann_nicht)"
+      "src/modules/tagesbericht/repository.js:528 (zu_vertreten, kann_nicht)"
      ],
      "schwelle": "remplaçant lui-même absent (fenêtre) le jour appelé → absage posée seule",
      "sichtbar": "« Kann nicht » dans MeineVertretung",
@@ -19108,10 +19108,10 @@
    "doutes": "useRang sans appelant (git grep) : le rang se pose par StammEditor (tagesbericht.stammSpeichern, lot tagesbericht2).",
    "id": "tagesbericht.vertretungRangSetzen",
    "titre_de": "Rang einer Vertretung / geteilte Funktion setzen",
-   "fichier_ligne": "src/modules/tagesbericht/repository.js:559",
+   "fichier_ligne": "src/modules/tagesbericht/repository.js:562",
    "appels": [
-    "src/modules/tagesbericht/repository.js:559",
-    "src/modules/tagesbericht/repository.js:563",
+    "src/modules/tagesbericht/repository.js:562",
+    "src/modules/tagesbericht/repository.js:566",
     "src/modules/tagesbericht/hooks.js:368",
     "src/modules/tagesbericht/hooks.js:369"
    ],
@@ -19138,7 +19138,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/tagesbericht/repository.js:526 (vertretungsplan : raenge, konflikt)"
+      "src/modules/tagesbericht/repository.js:529 (vertretungsplan : raenge, konflikt)"
      ],
      "schwelle": "deux titulaires sans geteilt (konflikt) ou remplaçant sans rang → proposition de rang/geteilt",
      "sichtbar": "proposition au Vertretungsplan",
@@ -19168,10 +19168,10 @@
    "doutes": "Pendant Mitarbeiter de zielFortschreiben (MeineZiele) ; aucun id du lot tagesbericht2 ne couvre ce bouton.",
    "id": "tagesbericht.zielStandMelden",
    "titre_de": "Eigenes Ziel fortschreiben: Stand, Schritt, Messpunkt",
-   "fichier_ligne": "src/modules/tagesbericht/repository.js:650",
+   "fichier_ligne": "src/modules/tagesbericht/repository.js:653",
    "appels": [
-    "src/modules/tagesbericht/repository.js:650",
-    "src/modules/tagesbericht/repository.js:655",
+    "src/modules/tagesbericht/repository.js:653",
+    "src/modules/tagesbericht/repository.js:658",
     "src/modules/tagesbericht/hooks.js:492",
     "src/modules/tagesbericht/hooks.js:493"
    ],
@@ -19198,7 +19198,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/tagesbericht/repository.js:669 (ziele_jauge : n_bezuege, hindernisse)"
+      "src/modules/tagesbericht/repository.js:672 (ziele_jauge : n_bezuege, hindernisse)"
      ],
      "schwelle": "objectif à bis dépassé sans abschluss → proposition « abschluss » ; Hindernis récurrent ≥ 3 jours → proposition de Schritt",
      "sichtbar": "proposition dans ZieleTeam",
@@ -19229,9 +19229,9 @@
    "doutes": "",
    "id": "tagesbericht.stufenSchwaerzen",
    "titre_de": "Rückmeldung, Ziel oder Messpunkt schwärzen (Art. 17)",
-   "fichier_ligne": "src/modules/tagesbericht/repository.js:700",
+   "fichier_ligne": "src/modules/tagesbericht/repository.js:703",
    "appels": [
-    "src/modules/tagesbericht/repository.js:700",
+    "src/modules/tagesbericht/repository.js:703",
     "src/modules/tagesbericht/hooks.js:535"
    ],
    "ecrit": [
@@ -19257,7 +19257,7 @@
     "regel": {
      "akteur": "cron",
      "liest": [
-      "src/modules/tagesbericht/repository.js:320 (auskunft : sections dialog, ziele)"
+      "src/modules/tagesbericht/repository.js:321 (auskunft : sections dialog, ziele)"
      ],
      "schwelle": "texte au-delà de la conservation → schwärzen proposé",
      "sichtbar": "« geschwärzt »",
@@ -19323,8 +19323,8 @@
     "regel": {
      "akteur": "Regler",
      "liest": [
-      "src/modules/tagesbericht/netzVorschlaege.js:500 (netz_automatik_heute)",
-      "src/modules/tagesbericht/netzVorschlaege.js:519 (netz_leitung_lesen : eingespruch, kein_empfaenger)"
+      "src/modules/tagesbericht/netzVorschlaege.js:501 (netz_automatik_heute)",
+      "src/modules/tagesbericht/netzVorschlaege.js:520 (netz_leitung_lesen : eingespruch, kein_empfaenger)"
      ],
      "schwelle": "≥ 3 Einsprüche ou ≥ 5 actions sans destinataire en 24 h → pause « fragt vorher » posée seule",
      "sichtbar": "carte « Pausiert seit … » au Cockpit + cloche à la GF",
@@ -19403,7 +19403,7 @@
     "regel": {
      "akteur": "Regler",
      "liest": [
-      "src/modules/tagesbericht/netzVorschlaege.js:500 (netz_automatik_heute)"
+      "src/modules/tagesbericht/netzVorschlaege.js:501 (netz_automatik_heute)"
      ],
      "schwelle": "pause posée par la règle et 24 h sans nouvel Einspruch → reprise proposée ; pause manuelle : jamais reprise seule",
      "sichtbar": "carte Cockpit « Fortgesetzt »",
@@ -24418,7 +24418,7 @@
    },
    "endSignal": {
     "was": "message Team + cloche au Mitarbeiter",
-    "beleg": "src/modules/tagesbericht/repository.js:615"
+    "beleg": "src/modules/tagesbericht/repository.js:618"
    },
    "weiter": [
     "D2.tagesbericht.tagesberichtSchreiben"
@@ -24427,7 +24427,7 @@
     {
      "ablauf": "D2.tagesbericht.tagesberichtSchreiben",
      "wie": "cloche au Mitarbeiter qui ouvre son Tagesbericht du jour manquant",
-     "beleg": "src/modules/tagesbericht/repository.js:615"
+     "beleg": "src/modules/tagesbericht/repository.js:618"
     }
    ],
    "stufe_kette": {
@@ -24576,7 +24576,7 @@
    },
    "endSignal": {
     "was": "Bestätigung écrite (cache local relu)",
-    "beleg": "src/modules/tagesbericht/repository.js:298"
+    "beleg": "src/modules/tagesbericht/repository.js:299"
    },
    "stufe_kette": {
     "regler": "aucun : Hinweis ne lit aucun niveau",
@@ -24608,7 +24608,7 @@
    },
    "endSignal": {
     "was": "texte noirci, relu",
-    "beleg": "src/modules/tagesbericht/repository.js:330"
+    "beleg": "src/modules/tagesbericht/repository.js:331"
    },
    "stufe_kette": {
     "regler": "aucun : Datenschutz ne lit aucun niveau",
@@ -24736,7 +24736,7 @@
    },
    "endSignal": {
     "was": "Abteilung écrite (aucun signal)",
-    "beleg": "src/modules/tagesbericht/repository.js:336"
+    "beleg": "src/modules/tagesbericht/repository.js:337"
    },
    "weiter": [
     "D2.tagesbericht.auftragGeben"
@@ -24745,7 +24745,7 @@
     {
      "ablauf": "D2.tagesbericht.auftragGeben",
      "wie": "à la main : la Leitung envoie ensuite l'Auftrag (tagesbericht.auftragSenden)",
-     "beleg": "src/modules/tagesbericht/repository.js:336"
+     "beleg": "src/modules/tagesbericht/repository.js:337"
     }
    ],
    "stufe_kette": {
@@ -25606,7 +25606,7 @@
   {
    "id": "tagesbericht.tech.stammPorte",
    "appels": [
-    "src/modules/tagesbericht/repository.js:238",
+    "src/modules/tagesbericht/repository.js:239",
     "src/modules/tagesbericht/hooks.js:146"
    ],
    "raison": "Porte partagée tagesbericht_stamm_schreiben (useStamm.schreiben) : le geste est chez l'appelant, tagesbericht.stammSpeichern (StammEditor.jsx:165, lot tagesbericht2) ; aussi utilisée par vertretungRangSetzen.",
@@ -25615,8 +25615,8 @@
   {
    "id": "tagesbericht.tech.auftragPorte",
    "appels": [
-    "src/modules/tagesbericht/repository.js:342",
-    "src/modules/tagesbericht/repository.js:369"
+    "src/modules/tagesbericht/repository.js:343",
+    "src/modules/tagesbericht/repository.js:372"
    ],
    "raison": "Porte partagée des Aufträge (tagesbericht_auftrag_anlegen / _uebernehmen) : les gestes sont chez les appelants du lot tagesbericht1 — tagesbericht.auftragSenden (auftragDienst.js:64-65), tagesbericht.auftragQuittieren (auftragDienst.js:79-80) et tagesbericht.meinZwillingAuftragUebernehmen (MeinZwilling.jsx:122).",
    "lot": "tagesbericht3"
@@ -25624,7 +25624,7 @@
   {
    "id": "tagesbericht.tech.meinZwillingSpiegeln",
    "appels": [
-    "src/modules/tagesbericht/repository.js:361"
+    "src/modules/tagesbericht/repository.js:364"
    ],
    "raison": "zwilling_mein_zwilling_spiegeln (supabase/migrations/20261213731000_q2_mein_zwilling_profil.sql:267) : miroir des faits (zwilling_fakten) juste avant la lecture de Mein Zwilling — projection technique, sans valeur métier propre. NB : c'est le seul moment où le jumeau « voit » les événements Netz/Aufträge de la personne : la détection dépend d'une ouverture d'écran.",
    "lot": "tagesbericht3"
@@ -26290,25 +26290,25 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:215",
+    "src/modules/tagesbericht/repository.js:216",
     "src/modules/tagesbericht/hooks.js:107",
-    "src/modules/tagesbericht/repository.js:431"
+    "src/modules/tagesbericht/repository.js:434"
    ],
    "raison": "tagesbericht_lesen : lecture d'un rapport (soi ou autrui pour la Leitung ; lernQuellenLesen)",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:227",
+    "src/modules/tagesbericht/repository.js:228",
     "src/modules/tagesbericht/hooks.js:131",
-    "src/modules/tagesbericht/repository.js:426"
+    "src/modules/tagesbericht/repository.js:429"
    ],
    "raison": "tagesbericht_team : lecture du tableau d'équipe",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:232",
+    "src/modules/tagesbericht/repository.js:233",
     "src/modules/tagesbericht/hooks.js:142"
    ],
    "raison": "tagesbericht_stamm_lesen : lecture du référentiel",
@@ -26316,7 +26316,7 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:243",
+    "src/modules/tagesbericht/repository.js:244",
     "src/modules/tagesbericht/hooks.js:158"
    ],
    "raison": "tagesbericht_stand : lecture du Erfassungsstand (QM, Leitung)",
@@ -26324,7 +26324,7 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:285",
+    "src/modules/tagesbericht/repository.js:286",
     "src/modules/tagesbericht/hooks.js:381"
    ],
    "raison": "tagesbericht_vorrat_lesen : lecture de la réserve de la KW",
@@ -26332,7 +26332,7 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:290",
+    "src/modules/tagesbericht/repository.js:291",
     "src/modules/tagesbericht/hooks.js:191"
    ],
    "raison": "tagesbericht_hinweis_lesen : lecture du Hinweis",
@@ -26340,7 +26340,7 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:303",
+    "src/modules/tagesbericht/repository.js:304",
     "src/modules/tagesbericht/hooks.js:215"
    ],
    "raison": "tagesbericht_hinweis_angaben_lesen : lecture des Angaben",
@@ -26348,7 +26348,7 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:320",
+    "src/modules/tagesbericht/repository.js:321",
     "src/modules/tagesbericht/hooks.js:236",
     "src/modules/tagesbericht/hooks.js:245"
    ],
@@ -26357,35 +26357,35 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:348"
+    "src/modules/tagesbericht/repository.js:349"
    ],
    "raison": "tagesbericht_auftraege_lesen : lecture des Aufträge",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:353"
+    "src/modules/tagesbericht/repository.js:355"
    ],
    "raison": "tagesbericht_mein_zwilling_lesen : lecture de Mein Zwilling",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:362"
+    "src/modules/tagesbericht/repository.js:365"
    ],
    "raison": "zwilling_mein_zwilling_profil_lesen : lecture pure de la file par profil",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:374"
+    "src/modules/tagesbericht/repository.js:377"
    ],
    "raison": "tagesbericht_auftrag_auskunft : lecture de ses quittances",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:381",
+    "src/modules/tagesbericht/repository.js:384",
     "src/modules/tagesbericht/hooks.js:549"
    ],
    "raison": "tagesbericht_vorschlag_lesen : lecture des sources du brouillon (comptes)",
@@ -26393,7 +26393,7 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:387",
+    "src/modules/tagesbericht/repository.js:390",
     "src/modules/tagesbericht/hooks.js:560"
    ],
    "raison": "tagesbericht_herkunft_lesen : lecture des marques de provenance",
@@ -26401,7 +26401,7 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:447",
+    "src/modules/tagesbericht/repository.js:450",
     "src/modules/tagesbericht/hooks.js:278",
     "src/modules/tagesbericht/hooks.js:272"
    ],
@@ -26410,7 +26410,7 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:525",
+    "src/modules/tagesbericht/repository.js:528",
     "src/modules/tagesbericht/hooks.js:323"
    ],
    "raison": "tagesbericht_vertretung_lesen : lecture de ma Vertretung",
@@ -26418,7 +26418,7 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:526",
+    "src/modules/tagesbericht/repository.js:529",
     "src/modules/tagesbericht/hooks.js:334"
    ],
    "raison": "tagesbericht_vertretungsplan : lecture du plan (Leitung)",
@@ -26426,7 +26426,7 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:645",
+    "src/modules/tagesbericht/repository.js:648",
     "src/modules/tagesbericht/hooks.js:471"
    ],
    "raison": "tagesbericht_ziele_lesen : lecture des objectifs",
@@ -26434,7 +26434,7 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:669",
+    "src/modules/tagesbericht/repository.js:672",
     "src/modules/tagesbericht/hooks.js:481"
    ],
    "raison": "tagesbericht_ziele_jauge : lecture des jauges (Leitung)",
@@ -26442,7 +26442,7 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/repository.js:673",
+    "src/modules/tagesbericht/repository.js:676",
     "src/modules/tagesbericht/hooks.js:495"
    ],
    "raison": "tagesbericht_hindernis_auszuege : lecture d'extraits (appelée par une mutation mais sans écriture)",
@@ -26520,42 +26520,42 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:443"
+    "src/modules/tagesbericht/netzVorschlaege.js:444"
    ],
    "raison": "netz_steuerung_versionen : lecture de l'historique",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:479"
+    "src/modules/tagesbericht/netzVorschlaege.js:480"
    ],
    "raison": "netz_schutz_liste : lecture des éléments à Stufe ≥ 2 sans garde-fou",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:488"
+    "src/modules/tagesbericht/netzVorschlaege.js:489"
    ],
    "raison": "netz_schutz_einstufung : lecture des éléments non classés",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:500"
+    "src/modules/tagesbericht/netzVorschlaege.js:501"
    ],
    "raison": "netz_automatik_heute : lecture de ce que le Netz a fait seul",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:507"
+    "src/modules/tagesbericht/netzVorschlaege.js:508"
    ],
    "raison": "netz_messung : lecture des mesures",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:519"
+    "src/modules/tagesbericht/netzVorschlaege.js:520"
    ],
    "raison": "netz_leitung_lesen : lecture des propositions du moteur",
    "lot": "tagesbericht3"
@@ -26942,7 +26942,7 @@
   },
   {
    "lot": "tagesbericht1",
-   "text": "src/modules/tagesbericht/components/MeinZwilling.jsx:122 — « Übernehmen » d'un Auftrag par Mein Zwilling n'appelle que la RPC de quittance : le todo koordination n'est pas mis à in_arbeit / besitzerId (le chemin AuftraegeBlock → auftragDienst.js:88 le fait) ; deux états divergents pour le même geste."
+   "text": "src/modules/tagesbericht/components/MeinZwilling.jsx:123 — « Übernehmen » d'un Auftrag par Mein Zwilling n'appelle que la RPC de quittance : le todo koordination n'est pas mis à in_arbeit / besitzerId (le chemin AuftraegeBlock → auftragDienst.js:88 le fait) ; deux états divergents pour le même geste."
   },
   {
    "lot": "tagesbericht3",
@@ -27985,7 +27985,7 @@
   },
   {
    "was": "Übernehmen de la Steuerung seulement avec l'id d'une simulation annoncée du même brouillon (55000 sinon)",
-   "beleg": "src/modules/tagesbericht/netzVorschlaege.js:451",
+   "beleg": "src/modules/tagesbericht/netzVorschlaege.js:452",
    "lot": "tagesbericht2"
   },
   {
@@ -28050,17 +28050,17 @@
   },
   {
    "was": "Échelle du Netz : élément de paie plafonné à 0, élément protégé (person, signatur, kunde, geld, irreversibel, extra, plan, neu) à 1, sinon 3",
-   "beleg": "src/modules/tagesbericht/netzSteuerung.js:64",
+   "beleg": "src/modules/tagesbericht/netzSteuerung.js:65",
    "lot": "tagesbericht3"
   },
   {
    "was": "Zurücksetzen : une ligne de niveau née après la version visée redescend à 1 (paie 0)",
-   "beleg": "src/modules/tagesbericht/netzSteuerung.js:298",
+   "beleg": "src/modules/tagesbericht/netzSteuerung.js:308",
    "lot": "tagesbericht3"
   },
   {
    "was": "Standardstufe globale ≤ 1 ; 2/3 seulement par élément (et 3 par défaut seulement pour les éléments classés « frei » sous la décision du 02.12)",
-   "beleg": "src/modules/tagesbericht/netzSteuerung.js:228",
+   "beleg": "src/modules/tagesbericht/netzSteuerung.js:238",
    "lot": "tagesbericht3"
   },
   {
@@ -28381,7 +28381,7 @@
   },
   {
    "lot": "tagesbericht3",
-   "text": "Le Netz a DEUX échelles : la Steuerung 0–3 par élément (signal, Ablauf, étape, fonction : src/modules/tagesbericht/netzSteuerung.js:22 — 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch) et le curseur 1–5 « Selbstständigkeit » (bereich ablaeufe). Correspondance lue dans le code du Cockpit : Stufe 1 = « fragt vorher » (src/modules/tagesbericht/netzCockpit.js:72), Pause = tout ramené à « fragt vorher » (netzCockpit.js:100). La référence d2-stufen-referenz.json devrait dire comment 1–5 se projette sur 0–3 : 1–2 → 1, 3 → 1 avec Ja (carte Stufe 3), 4 → 2 (Einspruch, einspruch_stunden 1–168 : netzSteuerung.js:225), 5 → 3 ?"
+   "text": "Le Netz a DEUX échelles : la Steuerung 0–3 par élément (signal, Ablauf, étape, fonction : src/modules/tagesbericht/netzSteuerung.js:23 — 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch) et le curseur 1–5 « Selbstständigkeit » (bereich ablaeufe). Correspondance lue dans le code du Cockpit : Stufe 1 = « fragt vorher » (src/modules/tagesbericht/netzCockpit.js:72), Pause = tout ramené à « fragt vorher » (netzCockpit.js:100). La référence d2-stufen-referenz.json devrait dire comment 1–5 se projette sur 0–3 : 1–2 → 1, 3 → 1 avec Ja (carte Stufe 3), 4 → 2 (Einspruch, einspruch_stunden 1–168 : netzSteuerung.js:225), 5 → 3 ?"
   },
   {
    "ref": "netz",

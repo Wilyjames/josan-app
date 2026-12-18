@@ -9381,7 +9381,7 @@
    ],
    "endSignal": {
     "was": "Abteilung écrite (aucun signal)",
-    "beleg": "src/modules/tagesbericht/repository.js:336"
+    "beleg": "src/modules/tagesbericht/repository.js:337"
    },
    "weiter": [
     "D2.tagesbericht.auftragGeben"
@@ -9500,7 +9500,7 @@
    ],
    "endSignal": {
     "was": "texte noirci, relu",
-    "beleg": "src/modules/tagesbericht/repository.js:330"
+    "beleg": "src/modules/tagesbericht/repository.js:331"
    },
    "weiter": [],
    "suite_hors": [],
@@ -9624,7 +9624,7 @@
    ],
    "endSignal": {
     "was": "message Team + cloche au Mitarbeiter",
-    "beleg": "src/modules/tagesbericht/repository.js:615"
+    "beleg": "src/modules/tagesbericht/repository.js:618"
    },
    "weiter": [
     "D2.tagesbericht.tagesberichtSchreiben"
@@ -9750,7 +9750,7 @@
    ],
    "endSignal": {
     "was": "Bestätigung écrite (cache local relu)",
-    "beleg": "src/modules/tagesbericht/repository.js:298"
+    "beleg": "src/modules/tagesbericht/repository.js:299"
    },
    "weiter": [],
    "suite_hors": [],
