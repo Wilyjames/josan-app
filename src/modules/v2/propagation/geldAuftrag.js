@@ -112,7 +112,7 @@ export function fuerLeser(ereignisse = [], profil) {
 
 /** La somme des factures lues : profils Geld et ≥ 3 factures, sinon « nicht freigegeben » (aggregat, R32). Storno exclu. */
 export const rechnungSumme = (rechnungen = [], profil) =>
-  aggregat((Array.isArray(rechnungen) ? rechnungen : []).filter((r) => r && r.storno !== true).map((r) => Number(r.betrag)).filter(Number.isFinite), txt(profil));
+  aggregat((Array.isArray(rechnungen) ? rechnungen : []).filter((r) => r && r.storno !== true && txt(r.betrag) !== "").map((r) => Number(r.betrag)).filter(Number.isFinite), txt(profil));   // C2-RELECTURE : montant absent ≠ 0 €
 
 /**
  * La lecture (SELECT seul) par le client Supabase donné. AUS : le client n'est JAMAIS touché → { aus: true }.

@@ -93,7 +93,7 @@ export function modellStand(objekte = []) {
 export function dokumentBedingt(dokument, schicht, jetzt = null) {
   const bis = txt(dokument && dokument.gueltigBis);
   if (!istIsoTag(bis) || !istSegment(schicht)) return { stand: "unbekannt", abJetzt: false, text: "Gültigkeit nicht gelesen" };
-  const ende = berlinMinuten(bis, "00:00") + 24 * 60;
+  const ende = berlinMinuten(bis, "24:00");   // C2-RELECTURE : 24:00 Berlin réel (jours de 23 ou 25 Std. au changement d'heure)
   if (schicht.bis <= ende) return { stand: "gueltig", abJetzt: false, text: `gültig bis ${bis}` };
   const abJetzt = Number.isInteger(jetzt) ? jetzt < ende : false;
   return { stand: "bedingt", abJetzt, text: `bedingt: Dokument läuft am ${bis} ab, vor Schichtende` };
