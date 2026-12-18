@@ -259,6 +259,20 @@ export function korrektur(a) {
   return `-- ${u.text}`;
 }
 
+// ---------- ④ les gardes client déclarées (ROUGES 403, 18.12) ----------
+/** src/lib/fix403-gardes.json : les appels arrêtés côté client quand le profil n'a pas le droit (clé fix:403_rest_1218).
+ *  Un 403 du monde PGlite sur une de ces cibles n'atteint pas le serveur : la cible est comptée « gardée côté client ». */
+export function clientGarden(root = process.cwd()) {
+  const f = path.join(root, "src", "lib", "fix403-gardes.json");
+  if (!fs.existsSync(f)) return [];
+  return (JSON.parse(fs.readFileSync(f, "utf8")).gardes || []).map((g) => ({ art: g.art, name: g.name, ops: g.ops || null, ort: g.ort || null }));
+}
+/** Gardée = même cible ET chaque lieu d'appel dans le fichier déclaré (un appel ajouté ailleurs, sans garde, ressort). */
+export function istClientGarde(ziel, garden) {
+  return garden.some((g) => g.art === ziel.art && g.name === ziel.name && (!g.ops || [...g.ops].sort().join("+") === [...(ziel.ops || [])].sort().join("+"))
+    && (!g.ort || (ziel.orte || []).every((o) => o.startsWith(g.ort + ":"))));
+}
+
 export async function scannen({ root = process.cwd(), db, welt = null, konten, schalter = "an", nur = null, log = () => {} } = {}) {
   const fnNamen = new Set((await db.query("select distinct p.proname from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public'")).rows.map((r) => r.proname));
   if (schalter === "an") log(`clés read_from mises « an » : ${await schalterAn(db, root)}`);
@@ -271,6 +285,7 @@ export async function scannen({ root = process.cwd(), db, welt = null, konten, s
     ziele.get(key).orte.push(`${a.datei}:${a.zeile}${a.weg === "indirekt" ? " (indirekt)" : ""}`);
   }
   const ergebnis = [];
+  const garden = clientGarden(root);
   let i = 0;
   for (const z of ziele.values()) {
     i++; if (i % 100 === 0) log(`${i}/${ziele.size}`);
@@ -290,6 +305,7 @@ export async function scannen({ root = process.cwd(), db, welt = null, konten, s
     e.urteil = r.fehlt ? { klasse: "fehlt", abgelehnt: [], anon401: false } : urteil(r.proKonto);
     e.korrektur = korrektur(e);
     e.prio = ["frei", "fehlt"].includes(e.urteil.klasse) ? null : prioritaet(e);
+    if (e.prio && istClientGarde(e, garden)) { e.clientGarde = true; e.prio = null; }   // ROUGES 403 : arrêté côté client, sans appel
     ergebnis.push(e);
   }
   return { aufrufe: aufrufe.length, ziele: ergebnis };
@@ -298,7 +314,8 @@ export async function scannen({ root = process.cwd(), db, welt = null, konten, s
 // ---------- le rapport ----------
 const KL = { "alle": "refusé à tout le bureau", "profil": "refusé à une partie du bureau", "nur-buero": "bureau seulement (Mitarbeiter / sans profil refusés)" };
 export function bericht(res, meta = {}) {
-  const z = res.ziele;
+  const geschuetzt = res.ziele.filter((e) => e.clientGarde);
+  const z = res.ziele.filter((e) => !e.clientGarde);
   const zaehl = (k) => z.filter((e) => e.urteil.klasse === k).length;
   const L = [];
   L.push("# AUDIT-403 — appels du front qui rendraient 403 ou 401", "");
@@ -310,6 +327,7 @@ export function bericht(res, meta = {}) {
   L.push(`- refusé à une partie du bureau : ${zaehl("profil")}`);
   L.push(`- refusé à tout le bureau (droit manquant ou arguments) : ${zaehl("alle")}`);
   L.push(`- cible absente des migrations (404, pas 403) : ${zaehl("fehlt")}`);
+  L.push(`- gardé côté client (src/lib/fix403-gardes.json, clé fix:403_rest_1218 : pas d'appel sans le droit) : ${geschuetzt.length}${geschuetzt.length ? " — " + geschuetzt.map((e) => (e.art === "rpc" ? "rpc " : "") + e.name).join(", ") : ""}`);
   L.push(`- 401 pour anon : ${z.filter((e) => e.urteil.anon401).length} (normal pour tout appel fait après la connexion)`, "");
   const KURZ = { master: "mst", chefin: "GF", teamleiter: "TL", einsatzleiter: "EL", unterkunft: "UK", fahrgemeinschaft: "FG", statistiker: "St", projektmanager: "PM", lohn: "LB", kraftstoff: "KS", fuhrpark: "FP", verwaltung: "VW", material: "MW", lnb: "LN", qm: "QM", ohne: "ohne", ma: "MA" };
   const p1 = z.filter((e) => e.prio === "P1" && e.urteil.klasse !== "alle");

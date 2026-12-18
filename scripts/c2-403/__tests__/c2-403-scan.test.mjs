@@ -66,7 +66,9 @@ describe("C2-403-SCAN ④ les deux refus réels de la prod (18.12)", () => {
   let res;
   beforeAll(async () => {
     const { weltAufbauen, KONTEN } = await import("../../../src/__tests__/m2-s-droits/_welt.js");
-    const db = await weltAufbauen();
+    // ROUGES 403 (18.12) : le monde de la PROD du 18.12 — sans 20261218560000_fix_403_rest.sql (qui, clé « an », rend la forme vide ;
+    // son effet est jugé par src/__tests__/rouges-403-1218/fix-403-rest-pglite.test.js).
+    const db = await weltAufbauen({ ohne: ["20261218560000_fix_403_rest.sql"] });
     res = await scannen({ root: process.cwd(), db, konten: KONTEN, nur: ["zwilling_schutz_regler_lesen", "zwilling_ablauf_stufen_lesen"] });
   }, 240000);
   for (const name of ["zwilling_schutz_regler_lesen", "zwilling_ablauf_stufen_lesen"]) {
