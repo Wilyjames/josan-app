@@ -20,6 +20,8 @@
 //  donnée de paie ; aucune rupture de chaîne (elles parlent de comptes et de profils).
 // ============================================================
 
+import { altWegAn, maAblaufZu } from "../../lib/altWeg1217.js";   // C8 K8b (hotfix:alt_weg_1217) : la carte des clés, rien d'autre
+
 export const NICHT_LESBAR = "nicht lesbar";
 
 /** Les profils, dits comme le menu les dit (lib/roles.js DROLE_LABEL), et « Du » pour le Mitarbeiter. */
@@ -437,11 +439,17 @@ export function bruecheFinden({ ma, quellen = {}, heute }) {
     const modelle = new Map(liste(ab.daten).filter((a) => a && a.id).map((a) => [a.id, a]));
     const aktiv = aktiveSorten(quellen, ma);
     const gesehen = new Set();
+    const neuZu = altWegAn();   // C8 K8b (hotfix:alt_weg_1217) : l'Ablauf ACTUEL du catalogue, plus l'ancien Modell v1 ; AUS : comme hier
     for (const sorte of aktiv) {
-      const id = ABLAUF_ZU[sorte];
+      const neu = neuZu ? maAblaufZu(sorte) : undefined;
+      if (neu === null) {   // le catalogue n'a aucun Ablauf pour cette sorte : la rupture le dit, sans l'ancien id
+        if (!gesehen.has(`ohne:${sorte}`)) { gesehen.add(`ohne:${sorte}`); out.push(bruch("orange", `ablauf-fehlt:${sorte}`, "netz", `Für „${sorte}“ ist kein Ablauf hinterlegt: niemand wird schrittweise geführt.`)); }
+        continue;
+      }
+      const id = neu ? neu.id : ABLAUF_ZU[sorte];
       if (!id || gesehen.has(id)) continue;
       gesehen.add(id);
-      const m = modelle.get(id);
+      const m = neu || modelle.get(id);
       if (!m) { out.push(bruch("orange", `ablauf-fehlt:${id}`, "netz", `Für „${sorte}“ ist kein Ablauf hinterlegt (${id}): niemand wird schrittweise geführt.`)); continue; }
       for (const s of liste(m.schritte)) {
         const teile = liste(s.teile);

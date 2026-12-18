@@ -3865,6 +3865,136 @@
   },
   {
    "quelle": "read_from",
+   "cle": "fix:eine_abwesenheit_1217",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-eine-abwesenheit-1217.md",
+   "migration": "20261217200400_fix_eine_abwesenheit.sql",
+   "bemerkung": "17.12 (C24a, pose 1217-h) : garde lue par 20261217200400_fix_eine_abwesenheit.sql, livrée AUS (clé absente du dépôt = null). Prod : \"an\", lu le 17.12 par un SELECT en lecture seule sur app_config.read_from. Staging réel : \"an\" aussi, mais la colonne staging reste null = monde neuf (migrations + seed), qui est ce que t12 compare."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fix:profile_sicht_1216",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-profile-sicht-1216.md",
+   "migration": "20261217200000_fix_profile_sicht.sql",
+   "bemerkung": "17.12 (C24a, pose 1217-h) : garde lue par 20261217200000_fix_profile_sicht.sql, livrée AUS (clé absente du dépôt = null). Prod : \"an\", lu le 17.12 par un SELECT en lecture seule sur app_config.read_from. Staging réel : \"an\" aussi, mais la colonne staging reste null = monde neuf (migrations + seed), qui est ce que t12 compare."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fix:traeger_profil_1217",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-traeger-profil-1217.md",
+   "migration": "20261217200200_fix_traeger_profil.sql",
+   "bemerkung": "17.12 (C24a, pose 1217-h) : garde lue par 20261217200200_fix_traeger_profil.sql, livrée AUS (clé absente du dépôt = null). Prod : \"an\", lu le 17.12 par un SELECT en lecture seule sur app_config.read_from. Staging réel : \"an\" aussi, mais la colonne staging reste null = monde neuf (migrations + seed), qui est ce que t12 compare."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fix:unterkunft_lesen_1217",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-unterkunft-lesen-1217.md",
+   "migration": "20261217200300_fix_unterkunft_lesen.sql",
+   "bemerkung": "17.12 (C24a, pose 1217-h) : garde lue par 20261217200300_fix_unterkunft_lesen.sql, livrée AUS (clé absente du dépôt = null). Prod : \"an\", lu le 17.12 par un SELECT en lecture seule sur app_config.read_from. Staging réel : \"an\" aussi, mais la colonne staging reste null = monde neuf (migrations + seed), qui est ce que t12 compare."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fix:vertretung_recht_1217",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-vertretung-recht-1217.md",
+   "migration": "20261217200500_fix_vertretung_recht.sql",
+   "bemerkung": "17.12 (C24a, pose 1217-h) : garde lue par 20261217200500_fix_vertretung_recht.sql, livrée AUS (clé absente du dépôt = null). Prod : \"an\", lu le 17.12 par un SELECT en lecture seule sur app_config.read_from. Staging réel : \"an\" aussi, mais la colonne staging reste null = monde neuf (migrations + seed), qui est ce que t12 compare."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fix:vertretung_vorschlag_1217",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-vertretung-vorschlag-1217.md",
+   "migration": "20261217200100_fix_vertretung_vorschlag.sql",
+   "bemerkung": "17.12 (C24a, pose 1217-h) : garde lue par 20261217200100_fix_vertretung_vorschlag.sql, livrée AUS (clé absente du dépôt = null). Prod : \"an\", lu le 17.12 par un SELECT en lecture seule sur app_config.read_from. Staging réel : \"an\" aussi, mais la colonne staging reste null = monde neuf (migrations + seed), qui est ce que t12 compare."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "hotfix:automatik_alle_1216",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/hotfix-automatik-alle-1216.md",
+   "migration": "20261216110100_automatik_alle_bereiche.sql",
+   "bemerkung": "17.12 (C24a, pose 1217-h) : garde lue par 20261216110100_automatik_alle_bereiche.sql, livrée AUS (clé absente du dépôt = null). Prod : \"an\", lu le 17.12 par un SELECT en lecture seule sur app_config.read_from. Staging réel : \"an\" aussi, mais la colonne staging reste null = monde neuf (migrations + seed), qui est ce que t12 compare."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "hotfix:frist_eine_1216",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/hotfix-frist-eine-1216.md",
+   "migration": "20261216110200_frist_eine_quelle.sql",
+   "bemerkung": "17.12 (C24a, pose 1217-h) : garde lue par 20261216110200_frist_eine_quelle.sql, livrée AUS (clé absente du dépôt = null). Prod : \"an\", lu le 17.12 par un SELECT en lecture seule sur app_config.read_from. Staging réel : \"an\" aussi, mais la colonne staging reste null = monde neuf (migrations + seed), qui est ce que t12 compare."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "hotfix:kette_historie_1216",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/hotfix-kette-historie-1216.md",
+   "migration": "20261216110000_kette_historie_kw49_50_nullen.sql",
+   "bemerkung": "17.12 (C24a, pose 1217-h) : garde lue par 20261216110000_kette_historie_kw49_50_nullen.sql, livrée AUS (clé absente du dépôt = null). Prod : \"an\", lu le 17.12 par un SELECT en lecture seule sur app_config.read_from. Staging réel : \"an\" aussi, mais la colonne staging reste null = monde neuf (migrations + seed), qui est ce que t12 compare."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "sicherheit:eine_hand_beweis_1217",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/sicherheit-eine-hand-beweis-1217.md",
+   "migration": "20261217410200_c14_hand_beweis.sql",
+   "bemerkung": "17.12 (C24a, pose 1217-h) : garde lue par 20261217410200_c14_hand_beweis.sql, livrée AUS (clé absente du dépôt = null). Prod : \"an\", lu le 17.12 par un SELECT en lecture seule sur app_config.read_from. Staging réel : \"an\" aussi, mais la colonne staging reste null = monde neuf (migrations + seed), qui est ce que t12 compare."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "sicherheit:f2b_nur_service_1217",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/sicherheit-f2b-nur-service-1217.md",
+   "migration": "20261217410000_c14_f2b_nur_service.sql",
+   "bemerkung": "17.12 (C24a, pose 1217-h) : garde lue par 20261217410000_c14_f2b_nur_service.sql, livrée AUS (clé absente du dépôt = null). Prod : \"an\", lu le 17.12 par un SELECT en lecture seule sur app_config.read_from. Staging réel : \"an\" aussi, mais la colonne staging reste null = monde neuf (migrations + seed), qui est ce que t12 compare."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "sicherheit:krank_datum_1217",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/sicherheit-krank-datum-1217.md",
+   "migration": "20261217410100_c14_krank_datum.sql",
+   "bemerkung": "17.12 (C24a, pose 1217-h) : garde lue par 20261217410100_c14_krank_datum.sql, livrée AUS (clé absente du dépôt = null). Prod : \"an\", lu le 17.12 par un SELECT en lecture seule sur app_config.read_from. Staging réel : \"an\" aussi, mais la colonne staging reste null = monde neuf (migrations + seed), qui est ce que t12 compare."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "sicherheit:sperre_folgt_1217",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/sicherheit-sperre-folgt-1217.md",
+   "migration": "20261217420000_c19_sperre_folgt.sql",
+   "bemerkung": "17.12 (C24a, pose 1217-h) : garde lue par 20261217420000_c19_sperre_folgt.sql, livrée AUS (clé absente du dépôt = null). Prod : \"an\", lu le 17.12 par un SELECT en lecture seule sur app_config.read_from. Staging réel : \"an\" aussi, mais la colonne staging reste null = monde neuf (migrations + seed), qui est ce que t12 compare."
+  },
+  {
+   "quelle": "read_from",
    "cle": "vernetzung:auto_max_1217",
    "prod": null,
    "staging": null,
