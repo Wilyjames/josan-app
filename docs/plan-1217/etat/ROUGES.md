@@ -15,7 +15,7 @@
 Commits : d7db601e73 (1-4), (5), 6e53cc698e (6), 4a91a82c3b (7), 94a848ee8d (8). Build factice : rc 0, 139 assets, 0 hôte.
 
 ## PRÉSENT
-Banc K7 : UTC FINI 154 fichiers, 152 verts + 2 rouges passés AVANT leur correction (a16c, zwilling-katalog-1204 ; refaits verts à part UTC + Berlin). Berlin en cours (55/154 à 15:16 UTC, 0 rouge).
+Banc K7 : UTC FINI 154 fichiers, 152 verts + 2 rouges passés AVANT leur correction (a16c, zwilling-katalog-1204 ; refaits verts à part UTC + Berlin). Berlin en cours (78/154 à 15:36 UTC, 0 rouge).
 
 ## FUTUR
 Rapport « ROUGES LOT 1 PRÊT » à la coordination.
