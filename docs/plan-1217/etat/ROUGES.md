@@ -26,10 +26,10 @@ Commits : d7db601e73 (1-4), (5), 6e53cc698e (6), 4a91a82c3b (7), 94a848ee8d (8).
 - Contrôle : grep -E 'failed|:: *$' ; build factice rc 0, 139 assets, 0 hôte.
 - Aucune migration delta : rien à poser en base.
 
-## PRÉSENT (18.12 ~22:50 UTC)
-- katalog-l-1218 @ bc08d40506 : PRÊT envoyé, intégré dans pose l.
-- abwesenheit-maid-1218 @ b2e3c6f6c2 : PRÊT envoyé (client + 20261218470000 + inverse, clé fix:abwesenheit_fremd_maid_1218, ETAT-CIBLE complété).
-- Banc large sur pose l 21031e1076 SANS V2 (165 fichiers) : UTC en cours, puis Berlin ; chaque rouge signalé aussitôt.
+## PRÉSENT (18.12 ~22:30 UTC)
+- katalog-l-1218, abwesenheit-maid-1218 : PRÊT, intégrés à pose l.
+- Banc large pose l : arrêté sur ordre (65/165 UTC verts).
+- R7-FIX reprise/wochenplan-gleichzeitig-1218 @ c1a4d12f35 (clé AUS fix:wochenplan_gleichzeitig_1218) : (C) minuteur du champ vidé au dernier souffle, (b) relecture après renvoi, faux toast « [object Object] » (faits de fusion), panneau « Baustellen-Name », message sur le champ ; juge RACCORD élargi (accord COORD). À sec : AN 5/5 verts ; AUS (C) rouge. Bancs touchés (124) UTC puis Berlin en cours ; build rc 0, 142 assets, 0 hôte.
 
 ## FUTUR
-Fin du banc large ; attente de la coordination.
+PRÊT R7-FIX après Berlin.
