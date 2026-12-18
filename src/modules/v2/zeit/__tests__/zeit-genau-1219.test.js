@@ -53,9 +53,9 @@ describe("concept 13.3 · fiabilité d'une source : score lisible", () => {
   it("0 à 3 avec les raisons ; « veraltet » seulement avec une durée décidée ; « nicht erlaubt » sans détail", () => {
     const s = (q) => G.quelleZuverlaessigkeit(q, JETZT);
     expect(s({ name: "Wochenplan", gelesen: true, stand: JETZT - 10 }).text).toBe("Wochenplan: Zuverlässigkeit 3 von 3 · verlässlich · Stand Di 15.12.2026 01:30");
-    expect(s({ name: "Material", gelesen: true, stand: JETZT - 150 }).text).toBe("Material: Zuverlässigkeit 2 von 3 · eingeschränkt (gelesen vor 2,5 Std.) · Stand Mo 14.12.2026 23:10");
+    expect(s({ name: "Material", gelesen: true, stand: JETZT - 150 }).text).toBe("Material: Zuverlässigkeit 2 von 3 · eingeschränkt (Stand vor 2,5 Std.) · Stand Mo 14.12.2026 23:10");
     expect(s({ name: "Fahrzeuge", gelesen: true, vollstaendig: false, teile: 5, teileGesamt: 7, stand: JETZT - 3000 }).punkte).toBe(0);
-    expect(s({ name: "Fahrzeuge", gelesen: true, vollstaendig: false, teile: 5, teileGesamt: 7, stand: JETZT - 3000 }).gruende).toEqual(["teilweise: 5 von 7 gelesen", "gelesen vor 50 Std. (über 24 Std.)"]);
+    expect(s({ name: "Fahrzeuge", gelesen: true, vollstaendig: false, teile: 5, teileGesamt: 7, stand: JETZT - 3000 }).gruende).toEqual(["teilweise: 5 von 7 gelesen", "Stand vor 50 Std. (über 24 Std.)"]);
     expect(s({ name: "Katalog", gelesen: true }).text).toBe("Katalog: Zuverlässigkeit 2 von 3 · eingeschränkt (Lesezeit nicht gemessen)");
     expect(s({ name: "Lager", gelesen: true, stand: JETZT - 3000 }).zustand).toBe("gelesen");
     expect([s({ name: "Lager", gelesen: true, stand: JETZT - 3000, maxAlter: 1440 }).zustand, s({ name: "Lager", gelesen: true, stand: JETZT - 3000, maxAlter: 1440 }).punkte]).toEqual(["veraltet", 0]);
