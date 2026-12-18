@@ -15,12 +15,12 @@ export const GLOSSAR = Object.freeze([
   { begriff: "Schicht / Einsatz", sinn: "Schicht und Einsatz; eine Schicht kann mehrere Posten verlangen", code: "kern/vertrag.js#pruefeBedarf" },
   { begriff: "Baustelle", sinn: "Einsatzort", code: "kern/vertrag.js#pruefeBedarf" },
   { begriff: "Projektierung", sinn: "Vorbereitung von Bedarf und Bedingungen", code: "zeit/vertraege.js#pruefeEngagement" },
-  { begriff: "LV", sinn: "Leistungsverzeichnis; jede Position mit Einheit und Menge", code: "l0/messung.js#summe" },
+  { begriff: "LV", sinn: "Leistungsverzeichnis; jede Position mit Einheit und Menge", code: "modell/lv.js#pruefeLvPosition" },   // AUDIT 19 G2 : la position (unité, quantité), avant l0/messung.js#summe
   { begriff: "LN", sinn: "Leistungsnachweis und sein Belegweg", code: "zeit/zahlen.js#nachweisImZeitraum" },
   { begriff: "Zeitbefund", sinn: "Abgleich der Zeiten im zuständigen Modul", code: "zeit/zeitachse.js#fakt" },
   { begriff: "Vertretung", sinn: "Datierte Vertretung einer Verantwortung", code: "zeit/vertraege.js#relationGiltAm" },
   { begriff: "Netz / Abläufe / Ketten", sinn: "Vorschläge, Abläufe und Aktionsketten der App", code: "zeit/vertraege.js#pruefeOperation" },
-  { begriff: "Verlauf", sinn: "Geschichte der erlaubten Operationen", code: "zeit/zeitachse.js#wissenAm" },
+  { begriff: "Verlauf", sinn: "Geschichte der erlaubten Operationen", code: "dossier/entscheidung.js#uebergang" },   // AUDIT 19 G2 : le passage noté dans le verlauf de la décision, avant zeit/zeitachse.js#wissenAm
   { begriff: "Hebel", sinn: "Konkrete Aktion, die eine Lage ändern kann", code: "zeit/zahlen.js#gewinnKombiniert" },
   { begriff: "Selbstständigkeit", sinn: "Tatsächlich zugeteilte Autonomiestufe", code: "autonomie/zulaessigkeit.js#effektiveStufe" },
   { begriff: "Fahrgemeinschaft / Unterkunft / Fuhrpark", sinn: "Mitfahrt, Unterkunft, Fahrzeuge", code: "kern/vertrag.js#RESSOURCEN_TYPEN" },
@@ -30,7 +30,7 @@ export const GLOSSAR = Object.freeze([
   { begriff: "Block", sinn: "Posten einer Baustelle an einem Tag in der Prüfung", code: "l0/regeln.js#postenEinmal" },
   { begriff: "Einmalige Belastung", sinn: "Bedrohte Leistung, entdoppelt über eine Population", code: "l0/regeln.js#stundenEinmal" },
   { begriff: "Grenzgewinn", sinn: "Nettoänderung durch eine Maßnahme im Referenzszenario", code: "zeit/zahlen.js#gewinnMarginal" },
-  { begriff: "Resilienz", sinn: "Engagements nach einer genau beschriebenen Störung halten", code: "kern/verdikt.js#schlechtester" },
+  { begriff: "Resilienz", sinn: "Engagements nach einer genau beschriebenen Störung halten", code: "resilienz/fragilitaet.js#entfernen" },   // AUDIT 19 G2 : une perturbation définie retirée, avant kern/verdikt.js#schlechtester
   { begriff: "Segment", sinn: "Zeitfenster [von, bis) in Minuten", code: "kern/zeit.js#segment" },
   { begriff: "Nacht(D)", sinn: "Die Nacht, die am Abend von D beginnt", code: "kern/zeit.js#nacht" },
   { begriff: "Verdikt", sinn: "bereit, zu bestätigen oder nicht möglich, mit Gründen und Quellen", code: "kern/verdikt.js#verdikt" },
