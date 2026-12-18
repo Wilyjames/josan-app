@@ -141,10 +141,6 @@ export const SIGNALE = Object.freeze([
     { moment: { art: "daten" }, vorher: ["server:planungsfall-offen-erinnern"], grund: "Unverändert an die Einsatzleitung; als Sammelmeldung." }),
   T("ist_abweichung", "Ist weicht vom Plan ab", "d1_app_ist_zeit_entscheiden#1", ["einsatzleiter"], "digest", "Einmal am Morgen für den Vortag",
     { moment: { art: "daten" }, frist: { wt: 1 }, vorher: ["glocke:ist_abweichung"], grund: "336 in 30 Tagen zu gleichen Teilen an chefin, einsatzleiter, master; 15 von 1 986 gelesen." }),
-  // C2-VERGLEICH (compte 2, R11) : un écart important sans décision motivée ; sous concept:v2_vergleich_1219 (AUS).
-  T("v2_vergleich_abweichung", "Abweichung Plan/Ist ohne Entscheidung", "d1_app_dossier#2", ["einsatzleiter"], "digest", "Wenn ein wichtiger Unterschied zwischen Zwilling und Wirklichkeit keine begründete Entscheidung hat, einmal am Tag gesammelt",
-    { moment: { art: "daten" }, frist: { wt: 1 }, schalter: "concept:v2_vergleich_1219", ende: "Entscheidung mit Grund im Dossier festgehalten",
-      grund: "Der Vergleich (src/modules/v2/vergleich) zählt die Abweichungen; die Einsatzleitung hält die Entscheidung im Dossier fest. Die GF kommt auf der 3. Stufe, nicht als zweite Empfängerin (③)." }),
   T("checkin_fehlt", "Check-in fehlt", "d1_durchfuehrung_praesenz_kontrolle#1", ["einsatzleiter"], "sofort", "30 Min. nach Schichtbeginn ohne Check-in",
     { moment: { art: "nach_ereignis", std: 0.5 }, frist: { std: 1 }, vorher: ["glocke:ma_checkin_fehlt"], grund: "Die Kopie an den Mitarbeiter fällt weg: er hat seine eigene Erinnerung." }),
   T("checkin_erinnerung", "Erinnerung: Check-in", "d1_ma_schicht_tag#1", ["mitarbeiter"], "sofort", "Zum Schichtbeginn",
@@ -220,12 +216,6 @@ export const SIGNALE = Object.freeze([
     { moment: { art: "nach_ereignis", werktage: 1 }, frist: { wt: 2 }, vorher: ["regel:rechnung_fehlt"], grund: "Kam schon in der laufenden Woche, bevor eine Rechnung entstehen kann (C.1) ; master fällt weg." }),
   T("rechnung_ueberfaellig", "Rechnung überfällig", "d1_app_manuelle_rechnung#1", ["chefin"], "digest", "Wenn eine erfasste Rechnung über das Zahlungsziel ist",
     { moment: { art: "nach_frist", werktage: 0 }, eigene: true, vorher: ["regel:rechnung_ueberfaellig"], grund: "Die GF setzt laut Code bezahlt/offen: ihre eigene Entscheidung. Jetzt im Register." }),
-  // C2-EVENTS-FACTURES (compte 2, concept 12.1) : la facture rendue lisible ; MANUELL (Projekte, auf Wunsch des Chefs) :
-  // ni frist, ni palier utile, ni son. Sous concept:v2_events_factures_1219 (AUS).
-  T("rechnung_offen", "Rechnung offen", null, ["projektmanager", "statistiker"], "still", "Wenn eine Rechnung offen gelesen wird",
-    { moment: { art: "ereignis" }, schalter: "concept:v2_events_factures_1219",
-      ohneAblauf: "Projekte und Rechnungen bleiben manuell (Wunsch des Chefs): nur zur Kenntnis, kein Schritt des Zwillings.",
-      grund: "Die Zeile „Rechnung“ des Katalogs (concept 12.1) hatte keinen Leser: jetzt sichtbar für die Geld-Profile, ohne Ton, ohne Erinnerung." }),
 
   // ---- Projektmanager, Statistiker, GF --------------------------------------------------------------------------------------
   T("lv_alarm", "Leistungsverzeichnis fast aufgebraucht", "d1_befehle_nachtrag_einreichen#1", ["projektmanager"], "digest", "Einmal am Morgen, wenn Rest/Soll unter der Schwelle ist",
@@ -238,12 +228,6 @@ export const SIGNALE = Object.freeze([
     { moment: { art: "ereignis" }, frist: { wt: 3 }, eigene: true, vorher: ["glocke:nachtrag_eingereicht"], grund: "Unverändert: die Entscheidung der GF." }),
   T("nachtrag_entschieden", "Nachtrag entschieden", "d1_befehle_nachtrag_einreichen#1", ["projektmanager"], "sofort", "Bei der Entscheidung",
     { moment: { art: "ereignis" }, vorher: ["glocke:nachtrag_entschieden"], grund: "Unverändert." }),
-  // C2-EVENTS-FACTURES (compte 2, concept 12.1) : le changement de commande rendu lisible ; MANUELL (Projekte) : ni frist,
-  // ni son. Sous concept:v2_events_factures_1219 (AUS).
-  T("auftrag_geaendert", "Auftrag geändert", null, ["einsatzleiter", "projektmanager", "lnb"], "still", "Wenn eine Änderung des Auftrags gelesen wird",
-    { moment: { art: "ereignis" }, schalter: "concept:v2_events_factures_1219",
-      ohneAblauf: "Projekte und Aufträge bleiben manuell (Wunsch des Chefs): nur zur Kenntnis, kein Schritt des Zwillings.",
-      grund: "Die Zeile „Auftrag geändert“ des Katalogs (concept 12.1) hatte keinen Leser: Einsatzleitung, Projekt und LN sehen sie, ohne Ton, ohne Erinnerung." }),
   T("statistik_daten_unvollstaendig", "Daten für die Statistik unvollständig", "d4_statistik_befund#1", ["statistiker"], "digest", "Einmal in der Woche",
     { moment: { art: "daten" }, vorher: ["glocke:statistik_daten_unvollstaendig"], grund: "Ging an master und chefin, nie an den Statistiker." }),
   T("bericht_kritisch", "Kritischer Bericht", "d1_koordination_bericht_lesen_und_bearbeiten#1", ["teamleiter"], "sofort", "Wenn ein Bericht als kritisch gemeldet wird",
@@ -254,11 +238,6 @@ export const SIGNALE = Object.freeze([
     { moment: { art: "daten" }, eigene: true, vorher: ["server:zwilling-kette-woche-mahnen", "glocke:zwilling_kette_woche_fehlt"], grund: "Ging an chefin und master ; festhalten tut laut Code der Admin." }),
   T("traeger_ohne_recht", "Träger ohne Recht", "lib_rechte#1", ["master"], "digest", "Wenn ein Träger eines Schritts das Recht nicht hat",
     { moment: { art: "daten" }, eigene: true, vorher: ["regel:traeger_ohne_recht"], grund: "Rechte setzt der Admin: seine eigene Entscheidung. Jetzt im Register." }),
-  // C2-PILOT (compte 2, concept 17.3/17.4) : src/modules/v2/pilot/plan.js SIGNAL_ANHALTEN, recopié ; sous concept:v2_pilot_1219 (AUS).
-  T("v2_pilot_anhalten", "V2-Pilot angehalten", null, ["chefin"], "sofort", "Sobald ein Anhaltegrund gezählt ist",
-    { moment: { art: "daten" }, frist: { std: 4 }, eigene: true, schalter: "concept:v2_pilot_1219",
-      ohneAblauf: "Technik: Pilot-Steuerung der V2, kein Schritt im Katalog aus dem Code.",
-      grund: "Anhalten oder Weiterlaufen des Pilots entscheidet die Geschäftsführung selbst (concept 17.3, fünf Anhaltegründe): ihre eigene Entscheidung, in 4 Std." }),
 
   // ---- Verwaltung, Nachweise (famille 11), Anträge ------------------------------------------------------------------------
   T("dokument_ablauf", "Nachweis läuft ab", "d1_app_dokument_ablauf#1", ["verwaltung", "mitarbeiter"], "digest", "30 und 7 Tage vor dem Ablauf, je einmal",
@@ -367,6 +346,32 @@ export const SIGNALE = Object.freeze([
     { moment: { art: "ereignis" }, frist: { std: 24 }, schalter: "concept:v2_ausfuehrung_1218", link: "?v2dossier=<ent-…>",
       traegerGrund: "Das Profil, das den automatischen Schritt stoppen kann (im Katalog: Einsatzleitung).",
       grund: "Neu (R4): ein Signal je Entscheidungsdossier, mit dem Link auf sein Dossier; Frist 24 Std. = Einspruchsfrist des Gestes." }),
+
+  // BESOIN C2 B2 (C2-PILOT, reprise/c2-pilot-1219 @ 74f401a856, v2/pilot/plan.js SIGNAL_ANHALTEN) : le pilote V2 s'arrête —
+  // la GF décide seule (eigene). Sous la clé concept:v2_pilot_1219 seulement ; aucune source d'avant ; aucune ligne au serveur.
+  T("v2_pilot_anhalten", "V2-Pilot angehalten", null, ["chefin"], "sofort", "Sobald ein Anhaltegrund gezählt ist",
+    { moment: { art: "ereignis" }, frist: { std: 4 }, eigene: true, schalter: "concept:v2_pilot_1219",
+      ohneAblauf: "Technisch: Pilot-Steuerung der V2, eigene Entscheidung der Geschäftsführung (kein Schritt im Katalog).",
+      grund: "Neu (C2-PILOT, concept 17.3/17.4): ein gezählter Anhaltegrund stoppt den Pilot; die GF entscheidet binnen 4 Std., ob er weiterläuft." }),
+
+  // BESOIN C2 B3 (DOSSIER) remplacé par le patch 04 du compte 2 (même signal, AVEC le pas d1_app_dossier#2) — C2-VERGLEICH (compte 2, R11) : un écart important sans décision motivée ; sous concept:v2_vergleich_1219 (AUS).
+  T("v2_vergleich_abweichung", "Abweichung Plan/Ist ohne Entscheidung", "d1_app_dossier#2", ["einsatzleiter"], "digest", "Wenn ein wichtiger Unterschied zwischen Zwilling und Wirklichkeit keine begründete Entscheidung hat, einmal am Tag gesammelt",
+    { moment: { art: "daten" }, frist: { wt: 1 }, schalter: "concept:v2_vergleich_1219", ende: "Entscheidung mit Grund im Dossier festgehalten",
+      grund: "Der Vergleich (src/modules/v2/vergleich) zählt die Abweichungen; die Einsatzleitung hält die Entscheidung im Dossier fest. Die GF kommt auf der 3. Stufe, nicht als zweite Empfängerin (③)." }),
+
+  // BESOIN C2 B4 (C2-168-APPELANT F29, reprise/c2-168-appelant-1219 @ 9b3f90e410) : une Freigabe de la GF est invalidée par un
+  // nouveau calcul — c'est sa propre décision (eigene) ; la Disposition voit avec. Sous la clé concept:v2_neuberechnen_1219.
+  T("v2_freigabe_neu_pruefen", "Freigabe neu prüfen", null, ["chefin", "einsatzleiter"], "sofort", "Wenn eine Neuberechnung eine freigegebene Operation ungültig macht",
+    { moment: { art: "ereignis" }, eigene: true, schalter: "concept:v2_neuberechnen_1219",
+      ohneAblauf: "Neuberechnung des Zwillings (concept 16.8): die Freigabe selbst ist kein Schritt im Katalog.",
+      grund: "Neu (C2-168): die Freigabe galt für eine andere Rechnung; die GF gibt neu frei oder zieht zurück, die Disposition sieht mit." }),
+
+  // BESOIN C2 B5 (C2-RESSOURCE-RETOUR F30, reprise/c2-ressource-retour-1219 @ cc7122dbab) : une ressource en panne redevient
+  // disponible. Sous la clé concept:v2_ressource_rueckkehr_1219 seulement ; aucune source d'avant ; aucune ligne au serveur.
+  T("ressource_zurueck", "Ressource wieder einsatzbereit", null, ["einsatzleiter", "fuhrpark"], "digest", "Wenn eine ausgefallene Ressource wieder verfügbar ist, einmal am Tag gesammelt",
+    { moment: { art: "daten" }, frist: { wt: 1 }, schalter: "concept:v2_ressource_rueckkehr_1219",
+      ohneAblauf: "Rückkehr einer Ressource (concept 7.8, Rückkehr erkannt im Zwilling): kein Schritt im Katalog.",
+      grund: "Neu (C2-RESSOURCE-RETOUR): die Disposition kann die Ressource wieder einplanen, der Fuhrpark bestätigt; eine Information, kein Notfall." }),
 
   // C2-SIGNALE (compte 2, concept 12.3) : les quatre entrées de la vague 1, telles que src/modules/v2/propagation/signalEintraege.js
   // les prépare (V2_SIGNAL_EINTRAEGE), RECOPIÉES ici et non importées (le module n'importe rien, banc ⑦). Sous la clé

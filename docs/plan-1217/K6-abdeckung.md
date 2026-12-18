@@ -2,12 +2,12 @@
 
 ## ① chaque signal mène à un pas du catalogue posé
 117 signaux : 104 vers un pas existant (ids moteur), 2 « * » (tout pas qui attend), 11 sans pas avec raison, 0 vers un pas absent.
-- rechnung_offen : Projekte und Rechnungen bleiben manuell (Wunsch des Chefs): nur zur Kenntnis, kein Schritt des Zwillings.
-- auftrag_geaendert : Projekte und Aufträge bleiben manuell (Wunsch des Chefs): nur zur Kenntnis, kein Schritt des Zwillings.
-- v2_pilot_anhalten : Technik: Pilot-Steuerung der V2, kein Schritt im Katalog aus dem Code.
 - stammdaten_unvollstaendig : Die Liste der fehlenden Stammdaten (v2/stammqualitaet) ist eine Lesung des Zwillings, kein Schritt im Katalog.
 - bg_anzeige_frist : Die BG-Anzeige selbst geschieht außerhalb der App (kein Schritt im Katalog aus dem Code).
 - quelle_veraltet : Technik der Lesung: das Alter einer Quelle ist kein Schritt im Katalog.
+- v2_pilot_anhalten : Technisch: Pilot-Steuerung der V2, eigene Entscheidung der Geschäftsführung (kein Schritt im Katalog).
+- v2_freigabe_neu_pruefen : Neuberechnung des Zwillings (concept 16.8): die Freigabe selbst ist kein Schritt im Katalog.
+- ressource_zurueck : Rückkehr einer Ressource (concept 7.8, Rückkehr erkannt im Zwilling): kein Schritt im Katalog.
 - lektion_revision : Gedächtnis des Zwillings (concept 15.2): die Revision einer Lektion ist kein Schritt im Katalog.
 - push_fehlt : Technik: betrifft jedes Konto selbst.
 - kv_spiegel_fehler : Technik: nur der Admin kann es beheben.
