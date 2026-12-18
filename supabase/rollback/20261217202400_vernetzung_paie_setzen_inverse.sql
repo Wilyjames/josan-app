@@ -1,5 +1,5 @@
 -- ============================================================
---  INVERSE de 20261217202400_vernetzung_lohn_setzen (LOT 55) : zwilling_ablauf_stufe_setzen de 20261217120300, à l'octet
+--  INVERSE de 20261217202400_vernetzung_paie_setzen (LOT 55) : zwilling_ablauf_stufe_setzen de 20261217120300, à l'octet
 --  (la paie refusée, 0A000). Aucune donnée.
 -- ============================================================
 
