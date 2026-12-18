@@ -20,7 +20,7 @@ test("les quatre documents sont lus", () => {
   for (const d of ["allumage-pose-l.md", "allumage-pose-m.md", "allumage-pose-l-reste.md", "allumage-pose-n.md"]) assert.ok(DOCS.includes(d), d);
 });
 
-test("pose l : les 4 clés ; pose l — reste : les 28 clés ; pose n : les 17 clés ; pose m : au moins les 11 clés « Empfehlung: an »", () => {
+test("pose l : les 4 clés ; pose l — reste : les 28 clés ; pose n : les 18 clés ; pose m : au moins les 11 clés « Empfehlung: an »", () => {
   const k = (d) => [...dokumentLesen(lies(d)).keys.keys()];
   assert.deepEqual(k("allumage-pose-l.md"), ["fix:leser_akteur_1218", "fix:material_gsmr_1218", "concept:v2_ueberwachung_1218", "concept:v2_signal_zustaende_1218"]);
   assert.equal(k("allumage-pose-l-reste.md").length, 28);
@@ -29,7 +29,9 @@ test("pose l : les 4 clés ; pose l — reste : les 28 clés ; pose n : les 17 c
     "concept:v2_pilot_profil_1219", "concept:v2_population_1219", "concept:v2_warum_1218",
     // § 11 : le bloc Zwilling D-2 de la fenêtre P, finition EN PREMIER (les € d'exemple hors profils Geld)
     "concept:v2_krise_finition_1218", "concept:v2_ecran_steuerung_1218", "concept:v2_ecran_szenarien_1218", "concept:v2_ecran_modi_1218",
-    "concept:v2_zwilling_suite_1218", "concept:v2_audit_zwilling_1218", "concept:v2_zwilling_echt_1218"]);
+    "concept:v2_zwilling_suite_1218", "concept:v2_audit_zwilling_1218", "concept:v2_zwilling_echt_1218",
+    // § 12 : VITESSE 3
+    "perf:start_schlank_1218"]);
   for (const x of ["fix:v2_geld_sicht_1218", "concept:v2_quellen_1218", "concept:v2_bedingungen_libell_1218", "concept:v2_lage_kopf_details_1218",
     "concept:v2_lage_gesten_1218", "concept:v2_vergleich_tranche_1218", "concept:v2_dossier_1218", "v2audit:g6_wohnort_1218",
     "concept:v2_ausfuehrung_1218", "concept:v2_audit_19_1218", "v2audit:g3_messung_1218"]) assert.ok(k("allumage-pose-m.md").includes(x), x);
@@ -52,7 +54,7 @@ test("chaque clé de chaque document produit ses cinq blocs, prêts à coller", 
       n++;
     }
   }
-  assert.ok(n >= 4 + 11 + 28 + 17, `${n} clés`);
+  assert.ok(n >= 4 + 11 + 28 + 18, `${n} clés`);
 });
 
 test("les clés exclues (paie, build, sans clé) ne sont jamais proposées", () => {
@@ -93,7 +95,11 @@ test("pose n § 11 : aucune clé lue « FAIT » par erreur ; finition avant les 
   assert.match(e.prereq, /EN ATTENTE/);
   assert.match(e.vorher, /to_regprocedure\('public\.v2_zwilling_echt_an\(\)'\)/);
   assert.match(bloecke(n, "concept:v2_krise_finition_1218").vorher, /fix:v2_geld_sicht_1218/);
-  for (const k of ord.slice(10)) assert.equal(bloecke(n, k).retour, `update public.app_config set value = value - '${k}' where key = 'read_from';`);
+  for (const k of ord.slice(10, 17)) assert.equal(bloecke(n, k).retour, `update public.app_config set value = value - '${k}' where key = 'read_from';`);
+  const ps = bloecke(n, "perf:start_schlank_1218");
+  assert.match(ps.prereq, /perf:start_nach_laden/);
+  assert.match(ps.vorher, /'perf:start_nach_laden'/);
+  assert.equal(ps.retour, "update public.app_config set value = value - 'perf:start_schlank_1218' where key = 'read_from';");
   assert.match(lies("allumage-pose-l-reste.md"), /krise_voll : B\.8 a, et B\.1 \*\*AUS\*\* \(copie\), et `concept:v2_krise_finition_1218` \*\*an\*\* avant/);
 });
 
