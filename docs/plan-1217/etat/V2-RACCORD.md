@@ -88,8 +88,18 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   Tests UTC + Berlin : lot7-rechnen 8/8, lot7-fortschritt chromium 4/4 (12 captures fortschritt-*), ecrans-echt chromium 4/4,
   ecrans-echt 20/20, lot6 10/10, lot5 17/17, keine-paie 133/133, registre 6/6, anschluss-lesen 19/19. Build rc 0, 139 assets, 0 hôte.
 
+- Décision coordination 18.12 : partie 3 = lecture dédiée côté anschluss (porte storage existante), aucune ligne dans les hôtes →
+  laden.js rendu à l'identique ; déclencheur `zusatzAnstossen` dans anschluss/QuellenBand.jsx (import dynamique storage + stand.js).
+  Branche 4b @ 8ea4b51578.
+- BRANCHE FINALE reprise/v2-raccord-final-1218 = 4b + LOT 6 + LOT 7 rebasés (cherry-pick) ; echt.js réconcilié (`lauf` lit avec
+  RICHTER_OHNE_LOHN + parts du relais, clé de cache étendue) ; lage.kopf.fehlend = obligatoires + sources « nicht gelesen » des verdicts ;
+  grosseWelt porte un registre de titres ; MESSUNG-16-4 régénérée (p95 premier résultat 115 / 1133 / 2900 ms ; bloc 1133 ms réaliste).
+  Tests UTC + Berlin : anschluss-lesen 19, neuberechnen 18, ecrans-echt 21, lot5 17, lot6 10, lot7 8, registre 6, zusatz 6, juges 58,
+  ecrans-echt chromium 4, lot7-fortschritt chromium 4, anbindung-1216 7, katalog-ziel 6 — tous verts ; keine-paie 141/142 (rouge
+  préexistant ansicht/selbst/porten.js, confié à V2-SELBST). Build rc 0, 139 assets, 0 hôte. App.jsx, laden.js, MeinZwilling.jsx intouchés.
+
 ## PRÉSENT
-- LOT 4b livré (1–3) ; en attente : ordre de fusion / rebase des LOTS 6–7 sur 4b.
+- Branche finale livrée ; en attente de la coordination (fusion dans pose k).
 
 ## FUTUR
 - Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).

@@ -55,7 +55,9 @@ export function grosseWelt({ kaesten = 30, personen = 90, seed = 1217, offen = 0
   return {
     weeks, week: weeks[0], sd: { mitarbeiter: leute.map(([k, id]) => ({ id, name: `Person ${k}`, kuerzel: k })) },
     verf: Object.fromEntries(leute.map(([, id]) => [id, Object.fromEntries(TAGE.map((t) => [t, r() < 0.03 ? "nein" : "ja"]))])),
-    antraege: [], qualis: [],
+    antraege: [],
+    // LOT 4b : registre des titres (juges sans paie) — chacun porte SIPO et SAKRA ; ~3 % expirés avant la semaine
+    qualis: leute.flatMap(([, id]) => ["SIPO", "SAKRA"].map((n) => ({ maId: id, name: `Prüfungsschein ${n}`, ablauf: r() < 0.03 ? "2026-12-01" : "2027-06-30" }))),
     masse: { kaesten, schichten, posten, personen },
   };
 }
