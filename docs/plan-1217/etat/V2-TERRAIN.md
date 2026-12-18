@@ -82,3 +82,9 @@ Mission : étude V2-1 §16 Lot B. Découpage : **3a = la Lage V2 complète** (fa
 - Branche reprise/v2-terrain-cron-1218 @ 97ca42b684 (depuis pose l c1199a796e).
 - Constat : les 5 sont menés par des jobs présents en prod (waechter-uhr : erinnerungen, dokumente-ablauf, l7-eskalation ; netz-vorschlaege : nk-fristen, res-psa). Pas de migration de rattrapage (doublerait les appels).
 - Doc docs/plan-1217/v2-cron/enquete-5-emetteurs.md ; banc cron-emetteurs-1218 6/6 UTC + Berlin.
+
+## 18.12 21:10 UTC — stufe-v1 (pose l) et R10 (panne + fin de vacation) : livrés
+- stufe-v1 : reprise/terrain-stufe-l-1218 @ ae7227d08b (preuve R8 → ZwillingAuftraege.jsx:24 ; plus de chemin lib/vernetzung dans register.js).
+- R8 « durch waechter-uhr » : reprise/v2-terrain-cron-1218 @ cad2e409f8 (pose m).
+- R10 : reprise/v2-terrain-r10-1218 @ c82c936648 — migration 20261218500000_v2_ereignisse_r10 (clé concept:v2_ereignisse_r10_1218 AUS, job v2-ereignisse-r10 */15, faits panne / material_defekt / schicht_offen / schicht_ende), inverse, NACH, r10.js, fiche. Bancs verts UTC + Berlin.
+- Rouge PRÉEXISTANT sur pose l c1199a796e (pas R10) : signalPlan-1216 ② (vertretung_meldet → tagesbericht_vertretungrpc#1 absent) et abdeckung-1217 (K6-abdeckung.md périmé).
