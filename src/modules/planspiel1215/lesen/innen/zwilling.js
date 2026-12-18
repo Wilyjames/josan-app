@@ -17,6 +17,7 @@ import FICHE from "../fiche.gen.json";
 import { klar } from "../fiche.js";
 import { linkAdresse } from "../../../../lib/navigation/adresse.js";
 import { NICHT_GELESEN, txt, liste, istObj, darfInnen, verweigert, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag } from "./_innen.js";
+import { mitKw } from "./_kw.js";   // la semaine (option kw, ordre COORD 22:52)
 
 export const DOMAENE = "zwilling";
 export const INNEN_ZWILLING_SCHALTER = "planspiel:innen_zwilling_1218";
@@ -61,7 +62,7 @@ function innenAusText(k) {
 const sauber = (t, Q) => (t == null || t === "" ? null : klar(t, Q).trim() || null);
 const lampeVon = (el) => { const t = liste(el.technik).find((p) => Array.isArray(p) && p[0] === "Lampe"); return t ? txt(t[1]) : null; };
 
-export function lesenInnenZwilling(quellen = {}, { profil = null, heute = null, rechte = null, ziel = null } = {}) {
+function lesenInnenZwillingOhneKw(quellen = {}, { profil = null, heute = null, rechte = null, ziel = null } = {}) {
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   void profil;
   const q = istObj(quellen) ? quellen : {};
@@ -111,4 +112,14 @@ export function lesenInnenZwilling(quellen = {}, { profil = null, heute = null, 
     ablaeufe: [], signale: [], gesten: [],
     nichtGelesen,
   };
+}
+
+/** La semaine (option `kw`, contrat de ./_kw.js) : le relevé du Zwilling n'est pas daté : il reste le même chaque KW ; « live » reste « nicht gelesen ». */
+export const KW_REGEL = Object.freeze({
+  datum: () => null,
+  zeitlos: { has: () => true },
+});
+/** L'intérieur ; `kw` absent → la sortie d'aujourd'hui, même référence. */
+export function lesenInnenZwilling(quellen = {}, opts = {}) {
+  return mitKw(lesenInnenZwillingOhneKw(quellen, opts), opts, KW_REGEL);
 }
