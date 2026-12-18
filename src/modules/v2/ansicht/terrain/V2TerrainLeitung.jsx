@@ -56,7 +56,7 @@ export function TerrainLeitungKarten({ karten, kopie = false, online = true, onG
                 <div className="v2t-vk-kopf"><VerdiktChip v={k} /><span className="v2e-id" title={k.id}>{k.kurz}</span></div>
                 <h4>{tt("Baustelle")} {k.baustelle}</h4>
                 {k.zeit || k.team ? <p className="v2e-leise">{[k.zeit, k.team && tt(k.team)].filter(Boolean).join(" · ")}</p> : null}
-                <p className="v2t-satz">{tt(k.satz)}{k.weitere ? <span className="v2e-leise"> · +{k.weitere}</span> : null}</p>
+                <p className="v2t-satz">{tt(k.satz)}{k.weitere ? <span className="v2e-leise"> · {k.weitere} {tt(k.weitere === 1 ? "weiterer Grund" : "weitere Gründe")}</span> : null}</p>
                 {k.fehlend.length || k.nichtGelesen.length ? (
                   <div className="v2e-quellen">
                     {k.fehlend.map((f) => <span key={f} className="v2e-chip" data-gelesen="nein">{tt("fehlt")}: {f}</span>)}

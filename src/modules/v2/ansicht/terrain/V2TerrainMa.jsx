@@ -69,7 +69,7 @@ export function TerrainMaKarte({ sicht, kopie = false, onZiel = null, onPlan = n
                 <div>
                   <span className="v2t-wort">{tt(ART_WORT[m.art])}</span>
                   <p className="v2t-satz">{tt(m.satz)}</p>
-                  {m.aktion ? <button type="button" className="v2e-knopf" data-haupt="" data-geste="v2t-schicht-oeffnen"
+                  {m.aktion ? <button type="button" className="v2e-knopf" {...(m.art === "uhrzeit" ? {} : { "data-haupt": "" })} data-geste="v2t-schicht-oeffnen"
                     onClick={() => { if (m.ziel && onZiel) onZiel(m.ziel); else setHinweis(m.id); }}>{tt(m.aktion)}</button> : null}
                   {hinweis === m.id ? <p className="v2t-hinweis" role="note">{tt("Kopie: In der App öffnet sich hier deine Schicht im Plan, mit den Knöpfen Bestätigen und Ablehnen.")}</p> : null}
                 </div>
