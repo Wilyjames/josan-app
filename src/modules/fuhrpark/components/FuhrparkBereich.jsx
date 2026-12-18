@@ -30,7 +30,7 @@ function useFormularSichtbar(offen) {
 }
 import { tt, ttSatz } from "../../../i18n.js"; import FuhrparkZwillingPanel from "../../zwillingRegler/verhalten/FuhrparkZwilling.jsx";   /* Z1 F5b (13.12) : Fahrzeug aus dem Plan, TÜV/Führerschein/Versicherung vor der Schicht, Schaden, clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx"; import AnfrageZuordnen from "./AnfrageZuordnen.jsx"; import ReparaturFreigabe from "./ReparaturFreigabe.jsx"; import { gf11ReparaturFreigabeAn } from "../reparaturFreigabe.js"; import { fz02An } from "../fz02Schalter.js";   /* FZ-02 */   // 11.11 · Lot E
-import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
+import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js"; import { gleichzeitigAn, istGleichzeitig, gleichzeitigAufloesen, GLEICHZEITIG_MELDUNG } from "../gleichzeitig.js"; import GleichzeitigFrage from "./GleichzeitigFrage.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { herkunftText } from "../../../lib/herkunft.js";
 import { dateLabel, isoDay, dayDate, heuteIso, berlinTag, monthKey as monthKeyLokal } from "../../../lib/dates.js";
@@ -126,13 +126,13 @@ const ANTWORT_FRIST_MS = 6000;
 function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
   const [auto, setAuto] = useState(einstellungen.verbrauchAuto == null ? "" : String(einstellungen.verbrauchAuto));
   const [bus, setBus] = useState(einstellungen.verbrauchBus == null ? "" : String(einstellungen.verbrauchBus));
-  const [busy, setBusy] = useState(false);
-  const tuSpeichern = async () => { // busy VOR dem ersten await (K4-PLUS ①) : die Rückfrage AUD-D10-302 wartet, der zweite Klick trifft einen gesperrten Knopf
+  const [busy, setBusy] = useState(false); const gzBasis = useRef({ verbrauchAuto: einstellungen.verbrauchAuto ?? null, verbrauchBus: einstellungen.verbrauchBus ?? null }); const [gzE, setGzE] = useState(null); const gzEingabe = useRef(null); const gzWahl = (feld, wahl) => { const k = (gzE || []).find((x) => x.feld === feld); if (!k) return; const neu = gleichzeitigAufloesen(gzEingabe.current, [k], { [feld]: wahl }); gzEingabe.current = neu; const rest = gzE.filter((x) => x.feld !== feld); setGzE(rest.length ? rest : null); if (!rest.length) tuSpeichern({ ...neu, gleichzeitigNeu: true }); };   /* fix:fuhrpark_gleichzeitig_1218 (AUS : jamais lu) */
+  const tuSpeichern = async (gzUeber) => { const gzNeu = gzUeber && gzUeber.gleichzeitigNeu ? gzUeber : null; // busy VOR dem ersten await (K4-PLUS ①) : die Rückfrage AUD-D10-302 wartet, der zweite Klick trifft einen gesperrten Knopf
     setBusy(true); if (!await plausibelBestaetigt(verbrauchPlausibelFrage(zahl(auto)) || verbrauchPlausibelFrage(zahl(bus)))) { setBusy(false); return; }
     try {
-      await speichern({ verbrauchAuto: zahl(auto), verbrauchBus: zahl(bus) });
+      const gzGesendet = gzNeu ? { verbrauchAuto: gzNeu.verbrauchAuto, verbrauchBus: gzNeu.verbrauchBus, vorher: gzNeu.vorher } : { verbrauchAuto: zahl(auto), verbrauchBus: zahl(bus), ...(gleichzeitigAn() ? { vorher: gzBasis.current } : {}) }; gzEingabe.current = gzGesendet; const gzErg = await speichern(gzGesendet); if (gleichzeitigAn() && gzErg) { gzBasis.current = { verbrauchAuto: gzErg.verbrauchAuto ?? null, verbrauchBus: gzErg.verbrauchBus ?? null }; setAuto(gzErg.verbrauchAuto == null ? "" : String(gzErg.verbrauchAuto)); setBus(gzErg.verbrauchBus == null ? "" : String(gzErg.verbrauchBus)); setGzE(null); }
       toast && toast(fz4Toast("✓", tt("Einstellungen gespeichert")));
-    } catch (e) { toast && toast(tt(e.message), "err"); }
+    } catch (e) { if (gleichzeitigAn() && istGleichzeitig(e)) { setGzE(e.gleichzeitig); toast && toast(tt(GLEICHZEITIG_MELDUNG), "err"); } else toast && toast(tt(e.message), "err"); }
     setBusy(false);
   };
   return (
@@ -160,7 +160,7 @@ function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
             motif non capturé »), et un réglage de toute la maison a été
             réécrit sans que personne l'ait demandé. Chaque bouton dit
             désormais CE QU'IL enregistre. */}
-        <button className="btn-prim fp-einst-btn" disabled={busy} onClick={tuSpeichern}>{tt("Verbrauch speichern")}</button>
+        {gzE ? <GleichzeitigFrage konflikte={gzE} onWahl={gzWahl} laeuft={busy} /> : null}<button className="btn-prim fp-einst-btn" disabled={busy} onClick={tuSpeichern}>{tt("Verbrauch speichern")}</button>
       </div>
       <div className="hint">{tt("Leer = Standard (Auto 8 · Bus 12). Ein eigener Wert am Fahrzeug hat immer Vorrang.")}</div>
       </div>
@@ -240,7 +240,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
 
 // ---------- Formulaire ajout / édition d'un véhicule ----------
 function FahrzeugFormular({ start, speichern, schliessen, toast }) {
-  const [f, setF] = useState(() => (start && start.id ? { ...start, vorher: start } : start));
+  const [f, setF] = useState(() => (start && start.id ? { ...start, vorher: start } : start)); const [gz, setGz] = useState(null); const fJetzt = useRef(null); fJetzt.current = f; const gzWahl = (feld, wahl) => { const k = (gz || []).find((x) => x.feld === feld); if (!k) return; const neu = gleichzeitigAufloesen(fJetzt.current, [k], { [feld]: wahl }); if (wahl === "server" && typeof neu[feld] === "number") neu[feld] = String(neu[feld]); fJetzt.current = neu; setF(neu); const rest = gz.filter((x) => x.feld !== feld); setGz(rest.length ? rest : null); if (!rest.length) tuSpeichern(); };   /* fix:fuhrpark_gleichzeitig_1218 (AUS : jamais lu) */
   const [busy, setBusy] = useState(false);
   // ============================================================
   //  BUGS-947 S136-1 — LE FORMULAIRE QUI FERMAIT CELUI DU VOISIN.
@@ -307,7 +307,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
   const wartUhr = useRef(null);
   useEffect(() => () => { if (wartUhr.current) clearTimeout(wartUhr.current); }, []);
   const patch = (p) => { setFehler(""); setF((x) => ({ ...x, ...p })); };
-  const tuSpeichern = async () => {
+  const tuSpeichern = async () => { const f = fJetzt.current;
     setBusy(true); if (!await plausibelBestaetigt(verbrauchPlausibelFrage(zahl(f.verbrauch)))) { setBusy(false); return; } // K4-PLUS ① : busy VOR dem ersten await, auch vor der Rückfrage AUD-D10-302
     setFehler("");
     setWartet(false);
@@ -327,7 +327,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
       toast && toast(fz4Toast("✓", tt("Fahrzeug gespeichert")));
       schliessen();
     } catch (e) {
-      if (verlassen.current) return;
+      if (verlassen.current) return; if (gleichzeitigAn() && istGleichzeitig(e)) { setGz(e.gleichzeitig); setFehler(tt(GLEICHZEITIG_MELDUNG)); return; }
       // Le formulaire NE SE FERME PAS et garde la saisie : l'homme corrige ce
       // qu'on vient de lui nommer, il ne retape pas huit champs.
       setFehler(klartextBreit(tt(e && e.message ? e.message : "Fahrzeug nicht gespeichert")));
@@ -420,7 +420,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
           ============================================================ */}
       {busy && wartet && <div className="hint fp-form-stumm-weg">
         {tt("Du kannst trotzdem schließen — die Felder sind dann fort, und ob die Schreibung ankommt, sagt dir erst die Liste.")}</div>}
-      <div className="kf-lt-akt no-print">
+      {gz ? <GleichzeitigFrage konflikte={gz} onWahl={gzWahl} laeuft={busy} /> : null}<div className="kf-lt-akt no-print">
         {/* 05.09.2026, S73 — n°145 (voir VerbrauchEinstellungen) : le bouton
             qui enregistre LE VÉHICULE le dit, et ne se confond plus avec le
             « Speichern » des réglages de Verbrauch posé plus haut. */}
