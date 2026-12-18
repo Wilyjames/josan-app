@@ -9,7 +9,7 @@
   "D1.ma.istZeit : ma.istKorrekturNachAbschluss"
  ],
  "registre": [
-  "src/legacy/App.jsx 11081-14248 sautées",
+  "src/legacy/App.jsx 12581-14248 sautées",
   "src/modules/durchfuehrung/abschluss.js absent",
   "src/modules/durchfuehrung/bestaetigenPruefung.js absent",
   "src/modules/durchfuehrung/checkinAbgleich.js absent",

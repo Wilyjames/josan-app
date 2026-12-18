@@ -757,6 +757,276 @@
      11076,
      11080,
      "fin du jour ; carburant et Tankbelege du chantier en lecture seule (début)"
+    ],
+    [
+     11081,
+     11115,
+     "carburant et Tankbelege du Kasten (lecture seule) : kraftstoffProBaustelle (demandes approuvées par nom/adresse/A-Nr.), Belege multi-cibles visibles dans chaque Kasten visé, part forfaitaire Besondere Fahrten, km / L / montant (clé kasten_kraftstoff_betrag), vide dit en clair"
+    ],
+    [
+     11116,
+     11125,
+     "KastenLeistungsnachweise du Kasten (lecture seule, A-Nr. de la semaine) ; fin de renderKasten"
+    ],
+    [
+     11126,
+     11161,
+     "blocs de la page (planBloecke, ordre de blockReihenfolge) ; barre d'outils : + Baustelle (addB), Woche kopieren avec la porte tuerFuerName, Drucken, Plan als PDF, export Excel, pilule des confirmés verts, + Woche avec trois refus distincts (jahr, ungueltig, existiert schon)"
+    ],
+    [
+     11162,
+     11170,
+     "hinweis : ZeitumstellungHinweis, Nur-Lesen (colonne Auto pour qui peut) ; dispo : DispoFalten, bande « Josan denkt mit » au téléphone"
+    ],
+    [
+     11171,
+     11211,
+     "paie : B — non lue (bandeau coût de la semaine : estimation des heures et salaires, laissé à B)"
+    ],
+    [
+     11212,
+     11217,
+     "Frage an Josan (AssistentFrageSpaet : trois questions reconnues, aucun modèle ; contexte, monde lu, portes sende/logEreignis/gehZu)"
+    ],
+    [
+     11218,
+     11257,
+     "Planungsqualität en nombres (bannerZeilen, un rendu de retard pendant la frappe, garde G11) ; clic ouvre le Kasten et amène la vue au jour"
+    ],
+    [
+     11258,
+     11293,
+     "Entfernungs-Matrix (GeoLauf) : adresses de toutes les semaines, drole + schreibRechte passés pour que la correction de km se monte, akteur nommé, saisie des adresses"
+    ],
+    [
+     11294,
+     11317,
+     "AdressenErfassen (chantiers sans adresse de la semaine courante) : succès attendu de mutiereStammdaten, chantiers du mois clos écartés, toasts selon le compte appliqué ; SaatPanel si saatSichtbar"
+    ],
+    [
+     11318,
+     11351,
+     "PlanungsPanel : propositions passant par setP (remplacement → abgerechnet, poste ouvert → gemeldet), retrait, saisie des adresses, Kasten du brouillon par mut + kastenAngelegt sous garde du mois clos, Einstellungen (matrice, stratégie, réparations, navigation, relais vers le responsable)"
+    ],
+    [
+     11352,
+     11380,
+     "Reihenfolge der Vorschläge : baremAnzeige, dernier changement (baremWechselText, ohne Wirkung), choix de stratégie (ne touche jamais les verrous, STRATEGIE_REIHENFOLGE)"
+    ],
+    [
+     11381,
+     11400,
+     "fin du choix de stratégie, Feinjustierung, phrase de ce que fait le choix (STRATEGIE_SATZ) ; BaremEditor : baremRepository.wechseln avec clientRequestId (un double Speichern = un changement), toasts ok / warn / err"
+    ],
+    [
+     11401,
+     11441,
+     "Fahrten de la semaine par chantier et jour : tagesKosten par jour planifié, poste carburant fahrtPosten nommé par destination + jour, summe (ca. si une destination inconnue), streckenSumme ; « keine Fahrtkosten berechenbar »"
+    ],
+    [
+     11442,
+     11483,
+     "Optimierbar : optimierSchichten → optimierbareSchichten (seules les évaluables), reparaturenListe ; commentaire du levier (candidat moins cher, même Schein, passe la porte) ; candidats de befundFor"
+    ],
+    [
+     11484,
+     11519,
+     "paie : B — non lue (taux horaire / coût de main-d'œuvre de la personne, laissé à B)"
+    ],
+    [
+     11520,
+     11579,
+     "bandeau Optimierbar : évaluables / total, Herkunft (provenance lit les mêmes objets), réparations groupées nom + motif, quatre propositions ; Übernehmen charge la simulation (simulationAnlegen, jamais d'écriture directe, confirmation si un Zwilling existe) ; Ablehnen exige un motif par frage(), logEreignis optimierung_abgelehnt"
+    ],
+    [
+     11580,
+     11580,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     11581,
+     11589,
+     "fin des boutons ; compte des propositions maigres, « kein günstigerer Vorschlag gefunden »"
+    ],
+    [
+     11590,
+     11680,
+     "Unterkunft-Fälle (E3) : même déclencheur que la pastille du Kasten (hausStufeSeau fall), inconnus comptés à part (unklar), fallEinordnen par clé art|baustelle|datum, schluesselKonflikt nomme les collisions, fils de réponse recollés, faelleAbgleichen ferme selon les Belegungen, aufgabenVorschlaege (échéance sur la date de la Schicht, pas d'escalade sans mémoire)"
+    ],
+    [
+     11681,
+     11707,
+     "puces des cas Unterkunft : en retard, six cas avec personnes, échéance et fil de réponses ; répondre n'est pas fermer (ambre si répondu mais ouvert) ; Antworten par frage() obligatoire → faelleRepository.antworten, erreur d'écriture en toast (ft3)"
+    ],
+    [
+     11708,
+     11709,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     11710,
+     11719,
+     "fin du bouton ; puces Schlüssel-Konflikt et « nicht beurteilbar » (adresse de départ ou de Baustelle manquante)"
+    ],
+    [
+     11720,
+     11831,
+     "Plan / Ist (E8) : achsenAbweichung par Einsatz (Ist de la table ist), compte « gemessen », garde systematikOhnePersonenurteil (pas de jugement par personne non demandé), Herkunft, « keine Ist-Zeiten erfasst », systematikText, bilan sur cinq axes (prognoseGegenRealitaet, axes non comparables nommés), facteur de correction daté (korrekturFaktor, korrigiertePrognose)"
+    ],
+    [
+     11832,
+     11848,
+     "Zwilling éteint : « aus — Änderungen wirken sofort », Zwilling starten (simulationAnlegen, valable 7 jours)"
+    ],
+    [
+     11849,
+     11872,
+     "Zwilling allumé : simulationMarkieren, uebernahmePlan avec nurLesefaehigkeiten (lecture de la personne effective, porte tuer sur la fiche), date de fin, cinq interdits écrits, compte des changements, rapport de reprise, inzwischen geändert / nicht mehr möglich"
+    ],
+    [
+     11873,
+     11926,
+     "Übernehmen : refus distincts (expiré / rien à reprendre), sortie du mode avant setP (simAus), une seule notification par personne (registre zuweisNotifiziert pré-rempli, benachrichtigungenBuendeln après coup sur ce qui est passé), toast du bilan ; Verwerfen avec confirmation"
+    ],
+    [
+     11927,
+     11948,
+     "bloc suche : champ de recherche à côté de la grille (SuchFeldSpaet), facettes Status / Kunde / Mitarbeiter / Funktion / Auto, compteur et réinitialisation"
+    ],
+    [
+     11949,
+     11955,
+     "bloc plan : WochenboardGrid (couleurs de Bestätigung, nicht gesendet, Zwilling, Duplizieren, Spuren, Soll, Löschen via delB, Vorwoche, Verschieben, sperreVon par la porte)"
+    ],
+    [
+     11956,
+     11980,
+     "Sollbesetzung (modal) : une fonction par ligne avec − / + (0 à 99), ajouter une fonction libre, Speichern (sollSpeichern) — vaut pour toutes les Schichten de la Baustelle"
+    ],
+    [
+     11981,
+     12010,
+     "fin Sollbesetzung ; Schichten der Baustelle (modal) : rund um die Uhr (F/S/N, T/N 12 Std., F/S), choix un par un (SPUR_CODES, « schon da » désactivé), chaque nouvelle Schicht reprend nom/client/A-Nr./contact/Treffpunkt ; spurenAusfuehren"
+    ],
+    [
+     12011,
+     12013,
+     "bandeau Rückgängig après duplication / suppression / Soll (dupRueckgaengig)"
+    ],
+    [
+     12014,
+     12090,
+     "Änderungen übertragen (modal) : postes par groupe infos / team / material (material interdit sans kannMaterial), Zuletzt geändert / Unterschiede / Alles / Nichts, écart par jour cible (zielStand), jours cibles (alle, danach, davor, werktage ; mois clos exclus par monatUrteil), mode Überschreiben / Nur leere ergänzen ; uebAusfuehren"
+    ],
+    [
+     12091,
+     12152,
+     "Tag duplizieren (modal) : Folgetag / bis Freitag / bis Sonntag / Werktage, lundi de la semaine suivante si dimanche (semaine absente → « + Woche »), jour occupé → écraser / compléter / sauter obligatoire, parties copiées (infos, team, material) ; Status, kritisch, LN/RE/LO, Bestätigungen et Ist-Zeiten jamais copiés ; dupAusfuehren"
+    ],
+    [
+     12153,
+     12170,
+     "confirmation de suppression de Schicht (Bestaetigen, delSchichtAusfuehren, Rückgängig si toastRueckgaengigAn) ; titre d'impression ; poignée de redimensionnement accessible (separator, clavier)"
+    ],
+    [
+     12171,
+     12183,
+     "PlanKonflikte : question posée aux deux planificateurs, choix par planungRepository.planKonfliktWahlSetzen (refus → erreur), fermer = umbasierteKonflikteVerwerfen ; Kasten ouvert rendu (renderKasten)"
+    ],
+    [
+     12184,
+     12199,
+     "BaustellenPostfach embarqué (lnState undefined et non null pour rendre « nicht gemessen ») ; Empty « Noch keine Baustelle » ; fin de planBloecke"
+    ],
+    [
+     12200,
+     12234,
+     "rendu de la vue : erreurs de lecture du plan (alert) ; Ersatzkette (modal) : contexte de l'absent, darfEingeplant par la porte tuer, ErsatzKetteHost, semaine reprise par updateWeek"
+    ],
+    [
+     12235,
+     12280,
+     "Schicht-Details (modal) : Verbunden (verbundenFuer aux mêmes juges, « nicht gelesen »), BearbeitetGerade, SchichtDetail (clé du chantier seulement si le Kasten a un nom, lecture seule si mois clos, akteur et heure exigés, setZusatz, zusatzKopieren)"
+    ],
+    [
+     12281,
+     12328,
+     "SchichtDetail (suite) : nachweis du Kasten, Eigentum, matériel du chantier lu sur toutes les semaines du même titre (materialAusPlan), Kunde / A-Nr. / lieu du plan, onAnrAendern et onKundeAendern par la même porte setDay (erreur en toast sous ft3), noms de clients, date, jour en capitales, von/bis, personnes (index = position dans pers, personne effective, Personalnummer des Stammdaten sinon vide, lettre LNW), setNachweis, setPersonLnw"
+    ],
+    [
+     12329,
+     12332,
+     "blocs rendus dans l'ordre de blockReihenfolge(telefon) ; fin de la vue Plan"
+    ],
+    [
+     12333,
+     12357,
+     "Bilanz : sections par profil (bilanzAbschnitte de roles.js, rien pour un profil inconnu), Einsätze planifiés hors storniert et hors absents (abwP), nom = abgerechnet sinon gemeldet, jours non storniert ; 01 Wochenübersicht (Baustellen-Tage, Schichten)"
+    ],
+    [
+     12358,
+     12358,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     12359,
+     12372,
+     "01 (suite) : Erfolgreich, Kritisch, ohne LN, Doppel ; 02 Stunden pro Funktion (barres, Sakra marqué) ; 03 en-tête Mitarbeiter der Woche (cartes sous 620)"
+    ],
+    [
+     12373,
+     12373,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     12374,
+     12375,
+     "03 lignes Mitarbeiter (nom, fonctions)"
+    ],
+    [
+     12376,
+     12376,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     12377,
+     12409,
+     "04 Auto · Kraftstoff (sans droit : BILANZ04_HINWEIS) ; 05 Einsätze par jour ; 06 matériel en service (hors storniert/Ausfall, matAnzeige) ; 07 sans LN (lnTagGedeckt) ; 08 sans RE ; 09 Doppelschichten ; ByDay, Missing"
+    ],
+    [
+     12410,
+     12520,
+     "FuelSec : lignes dynamiques (wocheDynamisch : demande approuvée remplace la ligne de la Schicht), Besondere Fahrten ; consommation Auto / Bus, km aller-retour (distanceKm × 2, relance par semaine, course annulée par kmLauf), départ libre par ligne, montant libéré prioritaire, réglages Verbrauch / Preis selon stammGruppeDarf kraftstoff ; totaux ; trajets non calculables comptés"
+    ],
+    [
+     12521,
+     12532,
+     "commentaire Plan der Woche ; MonatView : Einsätze qui comptent (wirk.zaehlt), aucun montant ici (n°5)"
+    ],
+    [
+     12533,
+     12533,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     12534,
+     12566,
+     "source des mois = Schichten planifiées ; le mois courant entre toujours dans la barre, atterrissage sur le mois courant s'il a des données ; mode monat / quartal ; agrégation : heures, kritisch, autos"
+    ],
+    [
+     12567,
+     12568,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     12569,
+     12579,
+     "agrégation par personne (namensSchluessel), fonction, Baustelle, statut, doublons du jour ; istH : heures Ist par personne seulement sous monatIstAn"
+    ],
+    [
+     12580,
+     12580,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
     ]
    ]
   },
