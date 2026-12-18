@@ -33,7 +33,8 @@
 //    · --akteur=<uuid> (profil actif) puis la trace éprouvée à blanc (annulée)
 //      AVANT toute écriture ;
 //    · photo backup:material-rattacher:<ts> dans app_state, écrite PUIS relue ;
-//    · plan_woche_schreiben avec les empreintes de NOTRE lecture (compare-and-swap) ;
+//    · plan_woche_schreiben avec les empreintes de NOTRE lecture (compare-and-swap, Kasten par Kasten :
+//      un Kasten changé par un autre garde le sien ; la relecture le dit, rc 1, relancer finit) ;
 //    · copie KV plan:week:<tag> de l'état rendu par le serveur (version comparée) ;
 //    · trace au Verlauf (verlauf_anhaengen, relue ; échec → fichier de secours, rc 1) ;
 //    · relecture ; commande de retour imprimée. Aucune cloche, aucune notification.
@@ -126,7 +127,13 @@ export function rattacher(alt, { von, artikel, ergaenzen = null }) {
   return { neu, aenderungen, fremd, ergaenzt };
 }
 
-const blockName = (b) => sauber([b && b.addr, ...((b && Array.isArray(b.titles)) ? b.titles : [])].filter((x) => typeof x === "string").join(" · ")) || "(sans nom)";
+/** Le Kasten tel que la Dispo le lit : adresse et titres (sans doublon), puis client et heures du premier jour tenu. */
+function blockName(b) {
+  const teile = [...new Set([b && b.addr, ...((b && Array.isArray(b.titles)) ? b.titles : [])].map(sauber).filter(Boolean))];
+  const tag = ((b && Array.isArray(b.days)) ? b.days : []).find((d) => d && (sauber(d.kunde) || sauber(d.uhrzeit)));
+  if (tag) teile.push([sauber(tag.kunde), sauber(tag.uhrzeit)].filter(Boolean).join(", "));
+  return teile.join(" · ") || "(sans nom)";
+}
 
 export async function main(argv = process.argv.slice(2), { sql: sqlFn = null, jetzt = () => new Date(), testkontoErlaubt = false } = {}) {
   const argOf = (nom) => { const a = argv.find((x) => x.startsWith(`--${nom}=`)); return a ? a.slice(nom.length + 3) : ""; };
@@ -311,7 +318,8 @@ export async function main(argv = process.argv.slice(2), { sql: sqlFn = null, je
     console.log(`\nFait. Rapport : ${rapport}`);
     console.log(`Retour possible : ${rueckweg}`);
     if (spurFehler) refus(`ÉCHEC : la semaine ${tag} EST écrite, mais sa trace au Verlauf manque (fichier de secours ci-dessus).`, 1);
-    if (rest) refus(`ÉCHEC : ${rest} ligne(s) restent sans article à la relecture.`, 1);
+    //  plan_woche_schreiben juge Kasten par Kasten : un Kasten changé par un autre depuis notre lecture garde SON état.
+    if (rest) refus(`ÉCHEC : ${rest} ligne(s) restent sans article à la relecture (un Kasten a changé entre la lecture et l'écriture : le serveur a gardé l'état de l'autre). Relancer la même commande finit le travail.`, 1);
     return 0;
   } catch (e) {
     if (e instanceof Ende || e instanceof RahmenEnde) { console.error(e.message); return e.code || 2; }
