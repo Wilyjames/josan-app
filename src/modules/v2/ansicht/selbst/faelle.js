@@ -28,7 +28,7 @@ export const SPALTEN = Object.freeze([
 export const HINWEIS = Object.freeze({
   planung: "Gezählt: im Plan eingetragene Tausche. Erinnerungen ohne Fall zählen nur als Versuche. Antwort und Nachweis: keine Spur.",
   terrain: "Gezählt: erledigte Schritte des Terrain-Piloten. Antwort und Nachweis: keine Spur.",
-  leistung: "Kein eigener Autopilot in diesem Bereich: seine Schritte laufen über Abläufe & Netz und werden dort gezählt.",
+  leistung: "Kein eigener Autopilot in diesem Bereich: seine Schritte laufen über die Vernetzung. Ihre Fälle werden hier noch nicht gezählt.",
   ressourcen: "Gezählt: Gesten des Ressourcen-Piloten. Antwort und Nachweis: keine Spur.",
   konformitaet: "Gezählt: Sicherheitsrisiko-Alarme. Beantwortet: von der Geschäftsführung geschlossen, ohne Beleg. Nachweise und Nichtkonformitäten laufen über Abläufe & Netz.",
   kommunikation: "Beantwortet: von der Person selbst entschieden. Geschlossen: entschieden und datiert, auch automatisch.",

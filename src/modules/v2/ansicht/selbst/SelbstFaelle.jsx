@@ -16,6 +16,14 @@ import { faellePorten } from "./porten.js";
 import { faelleLesen, faelleZeilen, zahlText, versucheText, anteil, stoppPlan, ZEITRAUM, SPALTEN } from "./faelle.js";
 import { V2S_CSS } from "./stil.js";
 
+/** Le client serveur de l'app, chargé au premier appel (comme selbstPorten de la page) ; injecté dans la brique pure porten.js. */
+async function echtesRpc(name, args) {
+  const { supabase } = await import("../../../../supabase.js");
+  const { data, error } = await supabase.rpc(name, args);
+  if (error) throw error;
+  return data;
+}
+
 function Zahl({ n, von, spalte }) {
   const a = anteil(n, von);
   return (
@@ -29,7 +37,7 @@ function Zahl({ n, von, spalte }) {
 }
 
 function Inhalt({ porten, nurLesen }) {
-  const [P] = useState(() => porten || { ...selbstPorten(), ...faellePorten() });
+  const [P] = useState(() => porten || { ...selbstPorten(), ...faellePorten(echtesRpc) });
   const [seite, setSeite] = useState(null);
   const [roh, setRoh] = useState(null);
   const [tage, setTage] = useState(1);

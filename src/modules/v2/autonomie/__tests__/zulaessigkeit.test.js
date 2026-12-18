@@ -72,10 +72,12 @@ describe("§14.6 · ordre de vérification et origine du niveau", () => {
     ]);
     expect(r.stufe.herkunft).toBe("Selbstständigkeit · Bereich ressourcen");
   });
-  it("origine : réglage du bereich, sinon global, sinon 2 ; Projekte part de 2 (ignore le global) ; Netz a son échelle", () => {
+  it("origine : réglage du bereich, sinon global, sinon 2 ; Projekte suit le global (AUTO-MAX 17.12) ; Netz a son échelle", () => {
     expect(effektiveStufe("plan", { planung: 3, global: 5 }).wert).toBe(3);
     expect(effektiveStufe("plan", {}).herkunft).toBe("Grundeinstellung (nicht eingestellt)");
-    expect(effektiveStufe("projekte", { global: 4 }).wert).toBe(2);
+    expect(effektiveStufe("projekte", { global: 4 })).toMatchObject({ wert: 4, herkunft: "Selbstständigkeit · für alle Bereiche" });
+    expect(effektiveStufe("projekte", { projekte: 3, global: 4 }).wert).toBe(3);
+    expect(effektiveStufe("projekte", {})).toMatchObject({ wert: 2, herkunft: "Grundeinstellung (nicht eingestellt)" });
     expect(effektiveStufe("netz", { ablaeufe: 4 }).skala).toMatch(/Netz-Motor hat zusätzlich eine eigene Skala 0–3/);
     expect(effektiveStufe("plan", null).herkunft).toBe("nicht gelesen");
   });
@@ -133,7 +135,15 @@ describe("R59 · niveaux 1 à 5, ancienne annonce Lexoffice > 72 Std., réactiva
   });
 });
 
-describe("R56 · niveau 4, 661/104, aucune opération du jour", () => {
+describe("R56 · niveau 4 : le catalogue LU, jamais le témoin du 14.12 ; aucune opération du jour", () => {
+  it("le témoin 765/661/104 est daté « Stand 14.12 » ; l'écran dit les chiffres du catalogue lu (AUTO-MAX), jamais 765", () => {
+    expect(INVENTAR_1214.stand).toBe("14.12.2026");
+    const k = katalogStand({ eintraege: 1483, allein: 1469, bleiben: 14 }, { ausgefuehrt: 0 });
+    expect(k).toMatchObject({ eintraege: 1483, laut_einstellung: 1469, bleiben: 14, stimmig: true });
+    expect(k.text).toBe("1469 Aktionen laut Einstellung automatisch · 14 bleiben bei dir · 1483 Katalogeinträge · heute 0 ausgeführt");
+    expect(k.text).not.toMatch(/765|661|104/);
+    expect(katalogStand({}, null).text).toBe("Einstellung nicht gelesen · heute ausgeführt: nicht gelesen");
+  });
   it("765 entrées, 661 selon réglage, 104 restent, 0 exécution aujourd'hui ; trace non lue → « nicht gelesen »", () => {
     const k = katalogStand({ eintraege: INVENTAR_1214.eintraege, allein: INVENTAR_1214.allein, bleiben: INVENTAR_1214.bleiben }, { ausgefuehrt: 0 });
     expect(k).toMatchObject({ eintraege: 765, laut_einstellung: 661, bleiben: 104, heute: 0, stimmig: true });
