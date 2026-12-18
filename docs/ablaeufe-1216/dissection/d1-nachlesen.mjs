@@ -16,8 +16,18 @@ const lies = (p) => JSON.parse(readFileSync(p, "utf8"));
 
 export const NACHLESEN = () => readdirSync(HIER).filter((f) => /^d1-nachlesen-1218-[a-z]+\.json$/.test(f)).sort();
 
+// V2-MZ (18.12, ordre COORD) : un registre complémentaire ne porte JAMAIS un fichier de paie (non ouvert : il reste au
+// RESTE avec « paie : B ») — la fusion refuse ; et --reste refuse un manque NOUVEAU (absent du RESTE figé actuel).
+export const PAIE = /(^|\/)lohn[^/]*$|\/lohn\/|lohnsaetze|AbwesenheitenView\.jsx$|(^|\/)woche\.js$|vertretungQuelle\.js$|lohnPruefung\.js$/;
+export function paieFichiers() {
+  const out = [];
+  for (const n of NACHLESEN()) for (const f of Object.keys(lies(path.join(HIER, n)).fichiers || {})) if (PAIE.test(f)) out.push(`${n} : ${f}`);
+  return out;
+}
+
 /** Le registre de D1 + les registres complémentaires : tranches mises bout à bout, `lignes` = celui du complément s'il le dit. */
 export function registreFusion() {
+  const paie = paieFichiers(); if (paie.length) throw new Error(`fichier de paie dans un registre complémentaire (paie : B) : ${paie.join(" ; ")}`);
   const R = structuredClone(lies(path.join(HIER, "registre-lecture-d1.json")).fichiers);
   for (const n of NACHLESEN()) for (const [f, e] of Object.entries(lies(path.join(HIER, n)).fichiers || {})) {
     const z = R[f] || (R[f] = { lignes: e.lignes, tranches: [] });
@@ -57,6 +67,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const m = manques();
   if (process.argv.includes("--reste")) {
     const p = path.join(HIER, "d1-reste.json"); const raw = readFileSync(p, "utf8"); const j = JSON.parse(raw);
+    const neu = m.filter((x) => !(j.registre || []).includes(x));
+    if (neu.length) { console.error(`manque(s) NOUVEAU(X), absent(s) du RESTE figé — rien n'est écrit :\n${neu.join("\n")}`); process.exit(1); }
     j.registre = m; writeFileSync(p, JSON.stringify(j, null, 1) + "\n");
     console.log(`d1-reste.json : registre = ${m.length} manque(s)`);
   } else { for (const x of m) console.log(x); console.log(`${m.length} manque(s) ; paie non lue : ${paieNonLue().length} plage(s)`); }
