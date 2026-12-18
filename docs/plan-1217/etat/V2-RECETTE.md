@@ -1,6 +1,6 @@
 # État V2-RECETTE (session_016ocQJarDNJwT9T71E5Qs6N) — branche reprise/v2-recette-1217 (depuis reprise/sw-assets-1217)
 
-Mis à jour : 18.12.2026 ~14:00 UTC
+Mis à jour : 18.12.2026 ~14:30 UTC
 
 ## PASSÉ
 - Lecture REPRISE-PROMPT §00, §1, §2bis ; concept §3.3, §3.4, ch. 18 ; banc src/modules/v2/recette (katalog.js, recette.test.js).
@@ -8,7 +8,7 @@ Mis à jour : 18.12.2026 ~14:00 UTC
 - Tests déjà présents (titres contenant l'id) pour 19 des 26 ; SANS test : R25, R28, R35, R36, R50, R53, + R34.
 
 ## PRÉSENT
-- Analyse des moteurs pour les 7 cas sans test.
+- Écrit (WIP) : correctif ziel/varianten.js R36 (recherche coupée → « bisher », pas de fausse impossibilité) ; nouveau moteur gedaechtnis/wirtschaft.js R25 (facture/avoir/encaissement). Tests à écrire : recette/__tests__/rejeu-1218.test.js (R23 R25 R27 R28 R35 R36 R50 R53 H1), R34 navigateur.
 
 ## FUTUR
 1. Écrire les tests manquants (recette/__tests__), sur les vrais moteurs, données inventées.
