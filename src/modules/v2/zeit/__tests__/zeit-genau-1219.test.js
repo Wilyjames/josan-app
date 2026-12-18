@@ -19,11 +19,11 @@ describe("concept 13.1 · plusieurs horizons, date de référence toujours affic
   it("rückblick / jetzt / vorausschau, avec la Bezugszeit en Berlin et le retour au présent avant exécution", () => {
     const r = G.bezugsLeiste(berlinMinuten("2026-12-14", "08:00"), JETZT);
     expect([r.art, r.horizont, r.zeitzone]).toEqual(["rueckblick", "vergangen", "Europe/Berlin"]);
-    expect(r.text).toBe("Rückblick · Bezugszeit Mo 14.12.2026 08:00 (Europe/Berlin)");
+    expect(r.text).toBe("Rückblick · Bezugszeit Mo 14.12.2026 08:00 (Berliner Zeit)");
     expect(r.ausfuehrung.hinweis).toBe("Vor jeder Ausführung wird der heutige Stand neu gelesen.");
     expect(G.bezugsLeiste(JETZT + 30, JETZT).art).toBe("jetzt");
     const v = G.bezugsLeiste(berlinMinuten("2027-01-10", "06:00"), JETZT);
-    expect([v.art, v.horizont, v.text]).toEqual(["vorausschau", "30t", "Vorausschau · Bezugszeit So 10.01.2027 06:00 (Europe/Berlin)"]);
+    expect([v.art, v.horizont, v.text]).toEqual(["vorausschau", "30t", "Vorausschau · Bezugszeit So 10.01.2027 06:00 (Berliner Zeit)"]);
     expect(G.bezugsLeiste(JETZT + 200 * 1440, JETZT).genau).toBe("jenseits von 90 Tagen: nur Annahmen");
     expect(G.JETZT_FENSTER).toBe(60);
   });
