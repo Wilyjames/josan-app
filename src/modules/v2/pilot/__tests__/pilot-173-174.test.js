@@ -5,7 +5,7 @@
 //    (« an » seul compte, saut signalé) ; les motifs de suspension (« nicht gemessen » sans source, jamais « weiter »).
 //  ② concept 17.4 : périmètre, déroulé de 7 jours daté en Europe/Berlin (prochain lundi), fiche d'une différence (six
 //    motifs, refus de ce qui manque), comptage par motif, décision de passage, trous de population du pilote.
-//  ③ gardes : module pur (aucun import), aucun envoi ; le signal d'arrêt n'existe pas encore au plan des signaux.
+//  ③ gardes : module pur (aucun import), aucun envoi ; le signal d'arrêt est au plan des signaux, sous la clé du pilote.
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -73,7 +73,7 @@ describe("① concept 17.3 — déploiement proposé aux équipes", () => {
     const s = phaseStand(k);
     expect(s.aktuell).toBe("referenz");
     expect(s.sprung).toEqual(["pilot"]);
-    expect(s.phasen.find((p) => p.key === "pilot")).toMatchObject({ an: 1, von: 5, erreicht: false });
+    expect(s.phasen.find((p) => p.key === "pilot")).toMatchObject({ an: 1, von: 10, erreicht: false });   // 6 clés C2 (dont liste-karte, ROUGES-BASE) + 4 Lage du compte 1 (C2-ROUGES-POSE-N)
   });
   it("suspension : sans source « nicht gemessen » (jamais « weiter ») ; un seul motif → anhalten + signal à la Geschäftsführung", () => {
     expect(ANHALTEN.map((a) => a.key)).toEqual(["geschuetzt_verschoben", "doppelte_wirkung", "vertraulich_ohne_recht", "simulation_aendert_echt", "pilot_erzeugt_akt"]);
