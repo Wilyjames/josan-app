@@ -15,7 +15,8 @@
 import { useEffect } from "react";
 import { readFromKarte } from "../../../lib/schalterKarte.js";
 import { kurzHash } from "../../zwillingZustand/kurzHash.js";   // C2-RELECTURE : pur (assistenten.js tirait la paie)
-import { ereignisEinmal } from "./einmal.js";   // C2-RELECTURE : même logique, sans la paie (banc einmal-1219)
+import { ereignisEinmal, einmalTorRpc } from "./einmal.js";   // C2-RELECTURE : même logique, sans la paie (banc einmal-1219)
+import { zweiTabsAn, gesichertesRpc } from "./zweiTabs.js";   // C2-ZWEI-TABS-C2 : clé concept:v2_zwei_tabs_c2_1219 (AUS : jamais appelé)
 
 export const CHAT_EREIGNIS_SCHALTER = "zwilling:chat_ereignis_1219";
 export const chatEreignisAn = () => { try { return readFromKarte()[CHAT_EREIGNIS_SCHALTER] === "an"; } catch { return false; } };
@@ -60,7 +61,8 @@ export function chatEreignisMelden(e, opt = {}) {
   const { chatAn = chatEreignisAn, ...rest } = opt;
   try {
     if (!e || !chatAn()) return null;
-    return Promise.resolve(ereignisEinmal(e, { ...(BANK_RPC ? { rpc: BANK_RPC } : null), ...rest })).catch(() => null);
+    const basis = zweiTabsAn() ? rest.rpc || BANK_RPC || einmalTorRpc() : null;   // C2-ZWEI-TABS-C2 : AUS → null, l'appel d'hier
+    return Promise.resolve(ereignisEinmal(e, { ...(BANK_RPC ? { rpc: BANK_RPC } : null), ...rest, ...(basis ? { rpc: gesichertesRpc(basis) } : null) })).catch(() => null);
   } catch { return null; }
 }
 
