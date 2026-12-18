@@ -108,7 +108,7 @@ export function lesenInnenFinanzen(quellen = {}, { profil = null, heute = null, 
   }
   for (const id of ABLAUF_IDS) if (id !== "d2_ln_zahlungseingang") imAblauf.set(id, null);
 
-  const kat = katalogAblaeufe(ABLAUF_IDS);
+  const kat = katalogAblaeufe(ABLAUF_IDS, quellen);
   const objVon = (aid) => imAblauf.get(aid);
   const signalObjekt = (e) => (txt(e.rechnungNr) ? `rechnung:${txt(e.rechnungNr)}` : txt(e.objektId) || null);
 
