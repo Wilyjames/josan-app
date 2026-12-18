@@ -178,8 +178,45 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   0/0/157 ms ; Lage 395/868/2668 ms (gross > 2 s = temps du moteur) ; texte final identique. Banc perf-lauf-worker 12/12 ×2 TZ, voisins verts,
   build 143 assets 0 hôte.
 
+- 21:54 PERF-LAUF PRÊT 0213a2c6aa (→ pose m). 22:24 styles-pin PRÊT 728bd2d8f4 (styles.js à l'octet de 7eb635dc20, .ma-name-feld posée
+  par MaNameFeld.jsx) — ma classe dans styles.js cassait 3 gardes épinglées (leçon : chercher les gardes à l'octet avant de toucher styles.js).
+- AUDIT-16 (branche reprise/v2-raccord-audit16-1218) : zwei-tabs-schirme.mjs + juge + banc à sec 8/8 ×2 TZ. Constats à sec : Fuhrpark même
+  réglage ROUGE, même Fahrzeug ROUGE (écrasé sans message), Material même Artikel JAUNE (sans effet ni message), ajouts distincts VERTS
+  (Fahrzeuge, Artikel, Unterkünfte) → donnés à TERRAIN (fix:fuhrpark_gleichzeitig_1218). 16.6 : constat + proposition
+  docs/plan-1217/audit/V2-RACCORD-16-6-ausfuehrer.md (mains V2 = ordres Vernetzung, dossier gardé par zwilling_auftraege, sans migration).
+
+- 18.12 22:45 : AUDIT-16(a) Unterkunft. Faux rouge « même maison » = INSTRUMENT (maison test à 0 Plätze, refusée par
+  Ändern « Plätze: positive Zahl ») → défaut 2 Plätze ; juge : geste raté partout = « nicht gemessen ». À sec : même lit VERT
+  (règle 15, B averti « ⚠ Bett B1 ×2 »), deux maisons VERT, même maison ROUGE réel (A écrasé par B sans message).
+  Remarques TERRAIN intégrées : Verbrauch vise « Auto » (plus `following::` → Bus) ; MELDUNG + « inzwischen geändert / bitte neu öffnen ».
+  16.6 classé par DOSSIER : (a)(b) couverts, (c) vorAnwendung vrai écart → lot G7 proposé à COORD.
+
+- 18.12 23:00 : AUDIT-16(a) PRÊT. Banc zwei-tabs-schirme-trocken 10/10 UTC + Berlin ; build 143 assets, 0 hôte.
+  Instrument corrigé : material-gleicher-artikel passe VERT (B voit « inzwischen geändert »). Rouge « même maison » donné à TERRAIN.
+
+- 18.12 22:52 : COORD → staging NON (aucun identifiant transmis) ; lot AUDIT-16(b) : domaines restants qui écrivent, à sec.
+- 18.12 23:45 : AUDIT-16(b), cinq cas nouveaux, tous VERTS à sec :
+  Lagerort (Standort im Lager du même Artikel ; B « inzwischen geändert — bitte neu öffnen ») ;
+  Fahrgemeinschaft (Fahrt à 1 place posée à sec ; B « Kein freier Platz — Auto ist voll ») ;
+  Anträge (demande d'absence démo, A genehmigt / B lehnt ab ; B « inzwischen auf einem anderen Gerät entschieden » ;
+  seule la décision est lue, pas de motif, aucune capture, aucun fichier paie) ;
+  Kraftstoff (même Tankanfrage posée à sec, A nimmt an / B lehnt ab ; B « Anfrage bereits bearbeitet »).
+  Instrument : entrée de menu d'un groupe replié (clic JS), question de confirmation (FrageHost) répondue,
+  juge complété de ces textes. Vorlagen Fahrt/Antrag/Anfrage = à sec seulement (staging : « nicht gemessen »).
+
+- 18.12 23:38 UTC : AUDIT-16(b) PRÊT. Les 5 cas joués ensemble à sec : tous VERTS. Banc 12/12 UTC + Berlin ; build 143 assets, 0 hôte.
+
+- 18.12 23:39 UTC : ordre C1 (défauts prouvés par le compte 2, F48, ZWEI-TABS-C1.md) : branche reprise/raccord-zwei-tabs-c1-1218
+  depuis reprise/pose-1218-m @e94a98fb28.
+  (a) Selbst Stopp : « Rückgängig » versionné — migration 20261218580000 (fonction neuve zwilling_selbststaendigkeit_zuruecknehmen,
+      version attendue, 40001), clé fix:selbst_rueckgaengig_1218 ; banc ① passé en it (ZWEI_TABS_AUS=1 : it.fails).
+  (b) Ausführung : réserver avant de défaire — migration 20261218581000 (statut rueckgaengig_laeuft, réserver/conclure),
+      clé fix:vernetzung_rueckgaengig_1218 ; banc ② passé en it.
+  (c) Material : refus déjà montré (garde _fp + toast d'erreur invSpeichern) — aucun code, garde source.
+  Bancs voisins : g6 SANS_AUCH +580000 ; vertretung NACH +2 ; ausfuehrer-v5 ④ défait 581000 avant l'inverse de 120400.
+
 ## PRÉSENT
-- PERF-LAUF : mesure CPU×4 puis PRÊT.
+- C1 : suites voisines UTC + Berlin, build, PRÊT.
 
 ## FUTUR
 - Si COORD le veut : accélérer le moteur (personal/motor konflikt/score/passt, ziel/loeser) pour la Lage gross < 2 s.
