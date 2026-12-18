@@ -44,7 +44,7 @@ describe("concept 7.1 · le calcul attendu", () => {
   it("« mobilisable localement » reste distinct du verdict commun : C seul = bereit (personnel), avec la semaine = nicht_moeglich", () => {
     const { w, C } = ohneC();
     const r = machbarkeitAnfrage({ referenz: w, geschuetzt: ["A", "B"], neu: [C], periode: P, regeln: { domaenen: ["fahrzeug", "betten"] } });
-    expect(r.lokal).toEqual([{ engagementId: "C", lokal: "bereit", gemeinsam: "nicht_moeglich", text: "Lokal einsetzbar: bereit · mit der ganzen Woche vereinbar: nicht_moeglich" }]);
+    expect(r.lokal).toEqual([{ engagementId: "C", lokal: "bereit", gemeinsam: "nicht_moeglich", text: "Lokal einsetzbar: bereit · mit der ganzen Woche vereinbar: nicht möglich" }]);   // AUDIT-07 : le mot, pas le code
   });
   it("incompatibilité expliquée : aucun SI nulle part, aucune option → « unvereinbar », niveau 3, avec l'explication", () => {
     const r = machbarkeitAnfrage({ referenz: einfach({ si: false }), neu: [N], periode: P });
@@ -111,7 +111,9 @@ describe("concept 7.5 · degré de certitude (cinq cas, trois niveaux, ce qui ma
   it("prêt sur le périmètre contrôlé : niveau 3, prochaine vérification datée", () => {
     const r = machbarkeitAnfrage({ referenz: einfach(), neu: [N], periode: P });
     expect(r.gewissheit).toMatchObject({ fall: FALL.BEREIT, stufe: 3, fuerNaechsteStufe: [] });
-    expect(r.gewissheit.text).toBe("Eine gemeinsame Lösung ist geprüft. Alle Pflichtbestätigungen liegen vor. Nächste Prüfung: 2026-12-14.");
+    // AUDIT-07 (7.5) : les versions lues sont dites (sources lues + empreinte de l'état figé)
+    expect(r.gewissheit.text).toMatch(/^Eine gemeinsame Lösung ist geprüft\. Alle Pflichtbestätigungen liegen vor\. Gelesene Stände: (.+, )?Stand [0-9a-f]+\. Nächste Prüfung: 2026-12-14\.$/);
+    expect(r.gewissheit.text).toContain(`Stand ${r.schritte[0].ergebnis.fingerabdruck}`);
   });
   it("solution conditionnelle : niveau 2, la liste exacte des confirmations à obtenir", () => {
     const { w, C } = ohneC();
