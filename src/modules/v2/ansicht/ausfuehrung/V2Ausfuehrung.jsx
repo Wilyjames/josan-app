@@ -26,6 +26,11 @@ const MESS_FELDER = Object.freeze([["ergebnis", "Ergebnis"], ["population", "Wer
 // La feuille du formulaire de mesure (G3), posée en <style> avec le formulaire seulement (clé AUS : rien de plus dans le DOM).
 // rem seulement ; .zp-feld vient de zwillingRegler/premium/stil.js.
 const FELDER_CSS = ".zp-felder{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.5rem}.zp-felder>p{flex-basis:100%;margin:0}";
+// SIGNALE SICHTBAR (18.12) : la place du signal « entscheidung_auftrag » (R4, signalPlan.js) = la ligne de SON dossier ici —
+// un ordre qui attend le Ja, dont l'Einspruch court, ou qui a échoué. Marqué data-signal (le DOM ne change pas clé AUS : l'écran
+// n'est pas rendu).
+const SIGNAL_TYP = "entscheidung_auftrag";
+const SIGNAL_STATUS = Object.freeze(["wartet_ja", "einspruch_frist", "fehler"]);
 const STAND = { erfolgreich: "ok", abgelehnt: "warn", wartet: "ungemessen", rueckgaengig: "ungemessen", ohne_wirkung: "ungemessen", offen: "ungemessen", verworfen: "ungemessen", nicht_gelesen: "ungemessen" };
 
 /** Le client serveur de l'app, chargé au premier appel (comme SelbstFaelle.jsx). */
@@ -113,7 +118,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
               ...(drei ? (({ versprochen, getan, belege }) => [`${tt("Versprochen")}: ${versprochen}`, `${tt("Getan")}: ${getan}`, `${tt("Belegt durch")}: ${belege}`])(dreiFragen(d, mess ? je[d.id] || [] : null)) : []),   // AUDIT §19.3 (clé concept:v2_audit_19_1218, AUS : rien)
             ].filter(Boolean).join(" · ");
             return (
-              <ZpZeile key={d.id} titel={z.objekt} meta={meta} data-dossier={d.id} data-zustand={z.zustand} data-fokus={d.id === fokus ? "ja" : undefined}
+              <ZpZeile key={d.id} titel={z.objekt} meta={meta} data-dossier={d.id} data-zustand={z.zustand} data-signal={SIGNAL_STATUS.includes(z.auftragStatus) ? SIGNAL_TYP : undefined} data-fokus={d.id === fokus ? "ja" : undefined}
                 rechts={(
                   <>
                     <ZpStatus stand={STAND[z.zustand] || "ungemessen"}>{tt(z.text)}</ZpStatus>
