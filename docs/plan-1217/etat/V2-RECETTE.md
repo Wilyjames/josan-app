@@ -18,6 +18,14 @@ Mis à jour : 18.12.2026 ~16:40 UTC (17:40 Berlin) — horloge de la machine
 - zwillingZustand/__tests__/hf1-zeile11-echtzeit-1213.test.js : UTC 9 passed (9) · Berlin 9 passed (9)
 - LOT 2 livré : reprise/v2-recette2-1218 @ aa1b658e71 (entre dans la pose k).
 
+## PRÉSENT — LOT EINSTELLUNG (ordre Chefin 18.12 21:20, lecture seule) : reprise/v2-einstellung-1218 @ c6bb1ec427 (base pose l 7c4663d818) — PRÊT bis envoyé
+- Rien changé en prod. `scripts/einstellung-1218/inventaire.mjs` → EINSTELLUNG-1218.md + einstellung-1218.json + lots SQL (docs/plan-1217/einstellung-1218/) ; `--check` à jour ; état réel = lectures de la coordination (docs/plan-1217/einstellung/, 18.12 21:17).
+- 1 134 clés : 1 087 AN des deux côtés ; 47 pas AN : 13 « aus » posés (décision), lots 1-hotfix 2 · 2-concept 9 · 4-après-l 4 · 5-planspiel 5 ; DANGEREUX 5 ; PAIE 3 ; LOCAL 6 (localStorage).
+- Signaux : 5 sur 105 bloqués par une clé (dans les lots ou en décision). Paramètres : présents, longueurs = défauts ; valeurs de 9 clés et parties ③–⑥ de la sonde demandées à la coordination.
+- Banc einstellung-1218-pglite 8/8 UTC + Berlin.
+
+## PASSÉ (suite) — rejeu pose l préparé sur 657fa6e8c1 (reprise/v2-recette-l-1218 @ 6abab30ad0) ; rouges remontés (sicht-1218 → V2-MZ, warum-c2 → fait dans l, zeit.test sans réponse) ; rejeu sur la tête finale de l reporté après EINSTELLUNG.
+
 ## PRÉSENT — REJEU FINAL sur la pose k EN PROD (84201a787f) : VERT · branche reprise/v2-recette-final-1218
 - Série recette-lauf (86 fichiers par fuseau : 85 V2 dont les *.test.jsx, + hf1) : UTC 1364/1364, Berlin 1364/1364, lignes identiques ; aucun rouge hors grille (keine-paie 164/164, zeit.test 33/33 désormais verts).
 - Grille 68/68 vert ; R34 (r34-ecrans 19/19, r34-maquette 9/9) ; R33 (r33-recette-pglite 4/4). RECETTE.md, geprueft.gen.js (68 cas @84201a787f) et REGISTRE régénérés ; registre --check à jour ; build factice 142 assets, 0 hôte.
@@ -37,6 +45,8 @@ Mis à jour : 18.12.2026 ~16:40 UTC (17:40 Berlin) — horloge de la machine
 ## PASSÉ (suite) — LOT 3 livré : reprise/v2-recette2-1218 @ fb8bfc0a927a (fusionné dans pose-k 77a4fd9070) ; coordination : porten.js corrigé (533fe87f9c, inclus), maEcht.js chez V2-TERRAIN, chiffres_lage_1215 = an en prod.
 
 ## FUTUR
+- EINSTELLUNG : à réception des valeurs des 9 paramètres et des parties ③–⑥ de la sonde → régénérer, PRÊT ter.
+- Rejeu V2 sur la tête finale de la pose l → RECETTE.md + geprueft.gen.js à son sha, PRÊT.
 - LOT 3 PRÊT à la coordination.
 - Après la pose k : grille 68 + R34 + R33 sur la tête fusionnée (UTC + Berlin) → VERT/ROUGE ; rejeux écran/staging R16/R18/R20/R33/R35/R59 quand la coordination les envoie.
 - Rouge hérité zeit.test (garde « modules/v2/ ») = trou T1 (ROUGES) : non touché.

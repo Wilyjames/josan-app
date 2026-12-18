@@ -1,6 +1,6 @@
 # État de la fenêtre B (SESSION B, colonne B) — mis à jour toutes les 10 min
 
-**Mise à jour** : 18.12.2026, 19:46 UTC (pose l : inverse 202300 PRÊT ; série LOT 57-59 en cours ; LOT 60 codé)
+**Mise à jour** : 18.12.2026, 20:32 UTC (LOT 57-59 PRÊT 0a800931b5 ; série LOT 60 en cours)
 **Branches** :
 - `reprise/ablaeufe-katalog-1217` : B1 à LOT 52 (3293bf48d9) ;
 - `reprise/b51-auto-max-1217` : LOT 51 et 51b, partie de pose-1217-i (202000 et 202100 POSÉES en prod, clé auto_max AN) ;
@@ -13,11 +13,11 @@
 - `reprise/b58-pont-plan-1218` : depuis b57 (71a7763f27), LOT 58 ;
 - `reprise/b59-pont-netz-1218` : depuis b58 (ef63301812), LOT 59 ;
 - `reprise/b-garde-paie-k-1218` : depuis pose-1217-k @ ff5f0ed15b, correctif gardes paie PRÊT (5eab72425d) — renommages seuls, aucune garde touchée ; 63 fichiers × UTC + Berlin verts (1108 tests), build 142/400, 0 hôte ; paie (1064 fichiers lohn de src/supabase/scripts) identique à la prod de7348af1b ;
-- `reprise/b59-pont-netz-k-1218` : LOT 57-59 rebasés sur le correctif (aab27aee5a), série 360 fichiers UTC + Berlin en cours ;
+- `reprise/b59-pont-netz-k-1218` : LOT 57-59 rebasés sur le correctif, PRÊT 0a800931b5 — série 349 fichiers × UTC + Berlin verte après classement de stufe-v1 (4 importeurs) et b6bis-wa-leser-garde (plan.js) ; build 142, 0 hôte ;
 - `reprise/b-ablaeufe-1216-1218` : depuis pose-k @ ff5f0ed15b, bancs tests/ablaeufe-1216 (e940e88c79) PRÊT — d2-banc 10/10, katalog-banc 8/8, d2-alt-zuordnung 4/4, dlohn 8/8, vernetzung-banc 7/7 ; D5/D5bis réparés sur `reprise/b-ablaeufe-d1d5-1218` ;
 - `reprise/b-ablaeufe-d1d5-1218` : depuis b-ablaeufe-1216-1218, D5/D5bis (970af80c2d) PRÊT — d5-abdeckung 5/5, d5bis 11/11 ;
 - **RESTE D1 (décision COORD 18.12 : pas maintenant)** : d1-dissection 8/9. La lecture D1 n'a jamais été finie (les lots abwma1, app3, app4 et bestdurch2 n'ont jamais été commités) : environ 80 fichiers (abwesenheit, bestaetigung, durchfuehrung, ma-*) et App.jsx 6746-14248, ≈ 26 000 lignes ; abwesenheit reste fermé. Les 2 petits écarts sont NON corrigés : le moindre changement de D1.json change KATALOG, puis les migrations posées 120300/120500/120600/120700 et domaenen.gen.js. D1.json est aussi décalé de ses entrées (482 gestes contre 488 en régénérant).
-- `reprise/b60-pont-projekte-1218` : LOT 60 pont projekte (26d7098cfa), série à faire ;
+- `reprise/b60-pont-projekte-1218` : LOT 60 pont projekte, + merge 0a800931b5 + classement stufe-v1 (3 importeurs) = 3ccf3d3d32 ; série 468 fichiers × UTC + Berlin en cours ;
 - `reprise/b-l-paie-banc-1218` : depuis pose-1217-l @ 657fa6e8c1, PRÊT 63b960e2fe — inverse 202300 compatible 450000 (c8c496960b, wirkung-paie-pglite 4/4) + ordre NACH de vertretung-pglite (rouge préexistant de l, 24/24) ; gardes paie UTC + Berlin vertes ;
 - `reprise/plan-1217` : seulement ce fichier.
 **Mise en prod** : je n'ai aucun accès. Ce que je sais vient de la coordination : verw était déjà AN en prod ; les lots 45 et 46 sont dans pose-1217-h ; pose-1217-i contient les lots jusqu'au 49. Le reste dépend de ses poses.
