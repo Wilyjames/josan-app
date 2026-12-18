@@ -18,9 +18,13 @@ import { createServer } from "vite";
 import { schluesselSammeln } from "../messung-schalter-manifest.mjs";
 
 const WURZEL = process.cwd();
-const ZIEL = path.join(WURZEL, "docs/plan-1217/audit/NULL-STATT-0.md");
-const WURZELN = ["src/modules/v2/ansicht", "src/modules/planspiel1215/lesen/innen"];
-const PAIE = /lohn|gehalt|abwesenheit|vertretungQuelle|woche\.js/i;
+const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
+// Lot 2 (écrans du jumeau, pupitre) : --wurzeln a,b --dateien x.jsx,y.jsx --ziel docs/…md --titel "…"
+const ZIEL = path.join(WURZEL, arg("--ziel") || "docs/plan-1217/audit/NULL-STATT-0.md");
+const WURZELN = (arg("--wurzeln") || "src/modules/v2/ansicht,src/modules/planspiel1215/lesen/innen").split(",").filter(Boolean);
+const EINZELN = (arg("--dateien") || "").split(",").filter(Boolean);
+const TITEL = arg("--titel") || "écrans V2 et intérieurs du Planspiel";
+const PAIE = /lohn|gehalt|abwesenheit|vertretungQuelle|woche\.js/i;   // écrans de paie : ni rendus ni lus
 
 function dateien(d) {
   return fs.readdirSync(path.join(WURZEL, d), { withFileTypes: true }).flatMap((e) => {
@@ -82,7 +86,7 @@ const PROFILE = [...BUERO, "mitarbeiter"];
 const befunde = new Map();   // clé datei|komponente|wert|kontext → { …, profile: Set }
 const fehler = [];
 let gerendert = 0;
-for (const datei of WURZELN.flatMap(dateien)) {
+for (const datei of [...WURZELN.flatMap(dateien), ...EINZELN.filter((d) => !PAIE.test(d))]) {
   let mod;
   try { mod = await lade(datei); } catch (e) { fehler.push({ datei, komp: "(import)", grund: String(e.message).split("\n")[0].slice(0, 120) }); continue; }
   for (const [name, K] of Object.entries(mod)) {
@@ -107,9 +111,9 @@ const liste = [...befunde.values()].map((b) => ({ ...b, profile: b.profile.size 
 if (process.argv.includes("--json")) { console.log(JSON.stringify({ gerendert, befunde: liste, fehler }, null, 1)); process.exit(0); }
 const zelle = (s) => String(s).replace(/\|/g, "\\|").replace(/\n/g, " ");
 const md = [
-  "# AUDIT « nicht gelesen / nicht gemessen ≠ 0 » — écrans V2 et intérieurs du Planspiel (QUELLEN, 18.12.2026)",
+  `# AUDIT « nicht gelesen / nicht gemessen ≠ 0 » — ${TITEL} (QUELLEN, 18.12.2026)`,
   "",
-  "Généré par `node scripts/quellen-1218/null-statt-0.mjs` : chaque composant exporté rendu en SSR SANS AUCUNE source lue, toutes",
+  `Généré par \`node scripts/quellen-1218/null-statt-0.mjs${process.argv.slice(2).map((a) => (/\s/.test(a) ? ` "${a}"` : ` ${a}`)).join("")}\` : chaque composant`+" exporté rendu en SSR SANS AUCUNE source lue, toutes",
   `les clés « an » (sauf paie), pour ${PROFILE.length} profils (BUERO + mitarbeiter). ${gerendert} rendus.`,
   "Un « 0 » (avec ou sans unité) rendu alors qu'aucune source n'est lue est un DÉFAUT présumé (à relire : un compteur de choses",
   "réellement comptées dans un exemple fixe n'en est pas un) ; « h » au lieu de « Std. » est un défaut d'unité.",
