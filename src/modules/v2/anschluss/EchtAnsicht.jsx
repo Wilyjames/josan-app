@@ -15,7 +15,8 @@ import { tt } from "../../../i18n.js";
 import { V2Stil, NeuMarke, VerdiktChip, VerdiktBlock } from "../ansicht/Teile.jsx";
 import { datenWahl, v2EchteDatenAn } from "./schalter.js";
 import { echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise } from "./echt.js";
-import { QuellenBand, useAppStand, heuteIso, useLeser, Verweigert } from "./QuellenBand.jsx";
+import { QuellenBand, useAppStand, heuteIso, Verweigert } from "./QuellenBand.jsx";
+import { useLeser } from "./leserHook.js";
 import { verdikteSicht, planSicht, doppeltSicht, vergleichSicht, kriseSicht } from "./sicht.js";   // LOT 4e : tout passe par le filtre de droits
 import { MitFortschritt } from "./Fortschritt.jsx";
 
