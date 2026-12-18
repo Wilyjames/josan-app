@@ -81,7 +81,7 @@ UTC 2/4 sur 9896431c89 : fichiers 2790, tests 25794 passed / 21 failed / 125 ski
    ROUGE src/modules/tagesbericht/__tests__/uebergabe-pglite.test.js
 progress : 2026-12-18T17:08:51Z debut UTC 3/4
 ```
-- Tri des rouges, tranche par tranche : docs/plan-1217/C24.md (UTC 1/4 trié : 4 paquets de correction cc48dba94b, 1b3b83ca8f, 826b75b967, 5aedae09e2 ; NOUVELLE migration 20261218100000 écrite ; restent 3 bancs de B).
+- Tri des rouges, tranche par tranche : docs/plan-1217/C24.md (UTC 2/4 trié : paquet 2fc ; UTC 1/4 trié : 4 paquets de correction cc48dba94b, 1b3b83ca8f, 826b75b967, 5aedae09e2 ; NOUVELLE migration 20261218100000 écrite ; restent 3 bancs de B).
 - Les tranches 2–4 tournent sur l'arbre de travail : elles voient déjà ces corrections.
 
 ## FUTUR — dans l'ordre
@@ -91,4 +91,4 @@ progress : 2026-12-18T17:08:51Z debut UTC 3/4
 4. « C LOT 24 PRÊT reprise/c24-garde-f-1217 <sha> » à session_016ocQJatBBaZirdExaWcnyL : UTC, Berlin, build, tableau des rouges restants.
 5. C26 LIVRÉ (b3d060a6f5, message envoyé). Ne pas coder les trous sans accord de la coordination.
 
-_Mis à jour : 2026-12-18T17:17:29Z UTC — 18:17 Berlin_
+_Mis à jour : 2026-12-18T17:18:04Z UTC — 18:18 Berlin_
