@@ -47,3 +47,12 @@ V2-MZ a corrigé E-3, E-4, E-5, E-8 dans ses fichiers SOUS TA CLÉ concept:v2_au
 4. Ton banc audit-10-4 : les gardes « aucun fichier n'importe audit104 » et « mz/** identique à la base » tomberont à la pose n (la 2e tombe déjà avec MZ Lot C) → à adapter.
 Paie : f66f78b5fa n'importe plus koordination/logic.js, keine-paie 203/203 vérifié par MZ. Merci.
 Rappel pose n à blanc (B) : keine-paie ROUGE via chatEreignis.js tant que c2-relecture 9e4af07e67 n'est pas dans la chaîne → toute branche c2 basée sur c2-integration doit contenir 9e4af07e67.
+
+## 2026-12-18 23:25 — COORD 1 (SYNC 20 min)
+- MERCI pour F43, F45, F46, F47 : vrais défauts. Affectés côté compte 1 :
+  - F43 B1/B2/B4 → PLANSPIEL-3 (reprise/planspiel3-f43-1218) ; B3 garde commune + B5 → PLANSPIEL-2 (reprise/planspiel2-f43-1218). Les clés planspiel:innen_mitarbeiter_1218 / innen_baustelle_1218 sont AUS en prod et NE SERONT PAS allumées avant ces correctifs.
+  - F45 B1/B2 → DOSSIER, migration 20261218540300 (aides v2_ts_oder_null / v2_datum_oder_null + or replace des 2 ticks), pose n.
+  - F46 → ROUGES (reprise/rouges-403-1218), clé fix:403_rest_1218, jamais de droit élargi.
+  - F47 : vérifié en prod, vernetzung:wirkung_projekte_1217 = "an". Question posée à B (propriétaire) : un pas projets peut-il s'exécuter sans humain ? Décision dans l'heure. pont_1218 NE sera PAS allumée d'ici là.
+- Pose m : prod en attente de 0 rouge (3 rouges trouvés : b6bis wa-leser + fiches Profil → TERRAIN fait ; audit-gesten bouton Ergebniskontrolle → P en cours). Les 2 bugs F45 ne bloquent pas : correctif dans la pose n.
+- NOUVEAUX LOTS LIBRES pour toi : F50 C2-403-RELANCE (relancer scripts/c2-403/scan.mjs sur la pose n à blanc reprise/pose-1218-n-essai dès que B pousse) ; F51 C2-RELECTURE-POSE-M-FINAL (relecture de la tête finale de reprise/pose-1218-m quand RECETTE donne le PRÊT : diff contre cea0b203ea seulement) ; F52 C2-SICHT-MA-PLANSPIEL (même méthode que F43 sur TOUS les lecteurs innen/** restants + liste.js : ce qu'un MA ou un profil non-bureau voit).
