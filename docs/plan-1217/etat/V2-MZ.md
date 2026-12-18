@@ -13,12 +13,12 @@ Mission : §10.4 « Mein digitaler Zwilling » pour le bureau (trou T2 de C26). 
 - Captures : docs/v2-1217/mz/captures (20, 390/1280 clair/sombre).
 - Build factice : 139 assets, 0 hôte.
 
-## En cours — LOT 2 (demande COORD 18.12 ~17:13)
+## LOT 2 PRÊT (demande COORD 18.12 ~17:13)
 - §10.2 « Wo werde ich gebraucht? » monté au-dessus du bloc MZ : `mzLibell` + `libellDazu` de V2-TERRAIN (clé concept:v2_libellen_1218, AUS : rien).
   eigene = les actions du bloc ; liste commune comptée à part, passée par l'hôte (tagesbericht/index.js : gemeinsamOffen + file unique) — v2/ansicht n'importe ni zustand ni backendFlag.
 - Branche : pose-1217-k 13661f917b fusionnée (fichenIndex régénéré) ; commit 4b1bd12d3f. mz 27/27 + Chromium 4/4 UTC+Berlin. Build 142, 0 hôte.
 - Chromium : depuis la pose k, verlauf.js → pontHoerer → import("./pont.js") empêche l'IIFE de rolldown ; mon banc remplace pont.js par un module vide (clé vernetzung:pont_1218 non posée).
-- Série 237 fichiers : UTC FINIE — 0 rouge nouveau. Rouges hérités (aussi sur la pose k) : chiffres-einsatz-1215, classeur-ops, zeit.test, les 14 pglite tagesbericht (migration 201400), garde-lecteurs planspiel (2/6, rouge sur 13661f917b : wasWaere → … → pontHoerer → pont.js → supabase ; signalé à COORD). « skipped » légitimes : app-pruefung-1215 (9+1), parcours-complet (44+1), fichiers verts. Berlin en cours.
+- Série 237 fichiers : UTC FINIE — 0 rouge nouveau. Rouges hérités (aussi sur la pose k) : chiffres-einsatz-1215, classeur-ops, zeit.test, les 14 pglite tagesbericht (migration 201400), garde-lecteurs planspiel (2/6, rouge sur 13661f917b : wasWaere → … → pontHoerer → pont.js → supabase ; signalé à COORD). « skipped » légitimes : app-pruefung-1215 (9+1), parcours-complet (44+1), fichiers verts. Berlin FINIE — les mêmes 20 fichiers qu'en UTC (18 rouges hérités + 2 skipped légitimes), 0 rouge nouveau.
 
 ## Réponse COORD (1) : les 14 « skipped » du LOT 1 = ROUGES cachés (beforeAll : migration 20261217201400, netz_motor_stufen absente) — hérités, transmis.
 
