@@ -1,3 +1,21 @@
+# LOT gesten (URGENT pose m) + liste : design.klassen et bouton « Innen » (19.12.2026, ~00:00 UTC)
+
+## PASSÉ
+- URGENT : reprise/pose-m-gesten-1218 76a0f941e5 (depuis cea0b203ea) — V2Zwilling.jsx:95, la Ergebniskontrolle non disponible est un
+  <span aria-disabled> (plus de <button> sans geste) ; stil.js:34, le même gris ; bancs d2/suite. audit-gesten 6/6 + 11 bancs zwilling UTC+Berlin.
+- Liste (reprise/p-liste-1218, PLANSPIEL-2 3250f1c3e0 fusionnée) : design.klassen lit liste/stil.js (l.99 complétée + témoin, 207 lignes) ;
+  bouton « Innen » sur une ligne d'Ablauf si ablaufInnen(id) et clé planspiel:ablauf_innen_1218 AN → innen("ablauf.<id 1217>").
+- Bancs UTC + Berlin : liste 30, liste-1218 18, Chromium 8, design.klassen 9, ablauf-innen 8, ablauf-ansicht 5, gardes ×11, baustellen 21, signale 27.
+  Build factice 156, 0 hôte.
+
+## PRÉSENT
+- PRÊT rendus (RECETTE + COORD).
+
+## FUTUR
+- PLANSPIEL : lignes appDaten (couche) et innen.was("ablauf.<id>") → l'intérieur de PLANSPIEL-2.
+
+---
+
 # LOT « LA LISTE SUIT LA KW » + MODE COUCHE (18.12.2026, ~23:25 UTC)
 
 Branche : reprise/p-liste-1218 (pose m 2a5c88e806 fusionnée, sans conflit). Même clé planspiel:liste_1218 (AUS = octet).
