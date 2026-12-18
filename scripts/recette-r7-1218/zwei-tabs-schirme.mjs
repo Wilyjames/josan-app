@@ -3,7 +3,8 @@
 //  la MÊME méthode à deux onglets (R7 B, zwei-tabs.mjs) sur les autres écrans qui écrivent une ressource partagée.
 //   · Fuhrpark › Fahrzeugliste : le même réglage (Auto l/100 km) — A enregistre, puis B qui avait l'écran d'avant ;
 //                               deux Fahrzeuge ajoutés, un par onglet ; le même Fahrzeug renommé dans les deux ;
-//   · Material › Lager & Bestand : deux Artikel ajoutés, un par onglet ; le même Artikel renommé dans les deux.
+//   · Material › Lager & Bestand : deux Artikel ajoutés, un par onglet ; le même Artikel renommé dans les deux ;
+//   · Unterkunft › Unterkünfte : deux Unterkünfte (Häuser) ajoutées, une par onglet.
 //  Juge : zwei-tabs-schirme-pruefung.mjs. Vérité = un onglet ouvert APRÈS les gestes (indépendant de la source).
 //
 //  À SEC (--trocken) : vite DEV en mémoire + le double PostgREST/PGlite de la banque r33 (toutes les migrations),
@@ -18,7 +19,7 @@
 //  COMMANDES :
 //    à sec   : node scripts/recette-r7-1218/zwei-tabs-schirme.mjs --trocken --sortie /tmp/recette-r7-1218/schirme-trocken
 //    staging : node scripts/recette-r7-1218/zwei-tabs-schirme.mjs --sortie /tmp/recette-r7-1218/schirme-staging
-//  Options : --faelle fuhrpark-verbrauch,fuhrpark-zwei-fahrzeuge,fuhrpark-gleiches-fahrzeug,material-zwei-artikel,material-gleicher-artikel
+//  Options : --faelle fuhrpark-verbrauch,fuhrpark-zwei-fahrzeuge,fuhrpark-gleiches-fahrzeug,material-zwei-artikel,material-gleicher-artikel,unterkunft-zwei-haeuser
 //  Code 0 = tout vert ; 1 = un cas pas vert ; 2 = garde ; 3 = variable manquante.
 // ============================================================
 import fs from "node:fs";
@@ -116,13 +117,16 @@ async function anmelden(page, S) {
 }
 
 /** Un onglet neuf sur un écran : le menu `menue` (data-anker menue-eintrag-…), puis la tuile / le volet `anker`. */
-async function schirm(ctx, S, menue, anker) {
+async function schirm(ctx, S, menue, ...anker) {
   const page = await ctx.newPage();
+  page.__fehler = [];
+  page.on("console", (c) => { if (c.type() === "error") page.__fehler.push(c.text().slice(0, 200)); });
+  page.on("pageerror", (e) => page.__fehler.push(String(e.message || e).slice(0, 200)));
   await page.goto(S.base + "/", { waitUntil: "domcontentloaded" });
   await page.waitForSelector(`[data-anker="${menue}"]`, { timeout: 90000 });
   await page.locator(`[data-anker="${menue}"]`).first().click();
   await warte(1500);
-  if (anker) { await page.locator(`[data-anker="${anker}"]`).first().click({ timeout: 30000 }); await warte(1500); }
+  for (const a of anker) { await page.locator(`[data-anker="${a}"]`).first().click({ timeout: 30000 }); await warte(1500); }
   return page;
 }
 const meldungen = (page) => page.evaluate(() => (window.__r7tabs ? window.__r7tabs.meldungen.map((m) => m.t) : [])).catch(() => []);
@@ -132,6 +136,12 @@ async function bild(page, name) { await page.screenshot({ path: path.join(SORTIE
 // ---------- les gestes par écran ----------
 const FUHRPARK = ["menue-eintrag-fzliste", "zentrale.fuhrpark.fzliste"];
 const MATERIAL = ["menue-eintrag-material", "material.bereich-lager"];
+const UNTERKUNFT = ["menue-eintrag-unterkunft", "unterkunft.bereich-bestand", "unterkunft.seg-haeuser"];
+async function hausAnlegen(p, name) {
+  const form = p.locator('[data-anker="unterkunft.haeuser.neu.anlegen"]').locator("xpath=ancestor::*[.//input][1]");
+  await form.locator("input").first().fill(name);
+  await p.locator('[data-anker="unterkunft.haeuser.neu.anlegen"]').click();
+}
 async function verbrauchSetzen(p, wert) {
   const f = p.getByText("Auto l/100 km", { exact: true }).locator("xpath=following::input[1]");
   await f.fill(String(wert));
@@ -173,15 +183,16 @@ async function fall(id, ctx, S, rest) {
     await verbrauchSetzen(a, A); await warte(2500);
     await verbrauchSetzen(b, B); await warte(4000);
     const c = await schirm(ctx, S, ...FUHRPARK);
-    const e = { id, art: "gleich", vorher, tabs: [{ name: "Tab A", text: A, meldungen: await meldungen(a) }, { name: "Tab B", text: B, meldungen: await meldungen(b) }], danach: { wert: await verbrauchLesen(c) } };
+    const e = { id, art: "gleich", vorher, tabs: [{ name: "Tab A", text: A, meldungen: await meldungen(a), konsole: a.__fehler.slice(0, 5) }, { name: "Tab B", text: B, meldungen: await meldungen(b), konsole: b.__fehler.slice(0, 5) }], danach: { wert: await verbrauchLesen(c) } };
     await bild(a, id + "-a"); await bild(b, id + "-b"); await bild(c, id + "-danach");
     for (const p of [a, b, c]) await p.close();
     return e;
   }
-  if (id === "fuhrpark-zwei-fahrzeuge" || id === "material-zwei-artikel") {
-    const F = id.startsWith("fuhrpark") ? FUHRPARK : MATERIAL;
-    const anlegen = id.startsWith("fuhrpark") ? fahrzeugAnlegen : artikelAnlegen;
-    const A = id.startsWith("fuhrpark") ? `${MARKE}-A${s}` : `${MARKE} Artikel A ${s}`, B = id.startsWith("fuhrpark") ? `${MARKE}-B${s}` : `${MARKE} Artikel B ${s}`;
+  if (id === "fuhrpark-zwei-fahrzeuge" || id === "material-zwei-artikel" || id === "unterkunft-zwei-haeuser") {
+    const art = id.split("-")[0];
+    const F = { fuhrpark: FUHRPARK, material: MATERIAL, unterkunft: UNTERKUNFT }[art];
+    const anlegen = { fuhrpark: fahrzeugAnlegen, material: artikelAnlegen, unterkunft: hausAnlegen }[art];
+    const A = art === "fuhrpark" ? `${MARKE}-A${s}` : `${MARKE} ${art === "material" ? "Artikel" : "Haus"} A ${s}`, B = art === "fuhrpark" ? `${MARKE}-B${s}` : `${MARKE} ${art === "material" ? "Artikel" : "Haus"} B ${s}`;
     const a = await schirm(ctx, S, ...F), b = await schirm(ctx, S, ...F);
     await anlegen(a, A); await warte(2500);
     await anlegen(b, B); await warte(4000);       // B avait la liste d'avant
@@ -206,7 +217,9 @@ async function fall(id, ctx, S, rest) {
     const c = await schirm(ctx, S, ...F);
     const t = await text(c);
     rest.eintraege.push(...[N, A, B].filter((x) => t.includes(x)).map((x) => ({ schirm: F, x })));
-    const e = { id, art: "gleich", tabs: [{ name: "Tab A", text: A, meldungen: await meldungen(a) }, { name: "Tab B", text: B, meldungen: await meldungen(b) }],
+    const offen = async (p) => (fz ? p.getByRole("button", { name: "Fahrzeug speichern" }) : p.locator('[data-anker="material-artikel-anlegen"]')).first().isVisible().catch(() => false);
+    const tab = async (name, p, x) => ({ name, text: x, meldungen: await meldungen(p), formularOffen: await offen(p), konsole: p.__fehler.slice(0, 5) });
+    const e = { id, art: "gleich", tabs: [await tab("Tab A", a, A), await tab("Tab B", b, B)],
       danach: { sichtbar: [A, B].filter((x) => t.includes(x)) }, altNochDa: t.includes(N) };
     await bild(a, id + "-a"); await bild(b, id + "-b"); await bild(c, id + "-danach");
     for (const p of [a, b, c]) await p.close();

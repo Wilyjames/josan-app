@@ -28,6 +28,7 @@ export const FAELLE = Object.freeze([
   { id: "fuhrpark-zwei-fahrzeuge", schirm: "Fuhrpark › Fahrzeugliste", art: "getrennt", cas: "deux Fahrzeuge ajoutés, un par onglet, sur la même liste" },
   { id: "fuhrpark-gleiches-fahrzeug", schirm: "Fuhrpark › Fahrzeugliste", art: "gleich", cas: "le même Fahrzeug renommé (Kennzeichen) : A enregistre, puis B qui avait l'écran d'avant" },
   { id: "material-zwei-artikel", schirm: "Material › Lager & Bestand", art: "getrennt", cas: "deux Artikel ajoutés, un par onglet, sur le même lager" },
+  { id: "unterkunft-zwei-haeuser", schirm: "Unterkunft › Unterkünfte", art: "getrennt", cas: "deux Unterkünfte ajoutées, une par onglet" },
   { id: "material-gleicher-artikel", schirm: "Material › Lager & Bestand", art: "gleich", cas: "le même Artikel renommé : A enregistre, puis B qui avait l'écran d'avant" },
 ]);
 
@@ -63,6 +64,8 @@ export function urteilFall(e) {
     return r(false, "rot", `STILLER VERLUST: gespeichert „${wert}“ — kein Tab-Wert, ${tabs.filter((t) => !sagt(t)).map((t) => t.name).join(", ")} ohne Meldung.`);
   }
   const still = verlierer.filter((t) => !sagt(t));
+  const haengt = still.filter((t) => t.formularOffen === true);   // l'enregistrement n'a rien fait : le formulaire garde le texte, sans un mot
+  if (still.length && haengt.length === still.length) return r(false, "gelb", `OHNE WIRKUNG, OHNE HINWEIS: ${haengt.map((t) => t.name).join(", ")} — „Speichern“ lässt das Formular mit „${haengt[0].text}“ offen, nichts gespeichert, keine Meldung (gespeichert: „${wert}“).`);
   if (still.length) return r(false, "rot", `STILLER VERLUST: ${still.map((t) => t.name).join(", ")} — „${still[0].text}“ überschrieben/verworfen ohne Meldung (gespeichert: „${wert}“).`);
   return r(true, "gruen", `Ein Effekt (${gewinner.map((t) => t.name).join(", ")})${verlierer.length ? `; ${verlierer.map((t) => t.name).join(", ")} sieht den Konflikt` : ""}.`);
 }
