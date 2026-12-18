@@ -114,6 +114,7 @@ function Inhalt({ porten, nurLesen }) {
                     <span className="v2e-chip" data-v2s-modus={z.gestoppt ? "gestoppt" : z.modus || ""}>{z.wirksam != null ? `${tt("Stufe")} ${z.wirksam}` : tt("Stufe nicht gelesen")}{z.gestoppt ? ` · ${tt("gestoppt")}` : z.modusText ? ` · ${tt(z.modusText)}` : ""}</span>
                   </span>
                   {vt ? <small className="v2e-leise">{tt(vt)}</small> : null}
+                  {z.hinweis ? <small className="v2e-leise" data-v2s-hinweis="">{tt(z.hinweis)}</small> : null}
                 </div>
                 {SPALTEN.map((sp) => <Zahl key={sp.key} n={z[sp.key]} von={sp.key === "losgeschickt" ? null : z.losgeschickt} spalte={sp} />)}
                 <div data-v2s-tat="">
@@ -144,7 +145,7 @@ function Inhalt({ porten, nurLesen }) {
         ) : null}
 
         <p className="v2e-leise" data-v2s-quelle="">
-          <span>{tt("Quelle: die Spuren des Servers (Abläufe, Planung, Mitarbeiter & Baustelle, Kommunikation).")}</span>
+          <span>{tt("Quelle: die Spuren des Servers (Abläufe, Planung, Mitarbeiter & Baustelle, Kommunikation, Verwaltung, Ressourcen).")}</span>
           <span>{tt("Ohne Spur: „nicht gemessen“, nie 0. Lohn wird nie gelesen.")}</span>
         </p>
       </div>

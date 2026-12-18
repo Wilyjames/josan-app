@@ -30,7 +30,9 @@ const FAELLE = (tage) => ({ tage, von: "2026-12-18", bis: "2026-12-18", bereiche
   ablaeufe: tage === 1 ? { losgeschickt: 12, versuche: 15, beantwortet: 6, geschlossen: 4 } : { losgeschickt: 41, versuche: 57, beantwortet: 30, geschlossen: 22 },
   planung: { losgeschickt: tage === 1 ? 1 : 3, versuche: tage === 1 ? 5 : 19, beantwortet: null, geschlossen: null },
   terrain: { losgeschickt: tage === 1 ? 9 : 44, versuche: tage === 1 ? 9 : 44, beantwortet: null, geschlossen: null },
-  kommunikation: { losgeschickt: tage === 1 ? 2 : 8, versuche: tage === 1 ? 6 : 21, beantwortet: null, geschlossen: tage === 1 ? 1 : 5 } } });
+  kommunikation: { losgeschickt: tage === 1 ? 3 : 8, versuche: tage === 1 ? 6 : 21, beantwortet: tage === 1 ? 1 : 4, geschlossen: tage === 1 ? 2 : 6 },
+  konformitaet: { losgeschickt: tage === 1 ? 2 : 3, versuche: tage === 1 ? 2 : 3, beantwortet: tage === 1 ? 1 : 3, geschlossen: null },
+  ressourcen: { losgeschickt: tage === 1 ? 2 : 6, versuche: tage === 1 ? 3 : 9, beantwortet: null, geschlossen: null } } });
 const bank = (darf) => { const d = JSON.parse(JSON.stringify({ ...SEITE, darf })); window.__gesetzt = []; window.__tage = [];
   return { lesen: async () => JSON.parse(JSON.stringify(d)), faelle: async (t) => { window.__tage.push(t); return FAELLE(t); },
     setzen: async ({ stufe, bereich }) => { window.__gesetzt.push({ stufe, bereich }); const b = d.bereiche.find((x) => x.bereich === bereich); const vorher = b.stufe; b.stufe = stufe; b.wirksam = stufe == null ? d.global : stufe; return { bereich, stufe, vorher }; } }; };
@@ -85,8 +87,12 @@ describe("V2-SELBST · Fälle je Bereich dans Chromium (clés AN)", () => {
       expect(ab).toMatch(/12 Fälle/); expect(ab).toMatch(/6 von 12/); expect(ab).toMatch(/4 von 12/); expect(ab).toContain("15 Versuche in 12 Fällen");
       expect(await page.locator(Z("leistung")).innerText()).toContain("nicht gemessen");
       expect(await page.locator(Z("leistung")).innerText()).not.toMatch(/\b0\b/);
-      expect(await page.locator("[data-v2s-summe]").innerText()).toMatch(/24[\s\S]*Fälle/);
-      expect(await page.locator("[data-v2s-summe]").innerText(), `${wo} : « von N » = les seuls dossiers suivis`).toMatch(/6\s+von 12 Fällen[\s\S]*5\s+von 14 Fällen/);
+      expect(await page.locator(Z("leistung")).innerText(), `${wo} : LOT 2, ce qui manque est dit`).toContain("Kein eigener Autopilot in diesem Bereich");
+      expect(await page.locator(Z("konformitaet")).innerText()).toMatch(/2 Fälle[\s\S]*1 von 2/);
+      expect(await page.locator(Z("ressourcen")).innerText()).toMatch(/2 Fälle[\s\S]*3 Versuche in 2 Fällen|3 Versuche in 2 Fällen[\s\S]*2 Fälle/);
+      expect(await page.locator(Z("kommunikation")).innerText()).toMatch(/1 von 3[\s\S]*2 von 3/);
+      expect(await page.locator("[data-v2s-summe]").innerText()).toMatch(/29[\s\S]*Fälle/);
+      expect(await page.locator("[data-v2s-summe]").innerText(), `${wo} : « von N » = les seuls dossiers suivis`).toMatch(/8\s+von 17 Fällen[\s\S]*6\s+von 15 Fällen/);
       expect(await page.evaluate(breitOk), `${wo} : pas de défilement en largeur`).toSatisfy(([a, b]) => a <= b);
       await knipsen(page, `selbst-faelle-${wo}`);
       // ⑤ exclus, sans bouton

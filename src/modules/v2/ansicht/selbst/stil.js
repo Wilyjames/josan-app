@@ -16,7 +16,7 @@ export const V2S_CSS = `
 .v2e[data-v2s] [data-v2s-summe]>div[data-stufe=geschlossen]{border-color:color-mix(in oklab,var(--akzent) 55%,var(--linie-weich));background:color-mix(in oklab,var(--akzent) 9%,var(--grund))}
 .v2e[data-v2s] [data-v2s-summe] b{font-size:var(--fs-2xl,var(--fs-xl));font-weight:750;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--tinte)}
 .v2e[data-v2s] [data-v2s-summe] b{grid-row:1/3;grid-column:2;align-self:center}
-@container v2e (min-width:40rem){.v2e[data-v2s] [data-v2s-summe]>div{display:flex;flex-direction:column}}
+@container v2e (min-width:40rem){.v2e[data-v2s] [data-v2s-summe]>div{display:flex;flex-direction:column}.v2e[data-v2s] [data-v2s-summe] b{align-self:flex-start}}
 .v2e[data-v2s] [data-v2s-summe] small{font-size:var(--fs-xs);color:var(--tx-muted);overflow-wrap:anywhere}
 .v2e[data-v2s] [data-v2s-liste]{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
 .v2e[data-v2s] [data-v2s-zeile]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"n n t" "a b c";gap:.5rem .625rem;padding:.875rem 0;border-top:1px solid var(--linie-weich)}
@@ -27,6 +27,7 @@ export const V2S_CSS = `
 .v2e[data-v2s] [data-v2s-zeile][data-gestoppt]{background:linear-gradient(90deg,color-mix(in oklab,var(--st-gefahr) 6%,transparent),transparent 70%)}
 .v2e[data-v2s] [data-v2s-zeile][data-ausgeschlossen] b{color:var(--tx-muted)}
 .v2e[data-v2s] [data-v2s-name]{display:flex;flex-direction:column;gap:.1875rem;min-width:0}
+.v2e[data-v2s] [data-v2s-hinweis]{font-size:var(--fs-xs);line-height:1.4;max-width:34rem}
 .v2e[data-v2s] [data-v2s-name] b{font-size:var(--fs-md);font-weight:700;color:var(--tinte)}
 .v2e[data-v2s] [data-v2s-zahl]{display:flex;flex-direction:column;gap:.25rem;min-width:0}
 .v2e[data-v2s] [data-v2s-zahl] span[data-v2s-etikett]{font-size:var(--fs-xs);line-height:1.25;color:var(--tx-muted);min-height:2.5em}

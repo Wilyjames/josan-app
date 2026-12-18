@@ -16,7 +16,7 @@ import { V2_ECRAN_SELBST } from "../../schalter.js";
 import { V2Selbst } from "../../V2Selbst.jsx";
 import { V2_SELBST_FAELLE, selbstFaelleAn } from "../schalter.js";
 import { faellePorten } from "../porten.js";
-import { faelleLesen, faelleZeilen, bereichLesen, zahlText, versucheText, anteil, stoppPlan, REIHE, SPALTEN } from "../faelle.js";
+import { faelleLesen, faelleZeilen, bereichLesen, zahlText, versucheText, anteil, stoppPlan, REIHE, SPALTEN, HINWEIS } from "../faelle.js";
 import { SelbstFaelle } from "../SelbstFaelle.jsx";
 import { V2S_CSS } from "../stil.js";
 
@@ -80,6 +80,16 @@ describe("le modèle", () => {
     const m = faelleZeilen(SEITE, faelleLesen(FAELLE));
     expect(stoppPlan(m.zeilen.find((z) => z.bereich === "terrain"))).toEqual({ stufe: 1, bereich: "terrain", art: "stopp", vorher: 4 });
     expect(stoppPlan(m.zeilen.find((z) => z.bereich === "kommunikation"))).toEqual({ stufe: null, bereich: "kommunikation", art: "starten" });
+  });
+});
+
+describe("LOT 2 · ce qui est compté, ce qui manque", () => {
+  it("chaque domaine dit sa source ; Leistungsnachweise : pas d'autopilote propre ; jamais « 0 » écrit", () => {
+    const m = faelleZeilen(SEITE, faelleLesen(FAELLE));
+    for (const z of m.zeilen) expect(z.hinweis, z.bereich).toBe(HINWEIS[z.bereich]);
+    expect(HINWEIS.leistung).toMatch(/^Kein eigener Autopilot/);
+    expect(HINWEIS.konformitaet).toMatch(/Sicherheitsrisiko/);
+    for (const t of Object.values(HINWEIS)) expect(t).not.toMatch(/\b0\b/);
   });
 });
 
