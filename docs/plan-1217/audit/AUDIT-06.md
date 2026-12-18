@@ -17,7 +17,7 @@ Les sections getestet / aktiviert ne sont pas modifiées (§0bis.3) : leurs éca
 
 | Classe | Nombre | Corrigés ici | Signalés |
 |---|---:|---:|---:|
-| OUBLI | 1 | 0 | 1 (A06-7, section 6.6 getestet) |
+| OUBLI | 1 | 1 (A06-7, PRÊT 2, ajout sans toucher `angleichen`) | 0 |
 | ERREUR | 1 | 1 (A06-1) | 0 |
 | MANQUE | 6 | 3 (A06-2, A06-3, A06-4) | 3 (A06-5 aktiviert, A06-6 getestet, A06-8 écran compte 1) |
 | LANGUE | 0 | — | — |
@@ -100,7 +100,7 @@ Aucun moteur activé modifié (`zahlen`, `l0`, `seg` : même sortie qu'avant). A
 | Geste 1 : fenêtres explicites, dates résolues dans le fuseau de Josan | `l0`:98 `fenster` (Europe/Berlin, texte) ; `zahlen`:173 `angleichen.basis` | conforme |
 | Geste 2 : même périmètre = dates communes, **mêmes sites, mêmes états d'annulation, même version du plan, dernier maillon mesurable commun** ; source absente → dire ce qui manque | `zahlen`:173 ne recoupe que l'identité des Schichten ; `l0`:104 `gleicheBasis` ne compare que les dates | **MANQUE A06-6 — signalé** (section getestet) |
 | Geste 3 : reliquat ventilé (corrections tardives, fenêtres, états exclus, arrondis, sans identité), jamais forcé | `ent`:162–172 `REST_GRUENDE`, `restErklaeren` | conforme |
-| Exemple : « 72 h attestées sur 80 h mesurables, soit 90 %. Mesure disponible pour 80 % du plan. 20 h restent sans mesure » ; part prouvée du plan entier 72 % | aucune fonction ne produit ces trois chiffres ensemble (recherche « messbar », « ohne Messung » : rien) | **OUBLI A06-7 — signalé** (section getestet) |
+| Exemple : « 72 h attestées sur 80 h mesurables, soit 90 %. Mesure disponible pour 80 % du plan. 20 h restent sans mesure » ; part prouvée du plan entier 72 % | aucune fonction ne produit ces trois chiffres ensemble (recherche « messbar », « ohne Messung » : rien) | **OUBLI A06-7 — corrigé (PRÊT 2)** : `w06` `messbarkeitSatz` (ajout ; `zahlen` `angleichen` inchangé) |
 
 ## 6.7 · Heures distinctes sans effacer le travail de chaque service
 
@@ -125,6 +125,11 @@ Recherche de mots français dans les textes d'interface de `zahlen`, `lage`, `se
 
 - **A06-5 (6.5, aktiviert)** — `zeit/zahlen.js` `fristStand` : écrire la date d'échéance dans le texte rouge (« überfällig seit 14.12. · zuständig: … ») et ne passer au rouge qu'avec une date connue. Le moteur zeit est aktiviert : à faire sous une clé, avec un banc « même sortie clé AUS ».
 - **A06-6 (6.6, getestet)** — « Même périmètre » : recouper aussi sites, états d'annulation, version du plan et dernier maillon commun ; dire la source absente.
-- **A06-7 (6.6, getestet)** — la phrase de l'exemple (attestées / mesurables / part du plan mesurée / sans mesure ; part prouvée du plan entier).
 - **A06-8 (6.7)** — écran du détail « au clic » : brancher `distinkteStunden` (branche c2-chiffres) dans l'écran Warum/Dossier (zone `src/modules/v2/ansicht/warum/**`).
-- Brancher `bedarfsDeckungLuecke` (A06-3) dans `kennzahlenTafel` / V2Tafel à la fusion de `c2-chiffres` et `c2-maquette` (non fait ici pour ne pas modifier un écran déjà validé contre la maquette).
+
+## PRÊT 2 (demandé par la COORDINATION 2)
+- `origin/reprise/c2-maquette-1219` (@1f6d900660, qui contient c2-chiffres et V2Tafel) fusionnée ; générés refaits par leurs scripts.
+- A06-3 branché à l'écran : `ansicht/tafel/tafelWelt.js` `tafelBild(quelle, { luecke })`, `V2Tafel.jsx` passe `luecke = v2Wahrheit06An()`.
+  Clé AUS → `tafelBild` et le HTML de V2Tafel identiques (banc `audit06-1219.test.js`). `modell/tafel64.js` inchangé.
+- A06-7 corrigé : `w06` `messbarkeitSatz`.
+- Bancs rejoués : `audit06-1219`, `ansicht/tafel/__tests__/tafel-1219`, `ansicht/__tests__/c2-maquette-tafel` — UTC et Europe/Berlin, 0 rouge.

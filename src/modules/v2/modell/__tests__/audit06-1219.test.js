@@ -8,12 +8,18 @@ import { describe, it, expect } from "vitest";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve, join, relative } from "node:path";
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { messwertVoll62, gewinnMarginalVoll, bedarfsDeckungLuecke, verlustMitKorrekturen } from "../wahrheit06.js";
+import { createElement as h } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { messwertVoll62, gewinnMarginalVoll, bedarfsDeckungLuecke, verlustMitKorrekturen, messbarkeitSatz } from "../wahrheit06.js";
 import { V2_WAHRHEIT06, v2Wahrheit06An } from "../wahrheit06Schalter.js";
 import { messwertVoll } from "../messung.js";
 import { gewinnMarginal, bedarfsDeckung } from "../../zeit/zahlen.js";
 import { berlinMinuten } from "../../kern/zeit.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
+import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+import { tafelBild } from "../../ansicht/tafel/tafelWelt.js";
+import { TafelAnsicht, V2Tafel } from "../../ansicht/tafel/V2Tafel.jsx";
+import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "../../ansicht/lage/kopie.js";
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const MODELL = resolve(HIER, ".."), V2 = resolve(MODELL, ".."), SRC = resolve(V2, "../..");
@@ -85,6 +91,46 @@ describe("concept 6.4 · A06-4 : perte établie, corrections conservées", () =>
   });
 });
 
+describe("concept 6.6 · A06-7 : la phrase de l'exemple 100 / 80 / 72", () => {
+  it("72 Std. belegt von 80 Std. messbar · 90 % · Messung für 80 % · 20 Std. ohne Messung · 72 % am ganzen Plan · 8 Std. Abgleich offen", () => {
+    const m = messbarkeitSatz({ planStunden: 100, messbarStunden: 80, belegtStunden: 72 });
+    expect([m.belegtVonMessbar, m.messbarAmPlan, m.belegtAmPlan, m.ohneMessung, m.abgleichOffen]).toEqual(["90 %", "80 %", "72 %", 20, 8]);
+    expect(m.text).toBe("72 Std. belegt von 80 Std. messbar, also 90 %. Messung für 80 % des Plans vorhanden. 20 Std. bleiben ohne Messung. "
+      + "Belegt am ganzen Plan: 72 %. 8 Std. messbar ohne Beleg: Abgleich offen, noch kein Verlust.");
+  });
+  it("non lu → « nicht gemessen » ; incohérent → « widersprüchlich », jamais un pourcentage", () => {
+    expect(messbarkeitSatz({ planStunden: 100, messbarStunden: 80 }).zustand).toBe("nicht_gemessen");
+    expect(messbarkeitSatz({ planStunden: 100, messbarStunden: 70, belegtStunden: 72 }).text).toBe("widersprüchlich: 72 Std. belegt, 70 Std. messbar, 100 Std. Plan");
+  });
+});
+
+describe("concept 6.4 · A06-3 à l'écran V2Tafel (clé concept:v2_wahrheit06_1219)", () => {
+  const KOPIE = () => ({ verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND, quellen: {} });
+  const karte = (k) => schalterLeserSetzen(() => k);
+  const html = () => renderToStaticMarkup(h(V2Tafel));
+  it("clé AUS (absente, « AN », « true ») : tafelBild et le rendu de V2Tafel identiques à l'appel sans option", () => {
+    const ohne = JSON.stringify(tafelBild(KOPIE()));
+    expect(JSON.stringify(tafelBild(KOPIE(), { luecke: false }))).toBe(ohne);
+    const ref = renderToStaticMarkup(h(TafelAnsicht, { bild: tafelBild(KOPIE()) }));
+    try {
+      for (const k of [{}, { "concept:v2_wahrheit06_1219": "AN" }, { "concept:v2_wahrheit06_1219": "true" }]) { karte(k); expect(html()).toBe(ref); }
+    } finally { schalterLeserSetzen(null); }
+  });
+  it("clé AN : la ligne Bedarfsdeckung dit aussi la couverture manquante ; rien d'autre ne change", () => {
+    const a = tafelBild(KOPIE()), b = tafelBild(KOPIE(), { luecke: true });
+    const za = a.zeilen.find((z) => z.key === "bedarf"), zb = b.zeilen.find((z) => z.key === "bedarf");
+    expect(zb.satz.startsWith(`${za.satz} · fehlende Deckung: `)).toBe(true);
+    expect(zb.satz).toMatch(/fehlende Deckung: [\d,]+ Std\.$/);
+    expect(b.prozente.find((z) => z.key === "bedarf").satz).toBe(zb.satz);
+    expect(b.zeilen.filter((z) => z.key !== "bedarf")).toEqual(a.zeilen.filter((z) => z.key !== "bedarf"));
+    try { karte({ "concept:v2_wahrheit06_1219": "an" }); expect(html()).toContain("fehlende Deckung: "); } finally { schalterLeserSetzen(null); }
+  });
+  it("source non lue → la ligne reste « nicht gelesen », rien n'est ajouté", () => {
+    const b = tafelBild({ verdikte: [], kopie: true, jetzt: KOPIE_JETZT }, { luecke: true });
+    expect(b.zeilen.find((z) => z.key === "bedarf").satz).not.toContain("fehlende Deckung");
+  });
+});
+
 describe("clé concept:v2_wahrheit06_1219 AUS : app identique à l'octet, module pur", () => {
   const alle = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? alle(p) : [p]; });
   it("AUS par défaut ; fiche avec « Profil », « Empfehlung: an », Lohn/Projekte manuell", () => {
@@ -95,9 +141,12 @@ describe("clé concept:v2_wahrheit06_1219 AUS : app identique à l'octet, module
     expect(f).toContain("Empfehlung: an");
     expect(f).toContain("Lohn/Projekte : manuell, auf Wunsch des Chefs");
   });
-  it("aucun fichier de l'app (hors bancs) n'importe wahrheit06", () => {
+  it("seul l'écran V2Tafel (déjà derrière ses deux clés) importe wahrheit06, et seulement via v2Wahrheit06An()", () => {
     const code = alle(SRC).filter((p) => /\.(jsx?|mjs)$/.test(p) && !/__tests__/.test(p) && !/\/modell\/wahrheit06(Schalter)?\.js$/.test(p));
-    expect(code.filter((p) => readFileSync(p, "utf8").includes("wahrheit06")).map((p) => relative(SRC, p))).toEqual([]);
+    expect(code.filter((p) => readFileSync(p, "utf8").includes("wahrheit06")).map((p) => relative(SRC, p)).sort())
+      .toEqual(["modules/v2/ansicht/tafel/V2Tafel.jsx", "modules/v2/ansicht/tafel/tafelWelt.js"]);
+    expect(readFileSync(join(V2, "ansicht/tafel/V2Tafel.jsx"), "utf8")).toContain("tafelBild(quelle, { luecke })");
+    expect(readFileSync(join(V2, "ansicht/tafel/V2Tafel.jsx"), "utf8")).toContain("const luecke = v2Wahrheit06An();");
   });
   it("pur : aucun réseau, stockage, supabase ; aucun fichier de paie atteint", () => {
     const r = reinheit(join(MODELL, "wahrheit06.js"), { erlaubtUnter: V2 });

@@ -9,11 +9,16 @@
 //   · A06-3 (6.4, MANQUE) bedarfsDeckungLuecke : sans source indépendante, « Basis Plan » ET la couverture manquante en Std.
 //   · A06-4 (6.4, MANQUE) verlustMitKorrekturen : « Perte établie … Conserver les corrections » — l'état courant compte,
 //     chaque correction reste listée.
+//   · A06-7 (6.6, OUBLI) messbarkeitSatz : la phrase de l'exemple fictif « 72 h attestées sur 80 h mesurables, soit 90 %.
+//     Mesure disponible pour 80 % du plan. 20 h restent sans mesure » + part prouvée du plan entier (72 %) + les 8 h
+//     mesurables sans preuve dites « Abgleich offen », jamais une perte. (Ajout : zeit/zahlen.js `angleichen` inchangé.)
 //  Clé : concept:v2_wahrheit06_1219 (modell/wahrheit06Schalter.js), livrée AUS ; ce module est PUR et ne la lit pas.
-//  PUR : importe seulement zeit/zahlen.js et modell/messung.js. Aucune horloge, aucun montant de paie.
+//  PUR : importe seulement zeit/zahlen.js, modell/messung.js et l0/messung.js. Aucune horloge, aucun montant de paie.
+//  Branché (A06-3) : ansicht/tafel/tafelWelt.js `tafelBild(quelle, { luecke })`, luecke = v2Wahrheit06An() dans V2Tafel.jsx.
 // ============================================================
 import { gewinnMarginal, bedarfsDeckung, verlustFestgestellt } from "../zeit/zahlen.js";
 import { messwertVoll } from "./messung.js";
+import { messwert, anteil } from "../l0/messung.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -90,4 +95,28 @@ export function verlustMitKorrekturen(einheiten = []) {
   const r = verlustFestgestellt(aktuell);
   const n = korrekturen.length;
   return { ...r, korrekturen, text: `${r.text} · ${n} ${n === 1 ? "Korrektur" : "Korrekturen"} erhalten` };
+}
+
+// ------------------------------------------------------------
+//  A06-7 · 6.6 : la phrase de l'exemple (plan, mesurable, attesté)
+// ------------------------------------------------------------
+/**
+ * @param o { planStunden, messbarStunden, belegtStunden } — belegt ≤ messbar ≤ plan, sinon « widersprüchlich ».
+ * @returns { zustand, belegtVonMessbar, messbarAmPlan, belegtAmPlan (textes de quote), ohneMessung, abgleichOffen, text }
+ */
+export function messbarkeitSatz({ planStunden, messbarStunden, belegtStunden } = {}) {
+  const P = planStunden, M = messbarStunden, B = belegtStunden;
+  if (![P, M, B].every(zahl)) return { zustand: "nicht_gemessen", text: "nicht gemessen: Plan, messbare oder belegte Stunden nicht gelesen" };
+  if (B < 0 || M < B || P < M) return { zustand: "widerspruch", text: `widersprüchlich: ${de(B)} Std. belegt, ${de(M)} Std. messbar, ${de(P)} Std. Plan` };
+  const h = (w) => messwert({ wert: w, einheit: "Std." });
+  const q = (z, n) => anteil(h(z), h(n), { bedarfFestgestellt: true }).text;
+  const ohneMessung = R1(P - M), abgleichOffen = R1(M - B);
+  const teile = [
+    `${de(B)} Std. belegt von ${de(M)} Std. messbar, also ${q(B, M)}.`,
+    `Messung für ${q(M, P)} des Plans vorhanden.`,
+    `${de(ohneMessung)} Std. bleiben ohne Messung.`,
+    `Belegt am ganzen Plan: ${q(B, P)}.`,
+  ];
+  if (abgleichOffen > 0) teile.push(`${de(abgleichOffen)} Std. messbar ohne Beleg: Abgleich offen, noch kein Verlust.`);
+  return { zustand: "gemessen", belegtVonMessbar: q(B, M), messbarAmPlan: q(M, P), belegtAmPlan: q(B, P), ohneMessung, abgleichOffen, text: teile.join(" ") };
 }
