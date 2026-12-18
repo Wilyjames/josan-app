@@ -7,11 +7,13 @@ import { describe, it, expect, beforeEach, afterAll } from "vitest";
 import { resolve, join, sep } from "node:path";
 import { readdirSync, readFileSync } from "node:fs";
 import { v1v2Vergleichen, MOTIVE, NICHT } from "../vergleich.js";
-import { vergleichEcht } from "../echt.js";
+import { vergleichEcht as ausLauf } from "../echt.js";
 import { V2_VERGLEICH_SCHALTER, v2VergleichAn } from "../schalter.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
 import { echtStand } from "../../anschluss/__tests__/_echtWelt.js";
 import { lauf, echteVerdikte, _laufLeeren } from "../../anschluss/echt.js";
+// L'appelant réel est un lecteur LAUF_LESER de l'anschluss (sicht-1218 ④) : il passe lauf() et echteVerdikte() — ici le banc joue ce rôle.
+const vergleichEcht = (S, o) => (S ? ausLauf(lauf(S, o), echteVerdikte(S, o)) : ausLauf(null));
 import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../anschluss/werkzeugTor.js";
 import { wochePruefen } from "../../../einsatzsteuerung/wochePruefen.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
