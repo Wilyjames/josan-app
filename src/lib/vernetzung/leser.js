@@ -14,7 +14,7 @@
 //  Fichier PUR sauf la lecture de la carte des clés (schalterKarte.js, lui-même pur) et la RPC de lecture V3 (import dynamique).
 // ============================================================
 import { schalterAn } from "../schalterKarte.js";
-import { VERNETZUNG_SCHALTER, QUELLE_TEXT, STUFE_MAX, stufeFuer, netzDeckel } from "./stufe.js";   // LOT 56 : le pont n'est plus importé ici (ROUGES 1218, lecteur pur : pontHoerer.js → import("./pont.js") → supabase) ; backendFlag.konfigSetzen l'appelle
+import { VERNETZUNG_SCHALTER, QUELLE_TEXT, STUFE_MAX, stufeFuer, netzDeckel } from "./stufe.js";   // LOT 56 : le pont n'est plus importé ici (ROUGES 1218, lecteur pur : pontHoerer.js charge pont.js qui tire supabase) ; backendFlag.konfigSetzen l'appelle
 
 export const LESER_SCHALTER = "vernetzung:leser_1217";
 export const SCHUTZ_SCHALTER = "vernetzung:schutz_regler_1217";   // V3
