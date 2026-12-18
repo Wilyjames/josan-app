@@ -71,6 +71,26 @@ export function namenRegel(profil, { selbst = null, mitarbeiter = null } = {}) {
   };
 }
 
+/**
+ * QUI SE VOIT (C2-SICHT-MA M1–M9, ordre COORD 19.12) — UNE fois, ici : un filtre `(maId) => bool` pour les objets et les liens
+ * qui portent une personne.
+ *  · profil du BUREAU (BUERO) → tout ;
+ *  · Mitarbeiter avec `selbst` → lui seul (par id : un homonyme n'est pas lui) ;
+ *  · sinon → personne.
+ * Chaque lecteur l'appelle AVANT de pousser l'objet et le lien d'une personne. Une absence reste « Abwesenheit » (ablaufTitelSicher).
+ */
+export function nurSelbst(profil, selbst) {
+  const p = txt(profil), s = txt(selbst);
+  if (bueroSicht(p)) return () => true;
+  if (p === "mitarbeiter" && s) return (maId) => txt(maId) === s;
+  return () => false;
+}
+/** Vrai pour un profil du bureau (les comptes d'équipe se montrent) ; faux pour un Mitarbeiter (un compte d'équipe ne se montre pas).
+ *  La MÊME décision que namenRegel (une seule liste du bureau, aucun test de profil de plus ici). */
+export function bueroSicht(profil) {
+  return namenRegel(profil).karte() !== undefined;
+}
+
 /** Le lien profond d'un écran du catalogue (« schirm » : fichier:ligne) d'après la table du domaine ; null si inconnu. */
 export function linkVonSchirm(schirm, tabelle) {
   const s = txt(schirm);
