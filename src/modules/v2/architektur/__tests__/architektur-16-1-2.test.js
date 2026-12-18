@@ -73,8 +73,8 @@ describe("concept 16.1 · §1b règles de couches, sur les imports réels", () =
     expect(kanten).toEqual({
       kern: [], zeit: ["kern", "l0"], l0: ["kern"], dossier: ["kern"], propagation: ["kern"], ressourcen: ["kern"],
       personal: ["kern", "ziel"], ziel: ["kern", "personal"], resilienz: ["kern", "ressourcen", "ziel"],
-      szenario: ["kern", "modell", "personal", "resilienz", "ressourcen"], ausfuehrung: ["dossier"],
-      modell: ["anschluss/fingerabdruck.js", "dossier", "kern", "l0"], gedaechtnis: ["anschluss/fingerabdruck.js", "autonomie", "dossier", "kern", "l0", "zeit"],
+      szenario: ["kern", "modell", "personal", "resilienz", "ressourcen", "ziel"], ausfuehrung: ["dossier"],
+      modell: ["anschluss/fingerabdruck.js", "dossier", "gedaechtnis", "kern", "l0", "zeit"], gedaechtnis: ["anschluss/fingerabdruck.js", "autonomie", "dossier", "kern", "l0", "zeit"],
       autonomie: [],
     });
   });
