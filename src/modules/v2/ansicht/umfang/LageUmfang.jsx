@@ -14,9 +14,14 @@ const lokal = () => { try { return typeof window !== "undefined" ? window.localS
 /** Le choix du profil (clé AN, profil du bureau) : { an, wirksam, gemerkt, setzen, sichtbar }. AUS : { an: false }. */
 export function useLageUmfang(profil, sichtbar = [], { an = lageUmfangAn, speicher = lokal } = {}) {
   const ok = an() && umfangErlaubt(profil);
-  const [gemerkt, setGemerkt] = useState(() => (ok ? umfangLesen(speicher(), profil) : []));
+  // F49 (relecture compte 2, B QUELLEN H ; fenêtre DOSSIER) : le choix est mémorisé AVEC son profil ; si le profil change
+  // (lecteur pas encore posé → profil connu, ou un autre profil dans le même onglet), le choix de CE profil est relu, jamais
+  // celui du précédent, et un clic l'écrit sous la clé du bon profil.
+  const [stand, setStand] = useState(() => (ok ? { profil, orte: umfangLesen(speicher(), profil) } : { profil: null, orte: [] }));
   if (!ok) return AUS;
-  const setzen = (orte) => { setGemerkt(orte); umfangSchreiben(speicher(), profil, orte); };
+  const gemerkt = stand.profil === profil ? stand.orte : umfangLesen(speicher(), profil);
+  if (stand.profil !== profil) setStand({ profil, orte: gemerkt });   // état dérivé du profil (mise à jour pendant le rendu, gardée)
+  const setzen = (orte) => { setStand({ profil, orte }); umfangSchreiben(speicher(), profil, orte); };
   return { an: true, gemerkt, setzen, sichtbar, wirksam: umfangWirksam(gemerkt, sichtbar) };
 }
 
