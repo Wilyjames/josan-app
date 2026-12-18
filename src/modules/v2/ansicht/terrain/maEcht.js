@@ -6,6 +6,7 @@
 import { alleSchichtenVon, selbstAntwortErlaubt } from "../../../bestaetigung/logic.js";
 import { dayDate, isoDay } from "../../../../lib/dates.js";
 import { beginnText } from "./zeitText.js";
+import { abwesendAm } from "../../anschluss/juges/index.js";
 
 const FELD = { Datum: "Datum", Uhrzeit: "Uhrzeit", Baustelle: "Baustelle", Treffpunkt: "Treffpunkt", Funktion: "Funktion", "wichtige Bedingung": "wichtige Bedingung" };
 
@@ -41,4 +42,14 @@ export function schichtenAusWoche(week, name, statusVon, { maId = null, jetzt = 
 /** Une réponse de confirmation attend-elle dans la file du téléphone ? (clé …state:conf2 / …state:conf, préfixe de compte toléré) */
 export function antwortWartet(ausstehend) {
   return (Array.isArray(ausstehend) ? ausstehend : []).some((x) => x && /(^|:)conf2?$/.test(String(x.key || "")));
+}
+
+/**
+ * LOT 2 — un jour d'absence ACCORDÉE n'attend aucune réponse (même règle que Heute, A2-ma-15) : ces Schichten sortent.
+ * Juge `abwesendAm` de V2-RACCORD (sans paie, jamais le motif). Anträge non lus (« nicht gelesen ») : rien n'est retiré.
+ */
+export function ohneAbwesenheit(schichten, person, antraege, juge = abwesendAm) {
+  const liste = Array.isArray(schichten) ? schichten : [];
+  if (!Array.isArray(antraege)) return liste;
+  return liste.filter((s) => { try { return juge(person, antraege, s && s.datum) !== true; } catch { return true; } });
 }

@@ -20,7 +20,7 @@ import { maSicht, nurEigenes, meldungFuer, MA_TEXTE, MAX_MELDUNGEN } from "../ma
 import { heuteKarten, grundOeffentlich, tagSegment, zaehlungText } from "../leitungModell.js";
 import { maFiktiv } from "../fiktiv.js";
 import { tagText, beginnText } from "../zeitText.js";
-import { antwortWartet, wochenUmHeute } from "../maEcht.js";
+import { antwortWartet, wochenUmHeute, ohneAbwesenheit } from "../maEcht.js";
 import { TerrainMaKarte, v2TerrainHeld } from "../V2TerrainMa.jsx";
 import { TerrainLeitungKarten, v2TerrainLeitungDazu, zumVerdikt } from "../V2TerrainLeitung.jsx";
 import { referenzVerdikte } from "../../tranche172.js";
@@ -108,6 +108,21 @@ describe("① Mitarbeiter — seulement ce qui change pour lui", () => {
     expect(antwortWartet([{ key: "k7:state:conf" }])).toBe(true);
     expect(antwortWartet([{ key: "state:ln" }, { key: "state:conf2x" }])).toBe(false);
     expect(antwortWartet(null)).toBe(false);
+  });
+  it("LOT 2 : un jour d'absence ACCORDÉE n'attend aucune réponse ; Anträge non lus → rien retiré ; aucun motif dans la vue", () => {
+    const ich = { id: "ma-7", name: "MA T" };
+    const sch = [{ id: "a", datum: "2026-12-21", status: "offen" }, { id: "b", datum: "2026-12-22", status: "offen" }, { id: "c", datum: "2026-12-23", status: "geaendert" }];
+    const antraege = [
+      { typ: "urlaub", status: "genehmigt", maId: "ma-7", von: "2026-12-21", bis: "2026-12-22", grund: "Familienfeier" },
+      { typ: "krank", status: "beantragt", maId: "ma-7", von: "2026-12-23", bis: "2026-12-23" },
+      { typ: "urlaub", status: "genehmigt", maId: "ma-9", von: "2026-12-23", bis: "2026-12-23" },
+    ];
+    expect(ohneAbwesenheit(sch, ich, antraege).map((x) => x.id)).toEqual(["c"]);
+    expect(ohneAbwesenheit(sch, ich, null).map((x) => x.id)).toEqual(["a", "b", "c"]);
+    expect(ohneAbwesenheit(sch, ich, antraege, () => "nicht gelesen").map((x) => x.id)).toEqual(["a", "b", "c"]);
+    expect(ohneAbwesenheit(sch, ich, antraege, () => { throw new Error("x"); }).length).toBe(3);
+    const v = JSON.stringify(maSicht({ schichten: ohneAbwesenheit(sch, ich, antraege) }));
+    expect(v).not.toMatch(/Familienfeier|urlaub|krank/i);
   });
   it("semaines : celle d'aujourd'hui et la suivante", () => {
     const weeks = [{ tag: "w50", monday: "2026-12-07" }, { tag: "w51", monday: "2026-12-14" }, { tag: "w52", monday: "2026-12-21" }];
@@ -218,7 +233,7 @@ describe("⑤ gardes", () => {
     for (const p of dateien) {
       const s = lies(p);
       expect(s, p).not.toMatch(/\b(sSet|sDel|\.rpc\(|\.insert\(|\.update\(|\.upsert\(|antworten\(|wocheBestaetigen\(|benachrichtig\w*\(|notif\w*\(|push\w*Senden)/);
-      expect(s, p).not.toMatch(/supabase|lohn|AbwesenheitenView|vertretungQuelle/i);
+      expect(s, p).not.toMatch(/supabase|lohn|AbwesenheitenView|vertretungQuelle|lib\/woche\.js/i);
     }
   });
   it("interface : pas de <select>, pas de px hors 1px, « Std. » jamais « h »", () => {

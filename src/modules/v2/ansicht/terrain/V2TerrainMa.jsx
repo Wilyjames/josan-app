@@ -20,7 +20,7 @@ import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { terrainAn } from "./schalter.js";
 import { maSicht, MA_TEXTE } from "./maModell.js";
 import { maFiktiv } from "./fiktiv.js";
-import { wochenUmHeute, schichtenAusWoche, antwortWartet } from "./maEcht.js";
+import { wochenUmHeute, schichtenAusWoche, antwortWartet, ohneAbwesenheit } from "./maEcht.js";
 import { uhrText } from "./zeitText.js";
 import { V2T_CSS } from "./stil.js";
 
@@ -90,7 +90,7 @@ function MaKopie({ zeit, onPlan }) {
   return <TerrainMaKarte sicht={sicht} kopie onPlan={onPlan} />;
 }
 
-function MaEcht({ q, name, meId, zeit, onPlan }) {
+function MaEcht({ q, name, meId, zeit, onPlan, antraege }) {
   const online = useOnline();
   const lokal = useAntwortWartet();
   const qc = useQueryClient();
@@ -105,18 +105,18 @@ function MaEcht({ q, name, meId, zeit, onPlan }) {
   const sicht = useMemo(() => datenWahl({
     fiktiv: () => maSicht({ schichten: maFiktiv(isoDay(zeit)), online, jetztMs: zeit.getTime() }),
     echt: () => maSicht({
-      schichten: [...schichtenAusWoche(w0, name, b0.statusVon, { ...opt, jetzt: zeit }), ...schichtenAusWoche(w1, name, b1.statusVon, { ...opt, jetzt: zeit })],
+      schichten: ohneAbwesenheit([...schichtenAusWoche(w0, name, b0.statusVon, { ...opt, jetzt: zeit }), ...schichtenAusWoche(w1, name, b1.statusVon, { ...opt, jetzt: zeit })], { id: meId || null, name }, antraege),
       gelesen, online, lokal, standMs, jetztMs: zeit.getTime(),
     }),
-  }), [w0, w1, b0, b1, name, gelesen, online, lokal, standMs, zeit]);   // eslint-disable-line react-hooks/exhaustive-deps
+  }), [w0, w1, b0, b1, name, meId, antraege, gelesen, online, lokal, standMs, zeit]);   // eslint-disable-line react-hooks/exhaustive-deps
   const onZiel = q && q.onSchicht ? (z) => q.onSchicht(z) : null;
   return <TerrainMaKarte sicht={sicht} onZiel={onZiel} onPlan={onPlan} onErneut={() => { b0.refresh(); b1.refresh(); }} />;
 }
 
 /** Le contenu monté sous l'en-tête de Heute. */
-export function V2TerrainMa({ q, name = "", meId = "", zeit = new Date(), onPlan = null }) {
+export function V2TerrainMa({ q, name = "", meId = "", zeit = new Date(), onPlan = null, antraege = null }) {
   const z = zeit instanceof Date && !isNaN(zeit) ? zeit : new Date();
-  return v2EchteDatenAn() ? <MaEcht q={q} name={name} meId={meId} zeit={z} onPlan={onPlan} /> : <MaKopie zeit={z} onPlan={onPlan} />;
+  return v2EchteDatenAn() ? <MaEcht q={q} name={name} meId={meId} zeit={z} onPlan={onPlan} antraege={antraege} /> : <MaKopie zeit={z} onPlan={onPlan} />;
 }
 
 /** Le relais de l'hôte (MaHeute.jsx, ligne `held` complétée). Clé AUS ou vue empruntée : `el` lui-même, inchangé. */
