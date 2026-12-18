@@ -32,7 +32,7 @@ const ISO = /^(\d{4})-(\d{2})-(\d{2})(T.*)?$/;
 
 /** Table d'affichage allemande des SORTES d'objets (jamais la clé brute ; banc : toutes les sortes des 15 domaines y sont). */
 export const ART_TEXT = Object.freeze({
-  bereich: "Bereich",
+  bereich: "Bereich", ablauf: "Ablauf", schritt: "Schritt",
   baustelle: "Baustelle", mitarbeiter: "Mitarbeiter", fahrzeug: "Fahrzeug", kunde: "Kunde", auftrag: "Auftrag",
   rechnung: "Rechnung", artikel: "Artikel", einheit: "Inventar", bewegung: "Bewegung", rueckgabe: "Rückgabe",
   anfrage: "Tankanfrage", beleg: "Tankbeleg", rueckzahlung: "Rückzahlung", papierkorb: "Papierkorb", zuordnung: "Zuordnung",
@@ -57,6 +57,9 @@ export const WERT_TEXT = Object.freeze({
   wirkung: "Wirkung", lexoffice: "Lexoffice", stopp: "Stopp", lohnGrenze: "Grenze Lohn", schutzGrenze: "Grenze mit Schutz", ohneSchutz: "Grenze ohne Schutz",
   bereich: "Bereich", einspruchBis: "Einspruch bis", ausgefuehrt: "Ausgeführt am", entschieden: "Entschieden am", zurueckgenommen: "Zurückgenommen am",
   ablaeufe: "Abläufe",
+  wirksam: "Wirksam", obergrenze: "Obergrenze", herkunft: "Herkunft der Stufe", schritte: "Schritte", auftraegeOffen: "Aufträge offen",
+  traeger: "Wer", auch: "Auch", ecran: "Bildschirm", recht: "Recht", ausloeser: "Auslöser", rueckweg: "Rückgängig möglich", hinweis: "Hinweis",
+  laeuft: "Läuft", neuInKw: "Neu in der KW", ausgefuehrtInKw: "Ausgeführt in der KW", abgelehntInKw: "Abgelehnt in der KW",
   typ: "Typ", tuevBis: "TÜV bis", tuev: "TÜV", fahrer: "Fahrer", adac: "ADAC", adacBis: "ADAC bis", fahrten: "Fahrten",
   von: "Von", bis: "Bis", datum: "Datum", km: "Kilometer", beitrag: "Beitrag", betrag: "Betrag", status: "Status", art: "Art",
   netto: "Netto", brutto: "Brutto", eingegangen: "Eingegangen", offen: "Offen", kunde: "Kunde", faellig: "Fällig",
