@@ -5,8 +5,8 @@
 //  Clé concept:v2_dossier_1218 (AUS par défaut). Serveur : migration 20261218490000_v2_entscheidungsdossier.sql.
 //   · speichern : le diagnostic (état de départ du dossier pur, entscheidung.js dossierOeffnen) et les options (varianten) sont
 //     stockés une fois ; même id → le même dossier (rien n'est réécrit).
-//   · entscheiden : la variante choisie passe par la MAIN de la Vernetzung (`handeln` = src/lib/vernetzung/ausfuehren.js
-//     stufeHandeln, injectée par l'appelant : la V2 n'importe pas la couche d'I/O) avec la clé « v2dossier:<id>:<option> » ;
+//   · entscheiden : la variante choisie passe par la MAIN de la Vernetzung (`handeln` = stufeHandeln de l'exécuteur commun (Vernetzung, ausfuehren.js)
+//     injectée par l'appelant : la V2 n'importe pas la couche d'I/O) avec la clé « v2dossier:<id>:<option> » ;
 //     puis le serveur note le choix, QUI (auth.uid) et QUAND (now), et la référence à l'ordre. Le serveur n'accepte qu'un ordre
 //     EXISTANT de zwilling_auftraege portant exactement cette clé : aucun second chemin d'écriture. L'exécution (Ja, délai,
 //     Rückgängig) reste celle de la Vernetzung ; ce fichier n'appelle jamais v2/ausfuehrung.
@@ -81,7 +81,7 @@ export async function dossierSpeichern(d, { gesten = {}, rpc, karte } = {}) {
 /**
  * Décide : la variante passe par l'exécuteur de la Vernetzung, puis le serveur note le choix et l'ordre.
  * @param gespeichert  le dossier tel que le serveur l'a rendu (dossierSpeichern / dossierLesen)
- * @param deps { handeln: stufeHandeln (src/lib/vernetzung/ausfuehren.js), rpc, ctx, karte }
+ * @param deps { handeln: stufeHandeln (Vernetzung, ausfuehren.js), rpc, ctx, karte }
  * @returns { lief, wirkung?, auftrag?, dossier?, grund? }
  */
 export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {}, karte } = {}) {
