@@ -61,7 +61,7 @@ describe("② clé AN : le plan, en lecture, pour la Geschäftsführung", () => 
     expect(s).toContain("Tag 1 · Mo 21.12.");
     expect(s).toContain("Tag 7 · So 27.12.");
     expect(s).toContain("Pilot bleibt auf Lesen");
-    expect(s.match(/data-profil="/g)).toHaveLength(15);
+    expect(s.match(/<details data-profil="/g)).toHaveLength(15);   // la carte « Schalter je Profil » du plan ; la carte ProfilPilot (concept:v2_pilot_profil_1219, Referenz) a ses lignes <tr data-profil> et son banc
     expect(s).toContain("Lohn und Projekte: manuell, auf Wunsch des Chefs.");
   });
   it("Administrator : le même écran ; carte illisible → « nicht gelesen », jamais un chiffre inventé", () => {

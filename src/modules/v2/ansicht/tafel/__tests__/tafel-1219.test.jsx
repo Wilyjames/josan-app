@@ -134,13 +134,19 @@ describe("③ clé AUS = hôte identique", () => {
   });
   it("V2LageKopf.jsx : seules deux lignes existantes complétées (import, retour), aucune ligne ajoutée", () => {
     const P = "src/modules/v2/ansicht/V2LageKopf.jsx";
-    // C2-INTEGRATION : audit-04-05 (@abadfc75f1, ArbeitsstandMarke) complète deux autres lignes de l'hôte → base = sa version.
-    const alt = (lies(P).includes("ArbeitsstandMarke") ? execFileSync("git", ["show", `abadfc75f1:${P}`], { cwd: WURZEL, encoding: "utf8" }) : basis(P)).split("\n"), neu = lies(P).split("\n");
-    expect(neu.length).toBe(alt.length);
-    const anders = neu.map((l, i) => (l === alt[i] ? null : i)).filter((i) => i != null);
+    // C2-INTEGRATION : audit-04-05 (abadfc75f1, ArbeitsstandMarke) puis C2-MONTAGES (F33, 7c62bc90a8 : porte par profil, stammDazu)
+    // complètent d'AUTRES lignes existantes du même hôte. On prouve donc, sans dépendre de leur ordre de fusion :
+    //  · aucune ligne ajoutée à l'hôte depuis la base (tous lots confondus) ;
+    //  · en retirant EXACTEMENT les deux morceaux de la tafel, seules ses deux lignes changent (import, retour).
+    const neu = lies(P).split("\n");
+    expect(neu.length).toBe(basis(P).split("\n").length);
+    const IMP = ' import { tafelDazu } from "./tafel/tafelHost.jsx";   /* C2-ECRAN-TAFEL : concept:v2_ecran_tafel_1219 + concept:v2_chiffres_1219 AN → le tableau 6.4/6.2 sous la Lage ; AUS : l\'élément tel quel, rien chargé */';
+    const ohne = neu.map((l) => (l.endsWith(IMP) ? l.slice(0, -IMP.length) : l).replace("tafelDazu(v2TerrainLeitungDazu(", "v2TerrainLeitungDazu(").replace('ort: "lage" }))', 'ort: "lage" })'));
+    const anders = neu.map((l, i) => (l === ohne[i] ? null : i)).filter((i) => i != null);
     expect(anders.length).toBe(2);
-    expect(neu[anders[0]]).toBe(`${alt[anders[0]]} import { tafelDazu } from "./tafel/tafelHost.jsx";   /* C2-ECRAN-TAFEL : concept:v2_ecran_tafel_1219 + concept:v2_chiffres_1219 AN → le tableau 6.4/6.2 sous la Lage ; AUS : l'élément tel quel, rien chargé */`);
-    expect(neu[anders[1]]).toBe(alt[anders[1]].replace("return v2TerrainLeitungDazu(", "return tafelDazu(v2TerrainLeitungDazu(").replace('ort: "lage" });', 'ort: "lage" }));'));
+    expect(neu[anders[0]]).toBe(`${ohne[anders[0]]}${IMP}`);
+    expect(neu[anders[1]]).toBe(ohne[anders[1]].replace("v2TerrainLeitungDazu(", "tafelDazu(v2TerrainLeitungDazu(").replace('ort: "lage" })', 'ort: "lage" }))'));
+    expect(neu.join("\n").split("tafelDazu").length - 1).toBe(2);   // l'import et l'unique appel
     expect(typeof v2TerrainLeitungDazu).toBe("function");
   });
 });

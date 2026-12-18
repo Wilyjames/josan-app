@@ -72,7 +72,7 @@ describe("① concept 17.3 — déploiement proposé aux équipes", () => {
     const s = phaseStand(k);
     expect(s.aktuell).toBe("referenz");
     expect(s.sprung).toEqual(["pilot"]);
-    expect(s.phasen.find((p) => p.key === "pilot")).toMatchObject({ an: 1, von: 5, erreicht: false });
+    expect(s.phasen.find((p) => p.key === "pilot")).toMatchObject({ an: 1, von: 6, erreicht: false });   // 6 = 5 clés Pilot + liste-karte (C2, 19.12)
   });
   it("suspension : sans source « nicht gemessen » (jamais « weiter ») ; un seul motif → anhalten + signal à la Geschäftsführung", () => {
     expect(ANHALTEN.map((a) => a.key)).toEqual(["geschuetzt_verschoben", "doppelte_wirkung", "vertraulich_ohne_recht", "simulation_aendert_echt", "pilot_erzeugt_akt"]);

@@ -182,7 +182,13 @@ describe("② AUS = la base cea39e9d30, à l'octet", () => {
   it("useC2Quellen : la branche AUS est la ligne d'aujourd'hui ; App.jsx n'est pas touché", async () => {
     expect(ohneWochenplan1215("src/legacy/App.jsx", lies("src/legacy/App.jsx"))).toBe(basis("src/legacy/App.jsx"));
     // useC2Quellen : `rfWoche` = `week` sous AUS
-    const c2 = lies("src/hooks/useC2Quellen.js"), c2Alt = basis("src/hooks/useC2Quellen.js");
+    // V2 F16 (c2-chat-ereignis cc0e8ad3db + c2-relecture 9e4af07e67, clé zwilling:chat_ereignis_1219 AUS) : `return useMemo` devient
+    // `const c2W = useMemo … useChatEreignisse(c2W.problemGemeldet); return c2W;` + une ligne d'import en bas. On retire EXACTEMENT ces trois
+    // morceaux ; le reste doit rester la ligne d'aujourd'hui. Sous AUS, useChatEreignisse ne calcule rien (prouvé plus bas : chatEreignisAn() faux).
+    const ohneF16 = (t) => t.replace("  const c2W = useMemo(() => {", "  return useMemo(() => {")
+      .replace(" useChatEreignisse(c2W.problemGemeldet); return c2W;   /* V2 F16 · zwilling:chat_ereignis_1219 (AUS : aucun effet) */", "")
+      .replace(/\nimport \{ useChatEreignisse, einmalTorSetzen \} from "\.\.\/modules\/v2\/ansicht\/kanal\/chatHost\.js";[^\n]*\/\/ V2 F16 \(19\.12\) : import en bas \(aucune ligne décalée\)\n$/, "\n");
+    const c2 = ohneF16(lies("src/hooks/useC2Quellen.js")), c2Alt = basis("src/hooks/useC2Quellen.js");
     expect(c2.split("\n").length).toBe(c2Alt.split("\n").length);
     expect(c2.replace(' import { rechnungWoche } from "../lib/hotfixChiffresEinsatz1215.js"; import { weekIndexForDate } from "../lib/woche.js";   // hotfix:chiffres_einsatz_1215', "")
       .replace(/ const rfWoche = rechnungWoche\(week, data && data\.weeks, weekIndexForDate\);[^\n]*/, "").replace(/\brfWoche\b/g, "week")).toBe(c2Alt);
@@ -192,6 +198,8 @@ describe("② AUS = la base cea39e9d30, à l'octet", () => {
       const { weekIndexForDate } = await import("../../lib/woche.js");
       expect(rechnungWoche(KW49, [KW49, KW50, KW51], weekIndexForDate, new Date("2026-12-15T12:00:00Z"))).toBe(KW49);
       expect(rechnungWoche(null, [KW51], weekIndexForDate)).toBe(null);
+      const { chatEreignisAn } = await import("../../modules/v2/kanal/chatEreignis.js");
+      expect(chatEreignisAn(), String(v)).toBe(false);   // F16 sous AUS : useChatEreignisse ne lit rien, n'émet rien
     }
   });
 });
