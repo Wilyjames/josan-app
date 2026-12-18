@@ -32,6 +32,7 @@ export function Inhalt({ heute = heuteBerlin() }) {
         </div>
         <p className="v2e-satz">{tt("Ohne Option")}: <b>{t.basisText}</b> {tt("Dienst im Zeitraum")}</p>
       </div>
+      <div className="v2e-raster" data-zwei="" data-optionen="">{/* C2-MAQUETTE : bureau = côte à côte (maquette, Vergleich), téléphone = cartes empilées */}
       {t.optionen.map((o) => {
         const r = roh(o.id);
         return (
@@ -50,6 +51,7 @@ export function Inhalt({ heute = heuteBerlin() }) {
           </div>
         );
       })}
+      </div>
       <p className="v2e-leise">{tt(t.hinweis)} {tt("Stand")}: {datumText(heute)} – {datumText(plusTage(heute, horizont))}</p>
     </section>
   );

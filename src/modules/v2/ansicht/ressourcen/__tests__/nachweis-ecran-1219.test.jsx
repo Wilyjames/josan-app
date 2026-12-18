@@ -98,7 +98,7 @@ describe("concept 7.9 · ⑤ montage", () => {
     expect(WC(lies(p))).toBe(WC(basis));
     expect(lies(p)).toContain("return nachweisDazu(datenWahl({ fiktiv: () => kriseVollDazu(<Inhalt />), echt: () => <EchtKrise /> }).daten);");
     const v = "src/modules/v2/ansicht/V2Vergleich.jsx";
-    expect(lies(v)).toBe(execFileSync("git", ["show", `${BASIS}:${v}`], { cwd: WURZEL, encoding: "utf8" }));
+    expect(lies(v)).not.toMatch(/nachweis/i);   // C2-MAQUETTE : V2Vergleich appartient à c2-inverse (mitStrategie) — c2-ressources n'y touche pas (l'égalité à BASIS rougissait dès la fusion de c2-inverse)
   });
   it("l'écran est chargé à la demande (import dynamique), jamais importé en dur", () => {
     expect(lies("src/modules/v2/ansicht/ressourcen/nachweisHost.jsx")).toMatch(/import\("\.\/V2Nachweis\.jsx"\)/);
