@@ -148,7 +148,8 @@ export function V2Szenarien({ zuTab = null, hier = false }) {
 // ---------------------------------------------------------------- Digitaler Zwilling : 4 modes
 const ZUSTAND_WORT = { bereit: "bereit", zu_bestaetigen: "zu bestätigen", nicht_moeglich: "nicht möglich" };
 
-function besuchLesen(k) { try { const t = window.localStorage.getItem(k); return t ? JSON.parse(t) : null; } catch { return null; } }
+/** → { ok: false } si le navigateur ne garde rien (navigation privée, stockage bloqué) ; sinon { ok: true, wert }. */
+function besuchLesen(k) { try { const t = window.localStorage.getItem(k); return { ok: true, wert: t ? JSON.parse(t) : null }; } catch { return { ok: false, wert: null }; } }
 function besuchSchreiben(k, v) { try { window.localStorage.setItem(k, JSON.stringify(v)); } catch { /* stockage indisponible : rien */ } }
 
 function Unternehmen({ profil }) {
@@ -156,7 +157,7 @@ function Unternehmen({ profil }) {
   const k = besuchSchluessel(profil);
   const [vorher] = useState(() => besuchLesen(k));
   useEffect(() => { besuchSchreiben(k, { abdruck: u.abdruck }); }, [k, u]);
-  const neu = seitBesuch(vorher && vorher.abdruck, u.abdruck);
+  const neu = vorher.ok ? seitBesuch(vorher.wert && vorher.wert.abdruck, u.abdruck) : null;
   return (
     <div className="v2e-stapel" data-modus="unternehmen">
       <div className="v2e-karte" data-anker="v2.modi.dienste">
@@ -179,9 +180,10 @@ function Unternehmen({ profil }) {
       </div>
       <div className="v2e-karte" data-anker="v2.modi.seit">
         <h3>{tt("Seit deinem letzten Besuch")}</h3>
-        {neu == null ? <p className="v2e-leise">{tt("Erster Besuch auf diesem Gerät: ab jetzt wird verglichen.")}</p>
+        {!vorher.ok ? <p className="v2e-leise" data-seit="kein-speicher">{tt("Dieser Browser speichert nichts: kein Vergleich mit deinem letzten Besuch möglich.")}</p>
+          : neu == null ? <p className="v2e-leise" data-seit="erst">{tt("Erster Besuch auf diesem Gerät: ab jetzt wird verglichen.")}</p>
           : neu.length ? neu.map((x) => <div key={x.id} className="v2z-zeile"><span><b>{tt(`Baustelle ${x.id}`)}</b></span><span>{tt(ZUSTAND_WORT[x.vorher] || x.vorher)} → {tt(ZUSTAND_WORT[x.jetzt] || x.jetzt)}</span></div>)
-            : <p className="v2e-leise">{tt("Nichts hat sich geändert.")}</p>}
+            : <p className="v2e-leise" data-seit="gleich">{tt("Nichts hat sich geändert.")}</p>}
       </div>
     </div>
   );
