@@ -5,11 +5,13 @@ DA = {  # intérieurs existants
  "K": "kraftstoff.js (P2)", "F": "fuhrpark.js (P2)", "M": "material.js (P2)",
  "U": "unterkunft.js (P3)", "FG": "fahrgemeinschaft.js (P3)", "A": "antraege.js (P3)",
  "B": "baustelle.js (P3)", "MA": "mitarbeiter.js (P3)", "PR": "profil/<p>.js (P3)",
+ "SG": "signale.js (P2)", "RE": "finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus)",
+ "ZW": "zwilling.js (P2) — intérieur de la famille (quartier) de l'élément",
 }
 MANQUE = {
  "WP": ("P3", "Wochenplan / Disposition"), "TB": ("P3", "Tagesberichte / LN"), "PJ": ("P3", "Projekte / Aufträge"),
- "VW": ("P2", "Verwaltung / Dokumente"), "RE": ("P2", "Kunden / Rechnungen / Finanzen"), "ST": ("P2", "Statistik"),
- "QM": ("P2", "QM"), "SG": ("P2", "Signale / Koordination"), "KO": ("P2", "Kommunikation"), "ZW": ("P2", "Zwilling (Maschinerie : Organe, Regler, Netz, Katalog, Zeit, Schalter)"),
+ "VW": ("P3", "Verwaltung / Dokumente"), "ST": ("P2", "Statistik"),
+ "QM": ("P3", "QM"), "KO": ("P3", "Kommunikation"),
 }
 REGELN = [  # (code, regex sur l'id ; ou sur le nom pour les familles conceptuelles)
  ("QM", r"qualitaet|sicherungsplan"),
@@ -68,7 +70,8 @@ for k, v in e.items():
     c, wer = klasse(k, v)
     if k in UMLEITEN and UMLEITEN[k]: c, wer = UMLEITEN[k], None
     if k in PARTIEL: wer = PARTIEL[k]
-    if c == "PAIE": dienst, status = "aucun intérieur : paie intouchable", "PAIE"
+    if not v.get("heim") and not v.get("typ"): dienst, status = "pas de maison dans la ville (heim vide : viertelBauen le saute) — fiche seule", "NK"
+    elif c == "PAIE": dienst, status = "aucun intérieur : paie intouchable", "PAIE"
     elif c in DA: dienst, status = wer or DA[c], "DA"
     else: dienst, status = f"MANQUE → {MANQUE[c][0]} : {MANQUE[c][1]}", "MANQUE"
     rows.append((k, v.get("name") or "", v.get("typ") or "", v.get("heim") or "", c, dienst, status))

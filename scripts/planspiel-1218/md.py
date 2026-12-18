@@ -3,7 +3,7 @@ rows = json.load(open(sys.argv[1])); out = sys.argv[2]
 NAME = {"K":"Kraftstoff","F":"Fuhrpark","M":"Material","U":"Unterkunft","FG":"Fahrgemeinschaft","A":"Anträge","B":"Baustelle","MA":"Mitarbeiter","PR":"Profil",
  "WP":"Wochenplan / Disposition","TB":"Tagesberichte / LN","PJ":"Projekte / Aufträge","VW":"Verwaltung / Dokumente","RE":"Kunden / Rechnungen / Finanzen","ST":"Statistik","QM":"QM",
  "SG":"Signale / Koordination","KO":"Kommunikation","ZW":"Zwilling (Maschinerie)","PAIE":"Paie"}
-WER = {"WP":"P3","TB":"P3","PJ":"P3","VW":"P2","RE":"P2","ST":"P2","QM":"P2","SG":"P2","KO":"P2","ZW":"P2"}
+WER = {"WP":"P3","TB":"P3","PJ":"P3","VW":"P3","ST":"P2","QM":"P3","KO":"P3"}
 L = []; w = L.append
 by = collections.defaultdict(list)
 for r in rows: by[r[4]].append(r)
@@ -19,24 +19,25 @@ w("- Ce qui est cliquable (lu dans `planspiel.gen.js`) : `klick` → `PL.ruf(\"g
 w("- Classement : script de règles explicites (mots-clés sur l'id, puis sur le nom pour les familles conceptuelles `as.` `ww.` `verh.` `uw.` `dossier.` `hand.` `kachel.` `weiche.` `fn.` `ber.`), relu à la main sur un échantillon par classe. Un classement automatique : à corriger élément par élément si un intérieur le contredit.")
 w("- Régénérer : `git show origin/reprise/pose-1217-l:src/modules/planspiel1215/lesen/fiche.gen.json > f.json && python3 -I scripts/planspiel-1218/inventar.py f.json rows.json && python3 -I scripts/planspiel-1218/md.py rows.json docs/plan-1217/PLANSPIEL-INNEN-INVENTAR.md`.")
 w("- Intérieurs existants (contrat `lesen/innen/_innen.js`) :")
-w("  - PLANSPIEL-2 (`reprise/planspiel2-innen-1218` @ 190b33b7d6) : `kraftstoff.js`, `fuhrpark.js`, `material.js` ;")
+w("  - PLANSPIEL-2 (`reprise/planspiel2-innen-1218`) : `kraftstoff.js`, `fuhrpark.js`, `material.js`, `signale.js`, `finanzen.js`, `zwilling.js` (une famille par quartier : Organe, Regler, Netz, Katalog, Zeit, Umsetzung, Störungen, Fenster, Kanal) ;")
 w("  - PLANSPIEL-3 (`reprise/planspiel3-profile-1218` @ 1a0fa52ff9) : `baustelle.js`, `mitarbeiter.js`, `unterkunft.js`, `fahrgemeinschaft.js`, `antraege.js`, `profil/<16 profils>.js` (`profil/buchhaltung.js` = profil lohn : nom seul).")
 w("  - Rien encore sur `pose-1217-l` : les intérieurs ne sont pas fusionnés dans la pose.")
 w("")
 w("## 2. Résumé")
 w("")
 w("| Statut | Éléments |"); w("|---|---|")
-w("| servi par un intérieur existant | %d |" % st["DA"]); w("| **MANQUE** | %d |" % st["MANQUE"]); w("| paie : aucun intérieur, jamais | %d |" % st["PAIE"])
+w("| servi par un intérieur existant | %d |" % st["DA"]); w("| **MANQUE** | %d |" % st["MANQUE"]); w("| paie : aucun intérieur, jamais | %d |" % st["PAIE"]); w("| sans maison dans la ville (fiche seule) | %d |" % st["NK"])
 w("")
 w("| Domaine | Éléments | Intérieur | Lot |"); w("|---|---|---|---|")
 for c in ["K","F","M","U","FG","A","B","MA","PR","WP","TB","PJ","VW","RE","ST","QM","SG","KO","ZW","PAIE"]:
     n = len(by[c]);
     if not n: continue
     if c in WER: w("| %s | %d | **MANQUE** | %s |" % (NAME[c], n, WER[c]))
+    elif c == "RE": w("| %s | %d | finanzen.js (P2) — factures et recettes seulement ; Kosten, Defizit, Eingangsrechnungen non lus | fait (partiel) |" % (NAME[c], n))
     elif c == "PAIE": w("| Paie | %d | aucun (paie intouchable) | — |" % n)
     else: w("| %s | %d | %s%s | fait |" % (NAME[c], n, by[c][0][5].split(" — ")[0] if c != "PR" else "profil/<p>.js (P3)", (" — partiel pour %d écran(s), voir §4" % sum(1 for r in by[c] if "partiel" in r[5])) if any("partiel" in r[5] for r in by[c]) else ""))
 w("")
-w("Partage des MANQUE (ordre COORD 18.12) : **PLANSPIEL-3** = Wochenplan/Disposition, Tagesberichte/LN, Projekte/Aufträge ; **PLANSPIEL-2** = Verwaltung/Dokumente, Kunden/Rechnungen/Finanzen, Statistik, QM, Signale/Koordination, Kommunikation, Zwilling (Maschinerie).")
+w("Partage des MANQUE (ordres COORD 18.12, 19:36 et 19:44) : **PLANSPIEL-3** = Wochenplan/Disposition, Tagesberichte/LN, Projekte/Aufträge, QM, Verwaltung/Dokumente, Kommunikation ; **PLANSPIEL-2** = Signale (fait), Finanzen (fait), Zwilling (fait), Statistik.")
 w("")
 def tab(titre, filt):
     sel = [r for r in rows if filt(r)]
@@ -61,17 +62,11 @@ w("Lignes du catalogue des Entscheidungen (`PL.kat()`, maisons sans id dans les 
 w("")
 w("## 8. Plan des MANQUE")
 w("")
-w("PLANSPIEL-3 : `wochenplan.js` (Wochenplan / Disposition, Bahnhöfe g2–g3, « Die nächsten Tage »), `tagesberichte.js` (Tagesberichte / LN, g4–g5), `projekte.js` (Projekte / Aufträge, g1, LV).")
+w("PLANSPIEL-3 : `wochenplan.js` (Wochenplan / Disposition, Bahnhöfe g2–g3, « Die nächsten Tage »), `tagesberichte.js` (Tagesberichte / LN, g4–g5), `projekte.js` (Projekte / Aufträge, g1, LV), `qm.js`, `verwaltung.js`, `kommunikation.js`.")
 w("")
-w("PLANSPIEL-2, dans cet ordre (un fichier, une clé AUS `planspiel:innen_<x>_1218`, un PRÊT par intérieur) :")
-w("1. `signale.js` — Signale / Koordination : la file des signaux et leurs destinataires, Ausnahmen, Ketten, Aufgaben, Eskalation (lecteur existant `lesen/signale.js` comme source) ;")
-w("2. `qm.js` — QM : Nichtkonformitäten, Audits, Schulungen, Unterweisungen, Einweisungen, Pflichten vor Einsatz (aucun motif, aucun détail médical : « fällig » / « erledigt » seulement) ;")
-w("3. `finanzen.js` — Kunden / Rechnungen / Finanzen + Statistik : Ausgangs- et Eingangsrechnungen, Mahnungen, Storno, Bahnhöfe g6–g7 (aucun montant de paie ; les montants de facture seulement si l'écran d'origine les montre au profil) ;")
-w("4. `verwaltung.js` — Verwaltung / Dokumente : Stammdaten, Postfach, Dokumente, Nachweise (échéances), Neueinstellung, Austritt ;")
-w("5. `kommunikation.js` — Kommunikation : Dispoteam (msgs), Kanäle, Stimme ;")
-w("6. `zwilling.js` — la machinerie du Zwilling, un intérieur par quartier (Organe `org.*`, Regler `zw.tuerme`, `netz`, `kat`, `ort.zeit`, `ort.umsetzung`, `rk.stoerung`, `ort.fenster`) : sources = lecteurs existants (`regelkreis.js`, `pupitre.js`, `ablaeufe.js`, `laeuft.js`, `signale.js`).")
+w("PLANSPIEL-2 : `signale.js`, `finanzen.js`, `zwilling.js` FAITS ; reste Statistik (un élément) — à rattacher à `finanzen.js` ou à un intérieur Statistik selon l'ordre de COORD.")
 w("")
-w("Paie (%d éléments) : aucun intérieur, jamais ; un clic y montre le nom seul." % len(by["PAIE"]))
+w("Paie (%d éléments) : aucun intérieur, jamais ; le banc `lesen/innen/__tests__/paie-ohne-innen.test.js` le prouve." % len(by["PAIE"]))
 w("")
 w("## 9. Annexe — chaque élément, par intérieur"); w("")
 for c in ["K","F","M","U","FG","A","B","MA","PR","WP","TB","PJ","VW","RE","ST","QM","SG","KO","ZW","PAIE"]:
