@@ -1,6 +1,6 @@
 # État de la fenêtre B (SESSION B, colonne B) — mis à jour toutes les 10 min
 
-**Mise à jour** : 18.12.2026, 13:25 UTC (fenêtre B relancée le 18.12 à 14:00 Berlin, session_016ocQJZoDkm3LW5tC9Qteu2 ; coordination session_016ocQJatBBaZirdExaWcnyL).
+**Mise à jour** : 18.12.2026, 14:05 UTC (fenêtre B relancée le 18.12 à 14:00 Berlin, session_016ocQJZoDkm3LW5tC9Qteu2 ; coordination session_016ocQJatBBaZirdExaWcnyL).
 **Branches** :
 - `reprise/ablaeufe-katalog-1217` : B1 à LOT 50, puis le WIP du LOT 52 ;
 - `reprise/b51-auto-max-1217` : LOT 51 et 51b, partie de pose-1217-i (202000 et 202100 POSÉES en prod, clé auto_max AN) ;
@@ -61,18 +61,16 @@
 | 51 | 104db61896 | b51-auto-max | AUTO-MAX : Abläufe hors paie au plafond du code, trigger qui rabat | 20261217202000 | vernetzung:auto_max_1217 |
 | 51b | 3d3cfdd538 (+17d1cc9495) | b51-auto-max | merge du LOT 50 (c61294aaa6), --deckel, catalogue du Zwilling à la grenze | 20261217202100 | auto_max |
 | 52 | 3293bf48d9 | ablaeufe-katalog | V9b ln et projekte, brouillon structuré (PRÊT, pas en prod : pose k) | — | entwurf_objekt |
-Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md`. Toutes les clés sont AUS par défaut. Toutes les migrations sont ÉCRITES ; c'est la coordination qui les applique.
+| 53 | 552e829f28 | b53-auto-max-nachzug | delta AUTO-MAX : 6 Abläufe ln/projekte au nouveau plafond ; 202000 figée (gel) ; merge pose-j ; lecteur wache1 ; T12 alt_weg | 20261217202200 | ## PRÉSENT
+- **LOT 53 LIVRÉ** sur `reprise/b53-auto-max-nachzug-1217` (= b51 + LOT 52 + pose-1217-j ; base de la pose k). Détail : `docs/stand-1217/B.md` § LOT 53.
+  - Bancs (UTC ET Europe/Berlin, un fichier à la fois) : auto-max-pglite 6/6 ; vertretung-pglite 24/24 ; wache1 9/9 ; c24b-témoin 4/4 ; wache2 8/8 ; T12 6/6 (après ajout de hotfix:alt_weg_1217) ; autopilot-1214 33/33 ; einheitlich 3/3 ; l349 4/4 ; feld-merge 4/4 ; alt-weg-1217-pglite 5/5 ; alt-weg-1217 6/6 ; src/lib/vernetzung 46 fichiers 282/282.
+  - Build factice : 139 assets (base sans sw-assets : ≤ 140), 0 hôte. `auto-max-bauen.mjs --check` vert ; générés à jour.
+- **C5** sur `reprise/c8-c5-machbarkeit-1217` (depuis pose-1217-j), WIP 9247ca4ff2 poussé : `src/lib/hotfixChiffresC51217.js` (clé `hotfix:chiffres_c5_1217`, AUS), machbarkeit.js : 2 lignes complétées, aucune ajoutée (889) ; banc c5 5/5 UTC ; fiche + fichenIndex + manifest régénérés. Étape exacte : bancs voisins UTC/Berlin, build, captures.
 
-## PRÉSENT
-- **LOT 53** (delta AUTO-MAX) sur `reprise/b53-auto-max-nachzug-1217`, WIP **0b6bc26e91** poussé.
-  - Fait : merge du LOT 52 (e0d9f1d7a1) ; `--deckel` : 6 Abläufe montent (D2.ln.erloes 3→4, D2.ln.pruefung 2→4, D2.projektierung.planErneuern/planLesen/pruefung/tafelAufgaben 2→4) ;
-    202000 FIGÉE : le script l'écrit depuis le gel `src/lib/vernetzung/autoMax.202000.json` (= autoMax.gen.json @ 17d1cc9495, à l'octet) ; 202000 et 202100 inchangées à l'octet ;
-    `20261217202200_auto_max_nachzug.sql` + `supabase/rollback/…_inverse.sql` générés (clé AN seulement, sauvegarde `zwilling_auto_max_nachzug_vorher`, paie exclue) ;
-    banc `auto-max-pglite` étendu (⑤) : 6/6 UTC et 6/6 Berlin ; 202000/202100/202200 dans NACH de vertretung-pglite ; ETAT-CIBLE + fiche à jour.
-  - Étape exacte : bancs en cours (vertretung-pglite, autopilot-1214, T12, wache1, einheitlich, l349, feld-merge, src/lib/vernetzung), UTC puis Berlin ; puis build factice, stand-1217/B.md, commit, « B LOT 53 PRÊT ».
+ : bancs en cours (vertretung-pglite, autopilot-1214, T12, wache1, einheitlich, l349, feld-merge, src/lib/vernetzung), UTC puis Berlin ; puis build factice, stand-1217/B.md, commit, « B LOT 53 PRÊT ».
 
 ## FUTUR (dans l'ordre)
-1. Finir le LOT 53 (ci-dessus). Retour en prod : inverse 202200, puis 202100, puis 202000. 202000 ne se rejoue plus après 202200.
+1. LOT 53 : rendu à la coordination. Pose : clé auto_max déjà AN → appliquer 202200 ; retour : inverse 202200, puis 202100, puis 202000. 202000 ne se rejoue plus après 202200.
 2. **C5**, sur `reprise/c8-c5-machbarkeit-1217` depuis `origin/reprise/pose-1217-j`, sous la clé `hotfix:chiffres_c5_1217` (AUS) :
    - `src/lib/zwilling/machbarkeit.js` importe lib/lohn.js et lib/woche.js ;
    - corriger le défaut C5 de docs/plan-1217 (FIX-CHIFFRES) ;
