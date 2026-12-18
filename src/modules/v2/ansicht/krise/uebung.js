@@ -91,11 +91,14 @@ import { EREIGNISSE } from "../krise.js";
 
 const NACHT = schichtSegment("2026-12-14", "22:00", "06:00");
 const MIN_1600 = NACHT.von - 6 * 60;
-/** Chaque confirmation a un responsable (un rôle, jamais un nom) et une limite de validité (E1-344). */
+/** Chaque confirmation, avec sa stelle responsable et sa limite de validité (E1-344). Le concept ne nomme que la Disposition
+ *  pour l'accord de E-A (16:20) ; les autres restent « nicht festgelegt » (rien d'inventé). La limite : le début du service,
+ *  qui est la `gueltigBis` du mandat du dossier. */
+const FRIST = "spätestens Dienstbeginn Mo 14.12., 22:00";
 export const BEDINGUNGEN = Object.freeze([
-  { option: "E-A", was: "Zusage der Verstärkung E-A", verantwortlich: "Disposition", frist: "Mo 14.12., 18:00" },
-  { option: "V-L", was: "Mietwagen V-L reserviert", verantwortlich: "Fuhrpark", frist: "Mo 14.12., 18:00" },
-  { option: "Bett-C", was: "Bett C für die Nacht 15./16.12.", verantwortlich: "Unterkunft", frist: "Mo 14.12., 20:00" },
+  { option: "E-A", was: "Zusage der Verstärkung E-A", verantwortlich: "Disposition", frist: FRIST },
+  { option: "V-L", was: "Mietwagen V-L", verantwortlich: "nicht festgelegt", frist: FRIST },
+  { option: "Bett-C", was: "Bett C für die Nacht 15./16.12.", verantwortlich: "nicht festgelegt", frist: FRIST },
 ]);
 
 const TEXT = {

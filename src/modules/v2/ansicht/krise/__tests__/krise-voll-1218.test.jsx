@@ -117,7 +117,8 @@ describe("D1-2 · la journée du dossier", () => {
     expect(new Set(c.quellen.map((q) => q.text)).size).toBe(4);
   });
   it("E1-344 : chaque confirmation a une stelle responsable (un rôle, aucun nom) et une Frist", () => {
-    for (const b of BEDINGUNGEN) { expect(b.verantwortlich).toMatch(/^(Disposition|Fuhrpark|Unterkunft)$/); expect(b.frist).toMatch(/^Mo 14\.12\., \d\d:\d\d$/); }
+    for (const b of BEDINGUNGEN) expect(b.frist).toBe("spätestens Dienstbeginn Mo 14.12., 22:00");
+    expect(BEDINGUNGEN.map((b) => b.verantwortlich)).toEqual(["Disposition", "nicht festgelegt", "nicht festgelegt"]);   // le concept ne nomme que la Disposition (16:20)
   });
   it("E1-345 : 16:20 — seul E-A est acquis, les autres contrôles restent ouverts", () => {
     const s = am("16:20");
@@ -137,7 +138,7 @@ describe("D1-2 · la journée du dossier", () => {
   });
   it("rendu : id du dossier, Fristen, étape courante, geste sur copie ; aucun nom réel", () => {
     const html = r(h(KriseChronik, { start: 3 }));
-    for (const t of [c.dossierId, "Verlauf des Dossiers", "Disposition", "bis Mo 14.12., 18:00", "Zusage von E-A erfasst", "Auf der Kopie: nichts wird gespeichert.", "v2-krise-zusage"]) expect(html).toContain(t);
+    for (const t of [c.dossierId, "Verlauf des Dossiers", "Disposition", "spätestens Dienstbeginn Mo 14.12., 22:00", "Zusage von E-A erfasst", "Auf der Kopie: nichts wird gespeichert.", "v2-krise-zusage"]) expect(html).toContain(t);
     expect(r(h(KriseChronik, { start: 99 }))).toContain("32 Std. nachgewiesen von 48 Std.");
   });
 });

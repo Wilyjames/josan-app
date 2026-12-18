@@ -35,7 +35,7 @@ export function KriseChronik({ start = 0 } = {}) {
         {c.bedingungen.map((b) => (
           <div key={b.option} className="v2e-vgl-zeile" data-bedingung={b.option}>
             <span>{tt(b.was)}</span>
-            <span>{tt(b.verantwortlich)} · {tt("bis")} {tt(b.frist)}{s.erhalten.includes(b.option) ? <> · <b>{tt("erhalten")}</b></> : s.gescheitert.includes(b.option) ? <> · <b>{tt("gescheitert")}</b></> : null}</span>
+            <span>{tt("Verantwortlich")}: {tt(b.verantwortlich)} · {tt(b.frist)}{s.erhalten.includes(b.option) ? <> · <b>{tt("erhalten")}</b></> : s.gescheitert.includes(b.option) ? <> · <b>{tt("gescheitert")}</b></> : null}</span>
           </div>
         ))}
       </div>

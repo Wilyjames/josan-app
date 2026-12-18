@@ -15,7 +15,7 @@ complétée : `kriseVollDazu(<Inhalt />)`).
   Freigabe 470 € um 10 € überschritten ; Schon erreicht / Offen / Rückzug jetzt ; **double coût** selon le Storno du Mietwagen
   (nicht gemessen · kostenlos → 320 € / 160 € vermeidbar · 90 € fällig → 410 € / 70 €) ; quatre **Befehle** sur la copie :
   Kosten prüfen · Freigabe anfragen · P2 neu prüfen (560 €) · Rückzug vorbereiten (`ablehnen` : A+B bleiben, V-L bereits gebucht).
-- **Verlauf des Dossiers** (`dossierOeffnen` + `chronik`) : un dossier `ent-…`, quatre événements sources, chaque Zusage avec Stelle et Frist,
+- **Verlauf des Dossiers** (`dossierOeffnen` + `chronik`) : un dossier `ent-…`, quatre événements sources, chaque Zusage avec sa Stelle (le concept ne nomme que la Disposition pour E-A ; les autres « nicht festgelegt ») et sa Frist (spätestens Dienstbeginn = gueltigBis du mandat),
   16:00 → Di pas à pas (« Zusage erfasst » / « Weiter » : rien n'est enregistré), état partiel 16:25, « eine Handlung ist noch kein
   Ergebnis » 17:00, 32 Std. nachgewiesen von 48 Std.
 - **Belastungsprobe** (`stresstest`, `expositionPruefen`, `ablehnen`) : E-A sagt ab · Mietwagen fällt weg · Bett + Funkgerät · S1 · V-R · C abgelehnt ;

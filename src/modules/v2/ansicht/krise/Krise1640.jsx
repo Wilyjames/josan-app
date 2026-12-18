@@ -52,7 +52,7 @@ function Befehl({ id, d }) {
     <div className="v2e-stapel" data-befehl="p2">
       <div className="v2e-vgl-zeile"><span>{tt("P2 · C annehmen, andere Verstärkung")}</span><b>{eur(d.p2.kosten)}</b></div>
       <div className="v2e-vgl-zeile"><span>{tt("gegenüber P1 neu")}</span><b>{signiert(d.p2.kosten - d.p1.kosten)}</b></div>
-      <p className="v2e-leise">{tt(`Mit ${d.p2.optionen.map(name).join(", ")}. Die Zusage von ${name("E-A")} wäre dann nicht mehr nötig.`)}</p>
+      <p className="v2e-leise">{tt(`Mit ${d.p2.optionen.map(name).join(", ")}, bei unveränderten Angeboten — nur, wenn der Wechsel der Verstärkung ohne Kosten möglich bleibt.`)}</p>
     </div>
   ) : <p className="v2e-leise" data-befehl="p2">{tt("P2 ist mit den verfügbaren Optionen nicht anwendbar.")}</p>;
   return (
