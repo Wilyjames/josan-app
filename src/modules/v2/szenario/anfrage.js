@@ -20,7 +20,7 @@ import { gesamtPruefen, variante, personalBedarf, ZUSTAND } from "./gesamt.js";
 import { machbarkeitsNachweis, fingerabdruck } from "./nachweis.js";
 import { personalPruefen, RUHE_STANDARD, GRENZE_KNOTEN } from "../personal/motor.js";
 import { RANGFOLGE } from "../ziel/varianten.js";
-import { stundenText, tagVon, GRUND } from "../kern/index.js";
+import { stundenText, tagVon, GRUND, ZUSTAND_TEXT } from "../kern/index.js";
 
 const liste = (x) => (Array.isArray(x) ? x : []);
 const kopie = (x) => JSON.parse(JSON.stringify(x == null ? null : x));
@@ -172,7 +172,7 @@ export function planRang(a, b, ziel = STANDARD.ziel) {
  * 7.5 — le degré de certitude d'une réponse : un des cinq cas, son texte (« ce que le produit peut dire »), le niveau
  * affiché (1–3) et ce qui manque pour monter d'un niveau.
  */
-export function gewissheit({ antwort, quellenFehlen = [], abgebrochen = false, bester = null, zielExplizit = false, naechstePruefung = null } = {}) {
+export function gewissheit({ antwort, quellenFehlen = [], abgebrochen = false, bester = null, zielExplizit = false, naechstePruefung = null, versionen = null } = {}) {
   let fall;
   if (quellenFehlen.length) fall = FALL.QUELLEN;
   else if (abgebrochen) fall = FALL.ABGEBROCHEN;
@@ -196,7 +196,8 @@ export function gewissheit({ antwort, quellenFehlen = [], abgebrochen = false, b
     text = `Möglich, wenn bestätigt ist: ${bed.join("; ") || "die genannten Bedingungen"}. Annahmen verbrauchen keine echte Ressource.`;
     fuerNaechsteStufe = bed.map((b) => `${b} bestätigen`);
   } else {
-    text = `Eine gemeinsame Lösung ist geprüft. Alle Pflichtbestätigungen liegen vor.${naechstePruefung != null ? ` Nächste Prüfung: ${tagVon(naechstePruefung)}.` : ""}`;
+    // AUDIT-07 (7.5) : « Voici les versions lues et la prochaine échéance de vérification. »
+    text = `Eine gemeinsame Lösung ist geprüft. Alle Pflichtbestätigungen liegen vor.${versionen ? ` Gelesene Stände: ${versionen}.` : ""}${naechstePruefung != null ? ` Nächste Prüfung: ${tagVon(naechstePruefung)}.` : ""}`;
   }
   const optimal = zielExplizit && !abgebrochen && fall !== FALL.QUELLEN;
   return { fall, stufe, stufeText: STUFE_TEXT[stufe], text, fuerNaechsteStufe, optimal,
@@ -267,14 +268,18 @@ export function machbarkeitAnfrage(a = {}) {
     const r = personalPruefen({ ...v.welt.personal, bedarfe: [personalBedarf(e)] });
     const gem = kopf.g.jeEngagement.find((x) => x.engagementId === id);
     return { engagementId: id, lokal: r.verdikte[0] ? r.verdikte[0].zustand : null, gemeinsam: gem ? gem.zustand : null,
-      text: `Lokal einsetzbar: ${r.verdikte[0] ? r.verdikte[0].zustand : "–"} · mit der ganzen Woche vereinbar: ${gem ? gem.zustand : "–"}` };
+      // AUDIT-07 (LANGUE) : le texte affiche le mot allemand (kern ZUSTAND_TEXT), jamais le code (« nicht_moeglich »)
+      text: `Lokal einsetzbar: ${r.verdikte[0] ? ZUSTAND_TEXT[r.verdikte[0].zustand] || r.verdikte[0].zustand : "–"} · mit der ganzen Woche vereinbar: ${gem ? ZUSTAND_TEXT[gem.zustand] || gem.zustand : "–"}` };
   });
   const geltung = {
     periode: { ...a.periode }, fenster: v.fenster, engagements: [...v.bestand, ...v.neu],
     domaenen: schritte[6].ergebnis.domaenen, nichtGeprueft: [...quellenFehlen],
     stand: stand.gesamt, text: `Gültig für ${tagVon(a.periode.von)} bis ${tagVon(a.periode.bis - 1)} (Fenster ±${stundenText(std.fensterMinuten)}), ${v.bestand.length + v.neu.length} Engagements, geprüft: ${schritte[6].ergebnis.domaenen.join(", ")}${quellenFehlen.length ? `; nicht gelesen: ${quellenFehlen.join(", ")}` : ""}.`,
   };
-  const g = gewissheit({ antwort, quellenFehlen, abgebrochen, bester: antwort === ANTWORT.UNVEREINBAR ? { ...bester, erklaerung } : bester, zielExplizit,
+  // 7.5 « les versions lues » : les sources lues de l'état de référence et l'empreinte de l'état figé (étape ①)
+  const gelesen = Object.entries((a.referenz.personal && a.referenz.personal.quellen) || {}).filter(([, z]) => z === "gelesen").map(([n]) => n).sort();
+  const versionen = `${gelesen.length ? `${gelesen.join(", ")}, ` : ""}Stand ${stand.gesamt}`;
+  const g = gewissheit({ antwort, quellenFehlen, abgebrochen, bester: antwort === ANTWORT.UNVEREINBAR ? { ...bester, erklaerung } : bester, zielExplizit, versionen,
     naechstePruefung: bester.g.jeEngagement.length ? Math.min(...bester.g.jeEngagement.map((x) => x.segment.von)) : null });
   const aus = (p) => ({ name: p.name, option: p.option, hypothese: p.hypothese, zulaessig: p.zulaessig, traegt: p.traegt, verletzt: p.verletzt,
     abdeckung: { ...p.abdeckung, text: `Neu: ${stundenText(p.abdeckung.minutenBereit)} bereit, ${stundenText(p.abdeckung.minutenBedingt)} unter Bedingungen von ${stundenText(p.abdeckung.minutenGefordert)} · Bestand: ${stundenText(p.abdeckung.bestandBereit)} bereit, ${stundenText(p.abdeckung.bestandBedingt)} unter Bedingungen von ${stundenText(p.abdeckung.bestandGefordert)}` },
