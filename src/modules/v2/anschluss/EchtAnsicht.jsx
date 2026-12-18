@@ -15,7 +15,8 @@ import { tt } from "../../../i18n.js";
 import { V2Stil, NeuMarke, VerdiktChip, VerdiktBlock } from "../ansicht/Teile.jsx";
 import { datenWahl, v2EchteDatenAn } from "./schalter.js";
 import { echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise } from "./echt.js";
-import { QuellenBand, useAppStand, heuteIso, useLeser, Verweigert } from "./QuellenBand.jsx";
+import { QuellenBand, useAppStand, heuteIso, Verweigert } from "./QuellenBand.jsx";
+import { useLeser } from "./leserHook.js";
 import { verdikteSicht, planSicht, doppeltSicht, vergleichSicht, kriseSicht } from "./sicht.js";   // LOT 4e : tout passe par le filtre de droits
 import { MitFortschritt } from "./Fortschritt.jsx";
 
@@ -64,8 +65,15 @@ export function EchtWochenplan() {
         {z && z.verdikt ? (
           <VerdiktBlock v={z.verdikt} titel={`${z.baustelle} · ${z.zeit}`}>
             <p className="v2e-leise">{tt("Dieselbe Kennung wie in der Lage")}: <span className="v2e-id">{z.verdikt.kurz}</span></p>
+            {z.verdikt.v1 ? <p className="v2e-leise" data-v2-v1="">{tt(z.verdikt.v1)}</p> : null}
           </VerdiktBlock>
         ) : d.zeilen.length && !d.verweigert ? <p className="v2e-leise">{tt("Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.")}</p> : null}
+        {d.buero && d.buero.verdikte && d.buero.verdikte.length ? (
+          <details data-v2-buero="">
+            <summary>{tt("Büro · Funktion je Tag")}</summary>
+            <div className="v2e-stapel">{d.buero.verdikte.map((v) => <p key={v.id} className="v2e-leise" data-zustand={v.zustand}>{v.tag} · {tt(v.team)}: {tt(v.zeile)}</p>)}</div>
+          </details>
+        ) : d.buero && d.buero.text ? <p className="v2e-leise" data-v2-buero="">{tt(d.buero.text)}</p> : null}
       </div>
     </section>
   );

@@ -77,11 +77,14 @@ describe("② gardes", () => {
 });
 
 describe("③ bout en bout sur le chemin « données réelles » (echt.js)", () => {
-  // MA-05 (SIPO, West jeudi) sans titre au registre : AUS → « fehlt » (exclu) ; AN → « offen » (à confirmer) ou « ja » par la Prüfung
+  // MA-05 (SIPO, West jeudi) sans titre au registre : AUS → « fehlt » ; AN → « offen » (à confirmer) ou « ja » par la Prüfung.
+  // LOT 4g (ordre de la Chefin) : un titre absent / périmé n'EXCLUT plus, que la clé soit AN ou AUS — seul « gesperrt » de l'app exclut.
   const ohneTitel = () => { const s = echtStand(); s.qualis = s.qualis.filter((q) => q.maId !== "e05" && q.maId !== "e01" && q.maId !== "e04"); return s; };
   const west = (s) => echteVerdikte(s, { heute: "2026-12-15" }).find((x) => x.baustelle === "West");
-  it("AUS : aucun SIPO titré → West « nicht möglich » (comme avant)", () => {
-    expect(west(ohneTitel()).zustand).toBe("nicht_moeglich");
+  it("AUS : aucun SIPO titré, l'app ne bloque pas → West « zu bestätigen » (4g : jamais « nicht möglich » pour un titre absent)", () => {
+    const w = west(ohneTitel());
+    expect(w.zustand).toBe("zu_bestaetigen");
+    expect(w.gruende.join(" ")).not.toMatch(/nicht mehr zulässig/);
   });
   it("AN : sans titre ni Prüfung → « offen » → West « zu bestätigen », jamais « nicht möglich » ni « bereit »", () => {
     schalterLeserSetzen(() => ({ "hotfix:abdeckung_1214": "an" }));
@@ -93,17 +96,24 @@ describe("③ bout en bout sur le chemin « données réelles » (echt.js)", () 
     const g = west(s).gruende.join(" ");
     expect(g).not.toMatch(/MA-05 steht im Plan auf 100, ist aber nicht mehr zulässig/);
   });
-  it("AN : titre expiré sans Prüfung → MA-05 toujours exclu (fait daté) ; les autres, sans titre SIPO, restent « à confirmer » comme en V1", () => {
+  it("AN : titre expiré, l'app ne bloque pas (nur_abgelaufen, aucune pièce au dossier) → MA-05 PROPOSÉ, à confirmer (4g)", () => {
     schalterLeserSetzen(() => ({ "hotfix:abdeckung_1214": "an" }));
     const s = echtStand(); s.qualis = s.qualis.map((q) => (["e01", "e04", "e05"].includes(q.maId) ? { ...q, ablauf: "2026-12-01" } : q));
     const w = west(s);
-    expect(w.gruende.join(" ")).toMatch(/MA-05 steht im Plan auf 100, ist aber nicht mehr zulässig/);
+    expect(w.gruende.join(" ")).not.toMatch(/MA-05 steht im Plan auf 100, ist aber nicht mehr zulässig/);
     expect(w.zustand).toBe("zu_bestaetigen");
   });
-  it("la bascule de la clé recalcule (clé dans la clé du cache)", () => {
-    const s = ohneTitel();
-    expect(west(s).zustand).toBe("nicht_moeglich");
+  it("titre expiré ET pièce périmée au dossier (l'app dit gesperrt) → MA-05 exclu, clé AN comme AUS", () => {
+    const s = echtStand(); s.qualis = s.qualis.map((q) => (["e01", "e04", "e05"].includes(q.maId) ? { ...q, ablauf: "2026-12-01" } : q));
+    s.dokumentTypen = TYP; s.maDokumente = [{ id: "d5", mitarbeiterId: "e05", typId: "t-sipo", ablaufAm: "2026-12-01", pruefung: { status: "geprueft" } }];
+    expect(west(s).gruende.join(" ")).toMatch(/MA-05 steht im Plan auf 100, ist aber nicht mehr zulässig/);
     schalterLeserSetzen(() => ({ "hotfix:abdeckung_1214": "an" }));
-    expect(west(s).zustand).toBe("zu_bestaetigen");
+    expect(west(s).gruende.join(" ")).toMatch(/MA-05 steht im Plan auf 100, ist aber nicht mehr zulässig/);
+  });
+  it("la bascule de la clé recalcule (clé dans la clé du cache)", () => {
+    const s = { ...ohneTitel(), dokumentTypen: TYP, maDokumente: [{ id: "d5", mitarbeiterId: "e05", typId: "t-sipo", ablaufAm: "2027-06-30", pruefung: { status: "geprueft" } }] };
+    const aus = west(s).gruende.join(" ");
+    schalterLeserSetzen(() => ({ "hotfix:abdeckung_1214": "an" }));
+    expect(west(s).gruende.join(" ")).not.toBe(aus);
   });
 });

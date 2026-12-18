@@ -6,6 +6,8 @@ Lue par `src/modules/v2/ansicht/lage/schalter.js` (`lageVollAn`) ; montée par `
 
 **Rückweg** : clé absente ou ≠ "an" → V2LageKopf rend le haut de Lage de la fenêtre V2, tel quel.
 
+**Profil** : Geschäftsführung und Administrator — wie die Lage, über der die Zeile steht (Profile chefin und master, `src/modules/smart/components/Lage.jsx:432`), nur mit den Rechten des Profils gefiltert (`src/modules/v2/anschluss/lageTor.js`).
+
 ## Ce que fait la clé (étude V2-1 §16 Lot B ; E1-040, 050, 079, 080, 201, 218–224, 229, 362, 364, 365, 366, 400)
 - En-tête : Stand (date de lecture), état des sources (QuellenBand en réel, bandeau Kopie sinon), **Umfang ▾** (Unternehmen / une Baustelle :
   filtre APRÈS le calcul), bascule **Festgestellt | Prognose | Simulation** (Simulation = copie avec renfort fictif, bandeau permanent

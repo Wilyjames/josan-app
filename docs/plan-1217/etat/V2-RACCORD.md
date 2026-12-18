@@ -120,8 +120,30 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   lot5 17/17, lot6 10/10, toute la batterie anschluss/juges verte UTC + Berlin ; keine-paie 144/145 (porten.js V2-SELBST, connu).
   Build rc 0, 139 assets, 0 hôte.
 
+- LOT 4f, branche reprise/v2-raccord-gesamt-1218 (depuis origin/reprise/pose-1217-k 533fe87f9c) :
+  (1) useLeser dans leserHook.js : lint de QuellenBand/EchtAnsicht = base (3 et 1, anciens) ;
+  (2) gesamtEcht.js + werkzeugTor.js : gesamtPruefen sur le chemin réel, besoins tirés de l'app (Zuordnung du Fuhrpark,
+  maison rattachée à la Baustelle, lignes de matériel du Kasten), Büro par fonction × jour, « Geprüft / nicht geprüft
+  (raison) » au lieu de « nur Personal », lecture J−1/J+1 (affichage : la semaine), V1 wochePruefen à côté, mêmes ids
+  partout, P1 sur tous les domaines, sicht par domaine (Fahrzeug/Unterkunft/Material/Büro) ;
+  (3) fiche : Planspiel hors écrans (3 voies : état en argument, zusatzLesen, relais ; outils par v2WerkzeugeSetzen).
+  Tests UTC + Berlin : gesamt-1218 14/14, sicht-1218 17/17, ecrans-echt 21/21, lot5 17/17, lot6 10/10, toute la batterie
+  anschluss/juges/ansicht/propagation/szenario + anbindung-1216 + katalog-ziel verte. keine-paie 1 rouge de la base
+  (ansicht/terrain/maEcht.js, V2-TERRAIN, bestaetigung/logic.js). Bancs chromium « skipped » sur la base pose-1217-k
+  (depuis 156cfe0c9a : rolldown sort un 2e chunk durchfuehrung/kontrolle + lohn/stammdatenRueckleser + data/broadcast,
+  IIFE refusé) — non causé par 4f, non réparé (zone paie). Build rc 0, 142 assets, 0 hôte.
+
+- LOT 4g PRÊT (ordre de la Chefin : n'écarter que ce que l'app dit gesperrt) — branche reprise/v2-raccord-sperre-1218
+  (pose-1217-k 92e21a201f + 4f 3d890c3ea4). personenLesen `nurAppSperre` (défaut vrai via anschlussLesen) : titre
+  périmé/absent → « offen » + remarque (NACHWEIS_ABGELAUFEN_OFFEN / NACHWEIS_FEHLT_OFFEN, zu bestätigen) ; maPlanbar
+  (réglages sd) consulté même titre périmé ; plan.sperre_serveur → gesperrteFunktionen ferme ; clé du cache = clés Plansperre.
+  V2LageVoll.jsx → lageTor.js (filtre des droits ; rouge sicht-1218 ④ de la base). Fiche concept §4g ; REGISTRE régénéré.
+  Tests : sperre-1218 36/36 (2688 combinaisons + D01–D31) ; batterie v2 (anschluss, juges, personal, ansicht, propagation,
+  szenario, keine-paie 164/164) 33 fichiers, 1384 tests UTC+Berlin, 0 rouge ; ziel/reinheit, recette/rejeu verts.
+  Build factice rc 0, 142 assets, 0 hôte. Lint : V2LageVoll.jsx garde l'erreur Date.now() de la base (non introduite).
+
 ## PRÉSENT
-- LOT 4e livré ; en attente de la coordination.
+- LOT 4g livré ; en attente de la coordination.
 
 ## FUTUR
 - Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).

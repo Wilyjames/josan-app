@@ -12,7 +12,7 @@ import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { css } from "../../styles.js";
-import { chromiumOeffnen } from "../mod-gemeinsam-1111/_chromium.js"; import { dynStatisch } from "../mod-gemeinsam-1111/_dynStatisch.js";   // rouges-1202 : rolldown 1.1.x, voir le fichier import { dynStatisch } from "../mod-gemeinsam-1111/_dynStatisch.js";   // rouges-1202 : rolldown 1.1.x, voir le fichier
+import { chromiumOeffnen, einSkript } from "../mod-gemeinsam-1111/_chromium.js"; import { dynStatisch } from "../mod-gemeinsam-1111/_dynStatisch.js";   // rouges-1202 : rolldown 1.1.x, voir le fichier import { dynStatisch } from "../mod-gemeinsam-1111/_dynStatisch.js";   // rouges-1202 : rolldown 1.1.x, voir le fichier
 
 async function buendeln(quelle) {
   const { rolldown } = await import("rolldown");
@@ -20,14 +20,12 @@ async function buendeln(quelle) {
   const eingang = path.join(dir, "eingang.jsx");
   writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
   try {
-    const b = await rolldown({
+    return await einSkript((zusatz) => rolldown({   // LOT 3c : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
-      plugins: [dynStatisch(), { name: "leer", resolveId(id) { return /\?url$/.test(id) ? "\0leer-url" : null; }, load(id) { return id === "\0leer-url" || /\.css$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],
+      plugins: [...zusatz, dynStatisch(), { name: "leer", resolveId(id) { return /\?url$/.test(id) ? "\0leer-url" : null; }, load(id) { return id === "\0leer-url" || /\.css$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],
       logLevel: "silent",
-    });
-    const { output } = await b.generate({ format: "iife", codeSplitting: false });
-    return output[0].code;
+    }));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 

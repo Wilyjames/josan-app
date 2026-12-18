@@ -7,6 +7,8 @@ Lue par `src/modules/v2/ansicht/schalter.js` (`v2StadtAn`) ; la couche vit dans 
 
 **Rückweg** : clé absente ou ≠ "an" → `V2StadtSchicht` rend `null` avant tout calcul : l'onglet Planspiel est identique.
 
+**Profil** : wie sein Host: wer den Reiter „Planspiel“ von Mein Zwilling sieht (`src/modules/planspiel1215/host/PlanspielTor.jsx`) — nur auf der erfundenen Stadt, schreibt nichts.
+
 ## Ce que fait la clé (maquette `#stadt` ; décision 2 de la coordination : couche ALLUMÉE par défaut)
 - « Verdikte auf den Baustellen: an » (bouton an/aus, an au départ) : les verdicts de la semaine sur les Baustellen
   inventées A · B · C — A et B de la tranche 17.2 (mêmes ids que Lage et Wochenplan), le lit de C de la Krise ; au toucher :

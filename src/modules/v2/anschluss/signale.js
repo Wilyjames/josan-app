@@ -38,8 +38,8 @@ export function ereignisseAusEchten(verdikte = []) {
  */
 export function v2Signale(stand, { jetzt, heute = "", marken = {}, antworten = {}, erinnerungen = {} } = {}) {
   if (!Number.isInteger(jetzt)) throw new TypeError("v2Signale: jetzt (Minuten) fehlt");
-  const { a, r } = lauf(stand, { heute });   // LOT 6 : le MÊME calcul que les écrans (mémorisé)
-  const verdikte = r.verdikte.map((v) => ({ ...v, domaene: "personal" }));
+  const { a, r, woche } = lauf(stand, { heute });   // LOT 6 : le MÊME calcul que les écrans (mémorisé)
+  const verdikte = r.verdikte.filter((v) => !woche || woche.has(v.engagementId)).map((v) => ({ ...v, domaene: "personal" }));   // LOT 4f : la semaine, sans les bords
   const ereignisse = ereignisseAusEchten(verdikte);
   const segmenteJeEngagement = Object.fromEntries(a.eingabe.bedarfe.map((b) => [b.engagementId, [{ ...b.segment }]]));
   const { dossiers } = dossiersBilden({ ereignisse, zuteilungen: a.eingabe.zuteilungen, segmenteJeEngagement });

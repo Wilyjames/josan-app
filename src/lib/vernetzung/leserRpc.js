@@ -6,6 +6,6 @@
 //  au serveur (SchutzRegler.jsx, KettenRegler.jsx). Les lecteurs purs (Planspiel lesen/**, netzSteuerung.js) ne
 //  l'importent pas : ils n'atteignent plus supabase (garde H4 ④).
 // ============================================================
-import { vernetzungRpcSetzen } from "./leser.js";
+import { vernetzungRpcSetzen, vernetzungKarteHoererSetzen } from "./leser.js"; import { pontKarteGekommen } from "./pontHoerer.js";   // H4 ④ (18.12) : le pont (LOT 56) est posé ici, pas dans leser.js
 
-vernetzungRpcSetzen(async (n, a) => { const { supabase } = await import("../../supabase.js"); const { data, error } = await supabase.rpc(n, a); if (error) throw error; return data; });
+vernetzungKarteHoererSetzen((k) => pontKarteGekommen(k)); vernetzungRpcSetzen(async (n, a) => { const { supabase } = await import("../../supabase.js"); const { data, error } = await supabase.rpc(n, a); if (error) throw error; return data; });
