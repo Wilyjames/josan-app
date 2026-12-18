@@ -1,10 +1,11 @@
 # État de la fenêtre B (SESSION B, colonne B) — mis à jour toutes les 10 min
 
-**Mise à jour** : 18.12.2026, 14:05 UTC (fenêtre B relancée le 18.12 à 14:00 Berlin, session_016ocQJZoDkm3LW5tC9Qteu2 ; coordination session_016ocQJatBBaZirdExaWcnyL).
+**Mise à jour** : 18.12.2026, 14:55 UTC (fenêtre B relancée le 18.12 à 14:00 Berlin, session_016ocQJZoDkm3LW5tC9Qteu2 ; coordination session_016ocQJatBBaZirdExaWcnyL).
 **Branches** :
-- `reprise/ablaeufe-katalog-1217` : B1 à LOT 50, puis le WIP du LOT 52 ;
+- `reprise/ablaeufe-katalog-1217` : B1 à LOT 52 (3293bf48d9) ;
 - `reprise/b51-auto-max-1217` : LOT 51 et 51b, partie de pose-1217-i (202000 et 202100 POSÉES en prod, clé auto_max AN) ;
-- `reprise/b53-auto-max-nachzug-1217` : depuis b51 @ 17d1cc9495 + merge du LOT 52 (3293bf48d9), LOT 53 ;
+- `reprise/c8-c5-machbarkeit-1217` : depuis pose-1217-j @ de7348af1b, C5 ;
+- `reprise/b53-auto-max-nachzug-1217` : depuis b51 @ 17d1cc9495 + merge du LOT 52 (3293bf48d9) + merge de pose-1217-j (de7348af1b), LOT 53 ;
 - `reprise/plan-1217` : seulement ce fichier.
 **Mise en prod** : je n'ai aucun accès. Ce que je sais vient de la coordination : verw était déjà AN en prod ; les lots 45 et 46 sont dans pose-1217-h ; pose-1217-i contient les lots jusqu'au 49. Le reste dépend de ses poses.
 
@@ -61,29 +62,27 @@
 | 51 | 104db61896 | b51-auto-max | AUTO-MAX : Abläufe hors paie au plafond du code, trigger qui rabat | 20261217202000 | vernetzung:auto_max_1217 |
 | 51b | 3d3cfdd538 (+17d1cc9495) | b51-auto-max | merge du LOT 50 (c61294aaa6), --deckel, catalogue du Zwilling à la grenze | 20261217202100 | auto_max |
 | 52 | 3293bf48d9 | ablaeufe-katalog | V9b ln et projekte, brouillon structuré (PRÊT, pas en prod : pose k) | — | entwurf_objekt |
-| 53 | 552e829f28 | b53-auto-max-nachzug | delta AUTO-MAX : 6 Abläufe ln/projekte au nouveau plafond ; 202000 figée (gel) ; merge pose-j ; lecteur wache1 ; T12 alt_weg | 20261217202200 | ## PRÉSENT
-- **LOT 53 LIVRÉ** sur `reprise/b53-auto-max-nachzug-1217` (= b51 + LOT 52 + pose-1217-j ; base de la pose k). Détail : `docs/stand-1217/B.md` § LOT 53.
-  - Bancs (UTC ET Europe/Berlin, un fichier à la fois) : auto-max-pglite 6/6 ; vertretung-pglite 24/24 ; wache1 9/9 ; c24b-témoin 4/4 ; wache2 8/8 ; T12 6/6 (après ajout de hotfix:alt_weg_1217) ; autopilot-1214 33/33 ; einheitlich 3/3 ; l349 4/4 ; feld-merge 4/4 ; alt-weg-1217-pglite 5/5 ; alt-weg-1217 6/6 ; src/lib/vernetzung 46 fichiers 282/282.
-  - Build factice : 139 assets (base sans sw-assets : ≤ 140), 0 hôte. `auto-max-bauen.mjs --check` vert ; générés à jour.
-- **C5** sur `reprise/c8-c5-machbarkeit-1217` (depuis pose-1217-j), WIP 9247ca4ff2 poussé : `src/lib/hotfixChiffresC51217.js` (clé `hotfix:chiffres_c5_1217`, AUS), machbarkeit.js : 2 lignes complétées, aucune ajoutée (889) ; banc c5 5/5 UTC ; fiche + fichenIndex + manifest régénérés. Étape exacte : bancs voisins UTC/Berlin, build, captures.
+| 53 | 552e829f28 | b53-auto-max-nachzug | delta AUTO-MAX : 6 Abläufe ln/projekte au nouveau plafond ; 202000 figée (gel) ; merge pose-j ; lecteur wache1 ; T12 alt_weg | 20261217202200 | auto_max |
+| C5 | 15171199df | c8-c5-machbarkeit | formule du Erlös de la Machbarkeit : « 7,83 Std. » (2 déc., virgule) ; aucun écran ne la rend | — | hotfix:chiffres_c5_1217 |
+Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md` (LOT 53 : sur b53). Toutes les clés sont AUS par défaut. Toutes les migrations sont ÉCRITES ; c'est la coordination qui les applique.
 
- : bancs en cours (vertretung-pglite, autopilot-1214, T12, wache1, einheitlich, l349, feld-merge, src/lib/vernetzung), UTC puis Berlin ; puis build factice, stand-1217/B.md, commit, « B LOT 53 PRÊT ».
+## PRÉSENT
+- **LOT 53 LIVRÉ** sur `reprise/b53-auto-max-nachzug-1217` @ 552e829f28 (= b51 + LOT 52 + pose-1217-j ; base de la pose k), rendu à la coordination.
+  - Bancs UTC ET Europe/Berlin : auto-max-pglite 6/6 ; vertretung-pglite 24/24 ; wache1 9/9 ; c24b-témoin 4/4 ; wache2 8/8 ; T12 6/6 (après ajout de hotfix:alt_weg_1217) ; autopilot-1214 33/33 ; einheitlich 3/3 ; l349 4/4 ; feld-merge 4/4 ; alt-weg-1217-pglite 5/5 ; alt-weg-1217 6/6 ; src/lib/vernetzung 46 fichiers 282/282. Build factice 139, 0 hôte.
+- **C5 LIVRÉ** sur `reprise/c8-c5-machbarkeit-1217` @ 15171199df.
+  - `src/lib/hotfixChiffresC51217.js` (clé `hotfix:chiffres_c5_1217`, AUS = texte d'avant à l'octet) ; machbarkeit.js : 2 lignes complétées, 0 ajoutée (889) ; lohn.js/woche.js ni modifiés ni ouverts ; fiche docs/schalter/hotfix-chiffres-c5-1217.md ; fichenIndex + schalterManifest régénérés ; fiche C8 (hotfix-chiffres-c-1217.md) : « C5 fait ».
+  - Écran : aucun écran ne rend cette formule (MachbarkeitPanel n'affiche que le montant) → pas de capture.
+  - Bancs (25 fichiers : c5, c-kosmetik, s7 Machbarkeit, g5, paar, verifier, Leitstand, messung, v2 kern/l0, garde-paie Planspiel, noms-3g, …) : 25/25 fichiers, 432 tests, UTC ET Europe/Berlin. Build factice 139, 0 hôte.
+  - Étape exacte : « B C5 PRÊT » envoyé à la coordination ; attendre son lot suivant.
 
 ## FUTUR (dans l'ordre)
-1. LOT 53 : rendu à la coordination. Pose : clé auto_max déjà AN → appliquer 202200 ; retour : inverse 202200, puis 202100, puis 202000. 202000 ne se rejoue plus après 202200.
-2. **C5**, sur `reprise/c8-c5-machbarkeit-1217` depuis `origin/reprise/pose-1217-j`, sous la clé `hotfix:chiffres_c5_1217` (AUS) :
-   - `src/lib/zwilling/machbarkeit.js` importe lib/lohn.js et lib/woche.js ;
-   - corriger le défaut C5 de docs/plan-1217 (FIX-CHIFFRES) ;
-   - aucun calcul de paie modifié ; lohn* et woche.js intouchés (lecture seule).
-3. Après chaque lot : demander le suivant à la coordination.
-4. Recadrage (Chefin) : plafond = ce que le code permet ; niveau 1 seulement pour impossibilité technique ou raison légale (Art. 9, signature, fait physique, Art. 22) ; 4 avec Rückgängig ; 3 avec Ja (argent, messages, relances, paie par sa porte).
-5. Constats hors lot, à la coordination :
-   - T12 : 13 gardes de migrations d'autres lots manquent à ETAT-CIBLE ;
-   - `wache1-jede-tabelle-sagt-ihre-klasse` déjà rouge dans pose-i (forme de 200600) ;
-   - vertretung-pglite : 202000/202100 manquaient à NACH (ajoutées au LOT 53) ; à la fusion dans pose-k, conflit attendu sur la ligne NACH avec 201900 (garder les deux, ordre trié).
+1. Lot suivant demandé à la coordination.
+2. LOT 53 en pose : clé auto_max déjà AN → appliquer 202200 ; retour : inverse 202200, puis 202100, puis 202000. 202000 ne se rejoue plus après 202200. Si un lot ultérieur monte encore un plafond : `--deckel` puis NOUVELLE migration delta (202200 posée = figée elle aussi).
+3. Recadrage (Chefin) : plafond = ce que le code permet ; niveau 1 seulement pour impossibilité technique ou raison légale (Art. 9, signature, fait physique, Art. 22) ; 4 avec Rückgängig ; 3 avec Ja (argent, messages, relances, paie par sa porte).
+4. Constats hors lot, à la coordination : `/scratchpad.log` reste à la racine (signalé, pas supprimé).
 
 ## Règles de travail
 - Commits : `git -c user.name=REPRISE -c user.email=reprise@bus commit`, chemins explicites, sans Co-Authored-By.
-- Build factice seulement. Tests avec `NODE_OPTIONS=--max-old-space-size=4096`, un fichier à la fois, --maxWorkers=1.
+- Build factice seulement. Tests avec `NODE_OPTIONS=--max-old-space-size=4096`, un fichier à la fois, --maxWorkers=1, UTC et Berlin.
 - Aucun sous-agent ni workflow.
 - Toutes les 10 min : (1) WIP poussé sur la branche ; (2) ce fichier sur `reprise/plan-1217` (worktree séparé, ce seul fichier).
