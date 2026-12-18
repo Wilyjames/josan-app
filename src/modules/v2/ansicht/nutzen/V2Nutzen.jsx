@@ -42,8 +42,8 @@ export function NutzenKarte({ messenAn, eingaben, geprueft }) {
             <span className="v2e-stapel" style={{ gap: ".25rem" }}><StandChip stand={i.stand} />{i.stand === "nicht gemessen" ? null : <small>{tt(i.text)}</small>}{i.signal ? <small data-v2n-signal="">{tt("Signal: Abhängigkeiten und Daten prüfen")}</small> : null}</span>
           </div>
         ))}
-        <h4 data-v2n-ausgang="">{tt("Ausgangsbedingungen")} · {tt(a.text)}</h4>
-        <ul className="v2e-stapel" style={{ gap: ".25rem", listStyle: "none", padding: "0rem" }}>
+        <h4 data-v2n-ausgang="" style={{ margin: "0rem", fontSize: "var(--fs-md)", fontWeight: 700, color: "var(--tinte)" }}>{tt("Ausgangsbedingungen")} · {tt(a.text)}</h4>
+        <ul className="v2e-stapel" style={{ gap: ".25rem", listStyle: "none", padding: "0rem", fontSize: "var(--fs-sm)" }}>
           {a.bedingungen.map((b) => <li key={b.key} data-bedingung={b.key} data-stand={b.stand}><StandChip stand={b.stand} /> {tt(b.text)}</li>)}
         </ul>
       </>}

@@ -48,6 +48,8 @@ describe("C2-MAQUETTE · Choix (concept 7.5, 8.2) contre la maquette", () => {
       // dates allemandes à l'écran (jamais AAAA-MM-JJ), un seul numéro par variante
       expect(await page.locator(Z).innerText(), wo).not.toMatch(/\b\d{4}-\d\d-\d\d\b/);
       expect(await page.locator(`${Z} [data-variante]`).evaluateAll((l) => l.map((x) => getComputedStyle(x).listStyleType)), wo).toSatisfy((l) => l.length === 3 && l.every((x) => x === "none"));
+      // bureau : variantes côte à côte (3 colonnes) ; téléphone : empilées
+      expect(await page.locator(`${Z} .v2c-reihe`).evaluate((r) => getComputedStyle(r).display === "grid" ? getComputedStyle(r).gridTemplateColumns.split(" ").length : 1), wo).toBe(breite < 600 ? 1 : 3);
       expect(await pruefen(page, Z, { breite }), wo).toEqual([]);
       expect(await tastatur(page, Z), wo).toEqual([]);
       // gestes au clavier : Fuhrpark nicht gelesen → la certitude baisse ; Vorrang Kosten → l'état pressé suit

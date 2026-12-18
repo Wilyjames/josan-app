@@ -46,6 +46,7 @@ describe("C2-MAQUETTE · V2Nutzen (concept 18.6, 14.5) contre la maquette", () =
       expect(text).not.toMatch(/€/);
       expect(await page.locator(`${Z} button`).count()).toBe(0);
       expect(await page.locator(`${Z} [data-v2n-nutzen]`).getAttribute("data-motor")).toBe(motoren ? "an" : "aus");
+      if (motoren) expect(await page.evaluate((z) => { const h4 = document.querySelector(`${z} [data-v2n-ausgang]`); const h3 = document.querySelector(`${z} [data-v2n-nutzen] h3`); return parseFloat(getComputedStyle(h4).fontSize) <= parseFloat(getComputedStyle(h3).fontSize); }, Z), `${wo} : h4 pas plus grand que h3`).toBe(true);
       expect(await pruefen(page, Z, { breite }), wo).toEqual([]);
       expect(await tastatur(page, Z), wo).toEqual([]);
       expect(page.anfragen).toEqual([]);

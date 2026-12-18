@@ -59,6 +59,8 @@ describe("C2-MAQUETTE · V2Pilot (concept 17.3, 17.4) contre la maquette", () =>
       await s.focus(); await page.keyboard.press("Enter");
       expect(await page.locator(`${Z} details`).first().evaluate((d) => d.open)).toBe(true);
       expect(await pruefen(page, Z, { breite }), `${wo} · volet ouvert`).toEqual([]);
+      expect(await page.locator(Z).innerText(), `${wo} : clés techniques à l'écran`).not.toMatch(/concept:|_12\d\d\b/);
+      expect(await page.locator(`${Z} code`).count()).toBe(0);
       expect(page.anfragen).toEqual([]);
       expect(page.fehler).toEqual([]);
       await page.context().close();

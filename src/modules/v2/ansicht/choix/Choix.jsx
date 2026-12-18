@@ -15,6 +15,8 @@ import { gewissheitTafel, abwaegungTafel, VORRANG, VORRANG_STANDARD, anzeige } f
 import { STUFE_TEXT } from "../../szenario/anfrage.js";
 
 const STUFEN = [3, 2, 1];
+/** C2-MAQUETTE : au bureau, les variantes côte à côte (maquette, Vergleich) — libellé et valeur restent proches. */
+const CHOIX_CSS = "@container v2e (min-width:46rem){.v2e .v2c-reihe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem 1.25rem}}";
 
 export function Gewissheit() {
   const [fuhrpark, setFuhrpark] = useState(true);
@@ -63,7 +65,7 @@ export function Abwaegung() {
           <button key={k} type="button" aria-pressed={t.vorrang === k} data-vorrang-knopf={k} onClick={() => setVorrang(k)}>{tt(text)}</button>
         ))}
       </div>
-      <ol className="v2e-stapel" aria-label={tt("Reihenfolge der Varianten")} style={{ gap: ".5rem", listStyle: "none", padding: "0rem" }}>{/* C2-MAQUETTE : le rang est dans le titre (« 1. Sparsam ») — pas de double numéro */}
+      <style>{CHOIX_CSS}</style><ol className="v2e-stapel v2c-reihe" aria-label={tt("Reihenfolge der Varianten")} style={{ gap: ".5rem", listStyle: "none", padding: "0rem" }}>{/* C2-MAQUETTE : le rang est dans le titre (« 1. Sparsam ») — pas de double numéro */}
         {t.zeilen.map((z) => (
           <li key={z.key} data-variante={z.key}>
             <b>{`${z.platz}. ${tt(z.titel)}`}</b>
