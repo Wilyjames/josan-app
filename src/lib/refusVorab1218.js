@@ -8,31 +8,35 @@
 //   · LEITUNG (tagesbericht_konto = 'leitung' : hat_recht_fuer(ich, 'sonder.vollzugriff'), 20261124210000) :
 //     un profil du compte (drole + droles) porte « sonder.vollzugriff » dans la table vivante des droits ;
 //   · BAUTAGEBUCH (bautagebuch_wer = 'buero' : bautagebuch_an ET hat_recht_fuer(ich, 'baustellen.write'),
-//     20261113432760) : projekte/behinderungKandidaten.js#bautagebuchDarf, la même règle déjà posée (N2 13.12) ;
+//     20261113432760) : la règle de projekte/behinderungKandidaten.js#bautagebuchDarf (N2 13.12), sur les mêmes sources ;
 //   · MA_KONTO (team_ma_konto : role mitarbeiter, 20261108203000) : la session est celle d'un Mitarbeiter (drole ou
 //     rolle « mitarbeiter », la forme que pose App.jsx — même lecture que freigabe1216.js#maSitzung).
 //  « Non » SEULEMENT quand on le sait (table des droits lue, acteur connu) ; sinon l'appel part, le serveur juge.
 //  Filet : un refus 42501 d'une de ces lectures est retenu pour la session ; elle n'est plus relancée.
 //  À la place de l'appel : le MÊME refus que le serveur (code 42501, « Nicht freigegeben. ») — chaque appelant le
 //  traite déjà comme un refus ([] , null, « Dafür fehlt die Berechtigung. ») : l'écran ne change pas.
-//  Modules de l'app importés à la demande (aucun cycle au chargement, aucun fichier de plus au démarrage).
+//  Lectures synchrones de modules purs : clé AUS, l'appel part au même tour qu'hier (aucune attente ajoutée).
 // ============================================================
+import { readFromKarte } from "./schalterKarte.js";
+import { liveRollen, rechteGeladen } from "./rechteSpeicher.js";
+import { verlaufAkteur } from "./akteurKarte.js";
+
 export const REFUS_VORAB_SCHALTER = "fix:refus_vorab_1218";
 export const VORAB_TEXT = "Nicht freigegeben.";
+export const BAUTAGEBUCH_KARTE = "doku:bautagebuch";   // bautagebuch_an (20261113432760) : read_from « doku:bautagebuch » = "an"
 
 const ABGELEHNT = new Set();
 let quellenBanc = null;
 
-/** Bancs seulement : { an, geladen, rollen(recht), akteur, bautagebuch } injectés ; null = les vrais. Vide la mémoire. */
+/** Bancs seulement : { an, geladen, rollen(recht), akteur, karte } injectés (ou { bautagebuch } pour forcer cette règle) ;
+ *  null = les vrais. Vide la mémoire des refus. */
 export function _refusVorabSetzen(q = null) { quellenBanc = q && typeof q === "object" ? q : null; ABGELEHNT.clear(); }
 
-async function quellen() {
-  if (quellenBanc) return quellenBanc;
-  const [b, r, k, p] = await Promise.all([import("../data/backendFlag.js"), import("./rechteSpeicher.js"), import("./akteurKarte.js"),
-    import("../modules/projekte/behinderungKandidaten.js")]);
-  return { an: () => b.schalterAn(REFUS_VORAB_SCHALTER) === true, geladen: r.rechteGeladen, rollen: r.liveRollen, akteur: k.verlaufAkteur,
-    bautagebuch: () => p.bautagebuchDarf() };
-}
+// Modules purs (aucun réseau, aucun magasin) : la carte des clés que backendFlag.js pose (schalterKarte.js), la table
+// vivante des droits (rechteSpeicher.js), l'acteur courant (akteurKarte.js). Lus de façon synchrone.
+const ECHT = Object.freeze({ an: () => readFromKarte()[REFUS_VORAB_SCHALTER] === "an", geladen: rechteGeladen, rollen: liveRollen,
+  akteur: verlaufAkteur, karte: readFromKarte });
+const quellen = () => quellenBanc || ECHT;
 
 const profileVon = (a) => [a.drole, ...(Array.isArray(a.droles) ? a.droles : [])].map((x) => (x == null ? "" : String(x))).filter(Boolean);
 const maSitzung = (a) => !!a && (a.drole === "mitarbeiter" || a.rolle === "mitarbeiter");
@@ -48,16 +52,22 @@ function recht(q, name) {
 /** Les règles (même nom que la garde serveur). Chacune rend true / false / null (inconnu). */
 export const REGEL = Object.freeze({
   LEITUNG: (q) => recht(q, "sonder.vollzugriff"),
-  BAUTAGEBUCH: (q) => q.bautagebuch(),
+  // même règle que projekte/behinderungKandidaten.js#bautagebuchDarf (N2 13.12), relue ici sur les mêmes sources
+  BAUTAGEBUCH: (q) => {
+    if (typeof q.bautagebuch === "function") return q.bautagebuch();
+    const k = q.karte();
+    if (k && typeof k === "object" && Object.keys(k).length && k[BAUTAGEBUCH_KARTE] !== "an") return false;   // carte lue, module éteint
+    return recht(q, "baustellen.write");
+  },
   MA_KONTO: (q) => { const a = q.akteur(); return a ? maSitzung(a) : null; },
 });
 
 const vorabFehler = () => Object.assign(new Error(VORAB_TEXT), { code: "42501", vorab: true });
 
-/** Avant l'appel : lève le refus si la clé est AN et que la règle dit non (ou qu'un refus a été retenu). → an (bool). */
-async function pruefen(name, regel) {
-  let q = null;
-  try { q = await quellen(); } catch { return false; }
+/** Avant l'appel, SANS attente : lève le refus si la clé est AN et que la règle dit non (ou qu'un refus a été
+ *  retenu). → an (bool). Clé AUS : rend false tout de suite (l'appel d'hier part au même tour). */
+function pruefen(name, regel) {
+  const q = quellen();
   let an = false;
   try { an = q.an() === true; } catch { an = false; }
   if (!an) return false;
@@ -69,17 +79,17 @@ async function pruefen(name, regel) {
 }
 
 /** Forme « lève » : `ruf()` lève l'erreur du serveur (code 42501). */
-export async function vorabRuf(name, regel, ruf) {
-  const an = await pruefen(name, regel);
-  try { return await ruf(); }
-  catch (e) { if (an && e && String(e.code) === "42501") ABGELEHNT.add(name); throw e; }
+export function vorabRuf(name, regel, ruf) {
+  let an = false;
+  try { an = pruefen(name, regel); } catch (e) { return Promise.reject(e); }
+  if (!an) return ruf();   // AUS (ou clé illisible) : la promesse d'hier, telle quelle
+  return Promise.resolve(ruf()).catch((e) => { if (e && String(e.code) === "42501") ABGELEHNT.add(name); throw e; });
 }
 
 /** Forme « supabase » : `ruf()` = `s.rpc(name, args)`, qui rend { data, error } ; le refus vorab a la même forme. */
-export async function vorabRpc(name, regel, ruf) {
+export function vorabRpc(name, regel, ruf) {
   let an = false;
-  try { an = await pruefen(name, regel); } catch (e) { return { data: null, error: { code: "42501", message: e.message } }; }
-  const res = await ruf();
-  if (an && res && res.error && String(res.error.code) === "42501") ABGELEHNT.add(name);
-  return res;
+  try { an = pruefen(name, regel); } catch (e) { return Promise.resolve({ data: null, error: { code: "42501", message: e.message } }); }
+  if (!an) return ruf();   // AUS : l'appel d'hier, tel quel
+  return Promise.resolve(ruf()).then((res) => { if (res && res.error && String(res.error.code) === "42501") ABGELEHNT.add(name); return res; });
 }

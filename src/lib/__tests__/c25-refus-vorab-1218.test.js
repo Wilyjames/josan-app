@@ -16,7 +16,7 @@ import { describe, it, expect, afterEach, vi } from "vitest";
 const rpc = vi.fn();
 vi.mock("../../supabase.js", () => ({ supabase: { rpc: (...a) => rpc(...a) } }));
 
-import { _refusVorabSetzen, REGEL, vorabRuf } from "../refusVorab1218.js";
+import { _refusVorabSetzen, REGEL, vorabRuf, BAUTAGEBUCH_KARTE } from "../refusVorab1218.js";
 import { bautagebuchRepository, eintraegeFuerDoku } from "../../modules/bautagebuch/repository.js";
 import { statusRepository } from "../../modules/chat/status.js";
 import { umfragenRepository } from "../../modules/chat/umfragen.js";
@@ -141,8 +141,25 @@ describe("⑥ les règles", () => {
     expect(REGEL.MA_KONTO(q({ akteur: () => ({ drole: "teamleiter" }) }))).toBe(false);
     expect(REGEL.MA_KONTO(q({}))).toBeNull();
   });
-  it("BAUTAGEBUCH : le verdict de bautagebuchDarf tel quel", () => {
-    for (const v of [true, false, null]) expect(REGEL.BAUTAGEBUCH(q({ bautagebuch: () => v }))).toBe(v);
+  it("BAUTAGEBUCH : la règle de bautagebuchDarf (carte doku:bautagebuch, puis baustellen.write)", () => {
+    const b = (o) => ({ geladen: () => true, rollen: () => ["einsatzleiter", "chefin"], akteur: () => null, karte: () => ({}), ...o });
+    expect(REGEL.BAUTAGEBUCH(b({ karte: () => ({ "x:y": "an" }), akteur: () => ({ drole: "einsatzleiter" }) }))).toBe(false);   // carte lue, module éteint
+    expect(REGEL.BAUTAGEBUCH(b({ karte: () => ({ [BAUTAGEBUCH_KARTE]: "an" }), akteur: () => ({ drole: "lohn" }) }))).toBe(false);
+    expect(REGEL.BAUTAGEBUCH(b({ karte: () => ({ [BAUTAGEBUCH_KARTE]: "an" }), akteur: () => ({ drole: "lohn", droles: ["einsatzleiter"] }) }))).toBe(true);
+    expect(REGEL.BAUTAGEBUCH(b({ karte: () => ({ [BAUTAGEBUCH_KARTE]: "an" }) }))).toBeNull();   // acteur inconnu
+    expect(REGEL.BAUTAGEBUCH(b({ geladen: () => false, akteur: () => ({ drole: "lohn" }) }))).toBeNull();   // carte vide, droits non lus
+  });
+  it("mêmes verdicts que projekte/behinderungKandidaten.js#bautagebuchDarf sur les mêmes sources", async () => {
+    const { bautagebuchDarf } = await import("../../modules/projekte/behinderungKandidaten.js");
+    const faelle = [
+      [{}, true, ["einsatzleiter"], { drole: "lohn" }], [{ [BAUTAGEBUCH_KARTE]: "an" }, true, ["einsatzleiter"], { drole: "lohn" }],
+      [{ [BAUTAGEBUCH_KARTE]: "an" }, true, ["einsatzleiter"], { drole: "einsatzleiter" }], [{ [BAUTAGEBUCH_KARTE]: "aus" }, true, ["lohn"], { drole: "lohn" }],
+      [{ [BAUTAGEBUCH_KARTE]: "an" }, false, null, { drole: "lohn" }], [{ [BAUTAGEBUCH_KARTE]: "an" }, true, ["lohn"], null],
+    ];
+    for (const [k, g, r, a] of faelle) {
+      const quellen = { geladen: () => g, rollen: () => r, akteur: () => a, karte: () => k };
+      expect(REGEL.BAUTAGEBUCH(quellen), JSON.stringify([k, g, r, a])).toBe(bautagebuchDarf({ geladen: () => g, rollen: () => r, akteur: () => a, karte: () => k }));
+    }
   });
   it("une règle qui lève compte pour « on ne sait pas » : l'appel part", async () => {
     _refusVorabSetzen({ ...welt({ an: true }), akteur: () => { throw new Error("x"); } });

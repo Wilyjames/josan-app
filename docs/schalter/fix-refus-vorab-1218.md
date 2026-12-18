@@ -11,7 +11,7 @@ Clé lue côté client seulement (`src/lib/refusVorab1218.js`). Aucune migration
 
 | Lecture (RPC) | Garde serveur | Règle côté client | Appelants |
 |---|---|---|---|
-| `bautagebuch_liste` | `bautagebuch_wer` = buero : `bautagebuch_an` ET `hat_recht_fuer(ich, 'baustellen.write')` (20261113432760) | `bautagebuchDarf()` (projekte/behinderungKandidaten.js, N2 13.12) | Dokumentation (`eintraegeFuerDoku`), candidats de Nachtrag, assistant (`betriebBautagebuch`) |
+| `bautagebuch_liste` | `bautagebuch_wer` = buero : `bautagebuch_an` ET `hat_recht_fuer(ich, 'baustellen.write')` (20261113432760) | règle de `bautagebuchDarf()` (projekte/behinderungKandidaten.js, N2 13.12), rejouée sur les mêmes sources | Dokumentation (`eintraegeFuerDoku`), candidats de Nachtrag, assistant (`betriebBautagebuch`) |
 | `ma_chat_status_lesen`, `ma_chat_umfragen_lesen`, `ma_chat_termine_lesen` | `team_ma_konto` : role mitarbeiter (20261108203000) | session d'un Mitarbeiter (drole/rolle « mitarbeiter ») | fil du chat MA (`useFadenStatus`, `useUmfragen`, `useTermine`), aussi dans la vue empruntée du bureau |
 | `netz_eskalation_lesen`, `netz_zwilling_verlauf`, `netz_profil_verteilung_lesen` | `tagesbericht_konto` = leitung : `hat_recht_fuer(ich, 'sonder.vollzugriff')` (20261124210000) | un profil du compte porte `sonder.vollzugriff` dans la table vivante des droits | `ketteRepository.lesen`, `steuerungRepository.verlauf`, `profilVerteilungRepository.lesen` |
 
