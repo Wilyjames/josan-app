@@ -1,7 +1,7 @@
 # Couverture des clés par les bancs — pose m (C24, 18.12.2026)
 
-Généré par `node scripts/couverture-1218/cles.mjs --alle` sur `reprise/pose-1218-m` @01d6ccb576, plus les deux bancs ajoutés
-par `reprise/c-couverture-1218`. Les règles de jugement sont écrites en tête du script : clé ← fiche `docs/schalter` ; un banc
+Généré par `node scripts/couverture-1218/cles.mjs --alle` sur `reprise/pose-1218-m` @01d6ccb576, plus les sept bancs chromium
+ajoutés par `reprise/c-couverture-1218`. Les règles de jugement sont écrites en tête du script : clé ← fiche `docs/schalter` ; un banc
 touche une clé s'il l'écrit ou importe son porteur.
 - **(a)** : un banc qui dit l'octet ou l'identité clé AUS.
 - **(b)** : un banc qui pose « an » ou dit AN.
@@ -11,26 +11,36 @@ touche une clé s'il l'écrit ou importe son porteur.
 La règle (c) « même dossier » est large : elle prouve qu'un rendu chromium de l'écran existe, pas forcément avec la clé AN.
 
 **Résultat** :
-- **Clés de `allumage-pose-m.md`** (les premières allumées, préfixes concept/fix) : **0 trou**, gardé par
+- **Les 107 clés de la pose m** : (a) 0 trou, (b) 0 trou, **(c) 0 trou**.
+- **Clés de `allumage-pose-m.md`** (les premières allumées, préfixes concept/fix) : 0 trou, gardé par
   `scripts/couverture-1218/cles.test.mjs` ①.
-  - Les deux bancs chromium qui manquaient sont écrits : `ausfuehrung-audit19-1218-chromium.test.js` (`concept:v2_ausfuehrung_1218`
-    et `concept:v2_audit_19_1218`) et `bedingungen-libell-1218-chromium.test.js` (`concept:v2_bedingungen_libell_1218`).
-  - Chacun passe 2/2 en UTC et en Europe/Berlin.
-- **Les 107 clés de la pose m** : (a) 0 trou, (b) 0 trou, (c) 5 trous (liste plus bas).
 - **Hors de ce relevé** (préfixes demandés : concept, fix, planspiel, stammdaten) : les clés `hotfix:*`, `v2audit:*`,
   `vernetzung:*`, `perf:*`… Par exemple `v2audit:g6_wohnort_1218`, `v2audit:g3_messung_1218` et `vernetzung:pont_1218` de la pose
   m : leurs bancs pglite existent (fiches), mais ils ne sont pas jugés ici.
 
-## Les trous (c) restants — clés à écran sans banc chromium
+## Les sept bancs chromium écrits pour fermer (c)
 
-| Clé | (a) AUS = octet | (b) AN | (c) chromium | bancs | fiche |
-|-----|-----------------|--------|--------------|-------|-------|
-| `concept:lv_waechter_1214` | oui (1) | oui (1) | **NON** | 1 | docs/schalter/concept-lv-waechter-1214.md |
-| `concept:plan_unterkunft_1214` | oui (1) | oui (1) | **NON** | 1 | docs/schalter/concept-plan-unterkunft-1214.md |
-| `fix:ma_suche_ersatz_1218` | oui (1) | oui (1) | **NON** | 2 | docs/schalter/fix-ma-suche-ersatz-1218.md |
-| `fix:planungspanel_1218` | oui (1) | oui (1) | **NON** | 1 | docs/schalter/fix-planungspanel-1218.md |
-| `stammdaten:start_suche` | oui (3) | oui (3) | **NON** | 5 | docs/schalter/stammdaten-start-suche.md |
+Chacun passe 2/2 (largeurs 390 et 1280) en UTC et en Europe/Berlin ; dans chacun : 0 requête réseau, 0 erreur de page,
+pas de défilement en largeur. Données inventées, aucun nom réel.
 
+| Clé | Banc | Ce qu'il voit dans le navigateur |
+|-----|------|----------------------------------|
+| `concept:v2_ausfuehrung_1218`, `concept:v2_audit_19_1218` | `src/modules/v2/ansicht/ausfuehrung/__tests__/ausfuehrung-audit19-1218-chromium.test.js` | les trois lignes d'audit ajoutées à la ligne méta ; sans elles, le même écran |
+| `concept:v2_bedingungen_libell_1218` | `src/modules/v2/ansicht/bedingungen/__tests__/bedingungen-libell-1218-chromium.test.js` | « 107 Std. nach Ursache » ; « Betroffene Schichten » ouvre et ferme l'abgleich |
+| `fix:ma_suche_ersatz_1218` | `src/modules/ma-suche/__tests__/ma-suche-ersatz-1218-chromium.test.js` | AUS et « aus » : la recherche d'hier (« Nichts gefunden. ») ; AN : l'écran de remplacement reçoit ses props |
+| `fix:planungspanel_1218` | `src/modules/einsatzsteuerung/__tests__/planungspanel-1218-chromium.test.js` | « Alle übernehmen » : AN s'arrête au premier refus et dit « Angehalten: 1 / 3 übernommen. » ; AUS : les trois partent, aucun message (390 : par le tiroir) |
+| `concept:lv_waechter_1214` | `src/__tests__/concept-lv-waechter-1214/lv-waechter-1218-chromium.test.js` | PflichtenDeckung : même DOM à l'octet AN/AUS ; AN seul envoie UN zwilling_fakten_melden, sans nom ni pièce |
+| `concept:plan_unterkunft_1214` | `src/__tests__/manque-1214/plan-unterkunft-1218-chromium.test.js` | ligne « Plan senden » : AN ajoute la seule puce « ⚠ 2 Personen weit weg ohne Unterkunft », qui tient dans la largeur ; AUS : la ligne d'hier |
+| `stammdaten:start_suche` | `src/modules/koordination/__tests__/f1-stamm-start-suche-1218-chromium.test.js` | Stammdaten (par l'hôte) : AN s'ouvre sur la personne (1 / 3), « Suche leeren » rend les trois ; AUS et « aus » : la liste entière |
+
+**Remarques d'environnement** :
+- Les bancs `fix:planungspanel_1218`, `concept:lv_waechter_1214`, `concept:plan_unterkunft_1214` et `stammdaten:start_suche` ont
+  leur propre assemblage rolldown, avec un greffon qui remplace un module **pour la scène seulement** (`wochenVorschlag.js` par
+  trois lignes fixes, `src/supabase.js` par un client muet ou qui note les rpc) ; aucun fichier source n'est touché.
+- `stammdaten:start_suche` : l'assemblage d'un seul morceau (`einSkript`, iife) de tout l'hôte appelle `init_storage` avant de
+  le définir (« init_storage is not a function »). Le banc existant `src/__tests__/anciens-39/a1-stamm-konten-404.test.js`
+  tombe sur la même erreur sur cette base (3/3 rouges, `window.__start is not a function`). Le nouveau banc assemble en ESM
+  découpé et sert les morceaux à la page depuis une origine fictive ; a1 n'est pas modifié.
 
 ## Tableau complet (107 clés)
 
@@ -45,8 +55,8 @@ La règle (c) « même dossier » est large : elle prouve qu'un rendu chromium d
 | `concept:kette_im_leitstand_1214` | oui (3) | oui (4) | oui (5) | 4 | docs/schalter/concept-kette-im-leitstand-1214.md |
 | `concept:konto_ohne_akte_1214` | oui (1) | oui (2) | sans écran | 2 | docs/schalter/concept-konto-ohne-akte-1214.md |
 | `concept:leitstand_kette_reste_1214` | oui (7) | oui (7) | oui (4) | 7 | docs/schalter/concept-leitstand-kette-reste-1214.md |
-| `concept:lv_waechter_1214` | oui (1) | oui (1) | **NON** | 1 | docs/schalter/concept-lv-waechter-1214.md |
-| `concept:plan_unterkunft_1214` | oui (1) | oui (1) | **NON** | 1 | docs/schalter/concept-plan-unterkunft-1214.md |
+| `concept:lv_waechter_1214` | oui (2) | oui (2) | oui (1) | 2 | docs/schalter/concept-lv-waechter-1214.md |
+| `concept:plan_unterkunft_1214` | oui (2) | oui (2) | oui (1) | 2 | docs/schalter/concept-plan-unterkunft-1214.md |
 | `concept:planspiel_1215` | oui (20) | oui (17) | oui (1) | 21 | docs/schalter/concept-planspiel-1215.md |
 | `concept:signale_v2_1216` | oui (11) | oui (12) | sans écran | 14 | docs/schalter/concept-signale-v2-1216.md |
 | `concept:v2_assistent_1218` | oui (9) | oui (9) | oui (3) | 10 | docs/schalter/concept-v2-assistent-1218.md |
@@ -109,17 +119,17 @@ La règle (c) « même dossier » est large : elle prouve qu'un rendu chromium d
 | `fix:abwesenheit_fremd_maid_1218` | oui (2) | oui (2) | oui (1) | 2 | docs/schalter/fix-abwesenheit-fremd-maid-1218.md |
 | `fix:eine_abwesenheit_1217` | oui (1) | oui (1) | sans écran | 1 | docs/schalter/fix-eine-abwesenheit-1217.md |
 | `fix:glocke_prioritaet_zusage_au_1213` | oui (2) | oui (2) | sans écran | 2 | docs/schalter/fix-glocke-prioritaet-zusage-au-1213.md |
-| `fix:kein_falscher_null_1213` | oui (1) | oui (1) | oui (66) | 1 | docs/schalter/fix-kein-falscher-null-1213.md |
+| `fix:kein_falscher_null_1213` | oui (1) | oui (1) | oui (71) | 1 | docs/schalter/fix-kein-falscher-null-1213.md |
 | `fix:ks_glocken_badge_1213` | oui (83) | oui (21) | sans écran | 138 | docs/schalter/fix-ks-glocken-badge-1213.md |
 | `fix:leser_akteur_1218` | oui (2) | oui (2) | sans écran | 2 | docs/schalter/fix-leser-akteur-1218.md |
-| `fix:ma_suche_ersatz_1218` | oui (1) | oui (1) | **NON** | 2 | docs/schalter/fix-ma-suche-ersatz-1218.md |
+| `fix:ma_suche_ersatz_1218` | oui (2) | oui (2) | oui (1) | 3 | docs/schalter/fix-ma-suche-ersatz-1218.md |
 | `fix:material_gsmr_1218` | oui (1) | oui (1) | sans écran | 1 | docs/schalter/fix-material-gsmr-1218.md |
 | `fix:netz_lesen_ohne_stamm_1213` | oui (1) | oui (1) | oui (5) | 1 | docs/schalter/fix-netz-lesen-ohne-stamm-1213.md |
 | `fix:nur_hauptprofil_1213` | oui (17) | oui (18) | sans écran | 18 | docs/schalter/fix-nur-hauptprofil-1213.md |
-| `fix:planungspanel_1218` | oui (1) | oui (1) | **NON** | 1 | docs/schalter/fix-planungspanel-1218.md |
-| `fix:profile_alle_1217` | oui (1) | oui (1) | oui (66) | 1 | docs/schalter/fix-profile-alle-1217.md |
-| `fix:profile_sicht_1216` | oui (2) | oui (2) | oui (66) | 2 | docs/schalter/fix-profile-sicht-1216.md |
-| `fix:rechnung_bezahlt_eine_quelle_1213` | oui (2) | oui (2) | oui (66) | 2 | docs/schalter/fix-rechnung-bezahlt-eine-quelle-1213.md |
+| `fix:planungspanel_1218` | oui (2) | oui (2) | oui (2) | 2 | docs/schalter/fix-planungspanel-1218.md |
+| `fix:profile_alle_1217` | oui (1) | oui (1) | oui (71) | 1 | docs/schalter/fix-profile-alle-1217.md |
+| `fix:profile_sicht_1216` | oui (2) | oui (2) | oui (71) | 2 | docs/schalter/fix-profile-sicht-1216.md |
+| `fix:rechnung_bezahlt_eine_quelle_1213` | oui (2) | oui (2) | oui (71) | 2 | docs/schalter/fix-rechnung-bezahlt-eine-quelle-1213.md |
 | `fix:refus_vorab_1218` | oui (1) | oui (1) | sans écran | 1 | docs/schalter/fix-refus-vorab-1218.md |
 | `fix:stundenkette_wahrheit_1213` | oui (62) | oui (64) | oui (12) | 75 | docs/schalter/fix-stundenkette-wahrheit-1213.md |
 | `fix:traeger_profil_1217` | oui (1) | oui (1) | sans écran | 1 | docs/schalter/fix-traeger-profil-1217.md |
@@ -140,8 +150,8 @@ La règle (c) « même dossier » est large : elle prouve qu'un rendu chromium d
 | `planspiel:soll_gesten_1217` | oui (6) | oui (6) | oui (1) | 8 | docs/schalter/planspiel-soll-gesten-1217.md |
 | `stammdaten:eintritt_fix_1211` | oui (2) | oui (1) | oui (1) | 2 | docs/schalter/stammdaten-eintritt-fix-1211.md |
 | `stammdaten:ma_anlage_1218` | oui (1) | oui (1) | oui (1) | 1 | docs/schalter/stammdaten-ma-anlage-1218.md |
-| `stammdaten:start_suche` | oui (3) | oui (3) | **NON** | 5 | docs/schalter/stammdaten-start-suche.md |
+| `stammdaten:start_suche` | oui (4) | oui (4) | oui (1) | 6 | docs/schalter/stammdaten-start-suche.md |
 | `stammdaten:umbenennen_plan_melden_1123` | oui (2) | oui (2) | sans écran | 2 | docs/schalter/stammdaten-umbenennen-plan-melden-1123.md |
 | `stammdaten:umbenennen_plan_nachziehen` | oui (2) | oui (2) | sans écran | 2 | docs/schalter/stammdaten-umbenennen-plan-nachziehen.md |
 
-107 clés ; trous : (a) 0 · (b) 0 · (c) 5
+107 clés ; trous : (a) 0 · (b) 0 · (c) 0
