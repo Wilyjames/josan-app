@@ -25,7 +25,7 @@ import { tagesberichtDesignAn } from "../schalter.js"; import { teamLesbarZusatz
 import KachelReihe from "./KachelReihe.jsx";
 import PersonenKarten from "./PersonenKarten.jsx";
 import MonatsMatrix, { quoteText, zahlText } from "./MonatsMatrix.jsx";
-import StatusSpiegel from "./StatusSpiegel.jsx";
+import StatusSpiegel from "./StatusSpiegel.jsx"; import { libellDazu } from "../../v2/ansicht/libellen/LibellZeile.jsx"; import { berichteAusGesamt } from "../../v2/ansicht/libellen/modell.js";
 
 /** Les clés de periodenKennzahlen (contrat §5), à zéro : une personne sans aucun jour. */
 export const LEER = Object.freeze({
@@ -421,5 +421,5 @@ export default function TeamCockpit({ von, bis, onPersonOeffnen, onMonatOeffnen,
   if (fehler) return <p className="tb-fehler" role="alert">{fehlerText(fehler)}</p>;
   if (!daten) return <p className="tb-hinweis" aria-busy={laedt ? "true" : "false"}>{laedt ? tt("Lade Tagesberichte …") : tt("Keine Daten im Zeitraum.")}</p>;
   if (!daten.personen.length) return <p className="tb-hinweis">{tt("Noch keine Person mit Funktion im Zeitraum.")}</p>;
-  return <TeamCockpitAnsicht daten={daten} filter={filter} onFilter={setFilter} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />;
+  return libellDazu(<TeamCockpitAnsicht daten={daten} filter={filter} onFilter={setFilter} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />, berichteAusGesamt(daten.gesamt), { onAktion: () => setFilter("offen"), ort: "berichte" });   // V2-TERRAIN 3b-2 : concept:v2_libellen_1218 AN → la ligne Berichte (R53), geste = la tuile « offene Tage » ; AUS : l'élément tel quel
 }

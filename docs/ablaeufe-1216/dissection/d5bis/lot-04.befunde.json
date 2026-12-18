@@ -110,10 +110,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Ein Büroprofil hat keine Vertretung (Matrix aus zwilling_katalog_lesen.vertretungen), ggf. heute abwesend.",
-    "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:363"
+    "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:364"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:363 (offeneVorschlaege beim Öffnen des Panels, nur Client)",
+    "heute": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:364 (offeneVorschlaege beim Öffnen des Panels, nur Client)",
     "fehlt_de": "Keine Erkennung ohne offenen Bildschirm: bei neuer Abwesenheit ohne Vertretung müsste ein Server-Trigger den Vorschlag als Fakt an die Leitung senden."
    },
    "signal": {
@@ -125,14 +125,14 @@
      "nr": 1,
      "geste": "zwillingRegler.vertretungSetzen",
      "titel_de": "Vorgeschlagene Vertretung übernehmen (einzeln oder alle)",
-     "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:380",
+     "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:381",
      "schreibt": "RPC zwilling_vertretung_setzen (Matrix vertretung)",
      "profil": "chefin",
      "auch": [
       "master"
      ],
      "rechtZeile": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:195",
-     "schirm": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:419",
+     "schirm": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:420",
      "stufen": {
       "1": "Informieren: Kennzahl 'abwesend ohne Vertretung' im Panel.",
       "2": "Vorschlagen: Nachbarprofil desselben Bereichs als Vorschlag (vorschlagFuer), nur sichtbar im geöffneten Panel.",
@@ -141,16 +141,16 @@
       "5": "Regler ohne Wirkung: kein Lernen aus angenommenen/abgelehnten Vorschlägen."
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:395",
-      "2": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:416",
-      "3": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:369",
+      "1": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:396",
+      "2": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:417",
+      "3": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:370",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:362"
+      "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:363"
      },
      "schutz": null
     }
@@ -241,10 +241,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Zustände in Konten, Stammdaten, Ablauf-Vorlagen, Netz-Schritten, Anträgen, LN, Kraftstoff-Lohnabzügen und Glocken.",
-    "beleg": "src/modules/zwillingMa/kette.js:402"
+    "beleg": "src/modules/zwillingMa/kette.js:404"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingMa/kette.js:577 (bruecheFinden nur beim Öffnen der Fiche in Bürosicht)",
+    "heute": "src/modules/zwillingMa/kette.js:585 (bruecheFinden nur beim Öffnen der Fiche in Bürosicht)",
     "fehlt_de": "Keine Server-Erkennung: Brüche (Konto fehlt, Schritt ohne Empfänger, offener Antrag in abgeschlossenem Monat) müssten per Cron als Fakt an Verwaltung/Leitung gemeldet werden."
    },
    "signal": {
@@ -270,7 +270,7 @@
       "5": "Regler ohne Wirkung: kein Code lernt aus diesem Schritt."
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingMa/kette.js:577",
+      "1": "src/modules/zwillingMa/kette.js:585",
       "2": null,
       "3": null,
       "4": null,
@@ -279,7 +279,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingMa/kette.js:501"
+      "beleg": "src/modules/zwillingMa/kette.js:509"
      },
      "schutz": null
     }
@@ -328,7 +328,7 @@
    "id": "RoW.ablauf.fristgerecht",
    "art": "gelesen_ohne_wirkung",
    "regler": "Soll 'ablauf_fristgerecht:<modell>' (P.sollSetzen in Profil einstellen)",
-   "beleg": "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:94",
+   "beleg": "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:95",
    "anschluss_de": "Im Lot nur als Ist/Soll-Zeile angezeigt; Unterschreitung sollte Fristen/Erinnerungen des Ablaufs verschärfen."
   }
  ],
@@ -478,31 +478,31 @@
   },
   {
    "id": "zwillingRegler.zeileSetzen",
-   "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:274",
+   "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:275",
    "schreibt": "RPC zwilling_katalog_setzen (Profile einer Katalogzeile)",
    "profil": "chefin",
    "rechtZeile": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:323"
   },
   {
    "id": "zwillingRegler.vertretungSetzen",
-   "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:380",
+   "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:381",
    "schreibt": "RPC zwilling_vertretung_setzen",
    "profil": "chefin",
    "rechtZeile": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:195"
   },
   {
    "id": "zwillingRegler.traegerSetzen",
-   "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:505",
+   "beleg": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:506",
    "schreibt": "RPC zwilling_profil_traeger_setzen (traeger.js)",
    "profil": "chefin",
-   "rechtZeile": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:485"
+   "rechtZeile": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:486"
   },
   {
    "id": "zwillingRegler.reglerSollSetzen",
-   "beleg": "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:94",
+   "beleg": "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:95",
    "schreibt": "RPC zwilling_regler_soll_setzen (objektiv ablauf_fristgerecht:<modell>)",
    "profil": "chefin",
-   "rechtZeile": "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:53"
+   "rechtZeile": "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:54"
   },
   {
    "id": "zwillingRegler.profilzielSollSetzen",

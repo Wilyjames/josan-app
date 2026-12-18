@@ -167,7 +167,8 @@ export function signalZeileSicht(z, L) {
   const name = textFuer(z.signalName, L);
   if (name == null) return null;
   const ohneOrt = (s) => String(s).split(" · ")[0];
-  return { ...z, signalName: L && L.darf.plan ? name : ohneOrt(name), funktion: textFuer(z.funktion, L) ?? "" };
+  const { ziel, ...rest } = z;   // R4 : le lien vers le dossier seulement au profil qui a la vue « plan » (12.3 : « le dossier autorisé »)
+  return { ...rest, signalName: L && L.darf.plan ? name : ohneOrt(name), funktion: textFuer(z.funktion, L) ?? "", ...(ziel && L && L.darf.plan ? { ziel } : {}) };
 }
 
 /** Les seuls fichiers qui lisent le calcul (echt.js / lage.js) : tout autre lecteur doit passer par ici (banc sicht-1218). */

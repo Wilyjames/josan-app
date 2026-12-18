@@ -14,7 +14,7 @@ import { useMeineWoche } from "../../kraftstoff/components/VerbrauchMeineWoche.j
 import { modulVerhaltenAn } from "./schalter.js";
 import { echterVerbrauch } from "../../kraftstoff/logic.js";
 import { kraftstoffBefund, eigeneAnfrageHinweis, planFahrtVon } from "./kraftstoffZwilling.js";
-import ZwillingBefund from "./ZwillingBefund.jsx";
+import ZwillingBefund from "./ZwillingBefund.jsx"; import { libellDazu } from "../../v2/ansicht/libellen/LibellZeile.jsx"; import { kraftstoffAusAnfragen } from "../../v2/ansicht/libellen/modell.js";
 
 export const KRAFTSTOFF_PROFIL = "kraftstoff";
 
@@ -37,8 +37,8 @@ export function kraftstoffPanelSichtbar(drole, an = undefined) {
 
 /** Le Leitstand Kraftstoff : profil principal « kraftstoff » seulement (`drole`). */
 export default function KraftstoffZwillingPanel({ drole = "", anfragen, transaktionen = null, fahrzeuge = null, weeks, mitarbeiter, preisEurL = null, zuLexoffice = null, lexofficeZahl = null, an = undefined }) {
-  if (!kraftstoffPanelSichtbar(drole, an)) return null;
-  return <LeitstandInnen anfragen={anfragen} transaktionen={transaktionen} fahrzeuge={fahrzeuge} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} zuLexoffice={zuLexoffice} lexofficeZahl={lexofficeZahl} />;
+  const kl = Array.isArray(anfragen) && anfragen.length ? kraftstoffAusAnfragen(anfragen) : null; if (!kraftstoffPanelSichtbar(drole, an)) return libellDazu(null, kl, { ort: "kraftstoff" });   // V2-TERRAIN 3b-2 : concept:v2_libellen_1218 AN → la ligne Kraftstoff (R54) en tête du Leitstand ; AUS : null comme hier
+  return libellDazu(<LeitstandInnen anfragen={anfragen} transaktionen={transaktionen} fahrzeuge={fahrzeuge} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} zuLexoffice={zuLexoffice} lexofficeZahl={lexofficeZahl} />, kl, { ort: "kraftstoff" });
 }
 
 function HinweisInnen({ me, name, sd, schichtId, vorschlag }) {

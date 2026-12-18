@@ -38,7 +38,8 @@ export function berichteLibell({ erfasst = null, gesamt = null, faellig = null }
   if (!ganz(erfasst) || !ganz(gesamt)) return { satz: "Berichtstage nicht gemessen", zahl: "nicht gemessen", umfang: "", aktion: null, ton: "ungemessen" };
   const q = anteil(messwert({ wert: erfasst, einheit: "Tage" }), messwert({ wert: gesamt, einheit: "Tage" }), { bedarfFestgestellt: true });
   const proz = q.zustand === "gemessen" ? `${Math.round((erfasst / gesamt) * 100)} %` : "ohne Bezug";
-  return { satz: `${erfasst} von ${gesamt} Berichtstagen erfasst`, zahl: `${proz} · ${gesamt - erfasst} offen`, umfang: ganz(faellig) ? `${faellig} schon fällig` : "", aktion: "Fällige Berichte", ton: gesamt - erfasst ? "warnung" : "gut" };
+  const rest = Math.max(0, gesamt - erfasst);
+  return { satz: `${erfasst} von ${gesamt} Berichtstagen erfasst`, zahl: `${proz} · ${rest} offen`, umfang: ganz(faellig) ? `${faellig} schon fällig` : "", aktion: "Fällige Berichte", ton: rest ? "warnung" : "gut" };
 }
 
 /**
@@ -70,4 +71,37 @@ export function mzLibell({ eigene = null, gemeinsam = null, vollstaendig = true 
   if (!vollstaendig || !ganz(eigene)) return { satz: "Eigene Aufgaben noch nicht vollständig geprüft", zahl: liste, umfang: "", aktion: "Erneut prüfen", ton: "ungemessen" };
   if (eigene === 0) return { satz: "Heute keine eigenen Schritte oder Aufträge offen", zahl: liste, umfang: "", aktion: "Wo werde ich gebraucht?", ton: "gut" };
   return { satz: `${eigene} ${eigene === 1 ? "eigener Schritt" : "eigene Schritte"} heute offen`, zahl: liste, umfang: "", aktion: "Meine Aufgaben öffnen", ton: "warnung" };
+}
+
+/**
+ * Deckung depuis la prévision DÉJÀ calculée par l'hôte (abdeckung4Wochen : { stand, wochen:[{kw, isoJahr, defizit, unsicher}] }) :
+ * la première semaine en déficit, sinon la première semaine. `null` (en calcul) → pas de ligne ; non mesuré → « nicht gemessen ».
+ */
+export function deckungAusAbdeckung(abdeckung) {
+  if (!abdeckung || abdeckung.rechnet === true) return null;
+  const wochen = Array.isArray(abdeckung.wochen) ? abdeckung.wochen.filter((w) => w && Number.isFinite(Number(w.defizit))) : [];
+  if (!wochen.length) return { libell: deckungLibell({}), woche: null };
+  const w = wochen.find((x) => Number(x.defizit) > 0) || wochen[0];
+  const unsicher = Number.isFinite(Number(w.unsicher)) ? Math.round(Number(w.unsicher)) : null;
+  return { libell: deckungLibell({ personentageFehlen: Math.max(0, Math.round(Number(w.defizit))), kw: Number(w.kw) || null, unsicher }), woche: w };
+}
+
+/** Machbarkeit depuis le résultat DÉJÀ calculé de « Diese Woche prüfen » ({ gelesen, posten, fehlen? }) ; `fehlen` présent = le contrôle commun a tourné. */
+export function machbarkeitAusErgebnis(e) {
+  if (!e || !e.gelesen) return machbarkeitLibell({});
+  const paar = Object.prototype.hasOwnProperty.call(e, "fehlen");
+  const gemeinsam = paar && ganz(e.fehlen) && ganz(e.posten) ? { posten: e.posten, gedeckt: Math.max(0, e.posten - e.fehlen) } : null;
+  return machbarkeitLibell({ offen: e.posten, gemeinsam, paar });
+}
+
+/** Digitaler Zwilling depuis les chiffres DÉJÀ calculés du Cockpit (cockpitDaten().gesamt : erfasst, soll, offen). */
+export function berichteAusGesamt(g) {
+  if (!g) return berichteLibell({});
+  return berichteLibell({ erfasst: g.erfasst, gesamt: g.soll, faellig: g.offen });
+}
+
+/** Kraftstoff depuis les Anfragen DÉJÀ lues du Leitstand : un Beleg déposé (statut ≠ « fehlt ») compte ; son `belegBetrag` absent reste absent. */
+export function kraftstoffAusAnfragen(anfragen) {
+  if (!Array.isArray(anfragen)) return kraftstoffLibell(null);
+  return kraftstoffLibell(anfragen.filter((a) => a && a.beleg && a.beleg.status !== "fehlt").map((a) => (a.beleg.belegBetrag == null || a.beleg.belegBetrag === "" ? null : Number(a.beleg.belegBetrag))));
 }

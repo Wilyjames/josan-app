@@ -3,7 +3,7 @@
 //  « Kopie », la pastille de verdict (icône + mot + id, jamais la couleur seule) et le bloc de verdict.
 // ============================================================
 import { tt } from "../../../i18n.js";
-import { V2E_CSS } from "./stil.js";
+import { V2E_CSS } from "./stil.js"; import { warumDazu } from "./warum/Warum.jsx";   /* V2-MZ Lot C : « Warum? » sous chaque verdict (concept:v2_warum_1218 ; AUS : rien) */
 import { KOPIE_SATZ } from "./tranche172.js"; import { QuellenBand } from "../anschluss/QuellenBand.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : rien) */
 
 export const V2Stil = () => <style>{V2E_CSS}</style>;
@@ -45,7 +45,7 @@ export function VerdiktBlock({ v, titel = "", children = null }) {
       <div className="v2e-quellen" aria-label={tt("Quellen")}>
         {Object.entries(v.quellen).map(([k, s]) => <span key={k} className="v2e-chip" data-gelesen={s === "gelesen" ? "ja" : "nein"}>{tt(k)}: {tt(s)}</span>)}
       </div>
-      {children}
+      {children}{warumDazu(v)}
     </div>
   );
 }

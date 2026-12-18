@@ -35,7 +35,7 @@ import path from "node:path";
 import process from "node:process";
 import { css, C } from "../../../styles.js";
 import { REFONTE_CSS } from "../index.js";
-import { chromiumOeffnen } from "../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+import { chromiumOeffnen, einSkript } from "../../../__tests__/mod-gemeinsam-1111/_chromium.js";
 
 const lies = (rel) => fs.readFileSync(path.join(process.cwd(), rel), "utf8");
 const zeile = (rel, n) => (lies(rel).split("\n")[n - 1] || "").trim();
@@ -193,15 +193,13 @@ async function buendeln(q) {
   const eingang = path.join(dir, "eingang.jsx");
   fs.writeFileSync(eingang, q.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
   try {
-    const b = await rolldown({
+    return await einSkript((zusatz) => rolldown({   // LOT 3d : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
-      plugins: [{ name: "leer", resolveId(id, _von, extra) { return extra && extra.kind === "dynamic-import" ? { id, external: true } : null; },
+      plugins: [...zusatz, { name: "leer", resolveId(id, _von, extra) { return extra && extra.kind === "dynamic-import" ? { id, external: true } : null; },
         load(id) { return /\.css$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],
       logLevel: "silent",
-    });
-    const { output } = await b.generate({ format: "iife", codeSplitting: false });
-    return output[0].code;
+    }));
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 

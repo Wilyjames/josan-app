@@ -18,6 +18,15 @@ let STAND = null;
 let VERSION = 0;
 const HOERER = new Set();
 let geplant = false;
+// R3 : l'heure (minute epoch) à laquelle le relais a reçu chaque référence — l'heure de LECTURE d'une source à l'écran.
+let ZEITEN = Object.freeze({});
+const uhr = () => Math.floor(Date.now() / 60000);
+const zeitenSetzen = (alt, neu, felder, jetzt) => {
+  const z = { ...ZEITEN };
+  let geaendert = false;
+  for (const k of felder) if (neu[k] != null && (!alt || alt[k] !== neu[k])) { z[k] = jetzt; geaendert = true; }
+  if (geaendert) ZEITEN = Object.freeze(z);
+};
 
 const wecken = () => {
   if (geplant) return;
@@ -27,10 +36,12 @@ const wecken = () => {
 };
 
 /** Dépose l'état reçu par le relais (clé AUS : rien). Mêmes références qu'avant : rien ne change, personne n'est réveillé. */
-export function appStandMelden(p, { an = v2EchteDatenAn } = {}) {
+export function appStandMelden(p, { an = v2EchteDatenAn, jetzt = uhr } = {}) {
   if (!an() || !p || typeof p !== "object") return false;
   if (STAND && FELDER.every((k) => STAND[k] === (p[k] ?? null))) return false;
+  const alt = STAND;
   STAND = Object.freeze(Object.fromEntries(FELDER.map((k) => [k, p[k] ?? null])));
+  zeitenSetzen(alt, STAND, FELDER, jetzt());
   VERSION += 1;
   wecken();
   return true;
@@ -40,11 +51,12 @@ const TEIL_FELDER = ["fuhrpark", "material", "unterkuenfte", "katalog", "schulun
 let TEIL = null;
 let MIT = null;
 /** Une part déposée par un autre hôte (clé AUS : rien). Mêmes références → rien. */
-export function appStandTeilMelden(t, { an = v2EchteDatenAn } = {}) {
+export function appStandTeilMelden(t, { an = v2EchteDatenAn, jetzt = uhr } = {}) {
   if (!an() || !t || typeof t !== "object") return false;
   const neu = { ...(TEIL || {}) };
   for (const k of TEIL_FELDER) if (t[k] !== undefined) neu[k] = t[k];
   if (TEIL && TEIL_FELDER.every((k) => TEIL[k] === neu[k])) return false;
+  zeitenSetzen(TEIL, neu, TEIL_FELDER, jetzt());
   TEIL = Object.freeze(neu);
   MIT = null;
   VERSION += 1;
@@ -57,6 +69,8 @@ export const appStand = () => {
   return MIT.wert;
 };
 export const appStandVersion = () => VERSION;
+/** R3 : { [feld]: minute } — quand le relais a reçu la référence actuelle de chaque champ (même objet tant que rien ne change). */
+export const appStandZeiten = () => ZEITEN;
 export function appStandAbonnieren(f) { HOERER.add(f); return () => HOERER.delete(f); }
 /** Bancs seulement. */
-export function _appStandLeeren() { STAND = null; TEIL = null; MIT = null; VERSION += 1; }
+export function _appStandLeeren() { STAND = null; TEIL = null; MIT = null; ZEITEN = Object.freeze({}); VERSION += 1; }

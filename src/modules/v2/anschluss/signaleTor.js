@@ -6,18 +6,27 @@
 //  Canal « still » seulement : rien n'est poussé, aucun son, aucune écriture. Ne lève jamais.
 // ============================================================
 import { appStand } from "./appStand.js";
-import { v2SignaleAn } from "./schalter.js";
+import { v2SignaleAn, v2SignalZustaendeAn } from "./schalter.js";
+import { markenStand } from "./marken.js";   // R4 : les quatre marques (clé AUS : aucune, signaux « neu » comme avant)
 import { v2Signale, meineV2Signale } from "./signale.js";
 import { tagVon } from "../kern/index.js";
 import { leserAus, signalZeileSicht } from "./sicht.js";   // LOT 4e : le lieu d'un signal suit le droit plan du profil
 
-export function v2MeineSignale(profil, { an = v2SignaleAn, stand = appStand, jetzt = () => Math.floor(Date.now() / 60000), leser = null } = {}) {
+// R4 (12.2) : la dernière liste de la Glocke lue par la couche SIGNALE (anbindung.js `glockeKanalAnbringen`), pour
+// rattacher par identifiant. Clé concept:v2_signal_zustaende_1218 AUS : rien n'est gardé.
+let GLOCKE = null;
+export function v2GlockeMelden(liste, { an = v2SignalZustaendeAn } = {}) { try { if (an() && Array.isArray(liste)) GLOCKE = liste; } catch { /* rien */ } }
+export const v2Glocke = () => GLOCKE;
+export function _v2GlockeLeeren() { GLOCKE = null; }
+
+export function v2MeineSignale(profil, { an = v2SignaleAn, stand = appStand, jetzt = () => Math.floor(Date.now() / 60000), leser = null, zustaende = v2SignalZustaendeAn, marken = markenStand, glocke = v2Glocke } = {}) {
   try {
     if (!an()) return [];
     const s = stand();
     if (!s) return [];
     const j = jetzt();
     const L = leser || leserAus({ profil });
-    return meineV2Signale(v2Signale(s, { jetzt: j, heute: tagVon(j) }), profil).map((z) => signalZeileSicht(z, L)).filter(Boolean);
+    const zu = zustaende() === true;
+    return meineV2Signale(v2Signale(s, { jetzt: j, heute: tagVon(j), ...(zu ? { marken: marken() } : {}) }), profil, { zustaende: zu, glocke: zu ? glocke() : null }).map((z) => signalZeileSicht(z, L)).filter(Boolean);
   } catch { return []; }
 }

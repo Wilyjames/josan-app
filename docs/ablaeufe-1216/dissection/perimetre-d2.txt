@@ -619,6 +619,7 @@ src/modules/tagesbericht/lernen.js
 src/modules/tagesbericht/lesbarHf1215.js
 src/modules/tagesbericht/logic.js
 src/modules/tagesbericht/meinZwillingFokus.js
+src/modules/tagesbericht/meinZwillingJumeau.js
 src/modules/tagesbericht/meinZwillingTag.js
 src/modules/tagesbericht/meineSchritteV2.js
 src/modules/tagesbericht/netzBerichtDruck.js

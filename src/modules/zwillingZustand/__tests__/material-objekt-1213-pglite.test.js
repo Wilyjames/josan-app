@@ -101,7 +101,8 @@ describe("① le fichier", () => {
     const dir = path.join(process.cwd(), "supabase", "migrations");
     const spaeter = fs.readdirSync(dir).filter((f) => f > "20261213730000_n4_zwilling_objekt_material.sql").filter((f) => /function public\.zwilling_(fakten|ereignis)_melden\(/.test(fs.readFileSync(path.join(dir, f), "utf8")));
     // 20261213730700 : le correctif N4 (corps de N3 661000 + la même clause), prouvé par material-objekt-730700-pglite
-    expect(spaeter).toEqual(["20261213730700_n4_zwilling_ereignis_n3_material.sql"]);
+    // 20261218200000 (V2-TERRAIN R8, 18.12) : corps de 730000 + les lignes « ende » et le pouls, prouvé par ueberwachung-r8-pglite (son inverse rend 730000 à l'octet, garde md5)
+    expect(spaeter).toEqual(["20261213730700_n4_zwilling_ereignis_n3_material.sql", "20261218200000_v2_ueberwachung.sql"]);
   });
 });
 
@@ -151,6 +152,7 @@ describe("④ l'inverse", () => {
     expect(vorher).toBeGreaterThan(0);
     // INV (13.12) : 730700 est posée par-dessus → 55000, rien d'écrit ; puis l'ordre inverse strict : 730700⁻¹, puis 730000⁻¹
     const em = async () => (await H.q("select md5(prosrc) m from pg_proc where proname = 'zwilling_ereignis_melden'"))[0].m;
+    if (fs.existsSync(path.join(process.cwd(), "supabase/rollback/20261218200000_v2_ueberwachung_inverse.sql"))) await W.exec(lies("supabase/rollback/20261218200000_v2_ueberwachung_inverse.sql"));   // R8 (18.12) posée par-dessus : son inverse d'abord
     if (fs.existsSync(path.join(process.cwd(), `supabase/migrations/${NACH}.sql`))) {
       const davor = await em();
       await W.exec("begin");

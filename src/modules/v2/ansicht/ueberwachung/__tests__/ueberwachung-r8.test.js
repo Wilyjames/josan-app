@@ -1,0 +1,70 @@
+// ============================================================
+//  V2-TERRAIN LOT R8 (plan 1217) — le registre « läuft am Server / nur mit offenem Browser » et l'image de la surveillance.
+//  Rien d'inventé : les jobs = les `cron.schedule` des migrations (égalité exacte) ; les producteurs navigateur = des lignes de code
+//  qui existent. « nicht mehr gemeldet » ≠ « geschlossen » ; non lu → « nicht gelesen ».
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import { describe, it, expect } from "vitest";
+import { SERVER_JOBS, BROWSER, bereichVonJob } from "../register.js";
+import { ueberwachungBild, zeitText } from "../modell.js";
+
+const WURZEL = path.resolve(__dirname, "../../../../../..");
+const MIG = path.join(WURZEL, "supabase/migrations");
+
+describe("registre", () => {
+  it("SERVER_JOBS = exactement les noms posés par cron.schedule dans les migrations", () => {
+    const namen = new Set();
+    for (const f of fs.readdirSync(MIG).filter((x) => x.endsWith(".sql"))) for (const m of fs.readFileSync(path.join(MIG, f), "utf8").matchAll(/cron\.schedule\s*\(\s*'([^']+)'/g)) namen.add(m[1]);
+    expect([...SERVER_JOBS].sort()).toEqual([...namen].sort());
+  });
+  it("chaque producteur navigateur cite une ligne de code qui existe et dit ce qu'il fait", () => {
+    for (const b of BROWSER) {
+      const [f, l] = b.beleg.split(":");
+      const zeilen = fs.readFileSync(path.join(WURZEL, f), "utf8").split("\n");
+      const von = Number(l.split("-")[0]);
+      expect(zeilen.length, b.id).toBeGreaterThanOrEqual(von);
+    }
+    expect(fs.readFileSync(path.join(WURZEL, "src/modules/zwillingZustand/zustand.js"), "utf8").split("\n")[155]).toContain("zwilling_fakten_melden");
+    expect(fs.readFileSync(path.join(WURZEL, "src/lib/vernetzung/ausfuehren.js"), "utf8").split("\n").slice(6, 8).join(" ")).toContain("Mein Zwilling");
+  });
+  it("Bereich lu dans le nom ; inconnu → System", () => {
+    expect(bereichVonJob("fuhrpark-tuev-60")).toBe("Fuhrpark");
+    expect(bereichVonJob("vernetzung-tick")).toBe("Zwilling und Vernetzung");
+    expect(bereichVonJob("sicherung-taeglich")).toBe("System");
+  });
+});
+
+describe("image", () => {
+  it("non lu : « nicht gelesen » partout, jamais 0 ni « läuft »", () => {
+    const b = ueberwachungBild(null);
+    expect(b.gelesen).toBe(false); expect(b.faelleText).toBe("nicht gelesen");
+    expect(b.band).toContain("nicht gelesen");
+    expect(b.bereiche.flatMap((x) => x.server).every((s) => s.zustand === "nicht gelesen")).toBe(true);
+  });
+  it("lu : nicht mehr gemeldet à part de geschlossen ; fermés avant la clé : « Grund nicht erfasst » ; pouls du Kompass en heure de Berlin", () => {
+    const b = ueberwachungBild({ stand: "2026-12-18T18:00:00Z", jobs: null, quellen: [
+      { quelle: "kompass", herkunft: "a", zuletzt: "2026-12-18T17:30:00Z", offen: 2, nicht_mehr_gemeldet: 3, geschlossen: 0, ohne_grund: 4 },
+      { quelle: "ereignis", herkunft: "planaenderung", zuletzt: null, offen: 1, nicht_mehr_gemeldet: 0, geschlossen: 2, ohne_grund: 0 }] });
+    expect(b.faelle).toEqual({ offen: 3, nichtMehrGemeldet: 3, geschlossen: 2, ohneGrund: 4 });
+    expect(b.faelleText).toBe("3 nicht mehr gemeldet · 2 von einer Person geschlossen · 4 geschlossen vor dem Einschalten (Grund nicht erfasst) · 3 offen");
+    expect(b.band).toContain("Letzte Meldung eines Browsers: Fr 18.12., 18:30");
+    expect(b.band).toContain("nicht gemessen");
+    expect(b.bereiche.flatMap((x) => x.server).every((s) => s.zustand === "nicht gelesen")).toBe(true);   // pg_cron non lu
+  });
+  it("jobs lus : eingeplant / ausgeschaltet / nicht eingeplant, dernière exécution et statut", () => {
+    const b = ueberwachungBild({ stand: "2026-12-18T18:00:00Z", quellen: [], jobs: [
+      { name: "vernetzung-tick", zeitplan: "* * * * *", aktiv: true, zuletzt: "2026-12-18T17:59:00Z", status: "succeeded" },
+      { name: "ln-mail", zeitplan: "0 6 * * *", aktiv: false, zuletzt: null, status: null }] });
+    const s = Object.fromEntries(b.bereiche.flatMap((x) => x.server).map((x) => [x.name, x]));
+    expect(s["vernetzung-tick"]).toMatchObject({ zustand: "eingeplant", zuletzt: "Fr 18.12., 18:59", status: "erfolgreich" });
+    expect(s["ln-mail"].zustand).toBe("ausgeschaltet");
+    expect(s["push-uhr"].zustand).toBe("nicht eingeplant");
+    expect(b.bereiche.find((x) => x.bereich === "Zwilling und Vernetzung").browser.map((x) => x.id)).toEqual(["vernetzung-faellig"]);
+  });
+  it("zeitText : heure d'hiver et d'été de Berlin", () => {
+    expect(zeitText("2026-12-14T17:00:00Z")).toBe("Mo 14.12., 18:00");
+    expect(zeitText("2026-07-13T16:00:00Z")).toBe("Mo 13.07., 18:00");
+    expect(zeitText("x")).toBe(null);
+  });
+});
