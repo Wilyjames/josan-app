@@ -34,10 +34,12 @@ let n = 0;
 const aktion = (vorgang, { aktion = "starten", von = "motor", sim = false, vor = "0 minutes" } = {}) => {
   n += 1;
   return q(`insert into public.netz_motor_aktionen (schluessel, aktion, vorgang_id, ablauf_id, nr, anlass, stufe, simuliert, zustand, erledigt_am, erledigt_von)
-    values ($1, $2, $3, 'banc_selbst', 1, 'banc', 3, $4, $5, now() - $6::interval, $7)`,
+    values ($1, $2, $3, 'banc_selbst', 1, 'banc', 3, $4, $5, ((now() at time zone 'Europe/Berlin')::date + time '12:00') at time zone 'Europe/Berlin' - $6::interval, $7)`,
   [`banc:selbst:${n}`, aktion, vorgang, sim, sim ? "simuliert" : "ausgefuehrt", vor, sim ? null : von]);
 };
 
+// MINUIT BERLIN (pose m, 18.12) : la fonction compte le JOUR de Berlin ; « now() - 30 minutes » tombait la veille entre 23:00 et 24:00 UTC
+// (00:00-01:00 Berlin) → ③ versuche 2. Les actions datées partent de MIDI Berlin du jour courant (jamais près d'une borne, changement d'heure compris).
 beforeAll(async () => {
   db = await weltAufbauen({ ohne: ["20261218160000_v2_selbst_faelle_2.sql"] });   // 150000 seule (le delta a son banc : selbst-faelle-2-1218-pglite)
   await schalter({ "tagesbericht:modul": "an", "tagesbericht:ablauf": "an" });
