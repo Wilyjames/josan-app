@@ -15,17 +15,19 @@ const { default: InnenAnsicht } = await vite.ssrLoadModule(B + "InnenAnsicht.jsx
 const { createElement: h } = await import("react");
 const { renderToStaticMarkup } = await import("react-dom/server");
 const seiten = [];
-for (const d of Object.keys(DOMAENEN)) for (const thema of ["hell", "dunkel"]) {
-  const body = renderToStaticMarkup(h(InnenAnsicht, { innen: DOMAENEN[d](), pfad: PFADE[d], thema, onZiel: () => {}, onZurueck: () => {} }));
+const LAEUFE = [...Object.keys(DOMAENEN).flatMap((d) => [[d, "hell"], [d, "dunkel"]]), ["fuhrpark", "nacht"], ["zwilling", "nacht"]];
+for (const [d, thema] of LAEUFE) {
+  const nacht = thema === "nacht";
+  const body = renderToStaticMarkup(h(InnenAnsicht, { innen: DOMAENEN[d](), pfad: PFADE[d], thema: nacht ? undefined : thema, nacht, onZiel: () => {}, onZurueck: () => {} }));
   const f = path.join(htmlDir, `${d}-${thema}.html`);
-  fs.writeFileSync(f, `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${d}</title><style>html,body{margin:0}</style></head><body>${body}</body></html>`);
+  fs.writeFileSync(f, `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${d}</title><style>html,body{margin:0}${nacht ? "body{background:radial-gradient(circle at 30% 10%,#13283A,#08121B 60%)}" : ""}</style></head><body>${body}</body></html>`);
   seiten.push([d, thema, f]);
 }
 await vite.close();
 const browser = await chromium.launch();
 const bericht = [];
 for (const [d, thema, f] of seiten) for (const breite of [390, 1280]) {
-  const page = await browser.newPage({ viewport: { width: breite, height: 900 }, deviceScaleFactor: 1, colorScheme: thema === "dunkel" ? "dark" : "light" });
+  const page = await browser.newPage({ viewport: { width: breite, height: 900 }, deviceScaleFactor: 1, colorScheme: thema === "hell" ? "light" : "dark" });
   await page.route("**/*", (r) => (r.request().url().startsWith("file:") ? r.continue() : r.abort()));
   await page.goto("file://" + path.resolve(f));
   const m = await page.evaluate(() => {

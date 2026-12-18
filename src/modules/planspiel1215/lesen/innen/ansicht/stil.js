@@ -24,19 +24,34 @@ export const JETONS_STADT = Object.freeze({
   }),
 });
 
+/** « NACHT » : jetons du lot design de PLANSPIEL (ba8ccee193 : host/design.js, plan-app.css « DESIGN PREMIUM 1218 »,
+ *  NACHT de host/PlanspielTor.jsx). La porte est NUIT dans les deux thèmes : prop `nacht` de la vue. */
+export const JETONS_NACHT = Object.freeze({
+  grund: "#08121B", flaeche: "#0B1722", hoch: "#13283A", glas: "rgba(7,16,24,.72)",                  // --ps-nacht, --ps-nacht2, --ps-kn, --pl-glas
+  linie: "#1D3549", linie2: "#2A4A61", tinte: "#F2F7FA", text: "#B9CEDC", leise: "#8FA6B8",          // --ps-rand, --ps-rand2, --tinte, --tx-body, --tx-muted
+  akzent: "#FFD27A", ok: "#3DDC97", warn: "#FFB547", gefahr: "#FF6B5E", info: "#7CC0FF", link: "#9FEAFF",   // --akzent (gold), --st-*, --akzent-tx (cyan)
+  schatten: "0 .75rem 2rem rgba(2,6,10,.5),0 .125rem .375rem rgba(2,6,10,.3)", schatten2: "0 .75rem 2rem rgba(2,6,10,.5),0 .125rem .375rem rgba(2,6,10,.3)",
+});
+
 export const JETONS = JETONS_STADT;
 
 const vars = (t) => `--pi-grund:${t.grund};--pi-fl:${t.flaeche};--pi-hoch:${t.hoch};--pi-glas:${t.glas};--pi-ln:${t.linie};--pi-ln2:${t.linie2};`
   + `--pi-tinte:${t.tinte};--pi-text:${t.text};--pi-leise:${t.leise};--pi-akzent:${t.akzent};--pi-ok:${t.ok};--pi-warn:${t.warn};`
-  + `--pi-gefahr:${t.gefahr};--pi-info:${t.info};--pi-sch:${t.schatten};--pi-sch2:${t.schatten2};`;
+  + `--pi-gefahr:${t.gefahr};--pi-info:${t.info};--pi-link:${t.link || t.info};--pi-sch:${t.schatten};--pi-sch2:${t.schatten2};`;
 
 /** La feuille de la vue, confinée à .pi-innen. */
-export function innenCss(J = JETONS) {
+export function innenCss(J = JETONS, N = JETONS_NACHT) {
   return `
 .pi-innen{${vars(J.hell)}color-scheme:light;font-family:${J.schrift};color:var(--pi-text);background:var(--pi-grund);
   min-height:100%;padding:1rem;box-sizing:border-box;line-height:1.45;font-size:1rem}
 .pi-innen[data-thema=dunkel]{${vars(J.dunkel)}color-scheme:dark}
 @media (prefers-color-scheme:dark){.pi-innen:not([data-thema]){${vars(J.dunkel)}color-scheme:dark}}
+.pi-innen[data-nacht]{${vars(N)}color-scheme:dark;background:transparent}
+.pi-innen[data-nacht] .pi-leiste{backdrop-filter:blur(1rem) saturate(1.35);-webkit-backdrop-filter:blur(1rem) saturate(1.35);box-shadow:inset 0 0 0 1px rgba(159,234,255,.15),var(--pi-sch);border-color:transparent}
+.pi-innen[data-nacht] :is(.pi-kopf,details.pi-teil){background:rgba(7,16,24,.9);backdrop-filter:blur(1.25rem) saturate(1.4);-webkit-backdrop-filter:blur(1.25rem) saturate(1.4);
+  border-color:transparent;box-shadow:inset 0 0 0 1px rgba(159,234,255,.15),var(--pi-sch)}
+.pi-innen[data-nacht] :is(.pi-karte,.pi-zahl){background:rgba(19,40,58,.6);border-color:rgba(159,234,255,.12)}
+.pi-innen[data-nacht] .pi-karte{border-left-color:var(--pi-z,rgba(159,234,255,.12));border-radius:1rem}
 .pi-innen *{box-sizing:border-box}
 .pi-innen .pi-rahmen{max-width:72rem;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
 .pi-innen .pi-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;position:sticky;top:0;z-index:2;
@@ -83,8 +98,8 @@ export function innenCss(J = JETONS) {
 .pi-innen .pi-zeile .pi-k{font-size:.875rem;color:var(--pi-leise)}
 .pi-innen .pi-links{display:flex;flex-wrap:wrap;gap:.375rem;margin-top:.25rem}
 .pi-innen .pi-link{min-height:2.75rem;display:inline-flex;align-items:center;gap:.25rem;padding:0 .75rem;border-radius:999rem;border:1px solid var(--pi-ln2);
-  background:transparent;color:var(--pi-info);font:inherit;font-size:.875rem;cursor:pointer;text-decoration:none}
-.pi-innen .pi-link:hover{border-color:var(--pi-info)}
+  background:transparent;color:var(--pi-link);font:inherit;font-size:.875rem;cursor:pointer;text-decoration:none}
+.pi-innen .pi-link:hover{border-color:var(--pi-link)}
 .pi-innen .pi-schritte{list-style:none;margin:.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.375rem}
 .pi-innen .pi-schritt{font-size:.8125rem;border:1px solid var(--pi-ln);border-radius:${J.r};padding:.25rem .5rem;color:var(--pi-leise)}
 .pi-innen .pi-schritt[data-offen]{border-color:var(--pi-warn);color:var(--pi-tinte)}
