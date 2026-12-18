@@ -16,7 +16,7 @@ export const SERVER_JOBS = Object.freeze([
   "notify-auto-taeglich", "papierkorb-frist", "planungsfall-offen-erinnern", "psa-ausgabe-erinnern", "push-abo-erinnerung", "push-uhr",
   "push-uhr-kehraus", "s2-aufbewahrung", "s2-profil-austritt", "sicherung-taeglich", "signale-v2-digest", "smart-dauerauftraege",
   "tagesbericht-auto-erinnerung-morgen", "tagesbericht-auto-erinnerung-nachmittag", "team-anforderung-auto-erinnern", "unterkunft-fristen-glocken",
-  "verlauf-archiv-tage", "vernetzung-tick", "waechter-uhr", "waisen-berechnen-stuendlich", "zwilling-kette-woche-mahnen",
+  "v2-ereignisse-r10", "verlauf-archiv-tage", "vernetzung-tick", "waechter-uhr", "waisen-berechnen-stuendlich", "zwilling-kette-woche-mahnen",
 ]);
 
 /** Le Bereich d'un job, lu dans son nom (préfixe) ; inconnu → « System ». */
@@ -29,7 +29,7 @@ const BEREICH_NACH_NAME = [
   [/^(ma-|dokumente-|au-|n3-bg-)/, "Personal und Dokumente"],
   [/^(bestaetigung-|planungsfall-|team-anforderung-|l[123]-)/, "Planung"],
   [/^(tagesbericht-|netz-|komm-)/, "Tagesberichte und Abläufe"],
-  [/^(vernetzung-|zwilling-|signale-|waechter-|waisen-|smart-)/, "Zwilling und Vernetzung"],
+  [/^(vernetzung-|zwilling-|signale-|waechter-|waisen-|smart-|v2-)/, "Zwilling und Vernetzung"],
 ];
 export const bereichVonJob = (name) => (BEREICH_NACH_NAME.find(([re]) => re.test(String(name || ""))) || [null, "System"])[1];
 
