@@ -298,6 +298,7 @@ describe("⑩ R4 (18.12) : le signal d'un dossier de décision, sous concept:v2_
 const C2_BESOINS = [
   ["v2_pilot_anhalten", "concept:v2_pilot_1219", ["chefin"], "sofort"],   // B2
   ["v2_vergleich_abweichung", "concept:v2_vergleich_1219", ["einsatzleiter"], "digest"],   // B3
+  ["v2_freigabe_neu_pruefen", "concept:v2_neuberechnen_1219", ["chefin", "einsatzleiter"], "sofort"],   // B4
 ];
 describe("⑪ BESOINS C2 : chaque signal sous sa clé C2, AUS = plan identique", () => {
   const C2_TYPEN = C2_BESOINS.map(([t]) => t);

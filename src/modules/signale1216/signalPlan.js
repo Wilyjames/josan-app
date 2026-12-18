@@ -346,6 +346,13 @@ export const SIGNALE = Object.freeze([
       ohneAblauf: "Vergleich des Zwillings mit der Wirklichkeit (concept R11): kein Schritt im Katalog.",
       grund: "Neu (C2-VERGLEICH): die Disposition prüft die Abweichung und begründet die Entscheidung im Dossier (R6); die GF erst auf der 3. Stufe." }),
 
+  // BESOIN C2 B4 (C2-168-APPELANT F29, reprise/c2-168-appelant-1219 @ 9b3f90e410) : une Freigabe de la GF est invalidée par un
+  // nouveau calcul — c'est sa propre décision (eigene) ; la Disposition voit avec. Sous la clé concept:v2_neuberechnen_1219.
+  T("v2_freigabe_neu_pruefen", "Freigabe neu prüfen", null, ["chefin", "einsatzleiter"], "sofort", "Wenn eine Neuberechnung eine freigegebene Operation ungültig macht",
+    { moment: { art: "ereignis" }, eigene: true, schalter: "concept:v2_neuberechnen_1219",
+      ohneAblauf: "Neuberechnung des Zwillings (concept 16.8): die Freigabe selbst ist kein Schritt im Katalog.",
+      grund: "Neu (C2-168): die Freigabe galt für eine andere Rechnung; die GF gibt neu frei oder zieht zurück, die Disposition sieht mit." }),
+
   // ---- hors Planspiel : technique et communication (aucun pas du catalogue) ---------------------------------------------------
   T("push_fehlt", "Push ist nicht eingerichtet", null, ["jedes"], "still", "Montags, solange Push fehlt",
     { moment: { art: "daten" }, ohneAblauf: "Technik: betrifft jedes Konto selbst.", vorher: ["glocke:push_fehlt", "server:push-abo-erinnerung", "glocke:push_probe"], grund: "Ohne Push hilft ein Push-Ton nicht: still." }),
