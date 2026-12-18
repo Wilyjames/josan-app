@@ -83,8 +83,8 @@ function Inhalt({ porten, nurLesen }) {
 }
 
 /** `porten` : bancs (sinon les portes de la page). Clé AUS : null, aucune lecture. */
-export function V2Selbst(p = {}) { return ueberwachungDazu(V2SelbstKern(p)); }   /* V2-TERRAIN R8 : concept:v2_ueberwachung_1218 AN → la surveillance dessous ; AUS : l'élément d'hier, même objet */ function V2SelbstKern({ porten = null, nurLesen = false } = {}) {
+export function V2Selbst(p = {}) { return nutzenDazu(ueberwachungDazu(V2SelbstKern(p))); }   /* V2-TERRAIN R8 : concept:v2_ueberwachung_1218 AN → la surveillance dessous ; AUS : l'élément d'hier, même objet */ function V2SelbstKern({ porten = null, nurLesen = false } = {}) {
   if (!v2SelbstAn()) return null; if (selbstFaelleAn()) return <SelbstFaelle porten={porten} nurLesen={nurLesen} />;   /* V2-SELBST (`concept:v2_selbst_faelle_1217` ; AUS : la suite telle quelle) */
   return <Inhalt porten={porten} nurLesen={nurLesen} />;
 }
-import { selbstFaelleAn } from "./selbst/schalter.js"; import { SelbstFaelle } from "./selbst/SelbstFaelle.jsx"; import { ueberwachungDazu } from "./ueberwachung/V2Ueberwachung.jsx";   // V2-SELBST (fenêtre V2-SELBST, 18.12) — import en bas
+import { selbstFaelleAn } from "./selbst/schalter.js"; import { SelbstFaelle } from "./selbst/SelbstFaelle.jsx"; import { ueberwachungDazu } from "./ueberwachung/V2Ueberwachung.jsx"; import { nutzenDazu } from "./nutzen/V2Nutzen.jsx";   /* C2-ECRAN-NUTZEN : concept 18.6 + 14.5, concept:v2_ecran_nutzen_1219 (AUS ou autre profil que chefin/master : le même élément) */   // V2-SELBST (fenêtre V2-SELBST, 18.12) — import en bas
