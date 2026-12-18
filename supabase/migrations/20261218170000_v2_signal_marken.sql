@@ -9,7 +9,8 @@
 --  Vertretung comprise). Aucune suppression. Une marque ne recule jamais (déclencheur) : poser « ausgeführt »
 --  n'efface pas « gelesen » ; une date déjà posée reste.
 --  Aucune donnée de personne, aucun motif, aucune paie : un identifiant de dossier (dossier:schicht:schicht|<Schicht>)
---  et un profil. Clé client : concept:v2_signal_zustaende_1218 (AUS : la table n'est ni lue ni écrite).
+--  et un profil. Aucune fonction serveur ne lit de clé : c'est le client qui, sous sa clé de la V2 (fiche
+--  docs/schalter/concept-v2-signal-zustaende-1218.md), lit et écrit ; clé AUS : la table n'est ni lue ni écrite.
 --  Inverse : supabase/rollback/20261218170000_v2_signal_marken_inverse.sql
 -- ============================================================
 
