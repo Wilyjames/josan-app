@@ -139,6 +139,12 @@ for k, name, typ, heim, code, dienst, status in rows:
         aus[k] = z; continue
     if status == "NK": aus[k] = {"keinInneres": "kein Inneres (kein Haus in der Stadt, nur die Fiche)"}; continue
     aus[k] = {"keinInneres": "kein Inneres (keine Familie des Zwillings)"}
+# 2b) l'intérieur Signale depuis la ville (COORD 18.12 23:14 ; PLANSPIEL-2 : « la vue est prévue depuis la Lage, ort.kanal ») :
+#     aucune maison ne l'ouvrait (les sig.* n'ont pas de maison dessinée). ort.kanal ouvre l'aperçu des Signale de la KW ;
+#     Kommunikation reste ouvert par org.stimme.
+STADT_SIGNALE = "ort.kanal"
+if STADT_SIGNALE in aus and "keinInneres" not in aus[STADT_SIGNALE]:
+    aus[STADT_SIGNALE] = ziel("SG", "objekte", hinweis="Lage: die Signale der Woche")
 # 3) surcharge de PLANSPIEL-2 (ancre, filtre, ziel, hinweis) — jamais sur la paie
 for k, o in p2.items():
     if k in aus and "keinInneres" not in aus[k] and isinstance(o, dict):

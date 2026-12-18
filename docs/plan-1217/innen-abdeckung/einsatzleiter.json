@@ -2971,54 +2971,52 @@
    "je": {
     "2026-W50": {
      "art": "innen",
-     "objekte": 0,
-     "nichtGelesen": 3,
+     "objekte": 106,
+     "nichtGelesen": 2,
      "standKw": "2026-W50",
-     "titel": "Kommunikation",
+     "titel": "Signale",
      "listen": {
-      "objekte": 0,
-      "signale": 2
+      "objekte": 106,
+      "signale": 106
      },
      "ng": [
-      "nachrichten",
-      "faeden",
-      "signale"
+      "karte",
+      "meldungen"
      ]
     },
     "2026-W51": {
      "art": "innen",
-     "objekte": 0,
-     "nichtGelesen": 3,
+     "objekte": 106,
+     "nichtGelesen": 2,
      "standKw": "2026-W51",
-     "titel": "Kommunikation",
+     "titel": "Signale",
      "listen": {
-      "objekte": 0,
-      "signale": 2
+      "objekte": 106,
+      "signale": 106
      },
      "ng": [
-      "nachrichten",
-      "faeden",
-      "signale"
+      "karte",
+      "meldungen"
      ]
     },
     "2026-W52": {
      "art": "innen",
-     "objekte": 0,
+     "objekte": 106,
      "nichtGelesen": 3,
      "standKw": "2026-W52",
-     "titel": "Kommunikation",
+     "titel": "Signale",
      "listen": {
-      "objekte": 0,
-      "signale": 2
+      "objekte": 106,
+      "signale": 106
      },
      "ng": [
-      "nachrichten",
-      "faeden",
-      "signale"
+      "karte",
+      "meldungen",
+      "plan"
      ]
     }
    },
-   "domaene": "kommunikation",
+   "domaene": "signale",
    "folgtKw": true,
    "daten": "echt"
   },
