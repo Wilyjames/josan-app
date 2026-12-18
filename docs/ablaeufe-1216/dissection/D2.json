@@ -26,7 +26,7 @@
   "n_gestes": 241,
   "n_ablaeufe": 111,
   "n_techniques": 48,
-  "n_lectures": 145,
+  "n_lectures": 146,
   "decompte_profils": {
    "projektmanager": 36,
    "mitarbeiter": 31,
@@ -26593,6 +26593,13 @@
     "src/modules/tagesbericht/rejeuReglageDienst.js:51"
    ],
    "raison": "netz_reglage_versionen : lecture de l'historique des versions Frist/Träger",
+   "lot": "tagesbericht3"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/index.js:19"
+   ],
+   "raison": "tagesberichtRepository.meinZwillingLesen : la même lecture filtrée au serveur que MeinZwilling.jsx:74, passée au relais V2-MZ mitV2Mz (concept:v2_ecran_mz_1217) ; aucune écriture",
    "lot": "tagesbericht3"
   },
   {

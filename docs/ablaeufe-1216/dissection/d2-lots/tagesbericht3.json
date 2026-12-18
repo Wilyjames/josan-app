@@ -177,7 +177,7 @@
     [
      1,
      21,
-     "Porte du module chargée à la demande par la coque : exporte MeinTagesbericht, TagesberichteTeam, MeinZwilling (enveloppé par mitPlanspiel et mitGemeinsamerListe, clés concept:planspiel_1215 / zwilling:concept_reste_1213) et schalter.js (tagesbericht:modul). Aucune écriture."
+     "Porte du module chargée à la demande par la coque : exporte MeinTagesbericht, TagesberichteTeam, MeinZwilling (enveloppé par mitPlanspiel, mitGemeinsamerListe et mitV2Mz — clés concept:planspiel_1215 / zwilling:concept_reste_1213 / concept:v2_ecran_mz_1217 ; mitV2Mz reçoit la LECTURE tagesberichtRepository.meinZwillingLesen et la liste gemeinsam lue dans zwillingZustand) et schalter.js (tagesbericht:modul). Aucune écriture."
     ]
    ]
   },
@@ -3146,6 +3146,12 @@
     "src/modules/tagesbericht/rejeuReglageDienst.js:51"
    ],
    "raison": "netz_reglage_versionen : lecture de l'historique des versions Frist/Träger"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/index.js:19"
+   ],
+   "raison": "tagesberichtRepository.meinZwillingLesen : la même lecture filtrée au serveur que MeinZwilling.jsx:74, passée au relais V2-MZ mitV2Mz (concept:v2_ecran_mz_1217) ; aucune écriture"
   }
  ],
  "ablaeufe": [
