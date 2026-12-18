@@ -20,6 +20,7 @@ import {
   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
+import { mitKw, tagVon, standTag } from "./_kw.js";   // la semaine (option kw, ordre COORD 22:52)
 
 export const DOMAENE = "kraftstoff";
 export const INNEN_KRAFTSTOFF_SCHALTER = "planspiel:innen_kraftstoff_1218";
@@ -80,7 +81,7 @@ function belegZustand(a, verloren, heute) {
   return "fehlt";
 }
 
-export function lesenInnenKraftstoff(quellen = {}, { profil = null, heute = null, rechte = null, selbst = null } = {}) {
+function lesenInnenKraftstoffOhneKw(quellen = {}, { profil = null, heute = null, rechte = null, selbst = null } = {}) {
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
   const tag = isoTag(heute) || null;
@@ -189,4 +190,14 @@ export function lesenInnenKraftstoff(quellen = {}, { profil = null, heute = null
   const namenKarte = N.karte();
   if (namenKarte) aus.namen = namenKarte;
   return aus;
+}
+
+/** La semaine (option `kw`, contrat de ./_kw.js) : jour de la Schicht d'une Anfrage, sinon sa dernière date (passé) ; Schicht planifiée (futur). */
+export const KW_REGEL = Object.freeze({
+  datum: (o) => (o.art === "fahrzeug" ? null : o.art === "anfrage" ? tagVon(o.werte && o.werte.schichtTag) || standTag(o) : standTag(o)),
+  plan: (o) => (o.art === "anfrage" ? tagVon(o.werte && o.werte.schichtTag) : null),
+});
+/** L'intérieur ; `kw` absent → la sortie d'aujourd'hui, même référence. */
+export function lesenInnenKraftstoff(quellen = {}, opts = {}) {
+  return mitKw(lesenInnenKraftstoffOhneKw(quellen, opts), opts, KW_REGEL);
 }
