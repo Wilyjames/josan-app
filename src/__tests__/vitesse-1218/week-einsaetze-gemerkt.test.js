@@ -1,11 +1,14 @@
 // ============================================================
-//  VITESSE 1218 — lot 2 (le calcul du démarrage) : quatre appelants hors paie lisent `weekEinsaetze` par le cache
+//  VITESSE 1218 — lot 2 (le calcul du démarrage) : trois appelants hors paie lisent `weekEinsaetze` par le cache
 //  existant `weekEinsaetzeGemerkt` (lib/weekEinsaetzeCache.js : une fois par semaine ET par état du monde einsatzWelt,
 //  copie de chaque Einsatz). Mesuré : `weekEinsaetze` recalculée pour la même semaine par six appelants au démarrage
 //  (≈ 1,6 s sous CPU ×4). lib/woche.js (zone paie) : ni lu, ni touché.
 //  ① même résultat : chaque appelant rend EXACTEMENT la même chose par le cache et par l'appel direct (semaines de démo) ;
 //  ② aucun appelant ne peut modifier le tableau d'un autre : le cache rend une liste et des Einsätze NEUFS à chaque appel ;
-//  ③ les quatre fichiers lisent le cache sous le même nom local, et plus `weekEinsaetze` de woche.js.
+//  ③ les trois fichiers lisent le cache sous le même nom local, et plus `weekEinsaetze` de woche.js ;
+//  ④ zwillingRegler/leitstand/kette.js RESTE sur l'appel direct : branché sur le cache (même cache toujours recalculé),
+//    hf1-zeile44-eine-einheit-1213 change de résultat (Leitstand vs Kette der Stunde) — le cache rend des COPIES, et ce
+//    chemin dépend de l'identité des Einsätze. Constaté, non branché.
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -13,7 +16,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { demoData } from "../../lib/demoData.js";
 
 const ROOT = path.resolve(__dirname, "../../..");
-const DATEIEN = ["src/modules/zwillingRegler/leitstand/kette.js", "src/lib/checkliste.js", "src/modules/datencenter/deckungLage.js", "src/lib/vorschauAblauf.js"];
+const DATEIEN = ["src/lib/checkliste.js", "src/modules/datencenter/deckungLage.js", "src/lib/vorschauAblauf.js"];
 
 const BASIS = demoData();   // UNE démo (ses identifiants sont tirés au hasard) ; chaque passage en reçoit une copie profonde
 async function laufen() {   // les quatre appelants, sur les mêmes semaines de démo
@@ -47,21 +50,21 @@ describe("① même résultat par le cache et par l'appel direct", () => {
     expect(JSON.parse(mitCache).deckung.length).toBeGreaterThan(0);   // le banc compare des listes non vides
     expect(mitCache).toBe(direkt);
   }, 180000);
-  it("et le cache sert vraiment : les quatre appelants ne recalculent pas une semaine déjà lue", async () => {
+  it("et le cache sert vraiment : une semaine déjà lue n'est pas recalculée", async () => {
     vi.resetModules();
     const cache = await import("../../lib/weekEinsaetzeCache.js");
-    const vor = cache.weekEinsaetzeCacheZaehler();
-    await laufen(); await laufen();   // deux passages : le 2e est servi (mêmes objets semaine ? non : demoData() neuf) — on compte par passage
-    const d = demoData();
-    const kette = await import("../../modules/zwillingRegler/leitstand/kette.js");
     const deckung = await import("../../modules/datencenter/deckungLage.js");
-    const r0 = cache.weekEinsaetzeCacheZaehler().rechnungen;
-    for (const w of d.weeks) kette.wocheMessenVoll(w, { bis: "2026-12-31" });
-    deckung.einsaetzeImFenster(d.weeks, { vonIso: "2000-01-01", bisIso: "2100-01-01" });
-    for (const w of d.weeks) kette.wocheMessenVoll(w, { bis: "2026-12-31" });
-    const r1 = cache.weekEinsaetzeCacheZaehler().rechnungen;
-    expect(r1 - r0).toBeLessThanOrEqual(d.weeks.length);   // une seule passe par semaine pour les trois lectures
-    expect(cache.weekEinsaetzeCacheZaehler().treffer).toBeGreaterThan(vor.treffer);
+    const d = structuredClone(BASIS);
+    const f = { vonIso: "2000-01-01", bisIso: "2100-01-01" };
+    const z0 = cache.weekEinsaetzeCacheZaehler();
+    const a = deckung.einsaetzeImFenster(d.weeks, f);
+    const z1 = cache.weekEinsaetzeCacheZaehler();
+    const b = deckung.einsaetzeImFenster(d.weeks, f);
+    const z2 = cache.weekEinsaetzeCacheZaehler();
+    expect(z1.rechnungen - z0.rechnungen).toBe(d.weeks.length);   // 1er passage : une passe par semaine
+    expect(z2.rechnungen - z1.rechnungen).toBe(0);                // 2e passage : rien n'est recalculé
+    expect(z2.treffer - z1.treffer).toBe(d.weeks.length);
+    expect(JSON.stringify(b)).toBe(JSON.stringify(a));
   }, 180000);
 });
 
@@ -80,7 +83,15 @@ describe("② aucune mutation partagée", () => {
   });
 });
 
-describe("③ les quatre fichiers passent par le cache", () => {
+describe("④ kette.js reste sur l'appel direct", () => {
+  it("kette.js importe weekEinsaetze de woche.js, pas le cache", () => {
+    const s = fs.readFileSync(path.join(ROOT, "src/modules/zwillingRegler/leitstand/kette.js"), "utf8");
+    expect(s).toContain('import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";');
+    expect(s).not.toContain("weekEinsaetzeCache");
+  });
+});
+
+describe("③ les trois fichiers passent par le cache", () => {
   for (const f of DATEIEN) it(f, () => {
     const s = fs.readFileSync(path.join(ROOT, f), "utf8");
     expect(s).toMatch(/import \{ weekEinsaetzeGemerkt as weekEinsaetze \} from "[./]+(lib\/)?weekEinsaetzeCache\.js";/);

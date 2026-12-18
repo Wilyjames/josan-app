@@ -18,7 +18,7 @@
 // ============================================================
 import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 53
 import { ketteSchaetzen, istSchaetzung } from "../messung/schaetzung.js"; import { wirkungDatumAn, wocheMerken } from "../q6/wirkungDatum.js";
-import { geplanteSchicht } from "../../../lib/woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../../lib/weekEinsaetzeCache.js";   // VITESSE 1218 : une fois par semaine et par état du monde (copies), même résultat
+import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { sollLvGruppen } from "../../projekte/sollLvGruppen1212.js";
