@@ -41,7 +41,7 @@ describe("LOT 57 · ① partage du domaine res", () => {
 
 describe("LOT 57 · ② sur les vrais modules", () => {
   it("chaque méthode existe sur l'objet exporté et s'enveloppe (table res ET registre généré)", async () => {
-    const r = await repoUmhuellen(PONT_LADER, PONT_DOMAENEN);
+    const r = await repoUmhuellen(PONT_LADER, { res: RES });
     expect(r.fehlt).toEqual([]);
     expect(r.gesetzt).toBe(Object.keys(PONT_REPO).length + RES.filter((e) => e.objekt).length);
   }, 120000);
