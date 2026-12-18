@@ -2,7 +2,7 @@
 //  18.12.2026 · BANC À SEC de la recette AUDIT-16 « deux onglets sur les autres écrans » (zwei-tabs-schirme.mjs).
 //  Il juge l'INSTRUMENT, pas l'app : ① le juge (ajouts distincts, même objet, valeur au format allemand, objet doublé,
 //  « sans effet ni message », les textes de conflit du Wochenplan et de storage reconnus, le même lit — règle 15,
-//  le geste raté ≠ verdict de l'app) ; ② les gardes ; ③ un passage
+//  le geste raté ≠ verdict de l'app, une place de Fahrgemeinschaft, Anträge sans motif) ; ② les gardes ; ③ un passage
 //  --trocken réel (deux Fahrzeuge + même Artikel) : chaque cas mesuré, les ajouts distincts verts (pas de faux rouge).
 //  Les verdicts de l'app (rouges Fuhrpark, jaune Material) sont des CONSTATS rendus à la coordination, pas des conditions.
 // ============================================================
@@ -23,7 +23,8 @@ describe("① deux onglets, autres écrans — le juge", () => {
   it("les messages de conflit connus sont reconnus (storage, Wochenplan, PlanKonflikte, champ)", () => {
     for (const t of ["Kollision: Ein Eintrag wurde gerade von jemand anderem geändert — nichts wurde überschrieben.", "Gleichzeitige Änderungen im Plan", "Meine behalten",
       "Inzwischen von jemand anderem geändert. Dein Text: „x“ Meinen Text behalten", "Deine Eingabe wurde NICHT gespeichert — bitte erneut eintragen.",
-      "Der Artikel wurde inzwischen geändert — bitte neu öffnen"]) expect(MELDUNG.test(t), t).toBe(true);
+      "Der Artikel wurde inzwischen geändert — bitte neu öffnen", "Kein freier Platz — Auto ist voll.",
+      "Dieser Antrag wurde inzwischen auf einem anderen Gerät entschieden — nichts wurde geändert", "Anfrage bereits bearbeitet (Status angenommen)"]) expect(MELDUNG.test(t), t).toBe(true);
     expect(MELDUNG.test("Fahrzeug gespeichert")).toBe(false);
     expect(SONDE).toMatch(/closest\("style,script/);
   });
@@ -54,6 +55,22 @@ describe("① deux onglets, autres écrans — le juge", () => {
     expect(urteilFall({ id: "x", art: "bett", tabs: [tab("A", "a"), tab("B", "b")], danach: beide }).befund).toMatch(/STILLE DOPPELBELEGUNG/);
     expect(urteilFall({ id: "x", art: "bett", tabs: [tab("A", "a"), tab("B", "b")], danach: { sichtbar: ["a"] } }).befund).toMatch(/STILLER VERLUST: B/);
     expect(FAELLE.map((f) => f.id)).toEqual(expect.arrayContaining(["unterkunft-gleiches-haus", "unterkunft-gleiches-bett"]));
+  });
+  it("une place (Fahrgemeinschaft) : une personne + l'autre refusée avec un mot = vert ; surbooké = rouge ; refusé muet = rouge", () => {
+    const tabs = (m = []) => [tab("A", "a"), tab("B", "b", m)];
+    expect(urteilFall({ id: "x", art: "platz", tabs: tabs(["Kein freier Platz — Auto ist voll."]), danach: { sichtbar: ["a"], plaetze: 1 } }).stufe).toBe("gruen");
+    expect(urteilFall({ id: "x", art: "platz", tabs: tabs(), danach: { sichtbar: ["a", "b"], plaetze: 1 } }).befund).toMatch(/ÜBERBUCHT/);
+    expect(urteilFall({ id: "x", art: "platz", tabs: tabs(), danach: { sichtbar: ["a"], plaetze: 1 } }).befund).toMatch(/STILLER VERLUST: B/);
+    expect(urteilFall({ id: "x", art: "platz", tabs: [tab("A", "a", ["Kollision"]), tab("B", "b", ["Kollision"])], danach: { sichtbar: [], plaetze: 1 } }).stufe).toBe("gelb");
+    expect(FAELLE.map((f) => f.id)).toEqual(expect.arrayContaining(["material-gleicher-standort", "fahrgemeinschaft-gleicher-platz", "antrag-doppelt-entschieden", "kraftstoff-gleiche-anfrage"]));
+  });
+  it("Anträge : seule la décision est gardée — ni motif, ni capture d'écran ; à sec seulement", () => {
+    const src = fs.readFileSync(SKRIPT, "utf8");
+    const teil = src.slice(src.indexOf('if (id === "antrag-doppelt-entschieden")'), src.indexOf('if (id === "kraftstoff-gleiche-anfrage")'));
+    expect(teil).toMatch(/if \(!TROCKEN\) throw/);
+    expect(teil).not.toMatch(/bild\(/);
+    expect(teil).toMatch(/text: "genehmigt"/);
+    expect(src).not.toMatch(/lohn|AbwesenheitenView/i);
   });
   it("« nicht gemessen » n'est jamais vert ; un cas choisi manquant rend le tout non vert", () => {
     expect(urteilFall({ id: "x", fehler: "Testeintrag nicht sichtbar" })).toMatchObject({ ok: false, befund: expect.stringMatching(/nicht gemessen \(Testeintrag/) });

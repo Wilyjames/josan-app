@@ -20,7 +20,7 @@
 //  COMMANDES :
 //    à sec   : node scripts/recette-r7-1218/zwei-tabs-schirme.mjs --trocken --sortie /tmp/recette-r7-1218/schirme-trocken
 //    staging : node scripts/recette-r7-1218/zwei-tabs-schirme.mjs --sortie /tmp/recette-r7-1218/schirme-staging
-//  Options : --faelle fuhrpark-verbrauch,fuhrpark-zwei-fahrzeuge,fuhrpark-gleiches-fahrzeug,material-zwei-artikel,material-gleicher-artikel,unterkunft-zwei-haeuser,unterkunft-gleiches-haus,unterkunft-gleiches-bett
+//  Options : --faelle fuhrpark-verbrauch,fuhrpark-zwei-fahrzeuge,fuhrpark-gleiches-fahrzeug,material-zwei-artikel,material-gleicher-artikel,unterkunft-zwei-haeuser,unterkunft-gleiches-haus,unterkunft-gleiches-bett,material-gleicher-standort,fahrgemeinschaft-gleicher-platz,antrag-doppelt-entschieden,kraftstoff-gleiche-anfrage
 //  Code 0 = tout vert ; 1 = un cas pas vert ; 2 = garde ; 3 = variable manquante.
 // ============================================================
 import fs from "node:fs";
@@ -73,7 +73,7 @@ async function serverTrocken() {
   const { PgRest } = await import("../r33/boot-bank/pgrest.mjs");
   const { db } = await weltBauen({ log: (s) => log("[welt] " + s) });
   const konto = KONTEN.find((k) => k.drole === "master");
-  return { base: `http://bank.staging.localhost:${port}`, email: konto.email, pw: PASSWORT, rest: new PgRest(db, new Map(KONTEN.map((k) => [k.email, k]))), ende: () => vite.close() };
+  return { base: `http://bank.staging.localhost:${port}`, email: konto.email, pw: PASSWORT, rest: new PgRest(db, new Map(KONTEN.map((k) => [k.email, k]))), db, ende: () => vite.close() };
 }
 const serverStaging = async () => ({ base: STAGING_BASE, email: ENV.admin, pw: ENV.pw, rest: null, ende: async () => {} });
 
@@ -124,8 +124,16 @@ async function schirm(ctx, S, menue, ...anker) {
   page.on("console", (c) => { if (c.type() === "error") page.__fehler.push(c.text().slice(0, 200)); });
   page.on("pageerror", (e) => page.__fehler.push(String(e.message || e).slice(0, 200)));
   await page.goto(S.base + "/", { waitUntil: "domcontentloaded" });
-  await page.waitForSelector(`[data-anker="${menue}"]`, { timeout: 90000 });
-  await page.locator(`[data-anker="${menue}"]`).first().click();
+  if (menue.startsWith("nav:")) {   // l'entrée du menu par son libellé (ancre de vue inconnue de ce script)
+    const wort = menue.slice(4);
+    await page.waitForFunction((w) => [...document.querySelectorAll("nav button, nav a")].some((x) => x.textContent.trim().startsWith(w) || x.textContent.trim().endsWith(w)), wort, { timeout: 90000 })
+      .catch(async (e) => { throw new Error(`Menü „${wort}“ fehlt; da: ${(await page.evaluate(() => [...document.querySelectorAll("nav button, nav a, [data-anker^=menue-eintrag]")].map((x) => (x.getAttribute("data-anker") || "") + "=" + x.textContent.trim().slice(0, 24)).join(" | ")).catch(() => "?")).slice(0, 900)}`); });
+    await page.evaluate((w) => [...document.querySelectorAll("nav button, nav a")].find((x) => x.textContent.trim().startsWith(w) || x.textContent.trim().endsWith(w)).click(), wort);
+  } else {
+    await page.waitForSelector(`[data-anker="${menue}"]`, { timeout: 90000, state: "attached" });   // une entrée d'un groupe replié est là sans être visible
+    if (await page.locator(`[data-anker="${menue}"]`).first().isVisible()) await page.locator(`[data-anker="${menue}"]`).first().click();
+    else await page.evaluate((m) => document.querySelector(`[data-anker="${m}"]`).click(), menue);
+  }
   await warte(1500);
   for (const a of anker) { await page.locator(`[data-anker="${a}"]`).first().click({ timeout: 30000 }); await warte(1500); }
   return page;
@@ -194,6 +202,106 @@ async function artikelUmbenennen(p, alt, neu) {
   await form.locator("input").first().fill(neu);
   await p.locator('[data-anker="material-artikel-anlegen"]').click();
 }
+/** Lagerort : le champ « Standort im Lager » du même Artikel (formulaire « Bearbeiten »). */
+const standortFeld = (p) => p.locator('[data-anker="material-artikel-anlegen"]').locator("xpath=ancestor::*[.//input][1]").getByLabel("Standort im Lager", { exact: true });
+async function standortSetzen(p, artikel, ort) {
+  await inZeile(p, artikel, "Bearbeiten").click();
+  await standortFeld(p).fill(ort);
+  await p.locator('[data-anker="material-artikel-anlegen"]').click();
+}
+async function standortLesen(p, artikel) {
+  await inZeile(p, artikel, "Bearbeiten").click();
+  return standortFeld(p).inputValue().catch(() => null);
+}
+
+// ---------- Fahrgemeinschaft : une Fahrt à UNE place, posée À SEC dans le magasin (l'écran exige un Führerschein au dossier) ----------
+const FG = ["nav:Fahrgemeinschaften", "fg.bereich-fahrten"];
+const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
+async function fgFahrtSaeen(S, baustelle) {
+  if (!S.db) throw new Error("Fahrt-Vorlage nur à sec (Staging : Fahrt mit 1 Platz von Hand anlegen)");
+  const r = await S.db.query("select value, version from public.app_state where key = 'state:fahrgemeinschaft'");
+  const alt = r.rows.length ? JSON.parse(r.rows[0].value) : {};
+  const f = { id: "r7fg-" + Date.now(), datum: heuteBerlin(), baustelle, abfahrtOrt: "", abfahrtZeit: "06:00", zielOrt: baustelle,
+    fahrzeugId: "privat", fahrerId: null, fahrerName: `${MARKE} Fahrer`, plaetze: 1, mehrfahrzeugGrund: null, mitfahrer: [], ts: new Date().toISOString() };
+  const wert = { ...alt, fahrten: [...(Array.isArray(alt.fahrten) ? alt.fahrten : []), f] };
+  await S.db.query(`insert into public.app_state (key, value, version) values ('state:fahrgemeinschaft', $1, $2)
+    on conflict (key) do update set value = excluded.value, version = excluded.version`, [JSON.stringify(wert), (r.rows.length ? Number(r.rows[0].version) : 0) + 1000]);
+  return f;
+}
+const fgKarte = (p, id) => p.locator(`.uk-karte[data-anker="fg-fahrt-anlegen"][data-id="${id}"]`);
+/** « + Mitfahrer » sur la Fahrt `id`, choisir la n-ième personne de la liste, « Einsteigen ». Rend le nom choisi. */
+async function fgEinsteigen(p, id, n) {
+  const k = fgKarte(p, id);
+  await k.getByRole("button", { name: "+ Mitfahrer" }).click();
+  await k.locator("label", { hasText: "Mitarbeiter" }).locator("button, [role=button], [role=combobox]").first().click();
+  const opt = p.getByRole("option").filter({ hasNotText: "— Mitarbeiter —" }).nth(n);
+  const name = (await opt.innerText()).trim();
+  await opt.click();
+  await k.locator('[data-anker="fg-einsteigen"][data-wert="einsteigen"]').click();
+  return name;
+}
+
+// ---------- Anträge : la demande d'absence ouverte de la démo (Urlaub). RÈGLE : on ne garde QUE la décision
+//  (genehmigt / abgelehnt) — jamais le motif, jamais le texte de la carte, aucune capture d'écran ; aucun fichier paie lu. ----------
+const ANTR = ["menue-eintrag-antr"];   // « Anträge » vit dans le groupe Kommunikation (replié : entrée présente, pas visible)
+const antragKarte = (p, wer) => p.locator("div").filter({ hasText: wer }).filter({ hasText: "Urlaub" }).filter({ has: p.locator(".antrag-btns") }).last();
+/** La première demande Urlaub décidable (bouton « Genehmigen » actif) : rend le nom affiché (personne fictive de la démo). */
+async function antragWaehlen(p) {
+  const k = p.locator("div").filter({ hasText: "Urlaub" }).filter({ has: p.locator(".antrag-btns button.ok:not([disabled])") }).last();
+  const titel = await k.locator("b, strong, .uk-name").first().innerText().catch(() => "");
+  return String(titel).split("·")[0].trim();
+}
+async function antragEntscheiden(p, wer, status) {
+  const k = p.locator("div").filter({ hasText: wer }).filter({ hasText: "Urlaub" }).filter({ has: p.locator(".antrag-btns") }).last();
+  await k.getByRole("button", { name: status === "genehmigt" ? "Genehmigen" : "Ablehnen", exact: true }).first().click({ timeout: 15000 });
+  await warte(800);
+  const dlg = p.locator('[role="dialog"], .modal-bg').last();
+  if (await dlg.isVisible().catch(() => false)) {
+    if (status === "abgelehnt") await dlg.locator("textarea, input").first().fill(`${MARKE} Besetzung`).catch(() => {});
+    await dlg.getByRole("button", { name: status === "genehmigt" ? /genehmigen/i : /^Ablehnen$/ }).last().click().catch(() => {});
+  }
+}
+const antragStatus = async (p, wer) => { const t = await antragKarte(p, wer).innerText().catch(() => "");
+  return /\bgenehmigt\b/i.test(t) ? "genehmigt" : /\babgelehnt\b/i.test(t) ? "abgelehnt" : /Genehmigen/.test(t) ? "offen" : null; };
+
+// ---------- Kraftstoff : une Tankanfrage ouverte (même carte, même jour), posée À SEC ----------
+const FUEL = ["menue-eintrag-fuel", "kraftstoff.reiter-anfragen"];
+async function tankanfrageSaeen(S, wer) {
+  if (!S.db) throw new Error("Anfrage-Vorlage nur à sec (Staging : eine Tankanfrage von einem Testkonto stellen)");
+  const r = await S.db.query("select value, version from public.app_state where key = 'state:fuelreq'");
+  const alt = r.rows.length ? JSON.parse(r.rows[0].value) : {};
+  const jetzt = new Date().toISOString();
+  const a = { id: "kf-r7-" + Date.now(), clientRequestId: "r7-" + Date.now(), status: "eingereicht", createdAt: jetzt, maId: null, maName: wer, name: wer,
+    baustelle: `${MARKE} Baustelle`, datum: heuteBerlin(), fahrzeugTyp: "auto", fahrzeugId: "privat", privatFahrzeug: "R7TEST-PKW", hinRueck: true,
+    startAdresse: "Teststraße 1, 10115 Berlin", zielAdresse: "Probeweg 2, 10117 Berlin", km: 12, betragVorschlag: 9.5, baustellen: [] };
+  const wert = { ...alt, anfragen: [...(Array.isArray(alt.anfragen) ? alt.anfragen : []), a] };
+  await S.db.query(`insert into public.app_state (key, value, version) values ('state:fuelreq', $1, $2)
+    on conflict (key) do update set value = excluded.value, version = excluded.version`, [JSON.stringify(wert), (r.rows.length ? Number(r.rows[0].version) : 0) + 1000]);
+  return a;
+}
+const tankKarte = (p, wer) => p.locator('[data-anker="kraftstoff.anfrage"]').filter({ hasText: wer }).first();
+async function tankEntscheiden(p, wer, status) {
+  const k = tankKarte(p, wer);
+  if (status === "genehmigt") {
+    await k.locator('[data-anker="kraftstoff.anfrage.annehmen"]').click();
+    await k.locator("textarea").first().fill(`${MARKE} Fahrt bestätigt`);
+    await k.getByRole("button", { name: /Annehmen & senden/ }).click();
+    await bestaetigen(p);
+  } else {
+    await k.locator('[data-anker="kraftstoff.anfrage.ablehnen"]').click();
+    await k.locator("textarea").first().fill(`${MARKE} Privatfahrt`);
+    await k.locator("button.bst-nein.solid").click();
+    await bestaetigen(p);
+  }
+}
+/** La question de confirmation (FrageHost) : son bouton d'action, jamais « Abbrechen ». */
+async function bestaetigen(p) {
+  await warte(800);
+  const dlg = p.locator('[role="dialog"], .modal-bg').last();
+  if (await dlg.isVisible().catch(() => false)) await dlg.locator("button").filter({ hasNotText: /Abbrechen|^×$/ }).last().click();
+}
+const tankStatus = async (p, wer) => { const t = await tankKarte(p, wer).innerText().catch(() => "");
+  return /\babgelehnt\b/i.test(t) ? "abgelehnt" : /\bangenommen\b/i.test(t) ? "genehmigt" : /Annehmen/.test(t) ? "offen" : null; };   // la puce de statut
 
 async function fall(id, ctx, S, rest) {
   const s = STEMPEL.slice(11, 19).replace(/-/g, "");
@@ -260,6 +368,68 @@ async function fall(id, ctx, S, rest) {
     const tab = async (name, p, x) => ({ name, text: x, meldungen: await meldungen(p), formularOffen: await offen(p), konsole: p.__fehler.slice(0, 5) });
     const e = { id, art: "gleich", tabs: [await tab("Tab A", a, A), await tab("Tab B", b, B)],
       danach: { sichtbar: [A, B].filter((x) => t.includes(x)) }, altNochDa: t.includes(N) };
+    await bild(a, id + "-a"); await bild(b, id + "-b"); await bild(c, id + "-danach");
+    for (const p of [a, b, c]) await p.close();
+    return e;
+  }
+  if (id === "material-gleicher-standort") {
+    const N = `${MARKE} Artikel O ${s}`, A = `${MARKE} Regal A ${s}`, B = `${MARKE} Regal B ${s}`;
+    const o = await schirm(ctx, S, ...MATERIAL); await artikelAnlegen(o, N); await warte(2500); await o.close();
+    const a = await schirm(ctx, S, ...MATERIAL), b = await schirm(ctx, S, ...MATERIAL);
+    if (!(await text(a)).includes(N) || !(await text(b)).includes(N)) throw new Error(`Testeintrag ${N} nicht sichtbar`);
+    await standortSetzen(a, N, A); await warte(2500);
+    await standortSetzen(b, N, B); await warte(4000);   // B avait l'écran d'avant (Standort vide)
+    const c = await schirm(ctx, S, ...MATERIAL);
+    if ((await text(c)).includes(N)) rest.eintraege.push({ schirm: MATERIAL, x: N });
+    const wert = await standortLesen(c, N);
+    const offen = (p) => p.locator('[data-anker="material-artikel-anlegen"]').first().isVisible().catch(() => false);
+    const tab = async (name, p, x) => ({ name, text: x, meldungen: await meldungen(p), formularOffen: await offen(p), konsole: p.__fehler.slice(0, 5) });
+    const e = { id, art: "gleich", tabs: [await tab("Tab A", a, A), await tab("Tab B", b, B)], danach: { wert } };
+    await bild(a, id + "-a"); await bild(b, id + "-b"); await bild(c, id + "-danach");
+    for (const p of [a, b, c]) await p.close();
+    return e;
+  }
+  if (id === "fahrgemeinschaft-gleicher-platz") {
+    const f = await fgFahrtSaeen(S, `${MARKE} Baustelle ${s}`);
+    const a = await schirm(ctx, S, ...FG), b = await schirm(ctx, S, ...FG);
+    if (!(await fgKarte(a, f.id).count()) || !(await fgKarte(b, f.id).count())) { await bild(a, id + "-vorlage"); throw new Error(`Fahrt ${f.id} nicht sichtbar`); }
+    const A = await fgEinsteigen(a, f.id, 0); await warte(2500);
+    const B = await fgEinsteigen(b, f.id, 1); await warte(4000);   // B avait l'écran d'avant : « noch niemand », 1 Platz frei
+    const c = await schirm(ctx, S, ...FG);
+    const fakten = await fgKarte(c, f.id).innerText().catch(() => "");
+    rest.eintraege.push({ schirm: FG, x: f.id });
+    const e = { id, art: "platz", tabs: [{ name: "Tab A", text: A, meldungen: await meldungen(a) }, { name: "Tab B", text: B, meldungen: await meldungen(b) }],
+      danach: { sichtbar: [A, B].filter((x) => x && fakten.includes(x)), plaetze: 1 } };
+    await bild(a, id + "-a"); await bild(b, id + "-b"); await bild(c, id + "-danach");
+    for (const p of [a, b, c]) await p.close();
+    return e;
+  }
+  if (id === "antrag-doppelt-entschieden") {
+    if (!TROCKEN) throw new Error("nur à sec (Staging : eine echte Abwesenheit würde entschieden)");
+    const a = await schirm(ctx, S, ...ANTR), b = await schirm(ctx, S, ...ANTR);
+    const wer = await antragWaehlen(a);
+    if (!wer || !(await antragKarte(b, wer).count())) throw new Error("kein offener Urlaubsantrag sichtbar");
+    await antragEntscheiden(a, wer, "genehmigt"); await warte(2500);
+    await antragEntscheiden(b, wer, "abgelehnt"); await warte(4000);   // B avait l'écran d'avant : la demande ouverte
+    const c = await schirm(ctx, S, ...ANTR);
+    const wert = await antragStatus(c, wer);
+    const e = { id, art: "gleich", tabs: [{ name: "Tab A", text: "genehmigt", meldungen: await meldungen(a), konsole: a.__fehler.slice(0, 5) }, { name: "Tab B", text: "abgelehnt", meldungen: await meldungen(b), konsole: b.__fehler.slice(0, 5) }], danach: { wert } };
+    for (const p of [a, b, c]) await p.close();   // pas de capture : la carte porte le motif de l'absence
+    return e;
+  }
+  if (id === "kraftstoff-gleiche-anfrage") {
+    const wer = `${MARKE} Fahrer ${s}`;
+    await tankanfrageSaeen(S, wer);
+    const a = await schirm(ctx, S, ...FUEL), b = await schirm(ctx, S, ...FUEL);
+    if (!(await tankKarte(a, wer).count()) || !(await tankKarte(b, wer).count())) { await bild(a, id + "-vorlage"); throw new Error("Tankanfrage nicht sichtbar"); }
+    await tankEntscheiden(a, wer, "genehmigt"); await warte(2500);
+    await tankEntscheiden(b, wer, "abgelehnt"); await warte(4000);   // B avait l'écran d'avant : la demande « eingereicht »
+    const c = await schirm(ctx, S, ...FUEL);
+    const wert = await tankStatus(c, wer);
+    rest.eintraege.push({ schirm: FUEL, x: wer });
+    const offen = (p) => tankKarte(p, wer).locator("textarea").first().isVisible().catch(() => false);
+    const e = { id, art: "gleich", tabs: [{ name: "Tab A", text: "genehmigt", meldungen: await meldungen(a), formularOffen: await offen(a), konsole: a.__fehler.slice(0, 5) },
+      { name: "Tab B", text: "abgelehnt", meldungen: await meldungen(b), formularOffen: await offen(b), konsole: b.__fehler.slice(0, 5) }], danach: { wert } };
     await bild(a, id + "-a"); await bild(b, id + "-b"); await bild(c, id + "-danach");
     for (const p of [a, b, c]) await p.close();
     return e;
