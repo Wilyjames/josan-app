@@ -4,7 +4,8 @@
 //  « Désactiver le module V2 pendant un exercice puis tester les clés de domaine indisponibles → parcours historique
 //    préservé ; aucun nouveau geste automatique non autorisé ; opérations déjà parties encore vérifiables. »
 //   ① exercice en cours, V2 et domaines AN : une alarme automatique part (verw), le tic komm tourne ;
-//   ② V2 coupé au milieu (toutes les clés concept:v2_* AUS) : le serveur ne lit aucune clé V2 → même parcours qu'avant ;
+//   ② V2 coupé au milieu (toutes les clés concept:v2_* AUS) : le serveur ne lit aucune clé V2, sauf LA garde admise
+//      (20261218200000_v2_ueberwachung / concept:v2_ueberwachung_1218, décision coordination 18.12 21:31), AUS → même parcours ;
 //   ③ clés de domaine indisponibles (absentes, AUS, maîtresse seule, ligne read_from illisible) : aucun geste
 //      automatique nouveau (55000 / { an: false }), rien écrit ;
 //   ④ ce qui est déjà parti reste vérifiable par la GF : fait, cloches, trace « automatisch ».
@@ -23,6 +24,11 @@ const V2 = ["concept:v2_ausfuehrung_1216", "concept:v2_dossier_1216", "concept:v
   "concept:v2_ziel_1216", "concept:v2_ecran_lage_1217", "concept:v2_ecran_wochenplan_1217", "concept:v2_ecran_dossier_1217",
   "concept:v2_ecran_vergleich_1217", "concept:v2_ecran_krise_1217", "concept:v2_ecran_selbst_1217"];
 const alle = (wert) => Object.fromEntries(V2.map((k) => [k, wert]));
+// Décision de la coordination (18.12 21:31) : UNE seule garde V2 au serveur est admise, nommée — V2-TERRAIN R8-1,
+// migration 20261218200000_v2_ueberwachung, clé concept:v2_ueberwachung_1218 (AUS en prod : absente). Tout autre lecteur reste rouge.
+const ERLAUBT = { datei: "20261218200000_v2_ueberwachung.sql", schluessel: "concept:v2_ueberwachung_1218" };
+const v2Schluessel = (text) => [...new Set(String(text).match(/concept:v2_[a-z0-9_]+/g) || [])].sort();
+const fremdeLeser = (dateien) => dateien.flatMap(([f, t]) => v2Schluessel(t).filter((k) => !(f === ERLAUBT.datei && k === ERLAUBT.schluessel)).map((k) => `${f} : ${k}`));
 const MELDEN = "select public.verw_sicherheitsrisiko_melden($1, $2) r";
 let W, H;
 
@@ -70,17 +76,24 @@ describe("R33 · environnement de recette (base entière, read_from simulé)", (
 
   it("R33 · ② V2 coupé pendant l'exercice : aucune fonction serveur ne lit une clé V2, le parcours d'hier est identique", async () => {
     const mig = fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => f.endsWith(".sql"));
-    const leser = mig.filter((f) => /concept:v2_/.test(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", f), "utf8")));
-    expect(leser).toEqual([]);
-    const sp = (await H.q("select count(*)::int n from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public' and p.prosrc like '%concept:v2_%'"))[0].n;
-    expect(sp).toBe(0);
-    await H.karte({ [ZU]: "an", [VW]: "an", [KOMM]: "an", [MASTER]: "an", ...alle("aus") });
+    const texte = mig.map((f) => [f, fs.readFileSync(path.join(process.cwd(), "supabase/migrations", f), "utf8")]);
+    expect(texte.filter(([, t]) => /concept:v2_/.test(t)).map(([f]) => f)).toEqual([ERLAUBT.datei]);   // la seule garde admise, nommée
+    expect(fremdeLeser(texte)).toEqual([]);                                                               // et elle ne lit QUE sa clé
+    const procs = await H.q("select p.proname, p.prosrc from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public' and p.prosrc like '%concept:v2_%'");
+    expect([...new Set(procs.flatMap((p) => v2Schluessel(p.prosrc)))]).toEqual([ERLAUBT.schluessel]);   // au serveur : aucune autre clé V2 lue
+    await H.karte({ [ZU]: "an", [VW]: "an", [KOMM]: "an", [MASTER]: "an", ...alle("aus"), [ERLAUBT.schluessel]: "aus" });   // V2 coupé, Überwachung comprise
     const r = await H.als("einsatzleiter", MELDEN, ["schicht", "KW51-recette-b"]);
     expect(r.id).toBe("ereignis:sicherheitsrisiko:schicht:kw51-recette-b");
     expect(r.profile).toEqual(["chefin"]);
     expect((await H.als("service", "select public.komm_autopilot_1214_ticken() r")).an).toBe(true);
     vorher = await H.zaehlen();
     expect(vorher.fakten).toBe(2);
+  });
+
+  it("R33 · ② contre-épreuve : un AUTRE lecteur concept:v2_ (autre fichier ou autre clé) est vu", () => {
+    expect(fremdeLeser([["20991231000000_x.sql", "select value ->> 'concept:v2_dossier_1216'"]])).toEqual(["20991231000000_x.sql : concept:v2_dossier_1216"]);
+    expect(fremdeLeser([[ERLAUBT.datei, "'concept:v2_ueberwachung_1218' 'concept:v2_ziel_1216'"]])).toEqual([`${ERLAUBT.datei} : concept:v2_ziel_1216`]);
+    expect(fremdeLeser([[ERLAUBT.datei, "'concept:v2_ueberwachung_1218'"]])).toEqual([]);
   });
 
   it("R33 · ③ clés de domaine indisponibles : aucun nouveau geste automatique, rien n'est écrit", async () => {
