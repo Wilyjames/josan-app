@@ -10,19 +10,23 @@
 //                    tankbelegPapierkorb, … }. LUS : anfragen, rueckzahlungen, belegverluste, tankbelegPapierkorb.
 //                  JAMAIS LUS : lohnabzuege, konten, bewegungen (paie / soldes du Mitarbeiter).
 //   · fahrzeuge  = kraftstoffRepository.fahrzeuge()  (useFahrzeuge) : [{ id, kennzeichen, typ, status }].
+//   · baustellen = les Baustellen des Stammdaten [{ id, name }] : le nom écrit dans schichtInfo.baustelle → baustelleId.
+//   · mitarbeiter = les Mitarbeiter des Stammdaten [{ id, name }] : le nom pour le bureau (règle des noms : _innen.js#namenRegel).
 //   · signale    = la file des signaux de la Lage : [{ code|regel|typ, anfrageId?, objektId? }].
-//  Liens : Mitarbeiter par maId ; Baustelle par son nom (schichtInfo.baustelle, clé des Stammdaten) ; Fahrzeug par id.
+//  Liens : Mitarbeiter par maId ; Baustelle par baustelleId (= `ziel` de lesenInnenBaustelle) ; Fahrzeug par id.
+//  Aucune adresse (ni départ ni arrivée : jamais de ville pour un Mitarbeiter).
 // ============================================================
 import {
-  NICHT_GELESEN, txt, liste, istObj, istFehler, innenSchluessel, darfInnen, verweigert, namenErlaubt,
-  katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, quellenStand,
+  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel,
+  katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
 
 export const DOMAENE = "kraftstoff";
-export const INNEN_SCHLUESSEL = innenSchluessel(DOMAENE);
+export const INNEN_KRAFTSTOFF_SCHALTER = "planspiel:innen_kraftstoff_1218";
+export const INNEN_SCHLUESSEL = INNEN_KRAFTSTOFF_SCHALTER;
 /** Les écrans du domaine (src/lib/roles.js) : l'un d'eux suffit pour ouvrir l'intérieur. */
 export const ANSICHTEN = Object.freeze(["fuel"]);
-export const QUELLEN = Object.freeze(["leitstand", "fahrzeuge", "signale"]);
+export const QUELLEN = Object.freeze(["leitstand", "fahrzeuge", "baustellen", "mitarbeiter", "signale"]);
 
 /** Les Abläufe du domaine (catalogue). kraftstoff_ablauf_lohnabzug (paie) n'y est jamais. */
 export const ABLAUF_IDS = Object.freeze([
@@ -76,19 +80,22 @@ function belegZustand(a, verloren, heute) {
   return "fehlt";
 }
 
-export function lesenInnenKraftstoff(quellen = {}, { profil = null, heute = null, rechte = null, namen = false } = {}) {
+export function lesenInnenKraftstoff(quellen = {}, { profil = null, heute = null, rechte = null, selbst = null } = {}) {
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
   const tag = isoTag(heute) || null;
   const nichtGelesen = [];
   const L = istObj(q.leitstand) && !istFehler(q.leitstand) ? q.leitstand : null;
-  if (!L) nichtGelesen.push("leitstand");
+  if (!L) nichtGelesen.push(nichtGelesenEintrag("leitstand"));
   const fz = Array.isArray(q.fahrzeuge) ? q.fahrzeuge : null;
-  if (!fz) nichtGelesen.push("fahrzeuge");
-  if (!Array.isArray(q.signale)) nichtGelesen.push("signale");
+  if (!fz) nichtGelesen.push(nichtGelesenEintrag("fahrzeuge"));
+  const bauId = baustellenIndex(q.baustellen);
+  if (!bauId) nichtGelesen.push(nichtGelesenEintrag("baustellen"));
+  if (!Array.isArray(q.signale)) nichtGelesen.push(nichtGelesenEintrag("signale"));
 
-  const objekte = [], links = [], nameVon = {};
-  const mitNamen = namenErlaubt(profil, namen);
+  const objekte = [], links = [];
+  const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
+  if (!Array.isArray(q.mitarbeiter)) nichtGelesen.push(nichtGelesenEintrag("mitarbeiter"));
   const verlorenFuer = new Set(liste(L && L.belegverluste).filter(istObj).map((v) => txt(v.anfrageId)).filter(Boolean));
   const imAblauf = new Map(ABLAUF_IDS.map((id) => [id, L ? [] : null]));
   const add = (ablauf, id) => { const l = imAblauf.get(ablauf); if (l && !l.includes(id)) l.push(id); };
@@ -112,10 +119,11 @@ export function lesenInnenKraftstoff(quellen = {}, { profil = null, heute = null
     });
     if (txt(a.maId)) {
       links.push({ von: id, nach: `mitarbeiter:${txt(a.maId)}`, art: "beantragt_von" });
-      if (mitNamen && txt(a.name)) nameVon[`mitarbeiter:${txt(a.maId)}`] = txt(a.name);
+      N.add(a.maId, a.name);
     }
     const bs = txt(a.schichtInfo && a.schichtInfo.baustelle);
-    if (bs) links.push({ von: id, nach: `baustelle:${bs}`, art: "fahrt_zu" });
+    const bid0 = bs && bauId ? bauId(bs) : null;
+    if (bid0) links.push({ von: id, nach: `baustelle:${bid0}`, art: "fahrt_zu" });
     if (txt(a.fahrzeugId)) { links.push({ von: id, nach: `fahrzeug:${txt(a.fahrzeugId)}`, art: "mit_fahrzeug" }); fahrzeugIds.add(txt(a.fahrzeugId)); }
 
     if (st === "eingereicht") { add("kraftstoff_ablauf_ma_anfrage", id); add("kraftstoff_ablauf_leitstand_entscheidung", id); add("d1_ma_b3_tank_anfrage", id); }
@@ -170,7 +178,7 @@ export function lesenInnenKraftstoff(quellen = {}, { profil = null, heute = null
 
   const aus = {
     domaene: DOMAENE, titel: "Kraftstoff",
-    stand: { heute: tag || NICHT_GELESEN, quellen: quellenStand(q, QUELLEN) },
+    stand: standBauen(q, QUELLEN, tag),
     objekte: objekte.sort(nachId),
     links: links.sort(nachLink),
     ablaeufe: ablaeufeBauen(kat, objVon),
@@ -178,6 +186,7 @@ export function lesenInnenKraftstoff(quellen = {}, { profil = null, heute = null
     gesten: gestenBauen(kat, SCHIRME, objVon),
     nichtGelesen,
   };
-  if (mitNamen) aus.namen = nameVon;
+  const namenKarte = N.karte();
+  if (namenKarte) aus.namen = namenKarte;
   return aus;
 }
