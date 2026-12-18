@@ -33,3 +33,8 @@ Paie : rien lu (ni woche.js, ni lohn*, ni vertretungQuelle.js ; banc `anschluss-
   à rejouer contre les juges de la maison par la fenêtre autorisée à lire la paie. Table des titres recopiée, gardée contre la source.
 - « bereit » reste impossible : le moteur personal compte aussi « Mitarbeiter-Dokumente » (juge `maPlanbar`) et « Schulungen »
   (données non tenues par l'hôte du plan) ; le bandeau et la Krise le disent.
+- Relais partiel (LOT 4b, partie 3) : Fuhrpark, Material, Unterkünfte (state:fuhrpark, state:material, state:unterkunft) et le
+  Zwilling-Katalog (file déjà tenue par zwillingRegler/stand.js) sont lus en LECTURE SEULE par `anschluss/zusatz.js` avec la
+  porte INJECTÉE par l'hôte `zwillingRegler/leitstand/laden.js` (ligne qui ouvre sGet, complétée ; 314 lignes gardées), au plus
+  une fois par 5 minutes, et déposés par `appStandTeilMelden`. Vertretungsplan (Büro) : non lu (sa source passe par la paie).
+  Ces sources apparaissent « gelesen » ; les verdicts restent ceux du moteur personal (« in den Verdikten noch nicht geprüft »).

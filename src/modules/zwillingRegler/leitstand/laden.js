@@ -13,7 +13,7 @@ import { useEffect, useState } from "react"; import { periodeJetonAn, jetonKasse
 import { leitstandAn, fristenWirkenAn } from "./schalter.js"; import { kontoOhneAkteAn, kontoOhneAkteLesen, KONTO_OHNE_AKTE_PROFILE } from "../../verwaltung/kontoOhneAkte1214.js";
 import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";   // Q1 #42
 import { messungAn } from "../messung/schalter.js"; import { messungProfil } from "./reglerMessung.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213
-import { montagVon, montageZwischen, tagFuerMontag, sollLesen } from "../stundenKetteLaden.js";
+import { montagVon, montageZwischen, tagFuerMontag, sollLesen } from "../stundenKetteLaden.js"; import { v2ZusatzMelden } from "../../v2/anschluss/zusatz.js"; import { verteilungStand } from "../stand.js";
 import { wochenZeile, ketteVoll } from "./kette.js";
 import { wahrheitAn, nurAbschlussStatus } from "../kettePremium/wahrheit.js"; import { bedingungVorlauf } from "./fristenWirken.js"; import { ketteHistorieAn, historieNachtragen } from "../../../lib/hotfixKetteHistorie1216.js";   // ligne 12 · FIX-CHIFFRES 16.12 B1 (AUS : rien)
 
@@ -164,7 +164,7 @@ export async function f2bQuellenLesen(profil, { weeks = null, lv = null, sGet, r
  * → { weeks, lnState, istState, projekte, lvMeldungen, soll, historie, fristen, quellen, stand }
  */
 export async function leitstandLesen(heute, { porten = leitstandPorten(), profil = null, standLeser = null, messungLeser = null } = {}) {
-  const { sGet } = await import("../../../lib/storage.js");
+  const { sGet } = await import("../../../lib/storage.js"); v2ZusatzMelden(sGet, { katalog: () => { const k = verteilungStand(); return k ? [...k.zeilen].map(([id, profile]) => ({ id, profile })) : null; } });   /* V2-RACCORD LOT 4b : Fuhrpark/Material/Unterkünfte/Katalog au relais V2, lecture seule ; clé concept:v2_echte_daten_1217 AUS = rien */
   const sicher = (p) => p.catch(() => null);
   const leitung = profil == null || profil === "chefin" || profil === "master";
   if (q6An() && porten.vorwarnungMelden) porten.vorwarnungMelden(); const schnell = leitstandSchnellAn(); if (schnell) leitstandVorladen(); const vorab = schnell ? { wahr: wahrheitAn() ? wahrLesenLeitstand({ stand: standLeser, mitIst: leitung }) : null, f2b: leitung ? f2bQuellenLesen(profil, { weeks: null, lv: null, sGet }).catch(() => ({})) : null, e: leitung && q1KonzeptAn() ? sicher((async () => { const { erreichbarkeitLesen } = await import("../../notifications/erreichbarkeit.js"); return erreichbarkeitLesen(); })()) : null } : null;   // Q6 annexe 6 : sans attendre — la porte ne lève jamais (tor), la lecture n'en dépend pas

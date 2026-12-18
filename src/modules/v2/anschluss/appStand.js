@@ -5,8 +5,10 @@
 //  (Lage, Wochenplan, Dossier, Vergleich, Krise) les lisent. Clé AUS : `appStandMelden` ne fait RIEN (aucun dépôt,
 //  aucun abonné réveillé) — l'app est identique. Aucune lecture réseau, aucune écriture, aucune copie : des références.
 //  Jamais d'avis pendant le rendu d'un autre composant : les abonnés sont réveillés en microtâche.
-//  Les juges de la maison (qualifikationFuer, abwesenheitAm…) ne passent PAS : leurs modules tirent la paie ; sans eux,
-//  Qualifikationen et Abwesenheiten restent « nicht gelesen » et aucun verdict réel n'est « bereit » (CONTRAT §2 règle 1).
+//  Les juges de la maison (qualifikationFuer, abwesenheitAm…) ne passent PAS : leurs modules tirent la paie ; la lecture
+//  réelle utilise les juges SANS PAIE de anschluss/juges (LOT 4b).
+//  LOT 4b · relais PARTIEL (`appStandTeilMelden`) : d'autres hôtes déposent ce qu'ils ont lu (fuhrpark, material,
+//  unterkuenfte, katalog — zusatz.js) ; `appStand()` rend le plan complété de ces parts (rien sans plan déposé).
 //  PUR (aucun import hors du lot).
 // ============================================================
 import { v2EchteDatenAn } from "./schalter.js";
@@ -34,8 +36,27 @@ export function appStandMelden(p, { an = v2EchteDatenAn } = {}) {
   return true;
 }
 
-export const appStand = () => STAND;
+const TEIL_FELDER = ["fuhrpark", "material", "unterkuenfte", "katalog", "schulungen"];
+let TEIL = null;
+let MIT = null;
+/** Une part déposée par un autre hôte (clé AUS : rien). Mêmes références → rien. */
+export function appStandTeilMelden(t, { an = v2EchteDatenAn } = {}) {
+  if (!an() || !t || typeof t !== "object") return false;
+  const neu = { ...(TEIL || {}) };
+  for (const k of TEIL_FELDER) if (t[k] !== undefined) neu[k] = t[k];
+  if (TEIL && TEIL_FELDER.every((k) => TEIL[k] === neu[k])) return false;
+  TEIL = Object.freeze(neu);
+  MIT = null;
+  VERSION += 1;
+  wecken();
+  return true;
+}
+export const appStand = () => {
+  if (!STAND || !TEIL) return STAND;
+  if (!MIT || MIT.plan !== STAND) MIT = { plan: STAND, wert: Object.freeze({ ...STAND, ...TEIL }) };
+  return MIT.wert;
+};
 export const appStandVersion = () => VERSION;
 export function appStandAbonnieren(f) { HOERER.add(f); return () => HOERER.delete(f); }
 /** Bancs seulement. */
-export function _appStandLeeren() { STAND = null; VERSION += 1; }
+export function _appStandLeeren() { STAND = null; TEIL = null; MIT = null; VERSION += 1; }

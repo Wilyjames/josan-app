@@ -49,13 +49,14 @@ export function segmentText(s) {
 export function echtLesen(stand, { heute = "" } = {}) {
   const { von, bis } = wocheWaehlen(stand, heute);
   const s = stand || {};
-  const a = anschlussLesen({ weeks: s.weeks ?? null, sd: s.sd ?? null, verf: s.verf ?? null, antraege: s.antraege ?? null, qualis: s.qualis ?? null }, { von, bis, richter: RICHTER_OHNE_LOHN });   // LOT 4b : juges sans paie
+  const a = anschlussLesen({ weeks: s.weeks ?? null, sd: s.sd ?? null, verf: s.verf ?? null, antraege: s.antraege ?? null, qualis: s.qualis ?? null,
+    fuhrpark: s.fuhrpark ?? null, material: s.material ?? null, unterkuenfte: s.unterkuenfte ?? null, katalog: s.katalog ?? null, schulungen: s.schulungen ?? null }, { von, bis, richter: RICHTER_OHNE_LOHN });   // LOT 4b : parts du relais   // LOT 4b : juges sans paie
   return { a, von, bis, gelesen: !!stand };
 }
 
 const DOMAENEN = ["personal"];
 /** Ce que les écrans réels ne vérifient pas encore : le relais du plan ne reçoit pas ces sources de l'app. */
-export const NICHT_GEPRUEFT = "Fahrzeug, Unterkunft, Material, Büro und Katalog: nicht gelesen, nicht geprüft.";
+export const NICHT_GEPRUEFT = "Fahrzeug, Unterkunft, Material, Büro und Katalog: in den Verdikten noch nicht geprüft (nur Personal).";   // LOT 4b : peuvent être lus (pastilles), pas encore jugés
 
 /** Un verdict réel, prêt pour l'écran (forme de tranche172 `anzeige` + tag, team, zeile). */
 export function anzeigeEcht(v, a, bedarf = null) {

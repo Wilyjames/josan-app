@@ -13,7 +13,7 @@ aktiviert = la clé principale vaut « an » dans read_from de prod ; beobachtet
 
 | Fonction | Stand | Revision | Module · Écran (hôte) | Clé principale | Clés dépendantes | Profil (Fiche) | Migration | Bancs (dans prod / total) | Staging | Prod (Aktivierung) | Intégration | Rückweg |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| anschluss | **codiert** | 356b9103ca 2026-12-18 | 15 Dateien · `src/lib/assistent/wissen/stellen.js`, `src/modules/signale1216/anbindung.js` | `concept:v2_echte_daten_1217` | `concept:v2_assistent_1218`, `concept:v2_signale_1218` | in der Fiche nicht genannt | keine | 0/7 | AUS | AUS | nein | Schlüssel AUS (Fiche: Rückweg) |
+| anschluss | **codiert** | 356b9103ca 2026-12-18 | 16 Dateien · `src/lib/assistent/wissen/stellen.js`, `src/modules/signale1216/anbindung.js`, `src/modules/zwillingRegler/leitstand/laden.js` | `concept:v2_echte_daten_1217` | `concept:v2_assistent_1218`, `concept:v2_signale_1218` | in der Fiche nicht genannt | keine | 0/8 | AUS | AUS | nein | Schlüssel AUS (Fiche: Rückweg) |
 | ansicht · lage | **codiert** | d25c2b3916 2026-12-18 | 2 Dateien · `src/modules/zwillingRegler/leitstand/Leitstand.jsx` | `concept:v2_ecran_lage_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
 | ansicht · wochenplan | **codiert** | d25c2b3916 2026-12-18 | 3 Dateien · `src/modules/zwillingRegler/f5bAppHosts.js` | `concept:v2_ecran_wochenplan_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
 | ansicht · dossier | **codiert** | d25c2b3916 2026-12-18 | 4 Dateien · `src/modules/zwillingRegler/leitstand/Leitstand.jsx` | `concept:v2_ecran_dossier_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
@@ -35,7 +35,7 @@ aktiviert = la clé principale vaut « an » dans read_from de prod ; beobachtet
 | szenario | **aktiviert** | 307762086e 2026-12-16 | 7 Dateien · kein Bildschirm | `concept:v2_szenario_1216` | — | Disposition | keine | 5/5 | an | an | ja | Schlüssel AUS (Fiche: Rückweg) |
 | zeit | **aktiviert** | 8865ff3eb3 2026-12-16 | 7 Dateien · kein Bildschirm | `concept:v2_zeit_1216` | — | in der Fiche nicht genannt | keine | 1/1 | an | an | ja | Schlüssel AUS (Fiche ohne Rückweg) |
 | ziel | **aktiviert** | fdc5a4ec58 2026-12-18 | 15 Dateien · kein Bildschirm | `concept:v2_ziel_1216` | — | in der Fiche nicht genannt | keine | 3/3 | an | an | ja | Schlüssel AUS (Fiche: Rückweg) |
-| registre (4.4) | **codiert** | add3bfd119 2026-12-18 | 1 Dateien · kein Bildschirm | kein Schlüssel | — | in der Fiche nicht genannt | keine | 0/1 | — | — | ja | kein Schlüssel |
+| registre (4.4) | **codiert** | fa7091f9f8 2026-12-18 | 1 Dateien · kein Bildschirm | kein Schlüssel | — | in der Fiche nicht genannt | keine | 0/1 | — | — | ja | kein Schlüssel |
 
 ## 2. Une ligne par section du concept
 
