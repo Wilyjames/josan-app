@@ -89,7 +89,7 @@ export function verbesserungWaehlen({ strategie = null, wiederkehrend = [], prog
   }
   const zweite = sortiert.filter((z) => z !== beste && z.empfehlbar)[0];
   const begruendung = [...beste.fuer, prognoseText];
-  if (zweite) begruendung.push(`vor „${zweite.kategorie}“: ${beste.offen !== zweite.offen ? "mehr belegte wiederkehrende Probleme behoben" : beste.gewinn !== zweite.gewinn ? "mehr zusätzlicher Dienst" : (beste.kosten ?? Infinity) !== (zweite.kosten ?? Infinity) ? "geringere bekannte Kosten" : "früher verfügbar"}`);
+  if (zweite) begruendung.push(`vor „${zweite.kategorie}“: ${beste.offen !== zweite.offen ? "mehr belegte wiederkehrende Probleme behoben" : beste.gewinn !== zweite.gewinn ? "mehr zusätzlicher Dienst" : (beste.kosten ?? Infinity) !== (zweite.kosten ?? Infinity) ? "geringere bekannte Kosten" : beste.verfuegbarAb !== zweite.verfuegbarAb ? "früher verfügbar" : "gleichwertig, Reihenfolge nach Kennung"}`);
   return Object.freeze({
     stand: prognoseOk ? "begruendet" : "nur_annahme",
     empfehlung: Object.freeze({ optionId: beste.optionId, kategorie: beste.kategorie, label: beste.label }),

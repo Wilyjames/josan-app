@@ -140,4 +140,4 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
 export function rechnungFehltFenster() {
   try { const v = +((readFromKarte() || {})["business:rechnung_fehlt_fenster_tage"]); return Number.isFinite(v) && v >= 7 && v <= 730 ? Math.round(v) : 90; } catch { return 90; }
 }
-import { useChatEreignisse } from "../modules/v2/kanal/chatEreignis.js";   // V2 F16 (19.12) : import en bas (aucune ligne décalée)
+import { useChatEreignisse } from "../modules/v2/kanal/chatEreignis.js"; import { einmalTorSetzen } from "../modules/v2/kanal/einmal.js"; import { zustandNeuLesen } from "../modules/zwillingZustand/laden.js"; einmalTorSetzen({ rpc: async (n, a) => { const { supabase } = await import("../supabase.js"); const { data, error } = await supabase.rpc(n, a); if (error) throw error; return data; }, nachher: () => zustandNeuLesen() });   /* C2-RELECTURE : la porte réseau de v2/kanal/einmal.js, posée ici hors v2 (= laden.js echtesRpc + zustandNeuLesen) ; AUS : jamais appelée */   // V2 F16 (19.12) : import en bas (aucune ligne décalée)
