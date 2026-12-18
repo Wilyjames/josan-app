@@ -2596,7 +2596,15 @@ const ECRANS = (() => {
         // (c) `()=>import("X")` nu : le composant paresseux, l'export par défaut.
         if (!gebunden) {
           const kk = vorZeichen(n, im.index);
+          //  C24 (18.12) : une flèche ÉLÉMENT D'UN TABLEAU (`[() => import("a"), () => import("b")]`, le préchargement de
+          //  leitstandVorladen, hotfix:leitstand_schnell_1214) ne rend aucun composant : son résultat est jeté. Elle n'est
+          //  ni un lecteur ni une liaison ; le lien ne passe pas par elle.
+          let vorPfeil = -1;
           if (n[kk] === ">" && n[kk - 1] === "=") {
+            const zu = vorZeichen(n, kk - 1);
+            if (n[zu] === ")") { let auf = zu - 1; while (auf >= 0 && n[auf] !== "(" && n[auf] !== "\n") auf--; if (n[auf] === "(") vorPfeil = vorZeichen(n, auf); }
+          }
+          if (n[kk] === ">" && n[kk - 1] === "=" && !(vorPfeil >= 0 && (n[vorPfeil] === "[" || n[vorPfeil] === ","))) {
             // sans export par défaut (un chargeur de semis, par exemple) : tout ce que le module exporte
             const def = exportAufloesen(ziel, "default");
             neueRef(im.index, def.length ? def : alleExporte(ziel), null, `import("${q.wert}")`, "default");
