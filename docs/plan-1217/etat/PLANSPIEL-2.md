@@ -20,5 +20,7 @@ Mission : lesen/innen/<domaene>.js (Kraftstoff, Fuhrpark, Material, Unterkunft, 
 - 18.12 19:36Z : ordre COORD LOT 4 — inventaire des éléments cliquables de la ville (pose-1217-l @ 657fa6e8c1).
 - 18.12 19:45Z : LOT 4 INVENTAIRE FAIT → docs/plan-1217/PLANSPIEL-INNEN-INVENTAR.md (1 412 éléments de fiche.gen.json : 346 servis, 1 046 MANQUE, 20 paie sans intérieur), régénérable par scripts/planspiel-1218/{inventar,md}.py. Partage : P3 = Wochenplan (84), Tagesberichte/LN (48), Projekte (39) ; P2 = Signale/Koordination (163), QM (55), Finanzen+Statistik (45), Verwaltung (35), Kommunikation (12), Zwilling-Maschinerie (565).
 
+- 18.12 ~19:55Z : LOT 5 SIGNALE PRÊT. lesen/innen/signale.js (clé planspiel:innen_signale_1218 AUS) : catalogue V2 des signaux (signale1216/signalPlan.js, module de données pur) sans la paie, canal/délai/paliers/destinataires, état allumé/éteint par la carte read_from ; messages en attente de la Glocke (id, typ, an, dates — jamais titel/text/details) liés au profil ou au Mitarbeiter, au type, à l'Ablauf et au pas ; absences comptées seulement ; gestes du catalogue avec lien. Bancs UTC et Berlin : signale-innen 9/9 + les 10 autres (voir LOT 3) verts ; manifeste 1136 (--pruefen 0) ; build 142 assets, 0 hôte.
+
 ## Prochain point
-LOT 5 : lesen/innen/signale.js (Signale / Koordination), puis qm.js, finanzen.js, verwaltung.js, kommunikation.js, zwilling.js.
+LOT 6 qm.js, puis finanzen.js, verwaltung.js, kommunikation.js, zwilling.js (par famille).
