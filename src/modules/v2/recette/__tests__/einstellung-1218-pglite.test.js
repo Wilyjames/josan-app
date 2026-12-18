@@ -51,14 +51,14 @@ describe("EINSTELLUNG 1218 · sonde en lecture seule", () => {
 });
 
 describe("EINSTELLUNG 1218 · inventaire relu avec l'état lu, SQL d'allumage", () => {
-  let inv;
+  let inv, dir;
   beforeAll(async () => {
     const ist = await lesen();
     const d = mkdtempSync(path.join(os.tmpdir(), "einst-"));
     writeFileSync(path.join(d, "ist.json"), JSON.stringify({ ist }));
     // le script n'écrit que dans le dépôt : on le lance dans une copie de lecture, sortie lue puis jetée
     execFileSync("node", ["scripts/einstellung-1218/inventaire.mjs", "--ist-prod", path.join(d, "ist.json"), "--ist-staging", path.join(d, "ist.json"), "--aus", d], { encoding: "utf8" });
-    inv = JSON.parse(readFileSync(path.join(d, "einstellung-1218.json"), "utf8"));
+    inv = JSON.parse(readFileSync(path.join(d, "einstellung-1218.json"), "utf8")); dir = d;
   }, 300000);
   it("une clé lue AN est AN, une clé absente est absente ; un paramètre à 0 est signalé VIDE/0", () => {
     expect(inv.schalter.find((s) => s.cle === "hotfix:texte_1214").prod).toBe("AN");
@@ -70,6 +70,15 @@ describe("EINSTELLUNG 1218 · inventaire relu avec l'état lu, SQL d'allumage", 
     for (const s of inv.schalter) { expect(s.sql_ein).toMatch(/^update public\.app_config set value = value \|\| jsonb_build_object\(/); if (["PAIE", "PROJEKTE"].includes(s.klasse)) expect(s.toucher).toBe(false); }
     expect(inv.schalter.find((s) => s.cle.startsWith("lohn:")).klasse).toBe("PAIE");
     expect(inv.schalter.find((s) => s.cle.startsWith("projekte:")).klasse).toBe("PROJEKTE");
+  });
+  it("les lots SQL ne contiennent ni PAIE, ni PROJEKTE, ni DANGEREUX, ni une clé déjà AN ; le lot à précondition finit en rollback", () => {
+    const verboten = new Set(inv.schalter.filter((s) => ["PAIE", "PROJEKTE", "DANGEREUX"].includes(s.klasse)).map((s) => s.cle));
+    for (const n of ["1-hotfix-fix.sql", "2-concept-v2.sql", "3-precondition.sql", "4-apres-pose-l.sql", "5-planspiel.sql"]) {
+      const t = readFileSync(path.join(dir, "einstellung-1218", n), "utf8");
+      for (const m of t.matchAll(/jsonb_build_object\('([^']+)'/g)) expect(verboten.has(m[1]), `${n} : ${m[1]}`).toBe(false);
+      expect(t).not.toContain("'hotfix:texte_1214'");   // déjà AN : aucun lot ne la réécrit
+    }
+    expect(readFileSync(path.join(dir, "einstellung-1218", "3-precondition.sql"), "utf8").trim().split("\n").pop()).toMatch(/^rollback;/);
   });
   it("le SQL d'allumage allume sa clé seule, est idempotent ; le retour la retire", async () => {
     const s = inv.schalter.find((x) => x.cle === "hotfix:glossar_1216");

@@ -113,7 +113,16 @@ const sqlZurueck = (k) => `update public.app_config set value = value - ${lit(k)
 // ---- partie 1 : les clés ---------------------------------------------------------------------------------------------------
 const roh = schalterInventar(W);
 const keySet = roh.length ? roh[0].keySet : new Set();
-function inPose(dateien, baumX) { if (!baumX) return null; return dateien.every((d) => baumX.dateien.has(d)); }
+// une clé est « dans la pose » si chaque fichier qui la lit y est ET, s'il a changé depuis, y cite déjà la clé
+const GEAENDERT = (() => { try { return new Set(execFileSync("git", ["diff", "--name-only", PROD_REF, "HEAD"], { encoding: "utf8", maxBuffer: 1 << 26 }).split("\n")); } catch { return new Set(); } })();
+const prodText = new Map();
+function inhaltProd(d) { if (!prodText.has(d)) { try { prodText.set(d, execFileSync("git", ["show", `${PROD_REF}:${d}`], { encoding: "utf8", maxBuffer: 1 << 26 })); } catch { prodText.set(d, ""); } } return prodText.get(d); }
+function inPose(dateien, baumX, k) {
+  if (!baumX) return null;
+  if (!dateien.every((d) => baumX.dateien.has(d))) return false;
+  if (baumX !== PROD) return true;
+  return dateien.every((d) => !GEAENDERT.has(d) || inhaltProd(d).includes(k));
+}
 const schalter = roh.map((e) => {
   const { klasse: kl, warum } = klasse(e);
   const fa = ficheAuszug(e, keySet);
@@ -123,10 +132,11 @@ const schalter = roh.map((e) => {
   const risiko = [];
   if (e.migrations.length) risiko.push(`garde serveur (${e.migrations.length} migration(s), 1re ${path.basename(e.migrations[0])}) : la migration doit être posée`);
   else risiko.push("clé client seule : aucune migration");
-  const inProd = inPose(code, PROD), inInt = inPose(code, INT);
+  const inProd = inPose(code, PROD, e.k), inInt = inPose(code, INT, e.k);
   if (PROD && inProd === false) risiko.push(inInt ? `code pas encore en prod (${PROD.sha}) : arrive avec la pose l (${INT && INT.sha})` : "code absent de la prod et de la pose l");
   const vor = satz(e.ficheTexte || "", /ne pas allumer|NE PAS ALLUMER|nicht einschalten|NICHT EINSCHALTEN|avant que|bevor .* (liegt|gesetzt)|erst (wenn|nach)|seulement (si|quand|après)/);
   if (vor) risiko.push(`PRÉCONDITION (fiche) : ${vor}`);
+  if (prod.wert === "aus" || staging.wert === "aus") risiko.push("« aus » POSÉ explicitement (retour voulu ?) : décision avant de rallumer");
   if (fa.profil) risiko.push(`visible : ${fa.profil}`);
   else if (!e.client.length) risiko.push("aucun écran : effet au serveur seulement");
   if (e.einQuelle.startsWith("présumé")) risiko.push("valeur d'allumage présumée « an » (aucune comparaison lue) : vérifier dans la fiche");
@@ -137,6 +147,8 @@ const schalter = roh.map((e) => {
     prod: zustand(prod), prod_quelle: prod.quelle, staging: zustand(staging), staging_quelle: staging.quelle,
     a_allumer: !["AN"].includes(zustand(prod)) || !["AN"].includes(zustand(staging)),
     code_en_prod: inProd, code_en_l: inInt,
+    aus_explicite: prod.wert === "aus" || staging.wert === "aus",
+    precondition: vor || null,
     risque: risiko.join(" · "),
     sql_ein: sqlReadFrom(e.k, e.ein), sql_retour: sqlZurueck(e.k),
     toucher: !["PAIE", "PROJEKTE"].includes(kl),
@@ -269,6 +281,11 @@ function md() {
   L.push(`| **Total** | **${schalter.length}** | **${schalter.filter((s) => s.a_allumer).length}** | **${portes.length}** | **${parameter.length}** |`, "");
   L.push(`Signaux V2 : ${c.signale.gesamt} types (catalogue \`signalPlan.js\`), ${c.signale.paie} de paie, ${c.signale.mit_zusatzschluessel} qui demandent une clé de plus que \`${SIGNALE_V2_SCHALTER}\`.`, "");
   L.push("Règles de classe : PAIE et PROJEKTE ne se touchent pas ; HOTFIX/FIX et CONCEPT/V2 s'allument ; PLANSPIEL après la pose qui le contient ; DANGEREUX seulement sur décision (raison donnée par ligne). Une clé dont la valeur d'allumage n'est lue nulle part est notée « présumée an ».", "");
+  L.push("## Lots SQL prêts à relire (`docs/plan-1217/einstellung-1218/`)", "");
+  L.push("Clés à toucher, pas déjà AN, sans « aus » posé explicitement. PAIE, PROJEKTE et DANGEREUX : aucun lot.", "");
+  L.push("| Fichier | Contenu | Clés |", "|---|---|---|");
+  for (const [n, v] of Object.entries(json.lots)) L.push(`| \`${n}\` | ${v.titre} | ${v.cles} |`);
+  L.push("| `retour.sql` | retire les clés des lots | — |", "");
   L.push("## 1. Clés read_from (par classe)", "");
   for (const k of KLASSEN) {
     const z = schalter.filter((s) => s.klasse === k);
@@ -296,13 +313,37 @@ function md() {
   L.push("");
   return `${L.join("\n")}\n`;
 }
+// ---- lots SQL prêts à relire (un fichier par lot, une transaction, rien d'appliqué) -----------------------------------------
+function lot(titel, zeilen, ort) {
+  const L = [`-- EINSTELLUNG 1218 — ${titel}`, "-- Généré par scripts/einstellung-1218/inventaire.mjs. NON APPLIQUÉ. Ordre : staging, smoke, prod.",
+    `-- ${zeilen.length} clé(s). Chaque ligne n'écrit que si la valeur diffère ; le retour est dans retour.sql.`, "begin;"];
+  for (const z of zeilen) L.push(`-- ${z.cle} · ${z.klasse}${z.code_en_prod === false ? " · CODE PAS ENCORE EN PROD" : ""}${z.precondition ? ` · PRÉCONDITION : ${z.precondition.replace(/\n/g, " ")}` : ""}`, z.sql_ein);
+  L.push(ort === "kommentiert" ? "rollback;   -- à remplacer par commit après vérification de CHAQUE précondition" : "commit;");
+  return `${L.join("\n")}\n`;
+}
+const allumable = (z) => z.toucher && z.a_allumer && !z.aus_explicite;
+const LOTE = {
+  "1-hotfix-fix.sql": ["HOTFIX/FIX, code en prod, sans précondition", schalter.filter((z) => allumable(z) && z.klasse === "HOTFIX/FIX" && z.code_en_prod !== false && !z.precondition)],
+  "2-concept-v2.sql": ["CONCEPT/V2, code en prod, sans précondition", schalter.filter((z) => allumable(z) && z.klasse === "CONCEPT/V2" && z.code_en_prod !== false && !z.precondition)],
+  "3-precondition.sql": ["HOTFIX/FIX et CONCEPT/V2 avec PRÉCONDITION de fiche (à vérifier une à une ; fichier en rollback)", schalter.filter((z) => allumable(z) && ["HOTFIX/FIX", "CONCEPT/V2"].includes(z.klasse) && z.code_en_prod !== false && z.precondition), "kommentiert"],
+  "4-apres-pose-l.sql": ["HOTFIX/FIX et CONCEPT/V2 dont le code n'est pas encore en prod : après la pose l", schalter.filter((z) => allumable(z) && ["HOTFIX/FIX", "CONCEPT/V2"].includes(z.klasse) && z.code_en_prod === false)],
+  "5-planspiel.sql": ["PLANSPIEL innen : après la pose qui le contient", schalter.filter((z) => allumable(z) && z.klasse === "PLANSPIEL")],
+};
+const LOT_DIR = path.join(AUS, "einstellung-1218");
+const lotDateien = Object.fromEntries(Object.entries(LOTE).map(([n, [t, z, o]]) => [n, lot(t, z, o)]));
+const alleZ = Object.values(LOTE).flatMap(([, z]) => z);
+lotDateien["retour.sql"] = `-- EINSTELLUNG 1218 — RETOUR de tous les lots (retire les clés ; absente = AUS). NON APPLIQUÉ.\n-- Attention : retire aussi une clé qui était déjà AN avant le lot ; ne lancer que les lignes du lot à défaire.\nbegin;\n${alleZ.map((z) => z.sql_retour).join("\n")}\ncommit;\n`;
+json.lots = Object.fromEntries(Object.entries(LOTE).map(([n, [t, z]]) => [n, { titre: t, cles: z.length }]));
 const neuJson = `${JSON.stringify(json, null, 1)}\n`;
 const neuMd = md();
 if (process.argv.includes("--check")) {
   const alt = [ZIEL_JSON, ZIEL_MD].map((f) => (fs.existsSync(f) ? fs.readFileSync(f, "utf8") : ""));
-  if (alt[0] !== neuJson || alt[1] !== neuMd) { console.error("EINSTELLUNG-1218 pas à jour : node scripts/einstellung-1218/inventaire.mjs"); process.exit(1); }
+  const lotAlt = Object.entries(lotDateien).some(([n, t]) => !fs.existsSync(path.join(LOT_DIR, n)) || fs.readFileSync(path.join(LOT_DIR, n), "utf8") !== t);
+  if (alt[0] !== neuJson || alt[1] !== neuMd || lotAlt) { console.error("EINSTELLUNG-1218 pas à jour : node scripts/einstellung-1218/inventaire.mjs"); process.exit(1); }
   console.log("EINSTELLUNG-1218 à jour");
 } else {
   fs.writeFileSync(ZIEL_JSON, neuJson); fs.writeFileSync(ZIEL_MD, neuMd);
+  fs.mkdirSync(LOT_DIR, { recursive: true });
+  for (const [n, t] of Object.entries(lotDateien)) fs.writeFileSync(path.join(LOT_DIR, n), t);
   console.log(JSON.stringify(json.compte));
 }
