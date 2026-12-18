@@ -54,7 +54,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
     if (!teil || !Object.prototype.hasOwnProperty.call(q, "baustellenNamen")) { q.baustellenNamen = await baustellenNamenLesen(); q.baustellenNamenAm = new Date().toISOString(); }
     try {
       const v = ketteAus(q.leitstand || null, heute);
-      app.baustellen = lesenBaustellen({ baustellen: baustellenQuellen({ leitstand: q.leitstand || null, namenBuch: q.baustellenNamen, standard: v && v.fenster ? v.fenster.montag : null, gelesenAm: lesezeit(q.leitstand), namen: PLANSPIEL_PROFILE.includes(profil) /* le bureau voit les noms (Chefin, 18.12. 19:23) */ }) }, { profil, heute });
+      app.baustellen = lesenBaustellen({ baustellen: baustellenQuellen({ leitstand: q.leitstand || null, namenBuch: q.baustellenNamen, standard: v && v.fenster ? v.fenster.montag : null, gelesenAm: lesezeit(q.leitstand), namen: PLANSPIEL_PROFILE.includes(profil) /* le bureau voit les noms (le Chef, 18.12. 19:23) */ }) }, { profil, heute });
       app.baustellen.adressbuchAm = Array.isArray(q.baustellenNamen) ? q.baustellenNamenAm || null : null;
     } catch { app.baustellen = null; }
   }

@@ -90,7 +90,7 @@ export function jumeauLiveAn(an = schalterAn) {
 }
 
 // ============================================================
-//  BAUSTELLEN 1218 (planspiel:baustellen_1218) — toutes les Baustellen réelles dans la ville, KW par KW (demande de la Chefin,
+//  BAUSTELLEN 1218 (planspiel:baustellen_1218) — toutes les Baustellen réelles dans la ville, KW par KW (demande du Chef,
 //  18.12. : « montre-moi toutes les Baustellen … le Planspiel s'adapte en fonction du Kalenderwoche »). Remplace les 3
 //  « Projekte der Woche » (tronqués à 3, aucune Baustelle) par le quartier des Baustellen et la liste complète, avec un curseur
 //  de KW sur les semaines lues par le Leitstand. Clé absente, illisible ou ≠ "an" = AUS : rien n'est lu, rien n'est dessiné,
@@ -103,7 +103,7 @@ export function baustellenAn(an = schalterAn) {
 }
 
 // ============================================================
-//  DESIGN PREMIUM 1218 (planspiel:design_premium_1218) — la ville prend toute la carte de la porte (demande de la Chefin,
+//  DESIGN PREMIUM 1218 (planspiel:design_premium_1218) — la ville prend toute la carte de la porte (demande du Chef,
 //  18.12. : « ultra premium, technologique, beau, raffiné … ça ressemble à un voile … ne prend pas toute la longueur, la
 //  largeur, la potentialité de la fenêtre »). FORME SEULEMENT : aucune donnée, aucun texte, aucun geste ne change.
 //  Clé absente, illisible ou ≠ "an" = AUS : aucune feuille posée, la ville d'aujourd'hui à l'octet.

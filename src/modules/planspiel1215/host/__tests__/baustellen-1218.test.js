@@ -1,7 +1,7 @@
 // ============================================================
 //  PLANSPIEL 1215 · BAUSTELLEN 1218 — banc de l'hôte (host/baustellenQuelle.js, appDaten.jsx ; clé planspiel:baustellen_1218).
 //  ① les semaines lues par le Leitstand, mesurées par SA fonction (wocheMessenVoll) : le nom de la personne seulement pour un
-//    compte du BUREAU (règle de la Chefin, 18.12. 19:23), rien d'autre d'elle (ni fonction, ni identifiant), jamais la paie ;
+//    compte du BUREAU (règle du Chef, 18.12. 19:23), rien d'autre d'elle (ni fonction, ni identifiant), jamais la paie ;
 //    les 15 profils du Planspiel = BUERO_PROFILE (zwillingRegler/stand.js) ; ② projets lus ou non ; ③ le carnet des Stammdaten : la porte app:stammdaten, seulement des noms (aucun autre champ,
 //    aucune adresse), null si la lecture tombe ; ④ appDatenLaden clé AUS : rien lu, aucun champ (la forme d'hier, à l'octet) ;
 //    clé AN : app.baustellen, une lecture du carnet, gardée lors d'une relecture ciblée (E2). DONNÉES INVENTÉES.
@@ -145,7 +145,7 @@ describe("④ appDatenLaden : AUS rien, AN les Baustellen", () => {
       expect(w.ohne.map((x) => [x.name, x.quellen])).toEqual([["Baustelle Ost (erfunden)", ["adressbuch"]], ["Baustelle Süd (erfunden)", ["projekt"]]]);
       expect(b.quellen.adressbuch).toEqual({ gelesen: true, anzahl: 2 });
       expect(gelesen.filter((k) => k === "app:stammdaten").length).toBe(1);
-      // le bureau voit qui travaille où (règle de la Chefin, 18.12. 19:23) — les noms du PLAN seulement : rien du carnet des
+      // le bureau voit qui travaille où (règle du Chef, 18.12. 19:23) — les noms du PLAN seulement : rien du carnet des
       // personnes des Stammdaten (Person C, IBAN), aucune adresse, aucun montant
       expect(w.mit[0].leute.map((l) => [l.name, l.schichten, l.stunden, l.tage, l.zustand.art])).toEqual([["Person A (erfunden)", 2, 15, [0, 1], "ok"], ["Person B (erfunden)", 2, 15, [0, 1], "ok"]]);
       expect(w.mit[1].leute.map((l) => l.name)).toEqual(["Person A (erfunden)"]);
