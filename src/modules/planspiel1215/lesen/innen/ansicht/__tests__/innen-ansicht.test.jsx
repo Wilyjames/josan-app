@@ -1,0 +1,136 @@
+// PLANSPIEL-2 · 18.12.2026 — banc de la vue d'un intérieur (LOT 9) : InnenAnsicht.jsx rend n'importe quel retour du contrat.
+import { describe, it, expect, vi } from "vitest";
+import { createElement as h } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import fs from "node:fs";
+import InnenAnsicht, { INNEN_ANSICHT_SCHALTER, wertText, kwText, datumText, zielName, KARTEN_MAX, OFFEN_MAX } from "../InnenAnsicht.jsx";
+import { innenCss, JETONS } from "../stil.js";
+import { regelUi, regelPaie } from "../../../../__tests__/planspiel-1215-garde/_regeln.js";
+import { DOMAENEN, PFADE } from "./_daten.js";
+
+const html = (innen, p = {}) => renderToStaticMarkup(h(InnenAnsicht, { innen, ...p }));
+
+/** Développe l'arbre (composants purs, sans hook) pour toucher les onClick sans DOM. */
+function entfalten(el, out = []) {
+  if (Array.isArray(el)) { for (const x of el) entfalten(x, out); return out; }
+  if (!el || typeof el !== "object") return out;
+  if (typeof el.type === "function") return entfalten(el.type(el.props), out);
+  out.push(el);
+  entfalten(el.props && el.props.children, out);
+  for (const k of ["kinder", "leer"]) if (el.props && el.props[k]) entfalten(el.props[k], out);
+  return out;
+}
+
+describe("Vue d'un intérieur", () => {
+  it("clé AUS nommée ; jetons isolés dans stil.js", () => {
+    expect(INNEN_ANSICHT_SCHALTER).toBe("planspiel:innen_ansicht_1218");
+    expect(Object.keys(JETONS)).toEqual(expect.arrayContaining(["schrift", "hell", "dunkel"]));
+    expect(innenCss()).toContain(".pi-innen[data-thema=dunkel]");
+  });
+  for (const d of Object.keys(DOMAENEN)) {
+    it(`${d} : titre, fil d'Ariane, KW, objets, Abläufe, Signale, Gesten, nicht gelesen`, () => {
+      const r = DOMAENEN[d]();
+      const s = html(r, { pfad: PFADE[d], onZiel: () => {}, onZurueck: () => {} });
+      expect(s).toContain(`>${r.titel}`);
+      expect(s).toContain("KW 51 · 2026");
+      expect(s).toContain("gelesen am 18.12.2026");
+      expect(s).toContain("Zurück");
+      for (const p of PFADE[d]) expect(s).toContain(p.titel);
+      for (const o of r.objekte.slice(0, 5)) expect(s).toContain(o.titel.replace(/&/g, "&amp;"));
+      for (const a of r.ablaeufe.slice(0, 3)) expect(s).toContain(a.ablaufId ? (a.name || a.ablaufId).replace(/&/g, "&amp;") : "");
+      for (const g of r.gesten) if (g.link) expect(s).toContain(`href="${g.link.replace(/&/g, "&amp;")}"`);
+      for (const n of r.nichtGelesen) expect(s).toContain(n.text.replace(/&/g, "&amp;"));
+      expect(s).not.toMatch(/<select|<form|method=|undefined|NaN|\[object/);
+    });
+  }
+  it("noms : seulement par innen.namen ; un Mitarbeiter ne voit que « Du »", () => {
+    const buero = html(DOMAENEN.fuhrpark());
+    expect(buero).toContain("Erika Muster");
+    const ma = html(DOMAENEN.fuhrpark({ profil: "mitarbeiter", selbst: "ma-3", rechte: ["fzliste"] }));
+    expect(ma).not.toMatch(/Erika|Max Probe|Ola/);
+    expect(ma).toContain(">Du");
+    const ohne = DOMAENEN.fuhrpark(); delete ohne.namen;
+    expect(html(ohne)).not.toMatch(/Erika|Max Probe|Ola/);
+    expect(zielName(ohne, "mitarbeiter:ma-1")).toBe("Mitarbeiter");
+  });
+  it("un lien ouvre l'intérieur suivant : onZiel(ziel) ; le fil d'Ariane aussi", () => {
+    const onZiel = vi.fn(), onZurueck = vi.fn();
+    const r = DOMAENEN.fuhrpark();
+    const baum = entfalten(InnenAnsicht({ innen: r, pfad: PFADE.fuhrpark, onZiel, onZurueck }));
+    const links = baum.filter((e) => e.type === "button" && e.props.className === "pi-link");
+    expect(links.length).toBeGreaterThan(0);
+    for (const b of links) b.props.onClick();
+    const ziele = onZiel.mock.calls.map((c) => c[0]);
+    expect(ziele).toContain("fahrzeug:fz-1");
+    expect(ziele.some((z) => z.startsWith("mitarbeiter:"))).toBe(true);
+    onZiel.mockClear();
+    const krumel = baum.filter((e) => e.type === "button" && e.props.className === "pi-krumel" && e.props.onClick);
+    krumel[0].props.onClick();
+    expect(onZiel).toHaveBeenCalledWith("stadt");
+    baum.find((e) => e.type === "button" && e.props.className === "pi-knopf").props.onClick();
+    expect(onZurueck).toHaveBeenCalledTimes(1);
+    expect(baum.filter((e) => e.props && e.props.className === "pi-krumel" && e.props["aria-current"]).length).toBe(1);
+  });
+  it("un objet qui a son intérieur (Zwilling) ouvre « innen:<domaine> »", () => {
+    const onZiel = vi.fn();
+    const r = DOMAENEN.zwilling();
+    const o = r.objekte.find((x) => typeof x.innen === "string");
+    expect(o, "une maison du Zwilling pointe vers un intérieur").toBeTruthy();
+    const baum = entfalten(InnenAnsicht({ innen: r, onZiel }));
+    for (const b of baum.filter((e) => e.type === "button" && e.props.className === "pi-link")) b.props.onClick();
+    expect(onZiel).toHaveBeenCalledWith(`innen:${o.innen}`);
+  });
+  it("sans droit : « Kein Recht », aucun contenu ; sans onZiel : liens inertes", () => {
+    const s = html({ domaene: "fuhrpark", verweigert: true }, { pfad: PFADE.fuhrpark });
+    expect(s).toContain("Kein Recht auf dieses Innere.");
+    expect(s).not.toContain("Objekte");
+    expect(html(DOMAENEN.fuhrpark())).toContain('aria-disabled="true"');
+    expect(html(null)).toContain("Kein Recht");
+  });
+  it("valeurs : « nicht gemessen », « nicht gelesen », €, km, Std., dates allemandes", () => {
+    expect(wertText("betrag", null)).toBe("nicht gemessen");
+    expect(wertText("betrag", "nicht gelesen")).toBe("nicht gelesen");
+    expect(wertText("beitrag", 1234.5)).toBe("1.234,50 €");
+    expect(wertText("km", 120)).toBe("120 km");
+    expect(wertText("stunden", 7.5)).toBe("7,5 Std.");
+    expect(wertText("fahrten", { anzahl: 3, km: 120, betrag: 36 })).toBe("Anzahl 3 · km 120 km · Betrag 36,00 €");
+    expect(datumText("2026-12-05")).toBe("05.12.2026");
+    expect(kwText("2026-W51")).toBe("KW 51 · 2026");
+    expect(kwText("nicht gelesen")).toBe("nicht gelesen");
+  });
+  it("cartes jusqu'à KARTEN_MAX objets d'une sorte, liste au-delà", () => {
+    const viele = { titel: "Test", stand: { heute: "2026-12-18", kw: "2026-W51" }, links: [], ablaeufe: [], signale: [], gesten: [], nichtGelesen: [],
+      objekte: Array.from({ length: KARTEN_MAX + 1 }, (_, i) => ({ id: `artikel:${i}`, art: "artikel", titel: `A${i}`, zustand: "vorhanden", werte: {} })) };
+    const s = html(viele);
+    expect(s).toContain('class="pi-liste"');
+    expect(s).not.toContain('class="pi-karte"');
+    viele.objekte.pop();
+    expect(html(viele)).toContain('class="pi-karte"');
+  });
+  it("grand intérieur : seule la première sorte dépliée", () => {
+    const r = DOMAENEN.zwilling();
+    expect(r.objekte.length).toBeGreaterThan(OFFEN_MAX);
+    const baum = entfalten(InnenAnsicht({ innen: r }));
+    const offen = baum.filter((e) => e.type === "details" && e.props.open);
+    // Objekte + la première sorte (+ Abläufe/Signale s'ils courent)
+    const sorten = new Set(r.objekte.map((o) => o.art)).size;
+    expect(baum.filter((e) => e.type === "details").length).toBeGreaterThanOrEqual(sorten + 1);
+    expect(offen.length).toBeLessThanOrEqual(4);
+  });
+  it("sombre / clair / automatique", () => {
+    const r = DOMAENEN.signale();
+    expect(html(r, { thema: "dunkel" })).toContain('data-thema="dunkel"');
+    expect(html(r, { thema: "hell" })).toContain('data-thema="hell"');
+    expect(html(r)).not.toMatch(/<section[^>]*data-thema/);
+  });
+  it("garde écran (H4 ⑤) et paie : verts sur la vue et ses jetons", () => {
+    for (const d of ["src/modules/planspiel1215/lesen/innen/ansicht/InnenAnsicht.jsx", "src/modules/planspiel1215/lesen/innen/ansicht/stil.js"]) {
+      const src = fs.readFileSync(d, "utf8");
+      expect(regelUi(d, src)).toEqual([]);
+      expect(regelPaie(d, src)).toEqual([]);
+      expect(src).not.toMatch(/from\s+["'](react|react-dom|@supabase)/);
+      expect(src).not.toMatch(/\b(fetch|localStorage|sessionStorage)\s*\(/);
+    }
+    for (const m of innenCss().matchAll(/(-?\d*\.?\d+)px\b/g)) expect(Number(m[1])).toBe(1);
+  });
+});

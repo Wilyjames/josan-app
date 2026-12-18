@@ -18,16 +18,17 @@ Ordre de la Chefin (18.12) : « Chaque élément du Planspiel est un Planspiel e
 
 | Statut | Éléments |
 |---|---|
-| servi par un intérieur existant | 1331 |
-| **MANQUE** | 0 |
+| servi par un intérieur existant | 1324 |
+| **MANQUE** | 1 |
 | paie : aucun intérieur, jamais | 20 |
+| kein Inneres, décidé (document personnel ; Lohnanteil) | 6 |
 | sans maison dans la ville (fiche seule) | 61 |
 
 | Domaine | Éléments | Intérieur | Lot |
 |---|---|---|---|
 | Kraftstoff | 26 | kraftstoff.js (P2) | fait |
-| Fuhrpark | 41 | fuhrpark.js (P2) — partiel pour 6 écran(s), voir §4 | fait |
-| Material | 30 | material.js (P2) — partiel pour 1 écran(s), voir §4 | fait |
+| Fuhrpark | 41 | fuhrpark.js (P2) | fait |
+| Material | 30 | material.js (P2) | fait |
 | Unterkunft | 18 | unterkunft.js (P3) | fait |
 | Fahrgemeinschaft | 10 | fahrgemeinschaft.js (P3) | fait |
 | Anträge | 19 | antraege.js (P3) | fait |
@@ -38,11 +39,12 @@ Ordre de la Chefin (18.12) : « Chaque élément du Planspiel est un Planspiel e
 | Tagesberichte / LN | 48 | berichte.js (P3) | fait |
 | Projekte / Aufträge | 39 | projekte.js (P3) | fait |
 | Verwaltung / Dokumente | 35 | verwaltung.js (P3) | fait |
-| Kunden / Rechnungen / Finanzen | 44 | finanzen.js (P2) — factures et recettes seulement ; Kosten, Defizit, Eingangsrechnungen non lus | fait (partiel) |
+| Kunden / Rechnungen / Finanzen | 43 | finanzen.js (P2) — factures et recettes ; 5 écran(s) Statistik « kein Inneres (Lohnanteil) », voir §4 | fait |
 | QM | 55 | qm.js (P3) | fait |
 | Signale / Koordination | 163 | signale.js (P2) | fait |
 | Kommunikation | 12 | kommunikation.js (P3) | fait |
 | Zwilling (Maschinerie) | 566 | zwilling.js (P2) | fait |
+| Eingangsrechnungen | 1 | **MANQUE** | — (aucune source) |
 | Paie | 20 | aucun (paie intouchable) | — |
 
 Partage (ordres COORD 18.12) : PLANSPIEL-3 = Wochenplan, Berichte/LN, Projekte, QM, Verwaltung, Kommunikation (faits) ; PLANSPIEL-2 = Signale, Finanzen, Zwilling (faits).
@@ -68,8 +70,8 @@ Partage (ordres COORD 18.12) : PLANSPIEL-3 = Wochenplan, Berichte/LN, Projekte, 
 | `g3` | Bestätigt | g3 | wochenplan.js (P3) |
 | `g4` | Durchgeführt | g4 | berichte.js (P3) |
 | `g5` | Nachgewiesen | g5 | berichte.js (P3) |
-| `g6` | Freigegeben | g6 | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
-| `g7` | Bilanz | g7 | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
+| `g6` | Freigegeben | g6 | finanzen.js (P2) — factures et recettes seulement |
+| `g7` | Bilanz | g7 | finanzen.js (P2) — factures et recettes seulement |
 | `kat` | Katalog | kat | zwilling.js (P2) — intérieur de la famille (quartier) de l'élément |
 | `netz` | Netz der Abläufe | netz | zwilling.js (P2) — intérieur de la famille (quartier) de l'élément |
 | `org.gedaechtnis` | Gedächtnis | org.gedaechtnis | zwilling.js (P2) — intérieur de la famille (quartier) de l'élément |
@@ -114,34 +116,34 @@ Partage (ordres COORD 18.12) : PLANSPIEL-3 = Wochenplan, Berichte/LN, Projekte, 
 | `mod.auditmappe` | Audit (auditmappe) | ort.fenster | qm.js (P3) |
 | `mod.berichte` | Berichte (berichte) | ort.fenster | berichte.js (P3) |
 | `mod.bestaetigungen` | Bestätigung (bestaetigungen) | ort.fenster | wochenplan.js (P3) |
-| `mod.bilanz` | Bilanz (bilanz) | ort.fenster | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
+| `mod.bilanz` | Bilanz (bilanz) | ort.fenster | finanzen.js (P2) — factures et recettes seulement |
 | `mod.cockpit` | Cockpit (cockpit) | ort.fenster | signale.js (P2) |
 | `mod.datencenter` | Datencenter (datencenter) | ort.fenster | zwilling.js (P2) — intérieur de la famille (quartier) de l'élément |
-| `mod.defizit` | Statistik (defizit) | ort.fenster | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
+| `mod.defizit` | Statistik (defizit) | ort.fenster | kein Inneres (Lohnanteil) — defizitAnalyse lit les Lohnkosten |
 | `mod.diagnose` | Diagnose (diagnose) | ort.kanal | zwilling.js (P2) — intérieur de la famille (quartier) de l'élément |
 | `mod.dokumentation` | Dokumentation (dokumentation) | ort.fenster | verwaltung.js (P3) |
 | `mod.dokumente` | Pflichten · Nachweise (dokumente) | ort.fenster | verwaltung.js (P3) |
 | `mod.durchfuehrung` | Durchführung · Zeitbefund (durchfuehrung) | ort.fenster | berichte.js (P3) |
 | `mod.entscheidungen` | Kompass (entscheidungen) | ort.fenster | signale.js (P2) |
 | `mod.fahrgemeinschaft` | Fahrgemeinschaft (fahrgemeinschaft) | ort.fenster | fahrgemeinschaft.js (P3) |
-| `mod.finanzen` | Statistik (finanzen) | ort.fenster | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
+| `mod.finanzen` | Statistik (finanzen) | ort.fenster | finanzen.js (P2) — factures et recettes seulement |
 | `mod.fuel` | Kraftstoff (fuel) | ort.fenster | kraftstoff.js (P2) |
-| `mod.fzadac` | Fuhrpark (fzadac) | ort.fenster | fuhrpark.js (P2) — partiel : ADAC non lu |
+| `mod.fzadac` | Fuhrpark (fzadac) | ort.fenster | fuhrpark.js (P2) — ADAC (ja/nein, bis ; jamais la Nummer) |
 | `mod.fzereignis` | Fuhrpark (fzereignis) | ort.fenster | fuhrpark.js (P2) |
-| `mod.fzfahrten` | Fuhrpark (fzfahrten) | ort.fenster | fuhrpark.js (P2) — partiel : Fahrten non lues |
-| `mod.fzfuehrerschein` | Fuhrpark (fzfuehrerschein) | ort.fenster | fuhrpark.js (P2) — partiel : Führerscheine non lus (données personnelles) |
-| `mod.fzkosten` | Fuhrpark (fzkosten) | ort.fenster | fuhrpark.js (P2) — partiel : Kfz-Kosten non lues |
+| `mod.fzfahrten` | Fuhrpark (fzfahrten) | ort.fenster | fuhrpark.js (P2) — Fahrten (somme par véhicule ; jamais la liste des trajets) |
+| `mod.fzfuehrerschein` | Fuhrpark (fzfuehrerschein) | ort.fenster | kein Inneres : persönliches Dokument |
+| `mod.fzkosten` | Fuhrpark (fzkosten) | ort.fenster | fuhrpark.js (P2) — Kfz-Kosten (art, Betrag, Datum ; Lohn/Abzug/Bußgeld écartés) |
 | `mod.fzliste` | Fuhrpark (fzliste) | ort.fenster | fuhrpark.js (P2) |
-| `mod.fzpostfach` | Fuhrpark (fzpostfach) | ort.fenster | fuhrpark.js (P2) — partiel : documents du véhicule non lus |
+| `mod.fzpostfach` | Fuhrpark (fzpostfach) | ort.fenster | fuhrpark.js (P2) — Fahrzeugpostfach (art et date ; ni titre, ni fichier, ni nom) |
 | `mod.fzprotokoll` | Fuhrpark (fzprotokoll) | ort.fenster | fuhrpark.js (P2) |
-| `mod.fzversicherung` | Fuhrpark (fzversicherung) | ort.fenster | fuhrpark.js (P2) — partiel : Versicherungen non lues |
+| `mod.fzversicherung` | Fuhrpark (fzversicherung) | ort.fenster | fuhrpark.js (P2) — Versicherungen (Beitrag, Laufzeit, Status ; jamais la Nummer) |
 | `mod.fzwartung` | Fuhrpark (fzwartung) | ort.fenster | fuhrpark.js (P2) |
 | `mod.fzzuord` | Fuhrpark (fzzuord) | ort.fenster | fuhrpark.js (P2) |
 | `mod.gfcockpit` | Cockpit (gfcockpit) | ort.fenster | signale.js (P2) |
 | `mod.konto` | Mein Konto (konto) | ort.fenster | verwaltung.js (P3) |
 | `mod.konzept` | Das 73. Modul des Konzepts | ort.fenster | zwilling.js (P2) — intérieur de la famille (quartier) de l'élément |
 | `mod.koord` | Koordination (koord) | ort.fenster | signale.js (P2) |
-| `mod.kosten` | Statistik (kosten) | ort.fenster | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
+| `mod.kosten` | Statistik (kosten) | ort.fenster | kein Inneres (Lohnanteil) — StatistikBereich mêle Lohnkosten (lohnkosten.js, firmenkosten.js) |
 | `mod.lage` | Lage (lage) | ort.fenster | signale.js (P2) |
 | `mod.ln` | Leistungsnachweise (ln) | ort.fenster | berichte.js (P3) |
 | `mod.loehne` | Lohn (loehne) | ort.fenster | aucun intérieur : paie intouchable |
@@ -152,22 +154,22 @@ Partage (ordres COORD 18.12) : PLANSPIEL-3 = Wochenplan, Berichte/LN, Projekte, 
 | `mod.matverfolgung` | Material (matverfolgung) | ort.fenster | material.js (P2) |
 | `mod.medizinisch` | Vorsorge (medizinisch) | ort.fenster | qm.js (P3) |
 | `mod.mein_zwilling` | Mein Zwilling | ort.fenster | mitarbeiter.js (P3) |
-| `mod.monat` | Statistik (monat) | ort.fenster | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
+| `mod.monat` | Statistik (monat) | ort.fenster | finanzen.js (P2) — factures et recettes seulement |
 | `mod.msgs` | Dispoteam (msgs) | ort.fenster | kommunikation.js (P3) |
 | `mod.notation` | Notation (notation) | ort.fenster | qm.js (P3) |
 | `mod.plan` | Einsatzsteuerung · Wochenplan (plan) | ort.fenster | wochenplan.js (P3) |
 | `mod.postfach` | LN-Postfach (postfach) | ort.fenster | verwaltung.js (P3) |
 | `mod.projekte` | Projekte (projekte) | ort.fenster | projekte.js (P3) |
-| `mod.psakleidung` | PSA (psakleidung) | ort.fenster | material.js (P2) — partiel : PSA-Kleidung non lue |
+| `mod.psakleidung` | PSA (psakleidung) | ort.fenster | material.js (P2) — PSA & Kleidung (Bestand, Ausgaben, Größen agrégées ; jamais de nom lié à une taille) |
 | `mod.qmcockpit` | QM (qmcockpit) | ort.fenster | qm.js (P3) |
-| `mod.quartal` | Statistik (quartal) | ort.fenster | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
-| `mod.rentab` | Statistik (rentab) | ort.fenster | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
+| `mod.quartal` | Statistik (quartal) | ort.fenster | finanzen.js (P2) — factures et recettes seulement |
+| `mod.rentab` | Statistik (rentab) | ort.fenster | kein Inneres (Lohnanteil) — rentabilitaetGesamt intègre l'agrégat Lohn (les factures restent dans finanzen.js) |
 | `mod.schulungen` | Schulungen (schulungen) | ort.fenster | qm.js (P3) |
 | `mod.showroom` | Showroom (showroom) | ort.fenster | zwilling.js (P2) — intérieur de la famille (quartier) de l'élément |
 | `mod.speicher` | Papierkorb (speicher) | ort.fenster | verwaltung.js (P3) |
 | `mod.stamm` | Stammdaten (stamm) | ort.fenster | verwaltung.js (P3) |
-| `mod.statkosten` | Statistik (statkosten) | ort.fenster | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
-| `mod.statzuord` | Statistik (statzuord) | ort.fenster | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
+| `mod.statkosten` | Statistik (statkosten) | ort.fenster | kein Inneres (Lohnanteil) — Kostenmodell avec Lohnkosten-Ablage |
+| `mod.statzuord` | Statistik (statzuord) | ort.fenster | kein Inneres (Lohnanteil) — Zuordnung des coûts avec Lohnkosten |
 | `mod.tagesbericht` | Mein Tagesbericht (tagesbericht) | ort.fenster | berichte.js (P3) |
 | `mod.tagesbericht_stand` | Tagesbericht · Stand | ort.fenster | berichte.js (P3) |
 | `mod.tagesberichte_team` | Digitaler Zwilling | ort.fenster | berichte.js (P3) |
@@ -228,7 +230,7 @@ Partage (ordres COORD 18.12) : PLANSPIEL-3 = Wochenplan, Berichte/LN, Projekte, 
 | `sig.nk_wirksamkeit_offen` | Korrektur gemeldet — Wirksamkeit prüfen | org.sinne | qm.js (P3) |
 | `sig.ohne` | — | — | pas de maison dans la ville (heim vide : viertelBauen le saute) — fiche seule |
 | `sig.pflicht_vor_einsatz` | Pflicht nicht gedeckt vor dem Einsatz | org.sinne | qm.js (P3) |
-| `sig.rechnung_fehlt` | Rechnung fehlt | org.sinne | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
+| `sig.rechnung_fehlt` | Rechnung fehlt | org.sinne | finanzen.js (P2) — factures et recettes seulement |
 | `sig.schicht_problem` | Schicht auf Problem-Status — Ursache klären | org.sinne | baustelle.js (P3) |
 | `sig.schicht_unbestaetigt` | Schicht nicht bestätigt | org.sinne | wochenplan.js (P3) |
 | `sig.tausch_offen` | Schichttausch wartet auf Entscheidung | org.sinne | antraege.js (P3) |
@@ -246,15 +248,15 @@ Partage (ordres COORD 18.12) : PLANSPIEL-3 = Wochenplan, Berichte/LN, Projekte, 
 | `abl.ausschreibung_angebot` | Ausschreibung: von der Bekanntmachung bis zur Angebotsabgabe | netz | projekte.js (P3) |
 | `abl.austritt` | Austritt eines Mitarbeiters | netz | verwaltung.js (P3) |
 | `abl.baustellenende` | Baustellenende: Abschluss einer Baustelle (Ergänzung zur Kette) | netz | baustelle.js (P3) |
-| `abl.eingangsrechnung` | Eingangsrechnung bis Zahlung | netz | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
-| `abl.einsatz_zur_rechnung` | Vom Einsatz zur Rechnung | netz | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
+| `abl.eingangsrechnung` | Eingangsrechnung bis Zahlung | netz | **MANQUE → Eingangsrechnungen : aucune source dans l'app** |
+| `abl.einsatz_zur_rechnung` | Vom Einsatz zur Rechnung | netz | finanzen.js (P2) — factures et recettes seulement |
 | `abl.fahrgemeinschaft_ausfall` | Fahrer einer Fahrgemeinschaft fällt aus | netz | fahrgemeinschaft.js (P3) |
 | `abl.fahrzeug` | Fahrzeug: Anmeldung, TÜV, Wartung, Versicherung | netz | fuhrpark.js (P2) |
 | `abl.fahrzeug_nehmen` | Fahrzeug nehmen: Übernahme durch einen Mitarbeiter | netz | fuhrpark.js (P2) |
 | `abl.fahrzeug_rueckgabe` | Fahrzeug zurückgeben: Rückgabe durch einen Mitarbeiter | netz | fuhrpark.js (P2) |
 | `abl.fahrzeug_schaden` | Panne, Schaden oder Unfall mit einem Fahrzeug | netz | fuhrpark.js (P2) |
 | `abl.fuehrerschein_kontrolle` | Führerschein: Kontrolle und Erneuerung | netz | fuhrpark.js (P2) |
-| `abl.jahresabschluss` | Jahresabschluss und Bilanz | netz | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
+| `abl.jahresabschluss` | Jahresabschluss und Bilanz | netz | finanzen.js (P2) — factures et recettes seulement |
 | `abl.ln_anforderung` | Leistungsnachweis: Anforderung bis Eingang | netz | berichte.js (P3) |
 | `abl.material_qr` | Material per QR-Code nehmen und zurückgeben | netz | material.js (P2) |
 | `abl.material_verlust` | Material nicht erhalten, verloren oder defekt | netz | material.js (P2) |
@@ -273,11 +275,11 @@ Partage (ordres COORD 18.12) : PLANSPIEL-3 = Wochenplan, Berichte/LN, Projekte, 
 | `abl.prozess_verbesserung` | Prozess verbessern (App, Tabellen, Vorlagen) | netz | zwilling.js (P2) — intérieur de la famille (quartier) de l'élément |
 | `abl.qm_jahresbewertung` | QM-Jahresbewertung: Kennzahlen, Qualitätsziele und Maßnahmen | netz | qm.js (P3) |
 | `abl.qualitaet_baustelle` | Qualitätsprüfung und Ecota-Nachweis | netz | qm.js (P3) |
-| `abl.rechnung_verfolgung` | Offene Ausgangsrechnung: Verfolgung und Mahnung | netz | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
+| `abl.rechnung_verfolgung` | Offene Ausgangsrechnung: Verfolgung und Mahnung | netz | finanzen.js (P2) — factures et recettes seulement |
 | `abl.schicht_tausch` | Schicht-Tausch zwischen zwei Mitarbeitern | netz | antraege.js (P3) |
 | `abl.sicherungsplan` | Sicherungsplan: Planung, Vier-Augen-Prüfung und Betra | netz | qm.js (P3) |
-| `abl.steuer_finanzamt` | Schreiben oder Bescheid des Finanzamts: Prüfung bis Erledigung | netz | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
-| `abl.storno_ausgangsrechnung` | Storno einer Ausgangsrechnung | netz | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
+| `abl.steuer_finanzamt` | Schreiben oder Bescheid des Finanzamts: Prüfung bis Erledigung | netz | finanzen.js (P2) — factures et recettes seulement |
+| `abl.storno_ausgangsrechnung` | Storno einer Ausgangsrechnung | netz | finanzen.js (P2) — factures et recettes seulement |
 | `abl.strafzettel` | Strafzettel bearbeiten | netz | fuhrpark.js (P2) |
 | `abl.tank_beleg_fehlt` | Tankbeleg fehlt: Rückfrage, Belegverlust und Rückzahlung | netz | kraftstoff.js (P2) |
 | `abl.tank_kontrolle` | Monatliche Tankkontrolle: Verbrauch und Fahrtkosten | netz | kraftstoff.js (P2) |
@@ -288,11 +290,11 @@ Partage (ordres COORD 18.12) : PLANSPIEL-3 = Wochenplan, Berichte/LN, Projekte, 
 | `abl.unterkunft_problem` | Problem in der Unterkunft (Meldung eines Mitarbeiters) | netz | unterkunft.js (P3) |
 | `abl.unterweisung_schulung` | Unterweisung und Schulung | netz | qm.js (P3) |
 | `abl.urlaub_antrag` | Urlaubsantrag eines Mitarbeiters | netz | antraege.js (P3) |
-| `abl.ust_bwa` | Monatliche Umsatzsteuer und BWA | netz | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
+| `abl.ust_bwa` | Monatliche Umsatzsteuer und BWA | netz | finanzen.js (P2) — factures et recettes seulement |
 | `abl.vorschuss` | Vorschussantrag eines Mitarbeiters | netz | antraege.js (P3) |
 | `abl.wochenplan_bestaetigung` | Wochenplan senden und Bestätigungen der Mitarbeiter | netz | wochenplan.js (P3) |
 | `dossier.arbeitsunfall` | Vorgang · Arbeitsunfall eines Mitarbeiters | netz | qm.js (P3) |
-| `dossier.einsatz_zur_rechnung` | Vorgang · Vom Einsatz zur Rechnung | netz | finanzen.js (P2) — factures et recettes seulement (Kosten, Defizit, Eingangsrechnungen : non lus) |
+| `dossier.einsatz_zur_rechnung` | Vorgang · Vom Einsatz zur Rechnung | netz | finanzen.js (P2) — factures et recettes seulement |
 | `dossier.fahrzeug_schaden` | Vorgang · Panne, Schaden oder Unfall mit einem Fahrzeug | netz | fuhrpark.js (P2) |
 | `dossier.ln_anforderung` | Vorgang · Leistungsnachweis: Anforderung bis Eingang | netz | berichte.js (P3) |
 | `dossier.neue_baustelle` | Vorgang · Neuer Auftrag: vom Angebot bis zum Baustellenstart (Ergänzung zur Kette) | netz | projekte.js (P3) |
@@ -379,6 +381,8 @@ PLANSPIEL-3 : `wochenplan.js`, `berichte.js`, `projekte.js`, `qm.js`, `verwaltun
 
 PLANSPIEL-2 : `signale.js`, `finanzen.js`, `zwilling.js` FAITS. L'unique élément Statistik (`ww.1309`) habite le quartier Gedächtnis : `zwilling.js` le sert (tranché le 18.12).
 
+Partiels comblés (COORD 19:58) : Fuhrpark = Versicherung, ADAC, Fahrten (somme), Fahrzeugpostfach, Kfz-Kosten ; Material = PSA & Kleidung (Größen agrégées, jamais de nom). Restent sans intérieur, décidé : `mod.fzfuehrerschein` (« kein Inneres : persönliches Dokument ») ; `mod.kosten`, `mod.statkosten`, `mod.defizit`, `mod.rentab`, `mod.statzuord` (« kein Inneres (Lohnanteil) » : StatistikBereich lit lohnkosten.js / firmenkosten.js). `abl.eingangsrechnung` : **MANQUE**, aucune source d'Eingangsrechnungen dans l'app.
+
 Paie (20 éléments) : aucun intérieur, jamais ; le banc `lesen/innen/__tests__/paie-ohne-innen.test.js` le prouve.
 
 ## 9. Annexe — chaque élément, par intérieur
@@ -409,7 +413,7 @@ Paie (20 éléments) : aucun intérieur, jamais ; le banc `lesen/innen/__tests__
 
 **Verwaltung / Dokumente (35)** : `abl.altfall_klaerung`, `abl.austritt`, `abl.nachweis_ablauf`, `abl.neueinstellung`, `as.LN2`, `as.T10`, `as.VW2`, `auf.verwaltung.1`, `bed.person_regel`, `ber.6`, `fn.verwaltung`, `frist.vorlauf.person_regel`, `kette.erneuerung_nachweis`, `kette.erneuerung_nachweis.1`, `kette.erneuerung_nachweis.2`, `mod.dokumentation`, `mod.dokumente`, `mod.konto`, `mod.postfach`, `mod.speicher`, `mod.stamm`, `sig.dokument_auffaelligkeit`, `sig.nachweis_laeuft_ab`, `ter.nachweise`, `verh.dokumentation_leitfaeden`, `verh.dokumentation_objekt`, `verh.speicher_rueckgaengig`, `verh.stamm_nachweis_ein_austritt`, `weiche.verwaltung`, `ww.1061`, `ww.1079`, `ww.1349`, `ww.1361`, `ww.14`, `ww.28`
 
-**Kunden / Rechnungen / Finanzen (44)** : `abl.eingangsrechnung`, `abl.einsatz_zur_rechnung`, `abl.jahresabschluss`, `abl.rechnung_verfolgung`, `abl.steuer_finanzamt`, `abl.storno_ausgangsrechnung`, `abl.ust_bwa`, `as.L4`, `as.LN7`, `as.S8`, `as.ST1`, `auf.rechnungswesen.1`, `bilanz.korrektur`, `bilanz.schluss`, `dossier.einsatz_zur_rechnung`, `fn.bilanz_eingang`, `fn.buchhaltung`, `fn.rechnungswesen`, `fn.steuer`, `g6`, `g7`, `mod.bilanz`, `mod.defizit`, `mod.finanzen`, `mod.kosten`, `mod.monat`, `mod.quartal`, `mod.rentab`, `mod.statkosten`, `mod.statzuord`, `sig.rechnung_fehlt`, `verh.bilanz_verhindert`, `verh.datencenter_eingang_objekt`, `verh.defizit_ursache_kette`, `verh.finanzen_wirtschaftlichkeit`, `verh.kosten_zuordnung_vorschlag`, `verh.periode_prognose`, `weiche.bilanz_eingang`, `weiche.buchhaltung`, `weiche.rechnungswesen`, `weiche.steuer`, `ww.1149`, `ww.1227`, `zeit.monat`
+**Kunden / Rechnungen / Finanzen (43)** : `abl.einsatz_zur_rechnung`, `abl.jahresabschluss`, `abl.rechnung_verfolgung`, `abl.steuer_finanzamt`, `abl.storno_ausgangsrechnung`, `abl.ust_bwa`, `as.L4`, `as.LN7`, `as.S8`, `as.ST1`, `auf.rechnungswesen.1`, `bilanz.korrektur`, `bilanz.schluss`, `dossier.einsatz_zur_rechnung`, `fn.bilanz_eingang`, `fn.buchhaltung`, `fn.rechnungswesen`, `fn.steuer`, `g6`, `g7`, `mod.bilanz`, `mod.defizit`, `mod.finanzen`, `mod.kosten`, `mod.monat`, `mod.quartal`, `mod.rentab`, `mod.statkosten`, `mod.statzuord`, `sig.rechnung_fehlt`, `verh.bilanz_verhindert`, `verh.datencenter_eingang_objekt`, `verh.defizit_ursache_kette`, `verh.finanzen_wirtschaftlichkeit`, `verh.kosten_zuordnung_vorschlag`, `verh.periode_prognose`, `weiche.bilanz_eingang`, `weiche.buchhaltung`, `weiche.rechnungswesen`, `weiche.steuer`, `ww.1149`, `ww.1227`, `zeit.monat`
 
 **QM (55)** : `abl.arbeitsunfall`, `abl.audit_probe`, `abl.nichtkonformitaet`, `abl.qm_jahresbewertung`, `abl.qualitaet_baustelle`, `abl.sicherungsplan`, `abl.unterweisung_schulung`, `as.PR1`, `as.S11`, `as.VW4`, `as.VW5`, `as.VW6`, `as.Z14`, `audit.a`, `audit.b`, `auf.qm.1`, `auf.sicherung.1`, `bed.einweisung`, `dossier.arbeitsunfall`, `ev.unfall`, `fn.qm`, `fn.sicherung`, `kette.audit_probe`, `kette.audit_probe.1`, `kette.audit_probe.2`, `kette.audit_probe.3`, `kette.audit_probe.4`, `mod.auditmappe`, `mod.medizinisch`, `mod.notation`, `mod.qmcockpit`, `mod.schulungen`, `mod.ziele`, `phase.audit`, `regler.ziele`, `sig.einweisung_fehlt`, `sig.kontrolle_offen`, `sig.nk_bewertung_offen`, `sig.nk_frist_ueberschritten`, `sig.nk_wirksamkeit_offen`, `sig.pflicht_vor_einsatz`, `stoer.unfall`, `ter.aushang`, `ter.unfall`, `verh.arbeitsunfall_gf_alarm`, `verh.kontrolle_risiko`, `verh.notation_fakten`, `weiche.qm`, `weiche.sicherung`, `ww.1301`, `ww.1310`, `ww.1314`, `ww.17`, `ww.22`, `ww.29`
 
@@ -418,6 +422,8 @@ Paie (20 éléments) : aucun intérieur, jamais ; le banc `lesen/innen/__tests__
 **Kommunikation (12)** : `ap.komm`, `as.J22`, `as.N10`, `as.T11`, `as.Z25`, `ber.7`, `kat.dom.kommunikation`, `mod.msgs`, `org.stimme`, `ort.kanal`, `verh.msgs_anfragen_wirkung`, `ww.16`
 
 **Zwilling (Maschinerie) (566)** : `abl.prozess_verbesserung`, `anschl.1`, `anschl.2`, `anschl.3`, `anschl.4`, `anschl.5`, `anschl.6`, `anschl.7`, `ap.geld`, `ap.netz`, `ap.res`, `ap.terrain`, `ap.verw`, `as.FG1`, `as.FG2`, `as.FG3`, `as.FG4`, `as.J1`, `as.J10`, `as.J13`, `as.J14`, `as.J15`, `as.J16`, `as.J17`, `as.J18`, `as.J19`, `as.J2`, `as.J20`, `as.J21`, `as.J23`, `as.J24`, `as.J26`, `as.J3`, `as.J4`, `as.J5`, `as.J6`, `as.J7`, `as.J8`, `as.J9`, `as.K2`, `as.K4`, `as.KS1`, `as.KS4`, `as.L2`, `as.L3`, `as.LN1`, `as.LN3`, `as.LN4`, `as.LN5`, `as.LN6`, `as.LN8`, `as.MA1`, `as.MA2`, `as.MA4`, `as.MA5`, `as.N1`, `as.N11`, `as.N13`, `as.N15`, `as.N16`, `as.N2`, `as.N3`, `as.N4`, `as.N5`, `as.N6`, `as.N7`, `as.N8`, `as.NO1`, `as.P1`, `as.P10`, `as.P12`, `as.P15`, `as.P2`, `as.P3`, `as.P5`, `as.P9`, `as.PJ2`, `as.PJ4`, `as.PR2`, `as.PR4`, `as.PR5`, `as.S1`, `as.S10`, `as.S13`, `as.S14`, `as.S2`, `as.S3`, `as.S5`, `as.S6`, `as.S7`, `as.S9`, `as.ST2`, `as.ST4`, `as.T1`, `as.T12`, `as.T13`, `as.T14`, `as.T2`, `as.T3`, `as.T4`, `as.T5`, `as.T6`, `as.T7`, `as.T8`, `as.U3`, `as.U5`, `as.VW1`, `as.VW3`, `as.VW7`, `as.VW9`, `as.Z1`, `as.Z10`, `as.Z11`, `as.Z12`, `as.Z13`, `as.Z15`, `as.Z16`, `as.Z17`, `as.Z18`, `as.Z19`, `as.Z2`, `as.Z20`, `as.Z21`, `as.Z23`, `as.Z24`, `as.Z26`, `as.Z27`, `as.Z28`, `as.Z29`, `as.Z3`, `as.Z5`, `as.Z6`, `as.Z7`, `as.Z8`, `as.Z9`, `auf.einsatzleitung.1`, `auf.einsatzleitung.2`, `auf.einsatzleitung.3`, `auf.einsatzleitung.4`, `auto.1`, `auto.2`, `auto.3`, `auto.4`, `auto.5`, `basis.1`, `basis.2`, `basis.3`, `basis.4`, `basis.5`, `basis.6`, `bed.system`, `beobachter.g4`, `beobachter.g5`, `beobachter.g6`, `beobachter.g7`, `ber.4`, `ber.5`, `ber.8`, `ber.9`, `blk`, `blk.ablauf`, `blk.abteilung`, `blk.funktion`, `blk.grund.kein_traeger`, `blk.grund.verspaetet`, `blk.grund.wartet_fakt`, `blk.grund.wartet_mensch`, `blk.schritt`, `blk.unternehmen`, `boulevard`, `faehig.1`, `faehig.10`, `faehig.11`, `faehig.12`, `faehig.2`, `faehig.3`, `faehig.4`, `faehig.5`, `faehig.6`, `faehig.7`, `faehig.8`, `faehig.9`, `fakt.trifft`, `fn.einsatzleitung`, `frische.g1`, `frische.g2`, `frische.g3`, `frische.g4`, `frische.g5`, `frische.g7`, `grenze.1`, `grenze.2`, `grenze.3`, `grenze.4`, `grenze.5`, `hand`, `hand.0b90588354`, `hand.599fa6d9fc`, `hand.5cea2bb215`, `hand.756b7f7980`, `hand.8636d4653c`, `hand.bdca9bbecc`, `hand.eb9e8e1432`, `hand.eeff4c629a`, `hand.spur`, `kachel.ausnahmen`, `kachel.bedingungen`, `kachel.engpass`, `kachel.luecke`, `kachel.selbst`, `kat`, `kat.art.aktion`, `kat.art.meldung`, `kat.dom.ablaeufe`, `kat.dom.geld`, `kat.dom.konformitaet`, `kat.dom.leistung`, `kat.dom.ressourcen`, `kat.dom.terrain`, `kat.dom.zentral`, `kat.regel.1`, `kat.regel.10`, `kat.regel.11`, `kat.regel.2`, `kat.regel.3`, `kat.regel.4`, `kat.regel.5`, `kat.regel.6`, `kat.regel.7`, `kat.regel.8`, `kat.regel.9`, `ki.feder`, `korr.1`, `korr.10`, `korr.11`, `korr.12`, `korr.13`, `korr.14`, `korr.15`, `korr.2`, `korr.3`, `korr.4`, `korr.5`, `korr.6`, `korr.7`, `korr.8`, `korr.9`, `kreuz.ersatz`, `kreuz.glieder`, `luecke`, `luecke.g2`, `luecke.g3`, `luecke.g4`, `luecke.g5`, `matrix`, `mod.abweichungen`, `mod.assistent`, `mod.datencenter`, `mod.diagnose`, `mod.konzept`, `mod.showroom`, `motor.uhr`, `netz`, `netz.abh`, `netz.lernen`, `netz.motor`, `netz.pult`, `netz.rechnen`, `netz.schirme`, `org.gedaechtnis`, `org.haende`, `org.sim`, `org.sinne`, `org.voraus`, `org.vorschlag`, `ort.fenster`, `ort.umsetzung`, `ort.zeit`, `phase.k1213`, `phase.k1215`, `phase.n0508`, `phase.n1128`, `phase.n1201`, `phase.n1202`, `phase.n1203`, `phase.n1204`, `phase.p1214`, `phase.q1`, `phase.q2`, `phase.q3`, `phase.q3011`, `phase.q4`, `phase.q5`, `phase.q6`, `phase.spaeter`, `prof.cockpit`, `prof.sakra`, `regler.autonomie`, `regler.einstellen`, `regler.fristen`, `regler.glieder`, `regler.schwellen`, `regler.szenarien`, `regler.uebersicht`, `regler.vergleich`, `ring`, `ring.beobachter`, `ring.ist`, `ring.regler`, `ring.sigma`, `ring.soll`, `ring.stell`, `ring.unternehmen`, `rk.alarm`, `rk.beobachter`, `rk.hebel`, `rk.lernen`, `rk.stoerung`, `rk.vergleich`, `rk.vorsteuerung`, `rk.ziel`, `rk.zwilling`, `schalter.fiche`, `schalter.ohneFiche`, `schalter.ohneRueckweg`, `schritt.1`, `schritt.2`, `schritt.3`, `schritt.4`, `schritt.5`, `schritt.6`, `schritt.7`, `schritt.8`, `schritt.weg`, `schutz.1`, `schutz.2`, `schutz.3`, `schutz.4`, `sicht.leitstand`, `sicht.mein`, `sicht.regler`, `sim.ereignisse`, `soll.g1`, `soll.g2`, `soll.g3`, `soll.g4`, `soll.g5`, `soll.g6`, `soll.g7`, `soll.rang.1`, `soll.rang.2`, `soll.rang.3`, `soll.rang.4`, `soll.rang.5`, `soll.rang.6`, `ter`, `totzeit.g1`, `totzeit.g2`, `totzeit.g3`, `totzeit.g4`, `totzeit.g5`, `totzeit.g7`, `uw.2`, `uw.6`, `uw.7`, `uw.geste`, `uw.kopie`, `verh.band`, `verh.band_handeln`, `verh.diagnose_gesundheit`, `verh.gf_kette`, `verh.listen_nach_stunden`, `verh.mappe_ursache`, `verh.nk_wirksamkeit`, `verh.wirtschaftlichkeit_prognose`, `verh.ziele_ist`, `verteilung.geldschritte`, `weiche.einsatzleitung`, `ww.10`, `ww.1002`, `ww.1003`, `ww.1006`, `ww.1008`, `ww.1014`, `ww.1021`, `ww.1049`, `ww.1066`, `ww.1072`, `ww.1073`, `ww.1077`, `ww.1078`, `ww.1081`, `ww.1082`, `ww.1089`, `ww.1091`, `ww.1093`, `ww.1099`, `ww.11`, `ww.1116`, `ww.1117`, `ww.1118`, `ww.1128`, `ww.1147`, `ww.1160`, `ww.1172`, `ww.1179`, `ww.1193`, `ww.1205`, `ww.1222`, `ww.1229`, `ww.1233`, `ww.1238`, `ww.1253`, `ww.1256`, `ww.1278`, `ww.1284`, `ww.1296`, `ww.1298`, `ww.1299`, `ww.13`, `ww.1300`, `ww.1302`, `ww.1309`, `ww.1311`, `ww.1317`, `ww.1331`, `ww.1339`, `ww.1342`, `ww.1352`, `ww.1356`, `ww.1364`, `ww.15`, `ww.1565`, `ww.1604`, `ww.1607`, `ww.1612`, `ww.1616`, `ww.1618`, `ww.1620`, `ww.1634`, `ww.1648`, `ww.1650`, `ww.1660`, `ww.1662`, `ww.1664`, `ww.1670`, `ww.1672`, `ww.1674`, `ww.1678`, `ww.1680`, `ww.1700`, `ww.1704`, `ww.1706`, `ww.2`, `ww.21`, `ww.24`, `ww.27`, `ww.3`, `ww.30`, `ww.32`, `ww.33`, `ww.34`, `ww.36`, `ww.37`, `ww.38`, `ww.39`, `ww.4`, `ww.40`, `ww.41`, `ww.42`, `ww.43`, `ww.44`, `ww.45`, `ww.46`, `ww.47`, `ww.48`, `ww.49`, `ww.5`, `ww.54`, `ww.55`, `ww.56`, `ww.57`, `ww.58`, `ww.6`, `ww.7`, `ww.8`, `ww.9`, `zeit.28`, `zeit.achse`, `zeit.band`, `zeit.f.abl`, `zeit.f.kette`, `zeit.f.machbarkeit`, `zeit.f.montag`, `zeit.f.ruhezeit`, `zeit.f.team`, `zeit.f.voraus`, `zeit.f.wirkung`, `zeit.frische`, `zeit.geist.kw47`, `zeit.geist.kw48`, `zeit.geist.kw49`, `zeit.geist.kw50`, `zeit.historie`, `zeit.jetzt`, `zeit.kw01`, `zeit.kw02`, `zeit.kw47`, `zeit.kw48`, `zeit.kw49`, `zeit.kw50`, `zeit.kw51`, `zeit.kw52`, `zeit.kw53`, `zeit.leiter`, `zeit.lernband`, `zeit.montag`, `zeit.montag.ersatz`, `zeit.naechste`, `zeit.ph.ph002`, `zeit.ph.ph009`, `zeit.ph.ph020`, `zeit.ph.ph021`, `zeit.ph.ph037`, `zeit.ph.ph038`, `zeit.ph.ph039`, `zeit.ph.ph040`, `zeit.ph.ph041`, `zeit.ph.ph042`, `zeit.ph.ph043`, `zeit.ph.ph044`, `zeit.ph.ph045`, `zeit.ph.ph046`, `zeit.ph.ph047`, `zeit.ph.ph048`, `zeit.ph.ph049`, `zeit.ph.ph050`, `zeit.ph.ph051`, `zeit.ph.ph052`, `zeit.ph.ph054`, `zeit.ph.ph056`, `zeit.ph.ph058`, `zeit.ph.ph059`, `zeit.ph.ph060`, `zeit.ph.ph061`, `zeit.ph.ph062`, `zeit.ph.ph063`, `zeit.ph.ph066`, `zeit.ph.ph069`, `zeit.ph.ph070`, `zeit.quer`, `zeit.regler`, `zeit.rueckblick`, `zeit.soll.1`, `zeit.soll.2`, `zeit.soll.3`, `zeit.v.profil`, `zeit.v.unternehmen`, `zeit.vorschau`, `zeit.zoom.profil`, `zeit.zoom.unternehmen`, `zw.kompass`, `zw.leitstand`, `zw.netz`, `zw.regler`, `zw.tuerme`
+
+**Eingangsrechnungen — MANQUE — (aucune source) (1)** : `abl.eingangsrechnung`
 
 **Paie (20)** : `abl.monatsabschluss_lohn`, `as.L1`, `as.L5`, `fn.personal_lohn`, `gewicht.lohn`, `matrix.lohn`, `mod.loehne`, `mod.lohn`, `mod.lohnauto`, `mod.lohnmonat`, `sig.lohn_abrechnung_ungesehen`, `sig.lohn_ist_abweichung`, `sig.monat_nicht_abschliessbar`, `ver.lohn.chefin`, `weiche.personal_lohn`, `ww.1303`, `ziel.lohn.1`, `ziel.lohn.2`, `ziel.lohn.3`, `ziel.lohn.4`
 

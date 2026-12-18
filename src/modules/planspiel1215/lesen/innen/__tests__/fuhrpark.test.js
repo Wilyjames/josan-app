@@ -9,7 +9,7 @@ const HEUTE = "2026-12-18";
 const RECHTE = ["fzliste", "msgs"];
 const uebersicht = () => ({
   fahrzeuge: [
-    { id: "fz-1", kennzeichen: "KL-JS 1", typ: "auto", status: "unterwegs", mitarbeiterId: "ma-1", tuevBis: "2026-12-01" },
+    { id: "fz-1", kennzeichen: "KL-JS 1", typ: "auto", status: "unterwegs", mitarbeiterId: "ma-1", tuevBis: "2026-12-01", adac: true, adacBis: "2027-06-30", adacNummer: "ADAC-GEHEIM-77" },
     { id: "fz-2", kennzeichen: "KL-JS 2", typ: "bus", status: "werkstatt", mitarbeiterId: null, tuevBis: "2027-01-05" },
     { id: "fz-3", kennzeichen: "KL-JS 3", typ: "auto", status: "verfuegbar", tuevBis: "2028-01-01" },
   ],
@@ -25,11 +25,23 @@ const uebersicht = () => ({
   fahrzeugAnfragen: [{ id: "q1", maId: "ma-3", maName: "Ola Test", status: "offen", grund: "Baustelle weit" }, { id: "q2", maId: "ma-3", status: "erledigt" }],
   protokolle: [{ id: "p1", fahrzeugId: "fz-1", maId: "ma-1", maName: "Erika Muster", art: "uebernahme", km: 12000, ts: "2026-12-01T07:00:00Z" }],
   fuehrerscheine: { "ma-1": { klasse: "B", gueltigBis: "GEHEIM-FS" } },
-  kfzKosten: [{ betrag: 6666.66 }],
-  versicherungen: [{ praemie: 5555.55 }],
+  kfzKosten: [
+    { id: "k1", fahrzeugId: "fz-1", art: "reparatur", betrag: 410.2, bezeichnung: "Bremsen bei Erika", datum: "2026-12-05" },
+    { id: "k2", fahrzeugId: "fz-1", art: "lohnabzug", betrag: 6666.66, datum: "2026-12-06" },
+    { id: "k3", fahrzeugId: "fz-2", art: "sonstiges", bezeichnung: "Bußgeld Abzug", betrag: 7777.77 },
+  ],
+  versicherungen: [
+    { id: "v1", fahrzeugId: "fz-1", beitrag: 1234.5, von: "2026-01-01", bis: "2026-12-31", status: "aktiv", versicherungsnummer: "VN-GEHEIM-55" },
+    { id: "v2", fahrzeugId: "fz-2", beitrag: 900, von: "2027-01-01", bis: null, status: "aktiv" },
+  ],
+  dokumente: [
+    { id: "d1", fahrzeugId: "fz-1", art: "tuev", titel: "TÜV-Bericht Erika", dateiName: "erika.pdf", maName: "Erika Muster", ts: "2026-12-02T10:00:00Z" },
+    { id: "d2", fahrzeugId: "fz-1", art: "fuehrerschein", titel: "FS", ts: "2026-12-02T10:00:00Z" },
+  ],
 });
+const fahrten = [{ fahrzeug: { id: "fz-1" }, fahrten: [{ ma: "Erika Muster", tag: "2026-12-03", km: 40 }], summe: { anzahl: 3, km: 120, betrag: 36 } }];
 const signale = [{ code: "fz_panne", fahrzeugId: "fz-2" }, { code: "fahrzeug_tuev_laeuft_ab", fahrzeugId: "fz-1" }];
-const voll = (o = {}) => lesenInnenFuhrpark({ uebersicht: uebersicht(), signale }, { profil: "fuhrpark", heute: HEUTE, rechte: RECHTE, ...o });
+const voll = (o = {}) => lesenInnenFuhrpark({ uebersicht: uebersicht(), signale, fahrten }, { profil: "fuhrpark", heute: HEUTE, rechte: RECHTE, ...o });
 
 describe("Intérieur Fuhrpark", () => {
   const r = voll();
@@ -81,10 +93,26 @@ describe("Intérieur Fuhrpark", () => {
     expect(s.fz_panne.objekte).toEqual(["fahrzeug:fz-2"]);
     expect(s.fahrzeug_bedarf.anzahl).toBe(0);
   });
-  it("aucun montant, aucune donnée de permis ; noms seulement dans `namen`", () => {
+  it("Versicherung, Kfz-Kosten, Postfach, ADAC, Fahrten (somme seulement)", () => {
+    expect(ob("versicherung:v1").zustand).toBe("läuft bald ab");
+    expect(ob("versicherung:v1").werte).toEqual({ beitrag: 1234.5, von: "2026-01-01", bis: "2026-12-31", status: "aktiv" });
+    expect(ob("versicherung:v2").zustand).toBe("künftig");
+    expect(r.ablaeufe.find((a) => a.ablaufId === "fuhrpark_ablauf_einstellungen").objekte).toEqual(["versicherung:v1"]);
+    expect(ob("kfzkosten:k1").werte).toEqual({ art: "reparatur", betrag: 410.2, datum: "2026-12-05" });
+    expect(ob("kfzkosten:k2")).toBeUndefined();
+    expect(ob("kfzkosten:k3")).toBeUndefined();
+    expect(ob("dokument:d1").werte).toEqual({ art: "tuev", datum: "2026-12-02" });
+    expect(ob("dokument:d2")).toBeUndefined();
+    expect(r.links).toContainEqual({ von: "dokument:d1", nach: "fahrzeug:fz-1", art: "abgelegt_bei" });
+    expect(ob("fahrzeug:fz-1").werte.adac).toBe("ja");
+    expect(ob("fahrzeug:fz-1").werte.adacBis).toBe("2027-06-30");
+    expect(ob("fahrzeug:fz-1").werte.fahrten).toEqual({ anzahl: 3, km: 120, betrag: 36 });
+    expect(r.stand.keinInneres).toEqual(["fuehrerschein: kein Inneres : persönliches Dokument."]);
+  });
+  it("jamais : coût de panne, Bußgeld, Abzug, permis, numéros, trajets ; noms seulement dans `namen`", () => {
     const { namen, ...rest } = r;
     const s = JSON.stringify(r);
-    for (const v of ["4321.5", "88.88", "6666.66", "5555.55", "GEHEIM-FS", "Baustelle weit"]) expect(s).not.toContain(v);
+    for (const v of ["4321.5", "88.88", "6666.66", "7777.77", "GEHEIM-FS", "Baustelle weit", "ADAC-GEHEIM", "VN-GEHEIM", "erika.pdf", "Bremsen", "2026-12-03"]) expect(s).not.toContain(v);
     expect(JSON.stringify(rest)).not.toMatch(/Erika|Max Probe|Ola/);
     expect(namen["mitarbeiter:ma-1"]).toBe("Erika Muster");
     expect(namen["mitarbeiter:ma-3"]).toBe("Ola Test");
@@ -99,7 +127,7 @@ describe("Intérieur Fuhrpark", () => {
   it("sans source : nicht gelesen ; déterministe", () => {
     const leer = lesenInnenFuhrpark({}, { profil: "fuhrpark", heute: HEUTE, rechte: RECHTE });
     expect(leer.objekte).toEqual([]);
-    expect(leer.nichtGelesen.map((x) => x.id)).toEqual(["uebersicht", "signale", "mitarbeiter"]);
+    expect(leer.nichtGelesen.map((x) => x.id)).toEqual(["uebersicht", "signale", "mitarbeiter", "fahrten"]);
     expect(leer.stand.kw).toBe("2026-W51");
     for (const a of leer.ablaeufe) expect(a.laufend).toBe("nicht gelesen");
     expect(JSON.stringify(voll())).toBe(JSON.stringify(r));

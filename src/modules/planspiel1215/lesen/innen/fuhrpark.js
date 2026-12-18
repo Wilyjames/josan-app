@@ -5,12 +5,17 @@
 //
 //  QUELLEN (noms exacts du code) — toutes facultatives ; absente → « nicht gelesen » :
 //   · uebersicht = fuhrparkRepository.uebersicht()  (src/modules/fuhrpark/repository.js ; useFuhrpark de hooks.js) :
-//                  LUS : fahrzeuge, zuordnungen, ereignisse, fahrzeugAnfragen, protokolle.
-//                  JAMAIS LUS : fuehrerscheine (données personnelles), kfzKosten, versicherungen, et tout Lohnabzug / Bußgeld-Abzug
+//                  LUS : fahrzeuge (+ ADAC : oui/non et date, JAMAIS le numéro), zuordnungen, ereignisse, fahrzeugAnfragen,
+//                  protokolle, versicherungen (Beitrag, von, bis, status — JAMAIS la Versicherungsnummer), kfzKosten (art, betrag,
+//                  datum — JAMAIS bezeichnung ; toute ligne Lohn/Abzug/Bußgeld écartée), dokumente = Fahrzeugpostfach (art et date
+//                  seulement — ni titre, ni fichier, ni nom ; une pièce Führerschein/Ausweis est écartée).
+//                  JAMAIS LUS : fuehrerscheine (document personnel : « kein Inneres »), et tout Lohnabzug / Bußgeld-Abzug
 //                  (BussgeldTeil, lohnEntscheidung.js, meineAbzuege.js : paie).
+//   · fahrten    = fahrtenJeFahrzeug(…) (src/modules/fuhrpark/logic.js) calculé par l'hôte : [{ fahrzeug:{id}, summe:{anzahl,km,betrag} }].
+//                  Seule la SOMME par véhicule est lue ; jamais la liste des trajets (qui nomme le conducteur et le jour).
 //   · mitarbeiter = les Mitarbeiter des Stammdaten [{ id, name }] : le nom pour le bureau (règle des noms : _innen.js#namenRegel).
 //   · signale    = la file des signaux de la Lage : [{ code|regel|typ, fahrzeugId?, objektId? }].
-//  Aucun montant n'est rendu (ni coût de panne, ni Bußgeld).
+//  Montants rendus : Versicherungsbeitrag, Kfz-Kosten, somme des Fahrten. Jamais : coût de panne, Bußgeld, Abzug.
 // ============================================================
 import {
   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel,
@@ -21,7 +26,8 @@ export const DOMAENE = "fuhrpark";
 export const INNEN_FUHRPARK_SCHALTER = "planspiel:innen_fuhrpark_1218";
 export const INNEN_SCHLUESSEL = INNEN_FUHRPARK_SCHALTER;
 export const ANSICHTEN = Object.freeze(["fzliste", "fzzuord", "fzprotokoll", "fzpostfach", "fzereignis", "fzwartung", "fzfahrten"]);
-export const QUELLEN = Object.freeze(["uebersicht", "mitarbeiter", "signale"]);
+export const QUELLEN = Object.freeze(["uebersicht", "mitarbeiter", "signale", "fahrten"]);
+export const KEIN_INNERES = Object.freeze(["fuehrerschein: kein Inneres : persönliches Dokument."]);
 
 export const ABLAUF_IDS = Object.freeze([
   "fuhrpark_ablauf_flotte", "fuhrpark_ablauf_ma_fahrzeug", "fuhrpark_ablauf_anfrage", "fuhrpark_ablauf_schaden",
@@ -51,6 +57,8 @@ const FZ_TEXT = Object.freeze({ verfuegbar: "verfügbar", unterwegs: "unterwegs"
 const PANNE_TEXT = Object.freeze({ gemeldet: "gemeldet", geschaetzt: "Kosten geschätzt", an_leitung: "bei der Leitung", erledigt: "erledigt" });
 const EREIGNIS_TEXT = Object.freeze({ panne: "Panne", unfall: "Unfall", wartung: "Wartung", tuev: "TÜV" });
 const BALD_TAGE = 30;
+const PAIE_ODER_PERSON = /lohn|gehalt|abzug|bu(ss|ß)geld|vorschuss|f(ue|ü)hrerschein|ausweis|personal/i;
+const zahl = (v) => (typeof v === "number" && Number.isFinite(v) ? v : txt(v) && Number.isFinite(Number(v)) ? Number(v) : NICHT_GELESEN);
 
 function tageBis(von, bis) {
   if (!von || !bis) return null;
@@ -92,7 +100,9 @@ export function lesenInnenFuhrpark(quellen = {}, { profil = null, heute = null, 
     objekte.push({ id, art: "fahrzeug", titel: txt(f.kennzeichen) || "Fahrzeug", zustand: st || NICHT_GELESEN,
       zustandText: FZ_TEXT[st] || st || NICHT_GELESEN, stand: txt(f.updatedAt) || NICHT_GELESEN,
       werte: { typ: txt(f.typ) || NICHT_GELESEN, tuevBis: isoTag(f.tuevBis) || NICHT_GELESEN, tuev: tz,
-        fahrer: txt(f.mitarbeiterId) ? "zugeordnet" : "frei" },
+        fahrer: txt(f.mitarbeiterId) ? "zugeordnet" : "frei",
+        adac: f.adac === true || txt(f.adac) === "ja" ? "ja" : f.adac === false || txt(f.adac) === "nein" ? "nein" : NICHT_GELESEN,
+        adacBis: isoTag(f.adacBis) || NICHT_GELESEN },
       innen: null });
     ma(id, f.mitarbeiterId, "gefahren_von");
     if (tz === "abgelaufen" || tz === "läuft bald ab") { add("fuhrpark_ablauf_flotte", id); tuevFaellig.push(id); }
@@ -144,7 +154,46 @@ export function lesenInnenFuhrpark(quellen = {}, { profil = null, heute = null, 
     ma(id, p.maId, "unterschrieben_von", p.maName);
   }
 
-  for (const id of ["fuhrpark_ablauf_austritt", "fuhrpark_ablauf_einstellungen", "d1_app_ma_fahrzeug", "d1_ma_profil_fahrzeug"]) imAblauf.set(id, null);
+  for (const v of liste(U && U.versicherungen)) {
+    if (!istObj(v) || !txt(v.id)) continue;
+    const id = `versicherung:${txt(v.id)}`, von = isoTag(v.von), bis = isoTag(v.bis), st = txt(v.status) || "aktiv";
+    const zeit = !tag ? NICHT_GELESEN : bis && bis < tag ? "abgelaufen" : von && von > tag ? "künftig"
+      : bis && tageBis(tag, bis) <= BALD_TAGE ? "läuft bald ab" : "laufend";
+    objekte.push({ id, art: "versicherung", titel: "Versicherung", zustand: st === "aktiv" ? zeit : st,
+      zustandText: st === "aktiv" ? zeit : st, stand: von || NICHT_GELESEN,
+      werte: { beitrag: zahl(v.beitrag), von: von || NICHT_GELESEN, bis: bis || "offen", status: st }, innen: null });
+    if (txt(v.fahrzeugId)) links.push({ von: id, nach: `fahrzeug:${txt(v.fahrzeugId)}`, art: "versichert" });
+    if (st === "aktiv" && (zeit === "abgelaufen" || zeit === "läuft bald ab")) add("fuhrpark_ablauf_einstellungen", id);
+  }
+
+  for (const k of liste(U && U.kfzKosten)) {
+    if (!istObj(k) || !txt(k.id) || PAIE_ODER_PERSON.test(`${txt(k.art)} ${txt(k.bezeichnung)}`)) continue;
+    const id = `kfzkosten:${txt(k.id)}`;
+    objekte.push({ id, art: "kfzkosten", titel: "Kfz-Kosten", zustand: "erfasst", zustandText: "erfasst",
+      stand: isoTag(k.datum) || NICHT_GELESEN,
+      werte: { art: txt(k.art) || NICHT_GELESEN, betrag: zahl(k.betrag), datum: isoTag(k.datum) || NICHT_GELESEN }, innen: null });
+    if (txt(k.fahrzeugId)) links.push({ von: id, nach: `fahrzeug:${txt(k.fahrzeugId)}`, art: "kosten_von" });
+  }
+
+  for (const d of liste(U && U.dokumente)) {
+    if (!istObj(d) || !txt(d.id) || PAIE_ODER_PERSON.test(txt(d.art))) continue;
+    const id = `dokument:${txt(d.id)}`;
+    objekte.push({ id, art: "dokument", titel: "Fahrzeugpostfach", zustand: "abgelegt", zustandText: "abgelegt",
+      stand: isoTag(d.ts) || NICHT_GELESEN, werte: { art: txt(d.art) || "sonstiges", datum: isoTag(d.ts) || NICHT_GELESEN }, innen: null });
+    if (txt(d.fahrzeugId)) links.push({ von: id, nach: `fahrzeug:${txt(d.fahrzeugId)}`, art: "abgelegt_bei" });
+  }
+
+  const fahrten = Array.isArray(q.fahrten) ? q.fahrten : null;
+  if (!fahrten) nichtGelesen.push(nichtGelesenEintrag("fahrten"));
+  for (const r of fahrten || []) {
+    const fid = istObj(r) && istObj(r.fahrzeug) ? txt(r.fahrzeug.id) : istObj(r) ? txt(r.fahrzeugId) : "";
+    if (!fid) continue;
+    const o = objekte.find((x) => x.id === `fahrzeug:${fid}`);
+    const sm = istObj(r.summe) ? r.summe : {};
+    if (o) o.werte.fahrten = { anzahl: zahl(sm.anzahl), km: zahl(sm.km), betrag: zahl(sm.betrag) };
+  }
+
+  for (const id of ["fuhrpark_ablauf_austritt", "d1_app_ma_fahrzeug", "d1_ma_profil_fahrzeug"]) imAblauf.set(id, null);
 
   const kat = katalogAblaeufe(ABLAUF_IDS);
   const objVon = (aid) => imAblauf.get(aid);
@@ -153,7 +202,7 @@ export function lesenInnenFuhrpark(quellen = {}, { profil = null, heute = null, 
 
   const aus = {
     domaene: DOMAENE, titel: "Fuhrpark",
-    stand: standBauen(q, QUELLEN, tag),
+    stand: { ...standBauen(q, QUELLEN, tag), keinInneres: [...KEIN_INNERES] },
     objekte: objekte.sort(nachId),
     links: links.sort(nachLink),
     ablaeufe: ablaeufeBauen(kat, objVon, offen),
