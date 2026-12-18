@@ -3,12 +3,14 @@
 //  Clé concept:v2_ecran_stadt_1217 AUS : null, et la couche n'est même pas chargée (import à la demande) : le morceau de
 //  « Mein Zwilling » ne grossit pas. AN : la couche, chargée à la première ouverture de l'onglet Planspiel.
 // ============================================================
-import { lazy, Suspense } from "react";
+//  ROUGES 1218 (audit2 F2) : par faul() et non React.lazy nu — un morceau introuvable passe par la Grenze et le rechargement ;
+//  `still` : pendant le chargement, rien (comme hier). FaulerBildschirm.jsx est déjà dans le morceau d'entrée.
+import { faul } from "../../../../components/FaulerBildschirm.jsx";
 import { v2StadtAn } from "../schalter.js";
 
-const Schicht = lazy(() => import("./V2StadtSchicht.jsx").then((m) => ({ default: m.V2StadtSchicht })));
+const Schicht = faul(() => import("./V2StadtSchicht.jsx").then((m) => ({ default: m.V2StadtSchicht })), { still: true });
 
 export function V2StadtTor() {
   if (!v2StadtAn()) return null;
-  return <Suspense fallback={null}><Schicht /></Suspense>;
+  return <Schicht />;
 }
