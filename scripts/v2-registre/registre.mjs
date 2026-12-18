@@ -174,6 +174,14 @@ for (const d of dirs) {
       const bank = tests.filter((p) => { const t = lies(p); return t.includes(k) || (an && t.includes(an)) || dateien.some((x) => t.includes(basename(x).replace(/\.jsx?$/, ""))); });
       FUNKTIONEN.push(funktion({ id: `ansicht · ${name}`, dateien: [...dateien, join(V2, d, "schalter.js")], tests: bank, schluessel: [k] }));
     }
+    // un sous-dossier de v2/ansicht avec son propre schalter.js (ex. ansicht/selbst, clé concept:v2_selbst_faelle_1217) = une fonction
+    for (const sub of readdirSync(join(V2, d), { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== "__tests__").map((e) => e.name).sort()) {
+      const sp = join(V2, d, sub, "schalter.js");
+      if (!existsSync(sp)) continue;
+      const ks = [...new Set([...lies(sp).matchAll(/"(concept:v2_[a-z0-9_]+_121\d)"/g)].map((m) => m[1]))];
+      const subAlle = alle.filter((p) => p.includes(`/ansicht/${sub}/`));
+      FUNKTIONEN.push(funktion({ id: `ansicht/${sub}`, dateien: subAlle.filter((p) => !p.includes("/__tests__/")), tests: subAlle.filter(istTest), schluessel: ks }));
+    }
     continue;
   }
   const text = code.map(lies).join("\n");

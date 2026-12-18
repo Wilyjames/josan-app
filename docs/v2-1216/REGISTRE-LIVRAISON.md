@@ -13,13 +13,14 @@ aktiviert = la clé principale vaut « an » dans read_from de prod ; beobachtet
 
 | Fonction | Stand | Revision | Module · Écran (hôte) | Clé principale | Clés dépendantes | Profil (Fiche) | Migration | Bancs (dans prod / total) | Staging | Prod (Aktivierung) | Intégration | Rückweg |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| anschluss | **codiert** | 5f7329c9d2 2026-12-18 | 15 Dateien · `src/lib/assistent/wissen/stellen.js`, `src/modules/signale1216/anbindung.js` | `concept:v2_echte_daten_1217` | `concept:v2_assistent_1218`, `concept:v2_signale_1218` | in der Fiche nicht genannt | keine | 0/7 | AUS | AUS | nein | Schlüssel AUS (Fiche: Rückweg) |
+| anschluss | **codiert** | 356b9103ca 2026-12-18 | 15 Dateien · `src/lib/assistent/wissen/stellen.js`, `src/modules/signale1216/anbindung.js` | `concept:v2_echte_daten_1217` | `concept:v2_assistent_1218`, `concept:v2_signale_1218` | in der Fiche nicht genannt | keine | 0/7 | AUS | AUS | nein | Schlüssel AUS (Fiche: Rückweg) |
 | ansicht · lage | **codiert** | d25c2b3916 2026-12-18 | 2 Dateien · `src/modules/zwillingRegler/leitstand/Leitstand.jsx` | `concept:v2_ecran_lage_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
 | ansicht · wochenplan | **codiert** | d25c2b3916 2026-12-18 | 3 Dateien · `src/modules/zwillingRegler/f5bAppHosts.js` | `concept:v2_ecran_wochenplan_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
 | ansicht · dossier | **codiert** | d25c2b3916 2026-12-18 | 4 Dateien · `src/modules/zwillingRegler/leitstand/Leitstand.jsx` | `concept:v2_ecran_dossier_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
 | ansicht · vergleich | **codiert** | d25c2b3916 2026-12-18 | 2 Dateien · `src/modules/zwillingRegler/etape7/ReglerSeite.jsx` | `concept:v2_ecran_vergleich_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
 | ansicht · krise | **codiert** | d25c2b3916 2026-12-18 | 2 Dateien · `src/modules/zwillingRegler/etape7/ReglerSeite.jsx` | `concept:v2_ecran_krise_1217` | — | in der Fiche nicht genannt | keine | 0/2 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
 | ansicht · selbst | **codiert** | 7e25f8302f 2026-12-18 | 3 Dateien · `src/modules/zwillingRegler/etape7/ReglerSeite.jsx` | `concept:v2_ecran_selbst_1217` | — | Geschäftsführung | keine | 0/4 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
+| ansicht/selbst | **codiert** | 7e25f8302f 2026-12-18 | 5 Dateien · kein Bildschirm | `concept:v2_selbst_faelle_1217` | — | Geschäftsführung | keine | 0/4 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) |
 | ausfuehrung | **aktiviert** | 93f12f389a 2026-12-17 | 6 Dateien · kein Bildschirm | `concept:v2_ausfuehrung_1216` | `zwilling:autopilot_1214` | in der Fiche nicht genannt | keine | 4/4 | an | an | ja | Schlüssel AUS (Fiche: Rückweg) |
 | autonomie | **getestet** | 0ec46fe05b 2026-12-16 | 3 Dateien · kein Bildschirm | kein Schlüssel | `zwilling:autopilot_1214`, `zwilling:stufe5_1213` | in der Fiche nicht genannt | keine | 1/1 | — | — | ja | kein Schlüssel |
 | dossier | **aktiviert** | 93f12f389a 2026-12-17 | 13 Dateien · kein Bildschirm | `concept:v2_dossier_1216` | — | in der Fiche nicht genannt | keine | 5/5 | an | an | ja | Schlüssel AUS (Fiche: Rückweg) |
@@ -95,10 +96,10 @@ Stand de la section = le plus bas de ses fonctions. « observé en usage » : ni
 | 10.1 | Une architecture de navigation | R-D, après tout le code, maquette d'abord | ansicht · vergleich | codiert | kein Banc nennt die Section |
 | 10.2 | Maquette du poste de direction | R-D, après tout le code, maquette d'abord | ansicht · lage, ansicht · dossier | codiert | kein Banc nennt die Section |
 | 10.3 | Digitaler Zwilling et ses quatre modes | R-D, après tout le code, maquette d'abord | ansicht · krise | codiert | kein Banc nennt die Section |
-| 10.4 | Mein digitaler Zwilling pour le bureau | R-D, après tout le code, maquette d'abord | ansicht · lage, ansicht · wochenplan, ansicht · dossier, ansicht · vergleich, ansicht · krise, ansicht · selbst (COUVERTURE) | codiert | kein Banc nennt die Section |
-| 10.5 | Terrain et téléphone | R-D, après tout le code, maquette d'abord | ansicht · lage, ansicht · wochenplan, ansicht · dossier, ansicht · vergleich, ansicht · krise, ansicht · selbst (COUVERTURE) | codiert | kein Banc nennt die Section |
-| 10.6 | Zwilling-Steuerung | R-D, après tout le code, maquette d'abord | ansicht · selbst | codiert | kein Banc nennt die Section |
-| 10.7 | États à dessiner et à tester | R-D, après tout le code, maquette d'abord | ansicht · lage, ansicht · wochenplan, ansicht · dossier, ansicht · vergleich, ansicht · krise, ansicht · selbst (COUVERTURE) | codiert | kein Banc nennt die Section |
+| 10.4 | Mein digitaler Zwilling pour le bureau | R-D, après tout le code, maquette d'abord | ansicht · lage, ansicht · wochenplan, ansicht · dossier, ansicht · vergleich, ansicht · krise, ansicht · selbst, ansicht/selbst (COUVERTURE) | codiert | kein Banc nennt die Section |
+| 10.5 | Terrain et téléphone | R-D, après tout le code, maquette d'abord | ansicht · lage, ansicht · wochenplan, ansicht · dossier, ansicht · vergleich, ansicht · krise, ansicht · selbst, ansicht/selbst (COUVERTURE) | codiert | kein Banc nennt die Section |
+| 10.6 | Zwilling-Steuerung | R-D, après tout le code, maquette d'abord | ansicht · selbst, ansicht/selbst | codiert | kein Banc nennt die Section |
+| 10.7 | États à dessiner et à tester | R-D, après tout le code, maquette d'abord | ansicht · lage, ansicht · wochenplan, ansicht · dossier, ansicht · vergleich, ansicht · krise, ansicht · selbst, ansicht/selbst (COUVERTURE) | codiert | kein Banc nennt die Section |
 | 11.1 | Une responsabilité par résultat | R-B (+ catalogue Abläufe par profil d'ABL) | szenario | aktiviert | `szenario/__tests__/profile.test.js` |
 | 11.2 | Le jumeau des fonctions de bureau | R-B (+ catalogue Abläufe par profil d'ABL) | resilienz, ressourcen, szenario | aktiviert | `resilienz/__tests__/buero.test.js`, `szenario/__tests__/profile.test.js` |
 | 11.3 | Passation et retour | R-B (+ catalogue Abläufe par profil d'ABL) | szenario | aktiviert | `szenario/__tests__/profile.test.js` |
@@ -115,9 +116,9 @@ Stand de la section = le plus bas de ses fonctions. « observé en usage » : ni
 | 14.2 | Cycle de vie | T-A (dossier) | ausfuehrung, dossier (COUVERTURE) | aktiviert | kein Banc nennt die Section |
 | 14.3 | Validation juste avant application | T-A (ausfuehrung) | ausfuehrung, resilienz | aktiviert | `ausfuehrung/__tests__/ausfuehren.test.js`, `ausfuehrung/__tests__/wirkung.test.js` |
 | 14.4 | Reprise d’une opération partielle | T-A (ausfuehrung) | ausfuehrung, dossier, resilienz | aktiviert | `ausfuehrung/__tests__/ausfuehren.test.js` |
-| 14.5 | Ce que signifie le niveau 4 observé | T-D (autonomie) → T-A (portes) | ansicht · selbst, autonomie, gedaechtnis | codiert | `autonomie/__tests__/zulaessigkeit.test.js`, `gedaechtnis/__tests__/register-profil.test.js` |
+| 14.5 | Ce que signifie le niveau 4 observé | T-D (autonomie) → T-A (portes) | ansicht · selbst, ansicht/selbst, autonomie, gedaechtnis | codiert | `autonomie/__tests__/zulaessigkeit.test.js`, `gedaechtnis/__tests__/register-profil.test.js` |
 | 14.6 | Déterminer ce qui est autorisé pour chaque geste | T-D (autonomie) → T-A (portes) | ansicht · selbst, ausfuehrung, autonomie | codiert | `ausfuehrung/__tests__/tore.test.js`, `autonomie/__tests__/zulaessigkeit.test.js` |
-| 14.7 | Distinguer une action d’un résultat | T-A (ausfuehrung) | ansicht · selbst, ausfuehrung, gedaechtnis | codiert | `ausfuehrung/__tests__/wirkung.test.js`, `gedaechtnis/__tests__/beweis.test.js` |
+| 14.7 | Distinguer une action d’un résultat | T-A (ausfuehrung) | ansicht · selbst, ansicht/selbst, ausfuehrung, gedaechtnis | codiert | `ansicht/selbst/__tests__/selbst-faelle-1217-pglite.test.js`, `ausfuehrung/__tests__/wirkung.test.js`, `gedaechtnis/__tests__/beweis.test.js` |
 | 15.1 | Construire une mémoire de résultat | T-D (gedaechtnis) | gedaechtnis | codiert | `gedaechtnis/__tests__/beweis.test.js`, `gedaechtnis/__tests__/register-profil.test.js`, `gedaechtnis/__tests__/wochen-q6.test.js` |
 | 15.2 | La fiche d’une leçon | T-D | gedaechtnis | codiert | `gedaechtnis/__tests__/register-profil.test.js` |
 | 15.3 | Josan-Assistent comme accès au modèle | T-D (logique), écran en vague 3 | anschluss, gedaechtnis | codiert | `gedaechtnis/__tests__/register-profil.test.js` |
@@ -150,4 +151,4 @@ Stand de la section = le plus bas de ses fonctions. « observé en usage » : ni
 | 20.6 | Références ajoutées pour les six essais et le suivi de l’autonomie | chaque rapport cite ses références de code | — | dokumentiert (kein Code nennt die Section) | kein Banc nennt die Section |
 | 20.7 | Portée et limites de l’actualisation | chaque rapport cite ses références de code | — | dokumentiert (kein Code nennt die Section) | kein Banc nennt die Section |
 
-Résumé : 22 fonctions · dokumentiert 0 · codiert 10 · integriert 0 · getestet 2 · aktiviert 10 · beobachtet 0 · beobachtet : nicht gemessen.
+Résumé : 23 fonctions · dokumentiert 0 · codiert 11 · integriert 0 · getestet 2 · aktiviert 10 · beobachtet 0 · beobachtet : nicht gemessen.

@@ -58,8 +58,19 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   Rouge PRÉEXISTANT hors périmètre : hotfix-profil-1213-transversal-pglite 1 failed/21 (garde « droles » : adminTuer.js,
   vernetzung/ich.js, zugangTuer.js — fichiers de la base, non touchés). Build factice rc 0, 139 assets, 0 hôte.
 
+- 18.12 15:44 : reçu (en retard) « LOT 4b avant LOT 6 » ; LOT 6 (ee056bbba6) et LOT 7 (b4d6821fb0) déjà livrés, signalés.
+- LOT 4b parties 1–2, branche reprise/v2-raccord-juges-1218 (depuis pose-1217-k 0879ecaa5a) : anschluss/juges/ — qualifikationAm,
+  abwesendAm (oui/non, jamais le motif), inSchulungAm, sans paie (briques pures funktionen/scheinTitel/sipo425/abwesenheit-regeln/format/
+  dates), table FUNKTION_SCHEIN recopiée + gardée contre le texte source ; 55 cas d'équivalence à attendus explicites (_faelle.js :
+  Q01–Q22, A01–A24, S01–S09) ; RICHTER_OHNE_LOHN injecté dans echtLesen → Qualifikationen/Abwesenheiten « gelesen ».
+  « bereit » encore impossible : Mitarbeiter-Dokumente (maPlanbar) et Schulungen (données hors hôte) ; bandeau + Krise + Josan le disent.
+  registre.mjs : sous-dossiers ansicht/<x>/schalter.js → une fonction (ansicht/selbst de V2-SELBST).
+  Tests UTC + Berlin : juges 58/58, ecrans-echt 21/21, ecrans-echt chromium 4/4, lot5 17/17, anschluss-lesen 19/19, registre 6/6.
+  Rouge PRÉEXISTANT : keine-paie × ansicht/selbst/porten.js (V2-SELBST cd0f8379ba → modules/lohn/lohnGruppeQuelle.js…).
+  Build rc 0, 139 assets, 0 hôte.
+
 ## PRÉSENT
-- LOT 5 livré ; suivant : LOT 6 (16.1–16.2, 16.7 : convergence des consommateurs sur anschluss).
+- LOT 4b partie 3 (relais Fahrzeuge/Unterkunft/Material/Büro/Katalog) : recherche des hôtes qui tiennent ces données.
 
 ## FUTUR
 - LOT 6 convergence (écrans, Selbst, MZ, Terrain → anschluss) ; LOT 7 performance 16.4 (progression, interruption, p50/p95).
