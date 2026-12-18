@@ -33,5 +33,6 @@ rémunération restent aux modules concernés (concept 13.2). Aucun motif d'abse
 
 **Rückweg** : clé absente ou ≠ "an" → rien ne change ; aucun fichier de l'app n'importe `genau.js`, `zeit/index.js` exporte la
 même liste qu'avant, le moteur aktiviert rend la même sortie (prouvé par le banc).
+En base : rien n'est écrit, aucune migration ni table — après l'arrêt de la clé, rien ne reste et rien n'est à défaire.
 
 **Banc** : `src/modules/v2/zeit/__tests__/zeit-genau-1219.test.js` (UTC + Europe/Berlin).

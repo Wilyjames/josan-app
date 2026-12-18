@@ -10,6 +10,7 @@ relais `v2TerrainHeld` (ligne existante complétée, import sur une ligne d'impo
 
 **Rückweg** : clé absente ou ≠ "an" → `maOptionenDazu` rend `null` : le rendu de la carte terrain est identique à l'octet (banc
 `src/modules/v2/ansicht/maoptionen/__tests__/ma-optionen-1219.test.jsx`). Rien monté, rien lu.
+En base : rien n'est écrit, aucune migration ni table — après l'arrêt de la clé, rien ne reste et rien n'est à défaire.
 
 ## Ce que fait la clé
 Sous la carte terrain du Mitarbeiter, deux options directes (concept 10.5 : « confirmer, signaler un empêchement, demander une

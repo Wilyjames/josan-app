@@ -13,6 +13,7 @@
 import { kennzahlenTafel } from "../../modell/tafel64.js";
 import { qualifizieren, qualifizierenText, gemeinsamTragfaehig, STANDARD_FRISCHE } from "../../modell/achsen62.js";
 import { FRISCHE_TEXT } from "../../modell/messung.js";
+import { bedarfsDeckungLuecke } from "../../modell/wahrheit06.js";
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const std = (v) => (v && v.segment && Number.isFinite(v.segment.von) && Number.isFinite(v.segment.bis) && v.segment.bis > v.segment.von ? (v.segment.bis - v.segment.von) / 60 : 0);
@@ -59,16 +60,36 @@ export function quellenStand(verdikte = [], kopfQuellen = {}) {
   });
 }
 
+/** C2-RELECTURE-ECRANS : les champs de l'état que la Lage lit (anschluss/appStand.js FELDER) — leur heure de LECTURE. */
+export const LAGE_FELDER = Object.freeze(["weeks", "sd", "verf", "antraege", "qualis", "week"]);
+/** L'heure de lecture (minute epoch) de la source de la Lage : la PLUS ANCIENNE des références reçues ; rien → null. */
+export function lageGelesenAm(zeiten = {}) {
+  const m = LAGE_FELDER.map((k) => (zeiten || {})[k]).filter((x) => Number.isFinite(x));
+  return m.length ? Math.min(...m) : null;
+}
+
 const zahlAus = (t) => { const n = Number(String(t || "").replace(/[^\d,.-]/g, "").replace(",", ".")); return Number.isFinite(n) && /\d/.test(String(t || "")) ? n : null; };
 
 /**
  * Tout ce que l'écran montre. `quelle` = { verdikte, kopie, jetzt, stand, quellen } (la même que la Lage).
+ * `o.luecke` (C2-AUDIT-06, A06-3, concept 6.4) : true seulement si la clé concept:v2_wahrheit06_1219 est « an » → la ligne
+ * Bedarfsdeckung dit aussi la couverture manquante (« fehlende Deckung: 20 Std. »). Absent/false → sortie identique à avant.
  * @returns { kopie, stand, umfang, zeilen (8, ordre du concept), prozente (Dokumentdeckung comprise), achsen, tragfaehig, quellen, gelesen }
  */
-export function tafelBild(quelle = {}) {
+export function tafelBild(quelle = {}, { luecke = false } = {}) {
   const verdikte = Array.isArray(quelle.verdikte) ? quelle.verdikte : [];
   const jetzt = Number.isFinite(quelle.jetzt) ? quelle.jetzt : null;
-  const t = kennzahlenTafel(tafelEingabe(verdikte), jetzt);
+  // C2-RELECTURE-ECRANS : l'heure de LECTURE de la source (réel : appStandZeiten), pas l'horloge de l'écran — sinon une
+  // valeur lue il y a 2 Std. reste « aktuell ». Copie : son instant fixe. Réel sans heure de lecture : « nicht gelesen ».
+  const gelesenAm = Number.isFinite(quelle.gelesenAm) ? quelle.gelesenAm : quelle.kopie ? jetzt : null;
+  const eingabe = tafelEingabe(verdikte);
+  const t = kennzahlenTafel(eingabe, jetzt);
+  if (luecke === true && eingabe.bedarf) {
+    const l = bedarfsDeckungLuecke(eingabe.bedarf);
+    const text = l.fehlendStunden == null ? "fehlende Deckung: nicht gemessen" : `fehlende Deckung: ${String(l.fehlendStunden).replace(".", ",")} Std.`;
+    t.zeilen = t.zeilen.map((z) => (z.key === "bedarf" ? { ...z, fehlendeDeckung: l.fehlendStunden, satz: `${z.satz} · ${text}` } : z));
+    t.prozente = t.prozente.map((z) => (z.key === "bedarf" ? t.zeilen.find((x) => x.key === "bedarf") : z));
+  }
   const quellen = quellenStand(verdikte, quelle.quellen);
   const gelesen = quellen.filter((q) => q.frische === "frisch").map((q) => q.k);
   const umfang = quelle.kopie ? "Kopie 17.2 · alle Daten erfunden" : `${verdikte.length} ${verdikte.length === 1 ? "Einsatz" : "Einsätze"} dieser Woche (gelesener Umfang)`;
@@ -80,7 +101,7 @@ export function tafelBild(quelle = {}) {
       quelle: gelesen.join(", ") || null, stand, umfang,
       motiv: z.zustand === "nicht_gelesen" ? "Quelle nicht gelesen" : z.zustand === "ohne_bezug" ? "ohne Bezug" : "kein Wert berechenbar",
       verantwortlich: STANDARD_UNBEKANNT.verantwortlich, naechstePruefung: STANDARD_UNBEKANNT.naechstePruefung,
-    }, { gelesenAm: gemessen && stand ? jetzt : null }, jetzt);
+    }, { gelesenAm: gemessen && stand ? gelesenAm : null }, jetzt);
     return { key: z.key, name: z.name, text: qualifizierenText(q), frische: q.frische, frischeText: q.frischeText, traegt: q.traegtEntscheidung, grund: q.grund, art: q.art };
   });
   const tragfaehig = gemeinsamTragfaehig(achsen.map((a, i) => ({ name: a.name, q: { traegtEntscheidung: a.traegt, grund: a.grund, frischeText: achsen[i].frischeText } })));

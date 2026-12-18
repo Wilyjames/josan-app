@@ -83,7 +83,8 @@ describe("concept 14.5 · clé concept:v2_niveau4_1219 AUS : même sortie qu'ava
     expect(Object.keys(AUT).sort()).toEqual(["BEREICH", "DOMAENEN", "EIGENE_BEREICHE", "EINSPRUCH_STUNDEN", "INVENTAR_1214", "INVENTAR_STAND", "LOHN_SATZ", "MEISTER", "REGEL", "STANDARD_STUFE", "STUFE5_SCHLUESSEL", "VERNETZUNG_AUSFUEHRER", "VERNETZUNG_DOMAENEN", "VERNETZUNG_MEISTER", "domaeneSchluessel", "effektiveStufe", "gesteZulaessig", "katalogStand", "vernetzungSchluessel", "vertragsModus"]);
     const SRC = resolve(__dirname, "../../../..");
     const alle = (d, o = []) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") alle(p, o); } else if (/\.(js|jsx)$/.test(n)) o.push(p); } return o; };
-    expect(alle(SRC).filter((f) => !f.endsWith("niveau4.js") && /niveau4(\.js)?["']/.test(readFileSync(f, "utf8")))).toEqual([]);
+    // C2-INTEGRATION : seul consommateur admis, l'écran GF ansicht/nutzen/ (c2-ecran-nutzen, derrière sa propre clé AUS concept:v2_ecran_nutzen_1219).
+    expect(alle(SRC).filter((f) => !f.endsWith("niveau4.js") && !f.includes("/v2/ansicht/nutzen/") && /niveau4(\.js)?["']/.test(readFileSync(f, "utf8")))).toEqual([]);
   });
   it("pur : aucun import dans le module", () => {
     expect(readFileSync(resolve(__dirname, "../niveau4.js"), "utf8")).not.toMatch(/^\s*import\s/m);
