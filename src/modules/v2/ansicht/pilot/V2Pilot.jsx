@@ -11,7 +11,7 @@ import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { meineProfile } from "../../../../lib/fixProfileSicht1216.js";
 import { PHASEN, MOTIVE, UMFANG, PROFIL_NAME, phaseStand, anhaltenPruefen, uebergangPruefen, abweichungenZaehlen,
   schluesselJeProfil, pilotLuecken, tagesplan, heuteBerlin } from "../../pilot/plan.js";
-import { pilotKarte } from "../../pilot/schalter.js";
+import { pilotKarte } from "../../pilot/schalter.js"; import { nutzenDazu } from "../nutzen/V2Nutzen.jsx";   /* C2-ECRAN-NUTZEN */
 
 export const PILOT_SICHT = Object.freeze(["chefin", "master"]);
 const NG = () => <span className="v2e-ng">{tt("nicht gemessen")}</span>;
@@ -30,7 +30,7 @@ export function pilotModell({ karte = null, heute = null, befunde = undefined, u
   };
 }
 
-export function V2Pilot({ ich = undefined, karte = undefined, heute = undefined } = {}) {
+export function V2Pilot(p = {}) { return nutzenDazu(<V2PilotKern {...p} />, p.ich); }   /* C2-ECRAN-NUTZEN : concept 18.6 + 14.5, concept:v2_ecran_nutzen_1219 (AUS ou autre profil : le même élément) */ function V2PilotKern({ ich = undefined, karte = undefined, heute = undefined } = {}) {
   const profile = meineProfile(ich);
   const darf = profile.some((p) => PILOT_SICHT.includes(p));
   const m = useMemo(() => pilotModell({ karte: karte === undefined ? pilotKarte() : karte, heute: heute === undefined ? heuteBerlin() : heute }), [karte, heute]);
