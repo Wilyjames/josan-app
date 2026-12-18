@@ -194,8 +194,18 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
 - 18.12 23:00 : AUDIT-16(a) PRÊT. Banc zwei-tabs-schirme-trocken 10/10 UTC + Berlin ; build 143 assets, 0 hôte.
   Instrument corrigé : material-gleicher-artikel passe VERT (B voit « inzwischen geändert »). Rouge « même maison » donné à TERRAIN.
 
+- 18.12 22:52 : COORD → staging NON (aucun identifiant transmis) ; lot AUDIT-16(b) : domaines restants qui écrivent, à sec.
+- 18.12 23:45 : AUDIT-16(b), cinq cas nouveaux, tous VERTS à sec :
+  Lagerort (Standort im Lager du même Artikel ; B « inzwischen geändert — bitte neu öffnen ») ;
+  Fahrgemeinschaft (Fahrt à 1 place posée à sec ; B « Kein freier Platz — Auto ist voll ») ;
+  Anträge (demande d'absence démo, A genehmigt / B lehnt ab ; B « inzwischen auf einem anderen Gerät entschieden » ;
+  seule la décision est lue, pas de motif, aucune capture, aucun fichier paie) ;
+  Kraftstoff (même Tankanfrage posée à sec, A nimmt an / B lehnt ab ; B « Anfrage bereits bearbeitet »).
+  Instrument : entrée de menu d'un groupe replié (clic JS), question de confirmation (FrageHost) répondue,
+  juge complété de ces textes. Vorlagen Fahrt/Antrag/Anfrage = à sec seulement (staging : « nicht gemessen »).
+
 ## PRÉSENT
-- AUDIT-16(a) PRÊT envoyé ; en attente d'ordre. Staging non lancé (4 variables manquantes, voir PRÊT).
+- AUDIT-16(b) : banc ×2 TZ, commit/push, PRÊT.
 
 ## FUTUR
 - Si COORD le veut : accélérer le moteur (personal/motor konflikt/score/passt, ziel/loeser) pour la Lage gross < 2 s.
