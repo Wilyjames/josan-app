@@ -65,8 +65,8 @@ Sha de test : **4b5d042964** (P1 + P2 + P3, toutes les nouveautés derrière des
   nötig » ; Geschäftsführung seule ; aucune migration. Limite écrite dans la fiche : une ligne Netz d'un PAS ou une Katalogzeile
   passent avant l'Ablauf (vernetzung_stufe). Banc pupitre-stopp-1217 11/11 UTC+Berlin ; build 140 / 0 hôte ; captures 390/1280
   clair/sombre (Stopp → gestoppt → Wieder starten : Bereich 2→1→2). Sha cbe3a69ba5.
-  EN COURS : 17 fichiers (pupitre ×4, gardes ×8, lesen pupitre, stufe-v1, audit-gesten, planspiel-1215, chiffres-einsatz) UTC+Berlin,
-  puis planspiel-1215-sicherheit UTC puis Berlin. Puis « P LOT 4 PRÊT ».
+  Résultats (cbe3a69ba5) : 17 fichiers (pupitre ×4, gardes ×8, lesen pupitre, stufe-v1, audit-gesten, planspiel-1215,
+  chiffres-einsatz) verts UTC et Berlin ; planspiel-1215-sicherheit UTC 9/9 (1 060 s), Berlin 9/9 (1 054 s). → « P LOT 4 PRÊT ».
 
 ## FUTUR
 1. Résultats du banc et de la série → consigner ici → « P LOT 1 PRÊT », « P LOT 2 PRÊT », « P LOT 3 PRÊT » (même sha).
