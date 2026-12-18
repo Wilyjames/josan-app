@@ -114,6 +114,23 @@ du dossier `planspiel1215/**` aux fonctions serveur qui existaient au relevé `6
 Tous sont purs (ni React, ni Supabase, ni horloge) et rendent « nicht gemessen » au lieu de 0
 (`lesen/regelkreis.js:6-8`, `lesen/laeuft.js:3`).
 
+Ce que la lecture **en entier** des six lecteurs ajoute (utile pour le jumeau) :
+- O2 calcule déjà, pour chaque événement, ce qui a **vraiment** démarré (`live`, `lesen/signale.js:280,299,313`, lu
+  dans `n3_ereignis_starts_lesen`, seulement pour GF, Administrator, Einsatzleitung : `docs/planspiel-1215/rapports/O2.md`
+  tableau des quellen) ; **rien dans la ville ne l'affiche** (aucun usage de `live` dans `plan/p1b-app.js` ni `host/`).
+  C'est une donnée réelle prête, qui se perd aujourd'hui.
+- O3 dit déjà, pour chaque lecture, « gelesen » ou « nicht gelesen » (`stand.quellen`, `lesen/regelkreis.js:436`) :
+  c'est le début de l'état des sources que demande E4.
+- O9 raconte des histoires **construites depuis les règles du code** (Abläufe, Drähte, signaux, Ausfall), pas depuis
+  des faits arrivés (`lesen/geschichten.js:1-44`, `rapports/O9.md` « Ce que le lecteur raconte ») : c'est « ce qui
+  arriverait », jamais « ce qui est arrivé ».
+- O7 : « Getragen von » (qui porte une fonction) est prévu pour la Leitung seule (`lesen/fiche.js:31,240`), mais
+  l'hôte ne lui passe **jamais** les noms (`host/quellenLeser.js:173`) : la ligne dit « nicht gelesen ». Voulu (aucun nom
+  dans le Planspiel) ; le jumeau garde cette règle.
+- O8 a relevé que la tuile de la Lage « laufende Abläufe » compte aussi les dossiers fermés (`rapports/O8.md`, « Décision :
+  la source de Läuft gerade ») ; le Planspiel montre « Läuft gerade » (dossiers en route) et « Vorgänge insgesamt » à part.
+  Le jumeau doit garder **le même nombre que l'écran d'origine**, avec le même mot.
+
 ### A.5 La ville elle-même : d'où vient chaque élément
 
 `host/planspiel.gen.js` (17 066 lignes) est **généré** par `scripts/planspiel-1215/app-bauen.mjs` depuis
@@ -129,7 +146,7 @@ Tous sont purs (ni React, ni Supabase, ni horloge) et rendent « nicht gemessen 
 | `katalog-1213.json` | 1 535 lignes du catalogue | **copie du 13.12.** (la prod lit `zwilling_katalog_lesen`) | `adapter.js:18-19` ; `plan/p1-daten.js:309` |
 | `stadt/schluessel.gen.json` | état des clés lu en prod le 15.12. 16:37 UTC | figé (remplacé dans l'app par la carte lue) | `schluessel.gen.json` `stand` ; `plan/p1-daten.js:303` |
 | `stadt/namen.gen.json`, `signale-app.json`, `mitarbeiter-app.json` | noms des signaux, destinataires, qui reçoit quoi du Mitarbeiter | relevé du code au 15.12. (68cdb3a561) | `_quelle` de chaque fichier |
-| `stadt/schicht-*.js` | ≈ 1 320 éléments du « relevé » (phrases, liens, « Warum? ») | **texte figé** (couches de l'ancienne ville 3D) | `stadt/schicht-kern.js:1-9`, `schicht-netz.js:1-11` |
+| `stadt/schicht-*.js` | ≈ 1 320 éléments du « relevé » (phrases, liens, « Warum? ») | **texte figé** (couches de l'ancienne ville 3D ; dans l'app la 3D n'est **jamais construite** : `p0-drei.js` remplace three.js par un faux muet qui ne fait que ranger les ids et les réponses `info / bezug / warum / verlauf / undWenn`) | `stadt/schicht-kern.js:1-9`, `schicht-netz.js:1-11` ; `plan/p0-drei.js:1-4` ; `korrektur-1216/RAPPORT.md` § 1 (ligne « 4 §3.1 ») |
 | `stadt/schicht-stell.js` | 1 270 réglages (`ZS_STELL`) | généré (`stell-bauen.mjs`), figé | `stadt/schicht-stell.js:1` |
 | `stadt/motor-echt.gen.js` | **une copie** des fonctions pures de l'app (chaîne, Soll, Netz, Selbst) | figé au **2026-12-15T14:34:17Z** | `stadt/motor-echt.gen.js:1` |
 
@@ -166,7 +183,11 @@ corrections du 16.12. (HOTFIX / FIDÉLITÉ) ont réglé une partie des « encore
 | « Was wäre, wenn? » | O4 (Vertretung, leviers, Lohn/Machbarkeit gris) | oui, **mais sans les essais** (`versuche` jamais passé) et identique pour tous les bâtiments | à l'ouverture | `p1b-app.js:139-144` ; `leser.js:38-40` ; `INHALT.md:108` |
 | Fiche d'un élément | **relevé figé** `fiche.gen.json` + catalogue lu + tables du code ; chiffres → NG | en partie | non | `p1b-app.js:114-158` ; `lesen/hilfe/ficheSaeubern.js:1-10` |
 | Fiche d'une ligne du catalogue (maison du catalogue, « Alles finden ») | **copie `katalog-1213.json`** (pas le catalogue lu) | **non** (copie du 13.12.) | non | `plan/p4-blatt.js:255-258` |
-| Libellés des arcs au clic d'un bâtiment (« liefert · 2 offen », « gibt weiter · N », « N Meldungen ») | **maquette** : `daten.json` (offen), `mitarbeiter-app.json`, Abläufe figés ; texte **non filtré** par `ohneZahl` | **non** | non | `plan/p6-seite.js:57-70` ; `plan/p3-karte.js:524-534` (aucun `ohneZahl`) |
+| Libellés des arcs au clic d'un bâtiment et dans « Mein Platz » (« liefert · 2 offen », « gibt weiter · N », « N Meldungen », « X Std. fehlen », « gemessen · X Std. », « Ziel X % ») | **maquette** : `A.bedingungen()` = `daten.json` (`adapter.js:75`), `A.ablaeufe()`, `PL.austausch` (copie du catalogue), `M.ketteJetzt()` (moteur copié sur la Übungswelt ; seul le Soll réglé vient de `PL_APP.werte`, `plan/p2-motor.js:51-52`) ; texte **non filtré** : `wortSauber` retire mots de dev et codes, **pas les nombres** | **non** (sauf « Stufe n ») | non | `plan/p6-seite.js:57-105` ; `plan/p3-karte.js:524-534` ; `plan/p1b-app.js:39-46` ; `INHALT.md:128` |
+| Pastilles d'état sur la carte pour « Was läuft? » (« N Dossiers · N blockiert ») et « Mein Platz » (« N warten auf dich ») | **maquette** (`S.dossiers()`, `S.anstehend()`) | — : **masquées dans l'app** (toute pastille avec un chiffre) | — | `plan/p6-seite.js:112-115` ; `plan/p3-karte.js:397` |
+| Arcs du « Netz » vers les lieux des dossiers | **dossiers inventés** de la maquette (`S.dossiers()`), arcs **sans texte** | **non** (trait seul) | non | `plan/p6-seite.js:99` ; `plan/p5-spiel.js:349-354` |
+| Panneau de la 5e question « Einstellen » (titre, liste) | maquette `stellenF` passée par `textOhneZahl` (seule question sans contenu de l'app) | en partie | non | `plan/p6-seite.js:231-235` ; `plan/p1b-app.js:198-205` |
+| Textes d'éléments corrigés à la main le 15.12. (« 765 Zeilen », « 38 assistants », Korrektur N « in der Produktion ») | table fixe `p1a-korrektur.js` | descriptions figées | non | `plan/p1a-korrektur.js:41-77` |
 | Histoires « Rundgang » / « Der Regelkreis » (carte de départ) | maquette (`M.ketteJetzt()` sur la Übungswelt, horloge fixée au 14.12.), quantités filtrées | **non** | non | `plan/p5-spiel.js:312,318` ; `plan/p2-motor.js:103-107,161-166` ; `INHALT.md:87-89` |
 | Onglet « Einstellen » d'un bâtiment | composant O5 → gestes existants (Probe, Ja, Verlauf) | **oui** | après « Ja » : tout est relu | `appDaten.jsx:65,88-98` ; `host/einstellen/steuerung.js:200-215` |
 | 5e question « Einstellen » : liste + « Von dir eingestellt » | relevé `ZS_STELL` + **historique local** `localStorage app:planspiel-1215:motor` | **non** (mémoire de l'appareil) | non | `plan/p2-motor.js:12-14,91-96` ; `app-bauen.mjs:133` ; `INHALT.md:78,176` |
@@ -638,7 +659,9 @@ Règles absolues :
 | Les ≈ 1 320 éléments figés `stadt/schicht-*.js` et leurs phrases | texte de l'ancienne ville 3D | un bâtiment **par objet réel** (chantier, vacation du jour, véhicule, maison, article, fonction de bureau, Ablauf) |
 | `katalog-1213.json` (copie du 13.12.) pour les fiches de ligne | copie périmée (`p4-blatt.js:255-258`) | `zwilling_katalog_stand` / catalogue lu |
 | `stadt/motor-echt.gen.js` (moteur copié le 15.12.) | copie figée | les modules purs de l'app importés directement par les lecteurs |
-| Libellés d'arcs non filtrés (`p6-seite.js:57-70`, `p3-karte.js:524-534`) | maquette | arcs calculés depuis les relations réelles (Zuteilungen ressource ↔ engagement, `v2/propagation/dossier.js`) |
+| Libellés d'arcs non filtrés (`p6-seite.js:57-105`, `p3-karte.js:524-534`), dont les heures du moteur copié (« X Std. fehlen », « gemessen · X Std. ») | maquette, **chiffres visibles aujourd'hui** dans l'app | arcs calculés depuis les relations réelles (Zuteilungen ressource ↔ engagement, `v2/propagation/dossier.js`) ; les heures d'une gare = O3 (`rk.ist.glied.N`), comme les étiquettes des gares |
+| Arcs du « Netz » vers les dossiers inventés (`p6-seite.js:99`) et pastilles « Was läuft? » / « Mein Platz » calculées sur `S.dossiers()` / `S.anstehend()` (`p6-seite.js:112-115`, masquées par `p3-karte.js:397`) | inventé (masqué ou sans texte, mais calculé) | `PL.appLeben()` (dossiers lus) et O1 « Du bist dran » |
+| Corrections de texte à la main `plan/p1a-korrektur.js` (« 765 Zeilen », « 38 Assistenten », état des corrections au 15.12.) | figé au 15.12. | phrase lue (catalogue, carte des clés) ou « Beschreibung » sans quantité |
 | Histoires « Rundgang » / « Regelkreis » sur la Übungswelt, horloge du 14.12. | inventé | histoires rejouées **depuis le fil réel** (« voici ce qui s'est passé ce matin ») |
 | Historique local `localStorage app:planspiel-1215:motor` | mémoire de l'appareil (`p2-motor.js:12-14`) | le Verlauf (« Von dir eingestellt » = mes lignes du fil) |
 | Nom de profil « QM » de la maquette | ≠ `DROLE_LABEL` (`adapter.js:30`) | `DROLE_LABEL` |
@@ -726,6 +749,26 @@ Règles pour **tous** les lots (rappel de l'ordre et de la garde H4) :
   vacation de nuit 22:00 → 06:00 (CV:943, R05).
 - **Aucune migration** dans les lots E1 à E9 (D.2 ⑵). E6 et E3 portent chacun une **décision** à prendre avant de coder.
 - Paie : à vérifier par la fenêtre B, à chaque lot qui touche un domaine voisin (Zeitbefund, Abwesenheiten, Geld).
+- **Aucun morceau de plus** dans le build : `MAX_ASSETS = 140` (`public/sw.js:38`) ; mesuré **139** le 16.12.
+  (`docs/planspiel-1215/korrektur-1216/RAPPORT.md` § 2 et § 4, avec la ville chargée à part par la finition 01,
+  `host/PlanspielTor.jsx:17`). Le neuf entre dans les morceaux existants (`planspiel.gen`, `spaet`) ; aucun
+  `import()` nouveau. À remesurer au lot E1 sur la prod du jour.
+
+**Bancs qui figent l'état d'aujourd'hui** (lus en entier ; chaque lot qui change la chose figée **met le banc à jour
+dans le même commit**, avec la raison écrite ; on ne saute jamais un banc) :
+
+| Banc | Ce qu'il fige | Lots concernés |
+|---|---|---|
+| `host/__tests__/planspiel-1215.test.jsx:137` | `Object.keys(app.lesen)` = exactement les 6 lecteurs | E2, E3, E4, E5, E6 (`klingel`, `fil`, `quellenStand`, `quartiere`, `zentrale`) |
+| `__tests__/planspiel-1215-garde/garde-lecteurs.test.js:44-60` | chaque `lesen/X.js` exporte `lesenX(quellen, { profil, heute })` et a son banc `lesen/__tests__/X.test.js` | E2-E6 (un banc par lecteur neuf) |
+| `lesen/__tests__/ablaeufe-v2-1216.test.js:181,183` | les 8 clés de `LESER_PLUS` ; `host/quellenLeser.js` sans `setInterval`, `fetch(`, `.rpc(`, `traegerLesen`, `verantwortung` | E6 (une entrée `LESER_PLUS` = banc à jour) ; E2/E3 : le pouls reste **hors** de `quellenLeser.js` (dans `host/puls.js`) |
+| `gesten/__tests__/gesten-tabelle-1215.test.js:26,83` | les 6 gestes et les 8 fichiers de `gesten/` (aucune base, aucun React) | aucun lot n'ajoute de geste (la ville n'écrit pas) |
+| `__tests__/rechte-matrix/rechte-matrix-1215.test.js:85,128,241` + `serverRechte.json` | 6 gestes, 10 cases « darf », Netz hors ville ; chaque fonction serveur citée doit rester la **dernière** définition | E7 (étendre) ; toute migration qui redéfinit une de ces fonctions casse ce banc (aucune prévue) |
+| `host/__tests__/planspiel-1215-sicherheit.test.js:21-22` | chaque lieu × 4 onglets + tournée : aucun des 75 motifs, ni « Übungswelt », « (erfunden) », « Baustelle A/B/C » | E3 (journal), E5 (quartiers), E8 |
+| `__tests__/fidelitaet/fidelitaet-a4-1217-pglite.test.js:1-12` | N faits → N animations, 0 sans fait, 8 au plus par relecture (0,9 s d'écart), un dossier de paie n'anime jamais | E3 : le fil allume **un bâtiment par événement réel** et suit la même règle ; banc étendu au fil |
+| `__tests__/korrektur-1216/gleich-leitstand-1216.test.js` | Ist, offen, goulot, KW, phrase Regler = ceux du Leitstand | E4, E5 : le jumeau garde ces chiffres identiques à l'écran d'origine |
+| `host/vues/__tests__/vues-1215-aus-octet.test.jsx` + `__tests__/planspiel-1215-garde/garde-aus-octet.test.jsx` | Leitstand et Regler (10 onglets) identiques à l'octet, clé `concept:planspiel_1215` AUS | tous (aucun lot ne touche ces écrans) |
+| `__tests__/pruefung/app-pruefung-1215.test.js:93-104` + `maquette-soll.json` | chaque lieu, ligne du catalogue et réglage de la maquette est **présent** dans `planspiel.gen.js` | **E8** : contraire au retrait ; voir E8 |
 
 ### E0 — Préalables (aucun code) · 1 Std. · coordination
 
@@ -800,7 +843,8 @@ Règles pour **tous** les lots (rappel de l'ordre et de la garde H4) :
   non lue garde sa **dernière valeur datée** (CV:953) ; **aucune** pastille globale « à jour » si une source critique
   est vieille (CV:931).
 - **Fichiers** : **neuf** `lesen/quellenStand.js` (pur : pour chaque lecture `LESER`/`LESER_PLUS`/fil/anschluss →
-  état, heure, raison) ; `host/leser.js` (passer l'heure de chaque lecture) ; `docs/planspiel-1215/plan/p3-karte.js`,
+  état, heure, raison ; il part de ce qu'O3 sait déjà dire, « gelesen / nicht gelesen » par lecture,
+  `lesen/regelkreis.js:436`) ; `host/leser.js` (passer l'heure de chaque lecture) ; `docs/planspiel-1215/plan/p3-karte.js`,
   `p4-blatt.js` (afficher l'état : icône + mot + couleur) → régénération.
 - **Clé AUS** : la ville d'aujourd'hui (aucun « Stand »).
 - **Migration** : aucune.
@@ -837,7 +881,8 @@ Règles pour **tous** les lots (rappel de l'ordre et de la garde H4) :
 ### E6 — Le quartier « Autopilot / Vernetzung » (réglage et actes séparés) · 10 Std.
 
 - **Objectif** : par domaine, le niveau **et sa source** (lecteur unique `src/lib/vernetzung/stufe.js`, CV:1078),
-  puis les **actes du jour** tirés du fil (E3) et de `netz_zwilling_verlauf` (présent au relevé) ; erreurs, reprises,
+  puis les **actes du jour** tirés du fil (E3), de `netz_zwilling_verlauf` (présent au relevé) et des démarrages réels
+  qu'O2 calcule déjà sans les montrer (`live`, `lesen/signale.js:280,299,313`) ; erreurs, reprises,
   « gestoppt » (CV:1105) ; jamais « fait » sans preuve (CV:1097-1101).
 - **Fichiers** : **neuf** `lesen/zentrale.js` (pur) ; `host/quellenLeser.js` (une entrée `LESER_PLUS` si la lecture
   manque) ; `docs/planspiel-1215/plan/p3-karte.js` (la centrale) → régénération.
@@ -864,10 +909,14 @@ Règles pour **tous** les lots (rappel de l'ordre et de la garde H4) :
 
 ### E8 — Retirer la maquette · 20 Std.
 
-- **Objectif** : sous `planspiel:ohne_maquette_1218` (AUS), la ville ne charge plus rien de figé : `daten.json`
+- **Objectif** : sous `planspiel:ohne_maquette_1218` (AUS), la ville ne **lit** plus rien de figé : `daten.json`
   (Übungswelt), `stadt/schicht-*.js`, `katalog-1213.json`, `stadt/motor-echt.gen.js`, histoires sur la Übungswelt,
-  `localStorage app:planspiel-1215:motor`, nom « QM » de la maquette (D.8). La forme et les textes d'aide restent.
-- **Fichiers** : `scripts/planspiel-1215/app-bauen.mjs` (deux paquets : avec / sans maquette, choisi par la clé) ;
+  `localStorage app:planspiel-1215:motor`, nom « QM » de la maquette, arcs chiffrés et dossiers inventés
+  (`p6-seite.js:57-115`), textes corrigés à la main (`p1a-korrektur.js`) (D.8). La forme et les textes d'aide restent.
+- **Fichiers** : `scripts/planspiel-1215/app-bauen.mjs` (**un seul** paquet : la maquette y reste, mais la ville ne la
+  lit plus quand la clé est AN — deux paquets ajouteraient un morceau, interdit par `MAX_ASSETS`, voir les règles en tête
+  de E) ; le banc `__tests__/pruefung/app-pruefung-1215.test.js:93-104` reste vrai tant que la maquette est dans le
+  paquet ; il change **seulement** au jour de la suppression des fichiers figés (avec la raison écrite) ;
   `docs/planspiel-1215/plan/p1-daten.js`, `p1b-app.js`, `p2-motor.js`, `p3-karte.js`, `p4-blatt.js`, `p5-spiel.js`,
   `p6-seite.js` (lire `PL_APP` seulement) → `host/planspiel.gen.js` régénéré ; `host/__tests__/planspiel-1215-sicherheit.test.js`
   (aucun mot de la maquette : « Übungswelt », « erfunden », « Sakra vor Ort »).
