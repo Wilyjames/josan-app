@@ -66,7 +66,7 @@ describe("16 h 40 · l'écran", () => {
     expect(html).toContain("410 €"); expect(html).toContain("70 €");
   });
   it("aucun lien, aucun envoi : le code de l'écran n'importe ni supabase, ni storage, ni notifications", () => {
-    for (const f of ["uebung.js", "Krise1640.jsx", "schalter.js", "stil.js"]) {
+    for (const f of ["uebung.js", "Krise1640.jsx", "KriseChronik.jsx", "schalter.js", "stil.js"]) {
       const s = lies(`src/modules/v2/ansicht/krise/${f}`);
       expect(s, f).not.toMatch(/supabase|lib\/storage|notifications|sSet|\.rpc\(|fetch\(|<select|woche\.js|lohn/);
       expect(s.replace(/\b1px\b/g, ""), f).not.toMatch(/\d+(\.\d+)?px\b/);
@@ -98,5 +98,46 @@ describe("clé concept:v2_krise_voll_1218", () => {
     const p = "src/modules/v2/ansicht/V2Krise.jsx";
     expect(lies(p).split("\n").length).toBe(amBasis(p).split("\n").length);
     expect(lies(p)).toContain("kriseVollDazu(<Inhalt />)");
+  });
+});
+
+// ------------------------------------------------------------------------------------------------
+//  D1-2 · la chronologie du dossier (E1-342 à E1-349)
+// ------------------------------------------------------------------------------------------------
+import { chronikBild, BEDINGUNGEN } from "../uebung.js";
+import { KriseChronik } from "../KriseChronik.jsx";
+
+describe("D1-2 · la journée du dossier", () => {
+  const c = chronikBild();
+  const am = (zeit, art) => c.schritte.find((s) => s.zeit.endsWith(zeit) && (!art || s.art === art));
+  it("E1-342 : UN dossier (id stable « ent-… », phase Übung), quatre événements sources distincts", () => {
+    expect(c.dossierId).toMatch(/^ent-[0-9a-f]{16}$/);
+    expect(chronikBild().dossierId).toBe(c.dossierId);
+    expect(c.phase).toBe("uebung");
+    expect(new Set(c.quellen.map((q) => q.text)).size).toBe(4);
+  });
+  it("E1-344 : chaque confirmation a une stelle responsable (un rôle, aucun nom) et une Frist", () => {
+    for (const b of BEDINGUNGEN) { expect(b.verantwortlich).toMatch(/^(Disposition|Fuhrpark|Unterkunft)$/); expect(b.frist).toMatch(/^Mo 14\.12\., \d\d:\d\d$/); }
+  });
+  it("E1-345 : 16:20 — seul E-A est acquis, les autres contrôles restent ouverts", () => {
+    const s = am("16:20");
+    expect(s.erhalten).toEqual(["E-A"]); expect(s.offen).toEqual(["Bett-C", "V-L"]);
+    expect(s.text).toContain("nur für diesen Posten erfüllt");
+    expect(s.geste).toBe("Zusage erfasst");
+  });
+  it("E1-346 : 16:25 — état partiel visible, la location gardée, seul le lit est repris", () => {
+    const s = am("16:25", "gescheitert");
+    expect(s.teil).toBe("teilweise"); expect(s.erhalten).toEqual(["E-A", "V-L"]); expect(s.gescheitert).toEqual(["Bett-C"]);
+    expect(s.reprise.map((r) => r.schritt)).toEqual(["Bett-C"]);
+  });
+  it("E1-348/349 : 17:00 prêt mais « Handlung ist noch kein Ergebnis » ; mardi 32 Std. prouvées sur 48", () => {
+    expect(am("17:00").bereit).toBe(true); expect(am("17:00").text).toContain("noch kein Ergebnis");
+    expect(c.schritte.at(-1).nachweis).toMatchObject({ bewiesenMinuten: 1920, gesamtMinuten: 2880 });
+    expect(c.schritte.at(-1).text).toBe("32 Std. nachgewiesen von 48 Std.; der Rest bleibt mit eigenem Status offen.");
+  });
+  it("rendu : id du dossier, Fristen, étape courante, geste sur copie ; aucun nom réel", () => {
+    const html = r(h(KriseChronik, { start: 3 }));
+    for (const t of [c.dossierId, "Verlauf des Dossiers", "Disposition", "bis Mo 14.12., 18:00", "Zusage von E-A erfasst", "Auf der Kopie: nichts wird gespeichert.", "v2-krise-zusage"]) expect(html).toContain(t);
+    expect(r(h(KriseChronik, { start: 99 }))).toContain("32 Std. nachgewiesen von 48 Std.");
   });
 });

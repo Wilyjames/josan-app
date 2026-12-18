@@ -55,7 +55,7 @@ export function p1Dossier(vergleich = plaeneRechnen()) {
   const z = Object.fromEntries(vergleich.zeilen.map((x) => [x.id, x]));
   const p1 = z.P1, p0 = z.P0;
   if (!p1 || !p1.anwendbar || !p0 || !p0.anwendbar) return null;
-  const minuten = Object.fromEntries(kriseWelt().engagements.map((e) => [e.engagementId, e.segment.bis - e.segment.von]));
+  const minuten = Object.fromEntries(kriseWelt().engagements.map((e) => [e.engagementId, (e.segment.bis - e.segment.von) * e.posten.reduce((n, p) => n + p.anzahl, 0)]));   // Std. de l'équipe (R + SI), comme le concept
   return { id: "P1", posten: posten(p1.optionen), referenz: posten(p0.optionen), initial: posten(p1.optionen), mandat: { ...MANDAT }, minuten, volumenMinuten: p1.volumenMinuten, optionen: p1.optionen };
 }
 
@@ -80,4 +80,51 @@ export function bild1640({ hypothese = "unbekannt" } = {}) {
     angebot: { ...ANGEBOT, plus: ANGEBOT.jetzt - ANGEBOT.vorher },
     preisquelle: PREISQUELLE, kopie: true, schreibt: false,
   };
+}
+
+// ------------------------------------------------------------
+//  D1-2 · la chronologie du dossier (9.5, E1-342 à E1-349)
+// ------------------------------------------------------------
+import { dossierOeffnen } from "../../dossier/entscheidung.js";
+import { schichtSegment } from "../../kern/index.js";
+import { EREIGNISSE } from "../krise.js";
+
+const NACHT = schichtSegment("2026-12-14", "22:00", "06:00");
+const MIN_1600 = NACHT.von - 6 * 60;
+/** Chaque confirmation a un responsable (un rôle, jamais un nom) et une limite de validité (E1-344). */
+export const BEDINGUNGEN = Object.freeze([
+  { option: "E-A", was: "Zusage der Verstärkung E-A", verantwortlich: "Disposition", frist: "Mo 14.12., 18:00" },
+  { option: "V-L", was: "Mietwagen V-L reserviert", verantwortlich: "Fuhrpark", frist: "Mo 14.12., 18:00" },
+  { option: "Bett-C", was: "Bett C für die Nacht 15./16.12.", verantwortlich: "Unterkunft", frist: "Mo 14.12., 20:00" },
+]);
+
+const TEXT = {
+  stoerungen: () => "Ein Dossier für die Entscheidung, mit vier getrennten Ereignissen als Quelle.",
+  varianten: (v) => `Drei Pläne gerechnet: ${v.text}. P1 ist der günstigste mit C. Nichts ist gebucht.`,
+  entscheidung: () => "P1 unter Bedingungen gewählt: jede Zusage hat eine verantwortliche Stelle und eine Frist; der Rückfall P0 ist erlaubt.",
+  bestaetigt: (v, e) => (e.option === "E-A" ? "Zusage von E-A erfasst. Die Bestätigungspflicht ist nur für diesen Posten erfüllt; die anderen Prüfungen bleiben offen." : `${e.option} erhalten.`),
+  gescheitert: () => "Mietwagen erhalten, Bett C gescheitert: der Teilstand ist sichtbar. Vor einem Rückzug die Stornogebühren des Mietwagens prüfen.",
+  angebot: (v, e) => `Neues Angebot für Bett C: ${e.betrag} € statt ${ANGEBOT.vorher} €. Abweichung und Freigabe werden vor jedem weiteren Schritt gezeigt.`,
+  alle_bestaetigt: () => "Das Team ist bereit. Die Nacht und der Nachweis bleiben zu beobachten: eine Handlung ist noch kein Ergebnis.",
+  ergebnis: (v, e, s) => (s.nachweis ? s.nachweis.text : "Nachweis nicht gelesen."),
+};
+
+/** La journée du dossier : un dossier (id stable), ses 4 événements sources, et chaque étape avec ce qui est acquis / ouvert. */
+export function chronikBild({ hypothese = "unbekannt" } = {}) {
+  const vergleich = plaeneRechnen();
+  const plan = p1Dossier(vergleich);
+  if (!plan) return null;
+  const d = dossierOeffnen({
+    mandat: { objekt: "Krise A · B · C", verantwortlich: "Disposition", ziel: "A und B schützen, C annehmen, wenn gedeckt", geschuetzt: ["A", "B"], umfang: "Nacht 14./15.12.", gueltigBis: NACHT.von, kostenGrenze: MANDAT.betrag },
+    ausgang: { stichtag: MIN_1600, versionen: { Kopie: "ch09" }, quellen: { Wochenplan: "gelesen", Fahrzeuge: "gelesen", "Unterkünfte": "gelesen" } },
+  });
+  const ev = ereignisse((STORNO[hypothese] || STORNO.unbekannt).storno);
+  const verlauf = chronik(plan, ev);
+  const schritte = verlauf.map((s, i) => {
+    const e = ev[i];
+    return { i, zeit: e.zeit === "Di" ? "Di 15.12." : `Mo 14.12., ${e.zeit}`, art: e.art, option: e.option || null, text: TEXT[e.art] ? TEXT[e.art](vergleich, e, s) : "",
+      erhalten: s.erhalten, offen: s.offen, gescheitert: s.gescheitert, teil: s.teil, bereit: s.bereit, reprise: s.reprise, nachweis: s.nachweis,
+      geste: e.art === "bestaetigt" ? "Zusage erfasst" : "Weiter" };
+  });
+  return { dossierId: d.id, phase: d.phase, quellen: EREIGNISSE.map((x) => ({ ...x })), bedingungen: BEDINGUNGEN.map((b) => ({ ...b })), schritte, kopie: true, schreibt: false };
 }

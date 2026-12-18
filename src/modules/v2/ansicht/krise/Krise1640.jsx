@@ -11,7 +11,8 @@ import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { OPTIONEN } from "../kriseWelt.js";
 import { bild1640, STORNO } from "./uebung.js";
 import { kriseVollAn } from "./schalter.js";
-import { V2K_CSS } from "./stil.js";
+import { V2K_CSS, V2K_ZEIT_CSS } from "./stil.js";
+import { KriseChronik } from "./KriseChronik.jsx";
 
 const NAME = Object.fromEntries(OPTIONEN.map((o) => [o.id, o.text]));
 const name = (id) => NAME[id] || id;
@@ -71,7 +72,7 @@ export function Krise1640({ start = "unbekannt" } = {}) {
   const v = d.varianten.find((x) => x.id === d.hypothese);
   return (
     <section className="v2e" aria-label={tt("Entscheidung um 16:40")} data-anker="v2.krise.1640">
-      <V2Stil /><style>{V2K_CSS}</style>
+      <V2Stil /><style>{V2K_CSS + V2K_ZEIT_CSS}</style>
       <div className="v2e-karte v2e-neu" data-held="">
         <NeuMarke />
         <p className="v2e-ueber">{tt(`Szenarien · auf einer Kopie · ${d.zeit}`)}</p>
@@ -109,6 +110,7 @@ export function Krise1640({ start = "unbekannt" } = {}) {
         </div>
         {befehl ? <div className="v2k-befehl"><Befehl id={befehl} d={d} /></div> : null}
       </div>
+      <KriseChronik start={6} />
     </section>
   );
 }
