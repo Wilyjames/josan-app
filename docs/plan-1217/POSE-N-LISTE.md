@@ -23,7 +23,7 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 15 | reprise/planspiel2-kw-leser-1218 | ddaa7e6a87 | PLANSPIEL-2 | 6 lecteurs KW |
 | 16 | reprise/planspiel2-f43-1218 | 596332e33f | PLANSPIEL-2 | contenu dans 17 (ne pas fusionner seul) |
 | 17 | reprise/planspiel3-f43-1218 | e862459bef | PLANSPIEL-3 | garde commune _innen.js |
-| 18 | reprise/planspiel3-abdeckung-1218 | 12f3fdad8d | PLANSPIEL-3 | |
+| 18 | reprise/planspiel3-abdeckung-1218 | b89a76fbd4 | PLANSPIEL-3 | contient 15 (KW) + 16/17 (f43) |
 | 19 | reprise/p-liste-1218 | 3637b76e14 | P | liste suit KW + couche |
 | 20 | reprise/v2-mz-lotc-1218 | 48b34b50f5 | MZ | |
 | 21 | reprise/v2-mz-audit104-1218 | 6d32d6b8d7 | MZ | |
@@ -48,6 +48,9 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 40 | reprise/dossier-lage-umfang-fix-1218 | (à venir) | DOSSIER | après 4 (F49-3) |
 | 41 | reprise/dossier-g5-number-1218 | (à venir) | DOSSIER | après 11 (F49-4) |
 | 42 | reprise/c-probe-fix-1218 | (à venir) | C | après P-A 0e7fefbfbd (F49-1) |
+| 43 | reprise/quellen-compat-ios-1218 | 8c114b5dda | QUELLEN | garde compat-ios-build |
+| 44 | reprise/mz-ios-pdf-1218 | (à venir) | MZ | pdf.js worker + BroadcastChannel (peut-être pose m) |
+| 45 | reprise/planspiel2-nurselbst-1218 | (à venir) | PLANSPIEL-2 | M1–M9 |
 
 ## Compte 2
 Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie vert (c2-relecture 9e4af07e67 obligatoire dans la chaîne). Rouges ouverts c2 : chiffres-einsatz (useC2Quellen.js 143 lignes), t12 (ETAT-CIBLE chat_ereignis_1219), zeit (useC2Quellen hôte non nommé), pilot-173-174, maxalter-band-1219, sicht-1218 (pris par C2-ROUGES-POSE-N) ; warum-dossier-aus-1218 (F53) + warum-fahrten-1218 (F54) + ereignisse-r10-pglite (F55).
