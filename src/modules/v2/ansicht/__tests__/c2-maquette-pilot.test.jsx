@@ -16,7 +16,7 @@ import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
 import { V2PilotTor } from "src/modules/v2/ansicht/pilot/pilotHost.jsx";
 window.__zeigen = (drole) => {
-  const karte = { "concept:v2_pilot_1219": "an" };
+  const karte = { "concept:v2_pilot_1219": "an", "concept:v2_pilot_profil_1219": "an" };   // + carte « Pilot je Profil » (ProfilPilot, F10)
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte); akteurLeserSetzen(() => ({ drole }));
   if (window.__root) window.__root.unmount();
   window.__root = createRoot(document.getElementById("wurzel"));
@@ -50,16 +50,17 @@ describe("C2-MAQUETTE · V2Pilot (concept 17.3, 17.4) contre la maquette", () =>
       const breiter = await page.locator(`${Z} table`).evaluateAll((l) => l.map((t) => [t.getAttribute("data-tabelle"), Math.round(t.scrollWidth), Math.round(t.closest(".v2e-karte").clientWidth)]).filter(([, s, k]) => s > k));
       expect(breiter, `${wo} : tableau plus large que sa carte`).toEqual([]);
       if (breite < 600) {
-        expect(await page.locator(`${Z} table thead`).evaluateAll((l) => l.map((x) => getComputedStyle(x).display)), wo).toEqual(["none", "none"]);
+        expect(await page.locator(`${Z} table thead`).evaluateAll((l) => l.map((x) => getComputedStyle(x).display)), wo).toSatisfy((l) => l.length >= 2 && l.every((x) => x === "none"));
         expect(await page.locator(`${Z} table td[data-label]`).count()).toBeGreaterThan(0);
       }
+      expect(await page.locator(`${Z} [data-pilot=je-profil]`).count(), `${wo} : ProfilPilot monté`).toBe(1);
+      expect(await page.locator(`${Z} code`).count(), `${wo} : aucune clé en <code>`).toBe(0);
       expect(await pruefen(page, Z, { breite }), wo).toEqual([]);
       expect(await tastatur(page, Z), wo).toEqual([]);
-      const s = page.locator(`${Z} details summary`).first();
-      await s.focus(); await page.keyboard.press("Enter");
-      expect(await page.locator(`${Z} details`).first().evaluate((d) => d.open)).toBe(true);
+      for (const d of await page.locator(`${Z} details > summary`).all()) { await d.focus(); await page.keyboard.press("Enter"); }
+      expect(await page.locator(`${Z} details`).evaluateAll((l) => l.every((d) => d.open))).toBe(true);
       expect(await pruefen(page, Z, { breite }), `${wo} · volet ouvert`).toEqual([]);
-      expect(await page.locator(Z).innerText(), `${wo} : clés techniques à l'écran`).not.toMatch(/concept:|_12\d\d\b/);
+      expect(await page.locator(Z).innerText(), `${wo} : clés techniques à l'écran`).not.toMatch(/concept:|_12\d\d\b|\b12\d\d:/);
       expect(await page.locator(`${Z} code`).count()).toBe(0);
       expect(page.anfragen).toEqual([]);
       expect(page.fehler).toEqual([]);
