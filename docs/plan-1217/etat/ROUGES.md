@@ -10,6 +10,7 @@
 | 5 | hotfix-profil-1213-transversal-pglite | 3 fichiers des LOTS 47/48 (adminTuer.js, vernetzung/ich.js, wirkung/zugangTuer.js) lisent droles sans revue | revus : droit (setDroles, administration des Zugänge), identité de session, retour — aucune distribution ; ajoutés à l'instantané avec la raison | 21/21 · 21/21 |
 | 7 | a16c-ausfuehren-marken-1204-pglite (HÉRITÉ, hors liste des 6 ; rouge aussi sur pose-1217-j, vérifié) | 20261216400100 (ADAPT-JUMEAU-2, en prod) réécrit exprès « v.nr < 8 » en « v.nr < jumeau_nr_max(…) » dans netz_motor_ausfuehren ; le banc 1204 attend le corps de 201950 | 400100 sort du monde de ce banc (précédent : netz-signal-kanal-1204, netz-ende-fakten-1208 ; 400100 couvert par jumeau-server-1216-pglite) ; aucune assertion changée | 4/4 · 4/4 |
 | 8 | zwilling-katalog-1204-pglite (HÉRITÉ, rouge aussi sur pose-1217-j) | 20261216110200 (FIX-CHIFFRES, trigger de l'app sous hotfix:frist_eine_1216, écrit tagesbericht_ablaeufe) jamais inventoriée dans scripts/lib/netz-katalog-rejeu.mjs | ajoutée à INVENTAR, art « app » (la migration n'écrit aucune donnée ; l'instantané ④ était déjà vert, rien à régénérer) | 7/7 · 7/7 |
+| 9 | v2/zeit/__tests__/zeit.test.js « AUS = l'app identique » (demandé par la coordination le 18.12, sur la tête de pose-k) | la garde cherchait le TEXTE « modules/v2/ » (design.klassen-existieren lit stil.js par chemin) et ne voyait pas les imports relatifs des hôtes | vraies instructions import/from/import() résolues, hors __tests__, liste EXPLICITE hôte → cibles (8 hôtes, dont tagesbericht/index.js pour V2-MZ) ; sonde non listée → rouge | 33/33 · 33/33 (tête et tête + v2-mz-1218) |
 | 6 | audit2-f2-kein-nacktes-lazy | PlanspielVues.jsx (O6, 15.12) appelait React.lazy nu (pas de filet de chunk) | faul(…, { still: true }) (même fallback null) ; vues-1215 admet FaulerBildschirm.jsx (déjà dans l'entrée) | 6/6 · 6/6 ; vues-1215 16/16 · 16/16 |
 
 Commits : d7db601e73 (1-4), (5), 6e53cc698e (6), 4a91a82c3b (7), 94a848ee8d (8). Build factice : rc 0, 139 assets, 0 hôte.
@@ -20,8 +21,8 @@ Commits : d7db601e73 (1-4), (5), 6e53cc698e (6), 4a91a82c3b (7), 94a848ee8d (8).
 - Contrôle : grep -E 'failed|:: *$' ; build factice rc 0, 139 assets, 0 hôte.
 - Aucune migration delta : rien à poser en base.
 
-## PRÉSENT
-Rapport « ROUGES LOT 1 PRÊT » envoyé à la coordination.
+## PRÉSENT (18.12 ~16:15 UTC)
+origin/reprise/pose-1217-k @ 533fe87f9c fusionnée (sans conflit) ; correction 9 @ e4ba96d431 ; build 142 assets, 0 hôte. Les 11 fichiers des corrections (+ vertretung-pglite) relancés sur la tête, UTC puis Berlin (scratchpad n-utc.txt / n-ber.txt).
 
 ## FUTUR
-Rien (attente de la coordination).
+« ROUGES LOT 1 PRÊT » dès vert ; puis banc large 154+ sur la tête, rapport à part.
