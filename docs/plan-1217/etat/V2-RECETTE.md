@@ -21,6 +21,7 @@ Mis à jour : 18.12.2026 ~16:40 UTC (17:40 Berlin) — horloge de la machine
 ## PRÉSENT — REJEU FINAL sur la pose k EN PROD (84201a787f) : VERT · branche reprise/v2-recette-final-1218
 - Série recette-lauf (86 fichiers par fuseau : 85 V2 dont les *.test.jsx, + hf1) : UTC 1364/1364, Berlin 1364/1364, lignes identiques ; aucun rouge hors grille (keine-paie 164/164, zeit.test 33/33 désormais verts).
 - Grille 68/68 vert ; R34 (r34-ecrans 19/19, r34-maquette 9/9) ; R33 (r33-recette-pglite 4/4). RECETTE.md, geprueft.gen.js (68 cas @84201a787f) et REGISTRE régénérés ; registre --check à jour ; build factice 142 assets, 0 hôte.
+- Registre : défauts de registre.mjs = prod origin/reprise/pose-1217-k (84201a787f), intégration origin/reprise/pose-1217-l (50c8988d65) ; régénéré, --check à jour ; registre-1217 6/6 et registre-recette-1218 8/8 UTC + Berlin.
 - R7 staging : exécuté par la coordination (commande, variables et comptes de TEST envoyés le 18.12 19:00) ; résultats attendus pour lever R16/R18/R20/R35.
 
 ## PRÉSENT — LOT 3c (harnais Chromium, PRIORITAIRE) : branche reprise/v2-recette3c-1218 depuis origin/reprise/pose-1217-k @ 77a4fd9070
