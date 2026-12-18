@@ -487,6 +487,276 @@
      9540,
      9580,
      "meldeEntfernt (suite) : impact du retrait (covoiturage, Unterkunft, matériel du jour, LN ouvert ; schichtAenderungsImpakt), trace aus_schicht_entfernt (entferntMitMaId), toast des conséquences ; commentaires U0.2/U6.5 (la règle vit dans darfEingeplantWerden)"
+    ],
+    [
+     9581,
+     9611,
+     "commentaires U6.5 (décision sortie dans zellenEntscheidung) et E6 (simulation interceptée au point d'écriture unique setP, sans notificateur ni dépôt) ; simAn : empile une action dans simulationAnlegen (auteur, validité 7 jours)"
+    ],
+    [
+     9612,
+     9664,
+     "zuweisNotifFreigeben : rend la clé de pose de l'effectif si le nom ne tient plus aucune autre ligne du Kasten ce jour ; zellePruefen : essai à blanc de la porte (monatUrteil sans toast, double ligne dans la Schicht, zellenEntscheidung avec tuer et fin de nuit, arbzgZelle) — rend le motif sous le champ"
+    ],
+    [
+     9665,
+     9790,
+     "setP (point d'écriture unique d'une cellule) : mois clos et double ligne refusés ; en simulation, affectation/fonction empilées (vorher = occupant) ; zellenEntscheidung + arbzgZelle (refus nommé) ; empfaengerWechsel : le partant d'abord (meldeEntfernt avec motif entzugGrund), clé rendue ; trace schicht_entfernt ; nouveaux destinataires par id effectif (zuweisungStill, dédup) ; empfaengerSpur ; trace schicht_zugewiesen ; Kontingent (toast) ; écriture par mut ou mutAuto (colonne Auto)"
+    ],
+    [
+     9791,
+     9848,
+     "commentaires (nameEntgangen remplacé par NamensWahl ; la corbeille laisse sa trace) ; delP : mois clos / Zwilling refusés, personne effective, garde des cases confirmées (schutzTorP), meldeEntfernt, trace schicht_entfernt (quelle corbeille), cellule vidée par mut, seules les dernières lignes vides retirées (jamais de splice au milieu : conf2 par position)"
+    ],
+    [
+     9849,
+     9880,
+     "matériel du jour : matTagVon, addMat (mutMat), setMat (mois clos avant la cloche, « Material geplant » au Materialwirt, nom unifié par l'inventaire, matNormalisieren : boxen seulement pour ATWS) ; delMat : boîte qui nomme l'article et la quantité"
+    ],
+    [
+     9881,
+     9884,
+     "delMat (suite) : confirmation, poste noté pour Übertragen, retrait par mutMat seulement si la ligne est encore la même (sinon toast « Plan geändert »)"
+    ],
+    [
+     9885,
+     9935,
+     "renderKasten (en-tête du Kasten ouvert) : nom éditable (StabilesFeld, readOnly si lecture seule ou Kasten verrouillé, titelFokus/titelSitzt/setTitle), étendue des jours, Eigentum (BaustelleEigentum → setKastenEigentum, verrou du 1er jour actif), présence PlanPraesenz, jeton « Stellungnahme offen » (concernés, jamais fautifs)"
+    ],
+    [
+     9936,
+     9992,
+     "en-tête (suite) : AushangWarnung par personne effective (avertit, ne bloque pas), jeton Unterkunft de la Baustelle (unterkunftFuerBaustelle) ; boutons Zwilling / fertig, Postfach, Duplizieren (dupB), supprimer ligne ou Baustelle (delB, état « wird gelöscht »), mention lecture seule, BearbeitetGerade"
+    ],
+    [
+     9993,
+     10022,
+     "bandeaux : Besondere Anforderungen (setHinweise par onCommit, verrou kastenUrteil), adresse (setAddr + adresseHinweis), Rechnungs-Nr. (verrou des jours clos, puce « même facture ailleurs » pro-rata), StellungnahmeBanner, matériel dehors par QR (rouge si en retard)"
+    ],
+    [
+     10023,
+     10063,
+     "puces des jours (toggleDay), outils de Schicht (＋ F/S/N, rund um die Uhr, Soll), Kasten vide, « Nur dieser Tag » ; par jour : couleur du statut, lacunes de la Schicht (schichtLuecken) et marques « Kein Material nötig » / « Ohne Fahrzeug » (setMarke)"
+    ],
+    [
+     10064,
+     10083,
+     "en-tête du jour : Tag duplizieren (dupOeffnen), Zwilling du jour, Übertragen (compte des changements frais, désactivé sans autre jour)"
+    ],
+    [
+     10084,
+     10180,
+     "Schicht-Bereitschaft : personnes effectives (confirmé, motif de la porte tuer, absent, certificat expiré, doublon), Auto / covoiturage, Unterkunft (hausStufeSeau), heures avant le début, matériel en problème, remplaçants passant la porte pour la fonction à tenir (sans Büro), places libres ; schichtBereitschaft → puce avec les points ouverts et leurs solutions"
+    ],
+    [
+     10181,
+     10187,
+     "puce Bereitschaft (couleur et mot de l'étape, % de préparation)"
+    ],
+    [
+     10188,
+     10230,
+     "Abschluss-Ampel du jour passé : seulement si le jour est passé (auditFix1208An : jour ISO < aujourd'hui), personnes déclarées ; format de l'Uhrzeit, Ist-Zeit exigée de chaque personne à partir de ISTZEIT_PFLICHT_AB (table ist), matériel encore dehors (statut manuel ou materialPlanStatus) ; abschlussAmpel → puce avec points ouverts"
+    ],
+    [
+     10231,
+     10231,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     10232,
+     10237,
+     "champ Uhrzeit étiqueté (k2-feld, GeduldigesFeld, bord rouge si format faux)"
+    ],
+    [
+     10238,
+     10238,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     10239,
+     10248,
+     "Uhrzeit (focus/blur, contrôle du mois monatUrteil, setDay) ; Kunde par NamensWahl (saisie libre, refus si mois clos, kundeMerken) ; A-Nr."
+    ],
+    [
+     10249,
+     10274,
+     "Team vom Vortag (teamVomVortag, rien n'est écrasé), KastenSipla ; bouton Assistent : nombre de candidats de befundFor, propositions applicables de planVorschlaege, compte des personnes bloquées par la porte à côté du zéro"
+    ],
+    [
+     10275,
+     10291,
+     "numéros de facturation : Projekt-Nr. (tous clients) + EinsatzProjektChip, Share-ID et SAP-Nr. (FWD), chacun par setDay sous monatUrteil"
+    ],
+    [
+     10292,
+     10343,
+     "bande Zusatz de la cellule : zusatzZusammenfassen compte les badges (kritisch, fremd, Einweisung offen, zu klären, Kontakte, Notizen), ancres wochenplan.zelle.zusatz*, bouton Schicht-Details (setZDetail)"
+    ],
+    [
+     10344,
+     10380,
+     "panneau Assistent ouvert (freiOpen[d]) : fonction ouverte, befund, candidats, occupés du jour, Verfügbarkeit, Sakra présent (teamHatSakra hors Sakra excusés), autos, postes tenus"
+    ],
+    [
+     10381,
+     10381,
+     "paie : B — non lue (taux horaire / coût de main-d'œuvre de la personne, laissé à B)"
+    ],
+    [
+     10382,
+     10420,
+     "noms écartés par la porte (gesperrt) et reculés par le titre (nachgereiht) repris du Befund ; « nicht frei » : six premiers occupés/absents/nein, motif d'absence pris à la porte (tuerFuerName, SPERRE.ABWESEND, sperrText), repli traduit"
+    ],
+    [
+     10421,
+     10453,
+     "pastilles par candidat : ohne Schein (nachgereiht), distance de la matrice (geschätzt/gemessen, U4.3), Nähe (naeheVon) ; noteStufe, certificats expirés, ArbZG (arbzgHinweise, clé namensSchluessel)"
+    ],
+    [
+     10454,
+     10454,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     10455,
+     10479,
+     "charge de la semaine et du mois (fmtH), étoile ancienne qui ne compte plus, ⚠ Zert., ⚠ ArbZG, Führerschein (abgelaufen / kein), auto firma/privat/keins (Fuhrpark libre), candidat Sakra quand l'équipe en manque"
+    ],
+    [
+     10480,
+     10515,
+     "style de planification (planStil, stilText sous le seuil), planVorschlaege ; AssistentPanel : Kasten, client, date, propositions, candidats, gesperrt/nachgereiht, fonction choisie (assistFn), porte tuerFuerName + sperrText, gestes einplanen / vorschlagAnwenden / ablehnungMerken (rien n'écrit sans la porte) ; kopfExtra : puce Sakra ok / kein Sakra"
+    ],
+    [
+     10516,
+     10518,
+     "paie : B — non lue (taux horaire / coût de main-d'œuvre de la personne, laissé à B)"
+    ],
+    [
+     10519,
+     10533,
+     "commentaire : coût du jour avec ses trous (U5.1/U5.4), même périmètre que la puce voisine"
+    ],
+    [
+     10534,
+     10534,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     10535,
+     10573,
+     "coût du jour affiché comme fait (wfakt) : montant ou « unbekannt », ce qui manque nommé (ohne …), carburant partagé par occupant (fahrtKostenTeilen refuse de diviser sans occupants), somme des trajets avec son état (streckenSumme, lageText)"
+    ],
+    [
+     10574,
+     10579,
+     "puces autos / postes tenus (ancre einsatzleiter-plan-material-auto), FgSchichtIndikator (Fahrgemeinschaften et propositions), véhicules libres du Fuhrpark"
+    ],
+    [
+     10580,
+     10625,
+     "ligne des critères ; effet réel de la stratégie : compare les dix premiers du classement de base et du classement pondéré (kandidatenBefund, VU_KANDIDATEN) et dit « unverändert / geändert » avec le bon motif (pas de données, ou changement après le 10e rang)"
+    ],
+    [
+     10626,
+     10667,
+     "deux classements côte à côte (U2.4) : bascheVergleich — Platzwechsel, anciennes étoiles posées, couverture par événements de notation, dimension coupée si couverture trop faible"
+    ],
+    [
+     10668,
+     10679,
+     "ligne Schein für la fonction : nachgereiht, Scheine expirés, aucun Schein déposé, Nachweise non lus"
+    ],
+    [
+     10680,
+     10715,
+     "ventilation des verrous (CODE_WORT par code, ohne Grund, noms avec motif sperrText) ; liste « Nicht verfügbar » (schon eingeplant…) avec Nähe ; fin du panneau"
+    ],
+    [
+     10716,
+     10721,
+     "logistique : Treffpunkt et Ansprechpartner (GeduldigesFeld, monatUrteil, setDay)"
+    ],
+    [
+     10722,
+     10743,
+     "tableau d'équipe, en-tête : Funktion, Gemeldet als, Abgerechnet als ; compteur « loin sans logement » (personne effective, hausStufeVon + hausStufeSeau == fall, chantier du jour) ; compteur « pas de Fahrgemeinschaft » (maFgStatusAm nicht_organisiert)"
+    ],
+    [
+     10744,
+     10780,
+     "ligne d'équipe : visible si zeileSichtbarAmTag ; personne effective (effektiveZelle) pour absence, doublon du jour, certificats, ArbZG ; couleur de Bestätigung sur le nom effectif (abgerechnet si rempli), nichtGesendet, uhrzeitMarke ; commentaire de l'ancre du choix de fonction (K16)"
+    ],
+    [
+     10781,
+     10794,
+     "choix de fonction : JosanWahl avec ancre k2-funktion et attributs jour/Kasten/ligne/personne/chantier/incomplet, valeur funktionAnzeige, setP funktion ; liste FUNKTIONEN ; commentaire Doppelfunktionen"
+    ],
+    [
+     10795,
+     10795,
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+    ],
+    [
+     10796,
+     10823,
+     "paires combinées (kombiOptionen à la date du jour, kombiLabel) : la valeur reste « fonction / seconde », le code combiné n'entre jamais dans la cellule ; commentaire namenEintraege"
+    ],
+    [
+     10824,
+     10846,
+     "cellules de noms Gemeldet als / Abgerechnet als (NamensWahl, ancres k2-gemeldet / k2-abgerechnet, couleur de Bestätigung sur le nom effectif, zellePruefen, setP, puces Auslastung / Ruhezeit / Note, uhrzeitMarke, supprimer la ligne, NichtGesendetMarke, ZuvorBestaetigtMarke)"
+    ],
+    [
+     10847,
+     10906,
+     "colonne Unterkunft : quatre états (hausStufeVon : fehlt, Prüfung, andere Baustelle, nicht notwendig), infobulle complète (logement, période, Baustelle, fin de contrat via vertragsHinweis et ukRegeln.vertragWarnTage) ; lignes 10892-10905 conservées vides (JosanWahl retiré), puce d'état ua.chip"
+    ],
+    [
+     10907,
+     10932,
+     "logement d'une autre Baustelle écrit en clair ; signal Tankgeld / Unterkunft prüfen (tankSignalVon) avec la raison courte sous le repère"
+    ],
+    [
+     10933,
+     10946,
+     "case Auto étiquetée (kannAuto), jeton de Fahrgemeinschaft fgChipVon ; supprimer la ligne du jour (delP)"
+    ],
+    [
+     10947,
+     10998,
+     "+ Mitarbeiter (addP), WirkungVorab ; tiroir Befund de l'équipe déjà là : schichtBefund → befundAnsicht, sections verboten / warnung / datenlage avec compte et points (sperrText, fix)"
+    ],
+    [
+     10999,
+     11060,
+     "table Material du jour : nom (NamensWahl, matUrteil), Menge (zahlUrteil), légende Box pour ATWS, Einheit, Box seulement ATWS (vide sinon, pas 0), règle bleibt / jeden Tag neu, statut manuel ou automatique (materialPlanStatus, QR), Standort, supprimer, « nicht im Bestand », LagerWarnung ; + Material (addMat)"
+    ],
+    [
+     11061,
+     11069,
+     "pied du jour : statut de la Schicht (désactivé en lecture seule, setDay status)"
+    ],
+    [
+     11070,
+     11070,
+     "paie : B — non lue (statut payé / non payé, case de paie : laissé à B)"
+    ],
+    [
+     11071,
+     11074,
+     "case kr et cases ln / re (setDay, gel en lecture seule sous auditFix1208An)"
+    ],
+    [
+     11075,
+     11075,
+     "paie : B — non lue (statut payé / non payé, case de paie : laissé à B)"
+    ],
+    [
+     11076,
+     11080,
+     "fin du jour ; carburant et Tankbelege du chantier en lecture seule (début)"
     ]
    ]
   },
