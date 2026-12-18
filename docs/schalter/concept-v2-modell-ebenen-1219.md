@@ -6,6 +6,7 @@
 **Profil** : kein Bildschirm — alle Profile des Büros über die künftigen V2-Hosts; die Anzeige „Warum?" bleibt beim Bildschirm `ansicht/warum` (Konto 1) und läuft über den Rechtefilter der V2 (`src/modules/v2/anschluss/sicht.js`).
 
 **Rückweg** : clé absente ou ≠ "an" → aucun hôte n'appelle les moteurs ; `dossier/index.js` et `modell/index.js` ne les réexportent pas → app identique à l'octet (banc `modell/__tests__/schalter-ebenen-1219.test.js`).
+En base : rien n'est écrit, aucune migration ni table — après l'arrêt de la clé, rien ne reste et rien n'est à défaire.
 
 ## Ce que la clé ouvre
 - **Concept 5.1 · `modell/ebenen.js`** : les 14 niveaux du tableau 5.1 (identité, faits, relation, moteur V2 qui tient la règle) ;

@@ -29,7 +29,8 @@ Clé AUS, absente ou carte illisible : `geldAuftragLesen` rend `{ aus: true }` *
 
 ## Rückweg
 
-Remettre la clé à « aus » (`read_from["concept:v2_events_factures_1219"] = "aus"`) : rien n'a été écrit, rien n'est à défaire.
+**Rückweg** : Remettre la clé à « aus » (`read_from["concept:v2_events_factures_1219"] = "aus"`) : rien n'a été écrit, rien n'est à défaire.
 Retrait complet : supprimer `src/modules/v2/propagation/geldAuftrag.js` et son banc.
+Clé AUS : `geldAuftragLesen` rend `{ aus: true }` sans toucher le client, app identique à l'octet (banc). En base : SELECT seul, aucune migration — rien ne reste.
 
 Banc : `src/modules/v2/propagation/__tests__/events-factures-1219.test.js`. Complète R10 (COORDINATION 1, `reprise/v2-terrain-r10-1218`, sans doublon).

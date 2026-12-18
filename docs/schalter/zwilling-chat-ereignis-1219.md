@@ -13,6 +13,7 @@ das die Problem-Meldungen sieht (Regel „problem_gemeldet“, Thema „problem�
 **Rückweg** : clé absente ou ≠ "an" → le poste ne bâtit rien et n'appelle rien ; le serveur répond « Unbekanntes Ereignis »
 (22023) à `chat_problem`, comme avant. Retour complet : l'inverse rend les corps de `20261213170000` ; les faits déjà écrits
 restent (rien n'est effacé).
+Côté app : rien n'est monté, app identique à l'octet.
 
 ## Ce que fait la clé
 - Source : la file existante « problem_gemeldet » (`zwillingRegler/q2/chatProblem.js`, `problemGemeldetQuelle`) — message
