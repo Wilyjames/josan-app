@@ -4012,6 +4012,16 @@
    "fiche": "docs/schalter/hotfix-alt-weg-1217.md",
    "migration": "20261217201900_alt_ablaeufe_weg.sql",
    "bemerkung": "18.12 (B, LOT 53, garde T12) : lue par 20261217201900_alt_ablaeufe_weg.sql (K8, pose 1217-j). Prod : \"an\" (posée le 17.12 au soir par la coordination, REPRISE §00.3). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:wirkung_lohn_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-wirkung-1217.md",
+   "migration": "20261217202300_vernetzung_lohn.sql",
+   "bemerkung": "18.12 (B, LOT 54 « Lohn reliée ») : garde du domaine lohn, lue par 20261217202300_vernetzung_lohn.sql (public.vernetzung_wirkung_an, EN PLUS de concept:vernetzung_1217 et vernetzung:ausfuehrer_1217 ; vernetzung_stufe lève le plafond 0 de la paie) et par le client (src/lib/vernetzung/lauf.js, stufe.js, ereignis.js). Aucun calcul de paie touché. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS)."
   }
  ]
 }

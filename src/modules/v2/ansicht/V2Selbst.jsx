@@ -84,6 +84,7 @@ function Inhalt({ porten, nurLesen }) {
 
 /** `porten` : bancs (sinon les portes de la page). Clé AUS : null, aucune lecture. */
 export function V2Selbst({ porten = null, nurLesen = false } = {}) {
-  if (!v2SelbstAn()) return null;
+  if (!v2SelbstAn()) return null; if (selbstFaelleAn()) return <SelbstFaelle porten={porten} nurLesen={nurLesen} />;   /* V2-SELBST (concept:v2_selbst_faelle_1217 ; AUS : la suite telle quelle) */
   return <Inhalt porten={porten} nurLesen={nurLesen} />;
 }
+import { selbstFaelleAn } from "./selbst/schalter.js"; import { SelbstFaelle } from "./selbst/SelbstFaelle.jsx";   // V2-SELBST (fenêtre V2-SELBST, 18.12) — import en bas

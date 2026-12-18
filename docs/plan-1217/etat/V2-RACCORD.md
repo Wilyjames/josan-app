@@ -33,9 +33,46 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   Générés à jour (fichen-index, manifest, echtzeit, rassembler --check 0), git status vide. Build factice rc 0, 139 assets, 0 hôte.
   Aucune migration, aucun fichier interdit (App.jsx, AssistentFrage, paie, woche.js, ansicht/** : intouchés).
 
+- LOT 4 (écrans sur données réelles) PRÊT @ b69249ce32, branche reprise/v2-raccord-ecrans-1218 (depuis pose-1217-k 6ac04942a6).
+  anschluss/appStand.js (le relais du Wochenplan dépose weeks/sd/verf/antraege/qualis/week ; clé AUS : rien), echt.js (moteurs V2
+  sur la semaine lue), QuellenBand.jsx (bandeau des sources au lieu de « Kopie »), EchtAnsicht.jsx (Lage useV2Verdikte, EchtWochenplan,
+  EchtDossier = Doppelbelegungen réelles, EchtVergleich P0/P1 + Verstärkung fictive, EchtKrise). Écrans de v2/ansicht : lignes
+  existantes complétées (Teile, V2LageKopf, V2WochenplanBand, V2Dossier, V2Vergleich, V2Krise, planHost), 0 ligne ajoutée.
+  Limite : juges de la maison (qualifikationFuer, abwesenheitAm) non injectés (chaîne paie) → Qualifikationen/Abwesenheiten
+  « nicht gelesen » → aucun « bereit » réel ; Fahrzeug/Unterkunft/Material/Büro/Katalog non passés au relais → dit à l'écran.
+  Tests UTC + Berlin : ecrans-echt-1218 20/20, ecrans-echt-1218-chromium 4/4, ecrans-172-1217-chromium 4/4, ecrans-172 24/24,
+  vergleich-1217 15/15, krise-selbst 22/22, anschluss-lesen 19/19, neuberechnen 18/18, registre 6/6, keine-paie 127/127.
+  Captures : docs/v2-1217/ecrans/captures-echt (20). Build factice rc 0, 139 assets, 0 hôte. Générés à jour.
+
+- LOT 5 (12.3 + 15.3), branche reprise/v2-raccord-l5-1218 (depuis 5e018910da).
+  12.3 : anschluss/signale.js (pur : verdict personal « nicht möglich » → événement nicht_verfuegbar → dossier → signaleBilden →
+  lignes « Meine Signale » canal still, sans nom ni motif) ; signaleTor.js `v2MeineSignale` ; porte EXISTANTE SIGNALE
+  (signale1216/anbindung.js `meinZwillingSignale`, ligne de retour complétée + import sur ligne existante) ; clé
+  concept:v2_signale_1218 AUS → []. Aucun envoi : ni Push, ni son, ni écriture.
+  15.3 : anschluss/assistent.js domaine Josan « v2_verdikte » (vue plan, lecture, cadre T-D antwortRahmen, ausgefuehrt false,
+  limites dites) ; porte wissen/stellen.js `aktiveDomaenen` complétée par v2DomaeneDazu ; clé concept:v2_assistent_1218 AUS →
+  même liste (même objet). AssistentFrage.jsx, MeinZwilling.jsx, App.jsx : intouchés. Fiches + fichenIndex (script), REGISTRE régénéré.
+  Tests UTC + Berlin : lot5-signale-assistent-1218 17/17, anbindung-1216 7/7, signalPlan-1216 43/43, katalog-ziel-1214 6/6,
+  keine-paie 130/130, jumeau-fonctions-1216 20/20, wissen gruppe-betrieb 102/102, kaufmaennisch 78/78, ressourcen 123/123,
+  eine-skala 6/6, anschluss-lesen 19/19, neuberechnen 18/18, registre 6/6, ecrans-echt-1218 20/20.
+  Rouge PRÉEXISTANT hors périmètre : hotfix-profil-1213-transversal-pglite 1 failed/21 (garde « droles » : adminTuer.js,
+  vernetzung/ich.js, zugangTuer.js — fichiers de la base, non touchés). Build factice rc 0, 139 assets, 0 hôte.
+
+- 18.12 15:44 : reçu (en retard) « LOT 4b avant LOT 6 » ; LOT 6 (ee056bbba6) et LOT 7 (b4d6821fb0) déjà livrés, signalés.
+- LOT 4b parties 1–2, branche reprise/v2-raccord-juges-1218 (depuis pose-1217-k 0879ecaa5a) : anschluss/juges/ — qualifikationAm,
+  abwesendAm (oui/non, jamais le motif), inSchulungAm, sans paie (briques pures funktionen/scheinTitel/sipo425/abwesenheit-regeln/format/
+  dates), table FUNKTION_SCHEIN recopiée + gardée contre le texte source ; 55 cas d'équivalence à attendus explicites (_faelle.js :
+  Q01–Q22, A01–A24, S01–S09) ; RICHTER_OHNE_LOHN injecté dans echtLesen → Qualifikationen/Abwesenheiten « gelesen ».
+  « bereit » encore impossible : Mitarbeiter-Dokumente (maPlanbar) et Schulungen (données hors hôte) ; bandeau + Krise + Josan le disent.
+  registre.mjs : sous-dossiers ansicht/<x>/schalter.js → une fonction (ansicht/selbst de V2-SELBST).
+  Tests UTC + Berlin : juges 58/58, ecrans-echt 21/21, ecrans-echt chromium 4/4, lot5 17/17, anschluss-lesen 19/19, registre 6/6.
+  Rouge PRÉEXISTANT : keine-paie × ansicht/selbst/porten.js (V2-SELBST cd0f8379ba → modules/lohn/lohnGruppeQuelle.js…).
+  Build rc 0, 139 assets, 0 hôte.
+
 ## PRÉSENT
-- Les 3 lots sont livrés ; en attente de la coordination.
+- LOT 4b partie 3 (relais Fahrzeuge/Unterkunft/Material/Büro/Katalog) : recherche des hôtes qui tiennent ces données.
 
 ## FUTUR
-- Raccorder les écrans (fenêtre V2, une ligne signalée par écran) : `datenWahl({ fiktiv: () => eingabe(sz), echt: () => anschlussLesen(état, opt).eingabe })`,
-  verdicts passés par `mitDatenstand(v, a, domaines)` ; puis registre régénéré à chaque pose (`--integration`/`--prod` à jour).
+- LOT 6 convergence (écrans, Selbst, MZ, Terrain → anschluss) ; LOT 7 performance 16.4 (progression, interruption, p50/p95).
+- Si la coordination le veut : rendre Qualifikationen/Abwesenheiten lisibles sans la paie (juges purs ou lecture serveur), et passer
+  Fuhrpark/Unterkunft/Material au relais (hôte hors v2 → ligne complétée), pour que « bereit » devienne possible.

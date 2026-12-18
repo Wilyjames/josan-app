@@ -1,0 +1,40 @@
+# État · fenêtre V2-TERRAIN (plan 1217, §10.5 « Terrain et téléphone », trou T3 de C26)
+
+Session : session_016ocQJYgVBEMd5JFNBmfmKA · branche reprise/v2-terrain-1218 (depuis reprise/pose-1217-k @ 76c59a76b5)
+Clé : concept:v2_ecran_terrain_1217 (AUS = octet) · code : src/modules/v2/ansicht/terrain/**
+
+## Lecture faite
+- REPRISE-PROMPT §00, §1, §2bis ; concept 1.3, 10.1–10.7, 11.3, 12.3 ; MAQUETTE.md ; CONTRAT.md.
+- App MA : ma-design/MaHeute.jsx (Heute), bestaetigung/{logic,hooks}.js (circuit de confirmation versionné, useBestaetigung, lecture seule),
+  lib/storage.js ausstehendeSchreibungen (file hors ligne) ; v2/ansicht (Teile, tranche172, V2LageKopf), v2/anschluss (datenWahl, useV2Verdikte).
+
+## Décisions
+- MA : hôte Heute (ma-design/MaHeute.jsx), ligne `const held = …` complétée + import sur la dernière ligne (voie C22).
+  Source réelle : useBestaetigung (même requête que le Plan) — lecture seule ; les gestes = ouvrir la Schicht (q.onSchicht, existant).
+- Leitung : hôte Leitstand.jsx ligne 343 (déjà hôte de V2LageKopf), cartes du jour, mêmes ids que la Lage (useV2Verdikte).
+- Aucun envoi, aucune notification, aucune affectation.
+
+## Avancement
+- 15:3x : lecture, choix des hôtes.
+- 16:xx : **LOT 1 PRÊT** — rapport docs/plan-1217/v2-terrain/RAPPORT.md, captures docs/plan-1217/v2-terrain/captures/ (20).
+  Hôtes : MaHeute.jsx (ligne held + import sur la ligne DeinStand), Leitstand.jsx (ligne du rendu + import), planHost.jsx (idem),
+  design.klassen-existieren (ligne des feuilles V2). Aucune ligne ajoutée. Aucun envoi, aucune notification, aucune migration.
+- Tests (un fichier à la fois, --maxWorkers=1, contrôle grep -E 'failed|:: *$' vide) UTC ET Berlin :
+  terrain-1218 22/22 · terrain-1218-chromium 4/4 · ecrans-172-1217 24/24 · design.klassen-existieren 7/7 · k2 mein-zwilling-ma 14/14 ·
+  hotfix5 dein-stand 13/13 · heute-ordre 2/2 · l5 gespraech-termin-2-client 17/17 · mq2-heute-lage 3/3 · heute-aufgaben-palette 7/7 ·
+  selbst-faelle-1217 28/28 · krise-selbst-1217 22/22 · vergleich-1217 15/15.
+- Build factice : 139 assets, 0 hôte.
+- Rouge PRÉ-EXISTANT (pas de ce lot) : v2/zeit zeit.test.js « AUS = l'app identique » (design.klassen-existieren cite déjà src/modules/v2/ansicht/stil.js à la base 76c59a76b5) → ROUGES (T1). Hôtes à admettre dans sa liste : MaHeute.jsx, Leitstand.jsx, planHost.jsx.
+- Incident : 20 lignes de src/lib/woche.js lues par erreur (exploration) ; rien utilisé ni modifié.
+
+## LOT 2 (branche reprise/v2-terrain-2-1218, depuis reprise/v2-raccord-juges-1218 @ fa7091f9f8 + v2-terrain-1218)
+- Jours d'absence ACCORDÉE retirés des Meldungen (« Antwort erwartet » et autres) : maEcht `ohneAbwesenheit`, juge `abwesendAm`
+  (v2/anschluss/juges, sans paie, jamais le motif). Anträge = `antraegeH` déjà lus par Heute (A2-ma-15), passés au relais sur la
+  MÊME ligne `held` de MaHeute.jsx (0 ligne ajoutée). Non lus (null) ou « nicht gelesen » → rien retiré. woche.js ni lu ni importé ici.
+- Conflit fichenIndex.json à la fusion : theirs + régénéré par script.
+- Banc ecrans-echt-1218 (V2-RACCORD) exige Leitstand.jsx À L'OCTET : Leitstand.jsx rendu à la base ; les cartes de la Lage passent
+  par V2LageKopf.jsx (ligne `return <Inhalt …/>` + ligne d'import complétées, 0 ligne ajoutée) — elles suivent aussi la clé de la Lage.
+  ⚠ pose k : le LOT 1 (4d78445f03) modifiait Leitstand.jsx → rouge ecrans-echt-1218 si fusionné avec LOT 4b ; LE LOT 2 LE REMPLACE.
+- **LOT 2 PRÊT** — tests UTC ET Berlin (contrôle grep vide) : terrain-1218 23/23 · terrain chromium 4/4 · juges-ohne-lohn · ecrans-echt-1218 21/21 ·
+  ecrans-echt-1218-chromium 4/4 · lot5-signale-assistent · ecrans-172 24/24 + chromium 4/4 · design.klassen 7/7 · k2 14/14 · dein-stand 13/13 ·
+  heute-ordre 2/2 · gespraech-termin-2 17/17 · mq2-heute-lage 3/3 · heute-aufgaben-palette 7/7. Build 139 assets, 0 hôte. Générés : rien à régénérer.

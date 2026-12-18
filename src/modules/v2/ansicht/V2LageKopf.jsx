@@ -14,13 +14,13 @@ import { v2LageAn, v2DossierAn } from "./schalter.js";
 import { lageKopf } from "./lageKopf.js";
 import { referenzVerdikte, verdikteZaehlen } from "./tranche172.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktBlock } from "./Teile.jsx";
-import { V2Dossier } from "./V2Dossier.jsx";
+import { V2Dossier } from "./V2Dossier.jsx"; import { v2TerrainLeitungDazu } from "./terrain/V2TerrainLeitung.jsx"; import { useV2Verdikte } from "../anschluss/EchtAnsicht.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
 function Inhalt({ daten, faelle, heute, onGehZu }) {
   const [dossier, setDossier] = useState(false);
   const r = useMemo(() => { try { return leitstandRechnen(daten, faelle || [], heute, "woche"); } catch { return null; } }, [daten, faelle, heute]);
   const k = useMemo(() => lageKopf(r ? r.kette : null), [r]);
-  const verdikte = useMemo(() => referenzVerdikte(), []);
+  const verdikte = useV2Verdikte(referenzVerdikte);
   const dossierAn = v2DossierAn();
   return (
     <section className="v2e" aria-label={tt("Lage · noch zu klären")} data-anker="v2.lage.kopf">
@@ -39,7 +39,7 @@ function Inhalt({ daten, faelle, heute, onGehZu }) {
           </div>
         </div>
         <details data-v2-verdikte="">
-          <summary>{tt("Einsätze auf der Kopie")}: {tt(verdikteZaehlen(verdikte))}</summary>
+          <summary>{tt(v2EchteDatenAn() ? "Einsätze dieser Woche" : "Einsätze auf der Kopie")}: {tt(verdikteZaehlen(verdikte))}</summary>
           <div className="v2e-stapel">
             <KopieBand />
             {verdikte.map((v) => <VerdiktBlock key={v.id} v={v} titel={`${tt("Baustelle")} ${v.baustelle} · ${v.tag} · ${tt(v.team)}`} />)}
@@ -55,5 +55,5 @@ function Inhalt({ daten, faelle, heute, onGehZu }) {
 /** Monté au-dessus de la Lage. Clé AUS : null, rien n'est calculé. */
 export function V2LageKopf(p) {
   if (!v2LageAn()) return null;
-  return <Inhalt {...p} />;
+  return v2TerrainLeitungDazu(<Inhalt {...p} />, { onGehZu: p.onGehZu || null, ort: "lage" });   /* V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 AN → les verdicts du jour en cartes, au téléphone ; AUS : l'élément tel quel */
 }

@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { v2WochenplanAn, v2DossierAn } from "./schalter.js";
 import { dossier172 } from "./tranche172.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx";
-import { V2Dossier } from "./V2Dossier.jsx";
+import { V2Dossier } from "./V2Dossier.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtWochenplan } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
 function Inhalt() {
   const d = useMemo(() => dossier172(), []);
@@ -60,5 +60,5 @@ function Inhalt() {
 
 export function V2WochenplanBand() {
   if (!v2WochenplanAn()) return null;
-  return <Inhalt />;
+  return datenWahl({ fiktiv: () => <Inhalt />, echt: () => <EchtWochenplan /> }).daten;
 }
