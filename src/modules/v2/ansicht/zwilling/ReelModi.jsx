@@ -1,0 +1,156 @@
+// ============================================================
+//  V2 · ÉCRANS · F28 C2-ZWILLING-REEL (compte 2, 19.12.2026) · ReelModi.jsx — les modes « Unternehmen » et « Karte und
+//  Abhängigkeiten » du Digitaler Zwilling sur le plan RÉEL déjà chargé (concept 10.3, l. 779 et 781). Montés par
+//  V2Zwilling.jsx (ModiInhalt) SEULEMENT sous concept:v2_zwilling_reel_1219 ; AUS : l'exercice fictif d'hier, à l'octet.
+//  Lecture : appStand() (abonné), calcul : anschluss/echt.js lauf (via reel.js), droits : anschluss/sicht.js.
+//  Les échéances : la SEULE lecture serveur, zwilling_buero_offen_lesen (même porte que Büro, supabase chargé à la
+//  demande). Aucune écriture, aucun envoi. La seule mémoire : l'empreinte « seit deinem letzten Besuch » du navigateur.
+// ============================================================
+import { useEffect, useMemo, useState } from "react";
+import { tt } from "../../../../i18n.js";
+import { VerdiktChip } from "../Teile.jsx";
+import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";
+import { aktuellerLeser } from "../../anschluss/sicht.js";
+import { bueroPorten, bueroFehlerText } from "./echt.js";
+import { seitBesuch, NICHT_GEMESSEN } from "./modell.js";
+import { unternehmenEcht, fristenEcht, karteEcht, karteFiltern, ECHT_SATZ } from "./reel.js";
+
+const Chip = ({ z }) => <VerdiktChip v={{ zustand: z }} />;
+const ZUSTAND_WORT = { bereit: "bereit", zu_bestaetigen: "zu bestätigen", nicht_moeglich: "nicht möglich" };
+const tagKurz = (iso) => { const [y, m, d] = String(iso || "").slice(0, 10).split("-"); return y && m && d ? `${["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][new Date(Date.UTC(+y, m - 1, +d)).getUTCDay()]} ${d}.${m}.` : String(iso || ""); };
+const heuteBerlin = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+const jetztMinute = () => Math.floor(Date.now() / 60000);
+
+async function rpcLesen(name, args) {
+  if (name !== "zwilling_buero_offen_lesen") throw Object.assign(new Error("nur lesen"), { code: "42501" });
+  const { supabase } = await import("../../../../supabase.js");
+  const { data, error } = await supabase.rpc(name, args);
+  if (error) throw error;
+  return data;
+}
+
+/** Le plan déposé par le relais, relu à chaque dépôt. `stand` passé (banc) : il prime. */
+function useStand(stand) {
+  const [, setV] = useState(0);
+  useEffect(() => (stand === undefined ? appStandAbonnieren(() => setV((x) => x + 1)) : undefined), [stand]);
+  return stand === undefined ? appStand() : stand;
+}
+
+export function EchtBand() {
+  return <p className="v2e-kopie" role="note" data-v2-echt="">{tt(ECHT_SATZ)}</p>;
+}
+
+function besuchLesen(k) { try { const t = window.localStorage.getItem(k); return { ok: true, wert: t ? JSON.parse(t) : null }; } catch { return { ok: false, wert: null }; } }
+function besuchSchreiben(k, v) { try { window.localStorage.setItem(k, JSON.stringify(v)); } catch { /* stockage indisponible : rien */ } }
+export const besuchSchluesselEcht = (profil) => `v2:zwilling_besuch_reel_1219:${profil || "ohne"}`;
+
+// ---------------------------------------------------------------- Unternehmen
+export function UnternehmenEcht({ profil = "", stand = undefined, jetzt = undefined, heute = undefined, leser = undefined, porten = null }) {
+  const s = useStand(stand);
+  const L = leser === undefined ? aktuellerLeser() : leser;
+  const tag = heute || heuteBerlin();
+  const u = useMemo(() => unternehmenEcht(s, { jetzt: jetzt === undefined ? jetztMinute() : jetzt, heute: tag, leser: L }), [s, jetzt, tag, L]);
+  const P = useMemo(() => porten || bueroPorten(rpcLesen), [porten]);
+  const [antwort, setAntwort] = useState(null);
+  const darf = !!(u.gelesen && !u.verweigert);
+  useEffect(() => { let weg = false; if (darf) P.lesen().then((a) => { if (!weg) setAntwort(a); }); return () => { weg = true; }; }, [P, darf]);
+  const fr = fristenEcht(antwort, { heute: tag, fehlerText: bueroFehlerText });
+  const k = besuchSchluesselEcht(profil);
+  const [vorher] = useState(() => besuchLesen(k));
+  useEffect(() => { if (darf) besuchSchreiben(k, { abdruck: u.abdruck, namen: u.namen }); }, [k, u, darf]);
+  if (!u.gelesen) return <div className="v2e-karte" data-modus="unternehmen" data-echt="nicht-gelesen"><EchtBand /><p className="v2e-leise">{tt(u.grund)}</p></div>;
+  if (u.verweigert) return <div className="v2e-karte" data-modus="unternehmen" data-echt="verweigert"><p className="v2e-leise">{tt(u.text)}</p></div>;
+  const neu = vorher.ok ? seitBesuch(vorher.wert && vorher.wert.abdruck, u.abdruck) : null;
+  const altNamen = (vorher.wert && vorher.wert.namen) || {};
+  return (
+    <div className="v2e-stapel" data-modus="unternehmen" data-echt="">
+      <EchtBand />
+      <div className="v2e-karte" data-anker="v2.modi.dienste">
+        <h3>{tt("Dienste in den nächsten")} {u.stunden} {tt("Std.")}</h3>
+        {u.dienste.length ? u.dienste.map((d) => (
+          <div key={d.id} className="v2z-zeile" data-dienst={d.id}><span><b>{d.baustelle}</b> · {tt(d.zeit)} · {tt(d.team)}{d.fehlend.length ? ` · ${tt("fehlt")}: ${d.fehlend.join(", ")}` : ""}</span><Chip z={d.zustand} /></div>
+        )) : <p className="v2e-leise">{tt("Kein Dienst im Plan in diesem Zeitraum.")}</p>}
+        {u.nichtGelesen ? <p className="v2e-leise" data-nicht-gelesen="">{tt(u.nichtGelesen)}</p> : null}
+      </div>
+      <div className="v2e-karte" data-anker="v2.modi.einzelpunkte">
+        <h3>{tt("Einzelne Ausfallpunkte")}</h3>
+        <p className="v2e-leise">{tt("Fällt nur diese eine Person oder dieses eine Fahrzeug weg, wird einer dieser Dienste schlechter.")}</p>
+        {u.einzelpunkte.length ? u.einzelpunkte.map((p) => (
+          <div key={`${p.art}-${p.id}`} className="v2z-zeile" data-einzelpunkt={p.id}><span><b>{p.name}</b> ({tt(p.art)})</span><span>{tt("betrifft")} {p.faellt.join(", ")}</span></div>
+        )) : <p className="v2e-leise">{tt("Kein einzelner Ausfallpunkt.")}</p>}
+        {u.fahrzeugeGeprueft ? null : <p className="v2e-leise" data-fahrzeug-nicht="">{tt("Fahrzeuge: nicht gelesen oder nicht freigegeben, darum nicht geprüft.")}</p>}
+      </div>
+      <div className="v2e-karte" data-anker="v2.modi.fristen">
+        <h3>{tt("Optionen, die bald verfallen")}</h3>
+        {!fr.gelesen ? <><p className="v2z-wert v2e-ng">{tt("nicht gelesen")}</p><p className="v2e-leise" data-fristen="nicht-gelesen">{tt(fr.text)}</p></>
+          : <>
+            <p className="v2e-leise">{tt("Frist in den nächsten")} {fr.stunden} {tt("Std.")}: {fr.bald.length}{fr.abgelaufen.length ? ` · ${tt("schon abgelaufen")}: ${fr.abgelaufen.length}` : ""}</p>
+            {fr.bald.map((f) => <div key={f.id} className="v2z-zeile" data-frist={f.id}><span><b>{f.titel}</b></span><span>{tt(tagKurz(f.frist))}</span></div>)}
+            {fr.abgelaufen.map((f) => <div key={f.id} className="v2z-zeile" data-frist-ab={f.id}><span>{f.titel}</span><span className="v2e-leise">{tt("abgelaufen")} {tt(tagKurz(f.frist))}</span></div>)}
+          </>}
+      </div>
+      <div className="v2e-karte" data-anker="v2.modi.seit">
+        <h3>{tt("Seit deinem letzten Besuch")}</h3>
+        {!vorher.ok ? <p className="v2e-leise" data-seit="kein-speicher">{tt("Dieser Browser speichert nichts: kein Vergleich mit deinem letzten Besuch möglich.")}</p>
+          : neu == null ? <p className="v2e-leise" data-seit="erst">{tt("Erster Besuch auf diesem Gerät: ab jetzt wird verglichen.")}</p>
+          : neu.length ? neu.map((x) => <div key={x.id} className="v2z-zeile"><span><b>{u.namen[x.id] || altNamen[x.id] || x.id}</b></span><span>{tt(ZUSTAND_WORT[x.vorher] || x.vorher)} → {tt(ZUSTAND_WORT[x.jetzt] || x.jetzt)}</span></div>)
+            : <p className="v2e-leise" data-seit="gleich">{tt("Nichts hat sich geändert.")}</p>}
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- Karte und Abhängigkeiten
+function OrtAbhaengig({ o }) {
+  return (
+    <div className="v2z-feld" data-abhaengig={o.id}>
+      <p><b>{tt("Nächste Folge")}:</b> {tt(o.folge)}</p>
+      {o.schichten.map((s) => <div key={s.id} className="v2z-zeile" data-schicht={s.id}><span>{tt(s.zeit)} · {s.funktionen.join(" + ")}</span><Chip z={s.zustand} /></div>)}
+      <p className="v2e-leise"><b>{tt("Personen")}:</b> {o.personen.length ? o.personen.join(", ") : "—"}</p>
+      <p className="v2e-leise"><b>{tt("Fahrzeuge")}:</b> {o.fahrzeuge ? (o.fahrzeuge.length ? o.fahrzeuge.join(", ") : tt("keins zugeordnet")) : tt(o.fahrzeugeText)}</p>
+      <div className="v2e-leise"><b>{tt("Startpunkte")}:</b> {o.startpunkte ? (o.startpunkte.length
+        ? o.startpunkte.map((p) => <p key={p.name} data-start="">{p.name}{p.adresse ? ` (${p.adresse})` : ""} → {tt(p.fahrt)}</p>)
+        : tt("keine Unterkunft für diese Baustelle erfasst")) : tt(o.startText)}</div>
+    </div>
+  );
+}
+
+export function KarteEcht({ stand = undefined, heute = undefined, leser = undefined }) {
+  const s = useStand(stand);
+  const L = leser === undefined ? aktuellerLeser() : leser;
+  const tag = heute || heuteBerlin();
+  const k0 = useMemo(() => karteEcht(s, { heute: tag, leser: L }), [s, tag, L]);
+  const [filter, setFilter] = useState({ tag: null, funktion: null });
+  const [offen, setOffen] = useState(() => new Set());
+  if (!k0.gelesen) return <div className="v2e-karte" data-modus="karte" data-echt="nicht-gelesen"><EchtBand /><p className="v2e-leise">{tt(k0.grund)}</p></div>;
+  if (k0.verweigert) return <div className="v2e-karte" data-modus="karte" data-echt="verweigert"><p className="v2e-leise">{tt(k0.text)}</p></div>;
+  const k = karteFiltern(k0, filter);
+  const auf = (id) => { const n = new Set(offen); if (n.has(id)) n.delete(id); else n.add(id); setOffen(n); };
+  return (
+    <div className="v2e-karte" data-modus="karte" data-echt="">
+      <EchtBand />
+      <h3>{tt("Orte und Abhängigkeiten")}</h3>
+      <p className="v2e-leise">{tt("Als Liste: kein GPS. Entfernungen nur, wenn sie bei der Unterkunft erfasst sind.")} {tt("Woche")} {tagKurz(k0.von)}–{tagKurz(k0.bis)}</p>
+      {k0.ohneAdresse.length ? <p className="v2e-leise" data-ohne-adresse="">{tt("Ohne Adresse, Fahrten nicht berechenbar")}: {k0.ohneAdresse.join(", ")}</p> : null}
+      <div className="v2e-wahl" role="group" aria-label={tt("Tag")}>
+        <button type="button" aria-pressed={!filter.tag} data-filter-tag="alle" onClick={() => setFilter({ ...filter, tag: null })}>{tt("alle Tage")}</button>
+        {k0.tage.map((t) => <button key={t} type="button" aria-pressed={filter.tag === t} data-filter-tag={t} onClick={() => setFilter({ ...filter, tag: t })}>{tt(tagKurz(t))}</button>)}
+      </div>
+      <div className="v2e-wahl" role="group" aria-label={tt("Dienst")}>
+        <button type="button" aria-pressed={!filter.funktion} data-filter-funktion="alle" onClick={() => setFilter({ ...filter, funktion: null })}>{tt("alle Dienste")}</button>
+        {k0.funktionen.map((f) => <button key={f} type="button" aria-pressed={filter.funktion === f} data-filter-funktion={f} onClick={() => setFilter({ ...filter, funktion: f })}>{f}</button>)}
+      </div>
+      {k.orte.length ? k.orte.map((o) => (
+        <div key={o.id} className="v2e-stapel" data-ort={o.id}>
+          <div className="v2z-zeile">
+            <span><b>{o.ort}</b> · {o.adresse ? o.adresse : <span className="v2e-ng">{tt("Adresse fehlt")}</span>} · {o.schichten.length} {tt(o.schichten.length === 1 ? "Schicht" : "Schichten")}</span>
+            <Chip z={o.zustand} />
+          </div>
+          <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" aria-expanded={offen.has(o.id)} data-geste="v2-karte-abhaengig" onClick={() => auf(o.id)}>{tt(offen.has(o.id) ? "Abhängigkeiten schließen" : "Abhängigkeiten zeigen")}</button></div>
+          {offen.has(o.id) ? <OrtAbhaengig o={o} /> : null}
+        </div>
+      )) : <p className="v2e-leise">{tt("Kein Ort mit diesem Filter.")}</p>}
+      <p className="v2e-leise">{tt("Fahrzeiten")}: <span className="v2e-ng">{tt(NICHT_GEMESSEN)}</span></p>
+    </div>
+  );
+}
