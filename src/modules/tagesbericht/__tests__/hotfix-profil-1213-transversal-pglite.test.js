@@ -127,6 +127,11 @@ const CLIENT_DROLES = [
   "src/modules/tagesbericht/components/MeineSchritteV2.jsx",   // « Deine Schritte nach Profil » : les profils de la session (verlaufAkteur), affichage
   "src/modules/tagesbericht/meineSchritteV2.js",   // commentaire seulement : la vue reçoit la liste de profils de MeineSchritteV2.jsx
   "src/modules/tagesbericht/meinZwillingJumeau.js",   // « Meine Signale » : le libellé des signaux de chaque profil (catalogue SIGNALE), affichage ; la Glocke reste au serveur
+  // revue ROUGES 1218 (18.12, REPRISE) — LOTS 47/48 (V9a/V9c, clés vernetzung:admin_tuer_1217 et vernetzung:ich_1217, AUS) :
+  // un DROIT, une session, une trace — aucune distribution (aucun travail adressé par l'addition des droles)
+  "src/lib/adminTuer.js",   // copie de KontoView (legacy/App.jsx, déjà revu) : setDroles = l'administration des Zugänge (le serveur juge, 409 veraltet), garde « garder Administrator ou GF pour soi », cloche « Recht entzogen » à la personne ; Vorführmodus
+  "src/lib/vernetzung/ich.js",   // l'identité de la session (verlaufAkteur) gelée, lecture seule : le Zwilling écrit AU NOM de la session, les portes jugent au serveur
+  "src/lib/vernetzung/wirkung/zugangTuer.js",   // la porte du Zwilling vers zugangRollenSetzen (adminTuer.js) : entwurf / ausfuehren / rueckgaengig (vorher ↔ droles), rien d'autre
 ];
 function clientDateien(dir = path.join(CWD, "src"), out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
