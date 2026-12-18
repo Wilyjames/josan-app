@@ -23,7 +23,7 @@ let gestartet = false;
 export function kraftstoffLeitstandVorladen(lade = () => import("../modules/kraftstoff/components/KraftstoffLeitstand.jsx")) {
   if (gestartet) return false;
   gestartet = true;
-  if (startSchlankAn()) { nachDerWelle(() => { Promise.resolve(lade()).catch(() => {}); }); return true; }   // VITESSE 3 : après le démarrage
+  if (!perfStartAn() && startSchlankAn()) { nachDerWelle(() => { Promise.resolve(lade()).catch(() => {}); }); return true; }   // VITESSE 3 : après le démarrage (perf:start_nach_laden AN garde son chemin)
   if (!perfStartAn()) { Promise.resolve().then(lade).catch(() => {}); return true; }   // AUS : mot pour mot comme avant
   nachDemStart(() => { try { Promise.resolve(lade()).catch(() => {}); } catch { /* un préchargement ne casse jamais l'app */ } });
   return true;
