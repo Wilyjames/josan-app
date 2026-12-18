@@ -12,6 +12,8 @@
 import { vertragsModus } from "../../autonomie/zulaessigkeit.js";
 import { NIVEAU_TEXT } from "../../ausfuehrung/wirkung.js";
 import { NAME, AUSGESCHLOSSEN, STOPP_STUFE } from "../selbst.js";
+import { katalogStand } from "../../autonomie/katalog.js";
+import { selbstLibell } from "../libellen/modell.js";
 
 /** L'ordre de la maquette (#selbst) et de la mission : les sept domaines, puis ce que la page lit en plus. */
 export const REIHE = Object.freeze(["planung", "terrain", "leistung", "ressourcen", "konformitaet", "kommunikation", "ablaeufe", "projekte", "zentral"]);
@@ -114,4 +116,19 @@ export function anteil(n, von) {
 export function stoppPlan(z) {
   if (!z) return null;
   return z.gestoppt ? { stufe: null, bereich: z.bereich, art: "starten" } : { stufe: STOPP_STUFE, bereich: z.bereich, art: "stopp", vorher: z.eigene };
+}
+
+/**
+ * LOT 5 · le libellé §10.2 de la Selbstständigkeit (« … Aktionen laut Einstellung automatisch · … bleiben bei dir », geste
+ * « Ausführung ansehen »), depuis le CATALOGUE RÉEL : `seite.vorschau` (zwilling_selbst_vorschau, une entrée par niveau),
+ * l'entrée du niveau réglé pour tous les Bereiche, relue par v2/autonomie katalogStand — jamais le témoin du 14.12.
+ * Lecture absente, niveau inconnu ou comptes incohérents (allein + bleiben ≠ aktionen) → « Einstellung nicht gelesen ».
+ */
+export function selbstKatalogLibell(seite) {
+  const s = seite && typeof seite === "object" && !seite.fehler ? seite : null;
+  const v = s && Array.isArray(s.vorschau) && Number.isInteger(s.global) ? s.vorschau.find((x) => x && x.stufe === s.global) : null;
+  if (!v) return selbstLibell({});
+  const k = katalogStand({ eintraege: v.aktionen, allein: v.allein, bleiben: v.bleiben }, null);
+  if (k.stimmig !== true) return selbstLibell({});
+  return selbstLibell({ automatisch: k.laut_einstellung, beiDir: k.bleiben });
 }
