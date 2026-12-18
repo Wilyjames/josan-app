@@ -132,6 +132,11 @@ const CLIENT_DROLES = [
   "src/lib/adminTuer.js",   // copie de KontoView (legacy/App.jsx, déjà revu) : setDroles = l'administration des Zugänge (le serveur juge, 409 veraltet), garde « garder Administrator ou GF pour soi », cloche « Recht entzogen » à la personne ; Vorführmodus
   "src/lib/vernetzung/ich.js",   // l'identité de la session (verlaufAkteur) gelée, lecture seule : le Zwilling écrit AU NOM de la session, les portes jugent au serveur
   "src/lib/vernetzung/wirkung/zugangTuer.js",   // la porte du Zwilling vers zugangRollenSetzen (adminTuer.js) : entwurf / ausfuehren / rueckgaengig (vorher ↔ droles), rien d'autre
+  // revue C25 (18.12, REPRISE) — ERREURS SERVEUR, exceptions ÉTROITES comme behinderungKandidaten.js et freigabe1216.js : drole +
+  // droles servent seulement à PRÉDIRE un refus du serveur (même règle que lui) pour ne pas envoyer une lecture refusée ; aucune
+  // distribution, aucune écriture, aucun droit élargi (inconnu → l'appel part, le serveur juge)
+  "src/lib/refusVorab1218.js",   // clé fix:refus_vorab_1218 : hat_recht_fuer(sonder.vollzugriff | baustellen.write) sur l'union des profils, team_ma_konto
+  "src/lib/vernetzung/leserRpc.js",   // clé zwilling:freigabe_vorab_1216 : zwilling_konto_profile non vide (règle de freigabe1216.js#zwillingBuero)
 ];
 function clientDateien(dir = path.join(CWD, "src"), out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

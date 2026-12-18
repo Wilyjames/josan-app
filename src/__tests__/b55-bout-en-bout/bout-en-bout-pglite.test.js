@@ -50,7 +50,7 @@ const AN_1217 = ["concept:vernetzung_1217", "zwilling:regler_1213", "zwilling:ei
   ...DOMAENEN.map((d) => `vernetzung:wirkung_${d}_1217`),
   "hotfix:signal_trous_1217", "planspiel:pupitre_1217"];
 const KARTE = { ...PROD, ...Object.fromEntries(AN_1217.map((k) => [k, "an"])) };
-const MIGRATION = "supabase/migrations/20261217202400_vernetzung_lohn_setzen.sql";
+const MIGRATION = "supabase/migrations/20261217202400_vernetzung_paie_setzen.sql";
 
 let db; let karte = { ...KARTE };
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -105,7 +105,7 @@ async function ereignis(d) {
 const stufenNeu = () => ablaufStufenLaden((name, args) => rpc(name, args));
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: ["20261217202400_vernetzung_lohn_setzen.sql"] });
+  db = await weltAufbauen({ ohne: ["20261217202400_vernetzung_paie_setzen.sql"] });
   await karteSchreiben();
   await db.exec(fs.readFileSync(path.join(W, MIGRATION), "utf8"));
   wirkungKarteSetzen(lies); vernetzungLeserKarteSetzen(lies); vernetzungRpcSetzen((n, a) => rpc(n, a));
