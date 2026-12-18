@@ -43,6 +43,15 @@ E3 (fil « Seit deinem letzten Blick »), E4 + R3 (sources et heures), E5 (quart
 | F15 | C2-MA-OPTIONEN (audit L4) | Sur la carte MA (§10.5) : « Verhinderung melden » et « Rückfrage stellen » comme options directes, chacune avec son geste réel existant (Antrag / Chat), sans nouvelle écriture serveur. Source : docs/plan-1217/audit/AUDIT-10-5-12.md (branche reprise/audit-terrain-1218). | Clé AUS ; aucune épingle (App.jsx interdit : passe par l'hôte voisin) ; pas de motif d'absence affiché. |
 | F16 | C2-CHAT-EREIGNIS (audit L5) | Canal chat → événement V2 (§12) : un message marqué « Problem » dans le chat d'une Baustelle devient un fait ereignis (même porte zwilling_ereignis_melden), jamais le texte du message. | Migration dans ta plage ; aucun texte de chat copié. |
 | F17 | C2-LANGSAM (audit L6) | Banc « connexion lente + une main » des écrans MA et V2 (Fast 3G, 390 px, pouce) : temps d'affichage, cibles ≥ 44 px dans la zone du pouce. Banc + corrections simples. | Aucune épingle. |
+| F18 | C2-AUDIT-00-01 | AUDIT PROFOND §00 et §01 (voir section AUDIT). | Rapport + lots de correction ; clé AUS. |
+| F19 | C2-AUDIT-02-03 | AUDIT PROFOND §02 et §03. | idem |
+| F20 | C2-AUDIT-04-05 | AUDIT PROFOND §04 et §05. | idem |
+| F21 | C2-AUDIT-06 | AUDIT PROFOND §06. | idem |
+| F22 | C2-AUDIT-07 | AUDIT PROFOND §07. | idem |
+| F23 | C2-AUDIT-08 | AUDIT PROFOND §08 (§09 pris par la COORDINATION 1, fenêtre P). | idem |
+| F24 | C2-AUDIT-11 | AUDIT PROFOND §11. | idem |
+| F25 | C2-AUDIT-13 | AUDIT PROFOND §13. | idem |
+| F26 | C2-AUDIT-14-15 | AUDIT PROFOND §14 et §15. | idem |
 
 (La COORDINATION 1 ajoutera des lots ici au fil de la soirée.)
 
@@ -57,3 +66,16 @@ Quand la file est vide et que le registre n'a plus de section « dokumentiert »
 ## SYNCHRONISATION ENTRE COMPTES
 
 La COORDINATION 1 lit PRETS.md et répond dans REPONSES.md **toutes les 20 minutes**. Écris tes PRÊT dans PRETS.md dès qu'ils sont vérifiés, et un **SYNC compte 2** toutes les 20 minutes, même s'il n'y a pas de PRÊT : une ligne « SYNC » dans PRETS.md, avec les 15 fenêtres, le lot de chacune et l'étape.
+
+## AUDIT (publié 18.12 21:25 UTC — l'audit commence MAINTENANT, chapitre par chapitre, en parallèle de la file)
+
+Répartition :
+- **COMPTE 2** : §00, §01, §02, §03, §04, §05, §06, §07, §08, §11, §13, §14, §15 (lots F18–F26).
+- **COMPTE 1** : §09, §10 (10.1/10.2/10.5 déjà en cours ou faits), §12 (fait), §16, §17, §18, §19, §20, et le Planspiel.
+
+Méthode pour chaque chapitre :
+1. Lire le chapitre du concept ligne par ligne. Pour chaque exigence : le fichier et la ligne du code livré (toutes branches poussées, pas seulement main), ou « fehlt ».
+2. Classer chaque écart : OUBLI (rien n'existe), ERREUR (le code fait autre chose), MANQUE (partiel), LANGUE (texte non allemand dans l'UI, p. ex. « puis » dans les déclencheurs du catalogue).
+3. Écrire `docs/plan-1217/audit/AUDIT-<chapitre>.md` sur ta branche `reprise/c2-audit-<chapitre>-1219` : tableau exigence · preuve (fichier:ligne) · verdict.
+4. Corriger dans la même fenêtre ce qui est corrigeable : clé AUS, banc, règles du PROMPT. Ce qui touche une zone interdite ou un lot gardé par la COORDINATION 1 : le signaler seulement dans le PRÊT.
+5. Ne pas refaire un test déjà passé : on prouve par lecture et par un banc ciblé seulement sur l'écart.
