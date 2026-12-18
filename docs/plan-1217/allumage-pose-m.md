@@ -17,7 +17,7 @@ Steuerung, Szenarien, Planspiel, R10, L2, L3, perf…) ne sont **pas** dans ce d
 
 | # | Clé | Côté | Prérequis (doivent être `an`) |
 |---|-----|------|-------------------------------|
-| 1 | `fix:v2_geld_sicht_1218` | client | — (correctif de confidentialité : **en premier**) |
+| 1 | `fix:v2_geld_sicht_1218` | client | **FAIT** : allumée par COORD en staging et en prod à 22:19:22Z (la clé est déjà dans la pose l) |
 | 2 | `concept:v2_quellen_1218` | client | — |
 | 3 | `concept:v2_bedingungen_libell_1218` | client | la Lage (écran déjà monté) ; `hotfix:stunden_einmal_1215` pour le total distinct |
 | 4 | `concept:v2_lage_kopf_details_1218` | client | `concept:v2_ecran_lage_voll_1218` |
@@ -78,6 +78,10 @@ select
 ---
 
 ## 1. `fix:v2_geld_sicht_1218` (client seulement)
+
+**FAIT — allumée par COORD en staging et en prod le 18.12 à 22:19:22Z.** La clé est déjà dans la pose l. Contrôle après,
+à reporter ici : bloc 0 → `fix:v2_geld_sicht_1218 = an`, rien d'autre de changé. À l'écran, un profil hors Geld ne voit aucun
+« € » dans le Vergleich et la Krise ; chefin les voit. Les autres clés suivent dans l'ordre à partir de 2.
 
 **Effet** : hors des profils Geld (`chefin`, `statistiker`, `projektmanager` — la liste `GELD_PROFILE` existante, aucune
 nouvelle), aucun montant n'est montré dans le Vergleich, la Krise et le Josan-Assistent, **à toute profondeur** (avant :
