@@ -1,6 +1,8 @@
 # concept:v2_befund_l2_1218 — V2 · les quatre lignes « befund » du §12.1 deviennent des événements du serveur (audit §12, lot L2 ; plan 1217, V2-TERRAIN)
 
 **Clé** : `read_from["concept:v2_befund_l2_1218"] = "an"` — AUS par défaut. Lue par le serveur (`public.v2_befund_l2_an()`, migration
+
+**Profil** : kein Bildschirm — Server-Takt (`supabase/migrations/20261218525000_v2_befund_l2.sql`), öffnet und schließt Befund-Fakten in zwilling_fakten; sichtbar nur über die V2-Bildschirme, die diese Fakten lesen.
 `20261218525000_v2_befund_l2.sql`) ET par le client (`src/modules/v2/propagation/l2.js`).
 
 **Rückweg** : clé ≠ "an" → le job `v2-befund-l2` tourne mais `v2_befund_l2_ticken()` rend `{aus:true}` sans RIEN lire (banc : espions) ni

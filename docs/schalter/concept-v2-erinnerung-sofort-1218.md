@@ -1,6 +1,8 @@
 # concept:v2_erinnerung_sofort_1218 — V2 · une réponse reçue retire tout de suite les relances devenues inutiles (concept §12.3 règle 4 ; audit, lot L3 option 3 ; plan 1217, V2-TERRAIN)
 
 **Clé** : `read_from["concept:v2_erinnerung_sofort_1218"] = "an"` — AUS par défaut. Serveur seulement (`public.v2_erinnerung_sofort_an()`,
+
+**Profil** : kein Bildschirm — Server-Auslöser (`supabase/migrations/20261218520000_v2_erinnerung_sofort_l3.sql`); wirkt nur auf die Glocke dessen, der die Erinnerung bekommen hat (Mitarbeiter, Einsatzplanung): eine erledigte Erinnerung verschwindet sofort.
 migration `20261218520000_v2_erinnerung_sofort_l3.sql`).
 
 **Rückweg** : clé ≠ "an" → le déclencheur sur `app_state` (clé `state:conf2`) sort tout de suite, sans lire aucune source : les relances
