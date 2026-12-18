@@ -29,4 +29,7 @@ pour les trois autres il n'existe aucune fonction « de job » à planifier (ce 
    doit les ramener à leur job : `erinnerungen-verarbeiten`, `dokumente-ablauf`, `l7-aufgabe-eskalation` → `waechter-uhr` ;
    `autopilot-verw-nk-fristen`, `autopilot-res-psa` → `netz-vorschlaege`.
 2. R8 (`src/modules/v2/ansicht/ueberwachung/register.js`) liste `dokumente-ablauf` et `erinnerungen-verarbeiten` parmi les 53 jobs serveur
-   (relevés des `cron.schedule` des migrations) : en prod ils paraîtront « fehlt ». Correction possible : les marquer « durch waechter-uhr ».
+   (relevés des `cron.schedule` des migrations) : sans job propre, ils auraient paru « nicht eingeplant ». **Fait (ordre COORD 20:47)** :
+   `register.js#DURCH` les rattache à `waechter-uhr` ; l'écran dit « durch waechter-uhr » avec l'horaire et la dernière exécution
+   de la Wächter-Uhr. Les deux émetteurs du Netz (nk-fristen, res-psa) ne sont pas des lignes du registre R8 (aucun `cron.schedule`
+   à leur nom) : rien à marquer ; `netz-vorschlaege`, posé à la main, n'est pas non plus dans SERVER_JOBS (règle : noms des migrations).

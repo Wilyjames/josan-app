@@ -19,6 +19,13 @@ export const SERVER_JOBS = Object.freeze([
   "verlauf-archiv-tage", "vernetzung-tick", "waechter-uhr", "waisen-berechnen-stuendlich", "zwilling-kette-woche-mahnen",
 ]);
 
+/** Jobs planifiés seulement si pg_cron existait déjà (juillet) et jamais rattrapés : leur fonction est menée par un autre job
+ *  (enquête cron 18.12, docs/plan-1217/v2-cron/enquete-5-emetteurs.md ; banc signale1216/cron-emetteurs-1218). */
+export const DURCH = Object.freeze({
+  "dokumente-ablauf": Object.freeze({ job: "waechter-uhr", beleg: "supabase/migrations/20261130194100_material_rueckgabe_server.sql (waechter_uhr_ticken ①)" }),
+  "erinnerungen-verarbeiten": Object.freeze({ job: "waechter-uhr", beleg: "supabase/migrations/20261130194100_material_rueckgabe_server.sql (waechter_uhr_ticken ②)" }),
+});
+
 /** Le Bereich d'un job, lu dans son nom (préfixe) ; inconnu → « System ». */
 const BEREICH_NACH_NAME = [
   [/^(fuhrpark-|n3-fz-)/, "Fuhrpark"],
