@@ -10,7 +10,8 @@
 --    public.zwilling_auftrag_anlegen (Vernetzung V5/V6, niveau revérifié) avec la clé « v2dossier:<id>:<option> » ; il s'exécute par
 --    l'exécuteur commun (src/lib/vernetzung/ausfuehren.js). zwilling_entscheidung_entscheiden n'accepte qu'un ordre EXISTANT portant
 --    exactement cette clé : aucun second chemin d'écriture. L'état d'exécution est lu à la source (jointure), jamais recopié.
---  ③ Paie : un ordre dont le geste ou l'Ablauf touche la paie (nom, ou domaine « lohn » du catalogue) est refusé (22023).
+--  ③ Paie : un ordre dont le geste ou l'Ablauf touche la paie (nom, ou domaine « lohn » du catalogue) est refusé (22023) ; une clé
+--    de paie ou de motif d'absence, à toute profondeur du diagnostic, du mandat ou des options, est refusée (22023).
 --  ④ RPC (authenticated, Büro : zwilling_regler_garde) : zwilling_entscheidung_speichern, zwilling_entscheidung_entscheiden,
 --    zwilling_entscheidung_verwerfen, zwilling_entscheidungen_lesen. Clé AUS : 55000 avant toute lecture.
 -- Aucune porte de droits redéfinie, aucune fonction existante redéfinie, aucun DELETE.
@@ -64,6 +65,23 @@ returns boolean language sql immutable set search_path = '' as $$
 $$;
 revoke all on function public.v2_dossier_paie(text) from public, anon, authenticated;
 
+-- ni paie ni motif d'absence dans un dossier : une CLÉ qui les nomme, à toute profondeur, est refusée (exigence COORD 18.12)
+create or replace function public.v2_dossier_verbotene_schluessel(p jsonb)
+returns boolean language sql immutable set search_path = '' as $$
+  with recursive t(v) as (
+    select coalesce(p, '{}'::jsonb)
+    union all
+    select c.v from t, lateral (
+      select e.value as v from jsonb_each(case when jsonb_typeof(t.v) = 'object' then t.v else '{}'::jsonb end) e
+      union all
+      select a.value from jsonb_array_elements(case when jsonb_typeof(t.v) = 'array' then t.v else '[]'::jsonb end) a
+    ) c
+  )
+  select exists (select 1 from t, jsonb_object_keys(case when jsonb_typeof(t.v) = 'object' then t.v else '{}'::jsonb end) k
+                  where k ~* '(lohn|gehalt|paie|stundensatz|lohnsatz|brutto|netto|verdienst|abwesenheitsgrund|abwesenheit_grund|abwesenheitsart|krank|urlaub|motiv)');
+$$;
+revoke all on function public.v2_dossier_verbotene_schluessel(jsonb) from public, anon, authenticated;
+
 -- une ligne lisible : l'ordre est lu À LA SOURCE (jamais recopié)
 create or replace function public.v2_dossier_zeile(e public.zwilling_entscheidungen)
 returns jsonb language sql stable security definer set search_path = '' as $$
@@ -98,6 +116,10 @@ begin
   if p_mandat is not null and jsonb_typeof(p_mandat) <> 'object' then raise exception 'Ungültiges Mandat' using errcode = '22023'; end if;
   if octet_length(coalesce(p_diagnose, '{}'::jsonb)::text) + octet_length(coalesce(p_mandat, '{}'::jsonb)::text) + octet_length(p_optionen::text) > 200000 then
     raise exception 'Dossier zu groß' using errcode = '22023';
+  end if;
+  if public.v2_dossier_verbotene_schluessel(p_diagnose) or public.v2_dossier_verbotene_schluessel(p_mandat)
+     or public.v2_dossier_verbotene_schluessel(p_optionen) then
+    raise exception 'Lohn oder Abwesenheitsgrund ist tabu' using errcode = '22023';
   end if;
   for o in select x from jsonb_array_elements(p_optionen) x loop
     if jsonb_typeof(o) <> 'object' or coalesce(o ->> 'id', '') !~ '^[a-z0-9_:.-]{3,80}$' or (o ->> 'id') = any (ids) then

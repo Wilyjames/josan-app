@@ -10,7 +10,8 @@
 //     puis le serveur note le choix, QUI (auth.uid) et QUAND (now), et la référence à l'ordre. Le serveur n'accepte qu'un ordre
 //     EXISTANT de zwilling_auftraege portant exactement cette clé : aucun second chemin d'écriture. L'exécution (Ja, délai,
 //     Rückgängig) reste celle de la Vernetzung ; ce fichier n'appelle jamais v2/ausfuehrung.
-//   · Paie : aucune option dont le geste ou l'Ablauf touche la paie (refus ici ET au serveur).
+//   · Paie : aucune option dont le geste ou l'Ablauf touche la paie ; aucune clé de paie ni de motif d'absence dans le diagnostic,
+//     le mandat ou les options (refus ici ET au serveur).
 //  Clé AUS : chaque fonction rend { lief: false, grund: "aus" } sans rien appeler. Aucun écran n'importe ce fichier (Lot E, plus
 //  tard) : clé AUS = app identique à l'octet.
 //  PUR : n'importe que la carte des clés (schalterKarte.js, sans import) ; les appels serveur passent par `rpc` injecté.
@@ -20,6 +21,14 @@ import { schalterAn } from "../../../lib/schalterKarte.js";
 export const SPEICHER_SCHALTER = "concept:v2_dossier_1218";
 export const SCHLUESSEL_PREFIX = "v2dossier";
 const NIE = /(^|[-:_.\s])(lohn|paie|gehalt|lohnsaetze)([-:_.\s]|$)/i;
+/** Clés interdites dans un dossier (paie, motif d'absence) — même règle que public.v2_dossier_verbotene_schluessel. */
+const VERBOTEN = /(lohn|gehalt|paie|stundensatz|lohnsatz|brutto|netto|verdienst|abwesenheitsgrund|abwesenheit_grund|abwesenheitsart|krank|urlaub|motiv)/i;
+/** Vrai si un objet porte, à toute profondeur, une clé de paie ou de motif d'absence. */
+export function verboteneSchluessel(x) {
+  if (Array.isArray(x)) return x.some(verboteneSchluessel);
+  if (x && typeof x === "object") return Object.entries(x).some(([k, v]) => VERBOTEN.test(k) || verboteneSchluessel(v));
+  return false;
+}
 const WIRKUNGEN = Object.freeze(["nichts", "signal", "vorschlag", "wartet_ja", "einspruch_frist"]);
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
@@ -53,6 +62,7 @@ export function zumSpeichern(d, gesten = {}) {
   const a = d.ausgang || {};
   const diagnose = { stichtag: a.stichtag ?? null, versionen: { ...(a.versionen || {}) }, quellen: { ...(a.quellen || {}) },
     fehlendeLesung: [...(a.fehlendeLesung || [])], einheiten: [...(a.einheiten || [])] };
+  if (verboteneSchluessel(diagnose) || verboteneSchluessel(d.mandat) || verboteneSchluessel(optionen)) return { ok: false, fehler: "Lohn oder Abwesenheitsgrund ist tabu" };
   return { ok: true, zeile: { p_id: d.id, p_objekt: txt(d.mandat.objekt), p_diagnose: diagnose, p_mandat: { ...d.mandat }, p_optionen: optionen } };
 }
 

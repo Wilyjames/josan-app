@@ -37,7 +37,9 @@ la table reste : nie löschen).
   injectées) n'est ni appelé ni modifié ; `speicher.js` ne l'importe pas (banc ①).
 - Aucun écran : l'écran d'exécution est le Lot E (plus tard). Aucune écriture métier dans la migration.
 - **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Une option dont le geste, l'Ablauf ou le module touche la paie est refusée
-  (client et serveur, aussi par le domaine « lohn » du catalogue). Les projets restent manuels : aucun geste projet n'est
+  (client et serveur, aussi par le domaine « lohn » du catalogue). Aucune clé de paie ni de motif d'absence (lohn, gehalt,
+  stundensatz, brutto, netto, abwesenheitsgrund, krank, urlaub, motiv…), à toute profondeur du diagnostic, du mandat ou des
+  options : refus (client `verboteneSchluessel`, serveur `v2_dossier_verbotene_schluessel`, 22023). Les projets restent manuels : aucun geste projet n'est
   posé par ce lot.
 
 ## Signaux

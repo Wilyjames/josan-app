@@ -4,7 +4,7 @@
 //  serveur simulé de même forme que les migrations 20261217120400 et 20261218490000 :
 //   ① clé AUS (concept:v2_dossier_1218) : rien appelé, ni serveur ni Vernetzung ; aucun fichier hors V2 n'importe speicher.js ;
 //      speicher.js reste pur (aucun supabase, même transitif) et n'importe pas v2/ausfuehrung (pas de second exécuteur)
-//   ② stocker : diagnostic (« nicht gelesen » gardé), options avec leur geste ; paie refusée
+//   ② stocker : diagnostic (« nicht gelesen » gardé), options avec leur geste ; paie et motif d'absence refusés (clés, toute profondeur)
 //   ③ décider : niveau 3 → ordre « wartet_ja » de la Vernetzung avec la clé v2dossier:<id>:<option>, choix noté au serveur ;
 //      Ja → l'exécuteur commun écrit UNE fois ; le dossier lit l'état de l'ordre ; niveau 1 → signal, aucun ordre
 //   ④ Vernetzung AUS : aucun choix noté (le dossier reste « gespeichert »)
@@ -15,7 +15,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
 import { dossierOeffnen, varianteHinzufuegen } from "../entscheidung.js";
-import { SPEICHER_SCHALTER, speicherAn, zumSpeichern, dossierSpeichern, entscheiden, verwerfen, dossierLesen, auftragSchluessel, ausfuehrungText, istLohn } from "../speicher.js";
+import { SPEICHER_SCHALTER, speicherAn, zumSpeichern, dossierSpeichern, entscheiden, verwerfen, dossierLesen, auftragSchluessel, ausfuehrungText, istLohn, verboteneSchluessel } from "../speicher.js";
 import { VERNETZUNG_SCHALTER } from "../../../../lib/vernetzung/stufe.js";
 import { vernetzungLeserKarteSetzen, AUSFUEHRER_SCHALTER } from "../../../../lib/vernetzung/leser.js";
 import { gesteRegistrieren, _bancGestenLeeren } from "../../../../lib/vernetzung/gesten.js";
@@ -121,6 +121,12 @@ describe("R6 · ② stocker", () => {
     expect(istLohn({ geste: "lohn.korrektur" })).toBe(true);
     expect(istLohn({ ablauf: "D1.app.erloesZuordnen" })).toBe(false);
     expect(zumSpeichern(d, { [d.varianten[0].id]: { geste: "x", ablauf: "D2.lohnsaetze.setzen" } })).toEqual({ ok: false, fehler: "Lohn ist tabu: keine Option" });
+    expect(verboteneSchluessel({ a: [{ b: { Stundensatz: 1 } }] })).toBe(true);
+    expect(verboteneSchluessel({ quellen: { wochenplan: "gelesen" }, kosten: { wert: null } })).toBe(false);
+    const krank = varianteHinzufuegen(d, { name: "Ersatz", ergebnis: { abwesenheitsgrund: "x" } });
+    expect(zumSpeichern(krank)).toEqual({ ok: false, fehler: "Lohn oder Abwesenheitsgrund ist tabu" });
+    const lohn = { ...d, ausgang: { ...d.ausgang, versionen: { lohnsaetze: "v1" } } };
+    expect(zumSpeichern(lohn)).toEqual({ ok: false, fehler: "Lohn oder Abwesenheitsgrund ist tabu" });
     expect((await dossierSpeichern({ id: "x" }, { rpc: S.rpc, karte: AN })).grund).toBe("ungueltig");
     expect(S.rpc).not.toHaveBeenCalled();
     expect(await entscheiden({ id: d.id, optionen: [{ id: "o", geste: "paie.x" }] }, "o", { handeln: vi.fn(), rpc: S.rpc, karte: AN })).toEqual({ lief: false, grund: "lohn" });

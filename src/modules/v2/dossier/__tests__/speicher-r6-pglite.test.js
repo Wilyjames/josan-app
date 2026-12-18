@@ -5,7 +5,8 @@
 //   ③ UN SEUL EXÉCUTEUR : decider exige l'ordre EXISTANT de la Vernetzung (zwilling_auftrag_anlegen) portant la clé
 //      v2dossier:<id>:<option> ; un autre ordre → 22023 ; qui / quand posés par le serveur ; l'état de l'ordre se lit à la source
 //      (Ja → faellig → ausgefuehrt, vu dans le dossier sans copie) ; idempotent ; second choix refusé ; verwerfen sans effet
-//   ④ droits (anon refusé, aucune lecture directe de la table) ; classe de table ; inverse (table gardée, fonctions retirées)
+//   ② + paie / motif d'absence : une clé interdite à toute profondeur → 22023
+//   ④ droits (Mitarbeiter et anon refusés sur chaque RPC et sur la table) ; classe de table ; inverse (table gardée, fonctions retirées)
 //  Données inventées (comptes de banc _welt.js).
 // ============================================================
 import fs from "node:fs";
@@ -65,6 +66,14 @@ describe("R6 · migration 20261218490000", () => {
     expect(await speichern("ent-0000000000000002", [{ id: "a1x" }, { id: "a1x" }])).toBe("22023");
     expect(await speichern("ent-0000000000000003", [{ id: "lohn1", geste: "lohn.korrektur" }])).toBe("22023");
     expect(await speichern("ent-0000000000000004", [{ id: "p1x", ablauf: "D2.paie.setzen" }])).toBe("22023");
+    // ni paie ni motif d'absence : une clé qui les nomme, à toute profondeur (diagnostic, mandat, options)
+    const mit = (sql, p) => als("chefin", sql, p);
+    expect(await mit("select public.zwilling_entscheidung_speichern('ent-0000000000000005', 'B', '{\"quellen\": {\"x\": {\"Stundensatz\": 14}}}'::jsonb, '{}'::jsonb, $1::jsonb) r", [J(OPT)])).toBe("22023");
+    expect(await mit("select public.zwilling_entscheidung_speichern('ent-0000000000000006', 'B', '{}'::jsonb, '{\"lohn\": 1}'::jsonb, $1::jsonb) r", [J(OPT)])).toBe("22023");
+    expect(await mit("select public.zwilling_entscheidung_speichern('ent-0000000000000007', 'B', '{}'::jsonb, '{}'::jsonb, $1::jsonb) r", [J([{ id: "var-a", ergebnis: [{ abwesenheitsgrund: "x" }] }])])).toBe("22023");
+    expect(await mit("select public.zwilling_entscheidung_speichern('ent-0000000000000008', 'B', '{}'::jsonb, '{}'::jsonb, $1::jsonb) r", [J([{ id: "var-a", hypothesen: [{ krankmeldung: true }] }])])).toBe("22023");
+    // un compte Mitarbeiter ne stocke rien (bureau seulement)
+    expect(await speichern("ent-0000000000000009", OPT, "ma")).toBe("42501");
     expect((await q("select count(*)::int n from public.zwilling_entscheidungen"))[0].n).toBe(1);
   });
 
@@ -111,6 +120,13 @@ describe("R6 · migration 20261218490000", () => {
   it("④ droits, classe, inverse", async () => {
     expect(await als("anon", "select public.zwilling_entscheidungen_lesen() r")).toBe("42501");
     expect(await als("chefin", "select count(*)::int r from public.zwilling_entscheidungen")).toBe("42501");
+    for (const f of ["select public.zwilling_entscheidungen_lesen() r", "select public.zwilling_entscheidung_verwerfen('ent-0000000000000aaa') r",
+      "select public.zwilling_entscheidung_entscheiden('ent-0000000000000aaa', 'var-erinnern', 'signal', null) r"]) {
+      expect(await als("ma", f)).toBe("42501");                 // Mitarbeiter : refusé (bureau seulement)
+      expect(await als("anon", f)).toBe("42501");               // anonyme : aucun droit d'exécution
+    }
+    expect(await als("ma", "select count(*)::int r from public.zwilling_entscheidungen")).toBe("42501");
+    expect(await als("anon", "select count(*)::int r from public.zwilling_entscheidungen")).toBe("42501");
     expect((await q("select klasse from public.tabellen_klassen where tabelle = 'zwilling_entscheidungen'"))[0].klasse).toBe("betrieb");
     await db.exec(lies(INV));
     expect((await q("select count(*)::int n from public.zwilling_entscheidungen"))[0].n).toBe(3);

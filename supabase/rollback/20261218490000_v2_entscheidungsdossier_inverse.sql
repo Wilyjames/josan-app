@@ -6,5 +6,6 @@ drop function if exists public.zwilling_entscheidung_verwerfen(text, text);
 drop function if exists public.zwilling_entscheidung_entscheiden(text, text, text, uuid);
 drop function if exists public.zwilling_entscheidung_speichern(text, text, jsonb, jsonb, jsonb);
 drop function if exists public.v2_dossier_zeile(public.zwilling_entscheidungen);
+drop function if exists public.v2_dossier_verbotene_schluessel(jsonb);
 drop function if exists public.v2_dossier_paie(text);
 drop function if exists public.v2_dossier_an();
