@@ -24,7 +24,7 @@ Commits : d7db601e73 (1-4), (5), 6e53cc698e (6), 4a91a82c3b (7), 94a848ee8d (8).
 
 ## PRÉSENT (18.12 ~16:45 UTC)
 « ROUGES LOT 1 PRÊT reprise/rouges-1218 5c3a0e0b34 » envoyé (tête pose-k 533fe87f9c + 10 corrections ; 12 fichiers verts UTC + Berlin ; build 142, 0 hôte ; aucune migration).
-Banc large en cours : 236 fichiers (signale1216 + planspiel1215 hors sicherheit + lib/zwilling + modules/v2 + vertretung + hotfix-profil + audit2), UTC (scratchpad L-utc.txt) puis Berlin (L-ber.txt). — UTC 62/236 à 16:47 UTC, 0 rouge.
+Banc large en cours : 236 fichiers (signale1216 + planspiel1215 hors sicherheit + lib/zwilling + modules/v2 + vertretung + hotfix-profil + audit2), UTC (scratchpad L-utc.txt) puis Berlin (L-ber.txt). — UTC 105/236 à 17:07 UTC, 0 rouge.
 
 ## FUTUR
 Rapport du banc large à la coordination ; à la pose : banc sicherheit Planspiel (PlanspielVues/stadtHost changés).
