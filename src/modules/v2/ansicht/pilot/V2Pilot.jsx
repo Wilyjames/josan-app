@@ -13,6 +13,7 @@ import { PHASEN, MOTIVE, UMFANG, PROFIL_NAME, phaseStand, anhaltenPruefen, ueber
   schluesselJeProfil, pilotLuecken, tagesplan, heuteBerlin } from "../../pilot/plan.js";
 import { pilotKarte } from "../../pilot/schalter.js"; import { nutzenDazu } from "../nutzen/V2Nutzen.jsx";   /* C2-ECRAN-NUTZEN */
 import { ProfilPilotTor } from "../pilotprofil/ProfilPilot.jsx"; import { schalterLesbar } from "./schalterLesbar.js";   /* C2-MAQUETTE */   /* C2-PILOT-PROFIL (F10) : concept:v2_pilot_profil_1219 ; AUS : null */
+import { PilotBrancheTor } from "../pilotbranche/PilotBranche.jsx";   /* C2-PILOT-BRANCHE (F36) : concept:v2_pilot_1218 ; AUS : null */
 
 export const PILOT_SICHT = Object.freeze(["chefin", "master"]);
 /** C2-MAQUETTE (lot 29) : au téléphone, les deux tableaux deviennent des cartes empilées (maquette : jamais de tableau à
@@ -124,6 +125,7 @@ export function V2Pilot(p = {}) { return nutzenDazu(<V2PilotKern {...p} />, p.ic
         ))}
       </div>
       <ProfilPilotTor karte={m.karte} />
+      <PilotBrancheTor karte={m.karte} heute={tag} ich={ich} />
     </section>
   );
 }

@@ -8,7 +8,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { tt } from "../../../../i18n.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx";
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-RESTE : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
 import { referenzVerdikte } from "../tranche172.js";
 import { useV2Verdikte } from "../../anschluss/EchtAnsicht.jsx";
 import { heuteIso } from "../../anschluss/QuellenBand.jsx";
@@ -48,7 +48,7 @@ export function TerrainLeitungKarten({ karten, kopie = false, online = true, onG
         <NeuMarke />
         <div className="v2t-kopf"><h3>{tt("Heute auf den Baustellen")}</h3>{n ? <span className="v2t-stand">{tt(n)}</span> : null}</div>
         {!online ? <p className="v2t-netz" role="status" data-v2t-offline="">{tt("Offline · letzter Stand, Verdikte nicht neu berechnet")}</p> : null}
-        {kopie ? <KopieBand /> : null}
+        {kopie ? <KopieBand /> : null}<ArbeitsstandMarke stand={kopie ? "kopie" : "real"} />
         {karten.leer ? <p className="v2e-leise" data-v2t-leer="">{tt("Heute ist kein Einsatz mit Pflichtteam geplant.")}</p> : (
           <div className="v2t-karten">
             {karten.karten.map((k) => (

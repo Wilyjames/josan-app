@@ -9,7 +9,7 @@ import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { v2InverseAn, istGeschaeftsfuehrung } from "./schalter.js";
 import { strategieTafel, STANDARD_OPTIONEN, HORIZONTE, datumText } from "./strategieWelt.js";
-import { plusTage } from "../../kern/index.js";
+import { plusTage } from "../../kern/index.js"; import { mitInverseEcht } from "./InverseEcht.jsx";   /* C2-INVERSE-REEL (8.1 + 8.5 sur le plan réel, concept:v2_inverse_reel_1219) : AUS = le même rendu qu'avant */
 
 const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
@@ -64,6 +64,6 @@ export function StrategieGF() {
 
 /** Le raccord dans l'hôte V2Vergleich : clé AUS ou autre profil → l'élément de l'hôte, inchangé (même objet). */
 export function mitStrategie(element) {
-  if (!v2InverseAn() || !istGeschaeftsfuehrung()) return element;
-  return <>{element}<Inhalt /></>;
+  if (!v2InverseAn() || !istGeschaeftsfuehrung()) return mitInverseEcht(element);
+  return mitInverseEcht(element, { uebung: <Inhalt /> });
 }

@@ -67,6 +67,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_equipe_1219", phase: "referenz", sieht: MOTOR, was: "Motor Team-Nachweis" },
   { key: "concept:v2_faisable_1219", phase: "referenz", sieht: MOTOR, was: "Motor Machbarkeit" },
   { key: "concept:v2_l0_1216", phase: "referenz", sieht: MOTOR, was: "Motor L0" },
+  { key: "concept:v2_maxalter_1219", phase: "referenz", sieht: MOTOR, was: "Gültigkeitsdauer der Quellen (maxAlter)" },   // C2-MONTAGES-C2 (F33)
   { key: "concept:v2_messen_1219", phase: "referenz", sieht: MOTOR, was: "Motor Nutzen-Kennzahlen" },
   { key: "concept:v2_modell_ebenen_1219", phase: "referenz", sieht: MOTOR, was: "Motor Modell-Ebenen" },
   { key: "concept:v2_niveau4_1219", phase: "referenz", sieht: MOTOR, was: "Motor Stufe 4" },
@@ -78,6 +79,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_krise_voll_1218", phase: "vergleich", sieht: LEITUNG, was: "Krise vollständig" },
   { key: "concept:v2_ecran_nutzen_1219", phase: "vergleich", sieht: LEITUNG, was: "Nutzen und Stufe 4 (Geschäftsführung, Administrator)" },
   { key: "concept:v2_inverse_1219", phase: "vergleich", sieht: LEITUNG, was: "Strategie-Ebene im Vergleich" },
+  { key: "concept:v2_inverse_reel_1219", phase: "vergleich", sieht: LEITUNG, was: "Ziel suchen und Strategie mit dem echten Plan (angespannteste Nacht als Vorschlag)" },
   // Pilot auf Lesen — echte Daten, nur lesen, nur Leitung
   { key: "concept:v2_echte_daten_1217", phase: "pilot", sieht: LEITUNG, was: "Echte Daten lesen (in den Leitungs-Bildschirmen)" },
   { key: "concept:v2_ecran_dossier_1217", phase: "pilot", sieht: LEITUNG, was: "Dossier aus der Lage" },

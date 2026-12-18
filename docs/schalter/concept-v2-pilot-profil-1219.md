@@ -30,3 +30,9 @@ La clé par profil n'élargit **aucun** droit : un profil du pilote hors de la p
 | Signal | aucun nouveau : l'arrêt reste `v2_pilot_anhalten` (plan.js, déjà en BESOIN COMPTE 1) | — |
 
 Lohn/Projekte : manuell, auf Wunsch des Chefs — Lohnbuchhaltung et Projektmanager ne reçoivent aucune différence ; aucune clé de paie ni de projet n'est pilotable. Paie : rien lu, rien écrit.
+
+## Hôtes branchés (C2-MONTAGES-C2, lot F33)
+Les hôtes des phases « Vergleich » et « Pilot auf Lesen » lisent `v2SichtbarFuerIch(clé)` (`v2/ansicht/schalter.js` → `pilot/profilTor.js` : vrai si UN des profils du compte passe `v2SichtbarFuer(clé, profil)`) au lieu de `v2…An()` :
+`V2LageKopf.jsx` (Lage + bouton Dossier), `V2Dossier.jsx`, `V2Vergleich.jsx`, `V2Krise.jsx`, `lage/V2LageVoll.jsx` — lignes existantes complétées, aucune ajoutée.
+Clé maître AUS → `v2SichtbarFuerIch(clé)` ≡ `schalterAn(clé)` pour toute carte et tout acteur (banc `src/modules/v2/ansicht/__tests__/montages-c2-1219.test.jsx` ①).
+Non tranché (décision du Chef) : `pilotLuecken` / `REGLER_SICHT` — einsatzleiter et fuhrpark restent hors de la population Leitung tant que le droit n'est pas décidé.

@@ -4052,6 +4052,16 @@
    "fiche": "docs/schalter/fix-abwesenheit-fremd-maid-1218.md",
    "migration": "20261218470000_abwesenheit_fremd_maid.sql",
    "bemerkung": "18.12 (ROUGES, abwesenheit maId) : garde lue par la greffe de public.app_state_ma_eintrag_eigen (20261218470000) : une ligne de state:antraege qui porte le maId d'une autre fiche n'est pas à soi (refus seul). Même clé côté client (aenderungMaId.js). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "concept:v2_zwilling_echt_1218",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/concept-v2-zwilling-echt-1218.md",
+   "migration": "20261218510000_v2_buero_offen.sql",
+   "bemerkung": "18.12 (fenêtre P, Lot Büro / Strategie) : garde lue par 20261218510000_v2_buero_offen.sql (public.v2_zwilling_echt_an) : AUS → zwilling_buero_offen_lesen rend 55000 ; côté écran, Büro et Strategie restent « nicht angeschlossen ». Entrée de l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
   }
  ]
 }

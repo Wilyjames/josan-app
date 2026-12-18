@@ -8,9 +8,9 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { v2VergleichAn } from "./schalter.js";
+import { v2SichtbarFuerIch, V2_ECRAN_VERGLEICH } from "./schalter.js";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */
 import { vergleichRechnen, auswahlUmschalten } from "./vergleich.js"; import { mitStrategie } from "./inverse/StrategieGF.jsx"; import { mitChoix } from "./choix/Choix.jsx";   /* C2-INVERSE (8.5) puis C2-ECRAN-CHOIX (7.5 + 8.2, concept:v2_ecran_choix_1219) : AUS = le même élément ; aucune ligne ajoutée */
-import { PLAENE } from "./kriseWelt.js";
+import { PLAENE } from "./kriseWelt.js"; import { mitBerichtZeile } from "./berichtZeile.jsx";   /* C2-AUDIT-RESTE : concept 2.4 (concept:v2_audit_reste_1219 ; AUS : les mêmes lignes) */
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtVergleich } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
 
 const ng = (t = "nicht gemessen") => <span className="v2e-ng">{tt(t)}</span>;
@@ -46,14 +46,14 @@ function Inhalt() {
       <div className="v2e-karte v2e-vgl-tabelle" data-ansicht="tabelle">
         <div className="v2e-scroll"><table data-tabelle="vergleich">
           <thead><tr><th scope="col" />{r.varianten.map((v) => <th key={v.id} scope="col" data-variante={v.id}>{tt(v.name)}</th>)}</tr></thead>
-          <tbody>{ZEILEN.map(([titel, f]) => <tr key={titel}><th scope="row">{tt(titel)}</th>{r.varianten.map((v) => <td key={v.id}>{f(v)}</td>)}</tr>)}</tbody>
+          <tbody>{mitBerichtZeile(ZEILEN).map(([titel, f]) => <tr key={titel}><th scope="row">{tt(titel)}</th>{r.varianten.map((v) => <td key={v.id}>{f(v)}</td>)}</tr>)}</tbody>
         </table></div>
       </div>
       <div className="v2e-vgl-karten" data-ansicht="karten">
         {r.varianten.map((v) => (
           <div key={v.id} className="v2e-karte" data-variante={v.id}>
             <h3>{tt(v.name)}</h3>
-            {ZEILEN.map(([titel, f]) => <div key={titel} className="v2e-vgl-zeile"><span className="v2e-leise">{tt(titel)}</span><span>{f(v)}</span></div>)}
+            {mitBerichtZeile(ZEILEN).map(([titel, f]) => <div key={titel} className="v2e-vgl-zeile"><span className="v2e-leise">{tt(titel)}</span><span>{f(v)}</span></div>)}
           </div>
         ))}
       </div>
@@ -63,6 +63,6 @@ function Inhalt() {
 }
 
 export function V2Vergleich() {
-  if (!v2VergleichAn()) return null;
+  if (!v2SichtbarFuerIch(V2_ECRAN_VERGLEICH)) return null;
   return mitChoix(mitStrategie(datenWahl({ fiktiv: () => <Inhalt />, echt: () => <EchtVergleich /> }).daten));   /* C2-INVERSE : concept 8.5, concept:v2_inverse_1219 (AUS ou autre profil : le même élément) */
 }
