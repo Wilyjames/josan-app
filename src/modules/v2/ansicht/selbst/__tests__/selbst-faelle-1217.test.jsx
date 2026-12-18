@@ -102,6 +102,7 @@ describe("la porte", () => {
     expect(await faellePorten(async () => { throw Object.assign(new Error("x"), { code: "PGRST202" }); }).faelle()).toMatchObject({ fehlt: true });
     expect(await faellePorten(async () => { throw Object.assign(new Error("x"), { code: "42501" }); }).faelle()).toEqual({ fehler: true, code: "42501", fehlt: false });
     expect(await faellePorten(async () => null).faelle()).toEqual({ fehler: true, code: "" });
+    expect(await faellePorten().faelle()).toEqual({ fehler: true, code: "", fehlt: false });   // brique pure : sans client injecté, rien n'est appelé
   });
 });
 
