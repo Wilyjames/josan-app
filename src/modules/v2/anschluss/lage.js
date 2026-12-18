@@ -12,7 +12,7 @@
 // ============================================================
 import { lauf, anzeigeEcht, nichtGeprueftText, bueroAnzeige } from "./echt.js";
 import { fehlendeQuellen } from "./datenFehlen.js";
-import { rechnungsId } from "./neuberechnen.js";
+import { rechnungsId } from "./neuberechnen.js"; import { vertraegeEchtAn, lageVertrag } from "./vertragEcht.js";   // G5 (AUDIT-16) : concept:v2_vertraege_echt_1218, AUS
 
 const DOMAENEN = ["personal"];
 const ZUSTAND_RANG = { bereit: 0, zu_bestaetigen: 1, nicht_moeglich: 2 };
@@ -42,7 +42,7 @@ export function v2Lage(stand, { heute = "" } = {}) {
     verdikte,
     summe: { schichten: verdikte.length, bereit: zaehle("bereit"), zuBestaetigen: zaehle("zu_bestaetigen"), nichtMoeglich: zaehle("nicht_moeglich"),
       schlimmster: verdikte.reduce((s, v) => (ZUSTAND_RANG[v.zustand] > ZUSTAND_RANG[s] ? v.zustand : s), verdikte.length ? "bereit" : "zu_bestaetigen") },
-    quellen: { ...l.a.quellen }, buero: bueroAnzeige(l), kopie: true, schreibt: false,
+    quellen: { ...l.a.quellen }, buero: bueroAnzeige(l), ...(vertraegeEchtAn() ? { vertrag: lageVertrag(l) } : {}), kopie: true, schreibt: false,
   };
 }
 
