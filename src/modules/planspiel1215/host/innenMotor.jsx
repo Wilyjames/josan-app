@@ -10,8 +10,30 @@
 // ============================================================
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { INNEN_SCHALTER, innenWas, innenLesen } from "./innen.js";
+import { INNEN_SCHALTER, innenWas, innenLesen, innenMotorAn } from "./innen.js";
 import { InnenSchicht } from "./innenSchicht.jsx";
+import { ansichtenVon } from "../../../lib/roles.js";
+// MONTAGES 1218 (host/montagen.js) : la Zentrale E6, les Quartiere E5, le tampon QUELLEN — chacun sous sa clé (AUS : rien)
+import { zentraleWas, zentraleAn, zentraleLesen, quartiereAn, quartiereLesen, quellenStempelAn, quellenZeiten } from "./montagen.js";
+import { stempelAusInnen } from "../../v2/quellen/stempel.js";
+import { QuellStempel } from "../../v2/quellen/QuellStempel.jsx";
+
+// les lecteurs des vues montées, chargés à la première ouverture seulement (clés AUS : jamais chargés)
+export const MONTAGE_LESER = Object.freeze({
+  zentrale: () => Promise.all([import("./pupitre/pupitreDaten.js"), import("../../../lib/vernetzung/leser.js"), import("../lesen/zentrale.js"), import("../lesen/pupitre.gen.json")])
+    .then(([P, V, Z, G]) => ({ roh: P.pultRohLesen, schutz: V.schutzRegler, lesen: Z.lesenZentrale, gen: G.default || G })),
+  quartiere: () => Promise.all([import("../../v2/anschluss/appStand.js"), import("../../v2/anschluss/echt.js"), import("../lesen/quartiere.js")])
+    .then(([A, E, Q]) => ({ stand: A.appStand, laufen: E.lauf, lesen: Q.lesenQuartiere })),
+});
+
+/** QUELLEN (concept:v2_quellen_1218) : un tampon par source de l'intérieur, sous sa ligne « Stand » ; clé AUS ou rien lu : null. */
+export function standZusatzAus(modell, { minute = null, an = quellenStempelAn, jetzt = null } = {}) {
+  if (!an() || !modell || typeof modell !== "object" || !modell.stand || typeof modell.stand.quellen !== "object" || !modell.stand.quellen) return null;
+  const st = stempelAusInnen(modell.stand, { zeiten: quellenZeiten(Object.fromEntries(Object.entries(modell.stand.quellen).filter(([, v]) => v === "gelesen")), minute), jetzt });
+  const namen = Object.keys(st);
+  if (!namen.length) return null;
+  return <span className="pli-quellen" data-pli-quellen="">{namen.map((n) => <QuellStempel key={n} stempel={st[n]} an={an} />)}</span>;
+}
 
 // la table « sorte de lien → domaine » de la vue (PLANSPIEL-2, lesen/innen/ansicht/InnenAnsicht.jsx#zielDomaene), chargée avec elle
 const ZIEL_TABELLE = () => import("../lesen/innen/ansicht/InnenAnsicht.jsx");
@@ -42,19 +64,35 @@ export function refAus(ref, zielDomaene = null) {
  * Le pont donné à la ville. `app` : l'objet de l'hôte (app._innenQ = les sources, app.baustellen = les maisons « bau.* ») ;
  * `ansichtLaden(domaene)` → le composant de la vue ; `wurzelBauen` : createRoot (la porte des bancs).
  */
-export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBauen = createRoot, zielTabelle = ZIEL_TABELLE }) {
+export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBauen = createRoot, zielTabelle = ZIEL_TABELLE, montageLeser = MONTAGE_LESER }) {
   const optWas = () => ({ an, appBaustellen: app.baustellen || null, quellen: app._innenQ || null });
-  const was = (id) => { try { return innenWas(id, optWas()); } catch { return null; } };
+  const was = (id) => {
+    // MONTAGES · E6 : un élément de l'Autopilot ouvre la Zentrale (clé du quartier ET Leitung ; sinon son intérieur)
+    try { const z = innenMotorAn(an) ? zentraleWas(id, { profil, ...(an ? { an } : {}) }) : null; if (z) return z; } catch { /* son intérieur */ }
+    try { return innenWas(id, optWas()); } catch { return null; }
+  };
   const lesen = async (ref) => {
+    if (ref && typeof ref === "object" && ref.domaene === "zentrale") {   // MONTAGES · E6
+      if (!zentraleAn(profil, ...(an ? [an] : []))) return { art: "aus", domaene: "zentrale" };
+      let L = null; try { L = await montageLeser.zentrale(); } catch { return { art: "fehler", domaene: "zentrale" }; }
+      return zentraleLesen(ref, { profil, heute, ...L });
+    }
+    if (ref && typeof ref === "object" && ref.domaene === "quartiere") {   // MONTAGES · E5
+      if (!quartiereAn(profil, ...(an ? [an] : []))) return { art: "aus", domaene: "quartiere" };
+      let L = null; try { L = await montageLeser.quartiere(); } catch { return { art: "fehler", domaene: "quartiere" }; }
+      let rechte = null; try { rechte = ansichtenVon(profil) || []; } catch { rechte = []; }
+      return quartiereLesen(ref, { profil, heute, rechte, quellen: app._innenQ || null, ...L });
+    }
     let zd = null;
     if (typeof ref === "string" && /^[a-z]+:/.test(ref.trim())) { try { zd = (await zielTabelle()).zielDomaene || null; } catch { zd = null; } }
     let r = refAus(ref, zd);
     if (typeof r === "string") { const w = was(r); if (w && w.art === "kein") return { art: "kein", id: r, text: w.text }; r = w && w.art === "innen" ? w.ref : r; }
     return innenLesen(r, { profil, heute, quellen: app._innenQ || {}, kw: app._innenKw || null, an });
   };
+  const standZusatz = (modell) => { try { return standZusatzAus(modell, { minute: Number.isInteger(app._innenMinute) ? app._innenMinute : null }); } catch { return null; } };
   const malen = () => {
     const s = app._innenSchicht; if (!s) return;
-    s.wurzel.render(<InnenSchicht {...s.props} lesen={lesen} ansichtLaden={ansichtLaden} />);
+    s.wurzel.render(<InnenSchicht {...s.props} lesen={lesen} ansichtLaden={ansichtLaden} standZusatz={standZusatz} />);
   };
   const schliessen = () => {
     const s = app._innenSchicht; app._innenSchicht = null;
@@ -67,11 +105,23 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     schliessen();
     app._innenKw = txt(kw) || null;
     let wurzel; try { wurzel = wurzelBauen(el); } catch { return false; }
-    app._innenSchicht = { wurzel, props: { start: w.ref, startTitel: txt(titel) || null, viertel: txt(viertel) || null, thema: "dunkel", stand: 0,
+    const zentrale = w.ref && typeof w.ref === "object" && w.ref.domaene === "zentrale";   // MONTAGES · E6 : le fil « Stadt › Autopilot »
+    app._innenSchicht = { wurzel, props: { start: w.ref, startTitel: zentrale ? "Autopilot" : txt(titel) || null, viertel: zentrale ? null : txt(viertel) || null, thema: "dunkel", stand: 0,
       zu: () => { schliessen(); if (zu) zu(); }, einstellen: einstellen ? () => { schliessen(); einstellen(); } : null } };
     malen();
     return true;
   };
+  // MONTAGES · E5 : le bouton « Quartiere » de l'en-tête (clés ET profil du bureau ; sinon rien ne s'ouvre)
+  const quartiereDa = () => { try { return innenMotorAn(an) && quartiereAn(profil, ...(an ? [an] : [])); } catch { return false; } };
+  const quartiereOeffnen = (el, { zu = null } = {}) => {
+    if (!el || !quartiereDa()) return false;
+    schliessen();
+    app._innenKw = null;
+    let wurzel; try { wurzel = wurzelBauen(el); } catch { return false; }
+    app._innenSchicht = { wurzel, props: { start: { domaene: "quartiere" }, startTitel: "Quartiere", viertel: null, thema: "dunkel", stand: 0, zu: () => { schliessen(); if (zu) zu(); }, einstellen: null } };
+    malen();
+    return true;
+  };
   const neu = () => { const s = app._innenSchicht; if (!s) return; s.props = { ...s.props, stand: s.props.stand + 1 }; malen(); };
-  return { was, oeffnen, neu, schliessen, lesen };
+  return { was, oeffnen, neu, schliessen, lesen, quartiereDa, quartiereOeffnen };
 }

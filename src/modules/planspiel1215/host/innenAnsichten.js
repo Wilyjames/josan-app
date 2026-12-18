@@ -10,6 +10,9 @@ export const ANSICHTEN = Object.freeze({
   mitarbeiter: () => import("../lesen/innen/ansicht/mitarbeiter.jsx"),
   wochenplan: () => import("../lesen/innen/ansicht/wochenplan.jsx"),
   profil: () => import("../lesen/innen/ansicht/profil.jsx"),
+  // MONTAGES 1218 : la Zentrale (E6) et les Quartiere (E5) de PLANSPIEL-2, par host/montageAnsichten.jsx (clés AUS : jamais ouverts)
+  zentrale: () => import("./montageAnsichten.jsx").then((m) => ({ default: m.ZentraleStufe })),
+  quartiere: () => import("./montageAnsichten.jsx").then((m) => ({ default: m.QuartiereStufe })),
 });
 export const ALLGEMEIN = () => import("../lesen/innen/ansicht/InnenAnsicht.jsx");
 
