@@ -29,7 +29,7 @@ import { kwGrenzen, kwVon, inKw, ueberlapptKw } from "./kw.js";
 import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js";
 // BUERO = leserRpc.js#BUERO_LISTE (comparées au banc ; leserRpc.js tire Supabase, il n'est pas importé).
 import { BUERO } from "../signale.js";
-import { namenRegel, katalogAblaeufe, ablaeufeBauen, gestenBauen, istAbwesenheitsAblauf, ABWESENHEIT_TITEL } from "./_innen.js";   // F43 B3 : la garde commune (PLANSPIEL-2)   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
+import { namenRegel, katalogAblaeufe, ablaeufeBauen, gestenBauen, istAbwesenheitsAblauf, ABWESENHEIT_TITEL, quellenStand } from "./_innen.js";   // F43 B3 : la garde commune (PLANSPIEL-2)   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
 
 // Abläufe du catalogue qui vivent sur une Baustelle (LOT 11b, COORD : « une Baustelle avec des Schichten a des Abläufe »).
 // Les objets d'un Ablauf sont des ids « schicht:<datum>-<kasten> » de cette KW ; une source non lue → « nicht gelesen ».
@@ -102,7 +102,9 @@ function baustellenUebersicht(Q, { b, h, g, selbst, nein, roh = null }) {
     kw: g ? g.kw : NICHT_GELESEN, von: g ? g.von : null, bis: g ? g.bis : null,
     stand: { kw: g ? g.kw : NICHT_GELESEN, heute: h, betrachter: b, leer: !!schW && !objekte.length,
       satz: schW && !objekte.length ? `Keine Baustelle mit Schicht in KW ${kwNr}.` : null,
-      zahlen: { baustellen: schW ? objekte.length : NICHT_GELESEN } },
+      zahlen: { baustellen: schW ? objekte.length : NICHT_GELESEN },
+      // le tampon des sources (« gelesen » | « nicht gelesen » | « fehler »), comme les autres intérieurs (_innen.js#standBauen)
+      quellen: quellenStand(roh, ["baustellen", "schichten"]) },
     objekte, links,
     ablaeufe: ablaeufeBauen(kat, objVon), signale: NICHT_GELESEN, gesten: gestenBauen(kat, SCHIRME, objVon),
     nichtGelesen,
@@ -261,6 +263,7 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
       },
       gelesen: QUELLEN.filter((k) => Q[k]),
       nichtGelesen: nichtGelesen.map((x) => x.id),
+      quellen: quellenStand(q, QUELLEN),
     },
     objekte: { adresse: stamm && txt(stamm.adresse) ? txt(stamm.adresse) : NICHT_GELESEN, schichten, unterkunft, tagesberichte, ln },
     links: g ? [{ art: "wochenplan", titel: `Wochenplan KW ${kwNr}`, link: linkAdresse(adresseBauen({ view: "plan", montag })) },

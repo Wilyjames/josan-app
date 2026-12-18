@@ -34,7 +34,7 @@ import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js
 // BUERO = la même liste que la BUERO_LISTE du lecteur RPC de la Vernetzung (le banc compare les deux) ; leserRpc.js n'est pas
 // importé : il tire Supabase (garde H4 ④).
 import { BUERO } from "../signale.js";
-import { namenRegel, istAbwesenheitsAblauf, ABWESENHEIT_TITEL } from "./_innen.js";   // F43 B3 : la garde commune (PLANSPIEL-2)
+import { namenRegel, istAbwesenheitsAblauf, ABWESENHEIT_TITEL, quellenStand } from "./_innen.js";   // F43 B3 : la garde commune (PLANSPIEL-2)
 const ABWESENHEIT_SCHRITT = "Schritt einer Abwesenheit";   // le pas d'une absence, comme lesen/zentrale.js   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
 
 export const INNEN_MITARBEITER_SCHALTER = "planspiel:innen_mitarbeiter_1218";
@@ -206,6 +206,7 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
       zahlen: Object.fromEntries(QUELLEN.filter((k) => k !== "mitarbeiter" && k !== "dossiers").map((k) => [k, g ? zahl(k) : NICHT_GELESEN])),
       gelesen: QUELLEN.filter((k) => Q[k]),
       nichtGelesen: nichtGelesen.map((x) => x.id),
+      quellen: quellenStand(q, QUELLEN),
     },
     nichtGelesen,
   };
