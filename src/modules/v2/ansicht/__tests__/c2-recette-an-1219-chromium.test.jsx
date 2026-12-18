@@ -33,7 +33,8 @@ export const C2_SCHLUESSEL = C2_FICHEN.map((f) => {
 const VORAUSSETZUNG = ["concept:v2_ecran_dossier_1217", "concept:v2_ecran_krise_1217", "concept:v2_ecran_lage_1217", "concept:v2_ecran_lage_voll_1218",
   "concept:v2_ecran_mz_1217", "concept:v2_ecran_selbst_1217", "concept:v2_ecran_stadt_1217", "concept:v2_ecran_terrain_1217", "concept:v2_ecran_vergleich_1217",
   "concept:v2_ecran_wochenplan_1217", "concept:v2_ergebnis_1218", "concept:v2_krise_voll_1218", "concept:v2_libellen_1218", "concept:v2_selbst_faelle_1217",
-  "concept:v2_warum_1218", "concept:v2_modell_1218", "concept:v2_signal_zustaende_1218", "zwilling:ein_zustand_1213", "zwilling:q2_konzept_1213"];
+  "concept:v2_warum_1218", "concept:v2_modell_1218", "concept:v2_signal_zustaende_1218", "zwilling:ein_zustand_1213", "zwilling:q2_konzept_1213",
+  "concept:v2_pilot_1218"];   // C2-PILOT-BRANCHE (F36) : le pilote 17.3/17.4 sur l’écran Pilot, clé du compte 2 au suffixe 1218
 export const KARTE = Object.fromEntries([...C2_SCHLUESSEL, ...VORAUSSETZUNG].map((k) => [k, "an"]));
 
 const BUEHNE = `
