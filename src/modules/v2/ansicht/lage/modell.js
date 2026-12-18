@@ -128,7 +128,7 @@ export function kennzahlen(verdikte = []) {
   ];
 }
 
-const HZ_TEXT = { vergangen: "Historie", jetzt: "Jetzt", "24h": "24 Std.", "7t": "7 Tage", "30t": "30 Tage", "90t": "90 Tage" };
+const HZ_TEXT = ["Historie", "Jetzt", "24 Std.", "7 Tage", "30 Tage", "90 Tage"];   // dans l'ordre de HORIZONTE (zeitachse.js)
 /** La frise (13.1) : chaque horizon, le nombre d'Einsätze qui y tombent ; au-delà de la semaine lue : « nicht gelesen ». */
 export function zeitleiste(verdikte = [], { jetzt = null, bis = null } = {}) {
   const n = {};
@@ -137,7 +137,7 @@ export function zeitleiste(verdikte = [], { jetzt = null, bis = null } = {}) {
   return HORIZONTE.map((h, i) => {
     const vorher = i > 1 ? HORIZONTE[i - 1].bis : 0;
     const gelesen = h.key === "vergangen" || h.key === "jetzt" || gelesenBis == null || gelesenBis > vorher;
-    return { key: h.key, text: HZ_TEXT[h.key], genau: h.genau, anzahl: gelesen ? n[h.key] || 0 : null, gelesen };
+    return { key: h.key, text: HZ_TEXT[i] || h.key, genau: h.genau, anzahl: gelesen ? n[h.key] || 0 : null, gelesen };
   });
 }
 

@@ -1,5 +1,5 @@
 // V2 · LAGE COMPLÈTE · kopie.js — la copie de référence (concept 17.2, inventée) avec ses segments, et son instant de
-// lecture fixe (lundi 14.12.2026, 18:00 Berlin : les deux Einsätze de 22 h sont « à venir »). Simulation = la même copie
+// lecture fixe (lundi 14.12.2026, 18:00 Berlin : les deux Einsätze de 22 Uhr sont « à venir »). Simulation = la même copie
 // avec la Verstärkung fictive Y. PUR.
 import { dossier172, eingabe } from "../tranche172.js";
 import { berlinMinuten } from "../../kern/index.js";
