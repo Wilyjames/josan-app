@@ -71,7 +71,7 @@ describe("QUELLEN · tampons dans les écrans V2 (Chromium)", () => {
       const page = await seite({ breite, dunkel });
       await page.evaluate(() => window.__zeigen(true));
       await page.locator('[data-anker="v2.lage.voll"]').waitFor();
-      const texte = await page.locator("[data-v2-stempel]").evaluateAll((l) => l.map((x) => [x.getAttribute("data-zustand"), x.innerText]));
+      const texte = await page.locator("[data-v2-stempel]:not([data-v2-quellen-kopf] *)").evaluateAll((l) => l.map((x) => [x.getAttribute("data-zustand"), x.innerText]));
       expect(texte.length).toBeGreaterThanOrEqual(6);
       for (const [, t] of texte) expect(t).toMatch(/^Stand (\d\d:\d\d|nicht gemessen) · /);
       const block = await page.locator('[data-anker="q.block"] [data-v2-stempel]').evaluateAll((l) => l.map((x) => x.innerText));
@@ -79,6 +79,7 @@ describe("QUELLEN · tampons dans les écrans V2 (Chromium)", () => {
       expect(block[1]).toMatch(/^Stand \d\d:\d\d · Wochenplan \+ Stammdaten$/);
       expect(block[2]).toBe("Stand nicht gemessen · Vertretungsplan · nicht gelesen");
       expect(await page.locator('[data-anker="v2.terrain.leitung"] [data-v2-stempel]').count()).toBe(2);
+      expect(await page.locator('[data-anker="v2.lage.voll"] [data-v2-quellen-kopf] summary').innerText()).toBe("Quellen: 1 gelesen");   // en-tête 10.2
       expect(await page.evaluate(breitOk), `${wo} : pas de défilement en largeur`).toSatisfy(([a, b]) => a <= b);
       expect(page.anfragen).toEqual([]);
       expect(page.fehler).toEqual([]);
