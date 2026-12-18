@@ -1,7 +1,7 @@
 # C2-MANIFESTE-V2 (lot interne I29, compte 2) — patchs pour le compte 1
 
 Écrit le 19.12.2026 par la fenêtre C2-MANIFESTE-V2 du compte 2. Cette branche (`reprise/c2-manifeste-v2-1219`, depuis
-`origin/reprise/pose-1218-m` @cea0b203ea) ne contient **que ce dossier** : aucun fichier du compte 1 n'est modifié ici.
+`origin/reprise/pose-1218-m` @cea0b203ea ; vérifié aussi sur @d25b2dccd9, voir Preuves 6) ne contient **que ce dossier** : aucun fichier du compte 1 n'est modifié ici.
 Les changements sont livrés en patchs, prouvés sur un arbre propre de `pose-1218-m`.
 
 Ce que ça règle (écarts de `docs/plan-1217/audit/ALLUMAGE-ORDRE.md`, branche `reprise/c2-allumage-ordre-1219`) :
@@ -142,6 +142,16 @@ Toutes sur l'arbre `pose-1218-m` @cea0b203ea + patchs 1 et 2 (commandes relancé
    `ecrans-172-1217`, `krise-selbst-1217`, `vergleich-1217`, `mz-1218`, `selbst-faelle-1217`, `stadt-1217`, `warum-1218`.
    Le banc `c2-recette-an-1219-chromium` (branche `reprise/c2-recette-an-1219`) ne lit que les fiches `*-1219.md` : les patchs n'en
    touchent aucune, il n'est donc pas concerné.
+
+6. **Rejeu sur la nouvelle tête** `reprise/pose-1218-m` @d25b2dccd9 (la pose a avancé pendant le lot ; 10 fiches et du code ont
+   changé, dont la ligne Profil de `concept-v2-audit-terrain-1218.md`) :
+   - `git apply --check` des patchs 1 et 2 : OK ; les deux appliqués : `messung-schalter-manifest.mjs --pruefen` → « aktuell » (**le JSON
+     du patch 1 reste exact**), `zwilling-fichen-index.mjs --pruefen` → 0, `echtzeit-karte.mjs --check` → « aktuell » ;
+   - ALLUMAGE patché : mêmes chiffres qu'au point 3 ((a) 0 ; (f) 9 voulus ; liste corrigée : seul `concept:v2_ecran_krise_1217`, fait sur `c2-recette-an`) ;
+   - les 22 bancs, UTC puis Europe/Berlin, chacun seul, `--maxWorkers=1` : **44 passages sur 44 verts, 698 tests**.
+     `registre-recette-1218` est vert sur cette tête : le BESOIN « ligne Profil » du point 5 est déjà réglé par la pose.
+     `grep -E 'failed|skipped|:: *$'` ne renvoie que les 2 lignes du `it.skip` écrit dans `diagnose-register-projektion-lecteurs`
+     (l. 2463, « connu-limité »), identique sans les patchs.
 
 ## Les 65 clés ajoutées au manifeste
 
