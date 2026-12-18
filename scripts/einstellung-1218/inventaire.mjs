@@ -33,7 +33,19 @@ function istLesen(f) {
   if (j && j.ist) j = typeof j.ist === "string" ? JSON.parse(j.ist) : j.ist;
   return j;
 }
-const IST = { prod: istLesen(arg("--ist-prod")), staging: istLesen(arg("--ist-staging")) };
+// --dossier-ist <d> : les lectures de la coordination (read_from-<ort>.json = [{ value: carte }], app_config-keys-<ort>.json =
+// [{ key, len }] sans valeurs) ; complète ce que la sonde lecture-seule.sql donnerait.
+function dossierLesen(d, ort, am) {
+  if (!d) return null;
+  const f = (n) => path.join(d, `${n}-${ort}.json`);
+  if (!fs.existsSync(f("read_from"))) return null;
+  let rf = JSON.parse(fs.readFileSync(f("read_from"), "utf8")); if (Array.isArray(rf)) rf = rf[0]; if (rf && rf.value) rf = rf.value;
+  const ac = fs.existsSync(f("app_config-keys")) ? JSON.parse(fs.readFileSync(f("app_config-keys"), "utf8")).map((x) => ({ key: x.key, typ: null, taille: x.len, wert: null })) : null;
+  return { gelesen_am: am, read_from: rf, ...(ac ? { app_config: ac } : {}) };
+}
+const DOSSIER = arg("--dossier-ist", fs.existsSync(path.join(W, "docs/plan-1217/einstellung/read_from-prod.json")) ? path.join(W, "docs/plan-1217/einstellung") : null);
+const DOSSIER_AM = arg("--dossier-am", "18.12 21:17 (coordination, docs/plan-1217/einstellung)");
+const IST = { prod: istLesen(arg("--ist-prod")) || dossierLesen(DOSSIER, "prod", DOSSIER_AM), staging: istLesen(arg("--ist-staging")) || dossierLesen(DOSSIER, "staging", DOSSIER_AM) };
 // le cliché V2 du 18.12 15:40 (lu par la coordination, clés citées par src/modules/v2 seulement)
 const SCHNAPP = (() => { try { return JSON.parse(fs.readFileSync(path.join(W, "docs/v2-1216/registre/read_from.json"), "utf8")); } catch { return null; } })();
 function istWert(ort, k) {
@@ -54,7 +66,7 @@ const PROD = baum(PROD_REF);
 const INT = baum(INT_REF);
 
 // ---- classes ----------------------------------------------------------------------------------------------------------------
-const KLASSEN = ["PAIE", "PROJEKTE", "PLANSPIEL", "DANGEREUX", "HOTFIX/FIX", "CONCEPT/V2"];
+const KLASSEN = ["PAIE", "PROJEKTE", "PLANSPIEL", "DANGEREUX", "HOTFIX/FIX", "CONCEPT/V2", "LOCAL"];
 const RE_PAIE = /(^|[:._])(gehalt|stundensatz|stundensaetze|zielstunden|verdienst|abrechnung|zuschlag|zuschlaege|vorschuss)($|[:._])|lohn|loehne|paie|^abschluss[.:]|^netz:geld/;
 const RE_PROJ = /^(projekte|projektierung|rechnung)[:.]|projekt(?!ion)|angebot|_auftraege|auftraege_|:auftrag$|frist_pflicht_auftrag|_lv_|lv_db|lv_summe|lv_alarm|lv_position|lv_zuordnung|marge|ln:freigabe_buero_lnprojekt/;
 const RE_PLAN = /^planspiel[:.]|^concept:planspiel|innen/;
@@ -64,14 +76,30 @@ function gefahr(e) {
   if (e.ein === "aus") return "l'« allumage » vaut « aus » : il COUPE quelque chose (copie, lecture) ; bascule d'architecture, pas un réglage";
   if (["tables", "dual", "server", "fiche", "kv", "storage"].includes(e.ein)) return `bascule de stockage / de mode (« ${e.ein} ») : plan T22, preuve d'égalité exigée avant`;
   if (/^kvs?[:.]|:kv$|^storage:|^versions_tout|^schreib_zeile|^lies_zeile|^backfill:|^db:|^sync:/.test(k)) return "bascule de stockage (KV / lignes) : plan T22, pas un réglage métier";
+  if (/testmodus|test_modus|trocken|_probe_/.test(k)) return "mode d'essai : l'allumer fait tourner l'app en essai (rien de réel ne part) ; « aus » est l'état de production";
   if (/^demo:|werksreset|^papierkorb:|loeschen|purge|entfernen/.test(k)) return "efface ou purge des données à l'allumage";
   if (/lexoffice|^push:|whatsapp|mail_versand|^ics:/.test(k)) return "envoie hors de l'app (service externe, Push ou courriel réel)";
   if (/^rechte[:.]|^auth:|^anmeldung:|^konto:|^sicherheit:|^app_state[.:]/.test(k)) return "change le modèle de droits / de connexion : un compte peut perdre un accès ; à tester par profil sur le staging";
   if (/jamais en prod|niemals in (der )?prod|nie in (der )?Produktion/i.test(f)) return "la fiche interdit l'allumage en prod";
   return null;
 }
+// une clé lue dans le NAVIGATEUR (localStorage / sessionStorage), pas dans read_from : aucun réglage serveur possible
+function lokal(e) {
+  if (e.migrations.length) return false;
+  const ek = e.k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  for (const f of e.client) {
+    const t = fs.readFileSync(path.join(W, f), "utf8");
+    const konst = [...t.matchAll(new RegExp(`(\\w+)\\s*=\\s*["']${ek}["']`, "g"))].map((m) => m[1]);
+    const namen = [`["']${ek}["']`, ...konst.map((c) => `\\b${c}\\b`)];
+    const ls = namen.some((n) => new RegExp(`(localStorage|sessionStorage|\\bls)\\.(getItem|get|setItem|removeItem)\\(\\s*${n}`).test(t));
+    const rf = namen.some((n) => new RegExp(`schalterAn\\w*\\(\\s*${n}|\\[\\s*${n}\\s*\\]`).test(t));
+    if (ls && !rf) return true;
+  }
+  return false;
+}
 function klasse(e) {
-  const k = e.k; const titel = (e.ficheTexte.match(/^#\s*(.*)/m) || [, ""])[1];
+  const k = e.k;
+  if (lokal(e)) return { klasse: "LOCAL", warum: "bascule du navigateur (localStorage/sessionStorage), pas une clé read_from : rien à régler au serveur ; absente = comportement voulu" }; const titel = (e.ficheTexte.match(/^#\s*(.*)/m) || [, ""])[1];
   if (RE_PAIE.test(k) || /Lohnabrechnung|Lohnrechnung|Lohnkosten|Lohn auf Stufe|Lohn je |chemins de paie|dans la paie|\bpaie\b/.test(titel) && !/hors paie|keine Lohn/i.test(titel)) return { klasse: "PAIE", warum: "touche la paie (nom de clé ou titre de fiche)" };
   if (RE_PROJ.test(k)) return { klasse: "PROJEKTE", warum: "Projekte / Aufträge / Nachträge / Angebote / LV / Rechnungen" };
   if (RE_PLAN.test(k)) return { klasse: "PLANSPIEL", warum: "Planspiel innen : allumer après la pose qui le contient" };
@@ -126,7 +154,14 @@ function inPose(dateien, baumX, k) {
 const schalter = roh.map((e) => {
   const { klasse: kl, warum } = klasse(e);
   const fa = ficheAuszug(e, keySet);
+  if (/:kv$/.test(e.k) && e.ein === "an" && !e.einQuelle.startsWith("ETAT")) { e.ein = "aus"; e.einQuelle = "kvAus (backendFlag.js) : « aus » coupe la copie KV"; }
   const prod = istWert("prod", e.k), staging = istWert("staging", e.k);
+  // la valeur posée (hors « aus ») confirme ou corrige la valeur d'allumage présumée
+  for (const x of [prod, staging]) {
+    const v = x.wert;
+    if (typeof v !== "string" || v === "aus" || v === e.ein) continue;
+    if (/^(présumé|read_from\[)/.test(e.einQuelle)) { e.ein = v; e.einQuelle = `valeur posée lue (${x.quelle}) ; avant : ${e.einQuelle}`; }
+  }
   const code = [...e.migrations, ...e.client];
   const zustand = (x) => x.wert === undefined ? "non lu" : x.wert === null ? "absente (AUS)" : x.wert === e.ein ? "AN" : `« ${x.wert} » (pas la valeur d'allumage)`;
   const risiko = [];
@@ -139,6 +174,7 @@ const schalter = roh.map((e) => {
   if (prod.wert === "aus" || staging.wert === "aus") risiko.push("« aus » POSÉ explicitement (retour voulu ?) : décision avant de rallumer");
   if (fa.profil) risiko.push(`visible : ${fa.profil}`);
   else if (!e.client.length) risiko.push("aucun écran : effet au serveur seulement");
+  for (const [o, x] of [["prod", prod], ["staging", staging]]) if (typeof x.wert === "string" && x.wert !== "aus" && x.wert !== e.ein) risiko.push(`${o} porte « ${x.wert} », le code allume avec « ${e.ein} » : à trancher`);
   if (e.einQuelle.startsWith("présumé")) risiko.push("valeur d'allumage présumée « an » (aucune comparaison lue) : vérifier dans la fiche");
   return {
     cle: e.k, domaine: e.k.split(/[:.]/)[0], klasse: kl, klasse_warum: warum,
@@ -147,11 +183,11 @@ const schalter = roh.map((e) => {
     prod: zustand(prod), prod_quelle: prod.quelle, staging: zustand(staging), staging_quelle: staging.quelle,
     a_allumer: !["AN"].includes(zustand(prod)) || !["AN"].includes(zustand(staging)),
     code_en_prod: inProd, code_en_l: inInt,
-    aus_explicite: prod.wert === "aus" || staging.wert === "aus",
+    aus_explicite: e.ein !== "aus" && (prod.wert === "aus" || staging.wert === "aus"),
     precondition: vor || null,
     risque: risiko.join(" · "),
     sql_ein: sqlReadFrom(e.k, e.ein), sql_retour: sqlZurueck(e.k),
-    toucher: !["PAIE", "PROJEKTE"].includes(kl),
+    toucher: !["PAIE", "PROJEKTE", "LOCAL"].includes(kl),
   };
 });
 
@@ -181,7 +217,7 @@ const PARAM = [
   { key: "kraftstoff_verbrauch_bus_l100", def: 12, was: "Verbrauch Bus (l/100 km)", quelle: "seed.sql (§2.3)" },
   { key: "kraftstoff_preis_eur_l", def: 2, was: "Kraftstoffpreis €/l (Schätzung der Anfrage)", quelle: "seed.sql (§2.3) — besser : Mittel der geprüften Tankbelege der letzten 30 Tage (données réelles, à lire)" },
   { key: "arbzg", def: { ruhezeit_h: 11, max_stunden_tag: 10, ziel_stunden_woche: 40 }, was: "ArbZG-Prüfung : Ruhezeit, Höchststunden je Tag (Kontrolle, keine Lohnrechnung)", quelle: "seed.sql (ArbZG, Radar v1)", hinweis: "ziel_stunden_woche ist ein Lohn-Bezug : NICHT ändern, nur ruhezeit_h und max_stunden_tag prüfen" },
-  { key: "urlaub_uebertrag_verfall", def: "03-31", was: "Verfall des Urlaubsübertrags", quelle: "seed.sql (Kasten/v2) ; § 7 BUrlG" },
+  { key: "urlaub_uebertrag_verfall", paie: true, was: "Verfall des Urlaubsübertrags (PAIE selon la coordination, 18.12)" },
   { key: "zuverlaessigkeit_start", def: 100, was: "Notation : Startwert", quelle: "seed.sql (P5)" },
   { key: "bewertung_delta_stellungnahme", def: -5, was: "Notation : Abzug je Stellungnahme als Verursacher", quelle: "seed.sql (P5)" },
   { key: "netz_frist_mindest", def: null, was: "Mindestfrist des Netzes (Werktage) ; Code-Standard 14 wenn die Zeile fehlt", quelle: "valeur du code (20261208021000, coalesce … 14)", hinweis: "fehlt die Zeile, gilt 14 : keine Zeile nötig" },
@@ -197,7 +233,7 @@ function paramZeile(p) {
   const klasse = p.paie ? "PAIE" : p.projekt ? "PROJEKTE" : /DANGEREUX/.test(p.hinweis || "") ? "DANGEREUX" : "PARAMETER";
   const ist = (ort) => { const i = IST[ort]; if (!i || !i.app_config) return { wert: undefined, text: "non lu" };
     const z = i.app_config.find((x) => x.key === p.key); if (!z) return { wert: null, text: "absente" };
-    if (z.wert == null) return { wert: undefined, text: `${z.typ}, ${z.taille} signes (masqué)` };
+    if (z.wert == null) return { wert: undefined, text: z.typ ? `${z.typ}, ${z.taille} signes (masqué)` : `présente, ${z.taille} signes (valeur non lue)` };
     const leer = z.wert === 0 || z.wert === "" || (typeof z.wert === "object" && !Object.keys(z.wert).length);
     return { wert: z.wert, text: `${JSON.stringify(z.wert)}${leer ? " (VIDE/0)" : ""}` }; };
   const prod = ist("prod"), staging = ist("staging");
@@ -207,6 +243,8 @@ function paramZeile(p) {
     sql_ein: sql, sql_hinweis: sql ? "« on conflict do nothing » : n'écrase JAMAIS une valeur posée ; une valeur VIDE/0 lue se corrige à la main après relecture" : null };
 }
 const parameter = PARAM.map(paramZeile);
+const bekannt = new Set(PARAM.map((p) => p.key).concat(["read_from"]));
+const andereZeilen = [...new Set(["prod", "staging"].flatMap((o) => (IST[o] && IST[o].app_config ? IST[o].app_config.map((x) => x.key) : [])))].filter((k) => !bekannt.has(k)).sort();
 const mindest = { prod: IST.prod && IST.prod.mindest || "non lu", staging: IST.staging && IST.staging.mindest || "non lu",
   was: "Mindestbestand je Artikel (PSA in state:verwaltung.psaArtikel[].mindest ; Material in state:material.artikel[].mindest) : un Artikel ohne Mindestbestand löst nie « Bestand niedrig » aus.",
   vorschlag: "pas de valeur inventée : la Material-/PSA-Verantwortung saisit le Mindestbestand des articles comptés « ohne_mindest » (écran Material / PSA) ; source = consommation réelle (Ausgaben der letzten 90 Tage), pas le code",
@@ -265,7 +303,7 @@ const json = {
     parameter: zaehl(parameter, (p) => p.klasse),
     signale: { gesamt: signale.length, paie: signale.filter((s) => s.klasse === "PAIE").length, mit_zusatzschluessel: signale.filter((s) => s.schluessel.length > 1).length },
   },
-  schalter, portes, parameter, mindest, signale, paie_signale_unveraendert: PAIE_UNVERAENDERT,
+  schalter, portes, parameter, autres_lignes_app_config: andereZeilen, mindest, signale, paie_signale_unveraendert: PAIE_UNVERAENDERT,
 };
 function md() {
   const L = [];
@@ -286,18 +324,25 @@ function md() {
   L.push("| Fichier | Contenu | Clés |", "|---|---|---|");
   for (const [n, v] of Object.entries(json.lots)) L.push(`| \`${n}\` | ${v.titre} | ${v.cles} |`);
   L.push("| `retour.sql` | retire les clés des lots | — |", "");
-  L.push("## 1. Clés read_from (par classe)", "");
+  const cell = (x) => String(x == null ? "—" : x).replace(/\|/g, "\\|").replace(/\n/g, " ");
+  const zeile = (s) => `| \`${s.cle}\` | ${s.klasse} | ${s.fiche ? `[${path.basename(s.fiche)}](../schalter/${path.basename(s.fiche)})` : "aucune"} | ${cell(s.titel || s.wirkung)} | ${cell(s.empfehlung)}${s.abhaengig.length ? ` · liée : ${s.abhaengig.map((x) => `\`${x}\``).join(", ")}` : ""} | ${cell(s.klasse === "DANGEREUX" || s.klasse === "LOCAL" ? `**${s.klasse_warum}** · ${s.risque}` : s.risque)} | ${cell(s.prod)} | ${cell(s.staging)} | ${s.toucher && !s.aus_explicite && s.klasse !== "DANGEREUX" ? `\`${cell(s.sql_ein)}\`` : "— (pas de lot)"} |`;
+  const KOPF = ["| Clé | Classe | Fiche | Effet de l'allumage | Empfehlung / ordre | Risque | Prod | Staging | SQL d'allumage |", "|---|---|---|---|---|---|---|---|---|"];
+  const offen = schalter.filter((s) => s.a_allumer);
+  L.push("## 1. Clés read_from pas AN (prod ou staging)", "");
+  L.push(`${offen.length} clés sur ${schalter.length}. Les autres (${schalter.length - offen.length}) sont AN des deux côtés : liste compacte en 1c, détail dans le JSON.`, "");
+  L.push("### 1a. « aus » posé explicitement — décision avant tout rallumage", "");
+  const ae = offen.filter((s) => s.aus_explicite);
+  L.push(...KOPF, ...ae.map(zeile), "");
   for (const k of KLASSEN) {
-    const z = schalter.filter((s) => s.klasse === k);
-    L.push(`### ${k} (${z.length})`, "");
-    if (k === "PAIE" || k === "PROJEKTE") { L.push("Ne pas toucher. Liste seule.", "", z.map((s) => `\`${s.cle}\``).join(" · "), ""); continue; }
-    L.push("| Clé | Domaine | Fiche | Effet de l'allumage | Empfehlung / ordre | Risque | Prod | Staging | SQL d'allumage |", "|---|---|---|---|---|---|---|---|---|");
-    for (const s of z) {
-      const cell = (x) => String(x == null ? "—" : x).replace(/\|/g, "\\|").replace(/\n/g, " ");
-      L.push(`| \`${s.cle}\` | ${s.domaine} | ${s.fiche ? `[${path.basename(s.fiche)}](../schalter/${path.basename(s.fiche)})` : "aucune"} | ${cell(s.titel || s.wirkung)} | ${cell(s.empfehlung)}${s.abhaengig.length ? ` · liée : ${s.abhaengig.map((a) => `\`${a}\``).join(", ")}` : ""} | ${cell(s.klasse === "DANGEREUX" ? `**${s.klasse_warum}** · ${s.risque}` : s.risque)} | ${cell(s.prod)} | ${cell(s.staging)} | \`${cell(s.sql_ein)}\` |`);
-    }
-    L.push("");
+    const z = offen.filter((s) => s.klasse === k && !s.aus_explicite);
+    if (!z.length) continue;
+    L.push(`### ${k} — absentes ou autre valeur (${z.length})`, "");
+    if (k === "PAIE" || k === "PROJEKTE") { L.push("Ne pas toucher. Liste seule : " + z.map((s) => `\`${s.cle}\` (prod ${s.prod})`).join(" · "), ""); continue; }
+    L.push(...KOPF, ...z.map(zeile), "");
   }
+  L.push("### 1c. Déjà AN en prod et staging, par classe", "");
+  for (const k of KLASSEN) { const z = schalter.filter((s) => s.klasse === k && !s.a_allumer); if (z.length) L.push(`- **${k}** (${z.length}) : ${z.map((s) => `\`${s.cle}\``).join(" ")}`); }
+  L.push("");
   L.push("## 1b. Portes d'architecture hors read_from (ETAT-CIBLE.json)", "");
   L.push("| Source | Clé | Classe | Voulu prod / staging | Prod lue | SQL | Fiche |", "|---|---|---|---|---|---|---|");
   for (const p of portes) L.push(`| ${p.quelle} | \`${p.cle}\` | ${p.klasse} | ${JSON.stringify(p.voulu_prod)} / ${JSON.stringify(p.voulu_staging)} | ${p.prod} | \`${p.sql_ein}\` | ${p.fiche || "—"} |`);
@@ -305,6 +350,7 @@ function md() {
   L.push("Rien sur la paie (Lohn, Stundensatz, Zielstunden, Pausen, Zuschläge) ni sur les projets : listés, non proposés.", "");
   L.push("| Clé | Classe | Rôle | Prod | Staging | Proposé | Source | Note | SQL |", "|---|---|---|---|---|---|---|---|---|");
   for (const p of parameter) L.push(`| \`${p.key}\` | ${p.klasse} | ${p.was} | ${p.prod} | ${p.staging} | ${p.vorschlag == null ? "—" : `\`${JSON.stringify(p.vorschlag)}\``} | ${p.quelle || "—"} | ${p.hinweis || ""} | ${p.sql_ein ? `\`${p.sql_ein}\`` : "—"} |`);
+  if (andereZeilen.length) L.push("", `Autres lignes app_config lues (hors liste ci-dessus, non proposées : technique ou données) : ${andereZeilen.map((k) => `\`${k}\``).join(", ")}.`);
   L.push("", `**Mindestbestand** — ${mindest.was} Prod : ${JSON.stringify(mindest.prod)} · staging : ${JSON.stringify(mindest.staging)}. Proposition : ${mindest.vorschlag}.`, "");
   L.push("## 3. Signaux V2 (signalPlan.js)", "");
   L.push(`Tous les signaux ne partent que sous \`${SIGNALE_V2_SCHALTER}\` = « an » ; un signal porté par une clé de plus ne part qu'avec elle. « Sans destinataire » = aucun compte actif du profil (lu par la sonde, \`profile_aktiv\`). Les signaux de paie restent exactement ceux d'aujourd'hui : ${PAIE_UNVERAENDERT.map((x) => `\`${x}\``).join(", ")}.`, "");

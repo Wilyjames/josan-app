@@ -71,8 +71,12 @@ describe("EINSTELLUNG 1218 · inventaire relu avec l'état lu, SQL d'allumage", 
     expect(inv.schalter.find((s) => s.cle.startsWith("lohn:")).klasse).toBe("PAIE");
     expect(inv.schalter.find((s) => s.cle.startsWith("projekte:")).klasse).toBe("PROJEKTE");
   });
-  it("les lots SQL ne contiennent ni PAIE, ni PROJEKTE, ni DANGEREUX, ni une clé déjà AN ; le lot à précondition finit en rollback", () => {
-    const verboten = new Set(inv.schalter.filter((s) => ["PAIE", "PROJEKTE", "DANGEREUX"].includes(s.klasse)).map((s) => s.cle));
+  it("une bascule du navigateur (localStorage) est LOCAL, jamais un SQL de lot", () => {
+    expect(inv.schalter.find((s) => s.cle === "ma.heute").klasse).toBe("LOCAL");
+    expect(inv.schalter.find((s) => s.cle === "ma.heute").toucher).toBe(false);
+  });
+  it("les lots SQL ne contiennent ni PAIE, ni PROJEKTE, ni DANGEREUX, ni LOCAL, ni un « aus » posé, ni une clé déjà AN ; le lot à précondition finit en rollback", () => {
+    const verboten = new Set(inv.schalter.filter((s) => ["PAIE", "PROJEKTE", "DANGEREUX", "LOCAL"].includes(s.klasse) || s.aus_explicite).map((s) => s.cle));
     for (const n of ["1-hotfix-fix.sql", "2-concept-v2.sql", "3-precondition.sql", "4-apres-pose-l.sql", "5-planspiel.sql"]) {
       const t = readFileSync(path.join(dir, "einstellung-1218", n), "utf8");
       for (const m of t.matchAll(/jsonb_build_object\('([^']+)'/g)) expect(verboten.has(m[1]), `${n} : ${m[1]}`).toBe(false);
