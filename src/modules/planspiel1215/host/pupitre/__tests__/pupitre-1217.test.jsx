@@ -15,7 +15,7 @@ import Pupitre, { PULT_CSS } from "../Pupitre.jsx";
 import { pultLesen, PULT_RPC } from "../pupitreDaten.js";
 import { pupitreLesen, DOMAENEN } from "../../../lesen/pupitre.js";
 import GEN from "../../../lesen/pupitre.gen.json";
-import { mitPlanspiel } from "../../PlanspielTor.jsx";
+import { mitPlanspiel, altLaden } from "../../PlanspielTor.jsx";
 import { PUPITRE_SCHALTER, pupitreAn } from "../../schalter.js";
 
 vi.setConfig({ testTimeout: 120000 });
@@ -83,5 +83,21 @@ describe("③ l'écran", () => {
     const html = r(h(Pupitre, { start: pult, profil: "chefin" }));
     expect(html).not.toMatch(/<select/i);
     expect([...PULT_CSS.matchAll(/(\d*\.?\d+)px/g)].filter((m) => Number(m[1]) !== 1)).toEqual([]);
+  });
+});
+
+describe("④ purge des Modelle v1 (K8) : la ville sans les anciens Abläufe, clé AN seulement", () => {
+  it("clé AUS : rien n'est chargé (null) ; clé AN : le Set généré (altWeg1217.gen.json)", async () => {
+    expect(await altLaden(() => false)).toBe(null);
+    const s = await altLaden(() => true);
+    const ALT = JSON.parse(fs.readFileSync(path.join(WURZEL, "src/lib/altWeg1217.gen.json"), "utf8"));
+    expect(s instanceof Set).toBe(true);
+    expect([...s].sort()).toEqual([...ALT.alt].sort());
+  });
+  it("la ville générée filtre sur app.ohneAlt (source adapter.js reprise telle quelle par app-bauen.mjs)", () => {
+    const gen = fs.readFileSync(path.join(WURZEL, "src/modules/planspiel1215/host/planspiel.gen.js"), "utf8");
+    const src = fs.readFileSync(path.join(WURZEL, "docs/planspiel-1215/adapter.js"), "utf8");
+    for (const z of ["ablaeufe: () => ohneAlt(", "starter: () => ohneAlt(", "registerListe: () => ohneAlt("]) { expect(src).toContain(z); expect(gen).toContain(z); }
+    expect(gen).toContain("window.PL_APP && window.PL_APP.ohneAlt");
   });
 });

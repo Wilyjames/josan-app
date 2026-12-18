@@ -16,6 +16,10 @@ import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, pupitreAn } from "./
 let GEN = null;
 const genLaden = () => (GEN = GEN || import("./planspiel.gen.js").catch((e) => { GEN = null; throw e; }));
 import { neuMalen } from "./neuMalen.js";
+// PUPITRE 1217 · purge des Modelle v1 (K8, « les anciens Abläufe complètement effacés ») : la liste générée
+// (src/lib/altWeg1217.gen.json, déjà dans l'app par netzVorschlaege.js) posée sur app.ohneAlt SEULEMENT clé pupitre AN ;
+// la ville (adapter.js) filtre alors ablaeufe, starter, rattachement, registre et moteur. Clé AUS : rien n'est chargé ni posé.
+export const altLaden = (an) => (an() ? import("../../../lib/altWeg1217.gen.json").then((m) => new Set(((m.default || m).alt) || []), () => null) : Promise.resolve(null));
 // Les données de la ville (quellen.js, lecteurs, pont des gestes, O5) : chargées PAR import() à l'ouverture de l'onglet seulement
 // (clé AUS : rien de tout cela dans les morceaux de l'app). Un seul import() ; une erreur laisse la ville sans données (« nicht gelesen »).
 let DATEN = null;
@@ -34,7 +38,7 @@ function stilSetzen(css) {
 
 // `blick` (O6, vues Leitstand / Regler) : "ausnahmen" | "einstellen" | undefined — posé sur app.blick avant le démarrage.
 // `starten` : la porte des bancs (sans elle, la ville générée, chargée à la demande).
-export function PlanspielBuehne({ profil, starten = null, laden = null, zuMeinZwilling = null, blick = undefined }) {
+export function PlanspielBuehne({ profil, starten = null, laden = null, zuMeinZwilling = null, blick = undefined, altAn = pupitreAn }) {
   const ref = useRef(null);
   useEffect(() => {
     if (!HALTER) { HALTER = document.createElement("div"); HALTER.className = "ps1215"; }
@@ -44,8 +48,9 @@ export function PlanspielBuehne({ profil, starten = null, laden = null, zuMeinZw
     app.blick = blick === "ausnahmen" || blick === "einstellen" ? blick : undefined;
     let lebt = true;
     if (!HALTER.firstChild) HALTER.textContent = tt("Die Stadt wird geladen …");
-    Promise.resolve(starten ? { planspielStarten: starten, PS_CSS: "" } : genLaden()).then((gen) => {
+    Promise.all([starten ? { planspielStarten: starten, PS_CSS: "" } : genLaden(), altLaden(altAn)]).then(([gen, alt]) => {
       if (!lebt) return;
+      if (alt) app.ohneAlt = alt; else if (app.ohneAlt) delete app.ohneAlt;
       stilSetzen(gen.PS_CSS);
       try { gen.planspielStarten(HALTER, app); } catch (e) { console.error(e); }
       try { window.dispatchEvent(new Event("resize")); } catch { /* sans fenêtre */ }
@@ -55,7 +60,7 @@ export function PlanspielBuehne({ profil, starten = null, laden = null, zuMeinZw
       return appDatenLaden(app, profil, laden).then(() => { if (lebt) neuMalen(); }, () => {});
     }, () => { if (lebt && HALTER && !window.PL_LAEUFT) HALTER.textContent = tt("Die Stadt lädt gerade nicht. Prüfe die Verbindung und öffne den Reiter noch einmal."); });
     return () => { lebt = false; if (HALTER && HALTER.parentNode) HALTER.parentNode.removeChild(HALTER); };
-  }, [profil, starten, laden, zuMeinZwilling, blick]);
+  }, [profil, starten, laden, zuMeinZwilling, blick, altAn]);
   return <div ref={ref} className="ps1215-platz" data-anker="planspiel-1215" />;
 }
 
