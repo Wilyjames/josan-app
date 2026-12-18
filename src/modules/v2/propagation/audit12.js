@@ -71,7 +71,7 @@ export function empfaengerFuer(d) {
   return liste.length ? liste : [...((d && d.reagieren) || [])];
 }
 
-/** Vocabulaire allemand de ce qui a changé (benachrichtigung.js WICHTIGE_AENDERUNGEN + geldAuftrag NACHTRAG_AENDERUNG). */
+/** Vocabulaire allemand de ce qui a changé (benachrichtigung.js WICHTIGE_AENDERUNGEN + NACHTRAG_AENDERUNG du fichier voisin des événements factures, C2-EVENTS-FACTURES ; non importé). */
 export const AENDERUNG_WORT = Object.freeze({
   anweisung: "Anweisung", datum: "Datum", empfaenger: "Empfänger", mengen: "Mengen", posten: "Posten", versionen: "Version",
   storno: "Storno", zuordnung: "Zuordnung", fehlt: "fehlt",
