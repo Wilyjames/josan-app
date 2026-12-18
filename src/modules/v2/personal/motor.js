@@ -39,6 +39,7 @@
 // ============================================================
 import { istSegment, ueberlappt, enthaelt, minutenEinmal, stundenText, verdikt, datenFehlen, ZUSTAENDE } from "../kern/index.js";
 import { durchsuchen } from "../ziel/loeser.js";   // Lot F2 : le parcours est le solveur commun (même que ziel/suche, resilienz/ersatz)
+import { suchenSchnell } from "./suchenSchnell.js";   // C2-PERF (16.4) : même parcours, coût par nœud réduit — seulement `schnell` (clé concept:v2_perf_1219)
 
 /** Les trois états du contrat (kern/vertrag.js `ZUSTAENDE`), nommés. */
 export const ZUSTAND = Object.freeze({ BEREIT: ZUSTAENDE[0], ZU_BESTAETIGEN: ZUSTAENDE[1], NICHT_MOEGLICH: ZUSTAENDE[2] });
@@ -277,7 +278,7 @@ function suchen({ slots, teams, fest, kandidaten, ruhe, grenze }) {
 // ------------------------------------------------------------
 export function personalPruefen({
   bedarfe = [], ressourcen = [], zuteilungen = [], quellen = {}, pflichtQuellen = null,
-  regeln = {}, grenzeKnoten = GRENZE_KNOTEN,
+  regeln = {}, grenzeKnoten = GRENZE_KNOTEN, schnell = false,
 } = {}) {
   const ruhe = Number.isFinite(regeln && regeln.ruheMinuten) ? regeln.ruheMinuten : RUHE_STANDARD;
   const n = normalisieren({ bedarfe, ressourcen, zuteilungen });
@@ -350,7 +351,9 @@ export function personalPruefen({
     if (!z.zweitfunktion) { fruehere.push(frei); festProPerson.set(z.ressourceId, fruehere); }
   }
 
-  const { belegung, vollstaendig, knoten } = suchen({ slots, teams: teamListe, fest, kandidaten, ruhe, grenze: grenzeKnoten });
+  const { belegung, vollstaendig, knoten } = schnell === true
+    ? suchenSchnell({ slots, teams: teamListe, fest, kandidaten, ruhe, grenze: grenzeKnoten, konflikt, vergleiche })
+    : suchen({ slots, teams: teamListe, fest, kandidaten, ruhe, grenze: grenzeKnoten });
 
   // ⑤ LES VERDICTS, un par engagement.
   const zuteilungenAus = [];
@@ -358,7 +361,9 @@ export function personalPruefen({
     const b = belegung.get(s.key);
     if (b) zuteilungenAus.push({ ressourceId: b.rid, engagementId: s.engagementId, segment: { ...s.segment }, rolle: s.funktion, fest: !!fest.get(s.key), sicher: b.sicher });
   }
-  const engagementVon = (rid) => zuteilungenAus.filter((z) => z.ressourceId === rid);
+  // C2-PERF (`schnell`) : les affectations rangées une fois par personne (même contenu, même ordre que le filtre ; lues seulement)
+  const proPerson = schnell === true ? zuteilungenAus.reduce((m, z) => m.set(z.ressourceId, [...(m.get(z.ressourceId) || []), z]), new Map()) : null;
+  const engagementVon = proPerson ? (rid) => proPerson.get(rid) || [] : (rid) => zuteilungenAus.filter((z) => z.ressourceId === rid);
   const verdikte = [];
   let stundenGefordert = 0, stundenBesetzbar = 0, stundenBereit = 0;
   const betroffen = new Map();   // slot.key → segment : chaque poste une fois (union, jamais la somme des causes)
