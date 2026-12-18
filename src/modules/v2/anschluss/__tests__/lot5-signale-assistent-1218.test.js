@@ -10,6 +10,8 @@ import { v2MeineSignale } from "../signaleTor.js";
 import { V2_DOMAENE, v2Antworten, v2DomaeneDazu, standAusWelt } from "../assistent.js";
 import { meinZwillingSignale } from "../../../signale1216/anbindung.js";
 import { aktiveDomaenen, wissenStellen, ALLE_DOMAENEN } from "../../../../lib/assistent/wissen/stellen.js";
+import { alsProfil } from "./_rechte.js";
+alsProfil("chefin");   // LOT 4e : les écrans, Josan et Meine Signale passent par le filtre de droits du profil courant (GF)
 
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => { schalterLeserSetzen(null); _appStandLeeren(); });

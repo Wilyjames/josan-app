@@ -28,6 +28,8 @@ import { PlanZwilling as PlanHost } from "../../ansicht/planHost.jsx";
 import { KOPIE_SATZ } from "../../ansicht/tranche172.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
 import { echtStand, echtWoche } from "./_echtWelt.js";
+import { alsProfil } from "./_rechte.js";
+alsProfil("einsatzleiter");   // LOT 4e : les vues réelles passent par le filtre de droits du profil courant
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");

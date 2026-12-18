@@ -8,6 +8,8 @@ import { v2Lage, fuerBaustelle, VERBRAUCHER } from "../lage.js";
 import { v2Signale, meineV2Signale } from "../signale.js";
 import { v2Antworten } from "../assistent.js";
 import { ergebnisGilt } from "../neuberechnen.js";
+import { alsProfil } from "./_rechte.js";
+alsProfil("chefin");   // LOT 4e : les écrans, Josan et Meine Signale passent par le filtre de droits du profil courant (GF)
 
 beforeEach(() => _laufLeeren());
 const MITTWOCH_NEIN = () => { const s = echtStand(); for (const [id, t] of Object.entries(s.verf)) if (id !== "e04") t["2026-12-16"] = "nein"; return s; };
