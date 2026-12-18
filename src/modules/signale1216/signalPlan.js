@@ -331,6 +331,35 @@ export const SIGNALE = Object.freeze([
       traegerGrund: "Das Profil, das den automatischen Schritt stoppen kann (im Katalog: Einsatzleitung).",
       grund: "Neu (R4): ein Signal je Entscheidungsdossier, mit dem Link auf sein Dossier; Frist 24 Std. = Einspruchsfrist des Gestes." }),
 
+  // BESOIN C2 B2 (C2-PILOT, reprise/c2-pilot-1219 @ 74f401a856, v2/pilot/plan.js SIGNAL_ANHALTEN) : le pilote V2 s'arrête —
+  // la GF décide seule (eigene). Sous la clé concept:v2_pilot_1219 seulement ; aucune source d'avant ; aucune ligne au serveur.
+  T("v2_pilot_anhalten", "V2-Pilot angehalten", null, ["chefin"], "sofort", "Sobald ein Anhaltegrund gezählt ist",
+    { moment: { art: "ereignis" }, frist: { std: 4 }, eigene: true, schalter: "concept:v2_pilot_1219",
+      ohneAblauf: "Technisch: Pilot-Steuerung der V2, eigene Entscheidung der Geschäftsführung (kein Schritt im Katalog).",
+      grund: "Neu (C2-PILOT, concept 17.3/17.4): ein gezählter Anhaltegrund stoppt den Pilot; die GF entscheidet binnen 4 Std., ob er weiterläuft." }),
+
+  // BESOIN C2 B3 (C2-VERGLEICH F2 = R11, reprise/c2-vergleich-1219 @ a2d5626186) : le jumeau s'écarte du réel. Destinataire la
+  // Disposition (einsatzleiter) ; la GF n'est PAS au 1er palier (règle ③ : seulement sa propre décision) — elle arrive au 3e palier.
+  // Sous la clé concept:v2_vergleich_1219 seulement ; aucune source d'avant ; aucune ligne au serveur.
+  T("v2_vergleich_abweichung", "Zwilling weicht von der Wirklichkeit ab", null, ["einsatzleiter"], "digest", "Wenn der Vergleich Zwilling gegen Wirklichkeit eine Abweichung findet, einmal am Tag gesammelt",
+    { moment: { art: "daten" }, frist: { wt: 1 }, schalter: "concept:v2_vergleich_1219",
+      ohneAblauf: "Vergleich des Zwillings mit der Wirklichkeit (concept R11): kein Schritt im Katalog.",
+      grund: "Neu (C2-VERGLEICH): die Disposition prüft die Abweichung und begründet die Entscheidung im Dossier (R6); die GF erst auf der 3. Stufe." }),
+
+  // BESOIN C2 B4 (C2-168-APPELANT F29, reprise/c2-168-appelant-1219 @ 9b3f90e410) : une Freigabe de la GF est invalidée par un
+  // nouveau calcul — c'est sa propre décision (eigene) ; la Disposition voit avec. Sous la clé concept:v2_neuberechnen_1219.
+  T("v2_freigabe_neu_pruefen", "Freigabe neu prüfen", null, ["chefin", "einsatzleiter"], "sofort", "Wenn eine Neuberechnung eine freigegebene Operation ungültig macht",
+    { moment: { art: "ereignis" }, eigene: true, schalter: "concept:v2_neuberechnen_1219",
+      ohneAblauf: "Neuberechnung des Zwillings (concept 16.8): die Freigabe selbst ist kein Schritt im Katalog.",
+      grund: "Neu (C2-168): die Freigabe galt für eine andere Rechnung; die GF gibt neu frei oder zieht zurück, die Disposition sieht mit." }),
+
+  // BESOIN C2 B5 (C2-RESSOURCE-RETOUR F30, reprise/c2-ressource-retour-1219 @ cc7122dbab) : une ressource en panne redevient
+  // disponible. Sous la clé concept:v2_ressource_rueckkehr_1219 seulement ; aucune source d'avant ; aucune ligne au serveur.
+  T("ressource_zurueck", "Ressource wieder einsatzbereit", null, ["einsatzleiter", "fuhrpark"], "digest", "Wenn eine ausgefallene Ressource wieder verfügbar ist, einmal am Tag gesammelt",
+    { moment: { art: "daten" }, frist: { wt: 1 }, schalter: "concept:v2_ressource_rueckkehr_1219",
+      ohneAblauf: "Rückkehr einer Ressource (concept 7.8, Rückkehr erkannt im Zwilling): kein Schritt im Katalog.",
+      grund: "Neu (C2-RESSOURCE-RETOUR): die Disposition kann die Ressource wieder einplanen, der Fuhrpark bestätigt; eine Information, kein Notfall." }),
+
   // ---- hors Planspiel : technique et communication (aucun pas du catalogue) ---------------------------------------------------
   T("push_fehlt", "Push ist nicht eingerichtet", null, ["jedes"], "still", "Montags, solange Push fehlt",
     { moment: { art: "daten" }, ohneAblauf: "Technik: betrifft jedes Konto selbst.", vorher: ["glocke:push_fehlt", "server:push-abo-erinnerung", "glocke:push_probe"], grund: "Ohne Push hilft ein Push-Ton nicht: still." }),

@@ -244,7 +244,7 @@ describe("⑧ le Planspiel lit la source sous la clé, AUS à l'octet", async ()
 describe("⑨ C8 K7 : les trous de K6 sous hotfix:signal_trous_1217 (AUS par défaut)", () => {
   const MIT = { ...AN, [TROUS_SCHALTER]: "an" };
   it("seul assistent_relais porte la clé ; le pas d4 existe ; aucune source d'avant reprise (la cloche reste telle quelle)", () => {
-    expect(SIGNALE.filter((s) => s.schalter).map((s) => [s.typ, s.schalter])).toEqual([["assistent_relais", TROUS_SCHALTER], ["entscheidung_auftrag", "concept:v2_ausfuehrung_1218"]]);   // + R4 (18.12) : voir ⑩
+    expect(SIGNALE.filter((s) => s.schalter).map((s) => [s.typ, s.schalter])).toEqual([["assistent_relais", TROUS_SCHALTER], ["entscheidung_auftrag", "concept:v2_ausfuehrung_1218"], ...C2_BESOINS.map(([t, k]) => [t, k])]);   // + R4 (18.12) : voir ⑩ ; + BESOINS C2 : voir ⑪
     const s = signalVon("assistent_relais");
     expect([s.ablauf, s.an, s.kanal, s.vorher]).toEqual(["d4_smart_relais_antwort#1", ["traeger"], "sofort", undefined]);
     expect(schrittVon(s.ablauf).profil).toBe("teamleiter");
@@ -291,5 +291,45 @@ describe("⑩ R4 (18.12) : le signal d'un dossier de décision, sous concept:v2_
   });
   it("aucune ligne au serveur : le plan 20261216300000 ne nomme pas entscheidung_auftrag", () => {
     expect(readFileSync("supabase/migrations/20261216300000_signale_v2.sql", "utf8")).not.toContain("entscheidung_auftrag");
+  });
+});
+
+// ⑪ BESOINS du compte 2 (fenêtre DOSSIER, 18.12) : une entrée par besoin, chacune sous SA clé C2 (absente de read_from = AUS)
+const C2_BESOINS = [
+  ["v2_pilot_anhalten", "concept:v2_pilot_1219", ["chefin"], "sofort"],   // B2
+  ["v2_vergleich_abweichung", "concept:v2_vergleich_1219", ["einsatzleiter"], "digest"],   // B3
+  ["v2_freigabe_neu_pruefen", "concept:v2_neuberechnen_1219", ["chefin", "einsatzleiter"], "sofort"],   // B4
+  ["ressource_zurueck", "concept:v2_ressource_rueckkehr_1219", ["einsatzleiter", "fuhrpark"], "digest"],   // B5
+];
+describe("⑪ BESOINS C2 : chaque signal sous sa clé C2, AUS = plan identique", () => {
+  const C2_TYPEN = C2_BESOINS.map(([t]) => t);
+  it("forme : clé, destinataires, canal ; aucun pas (raison donnée) ; aucune source d'avant ; GF seulement sa propre décision", () => {
+    for (const [t, k, an, kanal] of C2_BESOINS) {
+      const s = signalVon(t);
+      expect([t, s.schalter, s.an, s.kanal, s.ablauf, s.vorher]).toEqual([t, k, an, kanal, null, undefined]);
+      expect(s.ohneAblauf.length).toBeGreaterThan(10);
+      if (an.includes("chefin")) expect(s.eigene).toBe(true);
+    }
+  });
+  it("clés AUS (absentes, « aus », « AN », « ein ») : aucune lecture ne voit ces signaux", () => {
+    for (const v of [undefined, "aus", "AN", "ein"]) {
+      const k = v === undefined ? AN : { ...AN, ...Object.fromEntries(C2_BESOINS.map(([, key]) => [key, v])) };
+      for (const t of C2_TYPEN) expect([t, kanalFuer(t, k)]).toEqual([t, null]);
+      expect(planspielPlan(k).map((z) => z.typ).filter((t) => C2_TYPEN.includes(t))).toEqual([]);
+      for (const p of BUERO) expect(signaleFuerProfil(p, k).map((x) => x.typ).filter((t) => C2_TYPEN.includes(t))).toEqual([]);
+    }
+    expect(JSON.stringify(planspielPlan(AN))).toBe(JSON.stringify(planspielPlan({ ...AN, ...Object.fromEntries(C2_BESOINS.map(([, key]) => [key, "aus"])) })));
+  });
+  it("clé AN : le canal, chez chaque profil du bureau destinataire ; sans concept:signale_v2_1216 : rien", () => {
+    for (const [t, k, an, kanal] of C2_BESOINS) {
+      const MIT = { ...AN, [k]: "an" };
+      expect([t, kanalFuer(t, MIT)]).toEqual([t, kanal]);
+      for (const p of an.filter((x) => BUERO.includes(x))) expect([t, p, signaleFuerProfil(p, MIT).map((x) => x.typ).includes(t)]).toEqual([t, p, true]);
+      expect([t, kanalFuer(t, { [k]: "an" })]).toEqual([t, null]);
+    }
+  });
+  it("aucune ligne au serveur : le plan 20261216300000 ne nomme aucun de ces signaux", () => {
+    const sql = readFileSync("supabase/migrations/20261216300000_signale_v2.sql", "utf8");
+    for (const t of C2_TYPEN) expect([t, sql.includes(t)]).toEqual([t, false]);
   });
 });
