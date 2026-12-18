@@ -93,3 +93,7 @@ Mission : étude V2-1 §16 Lot B. Découpage : **3a = la Lage V2 complète** (fa
 - Branche reprise/audit-terrain-1218 @ 8439ff7f92 (depuis pose l f86c91a069). Rapport docs/plan-1217/audit/AUDIT-10-5-12.md.
 - Corrigé sous concept:v2_audit_terrain_1218 (AUS) : A1 critère de fin, A2 version par objet + actions faites, A3 faits serveur → événements V2. Banc audit-1218 7/7 UTC + Berlin.
 - Lots proposés : L1 branchement faits/versions/actions, L2 4 événements « befund », L3 règle 12.3-4 réelle, L4 options MA empêchement/clarification, L5 canal chat, L6 banc réseau lent.
+
+## 18.12 21:25 UTC — L1 livré ; L3 en cours
+- L1 : reprise/terrain-l1-1218 @ 0e3902c180 (concept:v2_terrain_l1_1218 AUS) — faits serveur, « schon getan », titre + critère de fin dans Meine Signale ; porte des faits posée par anbindung. L1b (versions bestaetigung) à décider.
+- Ordre COORD : L1 → L3 (migration 20261218520000–529999) → L2 (même plage).
