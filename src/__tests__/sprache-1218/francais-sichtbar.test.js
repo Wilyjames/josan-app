@@ -12,6 +12,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { balayer, franzoesisch, quelleTexte, erreichbar, signatur, istKatalog, BESTAND_REL } from "../../../scripts/sprache-1218/francais-sichtbar.mjs";
+import { POSE_120600 } from "../../../scripts/vernetzung/ereignisse-bauen.mjs";
 
 let funde;
 beforeAll(() => { funde = balayer(); }, 600000);
@@ -56,5 +57,26 @@ describe("Sprache 1218 · ② ③ l'écran reste allemand", () => {
     expect(app.has("src/modules/einsatzsteuerung/saat.js")).toBe(true);
     expect(app.has("src/lib/reparatur/r2Stammdaten.js")).toBe(false);
     expect(app.size).toBeGreaterThan(500);
+  });
+});
+
+describe("Sprache 1218 · ⑤ les signaux de fin posés en français (vernetzung_folgen)", () => {
+  it("chaque ligne française de 20261217120600 a son UPDATE allemand dans 20261218530000, et son inverse", () => {
+    const lis = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
+    const posee = lis("supabase/migrations/20261217120600_vernetzung_ereignis.sql");
+    const neu = lis("supabase/migrations/20261218530000_vernetzung_folgen_deutsch.sql");
+    const inv = lis("supabase/rollback/20261218530000_vernetzung_folgen_deutsch_inverse.sql");
+    const sql = (t) => t.replace(/'/g, "''");
+    let n = 0;
+    for (const [de, fr] of POSE_120600) {
+      expect(franzoesisch(de), de).toBe(false);
+      const k = posee.split(sql(fr)).length - 1;
+      expect(k, `${fr} : porté par la migration posée`).toBeGreaterThan(0);
+      expect(neu.split(`and signal = '`).length - 1).toBe(inv.split(`and signal = '`).length - 1);
+      n += k;
+    }
+    expect((neu.match(/^update public\.vernetzung_folgen set signal = /gm) || []).length).toBe(n);
+    expect((inv.match(/^update public\.vernetzung_folgen set signal = /gm) || []).length).toBe(n);
+    expect(neu.split("\n").filter((l) => l && !l.startsWith("--")).join("\n")).not.toMatch(/\b(create|drop|delete|alter)\b/i);
   });
 });
