@@ -31,3 +31,6 @@ Un lot qui monte un écran ANNONCE son hôte dans son premier SYNC ; la COORDINA
 | 28 | C2-PERF | Concept 16.4 : c2-archi a mesuré le plus long bloc à 1133 ms (cible 300 ms NON atteinte, docs/v2-1217/perf/MESSUNG-16-4.md). Trouver le bloc lent dans les moteurs permis (personal/ziel/szenario), l'accélérer SANS changer un seul résultat (banc même sortie sur les 200 mondes existants), remesurer en ms réels avec scripts/v2-mess/messen.mjs. Le Worker côté anschluss reste au compte 1 (BESOIN). |
 
 Plages de migration (seulement si le concept l'exige) : lot n → 2026121950n00 à 2026121950n99 sur 4 chiffres (lot 16 = 20261219501600–20261219501699, …, lot 28 = 20261219502800–20261219502899).
+
+## Ajout 21:55 Berlin
+| 29 | C2-MAQUETTE | Les écrans livrés par le compte 2 (StrategieGF c2-inverse, V2Nachweis c2-ressources, Pilot c2-pilot, puis tafel/zeit/choix/nutzen à mesure) comparés à docs/v2-1216/maquette et MAQUETTE.md : un banc chromium par écran (rendu clé AN sur la copie, largeur téléphone et bureau, clavier/aria, contrastes, « Std. », pas de px) dans `src/modules/v2/ansicht/__tests__/c2-maquette-*.test.jsx` ; écarts listés et corrigés dans la branche d'origine (fusionnée d'abord). |
