@@ -1,0 +1,95 @@
+// ============================================================
+//  V2 · ÉCRANS · inverse/reelWelt.js (C2-INVERSE-REEL, I9, 19.12.2026) — LE JUMEAU INVERSÉ ET LA STRATEGIE GF SUR LE
+//  PLAN RÉEL DÉJÀ LU (concept 8.1, 8.5 ; AUDIT-08, lots proposés n° 2 et 4). Modèle PUR de l'écran InverseEcht.jsx.
+//  Chaîne, toute existante sauf `angespanntesteNacht` :
+//    appStand() (le plan que l'app a déjà chargé : weeks, sd, verf — clé concept:v2_echte_daten_1217)
+//      → ziel/lesen/realZustand.js (mandat de rejeu + état, juge R-B sans paie)
+//      → ziel/angespannt.js (la nuit la plus tendue de la semaine → PROPOSITION de perturbation du mandat)
+//      → ziel/varianten.js `zielSuche` (référence, sparsam, robust)  ·  ziel/strategie.js `strategieVergleich` (GF)
+//      → ziel/rahmen.js `betraegeFuer` (montants : chefin et master seulement).
+//  Une source absente → « nicht gelesen », jamais 0 ni une valeur supposée. Aucun nom (identifiants R-B, comptes).
+//  PUR : aucune horloge (`heute` est passé), aucun réseau, aucune écriture ; `schreibt: false`.
+// ============================================================
+import { realZustand } from "../../ziel/lesen/realZustand.js";
+import { angespanntesteNacht, TAGE_STANDARD } from "../../ziel/angespannt.js";
+import { zielSuche } from "../../ziel/varianten.js";
+import { strategieVergleich } from "../../ziel/strategie.js";
+import { betraegeFuer, BETRAEGE_STANDARD } from "../../ziel/rahmen.js";
+import { plusTage } from "../../kern/index.js";
+
+/** Délais par défaut des options GF : ceux de l'écran Strategie (strategieWelt.js STANDARD_OPTIONEN, fiche
+ *  concept-v2-inverse-1219.md) — affichés comme hypothèses, modifiables par boutons. Location et réorganisation : les
+ *  véhicules et les sites ne sont pas lus dans le plan → non proposées (« nicht gelesen »). */
+export const ECHT_OPTIONEN = Object.freeze([
+  Object.freeze({ id: "E", art: "einstellung", ab: 42, anzahl: 1, annahme: "Annahme: Suche, Auswahl und Kündigungsfrist dauern 6 Wochen." }),
+  Object.freeze({ id: "S", art: "schulung", ab: 14, anzahl: 2, annahme: "Annahme: die Schulung dauert 2 Wochen." }),
+]);
+export const NICHT_GELADEN = "nicht gelesen: der Wochenplan ist in dieser Sitzung nicht geladen. Öffne den Wochenplan, dann kommt diese Ansicht von selbst.";
+export const GRUNDLAGE = "Reserve = Personen, die die Funktion im geladenen Plan schon tragen und die der Personal-Richter für diese Nacht zulässt (Qualifikationsregister nicht gelesen).";
+
+const liste = (v) => (Array.isArray(v) ? v : []);
+const txt = (v) => (v == null ? "" : String(v)).trim();
+const geladen = (stand) => !!stand && Array.isArray(stand.weeks) && stand.weeks.length > 0;
+const montag = (iso) => { const [y, m, d] = iso.split("-").map(Number); const w = (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7; return plusTage(iso, -w); };
+
+/** Les semaines (lundi) de [heute, heute + tage[ et celles que l'app a chargées. */
+export function wochenGelesen(weeks, heute, tage) {
+  const bis = plusTage(heute, tage), soll = [];
+  for (let d = montag(heute); d < bis; d = plusTage(d, 7)) soll.push(d);
+  const da = new Set(liste(weeks).map((w) => txt(w && (w.monday || w.tag))).filter((x) => x.length >= 10).map((x) => montag(x.slice(0, 10))));
+  return { soll, fehlt: soll.filter((d) => !da.has(d)) };
+}
+
+const varianteZeile = (v) => (v ? { key: v.key, titel: v.titel, stunden: v.volumen.text, zustand: v.zustand,
+  kosten: v.kosten && v.kosten.text, mehr: v.mehrGegenReferenz && v.mehrGegenReferenz.text, widersteht: liste(v.widersteht).length > 0 } : null);
+
+/**
+ * Le jumeau inversé sur la semaine réelle, avec la nuit la plus tendue proposée.
+ * @param stand          appStand() ou null
+ * @param o.heute        « AAAA-MM-JJ » (Europe/Berlin)
+ * @param o.mitStoerung  true (défaut) : la proposition entre dans le mandat ; false : le décideur l'a retirée
+ * @param o.rolle        profil qui regarde (montants : chefin, master)
+ */
+export function zielEcht(stand, { heute, mitStoerung = true, rolle = null } = {}) {
+  if (!geladen(stand)) return Object.freeze({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
+  const bis = plusTage(heute, TAGE_STANDARD);
+  const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis });
+  const nacht = angespanntesteNacht(rz.zustand, { von: heute, tage: TAGE_STANDARD });
+  const mandat = { ...rz.mandat, robustheit: mitStoerung && nacht.stoerung ? [nacht.stoerung] : [],
+    empfaenger: { ...rz.mandat.empfaenger, betraegeSehen: [...BETRAEGE_STANDARD] } };
+  const roh = rz.zustand.engagements.length ? zielSuche(mandat, rz.zustand, { analyse: false }) : null;
+  const e = roh ? betraegeFuer(roh, { rolle, betraegeSehen: mandat.empfaenger.betraegeSehen }) : null;
+  return Object.freeze({
+    gelesen: true, schreibt: false, kopie: true,
+    wochen: wochenGelesen(stand.weeks, heute, TAGE_STANDARD),
+    stand: rz.stand,
+    quellenFehlen: Object.entries(rz.zustand.quellen || {}).filter(([, v]) => v !== "gelesen").map(([k]) => k).sort(),
+    nacht, vorschlagAktiv: mitStoerung && !!nacht.stoerung,
+    varianten: e ? [e.referenz, e.sparsam, e.robust].map(varianteZeile).filter(Boolean) : [],
+    offenePosten: e ? liste(e.offenePosten).length : 0,
+    hinweise: e ? liste(e.hinweise) : [],
+    satz: e ? e.satz : "nicht gelesen: keine Schicht in dieser Woche",
+    betraegeVerborgen: !!(e && e.betraegeVerborgen),
+  });
+}
+
+/**
+ * La Strategie 30/90 (8.5) sur le plan réel : mêmes options que l'écran GF, pour la fonction goulot de la semaine.
+ * @param o.optionen  [{ id, art, ab (jours), anzahl, annahme }] — défaut ECHT_OPTIONEN
+ * @param o.funktion  la fonction visée (défaut : le goulot de la nuit la plus tendue, sinon la première du plan)
+ */
+export function strategieReal(stand, { heute, horizontTage = 30, optionen = ECHT_OPTIONEN, funktion = null, rolle = null } = {}) {
+  if (!geladen(stand)) return Object.freeze({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
+  const bis = plusTage(heute, horizontTage);
+  const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis, mitRichter: false });
+  const funktionen = [...new Set(rz.zustand.engagements.flatMap((e) => e.posten.map((p) => txt(p.funktion))))].filter(Boolean).sort();
+  const f = txt(funktion) || funktionen[0] || "";
+  const opt = liste(optionen).map((o) => ({ id: o.id, art: o.art, funktion: f, anzahl: o.anzahl, verfuegbarAb: plusTage(heute, o.ab), annahmen: o.annahme ? [o.annahme] : [] }));
+  const r = strategieVergleich({ mandat: rz.mandat, zustand: rz.zustand, heute, horizontTage, optionen: opt });
+  return Object.freeze({ gelesen: true, schreibt: false, kopie: true, funktion: f, funktionen,
+    wochen: wochenGelesen(stand.weeks, heute, horizontTage), ergebnis: betraegeFuer(r, { rolle }),
+    nichtGelesen: ["Langzeitmiete (Fahrzeuge nicht gelesen)", "Umorganisation (Standorte nicht gelesen)"] });
+}
+
+/** « AAAA-MM-JJ » → « JJ.MM.AAAA ». */
+export const datumText = (iso) => { const [j, m, t] = String(iso).split("-"); return `${t}.${m}.${j}`; };
