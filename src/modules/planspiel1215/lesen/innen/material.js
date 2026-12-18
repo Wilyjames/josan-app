@@ -10,6 +10,12 @@
 //   · baustellen  = les Baustellen des Stammdaten [{ id, name }] : nom écrit sur la Bewegung → baustelleId.
 //   · mitarbeiter = les Mitarbeiter des Stammdaten [{ id, name }] : le nom pour le bureau (règle des noms : _innen.js#namenRegel).
 //   · signale     = la file des signaux de la Lage : [{ code|regel|typ, artikelId?, objektId? }].
+//   · verwaltung  = PSA & Kleidung, tel que l'écran psakleidung le lit (useVerwaltung de src/modules/verwaltung ; KV
+//                   state:verwaltung) : LUS : psaArtikel [{ id, name, kategorie, groesse, bestand, mindest, einheit,
+//                   ausgabeBuchungen: { <remise>: { menge, abgebucht, zurueck } } }] et psaBestellungen [{ id, artikelId,
+//                   menge, status, datum }]. JAMAIS : betrag (prix), lieferant, notiz, ni la remise à une personne
+//                   (psaAusgaben : nom + taille = interdit, COORD 18.12 19:58). Les sorties et les tailles sont AGRÉGÉES.
+//  Droits par section : la partie Lager exige un écran material/matverfolgung, la partie PSA l'écran psakleidung.
 //  Aucune adresse, aucune ville.
 // ============================================================
 import {
@@ -20,15 +26,16 @@ import {
 export const DOMAENE = "material";
 export const INNEN_MATERIAL_SCHALTER = "planspiel:innen_material_1218";
 export const INNEN_SCHLUESSEL = INNEN_MATERIAL_SCHALTER;
-export const ANSICHTEN = Object.freeze(["material", "matverfolgung"]);
-export const QUELLEN = Object.freeze(["uebersicht", "baustellen", "mitarbeiter", "signale"]);
+export const ANSICHTEN = Object.freeze(["material", "matverfolgung", "psakleidung"]);
+const LAGER_SICHTEN = ["material", "matverfolgung"];
+export const QUELLEN = Object.freeze(["uebersicht", "verwaltung", "baustellen", "mitarbeiter", "signale"]);
 
 export const ABLAUF_IDS = Object.freeze([
   "material_ablauf_katalog", "material_ablauf_baustellen_qr", "material_ablauf_ausgabe", "material_ablauf_ma_uebernahme",
   "material_ablauf_ma_selbstbedienung", "material_ablauf_uebergabe_nachsorge", "material_ablauf_ma_rueckgabe",
   "material_ablauf_rueckgabe_pruefung", "material_ablauf_verlust", "material_ablauf_verbrauch", "material_ablauf_miete",
   "material_ablauf_austritt", "d1_app_material_planen", "d1_app_material_woche", "d1_app_material_lager",
-  "d1_app_ma_material_nicht_erhalten", "d1_ma_b3_material_uebergabe",
+  "d1_app_ma_material_nicht_erhalten", "d1_ma_b3_material_uebergabe", "d4_verwaltung_psa_bestand", "d4_verwaltung_psa_ausgabe",
 ]);
 
 export const SIGNALE = Object.freeze({
@@ -47,6 +54,7 @@ const SCHIRME = [
   [/^src\/modules\/material\/components\/MaterialMaBereich/, { ma: "material" }],
   [/^src\/modules\/material\//, { view: "material" }],
   [/^src\/modules\/maB3\//, { ma: "material" }],
+  [/^src\/modules\/verwaltung\//, { view: "psakleidung" }],
   [/./, null],
 ];
 
@@ -70,9 +78,14 @@ export function lesenInnenMaterial(quellen = {}, { profil = null, heute = null, 
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
   const tag = isoTag(heute) || null;
-  const U = istObj(q.uebersicht) && !istFehler(q.uebersicht) ? q.uebersicht : null;
+  const lagerRecht = darfInnen(rechte, LAGER_SICHTEN), psaRecht = darfInnen(rechte, ["psakleidung"]);
+  const U = lagerRecht && istObj(q.uebersicht) && !istFehler(q.uebersicht) ? q.uebersicht : null;
+  const V = psaRecht && istObj(q.verwaltung) && !istFehler(q.verwaltung) && Array.isArray(q.verwaltung.psaArtikel) ? q.verwaltung : null;
   const nichtGelesen = [];
-  if (!U) nichtGelesen.push(nichtGelesenEintrag("uebersicht"));
+  if (!lagerRecht) nichtGelesen.push({ id: "uebersicht", text: "uebersicht: kein Recht auf das Lager." });
+  else if (!U) nichtGelesen.push(nichtGelesenEintrag("uebersicht"));
+  if (!psaRecht) nichtGelesen.push({ id: "verwaltung", text: "verwaltung: kein Recht auf PSA & Kleidung." });
+  else if (!V) nichtGelesen.push(nichtGelesenEintrag("verwaltung"));
   const bauId = baustellenIndex(q.baustellen);
   if (!bauId) nichtGelesen.push(nichtGelesenEintrag("baustellen"));
   if (!Array.isArray(q.mitarbeiter)) nichtGelesen.push(nichtGelesenEintrag("mitarbeiter"));
@@ -167,10 +180,44 @@ export function lesenInnenMaterial(quellen = {}, { profil = null, heute = null, 
     zuBaustelle(id, v.schicht && v.schicht.baustelle, "auf_baustelle");
   }
 
+  // PSA & Kleidung : articles, stock, sorties agrégées, tailles agrégées ; commandes. Jamais une personne ni un prix.
+  const psaGroessen = {};
+  let psaAusgaben = V ? 0 : NICHT_GELESEN, psaZurueck = V ? 0 : NICHT_GELESEN;
+  imAblauf.set("d4_verwaltung_psa_bestand", V ? [] : null);
+  for (const a of liste(V && V.psaArtikel)) {
+    if (!istObj(a) || !txt(a.id) || a.geloescht) continue;
+    const id = `psaartikel:${txt(a.id)}`;
+    const bestand = zahl(a.bestand), mindest = zahl(a.mindest);
+    const niedrig = typeof bestand === "number" && typeof mindest === "number" && bestand < mindest;
+    const buchungen = Object.values(istObj(a.ausgabeBuchungen) ? a.ausgabeBuchungen : {}).filter(istObj);
+    const mengen = buchungen.map((b) => Number(b.abgebucht ?? b.menge));
+    const ausgegeben = mengen.every(Number.isFinite) ? mengen.reduce((s2, m) => s2 + m, 0) : NICHT_GELESEN;
+    const zurueck = buchungen.filter((b) => b.zurueck).length;
+    psaAusgaben += buchungen.length; psaZurueck += zurueck;
+    const g = txt(a.groesse);
+    if (g && typeof bestand === "number") psaGroessen[g] = g in psaGroessen ? psaGroessen[g] + bestand : bestand;
+    objekte.push({ id, art: "psaartikel", titel: txt(a.name) || "PSA-Artikel",
+      zustand: niedrig ? "niedrig" : typeof bestand === "number" ? "vorhanden" : NICHT_GELESEN,
+      zustandText: niedrig ? "unter Mindestbestand" : typeof bestand === "number" ? "vorrätig" : NICHT_GELESEN,
+      stand: txt(a.updatedAt || a.createdAt) || NICHT_GELESEN,
+      werte: { kategorie: txt(a.kategorie) || NICHT_GELESEN, groesse: g || NICHT_GELESEN, bestand, mindest, einheit: txt(a.einheit) || NICHT_GELESEN,
+        ausgaben: buchungen.length, ausgegebeneMenge: ausgegeben, zurueckgebucht: zurueck },
+      innen: null });
+    if (niedrig) add("d4_verwaltung_psa_bestand", id);
+  }
+  for (const b of liste(V && V.psaBestellungen)) {
+    if (!istObj(b) || !txt(b.id) || b.geloescht) continue;
+    const id = `psabestellung:${txt(b.id)}`, st = txt(b.status) || NICHT_GELESEN;
+    objekte.push({ id, art: "psabestellung", titel: "PSA-Bestellung", zustand: st, zustandText: st,
+      stand: isoTag(b.datum) || NICHT_GELESEN, werte: { menge: zahl(b.menge), datum: isoTag(b.datum) || NICHT_GELESEN }, innen: null });
+    if (txt(b.artikelId)) links.push({ von: id, nach: `psaartikel:${txt(b.artikelId)}`, art: "artikel" });
+    if (st === "bestellt" || st === "offen") add("d4_verwaltung_psa_bestand", id);
+  }
+
   if (U) for (const id of unterMindest) add("material_ablauf_katalog", id);
   for (const id of ["material_ablauf_baustellen_qr", "material_ablauf_ausgabe", "material_ablauf_ma_selbstbedienung",
     "material_ablauf_ma_rueckgabe", "material_ablauf_verlust", "material_ablauf_miete", "material_ablauf_austritt",
-    "d1_app_material_planen", "d1_app_material_woche", "d1_app_material_lager"]) imAblauf.set(id, null);
+    "d1_app_material_planen", "d1_app_material_woche", "d1_app_material_lager", "d4_verwaltung_psa_ausgabe"]) imAblauf.set(id, null);
 
   const kat = katalogAblaeufe(ABLAUF_IDS);
   const objVon = (aid) => imAblauf.get(aid);
@@ -178,7 +225,7 @@ export function lesenInnenMaterial(quellen = {}, { profil = null, heute = null, 
 
   const aus = {
     domaene: DOMAENE, titel: "Material",
-    stand: standBauen(q, QUELLEN, tag),
+    stand: { ...standBauen(q, QUELLEN, tag), psa: V ? { ausgaben: psaAusgaben, zurueckgebucht: psaZurueck, bestandJeGroesse: psaGroessen } : NICHT_GELESEN },
     objekte: objekte.sort(nachId),
     links: links.sort(nachLink),
     ablaeufe: ablaeufeBauen(kat, objVon),
