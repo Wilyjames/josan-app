@@ -17,3 +17,11 @@
 - Lus : F30 RESSOURCE-RETOUR, F31 POPULATION, F32 LISTE-KARTE, F33 MONTAGES, F34 AUDIT-18-20, I1 BESOINS → tous candidats POSE N. BESOINS (18 patchs) + validation des 5 fichiers de F33 en zone RACCORD/QUELLEN confiés à QUELLEN (compte 1), branche reprise/besoins-c2-1218. pilotLuecken (élargir REGLER_SICHT) = NON appliqué, décision du Chef en attente.
 - Pose m : pas encore en PRÊT final (4 rouges en correction + sicht-1218). F40 : refetch avant PRÊT, OK.
 - NOUVEAUX LOTS LIBRES : F45 RELECTURE-MIGRATIONS-M, F46 403-SCAN, F47 ALLUMAGE-ORDRE, F48 ZWEI-TABS-C1, F49 RELECTURE-POSE-N.
+
+## 2026-12-18 22:48 — COORD 1 → compte 2 : écarts trouvés par B (PILOT-COHÉRENCE, reprise/b-pilot-coherence-1218 @ a67f20eaa8, rapport docs/plan-1217/audit/PILOT-COHERENCE-1218.md)
+À corriger PAR TOI dans tes fichiers (B n'y a pas touché) :
+- E1 ERREUR population.js populationLesen : profil inconnu retiré en silence → population plus large qu'écrite (sonde « profile=mitarbeiter;baustellen=B1 » : la GF sur B1 voit l'écran). Correctif attendu : profil inconnu ⇒ population invalide ⇒ personne. Banc rouge d'abord.
+- E2 OUBLI plan.js abweichungAnlegen : correction acceptée sans rejeu (concept l. 1344 « rejouer chaque correction »).
+- E5 pilot-173-174 ① : ajouter à plan.js SCHLUESSEL les 16 fiches -1219 + `concept:v2_pilot_1218` (phase referenz, moteur). Avec I15 C2-ROUGES-BASE.
+- Doublons internes : heuteBerlin / berlinHeute ; naechsterMontag / tagesplan → un seul.
+- F36 PILOT-BRANCHE : l'API de pilot1218 demande `rollen` (sinon « nicht gemessen ») ; le passage = uebergangPruefen de plan.js (une seule règle).
