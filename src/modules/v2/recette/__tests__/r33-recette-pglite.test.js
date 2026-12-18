@@ -4,8 +4,9 @@
 //  « Désactiver le module V2 pendant un exercice puis tester les clés de domaine indisponibles → parcours historique
 //    préservé ; aucun nouveau geste automatique non autorisé ; opérations déjà parties encore vérifiables. »
 //   ① exercice en cours, V2 et domaines AN : une alarme automatique part (verw), le tic komm tourne ;
-//   ② V2 coupé au milieu (toutes les clés concept:v2_* AUS) : le serveur ne lit aucune clé V2, sauf LA garde admise
-//      (20261218200000_v2_ueberwachung / concept:v2_ueberwachung_1218, décision coordination 18.12 21:31), AUS → même parcours ;
+//   ② V2 coupé au milieu (toutes les clés concept:v2_* AUS) : le serveur ne lit aucune clé V2, sauf la LISTE NOMMÉE des
+//      migrations qui ne ferment que leurs RPC neuves (55000) avec leur clé (ERLAUBT ; décisions coordination 18.12 21:31 et 21:55),
+//      toutes AUS → même parcours ;
 //   ③ clés de domaine indisponibles (absentes, AUS, maîtresse seule, ligne read_from illisible) : aucun geste
 //      automatique nouveau (55000 / { an: false }), rien écrit ;
 //   ④ ce qui est déjà parti reste vérifiable par la GF : fait, cloches, trace « automatisch ».
@@ -24,11 +25,25 @@ const V2 = ["concept:v2_ausfuehrung_1216", "concept:v2_dossier_1216", "concept:v
   "concept:v2_ziel_1216", "concept:v2_ecran_lage_1217", "concept:v2_ecran_wochenplan_1217", "concept:v2_ecran_dossier_1217",
   "concept:v2_ecran_vergleich_1217", "concept:v2_ecran_krise_1217", "concept:v2_ecran_selbst_1217"];
 const alle = (wert) => Object.fromEntries(V2.map((k) => [k, wert]));
-// Décision de la coordination (18.12 21:31) : UNE seule garde V2 au serveur est admise, nommée — V2-TERRAIN R8-1,
-// migration 20261218200000_v2_ueberwachung, clé concept:v2_ueberwachung_1218 (AUS en prod : absente). Tout autre lecteur reste rouge.
-const ERLAUBT = { datei: "20261218200000_v2_ueberwachung.sql", schluessel: "concept:v2_ueberwachung_1218" };
+// Décision de la coordination (18.12 21:31, élargie 21:55 pour la pose m) : LISTE NOMMÉE des migrations V2 admises au serveur.
+// Chacune ne fait que FERMER ses propres RPC neuves (55000) avec SA propre clé. Tout autre lecteur concept:v2_ reste rouge.
+const ERLAUBT = [
+  // V2-TERRAIN R8-1 : ferme sa RPC neuve zwilling_ueberwachung_stand (55000) MAIS redéfinit aussi zwilling_fakten_melden (le chemin
+  // d'alarme) sous sa clé — exception NOMMÉE ; clé AUS = parcours identique, prouvé par ② (même id, profils, trace) et ④.
+  { datei: "20261218200000_v2_ueberwachung.sql", schluessel: "concept:v2_ueberwachung_1218", aendert: ["zwilling_fakten_melden"] },
+  { datei: "20261218490000_v2_entscheidungsdossier.sql", schluessel: "concept:v2_dossier_1218" },         // dossier R6 (pose m)
+];
 const v2Schluessel = (text) => [...new Set(String(text).match(/concept:v2_[a-z0-9_]+/g) || [])].sort();
-const fremdeLeser = (dateien) => dateien.flatMap(([f, t]) => v2Schluessel(t).filter((k) => !(f === ERLAUBT.datei && k === ERLAUBT.schluessel)).map((k) => `${f} : ${k}`));
+const fremdeLeser = (dateien) => dateien.flatMap(([f, t]) => v2Schluessel(t).filter((k) => !ERLAUBT.some((e) => e.datei === f && e.schluessel === k)).map((k) => `${f} : ${k}`));
+// « ne fait que fermer ses propres RPC neuves » : 55000 présent, et aucune fonction qu'elle crée n'existait dans une migration antérieure
+const fnNamen = (t) => [...new Set([...String(t).matchAll(/create\s+(?:or\s+replace\s+)?function\s+(?:public\.)?([a-z0-9_]+)\s*\(/gi)].map((m) => m[1].toLowerCase()))];
+function nurEigeneRpc(datei, text, frueher, aendert = []) {
+  const fehler = [];
+  if (!/errcode\s*=\s*'55000'/.test(text)) fehler.push(`${datei} : aucune fermeture 55000`);
+  const alt = new Set(frueher.flatMap(([, t]) => fnNamen(t)));
+  for (const n of fnNamen(text)) if (alt.has(n) && !aendert.includes(n)) fehler.push(`${datei} : redéfinit ${n}, qui existait avant`);
+  return fehler;
+}
 const MELDEN = "select public.verw_sicherheitsrisiko_melden($1, $2) r";
 let W, H;
 
@@ -77,11 +92,19 @@ describe("R33 · environnement de recette (base entière, read_from simulé)", (
   it("R33 · ② V2 coupé pendant l'exercice : aucune fonction serveur ne lit une clé V2, le parcours d'hier est identique", async () => {
     const mig = fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => f.endsWith(".sql"));
     const texte = mig.map((f) => [f, fs.readFileSync(path.join(process.cwd(), "supabase/migrations", f), "utf8")]);
-    expect(texte.filter(([, t]) => /concept:v2_/.test(t)).map(([f]) => f)).toEqual([ERLAUBT.datei]);   // la seule garde admise, nommée
-    expect(fremdeLeser(texte)).toEqual([]);                                                               // et elle ne lit QUE sa clé
+    const namen = ERLAUBT.map((e) => e.datei);
+    const leser = texte.filter(([, t]) => /concept:v2_/.test(t)).map(([f]) => f);
+    expect(leser.filter((f) => !namen.includes(f))).toEqual([]);                                         // seulement des migrations de la liste nommée
+    expect(leser).toContain(ERLAUBT[0].datei);
+    expect(fremdeLeser(texte)).toEqual([]);                                                               // chacune ne lit QUE sa clé
+    for (const f of leser) {                                                                              // et ne fait que fermer ses RPC neuves
+      const i = texte.findIndex(([n]) => n === f);
+      expect(nurEigeneRpc(f, texte[i][1], texte.slice(0, i), ERLAUBT.find((e) => e.datei === f).aendert)).toEqual([]);
+    }
     const procs = await H.q("select p.proname, p.prosrc from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public' and p.prosrc like '%concept:v2_%'");
-    expect([...new Set(procs.flatMap((p) => v2Schluessel(p.prosrc)))]).toEqual([ERLAUBT.schluessel]);   // au serveur : aucune autre clé V2 lue
-    await H.karte({ [ZU]: "an", [VW]: "an", [KOMM]: "an", [MASTER]: "an", ...alle("aus"), [ERLAUBT.schluessel]: "aus" });   // V2 coupé, Überwachung comprise
+    const gelesen = [...new Set(procs.flatMap((p) => v2Schluessel(p.prosrc)))];
+    expect(gelesen.filter((k) => !ERLAUBT.some((e) => e.schluessel === k))).toEqual([]);                 // au serveur : aucune autre clé V2 lue
+    await H.karte({ [ZU]: "an", [VW]: "an", [KOMM]: "an", [MASTER]: "an", ...alle("aus"), ...Object.fromEntries(ERLAUBT.map((e) => [e.schluessel, "aus"])) });   // V2 coupé, clés de la liste comprises
     const r = await H.als("einsatzleiter", MELDEN, ["schicht", "KW51-recette-b"]);
     expect(r.id).toBe("ereignis:sicherheitsrisiko:schicht:kw51-recette-b");
     expect(r.profile).toEqual(["chefin"]);
@@ -92,8 +115,19 @@ describe("R33 · environnement de recette (base entière, read_from simulé)", (
 
   it("R33 · ② contre-épreuve : un AUTRE lecteur concept:v2_ (autre fichier ou autre clé) est vu", () => {
     expect(fremdeLeser([["20991231000000_x.sql", "select value ->> 'concept:v2_dossier_1216'"]])).toEqual(["20991231000000_x.sql : concept:v2_dossier_1216"]);
-    expect(fremdeLeser([[ERLAUBT.datei, "'concept:v2_ueberwachung_1218' 'concept:v2_ziel_1216'"]])).toEqual([`${ERLAUBT.datei} : concept:v2_ziel_1216`]);
-    expect(fremdeLeser([[ERLAUBT.datei, "'concept:v2_ueberwachung_1218'"]])).toEqual([]);
+    for (const e of ERLAUBT) {   // une contre-épreuve par entrée de la liste
+      expect(fremdeLeser([[e.datei, `'${e.schluessel}' 'concept:v2_ziel_1216'`]])).toEqual([`${e.datei} : concept:v2_ziel_1216`]);
+      expect(fremdeLeser([[e.datei, `'${e.schluessel}'`]])).toEqual([]);
+      const andere = ERLAUBT.find((x) => x !== e);
+      if (andere) expect(fremdeLeser([[e.datei, `'${andere.schluessel}'`]])).toEqual([`${e.datei} : ${andere.schluessel}`]);   // la clé d'une AUTRE entrée : rouge
+      expect(nurEigeneRpc(e.datei, "create function public.neu_x() returns void language plpgsql as $$ begin raise exception 'aus' using errcode = '55000'; end $$;", [["a.sql", "create function public.alt_y()"]])).toEqual([]);
+      expect(nurEigeneRpc(e.datei, "create or replace function public.alt_y() returns void as $$ begin raise exception 'aus' using errcode = '55000'; end $$;", [["a.sql", "create function public.alt_y()"]])).toEqual([`${e.datei} : redéfinit alt_y, qui existait avant`]);
+      expect(nurEigeneRpc(e.datei, "create function public.neu_x() returns void as $$ select 1 $$;", [])).toEqual([`${e.datei} : aucune fermeture 55000`]);
+      for (const n of e.aendert || []) {   // l'exception nommée ne couvre QUE sa fonction : une autre redéfinition reste rouge
+        const t = `create or replace function public.${n}() as $$ $$; create or replace function public.alt_y() as $$ begin raise exception 'x' using errcode = '55000'; end $$;`;
+        expect(nurEigeneRpc(e.datei, t, [["a.sql", `create function public.${n}() create function public.alt_y()`]], e.aendert)).toEqual([`${e.datei} : redéfinit alt_y, qui existait avant`]);
+      }
+    }
   });
 
   it("R33 · ③ clés de domaine indisponibles : aucun nouveau geste automatique, rien n'est écrit", async () => {
