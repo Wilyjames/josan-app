@@ -32,14 +32,32 @@ const ERLAUBT = [
   // d'alarme) sous sa clé — exception NOMMÉE ; clé AUS = parcours identique, prouvé par ② (même id, profils, trace) et ④.
   { datei: "20261218200000_v2_ueberwachung.sql", schluessel: "concept:v2_ueberwachung_1218", aendert: ["zwilling_fakten_melden"] },
   { datei: "20261218490000_v2_entscheidungsdossier.sql", schluessel: "concept:v2_dossier_1218" },         // dossier R6 (pose m)
+  { datei: "20261218510000_v2_buero_offen.sql", schluessel: "concept:v2_zwilling_echt_1218" },          // P Büro B1 (pose m)
+  // WÄCHTER (pose m, à accepter par COORD) : pas de RPC, des tâches service_role (pg_cron / déclencheur) dont la PREMIÈRE instruction
+  // est « if not public.<clé>_an() then return » ; clé AUS = rien lu, rien écrit. Vérifié par waechterOhneTor et à l'exécution dans ②.
+  { datei: "20261218500000_v2_ereignisse_r10.sql", schluessel: "concept:v2_ereignisse_r10_1218", waechter: ["v2_ereignisse_r10_ticken"] },          // TERRAIN R10
+  { datei: "20261218520000_v2_erinnerung_sofort_l3.sql", schluessel: "concept:v2_erinnerung_sofort_1218", waechter: [] },                           // TERRAIN L3 (déclencheur)
+  { datei: "20261218525000_v2_befund_l2.sql", schluessel: "concept:v2_befund_l2_1218", waechter: ["v2_befund_l2_ticken"] },                       // TERRAIN L2
 ];
 const v2Schluessel = (text) => [...new Set(String(text).match(/concept:v2_[a-z0-9_]+/g) || [])].sort();
 const fremdeLeser = (dateien) => dateien.flatMap(([f, t]) => v2Schluessel(t).filter((k) => !ERLAUBT.some((e) => e.datei === f && e.schluessel === k)).map((k) => `${f} : ${k}`));
 // « ne fait que fermer ses propres RPC neuves » : 55000 présent, et aucune fonction qu'elle crée n'existait dans une migration antérieure
 const fnNamen = (t) => [...new Set([...String(t).matchAll(/create\s+(?:or\s+replace\s+)?function\s+(?:public\.)?([a-z0-9_]+)\s*\(/gi)].map((m) => m[1].toLowerCase()))];
-function nurEigeneRpc(datei, text, frueher, aendert = []) {
+// WÄCHTER : chaque fonction créée (hors <x>_an) ouvre par la porte de SA clé (une fonction <x>_an du même fichier) et n'est pas ouverte à authenticated
+function waechterOhneTor(datei, text) {
+  const fehler = [], eigene = fnNamen(text);
+  for (const n of eigene.filter((x) => !x.endsWith("_an"))) {
+    const m = String(text).match(new RegExp(`function\\s+public\\.${n}\\s*\\([\\s\\S]*?\\$\\$([\\s\\S]*?)\\$\\$`, "i"));
+    const tor = m && m[1].match(/\bbegin\s+if\s+not\s+public\.([a-z0-9_]+_an)\(\)\s+then\s+return\b/i);
+    if (!tor || !eigene.includes(tor[1].toLowerCase())) fehler.push(`${datei} : ${n} ne commence pas par la porte de sa clé`);
+    if (!new RegExp(`revoke\\s+all\\s+on\\s+function\\s+public\\.${n}\\s*\\([^)]*\\)\\s+from\\s+public,\\s*anon,\\s*authenticated`, "i").test(text)) fehler.push(`${datei} : ${n} reste ouverte à authenticated`);
+  }
+  return fehler;
+}
+function nurEigeneRpc(datei, text, frueher, aendert = [], waechter = null) {
   const fehler = [];
-  if (!/errcode\s*=\s*'55000'/.test(text)) fehler.push(`${datei} : aucune fermeture 55000`);
+  if (waechter) fehler.push(...waechterOhneTor(datei, text));
+  else if (!/errcode\s*=\s*'55000'/.test(text)) fehler.push(`${datei} : aucune fermeture 55000`);
   const alt = new Set(frueher.flatMap(([, t]) => fnNamen(t)));
   for (const n of fnNamen(text)) if (alt.has(n) && !aendert.includes(n)) fehler.push(`${datei} : redéfinit ${n}, qui existait avant`);
   return fehler;
@@ -99,7 +117,7 @@ describe("R33 · environnement de recette (base entière, read_from simulé)", (
     expect(fremdeLeser(texte)).toEqual([]);                                                               // chacune ne lit QUE sa clé
     for (const f of leser) {                                                                              // et ne fait que fermer ses RPC neuves
       const i = texte.findIndex(([n]) => n === f);
-      expect(nurEigeneRpc(f, texte[i][1], texte.slice(0, i), ERLAUBT.find((e) => e.datei === f).aendert)).toEqual([]);
+      expect(nurEigeneRpc(f, texte[i][1], texte.slice(0, i), ERLAUBT.find((e) => e.datei === f).aendert, ERLAUBT.find((e) => e.datei === f).waechter)).toEqual([]);
     }
     const procs = await H.q("select p.proname, p.prosrc from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public' and p.prosrc like '%concept:v2_%'");
     const gelesen = [...new Set(procs.flatMap((p) => v2Schluessel(p.prosrc)))];
@@ -109,6 +127,7 @@ describe("R33 · environnement de recette (base entière, read_from simulé)", (
     expect(r.id).toBe("ereignis:sicherheitsrisiko:schicht:kw51-recette-b");
     expect(r.profile).toEqual(["chefin"]);
     expect((await H.als("service", "select public.komm_autopilot_1214_ticken() r")).an).toBe(true);
+    for (const e of ERLAUBT) for (const n of e.waechter || []) expect(await H.als("service", `select public.${n}() r`), n).toEqual({ aus: true });   // WÄCHTER, clé AUS : rien
     vorher = await H.zaehlen();
     expect(vorher.fakten).toBe(2);
   });
@@ -123,6 +142,15 @@ describe("R33 · environnement de recette (base entière, read_from simulé)", (
       expect(nurEigeneRpc(e.datei, "create function public.neu_x() returns void language plpgsql as $$ begin raise exception 'aus' using errcode = '55000'; end $$;", [["a.sql", "create function public.alt_y()"]])).toEqual([]);
       expect(nurEigeneRpc(e.datei, "create or replace function public.alt_y() returns void as $$ begin raise exception 'aus' using errcode = '55000'; end $$;", [["a.sql", "create function public.alt_y()"]])).toEqual([`${e.datei} : redéfinit alt_y, qui existait avant`]);
       expect(nurEigeneRpc(e.datei, "create function public.neu_x() returns void as $$ select 1 $$;", [])).toEqual([`${e.datei} : aucune fermeture 55000`]);
+      if (e.waechter) {   // WÄCHTER : sans porte, porte d'une clé d'ailleurs, ou ouverte à authenticated → rouge
+        const ok = "create function public.w_an() returns boolean as $$ select false $$; create function public.w_t() returns jsonb language plpgsql as $$ begin if not public.w_an() then return null; end if; insert into t values (1); return null; end $$; revoke all on function public.w_t() from public, anon, authenticated;";
+        expect(nurEigeneRpc(e.datei, ok, [], [], e.waechter)).toEqual([]);
+        expect(nurEigeneRpc(e.datei, ok.replace("begin if not public.w_an() then return null; end if; ", "begin "), [], [], e.waechter)).toEqual([`${e.datei} : w_t ne commence pas par la porte de sa clé`]);
+        expect(nurEigeneRpc(e.datei, ok.replace("begin if not public.w_an()", "begin insert into t values (0); if not public.w_an()"), [], [], e.waechter)).toEqual([`${e.datei} : w_t ne commence pas par la porte de sa clé`]);
+        expect(nurEigeneRpc(e.datei, ok.replace("if not public.w_an()", "if not public.fremd_an()"), [], [], e.waechter)).toEqual([`${e.datei} : w_t ne commence pas par la porte de sa clé`]);
+        expect(nurEigeneRpc(e.datei, ok.replace("from public, anon, authenticated", "from public, anon"), [], [], e.waechter)).toEqual([`${e.datei} : w_t reste ouverte à authenticated`]);
+        expect(nurEigeneRpc(e.datei, ok, [["a.sql", "create function public.w_t()"]], [], e.waechter)).toEqual([`${e.datei} : redéfinit w_t, qui existait avant`]);
+      }
       for (const n of e.aendert || []) {   // l'exception nommée ne couvre QUE sa fonction : une autre redéfinition reste rouge
         const t = `create or replace function public.${n}() as $$ $$; create or replace function public.alt_y() as $$ begin raise exception 'x' using errcode = '55000'; end $$;`;
         expect(nurEigeneRpc(e.datei, t, [["a.sql", `create function public.${n}() create function public.alt_y()`]], e.aendert)).toEqual([`${e.datei} : redéfinit alt_y, qui existait avant`]);
