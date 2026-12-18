@@ -1,3 +1,20 @@
+# LOTS URGENTS POSE M (ergebnis, rollen) + (a) allumage + (b) F37 (19.12.2026, ~00:10 UTC)
+
+## PASSÉ
+- reprise/pose-m-ergebnis-1218 b208e89f60 : ergebnis-1218 ① classe V2Zwilling.jsx comme hôte nommé (liste exacte) ; 0 ligne ajoutée.
+- reprise/pose-m-rollen-p-1218 7ead2b8dd1 : zwilling_buero_offen_lesen l.23-24 classées kein_recht (filtre qui exclut la paie) ;
+  le banc reste rouge par 50 stellen d'autres équipes (signalé à COORD + RECETTE).
+- (a) allumage-pose-n §11 : réponse à C (ordre D-2 → suite → ergebnis ; geld_sicht + krise_finition avant krise_voll ; + mes clés echt/audit).
+- (b) F37 reprise/p-f37-1218 (depuis cea0b203ea) : module ansicht/verantwortlich/** (compte 2, ed3e45d052) ; KriseChronik.jsx 6 lignes
+  complétées, 0 ajoutée ; banc ① sur la base cea0b203ea (rendu identique pas 0–9 pour chaque AUS) ; Chromium sur le vrai KriseChronik.
+  UTC + Berlin : verantwortlich 14 + 4, krise-voll 24 + 6, ecrans-172 24, keine-paie 225, zeit 33, design.klassen 8, finition 15,
+  geld-sicht 15/23/4 ; audit-gesten : seul rouge = V2Zwilling:95 de la base (corrigé par 76a0f941e5). Build 156, 0 hôte.
+
+## PRÉSENT
+- PRÊT F37 rendu.
+
+---
+
 # LOT gesten (URGENT pose m) + liste : design.klassen et bouton « Innen » (19.12.2026, ~00:00 UTC)
 
 ## PASSÉ
