@@ -80,13 +80,16 @@ describe("⑨ ce qu'un clic ouvre", () => {
     expect(innenWas(kraftId, { an: alleAn })).toEqual({ art: "innen", ref: kraftId });
     expect(innenWas("gibt.es.nicht", { an: alleAn })).toBeNull();
   });
-  it("une Baustelle de la table : sans ziel, ou un ziel que l'app ne connaît pas (« Baustelle A » de la maquette) → rien", () => {
+  it("une Baustelle de la table : sans ziel, l'aperçu de la KW ; un ziel que l'app ne connaît pas (« Baustelle A ») → rien", () => {
     const bau = Object.entries(E).filter(([, x]) => x.domaene === "baustelle");
     expect(bau.length).toBeGreaterThan(0);
-    for (const [id] of bau) expect([id, innenWas(id, { an: alleAn, appBaustellen, quellen })]).toEqual([id, null]);
-    // la même entrée, avec une Baustelle que l'app connaît : son intérieur, par la clé du carnet
-    const tabelle = { elemente: { "bs.X": { domaene: "baustelle", datei: "lesen/innen/baustelle.js", leser: "lesenInnenBaustelle", ziel: "nordring 12 (erfunden)" } } };
+    for (const [id, x] of bau) expect([id, x.ziel || null]).toEqual([id, null]);   // la table n'a plus de ziel inventé (4285f576e3)
+    for (const [id] of bau) expect(innenWas(id, { an: alleAn, appBaustellen, quellen })).toEqual({ art: "innen", ref: id });
+    const tabelle = { elemente: {
+      "bs.X": { domaene: "baustelle", datei: "lesen/innen/baustelle.js", leser: "lesenInnenBaustelle", ziel: "nordring 12 (erfunden)" },
+      "bs.Y": { domaene: "baustelle", datei: "lesen/innen/baustelle.js", leser: "lesenInnenBaustelle", ziel: "Baustelle A" } } };
     expect(innenWas("bs.X", { an: alleAn, quellen, tabelle })).toEqual({ art: "innen", ref: { domaene: "baustelle", ziel: "Nordring 12 (erfunden)" } });
+    expect(innenWas("bs.Y", { an: alleAn, quellen, tabelle })).toBeNull();
   });
   it("« kein Inneres » : la raison telle quelle", () => {
     expect(innenWas(keinId, { an: alleAn })).toEqual({ art: "kein", text: kein.keinInneres });
@@ -102,12 +105,12 @@ describe("⑨ ce qu'un clic ouvre", () => {
 });
 
 describe("⑩ les Schichten à plat", () => {
-  it("la Baustelle par la clé du carnet, le Mitarbeiter par son id ; aucun champ de paie ; storniert ne sort pas", () => {
+  it("la Baustelle par la clé du carnet, le Mitarbeiter par son id ; abwesend « nicht gelesen » (null) sans sperren ; storniert ne sort pas", () => {
     const q = innenQuellen({ leitstand: { weeks: [woche("2026-12-14")] } }, { stammdatenMitarbeiter: [{ id: "m1", name: "Person A (erfunden)" }, { id: "m2", name: "Person B (erfunden)" }], baustellenNamen: ["Nordring 12 (erfunden)"] });
     expect(q.schichten).toEqual([
-      { baustelle: "Nordring 12 (erfunden)", baustelleName: "NORDRING 12 (erfunden)", datum: "2026-12-14", von: "07:00", bis: null, kasten: 0, ma: "m1", abwesend: false },
-      { baustelle: "Nordring 12 (erfunden)", baustelleName: "Nordring 12 (erfunden)", datum: "2026-12-15", von: "06:30", bis: null, kasten: 0, ma: "m2", abwesend: false },
-      { baustelle: "Hafenweg (erfunden)", baustelleName: "Hafenweg (erfunden)", datum: "2026-12-14", von: null, bis: null, kasten: 1, ma: null, abwesend: false },
+      { baustelle: "Nordring 12 (erfunden)", baustelleName: "NORDRING 12 (erfunden)", datum: "2026-12-14", von: "07:00", bis: null, kasten: 0, ma: "m1", abwesend: null },
+      { baustelle: "Nordring 12 (erfunden)", baustelleName: "Nordring 12 (erfunden)", datum: "2026-12-15", von: "06:30", bis: null, kasten: 0, ma: "m2", abwesend: null },
+      { baustelle: "Hafenweg (erfunden)", baustelleName: "Hafenweg (erfunden)", datum: "2026-12-14", von: null, bis: null, kasten: 1, ma: null, abwesend: null },
     ]);
     // les semaines restent celles du Leitstand (le lecteur du Wochenplan a sa liste blanche) ; ce que l'hôte bâtit n'en garde rien
     expect(JSON.stringify({ s: q.schichten, m: q.mitarbeiter, b: q.baustellen })).not.toMatch(/stundenlohn|abgerechnet|strasse/);

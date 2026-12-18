@@ -191,11 +191,11 @@ export function innenWas(id, { an = schalterAn, tabelle = ZUORDNUNG, appBaustell
   if (!e) return null;
   if (e.art === "kein") return { art: "kein", text: e.text };
   if (!innenDomaeneAn(e.domaene, an)) return null;
-  // une Baustelle : seulement une Baustelle que l'app connaît (carnet ou Wochenplan, par la même norme). Sans ziel,
-  // lesenInnenBaustelle rend un refus de DROIT qui serait faux (aucune Baustelle choisie) ; un ziel que l'app ne connaît pas
-  // (« Baustelle A » de la maquette) serait inventé. Dans les deux cas : la fiche d'hier (aperçu demandé à PLANSPIEL-3).
-  if (e.domaene === "baustelle") {
-    const idx = e.ziel ? baustellenIndex(quellen && Array.isArray(quellen.baustellen) ? quellen.baustellen : null) : null;
+  // une Baustelle : sans ziel, l'aperçu des Baustellen de la KW (lesenInnenBaustelle sans ziel, PLANSPIEL-3 fbd2fc2431) ; avec
+  // un ziel, seulement une Baustelle que l'app connaît (carnet ou Wochenplan, par la même norme) — un nom que l'app ne connaît
+  // pas serait inventé : la fiche d'hier.
+  if (e.domaene === "baustelle" && e.ziel) {
+    const idx = baustellenIndex(quellen && Array.isArray(quellen.baustellen) ? quellen.baustellen : null);
     const ziel = idx ? idx(e.ziel) : null;
     return ziel ? { art: "innen", ref: { domaene: "baustelle", ziel } } : null;
   }

@@ -121,6 +121,9 @@ export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, 
     if (ziel === STADT) { if (zu) zu(); return; }
     const m = EBENE.exec(ziel);
     if (m) { const i = +m[1]; if (i < stapel.length - 1) setStapel((s) => s.slice(0, i + 1)); return; }
+    // « innen:<domaine> » demandé depuis l'intérieur général de ce même domaine : c'est déjà lui (pas de boucle)
+    const d = /^innen:([a-z]+)$/.exec(ziel), jetzt = da && da.ergebnis;
+    if (d && jetzt && jetzt.domaene === d[1] && !jetzt.ziel) return;
     oeffnen(ziel);
   };
   const taste = (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); zurueck(); } };
