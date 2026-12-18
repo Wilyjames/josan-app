@@ -5,6 +5,8 @@ Lue par `src/modules/v2/ansicht/warum/schalter.js` (`warumAn`) ; montée par `sr
 `VerdiktBlock` (lignes existantes complétées, aucune ajoutée) : partout où un verdict V2 s'affiche (Lage, Wochenplan,
 Dossier, Mein Zwilling), avec les écrans dont la clé est déjà AN.
 
+**Profil** : wie die V2-Bildschirme, die ein Verdikt zeigen (Lage, Wochenplan, Dossier, Mein Zwilling), nur lesend; ohne Recht weder Name noch Grund, nur „nicht freigegeben“.
+
 **Rückweg** : clé absente ou ≠ "an" → `warumDazu` rend null : le bloc de verdict est identique à l'octet, rien n'est calculé.
 
 ## Ce que fait la clé
