@@ -22,13 +22,14 @@ aux quartiers).
   Stammdaten) et la lecture du Leitstand ; la chaîne de la semaine par la fonction du Leitstand pour cette position
   (`quellenLeser.js#ketteAus(…, zeitraum)`). Ce qui n'est lu QUE pour maintenant (Soll, Regler, Selbst, Autonomie, Dossiers,
   Eskalation, Drähte, Netz-Verlauf, Autopilot…) n'est pas passé : « nicht gelesen », jamais la valeur d'aujourd'hui.
-- **Lecture seule hors « Jetzt »** : aucun droit (`KEINE_RECHTE`), aucun Einstellen (la ville dit « Nur lesen: die Stadt zeigt
-  eine andere Woche. Eingestellt wird in „Jetzt“. »), le Steuerpult inerte, aucun « Du bist dran ».
+- **Lecture seule hors « Jetzt »** : aucun droit (`KEINE_RECHTE`), aucun Einstellen : à la place du réglage d'un lieu, la ville
+  dit « Nur lesen: die Stadt zeigt eine andere Woche. Eingestellt wird in „Jetzt“. » (`plan/p4-blatt.js`, `PL.NUR_JETZT`) et
+  l'hôte ne monte aucun geste (`host/appDaten.jsx#einstellenMontieren`) ; le Steuerpult inerte, aucun « Du bist dran ».
 - **Un seul curseur de KW (H5)** : le curseur des Baustellen (p8) EST le Zeitregler ; un intérieur ouvert prend la KW de la ville
   et se relit au même niveau (la réponse d'avant est ignorée si elle arrive après) ; les Quartiere (E5) prennent le calcul V2 de
   CETTE semaine si le relais l'a lue, sinon « Daten fehlen » ; la Zentrale (E6) ne reçoit pas le Steuerpult ni les plafonds (lus
-  pour maintenant) : « nicht gelesen ». Dans un intérieur, la ligne « ↶ Vergangenheit · KW nn · Nur lesen » reste visible au-dessus
-  de la vue (la couche couvre la barre de la ville).
+  pour maintenant) : « nicht gelesen ». Dans un intérieur, la ligne « ↶ Vergangenheit · KW nn — Nur lesen: eingestellt wird in
+  „Jetzt“. » reste visible au-dessus de la vue (`host/innenMotor.jsx#zeitZeile` ; la couche couvre la barre de la ville).
 - La semaine choisie reste d'une lecture à l'autre (60 s, pouls, « Ja ») ; une lecture fraîche attend dans « Jetzt ».
 
 **Jamais** : aucune écriture hors de « Jetzt », aucune fonction serveur neuve, aucune migration, aucune semaine inventée (une
