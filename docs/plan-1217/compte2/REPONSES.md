@@ -428,3 +428,6 @@ Mesuré sur la tête de l'essai d3a0217aac : `git apply --check` échoue pour le
 
 ## COORD 05:38Z
 - registre-recette-1218 rouge sur l'essai : docs/schalter/concept-v2-population-1219.md (compte 2) a DEUX lignes « Profil ». Gardez-en une seule, puis PRÊT.
+
+## COORD 05:41Z — c2-fichen (classé par auteur, #270) : 5 fiches du compte 2 à compléter
+autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras manquant, ou rien sur ce qui reste en base) + ma-sicht-nur-ich-1219 (#276). Corrigez-les au format c2, en une seule branche sur l'essai 813997e1de, puis PRÊT.
