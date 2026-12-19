@@ -401,6 +401,15 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | P-48 | planspiel2-ablauf-gesten-1219 (PROPOSÉ par V2-RACCORD) | c004a40634 | PLANSPIEL-2 | ablauf.js rend les gestes ; fusion propre ; **ATTENTION** : change l'affichage (« 0 Gesten » → liste ou « nicht gelesen ») SANS clé → COORD : clé AUS ou correction admise ; **REFUSÉE telle quelle** (COORD) : à remettre sous fix:planspiel_gesten_null_1219 AUS |
 | 290 | DOSSIER rouges-n (signale-alle 29, sicht-1218 ①②, g6 BLEIBEN, speicher-r6, PT409) | reprise/dossier-rouges-n-1219 | 4ec271fec7 | base 94624ae905 ; bancs UTC+Berlin ; P-43 chromium rebase à suivre |
 | 291 | QUELLEN audit-factice (rapport + banc permanent 57/57) | reprise/quellen-audit-factice-1219 | 6bc2615bf9 | décision COORD : Beispiel ACCEPTÉ ; banc ② à tenir avec le fix PLANSPIEL |
+| 250 | planspiel2 FIL (absent de l'essai, posé juste avant #284) | 481fcbdc76 | PLANSPIEL-2 | B : sans conflit ; fil 30/30 |
+| 284-pose | planspiel-fil-1219 | 540f99c46f | PLANSPIEL | B : sans conflit (813997e1de) ; ablauf-browser 6/6, seit-blick 12/12 ; ROUGES induits : liste-h6 (appDaten 155 ≠ 149) et praefixliste (clé ps1215:seit-blick: de seitHost.jsx hors ERLAUBTE_PREFIXE) → PLANSPIEL |
+| 287-pose | mz-garde-a8-1219 | b4c4c88306 | MZ | B : sans conflit ; ergebnis-1218 5/5, speicher-r6 10/10 UTC+Berlin |
+| C2-I155e(a) | c2-seul-rouges-anciens-1219-tete (PAS 36a8b16f39) | 80720db4fd | compte 2 | B : sans conflit ; c2-zugang-chromium 21/21 (+1 attendu) |
+| C2-I155e(b) | c2-seul-ma-optionen-1219b-tete (suite de 17e2587fd4) | ee3c5031f0 | compte 2 | B : sans conflit ; ma-optionen 11/11 UTC+Berlin |
+| C2-I158b | c2-seul-gardes-derivees-1219 (WORTLAUT-ABDECKUNG : régénéré par script = seul l'horodatage diffère, gardé tel que livré) | 980fb33f91 | compte 2 | B : sans conflit |
+| C2-I158b-P1 | patch besoins/I158b/sprache-1219-hotfix-0cfa530676 (sprache-1219 krise rouge sur la tête, --check OK) | — | compte 2 | appliqué ; sprache-1219 10/10 UTC+Berlin |
+| ÉCARTÉ | patch besoins/I158b/ergebnis-1218-namen-releve : doublon de MZ #287 | — | compte 2 | non appliqué |
+| NON POSÉ | c2-seul-sicht-ma-nur-ich-tete-1219 (pas prêt, dit le compte 2) | — | compte 2 | — |
 | MIGRATIONS DE LA POSE N (COORD, dans CET ordre, staging puis prod, après la série verte) | 20261219510000 (A4 #170) → 20261219540000 (A53 #156, NACH à corriger) → 20261219550000 (KV-A10 #171) → 20261219610000 (droits RECETTE) → 20261219620000 (SELBST A56a, lecture seule) → 20261219640000 (RECETTE kein-40001 #265) → 20261219650000/660000/670000 (SELBST D1/D4/D2, branche unique à venir) | — | COORD | ne PAS appliquer 550000 seule avant : les 510000/540000 trieraient avant une migration appliquée |
 | À REBASER | v2-warum-1218 → REMPLACÉE par 46892ad945, bancs #157 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
