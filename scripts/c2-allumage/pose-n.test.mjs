@@ -122,28 +122,31 @@ describe("C2-ALLUMAGE-POSE-N · la liste livrée (docs/plan-1217/compte2/ALLUMAG
 
   // C2-A-PARTIELS (I81, pose n essai 101168038d) : + 3 clés c2 arrivées après I39 (n° 48–50) et les 2 clés du compte 1 de l'audit A28
   //  (n° 51–52) ; audit_12 et audit_10_4 sont entrées dans la pose n (« Dans n » = oui).
-  it("⑳ 52 clés dans l'ordre, 5 pas à poser, 57 en tout, sans doublon ; la colonne « Dans n » dit 40 oui et 12 non", () => {
-    expect(keys.length).toBe(52);
-    expect(new Set(keys).size).toBe(52);
-    expect(aus.length).toBe(5);
-    expect(new Set([...keys, ...aus.map((a) => a.cle)]).size).toBe(57);
+  // C2-ALLUMAGE-N-FINAL (I93, pose n essai e19e77461b) : + n° 53 alarm_vorrang, n° 54 pilot_p3 ; neuberechnen entrée dans n ;
+  //  pas à poser + auftrag_ein_fakt (projets) et 3 clés du compte 1 (entscheidung_anlegen, glossar, projekte_deckel).
+  it("⑳ 54 clés dans l'ordre, 9 pas à poser, 63 en tout, sans doublon ; la colonne « Dans n » dit 41 oui et 13 non", () => {
+    expect(keys.length).toBe(54);
+    expect(new Set(keys).size).toBe(54);
+    expect(aus.length).toBe(9);
+    expect(new Set([...keys, ...aus.map((a) => a.cle)]).size).toBe(63);
     const n = dansNLesen(text);
-    expect([...n.values()].filter((v) => v === "oui").length).toBe(40);
-    expect([...n.values()].filter((v) => v === "non").length).toBe(12);
+    expect([...n.values()].filter((v) => v === "oui").length).toBe(41);
+    expect([...n.values()].filter((v) => v === "non").length).toBe(13);
     for (const a of aus) expect(a.raison.length).toBeGreaterThan(20);
   });
 
   it("㉑ ni pont, ni paie, ni projets, ni « Ne PAS allumer » : ni comme clé, ni comme prérequis", () => {
-    const interdit = ["vernetzung:pont_1218", "vernetzung:wirkung_projekte_1217", "vernetzung:wirkung_lohn_1217", "concept:v2_modell_1218", "concept:v2_ergebnis_1218", "concept:v2_audit_18_20_1219", "concept:v2_events_factures_1219"];
+    const interdit = ["vernetzung:pont_1218", "vernetzung:wirkung_projekte_1217", "vernetzung:wirkung_lohn_1217", "concept:v2_modell_1218", "concept:v2_ergebnis_1218", "concept:v2_audit_18_20_1219", "concept:v2_events_factures_1219", "concept:v2_auftrag_ein_fakt_1219", "concept:v2_projekte_deckel_1219"];
     const pre = rows.flatMap((r) => { const p = prereqLesen(r, rows); return [...p.alle.flat(), ...p.mit, ...p.aus]; });
     for (const k of interdit) { expect(keys).not.toContain(k); expect(pre).not.toContain(k); }
     for (const k of keys) expect(k).not.toMatch(/lohn|projekt|auftrag|rechnung|factur/i);
   });
 
-  it("㉒ les trois blocs read_from donnent exactement l'ordre de la table (bloc 1 = n° 1–44, bloc 2 = n° 45–47, bloc 3 = n° 48–52)", () => {
+  it("㉒ les quatre blocs read_from donnent exactement l'ordre de la table (bloc 1 = n° 1–44, 2 = 45–47, 3 = 48–52, 4 = 53–54)", () => {
     const bloc = (titre) => new RegExp(`${titre}[^\\n]*\\n\\n\`\`\`\\n([\\s\\S]*?)\`\`\``).exec(text)[1].trim().split("\n");
-    const b1 = bloc("Bloc 1"), b2 = bloc("Bloc 2"), b3 = bloc("Bloc 3");
-    expect([...b1, ...b2, ...b3]).toEqual(keys);
+    const b1 = bloc("Bloc 1"), b2 = bloc("Bloc 2"), b3 = bloc("Bloc 3"), b4 = bloc("Bloc 4");
+    expect([...b1, ...b2, ...b3, ...b4]).toEqual(keys);
+    expect(b4).toEqual(["concept:v2_alarm_vorrang_1219", "concept:v2_pilot_p3_1219"]);
     expect(b3).toEqual(["concept:v2_zugang_1219", "concept:v2_banc_croise_1219", "concept:v2_perf_1219", "v2audit:g7_vorpruefung_1218", "v2audit:k1_zweiter_1218"]);
     expect(b2).toEqual(["concept:v2_maxalter_1219", "concept:v2_pilot_profil_1219", "concept:v2_population_1219"]);
     expect(text).toMatch(/À NE PAS POSER PAR NOUS/);

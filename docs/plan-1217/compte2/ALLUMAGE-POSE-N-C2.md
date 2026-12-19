@@ -7,18 +7,27 @@ en staging : c'est la COORDINATION 1 qui allume, **après la pose n**, dans l'or
 
 | Source | Ref @ sha | Rôle |
 |---|---|---|
-| Pose n à blanc | `origin/reprise/pose-1218-n-essai` @ 101168038d (C2-A-PARTIELS I81 ; I39 : a0648d2d71) | colonne « Dans n » : fiche ET lecteur présents dans la pose |
-| Intégration c2 (tête la plus récente) | `origin/reprise/c2-integration-1219` @ 4c34e80f29 (I81 ; I39 : f9d48721f7) | 11 clés c2 pas encore dans la pose n |
-| C2-ZUGANG-C1 (F41) | `origin/reprise/c2-zugang-c1-1219` @ 0e97524152 | `concept:v2_zugang_c1_1219` (branche sur la pose m) |
+| Pose n à blanc | `origin/reprise/pose-1218-n-essai` @ e19e77461b (C2-ALLUMAGE-N-FINAL I93 ; I81 : 101168038d ; I39 : a0648d2d71) | colonne « Dans n » : fiche ET lecteur présents dans la pose |
+| Intégration c2 (tête la plus récente) | `origin/reprise/c2-integration-1219` @ 16d58517dd (I93 ; I81 : 4c34e80f29 ; I39 : f9d48721f7) | 11 clés c2 pas encore dans la pose n |
+| C2-ZUGANG-C1 (F41) | `origin/reprise/c2-zugang-c1-1219` @ c6ed9a0a3b (I81 : 0e97524152) | `concept:v2_zugang_c1_1219` (branche sur la pose m) |
 | C2-KONTINUITAET-EXPERTE (F38) | `origin/reprise/c2-kontinuitaet-experte-1219` @ 552a36ae5a | `concept:v2_kontinuitaet_experte_1219` (branche sur la pose m) |
-| C2-168-APPELANT (F29) | `origin/reprise/c2-168-appelant-1219` @ 9b3f90e410 | `concept:v2_neuberechnen_1219` (la pose n n'a que son entrée de signal, sans fiche ni lecteur) |
+| C2-168-APPELANT (F29) | `origin/reprise/c2-168-appelant-1219` @ 1e0c4e75f3 | `concept:v2_neuberechnen_1219` — I93 : 9b3f90e410 est **dans la pose n** (fiche et lecteur) |
+| C2-CORRIGE-DELTA-N (I70) | `origin/reprise/c2-corrige-delta-n-1219` @ a463b2d3c3 | `concept:v2_alarm_vorrang_1219` (I93, n° 53 : pas encore dans la pose n) |
+| C2-A17-GELD (A17) | `origin/reprise/c2-a17-geld-1219` @ 6aa6923afe | `concept:v2_auftrag_ein_fakt_1219` — dans la pose n ; clé de **projets** : « Pas à poser » |
+| C2-APPELANTS-A (I78, A5) | `origin/reprise/c2-appelants-a-1219` @ 9534a7b60c | appelant `mitRahmenLeser` de `concept:v2_audit_14_15_1219` (n° 5, déjà dans n) — pas encore dans la pose n |
 | Listes d'avant | `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` (liste corrigée, 30 clés) puis `allumage-pose-n.md` (`reprise/plan-1217` @ b03fd10c23) | prérequis comptés comme allumés **avant** cette liste (sauf les lignes EN ATTENTE) |
 | État de prod | `scripts/c2-allumage/prod-an-extrait-n.json` (ist-prod.json, 20:30Z) + `allumages-coord-n.json` | 8 allumages de COORD ; `vernetzung:wirkung_projekte_1217` **éteinte** à 23:02Z (REPONSES 23:45) |
 
 Clés lues dans les sources : `node scripts/c2-allumage/pruefen.mjs --pose=n --check docs/plan-1217/compte2/ALLUMAGE-POSE-N-C2.md`
 lit chaque commit par `git cat-file` (aucun checkout). Les fichiers de paie sont écartés **sur leur nom, avant lecture**.
 
-**Compte (mise à jour C2-A-PARTIELS I81, pose n essai 101168038d) : 55 clés c2 `*_1219` dans le code des sources.**
+**Compte (mise à jour C2-ALLUMAGE-N-FINAL I93, pose n essai e19e77461b) : 61 clés `*_1219` dans le code des sources** (58 du
+compte 2, 3 du compte 1 que l'outil voit aussi). Clés c2 nées depuis 4131c4860a : voir « Clés c2 nées depuis 4131c4860a » plus bas.
+- **54 dans l'ordre** (I93 : + n° 53 `concept:v2_alarm_vorrang_1219`, n° 54 `concept:v2_pilot_p3_1219`) ; `concept:v2_neuberechnen_1219`
+  (n° 19) est entrée dans la pose n ; 41 « Dans n » oui, 13 non.
+- **9 pas à poser** : 5 + `concept:v2_auftrag_ein_fakt_1219` (projets) + 3 clés du compte 1 (ordre de C, table à part).
+
+Compte précédent (C2-A-PARTIELS I81, pose n essai 101168038d) : 55 clés c2 `*_1219` dans le code des sources.
 - **52 dans l'ordre** : 50 clés c2 (38 dans la pose n à blanc, 12 absentes : n° 19, 23, 25, 33, 34, 35, 36, 42, 44, 48, 49, 50), plus 2 clés du compte 1 ajoutées pour l'audit **A28** (n° 51 `v2audit:g7_vorpruefung_1218`, n° 52 `v2audit:k1_zweiter_1218`, déjà dans allumage-pose-n.md 14.12 / 14.13 de C : l'ordre de C fait foi).
 - **5 pas à poser** : 3 en attente (absentes de n) et 2 à ne pas allumer (présentes dans n).
 
@@ -33,7 +42,7 @@ lit chaque commit par `git cat-file` (aucun checkout). Les fichiers de paie sont
 - Une clé dont le prérequis est EN ATTENTE ou non allumé n'est pas dans l'ordre : elle est dans « Pas à poser ».
 - Toutes les fiches de l'ordre portent **`**Profil**`**, **« Empfehlung: an »** et **`**Rückweg**`** (contrôles (p) et (f)).
 
-## Ordre conseillé (52 clés)
+## Ordre conseillé (54 clés)
 
 Les colonnes Profil et Rückweg résument la fiche `docs/schalter/<clé>.md` de la source indiquée. « octet » veut dire : clé
 absente, l'app est identique à l'octet, prouvé par le banc cité dans la fiche. Risques : **MA** = fuite vers un compte
@@ -45,7 +54,7 @@ Mitarbeiter ; **403** = appel refusé par le serveur ; **perf** = calcul ou char
 | 2 | `concept:v2_arbeit_1219` | kein Bildschirm, Motor für die 15 Büro-Profile | — | an | `profil` et `alle` rendent `null` ; octet | oui | aucun (moteur, lu par `pilot/plan.js`) ; MA non ; 403 non ; paie non (Lohnbuchhaltung = profil compté, aucun montant) |
 | 3 | `concept:v2_audit11_1219` | kein Bildschirm, Motor (Büro-Profile §11) | — | an | les 5 entrées de `arbeit11Tor.js` rendent `null` ; octet | oui | aucun (sans effet visible) |
 | 4 | `concept:v2_audit_12_1219` | Büro-Profile mit V2-Signalen in „Mein Zwilling“ | — | an | `signaleNachAudit12` = `signaleBilden` ; octet | oui (pose n essai 101168038d, n°71 vague 6 ; `reprise/c2-audit-12-1219` @ 2dec4196a6) | aucun tant que `anschluss/signale.js` (compte 1) ne le monte pas ; GF reçoit l'escalade seulement à l'échéance |
-| 5 | `concept:v2_audit_14_15_1219` | kein Bildschirm, Motor (Dossier : Einsatzleitung, Disposition, GF) | — | an | `{ aktiv: false }`, `mitRahmen` même objet ; octet | oui | aucun ; moteurs aktiviert (dossier, ausfuehrung) inchangés |
+| 5 | `concept:v2_audit_14_15_1219` | kein Bildschirm, Motor (Dossier : Einsatzleitung, Disposition, GF) | — | an | `{ aktiv: false }`, `mitRahmen` même objet ; octet | oui | aucun ; moteurs aktiviert (dossier, ausfuehrung) inchangés ; I93 : son appelant `mitRahmenLeser` (A5, `reprise/c2-appelants-a-1219` @ 9534a7b60c + patch 01 `anschluss/assistent.js` du compte 1) n'est pas dans n : allumable, mais sans effet visible avant |
 | 6 | `concept:v2_bildschirme_1219` | kein Bildschirm, Motor | — | an | entrées `null` ; octet | oui | aucun (sans effet visible) |
 | 7 | `concept:v2_chiffres_1219` | kein Bildschirm, Rechtefilter V2 | — | an | octet | oui | aucun seul ; prérequis de la Tafel (n° 28) |
 | 8 | `concept:v2_equipe_1219` | kein Bildschirm, Motor | — | an | octet | oui | aucun ; « Sperren » sans motif (règle absences) |
@@ -59,7 +68,7 @@ Mitarbeiter ; **403** = appel refusé par le serveur ; **perf** = calcul ou char
 | 16 | `concept:v2_zeit_genau_1219` | Profile mit Ansicht „plan“ ; MA nur sich selbst | — | an | octet | oui | MA : seulement lui-même ; prérequis de n° 30 |
 | 17 | `concept:v2_ziel_rahmen_1219` | GF, Administrator (Beträge) ; andere Büro-Profile ohne Beträge | — | an | octet | oui | montants : GF et Administrator seulement ; aucun MA ; paie non |
 | 18 | `concept:v2_ressource_rueckkehr_1219` | Disposition, Fuhrpark, Material | `concept:signale_v2_1216` | an | `rueckkehr` rend `null`, signal absent | oui | MA : jamais le motif (« wieder da ab ») ; sans écran : effet = le signal seulement |
-| 19 | `concept:v2_neuberechnen_1219` | kein eigener Bildschirm, Büro-Profile mit Dossier | `concept:signale_v2_1216` | an | `neuBewerten168` = `zeit/vertraege.js#neuBewerten` ; octet | non — `reprise/c2-168-appelant-1219` @ 9b3f90e410 | aucun tant que la ligne d'appel dans `anschluss/echt.js` (compte 1) manque ; l'entrée de signal `v2_freigabe_neu_pruefen` est déjà dans la pose n |
+| 19 | `concept:v2_neuberechnen_1219` | kein eigener Bildschirm, Büro-Profile mit Dossier | `concept:signale_v2_1216` | an | `neuBewerten168` = `zeit/vertraege.js#neuBewerten` ; octet | oui (I93 : 9b3f90e410 dans la pose n e19e77461b) | aucun tant que la ligne d'appel dans `anschluss/echt.js` (compte 1) manque ; l'entrée de signal `v2_freigabe_neu_pruefen` est déjà dans la pose n |
 | 20 | `concept:v2_vergleich_1219` | GF, Administrator, Einsatzleiter | `concept:signale_v2_1216` | an | octet | oui | aucun écran ; signal du type V2 vers le bureau seulement |
 | 21 | `concept:v2_signal_eintraege_1219` | kein Bildschirm, Signale (Einsatzleitung, Teamleitung, Statistik) | `concept:signale_v2_1216` | an | les 4 types absents de `signalPlan.js` | oui | MA non ; Lohn nie ; budget signaux : chaque type apporte son pas (REPONSES 23:05) |
 | 22 | `concept:v2_signal_zyklus_1219` | kein Bildschirm, „Meine Signale“ | `concept:v2_signal_zustaende_1218` | an | marques d'avant (R4 seul) | oui | aucun ; « gelesen » et « übernommen » jamais déduits |
@@ -93,6 +102,8 @@ Mitarbeiter ; **403** = appel refusé par le serveur ; **perf** = calcul ou char
 | 50 | `concept:v2_perf_1219` | kein eigener Bildschirm — alle Profile mit V2-Verdikten | — | an | `personalPruefen` sans `schnell` ; octet | non — `reprise/c2-integration-1219` @ 4c34e80f29 | **perf** seulement en mieux (même sortie, moins de temps) ; MA non ; paie non (I81) |
 | 51 | `v2audit:g7_vorpruefung_1218` | Büro mit Zwilling-Regler (Geschäftsführung, Disposition) — wer ein Dossier entscheidet | `concept:v2_dossier_1218` (allumage-pose-m 7) ; migration `20261218540200` posée | an | RPC 55000 avant toute lecture ; `entscheiden` comme avant | oui | **serveur** ; clé du compte 1 : même ligne que allumage-pose-n.md **14.12** (C) — A28 ; l'ordre de C fait foi |
 | 52 | `v2audit:k1_zweiter_1218` | Büro mit Zwilling-Regler (wer stockt / entscheidet, Leitung) | `concept:v2_dossier_1218` (allumage-pose-m 7) ; migration `20261218550000` posée | an | RPC 55000 avant toute lecture ; le client n'appelle rien | oui | **serveur** ; aucun écran (bouton « Zweite Verantwortung » à venir) ; clé du compte 1 : allumage-pose-n.md **14.13** (C) — A28 ; l'ordre de C fait foi |
+| 53 | `concept:v2_alarm_vorrang_1219` | Geschäftsführung und Vorrangweg einer schweren Meldung (Fuhrpark, Verwaltung, Einsatzleitung, QM) ; MA nichts Neues | `concept:v2_audit_12_1219` (4) | an | clé ≠ « an » → `signaleNachAudit12` rend la sortie d'avant ; octet | non — `reprise/c2-corrige-delta-n-1219` @ a463b2d3c3 | aucun seul (n'agit que sous n° 4) ; décision COORD 1 (REPONSES 01:26) : l'Arbeitsunfall reste immédiat pour la GF ; MA non ; 403 non ; paie non (I93) |
+| 54 | `concept:v2_pilot_p3_1219` | Geschäftsführung, Administrator (Bildschirm „Pilot“, nur lesen) ; andere Profile nichts | `concept:v2_pilot_1218` (allumage-pose-n.md 7) | an | `p3Messung()` rend `null` ; P3 « nicht gemessen → unklar » ; octet | non — `reprise/c2-pilot-p3-1219` @ cc7e048099 (aussi dans `reprise/c2-corrige-delta-n-1219`) | aucun ; lecture seule des verdicts de recette (« im Betrieb nicht gemessen ») ; MA non ; 403 non ; paie non (I93 : clé c2 de I21 vue par l'outil grâce à la source corrige-delta-n) |
 
 Pourquoi cet ordre :
 - **1 à 17** : des moteurs purs, sans écran. Ils ne changent rien de visible et rendent `null` ou l'objet d'avant sans leur clé.
@@ -103,6 +114,8 @@ Pourquoi cet ordre :
 - **43 et 44** : la seule clé lue au serveur, puis son garde-fou « deux onglets ».
 - **45 à 47** : en dernier, sur **accord** (sources) ou **décision de la Geschäftsführung** (phase « Pilot auf Lesen »).
 - **48 à 52** (ajout I81) : trois clés c2 arrivées après I39 (sans prérequis), puis les deux clés du compte 1 de l'audit A28, après `concept:v2_dossier_1218`.
+- **53 et 54** (ajout I93) : la correction de n° 4 (décision COORD 1), puis le critère P3 du Pilot (après `concept:v2_pilot_1218`) ;
+  chacune une fois sa branche posée.
 
 ## Bloc read_from — À NE PAS POSER PAR NOUS
 
@@ -175,6 +188,13 @@ v2audit:g7_vorpruefung_1218
 v2audit:k1_zweiter_1218
 ```
 
+Bloc 4, sans décision, ajouté par C2-ALLUMAGE-N-FINAL (I93) (n° 53 et 54). Seulement une fois `reprise/c2-corrige-delta-n-1219` posée ; 53 après n° 4 :
+
+```
+concept:v2_alarm_vorrang_1219
+concept:v2_pilot_p3_1219
+```
+
 Forme SQL, une clé à la fois (même forme que `allumage-pose-n.md`), contrôle avant et après par le bloc 0 de ce document :
 
 ```sql
@@ -184,7 +204,7 @@ update public.app_config set value = value || jsonb_build_object('<clé>', 'an')
 update public.app_config set value = value - '<clé>' where key = 'read_from';
 ```
 
-## Pas à poser (5)
+## Pas à poser (6 clés c2 + 3 clés du compte 1)
 
 | Clé | État | Raison |
 |-----|------|--------|
@@ -193,6 +213,29 @@ update public.app_config set value = value - '<clé>' where key = 'read_from';
 | `concept:v2_zwilling_graphe_1219` | en attente | À allumer en même temps que `concept:v2_zwilling_reel_1219` ; sans elle, aucun effet. |
 | `concept:v2_audit_18_20_1219` | à ne pas allumer | Prix et projets : total simulé d'un séjour en € et périmètre des projets dans le bilan (allumage-pose-n.md § E). Décision de la Geschäftsführung, avec le Geld. |
 | `concept:v2_events_factures_1219` | à ne pas allumer | Rend lisibles « Rechnung » et « Auftrag geändert » (Projekte). Lohn/Projekte : manuell, auf Wunsch des Chefs ; mêmes types que 05 `rechnung_offen` et 06 `auftrag_geaendert`, RETENUS par COORD (REPONSES 23:05). |
+| `concept:v2_auftrag_ein_fakt_1219` | à ne pas allumer | Clé de **projets** (« Auftrag geändert », A17, `reprise/c2-a17-geld-1219` @ 6aa6923afe, déjà dans n) : Lohn/Projekte : manuell, auf Wunsch des Chefs. Sans importeur dans l'app (fiche, « Branchement ») : aucun effet visible. Décision avec `concept:v2_events_factures_1219`. |
+
+Clés du compte 1 que l'outil voit dans le code (ordre de C, `allumage-pose-n.md` § 15 ; hors liste c2, le compte 2 ne les classe pas) :
+
+| Clé | État | Raison |
+|-----|------|--------|
+| `concept:v2_entscheidung_anlegen_1219` | compte 1 | Ordre de C, allumage-pose-n.md 15.1 (après `concept:v2_dossier_1218`). Clé REPRISE A2, pas une clé c2 : pas dans cette liste, ne pas la poser deux fois. |
+| `concept:v2_glossar_1219` | compte 1 | Ordre de C, allumage-pose-n.md 15.2 (après `concept:v2_ecran_lage_voll_1218`). Clé REPRISE A30, pas une clé c2 : pas dans cette liste. |
+| `concept:v2_projekte_deckel_1219` | à ne pas allumer | Clé de **projets** du compte 1 (REPRISE A14, plafond Projekte, migration 20261218600000) : Lohn/Projekte : manuell, auf Wunsch des Chefs. C la met en 15.4 : voir BESOIN COMPTE 1. |
+
+## Clés c2 nées depuis 4131c4860a (I93)
+
+Trouvées par `git log --remotes --author=COMPTE2 --diff-filter=A -- docs/schalter/` depuis 4131c4860a (fiches `lohn-*` écartées
+sur leur nom), plus les clés nommées par la COORDINATION 2. « Dans n » = commit ancêtre de la pose n e19e77461b (`git merge-base --is-ancestor`).
+
+| Clé c2 | Branche @ sha | Déjà dans n | Allumable | Pourquoi |
+|---|---|---|---|---|
+| `concept:v2_auftrag_ein_fakt_1219` | `reprise/c2-a17-geld-1219` @ 6aa6923afe | oui | **non** | clé de projets : Lohn/Projekte : manuell, auf Wunsch des Chefs (« Pas à poser ») |
+| `concept:v2_alarm_vorrang_1219` | `reprise/c2-corrige-delta-n-1219` @ a463b2d3c3 | non | non (pas encore) | branche pas encore posée ; ensuite n° 53, après n° 4 |
+| `zwilling:chat_ereignis_1219` | F55 (`besoins/f55/01`, appliqué) ; ETAT-CIBLE (t12) | oui | oui | n° 43 : F55 et l'entrée ETAT-CIBLE sont dans n ; migration 20261219503600 posée d'abord (COORD) |
+| `concept:v2_audit_14_15_1219` | appelant A5 `reprise/c2-appelants-a-1219` @ 9534a7b60c | oui (clé) / non (appelant) | oui | n° 5 ; sans effet visible tant que l'appelant et le patch 01 du compte 1 ne sont pas posés |
+| `concept:v2_zugang_1219` | `reprise/c2-integration-1219` @ 16d58517dd | non | non (pas encore) | n° 48 (I81) ; branche pas encore posée |
+| `concept:v2_pilot_p3_1219` (née avant 4131c4860a, I21) | `reprise/c2-pilot-p3-1219` @ cc7e048099 | non | non (pas encore) | n° 54 ; trouvée par l'outil (i) ; branche pas encore posée |
 
 Jamais dans une liste : `vernetzung:pont_1218` (attend), `vernetzung:wirkung_projekte_1217` (éteinte), `vernetzung:wirkung_lohn_1217`,
 `concept:v2_modell_1218` et `concept:v2_ergebnis_1218` (« Ne PAS allumer »).
@@ -225,7 +268,7 @@ L'outil (`scripts/c2-allumage/pose-n.json` donne les sources) contrôle pour cha
 - (n) la colonne « Dans n » ;
 - (p) la ligne **Profil** ;
 - (h) aucune dépendance, même indirecte, au pont ni à une clé de « Pas à poser » ;
-- (i) les 52 clés c2 du code sont toutes classées, chacune une seule fois.
+- (i) les 61 clés `*_1219` du code sont toutes classées, chacune une seule fois (I93).
 
 Le manifeste (`schalterManifest.json`) ne compte pas les clés lues par une constante `V2_…` (E13 d'ALLUMAGE-ORDRE). En mode
 `--pose=n`, son absence est un avis, pas un écart.
@@ -239,3 +282,8 @@ Le manifeste (`schalterManifest.json`) ne compte pas les clés lues par une cons
 3. n° 43 `zwilling:chat_ereignis_1219` : seulement après le correctif F55 (R10 de 20261219503600) et l'entrée ETAT-CIBLE (t12).
 4. Sans effet tant que le compte 1 n'a pas fait son raccord : n° 4 (`anschluss/signale.js`), n° 19 (`anschluss/echt.js`), n° 40
    (`mitAudit104` dans `tagesbericht/index.js`). Les allumer ne casse rien, mais on ne peut rien constater.
+5. (I93) Fusionner dans la pose n `reprise/c2-corrige-delta-n-1219` (a463b2d3c3, porte aussi `reprise/c2-pilot-p3-1219`) avant d'allumer n° 53 et 54, et
+   `reprise/c2-appelants-a-1219` (9534a7b60c) + son patch 01 (`anschluss/assistent.js`) pour que n° 5 ait un effet.
+6. (I93) `allumage-pose-n.md` (C, `reprise/plan-1217` @ e1d9ef409c) met en **15.3** `concept:v2_auftrag_ein_fakt_1219` et en
+   **15.4** `concept:v2_projekte_deckel_1219` : ce sont des clés de **projets** (« Auftrag geändert », plafond Projekte).
+   Lohn/Projekte : manuell, auf Wunsch des Chefs — à retirer de l'ordre, ou à allumer seulement sur demande du Chef.
