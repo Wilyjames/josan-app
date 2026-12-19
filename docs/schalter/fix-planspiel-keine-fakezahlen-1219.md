@@ -55,3 +55,13 @@ l'expression d'avant : la ville d'hier, à l'octet (gardes garde-aus-octet*).
   posée dès `spaet.js` chargé, AVANT la fin des lectures, et les clics pendant les lectures ne montrent aucun nombre de
   daten.json ; clé AUS, la ville d'hier pendant les lectures ; ⑤ lectures en échec (`?kaputt=1`) : la clé tient ;
 - l'app réelle : `scripts/planspiel-1219/echt-fakezahlen.mjs --karte PROD-CLES-0602.tsv` (build, boot-bank R33).
+
+**Ohne Schalter, COORD** (relecture SELBST 19.12. 08:05Z, exceptions tranchées par COORD 08:07Z) : deux changements de ce
+hotfix sont visibles en prod sans clé (concept:planspiel_1215 = "an"), et c'est voulu :
+- (a) 74b06eb449 « FORME sans clé » (ordre COORD 01:33, le Chef juge la forme du Planspiel « honteuse ») : `plan-app.css` limité
+  à `.pl.pl-in-app` (Planspiel seul, pas la feuille commune) — onglets en 4 colonnes au téléphone, cibles 2,75rem, panneau 52 %,
+  sur-titres, coupure des lignes — et `host/einstellen/Einstellen.jsx` : couleurs grau et goldTief pour le contraste 4,5:1, nom
+  qui passe à la ligne. Rückweg : revert du commit (aucune donnée, aucune migration).
+- (b) A62, les clics volés dans la ville (f9a42d8938 et suite) : `pointer-events` sous `.pl-in-app`, `trefferOrt` en polygone,
+  repli `genauer()` dans `p3-karte.js` ; actif aussi quand la couche Klickzonen est AUS. Preuve : klick 48/48 (390 + 1280, clic
+  volé 0). Rückweg : revert des commits A62 (aucune donnée, aucune migration).
