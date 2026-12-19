@@ -1,4 +1,4 @@
-# Schalter `netz:kette_start_d2_1204` (Server + Edge + Client) — der Start einer Kette ist ein D2-Fakt
+# `netz:kette_start_d2_1204` — Schalter `netz:kette_start_d2_1204` (Server + Edge + Client) — der Start einer Kette ist ein D2-Fakt
 
 04.12.2026, M10, Los T2 (Familie a). Migrationen `20261204200210_netz_kette_start_d2.sql` (Gruppe „kette“) und
 `20261204200230_netz_motor_t2.sql` (Motor, gemeinsam mit `netz:regel_server_1204`). Standard **AUS**.
