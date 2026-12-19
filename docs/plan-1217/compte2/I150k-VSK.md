@@ -76,3 +76,23 @@ V-B « werkstatt » (MA-02) ; Unterkunft à Los C : 1 place.
 
 FEHLT : rien lu → « nicht gelesen » ; Fuhrpark non relayé → « Fahrzeug: 0 von 3 Schichten geprüft (Fahrzeuge nicht gelesen) ».
 Aucun écran ne lit la Kopie : pas de nouveau défaut. Constat déjà noté : « Ziel suchen » dit « Qualifikationsregister nicht gelesen ».
+
+## Paie ni lue ni chargée (règle C1 07:44Z, COORD2 08:08Z / 08:12Z)
+
+Constat COORD2 : `_buehne.jsx` (R-série) et `anschluss/__tests__/_rechte.js` chargeaient la paie (lib/woche.js, lib/lohn.js,
+lohnKontoProfile.js par rechteKatalog → roles). Correctif, bancs seulement (aucune ligne de src/ hors tests) :
+- **Copies locales** : `_scene.jsx` (zeigen, karte, text, kopieMarken, KOPIE_SPUR, A61, SCHIRME + Tafel ; standardZeilen, alsProfil,
+  rechteLeeren) et `_schluessel.js` (PAIE_NAME de d2-alt-spuren.mjs, `istPaie` = PAIE_NAME ou « lohn » en tête de segment sans casse ;
+  c2Schluessel avec le nom testé AVANT toute lecture). `_buehne.jsx`, `_rechte.js` et `schluessel.js` ne sont plus importés.
+- **Modules de paie du graphe des écrans** : `_ohnePaie.js` (importé EN PREMIER par chaque banc) les remplace par vi.mock →
+  `_paieAttrappe.js` : chaque export lève à l'appel ; seule la pose d'un lecteur au chargement (`lohnEntscheideQuelle(schalterAn)`…,
+  data/backendFlag.js) passe sans rien faire. lohnKontoProfile : la factory de b1497a8b1a (le profil seul). Bancs verts avec des
+  attrappes qui lèvent ⇒ aucun chemin testé ne calcule avec la paie.
+- **Chromium** : assemblage local (`buendelnOhnePaie`, mêmes options que mod-gemeinsam-1111) avec un greffon : un import vers la paie
+  devient une attrappe générée (noms tirés des importeurs non-paie) ; un fichier de paie qui atteindrait le chargement natif de rolldown
+  fait échouer l'assemblage (contre-épreuve faite : « fichier de paie atteint … lohnEntscheide1111.js »). La feuille styles.js est
+  assemblée dans la page (sa part styles/refonte/lohn.js vaut "").
+- **Banc `ohne-paie-1219.test.js`** : copies = originaux (texte) ; c2Schluessel = git grep avec PAIE_AUSSCHLUSS ; tout module de paie du
+  graphe des bancs est dans `_ohnePaie.js` ; l'attrappe lève.
+- **Surveillant** (`scripts/paie-garde*.mjs` de `reprise/c-paie-scripts-1219` @ 6389f71fe3, copiés hors dépôt) :
+  `node --import paie-garde.wache.mjs vitest run <banc> --maxWorkers=1` → « [wache] N lectures, 0 paie » pour chaque banc (relevé dans le PRÊT).

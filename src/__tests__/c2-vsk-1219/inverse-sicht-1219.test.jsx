@@ -6,20 +6,21 @@
 //    empreintes de la TÊTE (ref/vergleich-tete-a5f889b827.json, prises avant le correctif) ;
 //  ② AN : Mitarbeiter, profil sans droit plan (disposition dans la table standard), sans profil → aucun « Ziel suchen », aucun Einsatz, aucune heure de l'entreprise ;
 //  ③ AN : chefin / einsatzleiter / master / statistiker / projektmanager (droit plan) → le même HTML qu'AUS.
-//  Scène : _buehne.jsx (vrais écrans, appStandMelden, setRechteZeilen(standardZeilen())). Aucun fichier de paie.
+//  Scène : ./_scene.jsx, copie de _buehne.jsx (vrais écrans, appStandMelden, setRechteZeilen(standardZeilen())). Aucun fichier de paie.
 // ============================================================
+import "./_ohnePaie.js";   // EN PREMIER : la paie ni lue ni chargée (règle C1 07:44Z)
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { zeigen, aufraeumen, karte } from "../c2-echt-r-serie-1219/_buehne.jsx";
+import { zeigen, aufraeumen, karte } from "./_scene.jsx";   // scène locale (copie vérifiée de _buehne.jsx)
 import { V2_INVERSE_SICHT, v2InverseSichtAn } from "../../modules/v2/ansicht/inverse/reelSchalter.js";
 import { weltA } from "./faelle-a.js";
 
 const REF = JSON.parse(fs.readFileSync(path.join(__dirname, "ref/vergleich-tete-a5f889b827.json"), "utf8"));
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 const PROFILE = ["chefin", "einsatzleiter", "mitarbeiter", "master", "disposition", "projektmanager", "statistiker", ""];
-const K = karte(true);   // la carte de la scène (objet partagé de _buehne) : la clé y est posée / retirée ici
+const K = karte(true);   // la carte de la scène (objet de _scene.jsx) : la clé y est posée / retirée ici
 const setzen = (v) => { if (v === undefined) delete K[V2_INVERSE_SICHT]; else K[V2_INVERSE_SICHT] = v; karte(true); };
 const bild = (profil, welt, an) => zeigen("vergleich", welt === "welt" ? weltA() : null, { heute: "2026-12-15", profil, an });
 

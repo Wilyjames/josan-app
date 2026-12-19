@@ -1,6 +1,6 @@
 // ============================================================
 //  C2-VSK (I150k, compte 2, 19.12.2026) — le déroulé commun des bancs VRAIES DONNÉES des lignes VERT-SUR-KOPIE du BILAN-2.
-//  Scène : _buehne.jsx de la R-série (I161) — les VRAIS écrans V2 (react-dom/server), état déposé par appStandMelden
+//  Scène : ./_scene.jsx, copie vérifiée de _buehne.jsx de la R-série (I161) — les VRAIS écrans V2 (react-dom/server), état déposé par appStandMelden
 //  (comme le relais de l'app), table des droits standard (setRechteZeilen(standardZeilen()) via alsProfil), clés
 //  concept:v2_echte_daten_1217 ET fix:v2_sans_kopie_1219 « an » (+ toutes les clés V2 lues par src/). Porte A61 remplie.
 //  Pour chaque exigence : ECHT (vraie valeur, 0 marque de Kopie) · FEHLT (rien lu → « nicht gelesen », valeur non inventée)
@@ -9,15 +9,11 @@
 //  Aucun fichier de paie ouvert ni importé.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { createElement as h } from "react";
-import { zeigen, aufraeumen, kopieMarken, A61, faulImTor, karte, SCHIRME } from "../c2-echt-r-serie-1219/_buehne.jsx";
-import { V2Tafel } from "../../modules/v2/ansicht/tafel/V2Tafel.jsx";
+import { zeigen, aufraeumen, kopieMarken, A61, faulImTor, karte } from "./_scene.jsx";   // scène locale (copie vérifiée) : ni _buehne ni _rechte importés
 import { schalterAn } from "../../lib/schalterKarte.js";
 
-// Le tableau de bord 6.4 (tafelHost.jsx le charge à la demande sous la Lage) : l'écran lui-même, rendu directement.
-SCHIRME.tafel = () => h(V2Tafel);
 // Les correctifs c2 du lot (clés AUS, Empfehlung: an) sont allumés dans la scène comme ils le seront avec leur clé d'écran :
-// fix:v2_inverse_sicht_1219 (pas de « Ziel suchen » sans droit plan). Posé dans la carte partagée de _buehne (karte(true)).
+// fix:v2_inverse_sicht_1219 (pas de « Ziel suchen » sans droit plan). Posé dans la carte de la scène (_scene.jsx karte(true)).
 export const FIXES = Object.freeze({ "fix:v2_inverse_sicht_1219": "an" });
 Object.assign(karte(true), FIXES);
 // Ce qu'un Mitarbeiter ne doit jamais voir : une simulation ou un relevé de l'entreprise (Einsätze, heures, Ziel suchen).
