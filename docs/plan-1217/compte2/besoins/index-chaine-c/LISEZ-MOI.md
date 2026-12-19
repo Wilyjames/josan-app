@@ -90,3 +90,15 @@ Hors chaîne : **i151b-01** = doublon de la partie NACH de rn-02c (l'un OU l'aut
 lg2-01 À REBASER (lot d'origine). **Rouges PRÉEXISTANTS de la tête nue (BESOIN COMPTE 1)** : g6-inverse-gardes 9/10 (BLEIBEN 29
 contre 30) ; kern.test 19/20 (« bleibt im Kern » : appTor.js, aussi sur la chaîne) ; pilot-173-174 16/17 (119 fiches concept-v2
 contre 75 clés du plan) ; keine-paie-jsx-1219 rouge 3 (repris par `c2-seul-keine-paie-jsx-492`, COORDINATION 2).
+
+## 8. Hors index à la fin du lot (sortis pendant la dernière régénération ; à recenser par la fenêtre suivante)
+
+- `besoins/I150/1/01a-kern-porte-vers-src-app-tor.patch` @reprise/c2-besoins-rouges-tete-4-1219 fb0bca13fe
+- `besoins/I150/1/01b-montages-chemins-app-tor-apres-3.patch` @reprise/c2-besoins-rouges-tete-4-1219 fb0bca13fe
+- `besoins/I150/1/02-forme-b-exemption-nommee.patch` @reprise/c2-besoins-rouges-tete-4-1219 fb0bca13fe
+- `besoins/I150/3/01-montages-liste-nommee.patch` @reprise/c2-besoins-rouges-tete-4-1219 fb0bca13fe
+- `besoins/I150/4/01-ergebnis-hors-bancs.patch` @reprise/c2-besoins-rouges-tete-4-1219 fb0bca13fe
+- `besoins/I150/5/01-tafel-8ee063b7cc.patch` @reprise/c2-besoins-rouges-tete-4-1219 fb0bca13fe
+- `besoins/I151c/01-sicht-ma-delta-chefin-recht.patch` @reprise/c2-seul-assistent-ma-1219 c581f67611
+- `besoins/I145c/00-signalplan-un-git-log.patch` @reprise/plan-1217 465c07e7ba
+- `besoins/I145c/01-signalplan-apres-ziel-haus.patch` @reprise/plan-1217 465c07e7ba
