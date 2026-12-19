@@ -1096,3 +1096,4 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 09:25 | c2 I170 | reprise/c2-seul-empreintes-1219 @ e9416168a8 | 3 empreintes : changements C1 voulus (9f027c75d4, 553798cb01) |
 | 09:25 | c2 I166f | reprise/c2-seul-modi-echt-1219 @ 8e770b4f2a | modi-echt banc périmé corrigé, 13/13 sous wache |
 | 09:25 | c2 I172b | reprise/c2-seul-constats-repli-1219-d @ 875a9075fe | constats_repli sans conflit sur f6a860c6f8 |
+| 09:27 | c2 I150p | reprise/c2-prod-r0-controle-1219 @ a32219d730 | prod 21309d3a82 : R0+R1 7/7, Planspiel invisible au MA |
