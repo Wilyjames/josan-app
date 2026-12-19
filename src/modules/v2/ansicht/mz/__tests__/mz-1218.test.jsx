@@ -327,7 +327,7 @@ describe("⑦ LOT 2 · §10.2 « Wo werde ich gebraucht? » (clé concept:v2_lib
     }
   });
   it("AN : la ligne au-dessus du bloc ; eigene = les actions ; liste commune comptée à part (hors Netz), jamais additionnée", () => {
-    karte({ ...MZ, [V2_LIBELLEN]: "an" });
+    karte({ ...MZ, [V2_LIBELLEN]: "an", [V2_ECHTE_DATEN]: "aus" });   // KOPIE-BANK (V2-RECETTE 19.12) : ce test affirme la copie → echte_daten figée AUS
     expect(gemeinsamZahl(QUELLE)).toBe(3);   // la file unique, hors étapes du Netz (même règle que « Auch in deiner Liste »)
     const html = r(h(V2MeinZwilling, { profile: ["einsatzleiter"], gemeinsamQuelle: QUELLE }));
     expect(html.indexOf('data-anker="v2.libell"')).toBeLessThan(html.indexOf('data-anker="v2.mz"'));
@@ -337,7 +337,7 @@ describe("⑦ LOT 2 · §10.2 « Wo werde ich gebraucht? » (clé concept:v2_lib
     expect(html).toContain("Meine Aufgaben öffnen");
   });
   it("zéro réel : « Heute keine eigenen Schritte oder Aufträge offen » et « Wo werde ich gebraucht? » ; liste non lue dite", () => {
-    karte({ ...MZ, [V2_LIBELLEN]: "an" });
+    karte({ ...MZ, [V2_LIBELLEN]: "an", [V2_ECHTE_DATEN]: "aus" });   // KOPIE-BANK (V2-RECETTE 19.12) : ce test affirme la copie → echte_daten figée AUS
     const html = r(h(V2MeinZwilling, { profile: ["statistiker"] }));
     expect(html).toContain("Heute keine eigenen Schritte oder Aufträge offen");
     expect(html).toContain("Wo werde ich gebraucht?");
