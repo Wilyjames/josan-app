@@ -21,6 +21,7 @@
 import { zuteilungKonflikte } from "../kern/index.js";
 import { liste, passt, verfuegbarFuer, stoertSich, unbrauchbar, preisVon, engagementsVon } from "./modell.js";
 import { durchsuchen } from "../ziel/loeser.js";
+import { fragilitaetDoppelAn } from "./doppelSchalter.js";   // FRAGILITAET-DOPPEL (c3, fix:fragilitaet_doppel_1219, AUS : la règle d'hier)
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
@@ -107,7 +108,11 @@ export function besteZuteilung(welt = {}, { engagements = null, geschuetzt = [],
     if (!gedeckt.includes(p.engagementId)) continue;
     zuteilungen.push({ ressourceId: best.map.get(p.key), engagementId: p.engagementId, segment: p.segment, rolle: p.funktion });
   }
-  if (zuteilungKonflikte([...zuteilungen, ...liste(fest)]).length) throw new Error("Resilienz: Doppelbelegung im Ergebnis (Programmfehler)");
+  //  FRAGILITAET-DOPPEL (c3, 19.12.2026) : clé AN, une double affectation DÉJÀ présente dans `fest` (le plan réel figé) n'est
+  //  pas une faute du calcul : seuls les conflits qui touchent une affectation NOUVELLE lèvent. Paires : (nouveau,nouveau) +
+  //  (nouveau,fest) + (fest,fest) ; « plus que celles de fest seul » ⇔ au moins un conflit touche le résultat. AUS : 0 toléré.
+  const festDoppel = fragilitaetDoppelAn() ? zuteilungKonflikte(liste(fest)).length : 0;   // FRAGILITAET-DOPPEL
+  if (zuteilungKonflikte([...zuteilungen, ...liste(fest)]).length > festDoppel) throw new Error("Resilienz: Doppelbelegung im Ergebnis (Programmfehler)");   // FRAGILITAET-DOPPEL : était « .length) throw »
   const offen = ids.filter((e) => !gedeckt.includes(e)).map((e) => ({
     engagementId: e,
     fehlend: zaehle(posten.filter((p) => p.engagementId === e && !(kandidaten.get(p.key) || []).some((r) => !zuteilungen.some((z) => z.ressourceId === r.id && stoertSich(r, z.segment, p.segment))))),
