@@ -19,12 +19,12 @@ const UUID = (i) => `0b0c0d0e-0000-4000-8000-00000000000${i + 1}`;
 function stand() {
   let s = JSON.stringify(echtStand());
   for (let i = 0; i < 6; i++) { s = s.split(`"e0${i + 1}"`).join(`"${UUID(i)}"`).split(`"MA-0${i + 1}"`).join(`"${NAMEN[i]}"`); }
-  const o = JSON.parse(s); o.sd.mitarbeiter = o.sd.mitarbeiter.map((m) => { const x = { ...m }; delete x.kuerzel; return x; });
+  const o = JSON.parse(s); o.sd.mitarbeiter = o.sd.mitarbeiter.map((m, i) => { const x = { ...m, name: NAMEN[i] }; delete x.kuerzel; return x; });
   return o;
 }
 const BUERO = ["master", "chefin", "teamleiter", "einsatzleiter", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "projektmanager", "unterkunft", "fahrgemeinschaft", "qm"];
 const KARTE = { "concept:v2_echte_daten_1217": "an", "concept:v2_ecran_mz_1217": "an", "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_wochenplan_1217": "an", "concept:v2_ecran_dossier_1217": "an",
-  "concept:v2_ecran_krise_1217": "an", "concept:v2_ecran_vergleich_1217": "an", "concept:v2_warum_1218": "an", "concept:v2_libellen_1218": "an", "fix:v2_a53_rueckweg_1219": "an", "fix:v2_leitung_kennung_1219": "an" };
+  "concept:v2_ecran_krise_1217": "an", "concept:v2_ecran_vergleich_1217": "an", "concept:v2_warum_1218": "an", "concept:v2_libellen_1218": "an", "fix:v2_a53_rueckweg_1219": "an", "fix:v2_leitung_kennung_1219": "an", ...(process.env.NAMEN_AUS ? {} : { "fix:v2_namen_verdikt_1219": "an" }) };
 it("relevé", async () => {
   const S = stand();
   const schirme = {

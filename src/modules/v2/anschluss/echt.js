@@ -7,7 +7,7 @@
 //  Les verdicts gardent l'id du kern : le MÊME dans Lage, Wochenplan, Dossier et Vergleich.
 //  PUR : aucune horloge (le jour « heute » est passé par l'écran).
 // ============================================================
-import { anschlussLesen } from "./lesen.js";
+import { anschlussLesen } from "./lesen.js"; import "./namenSicht.js";   // HOTFIX N1 (AUDIT-NOMS) : pose la porte des noms de sicht.js (fix:v2_namen_verdikt_1219 ; AUS : rien)
 import { RICHTER_OHNE_LOHN, hfAbdeckungAn, serverSperreAn, sperrSchalterStand } from "./juges/index.js";
 import { mitDatenstand, zustandZeile, fehlendeQuellen } from "./datenFehlen.js";
 import { koennenTeilen } from "../personal/fragen.js";
