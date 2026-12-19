@@ -88,21 +88,62 @@ export class PgliteRefus extends Error {
 export class PaieVerzeichnis extends Error {
   constructor(d) { super(`garde de paie : listage refusé (${formen(d)[0].split("/").filter(Boolean).pop()})`); this.code = "PAIE"; refusJournal("listage", formen(d)[0], this); }
 }
-const pruefeLesen = (p) => { if (typeof p === "number") return; if (istPglitePfad(p)) throw new PgliteRefus(p, "pglite-lecture"); if (istGesperrt(p)) throw new PaieGelesen(formen(p)[0]); };
-const pruefeDir = (d) => { if (typeof d === "number") return; if (istPglitePfad(d) || istPglitePfad(path.join(brut(d), "x"))) throw new PgliteRefus(d, "pglite-listage"); if (istGesperrt(d)) throw new PaieVerzeichnis(d); };
+// K-REVUE-3 R4 : un LIEN symbolique à nom neutre peut mener à la paie. Après le test du NOM, le chemin RÉEL (realpathSync.native :
+// résolution de nom, jamais de contenu) est jugé aussi, quand le chemin existe. Jamais de realpath sur un nom déjà refusé.
+const ROH_REALPATH = fs.realpathSync.native;
+const echt = (p) => { try { return ROH_REALPATH(p); } catch { return null; } };   // R4
+const echtGesperrt = (p) => { const r = echt(p); return r != null && r !== formen(p)[formen(p).length - 1] && istGesperrt(r) ? r : null; };   // R4
+const pruefeLesen = (p) => { if (typeof p === "number") return; if (istPglitePfad(p)) throw new PgliteRefus(p, "pglite-lecture"); if (istGesperrt(p)) throw new PaieGelesen(formen(p)[0]); const r = echtGesperrt(p); if (r) throw new PaieGelesen(r); };
+const pruefeDir = (d) => { if (typeof d === "number") return; if (istPglitePfad(d) || istPglitePfad(path.join(brut(d), "x"))) throw new PgliteRefus(d, "pglite-listage"); if (istGesperrt(d)) throw new PaieVerzeichnis(d); const r = echtGesperrt(d); if (r) throw new PaieVerzeichnis(r); };
 const sync = (orig, pruefe) => function (p, ...r) { pruefe(p); return orig.call(this, p, ...r); };
 const prom = (orig, pruefe) => function (p, ...r) { try { pruefe(p); } catch (e) { return Promise.reject(e); } return orig.call(this, p, ...r); };
-// lectures et ouvertures (et copies : la source est lue)
-for (const f of ["readFileSync", "readFile", "openSync", "open", "createReadStream", "copyFileSync", "copyFile", "cpSync", "cp"]) if (typeof fs[f] === "function") fs[f] = sync(fs[f], pruefeLesen);
-for (const f of ["readFile", "open", "copyFile", "cp"]) if (typeof fs.promises[f] === "function") fs.promises[f] = prom(fs.promises[f], pruefeLesen);
-// listages : REFUS, jamais de filtre
-for (const f of ["readdirSync", "readdir", "opendirSync", "opendir"]) fs[f] = sync(fs[f], pruefeDir);
-for (const f of ["readdir", "opendir"]) fs.promises[f] = prom(fs.promises[f], pruefeDir);
-// effacement récursif = listage
+// lectures et ouvertures (et copies d'un fichier : la source est lue)
+for (const f of ["readFileSync", "readFile", "openSync", "open", "createReadStream", "copyFileSync", "copyFile"]) if (typeof fs[f] === "function") fs[f] = sync(fs[f], pruefeLesen);
+for (const f of ["readFile", "open", "copyFile"]) if (typeof fs.promises[f] === "function") fs.promises[f] = prom(fs.promises[f], pruefeLesen);
+// ---------- listages : REFUS, jamais de filtre ----------
+// K-REVUE-3 D1 : avec { recursive: true }, l'original listerait TOUT le sous-arbre (un dossier « lohn » sous un parent neutre compris).
+// Avant de l'appeler, on DESCEND par le readdir non récursif, dossier par dossier : chaque sous-dossier passe pruefeDir AVANT d'être
+// listé ; le 1er dossier « lohn » ou PGlite lève. L'original récursif n'est appelé que si tout le sous-arbre est permis.
+const ROH_READDIR_SYNC = fs.readdirSync;
 const rekursiv = (o) => !!(o && typeof o === "object" && o.recursive);
-fs.rmSync = ((o) => function (p, opt, ...r) { if (rekursiv(opt)) pruefeDir(p); return o.call(this, p, opt, ...r); })(fs.rmSync);
-fs.rm = ((o) => function (p, opt, ...r) { if (rekursiv(opt)) pruefeDir(p); return o.call(this, p, opt, ...r); })(fs.rm);
-fs.promises.rm = ((o) => function (p, opt, ...r) { try { if (rekursiv(opt)) pruefeDir(p); } catch (e) { return Promise.reject(e); } return o.call(this, p, opt, ...r); })(fs.promises.rm);
+const pfadVon = (d) => { const b = brut(d); return /^file:/i.test(b) ? fileURLToPath(b) : b; };
+function abstieg(d, gesehen = new Set()) {   // D1
+  pruefeDir(d);
+  const r = echt(d) || formen(d)[formen(d).length - 1]; if (gesehen.has(r)) return; gesehen.add(r);   // R4 : une boucle de liens ne tourne pas
+  let ein; try { ein = ROH_READDIR_SYNC.call(fs, d, { withFileTypes: true }); } catch (e) { if (e && (e.code === "ENOENT" || e.code === "ENOTDIR")) return; throw e; }
+  for (const e of ein) {
+    const kind = path.join(pfadVon(d), e.name);
+    if (e.isDirectory()) abstieg(kind, gesehen);
+    else if (e.isSymbolicLink()) { let st = null; try { st = fs.statSync(kind); } catch { /* lien cassé */ } if (st && st.isDirectory()) abstieg(kind, gesehen); else pruefeLesen(kind); }   // R4 : un lien vers un dossier est descendu, un lien vers un fichier est jugé
+  }
+}
+const pruefeListe = (d, opt) => { pruefeDir(d); if (rekursiv(opt)) abstieg(d); };
+for (const f of ["readdirSync", "readdir", "opendirSync", "opendir"]) { const o = fs[f]; fs[f] = function (d, opt, ...r) { pruefeListe(d, opt); return o.call(this, d, opt, ...r); }; }
+for (const f of ["readdir", "opendir"]) { const o = fs.promises[f]; fs.promises[f] = function (d, opt, ...r) { try { pruefeListe(d, opt); } catch (e) { return Promise.reject(e); } return o.call(this, d, opt, ...r); }; }
+// effacement récursif = listage du sous-arbre (même descente)
+fs.rmSync = ((o) => function (p, opt, ...r) { if (rekursiv(opt)) abstieg(p); return o.call(this, p, opt, ...r); })(fs.rmSync);
+fs.rm = ((o) => function (p, opt, ...r) { if (rekursiv(opt)) abstieg(p); return o.call(this, p, opt, ...r); })(fs.rm);
+fs.promises.rm = ((o) => function (p, opt, ...r) { try { if (rekursiv(opt)) abstieg(p); } catch (e) { return Promise.reject(e); } return o.call(this, p, opt, ...r); })(fs.promises.rm);
+// ---------- copie d'arbre (cpSync, cp, promises.cp) ----------
+// K-REVUE-3 D2 : la racine seule ne suffit pas. Une fonction filter est injectée : elle LÈVE (PaieGelesen / PgliteRefus /
+// PaieVerzeichnis) pour chaque source refusée, AVANT que l'élément soit lu ou listé, puis chaîne le filter déjà fourni.
+const pruefeQuelle = (q) => { if (istPglitePfad(q)) throw new PgliteRefus(q, "pglite-lecture"); if (istGesperrt(q)) throw new PaieGelesen(formen(q)[0]); const r = echtGesperrt(q); if (r) throw new PaieGelesen(r); };
+const mitFilter = (opt) => { const o = opt && typeof opt === "object" ? opt : {}; const vor = typeof o.filter === "function" ? o.filter : null; return { ...o, filter: (q, z) => { pruefeQuelle(q); return vor ? vor(q, z) : true; } }; };   // D2
+fs.cpSync = ((o) => function (q, z, opt) { pruefeQuelle(q); return o.call(this, q, z, mitFilter(opt)); })(fs.cpSync);
+fs.cp = ((o) => function (q, z, opt, cb) { if (typeof opt === "function") { cb = opt; opt = undefined; } pruefeQuelle(q); return o.call(this, q, z, mitFilter(opt), cb); })(fs.cp);
+fs.promises.cp = ((o) => function (q, z, opt) { try { pruefeQuelle(q); } catch (e) { return Promise.reject(e); } return o.call(this, q, z, mitFilter(opt)); })(fs.promises.cp);
+// ---------- glob (K-REVUE-3 R1) : glob AVALE l'erreur d'un readdir refusé (= filtre silencieux). On rend le refus VISIBLE : ----------
+// si un refus a été compté dans ce fil pendant l'appel, l'appel lève (PaieVerzeichnis), même si glob a continué.
+const globRefus = (muster) => new PaieVerzeichnis(`glob:${Array.isArray(muster) ? muster.join(",") : String(muster)}`);
+if (typeof fs.globSync === "function") fs.globSync = ((o) => function (m, ...r) { const n0 = refusZahl(); const res = o.call(this, m, ...r); if (refusZahl() > n0) throw globRefus(m); return res; })(fs.globSync);
+if (typeof fs.glob === "function") fs.glob = ((o) => function (m, ...r) {
+  const cb = r.pop(); const n0 = refusZahl();
+  return o.call(this, m, ...r, (err, res) => { if (!err && refusZahl() > n0) return cb(globRefus(m)); return cb(err, res); });
+})(fs.glob);
+if (typeof fs.promises.glob === "function") fs.promises.glob = ((o) => function (m, ...r) {
+  const n0 = refusZahl(); const it = o.call(this, m, ...r);
+  return (async function* () { for await (const x of it) { if (refusZahl() > n0) throw globRefus(m); yield x; } if (refusZahl() > n0) throw globRefus(m); })();
+})(fs.promises.glob);
 
 // ---------- GARDE NATIVE (K-NATIF-GARDE) : esbuild, rolldown, rollup, vite build ----------
 export class NatifRefus extends Error {
