@@ -964,6 +964,7 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/c2-seul-r33-echt-1219 | 67bac470d0 | DOCS-BANC (banc R33 vraies données 32/32 ; R09 et R22 ROUGES → BESOIN C1) |
 | reprise/c2-seul-gate-sweep-1219 | cf4e72064d | LIVRER (scripts + banc seuls ; BESOIN C1 gate-sweep.json de l'app) |
 | reprise/c2-seul-i161e-1219 | e810b64385 | LIVRER (remplace c2-seul-i161d-1219 41958d205f ; corrige architektur-16-1-2 ; 2 patchs C1) |
+| reprise/c2-seul-datum-anzeige-1219 | 944d4625f9 | LIVRER URGENT (fix:datum_anzeige_1219 AUS, reprise regles-ecran 5ca67e91b8) |
 | reprise/v2-r2-fix-1219 | c88bbb7330 | P-79 |
 | reprise/terrain-klick-r2-1219 | 7b01a6a932 | P-80 |
 | reprise/c2-seul-sicht-ma-nur-ich-tete-1219b | ba7bf41a33 | DÉJÀ DEDANS (diff vide avec l'essai) |
