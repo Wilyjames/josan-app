@@ -9,6 +9,38 @@ Surveillant : `scripts/paie-garde.wache.mjs` + `scripts/paie-garde.mjs` de `orig
 hors dépôt (non committés). Commande :
 `TZ=<UTC|Europe/Berlin> node --import $SCRATCH/wache/paie-garde.wache.mjs node_modules/.bin/vitest run <fichier> --maxWorkers=1`
 
+## DÉCISION PAIE C1 08:00Z (voie a) — ce qu'il faut appliquer
+
+Le chargement TRANSITIF de la paie par l'app est toléré. Reste interdit : un banc qui LIT lui-même un fichier de paie. Reclassement,
+prouvé par l'espion fs ci-dessous :
+
+| banc | lecture DIRECTE de paie ? | patch |
+|---|---|---|
+| audit-19-g, zeit, antwort-wirkung-1219, verstehen-1219 | **oui** (marcheur de src/ : `readFileSync` sur LohnAusgleichHinweis.jsx / lohn-01-…rouge.test.js) | **À APPLIQUER** (`*/01-paie-name-avant-stat.patch`) |
+| ecrans-echt-1218, 4-prognose-ist-pglite, glossar-a30-chromium | non : la pile de la lecture refusée sous wache est dans l'app (`src/lib/roles.js:1` ← `data/backendFlag.js` ; `lib/planungsAssistent.js:19` ← `hotfixAbdeckung1214.js` ; `styles/refonte/index.js:18` ← `styles/qualitaet.js`) | **sans patch** (transitif, toléré). Les patchs `ecrans-echt-1218/01`, `prognose-ist-pglite/01`, `glossar-a30/01` restent ici, FACULTATIFS (zéro chargement de paie, prouvé plus bas sous wache) |
+
+### Espion fs (`spion-fs.mjs.txt`, lanceur `spion-fs.sh.txt` ; à copier près de `paie-garde.mjs` 6389f71fe3, NON committé en .mjs)
+`node --import spion.mjs`, `SPION_BANC=<nom du fichier>` : toute lecture (readFileSync, readFile, openSync, createReadStream,
+promises.readFile) dont la PILE contient le banc LÈVE `PaieGelesen` AVANT la lecture si le chemin est de la paie (`istPaie`) ;
+les processus fils lancés par le banc sont vérifiés sur leurs arguments. Une lecture de paie hors pile du banc (chargement de l'app) est
+seulement comptée. Limite : rolldown lit en natif ; ses lectures ne sont pas vues (glossar : 1 lecture transitive vue, celle de vitest).
+
+Fenêtre `date -u` : Sat Dec 19 08:42:19 UTC 2026 → Sat Dec 19 08:43:45 UTC 2026, base 7f29601cca.
+
+| banc | état | UTC | Europe/Berlin |
+|---|---|---|---|
+| ecrans-echt-1218 | SANS patch | 22/22 · `[spion] 98 lectures directes du banc, 0 paie directe ; 41 lectures de paie transitives (app)` | idem |
+| 4-prognose-ist-pglite | SANS patch | 7/7 · `[spion] 3288 lectures directes du banc, 0 paie directe ; 35 lectures de paie transitives (app)` | idem |
+| glossar-a30-chromium | SANS patch | 4/4 · `[spion] 2 lectures directes du banc, 0 paie directe ; 1 lectures de paie transitives (app)` | idem |
+| audit-19-g | avec patch | 8/8 · `[spion] 4389 lectures directes du banc, 0 paie directe ; 0 …` | idem |
+| zeit | avec patch | 33/33 · `[spion] 4029 lectures directes du banc, 0 paie directe ; 0 …` | idem |
+| antwort-wirkung-1219 | avec patch | 9/9 · `[spion] 4374 lectures directes du banc, 0 paie directe ; 0 …` | idem |
+| verstehen-1219 | avec patch | 17/17 · `[spion] 16365 lectures directes du banc, 0 paie directe ; 0 …` | idem |
+
+Contre-épreuve espion, SANS patch (UTC) : audit-19-g 1 rouge/7 · zeit 1 rouge/32 · antwort 1 rouge/8 → `lecture refusée
+(LohnAusgleichHinweis.jsx)` ; verstehen 1 rouge/16 → `lecture refusée (lohn-01-mindestgrund-feld-andere-minuten.rouge.test.js)`.
+(La ligne « 0 paie directe » de ces journaux compte les lectures FAITES : la lecture de paie a été refusée avant d'avoir lieu.)
+
 ## État avant (base 7f29601cca, sans patch, sous wache) — aucun n'était déjà corrigé
 
 | banc | dernier commit sur le fichier | sous wache, sans patch |
