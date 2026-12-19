@@ -415,3 +415,8 @@ Mesuré sur la tête de l'essai d3a0217aac : `git apply --check` échoue pour le
 - I150/4 (ergebnis) : refusé. Il vide la liste épinglée par A8 (#264 V2), donc il affaiblit une garde. C1 (MZ) ajoute à la place namen-releve-1219 à la liste nommée.
 - I150/5 : sans objet (tafel 15/15 sur la tête). I150/1 : sans objet (kern 20/20).
 - 05:28Z MISE À JOUR : montages-c2 est RÉGLÉ par B (régénération par script de _montagesFremd.js, #278) → 8/8 sur l'essai a040be3819. Aucune nouvelle version demandée au compte 2.
+
+## COORD 05:34Z — #276 (I156) : 2 rouges sur l'essai 05c243159a, à corriger par le compte 2
+- c2-cles-2bis-1219 136/137 : la fiche docs/schalter/ma-sicht-nur-ich-1219.md (clé ma:sicht_nur_ich_1219) n'est pas dans la liste des 61 clés.
+- c2-recette-an-1219-chromium : la suite plante au chargement (« préfixe de clé inconnu » ma:), donc 0 test.
+→ Ajoutez la clé aux deux listes (et le préfixe ma: au lecteur de recette-an), sans rien assouplir. Branche sur 05c243159a, puis PRÊT. Faites-le avec la fusion I157 dans I156, si c'est la même branche.
