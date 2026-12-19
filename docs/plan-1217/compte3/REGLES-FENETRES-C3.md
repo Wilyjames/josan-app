@@ -76,3 +76,17 @@ Tu écris en français simple. L'app est en allemand.
 - INTERDIT de lancer un banc avec cette config. Bancs = wache stricte locale, sans config attrape.
 - Un banc qui exige l'attrape = NON PROUVÉ. Les passes faites avec elle sont à déclarer à COORD3.
 - BESOIN à COORD2/C : corriger istPaie dans noms.mjs (/lohn/i sur le chemin entier).
+
+## 13:18Z — WACHE STRICTE : 2 FAUX POSITIFS, LISTE FERMÉE PAR CHEMIN EXACT
+- /lohn/i prend « digita-l-Ohne » et « signa-l-Ohne » (constat A6, par le nom seul). Ces 2 fichiers ne sont PAS de la paie.
+- Dans ta copie stricte, ajoute une liste fermée d'exceptions par CHEMIN EXACT (égalité de la chaîne normalisée, relative à la racine du dépôt, casse comprise) :
+  - src/modules/ln/digitalOhneDokument.js
+  - src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js
+- Rien d'autre : pas de regex /lohn(?!e)/, pas de préfixe, pas de dossier. Tout autre chemin qui contient /lohn/i reste refusé.
+- Preuve avant usage : src/a/bLohnC.js refusé ; src/modules/ln/xdigitalOhneDokument.js refusé ; les 2 chemins exacts lus.
+- Les bancs refusés SEULEMENT sur l'un de ces 2 fichiers sont à relancer ; le nouveau résultat compte.
+
+## 13:20Z — REFUS VENANT DE indexBauen (plugin commun de C)
+- scripts/paie-garde.vite.mjs `indexBauen` (chargé par vite.config.js) scanne src et fait readFileSync sur les fichiers « …lohn… » au milieu du nom (son istPaie est ancré) ; l'erreur est avalée. Sous la wache stricte, ces lectures sont refusées.
+- Un refus qui vient SEULEMENT de indexBauen, avalé, ne rend pas le banc NON PROUVÉ, À CONDITION que la pile du journal de refus le prouve pour CHAQUE refus. Tout autre refus → NON PROUVÉ.
+- Compte et origine des refus à donner dans chaque rendu. BESOIN à C : `if (istPaie(p) || /lohn/i.test(p)) continue;` avant readFileSync.
