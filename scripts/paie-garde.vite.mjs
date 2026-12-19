@@ -8,7 +8,8 @@
 //     PAIE_BOUCHON=streng : une fonction qui lève « paie non chargée ».
 // L'identifiant du bouchon ne dépend que du chemin du module : vi.mock() d'un module de paie reste juste.
 // Un module de paie importé par de la paie (chaîne interne, ou banc de paie) n'est pas touché ici.
-// PAIE_ECHT=1 éteint ce bouchon (aucune session n'y est autorisée aujourd'hui).
+// BOUCHON OPT-IN ; PAR DÉFAUT TRANSITIF TOLÉRÉ (décision COORD 09:00Z) : sans PAIE_BOUCHON, ce plugin ne fait rien et vite charge
+// la paie en passant ; aucun banc n'en lit, n'en affiche ni n'en asserte le contenu (garde fs : src/__tests__/setup-paie-wache.mjs).
 // =============================================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -57,7 +58,9 @@ export function paieBouchonVite({ wurzel = process.cwd() } = {}) {
   return {
     name: "paie-bouchon",
     enforce: "pre",
-    apply: () => !!process.env.VITEST && process.env.PAIE_ECHT !== "1",
+    // OPT-IN (décision COORD 09:00Z) : par défaut, vite charge la paie EN PASSANT (toléré, règle 08:00Z) ; PAIE_BOUCHON=an : bouchon
+    // neutre ; PAIE_BOUCHON=streng : bouchon qui lève.
+    apply: () => !!process.env.VITEST && (process.env.PAIE_BOUCHON === "an" || process.env.PAIE_BOUCHON === "streng"),
     async resolveId(source, importer, options) {
       if (!importer) return null;
       const von = importer.split("?")[0];

@@ -41,8 +41,10 @@ describe("garde de paie de la suite", () => {
     expect(execFileSync("git", ["ls-files", "src/modules"], { encoding: "utf8" })).not.toMatch(/src\/modules\/lohn\//);
     vider();
   });
-  it("bouchon vite : un module de paie importé hors paie devient un bouchon, jamais lu (\"\" pour une feuille de style, une fonction qui lève sinon)", async () => {
+  it("bouchon vite (opt-in, PAIE_BOUCHON=an|streng) : un module de paie importé hors paie devient un bouchon, jamais lu (\"\" pour une feuille de style, une fonction qui lève sinon)", async () => {
     const p = paieBouchonVite(); const PREFIX = "\0paie-bouchon:";
+    expect(p.apply()).toBe(false);   // opt-in (COORD 09:00Z) : sans PAIE_BOUCHON, rien n'est bouchonné
+    process.env.PAIE_BOUCHON = "an"; expect(p.apply()).toBe(true); delete process.env.PAIE_BOUCHON;
     const css = p.load(PREFIX + process.cwd() + "/src/styles/refonte/lohn.js");
     expect(css).toMatch(/export const REFONTE_LOHN_CSS = "";/);
     const code = p.load(PREFIX + process.cwd() + "/src/lib/lohnKontoProfile.js");
