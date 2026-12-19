@@ -93,3 +93,15 @@ assertions « faul est une fonction » et « écran monté non vide ». Chaque v
   0 paie ». Les empreintes (d) sont identiques sur 258a4a1da5 sans R09.
 - Le surveillant (`scripts/paie-garde.mjs`, `scripts/paie-garde.wache.mjs`) vient de origin/reprise/c-paie-scripts-1219 @ 6389f71fe3, copié
   hors dépôt et non committé. Contre-épreuve : le banc 67bac470d0 lève « garde de paie : lecture refusée (lohnKontoProfile.js) ».
+
+## Mise à jour 3 (I160H, 08:20Z) — base c3faf871e2, ce qui est DÉJÀ POSÉ
+- **Déjà posé par C1** : `r22-panne/01` (8c553dc91d, clé `fix:v2_panne_je_fahrzeug_1219`, fiche et cas R22 du banc), et le tri des
+  migrations par PAIE_NAME dans echt-r33 (69a486331e). Ces patchs ne servent plus.
+- **Encore utile** : `r09-fahrer/01` (R09 n'est pas sur la tête : `anschluss/fahrerEcht1219.js` est absent de c3faf871e2),
+  `banc/01-echt-r33-i160e-r09-sur-258a4a1da5.patch` (s'applique tel quel sur la nouvelle base) et `banc/02` (Chromium, R09 et R22 à l'écran).
+- Nouvelle base du banc : **`reprise/c2-seul-r33-echt-1219c` @ 4a20f09730**. C'est la fusion de c3faf871e2 avec la version du banc de
+  la TÊTE ; le seul changement est 1 ligne d'import (`_rechteLokal1219.js` au lieu de `_rechte.js`), plus ce fichier d'aide (38 lignes).
+  Le `vi.mock` est écarté : l'ALERTE COORD2 08:08Z interdit d'importer `_rechte.js`, même neutralisé. Sans cette ligne, la tête lève
+  sous le surveillant « garde de paie : lecture refusée (lohnKontoProfile.js) ». Avec elle : 36/36, « [wache] 413 lectures, 0 paie ».
+- Contrôle à neuf sur 4a20f09730 (`r09-fahrer/01`, banc 01, `../I160h/code/01`, `../I160h/banc/01`, script d'index) : tout s'applique.
+  echt-r33 donne **54/54** (« [wache] 418 lectures, 0 paie ») et banc 02 **6/6** (« [wache] 266 lectures, 0 paie »), en UTC et en Berlin.

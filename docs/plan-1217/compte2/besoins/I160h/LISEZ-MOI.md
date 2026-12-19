@@ -58,7 +58,7 @@ travail. Banc : 50/50.
 3. Hors lot : `arbeit/schalter-reinheit` ① est déjà rouge sur acc4708ade.
 
 ## Mise à jour 2 (après l'ALERTE COORD2 08:08Z) — base 4a74b6a282 et paie-garde.wache.mjs
-- Ordre sur la tête : `reprise/c2-seul-r33-echt-1219c` @ 258a4a1da5, puis `../I160e/r09-fahrer/01`,
+- Ordre sur la tête : `reprise/c2-seul-r33-echt-1219c` @ **4a20f09730** (tête c3faf871e2 ; vérifié aussi sur 258a4a1da5), puis `../I160e/r09-fahrer/01`,
   `../I160e/banc/01-echt-r33-i160e-r09-sur-258a4a1da5.patch`, `code/01` (inchangé, s'applique tel quel),
   `banc/01-echt-r33-i160h-sur-i160e.patch` (refait sur cette base), puis `node scripts/zwilling-fichen-index.mjs`.
   Contrôle à neuf : tout s'applique et les fichiers sont identiques. Diff contre 258a4a1da5 : appStand 1/1, echt 6/6, gesamtEcht 5/5,
