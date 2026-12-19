@@ -86,3 +86,49 @@ Après ⑧ : pilot-173-174 16/17 — 4 fiches arrivées par ④⑤⑥⑦ n'ont p
 `concept-v2-kontinuitaet-experte-1219`, `concept-v2-zugang-c1-1219` (voir rouges).
 
 ### ⑨ (en plus) `reprise/c2-r10-503600-n-1219` (F55) — **pas poussée** au moment de l'essai (ls-remote vide) : non fusionnée.
+
+## Bilan des fusions
+8 fusions (① → ⑦ + ⑧ rouges-pose-n) ; **30 conflits, 30 résolus** (① 13, ② 6, ③ 1, ④ 2, ⑤ 1, ⑥ 3, ⑦ 5, ⑧ 1). F55 (`c2-r10-503600-n-1219`) pas encore poussée.
+Conflits de sens sans marqueur, trouvés aux bancs : `pilot-p3-1219` (5e motif de B), `pilot-1218` (p3Messung importe pilot1218), `zeit.test` et `architektur-16-1-2` (neuBewertung168 de ⑤).
+
+## Contrôles sur la tête de l'essai (`d0fb2150d5` + ce document)
+- **keine-paie** : 351/351 UTC, 351/351 Europe/Berlin ; grep `failed|skipped|:: *$` vide.
+- **Graphe paie** (`node scripts/c2-paie/graphe.mjs --check --base origin/reprise/pose-1218-n-essai`) : 53 chaînes, **0 fautive**. Aucun fichier de paie ouvert.
+- **hf-ios** : garde-statique 3/3, regex-ohne-lookbehind 16/16, kompat-polyfills 9/9, UTC et Berlin.
+- **Bancs**, chaque fichier seul, `--maxWorkers=1`, UTC puis Europe/Berlin (mêmes résultats dans les deux fuseaux) :
+  - les 45 bancs de CONTROLE-POSE-N : la liste n'est pas écrite dans le rapport ; reconstituée = 37 bancs du delta déjà sur n + les 7 nommés au § 4a
+    (lot6-konvergenz, warum-dossier-aus, architektur-16-1-2, sicht-1218, t12-etat-cible-pglite, keine-paie, c2-fichen pruefen) = **44 fichiers : 33 verts, 11 rouges** ;
+  - les 42 bancs nouveaux du delta : **36 verts, 6 rouges** ;
+  - en plus, trouvé en vérifiant les écrans zwilling : `ergebnis-1218` rouge.
+  - Rouges déjà rouges sur la pose n pure (`d740a110be`, UTC) : c2-fichen, chiffres-einsatz, sicht-1218, montages-c2, liste-karte, warum-dossier-aus, architektur-16-1-2, pilot-173-174, zeit.test.
+- **Build factice** (11 variables `VITE_SUPABASE_*` = `https://faux.supabase.co`, `npx vite build`) : OK, **161 assets** (≤ 400), hôtes supabase dans dist : `faux.supabase.co` seul
+  (+ `bank.supabase.co`, sentinelle de test dans une liste d'hôtes refusés, pas un hôte réel) → **0 hôte réel**.
+
+## Rouges qui restent (18)
+| # | banc | cause | propriétaire | fenêtre qui le corrige |
+|---|---|---|---|---|
+| 1 | `pilot/__tests__/pilot-p3-1219.test.jsx` (8/16) | pose n (`50749f54ae`, B) ajoute le 5e motif `pilotErzeugtAkt` à `pilot1218.js` ; `p3Messung.js` n'en mesure que 4 → 5 « nicht gemessen » au lieu de 4 | c2 | C2-PILOT-P3 (mesurer `pilot_erzeugt_akt`, ou le dire « nicht gemessen » et ajuster le banc) |
+| 2 | `pilot/__tests__/pilot-1218.test.js` (1/16) | `pilot/p3Messung.js` (④) importe `pilot1218.js` ; la liste des importeurs autorisés n'a que PilotBranche.jsx et branche.js | c2 | C2-PILOT-P3 (ajouter p3Messung.js à la liste, avec sa raison) |
+| 3 | `pilot/__tests__/pilot-173-174.test.js` (1/17) | 4 fiches sans clé dans `pilot/plan.js` SCHLUESSEL : pilot-p3, neuberechnen, kontinuitaet-experte, zugang-c1 (arrivées par ④⑤⑥⑦ après ⑧) | c2 | C2-ROUGES-POSE-N (4 clés au plan ; revoir `von: 10`) |
+| 4 | `scripts/c2-fichen/__tests__/pruefen.test.js` (1/7) | 5 fiches avec manque : « Rückweg : App identisch » (bestaetigung-verantwortlich, kontinuitaet-experte, neuberechnen, zugang-c1) ; « was in der Datenbank bleibt » (ressource-rueckkehr) | c2 | C2-ROUGES-POSE-N (compléter les 5 fiches) |
+| 5 | `v2/zeit/__tests__/zeit.test.js` (1/33) | `zeit/neuBewertung168.js` (⑤) importe `src/lib/schalterKarte.js` et `anschluss/neuberechnen.js` (→ dossier → autopilotRessourcen) : le module zeit doit rester pur | c2 | C2-168-APPELANT (sortir neuBewertung168 de zeit/, ou injecter la clé et le calcul) |
+| 6 | `v2/architektur/__tests__/architektur-16-1-2.test.js` (2/97) | (a) arête `zeit/neuBewertung168.js → anschluss/neuberechnen.js` (⑤) ; (b) arête `ressourcen → personal` (`ressourcen/rueckkehr.js` F30, déjà sur n) non écrite au §1b | c2 | (a) C2-168-APPELANT ; (b) C2-RESSOURCE-RETOUR (porte ou §1b à jour) |
+| 7 | `anschluss/__tests__/sicht-1218.test.js` (1/17) | `ansicht/zwilling/echt.js` et `ansicht/zwilling/reel.js` lisent echt/lage hors LAUF_LESER (rouge aussi sur n, integ, rouges-base) | c2 (liste dans `anschluss/sicht.js` = zone compte 1) | C2-ROUGES-POSE-N : passer par la porte unique ; sinon BESOIN COMPTE 1 (V2-RACCORD) : les 2 fichiers dans LAUF_LESER avec raison |
+| 8 | `ansicht/__tests__/montages-c2-1219.test.jsx` (1/8) | `V2LageKopf.jsx` : 6 lignes changées > 4 contre la base `9f927aafe1` (lignes complétées par V2-MZ lot C du compte 1 dans n) ; vert sur integ seule | c2 | C2-ROUGES-POSE-N (base du banc = pose n, ou compter les lignes compte 1 à part) |
+| 9 | `karte/__tests__/liste-karte-1219.test.jsx` (1/9) | rendu Lage clé AUS ≠ V2LageVoll « d'avant » (la base du banc ne connaît pas les ajouts de n) ; vert sur integ seule | c2 | C2-LISTE-KARTE (base = pose n) |
+| 10 | `karte/__tests__/liste-karte-1219-chromium.test.js` (2/4) | même cause que 9, dans Chromium | c2 | C2-LISTE-KARTE |
+| 11 | `warum/__tests__/warum-dossier-aus-1218.test.jsx` (3/4) | empreinte sha256 du rendu AUS figée sur rouges-base seule (15915 o) ; arbre fusionné : 15948 o (ajouts de n et integ dans la Lage) ; vert sur rouges-base seule | c2 | C2-ROUGES-BASE (refiger l'empreinte sur la tête fusionnée, après revue du diff de rendu) |
+| 12 | `chiffres-einsatz-1215.test.jsx` (1/20) | `src/legacy/App.jsx` ≠ la base du banc (App.jsx changé dans n par le compte 1) ; sur n : 2 rouges, ② en règle 1 | c2 | C2-ROUGES-BASE (base du banc = pose n ; styles.js, § 4b n°5) |
+| 13 | `v2/__tests__/paie-garde-graphe-1219.test.js` (1/5) | contre `pose-1217-l` : `src/__tests__/vitesse-1218/week-einsaetze-gemerkt.test.js` (banc du compte 1) importe `src/lib/woche.js` en direct. Contre pose n : 0 fautive | c2 | C2-PAIE-GARDE (base du banc = pose n ; la chaîne est un banc du compte 1, pas une modification de paie — **ne pas** l'exclure) |
+| 14 | `ansicht/__tests__/zugang-1219.test.jsx` (1/7) | `ansicht/stil.js` et `lage/stil.js` ≠ ceux de pose-1217-l (changés par pose m P `76a0f941e5`, pose n) | c2 | C2-ZUGANG (base = pose n) |
+| 15 | `zugangc1/__tests__/zugang-c1-aus-1219.test.jsx` (1/4) | empreintes AUS figées sur pose m ; lageVoll a changé (ajouts de n, ②, ⑦) | c2 | C2-ZUGANG-C1 (refiger sur la tête fusionnée) |
+| 16 | `inverse/__tests__/inverse-reel-1219.test.jsx` (1/20) | « V2Vergleich.jsx inchangé » : n (`trancheVergleichDazu`) et integ (`mitBerichtZeile`) ont complété sa ligne d'imports | c2 | C2-INVERSE-REEL (base = pose n) |
+| 17 | `inverse/__tests__/doublon-strategie-1219.test.js` (1/11) | la copie de comparaison de `zwilling/echt.js` (partie Strategie) a divergé : `3482bb771c` (fix:v2_wochen_montag_1218) dans n | c2 | C2-INVERSE-REEL (reprendre la copie de n) |
+| 18 | `ergebnis/__tests__/ergebnis-1218.test.jsx` (1/5) | « aucun fichier hors ergebnis/ n'importe l'écran » : 2 bancs c2 l'importent (`rechte-v2-weitere-1219.test.jsx`, `c2-zugang-1219-chromium.test.jsx`) | compte 1 (banc) | BESOIN COMPTE 1 (P) : ignorer les `__tests__` dans ce compte ; sinon c2 : les 2 bancs passent par V2Zwilling |
+
+Totaux : **18 rouges — c2 17, compte 1 1** (le 7 a une ligne possible en zone compte 1, compté c2).
+Aucun rouge ne touche la paie ; aucun ne change l'app clé AUS hors des bancs « à l'octet » dont la base est ancienne (9, 10, 11, 14, 15, 16, 17).
+
+## Pour B (compte 1)
+Reprendre `reprise/c2-essai-n-plus-1219` (tête poussée), ou rejouer l'ordre ① → ⑧ ci-dessus sur la pose n avec les mêmes résolutions.
+Points à regarder en premier : V2Krise/V2Vergleich/Teile/V2LageVoll (une ligne d'imports chacune, 0 ligne ajoutée), zyklus.js = ①, deux clés zugang gardées.
