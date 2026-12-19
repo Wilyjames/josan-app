@@ -1,0 +1,54 @@
+diff --git a/docs/schalter/ma-sicht-nur-ich-1219.md b/docs/schalter/ma-sicht-nur-ich-1219.md
+index abc32c0fb6..c09ef3e70e 100644
+--- a/docs/schalter/ma-sicht-nur-ich-1219.md
++++ b/docs/schalter/ma-sicht-nur-ich-1219.md
+@@ -5,6 +5,17 @@
+   rend son entrée telle quelle (même référence).
+ * Lot I156 (C2-SICHT-MA-HORS-V2, compte 2, 19.12.2026). Rapport : `docs/plan-1217/compte2/audit/SICHT-MA-HORS-V2.md`.
+ 
++**Profil** : Mitarbeiter (jedes Mitarbeiter-Konto sieht nur sich selbst) ; kein neues Recht, kein Büro-Profil betroffen.
++
++**Livrée : AUS. Empfehlung: an** (fuite homonyme active en prod sous `zwilling:raccord_7_1213`, ALERTE I156 de PRETS).
++
++**Rückweg** : clé absente ou ≠ "an" → chaque fonction de `nurIch1219.js` rend son entrée telle quelle : l'app est identique à
++l'octet. En base : rien n'est écrit, aucune donnée, aucune migration ; rien ne reste à défaire.
++
++**Valeurs par défaut** : aucune valeur à régler (la règle de l'id vient de M8, `maHeute/logic.js#meineSchicht`).
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs** — la clé ne touche ni la paie ni les projets.
++
+ ## Ce qui fuit (clé AUS)
+ Le banc Chromium `scripts/c2-sicht-ma-hors-v2/sicht-ma-hors-v2.chromium.test.mjs` pose un HOMONYME : une autre fiche, même
+ nom que le compte. Trois écrans du Mitarbeiter cherchent la personne PAR LE NOM et montrent ce qui appartient à l'homonyme :
+diff --git a/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js b/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
+index 1d95f57db8..364f569270 100644
+--- a/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
++++ b/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
+@@ -74,6 +74,7 @@ const LECTEUR = {
+   "concept:v2_zwilling_graphe_1219": "ansicht/zwilling/schalter.js",
+   "concept:v2_zwilling_reel_1219": "ansicht/zwilling/schalter.js",
+   "zwilling:chat_ereignis_1219": "kanal/chatEreignis.js",
++  "ma:sicht_nur_ich_1219": "src:modules/maHeute/nurIch1219.js",   // I156 (hors V2) : lecteur sous src/, forme « src: »
+   "concept:v2_ziel_haus_1219": "ansicht/haus/hausSchalter.js",   // I145c : posée avec c2-int-ziel-haus-1219-tete
+   "concept:v2_banc_croise_1219": "",   // I145b : fiche arrivée dans la tête 0f3c864504 (27a623fbb8)
+   "concept:v2_audit_10_4_suite_1219": "audit104/suite.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
+@@ -143,8 +144,8 @@ const alle = (d) => readdirSync(d).flatMap((n) => { const f = join(d, n); return
+ const QUELLEN = alle(resolve(W, MOD, "v2"));
+ 
+ describe("§2bis · inventaire fermé des clés c2", () => {
+-  it("62 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
+-    expect(CLES.length).toBe(62);   // 61 (I145c/01, ziel_haus) + 1 I155c concept:v2_lektion_revision_1219
++  it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
++    expect(CLES.length).toBe(63);   // + ma:sicht_nur_ich_1219 (I156, fiche COMPTE2 hors V2)
+     const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
+     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
+   });
+@@ -180,7 +181,7 @@ describe("§2bis ① · défaut AUS prouvé dans le lecteur", () => {
+         expect(sql).not.toMatch(/<>\s*'aus'|!=\s*'aus'/);
+         return;
+       }
+-      const src = lies(`${MOD}/v2/${LECTEUR[k]}`);
++      const src = LECTEUR[k].startsWith("src:") ? lies(`src/${LECTEUR[k].slice(4)}`) : lies(`${MOD}/v2/${LECTEUR[k]}`);   // « src: » = lecteur hors de src/modules/v2
+       expect(src).toContain(`"${k}"`);
+       // lecture stricte : === "an", schalterAn(…), ou la carte injectée dont le défaut est schalterAn, comparée à === true
+       expect(src).toMatch(/===\s*"an"|schalterAn\(|=\s*schalterAn\)[^\n]*===\s*true/);

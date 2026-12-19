@@ -5,54 +5,38 @@ fait foi. Mesure faite sur **pose-1218-n-essai @286ad596a3** : `git cherry` (pat
 Essai à blanc local (non poussé), pile `essai-a-poser` @a4a0fbed6f : 32 commits sur 286ad596a3 (30 de branches et les 2 patchs I145c).
 Bancs : `--maxWorkers=1`, fichier seul, TZ=UTC et Europe/Berlin.
 
-## ⟳ ÉTAT COURANT (I145d, gardien) — tête **94624ae905** — cette section fait foi ; les sections A/B/C plus bas = relevé du 286ad596a3
+## ⟳ ÉTAT COURANT (I145d, gardien) — tête **05c243159a** — cette section fait foi (les sections A/B/C plus bas = relevé du 286ad596a3)
 
-Essai à blanc `essai-a-poser` @99d783d88f : 16 branches propres + I145c/00 (33 commits). keine-paie, architektur ×2 verts ; registres 0/0 ;
-build factice EXIT 0 (168 assets, 0 hôte réel) ; bancs des lots 68/72 (UTC + Berlin) — rouges : paie-garde 4/5 (BESOIN C1 woche.js),
-audit06 16/17 (préexistant tête).
+Essai à blanc `essai-a-poser` @a64b8b1fd7 : **0 conflit**, 9 commits (6 lignes + I145c/03). Bancs des lots + keine-paie + architektur ×2 :
+18/20 en UTC + Berlin (seul rouge : pilot-173-174 16/17, **déjà rouge sur 05c243159a nue** : fiche concept-v2-ergebnis-echt-1219.md sans clé
+au plan → BESOIN propriétaire du plan) ; registres 0/0 ; build factice EXIT 0 (168 assets, 0 hôte réel).
 
-### À POSER, dans l'ordre (0 conflit)
+### URGENT — en tête, sha final attendu (I157)
+| branche | sha relevé | état |
+|---|---|---|
+| c2-seul-ma-nur-id-1219 (dev) / -prod | b6f50214cd / d676a51701 | **NON FIGÉE** (attendre le sha final d'I157). Sur 05c243159a : CONFLIT de CODE sur DeinStand.jsx et MaZwilling.jsx (I156 `nurIch1219` déjà posé dans les mêmes lignes) + registres → à rebaser par I157 |
 
-| ordre | branche | sha | verdict |
-|---|---|---|---|
-| 1 | c2-int-langue-1219 | 9b2f94d255 | À POSER |
-| 2 | c2-int-paie-garde-1219 | 8933ca7705 | À POSER (banc 4/5 : BESOIN C1) |
-| 3 | c2-int-bancs-paie-coupe-1219 | ef2659d5cc | À POSER (mutation + einmal-pur compris, 4 commits) |
-| 4 | c2-seul-appelants-a-1219b | e30ef5b986 | À POSER + besoins/appelants-a/01 |
-| 5 | c2-seul-nach-vollstaendig-1219 | 7d164d1d18 | À POSER |
-| 6 | c2-int-relecture-c2-ecrans-c-1219 | 3828a7a653 | À POSER (a → b → c, 7 commits) |
-| 7 | c2-int-paie-jsx-1219 | 707a32b281 | À POSER |
-| 8 | c2-int-solveur-reprise-1219-tete2 | f6c803fcf1 | À POSER |
-| 9 | c2-seul-migrations-aller-retour-1219 | 9511036936 | À POSER |
-| 10 | c2-seul-403-relance-n2-1219b-tete | 735326ab77 | À POSER (inscrite par I148 05:00 ; bancs I145d sur d3a0217aac : erschoepft 3/3, lektion-libelle 3/3, voreinstellung 12/12, c2-403-scan 11/11, keine-paie 467, UTC + Berlin) |
-| 11 | c2-seul-population-porte-1219 | a2a2e4370d | À POSER (I149 (4)) |
-| 12 | c2-seul-recette-an-1219b | eb0ae112e9 | À POSER (I149 (2), 6 commits) |
-| 13 | c2-seul-warum-liste-karte-1219-tete | d0101de91a | À POSER (I148) |
-| 14 | c2-seul-pglite-berlin-1219 | 490972f2b7 | À POSER (I148 : passe tel quel) |
-| 15 | c2-seul-sur-tete-1219b | 202b0b3851 | À POSER (I148, I148-SEUL-SUR-TETE.md) |
-| 16 | c2-seul-paie-porte-1219b | 29bc1c7936 | À POSER EN DERNIER (I149 ; après A61) |
-| + | besoins/I145c/00-signalplan-un-git-log.patch | — | **URGENT** : sur 94624ae905 nue, c2-cles-2bis dépasse le délai de 20 s en UTC (1 rouge, 20,6 s) ; avec 00 : 135/135 UTC + Berlin |
-
-### À REBASER (conflit sur la tête nue, propriétaire)
-
-| branche | sha | conflit | état du banc sur la tête nue | propriétaire |
+### À POSER, dans l'ordre (0 conflit sur 05c243159a)
+| ordre | branche | sha | mode | note |
 |---|---|---|---|---|
-| c2-int-banc-croise-b-1219-tete | b9b6b945b1 | reelWelt.js (6d76f35529 ziel-haus) contre 96d7796d6a fix:rollen_recht lot 2 : union = `suche(…)` ET `darf: betraegeDarf` ; + fichenIndex | — | I138b |
-| c2-int-pilot-liste-1219-tete | 7036d07581 | plan.js + pilot-173-174 contre #220 final 57ba54048d | pilot-173-174 16/17 | I149 |
-| c2-seul-ma-optionen-1219b | 17e2587fd4 | ma-optionen-1219.test.jsx | ma-optionen 10/11 | I149 |
-| c2-seul-aus-octet-global-1219-essai | 3e8272d8cf | aus-octet-global json + test (e43327a4f1 posé, fusion 259) | aus-octet-global 3/8 | I132 |
-| c2-seul-rouges-anciens-1219 | eff6bcbc22 | inverse-reel-1219 (réépinglé par C1 2c46d0fcc3) → retirer cette partie, garder zugang-chromium / praefixliste | inverse-reel 20/20 (déjà vert) | I155 |
+| 1 | c2-seul-403-relance-n2-1219c-39 | 63ff77d453 | cherry-pick (2) | **REMPLACE** A13 735326ab77 (écartée par C1) et eb8d6dcf96 : rafraîchie par I145d sur 39748265ab (compte de clés en union 61 + lektion_revision = 62, registres refaits). erschoepft 3/3, lektion-libelle 4/4, keine-paie 472, UTC + Berlin |
+| 2 | c2-int-pilot-liste-1219-tete | 1fbfee022b | **MERGE** (ou diff écrasé 286ad596a3..1fbfee022b) — jamais commit par commit | à l'octet de 57ba54048d ; population-porte a2a2e4370d déjà dedans |
+| 3 | c2-seul-warum-liste-karte-1219-tete | d0101de91a | cherry-pick | I148 |
+| 4 | c2-seul-pglite-berlin-1219 | 490972f2b7 | cherry-pick | I148 |
+| 5 | c2-seul-sur-tete-1219b | 202b0b3851 | cherry-pick | I148 (docs) |
+| 6 | c2-seul-fichen-auteur-sur268-1219 | 69dd20ad12 | cherry-pick (ou 684c565bac) | après #268 |
+| + | besoins/I145c/03-ma-sicht-apres-403c.patch | — | git apply | **c2-cles-2bis est ROUGE sur 05c243159a nue** (fiche c2 `ma:sicht_nur_ich_1219` d'I156 hors liste et incomplète) : le patch met la clé dans la liste (forme « src: » écrite pour un lecteur hors V2) et complète la fiche (Profil, Empfehlung, Rückweg, Standardwerte, Lohn/Projekte). Avec 1 + 03 : 141/141 UTC + Berlin. Sans 403c : `03-ma-sicht-sur-tete.patch` (139/139) |
 
-Quand banc-croise-b (avec ziel-haus) sera posé : appliquer besoins/I145c/01 (ziel_haus dans la liste, 61 clés).
+### DÉJÀ DEDANS (posés par C1 depuis 94624ae905)
+langue, paie-garde, bancs-paie-coupe, appelants-a-1219b, nach-vollstaendig, relecture-c2-ecrans a/b/c, paie-jsx, solveur-reprise-tete2,
+migrations-aller-retour, population-porte a2a2e4370d, recette-an-1219b, epingles-1219-tete cb60fced42, paie-porte-1219b, I145c/00 et 01.
 
-### DÉJÀ DEDANS depuis 286ad596a3
-c2-int-signalplan-cles-1219-tete-0f (fusion 257), c2-seul-sicht-ma-tete-1219 (fusion 256), c2-seul-aus-octet-global-1219-tete (fusion 259),
-chaîne pilot -f5 + pilot-fiches (#220 final 57ba54048d).
+### ÉCARTÉES / NE PAS POSER
+403-relance-n2-1219b-tete 735326ab77 (C1 : texte affiché sans clé) ; epingles 63cd7c2ead (REMPLACÉE par -tete) ;
+c2-seul-sicht-ma-hors-v2-korrektur-1219 (NE PAS POSER).
 
-### Patchs besoins (apply --check sur la pile 99d783d88f)
-appelants-a/01 OK · I151/01 OK · maxalter-band/01 OK · I145c/00 OK · **I145c/02-zugang-rouges-01-tete.patch** (rebase de zugang-rouges/01 par I145d,
-I137 archivée) OK — la partie V2Krise.jsx est SANS OBJET (Chromium zugang-c1 9/9 sur la tête SANS la feuille dans V2Krise) ; reste à vider
-GEMELDET_KRISE (la liste tolérée devient stricte) : zugang-c1-1219-chromium 9/9 UTC + Berlin. I151b/01 : seulement avec les migrations 506300/506301.
+### En attente d'un nouveau sha (rebase en cours)
+rouges-anciens, ma-optionen-1219b, banc-croise-b-tete (I155e) ; aus-octet (I148d, référence relevée sur 94624ae905).
 
 ## A. À POSER — dans cet ordre (essai à blanc : 0 conflit dans cet ordre)
 
