@@ -169,7 +169,7 @@ Compte 1 : ROUGES classe toutes les branches non `c2-`. Compte 2 : classe toutes
 | reprise/planspiel-korrektur-1216 | de39631b80 | 2026-12-17 | +2 | **LIVRER** 10b1daca95 (A5 planspiel:spiegel_1217, AUS) — absent de l'essai (SESSION-A.md : « A5 attend B4 ») ; à REBASER par PLANSPIEL (merge-tree : 9 conflits) → **TROU** : pas de n° POSE-N (seulement ligne « À REBASER ») | ROUGES (essai 88ae62f970) |
 | reprise/recup-historique-1217 | b2c1fb1b57 | 2026-12-17 | +5 | **DOCS/BANC SEUL** b2c1fb1b57 — extraction d'historique (docs) | ROUGES (essai 88ae62f970) |
 
-### A-bis. Croisement §A (ROUGES) × POSE-N-LISTE — 19.12 ~03:00Z
+### A-bis. Croisement §A (ROUGES) × POSE-N-LISTE — 19.12 02:53Z
 Verdicts LIVRER / DOCS-BANC (livrer) de ROUGES → n° : c-fermeture #124 · c-fermeture-2 #119 · mz-schnell-n #93 · planspiel-vorladen #134 · planspiel2-wenn-390 FAIT (prod 02:28) · rollen-a35ter #115 · c24-garde-f FAIT #151 · dossier-lot6 #116 · raccord-rouges-base-n2 #118 · p-liste #19/#132 · v2-mz-ba1-garde #66/#125 · c9-v2 #126 · c-fichen-2 #95 · planspiel3-e8 #127.
 **TROUS** : v2-warum-1218 16b3b8ec31 (V2, à rebaser) ; planspiel-korrektur-1216 10b1daca95 (PLANSPIEL, à rebaser) — aucun n°.
 
