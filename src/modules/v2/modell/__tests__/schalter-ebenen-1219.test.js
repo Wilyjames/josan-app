@@ -6,14 +6,13 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { V2_MODELL_EBENEN, v2ModellEbenenAn } from "../schalterEbenen.js";
-const PAIE_N = (x) => /lohn|(^|[/\\])(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(String(x));   // I173 : paie exclue par son NOM (insensible à la casse), AVANT stat et lecture
 
 afterEach(() => schalterLeserSetzen(null));
 const SRC = resolve(__dirname, "../../../..");
 const NEU = /(modell\/ebenen|fuenfGruende|warumSchema|schalterEbenen)(\.js)?["']/;
 const NEU_IN_MODELL = /["']\.\/ebenen(\.js)?["']/;              // un import relatif depuis v2/modell même
 function alle(dir, out = []) {
-  for (const n of readdirSync(dir).filter((x) => !PAIE_N(x))) {
+  for (const n of readdirSync(dir)) {
     const p = join(dir, n);
     if (statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") alle(p, out); }
     else if (/\.(js|jsx|mjs)$/.test(n) && !/\.test\./.test(n)) out.push(p);

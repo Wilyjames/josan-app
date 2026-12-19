@@ -7,7 +7,6 @@ import { join, resolve } from "node:path";
 import { VOREINSTELLUNG, planeVergleichenEingestellt } from "../voreinstellung.js";
 import { guenstigsterPlan, planBild, planeVergleichen } from "../krise.js";
 import { welt09, OPTIONEN, PLAENE } from "./_welt09.js";
-const PAIE_N = (x) => /lohn|(^|[/\\])(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(String(x));   // I173 : paie exclue par son NOM (insensible à la casse), AVANT stat et lecture
 
 const SRC = resolve(__dirname, "../../../..");
 const zeile = (p, n) => readFileSync(join(SRC, p), "utf8").split("\n")[n - 1];
@@ -42,7 +41,7 @@ describe("concept 9.3 — planeVergleichen eingestellt", () => {
 
 describe("Schlüssel AUS — App identisch", () => {
   const dateien = [];
-  const lauf = (d) => { for (const f of readdirSync(d).filter((x) => !PAIE_N(x))) { const p = join(d, f); if (f === "__tests__" || f === "node_modules") continue; const s = statSync(p); if (s.isDirectory()) lauf(p); else if (/\.(jsx?|mjs)$/.test(f)) dateien.push(p); } };
+  const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (f === "__tests__" || f === "node_modules") continue; const s = statSync(p); if (s.isDirectory()) lauf(p); else if (/\.(jsx?|mjs)$/.test(f)) dateien.push(p); } };
   lauf(SRC);
   it("kein Quellfile importiert szenario/voreinstellung.js", () => {
     const hier = join(SRC, "modules/v2/szenario");

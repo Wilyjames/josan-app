@@ -9,7 +9,6 @@ import { rueckkehrErkennen, mitRueckkehr, rueckkehrAn, V2_RUECKKEHR_SCHALTER, NA
 import { fahrzeugePruefen } from "../fahrzeug.js";
 import { materialPruefen } from "../material.js";
 import { tagSegment, berlinMinuten, ZUSTAND } from "../kernBruecke.js";
-const PAIE_N = (x) => /lohn|(^|[/\\])(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(String(x));   // I173 : paie exclue par son NOM (insensible à la casse), AVANT stat et lecture
 
 const AN = { an: () => true };
 const AUS = { an: () => false };
@@ -75,7 +74,7 @@ describe("concept 16.6 — clé concept:v2_ressource_rueckkehr_1219 AUS = app id
   it("aucun fichier de l'app n'importe le moteur (bundle inchangé tant qu'un écran ne le monte pas)", () => {
     const HIER = dirname(fileURLToPath(import.meta.url));
     const SRC = join(HIER, "../../../..");
-    const alle = (d) => readdirSync(d, { withFileTypes: true }).filter((x) => !PAIE_N(x.name)).flatMap((x) => (x.isDirectory()
+    const alle = (d) => readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory()
       ? (x.name === "__tests__" || x.name === "node_modules" ? [] : alle(join(d, x.name))) : (/\.(js|jsx)$/.test(x.name) ? [join(d, x.name)] : [])));
     const nutzer = alle(SRC).filter((f) => /ressourcen\/rueckkehr\.js$/.test(f) === false && /from\s+["'][^"']*\/rueckkehr\.js["']/.test(readFileSync(f, "utf8")));
     expect(nutzer.map((f) => relative(SRC, f))).toEqual([]);

@@ -1,0 +1,20 @@
+diff --git a/src/__tests__/perf-0511/diagnose-register-projektion-lecteurs.test.jsx b/src/__tests__/perf-0511/diagnose-register-projektion-lecteurs.test.jsx
+index 1496a80063..291fae3a79 100644
+--- a/src/__tests__/perf-0511/diagnose-register-projektion-lecteurs.test.jsx
++++ b/src/__tests__/perf-0511/diagnose-register-projektion-lecteurs.test.jsx
+@@ -1780,6 +1780,7 @@ function srcQuellen() {
+     besucht.add(wirklich);
+     for (const e of readdirSync(join(ROOT, dir), { withFileTypes: true })) {
+       const rel = `${dir}/${e.name}`;
++      if (/lohn|^(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(e.name)) continue;   // I173 : paie écartée par son NOM, AVANT stat et lecture
+       const st = e.isSymbolicLink() ? statSync(join(ROOT, rel)) : e;
+       if (st.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") lauf(rel); continue; }
+       if (st.isFile() && CODE.test(e.name)) aus[rel] = readFileSync(join(ROOT, rel), "utf8");
+@@ -1904,6 +1905,7 @@ function recensement(quellen, zusatz = {}) {
+       const ziel = aufloesen(rel, s, extra);
+       if (!ziel) { c.unaufgeloest.push(`${rel} : ${s}`); continue; }
+       if (ZIELE[ziel]) t.add(ZIELE[ziel]);
++      if (/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(ziel)) continue;   // I173 : un import vers la paie n'est jamais suivi (jamais lu)
+       if (CODE.test(ziel) && !alle.has(ziel) && !ziel.split("/").includes("node_modules")) { alle.set(ziel, zusatz[ziel] ?? lies(ziel)); c.ausserhalb.push(ziel); offen.push(ziel); }
+     }
+     if (t.size) c.bezug[rel] = [...t].sort();

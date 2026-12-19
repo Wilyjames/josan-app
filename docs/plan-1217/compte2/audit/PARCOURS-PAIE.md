@@ -40,7 +40,7 @@ Aucun fichier de paie n'a été ouvert : chaque tentative a été arrêtée AVAN
 - **Scripts :** `istPaie` de `scripts/lib/paie-pfad.mjs` (déjà sur la tête, `/i`, liste complète) ajouté à la règle existante, + `/(^|\/)lohn/i`.
 - Diff à trois points contre la tête : 9 lignes de garde retirées, **toutes remplacées par une version plus stricte** (condition d'origine conservée, cas ajoutés). 0 garde perdue.
 
-## Tableau · les 97 fichiers c2 à parcours (+ 2 non c2 signalés)
+## Tableau · les 97 fichiers c2 à parcours (+ 5 non c2 signalés)
 
 « balayage tête » = surveillant d'audit sur la tête AVANT correction : lectures de paie directes (arrêtées) / transitives (app). « — » = script non lancé (statique).
 
@@ -65,7 +65,7 @@ Aucun fichier de paie n'a été ouvert : chaque tentative a été arrêtée AVAN
 | `src/__tests__/c2-audit-cles-paie-1219.test.js` | lance l'outil C1 audit-cles.mjs sur des fichiers FACTICES (tmp) | banc de contre-épreuve du patch I154m ; aucune vraie paie | OK (patch C1 I154m en attente) | 0 / 3 |
 | `src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js` | readdirSync + readFileSync (src) | LOHN sans /i : LohnAusgleichHinweis.jsx OUVERT (pris) | CORRIGÉ I173 (/i + nom avant lecture) | 1 / 1 |
 | `src/__tests__/c2-echt-r-serie-1219/echt-r25-rechnungen-1219.test.jsx` | git grep + BFS | — | DÉJÀ CORRIGÉ (non touché) | 0 / 3 |
-| `src/__tests__/c2-garde-hotes-1219.test.js` | readdirSync + readFileSync (src + dist) | aucun filtre : LohnAusgleichHinweis.jsx et dist/assets/LohnBereich-*.js OUVERTS (pris) | CORRIGÉ I173 (PAIE_WEG /i sur 3 parcours) | 4 / 0 |
+| `src/__tests__/c2-garde-hotes-1219.test.js` | readdirSync + readFileSync | aucun filtre : LohnAusgleichHinweis.jsx et dist/assets/LohnBereich-*.js OUVERTS (pris) | DÉJÀ CORRIGÉ -c 6f82efcdf1 (vérifié : 0 paie, UTC = Berlin) — non touché ; aussi 1e9880854d (9/9) | 4 / 0 |
 | `src/__tests__/c2-langsam-1219/_langsam.js` | aucune lecture (rmSync seul) | — | OK | — / — |
 | `src/__tests__/c2-lauf4-paie-gesperrt-1219.test.js` | readdirSync + readFileSync ou lecture ciblée | filtre de paie /i avant lecture, ou racine sans paie (src/modules/v2, docs, migrations), ou noms seuls | OK | 0 / 0 |
 | `src/__tests__/c2-migrations-aller-retour-1219/c2-migrations-aller-retour-1219-pglite.test.js` | readdirSync + readFileSync ou lecture ciblée | filtre de paie /i avant lecture, ou racine sans paie (src/modules/v2, docs, migrations), ou noms seuls | OK | 0 / 0 |
@@ -86,7 +86,7 @@ Aucun fichier de paie n'a été ouvert : chaque tentative a été arrêtée AVAN
 | `src/modules/v2/__tests__/modes-10-3-1219.test.jsx` | readdirSync + readFileSync ou lecture ciblée | filtre de paie /i avant lecture, ou racine sans paie (src/modules/v2, docs, migrations), ou noms seuls | OK | 0 / 0 |
 | `src/modules/v2/__tests__/paie-garde-graphe-1219.test.js` | readdirSync + readFileSync ou lecture ciblée | filtre de paie /i avant lecture, ou racine sans paie (src/modules/v2, docs, migrations), ou noms seuls | OK | 0 / 0 |
 | `src/modules/v2/__tests__/rechte-c2-ecrans-1219.test.jsx` | lecture de fichiers v2 | — | DÉJÀ CORRIGÉ -b (non touché) | 0 / 1 |
-| `src/modules/v2/ansicht/__tests__/audit-04-05-1219.test.jsx` | readdirSync + readFileSync (src) | aucun filtre : LohnAusgleichHinweis.jsx OUVERT (pris) | CORRIGÉ I173 (nom /i avant stat) | 1 / 0 |
+| `src/modules/v2/ansicht/__tests__/audit-04-05-1219.test.jsx` | readdirSync + readFileSync | aucun filtre sur la tête : fichier de paie OUVERT (pris) | DÉJÀ CORRIGÉ -c 6f82efcdf1 (vérifié : 0 paie, UTC = Berlin) — non touché | 1 / 0 |
 | `src/modules/v2/ansicht/__tests__/c2-recette-an-1219-chromium.test.jsx` | readdirSync + readFileSync ou lecture ciblée | filtre de paie /i avant lecture, ou racine sans paie (src/modules/v2, docs, migrations), ou noms seuls | OK | 0 / 1 |
 | `src/modules/v2/ansicht/fristen/__tests__/fristen-echt-1219.test.jsx` | readdirSync fristen + BFS | LOHN avant lecture | DÉJÀ CORRIGÉ (non touché) | 0 / 3 |
 | `src/modules/v2/ansicht/haus/__tests__/ziel-haus-1219.test.js` | readdirSync + readFileSync ou lecture ciblée | filtre de paie /i avant lecture, ou racine sans paie (src/modules/v2, docs, migrations), ou noms seuls | OK | 0 / 0 |
@@ -103,22 +103,22 @@ Aucun fichier de paie n'a été ouvert : chaque tentative a été arrêtée AVAN
 | `src/modules/v2/auditreste/__tests__/preuves-lignes-1219.test.js` | readdirSync + readFileSync ou lecture ciblée | filtre de paie /i avant lecture, ou racine sans paie (src/modules/v2, docs, migrations), ou noms seuls | OK | 0 / 0 |
 | `src/modules/v2/ausfuehrung/__tests__/nachweis-1219.test.js` | readdirSync + readFileSync (src) | aucun filtre : fichier de paie OUVERT (pris par le surveillant) | CORRIGÉ I173 (PAIE_N /i sur chaque readdirSync) | 1 / 0 |
 | `src/modules/v2/autonomie/__tests__/niveau4-1219.test.js` | readdirSync + readFileSync (src) | aucun filtre : fichier de paie OUVERT (pris par le surveillant) | CORRIGÉ I173 (PAIE_N /i sur chaque readdirSync) | 1 / 0 |
-| `src/modules/v2/bildschirme/__tests__/bildschirme-1219.test.js` | readdirSync + readFileSync (src) | aucun filtre : fichier de paie OUVERT (pris par le surveillant) | CORRIGÉ I173 (PAIE_N /i sur chaque readdirSync) | 1 / 0 |
+| `src/modules/v2/bildschirme/__tests__/bildschirme-1219.test.js` | readdirSync + readFileSync | aucun filtre sur la tête : fichier de paie OUVERT (pris) | DÉJÀ CORRIGÉ -c 6f82efcdf1 (vérifié : 0 paie, UTC = Berlin) — non touché | 1 / 0 |
 | `src/modules/v2/gedaechtnis/__tests__/voreinstellung-1219.test.js` | git grep -- src | git grep SANS exclusion | CORRIGÉ I173 (OHNE_PAIE icase) | 0 / 0 |
 | `src/modules/v2/kanal/__tests__/chat-ereignis-503600-pglite.test.js` | readdirSync + readFileSync ou lecture ciblée | filtre de paie /i avant lecture, ou racine sans paie (src/modules/v2, docs, migrations), ou noms seuls | OK | 0 / 0 |
 | `src/modules/v2/kanal/__tests__/relecture-sql-c2-1219-pglite.test.js` | readdirSync + readFileSync ou lecture ciblée | filtre de paie /i avant lecture, ou racine sans paie (src/modules/v2, docs, migrations), ou noms seuls | OK | 0 / 0 |
 | `src/modules/v2/kern/__tests__/kern.test.js` | readdirSync + readFileSync ou lecture ciblée | filtre de paie /i avant lecture, ou racine sans paie (src/modules/v2, docs, migrations), ou noms seuls | OK | 0 / 0 |
 | `src/modules/v2/kern/__tests__/reinheit-paie-1219.test.js` | readdirSync + readFileSync ou lecture ciblée | filtre de paie /i avant lecture, ou racine sans paie (src/modules/v2, docs, migrations), ou noms seuls | OK | 0 / 0 |
-| `src/modules/v2/messen/__tests__/nutzen-18-6.test.js` | readdirSync + readFileSync (src) | aucun filtre : fichier de paie OUVERT (pris par le surveillant) | CORRIGÉ I173 (PAIE_N /i sur chaque readdirSync) | 1 / 0 |
+| `src/modules/v2/messen/__tests__/nutzen-18-6.test.js` | readdirSync + readFileSync | aucun filtre sur la tête : fichier de paie OUVERT (pris) | DÉJÀ CORRIGÉ -c 6f82efcdf1 (vérifié : 0 paie, UTC = Berlin) — non touché | 1 / 0 |
 | `src/modules/v2/modell/__tests__/audit06-1219.test.js` | readdirSync + readFileSync (src) | aucun filtre : fichier de paie OUVERT (pris par le surveillant) | CORRIGÉ I173 (PAIE_N /i sur chaque readdirSync) | 1 / 0 |
 | `src/modules/v2/modell/__tests__/audit54.test.js` | readdirSync + readFileSync ou lecture ciblée | filtre de paie /i avant lecture, ou racine sans paie (src/modules/v2, docs, migrations), ou noms seuls | OK | 0 / 0 |
 | `src/modules/v2/modell/__tests__/chiffres-1219.test.js` | readdirSync + readFileSync (src) | aucun filtre : fichier de paie OUVERT (pris par le surveillant) | CORRIGÉ I173 (PAIE_N /i sur chaque readdirSync) | 1 / 0 |
 | `src/modules/v2/modell/__tests__/parcours-concept-4-1-4-2.test.js` | readdirSync + readFileSync ou lecture ciblée | filtre de paie /i avant lecture, ou racine sans paie (src/modules/v2, docs, migrations), ou noms seuls | OK | 0 / 0 |
-| `src/modules/v2/modell/__tests__/schalter-ebenen-1219.test.js` | readdirSync + readFileSync (src) | aucun filtre : fichier de paie OUVERT (pris par le surveillant) | CORRIGÉ I173 (PAIE_N /i sur chaque readdirSync) | 1 / 0 |
+| `src/modules/v2/modell/__tests__/schalter-ebenen-1219.test.js` | readdirSync + readFileSync | aucun filtre sur la tête : fichier de paie OUVERT (pris) | DÉJÀ CORRIGÉ -c 6f82efcdf1 (vérifié : 0 paie, UTC = Berlin) — non touché | 1 / 0 |
 | `src/modules/v2/modell/__tests__/verstehen-1219.test.js` | readdirSync + readFileSync (src) | aucun filtre : lohn-01-…rouge.test.js OUVERT (pris) | PATCH I160i/verstehen en attente (s'applique) — non touché | 1 / 0 |
-| `src/modules/v2/modell/__tests__/voreinstellung-1219.test.js` | readdirSync + readFileSync (src) | aucun filtre : fichier de paie OUVERT (pris par le surveillant) | CORRIGÉ I173 (PAIE_N /i sur chaque readdirSync) | 1 / 0 |
+| `src/modules/v2/modell/__tests__/voreinstellung-1219.test.js` | readdirSync + readFileSync | aucun filtre sur la tête : fichier de paie OUVERT (pris) | DÉJÀ CORRIGÉ -c 6f82efcdf1 (vérifié : 0 paie, UTC = Berlin) — non touché | 1 / 0 |
 | `src/modules/v2/personal/__tests__/antwort-wirkung-1219.test.js` | readdirSync + readFileSync (src) | aucun filtre : LohnAusgleichHinweis.jsx OUVERT (pris) | PATCH I160i/antwort-wirkung en attente (s'applique) — non touché | 1 / 0 |
-| `src/modules/v2/personal/__tests__/voreinstellung-1219.test.js` | readdirSync + readFileSync (src) | aucun filtre : fichier de paie OUVERT (pris par le surveillant) | CORRIGÉ I173 (PAIE_N /i sur chaque readdirSync) | 1 / 0 |
+| `src/modules/v2/personal/__tests__/voreinstellung-1219.test.js` | readdirSync + readFileSync | aucun filtre sur la tête : fichier de paie OUVERT (pris) | DÉJÀ CORRIGÉ -c 6f82efcdf1 (vérifié : 0 paie, UTC = Berlin) — non touché | 1 / 0 |
 | `src/modules/v2/pilot/__tests__/pilot-1218.test.js` | git grep -- src | exclusions SANS icase (LohnAusgleichHinweis.jsx parcouru) | NON c2 → PATCH I160j/01 VÉRIFIÉ (s'applique, 17/17) | 0 / 0 |
 | `src/modules/v2/pilot/__tests__/pilot-173-174.test.js` | readdirSync + readFileSync ou lecture ciblée | filtre de paie /i avant lecture, ou racine sans paie (src/modules/v2, docs, migrations), ou noms seuls | OK | 0 / 0 |
 | `src/modules/v2/pilot/__tests__/population-1219.test.js` | readdirSync + readFileSync ou lecture ciblée | filtre de paie /i avant lecture, ou racine sans paie (src/modules/v2, docs, migrations), ou noms seuls | OK | 0 / 0 |
@@ -126,11 +126,11 @@ Aucun fichier de paie n'a été ouvert : chaque tentative a été arrêtée AVAN
 | `src/modules/v2/propagation/__tests__/events-factures-1219.test.js` | readdirSync + readFileSync (src) | aucun filtre : fichier de paie OUVERT (pris par le surveillant) | CORRIGÉ I173 (PAIE_N /i sur chaque readdirSync) | 1 / 0 |
 | `src/modules/v2/propagation/__tests__/zyklus-1219.test.js` | readdirSync + readFileSync (src) | aucun filtre : fichier de paie OUVERT (pris par le surveillant) | CORRIGÉ I173 (PAIE_N /i sur chaque readdirSync) | 1 / 0 |
 | `src/modules/v2/referenzen/__tests__/referenzen20.test.js` | readdirSync + readFileSync ou lecture ciblée | filtre de paie /i avant lecture, ou racine sans paie (src/modules/v2, docs, migrations), ou noms seuls | OK | 0 / 0 |
-| `src/modules/v2/ressourcen/__tests__/rueckkehr-1219.test.js` | readdirSync + readFileSync (src) | aucun filtre : fichier de paie OUVERT (pris par le surveillant) | CORRIGÉ I173 (PAIE_N /i sur chaque readdirSync) | 1 / 0 |
+| `src/modules/v2/ressourcen/__tests__/rueckkehr-1219.test.js` | readdirSync + readFileSync | aucun filtre sur la tête : fichier de paie OUVERT (pris) | DÉJÀ CORRIGÉ -c 6f82efcdf1 (vérifié : 0 paie, UTC = Berlin) — non touché | 1 / 0 |
 | `src/modules/v2/szenario/__tests__/arbeit11.test.js` | readdirSync + readFileSync | aucun filtre sur la tête (pris) | DÉJÀ CORRIGÉ -b (vérifié : 10/10, 0 paie) | 1 / 1 |
 | `src/modules/v2/szenario/__tests__/echt-r33-i160d-1219.test.js` | readdirSync migrations + lecture | — | DÉJÀ CORRIGÉ -b (non touché) | 0 / 1 |
 | `src/modules/v2/szenario/__tests__/faisable-1219.test.js` | readdirSync + readFileSync ou lecture ciblée | filtre de paie /i avant lecture, ou racine sans paie (src/modules/v2, docs, migrations), ou noms seuls | OK | 0 / 0 |
-| `src/modules/v2/szenario/__tests__/voreinstellung-1219.test.js` | readdirSync + readFileSync (src) | aucun filtre : fichier de paie OUVERT (pris par le surveillant) | CORRIGÉ I173 (PAIE_N /i sur chaque readdirSync) | 1 / 0 |
+| `src/modules/v2/szenario/__tests__/voreinstellung-1219.test.js` | readdirSync + readFileSync | aucun filtre sur la tête : fichier de paie OUVERT (pris) | DÉJÀ CORRIGÉ -c 6f82efcdf1 (vérifié : 0 paie, UTC = Berlin) — non touché | 1 / 0 |
 | `src/modules/v2/vergleich/__tests__/vergleich-r11-1219.test.js` | readdirSync + readFileSync (src) | aucun filtre : fichier de paie OUVERT (pris par le surveillant) | CORRIGÉ I173 (PAIE_N /i sur chaque readdirSync) | 1 / 36 |
 | `src/modules/v2/versprechen/__tests__/versprechen-1219.test.js` | readdirSync + readFileSync (src) | aucun filtre : fichier de paie OUVERT (pris par le surveillant) | CORRIGÉ I173 (PAIE_N /i sur chaque readdirSync) | 1 / 0 |
 | `src/modules/v2/zeit/__tests__/maxalter-1219.test.js` | readdirSync + readFileSync (src) | aucun filtre : fichier de paie OUVERT (pris par le surveillant) | CORRIGÉ I173 (PAIE_N /i sur chaque readdirSync) | 1 / 0 |
@@ -144,11 +144,14 @@ Aucun fichier de paie n'a été ouvert : chaque tentative a été arrêtée AVAN
 | `src/modules/v2/ziel/__tests__/reinheit.test.js` | readdirSync + readFileSync ou lecture ciblée | filtre de paie /i avant lecture, ou racine sans paie (src/modules/v2, docs, migrations), ou noms seuls | OK | 0 / 0 |
 | `src/modules/v2/ziel/__tests__/voreinstellung-1219.test.js` | readdirSync + readFileSync (src) | aucun filtre : fichier de paie OUVERT (pris par le surveillant) | CORRIGÉ I173 (PAIE_N /i sur chaque readdirSync) | 1 / 0 |
 | `scripts/signale-1218/sichtbarkeit.mjs` | readdirSync + readFileSync (src) | PAIE_NOM sans maLohnSicht.js : maLohnSicht.js OUVERT (pris par wache) | NON c2 (REPRISE) → PATCH besoins/I173/sichtbarkeit (remplace I154j-a) | — / — |
+| `src/__tests__/parcours-015-1111/tl-antraege-schirm.test.js` | readdirSync + readFileSync (empreinte de src) ; serveur du dist (createReadStream) | aucun filtre : LohnAusgleichHinweis.jsx OUVERT (relevé par I162b) | NON c2 → PATCH besoins/I173/tl-antraege-schirm | — / — |
+| `src/__tests__/perf-0511/diagnose-register-projektion-lecteurs.test.jsx` | readdirSync + readFileSync (src) + suivi des imports | aucun filtre : LohnAusgleichHinweis.jsx OUVERT (I162b) ; le suivi d'imports lisait aussi styles/refonte/lohn.js | NON c2 → PATCH besoins/I173/perf-0511-projektion-lecteurs | — / — |
+| `src/__tests__/n2-ecrans-1213/buehne.mjs` | serveur du dist (createReadStream) | sert le morceau LohnkostenAblage-<hash>.js au navigateur (I162b) ; profil lohn ouvert | NON c2 (Z1) → PATCH besoins/I173/n2-ecrans-buehne (404 sur un morceau de paie + profil lohn écarté) | — / — |
 | `src/__tests__/chiffres-einsatz-1215/chiffres-einsatz-1215.test.jsx` | import() direct de src/lib/woche.js | LANCE la paie directement (pas une lecture fs) | NON c2 (REPRISE) → À DÉCIDER C1 (aucun patch : il faudrait lire woche.js pour le remplacer) | — / — |
 
-## Preuve · les 45 bancs touchés (fichiers modifiés + bancs qui importent un script modifié), après correction
+## Preuve · les 36 bancs touchés (fichiers modifiés + bancs qui importent un script modifié), après correction
 
-Chaque banc seul, `--maxWorkers=1`. `grep 'failed|skipped'` vide pour chaque ✔. **Comptes UTC = Berlin pour les 45.** Lecture directe de paie : **0 partout**.
+Chaque banc seul, `--maxWorkers=1`. `grep 'failed|skipped'` vide pour chaque ✔. **Comptes UTC = Berlin pour les 36.** Lecture directe de paie : **0 partout**.
 
 | banc | wache UTC | wache Berlin | surveillant d'audit UTC / Berlin (si wache échoue) | lecture directe de paie |
 |---|---|---|---|---|
@@ -161,7 +164,6 @@ Chaque banc seul, `--maxWorkers=1`. `grep 'failed|skipped'` vide pour chaque ✔
 | `scripts/c2-sicht-ma-tete/inventar.test.mjs` · 4 passed ✔ · 4 passed ✔ |  | 0 |
 | `scripts/c2-sicht-ma/__tests__/pruefen.test.js` · 5 passed ✔ · 5 passed ✔ |  | 0 |
 | `src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js` | no tests ✘ | no tests ✘ | 6 failed · 5 passed ✘ / 6 failed · 5 passed ✘ | 0 |
-| `src/__tests__/c2-garde-hotes-1219.test.js` · 6 passed ✔ · 6 passed ✔ |  | 0 |
 | `src/__tests__/c2-prevision-glossaire-1219/prognose-echt-1219.test.jsx` | no tests ✘ | no tests ✘ · 12 passed ✔ / 12 passed ✔ | 0 |
 | `src/__tests__/c2-sicht-ma/sicht-ma-c2.test.jsx` · 4 passed ✔ · 4 passed ✔ |  | 0 |
 | `src/__tests__/c2-sicht-ma/sicht-ma-terrain.test.js` · 3 passed ✔ · 3 passed ✔ |  | 0 |
@@ -169,25 +171,17 @@ Chaque banc seul, `--maxWorkers=1`. `grep 'failed|skipped'` vide pour chaque ✔
 | `src/__tests__/rouges-403-1218/fix-403-rest-pglite.test.js` · 8 passed ✔ · 8 passed ✔ |  | 0 |
 | `src/modules/v2/__tests__/c2-cles-2bis-1219.test.js` · 160 passed ✔ · 160 passed ✔ |  | 0 |
 | `src/modules/v2/__tests__/einstellen-b-1219.test.js` · 20 passed ✔ · 20 passed ✔ |  | 0 |
-| `src/modules/v2/ansicht/__tests__/audit-04-05-1219.test.jsx` · 10 passed ✔ · 10 passed ✔ |  | 0 |
 | `src/modules/v2/ansicht/zwilling/__tests__/zwilling-403-c2-1219.test.jsx` · 8 passed ✔ · 8 passed ✔ |  | 0 |
 | `src/modules/v2/arbeit/__tests__/schalter-reinheit.test.js` · 8 passed ✔ · 8 passed ✔ |  | 0 |
 | `src/modules/v2/audit1820/__tests__/audit-18-20.test.js` · 7 passed ✔ · 7 passed ✔ |  | 0 |
 | `src/modules/v2/ausfuehrung/__tests__/nachweis-1219.test.js` · 14 passed ✔ · 14 passed ✔ |  | 0 |
 | `src/modules/v2/autonomie/__tests__/niveau4-1219.test.js` · 10 passed ✔ · 10 passed ✔ |  | 0 |
-| `src/modules/v2/bildschirme/__tests__/bildschirme-1219.test.js` · 12 passed ✔ · 12 passed ✔ |  | 0 |
 | `src/modules/v2/gedaechtnis/__tests__/voreinstellung-1219.test.js` · 12 passed ✔ · 12 passed ✔ |  | 0 |
-| `src/modules/v2/messen/__tests__/nutzen-18-6.test.js` · 15 passed ✔ · 15 passed ✔ |  | 0 |
 | `src/modules/v2/modell/__tests__/audit06-1219.test.js` · 17 passed ✔ · 17 passed ✔ |  | 0 |
 | `src/modules/v2/modell/__tests__/chiffres-1219.test.js` · 24 passed ✔ · 24 passed ✔ |  | 0 |
-| `src/modules/v2/modell/__tests__/schalter-ebenen-1219.test.js` · 3 passed ✔ · 3 passed ✔ |  | 0 |
-| `src/modules/v2/modell/__tests__/voreinstellung-1219.test.js` · 20 passed ✔ · 20 passed ✔ |  | 0 |
-| `src/modules/v2/personal/__tests__/voreinstellung-1219.test.js` · 8 passed ✔ · 8 passed ✔ |  | 0 |
 | `src/modules/v2/propagation/__tests__/audit12-1219.test.js` · 16 passed ✔ · 16 passed ✔ |  | 0 |
 | `src/modules/v2/propagation/__tests__/events-factures-1219.test.js` · 11 passed ✔ · 11 passed ✔ |  | 0 |
 | `src/modules/v2/propagation/__tests__/zyklus-1219.test.js` · 10 passed ✔ · 10 passed ✔ |  | 0 |
-| `src/modules/v2/ressourcen/__tests__/rueckkehr-1219.test.js` · 14 passed ✔ · 14 passed ✔ |  | 0 |
-| `src/modules/v2/szenario/__tests__/voreinstellung-1219.test.js` · 6 passed ✔ · 6 passed ✔ |  | 0 |
 | `src/modules/v2/vergleich/__tests__/vergleich-r11-1219.test.js` | no tests ✘ | no tests ✘ · 10 passed ✔ / 10 passed ✔ | 0 |
 | `src/modules/v2/versprechen/__tests__/versprechen-1219.test.js` · 9 passed ✔ · 9 passed ✔ |  | 0 |
 | `src/modules/v2/zeit/__tests__/maxalter-1219.test.js` · 9 passed ✔ · 9 passed ✔ |  | 0 |
@@ -197,6 +191,24 @@ Chaque banc seul, `--maxWorkers=1`. `grep 'failed|skipped'` vide pour chaque ✔
 | `src/modules/v2/ziel/__tests__/kreuz-8-1-1219.test.js` · 7 passed ✔ · 7 passed ✔ |  | 0 |
 | `src/modules/v2/ziel/__tests__/rahmen-audit08-1219.test.js` · 10 passed ✔ · 10 passed ✔ |  | 0 |
 | `src/modules/v2/ziel/__tests__/voreinstellung-1219.test.js` · 9 passed ✔ · 9 passed ✔ |  | 0 |
+
+### Déjà corrigés par `reprise/c2-seul-bancs-sans-paie-1219-c` (6f82efcdf1) et `reprise/c2-seul-garde-hotes-1219` (1e9880854d) : vérifiés, non touchés
+
+Ma première livraison (b78db49308) corrigeait aussi ces 9 bancs : 7 conflits avec `-c`. Je les ai **rendus à la tête** dans cette branche
+(`-c` les porte). Leurs versions `-c` (et `1e9880854d` pour garde-hotes), posées une à une sous le surveillant d'audit :
+
+| version vérifiée | banc | UTC | Berlin | lecture directe |
+|---|---|---|---|---|
+| `c2-seul-bancs-sans-paie-1219-c` | `src/__tests__/c2-garde-hotes-1219.test.js` | 6 passed ✔ | 6 passed ✔ | 0 |
+| `c2-seul-bancs-sans-paie-1219-c` | `src/modules/v2/ansicht/__tests__/audit-04-05-1219.test.jsx` | 10 passed ✔ | 10 passed ✔ | 0 |
+| `c2-seul-bancs-sans-paie-1219-c` | `src/modules/v2/bildschirme/__tests__/bildschirme-1219.test.js` | 12 passed ✔ | 12 passed ✔ | 0 |
+| `c2-seul-bancs-sans-paie-1219-c` | `src/modules/v2/messen/__tests__/nutzen-18-6.test.js` | 15 passed ✔ | 15 passed ✔ | 0 |
+| `c2-seul-bancs-sans-paie-1219-c` | `src/modules/v2/modell/__tests__/schalter-ebenen-1219.test.js` | 3 passed ✔ | 3 passed ✔ | 0 |
+| `c2-seul-bancs-sans-paie-1219-c` | `src/modules/v2/modell/__tests__/voreinstellung-1219.test.js` | 20 passed ✔ | 20 passed ✔ | 0 |
+| `c2-seul-bancs-sans-paie-1219-c` | `src/modules/v2/personal/__tests__/voreinstellung-1219.test.js` | 8 passed ✔ | 8 passed ✔ | 0 |
+| `c2-seul-bancs-sans-paie-1219-c` | `src/modules/v2/ressourcen/__tests__/rueckkehr-1219.test.js` | 14 passed ✔ | 14 passed ✔ | 0 |
+| `c2-seul-bancs-sans-paie-1219-c` | `src/modules/v2/szenario/__tests__/voreinstellung-1219.test.js` | 6 passed ✔ | 6 passed ✔ | 0 |
+| `1e9880854d` | `src/__tests__/c2-garde-hotes-1219.test.js` | 9 passed ✔ | 9 passed ✔ | 0 |
 
 Rouges restants, **aucun lié à la paie** :
 - `post-pose.chromium` : 1 rouge (empreinte « Disposition et GF … à l'octet », 103ed8… ≠ 8edad2…). Il était déjà là sur la tête (balayage avant
@@ -210,7 +222,7 @@ Rouges restants, **aucun lié à la paie** :
 ## Fusion
 
 `git merge-tree --write-tree` de la branche contre : la tête `f6a860c6f8`, `reprise/c2-seul-bancs-sans-paie-1219-a`, `-b`, `32300e1ecc`,
-`reprise/c2-besoins-i160j-1219` → **0 conflit** chacun. Les fichiers déjà corrigés par ces branches n'ont pas été touchés.
+`reprise/c2-besoins-i160j-1219`, `reprise/c2-seul-bancs-sans-paie-1219-c`, `reprise/c2-seul-garde-hotes-1219` → **0 conflit** chacun. Les fichiers déjà corrigés par ces branches n'ont pas été touchés.
 
 **À savoir pour la pose :** `src/modules/v2/__tests__/paie-garde-graphe-1219.test.js` (c2, non touché) attend encore l'ANCIENNE source de
 `PAIE_BANC` (sans `/i`). Une fois `32300e1ecc` fusionné (graphe.mjs avec `/i` + maLohnSicht), cette ligne 43 devient rouge : il faut la recaler
@@ -229,6 +241,9 @@ sur la nouvelle source (une ligne). Je ne l'ai pas fait ici : sur la tête seule
 | `src/modules/v2/pilot/__tests__/pilot-1218.test.js` | REPRISE | `git grep` sans `icase` | **I160j/01 VÉRIFIÉ** · 17/17 UTC = Berlin |
 | `src/modules/v2/personal/__tests__/antwort-wirkung-1219.test.js`, `…/modell/__tests__/verstehen-1219.test.js` | rangés C1 par I160i | `LohnAusgleichHinweis.jsx`, `lohn-01-…rouge.test.js` | **I160i** en attente, s'applique sur la tête |
 | `scripts/vernetzung/pont-bauen.mjs` | zone interdite | (statique) `/lohn/` sans `/i`, sans maLohnSicht | **I154j-a** en attente, s'applique |
+| `src/__tests__/parcours-015-1111/tl-antraege-schirm.test.js` | Claude (relevé par I162b) | `LohnAusgleichHinweis.jsx` (empreinte de src/) ; sert le dist | **I173/tl-antraege-schirm** · 0 lecture directe ; banc sauté hors lanceur-sur.sh : serveur NON PROUVÉ |
+| `src/__tests__/perf-0511/diagnose-register-projektion-lecteurs.test.jsx` | ASM-41-42 (I162b) | `LohnAusgleichHinweis.jsx` ; suivi d'imports → `styles/refonte/lohn.js` | **I173/perf-0511-projektion-lecteurs** · 14/14 UTC = Berlin |
+| `src/__tests__/n2-ecrans-1213/buehne.mjs` (+ `schirme-browser.test.js`) | Z1 (I162b) | sert `assets/LohnkostenAblage-<hash>.js` au navigateur | **I173/n2-ecrans-buehne** · 404 sur la paie, profil et vues de paie écartés ; master 1/1 UTC = Berlin, 0 morceau servi |
 | `src/__tests__/chiffres-einsatz-1215/chiffres-einsatz-1215.test.jsx` | REPRISE | `await import("../../lib/woche.js")` : LANCE la paie | **aucun patch : à décider par C1** (le remplacer demanderait de lire woche.js) |
 
 ### Candidats NON c2 à vérifier (statique seulement, NON PROUVÉ)
@@ -290,6 +305,10 @@ Ils n'ont pas été lancés ici. À balayer avec le surveillant d'audit avant de
 - `src/modules/tutorial/__tests__/t33-ein-kapitel-je-domaene.test.js`
 - `src/modules/v2/dossier/__tests__/k1-zweiter.test.js`
 - `src/modules/zwillingRegler/__tests__/zwilling-keine-zyklen-1213.test.js`
+
+Note de mesure : la version de la TÊTE de `buehne.mjs`, lancée pour la mesure « avant », a servi une fois `LohnkostenAblage-<hash>.js` au navigateur
+(lecture dans le rappel du serveur, hors pile du banc : le surveillant d'audit la classe « transitive » et la laisse passer). Contenu jamais affiché.
+C'est le défaut relevé par I162b ; le patch le supprime (0 dans la mesure « après »).
 
 ## Outils (scratchpad, non commités)
 

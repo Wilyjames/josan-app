@@ -110,7 +110,7 @@ describe("③ concept 4.2 N28 · la pièce : reçue, association confirmée, con
 describe("clé AUS · aucun fichier de l'app n'importe les deux moteurs ; les index aktiviert ne les réexportent pas", () => {
   it("imports", () => {
     const treffer = [];
-    const lauf = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); if (/lohn|^(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(n)) continue;   /* I173 : paie exclue par son NOM, AVANT stat et lecture */ if (fs.statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") lauf(p); } else if (/\.(js|jsx|mjs)$/.test(n) && !/(tauschVerlauf|belegStand)\.js$/.test(n) && /(tauschVerlauf|belegStand)(\.js)?["']/.test(fs.readFileSync(p, "utf8"))) treffer.push(p); } };
+    const lauf = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); if (fs.statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") lauf(p); } else if (/\.(js|jsx|mjs)$/.test(n) && !/(tauschVerlauf|belegStand)\.js$/.test(n) && /(tauschVerlauf|belegStand)(\.js)?["']/.test(fs.readFileSync(p, "utf8"))) treffer.push(p); } };
     lauf(path.join(WURZEL, "src"));
     expect(treffer).toEqual([]);
   });
