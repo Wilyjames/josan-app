@@ -270,3 +270,7 @@ Aussi ROUGE-GARDE 1219d (verts avant) : agenten-migrationen-drei-entscheidungen,
 - Les 2 rouges d outils de l essai b4a16872f1 (préexistants) : lauf4/leser-anker-poser ⑬ (extraction non régénérée) et paie-stack-filter-1219d ③ (témoin ZEUGE absent) → K-ROUGES-C-SUITE.
 - registre.mjs est gardé dans 41fac37b44 (dans l essai). lot6-konvergenz : à vérifier par K-ROUGES-GARDE avec la wache de 41fac37b44 ; s il lit encore la paie → NON PROUVÉ et signale.
 - dossier-audit-3 : refaire sur la PROD 8e93ce46ac (merge), sans empreinte figée ; ensuite PRÊT HOTFIX PROD.
+
+## 15:20Z 19.12 — NOUVELLE PROD = 1ba839b791
+- 14:17Z 8e93ce46ac : vitesse Planspiel de P (3 clés perf an). 15:18Z 1ba839b791 : TON hotfix K-PLANSPIEL-SAEUBERN (clé perf:planspiel_saeubern_spaet_1219 an), avec une correction de forme (appDaten.jsx garde 131 lignes ; einstellen-lesbar ⑥ nomme les fragments, appDaten 5 → 7). Fenêtre K-PLANSPIEL-SAEUBERN : lot FINI, à archiver.
+- Hotfix prod suivants (dossier-audit-3…) : base 1ba839b791.
