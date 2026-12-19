@@ -108,7 +108,29 @@ describe("④ hôtes : lignes existantes complétées, aucune ligne ajoutée", (
   };
   const HOTES = ["src/modules/v2/ansicht/V2LageKopf.jsx", "src/modules/v2/ansicht/V2Dossier.jsx", "src/modules/v2/ansicht/V2Vergleich.jsx",
     "src/modules/v2/ansicht/V2Krise.jsx", "src/modules/v2/ansicht/lage/V2LageVoll.jsx", "src/modules/v2/anschluss/QuellenBand.jsx"];
+  // C2-DEFAUTS-ESSAI-N (I72) : dans l'essai (ESSAI-N-PLUS, PRÊT reprise 2 @830bb310fd : pose n d740a110be + intégration PRÊT 6
+  // 3fe2e0148c + …), les hôtes portent aussi des lots ACCEPTÉS (compte 1 : pose n ; compte 2 : intégration PRÊT 6, C2-ROUGES-BASE
+  // ad4ec5687a, C2-ZUGANG-C1 PRÊT F41 0e97524152). Base mise à jour : on mesure le
+  // montage LUI-MÊME (7c62bc90a8^ → 7c62bc90a8), même règle et même limite, et chaque autre commit sur ces hôtes doit être accepté.
+  const imEssai = (() => { try { for (const c of ["d740a110be", "3fe2e0148c"]) execFileSync("git", ["merge-base", "--is-ancestor", c, "HEAD"], { cwd: WURZEL, stdio: "ignore" }); return true; } catch { return false; } })();
+  const essaiPruefen = () => {   // essai : le montage lui-même (7c62bc90a8) garde la règle ; tout autre commit sur les hôtes est accepté au bus
+    const AKZEPTIERT = ["d740a110be", "3fe2e0148c", "ad4ec5687a", "0e97524152"];   // pose n · intégration PRÊT 6 · rouges-base · ZUGANG-C1 F41
+    const istIn = (c, z) => { try { execFileSync("git", ["merge-base", "--is-ancestor", c, z], { cwd: WURZEL, stdio: "ignore" }); return true; } catch { return false; } };
+    for (const p of HOTES) {
+      const a = execFileSync("git", ["show", `7c62bc90a8^:${p}`], { cwd: WURZEL, encoding: "utf8" }).split("\n");
+      const b = execFileSync("git", ["show", `7c62bc90a8:${p}`], { cwd: WURZEL, encoding: "utf8" }).split("\n");
+      expect([p, b.length]).toEqual([p, a.length]);
+      const geaendert = a.map((l, i) => (l === b[i] ? null : i)).filter((i) => i !== null);
+      expect(geaendert.length, p).toBeLessThanOrEqual(4);
+      for (const i of geaendert) expect(b[i], p).toMatch(/^import |v2SichtbarFuerIch|stammDazu|maxAlterFuer/);
+      // le montage est toujours là : chaque porte posée par 7c62bc90a8 reste dans l'hôte
+      for (const w of ["v2SichtbarFuerIch", "stammDazu", "maxAlterFuer"]) if (geaendert.some((i) => b[i].includes(w))) expect(lies(p), `${p} ${w}`).toContain(w);
+      const commits = execFileSync("git", ["log", "--no-merges", "--format=%h", "4b0bf31525..HEAD", "--", p], { cwd: WURZEL, encoding: "utf8" }).split("\n").filter(Boolean);
+      for (const c of commits) expect([p, c, AKZEPTIERT.some((z) => istIn(c, z))]).toEqual([p, c, true]);
+    }
+  };
   it("même nombre de lignes qu'à la base ; seules les lignes de porte, d'import et de retour changent", () => {
+    if (imEssai) return essaiPruefen();
     for (const p of HOTES) {
       // C2-INTEGRATION : dans l'intégration, d'autres lots complètent aussi ces hôtes (audit-reste avant montages, fristen-fragil après) →
       // base = l'intégration juste avant montages (4b0bf31525) ; pour V2Krise, fristen-fragil @a6f77b358c (sans montages). Même règle, même limite.

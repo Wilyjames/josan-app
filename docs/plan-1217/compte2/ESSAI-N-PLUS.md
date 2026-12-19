@@ -387,3 +387,11 @@ Branche partie de l'essai 1 (`7e0e41d19a`, pose n `d740a110be`) : la plupart des
 | ETAT-CIBLE.json, NACH | union : essai 2 ⊇ SENS |
 | fichenIndex, schalterManifest, REGISTRE | scripts |
 **Pris de SENS** : `pilot/p3Messung.js` et `pilot-p3-1219.test.jsx` (5e motif « nicht gemessen » ; plus d'import de `pilot1218.js`), `docs/plan-1217/audit/SENS-ESSAI-N.md`, `besoins/sens-essai-n/README.md`.
+
+### ⑫₂ `c2-sens-essai-n-1219` @ `16a26fc6fb` (suite : C2-DEFAUTS-ESSAI-N I72, « PRÊT 2 ») — 2 conflits
+| fichier | résolution |
+|---|---|
+| `docs/schalter/concept-v2-zugang-c1-1219.md` (Rückweg) | essai 2 = ZUGANG-ROUGES I49 (`c6ed9a0a3b`) : empreintes par pose pure (m et n), `ZugangC1Stil` monté par V2LageVoll / V2Dossier ; le texte DEFAUTS décrit l'ancienne forme (V2Stil, base pose m seule) |
+| `zugangc1/__tests__/zugang-c1-aus-1219.json` | essai 2 (une entrée par pose, format lu par le banc de I49) |
+| générés | scripts |
+Pris de DEFAUTS sans conflit : fiches kontinuitaet-experte / neuberechnen / ressource-rueckkehr, `pilot/plan.js` (+4 clés), bases de chiffres-einsatz, paie-garde-graphe, montages-c2, zugang-1219, liste-karte (+chromium), inverse-reel, doublon-strategie (+ `_zwillingEchtP.js`), patchs compte 1 dans `besoins/defauts-essai-n/`.

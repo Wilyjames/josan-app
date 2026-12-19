@@ -21,7 +21,7 @@ import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "src/modules/v2/ansicht/
 const KETTE = { glieder: [{ nr: 1, gemessen: true, wirksam: 280.5 }, { nr: 2, gemessen: true, wirksam: 280.5 }, { nr: 3, gemessen: true, wirksam: 211.5 },
   { nr: 4, gemessen: true, geschaetzt: true, wirksam: 96 }, { nr: 5, gemessen: false }, { nr: 6, gemessen: false }, { nr: 7, gemessen: false }] };
 window.__zeigen = (an) => {
-  const KARTE = { "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_lage_voll_1218": "an", ...(an ? { "concept:v2_liste_karte_1219": "an" } : {}) };
+  const KARTE = { "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_lage_voll_1218": "an", ...(an ? { "concept:v2_liste_karte_1219": "an", "concept:v2_zugang_1219": "an" } : {}) };   /* C2-DEFAUTS-ESSAI-N : depuis C2-ROUGES-BASE (e) ad4ec5687a (PRÊT), les cibles 2.75rem de la Lage sont derrière concept:v2_zugang_1219 */
   _readFromFuerBank(KARTE); schalterLeserSetzen(() => KARTE);
   const w = document.getElementById("wurzel"); if (window.__root) window.__root.unmount(); window.__root = createRoot(w);
   window.__root.render(h(LageVollAnsicht, { quelle: { verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, bis: null, stand: KOPIE_STAND, kopf: null, quellen: {} },

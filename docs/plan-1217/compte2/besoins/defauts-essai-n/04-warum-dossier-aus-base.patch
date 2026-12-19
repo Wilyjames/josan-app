@@ -1,0 +1,55 @@
+diff --git a/src/modules/v2/ansicht/warum/__tests__/warum-dossier-aus-1218.json b/src/modules/v2/ansicht/warum/__tests__/warum-dossier-aus-1218.json
+index aafb719f0b..95301561de 100644
+--- a/src/modules/v2/ansicht/warum/__tests__/warum-dossier-aus-1218.json
++++ b/src/modules/v2/ansicht/warum/__tests__/warum-dossier-aus-1218.json
+@@ -1,34 +1,34 @@
+ {
+  "dossier": [
+-  "8c45e463d26b486fd8a4e472751aff97ece300d23471a5ccb6642656a5e29144",
+-  15915
++  "f2052adfb035e124a55c4424ecf659468ab7afe4db40e83e4b5c0b6fdfdb763d",
++  15948
+  ],
+  "dossier-zu": [
+-  "446541b16683e20bdb878fd33c0776a1eb2c3f40427bcb80ab7acb030925e9ed",
+-  16024
++  "d6a41ef80d6352976407a8674bf00afda24d8d35bb56edc9aec239ae9412e80f",
++  16057
+  ],
+  "dossier-tausch": [
+-  "927667a901c19a62ed3b99dc2a35d024b04dd3939d4d6fbbb935bbb6b2fea8d6",
+-  15915
++  "12d0bfbcdd139a59495065260e13d1f20770efd43a74e3a2498b3abda549af89",
++  15948
+  ],
+  "dossier-sonntag": [
+-  "9ea053f1515c31287bdd00540b15e5a6e68315d98a704f330c31ede60384edc1",
+-  15915
++  "c4614323eee0000e5e1a897bbf57b26e1f0a17e638ad5b911f103d0d0619ac9c",
++  15948
+  ],
+  "dossier-quelle": [
+-  "42500717a911129e70682c30d998815fd9e7a89df1eed9b64c9847ea1a10a6e9",
+-  15471
++  "58a3023023cc0d0c99b0e46fdb7c9645429a98bf1f8242b9af03eb1bcd5b9d0e",
++  15504
+  ],
+  "wochenplan": [
+-  "9f8fcfc121a9707ceb3b045a28c73def1ce9c6806d44c39f668e4d3815658597",
+-  11272
++  "fa1e25dd68c7aea684431be5ce09868c7bdda80dfe1fd686b5880057b6a8db9a",
++  11305
+  ],
+  "wochenplan-mit-link": [
+-  "9f8fcfc121a9707ceb3b045a28c73def1ce9c6806d44c39f668e4d3815658597",
+-  11272
++  "fa1e25dd68c7aea684431be5ce09868c7bdda80dfe1fd686b5880057b6a8db9a",
++  11305
+  ],
+  "dossier-mit-link": [
+-  "8c45e463d26b486fd8a4e472751aff97ece300d23471a5ccb6642656a5e29144",
+-  15915
++  "f2052adfb035e124a55c4424ecf659468ab7afe4db40e83e4b5c0b6fdfdb763d",
++  15948
+  ]
+ }

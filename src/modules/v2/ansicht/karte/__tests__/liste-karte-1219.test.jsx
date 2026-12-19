@@ -79,7 +79,30 @@ describe("concept 10.2 « Liste oder Karte » · ② clé AUS = hôte identique 
     // C2-INTEGRATION : d'autres lots complètent aussi V2LageVoll (audit-04-05, langue) → base = l'hôte de la vague sans liste-karte
     // (c2-langue @6697356a37 : diff avec l'intégration = exactement les 4 lignes de liste-karte), sinon le départ du lot.
     const aktuell = fs.readFileSync(path.join(WURZEL, HOST), "utf8");
-    fs.writeFileSync(tmp, aktuell.includes("ArbeitsstandMarke") ? execFileSync("git", ["show", `6697356a37:${HOST}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8") : basis(HOST));
+    // C2-DEFAUTS-ESSAI-N (I72) : dans l'essai (ESSAI-N-PLUS, PRÊT reprise 2 @830bb310fd), V2LageVoll porte aussi des lots ACCEPTÉS
+    // venus après la vague (pose n : NULL-STATT-0 a131179421 data-v2l-gesamt ; C2-ZUGANG-C1 PRÊT F41 0e97524152 : style de la Kette).
+    // Base mise à jour : l'hôte ACTUEL moins les seuls ajouts de liste-karte (cb5839e187, calculés depuis son diff, chacun trouvé une fois).
+    const imEssai = (() => { try { for (const c of ["d740a110be", "3fe2e0148c"]) execFileSync("git", ["merge-base", "--is-ancestor", c, "HEAD"], { cwd: WURZEL, stdio: "ignore" }); return true; } catch { return false; } })();
+    const ohneListeKarte = () => {
+      const d = execFileSync("git", ["show", "--format=", "cb5839e187", "--", HOST], { cwd: WURZEL, encoding: "utf8" }).split("\n");
+      const weg = d.filter((l) => /^-[^-]/.test(l)).map((l) => l.slice(1)), dazu = d.filter((l) => /^\+[^+]/.test(l)).map((l) => l.slice(1));
+      expect(weg.length).toBe(dazu.length);
+      let s = aktuell;
+      weg.forEach((alt, i) => {
+        const neu = dazu[i]; let a = 0; while (a < alt.length && alt[a] === neu[a]) a++;
+        let e = 0; while (e < alt.length - a && alt[alt.length - 1 - e] === neu[neu.length - 1 - e]) e++;
+        expect(alt.length, "liste-karte n'ajoute que des morceaux").toBe(a + e);
+        const stueck = neu.slice(a, neu.length - e);
+        expect(s.split(stueck).length - 1, stueck).toBe(1);
+        s = s.replace(stueck, "");
+      });
+      const AKZEPTIERT = ["d740a110be", "3fe2e0148c", "ad4ec5687a", "0e97524152"];   // pose n · intégration PRÊT 6 · rouges-base · ZUGANG-C1 F41
+      const istIn = (c, z) => { try { execFileSync("git", ["merge-base", "--is-ancestor", c, z], { cwd: WURZEL, stdio: "ignore" }); return true; } catch { return false; } };
+      for (const c of execFileSync("git", ["log", "--no-merges", "--format=%h", "6697356a37..HEAD", "--", HOST], { cwd: WURZEL, encoding: "utf8" }).split("\n").filter(Boolean))
+        expect([c, AKZEPTIERT.some((z) => istIn(c, z))]).toEqual([c, true]);
+      return s;
+    };
+    fs.writeFileSync(tmp, imEssai ? ohneListeKarte() : aktuell.includes("ArbeitsstandMarke") ? execFileSync("git", ["show", `6697356a37:${HOST}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8") : basis(HOST));
     try {
       const alt = await import(/* @vite-ignore */ tmp);
       for (const w of AUS_WERTE) {

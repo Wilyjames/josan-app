@@ -180,7 +180,14 @@ describe("② AUS = la base cea39e9d30, à l'octet", () => {
   });
 
   it("useC2Quellen : la branche AUS est la ligne d'aujourd'hui ; App.jsx n'est pas touché", async () => {
-    expect(ohneWochenplan1215("src/legacy/App.jsx", lies("src/legacy/App.jsx"))).toBe(basis("src/legacy/App.jsx"));
+    // C2-DEFAUTS-ESSAI-N (I72) : R7-FIX (fix:wochenplan_gleichzeitig_1218, compte 1, AUS ; pose n d740a110be, POSE-N-LISTE n°25 :
+    // aa71efdabb, c1a4d12f35, 7c9d345f77) complète trois lignes d'App.jsx. Même règle que F16 : on retire EXACTEMENT ces morceaux
+    // (chacun présent une fois), le reste doit rester la base à l'octet.
+    const MORCEAUX_R7 = ['import { planHinweiseFuerMeldung, titelKonflikt } from "../lib/wochenplanGleichzeitig.js"; ', " gleichzeitig={titelKonflikt(planKonflikte,week&&week.tag,bi)}",
+      "   // R7-FIX (fix:wochenplan_gleichzeitig_1218) : les faits de la fusion ({code,pfad}) ne sont pas un demi-enregistrement"];
+    const ohneR7 = (t) => { let s = t; for (const m of MORCEAUX_R7) if (s.split(m).length === 2) s = s.replace(m, ""); return s
+      .replace('(Array.isArray(hinweise)?(typeof planHinweiseFuerMeldung==="function"?planHinweiseFuerMeldung(hinweise):hinweise):[])', "(Array.isArray(hinweise)?hinweise:[])"); };
+    expect(ohneR7(ohneWochenplan1215("src/legacy/App.jsx", lies("src/legacy/App.jsx")))).toBe(basis("src/legacy/App.jsx"));
     // useC2Quellen : `rfWoche` = `week` sous AUS
     // V2 F16 (c2-chat-ereignis cc0e8ad3db + c2-relecture 9e4af07e67, clé zwilling:chat_ereignis_1219 AUS) : `return useMemo` devient
     // `const c2W = useMemo … useChatEreignisse(c2W.problemGemeldet); return c2W;` + l'import en bas, sur la dernière ligne (« } import … »). On retire EXACTEMENT ces trois

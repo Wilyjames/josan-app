@@ -109,6 +109,8 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_verstehen_1219", phase: "referenz", sieht: MOTOR, was: "Motor Verstehen" },
   { key: "concept:v2_pilot_1218", phase: "referenz", sieht: LEITUNG, was: "Pilot: Korrekturen Audit 17.3/17.4 (im Pilot-Bildschirm)" },
   { key: "concept:v2_population_1219", phase: "referenz", sieht: MOTOR, was: "Aktivierung je Population (Hauptschlüssel ; Population = Bildschirm)" },
+  { key: "concept:v2_pilot_p3_1219", phase: "referenz", sieht: LEITUNG, was: "Pilot: Aussetzen-Prüfung aus den Recette-Ergebnissen" },   // C2-DEFAUTS-ESSAI-N : avec v2_pilot_1218 (fiche : Geschäftsführung, Administrator)
+  { key: "concept:v2_neuberechnen_1219", phase: "referenz", sieht: MOTOR, was: "Neu rechnen und Freigabe neu prüfen (16.8)" },   // C2-DEFAUTS-ESSAI-N : kein eigener Bildschirm → Referenz
   // Vergleich — fiktive Krise und Vergleich, nur Zwilling-Steuerung
   { key: "concept:v2_ecran_krise_1217", phase: "vergleich", sieht: LEITUNG, was: "Krise A · B · C" },
   { key: "concept:v2_ecran_vergleich_1217", phase: "vergleich", sieht: LEITUNG, was: "Vergleich P0 · P1 · P2" },
@@ -166,6 +168,8 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_abwaegung_rang_1219", phase: "vorbereitung", sieht: Object.freeze(["chefin", "master", "einsatzleiter"]), was: "Eine Reihenfolge der Varianten (Abwägung und Rang)" },
   { key: "concept:v2_audit_12_1219", phase: "vorbereitung", sieht: PLAN, was: "Propagation: Träger, Wiederholung, Abschluss je Signal" },
   { key: "concept:v2_zwei_tabs_c2_1219", phase: "vorbereitung", sieht: PLAN, was: "Schutz gegen stilles Überschreiben zwischen zwei Tabs" },
+  { key: "concept:v2_kontinuitaet_experte_1219", phase: "vorbereitung", sieht: PLAN, was: "Wer kann was: Fachleute im Digitalen Zwilling" },   // C2-DEFAUTS-ESSAI-N : fiche « alle Büro-Profile » (mêmes hôtes que zwilling)
+  { key: "concept:v2_zugang_c1_1219", phase: "vorbereitung", sieht: PLAN, was: "Barrierefreiheit der Lage (Kette, Telefon)" },   // C2-DEFAUTS-ESSAI-N : comme v2_zugang_1219
   // Erweiterung — Selbstständigkeit je Bereich, mit Stopp und Überwachung
   { key: "concept:v2_ecran_selbst_1217", phase: "erweiterung", sieht: GF, was: "Selbstständigkeit je Bereich" },
   { key: "concept:v2_selbst_faelle_1217", phase: "erweiterung", sieht: GF, was: "Fälle je Bereich, Stopp" },
