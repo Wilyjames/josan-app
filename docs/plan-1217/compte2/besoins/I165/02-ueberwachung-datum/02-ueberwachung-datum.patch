@@ -1,0 +1,87 @@
+diff --git a/src/modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx b/src/modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx
+index f902815667..449c18a588 100644
+--- a/src/modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx
++++ b/src/modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx
+@@ -7,7 +7,7 @@
+ import { useCallback, useEffect, useMemo, useState } from "react";
+ import { tt } from "../../../../i18n.js";
+ import { V2Stil, NeuMarke } from "../Teile.jsx";
+-import { ueberwachungAn } from "./schalter.js";
++import { ueberwachungAn, datumAnzeigeAn } from "./schalter.js";
+ import { ueberwachungBild, standLesen } from "./modell.js";
+ 
+ async function echtesRpc(name, args) {
+@@ -19,7 +19,7 @@ async function echtesRpc(name, args) {
+ const online = () => (typeof navigator === "undefined" || navigator.onLine !== false);
+ 
+ export function UeberwachungAnsicht({ roh, laedt = false, onNeu = null }) {
+-  const b = useMemo(() => ueberwachungBild(roh && !roh.fehler ? roh : null), [roh]);
++  const b = useMemo(() => ueberwachungBild(roh && !roh.fehler ? roh : null, { jahr: datumAnzeigeAn() }), [roh]);
+   const fehler = roh && roh.fehler ? roh.text : null;
+   return (
+     <section className="v2e" aria-label={tt("Überwachung ohne offenen Browser")} data-anker="v2.ueberwachung" data-gelesen={b.gelesen ? "ja" : "nein"}>
+diff --git a/src/modules/v2/ansicht/ueberwachung/modell.js b/src/modules/v2/ansicht/ueberwachung/modell.js
+index 09eb6ca16f..b08e6087a2 100644
+--- a/src/modules/v2/ansicht/ueberwachung/modell.js
++++ b/src/modules/v2/ansicht/ueberwachung/modell.js
+@@ -8,19 +8,19 @@ import { SERVER_JOBS, BROWSER, DURCH, bereichVonJob } from "./register.js";
+ 
+ const TAG = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+ /** « Mo 14.12., 18:00 » en heure de Berlin ; illisible → null. */
+-export function zeitText(iso) {
++export function zeitText(iso, jahr = false) {   // I165 (fix:datum_anzeige_1219) : `jahr` → « Mo 14.12.2026, 18:00 » ; défaut : comme avant
+   const t = Date.parse(iso || "");
+   if (!Number.isFinite(t)) return null;
+-  const f = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
++  const f = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", weekday: "short", day: "2-digit", month: "2-digit", ...(jahr ? { year: "numeric" } : {}), hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+   const p = Object.fromEntries(f.formatToParts(new Date(t)).map((x) => [x.type, x.value]));
+   const wd = TAG[new Date(new Date(t).toLocaleString("en-US", { timeZone: "Europe/Berlin" })).getDay()];
+-  return `${wd} ${p.day}.${p.month}., ${p.hour}:${p.minute}`;
++  return jahr ? `${wd} ${p.day}.${p.month}.${p.year}, ${p.hour}:${p.minute}` : `${wd} ${p.day}.${p.month}., ${p.hour}:${p.minute}`;
+ }
+ 
+ const zahl = (n) => (Number.isInteger(n) && n >= 0 ? n : 0);
+ const STATUS = { succeeded: "erfolgreich", failed: "fehlgeschlagen", running: "läuft", starting: "startet" };
+ 
+-export function ueberwachungBild(stand) {
++export function ueberwachungBild(stand, { jahr = false } = {}) {   // I165 : `jahr` passé à zeitText
+   const gelesen = !!(stand && Array.isArray(stand.quellen));
+   const jobsGelesen = !!(stand && Array.isArray(stand.jobs));
+   const jobDaten = new Map(jobsGelesen ? stand.jobs.map((j) => [j.name, j]) : []);
+@@ -30,14 +30,14 @@ export function ueberwachungBild(stand) {
+     const j = eigen || (durch ? jobDaten.get(durch) : undefined);
+     return { name, bereich: bereichVonJob(name), laeuft: "am Server", durch: durch && j ? durch : null,
+       zustand: !jobsGelesen ? "nicht gelesen" : !j ? "nicht eingeplant" : j.aktiv === false ? (durch ? `durch ${durch} · ausgeschaltet` : "ausgeschaltet") : durch ? `durch ${durch}` : "eingeplant",
+-      zeitplan: j ? j.zeitplan : null, zuletzt: j ? zeitText(j.zuletzt) : null, status: j && j.status ? STATUS[j.status] || j.status : null };
++      zeitplan: j ? j.zeitplan : null, zuletzt: j ? zeitText(j.zuletzt, jahr) : null, status: j && j.status ? STATUS[j.status] || j.status : null };
+   });
+   const quellen = gelesen ? stand.quellen : [];
+   const browser = BROWSER.map((b) => {
+     const qs = b.quelle ? quellen.filter((q) => q.quelle === b.quelle) : [];
+     const puls = qs.map((q) => Date.parse(q.zuletzt || "")).filter(Number.isFinite);
+     return { ...b, laeuft: "nur mit offenem Browser",
+-      zuletzt: !b.quelle ? null : !gelesen ? "nicht gelesen" : puls.length ? zeitText(new Date(Math.max(...puls)).toISOString()) : "noch keine Meldung seit dem Einschalten" };
++      zuletzt: !b.quelle ? null : !gelesen ? "nicht gelesen" : puls.length ? zeitText(new Date(Math.max(...puls)).toISOString(), jahr) : "noch keine Meldung seit dem Einschalten" };
+   });
+   const sum = (k) => quellen.reduce((n, q) => n + zahl(q[k]), 0);
+   const faelle = gelesen ? { offen: sum("offen"), nichtMehrGemeldet: sum("nicht_mehr_gemeldet"), geschlossen: sum("geschlossen"), ohneGrund: sum("ohne_grund") } : null;
+@@ -47,7 +47,7 @@ export function ueberwachungBild(stand) {
+     ? "Überwachung nicht gelesen: ob ohne offenen Browser etwas geprüft wird, ist nicht bekannt."
+     : `Nur mit offenem Browser: Kompass-Prüfungen, Assistenten, fällige Vernetzungs-Aufträge. Letzte Meldung eines Browsers: ${kompass.zuletzt}. Ob seither ein Browser offen war, ist nicht gemessen.`;
+   return {
+-    gelesen, jobsGelesen, stand: gelesen ? zeitText(stand.stand) : null, band,
++    gelesen, jobsGelesen, stand: gelesen ? zeitText(stand.stand, jahr) : null, band,
+     bereiche: bereiche.map((b) => ({ bereich: b, server: server.filter((s) => s.bereich === b), browser: browser.filter((x) => x.bereich === b) })),
+     faelle, faelleText: faelle
+       ? `${faelle.nichtMehrGemeldet} nicht mehr gemeldet · ${faelle.geschlossen} von einer Person geschlossen${faelle.ohneGrund ? ` · ${faelle.ohneGrund} geschlossen vor dem Einschalten (Grund nicht erfasst)` : ""} · ${faelle.offen} offen`
+diff --git a/src/modules/v2/ansicht/ueberwachung/schalter.js b/src/modules/v2/ansicht/ueberwachung/schalter.js
+index aa489997e8..c89cf66a2e 100644
+--- a/src/modules/v2/ansicht/ueberwachung/schalter.js
++++ b/src/modules/v2/ansicht/ueberwachung/schalter.js
+@@ -3,4 +3,6 @@
+ import { schalterAn } from "../../../../lib/schalterKarte.js";
+ 
+ export const V2_UEBERWACHUNG = "concept:v2_ueberwachung_1218";
++export const DATUM_ANZEIGE_SCHALTER = "fix:datum_anzeige_1219";   // I165 : dates TT.MM.JJJJ, AUS (« TT.MM. » comme hier)
++export const datumAnzeigeAn = () => { try { return schalterAn(DATUM_ANZEIGE_SCHALTER) === true; } catch { return false; } };
+ export const ueberwachungAn = () => { try { return schalterAn(V2_UEBERWACHUNG) === true; } catch { return false; } };
