@@ -5,6 +5,55 @@ fait foi. Mesure faite sur **pose-1218-n-essai @286ad596a3** : `git cherry` (pat
 Essai à blanc local (non poussé), pile `essai-a-poser` @a4a0fbed6f : 32 commits sur 286ad596a3 (30 de branches et les 2 patchs I145c).
 Bancs : `--maxWorkers=1`, fichier seul, TZ=UTC et Europe/Berlin.
 
+## ⟳ ÉTAT COURANT (I145d, gardien) — tête **94624ae905** — cette section fait foi ; les sections A/B/C plus bas = relevé du 286ad596a3
+
+Essai à blanc `essai-a-poser` @99d783d88f : 16 branches propres + I145c/00 (33 commits). keine-paie, architektur ×2 verts ; registres 0/0 ;
+build factice EXIT 0 (168 assets, 0 hôte réel) ; bancs des lots 68/72 (UTC + Berlin) — rouges : paie-garde 4/5 (BESOIN C1 woche.js),
+audit06 16/17 (préexistant tête).
+
+### À POSER, dans l'ordre (0 conflit)
+
+| ordre | branche | sha | verdict |
+|---|---|---|---|
+| 1 | c2-int-langue-1219 | 9b2f94d255 | À POSER |
+| 2 | c2-int-paie-garde-1219 | 8933ca7705 | À POSER (banc 4/5 : BESOIN C1) |
+| 3 | c2-int-bancs-paie-coupe-1219 | ef2659d5cc | À POSER (mutation + einmal-pur compris, 4 commits) |
+| 4 | c2-seul-appelants-a-1219b | e30ef5b986 | À POSER + besoins/appelants-a/01 |
+| 5 | c2-seul-nach-vollstaendig-1219 | 7d164d1d18 | À POSER |
+| 6 | c2-int-relecture-c2-ecrans-c-1219 | 3828a7a653 | À POSER (a → b → c, 7 commits) |
+| 7 | c2-int-paie-jsx-1219 | 707a32b281 | À POSER |
+| 8 | c2-int-solveur-reprise-1219-tete2 | f6c803fcf1 | À POSER |
+| 9 | c2-seul-migrations-aller-retour-1219 | 9511036936 | À POSER |
+| 10 | c2-seul-403-relance-n2-1219b-tete | 735326ab77 | À POSER (inscrite par I148 05:00 ; bancs I145d sur d3a0217aac : erschoepft 3/3, lektion-libelle 3/3, voreinstellung 12/12, c2-403-scan 11/11, keine-paie 467, UTC + Berlin) |
+| 11 | c2-seul-population-porte-1219 | a2a2e4370d | À POSER (I149 (4)) |
+| 12 | c2-seul-recette-an-1219b | eb0ae112e9 | À POSER (I149 (2), 6 commits) |
+| 13 | c2-seul-warum-liste-karte-1219-tete | d0101de91a | À POSER (I148) |
+| 14 | c2-seul-pglite-berlin-1219 | 490972f2b7 | À POSER (I148 : passe tel quel) |
+| 15 | c2-seul-sur-tete-1219b | 202b0b3851 | À POSER (I148, I148-SEUL-SUR-TETE.md) |
+| 16 | c2-seul-paie-porte-1219b | 29bc1c7936 | À POSER EN DERNIER (I149 ; après A61) |
+| + | besoins/I145c/00-signalplan-un-git-log.patch | — | **URGENT** : sur 94624ae905 nue, c2-cles-2bis dépasse le délai de 20 s en UTC (1 rouge, 20,6 s) ; avec 00 : 135/135 UTC + Berlin |
+
+### À REBASER (conflit sur la tête nue, propriétaire)
+
+| branche | sha | conflit | état du banc sur la tête nue | propriétaire |
+|---|---|---|---|---|
+| c2-int-banc-croise-b-1219-tete | b9b6b945b1 | reelWelt.js (6d76f35529 ziel-haus) contre 96d7796d6a fix:rollen_recht lot 2 : union = `suche(…)` ET `darf: betraegeDarf` ; + fichenIndex | — | I138b |
+| c2-int-pilot-liste-1219-tete | 7036d07581 | plan.js + pilot-173-174 contre #220 final 57ba54048d | pilot-173-174 16/17 | I149 |
+| c2-seul-ma-optionen-1219b | 17e2587fd4 | ma-optionen-1219.test.jsx | ma-optionen 10/11 | I149 |
+| c2-seul-aus-octet-global-1219-essai | 3e8272d8cf | aus-octet-global json + test (e43327a4f1 posé, fusion 259) | aus-octet-global 3/8 | I132 |
+| c2-seul-rouges-anciens-1219 | eff6bcbc22 | inverse-reel-1219 (réépinglé par C1 2c46d0fcc3) → retirer cette partie, garder zugang-chromium / praefixliste | inverse-reel 20/20 (déjà vert) | I155 |
+
+Quand banc-croise-b (avec ziel-haus) sera posé : appliquer besoins/I145c/01 (ziel_haus dans la liste, 61 clés).
+
+### DÉJÀ DEDANS depuis 286ad596a3
+c2-int-signalplan-cles-1219-tete-0f (fusion 257), c2-seul-sicht-ma-tete-1219 (fusion 256), c2-seul-aus-octet-global-1219-tete (fusion 259),
+chaîne pilot -f5 + pilot-fiches (#220 final 57ba54048d).
+
+### Patchs besoins (apply --check sur la pile 99d783d88f)
+appelants-a/01 OK · I151/01 OK · maxalter-band/01 OK · I145c/00 OK · **I145c/02-zugang-rouges-01-tete.patch** (rebase de zugang-rouges/01 par I145d,
+I137 archivée) OK — la partie V2Krise.jsx est SANS OBJET (Chromium zugang-c1 9/9 sur la tête SANS la feuille dans V2Krise) ; reste à vider
+GEMELDET_KRISE (la liste tolérée devient stricte) : zugang-c1-1219-chromium 9/9 UTC + Berlin. I151b/01 : seulement avec les migrations 506300/506301.
+
 ## A. À POSER — dans cet ordre (essai à blanc : 0 conflit dans cet ordre)
 
 | ordre | branche | sha | commits pris | verdict | bancs (UTC + Berlin) |

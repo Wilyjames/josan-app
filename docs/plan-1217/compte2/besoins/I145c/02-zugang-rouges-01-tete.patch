@@ -1,0 +1,13 @@
+diff --git a/src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-1219-chromium.test.js b/src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-1219-chromium.test.js
+index 0a4a60a791..dc80dcd4d4 100644
+--- a/src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-1219-chromium.test.js
++++ b/src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-1219-chromium.test.js
+@@ -116,7 +116,7 @@ export const GEMELDET = [
+ // mais par V2LageVoll.jsx et V2Dossier.jsx. L'hôte de la Krise, V2Krise.jsx (compte 1), est figé par la garde
+ // warum-fahrten-1218 ③ : ses cibles restent à 2.25rem (36 CSS-px de haut) tant que le compte 1 n'a pas posé le patch
+ // docs/plan-1217/compte2/besoins/zugang-rouges/01-V2Krise-ZugangC1Stil.patch. LISTÉ pour la Krise SEULEMENT.
+-export const GEMELDET_KRISE = [/^cible < 2\.75rem \(\d+×36\) : /];
++export const GEMELDET_KRISE = [];   // vidée : V2Krise.jsx pose la feuille (patch zugang-rouges/01 posé)
+ 
+ let c, skript;
+ beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = await buendeln(BUEHNE); }, 240000);
