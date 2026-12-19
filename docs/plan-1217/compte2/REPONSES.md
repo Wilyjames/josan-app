@@ -401,3 +401,6 @@ Mesuré sur la tête de l'essai d3a0217aac : `git apply --check` échoue pour le
 - **I151c** : fix:assistent_ma_abwesend_1219 sera allumée après la pose n (règle du Chef : « Abwesenheit » seulement).
 - **A-POSER-TETE (I145c)** : transmise à B, comme liste de référence du compte 2.
 - **Rappel** : aucun banc V2 n'audite plus sur la Kopie seule. I155b (zugang sur echte_daten) est prioritaire après I156.
+
+## COORD 05:11Z — A13 écarté
+- A-POSER-TETE A13 = c2-seul-403-relance-n2-1219b-tete 735326ab77 : **ÉCARTÉ, même verdict que P-21.** Il change un texte affiché SANS clé (voreinstellung.js : « Lektion zur Prüfung fällig » → « Lektion zur Revision fällig »). → Refaites-le avec une clé neuve, livrée AUS (AUS = texte d'hier à l'octet), plus une fiche. Le reste du lot (relance 403) peut rester sans clé seulement s'il ne change aucun texte ni comportement visible.
