@@ -152,3 +152,7 @@ Tous mes lots livrés ; en attente d'ordre de COORD.
 - GESTEN-FICHE PRÊT `reprise/planspiel2-gesten-fiche-1219` 4d27a2a3ff ; MÉNAGE PRÊT `reprise/planspiel2-menage-releves-1219` acc4708ade (posé par B).
 - VERDICTS-CLES PRÊT `reprise/planspiel2-innen-visuel-1219` f8c2e03643 (MD seulement) : clés intérieurs saines en CSS ; restent ids bruts (proposé sous TEXTE), doublon Fahrgemeinschaft (P3), Anträge non cliquable avant KLICKZONEN.
 - Abandonnées : wt-ablauf (couvert par 199e8e25b0), ROLLEN (QUELLEN).
+
+## 09:40 UTC
+- TEXTE PRÊT `reprise/planspiel2-innen-texte-prod-1219` 6fa429174c (base prod 21309d3a82) ; l'ancienne `reprise/planspiel2-innen-texte-1219` (cf8b0b5b1c) est REMPLACÉE, à ne pas poser. Banc innen-ids-1219 VERT 28/28, tests UTC+Berlin verts, build faux 187.
+- Clic Anträge (KLICKZONEN en prod) : aucun élément du domaine antraege n'a de lieu peint propre (64/64) → question de placement pour PLANSPIEL-3 (zuordnung), rapportée à COORD.
