@@ -11,7 +11,7 @@
 //  Vertretungsplan (Büro) : non lu — sa source (tagesbericht) passe par woche.js / vertretungQuelle.js (paie) → « nicht gelesen ».
 //  Une erreur = la source reste « nicht gelesen », jamais une donnée inventée.
 // ============================================================
-import { appStandTeilMelden } from "./appStand.js";
+import { appStandTeilMelden } from "./appStand.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { fuehrerscheineSicht } from "../../../lib/befaehigungen.js";   // I160e R09 (fix:v2_fahrer_echt_1219 ; AUS : rien lu de plus)
 import { v2EchteDatenAn } from "./schalter.js";
 
 export const ZUSATZ_SCHLUESSEL = Object.freeze({ fuhrpark: "state:fuhrpark", material: "state:material", unterkunft: "state:unterkunft", verwaltung: "state:verwaltung" });
@@ -38,6 +38,7 @@ export async function zusatzLesen({ lesen, katalog = null, dossierSichtbar = () 
     dokumentTypen: vw && Array.isArray(vw.dokumentTypen) ? vw.dokumentTypen : null,
     maDokumente: vw && Array.isArray(vw.maDokumente) && sichtbar ? vw.maDokumente : null,
     schulungen: vw && Array.isArray(vw.schulungen) ? vw.schulungen : null,
+    ...(fahrerEchtAn() && fp ? { fuehrerscheine: fuehrerscheineSicht(fp.fuehrerscheine, vw) } : {}),   // I160e R09 : la carte du Fuhrpark (permis au lieu, sinon l'ancienne fiche) ; AUS : rien
   };
 }
 
