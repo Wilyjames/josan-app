@@ -1,0 +1,110 @@
+From 2207c677f645af72bef0012d24a86b0032e21b6a Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 09:23:30 +0100
+Subject: [PATCH] =?UTF-8?q?I166d=20(2)=20PROPOSITION=20:=20ueberwachung-r8?=
+ =?UTF-8?q?=20et=20ueberwachung-r8-pglite=20=E2=80=94=20PAIE=5FNAME=20(d2-?=
+ =?UTF-8?q?alt-spuren.mjs)=20et=20MIGRATION=5FPAIE=20avant=20toute=20lectu?=
+ =?UTF-8?q?re,=20contre-=C3=A9preuves=20;=20aucun=20module=20de=20paie=20c?=
+ =?UTF-8?q?harg=C3=A9=20(aucun=20vi.mock=20n=C3=A9cessaire),=20aucun=20git?=
+ =?UTF-8?q?=20grep?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../__tests__/ueberwachung-r8-pglite.test.js  | 12 +++++++-
+ .../__tests__/ueberwachung-r8.test.js         | 29 ++++++++++++++++---
+ 2 files changed, 36 insertions(+), 5 deletions(-)
+
+diff --git a/src/modules/v2/ansicht/ueberwachung/__tests__/ueberwachung-r8-pglite.test.js b/src/modules/v2/ansicht/ueberwachung/__tests__/ueberwachung-r8-pglite.test.js
+index aac14ce74e..a4540d29d1 100644
+--- a/src/modules/v2/ansicht/ueberwachung/__tests__/ueberwachung-r8-pglite.test.js
++++ b/src/modules/v2/ansicht/ueberwachung/__tests__/ueberwachung-r8-pglite.test.js
+@@ -15,7 +15,11 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
+ import { weltAufbauen, KONTEN } from "../../../../../__tests__/m2-s-droits/_welt.js";
+ 
+ const J = (x) => JSON.stringify(x);
+-const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
++import { PAIE_NAME } from "../../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // RÈGLE C1 07:44Z (I166d, compte 2)
++// La paie écartée par son NOM avant toute lecture (PAIE_NAME, et une migration dont le nom contient lohn : MIGRATION_PAIE de
++// paie-garde.mjs). Le monde (m2-s-droits/_welt.js) et ce banc ne chargent aucun module de paie : aucun vi.mock nécessaire.
++const MIGRATION_PAIE = /(^|\/)supabase\/(migrations|rollback)\/[^/]*lohn[^/]*$/i;
++const lies = (f) => { if (PAIE_NAME.test(f) || MIGRATION_PAIE.test(f)) throw new Error(`paie : ${f} n'est jamais lu`); return fs.readFileSync(path.join(process.cwd(), f), "utf8"); };
+ const MIG = lies("supabase/migrations/20261218200000_v2_ueberwachung.sql");
+ const INV = lies("supabase/rollback/20261218200000_v2_ueberwachung_inverse.sql");
+ const M730 = lies("supabase/migrations/20261213730000_n4_zwilling_objekt_material.sql");
+@@ -139,3 +143,9 @@ describe("⑤ l'inverse", () => {
+     expect((await H.q("select count(*)::int n from information_schema.columns where table_name = 'zwilling_fakten' and column_name = 'ende'"))[0].n).toBe(1);
+   });
+ });
++
++describe("paie (I166d, règle C1 07:44Z)", () => {
++  it("contre-épreuve : lies() refuse un chemin de paie AVANT lecture", () => {
++    for (const p of ["src/lib/woche.js", "src/modules/lohn/x.js", "supabase/rollback/20261113433000_ld7_lohnfreigabe_brutto_recht_inverse.sql"]) expect(() => lies(p), p).toThrow(/paie/);
++  });
++});
+diff --git a/src/modules/v2/ansicht/ueberwachung/__tests__/ueberwachung-r8.test.js b/src/modules/v2/ansicht/ueberwachung/__tests__/ueberwachung-r8.test.js
+index cbbfc6233f..68e588b89c 100644
+--- a/src/modules/v2/ansicht/ueberwachung/__tests__/ueberwachung-r8.test.js
++++ b/src/modules/v2/ansicht/ueberwachung/__tests__/ueberwachung-r8.test.js
+@@ -8,6 +8,12 @@ import path from "node:path";
+ import { describe, it, expect, vi } from "vitest";
+ import { SERVER_JOBS, BROWSER, DURCH, bereichVonJob } from "../register.js";
+ import { ueberwachungBild, zeitText } from "../modell.js";
++import { PAIE_NAME } from "../../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // RÈGLE C1 07:44Z (I166d, compte 2) : la paie écartée par son NOM avant toute lecture
++// Une migration « de paie » (nom contenant lohn) n'est pas ouverte non plus (paie-garde.mjs, MIGRATION_PAIE). Aucun module de paie n'est
++// chargé par ce banc (register.js, modell.js : graphe d'import sans paie) : aucun vi.mock n'est nécessaire.
++const MIGRATION_PAIE = /(^|\/)supabase\/(migrations|rollback)\/[^/]*lohn[^/]*$/i;
++const lesbar = (rel) => !PAIE_NAME.test(rel) && !MIGRATION_PAIE.test(rel);
++const lies = (rel) => { if (!lesbar(rel)) throw new Error(`paie : ${rel} n'est jamais lu`); return fs.readFileSync(path.join(WURZEL, rel), "utf8"); };
+ 
+ const WURZEL = path.resolve(__dirname, "../../../../../..");
+ const MIG = path.join(WURZEL, "supabase/migrations");
+@@ -19,7 +25,7 @@ describe("registre", () => {
+     const spion = vi.spyOn(fs, "readFileSync");
+     let gelesen;
+     try {
+-      for (const f of fs.readdirSync(MIG).filter((x) => x.endsWith(".sql") && !/lohn/i.test(x))) for (const m of fs.readFileSync(path.join(MIG, f), "utf8").matchAll(/cron\.schedule\s*\(\s*'([^']+)'/g)) namen.add(m[1]);
++      for (const f of fs.readdirSync(MIG).filter((x) => x.endsWith(".sql") && !/lohn/i.test(x) && lesbar(`supabase/migrations/${x}`))) for (const m of lies(`supabase/migrations/${f}`).matchAll(/cron\.schedule\s*\(\s*'([^']+)'/g)) namen.add(m[1]);
+       gelesen = spion.mock.calls.map(([f]) => String(f).split("/").pop());
+     } finally { spion.mockRestore(); }
+     expect(gelesen.length).toBeGreaterThan(100);
+@@ -30,13 +36,14 @@ describe("registre", () => {
+   it("chaque producteur navigateur cite une ligne de code qui existe et dit ce qu'il fait", () => {
+     for (const b of BROWSER) {
+       const [f, l] = b.beleg.split(":");
+-      const zeilen = fs.readFileSync(path.join(WURZEL, f), "utf8").split("\n");
++      expect(lesbar(f), `${b.id} : beleg de paie`).toBe(true);
++      const zeilen = lies(f).split("\n");
+       const von = Number(l.split("-")[0]);
+       expect(zeilen.length, b.id).toBeGreaterThanOrEqual(von);
+     }
+-    expect(fs.readFileSync(path.join(WURZEL, "src/modules/zwillingZustand/zustand.js"), "utf8").split("\n")[155]).toContain("zwilling_fakten_melden");
++    expect(lies("src/modules/zwillingZustand/zustand.js").split("\n")[155]).toContain("zwilling_fakten_melden");
+     // l'écran « Mein Zwilling » (ZwillingAuftraege) exécute les ordres fällig à son ouverture : c'est la preuve (pas un import de la Vernetzung)
+-    expect(fs.readFileSync(path.join(WURZEL, "src/modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx"), "utf8").split("\n")[23]).toMatch(/useEffect\([\s\S]*await faelligeAusfuehren\(/);
++    expect(lies("src/modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx").split("\n")[23]).toMatch(/useEffect\([\s\S]*await faelligeAusfuehren\(/);
+   });
+   it("Bereich lu dans le nom ; inconnu → System", () => {
+     expect(bereichVonJob("fuhrpark-tuev-60")).toBe("Fuhrpark");
+@@ -96,3 +103,17 @@ describe("image", () => {
+     expect(zeitText("x")).toBe(null);
+   });
+ });
++
++describe("paie (I166d, règle C1 07:44Z)", () => {
++  it("contre-épreuve : la garde refuse chaque chemin de paie AVANT lecture, et laisse passer les fichiers du banc", () => {
++    for (const p of ["src/lib/woche.js", "src/lib/lohnKontoProfile.js", "src/modules/lohn/x.js", "supabase/migrations/20261113433000_ld7_lohnfreigabe_brutto_recht.sql"]) {
++      expect(lesbar(p), p).toBe(false);
++      expect(() => lies(p)).toThrow(/paie/);
++    }
++    expect(lesbar("src/modules/zwillingZustand/zustand.js")).toBe(true);
++  });
++  it("PAIE_NAME vient de d2-alt-spuren.mjs (la référence) ; MIGRATION_PAIE = celle de paie-garde.mjs", () => {
++    expect(PAIE_NAME.test("src/modules/zeitbefund/maLohnSicht.js")).toBe(true);
++    expect(MIGRATION_PAIE.source).toBe("(^|\\/)supabase\\/(migrations|rollback)\\/[^/]*lohn[^/]*$");
++  });
++});
+-- 
+2.43.0
+
