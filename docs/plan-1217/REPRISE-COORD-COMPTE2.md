@@ -255,3 +255,8 @@ Voir `ARRET-1219.md` pour la branche et le sha de chaque fenêtre.
   - `smoke.sql` et `smoke3.sql` : 4 `"ok":true` chacun, 8 en tout attendus.
 - Fenêtres arrêtées, avec leur ligne dans ARRET-1219.md : C, SELBST, RECETTE, MZ, PLANSPIEL-2, RACCORD, TERRAIN, COORD.
 - Fenêtres qui ont reçu l'ordre d'arrêt exigé (09:40Z) mais n'avaient pas encore écrit leur ligne : B (essai 3bacf4b2ad), V2, P, ROUGES, PLANSPIEL (tor2 4f30bcb1cd), PLANSPIEL-3 (415b8120f9), QUELLEN, DOSSIER. Leur dernier état connu est décrit au §7.
+- **DOSSIER (reprise/dossier-fv-banc-1219 @b87c752ed4)** :
+  - **Neu in Team est un faux vert en PROD.** useNeuInTeamDaten (ma-design/neuInTeamDaten.js) ne teste jamais isError. Quand la lecture échoue, l'écran affiche « Noch keine Nachrichten. », que la clé soit AUS ou AN. À corriger sous kein_falsches_gruen (AN) : faire remonter nichtGelesen jusqu'à NeuInTeamKarte.
+  - Fahrzeugakte : vert, avec réserve.
+  - Plan-Wirkung : non conclu.
+- **Pas encore confirmés arrêtés** : B, V2, PLANSPIEL. QUELLEN est arrêté : sa chasse Planspiel en prod est à relancer, voir ETAT-QUELLEN-1219.md. Les relais détaillés sont dans etat/P.md et etat/PLANSPIEL-3.md.
