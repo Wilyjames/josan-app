@@ -256,8 +256,12 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   (einstellung/VERDICTS-CLES-RACCORD.md), banc reprise/raccord-verdicts-cles-1219 @95265d8b45 (16/16 UTC+Berlin) :
   ALLUMER fix:planungspanel_1218, fix:zeit_berlin_ma_1218, netz:app_config_wache ; 0 CORRIGER ; NON lohn_seg, material_klassement ; 35 pas des clés.
 
+- 19.12 ~03:55 UTC : §B nettoyé (35 « pas des clés », bus 91202e5f29) ; relecture anticipée 4cf7d4cb31 (audit-10-4 21/21, suite 13/13,
+  heute-zuerst 7/7) ; Z1-ZÉRO-OUBLI PRÊT reprise/raccord-z1-docs-bancs-1219 @80fd4872af + §A bis (bus b32005581d) : 16 z1/* jugés
+  (7 dedans, 6 remplacées, 3 docs/bancs livrés, lohn-pruefung abandonnée).
+
 ## PRÉSENT
-- Aucun lot en cours : attente du prochain ordre COORD (allumage des 3 clés par COORD).
+- Aucun lot en cours : attente COORD ; relecture de 4cf7d4cb31 sur la tête de pose quand B l'annonce posée.
 
 ## FUTUR
 - Si COORD le veut : accélérer le moteur (personal/motor konflikt/score/passt, ziel/loeser) pour la Lage gross < 2 s.
