@@ -121,3 +121,39 @@ describe("HOTFIX J : le J n'est jamais couvert par la barre du bas (téléphone)
     });
   }
 });
+
+// K-REVUE-2 (20:25Z) : le J (41) reste SOUS les couches ouvertes. Règles LUES dans src/styles.js (gelé, lecture seule) :
+// dialogue .modal-bg (50), menu .side-ov (8500), voile .phc-voile (60, retouché à 90), toasts .toasts (100, pointer-events:none → rétabli ici
+// pour que elementFromPoint mesure l'ordre de peinture). Un panneau de couche est posé sur la zone du J ; il doit être au-dessus.
+const STYLES = fs.readFileSync(path.resolve(__dirname, "../../../../styles.js"), "utf8");
+// la règle de BASE du sélecteur : position:fixed ET z-index dans le même bloc (les retouches de @media sans position sont ignorées)
+const regel = (sel) => { const re = new RegExp("(?:^|[\\s}])(" + sel.replace(/[.]/g, "\\.") + "\\{[^}]*\\})", "gm"); for (const m of STYLES.matchAll(re)) if (/position:fixed/.test(m[1]) && /z-index:\d+/.test(m[1])) return m[1]; return null; };
+const SCHICHTEN = { dialogue: [".modal-bg", '<div class="modal-bg"><div style="width:100%;height:100%"></div></div>'], menu: [".side-ov", '<div class="side-ov"></div>'], voile: [".phc-voile", '<div class="phc-voile"></div>'], toast: [".toasts", '<div class="toasts" style="pointer-events:auto;right:0;bottom:0;left:0;top:0"><div style="flex:1"></div></div>'] };
+describe("HOTFIX J : dialogue, menu, voile, toast ouverts restent AU-DESSUS du J (390, tel-premium et standard)", () => {
+  for (const [art, [sel, html]] of Object.entries(SCHICHTEN)) {
+    it(`règle ${sel} lue dans styles.js, z-index > 41`, () => { const r = regel(sel); expect(r).toBeTruthy(); expect(Number(r.match(/z-index:(\d+)/)[1])).toBeGreaterThan(41); });
+    for (const name of ["lageV2", "mzV2"]) for (const premium of [true, false]) {
+      it(`${art} ouvert · ${name} · 390 · ${premium ? "tel-premium" : "standard"} · clé AN : la couche couvre le J`, async () => {
+        await page.setViewportSize({ width: 390, height: 844 });
+        const [view, inhalt] = SCHIRM[name];
+        const doc = `<style>${LEISTE}${T3}${FEIN_CSS}${regel(sel)}</style><div class="shell">${menu(view)}<div class="main"><main class="content">${inhalt}</main></div><span class="jt-tor" style="display:contents"><button class="jd-knopf"><b>J</b><i class="jd-zahl">99+</i></button></span></div>${html}`;
+        const r = await page.evaluate(([doc, premium, sel]) => {
+          if (premium) document.documentElement.setAttribute("data-tel-premium", ""); else document.documentElement.removeAttribute("data-tel-premium");
+          document.body.innerHTML = doc;
+          const j = document.querySelector(".jd-knopf"); const q = j.getBoundingClientRect(); const t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2);
+          return { schicht: !!(t && t.closest(sel)), j: !!(t && t.closest(".jd-knopf")), jz: getComputedStyle(j).zIndex };
+        }, [doc, premium, sel]);
+        await page.setViewportSize({ width: 1280, height: 720 });
+        expect(r.jz).toBe("41"); expect(r.j).toBe(false); expect(r.schicht).toBe(true);
+      });
+    }
+  }
+  it("contre-épreuve : un J à z-index 9999 (trop haut) passerait AU-DESSUS du dialogue → le banc le voit", async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const [view, inhalt] = SCHIRM.lageV2; const zuHoch = FEIN_CSS.split(KORREKTUR).join(";z-index:9999}");
+    const doc = `<style>${LEISTE}${T3}${zuHoch}${regel(".modal-bg")}</style><div class="shell">${menu(view)}<div class="main"><main class="content">${inhalt}</main></div><span class="jt-tor" style="display:contents"><button class="jd-knopf"><b>J</b></button></span></div>${SCHICHTEN.dialogue[1]}`;
+    const j = await page.evaluate((doc) => { document.documentElement.setAttribute("data-tel-premium", ""); document.body.innerHTML = doc; const q = document.querySelector(".jd-knopf").getBoundingClientRect(); const t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return !!(t && t.closest(".jd-knopf")); }, doc);
+    await page.setViewportSize({ width: 1280, height: 720 });
+    expect(j).toBe(true);
+  });
+});
