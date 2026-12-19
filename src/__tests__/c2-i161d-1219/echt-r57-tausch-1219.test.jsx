@@ -10,11 +10,28 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach } from "vitest";
+
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { appStandMelden, _appStandLeeren } from "../../modules/v2/anschluss/appStand.js";
-import { A61, faulImTor, text, kopieMarken } from "../c2-echt-r-serie-1219/_buehne.jsx";
+// Copies locales (règle C1 07:44Z, COORD 08:08Z : _buehne.jsx charge lib/woche.js et lib/lohn.js) — texte identique à
+// c2-echt-r-serie-1219/_buehne.jsx:40-42, :51-52 (KOPIE_SPUR, text, kopieMarken).
+// Porte A61 vérifiée SUR LE TEXTE de components/FaulerBildschirm.jsx (le charger atteint la paie : fehlerKlartext → rechteKatalog →
+// roles.js → lohnKontoProfile.js, lohnEntscheide1111.js — kern/appFaul.js:3) : `faul` exporté (l.186) et déposé dans kern/appTor.js
+// (l.216 : appTorSetzen({ faul, h })). Même verdict que _buehne.jsx:29-31 (« function »), sans rien importer de l'app.
+const FAUL_SRC = fs.readFileSync(path.join(process.cwd(), "src/components/FaulerBildschirm.jsx"), "utf8");
+const A61 = { faul: /\nexport function faul\(/.test(FAUL_SRC) ? "function" : "fehlt" };
+const faulImTor = () => (/appTorSetzen\(\{ faul\b/.test(FAUL_SRC) ? "function" : "fehlt");
+const KOPIE_SPUR = ["data-v2-kopie", "alle Daten erfunden", "R-A", "R-B", "Mitarbeiter X", "Verstärkung Y", "14.12.2026, 18:00",
+  "Baustelle A", "Baustelle B", "Tor 5", "k-fakt", "k-prog", "k-s-", "Übung (fiktiv)", "(erfunden)", "Übungsannahme", "Gerechnet auf einer Kopie",
+  "data-v2-erfunden", "data-v2-simulation"];
+const text = (html) => html.replace(/<style[^]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/\s+/g, " ").trim();
+const kopieMarken = (html) => KOPIE_SPUR.filter((m) => html.includes(m));
+// Pathspecs de paie : copie exacte de docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs:15 (PAIE_AUSSCHLUSS), règle C1 07:44Z.
+const PAIE_AUSSCHLUSS = [":(exclude,glob)**/lohn*", ":(exclude,glob)**/lohnsaetze*", ":(exclude)src/modules/lohn", ":(exclude,glob)src/lib/lohn*",
+  ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js",
+  ":(exclude,glob)**/maLohnSicht.js"];
 import { LOHN } from "../c2-sans-kopie-1219/schluessel.js";
 import { tauschEchtLesen, V2_TAUSCH_ECHT, KEIN_RECHT, NICHT_GELESEN } from "../../modules/v2/ansicht/tausch/tauschEcht.js";
 import { TauschEcht } from "../../modules/v2/ansicht/tausch/TauschEcht.jsx";
@@ -83,7 +100,7 @@ describe("R57 · échange accepté, absent du plan — demandes réelles dépos�
       const s = szene({ k });
       expect(s.r).toEqual({ aus: true }); expect(s.html).toBe("");
     }
-    const importeure = execFileSync("git", ["grep", "--untracked", "-lE", "tauschEcht|TauschEcht", "--", "src", ":!*__tests__*", ":!*lohn*"], { encoding: "utf8" }).trim().split("\n").sort();
+    const importeure = execFileSync("git", ["grep", "--untracked", "-lE", "tauschEcht|TauschEcht", "--", "src", ":!*__tests__*", ...PAIE_AUSSCHLUSS], { encoding: "utf8" }).trim().split("\n").sort();
     expect(importeure).toEqual(["src/modules/v2/ansicht/tausch/TauschEcht.jsx", "src/modules/v2/ansicht/tausch/tauschEcht.js"]);
   });
   it("Mitarbeiter (et tout profil hors Einsatzleiter/Teamleiter/Chefin) : rien lu, aucun jour, aucun nom, la phrase « Keine Berechtigung »", () => {

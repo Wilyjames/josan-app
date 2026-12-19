@@ -11,10 +11,22 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
+
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
-import { A61, faulImTor, kopieMarken } from "../c2-echt-r-serie-1219/_buehne.jsx";
+// Copies locales (règle C1 07:44Z, COORD 08:08Z : _buehne.jsx charge lib/woche.js et lib/lohn.js) — texte identique à
+// c2-echt-r-serie-1219/_buehne.jsx:40-42, :51-52 (KOPIE_SPUR, text, kopieMarken).
+// Porte A61 vérifiée SUR LE TEXTE de components/FaulerBildschirm.jsx (le charger atteint la paie : fehlerKlartext → rechteKatalog →
+// roles.js → lohnKontoProfile.js, lohnEntscheide1111.js — kern/appFaul.js:3) : `faul` exporté (l.186) et déposé dans kern/appTor.js
+// (l.216 : appTorSetzen({ faul, h })). Même verdict que _buehne.jsx:29-31 (« function »), sans rien importer de l'app.
+const FAUL_SRC = fs.readFileSync(path.join(process.cwd(), "src/components/FaulerBildschirm.jsx"), "utf8");
+const A61 = { faul: /\nexport function faul\(/.test(FAUL_SRC) ? "function" : "fehlt" };
+const faulImTor = () => (/appTorSetzen\(\{ faul\b/.test(FAUL_SRC) ? "function" : "fehlt");
+const KOPIE_SPUR = ["data-v2-kopie", "alle Daten erfunden", "R-A", "R-B", "Mitarbeiter X", "Verstärkung Y", "14.12.2026, 18:00",
+  "Baustelle A", "Baustelle B", "Tor 5", "k-fakt", "k-prog", "k-s-", "Übung (fiktiv)", "(erfunden)", "Übungsannahme", "Gerechnet auf einer Kopie",
+  "data-v2-erfunden", "data-v2-simulation"];
+const kopieMarken = (html) => KOPIE_SPUR.filter((m) => html.includes(m));
 import { LOHN } from "../c2-sans-kopie-1219/schluessel.js";
 import { V2Ergebniskontrolle } from "../../modules/v2/ansicht/ergebnis/V2Ergebniskontrolle.jsx";
 import { ergebnisLesen, ergebnisEchtInhalt } from "../../modules/v2/ansicht/ergebnis/echt.js";
