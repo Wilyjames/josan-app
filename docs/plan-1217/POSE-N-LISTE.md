@@ -104,3 +104,4 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 92 | dossier A30 (glossaire corrigé + volet Begriffe, clé concept:v2_glossar_1219) | 9855818ce0 | DOSSIER | |
 | 93 | mz-schnell-n (groupe geteilt-mz, interrupteur build VITE_PERF_MZ_SCHNELL_1218) | 1629017257 (WIP, chiffres à venir) | MZ | |
 | 94 | c-lage-null (V2LageVoll.jsx:30 garde null) | 26298b1683 | C | |
+| 95 | c-fichen-2 (6 fiches complétées, docs) | ceb89c8169 | C | |
