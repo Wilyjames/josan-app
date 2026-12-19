@@ -944,3 +944,14 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/planspiel-keine-fakezahlen-quelle-1219 | 6e190c571a | HOTFIX sur l'ancienne prod → P-72 (à fusionner dans hotfix-final) |
 | reprise/c2-seul-echt-rouges-1219 | cfe1c7ea32 | LIVRER → P-73 (bancs + patchs besoins) |
 
+### §A-oublis-0700 (PROD=1ec2cda549, essai a2b2f83018) — 8 branches sans verdict
+| branche | sha | verdict |
+|---|---|---|
+| reprise/dossier-erfunden-1219 | b46fab2caa | P-74 |
+| reprise/planspiel2-gesten-fiche-1219 | 4d27a2a3ff | P-75 |
+| reprise/c-d5-final-1219 | e5cf0cac0f | P-76 |
+| reprise/mz-garde-a8-sanskopie-1219 | a774cc0da7 | P-77 |
+| reprise/c2-aus-octet-global-1219-tete3 | aa9eac507e | P-78 |
+| reprise/v2-r2-fix-1219 | c88bbb7330 | P-79 |
+| reprise/terrain-klick-r2-1219 | 7b01a6a932 | P-80 |
+| reprise/c2-seul-sicht-ma-nur-ich-tete-1219b | ba7bf41a33 | DÉJÀ DEDANS (diff vide avec l'essai) |
