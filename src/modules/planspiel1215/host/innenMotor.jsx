@@ -10,14 +10,15 @@
 // ============================================================
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { INNEN_SCHALTER, innenWas, innenLesen, innenMotorAn } from "./innen.js";
+import { INNEN_SCHALTER, innenWas, innenLesen, innenMotorAn, innenDomaeneAn } from "./innen.js";
 import { InnenSchicht } from "./innenSchicht.jsx";
 import { ansichtenVon } from "../../../lib/roles.js";
 // MONTAGES 1218 (host/montagen.js) : la Zentrale E6, les Quartiere E5, le tampon QUELLEN — chacun sous sa clé (AUS : rien)
 import { zentraleWas, zentraleAn, zentraleLesen, quartiereAn, quartiereLesen, quellenStempelAn, quellenZeiten } from "./montagen.js";
 import { stempelAusInnen } from "../../v2/quellen/stempel.js";
 import { QuellStempel } from "../../v2/quellen/QuellStempel.jsx";
-import { ZEIT_ART, ZEIT_NUR_LESEN } from "./zeit.js";   // ZEIT 1218 : les mots de la semaine choisie (zeit.js est déjà lu par appDaten.jsx)
+import { ZEIT_ART, ZEIT_NUR_LESEN, zeitVonMontag } from "./zeit.js";   // ZEIT 1218 : les mots de la semaine choisie (zeit.js est déjà lu par appDaten.jsx)
+import { kwGrenzen } from "../lesen/innen/kw.js";   // ABLÄUFE 1218 : la semaine qu'une vue demande (« 2026-W50 ») → son lundi
 
 // les lecteurs des vues montées, chargés à la première ouverture seulement (clés AUS : jamais chargés)
 export const MONTAGE_LESER = Object.freeze({
@@ -25,6 +26,8 @@ export const MONTAGE_LESER = Object.freeze({
     .then(([P, V, Z, G]) => ({ roh: P.pultRohLesen, schutz: V.schutzRegler, lesen: Z.lesenZentrale, gen: G.default || G })),
   quartiere: () => Promise.all([import("../../v2/anschluss/appStand.js"), import("../../v2/anschluss/echt.js"), import("../lesen/quartiere.js")])
     .then(([A, E, Q]) => ({ stand: A.appStand, laufen: E.lauf, montag: E.montagVon, lesen: Q.lesenQuartiere })),
+  // ABLÄUFE 1218 : l'intérieur d'un Ablauf lit les MÊMES lectures brutes que le Steuerpult (aucune porte neuve)
+  pult: () => import("./pupitre/pupitreDaten.js").then((P) => ({ roh: P.pultRohLesen })),
 });
 
 /** QUELLEN (concept:v2_quellen_1218) : un tampon par source de l'intérieur, sous sa ligne « Stand » ; clé AUS ou rien lu : null. */
@@ -41,6 +44,7 @@ export const QUELLE_WORT = Object.freeze({
   material: "Material", leitstand: "Leitstand", lager: "Lager", karte: "Schalter", fahrgemeinschaften: "Fahrgemeinschaften",
   fahrgemeinschaft: "Fahrgemeinschaft", auditmappen: "Auditmappen",
   ablaufStufen: "Stufen der Abläufe", selbststaendigkeit: "Selbstständigkeit", schutzRegler: "Schutzregler", auftraege: "Aufträge",
+  autopilotStufen: "Autopilot-Stufen", netzVerlauf: "Netz-Verlauf",   // ABLÄUFE 1218 (lesen/innen/ablauf.js QUELLEN)
 });
 export function quelleWort(k) {
   const t = txt(k); if (!t) return null;
@@ -90,7 +94,7 @@ const txt = (v) => (v == null ? "" : String(v).trim());
  *   une autre sorte (« fahrzeug:F1 ») → l'intérieur du domaine que la vue lui donne, l'objet marqué ({ filter: { element } }) ;
  *   sans domaine, ou un id de la ville → tel quel (la table dit s'il a un intérieur ; sinon « kein Inneres »). */
 // les domaines dont le lecteur ouvre UN objet (option ziel / ma) ; les autres rendent tout le domaine, l'objet y est marqué (filter)
-const MIT_ZIEL = new Set(["baustelle", "mitarbeiter", "profil"]);
+const MIT_ZIEL = new Set(["baustelle", "mitarbeiter", "profil", "ablauf"]);   // ABLÄUFE 1218 : « ablauf:<id> » (« Danach », liens du lecteur)
 export function refAus(ref, zielDomaene = null) {
   if (typeof ref !== "string") return ref;
   const t = ref.trim();
@@ -136,6 +140,16 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     if (typeof ref === "string" && /^[a-z]+:/.test(ref.trim())) { try { zd = (await zielTabelle()).zielDomaene || null; } catch { zd = null; } }
     let r = refAus(ref, zd);
     if (typeof r === "string") { const w = was(r); if (w && w.art === "kein") return { art: "kein", id: r, text: w.text }; r = w && w.art === "innen" ? w.ref : r; }
+    // ABLÄUFE 1218 : un Ablauf lit à l'ouverture les lectures brutes du Steuerpult (pultRohLesen : Stufen, Autopilot, Aufträge,
+    // Netz-Verlauf ; chacune peut tomber seule → « nicht gelesen ») ; hors « Jetzt » (ZEIT), rien de ce qui n'est lu QUE pour
+    // maintenant n'est passé (CV:937). Clé AUS : innenLesen rend « aus » sans rien lire.
+    if (r && typeof r === "object" && r.domaene === "ablauf" && innenDomaeneAn("ablauf", an)) {
+      let roh = null;
+      if (!(app.zeit && app.zeit.jetzt === false)) { try { const L = await montageLeser.pult(); roh = await L.roh({ profil }); } catch { roh = null; } }
+      const quellen = { ...(app._innenQ || {}) };
+      if (roh) for (const [k, v] of [["ablaufStufen", roh.ablaufStufen], ["autopilotStufen", roh.autopilot], ["auftraege", roh.auftraege], ["netzVerlauf", roh.netzVerlauf]]) if (v != null) quellen[k] = v;
+      return gelesenUm(await innenLesen(r, { profil, heute, quellen, kw: app._innenKw || null, an }));
+    }
     return innenLesen(r, { profil, heute, quellen: app._innenQ || {}, kw: app._innenKw || null, an });
   };
   const standZusatz = (modell) => {
@@ -151,9 +165,34 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     const z = app.zeit && app.zeit.jetzt === false ? app.zeit : null, w = z ? ZEIT_ART[z.art] : null;   // ZEIT 1218 (AUS : app.zeit absent → rien)
     return w ? <><style>{ZEIT_ZEILE_CSS}</style><p className="pli-zeit" role="status" data-art={z.art}><i aria-hidden="true">{w.zeichen}</i><b>{`${w.wort} · ${z.kw}`}</b><span>{ZEIT_NUR_LESEN}</span></p></> : null;
   };
+  // ABLÄUFE 1218 (H5, CV:937) : la semaine choisie dans l'intérieur d'un Ablauf est CELLE de la ville — PL.bauWoche (p8) : ZEIT AN,
+  // le Zeitregler, qui relit la couche ; sinon le curseur des Baustellen, puis la couche se relit au même niveau. Une semaine hors du
+  // Zeitregler (12 en arrière, 4 en avant) : rien ne bouge (jamais « Jetzt » par surprise).
+  const kwSetzen = (kw) => {
+    const g = kwGrenzen(kw); if (!g) return;
+    const PL = typeof window !== "undefined" ? window.PL : null;
+    if (app.zeit) {
+      if (zeitVonMontag(g.von, heute) == null) return;
+      try { if (PL && typeof PL.bauWoche === "function") PL.bauWoche(g.von); else if (typeof app.zeitMontag === "function") app.zeitMontag(g.von); } catch { /* ville quittée */ }
+      return;
+    }
+    try { if (PL && typeof PL.bauWoche === "function") PL.bauWoche(g.von); } catch { /* ville quittée */ }
+    app._innenKw = g.von; neu();
+  };
+  // ABLÄUFE 1218 : la vue d'un Ablauf reçoit de l'hôte onKw (le curseur de la ville) et onAblauf (l'Ablauf suivant, un niveau de plus
+  // dans la pile : « ablauf:<id> ») ; les autres vues telles quelles
+  const MIT_KW = new WeakMap();
+  const ansichtMit = async (domaene) => {
+    const A = await ansichtLaden(domaene);
+    if (domaene !== "ablauf" || typeof A !== "function") return A;
+    if (!MIT_KW.has(A)) MIT_KW.set(A, function AblaufMitWoche(p) {
+      return <A {...p} onKw={kwSetzen} onAblauf={(id) => { if (typeof p.onZiel === "function" && txt(id)) p.onZiel(`ablauf:${txt(id)}`); }} />;
+    });
+    return MIT_KW.get(A);
+  };
   const malen = () => {
     const s = app._innenSchicht; if (!s) return;
-    s.wurzel.render(<InnenSchicht {...s.props} lesen={lesen} ansichtLaden={ansichtLaden} standZusatz={standZusatz} kopfZeile={zeitZeile()} />);
+    s.wurzel.render(<InnenSchicht {...s.props} lesen={lesen} ansichtLaden={ansichtMit} standZusatz={standZusatz} kopfZeile={zeitZeile()} />);
   };
   const schliessen = () => {
     const s = app._innenSchicht; app._innenSchicht = null;
@@ -167,8 +206,9 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     app._innenKw = txt(kw) || null;
     let wurzel; try { wurzel = wurzelBauen(el); } catch { return false; }
     const zentrale = w.ref && typeof w.ref === "object" && w.ref.domaene === "zentrale";   // MONTAGES · E6 : le fil « Stadt › Autopilot »
+    const ablauf = w.ref && typeof w.ref === "object" && w.ref.domaene === "ablauf";   // ABLÄUFE 1218 : lecture seule, la ville n'a pas de fiche « ablauf.* » à régler
     app._innenSchicht = { wurzel, props: { start: w.ref, startTitel: zentrale ? "Autopilot" : txt(titel) || null, viertel: zentrale ? null : txt(viertel) || null, thema: "dunkel", stand: 0,
-      zu: () => { schliessen(); if (zu) zu(); }, einstellen: einstellen ? () => { schliessen(); einstellen(); } : null } };
+      zu: () => { schliessen(); if (zu) zu(); }, einstellen: einstellen && !ablauf ? () => { schliessen(); einstellen(); } : null } };
     malen();
     return true;
   };

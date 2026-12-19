@@ -38,6 +38,9 @@ export function innenMotorAn(an = schalterAn) {
 
 /** La clé de chaque intérieur, littérale (le manifeste des clés la lit ; le banc la compare à celle que le lecteur exporte). */
 export const INNEN_SCHALTER = Object.freeze({
+  // ABLÄUFE 1218 : l'intérieur de chacun des 700 Abläufe (PLANSPIEL-2, lesen/innen/ablauf.js) — hors de la table : un id
+  // « ablauf.<id 1217> » (la Liste) ou un lien « ablauf:<id> » (« Danach ») l'ouvre ; sa clé est celle que le lecteur exporte
+  ablauf: "planspiel:ablauf_innen_1218",
   antraege: "planspiel:innen_antraege_1218",
   baustelle: "planspiel:innen_baustelle_1218",
   berichte: "planspiel:innen_berichte_1218",
@@ -60,6 +63,7 @@ export const INNEN_SCHALTER = Object.freeze({
 
 /** Le module de chaque intérieur, chargé à la première ouverture (un morceau à part : la ville d'aujourd'hui n'en charge aucun). */
 export const INNEN_MODULE = Object.freeze({
+  ablauf: () => import("../lesen/innen/ablauf.js"),
   antraege: () => import("../lesen/innen/antraege.js"),
   baustelle: () => import("../lesen/innen/baustelle.js"),
   berichte: () => import("../lesen/innen/berichte.js"),
@@ -188,6 +192,10 @@ export function innenWas(id, { an = schalterAn, tabelle = ZUORDNUNG, appBaustell
     const ziel = idx ? idx(name) : null;
     return ziel ? { art: "innen", ref: { domaene: "baustelle", ziel } } : null;
   }
+  // ABLÄUFE 1218 : « ablauf.<id 1217> » (PL_SEITE.innen, la Liste) → l'intérieur de CET Ablauf ; un id hors du catalogue, le lecteur
+  // le dit (« Ablauf nicht im Katalog. »), rien d'inventé. Clé AUS : null, comme hier (la table n'a aucun élément « ablauf.* »).
+  const ab = /^ablauf\.(.+)$/.exec(s);
+  if (ab) return innenDomaeneAn("ablauf", an) ? { art: "innen", ref: { domaene: "ablauf", ziel: ab[1] } } : null;
   const e = innenEintrag(s, tabelle);
   if (!e) return null;
   if (e.art === "kein") return { art: "kein", text: e.text };
