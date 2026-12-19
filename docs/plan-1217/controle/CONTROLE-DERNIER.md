@@ -1,38 +1,33 @@
-# CONTRÔLE STRICT 2026-12-19T13:45Z — prod 1aa1542ff2 — essai 7da7d5fbde
+# CONTRÔLE STRICT 2026-12-19T14:45Z — prod 8e93ce46ac — essai b4a16872f1
 
-**Compteurs** : A1=7 · A2=14 · B1=125 · B2=101 · B3=1976 · C1=0 · C2=0 · C3=0 · C4=136 · D=0
+**Compteurs** : A1=1 · A2=12 · B1=149 · B2=113 · B3=2004 · C1=0 · C2=0 · C3=0 · C4=135 · D=0
 
 Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dans la ronde (REGISTRE-ZERO-OUBLI.tsv : branche, sha, verdict, par, heure).
 
-### A1. BRANCHES SANS VERDICT (ni prod, ni essai, contenu absent de l'essai) — 7
-- c3/rouges-garde-1219 baa629245d (+4)
-- c-paie-scripts-1219e 682149c094 (+4)
-- fusion-prod-essai-2-1219 fce39f50ca (+53)
-- hotfix-planspiel-schnell-1219-prod 5c9305df8f (+58)
-- mz-chunks-1219 b1b1d19db2 (+51)
-- p-saeubern-spaet-1219 1cf5968ca9 (+54)
-- selbst-a6-c2-1219 c78cfb7f0f (+1589)
+### A1. BRANCHES SANS VERDICT (ni prod, ni essai, contenu absent de l'essai) — 1
+- planspiel-saeubern-prod-1219-c2 e6db36e240 (+8)
 
-### A2. VERDICTS PÉRIMÉS (la branche a bougé après son verdict) — 14
+### A2. VERDICTS PÉRIMÉS (la branche a bougé après son verdict) — 12
+- c3/c2-recup-1219 c6891a9984 (+42) — verdict écrit pour un autre sha
 - c3/croisement-bestand-r48-1219 36e0608add (+17) — verdict écrit pour un autre sha
-- c3/croisement-r9-r4-1219 528b328c7e (+11) — verdict écrit pour un autre sha
-- c3/dossier-audit-3-1219 0768c29bff (+34) — verdict écrit pour un autre sha
-- c3/lernen-ecran-1219 e01261087b (+12) — verdict écrit pour un autre sha
-- c3/n91-euro-1219 efbd276405 (+2) — verdict écrit pour un autre sha
-- c3/ohne-id-null-1219 4b138b8746 (+6) — verdict écrit pour un autre sha
+- c3/dossier-audit-3-1219 754a12c82b (+4) — verdict écrit pour un autre sha
+- c3/r3-quellen-zeit-1219 2410fdb56d (+7) — verdict écrit pour un autre sha
+- c3/r3-reste-1219 f98187fbf0 (+10) — verdict écrit pour un autre sha
 - c3/rebase-c2-seul-403-relance-n2-1219 8033992fb6 (+4) — verdict écrit pour un autre sha
 - c3/rebase-p-planspiel-blatt-layout-1219 3484ee9219 (+3) — verdict écrit pour un autre sha
-- c3/team-ecran-1219 0a26dc30e9 (+9) — verdict écrit pour un autre sha
-- c-paie-scripts-1219d a37538a667 (+3) — verdict écrit pour un autre sha
-- c3-r40-team-unterkunft-1219 9d2d333d18 (+6) — verdict écrit pour un autre sha
-- hotfix-planspiel-schnell-1219 af840577e4 (+58) — verdict écrit pour un autre sha
-- v2-r2-cibles-1219 c041a267cd (+44) — verdict écrit pour un autre sha
-- zwilling-vorrang-1219 4fefd5917e (+51) — verdict écrit pour un autre sha
+- c3-r40-team-unterkunft-1219 9d2d333d18 (+5) — verdict écrit pour un autre sha
+- mz-chunks-1219 b1b1d19db2 (+1) — verdict écrit pour un autre sha
+- p-saeubern-spaet-1219 1cf5968ca9 (+1) — verdict écrit pour un autre sha
+- selbst-a6-c2-1219 c78cfb7f0f (+1589) — verdict écrit pour un autre sha
+- zwilling-vorrang-1219 4fefd5917e (+1) — verdict écrit pour un autre sha
 
-### B1. PRÊT ANNONCÉS NI DANS L'ESSAI NI DANS LA PROD — 125
+### B1. PRÊT ANNONCÉS NI DANS L'ESSAI NI DANS LA PROD — 149
 - 000c606cb5 K-LERNEN-ECRAN · pilot/plan.js : clé r9 concept:v2_lernen_1219 (fiche sans ligne du plan → pilot-173
-- 0a9b80f319 perf:planspiel_ouverture_1219 (AUS) sur hotfix-planspiel-1219 0dcde1d995 — la ville SVG affichée ava
+- 01ef4407af Merge essai caf66bc093 dans c3/croisement-r9-r4-1219 (ordre COORD3 13:55Z) : les 10 fiches docs/scha
+- 0768c29bff K-DOSSIER-AUDIT-3 : DispoChatFaeden.jsx rendu tel quel (garde ma-chat-sprache-ui ⑥ « Team DISPO non 
+- 0a26dc30e9 Merge K-R40 9d2d333d18 into c3/team-ecran-1219 : la clé team_unterkunft_1219 garde sa SEULE ligne pl
 - 0d9e287f66 K-R40 · REFUS K-REVUE corrigé : source non lue → null et « nicht gelesen », jamais 0
+- 0e11dd01ad N91-EURO : clé hors LECTEUR c2 (retour à la base) ; or = parent du commit d'ajout de euro1219.js, NO
 - 0f41f00436 K-LERNEN-ECRAN · schalterManifest.json = version de l'essai 95f36ee9b1 (règle 12:00Z ; manifest à ré
 - 11786f911d K-RECETTE60 : garde paie /lohn/i n'importe où dans le chemin (même défaut que le refus A3), registre
 - 147aaf1327 K-TEAM-ECRAN : clés team_ecran_1219 et team_unterkunft_1219 dans pilot/plan.js (pilot-173-174 ①)
@@ -44,10 +39,15 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - 1e65ffdb75 c3 szenarien-echt : dates TT.MM.JJJJ sur l'écran (formateur local mitJahr), segmentText partagé inch
 - 1f42ff187d croisement r6×r8 : r8-ansicht sans sha figé (SELBST_KOMPLEMENTE) ; réserve A6 — chaque ligne changée
 - 1fbb84469f K-RECETTE60 · registre rejoué sur l'essai 8e293b7b21 (+ c3/fiches-1219) ; rouges de ROUGES-ESSAI-121
+- 225123b4ff perf:planspiel_saeubern_spaet_1219 (hotfix prod) — reprise du WIP de P + nettoyage au repos après l'
+- 25ea481bd2 K-CROISEMENT-R48-TEAM v2 : fusion c3/team-ecran-1219 @0a26dc30e9 dans r48-dw @743f252a5f
+- 2631a1a596 K-C2-TRANCHER (ordre n°25) : les 29 lignes « À TRANCHER C2 » de SELBST — 29 REMPLACÉE, 0 RÉCUPÉRÉE (
+- 273b18d2f8 c3 K-TEILBAR-REGEL : Teilbarkeit « zu prüfen » au lieu d'un « unteilbar » silencieux (clé AUS fix:v2
 - 28493d3073 K-BESTAND-NULL : un stock inconnu reste inconnu, jamais 0 (concept:v2_bestand_ungelesen_1219, AUS)
 - 287a587624 K-KRISE-ECHT (relecture K-ROUGES-A) : un profil non bureau ne voit rien, clé AN
 - 2a5dd0e412 K-CROISEMENT-R48-TEAM : les 2 clés manquantes dans pilot/plan.js (pilot-173-174 ① rouge dès la base 
 - 2b0e5092dc K-R40 · concept:v2_team_unterkunft_1219 (AUS) — dates communes de l'équipe entière + logement person
+- 2b69618f23 N91-EURO : fix:n91_euro_1219 (AUS) — formateur v2 « 480,00 € », fiche, banc (AUS octet + AN + contre
 - 3022c3a0a0 Merge commit '7c56e9359d' into c3/info-wert-echt-1219
 - 30f6256a3f K-DOSSIER-AUDIT-3 : fix:dossier_audit_3_1219 (AUS) — Posteingang, Dispo-Faden, Datencenter-Dossiers,
 - 37b58d685f c3/z1-josan-1219 : fichenIndex.json et schalterManifest.json remis a la base 2b0364e542 (scripts int
@@ -55,19 +55,24 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - 3e52b4cb25 I151b suite : contre-épreuve des patchs ABANDONNÉS sur n (gegenprobe/ : sqln-01…05, 07, sql-06 + inv
 - 3edf34cb46 K-RECETTE60 · heure réelle des bancs (11:25:59–11:45:41 UTC, relevé date -u) — refus K-REVUE : l'anc
 - 41f9e4dd48 K-ROUGES-ESSAI-B : gedaechtnis/voreinstellung-1219 — git grep en argv (sans shell) : les pathspecs e
+- 461a279e92 gedaechtnis reinheit : le balayage de src écarte /lohn/i sur le chemin entier AVANT lecture ou stat 
 - 472c22db0e A5 : fichenIndex.json et schalterManifest.json remis à la version de la base (essai 95f36ee9b1) — rè
 - 48dfc89bb4 Merge remote-tracking branch 'origin/reprise/pose-1218-n-essai' into reprise/c3-r3-quellen-zeit-1219
 - 4daf10b3a1 I170c : besoins/I170c — 4 bancs Planspiel de la prod prouvables sous paie-garde.wache (patchs C1 : _
 - 4f72742d33 K-R3-RESTE banc ④ (refus A9) : profil avec darf.plan sans darf.antraege, sans return ; contre-épreuv
 - 4f863e8443 K-MESSEN-ECHT : fichenIndex.json et schalterManifest.json comme dans l'essai 06bea5e1ad (règle 12:11
+- 4f8dfe0a98 K-BANCS-ATTRAPE : bancs qui lisaient la paie filtrés par le NOM (/lohn/i), scripts interdits = NON P
 - 4ff4bea1d1 A8 (compte 3) : c2-bancs-uniques (I90) posé sur l'essai 8e293b7b21 — gardes liste-karte (+11), tafel
 - 506f9214f9 K-KRISE-ECHT : la clé concept:v2_krise_echt_1219 dans pilot/plan.js (banc pilot-173-174 : chaque fic
 - 530547d56f Merge remote-tracking branch 'origin/c3/lage-1219' into c3/experte-codes-1219
 - 54208f4412 c3/fragilitaet-doppel-1219 : le constat ne rend jamais un anzeige qui est l'id (personne sans Kuerze
 - 5503136bcb K-AUSF-ECHT (C3) : banc PGlite de l'écran d'exécution sur des dossiers RÉELLEMENT stockés — Ja / Nei
+- 552a36ae5a Merge remote-tracking branch 'origin/reprise/pose-1218-m' into reprise/c2-kontinuitaet-experte-1219
 - 56b20ac296 K-R4 · nom d'un compte bureau sans fiche Mitarbeiter : le nom du compte de Team (même clé AUS concep
 - 5863d2ec72 A7 ordre n°17 : I161g mz/01 hors du fichier épinglé V2MeinZwilling.jsx (fix:v2_mz_rechte_ungelesen_1
 - 587c42980f K-LERNEN-ECRAN · lernen-1219 ⑥ : pilot/plan.js dans la liste fermée (clé nommée dans le plan, aucune
+- 5945bd6608 t04-porte-kraftstoff : réserve A3 — l'effacement `objekt: "maNachtraeglichRepository"` vaut SEULEMEN
+- 5b5eb1543f K-ROUGES-C-SUITE : balayages de src écartent /lohn/i sur le chemin entier AVANT lecture ou stat (2 e
 - 5bb8f167b0 K-ROUGES-ESSAI-A : lint no-sparse-arrays prognose-echt-1219 l.214 ([, ""] → [null, ""], même sens)
 - 5c3f42fab5 K-CROISEMENT r48 × dossier-warum : référence ④ d'EchtAnsicht = base + compléments connus (K-R48, K-D
 - 5c7cddb631 K-LN-RUECKLAUF : règles COORD3 12:11Z et 12:13Z — banc PGlite remplacé par un banc statique du SQL (
@@ -87,13 +92,14 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - 743f252a5f K-CROISEMENT r48 × dossier-warum · pilot/plan.js : concept:v2_bestand_gemeinsam_1219, ligne copiée à
 - 75f3497637 A5 oublis.mjs : exclusion ':(exclude,icase,glob)**/lohn/**' (règle paie COORD2 11:42Z) ; banc 6/6 UT
 - 765e40b5bd I170 C2-FICHES-BRANCHES : ligne concept:v2_lektion_revision_1219 dans pilot/plan.js (Referenz, MOTOR
+- 77c1915bed K-WELT-OHNE-PAIE : describes vides → NON PROUVÉ ; bancs sans changement restaurés
 - 7a01562647 K-CROISEMENT r9 × r4 · pilot/plan.js : concept:v2_lernen_1219 (fiche r9 sans ligne du plan), copiée 
 - 7a30bd8864 A5 K-PREUVES-LIGNES (ordre COORD2 n°2) : preuves recalées sur l'essai e47cec2c41 après fusion prod→e
 - 7a326d0950 Merge remote-tracking branch 'origin/reprise/pose-1218-n-essai' into c3/rouges-essai-b-1219
 - 7b9dc25b17 I171b : index-chaine-h §6 — tête bougée pendant le lot (d3e69bbf24) : 26/37 branches dedans, mesure 
+- 7bcfa4d13e K-WELT-OHNE-PAIE : garde statique filtre istPaie || /lohn/i sur le chemin entier
 - 7bd6a82896 K-VEROEFF-ENTWURF banc ① : plan.js admis seulement à +1 ligne (concept:v2_entwurf_1219), 0 retirée
 - 7c56e9359d K-INFO-WERT : ligne concept:v2_info_wert_1219 dans pilot/plan.js (vorbereitung, MOTOR)
-- 7f25f49416 A5 (COMPTE 3) : garde-fou ZÉRO OUBLI scripts/c3-oublis/oublis.mjs + banc (6/6 UTC+Berlin sous survei
 - 8033992fb6 A7 403-relance-n2 : fiche concept-v2-lektion-revision-1219 conforme (titre en `clé`, rubrique Standa
 - 81926a4ec1 K-LERNEN-ECRAN · fichenIndex.json = version de l'essai 95f36ee9b1 (règle 12:11Z ; fichenIndex ET sch
 - 81e4dfe8cd K-LAGE : plus de code v2· en texte dans les lignes d'Einsatz et l'en-tête du volet (sous concept:v2_
@@ -102,6 +108,7 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - 87e8871784 K-MESSEN-ECHT : plus rien du domaine lohn (ni lu, ni compté) — migration, lecteur, écran, fiche, ban
 - 89fa5d608a Merge branch 'c3/fiches-1219' of https://github.com/Wilyjames/josan-app into c3/r5-domaenen-1219
 - 8a834c1460 fiches-3 : zwilling-suite/audit-zwilling → Empfehlung: aus (Entscheidung Chef) ; GEWOLLT_AUS (events
+- 8ee845e784 K-WELT-OHNE-PAIE : todo visibles, garde statique, namen.json filtré
 - 9003fde0a3 REBASE-V2-EINSTELLUNG : garde LOHN_SEGMENT = /lohn/i (lohn au milieu du nom) + cas x-lohn-y.md / bLo
 - 90c1e68a62 I162b A61-FINAL (tête 7f29601cca) : 169 bancs (165 I162b + 12 À FAIRE I146b) sous sonde porte + surv
 - 91b88816aa K-DOSSIER-WARUM : fiche concept-v2-dossier-warum-1219, index des fiches régénéré (script gardé de C,
@@ -113,19 +120,25 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - 9f04589fa1 K-LAGE : _montagesFremd.js régénéré (scripts/c2-montages-fremd.mjs, autorisé) ; fichenIndex.json et 
 - a33861a63f K-MESSEN-ECHT : concept:v2_messen_echt_1219 dans le plan de pilote (phase vergleich, Leitung, à côté
 - a376d982b7 Merge commit 'fe442bc096' into c3/train-essai-1
+- a4e20f81d1 K-ROUGES-ESSAI-B (A3, règle 13:58Z) : messung-alles l.207, le commentaire ne nomme plus le script de
 - a87a4ea729 K-STEUERUNG-ECHT : fichenIndex.json remis à la version de la base 897a8647e2 (règle COORD3 12:11Z : 
 - ab6c20a92c Merge c3/r4-signale-1219@64aced8c88 dans c3/croisement-r9-r4-1219 — liste NACH : union triée (680000
 - abcba37af5 K-DOCS-OUBLIES (COMPTE 3, A1) : docs, outils et bancs oubliés posés sur l'essai e47cec2c41
 - ad48b2cbe1 K-RELEVES banc ① (refus A9 12:41Z) : plus de diff contre un sha figé — fichiers du lot, ligne plan.j
 - ad6b40e240 K-R48 : stock commun à tous les chantiers (concept:v2_bestand_gemeinsam_1219, AUS)
 - ad85c83f46 K-VEROEFF-ENTWURF banc ① (refus A9 12:41Z) : plus de diff contre un sha figé — fichiers du lot, lign
+- ae4bebcace c3 K-INFO-WERT-ECHT : refus léger K-REVUE-2 — parcours ⑤ avec les 2 exceptions 13:18Z par égalité ex
+- aeeb7d67a9 K-ROUGES-GARDE ordre n°28 : st12b-schalter-schluessel et s01-quellen-register NON PROUVÉ ; 3 autres 
+- af840577e4 Merge commit '1aa1542ff22f876c1ddd702a938dc12f115826b5' into reprise/hotfix-planspiel-schnell-1219
 - b611210384 K-ROUGES-C remarque A6 : « Kosten in € » illisible vide kosten (""), comme l'ancien type=number ; co
 - b642b0410c A8 (compte 3) : af-03 — patch compte 2 I120b n° 03 (dossierVerlauf, concept:v2_audit_14_15_1219 AUS)
 - b6709e20c4 K-R5 correctif : _montagesFremd.js régénéré par scripts/c2-montages-fremd.mjs (les lignes de Quellen
+- b76dd3973a K-BANCS-ATTRAPE (reprise K-ROUGES-C-SUITE) : 3 points bloquants A4
 - b7f00c3c0c Merge remote-tracking branch 'origin/c3/fiches-1219' into reprise/c3-r8-ueberwachung-1219
 - b841ab01ee K-DOSSIER-WARUM : relais dans useDossierWarum.jsx, feuille dans stil.js (eslint propre sur le lot)
 - ba3063dc76 K-DOCS-OUBLIES + A3 : AUDIT-FINAL-RESTE.md (c2-audit-final-reste@eb48733dba, doc seul)
 - bbf4b836d4 Merge remote-tracking branch 'origin/reprise/pose-1218-n-essai' into c3/train-essai-2
+- bdda15cf09 vergleich-ng-1219 : gold et juge recalés sur la prod R2 (97862c5632 textes, c88bbb7330 nichtGeprueft
 - bfb78c03a6 K-R8 (C3) : bloc du pouls déplacé sous _zustandZuruecksetzen — la ligne 156 (zwilling_fakten_melden,
 - c0beb6bd91 K-R55-ANCRES · preuves fichier:ligne recalées sur l'essai 2b0364e542 (R55 rouge → vert)
 - c24904d6e1 V2 · vérification après prod R2 (ordre COORD) : node scripts/nachprod-r2/nachprod-r2.mjs --prod <sha
@@ -149,19 +162,25 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - deef18cbbe K-LN-RUECKLAUF : ligne concept:v2_ln_ruecklauf_1219 dans pilot/plan.js (vorbereitung, MOTOR) ; réser
 - e031bde672 Merge commit '9da1d10938' into c3/train-essai-3
 - e3604650b8 K-ROUGES-ESSAI-B : messung-alles-1213 schalter_fiche — actualité du manifeste prouvée par le script 
+- e3aba14c0c Merge essai caf66bc093 dans c3/lernen-ecran-1219 (ordre COORD3 13:55Z) : les 10 fiches docs/schalter
 - edf23fd2da K-RELEVES banc ① (refus A9) : plan.js admis seulement à +1 ligne (concept:v2_ablesung_diff_1219), 0 
+- efbd276405 N91-EURO : fiche en tirets, c2-cles-2bis (liste fermée +1), or calculé à l'exécution (plus de fichie
 - f03b78a5da K-FICHES phase 3 · titre « # `<clé>` — … » pour 59 clés de l'index (50 fiches retitrées, 9 fiches ne
 - f05f4bc6e6 K-Q6 · Q6 corrigé dans le Regler en service, clé fix:v2_q6_korrelation_1219 (AUS)
+- fa126027cb K-CROISEMENT-R48-TEAM v2 : fusion c3/croisement-bestand-r48-1219 @36e0608add (méthode sans sha)
 - fc1e3f9280 pilot-173-174 ① : clé(s) du lot ajoutée(s) à SCHLUESSEL (phase vorbereitung)
 - fe0c0c6f52 C3 docs-bancs-oublis-2 : retrait du patch I161g mz/01 (V2MeinZwilling.jsx épinglé, BLOQUÉ, décision 
 - fe442bc096 K-R5b (compte 3) : identité des moyens par Schicht, filtre par profil, V1 Unterkunft avec lits — sou
 
-### B2. VERDICT « LIVRER » PAS ENCORE DANS L'ESSAI — 101
+### B2. VERDICT « LIVRER » PAS ENCORE DANS L'ESSAI — 113
 - c3/ausf-echt-1219 5503136bcb (+13)
+- c3/bancs-attrape-1219 b76dd3973a (+2)
 - c3/bestand-null-1219 8fd2bf99ed (+6)
+- c3/c2-trancher-1219 2631a1a596 (+1)
 - c3/croisement-r48-dw-1219 743f252a5f (+10)
+- c3/croisement-r48-team-v2-1219 fa126027cb (+24)
 - c3/croisement-r6-r8-1219 1f42ff187d (+12)
-- c3/docs-bancs-oublis-1219 92e4397d63 (+9)
+- c3/docs-bancs-oublis-1219 ad469bf587 (+10)
 - c3/docs-bancs-oublis-2-1219 fe0c0c6f52 (+2)
 - c3/dossier-warum-1219 b841ab01ee (+4)
 - c3/experte-codes-1219 530547d56f (+7)
@@ -175,12 +194,16 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - c3/lage-1219 d3a156a007 (+8)
 - c3/ln-ruecklauf-1219 deef18cbbe (+4)
 - c3/messen-echt-1219 85c21c9239 (+11)
-- c3/mz01-hors-epingle-1219 76644a4c1d (+4)
-- c3/oublis-outil-1219 a3207f19bd (+5)
+- c3/montages-c2-durci-1219 77b2b62868 (+2)
+- c3/mz01-hors-epingle-1219 a112185a77 (+5)
+- c3/n91-euro-1219 0e11dd01ad (+3)
+- c3/ohne-id-null-1219 33a71cb076 (+7)
+- c3/oublis-outil-1219 a3207f19bd (+4)
+- c3/planspiel-saeubern-1219 978b4858d2 (+1)
+- c3/planspiel-saeubern-prod-1219 225123b4ff (+2)
 - c3/q6-1219 f03b78a5da (+3)
-- c3/r3-reste-1219 4f72742d33 (+9)
 - c3/r30-r33-pglite-1219 9d29b54655 (+1)
-- c3/r40-team-unterkunft-1219 9d2d333d18 (+6)
+- c3/r40-team-unterkunft-1219 9d2d333d18 (+5)
 - c3/r48-bestand-1219 cb0bc87c6d (+3)
 - c3/r5-domaenen-1219 505eca3ef8 (+9)
 - c3/r55-ancres-1219 c0beb6bd91 (+1)
@@ -203,13 +226,20 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - c3/recette60-1219 11786f911d (+7)
 - c3/releves-1219 ad48b2cbe1 (+6)
 - c3/rouges-essai-a-1219 5bb8f167b0 (+4)
-- c3/rouges-essai-b-1219 f6554d4474 (+13)
+- c3/rouges-essai-b-1219 a4e20f81d1 (+14)
 - c3/rouges-essai-c-1219 5b5eb1543f (+6)
+- c3/rouges-essai-d-1219 9c2a7262fe (+1)
+- c3/rouges-essai-d2-1219 5945bd6608 (+3)
+- c3/rouges-garde-1219 aeeb7d67a9 (+2)
 - c3/steuerung-echt-1219 a87a4ea729 (+4)
 - c3/szenarien-echt-1219 1e65ffdb75 (+7)
+- c3/team-ecran-1219 0a26dc30e9 (+8)
 - c3/terrain-bancs-1219 c3019231b5 (+1)
-- c3/train-essai-3 e031bde672 (+19)
+- c3/train-essai-3 e031bde672 (+17)
+- c3/verdicts-a9-1219 d83a5fb46d (+1599)
+- c3/vergleich-ng-1219 7f888f3662 (+2)
 - c3/veroeff-entwurf-1219 ad85c83f46 (+4)
+- c3/welt-ohne-paie-1219 7bcfa4d13e (+6)
 - c3/z1-josan-1219 37b58d685f (+2)
 - c2-audit-final-reste-1219 eb48733dba (+3)
 - c2-b21-1219 a323c31add (+1)
@@ -248,22 +278,20 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - c2-seul-wochen-ordnung-1219b 5d6a3e7612 (+1)
 - c2-seul-zugang-parse-1219 8e8ca85ed3 (+1)
 - c3-dossier-warum-1219 b841ab01ee (+4)
-- c3-oublis-outil-1219 7f25f49416 (+1)
 - c3-q6-1219 f05f4bc6e6 (+1)
 - c3-r3-quellen-zeit-1219 d73380cd49 (+1)
 - c3-r48-bestand-1219 ad6b40e240 (+1)
+- c3-r5-domaenen-1219 2f2ebfb35d (+1)
 - c3-recette60-1219 62ba299812 (+1)
-- dossier-audit-1219 a7e760f406 (+19)
-- p-planspiel-blatt-layout-1219 b47d36e306 (+1)
 - planspiel2-hotfix-final-1219 0fb6eacd32 (+2)
 - terrain-klick-r2-1219 1821246d4b (+2)
 - v2-raccord-ma-recette-1218 70b925367d (+3)
 
-### B3. PASSAGE ESSAI → PROD : l'essai a 1976 commits que la prod n'a pas ; la prod a 104 commits que l'essai n'a pas (doit être 0 avant la pose n)
+### B3. PASSAGE ESSAI → PROD : l'essai a 2004 commits que la prod n'a pas ; la prod a 11 commits que l'essai n'a pas (doit être 0 avant la pose n)
 
 ### C. CLÉS — NON CONTRÔLÉ (pas de lecture base)
 
-### C4. CLÉS « Empfehlung: an » SEULEMENT DANS L'ESSAI (attendent la pose n) — 136
+### C4. CLÉS « Empfehlung: an » SEULEMENT DANS L'ESSAI (attendent la pose n) — 135
 - concept:v2_abwaegung_rang_1219
 - concept:v2_antwort_1219
 - concept:v2_arbeit_1219
@@ -388,7 +416,6 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - hotfix:ecran_std_1219
 - ma:heute_block_1219
 - ma:sicht_nur_ich_1219
-- perf:planspiel_vorladen_1219
 - perf:start_schlank_1218
 - planspiel:audit_1218
 - planspiel:liste_1218
