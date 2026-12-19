@@ -22,6 +22,7 @@ const torGesten = () => appTorTeil("vernetzungGesten");   // déposés par lib/v
 import { dossierSpeichern, dossierLesen, entscheiden, vorpruefen, vorpruefungAn, neuPruefenText } from "../../dossier/speicher.js";
 import { anlegenAn, ANLEGEN_RECHT } from "./schalter.js";
 import { dossierBauen, gestenWahl, versionenAus, grundText, WIRKUNG_TEXT, MAX_OPTIONEN } from "./modell.js";
+import { dossierVerlauf } from "./dossierVerlauf.js";   // I120b n° 03 (14-13, 14-18) : versions et conflit, lecture seule, clé concept:v2_audit_14_15_1219
 
 // La feuille de l'écran, posée en <style> avec lui seulement (clé AUS : rien de plus dans le DOM). rem seulement.
 const CSS = ".v2a-form{display:flex;flex-direction:column;gap:.5rem;min-width:0}.v2a-form label{display:flex;flex-direction:column;gap:.25rem;min-width:0}"
@@ -70,6 +71,15 @@ export function entscheidungDazu(karte = undefined, recht = appHatRecht, buero =
   return darf ? <EntscheidungAnlegen karte={karte} /> : null;
 }
 
+/** I120b n° 03 : le bloc de lecture d'un dossier (versions, conflit) ; clé AUS → null (la ligne est identique). */
+function verlaufBlock(d, pruefung, karte) {
+  const v = dossierVerlauf(d, pruefung, karte);
+  if (!v) return null;
+  const zeilen = [...(v.varianten ? v.varianten.map((x) => x.text) : [v.variantenText]), v.konflikt.text,
+    ...v.konflikt.zeilen.map((k) => `${k.text} ${tt("Alternative")}: ${k.alternative}`)];
+  return <div data-v2a="verlauf">{zeilen.map((t, i) => <p key={i} className="zp-zeile-meta">{t}</p>)}</div>;
+}
+
 const leer = () => ({ objekt: "", optionen: [{ name: "", geste: null }, { name: "", geste: null }] });
 
 export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined }) {
@@ -78,6 +88,7 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
   const [meldung, setMeldung] = useState(null);
   const [pruefung, setPruefung] = useState({});   // id → phrase de la pré-vérification
   const [laeuft, setLaeuft] = useState(false);
+  const [befund, setBefund] = useState({});   // id → rendu brut de la pré-vérification (I120b, lu seulement par verlaufBlock)
   const wahl = gestenWahl(dienste.gesten());
   const g7 = vorpruefungAn(karte);
   const lesen = async () => {
@@ -102,6 +113,7 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
   const neuPruefen = (d) => tun(async () => {
     const v = await vorpruefen(d, { relesen, rpc: dienste.rpc, karte, buero: dienste.buero, bueroProfile: dienste.bueroProfile });
     setPruefung((p) => ({ ...p, [d.id]: v.lief && v.gueltig ? "Quellen unverändert." : neuPruefenText(v) }));
+    setBefund((b) => ({ ...b, [d.id]: v }));
   });
   const waehlen = (d, o) => tun(async () => {
     const r = await entscheiden(d, o.id, { handeln: dienste.handeln, rpc: dienste.rpc, karte, relesen, nein: dienste.nein, buero: dienste.buero, bueroProfile: dienste.bueroProfile });
@@ -142,7 +154,7 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
         {!liste ? <ZpLeer titel={tt("Wird geladen …")} neutral /> : liste.fehler ? <ZpFehler titel={tt("Dossiers nicht gelesen")} onErneut={lesen} /> : !liste.length ? <ZpLeer titel={tt("Kein offenes Dossier")} neutral /> : (
           <ZpListe>
             {liste.map((d) => (
-              <ZpZeile key={d.id} titel={d.objekt} data-dossier={d.id}
+              <ZpZeile key={d.id} titel={d.objekt} data-dossier={d.id} mehr={verlaufBlock(d, befund[d.id], karte)}
                 meta={[pruefung[d.id] ? tt(pruefung[d.id]) : "", ...(d.optionen || []).map((o) => `${o.name} (${gesteText(o.geste)})`)].filter(Boolean).join(" · ")}
                 rechts={(
                   <>
