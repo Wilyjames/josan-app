@@ -11,7 +11,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
+// I172c (COORD 2, 09:30Z, voie a) : DOUBLURE par nom du module de paie que src/lib/roles.js importe à sa l.1 — la fabrique
+// remplace le module, le fichier de paie n'est jamais ouvert (le surveillant refusait le chargement). Aucun profil de paie
+// pour personne, aucun droit de paie : le banc ne teste pas la paie.
+vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: () => [], istLohnRecht: () => false }));
+// idem pour les deux modules de paie que src/data/backendFlag.js l.413 importe et appelle à l'import (recette BUEHNE-KERN) :
+vi.mock("../../lib/lohnEntscheide1111.js", () => ({ LOHN_ENTSCHEIDE_SCHALTER: "lohn:entscheide_1111", lohnEntscheidAn: () => false, lohnEntscheidSetzen: () => {}, lohnEntscheideQuelle: () => {} }));
+vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
