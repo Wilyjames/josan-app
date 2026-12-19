@@ -33,3 +33,8 @@ B-21 (reprise/c2-b21-1219@a323c31add) les juge ALLUMER, sur l'essai. Après la p
 - v2audit:g7_vorpruefung_1218
 Restent AUS, quoi que dise B-21 (COORD) : concept:v2_ecran_vergleich_1217 et concept:v2_ecran_stadt_1217 (R3), concept:v2_events_factures_1219, concept:v2_fristen_fragil_1219.
 Présentes en prod, en R2b (moteurs côté serveur, même nom de clé au serveur, hors du banc DOM) : concept:v2_befund_l2_1218, concept:v2_ereignisse_r10_1218.
+
+## V2LageVoll (SELBST, 08:00Z, reprise/selbst-lage-voll-1219 @076aec87bc)
+- fix:lage_voll_datum_1219 + fix:lage_voll_c1_1219 : à allumer ENSEMBLE AVEC concept:v2_ecran_lage_voll_1218 (aujourd'hui "aus" en prod), pas avant (sans l'écran, aucun effet).
+- Tâche liée à cet allumage : retirer l'entrée `GEERBT` V2LageVoll du banc `c2-regles-ecran-1219` (I158), comme le dit besoins/n1-stand/LISEZ-MOI-02.md l.56. Sinon le banc reste rouge une fois la clé AN.
+- Hors clé (décision COORD) : les autres hunks de a131179421 restent tels quels ; sous AUS, ils ne touchent qu'une Lage non lue.
