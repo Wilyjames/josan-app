@@ -136,3 +136,14 @@ describe("⑤ clé, app inchangée, code, fiche", () => {
     for (const m of ["**Profil**", "**Rückweg**", "Empfehlung: an", "Lohn/Projekte : manuell, auf Wunsch des Chefs", "Standardwerte"]) expect(t, m).toContain(m);
   });
 });
+
+describe("⑥ porte ziel-haus-1219 : la recherche est reçue (option `suche`), défaut zielSuche = octet identique", () => {
+  it("sans option : même sortie qu'avec zielSuche passé à la main ; avec un espion : il est appelé (1 + une fois par dépendance)", () => {
+    const a = infoWert(mandat09(), zustand09());
+    expect(JSON.stringify(infoWert(mandat09(), zustand09(), { suche: zielSuche }))).toBe(JSON.stringify(a));
+    let n = 0;
+    const b = infoWert(mandat09(), zustand09(), { suche: (...x) => { n += 1; return zielSuche(...x); } });
+    expect(JSON.stringify(b)).toBe(JSON.stringify(a));
+    expect(n).toBeGreaterThan(1);
+  });
+});
