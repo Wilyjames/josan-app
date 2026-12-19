@@ -519,3 +519,48 @@ Pris : D-2 / D-3 (`zwilling/graph.js`, `Kontinuitaet.jsx`, `kontinuitaet.js`, `R
 
 ### Correctif de résolution (après bancs)
 | architektur-16-1-2.test.js, ARCHITEKTUR-16.md §5 | `ressourcen → kern` seul : rouges-pose-n (`dddd250cef`) a retiré l’import de personal dans `rueckkehr.js` ; la ligne de n (avec personal) prise en ① était devenue fausse → 97/97 UTC et Berlin |
+
+## Essai 3 — contrôles (tête `6de8eb466d` + ce document ; pose n figée `f07082ce10`)
+
+### ⓪ BUILD RÉEL — `init_logic$17` dans l'app : **NON**
+`npx vite build` (toutes les `VITE_SUPABASE_*` à faux) sur la tête de l'essai 3 → OK, 147 js, 0 hôte réel. Page servie, ouverte dans Chromium sous un hôte
+« staging » : 0 pageerror, 0 erreur console ; `import()` de chacun des **145** morceaux JS : **0 erreur, aucune trace d'`init_`**.
+(Même vérification faite avant sur la pose n `c66236039a` seule : 143 morceaux, 0 erreur.) Dans l'essai 3, les 3 bancs Chromium touchés
+(c2-zugang, liste-karte, zugang-c1) sont **verts** : la pose n `f07082ce10` a réglé le cycle.
+
+### Autres contrôles
+- graphe paie contre `f07082ce10` : 64 chaînes, **0 fautive** ; hf-ios 4/4, 16/16, 9/9 ; build factice 163 assets, 0 hôte réel.
+- **keine-paie : rouge 7 (UTC = Berlin), à part** :
+  - 2 **préexistants sur la pose n seule** : `ansicht/zweiter/zweiterStand.js` (→ `lib/rechte.js` → `lohnKontoProfile.js`, A32 `be1e8b1155`) — **attendu I100** ;
+    `audit104/HeuteZuerst.jsx` (version reprise par le compte 1) ;
+  - 5 écrans c2 `.jsx` qui atteignent la paie par des fichiers partagés du compte 1 : `V2Fristen.jsx`, `fristenHost.jsx`, `InverseEcht.jsx`, `PilotBranche.jsx`
+    (→ `anschluss/QuellenBand.jsx` → `fahrgemeinschaft/logic.js` → `lib/woche.js`) et `ReelModi.jsx` (→ `supabase.js` → `data/backendFlag.js` → `lib/lohnEntscheide1111.js`).
+    Chemins seulement, aucun fichier de paie ouvert ; correctif = patchs PAIE-JSX pour le compte 1.
+- 90 bancs, UTC = Berlin : **72 verts, 18 rouges** (architektur corrigé après coup : 97/97).
+
+### Rouges : essai 2 (21) → essai 3 (18)
+Devenus verts depuis l'essai 2 : pilot-p3, pilot-1218, zugang-1219, inverse-reel, doublon-strategie (SENS/DEFAUTS), architektur (rueckkehr), c2-zugang-chromium,
+liste-karte-chromium, zugang-c1-chromium (cycle réglé dans la pose n). Nouveaux : keine-paie (voir plus haut), chiffres-einsatz, lot6-konvergenz, zeit-audit13,
+relecture-audit104, audit-10-4 — tous entrés avec la pose n `f07082ce10` ou avec la reprise de HeuteZuerst par le compte 1.
+
+| # | banc | cause | propriétaire | qui |
+|---|---|---|---|---|
+| 1 | keine-paie (7/419) | voir plus haut | compte 1 (2 + chaînes partagées) | I100 ; patchs PAIE-JSX |
+| 2 | audit-10-4 (1/21) | `mz/V2MeinZwilling.jsx` ≠ pose : suite I28 (c2) contre HeuteZuerst repris par le compte 1 | c2 + compte 1 | fenêtre audit 10.4 + V2-MZ |
+| 3 | relecture-audit104-1219 (4/4) | même divergence HeuteZuerst (API du bloc) | c2 + compte 1 | idem |
+| 4 | pilot-173-174 (1/17) | 6 fiches sans clé au plan : auftrag-ein-fakt (A17, dans n), entscheidung-anlegen (A2, n), glossar (A30, n), perf, projekte-deckel… | c2 | DEFAUTS / INTEGRATION |
+| 5 | c2-fichen (1/7) | 9 fiches `fix-*` du compte 1 (dans n) + concept-v2-auftrag-ein-fakt-1219 (A17) | compte 1 (9) + c2 (1) | BESOIN COMPTE 1 |
+| 6 | zeit.test (1/33) | 5 imports v2 nouveaux du compte 1 non déclarés (innenMotor.jsx → quellen/anschluss, bestaetigung/hooks.js → quellen) | compte 1 | BESOIN COMPTE 1 (P) |
+| 7 | lot6-konvergenz (1/?) | `bestaetigung/hooks.js` lit `v2/quellen/` en direct (pose n) | compte 1 | idem |
+| 8 | zeit-audit13 (1/10) | `v2/quellen/widerspruchLage.js` importe `zeit/audit13.js` (pose n) | compte 1 | idem |
+| 9 | chiffres-einsatz (1/20) | fichier interdit touché : `planspiel1215/lesen/innen/signalOhneAblauf.js` (pose n, P) | compte 1 | idem |
+| 10 | paie-garde-graphe (1/5) | contre `d740a110be` : banc compte 1 `quellen-a15/bestaetigung-version-kette-1219.test.js` → woche.js ; `zweiterStand.js` → rechte.js | compte 1 | I100 + base à jour |
+| 11 | sicht-1218 (1/17) | porte unique dans `anschluss/` | compte 1 | patch DEFAUTS n°3 |
+| 12 | montages-c2-1219 (1/8) | DEFAUTS sur zugang-c1 `0e97` ≠ essai (I49) | c2 | DEFAUTS + ZUGANG-ROUGES |
+| 13 | liste-karte-1219 (1/9) | idem | c2 | idem |
+| 14 | zugang-c1-aus-1219 (1/4) | aucune empreinte pour la pose n actuelle | c2 | ZUGANG-ROUGES |
+| 15 | c2-recette-an-chromium (no tests) | fiches `fix-*` (préfixe) | c2 | C2-RECETTE-AN |
+| 16 | ziel-haus-1219 (1/12) | `ziel/voreinstellung.js` appelle `zielSuche(` en direct | c2 | C2-EINSTELLEN |
+| 17 | einmal-1219 (1/12) | chemins « lohn » dans le graphe de l'original | c2 | C2-EINMAL-PUR |
+| 18 | ergebnis-1218 (1/5) | 2 bancs c2 importent l'écran | compte 1 | BESOIN COMPTE 1 (P) |
+**Totaux : 18 rouges — c2 8 (n° 4, 12–17), compte 1 8 (n° 1, 6–11, 18 ; dont keine-paie), partagés 2 (n° 2, 3).**
