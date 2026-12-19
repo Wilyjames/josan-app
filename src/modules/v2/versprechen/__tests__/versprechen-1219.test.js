@@ -17,7 +17,9 @@ import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/diss
 const __paieWurzel = new URL("../../../../../", import.meta.url).pathname;
 // un fichier de paie (PAIE_NAME, plus tout chemin contenant « lohn », casse ignorée : LohnAusgleichHinweis.jsx, app-audit-lohn-*) est
 // retiré de la liste par son NOM, AVANT stat et lecture : aucun parcours de ce banc ne peut l'ouvrir.
-const __istPaie = (p) => { const r = (String(p).startsWith("/") ? __relativ(__paieWurzel, String(p)) : String(p)).split("\\").join("/"); return /lohn/i.test(r) || __PAIE_NAME.test(r) || __PAIE_NAME.test(`${r}/`); };
+// K-REVUE-2 R1 : UNE seule liste d'exceptions (égalité EXACTE, règle 13:18Z), pour __ohnePaie ET __wegPaie.
+const __AUSNAHMEN = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
+const __istPaie = (p) => { const r = (String(p).startsWith("/") ? __relativ(__paieWurzel, String(p)) : String(p)).split("\\").join("/"); if (__AUSNAHMEN.has(r)) return false; return /lohn/i.test(r) || __PAIE_NAME.test(r) || __PAIE_NAME.test(`${r}/`); };
 const __ohnePaie = (d, o) => __readdir(d, o).filter((e) => !__istPaie(__join(d instanceof URL ? d.pathname : String(d), typeof e === "string" ? e : e.name)));
 const readdirSync = __ohnePaie;
 
@@ -27,8 +29,14 @@ const SEG = schichtSegment("2026-12-14", "22:00", "06:00");
 // K-REVUE-2 (COORD3, 19.12) : le banc se garde LUI-MÊME (sans compter sur le setup de C) — `istPaie` de scripts/paie-garde.mjs OU « lohn »
 // n'importe où dans le chemin ENTIER (relatif au dépôt, \\ → /), testé AVANT tout stat et toute lecture ; seules les 2 exceptions
 // EXACTES de la règle 13:18Z (« digita·lOhne », « signa·lOhne », pas de la paie) passent.
-const __AUSNAHMEN = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
 const __wegPaie = (p) => { const r = (String(p).startsWith("/") ? __relativ(__paieWurzel, String(p)) : String(p)).split("\\").join("/"); return !__AUSNAHMEN.has(r) && (__istPaieC(r) || /lohn/i.test(r)); };
+/** Le parcours ⑥ de src (fichiers de code), garde par le NOM avant stat et lecture ; partagé avec sa contre-épreuve. */
+function __alleQuellen() {
+  const alle = [];
+  const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (__wegPaie(p)) continue; if (statSync(p).isDirectory()) { if (n !== "node_modules") lauf(p); } else if (/\.(js|jsx|mjs)$/.test(n)) alle.push(p); } };   // K-REVUE-2 : le NOM d'abord (chemin entier), avant stat et lecture
+  lauf(SRC);
+  return alle;
+}
 
 describe("concept 1.1 · le premier écran répond à cinq questions, dans cet ordre", () => {
   it("ordre fixe 1 → 5, textes allemands, sans réponse → « nicht gelesen » (rien d'inventé)", () => {
@@ -119,9 +127,7 @@ describe("pureté, paie, clé AUS", () => {
     }
   });
   it("AUS = l'app identique à l'octet : aucun fichier de src n'importe versprechen/ (hors ce banc)", () => {
-    const alle = [];
-    const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (__wegPaie(p)) continue; if (statSync(p).isDirectory()) { if (n !== "node_modules") lauf(p); } else if (/\.(js|jsx|mjs)$/.test(n)) alle.push(p); } };   // K-REVUE-2 : le NOM d'abord (chemin entier), avant stat et lecture
-    lauf(SRC);
+    const alle = __alleQuellen();
     const importeure = alle.filter((p) => p !== fileURLToPath(import.meta.url) && !p.includes("/__tests__/") && !p.startsWith(MOD + "/versprechen.js") && !p.startsWith(join(MOD, "schalter.js"))
       && !__wegPaie(p) && /from\s+["'][^"']*\/versprechen\/(versprechen|schalter)(\.js)?["']/.test(readFileSync(p, "utf8"))).map((p) => relative(SRC, p));
     expect(importeure).toEqual(["modules/v2/ansicht/inverse/EntlastungBelegt.jsx"]);   // C3 K-ENTLASTUNG-BELEGT : liste FERMÉE — le seul importeur, derrière SA clé AUS concept:v2_entlastung_belegt_1219 (+ echte_daten) : AUS → rend null sans rien calculer (banc inverse/__tests__/entlastung-belegt-1219 ②, rendu d'avant calculé)
@@ -155,9 +161,15 @@ describe("K-REVUE-2 : le parcours ⑥ se garde lui-même (nom, chemin entier, av
       expect(spione.map((x) => x.mock.calls.length)).toEqual([0, 0, 0, 0]);
     } finally { spione.forEach((x) => x.mockRestore()); }
   });
+  it("PARCOURS RÉEL : les 2 exceptions exactes y sont, aucun autre chemin /lohn/i", () => {
+    const rel = __alleQuellen().map((p) => __relativ(__paieWurzel, p).split("\\").join("/"));
+    expect(rel.length).toBeGreaterThan(1000);
+    for (const a of __AUSNAHMEN) expect(rel, a).toContain(a);
+    expect(rel.filter((r) => /lohn/i.test(r) && !__AUSNAHMEN.has(r))).toEqual([]);
+  });
   it("le parcours ⑥ applique la garde AVANT statSync et AVANT readFileSync (texte du banc)", () => {
     const z = readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n");
-    const lauf = z.filter((l) => l.startsWith("    const lauf = (d) => {"));
+    const lauf = z.filter((l) => l.trimStart().startsWith("const lauf = (d) => {"));
     expect(lauf).toHaveLength(1);   // la ligne du parcours ⑥ elle-même (pas une citation)
     expect(lauf[0].indexOf("__wegPaie(p)")).toBeGreaterThan(-1);
     expect(lauf[0].indexOf("__wegPaie(p)")).toBeLessThan(lauf[0].indexOf("statSync(p)"));
