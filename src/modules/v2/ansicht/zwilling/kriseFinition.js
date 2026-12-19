@@ -9,7 +9,7 @@
 //  Clé AUS : chaque fonction rend son entrée telle quelle (banc : identité).
 // ============================================================
 import { schalterAn } from "../../../../lib/schalterKarte.js";
-import { aktuellerLeser, darfGeld } from "../../anschluss/sicht.js";
+import { aktuellerLeser, darfGeld, v2GeldSichtAn } from "../../anschluss/sicht.js";
 import { plaeneRechnen } from "../krise/uebung.js";
 
 export const V2_KRISE_FINITION = "concept:v2_krise_finition_1218";
@@ -67,7 +67,8 @@ export function bild1640Finition(d) {
 /** ① + ② 9.5 — la chronologie : la marque « Beispielpreis », « Mietwagen V-L erhalten », le repli et son prix dès 16:25 ;
  *  hors Geld, aucun montant. */
 export function chronikFinition(c, { geld = geldErlaubt(), vergleich = vergleichCache() } = {}) {
-  if (!kriseFinitionAn() || !c) return c;
+  if (!c) return c;
+  if (!kriseFinitionAn()) return v2GeldSichtAn() && !geld ? texteOhneBetrag(c) : c;   // RECETTE 19.12 (b) : fix:v2_geld_sicht_1218 AN, copie comprise
   const p0 = (vergleich.zeilen || []).find((x) => x.id === "P0");
   const rueck = p0 && p0.anwendbar ? `Rückfall auf A und B jetzt: ${eur(p0.kosten)} plus Storno des Mietwagens (nicht gemessen).` : "Rückfall auf A und B: nicht anwendbar.";
   const schritte = c.schritte.map((s) => {
@@ -82,7 +83,8 @@ export function chronikFinition(c, { geld = geldErlaubt(), vergleich = vergleich
 /** ① + ② 9.4 — la Belastungsprobe : deux plans identiques le sont dits ; « E-A sagt ab » rappelle l'écart d'avant ;
  *  hors Geld, plus aucun montant (kosten et gegenReferenz retirés, l'écran dit « Betrag nicht freigegeben »). */
 export function belastungFinition(b, { geld = geldErlaubt(), vergleich = vergleichCache() } = {}) {
-  if (!kriseFinitionAn() || !b) return b;
+  if (!b) return b;
+  if (!kriseFinitionAn()) return v2GeldSichtAn() && !geld ? texteOhneBetrag({ ...b, plaene: (b.plaene || []).map((p) => ({ ...p, kosten: null, gegenReferenz: null })) }) : b;   // RECETTE 19.12 (b)
   const ok = (b.plaene || []).filter((p) => p.anwendbar);
   const gleich = [];
   for (let i = 0; i < ok.length; i++) for (let j = i + 1; j < ok.length; j++) {
@@ -102,8 +104,8 @@ export function belastungFinition(b, { geld = geldErlaubt(), vergleich = verglei
 
 /** Les écrans d'exercice de la fenêtre P (Ziel suchen, Drei Pläne nebeneinander) : hors Geld, aucun montant. */
 export function bildFuerProfil(b, { geld = geldErlaubt() } = {}) {
-  if (!kriseFinitionAn() || geld || !b) return b;
+  if (!(kriseFinitionAn() || v2GeldSichtAn()) || geld || !b) return b;   // RECETTE 19.12 (b) : la copie aussi
   return texteOhneBetrag(b);
 }
 /** Les montants sont-ils masqués pour ce profil (clé AN et profil hors Geld) ? */
-export const betragVerborgen = (geld) => kriseFinitionAn() && !(geld === undefined ? geldErlaubt() : geld);
+export const betragVerborgen = (geld) => (kriseFinitionAn() || v2GeldSichtAn()) && !(geld === undefined ? geldErlaubt() : geld);   // RECETTE 19.12 (b) : fix:v2_geld_sicht_1218 AN suffit
