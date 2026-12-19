@@ -558,16 +558,17 @@ Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-b
 | reprise/c2-index-besoins-1219e | f05c2425d3 | DOCS-BANC (index + chaîne des besoins, 1 commit sur la tête) |
 | reprise/c2-seul-echt-2-7-hotfix7-1219 | eeb9ef0d40 | LIVRER (P-55 aligné HOTFIX7, à poser par-dessus 7beeed01b9) |
 | reprise/c2-aus-octet-global-1219-tete2 | 4be5efdd35 | LIVRER (P-57 refait sur 361449359e, 0 conflit ; remplace bbbcc89a33) |
-| reprise/c2-seul-i163b-1219 | adc6dc7378 | DOCS-BANC (patchs C1 ausfuehrung-datum + Stunden Std.) |
+| reprise/c2-seul-i163b-1219 | df8bed01f6 | DOCS-BANC (patchs C1 ausfuehrung-datum + Stunden Std.) |
 | reprise/c2-seul-i161b-1219 | 5bf30f9f5b | LIVRER (clé AUS fix:v2_bestaetigt_ungelesen_1219 + patch C1 I161b/01 : faux 100 % bestätigt) |
 | reprise/c2-b21-1219 | a323c31add | DOCS-BANC (B-21.md : 18 ALLUMER, 2 BLEIBEN AUS ; test recette-an = fondue) |
 | reprise/c2-seul-allumage-rejeu-2-1219 | ef2978dfca | DOCS-BANC (rejeu allumage A/B sur 813997e1de, verdicts-B.tsv) |
 | reprise/c2-seul-datenwahl-repli-1219b | 3dbc90b3c7 | LIVRER (V2Tafel sans plantage sur datenWahl null ; patch C1 datenwahl-ohne-leser) |
-| reprise/c2-besoins-i154j-1219 | c140d8dc44 | DOCS-BANC (inventaire paie des scripts + patchs C1 a/b) |
+| reprise/c2-besoins-i154j-1219 | c2c9011168 | DOCS-BANC (inventaire paie des scripts + patchs C1 a/b) |
 | reprise/c2-seul-constats-repli-1219 | 9469863761 | EN COURS (fusion de la tête ; puis LIVRER : clé AUS fix:v2_constats_repli_1219 + 6 patchs C1) |
 | reprise/c2-seul-sicht-ma-tete-stadt-1219 | 8cff3aea24 | LIVRER (banc sicht-ma-tete aligné HOTFIX7, 1 fichier) |
 | reprise/c2-seul-pglite-berlin-1219b | 2da6304da7 | LIVRER (banc Berlin + patchs C1 506320 / pglite-modell) |
 | reprise/c2-seul-pglite-berlin-1219 | 2145dcf2dc | REMPLACÉE PAR -1219b (commits signés Claude) |
+| reprise/c2-seul-i161d-1219 | 41958d205f | LIVRER (R46 R47 R57 GETESTET-PRÊT ; clé AUS concept:v2_tausch_echt_1219) |
 | reprise/c2-index-besoins-1219d | ceebba0284 | REMPLACÉE PAR reprise/c2-index-besoins-1219e (710 commits) |
 | reprise/c2-seul-ma-nur-id-quellen-1219 | 79810f27f9 | DÉJÀ DEDANS (fusionné dans c289c74294) |
 
