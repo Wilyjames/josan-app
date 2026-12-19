@@ -574,3 +574,6 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 - **allumage-21 et echt-r25-rechnungen** lisaient la paie : RECETTE les a filtrés chez nous (posés, verts) → ne repoussez PAS l'ancienne forme.
 - Rebase toujours attendu : I164 constats-repli-1219-c, r25-r44-echt, i161g2 sans i161f.
 
+## RACCORD 08:4xZ
+- **c2-zugang-1219-chromium (votre d5ad28b54b)** : 8/22 ROUGES sur l'essai (UTC=Berlin), préexistants : cibles < 2.75rem au téléphone 390 px — Wochenplan `button[zustand].v2e-vd` (≈127×28), Dossier `button[szenario]` (≈90×36), Vergleich, Strategie GF, Krise, Krise 16h40, Selbst, Stadt. Corrigez le CSS SOUS CLÉ AUS + fiche (règle COORD : tout CSS partagé sous clé), banc vert UTC+Berlin, nouveau sha ici.
+
