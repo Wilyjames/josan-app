@@ -1,54 +1,79 @@
-# BESOIN COMPTE 1 · paie-jsx — patch Lage (LANGSAM-C1 P6) et extension de keine-paie aux écrans
+# BESOIN COMPTE 1 · paie-jsx — couper les chaînes des écrans V2 (.jsx) vers la paie
 
 Écrit par C2-PAIE-JSX (compte 2, lot interne I40), le 19.12.2026. Rapport complet : `docs/plan-1217/audit/PAIE-JSX.md`.
-Base de preuve : `reprise/c2-paie-jsx-1219` (= `origin/reprise/c2-integration-1219` @ 3fe2e0148c + le banc). Les deux fichiers
-passent `git apply --check` sur cette branche.
+Base de preuve : `reprise/c2-paie-jsx-1219` (issue de `origin/reprise/c2-integration-1219` @ 3fe2e0148c). Chaque patch passe
+`git apply --check` sur cette branche, et les patchs 1 et 2 s'appliquent ensemble.
+Aucun fichier de paie n'est ouvert ni modifié. Aucune garde n'est relâchée. `kern/__tests__/reinheit.js` n'est pas touché.
 
-## 1-lage-port.patch : à appliquer maintenant
-V2LageKopf.jsx:12 et V2LageVoll.jsx:12 n'importent plus `zwillingRegler/leitstandPremium/modell.js`, dont la chaîne statique
-amène 206 fichiers, avec `src/lib/woche.js` au cœur du calcul (stundenKette.js, leitstand/kette.js, chiffresLage1215.js…).
-On ne peut « extraire une partie pure » de `leitstandRechnen` : `kette` et `einsaetze` passent par woche.js, qu'on ne lit pas.
-Le patch fait donc passer le MÊME calcul par un port pur.
+Le banc qui suit tout cela : `src/modules/v2/__tests__/keine-paie-jsx-1219.test.js` (aide `_reinheitJsx.js`). Il contient :
+- une garde : chaque sortie est connue et rangée dans un tuyau ;
+- A : aucune sortie posée par un fichier du compte 2 ;
+- B : un `it.fails` par tuyau du compte 1, avec le nombre d'écrans qu'il entraîne.
 
-| Fichier | Changement |
-|---|---|
-| `src/lib/lageRechnenPort.js` (nouveau, sans import) | `leitstandRechnen` (même nom, même signature) appelle la fonction inscrite ; non inscrite : lève, et l'écran attrape (→ `null`, comme un calcul en échec). |
-| `src/modules/zwillingRegler/leitstandPremium/modell.js` | +1 ligne en fin de fichier : `leitstandRechnenSetzen(leitstandRechnen)`. |
-| `src/modules/v2/ansicht/V2LageKopf.jsx:12`, `src/modules/v2/ansicht/lage/V2LageVoll.jsx:12` | Seule la ligne d'import change : elle importe le port. Le calcul (ligne 21 / 145) ne change pas d'un caractère. |
-| `src/modules/v2/ansicht/__tests__/montages-c2-1219.test.jsx:113` | Garde « ≤ 4 lignes changées » : 5 pour V2LageKopf seulement (la ligne 12 ; elle doit rester une ligne `import`). |
-| `src/modules/v2/ansicht/lage/__tests__/lage-rechnen-gleich-1219.test.jsx` (nouveau) | Banc d'égalité (ci-dessous). |
+## Ordre d'application, classé par écrans .jsx libérés
 
-Leitstand.jsx n'est PAS touché : il est gardé « à l'octet » par ecrans-echt-1218, lage-voll-1218 et terrain-1218.
-Aucun fichier épinglé, aucun fichier de paie (ouvert ou modifié).
+| ordre | patch | coupe | écrans libérés | fichiers du compte 1 touchés |
+|---|---|---|---|---|
+| 1 | `1-c2-sorties-faul-supabase.patch` | les 6 dernières sorties du compte 2 (5 hôtes → FaulerBildschirm, ReelModi → supabase.js) | **11** cas A (toutes les sorties c2) | `src/components/FaulerBildschirm.jsx` +1 ligne en fin, `src/supabase.js` +1 ligne en fin, 2 ports nouveaux dans `src/lib` |
+| — | (tuyaux racines T2 et T3) | pas de voisin pur possible : voir §3 | T2 : 20, T3 : 8 | — |
+| 2 | `2-lage-port-T4.patch` | T4 leitstandPremium/modell → woche.js | T4 : **2** (V2LageKopf, V2LageVoll) | `leitstandPremium/modell.js` +1 ligne en fin, `src/lib/lageRechnenPort.js` nouveau |
+| 9 | `9-keine-paie-jsx-DERNIER.patch` | étend `keine-paie.test.js` aux `.jsx` | — | — |
 
-Preuves (chaque fichier lancé seul, `--maxWorkers=1`, UTC ET Europe/Berlin) :
-- `lage-rechnen-gleich-1219` : 5/5. Les empreintes sha256 du HTML de V2LageKopf (lage_voll AN, lage_voll AUS) et de V2LageVoll
-  ont été relevées sur 3fe2e0148c (code d'AVANT), avec les données réelles `kette-im-leitstand-1214.welt`, puis retrouvées à
-  l'identique APRÈS. Un cas témoin vérifie que les chiffres changent bien l'empreinte (`daten: null` → autre empreinte).
-- Après le patch, ces bancs sont verts comme avant : keine-paie (311), keine-paie-jsx-1219 (9 + 49 attendus), rechte-v2-1219,
-  rechte-v2-weitere-1219, ecrans-echt-1218, c2-maquette-tafel, ecrans-172-1217, montages-c2-1219 (8/8), liste-karte-1219,
-  lage-voll-1218, terrain-1218, warum-1218 et warum-c2-1218.
-- Ces deux bancs sont rouges AVANT le patch déjà, sur la base 3fe2e0148c :
-  - `zeit.test.js` : même rouge, à l'identique ;
-  - `tafel-1219.test.jsx` (« V2LageKopf : seules deux lignes ») : 5 lignes changées avant, 6 après. Ce banc est à reprendre par son lot.
-- Lint : mêmes messages qu'avant sur les fichiers touchés (aucun nouveau).
-- Gain : en import statique, V2LageVoll n'atteint plus la paie. V2LageKopf l'atteint encore par stammHost/tafelHost →
-  FaulerBildschirm → tronc (voir §3).
+« Écrans libérés » = écrans d'où disparaît la sortie du tuyau. Aucun écran ne devient TOUT À FAIT propre tant que T1
+(QuellenBand, 47 écrans) et le tronc (T2, T3) restent ouverts.
 
-## 2-keine-paie-jsx.patch : à appliquer QUAND keine-paie-jsx-1219 n'a plus de `it.fails`
-Il étend `src/modules/v2/__tests__/keine-paie.test.js` à `/\.m?jsx?$/`, avec `reinheit(f, { halt, jsx: true })` : la paie est
-reconnue par son chemin et n'est jamais ouverte. L'essai sur la base patchée donne **49 rouges, exactement la liste des
-`it.fails` de keine-paie-jsx-1219** (même ensemble, vérifié par diff). Appliqué aujourd'hui, il mettrait la série au rouge.
-D'ici là, keine-paie-jsx-1219 garde la règle : un nouvel écran qui atteint la paie est rouge tout de suite.
+## 1-c2-sorties-faul-supabase.patch : à appliquer maintenant
+Le compte 2 ne peut pas couper seul les 6 dernières sorties : l'inscription doit vivre dans un fichier du compte 1. Le patch
+reprend le modèle qui existe déjà avec `lib/akteurKarte.js`, où verlauf.js pose son lecteur.
+- `src/lib/faulKarte.js` (nouveau, n'importe que react) : son `faul(lade, { still })` délègue au vrai `faul`, appelé au premier
+  rendu puis gardé. `FaulerBildschirm.jsx` s'y inscrit par 1 ligne en fin de fichier. Non inscrit : rien n'est rendu.
+- `src/lib/supabaseKarte.js` (nouveau, sans import) : `supabaseHolen()` rend `{ supabase }`, la même forme que
+  `await import("…/supabase.js")`. `src/supabase.js` s'y inscrit par 1 ligne en DERNIÈRE position (aucune ligne citée ne bouge).
+- Hôtes c2 `fristenHost`, `nachweisHost`, `stammHost`, `tafelHost` et `pilotHost` : seule la ligne d'import change.
+  `ReelModi.jsx` : l'import est ajouté sur une ligne existante, et `await supabaseHolen()` remplace `await import(supabase.js)`.
+- Bancs c2 ajustés :
+  - `zwilling-403-c2-1219` accepte les deux formes ;
+  - l'aide `_c2-maquette-gemeinsam.js#vorbereiten` charge le filet comme `main.jsx:57`, par un import NOMMÉ. Un import nu est
+    retiré du paquet par le tree-shaking, et l'inscription ne se fait plus : piège vérifié par une sonde Chromium ;
+  - `keine-paie-jsx-1219` : `A_OFFEN` vidé, donc les 11 cas passent en `it`.
+- Preuves (UTC et Europe/Berlin, chaque fichier seul) :
+  - `src/lib/__tests__/faul-karte-gleich-1219.test.jsx` 10/10 : même HTML que FaulerBildschirm#faul, préchargé ou non, pour
+    `still` à true, false ou absent ; même module ; non inscrit → rien ;
+  - `src/lib/__tests__/supabase-karte-gleich-1219.test.js` 5/5 ;
+  - `keine-paie-jsx-1219` : 59 passed, 6 expected fail ;
+  - la série des bancs des hôtes et des écrans montés (Chromium et maquettes compris) : voir le rapport, §7.
 
-## 3. Ce qui reste (compte 1) : le tronc de l'app
-Le patch Lage ne fait passer aucun `it.fails` en `it`. Chaque écran garde au moins une autre chaîne.
-- **Tronc statique** : 3 arêtes seulement relient l'app commune à la paie, toutes au compte 1. Les couper rendrait
-  statiquement propres FaulerBildschirm, verlauf, fixProfileSicht1216, rechteKatalog et fehlerKlartext :
-  - `src/lib/roles.js:1` → `src/lib/lohnKontoProfile.js` (import de `kontoProfile`) ;
-  - `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` ;
-  - `src/data/backendFlag.js` → `src/modules/lohn/lohnGruppeQuelle.js`.
-- **Imports dynamiques** (règle complète de reinheit, comme keine-paie) :
-  - `src/modules/v2/anschluss/QuellenBand.jsx:26` → `fahrgemeinschaft|material|fuhrpark/logic.js` → `src/lib/woche.js` (≈ 50 écrans, via Teile.jsx) ;
-  - `src/supabase.js` → `data/backendFlag.js` ;
-  - `FaulerBildschirm` → `diagnose/errorLog.js` → toute l'app.
+## 2-lage-port-T4.patch : à appliquer maintenant
+V2LageKopf.jsx:12 et V2LageVoll.jsx:12 importent `leitstandRechnen` de `src/lib/lageRechnenPort.js` (pur), où `modell.js`
+s'inscrit par 1 ligne en fin de fichier. Le calcul ne change pas d'un caractère.
+- Leitstand.jsx n'est PAS touché : il est gardé « à l'octet » par ecrans-echt-1218, lage-voll-1218 et terrain-1218.
+- `montages-c2-1219:113` : la limite de lignes changées passe de 4 à 5 pour V2LageKopf seulement (la ligne 12, qui doit rester
+  une ligne `import`).
+- Banc `lage-rechnen-gleich-1219` 5/5, en UTC et en Berlin : empreintes HTML relevées sur 3fe2e0148c (avant), avec les données
+  réelles `kette-im-leitstand-1214.welt`, retrouvées à l'identique après. Un cas témoin vérifie que les chiffres comptent.
+- `tafel-1219` (« V2LageKopf : seules deux lignes ») est déjà rouge sur la base, avec 5 lignes changées ; il en compte 6 après.
+  À reprendre par son lot.
+
+## 3. Les tuyaux racines T2 et T3 : décrits, pas de patch
+Dans les deux cas, c'est un fichier commun qui INSCRIT quelque chose dans la paie, ou qui l'appelle. Un voisin pur devrait
+recopier du code de paie, qu'on ne lit pas. La coupe demande une décision du compte 1, avec le droit de toucher à la paie :
+- **T2 · `src/data/backendFlag.js:413`** :
+  `import { lohnEntscheideQuelle } from "../lib/lohnEntscheide1111.js"; lohnEntscheideQuelle(schalterAn);` puis
+  `import { lohnGruppeQuelleSetzen } from "../modules/lohn/lohnGruppeQuelle.js"; lohnGruppeQuelleSetzen(schalterAn);`.
+  backendFlag POUSSE son lecteur de clés dans deux fichiers de paie. Coupe proposée : les fichiers de paie lisent les clés par
+  `lib/schalterKarte.js`, déjà posé par backendFlag (`schalterLeserSetzen`), comme le reste de l'app. Ou bien ces deux lignes
+  vont dans un fichier d'inscription chargé par `main.jsx`. Cela touche la paie, ou ses bancs : compte 1 seulement.
+  Tout `supabase.js` passe par là (import dynamique de backendFlag) : 20 écrans.
+- **T3 · `src/lib/roles.js:1`** (`import { kontoProfile } from "./lohnKontoProfile.js"`), utilisé à un seul endroit,
+  `roles.js:1848`, `darfSchreiben` : `bereich === "lohn" ? kontoProfile(drole).some(…) : …`. Coupe proposée : un port
+  `lib/kontoProfilKarte.js` (sans import) que `lohnKontoProfile.js` remplit à son chargement, sur le modèle d'akteurKarte.
+  Ce qui touche un fichier de paie : compte 1 seulement. Effet : FaulerBildschirm, verlauf, fixProfileSicht1216, rechteKatalog,
+  fehlerKlartext et unterkunft/entscheidung n'atteignent plus la paie en import statique. 8 écrans directement, et tout le tronc.
+
+Autres tuyaux du compte 1 (banc B) : T1 `QuellenBand.jsx:26` (import dynamique) → `fahrgemeinschaft|material|fuhrpark/logic.js`
+→ `woche.js` (47 écrans), T5 AppZwilling, bestaetigung et autres → woche.js (3), T7 planungsAssistent → `lib/lohn.js` (2).
+
+## 9-keine-paie-jsx-DERNIER.patch : la DERNIÈRE étape
+Il étend `keine-paie.test.js` aux `.jsx`, par `paieKette` de `_reinheitJsx.js` (la paie n'est jamais ouverte, et reinheit.js
+n'est pas touché). À appliquer SEULEMENT quand `keine-paie-jsx-1219` n'a plus aucun `it.fails`. Aujourd'hui il donne 49
+rouges : exactement les écrans qui ont encore une sortie.
