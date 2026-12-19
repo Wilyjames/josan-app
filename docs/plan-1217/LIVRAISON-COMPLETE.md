@@ -566,6 +566,8 @@ Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-b
 | reprise/c2-besoins-i154j-1219 | c140d8dc44 | DOCS-BANC (inventaire paie des scripts + patchs C1 a/b) |
 | reprise/c2-seul-constats-repli-1219 | 9469863761 | EN COURS (fusion de la tête ; puis LIVRER : clé AUS fix:v2_constats_repli_1219 + 6 patchs C1) |
 | reprise/c2-seul-sicht-ma-tete-stadt-1219 | 8cff3aea24 | LIVRER (banc sicht-ma-tete aligné HOTFIX7, 1 fichier) |
+| reprise/c2-seul-pglite-berlin-1219b | 2da6304da7 | LIVRER (banc Berlin + patchs C1 506320 / pglite-modell) |
+| reprise/c2-seul-pglite-berlin-1219 | 2145dcf2dc | REMPLACÉE PAR -1219b (commits signés Claude) |
 | reprise/c2-index-besoins-1219d | ceebba0284 | REMPLACÉE PAR reprise/c2-index-besoins-1219e (710 commits) |
 | reprise/c2-seul-ma-nur-id-quellen-1219 | 79810f27f9 | DÉJÀ DEDANS (fusionné dans c289c74294) |
 
