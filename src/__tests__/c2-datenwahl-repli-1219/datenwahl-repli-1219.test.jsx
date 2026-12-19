@@ -10,8 +10,9 @@
 //  ② echte_daten AN : datenWahl null / qui lève → daten null, echt:false, « Echte Daten nicht gelesen… » ; lisible → réel.
 //  ③ écrans, lecteur réel cassé : V2Tafel (v2LageFuerLeser lève) et useV2Verdikte (echteVerdikte lève) — aucune marque de la
 //     Kopie, aucun plantage.
-//  Mode normal : exactement les écarts de BESOIN_C1 (un de plus ou de moins → rouge). DATENWAHL_STRENG=1 : le patch C1
-//  appliqué → aucun écart.
+//  I164b (réancrage, 19.12) : le patch C1 datenwahl-ohne-leser est posé sur la tête (53715369ef). Mode normal ET
+//  DATENWAHL_STRENG=1 : aucun écart (BESOIN_C1 vide). Contre-épreuve : la ligne d'AVANT le patch, rejouée ici sur la
+//  fonction de la tête, rend exactement l'écart « datenWahl · ohne Leser » — si le détecteur ne le voit plus → rouge.
 //  Données INVENTÉES. Ce banc n'ouvre ni n'importe aucun fichier de paie.
 // ============================================================
 import process from "node:process";
@@ -36,24 +37,28 @@ const { useV2Verdikte } = await import("../../modules/v2/anschluss/EchtAnsicht.j
 const { kopieVerdikte } = await import("../../modules/v2/ansicht/lage/kopie.js");
 const { alsProfil, rechteLeeren } = await import("../../modules/v2/anschluss/__tests__/_rechte.js");
 
-const STRENG = process.env.DATENWAHL_STRENG === "1";
+const STRENG = process.env.DATENWAHL_STRENG === "1";   // gardé pour C1 : depuis le patch posé, même attente que le mode normal
 const AN = { [V2_ECHTE_DATEN]: "an" };
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => { schalterLeserSetzen(null); rechteLeeren(); lageWurf.an = false; });
 
-/** Les écarts de la tête c551ec33fe + correctif c2 : « cas » → patch C1. Mode STRENG : aucun. */
-export const BESOIN_C1 = { "datenWahl · ohne Leser": "datenwahl-ohne-leser.patch" };
+/** Écarts restants sur la tête : aucun (patch C1 datenwahl-ohne-leser posé, 53715369ef). */
+export const BESOIN_C1 = {};
+/** Contre-épreuve : la ligne d'AVANT le patch (clé AN, `echt` absent → la Kopie), le reste = la fonction de la tête. */
+const datenWahlVorPatch = (o = {}) => (typeof o.echt !== "function"
+  ? { daten: typeof o.fiktiv === "function" ? o.fiktiv() : null, echt: false, grund: null }
+  : datenWahl(o));
 const KOPIE = "KOPIE-123";
 const KOPIE_SPUR = ["data-v2-kopie", "alle Daten erfunden", "R-A", "R-B", "Mitarbeiter X", "Verstärkung Y", "Baustelle A", "Baustelle B"];
 
-function faelle() {
+function faelle(dw = datenWahl) {
   const ecarts = [];
   karte(AN);
-  const n = datenWahl({ fiktiv: () => KOPIE, echt: () => null });
+  const n = dw({ fiktiv: () => KOPIE, echt: () => null });
   if (n.daten === KOPIE || n.echt !== false || !/nicht gelesen/.test(n.grund || "")) ecarts.push("datenWahl · null");
-  const w = datenWahl({ fiktiv: () => KOPIE, echt: () => { throw new Error("weg"); } });
+  const w = dw({ fiktiv: () => KOPIE, echt: () => { throw new Error("weg"); } });
   if (w.daten === KOPIE || w.grund !== "Echte Daten nicht gelesen: weg") ecarts.push("datenWahl · wirft");
-  const o = datenWahl({ fiktiv: () => KOPIE });
+  const o = dw({ fiktiv: () => KOPIE });
   if (o.daten === KOPIE || o.echt !== false) ecarts.push("datenWahl · ohne Leser");
   alsProfil("chefin");   // un profil qui a le droit « plan » : sans lui, le lecteur réel n'est même pas appelé
   lageWurf.an = true;
@@ -86,8 +91,12 @@ describe("① echte_daten AUS : la Kopie, le lecteur jamais appelé (à l'octet)
 });
 
 describe("②③ echte_daten AN : jamais la Kopie", () => {
-  it(STRENG ? "STRENG : aucun écart (patch C1 appliqué)" : "tête + correctif c2 : exactement les écarts de BESOIN_C1", () => {
-    expect(faelle()).toEqual(STRENG ? [] : Object.keys(BESOIN_C1));
+  it(STRENG ? "STRENG : aucun écart (patch C1 appliqué)" : "tête (patch C1 posé) : aucun écart", () => {
+    expect(Object.keys(BESOIN_C1)).toEqual([]);
+    expect(faelle()).toEqual([]);
+  });
+  it("contre-épreuve : la ligne d'avant le patch → exactement l'écart « datenWahl · ohne Leser »", () => {
+    expect(faelle(datenWahlVorPatch)).toEqual(["datenWahl · ohne Leser"]);
   });
   it("lecteur réel lisible : les données réelles, echt:true", () => {
     karte(AN);

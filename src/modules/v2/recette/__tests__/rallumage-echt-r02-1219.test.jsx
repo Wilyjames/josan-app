@@ -15,6 +15,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, vi, afterEach } from "vitest";
+import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12 06:55) : la liste complète, appliquée AVANT toute lecture
 vi.mock("react", async (orig) => (await import("../../../einsatzsteuerung/__tests__/mod-1111-mini.js")).reactMock(await orig()));
 import { createElement as h } from "react";
 import { zeichnen, abbauen, ruhe } from "../../../einsatzsteuerung/__tests__/mod-1111-mini.js";
@@ -67,7 +68,21 @@ const ECRANS = (gut) => ({
   "Selbstständigkeit (R1 : Selbst, Fälle, Überwachung)": () => h(V2Selbst, { porten: selbstPorten(gut) }),
   "Ausführung (R1 : Ausführung, drei Fragen)": () => h(V2Ausfuehrung, { dienste: ausfDienste(gut), adresse: "" }),
 });
-async function text(el) { let r = zeichnen(el); for (let i = 0; i < 6; i += 1) await ruhe(); r = zeichnen(el); const t = r.allesText(); abbauen(); return t; }
+// STABIL (B 19.12, 1 échec sur 3 en Berlin) : un nombre FIXE de tours ne suffit pas sous charge (portes async). On redessine jusqu'à ce
+// que le texte soit STABLE (3 tours identiques, au moins 6 tours) ou que `bis(t)` soit vrai ; au plus 60 tours, sinon on rend le dernier
+// texte (la contre-épreuve rougit alors, sans attente infinie). « 0 montant » n'est donc jamais jugé sur un écran pas encore chargé.
+async function text(el, bis = null) {
+  zeichnen(el);
+  let t = "", vorher = null, gleich = 0;
+  for (let i = 0; i < 60; i += 1) {
+    await ruhe();
+    t = zeichnen(el).allesText();
+    if (bis && bis(t)) break;
+    gleich = t === vorher ? gleich + 1 : 0; vorher = t;
+    if (!bis && i >= 5 && gleich >= 2) break;
+  }
+  abbauen(); return t;
+}
 function welt(profil, gut) {
   schalterLeserSetzen(() => KARTE);
   alsProfil(profil);
@@ -97,11 +112,20 @@ describe("RALLUMAGE R0 · moteurs sans écran", () => {
     const start = DIRS.flatMap((d) => alle(path.join(V2, d)));
     expect(start.length).toBeGreaterThan(40);
     const vu = new Set(start), weg = [...start], treffer = [];
-    while (weg.length) {
-      const f = weg.pop();
-      if (istKopie(f)) treffer.push(path.relative(WURZEL, f));
-      for (const i of importe(f)) if (!vu.has(i)) { vu.add(i); weg.push(i); }
-    }
+    const paie = (f) => { const r = path.relative(WURZEL, f).split(path.sep).join("/"); return /^lohn/i.test(path.basename(f)) || PAIE_NAME.test(r); };
+    const spion = vi.spyOn(fs, "readFileSync");   // PAIE : contre-épreuve — le parcours n'ouvre AUCUN fichier de paie
+    let gelesen;
+    try {
+      while (weg.length) {
+        const f = weg.pop();
+        if (paie(f)) continue;   // PAIE : exclu AVANT toute lecture (ni lu, ni suivi)
+        if (istKopie(f)) treffer.push(path.relative(WURZEL, f));
+        for (const i of importe(f)) if (!vu.has(i)) { vu.add(i); weg.push(i); }
+      }
+      gelesen = spion.mock.calls.map(([f]) => path.relative(WURZEL, String(f)).split(path.sep).join("/"));
+    } finally { spion.mockRestore(); }
+    expect(gelesen.length).toBeGreaterThan(40);
+    expect(gelesen.filter((f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f))).toEqual([]);
     expect(treffer).toEqual([]);
   });
   it("contre-épreuve : le même détecteur voit une copie", () => {
@@ -201,6 +225,6 @@ describe("RALLUMAGE R0–R2 · « aucun € » hors GELD_PROFILE (montant piég�
   }
   it("contre-épreuve : le profil Geld (chefin) voit le montant piégé sur l'Ausführung — le piège atteint l'écran", async () => {
     welt("chefin", true);
-    expect(betraege(await text(ECRANS(true)["Ausführung (R1 : Ausführung, drei Fragen)"]())).length).toBeGreaterThan(0);
+    expect(betraege(await text(ECRANS(true)["Ausführung (R1 : Ausführung, drei Fragen)"](), (t) => betraege(t).length > 0)).length).toBeGreaterThan(0);
   });
 });

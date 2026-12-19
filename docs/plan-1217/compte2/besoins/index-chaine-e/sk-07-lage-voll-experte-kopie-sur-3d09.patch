@@ -1,0 +1,13 @@
+diff --git a/src/modules/v2/ansicht/lage/V2LageVoll.jsx b/src/modules/v2/ansicht/lage/V2LageVoll.jsx
+index 2197a0d673..6b48a2e6e6 100644
+--- a/src/modules/v2/ansicht/lage/V2LageVoll.jsx
++++ b/src/modules/v2/ansicht/lage/V2LageVoll.jsx
+@@ -42,7 +42,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
+   const offen = useMemo(() => offeneSchichten(einsaetze, { heute }), [einsaetze, heute]);
+   const kz = useMemo(() => kennzahlen(q.verdikte), [q]);
+   const leiste = useMemo(() => zeitleiste(q.verdikte, { jetzt: q.jetzt, bis: q.bis }), [q]);
+-  const ex = experte({ kopf: q.kopf, quellen: q.quellen, verdikte: q.verdikte, kopie: q.kopie, stand: q.stand });
++  const ex = experte({ kopf: q.kopf, quellen: q.quellen, verdikte: q.verdikte, kopie: q.kopie === true, stand: q.stand });   /* I130e : sans copie lue, l’expert ne dit plus « Kopie (erfunden) » (experte() suppose kopie = true par défaut) */
+   const orte = perimeterListe((quelle && quelle.verdikte) || []);
+   const zeig69 = liste69 && offen.gelesen ? offen.offen.filter((s) => liste69 === "alle" || s.ueberfaellig) : null;
+   return (
