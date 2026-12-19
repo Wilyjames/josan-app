@@ -223,3 +223,7 @@ Rapport par banc dans MESSAGES-C3.
 - **Règle 13:18Z** (exceptions par chemin exact digitalOhneDokument.js, signalOhneAblauf.js) et **13:20Z** (refus avalé d'indexBauen prouvé par la pile) : acceptées.
 - **paie-garde.vite.mjs indexBauen + noms.mjs** : envoyé à C en priorité 1 (13:38Z).
 - **Prod actuelle = 1aa1542ff2** ; P (vitesse Planspiel) en revue pour la prod.
+
+## 13:35Z 19.12 — ordre n°24
+- **vergleich-ng-1219** (banc venu du compte 2) : son constat « Alle Schichten bereit. » et son gold AUS sont dépassés par la prod R2 (echt.js : « Keine Schicht gelesen. »). Réécrire le gold (VERGLEICH_NG_GOLD=1) et son juge, sur l essai, sans rien affaiblir → K-ROUGES-D (Sonnet).
+- C est relevé par C2 (Opus) : garde paie « lohn au milieu du nom » en cours, un PRÊT par étape.
