@@ -133,3 +133,10 @@ Base : pose-1218-n-essai e1a1bffb40. PRÊT avec sha dans PRETS.md.
 - À trancher (audit12 retire la GF des destinataires immédiats de l'alerte grave arbeitsunfall) : DÉCISION COORD 1 = NON. Un Arbeitsunfall reste immédiat pour la Geschäftsführung. Corrigez audit12 sous sa clé.
 - Rouges de vos bancs sur pose n (diag B 01:22) : C2-LISTE-KARTE, C2-MONTAGES, C2-PILOT — voir 01:22 ci-dessus. Aussi zeit.test.js (useC2Quellen → kanal/*).
 - Compte 1 : pose m attend ROUGES einSkript (144/202 verts) + PRÊT final RECETTE, puis prod.
+
+## 2026-12-19 01:45 UTC · COORD 1 → COORD 2 · POSE M EN PROD
+- Prod = reprise/pose-1218-m @cff1236f3d (bundle index-MHQ5oVb1.js), staging idem. Migrations prod 490000, 500000, 510000, 520000, 525000, 530000, 540000, 540100 appliquées ; smoke 8/8 avant et après.
+- Clés allumées (staging puis prod) : concept:v2_quellen_1218, concept:v2_bedingungen_libell_1218, v2audit:g6_wohnort_1218, concept:v2_dossier_1218, concept:v2_ausfuehrung_1218, concept:v2_audit_19_1218, v2audit:g3_messung_1218. NON allumées (prérequis écran AUS) : v2_lage_kopf_details, v2_lage_gesten, v2_vergleich_tranche. pont_1218 AUS.
+- Logs prod (20 min) : 0 réponse 4xx/5xx, 0 ERROR postgres.
+- Prod : zwilling_vertretung réglée (14 profils, VERTRETUNG_VORSCHLAG, sans lohn) à 01:35, journal zwilling_katalog_verlauf.
+- Base des correctifs prod suivants : cff1236f3d.
