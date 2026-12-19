@@ -61,3 +61,18 @@ Bancs : `vsk-b-1219.test.jsx` 22/22, `vsk-b-1219-chromium.test.js` 6/6, en UTC e
 Constats (pas des défauts Kopie, à regarder par leur lot) : « Ziel suchen » dit « Qualifikationsregister nicht gelesen » alors que les
 Qualifikationen sont relayées ; la Tafel garde les puces « Quellen … aktuell » quand les valeurs sont « veraltet ».
 Rouge pré-existant, hors lot : `rollen-recht-1219` 34/36 sur la tête `1277b8f70f` aussi (`prognoseEcht.js` PROFILE).
+
+## Lot C — §7.1, §9.1
+
+Monde (`faelle-c.js` `weltC`) : l'exercice 9.1 déposé dans le lecteur réel (`echtStand(extra)` + parts Fuhrpark / Unterkünfte par
+`appStandTeilMelden`). Lundi 14.12., 22–6 Uhr, « Los A/B/C » (le concept dit A, B, C ; « Baustelle A » est une marque de la Kopie) ;
+équipes 150 (R) + 100 (SI) ; R-A = MA-01, R-B = MA-02, R-C = MA-03 libre, S1 = MA-04, S2 = MA-05 ; V-A disponible (MA-01),
+V-B « werkstatt » (MA-02) ; Unterkunft à Los C : 1 place.
+
+| Ligne | Écrans | Valeurs réelles vérifiées |
+|---|---|---|
+| §7.1 | Vergleich, Krise, Lage | P0 « nicht möglich … 16 Std. … 2 von 3 … 5 von 6 » (incompatibilité) ; P1 « 3 von 3 … 6 von 6 » mais toujours « nicht möglich » ; Was fehlt : Los B « 1 × Fahrzeug », Los C « 1 × 100, 1 × Unterkunft: Bett » ; « V-A: Im selben Zeitraum schon für einen anderen Einsatz vergeben » (mobilisable localement ≠ affectation de la semaine) ; « Fahrzeug: 2 von 3 … Unterkunft: 1 von 3 Schichten geprüft » (domaine) ; période 2026-12-14 – 2026-12-20 |
+| §9.1 | Wochenplan, Krise, Lage | les trois Kästen tels que lus (150 · MA-01 / 100 · offen …) ; « 48 Std. … 16 Std. … 2 von 3 » ; « V-B: Fahrzeug in der Werkstatt (Panne) » ; blockiert 2 (Los B, Los C) ; « Quellen: 8 gelesen · 7 nicht gelesen » |
+
+FEHLT : rien lu → « nicht gelesen » ; Fuhrpark non relayé → « Fahrzeug: 0 von 3 Schichten geprüft (Fahrzeuge nicht gelesen) ».
+Aucun écran ne lit la Kopie : pas de nouveau défaut. Constat déjà noté : « Ziel suchen » dit « Qualifikationsregister nicht gelesen ».

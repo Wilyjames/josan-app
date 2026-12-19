@@ -20,7 +20,7 @@ import * as _faul from "src/components/FaulerBildschirm.jsx"; import * as _recht
 import { appTorSetzen, appTorTeil } from "src/modules/v2/kern/appTor.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
-import { appStandMelden, _appStandLeeren } from "src/modules/v2/anschluss/appStand.js";
+import { appStandMelden, appStandTeilMelden, _appStandLeeren } from "src/modules/v2/anschluss/appStand.js";
 import { alsProfil } from "src/modules/v2/anschluss/__tests__/_rechte.js";
 import { V2LageVoll } from "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
 import { V2WochenplanBand } from "src/modules/v2/ansicht/V2WochenplanBand.jsx";
@@ -31,6 +31,7 @@ import { V2Tafel } from "src/modules/v2/ansicht/tafel/V2Tafel.jsx";
 import { FAELLE } from "${faelle}";
 appTorSetzen({ faul: _faul.default, hatRecht: _rechte.hatRecht, meineProfile: _profile.meineProfile });   // A61 : la porte, comme l'app
 window.__faulTyp = () => typeof appTorTeil("faul");
+const TEIL = ["fuhrpark", "material", "unterkuenfte", "katalog", "schulungen", "maDokumente", "dokumentTypen", "vertretungsplan"];
 const SCHIRME = { lageVoll: (heute) => h(V2LageVoll, { daten: null, faelle: [], heute, onGehZu: () => {} }),
   wochenplan: () => h(V2WochenplanBand), dossier: () => h(V2Dossier), vergleich: () => h(V2Vergleich), krise: () => h(V2Krise), tafel: () => h(V2Tafel) };
 const ALLE = { ...Object.fromEntries(${JSON.stringify(schluessel)}.map((k) => [k, "an"])), "concept:v2_echte_daten_1217": "an", "fix:v2_sans_kopie_1219": "an", ...${JSON.stringify(FIXES)} };
@@ -41,6 +42,9 @@ window.__zeigen = (id, art, i, profil, an) => {
   const stand = typeof s.stand === "function" ? s.stand() : s.stand;
   const jetzt = s.alter == null ? {} : { jetzt: () => Date.now() / 60000 - s.alter };
   if (stand) appStandMelden(stand, { an: () => true, ...jetzt });
+  // les parts (Fuhrpark, Unterkünfte…) passent par appStandTeilMelden, comme leurs hôtes dans l'app (= _buehne.jsx TEIL)
+  const teil = stand ? Object.fromEntries(TEIL.filter((x) => stand[x] !== undefined).map((x) => [x, stand[x]])) : {};
+  if (Object.keys(teil).length) appStandTeilMelden(teil, { an: () => true, ...jetzt });
   if (window.__root) window.__root.unmount();
   window.__root = createRoot(document.getElementById("wurzel"));
   window.__root.render(h(QueryClientProvider, { client: new QueryClient({ defaultOptions: { queries: { retry: false } } }) },
