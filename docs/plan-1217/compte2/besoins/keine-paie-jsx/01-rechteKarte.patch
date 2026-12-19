@@ -1,0 +1,153 @@
+diff --git a/src/lib/rechte.js b/src/lib/rechte.js
+index 182d20bd9e..7fbb931cc0 100644
+--- a/src/lib/rechte.js
++++ b/src/lib/rechte.js
+@@ -348,3 +348,4 @@ function rtStatus(geaendert) {
+ }
+ import { rechteRtWiederLesenAn } from "./rechteRtWiederLesen.js";   // M10-B4 : clé (b), AUS
+ import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./kanalstatus.js";   // M10-B4 : import en bas — les lignes du haut sont citées par numéro
++import { rechtLeserSetzen } from "./rechteKarte.js"; rechtLeserSetzen(hatRecht);   // I135 (KEINE-PAIE-JSX-TETE) : les écrans V2 lisent hatRecht par lib/rechteKarte.js (aucun import vers la paie)
+diff --git a/src/lib/rechteKarte.js b/src/lib/rechteKarte.js
+new file mode 100644
+index 0000000000..866446338b
+--- /dev/null
++++ b/src/lib/rechteKarte.js
+@@ -0,0 +1,17 @@
++// ============================================================
++//  I135 (KEINE-PAIE-JSX-TETE, patch pour le compte 1) — LE LECTEUR PUR DES DROITS, pour les écrans V2.
++//  lib/rechte.js#hatRecht tire lib/lohnKontoProfile.js (HOTFIX 24.11 : droits lohn.* du compte) : tout écran qui l'importe a
++//  une chaîne vers la paie (garde src/modules/v2/__tests__/keine-paie-jsx-1219.test.js). Ici AUCUN import : rechte.js pose
++//  SON hatRecht à son chargement (même modèle que akteurKarte.js / verlauf.js, schalterKarte.js / backendFlag.js).
++//  Dans l'app : même fonction, mêmes arguments, même réponse. Sans lecteur posé, ou si le lecteur échoue : false (droit absent).
++// ============================================================
++let leser = null;
++
++/** Pose le lecteur : `(name, drole, fallback) => bool` (lib/rechte.js pose hatRecht). `null` le retire. */
++export function rechtLeserSetzen(fn) { leser = typeof fn === "function" ? fn : null; }
++
++/** Même contrat que lib/rechte.js#hatRecht ; false sans lecteur. */
++export function hatRecht(name, drole, fallback) {
++  if (!leser) return false;
++  try { return leser(...[name, drole, fallback].slice(0, arguments.length)); } catch { return false; }
++}
+diff --git a/src/modules/v2/__tests__/keine-paie-jsx-1219.test.js b/src/modules/v2/__tests__/keine-paie-jsx-1219.test.js
+index 3571f39229..7efecedb9b 100644
+--- a/src/modules/v2/__tests__/keine-paie-jsx-1219.test.js
++++ b/src/modules/v2/__tests__/keine-paie-jsx-1219.test.js
+@@ -36,6 +36,10 @@ const QUELLEN_C1 = new Set([
+   "modules/v2/ansicht/planHost.jsx", "modules/v2/ansicht/selbst/SelbstFaelle.jsx", "modules/v2/ansicht/stadt/stadtHost.jsx",
+   "modules/v2/ansicht/terrain/V2TerrainMa.jsx", "modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx",
+   "modules/v2/ansicht/zwilling/BueroEcht.jsx", "modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx",
++  // I135 (patch keine-paie-jsx, compte 1) : créé par le compte 1 après le relevé (0bc4298ac0 A2, 31f5500351 A44, df327dbc57 A63) ;
++  // ses sorties restantes passent TOUTES par le tuyau T2 (supabase.js / backendFlag → lohnEntscheide1111), déjà compté pour
++  // V2Ausfuehrung.jsx — elles tombent avec la coupe de T2 à sa source. Sa sortie rechte.js est coupée (lib/rechteKarte.js).
++  "modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx",
+ ]);
+ // Fichiers du COMPTE 2 dont la sortie se coupe par le patch paie-jsx (inscription dans un fichier du compte 1).
+ // I135 (19.12, tête pose-1218-n-essai 82b71f3272) : coupé — plus aucune sortie posée par ces fichiers (patch paie-jsx appliqué
+@@ -44,11 +48,7 @@ const C2_PATCH = new Map([]);
+ // I135 · sources du COMPTE 1 apparues APRÈS le relevé du 19.12 (QUELLEN_C1 est fermée) ; chacune a une sortie vers la paie sur la
+ // tête. Coupées par le patch docs/plan-1217/compte2/besoins/keine-paie-jsx/ (lecteur pur lib/rechteKarte.js, inscription compte 1).
+ // Une fois le patch appliqué, retirer la ligne (la liste ne peut que rétrécir).
+-const C1_NEU = new Map([
+-  ["modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx", "0bc4298ac0 A2 (rechte.js, ausfuehren.js, supabase.js), 31f5500351 A44 (freigabe1216.js), df327dbc57 A63 (stand.js)"],
+-  ["modules/v2/ansicht/zweiter/zweiterStand.js", "be1e8b1155 A32 (rechte.js, fixProfileSicht1216.js)"],
+-  ["modules/v2/ansicht/pilot/V2Pilot.jsx", "84f6d80e52 A31 (rechte.js)"],
+-]);
++const C1_NEU = new Map([]);   // I135 : patch keine-paie-jsx appliqué — zweiterStand.js et V2Pilot.jsx coupés, EntscheidungAnlegen.jsx dans QUELLEN_C1 (T2)
+ 
+ // Les tuyaux du compte 1, dans l'ordre où l'on classe une sortie (première règle qui va). T6 (styles/refonte/index → lohn.js)
+ // ne touche qu'une aide de banc (_c2-maquette-gemeinsam.js), aucun écran : pas de cas ici (rapport PAIE-JSX.md).
+@@ -68,10 +68,7 @@ const tuyau = (a) => (TUYAUX.find(([, t]) => t(a)) || ["?"])[0];
+ // rouges : passés en `it`, règle de l'en-tête).
+ const A_OFFEN = new Set([]);
+ // I135 : écrans dont la seule sortie hors QUELLEN_C1 vient d'une source C1_NEU (attendent le patch keine-paie-jsx, compte 1).
+-const C1_OFFEN = new Set([
+-  "modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx", "modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx", "modules/v2/ansicht/pilot/V2Pilot.jsx",
+-  "modules/v2/ansicht/pilot/pilotHost.jsx", "modules/v2/ansicht/zweiter/V2Zweiter.jsx",
+-]);
++const C1_OFFEN = new Set([]);   // I135 : patch appliqué, cas passés en `it`
+ // I135 : tuyaux du compte 1 coupés sur la tête (0 écran) — cas passés en `it`.
+ const COUPES = new Set(["T1 QuellenBand → logic.js → woche.js"]);
+ 
+diff --git a/src/modules/v2/__tests__/keine-paie.test.js b/src/modules/v2/__tests__/keine-paie.test.js
+index ae73a733f0..2fff75e18c 100644
+--- a/src/modules/v2/__tests__/keine-paie.test.js
++++ b/src/modules/v2/__tests__/keine-paie.test.js
+@@ -28,6 +28,8 @@ describe("V2 sans paie, même transitivement", () => {
+ 
+ // A61 — relevé du 19.12 (e19e77461b) : chaque entrée a son premier maillon dans docs/plan-1217/audit/A61-KEINE-PAIE-JSX.md.
+ // A61 (C, 19.12) : QuellenBand sans import() (Zufuhr hors V2, src/lib/v2Zufuhr.js) et V2Krise par la porte → 49 → 17.
++// I135 (patch keine-paie-jsx) : V2Pilot.jsx, pilotHost.jsx, V2Zweiter.jsx n'atteignent plus la paie (hatRecht par lib/rechteKarte.js,
++// meineProfile par ansicht/pilot/meineProfileRein.js) → retirés (le cliquet rétrécit).
+ const ROUGE_JSX_19_12 = [
+   "ansicht/V2LageKopf.jsx",
+   "ansicht/V2Selbst.jsx",
+@@ -37,13 +39,10 @@ const ROUGE_JSX_19_12 = [
+   "ansicht/libellen/PlanAbdeckung.jsx",
+   "ansicht/mz/V2MeinZwilling.jsx",
+   "ansicht/mz/host.jsx",
+-  "ansicht/pilot/V2Pilot.jsx",
+-  "ansicht/pilot/pilotHost.jsx",
+   "ansicht/planHost.jsx",
+   "ansicht/selbst/SelbstFaelle.jsx",
+   "ansicht/terrain/V2TerrainMa.jsx",
+   "ansicht/ueberwachung/V2Ueberwachung.jsx",
+-  "ansicht/zweiter/V2Zweiter.jsx",
+   "ansicht/zwilling/BueroEcht.jsx",
+   "ansicht/zwilling/V2Zwilling.jsx",
+ ];
+diff --git a/src/modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx b/src/modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx
+index fc9d448696..e94ef51629 100644
+--- a/src/modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx
++++ b/src/modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx
+@@ -15,7 +15,7 @@
+ import { useEffect, useState } from "react";
+ import { tt } from "../../../../i18n.js";
+ import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung, ZpStatus, ZpAbschnitt } from "../../../zwillingRegler/premium/Teile.jsx";
+-import { hatRecht } from "../../../../lib/rechte.js";
++import { hatRecht } from "../../../../lib/rechteKarte.js";   // I135 : lecteur pur posé par lib/rechte.js (avant : rechte.js, chaîne → paie)
+ import { zwillingBuero } from "../../../zwillingRegler/freigabe1216.js"; import { BUERO_PROFILE } from "../../../zwillingRegler/stand.js";   // A44 : la garde du RPC frère (profil du bureau, jamais un MA) ; A63 : la liste du bureau, injectée dans speicher.js (pur)
+ import { gestenAlle } from "../../../../lib/vernetzung/gesten.js";
+ import { AUFTRAG_PORTEN, stufeHandeln, neinSagen } from "../../../../lib/vernetzung/ausfuehren.js";
+diff --git a/src/modules/v2/ansicht/pilot/V2Pilot.jsx b/src/modules/v2/ansicht/pilot/V2Pilot.jsx
+index 184959b2e1..0e19e4a787 100644
+--- a/src/modules/v2/ansicht/pilot/V2Pilot.jsx
++++ b/src/modules/v2/ansicht/pilot/V2Pilot.jsx
+@@ -20,7 +20,7 @@ import { ProfilPilotTor } from "../pilotprofil/ProfilPilot.jsx"; import { schalt
+ import { v2VergleichAn } from "../../vergleich/schalter.js";
+ import { pilotDaten, PILOT_RECHT } from "./pilotDaten.js";
+ import { useAppStand } from "../../anschluss/QuellenBand.jsx";
+-import { hatRecht } from "../../../../lib/rechte.js";
++import { hatRecht } from "../../../../lib/rechteKarte.js";   /* I135 : lecteur pur posé par lib/rechte.js (avant : rechte.js, chaîne → paie) */
+ 
+ export const PILOT_SICHT = Object.freeze(["chefin", "master"]);
+ /** C2-MAQUETTE (lot 29) : au téléphone, les deux tableaux deviennent des cartes empilées (maquette : jamais de tableau à
+diff --git a/src/modules/v2/ansicht/pilot/__tests__/a31-pilot-daten-1219.test.jsx b/src/modules/v2/ansicht/pilot/__tests__/a31-pilot-daten-1219.test.jsx
+index c03afb1c04..0ab55f5a76 100644
+--- a/src/modules/v2/ansicht/pilot/__tests__/a31-pilot-daten-1219.test.jsx
++++ b/src/modules/v2/ansicht/pilot/__tests__/a31-pilot-daten-1219.test.jsx
+@@ -19,7 +19,7 @@ import { V2_VERGLEICH_SCHALTER } from "../../../vergleich/schalter.js";
+ import { v1v2Vergleichen } from "../../../vergleich/vergleich.js";
+ import { PROFIL_SCHALTER } from "../../../pilot/profilSchalter.js";
+ import { schluesselDerPhase } from "../../../pilot/plan.js";
+-import { setRechteZeilen } from "../../../../../lib/rechteSpeicher.js";
++import { setRechteZeilen } from "../../../../../lib/rechteSpeicher.js"; import "../../../../../lib/rechte.js";   // I135 : comme l'app (App.jsx l'importe), rechte.js pose hatRecht dans lib/rechteKarte.js
+ 
+ const ruf = { n: 0, ersatz: null };
+ vi.mock("../pilotDaten.js", async (orig) => {
+diff --git a/src/modules/v2/ansicht/zweiter/zweiterStand.js b/src/modules/v2/ansicht/zweiter/zweiterStand.js
+index e49b7c4dfb..c821ca17f0 100644
+--- a/src/modules/v2/ansicht/zweiter/zweiterStand.js
++++ b/src/modules/v2/ansicht/zweiter/zweiterStand.js
+@@ -8,8 +8,8 @@
+ //     → null = « nicht gelesen », aucune liste devinée.
+ // ============================================================
+ import { zweiterText, zweiterAn } from "../../dossier/zweiter.js";
+-import { hatRecht } from "../../../../lib/rechte.js";
+-import { meineProfile } from "../../../../lib/fixProfileSicht1216.js";
++import { hatRecht } from "../../../../lib/rechteKarte.js";   // I135 : lecteur pur posé par lib/rechte.js (avant : rechte.js, chaîne → paie)
++import { meineProfile } from "../pilot/meineProfileRein.js";   // I135 : voisin pur d'I40 (avant : fixProfileSicht1216.js → roles.js → paie)
+ import { dossierZeile } from "../ausfuehrung/stand.js";
+ 
+ export const ZWEITER_RECHT = "ansicht.entscheidungen";
