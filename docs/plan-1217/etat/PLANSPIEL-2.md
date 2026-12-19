@@ -125,3 +125,4 @@ Tous mes lots livrés ; en attente d'ordre de COORD.
 
 - 00:04Z SIGNALE PRÊT reprise/planspiel2-signale-szene-1218 32efa4d44d — 42 sig.* → intérieur Signale filtré sur leur type (zuordnung.py §2c, table régénérée) ; banc 4/4 UTC+Berlin ; Chromium 47/47 maisons, 44 intérieurs, 42 sur leur type, suivent la KW ; build 187 fichiers, 0 vrai hôte. Attendu : 5 entrées de PLANSPIEL (signalOhneAblauf.js), branche absente.
 - 00:09Z ABLAUF-LISTE PRÊT reprise/planspiel2-ablauf-innen-1218 69fbf7081e — « Ablauf öffnen » dans la liste Abläufe des intérieurs (prop ablaufZiel, clé AN) ; 8/8 + 37/37 + 8/8 + gardes 11/11 UTC+Berlin ; build 187.
+- 00:41Z ABDECKUNG PRÊT reprise/planspiel2-abdeckung-haeuser-1218 d64fed23ef — innen-abdeckung compte les maisons du canevas + clic réel ; 1304 dessinés, 1217 clic → lui, 1181/1181 Innen au clic ; 87 maisons masquées (PLANSPIEL, p3-karte).
