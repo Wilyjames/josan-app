@@ -45,6 +45,7 @@ export const QUELLE_WORT = Object.freeze({
   fahrgemeinschaft: "Fahrgemeinschaft", auditmappen: "Auditmappen",
   ablaufStufen: "Stufen der Abläufe", selbststaendigkeit: "Selbstständigkeit", schutzRegler: "Schutzregler", auftraege: "Aufträge",
   autopilotStufen: "Autopilot-Stufen", netzVerlauf: "Netz-Verlauf",   // ABLÄUFE 1218 (lesen/innen/ablauf.js QUELLEN)
+  schalter: "Schalter",   // la carte des clés lue par l'hôte (PROFIL_QUELLEN de PLANSPIEL-3, abdeckung) : le même mot que karte
 });
 export function quelleWort(k) {
   const t = txt(k); if (!t) return null;
