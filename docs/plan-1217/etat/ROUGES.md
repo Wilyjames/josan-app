@@ -80,3 +80,13 @@ Attente de la coordination.
   Banc Chromium 4/4 UTC+Berlin, 16 voisins verts, build rc 0 / 170 / 0 hôte ; app-pruefen 1440 clé AN : VERT (rc 0), 0 clic perdu.
 - Rouge préexistant essai 1872d2782d : rollen-recht-1219 ⑤ (22 appels rechtOderListe1219 au lieu de 21), hors de mon diff.
 - Lenteur réelle restante : ouverture des lieux prof.lohn et g6 ≈ 2,3 s (layouts forcés einsatz/frei + zeichnen, planspiel.gen.js → source docs/planspiel-1215).
+  → CORRIGÉ 08:1xZ : ces 2,3 s étaient mon propre délai d'attente (bloc Einstellen jamais monté sur les lieux de paie). Vraies ouvertures : médiane ≈ 245 ms, max 334 ; prof.lohn/g6 160–198 ms. Mises en page forcées = lot de P (perf:planspiel_blatt_layout_1219), pas le mien.
+
+## 19.12 08:26Z (heure réelle date -u)
+- PRÊT ④ strict : reprise/rouges-probe-streng-1219 @ b3633885a8 (essai 9deee3f0dd) — app-pruefen : « nicht geladen|konnte nicht » dans une Probe = sans commande (ohneBlock). Test probe-streng-1219 3/3 UTC+Berlin, contre-épreuve. Monde démo : rouge honnête pour les Probes netz.signal tant que netzVerlauf manque (tâche suivante).
+- Clé erhalten inscrite dans docs/plan-1217/CLES-APRES-POSE-N.md (plan-1217 a1f41404a2).
+- HOTFIX (C) lisible : reprise/rouges-einstellen-lesbar-1219 @ 97f0d08590 (base reprise/hotfix-planspiel-1219 0dcde1d995), fix:planspiel_einstellen_lesbar_1219 AUS.
+  Lignes netz.signal.*.zuordnung : libellé allemand de la règle (texte officiel entscheidungen.js), noms de fonctions lus dans le Stamm (tagesbericht_stamm_lesen, archivées exclues),
+  Probe = vraie différence (« ginge an B statt an A ») ou « keine Änderung » ; « Übernehmen » fermé : aucun geste n'existe, la GF règle ça dans Tagesbericht › Signale.
+  Banc einstellen-lesbar-1219 7/7 UTC+Berlin (dont source à l'octet hors fragments), probe-fest ④ borné à son lot, 14 voisins verts, build rc 0 / 156 / 0 hôte.
+  Vérif monde réel Chromium (boot-bank) en cours.
