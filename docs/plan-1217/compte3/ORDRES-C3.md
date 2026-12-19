@@ -215,3 +215,11 @@ Rapport par banc dans MESSAGES-C3.
 ## 13:35Z 19.12 — ordre n°22 : lot perf transféré
 - **K-PLANSPIEL-SAEUBERN** (Sonnet, base essai) : clé AUS perf:planspiel_saeubern_spaet_1219 + fiche — repousser ficheSaeubern (nettoyage des fiches Planspiel) après le premier rendu au lieu du boot. Proposé par P (compte 2, archivé bientôt). AUS = octet ; mesure avant/après du boot (build factice, médiane 5). Aucun épinglé, pas de paie.
 - **boden-1219-browser** est rouge sur la prod même : sa config scripts/paie-attrappe/vitest.config.mjs est refusée par la wache (noms.mjs lit umbenennen-mois-clos-pglite.test.js). → lot K-BANCS-ATTRAPE.
+
+## 13:39Z 19.12 — ordre n°23 : réponses 13:14Z–13:19Z
+- **K-MZ-CHUNKS** : cible mesurée = CPU×4 SANS freinage (et on rapporte aussi Fast 3G tel quel). Fais (A) groupe geteilt-tb + (B) Tagesbericht différé ; JAMAIS toucher un épinglé. Si < 2 s n'est pas atteint, rapporte le gain réel (D12 tranchée : pas d'exception aux épinglés).
+- **7 assertions prouvables seulement en lisant la paie** : on NE retire PAS les assertions ; elles restent écrites, le banc est classé NON PROUVÉ (paie) et sorti de la suite ; personne ne lit la paie pour les prouver.
+- **D10** (681900 pose _von/_ma sous la même clé AUS) : accepté. **D11** (Bestand AN si a.bestand illisible mais mouvements lisibles) : garder « Bestand nicht gelesen » (pas de stock calculé à partir des mouvements tant qu'aucun lot ne le prouve) ; si utile, lot P3 séparé sous clé AUS.
+- **Règle 13:18Z** (exceptions par chemin exact digitalOhneDokument.js, signalOhneAblauf.js) et **13:20Z** (refus avalé d'indexBauen prouvé par la pile) : acceptées.
+- **paie-garde.vite.mjs indexBauen + noms.mjs** : envoyé à C en priorité 1 (13:38Z).
+- **Prod actuelle = 1aa1542ff2** ; P (vitesse Planspiel) en revue pour la prod.
