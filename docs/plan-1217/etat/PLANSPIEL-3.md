@@ -1,4 +1,4 @@
-# PLANSPIEL-3 — état (00:30 UTC, 19.12.2026)
+# PLANSPIEL-3 — état (03:35 UTC, 19.12.2026)
 - Branche reprise/planspiel3-profile-1218 (depuis pose-1217-k ; fusionne reprise/planspiel2-innen-1218 @ 8b2c4df3fe pour _innen.js).
 - LOT 1 180fba0e6e : intérieur des 16 profils (lesen/innen/profil/**, kw.js).
 - LOT 2 887cfbde8f : intérieur Mitarbeiter (lesen/innen/mitarbeiter.js).
@@ -42,3 +42,11 @@
 - 01:35 A31 droit : 84f6d80e52 — clé AN, l'écran Pilot juge avec hatRecht("sonder.vollzugriff") (role_permissions) ; AUS inchangé ; a31 20/20.
 - 02:00 A32 PRÊT : reprise/planspiel3-a32-1219 be1e8b1155 — écran « Zweite Verantwortung » (ansicht/zweiter/), hôte ausfuehrungDazu, clé v2audit:k1_zweiter_1218 + dossier, droit ansicht.entscheidungen ; a32 17/17 + chromium 390/1280 2/2 UTC + Berlin ; build factice 191 assets, 0 hôte réel.
 - Bloqué : non. Prochain : ordre de COORD.
+- 19.12. A26/A27/A31 : reprise/planspiel3-a26-1219 (84f6d80e52 → n°76). A32 : reprise/planspiel3-a32-1219 be1e8b1155 (n°88).
+- A60 (keine-paie de zweiterStand.js) : traceur → premiers maillons rechte.js ET fixProfileSicht1216.js ; correctif local non commité, A60 passé à DOSSIER (COORD 02:20).
+- AUDIT VISUEL : reprise/planspiel3-visuel-1219 5b0091f716 (rapport docs/plan-1217/pose-m/PLANSPIEL-VISUEL-390.md, PRÊT envoyé).
+- CORRECTIFS VISUEL + A62 (WIP poussé) : reprise/planspiel3-visuel-1219 74b06eb449 → fusions c9992ec3b3 / d6362d262f → f9a42d8938.
+  · forme sans clé ; texte sous fix:planspiel_texte_1219 ; A62 : 44/50 clics de maison volés en prod → 0 ; skip diagnose-register → test vérifié.
+  · En cours : bancs UTC+Berlin, PRUEFUNG_BROWSER=1 (④ d'app-pruefung, plus de skip), audit complet après, build factice → PRÊT.
+- Ensuite : clés planspiel:* / innen:* (LIVRAISON-COMPLETE §B), intérieurs et jumeau_live d'abord.
+- Bloqué : non.

@@ -97,6 +97,12 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   puis lectures — ordre fixé dans PlanspielTor (épinglé).
 - A36 : ligne Empfehlung envoyée à COORD pour allumage-pose-n §15.
 
+- planspiel-vorladen-1219 1a8e72b93c — POSE-N #134 (chez B).
+- planspiel-vorladen-2-1219 (décision COORD 02:38) PRÊT 3454f80f3f : PlanspielTor INTOUCHÉ (garde puls-1218 = exactement
+  2 lignes, déjà prises) ; lectures au premier geste sur l'onglet (survol/appui/focus/clic, 1×/10 s) → quellenVorziehen
+  (quellen.js), reprises 1× par quellenLesen (< 30 s, même profil/jour) ; ville −3,0 à −4,3 s (≈ 3,7 s au lieu de ≈ 7,8 s).
+  Banc messen hover: sur vitesse4-1218 0bf5ad77a2 (banc seul).
+
 ## FUTUR
 - A44 (zuruecknehmen : pas de bouton sans le droit, message allemand au refus, banc), puis A23 (selbst.js 661/104/765 calculés du catalogue, clé AUS).
 
