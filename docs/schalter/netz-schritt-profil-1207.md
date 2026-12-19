@@ -1,4 +1,4 @@
-# Schalter `netz:schritt_profil_1207` — Motor-Schritt mit Profil (Erledigt für Profil-Mitglieder)
+# `netz:schritt_profil_1207` — Schalter `netz:schritt_profil_1207` — Motor-Schritt mit Profil (Erledigt für Profil-Mitglieder)
 
 07.12.2026, M3-NS (Branche `m3/netz-schritt-profil-1207`, Basis `aedde2f694` = Prod). `read_from`, nur **Server**. Standard
 **AUS** (Schlüssel fehlt). Migration `20261207210500_netz_schritt_profil.sql`, Inverse

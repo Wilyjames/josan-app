@@ -1,4 +1,4 @@
-# Schalter `netz:ende_fakten_1208` — Endfakten der Schritte und Erinnerungen ohne erledigte Teile
+# `netz:ende_fakten_1208` — Schalter `netz:ende_fakten_1208` — Endfakten der Schritte und Erinnerungen ohne erledigte Teile
 
 08.12.2026, M3-NE (Branche `m3/netz-ende-fakten-1208`, Basis `c7856fce90` = Prod). `read_from`, nur **Server**. Standard
 **AUS** bis zur Pose; **Lieferzustand = AN** (Regel der Inhaberin 08.12 : nichts wird ausgeschaltet geliefert — der Schlüssel
