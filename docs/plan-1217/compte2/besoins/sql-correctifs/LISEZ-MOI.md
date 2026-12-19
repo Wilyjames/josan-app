@@ -42,6 +42,10 @@ les a confiés à DOSSIER (`20261218540300_v2_ticks_datum_sicher`, branche `repr
     - Ce banc est **rouge en prod nue** (`f2434b4a77`, `975579de5c`) : ⑥ « refusé sous la clé AN… », 55000.
     - La cause : 200000 redéfinit `zwilling_fakten_melden`, née en 730000, et la liste ne le savait pas. 506203 (04l) redéfinit `zwilling_ueberwachung_stand`, née en 200000.
     - Avec 07l : 16 sur 16.
+- **Preuve** (détail dans `pose-l/07l-DECISION-COMPTE-1.md`) :
+  - sur `f2434b4a77` + 04l + 05l + 07l : 14 fichiers × UTC et Berlin = 28 verts sur 28, `grep` vide ;
+  - sur `975579de5c` : 26 sur 28. Les 2 rouges sont `hf-ios/garde-statique` (pas de hotfix iOS), déjà rouge sur l'arbre nu ;
+  - build factice : 142 assets, 0 hôte réel.
   - `chat-ereignis-503600-pglite` n'existe pas en l : pas de ligne.
 - **Banc** : la sorte `chat_problem` (503600) n'existe pas en l. `f44-ereignis-frist-pglite` y joue `planaenderung`, la seule sorte datée de la pose l (titre « KW nn »).
   - Plus un 5e test : la chaîne aller → inverse → aller à l'octet (functiondef, ACL, `security definer` et `search_path`, déclencheurs de `zwilling_fakten`) ;

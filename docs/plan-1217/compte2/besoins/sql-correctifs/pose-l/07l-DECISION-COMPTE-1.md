@@ -87,3 +87,42 @@ Coût :
   revenir en arrière sans migration.
 
 Estimation : une demi-fenêtre, soit la migration, l'inverse, le banc, la fiche et les listes, prouvés UTC et Berlin.
+
+## Preuves (arbres jetables ; chaque fichier lancé seul avec `--maxWorkers=1`, en `TZ=UTC` puis en `TZ=Europe/Berlin` ; verdict lu au code de sortie)
+
+`git am` de `04l` → `05l` → `07l`, sur deux arbres, sans conflit.
+
+**Arbre (1) : `f2434b4a77` (la prod).** 14 fichiers × 2 fuseaux = **28 verts sur 28**, et le `grep -E 'failed|skipped|:: *$'` est vide.
+
+| Fichier | Tests |
+|---|---|
+| `c2-patchs-sql/f44-ereignis-frist-pglite` (07l, dont la chaîne aller → inverse → aller à l'octet) | 5/5 |
+| `zwei-tabs-c2-server-1219-pglite`, rejoué en l (`bancs/…-sur-pose-l.test.js.txt`) | 3 verts + 1 attendu en échec : les 2 `it.fails` « BESOIN » sont passés en `it` et sont verts, le « constat » est en `it.fails` |
+| `tagesbericht/vertretung-pglite` | 24/24 |
+| `wache1-jede-tabelle-sagt-ihre-klasse` | 9/9 |
+| `g6-inverse-gardes-1204-pglite` | 10/10 |
+| `n3-q2-1213/7-ereignis-start-pglite` | 16/16 (rouge sur la prod nue, voir plus bas) |
+| `n3-q2-1213/7-ereignis-start-file` | 12/12 |
+| `v2/keine-paie` | 194/194 |
+| `hf-ios/garde-statique` | 3/3 |
+| `material-objekt-1213-pglite`, `material-objekt-730700-pglite` | 7/7, 6/6 |
+| `f39-b1-ueberwachung-pglite`, `f39-b2-marken-pglite` (04l, 05l) | 3/3, 3/3 |
+| `w4/migrationen-versionen-eindeutig` | 1/1 |
+
+**Arbre (2) : `975579de5c` (contrôle).** Les mêmes 14 fichiers : 26 verts sur 28.
+- Les 2 rouges : `hf-ios/garde-statique` ① « aucun lookbehind », en UTC et en Berlin.
+- Ce banc est rouge aussi sur `975579de5c` nu : cette base n'a pas le hotfix iOS. C'est la raison pour laquelle on pose sur `f2434b4a77`.
+
+**Rouge préexistant en prod, corrigé par une ligne de liste de 07l.**
+- `7-ereignis-start-pglite` ⑥ « refusé sous la clé AN… » est rouge sur `975579de5c` nu, sur `f2434b4a77` nu et sur `f2434b4a77` + 04l + 05l : l'inverse de 730000 refuse (55000).
+- La cause : `20261218200000_v2_ueberwachung` redéfinit `zwilling_fakten_melden` (né en 730000), et la liste `NACH_661000` ne le savait pas.
+- 07l l'ajoute, avec 506203 (04l, qui redéfinit `zwilling_ueberwachung_stand`, né en 200000). L'ordre inverse est strict.
+
+**Migration identique.** `20261219506206` et son inverse ont le même sha256 dans 07 et dans 07l (`e8f557e8bb01…` et `d72ebc0abc51…`).
+
+**Build factice de l'arbre (1).**
+- Les 6 variables `VITE_SUPABASE_{URL,KEY}{,_PRODUKTION,_STAGING}` sont à `https://faux.supabase.co` et `faux`.
+- `npx vite build` : code 0, 142 assets (≤ 400).
+- Hôtes `*.supabase.co` présents : `faux.supabase.co`, et `bank.supabase.co`, qui est un littéral de la garde `keinRueckfallAufProduktion` de `src/supabase.js`.
+- 0 hôte réel (comparé aux valeurs du conteneur, sans les afficher).
+- `eyJhbGciOi…` dans `sharepoint-*.js` est l'en-tête JWE fixe de MSAL, pas une clé.
