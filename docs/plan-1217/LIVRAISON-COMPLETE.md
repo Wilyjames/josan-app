@@ -230,7 +230,7 @@ Méthode : contenu, pas sha. « x % » = part des lignes de code ajoutées (src/
 |---|---|---|---|
 | z1/fusion-fixes-1213 | d165ea7a2c | 0 | **DÉJÀ DEDANS** (patch identique) |
 | z1/zwilling-regler-1213 | d8c913aa18 | 0 | **DÉJÀ DEDANS** (patch identique) |
-| z1/farbe-regler-1213 | d57cd0d68d | 1 | **LIVRER** → reprise/z1-farbe-regler-1219 (bancs en cours, PRÊT à suivre) (zwilling:farbe_premium_1213 AUS ; seule branche z1 dont le code manque dans l'essai) |
+| z1/farbe-regler-1213 | d57cd0d68d | 1 | **LIVRER** → reprise/z1-farbe-regler-1219 **c769b68155** (PRÊT : farbe-premium 5/5, AUS à l'octet de l'essai ; 47 bancs voisins verts en UTC et Berlin sauf 4 rouges/skip préexistants sur l'essai nu ; build factice rc 0, 167 assets, 0 hôte) (zwilling:farbe_premium_1213 AUS ; seule branche z1 dont le code manque dans l'essai) |
 | z1/hotfix-profil-1213 | ec988eae09 | 1 | **DÉJÀ DEDANS** (99 % ; migration 20261213740200 présente) |
 | z1/rouge-t4-1213 | 8a3073f603 | 1 | **REMPLACÉE** : le seul commit régénère les empreintes et fixtures du 13.12 ; elles ont été régénérées depuis dans l'essai (bancs verts) |
 | z1/670100-skomm-1213 | 140e8825ee | 2 | **REMPLACÉE par 8da42b476e** (N1 : l'inverse de 670100 rend le corps de 423130) ; migration 670100 identique dans l'essai |
