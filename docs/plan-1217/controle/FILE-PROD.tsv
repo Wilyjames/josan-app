@@ -152,3 +152,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T12:43Z	c3/releves-1219	ad48b2cbe1	A6	C3	CONTROLE-OK	-	concept:v2_ablesung_diff_1219	base 06bea5e1ad (6 commits)
 2026-12-19T12:43Z	c3/veroeff-entwurf-1219	ad85c83f46	A6	C3	CONTROLE-OK	-	concept:v2_entwurf_1219	base 06bea5e1ad (4 commits)
 2026-12-19T12:48Z	c3/hotfix-bestand-null-1219	2afc48a9f1	A6	C3	CONTROLE-OK	-	fix:bestand_ungelesen_1219	base 2673b4212e (3 commits)
+2026-12-19T12:49Z	c3/oublis-outil-1219	a3207f19bd	A5	C3	CONTROLE-OK	-	-	base 64f9bcc6fa (5 commits)
