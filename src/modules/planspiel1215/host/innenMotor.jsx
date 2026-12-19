@@ -40,7 +40,7 @@ export const QUELLE_WORT = Object.freeze({
   profilNamen: "Profile", probleme: "Probleme", nichtkonformitaeten: "Nichtkonformitäten", nachtraege: "Nachträge", meldungen: "Meldungen",
   material: "Material", leitstand: "Leitstand", lager: "Lager", karte: "Schalter", fahrgemeinschaften: "Fahrgemeinschaften",
   fahrgemeinschaft: "Fahrgemeinschaft", auditmappen: "Auditmappen",
-  ablaufStufen: "Stufen der Abläufe", selbststaendigkeit: "Selbstständigkeit", schutzRegler: "Schutzregler", auftraege: "Aufträge",
+  ablaufStufen: "Stufen der Abläufe", selbststaendigkeit: "Selbstständigkeit", schutzRegler: "Schutzregler", auftraege: "Aufträge", autopilotStufen: "Stufen des Autopiloten", netzVerlauf: "Verlauf der Vernetzung", schalter: "Schalter",   // P (patch compte 2 vague6/01, ligne complétée) : autopilot_stufen_lesen, netz_zwilling_verlauf, la carte des clés
 });
 export function quelleWort(k) {
   const t = txt(k); if (!t) return null;

@@ -30,6 +30,13 @@
   - `kv_spiegel_fehler` : hors du profil Administrator, aucune Glocke, seulement la définition ;
   - `nachricht` : le nombre et l'état, jamais l'expéditeur ni le texte.
 
+**Les 6 types de la pose n (V6-1, patch compte 2 `besoins/vague6/03`)** : `stammdaten_unvollstaendig`, `quelle_veraltet`,
+`v2_pilot_anhalten`, `v2_freigabe_neu_pruefen`, `ressource_zurueck`, `lektion_revision` — chacun porte SA clé dans le catalogue
+(`schalter`). Un lecteur par type (`signalInnen…`, même re-export par `signale.js`) ; tant que la clé du type OU
+`concept:signale_v2_1216` n'est pas « an » (`schalterAus`) : la définition seule, « Dieses Signal ist aus: keine Meldungen. »,
+aucune Glocke, aucun lien vers une personne. `v2_pilot_anhalten` (décision de la GF) : Glocken pour la Geschäftsführung seulement.
+Banc : `lesen/innen/__tests__/vague6-ohne-ablauf-6-1219.test.js`. Lohn/Projekte : manuell, auf Wunsch des Chefs — aucun de ces types n'en est.
+
 **Montage (PLANSPIEL)** :
 - la scène dessine `sig.<typ>` pour ces 5 types ;
 - la table (`zuordnung-p2.json` → `zuordnung.gen.json`) reçoit `sig.<typ>` → `{ domaene: "signale", datei: "lesen/innen/signale.js", leser: <LESER_JE_TYP[typ]>, anker: "signale", filter: { code: <typ> } }` ;
