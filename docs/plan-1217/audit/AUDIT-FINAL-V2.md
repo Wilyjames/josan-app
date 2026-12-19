@@ -61,6 +61,7 @@ détail manque », MANQUE = « rien dans le code ») : AUDIT-09-10 (l. 8-9), AUD
   - `antwortWirkung` (§07) ;
   - `betraegeFuer`, `reserveSollPruefen`, `aenderungsLast`, `erwerbWirkung` (§08) ;
   - `abwesendeKonten` (§11) ;
+  - `ersterSchirm` (§10.4 E-1/E-2), dont le relais `mitAudit104` n'est pas monté ;
   - `fuerKanal` (§10.1/16.5).
 
   Chacune corrige la règle de calcul, mais pas ce que la personne voit. Les « BESOIN COMPTE 1 » des chapitres sont **tous encore
@@ -244,20 +245,22 @@ montre faite.**
 
 ### §10.4 Mein digitaler Zwilling — AUDIT-10-4
 
-Corrections sous `concept:v2_audit_10_4_1219`, arrivées dans la **pose n** par `reprise/v2-mz-audit104-1218` `6d32d6b8d7`
-(`v2/audit104/erster.js`, monté par `ansicht/mz/audit104.js`).
+Corrections sous `concept:v2_audit_10_4_1219`. La branche `c2-audit-10-4-1219` n'est fusionnée nulle part : son moteur
+`v2/audit104/erster.js` arrive dans la **pose n** par `reprise/v2-mz-audit104-1218` `6d32d6b8d7`, et V2-MZ a réparti les écarts
+dans `ansicht/mz/` (`audit104.js`, `fallOrt.js`, `modulWeg.js`, `host.jsx`). *Revu à 01:00 : la première version de ce tableau
+donnait E-1/E-2 comme montés et E-5/E-7/E-8 comme ouverts ; c'est l'inverse.*
 
-| Id | Classe | Livré | État |
+| Id | Classe | Livré (pose n, `2dabda9b7e`) | État |
 |---|---|---|---|
-| E-1 objectif du jour | OUBLI | `erster.js:27` `tagesziel` | pose n · écran |
-| E-2 trois actions = V2 + Schritte + Aufträge | MANQUE | `erster.js:67` | pose n · écran |
-| E-3 « Heute keine eigenen … » faux | ERREUR | `erster.js` `satz` | pose n · écran |
-| E-4 « Wo werde ich gebraucht? » ouvrait « Im Blick » | ERREUR | `erster.js` `gebraucht` | pose n · écran |
-| E-5 « Bestätigung nachfassen » doit ouvrir la réponse à relancer | ERREUR | **listé, non corrigé** (`mz/modell.js:50`) | **ouvert** |
-| E-6 une alerte obligatoire urgente garde sa priorité | MANQUE | **listé** (la lecture serveur ne porte pas l'échéance) | **ouvert** (serveur) |
-| E-7 « Bett prüfen » et « Material bereitstellen » ouvrent l'objet concerné | MANQUE | **listé** (`modulWeg.js` : la semaine seulement) | **ouvert** |
-| E-8 « nicht gelesen » sans moyen de réessayer (Vertretung) | MANQUE | **listé** | **ouvert** |
-| E-9 filtre « für mein Profil » dans la liste commune | MANQUE | **listé** | **ouvert** |
+| E-1 objectif du jour | OUBLI | `audit104/erster.js:27` `tagesziel`, rendu par le bloc « Heute zuerst » du relais `mitAudit104` (`audit104/schalter.js`), **qui n'est appelé par aucun fichier** | pose n · **écran fehlt** |
+| E-2 trois actions = V2 + Schritte + Aufträge | MANQUE | `erster.js:67`, même relais non monté | pose n · **écran fehlt** |
+| E-3 « Heute keine eigenen … » faux | ERREUR | `ansicht/mz/audit104.js` `mzErster`, importé par `V2MeinZwilling.jsx:22` | pose n · écran |
+| E-4 « Wo werde ich gebraucht? » ouvrait « Im Blick » | ERREUR | même fichier, même import | pose n · écran |
+| E-5 « Bestätigung nachfassen » ouvre la réponse à relancer | ERREUR | `ansicht/mz/audit104.js` `verbUndErgebnis` (`NACHFASSEN`), lu par `mz/modell.js:19` | pose n · écran |
+| E-6 une alerte obligatoire urgente garde sa priorité | MANQUE | la lecture serveur ne porte pas l'échéance | **ouvert** (serveur) |
+| E-7 « Bett prüfen » ouvre la nuit, « Material bereitstellen » les unités | MANQUE | `ansicht/mz/fallOrt.js` (`?v2fall=`, `?v2tag=`), lu par `unterkunft/components/FallNacht.jsx` (monté dans `UnterkunftBereich.jsx`) et `material/components/FallEinheiten.jsx` (monté dans `MaterialModulKopf.jsx`) | pose n · écran |
+| E-8 « nicht gelesen » sans moyen de réessayer (Vertretung) | MANQUE | « Erneut prüfen », relu par `mz/host.jsx:10` | pose n · écran |
+| E-9 filtre « für mein Profil » dans la liste commune | MANQUE | rien dans `zwillingRegler/conceptReste/` ni `ansicht/mz/` | **ouvert** |
 
 ### §10.5 Terrain et §12 (début) — AUDIT-10-5-12 (échelle inverse, reclassée)
 
@@ -301,14 +304,14 @@ rejouer ». Les 3 LANGUE sont 2.2g, l. 707 et la moitié LANGUE de l. 696 ; s'y 
 
 | État | Lignes |
 |---|---:|
-| Corrigé jusqu'à l'écran (prod, pose m ou pose n), ou levé | 18 |
-| Corrigé **au moteur seulement** (écran fehlt, T3) | 28 |
-| Ouvert, fehlt, décision ou à rejouer | 33 |
+| Corrigé jusqu'à l'écran (prod, pose m ou pose n), ou levé | 19 |
+| Corrigé **au moteur seulement** (écran fehlt, T3) | 30 |
+| Ouvert, fehlt, décision ou à rejouer | 30 |
 
 **Ce qu'il faut retenir** :
 1. **En prod**, seule `fix:v2_geld_sicht_1218` porte une correction d'audit. Tous les écrans V2 sont dans le code de prod, mais
    aucune de leurs clés n'est allumée (relevé de 21:48, T5).
-2. **28 lignes sont corrigées au moteur sans écran** (T3). Les compter comme « fait » serait une erreur de lecture : le concept
+2. **30 lignes sont corrigées au moteur sans écran** (T3). Les compter comme « fait » serait une erreur de lecture : le concept
    décrit des écrans.
 3. **Trois LANGUE restent visibles dans la pose n** : guillemets français (`V2LageVoll.jsx:84`), « V-L erhalten. » et
    « Bett-C » (identifiants techniques bruts dans des textes de la Krise).
