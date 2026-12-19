@@ -59,6 +59,8 @@
 .pl-in-app .pl-start .pl-kn:not(.haupt) svg{color:var(--akzent)}
 .pl-in-app .pl-start .pl-kn:hover{transform:translateY(-1px)}
 .pl-in-app .pl-start .pl-zu{width:2rem;height:2rem;border-radius:999rem;background:var(--flaeche);border:1px solid var(--linie);color:var(--tx-body,var(--tinte))}
+/* ZUGANG-C1 (19.12) : le « × » de la fiche, cible 2.75rem au téléphone (1440 : inchangé) */
+@media (max-width:47.5rem){.pl-in-app .pl-seite .pl-zu{width:2.75rem;height:2.75rem}}
 .pl-in-app .pl-reiter{gap:.875rem;justify-content:space-between}
 .pl-in-app .pl-reiter button,.pl-in-app .pl-reiter button:hover,.pl-in-app .pl-reiter button.an{font-size:.8125rem}
 /* la fiche ouverte : la barre des questions se centre dans la place qui reste */
