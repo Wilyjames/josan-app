@@ -1,7 +1,7 @@
 // ============================================================
 //  V2 · ÉCRANS · choix/choixWelt.js (C2-ECRAN-CHOIX, lot 26, 19.12.2026) — les deux calculs de l'écran, sur COPIE FICTIVE.
 //  ① concept 7.5 — degré de certitude : la demande « C annehmen, A und B halten » (ch. 09) passée au moteur
-//     szenario/anfrage.js `machbarkeitAnfrage` sur l'état de référence fictif kriseWelt.js ; un bouton retire le
+//     szenario/anfrage.js `machbarkeitAnfrage` (par sa porte anfrageTor.js, clé concept:v2_faisable_1219) sur l'état de référence fictif kriseWelt.js ; un bouton retire le
 //     Fuhrpark de la copie pour montrer le cas « Quellen fehlen » (aucun verdict complet).
 //  ② concept 8.2 — choix « Kosten vor Reserve » : moteur ziel/varianten.js `zielSuche` puis ziel/abwaegung.js `abwaegen`
 //     sur une Übungswelt minimale (A ferme, C nouveau ; V-R véhicule interne, V-L location sans prix dans l'app).
@@ -10,7 +10,7 @@
 //  Codes A, B, C, R-x, S-x, V-x : aucune personne réelle. PUR : rien n'est lu, écrit, envoyé ni réservé.
 // ============================================================
 import { schichtSegment } from "../../kern/index.js";
-import { machbarkeitAnfrage } from "../../szenario/anfrage.js";
+import { anfrage } from "../../szenario/anfrageTor.js";   // la porte : clé concept:v2_faisable_1219 AUS → null, rien n'est calculé
 import { zielSuche } from "../../ziel/varianten.js";
 import { VORRANG, VORRANG_STANDARD } from "../../ziel/abwaegung.js"; import { fermetureAn } from "../fermeture.js";   // A46 (fix:v2_fermeture_1219), AUS
 import { abwaegenMitSchalter } from "../../ziel/abwaegungRang.js";
@@ -33,8 +33,8 @@ export function gewissheitTafel({ fuhrparkGelesen = true } = {}) {
   const C = w.engagements.find((e) => e.engagementId === "C");
   w.engagements = w.engagements.filter((e) => e.engagementId !== "C");
   if (!fuhrparkGelesen) delete w.fahrzeug;
-  const r = machbarkeitAnfrage({ referenz: w, geschuetzt: ["A", "B"], neu: [C], periode: { von: C.segment.von, bis: C.segment.bis },
-    optionen: OPTIONEN, regeln: { domaenen: ["fahrzeug", "betten"] } });
+  const r = anfrage({ referenz: w, geschuetzt: ["A", "B"], neu: [C], periode: { von: C.segment.von, bis: C.segment.bis },
+    optionen: OPTIONEN, regeln: { domaenen: ["fahrzeug", "betten"] } }); if (!r) return null;   // concept:v2_faisable_1219 AUS : pas de calcul, pas de carte
   const bester = r.plaene[0] || r.alle[0] || null;
   return { antwort: r.antwort, gewissheit: { ...r.gewissheit, text: lesbar(r.gewissheit.text) }, geltung: lesbar(r.geltung.text), bester: bester ? { name: bester.name, abdeckung: bester.abdeckung.text } : null,
     geprueft: r.alle.length, kopie: r.kopie, schreibt: r.schreibt };
