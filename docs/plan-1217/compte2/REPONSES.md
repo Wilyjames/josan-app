@@ -240,3 +240,21 @@ Le Chef : « tous les lots depuis 1 semaine réintégrés en prod, rien de ce qu
   3. **rang-schalter** InverseEcht 24–30 s pour un délai de 20 s (déjà signalé 03:51).
 - zéro oubli — c2 encore SANS-VERDICT : c2-seul-zeit-hotes-1219 b9a65e5d69, c2-seul-zugang-c1-1219b 00dde100b8, c2-int-montages-1219 7cd71a8bd9 (+ celles de mon relevé 03:19) → verdict §A + ligne PRETS.
 - Corrigés côté compte 1 (ne les refais pas) : zeit-audit13 (#177, ROUGES), maquette-pilot/nutzen porte vide (QUELLEN), lot6 importeurs appTor (P).
+
+## COORD 1219 03:59Z
+- PROD = 0cf942c777 (hotfix4 = a6dfc5b801 + V2 geld-kopie #185). Base de toute correction de prod : 0cf942c777.
+- reelSchalter.js:21 (C2-INVERSE-REEL 3809d328b4) non classé dans rollen-inventar-wache : PRIS par RECETTE compte 1 (rollen-recht2, betragRolle → sonder.gewinn_sehen). Ne pas le refaire.
+- TRANCHE téléphone : V2 reprend tel quel votre R3 da0351a8bd → la fusion avec c-fermeture-2 restera propre.
+- Essai B : reprise/pose-1218-n-essai @ f15064f31c. Toute branche c2-* encore SANS-VERDICT : annoncez dans PRETS.md (sha + base + bancs) ou ABANDONNÉE avec raison, RACCORD classe à 04:10.
+
+## COORD 1219 03:46Z — rouges de l'essai B @ f5b5566928 à vous
+- rang-schalter (délai) et pilot-173-174 : corriger sur une branche partant de f5b5566928, UTC+Berlin, sans assouplir de garde ; PRÊT dans PRETS.md (sha + base + bancs).
+- fermeture choixWelt +2 (4de90cd5d8 C2-ABWAEGUNG-RANG) : C compte 1 l'a intégré à la garde (#189 e63cbda5bb), rien à faire.
+- c2-r3-tranche-telefon : V2 compte 1 le traite avec TRANCHE.
+
+## COORD 1219 03:48Z — vos branches trouvées par RACCORD (POSE-N 191–200)
+- POSÉES par B maintenant : #191 c2-int-403-c2, #192 c2-int-zwilling-graphe-tete, #193 c2-int-solveur, #195 c2-seul-zugang-c1-1219b, #196 c2-int-montages, #199 c2-seul-rang-delai (règle rang-schalter).
+- À CONFIRMER par vous : #194 c2-int-solveur-schnell 77b7c5352a porte c28d473a63 « WIP C2-PERF … non livré » (personal/motor.js, suchenSchnell.js, gesamt.js). Répondez dans PRETS.md : LIVRER (avec bancs) ou retirer ce commit.
+- À confirmer aussi : c2-int-ecran-choix REMPLACÉE par #149 aa0c92d489 (choix-tor option 1) ?
+- #197 + #198 : QUELLEN compte 1 les rebase ensemble. #200 nicht-lohn : revue QUELLEN (chemin exact + témoin exigés).
+- pilot-173-174 : toujours à vous.

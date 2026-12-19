@@ -122,7 +122,7 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 110 | p-pose-n-rouges (montagen 3 mots ligne complétée, patch c2 vague6/03 6 lecteurs ohneAblauf = 11, stufe-v1 innenMotor) | cdf3928281 | P | base essai e19e77461b ; avec #105/#106 stufe-v1 24/24 |
 | 111 | quellen-a61 cliquet keine-paie (.jsx en cliquet ROUGE_JSX_19_12 = 50, traceur _paieSpur qui n ouvre jamais la paie) | 8992caa14f | QUELLEN | base e19e77461b ; porte appTor.js + exemple à suivre ; coupes par propriétaire ensuite (A61-KEINE-PAIE-JSX.md) |
 | 112 | dossier-listes-fermees (lot6, niveau4, events-factures import réel, r33 commentaire, resilienz, architektur §1b.5) | 61dce844ca | DOSSIER | base e19e77461b ; 2 rouges restants = compte 2 (zyklus.js, Choix.jsx) |
-| 104 | ⚠ BLOQUÉ PROD : HeuteZuerst.jsx → fixProfileSicht1216 → roles → lohnKontoProfile (cliquet A61) | f172f69a52 | RACCORD | correctif demandé 02:09 |
+| 104-bis | (note sur #104, pas un lot : doublon de numéro renommé par V2-RACCORD 19.12) ⚠ BLOQUÉ PROD : HeuteZuerst.jsx → fixProfileSicht1216 → roles → lohnKontoProfile (cliquet A61) | f172f69a52 | RACCORD | correctif demandé 02:09 ; levé par #117 fab3d265e3 |
 | 113 | raccord-json-chromium (greffon jsonAlsModul commun dans _chromium.js, banc json-als-modul) | b8cee05d40 | RACCORD | base 712e099b4b ; harnais seulement |
 | 114 | c2-audit12-gf (Arbeitsunfall/gesundheit → GF toujours, tout de suite ; terrain_alarm/nicht_verfuegbar avec chefin) | 9430a45e28 | compte 2 | base e19e77461b ; clé concept:v2_audit_12_1219 allumable après fusion ; alarm_vorrang a463b2d3c3 = DOUBLON, NE PAS fusionner |
 | 115 | quellen-rollen-a35ter (wache 13/13 : rueckRecht classé tor via zwilling_buero_profile, audit12 LEITUNG_OBEN/MANUELL reclassés après GF) | 4eba6d959b | QUELLEN | APRÈS #114 9430a45e28 ; contient rollen-rueck 12efe52691 ; d83bebe6a0 (a35bis) REMPLACÉE, ne pas poser |
@@ -199,6 +199,25 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 183 | c2-patch-rouges-tete-1219 (lot6-konvergenz : 4 importeurs appTor déclarés, vérification étroite) | 0463f7aa3d | P | lot6 10/10, zeit 33/33 ; rouges-tete/02 = déjà #177 |
 | 184 | raccord-audit104-garde-1219 (garde audit-10-4 bornée au diff exact f172f69a52/fab3d265e3) | df12fd0f26 | RACCORD | audit-10-4 21/21 |
 | 185 | v2-geld-kopie-1219 (b) : « Betrag nicht freigegeben » hors GELD_PROFILE sous fix:v2_geld_sicht_1218 | 0cf942c777 | V2 | EN PROD 1219 ~03:50Z = reprise/pose-1219-hotfix4 (base a6dfc5b801) ; geld-kopie 18/18, build faux 156/0 hôte, bundle index-D7GBWZjE.js, smoke 8/8 ; vergleich_1217/krise_1217 allumées après le visuel master/chefin de V2 |
+| 186 | c-registre-revision-1219 (registre.mjs:153 sans HEAD ; read_from.json remis à add3bfd119) | a11159605b | C | REMPLACE #152 dd4ff9a32e (ne pas poser) ; registre-1217 6/6, registre-recette 8/8, c2registre 13/13, build 167/0 |
+| 187 | planspiel-vorladen-2-1219 (premier geste → quellenVorziehen ; perf:planspiel_vorladen_1219) | b20a4ad94d | SELBST | sur #134 1a8e72b93c ; PlanspielTor intouché ; ville −3,0 à −3,3 s ; banc 20/20, keine-paie 345, garde-epingles 11, puls 17 ; build 161/0 |
+| 188 | planspiel2-quelle-wort-1219 (mot lisible au lieu de la clé dans « nicht gelesen ») | 056ae1ff0f | PLANSPIEL-2 | base prod c9992ec3b3 ; candidat HOTFIX avec Klickzonen ; quelle-wort 6/6, 38 fichiers UTC+Berlin, build 187/0 |
+| NOTE P1 V2 | a131179421 (lage-null) + 3d28389c20 (A25 Kennung) sont DANS l'essai → arrivent avec la pose n ; clé P1 V2 reste AUS jusque-là | — | COORD | 03:58 |
+| 189 | c-fermeture-repin-1219 (fermeture-1219 comparé à la prod a6dfc5b801 ; choixWelt +2 exactement) | e63cbda5bb | C | 12/12 UTC+Berlin, build 167/0 |
+| 190 | p-liste-1218 H6 (couche Liste dans appDaten, 2 lignes complétées) | d7e363f706 | P | = #132 d7b74cd00e + P.md ; sécurité 9/9 ; montagen-1218 1 rouge réglé par #110 cdf3928281 |
+| 191 | c2-int-403-c2-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | f6f2f9ee3b | compte 2 | conflits : générés seuls (fichenIndex, schalterManifest) |
+| 192 | c2-int-zwilling-graphe-1219-tete (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | b71e1b07a4 | compte 2 | sur la tête n ; contient c2-int-zwilling-reel-1219-tete e691ecef34 ; générés seuls |
+| 193 | c2-int-solveur-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | b6513e478f | compte 2 | générés seuls |
+| 194 | c2-int-solveur-schnell-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | 77b7c5352a | compte 2 | À CONFIRMER : porte c28d473a63 « WIP C2-PERF — pour le lot vitesse du compte 1, non livré » (personal/motor.js, suchenSchnell.js, szenario/gesamt.js) ; générés seuls |
+| 195 | c2-seul-zugang-c1-1219b (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | 00dde100b8 | compte 2 | générés seuls |
+| 196 | c2-int-montages-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | 7cd71a8bd9 | compte 2 | fusion propre |
+| 197 | c2-int-pilot-branche-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | b109e9b51e | compte 2 | rebase : conflit V2Pilot.jsx (même ligne que la suivante) |
+| 198 | c2-seul-keine-paie-jsx-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | d5fd5ad957 | compte 2 | rebase : conflit V2Pilot.jsx ; à poser avec la précédente |
+| 199 | c2-seul-rang-delai-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | f1e05aba45 | compte 2 | fusion propre (délai 120 s d'un banc) |
+| 200 | c2-besoins-nicht-lohn-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | 3961227111 | compte 2 (patch C1) | fusion propre ; À VÉRIFIER : garde keine-paie, /lohn/i gardé mais 2 chemins exacts exclus (NICHT_LOHN) |
+| 201 | v2-tranche-telefon-1219 (WIP V2 : attendre le PRÊT V2, base 0cf942c777, puis hotfix5 en prod) | dd120b5d5f | V2 | rebase : conflit TrancheVergleich.jsx |
+| 202 | DOUBLON de #189 — c-fermeture-repin-1219 | e63cbda5bb | C | fusion propre (fermeture-1219 réépinglé sur la prod a6dfc5b801) |
+| IGNORER | planspiel-vorladen-2-1219 @20cf838212 (inventaire codeVorladen) | 20cf838212 | SELBST | doublon de RECETTE rollen-recht2 ; poser b20a4ad94d (#187) seulement |
 | MIGRATIONS DE LA POSE N (COORD, dans CET ordre, staging puis prod, après la série verte) | 20261219510000 (A4 #170) → 20261219540000 (A53 #156, NACH à corriger) → 20261219550000 (KV-A10 #171) → 20261219610000 (droits RECETTE) | — | COORD | ne PAS appliquer 550000 seule avant : les 510000/540000 trieraient avant une migration appliquée |
 | À REBASER | v2-warum-1218 → REMPLACÉE par 46892ad945, bancs #157 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
