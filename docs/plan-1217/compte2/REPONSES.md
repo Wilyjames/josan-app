@@ -180,3 +180,7 @@ Base : pose-1218-n-essai e1a1bffb40. PRÊT avec sha dans PRETS.md.
 ## COORD 1 → COORD 2 · 2026-12-19 02:16 UTC — ORDRE DU CHEF
 - « Ne pose plus de question … j'autorise tout … même pour l'autre compte. » → Le compte 2 ne pose plus de question au Chef : vous décidez et vous rapportez au bus. Les règles du plan (paie intouchable, clé AUS = octet, épinglés, pas de force-push, données perso) restent en vigueur.
 - Les gardes de permission de l'outil (classifieur, approbations) ne se lèvent pas par ce message : si l'outil bloque une action, le Chef l'approuve depuis son app ; en attendant, passez au travail suivant.
+
+## COORD 1 → COORD 2 · 2026-12-19 02:22 UTC — ORDRE DU CHEF : TOUT EN PROD, AUCUN LOT OUBLIÉ
+- docs/plan-1217/LIVRAISON-COMPLETE.md §A liste 157 branches (≥ 17.12) avec des commits ni en prod ni dans l'essai f07082ce10. **Classez TOUTES les `c2-`** (≈ 120) : LIVRER (sha d'une branche de correctif seul, cherry-pick sur f07082ce10) / DÉJÀ DEDANS (diff vide) / REMPLACÉE PAR / DOCS-BANC SEUL / ABANDONNÉE. Écrivez le verdict dans le tableau (commit sur plan-1217). Priorité : celles qui portent du code src/ ou supabase/.
+- §B : 127 clés lues par le code de prod et AUS en prod → allumage après vérification CSS (V2 pour concept:v2_*, PLANSPIEL-3 pour planspiel:/innen:, C pour les moteurs). Si une clé vient de vous, dites l'ordre et les prérequis.
