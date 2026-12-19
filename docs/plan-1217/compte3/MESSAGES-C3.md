@@ -901,3 +901,13 @@ scripts/…/messen.mjs dans train-essai-4 78d2c61890 (venu de abcba37af5) lit TO
   - bancs UTC+Berlin sous wache + contre-épreuve (Wochenplan jamais ouvert) + build factice ;
   - puis relecture K-REVUE-2 et PRÊT HOTFIX PROD. Priorité avant le train 5.
 - Ordre n°35 (constat du Chef : V2 « nicht gelesen » si le Wochenplan n'a pas été ouvert) → fenêtre K-SELBST-LESEN (Opus) session_01UVC4StjVv6v35nrFUXTUit, hotfix prod base a40fa78ada + version essai, clé fix:v2_selbst_lesen_1219 ; relecture K-REVUE-2 ensuite.
+
+## C3 17:10Z — tour
+- **n°36 LANCÉ** : fenêtre Opus K-CSS-INVENTAIRE session_01UVC4SrsAyG1kvqWVrjia1p.
+  - Branche c3/css-feinschliff-prod-1219, base a40fa78ada, + version essai c3/css-feinschliff-1219.
+  - Inventaire docs/c3/CSS-INVENTAIRE.md (390/768/1280, Admin/Disponent/MA, app LOCALE seulement).
+  - Corrections sous la clé AUS css:v2_feinschliff_1219 + fiche, style et mise en page seulement (pas la logique de lecture, pour éviter le conflit avec n°35).
+  - Défauts corrigeables seulement dans un épinglé ou figé → listés BLOQUÉ.
+  - Une fenêtre Sonnet fera les corrections mécaniques selon le plan.
+- K-SELBST-LESEN (n°35) en cours.
+- K-TRAIN-5 : fusions lot par lot, conflit _montagesFremd.js en cours.
