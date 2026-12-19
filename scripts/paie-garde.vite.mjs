@@ -12,9 +12,9 @@
 // =============================================================================
 import fs from "node:fs";
 import path from "node:path";
-import { istPaie, istPaieEng, OHNE_AUSNAHMEN } from "./paie-garde.mjs";
+import { istPaie, istPaieEng, istOhneAusnahme } from "./paie-garde.mjs";
 // C2 1219e : faux positifs « …lOhne… » (liste fermée de chemins exacts, scripts/paie-garde.mjs#OHNE_AUSNAHMEN) ; le reste du chemin sans « lohn »
-const istPaieAusnahme = (p) => { const r = p.split(path.sep).join("/"); const n = path.posix.normalize(r); return OHNE_AUSNAHMEN.some((a) => n.endsWith("/" + a) && !/lohn/i.test(n.slice(0, n.length - a.length)) && !/lohn/i.test(r.slice(0, r.lastIndexOf("/") + 1))); };
+const istPaieAusnahme = (p) => istOhneAusnahme(p);   // K-GARDE-ABS 1219 : chemin EXACT relatif à la racine (WURZEL) ; avant : tout chemin qui FINISSAIT par l'exception (même hors racine)
 
 const PREFIX = "\0paie-bouchon:";
 const ENDUNGEN = ["", ".js", ".jsx", ".mjs", ".ts", ".tsx", "/index.js", "/index.jsx"];
