@@ -481,3 +481,7 @@ rouges-pose-n `85864e4dd9`, stil-cle `3c916207e1`, sens-essai-n `16a26fc6fb`, co
 | `_c2-maquette-gemeinsam.js` | n (la règle « h » réécrite SANS lookbehind par le compte 1, contrôle de date) |
 | `zugangc1/__tests__/zugang-c1-1219-chromium.test.js` | 3 voies sur `0e97524152` : 2 conflits → n (RACCORD : style CALCULÉ de la liste, assembleur adapté) |
 | fichenIndex, schalterManifest, REGISTRE | scripts |
+
+### ⑧₃ `c2-rouges-pose-n-1219` @ `85864e4dd9` — 2 conflits
+| ETAT-CIBLE.json | n (l’entrée `zwilling:chat_ereignis_1219` existe déjà dans n, texte du compte 1 gardé) |
+| pilot-173-174.test.js | `von: 10` (consigne) |
