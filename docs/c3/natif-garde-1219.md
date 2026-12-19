@@ -26,7 +26,15 @@ esbuild (Go), rolldown (Rust, bundler de vite 8.1.4) et rollup lisent les source
 ## Outil de preuve : scripts/natif-ausschluss-1219.mjs (+ .json)
 - `node --import ./scripts/bank-wache.mjs scripts/natif-ausschluss-1219.mjs [--pruefen]`
 - Entrée : la liste `git ls-files` avec la pathspec n°47, en positifs de 1er niveau (le compte de noms de paie doit être 0, sinon arrêt).
-- Bancs natifs : le banc et ses aides relatives qui répondent au pré-grep natif.
+- Bancs natifs : le banc et ses aides relatives qui sont natives. Une aide relative est un import, ou un script lancé par un chemin écrit en texte (« ./x.mjs », « scripts/… »).
+- « Natif » = le pré-grep natif, PLUS deux formes qu'il ne voit pas (constat 22:15Z) :
+  - `import { build } from "vite"` + `build(…)` (ou `createBuilder`) ;
+  - le CLI `node …/vite.js build` (par exemple `execFileSync(node, ["node_modules/vite/bin/vite.js", "build"])`).
+  - Le pré-grep de la RÈGLE NATIF laisse donc passer ces bancs : BESOIN, l'élargir.
+- scripts/bank-wache.mjs (la garde) n'est jamais un site : il nomme les assembleurs sans assembler.
+- Comparaison avec K-SERVEUR-BOUCHON (Dnatif, 44 noms) : 43 sont retrouvés, tous avec paie > 0 ; aus-octet-global : 39 de paie (même compte).
+  - Absent : hotfix-arbzg-regelung-1113/regelung-rendu-browser. Il atteint boot-bank/bank.mjs (npx vite build) par un chemin calculé.
+  - Il est déjà NON PROUVÉ : il importe welt.mjs, interdit, et src/lib/woche.js, de la paie.
 - Entrées : les littéraux de chemin de ces fichiers ; pour un build de l'app entière, les scripts de index.html.
 - Fermeture : traversée en Node sous la wache, avec le test du NOM AVANT toute lecture. Un module de paie est compté, jamais ouvert, et son nom n'est jamais écrit.
 - Verdicts :
