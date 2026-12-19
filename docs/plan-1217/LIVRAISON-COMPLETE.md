@@ -407,6 +407,7 @@ Méthode : merge-tree dans l'essai (conflits listés), lignes ajoutées cherché
 | reprise/c2-int-relecture-c2-moteurs-1219 | 88fec797d0 | LIVRER → POSE-N 215 (proposé) | 2 bugs corrigés sous concept:v2_audit_18_20_1219 (naechtePreis en centimes, bilanz) + rapport ; fusion propre |
 | reprise/c2-int-relecture-sql-c2-1219 | 59e178f261 | LIVRER → POSE-N 216 (proposé) | relecture adverse du SQL compte 2 + banc (dernière migration de zwilling_ereignis_melden) ; fusion propre |
 | reprise/planspiel2-fil-1219 | 481fcbdc76 | EN COURS (WIP PLANSPIEL-2) | pas encore annoncé ; fusion propre (4 fichiers) |
+| reprise/c2-seul-pilot-fiches-1219 | 65008aeed5 | LIVRER → POSE-N 217 (proposé, rebase) | fiches §2bis (audit-12, auftrag-ein-fakt, neuberechnen) + pilot/plan.js liste unifiée ; REBASE : conflits plan.js, 3 fiches, REGISTRE (généré) — plan.js aussi touché par #207 (chaîne pilot-plan) : poser après #207 |
 
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
