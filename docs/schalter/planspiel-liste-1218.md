@@ -4,6 +4,8 @@
 **Rückweg** : si la clé est absente, illisible ou différente de "an", `ListeTor` rend ses enfants tels quels, sans aucun élément de plus : l'onglet « Planspiel » d'hier, à l'octet. Les lectures de la ville ne sont même pas touchées.
 La clé n'agit que là où `concept:planspiel_1215` est « an » : onglet « Planspiel » de « Mein Zwilling », profils du bureau.
 
+**Profil** : Büro-Profile mit Planspiel („Mein Zwilling“, Reiter „Planspiel“) — Umschalter „Karte | Liste“ und Zeile Echt/Simulation; Namen: Büro sieht sie, ein Mitarbeiter nur „Du“. Nur lesend, Rechte unverändert.
+
 **Pourquoi** : AUDIT PLANSPIEL, lot H6 (`docs/plan-1217/audit/AUDIT-PLANSPIEL.md`, CV:781, CV:358-364) : « Bascule « Liste » de la carte ; bandeau permanent de l'état de travail (Real / Probe) ». La carte seule ne se lit pas d'un coup d'œil, ni au téléphone, ni au lecteur d'écran. Rien ne disait non plus quand on regarde une simulation plutôt que le réel.
 
 **Ce que fait la clé**

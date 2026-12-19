@@ -1,5 +1,7 @@
 # `perf:planspiel_vorladen_1219` — le code de la ville prêt avant le clic sur « Planspiel »
 
+**Profil** : Kein Bildschirm (Leistung): nur Büro-Profile mit Planspiel (Mein Zwilling) laden dessen Code vor; Anzeige unverändert. Rechte unverändert.
+
 * **Clé CLIENT.** Fiche seule : pas dans `docs/schalter/ETAT-CIBLE.json`.
 * **AUS par défaut** = le comportement d'aujourd'hui : rien n'est planifié (aucun minuteur, aucun `import()`) ; le code de
   la ville part au clic sur l'onglet, comme hier.

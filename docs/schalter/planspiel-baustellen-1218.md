@@ -4,6 +4,8 @@
 **Rückweg** : clé absente, illisible ou différente de "an" → `appDaten.jsx` ne lit rien de plus et ne pose aucun champ `baustellen` ; `PL.appBaustellen()` rend `undefined` ; la ville dessine les 3 « Projekte der Woche » d'aujourd'hui, à l'octet.
 N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel » de « Mein Zwilling », profils du bureau).
 
+**Profil** : Büro-Profile im Planspiel (Mein Zwilling): alle Baustellen je KW, Namen der Mitarbeiter nur fürs Büro; nur Lesen. Rechte unverändert.
+
 **Pourquoi** : demande du Chef (18.12.) — « montre-moi toutes les Baustellen dans le Planspiel » ; « les Baustellen varient en fonction du Kalenderwoche … je ne veux pas quelque chose de figé ». Le Planspiel de prod ne dessinait que les 3 projets les plus chargés de la semaine (`host/quellenLeser.js` `projekteDerWoche`, `.slice(0, 3)`) et aucune Baustelle (inventaire `docs/planspiel-1215/jumeau-1218/INVENTAIRE-PROD.md`, ligne corrigée le 18.12.). Concept : CV:268 (un détail reste limité aux droits du lecteur), CV:298 et CV:352 (identité d'un objet), CV:931 et CV:953 (chaque chiffre avec sa date et sa source, sinon « nicht gelesen »), CV:1403 / R34 (état = icône + mot + couleur).
 
 **Ce que fait la clé**

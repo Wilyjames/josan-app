@@ -6,6 +6,8 @@ Rückweg : clé AUS → `zwilling_konto_abwesend` et `tagesbericht_abwesend_am` 
 `supabase/rollback/20261217200400_fix_eine_abwesenheit_inverse.sql` (corps de 20261213110000 et 20261125200000 à l'octet ;
 chaque lien du journal encore inchangé remis à vide ; fonctions retirées ; le journal reste, pour la trace). Aucun DELETE.
 
+**Profil** : Kein Bildschirm: Server-Regel „abwesend“ für Zwilling und Netz; Verknüpfung Dispo-Konto ↔ Mitarbeiter-Akte nur bei eindeutigen Fällen, den Rest klärt die Leitung. Rechte unverändert.
+
 **Ce que fait la clé** (FIX-PROFILS lot 5, audit 2 B3) :
 - une seule règle d'absence pour le jumeau et pour le Netz (`buero_abwesend_am`) : fenêtre du Tagesbericht, statut du jour
   (urlaub, krank, frei) ou absence approuvée (sans jamais rendre le motif). Avant : le jumeau ignorait le statut du jour et le
