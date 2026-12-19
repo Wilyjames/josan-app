@@ -318,8 +318,11 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
 - 09:1xZ fiches DOSSIER PRÊT reprise/raccord-fiches-dossier-1219 4879b592dc (16 clés V2/anschluss : 15 AN, rollen_recht AUS) → B.
   AVEU à COORD : scripts/echtzeit-karte.mjs lit tout src sans PAIE_NAME (lancé aux lots I163d, I166b, R09) ; périmé sur l'essai, non régénéré.
 
+- 19.12 09:28Z : SUIVI compte 2 (ordre COORD 09:25Z) écrit : bus reprise/plan-1217 29b37e3499, docs/plan-1217/compte2/SUIVI-1219.md ;
+  essai f6a860c6f8 ; 75 branches : INTÉGRÉ 15, REMPLACÉ 2, MANQUE 58 (raison par ligne). Signalé à COORD.
+
 ## PRÉSENT
-- Veille. Je ne lance plus echtzeit-karte.mjs (attente de C / COORD).
+- Veille. Lot BARREL 3eac8bc50c PRÊT ; suite juges/index.js en attente de l'ordre COORD. Je ne lance plus echtzeit-karte.mjs.
 
 ## FUTUR
-- Selon COORD / B.
+- Selon COORD / B ; tenir SUIVI-1219 à jour si COORD le demande.
