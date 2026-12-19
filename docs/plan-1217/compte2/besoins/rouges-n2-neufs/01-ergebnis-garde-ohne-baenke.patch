@@ -1,0 +1,13 @@
+diff --git a/src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx b/src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx
+index ff18ad8f4d..197ab1a31b 100644
+--- a/src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx
++++ b/src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx
+@@ -28,7 +28,7 @@ describe("① clé AUS = rien", () => {
+     const treffer = [];
+     const lauf = (d) => { for (const n of readdirSync(d, { withFileTypes: true })) {
+       const p = resolve(d, n.name);
+-      if (n.isDirectory()) { if (n.name !== "node_modules" && !p.includes("/v2/ansicht/ergebnis")) lauf(p); continue; }
++      if (n.isDirectory()) { if (n.name !== "node_modules" && n.name !== "__tests__" && !p.includes("/v2/ansicht/ergebnis")) lauf(p); continue; }   // I101 ⑤ : un banc n'est pas un lien de l'app (E7 rechte-v2-weitere, F12 c2-zugang importent l'écran pour le rendre)
+       if (/\.(jsx?|mjs)$/.test(n.name) && [...readFileSync(p, "utf8").matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+)["']/g)].some((m) => (m[1].startsWith(".") ? resolve(d, m[1]) : m[1]).includes("/v2/ansicht/ergebnis"))) treffer.push(p);   // un import (statique ou dynamique, relatif résolu) qui mène dans ergebnis/ ; lire la feuille (design.klassen lit ergebnis/stil.js) n'est pas importer
+     } };
+     lauf(src);
