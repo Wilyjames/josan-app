@@ -1,0 +1,444 @@
+{
+ "admin·lage·390": {
+  "d1": [],
+  "d2": [
+   "neu · V2 Heute auf den Ba : outline 4px + bord 1px + ombre ; largeur perdue 10px",
+   "neu · V2 LAGE Stand: 19.1 : outline 4px + bord 1px + ombre ; largeur perdue 10px"
+  ],
+  "d3": [],
+  "d4": [
+   "J couvre « Jetzt lösen » (J 727–776, barre 785, jd-knopf-rot, bottom 68px)",
+   "J couvre « In die Aufgabenliste » (J 727–776, barre 785, jd-knopf-rot, bottom 68px)",
+   "J couvre « Zur Durchführung › » (J 727–776, barre 785, jd-knopf-rot, bottom 68px)",
+   "J couvre « 07:00 –15:00 Germersheim Bf InfraGo 1 be » (J 727–776, barre 785, jd-knopf-rot, bottom 68px)",
+   "J couvre « Bestätigungen nachfassen 4 Leute 6 abgel » (J 727–776, barre 785, jd-knopf-rot, bottom 68px)",
+   "J couvre « Pflicht nicht gedeckt vor dem Einsatz Ge » (J 727–776, barre 785, jd-knopf-rot, bottom 68px)",
+   "J couvre « Rechnung fehlt Homburg (Saar) · 14.12.20 » (J 727–776, barre 785, jd-knopf-rot, bottom 68px)",
+   "J couvre « Alle Aufgaben 54 » (J 727–776, barre 785, jd-knopf-rot, bottom 68px)",
+   "J couvre « Mehr Vorschau, Dossiers, Josan » (J 727–776, barre 785, jd-knopf-rot, bottom 68px)",
+   "J couvre «  » (J 727–776, barre 785, jd-knopf-rot, bottom 68px)"
+  ],
+  "d5": [],
+  "d6": [
+   "« BLOCKIERT NICHT GELESEN » 5.78:1 (rgb(95, 102, 114))",
+   "« FRAGIL NICHT GELESEN » 5.78:1 (rgb(95, 102, 114))",
+   "« BEREIT NICHT GELESEN » 5.78:1 (rgb(95, 102, 114))"
+  ],
+  "d7": [
+   "« Ursache prüfen » inactif, raison seulement en title",
+   "« Optionen vergleichen » inactif, raison seulement en title"
+  ],
+  "d8": [],
+  "d9": []
+ },
+ "admin·gfcockpit·390": {
+  "d1": [
+   "neu · V2 LAGE Stand: 19.1 : écart 7px, marque -3px sur la précédente"
+  ],
+  "d2": [
+   "neu · V2 Heute auf den Ba : outline 4px + bord 1px + ombre ; largeur perdue 10px",
+   "neu · V2 LAGE Stand: 19.1 : outline 4px + bord 1px + ombre ; largeur perdue 10px"
+  ],
+  "d3": [],
+  "d4": [
+   "J couvre « Jetzt lösen » (J 732–776, barre 785, , bottom 68px)",
+   "J couvre « Zur Durchführung › » (J 732–776, barre 785, , bottom 68px)",
+   "J couvre « Öffnen » (J 732–776, barre 785, , bottom 68px)",
+   "J couvre « Lage öffnen » (J 732–776, barre 785, , bottom 68px)"
+  ],
+  "d5": [],
+  "d6": [
+   "« BLOCKIERT NICHT GELESEN » 5.78:1 (rgb(95, 102, 114))",
+   "« FRAGIL NICHT GELESEN » 5.78:1 (rgb(95, 102, 114))",
+   "« BEREIT NICHT GELESEN » 5.78:1 (rgb(95, 102, 114))"
+  ],
+  "d7": [
+   "« Ursache prüfen » inactif, raison seulement en title",
+   "« Optionen vergleichen » inactif, raison seulement en title"
+  ],
+  "d8": [],
+  "d9": []
+ },
+ "admin·tagesberichte_team·390": {
+  "d1": [],
+  "d2": [
+   "neu · V2 39 von 51 Berich : outline 4px + bord 1px + ombre ; largeur perdue 10px"
+  ],
+  "d3": [],
+  "d4": [
+   "J couvre « CC Carla Conrad 1 Funktion 100 % Zuletzt » (J 732–776, barre 785, , bottom 68px)",
+   "J couvre « Anna Arndt 80 % 8 von 10 erfasst · 2 off » (J 732–776, barre 785, , bottom 68px)",
+   "J couvre « Ben Bauer 92 % 12 von 13 erfasst · 1 off » (J 732–776, barre 785, , bottom 68px)",
+   "J couvre « David Dietz 42,5 Std. 42,5 Std. · Ø 8,5  » (J 732–776, barre 785, , bottom 68px)"
+  ],
+  "d5": [],
+  "d6": [],
+  "d7": [],
+  "d8": [],
+  "d9": [
+   "titre de la barre du haut vide"
+  ]
+ },
+ "admin·mein_zwilling·390": {
+  "d1": [
+   "neu · V2 MEIN ZWILLING ·  : écart -5px, marque 9px sur la précédente"
+  ],
+  "d2": [
+   "neu · V2 Eigene Aufgaben  : outline 4px + bord 1px + ombre ; largeur perdue 10px",
+   "neu · V2 MEIN ZWILLING ·  : outline 4px + bord 1px + ombre ; largeur perdue 10px"
+  ],
+  "d3": [],
+  "d4": [],
+  "d5": [
+   "bas du contenu à 780px, barre à 781px (padding-bottom .content = 0px)"
+  ],
+  "d6": [
+   "« Eigene Aufgaben noch nicht vollständig g » 5.78:1 (rgb(95, 102, 114))",
+   "« Noch nicht vollständig geprüft » 5.78:1 (rgb(95, 102, 114))"
+  ],
+  "d7": [],
+  "d8": [],
+  "d9": [
+   "titre de la barre du haut vide"
+  ]
+ },
+ "admin·mein_zwilling+Planspiel·390": {
+  "d1": [],
+  "d2": [],
+  "d3": [],
+  "d4": [],
+  "d5": [],
+  "d6": [],
+  "d7": [],
+  "d8": [],
+  "d9": [
+   "titre de la barre du haut vide"
+  ]
+ },
+ "admin·plan·390": {
+  "d1": [
+   "neu · V2 WOCHENPLAN · VER : écart 7px, marque -3px sur la précédente",
+   "neu · V2 8 Personentage f : écart -5px, marque 9px sur la précédente"
+  ],
+  "d2": [
+   "neu · V2 Heute auf den Ba : outline 4px + bord 1px + ombre ; largeur perdue 10px",
+   "neu · V2 WOCHENPLAN · VER : outline 4px + bord 1px + ombre ; largeur perdue 10px",
+   "neu · V2 8 Personentage f : outline 4px + bord 1px + ombre ; largeur perdue 10px"
+  ],
+  "d3": [],
+  "d4": [
+   "J couvre « ＋ Schicht » (J 727–776, barre 785, , bottom 68px)",
+   "J couvre « ⟳ Zwilling » (J 727–776, barre 785, , bottom 68px)",
+   "J couvre « 🗑 Baustelle » (J 727–776, barre 785, , bottom 68px)",
+   "J couvre « ◷ 24 Std. » (J 727–776, barre 785, , bottom 68px)",
+   "J couvre « ＋ » (J 727–776, barre 785, , bottom 68px)",
+   "J couvre « × » (J 727–776, barre 785, , bottom 68px)",
+   "J couvre « Nicht gesendete Schichten senden (3) » (J 727–776, barre 785, , bottom 68px)",
+   "J couvre « VORSCHAU 16 Schichten 138 Std. laut Plan » (J 727–776, barre 785, , bottom 68px)",
+   "J couvre «  » (J 727–776, barre 785, , bottom 68px)",
+   "J couvre « Plan / Ist 2 / 32 › » (J 727–776, barre 785, , bottom 68px)",
+   "J couvre « Diese Woche prüfen › » (J 727–776, barre 785, , bottom 68px)",
+   "J couvre « Rechnung fehlt Homburg (Saar) +22 › » (J 727–776, barre 785, , bottom 68px)"
+  ],
+  "d5": [],
+  "d6": [],
+  "d7": [],
+  "d8": [],
+  "d9": []
+ },
+ "admin·fuel·390": {
+  "d1": [],
+  "d2": [
+   "neu · V2 Gesamtkosten 147 : outline 4px + bord 1px + ombre ; largeur perdue 10px"
+  ],
+  "d3": [],
+  "d4": [
+   "J couvre « Kraftstoff-Anfrage offen › » (J 727–776, barre 785, , bottom 68px)"
+  ],
+  "d5": [],
+  "d6": [],
+  "d7": [],
+  "d8": [],
+  "d9": []
+ },
+ "admin·lage·768": {
+  "d1": [],
+  "d2": [
+   "neu · V2 LAGE Stand: 19.1 : outline 4px + bord 1px + ombre ; largeur perdue 10px"
+  ],
+  "d3": [],
+  "d4": [],
+  "d5": [],
+  "d6": [
+   "« BLOCKIERT NICHT GELESEN » 5.78:1 (rgb(95, 102, 114))",
+   "« FRAGIL NICHT GELESEN » 5.78:1 (rgb(95, 102, 114))",
+   "« BEREIT NICHT GELESEN » 5.78:1 (rgb(95, 102, 114))"
+  ],
+  "d7": [
+   "« Ursache prüfen » inactif, raison seulement en title",
+   "« Optionen vergleichen » inactif, raison seulement en title"
+  ],
+  "d8": [],
+  "d9": []
+ },
+ "admin·gfcockpit·768": {
+  "d1": [],
+  "d2": [
+   "neu · V2 LAGE Stand: 19.1 : outline 4px + bord 1px + ombre ; largeur perdue 10px"
+  ],
+  "d3": [],
+  "d4": [
+   "J couvre « Experte » (J 828–884, barre 900, , bottom 16px)",
+   "J couvre « Sonderfälle mit Handlungsbedarf 23,5 Stu » (J 828–884, barre 900, , bottom 16px)",
+   "J couvre « Zu den Leistungsnachweisen › » (J 828–884, barre 900, , bottom 16px)",
+   "J couvre « Öffnen » (J 828–884, barre 900, , bottom 16px)",
+   "J couvre « Lage öffnen » (J 828–884, barre 900, , bottom 16px)"
+  ],
+  "d5": [],
+  "d6": [
+   "« BLOCKIERT NICHT GELESEN » 5.78:1 (rgb(95, 102, 114))",
+   "« FRAGIL NICHT GELESEN » 5.78:1 (rgb(95, 102, 114))",
+   "« BEREIT NICHT GELESEN » 5.78:1 (rgb(95, 102, 114))"
+  ],
+  "d7": [
+   "« Ursache prüfen » inactif, raison seulement en title",
+   "« Optionen vergleichen » inactif, raison seulement en title"
+  ],
+  "d8": [],
+  "d9": []
+ },
+ "admin·tagesberichte_team·768": {
+  "d1": [],
+  "d2": [
+   "neu · V2 39 von 51 Berich : outline 4px + bord 1px + ombre ; largeur perdue 10px"
+  ],
+  "d3": [],
+  "d4": [
+   "J couvre « Erledigt » (J 828–884, barre 900, , bottom 16px)",
+   "J couvre « Ø STD./TAG 7,16 Std. je Tag mit Zeit » (J 828–884, barre 900, , bottom 16px)",
+   "J couvre « BB Ben Bauer 2 Funktionen 92 % Zuletzt e » (J 828–884, barre 900, , bottom 16px)",
+   "J couvre « Signale im Stamm bearbeiten » (J 828–884, barre 900, , bottom 16px)"
+  ],
+  "d5": [],
+  "d6": [],
+  "d7": [],
+  "d8": [],
+  "d9": [
+   "titre de la barre du haut vide"
+  ]
+ },
+ "admin·mein_zwilling·768": {
+  "d1": [
+   "neu · V2 MEIN ZWILLING ·  : écart -5px, marque 9px sur la précédente"
+  ],
+  "d2": [
+   "neu · V2 Eigene Aufgaben  : outline 4px + bord 1px + ombre ; largeur perdue 10px",
+   "neu · V2 MEIN ZWILLING ·  : outline 4px + bord 1px + ombre ; largeur perdue 10px"
+  ],
+  "d3": [],
+  "d4": [
+   "J couvre « Verteilung öffnen » (J 828–884, barre 900, , bottom 16px)"
+  ],
+  "d5": [],
+  "d6": [
+   "« Eigene Aufgaben noch nicht vollständig g » 5.78:1 (rgb(95, 102, 114))",
+   "« Noch nicht vollständig geprüft » 5.78:1 (rgb(95, 102, 114))"
+  ],
+  "d7": [],
+  "d8": [],
+  "d9": [
+   "titre de la barre du haut vide"
+  ]
+ },
+ "admin·mein_zwilling+Planspiel·768": {
+  "d1": [],
+  "d2": [],
+  "d3": [],
+  "d4": [
+   "J couvre « Einstellen » (J 828–884, barre 900, , bottom 16px)"
+  ],
+  "d5": [],
+  "d6": [],
+  "d7": [],
+  "d8": [],
+  "d9": [
+   "titre de la barre du haut vide"
+  ]
+ },
+ "admin·plan·768": {
+  "d1": [
+   "neu · V2 8 Personentage f : écart -5px, marque 9px sur la précédente"
+  ],
+  "d2": [
+   "neu · V2 WOCHENPLAN · VER : outline 4px + bord 1px + ombre ; largeur perdue 10px",
+   "neu · V2 8 Personentage f : outline 4px + bord 1px + ombre ; largeur perdue 10px"
+  ],
+  "d3": [],
+  "d4": [
+   "J couvre « Details » (J 825–884, barre 900, , bottom 16px)",
+   "J couvre « Fragen » (J 825–884, barre 900, , bottom 16px)",
+   "J couvre « Mo., 14.12. 1 Konflikt ▸ » (J 825–884, barre 900, , bottom 16px)",
+   "J couvre « Ausgewogen ▾ » (J 825–884, barre 900, , bottom 16px)",
+   "J couvre « ＋ » (J 825–884, barre 900, , bottom 16px)",
+   "J couvre « 🗑 Baustelle » (J 825–884, barre 900, , bottom 16px)",
+   "J couvre « ⟳ » (J 825–884, barre 900, , bottom 16px)",
+   "J couvre « × » (J 825–884, barre 900, , bottom 16px)",
+   "J couvre « ＋ BAUSTELLE » (J 825–884, barre 900, , bottom 16px)"
+  ],
+  "d5": [],
+  "d6": [],
+  "d7": [],
+  "d8": [],
+  "d9": []
+ },
+ "admin·fuel·768": {
+  "d1": [],
+  "d2": [
+   "neu · V2 Gesamtkosten 147 : outline 4px + bord 1px + ombre ; largeur perdue 10px"
+  ],
+  "d3": [],
+  "d4": [
+   "J couvre « ✕ Ablehnen » (J 825–884, barre 900, , bottom 16px)"
+  ],
+  "d5": [],
+  "d6": [],
+  "d7": [],
+  "d8": [],
+  "d9": []
+ },
+ "admin·lage·1280": {
+  "d1": [],
+  "d2": [
+   "neu · V2 LAGE Stand: 19.1 : outline 4px + bord 1px + ombre ; largeur perdue 10px"
+  ],
+  "d3": [],
+  "d4": [],
+  "d5": [],
+  "d6": [
+   "« BLOCKIERT NICHT GELESEN » 5.78:1 (rgb(95, 102, 114))",
+   "« FRAGIL NICHT GELESEN » 5.78:1 (rgb(95, 102, 114))",
+   "« BEREIT NICHT GELESEN » 5.78:1 (rgb(95, 102, 114))"
+  ],
+  "d7": [
+   "« Ursache prüfen » inactif, raison seulement en title",
+   "« Optionen vergleichen » inactif, raison seulement en title"
+  ],
+  "d8": [],
+  "d9": []
+ },
+ "admin·gfcockpit·1280": {
+  "d1": [],
+  "d2": [
+   "neu · V2 LAGE Stand: 19.1 : outline 4px + bord 1px + ombre ; largeur perdue 10px"
+  ],
+  "d3": [],
+  "d4": [
+   "J couvre « Zur Durchführung › » (J 828–884, barre 900, , bottom 16px)",
+   "J couvre « 1 vertagte Entscheidung » (J 828–884, barre 900, , bottom 16px)",
+   "J couvre « Öffnen » (J 828–884, barre 900, , bottom 16px)"
+  ],
+  "d5": [],
+  "d6": [
+   "« BLOCKIERT NICHT GELESEN » 5.78:1 (rgb(95, 102, 114))",
+   "« FRAGIL NICHT GELESEN » 5.78:1 (rgb(95, 102, 114))",
+   "« BEREIT NICHT GELESEN » 5.78:1 (rgb(95, 102, 114))"
+  ],
+  "d7": [
+   "« Ursache prüfen » inactif, raison seulement en title",
+   "« Optionen vergleichen » inactif, raison seulement en title"
+  ],
+  "d8": [],
+  "d9": []
+ },
+ "admin·tagesberichte_team·1280": {
+  "d1": [],
+  "d2": [
+   "neu · V2 39 von 51 Berich : outline 4px + bord 1px + ombre ; largeur perdue 10px"
+  ],
+  "d3": [],
+  "d4": [
+   "J couvre « Ø STD./TAG 7,16 Std. je Tag mit Zeit » (J 828–884, barre 900, , bottom 16px)",
+   "J couvre « SOLL BIS HEUTE 51 » (J 828–884, barre 900, , bottom 16px)",
+   "J couvre « Lage öffnen » (J 828–884, barre 900, , bottom 16px)"
+  ],
+  "d5": [],
+  "d6": [],
+  "d7": [],
+  "d8": [],
+  "d9": [
+   "titre de la barre du haut vide"
+  ]
+ },
+ "admin·mein_zwilling·1280": {
+  "d1": [
+   "neu · V2 MEIN ZWILLING ·  : écart -5px, marque 9px sur la précédente"
+  ],
+  "d2": [
+   "neu · V2 Eigene Aufgaben  : outline 4px + bord 1px + ombre ; largeur perdue 10px",
+   "neu · V2 MEIN ZWILLING ·  : outline 4px + bord 1px + ombre ; largeur perdue 10px"
+  ],
+  "d3": [],
+  "d4": [
+   "J couvre « Verteilung öffnen » (J 828–884, barre 900, , bottom 16px)"
+  ],
+  "d5": [],
+  "d6": [
+   "« Eigene Aufgaben noch nicht vollständig g » 5.78:1 (rgb(95, 102, 114))",
+   "« Noch nicht vollständig geprüft » 5.78:1 (rgb(95, 102, 114))"
+  ],
+  "d7": [],
+  "d8": [],
+  "d9": [
+   "titre de la barre du haut vide"
+  ]
+ },
+ "admin·mein_zwilling+Planspiel·1280": {
+  "d1": [],
+  "d2": [],
+  "d3": [],
+  "d4": [],
+  "d5": [],
+  "d6": [],
+  "d7": [],
+  "d8": [],
+  "d9": [
+   "titre de la barre du haut vide"
+  ]
+ },
+ "admin·plan·1280": {
+  "d1": [
+   "neu · V2 8 Personentage f : écart -5px, marque 9px sur la précédente"
+  ],
+  "d2": [
+   "neu · V2 WOCHENPLAN · VER : outline 4px + bord 1px + ombre ; largeur perdue 10px",
+   "neu · V2 8 Personentage f : outline 4px + bord 1px + ombre ; largeur perdue 10px"
+  ],
+  "d3": [],
+  "d4": [
+   "J couvre « Matrix füllen » (J 825–884, barre 900, , bottom 16px)",
+   "J couvre « Do., 17.12. 2 Konflikte ▸ » (J 825–884, barre 900, , bottom 16px)",
+   "J couvre « Fr., 18.12. 2 Konflikte ▸ » (J 825–884, barre 900, , bottom 16px)",
+   "J couvre « 🗑 Baustelle » (J 825–884, barre 900, , bottom 16px)"
+  ],
+  "d5": [],
+  "d6": [],
+  "d7": [],
+  "d8": [],
+  "d9": []
+ },
+ "admin·fuel·1280": {
+  "d1": [],
+  "d2": [
+   "neu · V2 Gesamtkosten 147 : outline 4px + bord 1px + ombre ; largeur perdue 10px"
+  ],
+  "d3": [],
+  "d4": [
+   "J couvre « ✕ Ablehnen » (J 825–884, barre 900, , bottom 16px)"
+  ],
+  "d5": [],
+  "d6": [],
+  "d7": [],
+  "d8": [],
+  "d9": []
+ }
+}
