@@ -39,3 +39,6 @@
   · A27 1fcba352ae : plan.js — abweichungAnlegen exige le rejeu vert (KORREKTUR_MOTIVE = KORREKTUR_GRUENDE de B) ; a27 6/6, pilot-1218 16/16 ; pilot-173-174 2 rouges = base.
   · A31 490baa21b3 : V2Pilot.jsx + pilotDaten.js sous concept:v2_vergleich_1219 — vergleichEcht branché, motifs, critère, carte V1/V2, ProfilPilotTor ; compteurs de suspension sans source → « nicht gemessen » ; AUS = octet (180 rendus) ; 9 bancs verts UTC + Berlin ; build factice 191 assets, 0 hôte réel.
 - Bloqué : non. Prochain : ordre de COORD.
+- 01:35 A31 droit : 84f6d80e52 — clé AN, l'écran Pilot juge avec hatRecht("sonder.vollzugriff") (role_permissions) ; AUS inchangé ; a31 20/20.
+- 02:00 A32 PRÊT : reprise/planspiel3-a32-1219 be1e8b1155 — écran « Zweite Verantwortung » (ansicht/zweiter/), hôte ausfuehrungDazu, clé v2audit:k1_zweiter_1218 + dossier, droit ansicht.entscheidungen ; a32 17/17 + chromium 390/1280 2/2 UTC + Berlin ; build factice 191 assets, 0 hôte réel.
+- Bloqué : non. Prochain : ordre de COORD.
