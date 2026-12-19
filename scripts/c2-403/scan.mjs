@@ -33,7 +33,7 @@ export function istLohnPfad(p) {
   const s = p.split(path.sep).join("/");
   const b = s.split("/").pop();
   return /^lohn/i.test(b) || /(^|\/)src\/lib\/lohn/.test(s) || /(^|\/)src\/modules\/lohn\//.test(s)
-    || b === "AbwesenheitenView.jsx" || /(^|\/)src\/lib\/woche\.js$/.test(s) || b === "vertretungQuelle.js" || b === "lohnPruefung.js";
+    || b === "AbwesenheitenView.jsx" || /(^|\/)src\/lib\/woche\.js$/.test(s) || b === "vertretungQuelle.js" || b === "lohnPruefung.js" || b === "maLohnSicht.js";   // I154j : maLohnSicht.js manquait
 }
 const istBank = (s) => /(^|\/)(__tests__|__mocks__|test|tests)\//.test(s) || /\.(test|spec)\.[cm]?[jt]sx?$/.test(s);
 

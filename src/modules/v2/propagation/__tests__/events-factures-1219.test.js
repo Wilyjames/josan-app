@@ -9,6 +9,14 @@ import { dossiersBilden } from "../dossier.js";
 import {
   V2_EVENTS_FACTURES_SCHALTER, eventsFacturesAn, rechnungEreignisse, auftragEreignisse, fuerLeser, rechnungSumme, geldAuftragLesen, minuten,
 } from "../geldAuftrag.js";
+import { readdirSync as __readdir } from "node:fs";   // PAIE (V2-RECETTE 19.12, ordre COORD) : chaque parcours de ce banc passe par __ohnePaie
+import { join as __join, relative as __relativ } from "node:path";
+import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+const __paieWurzel = new URL("../../../../../", import.meta.url).pathname;
+// un fichier de paie (PAIE_NAME, plus tout chemin contenant « lohn », casse ignorée : LohnAusgleichHinweis.jsx, app-audit-lohn-*) est
+// retiré de la liste par son NOM, AVANT stat et lecture : aucun parcours de ce banc ne peut l'ouvrir.
+const __istPaie = (p) => { const r = (String(p).startsWith("/") ? __relativ(__paieWurzel, String(p)) : String(p)).split("\\").join("/"); return /lohn/i.test(r) || __PAIE_NAME.test(r) || __PAIE_NAME.test(`${r}/`); };
+const __ohnePaie = (d, o) => __readdir(d, o).filter((e) => !__istPaie(__join(d instanceof URL ? d.pathname : String(d), typeof e === "string" ? e : e.name)));
 
 const an = (v) => schalterLeserSetzen(() => ({ [V2_EVENTS_FACTURES_SCHALTER]: v ? "an" : "aus" }));
 afterEach(() => schalterLeserSetzen(null));
@@ -136,7 +144,7 @@ describe("même sortie qu'avant (moteur aktiviert, clé AUS)", () => {
   it("aucun fichier de l'app n'importe geldAuftrag.js ; le catalogue garde ses 17 lignes", () => {
     const racine = path.join(process.cwd(), "src");
     const treffer = [];
-    const lauf = (d) => { for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+    const lauf = (d) => { for (const f of __ohnePaie(d, { withFileTypes: true })) {
       const p = path.join(d, f.name);
       if (f.isDirectory()) { if (f.name !== "__tests__") lauf(p); } else if (/\.(jsx?|mjs)$/.test(f.name) && !p.endsWith("geldAuftrag.js") && /(from\s+|import\s*\(\s*)["'][^"']*geldAuftrag(\.js)?["']/.test(fs.readFileSync(p, "utf8"))) treffer.push(p);   // DOSSIER (19.12) : un IMPORT, pas un mot de commentaire (propagation/audit12.js:74 cite le nom)
     } };
@@ -144,5 +152,15 @@ describe("même sortie qu'avant (moteur aktiviert, clé AUS)", () => {
     expect(treffer).toEqual([]);
     expect(EREIGNISSE).toHaveLength(17);
     expect(ereignisDef("auftrag_geaendert")).toMatchObject({ art: "sperrpause", stand: "server_ohne_emitter" });
+  });
+});
+
+describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les parcours de ce banc ne voient aucun fichier de paie", () => {
+  it("le filtre retire, AVANT toute lecture, les fichiers de paie présents (des NOMS seulement, rien n'est ouvert)", () => {
+    const vus = ["src/components", "src/lib", "src/__tests__"].flatMap((d) => __ohnePaie(__join(__paieWurzel, d)).map((n) => `${d}/${n}`));
+    expect(vus.filter((f) => __istPaie(f))).toEqual([]);
+    expect(__readdir(__join(__paieWurzel, "src/components")).filter((n) => /lohn/i.test(n)).length).toBeGreaterThan(0);   // de vrais fichiers sont retirés
+    expect(vus.length).toBeGreaterThan(50);
+    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js", "src/lib/lohn.js"]) expect(__istPaie(f), f).toBe(true);
   });
 });

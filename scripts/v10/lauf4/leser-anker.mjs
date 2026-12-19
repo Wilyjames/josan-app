@@ -40,6 +40,7 @@ import { join, dirname, posix, basename } from "node:path";
 import { RACINE, liesDrehbuch } from "./geste-schema.mjs";
 import { ankerPruefen, codeAnker, ankerHerkunft, sonderZiel } from "./code-anker.mjs";
 import { kopfAufloesen } from "./ecran/schirmnamen.mjs";
+import { istPaie } from "../../lib/paie-pfad.mjs";   // I154l : la paie est sautée AVANT lecture
 
 export const LOTS_K7 = Object.freeze(["woche3", "stoerung"]);
 export const TABELLE_DATEI = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "ANKER-LECTEUR-K7.json");
@@ -87,6 +88,7 @@ export function leseBaum(racine = RACINE) {
   const gehe = (d) => {
     for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       const p = join(d, e.name);
+      if (istPaie(p)) continue;   // I154l
       if (e.isDirectory()) { if (!UEBERSPRINGEN.has(e.name)) gehe(p); continue; }
       if (!/\.(jsx?|tsx?)$/.test(e.name)) continue;
       const kurz = p.slice(racine.length + 1).split("\\").join("/");
@@ -449,6 +451,7 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
     const i = String(g.ort).lastIndexOf(":");
     const datei = String(g.ort).slice(0, i);
     let Z;
+    if (istPaie(datei)) { fehler.push(`${nom} : ancre dans un fichier de paie, non lu (I154l)`); return null; }
     try { Z = readFileSync(join(RACINE, datei), "utf8").split("\n"); }
     catch { fehler.push(`${nom} : RÉGRESSION — ${datei} n'existe plus`); return null; }
     const passt = (l) => l.includes(g.praefix) && /data-(?:anker|testid|geste)=\{/.test(l);
@@ -479,6 +482,7 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
       const i = String(ort).lastIndexOf(":");
       const datei = String(ort).slice(0, i);
       try {
+        if (istPaie(datei)) throw new Error("paie (I154l)");
         const Z = readFileSync(join(RACINE, datei), "utf8").split("\n");
         const zl = Number(String(ort).slice(i + 1));
         if (test(Z[zl - 1] || "")) return { ort, derive: null };

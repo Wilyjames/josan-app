@@ -9,7 +9,7 @@ import fs from "node:fs";
 const PAIE_AUSSCHLUSS = [":(exclude,glob)**/lohn*", ":(exclude,glob)**/lohnsaetze*", ":(exclude)src/modules/lohn", ":(exclude,glob)src/lib/lohn*",
   ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js",
   ":(exclude,glob)**/maLohnSicht.js"];
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
 import path from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
@@ -44,7 +44,7 @@ describe("V2 · PILOT · clé AUS", () => {
     expect(quelle).toContain(`export const PAIE_NAME = ${PAIE_NAME.toString()};`);
     const namen = (spec) => execFileSync("git", ["ls-files", "--", ...spec], { cwd: WURZEL, encoding: "utf8" }).split("\n").filter(Boolean);   // noms, jamais le contenu
     const alle = namen(["src"]); const geprueft = namen(["src", ...PAIE_AUSSCHLUSS]);
-    expect(alle.filter((f) => PAIE_NAME.test(f)).length).toBeGreaterThan(0);   // il y a bien de la paie sous src/ …
+    for (const n of ["src/lib/woche.js", "src/modules/lohn"]) { expect(PAIE_NAME.test(n) || PAIE_NAME.test(n + "/x.js"), n).toBe(true); expect(fs.existsSync(path.join(WURZEL, n)), n).toBe(true); }   // il y a bien de la paie sous src/ (existsSync sur des noms connus : la garde de suite tait la paie dans ls-files — COORD 09:16Z (b)) …
     expect(geprueft.filter((f) => PAIE_NAME.test(f))).toEqual([]);              // … et le parcours n'en voit aucune
     expect(geprueft).toContain("src/modules/v2/pilot/branche.js");               // le reste est toujours parcouru
     expect(geprueft.length).toBe(alle.length - alle.filter((f) => PAIE_NAME.test(f)).length);

@@ -12,6 +12,14 @@ import { rechteAbgleich, pilotSicht, abwesendeKonten, kapazitaetAusPlagen, erste
 import * as tor from "../arbeit11Tor.js";
 import { istProfil, ansichtenVon, DROLE_LABEL } from "../../../../lib/roles.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+import { readdirSync as __readdir } from "node:fs";   // PAIE (V2-RECETTE 19.12, ordre COORD) : chaque parcours de ce banc passe par __ohnePaie
+import { join as __join, relative as __relativ } from "node:path";
+import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+const __paieWurzel = new URL("../../../../../", import.meta.url).pathname;
+// un fichier de paie (PAIE_NAME, plus tout chemin contenant « lohn », casse ignorée : LohnAusgleichHinweis.jsx, app-audit-lohn-*) est
+// retiré de la liste par son NOM, AVANT stat et lecture : aucun parcours de ce banc ne peut l'ouvrir.
+const __istPaie = (p) => { const r = (String(p).startsWith("/") ? __relativ(__paieWurzel, String(p)) : String(p)).split("\\").join("/"); return /lohn/i.test(r) || __PAIE_NAME.test(r) || __PAIE_NAME.test(`${r}/`); };
+const __ohnePaie = (d, o) => __readdir(d, o).filter((e) => !__istPaie(__join(d instanceof URL ? d.pathname : String(d), typeof e === "string" ? e : e.name)));
 
 const traeger = { profile: [
   { profil: "einsatzleiter", konten: ["k1", "k2"] }, { profil: "fuhrpark", konten: ["k3"] }, { profil: "unterkunft", konten: ["k4"] },
@@ -105,7 +113,7 @@ describe("concept 11 · clé concept:v2_audit11_1219 AUS = app identique", () =>
   });
   it("aucun fichier de l'app n'importe arbeit11 ; fiche avec Profil et Empfehlung", () => {
     const treffer = [];
-    const lauf = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const lauf = (d) => { for (const e of __ohnePaie(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
       if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") lauf(p); }
       else if (/\.(js|jsx)$/.test(e.name) && !/szenario[\\/]arbeit11(Tor)?\.js$/.test(p) && /arbeit11/.test(fs.readFileSync(p, "utf8"))) treffer.push(p);
@@ -115,5 +123,15 @@ describe("concept 11 · clé concept:v2_audit11_1219 AUS = app identique", () =>
     const fiche = fs.readFileSync("docs/schalter/concept-v2-audit11-1219.md", "utf8");
     expect(fiche).toMatch(/\*\*Profil\*\* :/);
     expect(fiche).toMatch(/Empfehlung: an/);
+  });
+});
+
+describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les parcours de ce banc ne voient aucun fichier de paie", () => {
+  it("le filtre retire, AVANT toute lecture, les fichiers de paie présents (des NOMS seulement, rien n'est ouvert)", () => {
+    const vus = ["src/components", "src/lib", "src/__tests__"].flatMap((d) => __ohnePaie(__join(__paieWurzel, d)).map((n) => `${d}/${n}`));
+    expect(vus.filter((f) => __istPaie(f))).toEqual([]);
+    expect(__readdir(__join(__paieWurzel, "src/components")).filter((n) => /lohn/i.test(n)).length).toBeGreaterThan(0);   // de vrais fichiers sont retirés
+    expect(vus.length).toBeGreaterThan(50);
+    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js", "src/lib/lohn.js"]) expect(__istPaie(f), f).toBe(true);
   });
 });
