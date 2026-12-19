@@ -25,7 +25,7 @@ Aucune valeur réglable. La semaine est celle affichée au Wochenplan, sinon cel
 Rien n'est écrit, envoyé, réservé ni planifié : la copie de l'état ne retourne jamais à l'app (banc ⑤ : état gelé en profondeur, identique après). Aucun droit ajouté. Aucun fichier épinglé touché. Les clés d'exercice R3 restent éteintes.
 
 ## Preuve
-`src/__tests__/c3-szenarien-echt-1219/szenarien-echt-1219.test.jsx` — ① la clé ; ② AUS à l'octet (avant calculé, sans empreinte, + rendu identique clé absente/« aus »/« AN », avec et sans R3/echte) ; ③ AN : question d'abord, bandeau, 4 questions, aucune Übung, plan absent = « nicht gelesen » ; ④ modèle sur le monde de banc inventé (Ausfall, double affectation dite + contre-épreuve, Fahrzeug weg, Fuhrpark non lu) ; ⑤ aucune écriture ; ⑥ source. 18/18 UTC et Europe/Berlin sous le surveillant de paie ; mutation (clé forcée) : 5 rouges.
+`src/__tests__/c3-szenarien-echt-1219/szenarien-echt-1219.test.jsx` — ① la clé ; ② AUS à l'octet (avant calculé, sans empreinte, + rendu identique clé absente/« aus »/« AN », avec et sans R3/echte) ; ③ AN : question d'abord, bandeau, 4 questions, aucune Übung, plan absent = « nicht gelesen » ; ④ modèle sur le monde de banc inventé (Ausfall, double affectation dite + contre-épreuve, Fahrzeug weg, Fuhrpark non lu) ; ⑤ aucune écriture ; ⑥ source. 27/27 UTC et Europe/Berlin sous le surveillant de paie ; mutation (clé forcée) : 5 rouges.
 
 ## Empfehlung: an
 Avec `concept:v2_echte_daten_1217` (déjà « an » en prod). Donne au bureau les deux questions de perturbation sur le plan réel, sans aucune donnée inventée ; hors R3.
