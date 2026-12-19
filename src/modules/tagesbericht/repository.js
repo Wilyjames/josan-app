@@ -108,7 +108,7 @@ import { DEMO } from "../../lib/storage.js";
 import { harnischOhneNetz } from "../../lib/demoWeltNetz.js";
 import { istNetzAusfall } from "../../lib/netzAusfall.js";
 import { demoTagesbericht, demoStoerung } from "./demo.js";
-import { demoAuftrag } from "./auftragDemo.js";
+import { demoAuftrag } from "./auftragDemo.js"; import { v2BueroRelais } from "./v2BueroRelais.js";   // A52 (b) : concept:v2_buero_listen_1219 (AUS : rien)
 import { HINWEIS_TEXT_FASSUNG } from "./konstanten.js"; import { heuteIso } from "../../lib/dates.js";
 import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (02.12) netz-cockpit-1202 r3 : les deux 55000 du réseau seulement sous netz:cockpit_1202 (hier : sans)
 import { vorabGesperrt, refusMerken, bueroSitzung, NICHT_FREIGEGEBEN } from "../zwillingRegler/freigabe1216.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : jamais gesperrt)
@@ -541,7 +541,7 @@ export const vertretungRepository = Object.freeze({
   /** Le Vertretungsplan de la leitung : porteur de chaque fonction chaque jour, fenêtres, rangs. → Vertretungsplan */
   planLesen({ von, bis } = {}) {
     if (demoAktiv()) return demo(() => demoTagesbericht().vertretungsplan({ von, bis }));
-    return aufruf(PLAN_NICHT, (supabase) => vertretungRpc.plan(supabase, { von, bis }));
+    return aufruf(PLAN_NICHT, (supabase) => vertretungRpc.plan(supabase, { von, bis })).then(v2BueroRelais("vertretungsplanServer"));   // A52 (b) : concept:v2_buero_listen_1219 (AUS : la même réponse, rien de déposé)
   },
   /** Poser, déplacer ou archiver une fenêtre d'absence (« Ich bin abwesend » ; la leitung pour quiconque). → Fenster */
   fensterSchreiben({ fenster, version = null } = {}) {
