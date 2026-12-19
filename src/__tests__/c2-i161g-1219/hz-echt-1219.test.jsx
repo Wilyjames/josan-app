@@ -13,6 +13,8 @@
 //     « Noch nicht vollständig geprüft » (patch mz/01). « Heute zuerst » hors suite : même constat
 //     (« N eigene Schritte heute offen » au-dessus de « Nicht gelesen: Dossiers ») ; le corriger touche la ligne de BASE 124
 //     (gardée par audit-10-4-suite « la version du compte 1 reste entière ») → RÉSIDUEL, décision du compte 1 (mesuré ici).
+//  ③ I169 : le résiduel corrigé sous la même clé (`schirmMitKopf`, rechteUngelesen.js), monté par besoins/I169/heute-zuerst-124/
+//     (la garde audit-10-4-suite tolère 2 lignes de base changées : 117 et 124, inchangée). Mode I169_STRENG=1 (avec I161G_STRENG=1).
 //  Le patch heute-zuerst/01 ne touche que des lignes COMPTE2 (17 et 117, blame 4cf7d4cb31).
 //  Mode I161G_STRENG=1 = l'arbre patché (besoins/I161g/mz/01 + besoins/I161g/heute-zuerst/01, sur la tête nue). Porte A61 lue sur le texte
 //  (_kern.js, copie de _buehneKern) ; « faul est une fonction » ; écrans montés non vides. Sans paie : ni _rechte.js ni _buehne.jsx
@@ -41,9 +43,10 @@ import { V2_AUDIT_104 } from "../../modules/v2/audit104/schalter.js";
 import { V2_AUDIT_104_SUITE } from "../../modules/v2/audit104/suite.js";
 import { V2_ECRAN_MZ } from "../../modules/v2/ansicht/mz/schalter.js";
 import { V2MeinZwilling } from "../../modules/v2/ansicht/mz/V2MeinZwilling.jsx";
-import { V2_MZ_RECHTE, RECHTE_GRUND, KOPF_UNVOLLSTAENDIG, mitKopf } from "../../modules/v2/ansicht/mzRechte/rechteUngelesen.js";
+import { V2_MZ_RECHTE, RECHTE_GRUND, KOPF_UNVOLLSTAENDIG, mitKopf, schirmMitKopf } from "../../modules/v2/ansicht/mzRechte/rechteUngelesen.js";
 
 const STRENG = process.env.I161G_STRENG === "1";
+const STRENG124 = process.env.I169_STRENG === "1";   // I169 : l'arbre patché par besoins/I169/heute-zuerst-124/01-02 (= I161g/01 + la ligne 124)
 const { A61, faulImTor } = a61AusText(path.resolve(__dirname, "../../.."));
 const ECHT = "concept:v2_echte_daten_1217";
 const BASIS = { [ECHT]: "an", [V2_AUDIT_104]: "an", [V2_ECRAN_MZ]: "an" };
@@ -164,13 +167,33 @@ describe("② lecture incomplète ET tâches : l'en-tête (concept §10.2)", () 
       expect(s.html).toBe(aus.html);
     }
   });
-  it("RÉSIDUEL C1 — Heute zuerst hors suite : Dossiers non lus, tâches trouvées → « N eigene Schritte heute offen », clé AN ou non (ligne de base 124)", () => {
+  it("③ I169 — Heute zuerst hors suite : Dossiers non lus, tâches trouvées → clé AN : « Eigene Aufgaben noch nicht vollständig geprüft » (I169_STRENG = arbre patché, ligne 124) ; sinon le résiduel « N eigene Schritte heute offen »", () => {
     const aus = hz({ stand: QN, start: ZWEI });
     expect(aus.satz).toMatch(/^\d+ eigene Schritte? heute offen$/);
     expect(aus.text).toContain("Nicht gelesen: Dossiers");
     const an = hz({ stand: QN, start: ZWEI, karte: { ...BASIS, [V2_MZ_RECHTE]: "an" } });
-    expect(an.satz).toBe(aus.satz);
+    if (STRENG124) {
+      expect(an.satz).toBe(KOPF_UNVOLLSTAENDIG);
+      expect(an.text).toContain("Nicht gelesen: Dossiers");
+      expect(an.text).not.toMatch(/eigene Schritte? heute offen/);
+      const ohneSatz = (x) => x.html.replace(/data-v2hz="satz">[^<]*</, "");
+      expect(ohneSatz(an)).toBe(ohneSatz(aus));   // seul l'en-tête change
+    } else {
+      expect(an.satz).toBe(aus.satz);   // sans le patch I169, la ligne 124 n'est pas montée
+    }
     expect(an.text).toContain("Bestätigung nachfassen"); expect(an.text).toContain("Meine Aufgaben öffnen");   // les étapes exploitables restent montrées (§10.7)
+  });
+  it("③ pur : schirmMitKopf — AUS → même objet ; AN, complet ou sans étape → même objet ; AN, incomplet avec étapes → l'en-tête du concept", () => {
+    const s = { satz: "2 eigene Schritte heute offen", eigene: 2, vollstaendig: false, fehlt: ["Dossiers"], unvollstaendigText: "Nicht gelesen: Dossiers." };
+    schalterLeserSetzen(() => ({ [ECHT]: "an" }));
+    expect(schirmMitKopf(s)).toBe(s);
+    schalterLeserSetzen(() => ({ [ECHT]: "an", [V2_MZ_RECHTE]: "aus" }));
+    expect(schirmMitKopf(s)).toBe(s);
+    schalterLeserSetzen(() => ({ [ECHT]: "an", [V2_MZ_RECHTE]: "an" }));
+    expect(schirmMitKopf(s)).toEqual({ ...s, satz: KOPF_UNVOLLSTAENDIG });
+    for (const x of [{ ...s, vollstaendig: true }, { ...s, eigene: 0, satz: KOPF_UNVOLLSTAENDIG }, null]) expect(schirmMitKopf(x)).toBe(x);
+    schalterLeserSetzen(() => ({ [V2_MZ_RECHTE]: "an" }));
+    expect(schirmMitKopf(s)).toBe(s);   // echte_daten absente : rien
   });
   it("contre-épreuve : lecture complète, clé AN → l'en-tête compte les tâches, HTML identique à AUS (MZ et Heute zuerst)", () => {
     expect(mz({ karte: { [ECHT]: "an", [V2_MZ_RECHTE]: "an" } }).html).toBe(mz().html);

@@ -1,0 +1,30 @@
+diff --git a/src/modules/v2/audit104/HeuteZuerst.jsx b/src/modules/v2/audit104/HeuteZuerst.jsx
+index f9dc7d17ee..d56ad66285 100644
+--- a/src/modules/v2/audit104/HeuteZuerst.jsx
++++ b/src/modules/v2/audit104/HeuteZuerst.jsx
+@@ -14,7 +14,7 @@ import { v2MzAn } from "../ansicht/mz/schalter.js";
+ import { mzModell, kopieVerdikte, KOPIE_JETZT, PROFIL_NAME } from "../ansicht/mz/modell.js";
+ import { tagVon } from "../kern/index.js";
+ import { tagesziel, ersterSchirm } from "./erster.js";
+-import { v2Audit104SuiteAn, mitFristTag } from "./suite.js"; import { warumAn } from "../ansicht/warum/schalter.js";   // SUITE compte 2 (R1 R2 R3 B-A1), clé concept:v2_audit_10_4_suite_1219 — AUS : ce fichier rend comme avant
++import { v2Audit104SuiteAn, mitFristTag } from "./suite.js"; import { warumAn } from "../ansicht/warum/schalter.js"; import { useMitRechten } from "../ansicht/mzRechte/useRechte.js"; import { schirmMitKopf } from "../ansicht/mzRechte/rechteUngelesen.js";   // I161g + I169 (en-tête « Heute zuerst » hors suite, l.124) (fix:v2_mz_rechte_ungelesen_1219, AUS : même objet) : droits non lus → « nicht gelesen », jamais « keine … offen » · SUITE compte 2 (R1 R2 R3 B-A1), clé concept:v2_audit_10_4_suite_1219 — AUS : ce fichier rend comme avant
+ import { verlaufAkteur } from "../../../lib/akteurKarte.js";   // RACCORD (19.12) : sans prop `ich` (App.jsx monte <MeinZwilling/>), les profils de l'acteur — lus par akteurKarte (aucun import), PAS fixProfileSicht1216 (→ roles → paie ; cliquet keine-paie #111), comme fix403.js
+ /** Les profils de l'acteur (droles, sinon drole), même règle que fixProfileSicht1216.meineProfile, sans son graphe. */
+ const akteurProfile = (ich = undefined) => {
+@@ -114,14 +114,14 @@ function MitDaten({ ich = null, start = null, lesen = null, zieleLesen = null, g
+   }, [start, lesen, zieleLesen, drole, runde]);
+   const heute = (daten && typeof daten.heute === "string" && daten.heute) || tagVon(jetztMin());
+   const suite = v2Audit104SuiteAn();
+-  const gw = useVerdikte(kopieVerdikte, suite ? { heute, runde, voll: true, heuteWoche: warumAn() } : { heute, runde, voll: true });   // SUITE R3
++  const gw = useMitRechten(useVerdikte(kopieVerdikte, suite ? { heute, runde, voll: true, heuteWoche: warumAn() } : { heute, runde, voll: true }));   // SUITE R3
+   const mz = useMemo(() => mzModell({ profile, verdikte: gw.daten || [], jetzt: gw.echt ? jetztMin() : KOPIE_JETZT,
+     vertretung: daten && daten.vertretung, heute, echt: gw.echt, grund: gw.grund, gelesen: true }), [profile.join(","), gw, daten, heute]);   // eslint-disable-line react-hooks/exhaustive-deps
+   let gemeinsam = null;
+   try { const l = gemeinsamQuelle && typeof gemeinsamQuelle.liste === "function" ? gemeinsamQuelle.liste() : null; gemeinsam = Array.isArray(l) ? l.length : null; } catch { gemeinsam = null; }
+   const ziel = tagesziel({ ziele: ziele && Array.isArray(ziele.ziele) ? ziele.ziele : null, leseFehler: !!(ziele && ziele.leseFehler), drole, heute });
+   if (suite) return <HeuteZuerstSuiteBlock ziel={ziel} schirm={ersterSchirm({ mz: mitFristTag(mz), daten, heute, gemeinsam: null })} />;   // SUITE R1 R2 B-A1 (la liste commune : V2-MZ)
+-  const schirm = ersterSchirm({ mz, daten, heute, gemeinsam });
++  const schirm = schirmMitKopf(ersterSchirm({ mz, daten, heute, gemeinsam }));   // I169 (fix:v2_mz_rechte_ungelesen_1219, AUS : même objet) : lecture incomplète + étapes → « Eigene Aufgaben noch nicht vollständig geprüft » (§10.2 l.768)
+   return <HeuteZuerstBlock rolle={profile.map((x) => PROFIL_NAME[x] || x)} vertretung={mz.vertretungen.map((x) => x.funktion)} ziel={ziel} schirm={schirm} onErneut={() => setRunde(runde + 1)} />;
+ }
+ 

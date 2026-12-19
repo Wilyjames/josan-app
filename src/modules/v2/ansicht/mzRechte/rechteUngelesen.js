@@ -40,3 +40,12 @@ export function mitKopf(m) {
   if (m.eigene) return { ...m, satz: KOPF_UNVOLLSTAENDIG };
   return m.leer ? { ...m, leer: null } : m;
 }
+
+/** ③ (I169) — « Heute zuerst » hors suite (HeuteZuerst.jsx:124, patch C1 besoins/I169/heute-zuerst-124/) : sortie de `ersterSchirm`.
+ *  Lecture incomplète (`vollstaendig` faux : Dossiers, Schritte ou Aufträge non lus) ET des étapes trouvées → l'en-tête du concept
+ *  (§10.2 l.768) au lieu de « N eigene Schritte heute offen » ; les étapes, « Nicht gelesen: … » et l'action restent (§10.7).
+ *  AUS, lecture complète ou aucune étape → même objet. */
+export function schirmMitKopf(s) {
+  if (!mzRechteAn() || !s || s.vollstaendig !== false || !s.eigene) return s;
+  return { ...s, satz: KOPF_UNVOLLSTAENDIG };
+}
