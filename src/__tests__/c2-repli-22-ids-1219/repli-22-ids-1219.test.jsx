@@ -22,6 +22,8 @@ import { uhrBewerten } from "../../modules/v2/gedaechtnis/lesen/repli22/serverUh
 import { Repli22Echt } from "../../modules/v2/ansicht/repli22/Repli22Echt.jsx";
 import { RechnungenEcht } from "../../modules/v2/ansicht/rechnungen/RechnungenEcht.jsx";
 import { expositionAusLauf } from "../../modules/v2/ansicht/exposition/expositionEcht.js";
+import { abgleichEingabe } from "../../modules/v2/ansicht/rechnungen/rechnungenEcht.js";
+import { rechnungenAbgleichen } from "../../modules/v2/gedaechtnis/wirtschaft.js";
 
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
 const ROH = /state:|waechter_uhr|rechnung_zuordnungen|ks-beleg|uk-bedarf|material-rueckgabe|xyz_roh/;
@@ -120,5 +122,31 @@ describe("I172e · Quellen und Familien auf Deutsch", () => {
     expect(t).toContain("weitere Ressource");
     expect(t).toContain("Fahrzeug");
     expect(t).not.toMatch(/xyz_roh/);
+  });
+});
+
+describe("I172f · RechnungenEcht : jamais l'id brut d'une Baustelle", () => {
+  const B1 = "8e1f0a2b-3c4d-4e5f-8a9b-0c1d2e3f4a5b", B2 = "b-0002";
+  const rechnungen = [{ id: "r1", nummer: "RE-1001", betrag: 1000 }, { id: "r2", nummer: "RE-1002", betrag: 300 }];
+  const zuordnungen = [
+    { rechnung_id: "r1", baustelle_id: B1, betrag_anteil: 600, bestaetigt_am: "2026-12-10T09:00:00Z" },
+    { rechnung_id: "r1", baustelle_id: B2, betrag_anteil: 400, bestaetigt_am: "2026-12-10T09:00:00Z" },
+    { rechnung_id: "r2", baustelle_id: B1, betrag_anteil: 300, bestaetigt_am: "2026-12-11T09:00:00Z" }];
+  const r = () => ({ aus: false, recht: true, gelesen: true, quellen: { rechnungen: "gelesen" }, ergebnis: rechnungenAbgleichen(abgleichEingabe({ rechnungen, zuordnungen })), zahlungen: "Zahlungen: nicht gemessen" });
+  it("sans nom lu → « eine Baustelle » ; deux Baustellen restent deux lignes ; aucun id (contre-épreuve : le moteur les garde)", () => {
+    const x = r();
+    expect(x.ergebnis.dienste.map((d) => d.dienstId).join(" ")).toContain(B1);   // l'identité du moteur est intacte
+    const html = renderToStaticMarkup(h(RechnungenEcht, { r: x }));
+    expect(html).not.toContain(B1); expect(html).not.toContain(B2); expect(html).not.toMatch(UUID);
+    expect((html.match(/eine Baustelle · Rechnung RE-1001: netto/g) || []).length).toBe(2);
+    expect(html).toContain("eine Baustelle · Rechnung RE-1001: netto 600,00 €");
+    expect(html).toContain("eine Baustelle · Rechnung RE-1001: netto 400,00 €");
+  });
+  it("nom lu par l'hôte → « Baustelle <Name> » ; id sans nom → « eine Baustelle » ; clé AUS → rien", () => {
+    const html = renderToStaticMarkup(h(RechnungenEcht, { r: r(), baustellen: { [B1]: "Nordring" } }));
+    expect(html).toContain("Baustelle Nordring · Rechnung RE-1001: netto 600,00 €");
+    expect(html).toContain("eine Baustelle · Rechnung RE-1001: netto 400,00 €");
+    expect(html).not.toContain(B1); expect(html).not.toContain(B2);
+    expect(renderToStaticMarkup(h(RechnungenEcht, { r: { aus: true }, baustellen: { [B1]: "Nordring" } }))).toBe("");
   });
 });

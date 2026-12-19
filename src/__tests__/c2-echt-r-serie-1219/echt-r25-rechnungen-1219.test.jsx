@@ -92,7 +92,7 @@ async function szene(daten, { k = AN, profil = "chefin" } = {}) {
   return { r, c, html, text: text(html) };
 }
 const MUSS = [/Rechnung RE-1001: berechnet 1\.000,00 € · Gutschrift 0,00 € · netto 1\.000,00 €/, /Rechnung RE-1002: berechnet 600,00 € · Gutschrift 600,00 € · netto 0,00 €/,
-  /Baustelle b-0001 · Rechnung RE-1001: netto 600,00 €/, /Baustelle b-0002 · Rechnung RE-1001: netto 400,00 €/, /Gutschrift GS-1003 ohne bekannte Rechnung: nicht verrechnet\./,
+  /eine Baustelle · Rechnung RE-1001: netto 600,00 €/, /eine Baustelle · Rechnung RE-1001: netto 400,00 €/,   // I172f : jamais l'id brut (avant : Baustelle b-0001 / b-0002) /Gutschrift GS-1003 ohne bekannte Rechnung: nicht verrechnet\./,
   /Zahlungen: nicht gelesen \(Rechnungsausgang nicht gelesen\) · Erlös eingegangen: nicht gemessen/];
 const ZAHLUNG_MUSS = [/Zahlungen \(Rechnungsausgang, Stand 2026-12-18\): eingegangen 2\.450,00 € brutto · offen 200,00 € · 5 Rechnungen · 1 ohne Zahlungsbetrag \(nicht gemessen\) · 3 Hinweise zum doppelten Zahlungseingang/,
   /Rechnung RE-1004: 2-mal als eingegangen geführt \(500,00 € \+ 500,00 €\): doppelter Zahlungseingang, zu prüfen; einmal gezählt\./,

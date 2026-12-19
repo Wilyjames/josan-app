@@ -12,9 +12,18 @@ import { V2Stil, NeuMarke } from "../Teile.jsx";
 // I172e (réserve r25-r44) : les sources nommées en allemand, jamais le nom de table ni la clé app_state.
 const QUELLE_DE = Object.freeze({ rechnungen: "Rechnungen", rechnung_zuordnungen: "Zuordnungen der Rechnungen", "state:rechnreg": "Rechnungsausgang", "state:rechnungzuordnung": "Zahlungszuordnung" });
 const quelleDe = (k) => QUELLE_DE[k] || "weitere Quelle";
+// I172f (COORD 2) : jamais l'id brut d'une Baustelle à l'écran. Le moteur garde « Baustelle <id> · Rechnung <nr> » comme
+// IDENTITÉ (dienstId : deux Baustellen ne sont jamais fusionnées) ; seul l'affichage la remplace : le nom si l'hôte l'a lu
+// (`baustellen` = { id: nom }), sinon « eine Baustelle ». Aucune lecture de plus.
+const BAUSTELLE_ID = /Baustelle ([^·]+?) · Rechnung/g;
+const ohneBaustellenId = (t, namen) => String(t == null ? "" : t).replace(BAUSTELLE_ID, (m, id) => {
+  const n = namen && typeof namen === "object" ? String(namen[id.trim()] || "").trim() : "";
+  return n ? `Baustelle ${n} · Rechnung` : "eine Baustelle · Rechnung";
+});
 const eur = (x) => (x == null ? tt("nicht gemessen") : `${Number(x).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`);
 
-export function RechnungenEcht({ r }) {
+export function RechnungenEcht({ r, baustellen = null }) {
+  const ohneId = (t) => ohneBaustellenId(t, baustellen);
   if (!r || r.aus) return null;
   return (
     <section className="v2e" aria-label={tt("Rechnungen · echte Daten")} data-v2-rechnungen-echt="">
@@ -35,9 +44,9 @@ export function RechnungenEcht({ r }) {
                 ))}
               </ul>
               <ul>
-                {r.ergebnis.dienste.map((d) => <li key={d.dienstId} data-zuordnung={d.dienstId}>{d.dienstId}: {tt("netto")} {eur(d.netto)}</li>)}
+                {r.ergebnis.dienste.map((d) => <li key={d.dienstId} data-zuordnung="">{ohneId(d.dienstId)}: {tt("netto")} {eur(d.netto)}</li>)}
               </ul>
-              {r.ergebnis.hinweise.length ? <ul>{r.ergebnis.hinweise.map((h, i) => <li key={`${h.code}-${i}`} data-hinweis={h.code}>{tt(h.text)}</li>)}</ul> : null}
+              {r.ergebnis.hinweise.length ? <ul>{r.ergebnis.hinweise.map((h, i) => <li key={`${h.code}-${i}`} data-hinweis={h.code}>{ohneId(tt(h.text))}</li>)}</ul> : null}
               <p className="v2e-leise" data-v2-zahlungen="">{tt(r.zahlungen)}</p>
               {(r.zahlungsHinweise || []).length ? <ul>{r.zahlungsHinweise.map((h, i) => <li key={`${h.code}-${i}`} data-hinweis={h.code}>{tt(h.text)}</li>)}</ul> : null}
               {r.bezahlt ? <p className="v2e-leise" data-v2-bezahlt="">{tt(r.bezahlt)}</p> : null}
