@@ -143,7 +143,8 @@ begin
   if coalesce(p_tiefe, 0) = 0 and public.zwilling_selbst_stopp_deckel_an() and coalesce((v_r ->> 'wirksam')::int, 0) > 1 then
     v_dom := coalesce(v_dom, nullif(btrim(coalesce(p_domaene, '')), ''),
                       (select d.domaene from public.zwilling_ablauf_domaene d where d.ablauf_id = p_ablauf));
-    v_ber := coalesce(public.autopilot_bereich(v_dom), case when v_dom = 'projekte' then 'projekte' end);
+    v_ber := coalesce(public.autopilot_bereich(v_dom), case when v_dom = 'projekte' then 'projekte' end,
+                      case when v_dom is null and p_katalog_id is not null then public.zwilling_selbst_bereich(p_katalog_id) end);   -- Katalogzeile seule : son Bereich
     if v_ber is not null and public.zwilling_selbst_wert(v_ber) = 1 then
       return v_r || jsonb_build_object('deckel', 1, 'deckel_quelle', 'selbst_stopp', 'wirksam', 1);
     end if;

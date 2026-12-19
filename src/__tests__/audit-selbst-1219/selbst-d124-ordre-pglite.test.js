@@ -71,6 +71,46 @@ describe("③ clés AN : ils agissent ensemble", () => {
   }, 600_000);
 });
 
+describe("③bis la forme de la prod (relevé COORD 05:21Z) : toutes les actions réglées, Geld 4, Projekte 2, global 4", () => {
+  it("Stopp Geld → chaque ligne Geld ≤ 1 (ligne, ensemble, Katalogzeile seule, domaine) ; Rückgängig → retour à l'état d'avant ; geld_1214 aus : rien de Geld ne part, même à 4", async () => {
+    await S.schalter({ "fix:selbst_recht_1219": "an", "fix:selbst_eigene_1219": "an", "fix:selbst_stopp_deckel_1219": "an", "autopilot:geld_1214": "aus" });
+    // chaque action a SA ligne réglée, écrite sans personne (geaendert_von null) — comme les 1483 lignes de la prod
+    await S.q(`insert into public.zwilling_autonomie (katalog_id, stufe, geaendert_von)
+      select k.id, case when public.zwilling_selbst_bereich(k.id) = 'projekte' then 2 else 4 end, null from public.zwilling_katalog k
+       where k.art = 'aktion' and coalesce(public.zwilling_selbst_bereich(k.id), '') <> 'lohn'
+      on conflict (katalog_id) do update set stufe = excluded.stufe, geaendert_von = null`);
+    expect(await S.q(`select count(*)::int n from public.zwilling_katalog k where k.art = 'aktion' and coalesce(public.zwilling_selbst_bereich(k.id), '') <> 'lohn'
+      and not exists (select 1 from public.zwilling_autonomie a where a.katalog_id = k.id)`)).toEqual([{ n: 0 }]);
+    for (const [b, s] of [[null, 4], ["projekte", 2]]) expect(await S.rpc("zwilling_selbststaendigkeit_setzen", { p_stufe: s, p_domaene: b, p_grund: null }, "master")).toMatchObject({ stufe: s });
+    const GELD = `select k.id, public.zwilling_autonomie_stufe(k.id) s, (select x.stufe from public.zwilling_autonomie_stufen() x where x.katalog_id = k.id) m,
+      (public.vernetzung_stufe(null, null, k.id, null) ->> 'wirksam')::int w, (public.vernetzung_stufe(null, null, k.id, 'geld') ->> 'wirksam')::int wd
+      from public.zwilling_katalog k where k.art = 'aktion' and public.zwilling_selbst_bereich(k.id) = 'geld' order by k.id`;
+    const vor = await S.q(GELD);
+    expect(vor.length).toBeGreaterThan(0);
+    const vier = vor.filter((r) => r.s === 4).map((r) => r.id);
+    expect(vier.length).toBeGreaterThan(0);
+    // le verrou de la prod : Geld à 4 dans le Regler, mais autopilot:geld_1214 aus → aucune action Geld ne part
+    expect(await S.q("select public.geld_autopilot_an() a, public.geld_autopilot_darf(4) d, public.autopilot_darf('geld', 4) p")).toEqual([{ a: false, d: false, p: false }]);
+    expect(await S.rpc("geld_autopilot_vormerken", { p_art: "zuordnung_tankbeleg", p_refs: ["d124-beleg-1", "d124-beleg-2"] }, "master")).toEqual([]);
+    expect(await S.q("select count(*)::int n from public.geld_autopilot_vormerkung")).toEqual([{ n: 0 }]);
+    // Stopp Geld : le plafond D2 tient sur CHAQUE ligne Geld, alors que leurs lignes de réglage disent 4
+    const st = await S.rpc("zwilling_selbststaendigkeit_setzen", { p_stufe: 1, p_domaene: "geld", p_grund: null }, "master");
+    expect(st).toMatchObject({ bereich: "geld", stufe: 1 });
+    const stopp = await S.q(GELD);
+    expect(stopp.filter((r) => r.s > 1 || r.m > 1 || r.w > 1 || r.wd > 1)).toEqual([]);
+    expect((await S.q("select count(*)::int n from public.zwilling_autonomie a where a.katalog_id = any($1) and a.stufe = 4", [vier]))[0].n).toBe(vier.length);
+    expect(await S.q("select public.autopilot_darf('geld', 2) p")).toEqual([{ p: false }]);
+    // les autres Bereiche ne bougent pas (Planung reste à 4, Projekte à 2)
+    expect(await S.q(`select count(*)::int n from public.zwilling_katalog k where k.art = 'aktion' and public.zwilling_selbst_bereich(k.id) in ('planung', 'projekte')
+      and public.zwilling_autonomie_stufe(k.id) <> least(case when public.zwilling_selbst_bereich(k.id) = 'projekte' then 2 else 4 end, public.zwilling_autonomie_grenze(k.id))`)).toEqual([{ n: 0 }]);
+    // Rückgängig : chaque ligne Geld retrouve sa valeur d'avant (4 pour les lignes à 4)
+    expect(await S.rpc("zwilling_selbststaendigkeit_zuruecknehmen", { p_stufe: null, p_domaene: "geld", p_version_erwartet: st.version }, "master")).toMatchObject({ bereich: "geld" });
+    expect(await S.q(GELD)).toEqual(vor);
+    expect(await S.q("select public.geld_autopilot_darf(4) d")).toEqual([{ d: false }]);
+    await S.schalter({ "fix:selbst_recht_1219": "aus", "fix:selbst_eigene_1219": "aus", "fix:selbst_stopp_deckel_1219": "aus" });
+  }, 600_000);
+});
+
 describe("④ la chaîne des inverses rend l'état 640000", () => {
   it("670000⁻¹ → 660000⁻¹ → 650000⁻¹ : chaque corps = celui d'avant 650000, à l'octet ; fonctions neuves retirées", async () => {
     for (const f of [...D124].reverse()) await S.db.exec(fs.readFileSync(`supabase/rollback/${f.replace(".sql", "_inverse.sql")}`, "utf8"));
