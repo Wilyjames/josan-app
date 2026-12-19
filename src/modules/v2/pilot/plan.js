@@ -389,13 +389,13 @@ const plusTage = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCD
  * concept 17.4 — le déroulé daté : la semaine commence au prochain lundi (date de Berlin), valeur par défaut posée.
  * `heute` absent ou invalide → les jours sans date (« Tag 1 … Tag 7 »), rien d'inventé.
  */
-export function tagesplan(heute) {
+export function tagesplan(heute, datumFmt = null) {   // I163e : `datumFmt` = anzeigeDatum sous fix:datum_anzeige_1219 (passé par V2Pilot) ; null = comme avant
   const ok = typeof heute === "string" && /^\d{4}-\d{2}-\d{2}$/.test(heute) && !Number.isNaN(Date.parse(`${heute}T12:00:00Z`));
   let start = null;
   if (ok) { const wt = new Date(`${heute}T12:00:00Z`).getUTCDay(); start = plusTage(heute, ((8 - wt) % 7) || 7); }
   return TAGE.map((t) => {
     const datum = start ? plusTage(start, t.tag - 1) : null;
     const wt = datum ? WT[new Date(`${datum}T12:00:00Z`).getUTCDay()] : null;
-    return { ...t, datum, text: datum ? `${wt} ${datum.slice(8, 10)}.${datum.slice(5, 7)}.` : `Tag ${t.tag}`, anhalten: ANHALTEN.map((a) => a.key) };
+    return { ...t, datum, text: datum ? (typeof datumFmt === "function" ? `${wt} ${datumFmt(datum)}` : `${wt} ${datum.slice(8, 10)}.${datum.slice(5, 7)}.`) : `Tag ${t.tag}`, anhalten: ANHALTEN.map((a) => a.key) };
   });
 }

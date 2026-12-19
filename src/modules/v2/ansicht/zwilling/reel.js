@@ -22,7 +22,7 @@ export const SICHT_REEL_LESER = "fix:sicht_reel_leser_1219"; export const sichtR
 import { gesamtPruefen, variante } from "../../szenario/gesamt.js";
 import { hausAktiv } from "../../ressourcen/betten.js";
 import { berlinTeile, plusTage, istIsoTag } from "../../kern/index.js";
-import { baustellenAdresseFelder } from "../../../../lib/baustellen-adresse.js";
+import { baustellenAdresseFelder } from "../../../../lib/baustellen-adresse.js"; import { datumAnzeigeAn } from "../datumAnzeige.js"; import { anzeigeDatum } from "../../zeit/anzeigeDatum.js";   // I163e : fix:datum_anzeige_1219 (AUS : « Fr 18.12. » comme avant)
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const liste = (v) => (Array.isArray(v) ? v : []);
@@ -56,7 +56,7 @@ function tageOhneWoche(weeks, heute, bisTag) {
   return out;
 }
 
-const tagKurz = (iso) => { const [y, m, d] = String(iso).split("-"); return y && m && d ? `${["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][new Date(Date.UTC(+y, m - 1, +d)).getUTCDay()]} ${d}.${m}.` : String(iso || ""); };
+export const tagKurz = (iso) => { const [y, m, d] = String(iso).split("-"); return y && m && d ? `${["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][new Date(Date.UTC(+y, m - 1, +d)).getUTCDay()]} ${datumAnzeigeAn() === true && /^\d{4}-\d{2}-\d{2}$/.test(String(iso)) ? anzeigeDatum(String(iso)) : `${d}.${m}.`}` : String(iso || ""); };   // I163e : AN → « Fr 18.12.2026 »
 
 // ---------------------------------------------------------------- Unternehmen (l. 779)
 /**
