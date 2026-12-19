@@ -207,4 +207,4 @@ synthétiques (« import relatif non résolu »). Corrigé dans le test, et la g
 ### Déclarations de la suite
 7. À 23:19Z, un contrôle rapide `node -e` de `fermetureLokal("vite.config.js")` sur ma branche a été lancé **HORS wache** (pas vitest).
    Il a lu les 9 fichiers de la fermeture, dont le nom est testé avant lecture : 0 paie, aucun fichier de paie ouvert.
-8. Hors `importOhnePaie`, les autres usages de `register` de la fermeture réelle sont suivis comme des imports : aucun n'a été trouvé hors de cette fonction.
+8. Sur le train 6, le seul fichier ajouté par le suivi de `register` est `scripts/paie-garde.hooks.mjs` (11 → 12). Je n'ai pas compté un par un les autres appels `register` littéraux de la fermeture : un tel appel vers un fichier déjà présent ne change pas le compte.
