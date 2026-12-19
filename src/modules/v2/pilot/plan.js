@@ -186,6 +186,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_audit_zwilling_1218", phase: "vorbereitung", sieht: PLAN, was: "Korrekturen Audit 09/10 (Digitaler Zwilling)" },
   { key: "concept:v2_ecran_modi_1218", phase: "vorbereitung", sieht: PLAN, was: "Digitaler Zwilling in vier Modi" },
   { key: "concept:v2_ecran_szenarien_1218", phase: "vorbereitung", sieht: PLAN, was: "Szenarien: eine Frage, ein Eingang" },
+  { key: "concept:v2_szenarien_echt_1219", phase: "vorbereitung", sieht: PLAN, was: "Szenarien auf der echten Woche: Ausfall, Fahrzeug weg" },   // c3 K-SZENARIEN-ECHT : fiche concept-v2-szenarien-echt-1219.md
   { key: "concept:v2_zwilling_echt_1218", phase: "vorbereitung", sieht: PLAN, was: "Büro und Strategie 30/90 auf echten Daten" },
   { key: "concept:v2_zwilling_suite_1218", phase: "vorbereitung", sieht: PLAN, was: "Szenarien und Steuerung auf den vier Modi" },
   { key: "concept:v2_audit_12_1219", phase: "vorbereitung", sieht: PLAN, was: "Propagation: Träger, Wiederholung, Abschluss je Signal" },
