@@ -15,7 +15,7 @@ import { FRAGEN, BAND, wocheLesen, personenDerWoche, ausfall, fahrzeugeLesen, fa
 const heuteIsoBerlin = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
 function Band() {
-  return <p className="v2e-kopie" role="note" data-v2-simulation="">{tt(BAND)}</p>;
+  return <p className="v2e-satz" role="note" data-v2-band="simulation">{tt(BAND)}</p>;
 }
 
 function NichtGelesen({ was }) {
