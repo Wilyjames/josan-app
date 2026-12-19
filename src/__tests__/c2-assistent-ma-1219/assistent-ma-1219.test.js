@@ -216,3 +216,32 @@ describe("C2 · assistant MA — limite mesurée : une case du plan sans maId (I
     expect(verstoesse(ohne).autre).toEqual(["Zweitanna"]);
   });
 });
+
+describe(`C2 · ${MA_ABWESEND_SCHALTER} — AUS à l'octet, AN exact (I151c)`, () => {
+  // AUS : la réponse d'avant le correctif (tête 286ad596a3), écrite ici telle qu'elle sortait ; AN : seulement « Abwesend ».
+  const ZEILEN_AUS = ["Urlaub 17.12.: genehmigt", "Stunden-Reklamation: offen — wartet auf Prüfung", "Schicht-Tausch: beantragt",
+    "Vorschuss: in Prüfung", "Krankmeldungen: 1"];
+  const ZEILEN_AN = ["Abwesend 17.12.: genehmigt", "Stunden-Reklamation: offen — wartet auf Prüfung", "Schicht-Tausch: beantragt",
+    "Vorschuss: in Prüfung", "Weitere Abwesenheiten gemeldet: 1"];
+  const antwortVon = (keys, kontext) => { setzen(keys); return wissenStellen("Ist mein Urlaub genehmigt?", kontext, welt()); };
+  it("clé AUS (prod, c2) : la réponse du Mitarbeiter est celle d'avant, à l'octet", () => {
+    for (const keys of [REGLAGES.prod, REGLAGES.c2]) {
+      const r = antwortVon(keys, MA);
+      expect(r.antwort.kopf).toBe("Deine Anträge: 4 warten noch auf eine Antwort.");
+      expect(r.antwort.zeilen.map((z) => z.text)).toEqual(ZEILEN_AUS);
+    }
+  });
+  it("clé AN : le Mitarbeiter lit « Abwesend », ni Urlaub ni Krank, ni compteur de Krankmeldungen", () => {
+    const r = antwortVon([...REGLAGES.c2, MA_ABWESEND_SCHALTER], MA);
+    expect(r.antwort.zeilen.map((z) => z.text)).toEqual(ZEILEN_AN);
+    expect(verstoesse(lesbar(r))).toEqual({});
+  });
+  it("clé AN : la chefin et l'Einsatzleitung (même personne) lisent toujours le motif, à l'octet de la réponse AUS", () => {
+    for (const drole of ["chefin", "einsatzleiter"]) {
+      const an = antwortVon([...REGLAGES.c2, MA_ABWESEND_SCHALTER], { ...CHEFIN_ALS_ANNA, drole });
+      const aus = antwortVon(REGLAGES.c2, { ...CHEFIN_ALS_ANNA, drole });
+      expect(lesbar(an)).toBe(lesbar(aus));
+      expect(an.antwort.zeilen.map((z) => z.text)).toEqual(ZEILEN_AUS);
+    }
+  });
+});

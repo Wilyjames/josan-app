@@ -99,3 +99,18 @@ Preuve :
 - sur la tête, le fichier sans le patch : 1 rouge ; avec le patch : 8/8 en UTC et en Berlin.
 
 Le push direct sur la branche d'I103 n'est pas fait : c'est la branche d'un autre lot. Le patch est à poser.
+
+## 6. Preuves de la clé (rappels de COORDINATION 2)
+- **AUS à l'octet** : sous PROD et C2, la tête et les lignes de « Meine Anträge » pour le Mitarbeiter sont exactement celles
+  d'avant le correctif (tête 286ad596a3), écrites dans le banc.
+- **AN** : le Mitarbeiter lit seulement « Abwesend ». Ni Urlaub, ni Krank, ni compteur « Krankmeldungen ».
+- **Contre-épreuve sous AN** : la chefin et l'Einsatzleitung, pour la même personne, lisent la réponse AUS au caractère près,
+  motif compris.
+- **Fichiers non touchés** : rien dans `src/modules/abwesenheit/**`, ni dans `AbwesenheitenView.jsx`, ni dans `AssistentFrage.jsx`.
+  La fuite venait de `src/lib/assistent/wissen/gruppe-betrieb.js`.
+- **Bancs, UTC et Europe/Berlin, code 0 et grep vide** :
+  - assistent-ma-1219 : 17/17 ;
+  - les bancs `wissen` de l'assistant : gruppe-betrieb 102, gruppe-ressourcen 123, gruppe-kaufmaennisch 78, gruppe-zwilling 55,
+    j2-domaenen 219, j2-kette 54, j3 13 et 3, voll-handeln 18, eine-skala 6, wissen-alle 3, wissen-kern 8 ;
+  - f2b-leitstand 16, messung-alles 25 ;
+  - c2-sicht-ma : c2 4, innen 19, planspiel 13, terrain 3.
