@@ -9,6 +9,7 @@ import { GLIEDER, bedarfsDeckung, planBestaetigung, einsatzBereitschaft, dokumen
 import { HORIZONTE, horizontVon } from "../../zeit/zeitachse.js";
 import { bestaetigungsLuecke } from "../../zeit/lage.js"; import { fermetureGruppen } from "./gruppen4.js";   // A49 (fix:v2_fermeture_1219), AUS
 import { berlinMinuten, istIsoTag, stundenText } from "../../kern/index.js";
+import { lageNullAn, bereitschaftUnbestimmt, horizontGelesen } from "./lageNull1219.js";   // ROUGES 19.12 : fix:v2_lage_null_1219 (AUS = calcul d'avant)
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const de = (x) => R1(x).toLocaleString("de-DE", { maximumFractionDigits: 1 });
@@ -123,20 +124,20 @@ export function kennzahlen(verdikte = []) {
   const dd = dokumentDeckung(verdikte.map((v) => ({ bestimmbar: !nichtGelesen(v) })));
   return [
     { key: "bedarf", name: "Bedarfsdeckung", wert: quoteText(bd), basis: bd.basis },
-    { key: "bereitschaft", name: "Einsatzbereitschaft", wert: quoteText(eb), basis: `${de(eb.teilteams)} Std. Teilteams · ${de(eb.quelleUnbekannt)} Std. Quelle unbekannt` },
+    { key: "bereitschaft", name: "Einsatzbereitschaft", wert: lageNullAn() && bereitschaftUnbestimmt(eb) ? "nicht gemessen" : quoteText(eb), basis: `${de(eb.teilteams)} Std. Teilteams · ${de(eb.quelleUnbekannt)} Std. Quelle unbekannt` },
     { key: "dokument", name: "Dokumentdeckung", wert: quoteText(dd), basis: `${dd.zaehler.wert} von ${dd.nenner.wert} Einsätzen bestimmbar` },
   ];
 }
 
 const HZ_TEXT = ["Historie", "Jetzt", "24 Std.", "7 Tage", "30 Tage", "90 Tage"];   // dans l'ordre de HORIZONTE (zeitachse.js)
 /** La frise (13.1) : chaque horizon, le nombre d'Einsätze qui y tombent ; au-delà de la semaine lue : « nicht gelesen ». */
-export function zeitleiste(verdikte = [], { jetzt = null, bis = null } = {}) {
+export function zeitleiste(verdikte = [], { jetzt = null, bis = null, historie = false } = {}) {
   const n = {};
   for (const v of verdikte) { const m = MIN(v); if (m != null && Number.isFinite(jetzt)) { const k = horizontVon(m, jetzt); n[k] = (n[k] || 0) + 1; } }
   const gelesenBis = Number.isFinite(bis) && Number.isFinite(jetzt) ? bis - jetzt : null;
   return HORIZONTE.map((h, i) => {
     const vorher = i > 1 ? HORIZONTE[i - 1].bis : 0;
-    const gelesen = h.key === "vergangen" || h.key === "jetzt" || gelesenBis == null || gelesenBis > vorher;
+    const gelesen = lageNullAn() ? horizontGelesen({ key: h.key, vorher, gelesenBis, anzahl: n[h.key] || 0, historie }) : (h.key === "vergangen" || h.key === "jetzt" || gelesenBis == null || gelesenBis > vorher);
     return { key: h.key, text: HZ_TEXT[i] || h.key, genau: h.genau, anzahl: gelesen ? n[h.key] || 0 : null, gelesen };
   });
 }
