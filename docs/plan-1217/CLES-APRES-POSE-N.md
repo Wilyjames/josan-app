@@ -34,6 +34,10 @@ B-21 (reprise/c2-b21-1219@a323c31add) les juge ALLUMER, sur l'essai. Après la p
 Restent AUS, quoi que dise B-21 (COORD) : concept:v2_ecran_vergleich_1217 et concept:v2_ecran_stadt_1217 (R3), concept:v2_events_factures_1219, concept:v2_fristen_fragil_1219.
 Présentes en prod, en R2b (moteurs côté serveur, même nom de clé au serveur, hors du banc DOM) : concept:v2_befund_l2_1218, concept:v2_ereignisse_r10_1218.
 
+## ROUGES (08:05Z)
+- fix:planspiel_einstellen_erhalten_1219 ("an") : l'onglet « Einstellen » du Planspiel garde la ligne ouverte quand la fiche se redessine (fin des clics perdus d'app-pruefen ④). Branche reprise/rouges-einstellen-tempo-1219 @ 18936d092c (posée par B). Après la pose n ; contrôle : app-pruefen 1440, ohneBlock = 0.
+- Rappel (HOTFIX PLANSPIEL 4ce58c5a4b, pas la pose n) : fix:planspiel_laufend_null_1219 avec fix:planspiel_null_1218 ; fix:planspiel_probe_fest_1219 (lignes fermées au catalogue → grises).
+
 ## V2LageVoll (SELBST, 08:00Z, reprise/selbst-lage-voll-1219 @076aec87bc)
 - fix:lage_voll_datum_1219 + fix:lage_voll_c1_1219 : à allumer ENSEMBLE AVEC concept:v2_ecran_lage_voll_1218 (aujourd'hui "aus" en prod), pas avant (sans l'écran, aucun effet).
 - Tâche liée à cet allumage : retirer l'entrée `GEERBT` V2LageVoll du banc `c2-regles-ecran-1219` (I158), comme le dit besoins/n1-stand/LISEZ-MOI-02.md l.56. Sinon le banc reste rouge une fois la clé AN.
