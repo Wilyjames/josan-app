@@ -61,7 +61,15 @@ esbuild (Go), rolldown (Rust, bundler de vite 8.1.4) et rollup lisent les source
   - esbuild : namespace `bank-wache-natif-bouchon`, « module.exports = {} » : CommonJS, tout nom importé y est permis.
 - Journal : 1 ligne « natif-bouchon » par module de paie et par build, avec le nom de base seulement (format PaieGelesen).
 - Marque : stderr « paie bouchonnée — résultat valable pour les écrans sans paie seulement », une fois par processus. La sortie du bundle n'est pas modifiée.
-- La ligne de journal passe par refusJournal : le compte « N REFUS » de fin de processus l'inclut.
+- Les lignes « natif-bouchon » vont dans un journal À PART, `<PAIE_GARDE_JOURNAL>.bouchons.ndjson` (COORD3 22:24Z) ; elles ne comptent jamais dans « N REFUS ».
+  - La fin de processus affiche « N REFUS » (les vrais refus) et « N BOUCHONS ».
+  - Banc : chaque build en mode bouchon donne 0 refus et 2 bouchons (lohn.js, bLohnC.js).
+- Mutants de l'étape 2 dans `scripts/natif-mutanten-1219.mjs` :
+  - N : sans décision par nom ;
+  - NG : N + B, le témoin apparaît ;
+  - X : sans exports par module ;
+  - S : shim global remis ;
+  - J : bouchons remis dans le journal des refus.
 - Banc `src/__tests__/natif-bouchon-1219.test.js` (10) :
   - un faux lohn.js et un faux bLohnC.js portent un TÉMOIN tiré au hasard ;
   - en mode bouchon, rolldown, vite build configFile:false, esbuild (build, context) et rollup construisent le bundle ;
