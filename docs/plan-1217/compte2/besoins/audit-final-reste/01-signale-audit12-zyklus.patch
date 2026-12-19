@@ -1,0 +1,114 @@
+diff --git a/src/modules/v2/anschluss/__tests__/besoin-i120-signale-audit12-1219.test.js b/src/modules/v2/anschluss/__tests__/besoin-i120-signale-audit12-1219.test.js
+new file mode 100644
+index 0000000000..65d2a4cf8d
+--- /dev/null
++++ b/src/modules/v2/anschluss/__tests__/besoin-i120-signale-audit12-1219.test.js
+@@ -0,0 +1,62 @@
++// BESOIN I120 (01) — compte 2 pour le compte 1 (zone v2/anschluss) : v2Signale branche audit12.js (concept:v2_audit_12_1219 :
++// ereignisseRejeu avant dossiersBilden, signaleNachAudit12, abschlussStand) et zyklus.js (concept:v2_signal_zyklus_1219 :
++// markenAusSpuren(…, { karte, signale }) quand l'appelant fournit des spuren). Clés AUS = sortie d'hier à l'octet (empreintes
++// sha256 de la tête 436faa2846, objet v2Signale ET lignes « Meine Signale » de 3 profils). UTC ET Europe/Berlin.
++import { describe, it, expect, afterEach } from "vitest";
++import { createHash } from "node:crypto";
++import { echtStand } from "./_echtWelt.js";
++import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
++import { v2Signale, meineV2Signale } from "../signale.js";
++import { alsProfil } from "./_rechte.js";
++alsProfil("chefin");
++
++const sha = (s) => createHash("sha256").update(s).digest("hex");
++const MN = () => { const s = echtStand(); for (const [id, t] of Object.entries(s.verf)) if (id !== "e04") t["2026-12-16"] = "nein"; return s; };
++const min = (iso) => Math.floor(Date.parse(iso) / 60000);
++const ZEITEN = [min("2026-12-15T11:00:00Z"), min("2026-12-16T17:00:00Z")];
++const HIER = ["80ba29a833b43b0acc98611f6a7c8014cf271b2152e49663f90d812db54441d7","5ae1625b488b3935122d8dd627fe575b388a5aa360378fa4407aad08baaed1e2","904d6cc9484995bd141efece936cbf4d7870bf3ddeb5a1ed30fd4d3101da4a85","8b46b81e59d3ea4ea399d8a1e6619dcf8115e6f95e166b3773625e9dbd436466","80ba29a833b43b0acc98611f6a7c8014cf271b2152e49663f90d812db54441d7","5ae1625b488b3935122d8dd627fe575b388a5aa360378fa4407aad08baaed1e2","904d6cc9484995bd141efece936cbf4d7870bf3ddeb5a1ed30fd4d3101da4a85","8b46b81e59d3ea4ea399d8a1e6619dcf8115e6f95e166b3773625e9dbd436466"];
++const A12 = "concept:v2_audit_12_1219", ZYK = "concept:v2_signal_zyklus_1219", TRAEGER = "fix:v2_zyklus_traeger_1219";
++afterEach(() => schalterLeserSetzen(null));
++const empreintes = (opts = {}) => {
++  const out = [];
++  for (const j of ZEITEN) for (const st of [echtStand(), MN()]) {
++    const r = v2Signale(st, { jetzt: j, ...opts });
++    out.push(sha(JSON.stringify(r)), sha(JSON.stringify(["chefin", "einsatzleiter", "fuhrpark"].map((p) => meineV2Signale(r, p, { zustaende: true, l1: true })))));
++  }
++  return out;
++};
++
++describe("BESOIN I120 (01) · signale.js → audit12 + zyklus", () => {
++  it("① clés AUS (carte vide, lue ou passée, « aus », spuren fournies sans clé zyklus) : octet d'hier", () => {
++    for (const k of [{}, { [A12]: "aus", [ZYK]: "aus" }, { [A12]: true }]) {
++      schalterLeserSetzen(() => k);
++      expect(empreintes()).toEqual(HIER);
++      expect(empreintes({ karte: k })).toEqual(HIER);
++      expect(empreintes({ spuren: [] })).toEqual(HIER);
++    }
++    schalterLeserSetzen(() => { throw new Error("x"); });
++    expect(empreintes()).toEqual(HIER);
++  });
++
++  it("② audit12 AN : porteur ≠ direction seule, « was » en allemand, critère de fin par dossier", () => {
++    const r = v2Signale(MN(), { jetzt: ZEITEN[0], karte: { [A12]: "an" } });
++    expect(r.dossiers.length).toBeGreaterThan(0);
++    expect(r.abschluss).toHaveLength(r.dossiers.length);
++    for (const a of r.abschluss) expect(a).toMatchObject({ stand: "offen" });
++    for (const s of r.signale) { expect(s.was).not.toMatch(/_/); }
++    const traeger = r.signale.filter((s) => s.handeln === "du").map((s) => s.an.profil);
++    expect(traeger.length).toBeGreaterThan(0);
++    expect(traeger.every((p) => p !== "chefin" || r.dossiers.every((d) => d.reagieren.length === 1))).toBe(true);
++  });
++
++  it("③ zyklus AN + spuren : la trace confirmée pose « ausgeführt » au porteur ; rendu pour l'écriture par l'appelant", () => {
++    const k = { [A12]: "an", [ZYK]: "an", [TRAEGER]: "an" };
++    const r0 = v2Signale(MN(), { jetzt: ZEITEN[0], karte: k });
++    const d = r0.dossiers[0];
++    const op = { status: "bestaetigt", antworten: [{ status: "gesendet" }, { status: "bestaetigt" }] };
++    const r = v2Signale(MN(), { jetzt: ZEITEN[0], karte: k, spuren: [{ dossierId: d.id, op }] });
++    const traeger = r0.signale.find((s) => s.dossierId === d.id && s.handeln === "du").an.profil;
++    expect(r.abgeleitet).toEqual([{ schluessel: `${d.id}|${traeger}`, art: "ausgefuehrt", niveau: expect.any(String) }]);
++    expect(r.signale.find((s) => s.dossierId === d.id && s.an.profil === traeger).zustand).not.toBe(r0.signale.find((s) => s.dossierId === d.id && s.an.profil === traeger).zustand);
++  });
++});
+diff --git a/src/modules/v2/anschluss/signale.js b/src/modules/v2/anschluss/signale.js
+index d9b4265b0f..cfcf15a1f2 100644
+--- a/src/modules/v2/anschluss/signale.js
++++ b/src/modules/v2/anschluss/signale.js
+@@ -18,6 +18,10 @@ import { signaleBilden } from "../propagation/benachrichtigung.js";
+ import { ZUSTAND_WORT } from "./marken.js";   // R4
+ import { auditTerrainAn, ereignisseAusFakten } from "../propagation/audit1218.js"; import { andereVerdikte } from "../propagation/audit1219.js";   // AUDIT 18.12 (A3) : clé AUS = rien ajouté
+ import { berlinMinuten } from "../kern/index.js";
++import { audit12An, ereignisseRejeu, signaleNachAudit12, abschlussStand } from "../propagation/audit12.js";   // BESOIN I120 (01) : clé concept:v2_audit_12_1219 AUS = rien ne change
++import { zyklusAn, markenAusSpuren } from "../propagation/zyklus.js";   // BESOIN I120 (01) : clé concept:v2_signal_zyklus_1219 AUS = rien ne change
++import { readFromKarte } from "../../../lib/schalterKarte.js";
++const karteLesen = () => { try { return readFromKarte(); } catch { return {}; } };
+ 
+ const txt = (v) => (v == null ? "" : String(v)).trim();
+ 
+@@ -39,16 +43,26 @@ export function ereignisseAusEchten(verdikte = []) {
+  * @param o      { jetzt (minutes), heute, marken, antworten, erinnerungen }
+  * → { signale, dossiers, baustelle: { [engagementId]: { baustelle, zeit } } }
+  */
+-export function v2Signale(stand, { jetzt, heute = "", marken = {}, antworten = {}, erinnerungen = {}, fakten = null, getan = null } = {}) {
++export function v2Signale(stand, { jetzt, heute = "", marken = {}, antworten = {}, erinnerungen = {}, fakten = null, getan = null, spuren = null, karte = undefined } = {}) {
+   if (!Number.isInteger(jetzt)) throw new TypeError("v2Signale: jetzt (Minuten) fehlt");
+   const { a, r, woche, g, buero } = lauf(stand, { heute });   // LOT 6 : le MÊME calcul que les écrans (mémorisé)
+   const verdikte = [...r.verdikte.filter((v) => !woche || woche.has(v.engagementId)).map((v) => ({ ...v, domaene: "personal" })), ...andereVerdikte({ g, buero, woche })];   // LOT 4f : la semaine, sans les bords
+   const ereignisse = [...ereignisseAusEchten(verdikte), ...(fakten && auditTerrainAn() ? ereignisseAusFakten(fakten, { fristMin: (iso) => berlinMinuten(iso, "00:00") }) : [])];   // AUDIT 18.12 (A3) : + les faits « ereignis » du serveur, clé AN et fakten fournis
+   const segmenteJeEngagement = Object.fromEntries(a.eingabe.bedarfe.map((b) => [b.engagementId, [{ ...b.segment }]]));
+-  const { dossiers } = dossiersBilden({ ereignisse, zuteilungen: a.eingabe.zuteilungen, segmenteJeEngagement, ...(getan ? { getan } : {}) });   // L1 : getan (moteur A2 : clé audit AUS → ignoré)
+-  const signale = signaleBilden(dossiers, { jetzt, marken, antworten, erinnerungen });
++  const k = karte === undefined ? karteLesen() : karte;   // BESOIN I120 (01) : la carte déjà lue (aucune lecture serveur de plus)
++  const a12 = audit12An(k);
++  const { dossiers } = dossiersBilden({ ereignisse: a12 ? ereignisseRejeu(ereignisse) : ereignisse, zuteilungen: a.eingabe.zuteilungen, segmenteJeEngagement, ...(getan ? { getan } : {}) });   // L1 : getan (moteur A2 : clé audit AUS → ignoré)
++  const bilden = (m) => (a12 ? signaleNachAudit12(dossiers, { jetzt, marken: m, antworten, erinnerungen }, k) : signaleBilden(dossiers, { jetzt, marken: m, antworten, erinnerungen }));
++  let signale = bilden(marken);
++  let abgeleitet = null;
++  if (Array.isArray(spuren) && zyklusAn(k)) {   // 12.3 r. 3 : la trace d'exécution complète le cycle (porteur = signal, Projekte sans marque déduite si fix:v2_zyklus_traeger_1219)
++    const z = markenAusSpuren(marken, dossiers, spuren, { karte: k, signale });
++    abgeleitet = z.abgeleitet;
++    if (abgeleitet.length) signale = bilden(z.marken);
++  }
+   const baustelle = Object.fromEntries(a.eingabe.bedarfe.map((b) => [b.engagementId, { baustelle: txt(b.baustelle) || "—", zeit: segmentText(b.segment) }]));
+-  return { signale, dossiers, baustelle };
++  if (!a12 && abgeleitet === null) return { signale, dossiers, baustelle };   // clés AUS : l'objet d'hier, à l'identique
++  return { signale, dossiers, baustelle, ...(a12 ? { abschluss: dossiers.map((d) => abschlussStand(d, marken)) } : {}), ...(abgeleitet ? { abgeleitet } : {}) };
+ }
+ 
+ const fristText = (min) => (Number.isInteger(min) ? segmentText({ von: min, bis: min + 1 }).replace(/–.*$/, " Uhr") : "ohne Frist");

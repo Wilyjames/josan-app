@@ -1,0 +1,74 @@
+diff --git a/src/modules/v2/anschluss/QuellenBand.jsx b/src/modules/v2/anschluss/QuellenBand.jsx
+index 3bc1db51ff..30db218472 100644
+--- a/src/modules/v2/anschluss/QuellenBand.jsx
++++ b/src/modules/v2/anschluss/QuellenBand.jsx
+@@ -15,6 +15,9 @@ import { v2WerkzeugeSetzen } from "./werkzeugTor.js";
+ import { v2EchteDatenAn } from "./schalter.js";
+ import { useLeser } from "./leserHook.js";   // LOT 4f : le hook vit dans un .js (react-refresh)
+ import { quellenSicht, verweigertText } from "./sicht.js";
++import { schalterAn } from "../../../lib/schalterKarte.js"; import { VOREINSTELLUNG } from "../zeit/voreinstellung.js";   // BESOIN I120 (02) : 13.6 service responsable, clé fix:v2_quellen_zustaendig_1219 AUS = rien
++export const V2_QUELLEN_ZUSTAENDIG = "fix:v2_quellen_zustaendig_1219";
++const zustaendigAn = () => { try { return schalterAn(V2_QUELLEN_ZUSTAENDIG) === true; } catch { return false; } };
+ 
+ /** LOT 4b (décision coordination 18.12) : LECTURE DÉDIÉE côté anschluss par la porte storage EXISTANTE (lib/storage.js
+  *  `sGet`) et la file du catalogue (zwillingRegler/stand.js), chargées à la demande ici (composant d'écran) : les modules
+@@ -100,6 +103,7 @@ function QuellenZeit({ q, stand, L }) {
+         {" "}{tt("Fuhrpark, Material, Unterkünfte, Verwaltung und Katalog werden neu gelesen; den Wochenplan liest die App beim Öffnen der Woche.")}
+         {versuch != null ? ` · ${tt("letzter Versuch")} ${uhrText(Math.floor(versuch / 60000))}` : ""}
+       </p>
++      {zustaendigAn() ? <p className="v2e-leise" data-v2-zustaendig="">{tt("Zuständig für den Wochenplan")}: {tt(VOREINSTELLUNG.zustaendig.text)}</p> : null}
+     </div>
+   );
+ }
+diff --git a/src/modules/v2/anschluss/__tests__/besoin-i120-quellen-zustaendig-1219.test.jsx b/src/modules/v2/anschluss/__tests__/besoin-i120-quellen-zustaendig-1219.test.jsx
+new file mode 100644
+index 0000000000..2ab865638e
+--- /dev/null
++++ b/src/modules/v2/anschluss/__tests__/besoin-i120-quellen-zustaendig-1219.test.jsx
+@@ -0,0 +1,46 @@
++// BESOIN I120 (02) — compte 2 pour le compte 1 (zone v2/anschluss) : concept 13.6 « l'écran des sources indique le service
++// responsable et la dernière tentative ». La dernière tentative était là (R3) ; le service responsable (zeit/voreinstellung.js,
++// Einsatzleitung = un profil, jamais une personne) n'était monté nulle part. Clé fix:v2_quellen_zustaendig_1219 : AUS = bandeau
++// identique à l'octet ; AN = une ligne « Zuständig für den Wochenplan: Einsatzleitung ». UTC ET Europe/Berlin.
++import { createHash } from "node:crypto";
++import { describe, it, expect, afterEach } from "vitest";
++import { createElement as h } from "react";
++import { renderToStaticMarkup as r } from "react-dom/server";
++import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
++import { appStandMelden, _appStandLeeren } from "../appStand.js";
++import { _zusatzLeeren } from "../zusatz.js";
++import { V2_QUELLEN_ZEIT } from "../quellenZeit.js";
++import { QuellenBand, V2_QUELLEN_ZUSTAENDIG } from "../QuellenBand.jsx";
++import { VOREINSTELLUNG } from "../../zeit/voreinstellung.js";
++import { echtStand } from "./_echtWelt.js";
++import { alsProfil } from "./_rechte.js";
++
++const AN = () => true;
++const T0 = Math.floor(Date.UTC(2026, 11, 15, 7, 30) / 60000);
++afterEach(() => { schalterLeserSetzen(null); _appStandLeeren(); _zusatzLeeren(); });
++const bild = (k) => { schalterLeserSetzen(() => k); appStandMelden(echtStand(), { an: AN, jetzt: () => T0 }); const x = r(h(QuellenBand)); _appStandLeeren(); return x; };
++const sha = (x) => createHash("sha256").update(x).digest("hex");
++// Empreintes du bandeau sur la tête 436faa2846 (avant le patch) : R3 AN, puis R3 AUS.
++const HIER = ["33fba912a9ca79fe9257bc2f29d6cf0661a767134e30a68ab79ed6f20d774b65", "9417fb5215a24a91cfc41b9ac117289fae2f88cb52d141c49b261dec6005f41e"];
++const BASIS = { "concept:v2_echte_daten_1217": "an", [V2_QUELLEN_ZEIT]: "an" };
++
++describe("BESOIN I120 (02) · QuellenBand : service responsable (13.6)", () => {
++  it("① clé AUS (absente, « aus », true) : bandeau identique, aucune ligne Zuständig", () => {
++    alsProfil("einsatzleiter");
++    const hier = bild(BASIS);
++    expect(sha(hier)).toBe(HIER[0]);
++    expect(hier).not.toContain("data-v2-zustaendig");
++    for (const w of ["aus", true]) expect(bild({ ...BASIS, [V2_QUELLEN_ZUSTAENDIG]: w })).toBe(hier);
++  });
++  it("② clé AN : « Zuständig für den Wochenplan: Einsatzleitung » à côté de la dernière tentative ; aucun nom de personne", () => {
++    alsProfil("einsatzleiter");
++    const x = bild({ ...BASIS, [V2_QUELLEN_ZUSTAENDIG]: "an" });
++    expect(x).toContain(`data-v2-zustaendig="">Zuständig für den Wochenplan: ${VOREINSTELLUNG.zustaendig.text}</p>`);
++    expect(x).not.toMatch(/MA-0\d|e0\d/);
++    expect(x).not.toContain("<select");
++  });
++  it("③ sans R3 (concept:v2_quellen_zeit_1218 AUS) : rien, même clé AN", () => {
++    alsProfil("einsatzleiter");
++    expect(sha(bild({ "concept:v2_echte_daten_1217": "an", [V2_QUELLEN_ZUSTAENDIG]: "an" }))).toBe(HIER[1]);
++  });
++});
