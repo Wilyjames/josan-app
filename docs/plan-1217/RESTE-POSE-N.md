@@ -4,7 +4,7 @@ Tenu par V2-RACCORD sur ordre de COORD (06:12Z), mis à jour toutes les 15 min.
 Sources : rejeux SEULS de V2-RACCORD sur la tête de l'essai (UTC et Berlin), oublis (LIVRAISON-COMPLETE §A-oublis-*), compte2/REPONSES.md, messages de B.
 Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête indiquée, en UTC ET en Berlin ; « déclaré » = repris d'une source, pas encore rejoué.
 
-**Tête de l'essai : 98a0ca6b22** (19.12 07:07Z, B : klick-r2 posé, non lancé) — mis à jour par B et COORD jusqu'à 07:07Z ; rejeux seuls RACCORD sur a2b2f83018
+**Tête de l'essai : abc41f0566** (19.12 07:08Z, B : MZ rouges-b posé) — mis à jour par B et COORD jusqu'à 07:08Z ; rejeux seuls RACCORD sur a2b2f83018
 
 ## A. Rouges et skips OUVERTS sur la tête (mesurés)
 
@@ -24,12 +24,12 @@ Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête ind
 | A12 | d5bis | RÉGLÉ : 11/11 (B, essai bb612c980c) | — | C | e5cf0cac0f posé | fait |
 | A13 | echt-r-serie-1219 R14 | RÉGLÉ : 52/52 (B, essai bb612c980c) | — | compte 2 | I161c posé | fait |
 | A14 | sans-kopie-1219 D/E/F | RÉGLÉ par DOSSIER b46fab2caa (P-74, pose n) : « (erfunden) » F·lage/lageVoll + BESOIN_C1 = {} (COORD 06:54Z) | — | DOSSIER | b46fab2caa (chez B) | — |
-| A15 | ergebnis-1218 (2e fois) | NON LANCÉ par B (lit la paie) → MZ ; MZ-a8 a774cc0da7 posé | — | MZ | — | — |
+| A15 | ergebnis-1218 | RÉGLÉ : 6/6 UTC et Berlin (B, essai abc41f0566) ; filtre désormais la paie | — | MZ | abc41f0566 | fait |
 | A16 | aus-octet-hotfix7-1219 4/19 | ROUGE UTC (B 06:42Z) | à bissecter | TERRAIN | — | — |
 | A17 | fiche fix:planspiel_gesten_null_1219 | RÉGLÉ : gesten-fiche 4d27a2a3ff posé (B) | — | PLANSPIEL-2 | fait | fait |
 | A18 | noms-3g ③ | ACCEPTÉ structurel (COORD 06:56Z) : PAS un rouge | dossier privat/ absent du cloud | — | — | fait |
 | A19 | LIENS-LAUF-4.json | pris tel que livré | liens.mjs lit la paie (interdit d'ici là) | C (l'exclut) — COORD 06:56Z | — | — |
-| A20 | c2-cles-2bis-1219 | ROUGE (B 07:02Z, essai bb612c980c) | la clé fix:assistent_ma_abwesend manque dans LECTEUR | MZ | — | — |
+| A20 | c2-cles-2bis-1219 | RÉGLÉ : 148/148 UTC et Berlin (B, essai abc41f0566) | clé fix:assistent_ma_abwesend ajoutée à LECTEUR | MZ | abc41f0566 | fait |
 | A21 | datenwahl-repli (mode non-STRENG) | ROUGE attendu (B 07:02Z) : effet du patch I160b ; 8/8 avec DATENWAHL_STRENG=1 | banc à réancrer sur le patch | compte 2 | — | — |
 
 ## B. Guéris sur la tête (mesurés, pour mémoire)
@@ -82,7 +82,7 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 | faisable-1219 | RECETTE / COORD | B 06:55Z |
 | scripts liens.mjs (→ LIENS-LAUF-4.json) | C (l'exclut) | COORD 06:56Z |
 | liste à venir de C | C | COORD 06:56Z |
-| ergebnis-1218 (lit la paie selon B) | MZ | B 07:02Z |
+| ~~ergebnis-1218~~ : filtre la paie depuis MZ abc41f0566, relancé 6/6 | MZ | B 07:08Z |
 - **P-80 / klick-r2 7b01a6a932** : POSÉ par B (98a0ca6b22) mais NON LANCÉ ; le banc attend la déclaration de TERRAIN (B 07:02Z).
 - **PLANSPIEL-3 cles 1d431e5943 (P-27)** : NON posé (B 07:07Z) — 4 conflits de fond, deux designs : p4-blatt (NL5 contre textFix), plan-app.css (quartiere contre VISUEL 1219), Einstellen.jsx (palette compte 2 c9334e8903 contre palette PLANSPIEL-3), planspiel.gen.js (généré → app-bauen.mjs). → PLANSPIEL-3 rebase sur 98a0ca6b22 ; choix de design à arbitrer par COORD si PLANSPIEL-3 ne tranche pas.
 
