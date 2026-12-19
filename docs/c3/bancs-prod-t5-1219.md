@@ -73,8 +73,7 @@ rien à régénérer).
 
 ## Déclarations
 
-- D-Stadt : la même phrase que R3 reste dans `stadt/V2StadtSchicht.jsx` l.51 (écran Stadt OFF). Hors de ce lot (« code de l'app hors R3 »
-  interdit). Le banc la déclare et vérifie qu'elle est bien là. À décider par COORD3 : un petit lot R3-bis si besoin.
+- D-Stadt : RÉSOLUE par R3-bis (COORD3 23:04Z), voir la section R3-bis plus bas.
 - D-MZ : `mz/V2MeinZwilling.jsx` (ÉPINGLÉ) garde l.79 « Dieselbe Kennung wie in Lage und Wochenplan … », l.199 « Dieselben Verdikte
   und Kennungen … » et ses 2 `title={…verdiktId}`. Déclaré, constaté par le banc.
 - D-Krise : `krise/KriseChronik.jsx` l.29 `title={c.dossierId}` (déjà dans la réserve de la fiche). Exception fermée du ⑥b.
@@ -157,3 +156,24 @@ prod3 sur le train : « NON PROUVÉ : bloc trouvé 0 fois », 19 non exécutés.
 Chiffres : 23/23 UTC, 23/23 Europe/Berlin (19 + 4), 0 refus.
 Mutations (restaurées) : kennungText = identité → 2 rouges / 23, fuite sur warumOffen et terrain ; kennungTitel = identité → 4 rouges / 23,
 title d'id sur warumOffen et terrain. Mêmes chiffres en UTC et en Berlin.
+
+## R3-bis (COORD3 23:04Z) : `stadt/V2StadtSchicht.jsx` l.51
+
+Même forme que R3 : une ligne d'import `import { ohneIdNullAn } from "../ohneIdNull.js"` (+ commentaire de la clé) et
+`{ohneIdNullAn() ? tt("Tippe ein Verdikt an: Grund und Quellen.") : tt("Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.")}`.
+Clé AUS : même enfant texte → octet identique. L'écran Stadt reste OFF ; rien d'autre n'est touché.
+Banc : `ohne-id-null-prod2-1219` (V2StadtSchicht entre dans la liste fermée : 2 blocs). Le fichier « avant » est maintenant écrit À CÔTÉ
+de sa source (imports relatifs justes pour stadt/). ① AUS octet (6 valeurs × 2) couvre Stadt ; ② AN : Stadt == avant avec la phrase
+remplacée ; ⑦ : clé AN, Stadt dit « Grund und Quellen. » ; AUS : la phrase d'avant (6 valeurs) ; l'avant AN (R3-bis retiré) dit encore
+la phrase avec « Kennung ». La déclaration « stadt » de ⑦ est retirée (seule MZ, épinglé, reste déclarée).
+Contre-épreuve par mutation (l.51 remise à l'avant, puis restaurée, `cmp` identique) : rouge à l'initialisation, « NON PROUVÉ : bloc trouvé
+0 fois », 31 sautés, en UTC ET en Berlin. Le banc : 31/31 UTC, 31/31 Berlin.
+Bancs voisins relancés (Stadt) : `aus-octet-hotfix7-1219` (sa carte n'allume pas ohne_id_null : Stadt AUS) et `scripts/c2-allumage/stadt-ausnahme`.
+
+## Série complète après R3-bis (tête de ce commit), wache stricte, 0 refus, UTC / Europe/Berlin
+
+ohne-id-null-1219 15/15 · 15/15 ; namen-ohne-id-1219 3/3 · 3/3 ; ohne-id-null-prod-1219 27/27 · 27/27 ; ohne-id-null-prod2-1219
+31/31 · 31/31 ; ohne-id-null-prod3-1219 23/23 · 23/23 ; selbst-lesen-ecran-1219 14/14 · 14/14 ; ohne-marke-1219 34/34 · 34/34 ;
+feinschliff-1219 32/32 · 32/32 ; lage-komplett-aus-1219 10/10 · 10/10 ; mz01-komplemente-1219 4/4 · 4/4 ; aus-octet-hotfix7-1219
+19/19 · 19/19 ; stadt-ausnahme 5/5 · 5/5.
+Build factice refait : exit 0, 173 lignes dist ; hôtes supabase 0 ; lookbehind dist 0.

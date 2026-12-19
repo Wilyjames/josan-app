@@ -24,6 +24,7 @@
 //  0 ligne), dont les title={…verdiktId} restent, déclarés et constatés (== avant). Le « title inchangé » de la prod devient donc
 //  « title retiré » (② et ⑥). R3 (K-REVUE-2) : V2WochenplanBand l.54, texte d'attente : clé AN → « Tippe ein Verdikt an: Grund und
 //  Quellen. » (plus de Kennung promise) ; AUS : octet identique (bloc de la liste fermée, ①) ; ⑦ contre-épreuves.
+//  R3-bis (COORD3 23:04Z) : la même phrase dans stadt/V2StadtSchicht.jsx l.51, même forme ; Stadt entre dans la liste fermée.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, afterEach, vi } from "vitest";
 import { createElement as h } from "react";
@@ -46,9 +47,10 @@ const ECHT = "concept:v2_echte_daten_1217";
 const ECRANS = { "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_dossier_1217": "an", "concept:v2_ecran_krise_1217": "an", "concept:v2_ecran_wochenplan_1217": "an", "concept:v2_ecran_stadt_1217": "an", "concept:v2_ecran_mz_1217": "an" };
 const ANSICHT = path.resolve(__dirname, "..");
 const IMP = 'import { kennungText, kennungTitel } from "./ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l\'octet) */ ';
-const DATEIEN = { Teile: "Teile.jsx", V2Dossier: "V2Dossier.jsx", V2Krise: "V2Krise.jsx", V2WochenplanBand: "V2WochenplanBand.jsx" };
+const DATEIEN = { Teile: "Teile.jsx", V2Dossier: "V2Dossier.jsx", V2Krise: "V2Krise.jsx", V2WochenplanBand: "V2WochenplanBand.jsx", V2StadtSchicht: "stadt/V2StadtSchicht.jsx" };
 const QUELLE = (n) => path.join(ANSICHT, DATEIEN[n]);
-const VORHER_DATEI = (n) => path.join(ANSICHT, `${n}.vorher-ohne-id-1219.jsx`);
+// le fichier « avant » à côté de sa source (mêmes imports relatifs) : ansicht/Teile.vorher-…, ansicht/stadt/V2StadtSchicht.vorher-…
+const VORHER_DATEI = (n) => QUELLE(n).replace(/\.jsx$/, ".vorher-ohne-id-1219.jsx");
 const TEILE = QUELLE("Teile");
 
 // R3 (K-REVUE-2) : le texte d'attente du Wochenplan (l.54).
@@ -71,6 +73,10 @@ export const ALLE_BLOECKE = Object.freeze({
   V2WochenplanBand: [
     { nachher: 'import { ohneIdNullAn } from "./ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l\'octet) */ ', vorher: "" },
     { nachher: '{ohneIdNullAn() ? null : <p className="v2e-leise">{tt("Dieselbe Kennung wie in der Lage")}: <span className="v2e-id">{v.kurz}</span></p>}', vorher: '<p className="v2e-leise">{tt("Dieselbe Kennung wie in der Lage")}: <span className="v2e-id">{v.kurz}</span></p>' },
+    { nachher: R3_NEU, vorher: R3_ALT },
+  ],
+  V2StadtSchicht: [
+    { nachher: 'import { ohneIdNullAn } from "../ohneIdNull.js"; /* K-BANCS-PROD-T5 R3-bis (concept:v2_ohne_id_null_1219 ; AUS : à l\'octet) */\n', vorher: "" },
     { nachher: R3_NEU, vorher: R3_ALT },
   ],
 });
@@ -150,9 +156,9 @@ const WOCHE_SATZ = /<p class="v2e-leise">Dieselbe Kennung wie in der Lage: <span
 // R3 : le texte d'attente (Wochenplan fermé), clé AN.
 const R3_SATZ_ALT = "Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.", R3_SATZ_NEU = "Tippe ein Verdikt an: Grund und Quellen.";
 // Train (D14) : clé AN → le span perd son texte ET son title ; « $1$3$5 » = le span sans title ni texte.
-// R3 ne touche QUE le Wochenplan (V2WochenplanBand l.54) ; V2StadtSchicht l.51 porte la même phrase, hors du lot (déclaré, ⑦).
+// R3 touche le Wochenplan (V2WochenplanBand l.54) et, R3-bis, la Stadt (V2StadtSchicht l.51).
 // MZ : V2MeinZwilling.jsx est ÉPINGLÉ, ses spans gardent leur title (déclaré) → « $1$2$3$5 » (texte seul retiré).
-const ohneBlockText = (html, vue = "") => { const z = vue === "mz" ? "$1$2$3$5" : "$1$3$5"; const o = html.replace(BLOCK_SPAN, z).replace(DOSSIER_SPAN, z).replace(KRISE_SPAN, z).replace(WOCHE_SATZ, ""); return /^wochenplan/.test(vue) ? o.split(`>${R3_SATZ_ALT}<`).join(`>${R3_SATZ_NEU}<`) : o; };
+const ohneBlockText = (html, vue = "") => { const z = vue === "mz" ? "$1$2$3$5" : "$1$3$5"; const o = html.replace(BLOCK_SPAN, z).replace(DOSSIER_SPAN, z).replace(KRISE_SPAN, z).replace(WOCHE_SATZ, ""); return /^(wochenplan|stadt)/.test(vue) ? o.split(`>${R3_SATZ_ALT}<`).join(`>${R3_SATZ_NEU}<`) : o; };
 const blockTexte = (html) => [...html.matchAll(BLOCK_SPAN)].map((m) => m[4]);
 const titel = (html) => [...html.matchAll(BLOCK_SPAN)].map((m) => m[2]);
 const TITEL = /\btitle="([^"]*)"/g;
@@ -308,18 +314,17 @@ describe("⑥ infobulle (D14 train) : clé AN, aucun title portant l'id, sauf V2
 });
 
 // DÉCLARÉ (hors du lot, clé AN) : la même promesse de Kennung reste dans 2 fichiers que ce lot ne peut pas toucher :
-//  · V2MeinZwilling.jsx (ÉPINGLÉ, 0 ligne) l.79 et l.199 ;
-//  · V2StadtSchicht.jsx l.51 (même phrase que R3 ; écran Stadt OFF ; « toucher le code de l'app hors R3 » interdit à ce lot).
+//  · V2MeinZwilling.jsx (ÉPINGLÉ, 0 ligne) l.79 et l.199.
+// (V2StadtSchicht.jsx l.51 : corrigée par R3-bis, COORD3 23:04Z ; plus déclarée.)
 // Signalé à COORD3. Le banc retire ces phrases EXACTES avant le contrôle, et vérifie qu'elles sont bien à l'écran.
 const KENNUNG_ERKLAERT = Object.freeze({
   mz: ["Dieselbe Kennung wie in Lage und Wochenplan. Nichts wird gespeichert, niemand wird benachrichtigt.", "Dieselben Verdikte und Kennungen wie in Lage und Wochenplan · nur lesen."],
-  stadt: [R3_SATZ_ALT],
 });
 describe("⑦ R3 (K-REVUE-2) : texte d'attente du Wochenplan sans Kennung promise", () => {
   for (const echt of [false, true]) {
     it(`echte_daten ${echt ? "AN" : "AUS"} : clé AN → « ${R3_SATZ_NEU} » ; aucune vue ne promet une Kennung`, async () => {
       const jetzt = await alles(kartenSatz(echt, "an"));
-      if (!echt) expect(sichtbar(jetzt.wochenplan)).toContain(R3_SATZ_NEU);
+      if (!echt) { expect(sichtbar(jetzt.wochenplan)).toContain(R3_SATZ_NEU); expect(sichtbar(jetzt.stadt), "R3-bis").toContain(R3_SATZ_NEU); }
       for (const v of VUES) {
         let t = sichtbar(jetzt[v]);
         for (const satz of KENNUNG_ERKLAERT[v] || []) t = t.split(satz).join(" ");   // phrases DÉCLARÉES, hors du lot (voir KENNUNG_ERKLAERT)
@@ -330,12 +335,13 @@ describe("⑦ R3 (K-REVUE-2) : texte d'attente du Wochenplan sans Kennung promis
     });
   }
   it("AUS : le texte d'avant, mot pour mot (octet : ①)", async () => {
-    for (const w of AUS_WERTE) expect(sichtbar((await alles(kartenSatz(false, w))).wochenplan), String(w)).toContain(R3_SATZ_ALT);
+    for (const w of AUS_WERTE) { const a = await alles(kartenSatz(false, w)); expect(sichtbar(a.wochenplan), String(w)).toContain(R3_SATZ_ALT); expect(sichtbar(a.stadt), `R3-bis ${w}`).toContain(R3_SATZ_ALT); }
   });
   it("contre-épreuve : R3 retiré (l'avant) → clé AN, le Wochenplan promet encore la Kennung", async () => {
     const alt = await alles(kartenSatz(false, "an"), { vorher: true });
     expect(sichtbar(alt.wochenplan)).toContain(R3_SATZ_ALT);
     expect(sichtbar(alt.wochenplan)).toMatch(/Kennung/);
+    expect(sichtbar(alt.stadt), "R3-bis retiré").toContain(R3_SATZ_ALT);
   });
 });
 
