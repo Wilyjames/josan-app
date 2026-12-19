@@ -17,7 +17,7 @@
 //  Aucune adresse (ni départ ni arrivée : jamais de ville pour un Mitarbeiter).
 // ============================================================
 import {
-  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel,
+  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
 
@@ -95,6 +95,8 @@ export function lesenInnenKraftstoff(quellen = {}, { profil = null, heute = null
 
   const objekte = [], links = [];
   const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
+  const sicht = nurSelbst(profil, selbst), team = bueroSicht(profil);   // M5 : un Mitarbeiter ne voit que SES Anfragen
+  const gezeigt = new Set();
   if (!Array.isArray(q.mitarbeiter)) nichtGelesen.push(nichtGelesenEintrag("mitarbeiter"));
   const verlorenFuer = new Set(liste(L && L.belegverluste).filter(istObj).map((v) => txt(v.anfrageId)).filter(Boolean));
   const imAblauf = new Map(ABLAUF_IDS.map((id) => [id, L ? [] : null]));
@@ -103,6 +105,8 @@ export function lesenInnenKraftstoff(quellen = {}, { profil = null, heute = null
 
   for (const a of liste(L && L.anfragen)) {
     if (!istObj(a) || !txt(a.id) || a.geloescht) continue;
+    if (!team && !sicht(a.maId)) continue;
+    gezeigt.add(txt(a.id));
     const id = `anfrage:${txt(a.id)}`, st = txt(a.status);
     const bz = belegZustand(a, verlorenFuer.has(txt(a.id)), tag);
     objekte.push({
@@ -141,7 +145,7 @@ export function lesenInnenKraftstoff(quellen = {}, { profil = null, heute = null
   }
 
   for (const r of liste(L && L.rueckzahlungen)) {
-    if (!istObj(r) || !txt(r.anfrageId)) continue;
+    if (!istObj(r) || !txt(r.anfrageId) || (!team && !gezeigt.has(txt(r.anfrageId)))) continue;
     const id = `rueckzahlung:${txt(r.id || r.anfrageId)}`;
     objekte.push({
       id, art: "rueckzahlung", titel: "Rückzahlung", zustand: txt(r.status) || NICHT_GELESEN,
@@ -153,7 +157,7 @@ export function lesenInnenKraftstoff(quellen = {}, { profil = null, heute = null
   }
 
   for (const b of liste(L && L.tankbelegPapierkorb)) {
-    if (!istObj(b) || !txt(b.id)) continue;
+    if (!istObj(b) || !txt(b.id) || !team) continue;   // la corbeille de l'équipe : bureau seulement
     const id = `papierkorb:${txt(b.id)}`;
     objekte.push({ id, art: "papierkorb", titel: "Tankbeleg im Papierkorb", zustand: "papierkorb", zustandText: BELEG_TEXT.papierkorb,
       stand: txt(b.deletedAt) || NICHT_GELESEN, werte: {}, innen: null });

@@ -25,7 +25,7 @@ import { lesenInnenUnterkunft, ANSICHTEN as A_UK } from "../../modules/planspiel
 import { lesenInnenVerwaltung, ANSICHTEN as A_VW } from "../../modules/planspiel1215/lesen/innen/verwaltung.js";
 import { lesenInnenMaterial, ANSICHTEN as A_MAT } from "../../modules/planspiel1215/lesen/innen/material.js";
 
-const fall = process.env.C2_ROUGE ? it : it.fails;
+// corrigé par le compte 1 (PLANSPIEL-2, _innen.js#nurSelbst, reprise/planspiel2-nurselbst-1218) : `.fails` retirés
 const HEUTE = "2026-12-16";                       // mercredi, KW51 (14.12–20.12)
 
 const LEUTE = [
@@ -106,21 +106,16 @@ describe("C2-SICHT-MA · lecteurs innen du Planspiel, appelés par un compte Mit
   };
   for (const [datei, fn, ansichten, quellen] of LESER) {
     const [marke] = FUITES[datei];
-    it(`constat ${datei} : le compte MA reçoit des objets ou des liens d'autres personnes (m2, m3 homonyme)`, () => {
-      const f = fremd(alsMa(fn, ansichten, quellen));
-      expect(f.length).toBeGreaterThan(0);
-      expect(f.join(" | ")).toContain(marke);
-    });
-    fall(`attendu ${datei} : un compte Mitarbeiter ne reçoit rien d'une autre personne`, () => {
+    void marke;   // la marque de la fuite d'hier (constat retiré : corrigé, PLANSPIEL-2 nurSelbst)
+    it(`attendu ${datei} : un compte Mitarbeiter ne reçoit rien d'une autre personne`, () => {
       expect(fremd(alsMa(fn, ansichten, quellen))).toEqual([]);
     });
   }
 
-  it("constat antraege.js : l'absence du collègue sort (titel « Abwesenheit », lien vers m2) — sans motif", () => {
+  it("antraege.js : l'absence d'un collègue ne sort plus pour le compte MA (ni objet, ni lien) — corrigé (nurSelbst)", () => {
     const r = alsMa(lesenInnenAntraege, A_ANTR, ["antraege", "mitarbeiter", "signale"]);
-    const o = r.objekte.find((x) => x.id === "antrag:x2");
-    expect(o && o.titel).toBe("Abwesenheit");
-    expect(r.links).toContainEqual({ von: "antrag:x2", nach: "mitarbeiter:m2", art: "beantragt_von" });
+    expect(r.objekte.find((x) => x.id === "antrag:x2")).toBeUndefined();
+    expect(r.links.some((l) => l.nach === "mitarbeiter:m2")).toBe(false);
     expect(JSON.stringify(r)).not.toContain("Krank");
   });
 });

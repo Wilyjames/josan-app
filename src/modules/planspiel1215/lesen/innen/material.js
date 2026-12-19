@@ -19,7 +19,7 @@
 //  Aucune adresse, aucune ville.
 // ============================================================
 import {
-  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, baustellenIndex,
+  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, baustellenIndex,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
 } from "./_innen.js";
 
@@ -93,10 +93,11 @@ export function lesenInnenMaterial(quellen = {}, { profil = null, heute = null, 
 
   const objekte = [], links = [];
   const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
+  const sicht = nurSelbst(profil, selbst), team = bueroSicht(profil);   // M9 : un Mitarbeiter ne voit que SES Ausgaben, Verluste, Rückgaben
   const imAblauf = new Map(ABLAUF_IDS.map((id) => [id, U ? [] : null]));
   const add = (ab, id) => { const l = imAblauf.get(ab); if (l && !l.includes(id)) l.push(id); };
   const zuBaustelle = (von, name, art) => { const b = txt(name) && bauId ? bauId(name) : null; if (b) links.push({ von, nach: `baustelle:${b}`, art }); };
-  const zuMa = (von, maId, art, name) => { if (!txt(maId)) return; links.push({ von, nach: `mitarbeiter:${txt(maId)}`, art }); N.add(maId, name); };
+  const zuMa = (von, maId, art, name) => { if (!txt(maId) || !sicht(maId)) return; links.push({ von, nach: `mitarbeiter:${txt(maId)}`, art }); N.add(maId, name); };
   const artikelIds = new Set();
   const unterMindest = [];
 
@@ -122,6 +123,7 @@ export function lesenInnenMaterial(quellen = {}, { profil = null, heute = null, 
   for (const b of bew) {
     const typ = txt(b.typ), id = `bewegung:${txt(b.id)}`;
     if (b.einheitNr != null && txt(b.artikelId) && !b.storniert && EINHEIT_TEXT[typ]) einheitLetzte.set(`${txt(b.artikelId)}#${txt(b.einheitNr)}`, b);
+    if (!team && !sicht(b.empfaengerId)) continue;   // M9 : le mouvement d'un autre (ou sans personne) ne sort pas pour un Mitarbeiter
     if (typ === "ausgabe") {
       const [z, zt] = ausgabeZustand(b);
       objekte.push({ id, art: "ausgabe", titel: "Ausgabe", zustand: z, zustandText: zt, stand: txt(b.ts || b.createdAt) || NICHT_GELESEN,
@@ -149,7 +151,7 @@ export function lesenInnenMaterial(quellen = {}, { profil = null, heute = null, 
   }
 
   for (const r of liste(U && U.rueckgaben)) {
-    if (!istObj(r) || !txt(r.id)) continue;
+    if (!istObj(r) || !txt(r.id) || (!team && !sicht(r.maId))) continue;
     const id = `rueckgabe:${txt(r.id)}`, st = txt(r.status) || NICHT_GELESEN;
     objekte.push({ id, art: "rueckgabe", titel: "Rückgabe", zustand: st, zustandText: RUECKGABE_TEXT[st] || st,
       stand: txt(r.createdAt) || NICHT_GELESEN, werte: { menge: zahl(r.menge), zustand: txt(r.zustand) || NICHT_GELESEN }, innen: null });
@@ -160,7 +162,7 @@ export function lesenInnenMaterial(quellen = {}, { profil = null, heute = null, 
   }
 
   for (const m of liste(U && U.nichtErhalten)) {
-    if (!istObj(m) || !txt(m.id || m.schluessel)) continue;
+    if (!istObj(m) || !txt(m.id || m.schluessel) || (!team && !sicht(m.maId))) continue;
     const id = `nichterhalten:${txt(m.id || m.schluessel)}`;
     objekte.push({ id, art: "nichterhalten", titel: "Material nicht erhalten", zustand: m.zurueckgezogen ? "zurueckgezogen" : "gemeldet",
       zustandText: m.zurueckgezogen ? "zurückgezogen" : "gemeldet", stand: txt(m.zurueckAm || m.gemeldetAm) || NICHT_GELESEN,
@@ -171,7 +173,7 @@ export function lesenInnenMaterial(quellen = {}, { profil = null, heute = null, 
   }
 
   for (const v of liste(U && U.verbrauch)) {
-    if (!istObj(v) || !txt(v.id) || v.storniert) continue;
+    if (!istObj(v) || !txt(v.id) || v.storniert || (!team && !sicht(v.maId))) continue;
     const id = `verbrauch:${txt(v.id)}`;
     objekte.push({ id, art: "verbrauch", titel: `Verbrauch${txt(v.name) ? ` · ${txt(v.name)}` : ""}`, zustand: "bestaetigt", zustandText: "bestätigt",
       stand: txt(v.ts) || NICHT_GELESEN, werte: { menge: zahl(v.menge), einheit: txt(v.einheit) || NICHT_GELESEN,
