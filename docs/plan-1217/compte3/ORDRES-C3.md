@@ -300,3 +300,8 @@ Aussi ROUGE-GARDE 1219d (verts avant) : agenten-migrationen-drei-entscheidungen,
 - État à 16:28Z, train-essai-4 78d2c61890 : **21 lots PRÊT DEHORS** (bancs-attrape, c2-recup, c2-trancher, croisement-r48-team-v2, r6-r8, r9-r4, experte, gedaechtnis-reinheit, info-wert-echt, k-garde, lernen-ecran, n91-euro, ohne-id-null, rouges-essai-b/c/d2, rouges-garde, team-ecran, teilbar-regel, verdicts-a9, welt-ohne-paie).
 - RÈGLE : un TRAIN-PRÊT n'est accepté que si `prets_couverts.sh` = OK, OU si chaque lot DEHORS a une ligne « EXCLU <branche> <raison> » dans PRETS.md (remplacé par <sha>, paie NON PROUVÉ, etc.). COORD2 le relance lui-même avant toute pose ; sans cela, REFUS.
 - Train 5 : les 21 lots ci-dessus + c2-recup en tête.
+
+## n°34 — COORD2 16:38Z
+- lot_fini r3-reste 36a4446e78 : CONTROLE-OK (inscrit). X1 630eb37410, rouges-essai-b a4e20f81d1, team-ecran 0a26dc30e9 : déjà CONTROLE-OK dans FILE-PROD (faits par COORD2 avant 16:00Z).
+- paie-garde-breit-1219e et paie-garde-mig-grep-1219d : COORD2 ne les lance PAS non plus (import paie-attrappe / lecture d'une migration lohn = interdit à tous). Restent NON PROUVÉ, écrits comme tels dans le train 5.
+- K-TRAIN-5 : avant TRAIN-PRÊT, lancer `docs/plan-1217/controle/prets_couverts.sh <sha train 5>` (ordre n°33) et coller la sortie dans PRETS.md.

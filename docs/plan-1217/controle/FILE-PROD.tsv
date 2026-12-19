@@ -223,3 +223,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T16:09Z	c3/r3-quellen-zeit-1219	2410fdb56d	R3QZ	C3	CONTROLE-OK	-	concept:v2_quellen_zeit_voll_1219	base 8e293b7b21 (9 commits)
 2026-12-19T16:09Z	c3/r3-reste-1219	f98187fbf0	R3R	C3	CONTROLE-OK	-	concept:v2_quellen_lesung_1219,concept:v2_quellen_zeit_voll_1219	base 95f36ee9b1 (13 commits)
 2026-12-19T16:09Z	c3/empreintes-calculees-1219	d05987f844	EMPR	C3	CONTROLE-OK	-	-	base caf66bc093 (1 commits)
+2026-12-19T16:36Z	c3/r3-reste-1219	36a4446e78	A6	C3	CONTROLE-OK	-	concept:v2_quellen_lesung_1219,concept:v2_quellen_zeit_voll_1219	base 95f36ee9b1 (14 commits)
