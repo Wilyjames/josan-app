@@ -103,3 +103,10 @@ Tu écris en français simple. L'app est en allemand.
 ## 13:58Z — BANCS QUI LANCENT EUX-MÊMES UN SCRIPT INTERDIT (constat K-ROUGES-C-SUITE)
 - Des bancs lancent eux-mêmes `messung-schalter-manifest --pruefen` ou `zwilling-fichen-index --pruefen` (ex. chiffres-einsatz, einsatz-ruhig, gewohnheit-ruhig, hotfix-wochenplan, uhrzeit-lesen 1215). Ils sont interdits comme les scripts (règle 12:00Z).
 - Avant de lancer un banc : `git grep -nE 'messung-schalter-manifest|zwilling-fichen-index|pruefen\.mjs.*--alle|welt\.mjs|paie-attrappe' -- <banc>` doit être vide. Sinon : NON PROUVÉ, non lancé.
+
+## 14:17Z — ordre n°27 de COORD2 : garde paie élargie (reprise/c-paie-scripts-1219e @2c01fd6ff6)
+- Dans 2c01fd6ff6, /lohn/i porte sur le CHEMIN ENTIER partout : wache, gardeFs, gardeFsStreng, gardeKind, indexBauen, hooks, noms.mjs, graphe.mjs. Exceptions par chemin exact : les 2 de la règle 13:18Z.
+- `zwilling-fichen-index.mjs` et `messung-schalter-manifest.mjs` sont AUTORISÉS dans CETTE version SEULEMENT : sur 2c01fd6ff6 ou une branche qui la contient (`git merge-base --is-ancestor 2c01fd6ff6 HEAD`), et sous le surveillant de cette version. Ailleurs, ils restent interdits, et le grep de la règle 13:58Z s'applique toujours.
+- Toujours interdits : `scripts/lib/paie-pfad.mjs` (18 outils), `localize-dates.cjs`, `welt.mjs`, `pruefen.mjs --alle`.
+- fichenIndex et schalterManifest : quand la branche contient 2c01fd6ff6, on les régénère avec ces scripts (commit à part, --pruefen vert) au lieu de faire « l'union à la main ». Sinon, rien ne change : « à régénérer (scripts C) ».
+- Nouveaux NON PROUVÉ (paie) : sicht-1218 l.245, v10.be-sitzung ④, seiten-abdeckung, l8-v2-austritt, c50-urlaubsabgeltung.
