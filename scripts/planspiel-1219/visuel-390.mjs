@@ -55,7 +55,7 @@ function relevePage({ mobil }) {
   // ① débordement + ② tronqué
   for (const e of alle) {
     const s = getComputedStyle(e);
-    if (e.clientWidth > 0 && e.scrollWidth > e.clientWidth + 1 && e.tagName !== "svg") {
+    if (e.clientWidth > 0 && e.scrollWidth > e.clientWidth + 1 && e.tagName !== "svg" && !e.closest("details:not([open]) > :not(summary)")) {   // le contenu d'un <details> fermé n'est pas à l'écran
       const ox = s.overflowX;
       const mal = ox === "hidden" || ox === "clip" ? "coupé" : ox === "auto" || ox === "scroll" ? "défile" : "déborde";
       if (s.textOverflow === "ellipsis") add("tronque", e, { mal: "ellipsis", px: e.scrollWidth - e.clientWidth });
@@ -92,7 +92,7 @@ function relevePage({ mobil }) {
     }
   }
   // ③c le même libellé deux fois dans une ligne (titre répété à droite)
-  for (const e of alle) { const k = [...e.children].filter((c) => sichtbar(c)).map((c) => text(c)).filter(Boolean); if (k.length >= 2 && new Set(k).size < k.length) add("intern", e, { treffer: `doublon « ${k.find((x, i) => k.indexOf(x) !== i).slice(0, 40)} »` }); }
+  for (const e of alle) { const k = [...e.children].filter((c) => sichtbar(c)).map((c) => text(c)).filter((t) => t && !/^nicht (gelesen|gemessen)\.?$/.test(t)); if (k.length >= 2 && new Set(k).size < k.length) add("intern", e, { treffer: `doublon « ${k.find((x, i) => k.indexOf(x) !== i).slice(0, 40)} »` }); }
   // ④ textes internes, ⑤ zéros : sur les nœuds texte visibles
   const INTERN = [/\b(bau|bs|prof|ma|sig|org|rk|bed|zw|kat|ort|kette|netz|ap|hand|ring|mitarbeiter)\.[a-z0-9_-]{2,}/i, /\b(undefined|null|NaN)\b/, /\[object /, /\b[a-z]+:[a-z0-9_]+_1[0-9]{3}\b/, /\b[a-z]{2,}_[a-z]{2,}(?:_[a-z0-9]+)*\b/, /\b[0-9a-f]{8}-[0-9a-f]{4}-/i, /\bent-[0-9a-f]{16}\b/];
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -115,7 +115,7 @@ function relevePage({ mobil }) {
     const v = farbe(s.color), g = grund(e);
     if (v && g) { const vv = [0, 1, 2].map((k) => v[k] * v[3] + g[k] * (1 - v[3])); const a = lum(vv), b = lum(g); const k = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); const gross = fs >= 24 || (fett && fs >= 18.66); if (k < (gross ? 3 : 4.5)) add("kontrast", e, { k: Math.round(k * 100) / 100, soll: gross ? 3 : 4.5 }); }
   }
-  if (mobil) for (const e of alle.filter((x) => x.matches("button, a[href], [role=button], input, [tabindex='0']"))) { const r = e.getBoundingClientRect(); if (r.height < 44 || r.width < 44) add("klein", e, { mal: "cible", px: `${Math.round(r.width)}×${Math.round(r.height)}` }); }
+  if (mobil) for (const e of alle.filter((x) => x.matches("button, a[href], [role=button], input, [tabindex='0']"))) { const r = e.getBoundingClientRect(), pa = getComputedStyle(e, "::after"), pw = pa.content && pa.content !== "none" && pa.position === "absolute" ? parseFloat(pa.width) || 0 : 0, ph = pw ? parseFloat(pa.height) || 0 : 0; if (Math.max(r.height, ph) < 44 || Math.max(r.width, pw) < 44)   /* zone de toucher : la boîte, ou son ::after absolu */ add("klein", e, { mal: "cible", px: `${Math.round(r.width)}×${Math.round(r.height)}` }); }
   return { seite, befunde: B };
 }
 
@@ -124,7 +124,7 @@ async function zustand(browser, basis, profil, breite, thema) {
   const page = await ctx.newPage(); const fehler = [], fremd = [];
   page.on("pageerror", (e) => fehler.push(e.message.slice(0, 160)));
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:") return r.continue(); fremd.push(u.host); return r.abort(); });
-  await page.goto(`${basis}/${SZENE_REL}/visuel.html?p=${profil}${thema === "dunkel" ? "&dark=1" : ""}`, { timeout: 180000 });
+  await page.goto(`${basis}/${SZENE_REL}/visuel.html?p=${profil}${thema === "dunkel" ? "&dark=1" : ""}${ARG.fix ? "&fix=1" : ""}`, { timeout: 180000 });
   await page.waitForSelector('[data-geste="planspiel-reiter-planspiel"]', { timeout: 180000 });
   await page.click('[data-geste="planspiel-reiter-planspiel"]');
   await page.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 180000 });
@@ -137,7 +137,9 @@ async function zustand(browser, basis, profil, breite, thema) {
     const r = await page.evaluate(relevePage, { mobil: breite <= 414 });
     let bild = null;
     if (MIT_BILD(profil, breite)) { bild = `captures/${profil}-${breite}-${thema}-${vue}.jpg`; await page.screenshot({ path: path.join(AUS, bild), type: "jpeg", quality: 55 }); }
-    out.push({ profil, breite, thema, vue, titel, bild, ...r });
+    // le texte de la vue (panneau ouvert) : la preuve « clé AUS = le même texte qu'en prod » compare ceci entre deux arbres
+    const text = await page.evaluate(() => { const x = document.querySelector(".pl-seite:not([hidden])"); return x ? x.innerText.replace(/\s+/g, " ").trim() : ""; });
+    out.push({ profil, breite, thema, vue, titel, bild, text, ...r });
   };
   for (const [k, t] of REITER) { const b = await page.$(`button[data-frage="${k}"]`); if (!b) { out.push({ profil, breite, thema, vue: k, titel: t, fehlt: true, befunde: [] }); continue; } await b.click(); await messen(k, t); }
   for (const [k, t, id] of FICHEN) {
