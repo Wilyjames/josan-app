@@ -180,3 +180,7 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   fix:v2_ueberwachung_namen_1219, namen1219.js (55 libellés tirés des migrations), V2Ueberwachung 79 l. (4 complétées),
   banc 8/8, AUS sha b57a975f2410e1a3 / 22915ce82f0753e4 ; contre-épreuve AUS 5 vert / AN 3 rouge. État non copié sur cette
   branche (sha de déploiement).
+- Überwachung : fusion de la prod 43a3f1851e → 628d94c7fb (fichenIndex régénéré ; vérifié sous paie-garde.wache de C : 0 paie, sortie identique).
+- Relecture ROUGES einstellen-lesbar 742efa43ac : OK (épinglés, paie, clé, AUS = octet 7/7 + 6/6).
+- Eskalation « 0 von 0 » PRÊT reprise/selbst-eskalation-null-1219 dd05fdad97 (base hotfix-planspiel 21309d3a82) : sous
+  keine_fakezahlen, lu vide → « keine geschützten Schritte gelesen » ; banc 8/8, contre-épreuve 7/1. echtzeit-karte rouge préexistant.
