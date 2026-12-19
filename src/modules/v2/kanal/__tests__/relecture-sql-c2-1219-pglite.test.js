@@ -98,9 +98,13 @@ describe("concept 12.2 · (d) robustesse — entrées nulles, dates impossibles,
     expect(await melden("einsatzleiter", "chat_problem", null, "a1b2c3d4")).toBe("23502");
   });
   it("le patch proposé (besoins/porte-objekt-art-null.patch) donne 22023 et ne change rien d'autre ; la porte d'origine est remise après", async () => {
-    const M730700 = fs.readFileSync(path.join(DIR, "migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql"), "utf8");
-    const a = M730700.indexOf("create or replace function public.zwilling_ereignis_melden(");
-    const orig = M730700.slice(a, M730700.indexOf("\n$$;", a) + 4);
+    // la porte en vigueur = la DERNIÈRE migration qui la définit (pose n : 20261218595600 frist_vorwaerts, après 730700)
+    const KOPF = "create or replace function public.zwilling_ereignis_melden(";
+    const LETZTE = fs.readdirSync(path.join(DIR, "migrations")).filter((f) => f.endsWith(".sql")).sort()
+      .filter((f) => fs.readFileSync(path.join(DIR, "migrations", f), "utf8").includes(KOPF)).pop();
+    const MTOR = fs.readFileSync(path.join(DIR, "migrations", LETZTE), "utf8");
+    const a = MTOR.indexOf(KOPF);
+    const orig = MTOR.slice(a, MTOR.indexOf("\n$$;", a) + 4);
     const patch = orig.replace("or (p_objekt_art not in (", () => "or (coalesce(p_objekt_art, '') not in (")
       .replace("if v_id !~ '^[a-z0-9_:.#|-]{3,200}$'", () => "if v_id is null or v_id !~ '^[a-z0-9_:.#|-]{3,200}$'");   // fonction : « $' » est un motif de replace
     expect(patch).not.toBe(orig);
