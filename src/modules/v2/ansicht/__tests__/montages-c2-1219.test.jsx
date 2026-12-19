@@ -104,9 +104,9 @@ describe("④ hôtes : lignes existantes complétées, aucune ligne ajoutée", (
   it("même nombre de lignes qu'à la base ; seules les lignes de porte, d'import et de retour changent", () => {
     for (const p of HOTES) {
       // C2-INTEGRATION : dans l'intégration, d'autres lots complètent aussi ces hôtes (audit-reste avant montages, fristen-fragil après) →
-      // base = l'intégration juste avant montages (4b0bf31525) ; pour V2Krise, fristen-fragil @a6f77b358c (sans montages). Même règle, même limite.
+      // base = l'intégration juste avant montages (4b0bf31525) ; pour V2Krise, fristen-fragil @a6f77b358c (sans montages) ; pour V2LageVoll avec C2-ZUGANG, ROUGES-BASE @7e1546c436 (zugang, sans montages). Même règle, même limite.
       const imInt = (() => { try { execFileSync("git", ["merge-base", "--is-ancestor", "4b0bf31525", "HEAD"], { cwd: WURZEL, stdio: "ignore" }); return true; } catch { return false; } })();
-      const ref = !imInt ? null : p.endsWith("V2Krise.jsx") && lies(p).includes("fristenDazu") ? "a6f77b358c" : "4b0bf31525";
+      const ref = !imInt ? null : p.endsWith("V2Krise.jsx") && lies(p).includes("fristenDazu") ? "a6f77b358c" : p.endsWith("V2LageVoll.jsx") && lies(p).includes("ZUGANG_LAGE_CSS") ? "7e1546c436" : "4b0bf31525";
       const a = (ref ? execFileSync("git", ["show", `${ref}:${p}`], { cwd: WURZEL, encoding: "utf8" }) : basis(p)).split("\n"); const b = lies(p).split("\n");
       expect([p, b.length]).toEqual([p, a.length]);
       const geaendert = a.map((l, i) => (l === b[i] ? null : i)).filter((i) => i !== null);
