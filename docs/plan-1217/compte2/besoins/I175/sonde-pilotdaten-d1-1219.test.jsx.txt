@@ -1,0 +1,19 @@
+// C2-CORRIGE-DELTA-N (D-1, v2) — SONDE pour le compte 1, à poser en src/modules/v2/ansicht/pilot/__tests__/sonde-pilotdaten-d1-1219.test.jsx
+// après la fusion ESSAI-N-PLUS 2 ⊕ PLANSPIEL-3. pilotDaten avec ses défauts RÉELS (aucun témoin injecté) : la comparaison V1/V2
+// doit être mesurée. Rouge sur la fusion sans le patch d1-pilot-vergleich-tag.patch, vert avec (UTC et Europe/Berlin).
+import { describe, it, expect } from "vitest";
+import { pilotDaten } from "../pilotDaten.js";
+import { echtStand } from "../../../anschluss/__tests__/_echtWelt.js";
+import { _laufLeeren } from "../../../anschluss/echt.js";
+import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../../anschluss/werkzeugTor.js";
+import { wochePruefen } from "../../../../einsatzsteuerung/wochePruefen.js";
+import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+describe("sonde D-1 sur la fusion", () => {
+  it("pilotDaten (compte 1) avec ses défauts réels : la comparaison est mesurée", () => {
+    _laufLeeren(); _werkzeugeLeeren(); schalterLeserSetzen(() => ({ "hotfix:machbarkeit_paar_1215": "an" })); v2WerkzeugeSetzen({ wochePruefen });
+    const d = pilotDaten(echtStand(), "2026-12-16");
+    expect(d.vergleich.grund ?? null).not.toBe("V2-Verdikte nicht gelesen");
+    expect(d.vergleich.stand).toBe("gemessen");
+    schalterLeserSetzen(null); _werkzeugeLeeren();
+  });
+});
