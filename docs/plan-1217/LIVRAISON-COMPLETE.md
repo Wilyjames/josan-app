@@ -840,3 +840,12 @@ Méthode : merge-tree dans l'essai + contrôle ligne à ligne des ajouts (absent
 - reprise/mz-namen-rallumage-1219 47c887900e : WIP, PRÊT de MZ attendu.
 - HOTFIX7 EN PROD (4827b151a4) → reprise/pose-1219-hotfix7 = LIVRÉE (prod) ; oublis.sh passe à PROD=4827b151a4.
 
+### A-oublis-0605 · SANS-VERDICT de `PROD=4827b151a4 oublis.sh` (19.12 ~06:05Z) — V2-RACCORD, essai 9cceb27ef3
+
+| branche | sha | verdict |
+|---|---|---|
+| reprise/c2-seul-referenzen20-cause-1219 | 9cc2db3e06 | LIVRER → P-58 (avec P-52) |
+| reprise/quellen-factice-g1-1219 | 51ed7787b2 | LIVRER → P-59 (hotfix8 ou pose n, à trancher) |
+| reprise/rouges-probe-fest-hotfix-1219 | c61f517826 | LIVRER (forme hotfix de P-54) → P-60 |
+| reprise/c2-seul-sicht-1218-1219 | 6a4fac93ea | LIVRER → P-61 (filtre de lecteur sans clé, à trancher) |
+
