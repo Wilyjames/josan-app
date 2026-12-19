@@ -10,7 +10,7 @@ import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { OPTIONEN } from "../kriseWelt.js";
 import { bild1640, STORNO } from "./uebung.js"; import { titelInWorten } from "./sprache.js";   /* fenêtre C lot LANGUE : le titre en mots (clé de l'écran) */
-import { kriseVollAn } from "./schalter.js";
+import { kriseVollAn } from "./schalter.js"; import { kriseEchtDazu } from "../kriseEcht/kriseEchtHost.jsx";   /* K-KRISE-ECHT : concept:v2_krise_echt_1219 (AUS : l'élément lui-même, rien chargé) */
 import { V2K_CSS, V2K_ZEIT_CSS } from "./stil.js";
 import { KriseChronik } from "./KriseChronik.jsx";
 import { KriseBelastung } from "./KriseBelastung.jsx"; import { Krise1640OhneGeld } from "../zwilling/kriseFinition.jsx"; import { bild1640Finition, betragVerborgen } from "../zwilling/kriseFinition.js";   /* fenêtre P lot P-B (AUS : à l'octet) */
@@ -119,6 +119,6 @@ export function Krise1640({ start = "unbekannt" } = {}) {
 
 /** Le relais de l'écran Krise : clé AUS → `el` lui-même ; AN → l'écran de 16:40 sous la copie d'aujourd'hui. */
 export function kriseVollDazu(el) {
-  if (!kriseVollAn()) return el;
-  return <>{el}{betragVerborgen() ? <Krise1640OhneGeld /> : <Krise1640 />}</>;   /* RECETTE 19.12 (b) : sans € hors profil Geld dès fix:v2_geld_sicht_1218 */
+  if (!kriseVollAn()) return kriseEchtDazu(el);   /* K-KRISE-ECHT : le dossier réel, indépendant de l'exercice (qui reste éteint) */
+  return kriseEchtDazu(<>{el}{betragVerborgen() ? <Krise1640OhneGeld /> : <Krise1640 />}</>);   /* RECETTE 19.12 (b) : sans € hors profil Geld dès fix:v2_geld_sicht_1218 */
 }
