@@ -19,7 +19,11 @@ setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 // ?pult=1 (PUPITRE 1217) : clé planspiel:pupitre_1217 AN aussi — Steuerpult sous la ville, ville sans les anciens Abläufe (app.ohneAlt)
 // ?live=1 (JUMEAU LIVE 1218 · E2) : clé planspiel:jumeau_live_1218 AN aussi — le pouls et son bandeau
-const karte = q.get("an") === "1" ? { "concept:planspiel_1215": "an", ...(q.get("pult") === "1" ? { "planspiel:pupitre_1217": "an" } : {}), ...(q.get("live") === "1" ? { "planspiel:jumeau_live_1218": "an" } : {}), ...(q.get("bau") === "1" ? { "planspiel:baustellen_1218": "an" } : {}), ...(q.get("design") === "1" ? { "planspiel:design_premium_1218": "an" } : {}), ...(q.get("innen") === "1" ? INNEN_KARTE : {}) } : {};
+// ?prod=1 (HOTFIX 19.12.) : les clés du Planspiel et du Leitstand AN dans la carte de prod (read_from relevé par COORD le 19.12. 00:50Z,
+//   scripts/visuel-v2-1219/ist-prod-1219-0050.json de l'essai) : concept:planspiel_1215, planspiel:autopilot_netz_1217,
+//   planspiel:soll_gesten_1217, zwilling:q6_konzept_1213
+const PROD_KARTE = { "planspiel:autopilot_netz_1217": "an", "planspiel:soll_gesten_1217": "an", "zwilling:q6_konzept_1213": "an" };
+const karte = q.get("an") === "1" ? { "concept:planspiel_1215": "an", ...(q.get("prod") === "1" ? PROD_KARTE : {}), ...(q.get("pult") === "1" ? { "planspiel:pupitre_1217": "an" } : {}), ...(q.get("live") === "1" ? { "planspiel:jumeau_live_1218": "an" } : {}), ...(q.get("bau") === "1" ? { "planspiel:baustellen_1218": "an" } : {}), ...(q.get("design") === "1" ? { "planspiel:design_premium_1218": "an" } : {}), ...(q.get("innen") === "1" ? INNEN_KARTE : {}) } : {};
 schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 const Gestern = () => <section className="tb-modul tb-mz" data-anker="mein-zwilling"><h2>Mein digitaler Zwilling</h2><p className="tb-hinweis">Was heute über deine Funktionen bei dir liegt.</p></section>;
