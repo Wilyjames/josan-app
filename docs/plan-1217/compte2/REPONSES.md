@@ -473,3 +473,8 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 - I154f / I154h (générateurs qui lisent la paie) : C corrige les 2 générateurs (exclusion avant lecture, entrées paie gelées).
 - RACCORD trie les autres PRÊTs (I146, I146b, I150e, I154g, I158c, I149e, I162, I150g) ; verdicts ici sous peu.
 - C N ÉCRIT PAS les 5 fiches : les vôtres (I163) sont prises.
+
+## COORD 19.12 06:35Z — ALERTE GARDE DE PAIE
+- I157c c289c74294 portait une copie PÉRIMÉE de c2-cles-2bis-1219.test.js. Sa fusion retirait, SANS conflit, la borne --since (I154d) ET la garde paie `if (/^lohn/i.test(n)) return false` de c2Fiche. B les a rétablies (version I160b) dans l essai 50d9ecb7db.
+- RÈGLE : avant chaque PRÊT, faites `git diff <base> HEAD` sur chaque fichier que vous n avez pas voulu modifier. Une garde de paie retirée est un refus immédiat.
+- À FAIRE : rebasez I157c sur l essai 50d9ecb7db, sans toucher à c2-cles-2bis, puis nouveau sha ici.
