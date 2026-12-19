@@ -2,10 +2,10 @@
 //  fix:dossier_audit_3_1219 (compte 3, K-DOSSIER-AUDIT-3, 19.12) — clé AN : une lecture tombée n'est jamais un « vide ».
 //  ① le lecteur : leerText rend le texte d'hier sauf clé « an » ET lecture tombée ; auditQuellen null clé AUS.
 //  ② les écrans, clé AN, avec et sans panne (registre Lesefehler ; requête en erreur) : Datencenter · Dossiers,
-//    Disposition · Posteingang (3 profils), fil Dispo (Abteilung, Baustelle), KommTeam ; sans panne : le texte d'hier.
+//    Disposition · Posteingang (3 profils), KommTeam ; le fil Dispo reste celui d'hier (fichier gardé) ; sans panne : le texte d'hier.
 //  ③ gardes : chaque fichier touché a le même nombre de lignes que 96a863913d et chaque ligne changée porte la clé ;
 //    DossierSchirm.jsx intouché (audité : déjà « nicht gelesen » par section) ; aucun import de paie ; aucun lookbehind ;
-//    aucun px ; aucun fichier épinglé ; DispoChatFaeden : seule exception déjà admise par ma-chat-sprache-ui ⑥.
+//    aucun px ; aucun fichier épinglé ; DispoChatFaeden.jsx intouché (garde ma-chat-sprache-ui ⑥ : seul le brouillon y passe).
 //  Données inventées. Paie : jamais lue (attrape par nom, surveillant de C).
 // ============================================================
 import fs from "node:fs";
@@ -73,14 +73,10 @@ describe("② les écrans, clé AN", () => {
       expect(R(h(DispoPosteingang, P), c)).toContain(NICHT_GELESEN.nachrichten);
     });
   }
-  it("fil Dispo : son fil tombé → « Nachrichten nicht gelesen. » ; un autre fil tombé → le texte d'hier", () => {
+  it("fil Dispo (DispoChatFaeden.jsx) : NON corrigé — fichier gardé par ma-chat-sprache-ui ⑥ ; clé AN, panne : le texte d'hier", () => {
     schalterLeserSetzen(() => AN);
-    const F = (id, abt) => R(h(DispoFaden, { faden: { id, ...(abt ? { abteilungId: abt } : {}) }, me: { id: "m-banc", name: "Banc" }, tt, drole: "einsatzleiter" }));
     faellt("chat:konv:a_dispo_banc");
-    expect(F("a_dispo_banc", "dispo")).toContain(NICHT_GELESEN.faden);
-    expect(F("b_banc_1")).toContain("Noch keine Nachrichten in diesem Baustellen-Team");
-    faellt("chat:konv:b_banc_1");
-    expect(F("b_banc_1")).toContain(NICHT_GELESEN.faden);
+    expect(R(h(DispoFaden, { faden: { id: "a_dispo_banc", abteilungId: "dispo" }, me: { id: "m-banc", name: "Banc" }, tt, drole: "einsatzleiter" }))).toContain("Noch keine Nachricht");
   });
   it("KommTeam : se rend clé AN, avec et sans panne, sans erreur ; « nicht gelesen » seulement avec la panne", () => {
     schalterLeserSetzen(() => AN);
@@ -92,7 +88,7 @@ describe("② les écrans, clé AN", () => {
 });
 
 describe("③ gardes", () => {
-  const DATEIEN = ["src/modules/chat/components/DispoPosteingang.jsx", "src/modules/chat/components/DispoChatFaeden.jsx", "src/modules/datencenter/components/DatencenterDossiers.jsx",
+  const DATEIEN = ["src/modules/chat/components/DispoPosteingang.jsx", "src/modules/datencenter/components/DatencenterDossiers.jsx",
     "src/modules/datencenter/components/DatencenterView.jsx", "src/modules/ln/components/LnDossier.jsx", "src/modules/dispoteam/komm/KommTeam.jsx"];
   const TRAEGT = /leerText\(|auditQuellen\(|dossierAudit3An\(|dossierAudit3_1219\.js|nichtGelesen/;
   for (const p of DATEIEN) {
@@ -106,8 +102,8 @@ describe("③ gardes", () => {
       expect(geaendert.map(([, z]) => z).join("\n")).not.toMatch(/lohn/i);
     });
   }
-  it("DossierSchirm.jsx et les fichiers épinglés intouchés ; le lecteur sans paie, sans lookbehind, sans px", () => {
-    const out = execFileSync("git", ["diff", "--name-only", BASIS, "--", "src/modules/smart/components/DossierSchirm.jsx", "src/App.jsx", "src/styles.js", ":(glob)src/**/AssistentFrage*", ":(glob)src/**/ZwillingModulBand*", ":(glob)src/**/MeinZwilling.jsx", ":(glob)src/**/LeitstandPremium*", ":(glob)src/**/planZwilling*", ":(glob)src/**/NetzCockpit*", ":(glob)src/**/KraftstoffLeitstand*", ":(glob)src/**/PlanspielTor*"], { cwd: WURZEL, encoding: "utf8" });
+  it("DossierSchirm.jsx, DispoChatFaeden.jsx (garde ma-chat-sprache-ui ⑥) et les fichiers épinglés intouchés ; le lecteur sans paie, sans lookbehind, sans px", () => {
+    const out = execFileSync("git", ["diff", "--name-only", BASIS, "--", "src/modules/smart/components/DossierSchirm.jsx", "src/modules/chat/components/DispoChatFaeden.jsx", "src/App.jsx", "src/styles.js", ":(glob)src/**/AssistentFrage*", ":(glob)src/**/ZwillingModulBand*", ":(glob)src/**/MeinZwilling.jsx", ":(glob)src/**/LeitstandPremium*", ":(glob)src/**/planZwilling*", ":(glob)src/**/NetzCockpit*", ":(glob)src/**/KraftstoffLeitstand*", ":(glob)src/**/PlanspielTor*"], { cwd: WURZEL, encoding: "utf8" });
     expect(out.trim()).toBe("");
     const s = lies("src/lib/dossierAudit3_1219.js");
     expect(s).not.toMatch(/\(\?<[!=]|\d+px|lohn/i);

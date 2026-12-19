@@ -4,7 +4,7 @@
 //  `dossier-audit-3-aus-1219.json` : Datencenter · Dossiers, Disposition · Posteingang, un fil Dispo (Abteilung et
 //  Baustelle), LnDossier, KommTeam — chacun sans panne de lecture ET avec les pannes que le lot sait lire (registre
 //  Lesefehler). Puis la clé absente, « aus », « AN », « ja », « true », vide : chaque rendu a la même empreinte.
-//  Contre-épreuve : clé « an » + panne → les rendus Datencenter, Posteingang et fil changent. Données inventées.
+//  Contre-épreuve : clé « an » + panne → les rendus Datencenter et Posteingang changent (le fil Dispo, fichier gardé, reste). Données inventées.
 //  Paie : jamais lue (attrape par nom de scripts/paie-attrappe ; surveillant de C).
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
@@ -63,9 +63,9 @@ describe("fix:dossier_audit_3_1219 AUS : les écrans comme sur 96a863913d, à l'
   for (const [name, w] of [["absente", undefined], ["aus", "aus"], ["AN", "AN"], ["ja", "ja"], ["true", "true"], ["vide", ""]]) {
     it(`clé ${name} → empreintes identiques`, () => { expect(abdruck(releve(w === undefined ? {} : { [KEY]: w }))).toEqual(REF); });
   }
-  it("contre-épreuve : clé « an » + panne → Datencenter, Posteingang et fil changent ; sans panne, rien ne change", () => {
+  it("contre-épreuve : clé « an » + panne → Datencenter et Posteingang changent ; sans panne, rien ne change", () => {
     const an = abdruck(releve({ [KEY]: "an" }));
-    for (const k of ["dc-leer-panne", "post-einsatzleiter-panne", "faden-abt-panne", "faden-bs-panne"]) expect(an[k], k).not.toEqual(REF[k]);
+    for (const k of ["dc-leer-panne", "post-einsatzleiter-panne"]) expect(an[k], k).not.toEqual(REF[k]);
     for (const k of Object.keys(REF).filter((x) => x.endsWith("-ok"))) expect(an[k], k).toEqual(REF[k]);
   });
 });
