@@ -111,8 +111,8 @@ export function quellePruefen(dateien) {
     const q = lies(d).split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
     if (/<select\b/.test(q)) e.push(`${d} : <select>`);
     for (const m of q.match(/\b\d*\.?\d+px\b/g) || []) if (m !== "1px") e.push(`${d} : ${m}`);
-    // un identifiant interne (`key: "24h"`) n'est pas affiché : seul un texte visible compte
-    if (/(?<!key:\s*)["'`]\s*\d+\s?h\b|\$\{[^}]+\}\s?h\b/.test(q)) e.push(`${d} : unité « h »`);
+    // un identifiant interne (`key: "24h"`) n'est pas affiché : seul un texte visible compte (retiré avant le test, sans lookbehind)
+    if (/["'`]\s*\d+\s?h\b|\$\{[^}]+\}\s?h\b/.test(q.replace(/\bkey:\s*(["'`])[^"'`\n]*\1/g, "key:_"))) e.push(`${d} : unité « h »`);
   }
   return e;
 }
