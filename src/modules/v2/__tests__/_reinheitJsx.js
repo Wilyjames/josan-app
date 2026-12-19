@@ -64,3 +64,17 @@ export function reinheitJsx(einstieg, v2) {
   }
   return { dateien: [...besucht], ausgaenge };
 }
+
+/** C2-ROUGES-ESSAI-2 (I86) : clôture d'un fichier HORS de v2 (ex. zwillingZustand/assistenten.js), sans jamais ouvrir la paie.
+ *  `halt(f)` vrai → `f` est noté mais pas suivi (maillon coupé par le banc). Remplace l'option `halt` que reinheit.js n'a plus
+ *  (rendue à la base par C2-PAIE-JSX 20c064e1ea) : sans elle, reinheit OUVRAIT chaque fichier lohn* atteint. */
+export function erreichbar(einstieg, { halt = () => false } = {}) {
+  const start = resolve(einstieg);
+  const besucht = new Set([start]); const stapel = [start];
+  while (stapel.length) {
+    const f = stapel.pop();
+    if (f !== start && (halt(f) || NIE_OEFFNEN(f))) continue;   // noté, jamais ouvert ni suivi
+    for (const z of importe(f)) if (!besucht.has(z)) { besucht.add(z); stapel.push(z); }
+  }
+  return [...besucht];
+}

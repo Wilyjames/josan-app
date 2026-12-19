@@ -6,6 +6,7 @@ import { describe, it, expect, beforeEach, afterAll, vi } from "vitest";
 import { ereignisEinmal as original, _bruckeZuruecksetzen } from "../../../zwillingZustand/assistenten.js";
 import { ereignisEinmal as kopie, _einmalZuruecksetzen, einmalTorSetzen } from "../einmal.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
+import { erreichbar } from "../../__tests__/_reinheitJsx.js";   // C2-ROUGES-ESSAI-2 (I86) : clôture coupée, paie jamais ouverte
 import { resolve } from "node:path";
 
 // C2-EINMAL-PUR (I56, 19.12.2026) — LE BANC NE CHARGE PLUS LA PAIE. L'original assistenten.js tirait, à l'exécution :
@@ -120,7 +121,9 @@ describe("C2-EINMAL-PUR · le banc ne charge pas la paie", () => {
   });
   it("graphe statique de l'original, coupé aux maillons mockés : zéro fichier « lohn »", () => {
     const coupe = ["../../../../data/backendFlag.js", "../../../zwillingZustand/echtzeit.js", "../../../zwillingZustand/ausfall.js", "../../../../supabase.js"].map((f) => resolve(__dirname, f));
-    const { dateien } = reinheit(resolve(__dirname, "../../../zwillingZustand/assistenten.js"), { halt: (f) => coupe.includes(f) || /lohn/i.test(f), jsx: true });
+    // C2-ROUGES-ESSAI-2 (I86) : reinheit.js n'a plus `halt` ni `jsx` (rendu à la base par C2-PAIE-JSX 20c064e1ea) : il les ignorait,
+    // suivait les maillons coupés et OUVRAIT les fichiers lohn* atteints. `erreichbar` (_reinheitJsx.js) coupe et n'ouvre jamais la paie.
+    const dateien = erreichbar(resolve(__dirname, "../../../zwillingZustand/assistenten.js"), { halt: (f) => coupe.includes(f) || /lohn/i.test(f) });
     expect(dateien.filter((f) => /lohn/i.test(f))).toEqual([]);
     expect(dateien.length).toBeGreaterThan(10);
   });

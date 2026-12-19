@@ -71,9 +71,11 @@ describe("concept 16.1 · §1b règles de couches, sur les imports réels", () =
       kanten[m] = [...ziele].sort();
     }
     expect(kanten).toEqual({
-      kern: [], zeit: ["kern", "l0"], l0: ["kern"], dossier: ["kern"], propagation: ["kern"], ressourcen: ["kern"],
+      kern: [], zeit: ["kern", "l0"], l0: ["kern"], dossier: ["autonomie", "kern", "zeit"],   // C2-ROUGES-ESSAI-2 (I86) : dossier/voreinstellung.js (C2-EINSTELLEN-B), constantes seules, §1b à jour
+      propagation: ["kern"], ressourcen: ["kern"],
       personal: ["kern", "ziel"], ziel: ["kern", "modell", "personal"], resilienz: ["kern", "ressourcen", "ziel"],
-      szenario: ["kern", "modell", "personal", "resilienz", "ressourcen", "ziel"], ausfuehrung: ["dossier"],
+      szenario: ["kern", "modell", "personal", "resilienz", "ressourcen", "ziel"], ausfuehrung: ["autonomie", "dossier"],   // C2-ROUGES-ESSAI-2 (I86) : ausfuehrung/voreinstellung.js (C2-EINSTELLEN-B), STANDARD_STUFE
+     
       modell: ["anschluss/fingerabdruck.js", "dossier", "gedaechtnis", "kern", "l0", "zeit"], gedaechtnis: ["anschluss/fingerabdruck.js", "autonomie", "dossier", "kern", "l0", "zeit"],
       autonomie: [],
     });
