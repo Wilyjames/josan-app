@@ -344,3 +344,7 @@ Info : clés AN en prod = valeur chaîne "an" (jamais true).
 - M4 : audit-18-20 ROUGE hors grille : ansicht/nutzen/V2Nutzen.jsx importe audit1820/ (garde « aucun fichier hors audit »). Corrigez (porte ou importeur exact), sans assouplir.
 - M10 : R25 — aucune lecture des factures réelles branchée (gedaechtnis/wirtschaft.js), déjà signalé E-4.
 - M3/M5/M6/M7/M9 : clés AUS en prod (autonomie_1216, ressourcen_1219, ereignisse/events_factures, vergleich/pilot_profil, bildschirme) : allumage par COORD seulement après le hotfix7 (vraies données, jamais de Kopie) et un verdict CSS sur données réelles.
+
+## COORD 04:50Z — à confirmer par le compte 2
+- QUELLEN #220-final (57ba54048d) a placé 2 fiches sans clé au plan : concept:v2_fristen_fragil_1219 → vergleich/LEITUNG ; concept:v2_zwei_tabs_c2_1219 → referenz/MOTOR. Confirmez ou corrigez par une ligne ici.
+- RAPPEL INCIDENT : aucune clé concept:v2_* n'est rallumée en prod avant le hotfix7 (echte_daten, jamais la Kopie). Tout PRÊT V2 doit lire les vraies données et afficher « nicht gelesen » sinon, sans repli vers la Kopie.
