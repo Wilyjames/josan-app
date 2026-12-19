@@ -51,7 +51,8 @@ export const STADT = "stadt";   // pfad[0].ziel : la ville
 export const EBENE = /^ebene:(\d+)$/;   // pfad[i].ziel : un niveau d'avant de la pile
 
 const txt = (v) => (v == null ? "" : String(v).trim());
-const titelVon = (e) => (e && e.modell && txt(e.modell.titel)) || null;
+// la Zentrale et les Quartiere gardent le titre de leur entrée (« Autopilot », « Quartiere ») : leur vue dessine le reste du fil
+const titelVon = (e) => (e && (e.domaene === "zentrale" || e.domaene === "quartiere") ? null : (e && e.modell && txt(e.modell.titel)) || null);
 const refSchluessel = (ref) => (typeof ref === "string" ? ref : JSON.stringify(ref || null));
 
 /** Une vue qui tombe ne fait pas tomber la couche : `ersatz` (le cadre de la couche et le texte) prend sa place. */
@@ -86,10 +87,11 @@ export function pfadAus(stapel, { viertel = null, titel = null } = {}) {
  * La couche. `lesen(ref)` → host/innen.js#innenLesen (par le pont) ; `ansichtLaden(domaene)` → le composant de la vue ;
  * `zu()` rend la ville ; `einstellen()` (facultatif) ouvre la fiche d'hier sur « Einstellen » ; `viertel` : le nom du quartier.
  */
-export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, ansichtLaden, thema = "dunkel", stand = 0, zu, einstellen = null }) {
+export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, ansichtLaden, thema = "dunkel", stand = 0, zu, einstellen = null, standZusatz = null }) {
   const [stapel, setStapel] = useState(() => [{ ref: start, titel: txt(startTitel) || null }]);
   const [anzeige, setAnzeige] = useState(null);   // { ebene, ergebnis, Ansicht }
   const [alleJe, setAlleJe] = useState({});   // par niveau : les listes que l'utilisateur a dépliées en entier (« Alle n zeigen »)
+  const [auswahlJe, setAuswahlJe] = useState({});   // MONTAGES 1218 : par niveau, le quartier choisi dans la Zentrale ou les Quartiere (gardé à la relecture)
   const wurzelRef = useRef(null);
   const oben = stapel.length - 1;
   const ref = stapel[oben].ref;
@@ -113,15 +115,22 @@ export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, 
   // à l'ouverture et quand un niveau arrive : le focus sur le premier bouton (« Zurück ») — le clavier reste dans la couche
   const da = anzeige && anzeige.ebene === ebene ? anzeige : null;
   const angekommen = da ? ebene : null;
+  // MONTAGES 1218 : aussi quand l'auswahl d'une vue change (Zentrale, Quartiere) — sinon le bouton qui avait le focus disparaît
+  // avec la vue d'avant, le focus tombe hors de la couche et Échap ne la ferme plus
   useEffect(() => {
     try { const b = wurzelRef.current && wurzelRef.current.querySelector("button"); if (b) b.focus({ preventScroll: true }); } catch { /* sans focus */ }
+  }, [angekommen, auswahlJe]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
     // l'ancre de la table (zuordnung.gen.json) : la vue déplie la section et lui donne id="pi-<anker>" ; l'hôte y descend, une fois
     const a = da && da.ergebnis && da.ergebnis.anker;
     if (a) { try { const z = wurzelRef.current && wurzelRef.current.querySelector(`#pi-${a}`); if (z && z.scrollIntoView) z.scrollIntoView({ block: "start" }); } catch { /* sans défilement */ } }
   }, [angekommen]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const oeffnen = useCallback((ziel) => { if (ziel) setStapel((s) => [...s, { ref: ziel, titel: null }]); }, []);
-  const zurueck = () => { if (stapel.length > 1) setStapel((s) => s.slice(0, -1)); else if (zu) zu(); };
+  // l'auswahl d'un niveau : choisie par l'utilisateur, sinon celle de l'entrée (la table de PLANSPIEL-2), sinon aucune
+  const auswahl = Object.prototype.hasOwnProperty.call(auswahlJe, ebene) ? auswahlJe[ebene] : (da && da.ergebnis && da.ergebnis.auswahl) || null;
+  const onAuswahl = (id) => setAuswahlJe((a) => ({ ...a, [ebene]: txt(id) || null }));
+  const zurueck = () => { if (auswahl) { onAuswahl(null); return; } if (stapel.length > 1) setStapel((s) => s.slice(0, -1)); else if (zu) zu(); };
   const onZiel = (z) => {
     const ziel = txt(z);
     if (!ziel) return;
@@ -166,7 +175,8 @@ export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, 
     rumpf = (
       <AnsichtGrenze key={`${ebene}|${stand}`} ersatz={eigen(TEXT.ansicht)}>
         <Ansicht innen={e.modell} pfad={pfad} onZiel={onZiel} onZurueck={zurueck} nacht thema={thema} aktionen={aktionen}
-          anker={e.anker || null} filter={e.filter || null} hinweis={e.hinweis || null} alle={alle} onAlle={onAlle} />
+          anker={e.anker || null} filter={e.filter || null} hinweis={e.hinweis || null} alle={alle} onAlle={onAlle}
+          auswahl={auswahl} onAuswahl={onAuswahl} standZusatz={typeof standZusatz === "function" ? standZusatz(e.modell) : null} />
       </AnsichtGrenze>
     );
   } else rumpf = eigen(e && (e.art === "innen" || e.art === "verweigert") ? (e.art === "verweigert" ? standText(e) : TEXT.ansicht) : standText(e));
