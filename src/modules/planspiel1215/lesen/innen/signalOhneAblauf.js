@@ -31,7 +31,7 @@ const wer = (s, p) => (p === "traeger" && txt(s.traegerGrund) ? txt(s.traegerGru
 const KANAL = Object.freeze({ sofort: "sofort (Glocke und Push)", digest: "einmal am Tag gesammelt", still: "still (nur in der App)" });
 const fristText = (f) => (!f ? "keine Frist" : f.std != null ? `${f.std} Std.` : f.wt != null ? `${f.wt} Werktage` : NICHT_GELESEN);
 const OHNE_PERSON = new Set(["bg_anzeige_frist"]);   // accident du travail : jamais relié à une personne
-const NUR_ADMIN = new Set(["kv_spiegel_fehler"]);    // technique : seul l'Admin voit ses Glocken
+const NUR_EMPFAENGER = new Set(["kv_spiegel_fehler"]);   // technique : seuls les destinataires du catalogue (signalPlan `an`) voient ses Glocken
 
 /** La définition du catalogue d'un type (à qui, canal, quand, délai, paliers, pourquoi sans Ablauf). */
 export function signalDefinition(typ) {
@@ -55,7 +55,7 @@ export function aufTypFokussieren(voll, typ, { profil = null } = {}) {
   if (!istObj(voll) || !d) return voll;
   if (voll.verweigert === true) return voll;
   const typId = `signaltyp:${typ}`;
-  const nurAdmin = NUR_ADMIN.has(typ) && txt(profil) !== "master";
+  const nurAdmin = NUR_EMPFAENGER.has(typ) && !liste((PLAN.find((x) => x.typ === typ) || {}).an).includes(txt(profil));
   const eintrag = liste(voll.signale).find((x) => x && x.code === typ) || null;
   const meldungen = nurAdmin ? [] : liste(eintrag && eintrag.objekte);
   const behalten = new Set([typId, ...meldungen]);
