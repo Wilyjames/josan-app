@@ -80,6 +80,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_erinnerung_sofort_1218", phase: "vorbereitung", sieht: Object.freeze(["einsatzleiter"]), was: "Erledigte Erinnerung verschwindet sofort (Glocke)" },
   { key: "concept:v2_quellen_1218", phase: "vorbereitung", sieht: PLAN, was: "Stand und Quelle an jedem Element" },
   { key: "concept:v2_ressource_rueckkehr_1219", phase: "vorbereitung", sieht: Object.freeze(["einsatzleiter", "teamleiter", "fuhrpark", "material"]), was: "Ressource wieder einsatzbereit" },
+  { key: "concept:v2_entwurf_1219", phase: "vorbereitung", sieht: MOTOR, was: "Entwurf mit Annahmen, geplante Veröffentlichung (Motor)" },   // compte 3 (pilot-173-174 ①)
   { key: "concept:v2_signale_alle_1218", phase: "vorbereitung", sieht: Object.freeze(PROFILE.filter((p) => p !== "lohn")), was: "Alle Signale in „Meine Signale“" },
   { key: "concept:v2_terrain_l1_1218", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: Erledigt, wenn · Schon getan" },
   { key: "concept:v2_ziel_echt_1218", phase: "vorbereitung", sieht: PLAN, was: "Gleiches Ziel, vier Blickwinkel (echter Plan)" },
