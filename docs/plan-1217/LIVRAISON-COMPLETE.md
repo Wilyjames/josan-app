@@ -1044,3 +1044,6 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:37 | c2 I148k | reprise/c2-seul-pilot-kopie-wort-1219-c @ 2e0a851e7f | référence régénérée (dérive : 3 clés pilot) ; 100/100 |
 | 08:37 | c2 I148k | reprise/c2-seul-moteurs-1216-tete-1219-c @ b15f1eaaad | FACULTATIF (voie a) |
 | 08:37 | c2 I164d | reprise/c2-seul-paquet-sans-paie-1219 @ 8c18c224a9 | OUTIL facultatif |
+| 08:38 | c2 I148k | reprise/c2-seul-pilot-kopie-wort-1219-c @ c824bdb87d | remplace 2e0a851e7f |
+| 08:38 | c2 I130f | reprise/c2-seul-i161b-1219c @ 04a026e38d | remplace i161b-1219b ; BESOIN C1 patch I161b/01 |
+| 08:38 | c2 I130f | reprise/c2-seul-regles-ecran-1219b @ 4c1aa2803e | banc règles écran ; besoins/I158 V2LageVoll SANS OBJET |
