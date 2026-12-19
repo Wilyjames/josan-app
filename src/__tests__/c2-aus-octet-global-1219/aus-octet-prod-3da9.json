@@ -1,7 +1,8 @@
 {
  "quelle": "prod 3da90656fb",
  "fehlt": [
-  "src/modules/v2/ansicht/pilot/pilotHost.jsx"
+  "src/modules/v2/ansicht/pilot/pilotHost.jsx",
+  "src/modules/v2/kern/appTor.js"
  ],
  "basis": [
   "concept:v2_assistent_1218",

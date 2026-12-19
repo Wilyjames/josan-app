@@ -96,6 +96,10 @@ import * as FAUL from "src/components/FaulerBildschirm.jsx";
 import * as RECHTE from "src/lib/rechte.js";
 import * as FIXSICHT from "src/lib/fixProfileSicht1216.js";
 window.__geladen = [FAUL, RECHTE, FIXSICHT].map((m) => Object.keys(m).length);
+// Alerte I149 : dans l'iife, le dépôt appTorSetzen fait en effet de bord peut ne pas s'exécuter. La porte est vérifiée
+// et, vide, remplie explicitement avec le même \`faul\` (comme FaulerBildschirm.jsx:216). Branche sans appTor.js (prod) : ligne ôtée.
+import * as TOR from "src/modules/v2/kern/appTor.js";   // TOR-PORTE
+window.__faulVorher = typeof TOR.appTorTeil("faul"); if (typeof TOR.appTorTeil("faul") !== "function") TOR.appTorSetzen({ faul: FAUL.faul }); window.__faul = typeof TOR.appTorTeil("faul");   // TOR-PORTE
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
@@ -166,6 +170,10 @@ export function buehneFuerZweig() {
     if (fs.existsSync(path.join(WURZEL, datei))) return zeile;
     fehlt.push(datei); return `const ${name} = () => null;`;
   });
+  if (!fs.existsSync(path.join(WURZEL, "src/modules/v2/kern/appTor.js"))) {
+    fehlt.push("src/modules/v2/kern/appTor.js");
+    return { quelle: quelle.replace(/^.*\/\/ TOR-PORTE$/gm, "").replace("window.__geladen =", 'window.__faul = "ohne-tor"; window.__geladen ='), fehlt };
+  }
   return { quelle, fehlt };
 }
 let FEHLT = [];
@@ -189,9 +197,10 @@ async function szeneC() {
     out[szene] = await page.evaluate((an) => ({ knoten: window.__knoten(), fehlt: an.filter((x) => !document.querySelector(`[data-anker^="${x}"]`)) }), ANKER[szene]);
   }
   const geladen = await page.evaluate(() => window.__geladen);
+  const faul = await page.evaluate(() => [window.__faulVorher, window.__faul]);
   const stoer = [...page.anfragen.map((x) => `réseau : ${x}`), ...page.fehler.map((x) => `erreur : ${x}`)];
   await page.context().close();
-  return { out, geladen, stoer };
+  return { out, geladen, faul, stoer };
 }
 
 // Les scènes, dans l'ordre (lu dans la page pour que la liste soit celle du banc, pas une copie).
@@ -337,7 +346,7 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
     if (!B.browser) throw new Error(`Chromium absent : ${B.grund}`);
     const n = 3 * SZENEN.length * BREITEN.length * THEMEN.length;
     // écrans absents de la branche (rendus vides) : seulement le Pilot, et seulement là où il n'existe pas encore
-    expect(FEHLT.every((d) => d === "src/modules/v2/ansicht/pilot/pilotHost.jsx"), FEHLT.join(", ")).toBe(true);
+    expect(FEHLT.every((d) => d === "src/modules/v2/ansicht/pilot/pilotHost.jsx" || d === "src/modules/v2/kern/appTor.js"), FEHLT.join(", ")).toBe(true);
     expect(Object.keys(REF.a)).toHaveLength(n);
     expect(Object.keys(REF.b)).toHaveLength(n);
     expect(SCHLUESSEL.length).toBeGreaterThanOrEqual(100);
@@ -350,6 +359,9 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
   it("scène C (clés C2-ZUGANG à « an ») : chaque scène pose des nœuds et ses ancres ; FaulerBildschirm, rechte, fixProfileSicht chargés", () => {
     expect(STAND.c.stoer).toEqual([]);
     expect(STAND.c.geladen.every((n) => n > 0)).toBe(true);
+    // porte appTor remplie : faul est une fonction (sauf branche sans appTor.js, la prod)
+    if (process.env.AUS_OCTET_SONDE) fs.appendFileSync(process.env.AUS_OCTET_SONDE, `SONDE FAUL : ${STAND.c.faul.join(" → ")}\n`);
+    expect(STAND.c.faul[1]).toBe(FEHLT.includes("src/modules/v2/kern/appTor.js") ? "ohne-tor" : "function");
     const pilotFehlt = FEHLT.includes("src/modules/v2/ansicht/pilot/pilotHost.jsx");
     const befund = [];
     for (const [szene, { knoten, fehlt }] of Object.entries(STAND.c.out)) {

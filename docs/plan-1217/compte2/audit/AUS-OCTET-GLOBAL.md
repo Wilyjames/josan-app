@@ -8,7 +8,9 @@ Compte 2, 19.12.2026. Banc : `src/__tests__/c2-aus-octet-global-1219/aus-octet-g
 Branche `reprise/c2-seul-aus-octet-global-1219-essai`, 1 commit sur l'essai 229fb3c467. **UTC 10/10, Berlin 10/10.**
 
 1. **Référence A/B réécrite sur la tête nue de l'essai** (`aus-octet-global-1219.json`) : 77 clés d'avant c2, 46 clés c2
-   (registre). Scène C (nœuds > 0 + ancres, FaulerBildschirm/rechte/fixProfileSicht chargés) verte.
+   (registre). Scène C (nœuds > 0 + ancres, FaulerBildschirm/rechte/fixProfileSicht chargés) verte. Alerte I149 : la
+   porte `appTor` est vérifiée (`faul` est une fonction : `function → function`, l'effet de bord passe déjà) et remplie
+   explicitement si vide ; sans `appTor.js` (prod), la ligne est ôtée. Empreintes inchangées.
 2. **Référence prod** `aus-octet-prod-3da9.json`, écrite sur 3da90656fb : scène A (tout éteint) et scène P (« clés de
    prod ») — les 41 clés V2 lues par la prod hors clés c2, à « an ». La carte réelle des clés de prod n'est pas dans le
    dépôt (pas d'accès prod) : P suppose ces 41 clés allumées, c'est le cas le plus large. `pilot/pilotHost.jsx` absent
