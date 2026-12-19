@@ -18,8 +18,10 @@
 //   3. instants ISO (« 2026-12-18T10:00:00.000Z ») → « ISO ».
 //   Rien d'autre n'est touché (texte, classes, styles, attributs : à l'octet). L'horloge de la page est de plus figée
 //   (2026-12-18T10:00:00Z, fuseau Europe/Berlin, de-DE) : les heures masquées ne sont qu'une ceinture.
-//  RÉFÉRENCE (aus-octet-global-1219.json) : écrite sur la tête NUE de reprise/pose-1218-n-essai par CE fichier
-//  (AUS_OCTET_SCHREIBEN=1, clés c2 absentes) ; ailleurs (train c2) le banc rejoue et attend la même empreinte partout.
+//  RÉFÉRENCE (aus-octet-global-1219.json) : écrite sur la tête NUE de reprise/pose-1218-n-essai par CE fichier, au moyen
+//  de la SEULE commande `node scripts/c2-aus-octet/referenz-schreiben.mjs` (C1, après chaque pose ; deux passes, octet
+//  identique exigé) ; ailleurs (train c2) le banc rejoue et attend la même empreinte partout.
+//  Clés c2 (écriture) = registre c2 ∪ clés dont le premier commit dans src/ est de COMPTE2 (scripts/c2-aus-octet/c2-schluessel.mjs).
 //  Écart → le banc nomme « profil · scène · largeur · thème » ; AUS_OCTET_SONDE=<fichier> écrit les sondes au lieu d'échouer.
 //  Contre-épreuve : une clé c2 à « an » (scène B) change au moins une empreinte (inverse_1219, ecran_krise_1217).
 //  Mitarbeiter (scènes A et B) : aucun montant en €, aucun motif d'absence (seulement « abwesend »), aucune ville, aucun
@@ -237,7 +239,11 @@ beforeAll(async () => {
   SCHLUESSEL = c2Schluessel();
   if (process.env.AUS_OCTET_SCHREIBEN === "1" && process.env.AUS_OCTET_AN) throw new Error("AUS_OCTET_AN est un diagnostic : jamais avec AUS_OCTET_SCHREIBEN");
   if (process.env.AUS_OCTET_SCHREIBEN === "1") {
-    const reg = new Set(registerSchluessel());
+    // I148d : la liste c2 = registre ∪ clés dont le premier commit dans src/ est de COMPTE2 (git), calculée par
+    // scripts/c2-aus-octet/referenz-schreiben.mjs et passée ici ; sans elle, pas d'écriture (une clé c2 hors registre
+    // finissait dans `basis`, « an » en scène B, jamais vérifiée à AUS).
+    if (!process.env.AUS_OCTET_C2_DATEI) throw new Error("AUS_OCTET_SCHREIBEN : passer par node scripts/c2-aus-octet/referenz-schreiben.mjs");
+    const reg = new Set([...registerSchluessel(), ...JSON.parse(fs.readFileSync(process.env.AUS_OCTET_C2_DATEI, "utf8")).c2]);
     BASIS = SCHLUESSEL.filter((k) => !reg.has(k));
   } else BASIS = JSON.parse(fs.readFileSync(DATEI, "utf8")).basis;
   C2 = SCHLUESSEL.filter((k) => !BASIS.includes(k));
@@ -263,6 +269,8 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
     expect(Object.keys(REF.b)).toHaveLength(n);
     expect(SCHLUESSEL.length).toBeGreaterThanOrEqual(100);
     expect(C2.length).toBeGreaterThanOrEqual(40);
+    // I148d : aucune clé du registre c2 dans `basis` (« an » en scène B) — la garde c2 AUS doit les voir toutes
+    expect(REF.basis.filter((k) => registerSchluessel().includes(k))).toEqual([]);
     expect(SCHLUESSEL.every((k) => /^concept:v2_[a-z0-9_]+$/.test(k))).toBe(true);
     // la scène B montre vraiment les écrans : au moins 12 scènes non vides au Büro
     expect(new Set(Object.entries(REF.b).filter(([k, [, l]]) => k.startsWith("Büro") && l > 0).map(([k]) => k.split(" · ")[1])).size).toBeGreaterThanOrEqual(12);

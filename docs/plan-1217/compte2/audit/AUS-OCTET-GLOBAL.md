@@ -3,7 +3,42 @@
 Compte 2, 19.12.2026. Banc : `src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js`
 (référence `aus-octet-global-1219.json`, à côté). Ce banc n'ouvre et n'importe aucun fichier de paie.
 
-## Verdict
+## I148d — référence relevée sur la tête d'essai 94624ae905, réécriture reproductible (19.12)
+
+Branche `reprise/c2-aus-octet-global-1219-tete2`, sur `reprise/pose-1218-n-essai` @ 94624ae905 (tête la plus récente,
+demande C1 de 05:10Z, au lieu de 229fb3c467).
+
+**Avant** (référence de e43327a4f1, écrite sur 99059646f0) : 3/8 UTC, 36 empreintes, scène B seulement : lage,
+terrainLeitung, terrainMa × 3 profils × 2 largeurs × 2 thèmes. Comparaison du DOM normalisé (AUS_OCTET_DUMP) 99059646f0 ↔ 94624ae905, même banc :
+**une seule ligne en plus dans les 36** : `<p class="v2e-chip" role="status" data-v2-arbeitsstand="real">Arbeitsstand: Real festgestellt</p>`.
+
+| Écart | Auteur | Clé | Classe |
+|---|---|---|---|
+| puce « Arbeitsstand: Real festgestellt » (V2LageKopf/V2TerrainLeitung, V2TerrainMa) | a5ebd876d5 · **COMPTE2** (C2-AUDIT-RESTE, I8) | `concept:v2_audit_04_05_1219` (AUS par défaut, absente de la liste prod de C1) | **c2 sous clé** |
+
+Pourquoi le banc l'a vue : `concept:v2_audit_04_05_1219` n'est pas dans `REGISTRE-C2.md`, elle était donc rangée dans
+`basis` et allumée en scène B. **20 clés c2** étaient dans ce cas (allumées en B, jamais vérifiées à AUS) :
+abwaegung_rang, audit54, audit_04_05, audit_10_4_suite, audit_12, audit_18_20, auftrag_ein_fakt, bildschirme,
+ecran_krise_voll_1218, ecran_zeit_schnitt, fristen_fragil, inverse_reel, liste_karte, neuberechnen, population,
+ressource_rueckkehr, zeit_audit13, zugang_c1, zwilling_graphe, zwilling_reel (toutes `_1219` sauf mention).
+**Garde durcie** : à l'écriture, clés c2 = registre ∪ clés dont le premier commit dans src/ est de COMPTE2
+(`scripts/c2-aus-octet/c2-schluessel.mjs`, un seul `git log`, fichiers de paie exclus par pathspec). basis 72 → 54,
+c2 46 → 70. Le banc vérifie en plus qu'aucune clé du registre n'est dans `basis`. Aucun DÉFAUT c2 (aucun écart c2 hors clé).
+
+**Après** : UTC 8/8, Berlin 8/8 (grep `failed|skipped|:: *$` vide), contre-épreuve et contrôle Mitarbeiter verts.
+Scène B : `concept:v2_echte_daten_1217` à « an » (écrans sur echte_daten, pas sur la Kopie) ; scène A : aucune clé V2.
+
+### Réécrire la référence (C1, après chaque pose, sur la tête nue)
+
+```
+node scripts/c2-aus-octet/referenz-schreiben.mjs
+```
+
+Deux passes (TZ=UTC, --maxWorkers=1) ; les deux écritures doivent être identiques à l'octet, sinon code 1 et la
+passe 1 reste. Sur 94624ae905 : sha256 `068636b466bf…` deux fois. `AUS_OCTET_SCHREIBEN=1` seul est refusé.
+Une clé ajoutée mais pas encore committée n'a pas d'auteur git : committer avant d'écrire.
+
+## Verdict (première passe)
 
 | Branche | Tête | UTC | Berlin |
 |---|---|---|---|
@@ -68,7 +103,7 @@ TZ=UTC npx vitest run src/__tests__/c2-aus-octet-global-1219/ --maxWorkers=1
 TZ=Europe/Berlin npx vitest run src/__tests__/c2-aus-octet-global-1219/ --maxWorkers=1
 ```
 
-- `AUS_OCTET_SCHREIBEN=1` réécrit la référence — **seulement sur la tête nue de `reprise/pose-1218-n-essai`**.
+- Réécrire la référence : `node scripts/c2-aus-octet/referenz-schreiben.mjs` — **seulement sur la tête nue de `reprise/pose-1218-n-essai`** (`AUS_OCTET_SCHREIBEN=1` seul est refusé).
 - `AUS_OCTET_DUMP=<dossier>` écrit le DOM normalisé de chaque relevé (pour comparer deux branches avec `diff`).
 - `AUS_OCTET_AN=clé,clé` (diagnostic, refusé avec l'écriture) force des clés à « an » pour isoler un écart.
 - `AUS_OCTET_SONDE=<fichier>` écrit contre-épreuve et contrôle Mitarbeiter au lieu d'échouer.
