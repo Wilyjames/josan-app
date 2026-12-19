@@ -308,7 +308,7 @@ function vergleichRechnen(l, g1fertig = null) {
     von, bis, quellen: { ...a.quellen }, fehlend: fehlendeQuellen(a, DOMAENEN), nichtGeprueft: nichtGeprueftText(l), v1: l.v1.text,
     varianten: [
       varianteZeile("P0", "P0 · Plan wie gelesen", l, "keine Änderung"),
-      varianteZeile("P1", "P1 · mit Verstärkung je offenem Posten", l1, n ? `${n} Verstärkung${n === 1 ? "" : "en"} auf der Kopie · Kosten: nicht gemessen` : "kein offener Posten: nichts hinzugefügt"),
+      varianteZeile("P1", "P1 · mit Verstärkung je offenem Posten", l1, n ? `${n} Verstärkung${n === 1 ? "" : "en"} angenommen, nichts gespeichert · Kosten: nicht gemessen` : "kein offener Posten: nichts hinzugefügt"),
     ],
     kopie: true, schreibt: false,
   };

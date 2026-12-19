@@ -13,7 +13,7 @@ import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { referenzVerdikte } from "../tranche172.js";
 import { kriseBild } from "../krise.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "../Teile.jsx";
-import { V2Dossier } from "../V2Dossier.jsx";
+import { V2Dossier } from "../V2Dossier.jsx"; import { kopieGesperrt } from "../../anschluss/OhneKopie.jsx";
 import { V2Krise } from "../V2Krise.jsx";
 
 function Inhalt() {
@@ -77,6 +77,6 @@ const ohneMaquette = () => { try { return schalterAn(OHNE_MAQUETTE_SCHALTER) ===
 
 /** Posée par l'hôte au-dessus de la ville. Clé AUS : null, rien n'est calculé. */
 export function V2StadtSchicht() {
-  if (!v2StadtAn() || ohneMaquette()) return null;
+  if (!v2StadtAn() || ohneMaquette() || kopieGesperrt()) return null;   /* HOTFIX7 : Krise A · B · C n'existe que sur la copie */
   return <Inhalt />;
 }

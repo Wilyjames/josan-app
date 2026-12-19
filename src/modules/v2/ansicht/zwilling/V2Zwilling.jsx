@@ -9,7 +9,7 @@
 //  réglage n'est doublé (les niveaux : pupitre du Planspiel, Geschäftsführung seule). La seule mémoire est
 //  « dein letzter Besuch » : une empreinte des états dans le stockage du navigateur, par profil (aucune base).
 // ============================================================
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState, useEffect } from "react"; import { kopieGesperrt, OhneKopie } from "../../anschluss/OhneKopie.jsx";   /* HOTFIX7 : clé echte_daten AN → aucun bloc Übung */
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke, VerdiktChip } from "../Teile.jsx";
 import { V2Krise } from "../V2Krise.jsx";
@@ -46,7 +46,7 @@ function UebungBand() {
 }
 
 // ---------------------------------------------------------------- Gleiches Ziel, vier Blickwinkel
-function ZielVier() {
+function ZielVier() { if (kopieGesperrt()) return null;
   const z = useMemo(() => zielVergleich(), []);
   return (
     <div className="v2e-karte v2e-neu" data-anker="v2.steuerung.ziel">
@@ -128,7 +128,7 @@ function NeueBaustelle() {
 }
 
 // ---------------------------------------------------------------- Ziel suchen (suite) : le jumeau inversé sur l'exercice
-export function ZielSuchen() {
+export function ZielSuchen() { if (kopieGesperrt()) return null;
   const [hebel, setHebel] = useState(() => HEBEL_WAHL.map((h) => h.id));
   const [grenze, setGrenze] = useState(null);
   const zu = betragVerborgen();
@@ -222,7 +222,7 @@ export function StrategieEcht({ stand = undefined, heute = undefined }) {
 
 // ---------------------------------------------------------------- Audit §09/§10 · 9.3 côte à côte (clé concept:v2_audit_zwilling_1218)
 const DREI_CSS = "@container v2e (min-width:60rem){.v2z-vier[data-drei]{grid-template-columns:repeat(3,minmax(0,1fr))}}";
-export function PlaeneNebeneinander() {
+export function PlaeneNebeneinander() { if (kopieGesperrt()) return null;
   const b = useMemo(() => plaeneNebeneinander(plaeneRechnen()), []);
   const zu = betragVerborgen();
   const eur = (n) => `${Number(n).toLocaleString("de-DE")} €`;
@@ -296,7 +296,7 @@ function SzenarienInhalt({ zuTab = null, hier = false }) {
 
 /** `zuTab` : ouvre un onglet de l'hôte (Vergleich) ; `hier` : l'écran Krise est rendu ici (il n'est pas déjà dessous). */
 export function V2Szenarien({ zuTab = null, hier = false }) {
-  if (!v2SzenarienAn()) return null;
+  if (!v2SzenarienAn()) return null; if (kopieGesperrt()) return <section className="v2e" data-anker="v2.szenarien"><V2Stil /><OhneKopie was="Szenarien" /></section>;
   return <SzenarienInhalt zuTab={zuTab} hier={hier} />;
 }
 
@@ -384,6 +384,6 @@ function ModiInhalt() {
 }
 
 export function V2Modi() {
-  if (!v2ModiAn()) return null;
+  if (!v2ModiAn()) return null; if (kopieGesperrt()) return null;
   return <ModiInhalt />;
 }
