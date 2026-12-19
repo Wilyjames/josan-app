@@ -1480,7 +1480,7 @@ Les propositions ci-dessous servent à cadrer le premier pilote. Les équipes do
 | Question | Proposition de départ | Qui doit l’instruire |
 |---|---|---|
 | Quelle source établit une commande ferme ? | Référence client ou besoin explicitement confirmé, avec étiquette distincte pour toute quantité inférée du planning | Direction et Projet |
-| Quels services sont indivisibles ? | Définition par type de prestation et version du besoin. Toute règle inconnue reste à vérifier. | Disposition, Projet et Qualité |
+| Quels services sont indivisibles ? | Définition par type de prestation et version du besoin. Toute règle inconnue reste à vérifier. *Tranché pour la V2 (R-A) : indivisible par défaut, sauf `teilbar: true` explicite dans le besoin (`kern/vertrag.js:10`) — `docs/v2-1216/ADAPTATION.md` §5, `docs/v2-1216/arbitrages/ARBITRAGES-19-1.md` A2.* | Disposition, Projet et Qualité |
 | Jusqu’où protéger une vacation confirmée ? | Maintien par défaut. Toute exception documentée conserve la version antérieure et son autorisation. | Disposition et Direction |
 | Quelle réserve exiger ? | Commencer par tester la perte d’une ressource critique à la fois, puis les dépendances communes | Direction et responsables des ressources |
 | Comment choisir entre coût et résistance ? | Montrer les deux valeurs et les perturbations précises auxquelles chaque variante résiste | Direction et Statistique |

@@ -176,5 +176,5 @@ export function gesteZulaessig(geste = {}, lage = {}) {
   blockaden.sort((x, y) => x.punkt - y.punkt);
   const koennte = blockaden.length === 0;
   const text = koennte ? `Könnte von allein laufen · ${stufe.text}` : `Läuft nicht von allein · ${blockaden[0].text}${blockaden.length > 1 ? ` · ${blockaden.length - 1} weitere ${blockaden.length === 2 ? "Grund" : "Gründe"}` : ""}`;
-  return { geste: id, domaene, noetig, koennte, ausgefuehrt: false, stufe, blockaden, punkte: PUNKT_TEXT, hinweise, text };
+  return { geste: id, domaene, noetig, koennte, ausgefuehrt: false, stufe, blockaden, punkte: k && k["fix:v2_sprache_1219"] === "an" ? Object.freeze({ ...PUNKT_TEXT, 1: "Schritt und eigene Schutzregel" }) : PUNKT_TEXT, hinweise, text };   // fix:v2_sprache_1219 (E-L4 ; AUS : à l'octet)
 }

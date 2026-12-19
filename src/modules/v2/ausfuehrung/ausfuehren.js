@@ -69,7 +69,7 @@ export async function ausfuehren(dossier, deps = {}) {
     const tor = torPruefen(op, lage, { recht: rechte[op.id], ...(freigaben[op.id] || {}) });
     if (tor.modus !== "allein") { melde(op, tor.modus, tor.grund); continue; }
     const hand = haende[op.geste];
-    if (typeof hand !== "function") { melde(op, "ohne_hand", "Keine Tür des Moduls angeschlossen."); continue; }
+    if (typeof hand !== "function") { melde(op, "ohne_hand", lage.karte && lage.karte["fix:v2_sprache_1219"] === "an" ? "Keine Schnittstelle des Moduls angeschlossen." : "Keine Tür des Moduls angeschlossen.");   /* fix:v2_sprache_1219 (E-L1 ; AUS : à l'octet) */ continue; }
     if (gesendet >= max) { melde(op, "naechster_lauf", "Höchstzahl je Lauf erreicht."); continue; }
     gesendet += 1;
     d = antwortEmpfangen(d, { schluessel: op.schluessel, status: "gesendet", antwortId: `${op.schluessel}#${op.versuche + 1}`, zeit: lage.jetzt ?? null }).dossier;
