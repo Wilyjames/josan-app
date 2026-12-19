@@ -117,8 +117,15 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   datum, bis}] (bis = 1er jour Berlin non absent de profil sur 62 j, null sinon) + inverse ; NACH de vertretung-pglite
   (reste rouge 530/529 : 610000 rollen_recht non déclaré, préexistant) ; g6 SANS_AUCH 10/10 ; banc a56 6/6 UTC+Berlin.
 
+- A56 (a) = #219. (b) modell.js fait par V2-MZ (reprise/mz-a56-bis-1219 9778811686).
+- A56 n°29 PRÊT reprise/selbst-vertretung-ende-a56-1219 4f711b8206 (tête essai 492ef8c0d9 fusionnée) : clé
+  fix:vertretung_ende_1219 AUS ; anschluss/vertretungSicht1219.js (zugriff enfin appelé ; droits du profil remplacé par
+  leserAus/role_permissions jusqu'à 00:00 Berlin du jour du retour) ; sicht.js 3 lignes complétées (accord COORD) ;
+  sicht-1218 l.80 complétée (graphe pur) ; banc 10/10 UTC+Berlin ; fiche ; build 168 assets, 0 hôte.
+  Préexistants sur l'essai : g6 BLEIBEN 29/30, sicht-1218 « LAUF_LESER », registre-1217 planungspanel. Limite : src/lib/assistent.
+
 ## FUTUR
-- A56 (b) modell.js = V2-MZ (contrat envoyé) ; n°29 côté anschluss après (a) ; assistant = limite (AssistentFrage épinglé).
+- Attente du prochain lot de COORD.
 
 - START-RPC PRÊT FINAL (fix:nur_hauptprofil_1213 + sicherheit:krank_datum_1217 AN, vérifiées en prod : 0 refus, banc 4/4) ; FIN DU LOT. Ouvert hors lot : fusion du journal /
   des cloches au démarrage = chantier d'écriture (hors lot).

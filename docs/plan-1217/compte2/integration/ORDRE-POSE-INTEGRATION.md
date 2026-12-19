@@ -54,3 +54,51 @@ Essai à blanc (I144, non poussé) : plages ci-dessus cherry-pickées dans l'ord
 
 ⇒ BESOIN : rafraîchir audit-reste, maquette, ecran-choix, solveur-schnell (+ solveur), zwilling (-tete) et 403-c2 sur f5b5566928
 (une fenêtre, mêmes résolutions qu'avant + registres régénérés). Le patch fermeture-compte est à re-mesurer sur f5b5566928 aussi.
+
+## I145 — rafraîchissement sur les têtes b5537e74a9 → 99059646f0 → 492ef8c0d9 (relevé final sur 5943522338)
+
+La tête a bougé quatre fois pendant le lot : les suffixes de branche suivent la tête de départ (`-b5`, `-99`, `-49`), pas `-f5`.
+Toutes les branches I145 : commits `cherry-pick -x` des commits PROPRES ; conflits notés dans le message du commit ; registres
+(fichenIndex, schalterManifest) refaits par leurs scripts (`--pruefen` = 0 partout).
+
+### État de chaque lot au 19.12 (tête 5943522338)
+
+| lot | ancienne branche | état | branche à poser |
+|---|---|---|---|
+| audit-reste | c2-int-audit-reste-1219 bbb7ff732e — **REMPLACÉE PAR** -b5 a5ebd876d5 | **déjà dedans** (fusion 225) | — (-99 c4de02cbb0, -49 5ac60c6b1b : périmées) |
+| langue | c2-int-langue-1219 9b2f94d255 | propre sur 5943 | c2-int-langue-1219 (inchangée) |
+| montages | c2-int-montages-1219 | **déjà dedans** | — |
+| paie-garde | c2-int-paie-garde-1219 8933ca7705 | propre sur 5943 | inchangée |
+| audit-revue | c2-int-audit-revue-1219 bc1a56ab21 | propre sur 5943 | inchangée |
+| maquette | c2-int-maquette-1219 aba8f1ac7f | **déjà dedans** par #149 choix-tor/01 (aa0c92d489, même scène, clé faisable « an ») | — |
+| ecran-choix | c2-int-ecran-choix-1219 c9a22d4af1 — **REMPLACÉE PAR** -b5 08656f3e77 | **déjà dedans** (fusion 224) : code + bancs par #149, fiches par -b5 | — |
+| choixWelt (demande C1) | patchs fermeture-compte/01-03 — **REMPLACÉS PAR** c2-seul-choixwelt-repli-1219 518f694e9f | **déjà dedans** (fusion 227) | — |
+| solveur-schnell, solveur | -1219 | **déjà dedans** (fusion 193…) | — |
+| zwilling-reel(-tete), zwilling-graphe(-tete), 403-c2 | -1219 / -tete | **déjà dedans** (fusions 191, 192) | — |
+| mutation-bancs → einmal-pur → bancs-paie-coupe | -1219 (empilées) | propres sur 5943 | inchangées (poser bancs-paie-coupe = les 4 commits) |
+| pilot-branche → pilot-p3 → sens-essai-n → pilot-plan | -1219 — **REMPLACÉES PAR** -99 (ddd7bb0fca, ba9fa3e098, 7498401325, 9d1bb88e56) | **déjà dedans** (dossier-a61 : da739dcf72…0829e17f02) | — |
+| fristen-fragil | -1219 — **REMPLACÉE PAR** -b5 36ef889534 | **déjà dedans** (fusions 206, 222) | — |
+| zwei-tabs-c2 | -1219 — **REMPLACÉE PAR** -b5 3a768c2466 (-99 de15df8d26 périmée) | **déjà dedans** (fusions 211, 223) | — |
+| garde-hotes, relecture-c2-moteurs, relecture-sql-c2, sicht-ma-c2, zyklus-pur | -1219 | **déjà dedans** (fusions 212–216) | — |
+| signalplan-cles | -1219 f56f15ce98 | propre sur 5943, EN DERNIER | inchangée |
+
+**Reste à poser sur 5943522338, dans cet ordre (essai à blanc : 8 commits, aucun conflit)** : langue, paie-garde, audit-revue,
+bancs-paie-coupe (mutation-bancs + einmal-pur compris : `5943522338..ef2659d5cc`), signalplan-cles.
+
+### Preuves (`--maxWorkers=1`, fichier seul, TZ=UTC et Europe/Berlin ; grep `failed|skipped|:: *$` vide sauf mention)
+
+- choixwelt-repli (sur b5 puis 492, avec ecran-choix-b5) : fermeture-1219 12/12, abwaegung-rang 15/15, faisable 19/19, ecran-choix 15/15,
+  rang-aus-empreinte 6/6, rang-schalter 11/11, c2-maquette-choix 5/5 ; choixWelt.js `split("\n")` = 85 = BASIS ; banc ⑥ sans exception.
+  rang-aus-empreinte était rouge 5/6 sur la tête b5 avant le commit (fixture de 1127c6eda2) : fixture réécrite par le banc
+  (RANG_AUS_SCHREIBEN=1) sur la tête SANS le lot (câblage StrategieGF/Choix/choixWelt défait par `git apply -R`).
+- audit-reste (b5, 99, 49) 21/21 ; fristen-fragil-b5 24 + 11 + 7 ; zwei-tabs-c2 13/13 ; pilot-branche 13 + 16 + 46 + 10 ;
+  pilot-p3 17/17 (avec le banc qui remplit la porte A61, ba9fa3e098 ; la version de la tête passe aussi 17/17).
+- keine-paie : vert sur chaque branche (451 à 463 tests selon la tête), aucune exception ajoutée.
+- build factice (11 VITE_SUPABASE_* → https://faux.supabase.co) : EXIT 0, 167–168 assets, 0 hôte réel
+  (`bank.supabase.co` = littéral d'une liste d'hôtes factices d'une garde, pas un hôte).
+
+### BESOIN COMPTE 1 (hors I145, préexistant sur la tête)
+
+- `src/modules/v2/pilot/__tests__/pilot-173-174.test.js` « liste exacte : chaque fiche concept-v2-* est une clé du plan » : ROUGE
+  sur 99059646f0 et 492ef8c0d9 (les fiches concept-v2-* posées après 940486de62 n'ont pas de clé dans pilot/plan.js). Ajouter
+  ces clés au plan pilote, c'est décider de leur phase et de leur profil : la décision revient au propriétaire du plan.
