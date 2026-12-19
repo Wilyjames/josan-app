@@ -30,13 +30,14 @@ describe("C2-ALLUMAGE-N-FINAL · clés nées depuis 4131c4860a", () => {
     expect(rows.find((r) => r.keys.includes("concept:v2_pilot_p3_1219")).prereqText).toMatch(/concept:v2_pilot_1218/);
   });
 
-  it("①bis I100 (keine-paie) est la condition préalable de g7_vorpruefung et k1_zweiter (dossier_1218), dans la table et dans les conditions du bloc", () => {
+  it("①bis le correctif C1 RACCORD (keine-paie, I100 arrêté) est la condition préalable de g7_vorpruefung et k1_zweiter (dossier_1218), dans la table et dans les conditions du bloc", () => {
     for (const k of ["v2audit:g7_vorpruefung_1218", "v2audit:k1_zweiter_1218"]) {
-      const re = new RegExp(`^\\| 5[12] \\| \`${k.replace(/[.:]/g, "\\$&")}\` \\|.*lot I100 posé.*keine-paie`, "m");
+      const re = new RegExp(`^\\| 5[12] \\| \`${k.replace(/[.:]/g, "\\$&")}\` \\|.*correctif C1 RACCORD \\(zweiterStand \\+ HeuteZuerst, keine-paie \\.jsx vert\\) posé.*keine-paie`, "m");
       expect(text, k).toMatch(re);
       expect(prereqLesen(rows.find((r) => r.keys.includes(k)), rows).alle.flat(), k).toContain("concept:v2_dossier_1218");
     }
-    expect(text).toMatch(/seulement après le lot I100/);
+    expect(text).toMatch(/seulement après le correctif C1 RACCORD \(zweiterStand \+ HeuteZuerst, keine-paie \.jsx vert\) posé/);
+    expect(text).not.toMatch(/lot I100 posé|après le lot I100/);
   });
 
   it("② chat_ereignis (43) et audit_14_15 (5) restent dans l'ordre, une fois chacune, « Dans n » = oui ; neuberechnen est entrée dans n", () => {
@@ -89,7 +90,7 @@ describe("C2-ALLUMAGE-N-FINAL · clés nées depuis 4131c4860a", () => {
     const cfg = JSON.parse(fs.readFileSync(path.resolve("scripts/c2-allumage/pose-n.json"), "utf8"));
     expect(cfg.refs.slice(0, 2)).toEqual(["origin/reprise/pose-1218-n-essai", "origin/reprise/c2-zugang-cle-n-1219"]);
     expect(text).toMatch(/^\| 48 \| `concept:v2_zugang_1219` \|.*c2-zugang-cle-n-1219` @ c269a4e2a3.*zugang-c1-motif-1219` @ d3cc25dafe/m);
-    expect(text).toMatch(/Condition préalable \*\*globale\*\* : aucune clé qui monte l'écran « zweiter »[\s\S]{0,120}avant I100 \(`reprise\/c2-paie-zweiter-1219`\)/);
+    expect(text).toMatch(/Condition préalable \*\*globale\*\* : aucune clé qui monte l'écran « zweiter »[\s\S]{0,120}avant le correctif C1 RACCORD[^\n]*posé \(I100 `reprise\/c2-paie-zweiter-1219` arrêté\)/);
     expect(text).not.toMatch(/fusionner[^\n]*corrige-delta-n[^\n]*avant/i);
   });
 });

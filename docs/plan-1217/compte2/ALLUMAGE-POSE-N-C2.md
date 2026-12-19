@@ -25,7 +25,7 @@ lit chaque commit par `git cat-file` (aucun checkout). Les fichiers de paie sont
 **Compte (mise à jour C2-ALLUMAGE-N-FINAL I93, pose n essai e19e77461b) : 61 clés `*_1219` dans le code des sources** (58 du
 compte 2, 3 du compte 1 que l'outil voit aussi). Clés c2 nées depuis 4131c4860a : voir « Clés c2 nées depuis 4131c4860a » plus bas.
 - **53 dans l'ordre** (I93 : + n° 53 `concept:v2_pilot_p3_1219`) ; `concept:v2_neuberechnen_1219` (n° 19) est entrée dans la pose n ;
-  41 « Dans n » oui, 12 non. n° 4 seulement avec I94 ; n° 51 et 52 seulement après I100 (décisions COORD 2).
+  41 « Dans n » oui, 12 non. n° 4 seulement avec I94 ; n° 51 et 52 seulement après le correctif C1 RACCORD (zweiterStand + HeuteZuerst, keine-paie .jsx vert) posé (décisions COORD 2 ; I100 arrêté).
 - **10 pas à poser** : 5 + `concept:v2_auftrag_ein_fakt_1219` (projets) + `concept:v2_alarm_vorrang_1219` (doublon de I94) + 3 clés du
   compte 1 (ordre de C, table à part).
 
@@ -102,8 +102,8 @@ Mitarbeiter ; **403** = appel refusé par le serveur ; **perf** = calcul ou char
 | 48 | `concept:v2_zugang_1219` | alle Profile, die schon einen V2-Bildschirm sehen (dieselben Rechte) | — | an | `ansicht/stil.js` et `lage/stil.js` de la base ; octet | non — `reprise/c2-zugang-cle-n-1219` @ c269a4e2a3 (I95, avec `reprise/zugang-c1-motif-1219` @ d3cc25dafe) | aucun : cibles tactiles au téléphone seulement ; MA non ; 403 non ; paie non (I81 : clé arrivée sur c2-integration après I39 ; I93-bis : version clé de I95) |
 | 49 | `concept:v2_banc_croise_1219` | Büro-Profile mit „Ziel suchen“ (Geschäftsführung, Disposition) | — | an | `sucheFuer()` n'appelle pas `zielSucheKreuz` ; octet | non — `reprise/c2-integration-1219` @ 4c34e80f29 | aucun (règle de calcul du jumeau, client seulement) ; MA non ; paie non (I81) |
 | 50 | `concept:v2_perf_1219` | kein eigener Bildschirm — alle Profile mit V2-Verdikten | — | an | `personalPruefen` sans `schnell` ; octet | non — `reprise/c2-integration-1219` @ 4c34e80f29 | **perf** seulement en mieux (même sortie, moins de temps) ; MA non ; paie non (I81) |
-| 51 | `v2audit:g7_vorpruefung_1218` | Büro mit Zwilling-Regler (Geschäftsführung, Disposition) — wer ein Dossier entscheidet | `concept:v2_dossier_1218` (allumage-pose-m 7) ; migration `20261218540200` posée | an | RPC 55000 avant toute lecture ; `entscheiden` comme avant | oui | **serveur** ; clé du compte 1 : même ligne que allumage-pose-n.md **14.12** (C) — A28 ; l'ordre de C fait foi ; **condition préalable (COORD 2) : lot I100 posé** — `keine-paie` rouge sur la pose n e19e77461b (`zweiterStand.js` → `rechte.js` → paie) |
-| 52 | `v2audit:k1_zweiter_1218` | Büro mit Zwilling-Regler (wer stockt / entscheidet, Leitung) | `concept:v2_dossier_1218` (allumage-pose-m 7) ; migration `20261218550000` posée | an | RPC 55000 avant toute lecture ; le client n'appelle rien | oui | **serveur** ; aucun écran (bouton « Zweite Verantwortung » à venir) ; clé du compte 1 : allumage-pose-n.md **14.13** (C) — A28 ; l'ordre de C fait foi ; **condition préalable (COORD 2) : lot I100 posé** — `keine-paie` rouge sur la pose n e19e77461b (`zweiterStand.js` → `rechte.js` → paie) |
+| 51 | `v2audit:g7_vorpruefung_1218` | Büro mit Zwilling-Regler (Geschäftsführung, Disposition) — wer ein Dossier entscheidet | `concept:v2_dossier_1218` (allumage-pose-m 7) ; migration `20261218540200` posée | an | RPC 55000 avant toute lecture ; `entscheiden` comme avant | oui | **serveur** ; clé du compte 1 : même ligne que allumage-pose-n.md **14.12** (C) — A28 ; l'ordre de C fait foi ; **condition préalable (COORD 2) : correctif C1 RACCORD (zweiterStand + HeuteZuerst, keine-paie .jsx vert) posé** (I100 arrêté, zweiterStand pris par C1, A60/RACCORD) — `keine-paie` rouge sur la pose n e19e77461b (`zweiterStand.js` → `rechte.js` → paie) |
+| 52 | `v2audit:k1_zweiter_1218` | Büro mit Zwilling-Regler (wer stockt / entscheidet, Leitung) | `concept:v2_dossier_1218` (allumage-pose-m 7) ; migration `20261218550000` posée | an | RPC 55000 avant toute lecture ; le client n'appelle rien | oui | **serveur** ; aucun écran (bouton « Zweite Verantwortung » à venir) ; clé du compte 1 : allumage-pose-n.md **14.13** (C) — A28 ; l'ordre de C fait foi ; **condition préalable (COORD 2) : correctif C1 RACCORD (zweiterStand + HeuteZuerst, keine-paie .jsx vert) posé** (I100 arrêté, zweiterStand pris par C1, A60/RACCORD) — `keine-paie` rouge sur la pose n e19e77461b (`zweiterStand.js` → `rechte.js` → paie) |
 | 53 | `concept:v2_pilot_p3_1219` | Geschäftsführung, Administrator (Bildschirm „Pilot“, nur lesen) ; andere Profile nichts | `concept:v2_pilot_1218` (allumage-pose-n.md 7) | an | `p3Messung()` rend `null` ; P3 « nicht gemessen → unklar » ; octet | non — `reprise/c2-pilot-p3-1219` @ cc7e048099 (aussi dans `reprise/c2-corrige-delta-n-1219`) | aucun ; lecture seule des verdicts de recette (« im Betrieb nicht gemessen ») ; MA non ; 403 non ; paie non (I93 : clé c2 de I21 vue par l'outil grâce à la source corrige-delta-n) |
 
 Pourquoi cet ordre :
@@ -195,10 +195,10 @@ Bloc 4, sans décision, ajouté par C2-ALLUMAGE-N-FINAL (I93) (n° 53). Seulemen
 concept:v2_pilot_p3_1219
 ```
 
-Conditions (COORD 2, I93) : `concept:v2_audit_12_1219` (bloc 1) **seulement si I94 est fusionnée**, sinon la sauter (AUS) ;
-`v2audit:g7_vorpruefung_1218` et `v2audit:k1_zweiter_1218` (bloc 3) **seulement après le lot I100** (`keine-paie` vert).
+Conditions (COORD 2, I93) : `concept:v2_audit_12_1219` (bloc 1) **seulement si I94 est fusionnée** (I94 acceptée par C1 : POSE-N n° 114), sinon la sauter (AUS) ;
+`v2audit:g7_vorpruefung_1218` et `v2audit:k1_zweiter_1218` (bloc 3) **seulement après le correctif C1 RACCORD (zweiterStand + HeuteZuerst, keine-paie .jsx vert) posé**.
 Condition préalable **globale** : aucune clé qui monte l'écran « zweiter » (`v2audit:k1_zweiter_1218`, `concept:v2_dossier_1218`)
-avant I100 (`reprise/c2-paie-zweiter-1219`).
+avant le correctif C1 RACCORD (zweiterStand + HeuteZuerst, keine-paie .jsx vert) posé (I100 `reprise/c2-paie-zweiter-1219` arrêté).
 
 Forme SQL, une clé à la fois (même forme que `allumage-pose-n.md`), contrôle avant et après par le bloc 0 de ce document :
 
@@ -294,10 +294,10 @@ Le manifeste (`schalterManifest.json`) ne compte pas les clés lues par une cons
 6. (I93) `allumage-pose-n.md` (C, `reprise/plan-1217` @ e1d9ef409c) met en **15.3** `concept:v2_auftrag_ein_fakt_1219` et en
    **15.4** `concept:v2_projekte_deckel_1219` : ce sont des clés de **projets** (« Auftrag geändert », plafond Projekte).
    Lohn/Projekte : manuell, auf Wunsch des Chefs — à retirer de l'ordre, ou à allumer seulement sur demande du Chef.
-7. (I93, COORD 2) n° 4 `concept:v2_audit_12_1219` : seulement avec I94 (`reprise/c2-audit12-gf-1219` @ 9430a45e28) fusionnée ; sinon AUS.
+7. (I93, COORD 2) n° 4 `concept:v2_audit_12_1219` : seulement avec I94 (`reprise/c2-audit12-gf-1219` @ 9430a45e28) fusionnée (acceptée par C1, POSE-N n° 114) ; sinon AUS.
 8. (I93, COORD 2) `keine-paie` rouge sur la pose n e19e77461b (`zweiter/zweiterStand.js` → `lib/rechte.js` → `lohnKontoProfile.js`) :
-   le lot **I100** (`reprise/c2-paie-zweiter-1219`) est la condition préalable **globale** : aucune clé qui monte l'écran « zweiter »
-   (`v2audit:k1_zweiter_1218`, `concept:v2_dossier_1218`) avant I100 (n° 51, 52 ; et 15.1 de C).
+   le **correctif C1 RACCORD (zweiterStand + HeuteZuerst, keine-paie .jsx vert) posé** est la condition préalable **globale** (I100 arrêté : zweiterStand pris par C1, A60/RACCORD) : aucune clé qui monte
+   l'écran « zweiter » (`v2audit:k1_zweiter_1218`, `concept:v2_dossier_1218`) avant lui (n° 51, 52 ; et 15.1 de C).
 9. (I93-bis) n° 48 `concept:v2_zugang_1219` : poser la version clé de I95 `reprise/c2-zugang-cle-n-1219` (c269a4e2a3) avec
    `reprise/zugang-c1-motif-1219` (d3cc25dafe). `reprise/c2-corrige-delta-n-1219` reste utile pour D-1/D-2/D-3, sans sa partie code
    alarm_vorrang ; elle n'est plus une condition d'allumage.
