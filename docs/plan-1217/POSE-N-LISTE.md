@@ -167,7 +167,7 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 153 | terrain-am-datum-1219 (maEcht lit schichtKey/snap de la vraie porte : jour + statut justes ; « (Datum nicht gelesen) » jamais « am — ») — base PROD, hotfix avec #138 + visuel P3 ; requis avant concept:v2_ecran_terrain_1217 | ffc01dad39 — **EN PROD 03:20Z (d6362d262f)** | TERRAIN | am-datum 9/9 chaîne réelle UTC+Berlin, voisins verts |
 | 154 | c-d5-rouges-1219 (D5/D5bis ré-ancrés par script, docs générées ; après #151 : relancer katalog-bauen + vernetzung-bauen) | 93edc60ba5 | C | d5 5/5, d5bis 11/11 |
 | 155 | planspiel-v2-1218 lot ④ Südtor (planspiel:innen_ansicht_1218 + innen_baustelle_1218 AUS ; contient ③ #129) | f486560ad0 | PLANSPIEL | 24/24 UTC+Berlin, sécu 9/9, build 0 hôte |
-| 156 | mz-a53-1219 A53-1 (fix:v2_a53_rueckweg_1219 AUS : lien v2fall:2 échéance+retour, tuile→dossier+période+retour) | 283cdf3072 → **b0cd132dd0** (A53-2 E-9 + migration 20261219540000 zwilling_fakten_lesen +fuer_mich, à appliquer par COORD) | MZ | 7/7 + e9 6/6 UTC+Berlin |
+| 156 | mz-a53-1219 A53-1 (fix:v2_a53_rueckweg_1219 AUS : lien v2fall:2 échéance+retour, tuile→dossier+période+retour) | 283cdf3072 → **c0b0b26225** (A53 complet ; A53-2 E-9 + migration 20261219540000 zwilling_fakten_lesen +fuer_mich, à appliquer par COORD) | MZ | 7/7 + e9 6/6 UTC+Berlin |
 | 157 | v2-warum-essai-1219 (bancs warum remis au vert ; Lot C déjà dans l'essai via 46892ad945 → v2-warum-1218 16b3b8ec31 REMPLACÉE) | 3813b71b64 | C | bancs seuls, warum ×9 verts UTC+Berlin |
 | RÉSERVÉ 158 | planspiel-korrektur-1216 A5 10b1daca95 (PRÊT ~03:40) | — | PLANSPIEL | |
 | 159 | raccord-zeit-doublon-1219 (zeit.test doublon useC2Quellen l.324 retiré ; revue #145 OK) | 357d51b842 | RACCORD | zeit 33/33, audit-10-4 26/26 |
@@ -179,8 +179,8 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 165 | c2-seul-fiches-reste-1219 (3 fiches COMPTE2-1219 corrigées) | 43dace724e | COMPTE 2 | docs, sur 5b7489ad20 |
 | 166 | PATCHS compte 2 (2e lot) : besoins/rouges-tete/01 (P) ; besoins/defauts-c1/01-paie-code-casse (QUELLEN, examen : ne JAMAIS affaiblir la garde paie) ; besoins/saut-m-n 01-02 (COORD, SQL) | — | P / QUELLEN / COORD | |
 | 167 | quellen-a61-eg-pilot-1219 (A61 (2) : V2Pilot → appHatRecht/appMeineProfile par la porte ; 6 bancs c2 complétés) | cead9902aa | QUELLEN | 106 verts UTC+Berlin |
-| 168 | dossier-lecteur-pur-1219 (freigabe1216 + zwillingRegler/stand → lib/schalterKarte, 0 paie) | 7384ec9742 | DOSSIER | lecteur-pur 5/5, 329 bancs |
-| 169 | dossier-a60-zweiter-1219 (A60 : zweiterStand + V2Zweiter à 0 paie, droit injecté ; **keine-paie .js plus aucun rouge**) | 8441930cb9 | DOSSIER | a60 7/7, a32 17/17, 113 bancs |
+| 168 | dossier-lecteur-pur-1219 (freigabe1216 + zwillingRegler/stand → lib/schalterKarte, 0 paie) | 7384ec9742 → dans **15be4f2593** (dossier-a60-a63-essai-1219, sur f6173a5375 : A63+A60+lecteur pur, keine-paie 437/437) | DOSSIER | lecteur-pur 5/5, 329 bancs |
+| 169 | dossier-a60-zweiter-1219 (A60 : zweiterStand + V2Zweiter à 0 paie, droit injecté ; **keine-paie .js plus aucun rouge**) | 8441930cb9 → dans **15be4f2593** | DOSSIER | a60 7/7, a32 17/17, 113 bancs |
 | 170 | terrain-a4-exklusiv-1219 (A4 : trg_42_exklusiv_a4 lit + véhicule, fix:exklusiv_ressource_1219 AUS en base ; migration 20261219510000 + inverse, à appliquer par COORD) | 63f9eb339a | TERRAIN | a4 9/9, ~30 gardes UTC+Berlin ; AN = refus au lieu d'avertissement (annoncer à l'Unterkunft) ; matériel non couvert |
 | À REBASER | v2-warum-1218 → REMPLACÉE par 46892ad945, bancs #157 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
