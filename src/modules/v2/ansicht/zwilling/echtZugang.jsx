@@ -3,7 +3,7 @@
 //  Constat I167b (banc allumage-21 ④) : BueroEcht et StrategieEcht (concept:v2_zwilling_echt_1218) ne sont rendus que par
 //  `Antwort`, dans SzenarienInhalt, derrière kopieGesperrt() (= echte_daten AN) : avec les vraies données, ils sont
 //  INATTEIGNABLES. Ce relais leur donne un accès réel à la place du seul « Szenarien · nicht gelesen ».
-//  `echtZugangDazu(el, { Strategie })` :
+//  `echtZugangDazu(el, { Strategie, Buero })` :
 //   · clé AUS, ou concept:v2_zwilling_echt_1218 AUS, ou echte_daten AUS, ou compte hors bureau (Mitarbeiter, profil absent) :
 //     rend `el` LUI-MÊME (même objet : l'app est identique à l'octet) ;
 //   · sinon : `el` (« Szenarien · nicht gelesen ») PUIS deux questions réelles — « Wer fehlt im Büro? » (BueroEcht, lecture
