@@ -59,6 +59,18 @@ describe("② echte AN + ziel_echt AN, plan réel PAS chargé", () => {
     const html = steuerung();
     expect(html).not.toMatch(SPUR);
   });
+  // Repris du banc de compte 2 (I158f/02, steuerung-ziel-echt-10-6) : relais vide → le bloc RÉEL est là et dit « nicht gelesen »,
+  // sans aucun chiffre (ni « n Std. », ni valeur de l'exercice : « A, B und C », « S1 fällt aus », « 48 Std. »).
+  it.each(["chefin", "einsatzleiter"])("%s : bloc réel, « nicht gelesen », aucun chiffre", (p) => {
+    alsProfil(p); karte({ echt: true, ziel: true });
+    const b = block(steuerung());
+    expect(b).not.toBeNull();
+    expect(b).toContain("data-v2-ziel-echt");
+    const text = b.replace(/<[^>]+>/g, " ");
+    expect(text).toMatch(/[Nn]icht gelesen/);
+    expect(text).not.toMatch(/\d+(,\d+)? Std\./);
+    for (const k of ["A, B und C vollständig besetzen", "S1 fällt aus", "48 Std."]) expect(text).not.toContain(k);
+  });
 });
 
 describe("③ echte AN + ziel_echt AUS : pas de bloc", () => {
