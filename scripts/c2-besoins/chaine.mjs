@@ -1,0 +1,88 @@
+#!/usr/bin/env node
+// scripts/c2-besoins/chaine.mjs — C2-INDEX-BESOINS-3 (lot I130c, compte 2), 19.12.2026.
+//
+// Prouve la CHAÎNE des patchs ouverts sur la pose n, dans leur ordre, dans un ARBRE JETABLE (worktree détaché, jamais poussé).
+//   node scripts/c2-besoins/chaine.mjs <worktree> <tête>
+// Arbre 1 : la tête, puis chaque patch de CHAINE dans l'ordre : `git apply --check` → apply ; sinon `-R --check` (déjà posé) ;
+// sinon `--3way` ; sinon conflit (arbre remis propre). Un commit local par patch (identité COMPTE2, jamais poussé).
+// Arbre 2 (au-dessus) : les fusions de branches, puis les patchs qui en dépendent (BRANCHES).
+// Fin : les générés régénérés par LEURS scripts (fichenIndex, schalterManifest), un commit si diff.
+// Ne touche ni prod ni staging ; ne lit aucun fichier de paie (le chemin seul suffit à refuser).
+import { execFileSync, spawnSync } from "node:child_process";
+import { writeFileSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+process.env.C2_INDEX_IMPORT = "1";
+const { PATCHS, recenser } = await import("./index.mjs");
+const [WT, TETE] = process.argv.slice(2);
+if (!WT || !TETE) { console.error("usage : chaine.mjs <worktree> <tête>"); process.exit(2); }
+const PAIE = [/(^|\/)lohn[^/]*$/i, /(^|\/)lohnsaetze/i, /^src\/lib\/lohn/i, /^src\/modules\/lohn\//i, /AbwesenheitenView\.jsx$/,
+  /^src\/lib\/woche\.js$/, /vertretungQuelle\.js$/, /lohnPruefung\.js$/, /maLohnSicht\.js$/, /^docs\/schalter\/lohn-/];
+
+// L'ordre de la colonne « ordre de pose sur n », après les remplacements prouvés (I130, I130c) : un id par ligne.
+// Hors chaîne sur 492ef8c0d9 (I130c) : SANS OBJET (banc vert sur la tête nue) rt-01, dc-01, ct-01, lbg-01, af-01, af-02,
+// fc-01/02/03 ; À REBASER par le lot d'origine : lg2-01 (chunk-plan.mjs, après VITESSE 4 MZ 1629017257), kpj-01 et pnl-01 (I135).
+export const CHAINE = ["ls-p1", "ls-p1g", "ls-p5nc", "ls-p4n", "ls-p7", "gc-01", "n2-02", "n2-02bc", "rpp-03",
+  "fp-00", "fp-01", "fp-02", "fp-03", "ap-01", "ap-03", "rt2-01", "rn-01", "rn-02c", "sm-01", "sm-02",
+  "ap-05s", "fr-01c", "fr-03", "ap-05oc", "af-03", "a104-01"];
+// fp-02 : --exclude des 5 fiches que C1 a déjà complétées (I130 §2).
+const EXCLUDE = { "fp-02": ["concept-v2-audit-10-4-1219.md", "concept-v2-audit-18-20-1219.md", "concept-v2-maxalter-1219.md",
+  "concept-v2-population-1219.md", "concept-v2-ressource-rueckkehr-1219.md"].map((f) => `docs/schalter/${f}`) };
+// Arbre 2 : [branche à fusionner (ou null), patchs qui en dépendent].
+export const BRANCHES = [["reprise/c2-int-montages-1219", ["rpn-01m"]], ["reprise/c2-seul-zyklus-traeger-1219", ["ae-01b"]],
+  ["reprise/c2-seul-a54-appelants-1219", ["a54-01", "a54-02"]], ["reprise/c2-seul-a06-6-1219", ["a54-03"]],
+  ["reprise/c2-seul-appelants-a-1219b", ["aa-01"]], ["reprise/c2-int-fristen-fragil-1219b", ["ff-01"]]];
+
+const GENERES = { "src/modules/zwillingRegler/leitstand/fichenIndex.json": "scripts/zwilling-fichen-index.mjs",
+  "src/modules/zwillingRegler/messung/schalterManifest.json": "scripts/messung-schalter-manifest.mjs" };
+const g = (args, o = {}) => spawnSync("git", ["-C", WT, ...args], { encoding: "utf8", maxBuffer: 1 << 28, ...o });
+const versions = recenser();
+const tmp = mkdtempSync(join(tmpdir(), "c2-chaine-"));
+const commit = (msg) => g(["-c", "user.name=COMPTE2", "-c", "user.email=compte2@bus", "commit", "-q", "-m", msg]);
+const propre = () => { g(["reset", "-q", "--hard"]); g(["clean", "-qfd", "-e", "node_modules"]); };
+
+function poser(id) {
+  const p = PATCHS.find((x) => x.id === id);
+  if (!p) return "inconnu";
+  const v = versions.get(`docs/plan-1217/compte2/${p.chemin}`);
+  if (!v) return "absent du recensement";
+  const texte = execFileSync("git", ["cat-file", "blob", v.blob], { encoding: "utf8", maxBuffer: 1 << 28 });
+  const chemins = [...texte.matchAll(/^diff --git a\/(\S+) b\/(\S+)$/gm)].map((m) => m[2]);
+  if (chemins.some((c) => PAIE.some((re) => re.test(c)))) return "DÉFAUT (vise la paie)";
+  const f = join(tmp, `${id}.patch`); writeFileSync(f, texte);
+  const ex = (EXCLUDE[id] || []).flatMap((e) => ["--exclude", e]);
+  let r;
+  if (g(["apply", "--check", ...ex, f]).status === 0) { g(["apply", "--index", ...ex, f]); r = "posé"; }
+  else if (g(["apply", "-R", "--check", ...ex, f]).status === 0) return "sans objet (déjà posé)";
+  else if ((r = g(["apply", "--3way", "--index", ...ex, f])).status === 0) { r = "posé (3way)"; }
+  else { const e = (r.stderr || "").split("\n").filter((l) => /^error: patch failed|conflict|CONFLICT/i.test(l)).slice(0, 3).join(" ; "); propre(); return `CONFLIT — ${e}`; }
+  if (g(["diff", "--cached", "--quiet"]).status === 0) return `${r} (vide)`;
+  commit(`chaîne I130c : ${id}`);
+  return r;
+}
+
+g(["checkout", "-q", "--detach", TETE]); propre();
+const lignes = [];
+for (const id of CHAINE) lignes.push(["1", id, poser(id)]);
+const arbre1 = g(["rev-parse", "--short=10", "HEAD"]).stdout.trim();
+for (const [b, ids] of BRANCHES) {
+  let etat = "déjà dans la tête";
+  if (b && g(["merge-base", "--is-ancestor", `origin/${b}`, "HEAD"]).status !== 0) {
+    const m = g(["-c", "user.name=COMPTE2", "-c", "user.email=compte2@bus", "merge", "--no-edit", "-q", `origin/${b}`]);
+    const u = m.status !== 0 ? g(["diff", "--name-only", "--diff-filter=U"]).stdout.trim().split("\n").filter(Boolean) : [];
+    if (u.length && u.every((f) => GENERES[f])) {   // conflit sur des générés seulement : leur script les refait (jamais à la main)
+      for (const f of u) { g(["checkout", "--ours", "--", f]); spawnSync("node", [GENERES[f]], { cwd: WT, encoding: "utf8" }); g(["add", "--", f]); }
+      commit(`chaîne I130c : fusion ${b} (générés refaits par leur script : ${u.join(", ")})`); etat = `fusionnée (générés refaits : ${u.join(", ")})`;
+    } else if (m.status !== 0) { g(["merge", "--abort"]); propre(); etat = `FUSION EN CONFLIT — ${u.join(", ")}`; }
+    else etat = "fusionnée";
+  }
+  lignes.push(["2", `fusion ${b}`, etat]);
+  for (const id of ids) lignes.push(["2", id, etat.startsWith("FUSION") ? "non essayé (fusion en conflit)" : poser(id)]);
+}
+for (const s of ["scripts/zwilling-fichen-index.mjs", "scripts/messung-schalter-manifest.mjs"]) spawnSync("node", [s], { cwd: WT, encoding: "utf8" });
+const gen = g(["status", "--porcelain"]).stdout.trim();
+if (gen) { g(["add", "-u"]); commit("chaîne I130c : générés régénérés par leurs scripts"); }
+lignes.push(["fin", "générés (fichenIndex, schalterManifest)", gen ? `régénérés : ${gen.split("\n").length} fichier(s)` : "0 diff"]);
+console.log(`| arbre | étape | résultat |\n|---|---|---|\n${lignes.map((l) => `| ${l.join(" | ")} |`).join("\n")}`);
+console.log(`\narbre 1 @ ${arbre1} ; arbre 2 @ ${g(["rev-parse", "--short=10", "HEAD"]).stdout.trim()} ; tête ${TETE}`);
