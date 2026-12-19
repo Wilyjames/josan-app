@@ -1,0 +1,69 @@
+diff --git a/src/modules/planspiel1215/host/__tests__/innen-parallel-p5n-1219.test.jsx b/src/modules/planspiel1215/host/__tests__/innen-parallel-p5n-1219.test.jsx
+new file mode 100644
+index 0000000000..8ee2068724
+--- /dev/null
++++ b/src/modules/planspiel1215/host/__tests__/innen-parallel-p5n-1219.test.jsx
+@@ -0,0 +1,27 @@
++// ============================================================
++//  C2-PATCHS-LANGSAM P5n (19.12, rebasé I130c sur 492ef8c0d9) — la vue d'un intérieur part AVEC son lecteur :
++//   ① moteur.lesen(id) d'un domaine AN → ansichtLaden(domaene) appelé pendant la lecture (avant : seulement à l'affichage) ;
++//   ② domaine AUS → rien de chargé (comme avant).
++//  DONNÉES INVENTÉES.
++// ============================================================
++import { describe, it, expect, vi } from "vitest";
++
++const { innenMotorBauen } = await import("../innenMotor.jsx");
++const ZUORDNUNG = (await import("../../lesen/innen/zuordnung.gen.json")).default;
++const E = ZUORDNUNG.elemente;
++const id = Object.keys(E).find((k) => E[k] && E[k].domaene && !["zentrale", "quartiere", "ablauf"].includes(E[k].domaene));
++
++describe("P5n : la vue part avec son lecteur", () => {
++  it("① domaine AN : ansichtLaden appelé pendant la lecture", async () => {
++    const ansichtLaden = vi.fn(async () => () => null);
++    const m = innenMotorBauen({ app: { _innenQ: {} }, profil: "chef", heute: "2026-12-14", ansichtLaden, an: () => true });
++    try { await m.lesen(id); } catch { /* la lecture peut échouer sans sources : seul l'appel compte */ }
++    expect(ansichtLaden).toHaveBeenCalledWith(E[id].domaene);
++  });
++  it("② tout AUS : rien de chargé", async () => {
++    const ansichtLaden = vi.fn(async () => () => null);
++    const m = innenMotorBauen({ app: { _innenQ: {} }, profil: "chef", heute: "2026-12-14", ansichtLaden, an: () => false });
++    try { await m.lesen(id); } catch { /* idem */ }
++    expect(ansichtLaden).not.toHaveBeenCalled();
++  });
++});
+diff --git a/src/modules/planspiel1215/host/appDaten.jsx b/src/modules/planspiel1215/host/appDaten.jsx
+index 7006453dc3..9b446d5089 100644
+--- a/src/modules/planspiel1215/host/appDaten.jsx
++++ b/src/modules/planspiel1215/host/appDaten.jsx
+@@ -138,6 +138,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
+     app._innenQ = innenQuellen(q, { stammdatenMitarbeiter: st.mitarbeiter || null, baustellenNamen: st.carnet || null });
+     app._innenMinute = Math.floor(Date.now() / 60000);   // MONTAGES · QUELLEN : la minute de cette lecture, celle des tampons (jamais inventée)
+     app.innen = innenMotorBauen({ app, profil, heute, ansichtLaden: innenAnsichtLaden });
++    import("./innenAnsichten.js").catch(() => { /* C2-PATCHS-LANGSAM P5 : la table des vues (≈ 1 Ko) prête avant le premier clic */ });
+     if (app._innenSchicht) app.innen.neu();
+   }  if (listeAn(schalterAn) && typeof document !== "undefined") { const s = document.querySelector(".ps1215"); if (app._liste && !app._liste.el.isConnected) { app._liste.abbauen(); app._liste = null; } if (s && s.parentNode && !app._liste) import("../liste/schicht.js").then((m) => { if (!app._liste && s.isConnected) app._liste = m.listeSchichtSetzen(s.parentNode, { profil, stadt: s }); }, () => {}); }   // H6 LISTE 1218 (planspiel:liste_1218, AUS : rien n'est chargé ni posé) : la bascule Karte | Liste devant la ville ; un onglet refermé démonte l'ancienne couche
+   // ZEIT 1218 (planspiel:zeit_1218, avec zwilling:q6_konzept_1213 ; AUS : rien n'est chargé ni posé) : le Zeitregler du Leitstand
+diff --git a/src/modules/planspiel1215/host/innenMotor.jsx b/src/modules/planspiel1215/host/innenMotor.jsx
+index 4f7ca91c66..81e23d5d3e 100644
+--- a/src/modules/planspiel1215/host/innenMotor.jsx
++++ b/src/modules/planspiel1215/host/innenMotor.jsx
+@@ -10,7 +10,7 @@
+ // ============================================================
+ import React from "react";
+ import { createRoot } from "react-dom/client";
+-import { INNEN_SCHALTER, INNEN_MODULE, innenWas, innenLesen, innenMotorAn, innenDomaeneAn } from "./innen.js";
++import { INNEN_SCHALTER, INNEN_MODULE, innenWas, innenLesen, innenMotorAn, innenDomaeneAn, innenEintrag } from "./innen.js";
+ import { InnenSchicht } from "./innenSchicht.jsx";
+ import { ansichtenVon } from "../../../lib/roles.js";
+ // MONTAGES 1218 (host/montagen.js) : la Zentrale E6, les Quartiere E5, le tampon QUELLEN — chacun sous sa clé (AUS : rien)
+@@ -141,6 +141,10 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
+     // ABLÄUFE 1218 : clé AUS, un lien « ablauf:<id> » (Signale, gehoert_zu) suit le chemin d'hier — rien ne s'ouvre, à l'octet
+     if (r && typeof r === "object" && r.domaene === "ablauf" && typeof ref === "string" && !innenDomaeneAn("ablauf", an)) r = ref.trim();
+     if (typeof r === "string") { const w = was(r); if (w && w.art === "kein") return { art: "kein", id: r, text: w.text }; r = w && w.art === "innen" ? w.ref : r; }
++    // C2-PATCHS-LANGSAM P5 (19.12) : la vue du domaine part EN MÊME TEMPS que son lecteur (avant : lecteur, puis vue — un aller-retour de
++    // plus) ; seulement un domaine dont la clé est AN (AUS : rien de chargé, comme avant). La couche la reprend du cache des modules.
++    let d; try { d = r && typeof r === "object" ? r.domaene : typeof r === "string" ? (innenEintrag(r) || {}).domaene : null; } catch { d = null; }
++    if (d && typeof ansichtLaden === "function" && innenDomaeneAn(d, an || undefined)) { try { Promise.resolve(ansichtLaden(d)).catch(() => {}); } catch { /* chargée par la couche */ } }
+     // ABLÄUFE 1218 : un Ablauf lit à l'ouverture les lectures brutes du Steuerpult (pultRohLesen : Stufen, Autopilot, Aufträge,
+     // Netz-Verlauf ; chacune peut tomber seule → « nicht gelesen ») ; hors « Jetzt » (ZEIT), rien de ce qui n'est lu QUE pour
+     // maintenant n'est passé (CV:937). Clé AUS : innenLesen rend « aus » sans rien lire.

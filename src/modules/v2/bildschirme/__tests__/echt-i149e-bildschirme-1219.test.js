@@ -165,9 +165,29 @@ describe("concept 2.5 · inventaires comparés par identifiants — vraies donn�
   });
 });
 
-describe("constat du relais (anschluss/schalter.js) : lecteur sans réponse → Kopie marquée echt: false", () => {
-  it("datenWahl rend la Kopie avec echt: false et « Echte Daten nicht gelesen » (le moteur, lui, n'y retombe pas)", () => {
+// I160b (P-55, aligné sur le HOTFIX7 de C1, 2f742e3f78 / 4827b151a4) : clé echte_daten AN + lecteur en échec → daten null,
+// « Echte Daten nicht gelesen », JAMAIS la Kopie. Avant : la Kopie marquée echt:false (comportement d'hier, retiré par C1).
+const ohneKopie = (w) => w.echt === false && /^Echte Daten nicht gelesen/.test(w.grund || "") && w.daten === null;
+describe("constat du relais (anschluss/schalter.js) : lecteur sans réponse → « nicht gelesen », jamais la Kopie (HOTFIX7)", () => {
+  it("datenWahl, lecteur null : daten null, echt: false, « Echte Daten nicht gelesen » — pas la Kopie", () => {
     const w = datenWahl({ fiktiv: () => KOPIE_ABL, echt: () => null });
-    expect([w.echt, w.grund, w.daten === KOPIE_ABL]).toEqual([false, "Echte Daten nicht gelesen", true]);
+    expect([w.echt, w.grund, w.daten === KOPIE_ABL, w.daten]).toEqual([false, "Echte Daten nicht gelesen", false, null]);
+    expect(ohneKopie(w)).toBe(true);
+  });
+  it("datenWahl, lecteur qui lève : daten null, la raison avec le message — pas la Kopie", () => {
+    const w = datenWahl({ fiktiv: () => KOPIE_ABL, echt: () => { throw new Error("weg"); } });
+    expect([w.echt, w.grund, w.daten]).toEqual([false, "Echte Daten nicht gelesen: weg", null]);
+    expect(ohneKopie(w)).toBe(true);
+  });
+  it("clé AUS : la Kopie, le lecteur jamais appelé (inchangé)", () => {
+    karte({ [V2_BILDSCHIRME]: "an" });
+    let n = 0;
+    const w = datenWahl({ fiktiv: () => KOPIE_ABL, echt: () => { n += 1; return null; } });
+    expect([w.daten === KOPIE_ABL, w.echt, w.grund, n]).toEqual([true, false, null, 0]);
+  });
+  it("contre-épreuve : le relais d'hier (Kopie rendue sur échec) est ROUGE pour cette règle", () => {
+    const gestern = ({ fiktiv, echt }) => { try { const d = echt(); return d == null ? { daten: fiktiv(), echt: false, grund: "Echte Daten nicht gelesen" } : { daten: d, echt: true, grund: null }; } catch (e) { return { daten: fiktiv(), echt: false, grund: `Echte Daten nicht gelesen: ${e.message}` }; } };
+    expect(ohneKopie(gestern({ fiktiv: () => KOPIE_ABL, echt: () => null }))).toBe(false);
+    expect(ohneKopie(gestern({ fiktiv: () => KOPIE_ABL, echt: () => { throw new Error("weg"); } }))).toBe(false);
   });
 });
