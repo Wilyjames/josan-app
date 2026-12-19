@@ -49,6 +49,10 @@ export const REITER = Object.freeze(["was", "passiert", "stellen", "wenn"]);
 export const GROESSEN = Object.freeze([["1440", 1440, 900], ["390", 390, 760]]);
 const GR = GROESSEN;
 // mots interdits dans ce qui se lit (repris tel quel de plan-pruefen.cjs) ; ce qui ressemble à du code
+// ROUGES 19.12 (COORD) : une phrase de Probe qui dit que la Steuerung n'a pas pu être lue n'est PAS une Probe réussie (faux vert).
+export const PROBE_KAPUTT = "nicht geladen|konnte nicht";
+/** La phrase d'une Probe : « kaputt » (rien n'a pu être essayé), « nein » (refus nommé), sinon « ok ». */
+export function probeSatzUrteil(t) { const x = String(t || ""); if (new RegExp(PROBE_KAPUTT, "i").test(x)) return "kaputt"; if (/nicht gespeichert|nicht möglich|Bitte/i.test(x) && !/nichts wird gespeichert/.test(x)) return "nein"; return "ok"; }
 export const VERBOTEN = "\\b(Glied(?:er|ern|s)?|Totzeit|Lücke|Regelkreis|Engpass|Quelle|Soll|Median|Beobachter)\\b";
 export const CODE = "[a-zäöü][a-zäöü0-9]*(?:_[a-zäöü0-9]+)+|\\b[A-Z]{2,}(?:_[A-Z0-9]+)+\\b|\\b[a-z]{3,}:[a-z][a-z_0-9#.*]+|\\.(?:jsx?|mjs|sql)\\b";
 
@@ -127,12 +131,12 @@ const WAECHTER = `(() => { const Z = window.__PR;
   const A = window.PL_APP; if (A && A.einstellen && !A.einstellen.__pr) { A.einstellen.ja = async (k, v) => { Z.ja.push([k, v]); return { ok: false, satz: "Prüfstand: nicht gespeichert." }; }; A.einstellen.__pr = true; }
   return { speicher: !!(st && st.__pr), ja: !!(A && A.einstellen && A.einstellen.__pr) }; })()`;
 
-const vorspann = (vq, cq) => `window.__B = (() => { const VERB = new RegExp(${JSON.stringify(vq)}), CODE = new RegExp(${JSON.stringify(cq)}, "g");
+export const vorspann = (vq, cq) => `window.__B = (() => { const VERB = new RegExp(${JSON.stringify(vq)}), CODE = new RegExp(${JSON.stringify(cq)}, "g"); const probeUrteil = ${probeSatzUrteil.toString().replace("PROBE_KAPUTT", JSON.stringify(PROBE_KAPUTT))};
   const erlaubt = (t) => String(t || "").replace(/(Der|Den|den|der|Im|im|zum|Zum) Regelkreis(?: ansehen)?/g, "").replace(/› Regelkreis[^\\n]*/g, "");
   const schlecht = (t) => { const s = erlaubt(t); const out = []; const m = VERB.exec(s); if (m) out.push("mot: " + m[0] + " … " + s.slice(Math.max(0, m.index - 30), m.index + 40).replace(/\\s+/g, " ")); const h = /\\d\\s?h\\b/.exec(s); if (h) out.push("h: " + s.slice(Math.max(0, h.index - 20), h.index + 12).replace(/\\s+/g, " ")); return out; };
   const code = (t) => { const s = String(t || ""); const m = s.match(CODE); return m ? [...new Set(m)].slice(0, 3).map((x) => "code: " + x + " … " + s.slice(Math.max(0, s.indexOf(x) - 30), s.indexOf(x) + 50).replace(/\\s+/g, " ")) : []; };
   const kaputt = (t) => /undefined|\\bNaN\\b|\\[object |\\bnull\\b/.test(String(t || ""));
-  return { schlecht, code, kaputt }; })();`;
+  return { schlecht, code, kaputt, probeUrteil }; })();`;
 
 // ---------- la ville et la page (repris de plan-pruefen.cjs « stadt », sans « Ich bin ») ----------
 async function stadt(page) {
@@ -264,7 +268,7 @@ async function stellenO5(page) {
         if (grund) { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; set.call(grund, "Prüfstand: nur eine Probe, nichts speichern."); grund.dispatchEvent(new Event("input", { bubbles: true })); }
         await warte(20); const pk = await bis(() => { const x = bl.querySelector("[data-einstellen] [data-probe]"); return x && !x.disabled ? x : null; }, 8);
         if (!pk) { aus.ohneProbe.push(`${k}@${o.id}`); aus.ohneProbeWarum[`${k}@${o.id}`] = (() => { if (/Die Auswahl kommt aus den Daten des Tages/.test(det.innerText || "")) return "daten"; const g = det.querySelector('[role="group"][aria-label="Auswahl"]'), rest = g ? [...g.querySelectorAll("button")].filter((x) => x.getAttribute("aria-pressed") !== "true") : []; return rest.length && rest.every((x) => x.disabled && x.title === "Gesperrt") ? "schloss" : ""; })(); } else { aus.probiert += 1; klick(pk); const satz = await bis(() => bl.querySelector("[data-einstellen] [data-probe-satz]"), 160);
-          if (!satz) aus.ohneBlock.push(`sans phrase de Probe ${k}@${o.id}`); else { aus.probeOffen += 1; const t = satz.innerText; if (/nicht gespeichert|nicht möglich|Bitte/i.test(t) && !/nichts wird gespeichert/.test(t)) aus.probeNein += 1; else aus.probeOk += 1;
+          if (!satz) aus.ohneBlock.push(`sans phrase de Probe ${k}@${o.id}`); else { aus.probeOffen += 1; const t = satz.innerText, u = __B.probeUrteil(t); if (u === "kaputt") aus.ohneBlock.push(`Probe ohne Steuerung (« ${t.replace(/\s+/g, " ").slice(0, 60)} ») ${k}@${o.id}`); else if (u === "nein") aus.probeNein += 1; else aus.probeOk += 1;
             if (__B.kaputt(t)) aus.kaputt.push(`essai ${k}`); __B.schlecht(t).forEach((x) => aus.worte.push(`essai ${k} ${x}`)); __B.code(t).forEach((x) => aus.code.push(`essai ${k} ${x}`)); } }
         if (bl.querySelector("[data-einstellen] [data-bestaetigen]")) aus.ohneBlock.push(`dialogue « Ja » ouvert sans clic ${k}`);
         const zurueck = [...bl.querySelectorAll("[data-einstellen] button")].find((x) => /Alle Einstellungen/.test(x.textContent)); if (zurueck) { klick(zurueck); aus.verworfen += 1; await bis(() => !bl.querySelector("[data-einstellen][data-key]")); } } }
