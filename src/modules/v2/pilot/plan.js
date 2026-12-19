@@ -37,6 +37,7 @@ const MITARBEITER = Object.freeze([]);                          // nur Mitarbeit
 export const MANUELL = Object.freeze([
   Object.freeze({ key: "concept:v2_auftrag_ein_fakt_1219", warum: "Auftrag geändert: ein Fakt mit dem Server (A17) — Projekte manuell" }),
   Object.freeze({ key: "concept:v2_projekte_deckel_1219", warum: "Zulässigkeit: höchstens 2 Projekte (A14) — Projekte manuell" }),
+  Object.freeze({ key: "concept:v2_rechnungen_echt_1219", warum: "Zahlungen und Rechnungen (R25, Geld) — Projekte manuell, schaltet sich nicht automatisch ein (COORD 19.12, A22)" }),
 ]);
 
 /** Les cinq phases du concept 17.3, dans l'ordre. `weiter` = le critère de poursuite, mot pour mot traduit. */
