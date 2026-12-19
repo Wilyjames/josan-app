@@ -43,3 +43,11 @@ Paie : aucun fichier de paie dans ces commits (vérifié par chemin, sans les ou
 - REMPLACÉE : c2-stil-cle → c2-zugang-cle-n c269a4e2a3 ; c2-reprise-mutation-bancs → c2-integration.
 - ABANDONNÉE : c2-essai-n-plus, c2-essai-n-plus-2, c2-recette-n-plus, c2-relecture-delta-n (essais arrêtés).
 - DOCS/BANC SEUL : 46 branches (patchs pour C1, rapports, outils scripts/c2-*). Leurs patchs sont dans INDEX-BESOINS-C1, avec l'ordre de pose sur n.
+
+## C2-B (I116b) — commits à ajouter (hors c2-integration, absents de §2) — détail : compte2/C2-B-CONTRE-VERIF.md
+
+| branche | commits (ordre) | fichiers | dépendances | conflits prévus sur n 5b7489ad20 |
+|---|---|---|---|---|
+| c2-zugang-c1-1219 | 2d20470384 df2bd606d5 puis 3f90aad9e1 b663d4fc7a c6ed9a0a3b | ansicht/zugangc1/** (ZugangC1Stil.jsx, schalter.js), V2Dossier.jsx, lage/V2LageVoll.jsx, Teile.jsx | après c2-zugang-cle-n c269a4e2a3 | V2LageVoll.jsx, V2Dossier.jsx, fichenIndex/schalterManifest (régénérer) ; résolution : c2-stil-cle 3c916207e1 fusion-zugang-c1-resolution.diff |
+| c2-rouges-pose-n-1219 | 293dc7cde2 1b0bcb74f4 8642a057a3 73c87d6e8e 1e0ce3c49a (+ dddd250cef 882827996b 85864e4dd9 déjà en §2) | v2/pilot/plan.js, bancs pilot-173-174, warum-fahrten-1218, maxalter-band ; docs t12 | après c2-integration (plan.js : clés c2) | pilot/plan.js avec c2-rouges-base ef0ec17eb0 et c2-zugang-cle-n ; ne PAS prendre 267d11c030/49f4fda782 |
+| c2-sens-essai-n-1219 | 5bfcb903e3 97cf805a8b (+ 8af77792f2 déjà en §2) | v2/neubewertung/neuBewertung168.js, v2/pilot/p3Messung.js, bancs neuberechnen, doublon-strategie | après c2-pilot-p3 cc7e048099 et c2-integration | architektur-16-1-2, pilot-p3-1219 (bancs), p3Messung.js |
