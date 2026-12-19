@@ -8,7 +8,10 @@ texte interne, « 0 » nu, erreurs de page, hôtes étrangers. Verdict = défaut
 | clé | verdict | base mesurée | correctif de forme (sans clé) | branche |
 |---|---|---|---|---|
 | planspiel:jumeau_live_1218 | VERT | 14a187a933 (prod 3da90656fb + VISUEL) ; 40 états, 0 erreur, 0 hôte étranger | icône d'état du bandeau live (▲●■○) 10 px qui déborde → `.pl-live i` ≥ .75rem, line-height 1 (plan-app.css, avant DESIGN PREMIUM) ; 2 relevés restants de la famille AUS (étiquette « 3 » au bord sur g3 @414, « 8 » bed.gleis / « Der Mitarbeiter » 6 px² @390) | reprise/planspiel3-cles-1219 @ 1d431e5943 |
-| planspiel:innen_* (intérieurs) + fix:planspiel_null_1218 | forme corrigée ; verdict après tournée complète | 05c243159a (essai, #274 KRUMEL) | p3a-gitter hors écran 246 → 0 ; chevauchement pi-t/pi-k 112 → 0 (stil.js seul) ; AUS identique 64/64 | reprise/planspiel3-innen-form-1219 @ e6c90d0126 |
+| planspiel:innen_* (intérieurs) + fix:planspiel_null_1218 + **fix:planspiel_innen_form_1219** (clé neuve, AUS) | VERT avec la clé de forme AN ; tournée complète 680 vues : 0 débordement, 0 chevauchement pi-*/p3a-* | 05c243159a (essai, #274 KRUMEL) | stil.js seul, sous la clé : p3a-gitter hors écran 246 → 0 ; chevauchement pi-t/pi-k 112 → 0 ; clé AUS = feuille octet pour octet (test innen-form-1219), intérieurs AN + clé AUS = base 136/136 | reprise/planspiel3-innen-form-1219 @ cef25bafec |
 
 Restent hors forme (à PLANSPIEL-2 après son PRÊT) : lignes « intern » des intérieurs (grille de relations, pi-zeile, pi-links ;
 « läuft im Code », « (Innen) ↗ »). Les « 0 » de la grille Austausch sont des comptes LUS (sinon « nicht gelesen ») : pas un défaut.
+
+Ordre d'allumage (intérieurs) : planspiel:innen_ansicht_1218 + innen_<domaine> → fix:planspiel_null_1218 → fix:planspiel_innen_form_1219.
+« 0 Gesten » de l'intérieur Ablauf : `gesten: []` en dur dans lesen/innen/ablauf.js:233 (et :103) → ROUGES/PLANSPIEL-2.
