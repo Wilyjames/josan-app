@@ -79,7 +79,7 @@ describe("concept F14 · Stammdaten-Qualität · moteur", () => {
     expect(r1.familien.map((f) => [f.quelle, f.offen])).toEqual([[NICHT_GELESEN, null], [NICHT_GELESEN, null], ["gelesen", 2], [NICHT_GELESEN, null]]);
     expect(r1.vollstaendigGelesen).toBe(false);
     expect(kopfSatz(r1)).toBe("2 Angaben vom Büro zu erfassen · nicht gelesen: Qualifikationen, Führerschein-Klassen, Mindestbestand Material");
-    expect(kopfSatz(stammQualitaet({}))).toContain("0 Angaben vom Büro zu erfassen · nicht gelesen:");
+    expect(kopfSatz(stammQualitaet({}))).toBe("Stammdaten: nicht gelesen (Qualifikationen, Führerschein-Klassen, Fahrzeug-Typen, Mindestbestand Material)");   // I24 B-S1 : rien de lu → aucun « 0 »
   });
   it("tout complet et lu → « vollständig »", () => {
     const r2 = stammQualitaet({ sd: { mitarbeiter: [] }, qualis: [], fuhrpark: { fahrzeuge: [], fuehrerscheine: {} }, material: [], heute: HEUTE });

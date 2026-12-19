@@ -5,8 +5,7 @@
 //  une seule fois, puis rendu tel quel : même composant, mêmes props, même `vorladen` → même DOM.
 //  Porte vide → rien (null), comme un écran non chargé.
 // ============================================================
-import { createElement } from "react";
-import { appTorTeil } from "./appTor.js";
+import { appTorTeil } from "./appTor.js";   // kern : aucun paquet — createElement est déposé par FaulerBildschirm.jsx (même React que l'app), comme faul
 
 export function appFaul(lade, opts) {
   let K = null;
@@ -14,7 +13,7 @@ export function appFaul(lade, opts) {
     if (!K) { const f = appTorTeil("faul"); K = typeof f === "function" ? f(lade, opts) : null; }
     return K;
   };
-  const F = (props) => { const X = k(); return X ? createElement(X, props) : null; };
+  const F = (props) => { const X = k(); const h = appTorTeil("h"); return X && typeof h === "function" ? h(X, props) : null; };
   F.vorladen = () => { const X = k(); return X && typeof X.vorladen === "function" ? X.vorladen() : Promise.resolve(null); };
   return F;
 }

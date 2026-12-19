@@ -13,8 +13,9 @@ import { echteDoppelbelegungen, echterVergleich, NICHT_GEPRUEFT, lauf } from "./
 import { v2Lage } from "./lage.js";
 import { antwortRahmen, absichtErkennen, frageTyp } from "../gedaechtnis/assistent.js";
 import { berlinTeile } from "../kern/index.js";
-import { istEinstellenFrage, einstellenAntwort, ZIEL_GEMEINSAM, ZIEL_UEBUNG } from "../gedaechtnis/einstellen.js";   // R9.1 « Personal einstellen? »
+import { istEinstellenFrage, einstellenAntwort, ZIEL_GEMEINSAM, ZIEL_UEBUNG } from "../gedaechtnis/einstellen.js"; import { v2EchteDatenAn as ohneKopieWort } from "./schalter.js";   /* HOTFIX7 : clé echte_daten AN → aucun mot « Kopie » */   // R9.1 « Personal einstellen? »
 import { aktuellerLeser, lageSicht, doppeltSicht, vergleichSicht, verweigertText } from "./sicht.js";   // LOT 4e : filtre de droits du profil courant
+import { mitRahmenLeser } from "../gedaechtnis/rahmenLeser.js";   // A5 (C2-APPELANTS-A) : le cadre 15.3 affiché sous concept:v2_audit_14_15_1219 (AUS : même réponse)
 
 const liste = (x) => (Array.isArray(x) ? x : []);
 const PLAN = { view: "plan" };
@@ -85,7 +86,7 @@ function einstellenV2({ welt, stand, heute, jm, absicht, lage, v, L, grenze }) {
   const l = lauf(stand, { heute });
   let vergleich = null;
   try { const [p0, p1] = vergleichSicht(echterVergleich(stand, { heute }), L).varianten; if (p0 && p1) vergleich = { vorher: p0.posten, nachher: p1.posten }; } catch { vergleich = null; }
-  const a = einstellenAntwort({ deckung: (welt && welt.deckung) || null, v1: l.v1 || null, verdikte: v, vergleich, folgewochen: null });
+  const a = einstellenAntwort({ deckung: (welt && welt.deckung) || null, v1: l.v1 || null, verdikte: v, vergleich, folgewochen: null }); if (ohneKopieWort()) { a.zeilen = a.zeilen.map((z) => ({ ...z, text: String(z.text).replace("Schon geprüft (Kopie)", "Schon geprüft (angenommen, nichts gespeichert)") })); a.aktionen = a.aktionen.map((x) => ({ ...x, text: String(x.text).replace(" (Kopie)", "") })); }
   const ziel = absicht === "uebung" ? ZIEL_UEBUNG : ZIEL_GEMEINSAM;
   return {
     gemessen: true,
@@ -111,7 +112,7 @@ export const V2_DOMAENE = Object.freeze({
   }),
   beispiel: "Welche Schichten sind diese Woche nicht möglich?",
   quelle: "V2 · Personal (nur lesen)",
-  leser: v2Antworten,
+  leser: mitRahmenLeser(v2Antworten),   // A5 : AUS → la réponse de v2Antworten, même objet
 });
 
 /** La porte des domaines (stellen.js) : clé AN → le domaine V2 devant ; AUS → la MÊME liste (même objet). */

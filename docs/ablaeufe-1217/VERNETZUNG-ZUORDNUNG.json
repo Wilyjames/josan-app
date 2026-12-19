@@ -21072,7 +21072,7 @@
    "fall": "nie_gelesen",
    "regler": "Autonomiestufe der betroffenen Katalogzeile",
    "brancher": "Szenario-Übernahme bleibt Stufe 3; Stufe dokumentieren oder lesen.",
-   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:79",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:80",
    "domaene": "netz",
    "lot": "V6.netz.3",
    "gruppe": "zwillingRegler"

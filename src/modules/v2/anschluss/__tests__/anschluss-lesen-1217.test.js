@@ -98,11 +98,11 @@ describe("16.7 · clé concept:v2_echte_daten_1217 (AUS = la copie fictive, le l
     expect(n).toBe(0);
     expect(V2_ECHTE_DATEN).toBe("concept:v2_echte_daten_1217");
   });
-  it("AN : les données réelles ; lecteur en échec → copie avec echt:false et la raison", () => {
+  it("AN : les données réelles ; lecteur en échec → JAMAIS la copie (HOTFIX7 19.12) : daten null, echt:false et la raison", () => {
     expect(datenWahl({ fiktiv: () => "kopie", echt: () => "echt", an: () => true })).toEqual({ daten: "echt", echt: true, grund: null });
     expect(datenWahl({ fiktiv: () => "kopie", echt: () => null, an: () => true }).echt).toBe(false);
     const f = datenWahl({ fiktiv: () => "kopie", echt: () => { throw new Error("weg"); }, an: () => true });
-    expect(f).toEqual({ daten: "kopie", echt: false, grund: "Echte Daten nicht gelesen: weg" });
+    expect(f).toEqual({ daten: null, echt: false, grund: "Echte Daten nicht gelesen: weg" });   // HOTFIX7 : hier « kopie » (incident : la copie en prod)
   });
   it("par défaut (aucune carte posée) : AUS", () => {
     expect(datenWahl({ fiktiv: () => 1, echt: () => 2 }).daten).toBe(1);

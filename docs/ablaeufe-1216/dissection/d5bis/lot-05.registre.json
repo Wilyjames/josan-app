@@ -236,7 +236,7 @@
     [
      1,
      133,
-     "Kopf des Reglers (Schlüssel zwilling:regler_1213): Tabs Ziele/Szenarien/Selbstständigkeit/Übersicht/Verlauf; Importe reglerPorten, STUFEN, KettenZiele, Premium-Tabs; Formatierer wt/zahl/zeit, HERKUNFT des Soll; CSS des Panels. Keine Logik mit Wirkung."
+     "Kopf des Reglers (Schlüssel zwilling:regler_1213): Tabs Ziele/Szenarien/Selbstständigkeit/Übersicht/Verlauf; Importe reglerPorten, STUFEN, KettenZiele, Premium-Tabs; Formatierer wt/zahl/zeit, HERKUNFT des Soll; CSS des Panels. Keine Logik mit Wirkung. · Nachgelesen 19.12c (Diff seit 93edc60ba5): AUDIT-SELBST D5 (fix:ziele_soll_1219, AUS : à l'octet) : le Soll de la liste par listeSoll1219 / listeSollText1219 (serveur, sinon « nicht gelesen » au lieu de 90 « abgeleitet ») et la tuile sans Soll par kachelOhneSoll1219 (au lieu de « – »). Ansicht nur."
     ],
     [
      134,
@@ -246,7 +246,7 @@
     [
      211,
      332,
-     "Ziele: je Ablauf-Modell Ist-Quote fristgerecht (4 Wochen), Soll (Standard 90 wenn null), Erreichbar; Ziel-Detail: Soll setzen über P.sollSetzen (nur bei darf_regeln vom Server), Frist-Varianten mit Rejeu, Durchspielen über P.vorschau('frist'), Speichern als Übung/Entwurf über P.speichern, Übernehmen = speichern+P.annehmen (Leitung). Ändert Fristen der Abläufe nach menschlichem Klick, keine Autonomie."
+     "Ziele: je Ablauf-Modell Ist-Quote fristgerecht (4 Wochen), Soll (Standard 90 wenn null), Erreichbar; Ziel-Detail: Soll setzen über P.sollSetzen (nur bei darf_regeln vom Server), Frist-Varianten mit Rejeu, Durchspielen über P.vorschau('frist'), Speichern als Übung/Entwurf über P.speichern, Übernehmen = speichern+P.annehmen (Leitung). Ändert Fristen der Abläufe nach menschlichem Klick, keine Autonomie. · Nachgelesen 19.12c (Diff seit 93edc60ba5): AUDIT-SELBST D5 (fix:ziele_soll_1219, AUS : à l'octet) : le Soll de la liste par listeSoll1219 / listeSollText1219 (serveur, sinon « nicht gelesen » au lieu de 90 « abgeleitet ») et la tuile sans Soll par kachelOhneSoll1219 (au lieu de « – »). Ansicht nur."
     ],
     [
      333,

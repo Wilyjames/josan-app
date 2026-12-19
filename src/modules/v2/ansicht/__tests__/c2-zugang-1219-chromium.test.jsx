@@ -20,6 +20,8 @@ import { createRoot } from "react-dom/client";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
+import __faul from "src/components/FaulerBildschirm.jsx"; import { hatRecht as __hatRecht } from "src/lib/rechte.js"; import { meineProfile as __meineProfile } from "src/lib/fixProfileSicht1216.js"; import { appTorSetzen, appTorTeil } from "src/modules/v2/kern/appTor.js"; appTorSetzen({ faul: __faul, hatRecht: __hatRecht, meineProfile: __meineProfile });   // I155 (comme I149 b0c9bbfc60) : la porte A61 (kern/appTor.js) remplie avec les VRAIES fonctions de l'app ; dans l'iife de la scène, leur dépôt en effet de bord ne s'exécute pas (faul vide → tafel, nachweis, pilot, nutzen jamais montés)
+window.__tor = () => ({ faul: typeof appTorTeil("faul"), hatRecht: typeof appTorTeil("hatRecht"), meineProfile: typeof appTorTeil("meineProfile") });
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
@@ -69,9 +71,12 @@ const SZENEN = {
   ergebnis: () => h(V2Ergebniskontrolle, { onGehZu: () => {} }),
   mz: () => h(V2MeinZwilling, { profile: ["einsatzleiter", "fuhrpark", "unterkunft", "material"] }),
   pilot: () => h(V2PilotTor, { ich: { drole: "chefin" } }),
+  // I155b C2-ZUGANG-ECHT : Lage voll sur les VRAIES données (concept:v2_echte_daten_1217 AN), rien de fourni, aucune Kopie passée en prop
+  lageEcht: () => h(V2LageKopf, { daten: null, faelle: [], heute: "2026-12-18", onGehZu: () => {} }),
 };
-window.__zeigen = (szene) => {
-  _readFromFuerBank(KARTE); schalterLeserSetzen(() => KARTE); akteurLeserSetzen(() => ({ drole: "chefin" }));
+const KARTE_ECHT = { ...KARTE, "concept:v2_echte_daten_1217": "an" };
+window.__zeigen = (szene, echt = false) => { const karte = echt ? KARTE_ECHT : KARTE;
+  _readFromFuerBank(karte); schalterLeserSetzen(() => karte); akteurLeserSetzen(() => ({ drole: "chefin" }));
   if (window.__root) window.__root.unmount();
   window.__root = createRoot(document.getElementById("wurzel"));
   window.__root.render(SZENEN[szene]());
@@ -110,6 +115,15 @@ export const GEMELDET = [
   /^cible < 2\.75rem \(\d+×36\) : button\[geste\] « (Heute|7 Tage) »$/,
 ];
 
+// I155b : ce que doit montrer un écran V2 sur les vraies données absentes — « nicht gelesen », 0 bandeau Kopie, écran non vide.
+export const echtPruefen = (page, zone) => page.evaluate((zz) => {
+  const el = document.querySelector(zz); const f = [];
+  if (!el || el.innerHTML.length === 0) return ["écran vide"];
+  const kopie = document.querySelectorAll("[data-v2-kopie]").length; if (kopie) f.push(`${kopie} bandeau(x) [data-v2-kopie]`);
+  if (!/nicht gelesen/.test(el.textContent)) f.push("« nicht gelesen » absent");
+  return f;
+}, zone);
+
 let b;
 beforeAll(async () => { b = await vorbereiten(BUEHNE); }, 240000);
 afterAll(async () => { if (b && b.browser) await b.browser.close(); });
@@ -123,8 +137,10 @@ describe("C2-ZUGANG · accessibilité de tous les écrans V2 (cibles 2.75rem, fo
         const wo = `${breite}-${dunkel ? "dunkel" : "hell"}`;
         const page = await seite(b, { breite, dunkel });
         await page.evaluate((s) => window.__zeigen(s), szene);
+        expect(await page.evaluate(() => window.__tor()), "porte A61 remplie dans la scène").toEqual({ faul: "function", hatRecht: "function", meineProfile: "function" });
         await page.locator(zone).first().waitFor({ state: "attached", timeout: 10000 });
         await page.waitForTimeout(150);
+        expect((await page.evaluate((zz) => document.querySelector(zz).innerHTML.length, zone)) > 0, `${titel} : écran monté, non vide`).toBe(true);
         // une zone réservée à une largeur (ex. Terrain · Leitung : téléphone seulement) n'est auditée que là où elle se montre
         if (!(await page.locator(zone).first().isVisible())) { await page.context().close(); continue; }
         gesehen += 1;
@@ -141,4 +157,54 @@ describe("C2-ZUGANG · accessibilité de tous les écrans V2 (cibles 2.75rem, fo
       expect([...new Set(befund)], titel).toEqual([]);
     }, 180000);
   }
+});
+
+describe("C2-ZUGANG-ECHT (I155b) · Lage voll sur les vraies données : « nicht gelesen », aucune Kopie, accessible", () => {
+  const ZONE = '[data-anker="v2.lage.voll"]';
+  const zeigen = async (breite, dunkel, echt) => {
+    const page = await seite(b, { breite, dunkel });
+    await page.evaluate(([s, e]) => window.__zeigen(s, e), ["lageEcht", echt]);
+    expect(await page.evaluate(() => window.__tor()), "porte A61 remplie dans la scène").toEqual({ faul: "function", hatRecht: "function", meineProfile: "function" });
+    await page.locator(ZONE).first().waitFor({ state: "attached", timeout: 10000 });
+    await page.waitForTimeout(150);
+    expect((await page.evaluate((zz) => document.querySelector(zz).innerHTML.length, ZONE)) > 0, "écran monté, non vide").toBe(true);
+    return page;
+  };
+  it("echte_daten AN · 390/1440 · clair/sombre : « nicht gelesen », 0 [data-v2-kopie], audit a11y vide", async (ctx) => {
+    if (!b.browser) return ctx.skip(b.grund);
+    const befund = [];
+    for (const breite of BREITEN) for (const dunkel of [false, true]) {
+      const wo = `${breite}-${dunkel ? "dunkel" : "hell"}`;
+      const page = await zeigen(breite, dunkel, true);
+      for (const x of await echtPruefen(page, ZONE)) befund.push(`${wo} · ${x}`);
+      const z = await page.evaluate((zz) => { const el = document.querySelector(zz); for (const d of el.querySelectorAll("details")) d.open = true; el.setAttribute("data-c2z", "1"); return '[data-c2z="1"]'; }, ZONE);
+      await page.waitForTimeout(100);
+      // seul écart admis ici, et seulement s'il porte exactement sur la date du Stand : l'it.fails ci-dessous le tient (BESOIN I155b)
+      const standIso = await page.evaluate(() => ((document.querySelector("[data-v2l-stand]") || {}).textContent || "").match(/\d{4}-\d\d-\d\d/)?.[0] || null);
+      const nurStand = (x) => { const m = x.match(/^date AAAA-MM-JJ à l'écran \(maquette : TT\.MM\.JJJJ\) : (.+)$/); return !!(m && standIso && m[1].split(", ").every((d) => d === standIso)); };
+      for (const x of [...await pruefen(page, z, { breite }), ...await zugangPruefen(page, z, { breite })]) if (!GEMELDET.some((r) => r.test(x)) && !nurStand(x)) befund.push(`${wo} · ${x}`);
+      for (const x of await tastatur(page, z)) befund.push(`${wo} · ${x}`);
+      for (const x of page.anfragen) befund.push(`${wo} · réseau : ${x}`);
+      for (const x of page.fehler) befund.push(`${wo} · erreur : ${x}`);
+      await page.context().close();
+    }
+    expect([...new Set(befund)]).toEqual([]);
+  }, 180000);
+  // BESOIN I155b (app, hors de ce lot) : sur les vraies données, lage/V2LageVoll.jsx:153 passe `stand: l.kopf.datum` (ISO) ;
+  // l'écran le montre en AAAA-MM-JJ dans [data-v2l-stand] (l.56) et dans le <dd> « Stand » de l'expert (l.133). Kopie : TT.MM.JJJJ.
+  // it.fails : vert tant que le défaut existe ; ROUGE le jour où il est corrigé → retirer alors ce bloc et la tolérance nurStand.
+  it.fails("BESOIN : Stand en TT.MM.JJJJ sur les vraies données (aujourd'hui AAAA-MM-JJ)", async (ctx) => {
+    if (!b.browser) return ctx.skip(b.grund);
+    const page = await zeigen(1440, false, true);
+    const t = await page.evaluate(() => (document.querySelector("[data-v2l-stand]") || {}).textContent || "");
+    await page.context().close();
+    expect(t).not.toMatch(/\d{4}-\d\d-\d\d/);
+  }, 60000);
+  it("contre-épreuve : Kopie forcée (echte_daten AUS) → echtPruefen DÉNONCE le bandeau Kopie", async (ctx) => {
+    if (!b.browser) return ctx.skip(b.grund);
+    const page = await zeigen(1440, false, false);
+    const f = await echtPruefen(page, ZONE);
+    await page.context().close();
+    expect(f.some((x) => /\[data-v2-kopie\]/.test(x)), JSON.stringify(f)).toBe(true);
+  }, 60000);
 });

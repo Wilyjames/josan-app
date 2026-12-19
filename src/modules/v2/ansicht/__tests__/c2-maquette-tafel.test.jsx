@@ -15,7 +15,7 @@ import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
-import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
+import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";   import * as __torRechte from "src/lib/rechte.js"; import * as __torProfile from "src/lib/fixProfileSicht1216.js"; import * as __torFaul from "src/components/FaulerBildschirm.jsx";   // A61 : la scène remplit la porte appTor comme l'app (forme « from », seule réécrite par buendeln)
 window.__zeigen = () => {
   const karte = { "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_tafel_1219": "an", "concept:v2_chiffres_1219": "an" };
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);

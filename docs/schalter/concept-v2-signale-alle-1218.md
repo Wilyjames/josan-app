@@ -12,7 +12,7 @@ eigene Tagesbericht-Erinnerung, unverändert). Ein Mitarbeiter: nichts Neues (Me
 (banc, pour chaque profil). Aucune donnée écrite : retirer la clé suffit.
 
 ## Ce que fait la clé
-« Meine Signale » listait les signaux par profil du bureau ; les 28 types adressés à un RÔLE (traeger, auftraggeber, jedes,
+« Meine Signale » listait les signaux par profil du bureau ; les 29 types adressés à un RÔLE (traeger, auftraggeber, jedes,
 mitarbeiter) n'y figuraient chez personne. Clé AN, chacun apparaît AUSSI chez son **porteur du bureau**, lu dans le catalogue
 des Abläufe : ① le profil du pas ; ② sinon le profil qui relance (`nachfasser`) ; ③ sinon les profils « auch » du pas, sans
 Geschäftsführung ni Admin (la GF : seulement sa propre décision) ; ④ un signal sans pas, pour chacun lui-même (Push fehlt,
@@ -39,12 +39,12 @@ Les 11 types de Mitarbeiter sans porteur du bureau dans le catalogue (tous leurs
 - **QM** (Sicherheit) : Unterweisung fällig ;
 - **Verwaltung** : Antrag entschieden — « Abwesenheit » seulement, **jamais le motif ni le type d'absence** (le type porte un
   nom, pas le contenu du Antrag).
-Ainsi les 28 types adressés à un rôle ont tous un porteur du bureau (`SANS_BUERO_TRAEGER` vide).
+Ainsi les 29 types adressés à un rôle ont tous un porteur du bureau (`SANS_BUERO_TRAEGER` vide). Coordination 19.12 : « quelle_veraltet » (C2-MAXALTER, sous sa propre clé `concept:v2_maxalter_1219`) est un signal de qualité des données → chaque profil du bureau sauf Lohn (règle ④).
 
 ## Ce que la clé ne fait PAS
 - Aucune cloche nouvelle, aucun envoi, aucun droit de lecture de plus. **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
 
 ## Bancs (UTC et Europe/Berlin)
 - `src/modules/signale1216/__tests__/signale-alle-1218.test.js` (24) : AUS = même sortie pour les 16 profils et dans
-  `meinZwillingSignale` ; table = règle sur le catalogue (28 types couverts) ; AN profil par profil (15 du bureau + mitarbeiter) ;
+  `meinZwillingSignale` ; table = règle sur le catalogue (29 types couverts) ; AN profil par profil (15 du bureau + mitarbeiter) ;
   types sous clé propre seulement clé AN ; Entscheidung der Koordination 19.12 (11 types, Antrag sans motif) ; aucun type de paie, Lohn et Mitarbeiter inchangés.

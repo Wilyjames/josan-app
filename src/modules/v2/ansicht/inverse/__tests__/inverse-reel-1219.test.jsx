@@ -60,11 +60,23 @@ describe("concept 8.1 · ① clé AUS = même sortie qu'avant", () => {
     const ref = (p) => (imSeul ? execFileSync("git", ["show", `1127c6eda2:${p}`], { cwd: WURZEL, encoding: "utf8" }) : basis(p));
     // RÉÉPINGLÉ (V2, 19.12) : V2Vergleich.jsx a changé APRÈS ce lot (#160 VGL_CSS, montages C2, fermeture), plus jamais égal à la
     // base de départ. Épinglé sur la réalité : (a) le commit du lot 3809d328b4 ne touche pas V2Vergleich.jsx ; (b) ses octets
-    // sont ceux de la prod 3da90656fb fusionnée dans l'essai 99059646f0 (sha-256 ci-dessous) — tout autre changement est rouge.
+    // sont ceux de la prod 0cfa530676 fusionnée dans l'essai d3a0217aac, après C2-AUDIT-RESTE a5ebd876d5 (sha-256 ci-dessous) — tout autre changement est rouge.
     const imLot = execFileSync("git", ["diff", "--name-only", "3809d328b4^", "3809d328b4"], { cwd: WURZEL, encoding: "utf8" }).split("\n");
     expect(imLot).toContain("src/modules/v2/ansicht/inverse/StrategieGF.jsx");
     expect(imLot).not.toContain("src/modules/v2/ansicht/V2Vergleich.jsx");
-    expect(createHash("sha256").update(lies("src/modules/v2/ansicht/V2Vergleich.jsx")).digest("hex")).toBe("3247fe62cf7cf452b3c7ac115c7ba0f322dd88267e1bae3a188d8be5c7e5e8ad");
+    // I155 (19.12) : l'ancienne épingle 3247fe62… reste prouvée sur ef2a07438c (prod #160 fusionnée) ; depuis, UN seul changement
+    // légitime : 9a95400c91 (fusion C2-AUDIT-RESTE a5ebd876d5, mitBerichtZeile, clé concept:v2_audit_reste_1219 AUS = mêmes lignes,
+    // vérifié par le banc « clé absente ou aus → même HTML » ci-dessus). Tout autre changement est rouge.
+    const sha = (t) => createHash("sha256").update(t).digest("hex");
+    const git = (...a) => execFileSync("git", a, { cwd: WURZEL, encoding: "utf8" });
+    expect(sha(git("show", "ef2a07438c:src/modules/v2/ansicht/V2Vergleich.jsx"))).toBe("3247fe62cf7cf452b3c7ac115c7ba0f322dd88267e1bae3a188d8be5c7e5e8ad");
+    // Retirer exactement l'apport C2-AUDIT-RESTE (l'import et les deux enveloppes) redonne l'épingle 3247fe62… à l'octet.
+    const sansBericht = lies("src/modules/v2/ansicht/V2Vergleich.jsx")
+      .replace(' import { mitBerichtZeile } from "./berichtZeile.jsx";   /* C2-AUDIT-RESTE : concept 2.4 (concept:v2_audit_reste_1219 ; AUS : les mêmes lignes) */', "")
+      .split("mitBerichtZeile(ZEILEN)").join("ZEILEN");
+    expect(sha(sansBericht)).toBe("3247fe62cf7cf452b3c7ac115c7ba0f322dd88267e1bae3a188d8be5c7e5e8ad");
+    expect(git("log", "--first-parent", "--format=%h", "ef2a07438c..HEAD", "--", "src/modules/v2/ansicht/V2Vergleich.jsx").trim().split("\n").at(-1)).toMatch(/^9a95400c91/);
+    expect(sha(lies("src/modules/v2/ansicht/V2Vergleich.jsx"))).toBe("ac705d021a975456421b0ac8a04b7d9117f853c8d234325e7af68d332550d48a");
     const neu = lies("src/modules/v2/ansicht/inverse/StrategieGF.jsx").split("\n"), alt = ref("src/modules/v2/ansicht/inverse/StrategieGF.jsx").split("\n");
     expect(neu.length).toBe(alt.length);
     expect(neu.filter((l, i) => l !== alt[i]).length).toBe(3);

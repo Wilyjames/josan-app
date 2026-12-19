@@ -391,12 +391,12 @@
    ]
   },
   "src/modules/planspiel1215/host/appDaten.jsx": {
-   "lignes": 138,
+   "lignes": 148,
    "tranches": [
     [
      1,
-     138,
-     "appDatenLaden: liest Quellen (quellenLesen), alleLesen, rechteAus, werteAus (soll/regler/selbst), meineSchritte aus Ablaeufe-Leser (dran) oder Mein Zwilling, Fiche per import, einstellenBauen mit nachher-Neulesung; porten fuer Einstellen (soll, selbst, fristen, vertretung, netz); einstellenMontieren rendert <Einstellen/> per createRoot. Schreibt selbst nichts. · Nachgelesen 18.12 (Diff seit 92a029a9c9): Lesen: autopilot_stufen_lesen (nur planspiel:autopilot_netz_1217 AN, nur Leitung), projekteDerWoche, Neulesen der Dossiers alle 60 s (dieselbe Lektüre, nur sichtbar); einstellenZusatz/sollZusatz/autopilotZusatz fügen Zeilen an (nur bei Schlüssel AN). Kein Schreiben: das Ja geht durch die bestehenden Gesten. · Nachgelesen 18.12 (2) (Diff seit 970af80c2d): JUMEAU LIVE 1218 · E2 — Import jumeauLiveAn/pulsRelesenBauen ; gezielte Neulesung (q._teil : nur die genannten Lektüren, autopilot_stufen_lesen nur wenn verlangt) ; der 60-s-Takt ruht, wenn der Puls lebt (puls.zeigen), sonst dieselbe Dossier-Lektüre und puls.gelesen() ; nachher liest nach einem « Ja » immer ALLES (laden.voll) ; app.pulsRelesen nur bei Schlüssel AN. Nur Lesen, kein Schreiben. · Nachgelesen 19.12 (Diff seit dc158d345f): BAUSTELLEN 1218 (planspiel:baustellen_1218) : alle Baustellen der KW über ketteAus/baustellenQuellen/lesenBaustellen, Namensbuch nur bei voller Lektüre ; INNEN 1218 (planspiel:innen_ansicht_1218) : innenStammdatenLesen, innenQuellen, innenMotorBauen, Ansichten per import() ; ZEIT 1218 (planspiel:zeit_1218) : zeitHost per import(), außerhalb « Jetzt » keine Geste ; A39 namenNachRecht ; H6 Liste als Schicht. Lesen nur ; keine neue Schreibstelle."
+     148,
+     "appDatenLaden: liest Quellen (quellenLesen), alleLesen, rechteAus, werteAus (soll/regler/selbst), meineSchritte aus Ablaeufe-Leser (dran) oder Mein Zwilling, Fiche per import, einstellenBauen mit nachher-Neulesung; porten fuer Einstellen (soll, selbst, fristen, vertretung, netz); einstellenMontieren rendert <Einstellen/> per createRoot. Schreibt selbst nichts. · Nachgelesen 18.12 (Diff seit 92a029a9c9): Lesen: autopilot_stufen_lesen (nur planspiel:autopilot_netz_1217 AN, nur Leitung), projekteDerWoche, Neulesen der Dossiers alle 60 s (dieselbe Lektüre, nur sichtbar); einstellenZusatz/sollZusatz/autopilotZusatz fügen Zeilen an (nur bei Schlüssel AN). Kein Schreiben: das Ja geht durch die bestehenden Gesten. · Nachgelesen 18.12 (2) (Diff seit 970af80c2d): JUMEAU LIVE 1218 · E2 — Import jumeauLiveAn/pulsRelesenBauen ; gezielte Neulesung (q._teil : nur die genannten Lektüren, autopilot_stufen_lesen nur wenn verlangt) ; der 60-s-Takt ruht, wenn der Puls lebt (puls.zeigen), sonst dieselbe Dossier-Lektüre und puls.gelesen() ; nachher liest nach einem « Ja » immer ALLES (laden.voll) ; app.pulsRelesen nur bei Schlüssel AN. Nur Lesen, kein Schreiben. · Nachgelesen 19.12 (Diff seit dc158d345f): BAUSTELLEN 1218 (planspiel:baustellen_1218) : alle Baustellen der KW über ketteAus/baustellenQuellen/lesenBaustellen, Namensbuch nur bei voller Lektüre ; INNEN 1218 (planspiel:innen_ansicht_1218) : innenStammdatenLesen, innenQuellen, innenMotorBauen, Ansichten per import() ; ZEIT 1218 (planspiel:zeit_1218) : zeitHost per import(), außerhalb « Jetzt » keine Geste ; A39 namenNachRecht ; H6 Liste als Schicht. Lesen nur ; keine neue Schreibstelle. · Nachgelesen 19.12c (Diff seit 93edc60ba5): fix:rollen_recht_1219 : autopilot_stufen_lesen et le miroir seulement si rechtOderListe1219(\"sonder.vollzugriff\", profil, PLANSPIEL_LEITUNG) (AUS : PLANSPIEL_LEITUNG.includes) ; PLANSPIEL A5 (planspiel:spiegel_1217, AUS : rien posé) : imports spiegel.js + zustandStand, app.bruecken (getter) et app.spiegelZeilen en lecture seule, Leitung seulement, aucune lecture neuve. Lesen nur."
     ]
    ]
   },
@@ -461,12 +461,12 @@
    ]
   },
   "src/modules/planspiel1215/host/quellen.js": {
-   "lignes": 77,
+   "lignes": 94,
    "tranches": [
     [
      1,
-     77,
-     "LESER der Planspiel-Stadt: soll (zwilling_soll_lesen), regler (zwilling_regler_lesen), selbst (zwilling_selbststaendigkeit_lesen), meinZwilling, dossiers (ablaufGesten.liste: state:ketten + koordination), modelle nur Leitung (tagesbericht_ablaeufe_lesen) plus LESER_PLUS; quellenLesen parallel mit null bei Fehler, Schalterkarte; rechteAus: sollRegeln/reglerRegeln/selbstDarf aus Serverantwort, netzLeitung = master/chefin lokal (Zeile 64); schritteAus. Rein lesend. · Nachgelesen 18.12 (Diff seit 8cba4a8774): Neuer Leser autonomie: reglerPorten().autonomieLesen() nur für die Leitung; rechteAus.autonomieDarf aus darf_autonomie. Nur Lesen."
+     94,
+     "LESER der Planspiel-Stadt: soll (zwilling_soll_lesen), regler (zwilling_regler_lesen), selbst (zwilling_selbststaendigkeit_lesen), meinZwilling, dossiers (ablaufGesten.liste: state:ketten + koordination), modelle nur Leitung (tagesbericht_ablaeufe_lesen) plus LESER_PLUS; quellenLesen parallel mit null bei Fehler, Schalterkarte; rechteAus: sollRegeln/reglerRegeln/selbstDarf aus Serverantwort, netzLeitung = master/chefin lokal (Zeile 64); schritteAus. Rein lesend. · Nachgelesen 18.12 (Diff seit 8cba4a8774): Neuer Leser autonomie: reglerPorten().autonomieLesen() nur für die Leitung; rechteAus.autonomieDarf aus darf_autonomie. Nur Lesen. · Nachgelesen 19.12c (Diff seit 93edc60ba5): fix:rollen_recht_1219 : LESER autonomie/modelle et rechteAus.netzLeitung par rechtOderListe1219(\"sonder.vollzugriff\", …) ; VITESSE 4 · 2 (perf:planspiel_vorladen_1219, AUS : jamais appelée) : quellenVorziehen part au clic, la première lecture par défaut (même profil, même jour, < VORGEZOGEN_MS 30 s) reprend la promesse, une fois ; _vorgezogenVergessen pour les bancs. Mêmes lectures, aucune écriture."
     ]
    ]
   },
@@ -476,12 +476,12 @@
     [
      1,
      76,
-     "LESER_PLUS (leitstand, eskalation netz_eskalation_lesen, draehte, netzVerlauf 28 Tage, verteilung zwilling_katalog_stand, ereignisStarts, katalog zwilling_katalog_lesen, verteilungLesung, traeger nur unter concept:ablaeufe_v2_1216 und fix:nur_hauptprofil_1213) mit vielen Importen (autopilotAn/autopilotStufe, ZWILLING_GESCHUETZT, KATALOG_KETTEN, PROFIL_REGELKREISE); traegerOhneNamen entfernt Namen; ketteAus wie Leitstand. · Nachgelesen 18.12 (Diff seit 42da15917a): KORREKTUR 16.12 — ketteAus über das Modell des Leitstands (leitstandRechnen, zeitraumHotfix; unter hotfix:eine_quelle_1216 wocheQuelle), Cache je Lektüre; projekteDerWoche (echte Projekte, höchstens 3); verantwortung.js und Träger-Lektüre entfernt; signalPlanFuer (katalogTor). Nur Lesen und Rechnen. · Nachgelesen 19.12 (Diff seit dc158d345f): ZEIT 1218 : ketteAus/projekteDerWoche/quellenFuer nehmen `zeitraum` (Position des Zeitreglers ; AUS : nie übergeben, Startfenster wie vorher) ; D1 1218 : verteilungFuer(katalog1217An(), …) (planspiel:katalog_1217_1218 ; AUS : dieselbe Referenz). Rein, kein Schreiben."
+     "LESER_PLUS (leitstand, eskalation netz_eskalation_lesen, draehte, netzVerlauf 28 Tage, verteilung zwilling_katalog_stand, ereignisStarts, katalog zwilling_katalog_lesen, verteilungLesung, traeger nur unter concept:ablaeufe_v2_1216 und fix:nur_hauptprofil_1213) mit vielen Importen (autopilotAn/autopilotStufe, ZWILLING_GESCHUETZT, KATALOG_KETTEN, PROFIL_REGELKREISE); traegerOhneNamen entfernt Namen; ketteAus wie Leitstand. · Nachgelesen 18.12 (Diff seit 42da15917a): KORREKTUR 16.12 — ketteAus über das Modell des Leitstands (leitstandRechnen, zeitraumHotfix; unter hotfix:eine_quelle_1216 wocheQuelle), Cache je Lektüre; projekteDerWoche (echte Projekte, höchstens 3); verantwortung.js und Träger-Lektüre entfernt; signalPlanFuer (katalogTor). Nur Lesen und Rechnen. · Nachgelesen 19.12 (Diff seit dc158d345f): ZEIT 1218 : ketteAus/projekteDerWoche/quellenFuer nehmen `zeitraum` (Position des Zeitreglers ; AUS : nie übergeben, Startfenster wie vorher) ; D1 1218 : verteilungFuer(katalog1217An(), …) (planspiel:katalog_1217_1218 ; AUS : dieselbe Referenz). Rein, kein Schreiben. · Nachgelesen 19.12c (Diff seit 93edc60ba5): fix:rollen_recht_1219 : import rechtOderListe1219, l'ansicht cockpit lit !rechtOderListe1219(\"sonder.vollzugriff\", profil, PLANSPIEL_LEITUNG) (AUS : !PLANSPIEL_LEITUNG.includes). Rein."
     ],
     [
      77,
      192,
-     "quellenFuer baut je Leser die Quellen: ablaeufe (Katalog V2 oder V2_1216 je Schalter), signale, regelkreis, wasWaere, fiche (soll ohne glied:6, geschuetzt ZWILLING_GESCHUETZT, Vertretung gesetzt), laeuft mit autopilot { an: autopilotAn('netz'), stufe: autopilotStufe('netz') } (Zeile 145) — nur die Domaene netz wird gelesen —, stufe5An aus Schalter zwilling:stufe5_1213, geschichten. modelleFuerFiche nur bei netz:profil_verteilung_1207 und netz:profil_empfang_1206. Rein lesend. · Nachgelesen 18.12 (Diff seit 42da15917a): KORREKTUR 16.12 — ketteAus über das Modell des Leitstands (leitstandRechnen, zeitraumHotfix; unter hotfix:eine_quelle_1216 wocheQuelle), Cache je Lektüre; projekteDerWoche (echte Projekte, höchstens 3); verantwortung.js und Träger-Lektüre entfernt; signalPlanFuer (katalogTor). Nur Lesen und Rechnen. · Nachgelesen 19.12 (Diff seit dc158d345f): ZEIT 1218 : ketteAus/projekteDerWoche/quellenFuer nehmen `zeitraum` (Position des Zeitreglers ; AUS : nie übergeben, Startfenster wie vorher) ; D1 1218 : verteilungFuer(katalog1217An(), …) (planspiel:katalog_1217_1218 ; AUS : dieselbe Referenz). Rein, kein Schreiben."
+     "quellenFuer baut je Leser die Quellen: ablaeufe (Katalog V2 oder V2_1216 je Schalter), signale, regelkreis, wasWaere, fiche (soll ohne glied:6, geschuetzt ZWILLING_GESCHUETZT, Vertretung gesetzt), laeuft mit autopilot { an: autopilotAn('netz'), stufe: autopilotStufe('netz') } (Zeile 145) — nur die Domaene netz wird gelesen —, stufe5An aus Schalter zwilling:stufe5_1213, geschichten. modelleFuerFiche nur bei netz:profil_verteilung_1207 und netz:profil_empfang_1206. Rein lesend. · Nachgelesen 18.12 (Diff seit 42da15917a): KORREKTUR 16.12 — ketteAus über das Modell des Leitstands (leitstandRechnen, zeitraumHotfix; unter hotfix:eine_quelle_1216 wocheQuelle), Cache je Lektüre; projekteDerWoche (echte Projekte, höchstens 3); verantwortung.js und Träger-Lektüre entfernt; signalPlanFuer (katalogTor). Nur Lesen und Rechnen. · Nachgelesen 19.12 (Diff seit dc158d345f): ZEIT 1218 : ketteAus/projekteDerWoche/quellenFuer nehmen `zeitraum` (Position des Zeitreglers ; AUS : nie übergeben, Startfenster wie vorher) ; D1 1218 : verteilungFuer(katalog1217An(), …) (planspiel:katalog_1217_1218 ; AUS : dieselbe Referenz). Rein, kein Schreiben. · Nachgelesen 19.12c (Diff seit 93edc60ba5): fix:rollen_recht_1219 : import rechtOderListe1219, l'ansicht cockpit lit !rechtOderListe1219(\"sonder.vollzugriff\", profil, PLANSPIEL_LEITUNG) (AUS : !PLANSPIEL_LEITUNG.includes). Rein."
     ]
    ]
   },
@@ -501,7 +501,7 @@
     [
      1,
      7,
-     "Spaet geladenes Modul: re-exportiert appDatenLaden, quellenLesen, schritteAusLesen und die Vues PlanspielAusnahmen/PlanspielEinstellen als einziger import()-Punkt (Chunk-Plan). Keine Logik."
+     "Spaet geladenes Modul: re-exportiert appDatenLaden, quellenLesen, schritteAusLesen und die Vues PlanspielAusnahmen/PlanspielEinstellen als einziger import()-Punkt (Chunk-Plan). Keine Logik. · Nachgelesen 19.12c (Diff seit 93edc60ba5): VITESSE 4 : réexporte quellenVorziehen de quellen.js (perf:planspiel_vorladen_1219 ; AUS : jamais appelée). Rien d'autre."
     ]
    ]
   },
@@ -646,7 +646,7 @@
     [
      1,
      87,
-     "Reinigung des Maquette-Relevees: hatMenge (zaehlende Zahlen ausser NENNT), istUebung, istMessung, verbotenSetzen/istVerboten (75 Muster), satzSaeubern entfernt Saetze mit Mengen/Uebungswelt, faktSaeubern setzt nicht gelesen, nameSaeubern entfernt Codes und Zahlen, elementSaeubern (Lohn behaelt LOHN_SATZ_EINSTELLEN). Rein textuell, keine Ablauf- oder Stufenwirkung."
+     "Reinigung des Maquette-Relevees: hatMenge (zaehlende Zahlen ausser NENNT), istUebung, istMessung, verbotenSetzen/istVerboten (75 Muster), satzSaeubern entfernt Saetze mit Mengen/Uebungswelt, faktSaeubern setzt nicht gelesen, nameSaeubern entfernt Codes und Zahlen, elementSaeubern (Lohn behaelt LOHN_SATZ_EINSTELLEN). Rein textuell, keine Ablauf- oder Stufenwirkung. · Nachgelesen 19.12c (Diff seit 93edc60ba5): #149 (1) lookbehind-gen : un motif chaîne commençant par « (?<vor> » passe par vorErsatz (lib/vorErsatz.js) au lieu de new RegExp ; sinon inchangé (RegExp, repli lookbehindErsatz). Pur."
     ]
    ]
   },

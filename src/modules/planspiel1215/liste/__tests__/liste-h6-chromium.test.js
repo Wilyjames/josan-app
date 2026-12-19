@@ -29,7 +29,7 @@ window.PL = { bauWoche: (m) => { if (m === undefined) return window.__woche; win
 window.PL_SEITE = { innen: (id) => { window.__offen.push("innen:" + id); return true; }, oeffne: (id) => window.__offen.push("fiche:" + id), stand: () => ({ spielt: false }) };
 let HALTER = null;
 /** comme PlanspielTor (un conteneur [data-anker] neuf à chaque ouverture, la MÊME ville .ps1215 dedans), puis la ligne H6
- *  d'appDaten.jsx (l.129), recopiée telle quelle : la clé lue par schalterAn, l'import de schicht.js, l'appel. */
+ *  d'appDaten.jsx (sa ligne de montage), recopiée telle quelle : la clé lue par schalterAn, l'import de schicht.js, l'appel. */
 window.__oeffnen = async (an, profil) => {
   const KARTE = an ? { "planspiel:liste_1218": "an" } : {}; _readFromFuerBank(KARTE); schalterLeserSetzen(() => KARTE);
   const app = window.PL_APP || (window.PL_APP = {});
@@ -39,7 +39,7 @@ window.__oeffnen = async (an, profil) => {
   if (!HALTER) { HALTER = document.createElement("div"); HALTER.className = "ps1215 stadt"; HALTER.setAttribute("data-anker", "stadt"); HALTER.textContent = "Karte der Stadt"; }
   w.innerHTML = '<div class="tor"><div class="ps1215-platz" data-anker="planspiel-1215"></div></div>';
   w.querySelector('[data-anker="planspiel-1215"]').appendChild(HALTER);
-  // --- appDaten.jsx l.129 ---
+  // --- appDaten.jsx, ligne de montage ---
   if (listeAn((k) => KARTE[k] === "an") && typeof document !== "undefined") { const s = document.querySelector(".ps1215"); if (app._liste && !app._liste.el.isConnected) { app._liste.abbauen(); app._liste = null; } if (s && s.parentNode && !app._liste) await Promise.resolve(SCHICHT).then((m) => { if (!app._liste && s.isConnected) app._liste = m.listeSchichtSetzen(s.parentNode, { profil, stadt: s }); }, () => {}); }
   await new Promise((r) => setTimeout(r, 50));
   return { liste: !!app._liste, signale: (app.lesen.signale.eintraege || []).length };

@@ -21,7 +21,7 @@ import { ROLLE_ZU_DROLE } from "../../../lib/rechteSpeicher.js";
 import { V2_ECRAN_LAGE, V2_ECRAN_WOCHENPLAN, V2_ECRAN_DOSSIER, V2_ECRAN_VERGLEICH, V2_ECRAN_KRISE } from "../ansicht/schalter.js";
 import { V2_ECHTE_DATEN } from "../anschluss/schalter.js";
 import { appStandMelden, _appStandLeeren } from "../anschluss/appStand.js";
-import { aktuellerLeser, verdikteSicht, KEIN_RECHT } from "../anschluss/sicht.js";
+import { aktuellerLeser, verdikteSicht, KEIN_RECHT, vergleichSicht, kriseSicht, V2_GELD_SICHT, GELD_PROFILE } from "../anschluss/sicht.js";
 import { echteVerdikte } from "../anschluss/echt.js";
 import { V2LageKopf } from "../ansicht/V2LageKopf.jsx";
 import { V2WochenplanBand } from "../ansicht/V2WochenplanBand.jsx";
@@ -125,6 +125,39 @@ describe("③ le compte Mitarbeiter : sur les vues du bureau, il ne voit personn
       const x = f();
       expect(x, n).not.toMatch(VERBOTEN);
       for (const nm of NAMEN) expect(x, `${n} · ${nm}`).not.toContain(nm);
+    }
+  });
+});
+
+// C2-MUTATION-BANCS (I44) : retirer le filtre des motifs (textFuer · NIE) ou ouvrir l'argent à tout profil (darfGeld) laissait
+// ce banc VERT — le moteur ne lit pas le motif de l'Antrag, donc la porte de sortie n'était jamais éprouvée. Ici, les textes
+// piégés passent PAR la porte que les écrans Vergleich et Krise appellent (vergleichSicht, kriseSicht), pour les 16 profils.
+describe("④ la porte de sortie elle-même : un texte piégé ne passe pas (16 profils)", () => {
+  const PIEGE = { grund: "MA-04 Krankmeldung, Attest vom Arzt", zusatz: "Lohn 17,25 € je Std.", kosten: 480, verdikte: [], text: "Mehrkosten 480 €" };
+  const VERGLEICH = { quellen: {}, fehlend: [], kopie: true, schreibt: false, varianten: [{ id: "A", ...PIEGE }, { id: "B", grund: "Einsatz prüfen", zusatz: "Ersatz 480 € teurer", verdikte: [] }] };
+  const KRISE = { titel: "Krise", rueckfall: "", quellen: {}, fehlend: [], kopie: true, schreibt: false, bedeutung: [{ text: "x", betrag: 480 }],
+    plaene: { A: { id: "A", ...PIEGE } }, ereignisse: [{ domaene: "personal", text: "Urlaub bis Freitag" }, { domaene: "personal", text: "Ausfall Mittwoch" }] };
+  const MOTIF = /Krank|Attest|Arzt|Urlaub|Lohn|17[,.]25/;
+  it("motif d'absence et paie : jamais, pour aucun profil du bureau (clé Geld AUS et AN)", () => {
+    for (const geld of ["aus", "an"]) {
+      schalterLeserSetzen(() => ({ ...AN, [V2_GELD_SICHT]: geld }));
+      for (const p of BUERO) {
+        alsProfil(p);
+        const L = aktuellerLeser();
+        const x = JSON.stringify([vergleichSicht(VERGLEICH, L), kriseSicht(KRISE, L)]);
+        expect(x, `${geld} · ${p}`).not.toMatch(MOTIF);
+        expect(x, `${geld} · ${p} : le texte neutre passe`).toContain("Ausfall Mittwoch");
+      }
+    }
+  });
+  it("clé Geld AN : un montant seulement pour chefin, statistiker, projektmanager ; jamais pour les 12 autres", () => {
+    schalterLeserSetzen(() => ({ ...AN, [V2_GELD_SICHT]: "an" }));
+    expect([...GELD_PROFILE].sort()).toEqual(["chefin", "projektmanager", "statistiker"]);
+    for (const p of BUERO) {
+      alsProfil(p);
+      const x = JSON.stringify(vergleichSicht(VERGLEICH, aktuellerLeser()));
+      if (GELD_PROFILE.includes(p)) expect(x, p).toMatch(/480/);
+      else { expect(x, p).not.toMatch(/480|€|"kosten"/); expect(x, p).toContain("Betrag nicht freigegeben"); }
     }
   });
 });

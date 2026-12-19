@@ -32,7 +32,12 @@ describe("① clé AUS = rien", () => {
       if (/\.(jsx?|mjs)$/.test(n.name) && [...readFileSync(p, "utf8").matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+)["']/g)].some((m) => (m[1].startsWith(".") ? resolve(d, m[1]) : m[1]).includes("/v2/ansicht/ergebnis"))) treffer.push(p);   // un import (statique ou dynamique, relatif résolu) qui mène dans ergebnis/ ; lire la feuille (design.klassen lit ergebnis/stil.js) n'est pas importer
     } };
     lauf(src);
-    expect(treffer.map((p) => p.slice(src.length + 1)).sort()).toEqual(["modules/v2/ansicht/zwilling/V2Zwilling.jsx"]);   // HÔTE NOMMÉ, le seul (classement, pas affaiblissement) : V2Zwilling.jsx (fenêtre P, lot D suite) pose le lien « Ergebniskontrolle » de la Steuerung, rendu seulement sous concept:v2_zwilling_suite_1218 (V2Zwilling.jsx:100) ; tout autre importeur reste rouge
+    // A8 (V2, 19.12) : RÉÉPINGLÉ sur l'essai 99059646f0 — l'app n'a toujours qu'UN hôte (V2Zwilling.jsx) ; trois bancs d'autres
+    // lots (C2 aus-octet-global, rechte-v2-weitere, c2-zugang) importent l'écran pour le mesurer : liste exacte, rien d'autre. + V2-MZ (19.12, ordre COORD) : namen-releve-1219, le relevé des noms (AUDIT-NOMS), par son nom exact.
+    const rel = treffer.map((p) => p.slice(src.length + 1)).sort();
+    expect(rel.filter((p) => !p.includes("__tests__"))).toEqual(["modules/v2/ansicht/zwilling/V2Zwilling.jsx"]);   // HÔTE NOMMÉ, le seul
+    expect(rel.filter((p) => p.includes("__tests__"))).toEqual(["__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js",
+      "modules/v2/__tests__/rechte-v2-weitere-1219.test.jsx", "modules/v2/ansicht/__tests__/c2-zugang-1219-chromium.test.jsx", "modules/v2/ansicht/__tests__/namen-releve-1219.test.jsx"]);
   });
 });
 

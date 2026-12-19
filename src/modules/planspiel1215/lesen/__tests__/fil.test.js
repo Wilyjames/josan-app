@@ -197,3 +197,38 @@ describe("fil · « nachgereicht » (rattrapé hors ligne)", () => {
     expect(lesenFil({ verlauf: [E({ id: "h3" })] }, { profil: "chefin" }).eintraege[0].nachgereicht).toBe(false);
   });
 });
+
+// FIL 1219 (captures de PLANSPIEL) : rôle en libellé, action avec les mots de l'écran Verlauf de l'app
+import { rolleText, aktionWort, AKTION_ZUSATZ } from "../fil.js";
+import { AKTION_LABEL } from "../../../verlauf/aktionen.js";
+describe("fil · mots de l'écran (rôle, action)", () => {
+  it("le rôle : DROLE_LABEL (chefin → Geschäftsführung) ; inconnu tel quel ; l'identifiant reste dans rolle", () => {
+    expect(rolleText("chefin")).toBe("Geschäftsführung");
+    expect(rolleText("einsatzleiter")).toBe("Einsatzleitung");
+    expect(rolleText("fuhrpark")).toBe("Fuhrpark");
+    expect(rolleText("dispo")).toBe("dispo");
+    expect(rolleText(null)).toBe("");
+    const z = filZeile(E({ rolle: "chefin" }));
+    expect(z.rolle).toBe("chefin");
+    expect(z.rolleText).toBe("Geschäftsführung");
+  });
+  it("l'action : le mot de la table de l'app, avec umlaut ; inconnue telle quelle (« _ » → espace)", () => {
+    expect(aktionWort("bestaetigt")).toBe("Bestätigt");
+    expect(aktionWort("geaendert")).toBe("Geändert");
+    expect(aktionWort("uebergeben")).toBe("Übergeben");
+    expect(aktionWort("stufe_geaendert")).toBe("Stufe geändert");
+    expect(aktionWort("stufe geaendert")).toBe("Stufe geändert");
+    expect(aktionWort("ganz_neu_xyz")).toBe("ganz neu xyz");
+    expect(aktionWort("")).toBe("");
+    for (const k of Object.keys(AKTION_ZUSATZ)) expect(Object.prototype.hasOwnProperty.call(AKTION_LABEL, k)).toBe(false);   // le complément ne double pas l'app
+    const z = filZeile(E({ aktion: "bestaetigt" }));
+    expect(z.aktion).toBe("bestaetigt");
+    expect(z.aktionText).toBe("Bestätigt");
+  });
+  it("une absence ou un Antrag gardent leur mot protégé (jamais le type)", () => {
+    const a = filZeile(E({ domaene: "abwesenheit", aktion: "krank_gemeldet", ref: { typ: "krank" } }));
+    expect(a.aktionText).toBe("abwesend");
+    const b = filZeile(E({ domaene: "antraege", aktion: "tausch_beantragt", ref: { typ: "tausch" } }));
+    expect(b.aktionText).toBe("Antrag");
+  });
+});

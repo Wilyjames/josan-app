@@ -43,6 +43,10 @@ describe("concept 8.5 · ① clé AUS = même sortie qu'avant", () => {
     als("disposition"); expect(r(h(V2Vergleich))).not.toMatch(/data-v2-inverse/);
     expect(istGeschaeftsfuehrung("chefin")).toBe(true);
     expect(istGeschaeftsfuehrung("verwaltung")).toBe(false);
+    // C2-MUTATION-BANCS (I44) : la liste exacte — chefin et master seuls (un profil ajouté restait vert)
+    const AUTRES = ["teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "qm", "sakra", "disposition", "mitarbeiter"];
+    expect(AUTRES.filter((d) => istGeschaeftsfuehrung(d))).toEqual([]);
+    expect([istGeschaeftsfuehrung("master"), istGeschaeftsfuehrung({ droles: ["einsatzleiter", " chefin "] })]).toEqual([true, true]);
   });
 });
 

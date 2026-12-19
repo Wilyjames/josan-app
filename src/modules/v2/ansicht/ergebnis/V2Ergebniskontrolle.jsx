@@ -9,14 +9,31 @@
 //      « jamais de groupe de comparaison artificiel ».
 //  Clé concept:v2_ergebnis_1218 (AUS) par l'hôte ./ergebnisHost.jsx. Aucun geste réel : rien n'est adopté ici.
 // ============================================================
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { stundenText } from "../../kern/zeit.js";
 import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { ERGEBNIS_CSS } from "./stil.js";
 import { ergebnisInhalt } from "./beispiel.js";
-import { ERGEBNIS_ANKER } from "./schalter.js";
+import { ERGEBNIS_ANKER, v2ErgebnisEchtAn } from "./schalter.js";
+import { ergebnisEchtInhalt, ergebnisLesen } from "./echt.js";
+import { dossierLesen, messungenLesen } from "../../dossier/speicher.js";
+
+import { appSupabase } from "../../kern/appTor.js";
+
+/** A8 (clé concept:v2_ergebnis_echt_1219) : le client serveur de l'app par la porte commune (A61 : aucun import de
+ *  src/supabase.js, qui atteint la paie) ; porte vide → « nicht gelesen ». */
+async function echtesRpc(name, args) {
+  try {
+    const supabase = appSupabase();
+    if (!supabase) return { fehler: true, code: "ohne_client" };
+    const { data, error } = await supabase.rpc(name, args);
+    if (error) return { fehler: true, code: String(error.code || "") };
+    return data == null ? { fehler: true, code: "" } : data;
+  } catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
+}
+const standardLesen = () => ergebnisLesen({ rpc: echtesRpc, dossierLesen, messungenLesen });
 
 const NG = "nicht gemessen";
 const Haken = () => <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
@@ -43,7 +60,7 @@ function Beweis({ beweis, stufen }) {
         {stufen.map((s, i) => {
           const st = beweis.stufen[s.code];
           const ja = !!(st && st.erreicht);
-          const wert = st && Number.isFinite(st.minuten) && st.minuten > 0 ? stundenText(st.minuten) : ja ? tt("erreicht") : tt("offen");
+          const wert = st && st.anzeige ? tt(st.anzeige) : st && Number.isFinite(st.minuten) && st.minuten > 0 ? stundenText(st.minuten) : ja ? tt("erreicht") : tt("offen");   // A8 : `anzeige` seulement sur les dossiers réels
           return (
             <li key={s.code} className="v2e-eg-stufe" data-stufe={s.code} data-erreicht={ja ? "ja" : "nein"}>
               <span className="v2e-eg-punkt" aria-hidden="true">{ja ? <Haken /> : i + 1}</span>
@@ -141,9 +158,17 @@ function Lektion({ lektion, last, regel }) {
   );
 }
 
-export function V2Ergebniskontrolle({ onGehZu = null } = {}) {
+export function V2Ergebniskontrolle({ onGehZu = null, lesen = standardLesen, anfang = null } = {}) {   // A8 : `anfang` = ce qui est déjà lu (bancs)
   const echt = v2EchteDatenAn();
-  const d = useMemo(() => ergebnisInhalt({ echt }), [echt]);
+  const mitEcht = echt && v2ErgebnisEchtAn();   // A8 : AUS → rien n'est lu, l'écran d'avant
+  const [gelesen, setGelesen] = useState(anfang);
+  useEffect(() => {
+    if (!mitEcht) return undefined;
+    let weg = false;
+    Promise.resolve().then(lesen).then((g) => { if (!weg) setGelesen(g); }, () => { if (!weg) setGelesen({}); });
+    return () => { weg = true; };
+  }, [mitEcht]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const d = useMemo(() => (mitEcht && gelesen ? ergebnisEchtInhalt(gelesen) : ergebnisInhalt({ echt })), [echt, mitEcht, gelesen]);
   const b = d.beweis && d.beweis.bilanz;
   return (
     <section className="v2e" aria-label={tt("Ergebniskontrolle")} data-anker={ERGEBNIS_ANKER}>
