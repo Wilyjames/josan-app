@@ -11,28 +11,28 @@ import { pflichtQuellen } from "./quellen.js";
 import { tagVon } from "../kern/index.js";
 import { v2ZusatzMelden, zusatzZuletzt } from "./zusatz.js";
 import { quellenZeit, v2QuellenZeitAn, uhrText } from "./quellenZeit.js"; import { maxAlterFuer } from "./maxAlter.js";   // R3 (clé AUS : rien de changé) ; C2-BESOINS maxAlter (clé AUS : {})
-import { v2WerkzeugeSetzen } from "./werkzeugTor.js";
+import { appTorTeil } from "../kern/appTor.js";   // A61 (C) : la Zufuhr hors V2 (src/lib/v2Zufuhr.js), déposée par src/supabase.js
 import { v2EchteDatenAn } from "./schalter.js";
 import { useLeser } from "./leserHook.js";   // LOT 4f : le hook vit dans un .js (react-refresh)
 import { quellenSicht, verweigertText } from "./sicht.js";
 
 /** LOT 4b (décision coordination 18.12) : LECTURE DÉDIÉE côté anschluss par la porte storage EXISTANTE (lib/storage.js
- *  `sGet`) et la file du catalogue (zwillingRegler/stand.js), chargées à la demande ici (composant d'écran) : les modules
+ *  `sGet`) et la file du catalogue (zwillingRegler/stand.js), chargées à la demande HORS V2 (A61 : src/lib/v2Zufuhr.js) : les modules
  *  .js de la V2 n'importent rien qui tire la paie (keine-paie). Clé AUS : rien chargé, rien lu. Aucune ligne dans les hôtes. */
 export function zusatzAnstossen({ an = v2EchteDatenAn, sofort = false } = {}) {
   if (!an()) return null;
-  // LOT 4f : les règles des métiers (véhicule, places, stock, plan matériel, recherche de logement) et la réponse V1
-  // (Machbarkeit) — chargées ici, à la demande, déposées dans werkzeugTor.js ; un échec laisse l'outil absent (« nicht gelesen »).
-  const werkzeuge = Promise.all([import("../../fuhrpark/logic.js"), import("../../fahrgemeinschaft/logic.js"), import("../../material/logic.js"),
-    import("../../unterkunft/entscheidung.js"), import("../../einsatzsteuerung/wochePruefen.js")])
-    .then(([fp, fg, mat, uk, wp]) => v2WerkzeugeSetzen({ fahrzeugNutzungssperre: fp.fahrzeugNutzungssperre, fuehrerscheinStatus: fp.fuehrerscheinStatus,
-      sitzplaetze: fg.sitzplaetze, artikelStand: mat.artikelStand, materialVerlauf: mat.materialVerlauf, suchLinks: uk.suchLinks, suchFiche: uk.suchFiche,
-      wochePruefen: wp.wochePruefen }))
+  // A61 (C, 19.12) : plus AUCUN import() ici. Les règles des métiers, la réponse V1 (Machbarkeit), storage, le catalogue du
+  // Regler et l'urteil médical se chargent HORS V2 (src/lib/v2Zufuhr.js, même corps qu'hier), déposé dans kern/appTor.js par
+  const laden = appTorTeil("v2Zufuhr");   // src/supabase.js (ligne A61 complétée) — la V2 ne voit que la porte.
+  // Porte vide (banc, app pas encore chargée) : rien n'est lu, les outils restent absents → « nicht gelesen », comme un échec.
+  if (typeof laden !== "function") return null;
+  return Promise.resolve()
+    .then(() => laden())
+    .then((m) => m.v2ZusatzLaden({ an, sofort }))
+    // même résultat qu'hier : la promesse de v2ZusatzMelden, ou null sur tout échec (« nicht gelesen »)
     .catch(() => null);
-  return Promise.all([import("../../../lib/storage.js"), import("../../zwillingRegler/stand.js"), import("../../verwaltung/medizinUrteil.js"), werkzeuge])
-    .then(([st, ks, mz]) => v2ZusatzMelden(st.sGet, { an, sofort, katalog: () => { const k = ks.verteilungStand(); return k ? [...k.zeilen].map(([id, profile]) => ({ id, profile })) : null; },
-      dossierSichtbar: () => !mz.medizinVerdeckt() }))   // LOT 4c : pièces médicales masquées → dossier non passé
-    .catch(() => null);
+  // Vers la V2 : les outils des métiers par werkzeugTor.js et les RÉSULTATS de l'app (catalogue lu, urteil médical) par
+  // zusatz.js — portes existantes, mêmes noms. QuellenBand n'atteint plus la paie (keine-paie : cliquet rétréci).
 }
 
 export const heuteIso = () => tagVon(Math.floor(Date.now() / 60000));

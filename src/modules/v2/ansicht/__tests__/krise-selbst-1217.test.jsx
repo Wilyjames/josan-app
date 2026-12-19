@@ -52,7 +52,10 @@ describe("Krise A · B · C", () => {
   it("entscheidung.js n'est chargé qu'au clic (import dynamique), jamais en statique", () => {
     const s = lies("src/modules/v2/ansicht/V2Krise.jsx");
     expect(s).not.toMatch(/^import .*entscheidung\.js/m);
-    expect(s).toContain('import("../../unterkunft/entscheidung.js")');
+    expect(s).not.toMatch(/entscheidung\.js["']\s*\)/);   // A61 (C) : plus d'import() non plus — la V2 n'atteint plus roles → paie
+    expect(s).toMatch(/const oeffnen = async[^\n]*\n\s*const m = await werkzeuge\(\);/);   // chargé au clic seulement
+    expect(s).toContain('appTorTeil("unterkunft")');   // par la porte kern/appTor.js…
+    expect(lies("src/supabase.js")).toContain('unterkunft: () => import("./modules/unterkunft/entscheidung.js")');   // …déposée hors V2, à la demande
   });
 });
 
