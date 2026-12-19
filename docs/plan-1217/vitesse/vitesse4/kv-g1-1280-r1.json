@@ -1,0 +1,540 @@
+{
+ "viewport": 1280,
+ "rolle": "chefin",
+ "cpu": 4,
+ "netz": "fast3g",
+ "prod_schluessel": 290,
+ "anmeldung": {
+  "formular_ms": 4005,
+  "lcp_ms": 3776,
+  "interaktiv_ms": 36254,
+  "js_kb": 4174,
+  "js_n": 8,
+  "req_n": 16,
+  "lange": {
+   "n": 5,
+   "summe": 972,
+   "max": 477
+  }
+ },
+ "start": {
+  "menue_ms": 4942,
+  "ruhe_ms": 4942,
+  "js_kb_bis_menue": 8,
+  "js_n_bis_menue": 7,
+  "req_n_bis_menue": 48,
+  "js_kb_bis_ruhe": 8,
+  "req_n_bis_ruhe": 48,
+  "lange": {
+   "n": 8,
+   "summe": 1755,
+   "max": 477
+  },
+  "rpc": [
+   {
+    "ms": 1408,
+    "m": "POST",
+    "name": "rpc/autopilot_stufen_lesen",
+    "status": 200,
+    "code": null,
+    "body": "{}"
+   },
+   {
+    "ms": 2748,
+    "m": "POST",
+    "name": "rpc/plan_wochen_lesen",
+    "status": 200,
+    "code": null,
+    "body": "{\"p_tags\":[\"13.07-19.07.26\",\"20.07-26.07.26\",\"27.07-02.08.26\",\"03.08-09.08.26\",\"10.08-16.08.26\",\"17.08-23.08.26\",\"24.08-30.08.26\",\"31.08-06.09.26\",\"07.09-13.09.26\",\"14.09-20.09.26\",\"21.09-27.09.26\",\"28.09-04.10.26\",\"05.10-11.10.26\",\"12.10-18.10.26\",\"19.10-25.10.26\",\"26.10-01.11.26\",\"02.11-08.11.26\",\"09.11-15.11.26\",\"16.11-22.11.26\",\"23.11-29.11.26\",\"30.11-06.12.26\",\"07.12-13.12.26\",\"14.12-20.12.26\",\"21.12-27.12.26\",\"28.12-03.01.27\"]}"
+   },
+   {
+    "ms": 3129,
+    "m": "POST",
+    "name": "rpc/app_state_eigen_viele_lesen",
+    "status": 200,
+    "code": null,
+    "body": "{\"p_keys\":[\"state:conf2\",\"state:durchfuehrung\",\"state:zeitbefunde\"]}"
+   },
+   {
+    "ms": 3422,
+    "m": "POST",
+    "name": "rpc/zwilling_ablauf_stufen_lesen",
+    "status": 200,
+    "code": null,
+    "body": "{}"
+   },
+   {
+    "ms": 3443,
+    "m": "POST",
+    "name": "rpc/zwilling_schutz_regler_lesen",
+    "status": 200,
+    "code": null,
+    "body": "{}"
+   }
+  ],
+  "welle_ende_ms": 4990,
+  "req_n_welle": 61,
+  "js_kb_welle": 10,
+  "js_liste": [
+   "-40253 179k parser index-BMF341Ai.js",
+   "-40253 1k parser rolldown-runtime-DAXXjFlN.js",
+   "-40253 137k parser vendor-start-CSH5w4Rr.js",
+   "-37043 2540k script geteilt-DIeMVIkc.js",
+   "-37043 348k script vendor-Dbd1nKM8.js",
+   "-37043 340k script stil-CftfDs_a.js",
+   "-37043 2k script liesZeile-zYl5pL1l.js",
+   "-37043 627k script App-VoYAcQwe.js",
+   "-4584 1k script dateiWarteIdb-BbKElS47.js",
+   "1401 1k script faulVorladen-DcoV5ztS.js",
+   "3294 6k script planFolger-BRdi9eCH.js",
+   "3802 0k script geteilt-spaet-OwsV3_lV.js",
+   "3802 0k script geteilt-ma-vHG1GsDd.js",
+   "4201 3k script ZentraleBand-DuKIVj2G.js",
+   "4201 0k script tagesbericht-BUArRDOQ.js",
+   "4201 0k script DispoTeamLeiste-CelBWZ_B.js"
+  ],
+  "supabase_n": 38,
+  "supabase_doppelt": [
+   "10× app_state",
+   "4× role_permissions",
+   "2× token",
+   "2× app_config",
+   "2× rechte_katalog",
+   "2× profiles",
+   "2× rpc/autopilot_stufen_lesen",
+   "2× plan_wochen",
+   "2× rpc/plan_wochen_lesen",
+   "2× rpc/app_state_eigen_viele_lesen",
+   "2× app_state[state:verwaltung]",
+   "2× rpc/zwilling_ablauf_stufen_lesen",
+   "2× rpc/zwilling_schutz_regler_lesen",
+   "2× app_state[state:dokumente]"
+  ],
+  "supabase_alle": [
+   "app_config",
+   "app_state",
+   "app_state[state:dokumente]",
+   "app_state[state:verwaltung]",
+   "plan_wochen",
+   "profiles",
+   "rechte_katalog",
+   "role_permissions",
+   "rpc/app_state_eigen_viele_lesen",
+   "rpc/autopilot_stufen_lesen",
+   "rpc/plan_wochen_lesen",
+   "rpc/zwilling_ablauf_stufen_lesen",
+   "rpc/zwilling_schutz_regler_lesen",
+   "token"
+  ],
+  "supabase_detail": [
+   {
+    "ms": 123,
+    "m": "POST",
+    "p": "/auth/v1/token?grant_type=password",
+    "body": "{\"email\":\"p-rolle-chefin@bank.test\",\"password\":\"bank\",\"gotrue_meta_security\":{}}",
+    "stk": [
+     "?@index-BMF341Ai.js:29:157386",
+     "?@index-BMF341Ai.js:29:156450",
+     "?@index-BMF341Ai.js:21:50839",
+     "?@index-BMF341Ai.js:29:3444",
+     "?@vendor-start-CSH5w4Rr.js:7:2862",
+     "is@vendor-start-CSH5w4Rr.js:7:9583",
+     "V@vendor-start-CSH5w4Rr.js:7:9275",
+     "signInWithPassword@vendor-start-CSH5w4Rr.js:9:20689",
+     "je@index-BMF341Ai.js:132:6419",
+     "yd@vendor-start-CSH5w4Rr.js:17:126051",
+     "?@vendor-start-CSH5w4Rr.js:17:131042",
+     "pn@vendor-start-CSH5w4Rr.js:17:15075",
+     "wd@vendor-start-CSH5w4Rr.js:17:127278",
+     "up@vendor-start-CSH5w4Rr.js:18:28445",
+     "cp@vendor-start-CSH5w4Rr.js:18:28267",
+     "eval@:0:57",
+     "evaluate@:371:15",
+     "?@:0:43"
+    ]
+   },
+   {
+    "ms": 768,
+    "m": "GET",
+    "p": "/rest/v1/app_config?select=key,value&key=in.(read_from,kv_spiegel,kollision_spur,schreib_quittung)",
+    "body": "",
+    "stk": [
+     "?@index-BMF341Ai.js:29:157386",
+     "?@index-BMF341Ai.js:29:156450",
+     "?@index-BMF341Ai.js:21:51090",
+     "?@index-BMF341Ai.js:29:3444",
+     "?@vendor-start-CSH5w4Rr.js:10:48502",
+     "?@vendor-start-CSH5w4Rr.js:10:49088"
+    ]
+   },
+   {
+    "ms": 768,
+    "m": "GET",
+    "p": "/rest/v1/rechte_katalog?select=recht&order=recht.asc&offset=0&limit=1000",
+    "body": "",
+    "stk": [
+     "?@index-BMF341Ai.js:29:157386",
+     "?@index-BMF341Ai.js:29:156450",
+     "?@index-BMF341Ai.js:21:51090",
+     "?@index-BMF341Ai.js:29:3444",
+     "?@vendor-start-CSH5w4Rr.js:10:48502",
+     "?@vendor-start-CSH5w4Rr.js:10:49088"
+    ]
+   },
+   {
+    "ms": 768,
+    "m": "GET",
+    "p": "/rest/v1/role_permissions?select=rolle,permission&order=rolle.asc,permission.asc&offset=0&limit=1000",
+    "body": "",
+    "stk": [
+     "?@index-BMF341Ai.js:29:157386",
+     "?@index-BMF341Ai.js:29:156450",
+     "?@index-BMF341Ai.js:21:51090",
+     "?@index-BMF341Ai.js:29:3444",
+     "?@vendor-start-CSH5w4Rr.js:10:48502",
+     "?@vendor-start-CSH5w4Rr.js:10:49088"
+    ]
+   },
+   {
+    "ms": 768,
+    "m": "GET",
+    "p": "/rest/v1/role_permissions?select=rolle,permission&order=rolle.asc,permission.asc&offset=1000&limit=1000",
+    "body": "",
+    "stk": [
+     "?@index-BMF341Ai.js:29:157386",
+     "?@index-BMF341Ai.js:29:156450",
+     "?@index-BMF341Ai.js:21:51090",
+     "?@index-BMF341Ai.js:29:3444",
+     "?@vendor-start-CSH5w4Rr.js:10:48502",
+     "?@vendor-start-CSH5w4Rr.js:10:49088"
+    ]
+   },
+   {
+    "ms": 802,
+    "m": "GET",
+    "p": "/rest/v1/profiles?select=role,drole,mitarbeiter_id,email,aktiv,droles&id=eq.00000000-0000-4000-8000-000000045057",
+    "body": "",
+    "stk": [
+     "?@index-BMF341Ai.js:29:157386",
+     "?@index-BMF341Ai.js:29:156450",
+     "?@index-BMF341Ai.js:21:51090",
+     "?@index-BMF341Ai.js:29:3444",
+     "?@vendor-start-CSH5w4Rr.js:10:48502",
+     "?@vendor-start-CSH5w4Rr.js:10:49088"
+    ]
+   },
+   {
+    "ms": 1393,
+    "m": "POST",
+    "p": "/rest/v1/rpc/autopilot_stufen_lesen",
+    "body": "{}",
+    "stk": [
+     "?@index-BMF341Ai.js:29:157386",
+     "?@index-BMF341Ai.js:29:156450",
+     "?@index-BMF341Ai.js:21:51090",
+     "?@index-BMF341Ai.js:29:3444",
+     "?@vendor-start-CSH5w4Rr.js:10:48502",
+     "?@vendor-start-CSH5w4Rr.js:10:49088"
+    ]
+   },
+   {
+    "ms": 1904,
+    "m": "GET",
+    "p": "/rest/v1/app_state?select=key,value,version,updated_at&key=in.(app:demoglobal,plan:index)",
+    "body": "",
+    "stk": [
+     "?@index-BMF341Ai.js:29:157386",
+     "?@index-BMF341Ai.js:29:156450",
+     "?@index-BMF341Ai.js:21:51090",
+     "?@index-BMF341Ai.js:29:3444",
+     "?@vendor-start-CSH5w4Rr.js:10:48502",
+     "?@vendor-start-CSH5w4Rr.js:10:49088"
+    ]
+   },
+   {
+    "ms": 1912,
+    "m": "GET",
+    "p": "/rest/v1/plan_wochen?select=tag,monday&kopf=not.is.null&deleted_at=is.null&order=monday.asc",
+    "body": "",
+    "stk": [
+     "?@index-BMF341Ai.js:29:157386",
+     "?@index-BMF341Ai.js:29:156450",
+     "?@index-BMF341Ai.js:21:51090",
+     "?@index-BMF341Ai.js:29:3444",
+     "?@vendor-start-CSH5w4Rr.js:10:48502",
+     "?@vendor-start-CSH5w4Rr.js:10:49088"
+    ]
+   },
+   {
+    "ms": 2556,
+    "m": "GET",
+    "p": "/rest/v1/app_state?select=key,value,version,updated_at&key=in.(state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state:finanzen,state:fuelwk,state:lohnabschluss,state",
+    "body": "",
+    "stk": [
+     "?@index-BMF341Ai.js:29:157386",
+     "?@index-BMF341Ai.js:29:156450",
+     "?@index-BMF341Ai.js:21:51090",
+     "?@index-BMF341Ai.js:29:3444",
+     "?@vendor-start-CSH5w4Rr.js:10:48502",
+     "?@vendor-start-CSH5w4Rr.js:10:49088"
+    ]
+   },
+   {
+    "ms": 2556,
+    "m": "GET",
+    "p": "/rest/v1/app_state?select=key,value,version,updated_at&key=in.(plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.08-09.08.26,plan:week:10.08-16.08.26,plan:week:17",
+    "body": "",
+    "stk": [
+     "?@index-BMF341Ai.js:29:157386",
+     "?@index-BMF341Ai.js:29:156450",
+     "?@index-BMF341Ai.js:21:51090",
+     "?@index-BMF341Ai.js:29:3444",
+     "?@vendor-start-CSH5w4Rr.js:10:48502",
+     "?@vendor-start-CSH5w4Rr.js:10:49088"
+    ]
+   },
+   {
+    "ms": 2556,
+    "m": "GET",
+    "p": "/rest/v1/app_state?select=key,value,version,updated_at&key=in.(state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)",
+    "body": "",
+    "stk": [
+     "?@index-BMF341Ai.js:29:157386",
+     "?@index-BMF341Ai.js:29:156450",
+     "?@index-BMF341Ai.js:21:51090",
+     "?@index-BMF341Ai.js:29:3444",
+     "?@vendor-start-CSH5w4Rr.js:10:48502",
+     "?@vendor-start-CSH5w4Rr.js:10:49088"
+    ]
+   },
+   {
+    "ms": 2556,
+    "m": "POST",
+    "p": "/rest/v1/rpc/plan_wochen_lesen",
+    "body": "{\"p_tags\":[\"13.07-19.07.26\",\"20.07-26.07.26\",\"27.07-02.08.26\",\"03.08-09.08.26\",\"10.08-16.08.26\",\"17.08-23.08.26\",\"24.08-30.08.26\",\"31.08-06.09.26\",\"07.09-13.09.",
+    "stk": [
+     "?@index-BMF341Ai.js:29:157386",
+     "?@index-BMF341Ai.js:29:156450",
+     "?@index-BMF341Ai.js:21:51090",
+     "?@index-BMF341Ai.js:29:3444",
+     "?@vendor-start-CSH5w4Rr.js:10:48502",
+     "?@vendor-start-CSH5w4Rr.js:10:49088"
+    ]
+   },
+   {
+    "ms": 3112,
+    "m": "POST",
+    "p": "/rest/v1/rpc/app_state_eigen_viele_lesen",
+    "body": "{\"p_keys\":[\"state:conf2\",\"state:durchfuehrung\",\"state:zeitbefunde\"]}",
+    "stk": [
+     "?@index-BMF341Ai.js:29:157386",
+     "?@index-BMF341Ai.js:29:156450",
+     "?@index-BMF341Ai.js:21:51090",
+     "?@index-BMF341Ai.js:29:3444",
+     "?@vendor-start-CSH5w4Rr.js:10:48502",
+     "?@vendor-start-CSH5w4Rr.js:10:49088"
+    ]
+   },
+   {
+    "ms": 3229,
+    "m": "GET",
+    "p": "/rest/v1/app_state?select=key,value,version,updated_at&key=in.(state:brett,state:brettack,state:anschlaege,state:anschlag_lesungen)",
+    "body": "",
+    "stk": [
+     "?@index-BMF341Ai.js:29:157386",
+     "?@index-BMF341Ai.js:29:156450",
+     "?@index-BMF341Ai.js:21:51090",
+     "?@index-BMF341Ai.js:29:3444",
+     "?@vendor-start-CSH5w4Rr.js:10:48502",
+     "?@vendor-start-CSH5w4Rr.js:10:49088"
+    ]
+   },
+   {
+    "ms": 3244,
+    "m": "GET",
+    "p": "/rest/v1/app_state?select=value,version,updated_at&key=eq.state:verwaltung",
+    "body": "",
+    "stk": [
+     "?@index-BMF341Ai.js:29:157386",
+     "?@index-BMF341Ai.js:29:156450",
+     "?@index-BMF341Ai.js:21:51090",
+     "?@index-BMF341Ai.js:29:3444",
+     "?@vendor-start-CSH5w4Rr.js:10:48502",
+     "?@vendor-start-CSH5w4Rr.js:10:49088"
+    ]
+   },
+   {
+    "ms": 3405,
+    "m": "POST",
+    "p": "/rest/v1/rpc/zwilling_ablauf_stufen_lesen",
+    "body": "{}",
+    "stk": [
+     "?@index-BMF341Ai.js:29:157386",
+     "?@index-BMF341Ai.js:29:156450",
+     "?@index-BMF341Ai.js:21:51090",
+     "?@index-BMF341Ai.js:29:3444",
+     "?@vendor-start-CSH5w4Rr.js:10:48502",
+     "?@vendor-start-CSH5w4Rr.js:10:49088"
+    ]
+   },
+   {
+    "ms": 3407,
+    "m": "POST",
+    "p": "/rest/v1/rpc/zwilling_schutz_regler_lesen",
+    "body": "{}",
+    "stk": [
+     "?@index-BMF341Ai.js:29:157386",
+     "?@index-BMF341Ai.js:29:156450",
+     "?@index-BMF341Ai.js:21:51090",
+     "?@index-BMF341Ai.js:29:3444",
+     "?@vendor-start-CSH5w4Rr.js:10:48502",
+     "?@vendor-start-CSH5w4Rr.js:10:49088"
+    ]
+   },
+   {
+    "ms": 4837,
+    "m": "GET",
+    "p": "/rest/v1/app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null",
+    "body": "",
+    "stk": [
+     "?@index-BMF341Ai.js:29:157386",
+     "?@index-BMF341Ai.js:29:156450",
+     "?@index-BMF341Ai.js:21:51090",
+     "?@index-BMF341Ai.js:29:3444",
+     "?@vendor-start-CSH5w4Rr.js:10:48502",
+     "?@vendor-start-CSH5w4Rr.js:10:49088"
+    ]
+   }
+  ]
+ },
+ "schirme": [
+  {
+   "bereit_ms": 8280,
+   "bereit_sel": "[data-anker=\"mein-zwilling.schritte-v2\"]",
+   "schritte": [
+    {
+     "t": "view:mein_zwilling",
+     "ms": 8280
+    }
+   ],
+   "detail": [
+    "8→1721 1k app_state",
+    "83→1818 1k plan_wochen",
+    "87→1818 0k rpc/zwilling_vorwarnung_melden",
+    "89→1818 0k rpc/zwilling_soll_lesen",
+    "91→2170 0k rpc/zwilling_kette_woche_spanne",
+    "93→2311 0k rpc/zwilling_fristen_wirksam",
+    "93→2319 0k rpc/zwilling_ersatz_offene",
+    "94→2350 0k rpc/zwilling_vorausblick_fakten",
+    "97→2362 0k rpc/client_fehler_uebersicht",
+    "99→2378 0k rpc/push_erreichbarkeit",
+    "245→3450 47k rpc/dokumente_koepfe_stand_seit",
+    "319→2856 0k rpc/app_state_schreibbar",
+    "654→2926 0k app_state",
+    "852→2983 0k app_state",
+    "852→2983 0k rpc/kv_zeilen_lesen",
+    "870→2989 0k rpc/zwilling_fakten_melden",
+    "873→3603 0k rpc/zwilling_fakten_melden",
+    "876→3646 0k rpc/zwilling_fakten_melden",
+    "886→3651 0k rpc/zwilling_fakten_melden",
+    "897→3651 0k app_state",
+    "897→3651 0k rpc/app_state_eigen_viele_lesen",
+    "907→3889 0k rpc/app_state_eigen_lesen",
+    "907→4007 0k app_state[state:fuhrpark]",
+    "1018→4201 0k app_state",
+    "1694→4201 0k app_state[state:dokumente]",
+    "1834→4201 1k app_state",
+    "1834→4201 2k app_state",
+    "1834→4772 1k app_state",
+    "1837→4461 0k app_state[state:unterkunft_entscheidungen]",
+    "1845→4605 1k rpc/plan_wochen_lesen",
+    "1851→4697 2k rpc/plan_wochen_lesen",
+    "1851→4720 1k rpc/plan_wochen_lesen",
+    "2377→4831 0k /functions/v1/admin-accounts",
+    "2865→5034 0k app_state[state:eventlog]",
+    "3017→5253 0k rpc/kv_zeilen_lesen",
+    "3099→5281 0k rpc/zwilling_fakten_melden",
+    "3124→5294 0k rpc/app_state_eigen_lesen",
+    "3124→5345 0k app_state[state:verwaltung]",
+    "3658→5367 1k rpc/zwilling_fakten_lesen",
+    "4227→5622 0k app_state",
+    "4376→6464 48k app_state[state:dokumente]",
+    "4467→5860 0k app_state[state:unterkunft_entscheidungen]",
+    "4618→5943 1k app_state",
+    "4618→5890 0k rpc/app_state_eigen_viele_lesen",
+    "4726→5977 1k rpc/zwilling_messung_lesen",
+    "5041→6225 0k rpc/app_state_praefix_lesen",
+    "5253→6824 0k rpc/kv_zeilen_lesen",
+    "5359→6833 0k app_state",
+    "5642→6824 0k app_state[state:eventlog_stand]",
+    "5880→6834 0k app_state",
+    "6083→6835 0k rpc/zwilling_messung_stunden_setzen",
+    "6146→7846 0k rpc/zwilling_kette_woche_schreiben",
+    "7026→8076 0k rpc/dokument_setzen",
+    "7037→8076 1k app_state",
+    "7037→8076 0k rpc/kv_zeilen_lesen",
+    "7037→8076 1k rpc/app_state_eigen_viele_lesen",
+    "8041→offen 0k app_state",
+    "8202→offen 0k rpc/zwilling_kette_woche_schreiben",
+    "8210→offen 0k rpc/zwilling_mein_zwilling_spiegeln",
+    "8210→offen 0k rpc/zwilling_meine_ablaeufe"
+   ],
+   "supabase_top": [
+    "29× app_state",
+    "10× rpc/zwilling_fakten_melden",
+    "8× rpc/kv_zeilen_lesen",
+    "6× rpc/app_state_eigen_viele_lesen",
+    "6× rpc/plan_wochen_lesen",
+    "4× rpc/app_state_eigen_lesen",
+    "4× app_state[state:dokumente]",
+    "4× app_state[state:unterkunft_entscheidungen]",
+    "4× rpc/zwilling_kette_woche_schreiben",
+    "2× plan_wochen",
+    "2× rpc/zwilling_vorwarnung_melden",
+    "2× rpc/zwilling_soll_lesen",
+    "2× rpc/zwilling_kette_woche_spanne",
+    "2× rpc/zwilling_fristen_wirksam",
+    "2× rpc/zwilling_ersatz_offene",
+    "2× rpc/zwilling_vorausblick_fakten",
+    "2× rpc/client_fehler_uebersicht",
+    "2× rpc/push_erreichbarkeit",
+    "2× rpc/dokumente_koepfe_stand_seit",
+    "2× rpc/app_state_schreibbar",
+    "2× app_state[state:fuhrpark]",
+    "2× admin-accounts",
+    "2× app_state[state:eventlog]",
+    "2× app_state[state:verwaltung]",
+    "2× rpc/zwilling_fakten_lesen",
+    "2× rpc/zwilling_messung_lesen",
+    "2× rpc/app_state_praefix_lesen",
+    "2× app_state[state:eventlog_stand]",
+    "2× rpc/zwilling_messung_stunden_setzen",
+    "2× rpc/dokument_setzen"
+   ],
+   "schirm": "view:mein_zwilling@[data-anker=\"mein-zwilling.schritte-v2\"]",
+   "gefunden": true,
+   "ms": 8355,
+   "netz_ms": 8280,
+   "js_kb": 0,
+   "js_n": 0,
+   "req_n": 121,
+   "lange": {
+    "n": 19,
+    "summe": 2693,
+    "max": 704
+   },
+   "titel": "Mein digitaler Zwilling"
+  }
+ ],
+ "offen_am_ende": [
+  "13095 Fetch http://supa.staging.localhost:54329/rest/v1/app_state?select=version",
+  "13257 Fetch http://supa.staging.localhost:54329/rest/v1/rpc/zwilling_kette_woche_schreiben",
+  "13265 Fetch http://supa.staging.localhost:54329/rest/v1/rpc/zwilling_mein_zwilling_spiegeln",
+  "13265 Fetch http://supa.staging.localhost:54329/rest/v1/rpc/zwilling_meine_ablaeufe",
+  "13479 Fetch http://supa.staging.localhost:54329/rest/v1/rpc/dokumente_kopf_stand_fiche"
+ ],
+ "fremd_abgewiesen": 0,
+ "beob": [
+  "858 fehlt"
+ ]
+}

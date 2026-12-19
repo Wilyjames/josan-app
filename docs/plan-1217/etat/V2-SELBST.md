@@ -1,4 +1,4 @@
-# État V2-SELBST (fenêtre V2-SELBST, session_016ocQJZ6TZzFfqxxtqqzf8L) — branche reprise/vitesse3-1218 (avant : reprise/vitesse-1218, reprise/v2-selbst5-1218)
+# État V2-SELBST (fenêtre V2-SELBST, session_016ocQJZ6TZzFfqxxtqqzf8L) — branche reprise/vitesse4-1218 (avant : reprise/vitesse3-1218, reprise/vitesse-1218, reprise/v2-selbst5-1218)
 
 Mis à jour : 18.12.2026 (voir horodatage du commit).
 
@@ -71,6 +71,27 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   112/112 verts UTC + Berlin (design.klassen-existieren compris) ; build factice 156 fichiers, 0 hôte.
 - URGENT pose m : reprise/pose-m-selbst-zeit-1218 2ba599541c — bancs v2_selbst_faelle semés à midi Berlin (rouges 23-24 h UTC).
 
+- VITESSE 3 PRÊT 967427600f — ACCEPTÉE (COORD 23:31), pose n #36.
+- START-RPC (ordre COORD 23:31) sur reprise/start-rpc-1218 : démarrage réel des 16 profils (clés de prod du 18.12 au soir),
+  19 RPC zwilling_*/autopilot_*/netz_*, 273 appels, 0 refus ; le 403 MA (ablauf_stufen/schutz_regler) n'existe que
+  fix:leser_akteur_1218 AUS. Tableau docs/plan-1217/vitesse/START-RPC.md ; banc start-rpc-1218/start-rpc-pglite (4/4
+  UTC+Berlin, contre-épreuves 55000 et 42501) ; rien ne manque face à ROUGES (AUDIT-403) ; aucun correctif.
+
+- START-RPC PRÊT FINAL b70495d079 — ACCEPTÉ (pose n #51).
+
+## PRÉSENT — VITESSE 4 (ordre COORD 00:09Z), reprise/vitesse4-1218 (sur vitesse3 967427600f)
+- Rapport docs/plan-1217/vitesse/MESURE-VITESSE4.md (+ vitesse4/*.json). Aucune ligne de l'app changée (diff = banc seul).
+- Banc messen.mjs : --supa-gzip (JSON compressé comme la prod : sans lui, chiffres gonflés ×1,5 à ×7), --dok-koepfe (têtes
+  state:dokumente par le chemin normal : 8 Mo « ganz » = artefact du double), --frueh, --detail, --beobachte, pause:<ms>.
+- MZ/Regler à froid (8,3/8,8 s → 4,7/5,2 s) : corrigé par geteilt-mz de V2-MZ (1629017257) — mon doublon
+  (VITE_PERF_ZWILLING_SCHNITT_1218) RETIRÉ sur arbitrage COORD.
+- Planspiel 8,1-8,8 s jusqu'à la ville (gen 4,1 s + exécution 3,3 s + lectures 2,8 s) : perf:planspiel_vorladen_1218
+  ABANDONNÉE (PlanspielTor.jsx épinglé, STOP COORD ; fichier = base, garde verte). Pistes dans le rapport §3.
+- V2 Lage/Dossier/Krise : 0,02-0,6 s / Krise ≈ 1 s (un aller-retour) — pas de coût lourd.
+- A36 : Empfehlung fix:selbst_rueckgaengig_1218 = an (après migration 20261218580000) — donnée à COORD.
+
 ## FUTUR
-- PRÊT VITESSE 3 à la coordination ; ouvert : vérifier RPC par RPC la clé des zwilling_* du démarrage ; fusion du journal /
+- A44 (zuruecknehmen : pas de bouton sans le droit, message allemand au refus, banc), puis A23 (selbst.js 661/104/765 calculés du catalogue, clé AUS).
+
+- START-RPC PRÊT FINAL (fix:nur_hauptprofil_1213 + sicherheit:krank_datum_1217 AN, vérifiées en prod : 0 refus, banc 4/4) ; FIN DU LOT. Ouvert hors lot : fusion du journal /
   des cloches au démarrage = chantier d'écriture (hors lot).
