@@ -26,14 +26,18 @@ const PAIE = [/(^|\/)lohn[^/]*$/i, /(^|\/)lohnsaetze/i, /^src\/lib\/lohn/i, /^sr
 // À REBASER par le lot d'origine : lg2-01 (chunk-plan.mjs, après VITESSE 4 MZ 1629017257).
 export const CHAINE = ["ls-p1", "ls-p1g", "ls-p5nc", "ls-p4n", "ls-p7", "gc-01", "n2-02", "n2-02bc", "rpp-03",
   "fp-00", "fp-01", "fp-02", "fp-03", "ap-01", "ap-03", "rt2-01", "rn-01", "rn-02c", "sm-01", "sm-02",
-  "ap-05s", "fr-01c", "fr-03", "ap-05oc", "af-03", "a104-01"];
+  "ap-05s", "i151-01", "fr-01c", "ap-05oc", "af-03", "a104-01"];
 // fp-02 : --exclude des 5 fiches que C1 a déjà complétées (I130 §2).
-const EXCLUDE = { "fp-02": ["concept-v2-audit-10-4-1219.md", "concept-v2-audit-18-20-1219.md", "concept-v2-maxalter-1219.md",
+const FR01_1219 = ["concept-v2-buero-listen-1219.md", "fix-planspiel-namen-recht-1219.md", "fix-quellen-widerspruch-1219.md", "fix-schluss-veraltet-1219.md",
+  "fix-v2-dossier-garde-1219.md", "fix-v2-eskalation-katalog-1219.md", "fix-v2-leitung-kennung-1219.md", "fix-v2-signal-domaenen-1219.md",
+  "fix-v2-signal-was-text-1219.md", "perf-planspiel-vorladen-1219.md"].map((f) => `docs/schalter/${f}`);
+// fr-01c après i151-01 (I151, 14 fiches -1219 complètes, a53 compris) : seulement ses fiches hors -1219.
+const EXCLUDE = { "fr-01c": FR01_1219, "fp-02": ["concept-v2-audit-10-4-1219.md", "concept-v2-audit-18-20-1219.md", "concept-v2-maxalter-1219.md",
   "concept-v2-population-1219.md", "concept-v2-ressource-rueckkehr-1219.md"].map((f) => `docs/schalter/${f}`) };
 // Arbre 2 : [branche à fusionner (ou null), patchs qui en dépendent].
 export const BRANCHES = [["reprise/c2-int-montages-1219", ["rpn-01m"]], ["reprise/c2-seul-zyklus-traeger-1219", ["ae-01b"]],
   ["reprise/c2-seul-a54-appelants-1219", ["a54-01", "a54-02"]], ["reprise/c2-seul-a06-6-1219", ["a54-03"]],
-  ["reprise/c2-seul-appelants-a-1219b", ["aa-01"]], ["reprise/c2-int-fristen-fragil-1219b", ["ff-01"]]];
+  ["reprise/c2-seul-appelants-a-1219b", ["aa-01"]], ["reprise/c2-int-fristen-fragil-1219b", ["ff-01", "ff-rt2"]]];
 
 const GENERES = { "src/modules/zwillingRegler/leitstand/fichenIndex.json": "scripts/zwilling-fichen-index.mjs",
   "src/modules/zwillingRegler/messung/schalterManifest.json": "scripts/messung-schalter-manifest.mjs" };
