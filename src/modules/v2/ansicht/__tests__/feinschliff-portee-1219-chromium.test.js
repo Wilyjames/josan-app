@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { ZENTRALEN, menueZentrale } from "../../../gemeinsam/zentralen.js";
-import { FEIN_REGELN } from "../feinschliff1219.js";
+import { FEIN_REGELN, FEIN_CSS } from "../feinschliff1219.js";
 
 const APP = fs.readFileSync(path.resolve(__dirname, "../../../../legacy/App.jsx"), "utf8");
 const ON_REGEL = 'className={view===id||(zk&&zk.glieder.includes(view))?"on":""}';
@@ -82,4 +82,42 @@ describe("portée des règles de page (Chromium, menu réel)", () => {
   it("contre-épreuve : sur Assistent et Entscheidungen, [data-view=lage].on est VRAI (menu de la Zentrale) — l'ancienne portée aurait touché", async () => {
     for (const n of ["assistent", "entscheidungen"]) { const m = await messen(n); expect(m.lageOn).toBe(true); expect(m.alt).toBe(true); }
   });
+});
+
+// HOTFIX J (19.12, défaut vu après déploiement) : au téléphone en tel-premium, T3 met le J à z-index 39 « sous la barre (40) » ;
+// D4 le descend DANS la barre → la barre le couvrait. Banc : la vraie feuille T3 (lue), la barre à z 40 (styles.js l.9830) et le J
+// standard à z 41 (styles.js l.~17980) ; chaque écran de SCHIRM, à 390 et 620, en tel-premium ET sans : elementFromPoint au centre du J
+// = le J (ou un enfant), jamais .mobbar. Contre-épreuve : FEIN_CSS sans le z-index du correctif → ROUGE en tel-premium.
+const T3 = fs.readFileSync(path.resolve(__dirname, "../../../telPremium/t3-zentrale.css"), "utf8");
+const LEISTE = ".mobbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;height:3.75rem;background:#fff}.jd-knopf{position:fixed;right:1rem;bottom:.5rem;z-index:41}";
+const KORREKTUR = ";z-index:41}";
+const OHNE_KORREKTUR = FEIN_CSS.split(KORREKTUR).join("}");
+async function jOben(name, breite, premium, css) {
+  await page.setViewportSize({ width: breite, height: 844 });
+  const [view, inhalt] = SCHIRM[name];
+  const html = `<style>${LEISTE}${T3}${css}</style><div class="shell">${menu(view)}<div class="main"><main class="content">${inhalt}</main></div><span class="jt-tor" style="display:contents"><button class="jd-knopf"><b>J</b><i class="jd-zahl">99+</i></button></span></div>`;
+  const r = await page.evaluate(([html, premium]) => {
+    if (premium) document.documentElement.setAttribute("data-tel-premium", ""); else document.documentElement.removeAttribute("data-tel-premium");
+    document.body.innerHTML = html;
+    const j = document.querySelector(".jd-knopf"); const q = j.getBoundingClientRect(); const t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2);
+    return { oben: !!(t && t.closest(".jd-knopf")), leiste: !!(t && t.closest(".mobbar")) };
+  }, [html, premium]);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  return r;
+}
+describe("HOTFIX J : le J n'est jamais couvert par la barre du bas (téléphone)", () => {
+  it("le correctif est présent une seule fois dans FEIN_CSS (règle D4 du J)", () => {
+    expect(FEIN_CSS.split(KORREKTUR).length - 1).toBe(1);
+    expect(FEIN_REGELN.filter((r) => r.includes(KORREKTUR)).every((r) => r.includes(".jd-knopf.jd-knopf.jd-knopf"))).toBe(true);
+  });
+  for (const name of Object.keys(SCHIRM)) for (const breite of [390, 620]) for (const premium of [false, true]) {
+    it(`${name} · ${breite} · ${premium ? "tel-premium" : "standard"} : clé AN → J visible ; clé AUS → J visible`, async () => {
+      for (const css of [FEIN_CSS, ""]) { const r = await jOben(name, breite, premium, css); expect(r.leiste).toBe(false); expect(r.oben).toBe(true); }
+    });
+  }
+  for (const name of ["lageV2", "mzV2"]) for (const breite of [390, 620]) {
+    it(`contre-épreuve : ${name} · ${breite} · tel-premium, SANS le correctif → J couvert par .mobbar`, async () => {
+      const r = await jOben(name, breite, true, OHNE_KORREKTUR); expect(r.leiste).toBe(true); expect(r.oben).toBe(false);
+    });
+  }
 });

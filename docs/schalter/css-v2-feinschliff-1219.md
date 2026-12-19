@@ -20,7 +20,7 @@ kein Abwesenheitsgrund.
 | 1 | « neu · V2 » sitzt auf dem Rand und überdeckt die nächste Karte (kein Abstand zwischen zwei gestrichelten Rahmen) | Abstand `.875rem` über jeder « neu »-Karte ; Marke auf dem eigenen Rand |
 | 2 | Doppelter Rahmen : gestrichelter Gold-Umriss + Rand/Schatten der Karte (Breite geht verloren) | ein einziger Rahmen : der gestrichelte Gold-Rand IST der Kartenrand ; kein Umriss, kein Schatten (10 Pixel Breite zurück bei 390) |
 | 3 | Quellen-Pillen über 2 Zeilen, Text bricht schlecht | Radius `.5rem`, sauberer Umbruch ; in schmaler Spalte (≤ 30rem) als Listenzeilen untereinander |
-| 4 | J-Knopf (und « 99+ ») überdeckt Knöpfe (« Ursache prüfen ») und Pillen | Lage und Mein digitaler Zwilling : am Telefon sitzt J IN der unteren Leiste, rechts, auf einem reservierten Platz (auch im Telefon-Premium-Modus) ; ab Tablet-Breite bekommt J rechts eine eigene Spalte |
+| 4 | J-Knopf (und « 99+ ») überdeckt Knöpfe (« Ursache prüfen ») und Pillen | Lage und Mein digitaler Zwilling : am Telefon sitzt J IN der unteren Leiste, rechts, auf einem reservierten Platz (auch im Telefon-Premium-Modus), und liegt ÜBER der Leiste (z-index 41 > 40, Hotfix 19.12 : im Premium-Modus lag J sonst unter der Leiste und war unsichtbar ; Dialoge, Menüs, Toasts bleiben darüber) ; ab Tablet-Breite bekommt J rechts eine eigene Spalte |
 | 5 | Inhalt läuft unter die untere Leiste | Lage und Mein digitaler Zwilling : Rand unten = Leiste + J + `env(safe-area-inset-bottom)` |
 | 6 | Titel blassgrau, Kontrast zu schwach | Titel dunkel (`--tinte`, ≥ 4,5:1) ; der Zustand bleibt in der Nebenzeile (Zweitfarbe) |
 | 7 | « Ursache prüfen » wirkt ohne Erklärung deaktiviert | der Grund (schon im `title`) steht sichtbar unter der Beschriftung, voller Kontrast |
