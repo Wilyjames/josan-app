@@ -256,10 +256,25 @@ describe("③ Krise1640 (krise_voll / krise_finition) et TrancheVergleich (vergl
 describe("④ concept:v2_zwilling_echt_1218 : Büro et Strategie réels — inatteignables dès que echte_daten est AN (constat)", () => {
   const z = () => QUELLE.get("src/modules/v2/ansicht/zwilling/V2Zwilling.jsx") || "";
   it("BueroEcht / StrategieEcht ne sont rendus que par Antwort, Antwort seulement par SzenarienInhalt, derrière kopieGesperrt()", () => {
-    // I167b · C2-ZWILLING-ECHT-ZUGANG : le relais echtZugang.jsx rend BueroEcht derrière SA clé fix:v2_zwilling_echt_zugang_1219 (AUS ici)
-    const ZUGANG = "src/modules/v2/ansicht/zwilling/echtZugang.jsx";
-    expect([...QUELLE].filter(([, t]) => /<BueroEcht\b|<StrategieEcht\b/.test(t)).map(([f]) => f).sort()).toEqual(["src/modules/v2/ansicht/zwilling/V2Zwilling.jsx", ...(QUELLE.has(ZUGANG) ? [ZUGANG] : [])].sort());
-    if (QUELLE.has(ZUGANG)) expect(QUELLE.get(ZUGANG)).toMatch(/if \(!echtZugangOffen\(\)\) return el;/);
+    // I167b · C2-ZWILLING-ECHT-ZUGANG, relais echtZugang.jsx (clé fix:v2_zwilling_echt_zugang_1219, AUS ici). Depuis I170e le relais
+    // ne rend plus BueroEcht lui-même : il rend ce que l'HÔTE lui passe (<Buero />, <Strategie />). Exigé (I170f) : V2Zwilling.jsx
+    // reste le SEUL fichier qui rend BueroEcht/StrategieEcht ; le relais n'importe aucun des deux et reste fermé par echtZugangOffen() ;
+    // l'hôte réel (V2Zwilling.jsx s'il appelle le relais, sinon son patch besoins/I167b/01) lui passe EXACTEMENT les deux vrais écrans.
+    const ZUGANG = "src/modules/v2/ansicht/zwilling/echtZugang.jsx", HOTE = "src/modules/v2/ansicht/zwilling/V2Zwilling.jsx";
+    const HOTE_PATCH = "docs/plan-1217/compte2/besoins/I167b/zwilling-echt-zugang/01-V2Zwilling-echt-zugang.patch";
+    expect([...QUELLE].filter(([, t]) => /<BueroEcht\b|<StrategieEcht\b/.test(t)).map(([f]) => f).sort()).toEqual([HOTE]);
+    if (QUELLE.has(ZUGANG)) {
+      const zg = QUELLE.get(ZUGANG);
+      expect(zg).toMatch(/if \(!echtZugangOffen\(\)\) return el;/);
+      const IMPORT_ECHT = /^\s*import\s[^;\n]*\b(BueroEcht|StrategieEcht)\b/m;   // une vraie ligne d'import (pas un commentaire)
+      expect('import { BueroEcht } from "./BueroEcht.jsx";').toMatch(IMPORT_ECHT);   // contre-épreuve : la ligne d'avant I170e serait vue
+      expect(zg).not.toMatch(IMPORT_ECHT);
+      expect(zg).toMatch(/typeof Buero === "function" \? <Buero \/>/);
+      expect(zg).toMatch(/typeof Strategie === "function" \? <Strategie \/>/);
+      const hote = QUELLE.get(HOTE) || "";
+      const ruft = /echtZugangDazu\(/.test(hote) ? hote : fs.readFileSync(path.join(process.cwd(), HOTE_PATCH), "utf8");
+      expect(ruft).toMatch(/echtZugangDazu\([^\n]*\{ Strategie: StrategieEcht, Buero: BueroEcht \}\)/);
+    }
     const antwort = z().slice(z().indexOf("function Antwort("), z().indexOf("function SzenarienInhalt"));
     expect(antwort).toMatch(/f\.id === "buero" && v2ZwillingEchtAn\(\)\) return <BueroEcht \/>/);
     expect(antwort).toMatch(/f\.id === "strategie" && v2ZwillingEchtAn\(\)\) return <StrategieEcht \/>/);
