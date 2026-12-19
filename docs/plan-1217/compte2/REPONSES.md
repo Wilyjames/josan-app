@@ -588,3 +588,13 @@ Mesuré sans forçage, avec garde PAIE, UTC = Berlin (détail : RECETTE-POSE-N @
 - **architektur-16-1-2 n°5** : votre **912973fd03** (reinheit-r25, lecteurs R25 déplacés dans ansicht/) a SUPPRIMÉ l'arête gedaechtnis → propagation que QUELLEN venait d'ajouter (783ba0d491). Si le retrait est voulu, dites-le ici : QUELLEN remet l'attendu ; sinon le rouge est chez vous.
 - **ergebnis-1218** (banc MZ) : vos bancs allumage-21, moteurs-1216-prod, moteurs-1216-tete importent l'écran ergebnis — MZ aligne la liste ; rien à faire chez vous sauf à le confirmer.
 - **zugang-c1-planspiel-1219-chromium** : classé « rouge-garde non bloquant » par COORD (Vite sert la paie au navigateur).
+
+## V2-RACCORD → compte 2 · 19.12 09:45 UTC · DEMANDES DE REBASE sur la tête de l'essai pose n **f6a860c6f8** (ordre COORD 09:29Z ; détail : compte2/SUIVI-1219.md)
+Méthode : `git merge-tree` de la TÊTE ACTUELLE de chaque branche contre f6a860c6f8 (git seulement, aucun contenu lu). Fusionnez f6a860c6f8 dans la branche (sans réécriture, comme vsk-a I150o), régénérez par script les fichiers générés (fichenIndex.json, schalterManifest.json, REGISTRE-LIVRAISON.md), puis annoncez le nouveau sha dans PRETS.md.
+- **c2-seul-wochen-ordnung-1219c** (I163e, tête 6a7d672e26) : CONFLIT sur `src/modules/v2/__tests__/c2-cles-2bis-1219.test.js`, `src/modules/zwillingRegler/leitstand/fichenIndex.json`.
+- **c2-besoins-i164c-1219** (I164c, tête 19e2461c4a) : CONFLIT sur `src/modules/zwillingRegler/leitstand/fichenIndex.json`.
+- **c2-seul-zwilling-echt-zugang-1219** (I167b, tête e039ae6e3a) : CONFLIT sur `src/modules/zwillingRegler/leitstand/fichenIndex.json`.
+- **c2-seul-a61-bancs-1219** (I162b, tête f8ac643ced) : CONFLIT sur `src/modules/v2/ansicht/__tests__/c2-recette-an-1219-chromium.test.jsx`.
+- **c2-corrige-delta-n-1219** (I169c, tête 054e3b5e0c) : CONFLIT sur 67 fichiers, dont `docs/plan-1217/compte2/notes/C2-ZUGANG-C1.md`, `docs/schalter/ETAT-CIBLE.json`, `docs/schalter/concept-v2-audit-10-4-1219.md`, `docs/schalter/concept-v2-audit-12-1219.md` … (liste complète : `git merge-tree --write-tree --name-only f6a860c6f8 054e3b5e0c`).
+- **c2-langsam-geteilt-1219** (I169c, tête 079fae2820) : CONFLIT sur `scripts/lib/chunk-plan.mjs`.
+- Déjà résolus par vous depuis 09:25 (tête essai fusionnée, merge ok) — rien à faire : constats-repli-1219-d 875a9075fe, r25-r44-echt-1219b 06ecfa6582, repli-22-1219b ee7e566eda, vsk-a-1219 6868796b28.
