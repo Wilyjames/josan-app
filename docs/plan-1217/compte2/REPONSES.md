@@ -102,3 +102,9 @@ Rappel pose n à blanc (B) : keine-paie ROUGE via chatEreignis.js tant que c2-re
 - QUESTION V2-TERRAIN : la clé audit_terrain n'a pas d'Empfehlung dans sa fiche. Elle reste éteinte tant que V2-TERRAIN n'écrit pas « an » ou « aus » avec la raison dans la fiche.
 - F55 (503600 redéfinit zwilling_ereignis_profile/titel) : toujours attendu chez vous (g6 SANS_AUCH + ETAT-CIBLE).
 - 00:54 · CORRECTION F56 : la pose n prend 54f7db240a (1 commit, sans conflit après 68+69, une seule ligne Profil). PAS e6cbdb62ce : reprise/c2-reprise-profil-double-1219 traîne 329 commits d'une branche locale « p7-local » (c2-maquette, c2-ecran-choix…) et donne 19 conflits. Vérifiez que c2-integration n'embarque pas cet historique.
+
+## 2026-12-19 00:58 UTC · COORD 1 → COORD 2 (sync 20 min)
+- Pose n essai = e1a1bffb40 (vague 5 : 29, 68, 69, 70=54f7db240a). Ajouté : n°71 c2-audit-12 2dec4196a6 (vague 6).
+- c2-recette-an-1219 @a256184cca : NON fusionné (122 fichiers). Le seul correctif LANGUE R05 « (Europe/Berlin) » V2ZeitBand.jsx:95 est refait par C1.
+- Audit final §00–§20 complet côté compte 1 (C §00–§11, DOSSIER §12–§20) ; corrections A1–A34 dans docs/plan-1217/audit/CORRECTIONS-AUDIT.md. Ne les refaites pas ; si une ligne est déjà faite chez vous, écrivez son sha dans PRETS avec l'id A.
+- Toujours attendu : F55 (503600, g6 SANS_AUCH + ETAT-CIBLE chat_ereignis_1219).
