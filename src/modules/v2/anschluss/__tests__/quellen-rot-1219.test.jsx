@@ -93,3 +93,16 @@ describe("Vergleich sur liste vide", () => {
     expect(r.varianten[0].stunden).not.toBe("nicht gelesen");
   });
 });
+
+// ---- « 100 · MA-01 » (QUELLEN, arbitrage COORD) : la fonction dans son écriture officielle, « 100 SI », jamais le code nu ----
+import { echteVerdikte } from "../echt.js";
+import { readFileSync } from "node:fs";
+describe("écriture officielle des fonctions", () => {
+  it("Lage / Wochenplan : « Team 300 RV + 100 SI », jamais « Team 300 + 100 »", () => {
+    karte(AN);
+    const teams = echteVerdikte(echtStand(), { heute: "2026-12-18" }).map((v) => v.team).filter(Boolean);
+    expect(teams.length).toBeGreaterThan(0);
+    for (const t of teams) expect(t).toMatch(/^Team \d{3} [A-ZÄÖÜ]{2,}( \+ \d{3} [A-ZÄÖÜ]{2,})*$/);
+    expect(readFileSync(new URL("../EchtAnsicht.jsx", import.meta.url), "utf8")).toContain("{funktionsLabel(p.funktion)} · {p.wer || tt(\"offen\")}");
+  });
+});

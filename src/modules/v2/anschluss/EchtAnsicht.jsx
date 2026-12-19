@@ -11,7 +11,7 @@
 //  Lecture seule : aucun bouton n'écrit, n'envoie, ne réserve ni n'affecte.
 // ============================================================
 import { useMemo, useState } from "react"; import { fallStart } from "../ansicht/warum/adresse.js";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { funktionsLabel } from "../../../lib/funktionen.js";   /* R2 (19.12, COORD) : la fonction dans son écriture officielle « 100 SI » */
 import { V2Stil, NeuMarke, VerdiktChip, VerdiktBlock } from "../ansicht/Teile.jsx";
 import { datenWahl, v2EchteDatenAn } from "./schalter.js";
 import { echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise } from "./echt.js";
@@ -55,7 +55,7 @@ export function EchtWochenplan() {
                 <tr key={r.id} data-engagement={r.id}>
                   <td>
                     <b style={{ display: "block", marginBottom: ".25rem" }}>{r.baustelle} · {r.zeit}</b>
-                    {r.posten.map((p) => <span key={p.key} className="v2e-slot" {...(p.wer ? {} : { "data-offen": "" })}>{p.funktion} · {p.wer || tt("offen")}</span>)}
+                    {r.posten.map((p) => <span key={p.key} className="v2e-slot" {...(p.wer ? {} : { "data-offen": "" })}>{funktionsLabel(p.funktion)} · {p.wer || tt("offen")}</span>)}
                     <VerdiktChip v={r.verdikt} onClick={() => setAuf(auf === r.id ? null : r.id)} offen={auf === r.id} />
                   </td>
                 </tr>
