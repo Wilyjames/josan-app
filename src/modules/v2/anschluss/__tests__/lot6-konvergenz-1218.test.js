@@ -113,7 +113,7 @@ describe("④ registre des consommateurs et gardes", () => {
     // kern/appTor.js (aucun modèle V2 lu : ils déposent, la V2 lit). Exception étroite, fichier par fichier.
     for (const d of DEPOSANTS) {
       const v2 = readFileSync(join(R, d.slice(1)), "utf8").match(/import\s*\{[^}]*\}\s*from\s+"[^"]*\/v2\/[^"]*"|import\(\s*"[^"]*\/v2\/[^"]*"/g) || [];
-      expect(v2.map((m) => m.replace(/\s+/g, " ").replace(/"[^"]*\/v2\//, '"v2/')), d).toEqual(['import { appTorSetzen } from "v2/kern/appTor.js"']);
+      expect(v2.map((m) => m.replace(/\s+/g, " ").replace(/"[^"]*\/v2\//, '"v2/')), d).toEqual(['import { appTorSetzen } from "v2/kern/appTor.js"', ...(d === "/supabase.js" ? ['import("v2/anschluss/vertretungSicht1219.js"'] : [])]);   // QUELLEN 19.12 (COORD, porte Vertretung) : supabase.js charge AUSSI, en import() dynamique, le lecteur de la suppléance qui se pose dans la porte de sicht.js — rien d'autre
     }
     // l'exception reste étroite : quartiere.js n'importe de v2 que kern/zeit.js
     expect(readFileSync(join(R, "modules/planspiel1215/lesen/quartiere.js"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../../v2/kern/zeit.js"']);

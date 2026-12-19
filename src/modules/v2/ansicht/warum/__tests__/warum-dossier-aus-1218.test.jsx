@@ -43,7 +43,7 @@ export function releve() {
 const F17 = ["@media (max-width:37.5em),(pointer:coarse){.v2e :is(button,summary,[role=button]){min-height:2.75rem;min-width:2.75rem}}\n",
   "@media (pointer:coarse){.v2e .v2e-knopf[data-klein],.v2e button.v2e-vd,.v2e .v2e-wahl button,.v2e .v2k-zeit button{min-height:2.75rem}}\n"];
 function ohneF17(o) {
-  return Object.fromEntries(Object.entries(o).map(([k, v]) => { for (const r of F17) expect(v.split(r).length - 1, `${k} : règle F17`).toBe(1); return [k, F17.reduce((t, r) => t.replace(r, ""), v)]; }));
+  return Object.fromEntries(Object.entries(o).map(([k, v]) => { for (const r of F17) expect(v.split(r).length - 1, `${k} : règle F17`).toBe(0);   /* TERRAIN 19.12 (aus-octet) : F12/F17 sortis de V2E_CSS (derrière concept:v2_zugang_c1_1219) → plus aucune dans le rendu ; le reste toujours à l'octet */ return [k, F17.reduce((t, r) => t.replace(r, ""), v)]; }));
 }
 
 if (process.env.WARUM_DOSSIER_AUS_DUMP) { schalterLeserSetzen(() => BASIS); writeFileSync(FIX, `${JSON.stringify(abdruck(releve()), null, 1)}\n`); }
