@@ -12,6 +12,8 @@
 - `mitWiderspruch(quellen, befunde)` : les sources en cause reçoivent `widerspruch: true` → quelleBewerten « widerspruch » → la conclusion qui en dépend est « ausgesetzt » (13.3).
 - Une lecture sans valeur n'est pas une contradiction (« nicht gelesen ») ; une source protégée (`erlaubt: false`) n'est jamais comparée ni nommée.
 
-**Ce que la clé ne fait PAS** : aucune lecture, aucune écriture, aucune horloge, aucun fichier existant modifié ; aucun écran branché ; aucune paie.
+**Branché dans la Lage (A42, 19.12)** : `src/modules/v2/quellen/widerspruchLage.js` compare, pour aujourd'hui et les 13 jours suivants, « telle personne, tel jour » dans deux sources DÉJÀ CHARGÉES (appStand, aucune requête) : le Wochenplan (`weeks`, « eingeteilt ») et les Abwesenheiten (`antraege`, juge sans paie `abwesendAm` : « abwesend », jamais le motif), chacune avec son heure de lecture (`appStandZeiten`). Un désaccord → le bandeau `quellen/WiderspruchBand.jsx` sous le bandeau des sources : « Widerspruch · Anna Beispiel · 22.12.2026: abwesend (Abwesenheiten, Stand 09:15) ≠ eingeteilt (Wochenplan, Stand 07:30) · Abgleich nötig », puis « Schicht <Baustelle · Tag> besetzt · ausgesetzt (…) » (règle 13.3). Sans le droit `antraege` (sicht.js), les Abwesenheiten sont protégées : jamais comparées ni nommées. Sans `plan` : rien. Au plus 5 constats, puis « + n weitere Widersprüche ». Hôte : `ansicht/lage/V2LageVoll.jsx`, 3 lignes complétées (import ; la Lage réelle reçoit `widerspruch` ; le bandeau rendu) — clé AUS : `lageWidersprueche` rend null, la clé `widerspruch` n'est pas posée, le bandeau ne rend rien.
 
-**Banc** : `src/modules/v2/zeit/__tests__/a16-a20-quellen-1219.test.js` (A20 ①–④).
+**Ce que la clé ne fait PAS** : aucune lecture nouvelle, aucune écriture, aucune horloge ; aucun motif d'absence, aucune paie ; aucun fichier épinglé touché.
+
+**Bancs** : `src/modules/v2/zeit/__tests__/a16-a20-quellen-1219.test.js` (A20 ①–④) ; `src/modules/v2/quellen/__tests__/widerspruch-lage-a42-1219.test.jsx` (A42 ①–⑤) ; `…/widerspruch-lage-a42-1219-chromium.test.js` (390 et 1280, clair et sombre, AUS).
