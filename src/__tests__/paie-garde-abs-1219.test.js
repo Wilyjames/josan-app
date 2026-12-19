@@ -1,7 +1,7 @@
 // K-GARDE-ABS 1219 (COORD3) — l'exception « …lOhne… » (règle 13:18Z) se compare APRÈS passage du chemin en RELATIF à la racine du dépôt
 // (WURZEL) : un chemin ABSOLU qui désigne EXACTEMENT RACINE/src/modules/ln/digitalOhneDokument.js (ou l'autre exception), ou son URL
 // file://, est le même chemin. Avant, une copie stricte de la wache qui comparait la chaîne brute refusait l'absolu
-// (scripts/messung-schalter-manifest.mjs lit en absolu → --pruefen rc=1).
+// (le script du manifeste des clés lit en absolu → son contrôle sortait rc=1).
 // Rien n'est affaibli : /lohn/i sur le chemin entier, istPaie, refus readdir/opendir, journal, workers : inchangés. Hors racine : jamais.
 // Ce banc se lance SOUS LA WACHE STRICTE LOCALE (règles 13:08Z, 18:16Z, 18:33Z) : les refus attendus (contre-épreuves) y sont journalisés.
 // Aucun fichier de paie du dépôt n'est lu : les chemins « lohn » sont FICTIFS (dossier temporaire) ou absents (refus avant lecture).
@@ -77,6 +77,33 @@ describe("K-GARDE-ABS 1219 : exception au chemin exact relatif à la racine", ()
     }
     expect(istPaie(autre)).toBe(true);
     expect(() => fs.readFileSync(autre)).toThrow(/garde de paie/);   // hors racine (dossier temporaire) : l'exception ne vaut jamais
+  });
+
+  it("REFUSÉ (relecture D1) : URL file:// en CHAÎNE dont « xLohnY/.. », « a/.. » ou « %6Cohn/.. » s'effaceraient à la conversion", () => {
+    for (const p of [
+      `file://${WURZEL}/src/modules/xLohnY/../ln/digitalOhneDokument.js`,
+      `file://${WURZEL}/src/a/../modules/ln/digitalOhneDokument.js`,
+      `file://${WURZEL}/src/modules/%6Cohn/../ln/digitalOhneDokument.js`,
+      `file://${WURZEL}/src/modules/x/%2e%2e/ln/digitalOhneDokument.js`,
+      `file://${WURZEL}/src/modules/ln/%2e/digitalOhneDokument.js`,
+    ]) {
+      expect(istOhneAusnahme(p), p).toBe(false);
+      expect(istPaie(p), p).toBe(true);
+      expect(istPaieStrikt(p), p).toBe(true);
+    }
+  });
+
+  it("REFUSÉ (relecture D2) : « %6Cohn » décodé — chaîne file:// ET objet URL ; lecture refusée par la wache COMMUNE (fils, fichier FICTIF sous /tmp)", () => {
+    const chaine = `file://${WURZEL}/src/lib/%6Cohnsaetze.js`;
+    expect(istPaie(chaine)).toBe(true);
+    expect(istPaie(new URL(chaine))).toBe(true);
+    const d = tmp();
+    const f = path.join(d, "src/lib/lohnsaetze.js"); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, "FICTIF\n");
+    const url = pathToFileURL(f).href.replace(/\/lohnsaetze\.js$/, "/%6Cohnsaetze.js");
+    expect(url).toMatch(/^file:\/\/\/tmp\/.*\/src\/lib\/%6Cohnsaetze\.js$/);
+    expect(istPaie(new URL(url))).toBe(true);
+    const r = node(["--import", WACHE, "-e", `require("node:fs").readFileSync(new URL(${JSON.stringify(url)}))`]);
+    expect(r.rc).not.toBe(0); expect(r.out).toMatch(/garde de paie : lecture refusée/);
   });
 
   it("REFUSÉ : readdir / opendir (sync, callback, promises) d'un dossier fabriqué contenant « lohn » ; un dossier neutre est listé SANS filtre", async () => {

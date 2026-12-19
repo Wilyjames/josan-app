@@ -56,10 +56,20 @@ const lohnBreit = (n) => {
 //   · seules les barres doublées sont fondues (« src//modules/… ») ;
 //   · un chemin relatif se résout contre process.cwd() ; le résultat, relatif à WURZEL, doit ÉGALER une entrée de OHNE_AUSNAHMEN ;
 //   · aucun « lohn » dans les dossiers du chemin brut.
+// K-GARDE-ABS 1219 (relecture K-REVUE-2 D1) : les 2 vérifications (aucun segment « . »/« .. », aucun « lohn » dans les dossiers) portent sur
+// la chaîne BRUTE (href ou chaîne reçue), sur sa forme %-décodée, ET sur le chemin converti — AVANT toute normalisation par fileURLToPath
+// (qui effaçait « xLohnY/.. » ou « %6Cohn/.. »). « %2e » compte comme un point.
+const vorPruefungOk = (t) => {
+  const u = String(t).split("\\").join("/");
+  if (u.split("/").some((x) => /^(\.|%2e){1,2}$/i.test(x))) return false;
+  return !LOHN_BREIT.test(u.slice(0, u.lastIndexOf("/") + 1));
+};
 export const istOhneAusnahme = (n) => {
+  const brut = n && typeof n === "object" && typeof n.href === "string" ? n.href : Buffer.isBuffer(n) ? n.toString() : String(n);
+  let dekodiert = brut; try { dekodiert = decodeURIComponent(brut); } catch { return false; }
+  if (!vorPruefungOk(brut) || !vorPruefungOk(dekodiert)) return false;
   const roh = enPfad(n).split(path.sep).join("/");   // K-GARDE-ABS 1219 : une URL file:// est d'abord un chemin (sinon « file:/… » se résolvait sous cwd = refus à tort)
-  if (roh.split("/").some((s) => s === "." || s === "..")) return false;
-  if (LOHN_BREIT.test(roh.slice(0, roh.lastIndexOf("/") + 1))) return false;
+  if (!vorPruefungOk(roh)) return false;
   const z = roh.replace(/\/{2,}/g, "/");
   return OHNE_AUSNAHMEN.includes(relZurWurzel(z));   // relatif à WURZEL, puis égalité EXACTE (casse comprise) ; hors racine → « ../… » ≠ exception
 };
