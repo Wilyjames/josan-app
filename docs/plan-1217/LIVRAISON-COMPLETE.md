@@ -421,21 +421,21 @@ Méthode : merge-tree dans l'essai (conflits listés), lignes ajoutées cherché
 | reprise/c2-int-relecture-sql-c2-1219 | 59e178f261 | **LIVRER** — I138b, 2 commits, relecture QUELLEN conseillée (SQL) ; POSE-N candidat |
 | reprise/c2-rouges-tete-2-1219 | f413f54134 | **LIVRER après recoupe** avec #149 choix-tor/01 (I145 mesure) — PRETS I128 |
 (reprise/planspiel2-fil-1219 481fcbdc76 : pas une branche c2, verdict au compte 1.)
-| reprise/c2-int-pilot-plan-1219-f5 | ae5ba1f405 | LIVRER → POSE-N 218-bis (proposé) | chaîne pilot-branche-f5 ⊂ pilot-p3-f5 ⊂ sens-essai-n-f5 ⊂ pilot-plan-f5, rebasée : seul conflit fichenIndex (généré) ; REMPLACE #207 |
+| reprise/c2-int-pilot-plan-1219-f5 | ae5ba1f405 | → #229, FUSIONNÉ dans #220 final (QUELLEN) | chaîne pilot-branche-f5 ⊂ pilot-p3-f5 ⊂ sens-essai-n-f5 ⊂ pilot-plan-f5, rebasée : seul conflit fichenIndex (généré) ; REMPLACE #207 |
 | reprise/selbst-vertretung-ende-a56-1219 | bde3c24e5a | LIVRER = POSE-N #219 (inscrit par SELBST) | A56 (a) migration 620000 zwilling_vertretung_bis_lesen (lecture seule) + inverse + NACH ; conflits : liste NACH de vertretung-pglite, état V2-SELBST.md |
-| reprise/v2-a8-ergebnis-echt-1219 | 85fa90b5cb | LIVRER → POSE-N 220-bis (proposé) | Ergebniskontrolle sur données réelles (concept:v2_ergebnis_echt_1219 AUS) ; seul conflit fichenIndex |
-| reprise/c2-int-sens-essai-n-1219-f5 | fb8b7a4244 | DÉJÀ DANS #218-bis | ancêtre de ae5ba1f405 |
-| reprise/c2-int-pilot-p3-1219-f5 | 781a050f80 | DÉJÀ DANS #218-bis | ancêtre |
-| reprise/c2-int-pilot-branche-1219-f5 | 679c417636 | DÉJÀ DANS #218-bis | ancêtre |
-| reprise/c2-int-fristen-fragil-1219-b5 | 36ef889534 | LIVRER → POSE-N 221 (proposé) | version b5 (fusion propre) ; REMPLACE #206 |
-| reprise/c2-int-zwei-tabs-c2-1219-b5 | 3a768c2466 | LIVRER → POSE-N 222 (proposé) | version b5 ; seul conflit fichenIndex ; REMPLACE #211 |
-| reprise/c2-int-ecran-choix-1219-b5 | 08656f3e77 | LIVRER → POSE-N 223 (proposé) | version b5 : fiches Rückweg faisable/ecran-choix, fusion propre (l'ancienne c2-int-ecran-choix restait REMPLACÉE par #149) |
-| reprise/c2-int-audit-reste-1219-b5 | a5ebd876d5 | LIVRER → POSE-N 224 (proposé) | 9 écarts d'audit corrigés sous concept:v2_audit_reste_1219 AUS ; seul conflit fichenIndex |
-| reprise/c2-seul-population-porte-1219 | cc102efa60 | LIVRER → POSE-N 225 (proposé) | v2SichtbarFuerIch consulte la population ; fusion propre |
-| reprise/c2-seul-choixwelt-repli-1219 | 518f694e9f | LIVRER → POSE-N 226 (proposé) | choixWelt.js au compte de la base (demande C fermeture-1219) ; fusion propre |
-| reprise/c2-seul-recette-an-1219 | b1a5d44730 | LIVRER → POSE-N 227 (proposé, rebase) | À REBASER : base ancienne (porte d6e8e83f61), ~50 conflits contre l'essai ; le compte 2 doit le refaire sur la tête |
-| reprise/mz-a56-bis-1219 | 9778811686 | LIVRER → POSE-N P-1 (proposé) | après #219 ; fusion propre |
-| reprise/c2-int-pilot-liste-1219-f5 | 988456ad9d | LIVRER → POSE-N P-2 (proposé) | remplace #218-bis et #217 |
+| reprise/v2-a8-ergebnis-echt-1219 | 85fa90b5cb | EN COURS (WIP V2 : pas de n° tant que V2 n'annonce pas PRÊT, COORD 04:33Z) | Ergebniskontrolle sur données réelles (concept:v2_ergebnis_echt_1219 AUS) ; seul conflit fichenIndex |
+| reprise/c2-int-sens-essai-n-1219-f5 | fb8b7a4244 | DÉJÀ DANS #229 → #220 final | ancêtre de ae5ba1f405 |
+| reprise/c2-int-pilot-p3-1219-f5 | 781a050f80 | DÉJÀ DANS #229 → #220 final | ancêtre |
+| reprise/c2-int-pilot-branche-1219-f5 | 679c417636 | DÉJÀ DANS #229 → #220 final | ancêtre |
+| reprise/c2-int-fristen-fragil-1219-b5 | 36ef889534 | LIVRER → POSE-N #222 | version b5 (fusion propre) ; REMPLACE #206 |
+| reprise/c2-int-zwei-tabs-c2-1219-b5 | 3a768c2466 | LIVRER → POSE-N #223 | version b5 ; seul conflit fichenIndex ; REMPLACE #211 |
+| reprise/c2-int-ecran-choix-1219-b5 | 08656f3e77 | LIVRER → POSE-N #224 | version b5 : fiches Rückweg faisable/ecran-choix, fusion propre (l'ancienne c2-int-ecran-choix restait REMPLACÉE par #149) |
+| reprise/c2-int-audit-reste-1219-b5 | a5ebd876d5 | LIVRER → POSE-N #225 | 9 écarts d'audit corrigés sous concept:v2_audit_reste_1219 AUS ; seul conflit fichenIndex |
+| reprise/c2-seul-population-porte-1219 | cc102efa60 | LIVRER → POSE-N #226 | v2SichtbarFuerIch consulte la population ; fusion propre |
+| reprise/c2-seul-choixwelt-repli-1219 | 518f694e9f | LIVRER → POSE-N #227 | choixWelt.js au compte de la base (demande C fermeture-1219) ; fusion propre |
+| reprise/c2-seul-recette-an-1219 | b1a5d44730 | LIVRER → POSE-N #228 (rebase) | À REBASER : base ancienne (porte d6e8e83f61), ~50 conflits contre l'essai ; le compte 2 doit le refaire sur la tête |
+| reprise/mz-a56-bis-1219 | 9778811686 | LIVRER = POSE-N #221 (final 875f5d604c) | après #219 ; fusion propre |
+| reprise/c2-int-pilot-liste-1219-f5 | 988456ad9d | = #231, INTÉGRÉ dans #220 final (QUELLEN) | remplace #218-bis et #217 |
 | reprise/b-serie-shard-1219 | e36663c9a3 | OUTIL — RIEN À LIVRER DANS L'APP | listes de la série complète c55125635a (shards B / RACCORD) et lanceur s16.sh ; sa place est le bus |
 
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
