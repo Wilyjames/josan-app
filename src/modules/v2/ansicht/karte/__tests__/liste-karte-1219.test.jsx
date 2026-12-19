@@ -27,6 +27,10 @@ const HOST = "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
 const BASIS = "d5ad28b54b";   // origin/reprise/c2-zugang-1219, départ du lot
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+// C2-CODIERT-GETESTET (I77) : nos quatre compléments de V2LageVoll.jsx, retirés à la chaîne près (chacun présent une fois).
+const LK = [[" import { useListeKarte } from \"../karte/ListeKarte.jsx\";   /* C2-LISTE-KARTE : Liste ↔ Karte (concept:v2_liste_karte_1219 ; AUS : rien) */", ""], [" const lk = useListeKarte();", ""], ["{lk.knopf}</div>", "</div>"],
+  ["{lk.karte ? lk.ansicht(liste, { gewaehlt, waehle: setWahl }) : liste.gruppen.map(", "{liste.gruppen.map("]];
+const ohneUns = (s) => LK.reduce((t, [a, b]) => { if (t.split(a).length - 1 !== 1) throw new Error(`complément absent ou double : ${a}`); return t.replace(a, b); }, s);
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
 const AUS_WERTE = [undefined, "aus", "AN", "true", "", "ein"];
@@ -74,9 +78,11 @@ describe("concept 10.2 « Liste oder Karte » · ① modèle", () => {
 });
 
 describe("concept 10.2 « Liste oder Karte » · ② clé AUS = hôte identique à l'octet", () => {
-  it("le rendu de la Lage clé AUS = le rendu du V2LageVoll.jsx d'avant (même props)", async () => {
+  it("le rendu de la Lage clé AUS = le rendu du V2LageVoll.jsx SANS nos quatre compléments (même props)", async () => {
+    // C2-CODIERT-GETESTET (I77) : la pose n a complété l'hôte (quellen, terrain, umfang…) ; « d'avant » = l'hôte d'aujourd'hui moins
+    // nos quatre compléments, retirés à la chaîne près (une fois chacun) — et il n'en reste aucune trace.
     const tmp = path.join(WURZEL, "src/modules/v2/ansicht/lage/.basis-liste-karte-1219.tmp.jsx");
-    fs.writeFileSync(tmp, basis(HOST));
+    fs.writeFileSync(tmp, ohneUns(lies(HOST)));
     try {
       const alt = await import(/* @vite-ignore */ tmp);
       for (const w of AUS_WERTE) {
@@ -116,6 +122,12 @@ describe("concept 10.2 « Liste oder Karte » · ③ AN", () => {
 });
 
 describe("concept 10.2 « Liste oder Karte » · ④ gardes", () => {
+  it("l'hôte sans nos compléments : aucune trace de la Karte, autant de lignes", () => {
+    const s = lies(HOST), o = ohneUns(s);
+    expect(o).not.toMatch(/ListeKarte|\blk\.|useListeKarte|v2_liste_karte/);
+    expect(o.split("\n").length).toBe(s.split("\n").length);
+    expect(s.split("\n").map((l, i) => (l === o.split("\n")[i] ? null : i)).filter((i) => i != null)).toHaveLength(4);
+  });
   it("V2LageVoll.jsx : aucune ligne ajoutée ; les 4 compléments présents, une fois chacun", () => {
     const s = lies(HOST);
     expect(s.split("\n").length).toBe(basis(HOST).split("\n").length);

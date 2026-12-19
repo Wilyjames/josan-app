@@ -122,6 +122,7 @@ describe("③ clé AUS = octet, pureté", () => {
     const muster = /from\s+["'][^"']*\/vergleich\/(vergleich|echt|index|schalter)(\.js)?["']|from\s+["'][^"']*\/v2\/vergleich["']/;
     const treffer = readdirSync(src, { recursive: true }).map(String)
       .filter((f) => /\.(jsx?|mjs)$/.test(f) && !f.split(sep).join("/").startsWith("modules/v2/vergleich/"))
+      .filter((f) => !/(^|\/)__tests__\//.test(f.split(sep).join("/")))   // C2-CODIERT-GETESTET (I77) : un banc n'est pas l'app (pilot-profil-1219.test.js importe le module)
       .filter((f) => muster.test(readFileSync(join(src, f), "utf8")));
     expect(treffer).toEqual([]);
   });

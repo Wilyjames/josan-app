@@ -154,9 +154,17 @@ describe("③ gardes", () => {
     expect(s.replace(/\b1px\b/g, "")).not.toMatch(/\d(\.\d+)?px\b/);
     expect(s).not.toMatch(/\d\s?h\b(?![-\w])/);
   });
-  it("le signal d'arrêt suit la forme du plan des signaux, et il n'y est pas encore (BESOIN COMPTE 1)", () => {
+  it("le signal d'arrêt suit la forme du plan des signaux ; BESOIN COMPTE 1 appliqué (da6937693e) : il y est, une fois, sous concept:v2_pilot_1219", () => {
     expect(SIGNAL_ANHALTEN).toMatchObject({ an: ["chefin"], kanal: "sofort", ablauf: null });
     expect(SIGNAL_ANHALTEN.ohneAblauf).toBeTruthy();
-    expect(lies("src/modules/signale1216/signalPlan.js")).not.toMatch(/v2_pilot_anhalten/);
+    // C2-CODIERT-GETESTET (I77) : hier « pas encore » ; la pose n porte le patch du compte 1 → la ligne T(...) a la forme de SIGNAL_ANHALTEN.
+    const plan = lies("src/modules/signale1216/signalPlan.js");
+    const kopf = `T(${JSON.stringify(SIGNAL_ANHALTEN.typ)}, ${JSON.stringify(SIGNAL_ANHALTEN.name)}, null, ${JSON.stringify([...SIGNAL_ANHALTEN.an]).replace(/,/g, ", ")}, ${JSON.stringify(SIGNAL_ANHALTEN.kanal)}, ${JSON.stringify(SIGNAL_ANHALTEN.wann)},`;
+    expect(plan.split(kopf).length - 1).toBe(1);
+    const rest = plan.slice(plan.indexOf(kopf), plan.indexOf("}),", plan.indexOf(kopf)));
+    expect(rest).toContain(`frist: { std: ${SIGNAL_ANHALTEN.frist.std} }`);
+    expect(rest).toContain('schalter: "concept:v2_pilot_1219"');
+    expect(rest).toMatch(/ohneAblauf: "/);
+    expect(plan.split("v2_pilot_anhalten").length - 1).toBe(1);
   });
 });

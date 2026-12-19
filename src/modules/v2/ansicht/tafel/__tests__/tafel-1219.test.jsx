@@ -134,13 +134,19 @@ describe("③ clé AUS = hôte identique", () => {
   });
   it("V2LageKopf.jsx : seules deux lignes existantes complétées (import, retour), aucune ligne ajoutée", () => {
     const P = "src/modules/v2/ansicht/V2LageKopf.jsx";
-    // C2-INTEGRATION : audit-04-05 (@abadfc75f1, ArbeitsstandMarke) complète deux autres lignes de l'hôte → base = sa version.
-    const alt = (lies(P).includes("ArbeitsstandMarke") ? execFileSync("git", ["show", `abadfc75f1:${P}`], { cwd: WURZEL, encoding: "utf8" }) : basis(P)).split("\n"), neu = lies(P).split("\n");
-    expect(neu.length).toBe(alt.length);
-    const anders = neu.map((l, i) => (l === alt[i] ? null : i)).filter((i) => i != null);
+    // C2-CODIERT-GETESTET (I77) : la pose n a complété d'autres lignes de l'hôte (wiederDa, stammDazu, montages…) — la base figée ne vaut
+    // plus. Preuve : nos deux compléments sont là, une fois chacun ; l'hôte SANS eux (retirés à la chaîne près) ne garde aucune trace du
+    // tableau, compte autant de lignes, et ne diffère qu'en ces deux lignes.
+    const neu = lies(P);
+    const NOS = [[" import { tafelDazu } from \"./tafel/tafelHost.jsx\";   /* C2-ECRAN-TAFEL : concept:v2_ecran_tafel_1219 + concept:v2_chiffres_1219 AN → le tableau 6.4/6.2 sous la Lage ; AUS : l'élément tel quel, rien chargé */", ""], ["tafelDazu(v2TerrainLeitungDazu(", "v2TerrainLeitungDazu("], ['ort: "lage" })),', 'ort: "lage" }),']];
+    let ohne = neu;
+    for (const [a, b] of NOS) { expect(ohne.split(a).length - 1, a).toBe(1); ohne = ohne.replace(a, b); }
+    expect(ohne).not.toMatch(/tafel/i);
+    const alt = ohne.split("\n"), jetzt = neu.split("\n");
+    expect(jetzt.length).toBe(alt.length);
+    const anders = jetzt.map((l, i) => (l === alt[i] ? null : i)).filter((i) => i != null);
     expect(anders.length).toBe(2);
-    expect(neu[anders[0]]).toBe(`${alt[anders[0]]} import { tafelDazu } from "./tafel/tafelHost.jsx";   /* C2-ECRAN-TAFEL : concept:v2_ecran_tafel_1219 + concept:v2_chiffres_1219 AN → le tableau 6.4/6.2 sous la Lage ; AUS : l'élément tel quel, rien chargé */`);
-    expect(neu[anders[1]]).toBe(alt[anders[1]].replace("return v2TerrainLeitungDazu(", "return tafelDazu(v2TerrainLeitungDazu(").replace('ort: "lage" });', 'ort: "lage" }));'));
+    expect(jetzt[anders[1]]).toContain('return ');
     expect(typeof v2TerrainLeitungDazu).toBe("function");
   });
 });
