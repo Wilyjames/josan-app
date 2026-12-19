@@ -17,17 +17,6 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { PAIE_NAME } from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture
-// SURVEILLANT DE PAIE (I167b, COORD 08:13Z/08:22Z) : banc lancé sous `node --import paie-garde.wache.mjs`. Ni _rechte.js ni
-// backendFlag.js (copie locale de standardZeilen ci-dessous, sur akteurKarte + rechteSpeicher). Les chaînes d'import de l'app
-// qui atteignent la paie sont COUPÉES par vi.mock — le fichier mocké n'est jamais ouvert (recette BUEHNE-KERN : lohnKontoProfile) :
-//   rechteKatalog/roles.js → lohnKontoProfile.js (dans roles.js, sert seulement au domaine « lohn » de darfSchreiben, non joué) ;
-//   V2TerrainMa → bestaetigung/maeClient.js et lib/storage.js → frische.js → data/backendFlag.js ;
-//   V2MeinZwilling → lib/fixProfileSicht1216.js → verlauf.js → data/backendFlag.js.
-vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => (d ? [d] : []) }));
-vi.mock("../../modules/bestaetigung/maeClient.js", () => ({ MAE_CLIENT: "mae:client", maeClientAn: () => false }));
-vi.mock("../../lib/storage.js", () => ({ ausstehendeSchreibungen: () => [], aufSchreiben: () => () => {} }));
-vi.mock("../../lib/fixProfileSicht1216.js", async () => { const { verlaufAkteur } = await import("../../lib/akteurKarte.js");
-  return { PROFILE_SICHT_SCHALTER: "fix:profile_sicht_1216", meineProfile: (ich = undefined) => { const a = ich === undefined ? verlaufAkteur() : ich; return a && a.drole ? [a.drole] : []; } }; });
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -35,13 +24,12 @@ import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { akteurLeserSetzen } from "../../lib/akteurKarte.js";
 import { setRechteZeilen, DROLE_ZU_ROLLE } from "../../lib/rechteSpeicher.js";
 import { standardRollen } from "../../lib/rechteKatalog.js";
+import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { appTorSetzen, _appTorLeeren } from "../../modules/v2/kern/appTor.js";
 import { V2_ECHTE_DATEN } from "../../modules/v2/anschluss/schalter.js";
 import { appStandMelden, _appStandLeeren } from "../../modules/v2/anschluss/appStand.js";
 import { echtStand } from "../../modules/v2/anschluss/__tests__/_echtWelt.js";
-import { VERLAUF_RECHT } from "../../modules/v2/anschluss/sicht.js";
-// copie locale de _rechte.js standardZeilen (I167b, COORD 08:13Z : pas d'import de _rechte.js)
-const standardZeilen = () => { const z = []; for (const recht of [...new Set(Object.values(VERLAUF_RECHT).flat())]) for (const d of standardRollen(recht) || []) if (DROLE_ZU_ROLLE[d]) z.push({ rolle: DROLE_ZU_ROLLE[d], permission: recht }); return z; };
+import { standardZeilen } from "../../modules/v2/anschluss/__tests__/_rechte.js";
 import * as KW from "../../modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "../../modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { V2LageKopf } from "../../modules/v2/ansicht/V2LageKopf.jsx";
@@ -92,7 +80,7 @@ const karte = ({ cle = null, an = true, echt = true, sansKopie = true } = {}) =>
   k["fix:v2_wochen_montag_1218"] = "an";
   if (cle) k[cle] = an ? "an" : "aus";
   k[V2_ECHTE_DATEN] = echt ? "an" : "aus"; k[SANS_KOPIE] = sansKopie ? "an" : "aus";
-  schalterLeserSetzen(() => k); return k;
+  schalterLeserSetzen(() => k); _readFromFuerBank(k); return k;
 };
 
 const ICH = { chefin: { name: "", rolle: "chefin", drole: "chefin" }, ma: { name: "", rolle: "mitarbeiter", drole: "mitarbeiter" },
@@ -153,7 +141,7 @@ const zeigen = (szene, welt) => {
   try { return renderToStaticMarkup(h(QueryClientProvider, { client: qc }, SZENEN[szene](welt))); } catch (e) { return `FEHLER ${(e && e.message) || e}`; }
 };
 const sha = (t) => crypto.createHash("sha256").update(t).digest("hex").slice(0, 12);
-afterEach(() => { _appTorLeeren(); schalterLeserSetzen(null); akteurLeserSetzen(null); setRechteZeilen(null); _appStandLeeren(); });
+afterEach(() => { _appTorLeeren(); _readFromFuerBank(null); schalterLeserSetzen(null); akteurLeserSetzen(null); setRechteZeilen(null); _appStandLeeren(); });
 
 describe("⓪ les 21 clés existent dans src (hors paie) et les clés interdites restent AUS", () => {
   it.each(CLES_21)("%s est citée par l'app", (k) => {
