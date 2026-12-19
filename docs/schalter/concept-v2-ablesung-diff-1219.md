@@ -1,7 +1,7 @@
 # concept:v2_ablesung_diff_1219 — V2 · Unterschied zwischen zwei Ablesungen der Lage, je Schicht und Planversion (compte 3, lot K-RELEVES, 19.12.2026)
 
 **Clé** : `read_from["concept:v2_ablesung_diff_1219"] = "an"` — **livrée AUS** (absente). **Empfehlung: an** (calcul pur, rien n'est lu ni écrit).
-Lue au client par `src/modules/v2/zeit/ablesung1219/ablesungDiff.js` (`ablesungDiffAn`, porte `ablesungVergleich`). Aucune migration, aucun serveur, aucune paie.
+Lue au client par `src/modules/v2/zeit/ablesung1219/ablesungDiff.js` (`ablesungDiffAn(karte)`, porte `ablesungVergleich(alt, neu, karte)` : la carte `read_from` est passée par l'appelant, `v2/zeit` n'important rien hors v2). Aucune migration, aucun serveur, aucune paie.
 
 **Profil** : kein eigener Bildschirm in diesem Lot. Bestimmt für die Disposition und die Geschäftsführung (Lage): „Was hat sich zwischen zwei
 Ablesungen geändert?“ — je Schicht und je Planversion. Ein Mitarbeiter-Konto sieht nichts.
@@ -25,7 +25,7 @@ Lohn/Projekte : manuell, auf Wunsch des Chefs (ce lot n'y touche pas).
 
 ## AUS
 
-Clé absente, illisible ou ≠ « an » : `ablesungVergleich` rend `null`, rien n'est calculé. Aucun fichier de l'app n'importe le moteur et aucun
+Carte absente, clé absente, illisible ou ≠ « an » : `ablesungVergleich` rend `null`, rien n'est calculé. Aucun fichier de l'app n'importe le moteur et aucun
 fichier existant n'est modifié (hors l'index des fiches) : app identique à l'octet (banc `ablesung-diff-1219.test.js`).
 
 ## Rückweg

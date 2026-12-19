@@ -7,16 +7,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { describe, it, expect, afterEach } from "vitest";
-import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+import { describe, it, expect } from "vitest";
 import { ablesungDiff, ablesungVergleich, ablesungDiffAn, std, stdZahl, V2_ABLESUNG_DIFF_1219, ABL_TEXT } from "../ablesungDiff.js";
 import { berlinMinuten } from "../../../kern/zeit.js";
 import { reinheit } from "../../../kern/__tests__/reinheit.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
-const karte = (k) => schalterLeserSetzen(() => k);
-afterEach(() => schalterLeserSetzen(null));
 const BASIS = "06bea5e1ad";   // tête de reprise/pose-1218-n-essai au départ de K-RELEVES
 
 const T1 = berlinMinuten("2026-12-14", "16:00"), T2 = berlinMinuten("2026-12-15", "09:30");
@@ -28,14 +25,13 @@ const ALT = { am: T1, planVersion: "v12", schichten: BASIS_SCH };
 const NEU = { am: T2, planVersion: "v12", schichten: BASIS_SCH.map((x) => (x.id === "s2" ? { ...x, bestaetigt: 52 } : x.id === "s3" ? { ...x, bestaetigt: 47.5 } : x)) };
 
 describe("① clé AUS : rien", () => {
-  it("absente, « aus », « ja », carte cassée → null, rien calculé ; AN → le calcul", () => {
-    expect(ablesungVergleich(ALT, NEU)).toBe(null);
-    for (const w of ["aus", "ja"]) { karte({ [V2_ABLESUNG_DIFF_1219]: w }); expect(ablesungVergleich(ALT, NEU)).toBe(null); }
-    schalterLeserSetzen(() => { throw new Error("kaputt"); });
-    expect(ablesungDiffAn()).toBe(false);
-    expect(ablesungVergleich(ALT, NEU)).toBe(null);
-    karte({ [V2_ABLESUNG_DIFF_1219]: "an" });
-    expect(ablesungVergleich(ALT, NEU)).toEqual(ablesungDiff(ALT, NEU));
+  it("carte absente, sans la clé, « aus », « ja », carte qui lève → null, rien calculé ; « an » → le calcul", () => {
+    for (const k of [undefined, null, {}, { [V2_ABLESUNG_DIFF_1219]: "aus" }, { [V2_ABLESUNG_DIFF_1219]: "ja" },
+      { get [V2_ABLESUNG_DIFF_1219]() { throw new Error("kaputt"); } }]) {
+      expect(ablesungDiffAn(k)).toBe(false);
+      expect(ablesungVergleich(ALT, NEU, k)).toBe(null);
+    }
+    expect(ablesungVergleich(ALT, NEU, { [V2_ABLESUNG_DIFF_1219]: "an" })).toEqual(ablesungDiff(ALT, NEU));
   });
   it("octet : par rapport à la base, seuls des fichiers neufs + l'index des fiches ; aucun fichier de l'app n'importe le moteur", () => {
     const PAIE = /lohn|AbwesenheitenView|vertretungQuelle|maLohnSicht|(^|\/)woche\.js$/i;   // par le NOM, avant toute lecture

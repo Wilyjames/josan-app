@@ -2,7 +2,7 @@
 //  V2 · K-RELEVES (compte 3, 19.12.2026) · ablesungDiff.js — L'ÉCART ENTRE DEUX RELEVÉS DATÉS DE LA LAGE, PAR SCHICHT ET PAR
 //  VERSION DU PLAN (concept §2.2 l.145 : « 205 h confirmées … 6,5 h entre les relevés mérite une explication par vacation et par
 //  version du plan. Elle ne démontre à elle seule ni une prestation supplémentaire ni l'effet d'une relance » ; étude-1 E1-073).
-//  Clé concept:v2_ablesung_diff_1219 (AUS ; porte `ablesungVergleich`). Fiche : docs/schalter/concept-v2-ablesung-diff-1219.md.
+//  Clé concept:v2_ablesung_diff_1219 (AUS ; porte `ablesungVergleich(alt, neu, karte)`, carte read_from passée par l'appelant). Fiche : docs/schalter/concept-v2-ablesung-diff-1219.md.
 //
 //  Un relevé (Ablesung) = { am: minute epoch, planVersion, schichten: [{ id, baustelle, tag, zeit, geplant, bestaetigt }] } —
 //  heures en Std. (nombre), `null` = non lu. Les relevés sont fournis par l'appelant (ce fichier ne lit RIEN : ni woche.js, ni la
@@ -13,13 +13,13 @@
 //   · « nicht_gelesen » : une valeur manque d'un côté → l'écart de cette Schicht n'est pas compté, il est dit « nicht gelesen ».
 //  Totaux : uniquement sur des valeurs lues ; si un total d'un relevé n'est pas lisible → « nicht gelesen », jamais 0.
 //  Textes en allemand, heures « Std. » (jamais « h »), dates TT.MM.JJJJ (Europe/Berlin), aucun id technique (« eine Baustelle »).
-//  PUR : aucune horloge, aucune importation hors v2/kern.
+//  PUR : aucune horloge, aucune importation hors v2/kern (pas même la carte des clés : elle est passée).
 // ============================================================
-import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { berlinTeile } from "../../kern/zeit.js";
 
 export const V2_ABLESUNG_DIFF_1219 = "concept:v2_ablesung_diff_1219";
-export const ablesungDiffAn = () => { try { return schalterAn(V2_ABLESUNG_DIFF_1219) === true; } catch { return false; } };
+/** La clé, lue dans la carte read_from passée par l'appelant (v2/zeit n'importe rien hors v2 : banc zeit.test.js). */
+export const ablesungDiffAn = (karte) => { try { return !!(karte && karte[V2_ABLESUNG_DIFF_1219] === "an"); } catch { return false; } };
 
 export const ABL_TEXT = Object.freeze({
   NICHT_GELESEN: "nicht gelesen",
@@ -119,5 +119,5 @@ export function ablesungDiff(alt, neu) {
     saetze: [kopf, version, ...verteilung, ABL_TEXT.KEIN_BEWEIS] };
 }
 
-/** La porte : clé AUS → null, rien n'est calculé. */
-export const ablesungVergleich = (alt, neu) => (ablesungDiffAn() ? ablesungDiff(alt, neu) : null);
+/** La porte : clé AUS (carte absente, sans la clé, valeur ≠ « an ») → null, rien n'est calculé. */
+export const ablesungVergleich = (alt, neu, karte) => (ablesungDiffAn(karte) ? ablesungDiff(alt, neu) : null);
