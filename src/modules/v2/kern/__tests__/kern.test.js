@@ -3,7 +3,7 @@
 import { describe, it, expect } from "vitest";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import {
   segment, istSegment, ueberlappt, schnitt, vereinigung, schnittListen, ohne, minutenEinmal, enthaelt,
   berlinMinuten, berlinTeile, berlinVersatz, tagVon, schichtSegment, tagSegment, nacht, naechteVon,
@@ -152,11 +152,17 @@ describe("kern · Verdikt", () => {
 describe("kern · Reinheit (transitiv)", () => {
   it("jede Datei des Kerns : kein supabase, kein Paket, kein Netz, bleibt im Kern", () => {
     const dateien = readdirSync(KERN).filter((f) => f.endsWith(".js"));
-    expect(dateien.sort()).toEqual(["index.js", "verdikt.js", "vertrag.js", "zeit.js"]);
+    expect(dateien.sort()).toEqual(["appTor.js", "index.js", "verdikt.js", "vertrag.js", "zeit.js"]);   // I161b (19.12) : appTor.js, la porte copiée d'A61 (même liste que reprise/c2-seul-i161b-1219, sans appFaul.js)
+    // A61 (QUELLEN), repris pour I161b : appTor.js NOMME supabase (elle rend le client DÉPOSÉ) sans rien importer ;
+    // pour ce fichier seulement (chemin exact), contrôle PLUS STRICT que reinheit : la liste exacte de ses imports (vide).
+    const TOR = { "appTor.js": [] };
+    const importe = (f) => [...readFileSync(resolve(KERN, f), "utf8").matchAll(/(?:\bfrom\s+|\bimport\s*\(?\s*)["']([^"']+)["']/g)].map((m) => m[1]);
     for (const f of dateien) {
+      if (Object.hasOwn(TOR, f)) { expect(importe(f), f).toEqual(TOR[f]); continue; }
       const r = reinheit(resolve(KERN, f), { erlaubtUnter: KERN });
       expect(r.verboten, f).toEqual([]);
     }
+    expect(Object.keys(TOR).filter((f) => !dateien.includes(f))).toEqual([]);   // aucun nom périmé
     expect(typeof kern.verdikt).toBe("function");
   });
   it("die Prüfhilfe erkennt supabase wirklich (Gegenprobe)", () => {

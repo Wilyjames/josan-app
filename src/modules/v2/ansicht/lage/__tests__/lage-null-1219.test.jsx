@@ -61,8 +61,9 @@ describe("① clé AUS : le calcul d'avant", () => {
   it("source : chaque ligne changée de modell.js garde l'expression de la prod à l'octet derrière lageNullAn()", () => {
     const alt = prod("src/modules/v2/ansicht/lage/modell.js").split("\n"), neu = lies("src/modules/v2/ansicht/lage/modell.js").split("\n");
     const weg = alt.filter((l) => !neu.includes(l)), dazu = neu.filter((l) => !alt.includes(l));
-    expect(weg.length).toBe(7); expect(dazu.length).toBe(8);   // + R2 R-8 (19.12) : signature et « version » d'experte() complétées (echte AN : « Stand … », l'id en donnée)   // + R2 R-6 (19.12) : 2 lignes de prod complétées derrière planPostenAn() (kette7 maillon 2, Bedarfsdeckung)
-    expect(dazu.filter((l) => /planPostenAn\(\)/.test(l))).toHaveLength(3);   // R-6 ×2 + R-8 « version »
+    expect(weg.length).toBe(9); expect(dazu.length).toBe(10);   // + R2 croisement QUELLEN (97862c5632) : Dokumentdeckung et Experte « objekte » complétées derrière planPostenAn()   // + R2 R-8 (19.12) : signature et « version » d'experte() complétées (echte AN : « Stand … », l'id en donnée)   // + R2 R-6 (19.12) : 2 lignes de prod complétées derrière planPostenAn() (kette7 maillon 2, Bedarfsdeckung)
+    expect(dazu.filter((l) => /planPostenAn\(\)/.test(l))).toHaveLength(6);   // R-6 ×2 + R-8 « version » + Einsatzbereitschaft basis + Dokumentdeckung + Experte « objekte »
+    expect(dazu.filter((l) => !/planPostenAn\(\)|lageNullAn\(\)|^export function |^import /.test(l))).toEqual([]);   // toute autre ligne changée = signature ou import
     expect(dazu.filter((l) => /lageNull1219\.js/.test(l))).toHaveLength(1);
     expect(neu.join("\n")).toContain('wert: lageNullAn() && bereitschaftUnbestimmt(eb) ? "nicht gemessen" : quoteText(eb), basis:');
     expect(neu.join("\n")).toContain(': (h.key === "vergangen" || h.key === "jetzt" || gelesenBis == null || gelesenBis > vorher);');
