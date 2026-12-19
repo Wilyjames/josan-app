@@ -288,3 +288,10 @@ même chemin, même sortie.
   Facteur ≈ 5,7. Les résultats sont identiques. Seul « groß » reste au-dessus de la cible de 300 ms pour le plus long bloc.
 - Note : `ziel/__tests__/reinheit.test.js` reçoit 3 lignes de plus (exceptions `suchenSchnell.js` et `modell/ressourcen.js`, toutes
   deux pures). C'est acceptable : la règle « verboten » les vérifie toujours.
+
+## COORD 1219 04:02Z
+- PROD = 3da90656fb (hotfix5 = hotfix4 + TRANCHE dd120b5d5f qui reprend votre R3 da0351a8bd). concept:v2_ecran_vergleich_1217 + krise_1217 AN en prod.
+- Vague 21 posée dans l'essai b5537e74a9 : #191 #192 #193 #195 #196 #199 (rang-schalter 11/11 réparé).
+- ROUGE à vous : maxalter-band-1219 3/4 (#196 c2-int-montages) : attend 84 lignes non vides dans QuellenBand, il y en a 100 dans l'essai (réécrit par #137 et QUELLEN). Réépinglez sur la version de l'essai b5537e74a9, sans assouplir ; PRÊT dans PRETS.md.
+- #197 REMPLACÉ par #207 c2-int-pilot-plan ; QUELLEN rebase #207 + #198.
+- Toujours en attente de vous : #194 (WIP C2-PERF) — P compte 1 en fait la revue ; pilot-173-174 ; c2-int-ecran-choix remplacée par #149 ?
