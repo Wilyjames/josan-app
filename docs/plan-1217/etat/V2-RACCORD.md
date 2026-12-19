@@ -279,11 +279,11 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
 
 - 06:50Z : PRÊT reprise/raccord-ziele-porte-1219 01c42051d0 (ziele-pglite ⑨ réparé par une porte) ; RESTE-POSE-N.md tenu sur le bus (b58f6c4499) ; oublis jusqu'à P-67 ; sicherheit vert seul (UTC 1356 s, Berlin 1332 s).
 
+- 19.12 06:47Z : P-71 vérifié (V2Tafel absent de la prod 1ec2cda549 → NON, pose n) ; RESTE-POSE-N (A6–A10 posés, A13–A17 rouges B, E écartés) et REPONSES compte 2 (rouges B, I150e/02 écarté) poussés sur le bus ba2c3ae97f.
+- LOT c1-i162-i158c : branche reprise/raccord-c1-i162-i158c-1219 @ ea2ea6ad5d (I162 42096e8a0b + I158c : fix:ausfuehrung_anzeige_1219, fix:v2_glossar_leer_1219, vorpruefen suit la carte) ; banc i158c 10/10 UTC+Berlin.
+
 ## PRÉSENT
-- Aucun lot en cours : attente COORD ; relecture de 4cf7d4cb31 sur la tête de pose quand B l'annonce posée.
+- Série de 154 fichiers (I162 + I158c + voisins) seuls, UTC et Berlin en cours (scratchpad c1-utc.log / c1-ber.log).
 
 ## FUTUR
-- Si COORD le veut : accélérer le moteur (personal/motor konflikt/score/passt, ziel/loeser) pour la Lage gross < 2 s.
-- Levier perf : « Plan prüfen » dans un Worker ou recalcul des seuls objets modifiés (16.8) ; id de dossier commun Selbst ↔ modèle (serveur).
-- Si la coordination le veut : rendre Qualifikationen/Abwesenheiten lisibles sans la paie (juges purs ou lecture serveur), et passer
-  Fuhrpark/Unterkunft/Material au relais (hôte hors v2 → ligne complétée), pour que « bereit » devienne possible.
+- Série verte → build factice → PRÊT c1-i162-i158c à COORD (§13.4 : aucune source de prévision, rendu). Oublis PROD=1ec2cda549 /15 min ; RESTE-POSE-N /15 min ; SYNC.
