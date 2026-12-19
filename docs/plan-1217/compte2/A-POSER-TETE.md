@@ -7,21 +7,18 @@ Bancs : `--maxWorkers=1`, fichier seul, TZ=UTC et Europe/Berlin.
 
 ## ⟳ ÉTAT COURANT (I145d, gardien) — tête **05c243159a** — cette section fait foi (les sections A/B/C plus bas = relevé du 286ad596a3)
 
-Essai à blanc `essai-a-poser` @00f95a7dc5 : **0 conflit**, 10 commits (ma-nur-id-tete + 6 lignes + I145c/03). Bancs des lots + keine-paie + architektur ×2 :
+Essai à blanc `essai-a-poser` @83eff588fc : **0 conflit**, 9 commits (6 lignes + I145c/03). Bancs des lots + keine-paie + architektur ×2 :
 18/20 en UTC + Berlin (seul rouge : pilot-173-174 16/17, **déjà rouge sur 05c243159a nue** : fiche concept-v2-ergebnis-echt-1219.md sans clé
 au plan → BESOIN propriétaire du plan) ; registres 0/0 ; build factice EXIT 0 (168 assets, 0 hôte réel).
 
-### URGENT — EN TÊTE (homonyme, version finale I157)
+### URGENT — EN TÊTE (homonyme)
 | branche | sha | état |
 |---|---|---|
-| **c2-seul-ma-nur-id-1219-tete** | **7fc159a50d** (sur 39748265ab) | À POSER EN PREMIER : propre sur 05c243159a (essai @00f95a7dc5), bancs du lot verts UTC + Berlin, keine-paie vert |
-| c2-seul-ma-nur-id-1219-prod2 | ab65da685c | pour la PROD (C1), hors essai |
+| **reprise/c2-seul-sicht-ma-nur-ich-tete-1219** (I156, branche fondue) | *sha à venir* | À POSER EN PREMIER dès son PRÊT |
 
-PÉRIMÉES : e9a847e3d3, 14df6423d8, b6f50214cd, 3612365540, d676a51701. Le correctif I156 (trous de 276, fiche, LECTEUR) : sha attendu.
-
-⚠ Règle c2Fiche (c2-cles-2bis) : `fix-ma-nur-id-1219.md` est ajoutée par un commit d'auteur **Claude** (repli des hooks), son titre ne dit pas
-« compte 2 » → la règle la classe compte 1 et le banc ne l'exige pas. Écart de la règle à trancher par COORD2 (ajouter « titre C2- / I1xx » ?) ;
-aucune exemption ajoutée en attendant.
+**ABANDONNÉE (décision C1 05:18Z)** : fix:ma_nur_id_1219 — c2-seul-ma-nur-id-1219-tete 7fc159a50d, -prod2 ab65da685c, et e9a847e3d3,
+14df6423d8, b6f50214cd, 3612365540, d676a51701 : NE PAS POSER.
+Notes COORD2 : montages-c2 réglé par B (#278) ; I150/3, I150/4, I150/5 ne sont PAS à poser.
 
 ### À POSER, dans l'ordre (0 conflit sur 05c243159a)
 | ordre | branche | sha | mode | note |
