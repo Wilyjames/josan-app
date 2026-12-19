@@ -391,24 +391,6 @@ Les 6 moteurs 1216 (I148f) : les clés concept:v2_*_1216 sont AN en prod depuis 
 
 fix:ma_nur_id_1219 et tous ses sha (e9a847e3d3, 14df6423d8, b6f50214cd, 3612365540, d676a51701, 7fc159a50d, ab65da685c) ; c2-seul-ma-nur-id-quellen 79810f27f9 (fondue) ; echt-r-serie f371384751 / 7b23122369 / 24241c7499 / 6b98dfe1cd (→ c5cf7d84c2) ; aus-octet-global tete2 bbbcc89a33 / 4be5efdd35 et tete3 aa9eac507e (→ tete4 7cfe0a5415) ; wochen-ordnung bbc803e0fd / 281ec5546c (→ -1219b 5d6a3e7612) ; bancs-froids c480842cd4 (ABANDONNÉE) ; echt-rouges cfe1c7ea32 (→ 858ed99d24) ; sicht-1218 6a4fac93ea (→ 725526cc66) ; zugang-cle-n c269a4e2a3 ; tafel-stand 437e30c4c5 ; regles-ecran 5ca67e91b8 (renvoyé) ; rouges-tete-3 755c39bcbb ; fichen-auteur-sur268 69dd20ad12 ; sicht-ma-nur-ich-prod cd0879dc71 / 93fc1e247c (→ -prod-1219c 0ef73dee69) ; index-besoins-1219d ; pglite-berlin-1219 (→ -1219b) ; patchs I159 sans-kopie 01–05, I163b/01-02, I150e/02, I158f 02-03 (écartés ou refusés).
 
-## Annexe D — commits COMPTE2 qui touchent du CSS (demande COORD 07:11Z, F12/F17)
+## Annexe D — CSS du compte 2 sans clé
 
-Méthode : `git log --author=COMPTE2 --no-merges` sur la tête d'essai, fichiers `*.css`, `**/stil*.js`, et tout ajout/retrait contenant `_CSS` sous `src/` (bancs et paie exclus avant lecture). Clé = clé citée par une ligne ajoutée du commit. 14 commits ; 0 n'est sur un fichier `.css`.
-
-| Commit | Lot | CSS touché | Clé | Verdict |
-|---|---|---|---|---|
-| `d5ad28b54b` | C2-ZUGANG (F12) | **partagé** : `ansicht/stil.js` (règle globale `.v2e` ≥ 2.75rem au doigt) + `lage/stil.js` (4 règles 2.5 → 2.75rem, `.v2l-kette` sans puces) | aucune | **SANS CLÉ** (partagé) |
-| `ed9d8ce895` | C2-LANGSAM (F17) | **partagé** : `ansicht/stil.js` (`@media (pointer:coarse)` ≥ 2.75rem) | aucune | **SANS CLÉ** (partagé) |
-| `cff1236f3d` | C2-PATCH-BLOQUANT-M 01 | partagé : `ansicht/stil.js` (règle scindée en deux, même effet), `zwilling/stil.js` +1 ligne | aucune | sans clé ; dit « retour à l'octet de cea0b20 » ; **en prod** (1ec2cda549) |
-| `daf4a057a9` | C2-MAQUETTE (lot 29) | local : `PILOT_CSS` dans V2Pilot.jsx (cartes au téléphone) | aucune propre | **SANS CLÉ PROPRE** (visible dès que l'écran Pilot est AN) |
-| `bd9505b61d` | C2-MAQUETTE (lot 29) | local : `PROFIL_CSS` dans ProfilPilot.jsx | aucune propre | **SANS CLÉ PROPRE** |
-| `1f6d900660` | C2-MAQUETTE (lot 29) | local : `CHOIX_CSS` dans Choix.jsx (3 colonnes) + style du h4 dans V2Nutzen.jsx | aucune propre | **SANS CLÉ PROPRE** |
-| `49c83d489b` | C2-ECRAN-TAFEL | `tafel/stil.js` neuf | concept:v2_ecran_tafel_1219 | sous clé (écran neuf) |
-| `cb5839e187` | C2-LISTE-KARTE | `karte/stil.js` neuf | concept:v2_liste_karte_1219 | sous clé |
-| `00dde100b8` | ZUGANG-C1 (I137) | `ZugangC1Stil.jsx` neuf | concept:v2_zugang_c1_1219 | sous clé |
-| `30e53ca546` | C2-MA-OPTIONEN | style de MaOptionen.jsx neuf | concept:v2_ma_optionen_1219 | sous clé |
-| `4cf7d4cb31` | AUDIT-10-4 bis | `HZ_CSS` de HeuteZuerst | concept:v2_audit_10_4_suite_1219 | sous clé |
-| `679c417636`, `da739dcf72` | C2-PILOT-BRANCHE | style de PilotBranche.jsx neuf | concept:v2_population_1219 | sous clé |
-| `e6ffc0b94c` | C2-ZWILLING-GRAPHE | style de GraphKarte.jsx neuf | concept:v2_zwilling_graphe_1219 | sous clé |
-
-À reprendre selon la règle COORD 07:11Z (CSS sous clé AUS + fiche, rendu AUS identique à l'octet) : **d5ad28b54b, ed9d8ce895** (partagés), **daf4a057a9, bd9505b61d, 1f6d900660** (locaux sans clé propre). Aucun n'est en prod sauf cff1236f3d.
+Recensement confié à I154n (COORD2 07:30Z) : voir son rapport `docs/plan-1217/compte2/audit/CSS-SANS-CLE.md` (à venir). Règle C1 07:11Z : tout CSS partagé (stil.js, *_CSS, .css) sous clé AUS + fiche, rendu AUS identique à l'octet. F12 `d5ad28b54b` et F17 `ed9d8ce895` (stil.js:95-96) sont déjà corrigés par C1 dans `9f027c75d4`.
