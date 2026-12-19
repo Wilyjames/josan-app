@@ -12,7 +12,7 @@ import { kriseBild } from "./krise.js";
 import { PLAENE } from "./kriseWelt.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { appTorTeil } from "../kern/appTor.js"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtKrise } from "../anschluss/EchtAnsicht.jsx"; import { kriseVollDazu } from "./krise/Krise1640.jsx"; import FahrzeugFahrten from "./warum/FahrzeugFahrten.jsx"; import { KostenZelle } from "./zwilling/kriseFinition.jsx"; import { kriseFinitionAn, festSatz } from "./zwilling/kriseFinition.js";   /* fenêtre P lot P-B : concept:v2_krise_finition_1218 (AUS : à l'octet) */   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { nachweisDazu } from "./ressourcen/nachweisHost.jsx";   /* C2-RESSOURCES : concept:v2_ressourcen_1219 AN → le Machbarkeitsnachweis (7.9) dessous ; AUS : l'élément tel quel, rien chargé */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
 
-const werkzeuge = () => { const f = appTorTeil("unterkunft"); return typeof f === "function" ? f() : Promise.reject(new Error("Unterkunft-Modul nicht geladen")); };   // A61 (C) : suchLinks/suchFiche par la porte (déposée par src/supabase.js), plus d'import() vers unterkunft/entscheidung.js (→ roles → paie)
+const werkzeuge = () => { const f = appTorTeil("unterkunft"); return typeof f === "function" ? f() : Promise.reject(new Error("Unterkunft-Modul nicht geladen")); };   // A61 (C) : suchLinks/suchFiche par la porte (déposée par src/supabase.js), plus d'import dynamique de unterkunft/entscheidung.js (→ roles → paie)
 
 function Bett({ b }) {
   const [meldung, setMeldung] = useState("");

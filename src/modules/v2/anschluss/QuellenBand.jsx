@@ -11,7 +11,7 @@ import { pflichtQuellen } from "./quellen.js";
 import { tagVon } from "../kern/index.js";
 import { v2ZusatzMelden, zusatzZuletzt } from "./zusatz.js";
 import { quellenZeit, v2QuellenZeitAn, uhrText } from "./quellenZeit.js"; import { maxAlterFuer } from "./maxAlter.js";   // R3 (clé AUS : rien de changé) ; C2-BESOINS maxAlter (clé AUS : {})
-import { appTorTeil } from "../kern/appTor.js";   // A61 (C) : la Zufuhr hors V2 (src/lib/v2Zufuhr.js), déposée par src/supabase.js
+import { appTorTeil } from "../kern/appTor.js";   // A61 (C) : la Zufuhr hors V2 (src/lib/v2Zufuhr.js), déposée par le module client de la base (hors V2)
 import { v2EchteDatenAn } from "./schalter.js";
 import { useLeser } from "./leserHook.js";   // LOT 4f : le hook vit dans un .js (react-refresh)
 import { quellenSicht, verweigertText } from "./sicht.js";
@@ -21,9 +21,9 @@ import { quellenSicht, verweigertText } from "./sicht.js";
  *  .js de la V2 n'importent rien qui tire la paie (keine-paie). Clé AUS : rien chargé, rien lu. Aucune ligne dans les hôtes. */
 export function zusatzAnstossen({ an = v2EchteDatenAn, sofort = false } = {}) {
   if (!an()) return null;
-  // A61 (C, 19.12) : plus AUCUN import() ici. Les règles des métiers, la réponse V1 (Machbarkeit), storage, le catalogue du
+  // A61 (C, 19.12) : plus AUCUN import dynamique ici. Les règles des métiers, la réponse V1 (Machbarkeit), storage, le catalogue du
   // Regler et l'urteil médical se chargent HORS V2 (src/lib/v2Zufuhr.js, même corps qu'hier), déposé dans kern/appTor.js par
-  const laden = appTorTeil("v2Zufuhr");   // src/supabase.js (ligne A61 complétée) — la V2 ne voit que la porte.
+  const laden = appTorTeil("v2Zufuhr");   // le module client de la base, hors V2 (ligne A61 complétée) — la V2 ne voit que la porte.
   // Porte vide (banc, app pas encore chargée) : rien n'est lu, les outils restent absents → « nicht gelesen », comme un échec.
   if (typeof laden !== "function") return null;
   return Promise.resolve()
