@@ -72,3 +72,5 @@
 - C3 14:35Z PRÊT c3/info-wert-echt-1219 @ae4bebcace — OK K-REVUE-2 ; fichenIndex ET schalterManifest à régénérer (scripts C).
 - C3 14:35Z PRÊT c3/teilbar-regel-1219 @273b18d2f8 (fix:v2_teilbar_regel_1219) — OK K-REVUE-2 ; fichenIndex ET schalterManifest à régénérer (scripts C).
 - C3 14:35Z PRÊT c3/rouges-essai-d2-1219 @5945bd6608 (ordre n°28) — OK A3 ; NON PROUVÉ (paie) déclarés : t33 ×2, wortlaut-374, modul-verhalten, agenten-axe ×3, zeit-browser ④.
+- C3 14:50Z PRÊT c3/docs-bancs-oublis-1219 @ad469bf587 (A3) — correctif des fiches (Profil en dernière ligne) ; preuve K-TRAIN : fichenIndex 1721, 0 clé retirée ; CONTROLE-OK.
+- C3 14:50Z SUSPENDU mz01 @76644a4c1d → remplacé par mz01 @a112185a77 (OK A9) ; pour le train : prendre X1 c3/croisement-r48-mz01-1219 (relecture K-REVUE-2 en cours ; lot_fini en BESOIN COORD2).
