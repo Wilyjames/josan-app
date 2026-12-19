@@ -48,6 +48,8 @@ export const JETZT_FENSTER = HORIZONTE.find((h) => h.key === "jetzt").bis;
  * La bande de référence d'une vue : passée, présente ou prospective, avec sa date en Berlin, toujours.
  * @returns { art, horizont, bezug, zeitzone, text, genau, ausfuehrung }
  */
+/** Le mot affiché pour le fuseau (ZEITZONE = « Europe/Berlin » reste la valeur calculée ; l’interface est en allemand). */
+export const ZEIT_WORT = "Berliner Zeit";
 export function bezugsLeiste(ansichtZeitpunkt, jetzt) {
   if (!Number.isInteger(ansichtZeitpunkt) || !Number.isInteger(jetzt)) throw new TypeError("Bezug: Zeitpunkt und jetzt nötig");
   const horizont = horizontVon(ansichtZeitpunkt, jetzt);
@@ -55,7 +57,7 @@ export function bezugsLeiste(ansichtZeitpunkt, jetzt) {
   const wort = { rueckblick: "Rückblick", jetzt: "Aktueller Stand", vorausschau: "Vorausschau" }[art];
   const h = HORIZONTE.find((x) => x.key === horizont);
   return Object.freeze({ art, horizont, bezug: ansichtZeitpunkt, zeitzone: ZEITZONE,
-    text: `${wort} · Bezugszeit ${berlinText(ansichtZeitpunkt)} (${ZEITZONE})`,
+    text: `${wort} · Bezugszeit ${berlinText(ansichtZeitpunkt)} (${ZEIT_WORT})`,   // C2-RECETTE-AN : l’identifiant « Europe/Berlin » reste dans `zeitzone`, l’écran dit « Berliner Zeit »
     genau: h ? h.genau : "jenseits von 90 Tagen: nur Annahmen", ausfuehrung: ausfuehrungsBasis(ansichtZeitpunkt, jetzt) });
 }
 

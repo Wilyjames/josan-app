@@ -30,15 +30,15 @@ const J = ZEIT_KOPIE_JETZT;
 describe("concept 13.1 — Bezugszeit permanente (Europe/Berlin)", () => {
   it("l'instant de la copie est lu en heure de Berlin (lundi 14.12.2026, 18:00)", () => {
     expect(J).toBe(berlinMinuten("2026-12-14", "18:00"));
-    expect(zeitModell({ jetzt: J }).leiste.text).toBe("Aktueller Stand · Bezugszeit Mo 14.12.2026 18:00 (Europe/Berlin)");
+    expect(zeitModell({ jetzt: J }).leiste.text).toBe("Aktueller Stand · Bezugszeit Mo 14.12.2026 18:00 (Berliner Zeit)");
   });
   it("chaque vue : son art, son horizon, sa date Berlin, et hors présent le rappel « neu gelesen »", () => {
     const z = Object.fromEntries(SICHTEN.map((s) => [s.key, zeitModell({ jetzt: J, sicht: s.key }).leiste]));
     expect(Object.fromEntries(Object.entries(z).map(([k, l]) => [k, [l.art, l.horizont]]))).toEqual({
       rueck7: ["rueckblick", "vergangen"], jetzt: ["jetzt", "jetzt"], "24h": ["vorausschau", "24h"],
       "7t": ["vorausschau", "7t"], "30t": ["vorausschau", "30t"], "90t": ["vorausschau", "90t"] });
-    expect(z.rueck7.text).toBe("Rückblick · Bezugszeit Mo 07.12.2026 18:00 (Europe/Berlin)");
-    expect(z["90t"].text).toBe("Vorausschau · Bezugszeit So 14.03.2027 18:00 (Europe/Berlin)");
+    expect(z.rueck7.text).toBe("Rückblick · Bezugszeit Mo 07.12.2026 18:00 (Berliner Zeit)");
+    expect(z["90t"].text).toBe("Vorausschau · Bezugszeit So 14.03.2027 18:00 (Berliner Zeit)");
     expect(z.jetzt.ausfuehrung.hinweis).toBe(null);
     expect(z["7t"].ausfuehrung.hinweis).toBe("Vor jeder Ausführung wird der heutige Stand neu gelesen.");
   });
@@ -126,7 +126,7 @@ describe("clés : AUS = hôte identique", () => {
     const html = r(h(V2WochenplanBand));
     expect(html.slice(0, html.indexOf(">"))).toContain('data-anker="v2.zeit"');
     expect(html.endsWith(wp)).toBe(true);
-    expect(html).toContain("Bezugszeit Mo 14.12.2026 18:00 (Europe/Berlin)");
+    expect(html).toContain("Bezugszeit Mo 14.12.2026 18:00 (Berliner Zeit)");
     karte({ ...ZEIT_AN }); expect(r(h(V2WochenplanBand))).toBe("");
   });
 });
