@@ -24,3 +24,8 @@ Lecture réelle (`echt`) non branchée : chaque valeur affiche « nicht gelesen 
 
 **Preuves** : `ergebnis/__tests__/ergebnis-1218.test.jsx` (5) et `ergebnis-1218-chromium.test.js` (4, captures 390 et 1280, hell et
 dunkel, dans `docs/v2-1217/ergebnis/captures/`), verts en UTC et Europe/Berlin.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: aus** — Die Fiche selbst sagt « Ne PAS allumer », solange nur die Kopie das Bildschirm speist (allumage E5).
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

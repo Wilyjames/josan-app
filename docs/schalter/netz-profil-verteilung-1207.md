@@ -1,4 +1,4 @@
-# Schalter `netz:profil_verteilung_1207` — Profil-Verteilung v2 (Los 3 « Profil »)
+# `netz:profil_verteilung_1207` — Schalter `netz:profil_verteilung_1207` — Profil-Verteilung v2 (Los 3 « Profil »)
 
 > **Stand 08.12.2026:** v2 ist in Prod übernommen (Version 1, 243 Elemente). Die Karte trägt jetzt den Vorschlag **v3**
 > (« Profil-Verteilung (v3) ») — siehe Abschnitt **v3** unten (Weg, Liste, was am Bildschirm bleibt).
