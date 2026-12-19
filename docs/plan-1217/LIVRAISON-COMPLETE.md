@@ -833,3 +833,9 @@ Méthode : merge-tree dans l'essai + contrôle ligne à ligne des ajouts (absent
 | reprise/c2-aus-octet-global-1219-tete2 | bbbcc89a33 | LIVRER après rebase → P-57 |
 | reprise/mz-namen-rallumage-1219 | 47c887900e | WIP MZ (tête « WIP banc noms sur données réelles ») — pas de numéro |
 
+#### Arbitrage COORD ~05:59Z sur A-oublis-0558
+- LIVRER : P-49, P-50, P-52, P-53 (sans clé neuve : l'intérieur est sous planspiel:innen_ansicht_1218 éteinte), P-55 ; P-51 après d124 (même passe).
+- P-54 : PRÊT de ROUGES attendu. P-56 : DOSSIER applique. P-57 : rebase par le compte 2.
+- reprise/mz-namen-rallumage-1219 47c887900e : WIP, PRÊT de MZ attendu.
+- HOTFIX7 EN PROD (4827b151a4) → reprise/pose-1219-hotfix7 = LIVRÉE (prod) ; oublis.sh passe à PROD=4827b151a4.
+
