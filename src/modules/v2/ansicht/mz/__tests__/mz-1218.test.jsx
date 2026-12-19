@@ -281,9 +281,19 @@ describe("⑥ gardes", () => {
       .replace("   // V2-MZ : concept:v2_ecran_mz_1217 (AUS : l'écran d'hier ; MeinZwilling.jsx à l'octet)", "");
     neu.forEach((z, k) => expect(zurueck(z), `ligne ${k + 1}`).toBe(vor[k]));
   });
+  // RACCORD (19.12, ordre COORD) : App.jsx a reçu, après la base, R7-FIX (reprise/wochenplan-gleichzeitig-1218, clé
+  // fix:wochenplan_gleichzeitig_1218 AUS → la liste d'hier, titelKonflikt null) : 3 lignes existantes complétées, aucune
+  // ajoutée. Sa base devient 7c9d345f77 (même correctif que ecrans-172, 276014a48f) ; le test suivant prouve l'écart.
+  const R7 = "7c9d345f77";
+  const basisVon = (p) => (p === "src/legacy/App.jsx" ? execFileSync("git", ["show", `${R7}:${p}`], { cwd: WURZEL, maxBuffer: 1 << 28 }).toString() : alt(p));
   it("App.jsx, AssistentFrage.jsx et les autres fichiers épinglés : identiques à la base", () => {
     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
-      "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === alt(p) ? "" : `${p} modifié`).toBe("");
+      "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === basisVon(p) ? "" : `${p} modifié`).toBe("");
+  });
+  it("App.jsx : depuis la base, seul R7-FIX 7c9d345f77 (3 lignes existantes complétées) ; aucune ligne ajoutée", () => {
+    const a = alt("src/legacy/App.jsx").split("\n"), b = basisVon("src/legacy/App.jsx").split("\n");
+    expect(b.length).toBe(a.length);
+    expect(a.map((z, i) => (z === b[i] ? null : i + 1)).filter(Boolean)).toEqual([96, 9892, 22457]);
   });
   it("mz/ : aucun import supabase ni paie ; pas de <select> ; pas de px hors 1px ; « Std. » jamais « h »", () => {
     const dir = path.join(WURZEL, "src/modules/v2/ansicht/mz");
