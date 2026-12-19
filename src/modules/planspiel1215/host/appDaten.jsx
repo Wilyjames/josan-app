@@ -57,7 +57,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   // l'ouverture, à chaque relecture complète et à chaque réveil du pouls (« fil » dans _teil) ; AUS : rien n'est lu, q.fil n'existe pas ;
   // qui : le droit verlauf.alle_lesen (fix:rollen_recht_1219 ; AUS : le bureau, PLANSPIEL_PROFILE, à l'octet)
   if (seitBlickAn() && rechtOderListe1219("verlauf.alle_lesen", profil, PLANSPIEL_PROFILE) && (!teil || teil.has("fil"))) { if (laden && laden.filPorten) app._filPorten = laden.filPorten;   /* les portes de la scène de banc ; l'app : celles de seitHost */ try { const { seitLesen } = await import("./seitHost.jsx"); q.fil = await seitLesen(app, profil); } catch { q.fil = { verlauf: null }; } }
-  if (lesbarAn() && PLANSPIEL_LEITUNG.includes(profil)) q.einstellenStamm = teil && !teil.has("einstellenStamm") ? (app._q && app._q.einstellenStamm) || null : await lesbarStammLesen();   // ROUGES 19.12 (fix:planspiel_einstellen_lesbar_1219, AUS : rien n'est lu)
+  if (lesbarAn() && rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG)) q.einstellenStamm = teil && !teil.has("einstellenStamm") ? (app._q && app._q.einstellenStamm) || null : await lesbarStammLesen();   // ROUGES 19.12 (fix:planspiel_einstellen_lesbar_1219, AUS : rien n'est lu)
   const lesen = alleLesen(q, { profil, heute });
   const rechte = rechteAus(q, profil);
   const w = werteAus({ soll: q.soll, regler: q.regler, selbst: q.selbst });
