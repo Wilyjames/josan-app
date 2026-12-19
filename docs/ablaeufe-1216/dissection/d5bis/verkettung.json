@@ -926,7 +926,7 @@
     },
     {
       "ablauf": "D5.zwillingRegler.stoerungMelden",
-      "anschluss_de": "sperrpause/panne in n3_ereignis_start_ziel aufnehmen: panne → fahrzeug_schaden (wie S60), sperrpause → problem_baustelle (wie S22); heute startet nichts (src/modules/planspiel1215/lesen/signale.js:72)."
+      "anschluss_de": "sperrpause/panne in n3_ereignis_start_ziel aufnehmen: panne → fahrzeug_schaden (wie S60), sperrpause → problem_baustelle (wie S22); heute startet nichts (src/modules/planspiel1215/lesen/signale.js:75)."
     },
     {
       "ablauf": "D5.zwillingRegler.szenarioImPlanUebernehmen",

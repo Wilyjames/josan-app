@@ -20722,7 +20722,7 @@
    "fall": "nie_gelesen",
    "regler": "Einstellen-Schluessel {ort org.haende, zeile} je Katalogzeile in der Fiche",
    "brancher": "Adapter auf zwilling_katalog_verteilung (Empfaengerprofile je Zeile) bzw. Stufe je Zeile anlegen.",
-   "beleg": "src/modules/planspiel1215/lesen/fiche.js:162",
+   "beleg": "src/modules/planspiel1215/lesen/fiche.js:169",
    "domaene": "netz",
    "lot": "V6.netz.2",
    "gruppe": "planspiel1215"
@@ -21114,7 +21114,7 @@
    "fall": "nie_gelesen",
    "regler": "zwilling_selbststaendigkeit_setzen (global und je Bereich, SelbstWahl)",
    "brancher": "Kein Verhalten dieses Lots (ZwillingBefund-Aktionen, 40+ Panels) liest die Stufe; die Aktion des Befunds müsste die Bereichsstufe lesen (z. B. Stufe 1 = Knopf ausblenden, 4 = selbst ausführen).",
-   "beleg": "src/modules/zwillingRegler/selbst/selbst.js:69",
+   "beleg": "src/modules/zwillingRegler/selbst/selbst.js:70",
    "domaene": "netz",
    "lot": "V6.netz.3",
    "gruppe": "zwillingRegler"

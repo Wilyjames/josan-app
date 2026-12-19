@@ -56,7 +56,7 @@
    12
   ],
   "fichiers": 620,
-  "lignes": 93144
+  "lignes": 93245
  },
  "gestes": [
   {
@@ -328,7 +328,7 @@
     "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:50",
     "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:108",
     "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:117",
-    "src/modules/zwillingRegler/selbst/selbst.js:69"
+    "src/modules/zwillingRegler/selbst/selbst.js:70"
    ]
   },
   {
@@ -21995,7 +21995,7 @@
    },
    "endSignal": {
     "name": "keins — START_ZIEL kennt sperrpause/panne nicht, es startet kein Ablauf",
-    "beleg": "src/modules/planspiel1215/lesen/signale.js:72"
+    "beleg": "src/modules/planspiel1215/lesen/signale.js:75"
    },
    "schritte": [
     {
@@ -22080,7 +22080,7 @@
    "von": [],
    "verkettung_stufe": {
     "art": "keine",
-    "beleg": "src/modules/planspiel1215/lesen/signale.js:72"
+    "beleg": "src/modules/planspiel1215/lesen/signale.js:75"
    },
    "katalog_alt": []
   },
@@ -22374,11 +22374,11 @@
    "grund": "Übung dans le navigateur : n'écrit rien dans l'app (le vrai geste passe par planspiel1215.einstellen_ja)",
    "wo": [
     "src/modules/planspiel1215/host/planspiel.gen.js:4003",
-    "src/modules/planspiel1215/host/planspiel.gen.js:15144",
-    "src/modules/planspiel1215/host/planspiel.gen.js:15221",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16279",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16284",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16752"
+    "src/modules/planspiel1215/host/planspiel.gen.js:15153",
+    "src/modules/planspiel1215/host/planspiel.gen.js:15231",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16372",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16377",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16845"
    ]
   },
   {
@@ -24608,7 +24608,7 @@
   {
    "ablauf": "D5.zwillingRegler.stoerungMelden",
    "titel_de": "Störung melden (Sperrpause entfällt, Panne, Sicherheitsrisiko) aus der Zwilling-Bande",
-   "anschluss_de": "sperrpause/panne in n3_ereignis_start_ziel aufnehmen: panne → fahrzeug_schaden (wie S60), sperrpause → problem_baustelle (wie S22); heute startet nichts (src/modules/planspiel1215/lesen/signale.js:72)."
+   "anschluss_de": "sperrpause/panne in n3_ereignis_start_ziel aufnehmen: panne → fahrzeug_schaden (wie S60), sperrpause → problem_baustelle (wie S22); heute startet nichts (src/modules/planspiel1215/lesen/signale.js:75)."
   },
   {
    "ablauf": "D5.zwillingRegler.szenarioImPlanUebernehmen",
@@ -24714,7 +24714,7 @@
    "id": "ROW.planspiel.katalogZeileEinstellen",
    "art": "nie_gelesen",
    "regler": "Einstellen-Schluessel {ort org.haende, zeile} je Katalogzeile in der Fiche",
-   "beleg": "src/modules/planspiel1215/lesen/fiche.js:162",
+   "beleg": "src/modules/planspiel1215/lesen/fiche.js:169",
    "anschluss_de": "Adapter auf zwilling_katalog_verteilung (Empfaengerprofile je Zeile) bzw. Stufe je Zeile anlegen.",
    "lot": 3
   },
@@ -24938,7 +24938,7 @@
    "id": "R.selbststaendigkeit.verhalten",
    "art": "nie_gelesen",
    "regler": "zwilling_selbststaendigkeit_setzen (global und je Bereich, SelbstWahl)",
-   "beleg": "src/modules/zwillingRegler/selbst/selbst.js:69",
+   "beleg": "src/modules/zwillingRegler/selbst/selbst.js:70",
    "anschluss_de": "Kein Verhalten dieses Lots (ZwillingBefund-Aktionen, 40+ Panels) liest die Stufe; die Aktion des Befunds müsste die Bereichsstufe lesen (z. B. Stufe 1 = Knopf ausblenden, 4 = selbst ausführen).",
    "lot": 8
   },
@@ -26911,7 +26911,7 @@
    "belege": [
     "src/lib/zwilling/katalog.js:92",
     "src/modules/planspiel1215/lesen/geschichten.js:102",
-    "src/modules/planspiel1215/lesen/signale.js:77",
+    "src/modules/planspiel1215/lesen/signale.js:80",
     "src/modules/zwillingRegler/q2/AbwesenheitErsatz.jsx:46",
     "src/modules/zwillingRegler/q2rest/ereignisStart.js:39",
     "src/modules/zwillingRegler/verhalten/alarmZwilling.js:313",
@@ -26981,7 +26981,7 @@
    "belege": [
     "src/lib/zwilling/katalog.js:95",
     "src/modules/planspiel1215/lesen/geschichten.js:99",
-    "src/modules/planspiel1215/lesen/signale.js:74",
+    "src/modules/planspiel1215/lesen/signale.js:77",
     "src/modules/zwillingRegler/q2rest/ereignisStart.js:36",
     "src/modules/zwillingZustand/n3Emittenten1213.js:74"
    ],
@@ -27084,7 +27084,7 @@
    "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:105",
    "lot": 8,
    "belege": [
-    "src/modules/planspiel1215/lesen/signale.js:78",
+    "src/modules/planspiel1215/lesen/signale.js:81",
     "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:105",
     "src/modules/zwillingZustand/uploadsVerbunden1214.js:43",
     "supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:181",
@@ -27173,7 +27173,7 @@
    "belege": [
     "src/lib/zwilling/katalog.js:97",
     "src/modules/planspiel1215/lesen/geschichten.js:101",
-    "src/modules/planspiel1215/lesen/signale.js:76",
+    "src/modules/planspiel1215/lesen/signale.js:79",
     "src/modules/zwillingRegler/q2/bandPrognose.js:81",
     "src/modules/zwillingRegler/q2rest/ereignisStart.js:38",
     "src/modules/zwillingZustand/n3Emittenten1213.js:54",
@@ -27200,7 +27200,7 @@
    "belege": [
     "src/lib/zwilling/katalog.js:93",
     "src/modules/planspiel1215/lesen/geschichten.js:98",
-    "src/modules/planspiel1215/lesen/signale.js:73",
+    "src/modules/planspiel1215/lesen/signale.js:76",
     "src/modules/zwillingRegler/q2/neueBaustelle.js:52",
     "src/modules/zwillingRegler/q2rest/ereignisStart.js:35",
     "src/modules/zwillingZustand/n3Emittenten1213.js:74"
@@ -27223,7 +27223,7 @@
    "belege": [
     "src/lib/zwilling/katalog.js:94",
     "src/modules/planspiel1215/lesen/geschichten.js:100",
-    "src/modules/planspiel1215/lesen/signale.js:75",
+    "src/modules/planspiel1215/lesen/signale.js:78",
     "src/modules/zwillingZustand/n3Emittenten1213.js:74"
    ],
    "urteile_der_lots": [
