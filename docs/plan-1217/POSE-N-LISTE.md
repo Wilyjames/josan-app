@@ -460,3 +460,9 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | P-78 | c2-aus-octet-global-1219-tete3 (SIGNALÉ) | aa9eac507e | compte 2 (I148d/e) | A8 rebase ; CONFLIT essai sur AUS-OCTET-GLOBAL.md et la référence .json → rebase sur la tête a2b2f83018 |
 | P-79 | v2-r2-fix-1219 (SIGNALÉ) | c88bbb7330 | V2 | hotfix R2 R-2/R-3 sur prod 1ec2cda549 (EchtAnsicht.jsx, echt.js, stil.js) ; voie HOTFIX, fusion propre essai |
 | P-80 | terrain-klick-r2-1219 (SIGNALÉ, WIP) | 7b01a6a932 | TERRAIN | outil klick-r2.mjs (Chromium) ; 217 fichiers dont app = fusion de la prod ; plusieurs bases → PRÊT attendu |
+| P-81 | c-paie-scripts-1219 (SIGNALÉ) | 893299efa4 | C | garde de paie : demo/namen-ersetzen.mjs ne lit plus un banc de paie ; 0 app ; fusion propre essai a75a845981 → B en (a) quand C déclare |
+| P-82 | c2-index-besoins-1219f (SIGNALÉ) | 54f672aa2c | compte 2 (I130e) | index des besoins sur la tête bb612c980c ; docs seul ; fusion propre |
+| P-83 | terrain-aus-octet-banc-f17-1219 (SIGNALÉ) | b6e9605869 | TERRAIN | aus-octet 4/19 voie 2 (banc seul) ; 0 app ; fusion propre ; voie 1 9f027c75d4 déjà DANS l'essai |
+| P-84 | terrain-aus-octet-zugang-1219 | 9f027c75d4 | TERRAIN | DÉJÀ DANS L'ESSAI (correctif F12/F17 CSS sans clé, COORD 07:11Z) |
+| P-85 | c2-seul-datum-anzeige-1219 (SIGNALÉ) | 280afd9b8b | compte 2 (I146c / I158 renvoyé) | fix:datum_anzeige_1219 : V2Tafel, PilotBranche, zeit/anzeigeDatum.js ; CONFLIT essai sur c2-cles-2bis-1219.test.js (fichier de GARDE DE PAIE) → rebase sur la tête, diff de garde obligatoire ; recouvre-t-il I158c §19.3 (fix:ausfuehrung_anzeige_1219) ? écrans différents (Tafel/PilotBranche vs Ausführung) → pas un doublon, mais 2 clés de date : COORD tranche |
+| P-86 | mz-faux-verts-1219 (SIGNALÉ) | 1dab563b81 | MZ | audit faux verts (sonde Chromium 18 écrans V2) ; 0 app ; fusion propre |

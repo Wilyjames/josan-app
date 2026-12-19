@@ -4,7 +4,7 @@ Tenu par V2-RACCORD sur ordre de COORD (06:12Z), mis à jour toutes les 15 min.
 Sources : rejeux SEULS de V2-RACCORD sur la tête de l'essai (UTC et Berlin), oublis (LIVRAISON-COMPLETE §A-oublis-*), compte2/REPONSES.md, messages de B.
 Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête indiquée, en UTC ET en Berlin ; « déclaré » = repris d'une source, pas encore rejoué.
 
-**Tête de l'essai : abc41f0566** (19.12 07:08Z, B : MZ rouges-b posé) — mis à jour par B et COORD jusqu'à 07:08Z ; rejeux seuls RACCORD sur a2b2f83018
+**Tête de l'essai : a75a845981** (19.12 07:15Z) — rejeux seuls RACCORD : A4–A8 sur a2b2f83018 (UTC+Berlin), pilot-173-174 sur a75a845981
 
 ## A. Rouges et skips OUVERTS sur la tête (mesurés)
 
@@ -13,11 +13,11 @@ Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête ind
 | A1 | ergebnis-1218 | RÉGLÉ (COORD 06:28Z) | 5e importeur = kopie-stand-null-1219 (TERRAIN), nommé | MZ | 84d141ed6d | fait |
 | A2 | scripts/c2-fichen pruefen | RÉGLÉ : 8/8 UTC et Berlin sur a2b2f83018 (rejeu seul RACCORD), 67 fiches 0 défaut | — | compte 2 | I163 | fait |
 | A3 | tests/ablaeufe-1216/d5-abdeckung.test.mjs | RÉGLÉ : d5 5/5 (B, essai bb612c980c) | — | C | e5cf0cac0f posé | fait |
-| A4 | src/modules/planspiel1215/__tests__/pruefung/app-pruefung-1215.test.js | SKIP 1 (10 passed) = ROUGE, toujours sur a2b2f83018 (rejeu seul RACCORD UTC) | ④ Probe ; même cause en prod | ROUGES | P-60 / P-69 | — |
-| A5 | c2-recette-an-1219-chromium | RÉGLÉ en UTC : 24/24 (rejeu seul RACCORD sur a2b2f83018) ; Berlin en cours | — | compte 2 | — | — |
-| A6 | echt-i149e-bildschirme-1219 | RÉGLÉ en UTC : 17/17 (rejeu seul RACCORD sur a2b2f83018) ; Berlin en cours | — | compte 2 | eeb9ef0d40 posé | — |
-| A7 | registre-recette-1218 | RÉGLÉ en UTC : 8/8 (rejeu seul RACCORD sur a2b2f83018) ; Berlin en cours | — | compte 2 | 68a2765af1 posé | — |
-| A8 | aus-octet-global-1219 | POSÉ, à remesurer | référence à refaire | compte 2 | 4be5efdd35 posé (B 06:37Z) | — |
+| A4 | src/modules/planspiel1215/__tests__/pruefung/app-pruefung-1215.test.js | SKIP 1 (10 passed) = ROUGE, UTC ET Berlin sur a2b2f83018 (rejeu seul RACCORD) | ④ Probe ; même cause en prod | ROUGES | P-60 / P-69 | — |
+| A5 | c2-recette-an-1219-chromium | RÉGLÉ : 24/24 UTC et Berlin (rejeu seul RACCORD, a2b2f83018) | — | compte 2 | — | fait |
+| A6 | echt-i149e-bildschirme-1219 | RÉGLÉ : 17/17 UTC et Berlin (rejeu seul RACCORD, a2b2f83018) | — | compte 2 | eeb9ef0d40 | fait |
+| A7 | registre-recette-1218 | RÉGLÉ : 8/8 UTC et Berlin (rejeu seul RACCORD, a2b2f83018) | — | compte 2 | 68a2765af1 | fait |
+| A8 | aus-octet-global-1219 | RÉGLÉ : 10/10 UTC et Berlin (rejeu seul RACCORD, a2b2f83018) | — | compte 2 | 4be5efdd35 | fait |
 | A9 | ziele-pglite ⑨ | RÉGLÉ (B : 16/16 UTC et Berlin sur 1872d2782d) | import koordination dans tagesbericht | V2-RACCORD | 01c42051d0 posé | fait |
 | A10 | anschluss-lesen-1217 | RÉGLÉ (B UTC 19/19 ; Berlin en file) | porte Vertretung dans sicht.js | QUELLEN | cf79b2922d posé, essai 3eec42a3da | fait |
 | A11 | fiche de fix:planspiel_innen_form_1219 | RÉGLÉ : innen-form b0889ea2f1 dans l'essai (B 07:07Z) | — | PLANSPIEL-3 | fait | fait |
@@ -31,6 +31,7 @@ Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête ind
 | A19 | LIENS-LAUF-4.json | pris tel que livré | liens.mjs lit la paie (interdit d'ici là) | C (l'exclut) — COORD 06:56Z | — | — |
 | A20 | c2-cles-2bis-1219 | RÉGLÉ : 148/148 UTC et Berlin (B, essai abc41f0566) | clé fix:assistent_ma_abwesend ajoutée à LECTEUR | MZ | abc41f0566 | fait |
 | A21 | datenwahl-repli (mode non-STRENG) | ROUGE attendu (B 07:02Z) : effet du patch I160b ; 8/8 avec DATENWAHL_STRENG=1 | banc à réancrer sur le patch | compte 2 | — | — |
+| A22 | src/modules/v2/pilot/__tests__/pilot-173-174.test.js « liste exacte » | ROUGE 16/17 UTC et Berlin (rejeu seul RACCORD, essai a75a845981) | fiche docs/schalter/concept-v2-rechnungen-echt-1219.md (I161 fea5550e9b) sans clé au plan du pilote (pilot/plan.js SCHLUESSEL / MANUELL) | compte 2 (I161 / C2-PILOT) — COORD : clé au plan (phase ?) ou MANUELL (« Projekte et argent », mais MANUELL exige lohn/projekt… et en compte 2) | — | — |
 
 ## B. Guéris sur la tête (mesurés, pour mémoire)
 

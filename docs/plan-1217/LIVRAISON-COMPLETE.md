@@ -968,3 +968,13 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/v2-r2-fix-1219 | c88bbb7330 | P-79 |
 | reprise/terrain-klick-r2-1219 | 7b01a6a932 | P-80 |
 | reprise/c2-seul-sicht-ma-nur-ich-tete-1219b | ba7bf41a33 | DÉJÀ DEDANS (diff vide avec l'essai) |
+
+### §A-oublis-0715 (PROD=1ec2cda549, essai a75a845981) — 6 branches sans verdict
+| branche | sha | verdict |
+|---|---|---|
+| reprise/c-paie-scripts-1219 | 893299efa4 | P-81 |
+| reprise/c2-index-besoins-1219f | 54f672aa2c | P-82 |
+| reprise/terrain-aus-octet-banc-f17-1219 | b6e9605869 | P-83 |
+| reprise/terrain-aus-octet-zugang-1219 | 9f027c75d4 | P-84 |
+| reprise/c2-seul-datum-anzeige-1219 | 280afd9b8b | P-85 |
+| reprise/mz-faux-verts-1219 | 1dab563b81 | P-86 |
