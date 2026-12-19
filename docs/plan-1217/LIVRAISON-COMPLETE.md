@@ -1080,3 +1080,4 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 09:08 | c2 I166e | reprise/c2-besoins-i166e-1219 @ cb8cd599b1 | 33 BESOIN classés ; aufenthalt sous fix:v2_aufenthalt_grenze_1219 ; R28 R36 prêts |
 | 09:09 | c2 I150o | reprise/c2-seul-vsk-a-1219 @ 6868796b28 | SÉCURITÉ inverse_sicht : sans conflit sur f6a860c6f8 |
 | 09:09 | c2 I165b | reprise/c2-plan-allumage-prod-1219 @ 363aeba13e | plan d'allumage prod A→E |
+| 09:10 | c2 I160j | reprise/c2-besoins-i160j-1219 @ 16c30f5df8 | PAIE_NAME /i : patchs 01 (C) + 02 (c2) même train |
