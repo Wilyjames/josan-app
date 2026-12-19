@@ -98,3 +98,12 @@
 - Aucun fichier épinglé touché, aucun fichier généré, aucune migration.
 - Les fichiers d'I132 ne sont pas modifiés. Lors de la fusion de la tête, le `.test.js` d'I132 a été gardé dans la
   version 3e8272d8cf (scène C, porte appTor) et le JSON dans la version de la tête.
+
+## AUS = octet (banc I132 rejoué sur la branche)
+
+- `aus-octet-global-1219.test.js` donne **5/10 en UTC et 5/10 à Berlin**. Les écarts portent sur 9 cas : 3 profils ×
+  lage, terrainLeitung et terrainMa, 8 empreintes chacun.
+- **Mêmes 5 échecs sur les mêmes 9 cas sans le commit d'I158** (worktree à 5c9c768c8f, UTC). Ce rouge existait déjà.
+  La référence JSON de la tête (réécrite par I148 sur 99059646f0) ne correspond plus à la tête 94624ae905 pour ces trois
+  scènes. Ce sont précisément les empreintes qui étaient en conflit à la fusion. Le commit d'I158 n'ajoute aucun écart.
+- Pour la régénérer, il faut `AUS_OCTET_SCHREIBEN=1` sur la tête nue, ce qui revient à I132/I148. I158 ne le fait pas.
