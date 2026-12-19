@@ -37,8 +37,6 @@ const ROUGE_JSX_19_12 = [
   "ansicht/libellen/PlanAbdeckung.jsx",
   "ansicht/mz/V2MeinZwilling.jsx",
   "ansicht/mz/host.jsx",
-  "ansicht/pilot/V2Pilot.jsx",
-  "ansicht/pilot/pilotHost.jsx",
   "ansicht/planHost.jsx",
   "ansicht/selbst/SelbstFaelle.jsx",
   "ansicht/terrain/V2TerrainMa.jsx",
