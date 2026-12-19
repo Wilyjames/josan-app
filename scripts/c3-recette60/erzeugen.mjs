@@ -15,7 +15,7 @@ import { join, resolve } from "node:path";
 import { FAELLE } from "../../src/modules/v2/recette/katalog.js";
 import { EXTRA, VORBEHALT } from "../../src/modules/v2/recette/beweise.js";
 
-const PAIE = /(^|\/)lohn|AbwesenheitenView|vertretungQuelle|lohnPruefung|maLohnSicht|(^|\/)woche\.js$|LohnAusgleich|Lohnkosten/i;
+const PAIE = /lohn|AbwesenheitenView|vertretungQuelle|lohnPruefung|maLohnSicht|(^|\/)woche\.js$|LohnAusgleich|Lohnkosten/i;
 const WURZEL = resolve(new URL("../..", import.meta.url).pathname);
 const args = process.argv.slice(2);
 const opt = (k, d = null) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -27,7 +27,16 @@ const ZONEN = ["UTC", "Berlin"];
 // Titres qui citent « R10 »/« R13 »… d'une AUTRE numérotation (liste du terrain, réformes du concept DB) : pas une preuve.
 export const FAUX_AMIS = Object.freeze([]);
 // Lots en cours dans d'autres fenêtres du compte 3 (ordre COORD3).
-const EN_COURS = { R40: "K-R40", R41: "K-R40", R42: "K-R40", R43: "K-R40", R46: "K-Q6", R47: "K-Q6", R48: "K-R48", R49: "K-R48" };
+// (COORD3, 11:11Z et 11:20Z) : livrés sur leurs branches c3/…, pas encore dans l'essai.
+const R40 = "livré K-R40 (c3/r40-team-unterkunft-1219, banc src/modules/v2/teamUnterkunft1219/__tests__/team-unterkunft-1219.test.js 23/23 UTC+Berlin selon COORD3), pas encore dans l'essai";
+const EN_COURS = { R40, R41: R40, R42: R40, R43: R40,
+  R46: "livré K-Q6 (c3/q6-1219), pas encore dans l'essai", R47: "livré K-Q6 (c3/q6-1219), pas encore dans l'essai",
+  R48: "livré K-R48 (c3/r48-bestand-1219), pas encore dans l'essai", R49: "livré K-R48 (c3/r48-bestand-1219), pas encore dans l'essai" };
+// --rouges-essai <tsv> : docs/plan-1217/controle/ROUGES-ESSAI-1219.tsv (38 bancs rouges préexistants de l'essai, en correction
+// chez K-ROUGES-ESSAI, c3/rouges-essai-a/b-1219) : un rouge de ces fichiers est marqué « rouge, en correction », pas corrigé ici.
+const ROUGES_ESSAI = (() => { const f = opt("--rouges-essai"); if (!f) return new Set();
+  return new Set(readFileSync(f, "utf8").split("\n").filter((z) => z.startsWith("src/")).map((z) => z.split("\t")[0])); })();
+const korrektur = (d) => (ROUGES_ESSAI.has(d) ? " — rouge, en correction (K-ROUGES-ESSAI)" : "");
 // Clé qui porte le moteur (module du catalogue) — la clé AUS dans l'app ; « — » : moteur pur sans clé.
 const SCHLUESSEL = {
   "src/modules/v2/l0": "concept:v2_l0_1216", "src/modules/v2/personal": "concept:v2_personal_1216",
@@ -139,11 +148,13 @@ for (const fall of FAELLE) {
     return `\`${d}:${ls.length ? Math.min(...ls) : statischeZeile(d, fall.id)}\` (${anz})`;
   }).join("<br>") || "—";
   const bem = [];
-  if (EN_COURS[fall.id]) bem.push(`en cours ${EN_COURS[fall.id]}`);
+  if (EN_COURS[fall.id]) bem.push(EN_COURS[fall.id]);
   const att = dateien.filter((d) => unterAttrape.has(d));
   if (att.length) bem.push("vert sous l'attrape de paie (bouchons par nom) : " + att.map((d) => d.split("/").pop()).join(", "));
   if (etat === "rouge") {
     const r = [...new Set(ZONEN.flatMap((z) => b[z].filter((x) => x.status === "failed").map((x) => `${x.datei.split("/").pop()}:${x.line} « ${kurz(x.voll, 110)} »`)))];
+    const inKorr = [...new Set(ZONEN.flatMap((z) => b[z].filter((x) => x.status === "failed" && ROUGES_ESSAI.has(x.datei)).map((x) => x.datei.split("/").pop())))];
+    if (inKorr.length) r.push("rouge, en correction (K-ROUGES-ESSAI) : " + inKorr.join(", "));
     bem.push("rouge : " + r.join(" ; ")); rot.push({ id: fall.id, r });
   }
   if (paieDateien.length) bem.push("NON PROUVÉ (charge la paie en passant, bloqué par le surveillant) : " + paieDateien.map((d) => d.split("/").pop()).join(", "));
@@ -157,7 +168,7 @@ for (const fall of FAELLE) {
 const hors = [];
 for (const z of ZONEN) for (const [d, l] of erg[z]) for (const a of l) {
   const voll = a.kette.join(" > ");
-  if (a.status === "failed" && !FAELLE.some((f) => wort(f.id).test(voll))) hors.push(`${d}:${a.line ?? "?"} « ${kurz(voll, 120)} »${touchePaie(d) ? " — charge la paie : NON PROUVÉ" : ""}`);
+  if (a.status === "failed" && !FAELLE.some((f) => wort(f.id).test(voll))) hors.push(`${d}:${a.line ?? "?"} « ${kurz(voll, 120)} »${touchePaie(d) ? " — charge la paie : NON PROUVÉ" : ""}${korrektur(d)}`);
 }
 const horsListe = [...new Set(hors)];
 
@@ -169,7 +180,7 @@ const LOTS = `### Lots proposés pour les rouges et les NON PROUVÉ (aucun cas a
 | K-R33-GARDE | R33 (rouge) | \`src/modules/v2/autonomie/__tests__/zulaessigkeit.test.js:184\` compte comme « écran qui importe le lot » un BANC (\`src/__tests__/c2-vsk-reste-1219/r59-stufen-echt-1219.test.jsx\`, arrivé par la pose n). Restreindre la recherche aux fichiers hors \`__tests__/\` (tous les fichiers d'app restent vérifiés) + contre-épreuve : un fichier d'app factice qui importe v2/autonomie est vu. Aucun code d'app. | ≤ 30 min | propriétaire V2/L7 (compte 2) |
 | K-R44-GARDE | R44 (rouge) | \`src/__tests__/c2-r25-r44-echt-1219/echt-r44-exposition-1219.test.js:57\` : \`git grep expositionEcht\` trouve le registre \`LAUF_LESER\` (\`src/modules/v2/anschluss/sicht.js:199\`, une chaîne, inscrite par la pose n fe49d78e0d) : ce n'est pas un import. Chercher les imports (\`from "…expositionEcht"\`, \`import("…")\`) + contre-épreuve. Aucun importeur réel trouvé : l'App reste identique à l'octet. | ≤ 30 min | compte 2 (I158g) |
 | K-R55-ANCRES | R55 (rouge) | \`src/modules/v2/auditreste/__tests__/preuves-lignes-1219.test.js:75\` : 6 ancres \`fichier:ligne\` des audits (dont AUDIT-18-20.md → zeit.test.js:202 « 13.5 / R55 », AUDIT-13.md → zeit.test.js:167) ont glissé avec la fusion. Recaler les ancres dans les documents d'audit (docs seulement). | ≤ 30 min | propriétaire auditreste (compte 2) |
-| K-WELT-OHNE-PAIE | R01 R06 R26 R37 R39 R42 R43 R48 R51 R52 R53 R54 R56 (NON PROUVÉ) | Six mondes factices (\`sechs-versuche.test.js\`, \`k713.welt.js\`, \`zahlen-1215.test.jsx\`, \`verifier-1215.test.jsx\`, \`rest-1215.test.jsx\` et leurs aides) fabriquent leurs Kästen avec une fonction d'un module de PAIE : sous le surveillant ils tombent, et l'attrape par nom ne suffit pas (un bouchon ne rend pas un Kasten). Écrire une fabrique de Kasten de banc HORS paie (\`src/__tests__/_kasten-banc.js\`, forme tirée des seuls lecteurs hors paie : wochePruefen, machbarkeit, _welt.js de c2-echt-r-serie), remplacer l'import dans les six mondes, rejouer sous surveillant UTC+Berlin, mêmes nombres attendus. Aucun code d'app. Les cas R42 R43 R48 sont aussi « en cours » chez K-R40 / K-R48. | 1–2 h | compte 3 (proposé : suite de K-RECETTE60) |
+| K-WELT-OHNE-PAIE | R01 R06 R26 R37 R39 R42 R43 R48 R51 R52 R53 R54 R56 (NON PROUVÉ) | Six mondes factices (\`sechs-versuche.test.js\`, \`k713.welt.js\`, \`zahlen-1215.test.jsx\`, \`verifier-1215.test.jsx\`, \`rest-1215.test.jsx\` et leurs aides) fabriquent leurs Kästen avec une fonction d'un module de PAIE : sous le surveillant ils tombent, et l'attrape par nom ne suffit pas (un bouchon ne rend pas un Kasten). Écrire une fabrique de Kasten de banc HORS paie (\`src/__tests__/_kasten-banc.js\`, forme tirée des seuls lecteurs hors paie : wochePruefen, machbarkeit, _welt.js de c2-echt-r-serie), remplacer l'import dans les six mondes, rejouer sous surveillant UTC+Berlin, mêmes nombres attendus. Aucun code d'app. Les cas R42 R43 (K-R40) et R48 (K-R48) ont un lot livré sur sa branche c3/… : rejouer leurs bancs après son entrée dans l essai. | 1–2 h | compte 3 (proposé : suite de K-RECETTE60) |
 `;
 
 const md = `# C3 · K-RECETTE60 — registre des 60 cas R01–R60 (concept V2 §18.1–18.4)
