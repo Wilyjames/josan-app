@@ -18,3 +18,18 @@ Ordre : staging → prod → smoke. Valeur = la chaîne "an".
 
 ## MA (MZ, 06:27Z)
 - ma:heute_block_1219 + ma:heute_karte (les deux "an") : bloc Heute / Nächste Schicht dans l app MA allégée. Après la pose n ; vérification Chromium MA en prod.
+
+## V2 · B-21 sans code en prod (V2, 07:20Z, relevé sur la prod 1ec2cda549)
+Ces 9 clés n'ont AUCUNE ligne de code en prod 1ec2cda549 : `git grep` dans src, hors __tests__ et hors .json, rend 0 fichier. Elles arrivent avec la pose n (essai ca52029794). Les allumer avant n'aurait aucun effet.
+B-21 (reprise/c2-b21-1219@a323c31add) les juge ALLUMER, sur l'essai. Après la pose n, les allumer ensemble, après R2, puis repasser klick-r2 et le banc visuel V2.
+- concept:v2_audit_reste_1219
+- concept:v2_audit_10_4_suite_1219
+- concept:v2_audit_18_20_1219
+- fix:v2_a53_rueckweg_1219
+- fix:v2_quellen_zustaendig_1219
+- fix:v2_signal_was_text_1219
+- fix:v2_nutzen_bilanz_1219
+- concept:v2_ecran_nutzen_1219 : un écran, vérification Chromium GF/Administrator en prod
+- v2audit:g7_vorpruefung_1218
+Restent AUS, quoi que dise B-21 (COORD) : concept:v2_ecran_vergleich_1217 et concept:v2_ecran_stadt_1217 (R3), concept:v2_events_factures_1219, concept:v2_fristen_fragil_1219.
+Présentes en prod, en R2b (moteurs côté serveur, même nom de clé au serveur, hors du banc DOM) : concept:v2_befund_l2_1218, concept:v2_ereignisse_r10_1218.
