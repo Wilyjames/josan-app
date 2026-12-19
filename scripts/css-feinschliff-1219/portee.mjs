@@ -8,7 +8,7 @@ import { FEIN_REGELN } from "../../src/modules/v2/ansicht/feinschliff1219.js";
 const BASIS = "http://127.0.0.1:5199/";
 const sel = [];
 for (const r of FEIN_REGELN) { if (r.startsWith(".v2e") || r.startsWith("@container v2e")) continue; const innen = r.startsWith("@") ? r.slice(r.indexOf("{") + 1, r.lastIndexOf("}")) : r; for (const m of innen.matchAll(/([^{}]+)\{[^{}]*\}/g)) sel.push(m[1].trim().replace(/::before$/, "")); }
-const FAELLE = [["admin", "lage", true], ["admin", "mein_zwilling", true], ["admin", "mein_zwilling+Planspiel", false], ["admin", "plan", false], ["admin", "fuel", false], ["admin", "gfcockpit", false], ["admin", "tagesberichte_team", false], ["ma", "heute", false]];
+const FAELLE = [["admin", "lage", true], ["admin", "mein_zwilling", true], ["admin", "assistent", false], ["admin", "entscheidungen", false], ["admin", "mein_zwilling+Planspiel", false], ["admin", "plan", false], ["admin", "fuel", false], ["admin", "gfcockpit", false], ["admin", "tagesberichte_team", false], ["ma", "heute", false]];
 const b = await chromium.launch(); let rot = 0;
 for (const breite of [390, 1280]) for (const [profil, v, soll] of FAELLE) {
   const mobil = breite < 600;

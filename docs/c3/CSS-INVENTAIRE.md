@@ -149,10 +149,13 @@ cartes les lignes d'Einsatz / Baustelle et tout lieu (Bf, Hbf, « Baustelle X »
 
 ## 7. Portée (K-REVUE-2 D-1, 19.12) — corrigés / palliés / bloqués
 
-Les règles de PAGE (D4, D5, D9) ne valent que sur les écrans V2 de la liste fermée : `lage` et `mein_zwilling` (avec sa carte V2).
+Les règles de PAGE (D4, D5, D9) ne valent que sur les écrans V2 de la liste fermée, ancrées sur un nœud d'écran (D-2 : jamais le menu, qui met `.on` sur toute la Zentrale « assistenz ») : Lage V2 = `[data-anker="lage.tor"]` contenant une carte V2 ; MZ V2 = `.v2mz-kopf` (titre D9 compris).
 Exclus : app MA (`.maapp`), Planspiel (`[data-ps-tor=planspiel]`), tout hôte V1 qui monte une carte V2. Contrôle navigateur clé AN
 (`scripts/css-feinschliff-1219/portee.mjs`, 390 et 1280) : règles de page qui touchent > 0 sur Lage et Mein Zwilling, 0 sur
-Planspiel, app MA (Heute), Wochenplan, Kraftstoff, Zahlen-Cockpit, Digitaler Zwilling. Banc : chaque règle hors carte porte la
+Assistent, Entscheidungen, Planspiel, app MA (Heute), Wochenplan, Kraftstoff, Zahlen-Cockpit, Digitaler Zwilling. Banc Chromium
+`feinschliff-portee-1219-chromium.test.js` : coque construite depuis le vrai `menueZentrale` et la règle `.on` lue dans App.jsx ;
+Assistent, Entscheidungen, Lage sans V2, MZ V1, Planspiel, hôte V1, MA → 0 ; Lage V2, MZ V2 → témoins ; contre-épreuve : l'ancienne
+portée par le menu serait vraie sur Assistent. Banc : chaque règle hors carte porte la
 portée (contre-épreuve : une règle sans portée → rouge) ; liste fermée des 2 compléments de Teile.jsx.
 
 | | Lage, Mein Zwilling (écrans V2) | Hôtes V1 avec cartes V2 (Wochenplan, Kraftstoff, Zahlen-Cockpit, Digitaler Zwilling, MA Heute) | Planspiel |
