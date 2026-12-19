@@ -21,11 +21,11 @@ Règle : chaque correction derrière une clé AUS (AUS = octet), un banc sur le 
 | A15 | DOSSIER 12-33 | L3 520000 : réponse sur version dépassée compte comme répondue (limite connue, clé AUS, même juge que le tick existant → PAS une régression, ne bloque pas la pose m) | QUELLEN ① FAIT b77d58951f (99) ; ②③ avec TERRAIN |
 | A16 | DOSSIER 13-21 | source périmée → décision « attend » au lieu d'être invalidée ; schluesseNachQuellen sans appelant | QUELLEN | FAIT fd2eaef39e (83) |
 | A17 | DOSSIER 12-04 | id auftrag_geaendert ≠ serveur sperrpause (double compte) ; geldAuftrag.js sans importeur (Geld = paie ? lire la fiche, NE PAS toucher la paie) | compte 2 | FAIT 6aa6923afe (85) |
-| A18 | DOSSIER 12-27 | notification « was » = ids internes (benachrichtigung.js:69) → libellés allemands | P | donné 00:56 |
+| A18 | DOSSIER 12-27 | notification « was » = ids internes (benachrichtigung.js:69) → libellés allemands | P | FAIT 82b9389adb (100) |
 | A19 | DOSSIER T6 | 21 clés de correction absentes des allumage-pose-*.md + ETAT chat_ereignis_1219 | C | donné 00:56 |
 | A20 | DOSSIER 13-22 | aucun détecteur de sources contradictoires | QUELLEN | FAIT moteur fd2eaef39e (83) ; écran → A42 |
 | A21 | DOSSIER | Vernetzung plafonne à 4 (ausfuehren.js:49, niveau 5 = 4) | B | DOCUMENTÉ voulu (A21-STUFE5-VERNETZUNG.md) |
-| A22 | DOSSIER | anschluss/signale.js:45 force domaene "personal" (véhicule/lit/matériel/bureau jamais) | P | donné 00:56 |
+| A22 | DOSSIER | anschluss/signale.js:45 force domaene "personal" (véhicule/lit/matériel/bureau jamais) | P | FAIT 82b9389adb (100) |
 | A23 | DOSSIER | selbst.js:44-45 « 661/104/765 » périmé après AUTO-MAX → compter, pas écrire en dur | SELBST (après VITESSE 4) | donné 00:56 |
 | A24 | DOSSIER | 4 LANGUE d'AUDIT-14-15 (« Tür », « Geste ») | C | FAIT 0a0caa03ae |
 | A25 | V2 défaut 2 | Begründung Plan@390 : Kennung au lieu du nom pour BUERO (v2/personal/motor.js:102, personenLesen.js:100 hors namenRegel) — règle « le bureau voit tous les noms » | V2 (trouve la clé) puis RACCORD | FAIT TERRAIN 3d28389c20 (97) |

@@ -109,3 +109,4 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 97 | terrain-a25-kennung (carte Leitung : Kennung → nom via namenRegel, clé fix:v2_leitung_kennung_1219) + A36 fiche terrain_l1 | 3d28389c20 | TERRAIN | |
 | 98 | raccord-rouges-base-n (ecrans-172 base App.jsx 7c9d345f77 ; Profil parallel/vertraege-echt ; Profil modell remonté) | 276014a48f | RACCORD | docs + banc |
 | 99 | quellen-a15 ① (version de la Bestätigung lue côté client, module pur, clé fix:bestaetigung_version_1219) | b77d58951f | QUELLEN | ②③ avec TERRAIN ; jamais bestaetigung/logic.js dans v2/** |
+| 100 | p-audit-a13 (A13 escalade via catalogue, A18 textes was, A22 domaines + stufe-v1 probe.js) | 82b9389adb | P | 3 clés fix:v2_eskalation_katalog_1219 / fix:v2_signal_was_text_1219 / fix:v2_signal_domaenen_1219 |
