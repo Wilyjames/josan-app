@@ -6,7 +6,7 @@
 
 **Empfehlung: an** — la règle verte du client (« bestätigt » ne vaut qu'à la version courante) vaut enfin aussi pour le retrait immédiat ; le sens est sûr : la clé ne peut que GARDER une cloche que L3 aurait retirée, jamais en retirer une de plus.
 
-**Rückweg** : clé absente, illisible ou ≠ "an" → `v2_erinnerung_sofort_zurueckziehen()` fait exactement ce que L3 faisait (la ligne ajoutée ne lit que la clé). Retrait complet : `supabase/rollback/20261219506300_v2_erinnerung_version_server_inverse.sql` repose le corps de L3 à l'octet et retire les deux fonctions. Aucune donnée, aucune table : rien ne reste. Les cloches gardées seront retirées par le tick de 07:23 (rythme d'avant L3).
+**Rückweg** : clé absente, illisible ou ≠ "an" → `v2_erinnerung_sofort_zurueckziehen()` fait exactement ce que L3 faisait (la ligne ajoutée ne lit que la clé). Retrait complet : `supabase/rollback/20261219506301_v2_erinnerung_version_server_inverse.sql` repose le corps de L3 à l'octet et retire les deux fonctions. Aucune donnée, aucune table : rien ne reste. Les cloches gardées seront retirées par le tick de 07:23 (rythme d'avant L3).
 
 **Ce que fait la clé** (audit 12-33, A15 ②③ côté serveur, besoin I120b n° 04) : avant le juge de L3, les réponses (bestätigt, abgelehnt, pendeln) dont l'instantané `snap` dit une Funktion (`f` ↔ `schicht_zeilen.funktion`) ou un Treffpunkt (`t` ↔ `schichten.treffpunkt`) autre que le plan actuel sont lues « offen ». Réponse sans `snap`, Schicht introuvable : « nicht gelesen », comptée comme hier.
 Limites écrites : Baustelle non lue au serveur (pas de colonne sûre) ; Uhrzeit ne périme pas une confirmation (ordre du 22.10) ; comparaison stricte (espaces et casse) — la normalisation du client (`lib/woche.js`) n'est pas lue : un écart ne fait que garder une cloche.
@@ -17,4 +17,4 @@ Limites écrites : Baustelle non lue au serveur (pas de colonne sûre) ; Uhrzeit
 
 **Droits** : les deux fonctions sont réservées à `service_role` (anon, Mitarbeiter, bureau : 42501) ; aucune porte de droits redéfinie ; un Mitarbeiter ne lit que ses propres cloches (RLS inchangée).
 
-**Bancs** : `src/modules/v2/propagation/__tests__/erinnerung-version-506300-pglite.test.js` (UTC et Europe/Berlin).
+**Bancs** : `src/modules/v2/propagation/__tests__/erinnerung-version-506301-pglite.test.js` (UTC et Europe/Berlin).
