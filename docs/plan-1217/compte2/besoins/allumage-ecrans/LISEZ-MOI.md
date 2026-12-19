@@ -33,6 +33,6 @@ touche une zone du compte 1 : la voici.
 
 - `concept:v2_ziel_rahmen_1219` : le banc `src/modules/v2/ziel/__tests__/rahmen-audit08-1219.test.js` est **rouge** sur la tête pose n
   940486de62. Sa garde « aucun importeur » est fausse depuis C2-INVERSE-REEL. Correctif seul du compte 2 :
-  `reprise/c2-rahmen-importeur-1219` @ de3b7d3f55 (1 commit, le banc seul) ; à poser par C1.
+  `reprise/c2-seul-rahmen-audit08-1219` @ 438332cb79 (1 commit : le banc et la fiche) ; à poser par C1. (`reprise/c2-rahmen-importeur-1219` @ de3b7d3f55 : REMPLACÉE par celle-ci.)
 - `concept:v2_population_1219` : `src/modules/v2/pilot/populationTor.js` n'est lu par aucun hôte. Correction attendue sur la branche du
   compte 2 `reprise/c2-population-1219` (verdict CORRIGER).

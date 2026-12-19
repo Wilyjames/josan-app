@@ -29,4 +29,4 @@ seulement par Ziel suchen auf dem echten Plan (`inverse/reelSchalter.js`, `inver
   Die Funktionen dieser Fiche (`betraegeFuer`, Reserve, Belastung) wirken dort, sobald `concept:v2_inverse_reel_1219` an ist; diese Clé allein ändert
   nichts (Simulation: Vergleich unverändert, an = AUS = Oktett, alle 7 Profile).
 - **Beträge** : nur Geschäftsführung (`chefin`) und Administrator (`master`); die Simulation prüft, dass kein anderes Profil einen Betrag in € neu sieht.
-- Korrektur des Bancs (Importeure) : `reprise/c2-rahmen-importeur-1219` (de3b7d3f55).
+- Korrektur des Bancs (Importeure) : `reprise/c2-seul-rahmen-audit08-1219` (même commit que la fiche).

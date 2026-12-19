@@ -28,6 +28,9 @@ import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
 // A61 (QUELLEN, 19.12) : les hôtes V2 chargent leurs écrans par kern/appFaul.js, porte que FaulerBildschirm.jsx remplit à son
 // chargement (comme dans l'app, où il est chargé par l'app) ; sans lui, Pilot et les écrans « faul » ne se montent pas.
 import { faul as _faulDerApp } from "src/components/FaulerBildschirm.jsx"; window.__faulDerApp = _faulDerApp;
+// A61 (2) pilot (C1, reprise/quellen-a61-eg-pilot-1219) : V2Pilot lit rechte.js et fixProfileSicht1216.js par la même porte ; ces
+// deux modules s'y déposent à leur chargement (comme dans l'app). Avant A61 (2) : import sans effet sur la scène.
+import * as _rechteDerApp from "src/lib/rechte.js"; import * as _sichtDerApp from "src/lib/fixProfileSicht1216.js"; window.__rechteDerApp = [_rechteDerApp, _sichtDerApp];
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
