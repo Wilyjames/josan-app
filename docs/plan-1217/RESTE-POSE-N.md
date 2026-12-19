@@ -4,7 +4,7 @@ Tenu par V2-RACCORD sur ordre de COORD (06:12Z), mis à jour toutes les 15 min.
 Sources : rejeux SEULS de V2-RACCORD sur la tête de l'essai (UTC et Berlin), oublis (LIVRAISON-COMPLETE §A-oublis-*), compte2/REPONSES.md, messages de B.
 Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête indiquée, en UTC ET en Berlin ; « déclaré » = repris d'une source, pas encore rejoué.
 
-**Tête de l'essai : cccac14518** (19.12 07:28Z, B : RACCORD f9dc3b92f2 I162+I158c posé ; DOSSIER faux-verts A e4371fd176 posé) — rejeux seuls RACCORD
+**Tête de l'essai : 643d9432fd** (19.12 07:32Z, B : RACCORD ziele-paie posé) — rejeux seuls RACCORD
 
 ## A. Rouges et skips OUVERTS sur la tête (mesurés)
 
@@ -84,8 +84,8 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 | faisable-1219 | RECETTE / COORD | B 06:55Z |
 | scripts liens.mjs (→ LIENS-LAUF-4.json) | C (l'exclut) | COORD 06:56Z |
 | liste à venir de C | C | COORD 06:56Z |
-| ziele-pglite ⑨ (l.500-505 parcourait src/modules/tagesbericht et LISAIT vertretungQuelle.js) : PRÊT RACCORD 9a1cec7170 — filtre PAIE_NAME avant lecture, fs espionné, 16/16 UTC+Berlin ; déjà tourné chez B (lx5, lx12, lx19 : aveu à COORD) | V2-RACCORD | COORD 07:26Z |
-| pilot-1218 (git grep -l pilot1218 -- src parcourait le contenu de la paie) : PRÊT RACCORD 643d9432fd — pathspecs PAIE_AUSSCHLUSS + contre-épreuve par noms, 17/17 UTC+Berlin ; AVEU RACCORD : lancé 2× (UTC, Berlin) avant correctif dans la série A22 | V2-RACCORD | COORD 07:30Z |
+| ~~ziele-pglite ⑨~~ : RÉGLÉ — 9a1cec7170 posé (B 07:31Z), 16/16 UTC+Berlin, paie écartée par le nom avant lecture | V2-RACCORD | B 07:31Z |
+| ~~pilot-1218~~ : RÉGLÉ — 643d9432fd posé (B 07:32Z), 17/17 UTC+Berlin, git grep avec PAIE_AUSSCHLUSS (aveu RACCORD : 2 lancements avant correctif) | V2-RACCORD | B 07:32Z |
 | zeit.test (l.343 et l.358) | ? (B 07:13Z) | B 07:13Z |
 | lot6-konvergenz | ? | B 07:13Z |
 | garde-serveur planspiel (lit les migrations de paie) | PLANSPIEL | B 07:13Z |
