@@ -77,3 +77,6 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T11:55Z	c3/rebase-v2-einstellung-1218-1219	da5c399534	K-RECETTE60	C3	CONTROLE-OK	-	-	base 2b0364e542 (14 commits)
 2026-12-19T11:56Z	c3/rebase-planspiel-ouverture-2-1219	4f3671fce4	A5	C3	CONTROLE-OK	-	perf:planspiel_ouverture_1219	base 95f36ee9b1 (1 commits)
 2026-12-19T11:57Z	c3/rebase-nachprod-r2-1219	c24904d6e1	A7	C3	CONTROLE-OK	-	-	base 8e293b7b21 (1 commits)
+2026-12-19T11:58Z	c3/croisement-r9-r4-1219	ab6c20a92c	A9	C3	REFUS	20261219680000_v2_lektion.sql,20261219681900_v2_signal_kreislauf_1219.sql	concept:v2_lernen_1219,concept:v2_signal_kreislauf_1219,v2:s1b	clé(s) sans fiche docs/schalter ; base 95f36ee9b1 (11 commits) ; sans fiche: v2:s1b
+2026-12-19T11:58Z	c3/croisement-r6-r8-1219	7407243e65	K-R8	C3	CONTROLE-OK	20261219683100_v2_ein_ausfuehrer_1219.sql,20261219691900_v2_ueberwachung_server.sql	concept:v2_ein_ausfuehrer_1219,concept:v2_ueberwachung_server_1219,concept:v2_ueberwachung_server_ansicht_1219	base 95f36ee9b1 (10 commits)
+2026-12-19T11:58Z	c3/rouges-essai-a-1219	5bb8f167b0	K-ROUGES-A	C3	CONTROLE-OK	-	-	base 8e293b7b21 (4 commits)
