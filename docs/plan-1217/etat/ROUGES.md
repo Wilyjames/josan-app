@@ -26,16 +26,15 @@ Commits : d7db601e73 (1-4), (5), 6e53cc698e (6), 4a91a82c3b (7), 94a848ee8d (8).
 - Contrôle : grep -E 'failed|:: *$' ; build factice rc 0, 139 assets, 0 hôte.
 - Aucune migration delta : rien à poser en base.
 
-## PRÉSENT (18.12 ~23:30 UTC)
+## PRÉSENT (19.12 ~00:40 UTC)
 - katalog-l-1218, abwesenheit-maid-1218 : PRÊT, intégrés à pose l.
-- R7-FIX reprise/wochenplan-gleichzeitig-1218 @ cb1335c8dc : PRÊT (→ pose n).
-- pose-cloud reprise/pose-cloud-alte-assets-1218 @ dc2813a832 : PRÊT (deploy-alte-assets avant chaque wrangler deploy).
-- chunk reprise/rouges-chunk-1218 @ 0746dbb384 : PRÊT (banc chromium : rouge sur cea0b203ea, vert avec le correctif pose-cloud).
-- 403 reprise/rouges-403-1218 @ 17df74ae46 (depuis cea0b203ea + scan C2-403 62c3588f92) : clé AUS fix:403_rest_1218 ;
-  migration 20261218560000_fix_403_rest (+ inverse) : neuf lectures → forme vide si la même garde refuse ; gardes client
-  src/lib/fix403.js (stammdaten_fichen_lesen, wiederherstellung_pruefen, réglages Verbrauch Fuhrpark) ; scan.mjs lit
-  src/lib/fix403-gardes.json. Bancs : pglite 8/8, client 9/9, scan C2-403 (monde sans 560000) vert. Série des 273 bancs voisins en cours.
-  Rouge de BASE (cea0b203ea, pas ce lot) : audit-gesten-und-gardes ① — V2Zwilling.jsx:95 bouton sans onClick.
+- R7-FIX reprise/wochenplan-gleichzeitig-1218 @ b688ca6796 : + rueckbau.js retire les 3 compléments R7-FIX d'App.jsx (paires exactes) ;
+  les 6 bancs *-1215 : test App vert ; reste un rouge styles.js épinglé venu de 4d335bf1ec (RACCORD, via pose l), pas de moi.
+- pose-cloud @ dc2813a832, chunk @ 0746dbb384 : PRÊT.
+- a1 (pose m) reprise/pose-m-a1-1218 @ baddd5aca8 : PRÊT. App réelle OK (build servi, 0 erreur). Cause = limite du banc :
+  einSkript rend statiques les import() de pontDomaenen → cycle fabriqué vers storage.js ; graphe statique inchangé.
+  Correctif dans l'assembleur d'a1 seulement ; 3/3 UTC + Berlin.
+- 403 reprise/rouges-403-1218 @ 17df74ae46 : PRÊT (560000 + inverse, fix403.js, scan à 0 pour les 12 ; 537/546 voisins verts, rouges = base).
 
 ## FUTUR
-PRÊT 403 après la série UTC + Berlin ; puis attente de la coordination.
+Attente de la coordination.
