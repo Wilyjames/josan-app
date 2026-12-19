@@ -110,6 +110,8 @@ describe("concept 12.2 · ② ③ posée sur l'arbre entier", () => {
     const [z] = await H.q("select titel, quelle, herkunft, objekt_art, frist::text frist, inhaber from public.zwilling_fakten where id = $1", [r.id]);
     expect(z).toMatchObject({ titel: "Problem im Baustellen-Chat · 14.12.2026 — Lage vor Ort klären", quelle: "ereignis", herkunft: "chat_problem", objekt_art: "baustelle", frist: "2026-12-14" });
     expect(z.inhaber).toEqual(expect.arrayContaining(["einsatzleiter"]));
+    // C2-MUTATION-BANCS (I44) : la liste EXACTE (projektmanager remplacé par lohn restait vert) — aucun profil de paie
+    expect([...z.inhaber].sort()).toEqual(["einsatzleiter", "projektmanager"]);
     const n = (await H.q("select count(*)::int n from public.zwilling_fakten f where f::text ilike '%KANARI%' or f::text ilike '%Rücken%'"))[0].n;
     expect(n).toBe(0);
     // un second message de la même Baustelle (autre jour) → le même fait, rouvert à la nouvelle frist
