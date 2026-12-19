@@ -132,7 +132,7 @@ const L = ["# Planspiel — couverture des intérieurs (relevé Chromium, scène
   "- **echt** : objets lus ;",
   "- **NG** : « nicht gelesen » seulement ;",
   "- **suit KW** : le modèle change entre KW−1 et KW+1, ou il dit lire la KW demandée (stand.kw) ; Zwilling compté « hors KW, voulu ».",
-  "- **Signale** : 163 entrées de la table (sig.*, as.*) ; la scène du banc ne dessine aucun élément sig.* : rien à cliquer ici.", ""];
+  "- **Signale** : ort.kanal (la Lage) ouvre l'intérieur Signale (zuordnung.py, COORD 18.12) ; les sig.* / as.* de la table n'ont pas de maison dessinée.", ""];
 const trous = [];
 for (const r of alle) {
   if (r.ohnePlanspiel) { L.push(`## Profil ${r.profil}`, "", "Pas d'onglet Planspiel pour ce profil (la ville ne lui est pas ouverte) : rien à ouvrir, voulu.", ""); continue; }

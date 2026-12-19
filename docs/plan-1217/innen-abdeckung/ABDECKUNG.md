@@ -1,6 +1,6 @@
 # Planspiel — couverture des intérieurs (relevé Chromium, scène du banc, données inventées)
 
-Script : `scripts/planspiel-1218/innen-abdeckung.mjs` · 2026-12-18T23:26Z.
+Script : `scripts/planspiel-1218/innen-abdeckung.mjs` · 2026-12-18T23:42Z.
 Colonnes :
 - **ouvre** : `was()` rend un intérieur ;
 - **kein** : « kein Inneres », voulu (Lohn, …) ;
@@ -9,7 +9,7 @@ Colonnes :
 - **echt** : objets lus ;
 - **NG** : « nicht gelesen » seulement ;
 - **suit KW** : le modèle change entre KW−1 et KW+1, ou il dit lire la KW demandée (stand.kw) ; Zwilling compté « hors KW, voulu ».
-- **Signale** : 163 entrées de la table (sig.*, as.*) ; la scène du banc ne dessine aucun élément sig.* : rien à cliquer ici.
+- **Signale** : ort.kanal (la Lage) ouvre l'intérieur Signale (zuordnung.py, COORD 18.12) ; les sig.* / as.* de la table n'ont pas de maison dessinée.
 
 ## Profil chefin (KW 2026-W50 · 2026-W51 · 2026-W52)
 
@@ -68,11 +68,13 @@ Pas d'onglet Planspiel pour ce profil (la ville ne lui est pas ouverte) : rien �
 | fahrgemeinschaften | fahrgemeinschaft |
 | fahrten | fuhrpark |
 | fahrzeuge | baustelle, kraftstoff |
+| karte | signale |
 | lager | baustelle |
 | leitstand | kraftstoff |
 | live | zwilling |
 | ln | baustelle, mitarbeiter |
 | material | baustelle |
+| meldungen | signale |
 | nachrichten | kommunikation, mitarbeiter |
 | nachtraege | projekte |
 | nichtkonformitaeten | qm |

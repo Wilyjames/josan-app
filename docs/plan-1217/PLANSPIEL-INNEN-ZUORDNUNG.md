@@ -13,14 +13,14 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | fahrgemeinschaft | 10 |
 | finanzen | 46 |
 | fuhrpark | 40 |
-| kommunikation | 12 |
+| kommunikation | 11 |
 | kraftstoff | 26 |
 | material | 30 |
 | mitarbeiter | 4 |
 | profil | 185 |
 | projekte | 44 |
 | qm | 52 |
-| signale | 163 |
+| signale | 164 |
 | unterkunft | 18 |
 | verwaltung | 36 |
 | wochenplan | 97 |
@@ -849,7 +849,7 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `org.voraus` | zwilling | objekte | ziel org.voraus |  |
 | `org.vorschlag` | zwilling | objekte | ziel org.vorschlag |  |
 | `ort.fenster` | zwilling | objekte | ziel ort.fenster |  |
-| `ort.kanal` | kommunikation | objekte | {"art": "faden"} |  |
+| `ort.kanal` | signale | objekte |  | Lage: die Signale der Woche |
 | `ort.umsetzung` | zwilling | objekte | ziel ort.umsetzung |  |
 | `ort.zeit` | zwilling | objekte | ziel ort.zeit |  |
 | `phase.audit` | qm | stand |  |  |
