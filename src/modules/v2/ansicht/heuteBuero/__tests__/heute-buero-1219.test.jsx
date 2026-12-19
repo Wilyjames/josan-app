@@ -139,23 +139,23 @@ describe("② AN + echte AN : Josan dit d'abord les comptes réels du jour", () 
     // (a) rien relayé (appStand vide)
     alsProfil("chefin");
     let t = satzText(rendu("chefin"));
-    expect(t).toBe("Josan: Offene Schichten heute: nicht gelesen · Wartende Anträge: nicht gelesen");
+    expect(t).toBe("Josan: Offene Schichten heute nicht gelesen · Wartende Anträge nicht gelesen");
     // (b) relayé, droit plan mais pas Anträge
     appStandMelden(STAND(), { an: () => true }); alsProfil("master", { antr: false });
     t = satzText(rendu("master"));
-    expect(t).toBe(`Josan: ${ERWARTET_SCHICHTEN} Schichten heute offen · Wartende Anträge: nicht gelesen`);
+    expect(t).toBe(`Josan: ${ERWARTET_SCHICHTEN} Schichten heute offen · Wartende Anträge nicht gelesen`);
     // (c) droit Anträge mais pas plan
     alsProfil("einsatzleiter", { plan: false });
     t = satzText(rendu("einsatzleiter"));
-    expect(t).toBe(`Josan: Offene Schichten heute: nicht gelesen · ${ERWARTET_ANTRAEGE} Anträge warten`);
+    expect(t).toBe(`Josan: Offene Schichten heute nicht gelesen · ${ERWARTET_ANTRAEGE} Anträge warten`);
     // (d) aujourd'hui hors de la semaine lue (lundi suivant)
     vi.setSystemTime(new Date("2026-12-21T09:00:00.000Z")); alsProfil("chefin");
     t = satzText(rendu("chefin"));
-    expect(t).toMatch(/^Josan: Offene Schichten heute: nicht gelesen · 2 Anträge warten$/);
+    expect(t).toMatch(/^Josan: Offene Schichten heute nicht gelesen · 2 Anträge warten$/);
     // (e) antraege non relayé (null)
     _appStandLeeren(); vi.setSystemTime(JETZT); appStandMelden({ ...STAND(), antraege: null }, { an: () => true });
     t = satzText(rendu("chefin"));
-    expect(t).toBe(`Josan: ${ERWARTET_SCHICHTEN} Schichten heute offen · Wartende Anträge: nicht gelesen`);
+    expect(t).toBe(`Josan: ${ERWARTET_SCHICHTEN} Schichten heute offen · Wartende Anträge nicht gelesen`);
     for (const x of [t]) expect(x).not.toMatch(/\b0\b/);
   });
   it("pur : un plan d'équipe illisible ou le Wochenplan non lu → null ; aucune Schicht ouverte aujourd'hui → 0 (un vrai 0, lu)", () => {

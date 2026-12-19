@@ -39,7 +39,7 @@ export function heuteBueroTeile({ schichten = null, antraege = null } = {}) {
   const n = (x) => (Number.isInteger(x) && x >= 0 ? x : null);
   const s = n(schichten), a = n(antraege);
   return [
-    s == null ? { key: "schichten", zahl: null, text: "Offene Schichten heute: nicht gelesen" } : { key: "schichten", zahl: s, text: s === 1 ? "Schicht heute offen" : "Schichten heute offen" },
-    a == null ? { key: "antraege", zahl: null, text: "Wartende Anträge: nicht gelesen" } : { key: "antraege", zahl: a, text: a === 1 ? "Antrag wartet" : "Anträge warten" },
+    s == null ? { key: "schichten", zahl: null, text: "Offene Schichten heute nicht gelesen" } : { key: "schichten", zahl: s, text: s === 1 ? "Schicht heute offen" : "Schichten heute offen" },
+    a == null ? { key: "antraege", zahl: null, text: "Wartende Anträge nicht gelesen" } : { key: "antraege", zahl: a, text: a === 1 ? "Antrag wartet" : "Anträge warten" },
   ];
 }

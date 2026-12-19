@@ -28,13 +28,19 @@ salutation, Josan parle le premier :
 
 - **Schichten heute offen** : la Lage réelle filtrée par les droits (`anschluss/lageTor.js` `v2LageFuerLeser`, lecteur existant de la V2
   echte Daten) ; les Schichten dont le segment commence aujourd'hui (jour de Berlin) et dont le PLAN laisse au moins un poste ouvert
-  (`lage/planPosten1219.js` `planPosten`). « Offene Schichten heute: nicht gelesen » si : rien relayé, pas de droit plan, Wochenplan
+  (`lage/planPosten1219.js` `planPosten`). « Offene Schichten heute nicht gelesen » si : rien relayé, pas de droit plan, Wochenplan
   non lu, semaine lue sans aujourd'hui, ou un plan d'équipe illisible.
 - **Anträge warten** : l'état relayé (`anschluss/appStand.js`, champ `antraege`), statut « eingereicht » (= App.jsx, Diagnose).
-  « Wartende Anträge: nicht gelesen » sans droit `antraege` (sicht.js) ou sans source relayée.
+  « Wartende Anträge nicht gelesen » sans droit `antraege` (sicht.js) ou sans source relayée.
 - Jamais 0 à la place d'un « nicht gelesen ». Aucun montant, aucun motif (d'absence ou autre), aucun id technique, aucune ville :
   seulement deux nombres.
 - Aucune nouvelle requête Supabase, aucune migration, rien d'écrit ni d'envoyé.
+
+## Woher die Zahlen kommen (Relecture K-REVUE-5, D1)
+Die Zahlen kommen aus dem **gelesenen Wochenplan**: der Relais `appStand` wird nur von `PlanZwilling` (`v2/ansicht/planHost.jsx`)
+gefüllt, und der hängt nur am Bildschirm « Wochenplan » (App.jsx, `view === "plan"`). Vor der ersten Öffnung des Wochenplans in der
+Sitzung sagt das Startbild deshalb ehrlich « Offene Schichten heute nicht gelesen · Wartende Anträge nicht gelesen » — nie eine
+erfundene Zahl, nie 0. Ein Relais schon beim Start wäre ein anderer Lot (App.jsx ist gesperrt) ; COORD2 entscheidet.
 
 ## Modèle
 `josan.ma_heute` (`src/modules/assistent/maHeute.js`) : côté Mitarbeiter, Josan pose « Was fehlt für meine Schicht? ». Son chemin passe par
