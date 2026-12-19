@@ -133,6 +133,7 @@ function aus(t, i, w = 25) { return t.slice(Math.max(0, i - w), i + 35 + w).repl
 // backup et fuhrpark/repository), le script d'un seul morceau de _chromium.js#buendeln appelle init de kraftstoff/logic.js
 // avant de l'avoir défini (« init_logic$17 is not a function ») et la scène ne se charge plus. Même assemblage, mais avec
 // strictExecutionOrder (rolldown) : l'ordre d'exécution des modules ESM est gardé. Rien ne change dans l'app.
+// Tête pose-1218-n-essai 436faa2846 : les actifs « ?worker&url » (src/lib/pdfjsLaden.js:54) sont aussi rendus vides.
 async function buendeln(quelle) {
   const { rolldown } = await import("rolldown");
   const dir = mkdtempSync(path.join(process.cwd(), "node_modules", ".c2-recette-n2-"));
@@ -141,7 +142,7 @@ async function buendeln(quelle) {
   const bauen = (zusatz) => rolldown({ input: eingang,
     transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
     plugins: [{ name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
-      resolveId: (src) => (/\?(url|raw|worker|inline)$/.test(src) ? "\0leer:" + src : null) }, ...zusatz], logLevel: "silent" });
+      resolveId: (src) => (/\?([^/?]*&)?(url|raw|worker|inline)$/.test(src) ? "\0leer:" + src : null) }, ...zusatz], logLevel: "silent" });
   try {
     const b = await bauen([]);
     const probe = await b.generate({ format: "esm", codeSplitting: false, strictExecutionOrder: true });

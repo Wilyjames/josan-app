@@ -22,6 +22,7 @@ aucune clé read_from n'est posée.
 | Arbre | pose n `e1a1bffb40` + fusion **locale, non poussée** de `c2-a17-geld-1219` @ `6aa6923afe` et de `c2-corrige-delta-n-1219` @ `a463b2d3c3` (⊃ `7db8f52805`) |
 | Pourquoi ces deux fusions | `concept:v2_auftrag_ein_fakt_1219` (A17) et `concept:v2_alarm_vorrang_1219` ne sont **ni dans e1a1bffb40, ni dans `c2-essai-n-plus-2-1219`** @ `617eacbd16` (`git grep` = 0) : il fallait leur code pour les allumer |
 | Conflits | 7 de corrige-delta-n, tous hors écran : bancs, docs, `scan.mjs` → leur version. `fichenIndex.json` et `schalterManifest.json` régénérés par leurs scripts. Commit local `83f3b47712`, jamais poussé |
+| **Correction (§④)** | `c2-corrige-delta-n-1219` contient `c2-essai-n-plus-1219` @ `d0fb2150d5` (et `c2-integration` `3fe2e0148c`) : cette passe était donc, en fait, « pose n + tout l'essai n-plus + A17 + corrige-delta-n », pas la pose n seule. La tête nue est recettée en §④ |
 | Ordre | les 47 clés d'ALLUMAGE-POSE-N-C2 (`4131c4860a`), puis l'étape 48 `concept:v2_auftrag_ein_fakt_1219` et l'étape 49 `concept:v2_alarm_vorrang_1219`. `zwilling:chat_ereignis_1219` (F55) y est déjà, en n° 43 |
 
 `c2-essai-n-plus-2-1219` (617eacbd16, puis 5efb4134d7) n'avait pas annoncé son PRÊT pendant ce lot : la recette sera rejouée
@@ -92,12 +93,12 @@ Aucun constat écran ne vient du compte 2 : aucun correctif c2.
 
 - **N1**, toujours présent : `src/modules/v2/ansicht/lage/V2LageVoll.jsx:56` (`{tt("Stand")}: {q.stand}`), avec `q.stand` =
   `l.kopf.datum` (`:153`). À formater en TT.MM.JJJJ. Clé `concept:v2_ecran_lage_voll_1218`.
-- **Ordre d'exécution après ROUGES 403** : `src/lib/fix403.js:16-20` (imports), importé en bas de
-  `src/data/repositories/stammdatenTabellen.js`, `src/lib/backup.js` et `src/modules/fuhrpark/repository.js`. Dans un script
-  d'un seul morceau, `init_logic$17` (`src/modules/kraftstoff/logic.js`) est appelé avant d'être défini.
-  - À décider : vérifier l'app réelle, depuis josan-cockpit.de ou un build qui passe la garde d'hôte ;
-  - ou faire passer `strictExecutionOrder` à `buendeln` (`src/__tests__/mod-gemeinsam-1111/_chromium.js`), pour que les bancs
-    Chromium V2 de la pose retrouvent leur scène.
+- **`init_logic$17`** : pas de BESOIN en double, voir **I87 GARDE-CYCLES**. Ce défaut était déjà connu au bus (ALERTE puis
+  LEVÉE) : l'app construite est saine, avec 0 pageerror et 143 morceaux importés ; seule la scène des bancs Chromium casse.
+  Le levier est l'import paresseux de `stammdatenTabellen.js`. Le contournement `strictExecutionOrder` du banc de cette
+  recette est accepté par la COORDINATION 2.
+- Pour information, hors écran : keine-paie est rouge sur la pose n essai `e19e77461b` (`zweiterStand.js` → `rechte.js` → paie).
+  C'est préexistant et relève du lot I100.
 
 ## Captures (`recette-n2/`, 31 PNG, 64 couleurs, deviceScaleFactor 1, 2,6 Mo)
 
@@ -110,3 +111,38 @@ Même plan que RECETTE-N-PLUS :
 
 Aucune capture ne montre de montant de paie, de motif d'absence ou de ville (contrôle automatique à 0, plus relecture du
 Vergleich à 390).
+
+## ④ Recette sur la tête nue de `reprise/pose-1218-n-essai` (consigne de 02:15 : l'essai « n plus » est arrêté)
+
+| | |
+|---|---|
+| Tête nue | `reprise/pose-1218-n-essai` @ **`436faa2846`** (⊃ e1a1bffb40). Elle a avancé à `d471bc343b` pendant la passe : non rejouée |
+| Tête + correctifs seuls | 436faa2846 + `c2-audit12-gf-1219` @ `9430a45e28` (accepté par C1, n°114) + `c2-zugang-cle-n-1219` @ `c269a4e2a3`, fusion **locale** `ce31cdb9af`. Un seul conflit, `fichenIndex.json`, régénéré par son script |
+| Banc | même banc. Un ajout était nécessaire : la tête importe `pdf.worker.min.mjs?worker&url` (`src/lib/pdfjsLaden.js:54`), que le filtre `?(url\|raw\|worker\|inline)$` laissait passer (UNLOADABLE_DEPENDENCY, fichier entier sauté). Le filtre accepte désormais `?…&url` (module vide, comme les autres actifs Vite) |
+| Ordre | 49 étapes. Dans la tête, A17 est présente. `v2_alarm_vorrang_1219` est absente, donc l'étape 49 est sans effet |
+
+| Lancement | Tête nue | Tête + correctifs |
+|---|---|---|
+| TZ=UTC | **55/55** | **55/55** |
+| TZ=Europe/Berlin | **55/55** | **56/56**, avec captures |
+| UTC = Berlin (clés de constats) | oui | oui |
+| passe AUS | 0/56 | 0/56 |
+
+**Constats, étape par étape** : aucune étape n'est rouge au sens « défaut nouveau ».
+
+| Constat | Tête nue | Tête + correctifs | Verdict |
+|---|---|---|---|
+| N1 « Stand: 2026-12-19 » (Lage, Terrain · Leitung ; 4 profils × 2 largeurs) | dès l'étape 0 | dès l'étape 0 | **préexistant sur la tête nue** (compte 1), pas causé |
+| « Erneut prüfen » sans effet visible (Terrain · MA) | oui | oui | préexistant ; pas mort (`refresh()`) |
+| paie, motif, ville, autre personne vue par un MA, « h », texte coupé, débordement, console, réseau | 0 | 0 | — |
+| ancres c2 à l'étape 49 | — | **identiques** à la tête nue (hôte × profil × largeur) | les deux correctifs ne changent aucun écran recetté : audit12-gf agit sur le moteur, zugang-cle-n sur la clé d'accès |
+
+**Ce que la tête nue n'a pas encore**, par rapport à la passe ② (qui portait tout l'essai n-plus) : les zones `v2.inverse.echt`
+(Vergleich) et `v2.fristen` (Krise) ne se montent pas, et la marque « Arbeitsstand » manque sur Terrain · MA. Le code de 8 clés
+de l'ordre est absent de la tête (`git grep` = 0) : `v2_inverse_reel_1219`, `v2_fristen_fragil_1219`, `v2_audit_reste_1219`,
+`v2_abwaegung_rang_1219`, `v2_ziel_haus_1219`, `v2_zwei_tabs_c2_1219`, `v2_zugang_c1_1219`, `v2_kontinuitaet_experte_1219`.
+Leurs étapes sont donc sans effet sur la tête nue. C'est attendu : elles arrivent avec les lots c2 qui ne sont pas encore
+dans la pose. Ce n'est pas un défaut.
+
+Captures : `recette-n2-tete/`, tête + correctifs, 31 PNG, même plan, deviceScaleFactor 1, 2,5 Mo. Aucune ne montre de montant
+de paie, de motif d'absence ou de ville.
