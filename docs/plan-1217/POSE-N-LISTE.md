@@ -82,3 +82,4 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 71 | c2-audit-12 (audit §12 compte 2, oublié) | 2dec4196a6 | compte 2, repéré par DOSSIER T1 00:54 |
 | 72 | LANGUE R05 « (Europe/Berlin) » V2ZeitBand.jsx:95 | (C le refait dans LANGUE) | a256184cca du compte 2 traîne 122 fichiers : NE PAS fusionner |
 | 73 | dossier-rueckweg-16-6 (A3, banc seul) | 81487c2748 | DOSSIER |
+| 74 | c-sprache-n (LANGUE-1) | aedd9d4430 | C | modifie 2 attentes de krise-voll-1218 (Bett-C → ein Bett) : prévenir P |
