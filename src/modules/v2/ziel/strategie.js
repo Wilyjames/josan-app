@@ -43,14 +43,14 @@ function einheiten(o, bis) {
  * @param o.horizontTage       30 ou 90
  * @param o.optionen           [{ id, art, label?, verfuegbarAb, funktion?, anzahl?, typ?, kosten?: {betrag, quelle}, annahmen?: [text], ressourcen? }]
  */
-export function strategieVergleich({ mandat = {}, zustand = {}, heute, horizontTage = 30, optionen = [] } = {}) {
+export function strategieVergleich({ mandat = {}, zustand = {}, heute, horizontTage = 30, optionen = [], suche = zielSuche } = {}) {
   const von = berlinMinuten(heute, "00:00"), bis = berlinMinuten(plusTage(heute, horizontTage), "00:00");
   const imHorizont = (zustand.engagements || []).filter((e) => e.segment.von >= von && e.segment.von < bis);
   const ids = new Set(imHorizont.map((e) => e.engagementId));
   const m = { ...mandat, robustheit: [], geschuetzt: (mandat.geschuetzt || []).filter((x) => ids.has(x)), ziel: { neue: ((mandat.ziel && mandat.ziel.neue) || []).filter((x) => ids.has(x)) },
     hebel: mandat.hebel ? [...new Set([...mandat.hebel, "einstellung", "schulung", "miete"])] : undefined };
   const z = { ...zustand, engagements: imHorizont };
-  const lauf = (extra) => { const r = zielSuche(m, { ...z, ressourcen: [...(z.ressourcen || []), ...extra] }, { analyse: false }); return { minuten: Math.max(0, ...(r.varianten || []).map((v) => v.volumen.minuten)), r }; };
+  const lauf = (extra) => { const r = suche(m, { ...z, ressourcen: [...(z.ressourcen || []), ...extra] }, { analyse: false }); return { minuten: Math.max(0, ...(r.varianten || []).map((v) => v.volumen.minuten)), r }; };
   const basis = lauf([]);
   const zeilen = optionen.map((o) => {
     const neu = einheiten(o, bis);

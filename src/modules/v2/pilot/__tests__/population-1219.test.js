@@ -73,7 +73,8 @@ describe("concept 17.3 · ① clé AUS = schalterAn identique pour toutes les cl
   it("clé population AUS, clé pilote AN → la règle « pilot » à l'identique (v2SichtbarFuer)", () => {
     const k = { [PROFIL_SCHALTER]: "an" };
     for (const pk of ALLE_PROFIL_SCHLUESSEL.slice(0, 7)) k[pk] = "an";
-    SCHLUESSEL.forEach((s, i) => { k[s.key] = ["an", "pilot", POPULATION_WERT, "aus"][i % 4]; k[populationSchluessel(s.key)] = VOLL; });
+    // les deux clés-maîtresses sont dans le plan (liste exacte, C2-ROUGES-BASE) : la prémisse « population AUS, pilote AN » les garde telles quelles
+    SCHLUESSEL.filter((s) => s.key !== PROFIL_SCHALTER && s.key !== POPULATION_SCHALTER).forEach((s, i) => { k[s.key] = ["an", "pilot", POPULATION_WERT, "aus"][i % 4]; k[populationSchluessel(s.key)] = VOLL; });
     schalterLeserSetzen(() => k);
     for (const s of SCHLUESSEL) for (const ctx of KONTEXTE) {
       const p = ctx ? ctx.profil : undefined;
@@ -226,6 +227,7 @@ describe("concept 17.3 · ⑤ défauts, fiche, clé AUS = app identique", () => 
     const dateien = execSync("git ls-files src", { cwd: WURZEL, encoding: "utf8" }).split("\n")
       .filter((f) => /\.(js|jsx|mjs)$/.test(f) && !f.includes("__tests__") && !PAIE.test(f) && !/v2\/pilot\/population(Tor)?\.js$/.test(f));
     const treffer = dateien.filter((f) => { try { return /from\s+["'][^"']*\/population(Tor)?(\.js)?["']/.test(lies(f)); } catch { return false; } });
-    expect(treffer).toEqual([]);
+    // C2-PILOT-BRANCHE (F36) : seul le modèle pur de la carte Pilot (lecture, derrière concept:v2_pilot_1218 AUS → null) le lit.
+    expect(treffer).toEqual(["src/modules/v2/pilot/branche.js"]);
   });
 });

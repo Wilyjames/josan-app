@@ -179,12 +179,23 @@ export function alleLoesungen(engagements, ressourcen, opt = {}) {
     setzen: (k, c) => { const si = ordnung[k]; wahl[si] = c; const l = belegt.get(c.r.id) || []; l.push(slots[si].s.segment); belegt.set(c.r.id, l); },
     loesen: (k, c) => { belegt.get(c.r.id).pop(); },
     blatt: () => {
+      if (opt.fahrerRegel === true && !fahrerDa(slots, wahl)) return;   // C2-BANC-CROISE : règle du conducteur de R-C (clé AUS)
       loesungen.push({ zuteilungen: slots.map(({ s }, i) => ({ ressourceId: wahl[i].r.id, engagementId: s.engagementId, segment: s.segment, rolle: s.art === "person" ? s.funktion : s.art, slot: s, unsicher: wahl[i].p.unsicher })) });
     },
     stopp: () => loesungen.length >= limit,
   });
   if (abgebrochen) vollstaendig = false;
   return { loesungen, vollstaendig, kandidaten: slots.map(({ s }, i) => ({ slot: s, ids: kand[i].map((x) => x.r.id) })) };
+}
+
+/** C2-BANC-CROISE (concept 8.1, clé concept:v2_banc_croise_1219 AUS, seulement si `opt.fahrerRegel`) : la règle du conducteur
+ *  de R-C (ressources/fahrzeug.js `fahrerStand`) — un engagement avec véhicule a dans son équipe au moins un permis
+ *  « gueltig » ou « unbekannt » (inconnu = à confirmer, absent = inconnu) ; sinon « Kein zulässiger Fahrer ». */
+export function fahrerDa(slots, wahl) {
+  const je = new Map();
+  slots.forEach(({ s }, i) => { const l = je.get(s.engagementId) || { fz: false, fs: [] }; if (s.art === "fahrzeug") l.fz = true; else if (s.art === "person") l.fs.push(txt(eig(wahl[i].r).fuehrerschein) || "unbekannt"); je.set(s.engagementId, l); });
+  for (const l of je.values()) if (l.fz && !l.fs.some((f) => f === "gueltig" || f === "unbekannt")) return false;
+  return true;
 }
 
 /** Pourquoi un ensemble n'a pas de solution : slots sans candidat, sinon ressources disputées. */

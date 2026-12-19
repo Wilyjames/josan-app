@@ -109,8 +109,8 @@ function kostenAktion(a) {
 /**
  * 8.3 · Effet d'une acquisition : mêmes entrées que gewinnRechnen ; chaque action reçoit son coût restant à instruire.
  */
-export function erwerbWirkung({ mandat = {}, zustand = {}, aktionen = [] } = {}) {
-  const g = gewinnRechnen({ mandat, zustand, aktionen });
+export function erwerbWirkung({ mandat = {}, zustand = {}, aktionen = [], suche } = {}) {
+  const g = gewinnRechnen({ mandat, zustand, aktionen, suche });
   const einzeln = g.einzeln.map((x, i) => {
     const k = kostenAktion(aktionen[i] || {});
     return Object.freeze({ ...x, kosten: k, text: `${x.text} mehr Dienst · ${k.text}` });

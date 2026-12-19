@@ -15,6 +15,9 @@
 //     RPC → l'appel réel, arguments NULL, dans une transaction annulée ; table → droit de table (GRANT) par
 //     opération, SELECT réel (RLS), et la WITH CHECK des policies INSERT évaluée sur une ligne vide.
 //     42501 pour un compte connecté = 403 ; pour anon = 401 (règle de PostgREST).
+//  Options (C2-403-C2, 19.12) : --branche=<ref> lit le front dans une ref git (le monde reste celui de l'arbre de
+//  travail : ses migrations) ; --gegen=<ref> ne garde que le front AJOUTÉ par rapport à cette ref (appels nouveaux + appels des
+//  fichiers que la branche se met à importer, voir frontNeu).
 //  Sortie : JSON (--json=fichier) et rapport markdown (--md=fichier). Aucun appel réseau, aucune écriture hors
 //  des fichiers demandés.
 // ============================================================
@@ -22,6 +25,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
+import { execFileSync } from "node:child_process";
 
 // ---------- ① le front ----------
 /** Fichiers de paie : jamais ouverts (PROMPT-COMPTE-2 §2). Testé sur le CHEMIN seulement. */
@@ -51,8 +55,9 @@ export function frontDateien(root) {
 const zeileVon = (txt, i) => txt.slice(0, i).split("\n").length;
 const OPS = ["select", "insert", "upsert", "update", "delete"];
 
-/** Appels d'un texte source. fnNamen : Set des fonctions SQL (pour les références indirectes), ou null. */
-export function aufrufeAusText(datei, txt, fnNamen = null) {
+/** Appels d'un texte source. fnNamen : Set des fonctions SQL (pour les références indirectes), ou null ;
+ *  tabNamen : Set des tables/vues (pour `.from(variable)`), ou null. */
+export function aufrufeAusText(datei, txt, fnNamen = null, tabNamen = null) {
   const aus = [];
   const direkt = new Set();
   for (const m of txt.matchAll(/\.rpc\(\s*(["'`])([A-Za-z_][A-Za-z0-9_]*)\1/g)) {
@@ -65,6 +70,19 @@ export function aufrufeAusText(datei, txt, fnNamen = null) {
       const vor = txt.slice(Math.max(0, m.index - 8), m.index);
       if (/\.from\(\s*$/.test(vor)) continue;
       aus.push({ art: "rpc", name: m[2], datei, zeile: zeileVon(txt, m.index), weg: "indirekt" });
+    }
+  }
+  // C2-403-C2 (19.12) : `.from(variable)` (ex. geldAuftrag.js `client.from(tabelle).select(…)`) — un nom de TABLE écrit en
+  // littéral dans ce fichier compte (« indirekt »), opérations = celles qui suivent les `.from(variable)` du fichier.
+  if (tabNamen && /\.from\(\s*[A-Za-z_$][\w$]*\s*\)/.test(txt)) {
+    const vops = new Set();
+    for (const v of txt.matchAll(/\.from\(\s*[A-Za-z_$][\w$]*\s*\)/g)) {
+      if (/storage\s*\.\s*$|Array\s*\.\s*$|Object\s*\.\s*$|Buffer\s*\.\s*$/.test(txt.slice(Math.max(0, v.index - 12), v.index))) continue;
+      for (const o of txt.slice(v.index, v.index + 200).matchAll(/\.(select|insert|upsert|update|delete)\(/g)) vops.add(o[1]);
+    }
+    if (vops.size) for (const m of txt.matchAll(/(["'`])([a-z_][a-z0-9_]*)\1/g)) {
+      if (!tabNamen.has(m[2]) || /\.from\(\s*$/.test(txt.slice(Math.max(0, m.index - 8), m.index))) continue;
+      aus.push({ art: "tabelle", name: m[2], datei, zeile: zeileVon(txt, m.index), weg: "indirekt", ops: [...vops].sort(), spalten: null });
     }
   }
   for (const m of txt.matchAll(/\.from\(\s*(["'`])([A-Za-z_][A-Za-z0-9_]*)\1\s*\)/g)) {
@@ -80,10 +98,85 @@ export function aufrufeAusText(datei, txt, fnNamen = null) {
   return aus;
 }
 
-export function frontAufrufe(root, fnNamen = null) {
+export function frontAufrufe(root, fnNamen = null, tabNamen = null) {
   const aus = [];
-  for (const rel of frontDateien(root)) aus.push(...aufrufeAusText(rel, fs.readFileSync(path.join(root, rel), "utf8"), fnNamen));
+  for (const rel of frontDateien(root)) aus.push(...aufrufeAusText(rel, fs.readFileSync(path.join(root, rel), "utf8"), fnNamen, tabNamen));
   return aus;
+}
+
+// ---------- ①bis le front d'une BRANCHE git (C2-403-C2, 19.12) ----------
+/** Les fichiers du front d'une ref git (mêmes filtres : sans bancs, sans paie — le filtre passe AVANT toute lecture). */
+export function frontDateienRef(root, ref) {
+  const out = execFileSync("git", ["ls-tree", "-r", "--name-only", ref, "--", "src"], { cwd: root, encoding: "utf8", maxBuffer: 1 << 28 });
+  return out.split("\n").filter(Boolean)
+    .filter((rel) => /\.(m?js|jsx|tsx?)$/.test(rel) && !istBank(rel) && !istLohnPfad(rel) && !rel.split("/").some((d) => d === "node_modules" || d.startsWith(".")))
+    .sort();
+}
+/** Le texte de chaque fichier d'une ref, lu par `git cat-file --batch` (un seul processus). */
+function texteRef(root, ref, dateien) {
+  if (!dateien.length) return new Map();
+  const roh = execFileSync("git", ["cat-file", "--batch"], { cwd: root, input: dateien.map((d) => `${ref}:${d}`).join("\n") + "\n", maxBuffer: 1 << 30 });
+  const m = new Map();
+  let i = 0;
+  for (const d of dateien) {
+    const nl = roh.indexOf(10, i);
+    const kopf = roh.slice(i, nl).toString("utf8");
+    const g = kopf.match(/ blob (\d+)$/);
+    if (!g) throw new Error(`git cat-file : ${kopf}`);
+    const n = Number(g[1]);
+    m.set(d, roh.slice(nl + 1, nl + 1 + n).toString("utf8"));
+    i = nl + 1 + n + 1;
+  }
+  return m;
+}
+/** Les appels du front d'une ref git. */
+export function frontAufrufeRef(root, ref, fnNamen = null, tabNamen = null) {
+  const dateien = frontDateienRef(root, ref);
+  const t = texteRef(root, ref, dateien);
+  const aus = [];
+  for (const rel of dateien) aus.push(...aufrufeAusText(rel, t.get(rel), fnNamen, tabNamen));
+  return aus;
+}
+/** Les imports relatifs d'un texte (statiques et `import()`), résolus dans `bekannt` (Set des fichiers de la ref). */
+export function importeAusText(datei, txt, bekannt) {
+  const aus = new Set();
+  for (const m of txt.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(["'])(\.[^"']+)\1/g)) {
+    const basis = path.posix.normalize(path.posix.join(path.posix.dirname(datei), m[2]));
+    const z = [basis, `${basis}.js`, `${basis}.jsx`, `${basis}.mjs`, `${basis}/index.js`, `${basis}/index.jsx`].find((x) => bekannt.has(x));
+    if (z) aus.add(z);
+  }
+  return aus;
+}
+/** Le client réseau lui-même : l'importer ne fait partir que les appels écrits dans le fichier qui l'importe (déjà lus). */
+export const CLIENT = new Set(["src/supabase.js"]);
+/** Le front AJOUTÉ par une branche (`neu`) par rapport à `alt` :
+ *  ① les appels nouveaux des fichiers du front (même fichier, même cible, même chemin, ligne ignorée) ;
+ *  ② les appels des fichiers DÉJÀ là que la branche se met à importer (import nouveau dans un fichier ajouté ou modifié) :
+ *     ils partent désormais aussi depuis le code de la branche (chemin « import ← fichier »). La paie n'est jamais ouverte. */
+export function frontNeu(root, neu, alt, fnNamen = null, tabNamen = null) {
+  const dn = frontDateienRef(root, neu), da = frontDateienRef(root, alt);
+  const tn = texteRef(root, neu, dn), ta = texteRef(root, alt, da);
+  const bn = new Set(dn), ba = new Set(da);
+  const geaendert = dn.filter((f) => !ba.has(f) || ta.get(f) !== tn.get(f));
+  const gs = new Set(geaendert);
+  const aN = [], aA = [];
+  for (const f of geaendert) aN.push(...aufrufeAusText(f, tn.get(f), fnNamen, tabNamen));
+  for (const f of geaendert) if (ba.has(f)) aA.push(...aufrufeAusText(f, ta.get(f), fnNamen, tabNamen));
+  const aus = neueAufrufe(aN, aA);
+  const ziele = new Map();
+  for (const f of geaendert) {
+    const vorher = ba.has(f) ? importeAusText(f, ta.get(f), ba) : new Set();
+    for (const z of importeAusText(f, tn.get(f), bn)) if (!gs.has(z) && !vorher.has(z) && !istLohnPfad(z) && !CLIENT.has(z)) { if (!ziele.has(z)) ziele.set(z, f); }
+  }
+  for (const [z, von] of ziele) for (const a of aufrufeAusText(z, tn.get(z), fnNamen, tabNamen)) aus.push({ ...a, weg: `import ← ${von}` });
+  return { aufrufe: aus, dateien: geaendert, importe: [...ziele.keys()].sort() };
+}
+/** Clé d'un appel sans numéro de ligne : un appel déplacé dans son fichier n'est pas « nouveau ». */
+export const aufrufSchluessel = (a) => `${a.art}:${a.name}:${a.datei}:${a.weg}:${(a.ops || []).slice().sort().join("+")}`;
+/** Les appels de `neu` absents de `alt` (même fichier, même cible, même chemin) : ce que la branche AJOUTE. */
+export function neueAufrufe(neu, alt) {
+  const vorher = new Set(alt.map(aufrufSchluessel));
+  return neu.filter((a) => !vorher.has(aufrufSchluessel(a)));
 }
 
 // ---------- ② les comptes ----------
@@ -274,16 +367,22 @@ export function istClientGarde(ziel, garden) {
     && (!g.ort || (ziel.orte || []).every((o) => o.startsWith(g.ort + ":"))));
 }
 
-export async function scannen({ root = process.cwd(), db, welt = null, konten, schalter = "an", nur = null, log = () => {} } = {}) {
+export async function scannen({ root = process.cwd(), db, welt = null, konten, schalter = "an", nur = null, branche = null, gegen = null, log = () => {} } = {}) {
   const fnNamen = new Set((await db.query("select distinct p.proname from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public'")).rows.map((r) => r.proname));
   if (schalter === "an") log(`clés read_from mises « an » : ${await schalterAn(db, root)}`);
-  let aufrufe = frontAufrufe(root, fnNamen).filter((a) => a.datei !== GARDEN_DATEI);   // la liste déclarée des gardes nomme les cibles : ce n'est pas un appel
+  // --branche=ref : le front lu dans la ref git (pas l'arbre de travail) ; --gegen=ref : seulement les appels AJOUTÉS par rapport à cette ref.
+  const tabNamen = new Set((await db.query("select c.relname from pg_class c join pg_namespace s on s.oid = c.relnamespace where s.nspname = 'public' and c.relkind in ('r', 'v', 'm', 'p')")).rows.map((r) => r.relname));
+  let front = null;
+  let aufrufe;
+  if (gegen) { front = frontNeu(root, branche || "HEAD", gegen, fnNamen, tabNamen); aufrufe = front.aufrufe; log(`front ajouté : ${front.dateien.length} fichiers, ${front.importe.length} imports nouveaux, ${aufrufe.length} appels`); }
+  else aufrufe = branche ? frontAufrufeRef(root, branche, fnNamen, tabNamen) : frontAufrufe(root, fnNamen, tabNamen);
+  aufrufe = aufrufe.filter((a) => a.datei !== GARDEN_DATEI);   // ROUGES 403 (n) : la liste déclarée des gardes nomme les cibles : ce n'est pas un appel
   if (nur) aufrufe = aufrufe.filter((a) => nur.includes(a.name));
   const ziele = new Map();
   for (const a of aufrufe) {
     const key = a.art === "rpc" ? `rpc:${a.name}` : `tab:${a.name}:${[...a.ops].sort().join("+")}:${a.spalten || ""}`;
     if (!ziele.has(key)) ziele.set(key, { art: a.art, name: a.name, ops: a.ops, spalten: a.spalten, orte: [] });
-    ziele.get(key).orte.push(`${a.datei}:${a.zeile}${a.weg === "indirekt" ? " (indirekt)" : ""}`);
+    ziele.get(key).orte.push(`${a.datei}:${a.zeile}${a.weg === "indirekt" ? " (indirekt)" : a.weg.startsWith("import") ? ` (${a.weg})` : ""}`);
   }
   const ergebnis = [];
   const garden = clientGarden(root);
@@ -309,7 +408,7 @@ export async function scannen({ root = process.cwd(), db, welt = null, konten, s
     if (e.prio && istClientGarde(e, garden)) { e.clientGarde = true; e.prio = null; }   // ROUGES 403 : arrêté côté client, sans appel
     ergebnis.push(e);
   }
-  return { aufrufe: aufrufe.length, ziele: ergebnis };
+  return { aufrufe: aufrufe.length, ziele: ergebnis, ...(front ? { front: { dateien: front.dateien.length, importe: front.importe } } : {}) };
 }
 
 // ---------- le rapport ----------
@@ -362,7 +461,8 @@ async function main() {
   const t0 = Date.now();
   const db = await weltAufbauen();
   console.error(`monde PGlite : ${Date.now() - t0} ms`);
-  const res = await scannen({ root, db, welt: weltAufbauen, konten: KONTEN, schalter: arg.schalter || "an", nur: arg.nur ? String(arg.nur).split(",") : null, log: (s) => console.error(s) });
+  const res = await scannen({ root, db, welt: weltAufbauen, konten: KONTEN, schalter: arg.schalter || "an", nur: arg.nur ? String(arg.nur).split(",") : null,
+    branche: typeof arg.branche === "string" ? arg.branche : null, gegen: typeof arg.gegen === "string" ? arg.gegen : null, log: (s) => console.error(s) });
   const meta = { basis: arg.basis || "", wann: new Date().toISOString() };
   if (arg.json) fs.writeFileSync(arg.json, JSON.stringify({ meta, ...res }, null, 1));
   const md = bericht(res, meta);

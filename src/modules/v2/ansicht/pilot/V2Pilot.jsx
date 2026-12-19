@@ -8,7 +8,7 @@
 import { useMemo } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
-import { meineProfile } from "../../../../lib/fixProfileSicht1216.js";
+import { meineProfile } from "./meineProfileRein.js";   /* C2-PAIE-JSX (I40) : voisin pur (avant : lib/fixProfileSicht1216.js, chaîne → paie) */
 import { PHASEN, MOTIVE, UMFANG, PROFIL_NAME, phaseStand, anhaltenPruefen, uebergangPruefen, abweichungenZaehlen,
   schluesselJeProfil, pilotLuecken, tagesplan, heuteBerlin } from "../../pilot/plan.js";
 import { pilotKarte } from "../../pilot/schalter.js"; import { nutzenDazu } from "../nutzen/V2Nutzen.jsx";   /* C2-ECRAN-NUTZEN */
@@ -21,6 +21,7 @@ import { v2VergleichAn } from "../../vergleich/schalter.js";
 import { pilotDaten, PILOT_RECHT } from "./pilotDaten.js";
 import { useAppStand } from "../../anschluss/QuellenBand.jsx";
 import { hatRecht } from "../../../../lib/rechte.js";
+import { PilotBrancheTor } from "../pilotbranche/PilotBranche.jsx";   /* C2-PILOT-BRANCHE (F36) : concept:v2_pilot_1218 ; AUS : null */
 
 export const PILOT_SICHT = Object.freeze(["chefin", "master"]);
 /** C2-MAQUETTE (lot 29) : au téléphone, les deux tableaux deviennent des cartes empilées (maquette : jamais de tableau à
@@ -162,6 +163,7 @@ function V2PilotEcht(p) {
         ))}
       </div>
       <ProfilPilotTor karte={m.karte} {...(daten ? { vergleich: daten.vergleich, v2: daten.v2 } : {})} />
+      <PilotBrancheTor karte={m.karte} heute={tag} ich={ich} />
     </section>
   );
 }

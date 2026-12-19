@@ -105,7 +105,18 @@ describe("concept 10.5 · ④ gardes", () => {
   });
   it("hôte V2TerrainMa.jsx : même nombre de lignes, 2 lignes complétées ; MaHeute.jsx et App.jsx à l'octet", () => {
     const p = "src/modules/v2/ansicht/terrain/V2TerrainMa.jsx";
-    const a = basis(p).split("\n"), b = lies(p).split("\n");
+    // C2-ROUGES-POSE-N (méthode 1058-c, paires exactes) : les lignes que d'autres lots complètent ou ajoutent dans l'hôte —
+    // C2-AUDIT-RESTE (ArbeitsstandMarke), QUELLEN (standOder, une ligne d'import à part), RECETTE-AN 18.12 (V2-TERRAIN) — reprennent leur
+    // texte de base (null : ligne d'un autre lot, retirée). Restent les 2 lignes de ma-optionen, même règle, même limite.
+    const FREMD = new Map([
+      ["import { V2Stil, NeuMarke, KopieBand } from \"../Teile.jsx\"; import { ArbeitsstandMarke } from \"../ArbeitsstandMarke.jsx\";   /* C2-AUDIT-RESTE : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */", "import { V2Stil, NeuMarke, KopieBand } from \"../Teile.jsx\";"],
+      ["import { standOder } from \"../../quellen/montage.jsx\";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */", null],
+      ["  if (!sicht) return null; if (!Array.isArray(sicht.meldungen)) sicht = { ...sicht, zustand: \"nicht_gelesen\", meldungen: [], weitere: 0, leer: false };   // RECETTE-AN 18.12 : sans `meldungen` lues → « nicht gelesen », jamais un plantage", "  if (!sicht) return null;"],
+      ["        <div className=\"v2t-kopf\"><h3>{tt(MA_TEXTE.titel)}</h3>{standOder(stand ? <span className=\"v2t-stand\">{tt(\"Stand\")} {stand}</span> : null, { quelle: \"Bestätigungen\", gelesen: sicht.zustand !== \"nicht_gelesen\", um: sicht.standMs != null ? Math.floor(sicht.standMs / 60000) : null, kopie })}</div>", "        <div className=\"v2t-kopf\"><h3>{tt(MA_TEXTE.titel)}</h3>{stand ? <span className=\"v2t-stand\">{tt(\"Stand\")} {stand}</span> : null}</div>"],
+      ["        {kopie ? <KopieBand /> : null}<ArbeitsstandMarke stand={kopie ? \"kopie\" : \"real\"} />", "        {kopie ? <KopieBand /> : null}"],
+      ["  }).daten, [w0, w1, b0, b1, name, meId, antraege, gelesen, online, lokal, standMs, zeit]);   // RECETTE-AN 18.12 : `.daten`, comme MaKopie (l'enveloppe de datenWahl faisait planter Heute)   // eslint-disable-line react-hooks/exhaustive-deps", "  }), [w0, w1, b0, b1, name, meId, antraege, gelesen, online, lokal, standMs, zeit]);   // eslint-disable-line react-hooks/exhaustive-deps"]
+    ]);
+    const a = basis(p).split("\n"), b = lies(p).split("\n").map((l) => (FREMD.has(l) ? FREMD.get(l) : l)).filter((l) => l !== null);
     expect(b.length).toBe(a.length);
     const diff = b.map((l, i) => (l === a[i] ? null : i)).filter((i) => i !== null);
     expect(diff).toHaveLength(2);
@@ -113,6 +124,9 @@ describe("concept 10.5 · ④ gardes", () => {
     expect(b[diff[0]].startsWith(a[diff[0]] + ' import { maOptionenDazu } from "../maoptionen/MaOptionen.jsx";')).toBe(true);
     expect(a[diff[1]]).toBe("  return <>{el}<V2TerrainMa {...p} /></>;");
     expect(b[diff[1]].startsWith("  return <>{el}<V2TerrainMa {...p} />{maOptionenDazu(p)}</>;")).toBe(true);
-    for (const q of ["src/modules/ma-design/MaHeute.jsx", "src/legacy/App.jsx"]) expect(lies(q), q).toBe(basis(q));
+    // MaHeute.jsx et App.jsx : le compte 1 les a changés depuis la pose l (pose m/n) ; ce banc garde ce qui est à NOUS : ma-optionen n'y
+    // est pas monté (aucune mention), et le lot C2-MA-OPTIONEN (30e53ca546) ne les a pas touchés.
+    const lot = execFileSync("git", ["show", "--name-only", "--format=", "30e53ca546"], { cwd: WURZEL, encoding: "utf8" }).split("\n");
+    for (const q of ["src/modules/ma-design/MaHeute.jsx", "src/legacy/App.jsx"]) { expect(lies(q), q).not.toMatch(/maOptionen|maoptionen|MaOptionen/); expect(lot, q).not.toContain(q); }
   });
 });

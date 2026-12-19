@@ -165,12 +165,29 @@ describe("clé concept:v2_faisable_1219 (AUS) — app identique à l'octet", () 
     schalterLeserSetzen(() => ({ "concept:v2_faisable_1219": "an" }));
     expect(tor.anfrage({ referenz: einfach(), neu: [N], periode: P }).antwort).toBe(ANTWORT.PLAENE);
   });
-  it("aucun fichier hors de v2/szenario n'importe anfrage.js ni anfrageTor.js", () => {
+  // EXCEPTION NOMMÉE (une seule) : l'écran C2-ECRAN-CHOIX (concept 7.5 « Wie sicher ist die Antwort? ») passe par la PORTE
+  // anfrageTor.js — la porte existe pour les écrans qui rappellent le moteur (fiche concept-v2-faisable-1219, **Profil**).
+  // anfrage.js reste interdit partout hors de v2/szenario ; aucune autre exception.
+  const AUSNAHME_TOR = "/v2/ansicht/choix/choixWelt.js";
+  it("aucun fichier hors de v2/szenario n'importe anfrage.js ni anfrageTor.js (exception nommée : choix/choixWelt.js, par la porte seulement)", () => {
     const src = resolve(__dirname, "../../../..");
     const treffer = [];
     const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "node_modules") lauf(p); continue; }
-      if (/\.(jsx?|mjs)$/.test(n) && !p.includes("/v2/szenario/") && /szenario\/anfrage(Tor)?(\.js)?["']/.test(readFileSync(p, "utf8"))) treffer.push(p); } };
+      if (!/\.(jsx?|mjs)$/.test(n) || p.includes("/v2/szenario/")) continue;
+      const t = readFileSync(p, "utf8");
+      if (/szenario\/anfrage(\.js)?["']/.test(t)) treffer.push(p);
+      else if (/szenario\/anfrageTor(\.js)?["']/.test(t) && !p.endsWith(AUSNAHME_TOR)) treffer.push(p); } };
     lauf(src);
     expect(treffer).toEqual([]);
+  });
+  it("l'exception passe par la porte : choixWelt.js importe anfrageTor.js, jamais anfrage.js ; clé AUS → la carte 7.5 vaut null", async () => {
+    const t = readFileSync(resolve(__dirname, "../../ansicht/choix/choixWelt.js"), "utf8");
+    expect(t).toMatch(/from "\.\.\/\.\.\/szenario\/anfrageTor\.js"/);
+    expect(t).not.toMatch(/szenario\/anfrage(\.js)?["']/);
+    const { gewissheitTafel } = await import("../../ansicht/choix/choixWelt.js");
+    schalterLeserSetzen(() => ({}));
+    expect(gewissheitTafel()).toBeNull();
+    schalterLeserSetzen(() => ({ "concept:v2_faisable_1219": "an" }));
+    expect(gewissheitTafel().gewissheit.stufe).toBe(2);
   });
 });

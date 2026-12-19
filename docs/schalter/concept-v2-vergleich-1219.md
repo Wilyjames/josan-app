@@ -25,8 +25,9 @@ En base : rien n'est écrit, aucune migration ni table — après l'arrêt de la
   - **Critère 17.3 (phase Comparaison)** : « Alle wichtigen Abweichungen erklärt oder korrigiert » — erfüllt seulement si aucune
     différence importante n'est sans décision.
   - Rien de lu → « nicht gemessen » avec la raison, jamais 0.
-- `vergleich/echt.js` `vergleichEcht(stand, { heute })` : la semaine réelle, par le calcul partagé de l'anschluss (`lauf`, `echteVerdikte`,
-  lecture seule). La V1 n'existe que si l'outil `wochePruefen` est déposé (`anschluss/werkzeugTor.js`) ; sinon « nicht gemessen ».
+- `vergleich/echt.js` `vergleichEcht(lauf, verdikte)` : la semaine réelle ; l'appelant, un lecteur `LAUF_LESER` de l'anschluss
+  (BESOIN COMPTE 1 au montage), passe `lauf(stand, { heute })` et `echteVerdikte(stand, { heute })` puis filtre par `vergleichSicht`
+  (lecture seule ; le module n'importe pas `anschluss/echt.js`, règle sicht-1218 ④). La V1 n'existe que si l'outil `wochePruefen` est déposé (`anschluss/werkzeugTor.js`) ; sinon « nicht gemessen ».
 
 ## Valeurs par défaut posées (§2bis) et leur source
 | Valeur | Défaut | Source |

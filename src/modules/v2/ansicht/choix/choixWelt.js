@@ -1,7 +1,7 @@
 // ============================================================
 //  V2 · ÉCRANS · choix/choixWelt.js (C2-ECRAN-CHOIX, lot 26, 19.12.2026) — les deux calculs de l'écran, sur COPIE FICTIVE.
 //  ① concept 7.5 — degré de certitude : la demande « C annehmen, A und B halten » (ch. 09) passée au moteur
-//     szenario/anfrage.js `machbarkeitAnfrage` sur l'état de référence fictif kriseWelt.js ; un bouton retire le
+//     szenario/anfrage.js `machbarkeitAnfrage` (par sa porte anfrageTor.js, clé concept:v2_faisable_1219) sur l'état de référence fictif kriseWelt.js ; un bouton retire le
 //     Fuhrpark de la copie pour montrer le cas « Quellen fehlen » (aucun verdict complet).
 //  ② concept 8.2 — choix « Kosten vor Reserve » : moteur ziel/varianten.js `zielSuche` puis ziel/abwaegung.js `abwaegen`
 //     sur une Übungswelt minimale (A ferme, C nouveau ; V-R véhicule interne, V-L location sans prix dans l'app).
@@ -10,12 +10,13 @@
 //  Codes A, B, C, R-x, S-x, V-x : aucune personne réelle. PUR : rien n'est lu, écrit, envoyé ni réservé.
 // ============================================================
 import { schichtSegment } from "../../kern/index.js";
-import { machbarkeitAnfrage } from "../../szenario/anfrage.js";
-import { zielSuche } from "../../ziel/varianten.js";
-import { abwaegen, VORRANG, VORRANG_STANDARD } from "../../ziel/abwaegung.js";
+import { anfrage, STUFE_TEXT } from "../../szenario/anfrageTor.js";
+import { sucheFuer } from "../haus/hausSchalter.js";
+import { VORRANG, VORRANG_STANDARD } from "../../ziel/abwaegung.js";
+import { abwaegenMitSchalter } from "../../ziel/abwaegungRang.js";
 import { kriseWelt, OPTIONEN } from "../kriseWelt.js";
 
-export { VORRANG, VORRANG_STANDARD };
+export { VORRANG, VORRANG_STANDARD, STUFE_TEXT };
 
 /** Lecture : le moteur écrit « Es fehlen Fahrzeuge nicht gelesen » ; l'écran dit « Es fehlen Fahrzeuge ». */
 /** C2-MAQUETTE (lot 29) : pour l'AFFICHAGE seulement (le modèle et son banc gardent le texte du moteur) — dates en
@@ -26,14 +27,16 @@ export const anzeige = (t) => String(t)
   .replace(/(geprüft: )([a-z, ]+)/, (_m, v, l) => v + l.split(", ").map((x) => DOMAENE_WORT[x] || x).join(", "));
 export const lesbar = (t) => String(t).replace(/(Es fehlen|nicht gelesen:) ([^.;]+?) nicht gelesen/g, "$1 $2");
 
-/** ① 7.5 — la demande du ch. 09 ; `fuhrparkGelesen: false` retire le Fuhrpark de la copie (source manquante). */
+/** ① 7.5 — la demande du ch. 09 ; `fuhrparkGelesen: false` retire le Fuhrpark de la copie (source manquante).
+ *  Par la PORTE du moteur (anfrageTor.js) : `concept:v2_faisable_1219` AUS → `null`, la carte 7.5 n'est pas montrée. */
 export function gewissheitTafel({ fuhrparkGelesen = true } = {}) {
   const w = kriseWelt();
   const C = w.engagements.find((e) => e.engagementId === "C");
   w.engagements = w.engagements.filter((e) => e.engagementId !== "C");
   if (!fuhrparkGelesen) delete w.fahrzeug;
-  const r = machbarkeitAnfrage({ referenz: w, geschuetzt: ["A", "B"], neu: [C], periode: { von: C.segment.von, bis: C.segment.bis },
+  const r = anfrage({ referenz: w, geschuetzt: ["A", "B"], neu: [C], periode: { von: C.segment.von, bis: C.segment.bis },
     optionen: OPTIONEN, regeln: { domaenen: ["fahrzeug", "betten"] } });
+  if (!r) return null;
   const bester = r.plaene[0] || r.alle[0] || null;
   return { antwort: r.antwort, gewissheit: { ...r.gewissheit, text: lesbar(r.gewissheit.text) }, geltung: lesbar(r.geltung.text), bester: bester ? { name: bester.name, abdeckung: bester.abdeckung.text } : null,
     geprueft: r.alle.length, kopie: r.kopie, schreibt: r.schreibt };
@@ -67,11 +70,12 @@ export function kostenText(k) {
   return k.text;
 }
 
-/** ② 8.2 — l'ordre selon le choix du décideur ; chaque comparaison garde sa règle. */
-export function abwaegungTafel({ vorrang = VORRANG_STANDARD } = {}) {
+/** ② 8.2 — l'ordre selon le choix du décideur ; chaque comparaison garde sa règle.
+ *  `rang` (C2-ABWAEGUNG-RANG, clé concept:v2_abwaegung_rang_1219) : false = `abwaegen` inchangé ; true = ordre 8.2 complet `rang82`. */
+export function abwaegungTafel({ vorrang = VORRANG_STANDARD, suche = sucheFuer(), rang = false } = {}) {
   const { mandat, zustand } = abwaegungsWelt();
-  const ergebnis = zielSuche(mandat, zustand);
-  const a = abwaegen(ergebnis, { vorrang });
+  const ergebnis = suche(mandat, zustand);
+  const a = abwaegenMitSchalter(ergebnis, { vorrang }, rang === true);
   const nach = new Map(ergebnis.varianten.map((v) => [v.key, v]));
   return {
     vorrang: a.vorrang, vorrangText: a.vorrangText, regel: a.regel, hinweis: a.hinweis, vergleiche: a.vergleiche.map((x) => x.text),

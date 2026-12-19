@@ -51,20 +51,20 @@ Banc : `dossier/__tests__/audit-14-15-1219.test.js` (11 tests, UTC et Europe/Ber
 
 | Exigence | Preuve | Verdict |
 |---|---|---|
-| 1. Relire objets, droits courants, disponibilités concurrentes | pose:ausfuehrung/vorpruefung.js:40-46 ; droits : ausfuehren.js:142 → tore.js:107-108 | OK |
+| 1. Relire objets, droits courants, disponibilités concurrentes | pose:ausfuehrung/vorpruefung.js:40-46 ; droits : ausfuehren.js:69 → tore.js:95, :109 | OK |
 | 2. Comparer versions, recalculer ; prix/date/personne/repli invalide l'autorisation | vorpruefung.js:17, :43-45, :48-60 (prix : `mandatPruefen`) | OK |
 | 3. Montrer les écarts, garder les actions valides ; changement sans effet → pas de nouvelle étude | vorpruefung.js:50 (`bezeichnung` garde l'accord), :67-71 (`gueltig`, `behalten`) | OK |
-| **4. Même ressource demandée deux fois : la réservation fait foi ; le second dossier reçoit un conflit ET une alternative** | vorpruefung.js:61-65 : conflit + texte « Alternative nötig », **aucune alternative concrète** ; `teilStand` (wiederaufnahme.js:203-219) n'en propose qu'après un échec d'envoi | **MANQUE (E-14.3) — corrigé** : `ausfuehrung/konfliktAlternative.js` `konfliktMitAlternative` (même table ALTERNATIVE, opération préparatoire planifiée, rien envoyé ; clé AUS) |
-| 5. Porte habituelle du module, réponse enregistrée, étapes dépendantes vérifiées | ausfuehren.js:92-155 (mains injectées = portes existantes) | OK |
-| Appel sans réponse ≠ échec ; vérifier avant de répéter ; sans clé de requête → vérification métier | ausfuehren.js:116-125 (`nachsehen`, « unbekannt » → humain), entscheidung.js:182 | OK |
+| **4. Même ressource demandée deux fois : la réservation fait foi ; le second dossier reçoit un conflit ET une alternative** | vorpruefung.js:61-65 : conflit + texte « Alternative nötig », **aucune alternative concrète** ; `teilStand` (wiederaufnahme.js:38-54) n'en propose qu'après un échec d'envoi | **MANQUE (E-14.3) — corrigé** : `ausfuehrung/konfliktAlternative.js` `konfliktMitAlternative` (même table ALTERNATIVE, opération préparatoire planifiée, rien envoyé ; clé AUS) |
+| 5. Porte habituelle du module, réponse enregistrée, étapes dépendantes vérifiées | ausfuehren.js:35-36, :71-77 (mains injectées = portes existantes) | OK |
+| Appel sans réponse ≠ échec ; vérifier avant de répéter ; sans clé de requête → vérification métier | ausfuehren.js:11-12, :46-51 (`nachsehen`, « unbekannt » → humain), entscheidung.js:182 | OK |
 
 ### 14.4 Reprise d'une opération partielle
 
 | Exigence | Preuve | Verdict |
 |---|---|---|
-| Voiture gardée, logement échoué → suites suspendues, autre lit proposé | wiederaufnahme.js:183-188, :203-219 ; entscheidung.js:189-204 | OK |
-| Renoncement : annulable ? coût ? autorisation ? | wiederaufnahme.js:230-239 ; entscheidung.js:207-216 (`zustimmungspflichtig`, coût « nicht gemessen ») | OK |
-| Annulation = nouvelle opération documentée ; correction explicite pour l'irréversible ; bouton « annuler » dit ce qu'il restaure ; effets restants gardés | wiederaufnahme.js:191-196 (`wasRueckgaengig`), entscheidung.js:210, :214 (`bleibt`) | OK |
+| Voiture gardée, logement échoué → suites suspendues, autre lit proposé | wiederaufnahme.js:19, :38-53 ; entscheidung.js:189-204 | OK |
+| Renoncement : annulable ? coût ? autorisation ? | wiederaufnahme.js:65-74 ; entscheidung.js:207-216 (`zustimmungspflichtig`, coût « nicht gemessen ») | OK |
+| Annulation = nouvelle opération documentée ; correction explicite pour l'irréversible ; bouton « annuler » dit ce qu'il restaure ; effets restants gardés | wiederaufnahme.js:26-31 (`wasRueckgaengig`), entscheidung.js:210, :214 (`bleibt`) | OK |
 
 ### 14.5 Ce que signifie le niveau 4 observé
 

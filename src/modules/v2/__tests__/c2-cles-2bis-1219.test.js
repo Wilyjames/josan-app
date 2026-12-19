@@ -1,0 +1,181 @@
+// C2-SIGNALPLAN-CLES (compte 2, lot interne I65, 19.12.2026) · règle §2bis du compte 2, sur TOUTES les clés qu'il a introduites.
+//  Rapport : docs/plan-1217/audit/SIGNALPLAN-CLES.md (le tableau clé par clé, et comment la liste a été tirée de git).
+//  Les cinq points, pour chaque clé c2 :
+//   ① défaut AUS prouvé : le lecteur ne s'allume que sur « an » strict (absente, "aus", "AN", true → AUS), jamais par négation ;
+//   ② fiche docs/schalter/<clé>.md : **Profil** en allemand, **Rückweg**, « Empfehlung: an », valeurs par défaut avec source
+//      — par `ficheMaengel` de scripts/c2-fichen/pruefen.mjs (DÉJÀ LÀ, lot F32 : réutilisé, pas recopié) ;
+//   ③ « Lohn/Projekte : manuell, auf Wunsch des Chefs » dans CHAQUE fiche (F32 ne l'exige que si la fiche parle de paie/projets) ;
+//   ④ fiche indexée (fichenIndex.json, généré, retour = true) ;
+//   ⑤ signaux : chaque type émis ou prévu par une clé c2 est dans signalPlan.js SOUS sa clé et jamais vers Lohn, ou bien il porte
+//      sa ligne BESOIN COMPTE 1 (PRETS.md, bus reprise/plan-1217) et le rapport la cite. signalPlan.js est au compte 1 : lu seulement.
+//  Exception nommée : concept:v2_ziel_rahmen_1219 n'a pas de lecteur propre (ziel/rahmen.js n'est appelé que par inverse/reelWelt.js
+//  et reelSchalter.js, derrière concept:v2_inverse_reel_1219) → ① prouvé par « personne ne la lit ».
+//  Paie : jamais ouverte (aucun fichier lohn*, aucune fiche lohn-*).
+import { describe, it, expect } from "vitest";
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { resolve, join } from "node:path";
+import { SIGNALE } from "../../signale1216/signalPlan.js";
+import { ficheMaengel } from "../../../../scripts/c2-fichen/pruefen.mjs";
+import { V2_SIGNAL_EINTRAEGE } from "../propagation/signalEintraege.js";
+import { SIGNAL_ANHALTEN } from "../pilot/plan.js";
+
+const W = resolve(__dirname, "../../../..");
+const lies = (p) => readFileSync(resolve(W, p), "utf8");
+const MOD = "src/modules";
+
+// clé c2 → son lecteur (sous src/modules/v2 ; "" = aucun lecteur propre, exception nommée)
+const LECTEUR = {
+  "concept:v2_abwaegung_rang_1219": "ansicht/rang/schalter.js",
+  "concept:v2_antwort_1219": "personal/antwortTor.js",
+  "concept:v2_arbeit_1219": "arbeit/schalter.js",
+  "concept:v2_audit11_1219": "szenario/arbeit11Tor.js",
+  "concept:v2_audit_04_05_1219": "ansicht/arbeitsstand.js",
+  "concept:v2_audit_10_4_1219": "audit104/schalter.js",
+  "concept:v2_audit_12_1219": "propagation/audit12.js",
+  "concept:v2_audit_14_15_1219": "dossier/variantenVerlauf.js",
+  "concept:v2_audit_18_20_1219": "audit1820/schalter.js",
+  "concept:v2_audit_reste_1219": "auditreste/schalter.js",
+  "concept:v2_banc_croise_1219": "ansicht/haus/hausSchalter.js",
+  "concept:v2_bestaetigung_verantwortlich_1219": "ansicht/verantwortlich/verantwortlich.js",
+  "concept:v2_bildschirme_1219": "bildschirme/schalter.js",
+  "concept:v2_chiffres_1219": "modell/chiffresSchalter.js",
+  "concept:v2_ecran_choix_1219": "ansicht/choix/schalter.js",
+  "concept:v2_ecran_nutzen_1219": "ansicht/nutzen/schalter.js",
+  "concept:v2_ecran_tafel_1219": "ansicht/tafel/schalter.js",
+  "concept:v2_ecran_zeit_1219": "ansicht/zeit/V2ZeitBand.jsx",
+  "concept:v2_equipe_1219": "personal/equipeSchalter.js",
+  "concept:v2_events_factures_1219": "propagation/geldAuftrag.js",
+  "concept:v2_faisable_1219": "szenario/anfrageTor.js",
+  "concept:v2_fristen_fragil_1219": "ansicht/fristen/fristenHost.jsx",
+  "concept:v2_inverse_1219": "ansicht/inverse/schalter.js",
+  "concept:v2_inverse_reel_1219": "ansicht/inverse/reelSchalter.js",
+  "concept:v2_liste_karte_1219": "ansicht/karte/schalter.js",
+  "concept:v2_ma_optionen_1219": "ansicht/maoptionen/schalter.js",
+  "concept:v2_maxalter_1219": "anschluss/maxAlter.js",
+  "concept:v2_messen_1219": "messen/schalter.js",
+  "concept:v2_modell_ebenen_1219": "modell/schalterEbenen.js",
+  "concept:v2_niveau4_1219": "ausfuehrung/nachweis.js",
+  "concept:v2_perf_1219": "personal/perfSchalter.js",
+  "concept:v2_pilot_1219": "pilot/schalter.js",
+  "concept:v2_pilot_profil_1219": "pilot/profilSchalter.js",
+  "concept:v2_population_1219": "pilot/population.js",
+  "concept:v2_ressourcen_1219": "ansicht/ressourcen/nachweisHost.jsx",
+  "concept:v2_signal_eintraege_1219": "propagation/signalEintraege.js",
+  "concept:v2_signal_zyklus_1219": "propagation/zyklus.js",
+  "concept:v2_stammqualitaet_1219": "stammqualitaet/schalter.js",
+  "concept:v2_vergleich_1219": "vergleich/schalter.js",
+  "concept:v2_versprechen_1219": "versprechen/schalter.js",
+  "concept:v2_verstehen_1219": "modell/schalter1219.js",
+  "concept:v2_wahrheit06_1219": "modell/wahrheit06Schalter.js",
+  "concept:v2_zeit_audit13_1219": "zeit/audit13.js",
+  "concept:v2_zeit_genau_1219": "zeit/genau.js",
+  "concept:v2_ziel_haus_1219": "ansicht/haus/hausSchalter.js",
+  "concept:v2_ziel_rahmen_1219": "",
+  "concept:v2_zugang_1219": "ansicht/zugang.js",
+  "concept:v2_zwei_tabs_c2_1219": "kanal/zweiTabs.js",
+  "concept:v2_zwilling_graphe_1219": "ansicht/zwilling/schalter.js",
+  "concept:v2_zwilling_reel_1219": "ansicht/zwilling/schalter.js",
+  "zwilling:chat_ereignis_1219": "kanal/chatEreignis.js",
+};
+const CLES = Object.keys(LECTEUR);
+const OHNE_LECTEUR = { "concept:v2_ziel_rahmen_1219": "ziel/rahmen.js lu seulement par inverse/reelWelt.js et reelSchalter.js, sous concept:v2_inverse_reel_1219" };
+
+// Les signaux des clés c2 : type → clé qui le garde dans signalPlan.js, clé c2 qui le porte, et ses lignes BESOIN (PRETS.md, bus
+// reprise/plan-1217 @ lu le 19.12 ; patchs de reprise/c2-besoins-1219 @ 6416bc0060, docs/plan-1217/compte2/besoins/BESOINS.md).
+const SIGNALE_C2 = {
+  lektion_revision: { garde: "concept:v2_signal_eintraege_1219", porteur: "concept:v2_gedaechtnis_1216", besoin: ["PRETS l.9 C2-LERNEN", "PRETS l.31 C2-SIGNALE", "PRETS l.119 C2-BESOINS patch 01"] },
+  v2_falsch_bereit: { garde: "concept:v2_signal_eintraege_1219", porteur: "concept:v2_messen_1219", besoin: ["PRETS l.11 C2-NUTZEN", "PRETS l.31 C2-SIGNALE", "PRETS l.119 C2-BESOINS patch 01"] },
+  v2_nachweis_neu_pruefen: { garde: "concept:v2_signal_eintraege_1219", porteur: "concept:v2_ressourcen_1219", besoin: ["PRETS l.18/22 C2-RESSOURCES", "PRETS l.31 C2-SIGNALE", "PRETS l.119 C2-BESOINS patch 01"] },
+  team_posten_ohne_loesung: { garde: "concept:v2_signal_eintraege_1219", porteur: "concept:v2_equipe_1219", besoin: ["PRETS l.24 C2-EQUIPE", "PRETS l.31 C2-SIGNALE", "PRETS l.119 C2-BESOINS patch 01"] },
+  v2_pilot_anhalten: { garde: "concept:v2_pilot_1219", porteur: "concept:v2_pilot_1219", besoin: ["PRETS l.25 C2-PILOT", "PRETS l.119 C2-BESOINS patch 03"] },
+  v2_vergleich_abweichung: { garde: "concept:v2_vergleich_1219", porteur: "concept:v2_vergleich_1219", besoin: ["PRETS l.42 C2-VERGLEICH", "PRETS l.119 C2-BESOINS patch 04"] },
+  rechnung_offen: { garde: "concept:v2_events_factures_1219", porteur: "concept:v2_events_factures_1219", besoin: ["PRETS l.50 C2-EVENTS-FACTURES", "PRETS l.119 C2-BESOINS patch 05"] },
+  auftrag_geaendert: { garde: "concept:v2_events_factures_1219", porteur: "concept:v2_events_factures_1219", besoin: ["PRETS l.50 C2-EVENTS-FACTURES", "PRETS l.119 C2-BESOINS patch 06"] },
+  chat_problem: { garde: "zwilling:chat_ereignis_1219", porteur: "zwilling:chat_ereignis_1219", besoin: ["PRETS l.65 C2-CHAT-EREIGNIS", "PRETS l.119 C2-BESOINS patch 07"] },
+  stammdaten_unvollstaendig: { garde: "concept:v2_stammqualitaet_1219", porteur: "concept:v2_stammqualitaet_1219", besoin: ["PRETS l.60 C2-STAMMDATEN-QUALITAET", "PRETS l.119 C2-BESOINS patch 08"] },
+  quelle_veraltet: { garde: "concept:v2_maxalter_1219", porteur: "concept:v2_maxalter_1219", besoin: ["PRETS l.56 C2-MAXALTER", "PRETS l.119 C2-BESOINS patch 09"] },
+};
+
+const fiche = (k) => `docs/schalter/${k.replace(":", "-").replace(/_/g, "-")}.md`;
+const RAPPORT = "docs/plan-1217/audit/SIGNALPLAN-CLES.md";
+const alle = (d) => readdirSync(d).flatMap((n) => { const f = join(d, n); return statSync(f).isDirectory() ? (n === "node_modules" || n === "__tests__" ? [] : alle(f)) : /\.(m?jsx?)$/.test(n) ? [f] : []; });
+const QUELLEN = alle(resolve(W, MOD, "v2"));
+
+describe("§2bis · inventaire fermé des clés c2", () => {
+  it("51 clés ; chaque fiche c2 de docs/schalter (*-1219.md) est une clé de la liste, et réciproquement", () => {
+    expect(CLES.length).toBe(51);
+    const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n)).sort();
+    expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
+  });
+  it("aucune clé *_1219 lue dans src/modules/v2 hors de la liste", () => {
+    const vu = new Set();
+    for (const f of QUELLEN) for (const m of readFileSync(f, "utf8").matchAll(/["'`]((?:concept|zwilling|fix):[a-z0-9_]+_1219)["'`]/g)) vu.add(m[1]);
+    expect([...vu].filter((k) => !CLES.includes(k))).toEqual([]);
+  });
+});
+
+describe("§2bis ① · défaut AUS prouvé dans le lecteur", () => {
+  for (const k of CLES) {
+    it(k, () => {
+      if (!LECTEUR[k]) {
+        expect(OHNE_LECTEUR[k]).toBeTruthy();
+        const lecteurs = QUELLEN.filter((f) => readFileSync(f, "utf8").includes(`"${k}"`) && !/pilot\/plan\.js$/.test(f));
+        // seule la déclaration de la constante, aucune lecture « an »
+        for (const f of lecteurs) expect(readFileSync(f, "utf8")).not.toMatch(new RegExp(`\\[\\s*["']${k}["']\\s*\\]|schalterAn\\(\\s*["']${k}`));
+        return;
+      }
+      const src = lies(`${MOD}/v2/${LECTEUR[k]}`);
+      expect(src).toContain(`"${k}"`);
+      expect(src).toMatch(/===\s*"an"|schalterAn\(/);
+      expect(src).not.toMatch(/!==?\s*"aus"|\?\?\s*"an"|\|\|\s*"an"/);
+    });
+  }
+});
+
+describe("§2bis ② ③ ④ · fiche complète, mention Lohn/Projekte, index", () => {
+  const index = JSON.parse(lies(`${MOD}/zwillingRegler/leitstand/fichenIndex.json`)).keys;
+  for (const k of CLES) {
+    it(k, () => {
+      expect(existsSync(resolve(W, fiche(k)))).toBe(true);
+      const t = lies(fiche(k));
+      expect(ficheMaengel(t)).toEqual([]);
+      expect(t).toMatch(/Empfehlung: an/);
+      expect(t).toMatch(/Lohn\/Projekte\s*:?\s*manuell,?\s*auf Wunsch des Chefs/);
+      expect(index[k]).toBe(true);
+    });
+  }
+});
+
+describe("§2bis ⑤ · signaux des clés c2 face à signalPlan.js (compte 1, lu seulement)", () => {
+  const PLAN = new Map(SIGNALE.map((s) => [s.typ, s]));
+  const rapport = existsSync(resolve(W, RAPPORT)) ? lies(RAPPORT) : "";
+
+  it("la liste des signaux c2 est fermée : entrées de signalEintraege.js et SIGNAL_ANHALTEN y sont toutes", () => {
+    for (const e of V2_SIGNAL_EINTRAEGE) expect(SIGNALE_C2[e.typ]?.garde).toBe("concept:v2_signal_eintraege_1219");
+    expect(SIGNALE_C2[SIGNAL_ANHALTEN.typ]).toBeTruthy();
+    // tout fichier v2 qui définit un objet signal (kanal sofort/digest/still) ne définit que des types connus
+    // anschluss/signale.js est au compte 1 (déjà sur pose-l @ 6a43136fc0) : `typ` y est un id d'ÉVÉNEMENT, pas un signal.
+    for (const f of QUELLEN.filter((x) => !x.endsWith("/v2/anschluss/signale.js"))) {
+      const t = readFileSync(f, "utf8");
+      if (!/kanal:\s*"(sofort|digest|still)"|"(sofort|digest|still)",/.test(t)) continue;
+      for (const m of t.matchAll(/(?:typ:\s*|E\()"([a-z0-9_]+)"/g)) expect([m[1], SIGNALE_C2[m[1]] ? "connu" : "inconnu"]).toEqual([m[1], "connu"]);
+    }
+  });
+
+  for (const [typ, s] of Object.entries(SIGNALE_C2)) {
+    it(`${typ} (${s.porteur})`, () => {
+      expect(CLES.includes(s.garde) || s.garde.endsWith("_1216")).toBe(true);
+      const p = PLAN.get(typ);
+      if (p) {
+        expect(p.schalter).toBe(s.garde);
+        expect(p.an).not.toContain("lohn");
+      } else {
+        // relais absent : sa ligne BESOIN COMPTE 1 existe et le rapport la cite
+        expect(s.besoin.length).toBeGreaterThan(0);
+        const zeile = rapport.split("\n").find((l) => l.includes(`\`${typ}\``) && l.includes("BESOIN COMPTE 1"));
+        expect(zeile, `rapport : ligne BESOIN COMPTE 1 pour ${typ}`).toBeTruthy();
+        for (const b of s.besoin) expect(zeile).toContain(b.split(" ")[1]);
+      }
+    });
+  }
+});

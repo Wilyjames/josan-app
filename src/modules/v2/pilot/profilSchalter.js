@@ -82,5 +82,5 @@ export function pilotVorschlag() {
   const phasen = ["vergleich", "pilot"];
   for (const s of SCHLUESSEL) if (phasen.includes(s.phase) && pilotierbar(s.key) && !NACH_R5.includes(s.key)) karte[s.key] = PILOT_WERT;
   return Object.freeze({ karte: Object.freeze(karte), population: PILOT_POPULATION, phasen: phasen.map((k) => PHASEN.find((p) => p.key === k).name), nachR5: NACH_R5,
-    rueckweg: `${PROFIL_SCHALTER} entfernen (oder ≠ "an"): jede Pilot-Freigabe erlischt, "an" bleibt global wie vorher.` });
+    rueckweg: `${PROFIL_SCHALTER} entfernen (oder ≠ „an“): jede Pilot-Freigabe erlischt, „an“ bleibt global wie vorher.` });
 }

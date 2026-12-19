@@ -8,7 +8,7 @@ Branches lues : `pose-1217-l` (prod suivante), `c2-zeit-1219` (genau.js), `c2-ec
 
 ## 0. Déjà là (non refait, non retesté)
 
-- Moteur aktiviert `src/modules/v2/zeit/zeitachse.js` (13.1–13.6) et son banc `zeit/__tests__/zeit.test.js:163-207` (un test par section).
+- Moteur aktiviert `src/modules/v2/zeit/zeitachse.js` (13.1–13.6) et son banc `zeit/__tests__/zeit.test.js:166-212` (un test par section).
 - C2-ZEIT : `src/modules/v2/zeit/genau.js` (13.1 bezugsLeiste/planStaende, 13.2 vierDaten/nachtDauer, 13.3 score, 13.5 prognoseGerecht),
   banc `zeit-genau-1219.test.js`.
 - C2-ECRAN-ZEIT : `src/modules/v2/ansicht/zeit/V2ZeitBand.jsx` monté par `V2WochenplanBand.jsx` (deux clés AUS).
@@ -31,7 +31,7 @@ Branches lues : `pose-1217-l` (prod suivante), `c2-zeit-1219` (genau.js), `c2-ec
 | 13.1 | Les actes réels retrouvent l'état présent avant exécution | `zeitachse.js:43-45` ausfuehrungsBasis ; `V2ZeitBand.jsx:81` | MANQUE — texte affiché, mais aucun appelant de `ausfuehrung/` ne passe par ausfuehrungsBasis (la relecture avant exécution existe par 14.3 `dossier`, hors §13) |
 | 13.2 | Quatre dates (effet, déclaration, réception, dernière vérification) | `zeitachse.js:51-55` fakt ; `genau.js` vierDaten ; écran `V2ZeitBand.jsx:94-101` (copie) | OK en moteur |
 | 13.2 | … conservées « autant que possible » | `supabase/migrations/20261213050000_zwilling_ein_zustand.sql:36-37` : zwilling_fakten n'a que `erste_am`, `letzte_am` (+ `p_frist` date) | MANQUE — date d'effet et date de déclaration non stockées. BESOIN COMPTE 1 (table zwilling_fakten + porte zwilling_ereignis_melden : aucune porte de droits ne peut être redéfinie par le compte 2) |
-| 13.2 | Correction tardive : change le résultat du lundi sans changer ce que l'on savait lundi matin | `zeitachse.js:61-68` ; banc `zeit.test.js:168` | OK |
+| 13.2 | Correction tardive : change le résultat du lundi sans changer ce que l'on savait lundi matin | `zeitachse.js:61-68` ; banc `zeit.test.js:171` | OK |
 | 13.2 | Nuits : instants absolus, fuseau métier, jours locaux ; nuit de changement d'heure testée | `kern/zeit.js:231` tagesStuecke ; `genau.js` nachtDauer ; banc `zeit-genau-1219.test.js:43` (25.10 / 29.03) | OK |
 | 13.2 | Journée comptable et rémunération : modules concernés | `genau.js` nachtDauer.hinweis ; paie non ouverte | OK |
 | 13.3 | Six états de source et conclusion permise | `zeitachse.js:80-89` ; `quellenZeit.js:65-79` à l'écran | OK |
@@ -51,7 +51,7 @@ Branches lues : `pose-1217-l` (prod suivante), `c2-zeit-1219` (genau.js), `c2-ec
 | 13.4 | **MAE, biais, part évaluable PAR HORIZON** | `zeitachse.js:142` : un seul total, sans horizon | MANQUE → **corrigé** : `audit13.js` fehlerJeHorizont |
 | 13.4 | Pas de score de probabilité sans validation hors réglage ; aucun pronostic médical | `zeitachse.js:156-158` (mindest 30) | OK |
 | 13.5 | Ist nommé à la sauvegarde ; 3 comparaisons, chacune à sa maturité ; jamais additionnées | `zeitachse.js:100-124` ; `genau.js` prognoseGerecht ; écran `V2ZeitBand.jsx:103-117` | OK |
-| 13.5 | Exemple 100 / 96 / 90 / 82 → −4 / −10 / −18 ; écart documentaire 8 h « à qualifier » | `zeit.test.js:197` ; `zeit-genau-1219.test.js:86` | OK |
+| 13.5 | Exemple 100 / 96 / 90 / 82 → −4 / −10 / −18 ; écart documentaire 8 h « à qualifier » | `zeit.test.js:201` ; `zeit-genau-1219.test.js:86` | OK |
 | 13.5 | Résultat à l'échéance et corrections tardives séparés | `genau.js` prognoseGerecht.spaeter | OK |
 | 13.5 | Premier démarrage : « Prévision enregistrée le … · première comparaison possible le … » / « Aucune prévision enregistrée » | `zeitachse.js:127-135` ersterStart | OK (moteur) ; à l'écran seulement sur la copie (`V2ZeitBand.jsx:65`, données réelles → « nicht gemessen ») |
 | 13.5 | Cas évaluables / émis, exclus et motifs ; référence manquante → erreur inconnue | `zeitachse.js:143-149` | OK |

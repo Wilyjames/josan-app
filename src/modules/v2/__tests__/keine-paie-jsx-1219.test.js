@@ -1,0 +1,98 @@
+// C2-PAIE-JSX (compte 2, lot interne I40) · Les ÉCRANS V2 (.jsx/.tsx) et la paie, même transitivement.
+// Même règle que keine-paie.test.js (même expression PAIE, imports statiques ET dynamiques, __tests__ exclus), étendue aux
+// .jsx/.tsx de src/modules/v2/** — le trou relevé par LANGSAM-C1 (P6) : keine-paie.test.js:11 ne prend que .m?js.
+// Garde paie : l'aide voisine _reinheitJsx.js reconnaît un fichier de paie par son CHEMIN et ne l'ouvre JAMAIS
+// (kern/__tests__/reinheit.js n'est pas modifié).
+//
+// Une « sortie » = un import d'un fichier de src/modules/v2 vers un fichier hors v2 dont la suite atteint la paie.
+//   A · compte 2 : aucun écran n'a de sortie posée par un fichier du compte 2. Les écrans qui en ont encore une attendent le
+//       patch docs/plan-1217/compte2/besoins/paie-jsx/ (l'inscription vit dans un fichier du compte 1) : `it.fails` nommés ;
+//       une fois le patch appliqué, ils deviennent rouges → les passer en `it`.
+//   B · compte 1 : UN cas `it.fails` par TUYAU (pas par fichier), avec le nombre d'écrans qu'il entraîne aujourd'hui. Une fois
+//       coupé, le cas devient rouge → le passer en `it`.
+//   Garde : toute sortie vient d'un fichier connu du compte 1 ou de la liste A, et tombe dans un tuyau connu. Une sortie
+//       nouvelle est ROUGE tout de suite. Aucun seuil, aucune exclusion : les listes ne peuvent que rétrécir.
+import { describe, it, expect } from "vitest";
+import { readdirSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { reinheitJsx } from "./_reinheitJsx.js";
+
+const V2 = resolve(__dirname, "..");
+const SRC = resolve(V2, "../..");
+const rel = (p) => p.slice(SRC.length + 1).replace(/\\/g, "/");
+const ecrans = (d) => readdirSync(d).flatMap((n) => {
+  const p = join(d, n);
+  if (statSync(p).isDirectory()) return n === "__tests__" ? [] : ecrans(p);
+  return /\.(jsx|tsx)$/.test(n) ? [p] : [];
+});
+
+// Fichiers v2 du COMPTE 1 qui font aujourd'hui un pas hors v2 vers la paie (relevé du 19.12 sur pose-1218-m,
+// c2-integration-1219 et pose-1218-n-essai ; créateur par git log --follow). Liste fermée.
+const QUELLEN_C1 = new Set([
+  "modules/v2/anschluss/QuellenBand.jsx", "modules/v2/anschluss/SignalMarken.jsx", "modules/v2/ansicht/V2Krise.jsx",
+  "modules/v2/ansicht/V2LageKopf.jsx", "modules/v2/ansicht/V2Selbst.jsx", "modules/v2/ansicht/ergebnis/ergebnisHost.jsx",
+  "modules/v2/ansicht/lage/V2LageVoll.jsx", "modules/v2/ansicht/libellen/PlanAbdeckung.jsx", "modules/v2/ansicht/mz/V2MeinZwilling.jsx",
+  "modules/v2/ansicht/planHost.jsx", "modules/v2/ansicht/selbst/SelbstFaelle.jsx", "modules/v2/ansicht/stadt/stadtHost.jsx",
+  "modules/v2/ansicht/terrain/V2TerrainMa.jsx", "modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx",
+  "modules/v2/ansicht/zwilling/BueroEcht.jsx", "modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx",
+]);
+// Fichiers du COMPTE 2 dont la sortie se coupe par le patch paie-jsx (inscription dans un fichier du compte 1).
+const C2_PATCH = new Map([
+  ["modules/v2/ansicht/fristen/fristenHost.jsx", "faulKarte"], ["modules/v2/ansicht/ressourcen/nachweisHost.jsx", "faulKarte"],
+  ["modules/v2/ansicht/stammqualitaet/stammHost.jsx", "faulKarte"], ["modules/v2/ansicht/tafel/tafelHost.jsx", "faulKarte"],
+  ["modules/v2/ansicht/pilot/pilotHost.jsx", "faulKarte"], ["modules/v2/ansicht/zwilling/ReelModi.jsx", "supabaseKarte"],
+]);
+
+// Les tuyaux du compte 1, dans l'ordre où l'on classe une sortie (première règle qui va). T6 (styles/refonte/index → lohn.js)
+// ne touche qu'une aide de banc (_c2-maquette-gemeinsam.js), aucun écran : pas de cas ici (rapport PAIE-JSX.md).
+const letzte = (a) => a.kette.slice(-2).map(rel).join(" → ");
+const TUYAUX = [
+  ["T1 QuellenBand → logic.js → woche.js", (a) => rel(a.von).endsWith("anschluss/QuellenBand.jsx")],
+  ["T4 leitstandPremium/modell → woche.js", (a) => rel(a.nach).endsWith("leitstandPremium/modell.js")],
+  ["T5 AppZwilling, bestaetigung, autres → woche.js", (a) => /verhalten\/AppZwilling\.jsx$|modules\/bestaetigung\//.test(rel(a.nach)) || /→ lib\/woche\.js$/.test(letzte(a))],
+  ["T2 supabase.js / backendFlag → lohnEntscheide1111", (a) => rel(a.nach) === "supabase.js" || /^data\/backendFlag\.js → /.test(letzte(a))],
+  ["T3 roles.js → lohnKontoProfile", (a) => letzte(a) === "lib/roles.js → lib/lohnKontoProfile.js"],
+  ["T7 planungsAssistent → lib/lohn.js", (a) => letzte(a) === "lib/planungsAssistent.js → lib/lohn.js"],
+];
+const tuyau = (a) => (TUYAUX.find(([, t]) => t(a)) || ["?"])[0];
+
+// Écrans qui ont AUJOURD'HUI une sortie posée par un fichier de C2_PATCH (relevé c2-integration-1219 et pose-1218-n-essai).
+const A_OFFEN = new Set([
+  "modules/v2/ansicht/V2Krise.jsx", "modules/v2/ansicht/V2LageKopf.jsx", "modules/v2/ansicht/fristen/fristenHost.jsx",
+  "modules/v2/ansicht/pilot/pilotHost.jsx", "modules/v2/ansicht/ressourcen/nachweisHost.jsx", "modules/v2/ansicht/stadt/V2StadtSchicht.jsx",
+  "modules/v2/ansicht/stadt/stadtHost.jsx", "modules/v2/ansicht/stammqualitaet/stammHost.jsx", "modules/v2/ansicht/tafel/tafelHost.jsx",
+  "modules/v2/ansicht/zwilling/ReelModi.jsx", "modules/v2/ansicht/zwilling/V2Zwilling.jsx",
+]);
+
+const LISTE = ecrans(V2).map((f) => ({ f, r: rel(f), aus: reinheitJsx(f, V2).ausgaenge }));
+const sorties = LISTE.flatMap((e) => e.aus.map((a) => ({ ...a, ecran: e.r })));
+const c1 = sorties.filter((a) => QUELLEN_C1.has(rel(a.von)));
+
+describe("V2 · écrans .jsx sans paie, même transitivement (concept 16.1 · règle dure)", () => {
+  it("il y a des écrans à contrôler ; chaque chaîne finit sur un chemin de paie (jamais ouvert)", () => {
+    expect(LISTE.length).toBeGreaterThan(40);
+    for (const a of sorties) expect(/lohn|woche\.js$|vertretungQuelle|AbwesenheitenView/.test(rel(a.kette.at(-1))), rel(a.kette.at(-1))).toBe(true);
+  });
+  it("garde : chaque sortie vient du compte 1 connu ou de la liste A, et tombe dans un tuyau connu", () => {
+    const inconnues = sorties.filter((a) => !QUELLEN_C1.has(rel(a.von)) && !C2_PATCH.has(rel(a.von))).map((a) => `${rel(a.von)} → ${rel(a.nach)}`);
+    expect([...new Set(inconnues)]).toEqual([]);
+    expect([...new Set(c1.filter((a) => tuyau(a) === "?").map((a) => `${rel(a.von)} → ${rel(a.nach)} ⇒ ${letzte(a)}`))]).toEqual([]);
+  });
+});
+
+describe("A · compte 2 : aucune sortie posée par un fichier du compte 2", () => {
+  for (const { r, aus } of LISTE) {
+    const c2 = () => [...new Set(aus.filter((a) => !QUELLEN_C1.has(rel(a.von))).map((a) => `${rel(a.von)} → ${rel(a.nach)}`))];
+    if (A_OFFEN.has(r)) it.fails(`${r} · attend le patch paie-jsx (faulKarte / supabaseKarte, inscription compte 1)`, () => { expect(c2()).toEqual([]); });
+    else it(r, () => { expect(c2()).toEqual([]); });
+  }
+});
+
+describe("B · compte 1 : un cas par tuyau (rouge attendu tant qu'il n'est pas coupé)", () => {
+  for (const [nom] of TUYAUX) {
+    const n = new Set(c1.filter((a) => tuyau(a) === nom).map((a) => a.ecran)).size;
+    it.fails(`${nom} · entraîne ${n} écran(s) .jsx`, () => {
+      expect(c1.filter((a) => tuyau(a) === nom).map((a) => `${rel(a.von)} → ${rel(a.nach)}`)).toEqual([]);
+    });
+  }
+});

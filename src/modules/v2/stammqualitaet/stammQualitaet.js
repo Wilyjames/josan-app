@@ -106,13 +106,14 @@ export function stammQualitaet({ sd = null, qualis = null, fuhrpark = null, mate
     mindestbestand(material),
   ]);
   const nichtGelesen = familien.filter((f) => f.quelle !== "gelesen").map((f) => f.titel);
-  const offen = familien.reduce((s, f) => s + (f.offen || 0), 0);
+  // I24 (relecture, B-S1) : rien de lu → null (jamais un 0 inventé) ; lecture partielle → la somme de ce qui est lu
+  const offen = nichtGelesen.length === familien.length ? null : familien.reduce((s, f) => s + (f.offen || 0), 0);
   return Object.freeze({ familien, offen, vollstaendigGelesen: nichtGelesen.length === 0, nichtGelesen: Object.freeze(nichtGelesen) });
 }
 
 /** La phrase de tête, en allemand : jamais « 0 offen » quand une famille n'est pas lue. */
 export function kopfSatz(r) {
-  if (!r) return "Stammdaten: nicht gelesen";
+  if (!r || r.offen == null) return `Stammdaten: nicht gelesen${r && r.nichtGelesen.length ? ` (${r.nichtGelesen.join(", ")})` : ""}`;
   const teil = r.vollstaendigGelesen ? "" : ` · nicht gelesen: ${r.nichtGelesen.join(", ")}`;
   if (r.offen === 0 && r.vollstaendigGelesen) return "Stammdaten vollständig — nichts zu erfassen";
   return `${r.offen} Angaben vom Büro zu erfassen${teil}`;

@@ -7,11 +7,13 @@ import { describe, it, expect, beforeEach, afterAll } from "vitest";
 import { resolve, join, sep } from "node:path";
 import { readdirSync, readFileSync } from "node:fs";
 import { v1v2Vergleichen, MOTIVE, NICHT } from "../vergleich.js";
-import { vergleichEcht } from "../echt.js";
+import { vergleichEcht as ausLauf } from "../echt.js";
 import { V2_VERGLEICH_SCHALTER, v2VergleichAn } from "../schalter.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
 import { echtStand } from "../../anschluss/__tests__/_echtWelt.js";
 import { lauf, echteVerdikte, _laufLeeren } from "../../anschluss/echt.js";
+// L'appelant réel est un lecteur LAUF_LESER de l'anschluss (sicht-1218 ④) : il passe lauf() et echteVerdikte() — ici le banc joue ce rôle.
+const vergleichEcht = (S, o) => (S ? ausLauf(lauf(S, o), echteVerdikte(S, o)) : ausLauf(null));
 import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../anschluss/werkzeugTor.js";
 import { wochePruefen } from "../../../einsatzsteuerung/wochePruefen.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
@@ -124,7 +126,7 @@ describe("③ clé AUS = octet, pureté", () => {
       .filter((f) => /\.(jsx?|mjs)$/.test(f) && !f.startsWith("modules/v2/vergleich/") && !f.includes("/__tests__/"))
       .filter((f) => muster.test(readFileSync(join(src, f), "utf8")));
     // A31 (audit DOSSIER 17.3b) : pilotDaten.js appelle vergleichEcht ; V2Pilot.jsx ne l'appelle que si v2VergleichAn().
-    expect(treffer.sort()).toEqual(["modules/v2/ansicht/pilot/V2Pilot.jsx", "modules/v2/ansicht/pilot/pilotDaten.js"]);
+    expect(treffer.sort()).toEqual(["modules/v2/ansicht/pilot/V2Pilot.jsx", "modules/v2/ansicht/pilot/pilotDaten.js", "modules/v2/ansicht/pilotbranche/PilotBranche.jsx"]);   // + C2-PILOT-BRANCHE (F36) : la carte Pilot (clés concept:v2_pilot_1218 ET concept:v2_vergleich_1219 AN)
     const pilot = readFileSync(join(src, "modules/v2/ansicht/pilot/V2Pilot.jsx"), "utf8");
     expect(pilot).toContain("v2VergleichAn() ? <V2PilotEcht {...p} /> : <V2PilotKern {...p} />");
     expect(pilot.match(/pilotDaten\(/g)).toHaveLength(1);

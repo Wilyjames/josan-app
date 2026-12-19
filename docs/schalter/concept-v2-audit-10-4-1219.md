@@ -15,6 +15,7 @@ Elle n'agit qu'avec `concept:v2_ecran_mz_1217` (V2-MZ) allumée, relais `mitAudi
 - **E-2** (MANQUE) au plus trois actions prioritaires sur TOUT ce qui revient au profil : actions V2 (`mzModell`) + étapes et ordres attribués (« Meine Schritte », « Meine Aufträge ») ; l'urgente garde sa place au-delà des trois.
 - **E-3** (ERREUR) la ligne « Heute keine eigenen Schritte oder Aufträge offen » compte aussi les étapes et ordres ; une source non lue → « Eigene Aufgaben noch nicht vollständig geprüft ».
 - **E-4** (ERREUR) « Wo werde ich gebraucht? » ne mène jamais à « Im Blick behalten ».
+- **Suite I28 (19.12)** : E-3 et E-4 sont rendus par V2-MZ seul, sous cette même clé (`mz/audit104.js`, calcul `ersterSchirm` du voisin) ; « Heute zuerst » ne garde que E-1 et E-2 (pas de doublon du rôle, de la Vertretung ni de la ligne §10.2) ; source non lue → « nicht gelesen », aucun compte ; verdicts avec `heuteWoche` (Lot C·E de V2-MZ).
 
 ## Valeurs par défaut posées (§2bis) et leur source
 | Valeur | Défaut | Source |
