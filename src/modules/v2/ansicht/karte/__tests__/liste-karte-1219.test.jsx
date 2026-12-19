@@ -27,6 +27,19 @@ const HOST = "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
 const BASIS = "d5ad28b54b";   // origin/reprise/c2-zugang-1219, départ du lot
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+// Écarts de contenu C1 arrivés APRÈS le départ du lot, hors clé liste-karte, déjà classés (c) dans le registre
+// src/__tests__/c2-aus-octet-global-1219 (« A/P · lageVoll ») : 0f091c6ddc C LANGUE (« » → „ “, banc krise/sprache-1219)
+// et a131179421 NULL-STATT-0 (data-v2l-gesamt, banc lage/lage-null-1218). Ils sont reportés dans la BASE, littéralement,
+// chacun une seule fois et présent tel quel dans l'hôte d'aujourd'hui : tout le reste du rendu reste comparé à l'octet.
+const C1_NACH_BASIS = [
+  ["0f091c6ddc", "Stornos stehen in « Schichten prüfen »", "Stornos stehen in „Schichten prüfen“"],
+  ["a131179421", '<span className="v2e-leise">{liste.gesamt} · ', '<span className="v2e-leise" data-v2l-gesamt="">{liste.gesamt} · '],
+];
+const basisMitC1 = (src) => C1_NACH_BASIS.reduce((s, [sha, alt, neu]) => {
+  if (s.split(alt).length !== 2) throw new Error(`${sha} : « ${alt} » absent ou multiple dans la base`);
+  if (!lies(HOST).includes(neu.split("{")[0])) throw new Error(`${sha} : « ${neu} » absent de l'hôte`);
+  return s.replace(alt, neu);
+}, src);
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
 const AUS_WERTE = [undefined, "aus", "AN", "true", "", "ein"];
@@ -76,7 +89,7 @@ describe("concept 10.2 « Liste oder Karte » · ① modèle", () => {
 describe("concept 10.2 « Liste oder Karte » · ② clé AUS = hôte identique à l'octet", () => {
   it("le rendu de la Lage clé AUS = le rendu du V2LageVoll.jsx d'avant (même props)", async () => {
     const tmp = path.join(WURZEL, "src/modules/v2/ansicht/lage/.basis-liste-karte-1219.tmp.jsx");
-    fs.writeFileSync(tmp, basis(HOST));
+    fs.writeFileSync(tmp, basisMitC1(basis(HOST)));
     try {
       const alt = await import(/* @vite-ignore */ tmp);
       for (const w of AUS_WERTE) {
