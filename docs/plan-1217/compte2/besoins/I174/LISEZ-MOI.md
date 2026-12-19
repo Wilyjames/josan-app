@@ -1,15 +1,11 @@
-# I174d — filtre de paie avant lecture : pupitre-1217 et perf-0511 (COMPTE 2, 19.12.2026)
+# I174d — filtre de paie avant lecture : perf-0511 (COMPTE 2, 19.12.2026)
 
 Deux bancs lisaient la paie sans filtre. Ils ne doivent pas être lancés tels quels.
 
-## 1. pupitre-1217 (zone planspiel1215, lecture seule pour le compte 2)
+## 1. pupitre-1217 : confié à la fenêtre PLANSPIEL-3 (son propriétaire)
 
-- `01-pupitre-1217-filtre-paie.patch` : le banc écarte les migrations dont le NOM contient `lohn` (sans tenir compte de la casse) AVANT de les lire. Contre-épreuve dans le banc : « LohnX.sql », « x_LOHN.sql » sont rejetés.
-- À appliquer par le propriétaire de planspiel1215 (`git apply`). 0 ligne de la zone n'est touchée sur cette branche.
-- Relais `src/__tests__/c2-seul-filtre-pupitre-perf-1219/pupitre-1217-wache.test.jsx` :
-  - il REFUSE de rejouer le banc tant que le patch n'est pas appliqué (vérifié : « banc NON lancé », 0 paie) ;
-  - il coupe le chargement transitif de la paie par des bouchons, puis rejoue le banc tel quel.
-- Sous wache, avec le patch : 10/10 en UTC et en Berlin, 0 paie.
+Ce lot ne le traite plus (COORD2 09:46Z). Le patch du filtre et le relais wache préparés ici sont dans un commit à part,
+sur la branche reprise/c2-seul-pupitre-1217-filtre-1219, pour référence seulement.
 
 ## 2. perf-0511 / diagnose-register-projektion-lecteurs
 
