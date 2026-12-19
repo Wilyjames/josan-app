@@ -147,3 +147,10 @@ Fusionnées sur `7e0e41d19a`, dans cet ordre :
   | `src/__tests__/design.klassen-existieren.test.js` | version de l'essai (les `lesen()` de F55 ⊆ ceux de l'essai) |
   | fichenIndex.json, schalterManifest.json (+ REGISTRE) | scripts |
 - `c2-recette-an` 8ac46e10ac : déjà dans l'essai (via ③) ; ligne chatHost.js de rouges-base gardée.
+- ⑩ `c2-stil-cle-1219` @ `3c916207e1` (F53) — 5 conflits, résolution de STIL-CLE (= déjà celle de ⑦ dans l'essai) :
+  | fichier | résolution |
+  |---|---|
+  | `ansicht/Teile.jsx` | essai : `V2Stil = () => <><style>{v2ZugangAn() ? V2E_CSS + ZUGANG_CSS : V2E_CSS}</style><ZugangC1Stil /></>` + les 2 imports |
+  | `ansicht/lage/V2LageVoll.jsx` | essai : `style={v2ZugangAn() ? undefined : lageKetteStil()}` + les 2 imports |
+  | `pilot/plan.js` | essai (les clés de F53 ⊆ celles de l'essai) |
+  | fichenIndex.json, schalterManifest.json (+ REGISTRE) | scripts |
