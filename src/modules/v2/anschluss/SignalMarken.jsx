@@ -12,7 +12,7 @@ import { tt } from "../../../i18n.js";
 import { v2SignalZustaendeAn } from "./schalter.js";
 import { MARKEN, ZUSTAND_WORT, markenStand, markenAbonnieren, markenTorSetzen, markenTorDa, markenLaden, markeSetzen } from "./marken.js";
 import { v2Signale, glockeZuordnen } from "./signale.js";
-import { v2Glocke } from "./signaleTor.js";
+import { v2Glocke } from "./signaleTor.js"; import { versionFuerEngagement } from "../quellen/bestaetigungVersion.js"; import { readFromKarte as bvKarte } from "../../../lib/schalterKarte.js";   // A15 (QUELLEN) : « Version der Bestätigung », clé fix:bestaetigung_version_1219 AUS = rien
 import { tagVon } from "../kern/index.js";
 
 const SPALTEN = "dossier_id,profil,gelesen_am,uebernommen_am,ausgefuehrt_am,ergebnis_geprueft_am,version";
@@ -56,7 +56,7 @@ export function SignalMarken({ stand, engagementId, profil }) {
   };
   return (
     <div className="v2e-stapel" data-v2-signal={sig.dossierId} data-zustand={sig.zustand} style={{ gap: ".25rem" }}>
-      <p className="v2e-leise"><b>{tt("Signal an dich")}</b> · {tt(ZUSTAND_WORT[sig.zustand] || sig.zustand)}{sig.hinweis ? ` · ${tt(sig.hinweis)}` : ""}</p>
+      <p className="v2e-leise"><b>{tt("Signal an dich")}</b> · {tt(ZUSTAND_WORT[sig.zustand] || sig.zustand)}{sig.hinweis ? ` · ${tt(sig.hinweis)}` : ""}{(() => { try { const bv = versionFuerEngagement(engagementId, { readFrom: bvKarte() }); return bv ? <span data-v2-bestaetigung-version={bv.stand}>{` · ${tt(bv.text)}`}</span> : null; } catch { return null; } })()}</p>
       <div className="v2e-quellen" aria-label={tt("Stand des Signals")}>
         {MARKEN.map((x) => (
           <button key={x.art} type="button" className="v2e-knopf" data-v2-marke={x.art} data-gesetzt={m[x.art] ? "ja" : "nein"}

@@ -17,7 +17,7 @@ import { bestaetigungRepository, rueckRepository } from "./repository.js";
 // ce que le métier interdit, ce que l'acte entraîne, ce qu'il faut
 // rafraîchir) vivent dans la commande, une fois, pour tous ses appelants.
 import { schichtBestaetigen, wocheBestaetigen as wocheBefehl, projektionAus, antwortProjektion, wocheNachZellenBestaetigen } from "./befehle.js"; import { maeClientAn } from "./maeClient.js";   // D5 (39) : sous mae:client, une écriture par nom de CELLULE (M3)
-import { unbestaetigteZeilen } from "./rueck.js"; import { weekEinsaetze } from "../../lib/woche.js";
+import { unbestaetigteZeilen } from "./rueck.js"; import { weekEinsaetze } from "../../lib/woche.js"; import { bestaetigungVersionDeponieren, BESTAETIGUNG_VERSION_SCHLUESSEL } from "../v2/quellen/bestaetigungVersion.js"; import { schalterAn as bvSchalterAn } from "../../lib/schalterKarte.js";   // A15 (QUELLEN) : fix:bestaetigung_version_1219, AUS = rien déposé
 import { wochenplanListe, wochenplanBestaetigen } from "./wochenplanBestaetigen.js"; import { antwortGehalten, kollisionGehaltenAn, wocheGehalten } from "./kollisionGehalten.js";
 import {
   wochenStatus, legacyProjektion, offeneVon, geaenderteVon, abgelehnteVon,
@@ -83,7 +83,7 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null, maId = nu
   const ausserSig = typeof ausser === "function" && week ? weekEinsaetze(week).filter((e) => { try { return !!ausser(e); } catch { return false; } }).map((e) => e.id).join("|") : "";   // rev 11.11 (D6)
 
   const statusMap = useMemo(
-    () => wochenStatus(week, daten.conf, daten.conf2),
+    () => bestaetigungVersionDeponieren(wochenStatus(week, daten.conf, daten.conf2), bvSchalterAn(BESTAETIGUNG_VERSION_SCHLUESSEL)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [week, q.data]
   );

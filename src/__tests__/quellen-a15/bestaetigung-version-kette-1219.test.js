@@ -10,7 +10,7 @@ import { emptyBlock, weekEinsaetze } from "../../lib/woche.js";
 import { bestaetigungRepository } from "../../modules/bestaetigung/repository.js";
 import { schichtBestaetigen } from "../../modules/bestaetigung/befehle.js";
 import { wochenStatus } from "../../modules/bestaetigung/logic.js";
-import { bestaetigungVersionen, aelterZahl, BESTAETIGUNG_VERSION_SCHLUESSEL } from "../../modules/v2/quellen/bestaetigungVersion.js";
+import { bestaetigungVersionen, aelterZahl, bestaetigungVersionDeponieren, versionFuerEngagement, _bestaetigungVersionDepotLeeren, BESTAETIGUNG_VERSION_SCHLUESSEL } from "../../modules/v2/quellen/bestaetigungVersion.js";
 
 const AN = { [BESTAETIGUNG_VERSION_SCHLUESSEL]: "an" };
 const MA = "Joris Fernbach";
@@ -45,4 +45,17 @@ describe("A15 ④ · Version der Bestätigung, chaîne réelle", () => {
     expect(aelterZahl(v2)).toBe(1);
   });
 
+  it("④b le dépôt de l'hôte (hooks.js) → la ligne de la Schicht V2 (id tag|bloc|jour de wocheLesen.js)", async () => {
+    _bestaetigungVersionDepotLeeren();
+    const w = woche();
+    const e = weekEinsaetze(w)[0];
+    await schichtBestaetigen({ week: w, einsatz: e, name: MA, status: "bestaetigt", drole: "mitarbeiter" });
+    const w2 = woche("Worms Hbf");
+    const m = await karte(w2);
+    expect(bestaetigungVersionDeponieren(m, true)).toBe(m);
+    const id = `${TAG}|0|1`;
+    expect(versionFuerEngagement(id, { readFrom: AN }).text).toBe("Version der Bestätigung: 1 Antwort auf eine frühere Fassung · geändert: Baustelle · die aktuelle Anfrage bleibt offen");
+    expect(versionFuerEngagement(id, { readFrom: {} })).toBe(null);
+    _bestaetigungVersionDepotLeeren();
+  });
 });

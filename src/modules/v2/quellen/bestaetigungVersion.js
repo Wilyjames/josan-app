@@ -107,10 +107,33 @@ export function jeEngagement(liste = []) {
   return out;
 }
 
+// ── A15 ② — LE DÉPÔT par l'hôte HORS V2 (bestaetigung/hooks.js#useBestaetigung, accord COORD 01:54) : il calcule déjà
+//  le statut de la semaine (Wochenplan du bureau ET écran du MA) ; clé AN seulement, il le dépose ici, par semaine.
+//  Rend TOUJOURS la même Map, sans la toucher : le rendu de l'hôte est identique. Clé AUS → rien n'est gardé.
+const DEPOT = new Map();   // weekTag → [{ weekTag, block, tag, eintrag }]
+export function bestaetigungVersionDeponieren(statusMap, an) {
+  try {
+    if (an !== true || !(statusMap instanceof Map)) return statusMap;
+    const je = new Map();
+    for (const [id, eintrag] of statusMap) {
+      const t = String(id).split("_");   // e.id = `${weekTag}_${block}_${tag}_${pi}` (vérifié par la chaîne réelle, banc ④)
+      if (t.length < 4) continue;
+      t.pop(); const tag = Number(t.pop()); const block = Number(t.pop()); const weekTag = t.join("_");
+      if (!weekTag || !Number.isInteger(tag) || !Number.isInteger(block)) continue;
+      if (!je.has(weekTag)) je.set(weekTag, []);
+      je.get(weekTag).push({ weekTag, block, tag, eintrag });
+    }
+    for (const [w, l] of je) DEPOT.set(w, l);
+  } catch { /* le statut de l'hôte passe toujours */ }
+  return statusMap;
+}
+const depotListe = () => [...DEPOT.values()].flat();
+export function _bestaetigungVersionDepotLeeren() { DEPOT.clear(); }
+
 /** La ligne d'une Schicht, lue par l'écran V2. Clé AUS, porte non posée, Schicht inconnue ou erreur → null (rien). */
 export function versionFuerEngagement(engagementId, { readFrom = null } = {}) {
   try {
-    if (!bestaetigungVersionAn(readFrom) || !TOR || !engagementId) return null;
-    return jeEngagement(TOR()).get(engagementId) || null;
+    if (!bestaetigungVersionAn(readFrom) || !engagementId) return null;
+    return jeEngagement(TOR ? TOR() : depotListe()).get(engagementId) || null;
   } catch { return null; }
 }
