@@ -132,3 +132,9 @@ Toute autre comparaison de dist exclut ces mêmes morceaux AVANT la lecture. Pou
 - Tout lancement vitest porte `BANK_AUSSCHLUSS='**/*[lL][oO][hH][nN]*/**,**/*[lL][oO][hH][nN]*'` (exclusion du scan, déjà lue par vite.config.js). Un banc lancé sans elle ne vaut rien : à relancer.
 - La wache stricte locale refuse `istPaie(p) || /lohn/i` sur le chemin ENTIER aussi pour readdir et opendir (sync, callback, promises), pas seulement readFile/open. Preuve avant usage : elle refuse src/a/bLohnC.js ET un readdir sur un dossier fabriqué dont le nom contient « lohn ».
 - PROD = 3cda39bbc9 (selbst-lesen). Base de tout hotfix suivant : 3cda39bbc9, par fusion EN AVANT (jamais de rebase).
+
+## 18:33Z — précision de la garde readdir (n°41) : REFUSER, jamais FILTRER
+- La wache REFUSE (exception + ligne de journal chemin + pile) readdir/opendir (sync, callback, promises) quand le chemin du DOSSIER lu contient « lohn » (toute casse) ou est un chemin de paie. Elle refuse aussi toute lecture de fichier de paie (règle 13:08Z).
+- Lister un dossier NEUTRE qui contient des noms de paie est permis : ce sont des noms, pas du contenu. La wache ne FILTRE PAS les entrées. Une wache qui retire les noms de paie d'une liste cache un banc qui, sans elle, entrerait dans la paie ou la lirait : elle ne prouve rien.
+- Un refus readdir/opendir qui ne vient pas d'indexBauen (pile à l'appui) = NON PROUVÉ, comme un refus de lecture.
+- Bancs lancés avec une wache qui filtrait les entrées : à relancer avec la wache qui refuse.
