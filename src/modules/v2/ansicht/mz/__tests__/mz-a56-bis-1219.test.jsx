@@ -8,6 +8,10 @@ import { SPEICHER_SCHALTER } from "../../../dossier/speicher.js";
 import { mzModell, kopieVerdikte, KOPIE_JETZT } from "../modell.js";
 import { rueckgabeWann, tagKurz } from "../../../a53/rueckgabe.js";
 import { mitEntscheidungen } from "../../../a53/rueckgabeLesen.js";
+import { createElement as h } from "react";
+import { renderToStaticMarkup as rs } from "react-dom/server";
+import { V2MeinZwilling } from "../V2MeinZwilling.jsx";
+import { V2_ECRAN_MZ } from "../schalter.js";
 
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
@@ -65,5 +69,21 @@ describe("A56 (b) · la fin réelle de la suppléance", () => {
     expect(r.text.startsWith("Rückgabe am Di 15.12. an Unterkunft")).toBe(true);
     // le jour du remplacement reste « heute » (jour Berlin de la réponse), la date du retour vient du serveur, jamais de l'horloge locale
     expect(M(VT({ bisListe: [{ profil: "unterkunft", bis: "2026-12-15" }] })).vertretungen[0].dauer).toBe("heute");
+  });
+  it("⑧ A53-6 : un Mitarbeiter ne voit jamais « Rückgabe an … », ni « vertritt dich », ni motif d'absence (clé allumée) ; le bureau, si", () => {
+    const vt = { ...VT({ bisListe: [{ profil: "unterkunft", bis: "2026-12-17" }] }), mich_vertreten: [{ funktion_id: "f", name: "V", heute: true, grund: "Krank" }] };
+    const text = (p) => rs(h(V2MeinZwilling, { profile: [p], daten: { heute: "2026-12-14", vertretung: vt } })).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    karte({ [V2_ECRAN_MZ]: "an" });
+    expect(text("mitarbeiter")).toContain("Rückgabe heute um 24 Uhr an Unterkunft");   // AUS : comme hier
+    karte({ [V2_ECRAN_MZ]: "an", [V2_A53_SCHALTER]: "an" });
+    const ma = text("mitarbeiter");
+    expect(ma).not.toMatch(/Rückgabe/);
+    expect(ma).not.toMatch(/vertritt dich/);
+    expect(ma).not.toMatch(/Krank|Urlaub|Abwesenheitsgrund/);
+    expect(ma).toContain("Deine Rolle heute");   // « Du » : A53-5 (sa branche)
+    const m = mzModell({ profile: ["mitarbeiter"], verdikte: kopieVerdikte(), jetzt: KOPIE_JETZT, heute: "2026-12-14", vertretung: vt });
+    expect([m.vertretungen.length, m.michVertreten]).toEqual([0, 0]);
+    expect(text("fuhrpark")).toContain("Rückgabe am Do 17.12. an Unterkunft");
+    expect(text("fuhrpark")).not.toMatch(/Krank/);
   });
 });

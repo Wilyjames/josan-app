@@ -184,7 +184,7 @@ export function mzModell({ profile = [], verdikte = [], jetzt = null, vertretung
   // 11.3 — Heute in Vertretung : la mission, sa durée, son périmètre, son retour
   const v0 = vertretung || {};
   const tagStart = /^\d{4}-\d{2}-\d{2}$/.test(heute) ? schichtSegment(heute, "00:00", "23:59").von : null;
-  const vertretungen = liste(v0.ich_vertrete).filter((x) => !heute || x.datum === heute).map((x) => {
+  const nurTerrain = v2A53An() && !meine.some((p) => PROFIL_NAME[p]); const vertretungen = liste(v0.ich_vertrete).filter((x) => !nurTerrain && (!heute || x.datum === heute)).map((x) => {   /* A53-6 : un compte sans profil du bureau (Mitarbeiter) ne voit ni suppléance ni « Rückgabe an … » (AUS : comme hier) */
     const p = profilVonFunktion(x);
     const fuerTxt = txt(x.funktion) || (p ? PROFIL_NAME[p] : "Funktion");
     const auf = p && !meine.includes(p) ? vs.flatMap((v) => REGELN.filter((r) => r.profil === p && r.art === "handeln" && r.wenn(v)).map((r) => aufgabeBauen(v, r, p, jetzt, fuerTxt))) : [];
@@ -199,7 +199,7 @@ export function mzModell({ profile = [], verdikte = [], jetzt = null, vertretung
     return { key: `${txt(x.funktion_id)}:${x.datum}`, funktion: fuerTxt, profil: p, titular: txt(x.titular), dauer: x.datum === heute ? "heute" : txt(x.datum),
       umfang: p ? [...new Set(REGELN.filter((r) => r.profil === p && r.art === "handeln").map((r) => r.verb))] : [], aufgaben: auf.sort(ordnen), rueckgabe: rueck };
   });
-  const michVertreten = liste(v0.mich_vertreten).filter((x) => x && x.heute).length;
+  const michVertreten = nurTerrain ? 0 : liste(v0.mich_vertreten).filter((x) => x && x.heute).length;
 
   aufgaben.sort(ordnen);
   const alleAufgaben = [...aufgaben, ...vertretungen.flatMap((x) => x.aufgaben)].sort(ordnen);
