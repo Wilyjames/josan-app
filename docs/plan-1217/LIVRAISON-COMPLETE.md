@@ -987,6 +987,7 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/c2-seul-datenwahl-repli-1219c | eb13d838c7 | LIVRER (banc réancré sur I160b ; remplace -1219b 3dbc90b3c7) |
 | reprise/c2-seul-allumage-21-1219 | c2aa7682ce | DOCS-BANC (21 clés : 16 ALLUMER, 5 BLEIBT AUS) |
 | reprise/c2-seul-vsk-a-1219 | a5f889b827 | DOCS-BANC (§1.1 §1.2 §1.4 §2.3 §4.2 → GETESTET-PRÊT) |
+| reprise/c2-seul-constats-repli-1219-d | 7f0f7bb1a7 | LIVRER (+ annahmenAB sans faux « 0 Std. bereit ») |
 | reprise/c2-besoins-i157d-1219 | 014d6f0493 | BESOINS C1 (I157d/01-02 remplacent I157/01-02 ; homonyme sous ma:sicht_nur_ich_1219) |
 | reprise/c2-seul-fristen-echt-1219 | aec40b7ccc (remplace 13b8598e52) | LIVRER (concept:v2_fristen_echt_1219 AUS ; fristen_fragil reste AUS, décision Chef) |
 | reprise/c2-besoins-i154m-1219 | d2bfeb8743 | BESOIN C1 (patch regex paie audit-cles) |
@@ -995,7 +996,7 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/c2-bilan-2-1219 | 34cce52ead (remplace 00c2cba5f2, annexe CSS renvoyée à I154n) | DOCS (BILAN-2 : 3 GETESTET, 103 GETESTET-PRÊT, 22 VERT-SUR-KOPIE, 0 ROUGE, 33 BESOIN C1) |
 | reprise/c2-seul-i161f-1219 | 006b40d5c0 | LIVRER + BESOIN C1 (fix:v2_mz_rechte_ungelesen_1219 AUS ; patch mz) |
 | reprise/c2-seul-i161g-1219 | 2f6fcd3256 | ABANDONNÉE (fusion signée Claude ; remplacée par c2-seul-i161g2-1219) |
-| reprise/c2-seul-constats-repli-1219-c | 4d09c673c0 | LIVRER (remplace -1219 9469863761 et -1219-b 4632651875) |
+| reprise/c2-seul-constats-repli-1219-c | 4d09c673c0 | REMPLACÉE par -1219-d 7f0f7bb1a7 — était : LIVRER (remplace -1219 9469863761 et -1219-b 4632651875) |
 | reprise/c2-seul-constats-repli-1219-b | 4632651875 | REMPLACÉE par -1219-c |
 | reprise/mz-faux-verts-1219 | 1dab563b81 | P-86 |
 
