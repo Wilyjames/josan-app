@@ -72,6 +72,26 @@ REGS = sorted(_g.glob(f"{D}/compte3/verdicts/*.md")) + [f"{D}/controle/FILE-PROD
 regtxt = "\n".join(lire(p) for p in REGS)
 reglignes = regtxt.split("\n")
 
+# Heure d'une ligne de registre (ordre COORD2 n°14) : « 2026-12-19T10:50Z » (TSV, ISO), sinon « | 10:50Z | » (colonne heure
+# des verdicts, jour = 19.12), sinon aucune → plus ancienne que toute ligne datée. À heure égale (ou sans heure), l'ordre
+# des registres et des lignes (le plus bas = le plus récent) départage.
+def heure_ligne(x):
+    m = re.search(r"2026-12-(\d\d)T(\d\d):(\d\d)", x)
+    if m:
+        return (int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    m = re.search(r"\|\s*(\d\d):(\d\d)Z\s*\|", x)
+    if m:
+        return (19, int(m.group(1)), int(m.group(2)))
+    return (0, 0, 0)
+
+
+def dernier_verdict(lignes_sha):
+    """La ligne la plus récente (heure, puis rang) parmi les lignes de verdict d'une branche à son sha courant."""
+    if not lignes_sha:
+        return ""
+    return max(enumerate(lignes_sha), key=lambda t: (heure_ligne(t[1]), t[0]))[1]
+
+
 # ---------- A. BRANCHES ----------
 seuil = int(datetime.datetime(2026, 12, 12, tzinfo=datetime.timezone.utc).timestamp())
 refs = git("for-each-ref", "--format=%(refname:short) %(objectname) %(committerdate:unix)", "refs/remotes/origin/").split("\n")
@@ -95,7 +115,9 @@ for l in refs:
         sans.append(f"{court} {s10} (+{n})")
     elif not any(s10 in x for x in lignes):
         perime.append(f"{court} {s10} (+{n}) — verdict écrit pour un autre sha")
-    elif any(re.search(r"\bLIVRER\b|À LIVRER|A POSER|À POSER", x) for x in lignes if s10 in x):
+    elif re.search(r"\bLIVRER\b|À LIVRER|A POSER|À POSER|CONTROLE-OK", dernier_verdict([x for x in lignes if s10 in x])):
+        # ordre COORD2 n°14 (A5, 19.12) : seul le verdict le PLUS RÉCENT de la branche (à ce sha) compte en B2 ;
+        # une ligne LIVRER plus ancienne ne retient plus une branche prouvée DÉJÀ-DEDANS / REMPLACÉE / ABANDON depuis.
         livrer_non_pose.append(f"{court} {s10} (+{n})")
 
 # ---------- B. PASSAGES ----------
