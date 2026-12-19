@@ -1,0 +1,123 @@
+diff --git a/src/modules/v2/anschluss/__tests__/_rechteLokal1219.js b/src/modules/v2/anschluss/__tests__/_rechteLokal1219.js
+new file mode 100644
+index 0000000000..333bd8dafb
+--- /dev/null
++++ b/src/modules/v2/anschluss/__tests__/_rechteLokal1219.js
+@@ -0,0 +1,38 @@
++// ============================================================
++//  COMPTE 2 (I160H, 19.12.2026) · RÈGLE C1 07:44Z — la table des droits des bancs echt-r33, en COPIE LOCALE (recopiée par I166f pour modi-echt-1219, à l octet sauf les chemins).
++//  anschluss/__tests__/_rechte.js charge la paie (rechteKatalog.js → roles.js → lohnKontoProfile.js) : il n'est plus importé.
++//  Ici, seulement les portes de l'app sans paie : lib/akteurKarte.js (aucun import) et lib/rechteSpeicher.js (→ rechteModulKarte.js).
++//  ZEILEN = standardZeilen() de _rechte.js (les droits que lit sicht.js, VERLAUF_RECHT, au standard du code rechteKatalog.js),
++//  RELEVÉ une fois le 19.12.2026 sur reprise/pose-1218-n-essai @ acc4708ade, sous scripts/paie-garde.wache.mjs
++//  (origin/reprise/c-paie-scripts-1219 @ 6389f71fe3) avec lib/lohnKontoProfile.js en factory vi.mock : « [wache] 279 lectures, 0 paie ».
++//  140 lignes { rolle, permission } — aucune ne touche la paie.
++// ============================================================
++import { akteurLeserSetzen } from "../../../../lib/akteurKarte.js";
++import { setRechteZeilen } from "../../../../lib/rechteSpeicher.js";
++
++const JE_ROLLE = {
++  "administrator": ["ansicht.abwesenheiten", "ansicht.antr", "ansicht.dokumente", "ansicht.fzadac", "ansicht.fzereignis", "ansicht.fzfahrten", "ansicht.fzfuehrerschein", "ansicht.fzkosten", "ansicht.fzliste", "ansicht.fzpostfach", "ansicht.fzprotokoll", "ansicht.fzversicherung", "ansicht.fzwartung", "ansicht.fzzuord", "ansicht.kosten", "ansicht.material", "ansicht.matverfolgung", "ansicht.plan", "ansicht.psakleidung", "ansicht.schulungen", "ansicht.unterkunft", "ansicht.urlaubverw"],
++  "einsatzleiter": ["ansicht.abwesenheiten", "ansicht.antr", "ansicht.fzadac", "ansicht.fzereignis", "ansicht.fzfahrten", "ansicht.fzfuehrerschein", "ansicht.fzliste", "ansicht.fzpostfach", "ansicht.fzprotokoll", "ansicht.fzwartung", "ansicht.fzzuord", "ansicht.material", "ansicht.matverfolgung", "ansicht.plan", "ansicht.unterkunft"],
++  "fahrgemeinschaft": ["ansicht.abwesenheiten", "ansicht.fzliste", "ansicht.fzzuord", "ansicht.plan", "ansicht.unterkunft"],
++  "fuhrpark": ["ansicht.fzadac", "ansicht.fzereignis", "ansicht.fzfahrten", "ansicht.fzfuehrerschein", "ansicht.fzkosten", "ansicht.fzliste", "ansicht.fzpostfach", "ansicht.fzprotokoll", "ansicht.fzversicherung", "ansicht.fzwartung", "ansicht.fzzuord", "ansicht.plan"],
++  "geschaeftsfuehrung": ["ansicht.abwesenheiten", "ansicht.antr", "ansicht.dokumente", "ansicht.fzadac", "ansicht.fzereignis", "ansicht.fzfahrten", "ansicht.fzfuehrerschein", "ansicht.fzkosten", "ansicht.fzliste", "ansicht.fzpostfach", "ansicht.fzprotokoll", "ansicht.fzversicherung", "ansicht.fzwartung", "ansicht.fzzuord", "ansicht.kosten", "ansicht.material", "ansicht.matverfolgung", "ansicht.plan", "ansicht.psakleidung", "ansicht.schulungen", "ansicht.unterkunft", "ansicht.urlaubverw"],
++  "kraftstoff": ["ansicht.fzadac", "ansicht.fzereignis", "ansicht.fzfahrten", "ansicht.fzfuehrerschein", "ansicht.fzkosten", "ansicht.fzliste", "ansicht.fzpostfach", "ansicht.fzprotokoll", "ansicht.fzversicherung", "ansicht.fzwartung", "ansicht.fzzuord", "ansicht.plan"],
++  "ln_manager": ["ansicht.plan"],
++  "lohn": ["ansicht.abwesenheiten", "ansicht.antr", "ansicht.plan", "ansicht.urlaubverw"],
++  "materialwirtschaft": ["ansicht.material", "ansicht.matverfolgung", "ansicht.plan"],
++  "projektmanager": ["ansicht.plan"],
++  "qualitaetsmanagement": ["ansicht.abwesenheiten", "ansicht.antr", "ansicht.dokumente", "ansicht.fzadac", "ansicht.fzereignis", "ansicht.fzfahrten", "ansicht.fzfuehrerschein", "ansicht.fzkosten", "ansicht.fzliste", "ansicht.fzpostfach", "ansicht.fzprotokoll", "ansicht.fzversicherung", "ansicht.fzwartung", "ansicht.fzzuord", "ansicht.kosten", "ansicht.material", "ansicht.matverfolgung", "ansicht.plan", "ansicht.psakleidung", "ansicht.schulungen", "ansicht.unterkunft", "ansicht.urlaubverw"],
++  "statistiker": ["ansicht.plan"],
++  "teamleiter": ["ansicht.abwesenheiten", "ansicht.antr", "ansicht.material", "ansicht.matverfolgung", "ansicht.plan", "ansicht.unterkunft"],
++  "unterkunft": ["ansicht.abwesenheiten", "ansicht.plan", "ansicht.unterkunft"],
++  "verwaltung": ["ansicht.abwesenheiten", "ansicht.antr", "ansicht.dokumente", "ansicht.fzkosten", "ansicht.fzversicherung", "ansicht.kosten", "ansicht.plan", "ansicht.psakleidung", "ansicht.schulungen", "ansicht.unterkunft", "ansicht.urlaubverw"],
++};
++export const ZEILEN = Object.freeze(Object.entries(JE_ROLLE).flatMap(([rolle, l]) => l.map((permission) => Object.freeze({ rolle, permission }))));
++
++/** La session devient ce profil (drole), avec la table standard relevée. */
++export function alsProfil(drole, zeilen = ZEILEN) {
++  akteurLeserSetzen(drole ? () => ({ name: "", rolle: drole, drole }) : null);
++  setRechteZeilen(zeilen.map((x) => ({ ...x })));
++}
++/** Ni profil ni table. */
++export function rechteLeeren() { akteurLeserSetzen(null); setRechteZeilen(null); }
+diff --git a/src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx b/src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx
+index 08759829af..3015120608 100644
+--- a/src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx
++++ b/src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx
+@@ -11,7 +11,64 @@
+ import fs from "node:fs";
+ import path from "node:path";
+ import { execFileSync } from "node:child_process";
+-import { describe, it, expect, afterEach, beforeEach } from "vitest";
++import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
++// I176 (C2, 19.12.2026) : PAIE SIMULÉE (voie (a), recette de src/__tests__/c2-ma-nur-id-1219/i157d-1219.test.js, chemins seuls changés) — chaque module de paie de la chaîne (backendFlag.js → roles.js → lohnKontoProfile.js, …) est une fabrique, jamais chargé ni ouvert.
++const H = vi.hoisted(() => {
++  const stub = (n) => { const f = () => undefined; f.toString = () => String(n); return f; };
++  const modul = (namen) => { const o = { __paieSimuliert: true }; for (const n of namen) o[n] = n === "default" ? stub("default") : (/^[A-Z0-9_]+$/.test(n) ? n : stub(n)); return o; };
++  const woche = () => {
++    const o = modul(["MAT_STATUS", "NICHT_DURCHGEFUEHRT", "allEinsaetze", "bestaetigungsTorLesen", "blockDays"]);
++    o.weekEinsaetze = (w) => { const out = []; ((w && w.blocks) || []).forEach((b, bi) => (b.pers || []).forEach((p, pi) => (p.perDay || []).forEach((z, tag) => {
++      if (!z || !String(z.gemeldet || "").trim()) return;
++      out.push({ id: `${bi}-${tag}-${pi}`, weekTag: w.tag, block: bi, tag, pi, name: z.gemeldet, maId: z.maId || "", baustelle: (b.titles || [])[tag] || "",
++        uhrzeit: ((b.days || [])[tag] || {}).uhrzeit || "", funktion: z.funktion || "", wirk: { zaehlt: true }, unbestaetigt: false });
++    }))); return out; };
++    o.schnappschuss = (e, monday) => ({ datum: `${String(monday || "").slice(0, 10)}+${e.tag}`, uhrzeit: e.uhrzeit || "", baustelle: e.baustelle || "" });
++    o.fingerprint = (s) => JSON.stringify(s || null);
++    o.gleicherFingerprint = (a, b) => String(a) === String(b);
++    o.normZeit = (x) => x;
++    o.setBestaetigungsTor = () => {};
++    return o;
++  };
++  return { modul, woche };
++});
++vi.mock("../../../../lib/lohn.js", () => H.modul(["LNW_BIS_2400", "LNW_ZUSCHLAEGE_WIE_PAIE", "LOHNART_GRUNDLOHN", "RENTABILITAET_WIE_PAIE", "ZUSCHLAG_DEF", "deutscheFeiertage", "feiertageFuerJahr", "geldLinie", "isSakraEinsatz", "isSakraFn", "istEinsatz", "istTagVersatz", "kategorienLohn", "konstatOffen", "lohnMonatSperrtKosten", "lohnSchalterAn", "lohnStamm", "lohnVoll", "maByName", "mitUezTagesVorlauf", "netMinutes", "normSd", "rateFor", "statusWirkung", "vmaRegelAm", "vmaTagesSatz", "zuschlaegeFuer", "zuschlagPflicht", "zuschlagRegelnAm"]));
++vi.mock("../../../../lib/lohnEinstellungenWirkung.js", () => H.modul(["lohnEinstellungWert"]));
++vi.mock("../../../../lib/lohnEntscheide1111.js", () => H.modul(["LOHN_ENTSCHEIDE_SCHALTER", "lohnEntscheidAn", "lohnEntscheideQuelle"]));
++vi.mock("../../../../lib/lohnKontoProfile.js", () => H.modul(["istLohnRecht", "kontoProfile"]));
++vi.mock("../../../../lib/lohnMineurs.js", () => H.modul(["LOHN_MINEURS", "lohnMineurAn"]));
++vi.mock("../../../../lib/lohnSchalter1117b1e.js", () => H.modul(["bueroEinsaetzeFuer"]));
++vi.mock("../../../../lib/lohnarten.js", () => H.modul(["ABZUG_LOHNARTEN", "VMA_LOHNART"]));
++vi.mock("../../../../lib/lohnsaetze.js", () => H.modul(["STAMMDATEN_KEY"]));
++vi.mock("../../../../lib/woche.js", () => H.woche());
++vi.mock("../../../../modules/antraege/lohnAuditFix1208.js", () => H.modul(["loeschSperre", "vorschussSperrstandPruefen", "vorschussZielMonat"]));
++vi.mock("../../../../modules/dateien/lohnexport.js", () => H.modul(["glockenDateien", "lohnExportRepository"]));
++vi.mock("../../../../modules/dokumentation/buecher/lohn.js", () => H.modul(["LOHN_DOMAENEN", "lohnbuch"]));
++vi.mock("../../../../modules/fuhrpark/lohnEntscheidung.js", () => H.modul(["lohnEntscheidungenLesen"]));
++vi.mock("../../../../modules/lohn/auditFix1208.js", () => H.modul(["auditFix1208An"]));
++vi.mock("../../../../modules/lohn/azk.js", () => H.modul(["AZK_KORREKTUR_KEY"]));
++vi.mock("../../../../modules/lohn/azkAuszahlungMonat.js", () => H.modul(["azkAuszahlungStatistik"]));
++vi.mock("../../../../modules/lohn/azkEinstellungenRegel.js", () => H.modul(["AZK_EINSTELLUNGEN_KEY"]));
++vi.mock("../../../../modules/lohn/buero.js", () => H.modul(["bueroAbwesenheitDazu", "bueroKategorienJeMa", "bueroLohnMonat", "bueroRepository"]));
++vi.mock("../../../../modules/lohn/fuhrparkAbzug.js", () => H.modul([]));
++vi.mock("../../../../modules/lohn/istGilt.js", () => H.modul([]));
++vi.mock("../../../../modules/lohn/klaerung.js", () => H.modul([]));
++vi.mock("../../../../modules/lohn/logic.js", () => H.modul(["mindestAusGeld"]));
++vi.mock("../../../../modules/lohn/lohnGruppeKategorien.js", () => H.modul(["kategorienQuellenJeFiche"]));
++vi.mock("../../../../modules/lohn/lohnGruppeMaId.js", () => H.modul(["fichenMitNamen", "lohnGruppeMaIdAn", "lohnGruppeResolver"]));
++vi.mock("../../../../modules/lohn/lohnGruppeQuelle.js", () => H.modul(["lohnGruppeQuelleSetzen"]));
++vi.mock("../../../../modules/lohn/lohnMonatQuelle.js", () => H.modul([]));
++vi.mock("../../../../modules/lohn/lohnMonatRezept.js", () => H.modul([]));
++vi.mock("../../../../modules/lohn/mindestGrund.js", () => H.modul(["mindestGrundPruefen"]));
++vi.mock("../../../../modules/lohn/nachweis.js", () => H.modul(["KATEGORIE_VORRANG", "arbeitsTageVon", "einTagEineKategorie", "istLeserFuer", "kategorienAusDaten"]));
++vi.mock("../../../../modules/lohn/rechte.js", () => H.modul(["darfLohn", "lohnSchreibRollen", "rechtEntzogenText"]));
++vi.mock("../../../../modules/lohn/repository.js", () => H.modul([]));
++vi.mock("../../../../modules/lohn/sonderfall.js", () => H.modul([]));
++vi.mock("../../../../modules/lohn/vertragsWochen.js", () => H.modul(["vertragsWochenstunden"]));
++vi.mock("../../../../modules/statistik/lohnPforte.js", () => H.modul([]));
++vi.mock("../../../../modules/statistik/lohnSichtbarkeit.js", () => H.modul(["istKleineGruppe"]));
++vi.mock("../../../../modules/statistik/lohnkosten.js", () => H.modul(["lohnkostenFehlenAusSumme", "mitLohnkosten"]));
++vi.mock("../../../../modules/zeitbefund/maLohnSicht.js", () => H.modul(["abrechnungGlocke", "korrekturGlocke", "korrekturGlockeWeg", "maLohnGlockeSenden", "maLohnGlockeZurueckziehen"]));
+ import { createElement as h } from "react";
+ import { renderToStaticMarkup as r } from "react-dom/server";
+ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+@@ -28,7 +85,7 @@ import { PlanZwilling as PlanHost } from "../../ansicht/planHost.jsx";
+ import { KOPIE_SATZ } from "../../ansicht/tranche172.js";
+ import { reinheit } from "../../kern/__tests__/reinheit.js";
+ import { echtStand, echtWoche } from "./_echtWelt.js";
+-import { alsProfil } from "./_rechte.js";
++import { alsProfil } from "./_rechteLokal1219.js";
+ alsProfil("einsatzleiter");   // LOT 4e : les vues réelles passent par le filtre de droits du profil courant
+ 
+ const WURZEL = path.resolve(__dirname, "../../../../..");

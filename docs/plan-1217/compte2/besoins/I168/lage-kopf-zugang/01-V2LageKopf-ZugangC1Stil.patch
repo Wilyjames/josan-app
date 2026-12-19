@@ -1,0 +1,50 @@
+diff --git a/docs/schalter/concept-v2-zugang-c1-1219.md b/docs/schalter/concept-v2-zugang-c1-1219.md
+index 1d3216c09b..e3ffa2ce53 100644
+--- a/docs/schalter/concept-v2-zugang-c1-1219.md
++++ b/docs/schalter/concept-v2-zugang-c1-1219.md
+@@ -23,6 +23,9 @@ pose seule par `ZC1_AUS_SCHREIBEN=<pose>` (C2-ZUGANG-ROUGES I49). Aucune migrati
+   personnes), Warum (Lage, Dossier), Dossier « 6 · Warum? », Krise (P) (P0–P2, V-A…V-L, « Suchfiche kopieren »),
+   Krise 16:40 (Storno, chronologie, Belastungsprobe) — la Krise seulement après le patch 01 du compte 1 (voir Gelistet).
+ - Lage voll, « Kette der Stunde » : plus de `padding: 0px` en ligne ; la classe `.v2l-kette` porte le même reset.
++- I168 (C2-ROUGES-ECRAN, 19.12) : aussi posée par `V2LageKopf.jsx` (le haut de Lage) — le bouton « Dossier öffnen »
++  (`.v2e-knopf[data-klein]`, 2.25rem) passe à 2.75rem au doigt, comme avant 9f027c75d4 (F17, ed9d8ce895). Clé AUS : `null`,
++  le haut de Lage identique à l'octet. Banc : `src/__tests__/c2-langsam-1219/langsam-daumen-1219-chromium.test.js` (V2 Lage).
+ 
+ ## Valeurs par défaut posées
+ - Seuil : 2.75rem (44 CSS-px, WCAG 2.5.5) ; téléphone = `(max-width:37.5em),(pointer:coarse)` (même seuil que C2-ZUGANG F12).
+diff --git a/src/modules/v2/ansicht/V2LageKopf.jsx b/src/modules/v2/ansicht/V2LageKopf.jsx
+index bd65a35291..c52bfd0076 100644
+--- a/src/modules/v2/ansicht/V2LageKopf.jsx
++++ b/src/modules/v2/ansicht/V2LageKopf.jsx
+@@ -13,7 +13,7 @@ import { tt } from "../../../i18n.js";
+ import { v2SichtbarFuerIch, V2_ECRAN_LAGE, V2_ECRAN_DOSSIER } from "./schalter.js"; import { stammDazu } from "./stammqualitaet/stammHost.jsx";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) ; « Vom Büro zu erfassen » (concept:v2_stammqualitaet_1219 AUS : l'élément tel quel) */
+ import { lageKopf } from "./lageKopf.js";
+ import { referenzVerdikte, verdikteZaehlen } from "./tranche172.js";
+-import { V2Stil, NeuMarke, KopieBand, VerdiktBlock } from "./Teile.jsx"; import { FallHinweis } from "./warum/Warum.jsx"; import { fallStart } from "./warum/adresse.js"; import { wiederDa } from "./warum/ruecksprung.js";   /* V2-MZ Lot C2 : lien ?v2fall= (concept:v2_warum_1218 ; AUS : rien) */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
++import { V2Stil, NeuMarke, KopieBand, VerdiktBlock } from "./Teile.jsx"; import { FallHinweis } from "./warum/Warum.jsx"; import { fallStart } from "./warum/adresse.js"; import { wiederDa } from "./warum/ruecksprung.js";   /* V2-MZ Lot C2 : lien ?v2fall= (concept:v2_warum_1218 ; AUS : rien) */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */ import { ZugangC1Stil } from "./zugangc1/ZugangC1Stil.jsx";   /* I168 C2-ZUGANG-C1 : « Dossier öffnen » (data-klein) ≥ 2.75rem au doigt (concept:v2_zugang_c1_1219 ; AUS : null, à l'octet) */
+ import { V2Dossier } from "./V2Dossier.jsx"; import { v2TerrainLeitungDazu } from "./terrain/V2TerrainLeitung.jsx"; import { lageVollAn } from "./lage/schalter.js"; import { V2LageVoll } from "./lage/V2LageVoll.jsx";   /* V2-TERRAIN LOT 3 : concept:v2_ecran_lage_voll_1218 (AUS : le haut de Lage, tel quel) */ import { useV2Verdikte } from "../anschluss/EchtAnsicht.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { tafelDazu } from "./tafel/tafelHost.jsx";   /* C2-ECRAN-TAFEL : concept:v2_ecran_tafel_1219 + concept:v2_chiffres_1219 AN → le tableau 6.4/6.2 sous la Lage ; AUS : l'élément tel quel, rien chargé */
+ 
+ function Inhalt({ lage, onGehZu }) {
+@@ -24,7 +24,7 @@ function Inhalt({ lage, onGehZu }) {
+   const dossierAn = v2SichtbarFuerIch(V2_ECRAN_DOSSIER);
+   return (
+     <section className="v2e" aria-label={tt("Lage · noch zu klären")} data-anker="v2.lage.kopf">
+-      <V2Stil />
++      <V2Stil /><ZugangC1Stil />
+       <div className="v2e-karte v2e-neu" data-held="">
+         <NeuMarke />
+         <div className="v2e-top">
+diff --git a/src/modules/v2/ansicht/__tests__/_montagesFremd.js b/src/modules/v2/ansicht/__tests__/_montagesFremd.js
+index d3d3d4395f..b54d8371d3 100644
+--- a/src/modules/v2/ansicht/__tests__/_montagesFremd.js
++++ b/src/modules/v2/ansicht/__tests__/_montagesFremd.js
+@@ -5,6 +5,9 @@
+ export const FREMD_ZEILEN = Object.freeze({});
+ export const FREMD_STUECKE = Object.freeze({
+   "src/modules/v2/ansicht/V2LageKopf.jsx": [
++    // I168 (C2-ROUGES-ECRAN) : la feuille ZugangC1Stil (concept:v2_zugang_c1_1219) posée après <V2Stil /> — ligne d'import et ligne de V2Stil complétées
++    [" import { ZugangC1Stil } from \"./zugangc1/ZugangC1Stil.jsx\";   /* I168 C2-ZUGANG-C1 : « Dossier öffnen » (data-klein) ≥ 2.75rem au doigt (concept:v2_zugang_c1_1219 ; AUS : null, à l'octet) */", ""],
++    ["      <V2Stil /><ZugangC1Stil />\n", "      <V2Stil />\n"],
+     ["import { tt } from \"../../../i18n.js\";\n/* T4 (QUELLEN, COORD 19.12) : plus d'import de leitstandPremium/modell.js (chaîne → paie) ; le RÉSULTAT de la semaine arrive par la prop `lage` (hôte Leitstand.jsx, leitstandPremium/lageErgebnis.js) */\nimport { v2SichtbarFuerIch, V2_ECRAN_LAGE, V2_ECRAN_DOSSIER } from \"./schalter.js\"; import { stammDazu } from \"./stammqualitaet/stammHost.jsx\";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) ; « Vom Büro zu erfassen » (concept:v2_stammqualitaet_1219 AUS : l'élément tel quel) */",
+      "import { tt } from \"../../../i18n.js\";\nimport { leitstandRechnen } from \"../../zwillingRegler/leitstandPremium/modell.js\";\nimport { v2SichtbarFuerIch, V2_ECRAN_LAGE, V2_ECRAN_DOSSIER } from \"./schalter.js\"; import { stammDazu } from \"./stammqualitaet/stammHost.jsx\";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) ; « Vom Büro zu erfassen » (concept:v2_stammqualitaet_1219 AUS : l'élément tel quel) */"],
+     ["import { referenzVerdikte, verdikteZaehlen } from \"./tranche172.js\";\nimport { V2Stil, NeuMarke, KopieBand, VerdiktBlock } from \"./Teile.jsx\"; import { FallHinweis } from \"./warum/Warum.jsx\"; import { fallStart } from \"./warum/adresse.js\"; import { wiederDa } from \"./warum/ruecksprung.js\";   /* V2-MZ Lot C2 : lien ?v2fall= (concept:v2_warum_1218 ; AUS : rien) */ import { ArbeitsstandMarke } from \"./ArbeitsstandMarke.jsx\";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */",
