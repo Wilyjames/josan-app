@@ -1,7 +1,8 @@
 -- ============================================================
 --  K-R4 (plan 1217, compte 3, 19.12.2026) — LE CYCLE COMPLET D'UN SIGNAL V2 : QUI ET QUAND, PAR ÉTAT
 --  (LISTE-RESTE-V2-1218 §E R4 ; concept V2 §12.3 règle 3 : lu, pris en charge, exécuté, vérifié = quatre états distincts).
---  Déjà là (20261218170000 v2_signal_marken) : la date de chaque état, mais un seul « geaendert_von » (le dernier geste).
+--  Déjà là (20261218170000 v2_signal_marken + 20261218595400 F39 B2, dates posées par la BASE) : la date de chaque état,
+--  mais un seul « geaendert_von » (le dernier geste). Le déclencheur des dates (595400) n'est PAS réécrit : « qui » a son propre déclencheur.
 --  Ici : pour CHAQUE état, le compte qui l'a posé (`<état>_von`, auth.uid()) et sa fiche Mitarbeiter (`<état>_ma`,
 --  profiles.mitarbeiter_id au moment du geste), posés par la BASE au premier passage de l'état, jamais par le client,
 --  jamais réécrits ensuite (vers l'avant, comme les dates). Le client (clé concept:v2_signal_kreislauf_1219) en tire
@@ -22,7 +23,11 @@ alter table public.v2_signal_marken
   add column if not exists ergebnis_geprueft_von uuid,
   add column if not exists ergebnis_geprueft_ma  text;
 
-create or replace function public.v2_signal_marken_vorwaerts()
+-- « qui » par état : un déclencheur À PART. Le déclencheur des dates (v2_signal_marken_vorwaerts, corps de 20261218595400,
+-- F39 B2 : la date d'une marque vient de la BASE) n'est PAS touché. Même moment (BEFORE), nom plus loin dans l'ordre
+-- alphabétique (trg_v2_signal_marken_wer > trg_v2_signal_marken_vorwaerts) : PostgreSQL l'exécute APRÈS, sur des dates
+-- déjà posées par la base.
+create or replace function public.v2_signal_marken_wer()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -32,12 +37,6 @@ declare
   v_ma  text := (select p.mitarbeiter_id from public.profiles p where p.id = auth.uid());
 begin
   if tg_op = 'UPDATE' then
-    new.gelesen_am           := coalesce(old.gelesen_am, new.gelesen_am);
-    new.uebernommen_am       := coalesce(old.uebernommen_am, new.uebernommen_am);
-    new.ausgefuehrt_am       := coalesce(old.ausgefuehrt_am, new.ausgefuehrt_am);
-    new.ergebnis_geprueft_am := coalesce(old.ergebnis_geprueft_am, new.ergebnis_geprueft_am);
-    new.version              := greatest(old.version, new.version);
-    -- qui : gardé tel quel une fois posé ; posé par la base au premier passage de l'état
     new.gelesen_von := old.gelesen_von; new.gelesen_ma := old.gelesen_ma;
     new.uebernommen_von := old.uebernommen_von; new.uebernommen_ma := old.uebernommen_ma;
     new.ausgefuehrt_von := old.ausgefuehrt_von; new.ausgefuehrt_ma := old.ausgefuehrt_ma;
@@ -54,11 +53,13 @@ begin
     if new.ausgefuehrt_am is not null then new.ausgefuehrt_von := v_uid; new.ausgefuehrt_ma := v_ma; end if;
     if new.ergebnis_geprueft_am is not null then new.ergebnis_geprueft_von := v_uid; new.ergebnis_geprueft_ma := v_ma; end if;
   end if;
-  new.geaendert_von := v_uid;
-  new.geaendert_am  := pg_catalog.now();
   return new;
 end;
 $$;
-revoke all on function public.v2_signal_marken_vorwaerts() from public, anon, authenticated;
+revoke all on function public.v2_signal_marken_wer() from public, anon, authenticated;
+drop trigger if exists trg_v2_signal_marken_wer on public.v2_signal_marken;
+create trigger trg_v2_signal_marken_wer
+  before insert or update on public.v2_signal_marken
+  for each row execute function public.v2_signal_marken_wer();
 
 comment on column public.v2_signal_marken.gelesen_von is 'K-R4 : compte qui a posé « gelesen » (base, premier passage ; jamais réécrit).';

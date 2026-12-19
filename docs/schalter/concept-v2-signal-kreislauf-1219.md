@@ -28,14 +28,15 @@ geprüft » déduits de la trace). LISTE-RESTE-V2-1218 §E R4 ; concept V2 §12.
 **Migration** (écrite, JAMAIS appliquée par la fenêtre) : `supabase/migrations/20261219681900_v2_signal_kreislauf_1219.sql`
 (inverse : `supabase/rollback/20261219681900_v2_signal_kreislauf_1219_inverse.sql`, ajoutée à la liste NACH de
 `src/modules/tagesbericht/__tests__/vertretung-pglite.test.js`). Huit colonnes `<état>_von` (compte) et `<état>_ma`
-(profiles.mitarbeiter_id), posées par le déclencheur au premier passage de l'état, jamais réécrites. Droits de la table inchangés.
+(profiles.mitarbeiter_id), posées par un déclencheur À PART (`trg_v2_signal_marken_wer`) au premier passage de l'état, jamais réécrites.
+Le déclencheur des dates (`v2_signal_marken_vorwaerts`, 20261218595400 F39 B2 : date posée par la BASE) n'est pas touché. Droits de la table inchangés.
 Sans la migration, la clé AN lit les colonnes de R4 (repli) et dit « nicht gelesen » pour « wer ».
 
 **Empfehlung: an** (avec `concept:v2_signal_zustaende_1218`, après pose de la migration 20261219681900).
 
 **Rückweg** : clé absente ou ≠ "an" → `kreislaufZeilen` n'est pas appelé, la lecture de la table garde les colonnes de R4,
-« Meine Signale » et le dossier identiques à l'octet (banc AUS + contre-épreuve). En base : l'inverse remet le déclencheur
-de 20261218170000 et retire les huit colonnes (les « qui » par état sont perdus ; dates et marques restent).
+« Meine Signale » et le dossier identiques à l'octet (banc AUS + contre-épreuve). En base : l'inverse retire le déclencheur
+« qui » et les huit colonnes (celui des dates, 595400, reste) (les « qui » par état sont perdus ; dates et marques restent).
 
 Lohn/Projekte : manuell, auf Wunsch des Chefs — aucune donnée de paie lue ni montrée ; aucun dossier Geld touché.
 
