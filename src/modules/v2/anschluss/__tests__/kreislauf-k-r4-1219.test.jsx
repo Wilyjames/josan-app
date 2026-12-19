@@ -83,7 +83,7 @@ describe("① le cycle, pur (kreislauf.js)", () => {
   it("un fait = une ligne : doublon de dossier retiré, escalade au même profil jointe ; lignes V1 inchangées", () => {
     const v1 = { typ: "glocke:x", signalName: "V1", funktion: "Glocke" };
     const z = { typ: "v2:s1", v2: true, dossierId: D, zustand: "neu", funktion: "ohne Ton · du handelst · bis Mi 16.12., 6 Uhr · neu · Dossier im Wochenplan V2" };
-    const out = kreislaufZeilen([v1, z, { ...z, typ: "v2:s1b" }, { typ: "v2:s1:eskalation", v2: true, funktion: "Eskalation" }], { profil: "chefin" });
+    const out = kreislaufZeilen([v1, z, { ...z, typ: "v2:s1-b" }, { typ: "v2:s1:eskalation", v2: true, funktion: "Eskalation" }], { profil: "chefin" });
     expect(out).toHaveLength(2);
     expect(out[0]).toBe(v1);
     expect(out[1].funktion).toBe("ohne Ton · du handelst · bis Mi 16.12., 6 Uhr · nicht gelesen · Übernommen: offen · Ausgeführt: offen · Ergebnis geprüft: offen · Dossier im Wochenplan V2 · Eskalation an dich");
