@@ -94,7 +94,10 @@ describe("droits, noms, vie privée", () => {
     expect(lesenInnenBaustelle(Q, { ...OPT, profil: "material" }).verweigert).toBeUndefined();
     const m = lesenInnenBaustelle(Q, { ...OPT, profil: "mitarbeiter", selbst: "m1" });
     expect(m.verweigert).toBeUndefined();
-    expect(m.objekte.schichten[1].mitarbeiter[0].anzeige).toBe("Du");
+    // F43 B2 : un Mitarbeiter ne voit que SES Schichten, et lui seul (« Du ») — ni collègue, ni absence d'autrui
+    expect(m.objekte.schichten.length).toBeGreaterThan(0);
+    expect(m.objekte.schichten.flatMap((x) => x.mitarbeiter)).toEqual(m.objekte.schichten.map(() => ({ anzeige: "Du" })));
+    expect(m.stand.zahlen.mitarbeiter).toBe(1);
     expect(lesenInnenBaustelle(Q, { ...OPT, ziel: "b2", profil: "mitarbeiter", selbst: "m1" })).toMatchObject({ verweigert: true });
     expect(lesenInnenBaustelle(Q, { ...OPT, profil: "mitarbeiter" })).toMatchObject({ verweigert: true });
     expect(lesenInnenBaustelle(Q, { ...OPT, profil: "gast" })).toMatchObject({ verweigert: true });
@@ -108,7 +111,7 @@ describe("droits, noms, vie privée", () => {
     }
     expect(lesenInnenBaustelle(Q, { ...OPT, profil: "qm" }).namen).toEqual({ "mitarbeiter:m1": "Anna Muster", "mitarbeiter:m2": "Bert Beispiel" });
     const m = lesenInnenBaustelle(Q, { ...OPT, profil: "mitarbeiter", selbst: "m1", namen: true });
-    expect(m.objekte.schichten[1].mitarbeiter.map((x) => x.anzeige)).toEqual(["Du", "Mitarbeiter 2"]);
+    expect(m.objekte.schichten.flatMap((x) => x.mitarbeiter.map((y) => y.anzeige))).not.toContain("Mitarbeiter 2");   // F43 B2 : aucun collègue
     expect(JSON.stringify(m)).not.toMatch(/Anna|Bert|Muster|Beispiel/);
   });
   it("aucun motif, prix, montant, ville de MA, champ inconnu", () => {

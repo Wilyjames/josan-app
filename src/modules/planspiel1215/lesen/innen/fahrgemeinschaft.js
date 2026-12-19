@@ -19,7 +19,7 @@ import {
   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, innenSchluessel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
-import { kwGrenzen, kwVon, inKw } from "./kw.js";
+import { kwGrenzen, kwVon, inKw, standKw } from "./kw.js";
 
 export const DOMAENE = "fahrgemeinschaft";
 export const INNEN_FAHRGEMEINSCHAFT_SCHALTER = "planspiel:innen_fahrgemeinschaft_1218";   // littérale : scripts/messung-schalter-manifest.mjs la lit
@@ -40,12 +40,13 @@ const PROBLEM_TEXT = Object.freeze({ sonstiges: "Problem", adresse_pruefen: "Tre
 const STATUS = Object.freeze(["Vorschlag", "Bestätigt", "Abgelehnt", "Änderung erforderlich", "Problem", "Beendet"]);
 const stat = (s) => (STATUS.includes(txt(s)) ? txt(s) : txt(s) || NICHT_GELESEN);
 
-export function lesenInnenFahrgemeinschaft(quellen = {}, { profil = null, heute = null, rechte = null, namen = null, selbst = null } = {}) {
+export function lesenInnenFahrgemeinschaft(quellen = {}, { profil = null, heute = null, kw = null, rechte = null, namen = null, selbst = null } = {}) {
   void namen;   // la règle des noms est namenRegel
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
   const tag = isoTag(heute) || null;
-  const g = tag ? kwGrenzen(kwVon(tag)) : null;
+  // la KW du curseur de la ville (opt.kw, « 2026-W51 ») ; sans elle, celle du jour
+  const g = kw || tag ? kwGrenzen(kw || kwVon(tag)) : null;
   const nichtGelesen = [];
   const lies = (k) => (Array.isArray(q[k]) && !istFehler(q[k]) ? q[k].filter(istObj) : null);
   const FG = lies("fahrgemeinschaften"), VS = lies("vorschlaege"), PR = lies("probleme");
@@ -106,7 +107,7 @@ export function lesenInnenFahrgemeinschaft(quellen = {}, { profil = null, heute 
   const objVon = (aid) => imAblauf.get(aid);
   const aus = {
     domaene: DOMAENE, titel: "Fahrgemeinschaft",
-    stand: standBauen(q, QUELLEN, tag),
+    stand: standKw(standBauen(q, QUELLEN, tag), g),
     objekte: objekte.sort(nachId),
     links: links.sort(nachLink),
     ablaeufe: ablaeufeBauen(kat, objVon),

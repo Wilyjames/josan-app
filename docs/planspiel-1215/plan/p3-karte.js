@@ -309,6 +309,10 @@
   }
 
   // ---------- les grands bâtiments : un lieu réel chacun ----------
+  // A62 (VISUEL 1219, TERRAIN : « un clic sur un bâtiment ouvre le VOISIN ») : la zone de clic d'un lieu suit son dessin isométrique
+  // (le prisme : base en losange, toit en losange) au lieu du rectangle qui l'entourait — ses coins couvraient les bâtiments voisins,
+  // et le dernier dessiné prenait le clic. Marge de 6 unités tout autour.
+  const trefferOrt = (o) => { const m = 6, x = o.x, y = o.y, aa = o.aa, hh = o.hh; return `<polygon class="treffer" points="${[[x - aa - m, y], [x, y + aa / 2 + m], [x + aa + m, y], [x + aa + m, y - hh], [x, y - hh - aa / 2 - m], [x - aa - m, y - hh]].map(([u, v]) => `${f1(u)},${f1(v)}`).join(" ")}"/>`; };
   const ringe = (o) => `<ellipse cx="${o.x}" cy="${o.y}" rx="${f1(o.aa * 1.75)}" ry="${f1(o.aa * 0.875)}" fill="none" stroke="${o.farbe}" stroke-opacity=".22" stroke-width="1.5"/><ellipse cx="${o.x}" cy="${o.y}" rx="${f1(o.aa * 1.28)}" ry="${f1(o.aa * 0.64)}" fill="${o.farbe}" fill-opacity=".10" stroke="${o.farbe}" stroke-opacity=".5" stroke-width="1.5"/><ellipse cx="${o.x + 4}" cy="${o.y + 3}" rx="${f1(o.aa * 1.2)}" ry="${f1(o.aa * 0.6)}" fill="#02080D" fill-opacity=".45"/>`;
   function turmStr(o) {
     const x = o.x, y = o.y, h = o.hh, aa = 24, x2 = x + 50, y2 = y + 16, h2 = 150, a2 = 18;
@@ -361,7 +365,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     else if (o.art === "aussen") s = stoerStr(o);
     else if (o.art === "boden") s = hallStr(o);
     else if (o.art === "sammel") s = `<circle cx="${o.x}" cy="${o.y}" r="12" fill="#0A1B27" stroke="${MINT}" stroke-width="2"/><text x="${o.x}" y="${o.y + 4.6}" text-anchor="middle" font-size="13" class="chip-n">8</text>`;
-    g.innerHTML = `${s}<rect class="treffer" x="${f1(o.x - o.aa - 6)}" y="${f1(o.y - o.hh - 8)}" width="${o.aa * 2 + 12}" height="${f1(o.hh + o.aa / 2 + 16)}"/>`;
+    g.innerHTML = `${s}${trefferOrt(o)}`;
     if (o.art === "baustelle" && appBau(o) === false) g.style.display = "none";
     bereitOrt.set(id, [g]);
   }
@@ -419,11 +423,12 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   // Son nom revient dès qu'on approche, qu'on la choisit, ou qu'elle porte un état.
   const RANG = { turm: 1, bahnhof: 3, organ: 4, mensch: 5, kanal: 5, baustelle: 5, profil: 6 };
   const rangVon = (id) => (gewaehlt === id || ZWANG.has(id) || PZEILE.has(id) || ZST.has(id) || MARKEN.has(id) ? 0 : id === "prof.mitarbeiter" ? 2 : RANG[ORT[id].art] || 7);
+  const LUFT = 3;
   function entzerren() {
     entzerrNoetig = false; const vor = new Set(KNAPP), vorWeg = new Set(WEG); KNAPP.clear(); WEG.clear();
     // O11 : dans l'app, la scène est plus basse que la page validée — la caméra d'ouverture tombe au niveau « b » ; l'écart y joue aussi
     if (LOD === "a" || LOD === "0" || svg.closest(".pl-in-app")) { const L = [...CHIP.entries()].filter(([, c]) => c.wv > 0).sort((p, q) => rangVon(p[0]) - rangVon(q[0]) || ORT[p[0]].y - ORT[q[0]].y), gesetzt = [];
-      const box = (c, w, h, x0, y0) => ({ l: c.ax + x0 * SKAL, r: c.ax + (x0 + w) * SKAL, o: c.ay + y0 * SKAL, u: c.ay + (y0 + h) * SKAL }), trifft = (a) => gesetzt.some((b) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > 2 && Math.min(a.u, b.u) - Math.max(a.o, b.o) > 2);
+      const box = (c, w, h, x0, y0) => ({ l: c.ax + x0 * SKAL, r: c.ax + (x0 + w) * SKAL, o: c.ay + y0 * SKAL, u: c.ay + (y0 + h) * SKAL }), trifft = (a) => gesetzt.some((b) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > -LUFT && Math.min(a.u, b.u) - Math.max(a.o, b.o) > -LUFT);   // VISUEL 1219 : LUFT (3) d'écart entre deux étiquettes — la largeur du texte est estimée, deux étiquettes « juste jointives » se recouvraient de quelques px
       // dans l'app (O11) : seules l'étiquette choisie et les forcées gardent leur priorité ; une étiquette qui touche encore une autre
       //  une fois repliée se retire de la vue d'ensemble (WEG) — elle revient dès qu'on approche ou qu'on la choisit
       const app = !!svg.closest(".pl-in-app"), rang = (id) => (app ? (gewaehlt === id || ZWANG.has(id) ? 0 : id === "prof.mitarbeiter" ? 2 : RANG[ORT[id].art] || 7) : rangVon(id));
@@ -455,9 +460,9 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     chipsMalen(); kreisBauen();
   }
   // après un réglage : les gares, la voie et les étiquettes disent le nouvel état
-  function neuZeichnen() { bauPruefen(); for (let n = 1; n <= 7; n += 1) { const id = `g${n}`, g = bereitOrt.get(id)[0], o = ORT[id]; g.innerHTML = `${bahnhofStr(o)}<rect class="treffer" x="${f1(o.x - o.aa - 6)}" y="${f1(o.y - o.hh - 8)}" width="${o.aa * 2 + 12}" height="${f1(o.hh + o.aa / 2 + 16)}"/>`; CHIP.get(id).stiel.setAttribute("stroke", o.zf); }
+  function neuZeichnen() { bauPruefen(); for (let n = 1; n <= 7; n += 1) { const id = `g${n}`, g = bereitOrt.get(id)[0], o = ORT[id]; g.innerHTML = `${bahnhofStr(o)}${trefferOrt(o)}`; CHIP.get(id).stiel.setAttribute("stroke", o.zf); }
     // HOTFIX 16.12 : les chantiers suivent les projets lus (un chantier par vrai projet, aucun sinon)
-    for (const id of ["bs.A", "bs.B", "bs.C"]) { const b = bereitOrt.get(id), o = ORT[id]; if (!b || !o) continue; const an = appBau(o); b[0].style.display = an === false ? "none" : ""; { const P = PL.appProjekte ? PL.appProjekte() : null, pr = P ? P["ABC".indexOf(id.slice(3))] : null; if (pr) b[0].setAttribute("aria-label", `Projekt der Woche: ${pr.name}`); } if (an !== false) b[0].innerHTML = `${bauStr(o)}<rect class="treffer" x="${f1(o.x - o.aa - 6)}" y="${f1(o.y - o.hh - 8)}" width="${o.aa * 2 + 12}" height="${f1(o.hh + o.aa / 2 + 16)}"/>`; }
+    for (const id of ["bs.A", "bs.B", "bs.C"]) { const b = bereitOrt.get(id), o = ORT[id]; if (!b || !o) continue; const an = appBau(o); b[0].style.display = an === false ? "none" : ""; { const P = PL.appProjekte ? PL.appProjekte() : null, pr = P ? P["ABC".indexOf(id.slice(3))] : null; if (pr) b[0].setAttribute("aria-label", `Projekt der Woche: ${pr.name}`); } if (an !== false) b[0].innerHTML = `${bauStr(o)}${trefferOrt(o)}`; }
     if (BAU_AN) bauMalen();   // BAUSTELLEN 1218
     wegMalen(); chipsMalen(); kreisBauen(); }
   // BAUSTELLEN 1218 : le quartier se pose UNE fois, à la première lecture clé AN (avant : la ville d'hier) — mêmes étapes qu'à la
@@ -557,6 +562,48 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   // ---------- les maisons : laquelle est sous le doigt ----------
   function zelleBei(cx, cy) { const w = zuWelt(cx, cy), [gi, gj] = gitter(w.x, w.y); let best = null; for (let di = -1; di <= 6; di += 1) for (let dj = -1; dj <= 6; dj += 1) { const z = ZMAP.get(zkey(Math.floor(gi) + di, Math.floor(gj) + dj)); if (!z) continue; const fa = a * 0.8, dx = Math.abs(w.x - z.x); if (dx <= fa && w.y <= z.y + fa / 2 - dx / 2 && w.y >= z.y - z.h - fa / 2 && (!best || z.i + z.j > best.i + best.j)) best = z; } return best; }
   function hausUmriss(z, cls) { const fa = a * (0.7 + hash(z.i, z.j, 2) * 0.12), fb = fa / 2, { x, y, h } = z; return el("path", { d: `M${f1(x - fa)} ${y}L${x} ${f1(y + fb)}L${f1(x + fa)} ${y}V${y - h}L${x} ${f1(y - fb - h)}L${f1(x - fa)} ${y - h}ZM${f1(x - fa)} ${y - h}L${x} ${f1(y + fb - h)}L${f1(x + fa)} ${y - h}M${x} ${f1(y + fb - h)}V${f1(y + fb)}`, class: `haus-umriss ${cls}` }, gHaus); }
+  // KLICKZONEN 1219 (PLANSPIEL-2, ordre COORD : « chaque élément ouvre son intérieur ») — seulement quand la couche des intérieurs est
+  // posée (PL_APP.innen, clé des intérieurs AN) ; sinon la résolution d'hier, à l'octet. 87 maisons n'étaient jamais atteignables : la
+  // zone de clic d'une place (son rectangle .treffer, plus large que son dessin) ou la boîte approchée d'une maison voisine les couvrait.
+  // Règle, sans rien changer au dessin : un point sur le DESSIN d'une place → la place ; sinon un point dans la FORME EXACTE d'une
+  // maison (l'hexagone dessiné, hausUmriss) → la maison de devant ; sinon la marge de la place → la place ; sinon zelleBei d'hier.
+  // Avant tout cela, le CŒUR d'une maison (un disque autour du milieu de son corps, 0,35 × sa demi-largeur ; deux cœurs : le plus
+  // proche) est à elle : une maison cachée par une place ou par la maison de devant s'ouvre quand même, et le contour de survol
+  // (hausUmriss, au-dessus de tout) montre laquelle avant le clic. Deux places l'une sur l'autre : la plus petite (aire de son
+  // rectangle de clic) gagne — la grande garde tout le reste de sa surface.
+  const klickNeu = () => !!(window.PL_APP && window.PL_APP.innen);
+  function zelleExakt(cx, cy) { const w = zuWelt(cx, cy), [gi, gj] = gitter(w.x, w.y); let best = null; for (let di = -1; di <= 6; di += 1) for (let dj = -1; dj <= 6; dj += 1) { const z = ZMAP.get(zkey(Math.floor(gi) + di, Math.floor(gj) + dj)); if (!z) continue; const fa = a * (0.7 + hash(z.i, z.j, 2) * 0.12), dx = Math.abs(w.x - z.x); if (dx <= fa && w.y <= z.y + fa / 2 - dx / 2 && w.y >= z.y - z.h - fa / 2 + dx / 2 && (!best || z.i + z.j > best.i + best.j)) best = z; } return best; }
+  function hausKern(cx, cy) { const w = zuWelt(cx, cy), [gi, gj] = gitter(w.x, w.y); let best = null, bd = Infinity; for (let di = -2; di <= 7; di += 1) for (let dj = -2; dj <= 7; dj += 1) { const z = ZMAP.get(zkey(Math.floor(gi) + di, Math.floor(gj) + dj)); if (!z) continue; const fa = a * (0.7 + hash(z.i, z.j, 2) * 0.12), d = Math.hypot(w.x - z.x, w.y - (z.y - z.h / 2)); if (d <= fa * 0.35 && d < bd) { best = z; bd = d; } } return best; }
+  // le dessin exact de la place (le navigateur teste la forme réelle de chaque tracé ; le rectangle .treffer n'en fait pas partie)
+  function aufDemBild(o, cx, cy) { const L = document.elementsFromPoint ? document.elementsFromPoint(cx, cy) : []; for (const k of L) { if (k === o || !o.contains(k)) continue; if (k.classList && k.classList.contains("treffer")) continue; return true; } return false; }
+  // A62 (VISUEL 1219) : dans l'app, le corps PEINT prend le clic (plan-app.css). Un clic où rien n'est peint et où aucune maison
+  // n'est dessinée : repli sur la zone .treffer qui contient le point — la plus petite gagne (le pont posé sur le canal). Hors app : inchangé.
+  const genauer = (cx, cy, o) => { if (o || !svg.closest(".pl-in-app")) return o; let best = null, fl = Infinity;
+    for (const t of svg.querySelectorAll("g.o:not(.chip) > .treffer")) { const g = t.parentNode; if (!g.dataset.o || g.style.display === "none") continue;
+      let drin = false, f = Infinity; try { const m = t.getScreenCTM(); if (!m) continue; const p = svg.createSVGPoint(); p.x = cx; p.y = cy; drin = t.isPointInFill(p.matrixTransform(m.inverse())); if (drin) { const bb = t.getBBox(); f = bb.width * bb.height; } } catch (er) { drin = false; }
+      if (drin && f < fl) { fl = f; best = g; } }
+    return best; };
+  // → { o } (une place) | { z } (une maison) | {} ; `ziel` = l'élément sous le pointeur
+  function aufloesen(ziel, cx, cy) {
+    const o = ziel && ziel.closest ? ziel.closest(".o") : null;
+    if (!klickNeu()) {   // AUS : l'ordre A62 de PLANSPIEL-3, à l'octet — le lieu PEINT, sinon la maison (zelleBei), sinon le repli .treffer (seulement dans le vide)
+      if (o) return { o };
+      const zb = zelleBei(cx, cy); if (zb) return { z: zb };
+      const g = genauer(cx, cy, null); return g ? { o: g } : {};
+    }
+    const k = hausKern(cx, cy);
+    if (k) return { z: k };
+    const P = []; for (const e of document.elementsFromPoint ? document.elementsFromPoint(cx, cy) : []) { const q = e.closest && e.closest(".o"); if (q && svg.contains(q) && !P.includes(q)) P.push(q); }
+    if (P.length > 1) { const flaeche = (q) => { const t = q.querySelector(".treffer"), b = (t || q).getBoundingClientRect(); return b.width * b.height; }; return { o: P.reduce((m, q) => (flaeche(q) < flaeche(m) ? q : m)) }; }
+    if (o && aufDemBild(o, cx, cy)) return { o };
+    const z = zelleExakt(cx, cy);
+    if (z) return { z };
+    if (o) return { o };
+    // AN : les maisons sont déjà traitées par leur forme EXACTE (cœur, hexagone) ; zelleBei n'ajoute que sa boîte approchée, qui
+    // déborde de la maison — le repli .treffer (A62) passe donc avant elle (sinon une place posée sur sa maison, bau.*, est volée).
+    const g = genauer(cx, cy, null); if (g) return { o: g };
+    const zb = zelleBei(cx, cy); return zb ? { z: zb } : {};
+  }
   let ueberHaus = null;
   function hausUeber(z) { if (z === ueberHaus) return; ueberHaus = z; gHaus.querySelectorAll(".ueber").forEach((n) => n.remove()); if (z) hausUmriss(z, "ueber"); }
 
@@ -565,11 +612,11 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const Z = new Map(); let start = null, weit = false, pinch = null;
     svg.addEventListener("wheel", (e) => { e.preventDefault(); zoomAn(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.0016))); }, { passive: false });
     svg.addEventListener("pointerdown", (e) => { Z.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { svg.setPointerCapture(e.pointerId); } catch (er) { /* */ } if (Z.size === 1) { start = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, ziel: e.target }; weit = false; } else if (Z.size === 2) { const [p, q] = [...Z.values()]; pinch = { d: Math.hypot(p.x - q.x, p.y - q.y), k: cam.k }; weit = true; } ziel = null; });
-    svg.addEventListener("pointermove", (e) => { if (!Z.has(e.pointerId)) { const o = e.target.closest && e.target.closest(".o"), z = o || e.pointerType !== "mouse" ? null : zelleBei(e.clientX, e.clientY); hausUeber(z); svg.classList.toggle("auf-haus", !!z); ruf("ueber", o ? o.dataset.o : null, e, z); return; } Z.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    svg.addEventListener("pointermove", (e) => { if (!Z.has(e.pointerId)) { let o, z; if (klickNeu()) { const r = e.pointerType !== "mouse" ? { o: e.target.closest && e.target.closest(".o") } : aufloesen(e.target, e.clientX, e.clientY); o = r.o || null; z = r.z || null; } else { o = e.target.closest && e.target.closest(".o"); z = o || e.pointerType !== "mouse" ? null : zelleBei(e.clientX, e.clientY); } hausUeber(z); svg.classList.toggle("auf-haus", !!z); ruf("ueber", o ? o.dataset.o : null, e, z); return; } Z.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (Z.size === 2 && pinch) { const [p, q] = [...Z.values()], d = Math.hypot(p.x - q.x, p.y - q.y); zoomAn((p.x + q.x) / 2, (p.y + q.y) / 2, (pinch.k * (d / pinch.d)) / cam.k); return; }
       if (start && Z.size === 1) { const dx = e.clientX - start.x, dy = e.clientY - start.y; if (!weit && Math.hypot(dx, dy) > 6) { weit = true; rahmenArt = null; svg.classList.add("zieht"); hausUeber(null); } if (weit) { cam = grenzen({ x: start.cx - dx / cam.k, y: start.cy - dy / cam.k, k: cam.k }); setzen(); } } });
     const ende = (e) => { const war = Z.has(e.pointerId); Z.delete(e.pointerId); if (Z.size < 2) pinch = null; svg.classList.remove("zieht");
-      if (war && start && !weit && Z.size === 0) { const o = start.ziel.closest && start.ziel.closest(".o"); if (o) ruf("klick", o.dataset.o, e); else { const z = zelleBei(e.clientX, e.clientY); if (z) ruf("haus", z, e); else ruf("leer", e); } }
+      if (war && start && !weit && Z.size === 0) { const { o, z } = aufloesen(start.ziel, e.clientX, e.clientY); if (o) ruf("klick", o.dataset.o, e); else if (z) ruf("haus", z, e); else ruf("leer", e); }   // A62 (PLANSPIEL-3) × KLICKZONEN (PLANSPIEL-2) : aufloesen
       if (Z.size === 0) start = null; else { const r = [...Z.values()][0]; start = { x: r.x, y: r.y, cx: cam.x, cy: cam.y, ziel: svg }; weit = true; } };
     svg.addEventListener("pointerup", ende); svg.addEventListener("pointercancel", ende); svg.addEventListener("pointerleave", () => { hausUeber(null); ruf("ueber", null); });
     svg.addEventListener("dblclick", (e) => { if (!(e.target.closest && e.target.closest(".o"))) zoomAn(e.clientX, e.clientY, 1.7); });

@@ -6567,13 +6567,11 @@
    "ziel": "ort.fenster"
   },
   "ort.kanal": {
-   "domaene": "kommunikation",
-   "datei": "lesen/innen/kommunikation.js",
-   "leser": "lesenInnenKommunikation",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
    "anker": "objekte",
-   "filter": {
-    "art": "faden"
-   }
+   "hinweis": "Lage: die Signale der Woche"
   },
   "ort.umsetzung": {
    "domaene": "zwilling",

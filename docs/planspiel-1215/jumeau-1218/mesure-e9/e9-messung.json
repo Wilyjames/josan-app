@@ -1,0 +1,316 @@
+{
+ "modus": "trocken (vite local, données inventées)",
+ "am": "2026-12-18T22:17:48.935Z",
+ "n": 10,
+ "A": {
+  "n": 10,
+  "verloren": 0,
+  "medianMs": 2026,
+  "p90Ms": 2033,
+  "maxMs": 2034,
+  "werteMs": [
+   2020,
+   2027,
+   2030,
+   2023,
+   2024,
+   2034,
+   2030,
+   2026,
+   2033,
+   2020
+  ],
+  "ziel": "≤ 5000 ms (visé 3–5 s ; plus court = mieux)",
+  "ok": true
+ },
+ "BStadt": {
+  "je": {
+   "baustelle": {
+    "element": "bau.b339ff8d",
+    "medianMs": 173,
+    "maxMs": 176
+   },
+   "org.gedaechtnis": {
+    "element": "org.gedaechtnis",
+    "medianMs": 124,
+    "maxMs": 173
+   },
+   "org.vorschlag": {
+    "element": "org.vorschlag",
+    "medianMs": 182,
+    "maxMs": 194
+   },
+   "prof.chefin": {
+    "element": "prof.chefin",
+    "medianMs": 195,
+    "maxMs": 225
+   },
+   "org.voraus": {
+    "element": "org.voraus",
+    "medianMs": 137,
+    "maxMs": 145
+   },
+   "org.sim": {
+    "element": "org.sim",
+    "medianMs": 193,
+    "maxMs": 193
+   },
+   "zw.tuerme": {
+    "element": "zw.tuerme",
+    "medianMs": 275,
+    "maxMs": 282
+   },
+   "org.sinne": {
+    "element": "org.sinne",
+    "medianMs": 252,
+    "maxMs": 278
+   },
+   "org.haende": {
+    "element": "org.haende",
+    "medianMs": 271,
+    "maxMs": 273
+   },
+   "org.stimme": {
+    "element": "org.stimme",
+    "medianMs": 118,
+    "maxMs": 124
+   },
+   "prof.projektmanager": {
+    "element": "prof.projektmanager",
+    "medianMs": 187,
+    "maxMs": 196
+   },
+   "prof.statistiker": {
+    "element": "prof.statistiker",
+    "medianMs": 169,
+    "maxMs": 195
+   },
+   "prof.qm": {
+    "element": "prof.qm",
+    "medianMs": 180,
+    "maxMs": 208
+   },
+   "prof.material": {
+    "element": "prof.material",
+    "medianMs": 154,
+    "maxMs": 191
+   },
+   "prof.verwaltung": {
+    "element": "prof.verwaltung",
+    "medianMs": 187,
+    "maxMs": 198
+   },
+   "prof.unterkunft": {
+    "element": "prof.unterkunft",
+    "medianMs": 177,
+    "maxMs": 185
+   },
+   "bed.gleis": {
+    "element": "bed.gleis",
+    "medianMs": 173,
+    "maxMs": 191
+   },
+   "g1": {
+    "element": "g1",
+    "medianMs": 118,
+    "maxMs": 198
+   },
+   "g7": {
+    "element": "g7",
+    "medianMs": 113,
+    "maxMs": 190
+   },
+   "prof.fahrgemeinschaft": {
+    "element": "prof.fahrgemeinschaft",
+    "medianMs": 196,
+    "maxMs": 197
+   },
+   "prof.master": {
+    "element": "prof.master",
+    "medianMs": 235,
+    "maxMs": 239
+   },
+   "bed.person_regel": {
+    "element": "bed.person_regel",
+    "medianMs": 136,
+    "maxMs": 158
+   },
+   "bed.unterkunft": {
+    "element": "bed.unterkunft",
+    "medianMs": 152,
+    "maxMs": 154
+   },
+   "prof.fuhrpark": {
+    "element": "prof.fuhrpark",
+    "medianMs": 198,
+    "maxMs": 222
+   },
+   "prof.kraftstoff": {
+    "element": "prof.kraftstoff",
+    "medianMs": 161,
+    "maxMs": 176
+   },
+   "ort.kanal": {
+    "element": "ort.kanal",
+    "medianMs": 121,
+    "maxMs": 173
+   },
+   "bed.einweisung": {
+    "element": "bed.einweisung",
+    "medianMs": 165,
+    "maxMs": 184
+   },
+   "bed.material": {
+    "element": "bed.material",
+    "medianMs": 180,
+    "maxMs": 226
+   },
+   "g2": {
+    "element": "g2",
+    "medianMs": 185,
+    "maxMs": 190
+   },
+   "g6": {
+    "element": "g6",
+    "medianMs": 115,
+    "maxMs": 165
+   },
+   "bed.fahrzeug": {
+    "element": "bed.fahrzeug",
+    "medianMs": 112,
+    "maxMs": 119
+   },
+   "bed.kraftstoff": {
+    "element": "bed.kraftstoff",
+    "medianMs": 113,
+    "maxMs": 123
+   },
+   "bed.fahrt": {
+    "element": "bed.fahrt",
+    "medianMs": 144,
+    "maxMs": 157
+   },
+   "prof.mitarbeiter": {
+    "element": "prof.mitarbeiter",
+    "medianMs": 198,
+    "maxMs": 202
+   },
+   "prof.teamleiter": {
+    "element": "prof.teamleiter",
+    "medianMs": 162,
+    "maxMs": 212
+   },
+   "g3": {
+    "element": "g3",
+    "medianMs": 281,
+    "maxMs": 289
+   },
+   "g5": {
+    "element": "g5",
+    "medianMs": 128,
+    "maxMs": 229
+   },
+   "prof.einsatzleiter": {
+    "element": "prof.einsatzleiter",
+    "medianMs": 201,
+    "maxMs": 221
+   },
+   "prof.lnb": {
+    "element": "prof.lnb",
+    "medianMs": 163,
+    "maxMs": 210
+   },
+   "baustellen (Übersicht)": {
+    "element": "bs.A",
+    "medianMs": 172,
+    "maxMs": 199
+   },
+   "g4": {
+    "element": "g4",
+    "medianMs": 134,
+    "maxMs": 214
+   },
+   "rk.stoerung": {
+    "element": "rk.stoerung",
+    "medianMs": 231,
+    "maxMs": 250
+   },
+   "netz": {
+    "element": "netz",
+    "medianMs": 172,
+    "maxMs": 260
+   },
+   "kat": {
+    "element": "kat",
+    "medianMs": 125,
+    "maxMs": 134
+   },
+   "ort.fenster": {
+    "element": "ort.fenster",
+    "medianMs": 208,
+    "maxMs": 230
+   },
+   "ort.zeit": {
+    "element": "ort.zeit",
+    "medianMs": 107,
+    "maxMs": 119
+   },
+   "ort.umsetzung": {
+    "element": "ort.umsetzung",
+    "medianMs": 220,
+    "maxMs": 279
+   }
+  },
+  "maxMs": 289,
+  "ziel": "≤ 1500 ms",
+  "ok": true
+ },
+ "B": {
+  "je": {
+   "baustelle": {
+    "medianMs": 45,
+    "maxMs": 46
+   },
+   "baustellen": {
+    "medianMs": 45,
+    "maxMs": 46
+   },
+   "mitarbeiter": {
+    "medianMs": 44,
+    "maxMs": 45
+   },
+   "wochenplan": {
+    "medianMs": 61,
+    "maxMs": 62
+   },
+   "profilChefin": {
+    "medianMs": 77,
+    "maxMs": 111
+   },
+   "profilEinsatzleiter": {
+    "medianMs": 63,
+    "maxMs": 79
+   }
+  },
+  "maxMs": 111,
+  "ziel": "≤ 1500 ms",
+  "ok": true
+ },
+ "C": {
+  "vorMb": 24.38,
+  "nachMb": 27,
+  "deltaMb": 2.62,
+  "ziel": "≤ 10 Mo",
+  "ok": true
+ },
+ "D": {
+  "fehler": 0,
+  "liste": [],
+  "ok": true
+ },
+ "E": {
+  "fremdeHosts": [],
+  "ok": true
+ },
+ "ok": true
+}

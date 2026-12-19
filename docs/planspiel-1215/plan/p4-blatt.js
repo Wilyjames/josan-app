@@ -177,6 +177,20 @@
 
   // ---------- 3 · Stellen ----------
   const stListe = (id) => { const o = PL.ORT.get(id); return o ? M.fuer(id) : []; };
+  // FIX TEXTE 1219 (clé fix:planspiel_texte_1219 ; AUS : la liste telle quelle, à l'octet) — audit 390 : jamais un nom interne dans
+  // « Einstellen » (« MA1 · Mein Stand (Zwilling MA) », « Regel 10 · Terrain », « mitarbeitergespraech »). Le code d'un Ablauf
+  // devient son nom allemand LU (PL_APP.lesen.ablaeufe) ; sans nom lu, la ligne n'est pas montrée.
+  const ST_CODE = (s) => /^[a-z0-9]+(?:[_-][a-z0-9]+)+$/.test(s) || (/^[a-z]{8,}$/.test(s) && /ae|oe|ue/.test(s));
+  const ablName = (code) => { try { const L = (window.PL_APP && window.PL_APP.lesen) || {}, e = [...((L.ablaeufe && L.ablaeufe.eintraege) || []), ...((L.signale && L.signale.eintraege) || [])].find((x) => x && (x.art === "ablauf" || x.art === "signal") && x.id === code), n = e && e.name ? String(e.name).trim() : ""; return n && !ST_CODE(n) ? n : null; } catch { return null; } };   // Ablauf ou Signal : le nom allemand LU
+  const stName = (n) => {
+    let t = String(n == null ? "" : n).trim().replace(/^[A-Z]{1,4}\d+[a-z]?\s*·\s*/, "").replace(/^Regel \d+\s*·\s*/, "");
+    t = t.replace(/\s*\(([^()]*)\)\s*$/, (m, innen) => (/Zwilling|Tiroir|Bande|raccord|[a-z][A-Z]|_|\.jsx?\b/.test(innen) ? "" : m));
+    const teile = t.split(/\s*·\s*/).map((x) => (ST_CODE(x) ? ablName(x) : x));
+    if (!t || teile.some((x) => !x)) return null;
+    t = teile.join(" · ");
+    return /^[A-Z][a-z]+[A-Z][A-Za-z]*$/.test(t) || t === "nicht gelesen" ? null : t;
+  };
+  const stLesbar = (l) => (l || []).map((e) => { const n = stName(e && (e.name != null ? e.name : e.n)); return n ? { ...e, name: n, n } : null; }).filter(Boolean);
   function regler(s) {
     const v = PROBE && PROBE.k === s.k ? PROBE.v : M.wert(s), ist = M.wert(s), offen = PROBE && PROBE.k === s.k, E = einst(), art = E ? E.art(s.k) : null, sperre = s.art === "sperre" || s.zu || art === "grau", np = s.prog === false, lesen = !sperre && (!M.darfStellen() || (art === "geste" && !E.darf(s.k)));
     let c = "";
@@ -293,7 +307,7 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
 <footer class="pl-blatt-f">${i.lohn || AB ? "" : `${knopf("Warum?", { spiel: `warum:${ID}` }, "leise")}${knopf("Verlauf", { spiel: `verlauf:${ID}` }, "leise")}${i.oeffnen ? `<span class="pl-app" title="In der App">${ic("ort.fenster", 15)} ${esc(PL.kurz(PL.klar(i.oeffnen.label), 40))}</span>` : ""}`}</footer>`;
     if (PL.sauber) PL.sauber(wurzel);   // dans l'app : les mots de la ville, avant toute lecture
     if (gleich) { const neu = wurzel.querySelector(".pl-blatt-i"); if (neu) neu.scrollTop = st; }
-    if (O5) window.PL_APP.einstellenMontieren(wurzel.querySelector(".pl-o5"), { id: ID, name: i.name, einstellungen: stListe(ID) });
+    if (O5) window.PL_APP.einstellenMontieren(wurzel.querySelector(".pl-o5"), PL.textFix && PL.textFix() ? { id: ID, name: i.name, einstellungen: stLesbar(stListe(ID)), textFix: true } : { id: ID, name: i.name, einstellungen: stListe(ID) });
     else if (window.PL_APP && typeof window.PL_APP.einstellenMontieren === "function") window.PL_APP.einstellenMontieren(null);
     if (AB && REITER === "stellen" && !O5) PL.app.textOhneZahl(wurzel.querySelector(".pl-blatt-i"));   // dans l'app : les réglages de la maquette sans quantité non lue
   }
