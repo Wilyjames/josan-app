@@ -93,3 +93,6 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 81 | b-a36-rueckgaengig (fiche vernetzung_rueckgaengig : Empfehlung an) | a7f4755872 | B | |
 | 82 | quellen-a39 (droit aux noms Planspiel = hatRecht ansicht.plan, clé fix:planspiel_namen_recht_1219) | 663250e52f | QUELLEN | |
 | 83 | quellen-a16-a20 (conclusions périmées invalidées ; détecteur de contradictions, clés fix:schluss_veraltet_1219 / fix:quellen_widerspruch_1219) | fd2eaef39e | QUELLEN | touche la garde zeit-audit13 du compte 2 (1 ligne) |
+| 84 | c2-f55-reste (ETAT-CIBLE chat_ereignis_1219, g6 SANS_AUCH 503600) + patch besoins/f55/01 (signale.js, zone planspiel1215) | 2fd7bb83ec | compte 2 → B | règle A37(2) / 14.15 |
+| 85 | c2-a17-geld (1 seul fait auftrag, clé concept:v2_auftrag_ein_fakt_1219) | 6aa6923afe | compte 2 → B | A17 |
+| 86 | POSE-N-DELTA-C2 ⑤ c2-168-appelant (fiche neuberechnen_1219) | 1e0c4e75f3 | compte 2 → B | règle A37(1) ; dans le delta c2 que B prend |
