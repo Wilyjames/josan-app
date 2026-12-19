@@ -31,6 +31,7 @@ import { maUnterkunftAm } from "../unterkunft/logic.js";
 import { notificationsRepository, notifKey } from "../notifications/repository.js";
 import { DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
 import { istPerson } from "./kette.js";
+import { maNurIdAn, nurMitId } from "../../lib/maNurId1219.js";   // I157 (19.12) : fix:ma_nur_id_1219, AUS = rien
 
 const fehlerText = (e) => String((e && e.message) || e || "Lesefehler");
 /** Lesung d'une requête TanStack : en cours → undefined (pas lue), échec → ok:false, sinon ok:true. */
@@ -88,6 +89,10 @@ export function wocheVon(weeks, heute) {
 
 const vorTagen = (heute, n) => { const d = new Date(heute + "T12:00:00"); d.setDate(d.getDate() - n); return isoDay(d); };
 
+/** I157 (fix:ma_nur_id_1219) : « est-ce moi ? » pour la vue. MA + clé AN : le maId seul (une donnée sans maId n'est jamais à moi) ;
+ *  sinon `istPerson` (kette.js) tel quel. Pur. */
+export const ichVon = ({ buero = false, maId = "", name = "" } = {}) => (id, n) => (!buero && maNurIdAn() ? nurMitId(id, maId) : istPerson(id, n, { id: maId, name }));
+
 /**
  *  Toutes les sources d'UN Mitarbeiter.
  *  @param {{ sicht: "ma"|"buero", ma: {id, name, email?}, daten: {weeks, stammdaten}, konten?: Array|null, jetzt?: Date }} p
@@ -101,6 +106,8 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
   const maId = clean(ma && ma.id), name = clean(ma && ma.name);
   const heute = (jetzt && isoDay(jetzt)) || heuteIso();
   const buero = sicht === "buero";
+  // I157 (fix:ma_nur_id_1219, AUS = istPerson tel quel) : vue MA, AN — une case / un Antrag sans maId n'est jamais à moi (plus de repli au nom).
+  const ich = ichVon({ buero, maId, name });
   const weeks = daten && Array.isArray(daten.weeks) ? daten.weeks : null;
   const woche = useMemo(() => wocheVon(weeks, heute), [weeks, heute]);
 
@@ -149,14 +156,14 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
   return useMemo(() => {
     const q = {};
     const jetztD = jetzt || new Date();
-    const meinAntrag = (a) => a && (istPerson(a.maId || a.mitarbeiterId, a.name, { id: maId, name }));
+    const meinAntrag = (a) => a && ich(a.maId || a.mitarbeiterId, a.name);
     // ---- Schichten
     if (!weeks) q.schichten = nein("Plan nicht geladen");
     else if (!woche) q.schichten = { ok: true, daten: { faellige: [], geaenderte: [], abgelehnte: [], bestaetigt: 0 } };
     else if (best.laedt) q.schichten = undefined;
     else {
       const zuE = (e) => ({ id: e.id, datum: isoDay(dayDate(woche.monday, e.tag)), baustelle: e.baustelle });
-      const eigene = weekEinsaetze(woche).filter((e) => istPerson(e.maId, e.name, { id: maId, name }));
+      const eigene = weekEinsaetze(woche).filter((e) => ich(e.maId, e.name));
       q.schichten = { ok: true, daten: {
         faellige: (best.faellige || []).map(zuE), geaenderte: (best.geaenderte || []).map(zuE), abgelehnte: (best.abgelehnte || []).map(zuE),
         bestaetigt: eigene.filter((e) => (best.statusVon(e) || {}).st === "bestaetigt").length } };
@@ -173,7 +180,7 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
       const ab = vorTagen(heute, 14);
       const ohneIst = [];
       for (const w of weeks) for (const e of weekEinsaetze(w)) {
-        if (!istPerson(e.maId, e.name, { id: maId, name }) || !(e.wirk ? e.wirk.zaehlt : true)) continue;
+        if (!ich(e.maId, e.name) || !(e.wirk ? e.wirk.zaehlt : true)) continue;
         const datum = isoDay(dayDate(w.monday, e.tag));
         if (!datum || datum < ab || datum >= heute) continue;
         if (!ist.daten || !ist.daten[e.id]) ohneIst.push({ id: e.id, datum, baustelle: e.baustelle });
@@ -214,7 +221,7 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
     q.material = ausQuery(matQ, (d) => {
       const inv = (d && d.inventar) || [], bw = (d && d.bewegungen) || [];
       return { halte: meinMaterialOhneUnterwegs(inv, bw, name, maId), uebergaben: offeneUebergaben(bw, maId, name),
-        verluste: bw.filter((b) => b && (b.typ === "verlust" || b.typ === "schaden") && (istPerson(b.empfaengerId, b.empfaenger, { id: maId, name }) || istPerson(b.werId, b.wer, { id: maId, name })))
+        verluste: bw.filter((b) => b && (b.typ === "verlust" || b.typ === "schaden") && (ich(b.empfaengerId, b.empfaenger) || ich(b.werId, b.wer)))
           .map((b) => ({ id: b.id, typ: b.typ, artikel: b.artikelName || b.artikel || "", datum: b.datum || b.ts, abzug: b.abzug ? { status: b.abzug.status, betrag: b.abzug.betrag } : null })) };
     });
     // ---- Unterkunft (la Belegung du jour, comme l'Einsatztabelle la pose ; la Kaution du contrat, au bureau)

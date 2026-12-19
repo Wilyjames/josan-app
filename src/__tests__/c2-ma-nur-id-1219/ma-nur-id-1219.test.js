@@ -13,6 +13,7 @@ import { wissenStellen } from "../../lib/assistent/wissen/stellen.js";
 import { MA_NUR_ID_SCHALTER, maNurIdAn, nurMitId, nurMeine } from "../../lib/maNurId1219.js";
 import { heuteSchichten, ohneHomonymSchichten } from "../../modules/maHeute/logic.js";
 import { naechsteSchichtenVon } from "../../lib/homonymRestMaId.js";
+import { ichVon } from "../../modules/zwillingMa/quellen.js";
 
 const C2_JOSAN = ["josan:wissen_voll_1213", "josan:wissen_kette_1213", "josan:katalog_ziel_1214"];
 const setzen = (liste) => schalterLeserSetzen(() => Object.fromEntries(liste.map((k) => [k, "an"])));
@@ -115,6 +116,26 @@ describe("I157 · Heute et « Deine Lage » — la case de l'homonyme sans maId"
     expect(naechsteSchichtenVon(data(), SELBST.name, "", jetzt0)).toEqual([]);
   });
 });
+
+describe("I157 · bande Zwilling MA (raccord7, zwillingMa/quellen.js) — Schichten, Zeiten, Anträge, Material", () => {
+  it("AUS : la donnée sans maId est « moi » au nom (istPerson) ; AN, vue MA : jamais ; vue bureau : inchangée", () => {
+    setzen(AUS);
+    const ma = ichVon({ buero: false, maId: SELBST.id, name: SELBST.name });
+    expect(ma("", HOMONYM.name)).toBe(true);
+    setzen(AN);
+    expect(ma("", HOMONYM.name)).toBe(false);
+    expect(ma(SELBST.id, SELBST.name)).toBe(true);
+    expect(ma(HOMONYM.id, HOMONYM.name)).toBe(false);
+    expect(ichVon({ buero: false, maId: "", name: SELBST.name })("", SELBST.name)).toBe(false);
+    const buero = ichVon({ buero: true, maId: SELBST.id, name: SELBST.name });
+    expect(buero("", HOMONYM.name)).toBe(true);
+    const zellen = weekCells();
+    setzen(AUS); const aus = zellen.filter((e) => ma(e.maId, e.name)).length;
+    setzen(AN); const an = zellen.filter((e) => ma(e.maId, e.name)).length;
+    expect([aus, an]).toEqual([2, 1]);
+  });
+});
+const weekCells = () => [{ maId: SELBST.id, name: SELBST.name }, { maId: "", name: HOMONYM.name }];
 
 describe("I157 · la clé elle-même", () => {
   it("AUS par défaut ; nurMeine rend la même référence sous AUS", () => {
