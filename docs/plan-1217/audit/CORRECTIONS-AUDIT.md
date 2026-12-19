@@ -62,3 +62,4 @@ Règle : chaque correction derrière une clé AUS (AUS = octet), un banc sur le 
 | A56 | C fermeture | §11 n°29/30 fin réelle de la suppléance | SELBST (après A44/A23) | file |
 | A57 | C fermeture | rejouer la phrase « 72 h » ; bancs §10.1 n°11/12 (fin de suppléance, historique) | RECETTE (après A33) | file |
 | A58 | C fermeture | 30 lignes « moteur seul » §00-§11 (= T3) : à câbler écran par écran | V2 (après A8/A9/A47) | file |
+| A59 | QUELLEN 01:50 | V2TerrainMa.jsx:16/18 importe bestaetigung/hooks.js + bestaetigung/logic.js (règle : jamais logic.js dans v2/**) — déjà en prod (04754feca4), écran derrière concept:v2_ecran_terrain (AUS en prod) → passer alleSchichtenVon/selbstAntwortErlaubt/useBestaetigung par l hôte hors V2 (MaHeute) | TERRAIN (après NAMEN, AVANT allumage de v2_ecran_terrain) | donné 01:51 |
