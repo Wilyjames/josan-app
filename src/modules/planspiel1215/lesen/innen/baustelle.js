@@ -29,7 +29,7 @@ import { kwGrenzen, kwVon, inKw, ueberlapptKw } from "./kw.js";
 import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js";
 // BUERO = leserRpc.js#BUERO_LISTE (comparées au banc ; leserRpc.js tire Supabase, il n'est pas importé).
 import { BUERO } from "../signale.js";
-import { namenRegel, katalogAblaeufe, ablaeufeBauen, gestenBauen, quellenStand, istAbwesenheitsAblauf, ABWESENHEIT_TITEL } from "./_innen.js";   // LA règle des noms et la garde d'absence F43 B3 (PLANSPIEL-2)
+import { namenRegel, katalogAblaeufe, ablaeufeBauen, gestenBauen, quellenStand, istAbwesenheitsAblauf, ABWESENHEIT_TITEL, bueroSicht } from "./_innen.js";   // LA règle des noms, la garde d'absence F43 B3 et bueroSicht (PLANSPIEL-2)
 
 // Abläufe du catalogue qui vivent sur une Baustelle (LOT 11b, COORD : « une Baustelle avec des Schichten a des Abläufe »).
 // Les objets d'un Ablauf sont des ids « schicht:<datum>-<kasten> » de cette KW ; une source non lue → « nicht gelesen ».
@@ -134,7 +134,7 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
 
   // F43 B2 : un Mitarbeiter (selbst) ne voit sur SA Baustelle que lui-même — ni ses collègues, ni leur absence, ni leur nombre,
   //  ni leurs Abläufe ; ses Schichten seulement (une Schicht des autres n'est pas une « Lücke » à lui montrer)
-  const nurIch = BUERO.includes(b) ? null : txt(selbst);
+  const nurIch = bueroSicht(b) ? null : txt(selbst);   // la même décision bureau / selbst que nurSelbst (_innen.js)
   const meinMa = (z) => !nurIch || txt(z.ma) === nurIch;
   const nichtGelesen = [];
   if (!g) nichtGelesen.push({ id: "kw", text: "Keine Kalenderwoche: das heutige Datum fehlt." });
