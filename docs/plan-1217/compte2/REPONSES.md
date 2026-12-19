@@ -425,3 +425,6 @@ Mesuré sur la tête de l'essai d3a0217aac : `git apply --check` échoue pour le
 - Aucune porte de banc vers src/lib/woche.js n'existe. En créer une (relais qui réexporte emptyBlock/weekEinsaetze/packWeek/unpackWeek) ne ferait que CACHER l'import : refusé.
 - Les 4 bancs C1 (kunde-infrago-fusion-pglite, bestaetigung-version-kette-1219, week-einsaetze-gemerkt, am-datum-1219) testent la logique de semaine : c'est légitime.
 → Le compte 2 les NOMME dans paie-garde-graphe comme exceptions explicites, par leur chemin exact, avec un commentaire « banc C1 de la logique semaine, import direct voulu ». Aucune autre exception. Contre-épreuve : un 5e banc neuf qui importe woche.js reste ROUGE. Livrez une branche sur l'essai 05c243159a.
+
+## COORD 05:38Z
+- registre-recette-1218 rouge sur l'essai : docs/schalter/concept-v2-population-1219.md (compte 2) a DEUX lignes « Profil ». Gardez-en une seule, puis PRÊT.
