@@ -126,10 +126,10 @@ describe("③ carte et règles", () => {
     expect(html).toContain('data-zustand="zu_bestaetigen"');
   });
   it("fiche ; aucun lookbehind ; aucune importation de paie", () => {
-    const f = lies("docs/schalter/concept-v2-bestand-ungelesen-1219.md");
+    const f = lies("docs/schalter/fix-bestand-ungelesen-1219.md");
     expect(f.startsWith(`# ${V2_BESTAND_UNGELESEN_1219} `)).toBe(true);
     for (const x of ["**Profil**", "Empfehlung: an", "## Rückweg", "## Standardwerte", "Lohn/Projekte : manuell, auf Wunsch des Chefs"]) expect(f).toContain(x);
-    for (const [q] of [...KOPIEN, ["src/modules/v2/ressourcen/bestand1219/ungelesen.js"]]) {
+    for (const [q] of [...KOPIEN, ["src/modules/v2/ressourcen/bestand1219/ungelesen.js"], ["src/modules/v2/ressourcen/bestand1219/ungelesenArtikel.js"]]) {
       expect(lies(q)).not.toMatch(/\(\?<[!=]/);
       expect(lies(q)).not.toMatch(/from\s+"[^"]*lohn/i);
     }

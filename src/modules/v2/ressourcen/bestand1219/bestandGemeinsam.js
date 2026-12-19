@@ -15,7 +15,7 @@
 //  Stock non lu → « nicht gelesen », jamais 0. PUR : aucune horloge, aucune écriture, aucune paie.
 // ============================================================
 import { ZUSTAND, GELESEN, NICHT_GELESEN, ueberlappt, istSegment, datumDe } from "../kernBruecke.js";
-import { berlinTeile } from "../../kern/zeit.js"; import { lagerZahl, ungelesenArtikel } from "./ungelesen.js";   /* K-BESTAND-NULL : concept:v2_bestand_ungelesen_1219 (AUS : rien) */
+import { berlinTeile } from "../../kern/zeit.js"; import { lagerZahl } from "./ungelesen.js"; import { ungelesenArtikel } from "./ungelesenArtikel.js";   /* K-BESTAND-NULL : fix:bestand_ungelesen_1219 (AUS : rien) */
 
 export const BESTAND_TEXT = Object.freeze({
   NICHT_GELESEN: "Lagerbestand nicht gelesen",
@@ -148,7 +148,7 @@ export function bestandGemeinsam({ bedarfe = [], artikel = null, reservierungen 
     if (!meine.length) continue;
     const name = text(art.name) || BESTAND_TEXT.EIN_ARTIKEL;
     const draussen = R2(Object.values(art.jeBaustelle || {}).reduce((s, v) => s + (Number(v) || 0), 0));
-    const lager = lagerZahl(art.imLager); if (lager == null) { out.push(ungelesenArtikel(name, meine, ueberlappt)); continue; }   /* K-BESTAND-NULL AN */
+    const lager = lagerZahl(art.imLager); if (lager == null) { out.push(ungelesenArtikel(name, meine, ueberlappt)); continue; }   /* K-BESTAND-NULL AN (fix:bestand_ungelesen_1219) */
     const fremd = (reservierungen || []).filter((r) => r && r.artikelId === art.id && istSegment(r.segment) && !eigene.has(r.engagementId));
     const grenzen = [...new Set([...meine.flatMap((z) => [z.b.segment.von, z.b.segment.bis]), ...fremd.flatMap((r) => [r.segment.von, r.segment.bis])])].sort((x, y) => x - y);
     const stuecke = [];
