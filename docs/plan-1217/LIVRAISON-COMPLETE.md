@@ -1097,3 +1097,5 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 09:25 | c2 I166f | reprise/c2-seul-modi-echt-1219 @ 8e770b4f2a | modi-echt banc périmé corrigé, 13/13 sous wache |
 | 09:25 | c2 I172b | reprise/c2-seul-constats-repli-1219-d @ 875a9075fe | constats_repli sans conflit sur f6a860c6f8 |
 | 09:27 | c2 I150p | reprise/c2-prod-r0-controle-1219 @ a32219d730 | prod 21309d3a82 : R0+R1 7/7, Planspiel invisible au MA |
+| 09:30 | c2 I172c | r25-r44-echt-1219b @ 06ecfa6582 ; repli-22-1219b @ ee7e566eda | sans conflit sur la tête ; pose A puis B (compteurs) |
+| 09:30 | c2 | c2-seul-pilot-kopie-wort-1219-b, c2-seul-moteurs-1216-tete-1219-b, c2-seul-moteurs-1216-prod-1219-b | REMPLACÉES par -c — ne pas poser |
