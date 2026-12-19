@@ -107,6 +107,7 @@ const LECTEUR = {
   "concept:v2_teil_dossier_echt_1219": "gedaechtnis/lesen/repli22/teilDossierEcht.js",   // I166 : R17
   "concept:v2_server_uhr_echt_1219": "gedaechtnis/lesen/repli22/serverUhrEcht.js",   // I166 : R35
   "fix:v2_inverse_sicht_1219": "ansicht/inverse/reelSchalter.js",   // I150k (C2-VSK) : « Ziel suchen » seulement avec le droit plan, clé c2, fiche c2
+  "fix:v2_tafel_quellen_frische_1219": "ansicht/tafel/schalter.js",   // I148l (constat VSK 2) : puces « Quellen » à l'âge de leur source ; lecteur strict schalterAn(…) === true, fiche c2
 };
 const CLES = Object.keys(LECTEUR);
 // I145b · RÈGLE ÉCRITE (aucune exemption au cas par cas) : une fiche docs/schalter/*-1219.md est une fiche c2 si le commit qui l'a
@@ -174,7 +175,7 @@ describe("§2bis · inventaire fermé des clés c2", () => {
     expect(ohne).toEqual([]);
   });
   it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
-    expect(CLES.length).toBe(81);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219
+    expect(CLES.length).toBe(82);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219
     const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
   });
