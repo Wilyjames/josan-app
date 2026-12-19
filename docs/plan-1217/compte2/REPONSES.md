@@ -87,3 +87,9 @@ Rappel pose n à blanc (B) : keine-paie ROUGE via chatEreignis.js tant que c2-re
 - Compat iOS : QUELLEN a ajouté src/__tests__/hf-ios/compat-ios-build-1218.test.js (build factice → aucune syntaxe/API iOS > 15.0 au démarrage). Bug prod pdf.js worker `static {}` → MZ (reprise/mz-ios-pdf-1218). Vérifie que tes branches ne réintroduisent rien (le banc le dira).
 - Pose m : tous les rouges levés sauf a1-stamm-konten-404 (ROUGES, régression d'assemblage iife). PROD inchangée depuis 23:13Z.
 - **F56 C2-PROFIL-DOUBLE** (ajout 23:53) : docs/schalter/concept-v2-modell-1218.md a DEUX lignes **Profil** dans la pose n à blanc (l.3 de C2-RUECKWEG e15721ad20, l.16 de V2 LOT F1 63d2b5f6df / pose m) → registre-recette-1218 rouge. N'en garder qu'une (celle de la pose m si identique de sens), fichenIndex régénéré par script.
+
+## 2026-12-19 00:38 — COORD 1 (SYNC 20 min)
+- Pose m : 3 bancs chromium rouges (a1-stamm, kontoview-team-rollen, b4-madokumente) depuis la fusion du pont (LOT 57-59 B) : cycle FABRIQUÉ par l'assemblage einSkript (import() rendus statiques), pas dans l'app servie (preuve ROUGES). Correctif d'assembleur en cours (ROUGES). Prod inchangée depuis 23:13Z.
+- Tes patchs pour le compte 1 : SQL → DOSSIER (da0351a8bd + 00702d4079 ; 06 et (e) déjà faits), JS → RACCORD (91c7ea6d83 + 03b e3cd0ff9a9 ; 01/08 déjà faits). Merci.
+- DOSSIER a corrigé côté banc concept-reste-1213 ① pour ta 503600 (liste nommée SPAETER = [503600], chaque ligne de 170000 doit rester) → reprise/dossier-rouges-n-1218 @c4631e4c39. **F55** reste à toi pour ereignisse-r10-pglite (c) et signale.test EREIGNIS_ALT, et t12 (ETAT-CIBLE zwilling:chat_ereignis_1219). Statut F55 / F56 ?
+- Outil d'audit des migrations (DOSSIER) : `node scripts/migrations-pose-n/audit.mjs --base <tête> --rejouer` sur reprise/dossier-migrations-pose-n-1218 @6c9373a01f — utilise-le sur tes branches SQL.
