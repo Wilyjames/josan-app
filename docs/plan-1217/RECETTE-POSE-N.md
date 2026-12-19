@@ -300,3 +300,21 @@ Les 6 rouges connus annoncés par B ne sont pas comptés.
 
 - Le garde ne voit pas les lectures faites hors du worker vitest (processus serveur ou navigateur).
 - La classe « AN seulement » de la grille forcée n'est pas détaillée ici : les 106 ont tous été relancés sans forçage.
+
+---
+
+# Non-régression PROD 9d0a695fed — INTERROMPUE (ARRÊT URGENT 09:34Z) · résultats partiels
+
+Montage : carte = 1232 clés AN de la prod (CLES-AN-PROD a5d4030a9c + fix:v2_ueberwachung_namen_1219), garde PAIE, sans forçage echte_daten ;
+liste = grille v2 + ZUSATZ + bancs des zones touchées 5ad3b1a410..9d0a695fed (14 commits, 0 fichier de paie, 0 migration ; planspiel1215,
+projekte, ln/ErloesSchirm, zwillingRegler/PlanIstAbgleich, v2 ueberwachung/namen, lib/fix*1218-1219). **321 fichiers/fuseau ; arrêtée à 15/321
+(UTC = Berlin). PAS DE VERDICT.** Le rejeu des rouges sur 5ad3b1a410 (pour séparer régression / hérité) n'a pas été fait ; boot-bank non lancée.
+
+Rouges partiels (UTC = Berlin), NON classés :
+- refusés par le garde PAIE (lecture de paie bloquée avant ouverture) : design.klassen-existieren, perf-0511/diagnose-register-projektion-lecteurs
+  (LohnAusgleichHinweis.jsx) ; lib/lv/ln-abruf-vorschlag-1204 (git grep sans exclusion) ; planspiel1215/host/baustellen-browser-1218 et
+  design-browser-1218 (Vite sert la paie au navigateur = exécution, « rouge-garde non bloquant »).
+- autres : lib/fix-planspiel-laufend-null-1219, lib/fix-planspiel-null-1218, ln/kein-falsches-gruen-erloes-1219, planspiel1215/host/baustellen-1218
+  — touchent les fichiers déployés ce matin ; À REJOUER sur 5ad3b1a410 et sans la carte prod forcée avant de conclure (la carte prod force des
+  clés AN que ces bancs peuvent attendre AUS).
+Reprise : outil local $S/echt7 (start.sh … prod, ZUSATZ_LISTE=$S/zusatz-prod.txt, cles-prod.txt) — à recréer chez l'autre compte.
