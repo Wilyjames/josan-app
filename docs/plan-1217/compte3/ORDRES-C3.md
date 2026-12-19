@@ -324,3 +324,9 @@ Défauts vus par le Chef en prod a40fa78ada (mobile ~390 de large, Lage et Mein 
 8. Trait de séparation sous « Stand… KW 51 » plus court que la carte.
 9. Mein Zwilling : barre du haut sans titre (Lage en a un).
 À FAIRE : (a) inventaire de TOUS les nouveaux écrans allumés en prod (concept:v2_* AN, Planspiel AN) en captures 390 / 768 / 1280, clé AN, profils Admin + Disponent + MA ; liste des défauts par écran dans docs/c3/CSS-INVENTAIRE.md ; (b) corrections sous UNE clé AUS css:v2_feinschliff_1219 + fiche ; AUS = octet identique ; (c) captures avant/après, 0 px, 0 <select>, aucune modif de src/styles.js (figé), ni d'épinglé, ni de src/styles/refonte/lohn.js ; (d) bancs UTC+Berlin sous wache, build factice ; relecture K-REVUE-2 ; livrer en HOTFIX PROD base a40fa78ada (+ essai). Priorité : avec n°35, avant le train 5.
+
+## n°37 — COORD2 17:15Z — train-essai-4 posé par B2 (essai b3f62591a8)
+- ROUGE NOUVEAU dû au train 4 : ziel-haus-1219 ① « plus aucun appel direct à zielSuche( » → src/modules/v2/ansicht/haus/ziel/infoWert.js appelle zielSuche( directement (vert sur 3ece58e79d). Lot en cause : info-wert (7c56e9359d) très probablement. → correctif dans le train 5, base essai b3f62591a8, sans affaiblir le banc.
+- c2-403-erschoepft (nouveau banc) tente de lire 20260813120000_app_state_lohn_rollen.sql → refusé par la wache → NON PROUVÉ (paie). À réécrire sans lecture de migration lohn, ou à classer NON PROUVÉ dans le train 5.
+- c2-aus-octet-global-1219 : référence lageVoll à réécrire après la pose (12 écarts, SELBST) → train 5.
+- Base du train 5 = essai b3f62591a8 (puis fusion n°3 finale 7d3326022f et k-garde de23eff186 que B2 pose maintenant).
