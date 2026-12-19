@@ -199,4 +199,61 @@ describe("R9 — fermeture locale de vite.config.js", () => {
       expect(erg.dateien).toContain("echt/ziel.mjs");
     }, { "lien.mjs": "./echt/ziel.mjs" });
   });
+
+  it("D1 (K-REVUE-3) : autres chargeurs de code → ROUGE NON PROUVÉ ; formes littérales suivies ; témoins VERTS", () => {
+    const lauf = (d) => synthetisch(d, (tmp) => { const erg = fermetureLokal(path.join(tmp, "vite.config.js"), { wurzel: tmp }); return { erg, v: verdikt(erg) }; });
+    const calcules = {
+      "1 process.mainModule.require": 'process.mainModule.require("./p.js");\n',
+      "2 globalThis.require": 'globalThis.require("./g.js");\n',
+      "3 require.main.require non littéral": 'require.main.require(process.env.X);\n',
+      "4 module.constructor._load": 'module.constructor._load("./l.js");\n',
+      "5 Module._load": 'import Module from "node:module";\nModule._load("./l2.js");\n',
+      "6 new Worker(\"./w.js\") (base = cwd)": 'import { Worker } from "node:worker_threads";\nnew Worker("./w.js");\n',
+      "7 new Worker(new URL(var, import.meta.url))": 'import { Worker } from "node:worker_threads";\nconst n = "./w2.js";\nnew Worker(new URL(n, import.meta.url));\n',
+      "8 new vm.SourceTextModule": 'import vm from "node:vm";\nconst code = "1";\nnew vm.SourceTextModule(code);\n',
+      "9 vm.runInThisContext": 'import vm from "node:vm";\nvm.runInThisContext("1");\n',
+      "10 setTimeout avec une chaîne": 'setTimeout("x()", 0);\n',
+      "11 NODE_OPTIONS = …": 'process.env.NODE_OPTIONS = "--import ./n.mjs";\n',
+      "12 process.dlopen": 'process.dlopen(module, "./a.node");\n',
+      "require pris comme valeur sur un objet": 'const r = process.mainModule.require;\n',
+      "module[\"require\"](…) calculé": 'module["require"]("./x.js");\n',
+      "NODE_OPTIONS dans un objet env": 'const env = { ...process.env, NODE_OPTIONS: "--import ./n.mjs" };\n',
+      "execArgv.push": 'process.execArgv.push("--import", "./n.mjs");\n',
+      "execArgv dans les options d'un Worker": 'import { Worker } from "node:worker_threads";\nnew Worker(new URL("./w3.mjs", import.meta.url), { execArgv: [] });\n',
+      "setInterval avec un gabarit": 'setInterval(`x()`, 10);\n',
+      "vm par require": 'const { runInNewContext } = require("node:vm");\n',
+      "compileFunction importé": 'import { compileFunction } from "node:vm";\ncompileFunction("return 1");\n',
+      "Worker sans new": 'import { Worker } from "node:worker_threads";\nWorker("./w.js");\n',
+    };
+    for (const [n, text] of Object.entries(calcules)) {
+      const { v } = lauf({ "vite.config.js": text, "w3.mjs": "export {};\n" });
+      expect(v.gruen, n).toBe(false);
+      expect(v.grund, n).toMatch(/NON PROUVÉ \(import calculé\)/);
+    }
+    // formes LITTÉRALES suivies : cible neutre → VERT et listée ; cible au nom de paie → ROUGE (paie)
+    const gefolgt = {
+      "require.main.require(\"./x\")": ['require.main.require("./ZIEL");\n', "x.cjs"],
+      "module.require(\"./x\")": ['module.require("./ZIEL");\n', "x.cjs"],
+      "new Worker(new URL(\"./x\", import.meta.url))": ['import { Worker } from "node:worker_threads";\nnew Worker(new URL("./ZIEL", import.meta.url));\n', "x.mjs"],
+    };
+    for (const [n, [text, ziel]] of Object.entries(gefolgt)) {
+      const gut = lauf({ "vite.config.js": text.replace("./ZIEL", "./" + ziel), [ziel]: ziel.endsWith(".cjs") ? "module.exports = 1;\n" : "export {};\n" });
+      expect(gut.v.gruen, n + " (neutre) : " + gut.v.grund).toBe(true);
+      expect(gut.erg.dateien, n).toContain(ziel);
+      const rot = lauf({ "vite.config.js": text.replace("./ZIEL", "./LohnZiel." + ziel.split(".")[1]) });
+      expect(rot.v.gruen, n + " (paie)").toBe(false);
+      expect(rot.v.grund, n).toMatch(/^ROUGE \(paie\)/);
+    }
+    // TÉMOINS : formes voisines et inoffensives → VERT
+    const temoins = {
+      "setTimeout avec une fonction": 'setTimeout(() => 1, 0);\nconst f = () => 2;\nsetInterval(f, 10);\n',
+      "lecture d'une autre variable d'env": 'const h = process.env.HOME;\n',
+      "méthode load / requireFoo": 'const o = { load() { return 1; }, requireFoo() { return 2; } };\no.load();\no.requireFoo();\n',
+      "Worker de node importé sans usage": 'import { Worker } from "node:worker_threads";\nexport const W = typeof Worker;\n',
+    };
+    for (const [n, text] of Object.entries(temoins)) {
+      const { v } = lauf({ "vite.config.js": text });
+      expect(v.gruen, n + " : " + v.grund).toBe(true);
+    }
+  });
 });

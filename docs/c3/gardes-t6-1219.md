@@ -208,3 +208,34 @@ synthétiques (« import relatif non résolu »). Corrigé dans le test, et la g
 7. À 23:19Z, un contrôle rapide `node -e` de `fermetureLokal("vite.config.js")` sur ma branche a été lancé **HORS wache** (pas vitest).
    Il a lu les 9 fichiers de la fermeture, dont le nom est testé avant lecture : 0 paie, aucun fichier de paie ouvert.
 8. Sur le train 6, le seul fichier ajouté par le suivi de `register` est `scripts/paie-garde.hooks.mjs` (11 → 12). Je n'ai pas compté un par un les autres appels `register` littéraux de la fermeture : un tel appel vers un fichier déjà présent ne change pas le compte.
+
+## Correction D1 (REFUS LÉGER de K-REVUE-3, 23:30Z, sur 57f0cb4f88)
+`spezifizierer()` laissait passer en silence 12 formes de chargement. Elles sont maintenant traitées.
+- **« NON PROUVÉ (import calculé) »** :
+  - tout membre `require` (y compris `x["require"]`) appelé sur un autre objet que `module` ou `require.main`, ou pris comme valeur
+    (`process.mainModule.require`, `globalThis.require`, `const r = process.mainModule.require`, `module["require"](…)`) ;
+  - toute référence à `_load` ou à `dlopen` (`module.constructor._load`, `Module._load`, `process.dlopen`) ;
+  - `Worker` avec un chemin en chaîne (résolu depuis le cwd, pas depuis le fichier), un argument non littéral, ou un appel sans `new` ;
+  - `vm` : tout import ou require de `vm` / `node:vm`, et tout appel ou construction de `SourceTextModule`, `SyntheticModule`, `Script`,
+    `runInThisContext`, `runInNewContext`, `runInContext`, `compileFunction` ;
+  - `setTimeout`, `setInterval` ou `setImmediate` dont le 1er argument est une chaîne, un gabarit ou une concaténation ;
+  - `NODE_OPTIONS` / `execArgv` : affectation, `delete`, manipulation (`.push`, `.splice`…), clé d'objet (`{ ...process.env, NODE_OPTIONS }`,
+    options `{ execArgv }` d'un Worker), ou chaîne littérale « NODE_OPTIONS » / « execArgv ».
+- **Suivis comme des imports** (littéral, nom testé avant lecture) : `module.require("./x")`, `require.main.require("./x")`,
+  `new Worker(new URL("./x", import.meta.url))`.
+- Contre-épreuves (test 8) : 21 formes calculées → ROUGE « NON PROUVÉ (import calculé) ». Ce sont les 12 du relecteur, plus : require
+  pris comme valeur, `module["require"]`, NODE_OPTIONS dans un objet env, `execArgv.push`, `execArgv` dans des options de Worker,
+  setInterval avec un gabarit, vm par require, compileFunction importé, Worker sans new.
+  Les 3 formes suivies : cible neutre → VERT et listée ; cible au nom de paie → ROUGE (paie).
+  4 témoins VERTS : setTimeout/setInterval avec une fonction, lecture d'une autre variable d'env, méthodes `load` / `requireFoo`, Worker importé sans usage.
+- Impact sur les fermetures réelles : aucun. Branche 9, prod 9, train 6 @50093c2de2 12 fichiers ; 0 paie ; 0 calculé hors l'exception exacte.
+
+| racine | UTC | Europe/Berlin |
+|---|---|---|
+| branche | 8/8 (23:33:46Z) | 8/8 (23:33:47Z = 00:33:47) |
+| prod be0b77c3a3 | 8/8 (23:33:48Z) | 8/8 (23:33:50Z) |
+| train 6 @50093c2de2 | 8/8 (23:33:51Z) | 8/8 (23:33:52Z) |
+| hors-service-1219 | 7/7 (23:33:54Z) | 7/7 (23:33:55Z) |
+Journal : 0 refus. Worktrees retirés + prune. Aucun `node -e` hors wache.
+1re passe (23:33:27Z–23:33:35Z) : 7/8 partout. Le témoin neutre de `require.main.require` écrivait `export {}` dans un fichier `.cjs`,
+que le parseur rejette ; c'était donc une faute du test, pas de la garde. Corrigé : le contenu de la cible suit son extension.

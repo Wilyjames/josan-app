@@ -54,6 +54,10 @@ const zeile = (n) => (n && n.loc ? n.loc.start.line : 0);
 const istImportMeta = (n) => n && n.type === "MetaProperty" && n.meta && n.meta.name === "import" && n.property && n.property.name === "meta";
 const istImportMetaUrl = (n) => n && n.type === "MemberExpression" && !n.computed && istImportMeta(n.object) && n.property && n.property.name === "url";
 const nameVon = (callee) => (callee && callee.type === "Identifier" ? callee.name : callee && callee.type === "MemberExpression" && !callee.computed && callee.property ? callee.property.name : null);
+// nom d'une propriété de membre : non calculée, ou calculée par un littéral (x["require"])
+const eigenschaft = (m) => (m && (m.type === "MemberExpression" || m.type === "OptionalMemberExpression") && m.property ? (!m.computed && m.property.type === "Identifier" ? m.property.name : m.computed ? literal(m.property) : null) : null);
+const VM_NAMEN = new Set(["SourceTextModule", "SyntheticModule", "Script", "runInThisContext", "runInNewContext", "runInContext", "compileFunction"]);
+const OPTIONEN = new Set(["NODE_OPTIONS", "execArgv"]);
 const istCreateRequireAufruf = (n) => n && n.type === "CallExpression" && nameVon(n.callee) === "createRequire";
 // Un Identifier est-il seulement un NOM (clé d'objet, propriété non calculée, label…) et non une RÉFÉRENCE ?
 const nurName = (n, eltern, schl) => !!eltern && (
@@ -108,6 +112,27 @@ export function spezifizierer(text, datei) {
       const param = eltern && /Function|Method/.test(eltern.type) && schl === "params";
       if (!gerufen && !gebunden && !mitglied && !param) berechnet(`${n.name} (require ou alias) utilisé comme valeur`, n);
     }
+    // ---- D1 (K-REVUE-3, 23:30Z) : autres chargeurs de code ----
+    const prop = eigenschaft(n);
+    if (prop === "require" && !(eltern && eltern.type === "CallExpression" && schl === "callee" && !n.computed && n.object && n.object.type === "Identifier" && n.object.name === "module")) {
+      // module.require(…) est traité plus haut ; require.main.require(<littéral>) est SUIVI ; tout autre membre « require » → calculé
+      const gerufen = eltern && (eltern.type === "CallExpression" || eltern.type === "NewExpression") && schl === "callee";
+      const aufRequireMain = n.object && n.object.type === "MemberExpression" && eigenschaft(n.object) === "main" && n.object.object && n.object.object.type === "Identifier" && rq.has(n.object.object.name);
+      if (gerufen && aufRequireMain && eltern.type === "CallExpression") folgen(eltern.arguments[0], eltern, "require.main.require");
+      else berechnet(gerufen ? "membre « require » appelé sur un autre objet que module ou require.main" : "membre « require » pris comme valeur", n);
+    }
+    if ((n.type === "Identifier" && ["_load", "dlopen"].includes(n.name)) || (prop && ["_load", "dlopen"].includes(prop))) berechnet(`${n.type === "Identifier" ? n.name : prop} (chargeur interne de Node)`, n);
+    if ((n.type === "NewExpression" || n.type === "CallExpression") && n.callee && (n.callee.type === "Identifier" ? n.callee.name : eigenschaft(n.callee)) === "Worker") {
+      const a = n.arguments[0];
+      const url = a && a.type === "NewExpression" && a.callee && a.callee.type === "Identifier" && a.callee.name === "URL" && a.arguments.length === 2 && istImportMetaUrl(a.arguments[1]) ? literal(a.arguments[0]) : null;
+      if (n.type === "NewExpression" && url !== null) raus.dynamisch.push({ spez: url, zeile: zeile(n) });
+      else berechnet("Worker (chemin relatif au cwd, non littéral, ou sans new URL(…, import.meta.url))", n);
+    }
+    if ((n.type === "NewExpression" || n.type === "CallExpression") && n.callee && VM_NAMEN.has(n.callee.type === "Identifier" ? n.callee.name : eigenschaft(n.callee))) berechnet(`vm : ${n.callee.type === "Identifier" ? n.callee.name : eigenschaft(n.callee)}`, n);
+    if (n.type === "CallExpression" && n.callee && ["setTimeout", "setInterval", "setImmediate"].includes(n.callee.type === "Identifier" ? n.callee.name : eigenschaft(n.callee)) && n.arguments[0] && ["StringLiteral", "TemplateLiteral", "BinaryExpression"].includes(n.arguments[0].type)) berechnet("minuterie avec une chaîne de code", n);
+    if (prop && OPTIONEN.has(prop) && eltern && ((eltern.type === "AssignmentExpression" && schl === "left") || (eltern.type === "UnaryExpression" && eltern.operator === "delete") || eltern.type === "UpdateExpression" || (eltern.type === "MemberExpression" && schl === "object"))) berechnet(`${prop} modifié (ou manipulé : push, splice…)`, n);
+    if ((n.type === "ObjectProperty" || n.type === "ObjectMethod") && n.key && OPTIONEN.has(n.key.type === "Identifier" && !n.computed ? n.key.name : n.key.type === "StringLiteral" ? n.key.value : null)) berechnet("NODE_OPTIONS / execArgv posé dans un objet", n);
+    if (n.type === "StringLiteral" && OPTIONEN.has(n.value) && !(eltern && eltern.type === "ObjectProperty" && schl === "key")) berechnet(`chaîne « ${n.value} »`, n);
     if (istCreateRequireAufruf(n)) {
       const ok = eltern && ((eltern.type === "VariableDeclarator" && schl === "init" && eltern.id.type === "Identifier") || (eltern.type === "AssignmentExpression" && schl === "right" && eltern.left.type === "Identifier") || (eltern.type === "CallExpression" && schl === "callee"));
       if (!ok) berechnet("createRequire(…) hors liaison suivie", n);
@@ -117,6 +142,7 @@ export function spezifizierer(text, datei) {
       raus.urls.push({ spez: s === null ? "(non littéral)" : s, zeile: zeile(n) });
     }
   });
+  for (const x of [...raus.statisch, ...raus.dynamisch]) if (x.spez === "vm" || x.spez === "node:vm") raus.berechnet.push({ art: "module vm importé (exécute du code construit)", zeile: x.zeile, pos: 0 });
   return raus;
 }
 
