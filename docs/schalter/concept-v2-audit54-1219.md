@@ -6,7 +6,9 @@
 
 **Clé** : `read_from["concept:v2_audit54_1219"]` = "an" (AUS par défaut), client seulement.
 **Rückweg** : Schlüssel fehlt oder ≠ "an" → die 7 Eingänge von `src/modules/v2/modell/audit54Tor.js` geben `null` zurück ;
-nur die Pforte `szenario/anfrageTor.js` ruft sie (Schritt 3 « Bedarfe entwickeln ») und fällt bei `null` auf die
+die Pforte `szenario/anfrageTor.js` ruft sie (Schritt 3 « Bedarfe entwickeln »), und der Bildschirm `ansicht/tafel/V2Tafel.jsx`
+(A06-6 « Gleicher Umfang » unter « Prozentwerte zusammen », Banc `tafel-a06-6-1219.test.jsx` : AUS = Fingerabdruck der Basis
+ddd6faafd4 für Daten und HTML) ; beide fallen bei `null` auf die
 bisherige Antwort zurück (Banc `audit54-appelants.test.js` : Fingerabdruck AUS = Basis c4adee9a59) ; die reinen Motoren
 lesen keinen Schlüssel ; die App ist byte-identisch. Die aktivierten Motoren
 `zeit/zahlen.js`, `zeit/vertraege.js`, `dossier/beziehung.js` und `kern/vertrag.js` sind NICHT verändert (Banc « gleiche

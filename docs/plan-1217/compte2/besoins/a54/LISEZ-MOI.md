@@ -30,11 +30,12 @@ Dans l'arbre patché, toujours verts en UTC et à Berlin : `lage-voll-1218` 17/1
   `provisorisch`) passe le contrôle comme son équivalent de `zeit/vertraege.js`. À clé AUS, on garde l'objet d'origine
   et le même résultat.
 
-## A06-6 — rien à brancher aujourd'hui (à décider par le compte 1)
-`zeit/zahlen.js#angleichen` n'a **aucun appelant** dans src. Aucune vue ne rapproche aujourd'hui deux indicateurs Schicht par
-Schicht. `anschluss/parallel.js` compare V1/V2 par valeur et par période, sans liste de Schichten. Quand le compte 1 montera
-le rapprochement 6.6, il appellera `audit54Tor.umfang(a, b)` (dates, sites, annulations, version, dernier maillon ; source
-absente → nommée).
+## A06-6 — branché côté compte 2 (lot I121, branche reprise/c2-seul-a06-6-1219)
+Le tableau de bord `ansicht/tafel/V2Tafel.jsx` (c2) affiche les pourcentages « ensemble » (6.4). À clé AN, sous
+« Prozentwerte zusammen », Bedarfsdeckung et Einsatzbereitschaft sont recalculées sur le même périmètre (dates, sites,
+annulations, Stand lu, maillon « Geplant ») ; sinon on lit « nicht vergleichbar: <Grund> », jamais 0. À clé AUS, données
+et HTML ont l'empreinte de la base. `zeit/zahlen.js#angleichen` reste sans appelant (compte 1). Le patch 03 couvre aussi
+ces deux importeurs.
 
 ## Plus tard (unification complète, sort de la clé)
 Remplacer `RELATION_ARTEN` de `zeit/vertraege.js` par `BINDUNGEN`, et ajouter `prioritaet` au contrat `Bedarf` de
