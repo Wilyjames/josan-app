@@ -5,7 +5,8 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { rueckkehrErkennen, mitRueckkehr, rueckkehrAn, V2_RUECKKEHR_SCHALTER, NACHLAUF, RK_TEXT } from "../rueckkehr.js";
+import { rueckkehrErkennen, mitRueckkehr, rueckkehrAn, V2_RUECKKEHR_SCHALTER, NACHLAUF, RK_TEXT, _personSchluesselKopie } from "../rueckkehr.js";
+import { personSchluessel } from "../../personal/lesen/planLesen.js";
 import { fahrzeugePruefen } from "../fahrzeug.js";
 import { materialPruefen } from "../material.js";
 import { tagSegment, berlinMinuten, ZUSTAND } from "../kernBruecke.js";
@@ -161,5 +162,13 @@ describe("concept 5 l. 307 « le motif d'absence reste dans le module autorisé 
     const x = rueckkehrErkennen({ ...eingabeErkennen(), abwesenheitAm: null }, AN);
     expect(x.quellen.Abwesenheiten).toBe("nicht gelesen");
     expect(x.zurueck.some((z) => z.typ === "person")).toBe(false);
+  });
+});
+
+describe("C2-ROUGES-POSE-N — la clé de personne copiée (ressourcen n'importe plus personal, concept 16.1 §1b n°5)", () => {
+  it("la copie rend exactement la clé de personal/lesen/planLesen.js, pour chaque forme d'entrée", () => {
+    const faelle = [["ma-1", "X"], [42, ""], ["", "  Anna   Berg "], [null, "ANNA\tberg"], [undefined, undefined], [0, "Ö Ü"], ["", ""], [null, null], ["7", "  "]];
+    for (let i = 0; i < 400; i++) faelle.push([i % 3 ? "" : `id-${i}`, ` N${i % 7}  x${String.fromCharCode(65 + (i % 26))}\t `]);
+    for (const [a, b] of faelle) expect(_personSchluesselKopie(a, b), JSON.stringify([a, b])).toBe(personSchluessel(a, b));
   });
 });
