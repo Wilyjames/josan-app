@@ -3,8 +3,9 @@
 //
 //  CE QUE LE BANC TIENT.
 //   ① la clé concept:v2_szenarien_echt_1219 : lue « an » seulement ;
-//   ② AUS à l'octet : V2Zwilling.jsx sans nos 2 lignes = le fichier de l'essai 95f36ee9b1 (empreinte sha256) ; le rendu
-//     de V2Szenarien est le même clé absente / « aus » / « AN », avec et sans les clés d'exercice (R3) ;
+//   ② AUS à l'octet : l'AVANT est CALCULÉ au moment du banc (K-EMPREINTES-2) = l'arbre TESTÉ (HEAD) moins les 2 blocs du lot dans
+//     V2Zwilling.jsx (liste fermée _szenarienEchtLot.js, chaque bloc EXACTEMENT 1 fois, sinon « NON PROUVÉ ») ; aucun sha de base, aucune
+//     empreinte. Le rendu de V2Szenarien est celui de l'avant clé absente / « aus » / « AN », avec et sans les clés d'exercice (R3) ;
 //   ③ AN, clés d'exercice ÉTEINTES : la question métier d'abord, le bandeau « Simulation · keine Änderungen am
 //     Einsatzplan », les 4 questions ; aucune trace de l'Übung fictive ; plan non déposé → « Wochenplan: nicht gelesen » ;
 //   ④ le modèle sur l'état réel (monde de banc inventé _echtWelt.js) : « Jemand fällt aus » (moteur entfernen),
@@ -13,10 +14,9 @@
 //   ⑤ aucune écriture : l'état de l'app est gelé en profondeur et ressort identique ;
 //   ⑥ la source : aucun lookbehind, aucun px, aucun <select>, ni kriseWelt, ni supabase, ni clé d'exercice lue.
 // ============================================================
-import { describe, it, expect, beforeEach, afterAll } from "vitest";
+import { describe, it, expect, beforeEach, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import crypto from "node:crypto";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { _readFromFuerBank } from "../../data/backendFlag.js";
@@ -27,6 +27,8 @@ import { V2_SZENARIEN_ECHT, v2SzenarienEchtAn } from "../../modules/v2/ansicht/s
 import * as M from "../../modules/v2/ansicht/szenarienEcht/modell.js";
 import { entfernen as entfernenEcht } from "../../modules/v2/resilienz/fragilitaet.js";
 import { segmentText } from "../../modules/v2/anschluss/echt.js";
+import { avantRendern, vorherLot, kopf } from "../_avantLot1219.js";
+import { LOT_DATEIEN } from "./_szenarienEchtLot.js";
 
 const CLE = "concept:v2_szenarien_echt_1219";
 const ECHT = "concept:v2_echte_daten_1217";
@@ -34,6 +36,8 @@ const R3 = "concept:v2_ecran_szenarien_1218";
 const H = "2026-12-15";
 const WURZEL = path.resolve(__dirname, "../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
+const KLEIN = "src/__tests__/c3-szenarien-echt-1219";
+const OPT = { wurzel: WURZEL, lot: LOT_DATEIEN, dump: `${KLEIN}/_szenarienEchtDump.jsx` };
 const FP = () => ({ fahrzeuge: [{ id: "F1", kennzeichen: "XX-1", status: "verfuegbar", sitze: 5 }],
   zuordnungen: [{ id: "z1", fahrzeugId: "F1", mitarbeiterId: "e05", von: "2026-12-17", bis: "2026-12-17" }] });
 const TECHNISCH = /KW51-2026\||v2·|\bv2-[0-9a-f]{6}|\be0[1-6]\b|\bF1\b|\bz1\b|engagementId|ressourceId/;
@@ -63,28 +67,70 @@ describe("① la clé", () => {
   });
 });
 
-describe("② AUS à l'octet", () => {
-  it("V2Zwilling.jsx sans nos 2 lignes = le fichier de l'essai 95f36ee9b1", () => {
-    const s = lies("src/modules/v2/ansicht/zwilling/V2Zwilling.jsx");
-    const unsere = s.split("\n").filter((l) => l.includes("K-SZENARIEN-ECHT"));
-    expect(unsere).toHaveLength(2);
-    const ohne = s.split("\n").filter((l) => !l.includes("K-SZENARIEN-ECHT")).join("\n");
-    expect(ohne).not.toMatch(/SzenarienEcht|szenarienEcht/);
-    expect(crypto.createHash("sha256").update(ohne).digest("hex")).toBe("4254da21f57d7f3eb240e52e6929e9522076608b36870253dee78ec575a82d4b");
+describe("② AUS à l'octet : l'avant = HEAD moins le lot (CALCULÉ)", () => {
+  let AVANT;
+  beforeAll(() => { AVANT = avantRendern(OPT); }, 900000);   // réf, fichier ou bloc introuvable → NON PROUVÉ (rouge)
+  it("V2Zwilling.jsx : HEAD moins nos 2 blocs (liste fermée, chacun une fois) ne porte plus rien du lot ; l'avant est calculé sur l'arbre testé", () => {
+    const f = "src/modules/v2/ansicht/zwilling/V2Zwilling.jsx";
+    const s = lies(f);
+    expect(s.split("\n").filter((l) => l.includes("K-SZENARIEN-ECHT"))).toHaveLength(2);
+    const ohne = vorherLot(s, LOT_DATEIEN[f], f);
+    expect(ohne).not.toMatch(/SzenarienEcht|szenarienEcht|K-SZENARIEN-ECHT/);
+    expect(AVANT.sha).toMatch(/^[0-9a-f]{40}$/);
+    expect(AVANT.sha).toBe(kopf(WURZEL));
   });
   for (const basis of [{}, { [R3]: "an" }, { [ECHT]: "an" }, { [R3]: "an", [ECHT]: "an" }]) {
-    it(`V2Szenarien : même rendu clé absente / « aus » / « AN » (cartes ${JSON.stringify(basis)})`, () => {
+    it(`V2Szenarien : l'avant = clé absente / « aus » / « AN » (cartes ${JSON.stringify(basis)})`, () => {
+      const avant = AVANT.daten[JSON.stringify(basis)];
+      expect(typeof avant).toBe("string");
       _readFromFuerBank(basis);
-      const ref = renderToStaticMarkup(createElement(V2Szenarien, {}));
+      expect(renderToStaticMarkup(createElement(V2Szenarien, {}))).toBe(avant);
       for (const v of ["aus", "AN", "ein"]) {
         _readFromFuerBank({ ...basis, [CLE]: v });
         const html = renderToStaticMarkup(createElement(V2Szenarien, {}));
-        expect(html).toBe(ref);
+        expect(html).toBe(avant);
         expect(html).not.toMatch(/data-v2-szenarien-echt/);
       }
-      if (!basis[R3]) expect(ref).toBe("");   // R3 éteinte : V2Szenarien ne rendait rien, et ne rend toujours rien
+      if (!basis[R3]) expect(avant).toBe("");   // R3 éteinte : V2Szenarien ne rendait rien, et ne rend toujours rien
     });
   }
+  it("contre-épreuve : clé AN avec echte_daten ET R3 AN → le rendu n'est plus celui de l'avant (le banc voit la clé)", () => {
+    _readFromFuerBank({ [R3]: "an", [ECHT]: "an", [CLE]: "an" });
+    const an = renderToStaticMarkup(createElement(V2Szenarien, {}));
+    expect(an).not.toBe(AVANT.daten[JSON.stringify({ [R3]: "an", [ECHT]: "an" })]);
+    expect(an).toMatch(/data-v2-szenarien-echt/);
+  });
+  it("contre-épreuve : un écart injecté dans le code de l'avant (V2Zwilling.jsx du worktree) → la comparaison est ROUGE", () => {
+    const M = avantRendern({ ...OPT, mutation: (dir) => {
+      const f = path.join(dir, "src/modules/v2/ansicht/zwilling/V2Zwilling.jsx"); const alt = fs.readFileSync(f, "utf8");
+      const satz = "export function V2Szenarien(";
+      if (alt.split(satz).length - 1 !== 1) throw new Error("NON PROUVÉ : phrase de repère absente de l'avant");
+      fs.writeFileSync(f, alt.replace(satz, () => "export function V2Szenarien(...args) { return <p data-mutation=\"1\">X</p>; }\nexport function V2SzenarienAlt("));
+    } });
+    const basis = { [R3]: "an" };
+    _readFromFuerBank(basis);
+    expect(renderToStaticMarkup(createElement(V2Szenarien, {}))).toBe(AVANT.daten[JSON.stringify(basis)]);
+    expect(M.daten[JSON.stringify(basis)]).not.toBe(AVANT.daten[JSON.stringify(basis)]);
+  }, 900000);
+  it("NON PROUVÉ : réf absente, fichier du lot absent → ROUGE (jamais un vert)", () => {
+    expect(() => avantRendern({ ...OPT, ref: "origin/reprise/gibt-es-nicht-1219" })).toThrow(/^NON PROUVÉ/);
+    expect(() => avantRendern({ ...OPT, lot: { "src/modules/v2/ansicht/zwilling/gibtEsNicht1219.jsx": [["x", ""]] } })).toThrow(/^NON PROUVÉ/);
+  }, 900000);
+  it("une ligne du lot changée, ôtée ou doublée → bloc introuvable → ROUGE ; témoin : l'arbre testé passe (2 blocs)", () => {
+    let bloecke = 0;
+    for (const [f, liste] of Object.entries(LOT_DATEIEN)) {
+      const heute = lies(f);
+      expect(vorherLot(heute, liste, f)).not.toBe(heute);   // témoin
+      for (const [neu] of liste) {
+        bloecke++;
+        const mitte = Math.floor(neu.length / 2);
+        expect(() => vorherLot(heute.replace(neu, () => `${neu.slice(0, mitte)}X${neu.slice(mitte)}`), liste, f), "changé").toThrow(/^NON PROUVÉ/);
+        expect(() => vorherLot(heute.replace(neu, () => ""), liste, f), "ôté").toThrow(/^NON PROUVÉ/);
+        expect(() => vorherLot(heute.replace(neu, () => neu + neu), liste, f), "doublé").toThrow(/^NON PROUVÉ/);
+      }
+    }
+    expect(bloecke).toBe(2);
+  });
 });
 
 describe("③ AN, clés d'exercice éteintes", () => {

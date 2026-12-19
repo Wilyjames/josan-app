@@ -2,7 +2,7 @@
 
 **Clé** : `read_from["concept:v2_szenarien_echt_1219"] = "an"` — AUS par défaut (absente). Livrée AUS (clé neuve, 19.12.2026, branche `c3/szenarien-echt-1219`). Aucune migration.
 **Profil** : jedes Büro-Profil mit der Zwilling-Steuerung (Reiter „Szenarien“). Namen sieht, wer sie auch im Wochenplan sieht (Namenspforte `anschluss/sicht.js`). Der Mitarbeiter hat diesen Bildschirm nicht (kein Planspiel, keine Steuerung).
-**Rückweg** : clé absente, illisible ou ≠ "an", OU `concept:v2_echte_daten_1217` ≠ "an" (règle : aucun écran concept:v2_* AN sans echte_daten AN) → `V2Szenarien` (`src/modules/v2/ansicht/zwilling/V2Zwilling.jsx`) suit son chemin d'hier, à l'octet : sans nos 2 lignes, le fichier est celui de l'essai 95f36ee9b1 (empreinte sha256 au banc ②).
+**Rückweg** : clé absente, illisible ou ≠ "an", OU `concept:v2_echte_daten_1217` ≠ "an" (règle : aucun écran concept:v2_* AN sans echte_daten AN) → `V2Szenarien` (`src/modules/v2/ansicht/zwilling/V2Zwilling.jsx`) suit son chemin d'hier, à l'octet : l'avant est CALCULÉ au moment du banc ② : l'arbre testé moins nos 2 blocs de `V2Zwilling.jsx` (liste fermée `_szenarienEchtLot.js`, chaque bloc exactement une fois, sinon « NON PROUVÉ ») ; aucun sha ni empreinte figée.
 
 ## Pourquoi
 INVENTAIRE-A-PROGRAMMER l.50 (ordre n°12 du Chef) : l'écran « Szenarien » ne calculait que sur une COPIE FICTIVE (`ansicht/choix/choixWelt.js` → `kriseWelt.js`, fiche `concept-v2-ecran-szenarien-1218.md` « monde d'exercice »). Concept 10.3 : « une seule entrée… le premier choix est la question métier » ; bandeau permanent *Simulation · keine Änderungen am Einsatzplan*.
@@ -25,7 +25,7 @@ Aucune valeur réglable. La semaine est celle affichée au Wochenplan, sinon cel
 Rien n'est écrit, envoyé, réservé ni planifié : la copie de l'état ne retourne jamais à l'app (banc ⑤ : état gelé en profondeur, identique après). Aucun droit ajouté. Aucun fichier épinglé touché. Les clés d'exercice R3 restent éteintes.
 
 ## Preuve
-`src/__tests__/c3-szenarien-echt-1219/szenarien-echt-1219.test.jsx` — ① la clé ; ② AUS à l'octet (empreinte + rendu identique clé absente/« aus »/« AN », avec et sans R3/echte) ; ③ AN : question d'abord, bandeau, 4 questions, aucune Übung, plan absent = « nicht gelesen » ; ④ modèle sur le monde de banc inventé (Ausfall, double affectation dite + contre-épreuve, Fahrzeug weg, Fuhrpark non lu) ; ⑤ aucune écriture ; ⑥ source. 18/18 UTC et Europe/Berlin sous le surveillant de paie ; mutation (clé forcée) : 5 rouges.
+`src/__tests__/c3-szenarien-echt-1219/szenarien-echt-1219.test.jsx` — ① la clé ; ② AUS à l'octet (avant calculé, sans empreinte, + rendu identique clé absente/« aus »/« AN », avec et sans R3/echte) ; ③ AN : question d'abord, bandeau, 4 questions, aucune Übung, plan absent = « nicht gelesen » ; ④ modèle sur le monde de banc inventé (Ausfall, double affectation dite + contre-épreuve, Fahrzeug weg, Fuhrpark non lu) ; ⑤ aucune écriture ; ⑥ source. 18/18 UTC et Europe/Berlin sous le surveillant de paie ; mutation (clé forcée) : 5 rouges.
 
 ## Empfehlung: an
 Avec `concept:v2_echte_daten_1217` (déjà « an » en prod). Donne au bureau les deux questions de perturbation sur le plan réel, sans aucune donnée inventée ; hors R3.
