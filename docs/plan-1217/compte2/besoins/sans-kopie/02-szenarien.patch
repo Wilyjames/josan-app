@@ -1,0 +1,22 @@
+diff --git a/src/modules/v2/ansicht/zwilling/V2Zwilling.jsx b/src/modules/v2/ansicht/zwilling/V2Zwilling.jsx
+index d55916e636..c5b971cd83 100644
+--- a/src/modules/v2/ansicht/zwilling/V2Zwilling.jsx
++++ b/src/modules/v2/ansicht/zwilling/V2Zwilling.jsx
+@@ -25,7 +25,7 @@ import { stundenText } from "../../kern/index.js";
+ import { kriseVollAn } from "../krise/schalter.js";
+ import { Krise1640 } from "../krise/Krise1640.jsx";
+ import { KriseBelastung } from "../krise/KriseBelastung.jsx";
+-import { V2K_CSS } from "../krise/stil.js";
++import { V2K_CSS } from "../krise/stil.js"; import { ohneKopieAn } from "../ohnekopie/schalter.js"; import { NichtGelesen } from "../ohnekopie/NichtGelesen.jsx";   /* C2-SANS-KOPIE (I159, besoin C1) : Szenarien = Übung sur copie → fix:v2_sans_kopie_1219 + echte_daten AN : « nicht gelesen » ; AUS : à l'octet */
+ import { plaeneRechnen, PREISQUELLE } from "../krise/uebung.js";
+ import { bildFuerProfil, betragVerborgen, NICHT_FREIGEGEBEN, GELD_HINWEIS } from "./kriseFinition.js";
+ import { Krise1640OhneGeld } from "./kriseFinition.jsx";
+@@ -297,7 +297,7 @@ function SzenarienInhalt({ zuTab = null, hier = false }) {
+ 
+ /** `zuTab` : ouvre un onglet de l'hôte (Vergleich) ; `hier` : l'écran Krise est rendu ici (il n'est pas déjà dessous). */
+ export function V2Szenarien({ zuTab = null, hier = false }) {
+-  if (!v2SzenarienAn()) return null;
++  if (!v2SzenarienAn()) return null; if (ohneKopieAn()) return <NichtGelesen titel="Szenarien" anker="v2.szenarien" />;
+   return <SzenarienInhalt zuTab={zuTab} hier={hier} />;
+ }
+ 
