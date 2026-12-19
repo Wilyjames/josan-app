@@ -145,24 +145,25 @@ describe("② Chromium · 390 / 1280 · clair / sombre", () => {
       await hz.waitFor();
       await page.locator('[data-v2hz="ziel"]', { hasText: "KW 51 vollständig bestätigt" }).waitFor();
       const text = (await hz.innerText()).replace(/\s+/g, " ");
-      expect(text).toMatch(/Deine Rolle heute: Einsatzleitung/);
-      expect(text).toMatch(/Heute in Vertretung: Unterkunft/);
+      // compte 2 · R1 (COORD 1, 18.12 23:00) : rôle, Vertretung et ligne §10.2 sont ceux de V2-MZ (① les montre sur l'hôte réel),
+      // jamais en double dans « Heute zuerst ». L'acteur est lu (sans prop ich) : l'objectif attendu ci-dessus est celui de l'Einsatzleitung.
+      expect(text).not.toMatch(/Deine Rolle heute|Heute in Vertretung|in Vertretung:/);
       expect(await page.locator('[data-v2hz="prio"] > li').count()).toBeLessThanOrEqual(3);
       expect(await page.locator('[data-v2hz="prio"] > li[data-dringend]').count()).toBeGreaterThan(0);
       expect(text).not.toMatch(/\d\s?h\b(?!\w)/);
       const vorne = await page.evaluate(() => { const v = document.querySelector('[data-anker="v2.hz"]'); const m = document.querySelector('[data-anker="mein-zwilling"]'); return !!(v && m && (v.compareDocumentPosition(m) & Node.DOCUMENT_POSITION_FOLLOWING)); });
       expect(vorne, `${wo} : le bloc au-dessus de l'écran`).toBe(true);
-      const knopf = page.locator('[data-geste="v2-hz-aktion"]');
-      expect(await knopf.innerText()).toBe("Meine Aufgaben öffnen");
-      await knopf.click();
-      await knopf.focus(); await page.keyboard.press("Tab"); await page.keyboard.press("Shift+Tab");
-      const ring = await page.evaluate(() => { const s = getComputedStyle(document.activeElement); return parseFloat(s.outlineWidth) > 0 && s.outlineStyle !== "none"; });
-      expect(ring, `${wo} : focus visible`).toBe(true);
+      // R1 : le bouton de la ligne §10.2 est celui de V2-MZ ; le bloc n'a aucun élément focalisable (rien ne piège le clavier)
+      expect(await page.locator('[data-geste="v2-hz-aktion"]').count(), `${wo} : pas de 2e bouton`).toBe(0);
+      expect(await hz.locator("button, a[href], input, [tabindex]").count(), `${wo} : rien à focaliser dans le bloc`).toBe(0);
       expect(await page.evaluate(breitOk), `${wo} : pas de défilement en largeur`).toSatisfy(([a, b]) => a <= b);
       // compte Mitarbeiter (aucun profil de bureau) : rôle non inventé
       await page.evaluate(() => window.__zeigen(true, { maId: "m-1" }));
       await page.locator('[data-anker="v2.hz"]').waitFor();
-      expect((await page.locator('[data-anker="v2.hz"]').innerText()).replace(/\s+/g, " ")).toMatch(/Deine Rolle heute: nicht gemessen/);
+      await page.locator('[data-v2hz="ziel"]', { hasText: "Tagesziel: nicht gemessen" }).waitFor();   // aucun profil de bureau : rien d’inventé
+      const maText = (await page.locator('[data-anker="v2.hz"]').innerText()).replace(/\s+/g, " ");
+      expect(maText).not.toContain("KW 51 vollständig bestätigt");   // l'objectif de l'Einsatzleitung n'est pas prêté au Mitarbeiter
+      expect(maText).not.toMatch(/Deine Rolle heute/);
       expect(page.anfragen, wo).toEqual([]);
       expect(page.fehler, wo).toEqual([]);
       await page.context().close();
