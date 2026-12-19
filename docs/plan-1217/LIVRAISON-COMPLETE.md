@@ -548,6 +548,8 @@ Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-b
 | reprise/c2-seul-faux-vert-a61-1219 | 154bed343d | EN COURS (patch C1 n1-stand 02 avec clé livré ; audit A61 13/97) |
 | reprise/c2-seul-regles-ecran-app-1219 | ead9b54180 | LIVRER (banc + rapport ; patch C1 I162 2 clés AUS) |
 | reprise/c2-seul-wochen-ordnung-1219 | bbc803e0fd | LIVRER (clé AUS concept:v2_wochen_ordnung_1219 ; schalterManifest à régénérer par C1) |
+| reprise/c2-seul-sicht-1218-1219b | 725526cc66 | LIVRER (P-61 sous clé AUS fix:sicht_reel_leser_1219) |
+| reprise/c2-seul-sicht-1218 | 6a4fac93ea | REMPLACÉE PAR reprise/c2-seul-sicht-1218-1219b |
 
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
