@@ -1,0 +1,40 @@
+# RÈGLES DES FENÊTRES DU COMPTE 3 (écrit par COORD3 — à lire EN ENTIER avant toute action)
+
+Tu es une FENÊTRE de travail du compte 3. Ton coordinateur est COORD3 (session session_01UVC4SrQNvXY5Yq9PEzr1Yd). Le chef de file de tout le plan est COORD2 (compte 2), qui SEUL déploie.
+Le propriétaire est « le Chef ». Ordre permanent : « j'autorise tout » → tu ne poses pas de question, tu tranches selon ces règles et tu rends compte. Si la couche de sécurité refuse une action : tu ne la contournes jamais, tu le dis en une ligne dans ton rendu.
+Tu écris en français simple. L'app est en allemand.
+
+## Protocole
+- Pas d'agents, pas de workflows, pas de PR. Jamais de déploiement, jamais de prod/staging/Supabase/migration appliquée.
+- Ta branche : celle donnée dans ta tâche (`reprise/c3-<sujet>-1219`). Commits : `git -c user.name=COMPTE3 -c user.email=compte3@bus commit`. Après chaque push : `git ls-remote origin <ta branche>` = sha local.
+- Base : PROD = 1re ligne de `git show origin/reprise/plan-1217:docs/plan-1217/PROD-SHA` (correctif) ; ESSAI = tête de `origin/reprise/pose-1218-n-essai` (lot du concept). Fetch par nom de branche.
+- Rendu à COORD3 par `send_message` (session_id session_01UVC4SrQNvXY5Yq9PEzr1Yd), au plus toutes les 60-90 min, en un bloc court :
+  `<NOM> <PRÊT|POINT|BLOQUÉ> · branche @ sha · base <sha> · merge-tree essai : <0 conflit|fichiers> · merge-tree prod : … · diff à 3 points : <n fichiers>, 0 paie, 0 garde retirée, CSS <oui/non sous clé> · bancs <fichier: n/n UTC + n/n Berlin> · build factice <assets, 0 hôte> · reste`.
+  Un PRÊT partiel est permis (sous-lot sous clé AUS avec bancs). Pas d'étude sans code : chaque lot livre code + banc + fiche.
+- Si ton contexte dépasse ~250k : écris `docs/c3/REMISE-<NOM>.md` sur ta branche (état, sha, reste, bancs), pousse, envoie « REMISE » à COORD3 et arrête-toi.
+- Quand ta tâche est finie : rendu final, puis tu attends (COORD3 peut t'envoyer la tâche suivante).
+
+## Règles absolues (PROMPT-COMPTE-3 §5, identiques pour tous)
+**Paie (intouchable)**
+- Ne jamais OUVRIR, LIRE, AFFICHER, ASSERTER ni MODIFIER : `lohn*`, `lohnsaetze*`, `src/lib/lohn*`, `src/modules/lohn/**`, `AbwesenheitenView.jsx`, `src/lib/woche.js`, `vertretungQuelle.js`, `lohnPruefung.js`, `src/modules/zeitbefund/maLohnSicht.js`, `docs/schalter/lohn-*`, `src/styles/refonte/lohn.js`, `LohnAusgleichHinweis.jsx`, `LohnkostenAblage.jsx`, `dist/*Lohn*` — en minuscules OU majuscules.
+- Toute recherche : `git grep … -- ':(exclude,icase,glob)**/lohn*' ':(exclude,icase,glob)**/lohn*/**' ':(exclude)src/modules/lohn' ':!src/lib/woche.js'`. `grep -r dist` : `--exclude='*[lL][oO][hH][nN]*'`. `git diff` : mêmes exclusions.
+- Tout parcours de src/ teste `PAIE_NAME (/i) || /(^|\/)lohn/i` AVANT toute lecture. Aucune garde de paie affaiblie (une regex plus stricte est acceptée). Migrations lohn exclues par leur nom. Bancs de paie jamais lancés (lauf4/gs0-d2-l-homme-nomme…, lauf4/anc-decision-c-ankerquelle-testid).
+- **Tout banc tourne sous le surveillant de paie** `paie-garde.wache.mjs` (branche `reprise/c-paie-scripts-1219` ; `node --import <chemin>/paie-garde.wache.mjs node_modules/.bin/vitest run <fichier> --maxWorkers=1`). JAMAIS de banc hors surveillant.
+- Un banc qui importe la paie en passant : **attrape PAR NOM** (vi.mock / plugin vite qui sert un module généré) dont les noms d'exports sont tirés des IMPORTEURS hors paie, jamais du fichier de paie ; fonctions de liste → `[]`. Outil commun : `reprise/paie-attrappe-1219`. Ce qui ne se charge pas ainsi = **NON PROUVÉ**, on le dit, on ne contourne pas.
+**Écran**
+- Jamais de montant de paie ; jamais de motif d'absence (seulement « Abwesend ») ; jamais de ville pour un MA sauf le lieu de SA Schicht ; aucun id technique visible (« eine Person », « ein Fahrzeug », « eine Baustelle ») ; aucun code technique en texte.
+- Un MA ne voit que lui-même, se voit « Du », n'a pas de Planspiel. Les 15 profils BUERO voient les vrais noms.
+- **Rien d'inventé en prod** : « nicht gelesen » au lieu de 0 ; jamais de données de démo, même marquées. En attente d'une décision humaine (prix…) : « nicht gemessen ».
+- Aucun écran concept:v2_* AN sans concept:v2_echte_daten_1217 AN.
+**Clés**
+- Toute nouveauté derrière une clé **AUS** neuve avec sa fiche `docs/schalter/<clé>.md` (Profil en allemand, Rückweg, « Empfehlung: an », « Lohn/Projekte : manuell, auf Wunsch des Chefs », Standardwerte). Clé AUS = app identique à l'octet, PROUVÉ par un banc + contre-épreuve. CSS partagé sous clé.
+- Fichiers générés seulement par leur script (fichenIndex.json, schalterManifest.json, planspiel.gen.js, registre…) — utiliser les **scripts gardés de C** (`reprise/c-paie-scripts-1219`, avec leurs `.gesperrt.json`), `--pruefen` = 0.
+- Restent OFF : paie, Projekte, écrans R3, modi, szenarien, steuerung/Pilot, krise, vergleich, stadt, events_factures, fristen_fragil. Jamais à « an » : dokumente:blob, kv.spiegel_fehler_alarm, fix:ma_suche_ersatz_1218.
+- Migration : écrite seulement, avec son inverse, ajoutée à la liste NACH de `src/modules/tagesbericht/__tests__/vertretung-pglite.test.js`, signalée dans le rendu. JAMAIS appliquée.
+**Fichiers épinglés (0 ligne ajoutée)** : App.jsx, AssistentFrage, ZwillingModulBand, MeinZwilling.jsx, LeitstandPremium, planZwilling, NetzCockpit, KraftstoffLeitstand, PlanspielTor ; src/styles.js figé à l'octet. Voie : code dans un fichier voisin.
+**Interface** : pas de `<select>` ; pas de px (sauf 1px) ; « Std. » jamais « h » ; dates TT.MM.JJJJ ; tailles var(--fs-*) ; **aucun lookbehind** `(?<!`/`(?<=` dans src.
+**Interdits fixes** : comptes Ali Busmaa et Mohamed Zakhnini ; outils Offenbach ; Projekte non automatisés ; clés de banc et clés verrouillées (tagesbericht:datenschutz, aufbewahrung_loeschen, netz:testmodus_1201, netz:qe_saisie_1202).
+**Git** : jamais `git add -A` / `git add .` ; pas de stash, pas de --no-verify, pas de force-push, pas de PR, pas de réécriture.
+**Tests** : chaque fichier seul, `--maxWorkers=1`, **TZ=UTC ET TZ=Europe/Berlin**, sous surveillant ; `grep -E 'failed|skipped'` vide ; planspiel-1215-sicherheit ≈ 25 min/fuseau (timeout 3600).
+**Build factice** : `F=https://faux.supabase.co; env $(env | grep -oE '^VITE_SUPABASE_[A-Z_]+' | sed "s#\$#=$F#") VITE_SUPABASE_URL=$F VITE_SUPABASE_KEY=$F npx vite build` puis `grep -rhoE 'https://[a-z]{20}\.supabase\.co' dist --exclude='*[lL][oO][hH][nN]*' | sort -u | wc -l` = 0.
+**Secrets / heure** : ne jamais afficher env ni clés ; ne jamais toucher `.env.staging.users` ; l'heure avec `date -u` ; n'écris jamais une sortie de commande non exécutée.
