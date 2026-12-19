@@ -1,0 +1,295 @@
+// ============================================================
+//  C2-AUS-OCTET-GLOBAL (I132, compte 2, 19.12.2026) — PREUVE GLOBALE : toute clé c2 AUS = l'app à l'octet.
+//  Les lots C2 l'ont prouvé un par un ; ce banc le prouve pour TOUTES les clés à la fois, dans Chromium.
+//  Scène : celle de C2-ZUGANG (src/modules/v2/ansicht/__tests__/c2-zugang-1219-chromium.test.jsx), les VRAIS composants
+//  assemblés (rolldown) et posés dans Chromium, SANS RÉSEAU (toute requête http(s) est coupée et fait échouer le banc),
+//  read_from SIMULÉ (_readFromFuerBank), lecteurs de clés et d'acteur posés à la main. Données inventées (copie).
+//  Clés V2 : TOUTES les chaînes « concept:v2_… » lues par src/ (hors tests, hors paie, relevées à l'exécution : la même
+//  règle donne la liste de la branche où le banc tourne) + les clés écrites par concaténation dans la scène C2-ZUGANG.
+//  Clés c2 : celles du registre du compte 2 (docs/plan-1217/compte2/REGISTRE-C2.md) à l'écriture ; ensuite, toute clé V2
+//  qui n'est pas dans la liste `basis` de la référence (les clés d'avant le compte 2) — une clé ajoutée par le train y entre.
+//  Deux scènes : A — toutes les clés V2 éteintes ; B — les clés d'avant le compte 2 à « an » (les écrans se montrent),
+//  les clés c2 éteintes. Éteintes = absentes, puis toutes à « aus », « AUS », « » (vide), « false ».
+//  Matrice : 3 profils (Büro, Disponent, Mitarbeiter) × 16 scènes (les 14 de C2-ZUGANG, plus Mein Zwilling et Pilot vus
+//  par le profil) × 390 et 1280 × clair et sombre = 192 empreintes par scène.
+//  EMPREINTE : sha256 du innerHTML de #wurzel, NORMALISÉ par la règle `normalisieren` ci-dessous :
+//   1. ids aléatoires masqués : les ids de React useId (« :r1a: », « «r1a» », « _r_1a_ ») → « ID » ;
+//   2. heures masquées : « 8:05 », « 08:05 », « 08:05:12 » → « HH:MM » ;
+//   3. instants ISO (« 2026-12-18T10:00:00.000Z ») → « ISO ».
+//   Rien d'autre n'est touché (texte, classes, styles, attributs : à l'octet). L'horloge de la page est de plus figée
+//   (2026-12-18T10:00:00Z, fuseau Europe/Berlin, de-DE) : les heures masquées ne sont qu'une ceinture.
+//  RÉFÉRENCE (aus-octet-global-1219.json) : écrite sur la tête NUE de reprise/pose-1218-n-essai par CE fichier
+//  (AUS_OCTET_SCHREIBEN=1, clés c2 absentes) ; ailleurs (train c2) le banc rejoue et attend la même empreinte partout.
+//  Écart → le banc nomme « profil · scène · largeur · thème » ; AUS_OCTET_SONDE=<fichier> écrit les sondes au lieu d'échouer.
+//  Contre-épreuve : une clé c2 à « an » (scène B) change au moins une empreinte (inverse_1219, ecran_krise_1217).
+//  Mitarbeiter (scènes A et B) : aucun montant en €, aucun motif d'absence (seulement « abwesend »), aucune ville, aucun
+//  autre nom que le sien (« MA-T »).
+//  Ce banc n'ouvre ni n'importe aucun fichier de paie.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import process from "node:process";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { css } from "../../styles.js";
+import { chromiumOeffnen, buendeln } from "../mod-gemeinsam-1111/_chromium.js";
+
+const DATEI = new URL("./aus-octet-global-1219.json", import.meta.url);
+const WURZEL = process.cwd();
+const BREITEN = [390, 1280];
+const THEMEN = ["hell", "dunkel"];
+const UHR = new Date("2026-12-18T10:00:00Z");
+
+// Profils : l'acteur posé par akteurLeserSetzen (role du compte, drole du profil).
+export const PROFILE = {
+  "Büro": { role: "disposition", drole: "chefin" },
+  "Disponent": { role: "disposition", drole: "einsatzleiter" },
+  "Mitarbeiter": { role: "mitarbeiter", drole: "mitarbeiter" },
+};
+
+// Clés écrites par concaténation (« "concept:v2_" + k ») dans la scène C2-ZUGANG — absentes d'un relevé littéral.
+const ZUGANG_ALLE = ["chiffres_1219", "ecran_dossier_1217", "ecran_krise_1217", "ecran_lage_1217", "ecran_lage_voll_1218", "ecran_mz_1217", "ecran_nutzen_1219",
+  "ecran_selbst_1217", "ecran_stadt_1217", "ecran_tafel_1219", "ecran_terrain_1217", "ecran_vergleich_1217", "ecran_wochenplan_1217", "ergebnis_1218",
+  "inverse_1219", "krise_voll_1218", "libellen_1218", "messen_1219", "niveau4_1219", "pilot_1219", "ressourcen_1219", "selbst_faelle_1217", "warum_1218"];
+
+// Fichiers de paie : JAMAIS lus, même pour y chercher une clé.
+const LOHN = /(^|\/)(lohn[^/]*|AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$|\/modules\/lohn\/|\/lib\/lohn/;
+
+/** Toutes les clés c2 lues par src/ (hors tests, hors paie), triées. */
+export function c2Schluessel() {
+  const s = new Set(ZUGANG_ALLE.map((k) => `concept:v2_${k}`));
+  const gehen = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      const rel = path.relative(WURZEL, p).split(path.sep).join("/");
+      if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") gehen(p); continue; }
+      if (!/\.(m?js|jsx)$/.test(e.name) || /\.test\./.test(e.name) || LOHN.test(rel)) continue;
+      for (const m of fs.readFileSync(p, "utf8").matchAll(/concept:v2_[a-z0-9_]*[a-z0-9]/g)) s.add(m[0]);
+    }
+  };
+  gehen(path.join(WURZEL, "src"));
+  return [...s].sort();
+}
+
+/** LA RÈGLE DE NORMALISATION (cf. en-tête). */
+export function normalisieren(html) {
+  return html
+    .replace(/:r[0-9a-z]+:|«r[0-9a-z]+»|_r_[0-9a-z]+_/g, "ID")
+    .replace(/\b\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:?\d\d)?/g, "ISO")
+    .replace(/\b\d{1,2}:\d\d(?::\d\d)?\b/g, "HH:MM");
+}
+const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
+
+const BUEHNE = `
+import { createElement as h } from "react";
+import { createRoot } from "react-dom/client";
+import { flushSync } from "react-dom";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { _readFromFuerBank } from "src/data/backendFlag.js";
+import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
+import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
+import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
+import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
+import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
+import { LageVollAnsicht } from "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
+import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "src/modules/v2/ansicht/lage/kopie.js";
+import { V2WochenplanBand } from "src/modules/v2/ansicht/V2WochenplanBand.jsx";
+import { V2Dossier } from "src/modules/v2/ansicht/V2Dossier.jsx";
+import { V2Vergleich } from "src/modules/v2/ansicht/V2Vergleich.jsx";
+import { V2Krise } from "src/modules/v2/ansicht/V2Krise.jsx";
+import { V2Selbst } from "src/modules/v2/ansicht/V2Selbst.jsx";
+import { V2Ueberwachung } from "src/modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx";
+import { V2StadtSchicht } from "src/modules/v2/ansicht/stadt/V2StadtSchicht.jsx";
+import { V2TerrainMa } from "src/modules/v2/ansicht/terrain/V2TerrainMa.jsx";
+import { V2Ergebniskontrolle } from "src/modules/v2/ansicht/ergebnis/V2Ergebniskontrolle.jsx";
+import { V2MeinZwilling } from "src/modules/v2/ansicht/mz/V2MeinZwilling.jsx";
+import { V2PilotTor } from "src/modules/v2/ansicht/pilot/pilotHost.jsx";
+const KETTE = { glieder: [{ nr: 1, gemessen: true, wirksam: 280.5 }, { nr: 2, gemessen: true, wirksam: 280.5 }, { nr: 3, gemessen: true, wirksam: 211.5 },
+  { nr: 4, gemessen: true, geschaetzt: true, wirksam: 96 }, { nr: 5, gemessen: false }, { nr: 6, gemessen: false }, { nr: 7, gemessen: false }] };
+const EINS = [["a", "2026-12-14", 8, "A", false], ["b", "2026-12-14", 8, "B", true], ["c", "2026-12-15", 8, "A", false], ["d", "2026-12-16", 6, "B", false], ["e", "2026-12-17", 8, "A", true]]
+  .map(([sid, iso, stunden, baustelle, ok]) => ({ sid, iso, stunden, baustelle, geplant: true, stufen: { 3: ok } }));
+const SEITE = { global: 3, darf: true, vorschau: [{ stufe: 3, aktionen: 1483, allein: 2, nach_ja: 1467, bleiben: 1481 }, { stufe: 4, aktionen: 1483, allein: 1469, nach_ja: 0, bleiben: 14 }],
+  bereiche: [["planung", null], ["terrain", 4], ["leistung", null], ["ressourcen", null], ["konformitaet", null], ["kommunikation", 1], ["ablaeufe", null], ["projekte", 2], ["geld", 1]].map(([bereich, stufe]) => ({ bereich, stufe, wirksam: stufe == null ? 3 : stufe })) };
+const FAELLE = (tage) => ({ tage, von: "2026-12-18", bis: "2026-12-18", bereiche: { ablaeufe: { losgeschickt: 12, versuche: 15, beantwortet: 6, geschlossen: 4 },
+  terrain: { losgeschickt: 9, versuche: 9, beantwortet: null, geschlossen: null } } });
+const selbstBank = () => { const d = JSON.parse(JSON.stringify(SEITE));
+  return { lesen: async () => JSON.parse(JSON.stringify(d)), faelle: async (t) => FAELLE(t), heute: async () => ({ automatisch_heute: 3, alle: { terrain: 44 } }),
+    setzen: async ({ stufe, bereich }) => { const b = d.bereiche.find((x) => x.bereich === bereich); const vorher = b.stufe; b.stufe = stufe; b.wirksam = stufe == null ? d.global : stufe; return { bereich, stufe, vorher }; } }; };
+const UEB = { stand: "2026-12-18T18:00:00Z", quellen: [{ quelle: "kompass", herkunft: "kraftstoff_offen", zuletzt: "2026-12-18T17:30:00Z", offen: 2, nicht_mehr_gemeldet: 3, geschlossen: 0, ohne_grund: 0 }],
+  jobs: [{ name: "vernetzung-tick", zeitplan: "* * * * *", aktiv: true, zuletzt: "2026-12-18T17:59:00Z", status: "succeeded" }] };
+const SZENEN = {
+  lage: () => h(V2LageKopf, { daten: RW.leitstand(KW.HEUTE), faelle: [], heute: KW.HEUTE, onGehZu: () => {} }),
+  terrainLeitung: () => h(V2LageKopf, { daten: null, faelle: [], heute: "2026-12-18", onGehZu: () => {} }),
+  lageVoll: () => h(LageVollAnsicht, { quelle: { verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, bis: KOPIE_JETZT + 6 * 1440, stand: KOPIE_STAND, kopf: null, quellen: {} },
+    kette: KETTE, einsaetze: EINS, heute: "2026-12-16", onGehZu: () => {}, dossierAn: true }),
+  wochenplan: () => h(V2WochenplanBand),
+  dossier: () => h(V2Dossier, null),
+  vergleich: () => h(V2Vergleich, null),
+  krise: () => h(V2Krise, null),
+  selbst: () => h(V2Selbst, { porten: selbstBank() }),
+  ueberwachung: () => h(V2Ueberwachung, { rpc: async () => UEB }),
+  stadt: () => h(V2StadtSchicht, null),
+  terrainMa: () => h(V2TerrainMa, { q: null, name: "MA-T", zeit: new Date("2026-12-18T08:00:00Z") }),
+  ergebnis: () => h(V2Ergebniskontrolle, { onGehZu: () => {} }),
+  mz: () => h(V2MeinZwilling, { profile: ["einsatzleiter", "fuhrpark", "unterkunft", "material"] }),
+  mzMa: () => h(V2MeinZwilling, { profile: ["mitarbeiter"] }),
+  pilot: () => h(V2PilotTor, { ich: { drole: "chefin" } }),
+  pilotProfil: () => h(V2PilotTor, { ich: window.__akteur }),
+};
+window.__szenen = Object.keys(SZENEN);
+window.__zeigen = (szene, karte, akteur) => {
+  window.__akteur = akteur;
+  _readFromFuerBank(karte); schalterLeserSetzen(() => karte); akteurLeserSetzen(() => akteur);
+  if (window.__root) { window.__root.unmount(); window.__root = null; }
+  const w = document.getElementById("wurzel"); w.innerHTML = "";
+  window.__root = createRoot(w);
+  // comme l'app : un QueryClient au-dessus des écrans (neuf à chaque scène, sans nouvel essai : aucune requête ne part)
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  flushSync(() => window.__root.render(h(QueryClientProvider, { client: qc }, SZENEN[szene]())));
+};
+`;
+
+// Les scènes, dans l'ordre (lu dans la page pour que la liste soit celle du banc, pas une copie).
+const SZENEN = ["lage", "terrainLeitung", "lageVoll", "wochenplan", "dossier", "vergleich", "krise", "selbst", "ueberwachung", "stadt", "terrainMa", "ergebnis", "mz", "mzMa", "pilot", "pilotProfil"];
+
+// Contre-épreuve : clés c2 qu'on allume seules (scène B).
+const KONTRA = ["concept:v2_inverse_1219", "concept:v2_ecran_krise_1217"];
+
+const SCHRIFT = "html,body{margin:0;font-family:var(--jf);background:var(--grund)}#wurzel{padding:1rem;max-width:80rem;margin:0 auto;display:flex;flex-direction:column;gap:1rem}";
+
+let B = null;
+let SCHLUESSEL = [];
+
+async function seite({ breite, dunkel }) {
+  const ctx = await B.browser.newContext({ viewport: { width: breite, height: 900 }, hasTouch: breite < 600, isMobile: breite < 600, deviceScaleFactor: 1,
+    timezoneId: "Europe/Berlin", locale: "de-DE", colorScheme: dunkel ? "dark" : "light" });
+  await ctx.clock.setFixedTime(UHR);
+  const anfragen = [];
+  await ctx.route(/^https?:\/\//, (r) => { anfragen.push(r.request().url()); return r.abort(); });
+  const page = await ctx.newPage();
+  const fehler = [];
+  page.on("pageerror", (e) => fehler.push(String(e && e.message)));
+  await page.setContent(`<!doctype html><html lang="de" data-theme="${dunkel ? "dark" : "light"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${SCHRIFT}</style></head><body><div id="wurzel"></div></body></html>`);
+  await page.addScriptTag({ content: B.skript });
+  page.fehler = fehler; page.anfragen = anfragen;
+  return page;
+}
+
+
+/** Le relevé complet : { "profil · scène · largeur · thème": [sha256, longueur] } + le texte Mitarbeiter + les écarts réseau/erreur. */
+async function releve(k, nom = "x") {
+  const out = {}; const maText = {}; const stoer = [];
+  for (const breite of BREITEN) for (const thema of THEMEN) {
+    const page = await seite({ breite, dunkel: thema === "dunkel" });
+    for (const [profil, akteur] of Object.entries(PROFILE)) for (const szene of SZENEN) {
+      const wo = `${profil} · ${szene} · ${breite} · ${thema}`;
+      await page.evaluate(([s, kk, a]) => window.__zeigen(s, kk, a), [szene, k, akteur]);
+      await page.waitForTimeout(60);
+      const html = normalisieren(await page.evaluate(() => document.getElementById("wurzel").innerHTML));
+      out[wo] = [sha(html), html.length];
+      // diagnostic : AUS_OCTET_DUMP=<dossier> y écrit le DOM normalisé de chaque relevé (pour comparer deux branches)
+      if (process.env.AUS_OCTET_DUMP) { fs.mkdirSync(process.env.AUS_OCTET_DUMP, { recursive: true }); fs.writeFileSync(path.join(process.env.AUS_OCTET_DUMP, `${nom} · ${wo}.html`), html); }
+      if (profil === "Mitarbeiter") maText[wo] = await page.evaluate(() => document.getElementById("wurzel").innerText);
+    }
+    for (const x of page.anfragen) stoer.push(`${breite}-${thema} · réseau : ${x}`);
+    for (const x of page.fehler) stoer.push(`${breite}-${thema} · erreur : ${x}`);
+    await page.context().close();
+  }
+  return { out, maText, stoer };
+}
+
+const ecarts = (ist, soll) => Object.keys({ ...soll, ...ist }).filter((n) => JSON.stringify(ist[n]) !== JSON.stringify(soll[n]));
+
+/** Les clés c2 du registre du compte 2 (docs/plan-1217/compte2/REGISTRE-C2.md), s'il est là. */
+function registerSchluessel() {
+  const p = path.join(WURZEL, "docs/plan-1217/compte2/REGISTRE-C2.md");
+  if (!fs.existsSync(p)) return [];
+  return [...new Set([...fs.readFileSync(p, "utf8").matchAll(/concept:v2_[a-z0-9_]*[a-z0-9]/g)].map((m) => m[0]))].sort();
+}
+
+let REF = null;
+let BASIS = [];   // clés V2 d'avant le compte 2 (lues sur la pose n, hors registre c2) : « an » dans la scène B
+let C2 = [];      // clés c2 sur la branche où le banc tourne : toutes les clés lues − BASIS
+const STAND = {};
+
+// Scène A : toutes les clés V2 éteintes (absentes ou `wert`). Scène B : les clés d'avant le compte 2 à « an », les clés c2 absentes ou `wert`.
+// Diagnostic seulement (jamais pour la référence) : AUS_OCTET_AN="clé,clé" force ces clés à « an » dans les deux scènes,
+// pour montrer qu'un écart vient de CETTE clé et d'aucune autre.
+const DIAG_AN = Object.fromEntries((process.env.AUS_OCTET_AN || "").split(",").filter(Boolean).map((k) => [k, "an"]));
+const karteA = (wert, extra = {}) => ({ ...(wert === undefined ? {} : Object.fromEntries(SCHLUESSEL.map((k) => [k, wert]))), ...DIAG_AN, ...extra });
+const karteB = (wert, extra = {}) => ({ ...Object.fromEntries(BASIS.map((k) => [k, "an"])), ...(wert === undefined ? {} : Object.fromEntries(C2.map((k) => [k, wert]))), ...DIAG_AN, ...extra });
+
+beforeAll(async () => {
+  SCHLUESSEL = c2Schluessel();
+  if (process.env.AUS_OCTET_SCHREIBEN === "1" && process.env.AUS_OCTET_AN) throw new Error("AUS_OCTET_AN est un diagnostic : jamais avec AUS_OCTET_SCHREIBEN");
+  if (process.env.AUS_OCTET_SCHREIBEN === "1") {
+    const reg = new Set(registerSchluessel());
+    BASIS = SCHLUESSEL.filter((k) => !reg.has(k));
+  } else BASIS = JSON.parse(fs.readFileSync(DATEI, "utf8")).basis;
+  C2 = SCHLUESSEL.filter((k) => !BASIS.includes(k));
+  const c = await chromiumOeffnen();
+  if (!c.browser) { B = { grund: c.grund }; return; }
+  B = { browser: c.browser, skript: await buendeln(BUEHNE) };
+  STAND.a = await releve(karteA(undefined), "A");
+  STAND.b = await releve(karteB(undefined), "B");
+  if (process.env.AUS_OCTET_SCHREIBEN === "1") {
+    fs.writeFileSync(DATEI, `${JSON.stringify({ quelle: "reprise/pose-1218-n-essai (tête nue)", basis: BASIS, c2: C2, a: STAND.a.out, b: STAND.b.out }, null, 1)}\n`);
+  }
+  REF = JSON.parse(fs.readFileSync(DATEI, "utf8"));
+}, 900000);
+afterAll(async () => { if (B && B.browser) await B.browser.close(); });
+
+describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, à l'octet (Chromium, sans réseau)", () => {
+  it("le relevé couvre 3 profils × 16 scènes × 2 largeurs × 2 thèmes, deux scènes, ≥ 100 clés V2 dont ≥ 40 c2", () => {
+    if (!B.browser) throw new Error(`Chromium absent : ${B.grund}`);
+    const n = 3 * SZENEN.length * BREITEN.length * THEMEN.length;
+    expect(Object.keys(REF.a)).toHaveLength(n);
+    expect(Object.keys(REF.b)).toHaveLength(n);
+    expect(SCHLUESSEL.length).toBeGreaterThanOrEqual(100);
+    expect(C2.length).toBeGreaterThanOrEqual(40);
+    expect(SCHLUESSEL.every((k) => /^concept:v2_[a-z0-9_]+$/.test(k))).toBe(true);
+    // la scène B montre vraiment les écrans : au moins 12 scènes non vides au Büro
+    expect(new Set(Object.entries(REF.b).filter(([k, [, l]]) => k.startsWith("Büro") && l > 0).map(([k]) => k.split(" · ")[1])).size).toBeGreaterThanOrEqual(12);
+  });
+
+  it("clés c2 absentes : même empreinte que la référence (scènes A et B), aucune requête réseau, aucune erreur de page", () => {
+    expect([...STAND.a.stoer, ...STAND.b.stoer]).toEqual([]);
+    expect(ecarts(STAND.a.out, REF.a)).toEqual([]);
+    expect(ecarts(STAND.b.out, REF.b)).toEqual([]);
+  });
+
+  for (const [name, wert] of [["« aus »", "aus"], ["« AUS »", "AUS"], ["« » (vides)", ""], ["« false »", "false"]]) {
+    it(`clés c2 à ${name} : même empreinte partout (scènes A et B)`, async () => {
+      const a = await releve(karteA(wert));
+      const b = await releve(karteB(wert));
+      expect([...a.stoer, ...b.stoer]).toEqual([]);
+      expect(ecarts(a.out, REF.a)).toEqual([]);
+      expect(ecarts(b.out, REF.b)).toEqual([]);
+    }, 900000);
+  }
+
+  it("contre-épreuve : une clé c2 à « an » change au moins une empreinte", async () => {
+    for (const k of KONTRA) {
+      expect(C2).toContain(k);
+      const r = await releve(karteB(undefined, { [k]: "an" }));
+      const d = ecarts(r.out, REF.b);
+      if (process.env.AUS_OCTET_SONDE) fs.appendFileSync(process.env.AUS_OCTET_SONDE, `SONDE ${k} : ${d.length} ${d.slice(0, 3).join(" | ")}\n`);
+      else expect(d.length, `${k} à « an »`).toBeGreaterThan(0);
+    }
+  }, 900000);
+
+  it("Mitarbeiter (scènes A et B) : ni montant de paie, ni motif d'absence, ni ville, ni autre personne que lui", () => {
+    const befund = [];
+    const MOTIF = /\b(krank\w*|urlaub\w*|AU-?Bescheinigung|Arbeitsunfähig\w*|Elternzeit|Kur|Sonderurlaub|unbezahlt\w*|Freistellung|Mutterschutz)\b/i;
+    const STADT = /\b(Berlin|Hamburg|München|Köln|Frankfurt|Stuttgart|Düsseldorf|Leipzig|Dortmund|Essen|Bremen|Dresden|Hannover|Nürnberg|Duisburg|Bochum|Wuppertal|Bielefeld|Bonn|Münster|Mannheim|Karlsruhe|Augsburg|Wiesbaden|Mainz|Kassel|Erfurt|Magdeburg|Rostock|Potsdam|Halle|Kiel|Lübeck|Regensburg|Freiburg|Würzburg|Ulm|Heidelberg|Darmstadt|Saarbrücken)\b/;
+    const ANDERE = /\bMA-(?!T\b)[A-Z0-9]+\b/;
+    for (const [sz, st] of [["A", STAND.a], ["B", STAND.b]]) for (const [wo, t] of Object.entries(st.maText)) {
+      if (/€|\bEUR\b/.test(t)) befund.push(`${sz} · ${wo} · montant`);
+      const m = t.match(MOTIF); if (m) befund.push(`${sz} · ${wo} · motif d'absence « ${m[0]} »`);
+      const s = t.match(STADT); if (s) befund.push(`${sz} · ${wo} · ville « ${s[0]} »`);
+      const a = t.match(ANDERE); if (a) befund.push(`${sz} · ${wo} · autre personne « ${a[0]} »`);
+    }
+    if (process.env.AUS_OCTET_SONDE) fs.appendFileSync(process.env.AUS_OCTET_SONDE, `SONDE MA :\n${befund.join("\n")}\n`);
+    else expect(befund).toEqual([]);
+  });
+});
