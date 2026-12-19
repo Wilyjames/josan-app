@@ -78,8 +78,9 @@ describe("concept:v2_dossier_warum_1219 AUS : le Wochenplan réel rend comme le 
   it("le relevé couvre 2 × 4 profils × 4 adresses, et la ligne du lien est bien ouverte (bloc de verdict)", () => {
     expect(Object.keys(REF)).toHaveLength(32);
     const r = releve(BASIS);
-    expect(r["an-einsatzleiter-fall"]).toContain("Dieselbe Kennung wie in der Lage");
-    expect(r["an-einsatzleiter-ohne"]).not.toContain("Dieselbe Kennung wie in der Lage");
+    // le bloc du verdict ouvert (Teile.jsx VerdiktBlock : class « v2e-block ») — par sa structure, pas par un texte que l'essai change (R2)
+    expect(r["an-einsatzleiter-fall"]).toContain('class="v2e-block"');
+    expect(r["an-einsatzleiter-ohne"]).not.toContain('class="v2e-block"');
   });
   for (const [name, k] of [["absente", BASIS], ["aus", { ...BASIS, [KEY]: "aus" }], ["AN", { ...BASIS, [KEY]: "AN" }], ["ja", { ...BASIS, [KEY]: "ja" }], ["true", { ...BASIS, [KEY]: "true" }]]) {
     it(`clé ${name} → le même HTML que le code d'avant`, () => { expect(releve(k)).toEqual(releve(k, Vorher)); });
