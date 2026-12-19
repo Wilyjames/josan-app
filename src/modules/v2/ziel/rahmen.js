@@ -10,10 +10,10 @@
 //                       prévenir par variante ; kilomètres « nicht gemessen » (aucune distance dans l'état).
 //  · erwerbWirkung      (8.3 « Effet d'une acquisition ») : heures de service rendues possibles (gewinnRechnen) ET coût
 //                       restant à instruire, montant seulement avec sa source, sinon « nicht gemessen ».
-//  PUR : importe seulement ./gewinn.js et ./kosten.js.
+//  PUR : importe ./gewinn.js, ./kosten.js et lib/rollenRecht1219.js (fix:rollen_recht_1219 : la table des droits, rien d’autre).
 // ============================================================
 import { gewinnRechnen } from "./gewinn.js";
-import { euroText, NICHT_GEMESSEN } from "./kosten.js";
+import { euroText, NICHT_GEMESSEN } from "./kosten.js"; import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   // fix:rollen_recht_1219 (AUS : BETRAEGE_STANDARD)
 
 export const SCHALTER_RAHMEN = "concept:v2_ziel_rahmen_1219";
 /** Profils qui voient les montants si le mandat n'en nomme pas (même règle que l'écran Strategie : Geschäftsführung, Admin). */
@@ -45,8 +45,8 @@ function maskieren(x) {
  * @returns le MÊME objet si autorisé ; sinon une copie sans montant, `betraegeVerborgen: true`
  */
 export function betraegeFuer(ergebnis, { rolle, betraegeSehen } = {}) {
-  const erlaubt = Array.isArray(betraegeSehen) && betraegeSehen.length ? betraegeSehen.map(txt) : [...BETRAEGE_STANDARD];
-  if (ergebnis == null || erlaubt.includes(txt(rolle))) return ergebnis;
+  const mandat = Array.isArray(betraegeSehen) && betraegeSehen.length ? betraegeSehen.map(txt) : null;   // le mandat nomme ses destinataires : une donnée, pas une liste de rôles
+  if (ergebnis == null || (mandat ? mandat.includes(txt(rolle)) : rechtOderListe1219("sonder.gewinn_sehen", txt(rolle), BETRAEGE_STANDARD))) return ergebnis;
   return Object.freeze({ ...maskieren(ergebnis), betraegeVerborgen: true,
     betraegeHinweis: "Beträge nur für die im Auftrag genannten Personen sichtbar." });
 }
