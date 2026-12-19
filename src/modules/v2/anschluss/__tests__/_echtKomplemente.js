@@ -22,4 +22,7 @@ export const ECHT_KOMPLEMENTE = Object.freeze([
   [' import { v2ExperteAn } from "../ansicht/experte/schalter.js"; import { Experte } from "../ansicht/experte/Experte.jsx"; import { lauf } from "./echt.js";', ""],
   ["   // K-EXPERTE (concept:v2_experte_1219 ; AUS : rien de rendu, rien de calculé)", ""],
   ["{v2ExperteAn() ? <Experte l={lauf(stand, { heute: heuteIso() })} engagementId={z.id} zeiten={appStandZeiten()} jetzt={Math.floor(Date.now() / 60000)} L={L} funktion={funktionR2} /> : null}", ""],
+  // K-TEAM-ECRAN (c3/team-ecran-1219, concept:v2_team_ecran_1219 ; AUS : null) — croisement c3/croisement-r48-team-v2-1219
+  [' import NeueBaustelleKarte from "../ansicht/teamEcran1219/NeueBaustelleKarte.jsx";   // K-TEAM-ECRAN (C3 19.12) : concept:v2_team_ecran_1219 AUS → null, rien calculé ni rendu', ""],
+  ["<NeueBaustelleKarte stand={stand} L={L} />{/* K-TEAM-ECRAN (C3 19.12) : AUS → null */}", ""],
 ].map((p) => Object.freeze(p)));

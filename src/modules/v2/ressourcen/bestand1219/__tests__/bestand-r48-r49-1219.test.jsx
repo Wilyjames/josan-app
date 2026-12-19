@@ -193,7 +193,7 @@ describe("④ clé AUS : rien ; contre-épreuve AN", () => {
   it("contre-épreuve : un ajout inconnu (dans une ligne ou en ligne neuve), une ligne retirée ou un complément en double rend ROUGE", () => {
     const neu = lies(ECHT_DATEI);
     const zeile = neu.split("\n").find((l) => l.includes("{bestandDazu()}"));
-    const vor = zeile.replace("{bestandDazu()}", "");
+    const vor = zeile.replace("{bestandDazu()}", "").replace("<NeueBaustelleKarte stand={stand} L={L} />{/* K-TEAM-ECRAN (C3 19.12) : AUS → null */}", "");   // la ligne porte aussi le complément K-TEAM-ECRAN
     const diff = (plus, minus) => `--- a/x\n+++ b/x\n${minus.map((m) => `-${m}`).join("\n")}\n${plus.map((p) => `+${p}`).join("\n")}\n`;
     expect(diffFremd(diff([zeile], [vor]), ECHT_KOMPLEMENTE)).toEqual([]);   // témoin : le complément seul passe
     expect(diffFremd(diff([zeile.replace("{bestandDazu()}", "{bestandDazu()}{fremd()}")], [vor]), ECHT_KOMPLEMENTE)).not.toEqual([]);
@@ -208,6 +208,9 @@ describe("④ clé AUS : rien ; contre-épreuve AN", () => {
     const mzVor = mz.replace("voll ? (w2 && w2.daten != null ? mitRechten(w2, L) : w2) : w2.daten", "voll ? w2 : w2.daten");
     expect(diffFremd(diff([mz], [mzVor]), ECHT_KOMPLEMENTE)).toEqual([]);   // témoin
     expect(diffFremd(diff([mz.replace("mitRechten(w2, L)", "mitRechten({ ...w2, grund: w2.grund || \"x\" }, L)")], [mzVor]), ECHT_KOMPLEMENTE)).not.toEqual([]);
+    // K-TEAM-ECRAN : la carte connue passe, un voisin inconnu à côté d'elle reste ROUGE
+    expect(zeile).toContain("<NeueBaustelleKarte stand={stand} L={L} />");
+    expect(diffFremd(diff([zeile.replace("<NeueBaustelleKarte stand={stand} L={L} />", "<NeueBaustelleKarte stand={stand} L={L} /><TeamFremd />")], [vor]), ECHT_KOMPLEMENTE)).not.toEqual([]);
   });
   it("AN sans droit « plan » lu : rien (jamais une carte vide inventée)", () => {
     karte({ [ECHT]: "an", [V2_BESTAND_GEMEINSAM_1219]: "an" });
