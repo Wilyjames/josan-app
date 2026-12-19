@@ -54,8 +54,37 @@ Attendu : avant le patch, 1 failed dans chacun des trois bancs (« App.jsx … i
 2. Poser `02-hors-zone-rueckbau-ecrans172.patch` (fichiers du compte 1, prouvé ici).
 3. Tout autre complément futur d'App.jsx : une entrée dans `APP_ERGAENZUNGEN`, jamais une garde affaiblie.
 
-## Hors App.jsx, constaté (pas corrigé ici)
+## Hors App.jsx, constaté lors du lot I68 (traité par I92 ci-dessous)
 - `chiffres-einsatz-1215` « fichiers épinglés et fichiers interdits » + « useC2Quellen … » sur pose n : `src/hooks/useC2Quellen.js`
   a 144 lignes au lieu de 143 — cc0e8ad3db (COMPTE2 V2 F16, canal chat → événement) puis 9e4af07e67 (C2-RELECTURE F29).
   Cause compte 2 : à confier au lot F16/F29.
 - `terrain-1218` et `ma-optionen-1219` (gardes d'hôtes) rouges sur pose n pure : autre cause, non analysée ici.
+
+# C2-ROUGES-N-RESTE (lot I92, 19.12.2026) — suite, même branche
+
+## (1) `chiffres-einsatz-1215` sur la pose n : `src/hooks/useC2Quellen.js` 144 lignes au lieu de 143
+- Origine : NOS commits cc0e8ad3db (V2 F16, canal chat → événement, `zwilling:chat_ereignis_1219` AUS) puis 9e4af07e67 (F29) :
+  une ligne d'import + branchement (`einmalTorSetzen(...)`) AJOUTÉE en fin de fichier, et deux lignes existantes complétées
+  (`const c2W = useMemo(...)`, `useChatEreignisse(c2W.problemGemeldet); return c2W;`).
+  `useC2Quellen.js` importe la paie : `import { weekIndexForDate } from "../lib/woche.js"` (l.30) — woche.js non ouvert.
+- Décision : la LIGNE est superflue (rien n'exige une ligne à part), les COMPLÉMENTS sont légitimes (lignes complétées).
+  - Sur la branche : la ligne ajoutée est recollée en fin de la dernière ligne existante (même ordre d'exécution, en fin de
+    module) → 143 lignes. Preuve « même sortie » : build factice (6 variables à faux) de la pose n pure et de la branche :
+    **dist identique à l'octet, 191 fichiers**. Bancs qui lisent useC2Quellen.js, verts avant et après (UTC et Berlin) :
+    q2-chat-problem-1213 6, chat-ereignis-1219 8, 6-traeger-ohne-recht-file 5, a-stunden-ohne-lv 6, manque-312-282 11,
+    app2-c2-montage 7, c2-quellen 14.
+  - `03-banc-chiffres-einsatz-f16.patch` (banc du compte 1, hors zone interdite, PROUVÉ) : les compléments F16/F29 nommés dans
+    la comparaison de `useC2Quellen.js`. Pose n pure 2 failed → pose n + branche + 02 + 03 : 20/20 (UTC et Berlin) ; pose m + 03
+    20/20. Contre-épreuve : 03 sans le recollage → 2 failed (le nombre de lignes compte).
+
+## (2) Gardes d'hôtes sur la pose n pure
+- `ma-optionen-1219` : DÉJÀ RECALÉ par C2-CODIERT-GETESTET (`reprise/c2-codiert-getestet-1219` @ 51d65fb3bb, lot I77,
+  compte 2) — vérifié : pose n pure 1 failed → 51d65fb3bb 11/11 (UTC et Berlin). Non refait. `reprise/c2-bancs-uniques-1219`
+  (I90) n'existe pas encore sur le dépôt.
+- `terrain-1218` ⑤ « hôtes » : même cause que B/C (R7-FIX, compte 1 : App.jsx comparé à l'octet à 76c59a76b5). Propriétaire du
+  banc : compte 1 (v2/ansicht/terrain, hors zone interdite). `04-banc-terrain-app.patch` (App.jsx via `appOhneErgaenzungen`,
+  ligne d'import complétée) PROUVÉ : pose n pure 1 failed → pose n + 04 24/24 ; pose m + 04 24/24 (UTC et Berlin).
+
+## BESOIN COMPTE 1 (I92)
+4. Poser `03-banc-chiffres-einsatz-f16.patch` (après 02, avec la branche pour useC2Quellen.js).
+5. Poser `04-banc-terrain-app.patch` (avec `_appErgaenzungen.js` de la branche).

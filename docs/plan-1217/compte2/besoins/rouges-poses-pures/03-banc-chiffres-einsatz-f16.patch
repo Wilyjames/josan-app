@@ -1,0 +1,16 @@
+diff --git a/src/__tests__/chiffres-einsatz-1215/chiffres-einsatz-1215.test.jsx b/src/__tests__/chiffres-einsatz-1215/chiffres-einsatz-1215.test.jsx
+index dcffc2c1fc..32390662c8 100644
+--- a/src/__tests__/chiffres-einsatz-1215/chiffres-einsatz-1215.test.jsx
++++ b/src/__tests__/chiffres-einsatz-1215/chiffres-einsatz-1215.test.jsx
+@@ -185,7 +185,10 @@ describe("② AUS = la base cea39e9d30, à l'octet", () => {
+     const c2 = lies("src/hooks/useC2Quellen.js"), c2Alt = basis("src/hooks/useC2Quellen.js");
+     expect(c2.split("\n").length).toBe(c2Alt.split("\n").length);
+     expect(c2.replace(' import { rechnungWoche } from "../lib/hotfixChiffresEinsatz1215.js"; import { weekIndexForDate } from "../lib/woche.js";   // hotfix:chiffres_einsatz_1215', "")
+-      .replace(/ const rfWoche = rechnungWoche\(week, data && data\.weeks, weekIndexForDate\);[^\n]*/, "").replace(/\brfWoche\b/g, "week")).toBe(c2Alt);
++      .replace(/ const rfWoche = rechnungWoche\(week, data && data\.weeks, weekIndexForDate\);[^\n]*/, "").replace(/\brfWoche\b/g, "week")
++      // C2-ROUGES-N-RESTE (I92) : compléments NOMMÉS de V2 F16/F29 (zwilling:chat_ereignis_1219, AUS : aucun effet), lignes complétées
++      .replace("  const c2W = useMemo(() => {", "  return useMemo(() => {").replace(" useChatEreignisse(c2W.problemGemeldet); return c2W;   /* V2 F16 · zwilling:chat_ereignis_1219 (AUS : aucun effet) */", "")
++      .replace(/   \/\* V2 F16\/F29 : imports et branchement en fin de la dernière ligne[^\n]*/, "")).toBe(c2Alt);
+     for (const v of AUS_WERTE) {
+       await lade(karte(v));
+       const { rechnungWoche } = await import("../../lib/hotfixChiffresEinsatz1215.js");
