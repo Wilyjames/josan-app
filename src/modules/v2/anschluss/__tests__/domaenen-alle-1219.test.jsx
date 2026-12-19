@@ -1,9 +1,10 @@
 // ============================================================
 //  K-R5 (compte 3, 19.12.2026) — LOT A RESTANT : LES CINQ DOMAINES SUR LE RÉEL, clé concept:v2_domaenen_alle_1219 (AUS).
-//  ① AUS = l'essai à l'octet : 4 scènes (personnel seul, Fuhrpark seul, tout lu, sans noms), JSON de verdicts / Wochenplan /
-//     Vergleich / Krise / Doppelbelegungen / Lage + HTML du bandeau, comparés à la fixture figée sur l'essai NON MODIFIÉ
-//     (origin/reprise/pose-1218-n-essai @ e47cec2c41, même scène). Clé absente, « aus », illisible : identique.
-//  ② contre-épreuve : clé AN → la sortie diffère de la fixture (le banc voit la clé).
+//  ① AUS = l'AVANT à l'octet : 4 scènes (personnel seul, Fuhrpark seul, tout lu, sans noms), JSON de verdicts / Wochenplan /
+//     Vergleich / Krise / Doppelbelegungen / Lage + HTML du bandeau, comparés à l'avant CALCULÉ au moment du banc (K-EMPREINTES-2 :
+//     l'arbre TESTÉ moins les blocs du lot, liste fermée _domaenenAlleLot.js, rendu dans un worktree jetable ; aucun sha de base,
+//     aucune fixture figée). Clé absente, « aus », illisible : identique. Bloc changé / ôté / doublé, réf absente → NON PROUVÉ (rouge).
+//  ② contre-épreuve : clé AN → la sortie diffère de l'avant (le banc voit la clé).
 //  ③ AN : sources manquantes des cinq domaines (Lage, Wochenplan, Vergleich, Krise) ; un domaine NON LU interdit « bereit » ;
 //     « kein … erfasst » ne bloque pas ; mêmes ids de verdict qu'AUS.
 //  ④ AN : une ligne par domaine (V2 + V1 à côté) ; données absentes → « nicht gelesen », jamais 0.
@@ -12,7 +13,9 @@
 //  ⑦ K-R5b AN : filtre par profil — sans le droit du domaine (Verlauf), « nicht freigegeben », ni nom ni chiffre.
 // ============================================================
 import fs from "node:fs";
-import { describe, it, expect, beforeEach, afterAll, vi } from "vitest";
+import path from "node:path";
+import process from "node:process";
+import { describe, it, expect, beforeEach, beforeAll, afterAll, vi } from "vitest";
 // la paie n'est jamais chargée : rechte.js:15 / roles.js:1 / backendFlag.js:413 (noms d'export relevés chez les importeurs, comme gesamt-1218)
 vi.mock("../../../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d == null ? "" : d)], istLohnRecht: () => false }));
 vi.mock("../../../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false, LOHN_ENTSCHEIDE_SCHALTER: "", lohnEntscheideQuelle: () => {} }));
@@ -26,8 +29,14 @@ import { v2Lage } from "../lage.js";
 import { v2WerkzeugeSetzen, _werkzeugeLeeren, v2Werkzeuge } from "../werkzeugTor.js";
 import { _appStandLeeren } from "../appStand.js";
 import { rechteLeeren } from "./_rechte.js";
+import { avantRendern, vorherLot, kopf } from "../../../../__tests__/_avantLot1219.js";
+import { LOT_DATEIEN } from "./_domaenenAlleLot.js";
 
-const FIX = JSON.parse(fs.readFileSync(new URL("./__fixtures__/domaenen-alle-1219-aus.json", import.meta.url), "utf8"));
+const WURZEL = process.cwd();
+const KLEIN = "src/modules/v2/anschluss/__tests__";
+const OPT = { wurzel: WURZEL, lot: LOT_DATEIEN, kopieren: [`${KLEIN}/_domaenenAlleSzenen.js`], dump: `${KLEIN}/_domaenenAlleDump.jsx` };
+let FIX;   // l'AVANT calculé : { scène: { json, html } } (arbre testé moins le lot) ; réf, fichier ou bloc introuvable → NON PROUVÉ (rouge)
+beforeAll(() => { FIX = avantRendern(OPT).daten; }, 900000);
 const karte = (wert) => () => (wert === undefined ? {} : { [V2_DOMAENEN_ALLE]: wert });
 const AN = () => schalterLeserSetzen(karte("an"));
 const opt = { heute: H };
@@ -35,7 +44,7 @@ const stand = (n) => { _laufLeeren(); _werkzeugeLeeren(); if (SZENEN[n].werkzeug
 beforeEach(() => { schalterLeserSetzen(null); _laufLeeren(); _werkzeugeLeeren(); _appStandLeeren(); });
 afterAll(() => { schalterLeserSetzen(null); _laufLeeren(); _werkzeugeLeeren(); _appStandLeeren(); rechteLeeren(); });
 
-describe("① AUS = l'essai à l'octet (fixture figée sur e47cec2c41)", () => {
+describe("① AUS = l'avant à l'octet (CALCULÉ : l'arbre testé moins les blocs du lot)", () => {
   for (const [titel, leser] of [["clé absente", null], ["clé « aus »", karte("aus")], ["clé illisible", () => { throw new Error("x"); }], ["autre valeur", karte("ja")]]) {
     it(`${titel} : JSON et HTML identiques, 4 scènes`, () => {
       schalterLeserSetzen(leser);
@@ -52,7 +61,7 @@ describe("① AUS = l'essai à l'octet (fixture figée sur e47cec2c41)", () => {
   });
 });
 
-describe("② contre-épreuve : clé AN → la sortie n'est plus celle de la fixture", () => {
+describe("② contre-épreuve : clé AN → la sortie n'est plus celle de l'avant", () => {
   it("chaque scène diffère (JSON), et le bandeau porte les lignes par domaine", () => {
     AN();
     for (const n of Object.keys(SZENEN)) {
@@ -130,7 +139,7 @@ describe("④ AN : une ligne par domaine, la réponse V1 à côté, jamais 0 pou
 
 describe("⑤ AN : aucun id technique en texte", () => {
   it("véhicule sans Kennzeichen, maison sans nom, article sans nom : « ein Fahrzeug », « eine Unterkunft », « ein Artikel »", () => {
-    expect(FIX.ohneNamen.json).toMatch(/F1: Fahrzeug in der Werkstatt|Artikel A1/);   // AUS (essai) : l'id fuit — c'est ce que la clé corrige
+    expect(FIX.ohneNamen.json).toMatch(/F1: Fahrzeug in der Werkstatt|Artikel A1/);   // AUS (avant) : l'id fuit — c'est ce que la clé corrige
     AN();
     const s = szene("ohneNamen");
     const texte = JSON.stringify(JSON.parse(s.json), (k, v) => (/(^id$|Id$|^kurz$|^ressourceId$|^engagementId$)/.test(k) ? undefined : v));
@@ -183,4 +192,49 @@ describe("⑦ K-R5b AN : filtre par profil (droits du Verlauf par domaine)", () 
     expect(z.personal.v2).toMatch(/^V2: 5 von 5/);
     expect(domaenenUebersicht(l, { L: null }).every((r) => r.v2 === "nicht freigegeben")).toBe(true);   // aucun profil : rien
   });
+});
+
+describe("NON PROUVÉ : réf, fichier ou bloc introuvable → ROUGE ; le lot retiré bloc par bloc", () => {
+  it("l'avant est calculé sur l'arbre testé (aucun sha dans le banc), rend les 4 scènes ; la lecture AUS est celle d'avant", () => {
+    expect(kopf(WURZEL)).toMatch(/^[0-9a-f]{40}$/);
+    expect(Object.keys(FIX).sort()).toEqual(Object.keys(SZENEN).sort());
+    for (const n of Object.keys(SZENEN)) { expect(typeof FIX[n].json, n).toBe("string"); expect(FIX[n].html, n).not.toMatch(/data-v2-domaenen/); }
+  });
+  it("réf absente → NON PROUVÉ (jamais un vert)", () => {
+    expect(() => avantRendern({ ...OPT, ref: "origin/reprise/gibt-es-nicht-1219" })).toThrow(/^NON PROUVÉ/);
+  }, 900000);
+  it("fichier « créé par le lot » ou fichier du lot absent de l'arbre testé → NON PROUVÉ", () => {
+    expect(() => avantRendern({ ...OPT, lot: { "src/modules/v2/anschluss/gibtEsNicht1219.js": null } })).toThrow(/^NON PROUVÉ/);
+    expect(() => avantRendern({ ...OPT, lot: { "src/modules/v2/anschluss/gibtEsNicht1219.jsx": [["x", ""]] } })).toThrow(/^NON PROUVÉ/);
+  }, 900000);
+  it("une ligne du lot changée, ôtée ou doublée → bloc introuvable → ROUGE ; témoin : l'arbre testé passe (19 blocs)", () => {
+    let bloecke = 0;
+    for (const [f, liste] of Object.entries(LOT_DATEIEN)) {
+      if (liste === null) { expect(fs.existsSync(path.join(WURZEL, f)), f).toBe(true); continue; }
+      const heute = fs.readFileSync(path.join(WURZEL, f), "utf8");
+      const vor = vorherLot(heute, liste, f);   // témoin : chaque bloc exactement une fois
+      expect(vor, f).not.toBe(heute);
+      expect(vor, f).not.toMatch(/domaenenAlle1219|DomaenenZeilen1219|v2_domaenen_alle_1219/);   // plus rien du lot dans le code d'avant
+      for (const [neu] of liste) {
+        bloecke++;
+        const mitte = Math.floor(neu.length / 2);
+        expect(() => vorherLot(heute.replace(neu, () => `${neu.slice(0, mitte)}X${neu.slice(mitte)}`), liste, f), `${f} changé`).toThrow(/^NON PROUVÉ/);
+        expect(() => vorherLot(heute.replace(neu, () => ""), liste, f), `${f} ôté`).toThrow(/^NON PROUVÉ/);
+        expect(() => vorherLot(heute.replace(neu, () => neu + neu), liste, f), `${f} doublé`).toThrow(/^NON PROUVÉ/);
+      }
+    }
+    expect(bloecke).toBe(19);
+  });
+  it("contre-épreuve : un écart injecté dans le code de l'avant (QuellenBand.jsx du worktree) → la comparaison est ROUGE", () => {
+    const M = avantRendern({ ...OPT, mutation: (dir) => {
+      const f = path.join(dir, "src/modules/v2/anschluss/QuellenBand.jsx"); const alt = fs.readFileSync(f, "utf8");
+      const satz = 'data-v2-v1=""';
+      if (alt.split(satz).length - 1 !== 1) throw new Error("NON PROUVÉ : phrase de repère absente de l'avant");
+      fs.writeFileSync(f, alt.replace(satz, () => 'data-v2-v1="X"'));
+    } });
+    schalterLeserSetzen(null);
+    const s = szenen();
+    for (const n of Object.keys(SZENEN)) { expect(s[n].html, n).toBe(FIX[n].html); if (/data-v2-v1/.test(FIX[n].html)) expect(M.daten[n].html, n).not.toBe(s[n].html); }
+    expect(Object.keys(SZENEN).some((n) => /data-v2-v1/.test(FIX[n].html))).toBe(true);
+  }, 900000);
 });
