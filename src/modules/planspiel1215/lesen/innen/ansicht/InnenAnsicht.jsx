@@ -22,7 +22,7 @@
 //   onZiel reçoit l'id liée (« baustelle:<id> », « mitarbeiter:<id> », « fahrzeug:<id> »…), l'étape du fil (pfad[i].ziel),
 //   ou « innen:<domaine> » quand l'objet porte son propre intérieur (o.innen, ex. maisons du Zwilling).
 // ============================================================
-import { innenCss } from "./stil.js";
+import { innenCss } from "./stil.js";   import { objekteNichtGelesen, signaleNichtGelesen, laufendNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   export { sperrenNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   // fix:planspiel_null_1218 (AUS : null → comme avant)
 
 export const INNEN_ANSICHT_SCHALTER = "planspiel:innen_ansicht_1218";
 export const INNEN_SCHLUESSEL = INNEN_ANSICHT_SCHALTER;
@@ -400,9 +400,9 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
               <p className="pi-stand">Stand: gelesen am {stand.heute && stand.heute !== NG ? datumText(stand.heute) : NG} · {kwText(stand.kw)}</p>
               {standZusatz != null && standZusatz !== false ? standZusatz : null}
               <div className="pi-zahlen">
-                {objekteListe && <div className="pi-zahl"><b>{zahlText(objekte.length)}</b><span>Objekte</span></div>}
-                <div className="pi-zahl"><b>{ablaufText || zahlText(laufend.length)}</b><span>Abläufe laufen</span></div>
-                <div className="pi-zahl"><b>{istZahl(signalSumme) ? zahlText(signalSumme) : signalText || NG}</b><span>Signale</span></div>
+                {objekteListe && <div className="pi-zahl"><b>{objekteNichtGelesen(I, objekte) || zahlText(objekte.length)}</b><span>Objekte</span></div>}
+                <div className="pi-zahl"><b>{ablaufText || laufendNichtGelesen(I, laufend) || zahlText(laufend.length)}</b><span>Abläufe laufen</span></div>
+                <div className="pi-zahl"><b>{signaleNichtGelesen(I, signale) || (istZahl(signalSumme) ? zahlText(signalSumme) : signalText || NG)}</b><span>Signale</span></div>
                 <div className="pi-zahl"><b>{gestenText || zahlText(gesten.length)}</b><span>Gesten</span></div>
               </div>
             </header>
@@ -415,7 +415,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
 
             {vorObjekten}
 
-            {objekteListe && <Teil id={ank === "objekte" ? "pi-objekte" : undefined} titel="Objekte" anzahl={objekte.length} leer="Keine Objekte gelesen." kinder={gruppen.length ? gruppen.map((g, gi) => (
+            {objekteListe && <Teil id={ank === "objekte" ? "pi-objekte" : undefined} titel="Objekte" anzahl={objekteNichtGelesen(I, objekte) || objekte.length} leer={objekteNichtGelesen(I, objekte) ? "Objekte: nicht gelesen." : "Keine Objekte gelesen."} kinder={gruppen.length ? gruppen.map((g, gi) => (
               <Teil key={`${g.art}-${gi}`} titel={label(ART_TEXT, g.art)} anzahl={g.liste.length}
                 offen={g.liste.some((o) => tObj.has(o)) || (tObj.size === 0 && g.liste.length <= KARTEN_MAX && (objekte.length <= OFFEN_MAX || gi === 0))} kinder={
                 g.liste.length <= KARTEN_MAX ? (
@@ -434,7 +434,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
 
             {nachObjekten}
 
-            <Teil id={ank === "ablaeufe" ? "pi-ablaeufe" : undefined} titel="Abläufe" anzahl={ablaufText || ablaeufe.length} offen={laufend.length > 0 || tAbl.length > 0 || ank === "ablaeufe"} leer={ablaufText || "Keine Abläufe."} kinder={ablaeufe.length ? (
+            <Teil id={ank === "ablaeufe" ? "pi-ablaeufe" : undefined} titel="Abläufe" anzahl={ablaufText || laufendNichtGelesen(I, ablaeufe) || ablaeufe.length} offen={laufend.length > 0 || tAbl.length > 0 || ank === "ablaeufe"} leer={ablaufText || (laufendNichtGelesen(I, ablaeufe) ? "Abläufe: nicht gelesen." : "Keine Abläufe.")} kinder={ablaeufe.length ? (
               <>
                 {tAbl.length > 0 && <div className="pi-treffer-block"><AblaufListe liste={tAbl} /></div>}
                 {laufend.length > 0 ? <AblaufListe liste={laufend} /> : <p className="pi-leer">Kein Ablauf läuft.</p>}
@@ -444,7 +444,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
               </>
             ) : null} />
 
-            <Teil id={ank === "signale" ? "pi-signale" : undefined} titel="Signale" anzahl={istZahl(signalSumme) ? signalSumme : NG} offen={aktiv.length > 0 || tSig.length > 0 || ank === "signale"} leer={signalText || "Keine Signale."} kinder={signale.length ? (
+            <Teil id={ank === "signale" ? "pi-signale" : undefined} titel="Signale" anzahl={signaleNichtGelesen(I, signale) || (istZahl(signalSumme) ? signalSumme : NG)} offen={aktiv.length > 0 || tSig.length > 0 || ank === "signale"} leer={signalText || (signaleNichtGelesen(I, signale) ? "Signale: nicht gelesen." : "Keine Signale.")} kinder={signale.length ? (
               <>
                 {tSig.length > 0 && <div className="pi-treffer-block"><SignalListe liste={tSig} innen={I} onZiel={onZiel} /></div>}
                 {aktiv.length > 0 ? <SignalListe liste={aktiv} innen={I} onZiel={onZiel} /> : <p className="pi-leer">Kein Signal steht an.</p>}
