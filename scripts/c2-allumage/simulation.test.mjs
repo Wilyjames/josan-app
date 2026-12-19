@@ -92,10 +92,12 @@ describe("C2-ALLUMAGE-SIMULATION · simulation.mjs (pur)", () => {
     expect([r.cles[0].ergebnis, r.zonen.map((z) => z.rouge)]).toEqual(["rouge", [0, 1]]);
     expect(verdikt(c("non simulée", "fiche ou lecteur absents de la tête"))).toBe("EN ATTENTE (branche pas encore dans la tête)");
     expect(verdikt(c("non simulée", "correctif C1 RACCORD pas posé"))).toBe("EN ATTENTE (correctif C1 RACCORD)");
-    expect(verdikt(c("OK"), { rot: new Set(), css: new Set() })).toBe("ALLUMER");
+    expect(verdikt(c("OK"), { rot: new Set(), css: new Set() })).toBe("ALLUMER après hotfix7");
     expect(verdikt(c("OK"), { rot: new Set(), css: new Set(["chefin@390/hell lage : contraste 3.1:1 (UTC)"]) })).toMatch(/^CORRIGER \(CSS : chefin@390\/hell lage : contraste/);
     // I153 : n° 47 population → ALLUMER (correctif I147 dans la tête) ; n° 28 Tafel → CSS + I146 ; n° 48 zugang → SANS OBJET
-    expect(verdikt({ ...c("OK"), cle: "concept:v2_population_1219" }, { rot: new Set(), css: new Set() })).toBe("ALLUMER");
+    expect(verdikt({ ...c("OK"), cle: "concept:v2_population_1219" }, { rot: new Set(), css: new Set() })).toBe("ALLUMER après hotfix7");
+    expect(verdikt({ ...c("OK"), cle: "concept:v2_ma_optionen_1219", szenen: ["terrainMa"] }, { rot: new Set(), css: new Set() })).toBe("ALLUMER après hotfix7 ; hotfix 37181e7807 requis (Terrain MA)");
+    expect(verdikt({ ...c("OK"), cle: "zwilling:chat_ereignis_1219", szenen: [] }, { rot: new Set(), css: new Set() })).toBe("ALLUMER");
     expect(verdikt({ ...c("OK"), cle: "concept:v2_ecran_tafel_1219" }, { rot: new Set(), css: new Set(["chefin@360/hell lage : date AAAA-MM-JJ à l'écran (UTC)"]) }))
       .toBe("CORRIGER (CSS : chefin@360/hell lage : date AAAA-MM-JJ à l'écran → I146 (date « Stand » ISO ; correctif non poussé))");
     expect(verdikt({ ...c("non simulée"), cle: "concept:v2_zugang_1219", statut: "sans objet" })).toMatch(/^SANS OBJET \(décision C2 : ZUGANG est dans la tête sans clé/);
@@ -104,7 +106,7 @@ describe("C2-ALLUMAGE-SIMULATION · simulation.mjs (pur)", () => {
     expect(profilZusammen(prof)["concept:v2_a_1219"].wirkung.lage).toEqual(new Set(["chefin"]));
     const o = { kopf: "k", quellen: { ordre: "x" }, basis: [], basisAusgelassen: [], nieAn: [], ausschluss: [] };
     const md = mdSchreiben(o, { ...zusammenfuehren([{ tz: "UTC", pageerror: 0, anfragen: 0, instabil: [], vorher: [], breiten: [390, 1280], uhr: "u", cles: [c("OK")] }]), build: "b" }, prof);
-    expect(md).toMatch(/\| \*\*ALLUMER\*\* \|/);
+    expect(md).toMatch(/\| \*\*ALLUMER après hotfix7\*\* \|/);
     expect(md).toMatch(/## Profils, tailles, thèmes/);
     expect(md).toMatch(/effet : lage \(chefin\)/);
   });

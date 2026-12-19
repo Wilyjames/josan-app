@@ -85,6 +85,8 @@ const SZENEN = {
   lage: () => h(V2LageKopf, { daten: RW.leitstand(KW.HEUTE), faelle: [], heute: KW.HEUTE, onGehZu: () => {} }),
   lageVoll: () => h(LageVollAnsicht, { quelle: { verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, bis: KOPIE_JETZT + 6 * 1440, stand: KOPIE_STAND, kopf: null, quellen: {} },
     kette: KETTE, einsaetze: EINS, heute: "2026-12-16", onGehZu: () => {}, dossierAn: true }),
+  // I153 (règle C1 04:50Z) : la Lage complète SANS Kopie, aucune donnée réelle (echte_daten AN dans la carte) → « nicht gelesen », jamais la Kopie
+  lageEcht: () => h(LageVollAnsicht, { quelle: null, kette: null, einsaetze: null, heute: "2026-12-16", onGehZu: () => {}, dossierAn: true }),
   wochenplan: () => h(V2WochenplanBand),
   dossier: () => h(V2Dossier, null),
   vergleich: () => h(V2Vergleich, null),
@@ -109,7 +111,7 @@ window.__zeigen = async (szene, cles, anker, drole) => {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } } });
   window.__root.render(h(QueryClientProvider, { client: qc }, SZENEN[szene](drole)));
   await ruhe(); await ruhe();
-  return { html: w.innerHTML, text: w.innerText, monte: !!w.querySelector(anker), faul: typeof appTorTeil("faul") };
+  return { html: w.innerHTML, text: w.innerText, monte: !!w.querySelector(anker), faul: typeof appTorTeil("faul"), kopie: !!w.querySelector("[data-v2-kopie]") };
 };
 `;
 

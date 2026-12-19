@@ -193,6 +193,8 @@ export const auditSchluessel = (s) => String(s).replace(/\d+(?:[.,]\d+)?/g, "#")
 export const SZENEN = {
   lage: '[data-anker="v2.lage.kopf"], [data-anker="v2.lage.voll"]',
   lageVoll: '[data-anker="v2.lage.voll"]',
+  // I153 (règle C1 04:50Z) : la Lage complète SANS Kopie, données réelles absentes (echte_daten AN dans la carte de base) → « nicht gelesen »
+  lageEcht: '[data-anker="v2.lage.voll"]',
   wochenplan: '[data-anker="v2.wochenplan.band"]',
   dossier: '[data-anker="v2.dossier.172"]',
   vergleich: '[data-anker="v2.vergleich"]',
@@ -275,6 +277,8 @@ export function zusammenfuehren(liste) {
   r.pageerror = liste.reduce((a, x) => a + x.pageerror, 0); r.anfragen = liste.reduce((a, x) => a + x.anfragen, 0);
   r.instabil = [...new Set(liste.flatMap((x) => x.instabil.map((s) => `${s}${liste.length > 1 ? ` (${x.tz})` : ""}`)))];
   if (liste.some((x) => x.faulFehlt)) r.faulFehlt = [...new Set(liste.flatMap((x) => (x.faulFehlt || []).map((s) => `${s}${liste.length > 1 ? ` (${x.tz})` : ""}`)))];
+  if (liste.some((x) => x.kopie)) r.kopie = { lageEcht: [...new Set(liste.map((x) => (x.kopie || {}).lageEcht).filter(Boolean))].join(" ; "),
+    sichtbar: [...new Set(liste.flatMap((x) => ((x.kopie || {}).sichtbar || []).map((s) => `${s}${liste.length > 1 ? ` (${x.tz})` : ""}`)))] };
   if (liste.some((x) => x.nonMonte)) r.nonMonte = [...new Set(liste.flatMap((x) => (x.nonMonte || []).map((s) => `${s}${liste.length > 1 ? ` (${x.tz})` : ""}`)))];
   r.cles = r.cles.map((c, n) => {
     const alle = liste.map((x) => x.cles[n]);
@@ -365,7 +369,7 @@ function zugAbschnitt(p, o, r, zug) {
     const pp = P[c.cle];
     const pz = !zug.prof.length ? "non joué" : !pp ? "—" : (pp.rot.size || pp.css.size ? `${pp.rot.size} rouge(s), ${pp.css.size} écart(s) CSS` : "OK") + (Object.keys(pp.wirkung).length ? ` ; effet : ${Object.entries(pp.wirkung).map(([sz, d]) => `${sz} (${[...d].join(", ")})`).join(" ; ")}` : "");
     const v = verdikt(c, pp);
-    p(`| ${c.nr} | \`${c.cle}\` | ${c.szenen.join(", ") || "moteur"} | ${c.ergebnis}${c.ergebnis === "rouge" ? " : " + [...c.je[390], ...c.je[1280]].slice(0, 2).join(" ; ") : ""} | ${pz} | **${v !== "ALLUMER" ? v : zug.prof.length ? "ALLUMER (après la pose du train)" : "EN ATTENTE (banc profils sur le train à jouer)"}** |`);
+    p(`| ${c.nr} | \`${c.cle}\` | ${c.szenen.join(", ") || "moteur"} | ${c.ergebnis}${c.ergebnis === "rouge" ? " : " + [...c.je[390], ...c.je[1280]].slice(0, 2).join(" ; ") : ""} | ${pz} | **${!/^ALLUMER/.test(v) ? v : zug.prof.length ? "ALLUMER (après la pose du train)" : "EN ATTENTE (banc profils sur le train à jouer)"}** |`);
   }
   const rest = zug.r.cles.filter((c) => c.ergebnis === "non simulée");
   p();
@@ -383,6 +387,8 @@ export function verdikt(c, p) {
   if (p && p.rot.size) return "CORRIGER (profils : " + [...p.rot][0].replace(/\s*\(.*$/, "") + ")";
   if (p && p.css.size) return "CORRIGER (CSS : " + [...p.css][0].replace(/\s*\(.*$/, "") + (KORRIGIEREN[c.cle] ? ` → ${KORRIGIEREN[c.cle]}` : "") + ")";
   if (KORRIGIEREN[c.cle]) return `CORRIGER (${KORRIGIEREN[c.cle]})`;
+  // règle C1 (incident 04:50Z) : aucune clé concept:v2_* rallumée en prod avant le hotfix7 ; Terrain MA : hotfix 37181e7807 requis
+  if (/^concept:v2_/.test(c.cle)) return `ALLUMER après hotfix7${(c.szenen || []).includes("terrainMa") ? " ; hotfix 37181e7807 requis (Terrain MA)" : ""}`;
   return "ALLUMER";
 }
 /** Clés simulées vertes mais qu'il faut corriger avant d'allumer (lecture absente ; voir « Observations »). */
@@ -409,6 +415,7 @@ export function mdSchreiben(o, r, prof = [], zug = null) {
   p(`- Tête simulée : \`${o.kopf}\` (reprise/pose-1218-n-essai). Ordre lu : \`${o.quellen.ordre}\`.`);
   p(`- Build factice : ${r.build || "voir PRÊT"}.`);
   if (r.nonMonte) p(`- Écran monté : chaque scène se monte sur la carte complète, base + liste c2 (assertion par écran, I153 ; Pilot n'existe qu'avec n° 38) — non montés : ${r.nonMonte.length ? r.nonMonte.join(", ") : "aucun"}.`);
+  if (r.kopie) p(`- Règle C1 (04:50Z, avant hotfix7) : \`concept:v2_echte_daten_1217\` est ${o.basis.includes("concept:v2_echte_daten_1217") ? "**AN** dans la carte de base" : "AUS"} ; scène \`lageEcht\` (Lage complète sans Kopie, données absentes) : ${r.kopie.lageEcht || "non jouée"} ; bandeau Kopie (\`[data-v2-kopie]\`) visible avec echte_daten AN, carte complète : ${r.kopie.sichtbar.length ? r.kopie.sichtbar.join(", ") : "aucune scène"}.`);
   if (r.faulFehlt) p(`- Porte A61 (alerte I149) : « faul est une fonction » à chaque scène — manquante : ${r.faulFehlt.length ? r.faulFehlt.join(", ") : "aucune"} ; porte laissée par les seuls imports (avant remplissage explicite) : ${r.torVorher ? Object.entries(r.torVorher).map(([k, v]) => `${k} = ${v}`).join(", ") : "non mesurée"}.`);
   p(`- Carte de base (allumée **avant** la liste c2) : ${o.basis.length} clés (listes d'avant non EN ATTENTE, prod « an », COORD) ; retirées de la base : ${o.basisAusgelassen.length} (paie/projets, pont, « Ne PAS allumer », \`concept:v2_dossier_1218\`, « Pas à poser »).`);
   p(`- Toujours AUS : ${o.nieAn.map((k) => `\`${k}\``).join(", ")}.`);

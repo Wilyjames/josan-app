@@ -69,6 +69,8 @@ const SZENEN = {
   lage: () => h(V2LageKopf, { daten: RW.leitstand(KW.HEUTE), faelle: [], heute: KW.HEUTE, onGehZu: () => {} }),
   lageVoll: () => h(LageVollAnsicht, { quelle: { verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, bis: KOPIE_JETZT + 6 * 1440, stand: KOPIE_STAND, kopf: null, quellen: {} },
     kette: KETTE, einsaetze: EINS, heute: "2026-12-16", onGehZu: () => {}, dossierAn: true }),
+  // I153 (règle C1 04:50Z) : la Lage complète SANS Kopie, aucune donnée réelle (echte_daten AN dans la carte) → « nicht gelesen », jamais la Kopie
+  lageEcht: () => h(LageVollAnsicht, { quelle: null, kette: null, einsaetze: null, heute: "2026-12-16", onGehZu: () => {}, dossierAn: true }),
   wochenplan: () => h(V2WochenplanBand),
   dossier: () => h(V2Dossier, null),
   vergleich: () => h(V2Vergleich, null),
@@ -93,13 +95,13 @@ window.__zeigen = async (szene, cles, anker) => {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } } });
   window.__root.render(h(QueryClientProvider, { client: qc }, SZENEN[szene]()));
   await ruhe(); await ruhe();
-  return { html: w.innerHTML, text: w.innerText, monte: !!w.querySelector(anker), faul: typeof appTorTeil("faul") };
+  return { html: w.innerHTML, text: w.innerText, monte: !!w.querySelector(anker), faul: typeof appTorTeil("faul"), kopie: !!w.querySelector("[data-v2-kopie]") };
 };
 `;
 
 const SIMUL = O.cles.filter((c) => c.statut === "simulée");
 let b;
-const ERG = { kopf: O.kopf, tz: process.env.TZ || "", breiten: BREITEN, uhr: UHR, build: process.env.SIMULATION_BUILD || "", pageerror: 0, anfragen: 0, instabil: [], nonMonte: [], faulFehlt: [], torVorher: null, vorher: [], cles: [] };
+const ERG = { kopf: O.kopf, tz: process.env.TZ || "", breiten: BREITEN, uhr: UHR, build: process.env.SIMULATION_BUILD || "", pageerror: 0, anfragen: 0, instabil: [], nonMonte: [], faulFehlt: [], torVorher: null, kopie: { lageEcht: "", sichtbar: [] }, vorher: [], cles: [] };
 
 beforeAll(async () => { b = await vorbereiten(BUEHNE); }, 240000);
 afterAll(async () => {
@@ -154,6 +156,10 @@ describe("C2-ALLUMAGE-SIMULATION · l'ordre du compte 2 joué sur la tête de la
         }
         // I153 : « écran monté », chaque écran, sur la carte complète (base + toute la liste c2 : Pilot n'existe qu'avec n° 38)
         if (!vor.monte) ERG.nonMonte.push(`${szene}@${breite}`);
+        // I153 (règle C1) : echte_daten AN → aucun bandeau Kopie ; lageEcht → « nicht gelesen », sans Kopie
+        if (vor.kopie) ERG.kopie.sichtbar.push(`${szene}@${breite}`);
+        if (szene === "lageEcht") ERG.kopie.lageEcht = ERG.kopie.lageEcht && !ERG.kopie.lageEcht.startsWith("OK") ? ERG.kopie.lageEcht
+          : (!vor.kopie && /nicht gelesen/.test(vor.text) ? "OK (« nicht gelesen », sans Kopie)" : `rouge@${breite} (${vor.kopie ? "Kopie affichée" : "« nicht gelesen » absent"})`);
       }
       await page.context().close();
     }
@@ -165,6 +171,7 @@ describe("C2-ALLUMAGE-SIMULATION · l'ordre du compte 2 joué sur la tête de la
     const rouges = ERG.cles.filter((c) => c.ergebnis === "rouge").map((c) => `${c.nr} ${c.cle} : ${[...c.je[390], ...c.je[1280]].slice(0, 3).join(" | ")}`);
     expect(ERG.anfragen, "aucune requête réseau").toBe(0);
     expect(ERG.faulFehlt, "faul est une fonction, chaque scène").toEqual([]);
+    expect(ERG.kopie.lageEcht, "lageEcht : « nicht gelesen », sans Kopie").toMatch(/^OK/);
     expect(ERG.nonMonte, "écran monté, chaque écran (carte complète)").toEqual([]);
     expect(rouges).toEqual([]);
     // la simulation agit vraiment : des clés à écran changent le DOM de l'écran que leur fiche nomme
