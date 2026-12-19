@@ -17,7 +17,7 @@ const R14 = FAELLE.find((f) => f.id === "R14").echt[0].stand;   // un poste ouve
 const ehrlich = (text) => [/Kosten:? nicht gemessen/.test(text) || "Kosten", !/\d{2,}\s?€|€\s?\d{2,}/.test(text) || "€ ≥ 10",
   /Unterkunft: 0 von \d+ Schichten geprüft \(Unterkünfte nicht gelesen\)/.test(text) || "Unterkunft", /Material: 0 von \d+ Schichten geprüft \(Material nicht gelesen\)/.test(text) || "Material"].filter((x) => x !== true);
 
-describe("REPLI KOPIE (R12, R13, R19, R25 · E4, R10, R44, R45) : sur les vraies données, « nicht gemessen », jamais la copie", () => {
+describe("REPLI KOPIE (R12, R13, R19 · E4, R10, R44, R45) : sur les vraies données, « nicht gemessen », jamais la copie", () => {
   it("porte A61 : faul est une fonction ; écran monté non vide", () => {
     expect(A61.faul).toBe("function"); expect(faulImTor()).toBe("function");
     expect(zeigen("vergleich", R14).text.length).toBeGreaterThan(100);

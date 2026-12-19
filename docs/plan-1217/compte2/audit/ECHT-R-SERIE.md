@@ -21,6 +21,7 @@ Branche `reprise/c2-seul-echt-r-serie-1219` = essai `reprise/pose-1218-n-essai` 
   forcée** (clé echte_daten absente → la copie est rendue et le même contrôle est ROUGE). Plus : Mitarbeiter (aucun €, aucun
   motif, aucun autre nom) et Büro (aucun €, aucun motif).
 - `echt-r23-veraltet-1219.test.jsx` — R23 (lecteur `quellenZeit` réel + écran ; `ECHT_R_STRENG=1` = patch I161/01 posé).
+- `echt-r25-rechnungen-1219.test.jsx` — R25 sur le lecteur neuf des factures (client supabase simulé, tables au format réel).
 - `echt-repli-kopie-1219.test.jsx` — pour les REPLI KOPIE : sur les vraies données, « Kosten nicht gemessen »,
   Unterkunft/Material « nicht gelesen », 0 marque de Kopie ; Kopie forcée → rouge. Ne les déclare PAS « getestet ».
 
@@ -46,7 +47,7 @@ Branche `reprise/c2-seul-echt-r-serie-1219` = essai `reprise/pose-1218-n-essai` 
 | R17 | v2/ansicht/nutzen/…/ecran-nutzen-1219.test.jsx (+4) | véhicule obtenu, lit échoue : idem (+ Fahrzeuge/Unterkünfte) | **REPLI KOPIE** |
 | R19 | v2/ausfuehrung/…/wirkung.test.js (+3) | lit 55 € → 70 € : montants, « nicht gemessen » en réel | **REPLI KOPIE** |
 | R23 | v2/recette/…/rejeu-1218.test.js | Wochenplan lu il y a 48 Std. : le lecteur réel dit « veraltet », l'écran NON (QuellenBand sans `jetzt`) ; avec le patch : « veraltet » | **BESOIN C1 (I161/01)** |
-| R25 | v2/messen/…/nutzen-18-6.test.js (+2) | facture puis avoir : montants | **REPLI KOPIE** |
+| R25 | v2/messen/…/nutzen-18-6.test.js (+2) | lecteur NEUF `gedaechtnis/lesen/rechnungenEcht.js` (clé `concept:v2_rechnungen_echt_1219` AUS, fiche) sur les tables réelles `rechnungen` + `rechnung_zuordnungen` (SELECT seul) → écran `ansicht/rechnungen/RechnungenEcht.jsx` : « RE-1001 netto 1.000,00 € », imputations confirmées par Baustelle (le Vorschlag non confirmé n'impute rien), Storno = avoir entier, avoir sans facture signalé ; « Zahlungen: nicht gelesen » (aucune table des encaissements : le « pas de double encaissement » reste non mesurable) | **GETESTET-PRÊT** (écran non monté : hôte à choisir par le compte 1) |
 | R27 | v2/recette/…/rejeu-1218.test.js | confirmations connues : chemin de la confirmation via la semaine compactée (src/lib/woche.js, fichier de paie, non ouvert) | **REPLI KOPIE** |
 | R28 | v2/recette/…/rejeu-1218.test.js | changer de période pendant le calcul : aucun écran réel ne montre un calcul interrompu | **REPLI KOPIE** |
 | R35 | v2/ansicht/nutzen/…/ecran-nutzen-1219.test.jsx (+2) | navigateurs fermés pendant une échéance : côté serveur | **REPLI KOPIE** |
@@ -69,10 +70,24 @@ Branche `reprise/c2-seul-echt-r-serie-1219` = essai `reprise/pose-1218-n-essai` 
 | R57 | v2/ausfuehrung/…/wirkung.test.js | échange accepté absent du plan : aucun lecteur réel | **REPLI KOPIE** |
 | R58 | v2/ausfuehrung/…/wirkung.test.js | covoiturage : aucun lecteur réel | **REPLI KOPIE** |
 
-Totaux : **16 GETESTET-PRÊT**, **1 BESOIN C1** (I161/01), **23 REPLI KOPIE**, 0 BESOIN C1 sans-kopie (les écrans joués ici —
+Totaux : **17 GETESTET-PRÊT** (dont R25, demandé par C1 / M10), **1 BESOIN C1** (I161/01), **22 REPLI KOPIE**, 0 BESOIN C1 sans-kopie (les écrans joués ici —
 scènes réelle et vide — passent sans les patchs 01…05 ; la scène F « lecture cassée » d'I159 n'est pas rejouée).
 Rappel du bilan (règle 8) : « getestet » exige aussi la clé AN ou ALLUMER — §11.2 dépend de `concept:v2_zwilling_echt_1218`
 (sans verdict §B).
+
+## 2bis. R25 — le lecteur réel des factures (priorité COORD2, M10)
+
+- Tables existantes (20260717300000_p4_ln_re_tables.sql:143, :167) : **aucune migration**. Il n'existe pas de table des
+  encaissements : « Zahlungen: nicht gelesen · Erlös eingegangen: nicht gemessen » (jamais 0 €).
+- Clé `concept:v2_rechnungen_echt_1219` AUS (+ `concept:v2_echte_daten_1217`) : `rechnungenEchtLesen` rend `{ aus: true }` sans
+  appeler le client ; aucun fichier de l'app n'importe le lecteur ni l'écran → app identique à l'octet.
+- Table vide ou illisible → « Rechnungen: nicht gelesen » (la RLS `ln.select` rend [] à qui n'a pas le droit).
+- Profils Geld seulement (`sonder.v2_betraege_sehen`) ; Mitarbeiter, Einsatzleiter, Lohnbuchhaltung : rien lu, aucun montant.
+- Graphe d'import du lecteur et de l'écran parcouru par le banc : aucun fichier de paie atteint (un fichier de paie n'est jamais ouvert).
+- Gardes : `fichenIndex.json` régénéré par `scripts/zwilling-fichen-index.mjs` (il était déjà périmé sur l'essai) ;
+  `c2-cles-2bis-1219` : inventaire porté à 63 (+ `fix:v2_sans_kopie_1219` d'I159, absente, + la clé R25) — reste 1 rouge
+  **déjà présent sur l'essai nu 1173fb4080** (fiche `ma-sicht-nur-ich-1219.md`, hors lot) ; `scripts/c2-fichen/__tests__/pruefen`
+  : 1 rouge déjà présent sur l'essai nu (mêmes 5 fiches dont 4 `-1216` et `ma-sicht-nur-ich-1219.md`).
 
 ## 3. Constats (BESOIN COMPTE 1 / à trancher)
 
@@ -96,6 +111,8 @@ Rappel du bilan (règle 8) : « getestet » exige aussi la clé AN ou ALLUMER �
 | echt-r23-veraltet-1219, ECHT_R_STRENG=1, arbre jetable + patch I161/01 | — | 0 |
 | echt-r23-veraltet-1219, patch posé, sans STRENG | — | 1 (attendu : le banc mord) |
 | echt-repli-kopie-1219 (3 tests) | 0 | 0 |
+| echt-r25-rechnungen-1219 (7 tests : A61, ECHT, FEHLT, KOPIE, AUS, MA, graphe d'import) | 0 | 0 |
+| c2-cles-2bis-1219 | 1 (déjà rouge sur l'essai nu) | 1 (idem) |
 | maxalter-band-1219 avec patch I161/01 | 0 | 0 |
 | 16 bancs qui citent QuellenBand, avec patch I161/01 | — | 0 |
 
