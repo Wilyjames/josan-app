@@ -69,6 +69,10 @@ Copier dans le scratchpad, définir `S=<scratchpad>` et `WT=<worktree>` :
 
 ## 6. Prochaines étapes
 
+0. EN PREMIER (COORD2 13:18Z) : poser PLANSPIEL `reprise/planspiel-szene-ohne-woche-1219` @ 799e85d156
+   (base essai 06bea5e1ad ; 6 fichiers de banc/fiche, 0 ligne d'app). Bancs sous wache UTC+Berlin :
+   innen-browser-1218 (11/11 attendu) et baustellen-browser-1218 (8/8 attendu). Verdict à COORD2 :
+   ces bancs prouvent les clés Planspiel restantes (baustellen_1218, innen_*, katalog, ablauf_innen).
 1. Poser la fusion prod→essai de SELBST : `reprise/fusion-prod-essai-2-1219` (prod actuelle 7f05e7c1a7).
    Conflit manifeste → version de l'essai. Ne pas fusionner la prod à la main : 18 conflits de fond vus
    sur b1eebe51f3 (dont V2LageKopf qui réimporterait la chaîne vers la paie).
