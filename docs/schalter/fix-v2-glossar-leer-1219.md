@@ -12,4 +12,12 @@ cas « liste vide ».
 
 **Rückweg** : clé absente ou ≠ "an" → `leerZeile()` rend `null` : V2Glossar rend exactement ce qu'il rendait. Hôte `V2Glossar.jsx` :
 0 ligne ajoutée (import replié).
-Banc : `src/modules/v2/ansicht/ausfuehrung/__tests__/i158c-anzeige-1219.test.jsx`.
+Banc : `src/modules/v2/ansicht/ausfuehrung/__tests__/i158c-anzeige-1219.test.jsx`. L'app est identique à l'octet ; rien n'est écrit, aucune migration, rien ne reste en base.
+
+## Pose N — Empfehlung (V2-RACCORD, 19.12.2026, ordre COORD 08:46Z)
+
+**Profil** : jedes Profil, das das V2-Glossar sieht; nur der Fall „leere Liste“ ändert sich, keine neuen Rechte.
+**Empfehlung: an** — une liste vide dit « Begriffe: nicht gelesen » au lieu d'un volet muet ; rien d'autre ne change.
+**À allumer avec** : `concept:v2_glossar_1219`.
+**Standardwerte** : aucune valeur à poser (Quelle : `src/modules/v2/ansicht/glossar/leer1219.jsx`, seule la clé compte).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Cette clé ne lit, n'affiche ni n'automatise la paie, les projets, Aufträge ou Nachträge.

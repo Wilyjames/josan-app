@@ -47,3 +47,7 @@ donnée écrite, aucune migration. Retrait complet : supprimer `src/modules/v2/a
 - `src/modules/v2/ansicht/haus/__tests__/ziel-haus-1219.test.js` (concept 8.1 ; AUS = même sortie à l'octet ; AN = 0 variante
   refusée par le calcul direct sur les 400 mondes du banc kreuz-8-1-1219 ; branchement de chaque appelant).
 - `src/modules/v2/ansicht/haus/__tests__/fragilitaet-fahrzeug-1219.test.js` (écart documenté, moteur resilienz non modifié).
+
+## Pose N — Empfehlung (V2-RACCORD, 19.12.2026, ordre COORD 08:46Z)
+
+**À allumer avec** : `concept:v2_echte_daten_1217` ; `concept:v2_banc_croise_1219` la remplace si elle est AN.
