@@ -5,7 +5,7 @@
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 
-export const PLANSPIEL_SCHALTER = "concept:planspiel_1215";
+export const PLANSPIEL_SCHALTER = "concept:planspiel_1215"; import { perfSchalterAn as perfAnBlatt1219 } from "../../../lib/imLeerlauf.js"; export const BLATT_LAYOUT_SCHALTER = "perf:planspiel_blatt_layout_1219"; export const blattLayoutAn = () => perfAnBlatt1219(BLATT_LAYOUT_SCHALTER); if (typeof window !== "undefined" && typeof window.PL_BLATT_LAYOUT_1219 !== "function") window.PL_BLATT_LAYOUT_1219 = blattLayoutAn;   // perf:planspiel_blatt_layout_1219 : la porte que lit la ville (p6-seite) ; AUS : false, comme avant
 // Les 15 profils du bureau (roles.js DROLE_ORDER + master) : chacun a son bâtiment dans la ville. Le Mitarbeiter : pas à l'étape 1.
 export const PLANSPIEL_PROFILE = Object.freeze(["chefin", "master", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "qm"]);
 // Régler : la Geschäftsführung et l'Administrator seulement (le serveur garde ses propres droits pour chaque geste).
