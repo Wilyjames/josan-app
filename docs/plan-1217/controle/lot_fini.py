@@ -28,7 +28,7 @@ FILE = f"{D}/controle/FILE-PROD.tsv"
 PAIE_NAME = re.compile(r"lohn|AbwesenheitenView|vertretungQuelle|lohnPruefung|maLohnSicht|(^|/)woche\.js$", re.I)
 EPINGLES = ["App.jsx", "AssistentFrage", "ZwillingModulBand", "MeinZwilling.jsx", "LeitstandPremium", "planZwilling",
             "NetzCockpit", "KraftstoffLeitstand", "PlanspielTor"]
-EXCL = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude)src/modules/lohn",
+EXCL = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude)src/modules/lohn",
         ":!src/lib/woche.js", ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/vertretungQuelle.js",
         ":(exclude,glob)**/lohnPruefung.js", ":(exclude,glob)**/maLohnSicht.js"]
 INTERDITES = re.compile(r"lohn|paie|projekte|dokumente:blob|kv\.spiegel_fehler_alarm|fix:ma_suche_ersatz_1218"
