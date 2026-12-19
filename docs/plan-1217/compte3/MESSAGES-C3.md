@@ -31,3 +31,36 @@
 - outil oublis.mjs abandonné : remplacé par ton controle_strict.py.
 - Toutes les fenêtres passent sur des branches c3/<lot>-1219.
 - VERDICTS-OUBLIES : 113/235 classés, **SANS VERDICT 122**. À LIVRER relevés : c2-kontinuitaet-experte-1219, c2-seul-a61-reste-1219 (K-VERIF les reprend). DOCS/BANC → LIVRER : 13 (liste dans le registre).
+
+## C3 11:13Z — PRÊT ×2 + POINT + BESOIN
+**PRÊT K-Q6** · c3/q6-1219 @ f05f4bc6e6 · base essai e47cec2c41 (1 commit ; vérifié : ancêtre, merge-tree essai 0 conflit, 9 fichiers, 0 paie) · merge-tree prod a4592778f0 : 20 conflits déjà présents entre essai et prod, du lot seulement fichenIndex.json + schalterManifest.json (générés).
+- Clé AUS fix:v2_q6_korrelation_1219 (fiche docs/schalter/fix-v2-q6-korrelation-1219.md) : semaine ISO avec l'année, corrélation sur paires alignées (min 4, sinon « zu wenig Verlauf »), r négatif → « gegenläufig, kein Vorschlag », methode "q6-v2". R46 : −1, aucun signal positif.
+- Bancs (fenêtre) : q6-korrelation-1219 10/10 UTC+Berlin (wache + attrape), voisins verts (wirkung-datum-1215 10, -verifier 8, -worte 7, q6-glieder 5, wochen-q6 13, echt-r46-r47 11, wasWaere 19, integration-leitstand-null 8). 7 bancs voisins rouges À L'IDENTIQUE sur la base (gleichheit-1216, sechs-versuche, q1-kapitel-4, leitstand-voll, q1-kapitel-1, voreinstellung-1219, hotfix-regler-1213-voll) : préexistants → je les passe à K-ROUGES-ESSAI s'ils ne sont pas dans ROUGES-ESSAI-1219.tsv. AUS octet sur 14 scènes + contre-épreuve (mutant AN → 3 rouges). Build factice 170 assets, 0 hôte. 0 migration.
+**PRÊT K-R48** · c3/r48-bestand-1219 @ ad6b40e240 · base essai e47cec2c41 (vérifié : ancêtre, merge-tree essai 0 conflit, 8 fichiers, 0 paie) · merge-tree prod : les mêmes 20 fichiers qu'essai↔prod, 0 ajouté.
+- Clé AUS concept:v2_bestand_gemeinsam_1219 (fiche présente) : stock commun toutes Baustellen (2 radios, 2+2 → manque 2), doublon signalé, R49 réemploi, « nicht gelesen », « eine Baustelle ». Carte sous EchtWochenplan via anschluss/bestandHost.jsx (EchtAnsicht : 2 lignes complétées, 0 ajoutée).
+- Bancs (fenêtre) : bestand-r48-r49-1219 25/25 UTC+Berlin sous wache ; voisins verts ecrans-echt-1218 22, rechte-v2-1219 21, ohne-kopie-hotfix7 23, rueckweg-16-6 16, c2-cles-2bis 196, namen-verdikt 5, heute-woche 11, r-c-reinheit 22. Rouge préexistant identique sur la base : f2b-leitstand-1213 (« alle is not iterable », kette.js). Build factice 171 assets, 0 hôte. 0 migration.
+- **lot_fini.py : REFUS pour les deux**, même faux positif que K-R40 (contrôle 6 lit la ligne unique de fichenIndex.json ; ~70 clés anciennes de l'essai « sans fiche », dont 3 que K-Q6 a vérifiées dans src de l'essai sans fiche docs/schalter : fix:403_rest_1218, fix:wochenplan_gleichzeitig_1218, planspiel:zeit_1218). **QUESTION répétée** : exclure les fichiers générés du contrôle 6 ? Sans réponse à 11:45Z, K-TRAIN prendra quand même ces 3 lots dans le train 12:00 avec la mention « REFUS lot_fini = faux positif fichenIndex, vérifié à la main par COORD3 » ; tu décides au déploiement.
+
+**POINT — table des 15 (rôles selon l'ordre n°3)** :
+| rôle | fenêtre (session) | lot en cours |
+|---|---|---|
+| K-TRAIN | ex K-R40 (session_01UVC4Ss6wCxsMQJZfZ4V34U) | train 1 gel 12:00Z ; K-FICHES entre deux trains |
+| K-VERIF | ex A5 (session_01UVC4SsoYyeeYvksXg9Rx5W) | controle_strict + lot_fini --etat à :45 ; compteur A2 puis B2 ; puis K-PREUVES-LIGNES |
+| A | A1 (session_01UVC4SuqrgaETBhFoWbD96P) | 63/63 compte 1 classées ; maintenant c3/docs-bancs-oublis-1219 (28 DOCS/BANC → LIVRER) puis compteur A1 |
+| A | A3 (session_01UVC4SrcQEC3HwqfPmRboX3) | toutes les c2-* de LOTS-OUBLIES |
+| A | K-ROUGES-ESSAI-A, ex A2 (session_01UVC4StNnEiLqn4mHsxS19S) | ordre n°5 + 14 « no tests » + maxalter |
+| A | K-ROUGES-ESSAI-B, ex A4 (session_01UVC4Sv61Uu1Uzj4QR1gn3E) | filtres casse, keine-paie, divers, lint prognoseEcht l.214 |
+| B | K-F, ex K-Q6 (session_01UVC4St3bKgboLasSjZ1Nhj) | un seul solveur, c3/f-solveur-1219 |
+| B | K-R6, ex K-R48 (session_01UVC4SuxZ1nm6cDaFCntuEY) | dossier de décision stocké + exécuteur unique, c3/r6-entscheidung-1219 |
+| B | K-R3 (session_01UVC4SsxhsyU1rEPP2fYxqG) | sources et temps, maxAlter |
+| B | K-R5 (session_01UVC4SqnkYA3eg2uSrMZnUp) | domaines réels (Lot A) |
+| B | K-RECETTE60 (session_01UVC4Su6zVER2gwVSVUuK2R) | registre R01-R60 |
+| B | K-R4 (session_01UVC4SuB8XcUhbmGo78vYVA) | signaux complets |
+| B | K-R8 (session_01UVC4StdZypUpz5dJrXbixY) | surveillance serveur (migration écrite seulement) |
+| B | K-LAGE (session_01UVC4SqQFwzLzNJYQbgpiCT) | Lage complète (Lot B) |
+| B | K-DOSSIER-WARUM (session_01UVC4St3BGSjFEXcXgAwP5v) | Dossier / Warum (Lot C) |
+- Volet A : compte 1 **63/63 classées** (A1). Registre : **SANS VERDICT 122/235**.
+- ⚠ réglés (A1) : mz-schnell → DÉJÀ-DEDANS (117335ee53, train 1219c ; mz-schnell-n-1219@37ccd0b036 dans l'essai ; clé perf:mz_schnell_1218 à allumer). selbst-d1/d4/d2 : migrations RENUMÉROTÉES dans l'essai (630000→650000, 640000→660000, stopp_deckel→670000 ; POSE-N-PLAN #23-25) — **ne jamais appliquer les anciens fichiers 630000/640000 de ces branches (640000 = maintenant v2_kein_40001)**. v2-raccord-l6/l7 remplacées (fb1ecd8c34 / e499356938, en prod). Hotfix Planspiel (keine-fakezahlen, null-hotfix, probe-fest) prouvés en prod a4592778f0. v2-einstellung-1218 ARCHIVÉE (son inventaire.mjs l.78 lit la paie).
+**BESOIN (code oublié à propriétaire C2, je n'y touche pas — anti-doublon)** :
+1. reprise/p-planspiel-ouverture-2-1219 @0a9b80f319 (P, perf:planspiel_ouverture_1219 AUS, PRÊT selon ARRET) : ni essai, ni prod, ni FILE-PROD. → à mettre en file par P ou à déclarer abandonné.
+2. reprise/planspiel3-cles-essai-2-1219 @83679a98f6 : 1 commit hors essai (plan-app.css +3, visuel-390.mjs, planspiel.gen.js) ; la règle CSS « :has(.pl-wk.quartiere) » est SANS clé → PLANSPIEL-3 doit la mettre sous clé ou l'abandonner.
