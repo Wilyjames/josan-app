@@ -1,5 +1,7 @@
 # `fix:selbst_eigene_1219` — les lignes « eigene » suivent le niveau comme les autres
 
+**Profil** : Kein neuer Bildschirm: Geschäftsführung (`chefin`) und Administrator (`master`) sehen in Zwilling-Steuerung › Selbstständigkeit die eigenen Katalogzeilen mit dem Niveau ihres Bereichs; Projekte bleibt bei 2, kein Lohn. Rechte unverändert.
+
 * **Clé SERVEUR** (read_from), lue par `public.zwilling_selbst_eigene_an()` — entrée dans `docs/schalter/ETAT-CIBLE.json`.
 * **AUS par défaut** = hier : au niveau 4, les actions du catalogue écrites par la propriétaire
   (`zwilling_katalog.herkunft = 'inhaberin'`) restent à 2 (« schlägt vor ») ; l'aperçu les compte « eigene ».
