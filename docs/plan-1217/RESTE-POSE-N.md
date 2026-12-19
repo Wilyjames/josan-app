@@ -4,7 +4,7 @@ Tenu par V2-RACCORD sur ordre de COORD (06:12Z), mis à jour toutes les 15 min.
 Sources : rejeux SEULS de V2-RACCORD sur la tête de l'essai (UTC et Berlin), oublis (LIVRAISON-COMPLETE §A-oublis-*), compte2/REPONSES.md, messages de B.
 Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête indiquée, en UTC ET en Berlin ; « déclaré » = repris d'une source, pas encore rejoué.
 
-**Tête de l'essai : 52a47037cd** (19.12 07:25Z, B : TERRAIN paie-scan posé) — rejeux seuls RACCORD : A4–A8 sur a2b2f83018, pilot-173-174 sur a75a845981
+**Tête de l'essai : cccac14518** (19.12 07:28Z, B : RACCORD f9dc3b92f2 I162+I158c posé ; DOSSIER faux-verts A e4371fd176 posé) — rejeux seuls RACCORD
 
 ## A. Rouges et skips OUVERTS sur la tête (mesurés)
 
@@ -84,6 +84,7 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 | faisable-1219 | RECETTE / COORD | B 06:55Z |
 | scripts liens.mjs (→ LIENS-LAUF-4.json) | C (l'exclut) | COORD 06:56Z |
 | liste à venir de C | C | COORD 06:56Z |
+| ziele-pglite ⑨ (l.500-505 parcourait src/modules/tagesbericht et LISAIT vertretungQuelle.js) : PRÊT RACCORD 9a1cec7170 — filtre PAIE_NAME avant lecture, fs espionné, 16/16 UTC+Berlin ; déjà tourné chez B (lx5, lx12, lx19 : aveu à COORD) | V2-RACCORD | COORD 07:26Z |
 | zeit.test (l.343 et l.358) | ? (B 07:13Z) | B 07:13Z |
 | lot6-konvergenz | ? | B 07:13Z |
 | garde-serveur planspiel (lit les migrations de paie) | PLANSPIEL | B 07:13Z |
@@ -94,3 +95,5 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 - **I158f/02 et 03** : REFUSÉS définitivement (COORD 07:14Z) — doublons de TERRAIN (ZielVier, banc 816b9fdffe ; modi-echt ① + klick-r2).
 - QUELLEN T4 c5af0e6114 + complément porte be2272f81e posés (B 07:13Z) ; keine-paie-jsx 4 expected fail.
 - **PRÊT c1-i162-i158c f9dc3b92f2** : transmis à B par COORD (07:25Z).
+- **I162+I158c f9dc3b92f2** : POSÉ (B 07:27Z, essai cccac14518) — ecran-regeln 4/4, i158c 10/10, c2-cles-2bis 148/148, keine-paie 479/479 UTC+Berlin.
+
