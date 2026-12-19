@@ -52,5 +52,23 @@
       "sha256": "ed3241c692dfbe326abb8ad4d98a9e1218306c17972cb3216aad2d3f7127c398",
       "laenge": 36102
     }
+  },
+  "pose-1218-n+lage-voll-c1@65399fc859": {
+    "lageVoll": {
+      "sha256": "48201771928b2d30583ea0a719e8fbba5f8176ea75acc07e91c122e99da355d9",
+      "laenge": 24966
+    },
+    "lage": {
+      "sha256": "3ac3f0f5c7a6eaba06ee36d1d784b329545a3c0f94c2290d01cfcf523de5e0ea",
+      "laenge": 19542
+    },
+    "dossier": {
+      "sha256": "b4369969cf8717f583485a98bcee22ca147746ee89fd89053396bb7cfef703ab",
+      "laenge": 32131
+    },
+    "krise": {
+      "sha256": "ed3241c692dfbe326abb8ad4d98a9e1218306c17972cb3216aad2d3f7127c398",
+      "laenge": 36102
+    }
   }
 }

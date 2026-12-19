@@ -8,7 +8,7 @@
 //  la copie avec renfort fictif, bandeau permanent. Rien n'est écrit, envoyé ni affecté.
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../../i18n.js";
+import { tt } from "../../../../i18n.js"; import { schalterAn } from "../../../../lib/schalterKarte.js";   /* fix:lage_voll_c1_1219 : l.84 et l.89 (C LANGUE 0f091c6ddc, NULL-STATT-0 a131179421) ; AUS : l'écran d'avant, à l'octet */
 import { leitstandRechnen } from "../../../zwillingRegler/leitstandPremium/modell.js";
 import { lageKopf } from "../lageKopf.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */ import { ZugangC1Stil } from "../zugangc1/ZugangC1Stil.jsx";   /* C2-ZUGANG-C1 (concept:v2_zugang_c1_1219 ; AUS : null, à l'octet) */
@@ -81,12 +81,12 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
         {zeig69 ? (zeig69.length ? <ul className="v2l-offen" data-v2l-liste69={liste69}>{zeig69.map((s) => (
           <li key={s.id}><span>{s.iso} · {tt("Baustelle")} {s.baustelle}</span><span>{s.stunden}{s.ueberfaellig ? <> · <b>{tt("überfällig")}</b></> : null}</span></li>))}</ul>
           : <p className="v2l-leer" data-v2l-liste69={liste69}>{tt(liste69 === "ueberfaellig" ? "Keine überfällige Antwort." : "Keine offene Schicht.")}</p>) : null}
-        {!offen.gelesen ? <p className="v2e-leise">{tt("Einzelne Schichten nicht gelesen · Stornos stehen in „Schichten prüfen“")}</p> : null}
+        {!offen.gelesen ? <p className="v2e-leise">{tt(schalterAn("fix:lage_voll_c1_1219") ? "Einzelne Schichten nicht gelesen · Stornos stehen in „Schichten prüfen“" : "Einzelne Schichten nicht gelesen · Stornos stehen in « Schichten prüfen »")}</p> : null}
       </div>
 
       <div className="v2l-raster">
         <div className="v2e-karte" data-v2l-einsaetze="">
-          <div className="v2l-kopf"><h3>{tt("Einsätze")}</h3>{quellenPruefenDazu(alle, setWahl, { gelesen: !!q.kopie || (q.quellen || {}).Wochenplan === "gelesen" })}<span className="v2e-leise" data-v2l-gesamt="">{lageGelesen ? liste.gesamt : tt("nicht gelesen")} · {tt(MODI.find((m) => m.key === modus).text)}</span>{lk.knopf}</div>
+          <div className="v2l-kopf"><h3>{tt("Einsätze")}</h3>{quellenPruefenDazu(alle, setWahl, { gelesen: !!q.kopie || (q.quellen || {}).Wochenplan === "gelesen" })}<span className="v2e-leise" data-v2l-gesamt={schalterAn("fix:lage_voll_c1_1219") ? "" : undefined}>{lageGelesen || !schalterAn("fix:lage_voll_c1_1219") ? liste.gesamt : tt("nicht gelesen")} · {tt(MODI.find((m) => m.key === modus).text)}</span>{lk.knopf}</div>
           {liste.leer ? <p className="v2l-leer">{tt(!lageGelesen ? "Einsätze nicht gelesen: der Wochenplan ist noch nicht geladen." : modus === "festgestellt" ? "Noch kein Einsatz begonnen in diesem Umfang." : "Kein Einsatz in diesem Umfang.")}</p> : null}
           {lk.karte ? lk.ansicht(liste, { gewaehlt, waehle: setWahl }) : liste.gruppen.map((g) => (
             <div key={g.key} className="v2l-gruppe" data-gruppe={g.key}>
