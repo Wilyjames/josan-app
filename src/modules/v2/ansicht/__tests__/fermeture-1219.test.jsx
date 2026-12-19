@@ -35,11 +35,21 @@ const zeige = (rev, p) => execFileSync("git", ["show", `${rev}:${p}`], { cwd: WU
 // 19.12 (COORD) : la PROD a6dfc5b801 (V2 visuel #160, 65c72b49e9) a changé vergleich.js (+ VGL_CSS, 58 → 62 lignes) et V2Vergleich.jsx
 // (<style>{VGL_CSS}</style>). La version « d'avant » = BASIS + exactement ces deux changements de la prod (morceaux lus DANS la prod,
 // chacun présent une seule fois), rien d'autre : la sortie attendue est celle de la prod, sans le lot fermeture.
-const PROD_160 = "a6dfc5b801";
+const PROD_160 = "a6dfc5b801", PROD_HF4 = "0cf942c777";   // + hotfix4 (prod 19.12) : vergleich.js 62 → 65
 const einmal = (s, alt, neu, wo) => { if (s.split(alt).length !== 2) throw new Error(`${wo} : « ${alt.slice(0, 60)} » doit apparaître une seule fois`); return s.replace(alt, neu); };
 const VGL_STUECK = (() => { const s = zeige(PROD_160, "src/modules/v2/ansicht/vergleich.js"), i = s.indexOf("\n/** RECETTE VISUELLE 19.12"); if (i < 0 || s.indexOf("\n/** RECETTE VISUELLE 19.12", i + 1) >= 0) throw new Error("VGL_CSS : un seul bloc attendu dans la prod"); return s.slice(i); })();
 const NACH_160 = {
-  "src/modules/v2/ansicht/vergleich.js": (s) => { if (!s.endsWith("}\n") || s.includes("VGL_CSS")) throw new Error("vergleich.js BASIS inattendu"); return s + VGL_STUECK; },
+  "src/modules/v2/ansicht/vergleich.js": (s) => {
+    if (!s.endsWith("}\n") || s.includes("VGL_CSS") || s.includes("vergleichKopie")) throw new Error("vergleich.js BASIS inattendu");
+    // + hotfix4 0cf942c777 (fix:v2_geld_sicht_1218, recette 19.12 (b)) : l'import de geldKopie.js et vergleichRechnen → vergleichKopie(vergleichRoh(…)), lus dans la prod
+    const prod = zeige(PROD_HF4, "src/modules/v2/ansicht/vergleich.js"), IMP = 'import { vergleichKopie } from "./geldKopie.js";', ALT = 'export function vergleichRechnen(auswahl = ["P0", "P1", "P2"]) {';
+    const i = prod.indexOf("/** RECETTE 19.12 (b)"), j = prod.indexOf('function vergleichRoh(auswahl = ["P0", "P1", "P2"]) {');
+    if (prod.split(IMP).length !== 2 || i < 0 || j < i || prod.split("/** RECETTE 19.12 (b)").length !== 2) throw new Error("prod hotfix4 vergleich.js inattendue");
+    const KW = 'import { kriseWelt, OPTIONEN, PLAENE } from "./kriseWelt.js";', k = s.indexOf(KW), eol = s.indexOf("\n", k);
+    if (k < 0 || s.indexOf(KW, k + 1) >= 0) throw new Error("vergleich.js BASIS : import kriseWelt une fois");
+    const mitImp = s.slice(0, eol + 1) + IMP + "\n" + s.slice(eol + 1);
+    return einmal(mitImp, ALT, prod.slice(i, j) + 'function vergleichRoh(auswahl = ["P0", "P1", "P2"]) {', "vergleich.js vergleichRechnen") + VGL_STUECK;
+  },
   "src/modules/v2/ansicht/V2Vergleich.jsx": (s) => {
     const prod = zeige(PROD_160, "src/modules/v2/ansicht/V2Vergleich.jsx");
     for (const t of ["auswahlUmschalten, VGL_CSS } from \"./vergleich.js\"", "<V2Stil /><style>{VGL_CSS}</style>"]) if (prod.split(t).length !== 2) throw new Error(`prod V2Vergleich : « ${t} » une fois`);
@@ -170,11 +180,11 @@ describe("fix:v2_fermeture_1219 · ⑥ gardes", () => {
   it("V2LageVoll.jsx, lage/modell.js, V2Vergleich.jsx, vergleich.js, choixWelt.js, ressourcen.js, zeit/lage.js, karte : aucune ligne ajoutée", () => {
     // le LOT lui-même (BASIS → 4c66524113, ses deux commits) : chaque fichier autant de lignes retirées qu'ajoutées
     for (const d of DATEIEN) { const [plus, minus] = execFileSync("git", ["diff", "--numstat", BASIS, "4c66524113", "--", d], { cwd: WURZEL }).toString("utf8").trim().split(/\s+/).map(Number); expect(plus, `${d} : le lot`).toBe(minus); }
-    // la tête : même nombre que la version d'avant (BASIS + prod #160 : vergleich.js 62) ; choixWelt.js : + 2 lignes d'un AUTRE lot
+    // la tête : même nombre que la version d'avant (BASIS + prod #160 + hotfix4 : vergleich.js 65) ; choixWelt.js : + 2 lignes d'un AUTRE lot
     // (4de90cd5d8, C2-ABWAEGUNG-RANG : un import, une ligne de commentaire), exactement 2, pas plus
     const AUTRES = { "src/modules/v2/ansicht/choix/choixWelt.js": 2 };
     for (const d of DATEIEN) expect(lies(d).split("\n").length, d).toBe(basis(d).split("\n").length + (AUTRES[d] || 0));
-    expect(lies("src/modules/v2/ansicht/vergleich.js").split("\n").length).toBe(zeige(PROD_160, "src/modules/v2/ansicht/vergleich.js").split("\n").length);
+    expect(lies("src/modules/v2/ansicht/vergleich.js").split("\n").length).toBe(zeige(PROD_HF4, "src/modules/v2/ansicht/vergleich.js").split("\n").length);
   });
   it("nouveaux fichiers (fermeture.js, lage/gruppen4.js) : pas de <select>, pas de px, pas de paie, aucune écriture ; gruppen4 sans import", () => {
     for (const d of ["src/modules/v2/ansicht/fermeture.js", "src/modules/v2/ansicht/lage/gruppen4.js"]) {
