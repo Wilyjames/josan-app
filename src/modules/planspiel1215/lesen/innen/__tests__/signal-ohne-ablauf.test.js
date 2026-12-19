@@ -30,8 +30,8 @@ const opt = (o = {}) => ({ profil: "chefin", heute: HEUTE, rechte: RECHTE, ...o 
 const LESER = { bg_anzeige_frist: lesenInnenBgAnzeigeFrist, push_fehlt: lesenInnenPushFehlt, kv_spiegel_fehler: lesenInnenKvSpiegelFehler, dauerauftrag: lesenInnenDauerauftrag, nachricht: lesenInnenNachricht };
 
 describe("les 5 types sans Ablauf, lus du catalogue", () => {
-  it("exactement les 5 du catalogue qui portent ohneAblauf", () => {
-    expect([...OHNE_ABLAUF].sort()).toEqual(["bg_anzeige_frist", "dauerauftrag", "kv_spiegel_fehler", "nachricht", "push_fehlt"]);
+  it("exactement les types du catalogue qui portent ohneAblauf, chacun avec son lecteur (V6-1 : 5 + les 6 de la pose n)", () => {
+    expect([...OHNE_ABLAUF].sort()).toEqual(Object.keys(LESER_JE_TYP).sort());
     expect(OHNE_ABLAUF).toEqual(PLAN.filter((s) => s.ohneAblauf).map((s) => s.typ));
   });
   it("signale.js (le module que l'hôte charge) exporte un lecteur par type ; le lecteur PAR DÉFAUT du domaine reste lesenInnenSignale", () => {
