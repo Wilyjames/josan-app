@@ -44,7 +44,7 @@ import { SELBST_STUFEN } from "../../zwillingRegler/selbst/selbst.js";
 import { autopilotAn, autopilotStufe, AUTOPILOT_REGEL } from "../../../lib/autopilot/autopilot.js";
 import { ZWILLING_GESCHUETZT } from "../../../lib/entscheidungen.js";
 import { ablaufModelle } from "../lesen/ablaeufe.js";
-import { PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, ablaeufeV2An, katalog1217An } from "./schalter.js";
+import { PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, ablaeufeV2An, katalog1217An } from "./schalter.js"; import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : PLANSPIEL_LEITUNG.includes) */
 import { verteilungFuer } from "../lesen/katalog1217.js";   // D1 1218 : le catalogue 1217 pour la ville (clé planspiel:katalog_1217_1218)
 // O7, O8, O9 (15.12.) : les constantes du code de la prod qu'ils lisent (aucune lecture serveur de plus)
 import { PROFIL_REGELKREISE, GLIEDER as RK_GLIEDER, BEDINGUNGEN as RK_BEDINGUNGEN, regelkreisAn } from "../../zwillingRegler/etape4/profilRegelkreis.js";
@@ -181,7 +181,7 @@ export function quellenFuer(q = {}, { heute = "", karte = null, versuche = [], p
       autopilot: (() => { try { return { an: autopilotAn("netz"), stufe: autopilotStufe("netz") }; } catch { return null; } })(),
       stufe5An: !!(karte && karte["zwilling:stufe5_1213"] === "an"), katalog: q.katalog || null,
       regelkreise: PROFIL_REGELKREISE, regelkreisNamen: { glieder: RK_GLIEDER, bedingungen: RK_BEDINGUNGEN },
-      ansichten: { regelkreis: sicherAn(leitstandAn) || sicherAn(regelkreisAn), meinZwilling: sicherAn(raccord7An), cockpit: (() => { try { return !PLANSPIEL_LEITUNG.includes(profil) && cockpitAlleHier(profil); } catch { return null; } })(),
+      ansichten: { regelkreis: sicherAn(leitstandAn) || sicherAn(regelkreisAn), meinZwilling: sicherAn(raccord7An), cockpit: (() => { try { return !rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) && cockpitAlleHier(profil); } catch { return null; } })(),
         maZwilling: karte ? kAn(karte, "ma:zwilling_einfach_1213") && kAn(karte, "ma:mein_zwilling_sichtbar_1214") : null, maErweitert: karte ? kAn(karte, "zwilling:ma_erweitert_1208") : null } },
     // O9 Geschichten (Zusehen) : toutes facultatives
     geschichten: { schalter: karte, verteilung: KAT, modelle: Array.isArray(q.modelle) ? q.modelle : null, verteilungStand: q.verteilung || null, regelVon, zielFuer, ansichtenVon, rechtOderStandard,

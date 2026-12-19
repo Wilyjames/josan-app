@@ -20,7 +20,7 @@ import { selbstPorten } from "../../zwillingRegler/selbst/selbst.js";
 import { tagesberichtRepository, istFehler } from "../../tagesbericht/repository.js";
 import { schlangeSchirmeAn } from "../../zwillingRegler/q2/useSchlange.js";
 import { meinZwillingProfilLesen } from "../../zwillingRegler/q2/meinZwillingProfil.js";
-import { PLANSPIEL_LEITUNG } from "./schalter.js";
+import { PLANSPIEL_LEITUNG } from "./schalter.js"; import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : PLANSPIEL_LEITUNG.includes) */
 import { ablaufGesten, ablaufRepository } from "../../tagesbericht/ablaufRepository.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -33,10 +33,10 @@ export const LESER = Object.freeze({
   soll: () => sollLesen(),
   regler: () => reglerPorten().lesen(),
   selbst: () => selbstPorten().lesen(),
-  autonomie: ({ profil } = {}) => (PLANSPIEL_LEITUNG.includes(profil) ? reglerPorten().autonomieLesen() : null),
+  autonomie: ({ profil } = {}) => (rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) ? reglerPorten().autonomieLesen() : null),
   meinZwilling: () => (schlangeSchirmeAn() ? meinZwillingProfilLesen(tagesberichtRepository) : tagesberichtRepository.meinZwillingLesen()),
   dossiers: () => ablaufGesten.liste(),
-  modelle: ({ profil } = {}) => (PLANSPIEL_LEITUNG.includes(profil) ? ablaufRepository.lesen() : null),
+  modelle: ({ profil } = {}) => (rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) ? ablaufRepository.lesen() : null),
   ...LESER_PLUS,   // O2–O4 : Leitstand, Eskalation, Drähte, Netz-Verlauf, Katalog-Verteilung, Ereignis-Starts
 });
 /** Les clés que les lecteurs demandent (lecture locale de la carte des clés, rien d'autre). */
@@ -82,7 +82,7 @@ export function rechteAus(quellen = {}, profil = null) {
     reglerRegeln: !!(q.regler && q.regler.darf_regeln === true),
     selbstDarf: !!(q.selbst && q.selbst.darf === true),
     autonomieDarf: !!(q.autonomie && q.autonomie.darf_autonomie === true),   // zwilling_autonomie_lesen : Geschäftsführung seule
-    netzLeitung: PLANSPIEL_LEITUNG.includes(profil),
+    netzLeitung: rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG),
   };
 }
 
