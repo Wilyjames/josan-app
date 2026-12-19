@@ -1,0 +1,39 @@
+// ESSAI-L-COMPLET (C2, lot I71, 19.12.2026) — banc JETABLE (copie dans l'arbre d'essai seulement).
+// Monde complet (_welt.js). ESSAI_MODUS=prod : relève l'état (toutes les fonctions de public : functiondef + acl ; tous les
+// déclencheurs non internes) et l'écrit dans ESSAI_OUT. ESSAI_MODUS=serie : E1 = état ; inverses 506206 → 506204 → 506203 ;
+// E0 = état, comparé à ESSAI_PROD (la prod nue) ; allers 506203 → 506204 → 506206 ; E1' = E1 à l'octet.
+import fs from "node:fs";
+import crypto from "node:crypto";
+import { it, expect, beforeAll, afterAll } from "vitest";
+import { weltAufbauen } from "../m2-s-droits/_welt.js";
+
+let W;
+const q = async (s) => (await W.query(s)).rows;
+const md5 = (t) => crypto.createHash("md5").update(t, "utf8").digest("hex");
+const MIG = ["20261219506203_v2_ueberwachung_puls_gruppen", "20261219506204_v2_signal_marken_serverzeit", "20261219506206_zwilling_ereignis_frist_vorwaerts"];
+async function stand() {
+  const f = await q(`select p.oid::regprocedure::text sig, pg_get_functiondef(p.oid) d, coalesce(p.proacl::text, '') a
+    from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prokind in ('f', 'p') order by 1`);
+  const t = await q(`select c.relname || '.' || t.tgname n, pg_get_triggerdef(t.oid) d from pg_trigger t join pg_class c on c.oid = t.tgrelid
+    where not t.tgisinternal and c.relnamespace = 'public'::regnamespace order by 1`);
+  const o = {};
+  for (const r of f) o[`f:${r.sig}`] = `${md5(r.d)}|${r.a}`;
+  for (const r of t) o[`t:${r.n}`] = md5(r.d);
+  return o;
+}
+beforeAll(async () => { W = await weltAufbauen(); }, 900000);
+afterAll(async () => { if (W) await W.close(); });
+
+it("chaîne", async () => {
+  if (process.env.ESSAI_MODUS === "prod") { fs.writeFileSync(process.env.ESSAI_OUT, JSON.stringify(await stand())); return; }
+  const e1 = await stand();
+  for (const m of MIG.slice().reverse()) await W.exec(fs.readFileSync(`supabase/rollback/${m}_inverse.sql`, "utf8"));
+  const e0 = await stand();
+  const prod = JSON.parse(fs.readFileSync(process.env.ESSAI_PROD, "utf8"));
+  const diff = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => a[k] !== b[k]).sort();
+  expect(diff(e0, prod)).toEqual([]);   // série défaite = prod nue, fonctions + droits + déclencheurs
+  expect(diff(e1, prod).length).toBe(3);   // la série change exactement 3 corps
+  for (const m of MIG) await W.exec(fs.readFileSync(`supabase/migrations/${m}.sql`, "utf8"));
+  expect(diff(await stand(), e1)).toEqual([]);
+  fs.writeFileSync(process.env.ESSAI_OUT, JSON.stringify({ geaendert: diff(e1, prod), n_funktionen: Object.keys(e1).filter((k) => k[0] === "f").length, n_trigger: Object.keys(e1).filter((k) => k[0] === "t").length }));
+}, 900000);
