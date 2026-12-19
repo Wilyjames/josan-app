@@ -29,6 +29,9 @@ des Lesers, SECURITY INVOKER). Mitarbeiter ohne eigene Nachweise: nichts. Noch k
 le module (banc) : clé AUS = app identique. Inverse serveur : `supabase/rollback/20261219693000_v2_ln_ruecklauf_inverse.sql` (les deux
 fonctions retirées ; aucune donnée touchée).
 
+**Réserve (relecture A9)** : les LN « au Zeitraum » (`schicht_id` = null, migration p4korr_ln_zeitraum) ne sont PAS comptés : la lecture
+passe par la Schicht (join `schichten`) pour trouver la semaine de prestation. À traiter dans un lot suivant (période du Zeitraum).
+
 **Limites** : la date de la première remise n'est pas conservée quand une pièce est corrigée ; aucune comparaison à une référence simple
 (dernière semaine comparable) ni erreur de prévision : à faire quand une prévision de retour existera.
 
