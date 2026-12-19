@@ -77,7 +77,8 @@ export function refusJournal(art, chemin, err) {
   if (imJournal) return; imJournal = true;
   try {
     const ziel = journalPfad();
-    if (/lohn/i.test(ziel)) throw new Error("chemin de journal refusé (« lohn » dans le nom)");
+    // K-REVUE-2 R2 : le journal n'écrit JAMAIS dans un fichier de paie (code, migration, ou « lohn » n'importe où dans le chemin entier).
+    if (istPaie(ziel) || istPaieMigration(ziel) || istPaieStreng(ziel) || /lohn/i.test(String(ziel))) throw new Error("chemin de journal refusé (chemin de paie)");
     const zeile = JSON.stringify({ t: new Date().toISOString(), pid: process.pid, threadId, art, chemin: String(chemin), message: err.message, pile: String(err.stack) });
     appendRoh(ziel, zeile + "\n");
   } catch (e) { try { process.stderr.write(`[paie-garde] journal des refus NON écrit (${e && e.message}) ; refus : ${String(chemin)}\n`); } catch { /* rien */ } }
@@ -208,7 +209,13 @@ function nachher(k, out) {
   for (const l of text.split("\n")) {
     const d = /^(?:diff --git a\/|\+\+\+ b\/|--- a\/)(\S+)/.exec(l); const greppt = k.sub === "grep" || k.name !== "git"; const felder = d ? [d[1]] : greppt ? l.split(":").slice(0, 2) : [];   // « pfad:… » ou « ref:pfad:… »
     const f = felder.find((x) => x && (istPaie(x) || istPaieMigration(x)));
-    if (f) throw new PaieKind(`${k.name} ${k.sub} : sortie d'un fichier de paie (${f.split("/").pop()})`, f);
+    // K-REVUE-2 R1 : un champ de SORTIE n'est jamais recopié (grep -h : le « champ » est la ligne elle-même = du contenu). Ni le message
+    // ni le journal ne le portent ; le journal ne garde un chemin que s'il vient d'un en-tête de diff ou d'un champ reconnu comme chemin
+    // (sans blanc, et qui existe sur le disque : un NOM, vérifié sans lecture) ; sinon un marqueur fixe.
+    if (f) {
+      const erkannt = d ? d[1] : (!/\s/.test(f) && (() => { try { return fsRoh.existsSync(f); } catch { return false; } })() ? f : null);
+      throw new PaieKind(`${k.name} ${k.sub} : sortie d'un fichier de paie`, erkannt ?? "(sortie de processus)");
+    }
   }
 }
 export function gardeKind(cp, aktiv = () => true, { verstecken: versteckt = false, pathspecStreng = false } = {}) {   // aktiv() faux → passe tel quel (banc de paie lui-même)

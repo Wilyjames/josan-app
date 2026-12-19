@@ -163,6 +163,46 @@ describe("(1) journal des refus : chemin + pile, sur-le-champ, tous les processu
     expect(z).toHaveLength(1);
     expect(z[0].art).toBe("processus"); expect(z[0].chemin).toBe(`grep ${ziel}`); expect(z[0].pile).toMatch(/PaieKind|processus fils refusé/);
   });
+  it("K-REVUE-2 R1 : grep -h sur une ligne « …lohn… » — la ligne (contenu) n'apparaît NI dans le journal NI dans l'erreur", () => {
+    const d = baum(); const j = path.join(d, "journal.ndjson"); const neutre = path.join(d, "t/neutral.txt");
+    fs.mkdirSync(path.dirname(neutre), { recursive: true });
+    fs.writeFileSync(neutre, "zeile ohne doppelpunkt GEHEIM-12345 mit lohnwort\nzwei: GEHEIM-67890 lohnfeld: x\n");
+    for (const args of [["-h", "GEHEIM-12345", neutre], ["-h", "GEHEIM-67890", neutre]]) {
+      const src = `try { require("node:child_process").execFileSync("grep", ${JSON.stringify(args)}, { encoding: "utf8" }); console.log("PASSE"); } catch (e) { console.log("REFUS:" + e.code + ":" + e.message + ":" + e.stack); }`;
+      const r = node(["--import", WACHE, "-e", src], { PAIE_GARDE_JOURNAL: j });
+      expect(r.out).toMatch(/REFUS:PAIE:garde de paie : processus fils refusé/);
+      expect(r.out).not.toMatch(/GEHEIM|lohnwort|lohnfeld|doppelpunkt/);
+    }
+    const roh = fs.readFileSync(j, "utf8");
+    expect(roh).not.toMatch(/GEHEIM|lohnwort|lohnfeld|doppelpunkt/);
+    const z = zeilen(j); expect(z).toHaveLength(2);
+    for (const x of z) expect(x).toMatchObject({ art: "processus", chemin: "(sortie de processus)" });
+  });
+  it("K-REVUE-2 R1 contre-épreuve : un vrai CHEMIN de sortie (grep -r, fichier fictif) reste journalisé comme chemin, sans la ligne", () => {
+    const d = baum(); const j = path.join(d, "journal.ndjson"); fs.writeFileSync(path.join(d, "src/a/bLohnC.js"), "GEHEIM-ABC\n");
+    const src = `try { require("node:child_process").execFileSync("grep", ["-r", "GEHEIM-ABC", ${JSON.stringify(path.join(d, "src"))}], { encoding: "utf8" }); console.log("PASSE"); } catch (e) { console.log("REFUS:" + e.code + ":" + e.message); }`;
+    const r = node(["--import", WACHE, "-e", src], { PAIE_GARDE_JOURNAL: j });
+    expect(r.out).toMatch(/REFUS:PAIE/); expect(r.out).not.toMatch(/GEHEIM-ABC/);
+    expect(fs.readFileSync(j, "utf8")).not.toMatch(/GEHEIM-ABC/);
+    expect(zeilen(j)[0]).toMatchObject({ art: "processus", chemin: path.join(d, "src/a/bLohnC.js") });
+  });
+  it("K-REVUE-2 R2 : un journal qui viserait un fichier de paie (woche.js, AbwesenheitenView.jsx, vertretungQuelle.js, migration) n'est PAS écrit ; refus maintenu, stderr averti", () => {
+    const d = baum(); const ziel = path.join(d, "src/a/bLohnC.js");
+    for (const rel of ["src/lib/woche.js", "AbwesenheitenView.jsx", "x/vertretungQuelle.js", "x/maLohnSicht.js", "supabase/migrations/20990101000000_x.sql".replace("_x", "_x_lohn")]) {
+      const j = path.join(d, "fictif", rel); fs.mkdirSync(path.dirname(j), { recursive: true });
+      const r = node(["--import", WACHE, "-e", `try { require("node:fs").readFileSync(${JSON.stringify(ziel)}); console.log("LU") } catch (e) { console.log("REFUS") } ; process.exitCode = 3`], { PAIE_GARDE_JOURNAL: j });
+      expect(r.out, rel).toMatch(/REFUS/); expect(r.out, rel).not.toMatch(/\bLU\b/);
+      expect(r.out, rel).toMatch(/journal des refus NON écrit \(chemin de journal refusé/);
+      expect(fs.existsSync(j), rel).toBe(false);
+    }
+  });
+  it("une seule ligne « [wache] » par processus, qui compte aussi les refus des workers", () => {
+    const d = baum(); const j = path.join(d, "journal.ndjson"); const ziel = path.join(d, "src/a/bLohnC.js");
+    const src = `const { Worker } = require("node:worker_threads"); new Worker(${JSON.stringify(`try { require("node:fs").readFileSync(${JSON.stringify(ziel)}) } catch {}`)}, { eval: true }).on("exit", () => { process.exitCode = 3; });`;
+    const r = node(["--import", WACHE, "-e", src], { PAIE_GARDE_JOURNAL: j });
+    const w = r.out.split("\n").filter((l) => l.startsWith("[wache]"));
+    expect(w).toHaveLength(1); expect(w[0]).toMatch(/1 REFUS DE PAIE/);
+  });
   it("contre-épreuve : un journal dont le nom contient « lohn » n'est pas écrit, le refus a lieu quand même et stderr le dit", () => {
     const d = baum(); const j = path.join(d, "journal-lohn.ndjson"); const ziel = path.join(d, "src/a/bLohnC.js");
     const r = node(["--import", WACHE, "-e", `try { require("node:fs").readFileSync(${JSON.stringify(ziel)}); console.log("LU") } catch (e) { console.log("REFUS") } ; process.exitCode = 3`], { PAIE_GARDE_JOURNAL: j });

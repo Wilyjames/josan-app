@@ -2,6 +2,7 @@
 // (readFileSync, readFile, openSync, createReadStream, promises.readFile) lève, quel que soit le module qui la tente. Lister un
 // dossier n'est pas lire. Les processus fils (git, grep, rg) sont gardés aussi (gardeKind). En sortie : « [wache] N lectures, 0 paie » sur stderr. Sert de preuve et de contre-épreuve.
 import fs from "node:fs";
+const journalRoh = fs.readFileSync;   // pris AVANT l'enveloppe (le journal n'est jamais de la paie)
 import { syncBuiltinESMExports } from "node:module";
 import cp from "node:child_process";
 import wt from "node:worker_threads";
@@ -49,4 +50,7 @@ gardeKind(cp, () => true, { pathspecStreng: true });   // C 1219d : git grep san
   wt.Worker = GardeWorker;
 }
 syncBuiltinESMExports();
-process.on("exit", () => process.stderr.write(`[wache] ${n} lectures, ${refusZahl() ? `${refusZahl()} REFUS DE PAIE (journal : ${journalPfad()})` : "0 paie"}${LADEN ? ` ; modus laden : ${geladen.size} fichier(s) de paie chargé(s) par le chargeur de modules` : ""}\n`));
+// K-REVUE-2 (optionnel) : UNE ligne « [wache] » par processus (fil principal seulement) ; les refus comptés sont ceux de TOUT le
+// processus (workers compris), relus dans le journal par pid (le journal n'est pas de la paie : refusJournal le garantit).
+const refusDesProzesses = () => { let z = refusZahl(); try { const roh = journalRoh(journalPfad(), "utf8"); const start = Date.now() - process.uptime() * 1000 - 1000; z = Math.max(z, roh.split("\n").filter((l) => { if (!l.includes(`"pid":${process.pid},`)) return false; try { const x = JSON.parse(l); return x.pid === process.pid && Date.parse(x.t) >= start; } catch { return false; } }).length); /* un pid réutilisé par un ancien processus ne compte pas */ } catch { /* pas de journal : z */ } return z; };
+if (wt.isMainThread) process.on("exit", () => { const r = refusDesProzesses(); process.stderr.write(`[wache] ${n} lectures, ${r ? `${r} REFUS DE PAIE (journal : ${journalPfad()})` : "0 paie"}${LADEN ? ` ; modus laden : ${geladen.size} fichier(s) de paie chargé(s) par le chargeur de modules` : ""}\n`); });
