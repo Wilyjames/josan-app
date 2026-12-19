@@ -1,7 +1,7 @@
 # A54 — BESOIN COMPTE 1 (facultatif, aucun patch appliqué)
 
 Le lot A54 ferme 5.3, A06-5, A06-6 et 7.5 n° 2 **sans toucher** au code du compte 1 : tout est dans
-`src/modules/v2/szenario/audit54.js`, derrière `concept:v2_audit54_1219` (AUS), par ajout seulement.
+`src/modules/v2/modell/audit54.js`, derrière `concept:v2_audit54_1219` (AUS), par ajout seulement.
 Les moteurs aktiviert `zeit/zahlen.js`, `zeit/vertraege.js`, `dossier/beziehung.js` et `kern/vertrag.js` rendent la même sortie
 (banc `audit54.test.js`, bloc « les moteurs aktiviert sont intacts »).
 

@@ -131,7 +131,7 @@ describe("clé concept:v2_audit54_1219 AUS = app identique", () => {
       const p = path.join(d, e.name);
       if (/^lohn/i.test(e.name)) continue;                     // la paie n'est jamais lue, même par un banc
       if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") lauf(p); }
-      else if (/\.(js|jsx)$/.test(e.name) && !/szenario[\\/]audit54(Tor)?\.js$/.test(p) && /audit54/.test(fs.readFileSync(p, "utf8"))) treffer.push(p);
+      else if (/\.(js|jsx)$/.test(e.name) && !/modell[\\/]audit54(Tor)?\.js$/.test(p) && /audit54/.test(fs.readFileSync(p, "utf8"))) treffer.push(p);
     } };
     lauf("src");
     expect(treffer).toEqual([]);
@@ -142,6 +142,6 @@ describe("clé concept:v2_audit54_1219 AUS = app identique", () => {
     expect(fiche).toMatch(/Lohn\/Projekte : manuell, auf Wunsch des Chefs/);
   });
   it("aucun lookbehind dans le module", () => {
-    for (const f of ["audit54.js", "audit54Tor.js"]) expect(fs.readFileSync(`src/modules/v2/szenario/${f}`, "utf8")).not.toMatch(/\(\?<[!=]/);
+    for (const f of ["audit54.js", "audit54Tor.js"]) expect(fs.readFileSync(`src/modules/v2/modell/${f}`, "utf8")).not.toMatch(/\(\?<[!=]/);
   });
 });
