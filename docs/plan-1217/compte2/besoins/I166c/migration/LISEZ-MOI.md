@@ -3,7 +3,13 @@
 **La pose relève du compte 1. Le compte 2 ne pose JAMAIS en prod ni en staging.** Rien n'est appliqué sur la branche
 `reprise/c2-besoins-i166c-1219` : le patch reste dans ce dossier.
 
-## Contenu de `0001-…patch` (base : `reprise/c2-besoins-i166c-1219` @ cc11c9fae8 ; s'applique par `git am`)
+## Ordre de pose (base : `reprise/c2-besoins-i166c-1219` @ 9c9c955549, fusion de `reprise/c2-seul-prevision-glossaire-1219b`)
+`git am migration/0001-*.patch migration/0002-*.patch glossaire/0001-*.patch glossaire/0002-*.patch`, dans cet ordre.
+`0002` (19.12, après la RÈGLE C1 07:44Z) retire du banc PGlite l'import de `alsProfil` : `_rechte.js` → `rechteKatalog.js` →
+`roles.js` → `lohnKontoProfile.js`, ce qui faisait lire la paie au chargement. Le lecteur est lu à sa nouvelle place,
+`ansicht/prognose134/` (I161g).
+
+## Contenu de `0001-…patch`
 
 | Fichier | Rôle |
 |---|---|
@@ -27,15 +33,16 @@ Dans le monde du banc (droits de production, `supabaseTischrechte`), `authentica
 que la migration 20261213660000 accorde. Seule la RLS (une policy, SELECT) ferme l'écriture directe ; le banc vérifie qu'un UPDATE
 direct du bureau ne touche aucune ligne. La proposition ne change rien à cet état.
 
-## Bancs (worktree de vérification avec le patch appliqué, chaque fichier seul, TZ=UTC et TZ=Europe/Berlin)
+## Bancs (worktree de vérification avec les 4 patchs appliqués sur 9c9c955549, chaque fichier seul, TZ=UTC et TZ=Europe/Berlin, sous `strace -f -e trace=open,openat,openat2` ; « paie » = fichiers dont le nom répond à PAIE_NAME ouverts, hors listages de dossiers)
+`paie-garde.wache.mjs` est introuvable dans le dépôt (ni la tête 9deee3f0dd, ni le bus b9299b2168) : strace en tient lieu.
 | Banc | UTC | Berlin |
 |---|---|---|
-| `c2-besoins-i166c-1219/prognose-ist-felder-pglite` | 6/6 | 6/6 |
-| `tagesbericht/vertretung-pglite` | 24/24 | 24/24 |
-| `c2-nach-vollstaendig-1219/nach-vollstaendig` | 4/4 | 4/4 |
-| `w4/migrationen-versionen-eindeutig` | 1/1 | 1/1 |
-| `n3-q2-1213/4-prognose-ist-pglite` | 7/7 | 7/7 |
-| `c2-prevision-glossaire-1219/prognose-echt` | 14/14 | 14/14 |
+| `c2-besoins-i166c-1219/prognose-ist-felder-pglite` | 6/6, paie 0 | 6/6, paie 0 |
+| `tagesbericht/vertretung-pglite` | 24/24, paie 0 | 24/24, paie 0 |
+| `c2-nach-vollstaendig-1219/nach-vollstaendig` | 4/4, paie 0 | 4/4, paie 0 |
+| `w4/migrationen-versionen-eindeutig` | 1/1, paie 0 | 1/1, paie 0 |
+| `n3-q2-1213/4-prognose-ist-pglite` (banc C1, pas c2) | 7/7, **paie 35 fichiers** | 7/7, **paie** |
+| `c2-prevision-glossaire-1219/prognose-echt` | 17/17, paie 0 | 17/17, paie 0 |
 
 Le banc PGlite prouve :
 - la pose, la repose, et les contraintes (23514) ;
@@ -48,3 +55,7 @@ Le banc PGlite prouve :
 
 Non lancés : `netz-p4-paie-luecken` et `netz-p6-paie-an`. Ils lisent le dossier des rollbacks, mais ce sont des bancs de paie, et la
 paie n'est jamais ouverte par le compte 2.
+
+**ALERTE (banc C1)** : `n3-q2-1213/4-prognose-ist-pglite` ouvre des fichiers de paie (`src/lib/woche.js`, `src/lib/lohn*.js`,
+`src/modules/lohn/*`…). Cause : il importe `zwillingRegler/q2rest/prognoseIst.js` et `etape6/vorausblick.js`. Il est hors de cette
+proposition et inchangé. Je l'ai lancé avant de connaître la règle 07:44Z, et je ne le relancerai plus. À corriger par son propriétaire.

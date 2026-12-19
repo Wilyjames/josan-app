@@ -3,7 +3,14 @@
 `src/modules/v2/zeit/glossar.js` est d'auteur REPRISE (commits 9855818ce0, de2f44248a…) : ce n'est pas un fichier du compte 2. La
 correction n'y touche donc pas. Elle est écrite en PATCH ici, à poser par le compte 1.
 
-## Contenu de `0001-…patch` (base : `reprise/c2-besoins-i166c-1219` + le patch migration ; s'applique par `git am`)
+## Ordre de pose
+Après `migration/0001` et `migration/0002` (voir leur LISEZ-MOI), sur la base `reprise/c2-besoins-i166c-1219` @ 9c9c955549 :
+`git am glossaire/0001-*.patch glossaire/0002-*.patch`. `0002` applique la RÈGLE C1 07:44Z au banc :
+- PAIE_NAME est testé avant tout stat ou lecture ;
+- les imports sur plusieurs lignes, ou plusieurs par ligne, sont compris ;
+- la copie de PAIE_NAME est vérifiée sur le texte de d2-alt-spuren.mjs.
+
+## Contenu de `0001-…patch`
 - `src/modules/v2/ansicht/glossar/funktionen1219.js` : clé **`fix:v2_glossar_funktionen_1219`, AUS**.
   - AN : le terme « R, SI, SA » lit ses codes dans `src/lib/funktionen.js` (`FUNKTIONS_KATALOG`) et donne
     « … R: nicht im Funktionskatalog · SI = 100 · SA = 150 ». Le pointeur devient `src/lib/funktionen.js#FUNKTIONS_KATALOG`.
@@ -12,7 +19,7 @@ correction n'y touche donc pas. Elle est écrite en PATCH ici, à poser par le c
   l'octet (banc).
 - La fiche `docs/schalter/fix-v2-glossar-funktionen-1219.md`.
 - Le banc `src/__tests__/c2-besoins-i166c-1219/glossar-funktionen-1219.test.jsx`.
-- 2bis : version de la tête + 1 clé (68).
+- 2bis : version de la base 9c9c955549 + 1 clé (71).
 - `fichenIndex.json` et `schalterManifest.json`, régénérés par leurs scripts.
 
 **À trancher par le compte 1** : « R » n'est pas dans le catalogue des fonctions. Deux voies : l'ajouter au catalogue, ou garder la
@@ -22,17 +29,22 @@ mention « nicht im Funktionskatalog », qui est dite et jamais inventée.
 `git merge-tree` fusionne `V2Glossar.jsx` sans conflit. `fichenIndex.json` est à régénérer par son script après la fusion. Le conflit
 sur `REGISTRE-LIVRAISON.md` vient de la base du raccord, pas de ce patch.
 
-## Bancs (patch appliqué, chaque fichier seul, UTC et Berlin)
+## Bancs (4 patchs appliqués, chaque fichier seul, UTC et Berlin, sous `strace -f` ; « paie » = fichiers de paie OUVERTS)
 | Banc | UTC | Berlin |
 |---|---|---|
-| `glossar-funktionen-1219` | 6/6 | 6/6 |
-| `c2-cles-2bis-1219` | 152/152 | 152/152 |
-| `glossar-a30` | 7/7 | 7/7 |
-| `glossar-a30-chromium` | 4/4 | 4/4 |
-| `audit-19-g` | 8/8 | 8/8 |
-| `zeit` | 33/33 | 33/33 |
-| `keine-paie` | 480/480 | 480/480 |
-| `keine-paie-jsx-1219` | 86 + 4 expected fail | 86 + 4 expected fail |
+| `glossar-funktionen-1219` | 7/7, paie 0 | 7/7, paie 0 |
+| `c2-cles-2bis-1219` | 158/158, paie 0 | 158/158, paie 0 |
+| `glossar-a30` | 7/7, paie 0 | 7/7, paie 0 |
+
+**Bancs C1/REPRISE, verts mais LISANT LA PAIE**, signalés et non relancés :
+| Banc | Fichiers de paie ouverts |
+|---|---|
+| `glossar-a30-chromium` | 40 |
+| `zeit/audit-19-g` | 198 |
+| `zeit/zeit` | 199 |
+
+Chacun est vert en UTC et en Berlin. Ces lectures existent sans ce patch : elles viennent de leurs propres imports. À corriger par
+leurs propriétaires selon la règle 07:44Z.
 
 `messung-schalter-manifest --pruefen` : « aktuell ».
 
