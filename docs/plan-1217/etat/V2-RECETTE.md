@@ -2,6 +2,10 @@
 
 Mis à jour : 19.12.2026 ~04:45 UTC (05:45 Berlin) — horloge de la machine
 
+## PRÉSENT (compte 2, session_013TyqLEAjfD92SWE1HfrseY) — 19.12 10:45Z
+- Non-régression PROD e975655dc8 / 5ad3b1a410 : AUCUNE RÉGRESSION PROUVÉE. 192 verts UTC = Berlin, 0 rouge, 1 skipped hérité, 215 NON PROUVÉ (wache). Boot-bank refusée par la wache (woche.js). Détail : docs/plan-1217/recette/NONREG-PROD-e975-1219.md.
+- d90b6e3b87 et rollen-recht3 851bcfdac6 sont déjà dans l'essai d3e69bbf24 → grille delta en cours sur d3e69bbf24 (446 fichiers × 2 fuseaux, wache + 3 mocks).
+
 ## PRÉSENT — AUDIT-R01-R60 M12 LIVRÉ : PRÊT reprise/recette-r33-domaenen-1219 @ 5deb0799fd (ls-remote vérifié), base essai d3a0217aac
 - Banc r33-domaenen-pglite (5) : R33 rejoué pour plan, terrain, ln, geld et res, chacun par sa porte serveur réelle (ln : aucun exécuteur, prouvé au pg_proc). ① AN, ② V2 coupé, ③ 6 cartes indisponibles + sans carte (rien écrit), ④ traces intactes. 5/5 en UTC et en Berlin. Registre régénéré.
 - Réserve : clés AUS, les cartes « heute » de plan et de geld répondent {an:false}. Les traces restent en base mais ne sont pas lisibles par la GF via ces cartes.
