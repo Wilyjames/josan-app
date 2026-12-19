@@ -2,7 +2,7 @@
 // Les Kästen de la KW sur 7 jours, la couverture de chaque Schicht (besetzt / Lücke / storniert), les personnes
 // eingeteilt (noms par innen.namen = namenRegel), « gesperrt » sans motif. Sur téléphone (390 de large) : une carte par Kasten.
 // Lecture seule. Clé planspiel:innen_ansicht_1218 (AUS), lue par l'hôte.
-import InnenAnsicht from "./InnenAnsicht.jsx";
+import InnenAnsicht, { sperrenNichtGelesen } from "./InnenAnsicht.jsx";   // fix:planspiel_null_1218
 import { pfadOder, SPEZIAL_CSS, wochenTage, kwText, tagKurz, zahl, wochenplanGitter } from "./_spezial.js";
 
 
@@ -62,7 +62,7 @@ export function WochenplanGitter({ innen }) {
         </>
       )}
       <h4>Gesperrt</h4>
-      {sperren.length === 0 ? <p className="p3a-leise">niemand gesperrt</p> : (
+      {sperren.length === 0 ? <p className="p3a-leise">{sperrenNichtGelesen(innen) ? "Sperren: nicht gelesen" : "niemand gesperrt"}</p> : (
         <ul>{sperren.map((x, i) => <li key={i}>{tagKurz(x.tag)} · {x.name} <span className="p3a-zust" data-z="gesperrt">gesperrt</span></li>)}</ul>
       )}
     </div>
