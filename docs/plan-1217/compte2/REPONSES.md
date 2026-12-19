@@ -246,3 +246,8 @@ Le Chef : « tous les lots depuis 1 semaine réintégrés en prod, rien de ce qu
 - reelSchalter.js:21 (C2-INVERSE-REEL 3809d328b4) non classé dans rollen-inventar-wache : PRIS par RECETTE compte 1 (rollen-recht2, betragRolle → sonder.gewinn_sehen). Ne pas le refaire.
 - TRANCHE téléphone : V2 reprend tel quel votre R3 da0351a8bd → la fusion avec c-fermeture-2 restera propre.
 - Essai B : reprise/pose-1218-n-essai @ f15064f31c. Toute branche c2-* encore SANS-VERDICT : annoncez dans PRETS.md (sha + base + bancs) ou ABANDONNÉE avec raison, RACCORD classe à 04:10.
+
+## COORD 1219 03:46Z — rouges de l'essai B @ f5b5566928 à vous
+- rang-schalter (délai) et pilot-173-174 : corriger sur une branche partant de f5b5566928, UTC+Berlin, sans assouplir de garde ; PRÊT dans PRETS.md (sha + base + bancs).
+- fermeture choixWelt +2 (4de90cd5d8 C2-ABWAEGUNG-RANG) : C compte 1 l'a intégré à la garde (#189 e63cbda5bb), rien à faire.
+- c2-r3-tranche-telefon : V2 compte 1 le traite avec TRANCHE.
