@@ -14,6 +14,8 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { BREITEN, vorbereiten, seite, pruefen, tastatur } from "./_c2-maquette-gemeinsam.js";
 import { zugangPruefen } from "./_c2-zugang-gemeinsam.js";
 
+// I170d (C2) : la scène est un gabarit `…` — un accent grave dans un de ses commentaires le refermait (PARSE_ERROR l. 27:240,
+// fusion a010c3965f) : « lage » à la place. ZugangC1Stil n'est PAS monté ici : sans lui 21/22 (+1 it.fails), comme avec.
 const BUEHNE = `
 import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
@@ -24,7 +26,7 @@ import __faul from "src/components/FaulerBildschirm.jsx"; import { hatRecht as _
 window.__tor = () => ({ faul: typeof appTorTeil("faul"), hatRecht: typeof appTorTeil("hatRecht"), meineProfile: typeof appTorTeil("meineProfile") });
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
-import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx"; import { lageErgebnis } from "src/modules/zwillingRegler/leitstandPremium/lageErgebnis.js";   // I163f : QUELLEN-T4 (ad570cf45f) — la Lage reçoit le RÉSULTAT par la prop `lage` (l'hôte Leitstand.jsx le calcule) ; la scène le calcule comme l'hôte
+import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx"; import { lageErgebnis } from "src/modules/zwillingRegler/leitstandPremium/lageErgebnis.js";   // I163f : QUELLEN-T4 (ad570cf45f) — la Lage reçoit le RÉSULTAT par la prop « lage » (l'hôte Leitstand.jsx le calcule) ; la scène le calcule comme l'hôte
 import { LageVollAnsicht } from "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
 import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "src/modules/v2/ansicht/lage/kopie.js";
 import { V2WochenplanBand } from "src/modules/v2/ansicht/V2WochenplanBand.jsx";
