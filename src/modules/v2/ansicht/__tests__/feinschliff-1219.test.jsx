@@ -11,7 +11,9 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { V2Stil } from "../Teile.jsx";
-import { V2_FEINSCHLIFF, FEIN_CSS, feinDazu, feinschliffAn } from "../feinschliff1219.js";
+import { V2_FEINSCHLIFF, FEIN_CSS, FEIN_REGELN, SEITE, TITEL_SCOPE, feinDazu, feinschliffAn } from "../feinschliff1219.js";
+import fs from "node:fs";
+import path from "node:path";
 
 const ECHT = "concept:v2_echte_daten_1217";
 const CIBLES = "fix:v2_r2_cibles_1219";
@@ -58,7 +60,7 @@ describe("② AN", () => {
       const vorher = r(h(alt));
       expect(jetzt).not.toBe(vorher);
       expect(jetzt.replace(FEIN_CSS.replace(/"/g, "&quot;"), "").replace(FEIN_CSS, "")).toBe(vorher);
-      expect(jetzt.split("Mein digitaler Zwilling").length).toBe(2); expect(FEIN_CSS).toContain('content:"Digitaler Zwilling"');
+      expect(jetzt.split("Mein digitaler Zwilling").length).toBe(2); expect(FEIN_CSS).not.toContain("tagesberichte_team");
     });
   }
   it("règles du lot : 0 px hors 1px, 0 lookbehind, 0 <select>, tailles par var(--fs-*)", () => {
@@ -82,5 +84,56 @@ describe("③ contre-épreuve", () => {
     const aus = r(h(V2Stil));
     karte({ [V2_FEINSCHLIFF]: "an" });
     expect(r(h(V2Stil))).not.toBe(aus);
+  });
+});
+
+// ④ PORTÉE (K-REVUE-2 D-1) : une règle qui ne commence pas par `.v2e` (ni `@container v2e`) ne vaut que sur un écran V2 de la
+//    liste fermée (SEITE, éventuellement précédé de `html` / `html[data-tel-premium]`) ou, pour le titre D9, sous TITEL_SCOPE.
+function selektoren(regel) {
+  const innen = regel.startsWith("@") ? regel.slice(regel.indexOf("{") + 1, regel.lastIndexOf("}")) : regel;
+  const out = [];
+  for (const m of innen.matchAll(/([^{}]+)\{[^{}]*\}/g)) {
+    let tief = 0, start = 0; const t = m[1].trim();
+    for (let i = 0; i < t.length; i += 1) { if (t[i] === "(") tief += 1; else if (t[i] === ")") tief -= 1; else if (t[i] === "," && tief === 0) { out.push(t.slice(start, i).trim()); start = i + 1; } }
+    out.push(t.slice(start).trim());
+  }
+  return out;
+}
+export function ohneScope(regeln) {
+  const erlaubt = [SEITE, `html ${SEITE}`, `html[data-tel-premium] ${SEITE}`, TITEL_SCOPE];
+  const schlecht = [];
+  for (const r of regeln) {
+    const karte = r.startsWith(".v2e") || r.startsWith("@container v2e");
+    for (const sel of selektoren(r)) {
+      const ok = karte ? sel.startsWith(".v2e") : erlaubt.some((e) => sel.startsWith(e));
+      if (!ok) schlecht.push(sel);
+    }
+  }
+  return schlecht;
+}
+describe("④ portée des règles de page", () => {
+  it("chaque règle hors carte porte la portée fermée (lage, mein_zwilling ; sans .maapp ni Planspiel)", () => {
+    expect(FEIN_REGELN.join("")).toBe(FEIN_CSS);
+    expect(selektoren(FEIN_REGELN.join("")).length).toBeGreaterThan(0);
+    expect(FEIN_REGELN.reduce((n, r) => n + selektoren(r).length, 0)).toBeGreaterThan(13);
+    expect(ohneScope(FEIN_REGELN)).toEqual([]);
+    expect(SEITE).toContain(":not(:has(.maapp))"); expect(SEITE).toContain(":not(:has([data-ps-tor=planspiel]))");
+    expect(TITEL_SCOPE).toContain(":not(:has(.maapp))"); expect(TITEL_SCOPE).toContain(":not(:has([data-ps-tor=planspiel]))");
+  });
+  it("contre-épreuve : une règle de page sans portée, ou une carte mêlée à la page, est rouge", () => {
+    expect(ohneScope([...FEIN_REGELN, "body:has(.v2e-karte) .content{padding:0}"])).toEqual(["body:has(.v2e-karte) .content"]);
+    expect(ohneScope([".v2e x,body .content{color:red}"])).toEqual(["body .content"]);
+    expect(ohneScope(["@media (max-width:38.75rem){body:has(.v2e-karte) .jd-knopf{bottom:0}}"])).toEqual(["body:has(.v2e-karte) .jd-knopf"]);
+  });
+});
+
+// ⑤ LISTE FERMÉE des compléments de Teile.jsx : l'import de feinDazu et « + feinDazu() » à la fin de V2Stil, chacun 1 fois.
+describe("⑤ Teile.jsx : compléments du lot", () => {
+  it("exactement les 2 blocs, une fois chacun", () => {
+    const quelle = fs.readFileSync(path.resolve(__dirname, "../Teile.jsx"), "utf8");
+    const BLOECKE = ['import { feinDazu } from "./feinschliff1219.js";', "+ feinDazu()}</style>;"];
+    for (const b of BLOECKE) expect(quelle.split(b).length - 1).toBe(1);
+    expect(quelle.split("feinDazu").length - 1).toBe(2);
+    expect(quelle.split("feinschliff1219").length - 1).toBe(1);
   });
 });

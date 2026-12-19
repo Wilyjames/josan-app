@@ -146,3 +146,17 @@ carte V2 seule (tous ; seule forme pour le MA). Garde avant chaque capture : tex
 d'absence, sans UUID ni Kennung, et pour le MA sans nom, adresse ni Planspiel — sinon la capture est REFUSÉE (pas de fichier,
 voir `bericht-*.txt`). Feuille de CAPTURE (jamais dans l'app) : texte hors des cartes V2 rendu transparent, et dans les
 cartes les lignes d'Einsatz / Baustelle et tout lieu (Bf, Hbf, « Baustelle X », code postal, suffixes de ville).
+
+## 7. Portée (K-REVUE-2 D-1, 19.12) — corrigés / palliés / bloqués
+
+Les règles de PAGE (D4, D5, D9) ne valent que sur les écrans V2 de la liste fermée : `lage` et `mein_zwilling` (avec sa carte V2).
+Exclus : app MA (`.maapp`), Planspiel (`[data-ps-tor=planspiel]`), tout hôte V1 qui monte une carte V2. Contrôle navigateur clé AN
+(`scripts/css-feinschliff-1219/portee.mjs`, 390 et 1280) : règles de page qui touchent > 0 sur Lage et Mein Zwilling, 0 sur
+Planspiel, app MA (Heute), Wochenplan, Kraftstoff, Zahlen-Cockpit, Digitaler Zwilling. Banc : chaque règle hors carte porte la
+portée (contre-épreuve : une règle sans portée → rouge) ; liste fermée des 2 compléments de Teile.jsx.
+
+| | Lage, Mein Zwilling (écrans V2) | Hôtes V1 avec cartes V2 (Wochenplan, Kraftstoff, Zahlen-Cockpit, Digitaler Zwilling, MA Heute) | Planspiel |
+|---|---|---|---|
+| D1, D2, D3, D6, D7, D8 (dans la carte) | corrigés | corrigés (règles `.v2e…`) | — (pas de carte V2) |
+| D4, D5 (page) | corrigés (téléphone, tablette, bureau) | **BLOQUÉ** hors portée (page V1 ; J/`.content` dans `src/styles.js` figé) | **BLOQUÉ** (PlanspielTor épinglé, styles.js figé) |
+| D9 (titre) | pallié (MZ) ; cause dans App.jsx | **BLOQUÉ** « Digitaler Zwilling » (hôte V1, App.jsx l.5524) | **BLOQUÉ** (App.jsx) |
