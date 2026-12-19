@@ -1,8 +1,10 @@
 // ============================================================
 //  K-KONTINUITAET (C3, F38, 19.12.2026) — clé concept:v2_kontinuitaet_experte_1219, reprise sur c3 :
 //   ① AUS : Steuerung, Szenarien, Modi (exercice ET plan réel), Strategie, Büro = À L'OCTET l'« avant », calculé ici :
-//      les deux hôtes (V2Zwilling.jsx, BueroEcht.jsx) sont relus dans le parent du commit qui a créé kontinuitaet.js
-//      (aucun sha écrit dans ce banc), copiés à côté le temps du banc, puis rendus avec les mêmes clés ;
+//      les deux hôtes (V2Zwilling.jsx, BueroEcht.jsx) d'AUJOURD'HUI, moins la liste fermée des blocs du lot (les blocs du commit
+//      qui a créé kontinuitaet.js, aucun sha écrit), chaque bloc trouvé EXACTEMENT 1 fois, sinon « NON PROUVÉ » ; copiés à côté
+//      le temps du banc, puis rendus avec les mêmes clés. (K-TRAIN5-ROUGES 19.12 : l'avant n'est plus l'hôte relu dans l'histoire,
+//      qui ignorait les lots fusionnés après, ex. K-ROUGES-C aud-d10-301 « Kosten in € » type=text ; cf. contre-épreuves ①bis) ;
 //      contre-épreuve : clé AN → le rendu n'est plus celui d'avant ;
 //   ② AN : l'écran Kontinuität est rendu (recherche, « Für Fachleute », retour par l'adresse) ;
 //   ③ aucune donnée de paie : ni import, ni mot, ni montant ;
@@ -37,13 +39,44 @@ function fenster(href) {
   return f;
 }
 
-// « avant » calculé : le parent du commit qui a créé kontinuitaet.js dans l'histoire de HEAD.
+// « avant » CALCULÉ (K-TRAIN5-ROUGES) : l'hôte d'aujourd'hui moins la liste fermée des blocs du lot. Les blocs sont les morceaux
+// (1 ligne de contexte) du diff du commit qui a créé kontinuitaet.js ; un bloc = [aujourd'hui (contexte + lignes ajoutées),
+// avant (contexte + lignes retirées)]. Chaque bloc doit être trouvé EXACTEMENT 1 fois dans le fichier, sinon throw « NON PROUVÉ ».
+const BLOECKE_ZAHL = { "V2Zwilling.jsx": 8, "BueroEcht.jsx": 5 };   // liste fermée : nombre de blocs du lot par hôte
+export function bloecke(diff) {
+  const out = []; let b = null;
+  for (const l of String(diff).split("\n")) {
+    if (l.startsWith("@@")) { if (b) out.push(b); b = { neu: [], alt: [] }; continue; }
+    if (!b || l.startsWith("\\")) continue;
+    if (l.startsWith("+")) b.neu.push(l.slice(1)); else if (l.startsWith("-")) b.alt.push(l.slice(1));
+    else if (l.startsWith(" ")) { b.neu.push(l.slice(1)); b.alt.push(l.slice(1)); }
+  }
+  if (b) out.push(b);
+  return out.map((x) => [x.neu.join("\n") + "\n", x.alt.join("\n") + "\n"]);
+}
+export function avantBerechnen(text, liste, name) {
+  let t = text;
+  for (const [neu, alt] of liste) {
+    const n = t.split(neu).length - 1;
+    if (n !== 1) throw new Error(`NON PROUVÉ : ${name} : bloc du lot trouvé ${n} fois (attendu 1) : ${neu.slice(0, 80)}`);
+    t = t.replace(neu, () => alt);
+  }
+  return t;
+}
+const erstesCommit = () => git("log", "--diff-filter=A", "--format=%H", "HEAD", "--", `${DIR}/kontinuitaet.js`).trim().split("\n").filter(Boolean).pop();
+const losBloecke = (erste, datei) => {
+  const liste = bloecke(git("diff", "--no-color", "-U1", `${erste}^`, erste, "--", `${DIR}/${datei}`));
+  if (liste.length !== BLOECKE_ZAHL[datei]) throw new Error(`NON PROUVÉ : ${datei} : ${liste.length} blocs dans le commit du lot (liste fermée : ${BLOECKE_ZAHL[datei]})`);
+  return liste;
+};
 const NAME_V = "__avant_c3_kont_V2Zwilling.jsx", NAME_B = "__avant_c3_kont_BueroEcht.jsx";
-let AVANT = null, AVANT_BUERO = null;
+let AVANT = null, AVANT_BUERO = null, ERSTE = null;
 beforeAll(async () => {
-  const erste = git("log", "--diff-filter=A", "--format=%H", "HEAD", "--", `${DIR}/kontinuitaet.js`).trim().split("\n").filter(Boolean).pop();
+  const erste = ERSTE = erstesCommit();
   expect(erste, "commit créateur de kontinuitaet.js").toMatch(/^[0-9a-f]{40}$/);
-  const v = git("show", `${erste}^:${DIR}/V2Zwilling.jsx`), b = git("show", `${erste}^:${DIR}/BueroEcht.jsx`);
+  const lies = (d) => fs.readFileSync(path.join(WURZEL, DIR, d), "utf8");
+  const v = avantBerechnen(lies("V2Zwilling.jsx"), losBloecke(erste, "V2Zwilling.jsx"), "V2Zwilling.jsx");
+  const b = avantBerechnen(lies("BueroEcht.jsx"), losBloecke(erste, "BueroEcht.jsx"), "BueroEcht.jsx");
   expect(v).not.toMatch(/kontinuitaet/i);
   expect(b).not.toMatch(/kontinuitaet/i);
   fs.writeFileSync(path.join(WURZEL, DIR, NAME_B), b);
@@ -73,6 +106,36 @@ describe("① AUS : à l'octet l'avant calculé, l'adresse ni lue ni écrite", (
       expect(globalThis.window.schreiben).toEqual([]);
     });
   }
+  it("①bis la liste des blocs est COMPLÈTE : appliquée à l'hôte du commit du lot, elle rend l'hôte de son parent, à l'octet", () => {
+    for (const d of ["V2Zwilling.jsx", "BueroEcht.jsx"]) {
+      expect(avantBerechnen(git("show", `${ERSTE}:${DIR}/${d}`), losBloecke(ERSTE, d), d)).toBe(git("show", `${ERSTE}^:${DIR}/${d}`));
+    }
+  });
+  it("①bis contre-épreuve : un bloc absent (texte retouché) ou doublé → throw « NON PROUVÉ »", () => {
+    const t = fs.readFileSync(path.join(WURZEL, DIR, "V2Zwilling.jsx"), "utf8");
+    const liste = losBloecke(ERSTE, "V2Zwilling.jsx");
+    const [neu] = liste[3];
+    expect(t.split(neu).length - 1).toBe(1);
+    expect(() => avantBerechnen(t.replace(neu, () => neu.replace("\n", " \n")), liste, "x")).toThrow(/NON PROUVÉ/);
+    expect(() => avantBerechnen(t + neu, liste, "x")).toThrow(/NON PROUVÉ/);
+  });
+  it("①bis contre-épreuve : un écart de rendu hors du lot injecté dans l'avant → la comparaison à l'octet est ROUGE", async () => {
+    const v = fs.readFileSync(path.join(WURZEL, DIR, NAME_V), "utf8");
+    const satz = 'tt("Auf dem Plan rechnen")';   // rendu par StrategieEcht (hors du lot)
+    expect(v.split(satz).length - 1).toBe(1);
+    const NV = "__avant_c3_kont_falsch_V2Zwilling.jsx";
+    fs.writeFileSync(path.join(WURZEL, DIR, NV), v.replace(satz, 'tt("Auf dem Plan rechnen X")'));
+    try {
+      const F = await import(`../${NV}`);
+      schalterLeserSetzen(() => BASIS);
+      globalThis.window = fenster(ADR);
+      const falsch = alle(F, AVANT_BUERO);
+      globalThis.window = fenster(ADR);
+      const jetzt = alle(JETZT, JETZT_BUERO);
+      expect(falsch).toContain("Auf dem Plan rechnen X");
+      expect(jetzt).not.toBe(falsch);
+    } finally { for (const n of [NV]) { try { fs.unlinkSync(path.join(WURZEL, DIR, n)); } catch { /* déjà parti */ } } }
+  });
   it("contre-épreuve : clé AN → ce n'est plus l'avant", () => {
     schalterLeserSetzen(() => ({ ...BASIS, [V2_KONTINUITAET]: "an" }));
     globalThis.window = fenster(ADR);
