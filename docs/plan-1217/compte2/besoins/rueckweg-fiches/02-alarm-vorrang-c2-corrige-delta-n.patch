@@ -1,0 +1,13 @@
+diff --git a/docs/schalter/concept-v2-alarm-vorrang-1219.md b/docs/schalter/concept-v2-alarm-vorrang-1219.md
+index a21bfb46e7..bb2e512f63 100644
+--- a/docs/schalter/concept-v2-alarm-vorrang-1219.md
++++ b/docs/schalter/concept-v2-alarm-vorrang-1219.md
+@@ -30,7 +30,7 @@ Les autres dossiers ne changent pas.
+ **Valeurs par défaut posées (sources)** : aucune nouvelle valeur. Destinataires = liste serveur (`20261213110500:45`) ; « alerte
+ grave » = `prioritaet: true` du catalogue (`propagation/ereignisse.js:105`) ; porteur = `ma_notfall` → einsatzleiter (signalPlan.js:168).
+ 
+-**Rückweg** : clé absente ou ≠ "an" → `signaleNachAudit12` rend exactement la sortie d'avant (banc ①) ; clé `concept:v2_audit_12_1219`
++**Rückweg** : clé absente ou ≠ "an" → `signaleNachAudit12` rend exactement la sortie d'avant, app identique (banc ①) ; clé `concept:v2_audit_12_1219`
+ AUS → `signaleBilden` du moteur, quelle que soit cette clé (banc ③). Retrait complet : retirer le bloc « C2-CORRIGE-DELTA-N » de
+ `audit12.js` (une ligne dans `signaleNachAudit12`) et le banc. Rien n'est écrit (aucune donnée, aucune migration).
+ 

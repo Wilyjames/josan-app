@@ -27,7 +27,8 @@ Lue par `src/modules/v2/propagation/audit12.js` (`audit12An(readFrom)`). Aucune 
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** anfrage, auftrag_geaendert, lv_knapp, rechnung, baustellenende : aucune
 escalade automatique. Aucun montant n'entre ni ne sort ; aucun motif d'absence (santé → « Schicht ohne Besetzung »), aucune ville.
 
-**Rückweg** : clé absente ou ≠ "an" → `signaleNachAudit12` rend exactement `signaleBilden` ; aucun fichier de l'app n'importe
-`audit12.js` (prouvé par le banc). Retrait complet : supprimer `src/modules/v2/propagation/audit12.js` et son banc.
+**Rückweg** : clé absente ou ≠ "an" → `signaleNachAudit12` rend exactement `signaleBilden` (app identique, même sortie qu'avant) ;
+aucun fichier de l'app n'importe `audit12.js` (prouvé par le banc). Moteur pur : rien n'est écrit en base, aucune migration,
+rien n'est à défaire. Retrait complet : supprimer `src/modules/v2/propagation/audit12.js` et son banc.
 
 **Banc** : `src/modules/v2/propagation/__tests__/audit12-1219.test.js` (UTC + Europe/Berlin).
