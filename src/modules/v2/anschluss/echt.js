@@ -184,7 +184,7 @@ export function anzeigeEcht(v, a, bedarf = null, l = null) {
     // « Quelle nicht gelesen: … » : les pastilles de sources le disent déjà, une fois
     gruende: m.gruende.filter((g) => g.code !== "QUELLE_NICHT_GELESEN").map((g) => g.text), fehlend: m.fehlend.map((f) => `${f.anzahl} × ${f.funktion}`), quellen: { ...m.quellen },
     tag: segmentText(v.segment), team: b ? `Team ${b.posten.map((p0) => p0.funktion).join(" + ")}` : "", zeile: zustandZeile(m),
-    ...(p ? { domaenen: { ...vg.domaenen }, v1: v1Zeile(l.v1, v.engagementId) } : {}),
+    ...(p ? { domaenen: { ...vg.domaenen }, v1: v1Zeile(l.v1, v.engagementId) } : {}), ...(v.detail && Array.isArray(v.detail.teams) ? { planTeams: v.detail.teams.map((t) => ({ posten: (Array.isArray(t && t.posten) ? t.posten : []).map((x) => ({ fest: !!(x && x.fest === true) })) })) } : {}),   // R2 R-6 : le plan de la Schicht pour la Lage (drapeaux « tenu par le plan » seulement, aucun nom)
   };
 }
 const inWoche = (l) => (v) => l.woche.has(v.engagementId);

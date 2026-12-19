@@ -87,3 +87,18 @@ describe("R-8 · Experte : « Stand TT.MM.JJJJ, hh:mm » au lieu de l'id", () =>
     expect(experte({ kopf: KOPF, kopie: false })).toEqual(experte({ kopf: KOPF, kopie: false, rechnungAm: MIN }));
   });
 });
+
+// ---- R-6 de bout en bout : la forme d'écran (anzeigeEcht → planTeams) porte le plan, sans aucun nom ----
+import { echtStand } from "../../../anschluss/__tests__/_echtWelt.js";
+import { v2Lage } from "../../../anschluss/lage.js";
+describe("R-6 · semaine réelle inventée (_echtWelt) : le plan arrive jusqu'à la Lage", () => {
+  it("postes vides du plan comptés, Bedarfsdeckung mesurée ; planTeams = drapeaux seulement", () => {
+    karte(ECHT);
+    const vs = v2Lage(echtStand(), { heute: "2026-12-18" }).verdikte;
+    expect(vs.every((x) => Array.isArray(x.planTeams))).toBe(true);
+    expect(JSON.stringify(vs.map((x) => x.planTeams))).toMatch(/^[\[\]{}",:a-z]*$/);   // aucun nom, aucun id : posten/fest/true/false
+    expect(zus(vs)).toBe("Posten offen: 3 · Teams vollständig: 2 von 5");
+    expect(bedarf(vs)).not.toBe("nicht gemessen");
+    expect(bedarf(vs)).not.toMatch(/^100/);
+  });
+});

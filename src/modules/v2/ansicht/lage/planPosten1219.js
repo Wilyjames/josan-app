@@ -16,7 +16,7 @@ export const planPostenAn = () => { try { return schalterAn("concept:v2_echte_da
 
 /** Le plan d'un verdict : { offen: postes non tenus par le plan, voll: toutes les équipes tenues } ; null si le détail manque. */
 export function planPosten(v) {
-  const teams = v && v.detail && Array.isArray(v.detail.teams) ? v.detail.teams : null;
+  const teams = v && Array.isArray(v.planTeams) ? v.planTeams : v && v.detail && Array.isArray(v.detail.teams) ? v.detail.teams : null;   // planTeams : la forme d'écran (anzeigeEcht)
   if (!teams || teams.some((t) => !t || !Array.isArray(t.posten))) return null;
   const posten = teams.flatMap((t) => t.posten);
   return { offen: posten.filter((p) => !(p && p.fest === true)).length, voll: posten.every((p) => p && p.fest === true) };
