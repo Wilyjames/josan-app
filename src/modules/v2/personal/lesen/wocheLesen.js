@@ -18,7 +18,7 @@ import { tagGeplant } from "../../../../lib/tagMarken.js";
 import { clean, splitUhrzeit } from "../../../../lib/format.js";
 import { normFunktion } from "../../../../lib/funktionen.js";
 import { sollNormalisieren } from "../../../../lib/sollBesetzung.js";
-import { plusTage } from "../../kern/index.js";
+import { plusTage } from "../../kern/zeit.js";
 
 /** La personne effective d'une cellule (règle d'`effektiveZelle`). */
 export function zellePerson(pd) {

@@ -14,8 +14,12 @@ import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "../../lage/kopie.js";
 
 const sha = (x) => createHash("sha256").update(typeof x === "string" ? x : JSON.stringify(x)).digest("hex").slice(0, 16);
 const KOPIE = () => ({ verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND });
-// empreintes relevées sur la base ddd6faafd4 (tafelWelt / V2Tafel sans A06-6), UTC et Europe/Berlin
-const BASIS = { bild: "8d9b99e29799815c", html: "a287678b0023a179" };
+// empreintes relevées sur la base ddd6faafd4 (tafelWelt / V2Tafel sans A06-6), UTC et Europe/Berlin.
+// I148m (19.12) : `html` rafraîchie a287678b0023a179 → 70f5c506b33932fd. Bissection (502ebd7a4f..345b7076f0) : premier commit
+// 9f027c75d4 (REPRISE, TERRAIN aus-octet 4/19) — V2E_CSS (ansicht/stil.js) revient à l'octet de la prod 0cfa530676 : les deux
+// règles « @media … min-height:2.75rem » de F12/F17, posées SANS clé, passent dans ZUGANG_C1_CSS (concept:v2_zugang_c1_1219).
+// Le HTML de la base les contenait ; c'est le SEUL écart (le <style> du tableau, rien d'autre). `bild` inchangée.
+const BASIS = { bild: "8d9b99e29799815c", html: "70f5c506b33932fd" };
 
 describe("A06-6 · tableau de bord · clé AUS = à l'octet", () => {
   it("données et HTML du tableau : empreinte de la base, aucun champ ajouté", () => {

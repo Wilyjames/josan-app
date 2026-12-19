@@ -1,0 +1,21 @@
+diff --git a/src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx b/src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx
+index 08759829af..0185a7b51a 100644
+--- a/src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx
++++ b/src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx
+@@ -11,7 +11,15 @@
+ import fs from "node:fs";
+ import path from "node:path";
+ import { execFileSync } from "node:child_process";
+-import { describe, it, expect, afterEach, beforeEach } from "vitest";
++import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
++// RÈGLE C1 07:44Z / COORD 07:58Z §4 (I160i) : aucun module de paie ni woche.js ne s'exécute. Noms relevés chez les IMPORTEURS :
++//  · lib/roles.js importe { kontoProfile } de lohnKontoProfile.js (via _rechte.js → rechteKatalog.js) — factory du remède (b) ;
++//  · planHost.jsx importe { PlanZwilling } d'AppZwilling.jsx (→ lib/woche.js + 36 modules de paie) et { PlanMitAbdeckung } de
++//    libellen/PlanAbdeckung.jsx (→ pont.gen.js → repositories → paie). Le banc ② n'affirme QUE le dépôt fait par planHost
++//    (appStandMelden) ; le rendu de ces deux hôtes n'est lu par aucune assertion : bouchons vides.
++vi.mock("../../../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d ?? "")], istLohnRecht: () => false }));
++vi.mock("../../../zwillingRegler/verhalten/AppZwilling.jsx", () => ({ PlanZwilling: () => null }));
++vi.mock("../../ansicht/libellen/PlanAbdeckung.jsx", () => ({ PlanMitAbdeckung: () => null }));
+ import { createElement as h } from "react";
+ import { renderToStaticMarkup as r } from "react-dom/server";
+ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";

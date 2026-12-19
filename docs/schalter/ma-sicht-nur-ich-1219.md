@@ -45,15 +45,20 @@ Le bureau (chefin, Einsatzleitung, Teamleiter ; `quellen.js` sous `sicht: "buero
 * `ficheDesEinsatzes` : `planFahrten` (servi aussi au Leitstand) rattache une case avec id à cette fiche seule ; une case SANS id
   garde le nom (le bureau n'a pas d'autre indice) — côté MA, elle n'est plus proposée par `useMeineSchichten`.
 
-Aucune lecture de plus, aucune écriture. Limites (zones interdites, non touchées) : `istMeineSchicht`
-(einsatzsteuerung), `alleSchichtenVon` (bestaetigung), Material au nom (`material/logic.js`, `ma-design/kopfLogik.js`) —
-patchs besoins/I157 ; « Verbrauch meine Woche » (`zeileDesMitarbeiters`, id OU nom) reste à mesurer.
+Aucune lecture de plus, aucune écriture. Limites (zones interdites, non touchées) : Material au nom (`material/logic.js`, `ma-design/kopfLogik.js`) ; « Verbrauch meine Woche » (`zeileDesMitarbeiters`, id OU nom) reste à mesurer.
 
 **R-MA1 (V2-MZ, 19.12, verdict MA de TERRAIN)** : sous la clé, une semaine dont une case au nom du MA n'a pas de maId (ou un compte
 sans maId) n'est pas attribuable : l'écran Heute (`WocheKarte`, `start.ma.woche`) dit « nicht gelesen » et « – » au lieu de
 « 0 Schichten » et « frei » (`maHeute/logic.js#wocheMoSo` pose `ohneId` sur chaque jour) ; Josan « Mit wem arbeite ich… » /
 « Wann ist meine nächste Schicht? » répond « Deine Schichten: nicht gelesen. », jamais « keine Schicht ». AUS : à l'octet
 (banc `src/__tests__/c2-ma-rma-1219/rma-1219.test.jsx`, gold relevé sur le code d'avant).
+
+**I157d (V2-MZ, 19.12, patchs 01/02 de besoins/I157d, ordre COORD 07:58Z)** : sous la clé, `istMeineSchicht`
+(`einsatzsteuerung/meineSchicht.js`) ne rattache plus une case par le nom ; `alleSchichtenVon` (`bestaetigung/logic.js`) porte le
+maId de chaque case et ne garde, pour un appelant avec maId, que ses cases ; `eigeneSchichtenVon` filtre la cloche, la confirmation
+de la semaine et le cache optimiste (`repository.js`). La procuration du bureau (stellvertretend) est inchangée. Aucun affichage
+dans `src/modules/v2/**`. AUS : à l'octet (banc `src/__tests__/c2-ma-nur-id-1219/i157d-1219.test.js`, `aus-gold.json` relevé
+sur le code d'avant ; les modules de paie de la chaîne y sont remplacés par vi.mock, jamais chargés).
 
 **Valeurs par défaut** : aucune valeur à régler — la clé n'a pas de paramètre (source : `nurIch1219.js`, règle M8 de
 `maHeute/logic.js#meineSchicht`).

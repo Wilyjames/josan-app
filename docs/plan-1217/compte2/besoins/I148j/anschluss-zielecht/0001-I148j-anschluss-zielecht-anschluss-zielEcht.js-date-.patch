@@ -1,0 +1,91 @@
+From 8bc3c6150294d9bc3deab21ee5d90307350bc05b Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 08:57:49 +0100
+Subject: [PATCH] =?UTF-8?q?I148j=20anschluss-zielecht=20:=20anschluss/ziel?=
+ =?UTF-8?q?Echt.js=20=E2=80=94=20date=20avec=20ann=C3=A9e=20(TT.MM.JJJJ)?=
+ =?UTF-8?q?=20sous=20fix:v2=5Fdatum=5Fjahr=5Frest=5F1219=20;=20AUS=20=3D?=
+ =?UTF-8?q?=20l'expression=20d'hier=20;=20banc=20src/=5F=5Ftests=5F=5F/c2-?=
+ =?UTF-8?q?datum-jahr-rest-1219/anschluss-zielecht=20(AUS=20=3D=20r=C3=A9f?=
+ =?UTF-8?q?=C3=A9rence=20du=20code=20d'avant,=20AN=20=3D=20ann=C3=A9e,=20U?=
+ =?UTF-8?q?TC+Berlin)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../anschluss-zielecht.ref.json               |  3 ++
+ .../anschluss-zielecht.test.js                | 36 +++++++++++++++++++
+ src/modules/v2/anschluss/zielEcht.js          |  3 +-
+ 3 files changed, 41 insertions(+), 1 deletion(-)
+ create mode 100644 src/__tests__/c2-datum-jahr-rest-1219/anschluss-zielecht.ref.json
+ create mode 100644 src/__tests__/c2-datum-jahr-rest-1219/anschluss-zielecht.test.js
+
+diff --git a/src/__tests__/c2-datum-jahr-rest-1219/anschluss-zielecht.ref.json b/src/__tests__/c2-datum-jahr-rest-1219/anschluss-zielecht.ref.json
+new file mode 100644
+index 0000000000..5b5d7a2c72
+--- /dev/null
++++ b/src/__tests__/c2-datum-jahr-rest-1219/anschluss-zielecht.ref.json
+@@ -0,0 +1,3 @@
++{
++ "tag(\"2026-12-14\") (Helfer)": "14.12."
++}
+diff --git a/src/__tests__/c2-datum-jahr-rest-1219/anschluss-zielecht.test.js b/src/__tests__/c2-datum-jahr-rest-1219/anschluss-zielecht.test.js
+new file mode 100644
+index 0000000000..26e2a2408a
+--- /dev/null
++++ b/src/__tests__/c2-datum-jahr-rest-1219/anschluss-zielecht.test.js
+@@ -0,0 +1,36 @@
++// I148j (COMPTE 2, 19.12.2026) — fix:v2_datum_jahr_rest_1219 · anschluss-zielecht (src/modules/v2/anschluss/zielEcht.js).
++//  ① AUS (absente, "aus", "AN", true) : chaque valeur === la référence relevée sur le code d'AVANT le patch (I148J_REF=1).
++//  ② AN : l'année est là (TT.MM.JJJJ, zeit/anzeigeDatum.js). Contre-épreuve : ② est rouge sur le code d'avant.
++//  Les fonctions non exportées sont lues dans la source (ligne exacte « const NOM = … ; ») et exécutées telles quelles.
++//  Ce banc n'ouvre ni n'importe aucun fichier de paie.
++import fs from "node:fs";
++import path from "node:path";
++import { it, expect, afterEach } from "vitest";
++import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
++import * as JAHR from "../../modules/v2/datumjahr/schalter.js";
++
++const QUELLE = fs.readFileSync(path.join(process.cwd(), "src/modules/v2/anschluss/zielEcht.js"), "utf8");
++const zeile = (n) => { const m = QUELLE.match(new RegExp(`^\\s*const ${n} = (.*);\\s*(//.*)?$`, "m")); if (!m) throw new Error(`${n} introuvable`); return m[1]; };
++const DEPS = [];
++const helfer = (n) => new Function(...DEPS, "datumJahrRestAn", "tagMitJahr", `return (${zeile(n)});`)(...DEPS.map((d) => new Function(`return (${zeile(d)});`)()), JAHR.datumJahrRestAn || (() => false), JAHR.tagMitJahr || ((x) => x));
++const FAELLE = [
++  ['tag("2026-12-14") (Helfer)', () => helfer("tag")("2026-12-14")],
++];
++const REF = new URL("./anschluss-zielecht.ref.json", import.meta.url);
++const karte = (v) => { const k = {}; if (v !== undefined) k["fix:v2_datum_jahr_rest_1219"] = v; schalterLeserSetzen(() => k); };
++afterEach(() => schalterLeserSetzen(null));
++const wert = (f) => { try { return String(f()); } catch (e) { return `FEHLER ${(e && e.message) || e}`; } };
++
++if (process.env.I148J_REF === "1") {
++  it("référence (code d'avant)", () => { karte(undefined); fs.writeFileSync(REF, JSON.stringify(Object.fromEntries(FAELLE.map(([n, f]) => [n, wert(f)])), null, 1) + "\n"); });
++} else {
++  const ref = JSON.parse(fs.readFileSync(REF, "utf8"));
++  it.each([["absente", undefined], ["aus", "aus"], ["AN", "AN"], ["true", true]])("① AUS (%s) = le code d'avant, à l'octet", (_, v) => {
++    karte(v); for (const [n, f] of FAELLE) expect(wert(f), n).toBe(ref[n]);
++  });
++  it("② AN : l'année est là", () => {
++    karte("an"); let mitDatum = 0;
++    for (const [n, f] of FAELLE) { const a = wert(f); expect(a, n).not.toMatch(/^FEHLER/); if (/\d{2}\.\d{2}\./.test(ref[n])) { mitDatum++; expect(a, n).toMatch(/\d{2}\.\d{2}\.20\d{2}/); expect(a, n).not.toMatch(/\d{2}\.\d{2}\.(?!\d)/); } else expect(a, n).toBe(ref[n]); }
++    expect(mitDatum).toBeGreaterThan(0);
++  });
++}
+diff --git a/src/modules/v2/anschluss/zielEcht.js b/src/modules/v2/anschluss/zielEcht.js
+index 5abb9f0c10..2ee427e9fc 100644
+--- a/src/modules/v2/anschluss/zielEcht.js
++++ b/src/modules/v2/anschluss/zielEcht.js
+@@ -15,8 +15,9 @@ import { lauf } from "./echt.js";
+ import { verweigertText } from "./sicht.js";
+ import { gesamtPruefen } from "../szenario/gesamt.js";
+ import { stundenText as std } from "../kern/index.js";
++import { datumJahrRestAn, tagMitJahr } from "../datumjahr/schalter.js";   // I148j : fix:v2_datum_jahr_rest_1219 (AUS = l'expression d'hier)
+ 
+-const tag = (iso) => { const [, m, d] = String(iso).split("-"); return `${d}.${m}.`; };
++const tag = (iso) => { if (datumJahrRestAn()) return tagMitJahr(iso); const [, m, d] = String(iso).split("-"); return `${d}.${m}.`; };
+ const summe = (je, ids, k) => je.filter((x) => ids.has(x.engagementId)).reduce((n, x) => n + x.minuten[k], 0);
+ 
+ /** La personne (id, jamais montré) qui porte le plus de minutes sur les Schichten `ids` ; aucune → null. */
+-- 
+2.43.0
+

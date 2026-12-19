@@ -7,7 +7,7 @@
 //   ③ « Sources à vérifier » dans les engagements → le nombre d'Einsätze dont une source n'est pas « gelesen ».
 //  Rien d'inventé : sans moment de référence → « nicht gelesen » ; un maillon non mesuré → « nicht gemessen ».
 // ============================================================
-import { berlinTeile, isoWoche, plusTage, istIsoTag } from "../../kern/index.js";
+import { berlinTeile, isoWoche, plusTage, istIsoTag } from "../../kern/zeit.js";
 
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const kurz = (iso) => { const [, m, d] = iso.split("-"); return `${d}.${m}.`; };

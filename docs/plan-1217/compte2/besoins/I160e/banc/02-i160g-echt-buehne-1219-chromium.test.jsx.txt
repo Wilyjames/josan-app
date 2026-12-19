@@ -15,10 +15,64 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createHash } from "node:crypto";
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync, mkdtempSync, rmSync } from "node:fs";
+import path from "node:path";
 import process from "node:process";
-import { css } from "../../../../styles.js";
-import { chromiumOeffnen, buendeln } from "../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+import { chromiumOeffnen, einSkript } from "../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+
+// ── RÈGLE C1 07:44Z : la paie n'est ni lue ni chargée, même par l'assemblage ────────────────────────────────────────
+// La scène A61 tire trois modules de paie par l'app elle-même : data/backendFlag.js → lib/lohnEntscheide1111.js et
+// modules/lohn/lohnGruppeQuelle.js (T2), lib/rechte.js (porte A61, obligatoire) → lib/lohnKontoProfile.js (T8). Le greffon
+// `paieHorsScene` les remplace PAR LEUR NOM (PAIE_NAME testé sur le chemin résolu, avant tout chargement) par un module neutre
+// qui n'exporte que les noms que l'importeur (fichier hors paie) demande : kontoProfile(d) = [d], istLohnRecht = faux, tout
+// le reste = fonction vide. styles.js n'est pas importé (il tire styles/refonte/lohn.js, un nom de paie) : page sans feuille de style. Aucun écran V2 ne lit la paie ; la pose pure est assemblée de la même façon (empreintes (d)).
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
+const paie = (rel) => PAIE_NAME.test(rel) || /lohn/i.test(rel);
+const NEUTRAL = { kontoProfile: "(d) => [String(d == null ? \"\" : d)]", istLohnRecht: "() => false" };
+export const PAIE_GESEHEN = new Set();
+const paieHorsScene = () => {
+  const namen = new Map();
+  return {
+    name: "paie-hors-scene",
+    async resolveId(src, von) {
+      if (!von || src.startsWith("\0")) return null;
+      const r = await this.resolve(src, von, { skipSelf: true });
+      if (!r || r.external) return null;
+      const rel = path.relative(process.cwd(), r.id).split(path.sep).join("/");
+      if (rel.startsWith("..") || rel.includes("node_modules/") || !paie(rel)) return null;
+      if (paie(path.relative(process.cwd(), von))) throw new Error(`banc : importeur de paie (${von})`);
+      const quelle = readFileSync(von, "utf8");   // l'importeur, hors paie
+      const esc = src.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const n = namen.get(rel) || new Set();
+      for (const m of quelle.matchAll(new RegExp(`(?:import|export)\\s*(?:[\\w$]+\\s*,\\s*)?\\{([^}]*)\\}\\s*from\\s*["']${esc}["']`, "gs")))
+        for (const x of m[1].split(",")) { const k = x.trim().split(/\s+as\s+/)[0].trim(); if (k) n.add(k); }
+      namen.set(rel, n); PAIE_GESEHEN.add(rel);
+      return `\0paie:${rel}`;
+    },
+    load(id) {
+      if (!id.startsWith("\0paie:")) return null;
+      const n = [...(namen.get(id.slice(6)) || [])];
+      return { code: n.map((k) => `export const ${k} = ${NEUTRAL[k] || "() => undefined"};`).join("\n") + "\nexport default {};", moduleType: "js" };
+    },
+  };
+};
+/** buendeln (mod-gemeinsam-1111/_chromium.js) + le greffon paieHorsScene ; mêmes options d'assemblage. */
+async function buendeln(quelle) {
+  const { rolldown } = await import("rolldown");
+  const dir = mkdtempSync(path.join(process.cwd(), "node_modules", ".i160g-"));
+  const eingang = path.join(dir, "eingang.jsx");
+  writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
+  try {
+    return await einSkript((zusatz) => rolldown({
+      input: eingang,
+      transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
+      plugins: [paieHorsScene(), { name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+        resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null) }, ...zusatz],
+      shimMissingExports: true,   // un nom tiré autrement (import * as …) : undefined, jamais le fichier de paie
+      logLevel: "silent",
+    }));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
 
 const ECHT = "concept:v2_echte_daten_1217";
 const DOM = "fix:v2_signal_domaenen_1219";
@@ -41,7 +95,7 @@ import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "src/modules/v2/anschluss/we
 import { v2Signale, meineV2Signale } from "src/modules/v2/anschluss/signale.js";
 import { aktuellerLeser, verdikteSicht, signalZeileSicht } from "src/modules/v2/anschluss/sicht.js";
 import { EchtWochenplan } from "src/modules/v2/anschluss/EchtAnsicht.jsx";
-import { alsProfil } from "src/modules/v2/anschluss/__tests__/_rechte.js";
+import { alsProfil } from "src/modules/v2/szenario/__tests__/_rechteLokal1219.js";   // RÈGLE C1 07:44Z : plus _rechte.js (rechteKatalog → roles → lohnKontoProfile)
 import { berlinMinuten } from "src/modules/v2/kern/index.js";
 appTorSetzen({ faul: FAUL.default, hatRecht: RECHTE.hatRecht, meineProfile: PROFILE.meineProfile });
 window.__porte = () => ({ faul: typeof FAUL.default, leer: ["faul", "hatRecht", "meineProfile"].filter((k) => typeof appTorTeil(k) !== "function") });
@@ -120,7 +174,8 @@ window.__maSicht = (karte) => {
 `;
 
 const sha = (s) => createHash("sha256").update(s).digest("hex").slice(0, 16);
-// Pose PURE reprise/pose-1218-n-essai @ acc4708ade, sans aucun patch (I160G_DUMP), clés du lot AUS ; UTC = Berlin.
+// Pose PURE reprise/pose-1218-n-essai @ acc4708ade, sans aucun patch (I160G_DUMP), clés du lot AUS ; UTC = Berlin. Revérifié (I160H) sur
+// 258a4a1da5 (tête 4a74b6a282 + echt-r33 sans paie) sans R09 : mêmes empreintes, sous scripts/paie-garde.wache.mjs « 0 paie ».
 const AUS_PUR = {
   "panne|K0|einsatzleiter": "eaa22fc560712598",
   "panne|K1|einsatzleiter": "eaa22fc560712598",
@@ -147,7 +202,7 @@ async function oeffnen() {
   const fehler = [];
   page.on("pageerror", (e) => fehler.push(`pageerror : ${String(e && e.message).slice(0, 160)}`));
   page.on("console", (m) => { if (m.type() === "error") fehler.push(`console.error : ${m.text().slice(0, 160)}`); });
-  await page.setContent(`<!doctype html><html lang="de" data-theme="light"><head><style>${css}</style></head><body><div id="wurzel"></div></body></html>`);
+  await page.setContent(`<!doctype html><html lang="de" data-theme="light"><head></head><body><div id="wurzel"></div></body></html>`);
   await page.addScriptTag({ content: skript });
   return { page, fehler, anfragen };
 }
@@ -160,6 +215,13 @@ const zeigen = async (szene, karte, drole) => {
 const htmlSha = (r) => sha(r.zustaende.map((z) => z.html).join("\n<!--zustand-->\n"));
 
 describe("I160g · EchtWochenplan dans Chromium · patchs I160e (panne je Fahrzeug, Fahrer echt)", () => {
+  it("paie : les modules de paie tirés par la scène sont remplacés par leur nom, aucun n'est chargé", async (ctx) => {
+    if (!c.browser) return ctx.skip(c.grund);
+    expect(skript).not.toMatch(/\[buendeln\]|__buendelFehler/);
+    // relevé sur acc4708ade : ce que l'app tire (T1 woche.js, T2 backendFlag, T3/T8 lohnKontoProfile, T7 lib/lohn.js…), chacun remplacé sans être ouvert
+    expect([...PAIE_GESEHEN].sort()).toEqual(["src/lib/lohn.js", "src/lib/lohnEinstellungenWirkung.js", "src/lib/lohnEntscheide1111.js", "src/lib/lohnKontoProfile.js",
+      "src/lib/lohnMineurs.js", "src/lib/lohnarten.js", "src/lib/woche.js", "src/modules/lohn/lohnGruppeQuelle.js", "src/modules/lohn/nachweis.js", "src/modules/statistik/lohnSichtbarkeit.js"]);
+  });
   it("écran monté : la porte A61 est remplie, faul est une fonction ; l'écran rend quelque chose", async (ctx) => {
     if (!c.browser) return ctx.skip(c.grund);
     const { page, fehler } = await oeffnen();

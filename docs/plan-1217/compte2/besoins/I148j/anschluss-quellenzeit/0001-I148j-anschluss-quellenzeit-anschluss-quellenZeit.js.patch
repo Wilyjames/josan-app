@@ -1,0 +1,102 @@
+From 822b25954991b6ef8d4335100cf1b6cd524d2c64 Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 08:57:49 +0100
+Subject: [PATCH] =?UTF-8?q?I148j=20anschluss-quellenzeit=20:=20anschluss/q?=
+ =?UTF-8?q?uellenZeit.js=20=E2=80=94=20date=20avec=20ann=C3=A9e=20(TT.MM.J?=
+ =?UTF-8?q?JJJ)=20sous=20fix:v2=5Fdatum=5Fjahr=5Frest=5F1219=20;=20AUS=20?=
+ =?UTF-8?q?=3D=20l'expression=20d'hier=20;=20banc=20src/=5F=5Ftests=5F=5F/?=
+ =?UTF-8?q?c2-datum-jahr-rest-1219/anschluss-quellenzeit=20(AUS=20=3D=20r?=
+ =?UTF-8?q?=C3=A9f=C3=A9rence=20du=20code=20d'avant,=20AN=20=3D=20ann?=
+ =?UTF-8?q?=C3=A9e,=20UTC+Berlin)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../anschluss-quellenzeit.ref.json            |  5 +++
+ .../anschluss-quellenzeit.test.js             | 39 +++++++++++++++++++
+ src/modules/v2/anschluss/quellenZeit.js       |  3 +-
+ 3 files changed, 46 insertions(+), 1 deletion(-)
+ create mode 100644 src/__tests__/c2-datum-jahr-rest-1219/anschluss-quellenzeit.ref.json
+ create mode 100644 src/__tests__/c2-datum-jahr-rest-1219/anschluss-quellenzeit.test.js
+
+diff --git a/src/__tests__/c2-datum-jahr-rest-1219/anschluss-quellenzeit.ref.json b/src/__tests__/c2-datum-jahr-rest-1219/anschluss-quellenzeit.ref.json
+new file mode 100644
+index 0000000000..ddae988e5c
+--- /dev/null
++++ b/src/__tests__/c2-datum-jahr-rest-1219/anschluss-quellenzeit.ref.json
+@@ -0,0 +1,5 @@
++{
++ "uhrText(Math.floor(Date.parse(\"2026-12-18T20:05:00Z\") / 60000))": "18.12. 21:05",
++ "uhrText(Math.floor(Date.parse(\"2026-12-31T23:30:00Z\") / 60000))": "01.01. 00:30",
++ "tagKurz(\"2026-12-14\") (Helfer)": "14.12."
++}
+diff --git a/src/__tests__/c2-datum-jahr-rest-1219/anschluss-quellenzeit.test.js b/src/__tests__/c2-datum-jahr-rest-1219/anschluss-quellenzeit.test.js
+new file mode 100644
+index 0000000000..6504d526d7
+--- /dev/null
++++ b/src/__tests__/c2-datum-jahr-rest-1219/anschluss-quellenzeit.test.js
+@@ -0,0 +1,39 @@
++// I148j (COMPTE 2, 19.12.2026) — fix:v2_datum_jahr_rest_1219 · anschluss-quellenzeit (src/modules/v2/anschluss/quellenZeit.js).
++//  ① AUS (absente, "aus", "AN", true) : chaque valeur === la référence relevée sur le code d'AVANT le patch (I148J_REF=1).
++//  ② AN : l'année est là (TT.MM.JJJJ, zeit/anzeigeDatum.js). Contre-épreuve : ② est rouge sur le code d'avant.
++//  Les fonctions non exportées sont lues dans la source (ligne exacte « const NOM = … ; ») et exécutées telles quelles.
++//  Ce banc n'ouvre ni n'importe aucun fichier de paie.
++import fs from "node:fs";
++import path from "node:path";
++import { it, expect, afterEach } from "vitest";
++import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
++import * as JAHR from "../../modules/v2/datumjahr/schalter.js";
++import { uhrText } from "../../modules/v2/anschluss/quellenZeit.js";
++
++const QUELLE = fs.readFileSync(path.join(process.cwd(), "src/modules/v2/anschluss/quellenZeit.js"), "utf8");
++const zeile = (n) => { const m = QUELLE.match(new RegExp(`^\\s*const ${n} = (.*);\\s*(//.*)?$`, "m")); if (!m) throw new Error(`${n} introuvable`); return m[1]; };
++const DEPS = [];
++const helfer = (n) => new Function(...DEPS, "datumJahrRestAn", "tagMitJahr", `return (${zeile(n)});`)(...DEPS.map((d) => new Function(`return (${zeile(d)});`)()), JAHR.datumJahrRestAn || (() => false), JAHR.tagMitJahr || ((x) => x));
++const FAELLE = [
++  ['uhrText(Math.floor(Date.parse("2026-12-18T20:05:00Z") / 60000))', () => uhrText(Math.floor(Date.parse("2026-12-18T20:05:00Z") / 60000))],
++  ['uhrText(Math.floor(Date.parse("2026-12-31T23:30:00Z") / 60000))', () => uhrText(Math.floor(Date.parse("2026-12-31T23:30:00Z") / 60000))],
++  ['tagKurz("2026-12-14") (Helfer)', () => helfer("tagKurz")("2026-12-14")],
++];
++const REF = new URL("./anschluss-quellenzeit.ref.json", import.meta.url);
++const karte = (v) => { const k = {}; if (v !== undefined) k["fix:v2_datum_jahr_rest_1219"] = v; schalterLeserSetzen(() => k); };
++afterEach(() => schalterLeserSetzen(null));
++const wert = (f) => { try { return String(f()); } catch (e) { return `FEHLER ${(e && e.message) || e}`; } };
++
++if (process.env.I148J_REF === "1") {
++  it("référence (code d'avant)", () => { karte(undefined); fs.writeFileSync(REF, JSON.stringify(Object.fromEntries(FAELLE.map(([n, f]) => [n, wert(f)])), null, 1) + "\n"); });
++} else {
++  const ref = JSON.parse(fs.readFileSync(REF, "utf8"));
++  it.each([["absente", undefined], ["aus", "aus"], ["AN", "AN"], ["true", true]])("① AUS (%s) = le code d'avant, à l'octet", (_, v) => {
++    karte(v); for (const [n, f] of FAELLE) expect(wert(f), n).toBe(ref[n]);
++  });
++  it("② AN : l'année est là", () => {
++    karte("an"); let mitDatum = 0;
++    for (const [n, f] of FAELLE) { const a = wert(f); expect(a, n).not.toMatch(/^FEHLER/); if (/\d{2}\.\d{2}\./.test(ref[n])) { mitDatum++; expect(a, n).toMatch(/\d{2}\.\d{2}\.20\d{2}/); expect(a, n).not.toMatch(/\d{2}\.\d{2}\.(?!\d)/); } else expect(a, n).toBe(ref[n]); }
++    expect(mitDatum).toBeGreaterThan(0);
++  });
++}
+diff --git a/src/modules/v2/anschluss/quellenZeit.js b/src/modules/v2/anschluss/quellenZeit.js
+index 74c7065052..c35cb11544 100644
+--- a/src/modules/v2/anschluss/quellenZeit.js
++++ b/src/modules/v2/anschluss/quellenZeit.js
+@@ -18,6 +18,7 @@ import { quelleBewerten } from "../zeit/zeitachse.js";
+ import { berlinTeile, plusTage, istIsoTag } from "../kern/index.js";
+ import { schalterAn } from "../../../lib/schalterKarte.js";
+ import { QUELLEN } from "./quellen.js";
++import { datumJahrRestAn, tagMitJahr } from "../datumjahr/schalter.js";   // I148j : fix:v2_datum_jahr_rest_1219 (AUS = l'expression d'hier)
+ 
+ export const V2_QUELLEN_ZEIT = "concept:v2_quellen_zeit_1218";
+ export const v2QuellenZeitAn = () => { try { return schalterAn(V2_QUELLEN_ZEIT) === true; } catch { return false; } };
+@@ -38,7 +39,7 @@ export const RECHT_JE_QUELLE = Object.freeze({
+ });
+ 
+ const zwei = (n) => String(n).padStart(2, "0");
+-const tagKurz = (iso) => { const [, m, d] = String(iso).split("-"); return `${d}.${m}.`; };
++const tagKurz = (iso) => { if (datumJahrRestAn()) return tagMitJahr(iso); const [, m, d] = String(iso).split("-"); return `${d}.${m}.`; };
+ export const uhrText = (minute) => { if (!Number.isInteger(minute)) return "nicht gemessen"; const t = berlinTeile(minute); return `${tagKurz(t.tag)} ${zwei(t.stunde)}:${zwei(t.minute)}`; };
+ 
+ const montage = (weeks) => new Set((Array.isArray(weeks) ? weeks : []).map((w) => {
+-- 
+2.43.0
+

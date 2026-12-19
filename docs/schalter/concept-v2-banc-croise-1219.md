@@ -44,7 +44,7 @@ ou Angebote. Aucun montant, aucun nom, aucun motif d'absence, aucune ville.
 `ziel/varianten.js` rendent exactement la même sortie qu'avant (banc). Aucune donnée écrite, aucune migration.
 Retrait complet : supprimer `ziel/weltBruecke.js`, `szenario/kreuzRichter.js`, la fonction `fahrerDa` et sa ligne dans
 `blatt` (`ziel/suche.js`), le dernier champ de la ligne `const opt = …` de `ziel/varianten.js`, les 4 lignes C2-BANC-CROISE de `ansicht/haus/hausSchalter.js` (commentaire, import, `V2_BANC_CROISE`,
-`kreuzAn`) en rendant à `sucheFuer` sa forme `(an = zielHausAn()) => (an === true ? zielSucheHaus : zielSuche)`, et les bancs.
+`kreuzAn`) en rendant à `sucheFuer` sa forme `(an = zielHausAn()) => (an === true ? zielSucheHaus : zielSuche)`, et les bancs. L'app est identique à l'octet ; rien n'est écrit, aucune migration, rien ne reste en base.
 
 ## Preuves
 
@@ -53,3 +53,7 @@ Retrait complet : supprimer `ziel/weltBruecke.js`, `szenario/kreuzRichter.js`, l
 - `src/modules/v2/ansicht/haus/__tests__/banc-croise-an-1219.test.js` (concept 8.1 ; clé AUS = rien ne change, clé AN :
   permis et véhicule à l'atelier refusés comme dans le calcul direct).
 - Rapport : `docs/plan-1217/audit/BANC-CROISE.md`.
+
+## Pose N — Empfehlung (V2-RACCORD, 19.12.2026, ordre COORD 08:46Z)
+
+**À allumer avec** : `concept:v2_ziel_haus_1219` (même recherche, `hausSchalter.js sucheFuer` : la croisée prime) et `concept:v2_echte_daten_1217`.

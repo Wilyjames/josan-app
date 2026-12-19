@@ -15,3 +15,10 @@
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucun calcul de paie lu ni modifié par cette clé.
 
 _Fiche écrite après coup à partir du code lecteur et de son en-tête (sources citées ci-dessus) ; elle décrit, elle ne change rien._
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: Wert „ein“ behalten** — valeur de MODE, déjà « ein » en prod (relevé 06:02Z) ; rien à allumer. **Ne JAMAIS poser "an"** : la fonction n'agit que sur « ein » ; "an" l'éteindrait (plus aucune cloche sur les échecs des miroirs KV). Rien d'inventé (comptes réels de `kv_spiegel_fehler`), hors R3.
+**À allumer avec** : rien.
+**Rückweg** : celui de l'en-tête (clé retirée → « aus », aucune écriture).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Alarme d'exploitation, aucune donnée métier.
