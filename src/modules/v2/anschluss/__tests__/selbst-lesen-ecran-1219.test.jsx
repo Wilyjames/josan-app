@@ -25,7 +25,8 @@ vi.mock("../../../verwaltung/medizinUrteil.js", () => ({ medizinVerdeckt: () => 
 
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { appStand, appStandSelbst, appStandTeilMelden, appStandMelden, _appStandLeeren } from "../appStand.js";
-import { _zusatzLeeren } from "../zusatz.js";
+import { _zusatzLeeren, v2ZusatzMelden } from "../zusatz.js";
+import { appTorSetzen, _appTorLeeren } from "../../kern/appTor.js";
 import { selbstLesen, selbstMelden, sdOhnePaie, paieSchluessel, _selbstLeeren, SELBST_SCHLUESSEL, V2_SELBST_LESEN, NICHT_SELBST } from "../selbstLesen.js";
 import { selbstAnstossen, selbstQuellen } from "../selbstHook.js";
 import { QuellenBand } from "../QuellenBand.jsx";
@@ -38,7 +39,9 @@ import { alsProfil } from "./_rechte.js";
 const WURZEL = process.cwd();
 const ECHT = "concept:v2_echte_daten_1217";
 const PAIE = /lohn|gehalt|stundensatz|verg(ue|ü)tung|zuschl|entgelt|tarif|abrechnung/i;
-afterEach(() => { schalterLeserSetzen(null); _appStandLeeren(); _zusatzLeeren(); _selbstLeeren(); sGet.mockReset(); sSet.mockReset(); });
+afterEach(() => { schalterLeserSetzen(null); _appStandLeeren(); _zusatzLeeren(); _selbstLeeren(); _appTorLeeren(); sGet.mockReset(); sSet.mockReset(); });
+// la porte de l'app telle que la remplit src/lib/v2Zufuhr.js là où elle existe (A61) : même sGet espionné ; ailleurs, QuellenBand charge storage.js (remplacé ci-dessus)
+const porte = () => appTorSetzen({ v2Zufuhr: () => ({ v2ZusatzLaden: ({ an, sofort }) => v2ZusatzMelden((k, d) => sGet(k, d), { an, sofort }) }) });
 
 /** Ce que l'app range (stockage simulé) : les sources non-paie, plus des champs de paie qui ne doivent jamais passer. */
 function speicher() {
@@ -169,6 +172,7 @@ describe("③ aucune écriture : sSet jamais appelé", () => {
     alsProfil("einsatzleiter");
     const db = speicher();
     sGet.mockImplementation(async (k, d) => (k in db ? db[k] : d));
+    porte();
     await selbstAnstossen({ sofort: true });
     expect(sGet).toHaveBeenCalled();
     expect(sSet).not.toHaveBeenCalled();
@@ -189,6 +193,7 @@ describe("④ aucune source de paie lue", () => {
     alsProfil("einsatzleiter");
     const db = speicher();
     sGet.mockImplementation(async (k, d) => (k in db ? db[k] : d));
+    porte();
     await selbstAnstossen({ sofort: true });
     const keys = [...new Set(sGet.mock.calls.map((c) => c[0]))].sort();
     expect(keys).toEqual(["app:stammdaten", "state:antraege", "state:fuhrpark", "state:material", "state:qualis", "state:unterkunft", "state:verf", "state:verwaltung"]);

@@ -15,7 +15,7 @@ import { v2WerkzeugeSetzen } from "./werkzeugTor.js";
 import { v2EchteDatenAn } from "./schalter.js";
 import { useLeser } from "./leserHook.js";   // LOT 4f : le hook vit dans un .js (react-refresh)
 import { quellenSicht, verweigertText } from "./sicht.js";
-import { useSelbstStand, selbstAnstossen } from "./selbstHook.js"; import { selbstAn, NICHT_SELBST } from "./selbstLesen.js";   // fix:v2_selbst_lesen_1219 (AUS : null, rien lu)
+import { useSelbstStand } from "./selbstHook.js"; import { NICHT_SELBST } from "./selbstLesen.js";   // fix:v2_selbst_lesen_1219 (AUS : null, rien lu)
 
 /** LOT 4b (décision coordination 18.12) : LECTURE DÉDIÉE côté anschluss par la porte storage EXISTANTE (lib/storage.js
  *  `sGet`) et la file du catalogue (zwillingRegler/stand.js), chargées à la demande ici (composant d'écran) : les modules
@@ -89,7 +89,7 @@ function QuellenZeit({ q, stand, L }) {
   const z = useMemo(() => quellenZeit(q.a, { zeiten: appStandZeiten(), weeks: stand ? stand.weeks : null, von: q.von, L }), [q, stand, L]);
   const neuLesen = () => {
     setLiest(true);
-    Promise.all([zusatzAnstossen({ sofort: true }), !stand && selbstAn() ? selbstAnstossen({ sofort: true }) : null]).finally(() => { setLiest(false); setVersuch(zusatzZuletzt()); });
+    Promise.resolve(zusatzAnstossen({ sofort: true })).finally(() => { setLiest(false); setVersuch(zusatzZuletzt()); });
   };
   return (
     <div data-v2-quellen-zeit="">

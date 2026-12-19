@@ -11,7 +11,7 @@
 //  Vertretungsplan (Büro) : non lu — sa source (tagesbericht) passe par woche.js / vertretungQuelle.js (paie) → « nicht gelesen ».
 //  Une erreur = la source reste « nicht gelesen », jamais une donnée inventée.
 // ============================================================
-import { appStandTeilMelden } from "./appStand.js";
+import { appStandTeilMelden } from "./appStand.js"; import { selbstMelden } from "./selbstLesen.js";   // fix:v2_selbst_lesen_1219 (AUS : rien lu)
 import { v2EchteDatenAn } from "./schalter.js";
 
 export const ZUSATZ_SCHLUESSEL = Object.freeze({ fuhrpark: "state:fuhrpark", material: "state:material", unterkunft: "state:unterkunft", verwaltung: "state:verwaltung" });
@@ -51,7 +51,7 @@ export const zusatzZuletzt = () => (Number.isFinite(zuletzt) ? zuletzt : null);
  */
 export function v2ZusatzMelden(lesen, { katalog = null, dossierSichtbar = () => false, an = v2EchteDatenAn, jetzt = () => Date.now(), sofort = false } = {}) {
   try {
-    if (!an()) return false;
+    if (!an()) return false; selbstMelden(lesen, { sofort });   // fix:v2_selbst_lesen_1219 : sans plan, la même porte lit aussi Stammdaten, Verfügbarkeit, Abwesenheiten, Qualifikationen (AUS : false, rien lu)
     const t = jetzt();
     if (laeuft || (!sofort && t - zuletzt < NEU_LESEN_MS)) return laeuft || false;   // R3 : « neu lesen » (sofort) passe la limite des 5 min
     zuletzt = t;

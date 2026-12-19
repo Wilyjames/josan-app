@@ -1,22 +1,20 @@
 // ============================================================
 //  V2 · ANSCHLUSS · selbstHook.js — fix:v2_selbst_lesen_1219 : le geste des écrans (bandeau des sources, Lage).
-//  Sans plan déposé (appStand() null), clé AN et droit « plan » : lance la lecture autonome (selbstLesen.js, porte
-//  lib/storage.js `sGet` chargée à la demande) et les parts connues (QuellenBand.jsx `zusatzAnstossen`, chargé à la
-//  demande : pas de cycle d'import), puis rend l'état lu (appStandSelbst). Clé AUS : rend null, rien chargé, rien lu.
+//  Sans plan déposé (appStand() null), clé AN et droit « plan » : lance la lecture par la porte EXISTANTE
+//  (QuellenBand.jsx `zusatzAnstossen`, chargé à la demande : pas de cycle d'import) — c'est elle qui passe `sGet` à
+//  zusatz.js `v2ZusatzMelden`, qui lit aussi les sources de selbstLesen.js. Aucun import de lib/ ni de storage ici.
+//  Rend l'état lu (appStandSelbst). Clé AUS : rend null, rien chargé, rien lu.
 // ============================================================
 import { useEffect, useSyncExternalStore } from "react";
 import { appStandAbonnieren, appStandSelbst } from "./appStand.js";
-import { selbstAn, selbstMelden } from "./selbstLesen.js";
+import { selbstAn } from "./selbstLesen.js";
 import { quellenSicht } from "./sicht.js";
 import { echtLesen } from "./echt.js";
 
 /** Lance la lecture (clé AUS : null, rien chargé). `sofort` passe la limite des 5 minutes. */
 export function selbstAnstossen({ an = selbstAn, sofort = false } = {}) {
   if (!an()) return null;
-  return Promise.all([
-    import("../../../lib/storage.js").then((st) => selbstMelden(st.sGet, { an, sofort })),
-    import("./QuellenBand.jsx").then((m) => m.zusatzAnstossen({ sofort })),
-  ]).catch(() => null);
+  return import("./QuellenBand.jsx").then((m) => m.zusatzAnstossen({ sofort })).catch(() => null);
 }
 
 const NULL = () => null;

@@ -34,7 +34,7 @@ une erreur de lecture = la source reste « nicht gelesen », jamais une donnée 
 **Rückweg** : clé absente ou ≠ "an" → `selbstMelden` ne lit rien, `appStandSelbst()` rend null, `useSelbstStand` rend null :
 QuellenBand et Lage rendent l'octet d'avant (banc ①, avant calculé par git + contre-épreuve).
 
-**Fichiers** : `src/modules/v2/anschluss/selbstLesen.js`, `selbstHook.js` (neufs) ; `appStand.js`, `QuellenBand.jsx`,
+**Fichiers** : `src/modules/v2/anschluss/selbstLesen.js`, `selbstHook.js` (neufs) ; `appStand.js`, `zusatz.js` (la porte `v2ZusatzMelden` passe aussi `sGet` à selbstLesen), `QuellenBand.jsx`,
 `ansicht/lage/V2LageVoll.jsx` (lignes complétées). Aucun hôte épinglé touché.
 
 **Bancs** : `src/modules/v2/anschluss/__tests__/selbst-lesen-pur-1219.test.js` (pur), `selbst-lesen-ecran-1219.test.jsx` (rendu).

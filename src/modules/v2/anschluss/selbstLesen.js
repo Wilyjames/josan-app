@@ -3,7 +3,7 @@
 //  Constat (prod a40fa78ada, Administrateur, mobile) : sans Wochenplan ouvert, « Mein digitaler Zwilling » et la Lage
 //  disaient toutes les sources « nicht gelesen · Stand nicht gemessen » — la V2 ne lisait QUE ce que le relais du plan
 //  avait déposé (appStand.js). AN : la V2 lit ELLE-MÊME, en LECTURE SEULE, par la porte storage EXISTANTE injectée
-//  (`lesen(clé, défaut)` = lib/storage.js `sGet`), les sources que l'app range en app_state sans passer par la paie :
+//  (`lesen(clé, défaut)` = lib/storage.js `sGet`, passée par zusatz.js `v2ZusatzMelden` — la porte que l'app remplit déjà), les sources que l'app range en app_state sans passer par la paie :
 //    Stammdaten (app:stammdaten), Verfügbarkeit (state:verf), Abwesenheiten (state:antraege), Qualifikationen (state:qualis) ;
 //  et déclenche la lecture des parts déjà connues (zusatz.js : Fuhrpark, Material, Unterkünfte, Verwaltung → MA-Dokumente,
 //  Schulungen ; Katalog). Dépôt : appStand.js `appStandSelbstMelden` — JAMAIS dans le plan (`appStand()` reste null).
@@ -14,7 +14,7 @@
 //  Aucune écriture, aucune notification. Clé AUS (ou concept:v2_echte_daten_1217 AUS) : rien n'est lu, rien n'est déposé.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { appStandSelbstMelden } from "./appStand.js";
+import { appStand, appStandSelbstMelden } from "./appStand.js";
 import { v2EchteDatenAn } from "./schalter.js";
 
 export const V2_SELBST_LESEN = "fix:v2_selbst_lesen_1219";
@@ -58,7 +58,7 @@ let laeuft = null;
 /** Lit (au plus une fois par NEU_LESEN_MS, sauf `sofort`) et dépose. Clé AUS → false, rien lu. Ne lève jamais. */
 export function selbstMelden(lesen, { an = selbstAn, jetzt = () => Date.now(), sofort = false } = {}) {
   try {
-    if (!an()) return false;
+    if (!an() || appStand()) return false;   // plan déposé : il fait foi, rien à lire ici
     const t = jetzt();
     if (laeuft || (!sofort && t - zuletzt < NEU_LESEN_MS)) return laeuft || false;
     zuletzt = t;
