@@ -1,0 +1,610 @@
+diff --git a/src/modules/v2/kern/appFaul.js b/src/app-tor/appFaul.js
+similarity index 78%
+rename from src/modules/v2/kern/appFaul.js
+rename to src/app-tor/appFaul.js
+index 40db857e06..6a4a21ddd3 100644
+--- a/src/modules/v2/kern/appFaul.js
++++ b/src/app-tor/appFaul.js
+@@ -1,7 +1,7 @@
+ // ============================================================
+-//  V2 · KERN · appFaul.js (QUELLEN, A61, 19.12.2026) — `faul(lade, opts)` SANS importer components/FaulerBildschirm.jsx
++//  V2 · APP-TOR · appFaul.js (QUELLEN, A61, 19.12.2026) — `faul(lade, opts)` SANS importer components/FaulerBildschirm.jsx
+ //  (qui atteint la paie : fehlerKlartext → rechteKatalog → roles → lohnKontoProfile). Le vrai `faul` est déposé dans
+-//  kern/appTor.js par FaulerBildschirm.jsx lui-même ; il est résolu au PREMIER RENDU (jamais à l'évaluation du module),
++//  app-tor/appTor.js par FaulerBildschirm.jsx lui-même ; il est résolu au PREMIER RENDU (jamais à l'évaluation du module),
+ //  une seule fois, puis rendu tel quel : même composant, mêmes props, même `vorladen` → même DOM.
+ //  Porte vide → rien (null), comme un écran non chargé.
+ // ============================================================
+diff --git a/src/modules/v2/kern/appTor.js b/src/app-tor/appTor.js
+similarity index 94%
+rename from src/modules/v2/kern/appTor.js
+rename to src/app-tor/appTor.js
+index 7963fbfd00..93ce6f8a56 100644
+--- a/src/modules/v2/kern/appTor.js
++++ b/src/app-tor/appTor.js
+@@ -1,5 +1,5 @@
+ // ============================================================
+-//  V2 · KERN · appTor.js (QUELLEN, A61, 19.12.2026) — LA PORTE COMMUNE vers l'app, pour couper les chaînes V2 → paie.
++//  V2 · APP-TOR · appTor.js (QUELLEN, A61, 19.12.2026) — LA PORTE COMMUNE vers l'app, pour couper les chaînes V2 → paie.
+ //  Constat A61 (docs/plan-1217/audit/A61-KEINE-PAIE-JSX.md) : src/supabase.js et lib/roles.js atteignent la paie ; un écran V2
+ //  qui les importe (même à la demande) l'atteint aussi. Ici : AUCUN import. Ce sont les modules de l'app, HORS V2, toujours
+ //  chargés, qui se DÉPOSENT eux-mêmes (une ligne complétée chacun) :
+diff --git a/src/components/FaulerBildschirm.jsx b/src/components/FaulerBildschirm.jsx
+index fc5d516b4a..cdf8994546 100644
+--- a/src/components/FaulerBildschirm.jsx
++++ b/src/components/FaulerBildschirm.jsx
+@@ -213,4 +213,4 @@ export function faul(lade, { still = false } = {}) {   // audit2 F2 : `still` 
+   return F;
+ }
+ 
+-export default faul; import { appTorSetzen } from "../modules/v2/kern/appTor.js"; appTorSetzen({ faul });   // A61 (QUELLEN) : déposé pour la V2 (kern/appFaul.js), qui n'importe plus ce fichier
++export default faul; import { appTorSetzen } from "../app-tor/appTor.js"; appTorSetzen({ faul });   // A61 (QUELLEN) : déposé pour la V2 (app-tor/appFaul.js), qui n'importe plus ce fichier
+diff --git a/src/lib/fixProfileSicht1216.js b/src/lib/fixProfileSicht1216.js
+index 96c1559961..dd30ed49a8 100644
+--- a/src/lib/fixProfileSicht1216.js
++++ b/src/lib/fixProfileSicht1216.js
+@@ -35,7 +35,7 @@ export function meineProfile(ich = undefined) {
+     const l = Array.isArray(a.droles) && a.droles.length ? a.droles : a.drole ? [a.drole] : [];
+     return [...new Set(l.map(String).filter(Boolean))];
+   } catch { return []; }
+-} import { appTorSetzen } from "../modules/v2/kern/appTor.js"; appTorSetzen({ meineProfile });   // A61 (QUELLEN) : déposé pour la V2 (kern/appTor.js)
++} import { appTorSetzen } from "../app-tor/appTor.js"; appTorSetzen({ meineProfile });   // A61 (QUELLEN) : déposé pour la V2 (app-tor/appTor.js)
+ const traegt = (liste, ich) => meineProfile(ich).some((p) => liste.includes(p));
+ 
+ /** G1 : la carte « Regler & Simulation » est-elle montrée ? AUS : oui (l'écran d'aujourd'hui). */
+diff --git a/src/lib/rechte.js b/src/lib/rechte.js
+index 7a939e87b8..86c85a70b0 100644
+--- a/src/lib/rechte.js
++++ b/src/lib/rechte.js
+@@ -29,7 +29,7 @@ export function hatRecht(name, drole = AKTUELL, fallback = null) {
+   const rollen = Array.isArray(drole) ? drole.map(String) : (istLohnRecht(name) && drole != null && String(drole) !== "" ? kontoProfile(drole) : [String(drole == null ? "" : drole)]);   // HOTFIX 24.11 (lohnKontoProfile.js) : un droit lohn.* du profil actif compte les autres profils du compte, comme le serveur
+   const liste = liveRollen(name) || standardRollen(name) || fallback || [];
+   return rollen.some((r) => liste.includes(r)) || jeKontoGilt(name, rollen);   // Q6 (20261113432720) : + la ligne du compte connecté, sous read_from["rechte.je_konto"] = "ein" seulement (en bas)
+-} import { appTorSetzen } from "../modules/v2/kern/appTor.js"; appTorSetzen({ hatRecht });   // A61 (QUELLEN) : le droit déposé pour la V2 (kern/appTor.js), qui n'importe plus ce fichier
++} import { appTorSetzen } from "../app-tor/appTor.js"; appTorSetzen({ hatRecht });   // A61 (QUELLEN) : le droit déposé pour la V2 (app-tor/appTor.js), qui n'importe plus ce fichier
+ 
+ /** Les profils qui portent ce droit (table, sinon standard). */
+ export const rollenMitRecht = (name) => liveRollen(name) || standardRollen(name) || [];
+diff --git a/src/lib/v2Zufuhr.js b/src/lib/v2Zufuhr.js
+index 8e38857f42..c11e231967 100644
+--- a/src/lib/v2Zufuhr.js
++++ b/src/lib/v2Zufuhr.js
+@@ -3,7 +3,7 @@
+ //  demande (règles des métiers, réponse V1 « Machbarkeit », storage, catalogue du Regler, urteil médical) est chargé ICI,
+ //  hors de src/modules/v2 : ces modules atteignent la paie par leur graphe (wochePruefen → machbarkeit → verwaltung/logic →
+ //  lohn/*, fahrgemeinschaft/logic → woche.js), et un écran V2 qui les importe, même en différé, l'atteint aussi (keine-paie).
+-//  Déposé dans kern/appTor.js par src/supabase.js (« v2Zufuhr », ligne A61 complétée) ; QuellenBand le lit par la porte.
++//  Déposé dans app-tor/appTor.js par src/supabase.js (« v2Zufuhr », ligne A61 complétée) ; QuellenBand le lit par la porte.
+ //  Même chargement, mêmes dépôts, mêmes noms qu'avant (werkzeugTor.js, zusatz.js) : l'app rend ce qu'elle rendait.
+ //  Vers la V2, ce fichier dépose les RÉSULTATS de l'app (le catalogue lu, l'urteil médical) et les outils des métiers par les
+ //  portes existantes ; la V2 n'importe jamais ce fichier.
+diff --git a/src/lib/vernetzung/ausfuehren.js b/src/lib/vernetzung/ausfuehren.js
+index 8130f1c49e..8511da0075 100644
+--- a/src/lib/vernetzung/ausfuehren.js
++++ b/src/lib/vernetzung/ausfuehren.js
+@@ -123,4 +123,4 @@ export async function faelligeAusfuehren(ctx = {}, porten = AUFTRAG_PORTEN) {
+   let ok = 0; let ko = 0;
+   for (const a of l) { const r = await auftragAusfuehren(a, ctx, porten); if (r.lief) ok += 1; else ko += 1; }
+   return { gelesen: l.length, ausgefuehrt: ok, fehler: ko };
+-} import { appTorSetzen } from "../../modules/v2/kern/appTor.js"; appTorSetzen({ vernetzungGesten: Object.freeze({ stufeHandeln, jaSagen: (a, ctx = {}) => jaSagen(a, ctx, AUFTRAG_PORTEN), neinSagen: (a, grund = "") => neinSagen(a, grund, AUFTRAG_PORTEN), rueckgaengigMachen: (a, ctx = {}) => rueckgaengigMachen(a, ctx, AUFTRAG_PORTEN), auftraegeLesen: (f = {}) => AUFTRAG_PORTEN.lesen(f) }) });   // A61 (DOSSIER) : les gestes de l'exécuteur unique déposés pour la V2 (kern/appTor.js) — A2 et Lot E n'importent plus ce fichier
++} import { appTorSetzen } from "../../app-tor/appTor.js"; appTorSetzen({ vernetzungGesten: Object.freeze({ stufeHandeln, jaSagen: (a, ctx = {}) => jaSagen(a, ctx, AUFTRAG_PORTEN), neinSagen: (a, grund = "") => neinSagen(a, grund, AUFTRAG_PORTEN), rueckgaengigMachen: (a, ctx = {}) => rueckgaengigMachen(a, ctx, AUFTRAG_PORTEN), auftraegeLesen: (f = {}) => AUFTRAG_PORTEN.lesen(f) }) });   // A61 (DOSSIER) : les gestes de l'exécuteur unique déposés pour la V2 (app-tor/appTor.js) — A2 et Lot E n'importent plus ce fichier
+diff --git a/src/modules/v2/anschluss/QuellenBand.jsx b/src/modules/v2/anschluss/QuellenBand.jsx
+index aa721e97fc..a7a2d95b11 100644
+--- a/src/modules/v2/anschluss/QuellenBand.jsx
++++ b/src/modules/v2/anschluss/QuellenBand.jsx
+@@ -11,7 +11,7 @@ import { pflichtQuellen } from "./quellen.js";
+ import { tagVon } from "../kern/index.js";
+ import { v2ZusatzMelden, zusatzZuletzt } from "./zusatz.js";
+ import { quellenZeit, v2QuellenZeitAn, uhrText } from "./quellenZeit.js"; import { maxAlterFuer } from "./maxAlter.js";   // R3 (clé AUS : rien de changé) ; C2-BESOINS maxAlter (clé AUS : {})
+-import { appTorTeil } from "../kern/appTor.js";   // A61 (C) : la Zufuhr hors V2 (src/lib/v2Zufuhr.js), déposée par le module client de la base (hors V2)
++import { appTorTeil } from "../../../app-tor/appTor.js";   // A61 (C) : la Zufuhr hors V2 (src/lib/v2Zufuhr.js), déposée par le module client de la base (hors V2)
+ import { v2EchteDatenAn } from "./schalter.js";
+ import { useLeser } from "./leserHook.js";   // LOT 4f : le hook vit dans un .js (react-refresh)
+ import { quellenSicht, verweigertText } from "./sicht.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; import { VOREINSTELLUNG } from "../zeit/voreinstellung.js"; export const V2_QUELLEN_ZUSTAENDIG = "fix:v2_quellen_zustaendig_1219"; const zustaendigAn = () => { try { return schalterAn(V2_QUELLEN_ZUSTAENDIG) === true; } catch { return false; } };   // BESOIN I120 (02) : 13.6 service responsable, clé fix:v2_quellen_zustaendig_1219 AUS = rien
+@@ -22,7 +22,7 @@ import { quellenSicht, verweigertText } from "./sicht.js"; import { schalterAn }
+ export function zusatzAnstossen({ an = v2EchteDatenAn, sofort = false } = {}) {
+   if (!an()) return null;
+   // A61 (C, 19.12) : plus AUCUN import dynamique ici. Les règles des métiers, la réponse V1 (Machbarkeit), storage, le catalogue du
+-  // Regler et l'urteil médical se chargent HORS V2 (src/lib/v2Zufuhr.js, même corps qu'hier), déposé dans kern/appTor.js par
++  // Regler et l'urteil médical se chargent HORS V2 (src/lib/v2Zufuhr.js, même corps qu'hier), déposé dans app-tor/appTor.js par
+   const laden = appTorTeil("v2Zufuhr");   // le module client de la base, hors V2 (ligne A61 complétée) — la V2 ne voit que la porte.
+   // Porte vide (banc, app pas encore chargée) : rien n'est lu, les outils restent absents → « nicht gelesen », comme un échec.
+   if (typeof laden !== "function") return null;
+diff --git a/src/modules/v2/anschluss/SignalMarken.jsx b/src/modules/v2/anschluss/SignalMarken.jsx
+index 8599a3d73c..8d2836b630 100644
+--- a/src/modules/v2/anschluss/SignalMarken.jsx
++++ b/src/modules/v2/anschluss/SignalMarken.jsx
+@@ -12,14 +12,14 @@ import { tt } from "../../../i18n.js";
+ import { v2SignalZustaendeAn } from "./schalter.js";
+ import { MARKEN, ZUSTAND_WORT, markenStand, markenAbonnieren, markenTorSetzen, markenTorDa, markenLaden, markeSetzen } from "./marken.js";
+ import { v2Signale, glockeZuordnen } from "./signale.js";
+-import { v2Glocke } from "./signaleTor.js"; import { appSupabase } from "../kern/appTor.js"; import { versionFuerEngagement } from "../quellen/bestaetigungVersion.js"; import { readFromKarte as bvKarte } from "../../../lib/schalterKarte.js";   // A15 (QUELLEN) : « Version der Bestätigung », clé fix:bestaetigung_version_1219 AUS = rien
++import { v2Glocke } from "./signaleTor.js"; import { appSupabase } from "../../../app-tor/appTor.js"; import { versionFuerEngagement } from "../quellen/bestaetigungVersion.js"; import { readFromKarte as bvKarte } from "../../../lib/schalterKarte.js";   // A15 (QUELLEN) : « Version der Bestätigung », clé fix:bestaetigung_version_1219 AUS = rien
+ import { tagVon } from "../kern/index.js";
+ 
+ const SPALTEN = "dossier_id,profil,gelesen_am,uebernommen_am,ausgefuehrt_am,ergebnis_geprueft_am,version";
+ /** La porte de la base, chargée à la demande (aucun import statique du client dans la V2). */
+ function torLaden() {
+   if (markenTorDa()) return Promise.resolve(true);
+-  return Promise.resolve(appSupabase()).then((supabase) => { if (!supabase) return false;   // A61 : le client par la porte (kern/appTor.js), plus d'import de supabase.js
++  return Promise.resolve(appSupabase()).then((supabase) => { if (!supabase) return false;   // A61 : le client par la porte (app-tor/appTor.js), plus d'import de supabase.js
+     markenTorSetzen({
+       lesen: async (profil) => { const { data, error } = await supabase.from("v2_signal_marken").select(SPALTEN).eq("profil", profil); if (error) throw error; return data || []; },
+       schreiben: async (zeile) => { const { error } = await supabase.from("v2_signal_marken").upsert(zeile, { onConflict: "dossier_id,profil" }); if (error) throw error; return true; },
+diff --git a/src/modules/v2/anschluss/__tests__/lot6-konvergenz-1218.test.js b/src/modules/v2/anschluss/__tests__/lot6-konvergenz-1218.test.js
+index 07ba8a1477..b0eb1d39ba 100644
+--- a/src/modules/v2/anschluss/__tests__/lot6-konvergenz-1218.test.js
++++ b/src/modules/v2/anschluss/__tests__/lot6-konvergenz-1218.test.js
+@@ -100,24 +100,23 @@ describe("④ registre des consommateurs et gardes", () => {
+   //    (stempel.js : zeit/zeitachse quelleBewerten, kern, anschluss/quellenZeit) ; aucun calcul lu (concept:v2_quellen_1218 AUS : null).
+   //  · bestaetigung/hooks.js → v2/quellen/bestaetigungVersion.js (QUELLEN A15, #107) : module PUR, AUCUN import ; il lit le statut de
+   //    semaine déjà calculé par l'hôte ; la clé est lue côté hôte (lib/schalterKarte, fix:bestaetigung_version_1219 AUS : rien déposé).
+-  const DEPOSANTS = Object.freeze(["/supabase.js", "/components/FaulerBildschirm.jsx", "/lib/rechte.js", "/lib/fixProfileSicht1216.js", "/lib/vernetzung/ausfuehren.js"]);   // A61 : déposants de kern/appTor.js
+-  const PUR_NAMENTLICH = Object.freeze({ "/modules/planspiel1215/lesen/quartiere.js": "kern", "/hooks/useC2Quellen.js": "kanal", "/modules/planspiel1215/host/innenMotor.jsx": "quellen", "/modules/bestaetigung/hooks.js": "quellen", "/supabase.js": "kern", "/components/FaulerBildschirm.jsx": "kern", "/lib/rechte.js": "kern", "/lib/fixProfileSicht1216.js": "kern" });   // + A61 #121 / A61 (2) (QUELLEN 19.12, patch compte 2 rouges-tete/01 + P) — comme zeit.test : l'app DÉPOSE dans la porte kern/appTor.js (aucun import dans la porte), elle ne lit rien de la V2 ; étroit : une seule ligne v2 par fichier, vérifiée plus bas
++  const DEPOSANTS = Object.freeze(["/supabase.js", "/components/FaulerBildschirm.jsx", "/lib/rechte.js", "/lib/fixProfileSicht1216.js", "/lib/vernetzung/ausfuehren.js"]);   // A61 : déposants de la porte commune — I150 (19.12) : la porte est sortie du noyau vers src/app-tor/ (hors v2) ; ils n'importent plus RIEN de v2
++  const PUR_NAMENTLICH = Object.freeze({ "/modules/planspiel1215/lesen/quartiere.js": "kern", "/hooks/useC2Quellen.js": "kanal", "/modules/planspiel1215/host/innenMotor.jsx": "quellen", "/modules/bestaetigung/hooks.js": "quellen" });   // I150 (19.12) : les 4 exceptions A61 (supabase.js, FaulerBildschirm.jsx, rechte.js, fixProfileSicht1216.js → kern) RETIRÉES — la porte est hors v2 (src/app-tor/), ces fichiers n'importent plus v2 ; garde resserrée
+   it("hors de v2/, le modèle V2 n'est lu QUE par anschluss ou les écrans v2/ansicht", () => {
+     const fremd = dateien(R).filter((f) => !f.includes("/modules/v2/"))
+       .flatMap((f) => (readFileSync(f, "utf8").match(/from\s+"[^"]*\/v2\/[a-z]+\//g) || []).map((m) => `${f.slice(R.length)} ${m}`))
+       .filter((m) => !/\/v2\/(anschluss|ansicht)\//.test(m))
+-      .filter((m) => !Object.entries(PUR_NAMENTLICH).some(([datei, ziel]) => m.startsWith(`${datei} `) && m.endsWith(`/v2/${ziel}/`)))
+-      .filter((m) => !(DEPOSANTS.includes(m.split(" ")[0]) && m.endsWith("/v2/kern/")));
++      .filter((m) => !Object.entries(PUR_NAMENTLICH).some(([datei, ziel]) => m.startsWith(`${datei} `) && m.endsWith(`/v2/${ziel}/`)));
+     expect(fremd).toEqual([]);
+-    // A61 (DOSSIER, 19.12) : les DÉPOSANTS de la porte commune kern/appTor.js — ils n'importent de v2 QUE `{ appTorSetzen }` de
+-    // kern/appTor.js (aucun modèle V2 lu : ils déposent, la V2 lit). Exception étroite, fichier par fichier.
++    // A61 (DOSSIER, 19.12) : les DÉPOSANTS de la porte commune — I150 : la porte est app-tor/appTor.js, HORS v2. Ils n'importent
++    // plus RIEN de v2 (ni statique ni import()) : ils déposent, la V2 lit. Fichier par fichier.
+     for (const d of DEPOSANTS) {
+       const v2 = readFileSync(join(R, d.slice(1)), "utf8").match(/import\s*\{[^}]*\}\s*from\s+"[^"]*\/v2\/[^"]*"|import\(\s*"[^"]*\/v2\/[^"]*"/g) || [];
+-      expect(v2.map((m) => m.replace(/\s+/g, " ").replace(/"[^"]*\/v2\//, '"v2/')), d).toEqual(['import { appTorSetzen } from "v2/kern/appTor.js"']);
++      expect(v2, d).toEqual([]);   // I150 : plus aucune ligne v2 chez un déposant
+     }
+     // l'exception reste étroite : quartiere.js n'importe de v2 que kern/zeit.js
+     expect(readFileSync(join(R, "modules/planspiel1215/lesen/quartiere.js"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../../v2/kern/zeit.js"']);
+-    for (const [f, z] of [["supabase.js", "./modules/v2/kern/appTor.js"], ["components/FaulerBildschirm.jsx", "../modules/v2/kern/appTor.js"], ["lib/rechte.js", "../modules/v2/kern/appTor.js"], ["lib/fixProfileSicht1216.js", "../modules/v2/kern/appTor.js"]]) expect(readFileSync(join(R, f), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g), f).toEqual([`from "${z}"`]); expect(readFileSync(join(R, "modules/v2/kern/appTor.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "")).not.toMatch(/^\s*import\b|\bfrom\s+"|\bimport\s*\(|\brequire\s*\(/m);   // A61 #121 / A61 (2) : la porte, et seulement elle ; la porte n'importe rien (ni paie ni modèle V2) · DOSSIER (19.12) : les exceptions restent étroites, fichier par fichier
++    for (const [f, z] of [["supabase.js", "./app-tor/appTor.js"], ["components/FaulerBildschirm.jsx", "../app-tor/appTor.js"], ["lib/rechte.js", "../app-tor/appTor.js"], ["lib/fixProfileSicht1216.js", "../app-tor/appTor.js"], ["lib/vernetzung/ausfuehren.js", "../../app-tor/appTor.js"]]) expect(readFileSync(join(R, f), "utf8").match(/from\s+"[^"]*app-tor\/[^"]*"/g), f).toEqual([`from "${z}"`]); expect(readFileSync(join(R, "app-tor/appFaul.js"), "utf8").match(/from\s+"[^"]*"/g)).toEqual(['from "react"', 'from "./appTor.js"']); expect(readFileSync(join(R, "app-tor/appTor.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "")).not.toMatch(/^\s*import\b|\bfrom\s+"|\bimport\s*\(|\brequire\s*\(/m);   // A61 #121 / A61 (2) · I150 (porte hors v2, src/app-tor/) : la porte, et seulement elle ; appFaul.js n'importe que react et la porte ; la porte n'importe rien (ni paie ni modèle V2) · DOSSIER (19.12) : les exceptions restent étroites, fichier par fichier
+     expect(readFileSync(join(R, "hooks/useC2Quellen.js"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../modules/v2/ansicht/kanal/chatHost.js"']);   // V2 F16 (comme zeit.test) : par le relais ansicht/kanal/chatHost.js, seul importeur de kanal/chatEreignis.js et kanal/einmal.js — une seule ligne v2
+     expect(readFileSync(join(R, "modules/planspiel1215/host/innenMotor.jsx"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../../v2/quellen/stempel.js"', 'from "../../v2/quellen/QuellStempel.jsx"']);
+     expect(readFileSync(join(R, "modules/bestaetigung/hooks.js"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../v2/quellen/bestaetigungVersion.js"']);
+diff --git a/src/modules/v2/anschluss/__tests__/zufuhr-a61-1219.test.js b/src/modules/v2/anschluss/__tests__/zufuhr-a61-1219.test.js
+index c92eaa7e93..df6f703ae3 100644
+--- a/src/modules/v2/anschluss/__tests__/zufuhr-a61-1219.test.js
++++ b/src/modules/v2/anschluss/__tests__/zufuhr-a61-1219.test.js
+@@ -1,6 +1,6 @@
+ // ============================================================
+ //  A61 (C, 19.12) — QuellenBand sans import() : la Zufuhr se charge HORS V2 (src/lib/v2Zufuhr.js), déposée dans
+-//  kern/appTor.js par src/supabase.js ; V2Krise lit suchLinks/suchFiche par la même porte.
++//  app-tor/appTor.js par src/supabase.js ; V2Krise lit suchLinks/suchFiche par la même porte.
+ //  ① QuellenBand.jsx et V2Krise.jsx : aucun import() ; aucun fichier de paie atteint (traceur _paieSpur, qui ne lit rien).
+ //  ② porte vide → zusatzAnstossen rend null (rien lu) ; clé AUS → null, la porte n'est pas touchée.
+ //  ③ porte remplie → v2ZusatzLaden({ an, sofort }) appelé une fois, son résultat rendu tel quel ; un échec → null.
+@@ -11,7 +11,7 @@ import { describe, it, expect, afterEach, vi } from "vitest";
+ import { readFileSync } from "node:fs";
+ import { execFileSync } from "node:child_process";
+ import { join, resolve } from "node:path";
+-import { appTorSetzen, _appTorLeeren } from "../../kern/appTor.js";
++import { appTorSetzen, _appTorLeeren } from "../../../../app-tor/appTor.js";
+ import { zusatzAnstossen } from "../QuellenBand.jsx";
+ import { paieSpur } from "../../__tests__/_paieSpur.js";
+ 
+diff --git a/src/modules/v2/ansicht/V2Krise.jsx b/src/modules/v2/ansicht/V2Krise.jsx
+index ca238eeff7..aea31a943f 100644
+--- a/src/modules/v2/ansicht/V2Krise.jsx
++++ b/src/modules/v2/ansicht/V2Krise.jsx
+@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
+ import { v2SichtbarFuerIch, V2_ECRAN_KRISE } from "./schalter.js";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */
+ import { kriseBild } from "./krise.js";
+ import { PLAENE } from "./kriseWelt.js";
+-import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { appTorTeil } from "../kern/appTor.js"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtKrise } from "../anschluss/EchtAnsicht.jsx"; import { kriseVollDazu } from "./krise/Krise1640.jsx"; import FahrzeugFahrten from "./warum/FahrzeugFahrten.jsx"; import { KostenZelle } from "./zwilling/kriseFinition.jsx"; import { kriseFinitionAn, festSatz } from "./zwilling/kriseFinition.js";   /* fenêtre P lot P-B : concept:v2_krise_finition_1218 (AUS : à l'octet) */   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { nachweisDazu } from "./ressourcen/nachweisHost.jsx";   /* C2-RESSOURCES : concept:v2_ressourcen_1219 AN → le Machbarkeitsnachweis (7.9) dessous ; AUS : l'élément tel quel, rien chargé */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */ import { fristenDazu } from "./fristen/fristenHost.jsx";   /* C2-FRISTEN-FRAGIL : concept 8.3, 8.4 (concept:v2_fristen_fragil_1219 ; AUS : l'élément tel quel, rien chargé) */
++import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { appTorTeil } from "../../../app-tor/appTor.js"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtKrise } from "../anschluss/EchtAnsicht.jsx"; import { kriseVollDazu } from "./krise/Krise1640.jsx"; import FahrzeugFahrten from "./warum/FahrzeugFahrten.jsx"; import { KostenZelle } from "./zwilling/kriseFinition.jsx"; import { kriseFinitionAn, festSatz } from "./zwilling/kriseFinition.js";   /* fenêtre P lot P-B : concept:v2_krise_finition_1218 (AUS : à l'octet) */   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { nachweisDazu } from "./ressourcen/nachweisHost.jsx";   /* C2-RESSOURCES : concept:v2_ressourcen_1219 AN → le Machbarkeitsnachweis (7.9) dessous ; AUS : l'élément tel quel, rien chargé */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */ import { fristenDazu } from "./fristen/fristenHost.jsx";   /* C2-FRISTEN-FRAGIL : concept 8.3, 8.4 (concept:v2_fristen_fragil_1219 ; AUS : l'élément tel quel, rien chargé) */
+ 
+ const werkzeuge = () => { const f = appTorTeil("unterkunft"); return typeof f === "function" ? f() : Promise.reject(new Error("Unterkunft-Modul nicht geladen")); };   // A61 (C) : suchLinks/suchFiche par la porte (déposée par src/supabase.js), plus d'import dynamique de unterkunft/entscheidung.js (→ roles → paie)
+ 
+diff --git a/src/modules/v2/ansicht/__tests__/c2-maquette-nutzen.test.jsx b/src/modules/v2/ansicht/__tests__/c2-maquette-nutzen.test.jsx
+index b6f981d895..394fa26b36 100644
+--- a/src/modules/v2/ansicht/__tests__/c2-maquette-nutzen.test.jsx
++++ b/src/modules/v2/ansicht/__tests__/c2-maquette-nutzen.test.jsx
+@@ -5,7 +5,7 @@
+ //  profil chefin : 390 et 1440, clair et sombre — sous le Pilot, cadre « neu · V2 », « nicht gemessen » / « nicht gelesen »
+ //  jamais 0, Lohn sans montant, contrastes, pas de px, pas de défilement en largeur, aucun réseau. Disposition : rien.
+ // ============================================================
+-import { describe, it, expect, beforeAll, afterAll } from "vitest"; import "../../../../lib/rechte.js"; import "../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans kern/appTor.js (V2Pilot les lit par la porte)
++import { describe, it, expect, beforeAll, afterAll } from "vitest"; import "../../../../lib/rechte.js"; import "../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans app-tor/appTor.js (V2Pilot les lit par la porte)
+ import { BREITEN, vorbereiten, seite, pruefen, tastatur, quellePruefen } from "./_c2-maquette-gemeinsam.js";
+ 
+ const BUEHNE = `
+diff --git a/src/modules/v2/ansicht/__tests__/c2-maquette-pilot.test.jsx b/src/modules/v2/ansicht/__tests__/c2-maquette-pilot.test.jsx
+index bf3e14be03..67c5d9f373 100644
+--- a/src/modules/v2/ansicht/__tests__/c2-maquette-pilot.test.jsx
++++ b/src/modules/v2/ansicht/__tests__/c2-maquette-pilot.test.jsx
+@@ -5,7 +5,7 @@
+ //  « nicht gemessen », volets « Schalter je Profil » au clavier, contrastes, pas de px, pas de <select>, pas de défilement
+ //  en largeur, tableaux en cartes empilées au téléphone, aucun réseau. Profil Disposition : rien. Lecture seule : aucun bouton d'action.
+ // ============================================================
+-import { describe, it, expect, beforeAll, afterAll } from "vitest"; import "../../../../lib/rechte.js"; import "../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans kern/appTor.js (V2Pilot les lit par la porte)
++import { describe, it, expect, beforeAll, afterAll } from "vitest"; import "../../../../lib/rechte.js"; import "../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans app-tor/appTor.js (V2Pilot les lit par la porte)
+ import { BREITEN, vorbereiten, seite, pruefen, tastatur, quellePruefen } from "./_c2-maquette-gemeinsam.js";
+ 
+ const BUEHNE = `
+diff --git a/src/modules/v2/ansicht/__tests__/krise-selbst-1217.test.jsx b/src/modules/v2/ansicht/__tests__/krise-selbst-1217.test.jsx
+index 4af1b5b93c..04d941f349 100644
+--- a/src/modules/v2/ansicht/__tests__/krise-selbst-1217.test.jsx
++++ b/src/modules/v2/ansicht/__tests__/krise-selbst-1217.test.jsx
+@@ -54,7 +54,7 @@ describe("Krise A · B · C", () => {
+     expect(s).not.toMatch(/^import .*entscheidung\.js/m);
+     expect(s).not.toMatch(/entscheidung\.js["']\s*\)/);   // A61 (C) : plus d'import() non plus — la V2 n'atteint plus roles → paie
+     expect(s).toMatch(/const oeffnen = async[^\n]*\n\s*const m = await werkzeuge\(\);/);   // chargé au clic seulement
+-    expect(s).toContain('appTorTeil("unterkunft")');   // par la porte kern/appTor.js…
++    expect(s).toContain('appTorTeil("unterkunft")');   // par la porte app-tor/appTor.js…
+     expect(lies("src/supabase.js")).toContain('unterkunft: () => import("./modules/unterkunft/entscheidung.js")');   // …déposée hors V2, à la demande
+   });
+ });
+diff --git a/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx b/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx
+index 054ae765b5..82be47de9d 100644
+--- a/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx
++++ b/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx
+@@ -16,7 +16,7 @@ import { useEffect, useState } from "react";
+ import { tt } from "../../../../i18n.js";
+ import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung, ZpStatus } from "../../../zwillingRegler/premium/Teile.jsx";
+ import { gesteVon } from "../../../../lib/vernetzung/gesten.js";
+-import { appSupabase, appTorTeil, appHatRecht } from "../../kern/appTor.js"; const torGesten = () => appTorTeil("vernetzungGesten");   // A61 (DOSSIER) : la base, le droit et les gestes de l'exécuteur unique par la porte (déposés par supabase.js, rechte.js, lib/vernetzung/ausfuehren.js) ; porte vide → l'échec
++import { appSupabase, appTorTeil, appHatRecht } from "../../../../app-tor/appTor.js"; const torGesten = () => appTorTeil("vernetzungGesten");   // A61 (DOSSIER) : la base, le droit et les gestes de l'exécuteur unique par la porte (déposés par supabase.js, rechte.js, lib/vernetzung/ausfuehren.js) ; porte vide → l'échec
+ import { dossierLesen, messungAn, messungenLesen, messungErfassen, dossierGardeAn } from "../../dossier/speicher.js"; import { zwillingBuero } from "../../../zwillingRegler/freigabe1216.js"; import { BUERO_PROFILE } from "../../../zwillingRegler/stand.js"; const gardeBuero = (karte) => (dossierGardeAn(karte) ? zwillingBuero : undefined);   // A44-E (19.12) : clé fix:v2_dossier_garde_1219 — AN : sans profil du bureau, aucun appel ; AUS : undefined, l'appel d'avant
+ import { v2AusfuehrungAn, audit19An } from "./schalter.js";
+ import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dreiFragen } from "./stand.js";
+diff --git a/src/modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx b/src/modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx
+index 1798398d18..a364a8124e 100644
+--- a/src/modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx
++++ b/src/modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx
+@@ -15,7 +15,7 @@
+ import { useEffect, useState } from "react";
+ import { tt } from "../../../../i18n.js";
+ import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung, ZpStatus, ZpAbschnitt } from "../../../zwillingRegler/premium/Teile.jsx";
+-import { appSupabase, appTorTeil, appHatRecht } from "../../kern/appTor.js";   // A61 (DOSSIER) : la base, le droit et les gestes par la porte commune (plus supabase.js, rechte.js ni ausfuehren.js)
++import { appSupabase, appTorTeil, appHatRecht } from "../../../../app-tor/appTor.js";   // A61 (DOSSIER) : la base, le droit et les gestes par la porte commune (plus supabase.js, rechte.js ni ausfuehren.js)
+ import { zwillingBuero } from "../../../zwillingRegler/freigabe1216.js"; import { BUERO_PROFILE } from "../../../zwillingRegler/stand.js";   // A44 : la garde du RPC frère (profil du bureau, jamais un MA) ; A63 : la liste du bureau, injectée dans speicher.js (pur)
+ import { gestenAlle } from "../../../../lib/vernetzung/gesten.js";
+ const torGesten = () => appTorTeil("vernetzungGesten");   // déposés par lib/vernetzung/ausfuehren.js (chargé par l'hôte MeinZwillingD1 → ZwillingAuftraege) ; porte vide → { lief: false }
+diff --git a/src/modules/v2/ansicht/entscheidung/__tests__/a61-porte-dossier-1219.test.jsx b/src/modules/v2/ansicht/entscheidung/__tests__/a61-porte-dossier-1219.test.jsx
+index 377fafa4f9..a8b48bf467 100644
+--- a/src/modules/v2/ansicht/entscheidung/__tests__/a61-porte-dossier-1219.test.jsx
++++ b/src/modules/v2/ansicht/entscheidung/__tests__/a61-porte-dossier-1219.test.jsx
+@@ -1,5 +1,5 @@
+ // A61 (DOSSIER, 19.12.2026) — EntscheidungAnlegen.jsx (A2) et V2Ausfuehrung.jsx (Lot E) passent par la porte commune
+-// kern/appTor.js : la base (appSupabase, déposée par supabase.js), le droit (appHatRecht, rechte.js) et les gestes de
++// app-tor/appTor.js : la base (appSupabase, déposée par supabase.js), le droit (appHatRecht, rechte.js) et les gestes de
+ // l'exécuteur unique (« vernetzungGesten », déposés par lib/vernetzung/ausfuehren.js). Preuves :
+ //  ① clés AUS : rien n'est rendu et la porte n'est JAMAIS lue (porte piégée qui lève à chaque accès) ;
+ //  ② porte vide : les réponses d'un échec ({ fehler, code: "" }, { lief: false }, null, droit fermé) — jamais une exception ;
+@@ -9,7 +9,7 @@
+ import { describe, it, expect, afterEach } from "vitest";
+ import { readFileSync } from "node:fs";
+ import { join } from "node:path";
+-import { appTorSetzen, appTorTeil, _appTorLeeren } from "../../../kern/appTor.js";
++import { appTorSetzen, appTorTeil, _appTorLeeren } from "../../../../../app-tor/appTor.js";
+ import { SPEICHER_SCHALTER } from "../../../dossier/speicher.js";
+ import { ANLEGEN_SCHALTER } from "../schalter.js";
+ import { AUSFUEHRUNG_SCHALTER } from "../../ausfuehrung/schalter.js";
+@@ -103,7 +103,7 @@ describe("④ le déposant", () => {
+   it("le dépôt lie AUFTRAG_PORTEN (une ligne complétée, la dernière du fichier)", () => {
+     const s = readFileSync(join(R, "lib/vernetzung/ausfuehren.js"), "utf8").trimEnd().split("\n");
+     const z = s[s.length - 1];
+-    expect(z.startsWith("} import { appTorSetzen } from \"../../modules/v2/kern/appTor.js\"; appTorSetzen({ vernetzungGesten:")).toBe(true);
++    expect(z.startsWith("} import { appTorSetzen } from \"../../app-tor/appTor.js\"; appTorSetzen({ vernetzungGesten:")).toBe(true);
+     for (const t of ["jaSagen(a, ctx, AUFTRAG_PORTEN)", "neinSagen(a, grund, AUFTRAG_PORTEN)", "rueckgaengigMachen(a, ctx, AUFTRAG_PORTEN)", "AUFTRAG_PORTEN.lesen(f)", "stufeHandeln,"]) expect(z).toContain(t);
+   });
+   it("l'hôte (MeinZwillingD1) charge ausfuehren.js de façon statique avant de rendre les écrans", () => {
+diff --git a/src/modules/v2/ansicht/ergebnis/ergebnisHost.jsx b/src/modules/v2/ansicht/ergebnis/ergebnisHost.jsx
+index e43cd2b6b8..205181bdff 100644
+--- a/src/modules/v2/ansicht/ergebnis/ergebnisHost.jsx
++++ b/src/modules/v2/ansicht/ergebnis/ergebnisHost.jsx
+@@ -3,7 +3,7 @@
+ //  Celui qui y mène (P, D2-1 Steuerung, choix « Ergebniskontrolle ») rend <V2ErgebnisTor onGehZu={…} /> à l'endroit voulu.
+ //  Clé concept:v2_ergebnis_1218 AUS : null, et l'écran n'est même pas chargé (import à la demande, même règle que stadtHost).
+ // ============================================================
+-import { appFaul as faul } from "../../kern/appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
++import { appFaul as faul } from "../../../../app-tor/appFaul.js";   /* A61 : FaulerBildschirm par la porte (app-tor/appTor.js), sans chaîne vers la paie */
+ import { v2ErgebnisAn } from "./schalter.js";
+ 
+ const Bildschirm = faul(() => import("./V2Ergebniskontrolle.jsx").then((m) => ({ default: m.V2Ergebniskontrolle })), { still: true });
+diff --git a/src/modules/v2/ansicht/fristen/fristenHost.jsx b/src/modules/v2/ansicht/fristen/fristenHost.jsx
+index 6837a089e7..b1ceb1ffda 100644
+--- a/src/modules/v2/ansicht/fristen/fristenHost.jsx
++++ b/src/modules/v2/ansicht/fristen/fristenHost.jsx
+@@ -5,7 +5,7 @@
+ //  (même objet) et l'écran n'est même pas chargé (import à la demande, faul) → app identique à l'octet.
+ //  Fiche : docs/schalter/concept-v2-fristen-fragil-1219.md.
+ // ============================================================
+-import { appFaul as faul } from "../../kern/appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie (I143) */
++import { appFaul as faul } from "../../../../app-tor/appFaul.js";   /* A61 : FaulerBildschirm par la porte (app-tor/appTor.js), sans chaîne vers la paie (I143) */
+ import { schalterAn } from "../../../../lib/schalterKarte.js";
+ 
+ export const V2_FRISTEN_FRAGIL_1219 = "concept:v2_fristen_fragil_1219";
+diff --git a/src/modules/v2/ansicht/nutzen/__tests__/ecran-nutzen-1219.test.jsx b/src/modules/v2/ansicht/nutzen/__tests__/ecran-nutzen-1219.test.jsx
+index 7366fa6f6e..e7c676bb76 100644
+--- a/src/modules/v2/ansicht/nutzen/__tests__/ecran-nutzen-1219.test.jsx
++++ b/src/modules/v2/ansicht/nutzen/__tests__/ecran-nutzen-1219.test.jsx
+@@ -5,7 +5,7 @@
+ // ⑤ interface : pas de <select>, pas de px sauf 1px, « Std. » jamais « h », aucun montant (€).
+ import fs from "node:fs";
+ import path from "node:path";
+-import { describe, it, expect, afterEach } from "vitest"; import "../../../../../lib/rechte.js"; import "../../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans kern/appTor.js (V2Pilot les lit par la porte)
++import { describe, it, expect, afterEach } from "vitest"; import "../../../../../lib/rechte.js"; import "../../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans app-tor/appTor.js (V2Pilot les lit par la porte)
+ import { createElement as h } from "react";
+ import { renderToStaticMarkup as r } from "react-dom/server";
+ import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+diff --git a/src/modules/v2/ansicht/pilot/V2Pilot.jsx b/src/modules/v2/ansicht/pilot/V2Pilot.jsx
+index fdc422109c..705da4efda 100644
+--- a/src/modules/v2/ansicht/pilot/V2Pilot.jsx
++++ b/src/modules/v2/ansicht/pilot/V2Pilot.jsx
+@@ -8,7 +8,7 @@
+ import { useMemo } from "react";
+ import { tt } from "../../../../i18n.js";
+ import { V2Stil, NeuMarke } from "../Teile.jsx";
+-import { appMeineProfile as meineProfile } from "../../kern/appTor.js";   /* A61 : par la porte (fixProfileSicht1216 → roles → paie) */
++import { appMeineProfile as meineProfile } from "../../../../app-tor/appTor.js";   /* A61 : par la porte (fixProfileSicht1216 → roles → paie) */
+ import { PHASEN, MOTIVE, UMFANG, PROFIL_NAME, phaseStand, anhaltenPruefen, uebergangPruefen, abweichungenZaehlen,
+   schluesselJeProfil, pilotLuecken, tagesplan, heuteBerlin } from "../../pilot/plan.js";
+ import { pilotKarte } from "../../pilot/schalter.js"; import { nutzenDazu } from "../nutzen/V2Nutzen.jsx";   /* C2-ECRAN-NUTZEN */
+@@ -20,7 +20,7 @@ import { ProfilPilotTor } from "../pilotprofil/ProfilPilot.jsx"; import { schalt
+ import { v2VergleichAn } from "../../vergleich/schalter.js";
+ import { pilotDaten, PILOT_RECHT } from "./pilotDaten.js";
+ import { useAppStand } from "../../anschluss/QuellenBand.jsx";
+-import { appHatRecht as hatRecht } from "../../kern/appTor.js";   /* A61 : par la porte (rechte.js tire la paie) */
++import { appHatRecht as hatRecht } from "../../../../app-tor/appTor.js";   /* A61 : par la porte (rechte.js tire la paie) */
+ import { PilotBrancheTor } from "../pilotbranche/PilotBranche.jsx";   /* C2-PILOT-BRANCHE (F36) : concept:v2_pilot_1218 ; AUS : null */
+ 
+ export const PILOT_SICHT = Object.freeze(["chefin", "master"]);
+diff --git a/src/modules/v2/ansicht/pilot/__tests__/a31-pilot-daten-1219.test.jsx b/src/modules/v2/ansicht/pilot/__tests__/a31-pilot-daten-1219.test.jsx
+index 266704f35e..ad0b3b9f3e 100644
+--- a/src/modules/v2/ansicht/pilot/__tests__/a31-pilot-daten-1219.test.jsx
++++ b/src/modules/v2/ansicht/pilot/__tests__/a31-pilot-daten-1219.test.jsx
+@@ -11,7 +11,7 @@
+ // ============================================================
+ import fs from "node:fs";
+ import path from "node:path";
+-import { describe, it, expect, afterEach, vi } from "vitest"; import "../../../../../lib/rechte.js"; import "../../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans kern/appTor.js (V2Pilot les lit par la porte)
++import { describe, it, expect, afterEach, vi } from "vitest"; import "../../../../../lib/rechte.js"; import "../../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans app-tor/appTor.js (V2Pilot les lit par la porte)
+ import { createElement as h } from "react";
+ import { renderToStaticMarkup as r } from "react-dom/server";
+ import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+diff --git a/src/modules/v2/ansicht/pilot/__tests__/pilot-ecran-1219.test.jsx b/src/modules/v2/ansicht/pilot/__tests__/pilot-ecran-1219.test.jsx
+index cb5a582999..0a9d5d0412 100644
+--- a/src/modules/v2/ansicht/pilot/__tests__/pilot-ecran-1219.test.jsx
++++ b/src/modules/v2/ansicht/pilot/__tests__/pilot-ecran-1219.test.jsx
+@@ -8,7 +8,7 @@
+ // ============================================================
+ import fs from "node:fs";
+ import path from "node:path";
+-import { describe, it, expect, afterEach } from "vitest"; import "../../../../../lib/rechte.js"; import "../../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans kern/appTor.js (V2Pilot les lit par la porte)
++import { describe, it, expect, afterEach } from "vitest"; import "../../../../../lib/rechte.js"; import "../../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans app-tor/appTor.js (V2Pilot les lit par la porte)
+ import { createElement as h } from "react";
+ import { renderToStaticMarkup as r } from "react-dom/server";
+ import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+diff --git a/src/modules/v2/ansicht/pilot/__tests__/pilot-karte-neu-1219.test.jsx b/src/modules/v2/ansicht/pilot/__tests__/pilot-karte-neu-1219.test.jsx
+index bde3004b7a..e2fd4f26cf 100644
+--- a/src/modules/v2/ansicht/pilot/__tests__/pilot-karte-neu-1219.test.jsx
++++ b/src/modules/v2/ansicht/pilot/__tests__/pilot-karte-neu-1219.test.jsx
+@@ -5,7 +5,7 @@
+ //  Banc : un mini-moteur de hooks (useMemo avec cache de dépendances, comme React entre deux rendus) appelle deux fois le
+ //  même composant ; on lit la carte passée à ProfilPilotTor dans l'arbre rendu.
+ // ============================================================
+-import { describe, it, expect, vi, afterEach } from "vitest"; import "../../../../../lib/rechte.js"; import "../../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans kern/appTor.js (V2Pilot les lit par la porte)
++import { describe, it, expect, vi, afterEach } from "vitest"; import "../../../../../lib/rechte.js"; import "../../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans app-tor/appTor.js (V2Pilot les lit par la porte)
+ 
+ const zellen = []; let i = 0;
+ const gleich = (a, b) => a && b && a.length === b.length && a.every((x, k) => Object.is(x, b[k]));
+diff --git a/src/modules/v2/ansicht/pilot/pilotHost.jsx b/src/modules/v2/ansicht/pilot/pilotHost.jsx
+index 9faecacb7e..0ce44f2c97 100644
+--- a/src/modules/v2/ansicht/pilot/pilotHost.jsx
++++ b/src/modules/v2/ansicht/pilot/pilotHost.jsx
+@@ -3,7 +3,7 @@
+ //  Rendu par la Zwilling-Steuerung (zwillingRegler/etape7/ReglerSeite.jsx, onglet « Übersicht », ligne existante complétée).
+ //  Clé concept:v2_pilot_1219 AUS : null, et l'écran n'est même pas chargé (import à la demande, même règle que ergebnisHost).
+ // ============================================================
+-import { appFaul as faul } from "../../kern/appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
++import { appFaul as faul } from "../../../../app-tor/appFaul.js";   /* A61 : FaulerBildschirm par la porte (app-tor/appTor.js), sans chaîne vers la paie */
+ import { v2PilotAn } from "../../pilot/schalter.js";
+ 
+ const Bildschirm = faul(() => import("./V2Pilot.jsx").then((m) => ({ default: m.V2Pilot })), { still: true });
+diff --git a/src/modules/v2/ansicht/ressourcen/nachweisHost.jsx b/src/modules/v2/ansicht/ressourcen/nachweisHost.jsx
+index f666df62c4..bf2cc6a156 100644
+--- a/src/modules/v2/ansicht/ressourcen/nachweisHost.jsx
++++ b/src/modules/v2/ansicht/ressourcen/nachweisHost.jsx
+@@ -5,7 +5,7 @@
+ //  (même objet) et l'écran n'est même pas chargé (import à la demande, faul) → app identique à l'octet.
+ //  Fiche : docs/schalter/concept-v2-ressourcen-1219.md.
+ // ============================================================
+-import { appFaul as faul } from "../../kern/appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
++import { appFaul as faul } from "../../../../app-tor/appFaul.js";   /* A61 : FaulerBildschirm par la porte (app-tor/appTor.js), sans chaîne vers la paie */
+ import { schalterAn } from "../../../../lib/schalterKarte.js";
+ 
+ export const V2_RESSOURCEN_1219 = "concept:v2_ressourcen_1219";
+diff --git a/src/modules/v2/ansicht/stadt/stadtHost.jsx b/src/modules/v2/ansicht/stadt/stadtHost.jsx
+index cd1e8a5b67..f5ffca2a5d 100644
+--- a/src/modules/v2/ansicht/stadt/stadtHost.jsx
++++ b/src/modules/v2/ansicht/stadt/stadtHost.jsx
+@@ -5,7 +5,7 @@
+ // ============================================================
+ //  ROUGES 1218 (audit2 F2) : par faul() et non React.lazy nu — un morceau introuvable passe par la Grenze et le rechargement ;
+ //  `still` : pendant le chargement, rien (comme hier). FaulerBildschirm.jsx est déjà dans le morceau d'entrée.
+-import { appFaul as faul } from "../../kern/appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
++import { appFaul as faul } from "../../../../app-tor/appFaul.js";   /* A61 : FaulerBildschirm par la porte (app-tor/appTor.js), sans chaîne vers la paie */
+ import { v2StadtAn } from "../schalter.js";
+ 
+ const Schicht = faul(() => import("./V2StadtSchicht.jsx").then((m) => ({ default: m.V2StadtSchicht })), { still: true });
+diff --git a/src/modules/v2/ansicht/stammqualitaet/stammHost.jsx b/src/modules/v2/ansicht/stammqualitaet/stammHost.jsx
+index dba290539d..be8f116b28 100644
+--- a/src/modules/v2/ansicht/stammqualitaet/stammHost.jsx
++++ b/src/modules/v2/ansicht/stammqualitaet/stammHost.jsx
+@@ -5,7 +5,7 @@
+ //  même pas chargé (import à la demande) → hôte identique à l'octet. `buero` : le compte a un profil du bureau (noms
+ //  visibles, règle du Chef du 18.12) ; un compte Mitarbeiter seul → seulement des nombres. `onGehZu` : celui de l'hôte.
+ // ============================================================
+-import { appFaul as faul } from "../../kern/appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
++import { appFaul as faul } from "../../../../app-tor/appFaul.js";   /* A61 : FaulerBildschirm par la porte (app-tor/appTor.js), sans chaîne vers la paie */
+ import { verlaufAkteur } from "../../../../lib/akteurKarte.js";
+ import { stammQualitaetAn } from "../../stammqualitaet/schalter.js";
+ 
+diff --git a/src/modules/v2/ansicht/zwilling/ReelModi.jsx b/src/modules/v2/ansicht/zwilling/ReelModi.jsx
+index bf7fb60eaf..56a7aa0c62 100644
+--- a/src/modules/v2/ansicht/zwilling/ReelModi.jsx
++++ b/src/modules/v2/ansicht/zwilling/ReelModi.jsx
+@@ -4,11 +4,11 @@
+ //  V2Zwilling.jsx (ModiInhalt) SEULEMENT sous concept:v2_zwilling_reel_1219 ; AUS : l'exercice fictif d'hier, à l'octet.
+ //  Lecture : appStand() (abonné), calcul : anschluss/echt.js lauf (via reel.js), droits : anschluss/sicht.js.
+ //  Les échéances : la SEULE lecture serveur, zwilling_buero_offen_lesen (même porte que Büro, client lu par
+-//  kern/appTor.js). Aucune écriture, aucun envoi. La seule mémoire : l'empreinte « seit deinem letzten Besuch » du navigateur.
++//  app-tor/appTor.js). Aucune écriture, aucun envoi. La seule mémoire : l'empreinte « seit deinem letzten Besuch » du navigateur.
+ // ============================================================
+ import { useEffect, useMemo, useState } from "react";
+ import { tt } from "../../../../i18n.js";
+-import { VerdiktChip } from "../Teile.jsx"; import { appSupabase } from "../../kern/appTor.js";
++import { VerdiktChip } from "../Teile.jsx"; import { appSupabase } from "../../../../app-tor/appTor.js";
+ import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";
+ import { aktuellerLeser } from "../../anschluss/sicht.js";
+ import { bueroPorten, bueroFehlerText } from "./echt.js";
+@@ -28,7 +28,7 @@ const jetztMinute = () => Math.floor(Date.now() / 60000);
+ async function rpcLesen(name, args) {
+   if (name !== "zwilling_buero_offen_lesen") throw Object.assign(new Error("nur lesen"), { code: "42501" });
+   if (!bueroKonto()) throw nichtBueroFehler();   // C2-403-C2 : 403 pour MA / sans profil (AUDIT-403-C2) → aucun appel, « nicht gelesen »
+-  const supabase = appSupabase(); if (!supabase) throw new Error("nicht geladen");   // C2-INT (A61) : le client par la porte kern/appTor.js, plus d'import de supabase.js (keine-paie) ; porte vide → « Nicht gelesen. »
++  const supabase = appSupabase(); if (!supabase) throw new Error("nicht geladen");   // C2-INT (A61) : le client par la porte app-tor/appTor.js, plus d'import de supabase.js (keine-paie) ; porte vide → « Nicht gelesen. »
+   const { data, error } = await supabase.rpc(name, args);
+   if (error) throw error;
+   return data;
+diff --git a/src/modules/v2/ansicht/zwilling/__tests__/zwilling-403-c2-1219.test.jsx b/src/modules/v2/ansicht/zwilling/__tests__/zwilling-403-c2-1219.test.jsx
+index 8e6415b618..57cc7a9a5a 100644
+--- a/src/modules/v2/ansicht/zwilling/__tests__/zwilling-403-c2-1219.test.jsx
++++ b/src/modules/v2/ansicht/zwilling/__tests__/zwilling-403-c2-1219.test.jsx
+@@ -28,7 +28,7 @@ function rpcLesenAus(datei, laden) {
+   const m = src.match(/async function rpcLesen\(name, args\) \{\n([\s\S]*?)\n\}\n/);
+   if (!m) throw new Error(`rpcLesen introuvable dans ${datei}`);
+   const koerper = m[1].replace(/await import\(["'][^"']*supabase\.js["']\)/, "await laden()")
+-    .replace(/appSupabase\(\)/, "(await laden()).supabase");   // C2-INT (I136) : ReelModi lit le client par kern/appTor.js (keine-paie A61)
++    .replace(/appSupabase\(\)/, "(await laden()).supabase");   // C2-INT (I136) : ReelModi lit le client par app-tor/appTor.js (keine-paie A61)
+   expect(koerper).toContain("await laden()");
+   // eslint-disable-next-line no-new-func
+   return new Function("bueroKonto", "nichtBueroFehler", "laden", `return async function rpcLesen(name, args) {\n${koerper}\n};`)(bueroKonto, nichtBueroFehler, laden);
+@@ -86,7 +86,7 @@ describe("C2-403-C2 ② le texte réel de rpcLesen : aucun appel hors bureau", (
+       const g = src.indexOf("if (!bueroKonto()) throw nichtBueroFehler();");
+       expect(g, datei).toBeGreaterThan(0);
+       expect(src.indexOf("if (!bueroKonto())", g + 1), datei).toBe(-1);
+-      const c = Math.max(src.indexOf('await import("../../../../supabase.js")'), src.indexOf("const supabase = appSupabase();"));   // C2-INT (I136) : import() ou porte kern/appTor.js
++      const c = Math.max(src.indexOf('await import("../../../../supabase.js")'), src.indexOf("const supabase = appSupabase();"));   // C2-INT (I136) : import() ou porte app-tor/appTor.js
+       expect(c, datei).toBeGreaterThan(0);
+       expect(g, datei).toBeLessThan(c);
+       expect(src.match(/\.rpc\(/g), datei).toHaveLength(1);
+diff --git a/src/modules/v2/kern/__tests__/app-tor-a61-1219.test.jsx b/src/modules/v2/kern/__tests__/app-tor-a61-1219.test.jsx
+index 787c298de9..7eea51efb0 100644
+--- a/src/modules/v2/kern/__tests__/app-tor-a61-1219.test.jsx
++++ b/src/modules/v2/kern/__tests__/app-tor-a61-1219.test.jsx
+@@ -1,5 +1,5 @@
+ // ============================================================
+-//  A61 (QUELLEN, 19.12.2026) — la porte commune kern/appTor.js et l'exemple complet (SignalMarken + 6 hôtes FaulerBildschirm).
++//  A61 (QUELLEN, 19.12.2026) — la porte commune app-tor/appTor.js et l'exemple complet (SignalMarken + 6 hôtes FaulerBildschirm).
+ //  ① appTor.js et appFaul.js : sans paie (traceur qui s'arrête au nom) ; appTor.js sans aucun import.
+ //  ② appFaul rend EXACTEMENT ce que rend faul (même DOM, still ou non) une fois FaulerBildschirm chargé ; porte vide → rien.
+ //  ③ SignalMarken : le client vient de la porte ; porte vide → « pas de base », rien n'est écrit.
+@@ -12,16 +12,16 @@ import { join } from "node:path";
+ import { createElement as h } from "react";
+ import { renderToStaticMarkup as r } from "react-dom/server";
+ import { paieSpur } from "../../__tests__/_paieSpur.js";
+-import { appTorSetzen, appTorTeil, appSupabase, _appTorLeeren } from "../appTor.js";
+-import { appFaul } from "../appFaul.js";
++import { appTorSetzen, appTorTeil, appSupabase, _appTorLeeren } from "../../../../app-tor/appTor.js";
++import { appFaul } from "../../../../app-tor/appFaul.js";
+ 
+ const W = process.cwd();
+ afterEach(() => { _appTorLeeren(); });
+ 
+ describe("A61 · porte commune vers l'app", () => {
+   it("① sans paie, et appTor.js sans import", () => {
+-    for (const f of ["src/modules/v2/kern/appTor.js", "src/modules/v2/kern/appFaul.js", "src/modules/v2/anschluss/SignalMarken.jsx"]) expect(paieSpur(join(W, f)).paie, f).toEqual([]);
+-    expect(readFileSync(join(W, "src/modules/v2/kern/appTor.js"), "utf8")).not.toMatch(/^\s*import\s/m);
++    for (const f of ["src/app-tor/appTor.js", "src/app-tor/appFaul.js", "src/modules/v2/anschluss/SignalMarken.jsx"]) expect(paieSpur(join(W, f)).paie, f).toEqual([]);
++    expect(readFileSync(join(W, "src/app-tor/appTor.js"), "utf8")).not.toMatch(/^\s*import\s/m);
+   });
+ 
+   it("② appFaul = faul : même DOM (still et gabarit), porte vide → rien", async () => {
+@@ -54,7 +54,7 @@ describe("A61 · porte commune vers l'app", () => {
+     for (const p of V2) expect(readFileSync(join(W, p), "utf8"), p).not.toMatch(/FaulerBildschirm\.jsx["']|supabase\.js["']/);
+   });
+   it("⑤ (2) pilot : appHatRecht / appMeineProfile = hatRecht / meineProfile une fois rechte.js et fixProfileSicht1216.js chargés ; vide → fermé", async () => {
+-    const { appHatRecht, appMeineProfile } = await import("../appTor.js");
++    const { appHatRecht, appMeineProfile } = await import("../../../../app-tor/appTor.js");
+     expect(appHatRecht("ansicht.plan", ["chefin"])).toBe(false);
+     expect(appMeineProfile({ drole: "chefin" })).toEqual([]);
+     const { hatRecht } = await import("../../../../lib/rechte.js");
+diff --git a/src/modules/v2/pilot/__tests__/pilot-p3-1219.test.jsx b/src/modules/v2/pilot/__tests__/pilot-p3-1219.test.jsx
+index 6771110404..cc110cc193 100644
+--- a/src/modules/v2/pilot/__tests__/pilot-p3-1219.test.jsx
++++ b/src/modules/v2/pilot/__tests__/pilot-p3-1219.test.jsx
+@@ -9,7 +9,7 @@
+ //  ④ source toujours dite : « Recette (Testumgebung), im Betrieb nicht gemessen » ;
+ //  ⑤ aucun <select>, pas de px sauf 1px ; module pur (aucun réseau, aucune base, aucune paie).
+ // ============================================================
+-import { describe, it, expect, afterEach } from "vitest"; import "../../../../lib/rechte.js"; import "../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans kern/appTor.js (V2Pilot les lit par la porte)
++import { describe, it, expect, afterEach } from "vitest"; import "../../../../lib/rechte.js"; import "../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans app-tor/appTor.js (V2Pilot les lit par la porte)
+ import fs from "node:fs";
+ import path from "node:path";
+ import { createElement as h } from "react";
+diff --git a/src/modules/v2/pilot/__tests__/pilot-profil-1219.test.js b/src/modules/v2/pilot/__tests__/pilot-profil-1219.test.js
+index 85b7925b10..041a5ae33a 100644
+--- a/src/modules/v2/pilot/__tests__/pilot-profil-1219.test.js
++++ b/src/modules/v2/pilot/__tests__/pilot-profil-1219.test.js
+@@ -9,7 +9,7 @@
+ // ============================================================
+ import fs from "node:fs";
+ import path from "node:path";
+-import { describe, it, expect, afterEach } from "vitest"; import "../../../../lib/rechte.js"; import "../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans kern/appTor.js (V2Pilot les lit par la porte)
++import { describe, it, expect, afterEach } from "vitest"; import "../../../../lib/rechte.js"; import "../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans app-tor/appTor.js (V2Pilot les lit par la porte)
+ import { createElement as h } from "react";
+ import { renderToStaticMarkup as r } from "react-dom/server";
+ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+diff --git a/src/modules/v2/zeit/__tests__/zeit.test.js b/src/modules/v2/zeit/__tests__/zeit.test.js
+index 61c7506736..420015713e 100644
+--- a/src/modules/v2/zeit/__tests__/zeit.test.js
++++ b/src/modules/v2/zeit/__tests__/zeit.test.js
+@@ -329,12 +329,11 @@ describe("pureté, paie, AUS", () => {
+     // QUELLEN (19.12) — contrôle ÉTROIT : la cible est un module PUR SANS AUCUN import (banc keine-paie vert pour elle) ; l'hôte ne
+     // fait que lui DÉPOSER ce qu'il a déjà, et rend la même valeur (rien de rendu, rien de lu en plus).
+     "src/modules/bestaetigung/hooks.js": ["quellen/bestaetigungVersion.js"],   // A15 #107 : fix:bestaetigung_version_1219 AUS = rien déposé, même Map (banc bestaetigung-version-marken-a15-1219 ④)
+-    "src/supabase.js": ["kern/appTor.js"],   // A61 #121 : la porte commune se remplit du client (getter) ; aucune lecture, aucun rendu (banc app-tor-a61-1219 ③)
+-    "src/components/FaulerBildschirm.jsx": ["kern/appTor.js"],   // A61 #121 : la porte reçoit `faul` ; rendu identique prouvé (banc app-tor-a61-1219 ②)
+     // V2 F16 (c2-chat-ereignis cc0e8ad3db + c2-relecture 9e4af07e67) : zwilling:chat_ereignis_1219 — AUS : useChatEreignisse ne calcule ni n'émet
+     // rien ; einmalTorSetzen ne fait que poser la porte (jamais appelée). Banc : chiffres-einsatz-1215 ② (useC2Quellen = base hors F16, clé fausse).
+     "src/hooks/useC2Quellen.js": ["ansicht/kanal/chatHost.js"],   // relais de v2/kanal/chatEreignis.js et v2/kanal/einmal.js
+-    "src/lib/rechte.js": ["kern/appTor.js"], "src/lib/fixProfileSicht1216.js": ["kern/appTor.js"], "src/lib/vernetzung/ausfuehren.js": ["kern/appTor.js"],   /* A61 (DOSSIER) : les gestes déposés ; aucune lecture */   // A61 (2) pilot : hatRecht / meineProfile déposés ; porte vide → fermé ([], false)   // A61 #121 : la porte reçoit `faul` ; rendu identique prouvé (banc app-tor-a61-1219 ②)
++    // I150 (19.12) : la porte A61 (appTor.js, appFaul.js) est sortie de kern/ vers src/app-tor/, HORS v2 — supabase.js, FaulerBildschirm.jsx,
++    // rechte.js, fixProfileSicht1216.js et vernetzung/ausfuehren.js n'importent plus v2 : leurs 5 entrées sont retirées (garde resserrée).
+   };
+   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
+     const treffer = [];
+diff --git a/src/supabase.js b/src/supabase.js
+index ff5ab7bb5b..0fa4db99a0 100644
+--- a/src/supabase.js
++++ b/src/supabase.js
+@@ -578,7 +578,7 @@ const SUPABASE_SPEICHER = {
+ 
+ /** L'adaptateur de CE module, pour qui le veut nommément (un banc qui mesure
+  *  le vrai aller-retour, un appelant qui compare les deux magasins). */
+-export const supabaseSpeicher = SUPABASE_SPEICHER; import { appTorSetzen } from "./modules/v2/kern/appTor.js"; appTorSetzen({ supabase: () => supabase, v2Zufuhr: () => import("./lib/v2Zufuhr.js"), unterkunft: () => import("./modules/unterkunft/entscheidung.js") });   // A61 (QUELLEN) : la porte V2 sans chaîne vers la paie (kern/appTor.js) ; A61 (C) : la Zufuhr de QuellenBand, hors V2
++export const supabaseSpeicher = SUPABASE_SPEICHER; import { appTorSetzen } from "./app-tor/appTor.js"; appTorSetzen({ supabase: () => supabase, v2Zufuhr: () => import("./lib/v2Zufuhr.js"), unterkunft: () => import("./modules/unterkunft/entscheidung.js") });   // A61 (QUELLEN) : la porte V2 sans chaîne vers la paie (app-tor/appTor.js) ; A61 (C) : la Zufuhr de QuellenBand, hors V2
+ // La garde du n°99 : la place est prise, on n'y touche pas.
+ if (!window.storage) window.storage = SUPABASE_SPEICHER;
+ else if (window.storage !== SUPABASE_SPEICHER) {
+diff --git a/src/modules/v2/ansicht/tafel/tafelHost.jsx b/src/modules/v2/ansicht/tafel/tafelHost.jsx
+index bce594c312..14779ea954 100644
+--- a/src/modules/v2/ansicht/tafel/tafelHost.jsx
++++ b/src/modules/v2/ansicht/tafel/tafelHost.jsx
+@@ -4,7 +4,7 @@
+ //  Clé AUS (concept:v2_ecran_tafel_1219 ou concept:v2_chiffres_1219 ≠ « an ») : `tafelDazu(el)` rend `el` LUI-MÊME (même
+ //  objet) et l'écran n'est même pas chargé (import à la demande) → app identique à l'octet.
+ // ============================================================
+-import { appFaul as faul } from "../../kern/appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
++import { appFaul as faul } from "../../../../app-tor/appFaul.js";   /* A61 : FaulerBildschirm par la porte (app-tor/appTor.js), sans chaîne vers la paie */
+ import { tafelAn } from "./schalter.js";
+ 
+ const Bildschirm = faul(() => import("./V2Tafel.jsx").then((m) => ({ default: m.V2Tafel })), { still: true });

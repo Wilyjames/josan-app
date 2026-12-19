@@ -1,0 +1,22 @@
+diff --git a/src/modules/v2/kern/__tests__/kern.test.js b/src/modules/v2/kern/__tests__/kern.test.js
+index 5fdac79755..4049e2fb83 100644
+--- a/src/modules/v2/kern/__tests__/kern.test.js
++++ b/src/modules/v2/kern/__tests__/kern.test.js
+@@ -154,10 +154,15 @@ describe("kern · Verdikt", () => {
+ describe("kern · Reinheit (transitiv)", () => {
+   it("jede Datei des Kerns : kein supabase, kein Paket, kein Netz, bleibt im Kern", () => {
+     const dateien = readdirSync(KERN).filter((f) => f.endsWith(".js"));
+-    expect(dateien.sort()).toEqual(["index.js", "verdikt.js", "vertrag.js", "zeit.js"]);
++    // I150 forme (b) — EXEMPTION NOMMÉE, chemin exact, verdict exact : la porte A61 (QUELLEN #121, DOSSIER) vit dans kern/ mais
++    // n'appartient pas au noyau. appTor.js NOMME supabase (appSupabase, la clé « supabase ») sans rien importer ; appFaul.js importe
++    // react. Toute autre impureté, ou toute autre impureté chez eux, reste rouge ; aucun fichier du noyau ne les atteint.
++    const AUSNAHMEN = Object.freeze({ "appTor.js": ["appTor.js: nennt supabase"], "appFaul.js": ["appFaul.js: Paket react", "appTor.js: nennt supabase"] });
++    expect(dateien.sort()).toEqual(["appFaul.js", "appTor.js", "index.js", "verdikt.js", "vertrag.js", "zeit.js"]);
+     for (const f of dateien) {
+       const r = reinheit(resolve(KERN, f), { erlaubtUnter: KERN });
+-      expect(r.verboten, f).toEqual([]);
++      expect(r.verboten.map((v) => v.slice(KERN.length + 1)), f).toEqual(AUSNAHMEN[f] || []);
++      if (!AUSNAHMEN[f]) expect(r.dateien.filter((d) => /\/app(Tor|Faul)\.js$/.test(d)), f).toEqual([]);
+     }
+     expect(typeof kern.verdikt).toBe("function");
+   });
