@@ -34,12 +34,13 @@ const UHR = "2026-12-16T08:00:00Z";            // mercredi KW51
 const MIT_KLAUSEL = fs.existsSync(path.join(process.cwd(), "src/modules/maHeute/nurIch1219.js"));   // I157c : la clé unique est dans l'arbre ?
 // I157c : la branche fondue ne porte PAS fix:assistent_ma_abwesend_1219 (I151c) ; sans elle, « an-abwesend » = PROD et « an-beide »
 // = « an-nur-id ». Les attentes propres à cette clé (le motif, et le « tout corrigé » des deux ensemble) ne valent que si elle est là.
-// I157e (C1 07:44Z, PAIE_NAME) : le git grep sur src/ exclut la paie par les pathspecs PAIE_AUSSCHLUSS COMPLETS, copiés tels quels de
-// docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs (modèle a2fd8eddbf) ; la sortie repasse encore par PAIE_NAME (jamais lue, jamais affichée)
-const PAIE_AUSSCHLUSS = [":(exclude,glob)**/lohn*", ":(exclude,glob)**/lohnsaetze*", ":(exclude)src/modules/lohn", ":(exclude,glob)src/lib/lohn*",
-  ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js",
-  ":(exclude,glob)**/maLohnSicht.js"];
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
+// I157e (C1 07:44Z, PAIE_NAME) : le git grep sur src/ exclut la paie par les pathspecs PAIE_AUSSCHLUSS COMPLETS de
+// docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs (modèle a2fd8eddbf), les 9, avec en plus « icase » (comme PAIE_REGEL /i du
+// surveillant : LohnAusgleichHinweis.jsx est exclu aussi) ; la sortie repasse encore par PAIE_NAME /i (jamais lue, jamais affichée)
+const PAIE_AUSSCHLUSS = [":(exclude,glob,icase)**/lohn*", ":(exclude,glob,icase)**/lohnsaetze*", ":(exclude,icase)src/modules/lohn", ":(exclude,glob,icase)src/lib/lohn*",
+  ":(exclude,glob,icase)**/AbwesenheitenView.jsx", ":(exclude,glob,icase)**/woche.js", ":(exclude,glob,icase)**/vertretungQuelle.js", ":(exclude,glob,icase)**/lohnPruefung.js",
+  ":(exclude,glob,icase)**/maLohnSicht.js"];
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
 const MIT_ABWESEND = (() => { try { return execFileSync("git", ["grep", "-l", MA_ABWESEND, "--", "src", ...PAIE_AUSSCHLUSS], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).split("\n").filter(Boolean).filter((f) => !PAIE_NAME.test(f)).length > 0; } catch { return false; } })();
 const REF_DATEI = path.join(HIER, "referenz-basis.json");
 const JOSAN = { "josan:wissen_voll_1213": "an", "josan:wissen_kette_1213": "an", "josan:katalog_ziel_1214": "an" };
