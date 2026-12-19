@@ -85,6 +85,7 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 | scripts liens.mjs (→ LIENS-LAUF-4.json) | C (l'exclut) | COORD 06:56Z |
 | liste à venir de C | C | COORD 06:56Z |
 | ziele-pglite ⑨ (l.500-505 parcourait src/modules/tagesbericht et LISAIT vertretungQuelle.js) : PRÊT RACCORD 9a1cec7170 — filtre PAIE_NAME avant lecture, fs espionné, 16/16 UTC+Berlin ; déjà tourné chez B (lx5, lx12, lx19 : aveu à COORD) | V2-RACCORD | COORD 07:26Z |
+| pilot-1218 (git grep -l pilot1218 -- src parcourait le contenu de la paie) : PRÊT RACCORD 643d9432fd — pathspecs PAIE_AUSSCHLUSS + contre-épreuve par noms, 17/17 UTC+Berlin ; AVEU RACCORD : lancé 2× (UTC, Berlin) avant correctif dans la série A22 | V2-RACCORD | COORD 07:30Z |
 | zeit.test (l.343 et l.358) | ? (B 07:13Z) | B 07:13Z |
 | lot6-konvergenz | ? | B 07:13Z |
 | garde-serveur planspiel (lit les migrations de paie) | PLANSPIEL | B 07:13Z |
@@ -96,4 +97,5 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 - QUELLEN T4 c5af0e6114 + complément porte be2272f81e posés (B 07:13Z) ; keine-paie-jsx 4 expected fail.
 - **PRÊT c1-i162-i158c f9dc3b92f2** : transmis à B par COORD (07:25Z).
 - **I162+I158c f9dc3b92f2** : POSÉ (B 07:27Z, essai cccac14518) — ecran-regeln 4/4, i158c 10/10, c2-cles-2bis 148/148, keine-paie 479/479 UTC+Berlin.
+- **A22 pilot-manuell b3ccc7f817** : POSÉ (B 07:30Z, essai f5f6772766), 7 bancs pilot + c2-cles-2bis verts UTC+Berlin.
 
