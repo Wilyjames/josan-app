@@ -221,6 +221,15 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   (vernetzung, v2 ausführung/selbst/dossier, autopilot, b55/b56) ; g6 10, vertretung 24, v5 4 en UTC et Berlin ;
   build 156 assets, 0 hôte.
 - C1 PRÊT envoyé ; en attente d'ordre.
+- 19.12 C2-PATCHS-JS (ordre COORD : les 9 patchs JS du compte 2) : branche reprise/raccord-c2-patchs-js-1218 (pose m @e1543740a3) :
+  01 F39 BETRAG_TEXT 7cfe26673e (identique à l'octet à DOSSIER dossier-c2-patchs-1218@da0351a8bd → « déjà fait » chez DOSSIER),
+  02 isoTag Berlin a47b028686, 04 DossierWarum 0rem e9f1364222, 05 pi-pfad dc0770de58, 06 Einstellen Kontrast c9334e8903,
+  07 pl-zu 2.75rem + planspiel.gen.js (app-bauen, octet) 753ac4a57d ; bancs de preuve du compte 2 (geld-sicht 6/6, relecture-pose-m
+  6 + 6 attendus, zugang V2 9/9 restreint au patch 04, zugang Planspiel 4/4) ; compat-ios 5/5 UTC+Berlin (copies temporaires).
+  03 (cas MA) déjà fait planspiel3-f43 @e862459bef ; 03b (bureau + ma choisi) sur base f43 → reprise/raccord-c2-patchs-js-03b-1218
+  @e3cd0ff9a9, preuve compteurs-bureau-ma-03b rouge sans / vert avec, voisins innen 6 fichiers UTC+Berlin. 08 déjà fait DOSSIER @50213c418f.
+  Fusion : relecture-pose-m.test.js ajouté aussi par DOSSIER (bascule B6) → conflit add/add, union.
+- C2-PATCHS-JS : banc voisins (≈59 fichiers × 2 TZ) en cours, puis build factice et PRÊT.
 
 ## FUTUR
 - Si COORD le veut : accélérer le moteur (personal/motor konflikt/score/passt, ziel/loeser) pour la Lage gross < 2 s.

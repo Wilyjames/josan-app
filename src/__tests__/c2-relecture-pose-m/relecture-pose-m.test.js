@@ -1,5 +1,6 @@
 // ============================================================
-//  B6 CORRIGÉ (fenêtre DOSSIER, 19.12, patch C2-PATCHS-SQL 01, speicher.js) : B6 « attendu » en `it`, « constat » en `it.fails`. B1–B5 : Planspiel, hors de cette branche.
+//  B6 CORRIGÉ (fenêtre DOSSIER, 19.12, patch C2-PATCHS-SQL 01, speicher.js) : B6 « attendu » en `it`, « constat » en `it.fails`.
+//  B1, B2, B4 CORRIGÉS (RACCORD 19.12, raccord-c2-patchs-js) : « attendu » en `it`. B3 CORRIGÉ dans la pose n (planspiel3-f43 + 03b) : « attendu » en `it`. B5 reste un constat.
 //  C2-RELECTURE-C1-POSE-M (lot F40, compte 2, 19.12.2026) — bancs des bugs CONFIRMÉS dans la pose m (JS pur).
 //  Chaque bug : un `it` « constat » (vert : il décrit le comportement fautif d'aujourd'hui) et un `it.fails` « attendu »
 //  (vert tant que le bug existe ; il passera ROUGE le jour du correctif — retirer alors `.fails`).
@@ -22,10 +23,10 @@ const woche = (monday, titel, pers = []) => ({ tag: titel, monday, blocks: [{ ti
 describe("B1 · planspiel1215/lesen/innen/_schichten.js:33 — le lundi lu en UTC : les Schichten datées une semaine trop tôt", () => {
   const s = () => schichtenAusWeeks([woche(MO_KW51, "Bau A", [{ perDay: [{ maId: "m1" }] }])],
     { sperren: null, baustellen: [{ id: "bau a", name: "Bau A" }], mitarbeiter: [] });
-  it("constat : la Schicht du lundi 14.12 (Berlin) sort datée du 07.12", () => {
+  it.fails("constat : la Schicht du lundi 14.12 (Berlin) sort datée du 07.12", () => {
     expect(s().map((x) => x.datum)).toEqual(["2026-12-07"]);
   });
-  it.fails("attendu : datée du 14.12 (jour de Berlin, comme host/baustellenQuelle.js montagVon)", () => {
+  it("attendu : datée du 14.12 (jour de Berlin, comme host/baustellenQuelle.js montagVon)", () => {
     expect(s().map((x) => x.datum)).toEqual(["2026-12-14"]);
   });
 });
@@ -34,25 +35,27 @@ describe("B2 · planspiel1215/lesen/innen/wochenplan.js:71 — même cause : l'i
   const r = () => lesenInnenWochenplan({ weeks: [woche(MO_KW51, "KW51-Bau"), woche(MO_KW52, "KW52-Bau")] },
     { profil: "chefin", heute: "2026-12-18", rechte: ["plan", "wochenplan", "einsatzsteuerung", "bestaetigungen"] });
   const kaesten = (x) => x.objekte.filter((o) => o.art === "kasten").map((o) => o.titel);
-  it("constat : le 18.12 (KW51), c'est le Kasten de la KW52 qui est montré", () => {
+  it.fails("constat : le 18.12 (KW51), c'est le Kasten de la KW52 qui est montré", () => {
     expect(kaesten(r())).toEqual(["KW52-Bau"]);
   });
-  it.fails("attendu : le Kasten de la KW51", () => {
+  it("attendu : le Kasten de la KW51", () => {
     expect(kaesten(r())).toEqual(["KW51-Bau"]);
   });
 });
 
+// RACCORD (19.12) : B3 n'est PAS corrigé sur cette branche (pose m + 02) : le cas MA est corrigé par reprise/planspiel3-f43-1218
+// (POSE-N #17, e862459bef) et le cas « bureau + ma choisi » par 03b (branche reprise/raccord-c2-patchs-js-03b-1218) — ici B3 reste un constat.
 describe("B3 · planspiel1215/lesen/innen/mitarbeiter.js:176/197/198 — un compte MA reçoit les compteurs de TOUTE l'équipe", () => {
   const q = { mitarbeiter: [{ id: "m1", name: "Anna" }, { id: "m2", name: "Bert" }],
     schichten: [{ ma: "m2", datum: "2026-12-15", abwesend: true }, { ma: "m2", datum: "2026-12-16", abwesend: true }, { ma: "m1", datum: "2026-12-15", abwesend: false, baustelle: "X" }],
     antraege: [{ ma: "m2", art: "Urlaub", datum: "2026-12-17" }], tankanfragen: [{ ma: "m2", datum: "2026-12-15" }] };
   const r = () => lesenInnenMitarbeiter(q, { profil: "mitarbeiter", selbst: "m1", heute: "2026-12-18" });
-  it("constat : m1 ne se voit que lui (« Du »), mais abwesendTage, antraege, tankanfragen, schichten sont ceux de m2 aussi", () => {
+  it.fails("constat : m1 ne se voit que lui (« Du »), mais abwesendTage, antraege, tankanfragen, schichten sont ceux de m2 aussi", () => {
     const x = r();
     expect(x.objekte.map((o) => o.anzeige)).toEqual(["Du"]);
     expect([x.stand.abwesendTage, x.stand.zahlen.schichten, x.stand.zahlen.antraege, x.stand.zahlen.tankanfragen]).toEqual([2, 3, 1, 1]);
   });
-  it.fails("attendu : seulement les comptes de m1 (0 absence, 1 Schicht, 0 Antrag, 0 Tankanfrage)", () => {
+  it("attendu : seulement les comptes de m1 (0 absence, 1 Schicht, 0 Antrag, 0 Tankanfrage)", () => {
     const x = r();
     expect([x.stand.abwesendTage, x.stand.zahlen.schichten, x.stand.zahlen.antraege, x.stand.zahlen.tankanfragen]).toEqual([0, 1, 0, 0]);
   });
@@ -63,8 +66,8 @@ describe("B4 · planspiel1215/lesen/innen/kommunikation.js:60 — les messages r
   const r = () => lesenInnenKommunikation({ nachrichten: [{ faden: "team", ts: "2026-12-20T23:30:00.000Z", art: "text" }], faeden: [{ id: "team", art: "gruppe", name: "Team" }] },
     { profil: "chefin", heute: "2026-12-18", rechte: KOMM_ANSICHTEN });
   const n = (x) => x.objekte.map((o) => o.werte.nachrichtenInKw);
-  it("constat : un message du lundi 21.12 00:30 (Berlin, KW52) est compté dans la KW51", () => { expect(n(r())).toEqual([1]); });
-  it.fails("attendu : 0 message dans la KW51", () => { expect(n(r())).toEqual([0]); });
+  it.fails("constat : un message du lundi 21.12 00:30 (Berlin, KW52) est compté dans la KW51", () => { expect(n(r())).toEqual([1]); });
+  it("attendu : 0 message dans la KW51 (le fil sans message de la KW n'est pas listé : somme 0)", () => { expect(n(r()).reduce((a, b) => a + b, 0)).toBe(0); });
 });
 
 describe("B5 · planspiel1215/lesen/quartiere.js:169-172 — Lager : « reserviert: 0 » et « verfügbar » sans réservations lues", () => {

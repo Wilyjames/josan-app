@@ -71,7 +71,7 @@ export function innenCss(J = JETONS, N = JETONS_NACHT) {
 .pi-innen .pi-knopf:hover{border-color:var(--pi-akzent)}
 .pi-innen .pi-knopf:disabled{opacity:.55;cursor:default}
 .pi-innen :is(.pi-knopf,.pi-krumel,.pi-link,summary,a):focus-visible{outline:.1875rem solid var(--pi-akzent);outline-offset:.125rem}
-.pi-innen .pi-pfad{display:flex;flex-wrap:wrap;align-items:center;gap:.125rem;flex:1 1 12rem;min-width:0}
+.pi-innen .pi-pfad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:.125rem;flex:1 1 12rem;min-width:0}
 .pi-innen .pi-krumel{min-height:2.75rem;min-width:2.75rem;padding:0 .5rem;border:0;background:none;color:var(--pi-leise);font:inherit;cursor:pointer;border-radius:${J.r};
   max-width:14rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pi-innen .pi-krumel:hover{color:var(--pi-tinte)}

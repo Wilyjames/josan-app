@@ -198,9 +198,17 @@ export function signaleBauen(roh, codes, objektVon) {
 export const nachId = (a, b) => (a.art === b.art ? a.id.localeCompare(b.id) : a.art.localeCompare(b.art));
 export const nachLink = (a, b) => `${a.von}\u0000${a.nach}\u0000${a.art}`.localeCompare(`${b.von}\u0000${b.nach}\u0000${b.art}`);
 
-/** Le jour ISO (AAAA-MM-JJ) d'une date (ISO ou « JJ.MM.AA(AA) ») ; "" si illisible. */
+/** Le jour ISO (AAAA-MM-JJ) d'une date (ISO ou « JJ.MM.AA(AA) ») ; "" si illisible.
+ *  F40 (relecture C2 pose m, B1/B2/B4) : un horodatage ISO qui porte son fuseau (« …T23:00:00.000Z », « …+01:00 ») est
+ *  un instant ; son jour est celui de Berlin (le lundi 14.12 rangé « 2026-12-13T23:00:00.000Z » est le 14.12, pas le 13). */
+const BERLIN_TAG = (() => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }); } catch { return null; } })();
+const MIT_ZONE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})$/i;
 export function isoTag(roh) {
   const s = txt(roh);
+  if (BERLIN_TAG && MIT_ZONE.test(s)) {
+    const d = new Date(s);
+    if (Number.isFinite(d.getTime())) return BERLIN_TAG.format(d);
+  }
   if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
   const m = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)/);
   if (!m) return "";
