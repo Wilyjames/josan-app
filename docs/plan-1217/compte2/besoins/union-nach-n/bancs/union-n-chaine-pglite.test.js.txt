@@ -1,0 +1,52 @@
+// C2-UNION-NACH-N (C2, lot I102, 19.12.2026) — banc JETABLE (copie dans un arbre d'essai seulement), repris de ESSAI-M-SQL.
+// La série SQL c2 est DÉJÀ posée dans la pose n (renumérotée par le compte 1 : 595000 → 595400, 595600 ; plus 503600).
+// ESSAI_MODUS=ohne : monde complet SANS les 7 migrations c2 (= n sans la série) → relevé dans ESSAI_OUT.
+// ESSAI_MODUS=serie : monde complet (n) = E1 ; inverses 503600 → 595600 → 595400 → … → 595000 ; E0 comparé au relevé « ohne »
+// (même fuseau) ; allers dans l'ordre ; E1' = E1 à l'octet. Seul écart admis à E0 : zwilling_chat_ereignis_an(), que l'inverse de
+// 503600 laisse EXPRÈS (son en-tête : « La fonction-clé est laissée (inerte, service_role seul) »).
+import fs from "node:fs";
+import crypto from "node:crypto";
+import { it, expect, beforeAll, afterAll } from "vitest";
+import { weltAufbauen } from "../m2-s-droits/_welt.js";
+
+let W;
+const q = async (s) => (await W.query(s)).rows;
+const md5 = (t) => crypto.createHash("md5").update(t, "utf8").digest("hex");
+const MIG = ["20261218595000_v2_dossier_grund", "20261218595100_v2_r10_schicht_offen_schliessen", "20261218595200_v2_l2_konflikt_gedeckt",
+  "20261218595300_v2_ueberwachung_puls_gruppen", "20261218595400_v2_signal_marken_serverzeit", "20261218595600_zwilling_ereignis_frist_vorwaerts",
+  "20261219503600_v2_chat_ereignis"];
+const GELASSEN = ["f:zwilling_chat_ereignis_an()"];
+async function stand() {
+  const f = await q(`select p.oid::regprocedure::text sig, pg_get_functiondef(p.oid) d, coalesce(p.proacl::text, '') a
+    from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prokind in ('f', 'p') order by 1`);
+  const t = await q(`select c.relname || '.' || t.tgname n, pg_get_triggerdef(t.oid) d from pg_trigger t join pg_class c on c.oid = t.tgrelid
+    where not t.tgisinternal and c.relnamespace = 'public'::regnamespace order by 1`);
+  const o = {};
+  for (const r of f) o[`f:${r.sig}`] = `${md5(r.d)}|${r.a}`;
+  for (const r of t) o[`t:${r.n}`] = md5(r.d);
+  return o;
+}
+beforeAll(async () => {
+  W = await weltAufbauen(process.env.ESSAI_MODUS === "ohne" ? { ohne: MIG.map((m) => `${m}.sql`) } : {});
+}, 900000);
+afterAll(async () => { if (W) await W.close(); });
+
+it("chaîne", async () => {
+  const tz = (await q("show timezone"))[0].TimeZone;
+  if (process.env.ESSAI_MODUS === "ohne") { fs.writeFileSync(process.env.ESSAI_OUT, JSON.stringify({ tz, stand: await stand() })); return; }
+  const e1 = await stand();
+  for (const m of MIG.slice().reverse()) await W.exec(fs.readFileSync(`supabase/rollback/${m}_inverse.sql`, "utf8"));
+  const e0 = await stand();
+  const ohne = JSON.parse(fs.readFileSync(process.env.ESSAI_OHNE, "utf8"));
+  expect(ohne.tz).toBe(tz);
+  const diff = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => a[k] !== b[k]).sort();
+  const nachInverse = diff(e0, ohne.stand);
+  const geaendert = diff(e1, ohne.stand);
+  for (const m of MIG) await W.exec(fs.readFileSync(`supabase/migrations/${m}.sql`, "utf8"));
+  const nachAller = diff(await stand(), e1);
+  fs.writeFileSync(process.env.ESSAI_OUT, JSON.stringify({ tz, nachInverse, geaendert, nachAller,
+    n_funktionen: Object.keys(e1).filter((k) => k[0] === "f").length, n_trigger: Object.keys(e1).filter((k) => k[0] === "t").length }));
+  expect(nachInverse).toEqual(GELASSEN);   // série défaite = n sans la série, à l'octet, sauf la fonction-clé laissée exprès
+  expect(geaendert.length).toBeGreaterThan(0);
+  expect(nachAller).toEqual([]);   // E1' = E1
+}, 900000);
