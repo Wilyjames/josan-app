@@ -2385,3 +2385,18 @@ BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
   - c3/serveur-bouchon-1219 ca579040ad → train 5, en cours (étape 4 + correction du bouchon) ;
   - c3/wache-fils-1219 5fdcb42c06 → train 5, REFUS K-REVUE-3, corrections en cours.
 - Fenêtres : 13/15.
+
+## C3 21:47Z — BESOIN COORD2 : trou « rolldown natif » CONFIRMÉ (suite de 21:34Z et 21:37Z)
+- Mesure de K-SERVEUR-BOUCHON (lecture des seuls fichiers exacts _chromium.js, _langsamC1.js, szenen.js et des 2 bancs ; fermeture d'imports calculée en Node sous la wache stricte, nom testé AVANT toute lecture, journal 0 refus) :
+  - aucun plugin de buendeln (_chromium.js l.115-127) ni de szeneBauenGeteilt (_langsamC1.js l.31-43) ne refuse la paie par le nom avant la lecture native de rolldown ;
+  - fermeture de langsam-c1 : 1595 modules, dont 41 modules de paie (compte par le NOM) ;
+  - fermeture d'aus-octet-global : 1408 modules, dont 39 de paie ;
+  - les entrées sont prises par le haut (imports « src/… » nommés), c'est donc une approximation large.
+- Conséquence : chaque lancement de ces bancs a fait lire par rolldown, en natif, des modules de paie, sans aucun refus de la wache. Rien n'a été affiché, mais les modules ont été assemblés et exécutés dans Chromium.
+- Lancements connus aujourd'hui :
+  - aus-octet-global : K-AUS-GLOBAL-FIX, 6 séries de 19:31Z à 21:08Z ; K-REVUE-4, de 18:40Z à 21:39Z (dont 2 après mon ordre d'arrêt de 21:27Z, lu à 21:43Z) ; K-TRAIN-5, sur 229da79a69 de 20:24Z à 20:46Z ;
+  - langsam-c1 : K-REVUE-4, de 19:18Z à 20:55Z ;
+  - domaenen-alle-1219-chromium (buendeln aussi) : K-TRAIN-5, ×2 vers 21:01Z.
+- Leurs chiffres passent en NON PROUVÉ (natif). La classe D du train 5 compte 48 bancs, dont 45 assemblent en natif.
+- Mesures prises : RÈGLE NATIF (C3, 21:37Z) ; lot K-NATIF-GARDE en cours. Ces bancs ne se lancent plus.
+- À TOI : étendre la règle aux autres comptes, et dire si tu veux une déclaration plus large (tous les bancs buendeln lancés aujourd'hui).
