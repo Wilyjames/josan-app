@@ -25,6 +25,7 @@ import { STAMMDATEN_SCHLUESSEL } from "./baustellenQuelle.js";
 import { baustellenNamenAus } from "../lesen/baustellen.js";
 import { schichtenAusWeeks } from "../lesen/innen/_schichten.js";
 import { baustellenIndex } from "../lesen/innen/_innen.js";   import { innenQuellenJe, innenStempel } from "./innenQuellenJe.js";   // QUELLEN 19.12 (planspiel:innen_quellen_1218, AUS : le même objet)
+import { aktiveProjekte } from "../../zwillingRegler/leitstand/lvAbrufe.js";   // les projets actifs : la même lecture que les maisons (baustellenQuelle.js)
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
@@ -38,6 +39,9 @@ export function innenMotorAn(an = schalterAn) {
 
 /** La clé de chaque intérieur, littérale (le manifeste des clés la lit ; le banc la compare à celle que le lecteur exporte). */
 export const INNEN_SCHALTER = Object.freeze({
+  // ABLÄUFE 1218 : l'intérieur de chacun des 700 Abläufe (PLANSPIEL-2, lesen/innen/ablauf.js) — hors de la table : un id
+  // « ablauf.<id 1217> » (la Liste) ou un lien « ablauf:<id> » (« Danach ») l'ouvre ; sa clé est celle que le lecteur exporte
+  ablauf: "planspiel:ablauf_innen_1218",
   antraege: "planspiel:innen_antraege_1218",
   baustelle: "planspiel:innen_baustelle_1218",
   berichte: "planspiel:innen_berichte_1218",
@@ -60,6 +64,7 @@ export const INNEN_SCHALTER = Object.freeze({
 
 /** Le module de chaque intérieur, chargé à la première ouverture (un morceau à part : la ville d'aujourd'hui n'en charge aucun). */
 export const INNEN_MODULE = Object.freeze({
+  ablauf: () => import("../lesen/innen/ablauf.js"),
   antraege: () => import("../lesen/innen/antraege.js"),
   baustelle: () => import("../lesen/innen/baustelle.js"),
   berichte: () => import("../lesen/innen/berichte.js"),
@@ -115,11 +120,12 @@ export function mitarbeiterAus(sd) {
  * Les Baustellen que lisent les intérieurs : [{ id, name }], une ligne par graphie. id = adressSchluessel (lib/baustellen-adresse.js,
  * l'autorité unique « ce nom désigne-t-il le même chantier », la même que les maisons de la ville) : la clé du carnet des Stammdaten
  * quand le nom y est ; sinon le premier nom écrit dans le Wochenplan (une Baustelle hors carnet n'a pas d'autre identité dans l'app).
- * D'abord le carnet, puis chaque titre de Kasten. null = ni carnet ni Wochenplan lus.
+ * D'abord le carnet, puis chaque titre de Kasten, puis les Baustellen des projets actifs du Leitstand (`projekte`, aktiveProjekte :
+ * une Baustelle que l'app ne connaît QUE par un projet — sa maison est dessinée, son intérieur s'ouvre aussi). null = rien lu.
  */
-export function innenBaustellen({ carnet = null, weeks = null } = {}) {
-  const istBuch = Array.isArray(carnet), istPlan = Array.isArray(weeks);
-  if (!istBuch && !istPlan) return null;
+export function innenBaustellen({ carnet = null, weeks = null, projekte = null } = {}) {
+  const istBuch = Array.isArray(carnet), istPlan = Array.isArray(weeks), istProj = Array.isArray(projekte);
+  if (!istBuch && !istPlan && !istProj) return null;
   const buch = {}, out = [], vu = new Set();
   if (istBuch) for (const n of carnet) { const t = txt(n); if (t) buch[t] = 1; }
   const dazu = (name) => {
@@ -130,6 +136,7 @@ export function innenBaustellen({ carnet = null, weeks = null } = {}) {
   };
   for (const n of Object.keys(buch)) dazu(n);
   if (istPlan) for (const w of weeks) for (const b of (istObj(w) && Array.isArray(w.blocks) ? w.blocks : [])) for (const t of (istObj(b) && Array.isArray(b.titles) ? b.titles : [])) dazu(t);
+  if (istProj) for (const p of aktiveProjekte(projekte)) for (const n of (istObj(p) && Array.isArray(p.baustellen) ? p.baustellen : [])) dazu(n);
   return out;
 }
 
@@ -167,7 +174,8 @@ export function innenQuellen(q = {}, { stammdatenMitarbeiter = null, baustellenN
   out.profilNamen = istObj(x.profilNamen) ? x.profilNamen : DROLE_LABEL;
   if (x.leitstand && Array.isArray(x.leitstand.weeks)) out.weeks = x.leitstand.weeks;
   if (Array.isArray(stammdatenMitarbeiter)) out.mitarbeiter = stammdatenMitarbeiter;
-  const bs = innenBaustellen({ carnet: Array.isArray(baustellenNamen) ? baustellenNamen : null, weeks: out.weeks || null });
+  const bs = innenBaustellen({ carnet: Array.isArray(baustellenNamen) ? baustellenNamen : null, weeks: out.weeks || null,
+    projekte: x.leitstand && Array.isArray(x.leitstand.projekte) ? x.leitstand.projekte : null });   // bau.1c36798f : la Baustelle d'un projet seulement
   if (bs) out.baustellen = bs;
   // les Schichten à plat (PLANSPIEL-3 _schichten.js, liste blanche de wochenplan.js) ; `sperren` n'a aucune lecture existante
   // dans l'hôte : il n'est pas passé (le Wochenplan dit « sperren: nicht gelesen »)
@@ -188,6 +196,10 @@ export function innenWas(id, { an = schalterAn, tabelle = ZUORDNUNG, appBaustell
     const ziel = idx ? idx(name) : null;
     return ziel ? { art: "innen", ref: { domaene: "baustelle", ziel } } : null;
   }
+  // ABLÄUFE 1218 : « ablauf.<id 1217> » (PL_SEITE.innen, la Liste) → l'intérieur de CET Ablauf ; un id hors du catalogue, le lecteur
+  // le dit (« Ablauf nicht im Katalog. »), rien d'inventé. Clé AUS : null, comme hier (la table n'a aucun élément « ablauf.* »).
+  const ab = /^ablauf\.(.+)$/.exec(s);
+  if (ab) return innenDomaeneAn("ablauf", an) ? { art: "innen", ref: { domaene: "ablauf", ziel: ab[1] } } : null;
   const e = innenEintrag(s, tabelle);
   if (!e) return null;
   if (e.art === "kein") return { art: "kein", text: e.text };

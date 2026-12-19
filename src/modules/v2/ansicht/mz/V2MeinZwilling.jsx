@@ -175,8 +175,7 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
                 {x.rueckgabe ? <p className="v2e-leise" data-v2mz="rueckgabe">{tt(x.rueckgabe.text)}</p> : null}
               </div>
             ))}
-            {stempelEinzeln({ quelle: "Vertretungsplan", gelesen: !!d && !d.fehler })}
-            {d && d.fehler ? <p className="v2e-leise" data-v2mz="vertretung-nicht-gelesen">{tt("Vertretung: nicht gelesen.")}{erneut ? <> <button type="button" className="v2e-knopf" data-klein="" data-geste="v2-mz-vertretung-erneut" onClick={nochmal}>{tt("Erneut prüfen")}</button></> : null}</p> : null}
+            {stempelEinzeln({ quelle: "Vertretungsplan", gelesen: !!d && !d.fehler })}{d && d.fehler ? <p className="v2e-leise" data-v2mz="vertretung-nicht-gelesen">{tt("Vertretung: nicht gelesen.")}{erneut ? <> <button type="button" className="v2e-knopf" data-klein="" data-geste="v2-mz-vertretung-erneut" onClick={nochmal}>{tt("Erneut prüfen")}</button></> : null}</p> : null}
             {m.michVertreten ? <p className="v2e-leise" data-v2mz="mich-vertreten">{tt("Heute vertritt dich jemand: deine Aufgaben liegen auch dort. Bei deiner Rückkehr bekommst du Entscheidungen und offene Punkte zusammengefasst.")}</p> : null}
           </Abschnitt>
         ) : null}

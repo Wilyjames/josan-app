@@ -17,7 +17,7 @@ import { dossiersBilden } from "../propagation/dossier.js";
 import { signaleBilden } from "../propagation/benachrichtigung.js";
 import { ZUSTAND_WORT } from "./marken.js";   // R4
 import { auditTerrainAn, ereignisseAusFakten } from "../propagation/audit1218.js"; import { andereVerdikte } from "../propagation/audit1219.js";   // AUDIT 18.12 (A3) : clé AUS = rien ajouté
-import { berlinMinuten } from "../kern/index.js";
+import { berlinMinuten } from "../kern/index.js"; import { audit12An, ereignisseRejeu, signaleNachAudit12, abschlussStand } from "../propagation/audit12.js"; import { zyklusAn, markenAusSpuren } from "../propagation/zyklus.js"; import { readFromKarte } from "../../../lib/schalterKarte.js"; const karteLesen = () => { try { return readFromKarte(); } catch { return {}; } };   // BESOIN I120 (01) : clés concept:v2_audit_12_1219, concept:v2_signal_zyklus_1219 AUS = rien ne change
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
@@ -39,16 +39,16 @@ export function ereignisseAusEchten(verdikte = []) {
  * @param o      { jetzt (minutes), heute, marken, antworten, erinnerungen }
  * → { signale, dossiers, baustelle: { [engagementId]: { baustelle, zeit } } }
  */
-export function v2Signale(stand, { jetzt, heute = "", marken = {}, antworten = {}, erinnerungen = {}, fakten = null, getan = null } = {}) {
+export function v2Signale(stand, { jetzt, heute = "", marken = {}, antworten = {}, erinnerungen = {}, fakten = null, getan = null, spuren = null, karte = undefined } = {}) {
   if (!Number.isInteger(jetzt)) throw new TypeError("v2Signale: jetzt (Minuten) fehlt");
   const { a, r, woche, g, buero } = lauf(stand, { heute });   // LOT 6 : le MÊME calcul que les écrans (mémorisé)
   const verdikte = [...r.verdikte.filter((v) => !woche || woche.has(v.engagementId)).map((v) => ({ ...v, domaene: "personal" })), ...andereVerdikte({ g, buero, woche })];   // LOT 4f : la semaine, sans les bords
   const ereignisse = [...ereignisseAusEchten(verdikte), ...(fakten && auditTerrainAn() ? ereignisseAusFakten(fakten, { fristMin: (iso) => berlinMinuten(iso, "00:00") }) : [])];   // AUDIT 18.12 (A3) : + les faits « ereignis » du serveur, clé AN et fakten fournis
   const segmenteJeEngagement = Object.fromEntries(a.eingabe.bedarfe.map((b) => [b.engagementId, [{ ...b.segment }]]));
-  const { dossiers } = dossiersBilden({ ereignisse, zuteilungen: a.eingabe.zuteilungen, segmenteJeEngagement, ...(getan ? { getan } : {}) });   // L1 : getan (moteur A2 : clé audit AUS → ignoré)
-  const signale = signaleBilden(dossiers, { jetzt, marken, antworten, erinnerungen });
+  const k = karte === undefined ? karteLesen() : karte; const a12 = audit12An(k); const { dossiers } = dossiersBilden({ ereignisse: a12 ? ereignisseRejeu(ereignisse) : ereignisse, zuteilungen: a.eingabe.zuteilungen, segmenteJeEngagement, ...(getan ? { getan } : {}) });   // L1 : getan (moteur A2 : clé audit AUS → ignoré) ; BESOIN I120 (01) : la carte déjà lue (aucune lecture serveur de plus)
+  const bilden = (m) => (a12 ? signaleNachAudit12(dossiers, { jetzt, marken: m, antworten, erinnerungen }, k) : signaleBilden(dossiers, { jetzt, marken: m, antworten, erinnerungen })); let signale = bilden(marken); let abgeleitet = null; if (Array.isArray(spuren) && zyklusAn(k)) { const z = markenAusSpuren(marken, dossiers, spuren, { karte: k, signale }); abgeleitet = z.abgeleitet; if (abgeleitet.length) signale = bilden(z.marken); }   // 12.3 r. 3 : la trace d'exécution complète le cycle (porteur = signal, Projekte sans marque déduite si fix:v2_zyklus_traeger_1219)
   const baustelle = Object.fromEntries(a.eingabe.bedarfe.map((b) => [b.engagementId, { baustelle: txt(b.baustelle) || "—", zeit: segmentText(b.segment) }]));
-  return { signale, dossiers, baustelle };
+  return !a12 && abgeleitet === null ? { signale, dossiers, baustelle } : { signale, dossiers, baustelle, ...(a12 ? { abschluss: dossiers.map((d) => abschlussStand(d, marken)) } : {}), ...(abgeleitet ? { abgeleitet } : {}) };   // clés AUS : l'objet d'hier, à l'identique
 }
 
 const fristText = (min) => (Number.isInteger(min) ? segmentText({ von: min, bis: min + 1 }).replace(/–.*$/, " Uhr") : "ohne Frist");

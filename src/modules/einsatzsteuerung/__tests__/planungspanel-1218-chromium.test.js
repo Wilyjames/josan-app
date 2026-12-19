@@ -61,7 +61,7 @@ async function assembler() {
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
       plugins: [{ name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
-        resolveId: (src) => (/\?(url|raw|worker|inline)$/.test(src) ? "\0leer:" + src : null) },
+        resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null) },
       // la proposition fixée : wochenVorschlag.js → ERSATZ ; « ?vrai » → le vrai fichier (pour tout le reste du module)
       { name: "vorschlag-fest", resolveId(src) { return src === `${ZIEL}?vrai` ? `${ZIEL}?vrai` : null; },
         load(id) { if (id === ZIEL) return { code: ERSATZ, moduleType: "js" }; if (id === `${ZIEL}?vrai`) return { code: readFileSync(ZIEL, "utf8"), moduleType: "js" }; return null; } },

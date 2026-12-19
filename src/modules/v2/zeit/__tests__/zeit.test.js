@@ -268,7 +268,8 @@ describe("§19 · glossaire = noms du kern ; arbitrages tranchés", () => {
   const module = { "kern/zeit.js": kern, "kern/vertrag.js": kern, "kern/verdikt.js": kern, "l0/messung.js": l0, "l0/regeln.js": l0, "zeit/zahlen.js": Z, "zeit/lage.js": Z, "zeit/zeitachse.js": Z, "zeit/vertraege.js": Z, "autonomie/zulaessigkeit.js": autonomie, "modell/lv.js": lvModell, "dossier/entscheidung.js": entscheidungModell, "resilienz/fragilitaet.js": fragilitaetModell };   // + AUDIT 19 G2 (18.12) : pointeurs LV, Verlauf, Resilienz corrigés
   it("chaque terme pointe vers un nom de code qui existe", () => {
     for (const g of Z.GLOSSAR) {
-      const [datei, name] = g.code.split("#");
+      const [ort, name] = g.code.split("#");
+      const datei = { Vernetzung: "src/lib/vernetzung/stufe.js" }[ort] || ort;   // A30 : « Vernetzung » nommée sans chemin dans glossar.js (banc stufe-v1)
       if (datei.startsWith("src/")) {   // A30 (19.12) : pointeur hors V2 (Projektierung, Netz) → l'export existe dans ce fichier
         const text = readFileSync(new URL(`../../../../../${datei}`, import.meta.url), "utf8");
         expect(new RegExp(`^export (async )?(function|const|class) ${name}\\b`, "m").test(text), `${g.begriff} → ${g.code}`).toBe(true);
@@ -307,22 +308,33 @@ describe("pureté, paie, AUS", () => {
   const V2_HOSTS = {
     "src/modules/zwillingRegler/leitstand/Leitstand.jsx": ["ansicht/V2LageKopf.jsx", "ansicht/warum/kachelWeg.js", "ansicht/bedingungen/BedingungenLibell.jsx"],   // + QUELLEN L4 (concept:v2_bedingungen_libell_1218 ; arbitrage COORD 21:55) ;   // concept:v2_ecran_lage_1217 ; V2-MZ Lot C·A (concept:v2_warum_1218, arbitrage COORD 21:31) : AUS = la porte onGehZu elle-même, zeitraumStart absent
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx": ["ansicht/V2Vergleich.jsx", "ansicht/V2Krise.jsx", "ansicht/V2Selbst.jsx", "ansicht/zwilling/V2Zwilling.jsx", "ansicht/pilot/pilotHost.jsx"], "src/modules/tagesbericht/components/TagesberichteTeam.jsx": ["ansicht/zwilling/V2Zwilling.jsx"],   // concept:v2_ecran_vergleich_1217 / _krise / _selbst ; fenêtre P D-2 (ReglerSeite et TagesberichteTeam → V2Zwilling.jsx) : concept:v2_ecran_steuerung / _szenarien / _modi_1218 (AUS : null, banc zwilling-d2-1218) ; C2-PILOT : concept:v2_pilot_1219 (concept 17.3, 17.4)
-    "src/modules/zwillingRegler/f5bAppHosts.js": ["ansicht/planHost.jsx"],   // concept:v2_ecran_wochenplan_1217
+    "src/modules/zwillingRegler/f5bAppHosts.js": ["ansicht/planHost.jsx"], "src/lib/v2Zufuhr.js": ["anschluss/werkzeugTor.js", "anschluss/zusatz.js"],   // concept:v2_ecran_wochenplan_1217 ; A61 (C) : la Zufuhr de QuellenBand, hors V2
     "src/modules/planspiel1215/host/PlanspielTor.jsx": ["ansicht/stadt/stadtHost.jsx"],   // concept:v2_ecran_stadt_1217
     "src/modules/ma-design/MaHeute.jsx": ["ansicht/terrain/V2TerrainMa.jsx"],   // V2-TERRAIN (AUS : rien rendu, rien lu)
     "src/modules/signale1216/anbindung.js": ["anschluss/signaleTor.js"],   // concept:v2_signale_1218 (AUS : [])
     "src/lib/assistent/wissen/stellen.js": ["anschluss/assistent.js", "anschluss/schalter.js"],   // V2-RACCORD assistent (v2AssistentAn, AUS : rien)
-    "src/modules/tagesbericht/index.js": ["ansicht/mz/host.jsx"],   // V2-MZ (reprise/v2-mz-1218) : concept:v2_ecran_mz_1217, mitV2Mz enveloppe MeinZwilling.jsx (à l'octet, il n'importe pas v2)
+    "src/modules/tagesbericht/v2BueroRelais.js": ["anschluss/appStand.js"],   /* RACCORD A52 (b) : concept:v2_buero_listen_1219 (AUS : import() jamais exécuté, rien de déposé) */
+    "src/modules/tagesbericht/index.js": ["ansicht/mz/host.jsx", "audit104/HeuteZuerst.jsx", "anschluss/EchtAnsicht.jsx", "a53/rueckgabeLesen.js"],   /* V2-MZ A53-3 (fix:v2_a53_rueckweg_1219) : la porte des décisions du retour posée hors v2 (supabase.js tire la paie) ; AUS : jamais appelée */   /* RACCORD (19.12) : « Heute zuerst » concept:v2_audit_10_4_1219 (AUS : l'élément d'hier) */   // V2-MZ (reprise/v2-mz-1218) : concept:v2_ecran_mz_1217, mitV2Mz enveloppe MeinZwilling.jsx (à l'octet, il n'importe pas v2)
     // Libellés §10.2 (V2-TERRAIN LOT 3b, concept:v2_libellen_1218) : libellDazu rend l'élément de l'hôte TEL QUEL clé AUS ; le modèle est pur,
     // calculé sur des chiffres que l'hôte a déjà (aucune lecture). AUS = HTML identique : bancs libellen-1218 (WochePruefenErgebnis, Kraftstoff, Cockpit).
     "src/modules/einsatzsteuerung/components/WochePruefen.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Machbarkeit au-dessus du résultat
     "src/modules/tagesbericht/components/TeamCockpit.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Tagesberichte (cockpitDaten().gesamt)
     "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Kraftstoff (Anfragen déjà lues)
     "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx": ["ansicht/ausfuehrung/V2Ausfuehrung.jsx", "ansicht/entscheidung/EntscheidungAnlegen.jsx"],   // A2 (19.12) : concept:v2_entscheidung_anlegen_1219, entscheidungDazu() AUS = null (banc entscheidung-anlegen-a2 ①) ; LOT E (18.12) : concept:v2_ausfuehrung_1218 (+ v2_dossier_1218), ausfuehrungDazu() AUS = null, rien lu (banc ausfuehrung-e ①)
+    "src/modules/planspiel1215/host/innenMotor.jsx": ["quellen/stempel.js", "quellen/QuellStempel.jsx", "anschluss/appStand.js", "anschluss/echt.js"],   /* RACCORD (19.12) : MONTAGES 1218 — tampon QUELLEN (montagen.js quellenStempelAn) ; Quartiere E5 (quartiereAn, import() au premier affichage) ; AUS : rien ; keine-paie vert (stempel, appStand, echt) ; QuellStempel.jsx n'importe que i18n et stempel.js */
     "src/modules/planspiel1215/lesen/quartiere.js": ["kern/zeit.js"],   // PLANSPIEL-2 E5 (clé planspiel:quartiere_echt_1218 AUS) : lecteur pur des quartiers, berlinTeile seulement (pur, aucune lecture)
     // Audit 10.4 · E-7 (V2-MZ, concept:v2_audit_10_4_1219 ; AUS : null, l'adresse n'est pas lue) : le cas arrivé de Mein Zwilling.
     "src/modules/unterkunft/components/FallNacht.jsx": ["ansicht/mz/fallOrt.js"],   // « Bett prüfen » → la nuit du cas
     "src/modules/material/components/FallEinheiten.jsx": ["ansicht/mz/fallOrt.js"],   // « Material bereitstellen » → les unités du cas
+    // QUELLEN (19.12) — contrôle ÉTROIT : la cible est un module PUR SANS AUCUN import (banc keine-paie vert pour elle) ; l'hôte ne
+    // fait que lui DÉPOSER ce qu'il a déjà, et rend la même valeur (rien de rendu, rien de lu en plus).
+    "src/modules/bestaetigung/hooks.js": ["quellen/bestaetigungVersion.js"],   // A15 #107 : fix:bestaetigung_version_1219 AUS = rien déposé, même Map (banc bestaetigung-version-marken-a15-1219 ④)
+    "src/supabase.js": ["kern/appTor.js"],   // A61 #121 : la porte commune se remplit du client (getter) ; aucune lecture, aucun rendu (banc app-tor-a61-1219 ③)
+    "src/components/FaulerBildschirm.jsx": ["kern/appTor.js"],   // A61 #121 : la porte reçoit `faul` ; rendu identique prouvé (banc app-tor-a61-1219 ②)
+    // V2 F16 (c2-chat-ereignis cc0e8ad3db + c2-relecture 9e4af07e67) : zwilling:chat_ereignis_1219 — AUS : useChatEreignisse ne calcule ni n'émet
+    // rien ; einmalTorSetzen ne fait que poser la porte (jamais appelée). Banc : chiffres-einsatz-1215 ② (useC2Quellen = base hors F16, clé fausse).
+    "src/hooks/useC2Quellen.js": ["ansicht/kanal/chatHost.js"],   // relais de v2/kanal/chatEreignis.js et v2/kanal/einmal.js
+    "src/lib/rechte.js": ["kern/appTor.js"], "src/lib/fixProfileSicht1216.js": ["kern/appTor.js"],   // A61 (2) pilot : hatRecht / meineProfile déposés ; porte vide → fermé ([], false)   // A61 #121 : la porte reçoit `faul` ; rendu identique prouvé (banc app-tor-a61-1219 ②)
   };
   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
     const treffer = [];

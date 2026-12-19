@@ -19,10 +19,11 @@ const domaenen = [...new Set(Object.values(E).filter((e) => e.domaene).map((e) =
 const alleAn = () => true;
 
 describe("INTÉRIEURS 1218 · la table et les clés", () => {
-  it("① une clé par intérieur de la table, et aucune de plus", () => {
-    expect(Object.keys(INNEN_SCHALTER).sort()).toEqual(domaenen);
-    expect(Object.keys(INNEN_MODULE).sort()).toEqual(domaenen);
-    for (const k of Object.values(INNEN_SCHALTER)) expect(k).toMatch(/^planspiel:innen_[a-z]+_1218$/);
+  it("① une clé par intérieur de la table, et aucune de plus (ABLÄUFE 1218 : + « ablauf », ouvert hors de la table)", () => {
+    const alle = [...new Set([...domaenen, "ablauf"])].sort();
+    expect(Object.keys(INNEN_SCHALTER).sort()).toEqual(alle);
+    expect(Object.keys(INNEN_MODULE).sort()).toEqual(alle);
+    for (const [d, k] of Object.entries(INNEN_SCHALTER)) expect([d, k]).toEqual([d, d === "ablauf" ? "planspiel:ablauf_innen_1218" : expect.stringMatching(/^planspiel:innen_[a-z]+_1218$/)]);
   });
   it("① chaque clé est celle que le lecteur exporte", async () => {
     for (const d of domaenen) {

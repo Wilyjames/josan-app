@@ -5,7 +5,7 @@
 //  (même objet) et l'écran n'est même pas chargé (import à la demande, faul) → app identique à l'octet.
 //  Fiche : docs/schalter/concept-v2-ressourcen-1219.md.
 // ============================================================
-import { faul } from "../../../../components/FaulerBildschirm.jsx";
+import { appFaul as faul } from "../../kern/appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 
 export const V2_RESSOURCEN_1219 = "concept:v2_ressourcen_1219";

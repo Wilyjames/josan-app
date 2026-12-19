@@ -191,17 +191,17 @@
    ]
   },
   "src/modules/zwillingRegler/selbst/selbst.js": {
-   "lignes": 89,
+   "lignes": 90,
    "tranches": [
     [
      1,
      52,
-     "selbstAn = autopilotMeisterAn (Schalter zwilling:autopilot_1214); SELBST_STUFEN 1–5 Sätze (5 = passe auch Schwellen an), SELBST_BEREICHE (10 Bereiche, Lohn kein Bereich, immer Stufe 1), Texte; vorschauSatz baut 'N Aktionen laufen von allein · nach Ja · bleiben bei dir: Lohn, Projekte…' aus Servervorschau."
+     "selbstAn = autopilotMeisterAn (Schalter zwilling:autopilot_1214); SELBST_STUFEN 1–5 Sätze (5 = passe auch Schwellen an), SELBST_BEREICHE (10 Bereiche, Lohn kein Bereich, immer Stufe 1), Texte; vorschauSatz baut 'N Aktionen laufen von allein · nach Ja · bleiben bei dir: Lohn, Projekte…' aus Servervorschau. · Nachgelesen 19.12 (Diff seit dc158d345f): RACCORD C1 (fix:selbst_rueckgaengig_1218) : neue Tür `zuruecknehmen` (zwilling_selbststaendigkeit_zuruecknehmen mit p_version_erwartet, 40001 wenn die Version sich bewegt hat) ; AUS : keine Tür mehr ; `setzen` unverändert, eine Zeile tiefer."
     ],
     [
      53,
-     89,
-     "selbstPorten: RPC zwilling_selbststaendigkeit_lesen und zwilling_selbststaendigkeit_setzen (p_stufe, p_domaene, p_grund null) — der globale/bereichsweise Autonomie-Regler; netz_automatik_heute unter lesbarAn; Registry selbstSchalterRegistrieren/Liste/Leeren für Fenster-Zusatzschalter (id bereich:name, lesen/setzen Pflicht)."
+     90,
+     "selbstPorten: RPC zwilling_selbststaendigkeit_lesen und zwilling_selbststaendigkeit_setzen (p_stufe, p_domaene, p_grund null) — der globale/bereichsweise Autonomie-Regler; netz_automatik_heute unter lesbarAn; Registry selbstSchalterRegistrieren/Liste/Leeren für Fenster-Zusatzschalter (id bereich:name, lesen/setzen Pflicht). · Nachgelesen 19.12 (Diff seit dc158d345f): RACCORD C1 (fix:selbst_rueckgaengig_1218) : neue Tür `zuruecknehmen` (zwilling_selbststaendigkeit_zuruecknehmen mit p_version_erwartet, 40001 wenn die Version sich bewegt hat) ; AUS : keine Tür mehr ; `setzen` unverändert, eine Zeile tiefer."
     ]
    ]
   },

@@ -1,7 +1,7 @@
 // ============================================================
 //  PLANSPIEL 1215 · SCÈNE DU BANC NAVIGATEUR (planspiel-1215-browser.test.js). « Mein Zwilling » d'hier remplacé par un
 //  bloc témoin (l'écran réel lit le serveur) ; la porte, la ville et la feuille de l'app sont les vraies.
-//  ?an=1 : clé AN ; ?pult=1 : clé du pupitre AN ; ?live=1 : clé du pouls AN ; ?bau=1 : clé des Baustellen AN (semaines, projets, carnet inventés) ; ?design=1 : clé du design premium AN ; ?innen=1 : clés des intérieurs AN ; ?montage=1 : Zentrale, Quartiere et tampon des sources AN ; ?zeit=1 : le Zeitregler de la ville AN (avec la clé q6 du Leitstand) ; ?p=<profil> : le profil de la connexion ; ?dark=1 : sombre. DONNÉES INVENTÉES (l'Übungswelt de la ville).
+//  ?an=1 : clé AN ; ?pult=1 : clé du pupitre AN ; ?live=1 : clé du pouls AN ; ?bau=1 : clé des Baustellen AN (semaines, projets, carnet inventés) ; ?design=1 : clé du design premium AN ; ?innen=1 : clés des intérieurs AN ; ?montage=1 : Zentrale, Quartiere et tampon des sources AN ; ?zeit=1 : le Zeitregler de la ville AN (avec la clé q6 du Leitstand) ; ?ablauf=1 (avec ?innen=1) : l'intérieur d'un Ablauf AN ; ?p=<profil> : le profil de la connexion ; ?dark=1 : sombre. DONNÉES INVENTÉES (l'Übungswelt de la ville).
 // ============================================================
 import { createRoot } from "react-dom/client";
 import { css } from "../../../../../styles.js";
@@ -14,7 +14,8 @@ import { INNEN_SCHALTER } from "../../innen.js";
 const q = new URLSearchParams(location.search);
 // ?innen=1 (INTÉRIEURS 1218) : la clé du moteur (planspiel:innen_ansicht_1218) et les 18 clés de domaine AN ; le carnet des
 // Stammdaten porte alors aussi trois Mitarbeiter (inventés) ; ?innenAus=<domaine> laisse ce domaine AUS
-const INNEN_KARTE = Object.fromEntries(["planspiel:innen_ansicht_1218", ...Object.values(INNEN_SCHALTER).filter((k) => k !== `planspiel:innen_${q.get("innenAus")}_1218`)].map((k) => [k, "an"]));
+// ?ablauf=1 (ABLÄUFE 1218) : la clé de l'intérieur d'un Ablauf (planspiel:ablauf_innen_1218) aussi ; absente, la scène d'hier
+const INNEN_KARTE = Object.fromEntries(["planspiel:innen_ansicht_1218", ...Object.values(INNEN_SCHALTER).filter((k) => k !== `planspiel:innen_${q.get("innenAus")}_1218` && (k !== INNEN_SCHALTER.ablauf || q.get("ablauf") === "1"))].map((k) => [k, "an"]));
 // ?montage=1 (MONTAGES 1218) : la Zentrale (E6), les Quartiere (E5, avec concept:v2_echte_daten_1217) et le tampon des sources
 const MONTAGE_KARTE = Object.fromEntries(["planspiel:quartier_autopilot_1218", "planspiel:quartiere_echt_1218", "concept:v2_echte_daten_1217", "concept:v2_quellen_1218"].map((k) => [k, "an"]));
 // ?zeit=1 (ZEIT 1218) : le Zeitregler du Leitstand pour la ville (planspiel:zeit_1218) et les semaines du curseur (zwilling:q6_konzept_1213)

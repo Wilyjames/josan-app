@@ -16,6 +16,8 @@
 //   · 12.2 « la version de chaque objet atteint et les actions déjà réalisées » : `dossierAkte`.
 //   · 12.1 « critère de fin » : `abschlussStand` (fermé seulement au résultat vérifié du profil qui agit).
 //   · 12.2 un fait, un id : `serverId` (règle `ereignis:<art serveur>:<objektArt>:<objektRef>`, ereignisse.js:118).
+//   · DÉCISION COORD 1 (REPONSES 01:42, lot I94 C2-AUDIT12-GF) : Arbeitsunfall et santé → la GF reste destinataire
+//     IMMÉDIATE (`gfSofort`), sous la même clé ; seuls les autres faits gardent « GF à l'échéance ».
 //  Lohn/Projekte : manuell, auf Wunsch des Chefs — `manuell(d)` : aucune marque déduite, aucune escalade automatique.
 //  Jamais de montant : aucun champ de montant n'entre ni ne sort d'ici.
 //  PUR : importe ./ereignisse.js, ./benachrichtigung.js et ../../signale1216/signalPlan.js (données, aucun import).
@@ -61,14 +63,26 @@ export function handelnFuer(defId) {
 /** Un dossier est-il « manuel » (Projekte/Geld) ? */
 export const manuell = (d) => !!d && (d.geld === true || (d.ursachen || []).some((u) => MANUELL.includes(u.typ)));
 
+/** Arbeitsunfall et tout fait de santé (DÉCISION COORD 1, REPONSES 01:42, lot I94) : la Geschäftsführung est TOUJOURS
+ *  prévenue tout de suite. Lu du catalogue (ereignisse.js : `art: "arbeitsunfall"` ou `gesundheit: true`) ou du dossier. */
+export function gfSofort(d) {
+  if (!d) return false;
+  if (d.gesundheit === true) return true;
+  return (d.ursachen || []).some((u) => { const def = ereignisDef(u.typ); return !!def && (def.art === "arbeitsunfall" || def.gesundheit === true); });
+}
+
 /** Les destinataires d'un dossier, porteur en tête, sans la direction (elle reçoit l'escalade à l'échéance) — sauf si
- *  la direction est le seul profil. */
+ *  la direction est le seul profil, et sauf Arbeitsunfall / santé (`gfSofort`) : la direction de `reagieren` reste
+ *  destinataire immédiate, après la voie métier (le porteur agit toujours en premier). */
 export function empfaengerFuer(d) {
   const typen = (d && d.ursachen ? d.ursachen : []).map((u) => u.typ);
   const handeln = typen.map(handelnFuer).find(Boolean) || (d && d.reagieren ? d.reagieren[0] : null);
   const rest = (d && d.reagieren ? d.reagieren : []).filter((p) => p !== handeln && !LEITUNG_OBEN.includes(p));
   const liste = handeln ? [handeln, ...rest] : rest;
-  return liste.length ? liste : [...((d && d.reagieren) || [])];
+  if (!liste.length) return [...((d && d.reagieren) || [])];
+  if (!gfSofort(d)) return liste;
+  const leitung = ((d && d.reagieren) || []).filter((p) => LEITUNG_OBEN.includes(p) && !liste.includes(p));
+  return [...liste, ...leitung];
 }
 
 /** Vocabulaire allemand de ce qui a changé (benachrichtigung.js WICHTIGE_AENDERUNGEN + geldAuftrag NACHTRAG_AENDERUNG). */

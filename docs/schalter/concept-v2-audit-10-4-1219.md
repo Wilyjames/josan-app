@@ -2,7 +2,7 @@
 
 **Clé** : `read_from["concept:v2_audit_10_4_1219"] = "an"` — AUS par défaut. Lue par `src/modules/v2/audit104/schalter.js` (`v2Audit104An`).
 **Empfehlung: an** — rien n'est écrit, envoyé ni affecté : la clé n'ouvre qu'un bloc en lecture, « Heute zuerst », au-dessus du bloc V2-MZ.
-Elle n'agit qu'avec `concept:v2_ecran_mz_1217` (V2-MZ) allumée, et seulement une fois le relais `mitAudit104` monté (BESOIN COMPTE 1 ci-dessous).
+Elle n'agit qu'avec `concept:v2_ecran_mz_1217` (V2-MZ) allumée, relais `mitAudit104` monté (19.12, RACCORD, voir « Montage » ci-dessous).
 
 **Rückweg** : clé absente ou ≠ "an" (ou V2-MZ éteinte, ou écran posé dans la Lage) → `mitAudit104` rend l'élément d'hier (même type, mêmes props) : rien n'est lu ni calculé (banc `src/modules/v2/audit104/__tests__/audit-10-4.test.jsx`). Aucun fichier de l'app n'importe `audit104/` dans ce lot : app identique à l'octet. En base : rien n'est écrit, aucune migration (`audit104/` n'appelle ni supabase ni rpc) — rien ne reste.
 
@@ -28,5 +28,8 @@ Elle n'agit qu'avec `concept:v2_ecran_mz_1217` (V2-MZ) allumée, et seulement un
 ## Signal
 Aucun signal créé : le bloc lit et montre, il ne déclenche rien.
 
-## BESOIN COMPTE 1 (montage)
+## Montage (fait le 19.12 par RACCORD, sur la pose n essai c66236039a)
+Fait comme demandé ci-dessous, sans ligne ajoutée (lignes 15 et 19 complétées) ; `zieleLesen` charge `koordination/repository.js` à la demande (clé AN seulement) ; sans prop `ich` (App.jsx monte `<MeinZwilling/>`), le rôle vient de l'acteur (`meineProfile`, comme V2MeinZwilling). Cibles ajoutées à `V2_HOSTS` (zeit.test.js) et au `zurueck()` de mz-1218.test.jsx.
+
+### Demande d'origine (compte 2)
 `src/modules/tagesbericht/index.js` ligne 19 : compléter `mitV2Mz(MeinZwillingSchirm, …)` en `mitAudit104(mitV2Mz(MeinZwillingSchirm, …), { lesen: () => tagesberichtRepository.meinZwillingLesen(), zieleLesen: (drole) => koordinationRepository.uebersicht({ drole }), gemeinsamQuelle, useVerdikte: useV2Verdikte })` (ligne existante complétée ; le hook réel `useV2Verdikte` est injecté par l'hôte : `audit104/` n'importe ni `anschluss/` ni `koordination/logic.js`, qui tirent la paie ; sans lui, la copie), et adapter les gardes `mz-1218.test.jsx` ⑥ (zone V2-MZ) et `zeit.test.js:304`.

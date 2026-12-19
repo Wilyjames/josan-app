@@ -146,6 +146,12 @@ describe("⑤ clé", () => {
 describe("⑥ gardes", () => {
   const BASIS = "d6d256a42d";
   const alt = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString();
+  // DOSSIER (19.12, ordre COORD, modèle RACCORD 276014a48f / ecrans-172) : App.jsx a reçu, après la base, R7-FIX
+  // (aa71efdabb, c1a4d12f35, 7c9d345f77 ; clé fix:wochenplan_gleichzeitig_1218 AUS → la liste d'hier, titelKonflikt null) :
+  // 3 lignes existantes complétées, aucune ajoutée. Sa base devient 7c9d345f77 ; le test suivant prouve que l'écart avec la base
+  // du banc est exactement ces 3 lignes. Les autres fichiers gardent leur base.
+  const APP_R7 = (p) => execFileSync("git", ["show", `7c9d345f77:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });
+  const altVon = (p) => (p === "src/legacy/App.jsx" ? APP_R7(p) : alt(p));
   const WC = (s) => (s.match(/\n/g) || []).length;
   it("Teile.jsx : aucune ligne ajoutée ; seules la ligne d'import et `{children}` complétées", () => {
     const p = "src/modules/v2/ansicht/Teile.jsx";
@@ -156,7 +162,13 @@ describe("⑥ gardes", () => {
   it("App.jsx, AssistentFrage.jsx, fichiers épinglés : identiques à la base", () => {
     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
       "src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/MeinZwilling.jsx",
-      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === alt(p) ? "" : `${p} modifié`).toBe("");
+      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === altVon(p) ? "" : `${p} modifié`).toBe("");
+  });
+  it("App.jsx : depuis la base, seul R7-FIX 7c9d345f77 (3 lignes existantes complétées, AUS = inchangé) ; aucune ligne ajoutée", () => {
+    const vorher = alt("src/legacy/App.jsx"); const r7 = APP_R7("src/legacy/App.jsx");
+    expect((r7.match(/\n/g) || []).length).toBe((vorher.match(/\n/g) || []).length);
+    const a = vorher.split("\n"); const b = r7.split("\n");
+    expect(a.map((z, i) => (z === b[i] ? null : i + 1)).filter(Boolean)).toEqual([96, 9892, 22457]);
   });
   it("warum/ : aucun import supabase, zustand ni paie ; pas de <select> ; pas de px hors 1px ; « Std. » jamais « h »", () => {
     const dir = path.join(WURZEL, "src/modules/v2/ansicht/warum");

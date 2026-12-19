@@ -21,7 +21,7 @@
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { ereignisNormalisieren } from "./ereignisse.js";
 import { GELD_PROFILE, aggregat } from "./sichtbarkeit.js";
-import { berlinMinuten } from "../kern/zeit.js";
+import { berlinMinuten } from "../kern/zeit.js"; import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   // fix:rollen_recht_1219 (AUS : RECHNUNG_LESER / AUFTRAG_LESER .includes)
 
 export const V2_EVENTS_FACTURES_SCHALTER = "concept:v2_events_factures_1219";
 export const eventsFacturesAn = () => { try { return schalterAn(V2_EVENTS_FACTURES_SCHALTER) === true; } catch { return false; } };
@@ -120,7 +120,7 @@ export function auftragEreignisse({ nachtraege = [], verlauf = [], einFakt = auf
 /** Ce qu'un profil voit : Rechnung pour les profils Geld seulement, Auftrag geändert pour AUFTRAG_LESER. Jamais de montant. */
 export function fuerLeser(ereignisse = [], profil) {
   const p = txt(profil);
-  return (Array.isArray(ereignisse) ? ereignisse : []).filter((e) => e && (e.def === "rechnung" ? RECHNUNG_LESER.includes(p) : e.def === "auftrag_geaendert" ? AUFTRAG_LESER.includes(p) : false));
+  return (Array.isArray(ereignisse) ? ereignisse : []).filter((e) => e && (e.def === "rechnung" ? rechtOderListe1219("sonder.v2_betraege_sehen", p, RECHNUNG_LESER) : e.def === "auftrag_geaendert" ? rechtOderListe1219("sonder.v2_auftrag_aenderung_sehen", p, AUFTRAG_LESER) : false));
 }
 
 /** La somme des factures lues : profils Geld et ≥ 3 factures, sinon « nicht freigegeben » (aggregat, R32). Storno exclu. */
@@ -146,7 +146,7 @@ export async function geldAuftragLesen(client, { profil, baustellen = null } = {
   const ereignisse = [];
   const fehlend = [];
   let summe = null;
-  if (RECHNUNG_LESER.includes(p)) {
+  if (rechtOderListe1219("sonder.v2_betraege_sehen", p, RECHNUNG_LESER)) {
     const rechnungen = await sel("rechnungen", "id,status,storno,datum,updated_at,betrag");
     const zuordnungen = await sel("rechnung_zuordnungen", "rechnung_id,baustelle_id,typ,bestaetigt_am");
     if (rechnungen && zuordnungen) {
@@ -155,7 +155,7 @@ export async function geldAuftragLesen(client, { profil, baustellen = null } = {
       summe = rechnungSumme(rechnungen, p);
     }
   }
-  if (AUFTRAG_LESER.includes(p)) {
+  if (rechtOderListe1219("sonder.v2_auftrag_aenderung_sehen", p, AUFTRAG_LESER)) {
     const nachtraege = await sel("nachtraege", "id,projekt_id,typ");
     const verlauf = await sel("nachtrag_verlauf", "nachtrag_id,nach_status,ts");
     if (nachtraege && verlauf) ereignisse.push(...auftragEreignisse({ nachtraege, verlauf }));

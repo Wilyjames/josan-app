@@ -7,7 +7,7 @@
 // ============================================================
 import { GLIEDER, bedarfsDeckung, planBestaetigung, einsatzBereitschaft, dokumentDeckung, reihenfolge } from "../../zeit/zahlen.js";
 import { HORIZONTE, horizontVon } from "../../zeit/zeitachse.js";
-import { bestaetigungsLuecke } from "../../zeit/lage.js";
+import { bestaetigungsLuecke } from "../../zeit/lage.js"; import { fermetureGruppen } from "./gruppen4.js";   // A49 (fix:v2_fermeture_1219), AUS
 import { berlinMinuten, istIsoTag, stundenText } from "../../kern/index.js";
 
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -34,7 +34,7 @@ export const perimeterListe = (verdikte = []) => [...new Set(verdikte.map((v) =>
  * La liste des Einsätze : filtre du mode (festgestellt = commencé ; prognose = à venir), du périmètre (APRÈS le calcul :
  * un filtre d'affichage ne libère rien), groupes et compteurs, ordre expliqué (6.5 `reihenfolge`).
  */
-export function einsatzListe(verdikte = [], { modus = "prognose", jetzt = null, baustelle = "" } = {}) {
+export function einsatzListe(verdikte = [], { modus = "prognose", jetzt = null, baustelle = "", fermeture = false } = {}) {
   const imModus = (v) => {
     const m = MIN(v);
     if (m == null || !Number.isFinite(jetzt) || modus === "simulation") return true;
@@ -43,7 +43,7 @@ export function einsatzListe(verdikte = [], { modus = "prognose", jetzt = null, 
   const liste = (Array.isArray(verdikte) ? verdikte : []).filter((v) => v && v.id && imModus(v) && (!baustelle || v.baustelle === baustelle));
   const rang = { nicht_moeglich: 2, zu_bestaetigen: 1, bereit: 0 };
   const geordnet = reihenfolge(liste.map((v) => ({ ...v, unumkehrbarAb: MIN(v), abweichung: rang[v.zustand] || 0 })), Number.isFinite(jetzt) ? jetzt : 0);
-  const gruppen = GRUPPEN.map((g) => ({ ...g, eintraege: geordnet.filter((v) => v.zustand === g.zustand) }));
+  const gruppen = fermeture === true ? fermetureGruppen(geordnet) : GRUPPEN.map((g) => ({ ...g, eintraege: geordnet.filter((v) => v.zustand === g.zustand) }));
   return { gruppen, zaehler: Object.fromEntries(gruppen.map((g) => [g.key, g.eintraege.length])), gesamt: liste.length, leer: liste.length === 0 };
 }
 

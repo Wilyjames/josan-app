@@ -197,6 +197,12 @@ describe("④ clé AN : les vues réelles", () => {
 
 const BASIS = "6ac04942a6";   // reprise/pose-1217-k au départ du LOT 4
 const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });
+// DOSSIER (19.12, ordre COORD, modèle RACCORD 276014a48f / ecrans-172) : App.jsx a reçu, après la base, R7-FIX
+// (aa71efdabb, c1a4d12f35, 7c9d345f77 ; clé fix:wochenplan_gleichzeitig_1218 AUS → la liste d'hier, titelKonflikt null) :
+// 3 lignes existantes complétées, aucune ajoutée. Sa base devient 7c9d345f77 ; le test suivant prouve que l'écart avec la base
+// du banc est exactement ces 3 lignes. Les autres fichiers gardent leur base.
+const APP_R7 = (p) => execFileSync("git", ["show", `7c9d345f77:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });
+const basisVon = (p) => (p === "src/legacy/App.jsx" ? APP_R7(p) : basis(p));
 import { leitstandOhneErgaenzungen as ohneErgaenzungen } from "../../__tests__/_leitstandErgaenzungen.js";   // arbitrage COORD 21:55 : UNE liste nommée des compléments permis de Leitstand.jsx (MZ-A, QUELLEN-L4, …) ; un complément inconnu reste et fait tomber la garde
 const WC = (s) => (s.match(/\n/g) || []).length;
 describe("⑤ gardes", () => {
@@ -209,7 +215,13 @@ describe("⑤ gardes", () => {
   it("App.jsx, AssistentFrage.jsx et les fichiers épinglés : identiques à la base", () => {
     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
       "src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/MeinZwilling.jsx",
-      "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/zwillingRegler/leitstand/Leitstand.jsx", "src/modules/zwillingRegler/f5bAppHosts.js"]) expect((p.endsWith("leitstand/Leitstand.jsx") ? ohneErgaenzungen(lies(p)) : lies(p)) === basis(p) ? "" : `${p} modifié`).toBe("");
+      "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/zwillingRegler/leitstand/Leitstand.jsx", "src/modules/zwillingRegler/f5bAppHosts.js"]) expect((p.endsWith("leitstand/Leitstand.jsx") ? ohneErgaenzungen(lies(p)) : lies(p)) === basisVon(p) ? "" : `${p} modifié`).toBe("");
+  });
+  it("App.jsx : depuis la base, seul R7-FIX 7c9d345f77 (3 lignes existantes complétées, AUS = inchangé) ; aucune ligne ajoutée", () => {
+    const vorher = basis("src/legacy/App.jsx"); const r7 = APP_R7("src/legacy/App.jsx");
+    expect((r7.match(/\n/g) || []).length).toBe((vorher.match(/\n/g) || []).length);
+    const a = vorher.split("\n"); const b = r7.split("\n");
+    expect(a.map((z, i) => (z === b[i] ? null : i + 1)).filter(Boolean)).toEqual([96, 9892, 22457]);
   });
   it("anschluss : textes (pas de <select>, pas de px hors 1px, « Std. » jamais « h ») ; aucune paie ni supabase", () => {
     for (const f of ["EchtAnsicht.jsx", "QuellenBand.jsx", "echt.js", "appStand.js"]) {

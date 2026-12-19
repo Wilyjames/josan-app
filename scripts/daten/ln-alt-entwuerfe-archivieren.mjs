@@ -46,10 +46,25 @@
 //  RETOUR : --wiederherstellen=<ts> remet la fiche d'avant (zustand compris)
 //  si la fiche est encore celle que l'outil a écrite ; sinon refus, rien.
 //
+//  MODE --auch-mit-vorgeschichte (ordre de la propriétaire, 12.12 : partout
+//  hors des 4 projets Offenbach, LN PAPIER). EN PLUS du tri normal, archive
+//  des chaînes ENTIÈRES dont une version antérieure est partie / signée /
+//  rendue / en circulation / tirée en PDF, à condition que :
+//    la TÊTE (plus haute version) de chaque chaîne liée soit « Entwurf » /
+//    « zu ergänzen » ; AUCUNE fiche de la chaîne n'ait lnProjekt ni lnNummer ;
+//    CHAQUE fiche soit née avant le 12.11.2026 00:00 Berlin ; AUCUNE fiche
+//    n'ait de ligne ln_mail_versand_ln ; aucune ne soit l'une des 4 têtes
+//    Offenbach (liste fixe NIE_ANFASSEN, gardée dans tous les modes).
+//  Ces chaînes sont imprimées avec la vorgeschichte qu'elles portent (fiche
+//  par fiche : zustand, signatures, PDF, umlauf…), archivées par la même
+//  porte, une photo, une trace Verlauf par fiche (grund GRUND_VORGESCHICHTE),
+//  retour par --wiederherstellen. Les chaînes mailées sont imprimées gardées.
+//
 //  USAGE
 //    node scripts/daten/ln-alt-entwuerfe-archivieren.mjs --welt=prod                                   (essai à blanc)
 //    node scripts/daten/ln-alt-entwuerfe-archivieren.mjs --welt=prod --akteur=<uuid> --anwenden
 //    node scripts/daten/ln-alt-entwuerfe-archivieren.mjs --welt=prod --wiederherstellen=<ts> [--akteur=<uuid> --anwenden]
+//    node scripts/daten/ln-alt-entwuerfe-archivieren.mjs --welt=prod --auch-mit-vorgeschichte [--akteur=<uuid> --anwenden]
 //    --alle : liste aussi, une par une, les fiches LNW hors « Entwurf / zu ergänzen » (sinon : un compte par zustand).
 //  Codes : 0 plan imprimé / écrit / rien à faire ; 1 le monde a bougé ou une
 //  écriture a échoué ; 2 arguments, accès ou données en cause, rien n'est touché.
@@ -67,8 +82,13 @@ export const KEY = "state:dokumente";
 /** « avant la règle » : avant le 12.11.2026 à 00:00, heure de Berlin (CET, UTC+1). */
 export const STICHTAG_ISO = "2026-11-11T23:00:00.000Z";
 export const GRUND = "Alter LN-Entwurf, automatisch vorbereitet vor der Regel vom 12.11.2026 (LN nur auf Wunsch) — nie versandt, nie unterschrieben";
+export const GRUND_VORGESCHICHTE = "Alter LN-Entwurf (Kopf der Kette) vor der Regel vom 12.11.2026 — Kette mit Vorgeschichte (frühere Version versandt/unterschrieben/im Umlauf/PDF) archiviert: außerhalb der 4 Offenbach-Projekte gilt der Papier-LN";
 export const VON = "Werkzeug · ln-alt-entwuerfe-archivieren";
+/** Les 4 têtes LN Büro Offenbach : jamais touchées, dans aucun mode (en plus de la garde lnProjekt). */
+export const NIE_ANFASSEN = Object.freeze(["dok-mgydzpqrng", "dok-1yzd3a1ld2b", "dok-1flhmedrbt3", "dok-s4kkdf6vj6"]);
 const OFFEN = Object.freeze([Z_ENTWURF, Z_ZU_ERGAENZEN]);
+/** Les pièces qu'une fiche porte : l'archivage doit les garder telles quelles (sinon la chaîne est gardée). */
+const BELEGE = Object.freeze(["unterschriften", "rueckgabe", "ausgabe", "umlauf", "eingang", "verteilt", "rueckmeldung", "sammelverantwortlicher", "entscheidungen", "lnProjekt", "lnNummer", "folgeVon", "wurzel", "vorgaenger", "version", "vorlage", "baustelle", "zeitraum", "erstelltAm"]);
 const SCHON_UNTERWEGS = Object.freeze([Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT]);
 
 const txt = (v) => (v == null ? "" : String(v).trim());
@@ -76,57 +96,99 @@ const istObj = (o) => o !== null && typeof o === "object" && !Array.isArray(o);
 const stabil = (v) => (Array.isArray(v) ? v.map(stabil) : istObj(v) ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, stabil(v[k])])) : v);
 /** Même contenu, quel que soit l'ordre des clés (jsonb range les clés à sa façon). */
 export const gleich = (a, b) => JSON.stringify(stabil(a)) === JSON.stringify(stabil(b));
+/** `neu` garde-t-il TOUT ce que `alt` dit ? (le modèle peut ajouter des clés à null, jamais en perdre ni en changer) */
+const enthalten = (a, n) => {
+  if (Array.isArray(a)) return Array.isArray(n) && n.length === a.length && a.every((x, i) => enthalten(x, n[i]));
+  if (istObj(a)) return istObj(n) && Object.keys(a).every((k) => a[k] == null || enthalten(a[k], n[k]));
+  return a === n;
+};
 const voll = (o) => (Array.isArray(o) ? o.length > 0 : istObj(o) ? Object.keys(o).length > 0 : !!txt(o));
 
-/** PUR : les raisons pour lesquelles UNE fiche n'est pas un vieux brouillon archivable ([] = archivable). */
-export function gruende(d, { mailIds = new Set(), abweichend = new Set(), doppelt = new Set() } = {}) {
-  const r = [];
-  if (!d || typeof d !== "object") return ["fiche illisible"];
+/** PUR : les constats sur UNE fiche, chacun { t, hist } : hist = vorgeschichte (passé de la chaîne,
+ *  levé par --auch-mit-vorgeschichte), sinon garde dure (jamais levée). */
+export function befunde(d, { mailIds = new Set(), abweichend = new Set(), doppelt = new Set() } = {}) {
+  const r = [], hist = [];
+  if (!d || typeof d !== "object") return [{ t: "fiche illisible", hist: false }];
+  const H = (t) => hist.push(t);
+  const nie = [d.id, d.wurzel, d.vorgaenger, d.folgeVon].map(txt).filter((x) => NIE_ANFASSEN.includes(x));
+  if (nie.length) r.push(`LN Büro Offenbach (liste fixe : ${[...new Set(nie)].join(", ")}) — jamais touché`);
   if (!txt(d.vorlage).startsWith("LNW-")) r.push(`vorlage ${txt(d.vorlage) || "—"} (pas LNW-*)`);
-  if (!OFFEN.includes(d.zustand)) r.push(`zustand « ${d.zustand ?? "—"} »`);
+  if (!OFFEN.includes(d.zustand)) H(`zustand « ${d.zustand ?? "—"} »`);
   if (txt(d.lnProjekt)) r.push(`LN Büro (lnProjekt ${txt(d.lnProjekt)}) — préparé par la règle Offenbach, gardé`);
   if (txt(d.lnNummer)) r.push(`numéro LN ${txt(d.lnNummer)} attribué`);
   const t = Date.parse(txt(d.erstelltAm));
   if (!txt(d.erstelltAm) || Number.isNaN(t)) r.push("erstelltAm absent ou illisible — naissance non datée");
   else if (t >= Date.parse(STICHTAG_ISO)) r.push(`né le ${txt(d.erstelltAm)} (le 12.11.2026 ou après : la règle s'appliquait)`);
-  if (txt(d.folgeVon)) r.push(`Folge-LN (folgeVon ${txt(d.folgeVon)})`);
-  if (Array.isArray(d.unterschriften) && d.unterschriften.length) r.push(`${d.unterschriften.length} signature(s)`);
-  if (voll(d.eingang)) r.push("eingang (pièce reçue)");
-  if (voll(d.rueckgabe)) r.push("rueckgabe (retour déposé)");
-  if (Array.isArray(d.umlauf) && d.umlauf.length) r.push(`umlauf (${d.umlauf.length} fait(s) de circulation)`);
-  if (voll(d.verteilt)) r.push("verteilt (version partie)");
-  if (voll(d.rueckmeldung)) r.push("rueckmeldung (retour au manager)");
-  if (voll(d.sammelverantwortlicher)) r.push("confié à une personne (sammelverantwortlicher)");
-  if (voll(d.ausgabe)) r.push("ausgabe (PDF tiré)");
-  if (Array.isArray(d.entscheidungen) && d.entscheidungen.length) r.push(`${d.entscheidungen.length} décision(s)`);
+  if (txt(d.folgeVon)) H(`Folge-LN (folgeVon ${txt(d.folgeVon)})`);
+  if (Array.isArray(d.unterschriften) && d.unterschriften.length) H(`${d.unterschriften.length} signature(s)`);
+  if (voll(d.eingang)) H("eingang (pièce reçue)");
+  if (voll(d.rueckgabe)) H("rueckgabe (retour déposé)");
+  if (Array.isArray(d.umlauf) && d.umlauf.length) H(`umlauf (${d.umlauf.length} fait(s) de circulation)`);
+  if (voll(d.verteilt)) H("verteilt (version partie)");
+  if (voll(d.rueckmeldung)) H("rueckmeldung (retour au manager)");
+  if (voll(d.sammelverantwortlicher)) H("confié à une personne (sammelverantwortlicher)");
+  if (voll(d.ausgabe)) H("ausgabe (PDF tiré)");
+  if (Array.isArray(d.entscheidungen) && d.entscheidungen.length) H(`${d.entscheidungen.length} décision(s)`);
   const unterwegs = [...new Set((Array.isArray(d.verlauf) ? d.verlauf : []).map((s) => s && s.nach).filter((n) => SCHON_UNTERWEGS.includes(n)))];
-  if (unterwegs.length) r.push(`verlauf : déjà passé par ${unterwegs.map((n) => `« ${n} »`).join(", ")}`);
+  if (unterwegs.length) H(`verlauf : déjà passé par ${unterwegs.map((n) => `« ${n} »`).join(", ")}`);
   if (mailIds.has(txt(d.id))) r.push("parti par mail (ln_mail_versand_ln)");
   if (abweichend.has(txt(d.id))) r.push("le texte de la clé et la ligne kv_zeilen divergent — rien n'est deviné");
   if (doppelt.has(txt(d.id))) r.push("id présent plusieurs fois dans la clé");
+  // les gardes dures d'abord, puis la vorgeschichte
+  return [...r.map((t) => ({ t, hist: false })), ...hist.map((t) => ({ t, hist: true }))];
+}
+
+/** PUR : les raisons pour lesquelles UNE fiche n'est pas un vieux brouillon archivable ([] = archivable). */
+export function gruende(d, ctx = {}) { return befunde(d, ctx).map((b) => b.t); }
+
+const versionVon = (d) => (Number(d && d.version) > 0 ? Number(d.version) : 1);
+/** PUR (mode vorgeschichte) : la tête de chaque chaîne liée (wurzel) doit être « Entwurf » / « zu ergänzen ». */
+function koepfePruefen(alle, glieder) {
+  const r = [];
+  for (const w of new Set(glieder.map((g) => txt(g.wurzel || g.id)))) {
+    const kopf = alle.filter((x) => txt(x.wurzel || x.id) === w).sort((a, b) => versionVon(b) - versionVon(a) || String(b.erstelltAm || "").localeCompare(String(a.erstelltAm || "")))[0];
+    if (kopf && !OFFEN.includes(kopf.zustand)) r.push(`tête de la chaîne ${w} : ${txt(kopf.id)} v${versionVon(kopf)} « ${kopf.zustand ?? "—"} » (pas un brouillon)`);
+  }
   return r;
 }
 
 /** PUR : le plan sur les fiches LNW lues.
  *  { ketten: [{ glieder: [{alt, neu}] }], behalten: [{ kopf, glieder: [{dok, gruende}] }], uebrige: {zustand: n}, uebrigeListe: [dok] } */
-export function plan(lnw, { mailIds = new Set(), abweichend = new Set(), doppelt = new Set(), jetzt }) {
+export function plan(lnw, { mailIds = new Set(), abweichend = new Set(), doppelt = new Set(), jetzt, mitVorgeschichte = false }) {
   const alle = (Array.isArray(lnw) ? lnw : []).filter((d) => d && typeof d === "object" && txt(d.id));
   const gesehen = new Set(), ketten = [], behalten = [], uebrige = {}, uebrigeListe = [];
   const ctx = { mailIds, abweichend, doppelt };
   for (const d of alle) {
-    if (!OFFEN.includes(d.zustand)) { if (d.zustand !== Z_ARCHIVIERT) { uebrige[d.zustand ?? "—"] = (uebrige[d.zustand ?? "—"] || 0) + 1; uebrigeListe.push(d); } continue; }
+    if (!OFFEN.includes(d.zustand)) continue;
     if (gesehen.has(txt(d.id))) continue;
     const glieder = [d, ...ganzeKette(alle, d)].filter((x, i, a) => a.findIndex((y) => txt(y.id) === txt(x.id)) === i);
     for (const g of glieder) gesehen.add(txt(g.id));
-    const urteil = glieder.map((g) => ({ dok: g, gruende: gruende(g, ctx) }));
-    if (urteil.some((u) => u.gruende.length)) { behalten.push({ kopf: d, glieder: urteil }); continue; }
-    const paare = [];
-    for (const g of glieder) {
-      const z = zustandSetzen(g, Z_ARCHIVIERT, { jetzt, von: VON, grund: GRUND });
-      if (z.refus) { paare.length = 0; behalten.push({ kopf: d, glieder: [{ dok: g, gruende: [`la transition vers « archiviert » est refusée par le modèle (${z.refus.code || JSON.stringify(z.refus)})`] }] }); break; }
-      paare.push({ alt: g, neu: z.dokument });
+    const roh = glieder.map((g) => ({ dok: g, befunde: befunde(g, ctx) }));
+    const mitHist = roh.some((u) => u.befunde.some((b) => b.hist));
+    const urteil = roh.map((u) => ({ dok: u.dok, gruende: u.befunde.filter((b) => !(mitVorgeschichte && b.hist)).map((b) => b.t) }));
+    if (mitVorgeschichte && mitHist) {
+      const k = koepfePruefen(alle, glieder);
+      if (k.length) urteil[0].gruende.push(...k);
     }
-    if (paare.length) ketten.push({ glieder: paare });
+    if (urteil.some((u) => u.gruende.length)) {
+      if (mitVorgeschichte) for (const [i, u] of urteil.entries()) if (!u.gruende.length && roh[i].befunde.length) u.gruende.push(...roh[i].befunde.map((b) => b.t));
+      behalten.push({ kopf: d, glieder: urteil }); continue;
+    }
+    const grund = mitHist ? GRUND_VORGESCHICHTE : GRUND;
+    const paare = [];
+    for (const [i, g] of glieder.entries()) {
+      const z = zustandSetzen(g, Z_ARCHIVIERT, { jetzt, von: VON, grund });
+      if (z.refus) { paare.length = 0; behalten.push({ kopf: d, glieder: [{ dok: g, gruende: [`la transition vers « archiviert » est refusée par le modèle (${z.refus.code || JSON.stringify(z.refus)})`] }] }); break; }
+      const verloren = BELEGE.filter((k) => voll(g[k]) && !enthalten(g[k], z.dokument[k]));
+      if (verloren.length) { paare.length = 0; behalten.push({ kopf: d, glieder: [{ dok: g, gruende: [`le modèle réécrirait ${verloren.join(", ")} en archivant (pièce non conforme) — rien n'est deviné`] }] }); break; }
+      paare.push({ alt: g, neu: z.dokument, grund, historie: roh[i].befunde.filter((b) => b.hist).map((b) => b.t) });
+    }
+    if (paare.length) ketten.push({ glieder: paare, vorgeschichte: mitHist });
+  }
+  const archiviert = new Set(ketten.flatMap((k) => k.glieder.map((g) => txt(g.alt.id))));
+  for (const d of alle) {
+    if (OFFEN.includes(d.zustand) || d.zustand === Z_ARCHIVIERT || archiviert.has(txt(d.id))) continue;
+    uebrige[d.zustand ?? "—"] = (uebrige[d.zustand ?? "—"] || 0) + 1; uebrigeListe.push(d);
   }
   return { ketten, behalten, uebrige, uebrigeListe };
 }
@@ -241,13 +303,21 @@ export async function main(argv, { sql = null, jetzt = () => new Date() } = {}) 
 
   //  ① LE MONDE, lu (read only).
   const welt = await lnwLesen(p);
-  const pl = plan(welt.fiches, { mailIds: welt.mailIds, abweichend: welt.abweichend, doppelt: welt.doppelt, jetzt: jetztIso });
+  const mitVorgeschichte = e.hatFlag("auch-mit-vorgeschichte");
+  const pl = plan(welt.fiches, { mailIds: welt.mailIds, abweichend: welt.abweichend, doppelt: welt.doppelt, jetzt: jetztIso, mitVorgeschichte });
   const n = pl.ketten.reduce((s, k) => s + k.glieder.length, 0);
 
   console.log(`\nMONDE « ${e.weltKurz} » : ${KEY} version ${welt.version}, ${welt.fiches.length} fiche(s) LNW${welt.veraltet ? " (texte déclaré en retard : la ligne kv_zeilen fait foi)" : ""}`);
   console.log(`  tri : LNW-* · « Entwurf » / « zu ergänzen » · sans lnProjekt · né avant ${STICHTAG_ISO} (12.11.2026 00:00 Berlin) · jamais parti, signé, rendu, confié, tiré ni mailé`);
+  if (mitVorgeschichte) console.log(`  MODE --auch-mit-vorgeschichte : EN PLUS, chaînes ENTIÈRES dont la tête est « Entwurf » / « zu ergänzen » même si une version a été envoyée, signée, rendue, en circulation ou tirée — jamais avec lnProjekt / lnNummer, jamais née le 12.11 (Berlin) ou après, jamais mailée, jamais les 4 Offenbach (${NIE_ANFASSEN.join(", ")})`);
   console.log(`\n  À ARCHIVER : ${pl.ketten.length} chaîne(s), ${n} fiche(s)`);
-  for (const k of pl.ketten) for (const [i, g] of k.glieder.entries()) console.log(`  ${i ? "    └" : "  +"} ${zeile(g.alt)}`);
+  for (const k of pl.ketten) {
+    if (k.vorgeschichte) console.log("    [avec vorgeschichte]");
+    for (const [i, g] of k.glieder.entries()) {
+      console.log(`  ${i ? "    └" : "  +"} ${zeile(g.alt)}`);
+      if (g.historie && g.historie.length) console.log(`          vorgeschichte : ${g.historie.join(" ; ")}`);
+    }
+  }
   console.log(`\n  GARDÉS (Entwurf / zu ergänzen, au moins une raison) : ${pl.behalten.length} chaîne(s)`);
   for (const b of pl.behalten) {
     console.log(`    = ${zeile(b.kopf)}`);
@@ -265,11 +335,11 @@ export async function main(argv, { sql = null, jetzt = () => new Date() } = {}) 
   const paare = pl.ketten.flatMap((k) => k.glieder);
   const spuren = paare.map((g) => spurBauen({ werkzeug: WERKZEUG, domaene: "dateien", aktion: "ausgangsdokument_archiviert",
     ref: { typ: "dokument", id: g.neu.id, version: g.neu.version, vorlage: g.neu.vorlage, photo: photoKey },
-    details: { von: g.alt.zustand, grund: GRUND, version: g.alt.version, werkzeug: WERKZEUG }, grund: GRUND }));
+    details: { von: g.alt.zustand, grund: g.grund, version: g.alt.version, werkzeug: WERKZEUG, ...(g.historie.length ? { vorgeschichte: g.historie } : {}) }, grund: g.grund }));
   await spurProbe(p, akteur, spuren[0]);
   const datei = sicherungSchreiben(`LN-ALT-ENTWUERFE-SAUVEGARDE-${e.weltKurz}-${ts}.json`, { am: jetztIso, welt: e.weltKurz, key: KEY, version: welt.version, lnw: welt.fiches });
   console.log(`  sauvegarde fichier : ${datei}`);
-  await photoSchreiben(p, photoKey, { am: jetztIso, welt: e.weltKurz, werkzeug: WERKZEUG, key: KEY, version: welt.version, grund: GRUND,
+  await photoSchreiben(p, photoKey, { am: jetztIso, welt: e.weltKurz, werkzeug: WERKZEUG, key: KEY, version: welt.version, grund: pl.ketten.some((k) => k.vorgeschichte) ? `${GRUND} | ${GRUND_VORGESCHICHTE}` : GRUND, modus: mitVorgeschichte ? "auch-mit-vorgeschichte" : "normal",
     vorher: paare.map((g) => g.alt), nachher: paare.map((g) => g.neu) });
   await doAusfuehren(p, doBlock(akteur, [setzenBlock(welt.version, paare.map((g) => g.neu), "archiver")]));
 

@@ -30,7 +30,7 @@ import KATALOG from "../../ablaeufeV2_1216.gen.json";
 import { katalog1217Angereichert } from "../../katalog1217.js";
 import { dranLesen } from "../../ablaeufe.js";
 import { lesenSignale, BUERO } from "../../signale.js";
-import { kwGrenzen, kwVon, inKw } from "../kw.js";
+import { kwGrenzen, kwVon, inKw } from "../kw.js"; import { rechtOderListe1219 } from "../../../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : LEITUNG.includes) */
 import { linkVonSchirm, quellenStand, nurSelbst, bueroSicht, istAbwesenheitsAblauf, ABWESENHEIT_TITEL } from "../_innen.js";   // + C2-PATCH-NURSELBST (SICHT-MA-PLANSPIEL P1), sur l'aide commune (PLANSPIEL-2)
 import { SCHIRME as S_ANTR } from "../antraege.js";
 import { SCHIRME as S_BAU } from "../baustelle.js";
@@ -88,7 +88,7 @@ export function profilName(quellen, p) {
 /** Droit de lire l'intérieur du profil `ziel` pour le profil `betrachter`. */
 export function darfProfilInnen(betrachter, ziel) {
   const b = txt(betrachter), z = txt(ziel);
-  return !!b && !!z && (LEITUNG.includes(b) || b === z);
+  return !!b && !!z && (rechtOderListe1219("sonder.vollzugriff", b, LEITUNG) || b === z);
 }
 
 const schrittWer = (s) => [txt(s && s.profil), ...liste(s && s.auch).map(txt)].filter(Boolean);

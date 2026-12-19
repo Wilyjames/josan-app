@@ -19,7 +19,7 @@ existante, l'appel `{glossarDazu()}` est posé après le `</details>` du volet �
 - « Projektierung » pointait `zeit/vertraege.js#pruefeEngagement` (aucun code V2 ne porte ce sens) → le module Projektierung,
   `src/modules/projektierung/logic.js#planen` (du SiPla lu à la Projektierung : besoin et conditions).
 - « Netz / Abläufe / Ketten » pointait `zeit/vertraege.js#pruefeOperation` (une opération V2) → la Vernetzung,
-  `src/lib/vernetzung/stufe.js#stufeFuer` (le lecteur unique : Netz-Steuerung, Abläufe, Ketten).
+  `Vernetzung#stufeFuer` — le lecteur unique de la Vernetzung (`stufe.js`, Netz-Steuerung, Abläufe, Ketten), nommé sans chemin dans le code (banc stufe-v1) ; le banc résout le nom.
 - Un pointeur « src/… » vise un module hors V2 ; le banc `zeit.test.js` vérifie que l'export existe dans ce fichier.
 
 ## Valeurs par défaut posées

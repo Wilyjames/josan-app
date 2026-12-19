@@ -92,7 +92,7 @@ describe("R6 · ① clé AUS, pureté, un seul exécuteur", () => {
     expect(r.dateien.some((x) => /v2\/ausfuehrung|\.jsx$/.test(x))).toBe(false);
     expect(readFileSync(join(DIR, "index.js"), "utf8")).not.toMatch(/speicher/);   // moteur aktiviert inchangé
   });
-  it("aucun fichier de l'app (hors bancs) n'importe speicher.js, sauf l'écran du Lot E et sa clé (monté sous concept:v2_ausfuehrung_1218)", () => {
+  it("aucun fichier de l'app (hors bancs) n'importe speicher.js, sauf l'écran du Lot E et sa clé (monté sous concept:v2_ausfuehrung_1218) et l'écran A2 (concept:v2_entscheidung_anlegen_1219)", () => {
     const SRC = new URL("../../../../", import.meta.url).pathname;
     const alle = (d) => readdirSync(d).flatMap((n) => {
       const p = join(d, n);
@@ -100,7 +100,9 @@ describe("R6 · ① clé AUS, pureté, un seul exécuteur", () => {
       return statSync(p).isDirectory() ? alle(p) : /\.(jsx?|mjs)$/.test(n) ? [p] : [];
     });
     expect(alle(SRC).filter((p) => /dossier\/speicher/.test(readFileSync(p, "utf8"))).map((p) => p.slice(SRC.length)).sort())
-      .toEqual(["modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx", "modules/v2/ansicht/ausfuehrung/schalter.js"]);
+      .toEqual(["modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx", "modules/v2/ansicht/ausfuehrung/schalter.js",
+        // A2 (19.12) : l'écran « Entscheidung anlegen », sa clé et son modèle pur (AUS : entscheidungDazu() null, banc entscheidung-anlegen-a2 ①)
+        "modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx", "modules/v2/ansicht/entscheidung/modell.js", "modules/v2/ansicht/entscheidung/schalter.js"]);
   });
 });
 

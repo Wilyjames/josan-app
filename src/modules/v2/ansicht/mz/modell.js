@@ -16,8 +16,8 @@
 //  Détail selon le rôle : la planification voit les raisons de personnel ; les autres métiers voient leurs raisons
 //  seulement. Jamais le motif privé d'une absence (filtré pour tous). La paie n'est pas lue ici (Lohn : rien).
 // ============================================================
-import { berlinTeile, schichtSegment, tagVon } from "../../kern/index.js"; import { fallLink } from "../warum/modell.js"; import { verbUndErgebnis, nullStatt0 } from "./audit104.js";   // V2-MZ Lot C·B : le lien du cas, pour le module
-import { meinZwillingStand } from "../../propagation/benachrichtigung.js";
+import { berlinTeile, schichtSegment, tagVon } from "../../kern/index.js"; import { fallLink } from "../warum/modell.js"; import { verbUndErgebnis, nullStatt0 } from "./audit104.js"; import { v2A53An } from "../../a53/schalter.js"; import { rueckgabeProtokoll, rueckgabeText } from "../../a53/rueckgabe.js";   // V2-MZ Lot C·B : le lien du cas, pour le module
+import { meinZwillingStand } from "../../propagation/benachrichtigung.js"; import { rechtOderListe1219 } from "../../../../lib/rollenRecht1219.js";   // fix:rollen_recht_1219 (AUS : VOLLER_BLICK.includes)
 import { passationAnlegen, rueckkehr } from "../../szenario/profile.js";
 import { eingabe as kopieEingabe, referenzVerdikte } from "../tranche172.js";
 
@@ -89,7 +89,7 @@ export const privatFrei = (g) => (PRIVAT.test(String(g)) ? "Abwesend · Grund ni
 /** Les raisons qu'un profil voit : toutes (sans motif privé) pour la planification ; sinon celles de son métier. */
 export function gruendeFuer(v, profil, schluessel = []) {
   const alle = liste(v && v.gruende).map(privatFrei);
-  if (VOLLER_BLICK.includes(profil)) return { gruende: alle, verborgen: 0 };
+  if (rechtOderListe1219("sonder.v2_gruende_alle_sehen", profil, VOLLER_BLICK)) return { gruende: alle, verborgen: 0 };
   const eigen = alle.filter((g) => schluessel.some((s) => g.includes(s)));
   return { gruende: eigen, verborgen: alle.length - eigen.length };
 }
@@ -148,7 +148,7 @@ function aufgabeBauen(v, r, profil, jetzt, fuer = null) {
     profil: r.profil, verb: ve.verb, was: r.was(v), ergebnis: ve.ergebnis,
     frist, fristText: frist != null ? `bis ${zeitpunktText(frist)}` : "Frist: nicht gemessen", restText: restText(frist, jetzt),
     ueberschritten: rest != null && rest < 0, dringend: rest != null && (rest < 0 || (rest <= DRINGEND_MIN && nm(v))),
-    unsicher: unsicherText(v), gruende, verborgen, quellen: { ...(v.quellen || {}) }, fuer, fallLink: fallLink(v), datum: v.datum || (frist != null ? tagVon(frist) : ""),   // Lot C·B : le cas et son jour, pour ouvrir le module en le gardant
+    unsicher: unsicherText(v), gruende, verborgen, quellen: { ...(v.quellen || {}) }, fuer, fallLink: fallLink(v, v2A53An() ? { frist, ergebnis: ve.ergebnis } : null), datum: v.datum || (frist != null ? tagVon(frist) : ""),   // Lot C·B : le cas et son jour, pour ouvrir le module en le gardant
   };
 }
 const ordnen = (a, b) => (b.dringend - a.dringend) || ((b.zustand === "nicht_moeglich") - (a.zustand === "nicht_moeglich"))
@@ -188,13 +188,13 @@ export function mzModell({ profile = [], verdikte = [], jetzt = null, vertretung
     const p = profilVonFunktion(x);
     const fuerTxt = txt(x.funktion) || (p ? PROFIL_NAME[p] : "Funktion");
     const auf = p && !meine.includes(p) ? vs.flatMap((v) => REGELN.filter((r) => r.profil === p && r.art === "handeln" && r.wenn(v)).map((r) => aufgabeBauen(v, r, p, jetzt, fuerTxt))) : [];
-    let rueck = null;
+    let rueck = null; const pk = v2A53An() && tagStart != null ? rueckgabeProtokoll(v0.entscheidungen, { beginn: tagStart, ende: tagStart + 24 * 60 }) : null;   // A53-3 §11 n° 28 (AUS : null, le protocole vide d'hier)
     if (tagStart != null) {
       const pass = passationAnlegen({ id: `vertretung:${txt(x.funktion_id)}:${x.datum}`, vonProfil: p || txt(x.funktion_id), anProfil: meine[0] || "ich", beginn: tagStart, ende: tagStart + 24 * 60,
         domaene: [p || txt(x.funktion_id)], rechte: [p || txt(x.funktion_id)],
-        dossiers: [...auf.map((a) => ({ id: a.verdiktId, uebertragbar: true, frist: a.frist })), { id: "lohn", uebertragbar: false, grund: "Lohn wird nie übertragen" }] });
-      const r = rueckkehr(pass, []);
-      rueck = { bis: zeitpunktText(pass.ende), offen: r.offen.length, ausgeschlossen: r.ausgeschlossen.map((a) => a.grund), text: `Rückgabe heute um 24 Uhr an ${fuerTxt}: ${r.offen.length} offen gehen mit, mit Zusammenfassung.` };
+        dossiers: [...auf.map((a) => ({ id: a.verdiktId, uebertragbar: true, frist: a.frist })), ...(pk ? pk.dossiers : []), { id: "lohn", uebertragbar: false, grund: "Lohn wird nie übertragen" }] });
+      const r = rueckkehr(pass, pk ? pk.protokoll : []);
+      rueck = { bis: zeitpunktText(pass.ende), offen: r.offen.length, ausgeschlossen: r.ausgeschlossen.map((a) => a.grund), text: pk ? rueckgabeText({ an: fuerTxt, lief: pk.lief, r }) : `Rückgabe heute um 24 Uhr an ${fuerTxt}: ${r.offen.length} offen gehen mit, mit Zusammenfassung.`, ...(pk ? { entscheidungen: pk.lief ? r.entscheidungen : null } : {}) };
     }
     return { key: `${txt(x.funktion_id)}:${x.datum}`, funktion: fuerTxt, profil: p, titular: txt(x.titular), dauer: x.datum === heute ? "heute" : txt(x.datum),
       umfang: p ? [...new Set(REGELN.filter((r) => r.profil === p && r.art === "handeln").map((r) => r.verb))] : [], aufgaben: auf.sort(ordnen), rueckgabe: rueck };
@@ -216,11 +216,11 @@ export function mzModell({ profile = [], verdikte = [], jetzt = null, vertretung
   const nurLohn = meine.length > 0 && meine.every((p) => p === "lohn");
   const n0 = nullStatt0({ gelesen, meine, geteilt: imBlick.length }); const leer = alleAufgaben.length ? null : n0.leer || {   // QUELLEN null-statt-0 (concept:v2_audit_10_4_1219 ; AUS : {})
     text: "Keine eigene Aufgabe offen",
-    umfang: nurLohn ? UMFANG.lohn : `Geprüft: ${vs.length} ${vs.length === 1 ? "Einsatz" : "Einsätze"} ${echt ? "dieser Woche" : "auf der Kopie"} für ${meine.map((p) => PROFIL_NAME[p] || p).join(" · ") || n0.profilText || "kein Profil"}.`,
+    umfang: nurLohn ? UMFANG.lohn : `Geprüft: ${vs.length} ${vs.length === 1 ? "Einsatz" : "Einsätze"} ${echt ? "dieser Woche" : "auf der Kopie"} für ${meine.map((p) => PROFIL_NAME[p] || (v2A53An() ? "dich" : p)).join(" · ") || n0.profilText || "kein Profil"}.`,
     geteilt: imBlick.length,
   };
   return {
-    profile: meine.map((p) => ({ id: p, name: PROFIL_NAME[p] || p })), echt: !!echt, satz: stand.text, eigene: alleAufgaben.length,
+    profile: meine.map((p) => ({ id: p, name: PROFIL_NAME[p] || (v2A53An() ? "Du" : p) })),   /* A53-5 : un profil hors bureau (Mitarbeiter) n'affiche jamais son identifiant (AUS : l'identifiant d'hier) */ echt: !!echt, satz: stand.text, eigene: alleAufgaben.length,
     prioritaer, weitere, vertretungen, michVertreten, imBlick, leer, unvollstaendig, kopie: !echt, schreibt: false, ...(n0.eigeneText ? { eigeneText: n0.eigeneText } : {}),
   };
 }

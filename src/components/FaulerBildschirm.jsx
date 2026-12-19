@@ -213,4 +213,4 @@ export function faul(lade, { still = false } = {}) {   // audit2 F2 : `still` �
   return F;
 }
 
-export default faul;
+export default faul; import { appTorSetzen } from "../modules/v2/kern/appTor.js"; appTorSetzen({ faul });   // A61 (QUELLEN) : déposé pour la V2 (kern/appFaul.js), qui n'importe plus ce fichier

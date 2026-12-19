@@ -960,3 +960,157 @@ Réécritures **voulues** (relues, en exception) :
   - Le banc compare toujours tout le catalogue entre A et B : la garde n'est pas touchée, et le réglage vide reste exigé.
 - **Constaté** sur la tête de FUSION c6e8ce7736 : sans la ligne, « même catalogue » rouge (reproduit) ; avec elle, **3/3 en UTC et en Berlin**.
 - Sur ma branche seule, ce banc reste rouge pour la raison d'avant (600400 ; FUSION l'a réglée par sa propre ligne 600400). Il n'est vert qu'avec la ligne de FUSION.
+
+## Q7ah — V394 (z1/v394-verlauf-1213 : 48482a6821, 7fe8ba7ded, e1afaf9ca6 ; clé zwilling:verlauf_ehrlich_1213) : UNE PRESCRIPTION
+
+- **App.jsx** (`src/legacy/App.jsx` ; `src/App.jsx` n'existe pas) :
+  - **22520 lignes avant et après** : aucune ligne ajoutée ni retirée.
+  - Mais ce sont **5 lignes modifiées, pas 1** : l'import kraftstoff, `fuelPrognoseEhrlich(fuelPrognose(…))`, l'indice « Noch keine berechnete Woche », la puce « Anomalie » (`anomalieBasisReicht`) et l'indice Material (`vs.verlauf`).
+  - Chacune est **nécessaire** : la logique de ces trois écrans vit dans App.jsx, et c'est le seul point d'appel.
+  - Clé coupée, `fuelPrognoseEhrlich` rend l'objet tel quel, `anomalieBasisReicht` rend `true`, et `vs.verlauf` est absent : rendu d'hier.
+- **Paie** : aucun fichier de paie (ni lohn*, ni AbwesenheitenView, ni `supabase/`). Kraftstoff, Material, Projekte, Wirtschaft et Netz : prévisions seulement, aucun calcul de paie.
+- **Interface** : aucun `<select>`, aucun `<input type="date">`, aucun `px` ni `#000` ajouté (le seul `marginTop:8` est celui d'hier, gardé sur la branche AUS). Textes en allemand. La fiche `docs/schalter/zwilling-verlauf-ehrlich-1213.md` est présente.
+- **Derrière la clé** : chaque nouveauté est gardée par `verlaufEhrlichAn()` / `schalterAn(...)`. `bestandslage` : la boucle d'hier est intacte clé coupée (`add` pour chaque article). `rejeuErgebnis` et l'`ergebnis` envoyé ne changent pas.
+- **Bancs** (6 bancs V394 + 44 voisins), en UTC et en Berlin : 399/404.
+  - `q1-kapitel-1-1213` (#12) et `f2b-leitstand-1213` (index des fiches) sont **rouges aussi sur la base** (48482a6821~1) : pas V394.
+    - V394 ajoute seulement `zwilling:verlauf_ehrlich_1213` à l'index de f2b, qui manque déjà `bilanz_gemessen` et `plan_wirkung` : registre à tenir à la fusion.
+  - **`schritt-steuerung-1204-aus` : 3 rouges dus à V394** (vert sur la base). Clé coupée, le rendu serveur de NetzSteuerung (cas `offenSchutz`) diffère d'hier **seulement par les identifiants `useId`** (`_R_17d_` → `_R_17l_`, `_R_27d_` → `_R_27l_`). Le balisage est identique une fois ces ids normalisés.
+    - Cause : la case `{verlauf && !gesperrt ? <VerlaufAbdeckung …/> : null}`, même nulle, prend une place d'enfant **avant** NetzSchutzEinstufung et NetzSchutzListe dans `<div id={listeId}>`. Elle décale leur chemin d'arbre, donc leurs `useId`.
+- **PRESCRIPTION** (au titulaire de V394) : placer cette case en **dernier enfant** de `<div id={listeId}>` dans `NetzSteuerung.jsx`, comme le fait déjà la règle r3 (P2) « dernier enfant — rien d'autre ne bouge ». Le banc AUS redevient alors vert, à l'octet, **sans le toucher**.
+  - NetzRegelTest : ses bancs AUS (`zwilling-rejeu-global-1204-aus`…) sont verts. Rien à faire, ou la même règle par prudence.
+- **Verdict** : CONFORME sur l'App.jsx (nombre de lignes), la paie, l'interface et la clé, **sauf** la prescription NetzSteuerung (AUS « à l'octet »). Après la correction, rejouer `schritt-steuerung-1204-aus` en UTC et en Berlin.
+
+## Q7ai — delta de FUSION 2888d602fc → eed1d773d2 : CONFORME ; une revue (behinderungKandidaten) ; trois fichiers q7 alignés
+
+- **Migrations du delta** :
+  - **661000** (INV, en place, non posée) : `n3_ereignis_starts_lesen` est **resserrée**. Clé `netz:qv_vorschlaege_1203` AN, l'Einsatzleitung ne voit que les départs des Abläufe de ses fonctions (règle de `tagesbericht_netz_vorschlaege_lesen`) ; la Leitung voit tout. Clé AUS : comme hier. La clé n'est pas interdite.
+  - **Inverses de 661000 et 730000** : une garde md5 refuse d'écraser un corps redéfini plus tard (730700). L'inverse de 730000 est **fidèle** (corps de 661000 avec `n3_ereignis_start`). Rien d'effacé.
+- **eed1d773d2 + mes q7**, en UTC et en Berlin : generalprobe n5, `reseau-n1-kanaele-konto-inaktiv`, `w4-reihenfolge-31-32`, q7c, Q7t-2 et q7w, **47/47**.
+- **Bancs des deux migrations touchées** (9 fichiers) : 109/110. Seul rouge : `hotfix-profil-1213-transversal` ①, « fichier client NEUF qui lit `droles` » → `src/modules/projekte/behinderungKandidaten.js` (4de4f307fe, passe ÉCRANS N2).
+  - **Revue** : `bautagebuchDarf` lit `drole + droles` du compte pour **prédire côté client** si le serveur ouvrira `bautagebuch_liste` (`baustellen.write` sur l'union des profils, la règle même du serveur). Le but est de ne pas appeler pour un 403.
+  - Elle ne distribue rien. Le serveur reste juge, et une prédiction fausse ne peut que cacher, jamais ouvrir. **Étroite et justifiée** : à entrer dans l'instantané du banc de HF2, avec ce motif (décision Z1).
+- **Fichiers q7 alignés sur la refonte de FUSION** :
+  - `_q7-migaudit.js` et `q7b-migrationen` sont repris de FUSION : `SANTE_MOTIVEE` y devient la liste unique de Q7b et Q7c, et q7b reçoit la clé de MESURE.
+  - `q7c-branches` importe cette liste. Les 5 entrées sont identiques à la liste locale retirée.
+  - Ma branche : dossier q7 **95/95** en UTC et en Berlin. Sur eed1d773d2 avec ces fichiers : q7b et q7c **33/33**.
+  - FUSION peut désormais prendre mes trois fichiers tels quels (sur-ensemble de sa version).
+
+## Q7aj — V394 : prescription faite (9244e8294d) ; exception behinderungKandidaten accordée (Z1)
+
+- **9244e8294d** : la case `VerlaufAbdeckung` passe en **dernier enfant** de `<div id={listeId}>` (vérifié dans le diff : retirée après l'indice, posée juste avant `</div>`). Rien d'autre ne change. App.jsx : toujours 22520 lignes.
+- Bancs sur 9244e8294d : `schritt-steuerung-1204-aus` (banc **intact**), les 6 bancs V394 et les voisins NetzSteuerung/NetzRegelTest, 20 fichiers, **123/123 en UTC et en Berlin**.
+- **V394 : CONFORME.** À revérifier quand FUSION l'aura versée (passe de delta).
+- `behinderungKandidaten.js` : exception accordée par Z1, inscrite par FUSION dans l'instantané de `hotfix-profil-1213-transversal`, avec ce rapport (Q7ai) comme motif.
+
+## Q7ak — PASSE FINALE DE LA POSE 2 sur la tête de FUSION de93525e50 : CONFORME
+
+- **Présents et vérifiés** sur de93525e50 :
+  - 89ef32f351 (`zwilling_q1_konzept_an` en service_role seul) et 20261213750000 ;
+  - mes inverses 650300 et 696000 (prescriptions Q7ad) et l'inverse 696300 (garde S-KOMM-10) ;
+  - 731400 @457ef23f5c (falsification fermée) et V394 9244e8294d (App.jsx : 22520 lignes ; 5 lignes déclarées dans `docs/tagesbericht/V394-APP-PATCH.md`, celles de Q7ah) ;
+  - l'exception `behinderungKandidaten.js` inscrite dans `hotfix-profil-1213-transversal` avec le motif de Q7ai ;
+  - mes 5 fichiers q7 identiques à l'octet (`_q7-migaudit`, q7b, q7c, Q7t-2, q7w).
+- **Bancs** : tout le dossier q7, generalprobe n5, `reseau-n1-kanaele-konto-inaktiv`, `w4-reihenfolge-31-32`, `hotfix-profil-1213-transversal`, `schritt-steuerung-1204-aus`, vertretung, perf-timeouts, `waechter-tick-schnell`, `12-krank-ausfall`, les 6 bancs V394 et `modul-verhalten-f5b-app`.
+  - **27 fichiers, 266/266 en UTC et 266/266 en Europe/Berlin.**
+- **Verdict de sécurité de la pose 2 (de93525e50) : CONFORME. Aucun trou ouvert, aucune garde affaiblie, aucun inverse qui efface ou qui rend un corps infidèle.**
+- Suite : la pose 3 (z1/pose3-1213 : nouvelle migration L7 pour `q2_frist_rejeu`, R214, puis E8 et A5), à auditer à réception du sha.
+
+## Q7al — POSE 3 sur la tête de FUSION 1b1282759e (avance rapide depuis ff39579eb3) : CONFORME
+
+- **ff39579eb3 (pose 2 figée)** : de93525e50 plus un banc. `zwilling_echtzeit_lesen` (730500) est identique à Q7q : `for select to authenticated`, broadcast, topic `zwilling`, `auth.uid()` non nul, aucune policy d'écriture, émetteur `{}` retiré aux clients. Confirmé à Z1.
+- **L7 — 20261213760000_l7_frist_rejeu** : **conforme**.
+  - 731200 est identique à l'octet à de93525e50 (posée avec la pose 2, non réécrite).
+  - La migration neuve re-pose les deux fonctions de 731200 depuis leur **dernier corps** (éléments `#2` de HF3 compris ; Q7t-2 vert). SECURITY DEFINER, search_path vide, mêmes REVOKE et GRANT.
+  - `vorschuss_2t` (clé neuve `zwilling:grenzen_l7_1213`) passe par la porte de lecture de MESURE (`zwilling_messung_kv`). Elle exige garde du Regler, Q2, messung AN et **Träger de chefin ou de lohn**.
+  - Champs lus : `typ`, `status`, `createdAt`, `entschiedenAm`, `updatedAt`, `deletedAt`. **Jamais le montant ni la personne** : trois nombres en sortie, aucune donnée de paie individuelle.
+  - L'inverse rend les corps de 731200 et n'efface rien.
+- **A5 — 20261213775000_zwilling_stufe5** : **conforme**.
+  - 2 tables neuves avec RLS, tout retiré aux clients (accès par RPC seulement), classées `system` dans `tabellen_klassen`.
+  - Fonctions de lecture en service_role seul. `zwilling_stufe5_setzen` et `zwilling_autonomie_setzen` passent par `zwilling_regler_garde()`, Geschäftsführung seule (42501 sinon), clé `zwilling:stufe5_1213`.
+  - **La paie est exclue de Stufe 5** : `modul <> 'lohn'`, `domaene <> 'geld'`, et les ancres lohn et Abwesenheit plafonnées à 1 ou 2.
+  - `zwilling_autonomie_grenze` et `zwilling_autonomie_setzen` partent de leur dernier corps (Q7t-2 vert).
+  - `ETAT-CIBLE` (107ff5e248) : clé `null` en prod et en staging (AUS).
+- **Bancs d'horloge** (d07af83ca1, 1b1282759e) : horloge figée (`clock.install`, `setSystemTime`), jour de Berlin, horizon du monde daté (J+20 → J+7).
+  - Dans parcours-076, une assertion reçoit l'**année de début** d'une semaine à cheval (« 28.12-03.01.27 ») : bornes exactes, **pas d'affaiblissement**.
+  - 4c31f6b667 : un témoin de plus (integration-ue-spalte), plus strict.
+- **q7c étendu** : `ZWEIGE` couvre 76xxxx et 77xxxx (jamais 72xxxx FIX ni 75xxxx t6), et les clés `zwilling:grenzen_l7_1213` et `zwilling:stufe5_1213` sont allumées. 760000 et 775000 sont donc exécutées sur les 18 comptes.
+- **Bancs** sur 1b1282759e (+ q7c étendu) : dossier q7, generalprobe n5, n1-kanaele, w4-reihenfolge, vertretung, et tous les bancs modifiés ou liés à L7 et A5. **30 fichiers, 250/250 en UTC et en Berlin.**
+
+## Q7am — delta Nachtrag-Modell (1b1282759e → e67134a2f5) : CONFORME côté sécurité ; une remarque de forme
+
+- **Delta** : le merge dcda72b4dd (Nachtrag-Modell), fa0fbad628 (chaîne LAUF 4 + fichenIndex) et e67134a2f5 (mon q7c @b8b8332c4d).
+  - **Client seul** : aucun fichier `supabase/`, ni lohn*, ni AbwesenheitenView, ni App.jsx, ni KATALOG. Aucun banc modifié hors de mon q7c.
+  - Aucun appel serveur, stockage navigateur ou lecture de `droles` ajouté.
+  - Tout est sous la clé `projekte:nachtrag_premium_1213` (`nachtragPremiumAn`, fiche `docs/schalter/projekte-nachtrag-premium-1213.md`). Clé coupée, les styles d'hier sont gardés (les `4px solid` et `paddingLeft: 8` sont déplacés tels quels dans la branche AUS).
+- **Bancs** sur e67134a2f5 : q7c (mon fichier, 76/77xxxx), Q7t-2 et generalprobe n5, **32/32 en UTC et en Berlin**. Le catalogue serveur est inchangé depuis 1b1282759e (Q7al).
+- **Remarque de forme** (pas de sécurité ; règle d'interface de Z1) : `tracker.css` ajoute **19 `1px`**. Ce sont des filets de bordure et le motif standard « lecteur d'écran seul » (`width:1px;height:1px;clip`). À trancher par Z1 : jetons de ligne (`var(--linie…)` en épaisseur), ou exception admise pour les filets et le motif sr-only.
+- **Tranché par Z1 (14.12)** : la règle de la propriétaire est « pas de px sauf 1px ». Les 19 filets `1px` et le motif sr-only de `tracker.css` sont **conformes**, rien à changer. Delta Nachtrag-Modell : **CONFORME sans réserve**.
+
+## Q7an — DOK 20261214100000_projekt_dokumentation (dok/projektdoku-1214 @7896557828, base 311fd3d800) : CONFORME sur le fond ; UN écart (ETAT-CIBLE)
+
+- **Table** `projekt_dokumentation` : RLS, tout retiré à public, anon et authenticated, aucune policy : **RPC seulement**. Classe `betrieb` dans `tabellen_klassen`. Additif.
+- **Fonctions** : toutes SECURITY DEFINER avec search_path vide.
+  - Les aides (`_waechter`, `_an`, `_json`, `_pruefen`) sont retirées aux clients.
+  - Les 3 RPC (`lesen`, `speichern`, `unterschreiben`) sont accordées à authenticated, toutes derrière `projekt_doku_pruefen` : `auth.uid()`, clé `projekte:dokumentation_1214`, `hat_recht('projekte.select')`. Pour écrire et signer, en plus : `schreiben.projekte`, `schreiben.nachtrag`, `schreiben.plan` ou `baustellen.write`. Il n'y a pas de RPC « erzeugen » à part : la première `speichern` crée.
+- **Sonde 18 comptes** (q7Welt, clé AN) :
+  - lire et enregistrer : master, chefin, teamleiter, einsatzleiter, statistiker, projektmanager ;
+  - lire seulement : lohn, lnb, qm ;
+  - **42501 pour les 9 autres**, dont ma1, ma2 et le compte sans profil ;
+  - accès direct à la table : 42501 pour tous.
+- **Figé après signature, sans contournement** (déclencheur `projekt_doku_waechter`, BEFORE UPDATE OR DELETE). Sonde : une fois signé, la RPC refuse la réécriture (55006). Même le **superutilisateur** reçoit :
+  - `UPDATE inhalt` → 55006 ;
+  - `UPDATE unterschriften = '[]'` → 55006 ;
+  - `UPDATE zustand = 'gespeichert'` → 55006 ;
+  - `DELETE` → 42501.
+  - Les signatures ne font que s'ajouter (préfixe inchangé). Une version `unterschrieben` ne peut que passer à `ersetzt`, et une version `ersetzt` est immuable.
+  - Une correction crée une **nouvelle fassung** (`vorgaenger`) et l'ancienne reste.
+- **Une seule version vivante** par (projet, Baustelle, KW) : index unique partiel `where zustand <> 'ersetzt'`, plus un verrou `pg_advisory_xact_lock` et le CAS `p_id` (PT409). C'est la Baustelle, pas le Los, qui fait la clé, selon la fiche.
+- **Signatures jamais fabriquées par le serveur** : l'image PNG (data-URL contrôlée, 200 à 400000 caractères), le nom et la fonction viennent du client. Le serveur n'ajoute que l'heure et `von = auth.uid()`. Une zone ne se signe qu'une fois (PT409).
+- **Paie** : aucune table ni clé de paie lue. Le compte lohn ne fait que lire des documentations de projet.
+- **Inverse** : il ne fait que retirer les 3 RPC à authenticated. Aucune table, ligne, signature, garde ni classe n'est effacée.
+- **Bancs** (7896557828) : `projektdoku-1214-pglite`, vertretung et generalprobe n5, 44/44 en UTC et en Berlin.
+- **ÉCART** : `t12-etat-cible-pglite` est **rouge** (« ETAT-CIBLE.json couvre exactement chaque garde lue par une migration ») : il manque `read_from|projekte:dokumentation_1214`.
+  - **Prescription** (titulaire DOK) : ajouter l'entrée à `docs/schalter/ETAT-CIBLE.json` sur le modèle de 107ff5e248 (`prod: null`, `staging: null`, `valeur_ein: "an"`, fiche `docs/schalter/projekte-dokumentation-1214.md`, migration 20261214100000). Puis rejouer T12 en UTC et en Berlin.
+- **Durcissement facultatif** (pas un écart) : un `TRUNCATE` par service_role contournerait le déclencheur par ligne. Un déclencheur `before truncate … for each statement` qui lève fermerait aussi cette porte de serveur.
+
+## Q7ao — FUSION 1c91c885fe : 20261214110000_stufe5_cle_une_fois — migration CONFORME ; UN écart de banc (generalprobe)
+
+- **① `zwilling_stufe5_tx()`** : SECURITY DEFINER, search_path vide. Retirée à public, anon et authenticated, exécutable par service_role seul. C'est le motif de `zwilling_regler_tx` (620100) **ligne pour ligne**, sans le compteur de lectures : le tampon est statement_timestamp plus les écritures d'app_config de la transaction. Elle appelle `zwilling_stufe5_an()` inchangée et ne lit rien d'autre.
+- **② `zwilling_autonomie_grenze`** : `diff` contre le **dernier** corps (775000, lignes 165 à 178) : **une seule ligne** change (`stufe5_an()` devient `stufe5_tx()`). Mêmes REVOKE et GRANT (service_role). Le CASE donne toujours 1 pour lohn et 2 pour les règles de paie et d'absence **avant** l'appel au cache.
+- **Inverse** : `diff` contre 775000 : **identique à l'octet**, puis `drop function if exists` de ①, qui est neuve. Aucune donnée ni table touchée.
+- **Clé coupée** : même réponse (le cache renvoie ce que donne `stufe5_an()`). Aucune clé interdite. Paie : seul le littéral `'lohn'` déjà présent dans 775000.
+- **Cache forgé** (remarque, pas un écart) : n'importe quel rôle peut poser le GUC `josan.zwilling_stufe5`, mais seulement **dans la même instruction**. Ce n'est pas faisable par PostgREST, où une RPC est une instruction et où `set_config` n'est pas exposée. Et même ainsi :
+  - le seul appelant client, `zwilling_autonomie_setzen`, n'utilise la grenze que pour refuser `p_stufe > grenze` avec `p_stufe ≤ 4` : un « t » forgé (5 au lieu de 4) ne permet rien de plus ;
+  - le niveau 5 passe toujours par `stufe5_an()` non mise en cache.
+  - Même exposition que 620100.
+- **Bancs sur 1c91c885fe** (UTC et Berlin) : stufe5-1213, n1 eine-hand-einmal, T12, m02 (reconstruction et relevé), vertretung, q7t et w4 sont verts.
+- **ÉCART : `pose-generalprobe-pglite` est rouge dans les deux fuseaux, la suite ne se construit pas.** Le monde A (la prod d'avant le 13.12) écarte `NEU` = les fichiers `20261213*` non posés, mais rejoue `20261214110000`. Celui-ci appelle `zwilling_stufe5_schwelle` de 775000, qui est absente, d'où l'erreur `function public.zwilling_stufe5_schwelle(text) does not exist`.
+  - DOK 100000 passait parce qu'il ne dépend de rien du 13.12.
+  - **Prescription (FUSION)**, essayée en local et **11/11 verts en UTC et en Berlin** :
+    - `NEU = alle.filter((f) => (f.startsWith("20261213") || f.startsWith("20261214")) && !SCHON…)` ;
+    - même chose pour `NEU_B`.
+  - Le pas d'inverse (b) contrôle alors aussi 110000 et son inverse.
+- **q7c** : `ZWEIGE` reste limité au 13.12, c'est voulu. Les poses du 14.12 sont couvertes par q7t (dernier corps) et par la generalprobe une fois corrigée.
+
+## Q7ap — DOKFIX z1/dok-fix-1214 @512d848162 (base f9bebd570f) : les 3 corrections CONFORMES ; ⑦ n'est PAS affaibli ; un écart m02 (déjà là, je l'avais manqué au Q7an)
+
+- **(1) ETAT-CIBLE** : l'entrée `read_from|projekte:dokumentation_1214` (prod et staging null, valeur_ein `an`, fiche et migration justes) suit le modèle de 107ff5e248. **T12 est vert** en UTC et en Berlin.
+- **(2) Garde BEFORE TRUNCATE** :
+  - `projekt_doku_kein_truncate()` : plpgsql SECURITY DEFINER, search_path vide, lève 42501, retirée à public, anon et authenticated ;
+  - trigger `before truncate … for each statement` ;
+  - le banc ④ vérifie TRUNCATE → 42501 et les lignes gardées ; le banc ⑦ vérifie que le type de trigger porte TRUNCATE (32) et BEFORE (2) ;
+  - un `TRUNCATE … CASCADE` venu d'une table voisine déclenche aussi la garde.
+  - **Inverse** : il retire le trigger puis la fonction, rien d'autre (les lignes restent, ⑧). Au re-aller la garde revient (⑧).
+  - La migration est **corrigée en place**. C'est admissible **seulement parce que 20261214100000 n'est posée nulle part** (le commit le dit, je ne peux pas le vérifier sans accès). Si elle avait été posée, il faudrait un fichier neuf.
+- **(3) Assertion ⑦ : pas un affaiblissement.**
+  - L'ancienne règle « aucun "truncate" » devient deux choses :
+    - « aucun "truncate table" » sur le texte brut ;
+    - « aucun "truncate" » une fois retirés les commentaires `--`, `before truncate`, le nom de la garde et `(truncate verboten)`.
+  - Toute instruction TRUNCATE réelle (`truncate x`, `truncate only x`, `truncate table x`) reste attrapée. Les seuls morceaux enlevés sont des formes qui ne peuvent pas être une instruction TRUNCATE. L'obfuscation (`execute 'trunc'||'ate'`) passait déjà avant.
+  - En plus, la garde est vérifiée **par comportement** (42501, lignes intactes, trigger présent, type et moment), ce qui est plus fort qu'avant.
+  - Petit trou théorique : `--` à l'intérieur d'une chaîne cacherait le reste de la ligne. Le durcissement facultatif serait de ne retirer que les commentaires en début de ligne (`/^\s*--[^\n]*/gm`).
+- **Durées « Std. »** : `stundenText` de `tagesbericht/logic.js` (formateur d'affichage, pas de paie), seulement sur l'écran et le PDF DOK, derrière la clé. Ni App.jsx, ni lohn, ni clé interdite touchés.
+- **Bancs sur 512d848162** (UTC et Berlin) : DOK pglite, plan, schirm, T12, generalprobe, vertretung, q7t et m02-relevé sont verts.
+- **ÉCART (présent dès la base f9bebd570f, donc aussi au Q7an où je n'avais pas lancé m02)** : `m02-manifest-rekonstruktion` est **rouge** avec 55 écarts non rangés, tous de `projekt_dokumentation` / `projekt_doku_*` :
+  - 11 constraint, 19 spalte, 1 tabelle, 3 index, 2 trigger, 8 funktion, 8 koerper, 3 recht.
+  - **Prescription** : ranger ces 55 entrées sous `"20261214100000"` dans `supabase/baseline/manifest-abweichungen.json`, comme FUSION l'a fait pour 110000 (1c91c885fe). Puis rejouer m02 en UTC et en Berlin. À la fusion avec FUSION, garder les deux clés 20261214100000 et 20261214110000.

@@ -32,7 +32,7 @@ function vorsatz(rev) {
 function ohneLookbehindMuster(muster) {
   const { nicht, rest } = zerlegen(muster);
   if (!nicht.length) return String(muster);
-  return `${vorsatz(nicht.map((n) => [...n].reverse().join("")))}${rest}`;
+  return `(?<vor>${vorsatz(nicht.map((n) => [...n].reverse().join("")))})${rest}`;   // C2 19.12 (BESOIN lookbehind-gen 01) : préfixe en groupe NOMMÉ (pas un lookbehind) ; ficheSaeubern le vérifie par lib/vorErsatz.js sans le consommer (« ganz ohne Hebel. » ≠ « gan. »)
 }
 
 module.exports = { ohneLookbehindMuster };

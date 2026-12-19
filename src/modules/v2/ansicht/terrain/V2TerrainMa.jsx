@@ -13,9 +13,9 @@ import { useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../../i18n.js";
 import { isoDay } from "../../../../lib/dates.js";
 import { ausstehendeSchreibungen, aufSchreiben } from "../../../../lib/storage.js";
-import { useBestaetigung } from "../../../bestaetigung/hooks.js";
+// A59 (19.12) : bestaetigung/hooks.js n'est plus importé ici — useBestaetigung arrive de l'hôte (MaHeute), prop `bestaetigung`.
 import { maeClientAn } from "../../../bestaetigung/maeClient.js";
-import { alleSchichtenVon, selbstAntwortErlaubt } from "../../../bestaetigung/logic.js";
+// A59 : bestaetigung/logic.js non plus (sa chaîne atteint la paie) — alleSchichtenVon / selbstAntwortErlaubt : même prop.
 import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";
 import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { terrainAn } from "./schalter.js";
@@ -34,7 +34,7 @@ const IKON = {
   lokal: <><rect x="6" y="2.5" width="8" height="15" rx="1.8" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M10 6.5v4.5M8 9l2 2 2-2" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></>,
 };
 /** La porte du circuit de confirmation existant, injectée dans maEcht (pur, sans chaîne vers la paie). */
-const PORTE = Object.freeze({ alleSchichtenVon, selbstAntwortErlaubt });
+const OHNE_B = () => ({ statusVon: () => null, refresh: () => {} });   // A59 : sans porte de l'hôte, rien n'est lu (« nicht gelesen »), jamais un faux statut
 const ART_WORT = { geaendert: "Geändert", neue_version: "Neue Fassung", offen: "Antwort erwartet", uhrzeit: "Uhrzeit verschoben", lokal: "Wartet auf Senden" };
 const NETZ = <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 7.5a11 11 0 0 1 15 0M5 10.5a7 7 0 0 1 10 0M7.7 13.3a3 3 0 0 1 4.6 0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /><path d="M3 3l14 14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>;
 const OK = <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M6.5 10.3l2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>;
@@ -94,14 +94,14 @@ function MaKopie({ zeit, onPlan }) {
   return <TerrainMaKarte sicht={sicht} kopie onPlan={onPlan} />;
 }
 
-function MaEcht({ q, name, meId, zeit, onPlan, antraege }) {
+function MaEcht({ q, name, meId, zeit, onPlan, antraege, bestaetigung = null }) {
   const online = useOnline();
   const lokal = useAntwortWartet();
   const qc = useQueryClient();
   const weeks = (q && q.data && q.data.weeks) || null;
   const [w0, w1] = useMemo(() => wochenUmHeute(weeks, zeit), [weeks, zeit]);
   const opt = { maId: maeClientAn() ? (meId || null) : null };
-  const b0 = useBestaetigung(w0, name, opt), b1 = useBestaetigung(w1, name, opt);
+  const useB = (bestaetigung && typeof bestaetigung.useBestaetigung === "function" && bestaetigung.useBestaetigung) || OHNE_B; const b0 = useB(w0, name, opt), b1 = useB(w1, name, opt);   // A59 : la fonction de l'hôte, stable (même référence à chaque rendu)
   const zustand = (w) => (w ? qc.getQueryState(["bestaetigung", w.tag]) : null);
   const s0 = zustand(w0), s1 = zustand(w1);
   const gelesen = !!w0 && !!(s0 && s0.status === "success") && (!w1 || !!(s1 && s1.status === "success"));
@@ -109,7 +109,7 @@ function MaEcht({ q, name, meId, zeit, onPlan, antraege }) {
   const sicht = useMemo(() => datenWahl({
     fiktiv: () => maSicht({ schichten: maFiktiv(isoDay(zeit)), online, jetztMs: zeit.getTime() }),
     echt: () => maSicht({
-      schichten: ohneAbwesenheit([...schichtenAusWoche(w0, name, b0.statusVon, { ...opt, jetzt: zeit, porte: PORTE }), ...schichtenAusWoche(w1, name, b1.statusVon, { ...opt, jetzt: zeit, porte: PORTE })], { id: meId || null, name }, antraege),
+      schichten: ohneAbwesenheit([...schichtenAusWoche(w0, name, b0.statusVon, { ...opt, jetzt: zeit, porte: bestaetigung }), ...schichtenAusWoche(w1, name, b1.statusVon, { ...opt, jetzt: zeit, porte: bestaetigung })], { id: meId || null, name }, antraege),
       gelesen, online, lokal, standMs, jetztMs: zeit.getTime(),
     }),
   }).daten, [w0, w1, b0, b1, name, meId, antraege, gelesen, online, lokal, standMs, zeit]);   // RECETTE-AN 18.12 : `.daten`, comme MaKopie (l'enveloppe de datenWahl faisait planter Heute)   // eslint-disable-line react-hooks/exhaustive-deps
@@ -118,9 +118,9 @@ function MaEcht({ q, name, meId, zeit, onPlan, antraege }) {
 }
 
 /** Le contenu monté sous l'en-tête de Heute. */
-export function V2TerrainMa({ q, name = "", meId = "", zeit = new Date(), onPlan = null, antraege = null }) {
+export function V2TerrainMa({ q, name = "", meId = "", zeit = new Date(), onPlan = null, antraege = null, bestaetigung = null }) {
   const z = zeit instanceof Date && !isNaN(zeit) ? zeit : new Date();
-  return v2EchteDatenAn() ? <MaEcht q={q} name={name} meId={meId} zeit={z} onPlan={onPlan} antraege={antraege} /> : <MaKopie zeit={z} onPlan={onPlan} />;
+  return v2EchteDatenAn() ? <MaEcht q={q} name={name} meId={meId} zeit={z} onPlan={onPlan} antraege={antraege} bestaetigung={bestaetigung} /> : <MaKopie zeit={z} onPlan={onPlan} />;
 }
 
 /** Le relais de l'hôte (MaHeute.jsx, ligne `held` complétée). Clé AUS ou vue empruntée : `el` lui-même, inchangé. */

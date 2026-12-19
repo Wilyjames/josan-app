@@ -26,6 +26,7 @@
 //   « Ablauf öffnen » → onZiel(« ablauf:<id> »). Absent (clé AUS) : aucun bouton, rien ne change.
 // ============================================================
 import { innenCss } from "./stil.js";   import { objekteNichtGelesen, signaleNichtGelesen, laufendNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   export { sperrenNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   // fix:planspiel_null_1218 (AUS : null → comme avant)
+import { nichtGelesenAnzeige } from "../quelleWort.js";   // une clé de source → son mot allemand (19.12)
 
 export const INNEN_ANSICHT_SCHALTER = "planspiel:innen_ansicht_1218";
 export const INNEN_SCHLUESSEL = INNEN_ANSICHT_SCHALTER;
@@ -199,6 +200,8 @@ export function zielName(innen, id) {
   if (art === "profil") return `Profil ${DOMAENE_TEXT[id.slice(7)] || id.slice(7)}`;
   if (art === "innen") return `${DOMAENE_TEXT[id.slice(6)] || id.slice(6)} (Innen)`;
   if (art === "kunde" || art === "auftrag") return `${ART_TEXT[art]} ${id.slice(art.length + 1)}`;
+  // 19.12 (PLANSPIEL, captures) : un lien vers un Ablauf dit SON nom, lu dans les Abläufe du modèle — jamais « Ablauf » seul
+  if (art === "ablauf") { const a = (Array.isArray(innen.ablaeufe) ? innen.ablaeufe : []).find((x) => x && x.ablaufId === id.slice(7)); if (a && a.name) return umlautText(a.name); }
   return art ? label(ART_TEXT, art) : id;
 }
 
@@ -211,8 +214,8 @@ function Teil({ titel, anzahl, offen = true, kinder, leer, id }) {
   );
 }
 
-function LinkKnopf({ innen, nach, art, onZiel }) {
-  const name = zielName(innen, nach);
+function LinkKnopf({ innen, nach, art, onZiel, titel }) {
+  const name = typeof titel === "string" && titel.trim() ? umlautText(titel) : zielName(innen, nach);   // un lien peut porter le titre de sa cible
   if (typeof onZiel !== "function" || !zielDomaene(nach)) return <span className="pi-link" aria-disabled="true" title="Kein eigenes Inneres">{name}</span>;
   return (
     <button type="button" className="pi-link" onClick={() => onZiel(nach)} title={`${DOMAENE_TEXT[zielDomaene(nach)]} öffnen`} data-art={art}>
@@ -239,7 +242,7 @@ function ObjektKarte({ innen, o, onZiel, links: roh, treffer }) {
       )}
       {links.length > 0 && (
         <div className="pi-links">
-          {links.slice(0, LINKS_MAX).map((l, i) => <LinkKnopf key={`${l.nach}${l.art}${i}`} innen={innen} nach={l.nach} art={l.art} onZiel={onZiel} />)}
+          {links.slice(0, LINKS_MAX).map((l, i) => <LinkKnopf key={`${l.nach}${l.art}${i}`} innen={innen} nach={l.nach} art={l.art} titel={l.titel} onZiel={onZiel} />)}
           {links.length > LINKS_MAX && <span className="pi-k" style={{ alignSelf: "center" }}>+{zahlText(links.length - LINKS_MAX)} weitere</span>}
         </div>
       )}
@@ -254,7 +257,7 @@ function ObjektZeile({ innen, o, onZiel, links: roh, treffer }) {
       <span className="pi-t">{o.titel || o.anzeige || o.id || "Objekt"}</span>
       <Zustand z={o.zustand} text={o.zustandText} />
       {o.stand && o.stand !== NG && <span className="pi-k">{wertText("stand", o.stand)}</span>}
-      {links.slice(0, 3).map((l, i) => <LinkKnopf key={`${l.nach}${l.art}${i}`} innen={innen} nach={l.nach} art={l.art} onZiel={onZiel} />)}
+      {links.slice(0, 3).map((l, i) => <LinkKnopf key={`${l.nach}${l.art}${i}`} innen={innen} nach={l.nach} art={l.art} titel={l.titel} onZiel={onZiel} />)}
     </li>
   );
 }
@@ -368,6 +371,8 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
   const trefferZahl = tObj.size + tAbl.length + tSig.length + tGes.length;
   const filterAktiv = Boolean(filter && typeof filter === "object" && Object.keys(filter).length);
   const laufend = ablaeufe.filter((a) => istZahl(a.laufend) && a.laufend > 0);
+  // 19.12 : aucun Ablauf ne court PARCE QUE leur compte n'est pas lu → « nicht gelesen », jamais 0 pour une lecture tombée
+  const laufendNG = laufend.length === 0 && ablaeufe.some((a) => !istZahl(a.laufend)) ? NG : "";
   const ruhend = ablaeufe.filter((a) => !laufend.includes(a));
   const aktiv = signale.filter((x) => istZahl(x.anzahl) && x.anzahl > 0);
   const still = signale.filter((x) => !aktiv.includes(x));
@@ -410,7 +415,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
               {standZusatz != null && standZusatz !== false ? standZusatz : null}
               <div className="pi-zahlen">
                 {objekteListe && <div className="pi-zahl"><b>{objekteNichtGelesen(I, objekte) || zahlText(objekte.length)}</b><span>Objekte</span></div>}
-                <div className="pi-zahl"><b>{ablaufText || laufendNichtGelesen(I, laufend) || zahlText(laufend.length)}</b><span>Abläufe laufen</span></div>
+                <div className="pi-zahl"><b>{ablaufText || laufendNichtGelesen(I, laufend) || laufendNG || zahlText(laufend.length)}</b><span>Abläufe laufen</span></div>
                 <div className="pi-zahl"><b>{signaleNichtGelesen(I, signale) || (istZahl(signalSumme) ? zahlText(signalSumme) : signalText || NG)}</b><span>Signale</span></div>
                 <div className="pi-zahl"><b>{gestenText || zahlText(gesten.length)}</b><span>Gesten</span></div>
               </div>
@@ -474,7 +479,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
               <Mehr n={gesten.length} gezeigt={kappen(gesten, "gesten", alle).length} schluessel="gesten" onAlle={onAlle} /></>
             ) : null} />
 
-            {nicht.length > 0 && <div aria-label="Nicht gelesen">{nicht.map((n, i) => <p key={`${n.id}-${i}`} className="pi-nicht">{n.text || `${n.id}: ${NG}.`}</p>)}</div>}
+            {nicht.length > 0 && <div aria-label="Nicht gelesen">{nicht.map((n, i) => <p key={`${n.id}-${i}`} className="pi-nicht">{nichtGelesenAnzeige(n)}</p>)}</div>}
           </>
         )}
       </div>

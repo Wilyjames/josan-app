@@ -55,12 +55,13 @@ describe("A30 · ② pointeurs du glossaire", () => {
   const code = Object.fromEntries(GLOSSAR.map((g) => [g.begriff, g.code]));
   it("Projektierung → le module Projektierung ; Netz → la Vernetzung (plus vertraege.js)", () => {
     expect(code.Projektierung).toBe("src/modules/projektierung/logic.js#planen");
-    expect(code["Netz / Abläufe / Ketten"]).toBe("src/lib/vernetzung/stufe.js#stufeFuer");
+    expect(code["Netz / Abläufe / Ketten"]).toBe("Vernetzung#stufeFuer");   // sans chemin écrit (stufe-v1) ; résolu ci-dessous
     expect(Object.values(code).filter((c) => /pruefeEngagement|pruefeOperation/.test(c))).toEqual([]);
   });
   it("chaque pointeur hors V2 désigne un export qui existe", () => {
-    for (const g of GLOSSAR.filter((x) => x.code.startsWith("src/"))) {
-      const [datei, name] = g.code.split("#");
+    const ORT = { Vernetzung: "src/lib/vernetzung/stufe.js" };
+    for (const g of GLOSSAR.filter((x) => x.code.startsWith("src/") || x.code.split("#")[0] in ORT)) {
+      const [ort, name] = g.code.split("#"); const datei = ORT[ort] || ort;
       expect(new RegExp(`^export (async )?(function|const|class) ${name}\\b`, "m").test(fs.readFileSync(datei, "utf8")), g.code).toBe(true);
     }
     expect(fs.readFileSync("src/modules/v2/zeit/glossar.js", "utf8")).not.toMatch(/^import /m);   // toujours pur
@@ -72,7 +73,7 @@ describe("A30 · ③ AN : le glossaire lisible", () => {
     const t = r(h(V2Glossar));
     expect(GLOSSAR.length).toBe(26);
     for (const g of GLOSSAR) { expect(t).toContain(`<dt>${g.begriff}</dt>`); expect(t).toContain(`<dd>${g.sinn.replace(/&/g, "&amp;")}</dd>`); }
-    expect(t).not.toMatch(/\.js#|src\//);
+    expect(t).not.toMatch(/\.js#|src\/|Vernetzung#/);
     expect(t).toContain("<summary>Begriffe</summary>");
     expect(t).not.toMatch(/<details[^>]* open/);
   });

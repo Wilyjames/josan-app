@@ -1,0 +1,377 @@
+diff --git a/docs/schalter/concept-v2-buero-listen-1219.md b/docs/schalter/concept-v2-buero-listen-1219.md
+--- a/docs/schalter/concept-v2-buero-listen-1219.md
++++ b/docs/schalter/concept-v2-buero-listen-1219.md
+@@ -4,9 +4,10 @@
+ 
+ **Clé** : `read_from["concept:v2_buero_listen_1219"] = "an"` — AUS par défaut. Lue par le client seulement (`src/modules/v2/anschluss/bueroListen.js`, et `src/modules/tagesbericht/v2BueroRelais.js` hors V2). N'agit qu'avec `concept:v2_echte_daten_1217`.
+ 
+-**Empfehlung: aus** jusqu'à la relecture du contenu réel en staging (ordre COORD) ; puis an.
++**Empfehlung: an** — après la relecture du contenu réel en staging (ordre COORD) ; jusque-là, la clé reste AUS.
+ 
+ **Rückweg** : clé absente ou ≠ "an" → le relais ne charge ni ne dépose rien (les portes rendent la même réponse, même référence) et `v2Lage` rend l'objet d'hier (banc : même JSON, champ ajouté retiré). Aucun serveur, aucune écriture, aucune migration, aucune paie.
++(app identique : même objet, même référence ; rien n'est écrit en base.)
+ 
+ **Ce que fait la clé AN** :
+ - `vertretungRepository.planLesen` (tagesbericht_vertretungsplan) et `fristenRepository.woche` (tagesbericht_fristen_woche), lus par la leitung, sont déposés tels quels dans `appStand` (`vertretungsplanServer`, `fristenWoche`) par `tagesbericht/v2BueroRelais.js` (lignes existantes complétées) ;
+@@ -15,3 +16,7 @@
+ - Semaine non lue par la leitung, ou réponse en erreur → `{ gelesen: false, grund }`, jamais une liste vide.
+ 
+ Bancs : `src/modules/v2/resilienz/__tests__/buero-listen-echt-1219-pglite.test.js`.
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.**
++
++**Valeurs par défaut** : aucune valeur à régler — la clé seule (source : `src/modules/v2/anschluss/bueroListen.js`).
+diff --git a/docs/schalter/fix-planspiel-namen-recht-1219.md b/docs/schalter/fix-planspiel-namen-recht-1219.md
+--- a/docs/schalter/fix-planspiel-namen-recht-1219.md
++++ b/docs/schalter/fix-planspiel-namen-recht-1219.md
+@@ -3,6 +3,7 @@
+ **Clé** : `read_from["fix:planspiel_namen_recht_1219"]` = "an". Livrée AUS.
+ **Profil** : jedes Profil mit Planspiel — „Mein Zwilling“, Reiter „Planspiel“ (Innere der Elemente, Baustellen der Stadt). Namen sieht, wer das Recht `ansicht.plan` (Menü: Wochenplan) in role_permissions hat.
+ **Rückweg** : clé absente, illisible ou différente de "an" → `host/namenRecht.js#namenNachRecht` rend null et l'appelant garde son expression d'avant (`PLANSPIEL_PROFILE.includes(profil)`), à l'octet (banc ①).
++(app identique ; client seulement : rien n'est écrit, aucune donnée ne reste en base.)
+ 
+ **Pourquoi** : CORRECTIONS-AUDIT A39 — `host/innen.js` (et `host/appDaten.jsx`, les noms des Baustellen) ouvraient les noms des Mitarbeiter par une liste écrite à la main (`schalter.js#PLANSPIEL_PROFILE`) : une ouverture de données personnelles hors de role_permissions.
+ 
+@@ -13,3 +14,7 @@
+ **Ce que la clé ne fait PAS** : aucune lecture, aucune écriture, aucun droit ajouté ; aucun fichier épinglé touché.
+ 
+ **Banc** : `src/modules/planspiel1215/host/__tests__/namen-recht-a39-1219.test.js` (① AUS = l'expression d'avant pour 15 + MA + rôle fictif ; ② AN standard ; ③ AN table vivante : droit retiré → plus de noms, 16e rôle fictif sans droit → aucun nom ; ④ AN = AUS avec la table standard).
++
++**Empfehlung: an** — ferme une ouverture de noms par liste écrite à la main ; le droit `ansicht.plan` décide.
++
++**Valeurs par défaut** : aucune valeur à régler — la clé seule (source : `src/modules/planspiel1215/host/namenRecht.js`).
+diff --git a/docs/schalter/fix-quellen-widerspruch-1219.md b/docs/schalter/fix-quellen-widerspruch-1219.md
+--- a/docs/schalter/fix-quellen-widerspruch-1219.md
++++ b/docs/schalter/fix-quellen-widerspruch-1219.md
+@@ -3,6 +3,7 @@
+ **Clé** : `read_from["fix:quellen_widerspruch_1219"]` = "an", lue dans la carte passée par l'hôte (option `readFrom` de `zeit/widerspruch.js#widersprueche`). Livrée AUS.
+ **Profil** : jedes Profil, dem Quellen des Zwillings gezeigt werden (Lage, Vergleich) — heute ruft noch kein Bildschirm den Detektor auf.
+ **Rückweg** : clé absente, illisible ou différente de "an" → `widersprueche` rend [] et `mitWiderspruch` rend les mêmes objets : rien n'est marqué, l'app est celle d'avant ; banc ①.
++(app identique ; client seulement : rien n'est écrit, aucune donnée ne reste en base.)
+ 
+ **Pourquoi** : CORRECTIONS-AUDIT A20 (DOSSIER 13-22) — aucun détecteur de sources contradictoires : `zeitachse.quelleBewerten` savait dire « widerspruch », mais rien ne posait `widerspruch`.
+ 
+@@ -17,3 +18,9 @@
+ **Ce que la clé ne fait PAS** : aucune lecture nouvelle, aucune écriture, aucune horloge ; aucun motif d'absence, aucune paie ; aucun fichier épinglé touché.
+ 
+ **Bancs** : `src/modules/v2/zeit/__tests__/a16-a20-quellen-1219.test.js` (A20 ①–④) ; `src/modules/v2/quellen/__tests__/widerspruch-lage-a42-1219.test.jsx` (A42 ①–⑤) ; `…/widerspruch-lage-a42-1219-chromium.test.js` (390 et 1280, clair et sombre, AUS).
++
++**Empfehlung: an** — aucun écran n'appelle encore le détecteur : sans effet visible tant qu'il n'est pas monté.
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.**
++
++**Valeurs par défaut** : aucune valeur à régler — la clé seule (source : `src/modules/v2/zeit/widerspruch.js`).
+diff --git a/docs/schalter/fix-schluss-veraltet-1219.md b/docs/schalter/fix-schluss-veraltet-1219.md
+--- a/docs/schalter/fix-schluss-veraltet-1219.md
++++ b/docs/schalter/fix-schluss-veraltet-1219.md
+@@ -3,6 +3,7 @@
+ **Clé** : `read_from["fix:schluss_veraltet_1219"]` = "an", lue dans la carte que l'hôte passe à `zeit/lage.js#abhaengigeSchluesse` (option `readFrom`). Livrée AUS.
+ **Profil** : jedes Profil, dem eine Schlussfolgerung des Zwillings mit ihren Quellen gezeigt wird (Lage, Vergleich) — heute ruft noch kein Bildschirm `abhaengigeSchluesse` auf.
+ **Rückweg** : clé absente, illisible ou différente de "an" → `abhaengigeSchluesse` rend exactement le résultat d'avant (tout état ≠ « gelesen » = « wartet ») ; banc ①.
++(app identique ; client seulement : rien n'est écrit, aucune donnée ne reste en base.)
+ 
+ **Pourquoi** : CORRECTIONS-AUDIT A16 (DOSSIER 13-21) — une source PÉRIMÉE mettait une décision « en attente » au lieu de l'invalider ; la règle du ch. 13.3 (`zeit/audit13.js#schluesseNachQuellen`) n'avait aucun appelant.
+ 
+@@ -15,3 +16,9 @@
+ **Ce que la clé ne fait PAS** : aucune lecture, aucune écriture, aucune horloge ; aucun écran branché (aucun appelant aujourd'hui) ; aucune paie.
+ 
+ **Banc** : `src/modules/v2/zeit/__tests__/a16-a20-quellen-1219.test.js` (A16 ①–⑤).
++
++**Empfehlung: an** — aucun écran n'appelle encore `abhaengigeSchluesse` : sans effet visible tant qu'il n'est pas monté.
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.**
++
++**Valeurs par défaut** : aucune valeur à régler — la clé seule (source : `src/modules/v2/zeit/lage.js`, règle ch. 13.3).
+diff --git a/docs/schalter/fix-v2-dossier-garde-1219.md b/docs/schalter/fix-v2-dossier-garde-1219.md
+--- a/docs/schalter/fix-v2-dossier-garde-1219.md
++++ b/docs/schalter/fix-v2-dossier-garde-1219.md
+@@ -10,6 +10,7 @@
+ `dossierLesen`, `messungenLesen`, `messungErfassen` sont ceux d'avant, octet pour octet. Aucune ligne ajoutée à
+ `V2Ausfuehrung.jsx` (147 lignes) : l'import et la petite fonction `gardeBuero` complètent la ligne d'import existante, chaque
+ appel reçoit `buero: gardeBuero(karte)`. Aucune migration.
++(app identique.)
+ 
+ ## Ce que fait la clé
+ - AN : chaque appel serveur de l'écran passe `buero = zwillingBuero` (`zwillingRegler/freigabe1216.js`, le miroir client de
+diff --git a/docs/schalter/fix-v2-eskalation-katalog-1219.md b/docs/schalter/fix-v2-eskalation-katalog-1219.md
+--- a/docs/schalter/fix-v2-eskalation-katalog-1219.md
++++ b/docs/schalter/fix-v2-eskalation-katalog-1219.md
+@@ -3,6 +3,7 @@
+ **Clé** : `public.app_config`, ligne `key = 'read_from'`, entrée `"fix:v2_eskalation_katalog_1219"`. Seule la valeur `"an"` allume ; absente, illisible ou autre = AUS.
+ Côté CLIENT seulement : aucune fonction serveur, aucune migration, aucune écriture, aucun envoi neuf.
+ **Rückweg** : clé AUS → `propagation/benachrichtigung.js#signaleBilden` rend exactement ce qu'il rendait hier (banc `propagation/__tests__/audit-1219.test.js` ①).
++(app identique ; client seulement : rien n'est écrit, aucune donnée ne reste en base.)
+ 
+ **Pourquoi** (DOSSIER 12-05, 12-18) : pour « Schicht ohne Besetzung » (`nicht_verfuegbar`, art `ausfall`) et « Schwere Meldung » (`terrain_alarm`, art `arbeitsunfall`), le porteur était le premier profil de la liste copiée du serveur (`SERVER_PROFILE`) : la Geschäftsführung. Or c'est aussi le profil d'escalade, et l'escalade ne part que si ce profil ne réagit pas déjà. L'escalade ne partait donc jamais, et la Einsatzleitung n'était qu'observatrice.
+ 
+@@ -16,3 +17,11 @@
+ **Lignes complétées, aucune ajoutée** : `benachrichtigung.js` l.28 (import), l.58 (porteur), l.75-76 (escalade).
+ **Profils** : aucun droit neuf ; le destinataire reste un PROFIL, jamais une personne ; jamais la paie.
+ **Banc** : `src/modules/v2/propagation/__tests__/audit-1219.test.js` (UTC et Europe/Berlin).
++
++**Profil** : jedes Büro-Profil, das die V2-Signale „Schicht ohne Besetzung“ und „Schwere Meldung“ in „Mein Zwilling“ bekommt; der Träger kommt aus dem Signal-Katalog. Kein neues Recht, nie eine Person, nie Lohn. Mitarbeiter-Konten: nichts.
++
++**Empfehlung: an** — porteur et escalade suivent le catalogue des signaux au lieu de la liste copiée.
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.**
++
++**Valeurs par défaut** : aucune valeur à régler — la clé seule (source : `src/modules/signale1216/signalPlan.js`).
+diff --git a/docs/schalter/fix-v2-leitung-kennung-1219.md b/docs/schalter/fix-v2-leitung-kennung-1219.md
+--- a/docs/schalter/fix-v2-leitung-kennung-1219.md
++++ b/docs/schalter/fix-v2-leitung-kennung-1219.md
+@@ -5,6 +5,7 @@
+ 
+ **Rückweg** : clé AUS → le crochet `useKennungNamen()` rend `null`, ne lit rien et ne charge rien. La carte Leitung reçoit
+ les verdicts tels quels : c'est la carte d'hier, à l'octet (banc ①).
++(app identique ; aucune donnée ne reste en base, rien n'est écrit.)
+ 
+ **Le défaut** (A25, constaté par V2, recette-an-c1-1218, le 19.12.2026) : avec `concept:v2_ecran_terrain_1217` et
+ `concept:v2_echte_daten_1217` AN, la carte Leitung (`V2TerrainLeitung`, `leitungModell.js:43`) montre aux 15 profils
+@@ -33,3 +34,7 @@
+ 
+ **Empfehlung: an** — elle ne touche que le texte des raisons de la carte Leitung. Sans elle, `concept:v2_ecran_terrain_1217`
+ ne doit pas être allumée (Kennung au lieu du nom).
++
++**Profil** : die 15 Büro-Profile, die die Leitungs-Karte des V2-Terrains sehen (mit `concept:v2_ecran_terrain_1217` und `concept:v2_echte_daten_1217`); nur der Text der Gründe ändert sich. Mitarbeiter-Konten: nichts.
++
++**Valeurs par défaut** : aucune valeur à régler — la clé seule (source : `src/modules/v2/ansicht/terrain/kennungNamen.js`).
+diff --git a/docs/schalter/fix-v2-signal-domaenen-1219.md b/docs/schalter/fix-v2-signal-domaenen-1219.md
+--- a/docs/schalter/fix-v2-signal-domaenen-1219.md
++++ b/docs/schalter/fix-v2-signal-domaenen-1219.md
+@@ -3,6 +3,7 @@
+ **Clé** : `public.app_config`, ligne `key = 'read_from'`, entrée `"fix:v2_signal_domaenen_1219"`. Seule la valeur `"an"` allume ; absente, illisible ou autre = AUS.
+ Côté CLIENT seulement : aucune fonction serveur, aucune migration, aucune écriture ; le canal reste « still » (aucun son, aucun Push).
+ **Rückweg** : clé AUS → `anschluss/signale.js#v2Signale` rend exactement ce qu'il rendait hier.
++(app identique ; client seulement : rien n'est écrit, aucune donnée ne reste en base.)
+ 
+ **Pourquoi** : `v2Signale` (l.45) ne prenait que les verdicts du personnel, et les marquait tous `domaene: "personal"`. Les branches Fahrzeug, Bett, Material et Büro de `ereignisseAusVerdikten` ne recevaient donc jamais rien.
+ 
+@@ -14,3 +15,11 @@
+ 
+ **Lignes complétées, aucune ajoutée** : `anschluss/signale.js` l.19 (import), l.44, l.45.
+ **Banc** : `src/modules/v2/propagation/__tests__/audit-1219.test.js` ④ (UTC et Europe/Berlin).
++
++**Profil** : jedes Büro-Profil, das V2-Signale der Bereiche Fahrzeug, Bett, Material und Büro bekommt; still (kein Ton, kein Push). Mitarbeiter-Konten: nichts.
++
++**Empfehlung: an** — les signaux de ces quatre domaines arrivent dans le canal calme, sans son ni Push.
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.**
++
++**Valeurs par défaut** : aucune valeur à régler — la clé seule (source : `src/modules/v2/anschluss/signale.js`).
+diff --git a/docs/schalter/fix-v2-signal-was-text-1219.md b/docs/schalter/fix-v2-signal-was-text-1219.md
+--- a/docs/schalter/fix-v2-signal-was-text-1219.md
++++ b/docs/schalter/fix-v2-signal-was-text-1219.md
+@@ -3,6 +3,7 @@
+ **Clé** : `public.app_config`, ligne `key = 'read_from'`, entrée `"fix:v2_signal_was_text_1219"`. Seule la valeur `"an"` allume ; absente, illisible ou autre = AUS.
+ Côté CLIENT seulement : aucune fonction serveur, aucune migration, aucune écriture.
+ **Rückweg** : clé AUS → le champ `was` est celui d'hier, à l'octet.
++(app identique ; client seulement : rien n'est écrit, aucune donnée ne reste en base.)
+ 
+ **Pourquoi** (DOSSIER 12-27) : la notification doit dire ce qui a changé. Le champ `was` d'un signal (`propagation/benachrichtigung.js` l.69) joignait les ids internes des événements (« panne, auftrag_geaendert »).
+ 
+@@ -13,3 +14,11 @@
+ 
+ **Lignes complétées, aucune ajoutée** : `benachrichtigung.js` l.28 (import), l.69.
+ **Banc** : `src/modules/v2/propagation/__tests__/audit-1219.test.js` ③ (UTC et Europe/Berlin).
++
++**Profil** : jedes Büro-Profil, das V2-Signale liest — nur der Text „was“ wird deutsch. Mitarbeiter-Konten: nichts.
++
++**Empfehlung: an** — texte en allemand, rien d'autre ne change.
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.**
++
++**Valeurs par défaut** : aucune valeur à régler — la clé seule (source : `src/modules/v2/anschluss/signale.js`).
+diff --git a/docs/schalter/perf-planspiel-vorladen-1219.md b/docs/schalter/perf-planspiel-vorladen-1219.md
+--- a/docs/schalter/perf-planspiel-vorladen-1219.md
++++ b/docs/schalter/perf-planspiel-vorladen-1219.md
+@@ -29,3 +29,11 @@
+ * `src/__tests__/vitesse4-1219/planspiel-code-vorladen.test.js` (AUS : rien ; AN : profils du bureau seulement, une fois,
+   après load + 1 s + repos ; hôte = une ligne complétée).
+ * Mesure : `docs/plan-1217/vitesse/MESURE-VITESSE4.md` §3 bis.
++
++**Profil** : jedes Profil mit dem Reiter „Planspiel“ in „Mein Zwilling“ (mit `concept:planspiel_1215`); nur die Ladezeit ändert sich, kein sichtbarer Unterschied.
++
++**Empfehlung: an** — le code de la ville est prêt avant le clic ; un échec est avalé.
++
++**Rückweg** : clé AUS dans `app_config.read_from` → au prochain chargement de Mein Zwilling rien n'est planifié (app identique) ; aucune donnée, aucune migration, rien n'est écrit.
++
++**Valeurs par défaut** : aucune valeur à régler — la clé seule (source : `src/modules/planspiel1215` (préchargement)).
+diff --git a/docs/schalter/plan-woche-archivieren.md b/docs/schalter/plan-woche-archivieren.md
+--- a/docs/schalter/plan-woche-archivieren.md
++++ b/docs/schalter/plan-woche-archivieren.md
+@@ -1,4 +1,4 @@
+-# Schalter `plan.woche_archivieren` (M2.chef-serveur-2, 12.11.2026 — décision du propriétaire, option B du rendu 2vip)
++# Schalter `planung:woche_archivieren` (M2.chef-serveur-2, 12.11.2026 — décision du propriétaire, option B du rendu 2vip)
+ 
+ ## Worum es geht
+ La semaine `28.08-03.09.56` a été créée en 2056 par erreur (faute de frappe sur l'année, borne client
+@@ -9,7 +9,7 @@
+ réservé à l'Admin, sans aucun DELETE.
+ 
+ ## Schalter
+-- `app_config.read_from["plan.woche_archivieren"] = "ein"` → EIN (serveur ET client lisent la même valeur).
++- `app_config.read_from["planung:woche_archivieren"] = "an"` → EIN (serveur ET client lisent la même valeur ; I125 : la fiche disait `plan.woche_archivieren` = « ein », que le code ne lit pas — `supabase/migrations/20261112402100_t21_plan_woche_archivieren.sql:119`, `supabase/migrations/20261113432890_a2m_plan_woche_archiv_garde.sql:32`, `src/lib/gesperrteSchalter.js:19`).
+ - absent / `aus` / toute autre valeur (`EIN`, `true`…) → AUS (Standard) : la prod mot pour mot. La RPC existe
+   mais répond `{ok:false, grund:"aus", meldung:"Archivierung ist ausgeschaltet"}` et n'écrit rien ;
+   `plan_woche_schreiben` se comporte comme avant ; le client ne fait aucune requête de plus.
+@@ -59,7 +59,7 @@
+ 
+ ## Allumer (A, après pose de la migration ET du client planung.js)
+ ```sql
+-update public.app_config set value = value || '{"plan.woche_archivieren": "ein"}' where key = 'read_from';
++update public.app_config set value = value || '{"planung:woche_archivieren": "an"}' where key = 'read_from';
+ ```
+ (le client relit la carte toutes les 5 minutes).
+ 
+@@ -98,7 +98,7 @@
+ 
+ ## Retour AUS
+ ```sql
+-update public.app_config set value = value - 'plan.woche_archivieren' where key = 'read_from';
++update public.app_config set value = value - 'planung:woche_archivieren' where key = 'read_from';
+ ```
+ La RPC refuse de nouveau, l'écrivain redevient celui d'aujourd'hui. Une semaine déjà archivée reste hors de
+ `plan:index` (le client AUS liste `plan:index` ∪ `plan_wochen` sans `deleted_at` : elle n'y revient pas) ;
+@@ -119,3 +119,11 @@
+   puis Admin, ③ listWeeks / readWeek / wochenLesen / persistAll / écrivain, ④ refus nommés, ⑤ cette requête
+   de contrôle, ⑥ rejeu, ⑦ ce rollback.
+ - (retiré : la ligne `ausstehend` « 20261111429970 » du banc manifeste — cette migration ne sera jamais posée.)
++
++**Profil** : Archivieren nur Administrator und Geschäftsführung (Recht `sonder.vollzugriff`); wer `plan.write` hat, kann eine archivierte Woche nicht mehr schreiben; alle Leser des Wochenplans sehen sie nicht mehr. Mitarbeiter-Konten: nichts Neues. Beleg: `supabase/migrations/20261112402100_t21_plan_woche_archivieren.sql:122` (`sonder.vollzugriff`).
++
++**Empfehlung: an** — décision du propriétaire (option B) ; la semaine 2056 vide est le seul cas connu.
++
++**Rückweg** : clé ≠ « an » → la RPC répond `{ok:false, grund:"aus"}` et n'écrit rien (app identique) ; une semaine déjà archivée reste archivée en base (`plan_wochen.deleted_at`) : la rendre passe par le Papierkorb (Administrator/Geschäftsführung).
++
++**Valeurs par défaut** : aucune valeur à régler — la clé seule (source : migration `20261112402100`).
+diff --git a/docs/schalter/autopilot-planung-1214.md b/docs/schalter/autopilot-planung-1214.md
+--- a/docs/schalter/autopilot-planung-1214.md
++++ b/docs/schalter/autopilot-planung-1214.md
+@@ -52,3 +52,15 @@
+ | Tausch / Antrag : genehmigen | décision | RESTE HUMAIN (sonder.antrag_tausch) ; rappels des Anträge = Netz (fenêtre AUTO) |
+ | Rückmeldung erfassen (Anruf / WhatsApp) | saisie | RESTE HUMAIN (une réponse orale ne se devine pas) |
+ | conf2 d'un mois clos, Istzeit, Abwesenheiten côté paie | — | PAIE : intouché |
++
++**Schlüssel** : `autopilot:plan_1214` — der Dateiname trägt noch den alten Namen `autopilot:planung_1214` (I125 : nicht umbenannt, `ETAT-CIBLE.json` und Bänke verweisen darauf); gelesen über `src/lib/autopilot/autopilot.js:14` (`autopilotDomaeneSchalter("plan")`).
++
++**Profil** : die Disposition (Schichttausch genehmigen) und jedes Profil mit Wochenplan, auf dem der genehmigte Tausch erscheint; die Stufe setzt die Leitung im Regler. Mitarbeiter-Konten: sehen nur das Ergebnis im Plan.
++
++**Empfehlung: an** — seulement avec `zwilling:autopilot_1214` et le niveau posé par la Leitung ; la décision du Tausch reste humaine.
++
++**Rückweg** : les deux clés AUS → l'app d'aujourd'hui, à l'octet (app identique) ; un Tausch déjà inscrit reste dans le plan (données) ; serveur : inverse `supabase/rollback/20261214130000_autopilot_planung_inverse.sql`.
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.**
++
++**Valeurs par défaut** : aucune valeur à régler — la clé seule (source : `src/modules/autopilotPlanung/schalter.js`).
+diff --git a/docs/schalter/zwilling-regler-schnell-1216.md b/docs/schalter/zwilling-regler-schnell-1216.md
+--- a/docs/schalter/zwilling-regler-schnell-1216.md
++++ b/docs/schalter/zwilling-regler-schnell-1216.md
+@@ -24,3 +24,13 @@
+ 
+ **Rollback** : clé AUS. Serveur : `supabase/rollback/20261216100200_zwilling_regler_schnell_inverse.sql` (corps d'hier,
+ retrait de la fonction de clé).
++
++**Profil** : nur Büro — reiner Server-Schalter ohne Bildschirm; die Lesung ruft zuerst die Leitstand-Garde auf, die jedes Konto ohne Büro-Profil mit 42501 „Nur für das Büro“ abweist; `zwilling_netz_stufe` nur `service_role`. Mitarbeiter: keine Wirkung. Beleg: `supabase/migrations/20261216100200_zwilling_regler_schnell.sql:56` (`zwilling_leitstand_garde`), `supabase/migrations/20261213140000_zwilling_leitstand_voll.sql:65` (`Nur für das Büro`).
++
++**Empfehlung: an** — mêmes réponses AUS/AN ligne par ligne (banc ①), moins de travail.
++
++**Rückweg** : clé AUS → les corps d'hier mot pour mot (app identique) ; lecture seule : aucune donnée écrite, rien ne reste en base ; inverse serveur `supabase/rollback/20261216100200_zwilling_regler_schnell_inverse.sql`.
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.**
++
++**Valeurs par défaut** : aucune valeur à régler — la clé seule (source : migration `20261216100200`).
+diff --git a/docs/schalter/glocke-keine-auferstehung-1064.md b/docs/schalter/glocke-keine-auferstehung-1064.md
+--- a/docs/schalter/glocke-keine-auferstehung-1064.md
++++ b/docs/schalter/glocke-keine-auferstehung-1064.md
+@@ -48,3 +48,11 @@
+ 
+ ## Test
+ `src/__tests__/m8-1064/glocke-garde-auferstehung-pglite.test.js` (all migrations replayed, RLS, real RPCs): GREEN 11/11; RED 2/11 with the old body in place of the migration (the md5, and the identical resend under `"an"`). Neighbouring glocke PGlite benches: 14 files, 164/164 green.
++
++**Profil** : jedes aktive Konto, das `glocke_senden` aufruft (Büro und Mitarbeiter) — der Schalter selbst kennt keine Profil-Grenze. Beleg: `supabase/migrations/20261123190000_glocke_garde_auferstehung.sql:95` (`Kein aktives Profil`), `supabase/migrations/20261123190000_glocke_garde_auferstehung.sql:248` (`glocke:keine_auferstehung_1064`).
++
++**Empfehlung: an** — une cloche retirée ne revient plus sur un renvoi identique.
++
++**Rückweg** : clé ≠ « an » → la branche d'aujourd'hui (app identique) ; les cloches déjà retirées restent retirées en base (`zurueckgezogen_am`), rien d'autre n'est écrit ; inverse `supabase/rollback/20261123190000_glocke_garde_auferstehung_inverse.sql`.
++
++**Valeurs par défaut** : aucune valeur à régler — la clé seule (source : migration `20261123190000`).
+diff --git a/docs/schalter/rechte-rt-sitzung.md b/docs/schalter/rechte-rt-sitzung.md
+--- a/docs/schalter/rechte-rt-sitzung.md
++++ b/docs/schalter/rechte-rt-sitzung.md
+@@ -88,3 +88,13 @@
+ ### Doutes
+ - La fiche existante dit « Vercel → … » pour d'autres clés ; la lecture M4 dit que les déploiements partent de wt-paie SANS `.env` : l'endroit exact où poser la variable au build est à confirmer par M6.
+ - La vraie poignée de main Realtime n'est pas jouée en banc (déclaré dans la fiche existante).
++
++**Profil** : alle Sitzungen, auch vor der Anmeldung — Build-Schalter `VITE_RECHTE_RT_SITZUNG` beim Laden jeder Seite, ohne Profil-Garde (kein Server-Schalter). Beleg: `src/lib/rechte.js:214` (`VITE_RECHTE_RT_SITZUNG`).
++
++**Empfehlung: an** — après la preuve (seul A bascule) : plus de canal temps réel ouvert sans session.
++
++**Rückweg** : variable absente ou ≠ « an » → le canal `rechte_rt` s'ouvre comme aujourd'hui (app identique) ; client seulement : aucune donnée, aucune migration, rien n'est écrit.
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.**
++
++**Valeurs par défaut** : aucune valeur à régler — la clé seule (source : `src/lib/rechte.js`).
+diff --git a/docs/schalter/planspiel-ablauf-innen-1218.md b/docs/schalter/planspiel-ablauf-innen-1218.md
+--- a/docs/schalter/planspiel-ablauf-innen-1218.md
++++ b/docs/schalter/planspiel-ablauf-innen-1218.md
+@@ -2,6 +2,7 @@
+ 
+ **Clé** : `read_from["planspiel:ablauf_innen_1218"]` = "an". AUS par défaut, côté client seulement : aucune fonction serveur neuve, aucune migration, aucune écriture.
+ **Rückweg** : clé absente, illisible ou différente de "an" → l'hôte ne monte pas l'intérieur d'un Ablauf ; la liste des Abläufe et le Steuerpult restent ceux d'aujourd'hui, à l'octet (ce lot ne touche aucun fichier de l'hôte).
++(app identique ; rien n'est écrit, aucune donnée ne reste en base.)
+ 
+ **Pourquoi** : ordre COORD (18.12. 22:31Z) — « un INTÉRIEUR pour CHACUN des 700 Abläufe » : chaque élément du Planspiel est un Planspiel en lui-même (ordre du Chef, 18.12. 19:50 Berlin) ; un seul catalogue, celui du Steuerpult (décision D1, `lesen/ablaeufeKatalog1217.gen.json`).
+ 
+@@ -25,3 +26,11 @@
+ **Bancs** : `lesen/innen/__tests__/ablauf-innen.test.js` (les 700, paie, droits, noms, ordres, KW, garde H4), `lesen/innen/ansicht/__tests__/ablauf-ansicht.test.jsx` (vue, boutons, libellés allemands des 700, garde UI).
+ 
+ **Montage dans l'hôte** (PLANSPIEL, 19.12. ; `host/innen.js`, `host/innenMotor.jsx`, `host/innenAnsichten.js`) : « ablauf.<id 1217> » (la Liste, `PL_SEITE.innen`) et « ablauf:<id> » (« Danach », les liens du lecteur, et « Ablauf öffnen » des listes « Abläufe » des intérieurs de domaine, par `ablaufZiel`) ouvrent l'intérieur de CET Ablauf dans la couche des intérieurs. À l'ouverture, les lectures brutes du Steuerpult (`host/pupitre/pupitreDaten.js#pultRohLesen` : Stufen, Autopilot, Aufträge, Netz-Verlauf — aucune porte neuve) ; `signale` n'a aucune lecture dans l'hôte : « nicht gelesen ». Hors « Jetzt » (`planspiel:zeit_1218`), rien de ce qui n'est lu que pour maintenant. Le curseur de la semaine est celui de la ville (`PL.bauWoche` ; avec ZEIT, le Zeitregler, et rien ne bouge hors de sa plage). Aucun « Einstellen » : lecture seule. Clé AUS : aucune de ces portes, l'app d'hier à l'octet. Bancs : `host/__tests__/ablauf-montage-1218.test.jsx` (10) et `host/__tests__/ablauf-browser-1218.test.js` (6, Chromium ; captures dans `docs/plan-1217/planspiel-ablauf/` avec `RELEVES=`).
++
++**Profil** : ohne Wirkung — kein Bildschirm liest den Schlüssel: die Leser `src/modules/planspiel1215/lesen/innen/ablauf.js:24` und `src/modules/planspiel1215/liste/stadt.js:7` hat kein Modul der App importiert (nur Bänke). Kein Code entfernt.
++
++**Empfehlung: an** — sans effet tant qu'aucun écran ne lit la clé ; à brancher ou à retirer du plan (décision compte 1).
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.**
++
++**Valeurs par défaut** : aucune valeur à régler — la clé seule (source : `src/modules/planspiel1215/lesen/innen/ablauf.js`).
+diff --git a/docs/schalter/planspiel-liste-1218.md b/docs/schalter/planspiel-liste-1218.md
+--- a/docs/schalter/planspiel-liste-1218.md
++++ b/docs/schalter/planspiel-liste-1218.md
+@@ -3,6 +3,7 @@
+ **Clé** : `read_from["planspiel:liste_1218"]` = "an". AUS par défaut, côté client seulement : aucune fonction serveur neuve, aucune migration, aucune écriture, aucune lecture de plus.
+ **Rückweg** : si la clé est absente, illisible ou différente de "an", `ListeTor` rend ses enfants tels quels, sans aucun élément de plus : l'onglet « Planspiel » d'hier, à l'octet. Les lectures de la ville ne sont même pas touchées.
+ La clé n'agit que là où `concept:planspiel_1215` est « an » : onglet « Planspiel » de « Mein Zwilling », profils du bureau.
++(app identique ; rien n'est écrit, aucune donnée ne reste en base.)
+ 
+ **Pourquoi** : AUDIT PLANSPIEL, lot H6 (`docs/plan-1217/audit/AUDIT-PLANSPIEL.md`, CV:781, CV:358-364) : « Bascule « Liste » de la carte ; bandeau permanent de l'état de travail (Real / Probe) ». La carte seule ne se lit pas d'un coup d'œil, ni au téléphone, ni au lecteur d'écran. Rien ne disait non plus quand on regarde une simulation plutôt que le réel.
+ 
+@@ -72,3 +73,11 @@
+ - `src/modules/planspiel1215/liste/__tests__/liste-1218.test.jsx` : AUS à l'octet, bandeau, liste, la ville ;
+ - `src/modules/planspiel1215/liste/__tests__/liste-1218-chromium.test.js` : Chromium 390 / 1280, clair et sombre, gestes réels, KW 50 / 51 / 52 (boutons et curseur de la ville), 0 requête, 0 erreur ;
+ - les gardes `planspiel-1215-garde/*`.
++
++**Profil** : ohne Wirkung — `src/modules/planspiel1215/liste/tor.js:6` wird nur von `liste/PlanspielListe.jsx` importiert, das nur `liste/schicht.js` lädt, und `schicht.js` hat keinen Importeur in der App. Kein Code entfernt.
++
++**Empfehlung: an** — sans effet tant que `liste/schicht.js` n'est pas monté ; à brancher ou à retirer du plan (décision compte 1).
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.**
++
++**Valeurs par défaut** : aucune valeur à régler — la clé seule (source : `src/modules/planspiel1215/liste/tor.js`).
+diff --git a/docs/schalter/zwilling-verteilung-1204.md b/docs/schalter/zwilling-verteilung-1204.md
+--- a/docs/schalter/zwilling-verteilung-1204.md
++++ b/docs/schalter/zwilling-verteilung-1204.md
+@@ -30,3 +30,13 @@
+ 
+ ## Bänke
+ `zwilling-verteilung-1204-aus.test.jsx` (md5), `zwilling-verteilung-1204.test.jsx` (Schlüssel, Simulation, Karte, Dienst).
++
++**Profil** : ohne Wirkung — `src/modules/tagesbericht/zwillingVerteilung.js:19` wird nur von `verteilungAn`/`verteilungHier` derselben Datei gelesen, und keine Datei der App ruft sie auf (die Montagezeile in `NetzCockpit.jsx`, die diese Fiche nennt, ist nicht mehr da; alle anderen `verteilungAn` kommen aus `zwillingRegler/stand.js`, anderer Schlüssel). Kein Code entfernt.
++
++**Empfehlung: an** — sans effet tant que la carte n'est pas remontée ; à rebrancher ou à retirer du plan (décision compte 1).
++
++**Rückweg** : clé AUS → aucune carte, aucun appel (app identique) ; client seulement : rien n'est écrit, aucune donnée ne reste en base.
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.**
++
++**Valeurs par défaut** : aucune valeur à régler — la clé seule (source : `src/modules/tagesbericht/zwillingVerteilung.js`).

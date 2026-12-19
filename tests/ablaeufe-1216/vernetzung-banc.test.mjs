@@ -1,5 +1,5 @@
 // B4 (17.12) — banc de la spécification VERNETZUNG : répartition complète, lots cohérents, paie isolée, chiffres du document justes.
-import { test } from "node:test";
+import { test } from "vitest";   // C24 : la suite du dépôt est vitest (node:test y donnait « No test suite found »)
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
