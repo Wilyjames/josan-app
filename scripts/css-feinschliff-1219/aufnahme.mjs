@@ -62,6 +62,7 @@ for (const breite of BREITEN) {
     }
     const karten = await p.$$eval("[data-v2-neu]", (es) => es.length);
     const stellen = await p.evaluate(() => { const ys = [...document.querySelectorAll("[data-v2-neu]")].map((e) => Math.max(0, e.getBoundingClientRect().top + scrollY - 40)); return [...new Set(ys.map((y) => Math.round(y)))]; });
+    if (!stellen.length) stellen.push(0);   // écran sans carte V2 (contre-épreuve : Assistent) : le haut
     stellen.push(await p.evaluate(() => document.documentElement.scrollHeight));   // le bas de la page (barre du bas)
     let i = 0; await verbergen(p);
     if (PROFIL !== "ma") {
