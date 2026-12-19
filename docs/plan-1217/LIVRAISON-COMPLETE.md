@@ -129,21 +129,21 @@ Compte 1 : ROUGES classe toutes les branches non `c2-`. Compte 2 : classe toutes
 | reprise/c2-kontinuitaet-experte-1219 | 552a36ae5a | 2026-12-18 | +3 | **LIVRER** f4e5968ca5 — retour par l'adresse (Kontinuitaet.jsx, kontinuitaet.js absents de n) : DÉPEND de c2-integration ; conflit sur n | C2 I116 |
 | reprise/c2-ziel-haus-1219 | 596e2e2bd6 | 2026-12-18 | +11 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) ; 10 fichier(s) src | C2 I116 |
 | reprise/c2-pilot-validierung-1219 | e70ee156d4 | 2026-12-18 | +4 | **DOCS/BANC SEUL** (1 commit(s) propres hors n : 1 doc(s)/patch(s)/outil(s)) | C2 I116 |
-| reprise/c2-relecture-c1-pose-l-1219 | 5bc46b40ed | 2026-12-18 | +1 | | |
-| reprise/c2-livraison-1219 | 6d358f42dd | 2026-12-18 | +3 | | |
-| reprise/c2-pilot-branche-1219 | 00d2f3c3b2 | 2026-12-18 | +3 | | |
-| reprise/c2-zwilling-graphe-1219 | 982d547d1b | 2026-12-18 | +3 | | |
-| reprise/c2-inverse-reel-1219 | 221143c4ed | 2026-12-18 | +4 | | |
-| reprise/c2-besoins-1219 | 6416bc0060 | 2026-12-18 | +2 | | |
-| reprise/c2-audit-reste-1219 | 6fc8265c8a | 2026-12-18 | +1 | | |
-| reprise/c2-paie-garde-1219 | 855d623a5d | 2026-12-18 | +1 | | |
-| reprise/c2-langue-1219 | 6697356a37 | 2026-12-18 | +1 | | |
+| reprise/c2-relecture-c1-pose-l-1219 | 5bc46b40ed | 2026-12-18 | +1 | **DOCS/BANC SEUL** (1 commit(s) propres hors n : 2 banc(s), 1 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-livraison-1219 | 6d358f42dd | 2026-12-18 | +3 | **DOCS/BANC SEUL** (3 commit(s) propres hors n : 3 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-pilot-branche-1219 | 00d2f3c3b2 | 2026-12-18 | +3 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) ; 3 fichier(s) src | C2 I116 |
+| reprise/c2-zwilling-graphe-1219 | 982d547d1b | 2026-12-18 | +3 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) ; 6 fichier(s) src | C2 I116 |
+| reprise/c2-inverse-reel-1219 | 221143c4ed | 2026-12-18 | +4 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) ; 8 fichier(s) src | C2 I116 |
+| reprise/c2-besoins-1219 | 6416bc0060 | 2026-12-18 | +2 | **DOCS/BANC SEUL** (2 commit(s) propres hors n : 19 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-audit-reste-1219 | 6fc8265c8a | 2026-12-18 | +1 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) ; 8 fichier(s) src | C2 I116 |
+| reprise/c2-paie-garde-1219 | 855d623a5d | 2026-12-18 | +1 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) | C2 I116 |
+| reprise/c2-langue-1219 | 6697356a37 | 2026-12-18 | +1 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) ; 2 fichier(s) src | C2 I116 |
 | reprise/planspiel3-e8-1218 | 57c2dc7242 | 2026-12-18 | +1 | **DOCS/BANC SEUL** (livrer) 57c2dc7242 — 1 ligne de banc (diagnose-register-projektion-lecteurs), à fusionner à la main | ROUGES (essai 88ae62f970) |
-| reprise/c2-zwilling-reel-1219 | ba42524cac | 2026-12-18 | +2 | | |
-| reprise/c2-getestet-1219 | 2bd66f277b | 2026-12-18 | +2 | | |
-| reprise/c2-solveur-schnell-1219 | 059a6eb9b8 | 2026-12-18 | +3 | | |
-| reprise/c2-solveur-1219 | fb0329a48d | 2026-12-18 | +6 | | |
-| reprise/c2-perf-1219 | b233e7a9f3 | 2026-12-18 | +1 | | |
+| reprise/c2-zwilling-reel-1219 | ba42524cac | 2026-12-18 | +2 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) ; 6 fichier(s) src | C2 I116 |
+| reprise/c2-getestet-1219 | 2bd66f277b | 2026-12-18 | +2 | **DOCS/BANC SEUL** (1 commit(s) propres hors n : 1 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-solveur-schnell-1219 | 059a6eb9b8 | 2026-12-18 | +3 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) ; 3 fichier(s) src | C2 I116 |
+| reprise/c2-solveur-1219 | fb0329a48d | 2026-12-18 | +6 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) ; 4 fichier(s) src | C2 I116 |
+| reprise/c2-perf-1219 | b233e7a9f3 | 2026-12-18 | +1 | **LIVRER** via c2-integration-1219 @16d58517dd — attention : b233e7a9f3 est un WIP (« non livré »), remplacé par c2-solveur-schnell/solveur dans integration | C2 I116 |
 | reprise/v2-raccord-ma-recette-1218 | 70b925367d | 2026-12-18 | +3 | **DOCS/BANC SEUL** 70b925367d — scripts recette staging MA + banc à sec | ROUGES (essai 88ae62f970) |
 | reprise/v2-einstellung-1218 | 1d5cce59b4 | 2026-12-18 | +12 | **DOCS/BANC SEUL** 1d5cce59b4 — EINSTELLUNG-1218 (relevé + SQL proposés, non appliqués) | ROUGES (essai 88ae62f970) |
 | reprise/v2-mz-d1-1218 | 04a67f68d9 | 2026-12-18 | +5 | **DOCS/BANC SEUL** 04a67f68d9 — dissection d1 (json) | ROUGES (essai 88ae62f970) |
