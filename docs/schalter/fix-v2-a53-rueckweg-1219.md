@@ -34,6 +34,21 @@ Material — l'Unterkunft lit le jour) et que le Retour rend Mein Zwilling avec 
 Migration non posée (champ absent) → aucun filtre proposé, la liste d'hier, même sous la clé. Le chiffre de la libellule
 (« Wo werde ich gebraucht? ») mène à la liste, qui s'ouvre filtrée.
 
+## Point 4 — §11 n° 28 : au retour, le résumé des décisions (AUDIT-FINAL-V2 l. 287)
+Hier, `mz/modell.js` passait un protocole vide à `rueckkehr`. Sous la clé, l'hôte (`mz/host.jsx`, ligne existante) ajoute à la
+réponse de l'écran les dossiers de décision lus par la porte R6 (`a53/rueckgabeLesen.js` → `dossier/speicher.js dossierLesen`,
+mêmes gardes : `concept:v2_dossier_1218`, compte du bureau) — seulement s'il y a une Vertretung aujourd'hui. La porte réseau est posée hors v2 par `tagesbericht/index.js` (ligne existante, `rueckgabeTorSetzen`) : `supabase.js` tire la paie (banc keine-paie). Le protocole
+(`a53/rueckgabe.js`, pur) : les dossiers **décidés par mon compte pendant la fenêtre** de la Vertretung, avec l'option choisie ;
+un dossier décidé est fermé (ne part pas comme « offen »). Lohn reste exclu (rueckkehr).
+| AUS | AN |
+|---|---|
+| « Rückgabe heute um 24 Uhr an X: N offen gehen mit, mit Zusammenfassung. » | « Rückgabe heute um 24 Uhr an X: 2 Entscheidungen während der Vertretung · N offen gehen mit — Objekt: Option · … » (3 au plus, puis « und N weitere ») |
+Lecture impossible (dossiers éteints, échec, compte inconnu) → « Entscheidungen: nicht gelesen », jamais « 0 ».
+**Limite dite** : le dossier ne porte pas le profil pour lequel il est décidé (`mandat.verantwortlich` = « Büro ») — une décision
+prise pendant la fenêtre pour mon propre profil compte aussi ; d'où « während der Vertretung », pas « für X ». Le côté titulaire
+(« Bei deiner Rückkehr bekommst du … zusammengefasst ») reste le texte d'hier : la lecture de la veille n'existe pas côté serveur.
+
 ## Banc
+`src/modules/v2/ansicht/mz/__tests__/mz-a53-rueckgabe-1219.test.jsx` (n° 28 : AUS = hier même avec dossiers ; AN : mes décisions de la fenêtre, pas celles d'un autre, d'hier ni ouvertes ; « nicht gelesen » ; lecture AUS = aucun appel).
 `src/modules/v2/ansicht/mz/__tests__/mz-a53-e9-1219.test.jsx` (E-9 : AUS = hier même avec le champ ; AN sans champ = hier ; AN : filtre, « Alle », vide honnête ; migration = hier + un champ, inverse = hier).
 `src/modules/v2/ansicht/mz/__tests__/mz-a53-1219.test.jsx` (AUS : liens d'hier ; AN : v2fall:2 lu, ligne affichée ; parcours tuile → dossier + période + retour pour Bett prüfen, Material bereitstellen, Posten besetzen).
