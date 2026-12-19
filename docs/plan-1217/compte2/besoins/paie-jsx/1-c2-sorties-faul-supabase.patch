@@ -1,0 +1,304 @@
+diff --git a/src/components/FaulerBildschirm.jsx b/src/components/FaulerBildschirm.jsx
+index 271253cd45..728a7835b0 100644
+--- a/src/components/FaulerBildschirm.jsx
++++ b/src/components/FaulerBildschirm.jsx
+@@ -214,3 +214,4 @@ export function faul(lade, { still = false } = {}) {   // audit2 F2 : `still` 
+ }
+ 
+ export default faul;
++import { faulSetzen } from "../lib/faulKarte.js"; faulSetzen(faul);   /* C2-PAIE-JSX (I40) : les hôtes V2 lisent `faul` par lib/faulKarte.js, sans chaîne vers la paie */
+diff --git a/src/lib/__tests__/faul-karte-gleich-1219.test.jsx b/src/lib/__tests__/faul-karte-gleich-1219.test.jsx
+new file mode 100644
+index 0000000000..ca73f7c583
+--- /dev/null
++++ b/src/lib/__tests__/faul-karte-gleich-1219.test.jsx
+@@ -0,0 +1,47 @@
++// C2-PAIE-JSX (I40) · banc d'égalité du patch faulKarte : lib/faulKarte.js#faul rend EXACTEMENT ce que rend
++// components/FaulerBildschirm.jsx#faul, parce qu'il délègue au même `faul`, inscrit par FaulerBildschirm à son chargement.
++// Et faulKarte.js n'importe que react : aucune chaîne vers la paie.
++import { describe, it, expect, afterEach } from "vitest";
++import fs from "node:fs";
++import path from "node:path";
++import { renderToStaticMarkup as r } from "react-dom/server";
++import * as Karte from "../faulKarte.js";
++import { faul as echt } from "../../components/FaulerBildschirm.jsx";
++
++const Stueck = (p) => <b data-x={p.x || "da"}>da</b>;
++const modul = () => Promise.resolve({ default: Stueck });
++afterEach(() => Karte.faulSetzen(echt));
++
++describe("faulKarte = FaulerBildschirm#faul", () => {
++  it("FaulerBildschirm s'inscrit à son chargement (dernière ligne)", () => {
++    const src = fs.readFileSync(path.join(process.cwd(), "src/components/FaulerBildschirm.jsx"), "utf8").trimEnd().split("\n");
++    expect(src.at(-1)).toMatch(/^import \{ faulSetzen \} from "\.\.\/lib\/faulKarte\.js"; faulSetzen\(faul\);/);
++  });
++  for (const optionen of [{ still: true }, { still: false }, undefined]) {
++    it(`module préchargé (${JSON.stringify(optionen)}) : même HTML, mêmes props`, async () => {
++      const A = Karte.faul(modul, optionen), B = echt(modul, optionen);
++      await A.vorladen(); await B.vorladen();
++      expect(r(<A x="1" />)).toBe(r(<B x="1" />));
++      expect(r(<A x="1" />)).toBe('<b data-x="1">da</b>');
++    });
++    it(`pas encore chargé (${JSON.stringify(optionen)}) : même premier rendu (gabarit ou rien)`, () => {
++      const A = Karte.faul(() => new Promise(() => {}), optionen), B = echt(() => new Promise(() => {}), optionen);
++      const essai = (C) => { try { return r(<C />); } catch (e) { return `lève: ${e && e.message}`; } };
++      expect(essai(A)).toBe(essai(B));
++    });
++  }
++  it("vorladen : même module rendu", async () => {
++    const m = await Karte.faul(modul, { still: true }).vorladen();
++    expect(m.default).toBe(Stueck);
++  });
++  it("non inscrit : rien (null), vorladen refuse", async () => {
++    Karte.faulSetzen(null);
++    const A = Karte.faul(modul, { still: true });
++    expect(r(<A />)).toBe("");
++    await expect(A.vorladen()).rejects.toThrow("FaulerBildschirm nicht geladen");
++  });
++  it("faulKarte.js n'importe que react", () => {
++    const src = fs.readFileSync(path.join(process.cwd(), "src/lib/faulKarte.js"), "utf8");
++    expect([...src.matchAll(/from\s*["']([^"']+)["']|import\(\s*["']([^"']+)["']/g)].map((m) => m[1] || m[2])).toEqual(["react"]);
++  });
++});
+diff --git a/src/lib/__tests__/supabase-karte-gleich-1219.test.js b/src/lib/__tests__/supabase-karte-gleich-1219.test.js
+new file mode 100644
+index 0000000000..81b2291960
+--- /dev/null
++++ b/src/lib/__tests__/supabase-karte-gleich-1219.test.js
+@@ -0,0 +1,34 @@
++// C2-PAIE-JSX (I40) · banc d'égalité du patch supabaseKarte : `await supabaseHolen()` rend le MÊME client que
++// `await import("…/supabase.js")` : src/supabase.js inscrit son client à son chargement (dernière ligne) ; non inscrit, il refuse.
++// supabaseKarte.js n'importe rien : aucune chaîne vers la paie.
++import { describe, it, expect } from "vitest";
++import fs from "node:fs";
++import path from "node:path";
++import { supabaseHolen, supabaseSetzen } from "../supabaseKarte.js";
++
++describe("supabaseKarte = supabase.js", () => {
++  it("non inscrit : refuse (l'écran dit « nicht gelesen »)", async () => {
++    supabaseSetzen(null);
++    await expect(supabaseHolen()).rejects.toMatchObject({ code: "nicht_gelesen" });
++  });
++  it("inscrit : rend le MÊME objet (identité), sous la forme { supabase } d'un import du module", async () => {
++    const client = { rpc: async () => ({ data: 1, error: null }) };
++    supabaseSetzen(client);
++    const k = await supabaseHolen();
++    expect(Object.keys(k)).toEqual(["supabase"]);
++    expect(k.supabase).toBe(client);
++    supabaseSetzen(null);
++  });
++  it("src/supabase.js inscrit l'objet qu'il exporte (`export const supabase = createClient(…)`)", () => {
++    const src = fs.readFileSync(path.join(process.cwd(), "src/supabase.js"), "utf8");
++    expect(src).toMatch(/^export const supabase = createClient\(/m);
++  });
++  it("l'inscription est la DERNIÈRE ligne de src/supabase.js (aucune ligne citée ne bouge)", () => {
++    const src = fs.readFileSync(path.join(process.cwd(), "src/supabase.js"), "utf8").trimEnd().split("\n");
++    expect(src.at(-1)).toMatch(/^import \{ supabaseSetzen \} from "\.\/lib\/supabaseKarte\.js"; supabaseSetzen\(supabase\);/);
++  });
++  it("supabaseKarte.js n'importe rien", () => {
++    const src = fs.readFileSync(path.join(process.cwd(), "src/lib/supabaseKarte.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
++    expect(src).not.toMatch(/\bfrom\s*["']|import\(/);
++  });
++});
+diff --git a/src/lib/faulKarte.js b/src/lib/faulKarte.js
+new file mode 100644
+index 0000000000..598ec3c800
+--- /dev/null
++++ b/src/lib/faulKarte.js
+@@ -0,0 +1,24 @@
++// ============================================================
++//  C2-PAIE-JSX (compte 2, I40) · `faul` SANS chaîne d'import vers la paie, pour les hôtes des écrans V2.
++//  components/FaulerBildschirm.jsx tire lib/fehlerKlartext.js → rechteKatalog → roles.js → lohnKontoProfile.js (paie) et,
++//  à l'erreur, diagnose/errorLog.js. Il s'inscrit ici à son chargement (dernière ligne du fichier), comme verlauf.js dans
++//  lib/akteurKarte.js : dans l'app (FaulerBildschirm chargé par main.jsx avant tout écran), même `faul`, même écran, même filet.
++//  Le vrai `faul` est appelé au PREMIER rendu (pas au chargement du module de l'hôte), une fois, puis gardé.
++//  Non inscrit (banc qui monte l'hôte sans FaulerBildschirm) : rien n'est rendu (null) ; `vorladen` refuse.
++//  Aucun import hors de react.
++// ============================================================
++import { createElement } from "react";
++
++let echt = null;
++
++/** Inscrit le vrai `faul` (appelé par components/FaulerBildschirm.jsx). Une valeur qui n'est pas une fonction efface. */
++export function faulSetzen(f) { echt = typeof f === "function" ? f : null; }
++
++/** Même contrat que FaulerBildschirm#faul(lade, { still }). */
++export function faul(lade, optionen) {
++  let F = null;
++  const holen = () => { if (!F && echt) F = echt(lade, optionen); return F; };
++  const Platz = (props) => { const E = holen(); return E ? createElement(E, props) : null; };
++  Platz.vorladen = () => { const E = holen(); return E ? E.vorladen() : Promise.reject(new Error("FaulerBildschirm nicht geladen")); };
++  return Platz;
++}
+diff --git a/src/lib/supabaseKarte.js b/src/lib/supabaseKarte.js
+new file mode 100644
+index 0000000000..85750f4d64
+--- /dev/null
++++ b/src/lib/supabaseKarte.js
+@@ -0,0 +1,17 @@
++// ============================================================
++//  C2-PAIE-JSX (compte 2, I40) · le client Supabase, lu SANS chaîne d'import vers la paie, pour les écrans V2.
++//  src/supabase.js tire data/backendFlag.js → lib/lohnEntscheide1111.js (paie). Il s'inscrit ici à son chargement (dernière
++//  ligne du fichier, aucune ligne citée ne bouge), comme verlauf.js dans lib/akteurKarte.js : dans l'app (supabase.js chargé
++//  au démarrage), même client, même appel. Non inscrit : `supabaseHolen` refuse, l'écran dit « nicht gelesen ».
++//  Aucun import.
++// ============================================================
++let client = null;
++
++/** Inscrit le client (appelé par src/supabase.js). Une valeur qui n'est pas un objet efface. */
++export function supabaseSetzen(c) { client = c && typeof c === "object" ? c : null; }
++
++/** Même forme que `await import("…/supabase.js")` : `{ supabase }`. */
++export async function supabaseHolen() {
++  if (!client) throw Object.assign(new Error("Supabase nicht geladen"), { code: "nicht_gelesen" });
++  return { supabase: client };
++}
+diff --git a/src/modules/v2/__tests__/keine-paie-jsx-1219.test.js b/src/modules/v2/__tests__/keine-paie-jsx-1219.test.js
+index 57c0a48f97..7464b64e60 100644
+--- a/src/modules/v2/__tests__/keine-paie-jsx-1219.test.js
++++ b/src/modules/v2/__tests__/keine-paie-jsx-1219.test.js
+@@ -57,12 +57,7 @@ const TUYAUX = [
+ const tuyau = (a) => (TUYAUX.find(([, t]) => t(a)) || ["?"])[0];
+ 
+ // Écrans qui ont AUJOURD'HUI une sortie posée par un fichier de C2_PATCH (relevé c2-integration-1219 et pose-1218-n-essai).
+-const A_OFFEN = new Set([
+-  "modules/v2/ansicht/V2Krise.jsx", "modules/v2/ansicht/V2LageKopf.jsx", "modules/v2/ansicht/fristen/fristenHost.jsx",
+-  "modules/v2/ansicht/pilot/pilotHost.jsx", "modules/v2/ansicht/ressourcen/nachweisHost.jsx", "modules/v2/ansicht/stadt/V2StadtSchicht.jsx",
+-  "modules/v2/ansicht/stadt/stadtHost.jsx", "modules/v2/ansicht/stammqualitaet/stammHost.jsx", "modules/v2/ansicht/tafel/tafelHost.jsx",
+-  "modules/v2/ansicht/zwilling/ReelModi.jsx", "modules/v2/ansicht/zwilling/V2Zwilling.jsx",
+-]);
++const A_OFFEN = new Set([]);   // C2-PAIE-JSX : patch faulKarte + supabaseKarte appliqué → plus aucune sortie c2 (les 11 cas passent en `it`)
+ 
+ const LISTE = ecrans(V2).map((f) => ({ f, r: rel(f), aus: reinheitJsx(f, V2).ausgaenge }));
+ const sorties = LISTE.flatMap((e) => e.aus.map((a) => ({ ...a, ecran: e.r })));
+diff --git a/src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js b/src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js
+index 143a3c879d..f42cff3bed 100644
+--- a/src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js
++++ b/src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js
+@@ -26,7 +26,7 @@ const SCHRIFT = "html,body{margin:0;font-family:var(--jf);background:var(--grund
+ export async function vorbereiten(buehne) {
+   const c = await chromiumOeffnen();
+   if (!c.browser) return { grund: c.grund };
+-  return { browser: c.browser, skript: await buendeln(buehne) };
++  return { browser: c.browser, skript: await buendeln(`import { faul as faulFilet } from "src/components/FaulerBildschirm.jsx"; window.__faulFilet = faulFilet;   // C2-PAIE-JSX : comme main.jsx:57, le filet est chargé et s'inscrit (lib/faulKarte.js) avant tout écran\n${buehne}`) };
+ }
+ 
+ export async function seite(b, { breite, dunkel }) {
+diff --git a/src/modules/v2/ansicht/fristen/fristenHost.jsx b/src/modules/v2/ansicht/fristen/fristenHost.jsx
+index bfc83af959..9c86f8cd71 100644
+--- a/src/modules/v2/ansicht/fristen/fristenHost.jsx
++++ b/src/modules/v2/ansicht/fristen/fristenHost.jsx
+@@ -5,7 +5,7 @@
+ //  (même objet) et l'écran n'est même pas chargé (import à la demande, faul) → app identique à l'octet.
+ //  Fiche : docs/schalter/concept-v2-fristen-fragil-1219.md.
+ // ============================================================
+-import { faul } from "../../../../components/FaulerBildschirm.jsx";
++import { faul } from "../../../../lib/faulKarte.js";   /* C2-PAIE-JSX (I40) : inscrit par FaulerBildschirm.jsx, sans chaîne vers la paie */
+ import { schalterAn } from "../../../../lib/schalterKarte.js";
+ 
+ export const V2_FRISTEN_FRAGIL_1219 = "concept:v2_fristen_fragil_1219";
+diff --git a/src/modules/v2/ansicht/pilot/pilotHost.jsx b/src/modules/v2/ansicht/pilot/pilotHost.jsx
+index f1d028d4f3..fd07e2a4cb 100644
+--- a/src/modules/v2/ansicht/pilot/pilotHost.jsx
++++ b/src/modules/v2/ansicht/pilot/pilotHost.jsx
+@@ -3,7 +3,7 @@
+ //  Rendu par la Zwilling-Steuerung (zwillingRegler/etape7/ReglerSeite.jsx, onglet « Übersicht », ligne existante complétée).
+ //  Clé concept:v2_pilot_1219 AUS : null, et l'écran n'est même pas chargé (import à la demande, même règle que ergebnisHost).
+ // ============================================================
+-import { faul } from "../../../../components/FaulerBildschirm.jsx";
++import { faul } from "../../../../lib/faulKarte.js";   /* C2-PAIE-JSX (I40) : inscrit par FaulerBildschirm.jsx, sans chaîne vers la paie */
+ import { v2PilotAn } from "../../pilot/schalter.js";
+ 
+ const Bildschirm = faul(() => import("./V2Pilot.jsx").then((m) => ({ default: m.V2Pilot })), { still: true });
+diff --git a/src/modules/v2/ansicht/ressourcen/nachweisHost.jsx b/src/modules/v2/ansicht/ressourcen/nachweisHost.jsx
+index 7ecb1d2814..2b6b8fe0fa 100644
+--- a/src/modules/v2/ansicht/ressourcen/nachweisHost.jsx
++++ b/src/modules/v2/ansicht/ressourcen/nachweisHost.jsx
+@@ -5,7 +5,7 @@
+ //  (même objet) et l'écran n'est même pas chargé (import à la demande, faul) → app identique à l'octet.
+ //  Fiche : docs/schalter/concept-v2-ressourcen-1219.md.
+ // ============================================================
+-import { faul } from "../../../../components/FaulerBildschirm.jsx";
++import { faul } from "../../../../lib/faulKarte.js";   /* C2-PAIE-JSX (I40) : inscrit par FaulerBildschirm.jsx, sans chaîne vers la paie */
+ import { schalterAn } from "../../../../lib/schalterKarte.js";
+ 
+ export const V2_RESSOURCEN_1219 = "concept:v2_ressourcen_1219";
+diff --git a/src/modules/v2/ansicht/stammqualitaet/stammHost.jsx b/src/modules/v2/ansicht/stammqualitaet/stammHost.jsx
+index f7f6287ada..8aaffcea69 100644
+--- a/src/modules/v2/ansicht/stammqualitaet/stammHost.jsx
++++ b/src/modules/v2/ansicht/stammqualitaet/stammHost.jsx
+@@ -5,7 +5,7 @@
+ //  même pas chargé (import à la demande) → hôte identique à l'octet. `buero` : le compte a un profil du bureau (noms
+ //  visibles, règle du Chef du 18.12) ; un compte Mitarbeiter seul → seulement des nombres. `onGehZu` : celui de l'hôte.
+ // ============================================================
+-import { faul } from "../../../../components/FaulerBildschirm.jsx";
++import { faul } from "../../../../lib/faulKarte.js";   /* C2-PAIE-JSX (I40) : inscrit par FaulerBildschirm.jsx, sans chaîne vers la paie */
+ import { verlaufAkteur } from "../../../../lib/akteurKarte.js";
+ import { stammQualitaetAn } from "../../stammqualitaet/schalter.js";
+ 
+diff --git a/src/modules/v2/ansicht/tafel/tafelHost.jsx b/src/modules/v2/ansicht/tafel/tafelHost.jsx
+index ec44d2e72d..c2c7bc2c1a 100644
+--- a/src/modules/v2/ansicht/tafel/tafelHost.jsx
++++ b/src/modules/v2/ansicht/tafel/tafelHost.jsx
+@@ -4,7 +4,7 @@
+ //  Clé AUS (concept:v2_ecran_tafel_1219 ou concept:v2_chiffres_1219 ≠ « an ») : `tafelDazu(el)` rend `el` LUI-MÊME (même
+ //  objet) et l'écran n'est même pas chargé (import à la demande) → app identique à l'octet.
+ // ============================================================
+-import { faul } from "../../../../components/FaulerBildschirm.jsx";
++import { faul } from "../../../../lib/faulKarte.js";   /* C2-PAIE-JSX (I40) : inscrit par FaulerBildschirm.jsx, sans chaîne vers la paie */
+ import { tafelAn } from "./schalter.js";
+ 
+ const Bildschirm = faul(() => import("./V2Tafel.jsx").then((m) => ({ default: m.V2Tafel })), { still: true });
+diff --git a/src/modules/v2/ansicht/zwilling/ReelModi.jsx b/src/modules/v2/ansicht/zwilling/ReelModi.jsx
+index 615e8e391b..3153f82709 100644
+--- a/src/modules/v2/ansicht/zwilling/ReelModi.jsx
++++ b/src/modules/v2/ansicht/zwilling/ReelModi.jsx
+@@ -17,7 +17,7 @@ import { unternehmenEcht, fristenEcht, karteEcht, karteFiltern, ECHT_SATZ } from
+ import { v2ZwillingGrapheAn } from "./schalter.js";   // I13 C2-ZWILLING-GRAPHE : graphe SVG + bascule Graph | Liste (clé concept:v2_zwilling_graphe_1219)
+ import { GraphAnsicht, GraphListeSchalter, V2G_CSS } from "./GraphKarte.jsx";
+ import { graphDaten, standardAnsicht } from "./graph.js";
+-import { bueroKonto, nichtBueroFehler } from "./bueroTor.js";   // C2-403-C2 : garde client (AUDIT-403-C2)
++import { bueroKonto, nichtBueroFehler } from "./bueroTor.js"; import { supabaseHolen } from "../../../../lib/supabaseKarte.js";   // C2-403-C2 : garde client (AUDIT-403-C2) · C2-PAIE-JSX (I40) : client par lib/supabaseKarte.js
+ 
+ const Chip = ({ z }) => <VerdiktChip v={{ zustand: z }} />;
+ const ZUSTAND_WORT = { bereit: "bereit", zu_bestaetigen: "zu bestätigen", nicht_moeglich: "nicht möglich" };
+@@ -28,7 +28,7 @@ const jetztMinute = () => Math.floor(Date.now() / 60000);
+ async function rpcLesen(name, args) {
+   if (name !== "zwilling_buero_offen_lesen") throw Object.assign(new Error("nur lesen"), { code: "42501" });
+   if (!bueroKonto()) throw nichtBueroFehler();   // C2-403-C2 : 403 pour MA / sans profil (AUDIT-403-C2) → aucun appel, « nicht gelesen »
+-  const { supabase } = await import("../../../../supabase.js");
++  const { supabase } = await supabaseHolen();   // C2-PAIE-JSX (I40) : le client inscrit par src/supabase.js (lib/supabaseKarte.js), sans chaîne vers la paie
+   const { data, error } = await supabase.rpc(name, args);
+   if (error) throw error;
+   return data;
+diff --git a/src/modules/v2/ansicht/zwilling/__tests__/zwilling-403-c2-1219.test.jsx b/src/modules/v2/ansicht/zwilling/__tests__/zwilling-403-c2-1219.test.jsx
+index b7e2405664..f030fc101d 100644
+--- a/src/modules/v2/ansicht/zwilling/__tests__/zwilling-403-c2-1219.test.jsx
++++ b/src/modules/v2/ansicht/zwilling/__tests__/zwilling-403-c2-1219.test.jsx
+@@ -27,7 +27,7 @@ function rpcLesenAus(datei, laden) {
+   const src = lies(datei);
+   const m = src.match(/async function rpcLesen\(name, args\) \{\n([\s\S]*?)\n\}\n/);
+   if (!m) throw new Error(`rpcLesen introuvable dans ${datei}`);
+-  const koerper = m[1].replace(/await import\(["'][^"']*supabase\.js["']\)/, "await laden()");
++  const koerper = m[1].replace(/await (?:import\(["'][^"']*supabase\.js["']\)|supabaseHolen\(\))/, "await laden()");   // C2-PAIE-JSX : ReelModi lit le client par lib/supabaseKarte.js
+   expect(koerper).toContain("await laden()");
+   // eslint-disable-next-line no-new-func
+   return new Function("bueroKonto", "nichtBueroFehler", "laden", `return async function rpcLesen(name, args) {\n${koerper}\n};`)(bueroKonto, nichtBueroFehler, laden);
+@@ -85,7 +85,7 @@ describe("C2-403-C2 ② le texte réel de rpcLesen : aucun appel hors bureau", (
+       const g = src.indexOf("if (!bueroKonto()) throw nichtBueroFehler();");
+       expect(g, datei).toBeGreaterThan(0);
+       expect(src.indexOf("if (!bueroKonto())", g + 1), datei).toBe(-1);
+-      expect(g, datei).toBeLessThan(src.indexOf('await import("../../../../supabase.js")'));
++      expect(g, datei).toBeLessThan(Math.max(src.indexOf('await import("../../../../supabase.js")'), src.indexOf("await supabaseHolen()")));   // C2-PAIE-JSX
+       expect(src.match(/\.rpc\(/g), datei).toHaveLength(1);
+     }
+   });
+diff --git a/src/supabase.js b/src/supabase.js
+index 33804bbabd..b3982d6442 100644
+--- a/src/supabase.js
++++ b/src/supabase.js
+@@ -1234,3 +1234,4 @@ fehlerZaehlerSenderSetzen(async (eintraege) => {
+   if (error) throw mitStatus(error, status);
+   return data;
+ });
++import { supabaseSetzen } from "./lib/supabaseKarte.js"; supabaseSetzen(supabase);   /* C2-PAIE-JSX (I40) : les écrans V2 lisent le client par lib/supabaseKarte.js, sans chaîne vers la paie (dernière ligne : aucune ligne citée ne bouge) */
