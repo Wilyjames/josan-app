@@ -291,3 +291,6 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T19:20Z	c3/szenarien-echt-1219	f300afd36c	K-EMPREINTES-2	C3	CONTROLE-OK	-	concept:v2_szenarien_echt_1219	base 95f36ee9b1 (10 commits)
 2026-12-19T19:27Z	c3/bancs-r1r2-1219	85bc01586d	K-BANCS-R1R2	C3	CONTROLE-OK	-	-	base 78d2c61890 (3 commits)
 2026-12-19T19:30Z	c3/garde-pglite-1219	44943b5efb	K-GARDE-ABS	C3	CONTROLE-OK	-	-	base 8246c9bf7d (4 commits)
+2026-12-19T19:32Z	c3/bancs-r1r2-1219	85bc01586d	COORD2	C3	CONTROLE-OK	-	-	base 78d2c61890 (3 commits)
+2026-12-19T19:32Z	c3/garde-pglite-1219	44943b5efb	COORD2	C3	CONTROLE-OK	-	-	base 8246c9bf7d (4 commits)
+2026-12-19T19:32Z	c3/szenarien-echt-1219	f300afd36c	COORD2	C3	CONTROLE-OK	-	concept:v2_szenarien_echt_1219	base 95f36ee9b1 (10 commits)
