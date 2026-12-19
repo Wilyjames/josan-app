@@ -1,7 +1,7 @@
 // V2-RACCORD LOT 6 (plan 1217) — 16.1–16.2, 16.7 : écrans, Mein Zwilling (Terrain compris), Josan lisent UN calcul.
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { join } from "node:path"; import { istPaie } from "../../../../../scripts/paie-garde.mjs";   // garde de paie (C 19.12, COORD) : un fichier de paie est écarté par son NOM avant toute lecture
 import { echtStand } from "./_echtWelt.js";
 import { lauf, _laufZaehler, _laufLeeren, echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise } from "../echt.js";
 import { v2Lage, fuerBaustelle, VERBRAUCHER } from "../lage.js";
@@ -91,7 +91,7 @@ describe("③ un filtre d'affichage ne libère rien (16.7)", () => {
 
 describe("④ registre des consommateurs et gardes", () => {
   const R = join(process.cwd(), "src");
-  const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : dateien(p)) : /\.(jsx?|mjs)$/.test(n) ? [p] : []; });
+  const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return istPaie(p) ? [] : statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : dateien(p)) : /\.(jsx?|mjs)$/.test(n) ? [p] : []; });
   // Exceptions NOMMÉES : un lecteur pur qui importe une aide pure de v2 sans lire le modèle V2 (même liste que zeit.test V2_HOSTS).
   //  · planspiel1215/lesen/quartiere.js → v2/kern/zeit.js : berlinTeile seul (jour et heure de Berlin) ; aucun modèle V2 lu.
   //  · DOSSIER (19.12, grappe (d) RECETTE) : hooks/useC2Quellen.js → v2/kanal/ (F16 cc0e8ad3db, POSE-N fusion 25) : chatEreignis.js et

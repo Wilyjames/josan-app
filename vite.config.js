@@ -201,7 +201,7 @@ export default defineConfig({
     // Elle ne touche ni localhost ni les bancs qui posent leur propre bouchon
     // (le leur vient APRES le setup). Sentinelle : src/__tests__/netzsperre.test.js.
     setupFiles: ["./src/__tests__/setup-vorlagen.mjs",
-      "./src/__tests__/setup-netzsperre.mjs", "./src/__tests__/setup-banc-ohne-prod.mjs"],
+      "./src/__tests__/setup-netzsperre.mjs", "./src/__tests__/setup-banc-ohne-prod.mjs", "./src/__tests__/setup-paie-wache.mjs"],
     // 11.11.2026 (LOT H) — LA BASE MODÈLE DES BANCS PGLITE : ~580 bancs rejouaient chacun décor + ~730 migrations
     // (5 à 8 s par base sous charge). `new PGlite()` des bancs passe par src/__tests__/_pglite-modell.js : même
     // suite de textes → image de la grappe rechargée, sinon tout se joue en vrai comme avant. PGLITE_MODELL=aus l'éteint.

@@ -106,13 +106,14 @@ function nachher(k, out) {
     if (f) throw new PaieKind(`${k.name} ${k.sub} : sortie d'un fichier de paie (${f.split("/").pop()})`);
   }
 }
-export function gardeKind(cp) {
+export function gardeKind(cp, aktiv = () => true) {   // aktiv() faux → passe tel quel (banc de paie lui-même)
   const syncs = { execFileSync: (f, a, o) => [zerlegen(f, Array.isArray(a) ? a : []), (Array.isArray(a) ? o : a) || {}],
     execSync: (c, o) => [zerlegen(c), o || {}],
     spawnSync: (f, a, o) => [zerlegen(f, Array.isArray(a) ? a : []), (Array.isArray(a) ? o : a) || {}] };
   for (const [n, parse] of Object.entries(syncs)) {
     const orig = cp[n];
     cp[n] = function (...r) {
+      if (!aktiv()) return orig.apply(this, r);
       const [c, o] = parse(...r); const k = vorher(c, o.input);
       const res = orig.apply(this, r);
       nachher(k, n === "spawnSync" ? res && res.stdout : res);
@@ -121,7 +122,7 @@ export function gardeKind(cp) {
   }
   for (const n of ["execFile", "exec", "spawn"]) {
     const orig = cp[n];
-    cp[n] = function (f, a, ...r) { vorher(n === "exec" ? zerlegen(f) : zerlegen(f, Array.isArray(a) ? a : [])); return orig.call(this, f, a, ...r); };
+    cp[n] = function (f, a, ...r) { if (aktiv()) vorher(n === "exec" ? zerlegen(f) : zerlegen(f, Array.isArray(a) ? a : [])); return orig.call(this, f, a, ...r); };
   }
   return cp;
 }
