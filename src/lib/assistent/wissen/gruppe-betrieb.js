@@ -184,7 +184,7 @@ const meineSchicht = {
       const zeit = e.von && e.bis ? `${e.von}–${e.bis}` : txt(e.uhrzeit);
       return `${mitTag ? `${tagLabel(e.start)}, ` : ""}${zeit ? `${zeit}, ` : ""}${e.baustelle}${spur ? ` (${SPUREN[spur].name})` : ""}${e.funktion ? ` als ${e.funktion}` : ""}${hat(p, ABSICHT.WO) && txt(e.tp) ? ` · Treffpunkt: ${txt(e.tp)}` : ""}${e.unbestaetigt ? " · noch nicht bestätigt" : ""}`;
     };
-    if (!l.length) return antwort(tagText ? `${tagText}: Für dich ist keine Schicht eingeplant.` : "Für dich ist gerade keine weitere Schicht eingeplant.", [], { ziel });
+    if (!l.length) return nurId && nextShifts({ weeks }, name, jetzt).some((e) => e && !txt(e.maId)) ? antwort("Deine Schichten: nicht gelesen.", [], { ziel, grenze: "Im Plan steht dein Name ohne Mitarbeiter-ID — Schichten ordne ich dir nur über deine ID zu." }) : antwort(tagText ? `${tagText}: Für dich ist keine Schicht eingeplant.` : "Für dich ist gerade keine weitere Schicht eingeplant.", [], { ziel });   // R-MA1 (ma:sicht_nur_ich_1219) : case à son nom sans maId → « nicht gelesen », jamais « keine Schicht »
     const erste = l[0];
     const kopf = tagText ? `${tagText}: ${zeile(erste, false)}.` : `Deine nächste Schicht: ${zeile(erste)}.`;
     return antwort(kopf, l.slice(1, 6).map((e) => ({ text: zeile(e) })), { ziel });

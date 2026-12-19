@@ -3,7 +3,7 @@
 //  Clé concept:v2_audit54_1219 AUS : chaque entrée de la porte rend null, aucun fichier de l'app n'importe le module,
 //  les moteurs aktiviert (zeit, dossier, kern) rendent la même sortie qu'avant (rien n'y est modifié).
 // ============================================================
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { BINDUNGEN } from "../../dossier/beziehung.js";
@@ -15,6 +15,7 @@ import {
   fristStandMitDatum, gleicherUmfang, PRIORITAET_FELD, pruefeBedarfPrioritaet, nachPrioritaet,
 } from "../audit54.js";
 import * as tor from "../audit54Tor.js";
+import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12 06:55) : la liste complète, appliquée AVANT toute lecture
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 
 const M = (iso) => Date.UTC(...iso.split("-").map((x, i) => (i === 1 ? +x - 1 : +x)), 12) / 60000; // midi UTC du jour
@@ -142,7 +143,8 @@ describe("clé concept:v2_audit54_1219 AUS = app identique", () => {
     const out = [];
     const lauf = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
-      if (/^lohn/i.test(e.name)) continue;                     // la paie n'est jamais lue, même par un banc
+      const rel = p.split(path.sep).join("/");
+      if (/^lohn/i.test(e.name) || PAIE_NAME.test(rel) || PAIE_NAME.test(`${rel}/`)) continue;   // la paie n'est jamais OUVERTE, même par un banc
       if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") lauf(p); }
       else if (/\.(js|jsx)$/.test(e.name) && !/modell[\\/]audit54(Tor)?\.js$/.test(p)) out.push([p, fs.readFileSync(p, "utf8")]);
     } };
@@ -150,6 +152,17 @@ describe("clé concept:v2_audit54_1219 AUS = app identique", () => {
     return out;
   };
   const ERWARTET = ["src/modules/v2/ansicht/tafel/V2Tafel.jsx", "src/modules/v2/ansicht/tafel/tafelWelt.js", ["src/modules/v2/szenario", "anfrageTor.js"].join("/")];
+  it("PAIE : aucun fichier de paie n'est jamais ouvert par le parcours (fs espionné) ; la liste exclut bien des fichiers présents", () => {
+    for (const f of ["src/lib/woche.js", "src/lib/lohnPruefung.js"]) if (fs.existsSync(f)) expect(PAIE_NAME.test(f), f).toBe(true);   // existsSync : aucune lecture
+    for (const f of ["src/x/lohnsaetze.js", "src/modules/lohn/a.js", "src/a/AbwesenheitenView.jsx", "src/a/vertretungQuelle.js", "src/a/maLohnSicht.js"]) expect(PAIE_NAME.test(f), f).toBe(true);
+    const spion = vi.spyOn(fs, "readFileSync");
+    try {
+      quelltexte();
+      const gelesen = spion.mock.calls.map(([f]) => String(f).split(path.sep).join("/"));
+      expect(gelesen.length).toBeGreaterThan(100);
+      expect(gelesen.filter((f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f))).toEqual([]);
+    } finally { spion.mockRestore(); }
+  });
   it("contre-épreuves du garde : un vrai 4e appelant le rend rouge ; nommer la clé ne compte pas", () => {
     const echt = quelltexte();
     expect(appelanten(echt)).toEqual(ERWARTET);

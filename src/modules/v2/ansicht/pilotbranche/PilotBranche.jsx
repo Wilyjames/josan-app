@@ -8,7 +8,7 @@
 //  Modèle pur : src/modules/v2/pilot/branche.js.
 // ============================================================
 import { useMemo } from "react";
-import { tt } from "../../../../i18n.js";
+import { tt } from "../../../../i18n.js"; import { datumAnzeige } from "../datumAnzeige.js";   /* I146c : fix:datum_anzeige_1219 (AUS : valeur telle quelle, à l'octet) */
 import { pilotAn } from "../../pilot/pilot1218.js";
 import { brancheModell } from "../../pilot/branche.js";
 import { schalterLesbar } from "../pilot/schalterLesbar.js";
@@ -73,7 +73,7 @@ export function PilotBrancheInhalt({ m }) {
         <h4>{tt("Ausweitung aussetzen?")}</h4>
         <p data-p3={m.p3.urteil}><b>{tt({ aussetzen: "aussetzen", weiter: "weiter", unklar: "unklar" }[m.p3.urteil])}</b></p>
         <ul>{[...m.p3.gruende, ...m.p3.nichtGemessen].map((g) => <li key={g}>{tt(g)}</li>)}</ul>
-        {m.p3Quellen ? <p className="v2e-leise" data-p3-quellen="">{tt("Gemessen an")}: {m.p3Quellen.map((q) => tt(quelleText(q))).join(" · ")} · {tt(m.p3Quellen[0] ? m.p3Quellen[0].umgebung : "")}</p> : null}
+        {m.p3Quellen ? <p className="v2e-leise" data-p3-quellen="">{tt("Gemessen an")}: {m.p3Quellen.map((q) => tt(datumAnzeige(quelleText(q)))).join(" · ")} · {tt(m.p3Quellen[0] ? m.p3Quellen[0].umgebung : "")}</p> : null}
       </section>
 
       <section data-pilot="branche-passage" aria-label={tt("Nächster Schritt")}>

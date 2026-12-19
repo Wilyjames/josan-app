@@ -1,0 +1,195 @@
+diff --git a/docs/schalter/fix-v2-fahrer-echt-1219.md b/docs/schalter/fix-v2-fahrer-echt-1219.md
+new file mode 100644
+index 0000000000..7ba5dad5ba
+--- /dev/null
++++ b/docs/schalter/fix-v2-fahrer-echt-1219.md
+@@ -0,0 +1,19 @@
++# `fix:v2_fahrer_echt_1219` — R09 : le permis lu, et le véhicule gardé quand le conducteur quitte le groupe (I160e, compte 2, 19.12.2026)
++
++**Clé** : `read_from["fix:v2_fahrer_echt_1219"] = "an"` — AUS par défaut. Lue par `src/modules/v2/anschluss/fahrerEchtSchalter1219.js` (`fahrerEchtAn`).
++Seul « an » allume ; carte absente, illisible ou toute autre valeur = AUS : `lauf` et le relais rendent exactement ce qu'ils rendaient hier (empreinte du banc).
++**Empfehlung: an** — lecture seule : aucun permis écrit, aucune Zuordnung changée, aucun envoi.
++
++**Profil** : Einsatzleitung, Fuhrpark, Teamleitung (Wochenplan V2, Verdikt Fahrzeug). Angezeigt wird nur „Zulässiger Fahrer im Team“ /
++„Kein zulässiger Fahrer“ / „Führerschein im Team nicht geprüft“ — nie Nummer, Klasse oder Datum, nie eine andere Person mit Namen.
++Ein MA sieht die V2-Verdikte nicht (Rechte unverändert, `sicht.js`). **Lohn/Projekte : manuell, auf Wunsch des Chefs** — la paie n'est pas lue.
++
++**Ce que fait la clé** :
++1. `anschluss/zusatz.js` dépose `fuehrerscheine` = `lib/befaehigungen.js fuehrerscheineSicht(state:fuhrpark.fuehrerscheine, state:verwaltung)`
++   (le permis au lieu, sinon l'ancienne fiche ; fichier sans import) ; `appStand.js` l'accepte (`TEIL_FELDER`) ;
++2. `echt.js` le passe à `anschlussLesen` (source « Führerscheine » lue si l'outil `fuehrerscheinStatus` est là) et à `weltAusLesung` ;
++3. `gesamtEcht.js` juge chaque membre de l'équipe gueltig / ungueltig / unbekannt (`fahrerAusApp`), et garde le besoin véhicule quand la
++   personne de la Zuordnung n'est plus dans aucune Schicht ce jour-là mais était dans le même Kasten de la semaine lue (`fahrerEcht1219.js`, pur).
++   Sans permis déposé : « Führerschein im Team nicht geprüft » + « Quelle nicht gelesen: Führerscheine » — jamais « ok ».
++
++**Standardwerte** : AUS. **Rückweg** : clé absente ou ≠ "an" → aucun permis lu ni déposé, besoin véhicule = Zuordnung d'un membre ce jour-là.
+diff --git a/src/modules/v2/anschluss/appStand.js b/src/modules/v2/anschluss/appStand.js
+index c0cbd442b6..f5599d25a0 100644
+--- a/src/modules/v2/anschluss/appStand.js
++++ b/src/modules/v2/anschluss/appStand.js
+@@ -47,7 +47,7 @@ export function appStandMelden(p, { an = v2EchteDatenAn, jetzt = uhr } = {}) {
+   return true;
+ }
+ 
+-const TEIL_FELDER = ["fuhrpark", "material", "unterkuenfte", "katalog", "schulungen", "maDokumente", "dokumentTypen", "vertretungsplan", "vertretungsplanServer", "fristenWoche"];   // LOT 4f : + le Vertretungsplan projeté (déposé par un appelant qui l'a, ex. Planspiel)
++const TEIL_FELDER = ["fuhrpark", "material", "unterkuenfte", "katalog", "schulungen", "maDokumente", "dokumentTypen", "vertretungsplan", "vertretungsplanServer", "fristenWoche", "fuehrerscheine"];   // LOT 4f : + le Vertretungsplan projeté (déposé par un appelant qui l'a, ex. Planspiel)
+ let TEIL = null;
+ let MIT = null;
+ /** Une part déposée par un autre hôte (clé AUS : rien). Mêmes références → rien. */
+diff --git a/src/modules/v2/anschluss/echt.js b/src/modules/v2/anschluss/echt.js
+index 1b9715af5e..910c5d43bf 100644
+--- a/src/modules/v2/anschluss/echt.js
++++ b/src/modules/v2/anschluss/echt.js
+@@ -13,7 +13,7 @@ import { mitDatenstand, zustandZeile, fehlendeQuellen } from "./datenFehlen.js";
+ import { koennenTeilen } from "../personal/fragen.js";
+ import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/index.js";
+ import { weltAusLesung, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pflichtDomaenen, SCHICHT_DOMAENEN, DOMAENE_NAME } from "./gesamtEcht.js";   // LOT 4f
+-import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
++import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
+ import { gesamtPruefen } from "../szenario/gesamt.js";
+ 
+ const txt = (v) => (v == null ? "" : String(v)).trim();
+@@ -59,7 +59,7 @@ export function echtLesen(stand, opt = {}) {
+ // une nouvelle version = un nouvel objet) + le jour. Petit cache (4 entrées) : rien ne s'accumule.
+ const CACHE = [];
+ let zaehler = 0;
+-const FELDER = ["weeks", "sd", "verf", "antraege", "qualis", "fuhrpark", "material", "unterkuenfte", "katalog", "schulungen", "maDokumente", "dokumentTypen", "vertretungsplan"];   // + parts du relais (LOT 4b, 4c, 4f)
++const FELDER = ["weeks", "sd", "verf", "antraege", "qualis", "fuhrpark", "material", "unterkuenfte", "katalog", "schulungen", "maDokumente", "dokumentTypen", "vertretungsplan", "fuehrerscheine"];   // + parts du relais (LOT 4b, 4c, 4f)
+ /** La lecture ET le calcul de la semaine, mémorisés : → { a, von, bis, gelesen, r, g, pruef, woche, buero, v1, welt }.
+  *  LOT 4f : lu et calculé sur J−1 … J+1 (les Schichten au bord de la semaine comptent pour le repos, les doublons, le stock) ;
+  *  `woche` = les Schichten de la semaine montrée (les seules affichées). `g` = gesamtPruefen (tous domaines), `r` = g.personal. */
+@@ -71,7 +71,7 @@ export function lauf(stand, { heute = "" } = {}) {
+ // monde des domaines — les outils injectés sont appelés ICI, dans la page) ; ② gesamtPruefen(welt) : données seules, sans
+ // fonction — c'est le gros du calcul, il peut tourner dans un Worker (anschluss/laufHintergrund.js) ; ③ laufAbschliessen
+ // (assemblage + cache, la même clé). Clé AUS : `lauf` enchaîne les trois ici, dans le même ordre qu'avant.
+-const laufSchluessel = (s, heute, stand, von) => [...FELDER.map((f) => s[f] ?? null), String(heute || ""), !!stand, hfAbdeckungAn(), sperrSchalterStand(), v2WerkzeugVersion(), von, v2ModellAn()];
++const laufSchluessel = (s, heute, stand, von) => [...FELDER.map((f) => s[f] ?? null), String(heute || ""), !!stand, hfAbdeckungAn(), sperrSchalterStand(), v2WerkzeugVersion(), von, v2ModellAn(), fahrerEchtAn()];
+ /** Le résultat déjà calculé pour cet état et ce jour, sinon null (ne calcule RIEN). */
+ export function laufBereit(stand, { heute = "" } = {}) {
+   const s = stand || {};
+@@ -93,9 +93,9 @@ export function laufVorbereiten(stand, { heute = "", merken = false } = {}) {
+   const W = v2Werkzeuge();
+   const a = anschlussLesen({ weeks: s.weeks ?? null, sd: s.sd ?? null, verf: s.verf ?? null, antraege: s.antraege ?? null, qualis: s.qualis ?? null,
+     fuhrpark: s.fuhrpark ?? null, material: s.material ?? null, unterkuenfte: s.unterkuenfte ?? null, katalog: s.katalog ?? null, schulungen: s.schulungen ?? null,
+-    maDokumente: s.maDokumente ?? null, dokumentTypen: s.dokumentTypen ?? null, vertretungsplan: s.vertretungsplan ?? null },
++    maDokumente: s.maDokumente ?? null, dokumentTypen: s.dokumentTypen ?? null, vertretungsplan: s.vertretungsplan ?? null, fuehrerscheine: fahrerEchtAn() ? s.fuehrerscheine ?? null : null },
+   { von: von ? plusTage(von, -1) : "", bis: bis ? plusTage(bis, 1) : "", richter: RICHTER_OHNE_LOHN, abdeckungAn, serverSperreAn: serverSperreAn(), werkzeuge: W });   // LOT 4b juges sans paie ; 4d couverture ; 4f J−1/J+1 + outils
+-  const { welt: w0, pruef } = weltAusLesung(a, s, { werkzeuge: W });   // LOT 4f : tous les domaines sur le même calendrier (= gesamtRechnen)
++  const { welt: w0, pruef } = weltAusLesung(a, s, { werkzeuge: W, fahrerEcht: fahrerEchtAn() });   // LOT 4f : tous les domaines sur le même calendrier (= gesamtRechnen)
+   const welt = v2ModellAn() ? { ...w0, modell: modellLesung({ von, bis }) } : w0;   // F : clé concept:v2_modell_1218
+   const v = { k, hit: null, s, stand, a, von, bis, week, W, welt, pruef };
+   if (merken) VOR = v;
+diff --git a/src/modules/v2/anschluss/fahrerEcht1219.js b/src/modules/v2/anschluss/fahrerEcht1219.js
+new file mode 100644
+index 0000000000..992fec22ff
+--- /dev/null
++++ b/src/modules/v2/anschluss/fahrerEcht1219.js
+@@ -0,0 +1,36 @@
++// ============================================================
++//  I160e (C2, 19.12.2026) · R09 — le conducteur quitte le groupe. Clé fix:v2_fahrer_echt_1219 (AUS par défaut).
++//  AUS : rien ne change (aucun permis lu par `lauf`, besoin véhicule = Zuordnung d'un membre ce jour-là, à l'octet).
++//  AN  : ① le permis entre dans le relais (`fuehrerscheine`, carte { maId: fiche } de lib/befaehigungen.js
++//          fuehrerscheineSicht, déposée par zusatz.js) et dans `lauf` ; chaque membre de l'équipe est jugé
++//          gueltig / ungueltig / unbekannt (« nicht gelesen ») — JAMAIS le détail (numéro, classe, date) ;
++//        ② le besoin véhicule est CONSERVÉ quand la personne de la Zuordnung n'est plus dans aucune Schicht ce jour-là
++//          mais était dans le même Kasten de la semaine lue : l'équipe restante garde le véhicule et ses conducteurs
++//          sont jugés (FAHRER_FEHLT → tous les passagers, événement fahrer_fehlt).
++//  PUR : aucun import, aucune horloge. La clé est lue par fahrerEchtSchalter1219.js (echt.js, zusatz.js) et passée
++//  en option à gesamtEcht.weltAusLesung (qui reste sans import hors de la V2).
++// ============================================================
++
++const txt = (v) => (v == null ? "" : String(v)).trim();
++const kastenVon = (id) => { const s = txt(id); const i = s.lastIndexOf("|"); return i > 0 ? s.slice(0, i) : s; };
++
++/**
++ * → (b, wer, tag) => boolean : la Schicht `b` garde le besoin d'un véhicule dont le conducteur est parti.
++ * @param o { bedarfe, zuteilungen, zuordnungen (filtrées), tagVon(b) }
++ */
++export function verwaistePruefung({ bedarfe = [], zuteilungen = [], zuordnungen = [], tagVon }) {
++  const teamVon = new Map();
++  for (const z of zuteilungen) if (z && !z.zweitfunktion) { if (!teamVon.has(z.engagementId)) teamVon.set(z.engagementId, new Set()); teamVon.get(z.engagementId).add(z.ressourceId); }
++  const amTag = new Map();
++  const imKasten = new Map();
++  for (const b of bedarfe) {
++    const t = tagVon(b); const team = teamVon.get(b.engagementId) || new Set(); const k = kastenVon(b.engagementId);
++    if (!amTag.has(t)) amTag.set(t, new Set()); for (const id of team) amTag.get(t).add(id);
++    if (!imKasten.has(k)) imKasten.set(k, new Set()); for (const id of team) imKasten.get(k).add(id);
++  }
++  const aktiv = (z, tag) => txt(z.von).slice(0, 10) <= tag && (!txt(z.bis) || txt(z.bis).slice(0, 10) >= tag);
++  return (b, wer, tag) => wer.length > 0 && zuordnungen.some((z) => {
++    const ma = txt(z.mitarbeiterId);
++    return aktiv(z, tag) && !(amTag.get(tag) || new Set()).has(ma) && (imKasten.get(kastenVon(b.engagementId)) || new Set()).has(ma);
++  });
++}
+diff --git a/src/modules/v2/anschluss/fahrerEchtSchalter1219.js b/src/modules/v2/anschluss/fahrerEchtSchalter1219.js
+new file mode 100644
+index 0000000000..9238933a25
+--- /dev/null
++++ b/src/modules/v2/anschluss/fahrerEchtSchalter1219.js
+@@ -0,0 +1,6 @@
++// I160e (C2, 19.12.2026) · R09 — la clé fix:v2_fahrer_echt_1219 (AUS par défaut ; seule la valeur "an" allume).
++//  Lue par echt.js (lauf) et zusatz.js (relais) ; la règle elle-même est dans fahrerEcht1219.js (pur).
++import { schalterAn } from "../../../lib/schalterKarte.js";
++
++export const FAHRER_ECHT = "fix:v2_fahrer_echt_1219";
++export const fahrerEchtAn = () => { try { return schalterAn(FAHRER_ECHT) === true; } catch { return false; } };
+diff --git a/src/modules/v2/anschluss/gesamtEcht.js b/src/modules/v2/anschluss/gesamtEcht.js
+index a1c3f78d04..e3dbd87363 100644
+--- a/src/modules/v2/anschluss/gesamtEcht.js
++++ b/src/modules/v2/anschluss/gesamtEcht.js
+@@ -22,7 +22,7 @@ import { gesamtPruefen } from "../szenario/gesamt.js";
+ import { bueroPruefen } from "../ressourcen/buero.js";
+ import { hausAktiv } from "../ressourcen/betten.js";
+ import { berlinTeile, plusTage, istIsoTag, schlechtester } from "../kern/index.js";
+-import { wocheEntpacken } from "../ziel/lesen/wocheEntpacken.js";
++import { wocheEntpacken } from "../ziel/lesen/wocheEntpacken.js"; import { fahrerAusApp } from "../ressourcen/lesen/fahrzeugeLesen.js"; import { verwaistePruefung } from "./fahrerEcht1219.js";   // I160e R09 (fix:v2_fahrer_echt_1219, option `fahrerEcht` posée par echt.js ; AUS : rien appelé)
+ 
+ const txt = (v) => (v == null ? "" : String(v)).trim();
+ const gleich = (a, b) => txt(a).toLowerCase() === txt(b).toLowerCase();
+@@ -60,14 +60,14 @@ function materialZeilen(stand, w) {
+  * Le monde de gesamtPruefen à partir de la lecture (anschlussLesen) et de l'état déposé.
+  * → { welt, pruef: { [engagementId]: { fahrzeug|bett|material: { geprueft, grund } } } }
+  */
+-export function weltAusLesung(a, stand, { werkzeuge = {} } = {}) {
++export function weltAusLesung(a, stand, { werkzeuge = {}, fahrerEcht = false } = {}) {
+   const s = stand || {};
+   const e0 = a.eingabe;
+   const team = (id) => [...new Set(liste(e0.zuteilungen).filter((z) => z.engagementId === id && !z.zweitfunktion).map((z) => z.ressourceId))];
+   // Fahrzeug
+   const fzGelesen = !!(a.welt.fahrzeug && Array.isArray(a.welt.fahrzeug.fahrzeuge));
+   const zuordnungen = liste(s.fuhrpark && s.fuhrpark.zuordnungen).filter((z) => z && z.fahrzeugId && txt(z.mitarbeiterId) && txt(z.von));
+-  const faehrt = (personId, tag) => zuordnungen.some((z) => txt(z.mitarbeiterId) === personId && txt(z.von).slice(0, 10) <= tag && (!txt(z.bis) || txt(z.bis).slice(0, 10) >= tag));
++  const faehrt = (personId, tag) => zuordnungen.some((z) => txt(z.mitarbeiterId) === personId && txt(z.von).slice(0, 10) <= tag && (!txt(z.bis) || txt(z.bis).slice(0, 10) >= tag)); const verwaist = fahrerEcht && fzGelesen ? verwaistePruefung({ bedarfe: liste(e0.bedarfe), zuteilungen: liste(e0.zuteilungen), zuordnungen, tagVon: (b) => tagVonSeg(b.segment) }) : null;   // I160e R09 : AUS null
+   // Unterkunft
+   const haeuser = Array.isArray(s.unterkuenfte) ? s.unterkuenfte : null;
+   // Material
+@@ -83,7 +83,7 @@ export function weltAusLesung(a, stand, { werkzeuge = {} } = {}) {
+       ...(b.geschuetzt ? { geschuetzt: true } : {}), ...(b.teilbar === true ? { teilbar: true } : {}) };
+     const wer = team(b.engagementId);
+     if (!fzGelesen) p.fahrzeug = { geprueft: false, grund: GRUND.FZ_NICHT_GELESEN };
+-    else if (wer.some((id) => faehrt(id, tag))) { e.fahrzeug = {}; p.fahrzeug = { geprueft: true }; }
++    else if (wer.some((id) => faehrt(id, tag)) || (verwaist && verwaist(b, wer, tag))) { e.fahrzeug = fahrerEcht && wer.length ? { fahrer: fahrerAusApp({ personIds: wer, fuehrerscheine: s.fuehrerscheine && typeof s.fuehrerscheine === "object" ? s.fuehrerscheine : null, bis: b.segment.bis }, werkzeuge) } : {}; p.fahrzeug = { geprueft: true }; }   // I160e R09 : AUS = la ligne d'hier
+     else p.fahrzeug = { geprueft: false, grund: GRUND.FZ_KEIN_BEDARF };
+     if (!haeuser) p.bett = { geprueft: false, grund: GRUND.BETT_NICHT_GELESEN };
+     else if (haeuser.some((u) => hausAktiv(u) && txt(u.baustelle) && gleich(u.baustelle, b.baustelle))) { e.bett = { naechte: [tag], ort: b.baustelle }; p.bett = { geprueft: true }; }
+diff --git a/src/modules/v2/anschluss/zusatz.js b/src/modules/v2/anschluss/zusatz.js
+index 6229feb603..30fe251ac5 100644
+--- a/src/modules/v2/anschluss/zusatz.js
++++ b/src/modules/v2/anschluss/zusatz.js
+@@ -11,7 +11,7 @@
+ //  Vertretungsplan (Büro) : non lu — sa source (tagesbericht) passe par woche.js / vertretungQuelle.js (paie) → « nicht gelesen ».
+ //  Une erreur = la source reste « nicht gelesen », jamais une donnée inventée.
+ // ============================================================
+-import { appStandTeilMelden } from "./appStand.js";
++import { appStandTeilMelden } from "./appStand.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { fuehrerscheineSicht } from "../../../lib/befaehigungen.js";   // I160e R09 (fix:v2_fahrer_echt_1219 ; AUS : rien lu de plus)
+ import { v2EchteDatenAn } from "./schalter.js";
+ 
+ export const ZUSATZ_SCHLUESSEL = Object.freeze({ fuhrpark: "state:fuhrpark", material: "state:material", unterkunft: "state:unterkunft", verwaltung: "state:verwaltung" });
+@@ -38,6 +38,7 @@ export async function zusatzLesen({ lesen, katalog = null, dossierSichtbar = ()
+     dokumentTypen: vw && Array.isArray(vw.dokumentTypen) ? vw.dokumentTypen : null,
+     maDokumente: vw && Array.isArray(vw.maDokumente) && sichtbar ? vw.maDokumente : null,
+     schulungen: vw && Array.isArray(vw.schulungen) ? vw.schulungen : null,
++    ...(fahrerEchtAn() && fp ? { fuehrerscheine: fuehrerscheineSicht(fp.fuehrerscheine, vw) } : {}),   // I160e R09 : la carte du Fuhrpark (permis au lieu, sinon l'ancienne fiche) ; AUS : rien
+   };
+ }
+ 
