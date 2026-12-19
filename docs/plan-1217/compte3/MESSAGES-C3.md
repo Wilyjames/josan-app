@@ -830,3 +830,47 @@ POINT : A9 lot_fini (outil commun) CONTROLE-OK : croisement-r9-r4 01ef4407af, le
 ## C3 16:40Z — tour
 - Lu ORDRES n°31 (lot_fini x7 OK ; K-GARDE accepté pour l'essai), n°32 (lots oubliés), n°33 (prets_couverts.sh obligatoire). n°32 : tableau en cours chez A1. n°33 : consigne passée à K-TRAIN-5 (c2-recup en tête, 21 lots DEHORS, prets_couverts OK ou EXCLU).
 - K-REVUE-2 OK r3-reste @36a4446e78 → PRÊT posé, transmis à K-TRAIN-5.
+
+## C3 16:42Z — RÉPONSE ORDRE n°32 (tableau A1, lecture seule : ancêtres, patch-id, apply --check, blobs ; pathspec paie 12:06Z, 0 paie lue)
+Réf. : prod a40fa78ada · essai b4a16872f1 · train-essai-4 78d2c61890 · dbo = docs-bancs-oublis ad469bf587 · recup = c2-recup 82f1365a7d.
+
+### (a) 8 branches rebase-*
+| branche | où elle est | sha | verdict |
+|---|---|---|---|
+| rebase-c1-i161b-01 | contenu dans 1a81538f91 (hotfix R2, ancêtre de la prod) | 520f9f33e6 | REMPLACÉE par 1a81538f91 (prod) |
+| rebase-nachprod-r2 | visuel/pakete dans le train 4, test chromium dans recup ; nachprod-r2.mjs retiré volontairement par recup c6891a9984 | c24904d6e1 | REMPLACÉE par 78d2c61890 + 82f1365a7d ; nachprod-r2.mjs **ÉCARTÉ** (retrait voulu par recup) |
+| rebase-p-planspiel-blatt-layout | 1 commit sur 3 en prod (589e12f8ee) ; le reste se pose | 3484ee9219 | **train 5** |
+| rebase-planspiel-ouverture-2 | nulle part ; se pose | 472c22db0e | **train 5** |
+| rebase-pupitre-paie | patch-id = 309c5d3c6d, dans l'essai (fichier pupitre-1217.test.jsx, pas de paie) | 64d48f18b0 | REMPLACÉE par 309c5d3c6d (essai) |
+| rebase-terrain-app-reelle | nulle part ; son monde par défaut est welt.mjs | f02dedd0a2 | **NON PROUVÉ paie** (welt.mjs refusé) |
+| rebase-vitesse4 | messen.mjs du train 4 = cette branche SANS la garde /lohn/i | 19c395e043 | **train 5** (conflit d'1 ligne avec le train 4 → garder la garde) |
+| rebase-zwei-tabs-c1 | patch-id = e2b00153e8, dans le train 4 | d6e2b45fc9 | REMPLACÉE par e2b00153e8 (train 4) |
+
+### (b) 7 lignes ouvertes de VERDICTS-OUBLIES — verdict final
+| branche | sha | verdict |
+|---|---|---|
+| c2-a-ids | 76d2071abf | dans train 5 @76d2071abf (verdicts-a9) |
+| c2-codiert-getestet | 3cfd35528d | dans train 4 @78d2c61890, PARTIEL : scripts/c2-mutation/liste-codiert-getestet-1219.mjs n'est sur aucune branche c3 → **DÉCISION COORD2** (train 5 ou ÉCARTÉ) |
+| c2-controle-pose-n | 76d2071abf | dans train 5 @76d2071abf (verdicts-a9) |
+| c2-recette-pose-n | c39a71d7b7 | dans train 4 @78d2c61890 |
+| c2-seul-a61-reste | e4fa953efb | dans l'essai @b4a16872f1 (donc dans le train 4) |
+| terrain-app-reelle-1218 | f02dedd0a2 | NON PROUVÉ paie (welt.mjs), dans aucun train |
+| v2-einstellung-1218 | 9003fde0a3 | dans train 4 @78d2c61890 |
+
+### (c) 15 « LIVRER »
+- **Couvertes (6)** :
+  - c2-saut-m-vers-n 68b2b68a71 → dbo (train 4) ;
+  - c2-sicht-ma-delta 35f811d2b2 → dbo + recup ;
+  - c2-rueckweg-fiches 642784811d → recup ;
+  - v2-raccord-ma-recette-1218 70b925367d → recup (archive .txt) ;
+  - planspiel2-hotfix-final 0fb6eacd32 → recup + prod ;
+  - c2-seul-a61-reste e4fa953efb → essai.
+- **NON couvertes par dbo ni par recup (8)** → **DÉCISION COORD2** :
+  - c2-relecture-pose-n 0697a99276 : manquent RELECTURE-POSE-N.md et 3 bancs, dont 1 pglite ;
+  - c2-langsam-c1 a585afb311 : manquent _langsam.js, _langsamC1.js, langsam-c1-1219-chromium, szenen.js ;
+  - c2-kontinuitaet-experte 552a36ae5a : du CODE (lot F38 Kontinuität, déjà en DÉCISION) ;
+  - c2-besoins-audit-final 1c7b0cad03, c2-langue-patches d032535807, c2-patchs-js 9822f93cfb, c2-patchs-langsam 2afa5af7ce, c2-raccords-c1 9c68d4e0bc : des .patch « besoins » destinés à C1/B (l'un touche une migration → B/COORD2).
+- **À juger** : c2-petits-correctifs b7684880d0 (67 commits, 132 fichiers, dont 72 en version différente ; base ancienne, sans doute périmée) → proposition C3 : **ÉCARTÉE comme périmée**, sauf avis contraire du COORD2.
+
+### ⚠ ALERTE PAIE (train 4)
+scripts/…/messen.mjs dans train-essai-4 78d2c61890 (venu de abcba37af5) lit TOUS les .js de dist/assets, morceaux *lohn* compris, parce que la garde `!/lohn/i` d'A5 manque. Personne ne doit lancer messen.mjs depuis le train 4 ou l'essai qui le recevra. La garde revient avec rebase-vitesse4 19c395e043 au train 5. Si B2 pose le train 4 avant, le COORD2 décide : poser la ligne de garde seule, ou interdire messen.mjs.
