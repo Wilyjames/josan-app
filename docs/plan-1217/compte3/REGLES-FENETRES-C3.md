@@ -138,3 +138,13 @@ Toute autre comparaison de dist exclut ces mêmes morceaux AVANT la lecture. Pou
 - Lister un dossier NEUTRE qui contient des noms de paie est permis : ce sont des noms, pas du contenu. La wache ne FILTRE PAS les entrées. Une wache qui retire les noms de paie d'une liste cache un banc qui, sans elle, entrerait dans la paie ou la lirait : elle ne prouve rien.
 - Un refus readdir/opendir qui ne vient pas d'indexBauen (pile à l'appui) = NON PROUVÉ, comme un refus de lecture.
 - Bancs lancés avec une wache qui filtrait les entrées : à relancer avec la wache qui refuse.
+
+## 19:10Z — ordre n°46 de COORD2 (19:12Z) : AUCUN chargement de PGlite dans un banc
+- Rappel : aucun banc PGlite, jamais, parce qu'il applique les migrations lohn. On utilise un banc SQL statique (décision c), sinon le verdict est NON PROUVÉ.
+- Pour tout NOUVEAU lancement, la wache stricte locale REFUSE le chargement de `@electric-sql/pglite` : exception + ligne de journal (spécifieur ou chemin, et pile ; jamais de contenu). Elle refuse à 2 niveaux :
+  - (1) résolution du module : spécifieur `@electric-sql/pglite` ou `@electric-sql/pglite/…` ;
+  - (2) toute lecture ou ouverture d'un chemin qui contient `node_modules/@electric-sql/pglite` (wasm, data).
+  - Preuve avant usage : un `import("@electric-sql/pglite")` est refusé, et un import neutre passe (témoin).
+- Le pré-grep 13:58Z porte déjà `pglite|_welt`. La wache couvre en plus les imports INDIRECTS (une aide qui charge PGlite).
+- Un refus PGlite pendant un banc : ce banc est NON PROUVÉ, et on le déclare à COORD3.
+- La garde COMMUNE du dépôt reçoit le même refus, avec contre-épreuve : lot K-GARDE-ABS, n°46.
