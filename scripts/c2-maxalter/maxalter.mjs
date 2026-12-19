@@ -15,6 +15,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { istPaie } from "../lib/paie-pfad.mjs";   // I173 : liste complète, insensible à la casse, testée AVANT lecture
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const ZIEL = "docs/v2-1216/quellen/maxalter.gen.json";
@@ -106,6 +107,7 @@ function belegPruefen(key) {
   const b = BELEGE[key];
   if (!b) throw new Error(`Beleg inconnu : ${key}`);
   const [datei, zeile] = b.ort.split(":");
+  if (istPaie(datei) || /(^|\/)lohn/i.test(datei)) throw new Error(`Beleg ${key} : ${datei} est un chemin de paie, jamais lu`);   // I173
   const z = readFileSync(join(WURZEL, datei), "utf8").split("\n")[Number(zeile) - 1] || "";
   if (!z.includes(b.muss)) throw new Error(`Beleg ${key} : ${b.ort} ne contient plus « ${b.muss} »`);
   return { ort: b.ort, sagt: b.sagt };

@@ -31,6 +31,7 @@
 // =============================================================================
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
+import { istPaie, istPaieMigration, anwendenOhneLesen } from "../paie-garde.mjs";
 import { VORHER, SUPABASE_DEKOR, SUPABASE_STANDARDRECHTE, ohneSupabaseExtension } from "../lib/migrations-bootstrap.mjs";
 
 const args = process.argv.slice(2);
@@ -42,10 +43,19 @@ const REJOUER = args.includes("--rejouer");
 
 const git = (...a) => execFileSync("git", a, { encoding: "utf8", maxBuffer: 1 << 28 });
 const sha = (ref) => git("rev-parse", "--short=10", ref).trim();
+// Garde de paie (19.12, COORD 07:14Z) : une migration de paie (nom qui contient « lohn », scripts/paie-garde.mjs) est écartée par son
+// NOM avant tout cat-file : son texte n'est ni lu ni audité. Au --rejouer seulement, elle est APPLIQUÉE (anwendenOhneLesen) pour
+// bâtir le schéma ; son texte va droit à PGlite et n'entre dans aucun point du rapport.
+const paieMigs = new Map();   // name → { blob, ref } (migrations de paie, hors relevé)
+let paieInverse = 0;
 function baum(ref, dir) {
   return git("ls-tree", "-r", ref, "--", dir).split("\n").filter(Boolean).map((l) => {
     const [kopf, pfad] = l.split("\t"); return { blob: kopf.split(" ")[2], pfad, name: pfad.split("/").pop() };
-  });
+  }).filter((x) => !istPaie(x.pfad) && !istPaieMigration(x.pfad) || (merkePaie(ref, dir, x), false));
+}
+function merkePaie(ref, dir, x) {
+  if (!x.name.endsWith(".sql")) return;
+  if (dir === "supabase/migrations") { if (!paieMigs.has(x.name)) paieMigs.set(x.name, { blob: x.blob, ref }); } else paieInverse++;
 }
 function lesenViele(blobs) {
   if (!blobs.length) return [];
@@ -74,6 +84,9 @@ for (const ref of quellen) {
 }
 const alle = [...migs.keys()].sort();
 const ordnung = alle.filter((f) => !Object.values(VORHER).includes(f)).flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
+// la chaîne COMPLÈTE (paie comprise, par le nom seul) : seulement pour l'ordre du rejeu
+const kette = (() => { const a = [...new Set([...migs.keys(), ...paieMigs.keys()])].sort();
+  return a.filter((f) => !Object.values(VORHER).includes(f)).flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f])); })();
 const version = (f) => f.split("_")[0];
 const prodListe = JSON.parse(datei(BASE, "supabase/baseline/manifest-produktion.json")).migrationen.map(String);
 const prod = new Set(prodListe);
@@ -144,7 +157,7 @@ const listenVon = (ref) => {
   return listen.get(ref);
 };
 const B = listenVon(BASE);
-const versionen = new Map(); for (const f of ordnung) versionen.set(version(f), [...(versionen.get(version(f)) || []), f]);
+const versionen = new Map(); for (const f of kette) versionen.set(version(f), [...(versionen.get(version(f)) || []), f]);
 
 const alleDefs = new Map();
 indexAlle();
@@ -231,7 +244,13 @@ if (REJOUER) {
   const diff = (a, b) => [...new Set([...a.keys(), ...b.keys()])].filter((k) => a.get(k) !== b.get(k)).sort();
   try {
     await db.exec(SUPABASE_DEKOR); await db.exec(SUPABASE_STANDARDRECHTE);
-    for (const f of ordnung) {
+    for (const f of kette) {
+      if (paieMigs.has(f)) {   // migration de paie : appliquée sans être lue (texte → PGlite, jamais gardé ni comparé)
+        try { await db.exec(ohneSupabaseExtension(anwendenOhneLesen(() => lesenViele([paieMigs.get(f).blob])[0]))); }
+        catch { throw new Error(`la migration de paie ${f} échoue au rejeu (message du moteur non repris : garde de paie)`); }
+        if (!prod.has(version(f))) rejeu.zeilen.push({ mig: f, geaendert: "hors relevé (paie)", punkte: [] });
+        continue;
+      }
       const sql = ohneSupabaseExtension(migs.get(f).text);
       if (prod.has(version(f))) { await db.exec(sql); continue; }
       const vor = await snap();
@@ -281,12 +300,14 @@ function rapport() {
   for (const r of MIT) z.push(`- + branche \`${r}\` @ ${sha(r)}`);
   z.push(`- Prod : registre \`supabase/baseline/manifest-produktion.json\` (à la base) — ${prod.size} versions, dernière **${prodMax}**.`);
   z.push(`- Nouvelles (hors registre de prod), dans l'ordre de pose : **${neu.length}**`, "");
+  { const np = [...paieMigs.keys()].filter((f) => !prod.has(version(f))).sort();
+    z.push(`- Hors relevé (garde de paie) : ${paieMigs.size} migrations de paie et ${paieInverse} inverses de paie, non lus, non audités (nom seul)${np.length ? ` — dont nouvelles : ${np.map((f) => `\`${f}\``).join(", ")}` : " — aucune nouvelle"}.`, ""); }
   z.push("| # | Migration | Origine | Défauts |", "|---|---|---|---|");
   befunde.forEach((b, i) => z.push(`| ${i + 1} | \`${b.mig}\` | ${b.ref === BASE ? "base" : b.ref.replace("origin/", "")} | ${b.punkte.filter((p) => p.startsWith("✗")).length || "—"} |`));
   if (REJOUER) {
     z.push("", "## Rejeu PGlite (inverse de chaque nouvelle migration, dans une transaction annulée)", "");
     if (rejeu.fehler) z.push(`**Rejeu interrompu** : ${rejeu.fehler}`, "");
-    z.push(rejeu.lief ? `Chaîne entière jouée (${ordnung.length} migrations).` : "Chaîne non terminée.", "");
+    z.push(rejeu.lief ? `Chaîne entière jouée (${kette.length} migrations, dont ${paieMigs.size} de paie appliquées sans être lues).` : "Chaîne non terminée.", "");
     z.push("| Migration | Fonctions changées par la migration | Défauts au rejeu |", "|---|---|---|");
     for (const r of rejeu.zeilen) z.push(`| \`${r.mig}\` | ${r.geaendert} | ${rejeu.defekte.filter((d) => d.mig === r.mig).length || "—"} |`);
   }

@@ -5,7 +5,12 @@
 //  d'un autre jour montrée). Corrigé dans graph.js (clé concept:v2_zwilling_graphe_1219) ; la liste (clé AUS) est inchangée.
 //  Semaine INVENTÉE (anschluss/__tests__/_echtWelt.js).
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
+// I158i (C2-BANCS-C2-SANS-PAIE, recette docs/plan-1217/compte2/audit/BUEHNE-KERN.md) : la paie n'est jamais chargée — les modules
+// de paie atteints (_rechte.js / _buehne.jsx → rechteKatalog → roles.js…) sont remplacés ; noms d'export relevés chez les importeurs.
+vi.mock("../../../../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d == null ? "" : d)], istLohnRecht: () => false }));   // rechte.js:15, roles.js:1
+vi.mock("../../../../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false, LOHN_ENTSCHEIDE_SCHALTER: "", lohnEntscheideQuelle: () => {} }));   // backendFlag.js:413, lnAbgleich.js:28, lnOptimierung.js:38, zeitbefund/*
+vi.mock("../../../../lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));   // backendFlag.js:413
 import { karteEcht, karteFiltern } from "../reel.js";
 import { graphDaten } from "../graph.js";
 import { echtStand, echtWoche, PERSONEN } from "../../../anschluss/__tests__/_echtWelt.js";

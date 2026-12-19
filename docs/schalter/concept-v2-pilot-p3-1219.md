@@ -44,3 +44,7 @@ Nachträge ou Angebote. Aucun montant, aucun nom, aucun motif d'absence, aucune 
   dossiers vus hors droits ni les écritures d'une simulation. La table K1 (`20261218550000_v2_dossier_zweiter`,
   `zwilling_entscheidung_zweite`) ne stocke que le second responsable : elle ne sert pas à P3.
 - « Geschützte Zuteilung still verschoben » : aucun cas de recette ni compteur ; à ajouter au catalogue (zone V2-RECETTE).
+
+## Pose N — Empfehlung (V2-RACCORD, 19.12.2026, ordre COORD 08:46Z)
+
+**À allumer avec** : `concept:v2_pilot_1218` (sans elle la carte Pilot n'est pas rendue).

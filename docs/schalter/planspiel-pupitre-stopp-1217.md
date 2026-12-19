@@ -21,3 +21,10 @@ Côté écran, n'agit que là où `planspiel:pupitre_1217` est « an ».
 **Fichiers** : `supabase/migrations/20261218450000_bereich_stopp.sql`, `supabase/rollback/20261218450000_bereich_stopp_inverse.sql`, `src/modules/planspiel1215/host/pupitre/{stopp.js, StoppLeiste.jsx}`, `src/modules/zwillingRegler/vernetzung/pultPorten.js`, `host/schalter.js` (`pupitreStoppAn`), `docs/schalter/ETAT-CIBLE.json`.
 
 **Bancs** : `src/lib/vernetzung/__tests__/bereich-stopp-pglite.test.js` (serveur), `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-stopp-1217.test.jsx` (écran), `vertretung-pglite` (NACH), `m2-t12`, vernetzung, gardes Planspiel, `planspiel-1215-sicherheit`, en `TZ=UTC` et `TZ=Europe/Berlin`.
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — un Stopp par Bereich, Geschäftsführung seule ; « Wieder starten » rend exactement l'état d'avant. Lohn : « kein Stopp nötig » ; rien d'inventé, hors R3. La migration `20261218450000_bereich_stopp.sql` est antérieure à 540100, donc déjà en prod.
+**À allumer avec** : `planspiel:pupitre_1217` (écran) et `planspiel:pupitre_probe_1218`.
+**Rückweg** : `update public.app_config set value = value - 'planspiel:pupitre_stopp_1217' where key = 'read_from';` → `vernetzung_stufe` rend ce qu'elle rendait, même si une ligne de Stopp existe.
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Le Stopp abaisse seulement, il n'écrit aucune paie.

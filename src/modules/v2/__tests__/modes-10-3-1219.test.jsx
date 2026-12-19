@@ -13,7 +13,7 @@
 //     Digitaler Zwilling ; le point d'entrée actuel (vue tagesberichte_team) est conservé.
 //  Données INVENTÉES (A, B, V-1…, H1) ; aucun nom réel, aucune paie lue.
 // ============================================================
-import fs from "node:fs";
+import fsRoh from "node:fs";
 import path from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
@@ -29,6 +29,11 @@ import { schichtSegment, berlinMinuten } from "../kern/index.js";
 import { V2Krise } from "../ansicht/V2Krise.jsx";
 import { V2_ECRAN_KRISE } from "../ansicht/schalter.js";
 import { MODUL_KARTE } from "../../zwillingRegler/etape5/modulKarte.js";
+// I158i (C2-BANCS-C2-SANS-PAIE) : le parcours ne voit JAMAIS un fichier de paie, donc ne le lit pas. PAIE_REGEL = copie exacte de
+// scripts/paie-garde.mjs:15 (reprise/c-paie-scripts-1219 @ 6389f71fe3), insensible à la casse ; même filtre que gardeFs (l.29).
+const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
+const istPaie = (p) => PAIE_REGEL.test(String(p).split("\\").join("/"));
+const fs = { ...fsRoh, readdirSync: (d, o) => fsRoh.readdirSync(d, o).filter((e) => !istPaie(`${d}/${typeof e === "string" ? e : e.name}`)) };
 
 const WURZEL = path.resolve(__dirname, "../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");

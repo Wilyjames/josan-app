@@ -14,7 +14,16 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { describe, it, expect, afterEach, vi } from "vitest";
-import { PAIE_NAME } from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture
+// PAIE (règle C1 07:44Z, COORD 07:58Z §4, COMPTE2 I148k) : le graphe d'import du banc atteint trois modules de paie (data/backendFlag.js →
+// lib/lohnEntscheide1111.js et modules/lohn/lohnGruppeQuelle.js ; lib/roles.js et lib/rechte.js → lib/lohnKontoProfile.js).
+// Ils sont remplacés par des bouchons AVANT tout chargement : le fichier réel n'est jamais ouvert (surveillant paie-garde.wache.mjs : « 0 paie »).
+// Les noms viennent des lignes d'import des importeurs, jamais de la paie. Bouchons neutres : clé de paie AUS, aucun droit de paie.
+vi.mock("../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false, LOHN_ENTSCHEIDE_SCHALTER: "lohn:entscheide_1111", lohnEntscheideQuelle: () => {} }));
+vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => (d == null || d === "" ? [] : [String(d)]), istLohnRecht: () => false }));
+vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));
+import * as d2 from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture
+// Copie locale de d2.PAIE_NAME avec /i (règle reprise/c2-seul-paie-name-i-1219 @ 32300e1ecc) ; même source vérifiée plus bas.
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -110,5 +119,7 @@ describe("PAIE (COORD 19.12) : aucun fichier de paie n'est jamais ouvert", () =>
     expect(gelesen.length).toBeGreaterThan(100);
     expect(gelesen.filter((f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f))).toEqual([]);
     for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/lib/lohnPruefung.js", "src/modules/lohn/a.js", "src/x/lohnsaetze.js"]) expect(PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f), f).toBe(true);
+    for (const f of ["src/lib/WOCHE.JS", "src/modules/zeitbefund/MaLohnSicht.js", "src/modules/abwesenheit/components/abwesenheitenview.jsx", "src/modules/tagesbericht/VertretungQuelle.js"]) expect(PAIE_NAME.test(f), f).toBe(true);
+    expect(PAIE_NAME.source).toBe(d2.PAIE_NAME.source); for (const fl of d2.PAIE_NAME.flags) expect(PAIE_NAME.flags).toContain(fl); expect(PAIE_NAME.flags).toContain("i");
   });
 });

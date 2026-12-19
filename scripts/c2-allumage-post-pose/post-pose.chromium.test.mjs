@@ -30,17 +30,25 @@ import { reglages, prodKarte, verstoesse, WELT_QUELLE, SELBST, HOMONYM, MA_NUR_I
 
 const HIER = path.dirname(new URL(import.meta.url).pathname);
 const R = reglages();
+// I164e (C1 08:00Z, voie a) : aucun module de paie lu, ni par node ni par le bundler. `seite` (_c2-maquette-gemeinsam.js) importe
+// src/styles.js → styles/refonte/lohn.js : la feuille vient de cssOhnePaie (assemblée avec bouchon) ; la scène est assemblée
+// avec le greffon paieBouchon (premier greffon, avant toute lecture) + shimMissingExports.
+import { vi } from "vitest";
+import { paieBouchon } from "../../src/__tests__/c2-rouges-tete-1219/_buendelnBouchon.js";
+vi.mock("../../src/styles.js", async () => ({ css: await (await import("../../src/__tests__/c2-rouges-tete-1219/_buendelnBouchon.js")).cssOhnePaie() }));
+const BOUCHONS = new Set();
 const UHR = "2026-12-16T08:00:00Z";            // mercredi KW51
 const MIT_KLAUSEL = fs.existsSync(path.join(process.cwd(), "src/modules/maHeute/nurIch1219.js"));   // I157c : la clé unique est dans l'arbre ?
 // I157c : la branche fondue ne porte PAS fix:assistent_ma_abwesend_1219 (I151c) ; sans elle, « an-abwesend » = PROD et « an-beide »
 // = « an-nur-id ». Les attentes propres à cette clé (le motif, et le « tout corrigé » des deux ensemble) ne valent que si elle est là.
 // I157e (C1 07:44Z, PAIE_NAME) : le git grep sur src/ exclut la paie par les pathspecs PAIE_AUSSCHLUSS COMPLETS de
 // docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs (modèle a2fd8eddbf), les 9, avec en plus « icase » (comme PAIE_REGEL /i du
-// surveillant : LohnAusgleichHinweis.jsx est exclu aussi) ; la sortie repasse encore par PAIE_NAME /i (jamais lue, jamais affichée)
+// surveillant : LohnAusgleichHinweis.jsx est exclu aussi) et les dossiers src/__tests__/*lohn*/ ; la sortie repasse par PAIE_NAME, copié
+// tel quel du modèle à la tête 2b0364e542 (/i) — jamais lue, jamais affichée
 const PAIE_AUSSCHLUSS = [":(exclude,glob,icase)**/lohn*", ":(exclude,glob,icase)**/lohnsaetze*", ":(exclude,icase)src/modules/lohn", ":(exclude,glob,icase)src/lib/lohn*",
   ":(exclude,glob,icase)**/AbwesenheitenView.jsx", ":(exclude,glob,icase)**/woche.js", ":(exclude,glob,icase)**/vertretungQuelle.js", ":(exclude,glob,icase)**/lohnPruefung.js",
-  ":(exclude,glob,icase)**/maLohnSicht.js"];
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+  ":(exclude,glob,icase)**/maLohnSicht.js", ":(exclude,glob,icase)src/__tests__/*lohn*/**"];
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
 const MIT_ABWESEND = (() => { try { return execFileSync("git", ["grep", "-l", MA_ABWESEND, "--", "src", ...PAIE_AUSSCHLUSS], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).split("\n").filter(Boolean).filter((f) => !PAIE_NAME.test(f)).length > 0; } catch { return false; } })();
 const REF_DATEI = path.join(HIER, "referenz-basis.json");
 const JOSAN = { "josan:wissen_voll_1213": "an", "josan:wissen_kette_1213": "an", "josan:katalog_ziel_1214": "an" };
@@ -112,9 +120,9 @@ async function buendelnMitEnv(quelle) {
   writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
   try {
     return await einSkript((zusatz) => rolldown({
-      input: eingang,
+      input: eingang, shimMissingExports: true,   // I164e
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"', "import.meta.env": ENV_FACTICE } },
-      plugins: [{ name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+      plugins: [paieBouchon(BOUCHONS), { name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
         resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null) }, ...zusatz],
       logLevel: "silent",
     }));
@@ -223,13 +231,25 @@ describe("C2-ALLUMAGE-POST-POSE · fix:ma_nur_id_1219 et fix:assistent_ma_abwese
     expect(ref, `référence relevée pour TZ=${tz}`).toBeTruthy();
     expect(jetzt).toEqual(ref);
   });
-  it("Disposition et GF : chaque clé AN = la page AUS, à l'octet (la règle ne touche que le compte Mitarbeiter)", () => {
+  // I164e : depuis d95023367a (C1, I150e/01, 19.12 07:49), fix:assistent_ma_abwesend_1219 vaut pour TOUS les profils (« abwesend »
+  // seulement, jamais le motif, règle du Chef) : l'assistant de la Disposition et de la GF change sous cette clé — et seulement
+  // ainsi : le motif que la page AUS montre disparaît, la réponse reste non vide. Les autres écrans et nur_id : l'octet AUS.
+  const abwesendBuero = (f, rn, sfx = "") => {
+    expect(v(f, "prod" + sfx).verstoesse.motif, `${fallName(f)} prod${sfx} : le motif est visible à AUS (sinon la clé ne prouve rien)`).toBeTruthy();
+    expect(v(f, rn).verstoesse.motif, `${fallName(f)} ${rn} : aucun motif`).toBeUndefined();
+    expect(v(f, rn).laenge, `${fallName(f)} ${rn} : réponse non vide`).toBeGreaterThan(20);
+  };
+  it("Disposition et GF : chaque clé AN = la page AUS, à l'octet (nur_id ne touche que le compte Mitarbeiter ; abwesend : l'assistant de tous les profils, motif ôté)", () => {
     for (const f of FAELLE.filter((x) => x[1] !== "mitarbeiter")) for (const rn of ["an-nur-id", "an-abwesend", "an-beide"]) {
       // seule exception attendue : la vue empruntée de MaPlan suit le plan du Mitarbeiter regardé (nur_id), sans rien montrer de plus
       if (f[0] === "maPlan" && rn !== "an-abwesend") { expect(v(f, rn).laenge).toBeGreaterThan(20); continue; }
+      if (f[0] === "assistent" && rn !== "an-nur-id" && MIT_ABWESEND) { abwesendBuero(f, rn); continue; }
       expect(v(f, rn).sha, `${fallName(f)} ${rn}`).toBe(v(f, "prod").sha);
     }
-    for (const f of FAELLE.filter((x) => x[0] === "assistent" && x[1] !== "mitarbeiter")) for (const rn of ["an-nur-id", "an-abwesend", "an-beide"]) expect(v(f, `${rn}+josan`).sha).toBe(v(f, "prod+josan").sha);
+    for (const f of FAELLE.filter((x) => x[0] === "assistent" && x[1] !== "mitarbeiter")) for (const rn of ["an-nur-id", "an-abwesend", "an-beide"]) {
+      if (rn !== "an-nur-id" && MIT_ABWESEND) { abwesendBuero(f, `${rn}+josan`, "+josan"); continue; }
+      expect(v(f, `${rn}+josan`).sha).toBe(v(f, "prod+josan").sha);
+    }
   });
   it("Disposition et GF : 0 montant, 0 bandeau Kopie, sous chaque réglage", () => {
     for (const f of FAELLE.filter((x) => x[1] !== "mitarbeiter")) for (const rn of varianten(f)) {

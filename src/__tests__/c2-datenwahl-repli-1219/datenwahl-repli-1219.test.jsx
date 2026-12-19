@@ -17,14 +17,19 @@
 // ============================================================
 import process from "node:process";
 import { describe, it, expect, afterEach, vi } from "vitest";
+// I158i (C2-BANCS-C2-SANS-PAIE, recette docs/plan-1217/compte2/audit/BUEHNE-KERN.md) : la paie n'est jamais chargée — les modules
+// de paie atteints (_rechte.js / _buehne.jsx → rechteKatalog → roles.js…) sont remplacés ; noms d'export relevés chez les importeurs.
+vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d == null ? "" : d)], istLohnRecht: () => false }));   // rechte.js:15, roles.js:1
+vi.mock("../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false, LOHN_ENTSCHEIDE_SCHALTER: "", lohnEntscheideQuelle: () => {} }));   // backendFlag.js:413, lnAbgleich.js:28, lnOptimierung.js:38, zeitbefund/*
+vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));   // backendFlag.js:413
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 
-const lageWurf = { an: false };
+const lageWurf = { an: false, aufrufe: 0 };
 vi.mock("../../modules/v2/anschluss/lageTor.js", async (orig) => {
   const m = await orig();
-  return { ...m, v2LageFuerLeser: (...a) => { if (lageWurf.an) throw new Error("lecteur cassé (scène)"); return m.v2LageFuerLeser(...a); } };
+  return { ...m, v2LageFuerLeser: (...a) => { lageWurf.aufrufe += 1; if (lageWurf.an) throw new Error("lecteur cassé (scène)"); return m.v2LageFuerLeser(...a); } };
 });
 vi.mock("../../modules/v2/anschluss/echt.js", async (orig) => {
   const m = await orig();
@@ -35,7 +40,16 @@ const { datenWahl, V2_ECHTE_DATEN } = await import("../../modules/v2/anschluss/s
 const { V2Tafel } = await import("../../modules/v2/ansicht/tafel/V2Tafel.jsx");
 const { useV2Verdikte } = await import("../../modules/v2/anschluss/EchtAnsicht.jsx");
 const { kopieVerdikte } = await import("../../modules/v2/ansicht/lage/kopie.js");
-const { alsProfil, rechteLeeren } = await import("../../modules/v2/anschluss/__tests__/_rechte.js");
+// Règle C1 07:44Z : plus _rechte.js (son import rechteKatalog.js → roles.js atteint un module de paie) ; le profil et la
+// table des droits du Verlauf sont posés directement, par les mêmes portes (akteurKarte, rechteSpeicher), comme constats-repli.
+const { akteurLeserSetzen } = await import("../../lib/akteurKarte.js");
+const { setRechteZeilen, DROLE_ZU_ROLLE } = await import("../../lib/rechteSpeicher.js");
+const { VERLAUF_RECHT } = await import("../../modules/v2/anschluss/sicht.js");
+const alsProfil = (drole) => {
+  akteurLeserSetzen(() => ({ name: "", rolle: drole, drole }));
+  setRechteZeilen([...new Set(Object.values(VERLAUF_RECHT).flat())].map((p) => ({ rolle: DROLE_ZU_ROLLE[drole], permission: p })));
+};
+const rechteLeeren = () => { akteurLeserSetzen(null); setRechteZeilen(null); };
 
 const STRENG = process.env.DATENWAHL_STRENG === "1";   // gardé pour C1 : depuis le patch posé, même attente que le mode normal
 const AN = { [V2_ECHTE_DATEN]: "an" };
@@ -103,8 +117,9 @@ describe("②③ echte_daten AN : jamais la Kopie", () => {
     expect(datenWahl({ fiktiv: () => KOPIE, echt: () => "E" })).toEqual({ daten: "E", echt: true, grund: null });
   });
   it("V2Tafel, lecteur cassé : « nicht gelesen », aucun chiffre de la copie", () => {
-    karte(AN); alsProfil("chefin"); lageWurf.an = true;
+    karte(AN); alsProfil("chefin"); lageWurf.an = true; lageWurf.aufrufe = 0;
     const html = r(h(V2Tafel));
+    expect(lageWurf.aufrufe, "le profil chefin appelle bien le lecteur réel").toBeGreaterThan(0);
     expect(html).toMatch(/nicht gelesen/);
     for (const s of KOPIE_SPUR) expect(html, s).not.toContain(s);
   });

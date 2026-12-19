@@ -41,3 +41,10 @@ N'agit que là où le Planspiel est allumé (concept:planspiel_1215 « an » : o
 Banc : `src/modules/planspiel1215/host/__tests__/seit-browser-1218.test.js` ⑦ ⑧ (titre, Zeitleiste, journal fermé et ouvert,
 outils : aucun recouvrement ; 360 / 390 / 768 / 1280 / 1440 / 1920, normal et plein écran). AUS : rien (règles sous
 `[data-pl-design]`).
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — forme seulement : aucune donnée, aucun texte, aucun geste. Verdict PLANSPIEL VERT (320 vues, 0 erreur, moins de défauts qu'AUS). Demande du Chef (« ultra premium »), hors R3.
+**À allumer avec** : rien ; N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
+**Rückweg** : `update public.app_config set value = value - 'planspiel:design_premium_1218' where key = 'read_from';` (la feuille déjà posée reste jusqu'au rechargement).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Ni paie ni projet.

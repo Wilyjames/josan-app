@@ -325,12 +325,12 @@ function eskalationTeil(q, ctx, out) {
     return;
   }
   const geschuetzt = je.filter((s) => s.schutz !== null);
-  const eigen = je.filter((s) => s.herkunft !== "standard");
-  out.eintraege.push({ id: "esk.schutz", bereich: "eskalation", titel: "Eskalation · geschützte Schritte", wert: `${geschuetzt.length} von ${je.length} Schritten`, gemessen: true, quelle, darfEinstellen: false,
+  const eigen = je.filter((s) => s.herkunft !== "standard");   const leer = je.length === 0 && an(q.schalter, "fix:planspiel_keine_fakezahlen_1219");   // HOTFIX 19.12 (QUELLEN) : lu mais vide ≠ « 0 von 0 » ; non lu = nichtGemessen plus haut
+  out.eintraege.push({ id: "esk.schutz", bereich: "eskalation", titel: "Eskalation · geschützte Schritte", wert: leer ? "keine geschützten Schritte gelesen" : `${geschuetzt.length} von ${je.length} Schritten`, gemessen: true, quelle, darfEinstellen: false,
     zahlen: { schritte: je.length, geschuetzt: geschuetzt.length, eigeneKette: eigen.length },
-    text: `${geschuetzt.length} von ${je.length} Schritten sind geschützt (Lohn, Geld, Kunde oder nicht freigegeben): dort nur Erinnerung und Leitung — Stufe 2 (Vertretung) und Stufe 4 (Geschäftsführung) sind zu. Ein Mensch entscheidet.` });
-  out.eintraege.push({ id: "esk.eigen", bereich: "eskalation", titel: "Eskalation · eigene Ketten", wert: `${eigen.length} ${eigen.length === 1 ? "Schritt" : "Schritte"}`, gemessen: true, quelle, darfEinstellen: darf && schalterAn,
-    text: `${eigen.length} ${eigen.length === 1 ? "Schritt hat" : "Schritte haben"} eine eigene Kette; die anderen folgen dem Standard.${darf ? "" : " Nur die Geschäftsführung ändert Eskalationsketten."}` });
+    text: leer ? "Keine geschützten Schritte gelesen: die Antwort nennt keinen Schritt." : `${geschuetzt.length} von ${je.length} Schritten sind geschützt (Lohn, Geld, Kunde oder nicht freigegeben): dort nur Erinnerung und Leitung — Stufe 2 (Vertretung) und Stufe 4 (Geschäftsführung) sind zu. Ein Mensch entscheidet.` });
+  out.eintraege.push({ id: "esk.eigen", bereich: "eskalation", titel: "Eskalation · eigene Ketten", wert: leer ? "keine eigenen Ketten gelesen" : `${eigen.length} ${eigen.length === 1 ? "Schritt" : "Schritte"}`, gemessen: true, quelle, darfEinstellen: darf && schalterAn,
+    text: `${leer ? "Keine eigenen Ketten gelesen: die Antwort nennt keinen Schritt." : `${eigen.length} ${eigen.length === 1 ? "Schritt hat" : "Schritte haben"} eine eigene Kette; die anderen folgen dem Standard.`}${darf ? "" : " Nur die Geschäftsführung ändert Eskalationsketten."}` });
   for (const s of je) {
     out.eintraege.push({ id: `esk.schritt.${s.ablauf}.${s.nr}`, bereich: "eskalation", titel: `Eskalation · ${s.ablauf.replace(/_/g, " ")} · Schritt ${s.nr}`, wert: s.kette ? ketteWorte(s.kette) : NICHT_GEMESSEN,
       gemessen: !!s.kette, quelle, darfEinstellen: darf && schalterAn, ablauf: s.ablauf, nr: s.nr, geschuetzt: s.schutz !== null, herkunft: s.herkunft,

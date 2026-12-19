@@ -51,3 +51,10 @@ intérieur hors « Jetzt »).
 
 **Au téléphone avec les Quartiere** (correction du 19.12., voir `planspiel-design-premium-1218.md`) : la Zeitleiste passe sous
 le bouton « Quartiere » au lieu d'en couvrir le bas.
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — le Zeitregler du Leitstand pour la ville (passé et Vorschau), lecture seule hors « Jetzt ». Une semaine non lue dit « nicht gelesen » ou « Daten fehlen » ; ce qui n'est lu que pour maintenant ne reprend jamais la valeur d'aujourd'hui. Aucune écriture hors « Jetzt », hors R3.
+**À allumer avec** : `zwilling:q6_konzept_1213` (déjà « an » en prod). Cohérent avec `planspiel:baustellen_1218` (même curseur). N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
+**Rückweg** : `update public.app_config set value = value - 'planspiel:zeit_1218' where key = 'read_from';` (la semaine choisie ne vit que dans l'onglet).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** La paie n'est ni lue ni montrée ; les projets de la semaine sont ceux qu'on lit déjà.

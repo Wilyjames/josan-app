@@ -1,8 +1,10 @@
 // V2 · C2-EINSTELLEN-B (lot 23, compte 2) · §2bis « tout eingestellt » sur propagation, dossier, ausfuehrung, zeit.
 // Chaque valeur par défaut est sourcée ; un réglage donné par l'appelant n'est jamais remplacé (même sortie qu'avant) ;
 // les moteurs aktiviert ne changent pas : aucun fichier hors de la V2 n'importe les voreinstellung (clé AUS = app identique).
-import { describe, it, expect } from "vitest";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { describe, it, expect, vi } from "vitest";
+import fs, { readdirSync, statSync } from "node:fs";   // fs.readFileSync : espionnable (contre-épreuve PAIE)
+import { PAIE_NAME } from "../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète + tout chemin contenant « lohn » (casse ignorée : LohnAusgleichHinweis.jsx), AVANT toute lecture
+const readFileSync = (...a) => fs.readFileSync(...a);
 import { join, relative } from "node:path";
 import { reinheit } from "../kern/__tests__/reinheit.js";
 import { berlinMinuten } from "../kern/zeit.js";
@@ -22,6 +24,7 @@ import { signalVon } from "../../signale1216/signalPlan.js";
 const T0 = berlinMinuten("2026-12-14", "06:00");
 const DATEIEN = ["propagation", "dossier", "ausfuehrung", "zeit"].map((m) => `src/modules/v2/${m}/voreinstellung.js`);
 const WURZEL = new URL("../../../../", import.meta.url).pathname;
+const istPaie = (p) => { const r = (p.startsWith("/") ? relative(WURZEL, p) : p).split("\\").join("/"); return /lohn/i.test(r) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
 
 describe("concept 12.1 / 12.3 · propagation : délai par défaut de chaque événement (signalPlan)", () => {
   it("chaque événement V2 est classé : signal avec frist, manuel (Projekte/Geld) ou sans défaut — aucun oublié", () => {
@@ -145,9 +148,17 @@ describe("concept 16.6 · clé AUS = app identique : pureté et aucun import hor
   }
   it("aucun fichier hors de src/modules/v2 n'importe un voreinstellung de ce lot", () => {
     const SRC = join(WURZEL, "src");
-    const alle = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? (n === "node_modules" ? [] : alle(p)) : /\.(js|jsx)$/.test(n) ? [p] : []; });
-    const treffer = alle(SRC).filter((p) => !p.includes("/modules/v2/"))
-      .filter((p) => /(propagation|dossier|ausfuehrung|zeit)\/voreinstellung/.test(readFileSync(p, "utf8")));
+    const alle = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (istPaie(p)) return [];   /* PAIE : exclu par son NOM, AVANT stat et lecture */ return statSync(p).isDirectory() ? (n === "node_modules" ? [] : alle(p)) : /\.(js|jsx)$/.test(n) ? [p] : []; });
+    const spion = vi.spyOn(fs, "readFileSync");   // PAIE : contre-épreuve — le parcours n'ouvre AUCUN fichier de paie
+    let treffer, gelesen;
+    try {
+      treffer = alle(SRC).filter((p) => !p.includes("/modules/v2/"))
+        .filter((p) => /(propagation|dossier|ausfuehrung|zeit)\/voreinstellung/.test(readFileSync(p, "utf8")));
+      gelesen = spion.mock.calls.map(([f]) => relative(WURZEL, String(f)).split("\\").join("/"));
+    } finally { spion.mockRestore(); }
+    expect(gelesen.length).toBeGreaterThan(100);
+    expect(gelesen.filter((f) => PAIE_NAME.test(f) || /lohn/i.test(f))).toEqual([]);
+    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js"]) expect(istPaie(f), f).toBe(true);
     expect(treffer).toEqual([]);
   });
 });

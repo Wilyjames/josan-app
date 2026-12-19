@@ -60,7 +60,7 @@ const ZUGANG_ALLE = ["chiffres_1219", "ecran_dossier_1217", "ecran_krise_1217", 
   "inverse_1219", "krise_voll_1218", "libellen_1218", "messen_1219", "niveau4_1219", "pilot_1219", "ressourcen_1219", "selbst_faelle_1217", "warum_1218"];
 
 // Fichiers de paie : JAMAIS lus, même pour y chercher une clé.
-const LOHN = /(^|\/)(lohn[^/]*|AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$|\/modules\/lohn\/|\/lib\/lohn/i;   // I157e : /i — comme PAIE_REGEL (LohnAusgleichHinweis.jsx était lu)
+const LOHN = /(^|\/)(lohn[^/]*|AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$|\/modules\/lohn\/|\/lib\/lohn|(^|\/)lohn/i;   // I173 : /i (LohnAusgleichHinweis.jsx était OUVERT : « lohn » ratait « Lohn »)
 
 /** Toutes les clés c2 lues par src/ (hors tests, hors paie), triées. */
 export function c2Schluessel() {
@@ -69,7 +69,8 @@ export function c2Schluessel() {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
       const rel = path.relative(WURZEL, p).split(path.sep).join("/");
-      if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules" && !LOHN.test(rel + "/")) gehen(p); continue; }   // I157e (PAIE_NAME) : un dossier de paie (src/modules/lohn) n'est pas même parcouru
+      if (LOHN.test(rel) || /lohn/i.test(e.name)) continue;   // I173 : paie écartée par son NOM, AVANT stat et lecture
+      if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") gehen(p); continue; }
       if (!/\.(m?js|jsx)$/.test(e.name) || /\.test\./.test(e.name) || LOHN.test(rel)) continue;
       for (const m of fs.readFileSync(p, "utf8").matchAll(/concept:v2_[a-z0-9_]*[a-z0-9]/g)) s.add(m[0]);
     }
@@ -308,21 +309,8 @@ const karteB = (wert, extra = {}) => ({ ...Object.fromEntries(BASIS.map((k) => [
 const PROD_DATEI = new URL("./aus-octet-prod-3da9.json", import.meta.url);
 // Relevé du 19.12 (essai 229fb3c467 contre prod 3da90656fb) : aucune classe (d).
 export const PROD_ABWEICHUNGEN = {
-  "A · ergebnis": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "A · mz": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "A · mzMa": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "A · terrainMa": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "A · ueberwachung": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
   "A · lageVoll": { klasse: "b+c", commit: "d5ad28b54b, 0f091c6ddc, 6d92b75b84", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé (V2Stil + .v2l-* 2.75rem, ol.v2l-kette sans style en ligne 0px) ; C LANGUE « » → „ “ ; data-v2l-gesamt" },
-  "P · dossier": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "P · ergebnis": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "P · mz": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "P · mzMa": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "P · selbst": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
   "P · stadt": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "P · ueberwachung": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "P · vergleich": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "P · wochenplan": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
   "P · lageVoll": { klasse: "b+c", commit: "d5ad28b54b, 0f091c6ddc, 6d92b75b84", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé (V2Stil + .v2l-* 2.75rem, ol.v2l-kette sans style en ligne 0px) ; C LANGUE « » → „ “ ; data-v2l-gesamt" },
   "P · lage": { klasse: "b+c", commit: "d5ad28b54b, a131179421, 0f091c6ddc", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé ; NULL-STATT-0 : Lage non lue → « nicht gelesen » au lieu de « 0 » ; C LANGUE „ “" },
   "P · terrainLeitung": { klasse: "b+c", commit: "d5ad28b54b, a131179421, 0f091c6ddc", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé ; NULL-STATT-0 : Lage non lue → « nicht gelesen » au lieu de « 0 » ; C LANGUE „ “" },

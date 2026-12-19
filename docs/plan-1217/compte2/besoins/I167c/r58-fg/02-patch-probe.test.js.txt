@@ -1,0 +1,12 @@
+import { it, expect, afterEach } from "vitest";
+import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
+import { zusatzLesen } from "../../modules/v2/anschluss/zusatz.js";
+afterEach(() => schalterLeserSetzen(null));
+const DB = { "state:fuhrpark": { fahrzeuge: [], zuordnungen: [] }, "state:fahrgemeinschaft_vorschlaege": { vorschlaege: [{ datum: "2026-12-17" }], staende: { a: "x" } } };
+it("patch : AUS → champ absent, clé non lue ; AN → déposé", async () => {
+  const lu = []; const lesen = async (k) => { lu.push(k); return DB[k] ?? null; };
+  schalterLeserSetzen(() => ({}));
+  const a = await zusatzLesen({ lesen }); expect("fgVorschlaege" in a).toBe(false); expect(lu).not.toContain("state:fahrgemeinschaft_vorschlaege");
+  schalterLeserSetzen(() => ({ "concept:v2_fg_echt_1219": "an" }));
+  const b = await zusatzLesen({ lesen }); expect(b.fgVorschlaege).toEqual({ vorschlaege: [{ datum: "2026-12-17" }], staende: { a: "x" }, stand: null });
+});

@@ -1,0 +1,99 @@
+From 5000deabd174ae5e251e3985b1a844da22757af9 Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 08:57:48 +0100
+Subject: [PATCH] =?UTF-8?q?I148j=20resilienz=20:=20resilienz/letzterMoment?=
+ =?UTF-8?q?.js=20=E2=80=94=20date=20avec=20ann=C3=A9e=20(TT.MM.JJJJ)=20sou?=
+ =?UTF-8?q?s=20fix:v2=5Fdatum=5Fjahr=5Frest=5F1219=20;=20AUS=20=3D=20l'exp?=
+ =?UTF-8?q?ression=20d'hier=20;=20banc=20src/=5F=5Ftests=5F=5F/c2-datum-ja?=
+ =?UTF-8?q?hr-rest-1219/resilienz=20(AUS=20=3D=20r=C3=A9f=C3=A9rence=20du?=
+ =?UTF-8?q?=20code=20d'avant,=20AN=20=3D=20ann=C3=A9e,=20UTC+Berlin)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../resilienz.ref.json                        |  4 ++
+ .../c2-datum-jahr-rest-1219/resilienz.test.js | 38 +++++++++++++++++++
+ src/modules/v2/resilienz/letzterMoment.js     |  3 +-
+ 3 files changed, 44 insertions(+), 1 deletion(-)
+ create mode 100644 src/__tests__/c2-datum-jahr-rest-1219/resilienz.ref.json
+ create mode 100644 src/__tests__/c2-datum-jahr-rest-1219/resilienz.test.js
+
+diff --git a/src/__tests__/c2-datum-jahr-rest-1219/resilienz.ref.json b/src/__tests__/c2-datum-jahr-rest-1219/resilienz.ref.json
+new file mode 100644
+index 0000000000..3b4f21d455
+--- /dev/null
++++ b/src/__tests__/c2-datum-jahr-rest-1219/resilienz.ref.json
+@@ -0,0 +1,4 @@
++{
++ "uhrText(Math.floor(Date.parse(\"2026-12-18T20:05:00Z\") / 60000))": "21:05 Uhr (18.12.)",
++ "uhrText(Math.floor(Date.parse(\"2026-12-31T23:30:00Z\") / 60000))": "00:30 Uhr (01.01.)"
++}
+diff --git a/src/__tests__/c2-datum-jahr-rest-1219/resilienz.test.js b/src/__tests__/c2-datum-jahr-rest-1219/resilienz.test.js
+new file mode 100644
+index 0000000000..0e6238eab4
+--- /dev/null
++++ b/src/__tests__/c2-datum-jahr-rest-1219/resilienz.test.js
+@@ -0,0 +1,38 @@
++// I148j (COMPTE 2, 19.12.2026) — fix:v2_datum_jahr_rest_1219 · resilienz (src/modules/v2/resilienz/letzterMoment.js).
++//  ① AUS (absente, "aus", "AN", true) : chaque valeur === la référence relevée sur le code d'AVANT le patch (I148J_REF=1).
++//  ② AN : l'année est là (TT.MM.JJJJ, zeit/anzeigeDatum.js). Contre-épreuve : ② est rouge sur le code d'avant.
++//  Les fonctions non exportées sont lues dans la source (ligne exacte « const NOM = … ; ») et exécutées telles quelles.
++//  Ce banc n'ouvre ni n'importe aucun fichier de paie.
++import fs from "node:fs";
++import path from "node:path";
++import { it, expect, afterEach } from "vitest";
++import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
++import * as JAHR from "../../modules/v2/datumjahr/schalter.js";
++import { uhrText } from "../../modules/v2/resilienz/letzterMoment.js";
++
++const QUELLE = fs.readFileSync(path.join(process.cwd(), "src/modules/v2/resilienz/letzterMoment.js"), "utf8");
++const zeile = (n) => { const m = QUELLE.match(new RegExp(`^\\s*const ${n} = (.*);\\s*(//.*)?$`, "m")); if (!m) throw new Error(`${n} introuvable`); return m[1]; };
++const DEPS = [];
++const helfer = (n) => new Function(...DEPS, "datumJahrRestAn", "tagMitJahr", `return (${zeile(n)});`)(...DEPS.map((d) => new Function(`return (${zeile(d)});`)()), JAHR.datumJahrRestAn || (() => false), JAHR.tagMitJahr || ((x) => x));
++const FAELLE = [
++  ['uhrText(Math.floor(Date.parse("2026-12-18T20:05:00Z") / 60000))', () => uhrText(Math.floor(Date.parse("2026-12-18T20:05:00Z") / 60000))],
++  ['uhrText(Math.floor(Date.parse("2026-12-31T23:30:00Z") / 60000))', () => uhrText(Math.floor(Date.parse("2026-12-31T23:30:00Z") / 60000))],
++];
++const REF = new URL("./resilienz.ref.json", import.meta.url);
++const karte = (v) => { const k = {}; if (v !== undefined) k["fix:v2_datum_jahr_rest_1219"] = v; schalterLeserSetzen(() => k); };
++afterEach(() => schalterLeserSetzen(null));
++const wert = (f) => { try { return String(f()); } catch (e) { return `FEHLER ${(e && e.message) || e}`; } };
++
++if (process.env.I148J_REF === "1") {
++  it("référence (code d'avant)", () => { karte(undefined); fs.writeFileSync(REF, JSON.stringify(Object.fromEntries(FAELLE.map(([n, f]) => [n, wert(f)])), null, 1) + "\n"); });
++} else {
++  const ref = JSON.parse(fs.readFileSync(REF, "utf8"));
++  it.each([["absente", undefined], ["aus", "aus"], ["AN", "AN"], ["true", true]])("① AUS (%s) = le code d'avant, à l'octet", (_, v) => {
++    karte(v); for (const [n, f] of FAELLE) expect(wert(f), n).toBe(ref[n]);
++  });
++  it("② AN : l'année est là", () => {
++    karte("an"); let mitDatum = 0;
++    for (const [n, f] of FAELLE) { const a = wert(f); expect(a, n).not.toMatch(/^FEHLER/); if (/\d{2}\.\d{2}\./.test(ref[n])) { mitDatum++; expect(a, n).toMatch(/\d{2}\.\d{2}\.20\d{2}/); expect(a, n).not.toMatch(/\d{2}\.\d{2}\.(?!\d)/); } else expect(a, n).toBe(ref[n]); }
++    expect(mitDatum).toBeGreaterThan(0);
++  });
++}
+diff --git a/src/modules/v2/resilienz/letzterMoment.js b/src/modules/v2/resilienz/letzterMoment.js
+index 3c5236ece2..555bc85a40 100644
+--- a/src/modules/v2/resilienz/letzterMoment.js
++++ b/src/modules/v2/resilienz/letzterMoment.js
+@@ -11,6 +11,7 @@
+ //  PUR : kern seulement.
+ // ============================================================
+ import { berlinTeile, stundenText } from "../kern/index.js";
++import { datumJahrRestAn, tagMitJahr } from "../datumjahr/schalter.js";   // I148j : fix:v2_datum_jahr_rest_1219 (AUS = l'expression d'hier)
+ 
+ const liste = (x) => (Array.isArray(x) ? x : []);
+ const ganz = (n) => Number.isInteger(n) && n >= 0;
+@@ -19,7 +20,7 @@ export const ARTEN = Object.freeze(["freigabe", "vorbereitung", "fahrt", "sonsti
+ /** « 20:15 (Mo 14.12.) » en heure de Berlin. */
+ export function uhrText(minute) {
+   const t = berlinTeile(minute);
+-  return `${t.uhr} Uhr (${t.tag.slice(8, 10)}.${t.tag.slice(5, 7)}.)`;
++  return datumJahrRestAn() ? `${t.uhr} Uhr (${tagMitJahr(t.tag)})` : `${t.uhr} Uhr (${t.tag.slice(8, 10)}.${t.tag.slice(5, 7)}.)`;
+ }
+ 
+ const dauerVon = (stufe) => (Array.isArray(stufe) ? Math.max(0, ...stufe.map((s) => s.dauerMin)) : stufe.dauerMin);
+-- 
+2.43.0
+

@@ -26,6 +26,7 @@ import path from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
+import { istPaie } from "../lib/paie-pfad.mjs";   // I173 : liste complète, insensible à la casse
 
 // ---------- ① le front ----------
 /** Fichiers de paie : jamais ouverts (PROMPT-COMPTE-2 §2). Testé sur le CHEMIN seulement. */
@@ -33,7 +34,8 @@ export function istLohnPfad(p) {
   const s = p.split(path.sep).join("/");
   const b = s.split("/").pop();
   return /^lohn/i.test(b) || /(^|\/)src\/lib\/lohn/.test(s) || /(^|\/)src\/modules\/lohn\//.test(s)
-    || b === "AbwesenheitenView.jsx" || /(^|\/)src\/lib\/woche\.js$/.test(s) || b === "vertretungQuelle.js" || b === "lohnPruefung.js";
+    || b === "AbwesenheitenView.jsx" || /(^|\/)src\/lib\/woche\.js$/.test(s) || b === "vertretungQuelle.js" || b === "lohnPruefung.js" || b === "maLohnSicht.js"   // I154j : maLohnSicht.js manquait
+    || istPaie(s) || /(^|\/)lohn/i.test(s);   // I173 : src/modules/Lohn/… (casse) aussi ; liste complète de scripts/lib/paie-pfad.mjs
 }
 const istBank = (s) => /(^|\/)(__tests__|__mocks__|test|tests)\//.test(s) || /\.(test|spec)\.[cm]?[jt]sx?$/.test(s);
 

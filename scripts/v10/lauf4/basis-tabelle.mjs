@@ -50,6 +50,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, resolve as pfadAuf } from "node:path";
 import { RACINE } from "./geste-schema.mjs";
+import { istPaie } from "../../lib/paie-pfad.mjs";   // I154l : la paie est sautée AVANT lecture
 
 /** L'unique table de l'app (src/supabase.js:183) et sa colonne de clef. */
 export const TABELLE = "app_state";
@@ -58,14 +59,27 @@ export const SPALTE = "key";
 const TEXT = new Map();
 const lies = (datei) => {
   const p = datei.startsWith("/") ? datei : pfadAuf(RACINE, datei);
-  if (!TEXT.has(p)) TEXT.set(p, existsSync(p) ? readFileSync(p, "utf8") : null);
+  if (!TEXT.has(p)) TEXT.set(p, !istPaie(p) && existsSync(p) ? readFileSync(p, "utf8") : null);   // I154l
   return TEXT.get(p);
 };
 
 const KONST = new Map();
+// I154l (compte 2) — INSTANTANÉ FIGÉ des constantes de clef que des portes HORS paie importent d'un fichier de PAIE.
+// Le fichier de paie n'est jamais lu (istPaie, avant lecture) ; la valeur vient des drehbuch/*.kontrolle.json
+// versionnés (basis.filter « eq.app:stammdaten » de funktionenRepository, mitarbeiterRepository…). Si un import
+// de paie demande une autre constante, elle manque : basisFuer le dit (« aucune écriture… »), rien n'est deviné.
+export const PAIE_KONSTANTEN = Object.freeze({
+  "src/lib/lohnsaetze.js": Object.freeze({ STAMMDATEN_KEY: "app:stammdaten" }),
+});
+const relativ = (datei) => { const p = datei.startsWith("/") ? datei : pfadAuf(RACINE, datei); return (p.startsWith(RACINE) ? p.slice(RACINE.length + 1) : p).split("\\").join("/"); };
 /** Les constantes de clef d'un fichier, et celles qu'il importe. */
 export function konstanten(datei) {
   if (KONST.has(datei)) return KONST.get(datei);
+  if (istPaie(datei)) {                                  // I154l : la paie n'est pas lue, sa part est figée
+    const m = new Map(Object.entries(PAIE_KONSTANTEN[relativ(datei)] || {}));
+    KONST.set(datei, m);
+    return m;
+  }
   const t = lies(datei) || "";
   const m = new Map();
   KONST.set(datei, m);                                   // avant la récursion : pas de boucle

@@ -1,0 +1,107 @@
+From eae61459a831e51330f91e8dcf8aff806a8679a7 Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 08:57:47 +0100
+Subject: [PATCH] =?UTF-8?q?I148j=2000=20:=20cl=C3=A9=20fix:v2=5Fdatum=5Fja?=
+ =?UTF-8?q?hr=5Frest=5F1219=20(AUS)=20=E2=80=94=20lecteur=20datumjahr/scha?=
+ =?UTF-8?q?lter.js=20(schalterAn=20=3D=3D=3D=20true=20;=20tagMitJahr=20par?=
+ =?UTF-8?q?=20zeit/anzeigeDatum.js),=20fiche=20c2,=20c2-cles-2bis=20+=20la?=
+ =?UTF-8?q?=20cl=C3=A9=20(67)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ docs/schalter/fix-v2-datum-jahr-rest-1219.md  | 37 +++++++++++++++++++
+ .../v2/__tests__/c2-cles-2bis-1219.test.js    |  3 +-
+ src/modules/v2/datumjahr/schalter.js          | 14 +++++++
+ 3 files changed, 53 insertions(+), 1 deletion(-)
+ create mode 100644 docs/schalter/fix-v2-datum-jahr-rest-1219.md
+ create mode 100644 src/modules/v2/datumjahr/schalter.js
+
+diff --git a/docs/schalter/fix-v2-datum-jahr-rest-1219.md b/docs/schalter/fix-v2-datum-jahr-rest-1219.md
+new file mode 100644
+index 0000000000..930883eec3
+--- /dev/null
++++ b/docs/schalter/fix-v2-datum-jahr-rest-1219.md
+@@ -0,0 +1,37 @@
++# fix:v2_datum_jahr_rest_1219 — V2 · TT.MM.JJJJ für die 11 restlichen Daten ohne Jahr (compte 2, I148j)
++
++**Profil** : alle Profile mit V2-Bildschirmen (Büro, Disponent, Geschäftsführung, Mitarbeiter) — jedes Profil sieht die Daten, die es heute schon sieht, mit Jahr („18.12.2026“ statt „18.12.“); kein Profil sieht mehr als vorher.
++
++**Clé** : `read_from["fix:v2_datum_jahr_rest_1219"] = "an"` — livrée **AUS** (absente), client seulement. Lue par
++`datumJahrRestAn` (`src/modules/v2/datumjahr/schalter.js`, `schalterAn(…) === true`). Le jour est écrit par
++`tagMitJahr`, qui appelle `zeit/anzeigeDatum.js` (09873ecc77, I158 : prérequis). **Empfehlung: an** (règle d'écran n° 4 du
++Chef : TT.MM.JJJJ).
++
++**Pourquoi** : relevé I163d (`docs/plan-1217/compte2/besoins/I163d/ueberwachung-datum/LISEZ-MOI.md`) : 11 lignes REPRISE
++écrivent une date sans année. Ces fichiers sont au compte 1 : les correctifs sont des patchs C1, un par écran
++(`docs/plan-1217/compte2/besoins/I148j/`). Une seule clé couvre le lot.
++
++**Ce que fait la clé (AN)** : à chaque site, le jour prend l'année. Rien d'autre ne change (heure, jour de la semaine, mots) :
++- Lage-Kopf `ansicht/lagekopf/modell.js` `kurz` : « KW 51 · Do 17.12.2026 abgeschlossen » ;
++- Warum · Dossier `ansicht/warum/dossier.js` `berlinZeit` : « Fr 18.12.2026 21:05 » ;
++- Mein Zwilling (10.4) `audit104/erster.js` `datumDe` : « Frist 18.12.2026 » ;
++- Resilienz `resilienz/letzterMoment.js` `uhrText` : « 21:05 Uhr (18.12.2026) » ;
++- Anschluss `anschluss/echt.js` `tagText`, `namenSicht.js` `tagKurz`, `zielEcht.js` `tag`, `quellenZeit.js` `tagKurz` :
++  « Fr 18.12.2026 », « 14.12.2026–20.12.2026 », « 18.12.2026 21:05 » ;
++- Quellen `quellen/stempel.js` `standText` et `nachbarText` : « Stand 18.12.2026 21:05 », « S−1 07.12.2026–13.12.2026 » ;
++- A53 `a53/rueckgabe.js` `tagKurz` : « Fr 18.12.2026 ».
++Pas de CSS, pas de lookbehind, pas de px.
++
++Lohn/Projekte : manuell, auf Wunsch des Chefs — la clé ne touche ni la paie ni les projets.
++
++**Rückweg** : clé absente ou ≠ "an" → chaque site rend l'expression d'hier : l'App est identique, à l'octet (bancs
++`src/__tests__/c2-datum-jahr-rest-1219/`, référence relevée sur le code d'avant). Rien n'est écrit ni lu en base : aucune donnée,
++aucune migration, rien à défaire.
++
++## Valeurs par défaut
++Aucune valeur à régler : un interrupteur (`datumJahrRestAn`, `datumjahr/schalter.js`) ; le format vient de
++`zeit/anzeigeDatum.js` (TT.MM.JJJJ, source : règle d'écran n° 4, I158).
++
++## Preuve
++10 bancs `src/__tests__/c2-datum-jahr-rest-1219/<écran>.test.js` (UTC et Europe/Berlin) : AUS (absente, "aus", "AN", true) =
++la référence du code d'avant ; AN : l'année est là ; contre-épreuve : le test AN est rouge sur le code d'avant.
+diff --git a/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js b/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
+index a53c8a799a..5c5893cb12 100644
+--- a/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
++++ b/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
+@@ -90,6 +90,7 @@ const LECTEUR = {
+   "fix:sicht_reel_leser_1219": "ansicht/zwilling/reel.js",   // I160b : clé c2 neuve (cfd55347d0, renvoi C1 P-61), fiche fix-sicht-reel-leser-1219.md
+   "ma:sicht_nur_ich_1219": "../maHeute/nurIch1219.js",   // I154d : clé c2 de la tête (I156, COMPTE2, fiche ma-sicht-nur-ich-1219.md) ; lecteur HORS v2
+   "fix:v2_sans_kopie_1219": "ansicht/ohnekopie/schalter.js",   // I159 (C2-SANS-KOPIE) : clé c2, fiche c2
++  "fix:v2_datum_jahr_rest_1219": "datumjahr/schalter.js",   // I148j : clé c2 neuve (patchs C1 I148j), fiche fix-v2-datum-jahr-rest-1219.md
+   "concept:v2_rechnungen_echt_1219": "gedaechtnis/lesen/rechnungenEcht.js",   // I161 (R25) : lecteur réel des factures
+   "fix:assistent_ma_abwesend_1219": "../../lib/assistent/wissen/gruppe-betrieb.js",   // I150e/01 (besoin compte 2, d95023367a) : clé c2, fiche c2 ; lecteur HORS v2 (assistant)
+ };
+@@ -159,7 +160,7 @@ describe("§2bis · inventaire fermé des clés c2", () => {
+     expect(ohne).toEqual([]);
+   });
+   it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
+-    expect(CLES.length).toBe(66);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219
++    expect(CLES.length).toBe(67);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I148j : + fix:v2_datum_jahr_rest_1219
+     const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
+     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
+   });
+diff --git a/src/modules/v2/datumjahr/schalter.js b/src/modules/v2/datumjahr/schalter.js
+new file mode 100644
+index 0000000000..eb960e77f9
+--- /dev/null
++++ b/src/modules/v2/datumjahr/schalter.js
+@@ -0,0 +1,14 @@
++// ============================================================
++//  V2 · datumjahr/schalter.js (compte 2, I148j, 19.12.2026) — règle d'écran n° 4 du Chef (TT.MM.JJJJ) pour les 11 dates
++//  sans année relevées par I163d dans des fichiers REPRISE (lagekopf, warum/dossier, audit104, resilienz, anschluss ×4,
++//  quellen/stempel ×2, a53). Clé fix:v2_datum_jahr_rest_1219, livrée AUS (absente, illisible, toute valeur ≠ « an ») :
++//  chaque site garde son expression d'hier, à l'octet. AN : le jour s'écrit TT.MM.JJJJ par zeit/anzeigeDatum.js.
++//  Fiche : docs/schalter/fix-v2-datum-jahr-rest-1219.md. Pur, sans lookbehind. Hors de zeit/ : zeit/ reste dans v2 (garde zeit.test.js).
++// ============================================================
++import { schalterAn } from "../../../lib/schalterKarte.js";
++import { anzeigeDatum } from "../zeit/anzeigeDatum.js";
++
++export const V2_DATUM_JAHR_REST = "fix:v2_datum_jahr_rest_1219";
++export const datumJahrRestAn = () => { try { return schalterAn(V2_DATUM_JAHR_REST) === true; } catch { return false; } };
++/** Un jour ISO (« 2026-12-18 », ou le début d'un instant ISO) → « 18.12.2026 », par anzeigeDatum. */
++export const tagMitJahr = (iso) => anzeigeDatum(String(iso == null ? "" : iso).slice(0, 10));
+-- 
+2.43.0
+

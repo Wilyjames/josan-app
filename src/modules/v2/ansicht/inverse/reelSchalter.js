@@ -11,6 +11,11 @@ import { BETRAEGE_STANDARD } from "../../ziel/rahmen.js"; import { rechtOderList
 
 export const V2_INVERSE_REEL = "concept:v2_inverse_reel_1219";
 export const v2InverseReelAn = () => { try { return schalterAn(V2_INVERSE_REEL) === true; } catch { return false; } };
+// I150k (compte 2) · fix:v2_inverse_sicht_1219, livrée AUS (fiche docs/schalter/fix-v2-inverse-sicht-1219.md) : AN → « Ziel suchen
+// · echter Plan » (simulation sur le plan de TOUTE l'entreprise) n'est monté que pour un profil qui a le droit plan (sicht.js,
+// mêmes droits que le Verlauf) ; le Mitarbeiter, ou un profil sans droit plan, ne voit pas de simulation. AUS : à l'octet.
+export const V2_INVERSE_SICHT = "fix:v2_inverse_sicht_1219";
+export const v2InverseSichtAn = () => { try { return schalterAn(V2_INVERSE_SICHT) === true; } catch { return false; } };
 
 export function betragRolle(akteur) {
   let a = akteur;
