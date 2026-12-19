@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
-import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
+import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js"; import { dossierAuditAn } from "../../../lib/dossierAudit1219.js";
 import { planWirkungJetzt, planWirkungAbonnieren, planWirkungSchliessen, planWirkungRueckgaengig, nochAktuell } from "../../../lib/planung/planWirkung.js";
 import { wirkungRechnen, stundenText } from "./wirkungRechnen.js";
 
@@ -78,10 +78,10 @@ function useStand() { return useSyncExternalStore(planWirkungAbonnieren, planWir
 export const PROJEKTE_NICHT_GELESEN = Object.freeze([]); function useProjekte(an) {   // fix:kein_falsches_gruen_1219 : projets non lus ≠ « nicht berührt »
   const q = useQuery({
     queryKey: ["projekte"], enabled: an, staleTime: 60000,
-    queryFn: async () => { const { projekteRepository } = await import("../../projekte/repository.js"); return projekteRepository.liste(); },
+    queryFn: async () => { if (dossierAuditAn()) { const [{ sGetStand }, { PROJEKTE_KEY }] = await Promise.all([import("../../../lib/storage.js"), import("../../projekte/logic.js")]); const r = await sGetStand(PROJEKTE_KEY, []); if (r.gefallen) throw new Error("projekte nicht gelesen"); return r.wert; } const { projekteRepository } = await import("../../projekte/repository.js"); return projekteRepository.liste(); },   // fix:dossier_audit_1219 : liste() rend le repli [] quand la lecture tombe (jamais isError)
   });
   if (!an) return null;
-  if (q.isError) return keinFalschesGruenAn() ? PROJEKTE_NICHT_GELESEN : [];
+  if (q.isError && dossierAuditAn()) return PROJEKTE_NICHT_GELESEN; if (q.isError) return keinFalschesGruenAn() ? PROJEKTE_NICHT_GELESEN : [];
   return Array.isArray(q.data) ? q.data : null;
 }
 
