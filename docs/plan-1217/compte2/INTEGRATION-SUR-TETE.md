@@ -57,3 +57,22 @@ keine-paie et le build factice sont joués sur l'union locale des 7 branches (no
   - chaîne `zweiterStand.js → lib/rechte.js → lib/lohnKontoProfile.js` (déjà connue, C1).
   - → **BESOIN** : propriétaires de ces bancs.
 - ② `audit06-1219` exige le texte `tafelBild(quelle, { luecke })`. I121 (502ebd7a4f, C2-SEUL-A06-6) l'a changé dans n en `tafelBild(quelle, umfang54 ? … : { luecke })`. Le banc est rouge sur n **sans** le cherry-pick (vérifié).
+
+## I143 (fenêtre C2-INTEGRATION-ZWILLING : zwilling-reel puis zwilling-graphe)
+
+Tête : `reprise/pose-1218-n-essai` @d50c5e309b. `git cherry` : ba42524cac et 982d547d1b **absents** de la tête (`+`) ; aucun fichier du lot dans la tête.
+**Déjà là, à ne pas refaire** : I136 a poussé `reprise/c2-int-zwilling-reel-1219` @75402d63c0 et `reprise/c2-int-zwilling-graphe-1219` @bfc356b510,
+même contenu, mais sur l'ancienne tête 940486de62 ; sur d50c5e309b, ils **butent sur un conflit** (fichenIndex.json, `git merge-tree`).
+Ces branches ne sont pas réécrites (pas de force-push). Les miennes partent de d50c5e309b, avec le suffixe `-tete`. **La coordination choisit lesquelles prendre.**
+
+| lot | branche @ sha | commits | dépend de | bancs (UTC = Berlin) | conflits / notes |
+|---|---|---|---|---|---|
+| zwilling-reel (#8) | c2-int-zwilling-reel-1219-tete @e691ecef34 | f00f0d2330 = cherry-pick -x ba42524cac ; e691ecef34 = ajustement | — | zwilling-reel-1219 24/24 (① « clé AUS … à l'octet », 5 valeurs) ; voisins verts : zwilling-d2/finition/audit/suite/echt-1218, zeit, ziel-echt-1218, stil-ohne-schluessel, cycles-scenes-1219 | fichenIndex et schalterManifest refaits par leur script. Sur n, **keine-paie rouge** sans ajustement : `ReelModi.jsx → src/supabase.js → src/data/backendFlag.js → (paie, non ouverte)`. ReelModi lit donc le client par `kern/appTor.js` (`appSupabase`, porte A61), et la garde n'est pas relâchée. Fiche : partie zwilling-reel de 6f5dac7f27 (Rückweg « identique ») |
+| zwilling-graphe (#12) | c2-int-zwilling-graphe-1219-tete @b71e1b07a4 | b71e1b07a4 = cherry-pick -x 982d547d1b + générés + fiche | zwilling-reel-tete (ReelModi.jsx) | zwilling-graphe-1219 17/17 (① « clé graphe AUS : l'écran C2-ZWILLING-REEL à l'octet »), zwilling-graphe-1219-chromium 4/4, zwilling-reel-1219 24/24 | générés refaits par leur script ; fiche : partie zwilling-graphe de 6f5dac7f27 |
+
+Sur les deux branches :
+- **keine-paie** : 441/443 (reel) et 441/443 (graphe). Les 2 seuls rouges sont **ceux de la tête seule** (même résultat sur un worktree de d50c5e309b, 437/439) : `ansicht/pilot/V2Pilot.jsx` et `pilotHost.jsx`, « n'atteint plus la paie : retire-le de ROUGE_JSX_19_12 ». C'est l'inverse d'une fuite, et ce banc n'est pas de mon lot → **BESOIN C1** (propriétaire du pilot / A61). `zweiterStand` n'est plus rouge sur d50c5e309b.
+- `ergebnis-1218` : 4/5 ; même rouge sur la tête seule (« aucun fichier hors de ergebnis/ n'importe l'écran »). Il est préexistant et en zone interdite : rien n'est touché.
+- `c2-fichen/pruefen --check` : 13 fiches en défaut, comme la tête ; aucune nouvelle. `zwilling-fichen-index --pruefen` = 0 ; `messung-schalter-manifest --pruefen` = 0.
+- **Build factice** (toutes les VITE_SUPABASE_* = faux) : rc 0, 167 assets, 0 hôte réel. `bank.supabase.co` est le littéral de garde déjà présent dans n.
+- Contrôles : aucun chemin de paie ; épinglés 0 ; zones interdites 0 ; lookbehind 0 ; `<select>` 0 ; px 0 (lignes ajoutées hors bancs).
