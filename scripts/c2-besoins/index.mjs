@@ -38,7 +38,7 @@ export const TETES = [
   { id: "lh", branche: "reprise/hotfix-lookbehind-1218", nom: "f2434b4a77 (l + hotfix lookbehind)" },
   { id: "m", branche: "reprise/pose-1218-m", nom: "pose-1218-m" },
   { id: "n0", branche: "reprise/pose-1218-n-essai", fixe: "e1a1bffb40", nom: "n @e1a1bffb40 (tête du brief I79)" },
-  { id: "n", branche: "reprise/pose-1218-n-essai", fixe: "436faa2846", nom: "n @436faa2846 (tête du jour, I108)" },
+  { id: "n", branche: "reprise/pose-1218-n-essai", fixe: "82b71f3272", nom: "n @82b71f3272 (tête du jour, I108)" },
 ];
 const refDe = (t) => t.fixe || `origin/${t.branche}`;
 
@@ -288,7 +288,8 @@ export const PATCHS = [
     bancs: "7-ereignis ⑥ 16/16 ; série SQL m 76/76 (UTC, Berlin)", dep: "après la chaîne SQL m (540300, 01m, 02→05)" },
   { id: "gc-01", poseN: "7", chemin: `${B}/garde-cycles/01-fix403-paresseux-stammdatenTabellen.patch`, pose: "n", ordre: 49,
     but: "Cycle lage · init_plausibilitaet → init_logic$17 : stammdatenTabellen importe fix403 paresseusement (await import)",
-    bancs: "c2-cycles/cycles-scenes-1219 9/9 (liste des cas connus vidée), fix-403-client, 14 bancs stammdatenTabellen", dep: "aucune (garde de reprise/c2-garde-cycles-1219)" },
+    bancs: "c2-cycles/cycles-scenes-1219 9/9 (liste des cas connus vidée), fix-403-client, 14 bancs stammdatenTabellen", dep: "aucune (garde de reprise/c2-garde-cycles-1219)",
+    force: { n: "NE PAS POSER : cause levée par C1 b19a244ce1" } },
   { id: "n2-01", poseN: "8", chemin: `${B}/en-chaine-n2/01-stil-aria-disabled.patch`, pose: "n", ordre: 50,
     but: "EN-CHAINE-N2 01 (= bm-01) : règle aria-disabled hors clé, sur n", bancs: "stil-ohne-schluessel 5/5", dep: "ordre 01 → 02 → 03 (git am) ; doublon de bm-01 sur n" },
   { id: "n2-02", poseN: "9", chemin: `${B}/en-chaine-n2/02-lage-port-sur-n2.patch`, pose: "n", ordre: 51, apres: ["n2-01"],
