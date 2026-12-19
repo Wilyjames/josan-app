@@ -1,7 +1,5 @@
 # ui:ma_ln_suivi_v2
 
-**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20012` (`MaAntraege`).
-
 - **Clé** : `app_config.read_from["ui:ma_ln_suivi_v2"]` — allumée : `"an"` (`schalterAn`). Absente ou autre valeur : AUS.
 - **Lecteur** : `src/modules/ln/sakraLnSuivi.js` (`lnSuiviV2An`) ; écran `src/modules/ln/components/SakraLnSuivi.jsx`,
   monté par `SakraLnBereich.jsx` (app Mitarbeiter, Team › Anträge › Leistungsnachweise).
@@ -33,3 +31,5 @@ convertie sous `ln:foto_pdf`), la question « LÖSCHEN » avant de retirer une p
 
 ## Retour arrière
 Retirer la valeur.
+
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20012` (`MaAntraege`).

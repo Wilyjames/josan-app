@@ -1,7 +1,5 @@
 # bautagebuch:abgelehnt_entwurf_1121
 
-**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19961` (`LageMitarbeiter`).
-
 - **Clé** : `app_config.read_from["bautagebuch:abgelehnt_entwurf_1121"]` — allumée : `"an"` (`schalterAn`). Absente ou autre valeur : AUS.
 - **Lecteur** : `src/modules/bautagebuch/abgelehntEntwurf.js` (`abgelehnterEntwurf`), appelé par `components/BautagebuchEintrag.jsx`.
 - **État à la livraison** : AUS (clé neuve, nuit du 21.11.2026, lot `m8/nuit-bautagebuch-entwurf-1121`). Aucune migration.
@@ -27,3 +25,5 @@ Le serveur rejuge tout (`bautagebuch_schreiben`) ; le rejeu ; « Verstanden » ;
 
 ## Retour arrière
 Retirer la valeur.
+
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19961` (`LageMitarbeiter`).

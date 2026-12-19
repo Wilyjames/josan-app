@@ -1,7 +1,5 @@
 # Runbook · Schalter `todo:frist_erinnerung` — die Fristerinnerung der Aufgaben geht einmal am Tag raus (L4 / K4 G27)
 
-**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5577` (`KoordinationWaechter`).
-
 14.11.2026, Couloir RAPPELS. Client : `src/modules/todo/erinnerungsWaechter.js#fristErinnerungAn`,
 gerufen von `src/modules/koordination/components/KoordinationWaechter.jsx`.
 Bank : `src/__tests__/rappels-1114/l4-g27-fristerinnerung-genau-einmal.test.js`.
@@ -50,3 +48,5 @@ abgewiesen ; das zählt als erledigter Tour (kein Rejeu, keine Fehlermeldung).
 
 Dispo-Hülle (der `KoordinationWaechter` ist dort gemountet) → Glocken « Heute fällig » / « überfällig » beim
 Träger der Aufgabe.
+
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5577` (`KoordinationWaechter`).

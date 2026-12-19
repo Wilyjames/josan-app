@@ -1,7 +1,5 @@
 # tagesbericht:datenschutz_angaben
 
-**Profil** : Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.
-
 **Schlüssel:** `app_config.read_from["tagesbericht:datenschutz_angaben"]` — nur der Wert `"an"` schaltet ein; fehlend, `"aus"` oder jeder andere Wert = **AUS**. Wirkt nur zusammen mit `read_from["tagesbericht:modul"] = "an"` (`docs/schalter/tagesbericht-modul.md`).
 **Leser (nur Client, A+2b r5 — Urteil TB.2, Konzept v7):** `src/modules/tagesbericht/schalter.js` (`tagesberichtDatenschutzAngabenAn()` = `tagesberichtAn()` und `schalterAn("tagesbericht:datenschutz_angaben")`, unter try/catch → sonst falsch). Gelesen von `HinweisAngaben.jsx` (Reiter **Stamm** von „Tagesberichte Team“, nur die Leitung).
 **Server:** keiner. Keine Migration liest ihn, keine RPC, kein Recht, keine Ansicht, kein Menüeintrag. Die RPC der Angaben (`tagesbericht_hinweis_angaben_lesen` / `_schreiben`, Migration `20261125330000`) verlangen weiterhin nur `tagesbericht:modul` (Schreiben: die Leitung).
@@ -36,3 +34,5 @@ Der Schlüssel darf danach AN bleiben (spätere Änderungen der Angaben → neue
 ## Beweise
 
 - `src/modules/tagesbericht/__tests__/schalter.test.js` ⑩ bis, `hinweis-angaben.test.jsx` ⑤ (AN: Editor im Stamm; AUS: Stamm von gestern; AN mit `datenschutz` AUS: Editor für die Leitung, „Mein Tagesbericht“ byte-gleich) und ④ bis.
+
+**Profil** : Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.

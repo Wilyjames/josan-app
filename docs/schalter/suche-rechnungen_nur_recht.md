@@ -1,7 +1,5 @@
 # Schalter `suche:rechnungen_nur_recht` — die Lupe zeigt Rechnungen nur dem Profil mit „Kosten & Erlöse“ oder „Leistungsnachweise“
 
-**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5602` (`GlobalSearch`).
-
 11.11.2026 · P040-02 (PARCOURS 040, Disposition ; Regel des Inhabers 27.10 „kein sichtbarer Menüpunkt ohne Recht“).
 Client `src/lib/globalSuche.js` (`RECHNUNGEN_NUR_RECHT_SCHALTER`, `sucheAlles`). Keine Migration.
 Bänke: `src/__tests__/parcours-040-1111/p040-02-schalter-aus-an.test.js` (AUS / EIN),
@@ -108,3 +106,5 @@ Nach höchstens 5 Minuten ist die Lupe wieder die von vorher. Keine Daten wurden
   EIN = kein Treffer für ein Profil ohne `finanzen`/`ln`, Treffer mit Sprung für `finanzen` bzw. `ln`.
 - Am Bildschirm (lokal): Profil Einsatzleitung, Lupe › „rechnung“ oder eine Rechnungsnummer →
   AUS: Zeile „🧾 Nr. … · Kunde · Baustelle“ ausgegraut; EIN: keine Rechnungszeile.
+
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5602` (`GlobalSearch`).

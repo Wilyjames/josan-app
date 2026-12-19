@@ -1,7 +1,5 @@
 # `fuhrpark:tuev_60_server_1204` — le palier 60 jours du TÜV posé par le serveur
 
-**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5557` (`FuhrparkWaechter`).
-
 **Lot** M10 T4a (04.12.2026) · branche `m10/zw-waechter-signale-1204` · migration `20261204200100_fuhrpark_tuev_60_server.sql`
 (`_fz_tuev60_soll`, `fuhrpark_tuev60_ticken`, job pg_cron `fuhrpark-tuev-60` `19 4,5 * * *` = 06:19 Berlin) ;
 navigateur : `src/modules/fuhrpark/server60.js`, `FuhrparkWaechter.jsx` (lignes inchangées en nombre).
@@ -32,3 +30,5 @@ Source illisible : `{lauf:"nicht_gelesen"}`, rien écrit (jamais « en ordre »)
 **Inverse** (jamais joué d'office) : `supabase/rollback/20261204200100_fuhrpark_tuev_60_server_inverse.sql` (job et 2 fonctions ; aucune ligne effacée).
 **Bancs** : `src/__tests__/m10-t45/t45-tuev-60-server-pglite.test.js` (AUS, horloge, parité, illisible, volume, droits, inverse),
 `src/__tests__/m10-t45/t45-client-aus-an.test.jsx` (AUS md5, AN sans double sonnerie).
+
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5557` (`FuhrparkWaechter`).

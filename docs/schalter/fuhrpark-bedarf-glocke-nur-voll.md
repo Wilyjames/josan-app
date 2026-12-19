@@ -1,7 +1,5 @@
 # fuhrpark:bedarf_glocke_nur_voll
 
-**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5557` (`FuhrparkWaechter`).
-
 - **Clé** : `fuhrpark:bedarf_glocke_nur_voll` (carte `app_config.read_from`) — allumée : `"an"` (`schalterAn`). Absente ou autre valeur : éteinte.
 - **Lecteur** : `src/modules/fuhrpark/planBedarf.js` (`bedarfGlockeSender`), appelé par `src/modules/fuhrpark/bedarfGlocke.js`.
 - **État à la livraison** : AUS (clé neuve, 17.11.2026, M6.DIAG). Ne sert que si `fuhrpark:bedarf_glocke` est allumée.
@@ -25,3 +23,5 @@ chaque ouverture de l'un puis de l'autre — ping-pong.
 
 ## Retour arrière
 Retirer la clé de `read_from` : effet à la relecture de la carte (5 minutes).
+
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5557` (`FuhrparkWaechter`).

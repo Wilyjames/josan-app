@@ -1,7 +1,5 @@
 # Runbook · Schalter `ma:nur_ansicht_ohne_tuer` (P104 · Nur-Ansicht ohne Schreib-Tür, 14.11.2026)
 
-**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19991` (`MaAbweichungMelden`).
-
 Client: `src/modules/audit/components/MaAbweichungMelden.jsx` (`NUR_ANSICHT_OHNE_TUER`, gelesen über `data/backendFlag.js#schalterAn`).
 Server: **keine Migration, keine RPC, kein Recht.** Reine Anzeige: der Schalter entfernt einen Knopf, er erlaubt nichts.
 Bänke: `src/modules/audit/__tests__/p104-nur-ansicht-ohne-tuer.test.jsx` (AUS und EIN), und `qm4-die-tuer-des-mitarbeiters.test.jsx` bleibt unverändert — sie beschreibt den Stand AUS.
@@ -22,3 +20,5 @@ update public.app_config set value = value - 'ma:nur_ansicht_ohne_tuer' where ke
 ```
 
 Eintrag in `docs/schalter/ETAT-CIBLE.json`: **noch nicht gesetzt** — diese Datei schreibt M2.t-serveur (T12). Zu tragen: `quelle: "read_from"`, `cle: "ma:nur_ansicht_ohne_tuer"`, `prod: null`, `staging: null`, `valeur_ein: "an"`, `fiche: "docs/schalter/ma-nur-ansicht-ohne-tuer.md"`, `migration: null`.
+
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19991` (`MaAbweichungMelden`).

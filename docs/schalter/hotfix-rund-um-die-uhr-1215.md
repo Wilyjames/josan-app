@@ -1,7 +1,5 @@
 # hotfix:rund_um_die_uhr_1215
 
-**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
-
 **Clé** : `read_from["hotfix:rund_um_die_uhr_1215"]` = "an" (AUS par défaut), client seulement.
 Rückweg : clé absente ou ≠ "an" → l'app d'aujourd'hui, à l'octet : `tagesDeckung` est celle de schichtSpuren.js
 (banc ② : 4 000 jours tirés au sort, 4 valeurs éteintes, résultats identiques) ; dans App.jsx, la branche AUS de chaque
@@ -39,3 +37,5 @@ mots, aucune ligne ajoutée) ; `src/legacy/App.jsx` : 3 lignes complétées (l.1
 couverture), aucune ajoutée (22520). La ligne `const deckung=` (1121) est intacte.
 Banc : `src/__tests__/hotfix-wochenplan-1215/hotfix-wochenplan-1215.test.jsx` (UTC et Europe/Berlin).
 Captures : `docs/captures/hotfix-wochenplan-1215/` (données inventées).
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

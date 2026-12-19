@@ -1,7 +1,5 @@
 # `konto:name_leer_hinweis` — « Mein Konto » : Name vide, un message qui reste
 
-**Profil** : jedes Büro-Profil — Ansicht „konto“ (Mein Konto), die die Rechte-Matrix keinem Profil nimmt; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:6132` (`view==="konto"`), `src/lib/roles.js:570` (`v === "konto"`).
-
 **AUS par défaut.** Éteint, l'écran d'hier à l'octet.
 
 ## Le défaut
@@ -111,3 +109,5 @@ référence, App.jsx reste à 22521, la clé porte son nom, `roles.js` intact).
 **Rouge d'abord, prouvé** sur `8b2c35a640`, le module greffé et le branchement
 NON posé : **4 rouges**, tous pour la bonne raison — l'écran n'a aucun message
 à montrer, et la source n'a pas son ancre.
+
+**Profil** : jedes Büro-Profil — Ansicht „konto“ (Mein Konto), die die Rechte-Matrix keinem Profil nimmt; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:6132` (`view==="konto"`), `src/lib/roles.js:570` (`v === "konto"`).

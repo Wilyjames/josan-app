@@ -1,7 +1,5 @@
 # Schalter `read_from["planung:ersetzt_hinweis_1121"]` — « Zuvor bestätigt von <Name> » im Wochenplan
 
-**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
-
 M8, Nacht 21.11.2026 (Entscheid M6 56dn). Bank: `src/lib/planung/__tests__/m8-nuit-1121-ersetzt-hinweis.test.jsx`.
 
 ## Was der Schalter tut
@@ -26,3 +24,5 @@ update public.app_config set value = value || '{"planung:ersetzt_hinweis_1121":"
 ```sql
 update public.app_config set value = value - 'planung:ersetzt_hinweis_1121' where key = 'read_from';
 ```
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

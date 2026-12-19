@@ -1,7 +1,5 @@
 # Interrupteur `ma:antraege_per_id` (read_from, app_config)
 
-**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20059` (`MaC2SucheTor`).
-
 - **Faute** : FAUTE-SICHT-03 (audit ba-14, 12.11.2026) — homonymes. « Mes Anträge » de la recherche MA rapprochait par le NOM : l'Antrag d'un homonyme (autre maId) se rangeait chez moi.
 - **Code** : `src/components/MaSearch.jsx`, `meinAntrag(a, name, meId, perId)` (fin du module) ; `maSuchTreffer({ …, meId })`.
 - **AUS (absent, défaut)** : rapprochement par le nom, identique à avant. Aussi quand l'appelant ne passe pas `meId`.
@@ -22,3 +20,5 @@
 - Écart : `MaSearch` (le composant de repli, `ersatz`) ne lit pas `meId` ; seule `MaC2Suche` le fait.
 - Banc : `src/__tests__/m2-audit-lib-1112/sicht-03-ma-antraege-per-id.test.js`.
 - Allumer seulement quand les deux moitiés sont en prod.
+
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20059` (`MaC2SucheTor`).

@@ -1,7 +1,5 @@
 # ui:ze_team_desktop
 
-**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20005` (`MaPlan`).
-
 - **Clé** : `app_config.read_from["ui:ze_team_desktop"]` — allumée : `"an"`. Absente ou autre valeur : AUS.
 - **Lecteur** : `src/modules/zeitbefund/zeTeamDesktop.js` (`schalterAn`, `src/data/backendFlag.js`). Client seul, aucune écriture.
 - **Où** : MA › Plan › fiche de la Schicht du jour, vue du Sakra — la carte « Zeiterfassung — mein Team »
@@ -80,3 +78,5 @@ Verdict attendu : vert si 1 à 3 tiennent ; tout écart de texte, de geste ou de
 
 ## Retour arrière
 Retirer la valeur : l'attribut disparaît, la feuille ne s'applique plus.
+
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20005` (`MaPlan`).

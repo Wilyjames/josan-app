@@ -1,7 +1,5 @@
 # ui:zwilling_menue_oben_1206 — « Digitaler Zwilling », « Mein digitaler Zwilling », « Mein Tagesbericht » en haut du menu (hotfix de la propriétaire, 06.12)
 
-**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:4227` (`gruppenOrdnen`).
-
 Clé client seule (pas dans ETAT-CIBLE). Lue par `src/lib/zwillingMenueOben1206.js` (`zwillingMenueObenAn()`), appelée par
 `tagesberichtNav` (`src/modules/tagesbericht/schalter.js`) et `gruppenOrdnen` (`src/lib/menue.js`). Livrée **AUS**.
 Demande : propriétaire, 06.12 ~15:50Z (tiroir du menu Büro, « Nach Nutzung ordnen » coché) → M3 → M40-W3.
@@ -27,3 +25,5 @@ Aucun intouchable touché (App.jsx, styles.js, roles.js, AuthGate.jsx, CSS commu
 
 **Banc.** `src/__tests__/m40w3-menu-zwilling-oben-1206/menu-zwilling-oben.test.js` (paires AUS, ordre AN, avec et sans
 « Nach Nutzung ordnen », Leitung et Büro sans Leitung ; paires MOBBAR AN = AUS avec et sans usage mesuré).
+
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:4227` (`gruppenOrdnen`).

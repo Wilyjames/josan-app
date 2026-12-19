@@ -1,7 +1,5 @@
 # `perf:profil_merken_5min` — le Profil du salarié garde ses deux listes 5 min
 
-**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
-
 * **Clé CLIENT.** Fiche seule : elle ne va PAS dans `docs/schalter/ETAT-CIBLE.json`
   (décision M4, 14.11 11:46Z — seules les clés serveur y entrent).
 * **AUS par défaut**, et AUS veut dire : le comportement d'aujourd'hui, au bit près.
@@ -45,3 +43,5 @@ doivent être LÀ, et justes. Changer de compte : elles doivent repartir de zér
 
 ## Banc
 `src/__tests__/perf-h7-1114/h7-profil-garde-ses-deux-lectures.test.js`
+
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
