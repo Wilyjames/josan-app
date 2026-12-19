@@ -22,3 +22,8 @@ Chaque montage complète une ligne existante (0 ligne ajoutée) ; AUS → l'él�
 - Kraftstoff : `zwillingRegler/verhalten/KraftstoffZwilling.jsx` (le panneau en tête du Leitstand, R54) ; KraftstoffLeitstand.jsx à l'octet (md5 gardé). Aucune Anfrage → pas de ligne.
 - Selbstständigkeit → fenêtre V2-SELBST ; Mein Zwilling bureau → fenêtre V2-MZ (elles réutilisent `libellen/modell.js`).
 Aucun envoi, aucune écriture, aucune migration. Paie : rien lu.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Allumage-Reihenfolge der V2-Bildschirme (neue Klartexte, Modell rein, AUS = dasselbe Objekt).
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
