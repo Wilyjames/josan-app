@@ -19,7 +19,7 @@ import { gesteVon } from "../../../../lib/vernetzung/gesten.js";
 import { AUFTRAG_PORTEN, jaSagen, neinSagen, rueckgaengigMachen } from "../../../../lib/vernetzung/ausfuehren.js";
 import { dossierLesen, messungAn, messungenLesen, messungErfassen } from "../../dossier/speicher.js";
 import { v2AusfuehrungAn, audit19An } from "./schalter.js";
-import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dreiFragen } from "./stand.js";
+import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dreiFragen } from "./stand.js"; import { useLeser } from "../../anschluss/leserHook.js"; import { ohneGeldTief } from "../../anschluss/sicht.js";   /* HOTFIX7b (RECETTE « aucun € ») : montants filtrés hors droit Geld */
 
 /** G3 : les quatre champs d'une mesure (zeit/vertraege.js pruefeMessung + la source). */
 const MESS_FELDER = Object.freeze([["ergebnis", "Ergebnis"], ["population", "Wer oder was (Population)"], ["referenzzeit", "Zeitraum"], ["quelle", "Quelle"]]);
@@ -53,7 +53,7 @@ export function ausfuehrungDazu(karte = undefined) {
 }
 
 export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adresse = typeof window !== "undefined" && window.location ? window.location.search : "" }) {
-  const fokus = dossierAusAdresse(adresse);
+  const fokus = dossierAusAdresse(adresse); const L = useLeser(); const ohneBetrag = (s) => ohneGeldTief(s, L, () => true);   // sans droit Geld (profil lu des droits, jamais du nom du rôle) : « Betrag nicht freigegeben »
   const drei = audit19An(karte);
   const mess = drei && messungAn(karte);   // AUDIT §19 G3 (clé v2audit:g3_messung_1218, AUS : rien lu, rien montré)
   const [je, setJe] = useState({});
@@ -113,7 +113,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
               ...(drei ? (({ versprochen, getan, belege }) => [`${tt("Versprochen")}: ${versprochen}`, `${tt("Getan")}: ${getan}`, `${tt("Belegt durch")}: ${belege}`])(dreiFragen(d, mess ? je[d.id] || [] : null)) : []),   // AUDIT §19.3 (clé concept:v2_audit_19_1218, AUS : rien)
             ].filter(Boolean).join(" · ");
             return (
-              <ZpZeile key={d.id} titel={z.objekt} meta={meta} data-dossier={d.id} data-zustand={z.zustand} data-fokus={d.id === fokus ? "ja" : undefined}
+              <ZpZeile key={d.id} titel={ohneBetrag(z.objekt)} meta={ohneBetrag(meta)} data-dossier={d.id} data-zustand={z.zustand} data-fokus={d.id === fokus ? "ja" : undefined}
                 rechts={(
                   <>
                     <ZpStatus stand={STAND[z.zustand] || "ungemessen"}>{tt(z.text)}</ZpStatus>
