@@ -2,6 +2,15 @@
 
 Mis à jour : 19.12.2026 ~04:45 UTC (05:45 Berlin) — horloge de la machine
 
+## PRÉSENT — AUDIT-R01-R60 M12 LIVRÉ : PRÊT reprise/recette-r33-domaenen-1219 @ 5deb0799fd (ls-remote vérifié), base essai d3a0217aac
+- Banc r33-domaenen-pglite (5) : R33 rejoué pour plan, terrain, ln, geld et res, chacun par sa porte serveur réelle (ln : aucun exécuteur, prouvé au pg_proc). ① AN, ② V2 coupé, ③ 6 cartes indisponibles + sans carte (rien écrit), ④ traces intactes. 5/5 en UTC et en Berlin. Registre régénéré.
+- Réserve : clés AUS, les cartes « heute » de plan et de geld répondent {an:false}. Les traces restent en base mais ne sont pas lisibles par la GF via ces cartes.
+- Rouges hérités (identiques sur la base) : recette.test R33 (correctif e3b00292fc absent de cet essai) ; registre-recette-1218 (2 lignes Profil dans concept-v2-population-1219.md).
+
+## PRÉSENT — R33 IMPORT + kein 40001 LIVRÉS : reprise/recette-r33-import-1219 @ 4d05902706 (#255 e3b00292fc, #265 inscrit ; migration 20261219640000_v2_kein_40001.sql + inverse, COORD l'applique)
+
+## ATTENTE — rejouer R01–R60 avec echte_daten AN dès que TERRAIN livre hotfix7 (incident prod 06:00Z : concept:v2_* éteintes sauf selbst).
+
 ## PRÉSENT — LOT 2 DROITS LIVRÉ : PRÊT reprise/rollen-recht3-1219 @ 851bcfdac6 (ls-remote vérifié), base essai 492ef8c0d9 + #230 fusionné
 - PLANSPIEL_LEITUNG restants (quellen ×3, pupitreDaten, quellenLeser, montagen) → sonder.vollzugriff ; sichtbarkeit aggregat → v2_betraege_sehen ; rahmen.js PUR (porte `darf` injectée par reelWelt via reelSchalter.betraegeDarf) ; rahmen-audit08 nomme les importeurs inverse-reel ; PlanspielTor.jsx:46 laissé (épinglé).
 - Bancs : rollen-recht-1219 36/36, wache 13/13, ziel/reinheit, rahmen-audit08, vertretung-pglite verts ; rouges restants tous hérités de 492ef8c0d9 (même détail).
