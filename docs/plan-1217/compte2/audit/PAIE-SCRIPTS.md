@@ -1,7 +1,7 @@
 # PAIE-SCRIPTS — quels scripts lisent des fichiers de PAIE (I154j, compte 2, 19.12.2026)
 
-Tête auditée : `reprise/pose-1218-n-essai` @ 2357025d7f, puis les 22 fichiers arrivés jusqu'à **3eec42a3da** (base de la branche ;
-les patchs s'appliquent dessus, `git apply --check` OK). Aucun fichier de paie n'a été ouvert pour cet audit : le statique
+Tête auditée : `reprise/pose-1218-n-essai` @ 2357025d7f, puis les fichiers arrivés jusqu'à **ad8ba85aea** (la branche part de 3eec42a3da, avec la fusion
+ad8ba85aea ; les patchs s'y appliquent, `git apply --check` OK). Aucun fichier de paie n'a été ouvert pour cet audit : le statique
 lit seulement les scripts ; le dynamique passe par un surveillant qui refuse la lecture.
 Déjà corrigés, non touchés ici : `zwilling-fichen-index.mjs` (I154f) et `messung-schalter-manifest.mjs` (I154h).
 
@@ -141,6 +141,17 @@ ecran/beweis, ecran/rezepte, geste-schema, refus-motif-leer, vergleich, namen-ro
 v10/schirm/proben/be/*, src/__tests__/*/rendu-*.mjs, n2-ecrans-1213/buehne (mtime seulement).
 Les lignes détaillées des trois lots statiques sont dans les remises de la fenêtre (non versionnées).
 
+
+### F. Hors du périmètre du lot : outils dans `docs/**` et `tests/**` (NON PROUVÉ, à auditer)
+
+Le lot visait `scripts/**`, `.husky`, `.githooks`, `src/**/__tests__/_*.js` et `src/**/*.mjs`. Hors de ce périmètre,
+680 fichiers de code se trouvent dans `docs/**`, `tests/**` et à la racine. **43** d'entre eux parcourent ET lisent.
+Exemples : `docs/plan-1217/outils/audit-cles.mjs`, `docs/ablaeufe-1216/dissection/*`, `docs/AUTOPILOT/VT2609/LAUF-4/outils/K5/gen.mjs`,
+`tests/ablaeufe-1216/d2-appels.mjs`, `vite.config.js` (build). Ils n'ont **pas** été étudiés racine par racine. Il faudrait un
+lot de plus (I154k), même méthode. Arrivés pendant ce lot, `d2-alt-spuren.mjs` (6a23345da8) et `audit-cles.mjs` portent déjà une
+exclusion par pathspec, d'après leurs messages de commit ; elle n'a pas été vérifiée ici.
+Liste : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/TRAIN-3/pose/pose-migrations.mjs`, `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/consolider-ist.mjs`, `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/s3/table-lecture.mjs`, `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/sim5/garde-reseau.mjs`, `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/sim5/s5-dico.mjs`, `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/t15/t15-masquer.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/ANCRES-APP/_outils/recompte-reste-a-poser.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/_outils/ancres-app.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/_outils/ancres-du-catalogue.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/_outils/ancres.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/_outils/essai-pose.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/_outils/groupe-au-catalogue.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/_outils/listes-par-fenetre.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/_outils/nav-qui-ecrit.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/_outils/paquets/levee.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/_outils/partielles.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/_outils/prise-de-groupe-enfant.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/_outils/prise-de-groupe.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/_outils/prise-par-nom.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/_outils/prises-neuves-du-socle.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/outils/K5/check-vorlage.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/outils/K5/gen.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/outils/K5/q.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/avis-fahrgemeinschaft.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/file-des-defauts.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/kraftstoff-sans-source.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/mois-clos-geschrieben.mjs`, `docs/AUTOPILOT/VT2609/LAUF-4/outils/didem-volume-avis.mjs`, `docs/ablaeufe-1216/dissection/D3.banc.mjs`, `docs/ablaeufe-1216/dissection/d1-inventar.mjs`, `docs/ablaeufe-1216/dissection/d1-nachlesen.mjs`, `docs/ablaeufe-1216/dissection/d1-registre.mjs`, `docs/ablaeufe-1216/dissection/d1-zusammenfuehren.mjs`, `docs/ablaeufe-1216/dissection/d2-zusammenfuehren.mjs`, `docs/ablaeufe-1216/dissection/d3/brouillon.mjs`, `docs/ablaeufe-1216/dissection/d3/extraire.mjs`, `docs/ablaeufe-1216/dissection/d4-inventar.mjs`, `docs/ablaeufe-1216/dissection/d5-pruefen.mjs`, `docs/ablaeufe-1216/dissection/d5bis/zusammenfuehren.mjs`, `docs/ablaeufe-1216/dissection/lohn/zusammenfuehren.mjs`, `docs/audit-1216/lecture-2/fusion.mjs`, `docs/plan-1217/outils/audit-cles.mjs`, `tests/ablaeufe-1216/d2-appels.mjs`, `vite.config.js`
+
 ## Les patchs (pour le compte 1)
 
 ### `a-exclusions-trouees.patch` — 7 fichiers, exclusions complétées (aucune sortie ne change)
@@ -206,4 +217,5 @@ Aucun de ces trois n'a été lancé : seuls `dateien()` et `node --check` l'ont 
    comptes changent. familie-iii d'abord : elle recopie du texte de paie dans docs.
 5. **ln-optimierung-mutanten** (P9, P10 réécrivent src/modules/lohn le temps d'un mutant) et **schirm.mjs** (14 sondes
    `lohn-*.schirm.mjs`) : réservés au compte 1 ?
-6. **Hors fichiers** : n370-lohnsatz-schreiben écrit un taux de paie en prod. À confirmer ou à retirer.
+6. **Outils de docs/** et tests/** (section F)** : un lot I154k ?
+7. **Hors fichiers** : n370-lohnsatz-schreiben écrit un taux de paie en prod. À confirmer ou à retirer.
