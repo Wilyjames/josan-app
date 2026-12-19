@@ -35,7 +35,9 @@ Commits : d7db601e73 (1-4), (5), 6e53cc698e (6), 4a91a82c3b (7), 94a848ee8d (8).
 - R7-FIX @ b688ca6796 (pose n #25).
 - rollen-inventar : reprise/rollen-inventar-ps3-1219 @ 2e7e0cf223 (base planspiel3-sicht-ma 65dd1c8023) : 51 classées,
   24 droits par nom de rôle listés à la coordination (non classés, wache rouge pour eux seuls).
-- EN COURS : A57-bis, 133 bancs chromium de l'essai n e19e77461b en Berlin.
+- A57-bis : PRÊT — 133 bancs chromium de e19e77461b en Berlin : 130 verts, 3 « skipped » (= rouges, motif MZ) couverts par #133 89aec5766a
+  (reprise/motif-mz-bancs-1219) et #103 d3cc25dafe (zugang-c1 ; reste F12 du compte 2).
+- LIVRAISON-COMPLETE A : 53 branches non c2- classées (plan-1217 e772d00218) ; décisions COORD : a35ter OK, c8-k5 abandon.
 
 ## FUTUR
-PRÊT A57-bis (liste rouge/vert + lot d'origine de chaque rouge).
+Attente de la coordination.
