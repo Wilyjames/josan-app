@@ -2,6 +2,8 @@
 
 **Clé** : `read_from["vernetzung:pont_1218"]` = "an", **avec** la maîtresse `concept:vernetzung_1217` et `vernetzung:ereignis_1217` (V7) = "an". AUS par défaut. LOT 56 de la fenêtre B (18.12.2026), suite du LOT 55 (manque (a) : « aucun événement humain ne nourrit V7 »).
 
+**Profil** : Jedes Büro-Profil, das einen Ablauf von Hand beendet, löst die Folgen aus; sichtbar über „Aufträge des Zwillings“ (Büro mit Zwilling-Regler). Kein Lohn ohne Ja, Rechte unverändert.
+
 **Ce que fait la clé** : un Ablauf **fini à la main** lance ses suites, comme un Ablauf fini par le Zwilling (V7).
 
 - **Registre** : `src/lib/vernetzung/pont.gen.js`, généré par `scripts/vernetzung/pont-bauen.mjs` (`--check`) depuis la dissection (`docs/ablaeufe-1216/dissection/D1…D5.json`) et le registre des fins (`ereignisse.gen.js`).

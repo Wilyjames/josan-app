@@ -4,6 +4,8 @@
 **Rückweg** : clé absente, illisible ou différente de "an" → `host/puls.js` rend une fonction d'arrêt vide : aucun abonnement, aucune minuterie, aucun import, aucune lecture ; la ville d'aujourd'hui, à l'octet (garde ⑦ étendue : `planspiel-1215-garde/garde-aus-octet-live.test.jsx`). Éteindre en cours de route : au prochain montage de la scène, le pouls ne redémarre pas ; la ville n'écrit rien, il n'y a rien à annuler.
 N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel » de « Mein Zwilling », profils du bureau).
 
+**Profil** : Büro-Profile mit Planspiel („Mein Zwilling“, Reiter „Planspiel“) — Live-Zeile im Kopf der Stadt und gezieltes Neulesen; nur lesend, kein Lohn. Rechte unverändert.
+
 **Pourquoi** : ordre de la Chefin (18.12) — le Planspiel, jumeau en temps réel de toute l'application. Étude `docs/plan-1217/etude-v2/ETUDE-3-planspiel-temps-reel.md` (§D.3, §D.10, lots E1-E2), noms de clés validés par la coordination le 18.12.
 
 **Ce que fait la clé**

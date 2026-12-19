@@ -4,6 +4,8 @@
 fonction serveur neuve). Lue par `src/modules/planspiel1215/seit/schalter.js` (`seitBlickAn`). N'agit que dans la ville
 (`concept:planspiel_1215` AN, profils du bureau). Lot E3 du Planspiel jumeau (LISTE-RESTE-V2-1218 §A ; étude V2·3 §D.3, §D.9, §E3).
 
+**Profil** : Büro-Profile mit Planspiel — Journal „Seit deinem letzten Blick“ im Kopf der Stadt; Personennamen nur für die Leitung (`chefin`, `master`), sonst „abwesend“ ohne Namen. Nur lesend, Rechte unverändert.
+
 **Ce que livre ce lot (fenêtre V2)** :
 - `src/modules/planspiel1215/lesen/fil.js` — lecteur PUR `lesenFil(quellen, { profil, heute })` (garde ④) : les entrées du
   Verlauf (lues par l'hôte avec `tabelleLesen({ von, max: 200 })`, porte `verlauf_seite`) → une ligne par événement, rangée
