@@ -75,12 +75,18 @@ const ZEILEN = [
   ["D2.ln.unterschrift", "ln.unterschriftAnfordern", "Fehlende Unterschrift anfordern", ANSCHREIBEN],
 ];
 
-export const LN_GESTEN = zeilenGesten("ln", ZEILEN, LN_REPRISE);   // V6.reprise : portes → exécuteurs (lnReprise.js)
+// LOT projekte-deckel (18.12, décision COORD) : la facturation LN reste telle quelle (ni paie ni projet), SAUF le Nachtrag —
+// objet de projet : « Nachtrag abrechnen » plafonné à 2 (brouillon, jamais de départ sans Ja), aussi sous les portes V9c/V9b.
+export const LN_NACHTRAG_ID = "ln.ln.nachtragAbrechnen.nachtragAbrechnen";
+export const LN_NACHTRAG_GRUND = "Nachtrag = Projekt, nur von Hand (Wunsch des Chefs): der Zwilling legt höchstens einen Entwurf vor";
+export const nachtragDeckeln = (g) => (g && g.id === LN_NACHTRAG_ID && !(Number.isInteger(g.deckel) && g.deckel <= 2)
+  ? Object.freeze({ ...g, deckel: 2, deckelGrund: LN_NACHTRAG_GRUND }) : g);
+export const LN_GESTEN = Object.freeze(zeilenGesten("ln", ZEILEN, LN_REPRISE).map(nachtragDeckeln));   // V6.reprise : portes → exécuteurs (lnReprise.js)
 export const LN_AUSLOESER = Object.freeze([]);
 
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */
 export function registrieren() {
   for (const g of LN_GESTEN) gesteRegistrieren(g);
-  if (wirkungKarteLesen(ICH_SCHALTER)) for (const g of ichTuerGesten(LN_GESTEN)) gesteRegistrieren(g);   // V9c : par-dessus, même id
-  if (wirkungKarteLesen(OBJEKT_SCHALTER)) for (const g of objektTuerGesten(LN_GESTEN)) gesteRegistrieren(g);   // V9b : par-dessus, même id
+  if (wirkungKarteLesen(ICH_SCHALTER)) for (const g of ichTuerGesten(LN_GESTEN)) gesteRegistrieren(nachtragDeckeln(g));   // V9c : par-dessus, même id
+  if (wirkungKarteLesen(OBJEKT_SCHALTER)) for (const g of objektTuerGesten(LN_GESTEN)) gesteRegistrieren(nachtragDeckeln(g));   // V9b : par-dessus, même id
 }
