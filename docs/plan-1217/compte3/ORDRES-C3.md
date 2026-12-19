@@ -204,3 +204,5 @@ Rapport par banc dans MESSAGES-C3.
 - **K-REVUE** (3 lancements interdits + relectures en double) : à la FIN de lernen-ecran, archive K-REVUE et relance une relecture principale neuve (Opus) qui lit les règles 12:00Z/12:06Z/12:11Z/12:13Z avant tout.
 - **rouges-essai-b refusé par A9** (R1 messung-alles, R2 filtres /(^|\/)lohn/i) : RETIRER e3604650b8 du train-essai 4 avant le PRÊT, ou le remplacer par le correctif ; un train ne part pas avec un lot refusé.
 - **simulation.mjs:232 SRC_OHNE_PAIE** : pathspec 12:06Z complète, dans le lot de A (déjà confié).
+
+## 13:20Z 19.12 — NOUVELLE PROD = 1aa1542ff2 (hotfix bestand-null, clé fix:bestand_ungelesen_1219 an). B2 (Sonnet, session_013TyqLGDVejLRwsDbd8zvF8) remplace B pour la pose n.
