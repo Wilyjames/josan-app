@@ -51,6 +51,7 @@ describe("① la fiche (§15.2), pure", () => {
     expect(f["Ungünstige Ergebnisse"]).toBe("2");
     expect(f["Ausgeschlossene Fälle"]).toBe("1 mit anderen Bedingungen");
     expect(f["Beobachtete Wirkung"]).toBe("-0,5 Std. im Mittel (Streuung -2,5 Std. bis +1,5 Std.) · 2 von 3 gemessen");
+    expect(f["Maßnahme (Prognose)"]).toBe("8 Std. vorhergesagt");   // forme fermée : la valeur prévue, jamais le texte libre
     expect(f["Letzter Fall"]).toBe("15.12.2026");
     expect(f["Quelle"]).toBe("Tagesbericht, gelesen am 15.12.2026");
     expect(f["Überprüfung am"]).toBe("nicht gelesen");
@@ -66,6 +67,20 @@ describe("① la fiche (§15.2), pure", () => {
     expect(E.vorfallWort("krankmeldung")).toBe("Schicht ohne Besetzung");
     expect(E.vorfallWort("gibt_es_nicht")).toBe("ein ähnlicher Fall");
     expect(E.quelleWort("Wochenplan")).toBe("Wochenplan");
+  });
+  it("LISTE FERMÉE · « Maßnahme (Prognose) » : jamais le texte libre de la prévision ; valeur en Std. seulement, sinon « nicht gelesen »", () => {
+    const frei = "Herr Meier ersetzt, 450 € Zuschlag, wegen Krankheit";
+    const k = E.lernenKarte(FALL, [lek({ prognose: { text: frei, wert: 7.25, einheit: "Std." } })], "chefin");
+    expect(k.felder.find((x) => x.k === "Maßnahme (Prognose)").v).toBe("7,3 Std. vorhergesagt");
+    expect(JSON.stringify(k.felder)).not.toMatch(/Meier|450|€|Zuschlag|Krankheit|Ersatz bis/);
+    expect(E.prognoseWort({ text: frei })).toBe("nicht gelesen");
+    expect(E.prognoseWort({ text: frei, wert: 2, einheit: "Tage" })).toBe("nicht gelesen");
+    expect(E.prognoseWort({ text: frei, wert: "8", einheit: "Std." })).toBe("nicht gelesen");
+    expect(E.prognoseWort({ wert: Infinity, einheit: "Std." })).toBe("nicht gelesen");
+    expect(E.prognoseWort(null)).toBe("nicht gelesen");
+    const html = r(h(LernenKarte, { fall: FALL, profil: "chefin", lektionenAnfang: [lek({ prognose: { text: frei, wert: 8, einheit: "Std." } })] }));
+    expect(html).toContain("8 Std. vorhergesagt");
+    expect(html).not.toMatch(/Meier|450|€|Zuschlag|Krankheit/);
   });
   it("adoption : gestes pour chefin et master seulement ; décidé = plus de geste, l'ancienne valeur reste dite ; rien n'est exécuté", () => {
     expect(E.lernenKarte(FALL, [lek()], "chefin").gesten).toEqual(["Übernehmen", "Ablehnen"]);

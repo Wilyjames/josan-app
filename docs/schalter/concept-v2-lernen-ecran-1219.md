@@ -18,6 +18,8 @@ Hôte : `src/modules/v2/anschluss/SignalMarken.jsx` (le dossier d'un signal V2 d
 - LIBELLÉS PAR LISTE FERMÉE (réserve K-REVUE sur `quelle.art`) : type de cas = titre du catalogue §12.1 (`propagation/ereignisse.js`),
   cas de santé → « Schicht ohne Besetzung » (aucun motif) ; source, conditions et valeurs : listes `QUELLE_WORT`, `BEDINGUNG_WORT`,
   `WERT_WORT` ; tout autre texte → « eine Quelle » / « weitere Bedingung » / « angegeben » / « ein ähnlicher Fall ». Jamais un identifiant.
+  « Maßnahme (Prognose) » : jamais le texte libre de la prévision (réserve K-REVUE 19.12) ; forme fermée `prognoseWort` = la valeur
+  prévue « N Std. vorhergesagt » (nombre fini, unité exactement « Std. »), sinon « nicht gelesen ».
 
 **Migration** : aucune nouvelle. La table `v2_lektion` est celle de K-R9 (`20261219680000_v2_lektion.sql`, ÉCRITE seulement, pose par COORD2).
 
@@ -25,7 +27,7 @@ Hôte : `src/modules/v2/anschluss/SignalMarken.jsx` (le dossier d'un signal V2 d
 leçons en mémoire ; contre-épreuve : clé AN, la carte apparaît). En base : rien n'est écrit par l'écran tant qu'aucun « Übernehmen » /
 « Ablehnen » n'est donné ; une décision posée reste dans `v2_lektion` (colonne `entscheidung`), rien d'autre à défaire.
 
-## Valeurs par défaut
+## Standardwerte (valeurs par défaut)
 Valeurs posées (sources) : « semblable » = règle `aehnlich` de lernen1219.js (concept §15.2 « conditions comparables ») ; plage du cas
 courant = « nacht » si la Schicht commence entre 18:00 et 06:00 heure de Berlin (`kern/zeit.js` NACHT_BEGINN / NACHT_ENDE), sinon « tag » ;
 qui décide = ENTSCHEIDER de lernen1219.js (chefin, master) ; listes fermées des mots : `lernenEcran1219.js`.

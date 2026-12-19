@@ -47,6 +47,9 @@ const txt = (v) => (v == null ? "" : String(v)).trim();
 const fmt = (x) => String(Math.round(x * 10) / 10).replace(".", ",");
 const datum = (iso) => { const t = txt(iso).slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(t) ? `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(0, 4)}` : NICHT_GELESEN; };
 const vorzeichen = (x) => `${x > 0 ? "+" : ""}${fmt(x)} Std.`;
+// « Maßnahme (Prognose) » : JAMAIS le texte libre de la prévision (il vient de la table et pourrait porter un nom, un montant ou un
+// motif). Forme FERMÉE : la valeur prévue en Std. (nombre fini, unité exactement « Std. »), sinon « nicht gelesen » (relecture K-REVUE 19.12).
+export const prognoseWort = (p) => (p && typeof p.wert === "number" && Number.isFinite(p.wert) && p.einheit === "Std." ? `${fmt(p.wert)} Std. vorhergesagt` : NICHT_GELESEN);
 
 /** Le mot du type de cas : catalogue §12.1 seulement ; santé → « Schicht ohne Besetzung » ; inconnu → neutre. */
 export function vorfallWort(vorfall) {
@@ -97,7 +100,7 @@ export function lernenKarte(fall, lektionen, profil, { darfPlan = true } = {}) {
     ["Frage", "Hilft die frühere Prognose in einem ähnlichen Fall?"],
     ["Art des Falls", vorfallWort(fall.vorfall)],
     ["Vergleichbare Bedingungen", bedingungenWort(fall.bedingungen)],
-    ["Maßnahme (Prognose)", txt(neueste.prognose && neueste.prognose.text) || NICHT_GELESEN],
+    ["Maßnahme (Prognose)", prognoseWort(neueste.prognose)],
     ["Ausgeschlossene Fälle", `${gleicherTyp.length - passend.length} mit anderen Bedingungen`],
     ["Auswertbare Fälle", `${passend.length} (nur geprüfte Ergebnisse)`],
     ["Ungünstige Ergebnisse", String(ungunstig)],

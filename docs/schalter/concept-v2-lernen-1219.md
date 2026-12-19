@@ -1,4 +1,4 @@
-# concept:v2_lernen_1219
+# `concept:v2_lernen_1219` — V2 · Lektionen aus geprüften Fällen: Motor und Tabelle (compte 3, K-R9)
 
 **Profil** : Geschäftsführung (`chefin`) und Administrator (`master`) entscheiden über einen Hinweis („Übernehmen“ / „Ablehnen“). Notieren und lesen: Büro-Profile mit der Ansicht „Plan“ (`hat_recht('ansicht.plan')`). Kein Mitarbeiter-Profil, kein Planspiel.
 
@@ -14,7 +14,7 @@
 - **Le Chef décide** (`entscheiden`, et dans la base : seuls chefin / master, une fois) ; `ausgefuehrt: false` partout : rien n'est exécuté.
 - Ce lot ne branche pas encore l'écran de Josan (`AssistentFrage` est épinglé) : le branchement passera par un fichier voisin, sous cette même clé, dans un sous-lot suivant.
 
-**Valeurs par défaut posées (sources)** :
+**Standardwerte** (valeurs par défaut posées, sources) :
 | Valeur | Défaut | Source |
 |---|---|---|
 | Cas « semblable » | même type, mêmes conditions (mêmes clés, mêmes valeurs), au moins une condition | concept §15.2 « conditions comparables » |
