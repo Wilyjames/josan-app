@@ -14,7 +14,7 @@ import { personalPruefen, ZUSTAND } from "../personal/motor.js";
 import { fahrzeugePruefen } from "../ressourcen/fahrzeug.js";
 import { bettenPruefen } from "../ressourcen/betten.js";
 import { materialPruefen } from "../ressourcen/material.js";
-import { schlechtester, stundenText } from "../kern/index.js";
+import { stundenText } from "../kern/zeit.js"; import { schlechtester } from "../kern/verdikt.js";
 import { modellVorbereiten, projektDomaene } from "./modellTeil.js";   // F-branchement : seulement si welt.modell (clé concept:v2_modell_1218)
 import { inventarDomaene, anfahrtDomaene } from "./modellRessourcen.js";   // C2-SOLVEUR (F4) : idem, et seulement pour un engagement qui le demande
 import { v2PerfAn } from "../personal/perfSchalter.js";   // C2-PERF (16.4) : clé concept:v2_perf_1219 ; AUS → `suchen` d'avant, sortie identique à l'octet

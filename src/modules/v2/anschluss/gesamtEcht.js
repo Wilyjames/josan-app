@@ -21,7 +21,7 @@
 import { gesamtPruefen } from "../szenario/gesamt.js";
 import { bueroPruefen } from "../ressourcen/buero.js";
 import { hausAktiv } from "../ressourcen/betten.js";
-import { berlinTeile, plusTage, istIsoTag, schlechtester } from "../kern/index.js";
+import { berlinTeile, plusTage, istIsoTag } from "../kern/zeit.js"; import { schlechtester } from "../kern/verdikt.js";
 import { wocheEntpacken } from "../ziel/lesen/wocheEntpacken.js"; import { fahrerAusApp } from "../ressourcen/lesen/fahrzeugeLesen.js"; import { verwaistePruefung } from "./fahrerEcht1219.js";   // I160e R09 (fix:v2_fahrer_echt_1219, option `fahrerEcht` posée par echt.js ; AUS : rien appelé)
 
 const txt = (v) => (v == null ? "" : String(v)).trim();

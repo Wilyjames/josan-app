@@ -5,7 +5,7 @@
 //  ce qui manque. Jamais un coût, jamais le motif privé d'une absence (10.5, 1.3) : une raison qui en parle devient
 //  « Eine Person ist nicht verfügbar ». PUR.
 // ============================================================
-import { berlinMinuten, plusTage, ueberlappt, istIsoTag } from "../../kern/index.js";
+import { berlinMinuten, plusTage, ueberlappt, istIsoTag } from "../../kern/zeit.js";
 
 const RANG = { nicht_moeglich: 0, zu_bestaetigen: 1, bereit: 2 };
 export const WORT = Object.freeze({ bereit: "bereit", zu_bestaetigen: "zu bestätigen", nicht_moeglich: "nicht möglich" });

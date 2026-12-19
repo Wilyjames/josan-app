@@ -50,7 +50,7 @@ describe("ERFUNDEN-1219 · Lage complète, Experte", () => {
     try {
       const alt = await import(/* @vite-ignore */ tmp);
       for (const w of [undefined, "aus", "AN", "true", ""]) {
-        karte(w === undefined ? {} : { [ECHT]: w });
+        karte({ ...(w === undefined ? {} : { [ECHT]: w }), "fix:lage_voll_c1_1219": "an", "fix:lage_voll_datum_1219": "an" });   // SELBST 19.12 : 65399fc859 portait sans clé ce que V2LageVoll (1)+(6) met sous ces deux clés (AUS = l'écran de prod, banc lage-voll-c1-1219) → AN ici pour comparer au même écran
         for (const [name, q] of [["sans kopie", OHNE_KOPIE], ["kopie", MIT_KOPIE], ["echt", ECHTE]]) for (const startModus of ["prognose", "festgestellt", "simulation"]) {
           const p = { quelle: q(), kette: null, startModus };
           expect(r(h(LageVollAnsicht, p)), `${String(w)} · ${name} · ${startModus}`).toBe(r(h(alt.LageVollAnsicht, p)));

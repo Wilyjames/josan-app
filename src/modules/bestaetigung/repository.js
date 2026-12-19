@@ -35,6 +35,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository, schichtGlockenErledigen, schichtenGlockenErledigen } from "../notifications/repository.js";
 import { zuweisungStatusNotif } from "../notifications/ereignisse.js"; import { mitInstant } from "./glockeInstant.js";
 import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus, schichtEnde } from "./logic.js"; import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2)
+import { eigeneSchichtenVon } from "./logic.js";   // I157d (19.12) : ma:sicht_nur_ich_1219, AUS = rien
 import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag, eintragLesen, homonymKeinNamensrueckfallAn } from "./homonymSchluessel.js";   // A22 : deux homonymes, deux cles de semaine (ma:homonym_kein_namensrueckfall, AUS) import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js"; import { sperreAlleSchichtenAn } from "./sperreAlleSchichtenSchalter.js";   // T42 mois clos : rueck:sperre_alle_schichten (AUS)
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
@@ -177,6 +178,9 @@ const kv = {
     // (`abschluss/repository.js` l.17-23) — `ablehnungGrundFehler` reste la
     // clef allemande que le banc A8 pèse.
     if (gFehler) throw new Error(tt(gFehler));
+    // I157d (ma:sicht_nur_ich_1219, AUS = rien) : le geste du MA lui-même (cloche App.jsx l. 19884, befehle l. 223 — `alleSchichten`
+    // y est calculé SANS maId) ne déplie la confirmation v1 que sur les Schichten à SON maId. Procuration et gestes Dispo : inchangés.
+    if (!stellvertretend && (quelle || "app") === "app") alleSchichten = eigeneSchichtenVon(alleSchichten, maId);
     const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
     const fk = ficheSchluessel(tag, name, maId, await ficheNameVon(maId, { akteur: verlaufAkteur(), lesen: (x) => sGet(x, null) })); const k = fk || wKeyFuerEintrag(conf2, tag, name, maId);   // A22 · CONF2-2 (21.11) : cellule au maId, nom ≠ fiche → clé de la fiche (bestaetigung:zellname_fiche_1121, AUS)
     const alt = conf2[k] || { schichten: {} };
@@ -244,6 +248,7 @@ const kv = {
   async wocheBestaetigen({ tag, name, faellige, alleSchichten,
     stellvertretend = false, erfasstVon = null, maId = null }) {
     const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
+    if (!stellvertretend) alleSchichten = eigeneSchichtenVon(alleSchichten, maId || maIdAusFaellige(faellige));   // I157d : Ganze Woche du MA, même règle (AUS = rien)
     const fm = maId || maIdAusFaellige(faellige); const fk = ficheSchluessel(tag, name, fm, await ficheNameVon(fm, { akteur: verlaufAkteur(), lesen: (x) => sGet(x, null) })); const k = fk || wKeyFuerEintrag(conf2, tag, name, fm);   // A22 · CONF2-2 (21.11) : même clé de fiche que `antwort`
     const alt = conf2[k] || { schichten: {} };
     const schichten = materialisiereLegacy({ ...alt.schichten }, v1(conf, k, { tag, name }, maId || maIdAusFaellige(faellige)), alleSchichten, k in conf2);   // HF 19.11

@@ -18,3 +18,10 @@ N'agit que là où `concept:planspiel_1215` est « an ».
 **Ce que la clé ne fait PAS** : aucun geste, aucune écriture, aucune lecture neuve, aucune sonnette, aucune donnée de personne ni de paie (profils protégés et règles lohn/abwesen/krank/urlaub/vorschuss exclus).
 
 **Bancs** : `src/modules/planspiel1215/__tests__/spiegel/spiegel-a5-1217-pglite.test.js` (PGlite, arbre entier des migrations, les deux lectures réelles) et `spiegel-a5-1217-stadt.test.js` (la ville réelle chargée telle quelle), en `TZ=UTC` et `TZ=Europe/Berlin`.
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — miroir en lecture seule de ce que l'hôte a DÉJÀ lu : aucune lecture neuve, aucune sonnette. Pas lu → « nicht gemessen », jamais 0 ; Leitung seule ; règles lohn/abwesen/krank/urlaub/vorschuss exclues ; hors R3.
+**À allumer avec** : rien (la file du Kompass vient de `zwilling:ein_zustand_1213`). N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
+**Rückweg** : `update public.app_config set value = value - 'planspiel:spiegel_1217' where key = 'read_from';`
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucune donnée de paie, aucun projet.
