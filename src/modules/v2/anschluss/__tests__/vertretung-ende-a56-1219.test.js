@@ -5,12 +5,13 @@
 //  ④ bis null : tant que la lecture le dit ; ⑤ même fonction pour l'écran, le lien enregistré, l'assistant (verdiktFuerLeser) ;
 //  ⑥ erreur / 42883 / 42501 → aucune suppléance ; ⑦ autre compte : rien de l'ancien ; ⑧ l'assistant de src/lib non branché.
 // ============================================================
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { akteurLeserSetzen } from "../../../../lib/akteurKarte.js";
 import { appTorSetzen, _appTorLeeren } from "../../kern/appTor.js";
-import { leserAus, verdiktFuerLeser } from "../sicht.js";
+import { leserAus, verdiktFuerLeser, aktuellerLeser } from "../sicht.js";
+import { setRechteZeilen, rechteStand } from "../../../../lib/rechteSpeicher.js";
 import { VERTRETUNG_ENDE_SCHALTER, berlinTagBeginnMin, zeilenLesen, gueltige, mitVertretung1219, vertretungStand1219,
   vertretungLesen1219, _vertretungLeeren1219 } from "../vertretungSicht1219.js";
 
@@ -23,7 +24,7 @@ const ZEILE = { profil: "fuhrpark", durch: "einsatzleiter", datum: "2026-12-19",
 function client(antwort) { const c = { n: 0, rpc: async (name) => { c.n += 1; c.name = name; if (antwort instanceof Error) throw antwort; return antwort; } }; return c; }
 const warte = () => new Promise((r) => setTimeout(r, 0));
 
-afterEach(() => { schalterLeserSetzen(null); akteurLeserSetzen(null); _appTorLeeren(); _vertretungLeeren1219(); });
+afterEach(() => { vi.useRealTimers(); schalterLeserSetzen(null); akteurLeserSetzen(null); _appTorLeeren(); _vertretungLeeren1219(); });
 
 describe("A56 n°29 — fin réelle de la suppléance dans le lecteur V2", () => {
   it("⓪ AUS : même objet, clé de mémo 0, aucune lecture", async () => {
@@ -114,5 +115,39 @@ describe("A56 n°29 — fin réelle de la suppléance dans le lecteur V2", () =>
     const src = readFileSync(new URL("../vertretungSicht1219.js", import.meta.url), "utf8");
     expect(src).toMatch(/Limite : src\/lib\/assistent/);
     expect(src).not.toMatch(/from "[^"]*lib\/assistent/);
+  });
+  it("⑨ sicht.js#aktuellerLeser, clé AUS : le lecteur d'hier (mêmes valeurs, même objet mémo, aucune lecture)", async () => {
+    const c = client({ data: [ZEILE], error: null }); appTorSetzen({ supabase: () => c });
+    setRechteZeilen([{ rolle: "einsatzleiter", permission: "ansicht.plan" }, { rolle: "fuhrpark", permission: "ansicht.fzliste" }]);
+    akteurLeserSetzen(() => ({ name: "A9", drole: "einsatzleiter" }));
+    const L = aktuellerLeser();
+    expect(L).toEqual(leserAus({ profil: "einsatzleiter" }));
+    expect("vertretung" in L).toBe(false);
+    expect(aktuellerLeser()).toBe(L);
+    expect(rechteStand() + vertretungStand1219()).toBe(rechteStand());   // clé de mémo : le nombre d'hier
+    await warte(); expect(c.n).toBe(0);
+    const src = readFileSync(new URL("../sicht.js", import.meta.url), "utf8").split("\n");
+    expect(src.length).toBe(202);   // 201 lignes + fin de fichier : aucune ligne ajoutée
+    expect(src.filter((l) => /vertretung(Stand|Sicht)?1219|mitVertretung1219/i.test(l))).toHaveLength(3);
+  });
+
+  it("⑩ sicht.js#aktuellerLeser, clé AN : vue Fuhrpark pendant, retirée à 00:00 Berlin du jour du retour", async () => {
+    an(); vi.useFakeTimers({ toFake: ["Date"] });
+    const c = client({ data: [ZEILE], error: null }); appTorSetzen({ supabase: () => c });
+    setRechteZeilen([{ rolle: "einsatzleiter", permission: "ansicht.plan" }, { rolle: "fuhrpark", permission: "ansicht.fzliste" }]);
+    akteurLeserSetzen(() => ({ name: "A10", drole: "einsatzleiter" }));
+    vi.setSystemTime(new Date("2026-12-21T22:55:00Z"));
+    expect(aktuellerLeser().darf.fuhrpark).toBe(false);   // lecture partie
+    await warte();
+    vi.setSystemTime(new Date("2026-12-21T22:59:59Z"));   // 23:59:59 Berlin
+    const M = aktuellerLeser();
+    expect(M.darf.fuhrpark).toBe(true);
+    expect(M.vertretung).toEqual([{ profil: "fuhrpark", bis: "2026-12-22" }]);
+    expect(JSON.stringify(M)).not.toMatch(/krank|urlaub|abwesen|grund/i);   // jamais de motif d'absence
+    vi.setSystemTime(new Date("2026-12-21T23:00:00Z"));   // 00:00 Berlin, jour du retour
+    const N = aktuellerLeser();
+    expect(N.darf.fuhrpark).toBe(false);
+    expect("vertretung" in N).toBe(false);
+    expect(c.n).toBe(1);
   });
 });
