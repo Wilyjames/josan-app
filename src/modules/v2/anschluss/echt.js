@@ -11,7 +11,7 @@ import { anschlussLesen } from "./lesen.js"; import "./namenSicht.js"; import { 
 import { RICHTER_OHNE_LOHN, hfAbdeckungAn, serverSperreAn, sperrSchalterStand } from "./juges/index.js";
 import { mitDatenstand, zustandZeile, fehlendeQuellen } from "./datenFehlen.js";
 import { koennenTeilen } from "../personal/fragen.js";
-import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/index.js";
+import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/zeit.js";
 import { weltAusLesung, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pflichtDomaenen, SCHICHT_DOMAENEN, DOMAENE_NAME } from "./gesamtEcht.js";   // LOT 4f
 import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
 import { gesamtPruefen } from "../szenario/gesamt.js";

@@ -25,3 +25,10 @@ appel au serveur ; « Ja, übernehmen » pose ensuite par les portes existantes 
 
 **Aucun nouveau moteur** : `probe.js` n'importe que la clé, le relevé du pupitre (`lesen/pupitre.js`) et `KETTEN`. **Paie** : jamais
 réglée, jamais montrée autrement que « Lohn: manuell ». Rien n'est écrit par la Probe.
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — ajoute une Probe AVANT tout réglage ou Stopp du Steuerpult ; rien n'est écrit par la Probe. Elle dit ce qui n'est pas lu (« gelesen / nicht gelesen ») et écrit ses limites en toutes lettres (« Kein Nachspielen … »). C'est un frein, pas un moteur ; hors R3.
+**À allumer avec** : `planspiel:pupitre_1217` ; à allumer AVANT ou AVEC `planspiel:pupitre_regeln_1217`, `_motor_1217`, `_stopp_1217`.
+**Rückweg** : `update public.app_config set value = value - 'planspiel:pupitre_probe_1218' where key = 'read_from';` (un clic pose directement, comme hier).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Paie montrée « Lohn: manuell » seulement.

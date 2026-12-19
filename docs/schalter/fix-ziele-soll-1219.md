@@ -1,5 +1,7 @@
 # `fix:ziele_soll_1219` — Ziele : le Soll est celui du serveur, jamais un 90 écrit par l'écran
 
+Empfehlung: an (COORD, 19.12, paquet allumage)
+
 **Profil** : Büro mit Zwilling-Regler (Ziele: Liste und Detail): Soll nur vom Server, sonst „Soll nicht gelesen“. Rechte unverändert.
 
 * **Clé CLIENT.** Fiche seule : pas dans `docs/schalter/ETAT-CIBLE.json`.

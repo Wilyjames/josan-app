@@ -5,7 +5,7 @@
 //  soit l'ordre des clés ; « nicht gelesen » → version null (jamais l'empreinte d'un vide).
 //  PUR : importe seulement le kern.
 // ============================================================
-import { fnv64 } from "../kern/index.js";
+import { fnv64 } from "../kern/verdikt.js";
 
 export function stabilesJson(x) {
   if (x === undefined) return "null";
