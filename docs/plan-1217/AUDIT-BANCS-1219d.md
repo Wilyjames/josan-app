@@ -264,3 +264,12 @@ Leur objet est la paie ou un fichier nommé de paie : ils ne prouvent rien sans 
 - lot6-konvergenz-1218 : version de l'essai gardée (PAIE_NAME /i + contre-épreuve PAIE de RECETTE) ; 10/10 UTC+Berlin.
 - scripts/c2-paie/graphe.mjs : bloc PAIE_PROMPT de l'essai (/i, maLohnSicht) + correctif rev-parse de 1219c réappliqué (existence d'un fichier de paie de la base par son NOM) ; paie-garde-graphe-1219 : sa référence PAIE_BANC suit le durcissement /i de l'essai (I160k) ; 9/9 UTC+Berlin.
 - docs/AUTOPILOT/VT2609/LAUF-4/LIENS-*.json régénérés par node scripts/v10/lauf4/liens.mjs sous wache (0 paie) ; liens 11/11.
+
+## Rejeu après fusion de la tête de l'essai 8e293b7b21 (état livré)
+- 34 conflits : bancs v2 déjà filtrés par I170e / V2-RECETTE (et paie-garde-graphe recalé I173b à l'identique) → version de l'essai gardée.
+- Delta restant contre l'essai : 151 bancs. Rejoués un à un sous wache, UTC ET Europe/Berlin : 117 verts (1570 tests, 0 failed, 0 skipped, 0 paie) ; v10.porte-phantome-rejeu a dépassé 20 s une fois sous charge en UTC, vert seul (29/29).
+- 34 rouges, tous rouges AUSSI sans cette branche : 32 de la liste ci-dessus (mêmes comptes), et 2 rouges de la tête de l'essai (mêmes comptes sur 8e293b7b21) :
+  - hf-ios/garde-statique ① : un LOOKBEHIND dans src/modules/v2/ansicht/ueberwachung/namen1219.js:78 (règle « aucun lookbehind dans src ») ;
+  - v2/zeit/maxalter-1219 : maxalter.mjs --check, le Beleg neuLesen (src/modules/v2/anschluss/zusatz.js:18) a bougé.
+- aus-octet-global-1219 : rouge avant, VERT sur l'état livré (corrigé dans l'essai).
+- liens 11/11 UTC+Berlin après régénération de LIENS-LAUF-4.json par liens.mjs sous wache.
