@@ -460,3 +460,6 @@ rouges-pose-n `85864e4dd9`, stil-cle `3c916207e1`, sens-essai-n `16a26fc6fb`, co
 | scripts/c2-403/scan.mjs (add/add) | 3 voies sur `62c3588f92` : gardes client de n (`GARDEN_DATEI`, `clientGarden`, `istClientGarde`) + options `branche`/`gegen`/`tabNamen` d'integ ; le filtre `a.datei !== GARDEN_DATEI` de n remis après le choix du front → banc 11/11 |
 | audit104/HeuteZuerst.jsx, audit104/__tests__/audit-10-4.test.jsx (add/add) | **n** (le compte 1 a repris HeuteZuerst de `a256184cca` et l'a monté dans tagesbericht/index.js). La suite I28 + B-A1 d'integ (E-3/E-4 rendus par V2-MZ, `mitFristTag`, `heuteWoche`) n'est **pas** prise : 2 conflits de fond en 3 voies (API du bloc différente). → rouge, voir tableau. |
 | fichenIndex, schalterManifest, REGISTRE | scripts |
+
+### ③₃ `c2-recette-an-1219` @ `a256184cca` — 1 conflit
+| zeit.test.js (bloc useC2Quellen) | comme essais 1 et 2 : ligne chatHost.js de rouges-base, push ReglerSeite retiré (doublon) |
