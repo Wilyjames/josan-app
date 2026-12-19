@@ -104,12 +104,15 @@ const planNurZeile = (s) => { const z = s.split("\n").filter((l) => MOTOR.test(l
 /** Les fichiers de l'app (hors bancs, hors paie PAR NOM avant lecture) qui importent le moteur ou lisent la clé.
  *  PAIE (COORD3 13:10Z) : la liste vient de `git ls-files` avec la pathspec 12:06Z complète, PUIS chaque chemin est testé par
  *  /lohn/i sur le chemin ENTIER (\ → /) AVANT toute lecture ; `lesen` refuse lui-même un tel chemin (jamais une lecture silencieuse). */
-const PATHSPEC_1206 = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/lohn/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js"];
+const PATHSPEC_1206 = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js"];   // pathspec 12:06Z EXACTE (K-REVUE-2)
 // RÈGLE COORD3 13:18Z : deux faux positifs (« l·Ohne ») LUS par chemin EXACT (relatif, \ → /, casse comprise), rien d'autre.
 const AUSNAHMEN = Object.freeze(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
 const paie = (f) => { const n = String(f).split("\\").join("/"); return PAIE.test(n) && !AUSNAHMEN.includes(n); };
 const lesen = (f) => { if (paie(f)) throw new Error(`banc : lecture de paie refusée (${f})`); return fs.readFileSync(path.join(process.cwd(), f), "utf8"); };
-const appDateien = (wurzel = "src") => execFileSync("git", ["ls-files", "--", wurzel, ...PATHSPEC_1206], { encoding: "utf8" }).split("\n");
+// la liste = git ls-files avec la pathspec 12:06Z exacte (aucun nom « lohn » où que ce soit) + les 2 exceptions 13:18Z par un
+// git ls-files SÉPARÉ sur leur chemin exact (la pathspec les ôte : « l·Ohne »).
+const lsFiles = (...spec) => execFileSync("git", ["ls-files", "--", ...spec], { encoding: "utf8" }).split("\n").filter(Boolean);
+const appDateien = (wurzel = "src") => [...new Set([...lsFiles(wurzel, ...PATHSPEC_1206), ...lsFiles(...AUSNAHMEN)])].sort();
 function nutzer(lies = lesen, dateien = appDateien()) {
   return dateien
     .filter((f) => f && !paie(f) && /\.(m?js|jsx)$/.test(f) && !/__tests__|\.test\./.test(f) && f !== "src/modules/v2/gedaechtnis/lernen1219.js")
@@ -136,7 +139,7 @@ describe("⑥ clé AUS : l'app ne change pas", () => {
     expect(nutzer(spion, ["src/a/bLohnC.js", "src\\a\\xlohny.jsx", "src/a/sauber.js"])).toEqual(["src/a/sauber.js"]);
     expect(gelesen).toEqual(["src/a/sauber.js"]);   // le nom de paie est écarté AVANT la lecture
     expect(() => lesen("src/a/bLohnC.js")).toThrow(/paie refusée/);
-    expect(appDateien().filter((f) => /(^|\/)lohn/i.test(f))).toEqual([]);   // la pathspec 12:06Z ôte déjà les noms ancrés ; « lohn » au milieu est ôté par paie() avant lecture
+    expect(appDateien().filter((f) => /lohn/i.test(f) && !AUSNAHMEN.includes(f))).toEqual([]);   // pathspec 12:06Z : aucun nom « lohn », où que ce soit, hors les 2 exceptions exactes
   });
   it("contre-épreuve EXCEPTIONS 13:18Z : les 2 chemins exacts sont LUS (un import de lernen1219 y serait vu) ; tout voisin reste refusé", () => {
     for (const a of AUSNAHMEN) expect(appDateien(), a).toContain(a);   // présents dans la liste de git (pathspec 12:06Z)
