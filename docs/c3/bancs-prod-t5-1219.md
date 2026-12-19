@@ -1,0 +1,111 @@
+# K-BANCS-PROD-T5 — bancs prod ohne-id-null adaptés au train 5, et R3 (19.12.2026)
+
+Fenêtre C3, lot décidé par COORD3. Branche `c3/bancs-prod-t5-1219`, base = tête de `c3/train-essai-5` (1c04d428d7, contient be0b77c3a3).
+Destination : train 5 (K-TRAIN-5 fusionne en avant). Exception « base = essai » déclarée par COORD3 : ce lot n'a de sens que sur le train.
+
+## Choix : A (adapter EN PLACE)
+
+Pourquoi A et pas B :
+- Les 2 bancs prod sont complets et rangés (① AUS à l'octet, ② AN vue par vue, ③ contre-épreuves, ④ rendu statique file://, ⑤ gardes).
+  Seule leur liste fermée de blocs visait la prod. Changer la liste garde TOUTES les assertions à leur place : rien à recopier,
+  rien à perdre, pas de carte « assertion → autre banc » à tenir à jour.
+- B aurait mélangé deux méthodes d'« avant » dans `ohne-id-null-1219` (le banc du train compare aux valeurs d'avant écrites, les bancs
+  prod calculent l'avant comme « arbre moins liste fermée »). A garde les deux méthodes séparées, donc deux preuves indépendantes.
+
+## Ce qui change dans chaque banc
+
+### `ohne-id-null-prod-1219.test.jsx` (23 → 27 tests)
+- Liste fermée = blocs « Kennung » du TRAIN :
+  - `mz/modell.js` : `import { ohneIdNullAn, eigeneOhneProfil, kennungText }` → sans `kennungText` ; les 2 `kurz: kennungText(v.kurz)` (inchangés).
+  - `lage/modell.js` : `import { ortStattKennung, dokumentUngelesen, postenOffenText }` → sans `ortStattKennung` ; `ortStattKennung(v, …)` (inchangé).
+  - `lage/V2LageVoll.jsx` : l'import `kennungText as kennungTextOhne` ; `kennungText(kennungTextOhne(v.kurz))` → `kennungText(v.kurz)`
+    (et `e.kurz`) — `kennungText`/`kennungAttr` de lagekomplett (autre clé) restent.
+- La partie « null » du lot (eigeneOhneProfil, dokumentUngelesen, postenOffenText) reste dans l'avant, des deux côtés : le banc ne compare
+  que la Kennung. Test 0 : « l'avant ne parle plus du lot » devient, fichier par fichier, « l'avant ne contient plus kennungText /
+  kennungTitel / ortStattKennung (ni ohneIdNull pour V2LageVoll) ».
+- ② AN : contrôle de fuite vue par vue en `expect.soft` (MZ ×4 profils, Lage), pour que chaque vue rapporte son propre rouge.
+- ⑥ NOUVEAU, infobulle (D14 train) : clé AN → Lage : 0 title portant un id ; MZ : 0 title d'id hors des spans de l'épinglé ; les title
+  de l'épinglé == avant et > 0 (la déclaration porte sur du réel) ; V2MeinZwilling.jsx ne parle pas du lot et garde ses 2 `title={…verdiktId}`.
+
+### `ohne-id-null-prod2-1219.test.jsx` (21 → 31 tests)
+- Liste fermée = blocs du TRAIN : `import { kennungText, kennungTitel } from "./ohneIdNull.js"` (Teile, V2Dossier, V2Krise) ;
+  `title={kennungTitel(x.id)}>{kennungText(x.kurz)}` → `title={x.id}>{x.kurz}` ; Wochenplan l.51 inchangé ; + bloc R3 (l.54).
+- D14 du train (COORD3) : « title inchangé » de la prod devient « title RETIRÉ » sous la clé AN (②), sauf V2MeinZwilling.jsx
+  (épinglé) : ses title restent, == avant (déclaré).
+- Les regex des spans acceptent un title absent ; « avant moins le texte » retire aussi le title (sauf MZ).
+- ⑥ NOUVEAU, infobulle : clé AN → chaque vue (lageKopf, dossier, krise, wochenplan fermé et ouvert, stadt, block) : 0 title portant un id
+  (verdicts de la copie, ou tout id « v2-… / v2·… », ex. l'Unterkunft de la Krise) ; MZ : 0 hors épinglé, épinglé == avant.
+  Couverture : une vue n'est couverte pour l'infobulle que si son AVANT (clé AN) montre ≥ 1 title d'id : lageKopf, dossier, krise,
+  wochenplanOffen, block. Contre-épreuve : mutant kennungTitel = identité → title d'id sur CHAQUE vue couverte.
+- ⑥b NOUVEAU, source : chaque `<span className="v2e-id" … title={…}>` de src/modules/v2 (hors tests) passe par `kennungTitel(` ;
+  exceptions FERMÉES avec compte exact : V2MeinZwilling.jsx 2 (épinglé), KriseChronik.jsx 1 (déjà déclarée dans la fiche). Parcours :
+  nom testé (/lohn/i, chemin entier) AVANT lecture et avant d'entrer dans un dossier. Contre-épreuve sur un texte muté.
+- ⑦ NOUVEAU, R3 : clé AN → « Tippe ein Verdikt an: Grund und Quellen. » ; aucune vue ne promet une « Kennung » (phrases déclarées
+  retirées avant contrôle, et leur présence vérifiée) ; AUS : la phrase d'avant pour les 6 valeurs AUS (octet : ①) ; contre-épreuve :
+  l'avant (R3 retiré) en AN promet encore la Kennung.
+
+## Carte de couverture (choix A : chaque assertion prod reste dans son banc)
+
+| Assertion prod | Où elle est prouvée sur le train |
+|---|---|
+| p1 test 0 (blocs 1 fois, doublé/absent → NON PROUVÉ) | p1 test 0, liste du train |
+| p1 ① AUS ×6 valeurs × echte AUS/AN : MZ ×4, Lage, modèle, objets == avant ; avant montre la Kennung | p1 ①, inchangé |
+| p1 ② AN : 0 fuite MZ/Lage ; balisage == avant − texte .v2e-id ; objets « Baustelle X · Tag » | p1 ②, fuite en soft vue par vue |
+| p1 ③ contre-épreuves (avant AN fuit ; mutant AN ; mutant AUS) | p1 ③, inchangé |
+| p1 ④ rendu statique 390/1280 | p1 ④, inchangé |
+| p1 ⑤ gardes | p1 ⑤, inchangé |
+| p2 test 0 | p2 test 0, liste du train (+ bloc R3) ; title : `kennungTitel(v.id)` (train) ↔ `v.id` (avant) |
+| p2 ① AUS × 8 vues == avant ; chaque vue couverte montre la Kennung avant | p2 ①, inchangé |
+| p2 ② AN : fuite contrôlée sur TOUTES les vues (Lage, Dossier, Krise, Wochenplan fermé et ouvert, Stadt, MZ, Block) | p2 ②, inchangé |
+| p2 ② « title inchangé » (D14 prod) | REMPLACÉ par D14 train : title retiré (② et ⑥), MZ épinglé == avant |
+| p2 ③ contre-épreuves (avant AN fuit ; kennungText identité ; Wochenplan ohneIdNullAn faux ; mutant AUS) | p2 ③, inchangé |
+| p2 ④ rendu statique 390/1280 du haut de la Lage | p2 ④, inchangé |
+
+Rien n'est retiré du train.
+
+## R3 (relecteur K-REVUE-2)
+
+`src/modules/v2/ansicht/V2WochenplanBand.jsx` l.54 :
+`{ohneIdNullAn() ? tt("Tippe ein Verdikt an: Grund und Quellen.") : tt("Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.")}`
+AUS : même enfant texte → octet identique (p2 ①, 6 valeurs × 2). « Grund und Quellen. » existe déjà (EchtAnsicht l.72), donc déjà traduit.
+Aucune nouvelle clé (correctif de la clé existante, AUS). Fiche : une ligne ajoutée (fichenIndex ne porte que la présence de la clé :
+rien à régénérer).
+
+## Déclarations
+
+- D-Stadt : la même phrase que R3 reste dans `stadt/V2StadtSchicht.jsx` l.51 (écran Stadt OFF). Hors de ce lot (« code de l'app hors R3 »
+  interdit). Le banc la déclare et vérifie qu'elle est bien là. À décider par COORD3 : un petit lot R3-bis si besoin.
+- D-MZ : `mz/V2MeinZwilling.jsx` (ÉPINGLÉ) garde l.79 « Dieselbe Kennung wie in Lage und Wochenplan … », l.199 « Dieselben Verdikte
+  und Kennungen … » et ses 2 `title={…verdiktId}`. Déclaré, constaté par le banc.
+- D-Krise : `krise/KriseChronik.jsx` l.29 `title={c.dossierId}` (déjà dans la réserve de la fiche). Exception fermée du ⑥b.
+- Pré-grep NATIF de `src/__tests__/_avantLot1219.js` (aide de lage-komplett-aus) : 1 ligne (l.64), « node_modules/.bin/vitest »
+  pris par le motif « bin/vite » ; c'est vitest (pas d'assemblage), lancé en fils avec `env: { ...process.env }` : la wache est transmise
+  (bank-wache (b)), ses refus vont au même journal. Faux positif du motif, vérifié.
+- Wache : copie locale de `scripts/bank-wache.mjs` + `paie-garde.mjs` + `paie-garde.hooks.mjs` (train 5) dans le scratchpad ; seule
+  différence : `WURZEL` = racine du dépôt écrite en dur (la copie n'est plus sous scripts/). Preuves avant usage dans le rendu.
+
+## Chiffres
+
+Tous sous la wache stricte locale, `BANK_AUSSCHLUSS` posé, `--maxWorkers=1`, un journal de refus par lancement (0 ligne partout).
+Pré-grep 13:58Z et NATIF (motif 22:31Z) : 0 ligne pour les 8 bancs ; aides importées : 0, sauf `_avantLot1219.js` (déclaré ci-dessus).
+
+| Banc | UTC | Europe/Berlin |
+|---|---|---|
+| ohne-id-null-1219 | 15/15 | 15/15 |
+| namen-ohne-id-1219 | 3/3 | 3/3 |
+| ohne-id-null-prod-1219 (adapté) | 27/27 | 27/27 |
+| ohne-id-null-prod2-1219 (adapté) | 31/31 | 31/31 |
+| ohne-marke-1219 | 34/34 | 34/34 |
+| feinschliff-1219 | 32/32 | 32/32 |
+| lage-komplett-aus-1219 | 10/10 | 10/10 |
+| mz01-komplemente-1219 | 4/4 | 4/4 |
+
+Contre-épreuves par mutation du code (fichier copié, muté, banc lancé, puis restauré ; `git diff --quiet` / `cmp` = identique), UTC ET Berlin :
+- (a) `kennungText` = identité : prod 3 rouges / 27, fuite sur les 5 vues (MZ chefin, MZ einsatzleiter+…, MZ fuhrpark, MZ statistiker,
+  Lage) ; prod2 3 rouges / 31, fuite sur les 6 vues couvertes (lageKopf, dossier, krise, wochenplanOffen, mz, block). Mêmes chiffres dans les 2 fuseaux.
+- (b) `kennungTitel` = identité : prod2 4 rouges / 31, title d'id sur les 5 vues couvertes (lageKopf, dossier, krise, wochenplanOffen,
+  block). Mêmes chiffres dans les 2 fuseaux.
+- (c) R3 retiré (l.54 d'avant) : prod2 rouge à l'initialisation, « NON PROUVÉ : bloc trouvé 0 fois », 31 sautés. En plus, dans le banc :
+  l'avant (R3 retiré) en AN promet encore la Kennung (⑦, vert = la contre-épreuve tient).
+
+Build factice (règle 14:49Z) : `vite build` exit 0, 173 lignes `dist/` ; hôtes supabase réels : 0 ; lookbehind dans dist : 0.
