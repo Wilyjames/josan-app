@@ -22,7 +22,11 @@
 //  Ce banc n'ouvre ni n'importe aucun fichier de paie.
 // ============================================================
 import process from "node:process";
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+// I163h (C2-SANS-KOPIE-WACHE, recette docs/plan-1217/compte2/audit/BUEHNE-KERN.md) : la paie n'est jamais chargée côté vitest —
+// styles.js → qualitaet.js → styles/refonte/index.js:18 importe REFONTE_LOHN_CSS ; remplacé par une chaîne vide (nom relevé chez
+// l'importeur, le fichier de paie n'est pas ouvert).
+vi.mock("../../styles/refonte/lohn.js", () => ({ REFONTE_LOHN_CSS: "" }));   // styles/refonte/index.js:18
 import { css } from "../../styles.js";
 import { chromiumOeffnen, buendeln } from "../mod-gemeinsam-1111/_chromium.js";
 import { c2Schluessel, PROFILE } from "./schluessel.js";

@@ -1,0 +1,97 @@
+{
+ "reel": [
+  "Fr 18.12.",
+  "Mo 04.01.",
+  "Mo 13.07.",
+  "undefined 31T23:30:00Z.12.",
+  "x",
+  "",
+  ""
+ ],
+ "modi": [
+  "Fr 18.12.",
+  "Mo 04.01.",
+  "Mo 13.07.",
+  "Do 31.12.",
+  "x",
+  "",
+  ""
+ ],
+ "reste": [
+  "18.12. 21:05",
+  "01.01. 00:30",
+  "13.07. 18:00"
+ ],
+ "fristen": [
+  {
+   "stand": "ueberfaellig",
+   "ton": "gefahr",
+   "text": "überfällig seit 18.12. 21:05 · zuständig: Disposition",
+   "faellig": "18.12. 21:05"
+  },
+  {
+   "stand": "ueberfaellig",
+   "ton": "warnung",
+   "text": "überfällig seit 18.12. 21:05 · zuständig unbekannt",
+   "faellig": "18.12. 21:05"
+  },
+  {
+   "stand": "wartet",
+   "ton": "neutral",
+   "text": "wartet, Frist noch nicht erreicht"
+  },
+  {
+   "stand": "zu_pruefen",
+   "ton": "neutral",
+   "text": "zu prüfen: keine Frist bekannt"
+  }
+ ],
+ "versprechen": [
+  "18.12. 21:05",
+  "01.01. 00:30",
+  "13.07. 18:00"
+ ],
+ "rahmen": [
+  "Fr 18.12. 21:05",
+  "Fr 01.01. 00:30",
+  "Mo 13.07. 18:00",
+  "nicht gelesen",
+  "nicht gelesen"
+ ],
+ "nachweis": [
+  "Mo 14.12., 18:00",
+  "Mo 13.07., 18:00",
+  "Fr 01.01., 00:30",
+  null,
+  null
+ ],
+ "pilot": [
+  [
+   "Mo 21.12.",
+   "Di 22.12.",
+   "Mi 23.12.",
+   "Do 24.12.",
+   "Fr 25.12.",
+   "Sa 26.12.",
+   "So 27.12."
+  ],
+  [
+   "Mo 04.01.",
+   "Di 05.01.",
+   "Mi 06.01.",
+   "Do 07.01.",
+   "Fr 08.01.",
+   "Sa 09.01.",
+   "So 10.01."
+  ],
+  [
+   "Tag 1",
+   "Tag 2",
+   "Tag 3",
+   "Tag 4",
+   "Tag 5",
+   "Tag 6",
+   "Tag 7"
+  ]
+ ]
+}

@@ -1,0 +1,20 @@
+diff --git a/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx b/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx
+index 3b30548bb6..12311ee5db 100644
+--- a/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx
++++ b/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx
+@@ -76,6 +76,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
+   const lesen = async () => {
+     const alle = await dossierLesen(null, { rpc: dienste.rpc, karte, buero: gardeBuero(karte), bueroProfile: BUERO_PROFILE });
+     if (!alle.lief) { setListe({ fehler: true }); return; }
++    if (alle.grund === "nicht_buero" && anzeigeOptionen(karte)) { setListe({ fehler: true, nurBuero: true }); return; }   // I165 (fix:ausfuehrung_anzeige_1219) : rien lu pour un compte sans bureau → « nicht gelesen », jamais « Keine Entscheidungen gespeichert »
+     let l = alle.dossiers;
+     if (fokus && !l.some((d) => d.id === fokus)) {
+       const f = await dossierLesen(fokus, { rpc: dienste.rpc, karte, buero: gardeBuero(karte), bueroProfile: BUERO_PROFILE });
+@@ -98,6 +99,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
+   };
+   const titel = tt("Ausführung der Entscheidungen");
+   if (!liste) return <ZpKarte anker="v2-ausfuehrung"><ZpKopf titel={titel} /><ZpLeer titel={tt("Wird geladen …")} neutral /></ZpKarte>;
++  if (liste.fehler && liste.nurBuero) return <ZpKarte anker="v2-ausfuehrung"><ZpKopf titel={titel} /><ZpLeer titel={tt("Nur für das Büro: Entscheidungen nicht gelesen")} neutral /></ZpKarte>;   // I165
+   if (liste.fehler) return <ZpKarte anker="v2-ausfuehrung"><ZpKopf titel={titel} /><ZpFehler titel={tt("Entscheidungen nicht gelesen")} onErneut={lesen} /></ZpKarte>;
+   return (
+     <ZpKarte anker="v2-ausfuehrung" label={titel}>

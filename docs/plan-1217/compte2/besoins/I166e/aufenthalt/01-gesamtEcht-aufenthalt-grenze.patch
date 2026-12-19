@@ -1,0 +1,80 @@
+diff --git a/src/modules/v2/anschluss/echt.js b/src/modules/v2/anschluss/echt.js
+index 910c5d43bf..50cdf6f1f2 100644
+--- a/src/modules/v2/anschluss/echt.js
++++ b/src/modules/v2/anschluss/echt.js
+@@ -13,7 +13,7 @@ import { mitDatenstand, zustandZeile, fehlendeQuellen } from "./datenFehlen.js";
+ import { koennenTeilen } from "../personal/fragen.js";
+ import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/index.js";
+ import { weltAusLesung, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pflichtDomaenen, SCHICHT_DOMAENEN, DOMAENE_NAME } from "./gesamtEcht.js";   // LOT 4f
+-import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
++import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { aufenthaltGrenzeAn } from "../ressourcen/aufenthalt1219/schalter.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
+ import { gesamtPruefen } from "../szenario/gesamt.js";
+ 
+ const txt = (v) => (v == null ? "" : String(v)).trim();
+@@ -71,7 +71,7 @@ export function lauf(stand, { heute = "" } = {}) {
+ // monde des domaines — les outils injectés sont appelés ICI, dans la page) ; ② gesamtPruefen(welt) : données seules, sans
+ // fonction — c'est le gros du calcul, il peut tourner dans un Worker (anschluss/laufHintergrund.js) ; ③ laufAbschliessen
+ // (assemblage + cache, la même clé). Clé AUS : `lauf` enchaîne les trois ici, dans le même ordre qu'avant.
+-const laufSchluessel = (s, heute, stand, von) => [...FELDER.map((f) => s[f] ?? null), String(heute || ""), !!stand, hfAbdeckungAn(), sperrSchalterStand(), v2WerkzeugVersion(), von, v2ModellAn(), fahrerEchtAn()];
++const laufSchluessel = (s, heute, stand, von) => [...FELDER.map((f) => s[f] ?? null), String(heute || ""), !!stand, hfAbdeckungAn(), sperrSchalterStand(), v2WerkzeugVersion(), von, v2ModellAn(), fahrerEchtAn(), aufenthaltGrenzeAn()];
+ /** Le résultat déjà calculé pour cet état et ce jour, sinon null (ne calcule RIEN). */
+ export function laufBereit(stand, { heute = "" } = {}) {
+   const s = stand || {};
+@@ -95,7 +95,7 @@ export function laufVorbereiten(stand, { heute = "", merken = false } = {}) {
+     fuhrpark: s.fuhrpark ?? null, material: s.material ?? null, unterkuenfte: s.unterkuenfte ?? null, katalog: s.katalog ?? null, schulungen: s.schulungen ?? null,
+     maDokumente: s.maDokumente ?? null, dokumentTypen: s.dokumentTypen ?? null, vertretungsplan: s.vertretungsplan ?? null, fuehrerscheine: fahrerEchtAn() ? s.fuehrerscheine ?? null : null },
+   { von: von ? plusTage(von, -1) : "", bis: bis ? plusTage(bis, 1) : "", richter: RICHTER_OHNE_LOHN, abdeckungAn, serverSperreAn: serverSperreAn(), werkzeuge: W });   // LOT 4b juges sans paie ; 4d couverture ; 4f J−1/J+1 + outils
+-  const { welt: w0, pruef } = weltAusLesung(a, s, { werkzeuge: W, fahrerEcht: fahrerEchtAn() });   // LOT 4f : tous les domaines sur le même calendrier (= gesamtRechnen)
++  const { welt: w0, pruef } = weltAusLesung(a, s, { werkzeuge: W, fahrerEcht: fahrerEchtAn(), aufenthalt: aufenthaltGrenzeAn() && von ? { von, bis } : null });   // LOT 4f : tous les domaines sur le même calendrier (= gesamtRechnen)
+   const welt = v2ModellAn() ? { ...w0, modell: modellLesung({ von, bis }) } : w0;   // F : clé concept:v2_modell_1218
+   const v = { k, hit: null, s, stand, a, von, bis, week, W, welt, pruef };
+   if (merken) VOR = v;
+@@ -163,6 +163,7 @@ export function nichtGeprueftText(l) {
+     const gruende = [...new Set(ids.map((id) => l.pruef[id] && l.pruef[id][d] && !l.pruef[id][d].geprueft ? l.pruef[id][d].grund : null).filter(Boolean))];
+     teile.push(`${DOMAENE_NAME[d]}: ${ja} von ${ids.length} Schichten geprüft (${gruende.join("; ")})`);
+   }
++  { const gz = ids.filter((id) => l.pruef[id] && l.pruef[id].bett && l.pruef[id].bett.grenze).length; if (gz) teile.push(`${DOMAENE_NAME.bett}: Aufenthalt über die gelesene Woche hinaus in ${gz} von ${ids.length} Schichten (nur diese Woche geprüft, kein Preis berechnet)`); }   // I166e H2/R07 : AUS rien (pas de grenze)
+   if (!l.buero || !l.buero.gelesen) teile.push(`${DOMAENE_NAME.buero}: nicht geprüft (${l.buero ? l.buero.grund : "Vertretungsplan nicht gelesen"})`);
+   teile.push("Katalog: in den Verdikten nicht geprüft");
+   return `${teile.join(" · ")}.`;
+diff --git a/src/modules/v2/anschluss/gesamtEcht.js b/src/modules/v2/anschluss/gesamtEcht.js
+index e3dbd87363..33e300db93 100644
+--- a/src/modules/v2/anschluss/gesamtEcht.js
++++ b/src/modules/v2/anschluss/gesamtEcht.js
+@@ -22,7 +22,7 @@ import { gesamtPruefen } from "../szenario/gesamt.js";
+ import { bueroPruefen } from "../ressourcen/buero.js";
+ import { hausAktiv } from "../ressourcen/betten.js";
+ import { berlinTeile, plusTage, istIsoTag, schlechtester } from "../kern/index.js";
+-import { wocheEntpacken } from "../ziel/lesen/wocheEntpacken.js"; import { fahrerAusApp } from "../ressourcen/lesen/fahrzeugeLesen.js"; import { verwaistePruefung } from "./fahrerEcht1219.js";   // I160e R09 (fix:v2_fahrer_echt_1219, option `fahrerEcht` posée par echt.js ; AUS : rien appelé)
++import { wocheEntpacken } from "../ziel/lesen/wocheEntpacken.js"; import { fahrerAusApp } from "../ressourcen/lesen/fahrzeugeLesen.js"; import { verwaistePruefung } from "./fahrerEcht1219.js"; import { aufenthaltGrenze } from "../ressourcen/aufenthalt1219/aufenthaltGrenze.js";   // I160e R09 · I166e H2/R07 (fix:v2_aufenthalt_grenze_1219, option `aufenthalt` posée par echt.js ; AUS : rien appelé) (fix:v2_fahrer_echt_1219, option `fahrerEcht` posée par echt.js ; AUS : rien appelé)
+ 
+ const txt = (v) => (v == null ? "" : String(v)).trim();
+ const gleich = (a, b) => txt(a).toLowerCase() === txt(b).toLowerCase();
+@@ -60,7 +60,7 @@ function materialZeilen(stand, w) {
+  * Le monde de gesamtPruefen à partir de la lecture (anschlussLesen) et de l'état déposé.
+  * → { welt, pruef: { [engagementId]: { fahrzeug|bett|material: { geprueft, grund } } } }
+  */
+-export function weltAusLesung(a, stand, { werkzeuge = {}, fahrerEcht = false } = {}) {
++export function weltAusLesung(a, stand, { werkzeuge = {}, fahrerEcht = false, aufenthalt = null } = {}) {
+   const s = stand || {};
+   const e0 = a.eingabe;
+   const team = (id) => [...new Set(liste(e0.zuteilungen).filter((z) => z.engagementId === id && !z.zweitfunktion).map((z) => z.ressourceId))];
+@@ -86,7 +86,7 @@ export function weltAusLesung(a, stand, { werkzeuge = {}, fahrerEcht = false } =
+     else if (wer.some((id) => faehrt(id, tag)) || (verwaist && verwaist(b, wer, tag))) { e.fahrzeug = fahrerEcht && wer.length ? { fahrer: fahrerAusApp({ personIds: wer, fuehrerscheine: s.fuehrerscheine && typeof s.fuehrerscheine === "object" ? s.fuehrerscheine : null, bis: b.segment.bis }, werkzeuge) } : {}; p.fahrzeug = { geprueft: true }; }   // I160e R09 : AUS = la ligne d'hier
+     else p.fahrzeug = { geprueft: false, grund: GRUND.FZ_KEIN_BEDARF };
+     if (!haeuser) p.bett = { geprueft: false, grund: GRUND.BETT_NICHT_GELESEN };
+-    else if (haeuser.some((u) => hausAktiv(u) && txt(u.baustelle) && gleich(u.baustelle, b.baustelle))) { e.bett = { naechte: [tag], ort: b.baustelle }; p.bett = { geprueft: true }; }
++    else if (haeuser.some((u) => hausAktiv(u) && txt(u.baustelle) && gleich(u.baustelle, b.baustelle))) { e.bett = { naechte: [tag], ort: b.baustelle }; const gz = aufenthalt ? aufenthaltGrenze({ haeuser, baustelle: b.baustelle, personIds: wer, tag, von: aufenthalt.von, bis: aufenthalt.bis }) : null; p.bett = gz ? { geprueft: true, grenze: gz.text } : { geprueft: true }; }   // I166e H2/R07 : AUS = la ligne d'hier
+     else p.bett = { geprueft: false, grund: GRUND.BETT_KEIN_BEDARF };
+     if (!matGelesen) p.material = { geprueft: false, grund: GRUND.MAT_NICHT_GELESEN };
+     else if (!mz) p.material = { geprueft: false, grund: GRUND.MAT_PLAN_FEHLT };
+@@ -132,7 +132,8 @@ export function bueroVerdikte(stand, von, bis) {
+ export function pruefText(p) {
+   const ja = ["Personal", ...SCHICHT_DOMAENEN.filter((d) => p && p[d] && p[d].geprueft).map((d) => DOMAENE_NAME[d])];
+   const nein = SCHICHT_DOMAENEN.filter((d) => !(p && p[d] && p[d].geprueft)).map((d) => `${DOMAENE_NAME[d]} (${(p && p[d] && p[d].grund) || "nicht gelesen"})`);
+-  return `Geprüft: ${ja.join(", ")}${nein.length ? ` · nicht geprüft: ${nein.join(", ")}` : ""}.`;
++  const grenze = p && p.bett && p.bett.grenze ? ` ${p.bett.grenze}` : "";   // I166e H2/R07 : seulement sous fix:v2_aufenthalt_grenze_1219
++  return `Geprüft: ${ja.join(", ")}${nein.length ? ` · nicht geprüft: ${nein.join(", ")}` : ""}.${grenze}`;
+ }
+ 
+ /**

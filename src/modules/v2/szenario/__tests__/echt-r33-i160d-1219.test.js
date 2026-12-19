@@ -26,7 +26,7 @@ import { v2Antworten } from "../../anschluss/assistent.js";
 import { aktuellerLeser, leserAus, verdikteSicht, bueroSicht, signalZeileSicht, vergleichSicht, doppeltSicht } from "../../anschluss/sicht.js";
 import { mitVertretung1219, zeilenLesen } from "../../anschluss/vertretungSicht1219.js";
 import { EchtWochenplan } from "../../anschluss/EchtAnsicht.jsx";
-import { alsProfil, rechteLeeren } from "../../anschluss/__tests__/_rechte.js";
+import { alsProfil, rechteLeeren } from "./_rechteLokal1219.js";   // RÈGLE C1 07:44Z : plus _rechte.js (il charge la paie : rechteKatalog → roles → lohnKontoProfile)
 import { bettenPruefen, materialPruefen, fahrzeugePruefen } from "../../ressourcen/index.js";
 import { meinZwillingStand, ereignisseAusVerdikten } from "../../propagation/index.js";
 import { berlinMinuten } from "../../kern/index.js";
