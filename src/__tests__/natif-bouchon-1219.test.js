@@ -14,6 +14,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
+import cp from "node:child_process";
 
 const T = fs.mkdtempSync(path.join(os.tmpdir(), "natif-bouchon-"));
 const TEMOIN = `TEMOIN_${crypto.randomBytes(8).toString("hex")}`;
@@ -42,6 +43,8 @@ const E = (n) => path.join(T, "src", `e_${n}.js`);
 afterAll(() => {
   for (const rel of Object.keys(DATEIEN)) try { fs.unlinkSync(path.join(T, rel)); } catch { /* absent */ }
   for (const d of ["src/lib", "src/a", "src/dist", "src", "scan", ""]) try { fs.rmdirSync(path.join(T, d)); } catch { /* non vide ou absent */ }
+  // R8 : le cache de vite (scan/.vite) et tout reste : effacement récursif de T (aucun dossier PGlite ni « lohn » dans T : la wache le vérifie)
+  try { fs.rmSync(T, { recursive: true, force: true }); } catch { /* reste dans tmp, déclaré par le banc */ }
 });
 
 // --- espion fs : tout accès dont le chemin désigne un des 2 faux fichiers de paie ---
@@ -80,6 +83,7 @@ const PGLITE = /PGlite refusé/;
 /** Contrôle commun d'une sortie en mode bouchon. */
 function pruefe(code) {
   expect(code).toContain("neutral-marke");
+  expect(code).toContain("BOUCHON PAIE — pas un build");   // K-REVUE-4 D1 (c) : la marque est dans la sortie
   expect(code).not.toContain(TEMOIN);
   expect(code).not.toMatch(/lib\/lohn\.js|bLohnC\.js/);   // aucun chemin de paie (esbuild nomme seulement sa variable « import_lohn » d'après le spécifieur de l'importeur)
   expect(ZUGRIFFE).toEqual([]);
@@ -110,6 +114,30 @@ describe("vite build (configFile:false)", () => {
   it("bouchon : un vrai export manquant d'un module neutre casse le build", async () => { bouchon(); await expect(vb(E("fehlt"))).rejects.toThrow(FEHLT); });
 });
 
+describe("K-REVUE-4 D1 — mode bouchon : aucun build ÉCRIT ; le mode ne passe pas aux petits-enfants", () => {
+  const DIST = path.join(T, "dist-bouchon");
+  it("rolldown build (write par défaut) et bundle.write → REFUS ; rien n'est écrit", async () => {
+    bouchon();
+    const { build, rolldown } = await import("rolldown");
+    await expect(build({ input: E("paie"), output: { dir: DIST }, logLevel: "silent" })).rejects.toThrow(/build écrit/);
+    bouchon();
+    const b = await rolldown({ input: E("paie"), logLevel: "silent" });
+    try { await expect(b.write({ dir: DIST })).rejects.toThrow(/build écrit/); } finally { await b.close(); }
+    expect(fs.existsSync(DIST)).toBe(false);
+  });
+  it("vite build sans write:false → REFUS ; rien n'est écrit", async () => {
+    bouchon();
+    const { build } = await import("vite");
+    await expect(build({ configFile: false, root: T, logLevel: "silent", build: { outDir: DIST, rolldownOptions: { input: E("paie") } } })).rejects.toThrow(/build écrit/);
+    expect(fs.existsSync(DIST)).toBe(false);
+  });
+  it("un petit-fils ne reçoit jamais le mode bouchon, même passé explicitement", () => {
+    bouchon();
+    const r = cp.spawnSync(process.execPath, ["-e", "process.stdout.write(String(process.env.NATIF_MODUS))"], { encoding: "utf8", env: { ...process.env, NATIF_MODUS: "bouchon" } });
+    expect(r.stdout).toBe("undefined");
+  });
+});
+
 describe("D4 — serveur vite : le scan des dépendances reste REFUSÉ en mode bouchon (un bouchon n'arrête pas un scan natif)", () => {
   it("bouchon + serveur avec découverte : refus « rolldown/experimental.scan » au journal des refus, 0 accès fs à xLohnA.js", async () => {
     bouchon();
@@ -125,8 +153,7 @@ describe("D4 — serveur vite : le scan des dépendances reste REFUSÉ en mode b
 
 describe("esbuild", () => {
   const da = wo("esbuild");
-  it(da ? "par défaut REFUS ; bouchon : build et context construits, sans témoin, 0 accès fs" : "esbuild ABSENT du dépôt : rien ne peut le charger ici", async () => {
-    if (!da) { expect(wo("esbuild")).toBe(null); return; }
+  (da ? it : it.skip)(da ? "par défaut REFUS ; bouchon : build et context construits, sans témoin, 0 accès fs" : "NON PROUVÉ (paquet absent) : esbuild n'est pas dans node_modules du dépôt (NATIF_PAKETE pour l'éprouver)", async () => {
     const esb = await laden("esbuild");
     const opt = { entryPoints: [E("paie")], bundle: true, write: false, format: "esm", logLevel: "silent" };
     await expect(esb.build(opt)).rejects.toThrow(PAIE);
@@ -134,17 +161,19 @@ describe("esbuild", () => {
     bouchon(); const ctx = await esb.context(opt); try { pruefe((await ctx.rebuild()).outputFiles[0].text); } finally { await ctx.dispose(); }
     bouchon(); await expect(esb.build({ ...opt, entryPoints: [E("pg")] })).rejects.toThrow(PGLITE);
     bouchon(); await expect(esb.build({ ...opt, entryPoints: [E("fehlt")] })).rejects.toThrow(FEHLT);
+    bouchon(); await expect(esb.build({ ...opt, write: true, outdir: path.join(T, "dist-bouchon") })).rejects.toThrow(/build écrit/);
+    expect(fs.existsSync(path.join(T, "dist-bouchon"))).toBe(false);
   });
 });
 
 describe("rollup", () => {
   const da = wo("rollup");
-  it(da ? "par défaut REFUS ; bouchon : construit, sans témoin, 0 accès fs" : "rollup ABSENT du dépôt : rien ne peut le charger ici", async () => {
-    if (!da) { expect(wo("rollup")).toBe(null); return; }
+  (da ? it : it.skip)(da ? "par défaut REFUS ; bouchon : construit, sans témoin, 0 accès fs" : "NON PROUVÉ (paquet absent) : rollup n'est pas dans node_modules du dépôt (NATIF_PAKETE pour l'éprouver)", async () => {
     const { rollup } = await laden("rollup");
     const r = async () => { const b = await rollup({ input: E("paie"), onwarn() {} }); try { return (await b.generate({ format: "es" })).output[0].code; } finally { await b.close(); } };
     await expect(r()).rejects.toThrow(PAIE);
     bouchon(); pruefe(await bilanz(r));
     bouchon(); await expect((async () => { const b = await rollup({ input: E("fehlt"), onwarn() {} }); try { return await b.generate({ format: "es" }); } finally { await b.close(); } })()).rejects.toThrow(FEHLT);
+    bouchon(); await expect((async () => { const b = await rollup({ input: E("paie"), onwarn() {} }); try { return await b.write({ dir: path.join(T, "dist-bouchon") }); } finally { await b.close(); } })()).rejects.toThrow(/build écrit/);
   });
 });

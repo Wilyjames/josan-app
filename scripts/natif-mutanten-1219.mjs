@@ -19,6 +19,8 @@
 //    X  : sans les exports par module                                     → rouge (export manquant)
 //    S  : shimMissingExports global remis                                 → rouge (le vrai export manquant neutre est caché)
 //    J  : bouchons remis dans le journal des REFUS                        → rouge (N REFUS ≠ 0)
+//    W  : builds écrits permis en mode bouchon                            → rouge (K-REVUE-4 D1 a)
+//    V  : mode bouchon transmis aux petits-enfants                        → rouge (K-REVUE-4 D1 b)
 //    K : throw synchrone remis dans readdir / opendir à callback          → wache-rueckruf rouge (fdir / tinyglobby)
 // ============================================================
 import fs from "node:fs";
@@ -28,7 +30,7 @@ const BLOECKE = {
   B: [
     ["const rollMit = (o) => ({ ...(o || {}), plugins: rollPlugins(o && o.plugins) });", "const rollMit = (o) => o;"],
     ["const esbMit = (o) => ({ ...(o || {}), plugins: [esbVor(), ...((o && o.plugins) || []), esbNach(o && o.loader)] });", "const esbMit = (o) => o;"],
-    ['    else if (w === "vite") api[n] = (c, ...r) => f({ ...(c || {}), plugins: [rollVor("bank-wache-natif-vite", { enforce: "pre" }), ...(((c && c.plugins) || []))] }, ...r);', '    else if (w === "vite") api[n] = f;'],
+    ['f({ ...(c || {}), plugins: [rollVor("bank-wache-natif-vite", { enforce: "pre" }), ...(((c && c.plugins) || []))] }, ...r)', "f(c, ...r)"],
   ],
   C: [
     ["  if (i < 0) l.push(rollNach()); else l.splice(i, 0, rollNach());\n", ""],
@@ -54,6 +56,9 @@ const BLOECKE = {
   J: [["  bouchonZahl++;\n", '  bouchonZahl++; refusJournal("natif-bouchon", base, new Error(`garde native : paie bouchonnée (${base})`));\n']],
   // K-TRAIN-5 22:40Z, banc src/__tests__/wache-rueckruf-1219.test.js : throw SYNCHRONE remis dans readdir / opendir à callback
   K: [['for (const f of ["readdir", "opendir"]) fs[f] = mitRueckruf(fs[f], (d, opt) => pruefeListe(d, opt));', 'for (const f of ["readdir", "opendir"]) { const o = fs[f]; fs[f] = function (d, opt, ...r) { pruefeListe(d, opt); return o.call(this, d, opt, ...r); }; }']],
+  // K-REVUE-4 D1 (étape 2) : W sans refus des builds écrits en mode bouchon ; V mode bouchon transmis aux petits-enfants
+  W: [["const schreibVerboten = () => bouchonModus();", "const schreibVerboten = () => false;"]],
+  V: [["if (process.env.NATIF_MODUS && process.env.BANK_WACHE_WURZEL !== String(process.pid) && String(process.ppid) !== process.env.BANK_WACHE_WURZEL) delete process.env.NATIF_MODUS;", ""]],
   T: [
     ["  if (PAIE_NAME(basis)) return { paie: basis };\n", "  "],
     ["const k = basis + e; if (PAIE_NAME(k)) return { paie: basis }; if", "const k = basis + e; if"],

@@ -120,3 +120,17 @@ esbuild (Go), rolldown (Rust, bundler de vite 8.1.4) et rollup lisent les source
   - Banc `src/__tests__/wache-rueckruf-1219.test.js` (8).
   - Mutant K (throw synchrone remis) → rouge, avec des erreurs non rattrapées.
 - Étape 2 + D4 : le SCAN du serveur vite reste REFUSÉ même avec NATIF_MODUS=bouchon, car un bouchon posé en greffon n'arrête pas un scan natif. C'est prouvé dans natif-bouchon-1219 (bloc D4). L'outil ne marque donc jamais « bouchon possible » un banc « scan ».
+
+## Étape 2 — corrections K-REVUE-4 (D1, R11)
+- D1 (a) : en mode bouchon, AUCUN build écrit. Sont REFUSÉS (journal « natif-bouchon-ecrit ») :
+  - rolldown `build` sans `write: false`, `bundle.write`, `watch` ;
+  - rollup `bundle.write`, `watch` ;
+  - esbuild `build` / `context` sans `write: false` (vrai par défaut) ;
+  - vite `build` sans `build.write: false`.
+  Le refus porte sur toute écriture, même dans os.tmpdir() : c'est plus strict que demandé.
+- D1 (b) : le mode bouchon ne passe qu'aux fils DIRECTS du processus racine, c'est-à-dire les workers vitest. Un petit-fils (npm run build, vite build, node … lancé par un banc) ne l'a jamais, même passé explicitement ; il retombe dans le refus.
+  - Limite : un script racine lancé hors vitest transmet le mode à ses fils directs.
+- D1 (c) : bannière `/* BOUCHON PAIE — pas un build */`. Elle est posée en `banner` et, pour rolldown (donc vite), en `postBanner`, que vite ne retire pas après renderChunk ; pour esbuild, en `banner.js` / `banner.css`.
+- D1 (d) : bancs « bouchon + écriture → REFUS, rien d'écrit » (rolldown, vite, esbuild, rollup) et « petit-fils sans mode bouchon ». Mutants W (écriture permise) et V (mode transmis).
+- R11 : sans NATIF_PAKETE, les tests esbuild et rollup sont SAUTÉS et déclarés « NON PROUVÉ (paquet absent) », jamais un vert muet.
+- R8 (banc bouchon) : T est effacé récursivement à la fin, cache de vite compris. T ne contient ni dossier PGlite ni dossier « lohn ».

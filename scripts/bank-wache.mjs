@@ -40,6 +40,9 @@ const IMPORT_ARG = /\s/.test(SELBST) ? `--import "${SELBST}"` : `--import ${SELB
 process.env.PAIE_GARDE_JOURNAL = journalPfad();
 const JOURNAL = process.env.PAIE_GARDE_JOURNAL;
 if (!process.env.BANK_WACHE_WURZEL) process.env.BANK_WACHE_WURZEL = String(process.pid);   // seul le processus racine écrit la ligne de sortie
+// K-REVUE-4 D1 (b) : le mode bouchon (NATIF_MODUS) ne passe qu'aux fils DIRECTS du processus racine (les workers vitest). Un petit-fils
+// (npm run build, vite build, node … lancé par un banc) ne l'a JAMAIS, même si on le lui passe explicitement : il refuse.
+if (process.env.NATIF_MODUS && process.env.BANK_WACHE_WURZEL !== String(process.pid) && String(process.ppid) !== process.env.BANK_WACHE_WURZEL) delete process.env.NATIF_MODUS;
 
 // ---------- reconnaissance par le NOM seul (jamais par le contenu) ----------
 const LOHN = /lohn/i;
@@ -375,6 +378,21 @@ async function rollPlugins(plugins) {
   return [rollVor("bank-wache-natif-vor"), ...l];
 }
 const rollMit = (o) => ({ ...(o || {}), plugins: rollPlugins(o && o.plugins) });
+// --- K-REVUE-4 D1 (a)(c) : en mode bouchon, AUCUN build écrit (une sortie bouchonnée ne rejoint jamais un dist) et une BANNIÈRE ---
+export const BOUCHON_BANNER = "/* BOUCHON PAIE — pas un build */";
+const schreibVerboten = () => bouchonModus();
+const schreibRefus = (was) => new NatifRefus(`${was} (build écrit)`, "natif-bouchon-ecrit", "mode bouchon : aucun build écrit");
+const bannerMit = (b) => (typeof b === "function" ? async (...a) => `${BOUCHON_BANNER}\n${(await b(...a)) || ""}` : `${BOUCHON_BANNER}\n${b || ""}`);
+function bundleHuelle(b, post = true) {
+  if (!bouchonModus() || !b || typeof b.generate !== "function") return b;
+  b.write = () => Promise.reject(schreibRefus("bundle.write"));
+  const g = b.generate.bind(b);
+  b.generate = (o, ...r) => g({ ...(o || {}), ...(post ? { postBanner: bannerMit(o && o.postBanner) } : {}), banner: bannerMit(o && o.banner) }, ...r);
+  return b;
+}
+// rolldown : postBanner est posé APRÈS renderChunk et la minification (vite retire le début d'un morceau, bannière comprise) ;
+// rollup n'a que banner. Les deux sont posés quand l'outil les connaît.
+const mitBanner = (x) => ({ ...(x || {}), output: { ...((x && x.output) || {}), postBanner: bannerMit(x && x.output && x.output.postBanner), banner: bannerMit(x && x.output && x.output.banner) } });
 const rollMitAlle = (o) => (Array.isArray(o) ? o.map(rollMit) : rollMit(o));
 // --- greffons esbuild ---
 const ESB_MARKE = Symbol.for("bank-wache.natif");
@@ -423,10 +441,26 @@ export function natifHuelle(w, echt) {
     if (w === "esbuild" && n === "buildSync") { api[n] = function buildSync() { throw new NatifRefus("esbuild.buildSync"); }; continue; }
     if (w === "rolldown-experimental") { api[n] = function () { throw new NatifRefus(`rolldown/experimental.${n}`, "natif-experimental", "scan / dev non enveloppés"); }; continue; }
     if (!f) { api[n] = undefined; continue; }
-    if (w === "esbuild") api[n] = (o, ...r) => f(esbMit(o), ...r);
-    else if (w === "vite") api[n] = (c, ...r) => f({ ...(c || {}), plugins: [rollVor("bank-wache-natif-vite", { enforce: "pre" }), ...(((c && c.plugins) || []))] }, ...r);
-    else if (n === "watch" || (w === "rolldown" && n === "build")) api[n] = (o, ...r) => f(rollMitAlle(o), ...r);
-    else api[n] = (o, ...r) => f(rollMit(o), ...r);
+    if (w === "esbuild") api[n] = (o, ...r) => {
+      if (bouchonModus()) {
+        if (schreibVerboten() && (!o || o.write !== false)) return Promise.reject(schreibRefus(`esbuild.${n}`));
+        const ban = (o && o.banner) || {}; o = { ...o, banner: { ...ban, js: `${BOUCHON_BANNER}\n${ban.js || ""}`, css: `${BOUCHON_BANNER}\n${ban.css || ""}` } };
+      }
+      return f(esbMit(o), ...r);
+    };
+    else if (w === "vite") api[n] = (c, ...r) => {
+      if (schreibVerboten() && !(c && c.build && c.build.write === false)) return Promise.reject(schreibRefus("vite.build"));
+      return f({ ...(c || {}), plugins: [rollVor("bank-wache-natif-vite", { enforce: "pre" }), ...(((c && c.plugins) || []))] }, ...r);
+    };
+    else if (n === "watch") api[n] = (o, ...r) => { if (schreibVerboten()) throw schreibRefus(`${w}.watch`); return f(rollMitAlle(o), ...r); };
+    else if (w === "rolldown" && n === "build") api[n] = (o, ...r) => {
+      if (bouchonModus()) {
+        if (schreibVerboten() && (Array.isArray(o) ? o : [o]).some((x) => !x || x.write !== false)) return Promise.reject(schreibRefus("rolldown.build"));
+        o = Array.isArray(o) ? o.map(mitBanner) : mitBanner(o);
+      }
+      return f(rollMitAlle(o), ...r);
+    };
+    else api[n] = (o, ...r) => Promise.resolve(f(rollMit(o), ...r)).then((b) => bundleHuelle(b, w === "rolldown"));
   }
   const voll = {}; for (const k of Object.keys(basis)) voll[k] = basis[k];
   for (const [k, v] of Object.entries(api)) if (v) voll[k] = v;
