@@ -874,3 +874,7 @@ Réf. : prod a40fa78ada · essai b4a16872f1 · train-essai-4 78d2c61890 · dbo =
 
 ### ⚠ ALERTE PAIE (train 4)
 scripts/…/messen.mjs dans train-essai-4 78d2c61890 (venu de abcba37af5) lit TOUS les .js de dist/assets, morceaux *lohn* compris, parce que la garde `!/lohn/i` d'A5 manque. Personne ne doit lancer messen.mjs depuis le train 4 ou l'essai qui le recevra. La garde revient avec rebase-vitesse4 19c395e043 au train 5. Si B2 pose le train 4 avant, le COORD2 décide : poser la ligne de garde seule, ou interdire messen.mjs.
+
+## C3 16:52Z — tour
+- A5 passage 16:45Z (bus a557797712) : outils verts, 0 incident paie nouveau ; 73 lots C3 en ATTENTE train ; REFUS restants q6 (ls-remote ≠), r5-domaenen et r4-signale (REMPLACÉE) ; PERIME croisement-bestand-r48 (→36e0608add, couvert par X1/bestand ?).
+- A6 archivée (lot kr3 fini, unpushed_work false vérifié).
