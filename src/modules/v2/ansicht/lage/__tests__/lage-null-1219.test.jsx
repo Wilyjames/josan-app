@@ -61,7 +61,8 @@ describe("① clé AUS : le calcul d'avant", () => {
   it("source : chaque ligne changée de modell.js garde l'expression de la prod à l'octet derrière lageNullAn()", () => {
     const alt = prod("src/modules/v2/ansicht/lage/modell.js").split("\n"), neu = lies("src/modules/v2/ansicht/lage/modell.js").split("\n");
     const weg = alt.filter((l) => !neu.includes(l)), dazu = neu.filter((l) => !alt.includes(l));
-    expect(weg.length).toBe(3); expect(dazu.length).toBe(4);
+    expect(weg.length).toBe(5); expect(dazu.length).toBe(6);   // + R2 R-6 (19.12) : 2 lignes de prod complétées derrière planPostenAn() (kette7 maillon 2, Bedarfsdeckung)
+    expect(dazu.filter((l) => /planPostenAn\(\)/.test(l))).toHaveLength(2);
     expect(dazu.filter((l) => /lageNull1219\.js/.test(l))).toHaveLength(1);
     expect(neu.join("\n")).toContain('wert: lageNullAn() && bereitschaftUnbestimmt(eb) ? "nicht gemessen" : quoteText(eb), basis:');
     expect(neu.join("\n")).toContain(': (h.key === "vergangen" || h.key === "jetzt" || gelesenBis == null || gelesenBis > vorher);');

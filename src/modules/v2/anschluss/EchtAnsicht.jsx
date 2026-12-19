@@ -91,7 +91,7 @@ function DossierInhalt({ zu = null }) {
       <div className="v2e-karte v2e-neu" data-held="">
         <NeuMarke />
         <p className="v2e-ueber">{tt("Zwei Baustellen, ein Mitarbeiter · echte Woche")}</p>
-        <h2>{tt(d.faelle.length ? "Wer ist zur selben Zeit zweimal eingeplant?" : "Niemand ist zur selben Zeit zweimal eingeplant.")}</h2>
+        <h2>{tt(d.faelle.length ? "Wer ist zur selben Zeit zweimal eingeplant?" : (d.quellen || {}).Wochenplan === "gelesen" ? "Niemand ist zur selben Zeit zweimal eingeplant." : "Doppelbelegungen: nicht gelesen")}</h2>{/* R2 R-7 (19.12) : « niemand » seulement sur une semaine LUE */}
         <QuellenBand />
         {zu ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" onClick={zu}>{tt("Dossier schließen")}</button></div> : null}
       </div>

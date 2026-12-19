@@ -64,7 +64,7 @@ const FELDER = ["weeks", "sd", "verf", "antraege", "qualis", "fuhrpark", "materi
  *  LOT 4f : lu et calculé sur J−1 … J+1 (les Schichten au bord de la semaine comptent pour le repos, les doublons, le stock) ;
  *  `woche` = les Schichten de la semaine montrée (les seules affichées). `g` = gesamtPruefen (tous domaines), `r` = g.personal. */
 export function lauf(stand, { heute = "" } = {}) {
-  const v = laufVorbereiten(stand, { heute });
+  let v; try { v = laufVorbereiten(stand, { heute }); return v.hit ? v.hit.wert : laufAbschliessen(v, gesamtPruefen(v.welt)); } catch { v = laufVorbereiten(null, { heute }); }   // R2 R-7 (19.12) : un état qui lève (semaine illisible) = « nicht gelesen », jamais une page cassée
   return v.hit ? v.hit.wert : laufAbschliessen(v, gesamtPruefen(v.welt));
 }
 // PERF-LAUF (18.12, clé perf:lauf_worker_1218) : `lauf` en trois temps, SANS changer ce qu'il rend. ① laufVorbereiten (lecture,
@@ -75,7 +75,7 @@ const laufSchluessel = (s, heute, stand, von) => [...FELDER.map((f) => s[f] ?? n
 /** Le résultat déjà calculé pour cet état et ce jour, sinon null (ne calcule RIEN). */
 export function laufBereit(stand, { heute = "" } = {}) {
   const s = stand || {};
-  const k = laufSchluessel(s, heute, stand, wocheWaehlen(stand, heute).von);
+  let von; try { von = wocheWaehlen(stand, heute).von; } catch { return null; }   const k = laufSchluessel(s, heute, stand, von);   // R2 R-7 : état illisible → rien en cache, `lauf` dira « nicht gelesen »
   const hit = CACHE.find((e) => e.k.every((x, i) => x === k[i]));
   return hit ? hit.wert : null;
 }
@@ -103,7 +103,7 @@ export function laufVorbereiten(stand, { heute = "", merken = false } = {}) {
 }
 /** PERF-LAUF AN : ce que `echtLesen` rend, SANS le gros calcul (le bandeau des sources n'en lit rien) — même forme, mêmes textes. */
 export function echtLesenVorab(stand, { heute = "" } = {}) {
-  const v = laufVorbereiten(stand, { heute, merken: true });
+  let v; try { v = laufVorbereiten(stand, { heute, merken: true }); } catch { v = laufVorbereiten(null, { heute }); stand = null; }   // R2 R-7 : état illisible → « nicht gelesen »
   if (v.hit) return echtLesen(stand, { heute });
   const { a, von, bis, s, week, W, pruef } = v;
   const woche = new Set(a.eingabe.bedarfe.filter((b) => { const t = berlinTeile(b.segment.von).tag; return !von || (t >= von && t <= bis); }).map((b) => b.engagementId));
@@ -116,7 +116,7 @@ const naechsterTakt = () => new Promise((ok) => setTimeout(ok, 0));
 /** PERF-LAUF AN : `echtLesenVorab` en deux tranches (lecture, puis V1), la main rendue entre les deux. → Promise. */
 export async function echtLesenVorabSchritte(stand, { heute = "", pause = naechsterTakt } = {}) {
   await pause();
-  const v = laufVorbereiten(stand, { heute, merken: true });
+  let v; try { v = laufVorbereiten(stand, { heute, merken: true }); } catch { v = laufVorbereiten(null, { heute }); stand = null; }   // R2 R-7 : état illisible → « nicht gelesen »
   if (v.hit) return echtLesen(stand, { heute });
   await pause();
   return echtLesenVorab(stand, { heute });
