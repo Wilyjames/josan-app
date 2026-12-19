@@ -35,7 +35,7 @@ Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête ind
 | A23 | sicht-ma-tete ③ | RÉPONSE compte 2 8cff3aea24 → (a) B 07:45Z | Stadt null sous kopieGesperrt, voulu | compte 2 | 8cff3aea24 | à poser |
 | A24 | gedaechtnis/reinheit | ROUGE (RECETTE, essai 643d9432fd) | echt-r25-rechnungen-1219.test.jsx (I161 fea5550e9b) importe le lot depuis l'extérieur de v2 | compte 2 : porte ou exception nommée (REPONSES 07:33Z) | — | avant pose n |
 | A25 | arbeit/schalter-reinheit | ROUGE (RECETTE, essai 643d9432fd) | regles-ecran-app-1219.test.js (I162 ead9b54180) importe v2/arbeit | compte 2 : porte ou exception nommée (REPONSES 07:33Z) | — | avant pose n |
-| A26 | ⚠ I165 Ausführung plante si appStand lève (R0+R1) | CONDITIONNEL : concept:v2_ausfuehrung_1218 AUS en prod → bloquant pour R1 | namenSicht.namenTafel l.48 stand.sd.mitarbeiter hors try (fix:v2_namen_verdikt_1219 AN) | C1 (v2/anschluss) — COORD désigne ; RACCORD se propose | — | avant R1 |
+| A26 | ⚠ I165 Ausführung plante si appStand lève | PROD (COORD 07:40Z : concept:v2_ausfuehrung_1218 AN depuis 06:32) → HOTFIX PRÊT RACCORD a103c886b1 (base prod e4371fd176 ; contre-épreuve 4/5 rouges sans correctif ; 5/5 avec, UTC+Berlin) | namenSicht.namenTafel l.48 hors try | V2-RACCORD | a103c886b1 | HOTFIX |
 
 ## B. Guéris sur la tête (mesurés, pour mémoire)
 
