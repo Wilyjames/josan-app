@@ -49,6 +49,34 @@ def lire(p):
         return ""
 
 
+_PROD_CACHE = None
+
+
+def prod_sha():
+    """PROD = LIGNE 1 de PROD-SHA lue SUR LE BUS (origin/reprise/plan-1217), après un fetch (ordre COORD3 13:06Z : un PROD-SHA
+    local périmé donnait une fausse base). origin injoignable → le fichier LOCAL, avec un AVERTISSEMENT sur stderr."""
+    global _PROD_CACHE
+    if _PROD_CACHE is None:
+        f = subprocess.run(["git", "fetch", "-q", "origin", "+refs/heads/reprise/plan-1217:refs/remotes/origin/reprise/plan-1217"],
+                           capture_output=True).returncode == 0
+        r = subprocess.run(["git", "show", f"origin/reprise/plan-1217:{D}/PROD-SHA"], capture_output=True, text=True)
+        if f and r.returncode == 0 and r.stdout.strip():
+            _PROD_CACHE = (r.stdout.split("\n")[0].strip(), "")
+        else:
+            try:
+                loc = open(f"{D}/PROD-SHA", encoding="utf-8").readline().strip()
+            except FileNotFoundError:
+                loc = ""
+            _PROD_CACHE = (loc, f"AVERTISSEMENT : origin injoignable — PROD lue dans le PROD-SHA LOCAL ({loc[:10] or 'absent'}), peut-être périmé")
+            print(_PROD_CACHE[1], file=sys.stderr)
+    return _PROD_CACHE[0]
+
+
+if "--prod-sha" in sys.argv:   # banc test_prod_sha.py : affiche la prod lue, sans rien faire d'autre
+    print(prod_sha())
+    sys.exit(0)
+
+
 def sql(ref, q):
     r = subprocess.run(["node", f"{D}/outils/coord/qfull.mjs", ref, q], capture_output=True, text=True)
     out = r.stdout.strip()
@@ -60,10 +88,12 @@ def sql(ref, q):
 
 
 git("fetch", "-q", "origin", "+refs/heads/*:refs/remotes/origin/*")
-PROD = lire(f"{D}/PROD-SHA").split("\n")[0].strip()
+PROD = prod_sha()
 ESSAI = git("rev-parse", "origin/reprise/pose-1218-n-essai").strip()
 now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
 R = []  # lignes du rapport
+if _PROD_CACHE and _PROD_CACHE[1]:
+    R.append(f"**{_PROD_CACHE[1]}**\n")
 
 # ---------- registres de verdicts ----------
 import glob as _g
@@ -71,6 +101,56 @@ REGS = sorted(_g.glob(f"{D}/compte3/verdicts/*.md")) + [f"{D}/controle/FILE-PROD
         f"{D}/PRETS.md", f"{D}/compte3/MESSAGES-C3.md"]
 regtxt = "\n".join(lire(p) for p in REGS)
 reglignes = regtxt.split("\n")
+
+# Heure d'une ligne de registre (ordre COORD2 n°14) : « 2026-12-19T10:50Z » (TSV, ISO), sinon « | 10:50Z | » (colonne heure
+# des verdicts, jour = 19.12), sinon aucune → plus ancienne que toute ligne datée. À heure égale (ou sans heure), l'ordre
+# des registres et des lignes (le plus bas = le plus récent) départage.
+def heure_ligne(x):
+    m = re.search(r"2026-12-(\d\d)T(\d\d):(\d\d)", x)
+    if m:
+        return (int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    m = re.search(r"\|\s*(\d\d):(\d\d)Z\s*\|", x)
+    if m:
+        return (19, int(m.group(1)), int(m.group(2)))
+    return (0, 0, 0)
+
+
+def dernier_verdict(lignes_sha):
+    """La ligne la plus récente (heure, puis rang) parmi les lignes de verdict d'une branche à son sha courant."""
+    if not lignes_sha:
+        return ""
+    return max(enumerate(lignes_sha), key=lambda t: (heure_ligne(t[1]), t[0]))[1]
+
+
+# Ordre COORD2 n°14 (A5, 19.12) : plus de « git cherry » (son patch-id porte sur le diff ENTIER, paie comprise). « Contenu déjà
+# dans l'essai » = tous les fichiers que la branche change depuis sa base commune avec l'essai, HORS PAIE (pathspec 12:06Z),
+# sont identiques dans l'essai (git diff --quiet compare des blobs, aucun contenu n'est lu ici). n = commits hors essai (rev-list).
+PATHSPEC_PAIE = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js",
+                 ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/maLohnSicht.js",
+                 ":(exclude,glob)**/lohnPruefung.js"]   # pathspec 12:06Z complète (git log -p lit du contenu) ; banc test_pathspec_paie.py
+
+
+def _patch_ids(*revs):
+    """{patch-id: commit} des commits (hors fusions) de revs, patch-id calculé sur le diff LIMITÉ à la pathspec de paie
+    (git log -p -- <pathspec> | git patch-id --stable) : un commit qui ne touche que la paie n'a pas d'empreinte."""
+    log = subprocess.run(["git", "log", "--no-merges", "-p", "--format=commit %H", *revs, "--", ".", *PATHSPEC_PAIE],
+                         capture_output=True, text=True, errors="replace")
+    pid = subprocess.run(["git", "patch-id", "--stable"], input=log.stdout, capture_output=True, text=True).stdout
+    return {l.split()[0]: l.split()[1] for l in pid.split("\n") if len(l.split()) == 2}
+
+
+_ESSAI_PIDS = None
+
+
+def hors_essai(sha):
+    """(n commits de la branche dont l'empreinte hors paie n'est pas dans l'essai, contenu absent ?) — même sens que
+    « git cherry » (+), sans jamais calculer d'empreinte sur le diff entier."""
+    global _ESSAI_PIDS
+    if _ESSAI_PIDS is None:
+        _ESSAI_PIDS = set(_patch_ids("--since=2026-12-01", ESSAI))
+    n = sum(1 for p in _patch_ids(f"{ESSAI}..{sha}") if p not in _ESSAI_PIDS)
+    return n, n > 0
+
 
 # ---------- A. BRANCHES ----------
 seuil = int(datetime.datetime(2026, 12, 12, tzinfo=datetime.timezone.utc).timestamp())
@@ -85,9 +165,9 @@ for l in refs:
         continue
     if ok("merge-base", "--is-ancestor", sha, PROD) or ok("merge-base", "--is-ancestor", sha, ESSAI):
         continue
-    n = sum(1 for x in git("cherry", ESSAI, sha).split("\n") if x.startswith("+"))
-    if n == 0:
-        continue  # contenu déjà dans l'essai (patch-id identique)
+    n, absent = hors_essai(sha)
+    if not absent:
+        continue  # contenu (hors paie) déjà dans l'essai : fichiers identiques
     court = b.replace("reprise/", "")
     lignes = [x for x in reglignes if court in x]
     s10 = sha[:10]
@@ -95,7 +175,9 @@ for l in refs:
         sans.append(f"{court} {s10} (+{n})")
     elif not any(s10 in x for x in lignes):
         perime.append(f"{court} {s10} (+{n}) — verdict écrit pour un autre sha")
-    elif any(re.search(r"\bLIVRER\b|À LIVRER|A POSER|À POSER", x) for x in lignes if s10 in x):
+    elif re.search(r"\bLIVRER\b|À LIVRER|A POSER|À POSER|CONTROLE-OK", dernier_verdict([x for x in lignes if s10 in x])):
+        # ordre COORD2 n°14 (A5, 19.12) : seul le verdict le PLUS RÉCENT de la branche (à ce sha) compte en B2 ;
+        # une ligne LIVRER plus ancienne ne retient plus une branche prouvée DÉJÀ-DEDANS / REMPLACÉE / ABANDON depuis.
         livrer_non_pose.append(f"{court} {s10} (+{n})")
 
 # ---------- B. PASSAGES ----------
@@ -110,7 +192,7 @@ for s in sorted(pret_shas):
         continue
     if ok("merge-base", "--is-ancestor", s, PROD) or ok("merge-base", "--is-ancestor", s, ESSAI):
         continue
-    if not [x for x in git("cherry", ESSAI, s).split("\n") if x.startswith("+")]:
+    if not hors_essai(s)[1]:
         continue
     # remplacé par une branche plus récente qui le contient et a un verdict ? on le signale quand même, avec son sujet
     pret_non_pose.append(f"{s} {git('log', '-1', '--format=%s', s).strip()[:100]}")

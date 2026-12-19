@@ -44,3 +44,58 @@ Tu écris en français simple. L'app est en allemand.
 - Avant toute commande avec une variable d'exclusion : vérifier qu'elle n'est pas vide (`[ -n "$EXCL" ] || exit 1`).
 - Ordre COORD2 n°8 : la mise en production passe avant tout — aucun nouveau lot de concept tant que le retard n'est pas à 0.
 - (COORD2 11:42Z) pathspec OBLIGATOIRE pour tout git grep/ls-tree/diff/parcours : ':(exclude,icase,glob)**/lohn*' ':(exclude,icase,glob)**/lohn*/**' ':(exclude,icase,glob)**/lohn/**' ':(exclude)src/modules/lohn' ':!src/lib/woche.js' ; dist : --exclude='*[lL][oO][hH][nN]*'. Bouchon : une constante (MAJUSCULES) ou un export itéré → [].
+
+## 12:06Z — PATHSPEC PAIE CORRIGÉE (COORD2, remplace celle de 11:42Z) — OBLIGATOIRE
+- Tout git grep / ls-tree / diff / parcours : ':(exclude,icase,glob)**/*lohn*' ':(exclude,icase,glob)**/*lohn*/**' ':(exclude)src/modules/lohn' ':!src/lib/woche.js'
+- Grep de CONTENU, ajouter : ':(exclude,glob)**/AbwesenheitenView.jsx' ':(exclude,glob)**/vertretungQuelle.js' ':(exclude,glob)**/maLohnSicht.js' ':(exclude,glob)**/lohnPruefung.js'
+- L'ancienne (**/lohn*) laissait passer les noms où lohn est au MILIEU (ex. src/__tests__/app-audit-lohn-1128/, migrations …_lohn_rollen.sql). Parcours node : tester /lohn/i sur le CHEMIN ENTIER (pas seulement le début du nom) AVANT de lire.
+- INTERDIT jusqu'à correction par C : scripts/messung-schalter-manifest.mjs (schluesselSammeln lit les migrations *…lohn…*.sql).
+- Décision COORD2 11:53Z (voie a étendue) : le build vite et la boot-bank (scripts/r33/boot-bank) peuvent CHARGER les modules de paie par le chargeur, sous la wache de C en PAIE_GARDE_MODUS=laden ; 0 lecture explicite, aucune sortie de paie affichée/journalisée/assertée.
+- Ordre n°12 : CONCEPT DÉGELÉ. Chaque lot : clé AUS neuve + fiche, octet AUS prouvé, « nicht gelesen », MA = « Du », migrations ÉCRITES seulement. SZENARIEN/STEUERUNG/KRISE « echt » : données réelles seulement, sous clé neuve AUS ; les clés d'exercice R3 restent éteintes. Prix : « Preis nicht festgelegt », jamais inventé.
+- 12:00Z COORD3 — INTERDITS jusqu'au sha corrigé de C : scripts/messung-schalter-manifest.mjs ET tout ce qui importe schluesselSammeln/manifestBauen (ex. scripts/quellen-1218/null-statt-0.mjs), ainsi que les patches pruefen.mjs --alle (fp-02p). schalterManifest.json n'est donc PAS régénéré : un lot avec une clé neuve est poussé sans le régénérer, et la mention « manifest à régénérer (script C) » figure dans le PRÊT. fichenIndex : seulement par scripts/zwilling-fichen-index.mjs (--pruefen), qui n'appelle pas le manifeste.
+- 12:11Z COORD3 — INTERDIT AUSSI jusqu'au sha corrigé de C : scripts/zwilling-fichen-index.mjs (NIE_LESEN = /^lohn/i l.17 : ouvre 14 fiches docs/schalter avec « lohn » au MILIEU du nom). fichenIndex.json n'est donc PLUS régénéré non plus : un lot avec une fiche neuve est poussé avec « fichenIndex ET schalterManifest à régénérer (scripts C) » dans le PRÊT. En cas de conflit sur ces 2 fichiers générés, prendre la version de la base (tête de l'essai). Tout autre script « gardé » : vérifier SA garde (lohn n'importe où, /i, sur le chemin entier) AVANT de le lancer ; dans le doute, ne pas le lancer et me le dire.
+- 12:13Z COORD3 — PGlite : en attendant la décision de COORD2, AUCUN NOUVEAU banc PGlite (mondes _welt.js / _pglite-dekor.js / weltAufbauen, qui APPLIQUENT les 79 migrations « …lohn… »). On ne relance que les bancs PGlite des lots déjà en relecture ou en train (K-REVUE, K-TRAIN). Un lot concept qui aurait besoin de PGlite : partie PGlite = NON PROUVÉ, banc statique du SQL à la place.
+
+## 12:38Z — ordre n°17 (COORD2)
+- PROD = 2673b4212e. Les hotfix prod fusionnent 2673b4212e (merge), puis un nouveau PRÊT.
+- Une seule clé Bestand : fix:bestand_ungelesen_1219. concept:v2_bestand_ungelesen_1219 disparaît.
+- PGlite : décision c. AUCUN banc PGlite ; à la place, un banc STATIQUE du SQL ; sans banc statique → NON PROUVÉ.
+- fichenIndex / schalterManifest : = base dans chaque lot ; régénérés UNE fois au train par K-TRAIN, avec les scripts corrigés de C. Dans plan.js, on garde toutes les lignes.
+- ABANDON : c3/rebase-planspiel-ouverture-2-1219, c3/rebase-p-planspiel-blatt-layout-1219 (doublons de P).
+- mz/01 : refait HORS épinglé, sinon NON FAIT avec la raison.
+- Bancs : jamais de BASIS figé (sha) pour un banc « fichiers modifiés » ; vérifier seulement les fichiers du lot et une liste fermée des importeurs (décision COORD3 12:43Z).
+
+## 13:08Z — WACHE STRICTE OBLIGATOIRE (décision COORD3, en attendant le correctif de C)
+- scripts/paie-garde.mjs (LOHN_SEGMENT /(^|\/)lohn/i, gardeFsStreng, PAIE_NAME) ne voit « lohn » qu'en DÉBUT de segment. 3 fichiers d'app sous src ont « lohn » au milieu de leur chemin.
+- Tout banc se lance sous une COPIE LOCALE (scratchpad, jamais commitée) de scripts/paie-garde.wache.mjs, dont la seule différence est le refus `istPaie(p) || /lohn/i.test(p)` sur le chemin ENTIER normalisé, AVANT toute lecture. Avant usage : preuve qu'elle refuse le nom fabriqué src/a/bLohnC.js.
+- Banc VERT sous la wache stricte = prouvé. Banc refusé par elle = NON PROUVÉ (garde ancrée).
+- Tout « 0 paie » obtenu sous la wache ancrée seule ne vaut que pour les noms qui COMMENCENT par lohn.
+
+## 13:13Z — ATTRAPE DE PAIE INTERDITE (suite de la wache stricte)
+- `scripts/paie-attrappe/noms.mjs` (paieNamen, chargée par `--config scripts/paie-attrappe/vitest.config.mjs`) lit le contenu des fichiers src qui ont « lohn » au MILIEU du nom (son istPaie est ancré au début).
+- INTERDIT de lancer un banc avec cette config. Bancs = wache stricte locale, sans config attrape.
+- Un banc qui exige l'attrape = NON PROUVÉ. Les passes faites avec elle sont à déclarer à COORD3.
+- BESOIN à COORD2/C : corriger istPaie dans noms.mjs (/lohn/i sur le chemin entier).
+
+## 13:18Z — WACHE STRICTE : 2 FAUX POSITIFS, LISTE FERMÉE PAR CHEMIN EXACT
+- /lohn/i prend « digita-l-Ohne » et « signa-l-Ohne » (constat A6, par le nom seul). Ces 2 fichiers ne sont PAS de la paie.
+- Dans ta copie stricte, ajoute une liste fermée d'exceptions par CHEMIN EXACT (égalité de la chaîne normalisée, relative à la racine du dépôt, casse comprise) :
+  - src/modules/ln/digitalOhneDokument.js
+  - src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js
+- Rien d'autre : pas de regex /lohn(?!e)/, pas de préfixe, pas de dossier. Tout autre chemin qui contient /lohn/i reste refusé.
+- Preuve avant usage : src/a/bLohnC.js refusé ; src/modules/ln/xdigitalOhneDokument.js refusé ; les 2 chemins exacts lus.
+- Les bancs refusés SEULEMENT sur l'un de ces 2 fichiers sont à relancer ; le nouveau résultat compte.
+
+## 13:20Z — REFUS VENANT DE indexBauen (plugin commun de C)
+- scripts/paie-garde.vite.mjs `indexBauen` (chargé par vite.config.js) scanne src et fait readFileSync sur les fichiers « …lohn… » au milieu du nom (son istPaie est ancré) ; l'erreur est avalée. Sous la wache stricte, ces lectures sont refusées.
+- Un refus qui vient SEULEMENT de indexBauen, avalé, ne rend pas le banc NON PROUVÉ, À CONDITION que la pile du journal de refus le prouve pour CHAQUE refus. Tout autre refus → NON PROUVÉ.
+- Compte et origine des refus à donner dans chaque rendu. BESOIN à C : `if (istPaie(p) || /lohn/i.test(p)) continue;` avant readFileSync.
+
+## 13:22Z — COMPTER LES REFUS DE TOUS LES PROCESSUS (constat A9)
+- Un compteur tenu en mémoire et affiché à l'exit du processus principal ne voit PAS les refus des workers vitest.
+- Chaque refus est écrit SUR-LE-CHAMP dans un journal (fichier du scratchpad : heure, pid, chemin, pile), quel que soit le processus. Le compte du rendu se lit dans ce journal.
+- Preuve avant usage : une sonde lit src/a/bLohnC.js DANS un worker vitest → le refus apparaît dans le journal avec le pid du worker.
+
+## 13:27Z — ATTRAPE AUSSI SANS --config (constat K-TRAIN + A6)
+- Des bancs importent eux-mêmes scripts/paie-attrappe/* (ex. dossier-warum-parcours-1219-chromium : buendeln → vite-plugin.mjs → noms.mjs). Ils tombent sous la règle 13:13Z, même sans --config : NON PROUVÉ, retirés de la suite.
+- Avant de lancer un banc : `git grep -l 'paie-attrappe' -- <le banc>` ; s'il sort → ne pas lancer.

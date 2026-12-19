@@ -4,12 +4,16 @@
 > Dernière mise à jour : 19.12.2026 11:22Z (date -u) · PROD = 96a863913d · ESSAI (pose n) = e09a5f2ad1
 
 ## 0. Règle du jeu (ordre du Chef, 19.12)
+- **ORDRE DU CHEF 12:00Z** : tout le concept doit être programmé (urgence) → le compte 3 remonte à 15 fenêtres (4 de flux + 11 concept, ordre n°12) ; le compte 2 ne fait plus que la MISE EN PRODUCTION (déployer, allumer, poser l'essai, revues, pose n).
+- **AUTORISATION PERMANENTE DU CHEF (11:52Z)** : « Ne me pose plus de questions. Si quelque chose doit aller en production, être allumé ou être archivé, tu le fais de façon responsable. » COORD2 déploie, allume et archive sans demander, dès que les contrôles sont verts (revue SELBST/K-REVUE, lot_fini, bancs, smoke 8/8), et rend compte après.
 - **Rien n'est oublié** : aucune clé laissée éteinte sans décision écrite, aucune migration oubliée, aucun rouge non corrigé.
 - **Mise en production rapide** : un train par heure (voie T), plus une **voie HOTFIX** toujours libre.
 - **Deux comptes, jamais entremêlés** : chaque lot a UN propriétaire (colonne `compte` de controle/FILE-PROD.tsv).
   COORD2 seul déploie. Le compte 3 prépare et vérifie les trains (voie T), il ne déploie jamais.
 - **Compte 3 = toujours 15 fenêtres actives** sur du travail qui fait avancer le concept ou qui ferme un oubli. Pas de travail futile.
 - **Une fenêtre s'archive seulement quand son lot est EN-PROD** (`lot_fini.py --etat` → « FENÊTRES ARCHIVABLES »).
+
+- **MODÈLE DES FENÊTRES (ordre du Chef, 12:57Z, vaut pour les DEUX comptes)** : Opus = recherche et travail profond seulement (conception de lots concept, revue SELBST/K-REVUE, coordination, décisions paie, analyse de défauts). Travail MÉCANIQUE = Sonnet : rejouer des bancs, fusions/rebases, trains, régénérations par script, relevés visuels répétitifs, tri de rouges déjà classés, contrôles lot_fini. Haiku : comptages, ls-remote, relances simples, lecture de journaux. Toute nouvelle fenêtre : create_session avec model= (sonnet/haiku si mécanique). Une fenêtre Opus qui finit son travail profond et n'a plus que du mécanique rend son lot, on l'archive, et la suite part en Sonnet.
 
 ## 1. Outils (tous dans docs/plan-1217/controle/)
 | Outil | Quand | Effet |

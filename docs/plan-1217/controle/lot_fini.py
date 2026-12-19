@@ -28,7 +28,7 @@ FILE = f"{D}/controle/FILE-PROD.tsv"
 PAIE_NAME = re.compile(r"lohn|AbwesenheitenView|vertretungQuelle|lohnPruefung|maLohnSicht|(^|/)woche\.js$", re.I)
 EPINGLES = ["App.jsx", "AssistentFrage", "ZwillingModulBand", "MeinZwilling.jsx", "LeitstandPremium", "planZwilling",
             "NetzCockpit", "KraftstoffLeitstand", "PlanspielTor"]
-EXCL = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude)src/modules/lohn",
+EXCL = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude)src/modules/lohn",
         ":!src/lib/woche.js", ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/vertretungQuelle.js",
         ":(exclude,glob)**/lohnPruefung.js", ":(exclude,glob)**/maLohnSicht.js"]
 INTERDITES = re.compile(r"lohn|paie|projekte|dokumente:blob|kv\.spiegel_fehler_alarm|fix:ma_suche_ersatz_1218"
@@ -45,8 +45,36 @@ def ok(*a):
     return subprocess.run(["git", *a], capture_output=True).returncode == 0
 
 
+_PROD_CACHE = None
+
+
+def prod_sha():
+    """PROD = LIGNE 1 de PROD-SHA lue SUR LE BUS (origin/reprise/plan-1217), après un fetch (ordre COORD3 13:06Z : un PROD-SHA
+    local périmé donnait une fausse base). origin injoignable → le fichier LOCAL, avec un AVERTISSEMENT sur stderr."""
+    global _PROD_CACHE
+    if _PROD_CACHE is None:
+        f = subprocess.run(["git", "fetch", "-q", "origin", "+refs/heads/reprise/plan-1217:refs/remotes/origin/reprise/plan-1217"],
+                           capture_output=True).returncode == 0
+        r = subprocess.run(["git", "show", f"origin/reprise/plan-1217:{D}/PROD-SHA"], capture_output=True, text=True)
+        if f and r.returncode == 0 and r.stdout.strip():
+            _PROD_CACHE = (r.stdout.split("\n")[0].strip(), "")
+        else:
+            try:
+                loc = open(f"{D}/PROD-SHA", encoding="utf-8").readline().strip()
+            except FileNotFoundError:
+                loc = ""
+            _PROD_CACHE = (loc, f"AVERTISSEMENT : origin injoignable — PROD lue dans le PROD-SHA LOCAL ({loc[:10] or 'absent'}), peut-être périmé")
+            print(_PROD_CACHE[1], file=sys.stderr)
+    return _PROD_CACHE[0]
+
+
+if "--prod-sha" in sys.argv:   # banc test_prod_sha.py : affiche la prod lue, sans rien faire d'autre
+    print(prod_sha())
+    sys.exit(0)
+
+
 def prod():
-    return open(f"{D}/PROD-SHA").readline().strip()
+    return prod_sha()
 
 
 def essai():

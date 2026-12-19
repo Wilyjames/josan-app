@@ -1,37 +1,37 @@
 cle	etat_prod	proprietaire	controle_avant_allumage	statut
 autopilot:geld_1214	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	NON, reste AUS (Chef) — vraie clé read_from + fiche docs/schalter/autopilot-geld-1214.md ; touche l'ARGENT : Tankbelege → Freigabe Lexoffice, Einspruch, abgleich automatique (Kraftstoff/LeitstandLexoffice) ; exige aussi zwilling:autopilot_1214 (QUELLEN 11:35Z)
-concept:v2_assistent_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
-concept:v2_audit16_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
-concept:v2_audit_terrain_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
-concept:v2_audit_zwilling_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
-concept:v2_bedingungen_libell_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
-concept:v2_befund_l2_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_assistent_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	AN 19.12 12:10Z (COORD2)
+concept:v2_audit16_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	AN 19.12 12:10Z (COORD2)
+concept:v2_audit_terrain_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	AN 19.12 12:10Z (COORD2)
+concept:v2_audit_zwilling_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	RESTE AUS (lié à R3 Szenarien, décision Chef)
+concept:v2_bedingungen_libell_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	AN 19.12 12:10Z (COORD2)
+concept:v2_befund_l2_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	AN 19.12 12:10Z (COORD2)
 concept:v2_ecran_dossier_1217	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
 concept:v2_ecran_lage_1217	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
 concept:v2_ecran_lage_voll_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
 concept:v2_ecran_mz_1217	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
-concept:v2_ecran_terrain_1217	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_ecran_terrain_1217	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	AN 19.12 (COORD2)
 concept:v2_ecran_wochenplan_1217	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
-concept:v2_ereignisse_r10_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
-concept:v2_lage_gesten_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
-concept:v2_lage_kopf_details_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
-concept:v2_libellen_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
-concept:v2_quellen_zeit_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
-concept:v2_signal_zustaende_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
-concept:v2_signale_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
-concept:v2_terrain_l1_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
-concept:v2_warum_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
-concept:v2_zwilling_echt_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_ereignisse_r10_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	AN 19.12 12:10Z (COORD2)
+concept:v2_lage_gesten_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	AN 19.12 (COORD2)
+concept:v2_lage_kopf_details_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	AN 19.12 (COORD2)
+concept:v2_libellen_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	AN 19.12 (COORD2)
+concept:v2_quellen_zeit_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	AN 19.12 (COORD2)
+concept:v2_signal_zustaende_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	AN 19.12 12:10Z (COORD2)
+concept:v2_signale_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	AN 19.12 12:10Z (COORD2)
+concept:v2_terrain_l1_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	AN 19.12 12:10Z (COORD2)
+concept:v2_warum_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	AN 19.12 (COORD2)
+concept:v2_zwilling_echt_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	RESTE AUS (lié à R3 Szenarien, décision Chef)
 dossier:entscheidung	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	PAS UNE CLÉ read_from (QUELLEN 11:35Z, code prod a4592778f0) — id d'une entrée de liste (v2/szenario/profile.js:99) ; rien à allumer, retirer de la liste
-fix:v2_bestaetigt_ungelesen_1219	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
-fix:v2_leitung_kennung_1219	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+fix:v2_bestaetigt_ungelesen_1219	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	AN 19.12 12:10Z (COORD2)
+fix:v2_leitung_kennung_1219	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	AN 19.12 12:10Z (COORD2)
 innen:baustelle	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	PAS UNE CLÉ read_from (QUELLEN 11:35Z, code prod a4592778f0) — cible de navigation Planspiel (planspiel1215/lesen/innen/ansicht/_spezial.js:78) ; retirer
 lauf:abgebrochen	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	PAS UNE CLÉ read_from (QUELLEN 11:35Z, code prod a4592778f0) — code d'état d'envoi Lexoffice (kraftstoff/lexofficeStatus.js:168/340) ; retirer
 netz:erinnerung	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	PAS UNE CLÉ read_from (QUELLEN 11:35Z, code prod a4592778f0) — nom d'élément de délai (zwillingRegler/leitstand/fristenWirken.js:161, planspiel.gen.js) ; retirer
 netz:gf	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	PAS UNE CLÉ read_from (QUELLEN 11:35Z, code prod a4592778f0) — nom d'élément de délai (fristenWirken.js:164) ; retirer
 netz:leitung	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	PAS UNE CLÉ read_from (QUELLEN 11:35Z, code prod a4592778f0) — nom d'élément de délai (planspiel.gen.js:5754) ; les vraies clés sont netz:leitung_bildschirm_1201 / netz:leitung_entscheid_1201 (fiche netz-leitung-entscheid-1201.md), hors de ce tri ; retirer
 netz:vertretung	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	PAS UNE CLÉ read_from (QUELLEN 11:35Z, code prod a4592778f0) — nom d'élément de délai (fristenWirken.js:162) ; retirer
-perf:lauf_worker_1218	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	ALLUMER — vraie clé read_from (LAUF_WORKER_1218, v2/anschluss/laufHintergrund.js:16) + fiche docs/schalter/perf-lauf-worker-1218.md (AUS = octet, 0 paie dans le graphe) ; banc perf-lauf-worker-1218.test.js sur prod a4592778f0 : 12/12 UTC + 12/12 Berlin, wache 344 lectures 0 paie (QUELLEN 11:31Z) ; allumage value || {'perf:lauf_worker_1218':'an'}, retour 'aus', aucune migration
+perf:lauf_worker_1218	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	AN 19.12 (COORD2)
 planspiel:ablauf_innen_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
 planspiel:audit_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
 planspiel:baustellen_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER

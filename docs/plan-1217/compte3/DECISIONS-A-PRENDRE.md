@@ -9,5 +9,31 @@ En attendant chaque décision, l'écran dit « nicht gemessen ».
 | D4 | maxAlter par source (15 sources) | table existante maxalter.gen.json (concept:v2_maxalter_1219) : Zwilling-Katalog 30 Min. · Wochenplan, Abwesenheiten, Verfügbarkeit, Fahrzeug-Zuordnungen, Unterkünfte, Material-Bewegungen, Vertretungsplan 24 Std. · Stammdaten, Qualifikationen, Mitarbeiter-Dokumente, Schulungen, Fahrzeuge, Führerscheine, Material 7 Tage. Allumage utile : concept:v2_quellen_zeit_1218 + concept:v2_maxalter_1219 + concept:v2_quellen_zeit_voll_1219 | étude-2 point 9 | ouvert |
 | D5 | 10 arbitrages §19.1 | à recopier | concept §19.1 | ouvert |
 | D6 | stockage des leçons (K-R9, table v2_lektion, migration 20261219680000) | proposition : AUTORISER le stockage (leçon seulement après engagement vérifié, jamais modifiée ni supprimée, lecture ansicht.plan, décision chefin/master) ; sans décision, la migration n’est PAS posée et la clé concept:v2_lernen_1219 reste AUS. lektionPruefung.js dit « aucun stockage (décision Chefin, Lot H q.4) » mais aucune réponse écrite trouvée | étude-1 l.629 | ouvert |
-| D7 | Selbstständigkeit à régler (751 actions niveau 2) — oubli Z1 | faits en cours de relevé par A1 (ordre n°10.4) ; aucune activation sans décision | coord/bus-1111 travail/Z1 | ouvert |
-| D8 | Freigabe Lexoffice automatique — oubli Z1 | faits en cours de relevé par A1 ; reste manuel | coord/bus-1111 travail/Z1 | ouvert |
+| D7 | Selbstständigkeit (751 actions niveau 2) — oubli Z1 | Relevé Z1 du 14.12 07:00Z : zwilling_autonomie vide → 751 « aktion » au niveau 2, 14 au niveau 1 ; plafonds zwilling_autonomie_grenze : lohn 1, paie/absence 2, geld 3, reste 4. PROBABLEMENT DÉJÀ TRANCHÉ : LOT 51b AUTO-MAX (migrations 20261217202000/202100/202200 en prod) écrit le plafond de chaque ligne hors paie quand vernetzung:auto_max_1217 est AN (AN en prod, décision Chefin du 17.12 « tout au plus haut sauf la paie »). À confirmer par COORD2 (lecture seule : stufe/count de zwilling_autonomie, count de zwilling_auto_max_katalog_vorher). Proposition : rien à décider si confirmé. | travail/Z1/REPONSE-DOK-1214.md §4 | à confirmer — LECTURE PROD (COORD2 12:18Z) : zwilling_autonomie stufe 2 = 89, stufe 4 = 1392, stufe 5 = 2 ; zwilling_auto_max_katalog_vorher : nicht gelesen. |
+| D8 | Freigabe Lexoffice automatique — oubli Z1 | A existé (20261214160000 AUTO-GELD : Tankbelege libérés seuls après 24 Std.) ; incident 14.12 21:49Z : 15 Tankbelege annoncés dont 12 déjà dans Lexoffice (doublons évités, autopilot:geld_1214 coupée 22:13Z). En prod : 20261214160200 « geld_lexoffice_nie_automatisch » → le Geld PROPOSE seulement ; bouton manuel « An Lexoffice freigeben » gardé. Proposition COORD3 : GARDER « jamais automatique » tant qu'un contrôle anti-doublon n'est pas prouvé. | A1 relevé 11:42Z | ouvert |
+| D9 | « Heute » proactif côté bureau (Z1) | Côté MA il existe déjà (josan.ma_heute AN : Josan parle le premier, « Was fehlt für meine Schicht? »). Côté bureau : AUCUNE spec dans les docs Z1. À décider par le Chef : quel profil (chefin / dispo / buero), et ce que Josan dit en premier (ex. « 3 Schichten heute offen », « 2 Anträge warten »). Rien posé sans décision. | Z1, A1 11:54Z | ouvert |
+
+## D10 — 13:05Z — migration 681900 (signal_kreislauf) : données posées même clé AUS
+Dès la pose de la migration 20261219681900, le déclencheur trg_v2_signal_marken_wer remplit `<état>_von / _ma` (référence du compte et de la fiche Mitarbeiter qui a posé la marque), même si concept:v2_signal_kreislauf_1219 est AUS. L'écran ne change pas (AUS = identique), mais la base garde qui a fait quoi dès la pose. À décider par le Chef avant la pose : accepter, ou faire conditionner le déclencheur par la clé.
+
+## D11 — 13:10Z — Bestand « nicht gelesen » : trop strict ?
+Hotfix fix:bestand_ungelesen_1219 (prod 1aa1542ff2, essai via croisement-bestand-r48), clé AN : si le champ a.bestand est illisible, imLager vaut null (« Bestand nicht gelesen ») MÊME quand artikelStand a calculé un stock à partir des mouvements. Clé AUS : aucun effet. À trancher avant de passer la clé à AN : (a) garder tel quel (seul un champ lu compte) ; (b) accepter le stock calculé par les mouvements quand il existe. Proposition COORD3 : (b), en disant « aus Bewegungen berechnet ».
+
+## D12 — 13:12Z — Mein Zwilling < 2 s : les fichiers épinglés bloquent
+Mesure (prod 879cfdec3d, CPU×4, sans freinage réseau) : menu 2,5 s, MZ 2,9 s après le clic. Au clic, aucun JS n'est téléchargé ; c'est l'évaluation (0,8 s) et le rendu (1,6 s) qui coûtent. K-MZ-CHUNKS gagne ~0,5–0,7 s sans toucher aux épinglés (MZ ≈ 2,2–2,4 s). Le reste (zwillingRegler 1,46 Mo importé en statique par MeinZwilling.jsx, Planspiel par PlanspielTor.jsx) ne peut être différé QUE si le Chef autorise une modification de ces fichiers épinglés. Estimation du gain en plus : à venir de K-ROUGES-A.
+
+## D13 — Source du type de prestation (Leistungsart), lié à D5 (A1, 13:30Z)
+- Constat : le plan réel ne porte AUCUN type de prestation (bloc Wochenplan = titles, days, pers, soll ; personal/lesen/wocheLesen.js:63-80). planLesen.js:10 : le Kasten entier = UNE équipe indivisible (décision R-B, « à confirmer par métier »).
+- Conséquence : la règle « teilbar » du concept §19.1 (par type de prestation et version du besoin) ne peut pas être lue. Le lot fix:v2_teilbar_regel_1219 montre seulement, là où ça change le résultat, « unteilbar: 0 Std. bereit · falls teilbar: X Std. ».
+- À décider : où saisir la Leistungsart (dans le Kasten ? un tableau à part ?) et qui fixe les règles teilbar (D5).
+
+## D14 — Exception d'épinglage pour V2MeinZwilling.jsx:192 (K-REVUE, 13:31Z)
+- Avec fix/ohne-id-null AN, `title={b.verdiktId}` laisse un id technique au survol dans Mein Zwilling ; le fichier est épinglé (0 ligne) → NON FAIT. Idem « Dossier <id> » dans KriseChronik (reste déclaré).
+- À décider : autoriser une exception d'épinglage d'1 ligne (sous la même clé AUS) ou garder le reste ouvert.
+
+## Tranchées par COORD2 (ordre n°23, 13:39Z)
+- D10 : ACCEPTÉ (681900 pose _von/_ma sous la même clé AUS).
+- D11 : garder « Bestand nicht gelesen » ; pas de stock calculé à partir des mouvements tant qu'aucun lot ne le prouve (lot P3 séparé sous clé AUS si utile).
+- D12 : PAS d'exception aux épinglés. K-MZ-CHUNKS rapporte le gain réel.
+- 7 assertions prouvables seulement par la paie : restent écrites, banc NON PROUVÉ (paie), sorti de la suite.
+- Encore ouvertes pour le Chef : D13 (source Leistungsart), D14 (exception d'épinglage MZ l.192 — probablement réglée par D12 : NON).
