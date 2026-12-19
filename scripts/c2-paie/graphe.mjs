@@ -42,7 +42,7 @@ const PAIE_PROMPT = [
   /(^|\/)AbwesenheitenView\.jsx$/,
   /^src\/lib\/woche\.js$/,
   /(^|\/)vertretungQuelle\.js$/,
-  /(^|\/)lohnPruefung\.js$/,
+  /(^|\/)lohnPruefung\.js$/, /(^|\/)maLohnSicht\.js$/ /* I154j */,
 ];
 export const estPaie = (rel) => PAIE_BANC.test(`/${rel}`) || PAIE_PROMPT.some((r) => r.test(rel));
 
