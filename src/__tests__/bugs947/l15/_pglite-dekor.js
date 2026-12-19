@@ -11,6 +11,7 @@
 //  decor finissent par differer, et alors deux bancs ne mesurent plus la meme
 //  base.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -33,7 +34,7 @@ export function migrationsListe() {
 
 /** Joue un fichier de migration, et NOMME celui qui tombe. */
 export async function spielen(db, f) {
-  try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+  try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")))); }
   catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
 }
 
@@ -58,7 +59,7 @@ export async function supabaseTischrechte(db) {
 export function spaltenRechteAusMigrationen(liste = migrationsListe()) {
   const letzte = {};
   for (const f of liste) {
-    const t = fs.readFileSync(path.join(MIG, f), "utf8").replace(/--[^\n]*/g, "");
+    const t = __anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")).replace(/--[^\n]*/g, "");   // C 1219d : les droits de colonne tirés du texte sont APPLIQUÉS au monde (jamais affichés)
     for (const m of t.matchAll(/grant\s+select\s*\(([^)]*)\)\s*on\s+(?:table\s+)?public\.(\w+)\s+to\s+([^;]*);/gi)) {
       if (/\bauthenticated\b/i.test(m[3])) letzte[m[2]] = m[1].split(",").map((c) => c.trim().replace(/^"|"$/g, "")).filter(Boolean);
     }

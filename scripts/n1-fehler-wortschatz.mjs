@@ -4,13 +4,14 @@
 // change pas). Un mot d'un message de refus qui n'est pas dans cette liste (un nom, une valeur) devient « … ».
 // Sortie : src/lib/fehlerWortschatz.js (client) ; la même liste est recopiée dans 20261213600400 (serveur).
 // Usage : node scripts/n1-fehler-wortschatz.mjs [--pruefen]   (--pruefen : n'écrit rien, rend 1 si la liste diffère)
+import { istPaieMigration } from "./paie-garde.mjs";   // C 1219d : une migration *lohn* est écartée par son NOM avant lecture
 import fs from "node:fs";
 import path from "node:path";
 
 export const BORNE = "20261213600400";
 export function wortschatz(dir = "supabase/migrations") {
   const w = new Set();
-  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".sql") && x < BORNE).sort()) {
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".sql") && x < BORNE && !istPaieMigration(path.join(dir, x))).sort()) {
     const s = fs.readFileSync(path.join(dir, f), "utf8");
     const lits = [];
     for (const m of s.matchAll(/raise\s+exception\s+'((?:[^']|'')*)'/gi)) lits.push(m[1]);

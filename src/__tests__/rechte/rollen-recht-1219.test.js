@@ -12,6 +12,7 @@
 //  Aucun montant de paie lu ni rendu.
 // ============================================================
 /* global process */
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, beforeAll, afterEach } from "vitest";
@@ -52,7 +53,7 @@ beforeAll(async () => {
   rp = {};
   for (const z of zeilen) (rp[z.permission] ||= []).push(ROLLE_ZU_DROLE[z.rolle]);
   kat = Object.fromEntries((await db.query("select recht, standard, unentziehbar from public.rechte_katalog where recht like 'sonder.v2_%'")).rows.map((r) => [r.recht, r]));
-  await db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/rollback", MIG.replace(".sql", "_inverse.sql")), "utf8"));   // l'inverse, joué en dernier
+  await db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/rollback", MIG.replace(".sql", "_inverse.sql")), "utf8")));   // l'inverse, joué en dernier
   nachInverse = (await db.query("select (select count(*) from public.role_permissions where permission like 'sonder.v2_%')::int rp, (select count(*) from public.rechte_katalog where recht like 'sonder.v2_%')::int kat, (select count(*) from public.role_permissions)::int alle")).rows[0];
 }, 600000);
 

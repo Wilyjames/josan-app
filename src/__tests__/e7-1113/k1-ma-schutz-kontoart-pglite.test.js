@@ -6,6 +6,7 @@
 //  (20261103120000, 20261028030000). Monde de la matrice RLS (droits de
 //  PRODUCTION). DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -61,7 +62,7 @@ beforeAll(async () => {
   EIGEN = (await db.query("select recht from public.rechte_katalog where 'mitarbeiter' = any (coalesce(standard, '{}')) order by recht limit 1")).rows[0]?.recht;
   // le compte Dispo « marqué » : un profil Dispo qui porte aussi un mitarbeiter_id
   await db.query("update public.profiles set mitarbeiter_id = 'tl-marke' where id = $1", [KONTEN.teamleiter.sub]);
-  await db.exec(fs.readFileSync(MIG, "utf8"));   // pose x2 (la 1re vient de la liste des migrations)
+  await db.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));   // pose x2 (la 1re vient de la liste des migrations)
   M.aus = await messen();
   await schalter(true); M.an = await messen();
   await schalter(false); M.zurueck = await messen();

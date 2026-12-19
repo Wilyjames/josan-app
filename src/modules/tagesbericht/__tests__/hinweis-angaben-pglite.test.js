@@ -36,7 +36,8 @@
 //   ⑪ aller → retour (hinweis_fassung, hinweis_lesen, hinweis_bestaetigen(int) = le corps de 20261125100000 mot pour
 //     mot, fonctions parties, table, colonne et valeurs gardées) → l'inverse se rejoue → re-aller (la Fassung se relit de la table)
 // ============================================================
-import fs from "node:fs";
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN, code } from "../../../__tests__/team-t2k/_welt.js";
@@ -441,7 +442,7 @@ describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", (
     await db.exec("begin");
     try {
       await db.exec("drop function public.tagesbericht_hinweis_textfassung()");
-      const e = await fehlerVon(db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG_TEXT2), "utf8"))));
+      const e = await fehlerVon(db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG_TEXT2), "utf8")))));
       expect(e && e.code, "garde 330000").toBe("P0001");
     } finally {
       await db.exec("rollback");
@@ -542,7 +543,7 @@ describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", (
     expect(await fassungTeile(), "retour : 400000 à l'octet").toEqual(vorher);
     expect((await hinweisLesen("bea")).text_aktuell).toBe(2);
     // l'état que la suite attend : la version 1 (330000), bea a confirmé (4, 1)
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE_TEXT2, "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(INVERSE_TEXT2, "utf8"))));
     expect(await bestaetigen("bea", 4, 1)).toMatchObject({ fassung: 4, text: 1 });
   });
 
@@ -596,8 +597,8 @@ describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", (
     expect(await fassungTeile(), "retour : 210000 à l'octet").toEqual(vorher);
     expect((await hinweisLesen("bea")).text_aktuell).toBe(3);
     // l'état que la suite attend : la version 1 (330000), bea a confirmé (4, 1)
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE_TEXT3, "utf8")));
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE_TEXT2, "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(INVERSE_TEXT3, "utf8"))));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(INVERSE_TEXT2, "utf8"))));
     expect(await bestaetigen("bea", 4, 1)).toMatchObject({ fassung: 4, text: 1 });
   });
 
@@ -652,9 +653,9 @@ describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", (
     expect(await fassungTeile(), "retour : 240000 à l'octet").toEqual(vorher);
     expect((await hinweisLesen("bea")).text_aktuell).toBe(4);
     // l'état que la suite attend : la version 1 (330000), bea a confirmé (4, 1)
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE_TEXT4, "utf8")));
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE_TEXT3, "utf8")));
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE_TEXT2, "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(INVERSE_TEXT4, "utf8"))));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(INVERSE_TEXT3, "utf8"))));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(INVERSE_TEXT2, "utf8"))));
     expect(await bestaetigen("bea", 4, 1)).toMatchObject({ fassung: 4, text: 1 });
   });
 
@@ -738,13 +739,13 @@ describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", (
     const vorher = await lesen("gf");
     const roh = await zeile();
     expect(roh.fassung).toBe(4);
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(INVERSE, "utf8"))));
     for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).toBeNull();
     expect(await code(lesen("gf"))).toBe("42883");
     // le corps de 20261125100000, mot pour mot, et ses attributs
     const alt = /create or replace function public\.tagesbericht_hinweis_fassung\(\)[\s\S]*?as \$\$([\s\S]*?)\$\$;/.exec(DATENSCHUTZ_TEXT);
     expect(alt && alt[1]).toBe(" select 1 ");
-    const inv = /create or replace function public\.tagesbericht_hinweis_fassung\(\)[\s\S]*?\$\$;/.exec(fs.readFileSync(INVERSE, "utf8"));
+    const inv = /create or replace function public\.tagesbericht_hinweis_fassung\(\)[\s\S]*?\$\$;/.exec(__anwenden(() => fs.readFileSync(INVERSE, "utf8")));
     const orig = /create or replace function public\.tagesbericht_hinweis_fassung\(\)[\s\S]*?\$\$;/.exec(DATENSCHUTZ_TEXT);
     expect(inv[0], "la définition de l'inverse = celle de 20261125100000").toBe(orig[0]);
     const p = await eins("select prosrc, provolatile, prosecdef, proconfig, obj_description(oid, 'pg_proc') c from pg_proc where oid = 'public.tagesbericht_hinweis_fassung()'::regprocedure");
@@ -771,7 +772,7 @@ describe("Tagesbericht · A+2b · Angaben des Datenschutzhinweises (serveur)", (
     expect((await eins("select hinweis_textfassung t from public.tagesbericht_personen where profil_id = $1", [K.bea.sub])).t,
       "la colonne et sa valeur restent").toBe(1);
     expect(await zeile(), "la table et ses valeurs restent").toEqual(roh);
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));   // l'inverse se rejoue
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(INVERSE, "utf8"))));   // l'inverse se rejoue
     expect(await zeile()).toEqual(roh);
     await spielen(db, MIG);
     await spielen(db, MIG);   // et la migration aussi

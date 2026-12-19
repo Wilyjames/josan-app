@@ -6,6 +6,7 @@
 //  Le droit va au rôle lohn + administrator (décision M4 n3qj) ; rien n'est retiré à personne.
 //  DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -34,7 +35,7 @@ const schreibLohn = async (db) => (await db.query("select rolle::text r from pub
 // on rejoue donc la migration sur ces droits, comme à la pose (catalogue retiré d'abord = première pose).
 const posieren = async (db) => {
   await db.exec("set session_replication_role = replica"); await db.exec("delete from public.rechte_katalog where recht = 'lohn.urlaubkuerzung_entscheiden'"); await db.exec("set session_replication_role = origin");
-  await db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8")));
 };
 beforeAll(async () => { alt = await basisAufbauen({ ohne: [MIG] }); neu = await basisAufbauen(); await posieren(neu); }, 300000);
 afterAll(async () => { await alt?.close(); await neu?.close(); });

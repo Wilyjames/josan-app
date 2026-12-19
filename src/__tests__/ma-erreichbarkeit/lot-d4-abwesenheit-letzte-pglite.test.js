@@ -10,6 +10,7 @@
 // ============================================================
 /* global process */
 process.env.TZ = "Europe/Berlin";
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
@@ -63,7 +64,7 @@ beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   for (const f of migrationsListe()) await spielen(db, f);
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   await supabaseTischrechte(db);
   const leute = [["Max Muster", "h1"], ["John Doe", "m7"]];
   for (const [i, [name, m]] of leute.entries())
@@ -430,7 +431,7 @@ describe("(2) « Letzte Erinnerung gesendet am … » — Dispo seulement", () =
     const sig = async () => (await q(`select pg_get_function_identity_arguments(p.oid) a from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public' and p.proname = 'bestaetigung_offen'`)).map((x) => x.a);
     expect(await sig()).toEqual(["p_jetzt timestamp with time zone, p_wa jsonb, p_conf2 jsonb, p_conf jsonb"]);
-    await db.exec(fs.readFileSync(new URL("../../../supabase/migrations/20261106150200_lauf4_d4_abwesenheit_letzte_erinnerung.sql", import.meta.url), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(new URL("../../../supabase/migrations/20261106150200_lauf4_d4_abwesenheit_letzte_erinnerung.sql", import.meta.url), "utf8")));
     expect(await sig()).toEqual(["p_jetzt timestamp with time zone, p_wa jsonb, p_conf2 jsonb, p_conf jsonb"]);
     expect((await lauf()).lauf).toBe("gelaufen");
   });

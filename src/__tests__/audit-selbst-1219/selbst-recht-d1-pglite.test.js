@@ -7,6 +7,7 @@
 //  ④ l'inverse : corps d'avant à l'octet, fonctions neuves et droit retirés.
 //  Comptes inventés ; aucune paie.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { serverBauen } from "../zwei-tabs-c1/_zwei-tabs.js";
@@ -45,7 +46,7 @@ beforeAll(async () => {
   // le monde remplace role_permissions par la ligne de base de la prod APRÈS les migrations : la migration est rejouée
   // telle qu'elle tournera en prod (catalogue sans le droit → saat une fois)
   await S.q("delete from public.rechte_katalog where recht = $1", [R]);
-  await S.db.exec(fs.readFileSync("supabase/migrations/20261219650000_selbst_recht_1219.sql", "utf8"));
+  await S.db.exec(__anwenden(() => fs.readFileSync("supabase/migrations/20261219650000_selbst_recht_1219.sql", "utf8")));
 }, 900_000);
 afterAll(async () => { if (S) await S.db.close(); });
 
@@ -86,7 +87,7 @@ describe("③ clé AN : c'est le droit qui décide, jamais le nom", () => {
 
 describe("④ l'inverse", () => {
   it("corps d'avant à l'octet ; zwilling_selbst_darf / _recht_an retirées ; droit retiré", async () => {
-    await S.db.exec(fs.readFileSync("supabase/rollback/20261219650000_selbst_recht_1219_inverse.sql", "utf8"));
+    await S.db.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261219650000_selbst_recht_1219_inverse.sql", "utf8")));
     const src = ["20261214120200_autopilot_autonomie.sql", "20261219640000_v2_kein_40001.sql", "20261218160000_v2_selbst_faelle_2.sql", "20261213090000_zwilling_regler.sql"]
       .map((f) => fs.readFileSync(`supabase/migrations/${f}`, "utf8")).join("\n");
     for (const n of PORTEN) {

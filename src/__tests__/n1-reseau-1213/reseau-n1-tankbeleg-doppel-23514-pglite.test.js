@@ -18,6 +18,7 @@
 //  ⑥ l'écran : le refus serveur dit en clair (fehlerKlartext), plus « Die Eingabe ist ungültig ».
 //  DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
@@ -122,7 +123,7 @@ describe("N1 · 23514 : le Tankbeleg d'un collègue, invisible dans la part du M
     // l'inverse : le droit retiré, la fonction et les données restent
     const vorher = await stand();
     await db.exec("begin");
-    await db.exec(fs.readFileSync("supabase/rollback/20261213600200_n1_tankbeleg_doppel_vorpruefen_inverse.sql", "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261213600200_n1_tankbeleg_doppel_vorpruefen_inverse.sql", "utf8")));
     const fn = (await q("select to_regprocedure('public.kraftstoff_beleg_doppel_vorpruefen(jsonb)') is not null r"))[0].r;
     const recht = (await q("select has_function_privilege('authenticated', 'public.kraftstoff_beleg_doppel_vorpruefen(jsonb)', 'execute') r"))[0].r;
     const nach = await stand();

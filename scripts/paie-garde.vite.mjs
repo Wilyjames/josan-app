@@ -76,11 +76,21 @@ export function paieBouchonVite({ wurzel = process.cwd() } = {}) {
       // Code : une fonction NEUTRE (rend undefined), pas une qui lève : l'app appelle des setters de paie AU CHARGEMENT
       // (src/data/backendFlag.js:413, lohnEntscheideQuelle(schalterAn)…) ; un bouchon qui lève casserait tout banc qui charge l'app.
       // PAIE_BOUCHON=streng rend la version qui lève (pour prouver qu'un banc n'appelle pas la paie).
-      const wert = css ? '""' : process.env.PAIE_BOUCHON === "streng"
+      const fn = process.env.PAIE_BOUCHON === "streng"
         ? `(() => { const f = () => { throw new Error("paie non chargée (garde de paie) : ${path.basename(ziel)}"); }; return f; })()`
         : "(() => { const f = () => undefined; return f; })()";
-      const zeilen = [...e.noms].sort().map((n) => `export const ${n} = ${wert};`);
-      zeilen.push(`export default ${wert};`);
+      // C 1219d (COORD2 11:38Z, alignée sur l'attrape commune de PLANSPIEL-2) : la valeur suit la FORME du nom, jamais un chiffre.
+      //   *_CSS → "" ; CONSTANTE (MAJUSCULES) → [] gelé (un importeur l'itère : sentinelle.js:253 new Set(ABZUG_LOHNARTEN)) ;
+      //   kontoProfile → [] ; ist*/hat* → () => false ; Composant (Majuscule initiale) → () => null ; autre fonction → neutre.
+      const wertFuer = (n) => css || /_CSS$/.test(n) ? '""'
+        : /^[A-Z][A-Z0-9_]*$/.test(n) ? "Object.freeze([])"
+        : process.env.PAIE_BOUCHON === "streng" ? fn   // mode strict inchangé : toute fonction de paie appelée lève
+        : n === "kontoProfile" ? "(() => { const f = () => []; return f; })()"
+        : /^(ist|hat)[A-Z]/.test(n) ? "(() => { const f = () => false; return f; })()"
+        : /^[A-Z]/.test(n) ? "(() => { const f = () => null; return f; })()"
+        : fn;
+      const zeilen = [...e.noms].sort().map((n) => `export const ${n} = ${wertFuer(n)};`);
+      zeilen.push(`export default ${css ? '""' : process.env.PAIE_BOUCHON === "streng" ? fn : "(() => { const f = () => null; return f; })()"};`);
       return zeilen.join("\n") + "\n";
     },
   };

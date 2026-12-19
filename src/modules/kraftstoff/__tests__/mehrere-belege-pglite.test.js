@@ -14,6 +14,7 @@
 //   ⑥ COÛT (revue M3) : 5000 Belege sans Teile, surcoût du trigger < 50 ms, ≤ l'écriture nue, linéaire 500 → 5000 (rapport < 40) ;
 //     les mêmes critères DOIVENT échouer sur 005000 (quadratique, rejoué ici).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN, als } from "../../../__tests__/m2-s-droits/_welt.js";
@@ -329,7 +330,7 @@ describe("⑥ coût du trigger trg_13_fuelreq_beleg_teile", () => {
     await db.exec("begin");
     try {
       await readFrom(SCHALTER, null);
-      await db.exec(fs.readFileSync("supabase/rollback/20261201005010_kraftstoff_mehrere_belege_schnell_inverse.sql", "utf8"));
+      await db.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261201005010_kraftstoff_mehrere_belege_schnell_inverse.sql", "utf8")));
       alt = { k5: await vergleich(S5), k05: await vergleich(S05) };
     } finally { await db.exec("rollback"); }
     const zeile1 = ["[perf] sans Teile (ms, minimum de 25 ; k5 = 5000, k05 = 500) — AN", JSON.stringify(an), "AUS", JSON.stringify(aus), "005000", JSON.stringify(alt)].join(" ");
@@ -347,7 +348,7 @@ describe("⑥ coût du trigger trg_13_fuelreq_beleg_teile", () => {
     await db.exec("begin");
     try {
       await readFrom(SCHALTER, null);
-      await db.exec(fs.readFileSync("supabase/rollback/20261201005010_kraftstoff_mehrere_belege_schnell_inverse.sql", "utf8"));
+      await db.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261201005010_kraftstoff_mehrere_belege_schnell_inverse.sql", "utf8")));
       await readFrom(SCHALTER, "an");
       alt = await vergleich(S);
     } finally { await db.exec("rollback"); }

@@ -9,7 +9,7 @@
 // la source (la DERNIÈRE définition de glocke_zurueckziehen) et le décor qu'elle lit
 // (profiles, app_state_ma_sitzung = « session sans droit » réduite au rôle mitarbeiter).
 import { describe, it, expect, beforeAll } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 

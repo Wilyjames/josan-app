@@ -16,6 +16,7 @@
 //     (le KV), octet pour octet ; une valeur tables/kv n'est jamais touchée.
 //  DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -161,7 +162,7 @@ describe("PERF-0311 A · lohnsaetze sort de dual", () => {
 
   it("④ une valeur tables (ou absente) n'est jamais touchée", async () => {
     await q(`update public.app_config set value = value || '{"kvs:lohnsaetze": "tables"}'::jsonb where key = 'read_from'`);
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(MIG, "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(MIG, "utf8"))));
     expect((await eins("select value ->> 'kvs:lohnsaetze' m from public.app_config where key = 'read_from'")).m).toBe("tables");
     await q(`update public.app_config set value = value - 'kvs:lohnsaetze' where key = 'read_from'`);
   });
