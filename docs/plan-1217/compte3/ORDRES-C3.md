@@ -243,3 +243,10 @@ Rapport par banc dans MESSAGES-C3.
 ## 14:16Z 19.12 — lot_fini refait par COORD2 (BESOIN 14:00Z)
 - team-ecran 0a26dc30e9 : CONTROLE-OK. croisement-r6-r8 1f42ff187d : CONTROLE-OK (migrations 683100, 691900). rouges-essai-b f6554d4474 : CONTROLE-OK (13:46Z). croisement-r48-team-v2 25ea481bd2 : REFUS = sha périmé (branche avancée, fa126027cb) → A8 relance lot_fini sur son nouveau sha.
 - Hotfix prod c3/planspiel-saeubern-prod-1219 @225123b4ff : reçu ; déployé APRÈS le hotfix vitesse de P (même zone Planspiel), je fusionne moi-même.
+
+## 14:23Z 19.12 — ordre n°27 : GARDE PAIE ÉLARGIE (C2) — scripts de nouveau AUTORISÉS dans leur version corrigée
+- reprise/c-paie-scripts-1219e @2c01fd6ff6 : /lohn/i sur le CHEMIN ENTIER (wache, gardeFs, gardeFsStreng, gardeKind, indexBauen, hooks, noms.mjs, graphe.mjs) ; exceptions par chemin exact (digitalOhneDokument.js, signalOhneAblauf.js).
+- **zwilling-fichen-index.mjs et messung-schalter-manifest.mjs de CETTE version** régénèrent sans ouvrir la paie (instantanés renouvelés par scripts/c2-paie/*-sperre-erneuern.mjs). Ils redeviennent AUTORISÉS, **seulement depuis 2c01fd6ff6 ou une branche qui la contient, et sous le surveillant de cette version**. Toute version plus ancienne reste interdite.
+- **K-TRAIN** : dès que B2 a posé 2c01fd6ff6 dans l essai, fusionne l essai dans ton train, puis régénère UNE fois fichenIndex.json et schalterManifest.json par ces scripts (commit à part, --pruefen vert). Tous les lots ensuite : régénérer par ces scripts au lieu de « union à la main ».
+- Encore étroits (C2 étape 3b) : scripts/lib/paie-pfad.mjs (18 outils), localize-dates.cjs, welt.mjs → ne pas les lancer d ici là.
+- Nouveaux NON PROUVÉ (paie) : sicht-1218 l.245, v10.be-sitzung ④, seiten-abdeckung (pas de régénération du registre Master), l8-v2-austritt, c50-urlaubsabgeltung.
