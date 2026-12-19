@@ -23,15 +23,17 @@ Audit FAUX VERTS du 19.12.2026 (DOSSIER) sur la prod 1ec2cda549 ; même règle q
 | Fuhrpark · Fahrzeugakte Journal (`FahrzeugAkte.jsx`) | journal illisible → « Journal (0) » | « Journal (—) » |
 | Zwilling · Zeitbefund (Zeiterfassung, `zwillingRegler/verhalten/PlanIstAbgleich.jsx`) | check-in ou LN non lus (ou en lecture) → « Keine Abweichung zwischen Plan, Präsenz und Ist-Zeit », « ✓ n Ist-Zeiten gesammelt freigeben », « n zur Freigabe bereit » | « Check-in oder Leistungsnachweis nicht gelesen », Freigabe fermée avec sa raison, chiffres « — », aucun ✓ |
 | LN · Erlös je Schicht (`ln/components/ErloesSchirm.jsx`) | registre non lu → « Kein Rechnungsausgang geladen — Register hochladen » ; Zuordnung non lue → toutes les Schichten « — keine — » ; Geldeingang 0 € | « Rechnungsausgang nicht gelesen. » ; « Erlös-Zuordnung nicht gelesen — keine Schicht wird als nicht zugeordnet gezeigt. » ; Geldeingang « nicht berechnet » |
+| Zwilling · Kette-Reste, ligne « Gemessen wie die Kette der Stunde » (`zwillingRegler/ketteReste1214/KetteResteKarte.jsx`, lecteur pur `src/lib/basisNull1219.js`) | maillon 1 mesuré à 0 → « Basis 0 Std. beauftragt », que la semaine soit lue ou non | toutes les semaines du fenêtre lues → « keine beauftragte Stunde im Zeitraum gelesen » ; une semaine manque → « Basis nicht gelesen » ; Basis > 0 : inchangé |
+| Fuhrpark · Wochenrückblick, tuile KILOMETER (`fuhrpark/components/FahrzeugBedarf.jsx`) | lecture du Kraftstoff tombée → « 0 km » | « nicht gelesen » (même condition que la tuile Kraftstoff) |
 
 **Non corrigé ici** : la carte « Übersicht » du DigZw (`uebersichtLage`) est rendue par `DigZwLage.jsx`, qui importe la paie
 (fichier non ouvert) — signalé à COORD. De même `KraftstoffHeld` (lit `kraftstoff/hooks.js`, non ouvert).
 Déjà gardés en prod, donc non touchés : Kraftstoff-Abweichungen (`fix:kein_falscher_null_1213`), MA Heute « Alles erledigt » (`hotfix:lesbar_1215`) ; Planungsassistent « Lücke in Stunden » (`LueckeStunden`/`LueckePremium`, monté seulement si `r.gemessen` et des lignes, `PlanungsPanel.jsx` l.598-605).
-Non vérifiables sans la paie (importent la paie, non ouverts) : `kettePremium/wahrheit.js`, `conceptReste/plan.js`, `assistent/wissen/gruppe-kaufmaennisch.js`, `stundenKette.js` ; Vorausblick « ✓ alle Wochen gedeckt » (`fehlend` vient de `bedarfsprognose.js` via `Vorausblick.jsx`, tous deux importent la paie).
+Non vérifiables sans la paie (importent la paie, non ouverts) : `kettePremium/wahrheit.js` (cause de la « Basis 0 » non établie : la garde ci-dessus vaut quelle que soit la cause), `conceptReste/plan.js`, `assistent/wissen/gruppe-kaufmaennisch.js`, `stundenKette.js` ; Vorausblick « ✓ alle Wochen gedeckt » (`fehlend` vient de `bedarfsprognose.js` via `Vorausblick.jsx`, tous deux importent la paie).
 
 **Rückweg** : clé absente ou ≠ « an » (« aus », « AN », « true », vide) → l'app d'hier à l'octet (banc ⑤ : `digzwLage.js`
 comparé à celui de 1ec2cda549 sur les mêmes entrées ; banc ⑦ : chaque fichier touché a le nombre de lignes de 1ec2cda549 et chaque ligne changée porte la clé ou sa valeur). Rien n'est écrit : après l'arrêt de la clé, rien ne reste.
 
-**Banc** : `src/modules/tagesbericht/__tests__/kein-falsches-gruen-1219.test.jsx` et `src/modules/zwillingRegler/__tests__/kein-falsches-gruen-zeitbefund-1219.test.jsx`, `src/modules/ln/__tests__/kein-falsches-gruen-erloes-1219.test.jsx` (UTC + Europe/Berlin).
+**Banc** : `src/modules/tagesbericht/__tests__/kein-falsches-gruen-1219.test.jsx` et `src/modules/zwillingRegler/__tests__/kein-falsches-gruen-zeitbefund-1219.test.jsx`, `src/modules/zwillingRegler/__tests__/kein-falsches-gruen-basis-km-1219.test.jsx`, `src/modules/ln/__tests__/kein-falsches-gruen-erloes-1219.test.jsx` (UTC + Europe/Berlin).
 
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucun écran de paie n'est touché.
