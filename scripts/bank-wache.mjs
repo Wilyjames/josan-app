@@ -69,6 +69,7 @@ export function istPglitePfad(p) {
   if (f.some((x) => PGLITE_PFAD.test(x))) return true;
   if (f.some((x) => LOHN.test(x))) return false;   // un nom « lohn » est refusé ailleurs, sans toucher au disque
   const abs = f[f.length - 1]; if (!path.isAbsolute(abs)) return false;
+  try { if (PGLITE_PFAD.test(fs.realpathSync.native(abs).split("\\").join("/"))) return true; } catch { /* absent : dossier parent ci-dessous */ }   // lien symbolique vers un FICHIER du paquet (parité garde-pglite-1219)
   const d = path.dirname(abs);
   if (!realDir.has(d)) { let r = d; try { r = fs.realpathSync.native(d); } catch { /* absent : forme brute */ } realDir.set(d, r.split("\\").join("/")); }
   return PGLITE_PFAD.test(`${realDir.get(d)}/${path.basename(abs)}`);

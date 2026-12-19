@@ -37,13 +37,16 @@ const PRAED = `const W = await import(${JSON.stringify("file://" + WACHE)}); con
 const namen = JSON.parse(process.argv[2]);
 process.stdout.write(JSON.stringify(namen.map((n) => ({ n, w: W.istGesperrt(n), setup: G.istPaie(n) || G.istPaieMigration(n) })) ) + "\\n");
 `;
+const LADER = `import(process.argv[2]).then(() => { process.stdout.write("GELADEN\\n"); },
+  (e) => { process.stderr.write("FEHLER " + e.code + " " + e.message + "\\n"); process.exit(e.code === "PGLITE" || e.code === "PAIE" ? 3 : 4); });
+`;
 const sonde = (op, p, env) => String(cp.spawnSync(NODE, [D["sonde.mjs"], op, p], { encoding: "utf8", ...(env ? { env } : {}) }).stdout).trim();
 const hier = async (code, p) => { try { await (0, eval)("(fs, P) => " + code)(fs, p); return "PASSE"; } catch (e) { return `CODE ${e.code}`; } };
 
 let F;
 beforeAll(() => {
   T = fs.mkdtempSync(path.join(os.tmpdir(), "bank-wache-revue-"));
-  schreiben("sonde.mjs", SONDE); schreiben("praed.mjs", PRAED); schreiben("neutral.txt", "n\n");
+  schreiben("sonde.mjs", SONDE); schreiben("praed.mjs", PRAED); schreiben("lader.mjs", LADER); schreiben("neutral.txt", "n\n");
   fs.mkdirSync(path.join(T, "neutraldir")); D.neutraldir = path.join(T, "neutraldir");
   F = {   // AUCUN de ces chemins n'existe
     bLohnC: path.join(T, "src/a/bLohnC.js"), gross: path.join(T, "x/LOHN/y.txt"), lohnsaetze: path.join(T, "lohnsaetze.json"),
@@ -97,7 +100,41 @@ describe("2. listage : REFUS d'un dossier « lohn » ou PGlite, jamais de filtre
   }
   it("un dossier NEUTRE se liste (aucun filtre ; il est vide ici)", async () => {
     expect(await hier("fs.readdirSync(P)", D.neutraldir)).toBe("PASSE");
-    expect(fs.readdirSync(T).sort()).toEqual(["neutral.txt", "neutraldir", "praed.mjs", "sonde.mjs"]);
+    expect(fs.readdirSync(T).filter((n) => n !== "lien-paquet.json").sort()).toEqual(["lader.mjs", "neutral.txt", "neutraldir", "praed.mjs", "sonde.mjs"]);
+  });
+});
+
+describe("4. parité avec la garde PGlite de garde-pglite-1219 (cc7d56f9be) : mêmes cas, dans un fils sous cette wache", () => {
+  const PAKET = "@electric-sql/pglite";
+  const kind = (args, cwd) => { const r = cp.spawnSync(NODE, args, { encoding: "utf8", cwd: cwd || process.cwd() }); return { rc: r.status, out: `${r.stdout}${r.stderr}` }; };
+  const REFUS = /garde : PGlite refusé \(n°46\)/;
+  it("spécifieurs : paquet, sous-chemins, MAJUSCULES → refusés à l'import ; voisins non pris", () => {
+    for (const s of [PAKET, `${PAKET}/template`, `${PAKET}/worker`, "@ELECTRIC-SQL/PGLITE"]) { const r = kind([D["lader.mjs"], s], T); expect(r.rc, s).toBe(3); expect(r.out, s).toMatch(REFUS); }
+    for (const s of ["@electric-sql/pglite-tools", "pglite", "@electric-sql/other"]) { const r = kind([D["lader.mjs"], s], T); expect(r.rc, s).toBe(4); expect(r.out, s).not.toMatch(REFUS); }
+  });
+  it("résolution SEULE : import.meta.resolve et require (cwd = dépôt) → refusés ; témoin vitest résolu", () => {
+    const res = kind(["--input-type=module", "-e", `import.meta.resolve(${JSON.stringify(PAKET)})`]); expect(res.rc).not.toBe(0); expect(res.out).toMatch(REFUS);
+    const req = kind(["-e", `require(${JSON.stringify(PAKET)})`]); expect(req.rc).not.toBe(0); expect(req.out).toMatch(REFUS);
+    const ok = kind(["--input-type=module", "-e", `if (!import.meta.resolve("vitest").startsWith("file:")) process.exit(3);`]); expect(ok.rc, ok.out).toBe(0);
+  });
+  it("chemins : réel, URL, file:// encodé %40, lien symbolique, relatif sous node_modules/@electric-sql, absent → refusés avant ouverture (pas ENOENT)", () => {
+    const echt = path.join(process.cwd(), "node_modules", PAKET, "package.json");
+    const lien = path.join(T, "lien-paquet.json"); fs.symlinkSync(echt, lien); D["lien-paquet.json"] = lien;
+    for (const code of [`require("node:fs").readFileSync(${JSON.stringify(echt)})`, `require("node:fs").openSync(${JSON.stringify(echt)}, "r")`,
+      `require("node:fs").readFileSync(new URL(${JSON.stringify("file://" + echt)}))`, `require("node:fs").readFileSync(${JSON.stringify("file://" + echt.replace("@electric-sql", "%40electric-sql"))})`,
+      `require("node:fs").readFileSync(${JSON.stringify(lien)})`, `require("node:fs").openSync(${JSON.stringify(lien)}, "r")`]) {
+      const r = kind(["-e", code]); expect(r.rc, code).not.toBe(0); expect(r.out, code).toMatch(REFUS); expect(r.out).not.toMatch(/ENOENT/);
+    }
+    const nmEs = path.join(process.cwd(), "node_modules", "@electric-sql");
+    for (const code of [`require("node:fs").readFileSync("pglite/package.json")`, `require("node:fs").openSync("./pglite/package.json", "r")`, `require("node:fs").readFileSync("pglite/absent-wache-fils.wasm")`]) {
+      const r = kind(["-e", code], nmEs); expect(r.rc, code).not.toBe(0); expect(r.out, code).toMatch(REFUS); expect(r.out).not.toMatch(/ENOENT/);
+    }
+  });
+  it("prédicat istPglitePfad : les formes de garde-pglite-1219 prises, « pglitex » non prise", () => {
+    const formen = [`/x/node_modules/${PAKET}/dist/postgres.wasm`, `node_modules/${PAKET}/package.json`, `file:///x/node_modules/${PAKET}/dist/index.js`,
+      `file:///x/node_modules/%40electric-sql/pglite/dist/postgres.data`, `C:\\x\\node_modules\\@electric-sql\\pglite\\a.wasm`, "/x/node_modules/@electric-sql/pglitex/a.js"];
+    const r = kind(["--input-type=module", "-e", `const W = await import(${JSON.stringify("file://" + WACHE)}); process.stdout.write(JSON.stringify(${JSON.stringify(formen)}.map((f) => W.istPglitePfad(f))));`]);
+    expect(JSON.parse(r.out)).toEqual([true, true, true, true, true, false]);
   });
 });
 
