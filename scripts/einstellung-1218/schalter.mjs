@@ -2,29 +2,46 @@
 // avec sa ligne app_config, sa valeur d'allumage lue dans le code, sa fiche, et une CLASSE. Lecture du dépôt seule.
 import fs from "node:fs";
 import path from "node:path";
-import { schluesselSammeln } from "../messung-schalter-manifest.mjs";
+import { istPaieWeg, migrationPaie, sicherLesen } from "./paie.mjs";   // C3 19.12 : garde de paie AVANT chaque lecture
 
 function dateien(dir, ok) {
   const out = [];
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
+    if (istPaieWeg(p)) continue;   // paie : jamais parcourue, jamais lue
     if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") out.push(...dateien(p, ok)); }
     else if (ok(e.name)) out.push(p);
   }
   return out;
 }
+// C3 19.12 : même méthode que schluesselSammeln (scripts/messung-schalter-manifest.mjs), mais gardée ici : ce dernier ne reconnaît
+// pas une migration dont le nom CONTIENT « lohn » (PAIE_PFAD ne voit que les noms qui commencent par lohn) et l'ouvrirait.
+const KEY = /^[a-z][a-z0-9_]*[:.][a-z0-9_.:]+$/;
+export function schluesselOhnePaie(w) {
+  const keys = new Set();
+  for (const f of dateien(path.join(w, "supabase/migrations"), (n) => n.endsWith(".sql") && !migrationPaie(n))) {
+    const s = sicherLesen(fs, f, w);
+    for (const m of s.matchAll(/value\s*->>\s*'([^']+)'/g)) if (KEY.test(m[1])) keys.add(m[1]);
+  }
+  for (const f of dateien(path.join(w, "src"), (n) => /\.(js|jsx|mjs)$/.test(n) && !/\.test\./.test(n))) {
+    const s = sicherLesen(fs, f, w);
+    for (const m of s.matchAll(/schalterAn\w*\(\s*["']([^"']+)["']\s*\)/g)) if (KEY.test(m[1])) keys.add(m[1]);
+    for (const m of s.matchAll(/[A-Z0-9_]*SCHALTER[A-Z0-9_]*\s*=\s*["']([^"']+)["']/g)) if (KEY.test(m[1])) keys.add(m[1]);
+  }
+  return [...keys].sort();
+}
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 export function schalterInventar(w) {
-  const keys = schluesselSammeln(w);
-  const mig = dateien(path.join(w, "supabase/migrations"), (n) => n.endsWith(".sql")).sort()
-    .map((f) => ({ f: path.relative(w, f), s: fs.readFileSync(f, "utf8") }));
+  const keys = schluesselOhnePaie(w);
+  const mig = dateien(path.join(w, "supabase/migrations"), (n) => n.endsWith(".sql") && !migrationPaie(n)).sort()   // *lohn* exclues par le NOM
+    .map((f) => ({ f: path.relative(w, f), s: sicherLesen(fs, f, w) }));
   const src = dateien(path.join(w, "src"), (n) => /\.(js|jsx|mjs)$/.test(n) && !/\.test\./.test(n))
-    .map((f) => ({ f: path.relative(w, f), s: fs.readFileSync(f, "utf8") }));
+    .map((f) => ({ f: path.relative(w, f), s: sicherLesen(fs, f, w) }));
   const fdir = path.join(w, "docs/schalter");
-  const fiches = fs.readdirSync(fdir).filter((n) => n.endsWith(".md")).map((n) => ({ n, s: fs.readFileSync(path.join(fdir, n), "utf8") }));
+  const fiches = fs.readdirSync(fdir).filter((n) => n.endsWith(".md") && !istPaieWeg(path.join(fdir, n))).map((n) => ({ n, s: sicherLesen(fs, path.join(fdir, n), w) }));
   const nachName = new Map(fiches.map((f) => [f.n, f]));
-  const cible = JSON.parse(fs.readFileSync(path.join(fdir, "ETAT-CIBLE.json"), "utf8")).eintraege;
+  const cible = JSON.parse(sicherLesen(fs, path.join(fdir, "ETAT-CIBLE.json"), w)).eintraege;
   const cibleVon = new Map(cible.filter((e) => e.quelle === "read_from").map((e) => [e.cle, e]));
   const keySet = new Set(keys);
   // Index en UNE passe (1 600 migrations) : clé → { valeurs comparées, lignes app_config, migrations }.

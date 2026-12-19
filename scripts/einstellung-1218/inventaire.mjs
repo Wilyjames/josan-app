@@ -15,6 +15,7 @@ import path from "node:path";
 import process from "node:process";
 import { execFileSync } from "node:child_process";
 import { schalterInventar } from "./schalter.mjs";
+import { istPaieWeg, migrationPaie, sicherLesen } from "./paie.mjs";   // C3 19.12 : garde de paie AVANT chaque lecture
 import { SIGNALE, SIGNALE_V2_SCHALTER, TROUS_SCHALTER, BUERO, PAIE_UNVERAENDERT } from "../../src/modules/signale1216/signalPlan.js";
 
 const W = process.cwd();
@@ -26,7 +27,7 @@ const ZIEL_JSON = path.join(AUS, "einstellung-1218.json");
 // ---- état lu (facultatif) ---------------------------------------------------------------------------------------------------
 function istLesen(f) {
   if (!f) return null;
-  const roh = fs.readFileSync(f, "utf8").trim();
+  const roh = sicherLesen(fs, f, W).trim();
   // qfull rend la valeur seule, ou une ligne { ist: … }, ou un tableau de lignes
   let j = JSON.parse(roh.slice(roh.indexOf(roh.match(/[[{]/)[0])));
   if (Array.isArray(j)) j = j[0];
@@ -39,8 +40,8 @@ function dossierLesen(d, ort, am) {
   if (!d) return null;
   const f = (n) => path.join(d, `${n}-${ort}.json`);
   if (!fs.existsSync(f("read_from"))) return null;
-  let rf = JSON.parse(fs.readFileSync(f("read_from"), "utf8")); if (Array.isArray(rf)) rf = rf[0]; if (rf && rf.value) rf = rf.value;
-  const ac = fs.existsSync(f("app_config-keys")) ? JSON.parse(fs.readFileSync(f("app_config-keys"), "utf8")).map((x) => ({ key: x.key, typ: null, taille: x.len, wert: null })) : null;
+  let rf = JSON.parse(sicherLesen(fs, f("read_from"), W)); if (Array.isArray(rf)) rf = rf[0]; if (rf && rf.value) rf = rf.value;
+  const ac = fs.existsSync(f("app_config-keys")) ? JSON.parse(sicherLesen(fs, f("app_config-keys"), W)).map((x) => ({ key: x.key, typ: null, taille: x.len, wert: null })) : null;
   return { gelesen_am: am, read_from: rf, ...(ac ? { app_config: ac } : {}) };
 }
 const DOSSIER = arg("--dossier-ist", fs.existsSync(path.join(W, "docs/plan-1217/einstellung/read_from-prod.json")) ? path.join(W, "docs/plan-1217/einstellung") : null);
@@ -48,7 +49,7 @@ const DOSSIER_AM = arg("--dossier-am", "18.12 21:17 (coordination, docs/plan-121
 const istStandard = (o) => { const f = path.join(W, `docs/plan-1217/einstellung/ist-${o}.json`); return fs.existsSync(f) ? f : null; };
 const IST = { prod: istLesen(arg("--ist-prod", istStandard("prod"))) || dossierLesen(DOSSIER, "prod", DOSSIER_AM), staging: istLesen(arg("--ist-staging", istStandard("staging"))) || dossierLesen(DOSSIER, "staging", DOSSIER_AM) };
 // le cliché V2 du 18.12 15:40 (lu par la coordination, clés citées par src/modules/v2 seulement)
-const SCHNAPP = (() => { try { return JSON.parse(fs.readFileSync(path.join(W, "docs/v2-1216/registre/read_from.json"), "utf8")); } catch { return null; } })();
+const SCHNAPP = (() => { try { return JSON.parse(sicherLesen(fs, path.join(W, "docs/v2-1216/registre/read_from.json"), W)); } catch { return null; } })();
 function istWert(ort, k) {
   const ist = IST[ort];
   if (ist && ist.read_from) return { wert: Object.prototype.hasOwnProperty.call(ist.read_from, k) ? ist.read_from[k] : null, quelle: `lecture ${ist.gelesen_am || ""}`.trim() };
@@ -74,16 +75,12 @@ const RE_PROJ = /^(projekte|projektierung|rechnung)[:.]|projekt(?!ion)|angebot|_
 const PAIE_DATEI = /^src\/(modules\/lohn\/|lib\/lohn|lib\/woche\.js$|lib\/vertretungQuelle\.js$|lib\/lohnPruefung\.js$|modules\/abwesenheit\/components\/AbwesenheitenView\.jsx$)/;
 // code complet seulement dans une pose plus tardive (dit par la coordination, 18.12 20:40Z) : la clé attend cette pose
 const SPAETER = { "vernetzung:pont_1218": "pose m (lot 57-59 de B, 0a800931b5) : en k et l seul le pont existe, ses émetteurs (planSenden, unterkunft) arrivent avec m" };
-// recherche mécanique (aucun contenu affiché) : un fichier de paie qui cite la clé ou importe un module qui la lit
-const PAIE_TEXTE = (() => { const out = []; const geh = (d) => { for (const x of fs.readdirSync(d, { withFileTypes: true })) { const q = path.join(d, x.name);
-  if (x.isDirectory()) { if (x.name !== "__tests__" && x.name !== "node_modules") geh(q); } else if (/\.(js|jsx|mjs)$/.test(x.name) && !/\.test\./.test(x.name) && PAIE_DATEI.test(path.relative(W, q))) out.push({ f: path.relative(W, q), t: fs.readFileSync(q, "utf8") }); } };
-  geh(path.join(W, "src")); return out; })();
+// C3 19.12 : la paie n'est plus lue. Les clés qu'un chemin de paie lit (relevé du 18.12, avant la règle) sont FIGÉES dans
+// paie-leser-1218.json ; une clé nouvelle qu'un fichier de paie lirait n'est pas détectable sans lire la paie : NON PROUVÉ,
+// elle reste couverte par RE_PAIE (nom) et par la fiche. Aucun fichier de paie n'est parcouru ni ouvert.
+const PAIE_LESER = new Set(JSON.parse(sicherLesen(fs, path.join(W, "scripts/einstellung-1218/paie-leser-1218.json"), W)).cles);
 function paieLeser(e) {
-  for (const p of PAIE_TEXTE) {
-    if (p.t.includes(`"${e.k}"`) || p.t.includes(`'${e.k}'`)) return p.f;
-    for (const c of e.clientAlle || []) { const b = path.basename(c).replace(/\.(js|jsx|mjs)$/, ""); if (new RegExp(`from\\s+["'][^"']*\\/${b}(\\.jsx?|\\.mjs)?["']`).test(p.t)) return `${p.f} (importe ${c})`; }
-  }
-  return null;
+  return PAIE_LESER.has(e.k) ? "un chemin de paie (relevé figé du 18.12, scripts/einstellung-1218/paie-leser-1218.json)" : null;
 }
 // décisions de la coordination (18.12) : la clé n'entre dans aucun lot
 const ENTSCHIEDEN = { "d8:arbzg_zeilen": "coordination 20:44Z : non appliquée (aucun effet tant que planung:arbzg_streng = aus ; proche de la paie)" };
@@ -106,7 +103,7 @@ function lokal(e) {
   if (e.migrations.length) return false;
   const ek = e.k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   for (const f of e.client) {
-    const t = fs.readFileSync(path.join(W, f), "utf8");
+    const t = sicherLesen(fs, path.join(W, f), W);
     const konst = [...t.matchAll(new RegExp(`(\\w+)\\s*=\\s*["']${ek}["']`, "g"))].map((m) => m[1]);
     const namen = [`["']${ek}["']`, ...konst.map((c) => `\\b${c}\\b`)];
     const ls = namen.some((n) => new RegExp(`(localStorage|sessionStorage|\\bls)\\.(getItem|get|setItem|removeItem)\\(\\s*${n}`).test(t));
@@ -164,7 +161,7 @@ const keySet = roh.length ? roh[0].keySet : new Set();
 // une clé est « dans la pose » si chaque fichier qui la lit y est ET, s'il a changé depuis, y cite déjà la clé
 const GEAENDERT = (() => { try { return new Set(execFileSync("git", ["diff", "--name-only", PROD_REF, "HEAD"], { encoding: "utf8", maxBuffer: 1 << 26 }).split("\n")); } catch { return new Set(); } })();
 const prodText = new Map();
-function inhaltProd(d) { if (!prodText.has(d)) { try { prodText.set(d, execFileSync("git", ["show", `${PROD_REF}:${d}`], { encoding: "utf8", maxBuffer: 1 << 26 })); } catch { prodText.set(d, ""); } } return prodText.get(d); }
+function inhaltProd(d) { if (istPaieWeg(d)) return ""; if (!prodText.has(d)) { try { prodText.set(d, execFileSync("git", ["show", `${PROD_REF}:${d}`], { encoding: "utf8", maxBuffer: 1 << 26 })); } catch { prodText.set(d, ""); } } return prodText.get(d); }
 function inPose(dateien, baumX, k) {
   if (!baumX) return null;
   if (!dateien.every((d) => baumX.dateien.has(d))) return false;
@@ -216,7 +213,7 @@ const schalter = roh.map((e) => {
 });
 
 // ---- partie 1b : portes d'architecture hors read_from (ETAT-CIBLE.json) -------------------------------------------------
-const CIBLE = JSON.parse(fs.readFileSync(path.join(W, "docs/schalter/ETAT-CIBLE.json"), "utf8")).eintraege.filter((x) => x.quelle !== "read_from");
+const CIBLE = JSON.parse(sicherLesen(fs, path.join(W, "docs/schalter/ETAT-CIBLE.json"), W)).eintraege.filter((x) => x.quelle !== "read_from");
 const portes = CIBLE.map((x) => {
   const c15 = x.quelle === "c15";
   const ist = (ort) => { const i = IST[ort]; if (c15 && i && i.c15) return x.cle in i.c15 ? (i.c15[x.cle] ? "scharf" : "nicht scharf") : "absente"; return `voulu ${JSON.stringify(x[ort])} (ETAT-CIBLE, non lu)`; };
@@ -279,13 +276,13 @@ const mindest = { prod: MINDEST_PROD_1218, staging: IST.staging && IST.staging.m
 
 // ---- partie 3 : les signaux V2 ----------------------------------------------------------------------------------------------
 const schalterVon = new Map(schalter.map((s) => [s.cle, s]));
-const migAlle = fs.readdirSync(path.join(W, "supabase/migrations")).filter((n) => n.endsWith(".sql")).sort();
+const migAlle = fs.readdirSync(path.join(W, "supabase/migrations")).filter((n) => n.endsWith(".sql") && !migrationPaie(n)).sort();   // *lohn* exclues par le NOM, avant toute lecture
 const jobSchluessel = new Map();
 function schluesselFuerJob(job) {
   if (jobSchluessel.has(job)) return jobSchluessel.get(job);
   const ks = new Set();
   for (const n of migAlle) {
-    const s = fs.readFileSync(path.join(W, "supabase/migrations", n), "utf8");
+    const s = sicherLesen(fs, path.join(W, "supabase/migrations", n), W);
     if (!s.includes(`'${job}'`) || !/cron\.schedule/.test(s)) continue;
     for (const m of s.matchAll(/->>\s*'([^']+)'/g)) if (keySet.has(m[1])) ks.add(m[1]);
   }
@@ -293,7 +290,7 @@ function schluesselFuerJob(job) {
 }
 // fusions de tâches cron (signale_v2_cron_fusion) : ancien job → nouveau
 const FUSION = new Map();
-for (const n of migAlle) { const t = fs.readFileSync(path.join(W, "supabase/migrations", n), "utf8"); if (!t.includes("signale_v2_cron_fusion")) continue;
+for (const n of migAlle) { const t = sicherLesen(fs, path.join(W, "supabase/migrations", n), W); if (!t.includes("signale_v2_cron_fusion")) continue;
   for (const m of t.matchAll(/\(\s*'([a-z0-9-]+)'\s*,\s*'[^']*'\s*,\s*array\[([^\]]*)\]/g)) for (const a of m[2].matchAll(/'([a-z0-9-]+)'/g)) FUSION.set(a[1], m[1]); }
 // émetteurs portés par un autre job (enquête V2-TERRAIN, docs/plan-1217/v2-cron/enquete-5-emetteurs.md, f369f75d4e)
 const TRAEGER_JOB = { "erinnerungen-verarbeiten": "waechter-uhr", "dokumente-ablauf": "waechter-uhr", "l7-aufgabe-eskalation": "waechter-uhr",
@@ -430,8 +427,8 @@ json.lots = Object.fromEntries(Object.entries(LOTE).map(([n, [t, z]]) => [n, { t
 const neuJson = `${JSON.stringify(json, null, 1)}\n`;
 const neuMd = md();
 if (process.argv.includes("--check")) {
-  const alt = [ZIEL_JSON, ZIEL_MD].map((f) => (fs.existsSync(f) ? fs.readFileSync(f, "utf8") : ""));
-  const lotAlt = Object.entries(lotDateien).some(([n, t]) => !fs.existsSync(path.join(LOT_DIR, n)) || fs.readFileSync(path.join(LOT_DIR, n), "utf8") !== t);
+  const alt = [ZIEL_JSON, ZIEL_MD].map((f) => (fs.existsSync(f) ? sicherLesen(fs, f, W) : ""));
+  const lotAlt = Object.entries(lotDateien).some(([n, t]) => !fs.existsSync(path.join(LOT_DIR, n)) || sicherLesen(fs, path.join(LOT_DIR, n), W) !== t);
   if (alt[0] !== neuJson || alt[1] !== neuMd || lotAlt) { console.error("EINSTELLUNG-1218 pas à jour : node scripts/einstellung-1218/inventaire.mjs"); process.exit(1); }
   console.log("EINSTELLUNG-1218 à jour");
 } else {
