@@ -16,6 +16,11 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { describe, it, expect, afterEach, vi } from "vitest";
+// I164g (COORD 09:37Z, méthode repli-22) : trois modules de paie remplacés PAR NOM (jamais ouverts, jamais lus) — la chaîne
+// rechteKatalog/backendFlag les tirait au chargement et le surveillant refusait le banc (lohnKontoProfile.js).
+vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: () => [], istLohnRecht: () => false }));
+vi.mock("../../lib/lohnEntscheide1111.js", () => ({ LOHN_ENTSCHEIDE_SCHALTER: "banc:lohn_entscheide_bouchon", lohnEntscheidAn: () => false, lohnEntscheidSetzen: () => {}, lohnEntscheideQuelle: () => {} }));
+vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));
 import { PAIE_NAME } from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -251,7 +256,10 @@ describe("③ Krise1640 (krise_voll / krise_finition) et TrancheVergleich (vergl
 describe("④ concept:v2_zwilling_echt_1218 : Büro et Strategie réels — inatteignables dès que echte_daten est AN (constat)", () => {
   const z = () => QUELLE.get("src/modules/v2/ansicht/zwilling/V2Zwilling.jsx") || "";
   it("BueroEcht / StrategieEcht ne sont rendus que par Antwort, Antwort seulement par SzenarienInhalt, derrière kopieGesperrt()", () => {
-    expect([...QUELLE].filter(([, t]) => /<BueroEcht\b|<StrategieEcht\b/.test(t)).map(([f]) => f)).toEqual(["src/modules/v2/ansicht/zwilling/V2Zwilling.jsx"]);
+    // I167b · C2-ZWILLING-ECHT-ZUGANG : le relais echtZugang.jsx rend BueroEcht derrière SA clé fix:v2_zwilling_echt_zugang_1219 (AUS ici)
+    const ZUGANG = "src/modules/v2/ansicht/zwilling/echtZugang.jsx";
+    expect([...QUELLE].filter(([, t]) => /<BueroEcht\b|<StrategieEcht\b/.test(t)).map(([f]) => f).sort()).toEqual(["src/modules/v2/ansicht/zwilling/V2Zwilling.jsx", ...(QUELLE.has(ZUGANG) ? [ZUGANG] : [])].sort());
+    if (QUELLE.has(ZUGANG)) expect(QUELLE.get(ZUGANG)).toMatch(/if \(!echtZugangOffen\(\)\) return el;/);
     const antwort = z().slice(z().indexOf("function Antwort("), z().indexOf("function SzenarienInhalt"));
     expect(antwort).toMatch(/f\.id === "buero" && v2ZwillingEchtAn\(\)\) return <BueroEcht \/>/);
     expect(antwort).toMatch(/f\.id === "strategie" && v2ZwillingEchtAn\(\)\) return <StrategieEcht \/>/);
