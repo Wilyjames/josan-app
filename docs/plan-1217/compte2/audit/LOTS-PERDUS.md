@@ -228,3 +228,36 @@ Avec LISEZ-MOI.md : sql-correctifs 9e19230f4c (remplace 1ed5362366, classe c), m
 | 224 | C2-PROD-L-CHAINE (I50) | c2-prod-l-chaine-1219 @ f6f35ce866 | b | rapport PROD-L-CHAINE.md (pas de LISEZ-MOI) |
 | 225 | C2-PREUVES-LIGNES (I53) PRÊT 2 | c2-preuves-lignes-1219 @ 7e1f4c007c | a (en cours) | seulement dans preuves-lignes — pas encore dans une tête de pose/intégration |
 | 226 | C2-GARDE-HOTES (I57) PRÊT 2 | c2-garde-hotes-1219 @ 86f64c17fd | a (en cours) | seulement dans garde-hotes — pas encore dans une tête de pose/intégration |
+
+## PRÊT 2 — rapports d-R recopiés et ligne Profil de zwilling-echt-1218
+
+### Rapports recopiés à l'identique (sha256 vérifié contre `git show <sha>:<chemin>`)
+
+| sha source | fichier (chemin d’origine conservé) | sha256 (16 premiers) · vérif |
+|---|---|---|
+| 5bc46b40ed | docs/plan-1217/audit/RELECTURE-C1-POSE-L.md | ca8a320ba6a43a2b OK |
+| 339e7515dd | docs/plan-1217/audit/RELECTURE-C1-POSE-M.md | 1eaad806ca4ac2dd OK |
+| 92e63d7935 | docs/plan-1217/audit/RELECTURE-MIGRATIONS-M.md | 60866947c1ddf66f OK |
+| 0697a99276 | docs/plan-1217/audit/RELECTURE-POSE-N.md | 7b9a26dd255e37ce OK |
+| 62c3588f92 | docs/plan-1217/audit/AUDIT-403.md | de97d49857ff90f3 OK |
+| a1276853ce | docs/plan-1217/audit/ALLUMAGE-ORDRE.md | 6ea6b35f85179b0d OK |
+| bc79c01fcf | docs/plan-1217/audit/ZWEI-TABS-C1.md | ef3c38883465f254 OK |
+| a6fad1bff8 | docs/plan-1217/audit/SICHT-MA-PLANSPIEL.md | 94975fb7a6f84db1 OK |
+| becdfdeb28 | docs/plan-1217/audit/RECETTE-POSE-N-ESSAI.md | 4a07cffa52afabcf OK |
+| a585afb311 | docs/plan-1217/audit/LANGSAM-C1.md | 80c5d2683d510930 OK |
+| f43681aa06 | docs/plan-1217/audit/RELECTURE-POSE-M-FINAL.md | 0ee2f8c5d8acad03 OK |
+| 4131c4860a | docs/plan-1217/audit/ALLUMAGE-ORDRE.md | 6ea6b35f85179b0d OK |
+| 4131c4860a | docs/plan-1217/compte2/ALLUMAGE-POSE-N-C2.md | ffb2aa2ae04c2607 OK |
+
+Lots : F39 5bc46b40ed · F40 339e7515dd · F45 92e63d7935 · F49 0697a99276 · F46 62c3588f92 · F47 a1276853ce · F48 bc79c01fcf · F52 a6fad1bff8 · I23 becdfdeb28 · F42 a585afb311 · F51 f43681aa06 · I39 4131c4860a (la tête de chaque branche = sha du PRÊT).
+ALLUMAGE-ORDRE.md : F47 et I39 portent le même fichier, identique à l'octet (même sha256). I39 contient F47 : une seule copie.
+Le rapport propre à I39 est `docs/plan-1217/compte2/ALLUMAGE-POSE-N-C2.md`. Je l'ai gardé à son chemin d'origine plutôt que de le déplacer sous audit/, pour que le nom et le chemin cités ailleurs restent justes.
+Seuls les rapports sont recopiés : les bancs restent sur leurs branches.
+
+### zwilling-echt-1218 : la ligne Profil vient du COMPTE 1
+
+- Ligne introduite par d07f096c67 (auteur REPRISE, 2026-12-18 22:11 +0100, « P Büro/Strategie B2+B3 », lot P du compte 1) : `**Profil** : Büro = bureau seulement (…)`.
+- Elle est **déjà corrigée par le compte 1** dans d3716ab3db (« pose m : lignes « **Profil** : » des fiches V2 (registre-recette-1218 8/8) ») : `**Profil** : nur Büro-Profile (`zwilling_buero_garde`, sonst 42501); die Kontonamen sieht jedes Büro-Profil.` Cette version est présente dans pose-1218-m, pose-1218-n-essai et c2-essai-n-plus.
+- c2-integration a l'ancienne ligne, parce que sa dernière base pose m est f2434b4a77, d'avant d3716ab3db.
+- Essai à blanc, rien commité ni poussé : reprise/c2-reprise-profil-double-1219 + le seul hunk zwilling-echt de d3716ab3db → registre-recette-1218 **8/8 en UTC et en Berlin**, grep vide. Le cherry-pick complet de d3716ab3db, lui, entre en conflit sur 8 fiches absentes de c2-integration.
+- **BESOIN COMPTE 1** : aucun travail nouveau. Ton correctif d3716ab3db existe ; c2-integration l'aura en refusionnant pose m. Sinon, la COORDINATION 2 peut prendre ce seul hunk d'une ligne : une fiche du compte 1, donc avec ton accord.
