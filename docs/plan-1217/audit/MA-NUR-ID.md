@@ -7,7 +7,9 @@ l'omettre) était attribuée au MA par homonymie. Correctif : clé `fix:ma_nur_i
 Règle de paie : `src/lib/woche.js` (nextShifts, weekEinsaetze) et `src/lib/lohn.js` (importé par einsatzsteuerung/meineSchicht.js,
 `maByName`) ne sont pas ouverts ; la correspondance au nom qui s'y fait est corrigée côté lecteur. Écart à signaler : deux commandes
 `grep` lancées pendant l'inventaire ont parcouru `src/lib/woche.js` (l'une vers /dev/null ; l'autre, sur `src/`, a affiché deux
-lignes de woche.js : la signature `einsaetzeImZeitraum(data,name,von,bis)` et un commentaire). Rien n'a été modifié.
+lignes de woche.js : la signature `einsaetzeImZeitraum(data,name,von,bis)` et un commentaire). Rien n'a été modifié. Troisième écart : un `grep -l` sur la liste des bancs voisins a parcouru
+`src/modules/lohn/__tests__/m3-lohn-audit-fix-1208-an-paie.test.js` (seuls des noms de fichiers ont été affichés). Ce banc de
+paie est rouge sur la base f083af401d comme sur la tête (1 échec sur 7, UTC et Berlin) : rouge antérieur, non ouvert.
 
 ## 1. Inventaire
 
@@ -24,6 +26,8 @@ lignes de woche.js : la signature `einsaetzeImZeitraum(data,name,von,bis)` et un
 | 8b | `src/modules/zwillingMa/quellen.js` l. 155/162/179/220 (avant : `istPerson`, kette.js l. 97) | Schichten, Zeiten ohne Ist, Anträge, Material-Verluste : repli au nom sans maId | **bande Zwilling MA raccord7 (AN en prod)**, Mein Zwilling | libre (kette.js : interdite, non touchée) | **corrigé** (`ichVon`) |
 | 8c | `src/modules/zwillingMa/quellen.js` l. 27-28 → `material/logic.js` `meinMaterialOhneUnterwegs`, `ma-design/kopfLogik.js` `offeneUebergaben` | Material au nom + maId | bande Zwilling MA | interdite (material, ma-design) | inventaire seul (non audité au-delà de l'appel) |
 | 8d | `src/modules/zwillingRegler/etape5/ImpaktVorschau.jsx` l. 192 → `raccord7/stimme.js` `einsaetzeImZeitraum` l. 176 | repli au nom | Impakt d'un Antrag (bureau) | libre | inventaire seul (bureau) |
+| 8e | `src/modules/zwillingMa/quellen.js` l. 168 `best.faellige/geaenderte/abgelehnte` (useBestaetigung, au nom) | tiroir raccord7 « Du bist dran · zu bestätigen » de l'homonyme | bande Zwilling MA (AN en prod) | libre | **corrigé** (retour I156) |
+| 8f | `src/modules/maHeute/components/DeinStand.jsx` l. 127 `fgDerSchicht` (maHeute/logic.js : id OU nom), l. 131 `meinFahrzeug`, l. 136 `maUnterkunftAm(…, name)` | FG, véhicule, Unterkunft de l'homonyme | Dein Stand (MA) | libre | **corrigé** (retour I156) |
 | 9 | `src/modules/einsatzsteuerung/meineSchicht.js` `istMeineSchicht` | repli au nom quand la case n'a pas de maId | MaPlan, homonymRestMaId | **interdite** (einsatzsteuerung) | patch `besoins/I157/01`, prouvé |
 | 10 | `src/modules/bestaetigung/logic.js` l. 445 `alleSchichtenVon` | `!e.maId` laisse passer la case de l'homonyme dans « Ganze Woche » | confirmation MA (planTor l. 128/155, befehle l. 272, V2 MaEcht) | **interdite** (bestaetigung) | patch `besoins/I157/02`, prouvé |
 | 11 | `src/lib/planung/bestaetigteSchichtSchutz.js` `istPerson` l. 300 (appels l. 311, 429-430) | repli au nom | garde d'écriture du bureau | libre | inventaire seul : n'attribue rien à l'écran du MA |
@@ -40,7 +44,7 @@ Une case ou une donnée n'est au MA que si son maId est présent ET égal à cel
 rien ne lui est attribué (l'assistant le dit : « Ich weiß nicht, welche Mitarbeiter-Akte zu dir gehört. »). Bureau : inchangé.
 
 ## 3. Bancs
-`src/__tests__/c2-ma-nur-id-1219/ma-nur-id-1219.test.js` (9) — 2 MA « Anna Selbst », case de l'homonyme sans maId :
+`src/__tests__/c2-ma-nur-id-1219/ma-nur-id-1219.test.js` (10) — 2 MA « Anna Selbst », case de l'homonyme sans maId :
 AUS = l'ancien comportement en toutes lettres (« Gleis Zweitanna » chez le MA) ; AN = jamais ; chefin / einsatzleiter /
 teamleiter : AN = AUS à l'octet. Preuve AUS : la partie AUS passe telle quelle sur f083af401d (worktree). Mutation
 (`nurMitId = () => true`) : 5 rouges ; mutation de `ichVon` (quellen.js) : 1 rouge. `assistent-ma-1219.test.js` (I151c) : la limite mesurée gagne son cas AN.

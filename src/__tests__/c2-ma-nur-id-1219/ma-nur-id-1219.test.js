@@ -11,7 +11,7 @@ import { describe, it, expect, afterAll } from "vitest";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { wissenStellen } from "../../lib/assistent/wissen/stellen.js";
 import { MA_NUR_ID_SCHALTER, maNurIdAn, nurMitId, nurMeine } from "../../lib/maNurId1219.js";
-import { heuteSchichten, ohneHomonymSchichten } from "../../modules/maHeute/logic.js";
+import { heuteSchichten, ohneHomonymSchichten, fgDerSchicht } from "../../modules/maHeute/logic.js";
 import { naechsteSchichtenVon } from "../../lib/homonymRestMaId.js";
 import { ichVon } from "../../modules/zwillingMa/quellen.js";
 
@@ -136,6 +136,21 @@ describe("I157 · bande Zwilling MA (raccord7, zwillingMa/quellen.js) — Schich
   });
 });
 const weekCells = () => [{ maId: SELBST.id, name: SELBST.name }, { maId: "", name: HOMONYM.name }];
+
+describe("I157 · Fahrgemeinschaft de Dein Stand (fgDerSchicht, retour I156)", () => {
+  it("AUS : la FG de l'homonyme (passager sans maId, conduite par Bruno) est « la mienne » au nom ; AN : non ; la mienne par id : oui", () => {
+    const fg = [{ datum: "2026-12-17", status: "Bestätigt", baustelle: "Baustelle Ost", fahrer: { name: "Bruno Fremd", maId: "ma-fremd-77" },
+      mitfahrer: [{ name: HOMONYM.name }] }];
+    const arg = { maId: SELBST.id, name: SELBST.name, datum: "2026-12-17", baustelle: "Baustelle Ost" };
+    setzen(AUS);
+    expect(fgDerSchicht(fg, arg) && fgDerSchicht(fg, arg).fg.fahrer.name).toBe("Bruno Fremd");
+    setzen(AN);
+    expect(fgDerSchicht(fg, arg)).toBe(null);
+    const meine = [{ ...fg[0], mitfahrer: [{ name: SELBST.name, maId: SELBST.id }] }];
+    expect(fgDerSchicht(meine, arg) && fgDerSchicht(meine, arg).binFahrer).toBe(false);
+    expect(fgDerSchicht(meine, { ...arg, maId: "" })).toBe(null);
+  });
+});
 
 describe("I157 · la clé elle-même", () => {
   it("AUS par défaut ; nurMeine rend la même référence sous AUS", () => {
