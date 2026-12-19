@@ -44,3 +44,4 @@ Règle : chaque correction derrière une clé AUS (AUS = octet), un banc sur le 
 | A38 | PLANSPIEL-3 01:09 | rouges de base e1a1bffb40 : pilot-173-174 2/17 (fiches concept-v2-* ↔ plan ; signal d arrêt BESOIN COMPTE 1) + fuhrpark/diag-1119-fuhrpark-pdf (ROUGES 403) | B diag / ROUGES | donné |
 | A39 | TERRAIN 01:28 | Planspiel innen.js:217 : droit aux noms `namen: PLANSPIEL_PROFILE.includes(profil)` (liste à la main schalter.js:10) → doit venir de role_permissions (même résultat attendu : les 15 BUERO), clé AUS | QUELLEN (AVANT A16) | donné 01:18 |
 | A40 | TERRAIN 01:28 | la Liste (planspiel:liste_1218) n'est montée nulle part ; listeSchichtSetzen sans appelant → c'est H6 de P | P (H6) | en file chez P |
+| A41 | PLANSPIEL-3 01:18 | REGLER_SICHT liste en dur dans lib/fixProfileSicht1216.js (+ PILOT_SICHT sur le chemin AUS, inchangeable sans casser AUS=octet) → classer dans rollen-inventar ou passer par role_permissions sous clé | QUELLEN (après A39) | donné 01:19 |
