@@ -90,8 +90,8 @@ const LECTEUR = {
   "fix:sicht_reel_leser_1219": "ansicht/zwilling/reel.js",   // I160b : clé c2 neuve (cfd55347d0, renvoi C1 P-61), fiche fix-sicht-reel-leser-1219.md
   "ma:sicht_nur_ich_1219": "../maHeute/nurIch1219.js",   // I154d : clé c2 de la tête (I156, COMPTE2, fiche ma-sicht-nur-ich-1219.md) ; lecteur HORS v2
   "fix:v2_sans_kopie_1219": "ansicht/ohnekopie/schalter.js",   // I159 (C2-SANS-KOPIE) : clé c2, fiche c2
-  "concept:v2_rechnungen_echt_1219": "gedaechtnis/lesen/rechnungenEcht.js",   // I161 (R25) : lecteur réel des factures
-  "concept:v2_tausch_echt_1219": "ausfuehrung/lesen/tauschEcht.js",   // I161d (R57) : lecteur réel des échanges acceptés
+  "concept:v2_rechnungen_echt_1219": "ansicht/rechnungen/rechnungenEcht.js",   // I161 (R25) : lecteur réel des factures
+  "concept:v2_tausch_echt_1219": "ansicht/tausch/tauschEcht.js",   // I161d (R57) : lecteur réel des échanges acceptés
   "fix:assistent_ma_abwesend_1219": "../../lib/assistent/wissen/gruppe-betrieb.js",   // I150e/01 (BESOIN c2 posé par REPRISE d95023367a) ; lecteur HORS v2
 };
 const CLES = Object.keys(LECTEUR);

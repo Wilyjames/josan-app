@@ -1,6 +1,6 @@
 // ============================================================
 //  V2 · ANSICHT · tausch/TauschEcht.jsx (compte 2, I161d, R57) — ce que montre le lecteur réel des échanges
-//  (ausfuehrung/lesen/tauschEcht.js) : par échange accepté, le jour et le statut ; jamais un nom ni un motif.
+//  (ansicht/tausch/tauschEcht.js) : par échange accepté, le jour et le statut ; jamais un nom ni un motif.
 //  Source non lue → « Tausch: nicht gelesen » ; jamais la Kopie. Clé concept:v2_tausch_echt_1219 (AUS) : `r.aus` → rien rendu.
 //  Monté par aucun hôte (pose = choix du compte 1) : app identique à l'octet.
 // ============================================================

@@ -1,7 +1,7 @@
 // ============================================================
 //  C2-I161d — R57 §18.4 « Échange accepté, encore absent du plan » sur les VRAIES demandes : celles que l'app dépose dans
 //  appStand (`antraege` = state:sonstige_antraege, anschluss/appStand.js appStandMelden), lues par le lecteur neuf
-//  ausfuehrung/lesen/tauschEcht.js (clé concept:v2_tausch_echt_1219 AUS, fiche docs/schalter/concept-v2-tausch-echt-1219.md).
+//  ansicht/tausch/tauschEcht.js (clé concept:v2_tausch_echt_1219 AUS, fiche docs/schalter/concept-v2-tausch-echt-1219.md).
 //  Demandes INVENTÉES au format de l'app (typ, status d'antraege/logic.js:82, schichtRef, grund, name, zielMitarbeiterId).
 //  Scènes : ECHT, FEHLT (appStand sans antraege → « nicht gelesen », 0 [data-v2-kopie]), KOPIE forcée (echte_daten absente →
 //  rien lu, contrôle rouge), AUS (rien lu, rien rendu, aucun importeur), MA (rien lu, ni nom ni motif), graphe sans paie.
@@ -16,7 +16,7 @@ import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { appStandMelden, _appStandLeeren } from "../../modules/v2/anschluss/appStand.js";
 import { A61, faulImTor, text, kopieMarken } from "../c2-echt-r-serie-1219/_buehne.jsx";
 import { LOHN } from "../c2-sans-kopie-1219/schluessel.js";
-import { tauschEchtLesen, V2_TAUSCH_ECHT, KEIN_RECHT, NICHT_GELESEN } from "../../modules/v2/ausfuehrung/lesen/tauschEcht.js";
+import { tauschEchtLesen, V2_TAUSCH_ECHT, KEIN_RECHT, NICHT_GELESEN } from "../../modules/v2/ansicht/tausch/tauschEcht.js";
 import { TauschEcht } from "../../modules/v2/ansicht/tausch/TauschEcht.jsx";
 
 const ECHT = "concept:v2_echte_daten_1217";
@@ -84,7 +84,7 @@ describe("R57 · échange accepté, absent du plan — demandes réelles dépos�
       expect(s.r).toEqual({ aus: true }); expect(s.html).toBe("");
     }
     const importeure = execFileSync("git", ["grep", "--untracked", "-lE", "tauschEcht|TauschEcht", "--", "src", ":!*__tests__*", ":!*lohn*"], { encoding: "utf8" }).trim().split("\n").sort();
-    expect(importeure).toEqual(["src/modules/v2/ansicht/tausch/TauschEcht.jsx", "src/modules/v2/ausfuehrung/lesen/tauschEcht.js"]);
+    expect(importeure).toEqual(["src/modules/v2/ansicht/tausch/TauschEcht.jsx", "src/modules/v2/ansicht/tausch/tauschEcht.js"]);
   });
   it("Mitarbeiter (et tout profil hors Einsatzleiter/Teamleiter/Chefin) : rien lu, aucun jour, aucun nom, la phrase « Keine Berechtigung »", () => {
     for (const profil of ["mitarbeiter", "lohnbuchhaltung", "statistiker", ""]) {
@@ -107,7 +107,7 @@ describe("R57 · échange accepté, absent du plan — demandes réelles dépos�
         const spec = m[1] || m[2]; if (!spec || !spec.startsWith(".")) continue; const z = loesen(f, spec); if (z) gehen(z);
       }
     };
-    gehen(path.join(wurzel, "src/modules/v2/ausfuehrung/lesen/tauschEcht.js"));
+    gehen(path.join(wurzel, "src/modules/v2/ansicht/tausch/tauschEcht.js"));
     gehen(path.join(wurzel, "src/modules/v2/ansicht/tausch/TauschEcht.jsx"));
     expect(gesehen.size).toBeGreaterThan(5);
     expect(lohn).toEqual([]);

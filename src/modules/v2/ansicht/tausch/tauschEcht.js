@@ -1,5 +1,5 @@
 // ============================================================
-//  V2 · AUSFÜHRUNG · lesen/tauschEcht.js (compte 2, I161d, 19.12.2026) — LE LECTEUR RÉEL des échanges acceptés pour R57
+//  V2 · ANSICHT · tausch/tauschEcht.js (compte 2, I161d ; déplacé I161e depuis ausfuehrung/lesen/ : un moteur n'importe ni anschluss/appStand ni propagation/, architektur-16-1-2 règles 3 et 5) — LE LECTEUR RÉEL des échanges acceptés pour R57
 //  (concept §18.4 : « Échange accepté, encore absent du plan … Statut « accepté · à inscrire » … La clôture attend l'écriture
 //  confirmée »). Moteur : wirkung.js `tauschStand` (inchangé). Clé `concept:v2_tausch_echt_1219`, livrée AUS ; agit seulement
 //  avec `concept:v2_echte_daten_1217` AN. AUS (l'une des deux) : `tauschEchtLesen` rend `{ aus: true }` sans rien lire. Aucun
@@ -17,7 +17,7 @@
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { appStand } from "../../anschluss/appStand.js";
 import { DETAIL } from "../../propagation/sichtbarkeit.js";
-import { tauschStand } from "../wirkung.js";
+import { tauschStand } from "../../ausfuehrung/wirkung.js";
 
 export const V2_TAUSCH_ECHT = "concept:v2_tausch_echt_1219";
 const ECHTE_DATEN = "concept:v2_echte_daten_1217";

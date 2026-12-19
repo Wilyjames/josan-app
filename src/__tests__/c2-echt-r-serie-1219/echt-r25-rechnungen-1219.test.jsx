@@ -1,6 +1,6 @@
 // ============================================================
 //  C2-ECHT-R-SERIE (I161) — R25 §18.2 « Facture multi-vacations puis avoir », sur les VRAIES tables (lecteur neuf
-//  gedaechtnis/lesen/rechnungenEcht.js, clé concept:v2_rechnungen_echt_1219 AUS, fiche docs/schalter/…-rechnungen-echt-1219.md).
+//  ansicht/rechnungen/rechnungenEcht.js, clé concept:v2_rechnungen_echt_1219 AUS, fiche docs/schalter/…-rechnungen-echt-1219.md).
 //  Le client supabase est simulé (from().select()) avec des lignes au format des tables `rechnungen` / `rechnung_zuordnungen`
 //  (20260717300000_p4_ln_re_tables.sql:143, :167). INVENTÉES. Scènes : ECHT (la vraie valeur à l'écran), FEHLT (table vide,
 //  illisible → « nicht gelesen », 0 [data-v2-kopie]), KOPIE forcée (echte_daten absente → rien lu, contrôle rouge),
@@ -20,7 +20,7 @@ import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { alsProfil } from "../../modules/v2/anschluss/__tests__/_rechte.js";
 import { A61, faulImTor, text, kopieMarken } from "./_buehne.jsx";
 import { LOHN } from "../c2-sans-kopie-1219/schluessel.js";
-import { rechnungenEchtLesen, V2_RECHNUNGEN_ECHT, KEIN_RECHT } from "../../modules/v2/gedaechtnis/lesen/rechnungenEcht.js";
+import { rechnungenEchtLesen, V2_RECHNUNGEN_ECHT, KEIN_RECHT } from "../../modules/v2/ansicht/rechnungen/rechnungenEcht.js";
 import { RechnungenEcht } from "../../modules/v2/ansicht/rechnungen/RechnungenEcht.jsx";
 
 const ECHT = "concept:v2_echte_daten_1217";
@@ -162,7 +162,7 @@ describe("R25 · factures réelles (banc vert d'origine : src/modules/v2/messen/
       expect(s.r).toEqual({ aus: true }); expect(s.c.aufrufe).toEqual([]); expect(s.html).toBe("");
     }
     const importeure = execFileSync("git", ["grep", "--untracked", "-lE", "rechnungenEcht|RechnungenEcht", "--", "src", ":!*__tests__*", ":!*lohn*"], { encoding: "utf8" }).trim().split("\n").sort();
-    expect(importeure).toEqual(["src/modules/v2/ansicht/rechnungen/RechnungenEcht.jsx", "src/modules/v2/gedaechtnis/lesen/rechnungenEcht.js"]);
+    expect(importeure).toEqual(["src/modules/v2/ansicht/rechnungen/RechnungenEcht.jsx", "src/modules/v2/ansicht/rechnungen/rechnungenEcht.js"]);
   });
   it("Mitarbeiter (et tout profil hors Geld) : rien lu, aucun montant, la phrase « Keine Berechtigung »", async () => {
     for (const profil of ["mitarbeiter", "einsatzleiter", "lohnbuchhaltung", ""]) {
@@ -191,7 +191,7 @@ describe("R25 · factures réelles (banc vert d'origine : src/modules/v2/messen/
         const z = loesen(f, spec); if (z) gehen(z);
       }
     };
-    gehen(path.join(wurzel, "src/modules/v2/gedaechtnis/lesen/rechnungenEcht.js"));
+    gehen(path.join(wurzel, "src/modules/v2/ansicht/rechnungen/rechnungenEcht.js"));
     gehen(path.join(wurzel, "src/modules/v2/ansicht/rechnungen/RechnungenEcht.jsx"));
     expect(gesehen.size).toBeGreaterThan(5);
     expect(lohn).toEqual([]);
