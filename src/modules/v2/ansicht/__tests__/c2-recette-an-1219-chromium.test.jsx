@@ -47,6 +47,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
+import __faul from "src/components/FaulerBildschirm.jsx"; import { hatRecht as __hatRecht } from "src/lib/rechte.js"; import { meineProfile as __meineProfile } from "src/lib/fixProfileSicht1216.js"; import { appTorSetzen } from "src/modules/v2/kern/appTor.js"; appTorSetzen({ faul: __faul, hatRecht: __hatRecht, meineProfile: __meineProfile });   // I149 : la porte A61 (kern/appTor.js) remplie avec les VRAIES fonctions de l'app, comme leurs fichiers le font ; à la main, car dans l'iife du banc leur dépôt en effet de bord ne s'exécute pas (faul et meineProfile vides → tafel, nachweis, pilot absents)
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
