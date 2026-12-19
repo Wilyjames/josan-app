@@ -356,7 +356,7 @@ function zugAbschnitt(p, o, r, zug) {
     const pp = P[c.cle];
     const pz = !zug.prof.length ? "non joué" : !pp ? "—" : (pp.rot.size || pp.css.size ? `${pp.rot.size} rouge(s), ${pp.css.size} écart(s) CSS` : "OK") + (Object.keys(pp.wirkung).length ? ` ; effet : ${Object.entries(pp.wirkung).map(([sz, d]) => `${sz} (${[...d].join(", ")})`).join(" ; ")}` : "");
     const v = verdikt(c, pp);
-    p(`| ${c.nr} | \`${c.cle}\` | ${c.szenen.join(", ") || "moteur"} | ${c.ergebnis}${c.ergebnis === "rouge" ? " : " + [...c.je[390], ...c.je[1280]].slice(0, 2).join(" ; ") : ""} | ${pz} | **${v === "ALLUMER" ? "ALLUMER (après la pose du train)" : v}** |`);
+    p(`| ${c.nr} | \`${c.cle}\` | ${c.szenen.join(", ") || "moteur"} | ${c.ergebnis}${c.ergebnis === "rouge" ? " : " + [...c.je[390], ...c.je[1280]].slice(0, 2).join(" ; ") : ""} | ${pz} | **${v !== "ALLUMER" ? v : zug.prof.length ? "ALLUMER (après la pose du train)" : "EN ATTENTE (banc profils sur le train à jouer)"}** |`);
   }
   const rest = zug.r.cles.filter((c) => c.ergebnis === "non simulée");
   p();
@@ -459,7 +459,10 @@ export function mdSchreiben(o, r, prof = [], zug = null) {
   p("```");
   p("node scripts/c2-allumage/simulation.mjs --ordre");
   p("SIMULATION_AUS=<résultat.json> TZ=UTC npx vitest run scripts/c2-allumage/simulation-n.chromium.test.mjs --maxWorkers=1");
-  p("node scripts/c2-allumage/simulation.mjs --md <résultat.json>");
+  p("SIMULATION_PROFIL_AUS=<profil.json> TZ=UTC npx vitest run scripts/c2-allumage/simulation-profile.chromium.test.mjs --maxWorkers=1");
+  p("(les deux bancs aussi en TZ=Europe/Berlin ; sur le train : mêmes commandes dans un worktree de sa tête, ordre → simulation-ordre-train.json)");
+  p("node scripts/c2-allumage/simulation.mjs --md <résultat UTC> <résultat Berlin> --profil <profil UTC> <profil Berlin> \\");
+  p("  --zug-ordre scripts/c2-allumage/simulation-ordre-train.json --zug-md <train UTC> <train Berlin> [--zug-profil …] --build \"<build>\"");
   p("```");
   return L.join("\n") + "\n";
 }
