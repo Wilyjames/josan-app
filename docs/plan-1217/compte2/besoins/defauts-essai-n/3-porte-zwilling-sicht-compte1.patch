@@ -1,0 +1,71 @@
+diff --git a/src/modules/v2/anschluss/__tests__/zwilling-tor-1219.test.js b/src/modules/v2/anschluss/__tests__/zwilling-tor-1219.test.js
+new file mode 100644
+index 0000000000..2d579d85d4
+--- /dev/null
++++ b/src/modules/v2/anschluss/__tests__/zwilling-tor-1219.test.js
+@@ -0,0 +1,13 @@
++// C2-DEFAUTS-ESSAI-N n°7 : la porte zwillingTor.js ne fait que ré-exporter — mêmes objets, donc même sortie.
++import { describe, it, expect } from "vitest";
++import * as echt from "../echt.js";
++import * as tor from "../zwillingTor.js";
++import { LAUF_LESER } from "../sicht.js";
++
++describe("zwillingTor.js · porte du Digitaler Zwilling", () => {
++  it("ré-exporte les quatre fonctions à l'identique (mêmes objets)", () => {
++    expect(Object.keys(tor).sort()).toEqual(["anzeigeEcht", "lauf", "montagVon", "segmentText"]);
++    for (const k of Object.keys(tor)) expect(tor[k]).toBe(echt[k]);
++  });
++  it("est inscrite dans LAUF_LESER", () => { expect(LAUF_LESER).toContain("zwillingTor.js"); });
++});
+diff --git a/src/modules/v2/anschluss/sicht.js b/src/modules/v2/anschluss/sicht.js
+index 50718c3174..df726bea0e 100644
+--- a/src/modules/v2/anschluss/sicht.js
++++ b/src/modules/v2/anschluss/sicht.js
+@@ -195,6 +195,6 @@ export function signalZeileSicht(z, L) {
+ }
+ 
+ /** Les seuls fichiers qui lisent le calcul (echt.js / lage.js) : tout autre lecteur doit passer par ici (banc sicht-1218). */
+-export const LAUF_LESER = Object.freeze(["echt.js", "lage.js", "signale.js", "rechnen.js", "assistent.js", "index.js", "EchtAnsicht.jsx", "QuellenBand.jsx", "Fortschritt.jsx", "lageTor.js", "seitSimulation.js", "zielEcht.js", "laufHintergrund.js", "heuteDatiert.js"]);   // + V2-MZ Lot C·D : seitSimulation.js lit lauf (echt.js) ; sa sortie passe par SeitSimulation.jsx ; + zielEcht.js : QUELLEN P-F ; + PERF-LAUF : laufHintergrund.js lit echt.js (préparation/assemblage du Worker), appelé par rechnen.js seul, aucune sortie vers un humain ; Lot C·E : heuteDatiert.js lit la semaine (echt.js), sa sortie passe par EchtAnsicht.jsx
++export const LAUF_LESER = Object.freeze(["echt.js", "lage.js", "signale.js", "rechnen.js", "assistent.js", "index.js", "EchtAnsicht.jsx", "QuellenBand.jsx", "Fortschritt.jsx", "lageTor.js", "seitSimulation.js", "zielEcht.js", "laufHintergrund.js", "heuteDatiert.js", "zwillingTor.js"]);   // + V2-MZ Lot C·D : seitSimulation.js lit lauf (echt.js) ; sa sortie passe par SeitSimulation.jsx ; + zielEcht.js : QUELLEN P-F ; + PERF-LAUF : laufHintergrund.js lit echt.js (préparation/assemblage du Worker), appelé par rechnen.js seul, aucune sortie vers un humain ; Lot C·E : heuteDatiert.js lit la semaine (echt.js), sa sortie passe par EchtAnsicht.jsx
+ /** Les sorties vers un être humain (écran, Josan, Meine Signale) : chacune importe ce filtre (banc sicht-1218). */
+ export const AUSGAENGE = Object.freeze(["EchtAnsicht.jsx", "QuellenBand.jsx", "assistent.js", "signaleTor.js", "lageTor.js", "SeitSimulation.jsx", "zielEcht.js"]);   // + V2-MZ Lot C·D
+diff --git a/src/modules/v2/anschluss/zwillingTor.js b/src/modules/v2/anschluss/zwillingTor.js
+new file mode 100644
+index 0000000000..8532addb1d
+--- /dev/null
++++ b/src/modules/v2/anschluss/zwillingTor.js
+@@ -0,0 +1,8 @@
++// ============================================================
++//  V2 · ANSCHLUSS · zwillingTor.js (C2-DEFAUTS-ESSAI-N n°7, 19.12.2026) — la porte du Digitaler Zwilling vers le calcul.
++//  ansicht/zwilling/reel.js (F28) et ansicht/zwilling/echt.js (fix:v2_wochen_montag_1218) lisaient anschluss/echt.js
++//  en direct, hors de la liste LAUF_LESER (banc sicht-1218 ④ « une seule porte »). Ils passent désormais par ici.
++//  Ré-export SEUL : aucune ligne de calcul, même sortie (les fonctions sont les mêmes objets).
++//  Le filtre de lecture (sicht.js) reste appliqué par reel.js (verdiktFuerLeser, verweigertText), comme avant.
++// ============================================================
++export { lauf, anzeigeEcht, segmentText, montagVon } from "./echt.js";
+diff --git a/src/modules/v2/ansicht/zwilling/echt.js b/src/modules/v2/ansicht/zwilling/echt.js
+index 40b8240e55..5dbb3644e5 100644
+--- a/src/modules/v2/ansicht/zwilling/echt.js
++++ b/src/modules/v2/ansicht/zwilling/echt.js
+@@ -14,7 +14,7 @@
+ import { realZustand } from "../../ziel/lesen/realZustand.js";
+ import { strategieVergleich } from "../../ziel/strategie.js";
+ import { plusTage } from "../../kern/index.js";
+-import { montagVon } from "../../anschluss/echt.js";
++import { montagVon } from "../../anschluss/zwillingTor.js";
+ import { schalterAn } from "../../../../lib/schalterKarte.js";
+ 
+ // fix:v2_wochen_montag_1218 (fenêtre DOSSIER, 18.12 ; bug réel trouvé par le compte 2, C2-RELECTURE-C2-ECRANS B-I1) : l'app range
+diff --git a/src/modules/v2/ansicht/zwilling/reel.js b/src/modules/v2/ansicht/zwilling/reel.js
+index 7c9ab7b909..feedecb8c9 100644
+--- a/src/modules/v2/ansicht/zwilling/reel.js
++++ b/src/modules/v2/ansicht/zwilling/reel.js
+@@ -16,7 +16,7 @@
+ //  champs d'adresse des fiches personnes ne sont jamais touchés. Jamais de paie, jamais de motif d'absence (sicht.js).
+ //  PUR : aucune horloge (`jetzt`, minute epoch, et `heute` sont passés par l'écran).
+ // ============================================================
+-import { lauf, anzeigeEcht, segmentText, montagVon } from "../../anschluss/echt.js";
++import { lauf, anzeigeEcht, segmentText, montagVon } from "../../anschluss/zwillingTor.js";
+ import { verdiktFuerLeser, verweigertText } from "../../anschluss/sicht.js";
+ import { gesamtPruefen, variante } from "../../szenario/gesamt.js";
+ import { hausAktiv } from "../../ressourcen/betten.js";
