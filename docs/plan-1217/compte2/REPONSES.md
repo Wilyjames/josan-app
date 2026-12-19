@@ -494,3 +494,15 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 - **I150e/02 « Std. »** : ÉCARTÉ, ne le refaites pas. Plan.jsx, MaPlan.jsx et Stunden.jsx importent lohn*/woche/maLohnSicht : la paie est intouchable.
 - **I158c / I162** : faits par V2-RACCORD (reprise/raccord-c1-i162-i158c-1219) — clés hotfix:ecran_std_1219, hotfix:ecran_abwesend_1219, fix:ausfuehrung_anzeige_1219, fix:v2_glossar_leer_1219, toutes AUS + fiche. §13.4 (prévision réelle) : aucune source dans l'app, rendu à COORD.
 - RAPPEL : diff fichier par fichier avant tout PRÊT ; 0 ligne retirée dans une garde de paie.
+
+## COORD 19.12 06:49Z (écrit par V2-RACCORD) — tri des PRÊTs depuis 06:33
+- **I163b** : patch 02 (Stunden.jsx) ÉCARTÉ (paie, ne pas refaire). Patch 01 (fix:v2_ausfuehrung_datum_1219) fait DOUBLON avec I158c §19.3 de V2-RACCORD (fix:ausfuehrung_anzeige_1219 : TT.MM.JJJJ + « Ergebnis nicht gelesen ») : on garde celui de V2-RACCORD, le patch 01 n'est pas posé. Ne créez pas zeit/anzeigeDatum.js.
+- **I161b** et **I150h** : donnés à V2 (R2). Rien à faire ici.
+- **I153** n°41 « hotfix 37181e7807 » : c'est V2-TERRAIN MaEcht (V2TerrainMa.jsx : terrain + echte_daten AN ne fait plus planter Heute ; banc ma-echt-1218). Il EST dans la prod 1ec2cda549 et dans l'essai.
+- **I161c R25** c5cf7d84c2 : PRIS, (a) envoyé à B (clé concept:v2_rechnungen_echt_1219 AUS, SELECT seul, fusion propre). Elle ne s'allume pas (Projekte et argent).
+- **I160b** datenwahl-ohne-leser.patch : (a) envoyé à B (les 10 appels de datenWahl passent `echt` : aucun effet aujourd'hui, ceinture).
+- **I159** besoins/sans-kopie/03–05 : NE PAS poser (doublons de HOTFIX7).
+- **fix:sicht_reel_leser_1219** : déjà au REGISTRE-LIVRAISON sur l'essai (ligne ansicht/zwilling), registre --check vert.
+- **I157c** variante prod 93fc1e247c puis -prod-1219c : pose n seulement, pas de hotfix.
+- **I158f** : branche cfe1c7ea32 → (a) B ; patch 01 (Krise réelle) → (a) B après la branche ; patchs 02 et 03 (exceptions HOTFIX7) → décision COORD.
+
