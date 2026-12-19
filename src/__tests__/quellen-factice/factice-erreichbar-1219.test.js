@@ -5,7 +5,8 @@
 // suivis (règle absolue) : ce qui n'est atteignable QUE par eux n'est pas vu ici.
 // Un module est FACTICE par son nom (demo, beispiel, fixture, mock, seedPalette, planspiel.gen…) ou par un marqueur de son
 // en-tête (« DONNÉES INVENTÉES », FICTIF, « Testdaten », Beispieldaten, daten.json du Planspiel).
-// Le REGISTRE ci-dessous classe chacun : SICHTBAR (montré en prod, déclaré), SCHLUESSEL (derrière une clé d'écran),
+// Le REGISTRE ci-dessous classe chacun : SICHTBAR (montré en prod, déclaré), SICHTBAR_AKZEPTIERT (visible, accepté par COORD
+// le 19.12 : étiqueté « Beispiel », lecture seule), SCHLUESSEL (derrière une clé d'écran),
 // DEMO (mode démo explicite josan_demo, bandeau), DEV (import.meta.env.DEV seul), MOTOR (moteur pur : aucune donnée, cite
 // « Testdaten » comme source admise d'un prix fourni en entrée), KEIN_FAKE (outillage, aucune donnée inventée).
 // ① un module factice NOUVEAU atteignable et non classé → ROUGE (le classer avec sa garde, ou ne pas le brancher) ;
@@ -64,7 +65,7 @@ const COPIE_V2 = W("src/modules/v2/anschluss/schalter.js", "if (!an() || typeof 
 export const REGISTRE = Object.freeze({
   // ---- SICHTBAR : montrés en prod aujourd'hui (rapport §VISIBLE) — à sortir d'ici quand la zone propriétaire les corrige
   "src/modules/planspiel1215/host/planspiel.gen.js": { klasse: "SICHTBAR", wachen: [W("src/modules/planspiel1215/host/PlanspielTor.jsx", 'import("./planspiel.gen.js")'), W("src/modules/planspiel1215/host/schalter.js", 'PLANSPIEL_SCHALTER = "concept:planspiel_1215"')], warum: "la ville du Planspiel (daten.json), concept:planspiel_1215 AN en prod — zone PLANSPIEL" },
-  "src/modules/projektierung/beispiel.js": { klasse: "SICHTBAR", wachen: [W("src/modules/projektierung/components/ProjektierungBereich.jsx", '`${istBeispiel(dossier) ? `${tt("Beispiel")} · ` : ""}')], warum: "plans d'exemple choisis par l'utilisateur, étiquetés « Beispiel », aucune écriture" },
+  "src/modules/projektierung/beispiel.js": { klasse: "SICHTBAR_AKZEPTIERT", wachen: [W("src/modules/projektierung/components/ProjektierungBereich.jsx", '`${istBeispiel(dossier) ? `${tt("Beispiel")} · ` : ""}')], warum: "plans d'exemple choisis par l'utilisateur, étiquetés « Beispiel », aucune écriture" },
   // ---- SCHLUESSEL : copies V2 inventées, montrées seulement si une clé d'écran V2 est AN (et v2_echte_daten absente/AUS ou lecture tombée)
   "src/modules/v2/ansicht/kriseWelt.js": { klasse: "SCHLUESSEL", wachen: [COPIE_V2, W("src/modules/v2/ansicht/V2Krise.jsx", "if (!v2KriseAn()) return null;")], warum: "monde FICTIF Krise/Vergleich" },
   "src/modules/v2/ansicht/krise.js": { klasse: "SCHLUESSEL", wachen: [COPIE_V2, W("src/modules/v2/ansicht/V2Krise.jsx", "if (!v2KriseAn()) return null;")], warum: "écran Krise sur la copie" },
