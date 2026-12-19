@@ -1,3 +1,21 @@
+# RELAIS P → autre compte (19.12.2026, ~10:05 UTC) — ARRÊT demandé par la propriétaire, état poussé
+
+## PASSÉ (poussé, vérifié ls-remote)
+- reprise/p-h6-garde-1219 6a63c72da4 — PRÊT (garde H6 sans total figé).
+- reprise/p-planspiel-ouverture-2-1219 0a9b80f319 — PRÊT (base hotfix-planspiel-1219 0dcde1d995). perf:planspiel_ouverture_1219 AUS ; porte host/schalter.js ; 24 bancs verts UTC+Berlin (sicherheit, visuel-1219). Caduques : p-planspiel-ouverture-1219 6604788142, p-h6-recale-1219 9b2d0aecfb.
+- MESURE-POSE-N.md (aucune régression > 10 %). Diagnostic sicherheit (5136 PL.blatt.oeffnen × ~25 ms, mise en page forcée) envoyé à COORD.
+- Démarrage à froid prod caa573cb95 envoyé à COORD : menu 4,5-4,75 s ; MZ dès le menu 9,4-9,6 s (file derrière la vague, réserve HTTP/1.1 du banc) ; CPU : dates.js, ficheSaeubern.js (Planspiel au boot), entscheidungen.js, useAppStil.js.
+
+## PRÉSENT (WIP poussé)
+- reprise/p-planspiel-blatt-layout-1219 b47d36e306 (base 0dcde1d995) : perf:planspiel_blatt_layout_1219 — p6-seite.js 2 lignes (einsatz + PL.auf("blatt") regroupés au prochain cadre sous clé), schalter.js 1 ligne (porte window.PL_BLATT_LAYOUT_1219), gen régénéré. Banc src/modules/planspiel1215/host/__tests__/blatt-layout-1219-browser.test.js écrit, PAS encore passé.
+
+## FUTUR (pour la reprise)
+1. Relevé AUS du banc blatt : remettre le gen de la base (git show 0dcde1d995:src/modules/planspiel1215/host/planspiel.gen.js), `BLATT_DUMP=1` en UTC puis Berlin (relevé stable ?), remettre le gen du lot (node scripts/planspiel-1215/app-bauen.mjs src/modules/planspiel1215/host/planspiel.gen.js), lancer le banc UTC+Berlin. Si « lesungen » AN ≠ 0 : chercher l'autre lecteur.
+2. Fiche docs/schalter/perf-planspiel-blatt-layout-1219.md (clé en backticks l.1) + générateurs ; mesurer ouverture d'une fiche ET d'un lieu, 390/1280, AUS/AN ; série Planspiel UTC+Berlin ; PRÊT à B (copie COORD).
+3. Mesure combinée sur l'essai : vorladen_1219 + ouverture + blatt-layout (demandée par COORD 08:29Z).
+4. Démarrage : trouver l'appelant de ficheSaeubern au boot → proposer perf:planspiel_saeubern_spaet_1219 ; proposition perf:zwilling_vorrang_1219 (lectures de l'écran ouvert devant la vague) à attribuer.
+Outils : docs/plan-1217/outils/p-vitesse/ (messen-p.mjs = banc écran visible ; messen-p4.mjs = banc VITESSE 4 + --schirm-profil/--schirm-trace + marques gemalt/svg-frame ; PROD-STAND-1219.md = CLES-AN-PROD au format du banc). Les copier dans scripts/vitesse-1218/ d'un worktree (non suivis), jamais commités dans l'app.
+
 # MESURE POSE N rendue · OUVERTURE PLANSPIEL PRÊT (base 813997e1de) · H6 garde sans total (19.12.2026, ~08:05 UTC)
 
 ## PASSÉ
