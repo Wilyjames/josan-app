@@ -109,9 +109,9 @@ describe("C2-ALLUMAGE-SIMULATION · simulation.mjs (pur)", () => {
     expect(md).toMatch(/\| \*\*ALLUMER après hotfix7\*\* \|/);
     // I153 : écart CSS effacé par le patch BESOIN C1 → ALLUMER après le patch ; écart restant → CORRIGER, avec l'état du patch
     const css = { rot: new Set(), css: new Set(["chefin@360/hell lage : date AAAA-MM-JJ à l'écran (UTC)"]) };
-    const patch = (pcss) => ({ name: "n1-stand", r: { cles: [c("OK")] }, prof: [{ ...prof[0], cles: { "concept:v2_a_1219": { nr: "1", rot: [], css: pcss, wirkung: {} } } }] });
+    const patch = (pcss) => ({ name: "le patch n1-stand (BESOIN C1)", r: { cles: [c("OK")] }, prof: [{ ...prof[0], cles: { "concept:v2_a_1219": { nr: "1", rot: [], css: pcss, wirkung: {} } } }] });
     expect(endVerdikt(c("OK"), css, patch([]))).toBe("ALLUMER après hotfix7 et après le patch n1-stand (BESOIN C1)");
-    expect(endVerdikt(c("OK"), css, patch(["chefin@360/hell pilot : date AAAA-MM-JJ à l'écran (UTC)"]))).toMatch(/^CORRIGER \(CSS : .* ; avec le patch n1-stand : 0 rouge\(s\), 1 écart\(s\) CSS/);
+    expect(endVerdikt(c("OK"), css, patch(["chefin@360/hell pilot : date AAAA-MM-JJ à l'écran (UTC)"]))).toMatch(/^CORRIGER \(CSS : .* ; avec le patch n1-stand \(BESOIN C1\) : 0 rouge\(s\), 1 écart\(s\) CSS/);
     expect(md).toMatch(/## Profils, tailles, thèmes/);
     expect(md).toMatch(/effet : lage \(chefin\)/);
   });

@@ -358,7 +358,7 @@ function profilAbschnitt(p, o, r, prof, P) {
 /** Section « Rejeu sur le train » : les clés absentes de la tête de la pose, simulées sur la tête du train. */
 function patchAbschnitt(p, o, r, prof, patch) {
   const P = profilZusammen(prof), Q = profilZusammen(patch.prof);
-  p(`## Rejeu avec le patch ${patch.name} (I153)`);
+  p(`## Rejeu avec ${patch.name} (I153)`);
   p();
   p(`Même tête, même ordre, mêmes bancs, avec le patch appliqué par \`git apply\` dans un worktree jetable (rien de poussé dans src). Principal : ${patch.r.zonen ? patch.r.zonen.map((z) => `${z.tz} ${z.ok} OK / ${z.rouge} rouge(s), pageerror ${z.pageerror}, réseau ${z.anfragen}`).join(" ; ") : "—"}. Profils : ${patch.prof.map((x) => `${x.tz} ${x.konfigurationen} configurations, ${x.renders} rendus, pageerror ${x.pageerror}, réseau ${x.anfragen}`).join(" ; ") || "non joué"}.`);
   p();
@@ -422,8 +422,8 @@ export function endVerdikt(c, pp, patch = null) {
   const v = verdikt(c, pp);
   if (!patch || !/^CORRIGER \(CSS/.test(v)) return v;
   const q = profilZusammen(patch.prof)[c.cle], rc = patch.r.cles.find((x) => x.cle === c.cle);
-  if (q && !q.rot.size && !q.css.size && rc && rc.ergebnis === "OK") return `ALLUMER après hotfix7 et après le patch ${patch.name} (BESOIN C1)`;
-  return `${v} ; avec le patch ${patch.name} : ${q ? `${q.rot.size} rouge(s), ${q.css.size} écart(s) CSS` : "non rejouée"}${q && q.css.size ? ` (${[...q.css][0].replace(/\s*\(.*$/, "")})` : ""}`;
+  if (q && !q.rot.size && !q.css.size && rc && rc.ergebnis === "OK") return `ALLUMER après hotfix7 et après ${patch.name}`;
+  return `${v} ; avec ${patch.name} : ${q ? `${q.rot.size} rouge(s), ${q.css.size} écart(s) CSS` : "non rejouée"}${q && q.css.size ? ` (${[...q.css][0].replace(/\s*\(.*$/, "")})` : ""}`;
 }
 /** I153 : verdicts §B (LIVRAISON-COMPLETE) de toutes les clés c2, dans l'ordre. */
 export function verdikteB(o, r, prof = [], patch = null) {
