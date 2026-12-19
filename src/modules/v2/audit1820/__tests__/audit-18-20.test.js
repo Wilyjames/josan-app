@@ -64,7 +64,13 @@ describe("concept 18.1 / 18.6 · clé concept:v2_audit_18_20_1219 AUS → app id
       else if (/\.(jsx?|mjs)$/.test(e.name) && /from\s+["'][^"']*audit1820/.test(readFileSync(p, "utf8"))) treffer.push(p);
     } };
     lauf(join(WURZEL, "src"));
-    expect(treffer).toEqual([]);
+    // I99 18.6b (cf08a6bb0d) : un seul lecteur NOMMÉ, l'écran Nutzen, qui ne prend que bilanzKontext et n'affiche la carte
+    // que sous fix:v2_nutzen_bilanz_1219 (nutzenBilanzAn) ; aucun autre importeur.
+    const NUTZEN = join(WURZEL, "src/modules/v2/ansicht/nutzen/V2Nutzen.jsx");
+    expect(treffer.filter((p) => p !== NUTZEN)).toEqual([]);
+    const nutzen = readFileSync(NUTZEN, "utf8");
+    expect(nutzen.match(/^import [^\n]*audit1820[^\n]*$/gm)).toEqual(['import { bilanzKontext } from "../../audit1820/bilanzKontext.js";']);
+    expect(nutzen).toMatch(/nutzenBilanzAn\([^)]*\) \? <BilanzKarte /);
   });
   it("aucun montant de paie, aucun motif d'absence, aucun texte français dans les sorties", () => {
     const t = JSON.stringify([naechteKosten({ anreise: "2027-01-04", abreise: "2027-04-04", preisJeNacht: 50 }), bilanzKontext()]);
