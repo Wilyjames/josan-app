@@ -61,7 +61,13 @@ const woche = (k) => { const kw = `W${k + 3}`, b = [];
   b.push(block(kw, 0, "Nordring 12 (erfunden)", [0, 1, 2], PERS.slice(0, 2)));
   if (k === 0) { b.push(block(kw, 1, "Westhafen (erfunden)", [3], PERS.slice(2))); for (let n = 1; n <= 18; n += 1) b.push(block(kw, n + 1, `Baustelle ${String(n).padStart(2, "0")} (erfunden)`, [n % 5], [PERS[n % 3]])); }
   if (k === -2 || k === 1) b.push(block(kw, 30, "Ostbrücke (erfunden)", [1, 2], PERS.slice(1)));
-  return { tag: `${kw}-erfunden`, monday: montag(k), blocks: b }; };
+  // SCÈNE SANS woche.js (19.12, browser/_szeneWoche.js) : la semaine porte aussi ses Schichten DÉJÀ DÉBALLÉES (`__einsaetze`), que
+  // le module de banc rend à la place de woche.js sous le surveillant de paie. Mêmes données inventées : un jour × une personne d'un
+  // bloc = une Schicht 07:00–15:30 (480 min nettes, valeur de la scène), planifiée et bestätigt. Le vrai woche.js ignore ce champ.
+  const tag = `${kw}-erfunden`, __einsaetze = b.flatMap((bl, bi) => bl.titles.flatMap((titel, t) => (titel ? bl.pers.flatMap((p, pi) => {
+    const d = p.perDay[t]; return d && d.gemeldet ? [{ id: `${kw}-${bi}-${t}-${pi}`, weekTag: tag, block: bi, tag: t, name: d.gemeldet, baustelle: titel,
+      funktion: d.funktion, net: 480, uhrzeit: bl.days[t].uhrzeit, durchgefuehrt: false, unbestaetigt: false, __geplant: true }] : []; }) : [])));
+  return { tag, monday: montag(k), blocks: b, __einsaetze }; };
 const LEITSTAND = BAU ? { weeks: [-2, -1, 0, 1].map(woche), projekte: LEITUNG ? [{ id: "p1", titel: "Projekt Nord (erfunden)", baustellen: ["Nordring 12 (erfunden)", "Südtor (erfunden)"] }] : [], lvMeldungen: LEITUNG ? [] : null } : null;
 if (BAU) sSet("app:stammdaten", { baustellenAdr: { "Nordring 12 (erfunden)": "Musterweg 1, 12345 Musterstadt (erfunden)", "Altstadt (erfunden)": "Beispielplatz 2 (erfunden)" }, lohnsaetze: { 150: 99.99 },
   ...(q.get("innen") === "1" ? { mitarbeiter: PERS.map((name, i) => ({ id: `m${i + 1}`, name, stundenlohn: 99.99, adresse: "Geheimweg 9 (erfunden)" })) } : {}) });
