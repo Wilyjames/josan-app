@@ -3,7 +3,7 @@
 //   ① clé AUS (absente, « aus », « AN ») : pour CHAQUE profil (15 du bureau + mitarbeiter), signaleFuerProfilAlle rend le MÊME
 //      tableau que signaleFuerProfil, et meinZwillingSignale la même sortie à l'octet
 //   ② la table des porteurs est la règle relue sur le catalogue des Abläufe (pas → nachfasser → « auch » sans GF/Admin →
-//      chacun pour lui-même) ; elle couvre les 28 types adressés à un rôle, avec la liste SANS_BUERO_TRAEGER
+//      chacun pour lui-même) ; elle couvre les 29 types adressés à un rôle, avec la liste SANS_BUERO_TRAEGER
 //   ③ clé AN, profil par profil : chaque type « rôle » apparaît chez son porteur du bureau, et seulement là ; Lohn et un
 //      Mitarbeiter : rien de plus ; GF et Admin : seulement « chacun pour lui-même » ; types sous clé propre : seulement clé AN
 //   ④ une liste de TYPES : aucun champ de personne, aucun type de paie ajouté
@@ -40,8 +40,8 @@ describe("SIGNALE ALLE · ① clé AUS = même sortie", () => {
 });
 
 describe("SIGNALE ALLE · ② la table = la règle sur le catalogue", () => {
-  it("28 types « rôle » : chacun dans la table ou dans SANS_BUERO_TRAEGER, jamais les deux", () => {
-    expect(ROLLE.length).toBe(28);
+  it("29 types « rôle » : chacun dans la table ou dans SANS_BUERO_TRAEGER, jamais les deux", () => {
+    expect(ROLLE.length).toBe(29);   // + quelle_veraltet (C2-MAXALTER, compte 2) : porteur décidé par la coordination 19.12 (④, BUERO)
     for (const s of ROLLE) expect([s.typ, !!BUERO_TRAEGER[s.typ] !== SANS_BUERO_TRAEGER.includes(s.typ)]).toEqual([s.typ, true]);
     expect([...Object.keys(BUERO_TRAEGER), ...SANS_BUERO_TRAEGER].sort()).toEqual(ROLLE.map((s) => s.typ).sort());
   });
@@ -68,7 +68,7 @@ describe("SIGNALE ALLE · ③ clé AN, profil par profil", () => {
       const nachher = typen(signaleFuerProfilAlle(p, VOLL, alleAn));
       expect(nachher.slice(0, vorher.length)).toEqual(vorher);                      // rien ne bouge, rien ne part
       const plus = nachher.slice(vorher.length);
-      const soll = ROLLE.filter((s) => (BUERO_TRAEGER[s.typ] || []).includes(p) && !vorher.includes(s.typ)).map((s) => s.typ);
+      const soll = ROLLE.filter((s) => (BUERO_TRAEGER[s.typ] || []).includes(p) && !vorher.includes(s.typ) && (!s.schalter || VOLL[s.schalter] === "an")).map((s) => s.typ);   // un type sous clé propre AUS ne sort pas
       expect(plus).toEqual(p === "lohn" || p === "mitarbeiter" ? [] : soll);
       if (["chefin", "master"].includes(p)) expect(plus).toEqual(["push_fehlt", "dauerauftrag", "nachricht"].filter((t) => plus.includes(t)));
       expect(plus.filter((t) => SANS_BUERO_TRAEGER.includes(t))).toEqual([]);
@@ -79,9 +79,15 @@ describe("SIGNALE ALLE · ③ clé AN, profil par profil", () => {
     expect(typen(signaleFuerProfilAlle("einsatzleiter", AN, alleAn))).not.toContain("entscheidung_auftrag");
     expect(typen(signaleFuerProfilAlle("teamleiter", { ...AN, "hotfix:signal_trous_1217": "an" }, alleAn))).toContain("assistent_relais");
     expect(typen(signaleFuerProfilAlle("einsatzleiter", { ...AN, "concept:v2_ausfuehrung_1218": "an" }, alleAn))).toContain("entscheidung_auftrag");
+    // quelle_veraltet (C2-MAXALTER) : seulement sous concept:v2_maxalter_1219 AN ; alors chaque profil du bureau sauf Lohn (④, coordination 19.12)
+    for (const p of BUERO) {
+      expect(typen(signaleFuerProfilAlle(p, AN, alleAn)), p).not.toContain("quelle_veraltet");
+      const mit = typen(signaleFuerProfilAlle(p, { ...AN, "concept:v2_maxalter_1219": "an" }, alleAn));
+      expect([p, mit.includes("quelle_veraltet")]).toEqual([p, p !== "lohn"]);
+    }
   });
   it("chaque type « rôle » avec porteur est vu par au moins un profil du bureau", () => {
-    const VOLL2 = { ...AN, "hotfix:signal_trous_1217": "an", "concept:v2_ausfuehrung_1218": "an" };
+    const VOLL2 = { ...AN, "hotfix:signal_trous_1217": "an", "concept:v2_ausfuehrung_1218": "an", "concept:v2_maxalter_1219": "an" };
     const gesehen = new Set(BUERO.flatMap((p) => typen(signaleFuerProfilAlle(p, VOLL2, alleAn))));
     for (const t of Object.keys(BUERO_TRAEGER)) expect([t, gesehen.has(t)]).toEqual([t, true]);
   });
