@@ -1,5 +1,19 @@
 # I163d · Überwachung : dates sans année — patch C1 (`git am`)
 
+> **Mise à jour (19.12, 07:45Z)** : le patch a été refait sur la tête **3681fcd12c**, qui contient abc41f0566.
+> - Dans `c2-cles-2bis`, C1 y a déjà posé `fix:assistent_ma_abwesend_1219` (66 clés). Ce patch passe donc à **67**.
+> - Le rendu de la tête a changé depuis bb612c980c, donc le sha AUS a été remesuré sur le code d'avant de cette base :
+>   **d5a6880a2cb28d0b**, inscrit dans le banc et dans la fiche.
+> - Les chiffres de la version bb612c980c, plus bas, restent comme historique.
+> - Remesuré sur 3681fcd12c :
+>   - `ueberwachung-datum.chromium` : 4/4 en UTC et en Berlin. Sur le code d'avant, le test AN est rouge.
+>   - `c2-cles-2bis` : 150/150, vert.
+>   - Voisins (72 fichiers) : 2169 tests réussis en UTC et en Berlin. Les deux rouges sont **identiques sur la tête nue
+>     3681fcd12c**, donc sans lien avec ce patch :
+>     - `c2-aus-octet-global-1219` : 6 échecs (référence de rendu d'une tête plus ancienne) ;
+>     - `c2-zugang-1219-chromium` : 8 échecs.
+> - CSS partagé (règle C1 07:11Z) : `git diff -- '*.css' '**/stil.js'` donne 0 ligne, et aucun `*_CSS` n'est touché.
+
 Défaut relevé par I165. Dans l'écran « Überwachung » (Selbstständigkeit), `src/modules/v2/ansicht/ueberwachung/modell.js` `zeitText`
 (l. 10-18, **REPRISE** 30d6eb36c3) écrit « Fr 18.12., 19:00 », sans année. La zone `v2/ansicht/ueberwachung` est interdite au
 compte 2 : le correctif est donc livré en patch, au format `git am`, avec COMPTE2 pour auteur. L'outil d'édition n'a rien refusé :
@@ -25,7 +39,7 @@ ont la même forme.
 
 ## Appliquer
 ```
-# sur reprise/pose-1218-n-essai @ bb612c980c
+# sur reprise/pose-1218-n-essai @ 3681fcd12c
 git cherry-pick 09873ecc77          # I158 (reprise/c2-seul-regles-ecran-1219) : crée src/modules/v2/zeit/anzeigeDatum.js
 git am docs/plan-1217/compte2/besoins/I163d/ueberwachung-datum/01-ueberwachung-datum.patch
 node scripts/zwilling-fichen-index.mjs && node scripts/messung-schalter-manifest.mjs   # fichiers générés, par leurs scripts

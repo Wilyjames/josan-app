@@ -1,14 +1,14 @@
-From 7a7fd0ae8f48f5e3f5ed035e52493f7fa00246b3 Mon Sep 17 00:00:00 2001
+From 5b5faa51b07be58afe03ffd8027c7fa609177f17 Mon Sep 17 00:00:00 2001
 From: COMPTE2 <compte2@bus>
-Date: Sat, 19 Dec 2026 08:04:25 +0100
+Date: Sat, 19 Dec 2026 08:33:57 +0100
 Subject: [PATCH] =?UTF-8?q?I163d=20:=20fix:v2=5Fueberwachung=5Fdatum=5F121?=
  =?UTF-8?q?9=20=E2=80=94=20l'=C3=A9cran=20=C3=9Cberwachung=20(v2/ansicht/u?=
  =?UTF-8?q?eberwachung,=20modell.js=20zeitText,=20lignes=20REPRISE=2030d6e?=
  =?UTF-8?q?b36c3)=20dit=20ses=20dates=20TT.MM.JJJJ=20(zeit/anzeigeDatum.js?=
  =?UTF-8?q?)=20;=20AUS=20=3D=20page=20identique=20=C3=A0=20l'octet=20au=20?=
- =?UTF-8?q?code=20d'avant=20(Chromium,=20sha=2033e82b0ed797829d)=20;=20c2-?=
- =?UTF-8?q?cles-2bis=20:=2066=20cl=C3=A9s=20sur=20la=20t=C3=AAte=20bb612c9?=
- =?UTF-8?q?80c?=
+ =?UTF-8?q?code=20d'avant=20(Chromium,=20sha=20d5a6880a2cb28d0b=20sur=20la?=
+ =?UTF-8?q?=20t=C3=AAte=203681fcd12c)=20;=20c2-cles-2bis=20:=2067=20cl?=
+ =?UTF-8?q?=C3=A9s?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -28,7 +28,7 @@ Claude-Session: https://claude.ai/code/session_013TyqLGiywHUnkEq4jnMcXq
 
 diff --git a/docs/schalter/fix-v2-ueberwachung-datum-1219.md b/docs/schalter/fix-v2-ueberwachung-datum-1219.md
 new file mode 100644
-index 0000000000..fa058f8ff5
+index 0000000000..735becc2ae
 --- /dev/null
 +++ b/docs/schalter/fix-v2-ueberwachung-datum-1219.md
 @@ -0,0 +1,27 @@
@@ -54,14 +54,14 @@ index 0000000000..fa058f8ff5
 +**Lohn/Projekte : manuell, auf Wunsch des Chefs.** La clé ne lit ni n'affiche aucune donnée de paie ni de projet.
 +
 +**Rückweg** : clé absente ou ≠ "an" (« aus », « AUS », "", false) → App identique : l'écran est identique à l'octet au code
-+d'avant (banc Chromium : même sha 33e82b0ed797829d). Rien n'est écrit, aucune migration : rien ne reste en base, rien n'est à
++d'avant (banc Chromium : même sha d5a6880a2cb28d0b, tête 3681fcd12c). Rien n'est écrit, aucune migration : rien ne reste en base, rien n'est à
 +défaire.
 +
 +**Banc** : `scripts/c2-ueberwachung-datum/ueberwachung-datum.chromium.test.mjs` (UTC et Europe/Berlin) ;
 +`src/modules/v2/__tests__/c2-cles-2bis-1219.test.js` (lecteur strict, fiche, index).
 diff --git a/scripts/c2-ueberwachung-datum/ueberwachung-datum.chromium.test.mjs b/scripts/c2-ueberwachung-datum/ueberwachung-datum.chromium.test.mjs
 new file mode 100644
-index 0000000000..7185fa991e
+index 0000000000..c78ebee381
 --- /dev/null
 +++ b/scripts/c2-ueberwachung-datum/ueberwachung-datum.chromium.test.mjs
 @@ -0,0 +1,119 @@
@@ -170,7 +170,7 @@ index 0000000000..7185fa991e
 +  });
 +  it("AUS (absente, \"aus\", \"AUS\", \"\", false) : la page identique à l'octet ; dates sans année comme avant", () => {
 +    for (const n of AUS_N) expect(sha(ERG.r[n].html), n).toBe(sha(ERG.r.absente.html));
-+    expect(sha(ERG.r.absente.html)).toBe("33e82b0ed797829d");   // le sha du code d'AVANT le correctif (tête bb612c980c + I158), mesuré en UTC et Berlin
++    expect(sha(ERG.r.absente.html)).toBe("d5a6880a2cb28d0b");   // le sha du code d'AVANT le correctif (tête 3681fcd12c + I158), mesuré en UTC et Berlin
 +    expect(ERG.r.absente.html).toContain("Stand Fr 18.12., 19:00");   // html : l’en-tête est en capitales par le CSS (innerText)
 +    expect(ERG.r.absente.text).toContain("Letzte Meldung eines Browsers: Fr 18.12., 18:30");
 +  });
@@ -185,23 +185,23 @@ index 0000000000..7185fa991e
 +  });
 +});
 diff --git a/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js b/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
-index 9c1e165717..c821a81b27 100644
+index a53c8a799a..3149146a81 100644
 --- a/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
 +++ b/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
-@@ -91,6 +91,7 @@ const LECTEUR = {
-   "ma:sicht_nur_ich_1219": "../maHeute/nurIch1219.js",   // I154d : clé c2 de la tête (I156, COMPTE2, fiche ma-sicht-nur-ich-1219.md) ; lecteur HORS v2
+@@ -92,6 +92,7 @@ const LECTEUR = {
    "fix:v2_sans_kopie_1219": "ansicht/ohnekopie/schalter.js",   // I159 (C2-SANS-KOPIE) : clé c2, fiche c2
    "concept:v2_rechnungen_echt_1219": "gedaechtnis/lesen/rechnungenEcht.js",   // I161 (R25) : lecteur réel des factures
+   "fix:assistent_ma_abwesend_1219": "../../lib/assistent/wissen/gruppe-betrieb.js",   // I150e/01 (besoin compte 2, d95023367a) : clé c2, fiche c2 ; lecteur HORS v2 (assistant)
 +  "fix:v2_ueberwachung_datum_1219": "ansicht/ueberwachung/schalter.js",   // I163d : dates TT.MM.JJJJ de la surveillance ; lecteur strict schalterAn(…) === true
  };
  const CLES = Object.keys(LECTEUR);
  // I145b · RÈGLE ÉCRITE (aucune exemption au cas par cas) : une fiche docs/schalter/*-1219.md est une fiche c2 si le commit qui l'a
-@@ -158,7 +159,7 @@ describe("§2bis · inventaire fermé des clés c2", () => {
+@@ -159,7 +160,7 @@ describe("§2bis · inventaire fermé des clés c2", () => {
      expect(ohne).toEqual([]);
    });
    it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
--    expect(CLES.length).toBe(65);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219
-+    expect(CLES.length).toBe(66);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I163d : + fix:v2_ueberwachung_datum_1219
+-    expect(CLES.length).toBe(66);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219
++    expect(CLES.length).toBe(67);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I163d : + fix:v2_ueberwachung_datum_1219
      const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
      expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
    });
