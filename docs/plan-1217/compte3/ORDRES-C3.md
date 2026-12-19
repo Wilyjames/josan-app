@@ -330,3 +330,14 @@ Défauts vus par le Chef en prod a40fa78ada (mobile ~390 de large, Lage et Mein 
 - c2-403-erschoepft (nouveau banc) tente de lire 20260813120000_app_state_lohn_rollen.sql → refusé par la wache → NON PROUVÉ (paie). À réécrire sans lecture de migration lohn, ou à classer NON PROUVÉ dans le train 5.
 - c2-aus-octet-global-1219 : référence lageVoll à réécrire après la pose (12 écarts, SELBST) → train 5.
 - Base du train 5 = essai b3f62591a8 (puis fusion n°3 finale 7d3326022f et k-garde de23eff186 que B2 pose maintenant).
+
+## n°38 — COORD2 17:20Z — DÉCISIONS sur la réponse n°32 (règle du Chef : tout entre, sauf contre-productif ou périmé ; récupérable = récupéré)
+- ALERTE messen.mjs : le train 4 est POSÉ dans l'essai (b3f62591a8). Interdiction de lancer messen.mjs depuis l'essai jusqu'au train 5 (rebase-vitesse4 19c395e043 remet la garde /lohn/i). B2 prévenu. K-TRAIN-5 : la garde doit être dans le train 5, banc qui le prouve (contre-épreuve : fichier fictif *lohn* dans dist → refusé).
+- c2-codiert-getestet : scripts/c2-mutation/liste-codiert-getestet-1219.mjs → RÉCUPÉRER dans le train 5 s'il ne lit aucun fichier de paie (vérif sous pathspec + lancement sous wache) ; sinon NON PROUVÉ (ligne EXCLU).
+- 8 LIVRER non couvertes :
+  - c2-relecture-pose-n 0697a99276 : RELECTURE-POSE-N.md + les 2 bancs non-PGlite → train 5 ; le banc PGlite → EXCLU (décision c).
+  - c2-langsam-c1 a585afb311 : _langsam.js, _langsamC1.js, langsam-c1-1219-chromium, szenen.js → train 5.
+  - c2-kontinuitaet-experte 552a36ae5a (CODE F38) : lot K-KONTINUITAET (Opus) : rebase sur l'essai, clé AUS + fiche, bancs UTC+Berlin, relecture K-REVUE-2 → train 5 ou 6.
+  - 5 .patch « besoins » (besoins-audit-final, langue-patches, patchs-js, patchs-langsam, raccords-c1) : pour CHAQUE patch, `git apply --check` + patch-id contre l'essai b3f62591a8 → déjà dedans = REMPLACÉE (preuve) ; applicable et utile = lot dans le train 5 (sous clé si code visible) ; la partie migration → lister le fichier, COORD2 l'applique à la pose n.
+  - c2-petits-correctifs b7684880d0 : ÉCARTÉE acceptée SEULEMENT avec preuve : pour chacun des 72 fichiers différents, montrer que l'essai a une version plus récente qui couvre la même ligne (blame / log). Tout fichier sans preuve → récupéré dans le train 5.
+- rebase-terrain-app-reelle f02dedd0a2 : NON PROUVÉ paie (welt.mjs) accepté, ligne EXCLU.
