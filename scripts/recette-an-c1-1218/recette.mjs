@@ -161,6 +161,12 @@ async function sitzung(drole, breite) {
       // Diagnostic : le bouton voisin désactivé (lien présent mais indisponible) et sa raison, sinon rien.
       const z = document.querySelector("[data-ziel-anker]"); return "Geste fehlt" + (z ? ` (Knopf ${z.disabled ? "gesperrt" : "da"} : ${(z.parentElement && z.parentElement.innerText || "").replace(/\s+/g, " ").slice(0, 120)})` : document.querySelector("[data-wahl]") ? " (Steuerung da, kein Link)" : " (keine Steuerung)"); }, s.geste).catch(() => "Geste fehlt");
     if (s.reiter || s.geste) { await page.waitForTimeout(300); await ruhig(15000); }
+    // TERRAIN 19.12 (Mängel UTC « Basis instabil » / cx 236.0 ≠ 237.1 : ville Planspiel animée) : on attend la FIN de
+    // l'animation avant la capture — le même innerHTML sur 3 relevés à 400 ms d'écart (12 s au plus). Un écran qui bouge
+    // encore au bout du délai est noté « stabil: false » (défaut de mesure, jamais un défaut de clé).
+    const stabil = await (async () => { let vor = null, gleich = 0; const bis = performance.now() + 12000;
+      while (performance.now() < bis) { const h = await page.evaluate(() => (document.querySelector("main") || document.body).innerHTML.replace(/_r_[0-9a-z]+_/g, "_r_")).catch(() => null);
+        if (h !== null && h === vor) { if (++gleich >= 2) return true; } else gleich = 0; vor = h; await page.waitForTimeout(400); } return false; })();
     const z = await page.evaluate(() => {
       const wurzel = document.querySelector("main") || document.body;
       // Les attributs de temps de vie (style d'animation, horodatage de rendu) ne sont pas retirés : on compare le DOM tel quel.
@@ -168,7 +174,7 @@ async function sitzung(drole, breite) {
       // pas du contenu ; ils sont ramenés à « _r_ » (et rien d'autre n'est touché).
       return { pfad: location.pathname, text: (wurzel.innerText || ""), html: wurzel.innerHTML.replace(/_r_[0-9a-z]+_/g, "_r_"), verweigert: /Diese Seite gibt es nicht|keinen Zugriff|nicht freigegeben/i.test(document.body.innerText || "") };
     }).catch((e) => ({ pfad: "?", text: "", html: "", fehler: String(e).slice(0, 120) }));
-    schirme.push({ id: s.id, griff, ...z, konsole: konsole.slice(k0), http: fehler.slice(f0), schreib: schreib.slice(s0) });
+    schirme.push({ id: s.id, griff, stabil, ...z, konsole: konsole.slice(k0), http: fehler.slice(f0), schreib: schreib.slice(s0) });
   }
   await browser.close();
   return { boot: { fremd: fremd.length }, schirme, schreib };
@@ -196,7 +202,7 @@ for (const drole of ROLLEN) for (const breite of BREITEN) {
     for (const x of neuH) mangel("*", profil, B.id, "HTTP", x);
     for (const l of lecksZaehlen({ drole, basis: A.text, an: B.text, maNamen: MA_NAMEN, maSelbst })) mangel("*", profil, B.id, "Leck " + l.art, l.detail);
     const instabil = w.schirme[i].html !== A.html;
-    if (A.html !== C.html && instabil) mangel("—", profil, B.id, "Basis instabil", "les deux bases diffèrent déjà (rendu tardif) : comparaison AUS non probante");
+    if (A.html !== C.html && instabil) mangel("—", profil, B.id, "Basis instabil", `les deux bases diffèrent déjà (rendu tardif) : comparaison AUS non probante · ruhig ${[w.schirme[i], A, C].map((x) => (x.stabil ? "ja" : "nein")).join("/")}`);
     else if (A.html !== C.html) {
       let j = 0; while (j < A.html.length && A.html[j] === C.html[j]) j++;
       mangel("*", profil, B.id, "AUS ≠ Basis", `HTML ${A.html.length}→${C.html.length} Bytes, erste Abweichung bei ${j}: «${A.html.slice(Math.max(0, j - 40), j + 60)}» / «${C.html.slice(Math.max(0, j - 40), j + 60)}»`);
