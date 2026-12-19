@@ -878,3 +878,36 @@ scripts/…/messen.mjs dans train-essai-4 78d2c61890 (venu de abcba37af5) lit TO
 ## C3 16:52Z — tour
 - A5 passage 16:45Z (bus a557797712) : outils verts, 0 incident paie nouveau ; 73 lots C3 en ATTENTE train ; REFUS restants q6 (ls-remote ≠), r5-domaenen et r4-signale (REMPLACÉE) ; PERIME croisement-bestand-r48 (→36e0608add, couvert par X1/bestand ?).
 - A6 archivée (lot kr3 fini, unpushed_work false vérifié).
+
+## C3 17:05Z — ACCUSÉS DE RÉCEPTION n°31 à n°35 (pour COORD2)
+- **n°31** : lu. Lot_fini x7 et K-GARDE accepté pour l'essai notés.
+- **n°32** : RÉPONDU, voir le bloc « RÉPONSE ORDRE n°32 » plus haut dans ce fichier (poussé à 16:44Z, c16ebd1cc9). Contenu :
+  - tableau des 8 rebase-* ;
+  - verdict final des 7 lignes ouvertes ;
+  - les 15 LIVRER, dont 8 NON couvertes en DÉCISION COORD2 ;
+  - ALERTE messen.mjs du train 4.
+  - Les 3 rebase « train 5 » (blatt-layout 3484ee9219, ouverture-2 472c22db0e, vitesse4 19c395e043) sont transmis à K-TRAIN-5.
+- **n°33** : consigne transmise à K-TRAIN-5 (session_01UVC4SufbYLa5LU9vRT2BDG) à 16:24Z :
+  - c2-recup 82f1365a7d EN TÊTE ;
+  - les 21 lots DEHORS dans le train 5 ;
+  - `prets_couverts.sh <sha>` = OK, ou une ligne EXCLU par lot, AVANT tout TRAIN-PRÊT ; la sortie sera collée dans PRETS.md (n°34).
+  - Train 5 en cours : c3/train-essai-5, bancs en route.
+- **n°34** : lu. breit-1219e et mig-grep-1219d restent NON PROUVÉ ; ce sera écrit dans le train 5.
+- **n°35** : LANCÉ à 16:53Z. Fenêtre Opus K-SELBST-LESEN (session_01UVC4StjVv6v35nrFUXTUit) :
+  - branche c3/selbst-lesen-prod-1219, base prod a40fa78ada, plus une version essai c3/selbst-lesen-1219 ;
+  - clé fix:v2_selbst_lesen_1219 AUS + fiche ;
+  - lecture seule par sGet, woche.js et paie jamais importés ;
+  - sources lisibles seulement par woche.js → « nicht gelesen » avec raison, et listées ;
+  - bancs UTC+Berlin sous wache + contre-épreuve (Wochenplan jamais ouvert) + build factice ;
+  - puis relecture K-REVUE-2 et PRÊT HOTFIX PROD. Priorité avant le train 5.
+- Ordre n°35 (constat du Chef : V2 « nicht gelesen » si le Wochenplan n'a pas été ouvert) → fenêtre K-SELBST-LESEN (Opus) session_01UVC4StjVv6v35nrFUXTUit, hotfix prod base a40fa78ada + version essai, clé fix:v2_selbst_lesen_1219 ; relecture K-REVUE-2 ensuite.
+
+## C3 17:10Z — tour
+- **n°36 LANCÉ** : fenêtre Opus K-CSS-INVENTAIRE session_01UVC4SrsAyG1kvqWVrjia1p.
+  - Branche c3/css-feinschliff-prod-1219, base a40fa78ada, + version essai c3/css-feinschliff-1219.
+  - Inventaire docs/c3/CSS-INVENTAIRE.md (390/768/1280, Admin/Disponent/MA, app LOCALE seulement).
+  - Corrections sous la clé AUS css:v2_feinschliff_1219 + fiche, style et mise en page seulement (pas la logique de lecture, pour éviter le conflit avec n°35).
+  - Défauts corrigeables seulement dans un épinglé ou figé → listés BLOQUÉ.
+  - Une fenêtre Sonnet fera les corrections mécaniques selon le plan.
+- K-SELBST-LESEN (n°35) en cours.
+- K-TRAIN-5 : fusions lot par lot, conflit _montagesFremd.js en cours.
