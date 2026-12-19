@@ -13,6 +13,8 @@
 //   ⑧ AN : une ligne de la liste « Baustellen » ouvre l'univers ; la fiche d'une Baustelle n'en recopie plus les personnes,
 //      elle y mène (« Das Innere der Baustelle öffnen ») ; AUS : la liste ouvre la fiche, « Wer arbeitet hier » reste ;
 //   ⑨ AN : zoomer au-delà du maximum sur une maison ouvre son univers ; AUS : la ville reste au maximum, rien ne s'ouvre.
+//   ⑩ AN : une Baustelle connue par un projet actif seulement (« Südtor », bau.1c36798f) ouvre son univers ;
+//   ⑪ RELEVES=<dossier> : les captures de cet univers (390, 768, 1440, 1920 ; clair et sombre).
 //  DONNÉES INVENTÉES (Baustellen, personnes : « (erfunden) »).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -210,6 +212,21 @@ describe("INTÉRIEURS 1218 · Chromium", () => {
     }
   }, 600000);
 
+  it("⑩ une Baustelle connue par un projet seulement (« Südtor », bau.1c36798f, relevé innen-abdeckung de PLANSPIEL-3) ouvre son univers", async () => {
+    const { context, page, fehler } = await oeffnen();
+    try {
+      expect(await page.evaluate(() => { const w = window.PL_APP.innen.was("bau.1c36798f"); return w ? w.art : null; })).toBe("innen");
+      expect(await page.evaluate(() => window.PL_SEITE.innen("bau.1c36798f"))).toBe(true);
+      await geladen(page); await page.waitForTimeout(300);
+      const z = await zustand(page);
+      expect(z.h1).toBe("Südtor (erfunden)");
+      expect(z.pfad).toEqual(["Stadt", "Baustellen", "Südtor (erfunden)"]);
+      await page.keyboard.press("Escape"); await page.waitForTimeout(300);
+      expect((await zustand(page)).schicht).toBe(false);
+      expect(fehler).toEqual([]);
+    } finally { await context.close(); }
+  }, 300000);
+
   it("⑨ zoomer au-delà du maximum sur une maison ouvre son univers (AUS : rien ne s'ouvre)", async () => {
     for (const innen of [true, false]) {
       const { context, page, fehler } = await oeffnen({ innen });
@@ -238,6 +255,21 @@ describe("INTÉRIEURS 1218 · Chromium", () => {
         await page.keyboard.press("Escape"); await page.waitForTimeout(200);
         await klick(page, "prof.chefin"); await geladen(page); await page.waitForTimeout(500);
         await page.screenshot({ path: path.join(RELEVES, `innen-profil-${breite}-${dark ? "dunkel" : "hell"}.png`) });
+      } finally { await context.close(); }
+    }
+  }, 900000);
+
+  it.skipIf(!RELEVES)("⑪ captures de « Südtor » (bau.1c36798f, RELEVES)", async () => {
+    fs.mkdirSync(RELEVES, { recursive: true });
+    for (const [breite, hoehe, skala] of [[390, 844, 2], [768, 1024, 2], [1440, 900, 2], [1920, 1080, 2]]) for (const dark of [false, true]) {
+      const { context, page, fehler } = await oeffnen({ breite, hoehe, dark, skala });
+      try {
+        expect(await page.evaluate(() => window.PL_SEITE.innen("bau.1c36798f"))).toBe(true);
+        await geladen(page); await page.waitForTimeout(500);
+        const z = await zustand(page);
+        expect(z.h1).toBe("Südtor (erfunden)"); expect(z.scrollX).toBeLessThanOrEqual(0);
+        await page.screenshot({ path: path.join(RELEVES, `innen-suedtor-${breite}-${dark ? "dunkel" : "hell"}.png`) });
+        expect(fehler).toEqual([]);
       } finally { await context.close(); }
     }
   }, 900000);
