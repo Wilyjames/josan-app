@@ -1,0 +1,34 @@
+diff --git a/docs/schalter/concept-v2-gedaechtnis-1216.md b/docs/schalter/concept-v2-gedaechtnis-1216.md
+index 1f5f4e4006..baa5a06e74 100644
+--- a/docs/schalter/concept-v2-gedaechtnis-1216.md
++++ b/docs/schalter/concept-v2-gedaechtnis-1216.md
+@@ -6,7 +6,7 @@
+ **Profil** : Einsatzleiter (verantwortlich für Lektionen), Statistiker (Mitleser); andere Büro-Profile lesen nur ihr eigenes Gedächtnis („Was du entschieden hast und was daraus wurde“).
+ 
+ **Rückweg** : clé absente ou ≠ "an" → aucun fichier de l'app n'importe `src/modules/v2/gedaechtnis/voreinstellung.js` ;
+-l'app est identique à l'octet (banc `gedaechtnis/__tests__/voreinstellung-1219.test.js`).
++l'app est identique à l'octet (banc `gedaechtnis/__tests__/voreinstellung-1219.test.js`). Rien n'est écrit en base : aucune donnée à défaire.
+ 
+ Lohn/Projekte : manuell, auf Wunsch des Chefs. Aucun réglage de ce moteur ne lit ni ne règle la paie, les Projekte, Aufträge, Nachträge ou Angebote.
+ 
+diff --git a/docs/schalter/ma-sicht-nur-ich-1219.md b/docs/schalter/ma-sicht-nur-ich-1219.md
+index abc32c0fb6..1b7fe54458 100644
+--- a/docs/schalter/ma-sicht-nur-ich-1219.md
++++ b/docs/schalter/ma-sicht-nur-ich-1219.md
+@@ -5,6 +5,16 @@
+   rend son entrée telle quelle (même référence).
+ * Lot I156 (C2-SICHT-MA-HORS-V2, compte 2, 19.12.2026). Rapport : `docs/plan-1217/compte2/audit/SICHT-MA-HORS-V2.md`.
+ 
++**Profil** : nur Mitarbeiter-Konten (Mein Zwilling, Dein Stand) — der Mitarbeiter sieht nur die eigene Schicht, die eigene Unterkunft und die eigene Fahrgemeinschaft, auch wenn ein Kollege denselben Namen trägt. Büro-Profile: keine Änderung.
++
++**Empfehlung: an** — la clé ferme une fuite vers un homonyme (règle M8 : l'id seul décide) ; AUS garde la fuite mesurée par le banc.
++
++**Rückweg** : clé absente ou ≠ "an" → app identique (chaque fonction de `nurIch1219.js` rend son entrée telle quelle) ; rien n'est écrit en base, aucune donnée à défaire.
++
++Lohn/Projekte : manuell, auf Wunsch des Chefs. La clé ne lit ni ne règle la paie, les Projekte, Aufträge, Nachträge ou Angebote.
++
++Valeurs par défaut : aucune valeur à régler (source : `src/modules/maHeute/nurIch1219.js`, règle M8 `maHeute/logic.js#meineSchicht`).
++
+ ## Ce qui fuit (clé AUS)
+ Le banc Chromium `scripts/c2-sicht-ma-hors-v2/sicht-ma-hors-v2.chromium.test.mjs` pose un HOMONYME : une autre fiche, même
+ nom que le compte. Trois écrans du Mitarbeiter cherchent la personne PAR LE NOM et montrent ce qui appartient à l'homonyme :

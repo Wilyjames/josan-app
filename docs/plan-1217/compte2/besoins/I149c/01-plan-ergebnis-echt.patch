@@ -1,0 +1,12 @@
+diff --git a/src/modules/v2/pilot/plan.js b/src/modules/v2/pilot/plan.js
+index ffb93e6..17fb648 100644
+--- a/src/modules/v2/pilot/plan.js
++++ b/src/modules/v2/pilot/plan.js
+@@ -152,6 +152,7 @@ export const SCHLUESSEL = Object.freeze([
+   { key: "concept:v2_ecran_wochenplan_1217", phase: "vorbereitung", sieht: PLAN, was: "Wochenplan-Band" },
+   { key: "concept:v2_ecran_tafel_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Kennzahlen-Tafel 6.4 in der Lage" },
+   { key: "concept:v2_ergebnis_1218", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle" },
++  { key: "concept:v2_ergebnis_echt_1219", phase: "vorbereitung", sieht: PLAN, was: "Ergebniskontrolle auf den echten Daten (A8)" },   // I149c : fiche 85fa90b5cb (Profil = Ansicht „plan“), aucun verdict §B → vorbereitung
+   { key: "concept:v2_libellen_1218", phase: "vorbereitung", sieht: PLAN, was: "Abdeckung im Plan" },
+   { key: "concept:v2_gedaechtnis_1216", phase: "vorbereitung", sieht: PLAN, was: "Gedächtnis (eigene Entscheidungen)" },
+   { key: "concept:v2_quellen_zeit_1218", phase: "vorbereitung", sieht: PLAN, was: "Quellen und Zeit" },
