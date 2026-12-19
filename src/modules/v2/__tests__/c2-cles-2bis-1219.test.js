@@ -114,6 +114,7 @@ const LECTEUR = {
   "fix:v2_bestaetigt_ungelesen_1219": "ansicht/quote/quoteEcht.js",   // I161b : la Lage ne dit plus 100 % bestätigt sans porte de confirmation lue
   "fix:v2_vergleich_nicht_gelesen_1219": "vergleichng/schalter.js",   // I164c : clé c2 neuve, fiche fix-v2-vergleich-nicht-gelesen-1219.md
   "fix:v2_zwilling_echt_zugang_1219": "ansicht/zwilling/echtZugang.jsx",   // I167b (C2-ZWILLING-ECHT-ZUGANG) : Büro/Strategie réels avec echte_daten AN, fiche c2
+  "concept:v2_wochen_ordnung_1219": "personal/lesen/wocheLesen.js",   // I154g : semaines lues par leur lundi (besoin I161)
 };
 const CLES = Object.keys(LECTEUR);
 // I145b · RÈGLE ÉCRITE (aucune exemption au cas par cas) : une fiche docs/schalter/*-1219.md est une fiche c2 si le commit qui l'a
@@ -181,7 +182,7 @@ describe("§2bis · inventaire fermé des clés c2", () => {
     expect(ohne).toEqual([]);
   });
   it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
-    expect(CLES.length).toBe(88);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219
+    expect(CLES.length).toBe(89);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219
     const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
   });
