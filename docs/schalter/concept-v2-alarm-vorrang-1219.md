@@ -14,6 +14,8 @@ Aucune migration, aucune écriture, aucun envoi.
 Einsatzleitung, QM). Die Einsatzleitung handelt zuerst; die Geschäftsführung bekommt die Meldung sofort, nicht erst bei Fristablauf.
 Ein Mitarbeiter-Konto bekommt nichts Neues. Kein Inhalt der Meldung: nur „Schicht ohne Besetzung“.
 
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Rien ici ne lit la paie ni n'automatise un projet : aucune migration, aucune écriture, aucun envoi.
+
 **Concept** : ch. 12.1 (`docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md` l. 901) « Alerte grave du terrain | Circuit prioritaire
 prévu par Josan, destinataires habilités et suivi | Accusé et traitement dans la voie métier prévue » ; ch. 12.3 (l. 918) « Les voies
 d'alerte prioritaires déjà définies par Josan restent distinctes du classement économique ». Le circuit de Josan pour `arbeitsunfall`
