@@ -2,7 +2,7 @@
 // ligne des Stammdaten) n'avaient pas l'indicateur « <Vorname> bearbeitet gerade ». Attendu : il y est ;
 // celui qui peut écrire se signale (`ich`), celui qui lit voit seulement.
 import { describe, it, expect } from "vitest";
-import { jsxElement, jsxAusfuehren } from "./_app.js";
+import { APP, jsxElement, jsxElementAb, jsxAusfuehren } from "./_app.js";
 
 const BG = "BearbeitetGerade";
 
@@ -22,7 +22,19 @@ describe("LOT C · F4 — « bearbeitet gerade » sur les fiches d'App.jsx", () 
     expect(ohne.props).toMatchObject({ art: "schicht", id: "KW-A|1|4", ich: false });
   });
   it("Mitarbeiter (ligne des Stammdaten) : `ich` quand MA ligne a le focus et que j'ai le droit ; la ligne pose le focus", async () => {
-    const jsx = jsxElement(BG, 'art="mitarbeiter"');
+    // Attendu mis à jour (V2-RECETTE 19.12, COORD) : depuis ec622489af (REPRISE 18.12, lot stammdaten-ma-anlage-1218, StammdatenSchirm.jsx),
+    // la cellule Name est un ternaire `maAnlage ? <td>…MaNameFeld…</td> : <td>…StammTextFeld…</td>` et CHAQUE branche porte le même
+    // <BearbeitetGerade art="mitarbeiter" …/>. Attendu : exactement 2 éléments, IDENTIQUES, sur la ligne du ternaire maAnlage ; un 3e,
+    // ou deux textes qui divergent, rougit le banc. Le code commun est exécuté (même comportement dans les deux branches).
+    const treffer = [];
+    for (let i = 0; i < APP.length; i += 1) for (let s = APP[i].indexOf(`<${BG} `); s >= 0; s = APP[i].indexOf(`<${BG} `, s + 1)) {
+      const t = jsxElementAb(i, s);
+      if (t.includes('art="mitarbeiter"')) treffer.push({ t, zeile: APP[i] });
+    }
+    expect(treffer).toHaveLength(2);
+    expect(treffer[0].t).toBe(treffer[1].t);
+    for (const { zeile } of treffer) expect(zeile).toMatch(/\{maAnlage\?<td\b[\s\S]*:<td\b/);
+    const jsx = treffer[0].t;
     const m = { id: "m7", name: "Testperson Sieben" };
     const el = (maFokus, maDarf) => jsxAusfuehren(jsx, { BearbeitetGerade: BG, m, maFokus, maDarf });
     expect((await el("m7", true)).props).toMatchObject({ art: "mitarbeiter", id: "m7", ich: true });
