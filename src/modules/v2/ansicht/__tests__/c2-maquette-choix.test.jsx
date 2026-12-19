@@ -16,7 +16,7 @@ import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
 import { V2Vergleich } from "src/modules/v2/ansicht/V2Vergleich.jsx";
 window.__zeigen = (drole) => {
-  const karte = { "concept:v2_ecran_vergleich_1217": "an", "concept:v2_inverse_1219": "an", "concept:v2_ecran_choix_1219": "an" };
+  const karte = { "concept:v2_ecran_vergleich_1217": "an", "concept:v2_inverse_1219": "an", "concept:v2_ecran_choix_1219": "an", "concept:v2_faisable_1219": "an" };   // BESOIN choix-tor : la carte Gewissheit passe par la porte anfrageTor.js
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte); akteurLeserSetzen(() => ({ drole }));
   if (window.__root) window.__root.unmount();
   window.__root = createRoot(document.getElementById("wurzel"));

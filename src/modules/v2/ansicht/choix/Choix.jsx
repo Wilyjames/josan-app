@@ -12,7 +12,7 @@ import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { v2ChoixAn } from "./schalter.js";
 import { gewissheitTafel, abwaegungTafel, VORRANG, VORRANG_STANDARD, anzeige } from "./choixWelt.js";
-import { STUFE_TEXT } from "../../szenario/anfrage.js";
+import { STUFE_TEXT } from "../../szenario/anfrageTor.js";
 
 const STUFEN = [3, 2, 1];
 /** C2-MAQUETTE : au bureau, les variantes côte à côte (maquette, Vergleich) — libellé et valeur restent proches. */
@@ -20,7 +20,7 @@ const CHOIX_CSS = "@container v2e (min-width:46rem){.v2e .v2c-reihe{display:grid
 
 export function Gewissheit() {
   const [fuhrpark, setFuhrpark] = useState(true);
-  const t = useMemo(() => gewissheitTafel({ fuhrparkGelesen: fuhrpark }), [fuhrpark]);
+  const t = useMemo(() => gewissheitTafel({ fuhrparkGelesen: fuhrpark }), [fuhrpark]); if (!t) return null;   // concept:v2_faisable_1219 AUS : la carte n'est pas rendue
   const g = t.gewissheit;
   return (
     <div className="v2e-karte v2e-neu" data-choix="gewissheit" data-fall={g.fall} data-stufe={g.stufe}>
