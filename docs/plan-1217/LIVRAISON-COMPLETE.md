@@ -530,6 +530,14 @@ Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-b
 | reprise/c2-int-banc-croise-b-1219-tete2 | 4675f9a9c0 | DÉJÀ DEDANS (813997e1de : a8e50ef16a, même union reelWelt.js) |
 | reprise/c2-seul-ma-nur-id-quellen-1219 | 79810f27f9 | REMPLACÉE PAR la branche fondue reprise/c2-seul-sicht-ma-nur-ich-tete-1219 (I157c) |
 
+## A-quattuordecies. Verdicts c2 — ronde 06:00Z (oublis.sh PROD=0cfa530676)
+
+| Branche | sha | Verdict |
+|---|---|---|
+| reprise/c2-seul-bancs-froids-1219 | c480842cd4 | LIVRER à la place de 826b06371e (P-49) : la suite retire l'ajout ma-sicht-nur-ich de la liste et de la fiche (propriétaires I157c / I163) ; c2-cles-2bis 137/138 = même rouge que la tête nue |
+| reprise/c2-seul-echt-13-19-1219 | cca9e0d3b4 | LIVRER (bancs + rapport seuls ; §13.1 14.3 16.3 16.6 17.1 19.1 19.3 GETESTET-PRÊT ; BESOIN C1 §13.4 §19.2) |
+| reprise/c2-seul-i150e-1219 | 7bde9f88ac | DOCS-BANC (patchs C1 besoins/I150e : assistant bureau sous fix:assistent_ma_abwesend_1219 ; Plan.jsx « Std. » sous fix:ma_plan_std_1219) |
+
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
 (360/390/414/1280 × clair/sombre, profils chefin/master/teamleiter/einsatzleiter/verwaltung + un MA : 0 débordement horizontal,
