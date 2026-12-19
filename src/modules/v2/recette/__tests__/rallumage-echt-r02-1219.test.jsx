@@ -68,7 +68,21 @@ const ECRANS = (gut) => ({
   "Selbstständigkeit (R1 : Selbst, Fälle, Überwachung)": () => h(V2Selbst, { porten: selbstPorten(gut) }),
   "Ausführung (R1 : Ausführung, drei Fragen)": () => h(V2Ausfuehrung, { dienste: ausfDienste(gut), adresse: "" }),
 });
-async function text(el) { let r = zeichnen(el); for (let i = 0; i < 6; i += 1) await ruhe(); r = zeichnen(el); const t = r.allesText(); abbauen(); return t; }
+// STABIL (B 19.12, 1 échec sur 3 en Berlin) : un nombre FIXE de tours ne suffit pas sous charge (portes async). On redessine jusqu'à ce
+// que le texte soit STABLE (3 tours identiques, au moins 6 tours) ou que `bis(t)` soit vrai ; au plus 60 tours, sinon on rend le dernier
+// texte (la contre-épreuve rougit alors, sans attente infinie). « 0 montant » n'est donc jamais jugé sur un écran pas encore chargé.
+async function text(el, bis = null) {
+  zeichnen(el);
+  let t = "", vorher = null, gleich = 0;
+  for (let i = 0; i < 60; i += 1) {
+    await ruhe();
+    t = zeichnen(el).allesText();
+    if (bis && bis(t)) break;
+    gleich = t === vorher ? gleich + 1 : 0; vorher = t;
+    if (!bis && i >= 5 && gleich >= 2) break;
+  }
+  abbauen(); return t;
+}
 function welt(profil, gut) {
   schalterLeserSetzen(() => KARTE);
   alsProfil(profil);
@@ -211,6 +225,6 @@ describe("RALLUMAGE R0–R2 · « aucun € » hors GELD_PROFILE (montant piég�
   }
   it("contre-épreuve : le profil Geld (chefin) voit le montant piégé sur l'Ausführung — le piège atteint l'écran", async () => {
     welt("chefin", true);
-    expect(betraege(await text(ECRANS(true)["Ausführung (R1 : Ausführung, drei Fragen)"]())).length).toBeGreaterThan(0);
+    expect(betraege(await text(ECRANS(true)["Ausführung (R1 : Ausführung, drei Fragen)"](), (t) => betraege(t).length > 0)).length).toBeGreaterThan(0);
   });
 });

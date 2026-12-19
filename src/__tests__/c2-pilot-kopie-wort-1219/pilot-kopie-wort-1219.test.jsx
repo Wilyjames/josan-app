@@ -13,7 +13,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
+import { PAIE_NAME } from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -31,9 +32,11 @@ const WURZEL = process.cwd();
 const REF = new URL("./pilot-kopie-wort-1219.json", import.meta.url);
 const SCHLUESSEL = "fix:pilot_kopie_wort_1219";
 const ECHT = "concept:v2_echte_daten_1217";
-const ALLE_V2 = (() => { const s = new Set(); const geh = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n);
+const paieName = (p) => { const r = path.relative(WURZEL, p).split(path.sep).join("/"); return /(^|\/)lohn/i.test(r) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
+const v2Lesen = () => { const s = new Set(); const geh = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); if (paieName(p)) continue;   // PAIE : exclu par son NOM, AVANT stat et lecture
   if (fs.statSync(p).isDirectory()) { if (n !== "__tests__") geh(p); } else if (/\.(js|jsx)$/.test(n) && !/lohn/i.test(n)) for (const m of fs.readFileSync(p, "utf8").matchAll(/"(concept:v2_[a-z0-9_]+)"/g)) s.add(m[1]); } };
-  geh(path.join(WURZEL, "src")); return [...s].filter((k) => !/lohn/i.test(k)).sort(); })();
+  geh(path.join(WURZEL, "src")); return [...s].filter((k) => !/lohn/i.test(k)).sort(); };
+const ALLE_V2 = v2Lesen();
 const karte = (extra) => { const k = {}; for (const s of ALLE_V2) k[s] = "an"; k["fix:v2_sans_kopie_1219"] = "an"; Object.assign(k, extra);
   for (const [s, v] of Object.entries(k)) if (v === undefined) delete k[s]; schalterLeserSetzen(() => k); _readFromFuerBank(k); return k; };
 const VARIANTEN_AUS = {
@@ -98,3 +101,14 @@ if (process.env.I148I_REFERENZ === "1") {
     });
   });
 }
+
+describe("PAIE (COORD 19.12) : aucun fichier de paie n'est jamais ouvert", () => {
+  it("lecture sous fs espionné : 0 fichier de paie lu ; la liste exclut bien de vrais fichiers", () => {
+    const spion = vi.spyOn(fs, "readFileSync");
+    let gelesen;
+    try { v2Lesen(); gelesen = spion.mock.calls.map(([f]) => path.relative(WURZEL, String(f)).split(path.sep).join("/")); } finally { spion.mockRestore(); }
+    expect(gelesen.length).toBeGreaterThan(100);
+    expect(gelesen.filter((f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f))).toEqual([]);
+    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/lib/lohnPruefung.js", "src/modules/lohn/a.js", "src/x/lohnsaetze.js"]) expect(PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f), f).toBe(true);
+  });
+});
