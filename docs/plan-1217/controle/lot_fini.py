@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""OUTIL « LOT FINI » — COORD2/COORD3, plan 1217 (19.12.2026).
+
+Chaque lot terminé passe par cet outil AVANT d'être mis en file pour la prod, et AVANT l'archivage de sa fenêtre.
+
+    python3 -I docs/plan-1217/controle/lot_fini.py BRANCHE SHA FENETRE COMPTE [CLES...]
+        → contrôle automatique, puis inscription dans controle/FILE-PROD.tsv (statut CONTROLE-OK ou REFUS)
+    python3 -I docs/plan-1217/controle/lot_fini.py --etat
+        → état de toute la file : EN-ESSAI / EN-PROD / ATTENTE / PERIME (la branche a bougé) / REFUS
+          et liste des fenêtres ARCHIVABLES (lot en prod ou dans l'essai, et FINI reçu).
+
+Contrôles (tous automatiques, par NOMS de fichiers et diff hors paie ; aucun fichier de paie n'est ouvert) :
+  1. la branche distante pointe sur SHA (ls-remote) ;
+  2. SHA n'est pas déjà dans la prod ;
+  3. aucun fichier de paie touché (par le nom) ;
+  4. fichiers épinglés : 0 ligne ajoutée ; src/styles.js inchangé ;
+  5. aucun lookbehind ajouté dans src ;
+  6. chaque clé nouvelle citée dans le diff a sa fiche docs/schalter (titre « # <clé> ») ;
+  7. aucune clé interdite mise à "an" dans le diff ;
+  8. migrations nouvelles listées (à appliquer par COORD2 au déploiement : rien n'est oublié).
+"""
+import datetime, os, re, subprocess, sys
+
+BUS = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
+os.chdir(BUS)
+D = "docs/plan-1217"
+FILE = f"{D}/controle/FILE-PROD.tsv"
+PAIE_NAME = re.compile(r"lohn|AbwesenheitenView|vertretungQuelle|lohnPruefung|maLohnSicht|(^|/)woche\.js$", re.I)
+EPINGLES = ["App.jsx", "AssistentFrage", "ZwillingModulBand", "MeinZwilling.jsx", "LeitstandPremium", "planZwilling",
+            "NetzCockpit", "KraftstoffLeitstand", "PlanspielTor"]
+EXCL = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude)src/modules/lohn",
+        ":!src/lib/woche.js", ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/vertretungQuelle.js",
+        ":(exclude,glob)**/lohnPruefung.js", ":(exclude,glob)**/maLohnSicht.js"]
+INTERDITES = re.compile(r"lohn|paie|projekte|dokumente:blob|kv\.spiegel_fehler_alarm|fix:ma_suche_ersatz_1218"
+                        r"|tagesbericht:(datenschutz|aufbewahrung_loeschen)|netz:(testmodus_1201|qe_saisie_1202)"
+                        r"|fix:projekte_kein_falsches_gruen_1219", re.I)
+ENTETE = "date\tbranche\tsha\tfenetre\tcompte\tstatut\tmigrations\tcles\tremarque\n"
+
+
+def git(*a):
+    return subprocess.run(["git", *a], capture_output=True, text=True).stdout
+
+
+def ok(*a):
+    return subprocess.run(["git", *a], capture_output=True).returncode == 0
+
+
+def prod():
+    return open(f"{D}/PROD-SHA").readline().strip()
+
+
+def essai():
+    return git("rev-parse", "origin/reprise/pose-1218-n-essai").strip()
+
+
+def lignes():
+    if not os.path.exists(FILE):
+        return []
+    return [l.rstrip("\n").split("\t") for l in open(FILE, encoding="utf-8").readlines()[1:] if l.strip()]
+
+
+def controle(branche, sha, fenetre, compte, cles_annoncees):
+    git("fetch", "-q", "origin", branche)
+    refus, notes = [], []
+    distant = git("ls-remote", "origin", f"refs/heads/{branche}").split("\t")[0]
+    full = git("rev-parse", sha).strip()
+    if not distant or not full or distant != full:
+        refus.append(f"ls-remote {distant[:10] or 'absent'} ≠ {sha[:10]}")
+    P = prod()
+    if full and ok("merge-base", "--is-ancestor", full, P):
+        refus.append("déjà dans la prod")
+    # base = la plus proche entre prod et essai (un lot bâti sur l'essai est jugé contre l'essai)
+    bases = [git("merge-base", r, full).strip() for r in (P, essai())]
+    bases = [b for b in bases if b]
+    base = min(bases, key=lambda b: int(git("rev-list", "--count", f"{b}..{full}").strip() or 0))
+    notes.append(f"base {base[:10]} ({git('rev-list', '--count', f'{base}..{full}').strip()} commits)")
+    noms = [n for n in git("diff", "--name-only", base, full).split("\n") if n]
+    paie = [n for n in noms if PAIE_NAME.search(n)]
+    if paie:
+        refus.append(f"{len(paie)} fichier(s) de paie touché(s) (noms seulement, non ouverts)")
+    for ligne in git("diff", "--numstat", base, full, "--", "src", *EXCL).split("\n"):
+        p = ligne.split("\t")
+        if len(p) == 3 and any(p[2].endswith(e) or f"/{e}" in p[2] for e in EPINGLES) and p[0] not in ("0", "-"):
+            refus.append(f"épinglé {p[2]} +{p[0]}")
+        if len(p) == 3 and p[2] == "src/styles.js":
+            refus.append("src/styles.js modifié")
+    diff = git("diff", "-U0", base, full, "--", "src", "supabase", "docs/schalter", *EXCL)
+    ajouts = [l[1:] for l in diff.split("\n") if l.startswith("+") and not l.startswith("+++")]
+    diff_app = git("diff", "-U0", base, full, "--", "src", *EXCL, ":(exclude,glob)**/*.test.*", ":(exclude,glob)**/tests/**", ":(exclude,glob)**/__tests__/**")
+    lb = [l[1:].strip()[:80] for l in diff_app.split("\n") if l.startswith("+") and not l.startswith("+++") and re.search(r"\(\?<[=!]", l)]
+    if lb:
+        refus.append(f"{len(lb)} lookbehind ajouté(s) : {lb[0]}")
+    KRE = r"['\"]((?:fix|perf|concept|planspiel|dossier|netz|kv|v2|innen|selbst):[a-z0-9_.]+)['\"]"
+    dans_prod = set(m.strip("'\"") for m in git("grep", "-h", "-o", "-E", r"['\"][a-z0-9]+:[a-z0-9_.]+['\"]", P, "--", "src", *EXCL).split())
+    cles = set(cles_annoncees)
+    for l in ajouts:
+        for m in re.finditer(KRE, l):
+            if m.group(1) not in dans_prod:
+                cles.add(m.group(1))
+    fiches = set((t[2:].split() or [""])[0].strip("`") for t in git("grep", "-h", "-E", "^# ", full, "--", "docs/schalter", *EXCL).split("\n") if t.startswith("# "))
+    sans_fiche = [c for c in sorted(cles) if c not in fiches]
+    for c in sorted(cles):
+        if INTERDITES.search(c) and re.search(re.escape(c) + r".{0,40}['\"]an['\"]", diff):
+            refus.append(f"clé interdite mise à an : {c}")
+    if sans_fiche:
+        notes.append("sans fiche: " + ",".join(sans_fiche))
+    migr = [n for n in noms if n.startswith("supabase/migrations/") and not PAIE_NAME.search(n)]
+    statut = "REFUS" if refus else "CONTROLE-OK"
+    if sans_fiche and not refus:
+        statut = "REFUS"
+        refus.append("clé(s) sans fiche docs/schalter")
+    rem = " ; ".join(refus + notes) or "ok"
+    neuf = not os.path.exists(FILE)
+    with open(FILE, "a", encoding="utf-8") as f:
+        if neuf:
+            f.write(ENTETE)
+        f.write("\t".join([datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), branche, full[:10], fenetre, compte,
+                           statut, ",".join(os.path.basename(m) for m in migr) or "-", ",".join(sorted(cles)) or "-",
+                           rem]) + "\n")
+    print(f"{statut} {branche} {full[:10]} — {rem}")
+    if migr:
+        print("MIGRATIONS À APPLIQUER AU DÉPLOIEMENT :", *migr, sep="\n  ")
+    return 0 if statut == "CONTROLE-OK" else 1
+
+
+def etat():
+    git("fetch", "-q", "origin")
+    P, E = prod(), essai()
+    vu = {}
+    for l in lignes():
+        vu[(l[1])] = l  # dernière ligne par branche
+    print(f"PROD {P[:10]} · ESSAI {E[:10]}")
+    archivables = []
+    for b, l in vu.items():
+        sha = l[2]
+        tete = git("rev-parse", f"origin/{b}").strip()[:10]
+        if ok("merge-base", "--is-ancestor", sha, P):
+            st = "EN-PROD"
+            archivables.append(l[3])
+        elif ok("merge-base", "--is-ancestor", sha, E):
+            st = "EN-ESSAI (à déployer)"
+        elif l[5] == "REFUS":
+            st = "REFUS : " + l[8]
+        elif tete and tete != sha:
+            st = f"PERIME (branche → {tete}, relancer lot_fini)"
+        else:
+            st = "ATTENTE train"
+        nm = 0 if l[6] == "-" else len(l[6].split(","))
+        nc = 0 if l[7] == "-" else len(l[7].split(","))
+        print(f"{st[:60]:60} {b} {sha} [{l[3]}/{l[4]}] migrations={nm} clés={nc}")
+    print("FENÊTRES ARCHIVABLES (lot en prod) :", ", ".join(sorted(set(archivables))) or "aucune")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["--etat"]:
+        etat()
+    elif len(sys.argv) >= 5:
+        sys.exit(controle(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5:]))
+    else:
+        print(__doc__)
+        sys.exit(2)
