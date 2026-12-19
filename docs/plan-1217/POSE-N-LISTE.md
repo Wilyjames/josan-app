@@ -426,6 +426,11 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | P-60 | rouges-probe-fest-hotfix-1219 (PROPOSÉ par V2-RACCORD) | c61f517826 | ROUGES | forme HOTFIX de P-54 (même commit sur la prod 0cfa530676) ; sur la prod 4827b151a4 : conflits générés seuls (fichenIndex, schalterManifest → régénérer) |
 | P-61 | c2-seul-sicht-1218-1219 (PROPOSÉ par V2-RACCORD) | 6a4fac93ea | compte 2 | sicht-1218 ④ : zwilling/reel.js karteEcht passe verdiktFuerLeser (même filtre que les Dienste) ; fusion propre ; **ATTENTION** : change ce qu'un lecteur voit SANS clé → COORD : clé AUS ou correction de droit admise |
 | 290-n2 | DOSSIER rouges-n2 7d7fbcf291 | reprise/dossier-rouges-n2-1219 | NON POSÉ | équivalent de #290 (cherry-pick -x), #290 déjà posé par B à 1173fb4080 |
+| 293 | MZ namen-rallumage R1+R2 (banc noms + PV) | reprise/mz-namen-rallumage-1219 | 09c132ff2f | 16 profils 0 relevé ; contre-épreuve rouge ; exige N1 |
+| 294 | SELBST d124 (migrations 650000 D1, 660000 D4, 670000 D2) | reprise/selbst-d124-1219 | d45be45cf1 | fusion de 9cceb27ef3 ; puis M2 79de709738 dans la même passe |
+| P-58 | c2 referenzen20-cause 9cc2db3e06 | — | LIVRER avec P-52 | |
+| P-59 | QUELLEN factice-g1 51ed7787b2 | reprise/quellen-factice-g1-1219 | POSE N (après hotfix7 dans l'essai) | banc seul, pas de hotfix8 |
+| P-61 | c2 sicht-1218 reel.js 6a4fac93ea | — | RENVOYÉ | change la vue d'un lecteur sans clé → clé AUS exigée |
 | MIGRATIONS DE LA POSE N (COORD, dans CET ordre, staging puis prod, après la série verte) | 20261219510000 (A4 #170) → 20261219540000 (A53 #156, NACH à corriger) → 20261219550000 (KV-A10 #171) → 20261219610000 (droits RECETTE) → 20261219620000 (SELBST A56a, lecture seule) → 20261219640000 (RECETTE kein-40001 #265) → 20261219650000/660000/670000 (SELBST D1/D4/D2, branche unique à venir) | — | COORD | ne PAS appliquer 550000 seule avant : les 510000/540000 trieraient avant une migration appliquée |
 | À REBASER | v2-warum-1218 → REMPLACÉE par 46892ad945, bancs #157 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
