@@ -895,3 +895,27 @@ Méthode : merge-tree dans l'essai + contrôle ligne à ligne des ajouts (absent
 - P-43 dossier-d3-chromium : ABANDONNÉ (doublon de #232).
 - PROD = 1ec2cda549 (HOTFIX7b, 06:22Z) → oublis.sh passe à PROD=1ec2cda549.
 
+### A-tri-c2-0650 · TRI de compte2/PRETS.md depuis 05:43 (ordre COORD 06:26Z) — V2-RACCORD, essai 50d9ecb7db
+Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : merge-tree dans l'essai, lignes ajoutées absentes, fichiers d'app, bancs rejoués si utile.
+
+| entrée | branche @ sha | classe | verdict proposé |
+|---|---|---|---|
+| I141b (d) | c2-seul-rouges-anciens-3-1219 @ 68a2765af1 | (a) | LIVRER : fiche population, une seule ligne Profil → corrige registre-recette-1218 (RESTE A7) ; fusion propre |
+| I146 | c2-recette-n-tete-1219 @ 8fa6f000ce | (a) | LIVRER docs+banc (.jsx.txt) ; son patch besoins n1-stand/01 (sans clé) est REMPLACÉ par 02 (I146b) : ne pas l'appliquer |
+| I146b | c2-seul-faux-vert-a61-1219 @ ec0310e74e (tête, > 154bed343d) | (a) + (c) | LIVRER les 3 commits (bancs : porte A61 remplie explicitement) ; patch 02 n1-stand → liste (c) |
+| I155e | c2-seul-zugang-echt-1219-tete @ 3faefb5845 | (a) | LIVRER le banc zugang-echt ; son patch praefix (besoins/I155/01) : DÉJÀ RÉGLÉ (praefixliste verte, B) |
+| I158c | c2-seul-echt-13-19-1219 @ cca9e0d3b4 | (a) + (c) | LIVRER les bancs ; 4 besoins C1 → liste (c) |
+| I150g | c2-prod-18-1219 @ 352919c37f | (a) | LIVRER docs (PROD-18.md) |
+| I162 | c2-seul-regles-ecran-app-1219 @ ead9b54180 | (a) + (c) | LIVRER rapport + banc ; patch ecran-regeln-1219 (8 fichiers C1 hors v2) → liste (c) |
+| I130d | c2-index-besoins-1219e @ e16bda726e (tête, > ec650031fb) | (a) | LIVRER (contenu seul, 2 commits) ; REMPLACE le contenu de P-38 |
+| P-55 suite | c2-seul-echt-2-7-hotfix7-1219 @ eeb9ef0d40 | (a) | LIVRER : echt-i149e-bildschirme aligné sur HOTFIX7 (RESTE A6) |
+| P-57 suite | c2-aus-octet-global-1219-tete2 @ 4be5efdd35 | (a) | LIVRER : fusion propre, aus-octet-global 10/10 annoncé (RESTE A8) |
+| I141b (e) | c2-besoins-i141b-1219 @ 6b87cb2392 | (a) + (d) | LIVRER docs ; ses 3 patchs DÉJÀ RÉGLÉS : 01 speicher-r6 (#287, 10/10), 02 liste-karte (#296, 9/9), 03 zulaessigkeit (18/18 sur l'essai après M2 bis) |
+| I150e | c2-seul-i150e-1219 @ 7bde9f88ac | (a) + (c) | LIVRER docs ; 2 patchs → liste (c) |
+| I154g | c2-seul-wochen-ordnung-1219 @ 281ec5546c (tête) | (b) | CODE D'APP : wocheLesen.js sous concept:v2_wochen_ordnung_1219 AUS, lecteur strict === true ; chemin AUS identique (vérifié au diff : sans clé, l'ordre de weeks est inchangé). À REBASER : conflits c2-cles-2bis-1219.test.js (liste 63 contre 62 d'I163) + générés |
+| I158 | c2-seul-regles-ecran-1219 @ 5ca67e91b8 | (b) | CODE D'APP : V2Tafel.jsx et PilotBranche.jsx affichent la date en TT.MM.JJJJ (anzeigeDatum.js) SANS clé propre (écrans sous leurs clés concept AUS, donc l'app AUS reste identique) ; patchs à la RACINE besoins/I158/ → RENVOYÉ : clé propre exigée (comme P-48, P-61) et patchs à déplacer sous docs/plan-1217/compte2/besoins/ ; prérequis du patch 02 d'I146b |
+| I158d | c2-seul-liste-karte-1219 @ cd916448cb | (d) | DÉJÀ RÉGLÉ par #296 (liste-karte 9/9 et chromium 4/4 sur l'essai) ; conflit liste-karte-1219.test.js → ne pas poser ; son besoin C1 (lage_voll AN à l'octet) → liste (c) |
+| I154d | c2-seul-bancs-froids-1219 @ c480842cd4 | (d) | ABANDONNÉE (C2 06:07Z) |
+| I155e / SYNC 05:48 | 80720db4fd, ee3c5031f0, 4675f9a9c0 (P-39) | (d) | DÉJÀ DEDANS ; P-44 79810f27f9 REMPLACÉE par I157c |
+| I154f, I154h | 486d1bc59a, c3e6bf1711 | (c) | déjà attribués à C par COORD |
+
