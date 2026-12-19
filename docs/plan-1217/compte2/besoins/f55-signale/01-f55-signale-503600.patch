@@ -1,0 +1,56 @@
+From ded026a0397bd16db59d8b75ce4227e48909e486 Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 01:49:43 +0100
+Subject: [PATCH] =?UTF-8?q?F55=20:=20signale.test.js=20=E2=80=94=20503600?=
+ =?UTF-8?q?=20nomm=C3=A9e,=20liste=20d'hier=20gard=C3=A9e=20mot=20pour=20m?=
+ =?UTF-8?q?ot,=20neuf=20sous=20cl=C3=A9?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../lesen/__tests__/signale.test.js           | 20 ++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/src/modules/planspiel1215/lesen/__tests__/signale.test.js b/src/modules/planspiel1215/lesen/__tests__/signale.test.js
+index bf5de7b5e5..40f0bceef4 100644
+--- a/src/modules/planspiel1215/lesen/__tests__/signale.test.js
++++ b/src/modules/planspiel1215/lesen/__tests__/signale.test.js
+@@ -63,8 +63,13 @@ describe("① les tables recopiées sont celles de la prod", () => {
+   });
+   it("EREIGNIS_ALT = la liste d'hier de zwilling_ereignis_profile (dernier corps, 20261213170000)", () => {
+     const dateien = fs.readdirSync(path.join(WURZEL, "supabase/migrations")).filter((f) => f.endsWith(".sql")).sort();
+-    const letzte = dateien.filter((f) => /function public\.zwilling_ereignis_profile\(/.test(lies(`supabase/migrations/${f}`))).pop();
++    // F55 (C2-PATCHS-EN-CHAINE, 19.12) : 503600 (V2 F16, compte 2) redéfinit ensuite zwilling_ereignis_profile. Elle est NOMMÉE ;
++    // la liste d'hier reste celle de 170000, et 503600 doit la garder mot pour mot (vérifié plus bas). Toute autre redéfinition reste rouge.
++    const SPAETER = ["20261219503600_v2_chat_ereignis.sql"].filter((f) => dateien.includes(f));
++    const definieren = dateien.filter((f) => /function public\.zwilling_ereignis_profile\(/.test(lies(`supabase/migrations/${f}`)));
++    const letzte = definieren.filter((f) => !SPAETER.includes(f)).pop();
+     expect(letzte).toBe("20261213170000_zwilling_concept_reste.sql");
++    expect(definieren.filter((f) => f > letzte)).toEqual(SPAETER);
+     const sql = lies(`supabase/migrations/${letzte}`);
+     const koerper = sql.slice(sql.indexOf("function public.zwilling_ereignis_profile("));
+     const gefunden = {};
+@@ -73,6 +78,19 @@ describe("① les tables recopiées sont celles de la prod", () => {
+     }
+     expect(gefunden).toEqual(JSON.parse(JSON.stringify(EREIGNIS_ALT)));
+     expect(koerper).toContain("p_art in ('krankmeldung', 'arbeitsunfall', 'ausfall')");
++    for (const s of SPAETER) {   // F55 : chaque entrée d'hier, à l'identique ; ce qui est neuf ne passe que par la porte de SA clé (AUS = hier)
++      const sp = lies(`supabase/migrations/${s}`);
++      const k2 = sp.slice(sp.indexOf("function public.zwilling_ereignis_profile("));
++      const g2 = {};
++      for (const m of k2.slice(0, k2.indexOf("end::text[]")).matchAll(/when '([a-z_]+)'\s+then (?:case when [^\n]*? then )?array\[([^\]]+)\]/g)) {
++        g2[m[1]] = m[2].split(",").map((x) => x.trim().replace(/'/g, ""));
++      }
++      expect(Object.fromEntries(Object.entries(g2).filter(([k]) => k in gefunden)), s).toEqual(gefunden);
++      const neu = Object.keys(g2).filter((k) => !(k in gefunden));
++      expect(neu.length, s).toBeGreaterThan(0);
++      for (const k of neu) expect(k2, `${s} : ${k}`).toMatch(new RegExp(`when '${k}'\\s+then case when public\\.zwilling_[a-z_]+_an\\(\\) then array`));
++      expect(k2, s).toContain("p_art in ('krankmeldung', 'arbeitsunfall', 'ausfall')");
++    }
+   });
+   it("START_ZIEL = n3_ereignis_start_ziel (20261213661000) ; planaenderung, krankmeldung, arbeitsunfall : rien", () => {
+     const sql = lies("supabase/migrations/20261213661000_n3_ereignis_start.sql");
+-- 
+2.43.0
+
