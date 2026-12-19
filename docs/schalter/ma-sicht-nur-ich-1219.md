@@ -49,6 +49,12 @@ Aucune lecture de plus, aucune écriture. Limites (zones interdites, non touché
 (einsatzsteuerung), `alleSchichtenVon` (bestaetigung), Material au nom (`material/logic.js`, `ma-design/kopfLogik.js`) —
 patchs besoins/I157 ; « Verbrauch meine Woche » (`zeileDesMitarbeiters`, id OU nom) reste à mesurer.
 
+**R-MA1 (V2-MZ, 19.12, verdict MA de TERRAIN)** : sous la clé, une semaine dont une case au nom du MA n'a pas de maId (ou un compte
+sans maId) n'est pas attribuable : l'écran Heute (`WocheKarte`, `start.ma.woche`) dit « nicht gelesen » et « – » au lieu de
+« 0 Schichten » et « frei » (`maHeute/logic.js#wocheMoSo` pose `ohneId` sur chaque jour) ; Josan « Mit wem arbeite ich… » /
+« Wann ist meine nächste Schicht? » répond « Deine Schichten: nicht gelesen. », jamais « keine Schicht ». AUS : à l'octet
+(banc `src/__tests__/c2-ma-rma-1219/rma-1219.test.jsx`, gold relevé sur le code d'avant).
+
 **Valeurs par défaut** : aucune valeur à régler — la clé n'a pas de paramètre (source : `nurIch1219.js`, règle M8 de
 `maHeute/logic.js#meineSchicht`).
 
