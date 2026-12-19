@@ -316,3 +316,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T20:36Z	c3/css-feinschliff-essai-1219	474e0944c4	K-CSS	C3	CONTROLE-OK	-	-	base 8246c9bf7d (8 commits)
 2026-12-19T20:42Z	c3/empreintes-calculees-1219	4bdfe4570c	K-AUS-GLOBAL-FIX	C3	CONTROLE-OK	-	-	base 8246c9bf7d (4 commits)
 2026-12-19T20:42Z	c3/pglite-ausschluss-1219	0bb2c6ed1e	K-GARDE-ABS	C3	CONTROLE-OK	-	-	base 8246c9bf7d (9 commits)
+2026-12-19T20:54Z	c3/r40-nachtpreis-1219	a7ac50fdee	K-R40-NACHTPREIS	C3	CONTROLE-OK	-	-	base 8246c9bf7d (1 commits)

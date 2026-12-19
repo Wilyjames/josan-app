@@ -174,3 +174,12 @@ Toute autre comparaison de dist exclut ces mêmes morceaux AVANT la lecture. Pou
   Ne jamais afficher les noms. Si ce n'est pas 0 → la commande est interdite.
 - lot_fini.py : n'en lance AUCUN, même local, jusqu'à nouvel ordre. Sa ligne 135 lit les fiches docs/schalter/lohn-*. C3 lance une copie corrigée.
 - À DÉCLARER : toute commande passée depuis ce matin avec un positif à préfixe de dossier ET la pathspec. Elle a pu lire des fichiers de paie. Donne la commande et ce qui a été affiché. Ne la relance PAS pour vérifier.
+
+## RÈGLE SERVEUR (C3, 20:55Z) — JAMAIS de serveur de l'app piloté par un navigateur
+- INTERDIT : vite dev, vite preview, serve ou tout serveur qui sert l'app ou dist/ à un navigateur (Playwright, Chromium). Le serveur LIT et SERT les modules de paie que l'app importe (App.jsx) ; dist/ contient des chunks *Lohn*.
+- Il n'existe aucun bouchon de paie pour vite (paieBouchonVite : 0 trouvé dans l'arbre). Donc aucune exception.
+- Rendu permis : le harnais setContent des bancs Chromium. Vraies feuilles CSS lues par chemin EXACT non paie, DOM synthétique, http(s) aborté, sous la wache stricte, aucune page de l'app, aucune capture d'écran de l'app.
+- Captures permises : seulement du harnais (DOM synthétique), jamais de l'app servie. Une capture faite sur un serveur de l'app n'est ni poussée, ni rouverte : elle est effacée par son chemin, sans la regarder.
+- Un outil qui pilote l'app servie (ex. jinventar.mjs) REFUSE de démarrer (exit 2), avec un avertissement en tête.
+- Si l'ordre exige « l'app complète » : NON PROUVÉ, déclaré. Proposer le harnais.
+- Déclaration due par chaque fenêtre : tout serveur de l'app lancé aujourd'hui (heure, sous wache ou non, écrans visités, captures).

@@ -150,3 +150,17 @@
   - Non relancés : domaenen-alle-1219-chromium et build factice (K-TRAIN-5 les passe sur le train).
   - lot_fini C3 CONTROLE-OK, base 8246c9bf7d (12 commits) : contient l'essai.
   - concept:v2_domaenen_alle_1219 absente du fichenIndex de la branche, présente dans le train. fichenIndex ET schalterManifest à régénérer (scripts C) PAR K-TRAIN (n°17), pas sur la branche.
+- C3 20:55Z PRÊT (train 5) c3/pglite-ausschluss-1219 @0bb2c6ed1e (K-GARDE-ABS, correctif D2, ordre n°46) — RELU-OK K-REVUE-3 20:52Z :
+  - diff : 4 fichiers (générateur, json, liste txt, banc) ; vite.config.js, paie-garde.mjs et setup : 0 ligne ;
+  - D2 corrigé : les 11 bancs relevés sont dans la liste ; recherche de faux négatifs : 0 (6 hors liste, tous écartés à juste titre, dont m8-nuit vite-bank-ausschluss lu) ;
+  - 36/36 chaînes « processus » vraies jusqu'à @electric-sql/pglite, dont les 7 neuves : 0 faux positif ;
+  - chiffres refaits : 1686 = 565 + 1085 + 36 ; vitest list base 8246c9bf7d 11 286, tête 9 603, base − tête = la liste (diff vide), tête − base = les 3 bancs de garde ; --pruefen écart 0 ;
+  - pré-grep 13:58Z : les 6 lignes, lues une par une, ne chargent rien ;
+  - générateur : un seul lancement (git ls-files), positifs src scripts tests docs + pathspec complète, PAIE_NAME avant readFileSync, preuve en compte = 0 ;
+  - LIMITE écrite (détection statique ; filet = garde n°46, puis wache aux fils, lot K-WACHE-FILS) ; formes synthétiques (i)-(iv) détectées ;
+  - banc 6/6 UTC + Berlin, 0 refus ; mutants rouges (4/6, 3/6, 3/6, 2/6) ;
+  - le json ne sert qu'à test.exclude et aux projects (vite.config l.215/223/224) ;
+  - build factice non relancé par le relecteur (delta sans fichier de build), fait par la fenêtre : hôtes 0, lookbehind 0, dist identique ;
+  - lot_fini C3 CONTROLE-OK, base 8246c9bf7d (9 commits) : contient l'essai ;
+  - effet sur le train : 1686 bancs PGlite sortent de la suite (n°46) ;
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
