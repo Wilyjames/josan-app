@@ -133,6 +133,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_audit_reste_1219", phase: "vergleich", sieht: LEITUNG, was: "Zeile „Neu berechnet“ im Vergleich" },
   { key: "concept:v2_ecran_choix_1219", phase: "vergleich", sieht: LEITUNG, was: "Wahl im Vergleich" },
   { key: "concept:v2_ziel_rahmen_1219", phase: "vergleich", sieht: LEITUNG, was: "Ziel-Rahmen mit Beträgen" },
+  { key: "concept:v2_ziel_haus_1219", phase: "vergleich", sieht: LEITUNG, was: "Ziel-Suche mit den Regeln des Hauses (Szenarien, Inverse auf dem echten Plan)" },   // QUELLEN 19.12 : fiche 6d76f35529 (compte 2) — Zwilling-Steuerung › Szenarien = LEITUNG, aux côtés de v2_inverse_reel_1219 — à confirmer compte 2
   { key: "concept:v2_ecran_steuerung_1218", phase: "vorbereitung", sieht: LEITUNG, was: "Zwilling-Steuerung: vier Wege" },
   { key: "concept:v2_bestaetigung_verantwortlich_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Verantwortlicher je Zusage, „ohne Antwort“" },
   { key: "concept:v2_fristen_fragil_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Fristen und Fragilität (8.3, 8.4)" },   // QUELLEN #220 final : fiche 45c5595f86 (écran sous Krise, comme bestaetigung_verantwortlich) — à confirmer compte 2
@@ -152,6 +153,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_wochenplan_1217", phase: "vorbereitung", sieht: PLAN, was: "Wochenplan-Band" },
   { key: "concept:v2_ecran_tafel_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Kennzahlen-Tafel 6.4 in der Lage" },
   { key: "concept:v2_ergebnis_1218", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle" },
+  { key: "concept:v2_ergebnis_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle auf echten Daten (nur mit Ergebniskontrolle und Echte Daten an)" },   // QUELLEN 19.12 : fiche 85fa90b5cb (A8) — lit le réel, agit seulement si v2_ergebnis_1218 (vorbereitung) ET v2_echte_daten_1217 (pilot) AN : même phase et même population que l'écran hôte
   { key: "concept:v2_libellen_1218", phase: "vorbereitung", sieht: PLAN, was: "Abdeckung im Plan" },
   { key: "concept:v2_gedaechtnis_1216", phase: "vorbereitung", sieht: PLAN, was: "Gedächtnis (eigene Entscheidungen)" },
   { key: "concept:v2_quellen_zeit_1218", phase: "vorbereitung", sieht: PLAN, was: "Quellen und Zeit" },

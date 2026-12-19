@@ -42,6 +42,9 @@ export const BUERO_TRAEGER = Object.freeze({
   fahrzeug_zuordnung: ["fuhrpark"], bestaetigung_erinnerung: ["einsatzleiter"],
   // ④ chacun pour lui-même, sans pas
   push_fehlt: JEDES_BUERO, dauerauftrag: JEDES_BUERO, nachricht: JEDES_BUERO,
+  // ④ ENTSCHEIDUNG DER KOORDINATION 19.12 : « quelle_veraltet » (C2-MAXALTER, clé concept:v2_maxalter_1219) — une source périmée est un
+  //    signal de QUALITÉ DES DONNÉES pour le bureau ; sans pas dans le catalogue → chaque profil du bureau (sans Lohn), comme ④
+  quelle_veraltet: JEDES_BUERO,
   // ⑤ ENTSCHEIDUNG DER KOORDINATION 19.12 (Auftrag des Chefs: alle Signale sichtbar) : les types de Mitarbeiter sans porteur du bureau dans le catalogue vont au
   //    profil qui les SURVEILLE — une liste de types, jamais un accès à une personne de plus que ce que le profil voit déjà
   ...KOORD_ENTSCHEIDUNG_1219,

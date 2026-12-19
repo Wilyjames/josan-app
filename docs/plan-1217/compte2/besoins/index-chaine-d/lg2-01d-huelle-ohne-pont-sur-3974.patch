@@ -1,0 +1,361 @@
+diff --git a/docs/schalter/perf-huelle-ohne-pont-1219.md b/docs/schalter/perf-huelle-ohne-pont-1219.md
+new file mode 100644
+index 0000000000..3b82a9b44c
+--- /dev/null
++++ b/docs/schalter/perf-huelle-ohne-pont-1219.md
+@@ -0,0 +1,60 @@
++# `perf:huelle_ohne_pont_1219` — pont.js et sa fermeture hors de `geteilt` (interrupteur de BUILD)
++
++I104b C2-LANGSAM-GETEILT, 19.12.2026 (compte 2). Interrupteur de **build** lu par `scripts/lib/chunk-plan.mjs` (donc par
++`vite.config.js`) : aucune lecture d'`app_config`, aucune ligne d'écran, aucune migration, aucune donnée.
++
++**Profil** : kein Bildschirm, kein Profil sieht etwas anderes — nur die Aufteilung der Dateien beim Build ändert sich (welcher Morceau welches Modul trägt). Lohn/Projekte : manuell, auf Wunsch des Chefs.
++
++Valeurs par défaut : aucune valeur à régler — la liste `HUELLE_OHNE` (`scripts/lib/chunk-plan.mjs`) ne contient que `/src/lib/vernetzung/pont.js` ; la clé de build est lue par `chunkPlan()` (« an » seul).
++
++**Clé** : variable de build `VITE_PERF_HUELLE_OHNE_PONT_1219` = `an` (environnement du build, ou la ligne `"VITE_PERF_HUELLE_OHNE_PONT_1219": "an"` dans `build-schalter.json`). AUS par défaut.
++
++**Rückweg** : variable absente ou ≠ « an » (ligne retirée de `build-schalter.json`, puis rebâtir) → `HUELLE_OHNE` n'est pas appliquée,
++`dist/` est **identique à l'octet** au build d'avant (vérifié, `diff -r`, pose n essai f07082ce10). Rien à faire côté base.
++
++**Empfehlung: an** — aber NUR solange `vernetzung:pont_1218` AUS ist (gemessen: « bedienbar » 1,5–2,2 s früher, dieselben Bytes). Ist der Pont AN, **aus** lassen : dann lädt der Pont `geteilt-spaet` (1 259 Ko gz) schon bei 7,4 s, mitten im Download von `geteilt`/App, und « bedienbar » kommt 7,0 s SPÄTER.
++
++## Le défaut (performance seulement)
++`lib/vernetzung/pont.js` n'est importé QUE par `import()` (`lib/vernetzung/pontHoerer.js`, dans START), et seulement sous la clé
++`vernetzung:pont_1218` AN. Mais `chunk-plan.mjs` met dans la Hülle la fermeture statique de **tout** `import()` fait par START :
++pont.js y entraînait `ereignis.js` → `ausfuehren.js` → `wirkung/*` et le reste, soit **129 modules, 1 273 Ko bruts**
++(`renderedLength`) dans `geteilt`, chargé au démarrage par App, **clé du pont AUS comprise**.
++Vérifié sur le graphe : rien d'autre de la Hülle n'importe `ereignis.js` ni `ausfuehren.js` en statique (`lauf.js`,
++`pupitreDaten.js`, `V2Ausfuehrung.jsx` y arrivent par des `import()` hors START).
++
++## Ce que fait l'interrupteur
++| valeur au build | effet |
++|---|---|
++| **AUS** | `HUELLE_OHNE` ignorée : la Hülle d'aujourd'hui, le même découpage, `dist/` identique à l'octet |
++| **AN** | la racine `import()` `/src/lib/vernetzung/pont.js` ne compte plus dans la Hülle. Un module que la Hülle atteint aussi autrement y reste. Sa fermeture va là où rolldown la range hors Hülle (`geteilt-spaet`, morceau `pont`) |
++
++## Mesures
++Build factice (toutes les `VITE_SUPABASE_*` = https://faux.supabase.co, 0 hôte réel), pose n essai f07082ce10 + ce patch ; 193 fichiers des deux côtés (≤ 400).
++
++**Statique (graphe du build)** : `geteilt` 8 949 → 8 047 Ko minifiés, **2 570 → 2 326 Ko gz** ; fermeture index + App 4 206 → 3 963 Ko gz.
++
++**Réel** (`boot-echt.mjs`, 390 × 844, Fast 3G 562,5 ms / 180 000 o/s, CPU ×4, à froid, médiane de 3 après un Vorlauf jeté, avant/après alternés) :
++
++| rôle · TZ | bedienbar AUS → AN | Ko gz statiques avant bedienbar | empreinte DOM | pageerror |
++|---|---|---|---|---|
++| chefin · UTC | 30 986 → 29 516 ms (**−1 470**) | 5 560 → 5 559 | identique | 0/0 |
++| master · UTC | 30 992 → 28 772 ms (**−2 220**) | 5 560 → 5 559 | identique | 0/0 |
++| chefin · Berlin | 30 991 → 29 442 ms (**−1 549**) | 5 560 → 5 559 | identique | 0/0 |
++| master · Berlin | 30 871 → 29 340 ms (**−1 531**) | 5 560 → 5 559 | identique | 0/0 |
++| chefin · UTC · **Pont AN** (read_from) | 30 974 → 37 983 ms (**+7 009**) | 5 568 → 5 567 | identique | 0/0 |
++
++**Franchement : les octets avant « bedienbar » sont les mêmes** (−1 Ko). Le gain vient de l'ORDRE, pas du volume : `geteilt`, qui
++bloque App, est 244 Ko gz plus petit ; la fermeture du pont part dans `geteilt-spaet`, que le démarrage tire de toute façon (voir
++ci-dessous), mais plus tard, en parallèle. Le transfert total jusqu'à « bedienbar » ne baisse pas.
++
++**Pourquoi `geteilt-spaet` est chargé au démarrage (AUS comme AN)** : `src/legacy/App.jsx:1626` fait
++`import("../modules/lohn/einstellungen/repository.js")` dès le démarrage (P1 P49, `lohn:einstellungen`) ; le préchargement de cet import()
++(cible de paie, non ouverte) demande `geteilt-spaet`, qui part donc entier (≈ 1 Mo gz) avant « bedienbar ». Trouvé par la pile de l'initiateur (build avec
++sourcemaps). App.jsx est épinglé et la cible est de la paie : rien changé ici, signalé comme besoin.
++
++## Bancs
++- `src/__tests__/c2-langsam-geteilt-1219/huelle-ohne-pont.test.js` (9 cas, graphe factice) : ROUGE 3/9 sans le patch → VERT 9/9, UTC et Berlin.
++- Voisins du découpage (AUS) : k4-chunk-plan, r35-chunk-gruppen, q11 faul-klein, m8 huelle-leitstand, zero-pr-ma-l-04, perf-c2-1114 asset-grenze : verts UTC et Berlin.
++- `src/__tests__/c2-langsam-geteilt-1219/boot-echt.mjs` : démarrage réel des deux `dist/` (390, Fast 3G, CPU ×4), empreinte DOM, pageerror.
++- Garde des cycles d'I109 (`reprise/c2-seul-garde-cycles-1219` @7399d46a85, `cycles-scenes-1219.test.js`, copiée le temps du banc) : 9/9 UTC et Berlin, variable AUS et AN (pas de retour d'`init_logic$17`).
++- `src/modules/v2/__tests__/keine-paie.test.js` : 417/419, les 2 rouges préexistants seuls (zweiterStand.js, HeuteZuerst.jsx — pris par C1).
+diff --git a/scripts/lib/chunk-plan.mjs b/scripts/lib/chunk-plan.mjs
+index b2e47aea66..bbc87ad2e4 100644
+--- a/scripts/lib/chunk-plan.mjs
++++ b/scripts/lib/chunk-plan.mjs
+@@ -48,6 +48,14 @@ export const HUELLE_DAZU = ["/src/lib/dokument/planFolger.js",
+   // précharge après « utilisable » (perf:start_nach_laden), entre dans la Hülle : son partagé ne tire plus geteilt-spaet.
+   // AUS : la liste d avant, le même découpage. Fiche : docs/schalter/perf-huelle-leitstand-1123.md.
+   ...(HUELLE_LEITSTAND_AN ? ["/src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"] : [])];
++/** I104b (19.12.2026, C2-LANGSAM-GETEILT) — interrupteur de BUILD `perf:huelle_ohne_pont_1219`, AUS par défaut :
++ *  VITE_PERF_HUELLE_OHNE_PONT_1219=an au build (« an » seul ; build-schalter.json ou l'environnement). Sous AN, les racines
++ *  import() de START listées ici ne comptent PLUS dans la Hülle : lib/vernetzung/pont.js n'est chargé que par import()
++ *  depuis pontHoerer.js, sous la clé vernetzung:pont_1218 ; sa fermeture (ereignis → ausfuehren → wirkung, ≈ 1,27 Mo brut)
++ *  quittait geteilt (chargé au démarrage, clé AUS comprise) pour le morceau qui la charge au premier import(). Un module
++ *  que la Hülle atteint AUSSI autrement y reste. AUS : liste vide, le même découpage. Fiche : docs/schalter/perf-huelle-ohne-pont-1219.md */
++export const HUELLE_OHNE_SCHALTER = "perf:huelle_ohne_pont_1219";
++export const HUELLE_OHNE = ["/src/lib/vernetzung/pont.js"];
+ /** PR-ma-l-04 (13.11.2026) : les écrans du Mitarbeiter (onglets heute, team, tank, material, profil, dokument),
+  *  chargés à la demande par legacy/App.jsx. Leur partagé tombait dans geteilt-spaet (≈ 378 Ko gz) : la 1re
+  *  ouverture d'un écran MA tirait TOUT geteilt-spaet. Ce qu'ils partagent (≥ 2 morceaux) va dans `geteilt-ma`,
+@@ -112,12 +120,13 @@ export function huelleVon(wurzel, info, menge = new Set()) {
+ }
+ 
+ /** Rein : aus dem Modulgraphen START und HÜLLE berechnen. `ids` = alle Modul-IDs, `info(id)` = { isEntry, importedIds, dynamicallyImportedIds }. */
+-export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN, mzWurzeln = []) {
++export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN, mzWurzeln = [], huelleOhne = []) {
+   const start = new Set();
+   for (const id of ids) if (info(id) && info(id).isEntry) huelleVon(id, info, start);
+   for (const s of startDazu) for (const id of ids) if (norm(id).endsWith(s)) huelleVon(id, info, start);
+   const huelle = new Set(start);
+-  for (const id of start) for (const d of (info(id) && info(id).dynamicallyImportedIds) || []) huelleVon(d, info, huelle);
++  const ohne = (d) => huelleOhne.some((o) => norm(d).endsWith(o));   // I104b : vide sous AUS
++  for (const id of start) for (const d of (info(id) && info(id).dynamicallyImportedIds) || []) if (!ohne(d)) huelleVon(d, info, huelle);
+   for (const h of huelleDazu) for (const id of ids) if (norm(id).endsWith(h)) huelleVon(id, info, huelle);
+   // geteilt-ma (PR-ma-l-04) : hors Hülle, src seulement, un module de la Hülle statique d'un écran MA qui est partagé
+   // — par ≥ 2 écrans MA, importé aussi hors de ces écrans, ou chargé aussi par import() —, plus les écrans de MA_EIGEN eux-mêmes. Le compte
+@@ -151,17 +160,19 @@ export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_
+ }
+ 
+ /** Plugin + Gruppen, die denselben Plan teilen. Ohne Graph (z. B. in einer Bank, die nur die Config liest) bleiben die Mengen leer. */
+-export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN } = {}) {
++export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN, huelleOhne } = {}) {
+   let plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set(), mzGeteilt: new Set() };
+   const exportAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_VENDOR_EXPORT_1216 === "an";
+   const mzAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_MZ_SCHNELL_1218 === "an";   // VITESSE 4 · V2-MZ : interrupteur de BUILD, AUS par défaut (« an » seul)
++  const ohnePontAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_HUELLE_OHNE_PONT_1219 === "an";   // I104b, lu ICI comme exportAn
++  const ohneListe = huelleOhne || (ohnePontAn ? HUELLE_OHNE : []);
+   const plugin = {
+     name: "k4-chunk-plan",
+     apply: "build",
+     buildStart() { plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set(), mzGeteilt: new Set() }; },
+     buildEnd() {
+       const ids = [...this.getModuleIds()];
+-      plan = bootPlan(ids, (id) => this.getModuleInfo(id), startDazu, huelleDazu, maDazu, maEigen, mzAn ? MZ_WURZELN : []);
++      plan = bootPlan(ids, (id) => this.getModuleInfo(id), startDazu, huelleDazu, maDazu, maEigen, mzAn ? MZ_WURZELN : [], ohneListe);
+     },
+   };
+   // FIX-VITESSE 1216 (audit 3 C1 ①, point 3) — interrupteur de BUILD `perf:vendor_export_1216`, AUS par défaut :
+diff --git a/src/__tests__/c2-langsam-geteilt-1219/boot-echt.mjs b/src/__tests__/c2-langsam-geteilt-1219/boot-echt.mjs
+new file mode 100644
+index 0000000000..e2cb44ec61
+--- /dev/null
++++ b/src/__tests__/c2-langsam-geteilt-1219/boot-echt.mjs
+@@ -0,0 +1,170 @@
++#!/usr/bin/env node
++// ============================================================
++//  I104b C2-LANGSAM-GETEILT (19.12.2026) — BANC DE DÉMARRAGE RÉEL, AVANT → APRÈS. OUTIL DE MESURE, PAS DE CODE D'APP.
++//  Sert DEUX `dist/` déjà bâtis (build factice : toutes les VITE_SUPABASE_* = https://faux.supabase.co), l'un sans,
++//  l'autre avec l'interrupteur de build perf:huelle_ohne_pont_1219, sous le MÊME frein :
++//    · Fast 3G de Chromium (CDP Network.emulateNetworkConditions : 562,5 ms, 180 000 o/s descendant, 84 375 o/s montant),
++//      appliqué aux fichiers statiques (vrai serveur http local, gzip) ; Supabase = le double PgRest sur la Welt de la
++//      boot-bank (scripts/r33/boot-bank), servi par route (hors frein, identique des deux côtés) ;
++//    · 390 × 844, mobile, CPU ×4 ; kalt (contexte neuf, sans cache, sans Service Worker).
++//  Mesure (ms depuis page.goto) : masque, « bedienbar » (kein .boot, menu là, kein « Lädt … »), Ko gz statiques jusque-là.
++//  Après « bedienbar » + 3 s de calme : l'EMPREINTE DOM (balises + classes + texte, chiffres masqués) — elle doit être
++//  identique AVANT et APRÈS. Toute `pageerror` compte : il en faut 0.
++//  --pont an : read_from met concept:vernetzung_1217, vernetzung:ereignis_1217, vernetzung:pont_1218 à « an » (le pont
++//  s'installe : pont.js et sa fermeture sont chargés après la carte) — on vérifie 0 pageerror aussi sous AN.
++//    node src/__tests__/c2-langsam-geteilt-1219/boot-echt.mjs --avant <dist> --apres <dist> [--rollen chefin,master]
++//        [--laeufe 2] [--tz Europe/Berlin] [--pont an]
++//  Sortie 0 = empreintes identiques ET 0 pageerror ET tous bedienbar ; 1 = rouge ; 2 = banc cassé (hôte réel, Welt…).
++//  DONNÉES INVENTÉES. Rien ne sort de localhost : toute autre adresse est coupée et comptée.
++// ============================================================
++import fs from "node:fs";
++import http from "node:http";
++import path from "node:path";
++import zlib from "node:zlib";
++import crypto from "node:crypto";
++import { chromium } from "playwright";
++import { weltBauen, KONTEN, PASSWORT } from "../../../scripts/r33/boot-bank/welt.mjs";
++import { PgRest } from "../../../scripts/r33/boot-bank/pgrest.mjs";
++
++const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
++const DISTS = { avant: path.resolve(arg("avant", "")), apres: path.resolve(arg("apres", "")) };
++const ROLLEN = String(arg("rollen", "chefin,master")).split(",");
++const LAEUFE = Number(arg("laeufe", 2));
++const TZ = arg("tz", process.env.TZ || "Europe/Berlin");
++const PONT = arg("pont", "aus") === "an";
++const FAKE = "https://faux.supabase.co";
++const HOST = "bank.staging.localhost";
++const FAST3G = { offline: false, latency: 562.5, downloadThroughput: 180000, uploadThroughput: 84375 };
++const warten = (ms) => new Promise((r) => setTimeout(r, ms));
++
++// le build doit être factice : aucune adresse *.supabase.co autre que faux.supabase.co
++for (const [n, d] of Object.entries(DISTS)) {
++  if (!fs.existsSync(path.join(d, "index.html"))) { console.error(`BANC CASSÉ : --${n} sans index.html`); process.exit(2); }
++  for (const f of fs.readdirSync(path.join(d, "assets")).filter((x) => x.endsWith(".js"))) {
++    const t = fs.readFileSync(path.join(d, "assets", f), "utf8");
++    const h = [...t.matchAll(/https:\/\/([a-z0-9-]+)\.supabase\.co/g)].map((m) => m[1]).filter((x) => x !== "faux");
++    if (h.length) { console.error(`BANC CASSÉ : ${n}/${f} porte une adresse Supabase non factice`); process.exit(2); }
++  }
++}
++
++// --- serveurs statiques (un par dist), gzip ---
++const MIME = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".pdf": "application/pdf", ".woff2": "font/woff2" };
++let statisch = [];
++async function serveur(DIST) {
++  const GZ = new Map();
++  const s = http.createServer((req, res) => {
++    const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
++    let f = path.join(DIST, p);
++    if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, "index.html");
++    if (!GZ.has(f)) GZ.set(f, zlib.gzipSync(fs.readFileSync(f), { level: 6 }));
++    const gz = GZ.get(f);
++    statisch.push({ k: path.relative(DIST, f), b: gz.length, t: performance.now() });
++    res.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream", "content-encoding": "gzip", "cache-control": "no-store" });
++    res.end(gz);
++  });
++  await new Promise((r) => s.listen(0, "127.0.0.1", r));
++  return { s, url: `http://${HOST}:${s.address().port}/` };
++}
++const SRV = { avant: await serveur(DISTS.avant), apres: await serveur(DISTS.apres) };
++
++let db;
++try { ({ db } = await weltBauen({ log: () => {} })); } catch (e) { console.error("BANC CASSÉ (Welt) : " + e.message); process.exit(2); }
++if (PONT) await db.query(`update public.app_config set value = value || '{"concept:vernetzung_1217":"an","vernetzung:ereignis_1217":"an","vernetzung:pont_1218":"an"}'::jsonb where key = 'read_from'`);
++const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
++
++function zustand() {
++  const nav = document.querySelector("nav.side-nav, .ma-nav, nav.tabbar, [data-anker='ma-tabbar']");
++  const txt = (document.body && document.body.innerText) || "";
++  return { nav: !!nav, boot: !!document.querySelector(".boot"), maske: !!document.querySelector("input[type=email]"), laedt: /Lädt …|Lade …|wird geladen/i.test(txt.replace(/⚠ STAGING · TEST/g, "")) };
++}
++// l'empreinte : la forme du DOM et son texte, chiffres masqués (l'heure, les compteurs de minutes)
++function abdruck() {
++  const z = [];
++  const gehen = (e, t) => { if (!e || e.nodeType !== 1) return; const n = e.tagName.toLowerCase(); if (n === "script" || n === "style") return;
++    z.push(" ".repeat(t) + n + (e.className && typeof e.className === "string" ? "." + e.className.trim().split(/\s+/).sort().join(".") : ""));
++    for (const k of e.children) gehen(k, t + 1); };
++  gehen(document.body, 0);
++  return { form: z.join("\n"), text: ((document.body && document.body.innerText) || "").replace(/\d/g, "#") };
++}
++
++async function lauf(seite, drole, browser) {
++  const konto = KONTEN.find((k) => k.drole === drole);
++  const rest = new PgRest(db, nutzer);
++  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: "block", locale: "de-DE", timezoneId: TZ });
++  const page = await ctx.newPage();
++  const fehler = []; const fremd = [];
++  page.on("pageerror", (e) => fehler.push(String(e && e.message || e).slice(0, 200)));
++  const cdp = await ctx.newCDPSession(page);
++  await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
++  await cdp.send("Network.enable"); await cdp.send("Network.emulateNetworkConditions", FAST3G);
++  const ausloeser = [];   // BOOT_ECHT_SPUR : qui demande geteilt-spaet (pile de l'initiateur, positions dans dist)
++  if (process.env.BOOT_ECHT_SPUR) cdp.on("Network.requestWillBeSent", (e) => { if (!/geteilt-spaet-[\w-]{8}\.js$/.test(e.request.url)) return;
++    const fr = []; for (let st = e.initiator && e.initiator.stack; st; st = st.parent) for (const c of st.callFrames || []) fr.push(`${c.url.replace(/.*\/assets\//, "assets/")}:${c.lineNumber}:${c.columnNumber}`);
++    ausloeser.push(fr.slice(0, 25).join(" | ")); });
++  await ctx.routeWebSocket(/.*/, (ws) => { ws.onMessage((roh) => { let m; try { m = JSON.parse(String(roh)); } catch { return; }
++    const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
++    const ant = (resp) => ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: resp }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: resp } }));
++    if (event === "phx_join") ant({ postgres_changes: ((payload && payload.config && payload.config.postgres_changes) || []).map((c, i) => ({ ...c, id: i + 1 })) });
++    else if (event === "heartbeat" || event === "access_token" || event === "phx_leave") ant({}); }); });
++  if (process.env.BOOT_ECHT_SPUR) await page.addInitScript(() => { window.__ausl = []; const ap = Node.prototype.appendChild;
++    Node.prototype.appendChild = function (k) { try { const h = k && (k.href || k.src); if (h && /geteilt-spaet-[\w-]{8}\.js/.test(h)) window.__ausl.push(new Error().stack); } catch { /* rien */ } return ap.call(this, k); }; });
++  const basis = SRV[seite].url;
++  await ctx.route("**/*", async (route) => {
++    const r = route.request(); const url = r.url();
++    if (url.startsWith(basis)) return route.continue();
++    if (!url.startsWith(FAKE)) { fremd.push(url.slice(0, 80)); return route.abort(); }
++    let a; try { a = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
++    return route.fulfill({ status: a.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(a.headers || {}) }, body: a.body });
++  });
++  statisch = [];
++  const t0 = performance.now();
++  await page.goto(basis, { waitUntil: "commit" });
++  await page.waitForSelector("input[type=email]", { timeout: 180000 });
++  const maske = Math.round(performance.now() - t0);
++  if (drole !== "mitarbeiter") await page.getByText("Disposition", { exact: true }).first().click().catch(() => {});
++  await page.fill("input[type=email]", konto.email);
++  await page.fill("input[type=password]", PASSWORT);
++  await page.evaluate(() => document.querySelector("form button[type=submit]").click());
++  let bedienbar = null; const ende = performance.now() + 240000;
++  while (performance.now() < ende) { const z = await page.evaluate(zustand).catch(() => null);
++    if (z && !z.maske && !z.boot && z.nav && !z.laedt) { bedienbar = Math.round(performance.now() - t0); break; } await warten(25); }
++  const bisB = t0 + (bedienbar ?? 1e9);
++  const kb = Math.round(statisch.filter((x) => x.t <= bisB).reduce((a, x) => a + x.b, 0) / 1024);
++  const geteilt = statisch.some((x) => x.t <= bisB && /assets\/geteilt-[\w-]{8}\.js$/.test(x.k));
++  // calme : 3 s sans nouveau fichier ni nouvelle requête (au plus 60 s)
++  let n = -1, seit = performance.now(); const bisR = performance.now() + 60000;
++  while (performance.now() < bisR) { const m = statisch.length; if (m !== n) { n = m; seit = performance.now(); } else if (performance.now() - seit > 3000) break; await warten(100); }
++  const pont = statisch.some((x) => /assets\/pont-[\w-]{8}\.js$/.test(x.k));
++  const a = bedienbar != null ? await page.evaluate(abdruck).catch(() => null) : null;
++  if (process.env.BOOT_ECHT_SPUR) for (const x of await page.evaluate(() => window.__ausl || []).catch(() => [])) ausloeser.push(String(x).split("\n").slice(1, 14).map((z) => z.trim().replace(/^at /, "").replace(/http:\/\/[^/]+\//, "")).join(" | "));
++  await ctx.close();
++  if (process.env.BOOT_ECHT_SPUR) { const d = process.env.BOOT_ECHT_SPUR; fs.mkdirSync(d, { recursive: true }); const k = `${seite}-${drole}-${Date.now()}`;
++    fs.writeFileSync(path.join(d, k + ".dateien.txt"), statisch.map((x) => `${x.t <= bisB ? "B" : "n"} ${Math.round((x.t - t0))} ${x.k} ${Math.round(x.b / 1024)}`).join("\n"));
++    fs.writeFileSync(path.join(d, k + ".ausloeser.txt"), ausloeser.join("\n"));
++    if (a) { fs.writeFileSync(path.join(d, k + ".form.txt"), a.form); fs.writeFileSync(path.join(d, k + ".text.txt"), a.text); } }
++  return { maske, bedienbar, kb, geteilt, pont, fehler, fremd: fremd.length, abdruck: a };
++}
++
++const browser = await chromium.launch();
++const med = (l) => { const s = l.filter((x) => x != null).sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
++const h = (s) => crypto.createHash("sha256").update(s).digest("hex").slice(0, 12);
++let rot = false;
++console.log(`BOOT-ECHT · 390 · Fast 3G + CPU ×4 · TZ ${TZ} · pont ${PONT ? "AN" : "AUS"} · ${LAEUFE} Läufe (médiane)`);
++for (const rolle of ROLLEN) {
++  const r = { avant: [], apres: [] };
++  for (const seite of ["avant", "apres"]) await lauf(seite, rolle, browser);   // Vorlauf jeté : le 1er login change la Welt (empreinte), et chauffe le processus
++  for (let i = 0; i < LAEUFE; i++) for (const seite of ["avant", "apres"]) r[seite].push(await lauf(seite, rolle, browser));   // alterné : même charge machine
++  const z = {};
++  for (const seite of ["avant", "apres"]) { const l = r[seite];
++    z[seite] = { maske: med(l.map((x) => x.maske)), bedienbar: med(l.map((x) => x.bedienbar)), kb: med(l.map((x) => x.kb)), fehler: l.flatMap((x) => x.fehler), fremd: l.reduce((a, x) => a + x.fremd, 0),
++      nie: l.filter((x) => x.bedienbar == null).length, form: [...new Set(l.map((x) => x.abdruck && h(x.abdruck.form)))], text: [...new Set(l.map((x) => x.abdruck && h(x.abdruck.text)))], pont: l.map((x) => x.pont) }; }
++  const gleich = z.avant.form.length === 1 && z.apres.form.length === 1 && z.avant.form[0] === z.apres.form[0] && z.avant.text.length === 1 && z.apres.text.length === 1 && z.avant.text[0] === z.apres.text[0];
++  console.log(`${rolle.padEnd(8)} avant : masque ${z.avant.maske} ms, bedienbar ${z.avant.bedienbar} ms, ${z.avant.kb} Ko gz | après : masque ${z.apres.maske} ms, bedienbar ${z.apres.bedienbar} ms, ${z.apres.kb} Ko gz | Δ bedienbar ${z.apres.bedienbar != null && z.avant.bedienbar != null ? z.apres.bedienbar - z.avant.bedienbar : "?"} ms, Δ ${z.apres.kb - z.avant.kb} Ko gz`);
++  console.log(`         empreinte DOM ${gleich ? "IDENTIQUE" : "DIFFÉRENTE"} (forme ${z.avant.form.join("/")} → ${z.apres.form.join("/")}, texte ${z.avant.text.join("/")} → ${z.apres.text.join("/")}) · pageerror ${z.avant.fehler.length}/${z.apres.fehler.length} · hors localhost ${z.avant.fremd}/${z.apres.fremd} · pont chargé ${z.avant.pont.join(",")}/${z.apres.pont.join(",")}`);
++  for (const f of [...z.avant.fehler.map((x) => "avant: " + x), ...z.apres.fehler.map((x) => "après: " + x)].slice(0, 6)) console.log("         pageerror " + f);
++  if (!gleich || z.avant.fehler.length || z.apres.fehler.length || z.avant.nie || z.apres.nie || z.avant.fremd || z.apres.fremd) rot = true;
++}
++await browser.close();
++for (const s of Object.values(SRV)) s.s.close();
++console.log(rot ? "ROUGE" : "VERT");
++process.exit(rot ? 1 : 0);
+diff --git a/src/__tests__/c2-langsam-geteilt-1219/huelle-ohne-pont.test.js b/src/__tests__/c2-langsam-geteilt-1219/huelle-ohne-pont.test.js
+new file mode 100644
+index 0000000000..e762939983
+--- /dev/null
++++ b/src/__tests__/c2-langsam-geteilt-1219/huelle-ohne-pont.test.js
+@@ -0,0 +1,56 @@
++// ============================================================
++//  I104b C2-LANGSAM-GETEILT (19.12.2026) — interrupteur de BUILD `perf:huelle_ohne_pont_1219` (scripts/lib/chunk-plan.mjs).
++//  AUS (variable absente ou autre que « an ») : la Hülle d'avant, à l'identique. AN : la racine import() pont.js et sa
++//  fermeture ne comptent plus dans la Hülle (donc plus dans `geteilt`, chargé au démarrage) — sauf ce que la Hülle
++//  atteint AUSSI autrement. Graphe factice : aucun build, aucune lecture de src.
++// ============================================================
++import { describe, it, expect, afterEach } from "vitest";
++import { bootPlan, chunkPlan, HUELLE_OHNE, HUELLE_OHNE_SCHALTER } from "../../../scripts/lib/chunk-plan.mjs";
++
++const P = "/r/src/lib/vernetzung/";
++const G = {
++  "/r/src/main.jsx": { isEntry: true, importedIds: [P + "pontHoerer.js"], dynamicallyImportedIds: ["/r/src/legacy/App.jsx"] },
++  [P + "pontHoerer.js"]: { importedIds: [], dynamicallyImportedIds: [P + "pont.js"] },
++  [P + "pont.js"]: { importedIds: [P + "ereignis.js"] },
++  [P + "ereignis.js"]: { importedIds: [P + "ausfuehren.js", "/r/src/lib/gemeinsam.js"] },
++  [P + "ausfuehren.js"]: { importedIds: [] },
++  "/r/src/legacy/App.jsx": { importedIds: ["/r/src/lib/gemeinsam.js"] },
++  "/r/src/lib/gemeinsam.js": { importedIds: [] },
++};
++const ids = Object.keys(G); const info = (id) => G[id];
++const ENV = "VITE_PERF_HUELLE_OHNE_PONT_1219";
++const merk = process.env[ENV];
++afterEach(() => { if (merk === undefined) delete process.env[ENV]; else process.env[ENV] = merk; });
++
++// le plugin de chunkPlan calcule le plan à buildEnd : on lui donne le graphe factice
++const planVon = () => { const c = chunkPlan(); const p = [].concat(c.plugin)[0]; p.buildEnd.call({ getModuleIds: () => ids, getModuleInfo: info }); return c.plan(); };
++
++describe("I104b · perf:huelle_ohne_pont_1219", () => {
++  it("la clé et la liste sont nommées (pont.js seul)", () => {
++    expect(HUELLE_OHNE_SCHALTER).toBe("perf:huelle_ohne_pont_1219");
++    expect(HUELLE_OHNE).toEqual(["/src/lib/vernetzung/pont.js"]);
++  });
++  it("bootPlan sans 8e argument = Hülle d'avant (pont, ereignis, ausfuehren dedans)", () => {
++    const { huelle } = bootPlan(ids, info);
++    for (const m of ["pont.js", "ereignis.js", "ausfuehren.js"]) expect(huelle.has(P + m)).toBe(true);
++  });
++  it("bootPlan avec HUELLE_OHNE : la fermeture de pont sort ; ce que la Hülle atteint autrement reste", () => {
++    const { huelle, start } = bootPlan(ids, info, undefined, undefined, undefined, undefined, [], HUELLE_OHNE);   // I130d : 7e = mzWurzeln (VITESSE 4, 1629017257), 8e = huelleOhne
++    for (const m of ["pont.js", "ereignis.js", "ausfuehren.js"]) expect(huelle.has(P + m)).toBe(false);
++    expect(huelle.has("/r/src/lib/gemeinsam.js")).toBe(true);
++    expect(huelle.has("/r/src/legacy/App.jsx")).toBe(true);
++    expect(start.has(P + "pontHoerer.js")).toBe(true);
++  });
++  for (const v of [undefined, "aus", "ein", "true", "AN"]) it(`AUS (${String(v)}) : chunkPlan garde la Hülle d'avant`, () => {
++    if (v === undefined) delete process.env[ENV]; else process.env[ENV] = v;
++    const avant = bootPlan(ids, info).huelle;
++    expect([...planVon().huelle].sort()).toEqual([...avant].sort());
++  });
++  it("AN (« an » seul) : chunkPlan sort pont.js et sa fermeture de la Hülle", () => {
++    process.env[ENV] = "an";
++    const h = planVon().huelle;
++    expect(h.has(P + "pont.js")).toBe(false);
++    expect(h.has(P + "ereignis.js")).toBe(false);
++    expect(h.has("/r/src/lib/gemeinsam.js")).toBe(true);
++  });
++});

@@ -25,6 +25,38 @@ export const PAKETE = Object.freeze({
     "concept:v2_ecran_steuerung_1218", "concept:v2_ecran_szenarien_1218", "concept:v2_ecran_modi_1218",
     "concept:v2_zwilling_suite_1218", "concept:v2_zwilling_echt_1218",
   ]) }),
+  // RALLUMAGE après l'incident Kopie (19.12, docs/plan-1217/RALLUMAGE-V2-1219.md). Chaque paquet part de la prod avec
+  // concept:v2_echte_daten_1217 AN (prérequis : hotfix7, aucun repli vers la Kopie) ; banc : VISUEL_KOPIE=1, 0 relevé.
+  R0: Object.freeze({ titel: "rallumage R0 · moteurs sans écran", schluessel: Object.freeze([
+    "concept:v2_echte_daten_1217",
+    "concept:v2_dossier_1216", "concept:v2_gedaechtnis_1216", "concept:v2_l0_1216", "concept:v2_personal_1216", "concept:v2_propagation_1216",
+    "concept:v2_resilienz_1216", "concept:v2_ressourcen_1216", "concept:v2_szenario_1216", "concept:v2_zeit_1216", "concept:v2_ziel_1216",
+    "concept:v2_ausfuehrung_1216", "concept:v2_quellen_1218", "concept:v2_modell_1218",
+  ]) }),
+  R1: Object.freeze({ titel: "rallumage R1 · données serveur réelles (sur R0)", schluessel: Object.freeze([
+    "concept:v2_dossier_1218", "concept:v2_ausfuehrung_1218", "concept:v2_audit_19_1218", "concept:v2_ueberwachung_1218",
+    "concept:v2_ecran_selbst_1217", "concept:v2_selbst_faelle_1217",
+  ]) }),
+  R2: Object.freeze({ titel: "rallumage R2 · Lage et Dossier réels (sur R1)", schluessel: Object.freeze([
+    "concept:v2_lage_kopf_details_1218", "concept:v2_lage_gesten_1218", "concept:v2_libellen_1218", "concept:v2_bedingungen_libell_1218",
+    "concept:v2_signale_1218", "concept:v2_signal_zustaende_1218", "concept:v2_assistent_1218", "concept:v2_quellen_zeit_1218", "concept:v2_warum_1218",
+  ]) }),
+  R3: Object.freeze({ titel: "rallumage R3 · Übung sur copie (décision COORD)", schluessel: Object.freeze([
+    "concept:v2_zwilling_suite_1218", "concept:v2_ergebnis_1218", "concept:v2_krise_voll_1218", "concept:v2_vergleich_tranche_1218", "concept:v2_ecran_stadt_1217",
+  ]) }),
+  // H7 — revue du hotfix7 (incident Kopie) : tous les écrans V2 AN + echte_daten, SAUF les 4 clés R3 restées éteintes (COORD (a)).
+  // Critère : VISUEL_KOPIE=1 → 0 trace pour chefin, master, BUERO et MA, 390 et 1280.
+  H7: Object.freeze({ titel: "hotfix7 · tous écrans + données réelles (sans R3)", schluessel: Object.freeze([
+    "concept:v2_echte_daten_1217",
+    "concept:v2_ecran_lage_1217", "concept:v2_ecran_lage_voll_1218", "concept:v2_ecran_wochenplan_1217", "concept:v2_ecran_dossier_1217",
+    "concept:v2_warum_1218", "concept:v2_ecran_vergleich_1217", "concept:v2_ecran_krise_1217", "concept:v2_ecran_mz_1217",
+    "concept:v2_ecran_selbst_1217", "concept:v2_selbst_faelle_1217", "concept:v2_ecran_terrain_1217", "concept:v2_ergebnis_1218",
+    "concept:v2_libellen_1218", "concept:v2_signale_1218", "concept:v2_signal_zustaende_1218", "concept:v2_quellen_zeit_1218",
+    "concept:v2_assistent_1218", "concept:v2_modell_1218", "concept:v2_ecran_steuerung_1218", "concept:v2_ecran_szenarien_1218",
+    "concept:v2_ecran_modi_1218", "concept:v2_zwilling_echt_1218", "concept:v2_lage_gesten_1218", "concept:v2_lage_kopf_details_1218",
+    "concept:v2_bedingungen_libell_1218", "concept:v2_ueberwachung_1218", "concept:v2_dossier_1218", "concept:v2_ausfuehrung_1218",
+    "concept:v2_audit_19_1218", "fix:v2_namen_verdikt_1219", "fix:v2_leitung_kennung_1219",
+  ]) }),
   // P2 — les finitions et audits concept:v2_* restants de la liste B (sur P1 allumé).
   P2: Object.freeze({ titel: "finitions et audits V2 (sur P1)", schluessel: Object.freeze([
     "concept:v2_echte_daten_1217", "concept:v2_ecran_lage_1217", "concept:v2_ecran_lage_voll_1218", "concept:v2_ecran_wochenplan_1217",

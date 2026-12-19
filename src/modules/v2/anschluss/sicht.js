@@ -49,7 +49,7 @@ export const V2_ZU_VERLAUF = Object.freeze({ personal: "plan", fahrzeug: "fuhrpa
 export const KEIN_RECHT = "Keine Berechtigung für den Wochenplan: hier wird nichts angezeigt.";
 export const RECHTE_NICHT_GELESEN = "Rechte nicht gelesen: hier wird nichts angezeigt.";
 
-const txt = (v) => (v == null ? "" : String(v)).trim();
+const txt = (v) => (v == null ? "" : String(v)).trim(); let NAMEN = null; /** HOTFIX N1 (AUDIT-NOMS) : la porte des noms (namenSicht.js s'y pose, fix:v2_namen_verdikt_1219 ; sans elle ou AUS : rien) — sicht.js reste une feuille. */ export function namenPorteSetzen(p) { NAMEN = p && typeof p.mit === "function" && typeof p.version === "function" ? p : null; }
 
 /**
  * Le lecteur : → { profil, gelesen, darf: { plan, antraege, verwaltung, personalakte, fuhrpark, unterkunft, material } }.
@@ -73,9 +73,9 @@ let zuletzt = null;
 export function aktuellerLeser() {
   const p = txt((verlaufAkteur() || {}).drole);
   const n = rechteStand() + vertretungStand1219();   // AUS : + 0
-  if (zuletzt && zuletzt.p === p && zuletzt.n === n) return zuletzt.L;
-  const L = mitVertretung1219(leserAus({ profil: p }), leserAus);   // AUS : le lecteur lui-même
-  zuletzt = { p, n, L };
+  const nv = NAMEN ? NAMEN.version() : -1; if (zuletzt && zuletzt.p === p && zuletzt.n === n && zuletzt.nv === nv) return zuletzt.L;
+  const L = ((L0) => (nv >= 0 ? NAMEN.mit(L0, verlaufAkteur()) : L0))(mitVertretung1219(leserAus({ profil: p }), leserAus));   // AUS : le lecteur lui-même ; HOTFIX N1 (fix:v2_namen_verdikt_1219 AN) : + namenText
+  zuletzt = { p, n, L, nv };
   return L;
 }
 
@@ -105,7 +105,7 @@ export function textFuer(s, L) {
   let out = t;
   if (!(L && (L.darf.verwaltung || L.darf.personalakte))) out = out.replace(AKTE, "nicht einsetzbar");
   if (!(L && L.darf.antraege)) out = out.replace(ABWESEND, "nicht einsetzbar");
-  return out;
+  return L && typeof L.namenText === "function" ? L.namenText(out) : out;   // HOTFIX N1 : la règle des noms (AUS : `out` d'hier)
 }
 const texte = (l, L) => (Array.isArray(l) ? l.map((x) => textFuer(x, L)).filter((x) => x != null) : []);
 const quellenFuer = (q) => Object.fromEntries(Object.entries(q || {}).filter(([k]) => !NIE.test(k)));
@@ -152,12 +152,12 @@ export function planSicht(d, L) {
   if (!(L && L.darf.plan)) return verweigert(L, { von: d ? d.von : "", bis: d ? d.bis : "", zeilen: [], quellen: {}, fehlend: [] });
   const rest = { ...d };
   delete rest.stand;   // `stand` : le registre interne des sources (non affiché) ne sort pas
-  return { ...rest, quellen: quellenFuer(d.quellen), zeilen: d.zeilen.map((z) => ({ ...z, verdikt: z.verdikt ? verdiktFuerLeser(z.verdikt, L) : null })),
+  return { ...rest, quellen: quellenFuer(d.quellen), zeilen: d.zeilen.map((z) => ({ ...z, verdikt: z.verdikt ? verdiktFuerLeser(z.verdikt, L) : null, ...(typeof L.namenText === "function" && Array.isArray(z.posten) ? { posten: z.posten.map((x) => (x && x.wer ? { ...x, wer: L.namenText(x.wer) } : x)) } : {}) })),   /* HOTFIX N1 : la personne d'un Posten (AUS : rien) */
     ...(d.buero ? { buero: bueroSicht(d.buero, L) } : {}) };
 }
 export function doppeltSicht(d, L) {
   if (!(L && L.darf.plan)) return verweigert(L, { faelle: [], quellen: {}, fehlend: [] });
-  return { ...d, quellen: quellenFuer(d.quellen), faelle: d.faelle.map((f) => ({ ...f, satz: textFuer(f.satz, L) ?? "", verdikte: verdikteFuer(f.verdikte, L) })) };
+  return { ...d, quellen: quellenFuer(d.quellen), faelle: d.faelle.map((f) => ({ ...f, satz: textFuer(f.satz, L) ?? "", verdikte: verdikteFuer(f.verdikte, L), ...(typeof L.namenText === "function" ? { person: L.namenText(f.person) } : {}) })) };   /* HOTFIX N1 : la personne doublement planifiée (AUS : rien) */
 }
 const varianteSicht = (v, L) => ohneGeld({ ...v, verdikte: verdikteFuer(v.verdikte, L), grund: textFuer(v.grund, L) ?? "", zusatz: textFuer(v.zusatz, L) ?? "" });
 export function vergleichSicht(r, L) {
@@ -196,6 +196,6 @@ export function signalZeileSicht(z, L) {
 }
 
 /** Les seuls fichiers qui lisent le calcul (echt.js / lage.js) : tout autre lecteur doit passer par ici (banc sicht-1218). */
-export const LAUF_LESER = Object.freeze(["echt.js", "lage.js", "signale.js", "rechnen.js", "assistent.js", "index.js", "EchtAnsicht.jsx", "QuellenBand.jsx", "Fortschritt.jsx", "lageTor.js", "seitSimulation.js", "zielEcht.js", "laufHintergrund.js", "heuteDatiert.js", "../ansicht/zwilling/echt.js", "../vergleich/echt.js", "../ansicht/pilot/pilotDaten.js"]);   // + V2-MZ Lot C·D : seitSimulation.js lit lauf (echt.js) ; sa sortie passe par SeitSimulation.jsx ; + zielEcht.js : QUELLEN P-F ; + PERF-LAUF : laufHintergrund.js lit echt.js (préparation/assemblage du Worker), appelé par rechnen.js seul, aucune sortie vers un humain ; Lot C·E : heuteDatiert.js lit la semaine (echt.js), sa sortie passe par EchtAnsicht.jsx ; + DOSSIER (19.12, lecteurs HORS anschluss, chemin relatif à anschluss/) : ../ansicht/zwilling/echt.js n'importe que montagVon (date pure : le lundi de Berlin, aucune donnée calculée) ; ../vergleich/echt.js lit lauf et echteVerdikte (comparaison V1↔V2, C2-VERGLEICH, clé concept:v2_vergleich_1219 AUS : appelé par personne), sa seule sortie est pilotDaten.js ; ../ansicht/pilot/pilotDaten.js (A31) lit echteVerdikte et vergleichEcht pour l'écran Pilot, ouvert au seul droit sonder.vollzugriff (role_permissions, hatRecht ; standard master et chefin), même clé AUS
+export const LAUF_LESER = Object.freeze(["echt.js", "lage.js", "signale.js", "rechnen.js", "assistent.js", "index.js", "EchtAnsicht.jsx", "QuellenBand.jsx", "Fortschritt.jsx", "lageTor.js", "seitSimulation.js", "zielEcht.js", "laufHintergrund.js", "heuteDatiert.js", "../ansicht/zwilling/echt.js", "../vergleich/echt.js", "../ansicht/pilot/pilotDaten.js", "../ansicht/zwilling/reel.js"]);   // DOSSIER (19.12, F28 C2-ZWILLING-REEL ffbf90b2dc) : reel.js lit lauf (echt.js) SOUS darf.plan et passe chaque verdict par verdiktFuerLeser ; + V2-MZ Lot C·D : seitSimulation.js lit lauf (echt.js) ; sa sortie passe par SeitSimulation.jsx ; + zielEcht.js : QUELLEN P-F ; + PERF-LAUF : laufHintergrund.js lit echt.js (préparation/assemblage du Worker), appelé par rechnen.js seul, aucune sortie vers un humain ; Lot C·E : heuteDatiert.js lit la semaine (echt.js), sa sortie passe par EchtAnsicht.jsx ; + DOSSIER (19.12, lecteurs HORS anschluss, chemin relatif à anschluss/) : ../ansicht/zwilling/echt.js n'importe que montagVon (date pure : le lundi de Berlin, aucune donnée calculée) ; ../vergleich/echt.js lit lauf et echteVerdikte (comparaison V1↔V2, C2-VERGLEICH, clé concept:v2_vergleich_1219 AUS : appelé par personne), sa seule sortie est pilotDaten.js ; ../ansicht/pilot/pilotDaten.js (A31) lit echteVerdikte et vergleichEcht pour l'écran Pilot, ouvert au seul droit sonder.vollzugriff (role_permissions, hatRecht ; standard master et chefin), même clé AUS
 /** Les sorties vers un être humain (écran, Josan, Meine Signale) : chacune importe ce filtre (banc sicht-1218). */
 export const AUSGAENGE = Object.freeze(["EchtAnsicht.jsx", "QuellenBand.jsx", "assistent.js", "signaleTor.js", "lageTor.js", "SeitSimulation.jsx", "zielEcht.js"]);   // + V2-MZ Lot C·D

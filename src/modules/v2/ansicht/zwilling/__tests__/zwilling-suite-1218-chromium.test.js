@@ -20,12 +20,14 @@ import { createRoot } from "react-dom/client";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { V2Steuerung, V2Szenarien, V2Modi } from "src/modules/v2/ansicht/zwilling/V2Zwilling.jsx";
+import __faul from "src/components/FaulerBildschirm.jsx"; import { hatRecht as __hatRecht } from "src/lib/rechte.js"; import { meineProfile as __meineProfile } from "src/lib/fixProfileSicht1216.js"; import { appTorSetzen, appTorTeil } from "src/modules/v2/kern/appTor.js"; appTorSetzen({ faul: __faul, hatRecht: __hatRecht, meineProfile: __meineProfile }); window.__porteLeer = () => ["faul", "hatRecht", "meineProfile"].filter((k) => typeof appTorTeil(k) !== "function");   // I149d : la porte A61 (kern/appTor.js) remplie avec les VRAIES fonctions de l'app, comme c2-recette-an (I149) — buendeln ne réécrit que « from \"src/ » ; porte vide = Ergebniskontrolle (faul) jamais montée
 const KARTE = { "concept:v2_ecran_steuerung_1218": "an", "concept:v2_ecran_szenarien_1218": "an", "concept:v2_ecran_modi_1218": "an",
   "concept:v2_zwilling_suite_1218": "an", "concept:v2_krise_voll_1218": "an", "concept:v2_ergebnis_1218": "an", "concept:v2_ecran_krise_1217": "an" };
 _readFromFuerBank(KARTE); schalterLeserSetzen(() => KARTE);
 const TABS = [["ziele", "Ziele"], ["szenarien", "Szenarien"], ["vergleich", "Vergleich"], ["autonomie", "Selbstständigkeit"], ["uebersicht", "Übersicht"], ["verlauf", "Dossier"], ["planspiel", "Planspiel"]];
 window.__tab = [];
-window.__zeigen = (was) => { const w = document.getElementById("wurzel"); if (window.__root) window.__root.unmount(); window.__root = createRoot(w);
+window.__zeigen = (was, mehr) => { if (mehr) { const k = { ...KARTE, ...mehr }; _readFromFuerBank(k); schalterLeserSetzen(() => k); }   // I149d : clés en plus pour UNE scène (echte_daten)
+  const w = document.getElementById("wurzel"); if (window.__root) window.__root.unmount(); window.__root = createRoot(w);
   window.__root.render(was === "steuerung" ? h(V2Steuerung, { tabs: TABS, zuTab: (k) => window.__tab.push(k) })
     : was === "szenarien" ? h(V2Szenarien, { zuTab: (k) => window.__tab.push(k) }) : h(V2Modi)); };
 `;
@@ -60,6 +62,7 @@ describe("V2 · LOT D suite dans Chromium (clés AN)", () => {
     it(`Belastungsprobe, 16:40, Ziel suchen, Ergebniskontrolle · ${wo}`, async (ctx) => {
       if (!c.browser) return ctx.skip(c.grund);
       const page = await seite({ breite, dunkel });
+      expect(await page.evaluate(() => window.__porteLeer()), `${wo} : porte A61 — faul, hatRecht, meineProfile sont des fonctions`).toEqual([]);
       await page.evaluate(() => window.__zeigen("szenarien"));
       const Z = '[data-anker="v2.szenarien"]';
       await page.locator(Z).waitFor();
@@ -94,6 +97,7 @@ describe("V2 · LOT D suite dans Chromium (clés AN)", () => {
       expect(await page.locator(`${S} [data-nicht-verfuegbar]`).count()).toBe(0);
       await page.locator(`${S} [data-geste="v2-steuerung-ergebnis"]`).click();
       await page.locator(`${S} [data-steuerung-ergebnis] [data-anker="v2.ergebnis"]`).waitFor({ timeout: 20000 });
+      expect((await page.locator(`${S} [data-steuerung-ergebnis] [data-anker="v2.ergebnis"]`).innerText()).trim().length, `${wo} : Ergebniskontrolle montée, non vide`).toBeGreaterThan(0);
       expect(await page.evaluate(breitOk), `${wo} : Ergebnis en largeur`).toSatisfy(([a, b]) => a <= b);
       await knipsen(page, `suite-ergebnis-${wo}`);
       // ④
@@ -102,4 +106,34 @@ describe("V2 · LOT D suite dans Chromium (clés AN)", () => {
       await page.context().close();
     }, 240000);
   }
+});
+
+// I149d — echte_daten AN, SANS Kopie (aucun client déposé dans la porte : appSupabase() = null) : la Ergebniskontrolle dit
+// « nicht gelesen », jamais l'exemple inventé ; contre-épreuve : même scène, echte_daten absente → l'exemple, sans « nicht gelesen ».
+describe("V2 · Ergebniskontrolle, données réelles demandées sans Kopie (I149d)", () => {
+  async function ergebnisText(mehr) {
+    const page = await seite({ breite: 1280, dunkel: false });
+    expect(await page.evaluate(() => window.__porteLeer()), "porte A61 remplie").toEqual([]);
+    await page.evaluate((m) => window.__zeigen("steuerung", m), mehr);
+    const S = '[data-anker="v2.steuerung"]';
+    await page.locator(S).waitFor();
+    await page.locator(`${S} [data-geste="v2-steuerung-ergebnis"]`).click();
+    const E = `${S} [data-steuerung-ergebnis] [data-anker="v2.ergebnis"]`;
+    await page.locator(E).waitFor({ timeout: 20000 });
+    const t = await page.locator(E).innerText();
+    expect(page.anfragen).toEqual([]);
+    expect(page.fehler).toEqual([]);
+    await page.context().close();
+    return t;
+  }
+  it("echte_daten AN, sans Kopie → « nicht gelesen » ; contre-épreuve AUS → l'exemple, sans « nicht gelesen »", async (ctx) => {
+    if (!c.browser) return ctx.skip(c.grund);
+    const an = await ergebnisText({ "concept:v2_echte_daten_1217": "an" });
+    expect(an.trim().length, "écran monté, non vide").toBeGreaterThan(0);
+    expect(an).toMatch(/nicht gelesen/);
+    const aus = await ergebnisText(null);
+    expect(aus.trim().length, "écran monté, non vide").toBeGreaterThan(0);
+    expect(aus).not.toMatch(/nicht gelesen/);
+    expect(aus).not.toEqual(an);
+  }, 240000);
 });
