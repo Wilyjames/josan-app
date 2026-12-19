@@ -33,3 +33,12 @@
 - COUVERTURE : reprise/planspiel3-abdeckung-1218 2de4703080 (fusion f43 + planspiel2-kw-leser ddaa7e6a87) ; profil.jsx « nicht gelesen » au lieu de 0 ; 1 trou restant (bau.1c36798f, hôte) ; 63/63 UTC + Berlin ; build factice 156 assets, 0 hôte réel.
 - 00:00 Signale depuis la ville : reprise/planspiel3-abdeckung-1218 385b40850d (ort.kanal → Signale, zuordnung.py).
 - 00:30 F52 SICHT-MA : reprise/planspiel3-sicht-ma-1218 65dd1c8023 — patch C2 db6c35f13b (P1 kern.js, B1 berichte.js, L1a/L1b liste.js) sur l'aide commune de PLANSPIEL-2 (nurSelbst, bueroSicht, istAbwesenheitsAblauf ; reprise/planspiel2-nurselbst-1218 9f6a7ec25c fusionnée) ; ma réécriture ec232e78a3 annulée (revert). c2 13/13 + 19/19 + 8/8 ; série 63/65 UTC + Berlin (2 rouges hors de moi : signale F55 ; rollen 75 = base). Sécurité Planspiel en cours.
+- 01:05 relecture pose n essai @2e526b7e7b (liste/baustelle/berichte/kern) : OK, envoyé à B ; 9 bancs verts UTC + Berlin.
+- 01:15 A26/A27/A31 (base reprise/pose-1218-n-essai e1a1bffb40) : reprise/planspiel3-a26-1219
+  · A26 d08329d8d9 : population.js — profil inconnu → « Unbekanntes Profil » → population invalide ; a26 4/4, population-1219 46/46.
+  · A27 1fcba352ae : plan.js — abweichungAnlegen exige le rejeu vert (KORREKTUR_MOTIVE = KORREKTUR_GRUENDE de B) ; a27 6/6, pilot-1218 16/16 ; pilot-173-174 2 rouges = base.
+  · A31 490baa21b3 : V2Pilot.jsx + pilotDaten.js sous concept:v2_vergleich_1219 — vergleichEcht branché, motifs, critère, carte V1/V2, ProfilPilotTor ; compteurs de suspension sans source → « nicht gemessen » ; AUS = octet (180 rendus) ; 9 bancs verts UTC + Berlin ; build factice 191 assets, 0 hôte réel.
+- Bloqué : non. Prochain : ordre de COORD.
+- 01:35 A31 droit : 84f6d80e52 — clé AN, l'écran Pilot juge avec hatRecht("sonder.vollzugriff") (role_permissions) ; AUS inchangé ; a31 20/20.
+- 02:00 A32 PRÊT : reprise/planspiel3-a32-1219 be1e8b1155 — écran « Zweite Verantwortung » (ansicht/zweiter/), hôte ausfuehrungDazu, clé v2audit:k1_zweiter_1218 + dossier, droit ansicht.entscheidungen ; a32 17/17 + chromium 390/1280 2/2 UTC + Berlin ; build factice 191 assets, 0 hôte réel.
+- Bloqué : non. Prochain : ordre de COORD.

@@ -30,12 +30,12 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 22 | reprise/terrain-ma-echt-1218 | a131179421 | TERRAIN | crash Heute MA + Lage 0 |
 | 23 | reprise/quellen-null-1218 | 1de5665410 | QUELLEN | |
 | 24 | reprise/quellen-null-fix-1218 | 6a086229e8 | QUELLEN | fix:null_statt_0_1218 |
-| 25 | reprise/wochenplan-gleichzeitig-1218 | cb1335c8dc | ROUGES | |
+| 25 | reprise/wochenplan-gleichzeitig-1218 | b688ca6796 | ROUGES | |
 | 26 | reprise/rouges-chunk-1218 | 0746dbb384 | ROUGES | |
-| 27 | reprise/rouges-403-1218 | (à venir) | ROUGES | migration 560000 |
+| 27 | reprise/rouges-403-1218 | 17df74ae46 | ROUGES | migration 560000 |
 | 28 | reprise/c-couverture-1218 | cf7c38990f | C | bancs seulement |
-| 29 | reprise/fuhrpark-gleichzeitig-1218 | (à venir) | TERRAIN | |
-| 30 | reprise/b-projekte-deckel-1218 | 73ac59f6cd (série en attente) | B | avant tout pont_1218 |
+| 29 | reprise/fuhrpark-gleichzeitig-1218 | d195cd1653 | TERRAIN | |
+| 30 | reprise/b-projekte-deckel-1218 | 48e8da908d (migration 600000) | B | avant tout pont_1218 |
 | 31 | reprise/v2-mz-e7-1218 | 26ad4b7318 | MZ | |
 | 32 | reprise/dossier-signale-sicht-1218 | 92745bcddb | DOSSIER | |
 | 33 | reprise/b-k4 — sans objet (K4 déjà dans pose m) | — | — | |
@@ -52,18 +52,78 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 44 | reprise/mz-ios-pdf-1218 | (à venir) | MZ | pdf.js worker + BroadcastChannel (peut-être pose m) |
 | 45 | reprise/planspiel2-nurselbst-1218 | 9f6a7ec25c | PLANSPIEL-2 | M1–M9 |
 | 46 | reprise/p-f37-1218 | 1a2fe5e05a | P | concept:v2_bestaetigung_verantwortlich_1219 ; KriseChronik 6 lignes complétées |
-| 47 | reprise/p-signal-innen-1218 | (à venir) | P | intérieurs des 5 signaux sans intérieur |
+| 47 | reprise/p-signal-innen-1218 | ae2f463136 PRÊT 01:08 | P | intérieurs des 5 signaux sans intérieur |
 | 48 | reprise/raccord-zwei-tabs-c1-1218 | (à venir) | RACCORD | F48 a/b/c, migrations 580000+ |
 | 49 | reprise/dossier-r6-zwei-tabs-1218 | 50213c418f (contient g7 35762a32ed) | DOSSIER | F48-3, migration 590000 |
 | 50 | reprise/planspiel2-signale-szene-1218 | 32efa4d44d | PLANSPIEL-2 | 47 sig.* reliés à l'intérieur Signale (+5 de P à venir) |
 | 51 | reprise/start-rpc-1218 | b70495d079 | SELBST | banc start-rpc 273 appels |
-| 52 | reprise/planspiel3-sicht-ma-1218 | ec232e78a3 (PRÊT à venir, sur nurSelbst) | PLANSPIEL-3 | F52 P1/L1/B1 |
-| 53 | reprise/c-probe-fix-1218 | 4aa7b552bd (sécurité en cours) | C | remplace la ligne 42 |
+| 52 | reprise/planspiel3-sicht-ma-1218 | 65dd1c8023 PRÊT 01:02 | PLANSPIEL-3 | F52 P1/L1/B1 |
+| 53 | reprise/c-probe-fix-1218 | 4aa7b552bd | C | remplace la ligne 42 |
 | 54 | reprise/raccord-zwei-tabs-c1-1218 | 3f245fef9b | RACCORD | remplace la ligne 48 |
 | 55 | reprise/dossier-migrations-pose-n-1218 | 6c9373a01f | DOSSIER | outil d'audit (pas d'app) |
 | 56 | reprise/dossier-c2-patchs-1218 | da0351a8bd | DOSSIER | patchs c2 SQL 01-05 (595000-595400) + R2/R3 + JS 01 ; après 540300 ; conflits speicher.js à unir avec 590000/G7 |
 | 57 | reprise/dossier-c2-patchs-n-1218 | 00702d4079 | DOSSIER | SQL 07 (595600, fix:ereignis_frist_vorwaerts_1219) + F50 garde bureau ; après 503600 |
-| 58 | reprise/b-projekte-deckel-1218 (migration) | (à venir) | B | migration 20261218600000 projekte_deckel |
+| 58 | (voir 30) | — | — | |
+| 59 | reprise/dossier-rouges-n-1218 | c4631e4c39 | DOSSIER | NACH_661000 +200000 ; SPAETER [503600] |
+| 60 | reprise/raccord-c2-patchs-js-1218 | eb79ee2b76 | RACCORD | patchs JS c2 ; union relecture-pose-m.test.js avec DOSSIER |
+| 61 | reprise/raccord-c2-patchs-js-03b-1218 | e3cd0ff9a9 | RACCORD | patch 03b sur f43 |
+| 62 | reprise/planspiel-v2-1218 | 563590a25b | PLANSPIEL | MONTAGES : Zentrale E6, Quartiere E5, tampons QUELLEN, catalogue 1217 ; contient planspiel2-d1 + quellen-montage |
+| 63 | reprise/c-vt2609-1218 | b213902078 | C | oracle vt2609 (aussi pose m) |
+| 64 | reprise/planspiel2-abdeckung-haeuser-1218 | d64fed23ef | PLANSPIEL-2 | outil innen-abdeckung (maisons du canevas) |
+| 65 | reprise/mz-ios-pdf-1218 | f93bf79dc8 | MZ | AUSSI POSE M (pdf.js iOS + BroadcastChannel) |
+| 66 | reprise/v2-mz-ba1-garde-1218 | 88ff55f7b8 | MZ | garde B-A1 (avec 21 audit104) |
+| 67 | reprise/quellen-innen-quellen-1218 | 0638a43359 PRÊT | QUELLEN | 11 sources + tampons Zentrale/Quartiere + fix:planspiel_null_1218 |
 
 ## Compte 2
 Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie vert (c2-relecture 9e4af07e67 obligatoire dans la chaîne). Rouges ouverts c2 : chiffres-einsatz (useC2Quellen.js 143 lignes), t12 (ETAT-CIBLE chat_ereignis_1219), zeit (useC2Quellen hôte non nommé), pilot-173-174, maxalter-band-1219, sicht-1218 (pris par C2-ROUGES-POSE-N) ; warum-dossier-aus-1218 (F53) + warum-fahrten-1218 (F54) + ereignisse-r10-pglite (F55).
+| 68 | c2-einstellen-a (voreinstellung modell/personal/szenario/ziel) | ca8427420b | compte 2, repris par COORD 00:53 (était perdu) ; touche concept-v2-modell-1218.md comme F56 |
+| 69 | c2-einstellen-b (voreinstellung ausfuehrung/dossier/propagation/zeit) | 1fe7773c69 | compte 2, repris par COORD 00:53 (était perdu) |
+| 70 | F56 profil-double | 54f7db240a (ou e6cbdb62ce via c2-integration) | compte 2 |
+| 71 | c2-audit-12 (audit §12 compte 2, oublié) | 2dec4196a6 | compte 2, repéré par DOSSIER T1 00:54 |
+| 72 | LANGUE R05 « (Berliner Zeit) » | dans 0a0caa03ae (n°74) | C | fait |
+| 73 | dossier-rueckweg-16-6 (A3, banc seul) | 81487c2748 | DOSSIER |
+| 74 | c-sprache-n (LANGUE-1+2, A24, A29, n°72) | 0a0caa03ae | C | modifie 2 attentes de krise-voll-1218 (Bett-C → ein Bett) : prévenir P |
+| 75 | rollen-a35 (31 Stellen classées, wache 13/13) | bd80407ab4 | QUELLEN | seul rollen-inventar-bestand.json |
+| 76 | planspiel3-a26 (pilote : profil inconnu → invalide, clé concept:v2_population_1219) | 84f6d80e52 (A26+A27+A31, droit pilote via role_permissions) | PLANSPIEL-3 | |
+| 77 | dossier-a2-entscheidung (écran créer/prüfen/décider un dossier, clé concept:v2_entscheidung_anlegen_1219) | 0bc4298ac0 | DOSSIER | base 50213c418f (n°49) |
+| 78 | c2 patchs pose-m-bloquant 02-gefahr, 03-gen-lookbehind, 04-garde-json (git am, ordre) | 4932e2de99 (docs) | compte 2 → B | 01 va dans la pose m (RECETTE) |
+| 79 | c-fichen (7 Rückweg des fiches compte 2, docs) | 723d616907 | C | |
+| 27b | rouges-403 suite (diag-1119 : import JSON fix403 retiré) | b19a244ce1 | ROUGES | par-dessus 17df74ae46 déjà fusionné ; 35 bancs chromium en cours |
+| 80 | b-audit-a14-a21 (projets plafonnés à 2, clé concept:v2_projekte_deckel_1219 ; A21 documenté) | b6ba18d476 | B | |
+| 81 | b-a36-rueckgaengig (fiche vernetzung_rueckgaengig : Empfehlung an) | a7f4755872 | B | |
+| 82 | quellen-a39 (droit aux noms Planspiel = hatRecht ansicht.plan, clé fix:planspiel_namen_recht_1219) | 663250e52f | QUELLEN | |
+| 83 | quellen-a16-a20 (conclusions périmées invalidées ; détecteur de contradictions, clés fix:schluss_veraltet_1219 / fix:quellen_widerspruch_1219) | 40ade67b36 (+A42 bandeau Widerspruch dans la Lage) | QUELLEN | touche la garde zeit-audit13 du compte 2 (1 ligne) |
+| 84 | c2-f55-reste (ETAT-CIBLE chat_ereignis_1219, g6 SANS_AUCH 503600) + patch besoins/f55/01 (signale.js, zone planspiel1215) | 2fd7bb83ec | compte 2 → B | règle A37(2) / 14.15 |
+| 85 | c2-a17-geld (1 seul fait auftrag, clé concept:v2_auftrag_ein_fakt_1219) | 6aa6923afe | compte 2 → B | A17 |
+| 86 | POSE-N-DELTA-C2 ⑤ c2-168-appelant (fiche neuberechnen_1219) | 1e0c4e75f3 | compte 2 → B | règle A37(1) ; dans le delta c2 que B prend |
+| 87 | mz-schirm-vide (FallEinheiten/FallNacht dans VIDE_PAR_DESSEIN, banc seul) | a011ba5ea6 | MZ | |
+| 88 | planspiel3-a32 (écran Zweite Verantwortung, clé v2audit:k1_zweiter_1218) | be1e8b1155 | PLANSPIEL-3 | |
+| 89 | planspiel ZEIT (curseur KW = Zeitregler, clé planspiel:zeit_1218) | dc0931a134 | PLANSPIEL | sur MONTAGES 563590a25b (62) |
+| 90 | raccord A44 (garde rückgängig = miroir serveur zwilling_regler_garde) | d2211dd0b6 | RACCORD | |
+| 91 | raccord A36 (fiche audit16 : Empfehlung aus) | 9ffa4fd3f6 | RACCORD | |
+| 92 | dossier A30 (glossaire corrigé + volet Begriffe, clé concept:v2_glossar_1219) | 9855818ce0 | DOSSIER | |
+| 93 | mz-schnell-n (groupe geteilt-mz, interrupteur build VITE_PERF_MZ_SCHNELL_1218) | 1629017257 (WIP, chiffres à venir) | MZ | |
+| 94 | c-lage-null (V2LageVoll.jsx:30 garde null) | 26298b1683 | C | |
+| 95 | c-fichen-2 (6 fiches complétées, docs) | ceb89c8169 | C | |
+| 96 | dossier-lauf-leser (3 lecteurs ajoutés à LAUF_LESER, sicht-1218 vert) | 1105ac10f8 | DOSSIER | |
+| 97 | terrain-a25-kennung (carte Leitung : Kennung → nom via namenRegel, clé fix:v2_leitung_kennung_1219) + A36 fiche terrain_l1 | 3d28389c20 | TERRAIN | |
+| 98 | raccord-rouges-base-n (ecrans-172 base App.jsx 7c9d345f77 ; Profil parallel/vertraege-echt ; Profil modell remonté) | 276014a48f | RACCORD | docs + banc |
+| 99 | quellen-a15 ① (version de la Bestätigung lue côté client, module pur, clé fix:bestaetigung_version_1219) | 19cef8c4ae | QUELLEN | ②③ avec TERRAIN ; jamais bestaetigung/logic.js dans v2/** |
+| 100 | p-audit-a13 (A13 escalade via catalogue, A18 textes was, A22 domaines + stufe-v1 probe.js) | 82b9389adb | P | 3 clés fix:v2_eskalation_katalog_1219 / fix:v2_signal_was_text_1219 / fix:v2_signal_domaenen_1219 |
+| 101 | dossier-a44-garde (buero injecté dans speicher.js, écran A2 « Nur für das Büro. ») | 31f5500351 | DOSSIER | base 0bc4298ac0 (#77) ; corrige aussi speicher-r6 |
+| 102 | quellen-c22 (tampon Vertretungsplan collé sur la ligne existante de V2MeinZwilling, 0 ligne ajoutée) | 30995a9e36 | QUELLEN | base essai 712e099b4b |
+| 103 | zugang-c1-motif (harnais `?(url|raw|worker|inline)(&|$)`, 1 ligne de banc) | d3cc25dafe | ROUGES | depuis essai c66236039a ; seul rouge restant = 2.5rem F12 (compte 2, clé concept:v2_zugang_1219) |
+| 104 | raccord-heute-zuerst E-1/E-2 (HeuteZuerst monté dans tagesbericht/index.js, lignes complétées, rôle de l acteur) | f172f69a52 | RACCORD | base essai c66236039a ; banc heute-zuerst-host-1219-chromium 7/7 |
+| 105 | dossier-a44e (buero sur dossierLesen/messung dans V2Ausfuehrung, lignes complétées ; stufe-v1 + EntscheidungAnlegen) | 0e636dbd78 | DOSSIER | base #101 31f5500351 ; NOUVELLE clé fix:v2_dossier_garde_1219 (avec concept:v2_dossier_1218) |
+| 106 | dossier-a30-glossar (plus de chemin lib/vernetzung en clair) | de2f44248a | DOSSIER | suite de 9855818ce0 (#92) |
+| 107 | quellen-a15 ②③ (Version der Bestätigung sur la ligne « Signal an dich », hooks.js + SignalMarken lignes complétées, garde aucun bestaetigung sous v2) | 87096688a2 | QUELLEN | remplace #99 19cef8c4ae (même branche) ; clé fix:bestaetigung_version_1219 |
+| 108 | dossier-app-basis (bases App.jsx R7 dans ecrans-echt/warum/terrain-1218 + preuve des 3 lignes) | c20cacb520 | DOSSIER | base e19e77461b ; bancs seulement |
+| 109 | terrain-namen (preuve des noms 15 BUERO + MA « Du », docs + script, noms masqués) | fcff095a6b | TERRAIN | sur 3d28389c20 (A25) ; docs seulement |
+| 110 | p-pose-n-rouges (montagen 3 mots ligne complétée, patch c2 vague6/03 6 lecteurs ohneAblauf = 11, stufe-v1 innenMotor) | cdf3928281 | P | base essai e19e77461b ; avec #105/#106 stufe-v1 24/24 |
+| 111 | quellen-a61 cliquet keine-paie (.jsx en cliquet ROUGE_JSX_19_12 = 50, traceur _paieSpur qui n ouvre jamais la paie) | 8992caa14f | QUELLEN | base e19e77461b ; porte appTor.js + exemple à suivre ; coupes par propriétaire ensuite (A61-KEINE-PAIE-JSX.md) |
+| 112 | dossier-listes-fermees (lot6, niveau4, events-factures import réel, r33 commentaire, resilienz, architektur §1b.5) | 61dce844ca | DOSSIER | base e19e77461b ; 2 rouges restants = compte 2 (zyklus.js, Choix.jsx) |
+| 104 | ⚠ BLOQUÉ PROD : HeuteZuerst.jsx → fixProfileSicht1216 → roles → lohnKontoProfile (cliquet A61) | f172f69a52 | RACCORD | correctif demandé 02:09 |
+| 113 | raccord-json-chromium (greffon jsonAlsModul commun dans _chromium.js, banc json-als-modul) | b8cee05d40 | RACCORD | base 712e099b4b ; harnais seulement |
+| 114 | c2-audit12-gf (Arbeitsunfall/gesundheit → GF toujours, tout de suite ; terrain_alarm/nicht_verfuegbar avec chefin) | 9430a45e28 | compte 2 | base e19e77461b ; clé concept:v2_audit_12_1219 allumable après fusion ; alarm_vorrang a463b2d3c3 = DOUBLON, NE PAS fusionner |
+| 115 | quellen-rollen-a35ter (wache 13/13 : rueckRecht classé tor via zwilling_buero_profile, audit12 LEITUNG_OBEN/MANUELL reclassés après GF) | 4eba6d959b | QUELLEN | APRÈS #114 9430a45e28 ; contient rollen-rueck 12efe52691 ; d83bebe6a0 (a35bis) REMPLACÉE, ne pas poser |
+| 116 | dossier-lot6-bestaetigung (PUR_NAMENTLICH + hooks.js → quellen/bestaetigungVersion.js, contrôles étroits) | 663f9fb9b4 | DOSSIER | base 453bb89053 ; banc seul |

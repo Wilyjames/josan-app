@@ -112,3 +112,9 @@ Mission : étude V2-1 §16 Lot B. Découpage : **3a = la Lage V2 complète** (fa
 - Pose m : reprise/pose-m-etat-terrain-1218 @ a2d1962c0c (ETAT-CIBLE, t12 6/6) ; reprise/pose-m-wa-leser-1218 @ d3716ab3db (b6bis ③ classe le lecteur state:wa de L3 « nom » ; lignes « **Profil** : » des fiches V2, registre-recette 8/8).
 - reprise/terrain-ma-echt-1218 @ a131179421 (pose n) : MaEcht `.daten` (Heute ne plante plus, banc rouge puis vert) ; V2LageVoll non lue → « nicht gelesen » (vrai 0 gardé) ; Überwachung « 0 am Server » = inventaire, vrai 0.
 - FUHRPARK-GLEICHZEITIG : reprise/fuhrpark-gleichzeitig-1218 @ 4c464fe770, clé fix:fuhrpark_gleichzeitig_1218. Fahrzeug, Einstellungen Verbrauch, Unterkunft même maison : même champ dans deux onglets → question « Gleichzeitig geändert … Meine / Die andere behalten ». Banc à sec RACCORD 99de7f7958 : AUS 3 rouges, AN 8/8 verts. Gardes Fuhrpark + Unterkunft en cours.
+- 00:51 : **APP RÉELLE Verwaltung PRÊT** — reprise/terrain-app-reelle-1218 @9d80f12be3 ; pose m e1543740a3 et prod 89ca6594d4 VERTS (390/1280, 0 pageerror). Réserve : profil via « Profil wählen » (remontage). Attente lot suivant.
+
+## 19.12 01:5x UTC — n°29 · A25 · A36 · NAMEN
+- n°29 : reprise/fuhrpark-gleichzeitig-1218 @ 341f6ff2d8 (fusion rouges-403 17df74ae46) ; rouges préexistants seulement (rollen-inventar, lookbehind, compat-ios ①, diag-1119 venu de 17df). Fusionné par B (e1a1bffb40) ; relecture zwei-tabs : rien de perdu.
+- A25 + A36 : reprise/terrain-a25-kennung-1219 @ 3d28389c20 (clé fix:v2_leitung_kennung_1219) — Kennung → nom via namenRegel ; banc 46/46 UTC+Berlin ; recette V2 sans clé rc=1, avec clé rc=0 ; 15 BUERO + MA en cours. A36 : Empfehlung terrain_l1.
+- NAMEN : reprise/terrain-namen-1219 (sur 3d28389c20), script scripts/terrain-namen-1219/namen.mjs ; série complète 390 ‖ 1280 en cours. Liste : « attend H6 ».

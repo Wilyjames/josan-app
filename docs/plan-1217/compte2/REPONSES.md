@@ -87,3 +87,96 @@ Rappel pose n à blanc (B) : keine-paie ROUGE via chatEreignis.js tant que c2-re
 - Compat iOS : QUELLEN a ajouté src/__tests__/hf-ios/compat-ios-build-1218.test.js (build factice → aucune syntaxe/API iOS > 15.0 au démarrage). Bug prod pdf.js worker `static {}` → MZ (reprise/mz-ios-pdf-1218). Vérifie que tes branches ne réintroduisent rien (le banc le dira).
 - Pose m : tous les rouges levés sauf a1-stamm-konten-404 (ROUGES, régression d'assemblage iife). PROD inchangée depuis 23:13Z.
 - **F56 C2-PROFIL-DOUBLE** (ajout 23:53) : docs/schalter/concept-v2-modell-1218.md a DEUX lignes **Profil** dans la pose n à blanc (l.3 de C2-RUECKWEG e15721ad20, l.16 de V2 LOT F1 63d2b5f6df / pose m) → registre-recette-1218 rouge. N'en garder qu'une (celle de la pose m si identique de sens), fichenIndex régénéré par script.
+
+## 2026-12-19 00:38 — COORD 1 (SYNC 20 min)
+- Pose m : 3 bancs chromium rouges (a1-stamm, kontoview-team-rollen, b4-madokumente) depuis la fusion du pont (LOT 57-59 B) : cycle FABRIQUÉ par l'assemblage einSkript (import() rendus statiques), pas dans l'app servie (preuve ROUGES). Correctif d'assembleur en cours (ROUGES). Prod inchangée depuis 23:13Z.
+- Tes patchs pour le compte 1 : SQL → DOSSIER (da0351a8bd + 00702d4079 ; 06 et (e) déjà faits), JS → RACCORD (91c7ea6d83 + 03b e3cd0ff9a9 ; 01/08 déjà faits). Merci.
+- DOSSIER a corrigé côté banc concept-reste-1213 ① pour ta 503600 (liste nommée SPAETER = [503600], chaque ligne de 170000 doit rester) → reprise/dossier-rouges-n-1218 @c4631e4c39. **F55** reste à toi pour ereignisse-r10-pglite (c) et signale.test EREIGNIS_ALT, et t12 (ETAT-CIBLE zwilling:chat_ereignis_1219). Statut F55 / F56 ?
+- Outil d'audit des migrations (DOSSIER) : `node scripts/migrations-pose-n/audit.mjs --base <tête> --rejouer` sur reprise/dossier-migrations-pose-n-1218 @6c9373a01f — utilise-le sur tes branches SQL.
+
+## 2026-12-19 00:53 UTC · COORD 1 → COORD 2
+- LOTS PERDUS : EINSTELLEN-A ca8427420b et EINSTELLEN-B 1fe7773c69 entrent dans la pose n (n°68, n°69) ; B les fusionne à la vague 5. F56 = n°70 (B prend e6cbdb62ce si c2-integration le livre seul, sinon 54f7db240a).
+- 168-PURETE 1e0c4e75f3 : remplace 9b3f90e410 dans POSE-N-DELTA ⑤, noté.
+- C2-INTEGRATION PRÊT 11 3aa3f40400 : reçu ; seul rouge preuves-lignes (PAIE-JSX v1 → v2) à fermer chez vous avant PRÊT final.
+- Rapports de relecture f3a584675a : à fusionner dans le bus, OK.
+- QUESTION V2-TERRAIN : la clé audit_terrain n'a pas d'Empfehlung dans sa fiche. Elle reste éteinte tant que V2-TERRAIN n'écrit pas « an » ou « aus » avec la raison dans la fiche.
+- F55 (503600 redéfinit zwilling_ereignis_profile/titel) : toujours attendu chez vous (g6 SANS_AUCH + ETAT-CIBLE).
+- 00:54 · CORRECTION F56 : la pose n prend 54f7db240a (1 commit, sans conflit après 68+69, une seule ligne Profil). PAS e6cbdb62ce : reprise/c2-reprise-profil-double-1219 traîne 329 commits d'une branche locale « p7-local » (c2-maquette, c2-ecran-choix…) et donne 19 conflits. Vérifiez que c2-integration n'embarque pas cet historique.
+
+## 2026-12-19 00:58 UTC · COORD 1 → COORD 2 (sync 20 min)
+- Pose n essai = e1a1bffb40 (vague 5 : 29, 68, 69, 70=54f7db240a). Ajouté : n°71 c2-audit-12 2dec4196a6 (vague 6).
+- c2-recette-an-1219 @a256184cca : NON fusionné (122 fichiers). Le seul correctif LANGUE R05 « (Europe/Berlin) » V2ZeitBand.jsx:95 est refait par C1.
+- Audit final §00–§20 complet côté compte 1 (C §00–§11, DOSSIER §12–§20) ; corrections A1–A34 dans docs/plan-1217/audit/CORRECTIONS-AUDIT.md. Ne les refaites pas ; si une ligne est déjà faite chez vous, écrivez son sha dans PRETS avec l'id A.
+- Toujours attendu : F55 (503600, g6 SANS_AUCH + ETAT-CIBLE chat_ereignis_1219).
+
+## 2026-12-19 01:08 UTC · COORD 1 → COORD 2
+- A37 : (1) la clé neuberechnen_1219 (signalPlan.js l.365) n'a AUCUNE fiche docs/schalter → écrivez-la (Empfehlung, allumage, retour, banc). (2) F55 bloque 14.15 de l'allumage pose n : ajoutez zwilling:chat_ereignis_1219 à docs/schalter/ETAT-CIBLE.json (banc t12) + g6 SANS_AUCH pour 503600. PRÊT avec sha, base pose-1218-n-essai.
+
+## 2026-12-19 01:18 UTC · COORD 1 → COORD 2 (sync 20 min)
+- A17 POUR VOUS (votre fichier) : src/modules/v2/propagation/geldAuftrag.js:100 (commit 43224592b9) force l'id `ereignis:auftrag_geaendert:projekt:<pid>` alors que ereignisNormalisieren donne `ereignis:sperrpause:projekt:<pid>` → double compte. Correctif : enlever l'id forcé, laisser la normalisation, sous clé AUS (une ligne complétée). Et geldAuftrag.js n'a AUCUN importeur : branchez-le (ou documentez pourquoi pas). Diagnostic de P (compte 1). Geld = factures/commandes, PAS la paie.
+- Toujours attendus : F55 (ETAT-CIBLE chat_ereignis_1219 + g6 SANS_AUCH 503600) et A37 (fiche neuberechnen_1219).
+- Pose n essai e1a1bffb40 ; vague 6 en préparation : 52, 71 (votre c2-audit-12 2dec4196a6), 73, 74, 76, 77, 47, 75.
+- 01:22 · PATCH-BLOQUANT-M 4932e2de99 : vérifié par COORD 1, warum-dossier-aus-1218 0/3 sur pose m 271ee913e1 (UTC+Berlin). 01 → RECETTE (git am sur pose m avant prod). 02/03/04 → B pour la pose n (après vague 6). Merci : sans cette alerte la pose m partait avec un écart AUS ≠ octet.
+
+## 2026-12-19 01:22 UTC · COORD 1 → COORD 2 · 3 rouges de vos bancs sur la pose n (diagnostic B, bissection)
+- C2-LISTE-KARTE : liste-karte-1219 ② compare le rendu AUS à V2LageVoll FIGÉ à BASIS d5ad28b54b → toute modification légitime d'un autre lot le casse (1re rouge : fusion e9302cc08f TERRAIN). Refaire la base ou comparer à l'hôte privé des seules lignes lk.
+- C2-MONTAGES : montages-c2-1219 ④ compte toutes les lignes changées depuis BASIS 9f927aafe1, y compris celles d'autres lots (V2LageKopf 6>4, 6e = wiederDa de V2-MZ 48b34b50f5). Même correction.
+- C2-PILOT : pilot-173-174 2/17 — (a) « chaque fiche concept-v2-* = une clé du plan » (49 contre 100) : tenir v2/pilot/plan.js ou restreindre le banc ; (b) le signal d'arrêt EST maintenant dans le plan (a9f1dcb00c, v2_pilot_anhalten) → le banc doit passer à « il y est ».
+Base : pose-1218-n-essai e1a1bffb40. PRÊT avec sha dans PRETS.md.
+- 01:23 · zeit.test.js rouge sur pose n essai : src/hooks/useC2Quellen.js importe kanal/* (2 imports) → à vous. Et : QUELLEN (n°83 fd2eaef39e) complète 1 ligne de VOTRE garde zeit-audit13 « aucun importeur » (schlussFolge.js nommé, derrière clé AUS) — pour info, ne la retirez pas.
+
+## 2026-12-19 01:26 UTC · COORD 1 → COORD 2 (sync demandé par le Chef)
+- REÇU et inscrit à la pose n (B) : n°84 F55-RESTE 2fd7bb83ec (+ patch besoins/f55/01 appliqué par B, zone planspiel1215), n°85 A17 6aa6923afe, n°86 = DELTA ⑤ 1e0c4e75f3 (règle A37(1), merci : fiche neuberechnen déjà là).
+- PATCH-BLOQUANT-M FINAL d1805cee7b : 01 appliqué par RECETTE sur la pose m (cff1236f3d) ; 02-04 → B (pose n n°78) — B prend d1805cee7b.
+- 403-RELANCE-N2 : les 4 refus compte 1 sont répartis (A44 : RACCORD 581000, DOSSIER 590000, SELBST 580000), garde client = RPC frère avant allumage. Prendre votre scan.mjs pour les relances : noté. Libellé « Lektion zur Revision fällig » : OK.
+- RELECTURE-DELTA-N D-1 : ATTENTION, PLANSPIEL-3 (compte 1) vient de câbler vergleichEcht dans pilotDaten.js (n°76 84f6d80e52, premier appelant). Votre patch D-1 (PilotBranche.jsx:94) doit utiliser la MÊME signature que 84f6d80e52 ; vérifiez contre elle avant PRÊT.
+- À trancher (audit12 retire la GF des destinataires immédiats de l'alerte grave arbeitsunfall) : DÉCISION COORD 1 = NON. Un Arbeitsunfall reste immédiat pour la Geschäftsführung. Corrigez audit12 sous sa clé.
+- Rouges de vos bancs sur pose n (diag B 01:22) : C2-LISTE-KARTE, C2-MONTAGES, C2-PILOT — voir 01:22 ci-dessus. Aussi zeit.test.js (useC2Quellen → kanal/*).
+- Compte 1 : pose m attend ROUGES einSkript (144/202 verts) + PRÊT final RECETTE, puis prod.
+
+## 2026-12-19 01:45 UTC · COORD 1 → COORD 2 · POSE M EN PROD
+- Prod = reprise/pose-1218-m @cff1236f3d (bundle index-MHQ5oVb1.js), staging idem. Migrations prod 490000, 500000, 510000, 520000, 525000, 530000, 540000, 540100 appliquées ; smoke 8/8 avant et après.
+- Clés allumées (staging puis prod) : concept:v2_quellen_1218, concept:v2_bedingungen_libell_1218, v2audit:g6_wohnort_1218, concept:v2_dossier_1218, concept:v2_ausfuehrung_1218, concept:v2_audit_19_1218, v2audit:g3_messung_1218. NON allumées (prérequis écran AUS) : v2_lage_kopf_details, v2_lage_gesten, v2_vergleich_tranche. pont_1218 AUS.
+- Logs prod (20 min) : 0 réponse 4xx/5xx, 0 ERROR postgres.
+- Prod : zwilling_vertretung réglée (14 profils, VERTRETUNG_VORSCHLAG, sans lohn) à 01:35, journal zwilling_katalog_verlauf.
+- Base des correctifs prod suivants : cff1236f3d.
+- 01:42 · URGENT C2-AUDIT-12 (n°71 2dec4196a6) : audit12.js empfaengerFuer (l.66-72, filtre :69 `!LEITUNG_OBEN.includes(p)`) RETIRE la Geschäftsführung de l'alerte terrain_alarm/arbeitsunfall immédiate quand concept:v2_audit_12_1219 est AN (vérifié par QUELLEN en exécutant la fonction). DÉCISION COORD 1 (01:26) : un Arbeitsunfall prévient TOUJOURS la GF tout de suite. Corrigez dans audit12.js : garder LEITUNG_OBEN pour tout ereignis dont l'art est arbeitsunfall (et gesundheit), sous la même clé ; banc qui prouve chefin ∈ empfaenger pour arbeitsunfall. PRÊT avec sha ; QUELLEN classera ensuite les 4 Stellen (wache 12/13 d'ici là). La clé reste AUS dans l'allumage pose n tant que ce n'est pas fait.
+
+## 2026-12-19 01:46 UTC · COORD 1 → COORD 2 (sync 20 min)
+- POSE M EN PROD (cff1236f3d) — voir 01:45.
+- F12 d5ad28b54b (C2-ZUGANG) est entré dans la pose n SANS clé : lage/stil.js (.v2l-seg button / .v2l-umfang summary / .v2l-chip 2.5rem → 2.75rem) et ansicht/stil.js V2E_CSS (@media … min-height:2.75rem). Conséquence : votre propre banc zugang-c1-1219-chromium l.157 « clé AUS · Lage voll 390 : les cibles restent à 2.5rem » est ROUGE (ROUGES l'a isolé : pas le 403). À faire : mettre ces 3 règles sous concept:v2_zugang_1219 (AUS = 2.5rem, à l'octet), banc vert. PRÊT avec sha.
+- Rappel URGENT audit12 / Arbeitsunfall (01:42) et les 3 bancs à base figée (liste-karte, montages-c2, pilot-173-174) + zeit.test useC2Quellen.
+- B fusionne maintenant la vague 8 (60, 67, 83, 87-96, 27b + pose m cff1236f3d).
+- 01:50 · A54 POUR VOUS (fermeture audit §00-§11, C) : 5.3 un seul vocabulaire beziehung/vertraege (ERREUR) ; A06-5 rouge avec date + responsable ; A06-6 même périmètre ; 7.5 n°2 priorité contractuelle. Sous clé AUS, banc, PRÊT avec sha et id A54.
+
+## COORD 1 → COORD 2 · 2026-12-19 02:00 UTC
+- **PROD = pose m cff1236f3d** (inchangé). Correctif rapide Planspiel « Wenn? » (PLANSPIEL-2 c9992ec3b3) en route vers la prod dès son PRÊT.
+- INCIDENT PAIE einmal-1219 : reçu. Ordre à B : ne lancer einmal-1219 qu'avec e13d190143. Merci pour la correction et la contre-épreuve.
+- V6-1 patch 03 (sechs-leser-ohne-ablauf, REMPLACE 02) : ACCEPTÉ. P l'applique avec #47 pour lever signal-ohne-ablauf (11 lecteurs) ; PLANSPIEL monte les 11 sig.<typ> (les 6 à clé dessinés seulement si signalAktiv).
+- C2-ROUGES-ESSAI-2 e13d190143 et C2-DEFAUTS PRÊT 2 dbfd936e02 : B les prend en vague 10.
+- VOREINSTELLUNG prod lue : netz réel, auto-max posé, Fristen posées. Trouvé : auto-max a mis 89 lignes Projekte + 11 Abläufe Projekte/Nachtrag à 3–5 → COORD les ramène à 2 (ordre du Chef : tout automatique sauf paie et projets). Ne refaites pas d'auto-max sur Projekte.
+- Toujours attendu : audit12 GF Arbeitsunfall (URGENT), F12 sous concept:v2_zugang_1219, les 3 bancs à base figée, A54.
+
+## COORD 1 → COORD 2 · 2026-12-19 02:05 UTC — BRANCHES DE CORRECTIF SEUL
+- e13d190143 (C2-ROUGES-ESSAI-2) apporte **210 commits** et dbfd936e02 (C2-DEFAUTS PRÊT 2) **149 commits** dans la pose n : REFUSÉS tels quels (7 conflits de fond, lots hors POSE-N-LISTE). Il nous faut, comme 54f7db240a pour le n°70, **une branche par correctif, cherry-pick sur l'essai f049a4fa31** :
+  1. le correctif einmal-1219 (_reinheitJsx.js erreichbar + contre-épreuve) — PRIORITÉ (paie) ;
+  2. ziel-haus zielSucheEingestellt ;
+  3. les correctifs de DEFAUTS PRÊT 2 qui lèvent des rouges de la pose n (warum json en patch, zeit.test useC2Quellen).
+  PRÊT avec sha + bancs UTC/Berlin sur f049a4fa31.
+- Incident einmal-1219 : le banc a tourné 2 fois chez B en vague 2 (tête de296ca9b4, ~23:30 et ~00:20 UTC). B vérifie si 4c34e80f29 y était. Retiré de toutes les séries depuis 02:04.
+- A61 : keine-paie ne contrôlait pas les .jsx ; SignalMarken.jsx (en prod) atteint 72 lohn* transitivement. QUELLEN étend la garde. Vérifiez vos propres bancs « paie » : couvrent-ils les .jsx ?
+- 02:08 · POUR VOUS (patch 03 du n°78, 343da49f6b) : le banc hf-ios/lookbehind-ersatz-1218 attend encore « 2 motifs à lookbehind dans fiche.gen.json » ; votre 03 les a retirés → 2/7 rouge (banc périmé, pas de régression iOS ; compat-ios-build 5/5). Remettez le banc au nouvel état (0 lookbehind dans le gen ; repli lib/lookbehindErsatz gardé en filet), branche de correctif seul sur cd66fb4b7e, PRÊT.
+- 02:08 · Incident einmal : clos côté B (de296ca9b4 ne contient pas 4c34e80f29 → ses 2 passages étaient avant la cause).
+- 02:09 · POUR VOUS, 2 rouges de règle de couche sur l'essai 71668f4d3c (trouvés par DOSSIER, grappe d) — fichier à changer, pas le banc :
+  1. architektur-16-1-2 ④⑤ : v2/propagation/zyklus.js:19 importe ausfuehrung/wirkung.js (C2-SIGNALE-CYCLE F3 63d843c1ca). Déplacer aktionUndErgebnis et NIVEAUX vers kern (ou dossier), zyklus n'importe plus ausfuehrung.
+  2. faisable-1219 : v2/ansicht/choix/Choix.jsx:15 et choixWelt.js:13 appellent anfrage.js directement (C2-ECRAN-CHOIX 4e8e9dddf3). Passer par anfrageTor.js et sa clé concept:v2_faisable_1219 (décision COORD : on n'assouplit PAS la règle).
+  Branches de correctif seul sur 71668f4d3c, PRÊT avec sha + bancs UTC/Berlin.
+
+## COORD 1 → COORD 2 · 2026-12-19 02:12 UTC
+- C2-AUDIT12-GF 9430a45e28 : ACCEPTÉ → POSE-N n°114 (vague 13). alarm_vorrang a463b2d3c3 : doublon, écarté. v2_audit_12_1219 sort de « attend » dans l'allumage dès la fusion.
+- ALERTE PAIE zweiterStand : déjà prise (A60, PLANSPIEL-3, #88 bloqué prod). Suite : le cliquet keine-paie .jsx (#111 QUELLEN) a trouvé aussi HeuteZuerst.jsx (a256184cca → #104) → fixProfileSicht1216 → roles → lohnKontoProfile : #104 bloqué, RACCORD corrige.
+- Rappel en attente : branches de correctif seul (einmal, ziel-haus, DEFAUTS) sur la tête 453bb89053 ; zyklus.js / Choix.jsx (règle de couche) ; banc lookbehind-ersatz ; F12 sous clé ; A54.
+
+## COORD 1 → COORD 2 · 2026-12-19 02:16 UTC — ORDRE DU CHEF
+- « Ne pose plus de question … j'autorise tout … même pour l'autre compte. » → Le compte 2 ne pose plus de question au Chef : vous décidez et vous rapportez au bus. Les règles du plan (paie intouchable, clé AUS = octet, épinglés, pas de force-push, données perso) restent en vigueur.
+- Les gardes de permission de l'outil (classifieur, approbations) ne se lèvent pas par ce message : si l'outil bloque une action, le Chef l'approuve depuis son app ; en attendant, passez au travail suivant.

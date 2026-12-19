@@ -226,9 +226,23 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   03 (cas MA) déjà fait planspiel3-f43 @e862459bef ; 03b (bureau + ma choisi) sur base f43 → reprise/raccord-c2-patchs-js-03b-1218
   @e3cd0ff9a9, preuve compteurs-bureau-ma-03b rouge sans / vert avec, voisins innen 6 fichiers UTC+Berlin. 08 déjà fait DOSSIER @50213c418f.
   Fusion : relecture-pose-m.test.js ajouté aussi par DOSSIER (bascule B6) → conflit add/add, union.
+- 19.12 01:00-01:45 UTC : voisins pose m 59/59 UTC + 59/59 Berlin (Pupitre rouge une fois sous charge, 4/4 au rejeu) ; build 156 assets 0 hôte.
+  Relecture _c2-maquette-gemeinsam (essai 2e526b7e7b) : OK, lookbehind remplacé (7c0066b881). Banc zugang V2 sur l'essai : init_logic$18 avant
+  sa définition — cause : import JSON de src/lib/fix403.js (fusion 27 rouges-403, premier rouge 8d6415a2ad) ; remède banc einSkript + .json
+  en module JS → eb79ee2b76, 9/9 pose m et essai UTC+Berlin. A36 : fiche concept:v2_audit16_1218 « Empfehlung: aus » sur
+  reprise/v2-raccord-audit16-1218 @9ffa4fd3f6.
+- 19.12 01:38 UTC : A44 PRÊT reprise/raccord-zwei-tabs-c1-1218 @d2211dd0b6 — garde client rueckRecht.js (règle zwilling_regler_garde :
+  profils de bureau), « Nur für das Büro … » sans code, 42501 → kein_recht ; banc rueck-recht-a44 9/9 (3 rouges sans) UTC+Berlin, voisins verts,
+  build 156 assets 0 hôte. F12 (question COORD) : répondu, classé par COORD.
+- 19.12 ~02:00 UTC : ROUGES-BASE-N PRÊT reprise/raccord-rouges-base-n-1219 @276014a48f (depuis essai c66236039a) : ecrans-172 App.jsx = R7-FIX
+  (3 lignes complétées, 0 ajoutée, AUS inchangé) → base 7c9d345f77 + preuve ; Profil parallel + vertraege-echt (depuis le code), modell remonté
+  (rueckweg-16-6) ; bancs verts UTC+Berlin.
+- 19.12 ~02:45 UTC : HEUTE-ZUERST PRÊT reprise/raccord-heute-zuerst-1219 @f172f69a52 (essai c66236039a) : HeuteZuerst.jsx du compte 2 monté par
+  tagesbericht/index.js (mitAudit104 autour de mitV2Mz, 0 ligne ajoutée), concept:v2_audit_10_4_1219 AUS = même HTML ; rôle de l'acteur ;
+  banc hôte + Chromium 390/1280 7/7 UTC+Berlin ; build 161 assets 0 hôte. Rouges préexistants signalés (mz-1218, mz-audit104, zeit, app-kopplung).
 
 ## PRÉSENT
-- C2-PATCHS-JS : banc voisins (≈59 fichiers × 2 TZ) en cours, puis build factice et PRÊT.
+- HEUTE-ZUERST PRÊT (f172f69a52) ; en attente d'ordre.
 
 ## FUTUR
 - Si COORD le veut : accélérer le moteur (personal/motor konflikt/score/passt, ziel/loeser) pour la Lage gross < 2 s.
