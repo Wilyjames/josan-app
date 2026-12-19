@@ -5,7 +5,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterAll } from "vitest";
 import { resolve, join, sep } from "node:path";
-import { readdirSync, readFileSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, readFileSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { v1v2Vergleichen, MOTIVE, NICHT } from "../vergleich.js";
 import { vergleichEcht } from "../echt.js";
 import { V2_VERGLEICH_SCHALTER, v2VergleichAn } from "../schalter.js";

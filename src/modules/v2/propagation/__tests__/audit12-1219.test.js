@@ -1,7 +1,7 @@
 // V2 · C2-AUDIT-12 · concept 12.1 · concept 12.2 · concept 12.3 — correctifs de l'audit (docs/plan-1217/audit/AUDIT-12.md).
 // Clé concept:v2_audit_12_1219 AUS → sortie identique à signaleBilden (moteur aktiviert inchangé).
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, resolve } from "node:path";
 import { dossiersBilden, signaleBilden, EREIGNISSE } from "../index.js";
 import { signalVon } from "../../../signale1216/signalPlan.js";

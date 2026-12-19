@@ -2,7 +2,7 @@
 // laissait « nicht gemessen », le tableau complet, et les cinq conditions de sortie. Données INVENTÉES, aucun nom réel.
 // concept 18.2 : non refait ici — R15–R25 sont prouvés par la recette (geprueft.gen.js), lus par ausgangPruefen.
 import { describe, it, expect } from "vitest";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, readFileSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, resolve } from "node:path";
 import { falschBereit, nichtErbrachteStd, reaktionszeit, vorlauf, planstabilitaet, entscheidungsaufwand, gegenReferenz, perzentil, median, VORGABEN } from "../indikatoren.js";
 import { nutzenVoll } from "../nutzenVoll.js";

@@ -1,6 +1,6 @@
 // V2 · ZIEL · C2-AUDIT-08 — écarts du chapitre 08 comblés (concept 8.1, concept 8.2, concept 8.3). Données fictives du ch. 09.
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { resolve, join } from "node:path";
 import { schichtSegment, nacht } from "../../kern/index.js";
 import { zielSuche } from "../varianten.js";

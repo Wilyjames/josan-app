@@ -4,7 +4,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve, join, relative } from "node:path";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, readFileSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { ursacheVerstehen, verstehenText, VERSTEHEN } from "../verstehen.js";
 import { verbesserungWaehlen, KATEGORIEN } from "../verbessern.js";
 import { V2_VERSTEHEN, v2VerstehenAn } from "../schalter1219.js";

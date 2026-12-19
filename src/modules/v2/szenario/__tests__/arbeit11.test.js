@@ -1,7 +1,7 @@
 // concept 11 · 11.1 · 11.2 — banc des corrections C2-AUDIT-11 (docs/plan-1217/audit/AUDIT-11.md). Seulement les écarts :
 // les bancs existants de profile.js (profile.test.js) ne sont ni relancés ni réécrits.
 import { describe, it, expect, afterEach } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import katalog from "./_katalog.json";
 import { gesamtPruefen } from "../gesamt.js";

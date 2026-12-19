@@ -2,7 +2,7 @@
 // retour, personne « wieder da »). Données ENTIÈREMENT fictives (sites A, B ; véhicules FZ-… ; personnes P-…).
 // À lancer sous TZ=UTC ET TZ=Europe/Berlin : mêmes résultats (minutes epoch, jours de Berlin par le kern).
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { rueckkehrErkennen, mitRueckkehr, rueckkehrAn, V2_RUECKKEHR_SCHALTER, NACHLAUF, RK_TEXT } from "../rueckkehr.js";

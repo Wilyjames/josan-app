@@ -1,7 +1,7 @@
 // V2 · C2-AUDIT-07 — concept 7.4 (5e point) et 7.6 : une personne sans réponse n'est jamais sûre ; l'effet de son
 // acceptation et celui de son refus sont calculés sur copie. Clé concept:v2_antwort_1219 (AUS).
 import { describe, it, expect, afterEach } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join } from "node:path";
 import { personalPruefen } from "../motor.js";
 import { antwortWirkung, MAX_PERSONEN } from "../antwortWirkung.js";

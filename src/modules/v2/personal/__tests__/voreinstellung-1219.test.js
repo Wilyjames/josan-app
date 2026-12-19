@@ -3,7 +3,7 @@
 // source, (2) donné à la main = l'ancien résultat exact, (3) ne remplace jamais une valeur de l'appelant,
 // (4) clé AUS : aucun fichier de l'app ne l'importe → app identique à l'octet (même sortie qu'avant).
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, resolve } from "node:path";
 import { VOREINSTELLUNG, personalPruefenEingestellt } from "../voreinstellung.js";
 import { personalPruefen, ZUSTAND, RUHE_STANDARD, GRENZE_KNOTEN } from "../motor.js";

@@ -2,7 +2,7 @@
 // l'octet. Aucun fichier de l'app n'importe les nouveaux moteurs ; dossier/index.js et modell/index.js (aktiviert) ne les
 // réexportent pas : la sortie de dossier et de modell est la même qu'avant.
 import { describe, it, expect, afterEach } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, resolve } from "node:path";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { V2_MODELL_EBENEN, v2ModellEbenenAn } from "../schalterEbenen.js";

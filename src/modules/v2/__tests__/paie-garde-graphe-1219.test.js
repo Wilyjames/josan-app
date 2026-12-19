@@ -40,7 +40,9 @@ describe("C2-PAIE-GARDE · liste de paie (par chemin seulement)", () => {
     for (const f of ["src/lib/roles.js", "src/modules/v2/kanal/chatEreignis.js", "src/modules/bestaetigung/hooks.js", "src/lib/wochenplan.js"]) {
       expect(estPaie(f), f).toBe(false);
     }
-    expect(PAIE_BANC.source).toBe(String.raw`(^|\/)(lohn[^/]*|lohnsaetze[^/]*)\.(m?jsx?)$|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView\.jsx$|\/woche\.js$|vertretungQuelle\.js$`);
+    // C 1219d : l'essai a durci PAIE_BANC (I160k : /i + maLohnSicht.js) — la référence suit le durcissement, jamais l'inverse.
+    expect(PAIE_BANC.source).toBe(String.raw`(^|\/)(lohn[^/]*|lohnsaetze[^/]*)\.(m?jsx?)$|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView\.jsx$|\/woche\.js$|vertretungQuelle\.js$|maLohnSicht\.js$`);
+    expect(PAIE_BANC.flags).toContain("i");
   });
   it("lit seulement les lignes d'import : statique, export from, multi-lignes, dynamique, effet de bord", () => {
     const t = [`import a from "./a.js";`, `export { b } from './b';`, `import {`, `  c,`, `} from "./c.jsx";`,

@@ -1,7 +1,7 @@
 // Banc C2-REFERENZEN · concept 20.1, 20.2, 20.3, 20.4, 20.5, 20.6, 20.7 — les références de code du chapitre 20
 // existent-elles encore ? Le document docs/v2-1216/architektur/REFERENZEN-20.md est-il à jour ?
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseReferenzen, pruefeReferenzen, renderReferenzen, anker, verorte, istLohnPfad, sektionVon } from "../referenzen20.js";

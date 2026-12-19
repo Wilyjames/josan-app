@@ -7,7 +7,7 @@
 import { describe, it, expect } from "vitest";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve, join, relative } from "node:path";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, readFileSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { messwertVoll62, gewinnMarginalVoll, bedarfsDeckungLuecke, verlustMitKorrekturen, messbarkeitSatz } from "../wahrheit06.js";

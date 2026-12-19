@@ -7,7 +7,7 @@
 //  d'archive, importé par aucun écran ; ③ le serveur (PGlite, toutes les migrations) compte le vrai catalogue.
 //  Aucune clé : aucune ligne d'écran ne change (deux commentaires seulement). Données inventées ; aucune paie.
 // ============================================================
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { describe, it, expect, afterEach, beforeAll, afterAll } from "vitest";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";

@@ -3,7 +3,7 @@
 // par défaut à la main = l'ancien résultat exact ; (3) une valeur donnée par l'appelant n'est jamais remplacée ;
 // (4) clé AUS : aucun fichier de l'app n'importe voreinstellung.js → app identique à l'octet.
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, resolve } from "node:path";
 import { VOREINSTELLUNG, frischeEingestellt, wiederkehrEingestellt, rechtzeitigEingestellt } from "../voreinstellung.js";
 import { frische } from "../messung.js";

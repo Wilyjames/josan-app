@@ -19,7 +19,7 @@
 //  Alle Daten erfunden.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { H, KONTO, q, alsKonto, aufbauen, abbauen, serverKarte, geraet, imGeraet, serverWert, serverZeile, nachklingen, kernRoh, messNeu, schlafen, zufall } from "./_zwei-geraete.js";

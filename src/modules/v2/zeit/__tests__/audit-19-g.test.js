@@ -8,7 +8,7 @@
 //  Données inventées. Rejoué en UTC et Europe/Berlin.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, readFileSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join } from "node:path";
 import { ARBITRAGE, GLOSSAR } from "../glossar.js";
 import { gewinnMarginal } from "../zahlen.js";

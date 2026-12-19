@@ -2,7 +2,7 @@
 //   R07 (concept 18.1) : total simulé 4 500 € absent ; §18.6 : contexte du bilan (volume, projets, qualité des données) absent.
 // Données inventées. À lancer seul, --maxWorkers=1, en TZ=UTC puis TZ=Europe/Berlin.
 import { describe, it, expect } from "vitest";
-import { readdirSync, readFileSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, readFileSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { naechteKosten } from "../naechtePreis.js";

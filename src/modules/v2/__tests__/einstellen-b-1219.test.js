@@ -2,7 +2,7 @@
 // Chaque valeur par défaut est sourcée ; un réglage donné par l'appelant n'est jamais remplacé (même sortie qu'avant) ;
 // les moteurs aktiviert ne changent pas : aucun fichier hors de la V2 n'importe les voreinstellung (clé AUS = app identique).
 import { describe, it, expect } from "vitest";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, readFileSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, relative } from "node:path";
 import { reinheit } from "../kern/__tests__/reinheit.js";
 import { berlinMinuten } from "../kern/zeit.js";

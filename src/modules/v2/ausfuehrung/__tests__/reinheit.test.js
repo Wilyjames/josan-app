@@ -1,6 +1,6 @@
 // V2 · T-A vague 2 · Pureté de L7 : aucun supabase, réseau ni stockage, même transitif ; aucune UI ; rien hors V2 ne l'importe.
 import { describe, it, expect } from "vitest";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, readFileSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join } from "node:path";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
 

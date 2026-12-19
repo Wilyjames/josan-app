@@ -1,6 +1,6 @@
 // Banc C2-AUDIT-13 (lot F25) — seulement les écarts du rapport docs/plan-1217/audit/AUDIT-13.md (concept 13.1, 13.3, 13.4).
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join } from "node:path";
 import * as A from "../audit13.js";
 import * as G from "../genau.js";

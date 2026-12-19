@@ -141,3 +141,31 @@ export function gardeKind(cp, aktiv = () => true, { verstecken: versteckt = fals
   }
   return cp;
 }
+
+// ---------- garde STRICTE des parcours de banc (C 1219d, ordre COORD2 : « PAIE_NAME /i || /(^|\/)lohn/i AVANT toute lecture ») ----------
+// Copie EXACTE de PAIE_NAME (docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs ; égalité vérifiée par src/__tests__/paie-garde-streng-1219d.test.js).
+export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+const LOHN_SEGMENT = /(^|\/)lohn/i;
+const relDepot = (p) => { const a = path.resolve(norm(p)).split(path.sep).join("/"); const w = process.cwd().split(path.sep).join("/"); return a.startsWith(w + "/") ? a.slice(w.length + 1) : norm(p); };
+/** Plus strict que istPaie : istPaie || PAIE_NAME (chemin relatif au dépôt) || un segment qui commence par « lohn » (toute casse). Par le NOM seul. */
+export const istPaieStreng = (p) => { const r = relDepot(p); return istPaie(p) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`) || LOHN_SEGMENT.test(r); };
+/** gardeFs avec istPaieStreng : un parcours (readdirSync/readdir/promises.readdir, récursif compris) ne voit AUCUNE entrée de paie,
+ *  existsSync la dit absente, toute lecture (readFileSync, readFile, openSync, createReadStream, promises.readFile) d'un chemin de paie LÈVE. */
+export function gardeFsStreng(fs) {
+  const lesen = (orig) => function (p, ...r) { if (typeof p !== "number" && istPaieStreng(p)) throw new PaieGelesen(p); return orig.call(this, p, ...r); };
+  const dirStr = (d) => (d && d.href ? new URL(d.href).pathname : Buffer.isBuffer(d) ? d.toString() : String(d));
+  const pfad = (d, e) => (typeof e === "string" ? path.join(dirStr(d), e) : Buffer.isBuffer(e) ? path.join(dirStr(d), e.toString())
+    : e && typeof e.name === "string" ? path.join(String(e.parentPath || e.path || dirStr(d)), e.name) : dirStr(d));
+  const ohne = (d, ein) => (Array.isArray(ein) ? ein.filter((e) => !istPaieStreng(pfad(d, e))) : ein);
+  return {
+    ...fs,
+    readdirSync: (d, ...r) => ohne(d, fs.readdirSync(d, ...r)),
+    readdir: (d, ...r) => { const cb = r.pop(); return fs.readdir(d, ...r, (err, ein) => cb(err, ohne(d, ein))); },
+    existsSync: (p) => !istPaieStreng(p) && fs.existsSync(p),
+    readFileSync: lesen(fs.readFileSync),
+    readFile: lesen(fs.readFile),
+    openSync: lesen(fs.openSync),
+    createReadStream: lesen(fs.createReadStream),
+    promises: { ...fs.promises, readFile: lesen(fs.promises.readFile), readdir: async (d, ...r) => ohne(d, await fs.promises.readdir(d, ...r)) },
+  };
+}

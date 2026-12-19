@@ -1,7 +1,7 @@
 // V2 · C2-SIGNALE-CYCLE (lot F3, compte 2) · concept 12.3 r. 3 et 14.7 : la trace d'exécution du dossier complète le cycle
 // du signal (exécuté, vérifié) ; lu et pris en charge restent humains ; vers l'avant seulement ; clé AUS = app identique.
 import { describe, it, expect } from "vitest";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, readFileSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join } from "node:path";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
 import { berlinMinuten } from "../../kern/zeit.js";

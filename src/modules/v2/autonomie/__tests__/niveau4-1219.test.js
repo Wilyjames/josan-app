@@ -1,7 +1,7 @@
 // C2-NIVEAU4 (compte 2, 19.12.2026) — concept 14.5 · ce que signifie le niveau 4 observé. Monde INVENTÉ (catalogue de 765 entrées
 // construit d'après le tableau du concept). katalog.js / zulaessigkeit.js ne sont pas touchés (leurs bancs ne sont pas relancés).
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { resolve, join } from "node:path";
 import { niveau4Bild, eintragPlatz, persoenlicheSicht, FAMILIEN, NIVEAU4_SCHALTER, niveau4An, PROJEKTE_SATZ, LOHN_SATZ } from "../niveau4.js";
 import { INVENTAR_1214 } from "../katalog.js";

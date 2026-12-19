@@ -3,7 +3,7 @@
 // AUDIT-14-15 et AUDIT-18-20 : la référence corrigée figure dans le rapport, le fichier existe, la ligne existe
 // et elle contient le motif qui prouve la règle. Lecture seule : aucun moteur importé.
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 

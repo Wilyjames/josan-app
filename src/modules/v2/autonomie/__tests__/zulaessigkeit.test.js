@@ -1,6 +1,6 @@
 // V2 · L7 · contrôle d'admissibilité EN LECTURE SEULE (§14.5–14.6), recettes R59, R56, R33. Données fictives.
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, resolve } from "node:path";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
 import * as AUT from "../index.js";

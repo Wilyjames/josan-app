@@ -2,7 +2,7 @@
 // ligne du tableau + la surveillance par domaine. Monde INVENTÉ. wirkung.js (aktiviert) n'est pas touché ; ce banc prouve que
 // la clé concept:v2_niveau4_1219 AUS laisse le moteur aktiviert à l'identique (exports d'avant, sortie d'avant).
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { resolve, join } from "node:path";
 import { relanceStand, belegStand, tankTransferStand, varianteGesten, suspension, ueberwachungJeDomaene, nachweisBild, berlinText, NIVEAU4_SCHALTER, ANTWORT_FRIST_STD } from "../nachweis.js";
 import * as AUSF from "../index.js";
