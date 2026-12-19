@@ -1,0 +1,161 @@
+# Recette R01–R60 · contrôle d'entrée de la pose n (V2-RECETTE, 19.12.2026)
+
+- **Révision testée :** essai `reprise/pose-1218-n-essai` @ `d24d0bda6f`.
+- **État des clés :** `concept:v2_echte_daten_1217` **forcée AN** (son état prod, PROD-CLES-0602) dans TOUT banc, par un setup local
+  (lib/schalterKarte.js : la clé lit « an » quelle que soit la carte posée par le banc) ; outil hors dépôt, jamais commité.
+- **Lauf :** liste de `recette-lauf.sh` (bancs v2 + ZUSATZ_DATEIEN) = **422 fichiers**, un fichier par processus, `--maxWorkers=1`,
+  TZ=UTC et TZ=Europe/Berlin (2 workers par TZ). Rapport de grille : `recette-bericht.mjs` sur ces JSON.
+- **Tri des rouges :** chaque fichier rouge (66) rejoué seul SANS forçage, en UTC et en Berlin. Rouge aussi sans forçage = **hérité** ;
+  rouge seulement avec la clé AN = effet de la clé (A : le banc joue la clé AUS ; B : le banc affirme un contenu de la copie).
+- UTC et Berlin : **résultats identiques**, fichier par fichier.
+
+## Verdict
+
+**GRILLE VERTE : 68 cas, vert 68, aucun cas rouge, aucun cas sans test** (60 cas R01–R60 + 6 essais §3.3 + 2 essais §3.4).
+Hors grille : **10 rouges hérités** (indépendants de la clé, causes et propriétaires ci-dessous) ; 150 rouges « clé AN seulement »
+(97 du groupe A, 53 du groupe B), attendus du forçage ou du masquage de la copie par hotfix7 — dont **2 régressions de hotfix7** à
+trancher (Ziel réel, Zwilling réel).
+
+## Les 60 cas (§18.1–18.4)
+
+| R | § | Tests UTC | Tests Berlin | Verdict |
+|---|---|---|---|---|
+| R01 | 18.1 | 14/14 | 14/14 | **vert** |
+| R02 | 18.1 | 6/6 | 6/6 | **vert** |
+| R03 | 18.1 | 6/6 | 6/6 | **vert** |
+| R04 | 18.1 | 3/3 | 3/3 | **vert** |
+| R05 | 18.1 | 9/9 | 9/9 | **vert** |
+| R06 | 18.1 | 15/15 | 15/15 | **vert** |
+| R07 | 18.1 | 7/7 | 7/7 | **vert** |
+| R08 | 18.1 | 5/5 | 5/5 | **vert** |
+| R09 | 18.1 | 5/5 | 5/5 | **vert** |
+| R10 | 18.1 | 15/15 | 15/15 | **vert** |
+| R11 | 18.1 | 6/6 | 6/6 | **vert** |
+| R12 | 18.1 | 15/15 | 15/15 | **vert** |
+| R13 | 18.1 | 6/6 | 6/6 | **vert** |
+| R14 | 18.1 | 4/4 | 4/4 | **vert** |
+| R15 | 18.2 | 7/7 | 7/7 | **vert** |
+| R16 | 18.2 | 4/4 | 4/4 | **vert** |
+| R17 | 18.2 | 3/3 | 3/3 | **vert** |
+| R18 | 18.2 | 7/7 | 7/7 | **vert** |
+| R19 | 18.2 | 13/13 | 13/13 | **vert** |
+| R20 | 18.2 | 2/2 | 2/2 | **vert** |
+| R21 | 18.2 | 4/4 | 4/4 | **vert** |
+| R22 | 18.2 | 5/5 | 5/5 | **vert** |
+| R23 | 18.2 | 1/1 | 1/1 | **vert** |
+| R24 | 18.2 | 6/6 | 6/6 | **vert** |
+| R25 | 18.2 | 1/1 | 1/1 | **vert** |
+| R26 | 18.3 | 1/1 | 1/1 | **vert** |
+| R27 | 18.3 | 1/1 | 1/1 | **vert** |
+| R28 | 18.3 | 4/4 | 4/4 | **vert** |
+| R29 | 18.3 | 8/8 | 8/8 | **vert** |
+| R30 | 18.3 | 6/6 | 6/6 | **vert** |
+| R31 | 18.3 | 1/1 | 1/1 | **vert** |
+| R32 | 18.3 | 1/1 | 1/1 | **vert** |
+| R33 | 18.3 | 18/18 | 18/18 | **vert** |
+| R34 | 18.3 | 20/20 | 20/20 | **vert** |
+| R35 | 18.3 | 5/5 | 5/5 | **vert** |
+| R36 | 18.3 | 1/1 | 1/1 | **vert** |
+| R37 | 18.4 | 15/15 | 15/15 | **vert** |
+| R38 | 18.4 | 4/4 | 4/4 | **vert** |
+| R39 | 18.4 | 15/15 | 15/15 | **vert** |
+| R40 | 18.4 | 10/10 | 10/10 | **vert** |
+| R41 | 18.4 | 10/10 | 10/10 | **vert** |
+| R42 | 18.4 | 16/16 | 16/16 | **vert** |
+| R43 | 18.4 | 15/15 | 15/15 | **vert** |
+| R44 | 18.4 | 7/7 | 7/7 | **vert** |
+| R45 | 18.4 | 7/7 | 7/7 | **vert** |
+| R46 | 18.4 | 6/6 | 6/6 | **vert** |
+| R47 | 18.4 | 13/13 | 13/13 | **vert** |
+| R48 | 18.4 | 12/12 | 12/12 | **vert** |
+| R49 | 18.4 | 8/8 | 8/8 | **vert** |
+| R50 | 18.4 | 1/1 | 1/1 | **vert** |
+| R51 | 18.4 | 5/5 | 5/5 | **vert** |
+| R52 | 18.4 | 4/4 | 4/4 | **vert** |
+| R53 | 18.4 | 3/3 | 3/3 | **vert** |
+| R54 | 18.4 | 4/4 | 4/4 | **vert** |
+| R55 | 18.4 | 8/8 | 8/8 | **vert** |
+| R56 | 18.4 | 7/7 | 7/7 | **vert** |
+| R57 | 18.4 | 1/1 | 1/1 | **vert** |
+| R58 | 18.4 | 1/1 | 1/1 | **vert** |
+| R59 | 18.4 | 10/10 | 10/10 | **vert** |
+| R60 | 18.4 | 9/9 | 9/9 | **vert** |
+
+### Les six essais (§3.3) et les deux essais historiques (§3.4)
+
+| ID | § | Définition du concept (préparation → **attendu**) | Moteur | Preuves (fichier, nb de tests) | UTC | Berlin | Résultat | Réserves |
+|---|---|---|---|---|---|---|---|---|
+| E1 | 3.3 | Deux SI de 22 h à 6 h sur A et B, un seul agent. Deux postes ouverts jugés faisables, puis une lacune si les postes sont réunis sur un site. La prévision trouve un manque de 1 dans les deux cas. → **Au plus 1 poste couvert sur 2 dans chaque cas. Pour 3 postes dans un bloc et 1 candidat, annoncer 2 postes manquants dans 1 bloc en défaut.** | R-A · `v2/l0` | `l0/…/sechs-versuche.test.js` (6) | 6/6 | 6/6 | vert · via R01, R37, R38, R39 |  |
+| E2 | 3.3 | Deux SI ensemble pendant 8 h. L’un libre lundi, l’autre mardi, puis les deux lundi. Les deux simulations donnent 2 postes théoriquement couvrables, 16 h demandées, reste nul. → **Premier cas, aucun jour commun. Témoin, lundi possible sous réserve du reste des contrôles. Les 16 h simulées restent isolées du plan réel.** | R-A · `v2/l0` | `l0/…/sechs-versuche.test.js` (3) | 3/3 | 3/3 | vert · via R40, R41 |  |
+| E3 | 3.3 | Cinq nuits demandées. Une réservation couvrant une seule nuit suffit pour « Unterkunft gebucht ». → **1 sur 5 pour un occupant et 4 à traiter. Pour 4 occupants et une seule nuitée-personne prouvée, 19 restent à traiter sur 20.** | R-C · `v2/ressourcen` | `l0/…/sechs-versuche.test.js` (4)<br>`recette/…/recette.test.js` (1) | 5/5 | 5/5 | vert · via R42, R43 |  |
+| E4 | 3.3 | Même vacation de 8 h, logement et matériel absents. La carte remonte 16 h. Deux remontées du seul logement donnent 8 h. → **8 h distinctes, 2 blocages, 8 h pour chacun des métiers. Un blocage levé laisse les 8 h exposées.** | R-A · `v2/l0` | `l0/…/sechs-versuche.test.js` (4) | 4/4 | 4/4 | vert · via R44, R45 |  |
+| E5 | 3.3 | Sur six semaines fictives, une mesure manque au début d’une série et à la fin de l’autre. Le calcul Q6 donne +1. → **−1 sur les 4 paires des semaines 2 à 5. Retirer la suggestion positive. Détail et limites de l’échantillon au [chapitre 15](#chap-15).** | R-A · `v2/l0` | `l0/…/sechs-versuche.test.js` (3) | 3/3 | 3/3 | vert · via R46, R47 |  |
+| E6 | 3.3 | Stock de 2 radios opérationnelles. La saisie `Funkgerät: 2, Funkgerät: 2` fournit deux lignes, chacune jugée couverte pour la même nuit. → **Demande cumulée de 4, disponible 2, manque 2. Signaler le doublon possible et demander de confirmer l’intention.** | R-C · `v2/ressourcen` | `l0/…/sechs-versuche.test.js` (4)<br>`recette/…/recette.test.js` (1) | 5/5 | 5/5 | vert · via R48, R49 |  |
+| H1 | 3.4 | §3.4 · Le banc fictif du 27 novembre avec _musterstadt-welt.js signalait aussi un contrôle de repos différent à la frontière dimanche–lundi et une estimation limitée à 62 nuits pour 90 demandées. → **Revalider R04 (repos à la frontière dimanche–lundi) sur la version candidate.** | R-B · `v2/personal` | `recette/…/rejeu-1218.test.js` (1)<br>`resilienz/…/ruptur.test.js` (1) | 2/2 | 2/2 | vert · via R04 |  |
+| H2 | 3.4 | §3.4 · Le banc fictif du 27 novembre avec _musterstadt-welt.js signalait aussi un contrôle de repos différent à la frontière dimanche–lundi et une estimation limitée à 62 nuits pour 90 demandées. → **Revalider R07 (90 nuits demandées, estimation limitée à 62) sur la version candidate.** | R-C · `v2/ressourcen` | `recette/…/recette.test.js` (1)<br>`resilienz/…/ruptur.test.js` (2) | 3/3 | 3/3 | vert · via R07 |  |
+
+
+## Rouges hors grille
+
+### Hérités — rouges aussi SANS forçage (10 tests, 10 fichiers, UTC = Berlin)
+
+| Banc | Cause | Propriétaire |
+|---|---|---|
+| `__tests__/paie-garde-graphe-1219.test.js` | 4 nouveaux imports directs de `src/lib/woche.js` (zone paie) : `daten-offenbach/kunde-infrago-fusion-pglite`, `quellen-a15/bestaetigung-version-kette-1219`, `vitesse-1218/week-einsaetze-gemerkt`, `v2/ansicht/terrain/am-datum-1219` | auteurs des 4 bancs (DATEN-OFFENBACH, QUELLEN A15, VITESSE-1218, TERRAIN) ; garde : C2-PAIE-GARDE (compte 2) |
+| `ansicht/__tests__/c2-recette-an-1219-chromium.test.jsx` | ÉCHEC AU CHARGEMENT : « fiche docs/schalter/ma-sicht-nur-ich-1219.md — préfixe de clé inconnu » (préfixe `ma-`, 1b043a9add I156) ; la recette AN du compte 2 ne tourne pas | compte 2 (C2-RECETTE-AN : ajouter `ma` l.32) ou I156 |
+| `anschluss/__tests__/anschluss-lesen-1217.test.js` | « index.js : aucune chaîne vers la paie, woche.js, supabase, réseau » : `anschluss/vertretungSicht1219.js` et `kern/appTor.js` « nennt supabase » | propriétaires de vertretungSicht1219 et d'appTor (A61) ; garde : V2-RACCORD |
+| `ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx` | importeurs de l'écran : 5 au lieu de 4 (`anschluss/__tests__/kopie-stand-null-1219.test.jsx` en plus) | auteur de kopie-stand-null-1219 / propriétaire d'ergebnis (A8) |
+| `modell/__tests__/audit54.test.js` | appelants d'audit54Tor : 4 au lieu de 3 (`src/modules/v2/pilot/plan.js` en plus) | propriétaire de pilot/plan.js (compte 2) / audit54 |
+| `bildschirme/__tests__/echt-i149e-bildschirme-1219.test.js` | « lecteur sans réponse → Kopie marquée echt: false » : le banc décrit le relais d'AVANT hotfix7 (aujourd'hui `daten: null`) | I149e (compte 2) : recaler sur hotfix7 |
+| `autonomie/__tests__/selbst-zahlen-a23-1219.test.js` | ÉCHEC AU CHARGEMENT : `Cannot find module '../../lib/schalterKarte.js'` (banc déplacé sous v2/, chemin relatif non recalé) | auteur d'A23 |
+| `anschluss/__tests__/ziel-echt-1218.test.jsx` | clé `concept:v2_ziel_echt_1218` AN + echte AN : la Steuerung ne montre plus le plan réel (`data-v2-ziel-echt` absent) — **hotfix7 masque tout le bloc Ziele, y compris sa part réelle** | TERRAIN (hotfix7) + QUELLEN P-F : à trancher |
+| `ansicht/zwilling/__tests__/zwilling-reel-1219.test.jsx` | clé AN + plan déposé : Unternehmen et Karte réels absents du Digitaler Zwilling (rendu vide) — **hotfix7 masque les Modi, y compris leur part réelle** | TERRAIN (hotfix7) + C2-ZWILLING-REEL (F28) : à trancher |
+| `recette/__tests__/registre-recette-1218.test.js` | `concept-v2-population-1219.md` a 2 lignes Profil | compte 2 (déjà dans REPONSES) |
+
+### Groupe B — clé AN seulement, le banc affirme un contenu que hotfix7 masque ou rend « nicht gelesen » (53 tests)
+
+| Banc | Tests | État |
+|---|---|---|
+| `__tests__/modes-10-3-1219.test.jsx` | 1 | À FIGER (KOPIE-BANK) ou artefact du forçage — propriétaire du banc |
+| `anschluss/__tests__/ecrans-echt-1218.test.jsx` | 1 | joue lui-même les deux états de la clé : rouge du seul forçage |
+| `ansicht/__tests__/echt-i149e-vergleich-1219.test.jsx` | 1 | À FIGER (KOPIE-BANK) ou artefact du forçage — propriétaire du banc |
+| `ansicht/__tests__/ecrans-172-1217.test.jsx` | 1 | KOPIE-BANK posée (bancs2 645eac526f, pas encore dans l'essai) |
+| `ansicht/__tests__/fermeture-1219.test.jsx` | 1 | À FIGER (KOPIE-BANK) ou artefact du forçage — propriétaire du banc |
+| `ansicht/__tests__/geld-kopie-1219.test.jsx` | 1 | KOPIE-BANK posée (bancs2 645eac526f, pas encore dans l'essai) |
+| `ansicht/__tests__/v2stil-echt-1219.test.jsx` | 2 | joue lui-même les deux états de la clé : rouge du seul forçage |
+| `ansicht/fristen/__tests__/fristen-8-3-8-4-1219.test.jsx` | 3 | À FIGER (KOPIE-BANK) ou artefact du forçage — propriétaire du banc |
+| `ansicht/lage/__tests__/lage-voll-1218.test.jsx` | 1 | KOPIE-BANK posée (bancs2 645eac526f, pas encore dans l'essai) |
+| `ansicht/maoptionen/__tests__/ma-optionen-1219.test.jsx` | 1 | À FIGER (KOPIE-BANK) ou artefact du forçage — propriétaire du banc |
+| `ansicht/mz/__tests__/mz-1218-chromium.test.js` | 4 | KOPIE-BANK posée (bancs2 645eac526f, pas encore dans l'essai) |
+| `ansicht/mz/__tests__/mz-1218.test.jsx` | 2 | KOPIE-BANK posée (bancs2 645eac526f, pas encore dans l'essai) |
+| `ansicht/mz/__tests__/mz-audit104-1218.test.jsx` | 4 | À FIGER (KOPIE-BANK) ou artefact du forçage — propriétaire du banc |
+| `ansicht/pilot/__tests__/pilot-karte-neu-1219.test.jsx` | 2 | À FIGER (KOPIE-BANK) ou artefact du forçage — propriétaire du banc |
+| `ansicht/ressourcen/__tests__/nachweis-ecran-1219.test.jsx` | 1 | À FIGER (KOPIE-BANK) ou artefact du forçage — propriétaire du banc |
+| `ansicht/stadt/__tests__/stadt-1217.test.jsx` | 1 | KOPIE-BANK posée (bancs2 645eac526f, pas encore dans l'essai) |
+| `ansicht/tranchevgl/__tests__/vergleich-tranche-1218.test.jsx` | 1 | KOPIE-BANK posée (bancs2 645eac526f, pas encore dans l'essai) |
+| `ansicht/warum/__tests__/warum-1218.test.jsx` | 1 | KOPIE-BANK posée (bancs2 645eac526f, pas encore dans l'essai) |
+| `ansicht/warum/__tests__/warum-c2-1218.test.jsx` | 2 | KOPIE-BANK posée (bancs2 645eac526f, pas encore dans l'essai) |
+| `ansicht/warum/__tests__/warum-dossier-1218.test.jsx` | 2 | KOPIE-BANK posée (bancs2 645eac526f, pas encore dans l'essai) |
+| `ansicht/warum/__tests__/warum-fahrten-1218.test.jsx` | 6 | KOPIE-BANK posée (bancs2 645eac526f, pas encore dans l'essai) |
+| `ansicht/zugangc1/__tests__/zugang-c1-aus-1219.test.jsx` | 1 | À FIGER (KOPIE-BANK) ou artefact du forçage — propriétaire du banc |
+| `ansicht/zwilling/__tests__/zwilling-audit-1218.test.jsx` | 2 | KOPIE-BANK posée (bancs2 645eac526f, pas encore dans l'essai) |
+| `ansicht/zwilling/__tests__/zwilling-d2-1218.test.jsx` | 2 | KOPIE-BANK posée (bancs2 645eac526f, pas encore dans l'essai) |
+| `ansicht/zwilling/__tests__/zwilling-finition-1218.test.jsx` | 4 | KOPIE-BANK posée (bancs2 645eac526f, pas encore dans l'essai) |
+| `ansicht/zwilling/__tests__/zwilling-reel-1219.test.jsx` | 1 | À FIGER (KOPIE-BANK) ou artefact du forçage — propriétaire du banc |
+| `ansicht/zwilling/__tests__/zwilling-suite-1218.test.jsx` | 1 | KOPIE-BANK posée (bancs2 645eac526f, pas encore dans l'essai) |
+| `auditreste/__tests__/audit-reste-1219.test.jsx` | 1 | À FIGER (KOPIE-BANK) ou artefact du forçage — propriétaire du banc |
+| `pilot/__tests__/population-porte-1219.test.js` | 2 | À FIGER (KOPIE-BANK) ou artefact du forçage — propriétaire du banc |
+
+Remarques : `pilot/population-porte-1219` (2) est un artefact du forçage (le banc donne à la clé echte la valeur « population », le
+forçage la lit « an ») ; `maoptionen/ma-optionen-1219` (« No QueryClient set ») monte sous la clé AN un composant que le banc ne fournit
+pas : artefact, pas un défaut de l'app.
+
+### Groupe A — clé AN seulement, le banc joue la clé AUS (97 tests)
+
+Conforme par construction : forcer AN fait tomber l'assertion « clé AUS = comme hier ». Liste complète dans l'outil (klassen.txt).
+
+## Ce que ce contrôle ne prouve pas
+
+- Les bancs R0–R2 « AN + lecteur réel » et « aucun € » (`rallumage-echt-r02-1219`) et les KOPIE-BANK ne sont pas encore dans l'essai
+  (bancs2 `645eac526f`) ; hotfix7b n'y est pas non plus.
+- Données de banc inventées ; aucune lecture de la prod.
