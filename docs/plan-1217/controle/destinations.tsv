@@ -21,3 +21,8 @@ c3/r4-signale-1219	64aced8c88	train 5 (lot_fini corrigé : clés hors bancs)	n°
 c3/css-feinschliff-prod-1219	76024dad95	EN COURS K-CSS (n°36) hotfix prod	n°44
 c3/l3-version-1219	053564a1ea	EN COURS K-L3-VERSION (migration 506301 hors ordre)	n°44
 reprise/hotfix-planspiel-schnell-1219	af840577e4	REMPLACÉE par la prod (2 parents en prod)	n°44
+c3/bancs-l204-experte-1219	c7c0dac899	train 5 (lot_fini COORD2 OK 19:00Z)	n°45
+c3/css-feinschliff-essai-1219	acb876ed67	train 5 (lot_fini COORD2 OK 19:00Z)	n°45
+c3/raccords-c1-1219	d1c4f8e6b4	train 5 (lot_fini COORD2 OK 19:00Z)	n°45
+c3/szenarien-echt-1219	b3ba117cdc	train 5 (lot_fini COORD2 OK 19:00Z)	n°45
+c3/css-feinschliff-prod-1219	6b3f58e6f2	EN COURS K-CSS hotfix prod (base 3cda39bbc9), déployer au PRÊT HOTFIX + RELU-OK	n°45

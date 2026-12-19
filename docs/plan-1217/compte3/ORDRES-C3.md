@@ -374,3 +374,7 @@ Défauts vus par le Chef en prod a40fa78ada (mobile ~390 de large, Lage et Mein 
 - lot_fini COORD2 OK + destination train 5 inscrite : croisement-r9-r4 d56cab731a, lage f5b5fcd9b3, messen-echt ce33788a1f, petits-correctifs-recup 4b8c72e6cc, r30-r33-pglite 9d29b54655, r5-domaenen adea716a35, r4-signale (2 têtes). l3-version 053564a1ea OK (EN COURS, migration 506301 notée pour la pose n).
 - K-CSS : version PROD 76024dad95 = CONTROLE-OK (base a40fa78ada) MAIS doit partir de la prod 3cda39bbc9 (n°41). Version ESSAI dd4203928e = REFUS : elle part d'une vieille base (dossier-audit-3 e6982d4) → lot_fini voit 2044 commits, dont des fichiers de paie et 2 épinglés venus de la base. → REPARTIR de l'essai 8246c9bf7d (cherry-pick des seuls commits K-CSS). Aucun épinglé (V2MeinZwilling.jsx, App.jsx) dans les commits K-CSS eux-mêmes : à vérifier et dire.
 - (f) reprise/hotfix-planspiel-schnell-1219 af840577e4 = branche COORD2/P : simple merge de deux commits DÉJÀ en prod (1fdd53369c = P vitesse, 1aa1542ff2 = hotfix bestand). Le diff avec la prod = ce que la prod a ajouté depuis. REMPLACÉE par la prod, rien à poser.
+
+## n°45 — COORD2 19:02Z
+- lot_fini COORD2 OK + destination train 5 : bancs-l204-experte c7c0dac899, css-feinschliff-essai acb876ed67, raccords-c1 d1c4f8e6b4, szenarien-echt b3ba117cdc.
+- K-CSS prod 6b3f58e6f2 : base 3cda39bbc9 OK, lot_fini CONTROLE-OK. Dès « PRÊT HOTFIX PROD » + RELU-OK dans PRETS.md (avec captures avant/après 390/768/1280), COORD2 déploie et allume css:v2_feinschliff_1219 dans la ronde.
