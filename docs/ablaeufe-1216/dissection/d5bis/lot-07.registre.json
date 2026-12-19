@@ -881,17 +881,17 @@
    ]
   },
   "src/modules/zwillingRegler/raccord7/MaZwilling.jsx": {
-   "lignes": 171,
+   "lignes": 172,
    "tranches": [
     [
      1,
-     97,
-     "Mitarbeiter-Band Mein Zwilling: Kopf mit Schalter raccord_7_1213, Importe (nextShifts aus lib/woche.js, ketteBauen, useZwillingQuellen, maStand), CSS mzw, Ikon, Tagesformat, Faden- und Teil-Komponenten zur Anzeige eigener Fäden mit Zustand, Am-Zug und Blockiert-Grund. · Nachgelesen 18.12 (Diff seit 64a8574af4): ADAPT-JUMEAU-2 Lot 6 — MaJumeauTeile im Schubfach. Nur Anzeige."
+     98,
+     "Mitarbeiter-Band Mein Zwilling: Kopf mit Schalter raccord_7_1213, Importe (nextShifts aus lib/woche.js, ketteBauen, useZwillingQuellen, maStand), CSS mzw, Ikon, Tagesformat, Faden- und Teil-Komponenten zur Anzeige eigener Fäden mit Zustand, Am-Zug und Blockiert-Grund. · Nachgelesen 18.12 (Diff seit 64a8574af4): ADAPT-JUMEAU-2 Lot 6 — MaJumeauTeile im Schubfach. Nur Anzeige. · Nachgelesen 19.12d (Diff seit 884df560b8): I156 ma:sicht_nur_ich_1219 (AUS : la liste telle quelle) : la prochaine Schicht filtrée par eigeneEinsaetze(…, ma.id). Ansicht nur."
     ],
     [
-     98,
-     171,
-     "MaTiroir Schublade nur zum Lesen (Meine Schicht, Meine Aufgaben, Was mich betrifft, nicht lesbar); MaZwillingDarstellung mit Premium-Variante, Knöpfe öffnen nur die Schublade; MitQuellen baut Kette Sicht ma und nächste Schicht; MaZwilling nur unter Schalter, nicht in geliehener Ansicht, ausgeblendet bei ma:zwilling_einfach; keine Schreibgeste. · Nachgelesen 18.12 (Diff seit 64a8574af4): ADAPT-JUMEAU-2 Lot 6 — MaJumeauTeile im Schubfach. Nur Anzeige."
+     99,
+     172,
+     "MaTiroir Schublade nur zum Lesen (Meine Schicht, Meine Aufgaben, Was mich betrifft, nicht lesbar); MaZwillingDarstellung mit Premium-Variante, Knöpfe öffnen nur die Schublade; MitQuellen baut Kette Sicht ma und nächste Schicht; MaZwilling nur unter Schalter, nicht in geliehener Ansicht, ausgeblendet bei ma:zwilling_einfach; keine Schreibgeste. · Nachgelesen 18.12 (Diff seit 64a8574af4): ADAPT-JUMEAU-2 Lot 6 — MaJumeauTeile im Schubfach. Nur Anzeige. · Nachgelesen 19.12d (Diff seit 884df560b8): I156 ma:sicht_nur_ich_1219 (AUS : la liste telle quelle) : la prochaine Schicht filtrée par eigeneEinsaetze(…, ma.id). Ansicht nur."
     ]
    ]
   },

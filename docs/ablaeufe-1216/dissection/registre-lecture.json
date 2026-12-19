@@ -7841,6 +7841,21 @@
     ]
    ]
   },
+  "src/modules/tagesbericht/zieleQuelle.js": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     7,
+     "En-tête RACCORD 19.12 · porte des Ziele de « Heute zuerst » (E-1/E-2, concept:v2_audit_10_4_1219) : Tagesbericht ne nomme pas le module des Ziele (Brandmauer ⑨ de ziele-pglite) ; le module qui a le droit de lire les Ziele pose la porte à son chargement ; sans porte → null → « nicht gelesen », jamais un chiffre inventé ; module pur, aucun import."
+    ],
+    [
+     8,
+     17,
+     "let QUELLE = null ; zieleQuellePorteSetzen(fn) pose la source si c'est une fonction, sinon la retire ; zieleQuelleLesen(drole) : porte posée → Promise de QUELLE(drole), sinon Promise.resolve(null) ; zieleQuelleGesetzt() pour les bancs. Aucune écriture, aucune lecture réseau ici."
+    ]
+   ]
+  },
   "src/modules/tagesbericht/zielgespraech.js": {
    "lignes": 126,
    "tranches": [
