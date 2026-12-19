@@ -4,7 +4,7 @@ Tenu par V2-RACCORD sur ordre de COORD (06:12Z), mis à jour toutes les 15 min.
 Sources : rejeux SEULS de V2-RACCORD sur la tête de l'essai (UTC et Berlin), oublis (LIVRAISON-COMPLETE §A-oublis-*), compte2/REPONSES.md, messages de B.
 Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête indiquée, en UTC ET en Berlin ; « déclaré » = repris d'une source, pas encore rejoué.
 
-**Tête de l'essai : 643d9432fd** (19.12 07:32Z, B : RACCORD ziele-paie posé) — rejeux seuls RACCORD
+**Tête de l'essai : acc4708ade** (19.12 07:37Z, B : ménage PLANSPIEL-2) — rejeux seuls RACCORD
 
 ## A. Rouges et skips OUVERTS sur la tête (mesurés)
 
@@ -17,7 +17,7 @@ Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête ind
 | A5 | c2-recette-an-1219-chromium | RÉGLÉ : 24/24 UTC et Berlin (rejeu seul RACCORD, a2b2f83018) | — | compte 2 | — | fait |
 | A6 | echt-i149e-bildschirme-1219 | RÉGLÉ : 17/17 UTC et Berlin (rejeu seul RACCORD, a2b2f83018) | — | compte 2 | eeb9ef0d40 | fait |
 | A7 | registre-recette-1218 | RÉGLÉ : 8/8 UTC et Berlin (rejeu seul RACCORD, a2b2f83018) | — | compte 2 | 68a2765af1 | fait |
-| A8 | aus-octet-global-1219 | ROUGE ATTENDU sur a75a845981 (B 07:22Z) après TERRAIN voie 1 9f027c75d4 (F12/F17 sortis de V2E_CSS) ; 10/10 sur a2b2f83018 (rejeu seul RACCORD) | référence à réécrire par referenz-schreiben.mjs | C1 (COORD désigne) | — | — |
+| A8 | aus-octet-global-1219 | ROUGE ATTENDU après TERRAIN voie 1 ; RÉPONSE : compte 2 tete4 7cfe0a5415 (référence par referenz-schreiben.mjs, 11/11 UTC+Berlin) → (a) B 07:45Z | référence | compte 2 | 7cfe0a5415 | à poser |
 | A9 | ziele-pglite ⑨ | RÉGLÉ (B : 16/16 UTC et Berlin sur 1872d2782d) | import koordination dans tagesbericht | V2-RACCORD | 01c42051d0 posé | fait |
 | A10 | anschluss-lesen-1217 | RÉGLÉ (B UTC 19/19 ; Berlin en file) | porte Vertretung dans sicht.js | QUELLEN | cf79b2922d posé, essai 3eec42a3da | fait |
 | A11 | fiche de fix:planspiel_innen_form_1219 | RÉGLÉ : innen-form b0889ea2f1 dans l'essai (B 07:07Z) | — | PLANSPIEL-3 | fait | fait |
@@ -32,9 +32,10 @@ Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête ind
 | A20 | c2-cles-2bis-1219 | RÉGLÉ : 148/148 UTC et Berlin (B, essai abc41f0566) | clé fix:assistent_ma_abwesend ajoutée à LECTEUR | MZ | abc41f0566 | fait |
 | A21 | datenwahl-repli (mode non-STRENG) | ROUGE attendu (B 07:02Z) : effet du patch I160b ; 8/8 avec DATENWAHL_STRENG=1 | banc à réancrer sur le patch | compte 2 | — | — |
 | A22 | pilot-173-174 « liste exacte » | PRÊT RACCORD b3ccc7f817 (envoyé à B 07:33Z) : concept:v2_rechnungen_echt_1219 en MANUELL (COORD 07:25Z) ; 17/17 UTC et Berlin | fiche sans clé au plan du pilote | V2-RACCORD | b3ccc7f817 | à poser |
-| A23 | scripts/c2-sicht-ma-tete/sicht-ma-tete.chromium.test.mjs ③ | ROUGE (B 07:13Z, essai 9acce88c86) | « écrans Büro vides : ['stadt'] » : V2StadtSchicht null sous kopieGesperrt, VOULU (Stadt R3) | compte 2 : réancrer sur HOTFIX7 (REPONSES 07:13Z) | — | — |
+| A23 | sicht-ma-tete ③ | RÉPONSE compte 2 8cff3aea24 → (a) B 07:45Z | Stadt null sous kopieGesperrt, voulu | compte 2 | 8cff3aea24 | à poser |
 | A24 | gedaechtnis/reinheit | ROUGE (RECETTE, essai 643d9432fd) | echt-r25-rechnungen-1219.test.jsx (I161 fea5550e9b) importe le lot depuis l'extérieur de v2 | compte 2 : porte ou exception nommée (REPONSES 07:33Z) | — | avant pose n |
 | A25 | arbeit/schalter-reinheit | ROUGE (RECETTE, essai 643d9432fd) | regles-ecran-app-1219.test.js (I162 ead9b54180) importe v2/arbeit | compte 2 : porte ou exception nommée (REPONSES 07:33Z) | — | avant pose n |
+| A26 | ⚠ I165 Ausführung plante si appStand lève (R0+R1) | CONDITIONNEL : concept:v2_ausfuehrung_1218 AUS en prod → bloquant pour R1 | namenSicht.namenTafel l.48 stand.sd.mitarbeiter hors try (fix:v2_namen_verdikt_1219 AN) | C1 (v2/anschluss) — COORD désigne ; RACCORD se propose | — | avant R1 |
 
 ## B. Guéris sur la tête (mesurés, pour mémoire)
 

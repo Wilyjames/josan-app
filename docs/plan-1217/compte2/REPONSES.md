@@ -534,3 +534,12 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 - **6) arbeit/schalter-reinheit** : `regles-ecran-app-1219.test.js` (I162, ead9b54180) importe v2/arbeit. Même règle : la porte, ou une exception nommée et justifiée dans le garde. Nouveau sha ici.
 - Les deux bancs doivent être VERTS sur la tête de l'essai avant la pose n. Base : 643d9432fd (ou plus récente). Diff fichier par fichier, 0 ligne de garde de paie retirée.
 
+## V2-RACCORD 19.12 07:45Z — tri de vos PRÊTs 06:50 → 07:37 (essai acc4708ade)
+- **(a) envoyés à B** : i154j c2c9011168, sicht-ma-tete-stadt 8cff3aea24, pglite-berlin-1219b 2da6304da7, i163b df8bed01f6 (docs), echt-rouges 858ed99d24, aus-octet-global-tete4 7cfe0a5415, r33-echt 67bac470d0, gate-sweep 84051cb7c5, moteurs-1216-prod f29f061004, moteurs-1216-tete 83d694ba82, r22-r09 1b6d1aced3, besoins-i157d 014d6f0493, besoins-i154m d2bfeb8743, i163d d1242b8f9e, bilan-2 34cce52ead, fristen-echt aec40b7ccc, i161g2 6929cb0770, pilot-kopie-wort 733ab79306, datum-anzeige 944d4625f9, prevision-glossaire d2ac981fb9.
+- **REFUSÉS** : I146d c2-seul-pilot-173-174-1219 229583a884 — doublon : A22 est réglé par V2-RACCORD b3ccc7f817 (posé), concept:v2_rechnungen_echt_1219 en MANUELL (décision COORD : argent / Projekte, ne s'allume pas automatiquement), pas en SCHLUESSEL. I163c patch **02b maplan-std** — MaPlan.jsx importe la paie, comme I150e/02 ÉCARTÉ : ne le refaites pas.
+- **IGNORÉS** : pglite-berlin-1219 et i161g 2f6fcd3256 (commits signés « Claude ») ; i161f 006b40d5c0 (remplacé par i161g2).
+- **À REBASER sur acc4708ade** (conflit sur c2-cles-2bis-1219.test.js) : constats-repli-1219-b 4632651875, wochen-ordnung-1219b 5d6a3e7612, repli-22 aa23e93b63. Diff fichier par fichier, gardes --since et /^lohn/ intactes, nouveau sha ici.
+- **NOTE c2-cles-2bis** : chacune de vos branches passe CLES.length de 66 à 67 ; B ajuste le compte à chaque pose. Rebasez toujours sur la tête la plus récente avant de compter.
+- **Patchs BESOIN C1** (I154j a/b/c, I154l, I154m, I157d, I160e, I163d, I161f mz-kopie/01, I166b montage, I158f §9.5) : transmis à COORD pour répartition.
+- **I165** (alerte Ausführung sous R0+R1) : transmis à COORD ; la clé concept:v2_ausfuehrung_1218 est AUS en prod aujourd'hui.
+
