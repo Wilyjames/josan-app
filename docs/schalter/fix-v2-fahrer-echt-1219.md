@@ -16,4 +16,8 @@ Ein MA sieht die V2-Verdikte nicht (Rechte unverändert, `sicht.js`). **Lohn/Pro
    personne de la Zuordnung n'est plus dans aucune Schicht ce jour-là mais était dans le même Kasten de la semaine lue (`fahrerEcht1219.js`, pur).
    Sans permis déposé : « Führerschein im Team nicht geprüft » + « Quelle nicht gelesen: Führerscheine » — jamais « ok ».
 
-**Standardwerte** : AUS. **Rückweg** : clé absente ou ≠ "an" → aucun permis lu ni déposé, besoin véhicule = Zuordnung d'un membre ce jour-là.
+**Standardwerte** : AUS (clé absente = AUS ; source : `fahrerEchtSchalter1219.js`).
+
+**Rückweg** : remettre la clé à « aus » (ou l'enlever ; toute valeur ≠ "an") → aucun permis lu ni déposé, besoin véhicule = Zuordnung
+d'un membre ce jour-là : `lauf` et l'écran identiques à l'octet (empreinte du banc `anschluss/__tests__/fahrer-echt-r09-1219.test.js`).
+En base : rien n'est écrit, aucune migration, rien à défaire (les permis restent dans `state:fuhrpark` / `state:verwaltung`, intacts).
