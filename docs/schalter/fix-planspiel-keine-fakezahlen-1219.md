@@ -29,7 +29,7 @@ les couches `stadt/schicht-*`. Décision COORD 05:59Z : masquer À LA SOURCE.
   `p4-blatt.js` (boîte Regelkreis, état d'un Bahnhof), `p5-spiel.js` (histoires « Regelkreis », « Der Weg der Stunde »,
   « So liest du die Stadt »), `p6-seite.js` (Lage « Hier hakt es », liens org.vorschlag / org.haende) disent « nicht gelesen »,
   sans « null » ni plantage ; la Lage ne cite plus « Übungswelt · KW 51/2026 · Stand … » ;
-- « Die 8 Bedingungen » et « 7 Bahnhöfe » restent : ce sont des nombres du concept, pas des mesures.
+- « Die 8 Bedingungen » et « 7 Bahnhöfe » restent : ce sont des nombres du concept, pas des mesures. Eskalation (SELBST 19.12, `lesen/regelkreis.js`) : lu mais sans Schritt → « keine geschützten Schritte gelesen », jamais « 0 von 0 Schritten » (non lu : « nicht gemessen », inchangé ; banc `lesen/__tests__/eskalation-leer-1219.test.js`).
 
 **La fenêtre de chargement** (relevé PLANSPIEL 07:27Z, décision COORD « option 2 ») : `PlanspielTor` peint la ville
 (`planspielStarten`) AVANT `appDatenLaden` ; la marque `PL_APP.lesen.ohneFakezahlen` n'arrivait qu'à la fin de TOUTES les
