@@ -268,6 +268,30 @@ Méthode : contenu, pas sha. « x % » = part des lignes de code ajoutées (src/
 | z1/hotfix-regler-1213 | ae8ecc5887 | 66 | **DÉJÀ DEDANS** (98 %) |
 | z1/c-reste-1213 | 7da7a0a6fd | 209 | **REMPLACÉE** : la seule différence de code corrige une assertion R1 de concept-reste-1213-rest, mais le texte attendu (« Noch keine Stellschraube… ») n'existe plus (Glieder rebâtis, F2b) ; le banc de l'essai est vert 14/14 en UTC et Berlin |
 
+### A bis · z1/* d'oublis-1219-0305.txt — 2e moitié (≥ 13 commits), verdicts V2-RACCORD (19.12, essai 8069744458)
+Méthode : `git merge-tree` de la branche dans l'essai, puis, fichier par fichier, chaque ligne ajoutée par la branche cherchée dans
+l'essai (`git show 8069744458:<fichier>`) ; une ligne absente n'est « manquante » que si l'essai n'a pas réécrit l'endroit (historique lu).
+Livraison des restes : **reprise/raccord-z1-docs-bancs-1219 @80fd4872af** (docs + bancs seuls, 0 fichier produit ; bancs 14/14 et 16/16 UTC+Berlin).
+
+| branche | sha | verdict | preuve |
+|---|---|---|---|
+| z1/n2-ecrans-1213 | 8388635a6d | DÉJÀ DEDANS | produit entier dans l'essai (fusion d1de7ae28d via zwilling-fusion) ; restent 7 lignes de 5 bancs épinglés sur d'anciennes bases App (_patchStand, app-kopplung, erfassungs-stand…), réépinglés depuis → remplacées |
+| z1/zwilling-fusion-1213 | de9d4201ee | REMPLACÉE PAR 7a52ece985 | seul reste produit : le pont Lexoffice « Vor dem Senden prüfen » (lexofficeVorschau1214, GeldAutopilotKarte), retiré sur ordre de la propriétaire (7a52ece985, banc auto-geld-1214 qui l'interdit) ; le reste = travail/HF-TEXTE (caches), passations |
+| z1/rouge-t1-1213 | 9624a01aaa | DÉJÀ DEDANS | bancs n1 présents renommés reseau-n1-* ; ReglerReste réécrit (HF4 0987965c89, cycles) ; « h » → « Std. » (HF-TEXTE) |
+| z1/autopilot-1214 | 222fdc730b | DÉJÀ DEDANS + DOCS/BANC SEUL → LIVRER | produit dedans (migration 20261214121000 corrigée ensuite : 0fac45ebcf) ; banc autopilot-echt-1214 (16/16), script lenteur lage-messung, 6 requêtes POSE3 → raccord-z1-docs-bancs-1219 |
+| z1/n4-730000-hauptprofil-1213 | 28b545d0c4 | REMPLACÉE | material_klassement_1213 retirée au profit de zwilling:q3_konzept_1213 ; PlanungsPanel/MaterialVerfolgung réécrits depuis |
+| z1/n4-modules-1213 | 39f406be68 | REMPLACÉE | idem n4-730000 (mêmes 54 fichiers) |
+| z1/dok-fix-1214 | 512d848162 | DÉJÀ DEDANS | ancêtre de dok/projektdoku-1214 0b8693e6a6, squashée dans l'essai (4f8773cc18) : ProjektDokumentation.jsx de l'essai = 0b8693e6a6 à l'octet ; garde TRUNCATE et « Std. » présentes |
+| z1/rouge-t3-1213 | 7ab5e05102 | DÉJÀ DEDANS | 2963/14932 lignes « absentes » = Regler réécrit (LeitstandPremium épinglé, quellenText, q2/q6), « h » → « Std. » |
+| z1/n3-circuits-1213 | 2aa179978e | DÉJÀ DEDANS | 92/10307 : TempoKarte monté (Leitstand l.343/349), useEngpassMelden déplacé (KetteResteKarte), « h » → « Std. » |
+| z1/hf1-searchpath-1213 | 5913c07b92 | REMPLACÉE | manifest-abweichungen régénéré ; punktBuchen retiré exprès (3e96a10fe5) ; CSS déplacé, « Std. » |
+| z1/hotfix-kette-1213 | 22bb0a23ff | REMPLACÉE | idem hf1-searchpath (même socle) |
+| z1/mesure-1213 | fdb377ca99 | REMPLACÉE | idem (MESURE ligne 124 : une seule source Notation, 3e96a10fe5) |
+| z1/rouge-t6-1213 | 65687028f7 | DOCS/BANC SEUL → LIVRER | produit dedans ; q7-securite-1213.md complet (Q7ao/Q7ap ; la version de l'essai y est entière) → raccord-z1-docs-bancs-1219 |
+| z1/hotfix-regler-1213 | ae8ecc5887 | DÉJÀ DEDANS | seul écart : fichenIndex.json (généré) |
+| z1/c-reste-1213 | 7da7a0a6fd | DOCS/BANC SEUL → LIVRER | 5 rapports Z1 + c-reste-1213.md ; correction R1 du banc concept-reste (assertion « aucun paramètre » fausse → GLIED_PARAMETER 2..7) → raccord-z1-docs-bancs-1219 |
+| z1/lohn-pruefung-155-1213 | 0ba64d75d7 | ABANDONNÉE | paie : non ouverte (ordre COORD) |
+
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
 (360/390/414/1280 × clair/sombre, profils chefin/master/teamleiter/einsatzleiter/verwaltung + un MA : 0 débordement horizontal,
