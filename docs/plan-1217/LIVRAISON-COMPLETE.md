@@ -401,6 +401,19 @@ Méthode : merge-tree dans l'essai (conflits listés), lignes ajoutées cherché
 | reprise/c2-int-sens-essai-n-1219 | b6c797dfe7 | DÉJÀ DANS #207 | ancêtre de b271e51f76 |
 | reprise/c2-int-pilot-p3-1219 | 1bc4e599b6 | DÉJÀ DANS #207 | ancêtre de b6c797dfe7 |
 
+### A-septies. Verdicts COMPTE 2 — c2-* SANS-VERDICT de `PROD=3da90656fb oublis.sh` — 2026-12-19 04:00Z
+| Branche | sha | Verdict C2 |
+|---|---|---|
+| reprise/c2-seul-pilot-fiches-1219 | 65008aeed5 | **REMPLACÉE PAR** reprise/c2-int-pilot-plan-1219 b271e51f76 (#207) — I107 ④ arrêté (doublon de la chaîne pilot I142) ; ne pas poser |
+| reprise/c2-int-zwei-tabs-c2-1219 | 953e4d347d | **LIVRER** — I143, keine-paie 441/441 ; POSE-N candidat (PRETS I143) |
+| reprise/c2-int-zyklus-pur-1219 | 4de29a5164 | **LIVRER** — I138b paquet B, 3 commits ; POSE-N candidat |
+| reprise/c2-int-sicht-ma-c2-1219 | 6621d08f2a | **LIVRER** — I138b, 1 commit ; POSE-N candidat |
+| reprise/c2-int-garde-hotes-1219 | 522377e158 | **LIVRER** — I138b, 3 commits ; POSE-N candidat |
+| reprise/c2-int-relecture-c2-moteurs-1219 | 88fec797d0 | **LIVRER** — I138b, 3 commits ; POSE-N candidat |
+| reprise/c2-int-relecture-sql-c2-1219 | 59e178f261 | **LIVRER** — I138b, 2 commits, relecture QUELLEN conseillée (SQL) ; POSE-N candidat |
+| reprise/c2-rouges-tete-2-1219 | f413f54134 | **LIVRER après recoupe** avec #149 choix-tor/01 (I145 mesure) — PRETS I128 |
+(reprise/planspiel2-fil-1219 481fcbdc76 : pas une branche c2, verdict au compte 1.)
+
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
 (360/390/414/1280 × clair/sombre, profils chefin/master/teamleiter/einsatzleiter/verwaltung + un MA : 0 débordement horizontal,
