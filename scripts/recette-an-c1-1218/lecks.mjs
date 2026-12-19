@@ -31,7 +31,7 @@ export function lecksZaehlen({ drole, basis, an, maNamen, maSelbst }) {
       const d = mehr(wort(m.name)); if (d > 0) aus.push({ art: "Name", detail: (m.id === maSelbst.id ? "eigener Name statt « Du »" : "fremder Name") + ` +${d}` });
       const di = mehr(wort(m.id)); if (di > 0) aus.push({ art: "Name", detail: `Kennung ${m.id === maSelbst.id ? "eigene" : "fremde"} +${di}` });
     }
-    for (const s of STAEDTE) { const d = mehr(wort(s)); if (d > 0) aus.push({ art: "Stadt", detail: `${s} +${d}` }); }
+    for (const s of STAEDTE) { const d = mehr(wort(s)); if (d > 0) { const n = neueStellen(basis, an, wort(s)); aus.push({ art: "Stadt", detail: `${s} +${d}${n.length ? ` « ${n[0]} »` : ""}` }); } }   // TERRAIN 19.12 : le contexte, comme Lohn/Abwesenheit
   } else {
     for (const m of maNamen) { const di = mehr(wort(m.id)); if (di > 0) { const n = neueStellen(basis, an, wort(m.id)); aus.push({ art: "Name", detail: `Kennung statt Name (${m.id === maSelbst.id ? "MA 1" : "MA"}) +${di}${n.length ? ` « ${n[0]} »` : ""}` }); } }
   }
