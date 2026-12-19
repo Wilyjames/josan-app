@@ -107,7 +107,7 @@ export function naechteJePerson(e = {}) {
   const preis = Number(e.nachtPreis);
   const preisEntschieden = Number.isFinite(preis) && preis > 0;
   const kosten = !preisEntschieden ? { gemessen: false, text: NACHT_TEXT.PREIS_NICHT_GEMESSEN }
-    : { gemessen: true, jeNacht: preis, offen: gelesen ? Math.round((soll - nachgewiesen) * preis * 100) / 100 : null, gesamt: gelesen && soll ? Math.round(soll * preis * 100) / 100 : null };   // nichts gelesen / keine Eingabe : kein Betrag erfunden
+    : { gemessen: true, jeNacht: preis, offen: gelesen && soll ? Math.round((soll - nachgewiesen) * preis * 100) / 100 : null, gesamt: gelesen && soll ? Math.round(soll * preis * 100) / 100 : null };   // nichts gelesen / keine Eingabe : kein Betrag erfunden
   if (preisEntschieden && e.alarmAb != null) {   // alerte : à partir du seuil (70), pas en dessous (69)
     const alarmAb = Number(e.alarmAb);
     const beobachtet = e.preisBeobachtet == null ? preis : Number(e.preisBeobachtet);

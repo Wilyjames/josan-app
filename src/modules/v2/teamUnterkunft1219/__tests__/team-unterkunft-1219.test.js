@@ -187,6 +187,16 @@ describe("prix de la nuit : décision D3 (55 € « simuliert », alerte à 70 �
     const ke = teamUnterkunftPruefen({ team: [team[0]], unterkuenfte: [], akteur: BUERO_AKT }, { an: () => true }).unterkunft;
     expect(ke.zustand).toBe("keine_eingabe"); expect(ke.kosten.gesamt).toBe(null);
   });
+  it("keine_eingabe avec Unterkünfte lues ([]) → kosten.offen null, aucun « 0 € » affiché", () => {
+    const zwei = teamUnterkunftPruefen({ team, unterkuenfte: [], akteur: BUERO_AKT }, { an: () => true }).unterkunft;   // 2 personnes, sans dates
+    const leer = teamUnterkunftPruefen({ team: [], anreise: "2026-12-14", abreise: "2026-12-16", unterkuenfte: [], akteur: BUERO_AKT }, { an: () => true }).unterkunft;   // dates, sans équipe
+    for (const u of [zwei, leer]) {
+      expect(u.zustand).toBe("keine_eingabe");
+      expect(u.kosten.offen).toBe(null); expect(u.kosten.gesamt).toBe(null);
+      expect(u.texte.some((t) => /0 €/.test(t))).toBe(false);
+      expect(u.texte.some((t) => /Kosten offen/.test(t))).toBe(false);
+    }
+  });
   it("prix observé invalide (Infinity, « abc ») → pas d'alerte ; le prix affiché reste 55 « simuliert »", () => {
     for (const x of [Infinity, "abc"]) {
       const k = teamUnterkunftPruefen(un({ nachtPreis: x }), { an: () => true }).unterkunft.kosten;
