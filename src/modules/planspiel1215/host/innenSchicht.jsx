@@ -120,6 +120,11 @@ export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, 
   useEffect(() => {
     try { const b = wurzelRef.current && wurzelRef.current.querySelector("button"); if (b) b.focus({ preventScroll: true }); } catch { /* sans focus */ }
   }, [angekommen, auswahlJe]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // ABLÄUFE 1218 : une relecture au même niveau (la semaine choisie, la minute) remonte la vue : le focus qui y était tombe sur
+  // <body> et Échap ne fermerait plus la couche — il revient alors sur son premier bouton (jamais pris à un autre élément)
+  useEffect(() => {
+    try { const w = wurzelRef.current, a = document.activeElement; if (w && (!a || a === document.body)) { const b = w.querySelector("button"); if (b) b.focus({ preventScroll: true }); } } catch { /* sans focus */ }
+  }, [stand]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     // l'ancre de la table (zuordnung.gen.json) : la vue déplie la section et lui donne id="pi-<anker>" ; l'hôte y descend, une fois
     const a = da && da.ergebnis && da.ergebnis.anker;
