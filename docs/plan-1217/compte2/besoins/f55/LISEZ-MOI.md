@@ -12,4 +12,7 @@
 
 ## Résultats
 - pose n e1a1bffb40 seule : signale.test 1 rouge / 26 verts (27), UTC ET Europe/Berlin.
-- (en cours) pose n + patch.
+- pose n e1a1bffb40 + patch : signale.test 27/27, UTC ET Europe/Berlin, grep `failed|skipped|:: *$` vide.
+- Les 29 bancs qui lisent signale.js (pose n + patch, UTC, chacun seul) : 28/29. Le rouge, `v2/anschluss/__tests__/lot6-konvergenz-1218.test.js`
+  (④ « hors de v2/, le modèle V2 n'est lu QUE par anschluss… »), est rouge aussi sur la pose n SANS patch : préexistant, sans lien.
+- Sur reprise/c2-f55-reste-1219 (sans le patch), signale.test reste ROUGE (1/27) tant que ce patch n'est pas appliqué.
