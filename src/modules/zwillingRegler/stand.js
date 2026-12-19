@@ -10,7 +10,7 @@
 //  remplace aujourd'hui (Vertretung). Rien n'est retiré à quiconque : le retrait de l'ancien est l'étape 8, avec
 //  l'accord de la propriétaire. Les droits restent ceux d'aujourd'hui (regelDarf, jugé sur le profil réel).
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../lib/schalterKarte.js";   // A61 (DOSSIER) : le lecteur PUR de la même carte read_from (backendFlag le pose), plus le magasin
 import { REGEL_ANKER } from "./anker.js";
 
 export const VERTEILUNG_SCHALTER = "zwilling:katalog_verteilung_1213";
