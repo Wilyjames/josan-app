@@ -20,6 +20,8 @@ import { createRoot } from "react-dom/client";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
+import __faul from "src/components/FaulerBildschirm.jsx"; import { hatRecht as __hatRecht } from "src/lib/rechte.js"; import { meineProfile as __meineProfile } from "src/lib/fixProfileSicht1216.js"; import { appTorSetzen, appTorTeil } from "src/modules/v2/kern/appTor.js"; appTorSetzen({ faul: __faul, hatRecht: __hatRecht, meineProfile: __meineProfile });   // I155 (comme I149 b0c9bbfc60) : la porte A61 (kern/appTor.js) remplie avec les VRAIES fonctions de l'app ; dans l'iife de la scène, leur dépôt en effet de bord ne s'exécute pas (faul vide → tafel, nachweis, pilot, nutzen jamais montés)
+window.__tor = () => ({ faul: typeof appTorTeil("faul"), hatRecht: typeof appTorTeil("hatRecht"), meineProfile: typeof appTorTeil("meineProfile") });
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
@@ -123,8 +125,10 @@ describe("C2-ZUGANG · accessibilité de tous les écrans V2 (cibles 2.75rem, fo
         const wo = `${breite}-${dunkel ? "dunkel" : "hell"}`;
         const page = await seite(b, { breite, dunkel });
         await page.evaluate((s) => window.__zeigen(s), szene);
+        expect(await page.evaluate(() => window.__tor()), "porte A61 remplie dans la scène").toEqual({ faul: "function", hatRecht: "function", meineProfile: "function" });
         await page.locator(zone).first().waitFor({ state: "attached", timeout: 10000 });
         await page.waitForTimeout(150);
+        expect((await page.evaluate((zz) => document.querySelector(zz).innerHTML.length, zone)) > 0, `${titel} : écran monté, non vide`).toBe(true);
         // une zone réservée à une largeur (ex. Terrain · Leitung : téléphone seulement) n'est auditée que là où elle se montre
         if (!(await page.locator(zone).first().isVisible())) { await page.context().close(); continue; }
         gesehen += 1;
