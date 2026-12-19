@@ -196,12 +196,30 @@ describe("(1) journal des refus : chemin + pile, sur-le-champ, tous les processu
       expect(fs.existsSync(j), rel).toBe(false);
     }
   });
-  it("une seule ligne « [wache] » par processus, qui compte aussi les refus des workers", () => {
+  it("ligne « [wache] » : celle du worker dit son refus (une ligne par fil, sans relecture du journal)", () => {
     const d = baum(); const j = path.join(d, "journal.ndjson"); const ziel = path.join(d, "src/a/bLohnC.js");
     const src = `const { Worker } = require("node:worker_threads"); new Worker(${JSON.stringify(`try { require("node:fs").readFileSync(${JSON.stringify(ziel)}) } catch {}`)}, { eval: true }).on("exit", () => { process.exitCode = 3; });`;
     const r = node(["--import", WACHE, "-e", src], { PAIE_GARDE_JOURNAL: j });
     const w = r.out.split("\n").filter((l) => l.startsWith("[wache]"));
-    expect(w).toHaveLength(1); expect(w[0]).toMatch(/1 REFUS DE PAIE/);
+    expect(w.filter((l) => /1 REFUS DE PAIE/.test(l))).toHaveLength(1);
+    expect(zeilen(j)).toHaveLength(1);
+  });
+  it("K-REVUE-3 R3 : journal = woche.js / AbwesenheitenView.jsx fictif → à la sortie, AUCUNE lecture de ce chemin (sonde fs posée AVANT la wache)", () => {
+    const d = baum(); const ziel = path.join(d, "src/a/bLohnC.js");
+    const sonde = path.join(d, "sonde.mjs");
+    fs.writeFileSync(sonde, `import fs from "node:fs"; import { syncBuiltinESMExports } from "node:module";
+      for (const f of ["readFileSync", "readFile", "openSync", "open", "createReadStream"]) { const o = fs[f]; fs[f] = function (p, ...r) { try { fs.writeSync(2, "SONDE-LU:" + String(p && p.href ? p.href : p) + "\\n"); } catch {} return o.call(this, p, ...r); }; }
+      { const o = fs.promises.readFile; fs.promises.readFile = function (p, ...r) { try { fs.writeSync(2, "SONDE-LU:" + String(p) + "\\n"); } catch {} return o.call(this, p, ...r); }; }
+      syncBuiltinESMExports();`);
+    for (const rel of ["fictif/src/lib/woche.js", "fictif/AbwesenheitenView.jsx"]) {
+      const j = path.join(d, rel); fs.mkdirSync(path.dirname(j), { recursive: true });
+      const src = `try { require("node:fs").readFileSync(${JSON.stringify(ziel)}) } catch {} ; process.exitCode = 3`;
+      const r = node(["--import", sonde, "--import", WACHE, "-e", src], { PAIE_GARDE_JOURNAL: j });
+      expect(r.out, rel).toMatch(/\[wache\] .*1 REFUS DE PAIE/);   // la sortie a bien eu lieu
+      expect(r.out, rel).toMatch(/SONDE-LU:/);                       // la sonde voit les lectures (elle marche)
+      expect(r.out.split("\n").filter((l) => l.startsWith("SONDE-LU:") && l.includes(j)), rel).toEqual([]);
+      expect(fs.existsSync(j), rel).toBe(false);
+    }
   });
   it("contre-épreuve : un journal dont le nom contient « lohn » n'est pas écrit, le refus a lieu quand même et stderr le dit", () => {
     const d = baum(); const j = path.join(d, "journal-lohn.ndjson"); const ziel = path.join(d, "src/a/bLohnC.js");
