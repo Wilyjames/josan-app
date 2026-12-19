@@ -4,7 +4,7 @@
 // Et chatEreignis.js n'atteint plus la paie (le banc keine-paie le contrôle aussi). UTC ET Europe/Berlin.
 import { describe, it, expect, beforeEach } from "vitest";
 import { ereignisEinmal as original, _bruckeZuruecksetzen } from "../../../zwillingZustand/assistenten.js";
-import { ereignisEinmal as kopie, _einmalZuruecksetzen } from "../einmal.js";
+import { ereignisEinmal as kopie, _einmalZuruecksetzen, einmalTorSetzen } from "../einmal.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
 import { resolve } from "node:path";
 
@@ -53,5 +53,38 @@ describe("C2-RELECTURE · einmal.js = ereignisEinmal (même sortie, mêmes appel
   });
   it("chatEreignis.js et einmal.js n'atteignent pas la paie", () => {
     for (const f of ["../chatEreignis.js", "../einmal.js"]) expect(reinheit(resolve(__dirname, f)).dateien.filter((x) => PAIE.test(x))).toEqual([]);
+  });
+});
+
+// C2-MUTATION-BANCS (I44) : deux mutations restaient vertes — la clé « une fois » sans objektArt (le hasard ne tire que
+// « baustelle ») et la relecture `nachher` retirée ou appelée sur refus (aucun hôte posé dans les suites tirées).
+describe("C2-MUTATION-BANCS · cas manquants de einmal.js", () => {
+  it("même art et même référence, objektArt différent : deux faits, deux appels (comme l'original)", async () => {
+    const lauf2 = async (porte) => {
+      const appels = [];
+      const rpc = async (n, a) => { appels.push(a.p_objekt_art); return { id: `x:${a.p_objekt_art}` }; };
+      const w = [];
+      for (const objektArt of ["baustelle", "person", "baustelle"]) w.push(await porte({ art: "planaenderung", objektArt, objektRef: "r1", titel: "T" }, { rpc, an: () => true }));
+      return { appels, w };
+    };
+    const a = await lauf2(original);
+    _bruckeZuruecksetzen(); _einmalZuruecksetzen();
+    const b = await lauf2(kopie);
+    expect(b).toEqual(a);
+    expect(b.appels).toEqual(["baustelle", "person"]);
+  });
+  it("hôte posé : la relecture suit chaque réponse du serveur (même refus rendu), jamais une levée — comme laden.js", async () => {
+    let n = 0;
+    const reponses = [{ id: "a" }, null, { fehler: true, code: "P0001" }, "LEVE"];
+    let i = 0;
+    einmalTorSetzen({ rpc: async () => { const r = reponses[i++]; if (r === "LEVE") throw Object.assign(new Error("x"), { code: "42501" }); return r; }, nachher: () => { n += 1; } });
+    try {
+      const vus = [];
+      for (const ref of ["r1", "r2", "r3", "r4"]) { vus.push(n); await kopie({ art: "chat_problem", objektArt: "baustelle", objektRef: ref, titel: "T" }, { an: () => true }); }
+      vus.push(n);
+      expect(vus).toEqual([0, 1, 2, 3, 3]);
+      await kopie({ art: "chat_problem", objektArt: "baustelle", objektRef: "r5" }, { an: () => false });
+      expect(n).toBe(3);
+    } finally { einmalTorSetzen({}); }
   });
 });
