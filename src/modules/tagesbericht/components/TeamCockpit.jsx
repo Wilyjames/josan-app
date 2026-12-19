@@ -18,7 +18,7 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { heuteIso, MONATE } from "../../../lib/dates.js";
-import { STATUS_OHNE_BERICHT, STATUS_ERFASST_OHNE_TEXT, STATUS } from "../konstanten.js";
+import { ecranAbwesendAn } from "../../../lib/hotfixEcranRegeln1219.js"; /* I162 (hotfix:ecran_abwesend_1219, AUS = octet) */ import { STATUS_OHNE_BERICHT, STATUS_ERFASST_OHNE_TEXT, STATUS } from "../konstanten.js";
 import { teamKennzahlen, sollTage, stundenText } from "../logic.js"; import { chiffres1216An, stundenSumme } from "../../../lib/hotfixChiffres1216.js";
 import { useTeam } from "../hooks.js";
 import { tagesberichtDesignAn } from "../schalter.js"; import { teamLesbarZusatz } from "../../../lib/lesbarErledigt1215.js";
@@ -248,8 +248,8 @@ function FilterListe({ daten, filter, onFilter, onPersonOeffnen }) {
 function Legende() {
   const punkte = [
     { klasse: "tb-status-feiertag", label: "Feiertag" },
-    { klasse: "tb-status-urlaub", label: "Urlaub" },
-    { klasse: "tb-status-krank", label: "Krank" },
+    ...(ecranAbwesendAn() ? [{ klasse: "tb-status-urlaub", label: "abwesend" }] : [{ klasse: "tb-status-urlaub", label: "Urlaub" },
+      { klasse: "tb-status-krank", label: "Krank" }]),   // I162 (clé hotfix:ecran_abwesend_1219) : jamais le motif
     { klasse: "tb-status-frei", label: "Frei" },
     { klasse: "tb-monat-tag--offen", label: "Eintrag fehlt" },
     { klasse: "tb-monat-tag--heute", label: "Heute" },
