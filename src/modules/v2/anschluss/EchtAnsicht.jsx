@@ -18,7 +18,7 @@ import { echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echt
 import { QuellenBand, useAppStand, heuteIso, Verweigert } from "./QuellenBand.jsx";
 import { useLeser } from "./leserHook.js";
 import { verdikteSicht, planSicht, doppeltSicht, vergleichSicht, kriseSicht } from "./sicht.js";   // LOT 4e : tout passe par le filtre de droits
-import { MitFortschritt } from "./Fortschritt.jsx";
+import { MitFortschritt } from "./Fortschritt.jsx"; import NeueBaustelleKarte from "../ansicht/teamEcran1219/NeueBaustelleKarte.jsx";   // K-TEAM-ECRAN (C3 19.12) : concept:v2_team_ecran_1219 AUS → null, rien calculé ni rendu
 import { SignalMarken } from "./SignalMarken.jsx"; import SeitSimulation from "./SeitSimulation.jsx";   // V2-MZ Lot C·D (concept:v2_warum_1218, AUS : null) ;   // R4 : les quatre gestes du signal V2 de la Schicht (clé AUS : rien)
 
 /** Lage : les verdicts réels (clé AN) ou la copie (`fiktiv`, clé AUS : exactement l'appel d'avant). */
@@ -75,7 +75,7 @@ export function EchtWochenplan() {
             <summary>{tt("Büro · Funktion je Tag")}</summary>
             <div className="v2e-stapel">{d.buero.verdikte.map((v) => <p key={v.id} className="v2e-leise" data-zustand={v.zustand}>{v.tag} · {tt(v.team)}: {tt(v.zeile)}</p>)}</div>
           </details>
-        ) : d.buero && d.buero.text ? <p className="v2e-leise" data-v2-buero="">{tt(d.buero.text)}</p> : null}
+        ) : d.buero && d.buero.text ? <p className="v2e-leise" data-v2-buero="">{tt(d.buero.text)}</p> : null}<NeueBaustelleKarte stand={stand} L={L} />{/* K-TEAM-ECRAN (C3 19.12) : AUS → null */}
       </div>
     </section>
   );
