@@ -11,11 +11,13 @@
 //   ② double clic (même option deux fois) : un seul ordre, dossier idempotent — écarté.
 //   ③ hors ligne puis en ligne : rien créé hors ligne ; en ligne, décidé avec son ordre — écarté.
 //  VERSION ROUGE : ZWEI_TABS_ROT=1 lance ① en it(...).
+//  C2-ZUGANG-ROUGES (I49) : banc déplacé de src/__tests__/zwei-tabs-c1/ ici — hors de la V2, il citait v2/dossier et faisait
+//  tomber reinheit.test.js (« aucun fichier hors de la V2 n'importe v2/dossier ») ; le banc lui-même est inchangé.
 // ============================================================
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { serverBauen } from "./_zwei-tabs.js";
-import { dossierLesen, entscheiden, auftragSchluessel } from "../../modules/v2/dossier/speicher.js";
+import { serverBauen } from "../../../../__tests__/zwei-tabs-c1/_zwei-tabs.js";
+import { dossierLesen, entscheiden, auftragSchluessel } from "../speicher.js";
 
 const ROT = process.env.ZWEI_TABS_ROT === "1";
 const belegt = ROT ? it : it.fails;

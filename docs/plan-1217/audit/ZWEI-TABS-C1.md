@@ -61,7 +61,7 @@ Outil commun : `src/__tests__/zwei-tabs-c1/_zwei-tabs.js`.
 ### 3. Dossier R6 — le second choix laisse un ordre vivant hors du dossier
 - Code : `src/modules/v2/dossier/speicher.js:103` (`handeln` crée l'ordre Vernetzung) puis `:110` (le serveur refuse
   « Schon entschieden », `supabase/migrations/20261218490000_v2_entscheidungsdossier.sql:178`) : l'ordre reste `wartet_ja`.
-- Banc : `src/__tests__/zwei-tabs-c1/dossier-r6-zwei-tabs-pglite.test.js` ①. Version rouge : ordre
+- Banc : `src/modules/v2/dossier/__tests__/dossier-r6-zwei-tabs-pglite.test.js` (déplacé par C2-ZUGANG-ROUGES I49 : hors de la V2 il faisait tomber `v2/dossier/__tests__/reinheit.test.js`) ①. Version rouge : ordre
   `v2dossier:…:var-b` en `wartet_ja` alors que le dossier dit `gewaehlt: var-a` ; B ne lit que `grund: "server"`.
 - Aujourd'hui aucun écran n'appelle `entscheiden` : à corriger AVANT de brancher un écran de décision.
 - Correctif proposé (compte 1) : relire le dossier (`dossierLesen(id)`) juste avant `handeln` et refuser si `phase ≠ gespeichert`
