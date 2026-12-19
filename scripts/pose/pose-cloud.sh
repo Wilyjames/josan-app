@@ -117,6 +117,10 @@ if [ "$MODE" = "staging" ]; then
   # ----------------------------------------------------------
   titre "④ Le garde-fou, cible staging"
   node scripts/deploy-guard.mjs staging
+  # ROUGES 18.12 (chunk PlanungsPanel, prod 19:57Z) : les /assets/ des deux builds precedents restent servis,
+  # comme `npm run deploy:staging` (guard -> alte-assets -> wrangler). Sans eux, un onglet ouvert avant la pose
+  # demande un chunk disparu. ASSETS_OHNE_LUECKE = aus dans la config : le script ne reprend rien.
+  node scripts/deploy-alte-assets.mjs staging
   titre "⑤ Publication du staging"
   "${WRANGLER[@]}" deploy --config wrangler.staging.jsonc
   titre "⑥ Le temoin de la bascule"
@@ -155,6 +159,9 @@ session n'est pas une approbation. Ce script ne verifie pas cet ordre : il ne
 peut pas, et il ne fait pas semblant.
 AVERTISSEMENT
 node scripts/deploy-guard.mjs produktion
+# ROUGES 18.12 : meme ordre que `npm run deploy` (guard -> alte-assets -> wrangler). Le meme dist/ vient de
+# partir au staging : le script retire d'abord ce qu'il y avait repris pour le staging, puis reprend ceux de la prod.
+node scripts/deploy-alte-assets.mjs produktion
 titre "⑤ Publication de la production"
 "${WRANGLER[@]}" deploy
 cat <<FIN

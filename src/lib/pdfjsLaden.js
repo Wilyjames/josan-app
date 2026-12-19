@@ -29,6 +29,15 @@
 //  La version `legacy/` du même paquet porte ses polyfills (core-js) : même
 //  moteur, mêmes appels, elle tourne aussi sur ces appareils.
 // ============================================================
+//
+//  18.12.2026 · COMPAT-IOS (audit QUELLEN, docs/plan-1217/audit/COMPAT-IOS.md) —
+//  `?url` copiait le worker legacy TEL QUEL : il porte un bloc `static {}`
+//  (Safari 16.4) et ne se lisait pas sur iOS 15.0–16.3 ; le « fake worker »
+//  importe le même fichier → lecture des tickets PDF et aperçu tombaient.
+//  `?worker&url` fait passer le worker par le bundler (cible safari14 de
+//  vite.config.js) : même code, mêmes polyfills core-js, plus de `static {}`.
+//  Navigateur récent : même lecture (banc src/__tests__/hf-ios/pdf-worker-ios-1218).
+// ============================================================
 let bereit = null;
 
 /** pdf.js prêt à lire, son worker posé. Un échec ne se garde pas : l'appel
@@ -42,7 +51,7 @@ async function laden() {
   const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
   const G = pdfjs.GlobalWorkerOptions;
   if (G.workerPort || G.workerSrc) return pdfjs;
-  const url = (await import("pdfjs-dist/legacy/build/pdf.worker.min.mjs?url")).default;
+  const url = (await import("pdfjs-dist/legacy/build/pdf.worker.min.mjs?worker&url")).default;
   if (typeof url === "string" && url) {
     G.workerSrc = url;
     return pdfjs;

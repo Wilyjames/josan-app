@@ -19,12 +19,12 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
 export const SCHICHT_CSS = `
-.ps1215 .pli{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--ps-nacht,#08121B);color:var(--tinte,#F2F7FA);font-family:var(--jf,inherit);border-radius:inherit;overflow:hidden}
+.ps1215 .pli{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--ps-nacht,#08121B);color:var(--tinte,#F2F7FA);font-family:var(--jf);border-radius:inherit;overflow:hidden}
 .ps1215 .pli-rumpf{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:.75rem}
 .ps1215 .pli-kopf{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .5rem;margin:0 0 .75rem;padding:.375rem .5rem;border:1px solid var(--ps-rand,#1D3549);border-radius:1rem;background:var(--pl-glas,rgba(7,16,24,.72))}
-.ps1215 .pli-kn{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:.375rem;min-width:2.75rem;min-height:2.75rem;padding:0 .875rem;border:1px solid var(--ps-rand2,#2A4A61);border-radius:999rem;background:var(--ps-kn,#13283A);color:var(--tinte,#F2F7FA);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
+.ps1215 .pli-kn{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:.375rem;min-width:2.75rem;min-height:2.75rem;padding:0 .875rem;border:1px solid var(--ps-rand2,#2A4A61);border-radius:999rem;background:var(--ps-kn,#13283A);color:var(--tinte,#F2F7FA);font:inherit;font-size:var(--fs-lg,0.9375rem);font-weight:600;cursor:pointer}
 .ps1215 .pli-kn:hover{background:var(--ps-kn2,#1A3549);border-color:#3A6280}
-.ps1215 .pli-pfad{display:flex;flex-wrap:wrap;align-items:center;list-style:none;margin:0;padding:0;font-size:.875rem;min-width:0}
+.ps1215 .pli-pfad{display:flex;flex-wrap:wrap;align-items:center;list-style:none;margin:0;padding:0;font-size:var(--fs-lg,0.9375rem);min-width:0}
 .ps1215 .pli-pfad li{display:inline-flex;align-items:center;min-width:0;max-width:100%}
 .ps1215 .pli-pfad li+li::before{content:"›";color:var(--tx-muted,#8FA6B8);padding:0 .25rem}
 .ps1215 .pli-pfad button{min-height:2.75rem;padding:0 .375rem;border:0;border-radius:.5rem;background:transparent;color:var(--akzent-tx,#9FEAFF);font:inherit;cursor:pointer;text-align:left}
@@ -32,7 +32,7 @@ export const SCHICHT_CSS = `
 .ps1215 .pli-pfad span{padding:0 .375rem;color:var(--tx-body,#B9CEDC)}
 .ps1215 .pli-pfad [aria-current]{color:var(--tinte,#F2F7FA);font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ps1215 .pli-stand{margin:0;padding:1rem;border:1px solid var(--ps-rand,#1D3549);border-radius:1rem;background:var(--ps-kn,#13283A);color:var(--tx-body,#B9CEDC);line-height:1.5}
-.ps1215 .pli-einst{font-size:.875rem;letter-spacing:0}
+.ps1215 .pli-einst{font-size:var(--fs-lg,0.9375rem);letter-spacing:0}
 .ps1215 .pli :focus-visible{outline:.125rem solid var(--ps-cyan,#9FEAFF);outline-offset:.125rem}
 @media (max-width:47.5rem){.ps1215 .pli-rumpf{padding:.5rem}}
 @media (prefers-reduced-motion:no-preference){.ps1215 .pli{animation:pli-auf .18s ease-out}}

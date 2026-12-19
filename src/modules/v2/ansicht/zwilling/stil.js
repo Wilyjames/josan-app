@@ -20,4 +20,5 @@ export const V2Z_CSS = `
 .v2z-fragen button:focus-visible{outline:.125rem solid var(--fokus,var(--akzent-tx));outline-offset:.125rem}
 .v2z-zeile{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.5rem 0;border-top:1px solid var(--linie-weich);min-width:0}
 .v2z-zeile>span{min-width:0;overflow-wrap:anywhere}
+.v2e-knopf[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 `;

@@ -32,7 +32,7 @@ describe("① clé AUS = rien", () => {
       if (/\.(jsx?|mjs)$/.test(n.name) && [...readFileSync(p, "utf8").matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+)["']/g)].some((m) => (m[1].startsWith(".") ? resolve(d, m[1]) : m[1]).includes("/v2/ansicht/ergebnis"))) treffer.push(p);   // un import (statique ou dynamique, relatif résolu) qui mène dans ergebnis/ ; lire la feuille (design.klassen lit ergebnis/stil.js) n'est pas importer
     } };
     lauf(src);
-    expect(treffer).toEqual([]);
+    expect(treffer.map((p) => p.slice(src.length + 1)).sort()).toEqual(["modules/v2/ansicht/zwilling/V2Zwilling.jsx"]);   // HÔTE NOMMÉ, le seul (classement, pas affaiblissement) : V2Zwilling.jsx (fenêtre P, lot D suite) pose le lien « Ergebniskontrolle » de la Steuerung, rendu seulement sous concept:v2_zwilling_suite_1218 (V2Zwilling.jsx:100) ; tout autre importeur reste rouge
   });
 });
 

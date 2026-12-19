@@ -3,6 +3,8 @@
 **Clé** : `read_from["concept:v2_audit_zwilling_1218"] = "an"` — AUS par défaut (absente). Lue seulement côté écran par
 `src/modules/v2/ansicht/zwilling/schalter.js` (`v2AuditZwillingAn`). Aucune migration, aucune lecture serveur de plus.
 
+**Profil** : wer die V2-Einstiege „Szenarien“ und „Büro“ sieht — keine neue Sichtbarkeit (`src/modules/v2/ansicht/zwilling/schalter.js`).
+
 **Audit** : `docs/plan-1217/audit/AUDIT-09-10.md`.
 
 **Rückweg** : clé absente ou ≠ "an" → l'entrée Szenarien et Büro rendent exactement la même chose qu'avant (banc à l'octet,

@@ -21,11 +21,11 @@ export const DESIGN_CSS = [
   `${T}{position:relative;padding:0;overflow:hidden;border-radius:1.25rem;isolation:isolate}`,
   // les deux onglets flottent sur la ville, en verre fin
   `${T}>.seg2{position:absolute;z-index:8;top:.75rem;left:.75rem;margin:0!important;padding:.1875rem;gap:.125rem;border-radius:999rem;background:rgba(7,16,24,.7);box-shadow:inset 0 0 0 1px rgba(159,234,255,.16),0 .75rem 2rem rgba(2,6,10,.5);backdrop-filter:blur(1rem) saturate(1.35);-webkit-backdrop-filter:blur(1rem) saturate(1.35)}`,
-  `${T}>.seg2 button{min-height:2.75rem;padding:0 1.125rem;border-radius:999rem;font-size:.8125rem;font-weight:650;letter-spacing:.005em}`,
+  `${T}>.seg2 button{min-height:2.75rem;padding:0 1.125rem;border-radius:999rem;font-size:var(--fs-md,0.8125rem);font-weight:650;letter-spacing:.005em}`,
   `${T}>.seg2 button:not(.on){background:transparent}`,
   // ce qui suit la ville dans la porte (Steuerpult, couche V2) garde sa marge
   `${T}>:not(.seg2):not(.ps1215-platz){margin:.75rem}`,
-  `@media (max-width:30rem){${T}{padding:0;border-radius:1rem}${T}>.seg2{top:.5rem;left:.5rem}${T}>.seg2 button{padding:0 .75rem;font-size:.6875rem}}`,
+  `@media (max-width:30rem){${T}{padding:0;border-radius:1rem}${T}>.seg2{top:.5rem;left:.5rem}${T}>.seg2 button{padding:0 .75rem;font-size:var(--fs-xs,0.6875rem)}}`,
 ].join("\n");
 
 /** Clé AN : pose la feuille de la porte (une fois) et rend true ; clé AUS : ne touche à rien et rend false. */

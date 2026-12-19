@@ -2,6 +2,8 @@
 
 **Clé** : `read_from["concept:v2_audit_terrain_1218"] = "an"` — AUS par défaut. Lue par le client seulement (`src/modules/v2/propagation/audit1218.js`).
 
+**Profil** : kein eigener Bildschirm — Motor (`src/modules/v2/propagation/audit1218.js`); sichtbar nur über die V2-Bildschirme, die Dossiers und Signale zeigen (Geschäftsführung und Administrator).
+
 **Rückweg** : clé ≠ "an" → `dossiersBilden` rend exactement les champs d'hier (banc : mêmes objets, même avec les nouveaux arguments) ;
 `v2Signale` ignore l'argument `fakten`. Aucun serveur, aucune écriture, aucune paie.
 

@@ -23,7 +23,7 @@ async function buendeln(quelle) {
     return await einSkript((zusatz) => rolldown({   // LOT 3c : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
-      plugins: [...zusatz, dynStatisch(), { name: "leer", resolveId(id) { return /\?url$/.test(id) ? "\0leer-url" : null; }, load(id) { return id === "\0leer-url" || /\.css$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],
+      plugins: [...zusatz, dynStatisch(), { name: "leer", resolveId(id) { return /[?&]url(&|$)/.test(id) ? "\0leer-url" : null; }, load(id) { return id === "\0leer-url" || /\.css$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],
       logLevel: "silent",
     }));
   } finally { rmSync(dir, { recursive: true, force: true }); }

@@ -26,7 +26,7 @@ import { Krise1640 } from "../krise/Krise1640.jsx";
 import { KriseBelastung } from "../krise/KriseBelastung.jsx";
 import { V2K_CSS } from "../krise/stil.js";
 import { plaeneRechnen, PREISQUELLE } from "../krise/uebung.js";
-import { kriseFinitionAn, geldErlaubt, bildFuerProfil, betragVerborgen, NICHT_FREIGEGEBEN, GELD_HINWEIS } from "./kriseFinition.js";
+import { bildFuerProfil, betragVerborgen, NICHT_FREIGEGEBEN, GELD_HINWEIS } from "./kriseFinition.js";
 import { Krise1640OhneGeld } from "./kriseFinition.jsx";
 import { V2ErgebnisTor } from "../ergebnis/ergebnisHost.jsx";
 import { v2ErgebnisAn, ERGEBNIS_ANKER } from "../ergebnis/schalter.js";
@@ -92,7 +92,7 @@ function SteuerungInhalt({ tabs, zuTab, onGehZu }) {
               : <p className="v2e-leise">{tt("Kein Reiter dafür eingeschaltet.")}</p>}
             {w.link ? (() => { const l = linkVon(w); return <div className="v2e-reihe">{l.verfuegbar
               ? <button type="button" className="v2e-knopf" data-klein="" data-ziel-anker={l.anker} data-geste="v2-steuerung-ergebnis" aria-expanded={ergebnis} onClick={() => setErgebnis(!ergebnis)}>{tt(l.label)}</button>
-              : <button type="button" className="v2e-knopf" data-klein="" data-ziel-anker={l.anker} disabled={!l.verfuegbar}>{tt(l.label)}</button>}{l.verfuegbar ? null : <span className="v2e-leise" data-nicht-verfuegbar="">{tt("noch nicht verfügbar")}</span>}</div>; })() : null}
+              : <span className="v2e-knopf" data-klein="" data-ziel-anker={l.anker} aria-disabled="true">{tt(l.label)}</span>}{l.verfuegbar ? null : <span className="v2e-leise" data-nicht-verfuegbar="">{tt("noch nicht verfügbar")}</span>}</div>; })() : null}
             {w.hinweis ? <p className="v2e-leise">{tt(w.hinweis)}</p> : null}
           </div>
         ))}
@@ -267,7 +267,7 @@ function Antwort({ f, zuTab, hier }) {
   if (f.id === "neu") return <NeueBaustelle />;
   if (f.art === "krise-teil") {
     if (!kriseVollAn()) return <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>;
-    return f.id === "belastung" ? <><style>{V2K_CSS}</style><KriseBelastung /></> : kriseFinitionAn() && !geldErlaubt() ? <Krise1640OhneGeld /> : <Krise1640 />;
+    return f.id === "belastung" ? <><style>{V2K_CSS}</style><KriseBelastung /></> : betragVerborgen() ? <Krise1640OhneGeld /> : <Krise1640 />;   /* RECETTE 19.12 (b) */
   }
   if (f.id === "ziel" && f.art === "hier") return <ZielSuchen />;
   return <div className="v2e-karte" data-offen={f.id}><p className="v2e-leise">{tt(OFFEN_SATZ)}</p><p className="v2e-id">{f.kern}</p></div>;

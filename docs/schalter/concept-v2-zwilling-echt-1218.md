@@ -5,7 +5,7 @@
   (`concept:v2_ecran_szenarien_1218`) ;
 - côté serveur par `public.v2_zwilling_echt_an()` (migration `20261218510000_v2_buero_offen.sql`) : AUS → la lecture rend 55000.
 
-**Profil** : Büro = bureau seulement (`zwilling_buero_garde`, 42501 sinon) ; les noms des comptes sont visibles par tout profil du bureau.
+**Profil** : nur Büro-Profile (`zwilling_buero_garde`, sonst 42501); die Kontonamen sieht jedes Büro-Profil.
 
 **Rückweg** : clé absente ou ≠ "an" → les deux questions disent « Eingabe noch nicht angeschlossen », comme avant (banc à l'octet) ;
 le serveur ne lit rien. Inverse SQL : `supabase/rollback/20261218510000_v2_buero_offen_inverse.sql` (retire les deux fonctions).
