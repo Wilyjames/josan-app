@@ -60,8 +60,17 @@ import { elementSaeubern, istUebung, verbotenSetzen, nameSaeubern, LOHN_SATZ_EIN
 import { REGEL_ANKER } from "../../zwillingRegler/anker.js";
 
 // garde à la lecture : le relevé passe une seconde fois par le nettoyage (aucun chiffre de la maquette, jamais)
-verbotenSetzen(RELEVE_ROH.verboten || []);   // les 75 motifs « maquette ≠ prod » de H1 (audit/verboten-1215.json)
-const RELEVE = { ...RELEVE_ROH, elemente: Object.fromEntries(Object.entries(RELEVE_ROH.elemente).map(([k, v]) => [k, v && !v.nurRegister ? elementSaeubern(v) : v])) };
+// perf:planspiel_saeubern_spaet_1219 : le nettoyage ne tourne plus à l'import mais À LA PREMIÈRE LECTURE de RELEVE.elemente
+// (résultat identique, mot pour mot) ; l'hôte l'appelle tout de suite (clé AUS = l'ordre d'hier) ou après le premier rendu (AN).
+let ELEMENTE = null;
+export function ficheVorwaermen() {
+  if (!ELEMENTE) {
+    verbotenSetzen(RELEVE_ROH.verboten || []);   // les 75 motifs « maquette ≠ prod » de H1 (audit/verboten-1215.json)
+    ELEMENTE = Object.fromEntries(Object.entries(RELEVE_ROH.elemente).map(([k, v]) => [k, v && !v.nurRegister ? elementSaeubern(v) : v]));
+  }
+  return true;
+}
+const RELEVE = { ...RELEVE_ROH, get elemente() { ficheVorwaermen(); return ELEMENTE; } };
 export const NICHT_GEMESSEN = "nicht gemessen";
 export const NICHT_GELESEN = "nicht gelesen";
 export const REITER = Object.freeze([
@@ -402,7 +411,7 @@ function elementFiche(Q, id, nicht, viewer = null, ohne = false) {
 }
 
 /** Toutes les ids d'éléments que la fiche connaît (relevé de la maquette V23 ∪ registre element-motor). */
-export const ELEMENT_IDS = Object.freeze(Object.keys(RELEVE.elemente));
+export const ELEMENT_IDS = Object.freeze(Object.keys(RELEVE_ROH.elemente));   // mêmes clés que le relevé nettoyé (le nettoyage ne touche pas aux clés)
 
 export function lesenFiche(quellen, { profil = null, heute = null, element = null, ohneMaquette: ohne = false } = {}) {
   const Q = quellenVon(quellen), nicht = [];

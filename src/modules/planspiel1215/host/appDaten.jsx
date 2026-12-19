@@ -20,6 +20,7 @@ import { zustandStand } from "../../zwillingZustand/zustand.js";
 import { createRoot } from "react-dom/client";
 import Einstellen from "./einstellen/Einstellen.jsx"; import { o5Erhalten, o5Gemerkt } from "./einstellen/erhalten1219.js";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
 import { innenMotorAn, innenQuellen, innenStammdatenLesen } from "./innen.js"; import { innenMotorBauen } from "./innenMotor.jsx"; import { listeAn } from "../liste/tor.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // INTÉRIEURS 1218 (AUS : rien) · H6 LISTE 1218 : la clé de la couche Liste
+import { ficheSaeubernPlanen } from "./saeubernSpaet1219.js";
 import { zeitAn } from "./zeit.js";   // ZEIT 1218 (AUS : rien n'est chargé ; l'hôte du Zeitregler arrive par import(), host/zeitHost.jsx)
 import { seitBlickAn } from "../seit/schalter.js";   // E3 1218 « Seit deinem letzten Blick » (AUS : rien n'est chargé ; host/seitHost.jsx arrive par import())
 // les vues des intérieurs (PLANSPIEL-2 / PLANSPIEL-3) : un morceau à part, chargé à la première ouverture d'un intérieur
@@ -79,7 +80,8 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   // O7 : un chunk à part (fiche.js + son relevé, ≈ 140 ko gz), attendu à l'ouverture de l'onglet. KORREKTUR 16.12 (lot 3) : le
   // chargement « à la demande » du lot 1 est retiré — tant que la fiche n'était pas là, la ville retombait sur le nom de la
   // maquette (« Sakra vor Ort », « Übungswelt » : banc planspiel-1215-sicherheit rouge). La fiche est là avant le premier clic.
-  let lesenFiche = null; try { ({ lesenFiche } = await import("../lesen/fiche.js")); } catch { lesenFiche = null; }
+  let lesenFiche = null, ficheVorwaermen = null; try { ({ lesenFiche, ficheVorwaermen } = await import("../lesen/fiche.js")); } catch { lesenFiche = null; }
+  ficheSaeubernPlanen(ficheVorwaermen);   // perf:planspiel_saeubern_spaet_1219 : AUS = tout de suite (hier) · AN = après le premier rendu
   app.fiche = ficheLeser(lesenFiche, q, { profil, heute });
   app.rechte = rechte;
   // FIDÉLITÉ 16.12 : la relecture des dossiers en cours (la même lecture, ablaufRepository.liste) toutes les 60 s, seulement
