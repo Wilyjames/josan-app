@@ -1070,3 +1070,4 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:58 | c2 I150m | reprise/c2-seul-lage-10-2-1219 @ cef3340386 | §10.2 banc périmé corrigé ; BESOIN C1 allumer fix:lage_voll_c1_1219 en prod |
 | 08:59 | c2 I146f | reprise/c2-seul-rouges-droits-1219 @ 92b939dfd7 | rechte-matrix périmé (porte non affaiblie), rollen-recht corrigé, katalog1217 à régénérer ; BESOIN C1 patch + générateur |
 | 08:59 | c2 I148m | reprise/c2-seul-tafel-a06-1219 @ ef91d0caab | tafel-a06-6 banc périmé (9f027c75d4) |
+| 09:00 | c2 I161g | reprise/c2-seul-i161g-1219c @ f398f31d08 | MZ droits non lus + en-tête (A') ; conflit fichenIndex seul ; BESOIN C1 2 patchs |
