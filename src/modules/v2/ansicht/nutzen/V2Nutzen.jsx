@@ -20,6 +20,7 @@ import { v2MessenAn, V2_MESSEN } from "../../messen/schalter.js";
 import { nutzenVoll } from "../../messen/nutzenVoll.js";
 import { ausgangPruefen } from "../../messen/ausgang.js";
 import { niveau4Bild, NIVEAU4_SCHALTER } from "../../autonomie/niveau4.js";
+import { messenEchtDazu } from "../../messen/echt/MessenEcht.jsx";
 
 const NG = new Set(["nicht gemessen", "nicht gelesen", "nicht geprüft"]);
 const wert = (v) => (typeof v === "number" ? <b>{v}</b> : <span className="v2e-ng">{tt(v == null ? "nicht gelesen" : String(v))}</span>);
@@ -119,5 +120,5 @@ export function V2Nutzen({ ich = undefined, ...p } = {}) {
 /** Le relais de l'hôte : clé AUS ou autre profil → `el` LUI-MÊME (même objet) ; AN + chefin/master → l'écran dessous. */
 export function nutzenDazu(el, ich = undefined) {
   if (!ecranNutzenAn() || !darfNutzenSehen(ich)) return el;
-  return <>{el}<NutzenAnsicht /></>;
+  return <>{el}{messenEchtDazu(<NutzenAnsicht />)}</>;   /* K-MESSEN-ECHT : concept:v2_messen_echt_1219 (AUS : le même élément) */
 }
