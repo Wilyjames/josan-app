@@ -65,8 +65,15 @@ export async function zentraleLesen(ref, { profil = null, heute = null, roh, sch
  * E5 : le calcul de la semaine que l'app a déjà fait (lauf sur l'état du relais), puis le lecteur pur. `stand` = appStand,
  * `laufen` = lauf, `lesen` = lesenQuartiere ; `quellen` = les sources des intérieurs (mitarbeiter, baustellen : [{ id, name }]).
  */
-export async function quartiereLesen(ref, { profil = null, heute = null, rechte = null, quellen = null, stand, laufen, lesen } = {}) {
-  let l = null; try { const s = stand(); l = s ? laufen(s, { heute: heute || "" }) : null; } catch { l = null; }
+export async function quartiereLesen(ref, { profil = null, heute = null, rechte = null, quellen = null, stand, laufen, lesen, woche = null, montag = null } = {}) {
+  // ZEIT 1218 (H5 : un seul curseur de KW) : `woche` = le lundi de la semaine de la ville ; le calcul V2 de CETTE semaine si le
+  // relais l'a lue (`montag` = echt.js#montagVon), sinon rien (« Daten fehlen ») — jamais une autre semaine à sa place
+  let l = null;
+  try {
+    let s = stand();
+    if (s && woche) { const w = Array.isArray(s.weeks) && typeof montag === "function" ? s.weeks.find((x) => montag(x) === woche) : null; s = w ? { ...s, week: w } : null; }
+    l = s ? laufen(s, { heute: heute || "" }) : null;   // `heute` ne choisit la semaine que si le relais n'en a pas (echt.js#wocheWaehlen)
+  } catch { l = null; }
   const q = { lauf: l, mitarbeiter: quellen && Array.isArray(quellen.mitarbeiter) ? quellen.mitarbeiter : null, baustellen: quellen && Array.isArray(quellen.baustellen) ? quellen.baustellen : null };
   let modell = null; try { modell = lesen(q, { profil, heute, rechte, selbst: null }); } catch { modell = null; }
   if (!modell || typeof modell !== "object") return { art: "fehler", domaene: "quartiere" };

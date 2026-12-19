@@ -1,5 +1,7 @@
 # concept:v2_modell_1218 — V2 · le modèle complété (Lot F de LISTE-RESTE §3.F ; plan 1217, fenêtre V2)
 
+**Profil** : kein Bildschirm — was später daraus gezeigt wird, läuft über den Rechtefilter der V2 (`src/modules/v2/anschluss/sicht.js`).
+
 **Clé** : `read_from["concept:v2_modell_1218"] = "an"` — AUS par défaut. Lue par `src/modules/v2/modell/schalter.js` (`v2ModellAn`).
 Les moteurs de `src/modules/v2/modell/` sont PURS et ne lisent aucune clé. La clé est lue à UN endroit :
 `src/modules/v2/anschluss/echt.js` (`lauf`) ; AN → il pose `welt.modell` (`modellLesung`) et `szenario/gesamt.js` appelle
@@ -10,8 +12,6 @@ Les moteurs de `src/modules/v2/modell/` sont PURS et ne lisent aucune clé. La c
 n'existent pas : clé AN sans eux → domaine `projekt` « zu bestätigen » partout → plus aucune Schicht « bereit » (ordre COORD 18:36).
 
 **Rückweg** : clé absente ou ≠ "an" → les formes du kern (`kern/vertrag.js`, non modifié) seules, comme avant.
-
-**Profil** : kein Bildschirm — was später daraus gezeigt wird, läuft über den Rechtefilter der V2 (`src/modules/v2/anschluss/sicht.js`).
 
 ## F1 — la demande, le chantier, la version du besoin (`modell/auftrag.js`)
 Concept 2 (question 1), 5.1, 7.6, 7.7, 15 ; étude V2·1 E1-041, 163, 164, 276 ; étude V2·2 E2-298.

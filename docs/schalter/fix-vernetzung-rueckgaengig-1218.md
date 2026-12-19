@@ -28,3 +28,5 @@ alors que son retour avait écrit.
 
 **Retour** : clé AUS ; inverse `supabase/rollback/20261218581000_vernetzung_rueckgaengig_reservieren_inverse.sql` (un
 ordre resté « rueckgaengig_laeuft » redevient « ausgefuehrt »).
+
+**A44 (19.12, scan 403 du compte 2 258c99bea4)** : sous la clé AN, un compte connu sans profil de bureau (session Mitarbeiter, profils hors de `public.zwilling_buero_profile()`) n'appelle ni `zwilling_auftrag_rueckgaengig_reservieren` ni `_abschliessen` (même règle que `zwilling_regler_garde`, comme le frère `zwilling_auftrag_rueckgaengig`) ; un 42501 du serveur donne le même résultat. Écran : « Nur für das Büro — mit diesem Konto ist Rückgängig nicht möglich. » (`src/lib/zweiTabs1218/rueckRecht.js`). Banc : `src/__tests__/zwei-tabs-c1/rueck-recht-a44.test.js`.

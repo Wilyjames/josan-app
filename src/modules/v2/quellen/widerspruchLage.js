@@ -1,0 +1,56 @@
+// ============================================================
+//  QUELLEN · 19.12.2026 — A42 : le détecteur A20 (zeit/widerspruch.js) BRANCHÉ dans la Lage, clé fix:quellen_widerspruch_1219 (AUS).
+//  Le fait comparé : « telle personne, tel jour ». Deux sources DÉJÀ CHARGÉES par l'app (appStand, aucune requête) :
+//   · le Wochenplan (`weeks`, lu par personal/lesen/wocheLesen.js#schichtenAusWochen, sans paie) : « eingeteilt » ;
+//   · les Abwesenheiten (`antraege`, juge sans paie anschluss/juges#abwesendAm : seulement « abwesend », JAMAIS le motif).
+//  Chacune avec son heure de lecture (appStand.js#appStandZeiten : le moment où le relais a reçu la référence).
+//  Si les deux disent le contraire → un constat : les DEUX sources, leur valeur, leur heure ; la conclusion « Schicht
+//  besetzt » passe en « ausgesetzt » (audit13#schluesseNachQuellen, la règle 13.3 — pas une copie).
+//  Droits (anschluss/sicht.js, lecteur L) : sans `darf.plan`, rien (pas de Lage) ; sans `darf.antraege`, les Abwesenheiten
+//  sont une source PROTÉGÉE : jamais comparées, jamais nommées (aucun constat). Les noms : le bureau (darf.plan) les voit.
+//  Fenêtre : aujourd'hui (Berlin) et les 13 jours suivants. Au plus MAX constats, puis « + n weitere ».
+//  PUR : aucune horloge (`jetzt` passé), aucun réseau, aucune écriture.
+// ============================================================
+import { schalterAn } from "../../../lib/schalterKarte.js";
+import { schichtenAusWochen } from "../personal/lesen/wocheLesen.js";
+import { abwesendAm } from "../anschluss/juges/index.js";
+import { widersprueche, mitWiderspruch, QUELLEN_WIDERSPRUCH_SCHLUESSEL } from "../zeit/widerspruch.js";
+import { schluesseNachQuellen } from "../zeit/audit13.js";
+import { berlinTeile, plusTage } from "../kern/index.js";
+
+export const MAX = 5;
+const txt = (v) => (v == null ? "" : String(v)).trim();
+const tagText = (iso) => { const [j, m, d] = String(iso).split("-"); return `${d}.${m}.${j}`; };
+const sicher = (f) => { try { return f(QUELLEN_WIDERSPRUCH_SCHLUESSEL) === true; } catch { return false; } };
+
+/**
+ * @param o { stand: appStand() ({ weeks, antraege, … }), zeiten: appStandZeiten() ({ weeks, antraege } minutes), leser: L (sicht.js),
+ *            jetzt: minute epoch, an: lecteur de clés }
+ * @returns null (AUS, pas de Lage, rien lu) | { befunde: [{ gegenstand, a, b, text, schluss }], weitere: n }
+ */
+export function lageWidersprueche({ stand = null, zeiten = {}, leser = null, jetzt = null, an = schalterAn } = {}) {
+  if (!sicher(an) || !stand || typeof stand !== "object" || !leser || !leser.darf || !leser.darf.plan || !Number.isInteger(jetzt)) return null;
+  if (!Array.isArray(stand.weeks)) return null;
+  const heute = berlinTeile(jetzt).tag, bis = plusTage(heute, 13);
+  const z = zeiten && typeof zeiten === "object" ? zeiten : {};
+  const abwesenheitErlaubt = !!leser.darf.antraege;
+  const lesungen = [], schicht = new Map();
+  for (const s of schichtenAusWochen(stand.weeks)) {
+    if (!s || s.storniert || s.datum < heute || s.datum > bis) continue;
+    for (const p of s.personen || []) {
+      const gegenstand = `${txt(p.name) || "Mitarbeiter"} · ${tagText(s.datum)}`;
+      lesungen.push({ gegenstand, quelle: "Wochenplan", wert: "eingeteilt", gelesenAm: z.weeks });
+      if (!schicht.has(gegenstand)) schicht.set(gegenstand, `${txt(s.baustelle) || "—"} · ${tagText(s.datum)}`);
+      if (abwesenheitErlaubt && abwesendAm({ id: txt(p.maId), name: txt(p.name) }, stand.antraege, s.datum) === true) {
+        lesungen.push({ gegenstand, quelle: "Abwesenheiten", wert: "abwesend", gelesenAm: z.antraege });
+      }
+    }
+  }
+  const alle = widersprueche(lesungen, { readFrom: { [QUELLEN_WIDERSPRUCH_SCHLUESSEL]: "an" }, jetzt });
+  const befunde = alle.slice(0, MAX).map((b) => {
+    const quellen = mitWiderspruch([{ name: "Wochenplan", gelesen: true }, { name: "Abwesenheiten", gelesen: true }], [b]);
+    const [r] = schluesseNachQuellen([{ id: b.gegenstand, text: `Schicht ${schicht.get(b.gegenstand) || "—"} besetzt`, braucht: [{ quelle: "Wochenplan", fest: true }, { quelle: "Abwesenheiten" }] }], quellen, jetzt);
+    return { ...b, schluss: { folge: r.folge, text: r.text } };
+  });
+  return { befunde, weitere: Math.max(0, alle.length - befunde.length) };
+}

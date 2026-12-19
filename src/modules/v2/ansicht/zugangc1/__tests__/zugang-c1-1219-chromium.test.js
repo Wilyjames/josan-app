@@ -17,10 +17,10 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import path from "node:path";
 import process from "node:process";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import { BREITEN, seite, pruefen, tastatur } from "../../__tests__/_c2-maquette-gemeinsam.js";
 import { zugangPruefen } from "../../__tests__/_c2-zugang-gemeinsam.js";
-import { chromiumOeffnen } from "../../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+import { chromiumOeffnen, einSkript } from "../../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
 
 // Assemblage comme le banc Warum 1218 : le pont de la vernetzung (import() de pontHoerer.js) est remplacé par un module vide.
 async function buendeln(quelle) {
@@ -28,16 +28,21 @@ async function buendeln(quelle) {
   const dir = mkdtempSync(path.join(process.cwd(), "node_modules", ".zc1-1219-"));
   const eingang = path.join(dir, "eingang.jsx");
   writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
+  // RACCORD (19.12, COORD) : même assemblage que ROUGES c49d7898c5 — einSkript (sonde ESM, puis import() rendus statiques
+  // pour les seuls modules restés à part) au lieu d'un morceau unique `inlineDynamicImports`, qui sur la pose n appelait
+  // init_logic avant sa définition (window.__zeigen jamais posé). Le pont reste hors scène (module vide ci-dessous).
+  // Un .json importé (src/lib/fix403.js → fix403-gardes.json, pose n) devient un module JS ordinaire : sans cela, rolldown en un
+  // morceau range les init eager de l'importeur à la place du JSON, avant init_logic (kraftstoff) — même erreur. L'app n'est pas touchée.
+  const leer = { name: "leer", load(id) { if (/\.json$/.test(id) && !id.startsWith("\0")) return { code: `export default ${readFileSync(id, "utf8")};`, moduleType: "js" };
+    return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+    resolveId: (src, von) => (/\?(url|raw|worker|inline)$/.test(src) || (src === "./pont.js" && /pontHoerer\.js$/.test(String(von || "").split("\\").join("/"))) ? "\0leer:" + src : null) };
   try {
-    const b = await rolldown({
+    return await einSkript((extra) => rolldown({
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
-      plugins: [{ name: "leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
-        resolveId: (src, von) => (/\?(url|raw|worker|inline)$/.test(src) || (src === "./pont.js" && /pontHoerer\.js$/.test(String(von || ""))) ? "\0leer:" + src : null) }],
+      plugins: [leer, ...extra],
       logLevel: "silent",
-    });
-    const { output } = await b.generate({ format: "iife", codeSplitting: false, inlineDynamicImports: true });
-    return output[0].code;
+    }));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
@@ -147,14 +152,15 @@ describe("C2-ZUGANG-C1 · accessibilité des écrans V2 du compte 1 (pose m)", (
       expect([...new Set(befund)].filter(NUR_04), titel).toEqual([]);
     }, 240000);
   }
-  it("clé AUS · Lage voll 390 : aucune feuille ajoutée, la liste garde son style d'avant, les cibles restent à 2.5rem", async (ctx) => {
+  // RACCORD (19.12) : la liste est lue par son style CALCULÉ (en ligne sur pose m, dans stil.js depuis C2-ZUGANG F12 d5ad28b54b
+  // fusionné sans clé dans la pose n) ; la taille des cibles n'est plus jugée ici : F12 la porte sans clé, hors de ce lot.
+  it("clé AUS · Lage voll 390 : aucune feuille ajoutée, la liste garde son rendu d'avant", async (ctx) => {
     if (!c.browser) return ctx.skip(c.grund);
     const page = await seite({ browser: c.browser, skript }, { breite: 390, dunkel: false });
     await zeigen(page, "lageVoll", '[data-anker="v2.lage.voll"]', [], false);
     expect(await page.locator("style[data-zugang-c1]").count()).toBe(0);
-    expect(await page.locator("ol.v2l-kette").getAttribute("style")).toBe("list-style: none; margin: 0px; padding: 0px;");
-    const z = await zugangPruefen(page, '[data-anker="v2.lage.voll"]', { breite: 390 });
-    expect(z.some((x) => /^cible < 2\.75rem \(\d+×40\) : button\[geste\] « Festgestellt »$/.test(x))).toBe(true);
+    expect(await page.locator("ol.v2l-kette").evaluate((o) => { const s = getComputedStyle(o); return [s.listStyleType, s.marginTop, s.marginLeft, s.paddingTop, s.paddingLeft].join(" "); }))
+      .toBe("none 0px 0px 0px 0px");
     expect(page.anfragen).toEqual([]); expect(page.fehler).toEqual([]);
     await page.context().close();
   }, 120000);

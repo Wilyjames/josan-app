@@ -20,7 +20,8 @@ import { AUFTRAG_PORTEN, jaSagen, neinSagen, rueckgaengigMachen } from "../../..
 import { dossierLesen, messungAn, messungenLesen, messungErfassen } from "../../dossier/speicher.js";
 import { v2AusfuehrungAn, audit19An } from "./schalter.js";
 import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dreiFragen } from "./stand.js";
-import { INZWISCHEN_GEAENDERT } from "../../../../lib/zweiTabs1218/schalter.js";   // RACCORD C1 §2
+import { INZWISCHEN_GEAENDERT } from "../../../../lib/zweiTabs1218/schalter.js"; import { NUR_BUERO } from "../../../../lib/zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2
+import { V2Zweiter } from "../zweiter/V2Zweiter.jsx"; import { zweiterSichtbar } from "../zweiter/zweiterStand.js";   // A32 (audit DOSSIER K1) : clé v2audit:k1_zweiter_1218, AUS : null
 
 /** G3 : les quatre champs d'une mesure (zeit/vertraege.js pruefeMessung + la source). */
 const MESS_FELDER = Object.freeze([["ergebnis", "Ergebnis"], ["population", "Wer oder was (Population)"], ["referenzzeit", "Zeitraum"], ["quelle", "Quelle"]]);
@@ -53,9 +54,12 @@ export const ECHTE_DIENSTE = Object.freeze({
   auftragLesen: async (id) => { const l = await AUFTRAG_PORTEN.lesen({ p_status: ["ausgefuehrt"] }); return Array.isArray(l) ? l.find((x) => x && x.id === id) || null : null; },
 });
 
-/** Le branchement de l'hôte : rien quand la clé est AUS. */
+/** Le branchement de l'hôte : rien quand la clé est AUS. A32 : la carte « Zweite Verantwortung » (zweiter/V2Zweiter.jsx,
+ *  clé v2audit:k1_zweiter_1218 + concept:v2_dossier_1218, droit ansicht.entscheidungen) suit ; AUS → exactement l'élément d'hier. */
 export function ausfuehrungDazu(karte = undefined) {
-  return v2AusfuehrungAn(karte) ? <V2Ausfuehrung /> : null;
+  const a = v2AusfuehrungAn(karte) ? <V2Ausfuehrung /> : null;
+  const z = zweiterSichtbar({ karte }) ? <V2Zweiter rpc={ECHTE_DIENSTE.rpc} karte={karte} /> : null;
+  return z ? <>{a}{z}</> : a;
 }
 
 export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adresse = typeof window !== "undefined" && window.location ? window.location.search : "" }) {
@@ -84,7 +88,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
   useEffect(() => { lesen(); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const tun = async (f, gut) => {
     setLaeuft(true);
-    try { const r = await f(); setMeldung(r && r.lief ? { fehler: false, text: gut } : { fehler: true, text: r && r.grund === "vergeben" ? INZWISCHEN_GEAENDERT : "Nicht ausgeführt — bitte erneut versuchen." }); setFrage(null); await lesen(); }   // RACCORD C1 §2 : « vergeben » n'existe que clé fix:vernetzung_rueckgaengig_1218 AN
+    try { const r = await f(); setMeldung(r && r.lief ? { fehler: false, text: gut } : { fehler: true, text: r && r.grund === "vergeben" ? INZWISCHEN_GEAENDERT : r && r.grund === "kein_recht" ? NUR_BUERO : "Nicht ausgeführt — bitte erneut versuchen." }); setFrage(null); await lesen(); }   // RACCORD C1 §2 : « vergeben » n'existe que clé fix:vernetzung_rueckgaengig_1218 AN
     finally { setLaeuft(false); }
   };
   const zurueck = async (d) => {
