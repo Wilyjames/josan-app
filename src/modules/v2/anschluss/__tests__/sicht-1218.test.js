@@ -27,6 +27,11 @@ import { EchtWochenplan, EchtDossier, EchtVergleich, EchtKrise } from "../EchtAn
 
 const ANSCHLUSS = resolve(__dirname, "..");
 const SRC = resolve(__dirname, "../../../..");
+// PAIE (COORD 08:00Z, aveu RACCORD) : tout parcours écarte la paie par son NOM AVANT toute lecture. PAIE_NAME = celle de C
+// (docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs, concordance vérifiée plus bas) ; migrations : tout nom contenant « lohn ».
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
+const istPaie = (p) => PAIE_NAME.test(`src/${p.slice(SRC.length + 1).split("\\").join("/")}`);
+const istPaieMigration = (f) => /lohn/i.test(f);
 const HEUTE = "2026-12-16";
 const STAND = echtStand();
 const NAMEN = STAND.sd.mitarbeiter.flatMap((m) => [m.name, m.kuerzel]);
@@ -72,7 +77,7 @@ describe("① la règle est celle du Verlauf, sur des lecteurs sans paie", () =>
     for (const p of kopie) expect(paare).toContain(p);
     for (const d of Object.keys(VERLAUF_RECHT)) expect(kopie.filter((p) => p.startsWith(`${d}|`)).sort()).toEqual([...new Set(paare.filter((p) => p.startsWith(`${d}|`)))].sort());
     // seule cette migration écrit la table
-    const schreiber = readdirSync(resolve(SRC, "../supabase/migrations")).filter((f) => /insert into public\.verlauf_domaene_recht/i.test(readFileSync(resolve(SRC, "../supabase/migrations", f), "utf8")));
+    const schreiber = readdirSync(resolve(SRC, "../supabase/migrations")).filter((f) => !istPaieMigration(f)).filter((f) => /insert into public\.verlauf_domaene_recht/i.test(readFileSync(resolve(SRC, "../supabase/migrations", f), "utf8")));
     expect(schreiber).toEqual(["20261029180400_r35_verlauf_je_domaene.sql"]);
   });
   it("sicht.js ne tire ni la paie ni un écran : deux feuilles de lib (acteur, table des droits)", () => {
@@ -181,7 +186,7 @@ describe("③ Meine Signale et le texte", () => {
 });
 
 describe("④ une seule porte : nul ne lit le calcul sans le filtre", () => {
-  const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (statSync(p).isDirectory()) return n === "__tests__" || n === "node_modules" ? [] : dateien(p); return /\.(m?js|jsx)$/.test(n) ? [p] : []; });
+  const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (statSync(p).isDirectory()) return n === "__tests__" || n === "node_modules" ? [] : dateien(p); return /\.(m?js|jsx)$/.test(n) && !istPaie(p) ? [p] : []; });   // PAIE : écartée par le NOM, jamais lue
   const alle = dateien(SRC);
   it("les lecteurs de echt.js / lage.js sont la liste LAUF_LESER (anschluss), aucun autre", () => {
     const leser = alle.filter((p) => /from\s+"[^"]*(anschluss\/|\.\/)(echt|lage)\.js"/.test(readFileSync(p, "utf8")) && p.startsWith(ANSCHLUSS));
@@ -218,5 +223,19 @@ describe("⑤ à l'écran (clé AN) : le même filtre, rendu", () => {
       expect(plan).not.toContain(KEIN_RECHT);
       expect(plan).toContain("data-tabelle=\"wochenplan-v2-echt\"");
     } finally { schalterLeserSetzen(null); _appStandLeeren(); }
+  });
+});
+
+describe("PAIE (COORD 08:00Z) : les deux parcours de ce banc n'ouvrent aucun fichier de paie", () => {
+  it("PAIE_NAME = celle de C (concordance) ; le parcours de src et la liste des migrations écartent la paie par le NOM ; contre-épreuve sur les noms", () => {
+    expect(readFileSync(resolve(SRC, "../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs"), "utf8")).toContain(`export const PAIE_NAME = ${PAIE_NAME.toString()};`);
+    // noms seulement (readdir, jamais readFile) : la paie existe bien dans src et dans les migrations…
+    const namen = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? (n === "node_modules" ? [] : namen(p)) : [p]; });
+    expect(namen(SRC).filter(istPaie).length).toBeGreaterThan(5);
+    expect(readdirSync(resolve(SRC, "../supabase/migrations")).filter(istPaieMigration).length).toBeGreaterThan(5);
+    // …et le filtre de ce banc l'écarte avant toute lecture
+    const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (statSync(p).isDirectory()) return n === "__tests__" || n === "node_modules" ? [] : dateien(p); return /\.(m?js|jsx)$/.test(n) && !istPaie(p) ? [p] : []; });
+    expect(dateien(SRC).filter(istPaie)).toEqual([]);
+    expect(dateien(SRC).some((p) => /(^|\/)lohn[^/]*$/.test(p.slice(SRC.length)))).toBe(false);
   });
 });
