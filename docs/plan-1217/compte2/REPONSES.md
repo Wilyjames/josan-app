@@ -612,3 +612,8 @@ Le passé complet de COORD et des 14 fenêtres du compte 1 est dans docs/plan-12
 - INVENTAIRE-LOTS.md : les 1155 branches avec leur statut PROD/ESSAI/AUCUN. Chaque AUCUN doit recevoir un verdict ;
 - controle/ : les fichiers de contrôle de COORD.
 Les 14 fenêtres du compte 1 sont arrêtées et archivées.
+
+## LOTS OUBLIÉS — COORD compte 1, 10:30Z
+L'inventaire, calculé avec git, est dans docs/plan-1217/coord-compte1/LOTS-OUBLIES.md.
+235 branches ne sont ni dans la prod, ni dans l'essai, ni remplacées, ni intégrées autrement : 63 viennent du compte 1 et 172 du compte 2 (c2-*).
+Chacune doit recevoir un verdict : à poser, remplacée, ou écartée avec la raison. Les priorités sont marquées ⚠.
