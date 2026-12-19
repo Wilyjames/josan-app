@@ -31,7 +31,7 @@ import { katalog1217Angereichert } from "../../katalog1217.js";
 import { dranLesen } from "../../ablaeufe.js";
 import { lesenSignale, BUERO } from "../../signale.js";
 import { kwGrenzen, kwVon, inKw } from "../kw.js";
-import { linkVonSchirm } from "../_innen.js";
+import { linkVonSchirm, istAbwesenheitsAblauf, ABWESENHEIT_TITEL } from "../_innen.js";
 import { SCHIRME as S_ANTR } from "../antraege.js";
 import { SCHIRME as S_BAU } from "../baustelle.js";
 import { SCHIRME as S_BER } from "../berichte.js";
@@ -172,7 +172,7 @@ function erledigtInKw(ketten, p, g) {
 }
 
 /** L'intérieur brut (forme de travail) : { ziel, kw, betrachter, heute }. Voir lesenProfilInnen pour le contrat. */
-export function profilInnenRoh(quellen = {}, { ziel = null, kw = null, betrachter = null, heute = null } = {}) {
+export function profilInnenRoh(quellen = {}, { ziel = null, kw = null, betrachter = null, heute = null, selbst = null } = {}) {
   const p = txt(ziel);
   if (!PROFILE.includes(p)) return { verweigert: true, grund: "unbekanntes Profil" };
   if (!darfProfilInnen(betrachter, p)) return { verweigert: true, text: INNEN_TEXT.verweigert };
@@ -190,12 +190,18 @@ export function profilInnenRoh(quellen = {}, { ziel = null, kw = null, betrachte
   else if (istObj(d) && !istFehler(d) && Array.isArray(d.ketten)) {
     if (!h) nichtGelesen.push({ id: "heute", text: INNEN_TEXT.heute });
     const teileAn = istObj(q.schalter) && q.schalter["netz:profil_teile_1206"] === true;
-    const D = dranLesen(d.ketten, { heute: h, teileAn });
+    // F52 P1 : hors bureau (le compte Mitarbeiter), rien d'autrui — seulement SES dossiers (kontext.ma = selbst), sinon aucun ;
+    //  un Ablauf d'absence n'y dit que « Abwesenheit » (garde commune _innen.js)
+    const buero = BUERO.includes(txt(betrachter));
+    const ich = txt(selbst);
+    const ketten = buero ? d.ketten : d.ketten.filter((e) => { const k = e && e.kette; const m = istObj(k) && istObj(k.kontext) ? txt(k.kontext.ma || k.kontext.ma_id) : ""; return !!ich && m === ich; });
+    const D = dranLesen(ketten, { heute: h, teileAn });
     const hk = h ? kwVon(h) : null;
-    const maske = (e) => (lohnProfil || (e.ablaufId && /lohn/i.test(e.ablaufId)) ? { ...e, schritt: e.schritt, lohn: true } : e);
+    const sicher = (e) => (!buero && istAbwesenheitsAblauf(e.ablaufId, e.name, e.schritt) ? { ...e, name: ABWESENHEIT_TITEL, schritt: null } : e);
+    const maske = (e) => sicher(lohnProfil || (e.ablaufId && /lohn/i.test(e.ablaufId)) ? { ...e, schritt: e.schritt, lohn: true } : e);
     laufend = D.dran.filter((e) => e.profil === p && dossierInKw(e, g, hk)).map(maske);
     kommend = D.bald.filter((e) => e.profil === p && dossierInKw(e, g, hk)).map(maske);
-    erledigt = erledigtInKw(d.ketten, p, g);
+    erledigt = erledigtInKw(ketten, p, g).map(sicher);
     arbeit = laufend.map((e) => ({ ketteId: e.ketteId, ablauf: e.name, schritt: e.schritt, frist: e.frist, fristLage: e.fristLage, lohn: !!e.lohn }));
   } else nichtGelesen.push({ id: "dossiers", text: istFehler(d) ? `${INNEN_TEXT.dossiers} (${txt(d.fehler)})` : INNEN_TEXT.dossiers });
 
@@ -260,11 +266,11 @@ export function rechteErlauben(rechte) {
  *   · profil = le profil QUI REGARDE ; ziel = le profil regardé ; la KW se déduit de « heute » (le curseur KW fixe heute) ;
  *     `kw` explicite reste accepté (banc, et une KW sans « heute »).
  */
-export function lesenProfilInnen(quellen = {}, { profil = null, ziel = null, heute = null, rechte = null, namen = false, kw = null } = {}) {
+export function lesenProfilInnen(quellen = {}, { profil = null, ziel = null, heute = null, rechte = null, namen = false, kw = null, selbst = null } = {}) {
   void namen;   // un intérieur de profil ne porte aucun nom de personne
   if (!rechteErlauben(rechte)) return { verweigert: true, text: INNEN_TEXT.verweigert };
   const h = typeof heute === "string" && /^\d{4}-\d{2}-\d{2}/.test(heute) ? heute.slice(0, 10) : null;
-  const r = profilInnenRoh(quellen, { ziel, betrachter: profil, heute: h, kw: kw || (h ? kwVon(h) : null) });
+  const r = profilInnenRoh(quellen, { ziel, betrachter: profil, heute: h, kw: kw || (h ? kwVon(h) : null), selbst });
   if (r.verweigert) return r;
   const links = r.gesten.map((g) => ({ art: "geste", titel: g.titel, gesteId: g.id, schirm: g.schirm, link: g.link, ablauf: g.ablauf }));
   return {

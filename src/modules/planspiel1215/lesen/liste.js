@@ -18,12 +18,15 @@
 //  Ce qui n'est pas fourni → la catégorie est « nicht gelesen », jamais 0.
 // ============================================================
 import { namenRegel } from "./innen/_innen.js";
+import { BUERO } from "./signale.js";   // les 15 profils du bureau (public.zwilling_buero_profile())
 
 import { NICHT_GELESEN } from "../liste/tor.js";
 import { kwVon, kwGrenzen, inKw } from "./innen/kw.js";
 import { dranLesen } from "./ablaeufe.js";
 import { id1217 } from "./katalog1217.js";
 export { LISTE_SCHALTER, NICHT_GELESEN, SIMULATION_SATZ, listeAn, arbeitsStand } from "../liste/tor.js";
+
+const norm = (n) => txt(n).normalize("NFC").toLowerCase().replace(/\s+/g, " ");
 
 export const NUR_LISTE = "nur in der Liste";
 export const ARTEN = Object.freeze(["baustelle", "ablauf", "signal"]);
@@ -111,7 +114,7 @@ function ereignisKw(starts, fakt, lage) {
 }
 
 // --- Baustellen ------------------------------------------------------------------------------------------------------
-function baustellenZeilen(b, lage, namen) {
+function baustellenZeilen(b, lage, namen, nurBei = null) {
   if (!istObj(b) || !Array.isArray(b.wochen)) return null;
   const montag = lage.montag;
   const w = montag ? b.wochen.find((x) => istObj(x) && x.montag === montag) || null : null;
@@ -119,6 +122,7 @@ function baustellenZeilen(b, lage, namen) {
   const zeilen = [];
   for (const x of liste(w.mit)) {
     if (!istObj(x) || !txt(x.id)) continue;
+    if (nurBei && !nurBei(x)) continue;
     const z = istObj(x.zustand) ? x.zustand : null;
     const leute = Array.isArray(x.leute) ? x.leute : null;
     const wer = leute && namen ? leute.map((l) => namen(l && l.name)).filter(Boolean) : [];
@@ -129,7 +133,7 @@ function baustellenZeilen(b, lage, namen) {
       ...(wer.length ? { wer } : {}),
     });
   }
-  if (istObj(w.ohneName) && Number.isInteger(w.ohneName.schichten) && w.ohneName.schichten > 0) {
+  if (!nurBei && istObj(w.ohneName) && Number.isInteger(w.ohneName.schichten) && w.ohneName.schichten > 0) {
     zeilen.push({ id: "bau.ohne-name", ziel: "bau.ohne-name", art: "baustelle", titel: "Ohne Baustellenname", zustand: "offen", zeichen: "!",
       wort: "Baustelle nicht eingetragen", text: `${mehr(w.ohneName.schichten, "Schicht", "Schichten")} ohne Baustelle` });
   }
@@ -235,8 +239,14 @@ export function lesenListe(quellen = {}, { profil = null, heute = null } = {}) {
     return k ? k[`mitarbeiter:${txt(n)}`] || null : null;
   };
   const lage = kwLage(q, heute);
-  const b = baustellenZeilen(q.baustellen, lage, namen);
-  const a = ablaufZeilen(q.ablaeufe, elemente, q.ablaufInnen, lage, dossiersJeAblauf(q.dossiers, heute));
+  // F52 L1 : hors bureau (le compte Mitarbeiter), rien d'autrui — L1b seulement les Baustellen où IL travaille (sa ligne
+  //  « leute », par son nom ; sans `selbst` : aucune) ; L1a aucun compteur de dossiers (ceux de l'équipe, et le motif d'une
+  //  absence par le nom de l'Ablauf) : « nicht gelesen »
+  const buero = BUERO.includes(p);
+  const ich = norm(q.selbst);
+  const nurBei = buero ? null : (x) => !!ich && liste(x.leute).some((l) => istObj(l) && norm(l.name) === ich);
+  const b = baustellenZeilen(q.baustellen, lage, namen, nurBei);
+  const a = ablaufZeilen(q.ablaeufe, elemente, q.ablaufInnen, lage, buero ? dossiersJeAblauf(q.dossiers, heute) : null);
   const s = signalZeilen(q.signale, elemente, q.namen, lage, q.ereignisStarts);
   const teile = { baustelle: b ? b.zeilen : null, ablauf: a, signal: s };
   const zeilen = ARTEN.flatMap((k) => teile[k] || []);
