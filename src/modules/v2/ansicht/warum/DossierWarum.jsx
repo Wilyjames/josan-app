@@ -15,7 +15,7 @@ import { merken, zurueckholen, anwenden } from "./ruecksprung.js";
 import { VerdiktChip } from "../Teile.jsx";
 
 const ZUSTAND = { geprueft: ["✓", "geprüft"], offen: ["⏳", "offen"], unbekannt: ["?", "unbekannt"], noch_nicht: ["—", "noch nicht"] };
-const LISTE = { listStyle: "none", paddingLeft: 0, margin: 0 };
+const LISTE = { listStyle: "none", paddingLeft: "0rem", margin: "0rem" };   // ZUGANG-C1 : une longueur nulle en rem, jamais en pixels
 
 const reserveText = (z) => Object.entries(z.reserve).map(([f, n]) => `${f}: ${n}`).join(" · ") || tt("nicht gemessen");
 
