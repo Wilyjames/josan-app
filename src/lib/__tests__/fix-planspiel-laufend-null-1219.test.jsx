@@ -19,7 +19,7 @@ import InnenAnsicht from "../../modules/planspiel1215/lesen/innen/ansicht/InnenA
 
 const WURZEL = path.resolve(__dirname, "../../..");
 const VIEW = "src/modules/planspiel1215/lesen/innen/ansicht/InnenAnsicht.jsx";
-const PROD = "0cfa530676";
+const VUE_BASIS = "39289e771c";   // FUSION hotfix-planspiel-1219 (COORD 07:25Z) : avant, la prod 0cfa530676 ; la vue de PLANSPIEL-2 (39289e771c) y ajoute 6 lignes — la règle de ① reste entière (même nombre de lignes, une seule ligne complétée + son import)
 const text = (html) => html.replace(/<style[^>]*>[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const nullLaufend = (t) => (t.match(/(?:^|[^\d,.:/-])0 laufend/g) || []).length;
 const karte = (k) => schalterLeserSetzen(() => k);
@@ -52,7 +52,7 @@ describe("fix:planspiel_laufend_null_1219", () => {
   }, 180000);
 
   it("① source : une seule ligne de la vue complétée (+ son import), l'expression de la prod gardée dedans", () => {
-    const alt = execFileSync("git", ["show", `${PROD}:${VIEW}`], { cwd: WURZEL, maxBuffer: 64 << 20 }).toString("utf8").split("\n");
+    const alt = execFileSync("git", ["show", `${VUE_BASIS}:${VIEW}`], { cwd: WURZEL, maxBuffer: 64 << 20 }).toString("utf8").split("\n");
     const neu = fs.readFileSync(path.join(WURZEL, VIEW), "utf8").split("\n");
     expect(neu.length).toBe(alt.length);
     const geaendert = neu.map((l, i) => [l, alt[i]]).filter(([a, b]) => a !== b && !/fixPlanspielNull1218\.js/.test(a) && !/NichtGelesen\(/.test(a));
