@@ -58,4 +58,12 @@ describe("A56 (b) · la fin réelle de la suppléance", () => {
     const r = await mitEntscheidungen(antwort, { dienste: mit(() => { throw new Error("x"); }) });
     expect(r.vertretung.entscheidungen).toEqual({ ich: ICH, dossiers: [] });   // l'échec de bis ne casse pas les décisions
   });
+  it("⑦ passage de minuit Berlin : l'échéance = 00:00 heure de Berlin du jour du retour (23:00 UTC la veille), quel que soit le fuseau de la machine", () => {
+    karte({ [V2_A53_SCHALTER]: "an" });
+    const r = R(VT({ bisListe: [{ profil: "unterkunft", durch: "fuhrpark", datum: "2026-12-14", bis: "2026-12-15" }] }));
+    expect(r.bis).toBe("Di 15.12., 0 Uhr");
+    expect(r.text.startsWith("Rückgabe am Di 15.12. an Unterkunft")).toBe(true);
+    // le jour du remplacement reste « heute » (jour Berlin de la réponse), la date du retour vient du serveur, jamais de l'horloge locale
+    expect(M(VT({ bisListe: [{ profil: "unterkunft", bis: "2026-12-15" }] })).vertretungen[0].dauer).toBe("heute");
+  });
 });
