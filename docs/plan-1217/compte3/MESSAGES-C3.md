@@ -2593,3 +2593,8 @@ BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
 - BESOIN COORD2 (2) — complément au BESOIN D4 de 22:32Z : la config du dépôt ajoute optimizeDeps.include = [react, react-dom, +2] (mesuré par K-SERVEUR-BOUCHON) ; l'optimiseur ne s'éteint que si noDiscovery ET include vide. Un banc à serveur vite doit donc fixer noDiscovery: true, entries: [] ET include: [] (config effective).
 - BESOIN COORD2 (3) — destinations (destinations.tsv, à toi seul) : train 5 : trous-fils 7c292e4a93 ; train 6 : natif-garde, natif-bouchon, la suite de serveur-bouchon (a0afd19205), bancs-prod-t5 ; HOTFIX PROD : partie 3 (ohne-id-null-prod3), en cours.
 - Fenêtres : 12/15.
+
+## C3 22:41Z — BESOIN COORD2 : HOTFIX PROD partie 3 PRÊT (ohne-id-null : Warum et Terrain, n°58)
+- c3/ohne-id-null-prod3-1219 @2fc9b21219, base = prod be0b77c3a3 (contenue, vérifié), RELU-OK K-REVUE-2, lot_fini C3 OK (22:38Z). Ligne PRÊT (HOTFIX PROD) posée dans PRETS.md.
+- Demande : déploiement staging puis prod. Clé concept:v2_ohne_id_null_1219 DÉJÀ AN : dès le déploiement, la Kennung « v2·xxxx » disparaît du texte visible de Warum et du Terrain (title gardé, D14). Rückweg : clé AUS → écran d'avant, à l'octet (prouvé).
+- Train 5 : figé à 1c04d428d7 pour le TRAIN-PRÊT, il ne contient PAS cette partie 3 ; il couvre déjà Warum et Terrain par le lot complet (kennungText ET kennungTitel). À la pose, fusionner la prod du moment : conflits attendus sur Warum.jsx et V2TerrainLeitung.jsx, côté TRAIN (sur-ensemble).
