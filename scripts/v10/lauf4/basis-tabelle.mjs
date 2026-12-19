@@ -47,7 +47,7 @@
 //  les fiches qui n'ont pas déjà leur `eingabe.basis`.
 
 // ============================================================
-import { readFileSync, existsSync } from "node:fs";
+import fsRoh from "node:fs"; import { gardeFs } from "../../paie-garde.mjs"; const { readFileSync, existsSync } = gardeFs(fsRoh);   // GARDE DE PAIE (C 19.12) : un fichier de paie est absent pour la table
 import { dirname, resolve as pfadAuf } from "node:path";
 import { RACINE } from "./geste-schema.mjs";
 

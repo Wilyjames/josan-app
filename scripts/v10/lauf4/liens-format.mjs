@@ -29,7 +29,7 @@
 //  pour octet, le JSON de l'objet reçu. Un registre faux ne se pose pas.
 // ════════════════════════════════════════════════════════════════════
 
-import { readFileSync } from "node:fs";
+import fsRoh from "node:fs"; import { gardeFs } from "../../paie-garde.mjs"; const fsG = gardeFs(fsRoh); const { readFileSync } = fsG;   // GARDE DE PAIE (C 19.12) : aucun chemin de paie listé ni lu
 
 export const FORMAT = "liens-lauf-4/2";
 /** Les deux clefs que le format 2 ajoute à l'enveloppe ; `dekodieren` les retire. */

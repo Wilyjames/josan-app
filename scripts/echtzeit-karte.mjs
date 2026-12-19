@@ -18,7 +18,7 @@
 //  Usage : node scripts/echtzeit-karte.mjs          (écrit la carte)
 //          node scripts/echtzeit-karte.mjs --check  (code 1 si périmée)
 // ============================================================
-import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { gardeFs } from "./paie-garde.mjs"; import fsRoh from "node:fs"; const fsG = gardeFs(fsRoh); const { readFileSync, writeFileSync, readdirSync, statSync, existsSync } = fsG;
 import { join, dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 

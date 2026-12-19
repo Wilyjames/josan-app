@@ -26,7 +26,7 @@
 //  PROPOSITION, et un geste l'écrit sous `rezept.ankerVorschlag`, jamais sous
 //  `rezept.anker`.
 // ============================================================
-import { readdirSync, readFileSync, existsSync } from "node:fs";
+import fsRoh from "node:fs"; import { gardeFs } from "../../paie-garde.mjs"; const { readdirSync, readFileSync, existsSync } = gardeFs(fsRoh);   // GARDE DE PAIE (C 19.12) : aucun chemin de paie listé ni lu
 import { join } from "node:path";
 import { RACINE } from "./geste-schema.mjs";
 
