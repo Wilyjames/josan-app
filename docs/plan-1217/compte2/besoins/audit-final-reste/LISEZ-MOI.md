@@ -26,4 +26,5 @@ Build factice (toutes les `VITE_SUPABASE_*` = https://faux.supabase.co) avec 03 
 signalé par RECETTE 61dce844ca : à trancher par COORD, exception nommée ou déplacement de `aktionUndErgebnis`).
 Sur 5b7489ad20 (I120b), `architektur-16-1-2` est vert 97/97, avec et sans 03/04.
 
+**04 n'est PAS un portage fidèle du juge du client** (accord COORD 2) : l'empreinte et la normalisation des champs vivent dans `src/lib/woche.js` (zone interdite : ni ouverte, ni recopiée depuis un fichier qui la cite). Le serveur compare donc seulement Funktion et Treffpunkt, en clair, de façon stricte (espaces et casse). Ce choix est sûr : un écart ne peut que GARDER une cloche, et le retrait revient alors au tick de 07:23.
 **Limites écrites de 04** : Baustelle non lue au serveur (aucune colonne sûre) ; Uhrzeit ne périme pas une confirmation (ordre du 22.10) ; la normalisation du client (`lib/woche.js`, zone interdite, non ouverte) n'est pas portée — un écart ne peut que garder une cloche (retrait au tick de 07:23, rythme d'avant L3).
