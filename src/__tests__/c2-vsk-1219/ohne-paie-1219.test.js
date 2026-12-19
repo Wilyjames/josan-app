@@ -12,7 +12,7 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { PAIE_NAME, istPaie, c2Schluessel } from "./_schluessel.js";
+import { PAIE_NAME, istPaie, c2Schluessel, ausgeschlossen } from "./_schluessel.js";
 import { attrappe, POSEN } from "./_paieAttrappe.js";
 
 const W = process.cwd();
@@ -44,11 +44,16 @@ describe("① copies locales = originaux (texte)", () => {
     const zug = (t) => t.slice(t.indexOf("const ZUGANG_ALLE"), t.indexOf("];", t.indexOf("const ZUGANG_ALLE")));
     expect(zug(kopie)).toBe(zug(orig));
     const aus = JSON.parse(PAIE_AUSSCHLUSS_TEXT);
-    const out = execFileSync("git", ["grep", "-hoE", "concept:v2_[a-z0-9_]*[a-z0-9]", "--", "src", ":(exclude,glob)**/__tests__/**", ":(exclude,glob)**/*.test.*", ...aus, ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**"], { cwd: W, encoding: "utf8" });
+    const out = execFileSync("git", ["grep", "-hoE", "concept:v2_[a-z0-9_]*[a-z0-9]", "--", "src", ":(exclude,glob)**/__tests__/**", ":(exclude,glob)**/*.test.*", ...aus, ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**"], { cwd: W, encoding: "utf8" });   // refus A9 (R2) : « lohn » n'importe où, comme c2Schluessel
     const grep = new Set(out.trim().split("\n").filter(Boolean));
     const lokal = c2Schluessel();
     expect(lokal.filter((k) => !grep.has(k) && !zug(kopie).includes(k.slice("concept:v2_".length)))).toEqual([]);
     expect([...grep].filter((k) => !lokal.includes(k))).toEqual([]);
+  });
+  it("refus A9 (R2) : c2Schluessel exclut par le NOM, /lohn/i sur le chemin ENTIER — contre-épreuve sur des noms fabriqués, aucun fichier lu", () => {
+    expect(["src/a/bLohnC.js", "src/lohn/x.js", "src/modules/x/LOHNtabelle.jsx", "src/a/b/c-lohnsaetze.js", "src/lib/woche.js"].map(ausgeschlossen)).toEqual([true, true, true, true, true]);
+    expect(["src/a/b.js", "src/modules/v2/lage.js", "src/lib/l0hn.js"].map(ausgeschlossen)).toEqual([false, false, false]);
+    expect(lies(`${HIER}/_schluessel.js`)).toMatch(/if \(ausgeschlossen\(rel\)\) continue;   \/\/ AVANT tout stat ou lecture/);
   });
 });
 

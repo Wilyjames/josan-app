@@ -301,7 +301,7 @@ const ROOT = process.cwd();
 // recensé ni ouvert ; le recensement le note dans `paie` (noms seulement). Les imports PROPRES d'un module de paie restent donc hors
 // recensement (lire la paie est interdit) : dit dans le rendu, pas caché.
 const { istPaie } = await import("../../../scripts/paie-garde.mjs");
-const paieName = (rel) => istPaie(join(ROOT, rel));
+const paieName = (rel) => istPaie(join(ROOT, rel)) || /lohn/i.test(rel);   // refus A9 (R2) : + « lohn » N'IMPORTE OÙ dans le chemin entier, sans casse (src/a/bLohnC.js)
 const lies = (p) => readFileSync(join(ROOT, p), "utf8");
 const html = (el) => renderToStaticMarkup(el);
 /** Les registres COMPLETS : le texte des fichiers, relu en JSON — ce que vitest sert pour leur import (le banc
@@ -1785,6 +1785,7 @@ function srcQuellen() {
     besucht.add(wirklich);
     for (const e of readdirSync(join(ROOT, dir), { withFileTypes: true })) {
       const rel = `${dir}/${e.name}`;
+      if (paieName(rel)) continue;   // refus A9 (R2) : le NOM d'abord, avant tout stat, parcours ou lecture
       const st = e.isSymbolicLink() ? statSync(join(ROOT, rel)) : e;
       if (st.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") lauf(rel); continue; }
       if (st.isFile() && CODE.test(e.name) && !paieName(rel)) aus[rel] = readFileSync(join(ROOT, rel), "utf8");   // PAIE : écartée par son nom, avant lecture
@@ -2366,6 +2367,9 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
     // C3 K-ROUGES-ESSAI-B : le filtre de paie mord (l'app importe bien des modules de paie) et ne retient QUE de la paie, jamais ouverte
     expect(c.paie.length, "imports de l'app vers la paie, écartés par leur nom").toBeGreaterThan(0);
     expect(c.paie.filter((r) => !paieName(r)), "seuls des noms de paie dans c.paie").toEqual([]);
+    // refus A9 (R2) — contre-épreuve sur des NOMS fabriqués (aucun fichier lu) : « lohn » partout dans le chemin, sans casse
+    expect(["src/a/bLohnC.js", "src/lohn/x.js", "src/modules/x/LOHNtabelle.jsx", "src/a/b/c-lohnsaetze.js"].map(paieName)).toEqual([true, true, true, true]);
+    expect(["src/a/b.js", "src/modules/v2/lage.js", "src/lib/l0hn.js"].map(paieName)).toEqual([false, false, false]);
     for (const [k, warum] of Object.entries({ ...IMPORT_BERECHNET, ...IMPORT_META, ...REQUIRE_NUTZUNG, ...LAUFZEIT, ...PFADE })) expect(warum.length, k).toBeGreaterThan(30);
     // DiagnoseView : la Tafel (export par défaut seul, sans prop), useRegister seul, `{ gate: GATE_SWEEP }` passé tel quel à ⑥.
     expect(c.view, "DiagnoseView ne fait que monter la Tafel et passer le Gate Sweep à ⑥").toEqual({
